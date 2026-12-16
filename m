@@ -1,67 +1,189 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419256;
-	b=IX8+O0cjQc8LvKALnZjYMzdbnCTL1vn+g0I8PI0zYIxH+bYpH3nLw4tF2aQdosE573qb
-	 /li05rYIdG8WL6p/3GuTUHTckgnj3JvOvWCHJzg6xVHzjbaicIy51u95N+Y6YRJeXjf6P
-	 uk3l8xpdM8kV9fZDgZ8e6k0eCRQm6lEJvnevJOkJlFfJAed1g3uHlNn6nVwoJINBfU9VH
-	 cUft311BkImGBHWRSyINF4DNWJ8CquvZ9d4zjqd1kEM32Zb38vOnJeXS7LbMjhH3iXSkx
-	 dcaRsnn/eX08Z+4CZUlM+C4no8YwaRhQNN4+CXjWX9HnzUuFYZcol3GCcmmhTHXNgQA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419256;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=V92x921ykxLp1/dW1EU/fpuPTEZ/qkUY9U2nw9zi6Y4=;
-	b=vlAD1WH4rOlGzfsYOoQLdYPFLAyxgwRsqlD3YEocIm+0bMG2imqeGRYCD++1N3sSaOek
-	 zrp6cDgxk+CbJPk8/YWZWveGbbtF+7VNavP/x2NavGNc7MKRtxSJSSwdSq+q+VhL0T+No
-	 A2A4XAizLPUscMnuirQjg8M5GA5U+3q65DZVFV88TVYX2AW0eHP4mxuP1vYJ0p9NHYKcA
-	 KbKF73YYX/LSOkEFfAJFBW4W0EY/+x0VTI3wajfcmOOGbzaXsL19LVDT34WTe0JJ4zxJ3
-	 Ox5tpg7rv0ydDjPY7yBMKFh+73NbiLfGSizwfASKZwNtnKovS8390xm6IdSjricgaKw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eZG+Re2w;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.19
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797419259;
+	b=iez109CD1RzIP1SA2QXYr41l3+zVZaOl75PzIivg3QVW6ruWQkBxBPoXjYm48bW3IzfU
+	 g9PPlsIvTK8pw6qmYQ2k24FFdlGkncnn/9gnGKFqz4I+nvqhcnsuMZKTGGYBVIKUQz5fM
+	 17T2dgtCnjr4v4t5MT8dNY9NioFztH4tCsdArmzmax5tGJTjtj04fbUA0KoprsbJMwvDn
+	 kYYzjGe5Du2BtFhvN9tf4axn2zChKdgvmJLWIoD01N4uFknPJSMnuvgx5d+oM/u5jQGaL
+	 C1D6g1TOA5FixM4J5TqPhJOfarKEEECK8cf1lO7eMsS63Q5xv8hvebEEf1GcZGW3o+A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419259;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=BssBry0KADQsWnuVI8WjIrQr/09xNUIQw4UkCTA0Nd0=;
+	b=jRGKhIGqz0pCP4dDqB/gnS66i+ZFFxTW8CdsLCXxDYTiKaGY73kkIlo4ClFBBq6zHCdc
+	 SxSHSgFBzvqxJFemQ1akPBvlCt0A3OXEYZc6a4iVUQFxqFVaW1D8DFplc1gBQSRoAomaX
+	 RFB1uFyN/mQbCX9C50axHCgrPwiDK6bTNP0gDmRy5IB/CSyDjccIiQq0YjX72OwQ6/jZl
+	 P5L2Xfw964TQ0osZDoRVqatC5UnbFoHvYgyiyvuJLSeNJa8aYYrEMyP9579hnDMXSwK1/
+	 4tFPhWyRgiUC7Z67R9aS9IFPQxt2qBmjWUrskpN3q7Axr4Ca6ocJcKII1vnqMRnxe7w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QTyp6Dqb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAD21606A321
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 11:07:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAD21606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8530606A321;
+	Wed, 16 Dec 2026 11:07:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8530606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eZG+Re2w
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797419255;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=V92x921ykxLp1/dW1EU/fpuPTEZ/qkUY9U2nw9zi6Y4=;
-	b=eZG+Re2w1TLwofxoPPWlXhrExyoBzd0IagvvonJV8vjdELgOEEctg8tjWQ37VZbj/tXAO2
-	yeOMfgo0ESDDuH3wjfbU8oGkkWRbp0hXLRqnROo29NwkkzdeyGn/fqLLtDsJGPfbUIgtt4
-	8sh74OUYlkUdnuNj0zLuBH+7objjh6s=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-128--UZFrMnEN0CE9r_4iXeDvg-1; Wed,
- 16 Dec 2026 11:07:30 +0000
-X-MC-Unique: -UZFrMnEN0CE9r_4iXeDvg-1
-X-Mimecast-MFC-AGG-ID: -UZFrMnEN0CE9r_4iXeDvg_1797419248
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1F46E19560A2;
-	Wed, 16 Dec 2026 11:07:28 +0000 (UTC)
-Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 07BDF421;
-	Wed, 16 Dec 2026 11:07:23 +0000 (UTC)
-Message-ID: <3a12176b-8580-45bf-bb5b-6f0c79ebb9b8@redhat.com>
-Date: Wed, 16 Dec 2026 12:07:22 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QTyp6Dqb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797419259; x=1828955259;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=BssBry0KADQsWnuVI8WjIrQr/09xNUIQw4UkCTA0Nd0=;
+  b=QTyp6DqbuZ8/pF++m+Vq6OAm92PXz3hZBoOq0ExDreGrTQEYFrKwhA26
+   4hoXd4zxD7Ad/rZi6OaIgUXrxmok5j/p3Mp3ea69yMZj0vM9GL7GCm9pE
+   8pYUDZp1swV2GjVSTkJ9BfThSK6Iklrs70/6PsV0ZWy8JEZQciAq+y3ET
+   a3ttijgneWbROp9QP+bb5PZiW8pnfxVz1biqbrwnsLuuF66ZGK99JtkOZ
+   lpV6O1sXpy4FmWoQmSV6fotLWqRP3Pjf6KpyfzTZlwq4GH+XnfpRdrSeK
+   CbzOwu3ZELn5daaYigWJTcjzbO6jYkMRP1ymu5IZ0Kn8SuaovZ1gFbGuH
+   w==;
+X-CSE-ConnectionGUID: ob6bEOLpTzGumDPmfqBuOQ==
+X-CSE-MsgGUID: kfB3bD8uR3ua5BUPN+1IpQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6574090"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6574090"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:07:38 -0800
+X-CSE-ConnectionGUID: t94uLYp0Srm7CeBVYy4iEg==
+X-CSE-MsgGUID: /nSqWHOwTh+F0EhZP4FP9A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="17108767"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:07:37 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 03:07:36 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 03:07:36 -0800
+Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.48) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 03:07:37 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=IFDbmsauPPas9eZ8lzW5gUdnqhIzWQbVDof2x8y3PWu9ijb66r+l6aMgGwi+N+/BGYl+TJrFRFy27evQ8/rUU5XZwpts9yPar+Q+00S7gAG/OkgVwuoj5/JgSl4ocY4oELfQGwZqAuanZfZzemmmWnlixgXDNYOjjILeU9W9TlENAXJ3t8j6Gb4N/N8he1FenvnZmB2xNwdIjavQcIIKwGKfTDkHwFynDPrd9FLMIUNe80ZEKcP3nCIKlIrIOG+A6MGFYxqqwyM6zNhAK6wvqZNJNN8hY99fMMYnVg/e5003KPJWwe8ioLPlO31Hf0AxF29XyLxdZFYgHJD7mTmZUA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=BssBry0KADQsWnuVI8WjIrQr/09xNUIQw4UkCTA0Nd0=;
+ b=DYVOtuqLgdHa3uDa/dch85L3Mi90wfjsetVmpjd/RkUqcSSeniJ0VZYUolV3BMxbv7oSnef1Yoy8cYvXqNGBnNHrMkzsRaZB7vikMRCTTbFO0X31Wny/6RQyZmbYu72EB6yRDh/M6zm7EhzggA3tC2Qy0zR/g0N0vlvUkCdOMpzA+Jm5QSM44RhduzwfwZuezO68EUpgrfNKqLPGqAkhiaTaHK/clHlp/1r9Wrq3cc+EN5KzXTMhCj5HbMHIBofB5moHnn3hWWL71Frfnvr3rXc4M9Nrdih99weUAMF+8FO8gHP5gwPtyeWTOPE2Vlnk2Kl3CQXZD5MoYs0zsevAQQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from PH0PR11MB5902.namprd11.prod.outlook.com (2603:10b6:510:14d::19)
+ by PH7PR11MB5793.namprd11.prod.outlook.com (2603:10b6:510:13a::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.17; Wed, 16 Dec
+ 2026 11:07:34 +0000
+Received: from PH0PR11MB5902.namprd11.prod.outlook.com
+ ([fe80::f95a:602a:34d3:5d37]) by PH0PR11MB5902.namprd11.prod.outlook.com
+ ([fe80::f95a:602a:34d3:5d37%5]) with mapi id 15.21.0709.005; Wed, 16 Dec 2026
+ 11:07:33 +0000
+From: "Jagielski, Jedrzej" <jedrzej.jagielski@intel.com>
+To: Antonio Quartulli <antonio@mandelbit.com>,
+	"intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>
+CC: "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>, "Kitszel, Przemyslaw"
+	<przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
+ S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "Janis Edvarts
+ Lacis" <janislacis06@gmail.com>, Alexei Starovoitov <ast@kernel.org>, "Daniel
+ Borkmann" <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev
+	<sdf@fomichev.me>, Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>, "Kurt
+ Kanzenbach" <kurt@linutronix.de>, "Fijalkowski, Maciej"
+	<maciej.fijalkowski@intel.com>, Heiner Kallweit <hkallweit1@gmail.com>, "Joe
+ Damato" <joe@dama.to>, "Rafael J. Wysocki" <rafael@kernel.org>, Sven Auhagen
+	<sven.auhagen@voleatech.de>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "linux-pm@vger.kernel.org"
+	<linux-pm@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "bpf@vger.kernel.org" <bpf@vger.kernel.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: RE: [PATCH net v9 1/6] igb: don't wait for RTNL when runtime
+ suspending
+Thread-Topic: [PATCH net v9 1/6] igb: don't wait for RTNL when runtime
+ suspending
+Thread-Index: AQHdjUf1/J3C4NvVQ0yTMflds9yo3LdfgKjA
+Date: Wed, 16 Dec 2026 11:07:33 +0000
+Message-ID: <PH0PR11MB590273FE4A427DFF43378C63F05E2@PH0PR11MB5902.namprd11.prod.outlook.com>
+References: <20261216102346.2580138-1-antonio@mandelbit.com>
+ <20261216102346.2580138-2-antonio@mandelbit.com>
+In-Reply-To: <20261216102346.2580138-2-antonio@mandelbit.com>
+Accept-Language: pl-PL, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: PH0PR11MB5902:EE_|PH7PR11MB5793:EE_
+x-ms-office365-filtering-correlation-id: 45fd7b32-c35e-42be-6621-08df5b64c913
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|7416014|23010399003|376014|1800799024|366016|4143699003|56012099006|11063799006|38070700021|22082099003|18002099003|261021121427099003|261021123027099003|261028144727099003|261102123227099003|261009223027099003|261026121527099003|261022075727099003|261026140227099003|261022105027099003|10067099003;
+x-microsoft-antispam-message-info: uxqtQxX15lJif5My2ZgRIoz5cMESCJzmzL+8MFMOXsZrQ+H0GW2ll7XYQwxMkhz0/q0R+x8nyV1gF2utJMFUADwjqp1Z/OvbnQoAwMylr9cV+duoumxwS63THXZ0/Pw7lw3P+G4KdDoUczl0cEDKzp7PID1UqEOlCJSjdbKfaahBrO6zTGSO326E5k2hzue0RjfbsV84bDbk6M2jcLbI5fZPzyFTT0AJxDYA9wA/drx8bIoOXvLsSTWnkiAiI3/ZWZHWvfJi/fDDHH84EHEBEFpW/5AyuXlW0jVkw8HB2viDqHQpMawTcHoUQpds+4WvneM6g1z2CMMqjD64yTevb/iSoZo3cA/M3HoYqDyG3kzECB9mbiu2p/nq9AGK4oGiWPVWCEvZHC/hMJaVNApYuZDzitp9GMleQOHoEYdKIlRZppFGkVLpi7LmBPQEeQoEyEwN7nj2ScHs7sWssxIRRDeO2BFDBwVc+sw7fnag4fs5FcWGecTwlD1KizHiE9uUn0UTpPP0Dy5VQbhSr76onSP65qk1NMV0klgFJdee/zkXDN+Wa5Lgjd3Krd6BNDQu+N1sHF9qqSfic/KBBKzQWtLgu/vOy+PY4TqYP6LwqtrxUMRg4w2gKM3Jbf83i8yrbEiNZLioo9+uj/3bJQBNBjug0LDF1weASmyVndbjNRu7SWBzG/tioE8z8LFPkiFKUPBxqAQKsOLu/MXZpvM6LCXrKc58+pc3ZN1V7lKmbAY=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0PR11MB5902.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(376014)(1800799024)(366016)(4143699003)(56012099006)(11063799006)(38070700021)(22082099003)(18002099003)(261021121427099003)(261021123027099003)(261028144727099003)(261102123227099003)(261009223027099003)(261026121527099003)(261022075727099003)(261026140227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?l9WLR++EC/8EUgOXhNzS/uo8JAdelojEPJksCpakpVmJhIsmYtXFZGGUwjNv?=
+ =?us-ascii?Q?lX3aRS9r2bPf5a89uUUuVVyxawUa0Zcb9y3oBBWaNQjkU2OHY7c9F1q9Y4cA?=
+ =?us-ascii?Q?ip/Lyao1/fR4nP9vXlFp2aLDm6c6IXn9ne5/mpzVtOQGm851UIsCi/h+SLze?=
+ =?us-ascii?Q?vK1kCGr9jRV4UF5zvZhw0RRm6oB45+UbDfzyVOZhmHVz5be7JtyUBnlfhIYJ?=
+ =?us-ascii?Q?vTNqdAJsOQsRxFmXAj1iTH1c7qmX2tPwmT1vvhC/1MYBw13PuikA9Bhe0K8d?=
+ =?us-ascii?Q?ttua62a6v2yYZ7gZO5UAzRB91ib0MCwupsEyH7zhm9XP6Shl7NKZtwP0CFzA?=
+ =?us-ascii?Q?OU7AYzdbKv3dnJ6YqKhoYRHbwjywzRZbFARplFOPdyFEOnE6NDlxxMSPg2zx?=
+ =?us-ascii?Q?2zY4odr1rk+F+4hBPQjhoT9cVnRIfSpB7ZB039ilz00H8lMnvR2eWg5cfyNz?=
+ =?us-ascii?Q?NFPC1bdM92ymkcAgkJZuCExepHKoVD9g3kwIzaL0z75XwKBv+AlMy3zIISuF?=
+ =?us-ascii?Q?H/43tl4acPOYfhTFp09KH5WnfI+eYKUCtkeT5c0pHwjP55DGZi/QbK/pe9bQ?=
+ =?us-ascii?Q?Ydb2KEDd2G/1aqHYXBkXZDDJX+TX9NeBrGpnicyHxXlDuGVZJMJNdoKXEyEt?=
+ =?us-ascii?Q?JCOz2Qat59Mko0KIW1QWdOWSxuCHxCHdq1v3zKsjPErCIRDB4iFsOx/YUuxp?=
+ =?us-ascii?Q?OaaklxBZW1LtmSDFgEQbN7bUgcyV7OmNhgWugQjUrx7Rk4AVoMTraURvXmaV?=
+ =?us-ascii?Q?sBMtrAZ44EbMBte+mANVNH0YFtXCugDYIluf9vlFrukBrM7v7JMeu9t+3hb1?=
+ =?us-ascii?Q?QvUTrrkrbGg2VHfFvUG9iPO2pemWGlMEBg+ifB05xpzKnn+mwovn6JOY7/c5?=
+ =?us-ascii?Q?n39ldz0TNMKbXOhYGcO3PnabOhkK30I5Gk1aJNztAV+hZcyPoMK89YI0sWJQ?=
+ =?us-ascii?Q?Ttmq2LVHgQcCKDXeQQIFrb/SqW4Vjc3vWD0dZfWPDi12vOHtvRLwpCUyuSXh?=
+ =?us-ascii?Q?4X75E24z1bxHL4OqW2B0oKcNuZpKBPKX9Z+RKshPuFEnVRjEkjoP5nLPI16L?=
+ =?us-ascii?Q?Sv6MnHFMGO5L5W01jhkfaSZmcTznpJyP6BCuXC03KS4aZl4MqThgwjsc41FO?=
+ =?us-ascii?Q?g276+GtoSyJO8gBtEa4zMA8Nex3V4kQDln2FHjaoU8Mb9qI73jsPAp18+EqM?=
+ =?us-ascii?Q?E2yOPaoRxUL+EGh1fdkHWn8dd5meNzIvWFx7Ei4bYoQyw0IUSi/h05eKEOPT?=
+ =?us-ascii?Q?BmmAFcnsMO5HwLKLhFFV6otpAVs9209Jjc393wrXBAqckjcGd11dXLSniubl?=
+ =?us-ascii?Q?UKk+U6PgaxIJraySAppHGinTo7YankNzt+9Wo9J1fc2pS9VRbzgxq3aqzjSO?=
+ =?us-ascii?Q?r/GioHnsIj1MWEEP9xMnAT1vm3axeaN0PfTgmzX6Prsy2T7oe5+PZBErmhGT?=
+ =?us-ascii?Q?YsNP0BVdvhswNelCMTa1scnxCkKIq6/8eBdY9WjwMdhqRCxVhCK8P+oJBWsC?=
+ =?us-ascii?Q?mtXYSd3XE0elI3i8isMv0ah9SNnwURL9U3GE6LdlvfIUr795WVFbjEUm0EKy?=
+ =?us-ascii?Q?QqjrG++aglFGyysYj8nK6XzKC3CJCYUi5tz8gCHs0IEHhkg0NDkf76rLhjhB?=
+ =?us-ascii?Q?bJqlp0s/mEFlSxdJSWV1hCgUE+8baBF+qOEOpkNWoxbSVh4XGapIQkNS5uI4?=
+ =?us-ascii?Q?AkRwYZ5Firh8w2Qy/1Ri7KAYjHYTgxjAyQ3/V+AEtPmijOn+FS6P+YeZMMYs?=
+ =?us-ascii?Q?66FEsn1+gQ=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,167 +193,147 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v7 01/14] dpll: dpllsim: Add simulated DPLL
- device driver
-To: Petr Oros <poros@redhat.com>, netdev@vger.kernel.org
-Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
- Jani Nikula <jani.nikula@intel.com>,
- Vadim Fedorenko <vadim.fedorenko@linux.dev>,
- Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
- Jiri Pirko <jiri@resnulli.us>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261207120849.1074905-1-poros@redhat.com>
- <20261207120849.1074905-2-poros@redhat.com>
-Content-Language: en-US
-From: Ivan Vecera <ivecera@redhat.com>
-Autocrypt: addr=ivecera@redhat.com; keydata=
- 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
-In-Reply-To: <20261207120849.1074905-2-poros@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+X-Exchange-RoutingPolicyChecked: WpBxnLrTbuv20Dztq83/s1aFePzRZB7calukiQkBVHpZ9hp7HTXVJHw2sYISBP9oov7qzk8nGXgfq7VfvEcwJ/bSfnEahL8cwjpl0NeWTmMiEaT5UvJHRm3AJ524DY1uFJ9NsQtqhmz65YSQffoxsxbjBODNmXDXsVb4Mu1MOeiherx2YZ5bC6VeD6nj4YmH7bkde9DUwFuv/KjYxWSJrN5YKvUG/LKgTuhPyB7iaRIwOWA8ojm7nuJ94xARc3lif4LF033H1pQjbNIjwKdiaUqPWATCSPA90AQgRq36REVUBIC/gvDyfFKoYPwe9iQqE6xQ1GR4bVdIL/xafIpZ/w==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB5902.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 45fd7b32-c35e-42be-6621-08df5b64c913
+X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 11:07:33.7271
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: Jj4NTRaqQWyAklirxoVHs2xZhDgJh8/NwanZOi1iOgc9iMFPdiD5ULgFHE7UKGpoh2/jF8Os+X8JNI7taMTms4ThxK5Ibbv3tieyYUoGTqU=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB5793
+X-OriginatorOrg: intel.com
 
-On 12/7/26 13:08, Petr Oros wrote:
-> Add dpllsim, a driver providing simulated DPLL devices for testing the
-> DPLL subsystem and its userspace tooling without real hardware, in the
-> same spirit as netdevsim for network devices. The DPLL core identifies
-> a device by clock ID, index and module only, so the driver needs no bus
-> and no struct device at all.
-> 
-> Instances are created and configured at runtime through configfs,
-> following the gpio-sim precedent for objects that userspace creates on
-> demand. Creating a directory under /sys/kernel/config/dpllsim/ allocates
-> an instance, its clock_id attribute selects the clock ID, writing 1 to
-> live registers the DPLL device with the core and writing 0 unregisters
-> it again. Removing the directory tears a live instance down implicitly.
-> Keeping registration separate from creation lets a test register and
-> unregister the same device repeatedly, which is where the core bugs the
-> driver is meant to catch tend to live, and it allows the structural
-> attributes to be refused with EBUSY while the device is visible to
-> userspace.
-> 
-> Reading live reports whether the live transition of the device
-> succeeded, it turns 1 only once the whole transition completed and 0
-> again as the first step of the teardown, the DPLL core has the device
-> registered a moment longer on either side. The configuration is frozen
-> earlier, from the moment the transition obtains the device handle, so
-> that a configuration write racing with the transition is refused rather
-> than lost. The clock ID cannot race yet, its store takes the mutex of
-> the transition, the pin attributes of the following patches can.
-> 
-> The device registers as a PPS type DPLL with the two mandatory callbacks
-> only. mode_get reports automatic mode and lock_status_get reports
-> unlocked with no error. Pins come with the following patches and the
-> simulation of lock acquisition with a later series.
-> 
-> Document the configfs layout under Documentation/driver-api and add a
-> MAINTAINERS entry.
-> 
-> Signed-off-by: Petr Oros <poros@redhat.com>
-> ---
-> v7:
-> - no changes
-> 
-> v6:
-> - say in the comments on the registered flag and on dpllsim_dev_live()
->    that they cover the completed live transition, the DPLL core has the
->    device registered a moment longer on either side of it
-> - say in the documentation that the structural attributes are refused
->    from the start of a live transition, and that the clock id is checked
->    against the other instances only
-> - drop the Reviewed-by and the Acked-by, the comments and the
->    documentation changed since they were given
-> 
-> v5:
-> - drop "arbitrary pin topologies" from the Kconfig help, the pins come
->    with the following patches and are a flat list
-> - document the errors of a live write with a zero or an already used
->    clock ID
-> - say in the changelog that the early freeze matters for the pin
->    attributes of the following patches, the clock ID cannot race
-> - say in a comment why deploy takes the lock by hand, its unwind uses
->    goto
-> - say on the prototypes of deploy and undeploy that the callers hold
->    the subsystem mutex
-> - keep MODULE_LICENSE("GPL") next to the GPL-2.0-only SPDX tags,
->    include/linux/module.h says that "GPL" states GPL v2 and not whether
->    only or later, checkpatch prefers it to "GPL v2", zl3073x does the
->    same
-> - keep the lock status error of the unlocked device at NONE and say so
->    in a comment, the uAPI documents NONE as no error and netlink reports
->    it as lock-status-error none, as mlx5 does when nothing failed
-> 
-> v4:
-> - drop the claim that configfs implies no stable ABI from the
->    changelog, no code change
-> 
-> v6: https://lore.kernel.org/all/20261202153223.2725780-2-poros@redhat.com/
-> v5: https://lore.kernel.org/all/20261125090522.3777494-2-poros@redhat.com/
-> v4: https://lore.kernel.org/all/20261112130359.840795-2-poros@redhat.com/
-> v3: https://lore.kernel.org/all/20261109093523.931201-2-poros@redhat.com/
-> ---
->   Documentation/driver-api/dpllsim.rst |  47 ++++++
->   Documentation/driver-api/index.rst   |   1 +
->   MAINTAINERS                          |   7 +
->   drivers/dpll/Kconfig                 |   1 +
->   drivers/dpll/Makefile                |   1 +
->   drivers/dpll/dpllsim/Kconfig         |  16 ++
->   drivers/dpll/dpllsim/Makefile        |   4 +
->   drivers/dpll/dpllsim/core.c          | 222 +++++++++++++++++++++++++++
->   drivers/dpll/dpllsim/dpll.c          |  89 +++++++++++
->   drivers/dpll/dpllsim/dpllsim.h       |  61 ++++++++
->   10 files changed, 449 insertions(+)
->   create mode 100644 Documentation/driver-api/dpllsim.rst
->   create mode 100644 drivers/dpll/dpllsim/Kconfig
->   create mode 100644 drivers/dpll/dpllsim/Makefile
->   create mode 100644 drivers/dpll/dpllsim/core.c
->   create mode 100644 drivers/dpll/dpllsim/dpll.c
->   create mode 100644 drivers/dpll/dpllsim/dpllsim.h
-> 
-Reviewed-by: Ivan Vecera <ivecera@redhat.com>
+From: Antonio Quartulli <antonio@mandelbit.com>=20
+Sent: Wednesday, December 16, 2026 11:24 AM
+
+>The PM core marks the device as suspending before calling
+>igb_runtime_suspend(), which takes RTNL. An RTNL holder that resumes the
+>device meanwhile, e.g. ethtool, igb_open() or igb_close(), waits for the
+>suspend to end, and the suspend waits for RTNL: both hang, with RTNL
+>taken.
+>
+>The suspend still needs RTNL, as it closes the interface and frees the
+>queues. When runtime suspending, only try to take it, and return -EBUSY
+>if it's taken, which keeps the device active. Retry from a work item:
+>once the failed suspend is over, an idle check schedules a new suspend
+>if the link is still down.
+>
+>Fixes: 9474933caf21 ("igb: close/suspend race in netif_device_detach")
+>Cc: stable@vger.kernel.org
+>Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+>---
+>v9: the retry work waits for the failed suspend and asks for an idle
+>check, instead of resuming the device, which could wake a device
+>suspended meanwhile (Sashiko)
+>v8: move the new work item to the bottom of struct igb_adapter (Sashiko)
+>v7: no changes
+>v6: new patch (Sashiko)
+>
+> drivers/net/ethernet/intel/igb/igb.h      |  2 ++
+> drivers/net/ethernet/intel/igb/igb_main.c | 28 ++++++++++++++++++++++-
+> 2 files changed, 29 insertions(+), 1 deletion(-)
+>
+>diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/i=
+ntel/igb/igb.h
+>index 8c9b020..55c542f 100644
+>--- a/drivers/net/ethernet/intel/igb/igb.h
+>+++ b/drivers/net/ethernet/intel/igb/igb.h
+>@@ -676,6 +676,8 @@ struct igb_adapter {
+> 	struct vf_mac_filter *vf_mac_list;
+> 	/* lock for VF resources */
+> 	spinlock_t vfs_lock;
+>+
+>+	struct work_struct rpm_retry_task;
+> };
+>=20
+> /* flags controlling PTP/1588 function */
+>diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ether=
+net/intel/igb/igb_main.c
+>index d4a897a..40affe4 100644
+>--- a/drivers/net/ethernet/intel/igb/igb_main.c
+>+++ b/drivers/net/ethernet/intel/igb/igb_main.c
+>@@ -119,6 +119,7 @@ static void igb_set_rx_mode(struct net_device *);
+> static void igb_update_phy_info(struct timer_list *);
+> static void igb_watchdog(struct timer_list *);
+> static void igb_watchdog_task(struct work_struct *);
+>+static void igb_rpm_retry_task(struct work_struct *);
+> static netdev_tx_t igb_xmit_frame(struct sk_buff *skb, struct net_device =
+*);
+> static void igb_get_stats64(struct net_device *dev,
+> 			    struct rtnl_link_stats64 *stats);
+>@@ -3426,6 +3427,7 @@ static int igb_probe(struct pci_dev *pdev, const str=
+uct pci_device_id *ent)
+>=20
+> 	INIT_WORK(&adapter->reset_task, igb_reset_task);
+> 	INIT_WORK(&adapter->watchdog_task, igb_watchdog_task);
+>+	INIT_WORK(&adapter->rpm_retry_task, igb_rpm_retry_task);
+
+Looks like some kind of w/a, not a proper fix. We are covering the
+deadlock, not eliminating the cause of it. Probably would be better
+to have proper refactor of runtime_suspend implementation.
+
+Adding dedicated workque for each possible deadlock case is not
+a direction we want to go i believe
+
+Whats the motivation behind this patch? It was added to the series
+because Sashiko fired with a warning for this as a preexisting one.
+
+>=20
+> 	/* Initialize link properties that are user-changeable */
+> 	adapter->fc_autoneg =3D true;
+>@@ -3889,6 +3891,7 @@ static void igb_remove(struct pci_dev *pdev)
+>=20
+> 	cancel_work_sync(&adapter->reset_task);
+> 	cancel_work_sync(&adapter->watchdog_task);
+>+	cancel_work_sync(&adapter->rpm_retry_task);
+>=20
+> #ifdef CONFIG_IGB_DCA
+> 	if (adapter->flags & IGB_FLAG_DCA_ENABLED) {
+>@@ -9501,7 +9504,18 @@ static int __igb_shutdown(struct pci_dev *pdev, boo=
+l *enable_wake,
+> 	u32 wufc =3D runtime ? E1000_WUFC_LNKC : adapter->wol;
+> 	bool wake;
+>=20
+>-	rtnl_lock();
+>+	/* The PM core marks the device as suspending before a runtime
+>+	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
+>+	 * waits for the suspend to end: waiting for RTNL here would deadlock.
+>+	 * Only try to take it: -EBUSY keeps the device active, and
+>+	 * igb_rpm_retry_task() retries through igb_runtime_idle().
+>+	 */
+>+	if (!runtime) {
+>+		rtnl_lock();
+>+	} else if (!rtnl_trylock()) {
+>+		schedule_work(&adapter->rpm_retry_task);
+>+		return -EBUSY;
+>+	}
+> 	netif_device_detach(netdev);
+>=20
+> 	if (netif_running(netdev))
+>@@ -9666,6 +9680,18 @@ static int igb_runtime_idle(struct device *dev)
+> 	return -EBUSY;
+> }
+>=20
+>+/* Once the failed suspend is over, igb_runtime_idle() schedules a new on=
+e if
+>+ * the link is still down. A device suspended meanwhile is left alone.
+>+ */
+>+static void igb_rpm_retry_task(struct work_struct *work)
+>+{
+>+	struct igb_adapter *adapter =3D container_of(work, struct igb_adapter,
+>+						   rpm_retry_task);
+>+
+>+	pm_runtime_barrier(&adapter->pdev->dev);
+>+	pm_request_idle(&adapter->pdev->dev);
+>+}
+>+
+> static int igb_runtime_suspend(struct device *dev)
+> {
+> 	return __igb_shutdown(to_pci_dev(dev), NULL, 1);
+>--=20
+>2.56.1
+
 
