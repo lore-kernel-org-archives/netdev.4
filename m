@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797460079;
-	b=usSfD5HyWToCpgkgnpXP3kwdECzbL0Vem8/UBw0EllYZ6E4TWMJzw6xAH6Q6NbZt2Md+
-	 J5+UJ/xq7slmuAeF7oZ5z1AW+K3ec8vnkEq5h3vttCAV1jSjKytStcDz3NMrvnfGy7/lz
-	 S280TWX6jkqw0Ka7u2nl/G43dirtNXUkFO6JgTwWlcq1+8CG9eKu8WLe1vjOKcy5MfnU7
-	 Fq6Y07r8heJTStvcQK18E9vsGUpy0l0uAsNynTsfzMX36xbZcv5WxWrjFlhwy4Cf//HJA
-	 kNhNm9CVo8REz4L+WHOocmymZKgNKQj1ixunGo0zNszs3r8MyNXyV1f3ys/8MdbuRNA==
+	t=1797460085;
+	b=tcEokUhiRJBvxpJd4EEWzBVNBO+zxtfE+kFxSy4sRhN3YA/OebK+mULxutcGEyplNJyV
+	 S9vJ6IShy4ApyUSGczOcMfe0y290m7SwypIMuztWWGdMUY/ZHM3tDMN2LgCIrFxbj852q
+	 L8muEthEhYa8lfpS6kf05aWmsuJEVwhsJT7b0vXQLSfB4n4y6XvBGYeQdXkdSizrzz8Z4
+	 9v+owgN5o1W/yRBwuis+hPOVGigCC1rQ3/CdHSFc2DabTFpyXXZI+fSz9UQY5AhZbetrI
+	 jf17lRQ895yITRgK+923U6X3xqgTntxS4+C9Ay9/zzWBU+T09w6fukD33OgR6xkHszg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797460079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797460085;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=JuA753NmQEyYFjGcLc0dLiUje3XpoKlmM1hCYOlcekA=;
-	b=uY+PE7/wH2tCh+0q4ID276u4BqlWgk6hxSxImJugHxR1W8iDP7b4i9XH9Z5g245IwdU3
-	 PCGvogmPe7fiMO5JTHXLjzds+JrWXTbj8EgLJKGcUEpWNHuRzzqpZ6/LlZYKwo3jViZXg
-	 vW/8QS2f3dFvyvjz6QmT59Lh3JU6UopkXVO7J/oJEkU98cqsR+DNrvJuf8VRKAwrgnwOD
-	 YaVVMqNpEXdlb1CxzEqCkTpPQ5UM6Mk2+7UqyG61XVAQ7vZq7pg1NnUdEkH/8FIpU5Tox
-	 Z4UH20M3/HOJ/uiogMpGSfMkAmwFAJiwd+OZdCZOwSRi7p0T3czCi+Su0E5tEK7SHtA==
+	bh=Qmf2mUV/+nZlWuwsFDcViz9S/4I0kdbWQR9BTEbU49E=;
+	b=Tn3K9IGV0mOp2d+FkcjSl8qA1SlSOGw4FZShcp+v3PDckz9yxtqkPJHXzdDTEHhCt1+3
+	 ipi4TA0zbmnawCgEvd1mKC/JZHcylRe4Cb4Drjd2tqYWpGXnfp69icmGOkYh9kNH+JQ3H
+	 rJ9oner2IMA1TwCaLEU6fsCHSdTucUVMTFqSxMkyWXh/jufmSGhKsiw9p2/eXwC+tNJyN
+	 SnuXuH3rDZk8bNxeuNNFP0PZDUjbjlYF8VdM2RhUDVNkBIwsjWEF/5drpEeNOUsqH60Ow
+	 KY75tw97bjric2JWb5js4aq0OX4oZrVELcWMS8xZRQBTag4R/aQS4WVEBTTUO5ZCSRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTKTY1HA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXzGSlfB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B18606A320;
-	Wed, 16 Dec 2026 22:27:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18182606A321;
+	Wed, 16 Dec 2026 22:28:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTKTY1HA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7FE51F00936;
-	Wed, 16 Dec 2026 22:27:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXzGSlfB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00D8A1F01567;
+	Wed, 16 Dec 2026 22:28:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797460079;
-	bh=JuA753NmQEyYFjGcLc0dLiUje3XpoKlmM1hCYOlcekA=;
+	s=k20260515; t=1797460084;
+	bh=Qmf2mUV/+nZlWuwsFDcViz9S/4I0kdbWQR9BTEbU49E=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RTKTY1HAjqIcXmD+U9zVmhnJm9vXpNdYcLPAw2YGFaz02MWocaJ9KLy73eTnAFS5c
-	 5qnrU1D6bsTPeVgrla5g99Uwlp/SSVHDr5QuAsVPsBhauXpCuKzzGRT3ph0u62q+Tp
-	 TnqgfnULtB6GY3augkBHC1cPH6H66SpZXEcdZ2MGY8ewP0vq5pYfB8QYU6Sebx0ZaQ
-	 fnT01UPuXQOo769KjCo/q+Ete3MSVxWk6deg16WD5ZqRBLnw+Gn5hEY3T7cXftrOwz
-	 lRuHPHrMN7/vGqoxKZg6wq/UWeH95cN5aXfeCnHm9m2Fcdy/C9nxGCds+dzjXZY7Nj
-	 YQ7kgwWepf3PQ==
-Subject: Re: [PATCH net] mac802154: disable beacon and scan work synchronously
- during teardown
+	b=GXzGSlfBiWvWK4FcDeA7I2vrG5EDvfcvx3JkWeUZwt2PBpnmkK7boa2zneuaEej5n
+	 1vsPm2L9fp7Xyxffx/cog0BzhJzBYAZEKrbRv+0hiGmkBowkeUR/AKf4Dk/qXR/UrB
+	 MjgRY11nJ2K81tJmP7VQbNagh9Fe9DxFlJjEofKGwG7MrjUHyOwrddJ8Hy5CKQucg8
+	 1710UJap9xUOwdWSQyfXA30QNzEv9yeDMHsJvPxZWb8nBeKbEbGMmWYk4bftz7Um3P
+	 tlnaeZ33UCFWRJthBxisIkyZIa4wL+30CShkMP5zykNCq68frl8r79x66ylnqC4urM
+	 OqSyn+RG8q17g==
+Subject: Re: [PATCH net v3] net/sched: sch_frag: keep the fragment state off
+ the per-CPU lock
 From: netdev-bot+sashiko@kernel.org
-To: luob87709@gmail.com
-Cc: alex.aring@gmail.com, stefan@datenfreihafen.org, miquel.raynal@bootlin.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, linux-wpan@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Wed, 16 Dec 2026 22:27:58 +0000
-Message-ID: <179746007822.3136.12897444930104839765@kernel.org>
-In-Reply-To: <20261214091700.500-1-luob87709@gmail.com>
-References: <20261214091700.500-1-luob87709@gmail.com>
+To: jhs@mojatatu.com
+Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ rostedt@goodmis.org, linux-rt-devel@lists.linux.dev, stable@vger.kernel.org,
+ victor@mojatatu.com, sashiko-bot@kernel.org
+Date: Wed, 16 Dec 2026 22:28:03 +0000
+Message-ID: <179746008358.3136.6539067553102843364@kernel.org>
+In-Reply-To: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com>
+References: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -76,112 +77,70 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The patch adds a mac802154_is_beaconing() check before
-  mac802154_beacon_worker() re-queues itself.
+- [Medium] The patch's Fixes: tag is too narrow for one of the three bugs
+  its own commit message lists.
 
 --
 
-mac802154: disable beacon and scan work synchronously during teardown
+net/sched: sch_frag: keep the fragment state off the per-CPU lock
 
-This patch changes ieee802154_unregister_hw() to call
-disable_delayed_work_sync() on both scan_work and beacon_work. This stops
-either delayed work from staying armed after struct ieee802154_local is
-freed. It also makes mac802154_beacon_worker() check
-mac802154_is_beaconing() before it re-queues itself.
+This patch drops the per-CPU sch_frag_data scratch and its nested-BH
+local_lock. The fragment state now lives in an on-stack sch_frag_state
+that embeds the fake dst, and sch_frag_xmit() gets it back from
+skb_dst() with container_of(). Re-entry through dev_queue_xmit() then no
+longer recurses on the lock or overwrites shared state.
+
+Link: https://lore.kernel.org/netdev/20260827092345.2301937-1-fouriezhang@tencent.com/
+Link: https://lore.kernel.org/netdev/179724002276.3136.13136276041353052247@kernel.org/
+
+> - on non-RT the nested call overwrites the shared state, so the outer
+>   fragment loop resumes with the inner call's dst, cb and L2 header.
 
 [ ... ]
 
-> diff --git a/net/mac802154/scan.c b/net/mac802154/scan.c
-> index b590cfb70dac3..63825abd19c44 100644
-> --- a/net/mac802154/scan.c
-> +++ b/net/mac802154/scan.c
-> @@ -434,8 +434,9 @@ void mac802154_beacon_worker(struct work_struct *work)
->  	/* Wait an arbitrary amount of time in case we cannot use the device */
->  	if (local->suspended || !ieee802154_sdata_running(sdata)) {
->  		rcu_read_unlock();
-> -		queue_delayed_work(local->mac_wq, &local->beacon_work,
-> -				   msecs_to_jiffies(1000));
-> +		if (mac802154_is_beaconing(local))
-> +			queue_delayed_work(local->mac_wq, &local->beacon_work,
-> +					   msecs_to_jiffies(1000));
->  		netdev_put(sdata->dev, &dev_tracker);
->  		return;
->  	}
-> @@ -451,7 +452,8 @@ void mac802154_beacon_worker(struct work_struct *work)
->  		dev_err(&sdata->dev->dev,
->  			"Beacon could not be transmitted (%d)\n", ret);
->  
-> -	if (interval < IEEE802154_ACTIVE_SCAN_DURATION)
-> +	if (interval < IEEE802154_ACTIVE_SCAN_DURATION &&
-> +	    mac802154_is_beaconing(local))
->  		queue_delayed_work(local->mac_wq, &local->beacon_work,
->  				   local->beacon_interval);
+> The fake dst has always been per call; only the bookkeeping attached to it
+> was per CPU.  The scratch and the re-entry path came with the fragment
+> support, so they predate the anchor; the nested-BH locking change turns the
+> re-entry into the recursive-lock report and the RT deadlock, and is where
+> the root_lock inversion enters.
+
+[ ... ]
+
+> Fixes: 20d677d389e7 ("net/sched: Use nested-BH locking for sch_frag_data_storage")
+
+[ ... ]
+
+> Cc: stable@vger.kernel.org
 
 [Severity: Medium]
-The commit message says this check was added "so stopping beacons does not
-schedule an extra delayed tick". Does it fully close that window?
+Should there be a second Fixes: tag for the non-RT overwrite listed as
+the third issue above?
 
-The test_bit() takes no lock. It also runs after mac802154_transmit_beacon()
-has already dropped RTNL. The stop side still does a non-sync cancel:
+The per-CPU struct sch_frag_data and the this_cpu_ptr(&sch_frag_data_storage)
+scratch in sch_frag_prepare_frag() and sch_frag_xmit() come from
+c129412f74e9 ("net/sched: sch_frag: add generic packet fragment
+support."). So does the data->xmit() re-entry path.
 
-mac802154_stop_beacons_locked() {
-    ...
-	clear_bit(IEEE802154_IS_BEACONING, &local->ongoing);
-	cancel_delayed_work(&local->beacon_work);
-    ...
-}
+20d677d389e7 only added the local_lock_t bh_lock, the
+local_lock_nested_bh() calls in sch_fragment() and the
+lockdep_assert_held() in sch_frag_xmit(). Its message also says it does
+not change behaviour for !PREEMPT_RT.
 
-While the worker is running, nothing is pending, so this cancel does
-nothing. Suppose the worker has already seen mac802154_is_beaconing() return
-true when a concurrent nl802154 stop runs. It will then call
-queue_delayed_work() after the stop has returned.
+The commit message here already says the scratch and the re-entry path
+predate the anchor. Because stable selection works from Fixes:, trees
+that have sch_frag but not 20d677d389e7 (for example 5.15, 6.1, 6.6 and
+6.12) may not be flagged.
 
-The suspended / !ieee802154_sdata_running() branch in the first hunk has the
-same check-then-queue gap.
+Those trees would keep the case where a nested call through
+tcf_mirred_forward()->sch_frag_xmit_hook()->sch_fragment() overwrites the
+outer loop's saved dst, cb, l2_data and xmit.
 
-Stopping and then restarting beaconing seems to open a wider window. The
-worker reads interval from the old request under RCU. It then blocks in
-rtnl_lock() inside mac802154_transmit_beacon() while
-mac802154_send_beacons_locked() runs:
+Could this add:
 
-mac802154_beacon_worker()
-    interval = beacon_req->interval;    /* old request */
-    mac802154_transmit_beacon()
-        rtnl_lock()                     /* blocks */
+Fixes: c129412f74e9 ("net/sched: sch_frag: add generic packet fragment support.")
 
-mac802154_send_beacons_locked()        /* holds RTNL */
-    mac802154_stop_beacons_locked()
-        clear_bit(IEEE802154_IS_BEACONING, ...)
-    rcu_assign_pointer(local->beacon_req, request);
-    set_bit(IEEE802154_IS_BEACONING, &local->ongoing);
-
-When the worker resumes, mac802154_is_beaconing() is true again. The stale
-interval from the old request then decides whether to re-queue. The bit only
-says that some beaconing is active. It does not say that the worker's own
-request is still the current one.
-
-If the new request only answers beacon requests,
-mac802154_send_beacons_locked() returns without queueing anything:
-
-	if (request->interval == IEEE802154_ACTIVE_SCAN_DURATION)
-		return 0;
-
-The stale tick still fires after the old local->beacon_interval. Would that
-send an unsolicited beacon under the new request?
-
-Now suppose a stale tick is already pending when a periodic request starts.
-The call queue_delayed_work(local->mac_wq, &local->beacon_work, 0) in
-mac802154_send_beacons_locked() returns false. The new request's first
-beacon is then delayed by up to one old beacon_interval.
-
-The teardown problem itself looks fixed by disable_delayed_work_sync(). This
-comment is only about the runtime stop/restart path.
-
-Before re-queueing, would it help to check under RTNL that
-rtnl_dereference(local->beacon_req) is still the request the worker started
-with?
-
->  	netdev_put(sdata->dev, &dev_tracker);
+or else explain why the older trees do not need the non-RT part of the
+fix?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214091700.500-1-luob87709%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-R0QC.v3.r0.20261214121019-1%40mojatatu.com
