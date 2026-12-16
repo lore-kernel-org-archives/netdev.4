@@ -1,61 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797464427;
-	b=gBU6ea3dRxOC+QyAbwk04OH/p0UrP4MVmn/muiYjxTNEecAxQ9ZI9OBUYL4ouNhFf6hu
-	 cltaW3/SMwKW5o8CDfTsxjrlnWf+Cd5I3ROvdNX07X1n8qZnuTBycheVwOOhMnHeldefL
-	 l78uPTwlotZgE3EAs05ksRpR70iww58u2ioGM/55hzIRVKfmFqSDKKKTZnG76aK6jo2L9
-	 cXCchCHqTMII1uG03AKZlGcTmrSJMOE8ZKF2nI1H+/4WXE1oDfnRJabGzqNbY4wRn0Jih
-	 W1bszpV+kuDi81lOZvBwTzC45zKqhit/zBK+tLTqvaNfjblYkeSZkhEBhJ0EUpySPQw==
+	t=1797464428;
+	b=WzbD7pK/t6/cdRsGUCWoLO98bbHjGZsqfT4HdGbq9R8o72/XB49NJ/O075YWD1ICI71r
+	 CiRbuVg2etRS+61+VU+ujkQzoDhqja2IFK+f4jtSumx5ytGwN8vFsK9UZPMGRfXmveSZp
+	 LzFVD6X0i3rTbncAfojSy182PSaEnjspwq2yicdpg/mnvtVz5xAF2jmHeYkHJbjOReNLg
+	 WyjdjzronlyxYxBmrRcGUauziisIHD+3Ff+o/tZBMweyKSd1Ry1UJyFuRda0vYcszWXQQ
+	 l9e3egZZmKD2GKv4YORrpDXDS7Z7N2fS8xDla/Vcj6NSCTuGHSvO3zjtyz9754vnGnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797464427;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=8T1wor3AGtBjmdp1g8xlx9EEBMj72roLYmvJkXf1W2U=;
-	b=LgiaCWYsMnfwcBO1s+Z2B/7CKAYv2u+9/lHCVqf0JDoq49JzB+OYSwTrsVBD20HJ0QYa
-	 qMTJpGIfepDSSp8OYPxcsvYXSIDjha9+R8dPE4rzt/0Irdg2qOD+yCTa8B6nHD/BO9zRn
-	 lVcTuRZ8NMA4i745ZXptdH2cfYJpj245ST4AAhSzz+VSuAV9vjUBHaTPFboy7HXxs+JVL
-	 3KYd0QEYn9lbOaeOjLibCIli7GttG46+YF1I7l4wu4+mGz6DR8LfoQj5x4pdMQAQOhGwx
-	 Uhc9dn9kb+Ve0XJp7uns33HicTpcqLIQb5rKh5XgZI55JDSkVrmGjupEFpdmnWuBFpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797464428;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RiXHNZrCbFJ/aoJtY1C2ZZRZ/Tk2W3+6hbi7gtdkPKQ=;
+	b=Ov/SORhZ2DKuPoxAK1yY2asAtPO83H6U45QKO7+VnFZ2yFqcJ0YECDVq7chocOE33rff
+	 +8HvWc93/HM36H/t8mYBDg9YYhAyPhCgUuTjDe00OeynzLdD2Brew9FILGSAXEednfByg
+	 zg0JGWV8E/BqjrSN0TLutfRDmLXm43jhsGYYZ6t0Ppk7tK7IzKbNHios7h4pTMuSBwg6M
+	 1ozl7xXtVB7/kTwIg0mpXsM0rc+KYZ7z6z/5CWGxhg7OPgDW2/MYp9HbuTFgrZx9dOKtk
+	 O/Y8g/bxTzxdbOQbQbW48CJRALb1DcMnVF1KbPjmKazpbuEgy82bfvtfzkkjO/sw/eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fELB3p0q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=cloudflare.com;
+	spf=pass smtp.mailfrom=cloudflare.com;
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=NgZF5nTG;
+	arc=none smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D2A4606A332;
-	Wed, 16 Dec 2026 23:40:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B818606A32A
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 23:40:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B818606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fELB3p0q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E60121F01562;
-	Wed, 16 Dec 2026 23:40:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797464426;
-	bh=8T1wor3AGtBjmdp1g8xlx9EEBMj72roLYmvJkXf1W2U=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fELB3p0qVt7z0Vdy8zzxOJ2WEx2qEaks4Rcaq42LFh2CnKoR9J6I17WdldJYSxEie
-	 s5dCi0NtJO/aXvwbFdYYRE2qING1T/UIlcF6znytMQjA40030owBf1IpyJbFh13nIL
-	 6+JjIMB/oNYiDrrJ/XUyMMbb2m5vBJ4Jok1SkyS0YPh2RM+MKLQtTk8ADjYBz/ueti
-	 KVG49PYCjJHzSWTC+6voQBs2caND6Ysa7A/gWRcQ07D9J030AEGyHcD8mPNDH1C6pG
-	 nqPOfkMpaGvXL+B2d0ZkE0TBgmEM7pM54tSMXtUtOgUtHDNwoe4o7EOlRf/DFe6MqU
-	 D/60pZjotVRoA==
-Subject: Re: [PATCH net-next 4/4] net/mlx5: SD, allow cross-PF flow table
- aliases for RX
-From: netdev-bot+sashiko@kernel.org
-To: tariqt@nvidia.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, agoldberger@nvidia.com, gal@nvidia.com, leon@kernel.org,
- linux-rdma@vger.kernel.org, mbloch@nvidia.com, moshe@nvidia.com,
- saeedm@nvidia.com, shayd@nvidia.com
-Date: Wed, 16 Dec 2026 23:40:25 +0000
-Message-ID: <179746442547.3147.1900288956396368683@kernel.org>
-In-Reply-To: <20261215084011.817099-5-tariqt@nvidia.com>
-References: <20261215084011.817099-5-tariqt@nvidia.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=NgZF5nTG
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6c7f70dd51aso138392a12.3
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 15:40:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloudflare.com; s=google09082023; t=1797464425; x=1798069225; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RiXHNZrCbFJ/aoJtY1C2ZZRZ/Tk2W3+6hbi7gtdkPKQ=;
+        b=NgZF5nTGdz1nedWTr0qqeXaJ33Tey5rs1plK75836KjwgUoZGSqskK5FYaQcWLmd3M
+         Qzx7RPV77TpENxyIAp1WmcdJJWDZIkzGZYVdPjmmURyzt7UCNPBt1X7TDA98OmLjXhN5
+         JTfpmBsvJ6H2T+VTEyFd2x6dJK16FY2tVKm8LbGkJIOyneh0TWhpF5YjVh0cBic4pLUu
+         ab9aMGnvaFCglPcnOvoeroxHgjIrPdII7Eafzj3aNpxdh46DIVEf57YptWu/ltv9KXiq
+         bYfjiJE7xCqA4BXs5BiDW3lH1B89ofXg8MDz2zZmEhhiIVkoJbVa2cg6IMT929+Xqzfw
+         Qadw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797464425; x=1798069225;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RiXHNZrCbFJ/aoJtY1C2ZZRZ/Tk2W3+6hbi7gtdkPKQ=;
+        b=tEX33hSjuX2pEnLo9H6GISyOJWOWSn07rRaDx1uQBgd/pBNK0ItXEAjd1byjBJBiJ6
+         zduYlutat1t3P8w/3MyXYZoenAvilVVcdEsCCczWObj9RxoNWVuCqSrv+Bkqa/nq1RYz
+         XL1xQhLTSWdGQB266aU9dvNyj8FyWGiYmV18doCXcTeruKX6Y2YASqnUVsCj93ikSkFw
+         MQJK82qX86ScXnEClJb2b3y1Arcj/ejkmDzRp3nOULKTtVqXf/ogiDkRnKSiN5llSXal
+         UfS30JV1znFt2oiPsJN8qu0CcLOOR8EShmWP0h2INJdGlcFlj30I3r+s2k+6Pv8PCkLr
+         vM1w==
+X-Gm-Message-State: AB4q+uHWVX2FAeU3PCJdukXUIl8aZwgQVl3E65RD9INd8mjxEjMYUeCM
+	7wenFFkFS0LI0vXom8IcBsX8kHl0LoVmx+KyPheCSdJ3tSaqrz2C1dnMWtSgWgLRLuwBEBZNpLD
+	c9M8O9xc=
+X-Gm-Gg: AZFdTZd4yBhlNzrJeqoaAR8PUaQgqZRjH9eu0yjzOXzzUC8SUd8ZTX3Odo5/q4MDsky
+	1o/lRZ7gT6BakR0h5Dhp9w0uxPAxj2kI4MsA35V5z72HAWgF107AN4oyHtqmrFzdz55jUrqj3OA
+	knXugBMuqKm9+XNCPax3TvsUTx/Zis9ddcq/q7gJaubJMm4uxKdyDGOuwyaV/lYdSgzYLGIjTsK
+	wtZZ1JKD5+b6s8gJ0HMWhJHieM6Sg+OXEBeC9UZFXAczBtfSloEj3V2uf05Y1e6exwTGlqseaQ3
+	7pi2V6WpJ8Toj1kISPUYn7968/DrQuw8CUw+dDatR2aHCcJR6J1qMJwMGw9+QK8+hNMotjLybsy
+	Ie2+K8+0/Pe1W0+mObAnsJoiQT9MgKx45N3a3u3LCH92pjDBgmFIJdxHXPs0EYw7rFcTwy5FJg3
+	Y6iXkR9zfUVzJz7FhLryoDbq7xZ+FBktyoJ/jgtH/I+xTyY+caF6AynSNsuJ6I3//MTI4JbvugG
+	5Q3eqvylTpj3p9fQr/6swWEbD2gonuEf2Ud/D9q0T9CHwhFYQMV54vQJmBR3FGZTafdktEf1i3h
+	w2OtQ23uox2pJU1ZAodit+NjMOT9PEbxTGO/IvBXqrqMME1X7cqLpjAA4P+zPf0KPLEx
+X-Received: by 2002:a05:6402:11ce:b0:6c3:ad9d:f3d4 with SMTP id 4fb4d7f45d1cf-6cb36247d0cmr55800a12.44.1797464425603;
+        Wed, 16 Dec 2026 15:40:25 -0800 (PST)
+Received: from L9JK9NPFH9 ([2a09:bac6:37ad:1e5a::306:a])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b28675sm2215923a12.20.2026.12.16.15.40.21
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 15:40:24 -0800 (PST)
+From: Tianyi Gao <tianyi@cloudflare.com>
+To: netdev@vger.kernel.org,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Simon Horman <horms@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+	Slawomir Stepien <sst@poczta.fm>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	Jakub Sitnicki <jakub@cloudflare.com>,
+	kernel-team@cloudflare.com,
+	Tianyi Gao <tianyi.gao@linux.dev>,
+	Tianyi Gao <tianyi@cloudflare.com>
+Subject: [RFC PATCH net-next 3/4] veth: copy a kmalloced head only for XDP_TX and XDP_REDIRECT
+Date: Wed, 16 Dec 2026 23:40:07 +0000
+Message-ID: <40121d1897f2d213b3b88f650f30430bb243b107.1797463846.git.tianyi@cloudflare.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <cover.1797463846.git.tianyi@cloudflare.com>
+References: <cover.1797463846.git.tianyi@cloudflare.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,256 +120,129 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+Native XDP on veth copies every locally generated skb into the
+page_pool before the program runs. veth_convert_skb_to_xdp_buff()
+copies an skb when skb_head_is_locked() is true, and this is true for
+every kmalloced head. The copy happens even when the skb already has
+XDP_PACKET_HEADROOM of headroom and the program returns XDP_PASS or
+XDP_DROP.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 4
+Only XDP_TX and XDP_REDIRECT need the head in a page. They send the
+buffer as an xdp_frame after the skb is freed, so veth_xdp_get() takes
+a page reference on the head (see commit 7c10131803e4 ("veth: Fix use
+after free in XDP_REDIRECT")). XDP_PASS passes the skb up the stack
+and XDP_DROP frees it. Generic XDP also runs programs on a kmalloced
+head.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Copy a kmalloced head after the program instead, and only for XDP_TX and
+XDP_REDIRECT. Before the program, copy only a cloned skb. The copy
+starts from the xdp_buff, so it keeps the changes of the program,
+including the metadata, and the headroom that the program left. If the
+copy fails, veth drops the packet and counts it in rx_drops.
 
-- [Medium] mlx5_create_dest_alias_ft() connects the alias by building a
-  zeroed stack `struct mlx5_flow_table next_ft = {}` with only `.id =…
-- [Low] mlx5_create_dest_alias_ft() and mlx5_destroy_dest_alias_ft() are
-  exported with EXPORT_SYMBOL from…
-- [Low] mlx5_create_dest_alias_ft() issues ALLOW_OTHER_VHCA_ACCESS on
-  remote_ft with a random access key (sd.c:706-711).
-- [Low] sd_create_alias_ft() (sd.c:642-664), now reached from the
-  exported mlx5_create_dest_alias_ft(), always sets alias_attr.vhca_id =…
-- [Low] mlx5_create_dest_alias_ft() dereferences remote_ft
-  (find_root(&remote_ft->node)->dev, ->uid, ->type, ->id) and sends…
+The copy must fit in one page, so that it stays linear for a program
+without frags support. The program therefore gets XDP_PACKET_HEADROOM
+of headroom and a frame of at most PAGE_SIZE, as after a page_pool
+copy. A kmalloced head that does not fit in a page is still copied
+before the program runs.
 
---
+This also changes how GRO merges skbs after XDP_PASS. The copy used to
+give each skb a page frag head, and skb_gro_receive() added that head
+as a frag. Without the copy, skb_gro_receive() puts a kmalloced head on
+the frag_list, as it does when no program is attached.
 
-net/mlx5: SD, allow cross-PF flow table aliases for RX
+Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
+---
+ drivers/net/veth.c | 46 +++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 43 insertions(+), 3 deletions(-)
 
-This commit adds mlx5_create_dest_alias_ft() and
-mlx5_destroy_dest_alias_ft(). They create a local unmanaged flow table
-whose miss action points to a firmware alias of a flow table on another
-PF. The existing SD TX alias helper is renamed to sd_create_alias_ft()
-and generalized to any pair of PFs so it can be reused here.
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c b/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c
-> index f843efbca660c..0695bd0c5595f 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c
-> @@ -639,13 +639,13 @@ static void sd_cmd_unset_primary(struct mlx5_core_dev *primary)
->  	mlx5_destroy_flow_table(sd->tx_ft);
->  }
->  
-> -static int sd_secondary_create_alias_ft(struct mlx5_core_dev *secondary,
-> -					struct mlx5_core_dev *primary,
-> -					struct mlx5_flow_table *ft,
-> -					u32 *obj_id, u8 *alias_key)
-> +static int sd_create_alias_ft(struct mlx5_core_dev *dev,
-> +			      struct mlx5_core_dev *owner,
-> +			      struct mlx5_flow_table *ft,
-> +			      u32 *obj_id, u8 *alias_key)
->  {
->  	u32 aliased_object_id = (ft->type << FT_ID_FT_TYPE_OFFSET) | ft->id;
-> -	u16 vhca_id_to_be_accessed = MLX5_CAP_GEN(primary, vhca_id);
-> +	u16 vhca_id_to_be_accessed = MLX5_CAP_GEN(owner, vhca_id);
-
-[Severity: Low]
-This helper now also backs the exported RX alias API. It always uses the
-owner's HW vhca_id and leaves alias_attr.vhca_id_type at its default.
-
-The other in-tree user of the same FLOW_TABLE_ALIAS object,
-ipsec_fs_create_aliased_ft() in lib/ipsec_fs_roce.c, picks the SW
-vhca_id when firmware supports it:
-
-	if (MLX5_CAP_GEN_2(ibv_owner, sw_vhca_id_valid) &&
-	    MLX5_CAP_GEN(ibv_allowed, ft_alias_sw_vhca_id)) {
-		vhca_id_to_be_accessed = MLX5_CAP_GEN_2(ibv_owner, sw_vhca_id);
-		alias_attr.vhca_id_type = VHCA_ID_TYPE_SW;
-	} else {
-		...
-		if (MLX5_CAP_GEN_2(ibv_owner, sw_vhca_id_valid))
-			mlx5_core_warn(ibv_owner, "IPsec with migration isn't supported, ...");
-	}
-
-This behaviour comes unchanged from the SD TX alias code, and
-mlx5_sd_is_supported() limits SD to PFs, so it may not matter in
-practice.
-
-Should the generalized helper use the same SW/HW vhca_id selection? Or
-is the HW vhca_id always correct for the cross-PF RX case?
-
-[ ... ]
-
-> @@ -671,6 +671,74 @@ static void sd_secondary_destroy_alias_ft(struct mlx5_core_dev *secondary)
->  				   MLX5_GENERAL_OBJECT_TYPES_FLOW_TABLE_ALIAS);
->  }
->  
-
-[ ... ]
-
-> +/*
-> + * Firmware lets a table be opened to another vHCA only once, so call this once
-> + * per remote_ft. After a failure, remote_ft can't be aliased until recreated.
-> + */
-> +struct mlx5_flow_table *
-> +mlx5_create_dest_alias_ft(struct mlx5_flow_namespace *ns,
-> +			  struct mlx5_flow_table_attr *ft_attr,
-> +			  struct mlx5_flow_table *remote_ft, u32 *alias_id)
-> +{
-> +	struct mlx5_core_dev *remote = find_root(&remote_ft->node)->dev;
-
-[Severity: Low]
-What keeps remote_ft and the remote mlx5_core_dev alive while this runs?
-
-The function reads remote_ft->uid, ->type and ->id and sends two
-sleeping firmware commands to the remote device. It takes no reference
-or lock on the remote flow steering root (chain_lock or fs node
-refcount), and none on the peer device (devcom).
-
-The returned unmanaged table holds no reference on remote_ft either. A
-concurrent mlx5_destroy_flow_table(remote_ft) or a remote unload would
-leave a dangling alias.
-
-This matches the usual mlx5 fs rule that callers manage table lifetimes.
-ipsec_fs_roce handles it in its caller with
-mlx5_devcom_for_each_peer_begin().
-
-There is no in-tree caller yet. Could the serialization requirement for
-remote_ft be documented for users of this exported API?
-
-> +	struct mlx5_cmd_allow_other_vhca_access_attr allow_attr = {};
-> +	struct mlx5_core_dev *dev = find_root(&ns->node)->dev;
-> +	struct mlx5_flow_table_attr attr = *ft_attr;
-> +	struct mlx5_flow_table next_ft = {};
-> +	struct mlx5_flow_table *ft;
-> +	int err;
-> +
-> +	if (!ft_miss_alias_supported(dev) || !ft_miss_alias_supported(remote))
-> +		return ERR_PTR(-EOPNOTSUPP);
-> +
-> +	get_random_bytes(allow_attr.access_key, ACCESS_KEY_LEN);
-> +	allow_attr.uid = remote_ft->uid;
-> +	allow_attr.obj_type = MLX5_GENERAL_OBJECT_TYPES_FLOW_TABLE_ALIAS;
-> +	allow_attr.obj_id = (remote_ft->type << FT_ID_FT_TYPE_OFFSET) |
-> +			    remote_ft->id;
-> +	err = mlx5_cmd_allow_other_vhca_access(remote, &allow_attr);
-> +	if (err)
-> +		return ERR_PTR(err);
-
-[Severity: Low]
-The access key exists only in the stack-local allow_attr and is lost
-when the function returns. The comment above says firmware lets a table
-be opened only once.
-
-So after a failure here, or after mlx5_destroy_dest_alias_ft(),
-remote_ft can't be aliased again until it is recreated.
-mlx5_destroy_dest_alias_ft() can't undo the grant either, because there
-is no revoke opcode alongside MLX5_CMD_OP_ALLOW_OTHER_VHCA_ACCESS.
-
-Is this one-shot behaviour needed? Two existing paths keep the key:
-
-- The SD TX path opens primary_sd->tx_ft once and lets each secondary
-  create its own alias with the retained alias_key.
-- ipsec_fs_create_aliased_ft() keeps alias_key so it can recreate the
-  alias when from_event is set.
-
-Keeping the key per remote_ft would seem to allow recreating the alias
-here too.
-
-If the restriction stays, could it be mentioned at the declarations in
-include/linux/mlx5/fs.h and in the commit message? As exported, the
-create/destroy pair looks symmetric to external callers.
-
-> +
-> +	err = sd_create_alias_ft(dev, remote, remote_ft, alias_id,
-> +				 allow_attr.access_key);
-> +	if (err)
-> +		return ERR_PTR(err);
-> +
-> +	next_ft.id = *alias_id;
-> +	attr.next_ft = &next_ft;
-> +	attr.flags |= MLX5_FLOW_TABLE_UNMANAGED;
-> +	ft = mlx5_create_flow_table(ns, &attr);
-
-[Severity: Medium]
-Does this work when ns belongs to a root that uses SW or HW steering
-instead of firmware commands?
-
-next_ft here is a zeroed placeholder with only id set. The FW command
-backend uses next_ft->id as table_miss_id. The other backends read their
-own table pointers instead.
-
-In SMFS, mlx5_cmd_dr_create_flow_table()->set_miss_action():
-
-	next_tbl = next_ft ? next_ft->fs_dr_table.dr_table : NULL;
-	if (next_tbl) {
-		action = mlx5dr_action_create_dest_table(next_tbl);
-		...
-	}
-	...
-	err = mlx5dr_table_set_miss_action(ft->fs_dr_table.dr_table, action);
-
-In HMFS, mlx5_cmd_hws_create_flow_table()->mlx5_fs_set_ft_default_miss():
-
-	next_tbl = next_ft ? next_ft->fs_hws_table.hws_table : NULL;
-	err = mlx5hws_table_set_default_miss(ft->fs_hws_table.hws_table, next_tbl);
-
-Both backends get a NULL table, program no miss to the alias, and return
-success. Unmanaged tables are not termination tables, so
-mlx5_fs_cmd_is_fw_term_table() doesn't send them to the FW commands.
-
-In that case mlx5_create_dest_alias_ft() returns a valid table and
-alias_id, but the miss never reaches the remote PF's table. By then
-ALLOW_OTHER_VHCA_ACCESS has already been used on remote_ft.
-
-SMFS and HMFS are only installed on FDB roots through
-mlx5_flow_namespace_set_mode(). However, the commit message names
-steering anchors as a user, and mlx5_ib can create anchors as unmanaged
-tables on MLX5_FLOW_NAMESPACE_FDB_BYPASS.
-
-The same placeholder pattern in ipsec_fs_roce.c is only used on NIC
-namespaces, and those are always FW backed.
-
-Should mlx5_create_dest_alias_ft() reject namespaces whose root doesn't
-use the FW command backend?
-
-> +	if (IS_ERR(ft))
-> +		mlx5_cmd_alias_obj_destroy(dev, *alias_id,
-> +					   MLX5_GENERAL_OBJECT_TYPES_FLOW_TABLE_ALIAS);
-> +
-> +	return ft;
-> +}
-> +EXPORT_SYMBOL(mlx5_create_dest_alias_ft);
-> +
-> +void mlx5_destroy_dest_alias_ft(struct mlx5_flow_table *ft, u32 alias_id)
-> +{
-> +	struct mlx5_core_dev *dev = find_root(&ft->node)->dev;
-> +
-> +	mlx5_destroy_flow_table(ft);
-> +	mlx5_cmd_alias_obj_destroy(dev, alias_id,
-> +				   MLX5_GENERAL_OBJECT_TYPES_FLOW_TABLE_ALIAS);
-> +}
-> +EXPORT_SYMBOL(mlx5_destroy_dest_alias_ft);
-
-[Severity: Low]
-This isn't a bug, but nothing in the tree calls mlx5_create_dest_alias_ft()
-or mlx5_destroy_dest_alias_ft(), and the rest of the series doesn't add a
-caller. The commit message describes the users in the present tense:
-
-  With SD in RoCE LAG, the rules of a slave that are added on the master
-  use it to reach a table of the slave, and the steering anchors of a
-  slave use it to reach the anchor table on the master.
-
-Could the callers be posted with this patch? If not, could the commit
-message say where the users will come from, for example the mlx5-next or
-RDMA tree?
-
-Without the callers it is hard to check how they handle the
-once-per-remote_ft rule, the cleanup ordering, and serialization against
-the remote table.
-
-[ ... ]
-
+diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+index 62dedac69d8c..742c8de4f537 100644
+--- a/drivers/net/veth.c
++++ b/drivers/net/veth.c
+@@ -783,13 +783,22 @@ static void veth_xdp_get(struct xdp_buff *xdp)
+ static void veth_xdp_init_buff(struct xdp_buff *xdp,
+ 			       struct xdp_rxq_info *rxq, struct sk_buff *skb)
+ {
++	u32 headroom = skb_headroom(skb);
+ 	u32 frame_sz;
+ 
+ 	/* SKB "head" area always have tailroom for skb_shared_info */
+ 	frame_sz = skb_end_pointer(skb) - skb->head;
+ 	frame_sz += SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
++	/* A kmalloced head gets the headroom and at most the size of a
++	 * page_pool copy, so that veth_xdp_copy_head() keeps it linear.
++	 */
++	if (!skb->head_frag) {
++		frame_sz = min_t(u32, frame_sz - headroom + XDP_PACKET_HEADROOM,
++				 PAGE_SIZE);
++		headroom = XDP_PACKET_HEADROOM;
++	}
+ 	xdp_init_buff(xdp, frame_sz, rxq);
+-	xdp_prepare_buff(xdp, skb->head, skb_headroom(skb),
++	xdp_prepare_buff(xdp, skb->data - headroom, headroom,
+ 			 skb_headlen(skb), true);
+ 
+ 	if (skb_shinfo(skb)->nr_frags) {
+@@ -806,9 +815,11 @@ static int veth_convert_skb_to_xdp_buff(struct veth_rq *rq,
+ {
+ 	struct sk_buff *skb = *pskb;
+ 
+-	if (skb_shared(skb) || skb_head_is_locked(skb) ||
++	if (skb_shared(skb) || skb_cloned(skb) ||
+ 	    skb_is_nonlinear(skb) ||
+-	    skb_headroom(skb) < XDP_PACKET_HEADROOM) {
++	    skb_headroom(skb) < XDP_PACKET_HEADROOM ||
++	    (!skb->head_frag && skb_headlen(skb) >
++	     SKB_WITH_OVERHEAD(PAGE_SIZE - XDP_PACKET_HEADROOM))) {
+ 		if (skb_pp_cow_data(rq->page_pool, pskb, XDP_PACKET_HEADROOM))
+ 			goto drop;
+ 
+@@ -826,6 +837,29 @@ static int veth_convert_skb_to_xdp_buff(struct veth_rq *rq,
+ 	return -ENOMEM;
+ }
+ 
++/* An xdp_frame holds a page reference on the head, so copy a kmalloced
++ * head into the page_pool, with the changes made by the program.
++ */
++static int veth_xdp_copy_head(struct veth_rq *rq, struct xdp_buff *xdp,
++			      struct sk_buff **pskb)
++{
++	u32 headroom = xdp->data_meta - xdp->data_hard_start;
++	u32 metalen = xdp->data - xdp->data_meta;
++	struct sk_buff *skb = *pskb;
++
++	/* skb->data_len is 0, see veth_convert_skb_to_xdp_buff() */
++	skb->data = xdp->data_meta;
++	skb->len = xdp->data_end - xdp->data_meta;
++	skb_set_tail_pointer(skb, skb->len);
++	if (skb_pp_cow_data(rq->page_pool, pskb, headroom))
++		return -ENOMEM;
++
++	veth_xdp_init_buff(xdp, xdp->rxq, *pskb);
++	xdp->data += metalen;
++
++	return 0;
++}
++
+ static struct sk_buff *veth_xdp_rcv_skb(struct veth_rq *rq,
+ 					struct sk_buff *skb,
+ 					struct veth_xdp_tx_bq *bq,
+@@ -857,6 +891,12 @@ static struct sk_buff *veth_xdp_rcv_skb(struct veth_rq *rq,
+ 
+ 	act = bpf_prog_run_xdp(xdp_prog, xdp);
+ 
++	if ((act == XDP_TX || act == XDP_REDIRECT) && skb_head_is_locked(skb) &&
++	    veth_xdp_copy_head(rq, xdp, &skb)) {
++		trace_xdp_exception(rq->dev, xdp_prog, act);
++		goto drop;
++	}
++
+ 	switch (act) {
+ 	case XDP_PASS:
+ 		break;
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215084011.817099-1-tariqt%40nvidia.com
+2.56.0
+
