@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452033;
-	b=rHzno+u/j7s7gXWFqLnmyJmDwLghfJAFek688M/A+McA5Mdt/AIwOPYsbOrdruzKrd3d
-	 ZRLHzOpUp3S9Ve4rjviKmwWT5DZvUfrJixGGxBH7q9cbuA8f4oBCg0FOSFMEybjwo0OER
-	 N/NrhGzFLnqX4/NAAA4QNEipQhQfx5RxJJfAxLGY12czUQ7/x5AaPDINGSrKRjMK2c9sG
-	 UWtvYoBTXA4QGPGdEQkK7RVPJo0Jf7mm1cHYRh5LiE6Dihq9Fzt4xziBpSgzksmOqurRa
-	 v68qF5Cpxa6t5ABMUbJ9JJodFZDqru7gFoAxKF0RC6AFoBMp5jlGZZ7eqfovb+cDxUg==
+	t=1797452040;
+	b=vTCMQxCymUmi+fbh3DN+/XZhVPIm8Ls2iau2BwdjUt8phv6vdhM/GajzsJfA+WPfBxtK
+	 RVChr6tt2yoaHA1u5tU9swxxDn3+6742rwlajNv2ZLt7UuOntM2LnNcU8m72G4F+3wS/r
+	 V/NSFfXFwkp7ePqEjCh1vH7mTyyBe4e258EXo+NrZru3oXsURjjV1z/JQWRgT37DzxM5B
+	 6TscH/2MXieGyu6NUmurmYFMAYpgI1LTvXexadiHIQNLd+6/3Ep34abHMJUkeiXfK1Ac9
+	 bKTUHQ6jmGO3ZWkz2DUNr5BKJyrImpoHWbG8WcJyDchhbWCUD1gxQBpDb9093zwMeaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452040;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=QOiPcNE3vkNU6WQcAQwUxkH6BQbo0heBAjiXcJDwxcc=;
-	b=HmAm7SKb45AA35S9COnqN9PSGmf8DxH5oxXOxItinXIp71VyF6uiTFOHeIv9K77rOS0O
-	 soNoJOl3ur1ZtzNgwRWyfeaCTYbLtfw8AkV+noWvGtPtg3LZGNYCA/e5zf6JyvoGTg40F
-	 hY+DrKNcikICwUKD9OjU7T1vtup6jDAMRxj0tUKtzS1ayWz9l5PpskS5DRxODm3Gx4QqG
-	 +4Ul+PcKkDza6V44Z4AI+3wmq5fg3w+jTRypRz5aF7hZ3coXKsOpz1VTotw7LxR3b7Isk
-	 GwpJkCyI6shVk6xYtWksALopSvtXF9klvpFY0pdSOQxk68vMI9yt+t/fNH16dkxolXw==
+	bh=7xpIbVI3Yp/hbf+y3CwivzLc93XF1pNtxfMA0PlG5oI=;
+	b=lbpxu8CYkER2P+1WyyQwUzkFro5Zt6/o7U2IbJqUSM7+xV99hyIyNBAt8ohkjJFQzqmV
+	 oPr1tjkJkcYyW057LCwkgNN2vzILQ+L+AvYJvH4rZTfp4kRjf4uUCxRghO9jfWutJAog/
+	 OqHB+PI31AE58oxlPAiAkhNz8LmCxv5wSgpd+JxFAgqoD2kdc8fljmwnARy3JLo6U2Jy9
+	 qCZteLl5z/0qMJ915nD2T646einnQrdfX5HJ2c9jZgKwNV6uA98v0aE0usLCaR8Sj1XOJ
+	 rqd3Q2+qxXcqArY/xSx7KmUmPiMBuLwbBPgtwXQV/X7EqhxlkYQZJttXWFMSqPGwoMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EIY8zv10;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="m81/qkhi";
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98578606A6A0
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 20:13:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98578606A6A0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC9ED606A6A1
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 20:13:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC9ED606A6A1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EIY8zv10
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so1168398b3a.2
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 12:13:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m81/qkhi
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so1657533a91.0
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 12:13:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797452031; x=1798056831; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797452034; x=1798056834; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QOiPcNE3vkNU6WQcAQwUxkH6BQbo0heBAjiXcJDwxcc=;
-        b=EIY8zv10DYEXy/qBpFk0XTcAodqCHUGWBuYzgaj6rN82vgmQHhdodK4yEDwBYxdclK
-         8pEqhnFBDzvdzpP+30RBKADVVfmYLikFbFfIPCM/G4Ba3FJYPJJvr2fcseoGyL8g3/z8
-         vegbHu4UkkP8pNzzyds2m/K7G9cP33tay5jmaYepYiF1+U6DxGNowzHpyVg+Qvv2pDML
-         h6FRcJP9vONnIC9iIQ3dKGdC4ItuMSbj/PUoDVdTGW1d6E2pUVAUpueekB/h4pmMuzDz
-         T7b0oCZijo8wO+Axwqb4NobrRQhVaeTujE7X8u6whdNuQY4kEajLjLIxkPL2Ms4a+joH
-         svuA==
+        bh=7xpIbVI3Yp/hbf+y3CwivzLc93XF1pNtxfMA0PlG5oI=;
+        b=m81/qkhi8lXSe5gponb05RnzITA9W08kv0gLDeOTEPgpcR2gatlvhQufRDI+smJp3j
+         of46SHxvQMV/Nn2seYz5GX2X+oQldjhROaA3mPjLj6aD2Lhj+dzwWh3NtFjb+I8KvseR
+         EU9vHyO0DXYtJpzCzxEgLehjzEyP3ma6NfF1GOwX4LmaRJko8VU9ONvWGNCe7uqRtKXK
+         NhyaNErYVA0I9Gw1JiwkI4XKQXimiy8XVpkncVvQw6LL9e4rer61cq6YBGclw31tLSQx
+         FizMjbIxO0irylvluKL5owhmOZyeAL6UJMhcIA4Sb+u2YAP2yPfhadCU6ZqdbgQ/3RgE
+         Fndw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797452031; x=1798056831;
+        d=1e100.net; s=20260707; t=1797452034; x=1798056834;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QOiPcNE3vkNU6WQcAQwUxkH6BQbo0heBAjiXcJDwxcc=;
-        b=ciGi/suKWvXMLl/FVfjU6uQssnlnc4JYdtfkFwcxhujlOZEMgZZ8VfP+wXAh47DsIc
-         IAiet9jGCXkosGHHT7EVNWvRdLGA0xZ0BbC1rEsj6qPWRXQV1yiPkqkvZq1oYtB06XiH
-         3Lyik7rVOaawg2iw7w8jWml3mDiVYuU0DSssSepPdQpbCzARQMuZr9GShjtdxvFBBhfR
-         BtKv820pi399xXduOr/gh1Bbh8WGEOEU/RaF3kMRUme+mBWpGJrEJ5nW9S6d8EAgtufZ
-         jbR5pa8HvqZYtpxcxtTzpnTullvqz4QqPt0e5Bw7SlXxHpHGmAzSn496L+4zmYxTQGdj
-         xBcg==
-X-Gm-Message-State: AB4q+uFjOWwPZYdPaSKeq/pkGQmyYWZzlZy5FVzKHfDgRsFc98CdllWu
-	Guk7e5wXaARovs8MuWpp7clYw//pwLzYNYW60p5cI6ysm4C471YY1iYGcm7sgg==
-X-Gm-Gg: AZFdTZcvnk5ViHcfOKtjV7zMDZ3pnJx7vXROMfRUUAbQkunCda2CBu5X9G6nvRt8AKI
-	KLMLBfrJI/kHHP2kkfMUY2K04vZAyVXx/6o59C0et7nHJ5cLop4RyRcw2fQKAy/d0h3Ca28MsIY
-	HsWnjYd9pkh7vgtY1C01Zc84q7J4yfm7fLuiMWWTsqjQiMxxb4CYjMvgnY/QP1DaYMk0lwVo8Et
-	R940Fi/QK8Cv95QXAAyyFrET0aw9rVTcSxjUIPNanQJzKwgHWjClBKMK3ssilAM1n8gIkg33533
-	LXLgO+8DzQQ5FH3zvv60XFgkj6mZU6DEIQOtpNLecMJP6sCu5saGfIpXd5Zv5NMGlgwE2qNYRay
-	uDP+aafIuYgOYGv2oMceIeD/+BFKaUmo0WxcikRx1Nv1Ci4OMcW+7768LVtTjXWrPPixnu1RSSe
-	A7g7OwhLnFx2ZDsKICMUUHU2MiiVexLQ0KBQSq42ZszkCR2nLa8yVREyCDo3S8e1ty1Un+7NZF6
-	24IZQaWFtzBgaFis2g3mKW7uvfl5EqokvYhQ/Q2FmvY0j5Lhv0reEXUtgVbuhpRF4YuV1WTAsW7
-	mmdzrsyskHUklgCE80yoGb4nOSQ3g0rGjsUpEJM8pBd4gO40fZscW0u/pzAv2CHklLwYvRJgu/N
-	+Ig==
-X-Received: by 2002:a05:6a00:2ea1:b0:8e3:d19b:c857 with SMTP id d2e1a72fcca58-8f08e079ebdmr3247875b3a.58.1797452030616;
-        Wed, 16 Dec 2026 12:13:50 -0800 (PST)
+        bh=7xpIbVI3Yp/hbf+y3CwivzLc93XF1pNtxfMA0PlG5oI=;
+        b=J8cUikJ3wbCy31dPRowIapDCB/8MtUvqNtqLHbyL2GulpcNc+vFZQKgixZ3SxgAYyw
+         hlQiI+nFwhMyFuyO1ISx6ZdHFe0bd+4I70tucUvFEqUE2jeohC1RlzzCdlXdGrdd2N/D
+         t2jKEtTT81/zB87VNOALl0QWAoyYc0w70hB1MWIBYcjVY3c5tyiRubKQvHlrd4QsDB6g
+         5xGrJ4igSrcGv3TZsNezSRkMmn8cERMbx1vGaK8Dozgq0K7FCESsW5rEGw7nEsW+vkeE
+         /8fbt4oGJcr+UiJYuhxTYugWtPtlMgCdL6VadJVhLhFUVv0VLlj4/ZxQC7XLq7dotMZD
+         L7+Q==
+X-Gm-Message-State: AB4q+uExe1Z6TNBmemf909bZmJ/xOwW/uOyl/uKF+rRkEuYTywzZo2/L
+	te4H+90mWbHWF/aTp/uA3TzHNWlBT/eJW3+CmGNrIj5wVuc8eR3rO2ovk2d45g==
+X-Gm-Gg: AZFdTZfHds8BAoCUxCZnLHoHS1jUOc+WeLQSnNrszoq0TegbFvKiA3n53NJkInY4oqJ
+	jGm8Fy9kln5vkgrfchFFe/IOv8MP2QDIN30l/YXuX64uzEIwRkwXG0QGzIWq/sWmi8hq1Jio2ie
+	GaoDk0JhNX9LM2aWMqTrXSQN+G1NhI2CiO7CPNOyNuzbiqmihHtDKXzCSyNZDeW7vXt0uc+Dj9O
+	gavYqjaSoIPjSdCAbewg3KB7Ll3etuQiDZTriWtXGKxWWbfvTrR/BrCF1C6/FeKRPMOJs5eeA0A
+	GzmR9s5+cyZtHNx4SCoDWsqHUOsNoLUDDiQm+mQ+NKWeupaDpMmVMWGM8mpA6FpmHtzxT/buKiu
+	12clor9YOL5O6Eg2ltbt9eUUZSvUvxC3lE4pDh3xc8hCVL6cUa61IilkWDtkQLvq7aN0M9gScmn
+	ziu6j04tCFrt1pc2Kxxq7I1uqBqUuHCHDMOpJgBABDBy+09lWptBUSj18E8558d301x4+RV5y1V
+	/lCo0fixNnWFK8WMRn37xWdPqd9G4/O5gEc5rAKkULROZlZIfZsyZ0mSTcaCdCGhboglPFXGo5F
+	ONbY9MRo8gZofRhnwb/AzBjBKWgmzxMA7daDd9GHLO9cuA/kjNLQFZxAZDTNeS1xcj9bzAK12Do
+	qjls=
+X-Received: by 2002:a17:90b:384d:b0:3b4:1934:721a with SMTP id 98e67ed59e1d1-3b9461a59f9mr4020155a91.60.1797452033984;
+        Wed, 16 Dec 2026 12:13:53 -0800 (PST)
 Received: from d.home.yangfl.dn42 ([2a09:bac5:661e:3050::4d0:31])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a2b180dsm6058470b3a.43.2026.12.16.12.13.47
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a2b180dsm6058470b3a.43.2026.12.16.12.13.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 12:13:50 -0800 (PST)
+        Wed, 16 Dec 2026 12:13:53 -0800 (PST)
 From: David Yang <mmyangfl@gmail.com>
 To: netdev@vger.kernel.org
 Cc: David Yang <mmyangfl@gmail.com>,
@@ -94,9 +94,9 @@ Cc: David Yang <mmyangfl@gmail.com>,
 	Ajit Kumar Khaparde <ajit.khaparde@broadcom.com>,
 	Nikolay Aleksandrov <razor@blackwall.org>,
 	Jason Xing <kerneljasonxing@gmail.com>
-Subject: [PATCH net v2 1/2] bng_en: Linearize TX SKB if the fragments exceed the max
-Date: Thu, 17 Dec 2026 04:13:00 +0800
-Message-ID: <20261216201304.3185090-2-mmyangfl@gmail.com>
+Subject: [PATCH net v2 2/2] net: hix5hd2_gmac: linearize TX SKB if the fragments exceed the max
+Date: Thu, 17 Dec 2026 04:13:01 +0800
+Message-ID: <20261216201304.3185090-3-mmyangfl@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216201304.3185090-1-mmyangfl@gmail.com>
 References: <20261216201304.3185090-1-mmyangfl@gmail.com>
@@ -111,55 +111,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ndo_features_check is not called for every skb that reaches
-ndo_start_xmit, and skbs produced by software GSO segmentation are not
-checked again. An skb with more than TX_MAX_FRAGS fragments gets its BD
-count silently truncated modulo 32, so the chip consumes fewer
-descriptors than the driver recorded and the completion accounting
-diverges.
+The chip supports at most SG_MAX_SKB_FRAGS (17) fragments in one skb.
+With CONFIG_MAX_SKB_FRAGS introduced, an skb that carries more fragments
+than SG_MAX_SKB_FRAGS + 1 goes straight to the driver unchecked and
+writes past desc->frags[] in hix5hd2_fill_sg_desc().
 
 Mirror commit b91e82129400 ("bnxt_en: Linearize TX SKB if the fragments
 exceed the max"): If skb_shinfo(skb)->nr_frags exceeds what the chip can
-support, linearize the SKB and warn once to let the user know. Drop the
-SG check in ndo_features_check() as xmit will take care of it.
+support, linearize the SKB.
 
-Fixes: bd5ad9c052c8 ("bng_en: Add TX support")
+Fixes: 3948b05950fd ("net: introduce a config option to tweak MAX_SKB_FRAGS")
 Signed-off-by: David Yang <mmyangfl@gmail.com>
 ---
- drivers/net/ethernet/broadcom/bnge/bnge_txrx.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ drivers/net/ethernet/hisilicon/hix5hd2_gmac.c | 25 +++++++++++--------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_txrx.c b/drivers/net/ethernet/broadcom/bnge/bnge_txrx.c
-index 472b02cc43b3..a97039b5507d 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_txrx.c
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_txrx.c
-@@ -1479,6 +1479,15 @@ netdev_tx_t bnge_start_xmit(struct sk_buff *skb, struct net_device *dev)
- 	txr = &bn->tx_ring[bn->tx_ring_map[i]];
- 	prod = txr->tx_prod;
+diff --git a/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c b/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c
+index 12a5657653f8..b8bc4e9cfd78 100644
+--- a/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c
++++ b/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c
+@@ -743,6 +743,12 @@ static netdev_tx_t hix5hd2_net_xmit(struct sk_buff *skb, struct net_device *dev)
+ 	u32 cmd;
+ 	int ret;
  
-+#if (MAX_SKB_FRAGS > TX_MAX_FRAGS)
-+	if (skb_shinfo(skb)->nr_frags > TX_MAX_FRAGS) {
-+		netdev_warn_once(dev, "SKB has too many (%d) fragments, max supported is %d.  SKB will be linearized.\n",
-+				 skb_shinfo(skb)->nr_frags, TX_MAX_FRAGS);
++#if (MAX_SKB_FRAGS > SG_MAX_SKB_FRAGS)
++	if (skb_shinfo(skb)->nr_frags > SG_MAX_SKB_FRAGS)
 +		if (skb_linearize(skb))
-+			goto tx_free;
-+	}
++			goto drop;
 +#endif
 +
- 	free_size = bnge_tx_avail(bn, txr);
- 	if (unlikely(free_size < skb_shinfo(skb)->nr_frags + 2)) {
- 		/* We must have raced with NAPI cleanup */
-@@ -1651,10 +1660,6 @@ netdev_features_t bnge_features_check(struct sk_buff *skb,
- 	u32 len;
+ 	/* software write pointer */
+ 	pos = dma_cnt(readl_relaxed(priv->base + TX_BQ_WR_ADDR));
+ 	if (unlikely(priv->tx_skb[pos])) {
+@@ -759,20 +765,14 @@ static netdev_tx_t hix5hd2_net_xmit(struct sk_buff *skb, struct net_device *dev)
  
- 	features = vlan_features_check(skb, features);
--#if (MAX_SKB_FRAGS > TX_MAX_FRAGS)
--	if (skb_shinfo(skb)->nr_frags > TX_MAX_FRAGS)
--		features &= ~NETIF_F_SG;
--#endif
+ 	if (skb_shinfo(skb)->nr_frags) {
+ 		ret = hix5hd2_fill_sg_desc(priv, skb, pos);
+-		if (unlikely(ret)) {
+-			dev_kfree_skb_any(skb);
+-			dev->stats.tx_dropped++;
+-			return NETDEV_TX_OK;
+-		}
++		if (unlikely(ret))
++			goto drop;
+ 		addr = priv->tx_ring.phys_addr + pos * sizeof(struct sg_desc);
+ 	} else {
+ 		addr = dma_map_single(priv->dev, skb->data, skb->len,
+ 				      DMA_TO_DEVICE);
+-		if (unlikely(dma_mapping_error(priv->dev, addr))) {
+-			dev_kfree_skb_any(skb);
+-			dev->stats.tx_dropped++;
+-			return NETDEV_TX_OK;
+-		}
++		if (unlikely(dma_mapping_error(priv->dev, addr)))
++			goto drop;
+ 	}
+ 	desc->buff_addr = cpu_to_le32(addr);
  
- 	if (skb_is_gso(skb))
- 		len = bnge_get_gso_hdr_len(skb) + skb_shinfo(skb)->gso_size;
+@@ -790,6 +790,11 @@ static netdev_tx_t hix5hd2_net_xmit(struct sk_buff *skb, struct net_device *dev)
+ 	netdev_sent_queue(dev, skb->len);
+ 
+ 	return NETDEV_TX_OK;
++
++drop:
++	dev_kfree_skb_any(skb);
++	dev->stats.tx_dropped++;
++	return NETDEV_TX_OK;
+ }
+ 
+ static void hix5hd2_free_dma_desc_rings(struct hix5hd2_priv *priv)
 -- 
 2.53.0
 
