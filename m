@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797464238;
-	b=0PzGbBm+xXySyuSJO9EaOUYGlSCwutWrfttWWPuejssAbhjMTXBztZ52FQXDnmtOSt9I
-	 5X1tMCT5BPLHZzxkkUFCsYe/cTZgZZnQfvtAUum5j+gsnJCpaMrJG7/DIeN7MANDnCs5O
-	 Jups3ocT8cDM529L68LbnOR27i17AGkytOgh5lslE/V79fuqIfXAYMqDuOyUvf3KBxfKD
-	 zanS4VUfFFd90vD/svdGSkjW0frdZIq5I4Zzwb3i14Ud+UPZgBOfT5hLophufIvQ39Qok
-	 dpdMKX7AAgs5l6DetWTrwBZbWoSDZoU0WPMuwdimJqqTnmAb/kcXRPv75yjKjs353cA==
+	t=1797464240;
+	b=dI0wayhY8hsF0DAaQ3aWgvEAJsrZiPlowSi3uU7TumfuVjvbzDSETMfJY67LKXU6jliy
+	 mozcZVM7e7X1kPSYF4PxPHmIzH0QplVd7sekqanftUfjYXSH3jrveERuDXIq2aDdOkXh0
+	 4BNcy/85r31Vqn0YdtBOYDdNm4rQjkRPvVO1plUmezNOMFgr757n6HwskMfraGbvHiDW2
+	 EM7fOgkMI5rPKbbeHkUOYue71enm6cWZL3c4WEqmJANDuW85KfhrVEbGgIE4YLk+Xriqv
+	 i1nq7QKnnquNyvjwfgLOPb5/Jbk1HTG2EOlDNeORrzvQHY26rzc+VfBLWfzmNgF5trA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797464238;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797464240;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=sh6n8Rym5uBR+wXL0hgEcQcQv8q5lpxImnSBc2kJjM8=;
-	b=QUpJX6ojVkfxtkPT/6Me4M9o3Mm4SCe9m/7DG8XFrDbxk/eXV+sRwfisT4b0H1FVLcsp
-	 lsIUNZyba6X0kwMPGAPfUrxW8TTz4KlWPzeVrWDCJa6XemBPA32E6/Veqvwh6iNtCZyC/
-	 Qoir69596MsGiIrguGXdf+nNNhQTqxIgrTU6WoQY3ImiETv/iyC/KsysiJgKmbCglfluI
-	 86/NMd82QilOUEw+/qaF5nNgQYFxFUts81hE0cOgmQWxA8a4oG1zwmaXGQMS4rcBAZM/M
-	 KDYjchyJFPJRZNauu/plO5cm6BcEKZ5O7pzg5U3YBsRJV5+U9DtjIvZvcwK76dMmclQ==
+	bh=CapQr4UzS/4VyNaflMV9xZ4flzwpMrrTepEmaMb9pcY=;
+	b=oUJLk/o0h3pSsMcXpV6vYEmWbGfIAjWtZFHQqy0pkb0OWnmWsvCsAUldCqpHyHiU0PKv
+	 htR1Hme4hnmGH/2TBQiMhirqKNUUbfLFCkAsKl6WHN9wj+13IHdh+YXcjDZ5sCEOJUteU
+	 6GtCGeFGaArwjllIukZXqeVyr7s6u+2aM/ulpmpnG7MNL1oBCBVjc9Y+lQFSZJSfCzLX6
+	 9ydIsehF1J5khe0fddyEbAX834AuvgFWYdTOE5brRRUcX2GIhlQBsVbIL7vWrcet/b631
+	 0PNI8ZgL1DuP+9+nusqK6qwWbbk9YfDnHP42tGCkcbF4iS+0eBQHsHXt7Fjw3iQoGcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X7zp6y0R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3scSYK5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F82C606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 23:37:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01167606A32C
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 23:37:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X7zp6y0R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E442F1F00936;
-	Wed, 16 Dec 2026 23:37:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3scSYK5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09EC91F00936;
+	Wed, 16 Dec 2026 23:37:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797464238;
-	bh=sh6n8Rym5uBR+wXL0hgEcQcQv8q5lpxImnSBc2kJjM8=;
+	s=k20260515; t=1797464239;
+	bh=CapQr4UzS/4VyNaflMV9xZ4flzwpMrrTepEmaMb9pcY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=X7zp6y0RQIPhIqRz90OPCV9au8ERdsmHp87WGDHCOpWNlRyKNYE8fULyv9Jke8fBE
-	 iBWZ7uYTElK/mUuUXZXjAEC7XHHRylIs9gwbV+lVTI92FjUPKzE/2MZEZWUglcHe8w
-	 7mO63zN0uukqMAixWJltfbmz2WmO4gpaI84AY7/4FQQKn6N/5X/xsnsoIvyx+1vLIG
-	 Ct9qcXpT+Wp0296wZ7UchhWnCId8e3Kyxh8AZyHwM3VIM/P6iuOotfZnfd1dNNcDwz
-	 g9kQeGFL30toziVyC5oE7ZGFeQLQNlBnp3DA8fh5fQ8phDa3olupKSCZi8v3F60tmc
-	 kW7R7G20n9LFw==
-Subject: Re: [PATCH net-next 1/2] net: phy: mscc: don't disable polarity
- correction in forced mdi modes
+	b=f3scSYK553fm/o2CIstbx4fpoFwasxTPCnM6FdJri28cEqhNQW/Jq3TMJoKm4VyXW
+	 /CYrSsZWoRRER2oiy4cuPyOIg/ZWwwJxDuxfWlPytt5nRAbfjE0YJJ5BYRTZnIlDM9
+	 Wyj+7QBOHmQZN7tIVKQRBpAKIMvMiua/8UHYaBLFRKTXATu4bg1fWy9uG3PQZNH+Vz
+	 SWw7KOPX5AoWJxZ9GUpiQVpTZyAWBi4A7zByi9Evt+4qQ7BJcp+L8f2hhaTP5aZuI1
+	 o6c2mud6A/doZ/GQaPEnRS1bg29nvTYKhQcRapvAD7Ed15bEXl70W+1MeTlHWQrUXc
+	 YgCnUZGhwF1jA==
+Subject: Re: [PATCH net-next 2/2] net: phy: vitesse: don't disable polarity
+ correction in forced mdi mode
 From: netdev-bot+sashiko@kernel.org
 To: josua@solid-run.com
 Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  netdev@vger.kernel.org, paweldembicki@gmail.com
-Date: Wed, 16 Dec 2026 23:37:17 +0000
-Message-ID: <179746423748.3147.12737221103205365881@kernel.org>
-In-Reply-To: <20261214-phy-mscc-mdix-v1-1-244db579f20c@solid-run.com>
-References: <20261214-phy-mscc-mdix-v1-1-244db579f20c@solid-run.com>
-X-sashiko-severity: Medium
+Date: Wed, 16 Dec 2026 23:37:18 +0000
+Message-ID: <179746423858.3147.11744084016094360899@kernel.org>
+In-Reply-To: <20261214-phy-mscc-mdix-v1-2-244db579f20c@solid-run.com>
+References: <20261214-phy-mscc-mdix-v1-2-244db579f20c@solid-run.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,97 +64,73 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch also removes DISABLE_POLARITY_CORR_MASK from the
-  auto-MDIX (else) branch of vsc85xx_mdix_set().
-- [Low] The commit fixes a user-visible bug but has no Fixes: tag (and no
-  stable Cc).
+- [Low] The commit fixes a bug from cf740e3cc761 ("net: phy: vitesse:
+  implement MDI-X configuration in vsc73xx", Aug 2024) but has no Fixes:…
 
 --
 
-net: phy: mscc: don't disable polarity correction in forced mdi modes
+net: phy: vitesse: don't disable polarity correction in forced mdi mode
 
-This patch removes DISABLE_POLARITY_CORR_MASK from both branches of
-vsc85xx_mdix_set(). Polarity correction then no longer depends on the
-MDI-X setting. The goal is to keep the link working in forced MDI or
-MDI-X mode when the link partner has inverted polarity within a pair.
+This commit removes MII_VSC73XX_PBC_POL_INV_DIS from vsc73xx_mdix_set().
+After the change, selecting forced MDI mode no longer disables in-pair
+polarity correction on the VSC73xx PHYs.
 
-> diff --git a/drivers/net/phy/mscc/mscc_main.c b/drivers/net/phy/mscc/mscc_main.c
-> index e8b0f64377955..95ff53b531526 100644
-> --- a/drivers/net/phy/mscc/mscc_main.c
-> +++ b/drivers/net/phy/mscc/mscc_main.c
-> @@ -231,11 +231,9 @@ static int vsc85xx_mdix_set(struct phy_device *phydev, u8 mdix)
->  	reg_val = phy_read(phydev, MSCC_PHY_BYPASS_CONTROL);
->  	if (mdix == ETH_TP_MDI || mdix == ETH_TP_MDI_X) {
->  		reg_val |= (DISABLE_PAIR_SWAP_CORR_MASK |
-> -			    DISABLE_POLARITY_CORR_MASK  |
->  			    DISABLE_HP_AUTO_MDIX_MASK);
+> Polarity correction and MDI-X are distinct features. MDI-X swaps pairs
+> to correct for straight or crossover ethernet cables. Polarity
+> correction swaps the polarity within a pair, which is permitted for
+> 1000BASE-T.
+>
+> Drop the polarity correction bit from vsc73xx_mdix_set so that it is
+> unaffected by the MDI-X setting.
+>
+> This change was only compile-tested.
+>
+> Assisted-by: LLM
+> Signed-off-by: Josua Mayer <josua@solid-run.com>
 
 [Severity: Low]
-The commit message describes a broken link in forced MDI or MDI-X mode,
-but there is no Fixes: tag.
+Should this patch carry a Fixes: tag?
 
-Both DISABLE_POLARITY_CORR_MASK lines in vsc85xx_mdix_set() came from the
-commit that added this function. vsc85xx_config_aneg() reaches it with
-phydev->mdix_ctrl, so anyone who forces MDI or MDI-X through ethtool hits
-this path.
+The POL_INV_DIS handling in vsc73xx_mdix_set() was added by commit
+cf740e3cc761 ("net: phy: vitesse: implement MDI-X configuration in
+vsc73xx"):
 
-Should this carry the following tag so stable trees can pick it up?
-
-Fixes: 233275ecf3c1 ("net: phy: Add mdi(x) support in Microsemi PHYs driver")
-
->  	} else {
->  		reg_val &= ~(DISABLE_PAIR_SWAP_CORR_MASK |
-> -			     DISABLE_POLARITY_CORR_MASK  |
->  			     DISABLE_HP_AUTO_MDIX_MASK);
->  	}
-
-[Severity: Medium]
-This hunk also changes the auto-MDIX path. Before the patch, auto mode
-cleared bit 4 of MSCC_PHY_BYPASS_CONTROL, which made sure polarity
-correction was on. With this change, does any code in the driver still
-clear that bit?
-
-After this patch DISABLE_POLARITY_CORR_MASK in mscc.h has no users. The
-only other writer of this register is a read-modify-write that just sets
-PARALLEL_DET_IGNORE_ADVERTISED:
-
-drivers/net/phy/mscc/mscc_main.c:vsc8584_config_pre_init() {
+drivers/net/phy/vitesse.c:vsc73xx_mdix_set() {
     ...
-	reg = phy_base_read(phydev,  MSCC_PHY_BYPASS_CONTROL);
-	reg |= PARALLEL_DET_IGNORE_ADVERTISED;
-	phy_base_write(phydev, MSCC_PHY_BYPASS_CONTROL, reg);
+	case ETH_TP_MDI:
+		val |= MII_VSC73XX_PBC_FOR_SPD_AUTO_MDIX_DIS |
+		       MII_VSC73XX_PBC_PAIR_SWAP_DIS |
+		       MII_VSC73XX_PBC_POL_INV_DIS;
     ...
 }
 
-The accesses in mscc_ptp.c read the register and write the same value
-back.
+vsc73xx_config_aneg() calls vsc73xx_mdix_set(phydev, phydev->mdix_ctrl).
+On kernels that carry cf740e3cc761, running "ethtool -s <port> mdix off"
+on a VSC7385/7388/7395/7398 PHY therefore turns off in-pair polarity
+correction. A 10BASE-T or 1000BASE-T link with an inverted pair would then
+fail to come up.
 
-The bit could already be set when the driver binds. A bootloader or
-firmware could have set it. So could an older kernel that forced MDI or
-MDI-X before a kexec or warm reboot.
+Could the commit message also describe what users see? The sibling patch
+"net: phy: mscc: don't disable polarity correction in forced mdi modes"
+puts it this way:
 
-If the bit also survives genphy_soft_reset(), polarity correction stays
-disabled in every mode, including auto. The link would then fail against
-a partner with inverted polarity. Before this patch, auto mode recovered
-from that state.
+  This breaks the link in forced MDI or MDI-X mode when the link partner
+  has inverted polarity within a pair.
 
-The commit message only mentions forced modes. Would it be more robust
-to always clear DISABLE_POLARITY_CORR_MASK in vsc85xx_mdix_set(), which
-turns polarity correction on regardless of the MDI-X setting, rather
-than never touching the bit?
+Without a tag or an impact statement, this patch reads more like a cleanup
+than a fix for a link failure, and it may not get backported to stable.
+Perhaps something like:
 
->  	rc = phy_write(phydev, MSCC_PHY_BYPASS_CONTROL, reg_val);
+  Fixes: cf740e3cc761 ("net: phy: vitesse: implement MDI-X configuration in vsc73xx")
+
+along with one sentence about the forced MDI link failure. The mscc patch
+doesn't have a Fixes: tag either.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-phy-mscc-mdix-v1-0-244db579f20c%40solid-run.com
