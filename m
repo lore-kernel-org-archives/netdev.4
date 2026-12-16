@@ -1,60 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412189;
-	b=y89u/dzQt4wwGV8i6ZZO5cCemYjDG01g+SUbPLpIFWJsB1yvRbL0Bu7YEXhSfsdSYITG
-	 Y1YfVK3jK3+XBUpHR5R73ZxGdNm24jV8FLfH7bEvxxd3o5KtbUSeLcwKw1ZPiTmsOy6jt
-	 D3fmGI1oW/ikfcBYDPbT6lc2tld/uY0G+uMa2UrmA2cO5tvWuce06TEsXaiCPRVflsVeO
-	 1xw9Lgf1RU4aBW3UAAwRmjD7Ktq9EWR6q5EWSca24MJQfTHGCWgNbeAxNkZNXZcuTkYy2
-	 ysYmG9C4w0sOhXQEfvksFQI35NTFINlm9uYOsuswdWtlY+DbxbnWtEXoo4TYFuNyt6A==
+	t=1797412194;
+	b=Dspjdgg2/q/g2hh9gEFI+DZfd2b+9sjwFtxrmnuUVdc5rSh+zyondUlhyRJJdGs/m4QL
+	 T9RxZdZsiO3xGVMsjPH7xkD0XcrYVfTTXZk8FMAcmwEGMuLJFCMDJvox8ZEspdOfizgVP
+	 V7hB3sUztIxZfWT1MjIcDnu0z5nZykIIeT1P2pl9IlvPltqOnGvIJUaaPsEHKaBd9OnjN
+	 ZCM452lzehCj1FMo33U3EXJDIhD1nCQN3ByCowwRSJzcPqsUvxQ+Y/fH9xHyejV8gRt6X
+	 ffv7yBEoGecgdlw6Ln41l+TggZhbgOes1WwoecSWA0FSs6QTugSDc62npptX9ZUdSWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412189;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412194;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:X-Change-ID:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=IrSsMD2Hs9fQNH7DDO5xigWd3V1Tb3H32DBOucBLxcU=;
-	b=YVfFgafzYXnn6jIFyOk850+5H7P0BW99YLXjiunH8SErM35BMVsy9DTcdTaGff/mb305
-	 DTminaDX83XBeHXK+egJ8NaDEXIBYFJwCurLMTX6nci6STFnJl9BkNpz/3kZFzAqBuJSf
-	 sEkvi+cYblsYx40+8OkXYxQs54w1KI003FlHB07Hc7kvHVkk96EGISKV0Dk8kQlwHgVGk
-	 s2zehaGHKVvtwNlcP82Uq1mAZNS7KCIy1ySlxd8EipuFPCs6MGXlpsa7MEBhCVeQ/abXq
-	 r8UIhLiml8Avdg9qXK06vKGnoVU5LFzLXg6t29s4pR48honCLZ/9tbp2T5wBoTnGCJQ==
+	bh=Rs6oNwZxrMaRlqL2kcMgeVfATlCOX58II0On7YCHc9Y=;
+	b=wAeDISaW2Id1w6emyTz96L/G0hV1CCbiuaU/FuHhsMBAEzeXfw6ZwNRcK/OEtTiSSBcK
+	 xPSukghG9fe9e1WKbxtfrJrdccxOJ4kuyk92vFAF++71z4d8KIInFTZ9RPzUvWC47YYwl
+	 fyLkTwFuwzDi1R2o0qLaMDWu6QF788x9c9fOzIDSxDkvQ67dyyow26g4xgARB1C4K/MK6
+	 EXPyrWK4vZdRRpIFDPdaJMYnfMp4p3+aBWrvwvlp9x03MlgAWSeuCJy0SSmrUfYIRrPP6
+	 jITAvJ77fhA4zNzmhLQuMXCb6DpX8rRpebgnm3nIRflmre+jGB9iq2BwKJZ8v5+TF7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fO5z7OuM;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=wzjsdiPP;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZUK0D1JZ;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=zhEggQoK;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD77606A31F
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 09:09:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCD77606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2061606A691
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 09:09:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2061606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fO5z7OuM;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=wzjsdiPP
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZUK0D1JZ;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=zhEggQoK
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797412185;
+	s=2020; t=1797412192;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=IrSsMD2Hs9fQNH7DDO5xigWd3V1Tb3H32DBOucBLxcU=;
-	b=fO5z7OuMUkM/ARgQI71TSCNrho0tPnUZd2LMctR6j3Mhvwn/9pa181BnBRUh5yROIit1Wi
-	n7wgXM599M+YlMbL+fBsZnwE+MUMgW51xwrHX71WP/2oUDnzQ21HxRHKG9+WaE0l+4/kd6
-	j9p4G42DQc8+TS0DeOdfDviEfqRke19umaZKcCaRXYvjV93qq2zPcnrLc4WrP6RJHpZMHj
-	xRVDKCqYhL970MNUt9oRvP/Cfuze7fgnjzlIDmCp0pdRkNJNzAC/GDFyTJwfbBblubLBeL
-	0F2E+62jMP72Q8cKyX6XJvsfGPJM2dXZvCfAkB2WNadYoeih0UXbnQX9ZXBbYw==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Rs6oNwZxrMaRlqL2kcMgeVfATlCOX58II0On7YCHc9Y=;
+	b=ZUK0D1JZwMYuNuo+4IGlU6sJkAFb/Q9BMAy063g7+5rAX7kc8ZI98xXeL/EU0v59lYNPcw
+	TNphQz7cnI1LwJmEW1WG49CuHgoZxux+iVwSea2IC0Sb9O7ntHnxUKqMM3UrG+ujAGX6xh
+	Ck+AjzRmA8itd+vFJcoodRi3W6R4uBqBsvpsroNj9QwTfWgDRsMdD+FI7D7GcwdZcNPeTN
+	GCXntkAnWuKYRUYcwY1gMzVPmdBNlSO+pMmAw3YfRLTJHUNc3Dg6xU4JK4mnhJqfyS1tRI
+	LSvax5KcCDwXN4sF4eyFoT+OzyV653p1YGD70Mb0L2v1mS+VLhuRjT6i3EXCyA==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797412185;
+	s=2020e; t=1797412192;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=IrSsMD2Hs9fQNH7DDO5xigWd3V1Tb3H32DBOucBLxcU=;
-	b=wzjsdiPPDq8PdbU1FBMV/1itoMCnnlmkXtEH+agO+g7bBB1Fl0/wed0xZ+W8Wa1x8ReK7K
-	LGXzVt97eY064AAw==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Rs6oNwZxrMaRlqL2kcMgeVfATlCOX58II0On7YCHc9Y=;
+	b=zhEggQoKmEANfzAqVK4TUhuVlNXykIseAw1NfsEBQouJ5xG1z1cIb3CF3qnm74hyTz7tw1
+	mbCYmxCWx2TWE9CA==
 To: netdev@vger.kernel.org
 Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	"(JC), Jayachandran" <j-rameshbabu@ti.com>,
@@ -74,9 +76,11 @@ Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
 	Daniel Machon <daniel.machon@microchip.com>,
 	Eric Dumazet <edumazet@kernel.org>
-Subject: [PATCH net-next v16 0/8] hsr: Allow to send packets on specific port and pass the timestamp
-Date: Wed, 16 Dec 2026 10:09:09 +0100
-Message-ID: <20261216-hsr_ptp-v16-0-4e49015e0e14@linutronix.de>
+Subject: [PATCH net-next v16 8/8] selftests: hsr: Add test for the inline PTP header on HSR
+Date: Wed, 16 Dec 2026 10:09:17 +0100
+Message-ID: <20261216-hsr_ptp-v16-8-4e49015e0e14@linutronix.de>
+In-Reply-To: <20261216-hsr_ptp-v16-0-4e49015e0e14@linutronix.de>
+References: <20261216-hsr_ptp-v16-0-4e49015e0e14@linutronix.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,259 +91,766 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-X-Change-ID: 20260204-hsr_ptp-1f6380f1d35f
 Content-Transfer-Encoding: quoted-printable
 
-I am trying to extend linuxptp to support PTP over a HSR network.
+This test verifies the inline header which is used by HSR stack with the
+ether type ETH_P_1588.
+The HSR stack needs to recognize this header, strip it and send the
+requested packet only on the requested port.
 
-This is the kernel side of the changes. In short PTP over HSR sends its
-packets to a multicast address and every node needs to forward the PTP
-packet (SYNC and FOLLOW-UP for instance) within the HSR ring.
-In order to achieve this, the HSR stack must not duplicate and forward
-the PTP packets as it would do with other packets. The delay caused by
-the duplication and forwarding adds overhead which in turn makes the
-timing information within the PTP packet inaccurate.
-The PTP stack needs to forward the packets so it is aware of the delay
-and can update the PTP packet (the FOLLOW-UP) accordingly to the delay.
+This test needs a HSR device and the two slave devices passed. It will
+will send a sample PTP packet with this inline header, requesting one of
+the ports combining with and without the HSR header. A total of four
+packets is sent.
+The test checks both ports devices for packets and complains if the
+packet was not observed on the expected port and/ or observed on the
+other port. The received content of the data is compared against the
+send data sample. If the HSR header was supplied it verifies the
+sequence number and the SRC-MAC of the received header if it matches.
 
-My current approach is to open the slave devices (eth0/ eth1) from
-userland in order to receive the PTP packets. Sending happens from the
-hsr0 device. The actual packet has an inline header prepended of type
-struct hsr_inline_header. The size of the header is equivalent to
-ethhdr. The header has a type (h_proto) at the same position as ethhdr
-and expects it to be ETH_P_1588 as this extra meta information is only
-relevant for PTP packets. It makes no sense to send PTP packets via the
-HSR interface because it gets duplicated and the timestamp information
-is lost so this should not break anything. As an additional safe guard
-there is a magic value at h_source position. The value has '0xaf' at the
-most significant byte which makes the address a locally administered
-multicast address.
-
-The header passes two information from userland: On which slave port
-the packet has to be sent and does the HSR stack need to prepend a
-header or not.
-hsr_inline_header::{has_hsr_header =3D 1, req_tx_port =3D HSR_INLINE_HDR_PO=
-RT_A]=20
-will send the packet on port PORT_A and it carries already a HSR tag.
-hsr_inline_header::{has_hsr_header =3D 0, req_tx_port =3D HSR_INLINE_HDR_PO=
-RT_B]=20
-will send the packet on port PORT_B and add system's HSR tag.
-The header is skipped so that the remaining stack sees the actual data
-and can send it as requested.
-
-The PRP packets are sent directly via the SLAVE interface. The standard
-mandates not add a PRP trailer (PRP, redundancy control trailer) to PTP
-packets. There is not really a reason to use hsr interface.
-
-HSR hardware offloading is optional. The driver needs to know if the
-operating mode is HSR or PRP. In PRP mode it needs to check the ether
-type and for ETH_P_1588 it must not perform any offloading.
-In HSR mode, for ether-type ETH_P_1588 there must be no offloading. If
-the ether-type is ETH_P_HSR there must be no offloading if the
-encapsulated protocol is ETH_P_1588.
-Driver with offloading support enabled need to be updated to handle
-these cases correctly. Also their firmware may need to be updated if
-cut-through forwarding is supported. This is not part of the series.
-
-This has been tested in a pure software environment and in an HW-assisted
-environment where the HW is able to duplicate and deduplicate packets
-but does not do it for PTP packets.
-It has not been tested within an environment where the HW is able to
-forward the PTP packet and correctly update the timing information.
-
+Suggested-by: Felix Maurer <fmaurer@redhat.com>
+Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 ---
-v15=E2=80=A6v16: https://patch.msgid.link/20261210-hsr_ptp-v15-8-a18a18130a=
-52@linutronix.de
-- Add missing @ to members of struct hsr_inline_header to fixed
-  kernel-doc
-- In hsr_ptp_parse_header(), also drop ip_summed =3D=3D CHECKSUM_PARTIAL
-  packets.
-
-v14=E2=80=A6v15: https://patch.msgid.link/20261203-hsr_ptp-v14-0-1511ffd4c3=
-62@linutronix.de
-- Add a bit of documentation struct hsr_inline_header.
-- In hsr_ptp_parse_header():
-  - Reject PRP frames, GSO skbs and skbs without a socket.
-  - Ensure the eth_type type is set to ETH_P_1588 (don't rely on
-    skb->protocol
-  - Make sure has_hsr_header is either 0 or 1
-  - Use skb_pull_rcsum() to properly update the checksum
-  - Use skb_reset_mac_header() after the pull so the MAC header points
-    to the header after the inline header.
-  - Use skb_reset_transport_header() so that the header does not point
-    to an offset somewhere within the packet (after the pull)
-- Drop the SKBTX_ANY_TSTAMP bits from tx_flags after a skb_clone() from
-  skb which do socket associated.
-
-v13=E2=80=A6v14: https://patch.msgid.link/20261130-hsr_ptp-v13-0-598326208f=
-c5@linutronix.de
-- Add a delay in hsr_ptp.sh after link set up, so that the asynchronous
-  linkwatch work comes through (sashiko).
-- Add BUILD_BUG_ON(HSR_PT_SLAVE_x !=3D HSR_INLINE_HDR_PORT_x) as safety
-  guard that none re-orders the enum (sashiko).
-- Include linux/hsr_ptp.h instead uapi/ (sashiko).
-
-v12=E2=80=A6v13: https://patch.msgid.link/20261125-hsr_ptp-v12-0-9ddd2a73cb=
-90@linutronix.de
-- In hsr_ptp.sh, the explicit init of ns1-3 (in order to silence SC2154)
-  led to not creating random namespaces at all. This is now reverted and
-  shellcheck is told to ignore SC2154 instead.
-
-v11=E2=80=A6v12: https://patch.msgid.link/20261120-hsr_ptp-v11-0-264c88f4f1=
-d0@linutronix.de
-- Added tools/include/uapi/linux/hsr_ptp.h to HSR entry in MAINTAINERS
-- Initialized the ns1-3 variables in hsr_ptp.sh to avoid triggering
-  SC2154. While at it, also dropped `ipv6' which is not used.
-- Sashiko pointed out that hsr_ptp_parse_header() could accept frames
-  from remote hosts "OVS or nft fwd/dup" forwards this untrusted
-  traffic and it matches the custom header. While I still don't think it
-  is a sane setup, checking for skb->sk does not cost much.
-
-v10=E2=80=A6v11: https://patch.msgid.link/20261104-hsr_ptp-v10-8-2c4a38ad97=
-3c@linutronix.de
-- Moved uapi/linux/hsr_ptp.h to hsr_device where it is used.
-- Moved inlines header parsing into its own function
-  (hsr_ptp_parse_header())
-- hsr_ptp_parse_header() now unconditionally does
-  skb_reset_mac_header(). sahshiko keeps complaining about the
-  conditional reset.
-
-v9=E2=80=A6v10: https://patch.msgid.link/20261014-hsr_ptp-v9-0-2d20a2a0f816=
-@linutronix.de
-- A few patches got their commit description updated/ corrected as
-  suggested by Daniel Machon.
-- A few variables (local and uAPI) have been renamed to get alligned:
-  - tx_port -> req_tx_port
-  - hsr_hdr has_header has_foreign_header -> has_hsr_header
-  Suggested by Daniel Machon.
-- hsr_forward_do() got two comments updated to be more clear what it
-  does. Suggested by Daniel Machon.
-- sashiko
-  - noticed that skb_cow_head() needs also be adjusted by the size of
-    skb_metadata_len()
-  - hsr_dev_xmit() verifies that __pad0 and __pad1 of the supplied
-    hsr_inline_header is 0.
-  - hsr_dev_xmit() does skb_reset_mac_header() if the MAC header was not
-    yet set.
-  - Earlier sashiko pointed out that #4 does not consider VLAN headers
-    in hsr_handle_frame() while checking for PTP packets. I updated the
-    commit message saying that I don't check/ ignore VLAN because I have
-    no working setup and can't validate that the whole chain is working.
-    Now sashiko pointed out that this is not true (not checking VLAN)
-    because __netif_receive_skb_core() "unpacks" the VLAN header via
-    skb_vlan_untag(). This looks correct so I removed that part from the
-    commit message since it should the right thing here. However it is
-    still not verified.
-  - The selftest has been updated to verify that SRC-MAC and the HSR
-    sequence number is the supplied one if the HSR header was supplied.
-
-v8=E2=80=A6v9: https://patch.msgid.link/20261002-hsr_ptp-v8-0-60dabc07e554@=
-linutronix.de
-- Use skb_postpush_data_move() for the data move
-- A few patches got their description updated so that the bot does
-  hopefully not complain about a few things that are meant to be (such
-  as skipping PRP).
-
-v7=E2=80=A6v8: https://patch.msgid.link/20260928-hsr_ptp-v7-0-d55d304d9a7e@=
-linutronix.de
-- Use __u8 instead of uint8_t, add header file for in hsr_ptp.h
-- Add header file to if_hsr.h for struct ethhdr
-- Remove the inline keyword from hsr_ptp_test.c=20
-
-v6=E2=80=A6v7: https://patch.msgid.link/20260923-hsr_ptp-v6-0-6ea07b3fb8a8@=
-linutronix.de
-- Change the logic in hsr_create_tagged_frame():
-  - Don't update ->csum_start (the cloning takes care of this)
-  - pskb_may_pull() does not need to include HSR_HLEN (it only copies
-    'movelen')
-  - Set network header to 'movelen' which takes VLAN into account
-- Drop also PTP packets which were received on HSR_PT_INTERLINK (not
-  just HSR A/B).
-- Move include HSR header to include/uapi/linux/hsr_ptp.h, so it is also
-  available in userland.
-- selftests:
-  - Add hsr_ptp.sh alphabetically ordered to the Makefile
-  - Use "$0" in hsr_ptp.sh
-  - Drop unnused arguments in open_socket()
-
-v5=E2=80=A6v6: https://lore.kernel.org/r/20260527-hsr_ptp-v5-0-158a7633eac0=
-@linutronix.de
-- hsr_ptp_test: Let it wait up to 100ms for a packet. Otherwise it will
-  complain if the recevied packet is not already in socket.
-- Use TEST_GEN_PROGS instead TEST_GEN_FILES, the test can not run
-  without additional arguments.
-- Make the inline header mandatory for sending ETH_P_1588 packets via
-  the HSR device.
-- Use kfree_skb() instead kfree() for the skb.
-- Rephrase the commit message saying that skb_clone() shares
-  skb_shared_info and does not copy it.
-
-v4=E2=80=A6v5: https://lore.kernel.org/r/20260508-hsr_ptp-v4-1-aa19aa7c6a71=
-@linutronix.de
-- Split the patch into smaller pieces
-- Added a test for the added inline header (which signals the port while
-  sending packets).
-- Replaced __pskb_copy() with skb_clone() + skb_cow_head() in
-  hsr_create_tagged_frame() to preserve timestamp request.
-
-v3=E2=80=A6v4: https://lore.kernel.org/r/20260429-hsr_ptp-v3-1-afbf8f200f48=
-@linutronix.de
-- Removed skb extention. The information within HSR is passed via
-  struct hsr_frame_info. Driver with HSR-offloading capabilities need to
-  know the HSR mode (HSR or PRP) and parse the skb to decide what needs
-  to be done (whether to send on both ports and if adding a header is
-  needed).
-
-v2=E2=80=A6v3: https://patch.msgid.link/20260309-hsr_ptp-v2-0-798262aad3a4@=
-linutronix.de
-- Remove af_packet changes entirely.
-- Add an internal header to pass additional information for HSR-PTP
-  packets.
-- Remove PRP, userland will use slave devices directly.
-- Drop all received PTP packets. Userland needs to use the slave device
-  for RX.
-
-v1=E2=80=A6v2: https://patch.msgid.link/20260204-hsr_ptp-v1-0-b421c69a77da@=
-linutronix.de
-- Added PRP support
-- skb extention is used instead of extending struct skb_shared_info
-- in af_packet
-  - packet_sendmsg_spkt() is no longer extended
-  - jump labels are used to avoid the overhead if there no socket that
-    is using this HSR extension.
-
----
-Sebastian Andrzej Siewior (8):
-      hsr: Add header_ops::parse_protocol
-      hsr: Use skb_clone() while adding the HSR header
-      hsr: Add a magic header for sending PTP packets
-      hsr: Drop received PTP packets
-      hsr: Use the port and header information in hsr_forward_skb()
-      hsr: Assign a socket for cloned skbs
-      hsr: Move struct hsr_ethhdr to a global header
-      selftests: hsr: Add test for the inline PTP header on HSR
-
- MAINTAINERS                                    |   2 +
- include/linux/if_hsr.h                         |   6 +
- include/uapi/linux/hsr_ptp.h                   |  36 ++
- net/hsr/hsr_device.c                           |  99 ++++-
- net/hsr/hsr_forward.c                          |  92 +++--
- net/hsr/hsr_forward.h                          |   3 +-
- net/hsr/hsr_framereg.h                         |   2 +
- net/hsr/hsr_main.h                             |   5 -
- net/hsr/hsr_slave.c                            |  34 +-
+ MAINTAINERS                                    |   1 +
  tools/include/uapi/linux/hsr_ptp.h             |  36 ++
  tools/testing/selftests/net/hsr/.gitignore     |   1 +
  tools/testing/selftests/net/hsr/Makefile       |   5 +
  tools/testing/selftests/net/hsr/hsr_ptp.sh     | 113 ++++++
  tools/testing/selftests/net/hsr/hsr_ptp_test.c | 496 +++++++++++++++++++++=
 ++++
- 14 files changed, 881 insertions(+), 49 deletions(-)
----
-base-commit: c189fca927b9daba4e8520239454e925e27c1b85
-change-id: 20260204-hsr_ptp-1f6380f1d35f
+ 6 files changed, 652 insertions(+)
 
-Best regards,
---=20=20
-Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2c0d21cf67ecf..f7198884d3b02 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -12300,6 +12300,7 @@ L:	netdev@vger.kernel.org
+ S:	Orphan
+ F:	include/uapi/linux/hsr_ptp.h
+ F:	net/hsr/
++F:	tools/include/uapi/linux/hsr_ptp.h
+ F:	tools/testing/selftests/net/hsr/
+=20
+ HT16K33 LED CONTROLLER DRIVER
+diff --git a/tools/include/uapi/linux/hsr_ptp.h b/tools/include/uapi/linux/=
+hsr_ptp.h
+new file mode 100644
+index 0000000000000..ed167d9299711
+--- /dev/null
++++ b/tools/include/uapi/linux/hsr_ptp.h
+@@ -0,0 +1,36 @@
++/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
++#ifndef __UAPI_HSR_PTP_H
++#define __UAPI_HSR_PTP_H
++
++#include <linux/types.h>
++
++#define HSR_INLINE_HDR  0xaf485352
++#define HSR_INLINE_HDR_PORT_A	1
++#define HSR_INLINE_HDR_PORT_B	2
++
++/**
++ * struct hsr_inline_header - An inline header to pass HSR options
++ * @req_tx_port: The port on which the packet should be sent. Must be
++ *		HSR_INLINE_HDR_PORT_A or HSR_INLINE_HDR_PORT_B
++ * @has_hsr_header: True if the packet already contains a HSR header. In
++ *		this case the stack will not prepend the header of the system.
++ *		Otherwise false.
++ * @__pad0: Must be zero initialized as part of the data structure.
++ * @magic: Fix, has to be htonl(HSR_INLINE_HDR)
++ * @__pad1: Must be zero initialized as part of the data structure.
++ * @eth_type: Fix, has to be htons(ETH_P_1588)
++ *
++ * This header prepended before a PTP packet selecting the HSR port on whi=
+ch the
++ * packet should be sent and if it already contains a HSR header or if the
++ * system must prepend one.
++ */
++struct hsr_inline_header {
++	__u8 req_tx_port;
++	__u8 has_hsr_header;
++	__be32 __pad0;
++	__be32 magic;
++	__be16 __pad1;
++	__be16 eth_type;
++} __attribute__ ((packed));
++
++#endif
+diff --git a/tools/testing/selftests/net/hsr/.gitignore b/tools/testing/sel=
+ftests/net/hsr/.gitignore
+new file mode 100644
+index 0000000000000..849eecb84c974
+--- /dev/null
++++ b/tools/testing/selftests/net/hsr/.gitignore
+@@ -0,0 +1 @@
++hsr_ptp_test
+diff --git a/tools/testing/selftests/net/hsr/Makefile b/tools/testing/selft=
+ests/net/hsr/Makefile
+index 2150e487ac7d7..512ccf61b6652 100644
+--- a/tools/testing/selftests/net/hsr/Makefile
++++ b/tools/testing/selftests/net/hsr/Makefile
+@@ -2,9 +2,12 @@
+=20
+ top_srcdir =3D ../../../../..
+=20
++CFLAGS +=3D -Wall -Wl,--no-as-needed -O2 -g $(TOOLS_INCLUDES)
++
+ TEST_PROGS :=3D \
+ 	hsr_ping.sh \
+ 	hsr_prp_redbox.sh \
++	hsr_ptp.sh \
+ 	hsr_redbox.sh \
+ 	link_faults.sh \
+ 	prp_ping.sh \
+@@ -12,4 +15,6 @@ TEST_PROGS :=3D \
+=20
+ TEST_FILES +=3D hsr_common.sh
+=20
++TEST_GEN_FILES :=3D hsr_ptp_test
++
+ include ../../lib.mk
+diff --git a/tools/testing/selftests/net/hsr/hsr_ptp.sh b/tools/testing/sel=
+ftests/net/hsr/hsr_ptp.sh
+new file mode 100755
+index 0000000000000..11866f1725f6a
+--- /dev/null
++++ b/tools/testing/selftests/net/hsr/hsr_ptp.sh
+@@ -0,0 +1,113 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++
++source ./hsr_common.sh
++
++optstring=3D"h"
++usage() {
++	echo "Usage: $0"
++}
++
++while getopts "$optstring" option;do
++	case "$option" in
++	"h")
++		usage "$0"
++		exit 0
++		;;
++	"?")
++		usage "$0"
++		exit 1
++		;;
++esac
++done
++
++# shellcheck disable=3DSC2154
++# ns1=E2=80=A6ns3 are set via setup_ns which is not recognized.
++
++setup_hsr_interfaces()
++{
++	local HSRv=3D"$1"
++
++	echo "INFO: Preparing interfaces for HSRv${HSRv}."
++# Three HSR nodes. Each node has one link to each of its neighbour, two li=
+nks in total.
++
++#    ns1eth1 ----- ns2eth1
++#      hsr1         hsr2
++#    ns1eth2       ns2eth2
++#       |            |
++#    ns3eth1      ns3eth2
++#           \    /
++#            hsr3
++#
++	# Interfaces
++	ip link add ns1eth1 netns "$ns1" type veth peer name ns2eth1 netns "$ns2"
++	ip link add ns1eth2 netns "$ns1" type veth peer name ns3eth1 netns "$ns3"
++	ip link add ns3eth2 netns "$ns3" type veth peer name ns2eth2 netns "$ns2"
++
++	# HSRv0/1
++	ip -net "$ns1" link add name hsr1 type hsr slave1 ns1eth1 \
++		slave2 ns1eth2 supervision 45 version "$HSRv" proto 0
++	ip -net "$ns2" link add name hsr2 type hsr slave1 ns2eth1 \
++		slave2 ns2eth2 supervision 45 version "$HSRv" proto 0
++	ip -net "$ns3" link add name hsr3 type hsr slave1 ns3eth1 \
++		slave2 ns3eth2 supervision 45 version "$HSRv" proto 0
++
++	# IP for HSR
++	ip -net "$ns1" addr add 100.64.0.1/24 dev hsr1
++	ip -net "$ns1" addr add dead:beef:0::1/64 dev hsr1 nodad
++	ip -net "$ns2" addr add 100.64.0.2/24 dev hsr2
++	ip -net "$ns2" addr add dead:beef:0::2/64 dev hsr2 nodad
++	ip -net "$ns3" addr add 100.64.0.3/24 dev hsr3
++	ip -net "$ns3" addr add dead:beef:0::3/64 dev hsr3 nodad
++
++	ip -net "$ns1" link set address 00:11:22:00:01:01 dev ns1eth1
++	ip -net "$ns1" link set address 00:11:22:00:01:02 dev ns1eth2
++
++	ip -net "$ns2" link set address 00:11:22:00:02:01 dev ns2eth1
++	ip -net "$ns2" link set address 00:11:22:00:02:02 dev ns2eth2
++
++	ip -net "$ns3" link set address 00:11:22:00:03:01 dev ns3eth1
++	ip -net "$ns3" link set address 00:11:22:00:03:02 dev ns3eth2
++
++	# All Links up
++	ip -net "$ns1" link set ns1eth1 up
++	ip -net "$ns1" link set ns1eth2 up
++	ip -net "$ns1" link set hsr1 up
++
++	ip -net "$ns2" link set ns2eth1 up
++	ip -net "$ns2" link set ns2eth2 up
++	ip -net "$ns2" link set hsr2 up
++
++	ip -net "$ns3" link set ns3eth1 up
++	ip -net "$ns3" link set ns3eth2 up
++	ip -net "$ns3" link set hsr3 up
++
++	# A safety delay to ensure the link is up
++	sleep 1
++}
++
++run_ptp_hdr_tests()
++{
++	echo "INFO: Running PTP-header tests."
++
++	ip netns exec "$ns1" ./hsr_ptp_test -H hsr1 -A ns1eth1 -B ns1eth2
++	ret=3D$?
++	stop_if_error "PTP header test failed (ns1)."
++
++	ip netns exec "$ns2" ./hsr_ptp_test -H hsr2 -A ns2eth1 -B ns2eth2
++	ret=3D$?
++	stop_if_error "PTP header test failed (ns2)."
++
++	ip netns exec "$ns3" ./hsr_ptp_test -H hsr3 -A ns3eth1 -B ns3eth2
++	ret=3D$?
++	stop_if_error "PTP header test failed (ns3)."
++}
++
++check_prerequisites
++trap cleanup_all_ns EXIT
++
++setup_ns ns1 ns2 ns3
++setup_hsr_interfaces 1
++run_ptp_hdr_tests
++
++exit $ret
+diff --git a/tools/testing/selftests/net/hsr/hsr_ptp_test.c b/tools/testing=
+/selftests/net/hsr/hsr_ptp_test.c
+new file mode 100644
+index 0000000000000..64a75d766a338
+--- /dev/null
++++ b/tools/testing/selftests/net/hsr/hsr_ptp_test.c
+@@ -0,0 +1,496 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * Simple test to verify the usage of the inline header used for HSR with
++ * ether type ETH_P_1588.
++ * The inline header has to be stripped, the sent packet must only appear =
+on the
++ * specified port and the interface needs to accept a foreign HSR header a=
+nd
++ * prepend its own header.
++ *
++ * Socket handling inspired by raw.c from linuxptp.
++ *
++ */
++#include <poll.h>
++#include <stdbool.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <time.h>
++#include <unistd.h>
++
++#include <linux/types.h>
++#include <linux/hsr_ptp.h>
++#include <linux/if_ether.h>
++#include <net/if.h>
++#include <netinet/in.h>
++#include <netpacket/packet.h>
++#include <sys/ioctl.h>
++
++#define MSEC_TO_NSEC(_x)	(_x * 1000000)
++#define USEC_PER_SEC		1000000
++#define NSEC_PER_SEC		1000000000
++
++#ifndef __packed
++#define __packed __attribute__((packed))
++#endif
++
++#define MAC_LEN  6
++typedef uint8_t eth_addr[MAC_LEN];
++
++struct eth_hdr {
++	eth_addr dst;
++	eth_addr src;
++	uint16_t type;
++} __packed;
++
++struct hsr_hdr {
++	eth_addr dst;
++	eth_addr src;
++	uint16_t type;
++	uint16_t pathid_and_LSDU_size;
++	uint16_t sequence_nr;
++	uint16_t encap_type;
++} __packed;
++
++struct hsr_meta_header {
++	struct hsr_inline_header hsr_opt;
++	union {
++		struct hsr_hdr hsr_hdr;
++		struct eth_hdr eth_hdr;
++	};
++} __packed;
++
++static uint8_t ptp_packet[] =3D {
++	0x00, 0x12, 0x00, 0x2c, 0x00, 0x00, 0x02, 0x00,  0x00, 0x00, 0x00, 0x00, =
+0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0x88, 0x88, 0x88, 0x88,  0x88, 0x88, 0x88, 0x88, =
+0x00, 0x01, 0x00, 0x01,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  0x00, 0x00, 0x00, 0x00, =
+0x00, 0x00,
++};
++
++static uint8_t p2p_dst_mac[MAC_LEN] =3D {
++	0x01, 0x80, 0xc2, 0x00, 0x00, 0x0e
++};
++
++static uint8_t slave_mac_addr[MAC_LEN];
++static int32_t fd_slaveA =3D -1;
++static int32_t fd_slaveB =3D -1;
++static int32_t fd_hsr =3D -1;
++static uint16_t hsr_seq =3D 37;
++
++static void tsnorm(struct timespec *ts)
++{
++	while (ts->tv_nsec >=3D NSEC_PER_SEC) {
++		ts->tv_nsec -=3D NSEC_PER_SEC;
++		ts->tv_sec++;
++	}
++}
++
++static int64_t calcdiff(struct timespec t1, struct timespec t2)
++{
++	int64_t diff =3D USEC_PER_SEC * (long long)((int) t1.tv_sec - (int) t2.tv=
+_sec);
++
++	diff +=3D ((int) t1.tv_nsec - (int) t2.tv_nsec) / 1000;
++	return diff;
++}
++
++static int tsgreater(struct timespec *a, struct timespec *b)
++{
++	return ((a->tv_sec > b->tv_sec) ||
++		(a->tv_sec =3D=3D b->tv_sec && a->tv_nsec > b->tv_nsec));
++}
++
++static int sk_interface_index(int fd, const char *name)
++{
++	struct ifreq ifreq;
++	int32_t err;
++
++	memset(&ifreq, 0, sizeof(ifreq));
++	strncpy(ifreq.ifr_name, name, sizeof(ifreq.ifr_name) - 1);
++	err =3D ioctl(fd, SIOCGIFINDEX, &ifreq);
++	if (err < 0) {
++		printf("ioctl SIOCGIFINDEX failed: %m\n");
++		return err;
++	}
++	return ifreq.ifr_ifindex;
++}
++
++static int open_socket(const char *name)
++{
++	struct sockaddr_ll addr;
++	int32_t fd, index;
++
++	fd =3D socket(AF_PACKET, SOCK_RAW, 0);
++	if (fd < 0) {
++		printf("socket failed: %m\n");
++		goto err;
++	}
++	index =3D sk_interface_index(fd, name);
++	if (index < 0)
++		goto err;
++
++	memset(&addr, 0, sizeof(addr));
++	addr.sll_ifindex =3D index;
++	addr.sll_family =3D AF_PACKET;
++	addr.sll_protocol =3D htons(ETH_P_ALL);
++	if (bind(fd, (struct sockaddr *) &addr, sizeof(addr))) {
++		printf("bind failed: %m\n");
++		goto err;
++	}
++	if (setsockopt(fd, SOL_SOCKET, SO_BINDTODEVICE, name, strlen(name))) {
++		printf("setsockopt SO_BINDTODEVICE failed: %m\n");
++		goto err;
++	}
++
++	return fd;
++err:
++	if (fd >=3D 0)
++		close(fd);
++	return -1;
++}
++
++static int sk_interface_macaddr(const char *name)
++{
++	struct ifreq ifreq;
++	int32_t err, fd;
++
++	memset(&ifreq, 0, sizeof(ifreq));
++	strncpy(ifreq.ifr_name, name, sizeof(ifreq.ifr_name) - 1);
++
++	fd =3D socket(PF_INET, SOCK_DGRAM, IPPROTO_UDP);
++	if (fd < 0) {
++		printf("socket failed: %m\n");
++		return -1;
++	}
++
++	err =3D ioctl(fd, SIOCGIFHWADDR, &ifreq);
++	if (err < 0) {
++		printf("ioctl SIOCGIFHWADDR failed: %m\n");
++		close(fd);
++		return -1;
++	}
++
++	close(fd);
++
++	memcpy(slave_mac_addr, &ifreq.ifr_hwaddr.sa_data, MAC_LEN);
++	return 0;
++}
++
++static int raw_open(const char *hsr_dev, const char *slaveA_dev, const cha=
+r *slaveB_dev)
++{
++
++	if (sk_interface_macaddr(slaveA_dev))
++		goto err;
++
++	fd_slaveA =3D open_socket(slaveA_dev);
++	if (fd_slaveA < 0)
++		goto err;
++
++	fd_slaveB =3D open_socket(slaveB_dev);
++	if (fd_slaveB < 0)
++		goto err;
++
++	fd_hsr =3D open_socket(hsr_dev);
++	if (fd_hsr < 0)
++		goto err;
++
++	return 0;
++
++err:
++	if (fd_slaveA >=3D 0)
++		close(fd_slaveA);
++	if (fd_slaveB >=3D 0)
++		close(fd_slaveB);
++	if (fd_hsr >=3D 0)
++		close(fd_hsr);
++
++	return -1;
++}
++
++static int sk_receive(int fd, void *buf, int buflen)
++{
++	struct iovec iov =3D { buf, buflen };
++	uint8_t control[256];
++	int32_t cnt =3D 0;
++	struct msghdr msg;
++
++	memset(control, 0, sizeof(control));
++	memset(&msg, 0, sizeof(msg));
++
++	msg.msg_iov =3D &iov;
++	msg.msg_iovlen =3D 1;
++	msg.msg_control =3D control;
++	msg.msg_controllen =3D sizeof(control);
++
++	cnt =3D recvmsg(fd, &msg, MSG_DONTWAIT);
++	if (cnt < 0)
++		return 0;
++	return cnt;
++}
++
++static int raw_recv(int fd, bool fwd_hsr, void *sample, int sample_len)
++{
++	struct timespec now, end;
++	struct hsr_hdr *hsr_hdr;
++	uint8_t buf[1500];
++	int32_t cnt;
++
++	/* The packet is expected to arrive within 100ms. HSR will send hello
++	 * packets so there an end time and poll() will wait until this point.
++	 */
++	clock_gettime(CLOCK_MONOTONIC, &now);
++	end =3D now;
++	end.tv_nsec +=3D MSEC_TO_NSEC(100);
++	tsnorm(&end);
++again:
++
++	cnt =3D sk_receive(fd, buf, sizeof(buf));
++	if (cnt =3D=3D 0) {
++		int64_t sleep_time;
++		struct pollfd pfd;
++		int ret;
++
++		clock_gettime(CLOCK_MONOTONIC, &now);
++		if (tsgreater(&now, &end))
++			return 0;
++
++		sleep_time =3D calcdiff(end, now) / 1000;
++		if (sleep_time <=3D 0)
++			return 0;
++
++		pfd.fd =3D fd;
++		pfd.events =3D POLLIN;
++		ret =3D poll(&pfd, 1, sleep_time);
++		if (ret <=3D 0)
++			return ret;
++		goto again;
++	}
++
++	if (cnt < sizeof(struct hsr_hdr))
++		goto again;
++
++	hsr_hdr =3D (void *)buf;
++	/* Embedded magic packet passed? */
++	if (hsr_hdr->type =3D=3D htons(ETH_P_1588)) {
++		struct hsr_inline_header *hsr_opt =3D (void *)buf;
++
++		if (hsr_opt->magic =3D=3D htonl(HSR_INLINE_HDR)) {
++			printf("Error: Found HSR_INLINE_HDR\n");
++			return -1;
++		}
++	}
++	/* Assuming it is *our* network and nobody but the test here sends
++	 * packets to p2p_dst_mac. Therefore any received packet needs to be
++	 * ours and every mismatch is considered as error.
++	 */
++	if (memcmp(hsr_hdr->dst, p2p_dst_mac, MAC_LEN))
++		goto again;
++
++	if (hsr_hdr->type !=3D htons(ETH_P_HSR)) {
++		printf("Error: Unexpected ether type: 0x%x\n", ntohs(hsr_hdr->type));
++		return -1;
++	}
++
++	if (hsr_hdr->encap_type !=3D htons(ETH_P_1588)) {
++		printf("Error: Unexpected encapsulated type: 0x%x\n",
++		       ntohs(hsr_hdr->encap_type));
++		return -1;
++	}
++
++	if (fwd_hsr) {
++		if (hsr_hdr->sequence_nr !=3D htons(hsr_seq - 1)) {
++			printf("Error: Packet has wrong seq nr, %d vs %d.\n",
++			       ntohs(hsr_hdr->sequence_nr), hsr_seq - 1);
++			return -1;
++		}
++		/* Undo the SRC MAC change in pkt_send() */
++		hsr_hdr->src[3] ^=3D 0x21;
++		if (memcmp(hsr_hdr->src, slave_mac_addr, MAC_LEN)) {
++			printf("Error: Packet has wrong SRC-MAC\n");
++			return -1;
++		}
++	}
++
++	if (cnt < sizeof(struct hsr_hdr) + sample_len) {
++		printf("Error: Packet %d is too small for data check\n", cnt);
++		return -1;
++	}
++
++	if (!memcmp(&buf[sizeof(struct hsr_hdr)], sample, sample_len))
++		return 1;
++
++	printf("Error: Packet did not match the sample\n");
++	return -1;
++}
++
++static int recv_verify(int port, bool fwd_hsr, void *sample, int sample_le=
+n)
++{
++	int32_t error =3D 0;
++	int32_t ret;
++
++	ret =3D raw_recv(fd_slaveA, fwd_hsr, sample, sample_len);
++	if (ret < 0)
++		return ret;
++	if (port =3D=3D HSR_INLINE_HDR_PORT_A && ret =3D=3D 0) {
++		printf("Error: Missing packet on portA\n");
++		error =3D 1;
++	}
++	if (port =3D=3D HSR_INLINE_HDR_PORT_B && ret =3D=3D 1) {
++		printf("Error: Not expecting packet on portA\n");
++		error =3D 1;
++	}
++
++	ret =3D raw_recv(fd_slaveB, fwd_hsr, sample, sample_len);
++	if (ret < 0)
++		return ret;
++	if (port =3D=3D HSR_INLINE_HDR_PORT_B && ret =3D=3D 0) {
++		printf("Error: Missing packet on portB\n");
++		error =3D 1;
++	}
++	if (port =3D=3D HSR_INLINE_HDR_PORT_A && ret =3D=3D 1) {
++		printf("Error: Not expecting packet on portB\n");
++		error =3D 1;
++	}
++	return error;
++}
++
++static int32_t pkt_send(int port, bool hsr_hdr, void *data, int data_len)
++{
++	struct hsr_meta_header *hdr;
++	uint8_t packet[200];
++	ssize_t cnt;
++	size_t len;
++
++	memset(packet, 0, sizeof(packet));
++
++	len =3D sizeof(struct hsr_inline_header);
++	hdr =3D (struct hsr_meta_header *)packet;
++	memset(&hdr->hsr_opt, 0, sizeof(hdr->hsr_opt));
++	hdr->hsr_opt.magic =3D htonl(HSR_INLINE_HDR);
++	hdr->hsr_opt.eth_type =3D htons(ETH_P_1588);
++	if (port !=3D HSR_INLINE_HDR_PORT_A && port !=3D HSR_INLINE_HDR_PORT_B) {
++		printf("Wrong port requested\n");
++		return -1;
++	}
++	hdr->hsr_opt.req_tx_port =3D port;
++
++	if (hsr_hdr) {
++		uint16_t pathid_size;
++
++		len +=3D sizeof(struct hsr_hdr);
++		memcpy(&packet[len], data, data_len);
++
++		hdr->hsr_opt.has_hsr_header =3D 1;
++
++		memcpy(&hdr->hsr_hdr.dst, p2p_dst_mac, MAC_LEN);
++		memcpy(&hdr->hsr_hdr.src, slave_mac_addr, MAC_LEN);
++		/* Flip a bit in SRC MAC addr so it does not look like hosts */
++		hdr->hsr_hdr.src[3] ^=3D 0x21;
++
++		hdr->hsr_hdr.type =3D htons(ETH_P_HSR);
++		hdr->hsr_hdr.sequence_nr =3D htons(hsr_seq++);
++		hdr->hsr_hdr.encap_type =3D htons(ETH_P_1588);
++
++		/* The resulting packet must be alteast 66 bytes */
++		if (data_len + sizeof(struct hsr_hdr) < 66)
++			data_len =3D 66 - sizeof(struct hsr_hdr);
++
++		pathid_size =3D data_len + sizeof(struct hsr_hdr) - sizeof(struct eth_hd=
+r);
++		pathid_size |=3D (port - 1) << 12;
++
++		hdr->hsr_hdr.pathid_and_LSDU_size =3D htons(pathid_size);
++	} else {
++		len +=3D sizeof(struct eth_hdr);
++		hdr->hsr_opt.has_hsr_header =3D 0;
++
++		memcpy(&hdr->eth_hdr.dst, p2p_dst_mac, MAC_LEN);
++		memcpy(&hdr->eth_hdr.src, slave_mac_addr, MAC_LEN);
++		hdr->eth_hdr.type =3D htons(ETH_P_1588);
++
++		memcpy(&packet[len], data, data_len);
++	}
++
++	cnt =3D send(fd_hsr, packet, len + data_len, 0);
++	if (cnt < 1)
++		return -1;
++
++	return cnt;
++}
++
++int main(int argc, char *argv[])
++{
++	char *slaveA =3D NULL, *slaveB =3D NULL, *hsr_dev =3D NULL;
++	char *msg_mode;
++	int opt;
++
++	while ((opt =3D getopt(argc, argv, "A:B:H:")) !=3D -1) {
++		switch (opt) {
++		case 'A':
++			slaveA =3D strdup(optarg);
++			break;
++
++		case 'B':
++			slaveB =3D strdup(optarg);
++			break;
++
++		case 'H':
++			hsr_dev =3D strdup(optarg);
++			break;
++		default: /* '?' */
++			fprintf(stderr, "Usage: %s -A slaveA -B slaveB -H hsr_device\n",
++				argv[0]);
++			exit(EXIT_FAILURE);
++		}
++	}
++
++	if (!slaveA || !slaveB || !hsr_dev) {
++		fprintf(stderr, "Missing network devices\n");
++		exit(EXIT_FAILURE);
++	}
++
++	if (raw_open(hsr_dev, slaveA, slaveB) < 0)
++		return EXIT_FAILURE;
++
++	msg_mode =3D "PortA, no-hsr-header";
++	if (pkt_send(HSR_INLINE_HDR_PORT_A, false, ptp_packet, sizeof(ptp_packet)=
+) < 0) {
++		printf("Sending failed: %s\n", msg_mode);
++		return EXIT_FAILURE;
++	}
++	if (recv_verify(HSR_INLINE_HDR_PORT_A, false, ptp_packet, sizeof(ptp_pack=
+et))) {
++		printf("Verify failed: %s\n", msg_mode);
++		return EXIT_FAILURE;
++	}
++
++	ptp_packet[16 + 4]++;
++	msg_mode =3D "PortB, no-hsr-header";
++	if (pkt_send(HSR_INLINE_HDR_PORT_B, false, ptp_packet, sizeof(ptp_packet)=
+) < 0) {
++		printf("Sending failed: %s\n", msg_mode);
++		return EXIT_FAILURE;
++	}
++	if (recv_verify(HSR_INLINE_HDR_PORT_B, false, ptp_packet, sizeof(ptp_pack=
+et))) {
++		printf("Verify failed: %s\n", msg_mode);
++		return EXIT_FAILURE;
++	}
++
++	ptp_packet[16 + 4]++;
++	msg_mode =3D "PortA, hsr-header";
++	if (pkt_send(HSR_INLINE_HDR_PORT_A, true, ptp_packet, sizeof(ptp_packet))=
+ < 0) {
++		printf("Sending failed: %s\n", msg_mode);
++		return EXIT_FAILURE;
++	}
++	if (recv_verify(HSR_INLINE_HDR_PORT_A, true, ptp_packet, sizeof(ptp_packe=
+t))) {
++		printf("Verify failed: %s\n", msg_mode);
++		return EXIT_FAILURE;
++	}
++
++	ptp_packet[16 + 4]++;
++	msg_mode =3D "PortB, hsr-header";
++	if (pkt_send(HSR_INLINE_HDR_PORT_B, true, ptp_packet, sizeof(ptp_packet))=
+ < 0) {
++		printf("Sending failed: %s\n", msg_mode);
++		return EXIT_FAILURE;
++	}
++	if (recv_verify(HSR_INLINE_HDR_PORT_B, true, ptp_packet, sizeof(ptp_packe=
+t))) {
++		printf("Verify failed: %s\n", msg_mode);
++		return EXIT_FAILURE;
++	}
++
++	return EXIT_SUCCESS;
++}
+
+--=20
+2.55.0
 
