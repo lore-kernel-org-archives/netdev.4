@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797451412;
-	b=w78Qby4FXUB7X9XQGph0bVvzDgOrpkOYiw/KV5AaZUTX9CwjPa3AQzQ1PgwWOnNNXN0j
-	 Lzr5eZtWV2uutksdzUPLZy04hdWCKJ9rY6xsd/wzCE2KsUse+xK4j48aZL3AlW2WXfvwk
-	 mX7IEL1e8s/2aAF4nvuUHQXCUQWG0PqWXL0hD/af9+wbyKpY9/kyQ4E6pgXA5odGKPiQE
-	 uyCG7j+e+cB5bUkzFcLYiKvaMBTixIKJdLknhdOkDTDjReYdMrV1q7Lqza+JYFmrFOA0y
-	 ftOAdGs68/xZbdHqAhVAo8p/CSmX4tvk1/soG2vp5feD42gunpE030lU1u8VkMyEEKQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451412;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=I+EdSLOc0+Ghzyo66l7WkGTEIjwZUPiLYbtGrTIOAVs=;
-	b=L3u5xgAmIMOd/UVR5epKy5PmfwnljQq9r4jKyIUqTYQiI8APg0GlT+BR0DPDLZMYLjsR
-	 QPGs820eJZ/+yJimjoe9BKrHSuJNCMeTWpz2e+FUZ3j4pcfG+YrNf6gTSxiXemEM9G2Cp
-	 qCJ8hGSAFwBI/4F82xqwnHGRJfQ1Q06YT8IjBIPmb8JN8dhpaFvBSPDbxXdel9UHOyq60
-	 33mFYMoBAWJwWsPno/Xd4hkMOfSa0w9yBw0B2yBOK1lgAhuUeuW8S2Lv/M6A7PFY9YeQc
-	 kSaT9p6hIYUxvpjJAJ4asOdUr+JCEQ5F8XP25LEknoK5IBw09RRIvp4UJgbm34GAeYQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4KB5INx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1567460A3838
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 20:03:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4KB5INx
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797451411;
-	b=WIE+JGfqljuJ4tXnU3X7M+gvnrje5ymHDHon5YCk7W7z7KcAA4/WhG1pOtDg21YtsHjt
-	 CzO8F02Ng69SGERRwj5qHZy8288B6/u0FKpXNAwlG69NfEq1G0fmEI5ao51lR59/64vjM
-	 9+T2I7rpbSPzUUwbO1A4/PwvTWO3zzuip3CeHk0ABULeOsmnFAoEllDd7EmBON8W/Z/3X
-	 1VFe7bTsFUU9yUZczxNick0dze2OFFw74eb8kjzvO4SntHIHhFcNip+JpO8EMShq1TrBA
-	 W4kv3dK19MNT64Sxq01GOoKmGUO+KxJtSB7hQw87gWNIY1X/saduT5UhVrpT0xQzOWw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797451411;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=I+EdSLOc0+Ghzyo66l7WkGTEIjwZUPiLYbtGrTIOAVs=;
-	b=voOmSae6XrK1scYpqog0fW7Y4vd+4dNwlYgA1aMIAHGTxZs4MEAjMGlNFv5Q+vsgIHx2
-	 mK0bYx9G/RWJyvNODBm7QBung66D+w/WV0UpDQFXJDI/q1SGbWUztP8j7g/Scjq9wNaZH
-	 2R6+knbTO+xahSfBSCV7TCAK04Iq69KTNYE72bu1/b2VNyAFZtVJcDuItHkiquR4cuwP4
-	 xcG/BdIoJG8Qvv6mlF3si1TGccpEN+O5L2AnZBy7gCyXDfUIpaELAxlh9M3Uv2hB/RmSH
-	 445Ko3dGOueC/rgY15cc7h7xWQIlqs3nNTUBU6xZW/o7L9NreTWyGTbbYvapuozFIQA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797452029;
+	b=SlLTpGIlugcQrbuZOts2ydd3qpZ8DCdN3dADUA1UHZbWLsSOQjkNRh5McPXRxHrKbDqN
+	 ihsCW3ZDj8P2ZM6gItILmp3bT6BjrcoMn8yn+2tn+1x4vxtqwNolM7++1/+accJgZ4EfM
+	 RRLdt9GlM+1gkXnQlw5n4mnfBiJmAxr3syjVI9cGaiyoAkZAWJ7GF5OQ6GtCdU/xURtMJ
+	 Si0Jn2mb6Ghw3DZQqrMTG8VQ6Xbz5yB7pPm51I3df45UeNKztEaoyyol7IUupL7XdhWtc
+	 5bJDZkKeSDDOLPQyaCacwG/Bmc7AzKvOr01F0YJZrL4kpCqBnSiHfoic682+IhdevoA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452029;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=dz0emSc1OgkIgCVw97YsPEPCE/hvRUnFGv9VD0aoEp0=;
+	b=Jax/lHuY6sMV1tQkKGBly++ZjIUXUHLWTwt8h8LcNLm4LSIrTRNK6gL1Eo3b7JvjJyNa
+	 jTiWFW/4/6NNggqLEkMzyWqr3F2hmJkKClc7uOFsHWfgGy7NLaEqc8+tKAAYel82Kx+Cy
+	 yLv3KYohmZSLSLoSz1jSXN1Nxonl9j+4Z46Aprm6Mz/mv5OlLhR2IE9iehtrfDCulK6/n
+	 kSx0cp0iHFqb1nCtQtHWQgSYv0tMYJ52sZueFmYYP2swQlDVjSZ19Bt7hD6uUKgi1K9SV
+	 QOZoeSfK2sceP2F2VbDi4qcxephVgQyVDBWkIBRfp/NxfwR90enD9/G3DWD+gQ1sB2Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fNABvbof;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 97FD21F0157E;
-	Wed, 16 Dec 2026 20:03:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451411;
-	bh=I+EdSLOc0+Ghzyo66l7WkGTEIjwZUPiLYbtGrTIOAVs=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=W4KB5INxSl6MZ3qem67KfUrHECax2L+C49+t67JoLdOo0E0Cu/1r+s8UyHBw4eMpz
-	 DRmC15ZAMiKgpAVU5rnN/RotP8fnw2/RvSZ7Xx3eUCKu46Z6nA34uq2OoDtQuSLNPq
-	 kpCUbUy/V0ItM5B52XhhxJSs5MGPe85m3dDTDVhSxDHc0Ek75XjTNu0bCDOlqAjpjE
-	 l5VqAt6l3gMHldaKTc8tyoIpABzdMN3utHyV+GVIKHaG1wy7EEoJa8iHu7XPP/MSHH
-	 B5wl/4G+UETOpPCK+czQjgC0X8YxG45zgk4UiBnwliVeRUIjjPbtIvPAtMsXx+nPOb
-	 WmF3BxC2Aya+w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 241D954897;
-	Wed, 16 Dec 2026 20:03:30 +0000 (UTC)
-From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 14:03:30 -0600
-Subject: [PATCH net v2] net: mvpp2: don't arm stats_work from ethtool
- get_stats on a down port
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 210D7606A334
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 20:13:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 210D7606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fNABvbof
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b3fb193c03so1279652a91.2
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 12:13:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797452027; x=1798056827; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dz0emSc1OgkIgCVw97YsPEPCE/hvRUnFGv9VD0aoEp0=;
+        b=fNABvbofQ+9gIwlknFR+WFl/9YPUUPHecpEclHKPxkP4g3+0bPtk1/HvoxB7cqCdl+
+         KaFVjwS72SW/v1RFsrTxtjLmF5bIB7G4U6JmuczjovgcKWNWEloNYFqbn+HJWpyjnaDT
+         hD8EPK1J3cDoAEjfYh6fQpnKJp+IELu+3UjbXNzfxjsGf/ui3tjWc5LZehpuYRwHB+Rc
+         nlh6lJh8BFwvrqvVowAJHr7QjjwVnF1yMHtEEvfNT3jANu740ymrUaO2JTXT9cRXNYAH
+         eu8/rSwQNfBLJlHsRup7eqgxKGmSqIWWmB9lOkBuEaMulVZFpbxsURS8g0Fl1wYjsGE+
+         OzFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797452027; x=1798056827;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dz0emSc1OgkIgCVw97YsPEPCE/hvRUnFGv9VD0aoEp0=;
+        b=tIdjmwH4ebRmSptWDFcEfLS2MI0d72Jj/hnRO3mWHxO/dHEvSRi8L3KUKliOZ5xGAs
+         ROZCTr8YcjkWyyouPINt2U9BjgqioFQw6gHQbKY2WYglHlylx4ROboMb7ol3CC6qikPw
+         laR2PrKV3Wqd4vndpUkvvGZUj9ZJ4pB1LyWRXKcOKnAiqgmyBZF+dVENTQfhnXPXMp+z
+         n6vd2gs758njZN9+KRbWe0K/SX6L0GcIsnFvtzqgFOJ4jpftie03reqg3UaAEQQQTsfz
+         z1ysgkcyijX+3cF2GM20+4sHBwqVPJgNb6EGYMozFdgfg/fHG6zxKRLaKZu8NLoOkHfb
+         yrag==
+X-Gm-Message-State: AB4q+uGcSJF0p3Jn1Epafq6mYHAoY8heolIDpGvPHxbnKmnyd0+fbASB
+	ffd6onpdkAKiLq7B7V3JMUgRtztS1bwKRJSLZX64IRsi57Hdd82icg6gnHkImw==
+X-Gm-Gg: AZFdTZewQPpLRL4HjJJGAH+5YN2fED44zH7FC4RGgw5/6IUb/sKYx/w/rcpo6o7Ls5u
+	/p+6gJ7z4GtoMJc68YMjCA4gvPxaQQqVV3TRkQCm9mnNjA2Iyas4LrS2NM/u8clm8R89V4xDXHh
+	UB+N8C3Okt6z15Mrm9k/39cTlXFGwlVEKnxoeJOGBx6eFIuBLlv5lRpWKHXrgOtKkuTau0yHbVu
+	lM1jmN/Dp3lPRseG7kE5UA9G2vIuEoJCFr8M39nkoypi/DCoMcGMRTypCXlVL9ULxuGQtbAW/nO
+	DdAuVYd+yKHXd9GIckxAYxSB7VFlXArOPpiXuK9qPh+NWc7XMgVtyP3w+eDwNdBo2t9WnZB2E1D
+	XtDkFV7HvFhnRDU8Ku4LSQCkhzkUN05vCLp/iEk9GpUs6YzGKQTg0Vv4s0OuTcev8x8B9T3CZ6V
+	hzqc6DlQsiu1b+Zq8h9xu27D7j8hJdqMSGe+ANR4AzYPI5BvHNvxaGg3qv/sXs8ruIp/PblFQnz
+	aNq/VlOa0O/1vhVQowiZEXJbJXMHm5M9oS9qBYpc9ZV8VPvF/6i7su1nNCCBrzLNbNyYzsum0yW
+	nI4QclF5q8fysA6CFmr7m3YBRnn4+9Pz47VTaMSOgsk/9TqmTz0AQmGUj5QMnb/1YAcO0y18teT
+	Zpy4=
+X-Received: by 2002:a17:90b:4c0e:b0:3ac:6fcf:81a2 with SMTP id 98e67ed59e1d1-3b946065646mr3168999a91.57.1797452027252;
+        Wed, 16 Dec 2026 12:13:47 -0800 (PST)
+Received: from d.home.yangfl.dn42 ([2a09:bac5:661e:3050::4d0:31])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a2b180dsm6058470b3a.43.2026.12.16.12.13.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 12:13:46 -0800 (PST)
+From: David Yang <mmyangfl@gmail.com>
+To: netdev@vger.kernel.org
+Cc: David Yang <mmyangfl@gmail.com>,
+	Vikas Gupta <vikas.gupta@broadcom.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Jian Shen <shenjian15@huawei.com>,
+	Jijie Shao <shaojijie@huawei.com>,
+	Rahul Gupta <rahul-rg.gupta@broadcom.com>,
+	Bhargava Marreddy <bhargava.marreddy@broadcom.com>,
+	Ajit Kumar Khaparde <ajit.khaparde@broadcom.com>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Jason Xing <kerneljasonxing@gmail.com>
+Subject: [PATCH net v2 0/2] net: linearize TX SKB if the fragments exceed the drivers' max
+Date: Thu, 17 Dec 2026 04:12:59 +0800
+Message-ID: <20261216201304.3185090-1-mmyangfl@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,95 +105,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-kbug-l2870-v2-1-6b497121cb77@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAJHuImsC/22NzQ6CMBCEX4Xs2Zr+qBBPvofhULoLrAI1LRAN4
- d0tePU4k2++WSBSYIpwzRYINHNkP6SgDxm41g4NCcaUQUt9UVqdxbOaGtHpIpfCGSRUpkBjEdL
- gFajm9y67w0AjlL8yTtWD3LhpNqzlOPrw2S9ntcP/7LMSStR57lBKe6ok3precnd0vodyXdcv2
- 56XO7sAAAA=
-X-Change-ID: 20261215-kbug-l2870-c3ded138d3ad
-To: Marcin Wojtas <marcin.s.wojtas@gmail.com>, 
- Russell King <linux@armlinux.org.uk>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, netdev@vger.kernel.org, 
- Zijie Zhao <zzjas98@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797451410; l=2461;
- i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
- bh=cD25ngOxA+o+BCDNBtWXTcmPkCrG7TkZxk24v+cswUk=;
- b=QqcmBdgTjlOMChl5dbp6jieouIa2TWLnfw4NA7NXAa+YgBSSzaQlT6TrL/w7AxHYl6wFqnWgy
- 4uhOO/Nil5dA/H8byQMK2/STSYpPIG0b5XKbGICftccGUm908/0obqs
-X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
- pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
-X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
- auth_id=1816
-X-Original-From: Zijie Zhao <zzjas98@gmail.com>
-Reply-To: zzjas98@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Zijie Zhao <zzjas98@gmail.com>
+Two bugs caused by unchecked TX SKB fragments were found by an LLM.
+They only appear when CONFIG_MAX_SKB_FRAGS is manually raised above
+each driver's limit, so they are easy to miss.
 
-mvpp2_ethtool_get_stats() goes through mvpp2_gather_hw_statistics(),
-which re-arms the self-rearming stats_work, even when the interface is
-down. Only mvpp2_stop() cancels the work, so it keeps polling the
-counters every second, and removing the device frees the port with the
-work still pending, leading to a use-after-free.
+Not tested as I do not own these devices.
 
-Only re-arm the work when the interface is running; otherwise just
-read the counters under gather_stats_lock.
+v2:
+ - fix the Fixes tag
+v1: https://lore.kernel.org/r/20261211080403.1140438-1-mmyangfl@gmail.com
 
-Found by a static analysis tool.
+David Yang (2):
+  bng_en: Linearize TX SKB if the fragments exceed the max
+  net: hix5hd2_gmac: linearize TX SKB if the fragments exceed the max
 
-Fixes: e5c500eb298a ("net: mvpp2: fix GOP statistics loop start and stop conditions")
-Suggested-by: Miquel Raynal <miquel.raynal@bootlin.com>
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
----
-Changes in v2:
-- Fix the root cause in mvpp2_ethtool_get_stats() instead of cancelling the work on remove (Miquel Raynal)
-- v1: https://lore.kernel.org/all/20261215-kbug-l2870-v1-1-f77cd00a4b0d@gmail.com/
+ .../net/ethernet/broadcom/bnge/bnge_txrx.c    | 13 +++++++---
+ drivers/net/ethernet/hisilicon/hix5hd2_gmac.c | 25 +++++++++++--------
+ 2 files changed, 24 insertions(+), 14 deletions(-)
 
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
-
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/net/ethernet/marvell/mvpp2/mvpp2_main.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c b/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c
-index 35adcee9aa24..c1cc9cc886ce 100644
---- a/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c
-+++ b/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c
-@@ -2142,8 +2142,16 @@ static void mvpp2_ethtool_get_stats(struct net_device *dev,
- 
- 	/* Update statistics for the given port, then take the lock to avoid
- 	 * concurrent accesses on the ethtool_stats structure during its copy.
-+	 * Only re-arm the statistics work while the port is up: nothing
-+	 * cancels it once the port is down.
- 	 */
--	mvpp2_gather_hw_statistics(&port->stats_work.work);
-+	if (netif_running(dev)) {
-+		mvpp2_gather_hw_statistics(&port->stats_work.work);
-+	} else {
-+		mutex_lock(&port->gather_stats_lock);
-+		mvpp2_read_stats(port);
-+		mutex_unlock(&port->gather_stats_lock);
-+	}
- 
- 	mutex_lock(&port->gather_stats_lock);
- 	memcpy(data, port->ethtool_stats,
-
----
-base-commit: a6beb9999c18f98613e49465ff52132969d5f5e1
-change-id: 20261215-kbug-l2870-c3ded138d3ad
-
-Best regards,
---  
-Zijie Zhao <zzjas98@gmail.com>
-
+-- 
+2.53.0
 
