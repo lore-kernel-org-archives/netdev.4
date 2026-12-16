@@ -1,60 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797403052;
-	b=hfRFt5uWK2vF1hldftN5ryeVdvCFvnH8AXwroV+WZwykx1B+tfvQagBcJvsdkWDlG9RI
-	 6R/Y4yg9ut2HZj3RINGBW5KVkYTExacA19WN9vSQbdNQ1cA9mlKjuj0rcW9R2jTSsB3x+
-	 XqZdB9DXYFyDZe0ZAh3X7uMFwJ4YQYgdn/klArfmdAKmpDPgOS9mWAPE6hb1fXgsyr2RB
-	 NzMU3D8Jv81x6LVMg0gpuMqteQq9VKuWxSZ/a28fze/85toPKpL+XjzI5KAJ4xI5Wg59W
-	 yVtVNnIfYO58qIqFm54lzMrkQ1q/j8xQkXQjaEVWXs3WN0bdLbg4xuF+O7rMG5P8Q5g==
+	t=1797403051;
+	b=IrpFG3hNf64ahjVTb37Ona6FTBMyWuMAru5d6/eUoNUM3loG6w/0iV4OYEGZtksNglj3
+	 fWA6NuUkSH7feWGYUJubhII3SjdtJbOwSmMmPhdJrTCfaKU6hoHX6poFcdUJTunRZHWkt
+	 xWjMi/i00m22F4rG/K6bzvOFutirP9l9+1QpX1cthfp8RJMJXsDSn21yCXuWnwPiEi+3E
+	 P7X0qsW1iOOOTKRRBcMT1NZfoT9lO0zdJyFG+qoIqf3GtSzjXnB+euZtX18kQ9ma1OZVA
+	 1eNT4vVwK7mOrJW0S68Lp+h5bv6eqY5twgj8HQxQcjrFQ2ZE1zaqq+qd8bqxhWnYZ7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797403052;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=FlszrY0M8/wdC7l3CQkJ8/akACbo39JfKnz3UyInVU4=;
-	b=lH/rneFGi1JineV8kL4N0sn1IZ54rZqrOcJSJET5+cDH8M7T4elzEdx+ZGxNQ+3PSbLR
-	 Zxmayhpgj/JwmIbT70GYM2BywdXUr8Kvry/hK+Vv/UYDS39tYhCqpLV35P9rUWwpW8aju
-	 RGWRGJRUazX7OfnwuXrywofInJqTrz0+QFvNxkzWTX4d+kg3nvgzRB5vXNuJHDm4dbpVH
-	 UdBLxNCZyBuRxv/EA57h+ZTxFrZK/GYP0eXDrhRFQKoYAIzxKOaKXpO5QlzjNu0ausQ9+
-	 olMsQINbac/5Elj+AnQevdndb76G3x6gCh1UHYiIWSttxRpNr7fSfMEKdbdpEQoAx7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797403051;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GbspT7sYp3kxywUH7IyPFfGbR04J6nIeiLF00v/MDnE=;
+	b=ZEpLN5XoGBvUunCc6io07Td/FHu4ZHCpJhaWwgTzjexxh07mXWHW+JSJeFwgx1HYnWjD
+	 eTCAl1848YRGq4ks9ys3GwedwH35yZxOe9WelQ12zpeulIvUp1Fw+Fg44fFO9vMFI8ae6
+	 UHcnnIloha2F+OktQJfTz7XlR1pmMA1Xj76cqtp9zEiYS9gmNe1ZUWiiBI2ipJ/OEFMP9
+	 fcAqZiNCCPmtlTyKkeTTWzqLIvr4o2eBX3f3RfYCV/JnPIxh2DaGxWZg8haQW4+V309K3
+	 ACSFMBILLzppl6Gvt927cc0XTx+xv0T2+B2yaXnNDhyOJURRSDI9Z3qfVBqYhUnuT/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhUgmEi5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wcVxE0tK;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D55C6606A6A4
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:37:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 229F8606A680
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:37:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 229F8606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhUgmEi5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1532D1F0157C;
-	Wed, 16 Dec 2026 06:37:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797403052;
-	bh=FlszrY0M8/wdC7l3CQkJ8/akACbo39JfKnz3UyInVU4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XhUgmEi5x7gkMhapgSBhUfwY4rEWZUSud3KPbSLir48pcN2pNDgvEdUheT53reMsC
-	 Nx6AbADY4U/jTnfemOpavyciQ7dhdpzlyfDrpp9bfh3zi5pQ8liJi2Rp8R1PIveLBO
-	 klh7VwKoy/FZYJcU35b4ygQwQex58grg7uZgwjKRQy/SWIqaQ8NeFN2Bw5NeeOaoch
-	 JIaYIbPT210F2iu1kweWl5ddNfezBc2Ew0Wm004c0sWQputz58wJLg2zO+vdpblTey
-	 ejvAfcnJDd5FTA6yhi5/0wE1jnWMKXcS7QOKhbNosdzpJVcMxWVdn4FMFG8JBqiykH
-	 QrsK5zI7SDClg==
-Subject: Re: [PATCH net-next v11 13/14] net: ethernet: cortina: Release
- partial RX frames on stop
-From: netdev-bot+sashiko@kernel.org
-To: linusw@kernel.org
-Cc: ulli.kroll@googlemail.com, willemb@google.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- mirq-linux@rere.qmqm.pl, mhun512@gmail.com, edumazet@kernel.org,
- netdev@vger.kernel.org
-Date: Wed, 16 Dec 2026 06:37:31 +0000
-Message-ID: <179740305160.3136.8183352241978613704@kernel.org>
-In-Reply-To: <20261213-gemini-ethernet-fixes-3-v11-13-ecc01681f695@kernel.org>
-References: <20261213-gemini-ethernet-fixes-3-v11-13-ecc01681f695@kernel.org>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wcVxE0tK
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so3753395e9.0
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 22:37:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797403049; x=1798007849; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=GbspT7sYp3kxywUH7IyPFfGbR04J6nIeiLF00v/MDnE=;
+        b=wcVxE0tK9TKPr//ROveeKoOa/M5TfGfSa9LX317QXIlev2X+n8tm9TftIzbicgwuSd
+         EGyHkOQwPbqBer1z0lZrS1uThitYoxrHSr2l0wVZppyKWPu43FRl0JCRE/ar5mek8WEI
+         7sMkW1rb/Zd1COCJOH/BPoW+ziX68ZybenDp88Qc/C/ZRB7o00wq1H7pKBZrcc385dxh
+         aLNOf1TGySZ/P33hyLel9A0cs2OfaMk07XHC+xIdl1fQau0YHsghblKPZylYI4o/7jI5
+         RYRir/X2BKIm5zQFzCevSwvZCDdMLlbNKOgbXZWTXKdK0UZlJQ+3Avw3wZCzZvNF43+c
+         YxNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797403049; x=1798007849;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=GbspT7sYp3kxywUH7IyPFfGbR04J6nIeiLF00v/MDnE=;
+        b=GLdq+pbbbwUrIaRxAT0+HJtXTmqotsoDi95RVh0aUlTAIdgk39IdfeuyzB+XwzLb6o
+         CLqIRq77xgcdBpWu26GkQ6GWS2GtR2WJeIJtp5wAFRA5XG8qIrQve60g8tKyFu9zP9AX
+         bECaVr+isg7XPiaSktLMRgiOl3B/5HjS8BA2pH8IIHIrFTB44+/Kv5/5nb/tsXbahUkm
+         p4IDfCEDY8CxSlTtQpX2XSldzepvytCaro6x/6bPeqFJttW8/sUzpD8PPnAzNcmdA8wv
+         QTCB7ZObLcLmLxPakSzLCeU4eJ7dveP5luOZPEGZ5Qk90S3jpRoKHFA/lER2QzDFEMbj
+         VVzg==
+X-Forwarded-Encrypted: i=1; AL+hErGzvUjL107h2twDopfOt2lpD3JT+c3k0nwNhvd2QRKxEXJXMGGocNSM+HMZE3dBi9KUWvwU1nA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQmdptc517yvS3siaJcR0AXEV9XA2jcE9KSmAFbp3YzV9tL/Os
+	ANaw3/It4I+RAvpQHwhZyBz4c9WXMh1p/BKryNyNShrl/Q9LI/5XNbWE
+X-Gm-Gg: AZFdTZcdImgsG72OxiMCoVmd+icLtVnVn72yC0aS3YODw45QZtTrn5RvYAkDTYzjiRB
+	/ZzmJrNIXVOPpfIsiUY9SQ5lwMqv0ocZxTxPJCyJlqgvZfBAOKtAXc+F+7IbmG+UK006YPkjpTX
+	0SblGj0PcS6VmKk5SHhr8FWEnlnc3JfPP7jDxYhYruNpj8XbuqJE28M+Af2is6kGQefJz/J5uqV
+	HvA+wgF/pgxQ2/n00qvH7/hGCopSWFCC/hdi1LXNND6d+eswBeRZV/23yzA8QTl71tlS8XaUWIO
+	GFzgFZ2JPDVdZIKEm2ytewAuUECDcbk0MvKJOrlfFmbYTti81RMHqDCk9UDG86LPJmn5t+pEg+j
+	s9+aO4rLjD/ZB8FH0HGl0Mz5ayB7kdptJ6Bm8iRxx2xVOMUhC3fdrQJB50AI7JfMFY5oSuhDHd8
+	l/1K687+gR+Fsj+CTo0EpDOsbf6K638h1bQMVwklIX+nTrT2dOanKp4bZTDIpFuWxut0B4zVEO5
+	E2Q/k7+dFFOvsEz2HtqizYcMz/RX6FJUEV4v6IsI4nO6klVqZohT+OCnXAMprY8CdWlFsUJhRVw
+	9lNS7NIaR/BJ56eEiA2i/PJDs5yTXvv4ioWMVvYsYV9jE2R3KCGBXI75/JM1n8XEtGJ09R9Vs4r
+	fr2/OwT9jOWHeFwESVJ2Doy/jP436kYSVH2iRWx3RkTboGJeBnOLmQ8E=
+X-Received: by 2002:a05:600c:474f:b0:4bc:2f60:29e9 with SMTP id 5b1f17b1804b1-4bd92d1e442mr27219575e9.18.1797403049276;
+        Tue, 15 Dec 2026 22:37:29 -0800 (PST)
+Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bd89790d6esm135870945e9.8.2026.12.15.22.37.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 22:37:28 -0800 (PST)
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH net-next v2 1/2] dt-bindings: net: airoha: npu: add clock and OPP property
+Date: Wed, 16 Dec 2026 07:37:11 +0100
+Message-ID: <20261216063717.1771359-2-ansuelsmth@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261216063717.1771359-1-ansuelsmth@gmail.com>
+References: <20261216063717.1771359-1-ansuelsmth@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,125 +110,39 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Permit to attach the NPU clock and OPP table to the NPU node to permit
+scaling it with the 3 state of idle, nominal and turbo mode.
 
-Low priority / nit picks for your consideration:
+Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+---
+ Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-- [Low] The commit fixes a regression from a known commit but has no
-  Fixes: tag.
-
-Pre-existing issues:
-- [High] gmac_stop() calls hrtimer_cancel(&port->rx_coalesce_timer) as
-  its first step (line 2284).
-
---
-
-net: ethernet: cortina: Release partial RX frames on stop
-
-This commit frees the partially assembled fragment skb held in napi->skb
-when gmac_stop() runs. Without this, a later reopen gets the stale skb back
-from napi_get_frags(). The discarded frame is counted in rx_dropped under
-the RX stats seqcount, using the irqsave helpers.
-
-> diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
-> index 4162570f8b399..12fa3e730189e 100644
-> --- a/drivers/net/ethernet/cortina/gemini.c
-> +++ b/drivers/net/ethernet/cortina/gemini.c
-> @@ -2279,12 +2279,19 @@ static int gmac_open(struct net_device *netdev)
->  static int gmac_stop(struct net_device *netdev)
->  {
->  	struct gemini_ethernet_port *port = netdev_priv(netdev);
-> +	unsigned long flags;
->  
->  	hrtimer_cancel(&port->rx_coalesce_timer);
->  	netif_tx_stop_all_queues(netdev);
->  	gmac_disable_tx_rx(netdev);
->  	gmac_stop_dma(port);
->  	napi_disable(&port->napi);
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. Can
-rx_coalesce_timer be re-armed after this hrtimer_cancel() in gmac_stop()?
-
-The port IRQ is still requested, and RX may still be unmasked, until
-gmac_enable_irq(netdev, 0) and free_irq() run later in gmac_stop(). When
-rx_coalesce_nsecs is non-zero, gmac_irq() does this:
-
-	if (val & (DEFAULT_Q0_INT_BIT << netdev->dev_id)) {
-		gmac_enable_rx_irq(netdev, 0);
-
-		if (!port->rx_coalesce_nsecs) {
-			napi_schedule(&port->napi);
-		} else {
-			...
-			hrtimer_start(&port->rx_coalesce_timer, ktime,
-				      HRTIMER_MODE_REL);
-		}
-	}
-
-This can happen in two ways:
-
-- A packet arrives before gmac_disable_tx_rx() and gmac_stop_dma().
-- The NAPI poll that napi_disable() waits for calls
-  napi_complete_done() -> gmac_enable_rx_irq(netdev, 1) while the RX status
-  bit is set again.
-
-Nothing cancels the timer after that. gmac_set_coalesce() sets
-rx_coalesce_nsecs from ethtool rx-usecs * 1000 with no upper bound. So the
-timer can stay pending for seconds after ndo_stop.
-
-If the interface is reopened in that window, gmac_open() calls
-hrtimer_setup(). __hrtimer_setup() then memsets a timer that is still
-linked in the hrtimer base timerqueue. Can that corrupt the timerqueue?
-
-gmac_open() also calls hrtimer_setup() after gmac_enable_irq(netdev, 1).
-That means gmac_irq() could arm the timer just before it is wiped.
-
-If the port is removed instead, the call chain is
-gemini_ethernet_port_remove() -> unregister -> ndo_stop. The
-devm-allocated netdev and its embedded port are then freed while the timer
-is still pending. Would gmac_coalesce_delay_expired() then dereference
-freed memory?
-
-DEFAULT_RX_COALESCE_NSECS is 0, so this path needs a non-zero ethtool -C
-rx-usecs setting first.
-
-> +	if (port->rx_skb) {
-> +		napi_free_frags(&port->napi);
-> +		flags = u64_stats_update_begin_irqsave(&port->rx_stats_syncp);
-> +		port->stats.rx_dropped++;
-> +		u64_stats_update_end_irqrestore(&port->rx_stats_syncp, flags);
-> +	}
->  	port->rx_skb = NULL;
-
-[Severity: Low]
-Should this patch have a Fixes: tag?
-
-The port->rx_skb = NULL line in gmac_stop() came from commit 06937db21ee3
-("net: ethernet: cortina: Make RX SKB per-port"). Before that commit, the
-in-progress skb was a static in gmac_rx() that was never cleared on stop.
-On the next frame, the start-of-frame path in gmac_rx() released the stale
-napi->skb:
-
-		if (word3.bits32 & SOF_BIT) {
-			if (skb) {
-				napi_free_frags(&port->napi);
-
-Now that gmac_stop() clears port->rx_skb, that check is skipped.
-gmac_skb_if_good_frame() -> napi_get_frags() then returns the stale skb.
-That is the failure this commit message describes.
-
-Commit 06937db21ee3 has its own Fixes: tag and went in through the net
-tree, so stable trees have probably picked it up. Would adding this tag
-let stable trees pick up the fix as well?
-
-  Fixes: 06937db21ee3 ("net: ethernet: cortina: Make RX SKB per-port")
-
->  	port->rx_frag_nr = 0;
->  	port->rx_dropping = false;
-
+diff --git a/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml b/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
+index aefa19c5b424..da47bb58ecfa 100644
+--- a/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
++++ b/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
+@@ -23,6 +23,9 @@ properties:
+   reg:
+     maxItems: 1
+ 
++  clocks:
++    maxItems: 1
++
+   interrupts:
+     items:
+       - description: mbox host irq line
+@@ -64,6 +67,8 @@ properties:
+       - description: Firmware name of RiscV core
+       - description: Firmware name of Data section
+ 
++  operating-points-v2: true
++
+ required:
+   - compatible
+   - reg
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-gemini-ethernet-fixes-3-v11-0-ecc01681f695%40kernel.org
+2.55.0
+
