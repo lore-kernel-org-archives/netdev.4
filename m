@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435405;
-	b=1LSb63eyta/pFS4i6rhgP9knYQ8XCLrwr5i62GJXQhff+FoIpNE5+P8ksGG40Y2zM/FE
-	 xEHNfCcP9cgke152GJ5U5nVyELAgOhJIV0t9Nx6eFIWf7wChBtJClPUBuaofJd4kZeeRq
-	 MVuORrt9nYR7zaU+qV4AjiHcZ3mKLTvXNP8dwJqJ42ryAOB3JHw9UdsP5jLJ6nPCR6KNE
-	 aruH3HzAZqxW+pwZv0WgZrP5akGj3ED5vIvbvXxcEjKglf3AICi1s3J6+wPdDUsUM7SaO
-	 SdpYN809QK1o0VhJpjtYSdeVOsyUXaILPW6K+Nc3+eSmhNdXsJDgw9YsUNK8Hsew5Iw==
+	t=1797435453;
+	b=IXI4ennJzJZJ7GyFgD0L2cSUhFvRDeNbZAroEYo6kbVfoRO6WmsrW+Pnz0CWt7vu3DAp
+	 hkn8MoxVxIwDWD2ACffjJsQBaKLoZV2Vk7CT608F3ryvwyS5qPGoyFqn5zUA7aHvF4Nby
+	 FtPeBp1N1h+VqA3g27ncqU65KUDivaWKw262OfTl2PE2sOhIF4kkcljf2yTLGWj8GfpY1
+	 5K1qCGOWUUx+3gjGuUGeettGVPAvH7qDI3m45moC7pi/0cmkHntbOli2qNDYlOStQ0Ut7
+	 RNch5fJdyL0E1t6IsWrDCiZ8sJOUIBTx53bsJw77s9Yk3v1CJ46ba/PYzPJGH5WrFQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435405;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=1iLXZCPHAu1Y10B0Y0WBycDCEeyC8eQndIUbt98wkI4=;
-	b=tF/Euj/JNua+tc+tX4yHCms0kO9fBtSIARkYWQFkcFxqfPk9SMOeycJI1FARelabf8Ye
-	 k9wk/XgjF0BU/u0BVCLhns41k7kFjBnADl9LVTYmKYIZuUUPhgBSS2pd8CSDnq/09j5F/
-	 iGzBcsVNACCKIMh4ON6lkvcE+Ik1RlQSFA/Q4PC6e2I8x0qSHq4oTw3eAD0lPt/eljVR7
-	 ZmT0qj/2cdaNDfTX2wqjvBQhH/T9i5oc0ND8vyyJuGif34s10M4dJv4BJUTJDuhD44S+4
-	 rdK1SyHTqUzG5k+UnwNSwTl/TN/2Um9LzEsDL7NtvRkW0cZ6iQbF58axuhk++NkDMCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435453;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=H/UDiSPMbR0CgjXILWEEX+aSziKGFjEU3mh/rBz5dTY=;
+	b=a8snXf+JQ+E2xpcZra0J847NnZOb1FKJXHrzCzbwJEOLn+Y4RDWX9EI99M+zZGk7Lq/5
+	 8R4d2WhCS203KJznWOQ/liUU30VJ0KuSA5cH/RoE+nSLpf1TJHDCkp1tGm8DyawdL6qK5
+	 +D7dN2pJqM1BTX8ZhFH5RSaUQ79AJmbxeNt9TP61QkS9Jyl5+OBjWD3vPA9oNC6zRkTVL
+	 uvi/K2sJ/J02si0/sb3ZlY5o2tfJHADqLrJFyJ8OgGjiEvi1SNi1/Iw9Ka3Xt2AV5AQCY
+	 QykWrHhjJhDyUu3fLwT8+HA2L4k/52835HdzfT1+7UNZsrbU6MFTSMVwErUQiNAk/IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlSECyQE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltt9yl9t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F273B606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 15:36:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 937C2606A322;
+	Wed, 16 Dec 2026 15:37:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlSECyQE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0ABD1F01565;
-	Wed, 16 Dec 2026 15:36:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltt9yl9t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95DE21F01562;
+	Wed, 16 Dec 2026 15:37:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797435404;
-	bh=1iLXZCPHAu1Y10B0Y0WBycDCEeyC8eQndIUbt98wkI4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YlSECyQEBWQ/eRoTortEsXB/dKcQCVRQdRaKkdB1wZ9WR36RjQMkJ2SFQx+aQ1GhY
-	 2Jt5jqtewmbw/Y2roRLUyv+bhXilgGo6OKi5C3F6fjWyLSotmt2LT4Qtn5TESVZThG
-	 8EDKKP3f9IPK5UpjPUIjW8AZ36mJOGRL9Hlz1KFGeniCM0jHpyC/HzxxNnohmwWrYT
-	 zUibstNcw+MP0cYEe8KeITs9cPRdEpYV8g58v+d2r3U7/ctJGdINnUS8e4+kruwHpS
-	 qG0cxh7LE1GpICs3H1pHM6GSG/pWnyWr5yKKIhZHLVKNZItSUmIxlEdoP3fsxA0/oY
-	 n3u5cd7sER+vg==
-From: Sasha Levin <sashal@kernel.org>
-To: Tung Quang Nguyen <tung.quang.nguyen@est.tech>
-Cc: Jon Maloy <jmaloy@redhat.com>,
+	s=k20260515; t=1797435453;
+	bh=H/UDiSPMbR0CgjXILWEEX+aSziKGFjEU3mh/rBz5dTY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ltt9yl9trjw2MfRQZCdq/USwGgVQhN/PzT/KGEyZJXhyERt0UILs7ZgHdWPizzkT4
+	 TSSqzxjEOGx/eabZXWvbo1J4TsQW6zCbRyKC5Q4rlFksPMn4PTo3MIhbEM9K+R22su
+	 vzaID5F70klZkmvBh0NaryzLyorPTdEE/sar2mLoTuNA/p9L87ciAfM8xIhArbOvOd
+	 l07BVT+X+Pg2wDdQlcBYuLxvXoFe+xH2luZC96YIkTJ4KS06ZHz7s/X8+/1X1OvawJ
+	 LpQMmzlLuZko9JArCSDADHBBOVLUZHZHhU0UuvOLHTW8rjnYqmWCRKad0iCdDiWejO
+	 QnR5ZTUasl+GA==
+Date: Wed, 16 Dec 2026 15:37:29 +0000
+From: Simon Horman <horms@kernel.org>
+To: Bin Luo <luob87709@gmail.com>
+Cc: James Chapman <jchapman@katalix.com>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	tipc-discussion@lists.sourceforge.net
-Subject: Re: [PATCH net] tipc: drop tunnel messages received on the broadcast link
-Date: Wed, 16 Dec 2026 10:36:42 -0500
-Message-ID: <20261216153642.750334-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <DU0P189MB23694A34996A9E97C3336060C65E2@DU0P189MB2369.EURP189.PROD.OUTLOOK.COM>
-References: <20261215170802.852106-1-sashal@kernel.org> <DU0P189MB2369CC3C713C6AB0C8CB7DD5C65E2@DU0P189MB2369.EURP189.PROD.OUTLOOK.COM> <20261216123014.2891644-1-sashal@kernel.org> <DU0P189MB23694A34996A9E97C3336060C65E2@DU0P189MB2369.EURP189.PROD.OUTLOOK.COM>
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] l2tp: hold module reference for session and netlink
+ ops
+Message-ID: <20261216153729.GJ192805@horms.kernel.org>
+References: <20261210074911.501-1-luob87709@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,52 +60,56 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210074911.501-1-luob87709@gmail.com>
 
-On Wed, Dec 16, 2026 at 01:03:56PM +0000, Tung Quang Nguyen wrote:
->> This isn't about tampering. It's a remote DoS: one packet and the
->> receiving CPU spins on bclock in softirq forever.
->
-> It is a tempering. As you wrote: "A peer can reach this with a single crafted broadcast-link
-> TUNNEL_PROTOCOL/FAILOVER packet wrapping a BCAST_PROTOCOL message."
-> The correctly-configured TIPC node never sends that  message.
+On Thu, Dec 10, 2026 at 03:49:11PM +0800, Bin Luo wrote:
+> From: Bin Luo <luob87709@gmail.com>
+> 
+> Pseudowire modules (l2tp_ppp, l2tp_eth) register callbacks in struct
+> l2tp_session (recv_skb, session_close, show) and in l2tp_nl_cmd_ops, but
+> their module lifetime is not properly pinned:
+> 
+> 1. l2tp_ppp takes no module reference at all for sessions created via
+>    netlink (pppol2tp_session_create()) or during asynchronous
+>    l2tp_session_del_work() after a PPPoL2TP socket closes. Unloading
+>    l2tp_ppp while an L2TPv3 PPP session exists succeeds immediately; the
+>    next tunnel teardown, debugfs read, or received packet then jumps into
+>    unloaded module code and panics the kernel:
+> 
+>      Workqueue: l2tp l2tp_session_del_work [l2tp_core]
+>      RIP: 0010:0xffffffffc002b611
+>      Code: cc cc cc ... <cc> cc cc ...
+>      Modules linked in: l2tp_netlink l2tp_core [last unloaded: l2tp_ppp]
+> 
+> 2. l2tp_eth_create() calls __module_get(THIS_MODULE) after rtnl_unlock()
+>    and after l2tp_session_register(), while l2tp_eth_delete() calls
+>    module_put(THIS_MODULE) from inside l2tp_eth itself. A concurrent
+>    tunnel close can run l2tp_eth_delete() and module_put() before
+>    __module_get() executes, underflowing the module refcount. Furthermore,
+>    l2tp_netlink invokes ops->session_create() without holding a module
+>    reference on the pseudowire module, so a concurrent rmmod l2tp_eth can
+>    transition the module to MODULE_STATE_GOING, block in l2tp_eth_exit()
+>    on genl_lock(), and unload l2tp_eth after l2tp_eth_create() calls
+>    __module_get() on the dying module, leaving a live session and
+>    net_device pointing into freed module text.
+> 
+> Fix both issues by tracking the owning pseudowire module directly:
+> 
+> - Add struct module *owner to struct l2tp_session, acquired via
+>   try_module_get(owner) in l2tp_session_create() and released via
+>   module_put(owner) in l2tp_session_free() (in l2tp_core) after
+>   session_close() and all session references have completed. Remove the
+>   racy __module_get()/module_put() calls from l2tp_eth.
+> - Add struct module *owner to struct l2tp_nl_cmd_ops and guard
+>   ops->session_create() and ops->session_delete() in l2tp_netlink with
+>   try_module_get()/module_put().
+> 
+> Fixes: fd558d186df2 ("l2tp: Split pppol2tp patch into separate l2tp and ppp parts")
+> Fixes: d9e31d17ceba ("l2tp: Add L2TP ethernet pseudowire support")
+> Fixes: 309795f4bec2 ("l2tp: Add netlink control API for L2TP")
+> Signed-off-by: Bin Luo <luob87709@gmail.com>
 
-This has nothing to do with how anyone's TIPC nodes are configured. On a
-machine with tipc loaded, an unprivileged user can create a user
-namespace with two network namespaces, set up a TIPC node in each over
-veth, and send this packet from one to the other. The CPU that gets it
-spins in softirq forever. That's a local DoS by any user.
+Reviewed-by: Simon Horman <horms@kernel.org>
 
->> Which earlier stage do you mean? The check is in tipc_bcast_rcv(), right
->> before the broadcast lock is taken.
->
-> I mean during TIPC decryption.
-
-Decryption tells you who sent the packet. It doesn't check what's
-inside it.
-
->> It's one compare on msg_user(), which tipc_bcast_rcv() reads again right
->> after. We already drop bad packets from peers in the broadcast code, see
->> 2b66974a1b61 ("tipc: fix out-of-bounds read in broadcast Gap ACK blocks").
->
-> That was also the same case. But at that time, it was the follow-up of commit
-> 9aa422ad3266 ("tipc: improve size validations for received domain records"),
-> I did not question how it was reproduced.
-
-That commit is Jon's fix for CVE-2022-0435, a stack overflow from a
-crafted domain record sent by a peer. It's the same situation as this
-one, and it was fixed in the receive path too.
-
->> That doesn't help here. A node that has the key can still send the
->> packet and hang its peers.
->
-> It is expected to help here. If not, something in TIPC encryption must be fixed.
-
-It can't help in the case above. Both nodes belong to the same user, who
-can set the key on both. More generally, a node that has the key can
-send this packet and it decrypts just fine. Encryption can't tell a
-valid message from a crafted one, that's up to the receive path.
-
--- 
-Thanks,
-Sasha
