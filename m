@@ -1,64 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=171.64.64.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797448728;
-	b=Vk+LdnZ5f8NAxbJMIF8b26Qk43NYTYBazAL4+2v/XM5/Au8DcQdQgs/YVSr++pKwZ3s7
-	 j/stNsWIaTexKfXl/0NJKryqSEPhvdEnZk/0ZnBAImowGkALpJE20so6cGGUHz8FX2ESE
-	 PJO+4PjJP75eNleOaXGeCWBcyBu8UC5YBI0qWuQSzLWrFgamFIcM69T3DgK1nBsiHgloz
-	 e2Mtb2RVhslFtB83p7FbWmkCJw2i6Zko1EoXdSXkew2mybqlNyeKvY7HiHI0m1CPWDCyZ
-	 HEB4CpBsxUKQOIU+D2c5vSAfdYIbkRjBv68yCVmzhJzK8ZIjHIT6SEZu9c84PdcyjTQ==
+	t=1797449299;
+	b=UsFYg40dcW5hYbFZiDKSqP1rlcB6ts1laJCMnR0TDSmvbN6ZGG9nvOZEF7cXiw+21luw
+	 6VrFebSBBgXSqW/lG/aMDtesVLgcSHWNHyF68SdMI7Qd+UMy4T71K7xuZtG6ERA68EwgU
+	 y9+jEIi61ysu4B5R71WZMo+3BaC4VNjOTyq2EfgjJPFhN12QdXHjfH3anP37wrcp5ZLUY
+	 yy2ZAuLWY7h51kbS70jJANkHrkVckveY9cDa8BEqg+XSpt5Ft71A4rZzXC60NYE0gMddJ
+	 eqDgeKD1dfUxReJ7NDZhxuiz8bYLAKMnNFAtVPqMgH8I21t32h8YCERKV6PggF4A8dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797448728;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=xsLAaQHquEyqtYqXKXWoSl/jQqd7PPHcjYv/VbKtDT8=;
-	b=oVber++lOlBj4bh2dw1rHbB3Fj0eCGNuBcLGNqjg012WgIyn9dEudtAyF+kkvkU26K2h
-	 auQDGZnj2YW+ATie2WwUaocMT9sXL+zEPONdVolDMVeOQCy0qXhfzjK8TqlRg31Oqc96s
-	 Yrk4r9eUx7peWSUvj+OjWb3xKbH0aA9gbEr+SM5E/mmI1MWTCHXUCOhEIOvZuzVEFuULM
-	 uFb3I+I3gF9fjRsKM0v0/m8By6MSB086d6SHh55nLji+5K6S0ezu25MYvsNw3DNaEyRze
-	 CVk1k4a5/6m7G9kjXgyHbNUdlndqXvrYyNLLzuSYlcjSlhv+ik99hv5GKgqTdDWnlsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797449299;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-Gm-Message-State:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding:X-Spam-Score:
+	 X-Spam-Checker-Version:X-Scan-Signature;
+	bh=iIZg+2gQpmP8dt7yqgWEXH6s5oxMq7BzVUaek6Qv6Is=;
+	b=VuQIgE+qmMxUYyr/pS1pKvgjtH1sutieoyHcEvUPrxU8sQhpPxTBf45hSnB/Q3bjs5FA
+	 I0B3WvcPIBBuaVhYLkN8Qe+oLlvXywmWVZoVNGIjtCbRJ6BJbRJH8EYY/Np4PdQ3F4LYh
+	 H67WV6z2AZbpGTY7XeCyL2p2jO1zPwkDRNlNvHFy3KnssTz0BDibQydKFElYCMshqHver
+	 FthrLDD6zIbHXnTEIATDZ8STH3aGrTllNzoqrT3DEeuTd1rlh579bFU3V0a+QEdf1P7tu
+	 XCaaO89yPUzc5koEbsfHE8njdrH5Fm4FS0nlvoRcHErVo9cMaNe093hCaiecWs8e/8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYVDLfGo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=cs.stanford.edu;
+	spf=pass smtp.mailfrom=cs.stanford.edu;
+	dkim=pass header.d=cs.stanford.edu header.i=@cs.stanford.edu header.a=rsa-sha256 header.s=cs2308 header.b="E/XFLQIt";
+	arc=none smtp.remote-ip=171.64.64.25
+Received: from smtp1.cs.Stanford.EDU (smtp1.cs.stanford.edu [171.64.64.25])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 751A5606A31D;
-	Wed, 16 Dec 2026 19:18:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6BFD606A322
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 19:28:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6BFD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cs.stanford.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.stanford.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYVDLfGo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB03B1F00936;
-	Wed, 16 Dec 2026 19:18:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797448728;
-	bh=xsLAaQHquEyqtYqXKXWoSl/jQqd7PPHcjYv/VbKtDT8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=oYVDLfGoKv8lNmHvw1WyhaN/oj1aFVdRa4/3i6j90jEKHIDRTFoC4htp9X8gxbEyK
-	 +Osygxe/hDIGTsHSKcvQOGwzsjEmBYI0AD/Eo1oLiHdO+pEz5f9PjfhPf5lQrzjml3
-	 UQQTxDGhGecrfXdVf5zm6oE/ELXef33w/nZodpelG3NSn6Jrbr3m8m3n3kuKyAcFyF
-	 savKompDiqDbygQtfi2c7zu8ADhM/HyTwQTP8SlOA0LnsMqxHQMqSsKBeeejkZYdWH
-	 1FuNXUhtdMw4asrWxlVnzepkVJnrBNqk4ud65AC7qwMUM7i24BENupJbMMw4ENBzzH
-	 SDr5pN/Wbmwyg==
-Subject: Re: [PATCH net-next v6 5/7] net: stmmac: dwmac-sun8i: serialize
- receive control updates
-From: netdev-bot+sashiko@kernel.org
-To: james.hilliard1@gmail.com
-Cc: netdev@vger.kernel.org, maxime.chevallier@bootlin.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- pabeni@redhat.com, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- wens@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org,
- clabbe.montjoie@gmail.com, willemb@google.com, nbb@tipi-net.de,
- boon.leong.ong@intel.com, kuba@kernel.org, cfsworks@gmail.com,
- o.rempel@pengutronix.de, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev
-Date: Wed, 16 Dec 2026 19:18:46 +0000
-Message-ID: <179744872639.3136.10728633375371763433@kernel.org>
-In-Reply-To: <20261215-submit-sun8i-rxall-v1-v6-5-784f50f01fcb@gmail.com>
-References: <20261215-submit-sun8i-rxall-v1-v6-5-784f50f01fcb@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=cs.stanford.edu header.i=@cs.stanford.edu header.a=rsa-sha256 header.s=cs2308 header.b=E/XFLQIt
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=cs.stanford.edu; s=cs2308; h=Content-Transfer-Encoding:Content-Type:Cc:To:
+	Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version:Sender:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=iIZg+2gQpmP8dt7yqgWEXH6s5oxMq7BzVUaek6Qv6Is=; t=1797449298; x=1798313298; 
+	b=E/XFLQItnxP0CoYPi+Mri7ljkMW9k8ukNKFTYrh+ssPe7EzjYdejkCW5WZXbPGpcrHqn3/oRXam
+	vVKaQKIS9+mLvOZlDbu6i9dxRirUIMqduAEoKgh5TU87eD/SITmnUfQ3jV8opik6VIFn870x62foB
+	e+mjykcs3blE/E/QBHGJfdWhZjKnn4tVcLS67UeKGBneqfpSaeYEvM8K7Ys08AZvtyFpsTTZ16Kng
+	lNmGRtmK9WSWb6ayUjhqUT70rO9QLw8MR0P4kMRvInx3EBCJuXFDWa8CSTUcqH77IRacGjrlpZrcx
+	yEAT/7m7yo9SHuNvPDZkLVLdKI9kvX4OIgrQ==;
+Received: from mail-yw1-f178.google.com ([209.85.128.178]:60783)
+	by smtp1.cs.Stanford.EDU with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.94.2)
+	(envelope-from <ouster@cs.stanford.edu>)
+	id 1xduff-0005DA-Ny
+	for netdev@vger.kernel.org; Wed, 16 Dec 2026 11:28:18 -0800
+Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b7c4178744so10597497b3.1
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 11:28:15 -0800 (PST)
+X-Gm-Message-State: AB4q+uGgmKEuIUUnOOFffI46yteGyu3P6PEKx1Cc+Nzq0NkTYAN6mecm
+	67s4EFty1cSHWMUQ+XgFJlBFiMnCzPJqn01ZLJVoknuJcji0EZxvnIDMV2Q7j4xmIqi+ccP4apm
+	kZMynaId3Kvj74VqDFRqTWxZXz3itX/Y=
+X-Received: by 2002:a05:690c:c62f:b0:8b5:6a79:6290 with SMTP id
+ 00721157ae682-8b7bf103556mr6865907b3.36.1797449295066; Wed, 16 Dec 2026
+ 11:28:15 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,121 +69,131 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261215214635.67984-1-ouster@cs.stanford.edu>
+ <20261215214635.67984-6-ouster@cs.stanford.edu> <3ef483e7-9403-4538-bcf2-a83e7a5678aa@kernel.org>
+In-Reply-To: <3ef483e7-9403-4538-bcf2-a83e7a5678aa@kernel.org>
+From: John Ousterhout <ouster@cs.stanford.edu>
+Date: Wed, 16 Dec 2026 11:27:39 -0800
+X-Gmail-Original-Message-ID: <CAGXJAmxHkH=X1afgUBCxyT9gVJC5JQJSSfhyEyefQ+2w6b=L1g@mail.gmail.com>
+X-Gm-Features: Aa3M54onmBiHl3FoVE2rbs1VAjfIgRUFgRla9PPMIzrBZ2LMUrqAJbYQPc3VcQw
+Message-ID: <CAGXJAmxHkH=X1afgUBCxyT9gVJC5JQJSSfhyEyefQ+2w6b=L1g@mail.gmail.com>
+Subject: Re: [PATCH net-next v21 05/15] net: homa: create homa_peer.h and homa_peer.c
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: netdev@vger.kernel.org, pabeni@redhat.com, edumazet@google.com, 
+	horms@kernel.org, kuba@kernel.org, skhan@linuxfoundation.org, 
+	bagasdotme@gmail.com, linux-doc@vger.kernel.org, corbet@lwn.net
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Spam-Score: -1.0
+X-Scan-Signature: 49896a3a751959820c06ecc920723d92
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Wed, Dec 16, 2026 at 12:11=E2=80=AFAM Matthieu Baerts <matttbe@kernel.or=
+g> wrote:
+>
+> Hi John,
+>
+> On 15/12/2026 22:46, John Ousterhout wrote:
+> > Homa needs to keep a small amount of information for each peer that
+> > it has communicated with, including information about the peer itself
+> > plus routing information to communicate with that peer. These files def=
+ine
+> > the peer-specific state and provide functions for storing and accessing=
+ it.
+>
+> (...)
+>
+> > diff --git a/net/homa/homa_peer.c b/net/homa/homa_peer.c
+> > new file mode 100644
+> > index 00000000000..3cab50e0a40
+> > --- /dev/null
+> > +++ b/net/homa/homa_peer.c
+> > @@ -0,0 +1,699 @@
+>
+> (...)
+>
+> > +/**
+> > + * homa_route_get() - Returns a homa_route object that can be
+> > + * used to communicate with a given host over a given socket. Indirect=
+ly
+> > + * provides access to a homa_peer object for @addr.
+> > + * @hsk:        Socket where the peer will be used.
+> > + * @addr:       Address of the desired host: IPv4 addresses are repres=
+ented
+> > + *              as IPv4-mapped IPv6 addresses.
+> > + *
+> > + * Return:      The homa_route associated with @addr, or a negative
+> > + *              errno if an error occurred. On a successful return the
+> > + *              reference count will be incremented for the returned o=
+bject.
+> > + *              The caller must eventually call homa_route_release to
+> > + *              release the reference.
+> > + */
+> > +struct homa_route *homa_route_get(struct homa_sock *hsk,
+> > +                               const struct in6_addr *addr)
+> > +{
+> > +     struct homa_peertab *peertab =3D hsk->homa->peertab;
+> > +     struct homa_route *route, *other;
+> > +     struct homa_route_key route_key;
+> > +     struct homa_peer *peer;
+> > +
+> > +     /* See if we already have a suitable route cached. */
+> > +     rcu_read_lock();
+> > +     homa_route_key_init(&route_key, hsk, addr);
+> > +     route =3D rhashtable_lookup(&peertab->route_ht, &route_key,
+> > +                               route_ht_params);
+> > +
+> > +     /* Note: if the refcount is zero below we don't have to remove
+> > +      * the entry from the table: the fact that the reference count
+> > +      * is zero means the entry has already been removed from the
+> > +      * table.
+> > +      */
+> > +     if (route && refcount_inc_not_zero(&route->refs)) {
+> > +             /* Make sure the route is still valid. */
+> > +             if (dst_check(rcu_dereference_protected(route->dst, 1),
+> > +                           route->dst_cookie)) {
+> > +                     /* jiffies advances every few ms; an unconditiona=
+l
+> > +                      * store here dirties the line ~1M times/s under =
+load
+> > +                      * for no extra freshness.
+> > +                      */
+> > +                     if (READ_ONCE(route->access_jiffies) !=3D jiffies=
+)
+> > +                             WRITE_ONCE(route->access_jiffies, jiffies=
+);
+> > +                     rcu_read_unlock();
+> > +                     return route;
+> > +             }
+> > +
+> > +             /* Drop the reference we just acquired above, then remove
+> > +              * the entry from the table.
+> > +              */
+> > +             homa_route_release(route);
+> > +             homa_route_remove(route, peertab);
+> > +     }
+> > +
+> > +     /* No existing entry, so we have to create a new one. Switch from
+> > +      * RCU to real locking for this.
+> > +      */
+> > +     rcu_read_unlock();
+> > +     route =3D homa_route_alloc(hsk, &route_key);
+> > +     if (IS_ERR(route))
+> > +             return route;
+> > +
+> > +     spin_lock_bh(&peertab->lock);
+> > +     peer =3D homa_peer_get(hsk, addr);
+> > +     if (IS_ERR(peer)) {
+> > +             spin_unlock_bh(&peertab->lock);
+> > +             homa_route_free(&route->rcu_head);
+> > +             route =3D ERR_PTR(PTR_ERR(peer));
+>
+> FYI, the CI spot a coccicheck issue with this patch, at this line:
+>
+>  net/homa/homa_peer.c:398:10-17: WARNING: ERR_CAST can be used with peer
+>
+> See: https://netdev-ctrl.bots.linux.dev/build/cocci/results/956509/
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Ahah; I wasn't previously aware of ERR_CAST. This is fixed in my
+sources now; thanks for the message.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch fixes the XDP-vs-phylink read-modify-write race only
-  for sun8i's EMAC_RX_CTL0.
-
---
-
-net: stmmac: dwmac-sun8i: serialize receive control updates
-
-This commit puts the per-MAC spinlock around the EMAC_RX_CTL0/EMAC_TX_CTL0
-read-modify-write sequences in sun8i_dwmac_set_mac() and
-sun8i_dwmac_flow_ctrl(). Without the lock, an XDP attach or detach during
-link-up can undo the negotiated RX pause setting. The commit also renames
-irq_ctrl_lock to reg_lock and updates all users.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
-> index add63eea97fa2..3ccd84fad2f98 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
-> @@ -655,10 +655,8 @@ struct mac_device_info {
->  	bool additional_32_addr;
->  	bool additional_64_addr;
->  
-> -	/* This spinlock protects read-modify-write of the interrupt
-> -	 * mask/enable registers.
-> -	 */
-> -	spinlock_t irq_ctrl_lock;
-> +	/* Serializes updates to shared MAC control registers. */
-> +	spinlock_t reg_lock;
->  };
-
-[Severity: Medium]
-The commit message blames the generic XDP path ("The XDP path stops and
-restarts the MAC without stopping phylink"). The Fixes: tag points at the
-generic XDP commit ac746c8520d9. Is the same race still open on the
-non-sun8i cores?
-
-stmmac_xdp_set_prog() calls stmmac_xdp_release() and stmmac_xdp_open()
-under RTNL. Both toggle the MAC through stmmac_mac_set() while phylink
-keeps running.
-
-The phylink resolve worker does not take RTNL, so stmmac_mac_link_up() can
-run at the same time. It does an unlocked read-modify-write of
-MAC_CTRL_REG:
-
-drivers/net/ethernet/stmicro/stmmac/stmmac_main.c:stmmac_mac_link_up() {
-    ...
-	old_ctrl = readl(priv->ioaddr + MAC_CTRL_REG);
-	ctrl = old_ctrl & ~priv->hw->link.speed_mask;
-    ...
-	if (ctrl != old_ctrl)
-		writel(ctrl, priv->ioaddr + MAC_CTRL_REG);
-    ...
-}
-
-The generic set_mac callbacks change the same register without reg_lock:
-
-drivers/net/ethernet/stmicro/stmmac/dwmac_lib.c:stmmac_set_mac() {
-    ...
-	old_val = readl(ioaddr + MAC_CTRL_REG);
-	value = old_val;
-    ...
-	if (value != old_val)
-		writel(value, ioaddr + MAC_CTRL_REG);
-}
-
-stmmac_dwmac4_set_mac() does the same on GMAC_CONFIG, and
-dwxgmac2_set_mac() does it on XGMAC_TX_CONFIG. Both registers are at
-offset 0x0, the register stmmac_mac_link_up() treats as MAC_CTRL_REG.
-
-Consider this sequence:
-
-stmmac_xdp_open()->stmmac_mac_set(true)
-    reads MAC_CTRL_REG (old speed, RE/TE clear)
-
-stmmac_mac_link_up()
-    writes the new speed/duplex to MAC_CTRL_REG
-
-stmmac_xdp_open()->stmmac_mac_set(true)
-    writes back the old speed with RE/TE set
-
-stmmac_mac_link_up()->stmmac_mac_set(true)
-    sees RE/TE already set, value == old_val, writes nothing
-
-Couldn't this leave dwmac100, dwmac1000, dwmac4/5 or xgmac running at a
-stale speed/duplex while phylink reports the negotiated mode? That would
-last until the next link change.
-
-The RX pause symptom does look sun8i-specific, because the generic
-flow_ctrl callbacks write separate flow control registers. The speed/duplex
-form of the same race still seems reachable, though.
-
-The new comment says reg_lock "Serializes updates to shared MAC control
-registers". However, MAC_CTRL_REG is still updated without it. Would it
-make sense to do one of these?
-
-- Narrow the comment and the commit message to the sun8i registers.
-
-- Also serialize the generic set_mac callbacks and the MAC_CTRL_REG update
-  in stmmac_mac_link_up(). fix_mac_speed() may sleep, so this would need
-  to re-read the register under the lock right before the write.
-
-- Stop the XDP path from toggling the MAC behind phylink's back.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-submit-sun8i-rxall-v1-v6-0-784f50f01fcb%40gmail.com
+-John-
