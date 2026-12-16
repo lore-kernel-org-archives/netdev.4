@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385209;
-	b=B+13zUcsH+lfkTSEmxlUjMLp0jeQFR3BPYGGZgGr1Hnu4JRGkNy7k80H4RkK7Vlr2UHu
-	 2wAwtl70veMbDA+qk1+OH7Gu+MKd9gp3Gl6Vic9bY9WNhkcxP8iYKu8O5wK2uUX4YEuCt
-	 eLDNsJg+t5yydr248XqytPmihaD5uJZjXhTYSMpEhfWjfGJKhOqblK2of2Pj6lXBf870Q
-	 qpqknCLbmH7CQt2bDZH8zojVO3KXl/ICXvmD1FuW/62ZrkAqUaAdqeeA9ky1tWYue3IyU
-	 fFSUVN5tmHXPQMGCcRBf53dgEQiJ14up5CklKSL0KdLinXtEUYoXlJrFPJLWAL1jYVA==
+	t=1797385215;
+	b=kYatpN4VRakE4VwRA5l2m4oA+/Xx/CXpNQIsRhjpMMA5jhRM6kEgHjCUWeP4lsshHW+N
+	 qsiqlmWj17YW9vzQo73H1pqzGFiSBkwKV6O+GrsiUMFPbQCNbFa39QPMjlCS3OAtlDIx8
+	 s9OwJ3pp3q0ZC/GDLAaqxiw8SUjE/X86wy0kushfe1L4Cwwm+szrIkJ+Q6KNj4JysZ97W
+	 Znr/dFMAXxm91dnrX0k/16GfXbMsH+5rNhcipVqQ/YKvU72cdrKq3agd4olnS7p5AUtmU
+	 +X/jhoNFzD03OPv9kwhyOz0GJhWQmnYctHjNGYZgYsIoxWba+iRSaDA7W7GmiG4ijkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385215;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=sPaG1xlFj23hmptHX0qx9TXB0/UuTp2IeGT7OxziYnc=;
-	b=mEuU/Wsf9iQTkgEKEcnnbDEeI073vbwpMvhD0wpbQLvIHotyJ4QBCFw0xVQjAimexl+L
-	 jV8eXi2MFc3d6wIVVODv+fBWGZHki+O3B/tSODb/lY+gaEhCyTV8prKoGibXEn66VuAZd
-	 pyIjzF8R3eNQp7ERcl45n0Mjj1uTBzRMFC5tPnah/pqsvxyA+CctTuLHAB0Ocgv8FnVmT
-	 siYPy+POAM9x+e9kJVPN2/Ijz2xIWwBKChX1d17I12/drW525dzq7UNSi3EjVcacDxiAk
-	 bzs9f34R4/DG+GN7YYma14m2QcsuFwO3SNU/bXwdYgOKJ1B1NqDI9ukbJJ2TIkWoneg==
+	bh=2sE8+UgxV6c3x7HEoHEW1bVNx7jSfUNZsnEDWDW5Pm8=;
+	b=zKsOlw1eMiogvNGuz62wgo7deMTBP8k/NYEUlo96SVvbq8A+d3D+MpoLLRF/gXeE5GBG
+	 dGepdo0tKTSmMVqgoUg1V/iAbz43nDEQ/UvBVu9u9p57Mn0Mqj34tdiPLUyYtPOMc2EWF
+	 f60S11mw1xSkpfgXR9RpoQKki9H/x632L2UnW/O0oHcLxPNJ9CJspVS7EUa9brS81Rt3v
+	 EYhYKo3dBaIqia0MxPK7Ggv2DBtUy09zrTHY3Oi//0AcJykX1osn7jTBpTH6dOMIhzTUj
+	 FXtJO1yse6xq6y1GBURiDqbcy14dSZCCFdt5uEcOvgNiigEuZnWNQNEE0A1mGkBv+7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UNEm+qjK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhb6OMkl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EB82606A329;
-	Wed, 16 Dec 2026 01:40:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52721606A32C;
+	Wed, 16 Dec 2026 01:40:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UNEm+qjK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCAC61F00936;
-	Wed, 16 Dec 2026 01:40:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhb6OMkl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDEF11F01562;
+	Wed, 16 Dec 2026 01:40:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797385208;
-	bh=sPaG1xlFj23hmptHX0qx9TXB0/UuTp2IeGT7OxziYnc=;
+	s=k20260515; t=1797385214;
+	bh=2sE8+UgxV6c3x7HEoHEW1bVNx7jSfUNZsnEDWDW5Pm8=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=UNEm+qjKhszG0nDTXm+tH8e6FbdDsyLUu8O+o+XqQPqfiiQjrkxDntZZEdDHFsgEN
-	 TM4WerTaZZ6RkclIzkKxkYjMvDzdHGdob+xDdKWig7K1KvSrr2wX+KY6NIMfQXY68V
-	 tZc3jpteJgphFb6jLHzhBhUMAPB9LPp1W+OA4WK7OS1TQ32IFdubZO8bCRH0U4PeF0
-	 GCiq0Db1F92Wz5gluigdiNpydJMktmvHKgEgdCqz8hs/L1D8aE+BhZ4wXR0IVP9Ozn
-	 tvqyrZSAdUsLBhxFgDpHJu3MHOn+S5c5FwbvJuxlv0rSwEkplSmtWiOKKR5DR7GNGQ
-	 KQnrhOBlbFjnA==
+	b=mhb6OMklHFCCfZhe/R3RreTTmICI2blIcaa0JfknmIGIBrJtY61MJ3nvtdAL5JASj
+	 rwX/AFg+PTXZInw/Gr170hWVHVG2Mh5m0A13DaCBUGtzHMUl4EKYVd+ZVxGoDcC6yE
+	 hTDOZhVtQwR+wy0pkAU2SC4qlT8DHvrnn/odhg/nC0wQ3/QCzoSs4+Uyt/kGLHwwOX
+	 RacHO+29zwBBA3RXWzBfhS0qzuyLvI6QrK/Pmf4Ria0k2cEPAFV+7a5S149t9sPLXz
+	 /4Ga0NuRxPk9LElIuzEToXc1X6nuY5wWAK7/xnStv7vL9Dr2FIGjR6U6KH96jQcwdr
+	 WZHMwmg7fpe5g==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B41392ED32;
-	Wed, 16 Dec 2026 01:40:08 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B89392ED32;
+	Wed, 16 Dec 2026 01:40:14 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,38 +54,38 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] tls: fix length underflow in tls_enc_record()
+Subject: Re: [PATCH net v2] net/mlx5e: TC,
+ reject tunnel keys without a tunnel device
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179738520740.786282.3942983334618192914.git-patchwork-notify@kernel.org>
-Date: Wed, 16 Dec 2026 01:40:07 +0000
-References: <20261209193735.17030-1-mason@kernel.org>
-In-Reply-To: <20261209193735.17030-1-mason@kernel.org>
-To: Chris Mason <mason@kernel.org>
-Cc: john.fastabend@gmail.com, kuba@kernel.org, sd@queasysnail.net,
- netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- rjethwani@purestorage.com, linux-kernel@vger.kernel.org
+ <179738521339.786282.9139630378519454851.git-patchwork-notify@kernel.org>
+Date: Wed, 16 Dec 2026 01:40:13 +0000
+References: <20261211071934.1730398-1-acassen@corp.free.fr>
+In-Reply-To: <20261211071934.1730398-1-acassen@corp.free.fr>
+To: Alexandre Cassen <acassen@corp.free.fr>
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, vladbu@nvidia.com, roid@nvidia.com,
+ jianbol@nvidia.com, netdev@vger.kernel.org, linux-rdma@vger.kernel.org
 
 Hello:
 
-This patch was applied to netdev/net.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed, 09 Dec 2026 14:42:27 -0500 you wrote:
-> The software fallback for TLS offload can panic the host if a record is
-> too short for its IV and tag.
+On Fri, 11 Dec 2026 08:19:33 +0100 you wrote:
+> The list of supported keys accepts the tunnel ones but only tunnel devices
+> parse them. On any other device these keys are silently dropped from the
+> match. Following rule is offloaded as a match on all IPv4 traffic:
 > 
-> tls_enc_record() subtracts their sizes from the record length without
-> checking that they fit.  A length of 20, for example, becomes 65532, and
-> the cipher runs past the end of the packet.  Lengths that are too long
-> are already trimmed to the packet.
+>   tc filter add dev eth0 ingress protocol ip flower skip_sw \
+>       enc_key_id 5 action drop
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] tls: fix length underflow in tls_enc_record()
-    https://git.kernel.org/netdev/net/c/4ad0bfe9eb2d
+  - [net,v2] net/mlx5e: TC, reject tunnel keys without a tunnel device
+    https://git.kernel.org/netdev/net-next/c/d2039357c18a
 
 You are awesome, thank you!
 -- 
