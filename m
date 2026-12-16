@@ -1,77 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412124;
-	b=eQR6c7ijMC+APT7k4cMPY1eIRD8lZ8Mm/hSrl61sl8cvYe1iAzOHmYbYo+GosJvdbVw1
-	 KZEpWmuidLR37WAKpf9MCdkOxRnvDPRrrUcZEOWqC/eqFowAnvxNujBBGKfPUMPrpU02D
-	 6qbPUhSCzuRoMFZHl/2nA/lYjYPsVmfUwPFWvvEhMn+TWU24QHRH1nEITfqZSMdqsgeN5
-	 9rflju8ww/S99qJz3gtrLd6GOpdnlKV1qe2zJf6lH8oxbyDwG6ifJxYwHXShNjuG3yKOZ
-	 pGPLLfEF0saBfNJbxlhjMmDp/V3/GMggbx1CifbHh/KPntEV2Hi5s6M1B50nt7wR5Tw==
+	t=1797412189;
+	b=q43qztOCdB4jkNTBMtL9CV3EdZ7TbGXvQhcEfmuMp2Urg8Co2CrmBrYTNyzl4FRW9asD
+	 6hZIa8sykLzR1R9RTJAqcbUkAwnrCDc1gZmg12N4y4leglvsGbvWnWG5/bP13+ffYiR6x
+	 wxoDLlfgYwKN+qfggn4fa1ABSZgkwSN5OVOvoeZStf69+G9+Nn752EEUXwiMBmM9zWCeu
+	 ottKsuqnWU/R/WQlKyAzKOp/IqjHaFVdEhK6q+SUX6VI344eODFFtKQNGw65WfIZdbKBw
+	 1FIVsU1jpOfdXlJ9f1T5dy0cqtFI208Er+SQFSr004gQIocw0DbAmO7TznrcMZeV5OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412124;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=swfUjHwbXlEKutQldg5trp9YAswX1GCzlzf2q3IJ3nU=;
-	b=HVEyfm+4Wex2wpFH2SVFtvc5nG1CBiWaTAb3or60VEnRCb+YRLvm1OR455A8U8kdWlw5
-	 alyRCImFH1vSUEisTnRcDeDGprnaWKmdo7MvLzQ+b6Bg+En8/sNXiwtG7ww/gogbiNWeO
-	 zqtWhRcFPYztUZpT/UUA9UMob89jEInfZM8vJRO04w/sUxh8DdP5K2UH6XO1FLYqXcCdp
-	 tSkZ4kCdRTmVXUKgWCV1uwFOjzwhzZE9rMS3Ez0cZe9BiNaMlLLtxdghMO0sZwoJ2lohZ
-	 3qwnyVon6MmsScR9zmqNenaMfBx82LCCE7gmvuxtx0yFC1ZSceYBd3O/PwOY48nfXkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412189;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uwMJLSwQi5QgKmuoaNuJE5cJB35PRmK3VezLpjLxHZQ=;
+	b=ZfqSTjNGR5p5J0a3cjjjuJoYGXxH4vThf+4s6IQBa303F4a/IAx9ojcMTJprSuq1Rqcs
+	 RhG8BsApGwzEJSPtl2h0Z0YjZgdZOcqqzSszC3x5CbFJemkrSpQkmdp9DNadWZdKpwItv
+	 7htVUhh/1X3o/695QynbqLntb6tRNQyG0EovQ0tM/W2ZodOAR/4PT37+IrDFCfcF8trVM
+	 Far5l6vgqfcBvTC36iru9l96jKPJo1tlDGLPQs55pLb7QMxYKZa0NNo+oMoU6ou8aYfnH
+	 s7kdYb469GAyjrl6un7UVEsRlMNKoq3xE9KNOVoVp3EIhbsnQZEjqtUINLkdx81Ta1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pE14bi15;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3QnaP2nh;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=uBsxsUIy;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D284606A31F;
-	Wed, 16 Dec 2026 09:08:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D284606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E0BE606A320
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 09:09:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E0BE606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pE14bi15
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 62C724E419DF;
-	Wed, 16 Dec 2026 09:08:41 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 354C960887;
-	Wed, 16 Dec 2026 09:08:41 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A37DB103C1E8C;
-	Wed, 16 Dec 2026 10:08:31 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797412119; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=swfUjHwbXlEKutQldg5trp9YAswX1GCzlzf2q3IJ3nU=;
-	b=pE14bi15vM3Nx5gpSJkXCpfmg/iv64GyWbW9py6+9Q2LLSeYgWLAqLjXkSwhTFC2ar8YgE
-	OjnaR4oVEVfT4q9HKrjTV9iTMa3782seIvl+87NuwtGUW+xafnlyj60fMWVKdqDfXgPfzG
-	o0m4E5rutotIxCGSXdNLyXedc+zL9DpHyb9BnV77QW3zEiHk/FzSr/Nzp4d/raR+q2IFVg
-	h1q3PmvztAnvqXWak7hvE/c4GLlkHES4ut2BHQVCsYFZrha6s1tb3mBTyhAg80tzT/ICGq
-	YX8pF4n6IpuHBFQ8ScjM70bHVz5lqfJfxdYqPJ2yZCKRCrYmxKj6Za5y4oOY0w==
-From: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>
-To: Andrew Lunn <andrew@lunn.ch>,
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3QnaP2nh;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=uBsxsUIy
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797412187;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=uwMJLSwQi5QgKmuoaNuJE5cJB35PRmK3VezLpjLxHZQ=;
+	b=3QnaP2nheVa/unufRnzcuR68C6fEWDdFK/SDLeHTLbIALif6VxEnWA5/FflP3csdffMeCm
+	xH1Dszi2gtux9FzUEF77X4j4XLj03JcItpB++VYyawSoq6xrJlGrbTdxlZ0rHlFmCYzuS1
+	pFyjviv+PxTtinArNkKM+9ZpMi4tUxpDqmkdzgoll19SLQY0t1nR1dbnaKflDmG3Re5E80
+	ZEnUbjCqGqgQ4VA9YvkIL/WCOq2cAlDQsGbdKvFdpWfb6Yzx79W0Kf2X+oREJeE32X80Vt
+	LFO9iiIlUU9rp09trCa7JsVV+/AOrvMUXO/qrlf7H13QVXO6Q+Jfy+UYLDcaQw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797412187;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=uwMJLSwQi5QgKmuoaNuJE5cJB35PRmK3VezLpjLxHZQ=;
+	b=uBsxsUIyXKne+8Q0jLTjLC3yKqxgaAqOHp6lHOLO+VPi4WYeufv9SCb6d6XAfHVIjIHmCf
+	ge8mwbv7BDy7d/Dg==
+To: netdev@vger.kernel.org
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	"(JC), Jayachandran" <j-rameshbabu@ti.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Danish Anwar <danishanwar@ti.com>,
+	Daolin Qiu <d-qiu@ti.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Felix Maurer <fmaurer@redhat.com>,
 	Jakub Kicinski <kuba@kernel.org>,
-	davem@davemloft.net,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
+	Neelima Muralidharan <neelima@ti.com>,
 	Paolo Abeni <pabeni@redhat.com>,
+	Praneeth Bajjuri <praneeth@ti.com>,
+	Pratheesh Gangadhar TK <pratheesh@ti.com>,
+	Richard Cochran <richardcochran@gmail.com>,
 	Simon Horman <horms@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Bobby Eshleman <bobbyeshleman@meta.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Breno Leitao <leitao@debian.org>,
-	matttbe@kernel.org
-Cc: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>,
-	thomas.petazzoni@bootlin.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH RESEND net v2] selftests: drv-net: pause: ensure the link partner sees the link when probed
-Date: Wed, 16 Dec 2026 10:08:27 +0100
-Message-ID: <20261216090829.584729-1-maxime.chevallier@bootlin.com>
-X-Mailer: git-send-email 2.56.1
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	Eric Dumazet <edumazet@kernel.org>
+Subject: [PATCH net-next v16 1/8] hsr: Add header_ops::parse_protocol
+Date: Wed, 16 Dec 2026 10:09:10 +0100
+Message-ID: <20261216-hsr_ptp-v16-1-4e49015e0e14@linutronix.de>
+In-Reply-To: <20261216-hsr_ptp-v16-0-4e49015e0e14@linutronix.de>
+References: <20261216-hsr_ptp-v16-0-4e49015e0e14@linutronix.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,81 +90,42 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-When probing for the kselftest remote in the Pause test, we try to
-detect if it is directly connected to the DUT, or if it's reached
-through switches.
+af_packet uses dev_parse_header_protocol() to assign skb::protocol.
+The hsr stack does not assign a callback so the field is assigned to 0.
 
-For that, we trigger a renegotiation on the DUT, and check if the link
-flaps on the remote end. The current implementation may hit a race
-condition if the link flap happens so fast that we don't see it when
-checking on the remote.
+There is nothing known to be broken because this is missing. Having a
+callback assigned makes it possible to use the protocol field later in
+the series by packets which originate from the AF_PACKET interface.
 
-Let's rework the logic by measuring the number of link state changes on
-the remote, then triggering the renegotiation, then re-checking on the
-remote if the link change counter has changed, or changes within the
-timeout window.
+The header used by the HSR stack corresponds to the ethernet header for
+the "first" part so the protocol member is at the same position.
 
-While at it, do a small refactor to store the "get the link change
-counter" command into at dedicated variable that we re-use afterwards.
+Use eth_header_parse_protocol() for the hsr_header_ops's parse_protocol
+callback.
 
-This has been found while running the stmmac kernel selftest suite
-between an imx8mp + ksz9131 PHY and a Intel i350-T4 card, the
-renegotiation happened too fast to reliably see it on the intel card
-side.
-
-Fixes: 8f897f26ef34 ("selftests: drv-net: pause: Validate the pause autonegotiation with a partner")
-Signed-off-by: Maxime Chevallier (Netdev Foundation) <maxime.chevallier@bootlin.com>
+Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
+Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 ---
-Sorry for the resend, it seems this one has been lost in the
-flood, it's required to get the pause tests to pass and for
-the EEE series too.
+ net/hsr/hsr_device.c | 1 +
+ 1 file changed, 1 insertion(+)
 
- tools/testing/selftests/drivers/net/hw/pause.py | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+diff --git a/net/hsr/hsr_device.c b/net/hsr/hsr_device.c
+index fc512204600cd..59df647d2fd45 100644
+--- a/net/hsr/hsr_device.c
++++ b/net/hsr/hsr_device.c
+@@ -247,6 +247,7 @@ static netdev_tx_t hsr_dev_xmit(struct sk_buff *skb, st=
+ruct net_device *dev)
+ static const struct header_ops hsr_header_ops =3D {
+ 	.create	 =3D eth_header,
+ 	.parse	 =3D eth_header_parse,
++	.parse_protocol =3D eth_header_parse_protocol,
+ };
+=20
+ static struct sk_buff *hsr_init_skb(struct hsr_port *master, int extra)
 
-diff --git a/tools/testing/selftests/drivers/net/hw/pause.py b/tools/testing/selftests/drivers/net/hw/pause.py
-index a18d3d7f2653..4f7b1652ba10 100755
---- a/tools/testing/selftests/drivers/net/hw/pause.py
-+++ b/tools/testing/selftests/drivers/net/hw/pause.py
-@@ -8,6 +8,7 @@ Driver-related behavior tests for Pause-based Flow Control.
- import errno
- import json
- import os
-+import time
- 
- from lib.py import KsftFailEx, KsftNamedVariant, KsftSkipEx
- from lib.py import NetDrvEpEnv
-@@ -99,8 +100,8 @@ def controllable_lp(cfg):
-     if controllable is not None:
-         return controllable
- 
--    before = int(cmd(f"cat /sys/class/net/{cfg.remote_ifname}/carrier_changes",
--                     host=cfg.remote).stdout)
-+    carrier_changes_cmd = f"cat /sys/class/net/{cfg.remote_ifname}/carrier_changes"
-+    before = int(cmd(carrier_changes_cmd, host=cfg.remote).stdout)
- 
-     ret, _ = ethtool_ret(f"-r {cfg.ifname}", is_get=False)
-     if ret != 0:
-@@ -108,8 +109,14 @@ def controllable_lp(cfg):
- 
-     wait_for_aneg(cfg, link_drop=True)
- 
--    cfg.lp_controllable = int(cmd(f"cat /sys/class/net/{cfg.remote_ifname}/carrier_changes",
--                                  host=cfg.remote).stdout) > before
-+    link_changed = False
-+    end = time.monotonic() + 5
-+    while not link_changed and time.monotonic() < end:
-+        time.sleep(0.1)
-+        after = int(cmd(carrier_changes_cmd, host=cfg.remote).stdout)
-+        link_changed = after > before
-+
-+    cfg.lp_controllable = link_changed
-     return cfg.lp_controllable
- 
- def require_controllable_lp(cfg):
--- 
-2.56.1
+--=20
+2.55.0
 
