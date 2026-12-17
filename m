@@ -1,59 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797539113;
-	b=MNUHEMmphXbdk4MkwUd3Up/EUPbhbWzpFef9ks9anxhPuLIIl/DKXPBHttz/p19euB/q
-	 UVvS7FbaONrZ8Xw3EMdi3M07QsVMmZ6FUgYbrlRUFq5L98iEDNEzjG31wImLrwxf6m+GV
-	 wzNVJufTsUKtBfyLssZC90GH6h5QL9DPJdJYrjDKGHabKiQFAOOZFloxUQzgt/r2fI2xx
-	 rCZ4DdHc6sNrzC6P750bDWwO5Xi+kfFgr4CSLLcej2EEVDbDMuxUHqZe+BKbzhSld6W/T
-	 ctA5gNhzLXzaL6XDGVJpLXlKvwl22Mfc4PHRPvCqQOD0cYM4EBIrt8OLZYvV+ZdkaHA==
+	t=1797539287;
+	b=PFNadmohPEFFB2B0UThYACy+8dyIUWHr/zFY17EHJ7AO9RlxpWiaRCaFJNICc18bOdTP
+	 kGTZd+6tAwa8g+6dAJ4qX4EpY150yd55mUpxlv+Qw2P6WsP1A7/aMB0ZvyLGQGEpA2t7i
+	 H1L7RkWMUA3K9tF/XOfoZ9BiE7z3YXqp2GL9tKQ6KKFT7mXDgUGN5VLzrEtGfLiy7D8eL
+	 vV37GYni9DO5rXGBXL9sYnVbNicbIXxGLEKeXQXR5X2w+2F3k+fgtc9fKJDNjU0EyUewR
+	 PUjkdBwrvg2PlN0CJwaTzdLyZ9bLLgWZV9IjpVmRvIyTkD3kNtIn9vjWuLkoTCeKQ4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797539113;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=e8z08nGYqYpli4QYZpt1dQPNiq681OcGHRbrku1v+Kw=;
-	b=F6xUwofJ5j3kuW9u1u1dFPDAidOYGuDogSZFAtnGlUv2PNjJf89O9GNiraeozYfjFEOb
-	 1c5yD0nQD8czS7uErP9ZVzRKzbrTP+5bX+R3xiy/hz8pS+kLNQ7oFwu6RfXV81e35nTPT
-	 ApR0rC027sqwzeFuP2aGOEraC9RyTSkqeVxkDWCOnbVM2lMpTK2vuLkzoHuVoORDJGUyT
-	 sYLavhoaxo2EUAB7TQujCai41/F76KKR7wHF3pODcBKBVjuzZXI2WZLvM1apANfUgkhdc
-	 +YYM2GFWmozsi2SzZbhDtmPrAxlFqsJ/Uhr0AJx3k+ln1FaQVQ6JQFYPGMeIdqYPRhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797539287;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jnFnryd+U5d308gWMb4bNM7K2Ky5jUvS5uQ3+RCR7sI=;
+	b=tiR8G5SYroZiHtzsFElwXRdpoV3pk3GsXxW1J2aAV8Uf0RWIv086OpU1gfQBR+ZqCOvI
+	 ZWbF+rX2YgGFgqIelMdWdEpxlZrGmRDnpiR3D0rS3DhI150a21ikA5dg4P7V1mGYcgRi9
+	 ydpIggRxDxlnQ98nrh8HpxTfoZOwGa4CCpaqvAx34ODUcNQwuWsVXa1LYSoPr+iPiUaK1
+	 Tuf8vfOPkFiJJFJpjvsnH7K35yWdMaf6ja7ddQYjSAILO9AVv0TJMbP7R9RYwYB4kHwEr
+	 oDR4v1q/U7cyXd01bsmU1pXFB2F3C1V9Bai/epp/9jgCgaYAceVu77J5Ni3Fy6XGORw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOjqjV3z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Di9KwqQj;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F16CC606A323;
-	Thu, 17 Dec 2026 20:25:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50AAB606A32D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 20:28:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50AAB606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOjqjV3z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 362491F000D9;
-	Thu, 17 Dec 2026 20:25:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797539112;
-	bh=e8z08nGYqYpli4QYZpt1dQPNiq681OcGHRbrku1v+Kw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=KOjqjV3zKdz3iSbJHc8o5yNvG3mAsgb5ASZLGqZMDvKWg3mHES88hrqCxIFo00eJA
-	 uDyG9SOk6GQAItRGyGH/h8t2lwavmTY2Ojzifu+h7EJTZeEW8YnC5h3oHFhOzUK15W
-	 1nkaeVbgNCfLezXFBhVtBooysBx3KGnpF/v0GQGiQbtd8hEUk6uM6HnY83V1JW/2T4
-	 zsiso5h4lLOd7GYGhZhk4GI/zssmlWQE7WZjLjN04DfjzhuzxXV6jWTRDEHAeuUfuN
-	 Y9zrnxi3VH4uztez4TD0KU3kX6u8TyNPLuFjnszGZXGupdgnWcsXKJ/U3+FJQNdDUz
-	 ysYI8wE3gDZnw==
-Subject:
- Re: [PATCH net v2] r8169: use new Tx descriptor format for TSO on RTL8127A
-From: netdev-bot+sashiko@kernel.org
-To: javen_xu@realsil.com.cn
-Cc: hkallweit1@gmail.com, nic_swsd@realtek.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 17 Dec 2026 20:25:11 +0000
-Message-ID: <179753911172.3147.9705193820685547193@kernel.org>
-In-Reply-To: <20261214082344.1762-1-javen_xu@realsil.com.cn>
-References: <20261214082344.1762-1-javen_xu@realsil.com.cn>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Di9KwqQj
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38699cf08dfso1733345eec.1
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 12:28:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797539285; x=1798144085; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jnFnryd+U5d308gWMb4bNM7K2Ky5jUvS5uQ3+RCR7sI=;
+        b=Di9KwqQjaSbqOEHHIPMCiM+dG3/wXeehoSkgbQopoWegviGZV4Um+ViRvb0XFuUMQ6
+         lORt1FKPhLOqCgzRzKWuHFw4tmh0LipXFt7oNO24vzjFc5mE1bUCeE1HtA98oQal6iCs
+         2Z97I36YEHtSdPRZbJEmtZ8PbpJtpyPUjZAYerDfW3xDnS5FwRnGOO39mZSr0ao6HPVg
+         qxV3ZrtVeAq7HUoePgXLiYx5BOkSdU/XGz+hh1hzT9iZEo9T79eRKSYwFeBcGk6DX7t0
+         VHxiUGJ7kCfyf7Vr0z4Ol8J3fr0bGlkvzpRk4LxvJr1urvxMnPAZOBwbuxc+S9FahwI6
+         mwkA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797539285; x=1798144085;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jnFnryd+U5d308gWMb4bNM7K2Ky5jUvS5uQ3+RCR7sI=;
+        b=tvIL/7Rhcs3Rqiaguc0CZHa3S+mrieOU8GRQidnfKIcc1XW8EPlaEmXjx+83rlGZEP
+         eSNBoz7RvoVAVA9tyvGfhGpRpmtG5XFPB1hzR5lWtgjR0rLEeIj/qMNBGQoQP1Wi2lGP
+         qiRgX6zEfBZNeyF9PJogTBy8DS7ZTC+XRlWSd29lAvhSF3LJ1m638Prf9tr/7VmXlNnP
+         fRxNk4zzqKpszlLe+EJjF/X5YcCtNcCk1pYiRwWhZJIcBA9lopQjQoCuIzqgGrKFUlcu
+         I1q1oeo1dl/4emLukp0hk0r9z/lBNlFF4YyjJJ3rCknHvILDsvMHJYKByn+iXRY21wDm
+         GWUg==
+X-Forwarded-Encrypted: i=1; AL+hErH4/8X8+xgjaGdc1HitbqrkO9o8zteZ7jbtI2ZxKw7JLFnirwG9GnTpuJgNyZPzm+Z5cUq1M20=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHO05TXTCapIa8ktmuVsDK/3qxuwykHSvU6NX/ZGyqaZChQ0Vgq
+	DeUOhmw9BbExuoGO82XJpsahG4Qc/ARkBPpIB+A/PrOLEwMw3veeLJKA
+X-Gm-Gg: AZFdTZeW8QSGx3UH4rViJXq6CbsKdAP6b1rdbgFJsstE9BB8IH7ZUTDIWAy1eRXcucm
+	Cw5uOJunaRXO3FNTMwx0eNS2vvvF9iXyHQb11wcSNPSRqs/iU+eJ/a/+R0eFjb84c/pEvqAfh9L
+	uocXH7V7TzRW1AF/4nwP0nbFGsuBaNB1tM5WDXsk/lBVvtHjmXcrv78uF2JWTLD25EDjmUGL96g
+	INUxLym0tVedg98h+KUJjVpDrZkCGrhwFj1FibzdSstAgEObAf9sK1HnWi2dtRKApBHVD7cLWQ4
+	8GghGLOSpZYBXLJfczUcmvAWj9MbjrX0wjBt61Ok/WAcIJrKUaUh7dRJV3Yrf0szb+tSqNMbLQ2
+	V0qlI7bY09nJJeJFBkjzxsd0WQxmQXv1rE77tkwMCdD9rZS7//nqjoiW2ulKgHKMCIgnIbiMRjk
+	7GxoMIiyhG7fc6LbeYspRCjuePO6CKSGW+CNBR4wY3c9+LPGXoeUD5GBCo1f+7I+KW3VYB89Ha1
+	LWrXYHaVVvCspYCR3/OepQRajHRMxN1vEqpc+CZj3zUeGEqco/+Tcnz2eFXERaKyk3OpvjIE+43
+	KAt+M/tKQa0p8LOmY0uw/e0W4F39RGTuLL0DLFD7Od2a3/tJTp425R/AwQrekDsGq+qdlk/+mjP
+	kqfsb8GDhEyhI7O8vj/8KunqAXFEkiOjOTkQ=
+X-Received: by 2002:a05:7300:a59a:b0:386:b26b:d67a with SMTP id 5a478bee46e88-38a725ca4c7mr3185208eec.12.1797539284943;
+        Thu, 17 Dec 2026 12:28:04 -0800 (PST)
+Received: from Desktop-Devnak.lan ([182.130.250.223])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f9dcesm21462089eec.12.2026.12.17.12.28.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 12:28:04 -0800 (PST)
+From: Beyonme Devnak <devnakx@gmail.com>
+To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	cake@lists.bufferbloat.net,
+	Beyonme Devnak <devnakx@gmail.com>
+Subject: [PATCH net] net/sched: sch_cake: initialize cobalt rec_inv_sqrt in cobalt_vars_init()
+Date: Fri, 18 Dec 2026 04:27:48 +0800
+Message-ID: <20261217202748.8783-1-devnakx@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,189 +104,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+cobalt_vars_init() clears struct cobalt_vars with memset(), leaving
+vars->rec_inv_sqrt set to 0 instead of inv_sqrt_cache[0] (~0U).
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 2
+As noted in the comment above cobalt_should_drop(), both entries 0 and 1
+of inv_sqrt_cache[] are ~0U (~1.0 in Q0.32 fixed-point) so that the first
+packet exceeding the sojourn target schedules vars->drop_next at
+now + p->interval via cobalt_control(). However, on a freshly initialized
+flow bucket where cobalt_invsqrt() has never been called,
+vars->rec_inv_sqrt is still 0. As a result:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+1. On the first over-target packet, cobalt_should_drop() sets
+   vars->dropping = true, sets vars->count = 1, and computes
+   vars->drop_next = cobalt_control(now, p->interval, 0) = now.
+2. On the very next over-target packet, next_due evaluates to true
+   immediately (without waiting p->interval), causing a premature
+   drop or ECN mark on transient slow-start bursts.
 
-- [High] r8169: unbounded gso_size overflows opts[1] flags in
-  rtl8169_tso_csum_v3()
-- [Medium] The patch and the existing code describe MAC OCP register
-  0xeb58 in conflicting ways, and the commit message does not match the…
-- [Low] The comment added by this patch, "/* Hardware treats TD2_GTSENV4
-  == 0 as IPv6 */", is in the wrong function.
-- [Low] r8169: missing return false on unknown gso_type in
-  rtl8169_tso_csum_v3()
+Once that first premature drop or mark occurs, cobalt_invsqrt() populates
+vars->rec_inv_sqrt from inv_sqrt_cache[], masking the bug for subsequent
+flows hashing to the same bucket.
 
---
+Initialize vars->rec_inv_sqrt to inv_sqrt_cache[0] in cobalt_vars_init()
+so fresh flow buckets wait a full interval before the first congestion
+signal as intended.
 
-r8169: use new Tx descriptor format for TSO on RTL8127A
+Fixes: 046f6fd5daef ("sched: Add Common Applications Kept Enhanced (cake) qdisc")
+Signed-off-by: Beyonme Devnak <devnakx@gmail.com>
+---
+ net/sched/sch_cake.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-This patch adds a new TSO descriptor encoding for RTL8127A
-(RTL_GIGA_MAC_VER_80) that puts the GiantSend flags in opts2. It also
-writes MAC OCP register 0xeb58 in rtl_hw_start_8127a() to enable the new
-layout. The new encoding is used from rtl8169_start_xmit() through a new
-rtl8169_tso_csum_v3() helper.
-
-> diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
-> index 1da64c6e39e26..105287384f9c0 100644
-> --- a/drivers/net/ethernet/realtek/r8169_main.c
-> +++ b/drivers/net/ethernet/realtek/r8169_main.c
-
-[ ... ]
-
-> @@ -4365,6 +4373,9 @@ static void rtl_hw_start_8127a(struct rtl8169_private *tp)
->  {
->  	rtl_set_def_aspm_entry_latency(tp);
->  	rtl_hw_start_8125_common(tp);
-> +
-> +	/* enable new TSO descriptor layout */
-> +	r8168_mac_ocp_modify(tp, 0xeb58, 0x0003, 0x0002);
->  }
-
-[Severity: Medium]
-Which bit of 0xeb58 selects the layout that rtl8169_tso_csum_v3() relies
-on?
-
-rtl_hw_start_8125_common() also runs for RTL_GIGA_MAC_VER_80, and it
-already describes bit 0 of the same register as the new Tx descriptor
-format and clears it:
-
-rtl_hw_start_8125_common() {
-    ...
-	/* disable new tx descriptor format */
-	r8168_mac_ocp_modify(tp, 0xeb58, 0x0001, 0x0000);
-    ...
-}
-
-This new write then clears bit 0 again and sets bit 1. After this patch,
-the bit the driver calls the "new tx descriptor format" stays disabled on
-RTL8127A.
-
-The commit message says:
-
-    RTL8127A should be used with the new Tx descriptor format, where the
-    GiantSend (TSO) flags live in opts2.
-
-The commit message doesn't say that a separate bit (bit 1) is what
-actually changes. The two sites also use different names ("tx descriptor
-format" and "TSO descriptor layout").
-
-Suppose bit 0 is actually the selector the new opts2 TSO encoding needs.
-The MAC would then stay in legacy mode while rtl8169_tso_csum_v3() sets
-TD2_LSO, TD2_GTSTCP and TD2_GTSENV4 at opts2 bits 16, 30 and 29. Bits 29
-and 30 are the legacy TD1_IPv4_CS and TD1_TCP_CS positions, and opts1
-would have no legacy GTSENV bit. Could that bring back the TSO hang this
-patch is meant to fix?
-
-Could the 0xeb58 bits get named defines? It would also help if the commit
-message said which bit selects the new TSO layout and how it relates to
-the bit 0 cleared in rtl_hw_start_8125_common().
-
-[ ... ]
-
-> @@ -5001,6 +5012,7 @@ static bool rtl8169_tso_csum_v2(struct rtl8169_private *tp,
->  		if (shinfo->gso_type & SKB_GSO_TCPV4) {
->  			opts[0] |= TD1_GTSENV4;
->  		} else if (shinfo->gso_type & SKB_GSO_TCPV6) {
-> +			/* Hardware treats TD2_GTSENV4 == 0 as IPv6 */
->  			if (skb_cow_head(skb, 0))
->  				return false;
->  
-
-[Severity: Low]
-Is this comment in the wrong function?
-
-rtl8169_tso_csum_v2() is the legacy-layout path for every csum_v2 chip
-except RTL_GIGA_MAC_VER_80. It never uses TD2_GTSENV4, and a few lines
-below it selects IPv6 explicitly:
-
-			tcp_v6_gso_csum_prep(skb);
-			opts[0] |= TD1_GTSENV6;
-
-The comment contradicts the code next to it.
-
-The v2 changelog says "Document that TD2_GTSENV4 clear selects IPv6 in
-rtl8169_tso_csum_v3()". However, the SKB_GSO_TCPV6 branch in
-rtl8169_tso_csum_v3() below still has no comment:
-
-> +	} else if (shinfo->gso_type & SKB_GSO_TCPV6) {
-> +		if (skb_cow_head(skb, 0))
-> +			return false;
-> +
-> +		tcp_v6_gso_csum_prep(skb);
-> +	} else {
-
-[Severity: Low]
-What happens to an skb that has gso_size set but neither
-SKB_GSO_TCPV4 nor SKB_GSO_TCPV6 in gso_type?
-
-In rtl8169_tso_csum_v2() the else branch only warns. TD1_GTSENV4 and
-TD1_GTSENV6 are set inside their own branches, so giant send stays
-off for that skb. In rtl8169_tso_csum_v3() the else branch also only
-warns, but the code after the if/else then sets TD2_LSO and TD2_GTSTCP
-unconditionally, with TD2_GTSENV4 clear. The hardware reads that as an
-IPv6 TCP TSO request, even though tcp_v6_gso_csum_prep() was never
-called and the frame may not be TCPv6 at all.
-
-This should be rare, but it does not look impossible. An skb with
-gso_size set, gso_type 0 and CHECKSUM_PARTIAL gets through
-gso_features_check(), because net_gso_ok() returns true for a zero
-gso_type. Generic XDP redirect via generic_xdp_tx() also calls
-netdev_start_xmit() without validate_xmit_skb(), so for example a small
-SKB_GSO_UDP_L4 skb from a tun device could reach rtl8169_start_xmit().
-Both need a misbehaving upper layer or a privileged setup, so this is
-not a security issue, but programming a bogus IPv6 TSO descriptor seems
-worse than dropping the packet.
-
-Since rtl8169_start_xmit() already drops the skb at err_dma_0 when
-rtl8169_tso_csum_v3() returns false, could the else branch return
-false after the WARN_ON_ONCE()?
-
-[Severity: High]
-rtl8169_tso_csum_v3() shifts mss straight into opts[1] without
-bounding it to TD_MSS_MAX. The MSS field is 11 bits wide at bits
-18..28, so any gso_size above 0x7ff spills into bit 29 (TD2_GTSENV4),
-bit 30 (TD2_GTSTCP) and bit 31, while the MSS that the chip actually
-sees is truncated.
-
-For example, an IPv6 TSO skb with gso_size 0x800 ends up with
-TD2_GTSENV4 set and an MSS of 0. By that point tcp_v6_gso_csum_prep()
-has already zeroed payload_len, so the chip gets an IPv4 giant send
-request with MSS 0 for an IPv6 frame. With gso_size 0x2000, bit 31 is
-set instead, again with MSS 0. The commit message already says that
-TSO descriptors the chip does not expect can hang RTL8127A, so
-couldn't this stall the TX queue?
-
-Nothing on the way to rtl8169_start_xmit() seems to stop such an skb.
-__virtio_net_hdr_to_skb() accepts any gso_size up to 0xfffe as long as
-the payload is longer than it, which is reachable from a guest through
-vhost-net or a bridged tap, and from an unprivileged user namespace
-through AF_PACKET with PACKET_VNET_HDR. gso_features_check() only
-looks at gso_segs and skb->len. rtl8169_fix_features() only compares
-dev->mtu against TD_MSS_MAX, which says nothing about forwarded or
-vnet_hdr skbs. rtl8169_features_check() only checks the transport
-offset against GTTCPHO_MAX. For SKB_GSO_DODGY skbs, tcp_gso_segment()
-then returns NULL segs because the device advertises TSO, so the skb
-reaches the driver unchanged.
-
-The same unbounded shift already exists in rtl8169_tso_csum_v1() and
-rtl8169_tso_csum_v2(), but the new layout puts the TSO selector bits
-right above the MSS field. Would it make sense to clear
-NETIF_F_ALL_TSO in rtl8169_features_check() when
-skb_shinfo(skb)->gso_size > TD_MSS_MAX, the way cp_features_check()
-does in 8139cp.c? That would cover all three paths.
-
-Should the comment move into this branch instead?
-
-[ ... ]
-
+diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
+index c1652c0..ea539a3 100644
+--- a/net/sched/sch_cake.c
++++ b/net/sched/sch_cake.c
+@@ -428,6 +428,7 @@ static void cobalt_invsqrt(struct cobalt_vars *vars, u32 count)
+ static void cobalt_vars_init(struct cobalt_vars *vars)
+ {
+ 	memset(vars, 0, sizeof(*vars));
++	vars->rec_inv_sqrt = inv_sqrt_cache[0];
+ }
+ 
+ /* CoDel control_law is t + interval/sqrt(count)
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214082344.1762-1-javen_xu%40realsil.com.cn
+2.43.0
+
