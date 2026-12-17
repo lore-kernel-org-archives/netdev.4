@@ -1,84 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797496855;
-	b=fiGA3cgy3+S73EkERgLpaNqmLYl+fp3qrySqA5J8uCKWjt4vpe85Ms+hjUM0VMHd4Pcw
-	 rgdqCZ3k5akRQi/kbZK8lenUJNMjOOWjE4SH4Ml5Q0a6Ky6n4OKRTos2uL+bzb8u5oCBU
-	 4DZQEnT0fTS9u0actblXFPYjJDYQSLDH8mg2gS1bB7VK7C2BaQJg8w0RXZV/20De2Jtdq
-	 rdDMVpv77D50AyCN/38zyn7ntBIJ6ECN7yo9Bs7e7EHH7UiqD+hYjgFfX1kk5YX68f3n4
-	 A/jw5VE6Hmb7czQ9x/WXxJOaig9ZQaHhjI3VtkGFinB2JWtMC3dnkhYrGJ5Jh8+9opg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496855;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=rhH+xTwCj/lzH7BstAOmCSE+yJQ6GyO6cf2XlVI/mgY=;
-	b=0nQNUcfzleJK69uT183/Yc1H1BRb8evx2yO+412i54+Xazps/yysNtzb4kdvaPC05Hnd
-	 zO5t5f1jjdjMArMrKEZvM9UxJQcqQ68fz2xmsDtNA2gHC1i8wLwLuRRs37chMyyu0svuS
-	 XIiQP4CuqBbgMsiZWOvQcoCs2+6VQL89DiH1X645Hb7rlovWsrYrVGjUl/8TyJ3o66cG/
-	 0rNxZfB7bFhhopeQWLsj+N+UDLl3df9Xba7VrsnSb0BS7NNlVQo7KUqIv08+KjmJxHKoh
-	 h6sNntitwmRnCfwN/BzG4jP/UgakLSFqlnnhGIRDqx511cFqzwwFhZMCPnXZKkMClaQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjJK6Kix;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797496971;
+	b=vWxl50ZbAACZUh9G0HdcCAOOC5dPF3sbkxZPzloxFP5mq0b7yUmPMNeQOOpx6aNMc+Lj
+	 pu1b+ay879uXulzp3EnsJ0C3p/aF9bzKAyT01ElMHNbYPIZIEI7crtYKfGybaBIS8NOsM
+	 Vysdt8pToPhUp5a7LtHrI1e9Fu0N5TsVZUaJA9/1SCmI7qoTtoT7g8rPvG5DUT42E2p3S
+	 mfod9Qeij/6lfRvYQiJU8xENRzmxYiKd0kD9cbp1XWCTj6AA2LSDkpbx4PCucsMCDd6mm
+	 C8toE7FF6dsHaGrMrtwPqNUHPkd3rZ0SwJGEfyKug68z4/FCTCXFeBfU60SWq3sT5Og==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496971;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oNrfzPC0jtvaGBmxm2a0wz9uNaJIkZFWGCokly2SY8I=;
+	b=n5ednx26jUhUrOQSZeOWxwfqnE5ms199MtHB0Ly4yJLdUR4rdKueV+XlANC8PK+W3dk3
+	 qLzIIMJ59VOeHawPthiciBe3wpF3PRSmWf8EkXs6iLHPT+4n1Yr2/8ZGfZwcZUSoAj0IL
+	 W43XTWMlF71bnfZ6A9+ujt8nToiG+sdaiecBUgQfY42S4JYkmgLYbwyKCTBAcL1cEDn6O
+	 NhEHkc7BnnERaPjMZZG6okwr2IDphVnUwQMSajDZ2hwsNd5i9L71rfgdZr+iRBFhXfRfB
+	 JTTERysMzYSoSQnma0TVEcKFrpdnG0oqD/Xk9rlLaqwK3z9QrP/XiYJWGUKcaHgIGvw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M6T1tZA6;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67BF2606A689;
-	Thu, 17 Dec 2026 08:40:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 971B0606A690
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 08:42:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjJK6Kix
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797496855;
-	b=jP90uMU+nwGYeTp3xg4gNxFGWTq2RnS7bBbGTllm8DB49FtYM85y3n2MgZJT4jL9H+0t
-	 jMmDYXTx1f5Ch+Dt3kfn8rr03l3GTjaBlXPnSN6EU67w6V3jqIgchwQNzKkqfrVl1G/4K
-	 MontkEZyCrK1Zxgh0ptXyNXHD/ORVezrDNEFmnV4iSYDJgugC3Nyo3oApNPB0nOcgCqf0
-	 /OWk5L14BA/UuD3fj3eFjUnm0xvlO65+U/S7lGVxQbafppRvVzrwYZOtBfUOwE4ytuUS9
-	 zZ4mH41F/tQbjD/vZiXCTtcTnJT/rPsKPS4c2B69+72CWULMf4uy2wTTiw4+2DYMRcg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797496855;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=rhH+xTwCj/lzH7BstAOmCSE+yJQ6GyO6cf2XlVI/mgY=;
-	b=mTQtA47cibYHl86pJqo1ej0rHobX5MtbU87QGYxQjWndEzBrj1ppJrZaR3khIEJKC6oz
-	 7rILNBVNf1T5PuXgU3jYITYDTtjJBJUI1iF9K2uCtXZ2+w9M14aXz5pS3Kjm3//xnPw65
-	 byJlTYuULdAEv8Z+0uxgTPjKIbZM65BK7JZFCaui9/Hxe0qewY7T/TDpjqXGBJYDrOvNd
-	 JLmofZ3pbSUnmsaBk2aeuWIMuZsNb31neT5oYmwZaHx5fzIg30YLvNLhecq6zFVTDtm7x
-	 lco8QU/4/Zliy+ZpmwmN5lWYqy4ckXUxu2fYRVxVNdrgk6iEfLyicoUZAs8xvJqQPqQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5F5321F00936;
-	Thu, 17 Dec 2026 08:40:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M6T1tZA6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 855931F00936;
+	Thu, 17 Dec 2026 08:42:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797496855;
-	bh=rhH+xTwCj/lzH7BstAOmCSE+yJQ6GyO6cf2XlVI/mgY=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=ZjJK6Kix29jMI8DAo1cf1iT6ifuA6VAlG2y4jZ96BgySHnb6PX4lhfOylw38KzOYJ
-	 YqrJdFY9MBxFmBgn0l57md2F5u17Bt25IP3NXbP4FaUrG2CWZo8tbLTe1NWJwtP+hH
-	 /76fP9zIjwsHF698oZftGCLrOnWtIWMfbUk8GJ3j3ehobM2gQ1nqTx1t4kREG+tdU0
-	 UppkucMAilALRsw7evsIyPc+5W10mhLJ+pyOco/y5QHSwsCZbGB19CiqubwYERPD34
-	 t5wMfRWsoGztqBPnkE0247+k1Sl9fHpQou0CA4OqAZWRjfaWk5zNoUoxG3kO/WbFTd
-	 +FgOV9u4oscBA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B73DF54B17;
-	Thu, 17 Dec 2026 08:40:53 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH net] bonding: fix 3ad UAF and resource leaks in
- bond_enslave() error path
-Date: Thu, 17 Dec 2026 16:40:52 +0800
-Message-ID: <20261217084052.499-1-luob87709@gmail.com>
+	s=k20260515; t=1797496971;
+	bh=oNrfzPC0jtvaGBmxm2a0wz9uNaJIkZFWGCokly2SY8I=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=M6T1tZA6XeFrdaTvrwX3Rr1JGKDUT0qL7dcJloEGAm+C8Dr5ZYG0KcqFaT7ytz7L3
+	 IsWouImhPpOtfnCVcpu6p1qjqgHuNQKhOaDxs8IYmPybMhZ1Pxn9kzcHS2btRJsvlO
+	 VGOuyn+bNK4aen9WsVmt8/aYKEdWUiNsQdK5ih3LFHN5cJLbHWxPp8UA1wm21xe7oy
+	 SpMkB7mw4mGHoTkdhFhSPtV3VQw1lqXurE5q6EoR8JBr3oUaO4btf0LY479ornFymU
+	 n+dwuLQhqKXCDv6hukqL6Dvsh38Za/hhxaIVvpqmpYU1/uNH1KrgcaGixFficYJHZf
+	 AWN+bSuv7iRgg==
+Subject:
+ Re: [PATCH net v2] r8169: order TX completion reads after observing cur_tx
+From: netdev-bot+sashiko@kernel.org
+To: swing.chen@ugreen.com
+Cc: netdev@vger.kernel.org, richard.defrese@proton.me, hanson.wang@ugreen.com,
+ hkallweit1@gmail.com, nic_swsd@realtek.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ montrealtango@gmail.com
+Date: Thu, 17 Dec 2026 08:42:50 +0000
+Message-ID: <179749697004.3147.7533372420061426373@kernel.org>
+In-Reply-To: <20261215054141.1102872-1-swing.chen@ugreen.com>
+References: <20261215054141.1102872-1-swing.chen@ugreen.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -90,150 +64,185 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797496852; l=5081;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=RyjOBW/CWWDsihHRSeek3RwKXIFKl/2quwzC+ziUCtc=;
- b=VH8OiLdabNXLvGLD8fHITsT9rmVPbJXkyBgqVNQYXahDOwKC/CCUeG7RqgPGyvT0JI+mYgDxs
- cgVw1xTG/BsBNe1Va1X25rw42qW8V1ymbIuPksHr8RrqwzEeHTp81Cn
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
 
-From: Bin Luo <luob87709@gmail.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-In bond_enslave(), after bond_3ad_bind_slave() and
-bond_master_upper_dev_link() link new_slave into the bond's lower device
-list, bond_3ad_state_machine_handler() (running asynchronously on
-bond->wq under bond->mode_lock and rcu_read_lock()) can observe new_slave
-and attach its embedded port onto another slave's aggregator->lag_ports
-list in ad_port_selection_logic().
+Critical: 0 · High: 1 · Medium: 0 · Low: 2
 
-If a subsequent step in bond_enslave() fails (for example, XDP validation
-or propagation jumping to err_dec_slave_cnt, or bond_sysfs_slave_add() /
-dev_set_promiscuity() / dev_set_allmulti() failing), the error unwind path
-unlinks and frees new_slave without calling bond_3ad_unbind_slave().  The
-other slave's aggregator->lag_ports retains a dangling pointer into the
-freed struct slave, triggering a slab-use-after-free on the next 3ad state
-machine tick:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-  BUG: KASAN: slab-use-after-free in ad_agg_selection_logic+0x177e/0x1ca0
-  Read of size 1 at addr ffff88800ef6806e by task kworker/u16:4/75
-  Workqueue: tbond0 bond_3ad_state_machine_handler
-  Call Trace:
-   ad_agg_selection_logic+0x177e/0x1ca0
-   bond_3ad_state_machine_handler+0x2e11/0x5700
-  Allocated by task 98:
-   bond_enslave+0x1850/0x5390
-  Freed by task 98:
-   slave_kobj_release+0xaa/0xd0
-   kobject_put+0x1f9/0x280
-   bond_enslave+0x1d0c/0x5390
+- [High] The patch fixes only one direction of the lockless TX ring
+  handoff.
+- [Low] The commit message understates the impact of the race it fixes.
+- [Low] The permanent commit log has 'Reported-by: Hanson Wang' plus a
+  Link: to his report, but the body never says what he reported.
 
-In addition, when bond_enslave() jumps to err_dec_slave_cnt:
-- promiscuity, allmulti, synced unicast/multicast addresses, and the
-  802.3ad LACPDU multicast address added for non-primary modes are never
-  undone, leaking IFF_PROMISC, IFF_ALLMULTI, and multicast entries on
-  slave_dev;
-- bond_slave_ns_maddrs_add(), bond_alb_init_slave(), slave array, master
-  upper features, and carrier state are not cleaned up on error.
+--
 
-Mirror __bond_release_one() in bond_enslave()'s error path: undo
-promiscuity, allmulti, and hardware addresses in err_dec_slave_cnt;
-unregister rx_handler and call bond_3ad_unbind_slave() before
-bond_upper_dev_unlink() (then refresh slave_arr and master features) in
-err_upper_unlink; and clean up ns_maddrs, ALB state, and carrier in
-err_detach (as well as ALB state if vlan_vids_add_by_dev() fails).
+r8169: order TX completion reads after observing cur_tx
 
-Fixes: 9e2ee5c7e7c3 ("net, bonding: Add XDP support to the bonding driver")
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/net/bonding/bond_main.c | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+This patch changes the cur_tx read in rtl_tx() from READ_ONCE() to
+smp_load_acquire(), which pairs it with the smp_wmb() in
+rtl8169_start_xmit(). It aims to stop rtl_tx() on arm64 from seeing the
+new cur_tx while reading a stale opts1, and then reclaiming a descriptor
+the device has not processed yet.
 
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index 042d7c7..4f0e669 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -1892,6 +1892,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 	const struct net_device_ops *slave_ops = slave_dev->netdev_ops;
- 	struct slave *new_slave = NULL, *prev_slave;
- 	struct sockaddr_storage ss;
-+	bool ns_maddrs_added = false;
- 	int res = 0, i;
- 
- 	if (slave_dev->type == ARPHRD_CAN ||
-@@ -2111,6 +2112,8 @@ skip_mac_set:
- 	res = vlan_vids_add_by_dev(slave_dev, bond_dev);
- 	if (res) {
- 		slave_err(bond_dev, slave_dev, "Couldn't add bond vlan ids\n");
-+		if (bond_is_lb(bond))
-+			bond_alb_deinit_slave(bond, new_slave);
- 		goto err_close;
- 	}
- 
-@@ -2295,6 +2298,7 @@ skip_mac_set:
- 	 * remove the maddrs if the slave is selected as active slave.
- 	 */
- 	bond_slave_ns_maddrs_add(bond, new_slave);
-+	ns_maddrs_added = true;
- 
- 	if (bond_uses_primary(bond)) {
- 		block_netpoll_tx();
-@@ -2353,12 +2357,28 @@ skip_mac_set:
- /* Undo stages on error */
- err_dec_slave_cnt:
- 	WRITE_ONCE(bond->slave_cnt, bond->slave_cnt - 1);
-+	if (!bond_uses_primary(bond)) {
-+		if (bond_dev->flags & IFF_PROMISC)
-+			dev_set_promiscuity(slave_dev, -1);
-+		if (bond_dev->flags & IFF_ALLMULTI)
-+			dev_set_allmulti(slave_dev, -1);
-+		if (bond_dev->flags & IFF_UP)
-+			bond_hw_addr_flush(bond_dev, slave_dev);
-+	}
- 
- err_sysfs_del:
- 	bond_sysfs_slave_del(new_slave);
- 
- err_upper_unlink:
-+	netdev_rx_handler_unregister(slave_dev);
-+	if (BOND_MODE(bond) == BOND_MODE_8023AD)
-+		bond_3ad_unbind_slave(new_slave);
- 	bond_upper_dev_unlink(bond, new_slave);
-+	if (bond_mode_can_use_xmit_hash(bond) ||
-+	    BOND_MODE(bond) == BOND_MODE_BROADCAST)
-+		bond_update_slave_arr(bond, NULL);
-+	netdev_compute_master_upper_features(bond->dev, true);
-+	goto err_detach;
- 
- err_unregister:
- 	netdev_rx_handler_unregister(slave_dev);
-@@ -2370,9 +2390,19 @@ err_detach:
- 	if (rcu_access_pointer(bond->curr_active_slave) == new_slave) {
- 		block_netpoll_tx();
- 		bond_change_active_slave(bond, NULL);
-+		if (ns_maddrs_added)
-+			bond_slave_ns_maddrs_del(bond, new_slave);
-+		if (bond_is_lb(bond))
-+			bond_alb_deinit_slave(bond, new_slave);
- 		bond_select_active_slave(bond);
- 		unblock_netpoll_tx();
-+	} else {
-+		if (ns_maddrs_added)
-+			bond_slave_ns_maddrs_del(bond, new_slave);
-+		if (bond_is_lb(bond))
-+			bond_alb_deinit_slave(bond, new_slave);
- 	}
-+	bond_set_carrier(bond);
- 	/* either primary_slave or curr_active_slave might've changed */
- 	synchronize_rcu();
- 	slave_disable_netpoll(new_slave);
+Link: https://lore.kernel.org/netdev/20261118141130.2694997-1-hanson.wang@ugreen.com/
+Closes: https://lore.kernel.org/netdev/20261213020948.1098190-1-richard.defrese@proton.me/
+
+> rtl8169_start_xmit() uses smp_wmb() to order descriptor stores before
+> publishing cur_tx. In rtl_tx(), the control dependency on the value
+> read by READ_ONCE(tp->cur_tx) does not order the subsequent load of
+> opts1. On arm64, rtl_tx() can see the new cur_tx but read opts1 from
+> before the driver set DescOwn. It can then reclaim and clear a
+> descriptor the device has not yet processed, stalling TX until the
+> watchdog fires.
+
+[Severity: Low]
+Is a stall the only impact of this race? Before this patch, several loads
+were unordered relative to the cur_tx load: opts1, tp->tx_skb[entry].skb,
+and desc->addr and tx_skb->len inside rtl8169_unmap_tx_skb().
+
+So rtl_tx() could see a stale opts1 with DescOwn clear, together with the
+new skb pointer and the new addr/len that rtl8169_start_xmit() had just
+written. It would then do this on a buffer that had just been handed to
+the device:
+
+rtl_tx()
+  rtl8169_unmap_tx_skb()
+    dma_unmap_single(tp_to_dev(tp), le64_to_cpu(desc->addr), tx_skb->len, ...)
+  napi_consume_skb(skb, budget)
+
+It could also unmap a stale or mixed addr/len pair, for example addr 0
+and len 0 left from the previous cycle. That would leak the real mapping.
+
+Once the producer's DescOwn | FirstFrag store is visible, a device still
+working through the ring can fetch that descriptor before rtl_tx() clears
+it. It would then DMA from an unmapped or freed buffer. That means an
+IOMMU fault, or freed memory sent on the wire if there is no IOMMU.
+
+The code change itself looks correct for this. Since the patch is tagged
+for stable, could the changelog mention that DMA from a freed or unmapped
+buffer was possible?
+
+> Use smp_load_acquire() to read cur_tx in rtl_tx(). This pairs with
+> the existing smp_wmb() in rtl8169_start_xmit() and also orders the
+> subsequent reads of the skb and BQL state.
+
+[ ... ]
+
+> Reported-by: Hanson Wang <hanson.wang@ugreen.com>
+> Link: https://lore.kernel.org/netdev/20261118141130.2694997-1-hanson.wang@ugreen.com/
+
+[Severity: Low]
+What did Hanson Wang report? The changelog body doesn't say. The only
+hint is the mention of BQL state ordering above.
+
+The notes below the --- line, which will not be in the merged commit,
+say:
+
+  Whether the acquire load alone fixes the DQL panic on our RK3588C
+  platform remains unverified.
+
+The BQL ordering claim itself looks accurate, because
+__netdev_sent_queue() runs before the smp_wmb() in rtl8169_start_xmit().
+The concern is the permanent log. Someone who hits a dql_completed() BUG
+on r8169 and finds this commit through the Reported-by and Link tags
+could conclude that the panic is fixed.
+
+Could the body describe the DQL panic and say this patch is not yet
+confirmed to fix it? Alternatively, could the Reported-by and Link for
+that report be dropped until the fix is verified?
+
+> diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
+> index 1da64c6e39e26..c7a37e99ff5a2 100644
+> --- a/drivers/net/ethernet/realtek/r8169_main.c
+> +++ b/drivers/net/ethernet/realtek/r8169_main.c
+> @@ -5232,7 +5232,8 @@ static void rtl_tx(struct net_device *dev, struct rtl8169_private *tp,
+>  
+>  	dirty_tx = tp->dirty_tx;
+>  
+> -	while (READ_ONCE(tp->cur_tx) != dirty_tx) {
+> +	/* Pairs with smp_wmb() in rtl8169_start_xmit(). */
+> +	while (smp_load_acquire(&tp->cur_tx) != dirty_tx) {
+>  		unsigned int entry = dirty_tx % NUM_TX_DESC;
+>  		u32 status;
+>  
+
+[Severity: High]
+This orders the reads in rtl_tx() after it observes cur_tx. Is the
+reverse handoff, from rtl_tx() back to rtl8169_start_xmit() through
+dirty_tx, still unordered?
+
+For each reclaimed entry, rtl_tx() clears the slot with plain stores:
+
+rtl8169_unmap_tx_skb() {
+    ...
+	memset(desc, 0, sizeof(*desc));
+	memset(tx_skb, 0, sizeof(*tx_skb));
+}
+
+After the loop, it publishes the new position:
+
+rtl_tx() {
+    ...
+	if (tp->dirty_tx != dirty_tx) {
+		dev_sw_netstats_tx_add(dev, pkts_compl, bytes_compl);
+		WRITE_ONCE(tp->dirty_tx, dirty_tx);
+
+		netif_subqueue_completed_wake(dev, 0, pkts_compl, bytes_compl,
+    ...
+}
+
+The acquire is a one-way barrier, so earlier stores can still move past
+it. The smp_mb() inside netif_subqueue_completed_wake() only comes after
+the dirty_tx store.
+
+When the last reclaimed entry is a frag with tx_skb.skb == NULL, nothing
+sits between the last memset and the WRITE_ONCE().
+
+On another CPU, rtl8169_start_xmit() reads dirty_tx without a lock. It
+does this at entry, in netif_subqueue_maybe_stop(), and in the try_stop
+recheck:
+
+rtl_tx_slots_avail() {
+	return READ_ONCE(tp->dirty_tx) + NUM_TX_DESC - READ_ONCE(tp->cur_tx);
+}
+
+It then writes the freed slot in this order:
+
+- addr, opts2 and opts1 in rtl8169_tx_map(), with DescOwn already set on
+  frag descriptors
+- tx_skb[entry]
+- finally the first descriptor:
+
+	txd_first->opts1 |= cpu_to_le32(DescOwn | FirstFrag);
+
+With the ring near full, can the memset stores in rtl_tx() become visible
+on arm64 after the producer's stores to the same slot? If so:
+
+- The device finds an armed descriptor with DescOwn cleared, or a frame
+  broken at a frag. It stops while cur_tx still counts that descriptor.
+  That is the same stall this patch is fixing.
+
+- A later rtl_tx() treats the zeroed slot as complete. It calls
+  dma_unmap_single() with addr 0 and len 0, which leaks the real mapping.
+
+- If tx_skb was zeroed too, the skb leaks and its BQL credit is never
+  completed. rtl8169_tx_clear_range() skips entries with len == 0, so
+  the leak also survives the reset.
+
+Richard's 0 out of 200 result suggests this direction is rarer than the
+cur_tx one.
+
+Would a matching smp_store_release(&tp->dirty_tx, dirty_tx), or an
+smp_wmb() before the WRITE_ONCE(), be needed to close this direction as
+well?
+
 -- 
-2.43.0
-
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215054141.1102872-1-swing.chen%40ugreen.com
