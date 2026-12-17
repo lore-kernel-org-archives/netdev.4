@@ -1,111 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521512;
-	b=RhGb2FTFpBTFaiBqFLn5/U7azZb+KeHJpbEgaj75wWzioI5Uc3WDM29yw26GHyWs6spa
-	 CwFR9tMEfaqOv4Z9Nxz0yhgua/vTos46u3y65TXOZKdH/37u3rskxWUZ7PShJEGzNKgnt
-	 S701vscfUKpwwmWwefeBR0+rtaqdxTLSCbxnCel+hkOaRUJBY0A0/T6qzThatIMjXkDN+
-	 Xxl0eKZrJdR9DWfWipH/fTukIktxK3Wx/zxwMixWhb/dZ76+O2U7SYn5PdENW0AGvXsY1
-	 mXtN1Pisn87+ivyBjzgfJ98vDaolCrsYinFWqdeqiS8NOFSZsFSKtxwsUJJmwRfLxEw==
+	t=1797521673;
+	b=2AbCzxIvQyZ1PplrgQdQjInXLWb+8gLTc47Xkl54DT3Zfwf1O3M4rVSdFMRGvnkpEg0f
+	 Aj2b2O+WbnmLMZytp39o9wfj50AuJLFZIGavVHbQ5rPn436y/60/GjqIwKJ81ZyfMtqjA
+	 WDmKiCL7/PEUC6IBzQ70tXV/+Z3G21pqAlhXEEBH7/tixoitGghUjI1cQO4aCU2ksGcWA
+	 UzsPxJ5a2NfnNEPtFAWTfKPAp2tlFEqDqljpRDgd0wrh7shH593CGWW/FMUr5iQRqEAU5
+	 cD2yOL29lk7tZWOkqNTdIHcDCLGJ4eGrRvXUGCWySVp49p07Fa+Ce/O8eKPEDjMu3Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521512;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=fDKh+N5QGMAHLOrXgfSlrZNhi2DmL0VNqLqO3mlq6v8=;
-	b=zvi+0xzLJkk503jla9mEt4GUtvmMENbaP2XJc6xwDL5aiJ1lItKgRtQpV6mp/Jtod5Ew
-	 jH8/5dYvOHvk96oLpGB0icAEcYg+RbCJZuuLTz793BCnUu9NCD747/MX7s1K8u7kYDFWt
-	 3oSxVKsVqaShDpfMHtMVoAFj4w18PhXMADUMBSW3vjMmsBqqSC3REf+5/MzGpUCQ6xMey
-	 uIScmliFQxIka6pIcMdYNnyNWo3OJzIFmRKtwhSX9iKyuSGly8eYKhN4WHFkqFbmQNnvS
-	 wuRgTcM+0CLATVw+/59JjzboRhN+VDDIfZQGoA9NeOh1CT0O+Fcd+QO4ucSmu7H5JSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521673;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=PLfJSNPh5qKoYD6MNuw3ViE8oD8ocY/pY+jNXCAwKxU=;
+	b=drGFoWd+TjMrCJ84qL9OHWJQX1Cs6VBJZG34ulU7HezkdekRRXnPW10pOyk3NLpXYUgH
+	 NaI7hgDOoMl3GfUPZ8OJ6UIn3cMR2soPnamBXY9dSe2bS68UldP2mUq2TO+gQhXy6BdCO
+	 zD1oSnWAwJoFZ/6WRvJDUCSn4nNeJJEiOVKUPYM2G2PMW00iuyvffAjCwFYmt7PX80mWJ
+	 gLhvwb3/Wr7gp1uLfawyQH2yqJLNdDOroNvQeDLNfGb1yOvavoceMfQsWk9cw0AVOR4BN
+	 NaOoea5tTl9aVSxRoVGa/8SYWGNW01yB7/K5F0HuTI4N6R3jCApNd/s4PoessNGknmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=U5gJXQHm;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rDuGcRTH;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Cn3Qm/kI";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB0B5606A339
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 15:31:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB0B5606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D236606A32F;
+	Thu, 17 Dec 2026 15:34:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=U5gJXQHm;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rDuGcRTH
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id C394D1300139
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:31:50 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:31:50 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797521505;
-	 x=1797525105; bh=fDKh+N5QGMAHLOrXgfSlrZNhi2DmL0VNqLqO3mlq6v8=; b=
-	U5gJXQHmIbHvhww8vVCaR/358wl6kaYvM29nhGwcVgEUgvXXOUVdgLK+njSNpDnp
-	Rd8Kla71TwJU0RExazT1u5I/V8MYQxWBm9JD6fyo8c3VXMWnizBRTXjJhwDq+0Bz
-	ud8oeWaToMztw2X3zuDbmgCOgM4Nuq51bR5CPl+q7r1GwbaUnQI+PEoAAnE2gxoI
-	ZahFmZkm7qv2MUk2rLjeDG6FA1idMeK00N4wk6dEy+/WQXqxQ57SFj8m84uHsoxd
-	wl6EvaOiuG1xubmGkzKjm1gmCkfUOYwr7ks5Pl9pO3CA0xEjwCQDrfdKVum6Z+FW
-	RO42VFjmiqjKQzdJPMQ41A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797521505; x=
-	1797525105; bh=fDKh+N5QGMAHLOrXgfSlrZNhi2DmL0VNqLqO3mlq6v8=; b=r
-	DuGcRTHxtcYi00pFj74MExJKox6Q28mntifBp1ihPZpJUtp0rTe3cF0REfSq05Q9
-	ix/MgV/osHaVJDe5/J1N7YSV0Xnme1Vu+SeSTq6NFsQpVrbQbFrvs+7AofV2GKjl
-	4bfgwgyflKVoHA4UHFjRUD5TUqkNOL6rLP6ZvRTS5qgYtYKCzTpvDYe3bqloVvmD
-	awjpY/A8fSGozrTSrpSDAXB5SG67Eo5eSWMUIVw9YZocCzibL0bC0nIDF8vcjuo+
-	VDB88ilHg08faT+NIaBDEwRKOw5DXaPLAwJdB39r+SPrHqPiHIxg7OYhjbYohaXI
-	FMM07jZUs89R4di5tPjcQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797521505; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:UsZUVP6IlA6vTCY7myYkkZlmgGvhQQjWehLUVUkIoQnhF6J
-	SQto4Y8yTjleQmjtQ79lHVy1HmrZo507tXeHeqSj3tRKjlNs6oGuygHv375UfWtm
-	4NKWm9pbwsAHfOaqYcRJMRE9XfnUcOUqynL0Uy3NQx599j686usOgWEIlVAIM37C
-	MYzf2+QbWxFNj0iYVcoBtyGBgm2K4MvvV22+19mJBo6M5ET9T6FLUx1gyxfWqjU7
-	RSEynz0pZv9r8eA/Ec7ZKnXjVQiE9LCZNKWjYQeLry0lEluVJyJamH8Dek2KUC7/
-	rOmOkhzys9E+Vp9wXwl/PBPS0+mNs7X5bKCZIRw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:58Am6szVW01JxmW1SetFd2WAnujLBpzX3aCbEt2ZXOA=:0zJOsbFDEaS/6ajGmsC0j78Tpl9CzdPEJj92jEmQhmY=;
-X-ME-Sender: <xms:YAAka-agl4GMhM9ENmzJWf_S7xW7vJxCCsD4WU-qPDwhpuYwb-iD3w>
-    <xme:YAAka8P5tAsEgKJw1zmmKDOyRMSddpXYhdjV5sZICRAPtvDHCQivqgJDJJRB--dJE
-    BB7_OuiOuEJQKI88OeuCtss_J48ggB0XxhOEhhroCcohcHNZcysDdvO>
-X-ME-Proxy-Cause: dmFkZTEKE4w8YUzJ6r6QMVakO8zdmlk+0Up2JWXp5wrciaMgxwJ/pQtEOvMn+QM8DerUhR
-    PyLfrLWw1hi6xlhNzUf7lEOiXHeOF/Q0YBj+HNpFT9o3Ebd7soubHpuVp9AfWe1Kukfu4C
-    uiwGDcLii7GnrGPSXaqCRIOMpS5XCtQGBw+B6HALAAmp9wACerhBa3oW3DC3hALeNVu40U
-    +N2GWRfIa+umThCSxFOlluLXHuol5sXkkSShJolNLJF2bS3b0U4sJhxtiZ18aiqqPmDRxq
-    X5uV8N2fPgsQE91deZYZxOXce/vKSJLAxiDw3OBUCrCrRyiwkhD6KnmCSQSkV7gUO6Bmno
-    s2U6HqgBCqdR34HEglwnVRomijRXEjhXks0p6F6zuWdyAyfMxf5Rmor10aa9UoI7BSUmmK
-    hfpuYWBpdKC6e6yZo3/hZUq4dZUNWT235HoVCmDAbrXs4+dEY5bVBmaTh80GP3JcODkM2W
-    uT9w1pO4PrbcOoTvVbmoHwY0QQTOdGtMEPn7GZM4q+JL/0rDMuNfZmuuWcF94RvVsK15Sz
-    SUYOyVFzmInzpjP1S7fV38kqe8iqWexiKOPB+LkOLQcZERTV8AxW/fWRVT6NxsI5CqqRyX
-    /q4PqIrpW52UMjOY4gjVcTTwo0aFwk/igPy89kgKZVTL3ThoaqW9aYfYQocA
-X-ME-Proxy: <xmx:YAAka2m9iGIeCyS5neIM5dFkO0GLgeERuOtzHMhaypYTXPi3zaHGFw>
-    <xmx:YAAka5MacJc-VI0ycUssvZBO_1nMUpOmEFRhZ7bEv3LFpkEBdmwHkw>
-    <xmx:YAAka-Bo0FgrY8djShjPFSdpzX81iEckTbbBrsyWB-iWoFjidZkYag>
-    <xmx:YAAkayUv4XD-DWUAeLW3tZiQPIlxVIYKIH0f__VfdtbAVdYy-kGFMw>
-    <xmx:YQAka6oB2bHQzhR67ZvIe_wYOmb0v34QHbYAuyAl-Hpdr4TI-sM-MEkk>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id A8FC6B6006E; Thu, 17 Dec 2026 10:31:44 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cn3Qm/kI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A1171F000DA;
+	Thu, 17 Dec 2026 15:34:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797521672;
+	bh=PLfJSNPh5qKoYD6MNuw3ViE8oD8ocY/pY+jNXCAwKxU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Cn3Qm/kIsvrtSqypgztkvUXs8SbB26FSDGRXadBWNvjv4Qq9N9kd2LFLMcT7n/xmM
+	 jtstwh1zzP/lrjsk25yCU3O/ncBRctsQ7fJSRKTiiADJoKRWfJ1Jtf80G9VXFmNtEH
+	 fQOmMDUcV4a6PfSLbEhE/DW2A860UBsXjRldjxk2QWKp0vajmCOweEPwtnPbr0hvHT
+	 yUSX3BDETIqBe6NedmGU37K7ntYy5/2pYTH9n6KsXxoU7WralNS6CKXHOMaNAST0Gs
+	 15ni//967OXcFg6j2GVNfZK/XESbBF+r5zqwS3DlpPNHr/Cqn7ObkXlbxxtV7Uz6TO
+	 tbcAlsZ9hQZCw==
+Date: Thu, 17 Dec 2026 09:34:30 -0600
+From: Rob Herring <robh@kernel.org>
+To: Srinivas Neeli <srinivas.neeli@amd.com>
+Cc: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Michal Simek <michal.simek@amd.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rt-devel@lists.linux.dev, git@amd.com,
+	neelisrinivas18@gmail.com
+Subject: Re: [PATCH net-next v5 1/8] dt-bindings: net: add Xilinx TSN
+ Endpoint Ethernet MAC
+Message-ID: <20261217153430.GA177601-robh@kernel.org>
+References: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
+ <20261216-patches_v2_external-v5-1-94be9c41fec7@amd.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -115,74 +72,335 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AaL02cyoLW3g
-Date: Thu, 17 Dec 2026 10:31:24 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Andy Lutomirski" <luto@kernel.org>
-Cc: "Christian Brauner" <brauner@kernel.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
- "Jeff Layton" <jlayton@kernel.org>, "Chuck Lever" <cel@kernel.org>,
- "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi" <miklos@szeredi.hu>,
- "Aleksa Sarai" <aleksa@amutable.com>,
- "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
- "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
- =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
- "Colin Walters" <walters@verbum.org>, "Paul Moore" <paul@paul-moore.com>,
- "Serge Hallyn" <sergeh@kernel.org>, "David Howells" <dhowells@redhat.com>,
- "Jarkko Sakkinen" <jarkko@kernel.org>, "Jens Axboe" <axboe@kernel.dk>,
- "Eric Dumazet" <eric.dumazet@gmail.com>,
- "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
- "Willem de Bruijn" <willemb@google.com>,
- "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
- "Simon Horman" <horms@kernel.org>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby" <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
- linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
- keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <1797461358.2684fedb7c28@bacik.io>
-In-Reply-To: 
- <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
- <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io>
- <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
- <1797454996.4f95cbce3746e521@bacik.io>
- <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 01/15] cred: add a cookie for the process
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216-patches_v2_external-v5-1-94be9c41fec7@amd.com>
 
-On Wed, Dec 16, 2026 at 02:25:38PM -0800, Andy Lutomirski wrote:
->   setuid(10);  // drop privileges (and check return value!)
->
->   // I'm the now-unprivileged parent!
->   seal;  <-- allowed!
+On Wed, Dec 16, 2026 at 11:30:58PM +0530, Srinivas Neeli wrote:
+> Add a binding for the Xilinx TSN Endpoint Ethernet MAC IP. The
+> top-level node describes the IP wrapper, which owns the six shared
+> IP clocks and the xlnx,num-priorities parameter, and has two
+> children:
+> 
+>   - xlnx,tsn-ep-mac: the endpoint MAC, owning the host-side DMA
+>     channels (dmas / dma-names / tx-queues-config).
+> 
+>   - xlnx,tsn-switch: the three-port Ethernet switch covering the
+>     switch fabric and the two per-MAC register windows. The MDIO
+>     controller and PTP block of each MAC sit at fixed offsets inside
+>     that MAC's window. Each external ethernet-port node holds its
+>     MAC's interrupts and an mdio child for its MDIO bus, and references
+>     its PHY through phy-handle. The PTP timer interrupt is shared by
+>     the switch and stays on the switch node.
+> 
+> Co-developed-by: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
+> Signed-off-by: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
+> Signed-off-by: Srinivas Neeli <srinivas.neeli@amd.com>
+> 
+> ---
+> Changes in v5:
+> - Move the MDIO bus and the PTP RX, PTP TX and MAC interrupts of each
+>   MAC into the matching ethernet-port node. Keep the PTP timer interrupt
+>   on the switch node. The MAC register windows stay on the switch node,
+>   as reg in a DSA port node is the port number.
 
-Yup, fixed for v3.
+I don't understand why the MAC is split up like this. I assume there was 
+some reason, but no link to v4 here.
 
-> 1. If you want a restricted OFD, use a new syscall/API to create a
-> restricted OFD.  This completely sidesteps all possible issues where
-> we need to understand what happens if you seal an OFD that someone
-> else is using.
+> - Reference dsa-port.yaml from each ethernet-port node so the added port
+>   properties are validated.
+> 
+> Changes in v4:
+> - Bound the queueN children from above as well as below. Each
+>   xlnx,num-priorities branch now narrows patternProperties to
+>   "^queue[0-N-1]$" and sets additionalProperties: false, so a device tree
+>   that describes more queues than the IP has priorities is rejected at
+>   dt_binding_check and the offending nodes are named. The driver keeps its
+>   own check, since a device tree is not required to have been validated.
+> - Clarify that each priority queue must use a distinct TX channel listed
+>   in dma-names. The driver rejects two queues mapped to the same channel.
+> - Add the optional xlnx,max-learning-entries switch property for the
+>   per-port MAX_LEARNING_ENTRIES IP parameter (256 to 1920, default 1920).
+> 
+> Changes in v3:
+> - Rename ports to ethernet-ports and port@0..2 to ethernet-port@0..2, the
+>   preferred names for a new binding.
+> - Require reg on the CPU ethernet-port@0. dsa_switch_parse_ports_of() reads reg
+>   from every port before classifying it, so a DT that omits reg on the CPU port
+>   passes dt_binding_check but fails switch registration.
+> - Pin reg to the unit address on the external ports. Replace the shared
+>   ^port@[1-2]$ subschema with literal ethernet-port@1 (reg const 1) and
+>   ethernet-port@2 (reg const 2), so the node name and reg value can no longer
+>   disagree and each MAC/MDIO binds to the intended port.
+> - Require queue0 in tx-queues-config. An empty node, or one without queue0,
+>   is now rejected at dt_binding_check. The logical queue index is dense from
+>   0, so queue0 is always present. The driver validates the full queue set.
+> - Add contains rules to dma-names so a TX-only or RX-only list no longer
+>   validates. At least one tx_chan and one rx_chan are required.
+> - Tie the queueN children to xlnx,num-priorities. tx-queues-config now
+>   requires queue0 and queue1, which hold for every allowed value, and for
+>   each value 3 to 8 the schema requires queue0 through queueN-1. A device
+>   tree with fewer queues than the IP has priorities is rejected at
+>   dt_binding_check.
+> 
+> Changes in v2:
+> - Describe only the Bridged Endpoint configuration. The IP has so far been
+>   simulated only as a bridged endpoint, so the binding and driver describe
+>   that configuration alone. Support for an Endpoint-only design will be added
+>   once that IP variant is simulated.
+> - Rename ep-mac@ to ethernet@ and mdio-mac1/mdio-mac2 to mdio-1/mdio-2, and
+>   anchor the node names (^ethernet@[0-9a-f]+$, ^switch@[0-9a-f]+$), per
+>   ethernet-controller.yaml and mdio.yaml.
+> - Cap TX at 8 and RX at 8 channels. The IP exposes 8 priorities, so it
+>   drives at most 8 TX and 8 RX MCDMA channels. dma-names lists both
+>   directions, so its combined maxItems is 16 (8 TX + 8 RX). V1 allowed up
+>   to 16 per direction, which the hardware cannot use.
+> - Set additionalProperties: false on tx-queues-config and its queue nodes.
+> - Drop reg from the wrapper node. It has no registers of its own, ranges
+>   already describes the child windows.
+> - Add minItems: 7 to the switch interrupts to match interrupt-names.
+> - Use a ^(ethernet-)?ports$ container with additionalProperties: false and its
+>   own #address-cells/#size-cells, and require either ports or ethernet-ports.
+> - Require ethernet on the CPU port@0.
+> - Add reg (enum [1, 2]) on the external port@[1-2] ports and require reg,
+>   phy-mode and phy-handle. MAC1 and MAC2 use gmii/rgmii/rgmii-id.
+> - Require port@0, port@1 and port@2. The IP is a fixed three-port bridged
+>   design (port@0 CPU, port@1 MAC1, port@2 MAC2), so a device tree missing
+>   any of them cannot describe working hardware.
+> - Add #address-cells and #size-cells (both const 1) on the wrapper node,
+>   which the child ethernet@/switch@ windows need now that reg is dropped,
+>   and set unevaluatedProperties: false on the endpoint node.
+> ---
+>  .../net/xlnx,tsn-endpoint-ethernet-mac.yaml        | 557 +++++++++++++++++++++
+>  MAINTAINERS                                        |   7 +
+>  2 files changed, 564 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml b/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml
+> new file mode 100644
+> index 000000000000..a2f6ee5c351b
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml
+> @@ -0,0 +1,557 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/xlnx,tsn-endpoint-ethernet-mac.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Xilinx TSN Endpoint Ethernet MAC
+> +
+> +description:
+> +  TSN Endpoint Ethernet MAC IP implements IEEE 802.1 Time-Sensitive
+> +  Networking (TSN) standards and provides low-latency network connectivity
+> +  in the Bridged Endpoint configuration. The IP integrates a three-port
+> +  switch, with two ports connected to the external network and one port
+> +  connected to an internal endpoint. It also supports GMII/RGMII interfaces
+> +  for connection to an external PHY, enabling full-duplex operation at
+> +  100 Mb/s and 1 Gb/s speeds.
+> +
+> +maintainers:
+> +  - Srinivas Neeli <srinivas.neeli@amd.com>
+> +  - Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
+> +
+> +properties:
+> +  compatible:
+> +    const: xlnx,tsn-endpoint-ethernet-mac-3.0
+> +
+> +  clocks:
+> +    items:
+> +      - description: GTX clock for transmitter logic and RTC
+> +      - description: GTX 90-degree phase shifted clock for RGMII
+> +      - description: Host RX FIFO clock
+> +      - description: Host TX FIFO clock
+> +      - description: Reference clock for IDELAY control
+> +      - description: AXI-Lite register interface clock
+> +
+> +  clock-names:
+> +    items:
+> +      - const: gtx
+> +      - const: gtx90
+> +      - const: host_rxfifo
+> +      - const: host_txfifo
+> +      - const: ref
+> +      - const: s_axi
+> +
+> +  ranges: true
+> +
+> +  '#address-cells':
+> +    const: 1
+> +
+> +  '#size-cells':
+> +    const: 1
+> +
+> +  xlnx,num-priorities:
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +    minimum: 2
+> +    maximum: 8
+> +    description:
+> +      Number of traffic classes (priorities) configured in the IP.
+> +      This is an IP configuration parameter that determines the number of
+> +      priority queues available for QoS scheduling. Traffic classes map to
+> +      IEEE 802.1Q priority levels (0-7).
+> +
+> +patternProperties:
+> +  "^ethernet@[0-9a-f]+$":
+> +    type: object
+> +    $ref: /schemas/net/ethernet-controller.yaml#
+> +    unevaluatedProperties: false
+> +    description:
+> +      Endpoint MAC sub-node. Provides the host-side data path through the
+> +      DMA channels described by its dmas / dma-names.
+> +    properties:
+> +      compatible:
+> +        const: xlnx,tsn-ep-mac
+> +
+> +      reg:
+> +        maxItems: 1
+> +
+> +      dmas:
+> +        minItems: 2
+> +        maxItems: 16
+> +
+> +      dma-names:
+> +        minItems: 2
+> +        maxItems: 16
+> +        items:
+> +          pattern: "^(tx|rx)_chan[0-7]$"
+> +        allOf:
+> +          - contains:
+> +              pattern: "^tx_chan[0-7]$"
+> +          - contains:
+> +              pattern: "^rx_chan[0-7]$"
+> +        description: |
+> +          Names matching the entries in 'dmas', one per DMA channel and in
+> +          the same order. TX channel names use "tx_chan<N>" and RX channel
+> +          names use "rx_chan<N>", where N is 0..7. At least one TX and one RX
+> +          channel are required. Example: "tx_chan0", "tx_chan1", ...,
+> +          "rx_chan0", "rx_chan1", ....
+> +
+> +      tx-queues-config:
+> +        type: object
+> +        additionalProperties: false
+> +        description:
+> +          TX queue configuration node that maps IP priority queues to
+> +          DMA TX channels. The TSN IP supports multiple priority queues for
+> +          QoS scheduling. Each priority queue must be described exactly
+> +          once and map to a distinct TX channel listed in dma-names. Two
+> +          queues must not use the same TX channel. The mapping need not
+> +          follow the channel numbering. For example, queue0 with
+> +          xlnx,dma-channel-num set to 5 means priority queue 0 uses tx_chan5
+> +          for data transfer.
+> +
+> +        patternProperties:
+> +          "^queue[0-7]$":
+> +            type: object
+> +            additionalProperties: false
+> +
+> +            description:
+> +              Each subnode represents a priority queue. The
+> +              xlnx,dma-channel-num property specifies which DMA TX channel
+> +              (tx_chan0 to tx_chan7) is connected to this queue for
+> +              transmitting packets.
+> +            properties:
+> +              xlnx,dma-channel-num:
+> +                $ref: /schemas/types.yaml#/definitions/uint32
+> +                description:
+> +                  DMA channel that transmits this priority queue, given as
+> +                  the N of the tx_chanN entry in dma-names.
+> +                minimum: 0
+> +                maximum: 7
+> +
+> +            required:
+> +              - xlnx,dma-channel-num
+> +
+> +        required:
+> +          - queue0
+> +          - queue1
+> +
+> +    required:
+> +      - compatible
+> +      - reg
+> +      - dmas
+> +      - dma-names
+> +      - tx-queues-config
+> +
+> +  "^switch@[0-9a-f]+$":
+> +    type: object
+> +    $ref: /schemas/net/dsa/dsa.yaml#
+> +    unevaluatedProperties: false
+> +    description:
+> +      Three-port Ethernet switch sub-node. Contains the switch fabric
+> +      register window and the two per-MAC register windows. Each per-MAC
+> +      window houses an MDIO controller and a PTP register block at fixed
+> +      offsets.
+> +
+> +    properties:
+> +      compatible:
+> +        const: xlnx,tsn-switch
+> +
+> +      reg:
+> +        items:
+> +          - description: Switch fabric register window
+> +          - description: MAC1 register window (includes MDIO and PTP)
+> +          - description: MAC2 register window (includes MDIO and PTP)
+> +
+> +      reg-names:
+> +        items:
+> +          - const: switch
+> +          - const: mac1
+> +          - const: mac2
+> +
+> +      interrupts:
+> +        maxItems: 1
+> +
+> +      interrupt-names:
+> +        items:
+> +          - const: ptp_timer
+> +
+> +      xlnx,max-learning-entries:
+> +        $ref: /schemas/types.yaml#/definitions/uint32
+> +        minimum: 256
+> +        maximum: 1920
+> +        default: 1920
+> +        description:
+> +          Maximum number of addresses the hardware address learning engine
+> +          can learn on each network port (MAC1 and MAC2). This is the
+> +          MAX_LEARNING_ENTRIES IP configuration parameter, and no register
+> +          reports it. The endpoint port does not take part in hardware
+> +          address learning.
+> +
+> +      ethernet-ports:
+> +        type: object
+> +        additionalProperties: false
+> +
+> +        properties:
+> +          '#address-cells':
+> +            const: 1
+> +
+> +          '#size-cells':
+> +            const: 0
+> +
+> +          ethernet-port@0:
+> +            type: object
+> +            $ref: /schemas/net/dsa/dsa-port.yaml#
+> +            unevaluatedProperties: false
+> +            description:
+> +              CPU port. Wired internally to the endpoint MAC sibling.
+> +
+> +            properties:
+> +              reg:
+> +                const: 0
+> +
+> +              phy-mode:
+> +                const: internal
+> +
+> +            required:
+> +              - reg
+> +              - ethernet
+> +
+> +          ethernet-port@1:
 
-Yes, but there's the socket usecase. I'll add an openat() API for this, but we still have to use the fcntl path.
+port 1 and 2 look like the same schema other than reg. Please combine 
+them.
 
-> 2. Only allow sealing an OFD if it has no other users.
-
-That fails randomly.  If another thread forks, or somebody looks at
-/proc/<pid>/fd at the wrong time, it has another user.
-
-> But if we allow
-> seal-after-create, then I don't think this actually holds, as the
-> fchmod caller might check the seal, sleep, and then update metadata.
-
-Right, a call that has already started can still succeed, and the documentation
-says so.  You have to seal it before you fork or pass it on, and then nobody
-else can have started one.  With openat2() you don't have to think about it.
-
-You were also right about F_OFD_SEAL_ALL, I'll drop it in v3.
-
-Thanks,
-
-Josef
+Rob
