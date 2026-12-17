@@ -1,91 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797513146;
-	b=mU9cjrLeGhm0gTtv2IxpP9tY3H7YdHVVZ0pKHBLGQuXviazBEwANOhdxMQfGsNgAdf36
-	 F65NuCoYlYBaA6dQxwQtydNM9C40SUf/N9P+4Wzc/8U85XGxWeeN8C9/yhRSphajWCqjo
-	 R/53cEqQJ4fa9zXVkig38R5iqbLqaDKG7lPWuTOXbTiX+eFYQRGUv4qHFUDvUg3HEYkdk
-	 yzOtSRBWFF6Bqv/9/B15CF6e9lmdgCorCAP/JQnwOwdypPjS2CV+Dfka8gOS4MN+jdrhx
-	 Ibz+nRAS6OcXt6qtgfKyNpkTreo1bznbRD5NBwPjQCP7UF5iOn35/qW8Ya2HBoxUEYA==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.210.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797513940;
+	b=OqjzSxtPsLzdViB5vGIDpMHNxL/dTKnik7RDfKyLw4nL2xWmAi6jkwi3pBOdfv5dgAZg
+	 qTnhTqOX9VfPWFTYUeUjzq1SOd6N5nTf9i8FbIF9nRN3zqDKfzuvkWY0G5j8meu5YCffw
+	 WBXx91ooGl9i7MdQ/QciuO8vzcx8tz+3zl+SN8flG7YkYeU/kPjbhlt2nCHQ9gcGMA9qz
+	 HmHaX6yDsIE9x67NUc3Ze9/flrlYJhVWfOMuVBwJfuyYM3hk7ba2gr+E6p67AGp+6EZOE
+	 A4JvGcxyUM/a7A0o2oH8HrLYsImZU5PES9rZQaTpl+MnbbFYhVKsG04s3+O6b1dUlPA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513146;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=IBRIf5UXynFV9uMd9369XeenfRZ38KgEmpkBKXq/sRA=;
-	b=TC/PWGLWu/74EaitnVALAExEJe6/lveh82NkbvHLzKkfxLMaG9RY8f5s1d+vYtj8tTXN
-	 kG6rDyx7Awa8rgc9XJUrSBaFdQzRRqsE/f6SZTulkGzV/6yCTZjCy+r8bqjpvMXrf+qnT
-	 gtk7+PACZ9mcCSduyjiJ5FIXA2Q2HbYwLm3Qm8jhQQhk1dzrGxjgiLoEP26moGgvXdyd0
-	 UOzmDagHQddFnH1pATUrQPPMo25j9Wf1S22hTHyCzv6yL6LXdqDz4ezIN65B568vhrX7O
-	 ryEDZvQaSJ49lDl3VUXSndj8beEPZ2zwASDGQiLKjFy2XJ9IlRvp4Hr1eHtiXRlfNBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513940;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=gUJWHbEJpZP5wOT8A+cScCLzDHJq4HGpwNemcJTQLvU=;
+	b=aq1t4FEarNhvl7TIOxFSdZqAAE1cq/bzVMYzGsbdBz1S2IyKkrcxjIzLOaET54wAcrsn
+	 0iM0P8xOBP02lLxZLOsRsjA41SHelAQdqMg5kGfYoJg8VoAAyHgeXQ7vi6tjuQLYRU2UW
+	 8MPQzDRkFxb3fcyq9z7plk7K+OaUcRgsJKuamXynmyf/DrgfV3hzL+CrjAK3Uf5Cg/Jdo
+	 IOezltzJ82XRUBoNOJme0rFfINznpUh/J+q+bIbB5jE522IoB7pXXr1RD6JtXu7ONSTuc
+	 BWaj2rE1cDptpYOVm2c76JhmMvIaLRHphnwBU51W/uxdOdXxqrsXrksSiL1PfVwPrdQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=BnKgrckf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=ZyjYFKd1;
+	arc=fail smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C2A606A32E;
-	Thu, 17 Dec 2026 13:12:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13C2A606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE85606A323
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 13:25:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABE85606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=BnKgrckf
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.4.pengutronix.de [10.9.0.3])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id CC0F4200035;
-	Thu, 17 Dec 2026 14:12:16 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797513136;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=IBRIf5UXynFV9uMd9369XeenfRZ38KgEmpkBKXq/sRA=;
-	b=BnKgrckfGkTH4x1RUf2Clf/G7XsfB//7pnXqEws4yKySYdOzEAKQEpTjYPXpscQ/NUvehx
-	/WXz1JKitsCltoQhMrRqC3XPNVPE/0IabxCzxaSsdkeCnL25t+guI3GspL3qe4eiVHHnLB
-	vnn9X5EZq3kOxu528rvLB8q8EWxZXKL9tpr76qpkJXcSeHx1uUQBLZxOnAstgZBwqzuSVP
-	YIUaoNJe0WVBjWyWg7QcLAKccRXGTVX1vYscgW4n7GM/72JEiwJfBX06bJPL7iW5RhtBgV
-	5wFiMYVSrrsxJehQpFczOtRw59XOOzxBhtEaBg0kG94NDzOFqhE/gz7E5X1Erw==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797513136; a=rsa-sha256;
-	cv=none;
-	b=ARTGk7CuplQmDgB7ZuVvWJjDDxcngfpLApRMehQjiLG/DVYEK4Rvh75ZzL1T5+qJ/MKZjc
-	aGbkB+RNM6WVHD+IBcMH8+8blIHc+/9IVdVu8BnqUJ3NwyTbH+VizWa+1VQ9LH1iWqdQEI
-	8QEUZmK/mHCRQOchWjF9vZgAO/Etb2c8GwsQRbLOW2G+YUrnMjIu0xFc5WhHDzvHnWD9e6
-	+bGHh9Wwh/Jx19M0LIDetM3PV+nXjPi8NzQgEteU8P2SkMqdCnXH4fF3rED8pxLKBYC+u8
-	iLB+4foDKFbiLIrpkgNvVJHRBSpHGhOmLkw3+P07r0hu+eRfFrJM9HLwQ/52mQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797513136;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=IBRIf5UXynFV9uMd9369XeenfRZ38KgEmpkBKXq/sRA=;
-	b=SgtiH5/II+gW+dT9sMmKA2vK0mya+Oi3i9AKrvkvnhqPNaIzelKZHLOLkEtFSg4P7d0mbV
-	Aby1RYOdzwaHKUb36xVHQ1b9Iq3O3L4xFzfP/of4MkGjZbh7vlrNwFrE3Ckv+dCzDZnclO
-	GOb3ZuvQI7BFBw1lrbrQlaNN5YYPAYQnwcN4s7YKs2oqesrWz27j2zPx5JSCLjk6617smT
-	L+1OFdSD8wDlX44MQyvSCyBQX87zOwwX90JqsbBwuGQNV/L9m56UeExbKcLhs0IORcwk0t
-	gveUDHfBpfacx0jbbdtH5ez/jx46eYNu9p+ufNq2bwAbGC0pMswVpU9jpK6SBA==
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
-	id B84F71BF719; Thu, 17 Dec 2026 14:12:16 +0100 (CET)
-Date: Thu, 17 Dec 2026 14:12:16 +0100
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Luiz Angelo Daros de Luca <luizluca@gmail.com>,
-	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>,
-	Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next 2/3] net: dsa: realtek: rtl8366rb: preserve
- per-port PCP in VLAN member entries
-Message-ID: <ayPfsHrSvNCV-T4t@pengutronix.de>
-References: <20261216-rtl8366rb-dcb-v1-0-fe0f9044c4cd@kernel.org>
- <20261216-rtl8366rb-dcb-v1-2-fe0f9044c4cd@kernel.org>
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=ZyjYFKd1
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-89d6bd67045so343729b3a.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 05:25:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797513939; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bal217hCbuLtGsmwVWFmYe1OxmkxjpTq4XX8Kft/DCxETqSLbY43v5CpR5bNJ/ouDU
+         0lpUv+HbsITqf+ijZPJjgPM3hmWNB6WZJQIoRHXATam2uJQnsvl36e4O4K8kr2lvz9nM
+         5xrfqxizvUGruK+A++rj+Uu//wOSUZQjjY1wgTAn/2DHmb7moa1urK0z3lz3fdUpH8am
+         Wk/bueW4zWzon2NQhj9hxeKMYG8t75Aj4N+KgZo3u8rhaF04TI9FP5yEH/3ED4bEunpF
+         RBFjrwy93omeYILAdC2lacdV++36Fqh9Ok/OpWgXaiSwcQBSSQaEZej/eQkwLOCql1QY
+         /QPw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=gUJWHbEJpZP5wOT8A+cScCLzDHJq4HGpwNemcJTQLvU=;
+        fh=xcodHe3sinuZ3fvmgePLJqj4B5UaGV1VFZlPeOETutc=;
+        b=NpYJpVh+XG4RPDm2B/1zXU0Oy/1Jir+DKZTQLG5URzGPQ59bkZwqA6zKfbBnmd8NbJ
+         51k2NEIR8lYkeWmo3ZcvqW0uqCDe8e0XD0GMFjb2XVlD8Xv0EM6gZs1nZDdb0MLTIyLD
+         i1ZUcwDEQATfvrl6nCctw1PX5iG6eLqR52dtxS0ovd5vF45K5pbYw/nupTW96vGWPFAU
+         0oLw6sSgTpcvV0DcRwQBlQ+DhmFATOE67E0fsp/nHfdVuie62N5c8b02ZV5SeSHgdwHT
+         Nkx4m79WXw8flGEDXt/tOLNllaFLNCBjin5ikGOOvkC8N2u9Yb9nL+oI488Vt9I65+mP
+         oURA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mojatatu.com; s=google; t=1797513939; x=1798118739; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gUJWHbEJpZP5wOT8A+cScCLzDHJq4HGpwNemcJTQLvU=;
+        b=ZyjYFKd1PlmhWyXYqLKbM5nPCGRQyVmocTCzTqZbpKjq42x0y3jgCW7YoDIQsGZEis
+         wdpUu2i7tcz7R73f3FZnGsApe0e/rgGDLEf91mI0uLIiSfN9Esx1QYuhlTgQq+H6B4DL
+         nIeBA2k6sjroJmtx6F3SqqFaN0Io4QYaXxmFI=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797513939; x=1798118739;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gUJWHbEJpZP5wOT8A+cScCLzDHJq4HGpwNemcJTQLvU=;
+        b=KQUsaSQnndVD2hg67PRt4SrdNrlXD37e+hMZyjK9GTLrq88mPukz4te6buPYuU+l0h
+         VwmhmFXEQ/AszhJrdbPqfTl7JZLeNz/mgvrh535QMkHtoz0V5Mve7AX7kKq4wjBcsUFN
+         ZLlDT3LY0QzzEc7LDZECrL7Mb9nTcXGKPgh1yB0wVuteyyYUCJoZBcyJ0UPAK00V4Npn
+         F7k+AOB6eZo3B7WwRTVXFNfZbgH0z1h9ljA+l5lNWjHbhS5Wx0YYbADB1W2ztkYQ5wcf
+         Lsr8rqiELIg/cVBGqJta7a5+STYzGb00gMCDUbhG/m3HknA1XXWne18ziBo6CcJR+vNS
+         iWBQ==
+X-Forwarded-Encrypted: i=1; AL+hErFK+GZLXteh6MvT0RqgGZ3MWNphflxLSiwsBQ8ebv+p9pnWA9GruuRiEFcCAkutZzjUtGgGTn4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUAf+JEY1Gah3kmT6y5CTXE4hiCBSX0Z40kXoeaGsH4JhQoOmx
+	VJ0s2aMbqkZGYHLhL1oM5jvn5lqDB7TyVrFqakZ8IPtNqeNmdoTOnyy6/y3UQxY6pY3GzSCRlfq
+	gSh+7vIAZTccZMSPUhPzZxIRJti+bFWQLYwqaaDhL
+X-Gm-Gg: AZFdTZfxzvr53IxSKh2NArKTW9eJHTd46wmNR8OfHSyhMg7VMCVYdknk4hfAhM/VrHh
+	6aYgoiDoKT35Vcm8ELPqO6xt1xCVsYc5SQukECQ7A22gjEaM0H1tG5Z+0lXBeefeSHqhj/kJpkw
+	MqmwRFkx7Yq4MNkSduLzF1tZeDo0nUrl6O4FiZQUYpGto/gbw7HV60jO9LDuGA4I6hx/O05WwCa
+	0tB+KbI/CE88lS+Mrv8GS8wcta1PjOncXPwBzaldOYvtlT7sQDOy0JttizlYRchRiK0cxcXNM4p
+	bpzOZcTJ++JlAplsxv5FiVmfPDxNoptBckdE59hsnIR6jue3MqvdobSAqfELwFJJEQ76D/RvF6i
+	23of76IB9nIMJl5/K5/09ZfgsnFcchCfICoEvZw+Cf6Zn+F1Na82VbYbZWAX9EVCb6WPc8T3k+h
+	AtZvmUi5wgYcIUvonWnh0aJ/FSh/KruvyilJNIupWDFpINL9YU/cf47vKiJtVktJgZccZOK0bjP
+	SMxZwngXZzvT5DqxBwcJ0xFK6Eo
+X-Received: by 2002:a05:6a00:1a8b:b0:8df:49d8:9c9 with SMTP id
+ d2e1a72fcca58-8f188dc9136mr2190501b3a.31.1797513939083; Thu, 17 Dec 2026
+ 05:25:39 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -95,74 +103,73 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261216-rtl8366rb-dcb-v1-2-fe0f9044c4cd@kernel.org>
+References: <CORE-ATNO.v2.r0.20261209023921-1@mojatatu.com>
+ <179714931335.3136.17764672995718412632@kernel.org> <39644d23-a985-4fbe-8746-51b4380374e5@redhat.com>
+In-Reply-To: <39644d23-a985-4fbe-8746-51b4380374e5@redhat.com>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+Date: Thu, 17 Dec 2026 08:25:28 -0500
+X-Gm-Features: Aa3M54oXZFSG0fGx-Sj7TlyBA7csOWpObmbBCWb1rsVR-kU3xLRflTqLp9qhfW4
+Message-ID: <CAM0EoM=0POQh_NrWF7R4No_NSqR1r3XZqSz73OFYRavirQ59WQ@mail.gmail.com>
+Subject: Re: [PATCH net] net: re-notify tx_queue_len when a qdisc resize is
+ rolled back
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, willemb@google.com, horms@kernel.org, 
+	tariqt@nvidia.com, eranbe@nvidia.com, jiri@resnulli.us, adrianox@gmail.com, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 01:25:37AM +0100, Linus Walleij wrote:
-...
-
-> +/**
-> + * rtl8366rb_qos_set_port_prio() - set port priority and default untagged PCP
-> + * @priv: Realtek switch instance
-> + * @port: Physical ingress port number, from 0 to 5
-> + * @iprio: Internal priority as an IEEE 802.1Q traffic type, from 0 to 7
-> + * @untag_pcp: PCP assigned to untagged frames, from 0 to 7
-> + *
-> + * Select a member configuration with the requested PCP without modifying
-> + * entries selected by other ports. Preserve the port's PVID and whether
-> + * it is enabled. If selecting the member entry fails, attempt to restore
-> + * the old internal port priority.
-> + *
-> + * With QoS enabled, newly inserted VLAN tags use the classified priority.
-> + * Store port priorities in PCP encoding so that the default also produces
-> + * the expected PCP when no other classification source is trusted.
-> + *
-> + * Context: Process context. Takes priv->vlan_lock.
-> + * Return: Zero on success or a negative error number.
-> + */
-> +int rtl8366rb_qos_set_port_prio(struct realtek_priv *priv, int port, u8 iprio,
-> +				u8 untag_pcp)
-> +{
-> +	struct rtl8366rb_vlan_mc vlanmc;
-> +	u32 reg = RTL8366RB_QOS_PORT_PRIO_REG(port);
-> +	u32 shift = RTL8366RB_QOS_PORT_PRIO_SHIFT(port);
-> +	u32 old_prio;
-> +	int old_mc, mc, prio, ret;
+On Thu, Dec 17, 2026 at 6:34=E2=80=AFAM Paolo Abeni <pabeni@redhat.com> wro=
+te:
 >
-> -			vlanmc->vid = vid;
-> -			vlanmc->member = vlan4k.member;
-> -			vlanmc->untag = vlan4k.untag;
-> -			vlanmc->fid = vlan4k.fid;
-> -			ret = rtl8366rb_set_vlan_mc(priv, i, vlanmc);
-> -			if (ret) {
-> -				dev_err(priv->dev, "unable to set/update VLAN MC %d for VID %d\n",
-> -					i, vid);
-> -				return ret;
-> -			}
-> -			dev_dbg(priv->dev, "recycled MC at index %i for VID %d\n",
-> -				i, vid);
-> -			return i;
-> -		}
-> -	}
-> +	prio = ieee8021q_tt_to_pcp(iprio);
-> +	if (prio < 0)
-> +		return prio;
+> On 12/13/26 09:08, netdev-bot+sashiko@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 2 potential
+> > issue(s) to consider.
+> >
+> > Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
+> >
+> > If you believe none of the issues are legitimate, please reply to each
+> > issue of Medium severity or higher and explain why the AI is wrong.
+> > If any of them are legitimate and you plan to respin, please let patchw=
+ork
+> > know by including "pw-bot: cr" as a separate line at the end of your re=
+ply
+> > (one such reply per series is enough).
+> >
+> > - [Medium] The rollback notification in `netif_change_tx_queue_len()`
+> >    (net/core/dev.c:10237) ignores its return value.
+> > - [Low] The re-notification is added on the shared `err_rollback` label
+> >    in `netif_change_tx_queue_len()` (net/core/dev.c), so it fires on bo=
+th=E2=80=A6
+>
+> I think both the above should be addressed; the `low` one using separate
+> rollback labels, and the `mid` one adding the mentioned warn.
 
-If I understand it right, you store the PCP value in the internal
-priority field. Same in the DSCP and PCP setters in patch 3.
+Not sure how the scripts missed this sashiko message.
 
-PCP equals the 802.1Q priority only in the 8P0D row of 802.1Q Table 6-3.
-In 7P1D, PCP 5 decodes to priority 4. If such a row is ever needed, the
-chip's PCP to internal priority table gets new values, but the internal
-priority field still holds an 8P0D PCP. The driver then has two PCP
-numberings in it. The same question comes back for DSCP. I would keep
-the neutral traffic type as the internal prio instead.
+The low is actually asking for a commit message change (unless i
+missed something)?
 
-I have CPU port priority patches coming. The CPU side brings more
-priority axes in, and mapping them generically in the tagger becomes an
-adventure if the internal priority field holds a different thing per
-chip.
+On the medium:
+I would argue it is a best-effort rollback - even before this patch
+listeners were never told about the rollback at all. Re-notifying and
+reacting to that would be very invasive, for example
+tun/macvtap/ipvtap will have to allocate new rings again when already
+under memory pressure (which triggered this failure in the first
+place).
 
-Best regards,
-Oleksij
+Would the following suffice (+ shows the patch changes)?
+
+    err_rollback:
+                netdev_err(dev, "refused to change device tx_queue_len\n");
+                WRITE_ONCE(dev->tx_queue_len, orig_len);
+            +    if
+(notifier_to_errno(call_netdevice_notifiers(NETDEV_CHANGE_TX_QUEUE_LEN,
+dev)))
+            +          netdev_warn(dev, "tx_queue_len rollback
+notification failed\n");
+            +   return res;
+
+cheers,
+jamal
