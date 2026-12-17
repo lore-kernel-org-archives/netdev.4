@@ -1,63 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527701;
-	b=rdn2nU0DlLvxTXRNYoXCoe2MTYFFwX2dVGNDhiDHYko0eajBi4aWvGS9N92iqNlSpi3I
-	 vCS1DhrSRWEnTdEWK+cp+rHZdQlSbuKeN85Di/oHW6b7l5FRpHxUCY47vByJ2eGLN0TuT
-	 vawjDmo0O0Eq3zlsY3xwtvD2vKYaT7AAo2036g23tGRdLYDBjN0PDWpfIpLn34WIoiDJO
-	 0TU+93rUCoee4FvpBBunhKqGyMG1xke+q+/myzjlYlGWV7bdDl+bFrGwwMNJKHpt8IjMA
-	 GiLypl6GsfeQ8gUiGpJqQHzFHdUuj5zP9JnosdJizI85wIBdUqx3AvxXwExyeQmc/vQ==
+	t=1797527821;
+	b=rx0HpsGR+5xYdaU0Imgg7e2AmN5Kohe+ADhPtNb8l3TsGWnDNxllbgfjXkQxCmmJHyHI
+	 nKfAQvLxccI/reFEGKG0bf60QJ8+ID8VJWYYUxV4jRZ6Vyt+QZy3VBMFJFnrQB5Resqgs
+	 UnFiUhPlczL31TJkxWEbOYWjSKy9a++/UU88IM7Sr5eM8faV7c7L9/1a9vgGQlyD8DLVD
+	 o4TreVV6EDA9qLF3+QlndMLHCKrAdONfkYDyvP9q6gk8SBMjusqFFEk9Ny/nVfpmU5R1W
+	 L8QO9AAPOIBUXm6wmwfLK6oai3j22215+WosbC9iPWf8OZrqhju+WDLB3quLfPiDOCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527701;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:
-	 Subject:Mime-Version:Content-Type:Content-Transfer-Encoding:Date:
-	 X-Priority:Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:X-QQ-mid;
-	bh=ysA+5RQfVqbAb+SJIxDgwvC6GZ/2FSWmDUqYpvwkehI=;
-	b=DDDgOGfMCakeY+bC3Iqh6ZFQ2Nm+U2j1AElhr+DQJ2zhYRoHfc/Zw/EMYBdxvlHjiTP5
-	 a7Oin+V1uejpM9CJ+cjh7WohZcDmWdMPGHnJCqswGGKWh/Rul1xOqVdkmPmhFikCz+iwH
-	 WsS+yk9V+Hp28lbf8wrq4FfDFVjtml01r5EbAGxYJSsjItAxiG0zjwo6vF1edxEQ+e2iA
-	 kRcXV+vSW/8D5bfbSr25Y0G55LSBE8T7nk7L/XZQVnxxaErCqByCxsKxwt03IzJaoyccz
-	 tNad05ytdy8qNqbmWUh12IB8O6dyEtg44bDJg3FIf/b9che2IqbKlO7h6ZTaW/wISyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527821;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=dtMoSPYMQRP+ix3zMbTwpOyYvXbQX0AQ4yKim/AYrLg=;
+	b=3hU2ysXqjjPi4+iION8/ZMkUNe4oakc2J43MyIfh6egSZBSLw9hyuoiIX9FrEKO47dg/
+	 NtCH6Ppb04B5zmz1qRQj02phOIt07qrReRiiaaWfx5Wjo3V9OjqlguTVWza3wIae7Zbas
+	 84aUrjvORbqkSdGil5+WmRYDNvi67D4QV8xLJWGSTPLV2dekrFOlI0i44+YJHcv7gC08F
+	 CRt2cVuFK/ZaMQ5LhnY1pMI1qoSufjqzk9av5EQkbE4XDMbdTJJL3qIfGlVw1SPGg22qm
+	 tinM2BDxscGOFCd4TUbsGiiyQEiD6BoEnEdsRJ1FaUA4fnT3sV9KCkV/58QvEFR6ckA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="Jh/ZrM5y";
-	arc=none smtp.remote-ip=43.163.128.43
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.43])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fn273nH1;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15D31606A33F
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:14:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15D31606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FBD4606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:17:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FBD4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Jh/ZrM5y
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797527687; bh=ysA+5RQfVqbAb+SJIxDgwvC6GZ/2FSWmDUqYpvwkehI=;
-	h=From:To:Cc:Subject:Date;
-	b=Jh/ZrM5ynfGS9W8N6veCrMgDgt4nrNjfAyfVm13mUducmw+2PAqbSGZ9PhAk5XFxj
-	 Kw8OAA4pdQv/85NUJyIn+dejpEL75uVm+q+D2/1LcntxJ2CT/Z4+DxgUMGgUVWMAub
-	 S/Hf0BCrP7SI5s2uzkKInYvBhVqTDKLdPdqFOyCc=
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-X-QQ-XMAILINFO: NOCVdBo066pNYCyV5k99QQfeAPLvscP8QFAmYvYikey6Hjob3ibnl+yLahkXDy
-	 8cShLMRD4vsqjYOG5WWcA8lyFgpvl1l9xGJd9m8TVCaj7+mHt/H5ucIGt8LG3+w2GRiP0qgr8K0WN
-	 4JtwsAPTsX31btgydZkf/qZv2nZJb54/2bu18/hjqXvG6JQOwvYJg0K8jWE+HuFqPGZPnyMkdPA88
-	 RW7HyHTYKJEeTbk2m1gRfW7vU+HVplCZ6TwGqf8XFioWPeTa0DQvVYfytwB/WvYf9uLGBuRGnkz7H
-	 64DdKpJ4z81vq1zO7cI7OBgsP5XfHnigHuqWoulP/bRbsT7YM8rm501amGHqpwCrDFR0LLzNvoN9x
-	 0EcTfZt74Ix431XhSyDZxQv+8lsRZSyc0/fQo2gT5wyIhpzh2KGS/zhDAnw+8ve8E3bk52gw11tta
-	 raaP1UeKvGUedKHxAsiQU4WwwPAZEgY9/BbnzmYrPl+QR9+PJoejzon5YSUtZxGhxCk3/TcFmh9e/
-	 aX8J1B0rNh1p1WG0WI9n1VhuLwEU5JCKLCMb5nFq9dxzTmdRlLttnm5f4hohQXyYf6vysjAAOYAYK
-	 PDL8dGr0ztwyyQdM8DKIoYemU4XtLxfiyIEndqNbffRqiY9OmDd88ka8z0XRlCYC5osTTRpbWAAkg
-	 FpVh2wedUPwVmRp4FkKbVnqxBnWP9zGow0m6sQgQ8oBJ7jW/x1Oc8oLa++H1ZeeOoxILER2b7muLS
-	 N993POQWxg/Nb2zrxnnaI1CtvUa9dINq66rFMPUVVlNtzv2MUW3pvjEb25FACtajwxdSy+8fVq0fY
-	 LQwvIE7/5kMTnkthoC0t71s6gRcQj6KxKDurgQgJFqElyOrY+3FxfPmTei1Ay/xlayGhpsC3UCuJE
-	 vYhWtT7Mpunke7z9n4nVWjZ8F3uw3LAnVW3XbOfsoRKwjjOqbBfrCNtoV4IqRGYaEoXum7D0vZ+gP
-	 xdeMdvR5yE8V6mT05bhatX0QiNsZp2MC9UzXwFbdmbFhc+RWc2LrNs8nnoWsoCIrFLODS9/ltXjDj
-	 v2tr3
-From: "=?utf-8?B?UGhyb251cw==?=" <3036798239@qq.com>
-To: "=?utf-8?B?bmV0ZGV2?=" <netdev@vger.kernel.org>
-Cc: "=?utf-8?B?d2lsbGVtZGVicnVpam4ua2VybmVs?=" <willemdebruijn.kernel@gmail.com>, "=?utf-8?B?amFzb3dhbmdpbw==?=" <jasowangio@gmail.com>, "=?utf-8?B?YW5kcmV3K25ldGRldg==?=" <andrew+netdev@lunn.ch>, "=?utf-8?B?ZGF2ZW0=?=" <davem@davemloft.net>, "=?utf-8?B?ZWR1bWF6ZXQ=?=" <edumazet@kernel.org>, "=?utf-8?B?a3ViYQ==?=" <kuba@kernel.org>, "=?utf-8?B?cGFiZW5p?=" <pabeni@redhat.com>, "=?utf-8?B?amdn?=" <jgg@ziepe.ca>, "=?utf-8?B?bGVvbg==?=" <leon@kernel.org>, "=?utf-8?B?bGludXgtcmRtYQ==?=" <linux-rdma@vger.kernel.org>
-Subject: [PATCH net] tun: reject ARPHRD_INFINIBAND in TUNSETLINK
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fn273nH1
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so8353755e9.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:16:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797527818; x=1798132618; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dtMoSPYMQRP+ix3zMbTwpOyYvXbQX0AQ4yKim/AYrLg=;
+        b=fn273nH15volPDLGuipYZwv7Nd5V5U5JfBEfJ6pYvy16Ux5L7R9VSfniWbmeI0txPH
+         NgjeZbja/9cr4z65o4g5aualEfiZTLOTusyCmlDeQiLIY5RSigvtNKQdEj9r+0HfZ5tT
+         cPnu3NNo1QSCBuDGPs7eYNRTKfCnirP0BOeXge8WbGO/vSq8pIPzge1dFRi3LmzcDhK/
+         gTDMXxWkyhN2RvHlk47QtxpLMDTDmyImcysTAcEDWqQrhV9m+c2GbUxh3R4ysqdb5dhQ
+         l/YCGtUd//y9E+2C7bA7eP4K3XGKZCtH1pA+OBd1VjCVcGEgKbG/J4WbinbJ9nV9NTL7
+         ij8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797527818; x=1798132618;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dtMoSPYMQRP+ix3zMbTwpOyYvXbQX0AQ4yKim/AYrLg=;
+        b=S+cAlM3zlgDvF5qFXh1inQX2aqwlrknJYkXT7LW6IU0CabQS4LaQQEedOcuZlr5C53
+         38NUMtTFRt5GNHKaXtOMKtGe+r68C3anJA1rYNkK/rfgra7JawibNjcAJmmlLtALV0j7
+         E/CAXOIV3NAHujxVCmzoCnw7/5AVlVjmovSdgsrV+Nt0LrBZbGXjSf44D0Er3T2I2MpV
+         HmkGsf6RhAIqV7z9pVVFg3Dec6khxvw1qNbcZB/1cNjqRbPFYXwlRdy++P520Tg0yIcn
+         YF6FWsFNECcW1FmS3KCqOwOacg3q0AVrIUyh9iE2Uf5okfxjsA4zJSrAr0QOg/QlT/Ga
+         c5hA==
+X-Forwarded-Encrypted: i=1; AL+hErFldbx6tYW7ZDhL5OWpMXcgjDOfsQ2SPNzSEV8fwir0zdn0RBfipGB91nmD7BL6EqeFrTTO7Jg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFMDLZ1UxZny7jw4kVHkLIZVqUj5VyMfX1sby1klAAgRuMQ35FB
+	BDt99lnH8orpHa1azyJwXvZPKvK4StPVPzDyC63ifCyjlKD0Xe/zQAhl7a+YjWy/xQo=
+X-Gm-Gg: AZFdTZdw+lqPpB+HPXruaiXQI5ViJnzNY6CCnoIJuOFatHcGw+eeWSHyWvcqYGg9ZzX
+	vtb8n449wZIGOTyqFkidoW+ENqzN6p9HEVj4RhO2T7mV1bMgA4wOC8FKn03+TVSCUEZTs7HpLcV
+	LRCdo1h8BwJMXfFTvdeXH96emUjnhe/UqY0poE28ieLjwiEfY/divQMPAn7G3yjbWLZzC5EByGB
+	U4z+A07AQU7LbFXOyQPhRN+cQJ7Waxbi8OO23qRfmtFrPvC0UuvFk8S+OmE53f19SXBtwWlthmG
+	st9gQSuYYVxVSEn/4ESEHaWdL1SORCQAD76MTHyfaYL2HTf4Y08T9KfGuoX1+bVO8glrDmQQbff
+	bG/TMUgvR9+EI/QSppw36vqSwpjE5wJRoKURjhuUm8R4+JyoA0lvi694WO6z7dm77t/RaXgqFAw
+	eHbng21FOcP8pCToznxHCMbDAkCTQR/HFR1stl4JT3S+gdcp0oWqQCR36mqEN7wth8dHpk93Dsl
+	DDzNdYOfMMATlHPp6vC5ycxKz48XtkF8RDgv9LXM893JxgLmW+quKynC+iHN3bINE6bKLh7Tp0P
+	uk5fU0d76hFzuAuVMWApF9LrUJL9GygQ41z1osNBnVo8uqPgJAk39an6oIJcCQ==
+X-Received: by 2002:a05:600c:3146:b0:4bd:8ecf:55b1 with SMTP id 5b1f17b1804b1-4bd9e0c02f9mr52013835e9.24.1797527818515;
+        Thu, 17 Dec 2026 09:16:58 -0800 (PST)
+Received: from linaro.org ([2a02:2454:ff25:4f10:1482:71d3:5be7:26b4])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790912sm258572115e9.7.2026.12.17.09.16.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 09:16:58 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:16:56 +0100
+From: Stephan Gerhold <stephan.gerhold@linaro.org>
+To: Andrey Derkach <gabin278@gmail.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Kalle Valo <kvalo@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Murali Krishna <muralikrishna2444b@gmail.com>,
+	netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH net v4] net: qrtr: smd: hold packets that arrive before
+ probe has finished
+Message-ID: <ayQZCLqM0LlHuwE3@linaro.org>
+References: <20261210112606.345505-1-gabin278@gmail.com>
+ <ayOy1PRglNF94bO6@linaro.org>
+ <20261217123138.1270980-1-gabin278@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,47 +107,117 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: base64
-Date: Fri, 18 Dec 2026 01:14:45 +0800
-X-Priority: 3
-Message-ID: <tencent_EB9E40BE5760B835F40FE3B864216C91C40A@qq.com>
-X-QQ-MIME: TCMime 1.0 by Tencent
-X-Mailer: QQMail 2.x
-X-QQ-Mailer: QQMail 2.x
-X-QQ-mid: xmsezb41-0t1797527685t4ux8amle
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217123138.1270980-1-gabin278@gmail.com>
 
-VFVOU0VUTElOSyBhbGxvd3Mgc2V0dGluZyB0aGUgbGluayB0eXBlIG9mIGEgVFVOIGRldmlj
-ZSB0bwpBUlBIUkRfSU5GSU5JQkFORC4gIFRoZSBJUG9JQiBydG5ldGxpbmsgaGFuZGxlciB0
-cmVhdHMgYW55IG5ldF9kZXZpY2UKd2l0aCB0aGF0IHR5cGUgYXMgYW4gSVBvSUIgZGV2aWNl
-IGFuZCBjYWxscyBpcG9pYl9wcml2KCksIHdoaWNoIGNhc3RzCnRoZSBkZXZpY2UgcHJpdmF0
-ZSBkYXRhIHRvIHN0cnVjdCByZG1hX25ldGRldiBhbmQgZGVyZWZlcmVuY2VzCmNsbnRfcHJp
-di4KCkZvciBhIFRVTiBkZXZpY2UsIHRoZSBwcml2YXRlIGRhdGEgaXMgc3RydWN0IHR1bl9z
-dHJ1Y3Qgd2hvc2UgZmlyc3QKbWVtYmVyIGlzIHRoZSB0ZmlsZXMgYXJyYXkuICBUaGUgcXVl
-dWUgcG9pbnRlciBpcyBlaXRoZXIgTlVMTCBhZnRlciB0aGUKcXVldWUgaXMgZGV0YWNoZWQg
-d2l0aCBUVU5TRVRRVUVVRShJRkZfREVUQUNIX1FVRVVFKSwgb3IgcG9pbnRzIHRvIGEKc3Ry
-dWN0IHR1bl9maWxlIHdob3NlIGNvbnRlbnRzIGFyZSBub3QgYSB2YWxpZCBzdHJ1Y3QgaXBv
-aWJfZGV2X3ByaXYuCkNyZWF0aW5nIGFuICJpcG9pYiIgbGluayB3aXRoIHRoZSBUVU4gZGV2
-aWNlIGFzIHBhcmVudCB0aGVyZWZvcmUgY2F1c2VzCmEgTlVMTCBwb2ludGVyIGRlcmVmZXJl
-bmNlIGluIGlwb2liX25ld19jaGlsZF9saW5rKCkuCgpUVU4gZGV2aWNlcyBjYW5ub3QgZnVu
-Y3Rpb24gYXMgSVBvSUIgZGV2aWNlcy4gIFJlamVjdCBBUlBIUkRfSU5GSU5JQkFORAppbiBU
-VU5TRVRMSU5LIGxpa2UgdGhlIG90aGVyIGluY29tcGF0aWJsZSBsaW5rIHR5cGVzLgoKRml4
-ZXM6IGZmNGNjM2FjOTNlMSAoIltUVU5UQVBdOiBBbGxvdyBzZXR0aW5nIHRoZSBsaW5rdHlw
-ZSBvZiB0aGUgdGFwIGRldmljZSBmcm9tIHVzZXJzcGFjZSIpClNpZ25lZC1vZmYtYnk6IFBo
-cm9udXMgPDMwMzY3OTgyMzlAcXEuY29tPgotLS0KIGRyaXZlcnMvbmV0L3R1bi5jIHwgMyAr
-Ky0KIDEgZmlsZSBjaGFuZ2VkLCAyIGluc2VydGlvbnMoKyksIDEgZGVsZXRpb24oLSkKCmRp
-ZmYgLS1naXQgYS9kcml2ZXJzL25ldC90dW4uYyBiL2RyaXZlcnMvbmV0L3R1bi5jCmluZGV4
-IDk0MWE2YTljODBlLi5iZjM3NGZlYzJhYSAxMDA2NDQKLS0tIGEvZHJpdmVycy9uZXQvdHVu
-LmMKKysrIGIvZHJpdmVycy9uZXQvdHVuLmMKQEAgLTM0MTcsNyArMzQxNyw4IEBAIHN0YXRp
-YyBsb25nIF9fdHVuX2Nocl9pb2N0bChzdHJ1Y3QgZmlsZSAqZmlsZSwgdW5zaWduZWQgaW50
-IGNtZCwKIAkJfSBlbHNlIGlmICgodW5zaWduZWQgc2hvcnQpYXJnID09IEFSUEhSRF9JRUVF
-ODAyMTU0IHx8CiAJCQkgICAodW5zaWduZWQgc2hvcnQpYXJnID09IEFSUEhSRF9JRUVFODAy
-MTU0X01PTklUT1IgfHwKIAkJCSAgICh1bnNpZ25lZCBzaG9ydClhcmcgPT0gQVJQSFJEXzZM
-T1dQQU4gfHwKLQkJCSAgICh1bnNpZ25lZCBzaG9ydClhcmcgPT0gQVJQSFJEX01DVFApIHsK
-KwkJCSAgICh1bnNpZ25lZCBzaG9ydClhcmcgPT0gQVJQSFJEX01DVFAgfHwKKwkJCSAgICh1
-bnNpZ25lZCBzaG9ydClhcmcgPT0gQVJQSFJEX0lORklOSUJBTkQpIHsKIAkJCXJldCA9IC1F
-SU5WQUw7CiAJCX0gZWxzZSB7CiAJCQl1bnNpZ25lZCBjaGFyIGFkZHJfbGVuID0gdHVuX2dl
-dF9hZGRyX2xlbihhcmcpOwotLSAKMi40My4wCgo=
+On Thu, Dec 17, 2026 at 02:31:38PM +0200, Andrey Derkach wrote:
+> On Thu, 17 Dec 2026 11:00:52 +0100, Stephan Gerhold <stephan.gerhold@linaro.org> wrote:
+> > Can you try this patch instead and see if that also fixes the issue?
+> 
+> Yes, it fixes it too. I tested it on a Redmi Note 5 Pro (SDM636, modem
+> over GLINK): 7.3 with your two rpmsg core patches, and your qrtr patch
+> on top of smd.c from before v4. The modem came up fine in all 21 boots,
+> also with a 50 ms delay added in probe, with an RT task slowing probe
+> down, and with the ADSP running. The old smd.c with the same delay
+> crashes. Modem crash, restart and reloading qrtr_smd work too.
+> 
+> That kernel also has my GLINK patch [1]. Without it, 1 of 5 boots with
+> the RT task still lost the modem's HELLO, so that patch is still needed.
+> 
 
+Thank you for your tests and for confirming that the GLINK patch is
+needed as well! I will try your GLINk patch when I get the chance.
+
+> > I'm not 100% sure about the lock ordering there.
+> 
+> Lockdep reports a possible circular dependency on every boot:
+> 
+>   &node->ep_lock --> send_lock --> qrtr_node_lock
+> 
+> Probe holds send_lock while qrtr_endpoint_register() takes
+> qrtr_node_lock, ->xmit takes send_lock under ep_lock, and broadcasts
+> take ep_lock under qrtr_node_lock. I don't think this can hang in the
+> normal case, because the new node is not on the list yet while probe
+> waits for qrtr_node_lock. But lockdep turns itself off after the report.
+> 
+> The error path can really hang. If rpmsg_dev_open_ept() fails, probe
+> calls qrtr_endpoint_unregister() with send_lock held, and that takes
+> ep_lock. When the open fails on GLINK's 5 s timeout, the HELLO work is
+> already in ->xmit, holding ep_lock and waiting for send_lock. I forced
+> the open to fail in a test build: both got stuck, and the modem stayed
+> down until reboot.
+> 
+
+Thanks, it looks like we need to change the locking a bit. Using a
+completion instead of a lock for the initialization race could fix both
+problems I think (untested):
+
+diff --git a/net/qrtr/smd.c b/net/qrtr/smd.c
+index 14d47247e1a3..7d4bb0d4eba7 100644
+--- a/net/qrtr/smd.c
++++ b/net/qrtr/smd.c
+@@ -4,6 +4,7 @@
+  * Copyright (c) 2013, The Linux Foundation. All rights reserved.
+  */
+ 
++#include <linux/completion.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+ #include <linux/skbuff.h>
+@@ -16,7 +17,9 @@ struct qrtr_smd_dev {
+ 	struct rpmsg_endpoint *channel;
+ 	struct device *dev;
+ 
+-	/* Protect against channel open/close while sending */
++	struct completion open_done;
++
++	/* Serialize sends against channel removal */
+ 	struct mutex send_lock;
+ };
+ 
+@@ -47,6 +50,8 @@ static int qcom_smd_qrtr_send(struct qrtr_endpoint *ep, struct sk_buff *skb)
+ 	if (rc)
+ 		goto out;
+ 
++	wait_for_completion(&qdev->open_done);
++
+ 	scoped_guard(mutex, &qdev->send_lock) {
+ 		if (qdev->channel)
+ 			rc = rpmsg_send(qdev->channel, skb->data, skb->len);
+@@ -78,14 +83,14 @@ static int qcom_smd_qrtr_probe(struct rpmsg_device *rpdev)
+ 	if (rc)
+ 		return rc;
+ 
+-	/* Block sending until we have fully opened the channel */
+-	guard(mutex)(&qdev->send_lock);
++	init_completion(&qdev->open_done);
+ 
+ 	rc = qrtr_endpoint_register(&qdev->ep, QRTR_EP_NID_AUTO);
+ 	if (rc)
+ 		return rc;
+ 
+ 	qdev->channel = rpmsg_dev_open_ept(rpdev, qcom_smd_qrtr_callback, qdev);
++	complete_all(&qdev->open_done);
+ 	if (!qdev->channel) {
+ 		qrtr_endpoint_unregister(&qdev->ep);
+ 		return -EREMOTEIO;
+
+> Two smaller things:
+> - If probe fails before the channel is opened, nothing is sent back to
+>   the modem. Before, the endpoint destroy sent a CLOSE and the modem
+>   opened the channel again. Now it waits and crashes after 40 s.
+
+I think this should only happen on allocation failures, right? I would
+expect the same problem would occur if rpmsg_create_ept() fails before
+opening the channel.
+
+> - rpmsg_ns has no .callback and sets rpdev->ept itself. After your
+>   second patch nothing frees that endpoint on remove (virtio only).
+
+Good catch, I think rpmsg_ns should also destroy the endpoint itself if
+it creates it manually.
+
+Thanks,
+Stephan
