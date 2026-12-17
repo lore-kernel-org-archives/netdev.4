@@ -1,159 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797488733;
-	b=i30357n1y06m4+hB1sBz1XQ+eh1uvUXNropgNU+QHBwju6zAnsDKjtNbd4UJtHUqSDj2
-	 Im1UYpFxpAFgVcHMwAIn4L2U3eu9TNVn4R55VlpvD5CzuptvSA7H0jE6YINwzBlq00Ey3
-	 dVR2TNKfN9Ls8qoxUtqK41JKKvOS+i/mrwKMXkUVjk/r+Vy81GG95ilM4hxdJzxhcbLZq
-	 UjEdiSzzO2BN1nVssv1seJISm73gxZ6OuaeeSW4w6EIIn+6vxJ2gafk0ecl/DdibjPMXI
-	 pdLWiKUP2ZE3s+O1XhPrPpNK38mK3snDM7Sp3BZkZnOYCl0Ys2pT4HSdzBjaHDJ5yOg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797488733;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=hBmFKd/IjhQjeA+s1oIBFmsRjwYy8r3zh+Hyz7+/7Vg=;
-	b=yBKBHd9Zg0j9kGlwA5cwBl0do2EnZbY7mNGG/FROPDDme3saomoivI+Xlxqh9eTrYkp+
-	 VCpaPiMuRoIhNea5GqlTSWMu85QWBep12TEvaIufDWWO2lXFew+RYZ66nrRvwQ7ML4tlB
-	 qjNgAL4LCiAnqQrjKMyVC2KKEJU1FORyUh8c/Fd0ibgpzDtmQvZXi/zXxzO9ebkeH198g
-	 zf9CDAMpoLMpqJXbaFwknGk3EjYXZIzOiTfBFT4ewjl5xwGyR5STh6J7+Tv0b8v01kGUs
-	 S+BhFrg8rLcxYajfQPPw+Sh0vvpIqCxrW9qFU2PCiX1Sa279n9fDYp3b6fw8zbOGEcQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jabil.com;
-	spf=pass smtp.mailfrom=jabil.com;
-	dkim=pass header.d=jabil.com header.i=@jabil.com header.a=rsa-sha256 header.s=selector1 header.b="h/4U3Gto";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.49
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012049.outbound.protection.outlook.com [52.101.53.49])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797488786;
+	b=YDM6kdpg4KP6j4cgnw3IujU51++fnM4gZbyhPzXvJcPw6xEyZFS6AG/CUop3iNY35Rx8
+	 H0ogOsZcImV8MqYmQuqEX+fIkToYXzEqRFMBgRI+Y5X3cGGexM4uVvOXj7XCFfZEMc03E
+	 gTidMY2KYYUBh5/u27RhNZV47sQ/Wf1af4cjQgfXnZrnwVUqEnMEHxCVw1/LjFlhSHgT/
+	 qkYj+npV+nvWt2kEmUfLIoN4Vp2P1kPHFyb1wULuourERxdw9Q2HKJqHs1C/Z/+8qRUjL
+	 OXdv/2dsiqX4jUY+GScBxaJN219ywFkf0C0Ix+uAaalPnqEmJdBJN4SK+IvgvPmEYZw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797488786;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BIOP9HRJeu+2W9Ws+KvgoWr1q7exTqE//o9wLtF48uQ=;
+	b=ganEQOYM06kb0zx+JwWYLqcY9xP8342Fn2X32sYmk3730p1ID3DKWBCp3Dch1ykabm6B
+	 jgL626hZ2tnBt9ZKtvFiNXTtVrSBOrTIgG1EWTfKYmhjOG962v3z8lnNQTGdTMuIu/muu
+	 0R9g5S800jIDn3JVST2fqpM98TgC+0KYs6k9wpyfKIvzy5i8pcy45JQQOo7LWa96soZqp
+	 xmwg2xaK6avxlrirrC9pNK+8pSom5H6U0t+anvAxcA7btO+mehDhVOiMg6fmgEBEV4Ykq
+	 FVpytM/C6Qa3ExwBaa7jj282tXyhu2+D5hdYC1K1MNvR04lUQMEHdWSg06d84u76DdA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=FLuPya9J;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B69BC606A31D;
-	Thu, 17 Dec 2026 06:25:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B69BC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jabil.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jabil.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42B1606A320
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 06:26:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E42B1606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jabil.com header.i=@jabil.com header.a=rsa-sha256 header.s=selector1 header.b=h/4U3Gto
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XTvF5VDRR602aUiH40V93Uu+owapUbM9ArnHkFriVzluz6+5hfufD2YSkEhYfZgyM2l+4rJqUZ4jY3+89csS/LmAm5OXwm9qTpEWR2YwrdsjbcQU6AxJHfi/XQ/pgOv8r4n9tQ0Gn3OnZU2pvtlQcDYHUyv+posNmD1z7rQbWmfi6U+S66/ADON9Okfe/nXZx7oQm3f8nuEXI5ytXx4lJWVAf+8R4gZ2VGOuX/MQPMjw8NGK11mppClMt0Che80y7fRLVyTwD3lEUQSnrVnrfLmHx6TthoPfRz57Q94DLOigx6CT5UMuzfLwvrdGtvFj3j7D6NE+FQFtU/AHJlSMzg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hBmFKd/IjhQjeA+s1oIBFmsRjwYy8r3zh+Hyz7+/7Vg=;
- b=k6FKlMLBzPQFV+FkW+6/feAHrG3Dt8L9Lx3aC/DWIN6iXCucHyA+vK+UIu1Kjitqj6G1W+yfWZtGkn8HFvhRd85qZBfy9gArXdyjwOdxZ4LkRAiy1hq+MtaBs3E/M3ccBHJTWssISr+1WMRAywI78j5D1lWu4zXLeRe3hqm+fkCpqLU0O7DwfFbchJUJOxRicUXYQg+uDfv+gBv2wJuAV0oitFqmofwMGXEZ2NAiHQPblLSEwh5eYf6mNBf0vtq+LSwARK4IIXgLWyIKN4aCOgYkWa5oXc9hKH91zsSsXOypv62L3+HppFmwoaNOppFO8JRVLX9df77fOuy2+2hL7g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=jabil.com; dmarc=pass action=none header.from=jabil.com;
- dkim=pass header.d=jabil.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jabil.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hBmFKd/IjhQjeA+s1oIBFmsRjwYy8r3zh+Hyz7+/7Vg=;
- b=h/4U3Gtoq6pG6T1kSbu70GTwJzo6xT8hnKoPNiS/fSZkR6U3tv4JC2pFDaW3nbsIM/oP6JfjJTE4koAvoFSf5IgzQtDgF8bQsHsgXaQBPUUwDdmveKkMxEcP5I8kp20fgpK/hcHZD8ySEpCU4xiPbtRnK25VuQVLfKs4JsyNxmyg3mp55IJr9E1we1WZajYTrXRkIbLrpEv7DvRWLNuF3UDIZVQDzRLK0FrBlQyhUGaITDyQ/ePNTaTf6E50wD/Aa3IeX0ZnFWgPxHwJvpYfiSoQe/NQLNgO/W2vy/syuBblKxiwPYOWo0jVRAKvsrsUggQsM4p04K4z4tQ6b9qosA==
-Received: from DM8PR02MB8087.namprd02.prod.outlook.com (2603:10b6:8:1b::11) by
- DS4PR02MB11307.namprd02.prod.outlook.com (2603:10b6:8:2fd::17) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.9; Thu, 17 Dec 2026 06:25:29 +0000
-Received: from DM8PR02MB8087.namprd02.prod.outlook.com
- ([fe80::6e40:b3cf:7280:6497]) by DM8PR02MB8087.namprd02.prod.outlook.com
- ([fe80::6e40:b3cf:7280:6497%4]) with mapi id 15.21.0709.014; Thu, 17 Dec 2026
- 06:25:28 +0000
-From: Kenny Hsieh <kenny_hsieh@jabil.com>
-To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"jk@codeconstruct.com.au" <jk@codeconstruct.com.au>,
-	"matt@codeconstruct.com.au" <matt@codeconstruct.com.au>,
-	"andi.shyti@kernel.org" <andi.shyti@kernel.org>, "peda@lysator.liu.se"
-	<peda@lysator.liu.se>, "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
-	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@kernel.org"
-	<edumazet@kernel.org>, "kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>, "willemb@google.com"
-	<willemb@google.com>, "linux-i2c@vger.kernel.org"
-	<linux-i2c@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net-next v6] mctp i2c: add sysfs control for mux child
- netdevs
-Thread-Topic: [PATCH net-next v6] mctp i2c: add sysfs control for mux child
- netdevs
-Thread-Index: AQHdjeBpefiZ9NR3eE+k0HRDA4et7LdgwpiA
-Date: Thu, 17 Dec 2026 06:25:28 +0000
-Message-ID:
- <DM8PR02MB8087A258E80C775EBF4CDECE8E5D2@DM8PR02MB8087.namprd02.prod.outlook.com>
-References: <20261214043546.922299-1-kenny_hsieh@jabil.com>
- <179748227951.3147.8957933541790310467@kernel.org>
-In-Reply-To: <179748227951.3147.8957933541790310467@kernel.org>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=jabil.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DM8PR02MB8087:EE_|DS4PR02MB11307:EE_
-x-ms-office365-filtering-correlation-id: d70fb1c0-33ee-4709-9c1d-08df5c068b6e
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|18002099003|38070700021|22082099003|261026121527099003|261009223027099003|10067099003|56012099006|4143699003|11063799006;
-x-microsoft-antispam-message-info:
- w8ZeuOBifjOYe53G64/ISH2l2Ej3KWzheh/tiHTmuYzEphJA7QvXE1vN+u0GpEMYWpSZ93QuiHuPmT08AvB71sN08dCK914WS8QcIsvlPZKD2oV5Q4DHkWyIMAw8EYMId8SKr18jyfM4F9IQUerpBiG5EU7+hOeI7QqMEbcVBHHJj5y47Yj0/C+61zq+Oz9Uq0ULdXFZ/Oq6XcE8bDv8DuQQAoHzlZ7R3uqkmQ4yqkfWF1BYtRZR+VzAOAX5FcF9v1Cdms8u6PjxutcA1sJlHXF9nzJAEvvxcZDE4ydOds99TGZCV4x8zXOY/GWP1gKkBUf/gz/jPn727xkqPWOrzXvnh8U8r377IPoRBxB5P7h0TvGC3VDOt8KISFAjX0xNTqDg9QAEoD46LuKPX2t9td1R8trAhgGVMleaUprf2cXYo4MX7xAr3Cox2SpZEQ/0ClrEg8mACPiEohFoJMoIvdAWqRayzgXTvHVbUQkS960gR59mtTkwvB6T/6Cv+s2gVRCPfyYaqFV69i3XkvTpaKHbN2z3+pxgJQiCIR5CM6Q3IdFuZ9MtGCWyniouRjG6q38tot1WCWopItdVBq49NYHN5ricKtDtkyyj4q4hpRyfr75CHr7Jq1PKQRfO08S/8pcNgO9KMsN3BBzdOeOwW5qvon8dRXGcEG31I7w5/wbFNgZevbflogX1Idymu8/J/PEBO10xIm9ZqQcGhrgEQjNlS2mxB7WHTx5391ZIZ+Y=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:zh-tw;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM8PR02MB8087.namprd02.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(38070700021)(22082099003)(261026121527099003)(261009223027099003)(10067099003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?SmxpRytnZyszVmFlLzBkTG1vZ1l2YmNKZGQzYmVZRlNmMkpudVJnVDhkcHRW?=
- =?utf-8?B?MHdUN2xxMHVHZ091U2Z0b1pqU2hOODZlNlVmR2JlNEJPS1JXYUNlNTVtZUtw?=
- =?utf-8?B?QnJwQjE1ZjhRTlRzbTU3OWgrV0IzUWJ2eTlNWGMxcmJ0dnhDY25RSExwTnNF?=
- =?utf-8?B?SUVvWVQ2alhxR3Z3SFdxQUc1ekN2cnVXdGFlbnVnSXdmV0ZCNzh5aUxMTk5p?=
- =?utf-8?B?ajVZL3d4azV4MUh2REsyTFM1d1VBK2prbGlyRnk2OGZrNkhra1NSaEMrc05S?=
- =?utf-8?B?dWhNTlFuTjlCZlJKZ01xTjZ5WGxmNGRCcjViN2lUbUk3dkIxK3Z2c1ZYUFBO?=
- =?utf-8?B?cW1LaGFtWGROemdDMFBDcGNlcFM5T1RHVFFIMllzYUo2cmJ5RVNkdXhHVzVU?=
- =?utf-8?B?OFJCMDcxaFhZQnREbTY2N0FERWR4U2tnZmZxNnptL3dLQ2JxM1UyM05XU2oy?=
- =?utf-8?B?S0hMUkwvakd0MVU4dzZncjUrNjFLck1QeHFVc1BpY1YvWWZCZkQxZEM0RGFi?=
- =?utf-8?B?eExnRE0yRTlXMDRIZzNtMkZ0Nzl2N1FSL05xbHBVRXoyU3dLMFBvcnBCUkw3?=
- =?utf-8?B?YUk4ejlsNWdKSnlVd1B2MThPR1B5bCtjQU9YRUdpTW5nYllxQ3J1eVZhVm5Y?=
- =?utf-8?B?Zm5LV3pCRnVWUXk2a1lsZlE4Z1ZJQ25IZURjejdlb2FaMHhUQmJCbE9qUE9W?=
- =?utf-8?B?eTVnREJoZmRGaEUvZlVMMkRpSmEvM0RLempUUnZRRVBxOXF4Nk5kS3VVZU80?=
- =?utf-8?B?SEI5aTcvZFdGb2p5NXZMdE5YU25aSDRieWFJQ1gvckZ3elF1cDVoSFBNKzdB?=
- =?utf-8?B?QnhzQ2hjT0pVZ1BQUldYeHFKL3FHMEpyaFJnMFNxcW94U0UyTjhCN0ppWktT?=
- =?utf-8?B?bmxYVTJsZ3FIM2YzbzhHdW9hZTVtZGcxK3diQkdPUEJCRm1ydHZUdVhuWkJq?=
- =?utf-8?B?OERYTTAvb0hZWG1DZWdqYThPMUl5ZjVqZzk2ZkV0bjA5MGhOaDdtdkIzOCta?=
- =?utf-8?B?ZkpFU2RxY3FqNzVUcVF2QURTVE11WE9XdDRVWmY2SXBUVnRFVzhlcWRKaVMy?=
- =?utf-8?B?OG0vNDI4NklwWnVNT1U0NVF5Y3Z0dEJTdDhINytqeTNvbXM4U2ZGVlQ2NFox?=
- =?utf-8?B?Qys4bFNEV1NvY1ZVL29vUldoMkg2d0s0MkFsUHdLVjJLdjlqMmxoUW5GWDYr?=
- =?utf-8?B?ZEJyQUFCaEJ5Q1Z1S09rOWFucHRxWWdubkxhS3lVTHhvbE9kRzlRS3E0ZWJz?=
- =?utf-8?B?UFZwWkxsSC9iU0M5VVVlaS9kZ3FOdzZETElwa21WVVByT3l6dHJwSmZJVWxU?=
- =?utf-8?B?cVh0QzFwYUpwMS9DcVpOWjFrbEU5cWwwci9mMTcrVmRSclVxTkQxMkNLWW5U?=
- =?utf-8?B?ZlZKaHJFaTNOU1dFSkVXejVyZG9DYU8raWdlQmloWmVCL3lxY2w1TGNWYVN0?=
- =?utf-8?B?cjFqWXRzUUFUNXQ4WW5WdGx4bDk5VUsrejVROSt0NlptcThmZTZaNStMejI1?=
- =?utf-8?B?R2RZQ2k0Sjc5UmNYcGVDdWgwbFVLN3lzNklpYlVpOHdFNlo4cjlaRDYzdVRW?=
- =?utf-8?B?dStMWkhXcUgzK2tqbWpGUVdiVW4vUnBvZlRjU0RlMG1qWlU3cDV1Z1RnSTVy?=
- =?utf-8?B?YVF2L3YrRkN0SlowanJNZ1FXZFc0Qkp0N1BOODY3Q3pTdU5hMW01UWdqV1Yz?=
- =?utf-8?B?Y3laT21UU3hDNUkvZUtPY1N6VWVGTFJKU3BsdW90RXZLbzBZRzF4Q0ZtNWdr?=
- =?utf-8?B?UDB3K0dwZkxaaTIzMEp1M0tReVA1bnZadmJTL2VKU0J6dVVxTW5jVi9IMjFP?=
- =?utf-8?B?d3lYRTJqMjFDcUdYMDBpY1NBU20yVVAweitEclZtZ0FBcUw0L1IzbkxTdStv?=
- =?utf-8?B?Yi96b0NVeWhSdURaWFBScXJNbkRLaDM2MlJUMjhwaC9FcDR4eWFaWkxRTlVM?=
- =?utf-8?B?QjVVRXdqRzhReGlJaE40dVY2RVdveWdFUTViTFYydlQ1cmh6M29TYy9haHpy?=
- =?utf-8?B?RGszT2FxcUt1ZnA2SkNqZnFCTVBIeTJ0UFl0YllEWG5RSHNaTTZKVURNWEp6?=
- =?utf-8?B?U09qR1JrelNUNk9pN0NFUFVGbnFETThUUitnZTkxem9SL0VhU1hSS1MrUDJy?=
- =?utf-8?B?MGkyYk9HemMwU3VQSHpZcldibTZpb0lsc3laSFZzeU56d3VlVnB2WXhQd25n?=
- =?utf-8?B?VkExdWw2a2RCd09GcC80WFh4aFhoRFVLR21jR3lRNHZpWkEzY2hVa0duOXli?=
- =?utf-8?B?M0ZmL0RWYTBLWTFSWEVQQnVmeU5BRDl4cGdzbHpkZmZKMGhxVjdkNndxUTdX?=
- =?utf-8?B?QXYzTlpxRkhsWDRaanlhN0t4dVVNNi9PdGVBOVppa0p5RDZMeE1FUT09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=FLuPya9J
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so2540375e9.3
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 22:26:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=blackwall.org; s=google; t=1797488784; x=1798093584; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BIOP9HRJeu+2W9Ws+KvgoWr1q7exTqE//o9wLtF48uQ=;
+        b=FLuPya9JDJBPO/mfXmFpfZPSmGm42zIaw1IOTDcZNHDe6suOqPZxjINRc8YGv2Be4U
+         rcojonZgWgAnkTxfKsVivcSnJpQI50sYZctGYI0JSOHdHfbPjsD3KnnD89gsBIMVAo7Y
+         uc59UeCcMUtcmYu6J5L1DuuAdWyJDCketymfjjsqRwZYLAYBeDYhB30m2QyDkTWYyUzw
+         uua56qAGcaOcQjzifuBoF8+Wu/r/QWW872EGM18vA70WLsd0u9659OYY7Y5faxpuNSHt
+         nfuyXGi0r/A6RY3cubGv02W7yxYArNHPfA9HTiV3jRnwjqSdOtnQIZ6R2VZk1au8ycm9
+         rxyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797488784; x=1798093584;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BIOP9HRJeu+2W9Ws+KvgoWr1q7exTqE//o9wLtF48uQ=;
+        b=1bF5Di2CQl7dm39nJDqv3PpI4OZ7oFks1LBYtMtQadkkAO6Rr/YoPcF5+M/vtY4IKG
+         HhGxGxC8o64MaxYk14QVMafZKzoBK29eJOUU4oqLpCVAjnjUS8RSAh0x0OvRu23XZpNc
+         AvRhWgyHJqcNE7i4Rp1QMhpQnq+11tOqbHT9EosDx3NV/QAu5dHnp0jzy1xZ/aLbjOWL
+         vnXjL1y6oONlHI77N4FSrCSyik2Nu53gVll+FHyy5C3IbZhoacgEQg5xybQylW/l6s/f
+         KL+cr2TgU7YK1aVR+qSQuGKpZ3o+IygAi0RS47fbIrKmAqB8cKKmvXg3FUf9690h7ICU
+         krUg==
+X-Forwarded-Encrypted: i=1; AL+hErGSvhnvKAjqZ0jBkgZRZMx0/FfcRfZ9sOBGp7iwTAyKnTJz7j8I/Rq9R0c3SPDSXX+KWkclG7Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3KFB0gxQ9pc76A6EP7AkI8vpiqRjno14DExdRty72lcihjtbT
+	dlW2la1v/wcuK/7v1Drisk7w+mE99jtajII8vaOk3Mq2Pyb58rUqsAVFKJMFdni4W8U=
+X-Gm-Gg: AZFdTZce/GpPsDHSGZVyQxZEdIRSWG3rDkCY3TyaLQo56SBk5jqb9GsUqqV3XCK6E1M
+	4TJi1lRWWBxt797HlN3OC4VaZWhI//Xl+iHNzMbMRLxD0Z7iL5URAZnmSwqReqt0uPhz8OEHFyE
+	R+rLJt8KDFiJyP/lv1BdOWYoQ1LzzusWmHfCjJq8nCEGopYd7VvFk/I0D3xgt5HzoHwjxTGaHCm
+	mbgZBgY7egUhpkpA0GypFbevGSDqzBNYBk9p76pfLKY84IH9c6ujGXrbzltO2Fw7Re8fyvLrzxU
+	Qgz3mMHPYfs6Usf757qilVBtIbMOQ1MEZ4cOZ8i6kuJl7WHxGTfRvvOK8L0+gCwHrTX6RU7lN8H
+	DZBOFGdppTqRdeBpISsZMdl+GfMIH+/7PRWD1FMXHC7SO6tbHloyHaJAscg1unGWXfzPbK4nOqg
+	rNcs+vsvFqhf69yhOgS6yHdvVsYBld2We5il9yGYI7CL2/pXLU0JPsv5MsoCQi1c5Kkq3YAXngN
+	N3NKfEWExTD/nPfzZm5tczjEI9unJ9iLgMtzvOIJj2oxLS4CPJene+SsZV0OiJufhxmdv5NMH+9
+	QQVkcPQnZTGBeIFWC8ADbCbE3m9CMD17boARHpt7hufan2vsNDHEt8+PMOuO9dVvNx+7DzjnYCp
+	4qmTBuw==
+X-Received: by 2002:a05:600c:4689:b0:4bd:8f32:ac08 with SMTP id 5b1f17b1804b1-4bd9e0b3dfbmr14309395e9.6.1797488784371;
+        Wed, 16 Dec 2026 22:26:24 -0800 (PST)
+Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfcaeaasm153105485e9.10.2026.12.16.22.26.23
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 22:26:23 -0800 (PST)
+Message-ID: <1a7e53be-9f55-4748-9042-58da8ff8437a@blackwall.org>
+Date: Thu, 17 Dec 2026 08:26:22 +0200
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -163,29 +92,162 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: jabil.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DM8PR02MB8087.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d70fb1c0-33ee-4709-9c1d-08df5c068b6e
-X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 06:25:28.8395
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: bc876b21-f134-4c12-a265-8ed26b7f0f3b
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: ZsHY47uBzvDcVs8ai7yQzcAvxwYoQnmLTRcuW7WthpYwAZOlTTkYOhOIC7MlyMrb2MrCNlE6ZDZEOf+F+nmrZw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR02MB11307
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v2 00/12] bpf, xdp: multi-program XDP attachment
+Content-Language: en-US, bg
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+Cc: Daniel Borkmann <daniel@iogearbox.net>, Jakub Kicinski <kuba@kernel.org>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ Stanislav Fomichev <sdf@fomichev.me>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Mykola Lysenko
+ <mykolal@meta.com>, Willem de Bruijn <willemb@google.com>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
+References: <20261213211334.3483437-1-razor@blackwall.org>
+ <DNMQG27LWS1V.F8JKOY7810LN@gmail.com>
+From: Nikolay Aleksandrov <razor@blackwall.org>
+In-Reply-To: <DNMQG27LWS1V.F8JKOY7810LN@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-PiAtIFtNZWRpdW1dIEEgd3JpdGUgdG8gYWRkX21jdHBfY29udHJvbGxlciBjYW4gY3JlYXRlIGEg
-bmV0ZGV2IGZvciBhbg0KPiAgIGFkYXB0ZXIgdGhhdCBpcyBzdGlsbCBpbnNpZGUgZGV2aWNlX2Fk
-ZCgpIC4uLg0KDQpTYW1lIGFzIG9uIHY0IGFuZCB2NS4gVGhlIHByb2JlIHdhbGsgaGFzIHRoZSBz
-YW1lIHdpbmRvdywgYW5kIHRoZQ0KcHJvcGVyIGZpeCBiZWxvbmdzIGluIHRoZSBkcml2ZXIgY29y
-ZS4NCg0KPiAtIFtMb3ddIFRoZSBwYXRjaCBmaXhlcyByZWFsIGJ1Z3MgdGhhdCBwcmVkYXRlIGl0
-LCBidXQgaXQgaGFzIG5vIEZpeGVzOg0KPiAgIHRhZyBhbmQgaXMgYnVuZGxlZCBpbnRvIGEgbmV0
-LW5leHQgZmVhdHVyZS4NCg0KQW5zd2VyZWQgb24gdjQsIHRoZXkgc3RheSBpbiB0aGlzIHBhdGNo
-LiB2NyB3aWxsIGRlc2NyaWJlIHRoZSBpbml0IGFuZA0KZXhpdCByZW9yZGVyIGluIHRoZSBjb21t
-aXQgbWVzc2FnZS4NCg0KPiAtIFtMb3ddIFRoZSBuZXcgQUJJIGRvY3VtZW50IChEb2N1bWVudGF0
-aW9uL0FCSS90ZXN0aW5nL3N5c2ZzLQ0KPiAgIGJ1cy1pMmMtZGV2aWNlcy1tY3RwKSBzYXlzIC4u
-Lg0KDQpSaWdodCwgdGhlIGNoZWNrcyBhcmUgcGVyIGNvbnRyb2xsZXIuIEVhY2ggY29udHJvbGxl
-ciBoYXMgaXRzIG93bg0KYWRkcmVzcywgc28gb25lIG5ldGRldiBwZXIgY29udHJvbGxlciBhbmQg
-YnVzIGlzIGV4cGVjdGVkLiB2NyB3aWxsIHNheQ0KIm9uIHRoaXMgY29udHJvbGxlciIgaW4gdGhl
-IEFCSSBkb2MuDQoNCnB3LWJvdDogY3INCg==
+On 17/12/2026 06:45, Alexei Starovoitov wrote:
+> On Sun, Dec 13, 2026 at 01:13 PM Nikolay Aleksandrov <razor@blackwall.org> wrote:
+>> 3. A wrapper program installed through XDP_SETUP_PROG.
+>>     Drivers see one ordinary XDP program, so no driver changes are
+>>     needed, stacked devices such as bonds propagate it unchanged, and
+>>     driver reference counting stays the same. The chain state is
+> 
+> It's close, but I can't apply v2. It has a use after free in two places.
+> Today a bond slave holds a reference to the prog that it runs.
+> With the series it holds the wrapper, but not the progs in it.
+> 
+> In patch 6 xdp_mprog_reinstall() leaves chain->legacy set.
+> With veth0 in bond1 and bond1 in bond0:
+> 
+>    attach legacy prog and a link to bond0  veth0 runs the wrapper
+>    attach generic prog to veth0
+>    ip link set bond1 nomaster
+>      bond_xdp_set(bond1, NULL)             fails, veth0 keeps the wrapper
+>    close(link_fd)
+>      xdp_mprog_reinstall(bond0)            chain->legacy stays
+>    ip link set bond0 xdp off               frees the legacy prog
+>    xdp_mprog_run() on veth0                calls the freed prog
+> 
+> net-next refuses the 2nd step. There the bug needs a driver error,
+> like -ENOMEM in mlx5e_xdp_set().
+> 
+> In patch 5 out_free leaves the prog in chain->entry:
+> 
+>    xdp_mprog_attach_link(bond0)
+>      xdp_mprog_commit()                    chain->entry = { prog }
+>      bond_xdp_set(bond0, wrapper)
+>        mlx5e_xdp_set(eth0, wrapper)        ok
+>        mlx5e_xdp_set(eth1, wrapper)        fails
+>        mlx5e_xdp_set(eth0, NULL)           fails, eth0 keeps the wrapper
+>      bpf_prog_put(wrapper)                 chain->entry stays
+>    close(prog_fd)                          frees the prog
+>    xdp_mprog_run() on eth0                 calls the freed prog
+> 
+> Lets clear both pointers in xdp_mprog_free() and call it on every path.
+> 
+
+Oops, nice catch!
+
+>> 4. The legacy program keeps a dedicated slot and runs last.
+> 
+> Patch 6 also needs a barrier. Nothing orders these two stores:
+> 
+>    xdp_mprog_install()
+>      RCU_INIT_POINTER(chain->legacy, legacy);
+>      gve_set_xdp()
+>        WRITE_ONCE(priv->xdp_prog, wrapper);
+> 
+> On arm64 rx can see the wrapper with chain->legacy == NULL.
+> Then XDP_NEXT becomes XDP_PASS and the packet skips the legacy prog.
+> 
+
+ack
+
+>> 7. Fragment support is fixed per native chain.
+> 
+> Say one app attaches SEC("xdp"). The next app gets EINVAL for
+> SEC("xdp.frags"), even with MTU 1500.
+> It doesn't block the series. It can be a follow up.
+> 
+>> The series applies to bpf-next and merges with net-next without
+>> conflicts. It depends on 3f2be05c96ef ("bpf: Add syscall common attrs
+> 
+> Patches 1, 2 and 4-8 touch net/core. They still need netdev acks.
+
+Yeah, I've CCed netdev@ and folks. I'll widen the list. Hopefully someone will have
+time to review the set.
+
+> 
+> Pls fold the diff below into patches 5 and 6.
+> 
+
+I'll test it out and prepare v3. Thanks!
+
+> 
+> diff --git a/net/core/xdp_mprog.c b/net/core/xdp_mprog.c
+> index 85c1779..1455f14 100644
+> --- a/net/core/xdp_mprog.c
+> +++ b/net/core/xdp_mprog.c
+> @@ -128,12 +128,13 @@ static int xdp_mprog_install(struct net_device *dev, enum bpf_xdp_mode mode,
+>   
+>   	chain->wrapper->aux->xdp_has_frags = mode == XDP_MODE_DRV &&
+>   					    prog->aux->xdp_has_frags;
+> -	RCU_INIT_POINTER(chain->legacy, legacy);
+> +	xdp_mprog_set_tail(chain, legacy);
+> +	/* Some drivers publish the wrapper with WRITE_ONCE(). */
+> +	smp_wmb();
+>   	err = dev_xdp_setup(dev, mode, dev_xdp_bpf_op(dev, mode), extack,
+>   			    flags, chain->wrapper);
+>   	if (err)
+>   		return err;
+> -	bpf_prog_change_xdp(NULL, legacy);
+>   	dev->xdp_state[mode].mprog = chain;
+>   	return 0;
+>   }
+> @@ -145,6 +146,11 @@ static void xdp_mprog_free(struct net_device *dev, enum bpf_xdp_mode mode,
+>   	const struct bpf_mprog_fp *fp;
+>   	struct bpf_prog *prog;
+>   
+> +	if (rcu_access_pointer(chain->legacy)) {
+> +		/* Packets in flight must not skip the legacy prog. */
+> +		synchronize_net();
+> +		xdp_mprog_set_tail(chain, NULL);
+> +	}
+>   	rcu_assign_pointer(chain->entry, &xdp_mprog_empty);
+>   	bpf_mprog_foreach_prog(entry, fp, prog)
+>   		bpf_prog_change_xdp(prog, NULL);
+> @@ -264,17 +270,17 @@ int xdp_mprog_attach_link(struct net_device *dev, struct bpf_xdp_link *link,
+>   	if (err)
+>   		goto out_free;
+>   	xdp_mprog_commit(chain, entry, entry_new);
+> +	bpf_prog_change_xdp(NULL, prog);
+>   	if (new_chain) {
+>   		err = xdp_mprog_install(dev, mode, chain, prog, legacy, extack);
+>   		if (err)
+>   			goto out_free;
+>   	}
+> -	bpf_prog_change_xdp(NULL, prog);
+>   	return 0;
+>   
+>   out_free:
+>   	if (new_chain)
+> -		bpf_prog_put(chain->wrapper);
+> +		xdp_mprog_free(dev, mode, chain);
+>   	return err;
+>   }
+>   
+> @@ -290,7 +296,6 @@ static int xdp_mprog_reinstall(struct net_device *dev, enum bpf_xdp_mode mode,
+>   			    prog);
+>   	if (err)
+>   		return err;
+> -	bpf_prog_change_xdp(rtnl_dereference(chain->legacy), NULL);
+>   	xdp_mprog_free(dev, mode, chain);
+>   	return 0;
+>   }
+> 
+> pw-bot: cr
+
