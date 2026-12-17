@@ -1,106 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506116;
-	b=a8n5CYtiwt9bAM3MDMtat4yG/TVS7BnmSldDRBT6UftOzAiM93yX3e7LXf2WDsuMww1F
-	 SZNJV+MH0MnjkQNz9wfpn5xyyoBa1PBlCb6c6TXqK4yxKH4NWZQuz9rT4jQ5bFIBxlQPo
-	 y9Yes9eP2Lle2j3DGDvhgwVj53XNObQXZFMDUrgWufAa4w5lqE74NAMwwEtYTFEbhAzSm
-	 AIHHWuWF5NT/pK7K5TRmklN693AAbHyZhYdlFZGzjWNCvyf8OOkZOJcHErYdmCcKpAXGP
-	 Nv33v1orVaIu0VA1i8dk0W9CbC9oJxq7ZHsuVcfGfXD6RXSOEevSjS/3eGxwWchkHyQ==
+	t=1797506135;
+	b=eyd3IHW+3s/1uQqrrusU1XjNhB1p4/GgyX/lVO2f90KZ/5B7Z2pz/drHtYn0O2XaZ3nI
+	 RU4S/3W5FOu6bQO/96zcmYImKD28sfLxjW2MSik3ESKZzxhI4lvdDbRbYt7zUGdvw6gk3
+	 ThmwRHECg4Ke86CAYEf0vY8TzKvdjk197X0jb8c1Nh4v716tEiNaYYN9VhyuT7SO/CV+D
+	 GtDBFDAM5AcIvahrGsOvtoQF4wm+lHdnddZJg3KZDNZToilAwdqIg++gzgXiR7+G3w6zn
+	 XwXVswEY/v57eBZaTFg+Zm3rpMML878/3b7tnP3hyw2LnNCQg4SmEmnWdixD/jEcmdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506116;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=QCdv8U8W1i1yxg6zlKWPnWrWMvJ0DI6gGQOmNpWnMW8=;
-	b=tlSeniMa8EfZ5dZKT/E/A/spn9PkWcX+MW15gtcncytjLy2EFRZugnT6NHkzAfm0JzGW
-	 jN6rBemigFkTTCYba5ZLTKao5ltRl1+KE97vaOdcKzaXi1EfM8ztwS5DXAMYLz5NFCjQD
-	 +VOzhv0QnsSDuR4HG/KPUZ+XdVdqvfyLJVnLkzSzH92ZiEf4iLcK/yoK8ktt/DvT9Yqrc
-	 7jmdctamcug+qggbFs3J61sWitsTMJbmQkD79dccDg6e1uXnGeHblr0jWX4lW9freaZ+E
-	 JP/H9qkS4Barj0Tv0dtkE24VnrAArWE3ceuTbPzz8/ttWPK7IOs4yU5XyTKhwEyU+Zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506135;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=vc1BTCZX/2Qet/BQn3zyBUgeTs8XUWUkq5JN9FigKR4=;
+	b=yjaSxyXjMLhYqNgMOw/V3Rqs18ceG8N8n/kV2XeF5H2/O3EJQRt6eGKJgTv5svKnJmtx
+	 GYJiNiEkGLt2s3DJJ8No9MaYD4K5aQ3rq7d63863EG4GdOFaZbtIwO+dmmt+dLV/zDpef
+	 uZ0CLytZW0gFLBXCUkBL0Ngbu9l/P9aFmKtfwAmPWPbciWQqfrCu08iVfO3YTJ7/8Kf93
+	 G4tySBcImKJ81xDPTQFhswOsMGRabfURuSfJZbUmHbYF34CcoH2JE7hR7nCkzF3LzA7O7
+	 uPJAdf/jPQ7tof/ZnHi/1Sx8Hm5b2Zht12TLJ2zcCImBSHXuEdtOaobQ+rVfn0h/zyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jclark.com;
-	spf=pass smtp.mailfrom=jclark.com;
-	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RammUVcM;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNOyi45u;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFE26606A32C
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 11:15:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFE26606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 264F0606A31D;
+	Thu, 17 Dec 2026 11:15:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RammUVcM
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso4607925ad.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 03:15:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1797506115; x=1798110915; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QCdv8U8W1i1yxg6zlKWPnWrWMvJ0DI6gGQOmNpWnMW8=;
-        b=RammUVcMRQakAT8faHSopKLa1XekmyJG9QdJf6AFGbQP98PmoDxGGFH+cf8gSyqKMk
-         fbjOUb0vO6X5V3I7HrsXKY/WY8+uW26VeRY0R0ZK3Aew5PdnJ5qq2eh3C4s4svw/rEnI
-         WuOWv38CEcXqTaeWH33wuRHpcBqk6bYjMprCKooVBcKxiNkYjUjNW3Z34sCfouNH4krq
-         i0YT6RyUXLT01V5nKyg48u7dfC/tlZIw8N2xhJVWd41/6ECIDAEcfvYkzrs36e1Hu8DD
-         ptumzIv+Hvxf26pu4NeZMB2QX+z8fVsgaEWPb1yI4Ty2tt8ddWjEph/cMevkvlS0lMAV
-         GiZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797506115; x=1798110915;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QCdv8U8W1i1yxg6zlKWPnWrWMvJ0DI6gGQOmNpWnMW8=;
-        b=xxCGtdfJ3EiAT9xStdr8gVaKH2nk1hMJUormx2hHDBCPDOI334gr92IMT7x/Mq4GX5
-         A+t3KeIv1Y3L8RHGP5oK8MBq4ArlkRMtGyrGi03y9fb7Z+qB72yN2VGkbcVp8U53mnfs
-         Hx8JbFzqE1Idtg8ZIXcRLfqYFqyglsGesCEyGco8ycEB5sSCvORbzwgqk8H97Vd1TmV1
-         DE48zXs6GWmIhUlirX5B0/8aTvfmlVk8RmTBsLjIJ3MagS2QF09csIu3Yi1JdVkNjWna
-         MEfcWkAGeBSlZRkyC8jj3rgbSEM2jzztH2b5Mlp4GJKH5QXCv7ubkzx7MtL57Z6VefaR
-         QH1g==
-X-Forwarded-Encrypted: i=1; AL+hErENGxEqbhb2X1jen0ui866TyYxFf7g1Q4lU/ra7peRDByNkX+8InCDA7Ct6ayrI6BOKqhkIgqo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHCEsi+sFTPqUI9VNRBAwJjeM4/sYS19U2m7VxyyoD0LzbYw96m
-	vwwAYmToV+lRv9iY/RhqbuZ5uvytcIkL5DbbcjU9V8mgvIByXbQCW5UrOYWN7MPrxg==
-X-Gm-Gg: AZFdTZdHSRUqIsWVjC+r0Yblg7U+cX117Gk3+/ARzz4huVDXGP27I2beLzO8nJwH1jT
-	mkxOR5u9616NKIvMSLJ6M6CNa5MXrQaSb/N2vAmt2hK+xjkEy/6/TCFbL/Awmt1Xh4+3fq63d6y
-	W43E+UKs5QtgwrIyELiBBYQDLGfWSOxMyC7C25cStsHW3R97cBnZIShVfW+7W+tiFJDAL1dlzR8
-	+HZD6imuaFghJroJh4lJ38jEM1i10EcohnpAcgzBu6e+kVxWHvZZeuQziFhFMVguTWxkJsiQH2i
-	RirS4oIVeLCI4317H3v47ELM6cxd0N6Hjct3TDzrefiTxy9XmZMEuJJV8V9fFODS1h+LgPGRL66
-	VFQZ3XptX/wV+cTU9JMJ0rACrmkiGOBMID8ttUeNCTXtwtOVdUrV8n7kvYAIQUWFOkkpWiS/zju
-	2pnsMd4wYc04/eiwKxbKsC7Y4IULZS0/6iqu+wlVvq5jxEcrkb+O3hcV6fTheTXDd50gI5YVmy4
-	kccjfK3oHotAOi5vGR3lcOzzSpZV1qcrliyoFV8DgB4Qy2vV06lTPIbsCafeRQCr/1SlaT3AIvx
-	iQfGXU4MybGnnYP2jeRmDRdTM47MU9xb0+k0VoPxTKIdFuRSBiTRfLerSHg6e2u+h++l799+giV
-	tQEFfen1e6YMUdBQ3Lp7PLpaGiluVDiYoiyQtj4M7
-X-Received: by 2002:a17:903:1b06:b0:2f1:83a2:7276 with SMTP id d9443c01a7336-2f53b48fe2fmr19911185ad.34.1797506115139;
-        Thu, 17 Dec 2026 03:15:15 -0800 (PST)
-Received: from cantal.lan ([58.136.231.126])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f54a95032asm13898865ad.54.2026.12.17.03.15.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 03:15:14 -0800 (PST)
-From: James Clark <jjc@jclark.com>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Richard Cochran <richardcochran@gmail.com>
-Cc: Zxyan Zhu <zxyan0222@gmail.com>,
-	Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>,
-	Rohan G Thomas <rohan.g.thomas@altera.com>,
-	netdev@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH net-next v2 3/3] net: stmmac: xgmac: enable the timestamp interrupt for external timestamps
-Date: Thu, 17 Dec 2026 18:14:55 +0700
-Message-ID: <4a155a3ff6cbffc68709c086c96db8f2e6f5993f.1797505982.git.jjc@jclark.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1797505982.git.jjc@jclark.com>
-References: <cover.1797505982.git.jjc@jclark.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNOyi45u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19F131F00936;
+	Thu, 17 Dec 2026 11:15:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797506134;
+	bh=vc1BTCZX/2Qet/BQn3zyBUgeTs8XUWUkq5JN9FigKR4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JNOyi45uoVjeD4QT4vCjL01RF0KuQgKjfX6hvsCUgLsCNlPcsGtZTrfE/lnVXeFNf
+	 b6vxIOBVfulUzZIikUTVUjD7bmdUlqtP03k4l/+K07pMutleMgVlbdbf+JyoyOILIa
+	 QpqyhhkMc7xnNUYtnrTEvGcYE1hewZYM8dn/0V4P1Rii0RvNMjinHY9fg3n6yoGcXp
+	 W7CX2vFw5Ops90F8Vs3PWe6A62aXc+vgIz7dsG0jK6K7ruNJzBf+umxGm1cXYmLHkR
+	 sSDoqykrZ+ekOqoXyzpy/5wn5vi4TOqVyB+NPOEyS66nSvqrl3wJc/3UtqxLAl64zz
+	 GzVUxYArAFXFw==
+Date: Thu, 17 Dec 2026 11:15:30 +0000
+From: Simon Horman <horms@kernel.org>
+To: Bilal =?utf-8?B?WWF6xLFjxLFvxJ9sdQ==?= <ahmetbilalyazicioglu@gmail.com>
+Cc: netdev@vger.kernel.org, david@ixit.cz, oe-linux-nfc@lists.linux.dev,
+	kuba@kernel.org, krzk@kernel.org, johan@kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net 1/2] nfc: nfcmrvl: free skb on nfcmrvl_usb_nci_send()
+ errors
+Message-ID: <20261217111530.GL192805@horms.kernel.org>
+References: <20261210215701.55858-1-ahmetbilalyazicioglu@gmail.com>
+ <20261210215701.55858-2-ahmetbilalyazicioglu@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,75 +60,139 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261210215701.55858-2-ahmetbilalyazicioglu@gmail.com>
 
-On an XGMAC core, external timestamp events are not delivered after
-being enabled with the PTP_EXTTS_REQUEST ioctl. This was found while
-testing external timestamps on a Terasic DE25-Nano (Agilex 5), and
-independently by Zxyan Zhu on another DWXGMAC2 board.
+On Fri, Dec 11, 2026 at 12:57:00AM +0300, Bilal Yazıcıoğlu wrote:
+> The NCI core hands the skb to the driver's send callback and does not
+> touch it again, also when the callback fails. nfcmrvl_i2c_nci_send()
+> frees the skb on its error paths for this reason.
+> 
+> nfcmrvl_usb_nci_send() returns an error without freeing the skb in
+> three places: when there is no bulk TX endpoint, when usb_alloc_urb()
+> fails, and when usb_submit_urb() fails. In the last case the URB never
+> completes, so nfcmrvl_tx_complete(), which normally frees the skb,
+> does not run either. The skb is leaked in all three cases.
+> 
+> Free the skb with kfree_skb() on these paths. The function is only
+> called from the NCI TX and command work and from the firmware download
+> work, so it runs in process context.
+> 
+> Found by Sashiko while reviewing an earlier nfcmrvl patch. Compile
+> tested only, with W=1 and sparse.
+> 
+> Fixes: f26e30cc6b50 ("NFC: nfcmrvl: Initial commit for Marvell NFC driver")
+> Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
 
-This is because the timestamp interrupt is never enabled:
-XGMAC_INT_DEFAULT_EN does not include XGMAC_TSIE.
+The cited commit is old enough to be in secondary school.  While I'm all
+for fixing bugs I suggest that this does not pass the "bothering someone"
+bar at this time.  So I lean towards this patch being more appropriate for
+net-next rather than net.
 
-Enable the timestamp interrupt while an external timestamp channel is
-enabled.
+> ---
+>  drivers/nfc/nfcmrvl/usb.c | 9 +++++++--
+>  1 file changed, 7 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/nfc/nfcmrvl/usb.c b/drivers/nfc/nfcmrvl/usb.c
+> index c9a6b59606cf..6d4a3cb21d54 100644
+> --- a/drivers/nfc/nfcmrvl/usb.c
+> +++ b/drivers/nfc/nfcmrvl/usb.c
+> @@ -224,12 +224,16 @@ static int nfcmrvl_usb_nci_send(struct nfcmrvl_private *priv,
+>  	unsigned int pipe;
+>  	int err;
+>  
+> -	if (!drv_data->bulk_tx_ep)
+> +	if (!drv_data->bulk_tx_ep) {
+> +		kfree_skb(skb);
+>  		return -ENODEV;
+> +	}
+>  
+>  	urb = usb_alloc_urb(0, GFP_ATOMIC);
+> -	if (!urb)
+> +	if (!urb) {
+> +		kfree_skb(skb);
+>  		return -ENOMEM;
+> +	}
+>  
+>  	pipe = usb_sndbulkpipe(drv_data->udev,
+>  				drv_data->bulk_tx_ep->bEndpointAddress);
+> @@ -254,6 +258,7 @@ static int nfcmrvl_usb_nci_send(struct nfcmrvl_private *priv,
+>  				"urb %p submission failed (%d)\n", urb, -err);
+>  		kfree(urb->setup_packet);
+>  		usb_unanchor_urb(urb);
+> +		kfree_skb(skb);
+>  	} else {
+>  		usb_mark_last_busy(drv_data->udev);
+>  	}
+> -- 
+> 2.56.0
+> 
 
-Tested on a Terasic DE25-Nano: one event per second from a GNSS PPS,
-with and without ptp4l transmitting.
+Also, I would prefer if we moved this function to follow the following two
+idioms:
 
-Fixes: 76c16d3e1944 ("net: stmmac: switch to use interrupt for hw crosstimestamping")
-Cc: <stable+noautosel@kernel.org> # XGMAC external timestamps never worked; fix too large for stable
-Tested-by: Zxyan Zhu <zxyan0222@gmail.com>
-Co-developed-by: Zxyan Zhu <zxyan0222@gmail.com>
-Signed-off-by: Zxyan Zhu <zxyan0222@gmail.com>
-Signed-off-by: James Clark <jjc@jclark.com>
----
-XGMAC had no external timestamp channels, so could not hit this bug,
-until commit 669a55560e4b ("net: stmmac: Check more MAC HW features
-for XGMAC Core 3.20").
+1. The happy-path remains in the main thread of execution while
+   errors are handled by conditions.
+2. Unwind is performed by dedicated goto labels whose names
+   indicate what they do
 
-Changes in v2:
-- Added Fixes, Cc stable+noautosel and Zxyan Zhu's Tested-by.
-- The message says how the bug was found.
-- Dropped a blank line unrelated to the fix.
-- Rebased onto net-next.
-- Link to v1: https://lore.kernel.org/netdev/48d549481bd38de9be4cf9f5f05ede6274ba8d2b.1796744156.git.jjc@jclark.com/
----
- drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Something like this (compile tested only!):
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c
-index 062fd26eded5..1881149c1243 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c
-@@ -7,6 +7,7 @@
+diff --git a/drivers/nfc/nfcmrvl/usb.c b/drivers/nfc/nfcmrvl/usb.c
+index c9a6b59606cf..3a1aba39c592 100644
+--- a/drivers/nfc/nfcmrvl/usb.c
++++ b/drivers/nfc/nfcmrvl/usb.c
+@@ -224,12 +224,16 @@ static int nfcmrvl_usb_nci_send(struct nfcmrvl_private *priv,
+ 	unsigned int pipe;
+ 	int err;
  
-   Author: Rayagond Kokatanur <rayagond@vayavyalabs.com>
- *******************************************************************************/
-+#include "dwxgmac2.h"
- #include "stmmac.h"
- #include "stmmac_est.h"
- #include "stmmac_ptp.h"
-@@ -232,11 +233,18 @@ static int stmmac_enable(struct ptp_clock_info *ptp,
- 		netdev_dbg(priv->dev, "Auxiliary Snapshot %d %s.\n",
- 			   rq->extts.index, on ? "enabled" : "disabled");
- 		writel(acr_value, ptpaddr + PTP_ACR);
--		mutex_unlock(&priv->aux_ts_lock);
- 		/* wait for auxts fifo clear to finish */
- 		ret = readl_poll_timeout(ptpaddr + PTP_ACR, acr_value,
- 					 !(acr_value & PTP_ACR_ATSFC),
- 					 10, 10000);
-+		/* On XGMAC a TX timestamp also asserts the timestamp interrupt,
-+		 * so enable it only while an external timestamp channel is
-+		 * enabled.
-+		 */
-+		if (priv->plat->core_type == DWMAC_CORE_XGMAC)
-+			stmmac_mac_irq_modify(priv, on ? 0 : XGMAC_TSIE,
-+					      on ? XGMAC_TSIE : 0);
-+		mutex_unlock(&priv->aux_ts_lock);
- 		break;
+-	if (!drv_data->bulk_tx_ep)
+-		return -ENODEV;
++	if (!drv_data->bulk_tx_ep) {
++		err = -ENODEV;
++		goto err_kfree_skb;
++	}
+ 
+ 	urb = usb_alloc_urb(0, GFP_ATOMIC);
+-	if (!urb)
+-		return -ENOMEM;
++	if (!urb) {
++		err = -ENOMEM;
++		goto err_kfree_skb;
++	}
+ 
+ 	pipe = usb_sndbulkpipe(drv_data->udev,
+ 				drv_data->bulk_tx_ep->bEndpointAddress);
+@@ -241,7 +245,6 @@ static int nfcmrvl_usb_nci_send(struct nfcmrvl_private *priv,
+ 	if (err) {
+ 		usb_anchor_urb(urb, &drv_data->deferred);
+ 		schedule_work(&drv_data->waker);
+-		err = 0;
+ 		goto done;
  	}
  
--- 
-2.56.1
-
+@@ -254,12 +257,19 @@ static int nfcmrvl_usb_nci_send(struct nfcmrvl_private *priv,
+ 				"urb %p submission failed (%d)\n", urb, -err);
+ 		kfree(urb->setup_packet);
+ 		usb_unanchor_urb(urb);
+-	} else {
+-		usb_mark_last_busy(drv_data->udev);
++		goto err_usb_free_urb;
+ 	}
+ 
++	usb_mark_last_busy(drv_data->udev);
++
+ done:
+ 	usb_free_urb(urb);
++	return 0;
++
++err_usb_free_urb:
++	usb_free_urb(urb);
++err_kfree_skb:
++	kfree_skb(skb);
+ 	return err;
+ }
+ 
+pw-bot: changes-requested
