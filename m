@@ -1,55 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495742;
-	b=nDEwPMXm3aYo1xYZR5QBUyrM/9YdkCAU1991ura2sxARQn9NYcV7bALCFrQ7zLf30XOJ
-	 ByYgbHyVAv3NS8vTmfqp67A7D5R2LFS42PG5UQmQ4iF0oPrZYsSyg3s2UJS9Z2X4uIza9
-	 EOh8DhOJcIl9bj7a8Yt5KeW2+lpmedi6TUKllVdq8o1OEUZ64R8pLPg+KLYspv8MeuAhA
-	 4sitGnsllTIQIAQ9ziC2NE2MtXY/CjLS3Y8tLXhWJj2wBryaA4av7f2DDXRgyaHGIUm5v
-	 skjEGs1UoU5eCF6AUIrx5cS9un/kXtEoltlRjM8M/oYVP8+8A+zLjTdVFoWcJ/qAgJQ==
+	t=1797495791;
+	b=AOZbtR0XKgh/K8CU6VVmfMzYnY01sGFCaZTvUV6Soy8Wd1u4p6XZ7zrrsojbIqW5GQCM
+	 ZIVDzlNYRxRG6xFQJxOv3l4P3TOjoU2GgTUGLjK6wBWp/fkMOqs4FO+NI6eVZdyHGE6ZL
+	 dF0mONYudsjZM+twmj3Iw/s4K0lhmkVLks/QD0NVh9HCluoodRX5ofQCNjvoFVBh0a6tX
+	 cVH0iFlYIdfrzrzXoXdSk2GSNoZWeeIB/1/+Evbjnj5Y7xZHyEmWo0TW0WUqCM5+CuuEP
+	 jd1QKiWml3Xl+MuMjdwk00ylXXKenJ2wHx7nqWrn1Pl1mEnTsZShVZisMS1+Yatgvbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495742;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=unLDdkb0vFTbUBmxa69LTtehJfNBrflpTYTF8dCN53s=;
-	b=Qf5PfWrU06H6+xMKigT95PnCEKx5GomKVo6xxl1I6PO0PnwDsoHLKK0EpJTo52PB40Jc
-	 +RkcR02eev40zOMcOojhtxSglTcPF5z1Qi1dtbg27zIg9yy73TTpSE15mTICtbro/bWO4
-	 8DleBTUTVPmLwQb/rlK6kWssdHVSfV2y/6usTmpWn/uHNDVVGtFypaRD/8aWsSrwVIgCJ
-	 Fc0CUr/nS3CqL9CAu0Ic4xW+uo8ncMFuYxdd3/7pXYxM4TZ9ztXXe2wJW/mciBT3QB7WW
-	 hFEZhXMYHntRlyfAE0i89o9ZVadUhzJwRiIcx3LRjLASwEi3tf7Izyzv7guxCqT7pgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495791;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Tgd5+IGYq9b3Rry8i1h1sKpzkjg+xMX+PO7y8u+U5hk=;
+	b=OmokYXqVzDogKptEYe8oNlqvELgDPwQpA1cZmMDcUZZbnjwj/E7ZmDEvP2AgW7s6/LIJ
+	 ZtBC45mBP8IH6dhIgIktYSN0Gy0e44pQ7A+EceI+EnKlpmHW2ukVIueS/raIffq0GbKmV
+	 nX5ppZnQUO4mCR5QlQiAsLkQh6d8nj/Z6oYTwGNFYoKDzSHsI2us8coPfo2eChuTZ9frb
+	 cgzZlE0doQw4FwRG94nZblPQldxwox71jmWUn+sKkw5qlamk0APr7NCz8Zdtl8J7Mg2ja
+	 T4yKCObYj6zGCigR1vPQEyxfuc8HO7Bm7ao9n/+XzNWNaqkZgijG0043NK/hU6uHUqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVGVOnqX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.125
+Received: from out28-125.mail.aliyun.com (out28-125.mail.aliyun.com [115.124.28.125])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ADC7606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 08:22:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVGVOnqX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 482CC1F01567
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 08:22:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797495742;
-	bh=unLDdkb0vFTbUBmxa69LTtehJfNBrflpTYTF8dCN53s=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=SVGVOnqXMFkqiyPReWWIO5SAdtIrkQRjtABhNAVVPGI6Idv2iJ5jF+kw8kh0ZAgAW
-	 We8TGQrs9f6DTV4LR3iLCnPJMXt3L2d8dF50bwETkahMFXosCMgtS/oINdlVqos3yR
-	 X6ogpBbm361CDhIGpOhqjg+7yWARM88PESYSjmOjDMuIXsrekVR8lEeXG3MOnKaI+L
-	 la0osPI4YP2kpoosEFfratPfML+vd2ZP/Vu7CBUwpBwJDGnYbkW+p0Z+T3l1/xFQh5
-	 3HifL5kckmz6+2PX8o2UUSjG2pU0Vx6x8piTQjopQ/VDucux13oA8LqlZepq4JK/9R
-	 Uc6hwVDdILGdw==
-Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso273643e87.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 00:22:22 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFuquhRdUEfA1wxqFW4pwufHOnOd19z3PKls4kjR3wSuyoOdljwmY7TRuMw1xb/pz0mHIHvMuU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrdoTCAW/6fTq1Z5NPYHs1nuxR13fKOJ+JZ/JnGCI2OokwQnbE
-	Xojq0MnDMURxDfLtXObtgvcGODK3VfGRymYPzf+mtxEF02Nq9a/udVTSmFBC5ya9Mlizgivmq1H
-	2n7++zzEo0ahJaOEGm9WMMBcXsudUJH8=
-X-Received: by 2002:a05:6512:b9b:b0:5bf:b93d:a85b with SMTP id
- 2adb3069b0e04-5c55ae8dfe2mr319870e87.25.1797495741073; Thu, 17 Dec 2026
- 00:22:21 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22993606A31D;
+	Thu, 17 Dec 2026 08:23:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22993606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2667141|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.14604-0.00078381-0.853176;FP=10546175614916143124|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kPyp.Au_1797495779;
+Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kPyp.Au_1797495779 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Thu, 17 Dec 2026 16:23:01 +0800
+Message-ID: <abc67fa6-c328-42dd-8a57-647efee95f13@motor-comm.com>
+Date: Thu, 17 Dec 2026 16:22:59 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,72 +45,82 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216194412.603152-1-edumazet@kernel.org> <20261217081216.GA2361615@shredder>
-In-Reply-To: <20261217081216.GA2361615@shredder>
-From: Eric Dumazet <edumazet@kernel.org>
-Date: Thu, 17 Dec 2026 09:22:06 +0100
-X-Gmail-Original-Message-ID: <CAL4Wiiqpe5ud2ZeOVbSzzG+FeKWDsvgEbPKGs=6n_ginnqofaw@mail.gmail.com>
-X-Gm-Features: Aa3M54o6X6W6OBUK33sq_bl1lw-Ym-sqp28A0tgE_QvMX11USKMvxySVi5CX4iA
-Message-ID: <CAL4Wiiqpe5ud2ZeOVbSzzG+FeKWDsvgEbPKGs=6n_ginnqofaw@mail.gmail.com>
-Subject: Re: [PATCH net 0/2] ipv6: fix races between route add and nexthop replace
-To: Ido Schimmel <idosch@nvidia.com>
-Cc: jiayuan.chen@linux.dev, "David S . Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, David Ahern <dsahern@kernel.org>, Simon Horman <horms@kernel.org>, 
-	netdev@vger.kernel.org, Kuniyuki Iwashima <kuniyu@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v19 6/6] net: dsa: motorcomm: Add support for
+ Motorcomm YT922x
+To: David Yang <mmyangfl@gmail.com>
+Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ linux@armlinux.org.uk, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ david.laight.linux@gmail.com, ming.xu@motor-comm.com,
+ xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com,
+ wei.zhang@gl-inet.com, sijia.huang@gl-inet.com, robh@kernel.org,
+ willemb@google.com, mail@tioan.org
+References: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
+ <20261215064004.2133749-7-kyle.switch@motor-comm.com>
+ <CAAXyoMOwx4wgnFfUFiLiBy79VRf7bCKkKAWbSpw-iL9TVxmPtw@mail.gmail.com>
+Content-Language: en-US
+From: Kyle Switch <kyle.switch@motor-comm.com>
+In-Reply-To: <CAAXyoMOwx4wgnFfUFiLiBy79VRf7bCKkKAWbSpw-iL9TVxmPtw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Le jeu. 17 d=C3=A9c. 2026 =C3=A0 09:12, Ido Schimmel <idosch@nvidia.com> a =
-=C3=A9crit :
->
-> + Jiayuan
->
-> On Wed, Dec 16, 2026 at 08:44:10PM +0100, Eric Dumazet wrote:
-> > Since IPv6 route additions no longer hold RTNL, a nexthop can be
-> > replaced while an IPv6 route using it is being added. If the new
-> > nexthop is IPv4, the route can end up linked to it, and the first
-> > attempt to dump or notify the route dereferences a NULL fib6_nh.
-> >
-> > Patch 1 fixes the race between the nexthop checks and the route
-> > insertion, as reported by Manas. The reproducer runs as an unprivileged
-> > user in a new user and network namespace.
-> >
-> > Patch 2 fixes the RTA_PREFSRC validation in ip6_route_info_create_nh(),
-> > which can also see a NULL fib6_nh, and used the fib6_nh after
-> > rcu_read_unlock(). This one was found by an AI coding assistant while
-> > working on the first issue, and was not triggered.
-> >
-> > Patch 2 relies on patch 1 to reject routes using a nexthop that
-> > became unsuitable for IPv6.
-> >
-> > Eric Dumazet (2):
-> >   nexthop: fix race between nexthop replace and IPv6 route add
-> >   ipv6: fix nexthop race in ip6_route_info_create_nh() prefsrc check
-> >
-> >  include/net/nexthop.h |  3 ++-
-> >  net/ipv4/nexthop.c    | 43 +++++++++++++++++++++++++++++++++----------
-> >  net/ipv6/ip6_fib.c    | 24 ++++++++++++++++++++----
-> >  net/ipv6/route.c      | 19 +++++++++++++------
-> >  4 files changed, 68 insertions(+), 21 deletions(-)
->
-> Eric, thanks for the fixes. There are already patches from Jiayuan for
-> these problems (and also RTM_DELROUTE racing with RTM_NEWNEXTHOP):
->
-> https://lore.kernel.org/netdev/20261215074219.196856-1-jiayuan.chen@linux=
-.dev/
->
-> My preference is to reinstate RTNL for IPv6 RTM_NEWROUTE when it carries
-> a nexthop ID. Both IPv4 and the nexthop code run under RTNL, yet we keep
-> making the nexthop code more complex for the sole benefit of IPv6:
->
 
-Ah, sure, this works.
-
-> https://lore.kernel.org/netdev/20261216163112.GA2149125@shredder/
+On 12/15/26 21:09, David Yang wrote:
+> On Tue, Dec 15, 2026 at 2:40 PM Kyle Switch <kyle.switch@motor-comm.com> wrote:
 >
-> I tested [a] + [b] from my reply above against the reproducer from
-> Manas. It crashes net/main within a second, but with [a] + [b] it
-> completes all 30000 iterations without issues.
-
-Thanks!
+>> +/* yt922x register lists */
+>> +#define YT92XX_PAGE_SELECT     0x1e
+>> +#define YT92XX_PAGE            0x1f
+>> +/* CTRL: force op to make soft configuration effective */
+>> +#define YT922X_PORTn_CTRL(port)                (0x80080 + 4 * (port))
+>> +#define  YT922X_PORT_FORCE_OP                  BIT(14)
+>> +#define  YT922X_PORT_CFG_TX_EN                 BIT(13)
+>> +#define  YT922X_PORT_CFG_RX_EN                 BIT(12)
+>> +#define  YT922X_PORT_FC_AN                     BIT(11)
+>> +#define  YT922X_PORT_LINK_AN                   BIT(10)  /* CTRL: auto negotiation */
+>> +#define  YT922X_PORT_LINK                      BIT(9)  /* CTRL: link status */
+>> +#define  YT922X_PORT_HALF_PAUSE                        BIT(8)  /* Half-duplex back pressure mode */
+>> +#define  YT922X_PORT_DUPLEX_FULL               BIT(7)
+>> +#define  YT922X_PORT_RX_PAUSE                  BIT(6)
+>> +#define  YT922X_PORT_TX_PAUSE                  BIT(5)
+>> +#define  YT922X_PORT_RX_MAC_EN                 BIT(4)
+>> +#define  YT922X_PORT_TX_MAC_EN                 BIT(3)
+>> +#define  YT922X_PORT_SPEED_M                   GENMASK(2, 0)
+>> +#define YT922X_PORT_SDSn               0x400
+>> +#define  YT922X_SERDES_MODE_M                  GENMASK(6, 4)
+>> +#define   YT922X_SERDES_MODE(x)                                FIELD_PREP(YT922X_SERDES_MODE_M, (x))
+>> +#define YT922X_SERDES_MODE_SGMII       YT922X_SERDES_MODE(0)
+>> +#define YT922X_SERDES_MODE_REVSGMII    YT922X_SERDES_MODE(1)
+>> +#define YT922X_SERDES_MODE_1000BASEX   YT922X_SERDES_MODE(2)
+>> +#define YT922X_SERDES_MODE_100BASEX    YT922X_SERDES_MODE(3)
+>> +#define YT922X_SERDES_MODE_2500BASEX   YT922X_SERDES_MODE(4)
+>> +#define YT922X_SERDES_MODE_USXGMII     YT922X_SERDES_MODE(6)
+>> +#define YT922X_PORT_NUM                        9
+>> +#define YT922X_PCS_LINK_CTRL           0x11
+>> +#define YT922X_PCS_LINK_STATUS         BIT(10)
+>> +#define YT922X_PCS_AN_COMPLETE         BIT(11)
+>> +#define YT922X_PCS_WRITE_PROTECT    0x4be
+>> +
+>> +#define YT922X_LAG_NUM                 4
+> Do not mix constants within the register list.
+okay,  The next patch will optimize the layout of the macro definitions.
+>> -       /* Ports with integral GbE PHYs, not including MCU Port 10 */
+>> +       /*
+>> +        * internal_mask marks ports with integrated PHYs,
+>> +        * excluding the MCU port.
+>> +        * YT921x integrates 1Gbe PHYs
+>> +        * YT922x integrates 2.5Gbe PHYs;
+>> +        */
+> Just "integral PHYs" for short.
+Okay.
+>
+>> +#include "chip.h"
+>> +#include "mdio_bus.h"
+>> +#include "pcs.h"
+>> +#include "smi.h"
+>> +
+>> +#define to_device(priv) ((priv)->ds.dev)
+> yt921x_priv_to_device().
+okay,The next version will always follow the existing definitions.
