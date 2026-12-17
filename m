@@ -1,116 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522249;
-	b=17u+2Xkr9t7SkGJZdNNj3kSuM/Cdu52G1u4U1w9Dpfmv76wXvwp0v1rvuf+dmZHN3wZq
-	 AG6zg0PK7j6cf91jXoB2GC/9ssL5pnA9gn/FrlJJJo3LYxjSm55bqkiiiqZisc/MZS6L3
-	 +R1IuMrbREff0CVVuDPlk9iFB5kSeyxHZ5nkg6W4JOudUoMSyytMa+8sEEcdTKGL8vsOH
-	 AddeYLncIzu6W3iyDsXlWCCnHPcyZy7a/3fB/vL6XAKfOYSYoJoWboKst5cubYbdAPjB9
-	 bDSE969g9gW8B/tkq4eHeLyMdZm721XVRNbg6+yDSuMUu5CRbMv2G5Lz7SxMESZQr2Q==
+	t=1797522336;
+	b=NmfRxaILACGl4uLztfzOgog0K+njxQkEw597E2P5Rr8mH0wYrRXOvTg56wTtf5pFjXc1
+	 eGNp+FxHCXtPq0z/hyTil7mos89BXNYNyJkvJLCaTxYnIIE2v4v6gArgWfG8tFIG3hJm2
+	 24zIxTIo7e4zC4ipBDgtKd7Dp3HolzCxhbJW20L6+EIw5dLPl94CfmrIQgEyvZNlysAVa
+	 Pqk00rugVA3z56FE8pKDR6i1FogUH5KTcKNclsylxZk/0oWi6Nx0Zqv3d6vNBkgLr3MdI
+	 SOcHSWpdE1bH/BQDNnIOJvA1dm64WW6kWI/6qEfK5b1xy31+9ad6fcsJZ/pvJgfWo8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522249;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Qgso2FtPUcwRWsAKcbnf2XqYF8x/yn9xWXLIn+ArHeM=;
-	b=tWMViufX0+zU4ZeKCc38UDT70eP2J4DTdn8YEc1VZ8xWMmRqPnJaPyX2IjslsIt9H2pk
-	 U5eXtwHEEwQRvYtkkPBdfnFNXPrnmkM6/f+pwdSUt08LzOlvCQcKdYkTtwx8GpV5trxMK
-	 z4otfsqxGo26yJCrumVKn0ucl1bDXQAfecCV7l88xR3Yrx8NQabdy4ABmhzJt8YHZ5iCM
-	 pqr1pnCT/4sNQaAijpGGoWZVQssoGEVjvNf5N/UxNllffWkP9vR2SIbXS+aLIoX8t+Xtg
-	 A+Eu4kSn+CjNF7+KMChjmtc4SfjHFeRx2DWOn8WgSRyqEvMwOyrp1qlFPdkr+IQuJZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522336;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=B1iRk2XnCTixhUq/jNMsEAL4/2BNJkGdV99t+d78JR4=;
+	b=XFKOTYD/KbpvPOsbe47Eg6a2a9t6dbQuO3dFr7nwzwU9Ucm+g9D+b+ZMji74dhrRX2Zk
+	 h6d87vsu/GNi1thAhVmQa/YYgk22QpM5NCQ5ZvSgRvlI6RT2AGg9k4OQabaaAjnaJn/2X
+	 WfPyg7bBtUJODP68IJfQXgBXSdWm4AyYp4JHhFiIBSe0jB6b+ASaZ7KDrRgFcVe/pYdMB
+	 A3F7Z6V47lvBjV+nqeIaOx9v/UIr9F9SvlODCpxZRUwH8kgUAGS0FWKtjUnPX1dAn17u7
+	 k4TQILczN5DS+VecsubXmhrdemt94fyrFReNrmmssRGwGA0gKzEaGvDKydXI0wp4VnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VhKxSrCc;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LuWoRl2T;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7kX90Rn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50BDC606A332
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 15:44:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50BDC606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CEC3606A31D;
+	Thu, 17 Dec 2026 15:45:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VhKxSrCc;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LuWoRl2T
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797522248;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=Qgso2FtPUcwRWsAKcbnf2XqYF8x/yn9xWXLIn+ArHeM=;
-	b=VhKxSrCcSvZ+ryhSxOpZTLPKaXfVCCvCmRUtmeG8CTptKelpqST8AdBgW/LWqeq0lYvwuB
-	akF2C+3PsEZ0LpW+qQGPKPdd+OMnozVQ4s0uRhbgQ6j0uc002mOvDs48A1bug/j5ahtdGQ
-	q5AjCSnb7qQNG+9ZcA9OH3OuPJXaJ/E=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-8-Y9tpSchBPbW4lSKpMBaYFw-1; Thu, 17 Dec 2026 15:44:05 +0000
-X-MC-Unique: Y9tpSchBPbW4lSKpMBaYFw-1
-X-Mimecast-MFC-AGG-ID: Y9tpSchBPbW4lSKpMBaYFw_1797522244
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc07bcb7ebso7120025e9.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 07:44:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797522244; x=1798127044; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Qgso2FtPUcwRWsAKcbnf2XqYF8x/yn9xWXLIn+ArHeM=;
-        b=LuWoRl2TT5BguxFCU/5VQMB9K+0tw62YX3RAWiranx1zWE/BMYXfPTGsyS7LdAMa4O
-         Rj7kwXzkrv6FCeoH8T7gE8dgm8rLwzuytmaS7n8Ucyr/SH1tzS+T/eUl6X9Tu3eAoBva
-         S9CwYGC3mPIyyJNb1C6mlKZJUND/tTjYK8ZBTwSM49q3VVBfoEM0YsQY48LELjpkxWVR
-         901tamdxykpiG4yFrNON3tj7m2m9biCWmEDYMiAjwUlujCJPj/Kg01+QKrq6mRee4CMw
-         Sd0C0gfRFHHQlD0vkmw/bIfJi4J/iVVv9xwLgxYgA6eeZg3SVqgUvGrPeSMj4cE6ph0M
-         ISHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797522244; x=1798127044;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Qgso2FtPUcwRWsAKcbnf2XqYF8x/yn9xWXLIn+ArHeM=;
-        b=lu4BzzuQ9VmQwfPDOpUr6mNwnOywW7BjlIrxF2LIjnKeuARmRwR51gW+jrhzM1URbY
-         WQequlTVi/QukwAkX68Z6sD9YZAZUgkpuqDkBA6BZs7cxEEHfzBjLhJjVfjq0cCq5vFR
-         iUokMENYHEZVFVbMgcoLgJxBbE4gSdqs7+xCbQPhxk9kuZOgswfsLKMdgfRMEfRLDe/v
-         CpLYc9MruoUVz5B2cTTcxX62lMj7V6gxjIIEdvsdUpdEZrOwSC5iFQG55oeMso3vIJ6z
-         wGRloIpuQwG6hfgUp2uVSTHyt7Az0zIGvE8J/jSbtyh5+IrzmDv3wRhQFNEEeZAMYFq4
-         Dd3Q==
-X-Gm-Message-State: AB4q+uGe55NLSUTFMC/IwaiGVQpGT7NO8IOz6kVgWAcN0yZgUV5+aUgu
-	4A6lQMjZ99+24AlhzTD07TzeN0rmgvUubM9c8UUY5FJB7dqGm7uklTuZJ28lqAaZut8Xi3MJMB+
-	i4VRkD5AoBXOlrrJIXuwIml5YRjQpXlY0Cohn2fF7PiQfqCF/OuEGVF0GWQQ9YBzYrWt64Iz76x
-	BaKzHpMJ3MyChCMo780GfyhbYjHAAoNZUeB9+ApmdJAA==
-X-Gm-Gg: AZFdTZc/q5glau97nuXHRNNkZ/yU9MGpE7lfXBp/XBPLojXVWaezxapGT3aiDo2Yycj
-	chV6kG6sz+QajTj10IHggzc9QylWqDTCjOpF0aCU7c1SFFMMO8PMHgNrqpzUnR1D1PCx4wIOtqE
-	zi8XhrxZAYVkNYWq3R8131bghmlhQVNDTsXtVNoGgl6lNfmyqxP4+EjLwFJGIGgSYLXSUXwYpu0
-	QSvWRNavtRuM9l0+nYcWwigr7gCpdMde87NEq6r/OHW44pz+7mWAkRjwVIJ3O05fxVmPui/hPGk
-	T1kp3aHiDF3PRrthJMoUQLsy1w+kLofVOi1yBy0F+UwO5yf50XU4U2AzkHFfbaxjv6w1EAadD53
-	xJj6ZZm80widiYfC6k3WGEfpPgd5unwcSRgJwCt/KkOd8ZyNXr0s=
-X-Received: by 2002:a05:600c:c08b:b0:4bd:a2c5:1baa with SMTP id 5b1f17b1804b1-4bda2c51d6bmr6539065e9.14.1797522237873;
-        Thu, 17 Dec 2026 07:43:57 -0800 (PST)
-X-Received: by 2002:a05:600c:c08b:b0:4bd:a2c5:1baa with SMTP id 5b1f17b1804b1-4bda2c51d6bmr6538505e9.14.1797522237313;
-        Thu, 17 Dec 2026 07:43:57 -0800 (PST)
-Received: from stex1 ([80.116.143.202])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfe1070sm264247605e9.15.2026.12.17.07.43.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 07:43:55 -0800 (PST)
-From: Stefano Garzarella <sgarzare@redhat.com>
-To: netdev@vger.kernel.org
-Cc: Paolo Abeni <pabeni@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	linux-kernel@vger.kernel.org,
-	Stefano Garzarella <sgarzare@osdev.it>,
-	Stefano Garzarella <sgarzare@redhat.com>
-Subject: [PATCH net] MAINTAINERS: Update Stefano Garzarella's email address
-Date: Thu, 17 Dec 2026 16:43:46 +0100
-Message-ID: <20261217154354.757047-1-sgarzare@redhat.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7kX90Rn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F4901F000DA;
+	Thu, 17 Dec 2026 15:45:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797522335;
+	bh=B1iRk2XnCTixhUq/jNMsEAL4/2BNJkGdV99t+d78JR4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=N7kX90RnrH4SYZFVOP3r/W2VOH/vvM7ilRI7n3bLT8u9pU/qAtR2LwadLDhVwFUlW
+	 ErSaiYh0T3HWeYay21hC/QWL2Dwk0VAv34dc3Vx4TamdCPWHZwuw3uAVXjIaB4dFla
+	 sugR5miGKeU2ZHaiNKmHiSvgShcl9CxdDDvbrLYnh0UZH+d0PQtHqlBruGz2oozJb4
+	 Jb68y7USlocR23d/zBvwAEssZtkmdNkshuFzByWDorZy3hRuxQ7Ku8L1/rt+r7Jd6d
+	 vNwhD/Cx6O46GcPYEWyGzkjmhCqg6sTyvNVf7wvaXPD5nSBjm3sxKDfMkP7DEkAUXz
+	 4nfJLzb4MgbxA==
+Subject: Re: [PATCH net v2] bng_en: add the 800G CR8 and SR8 PHY types to
+ bnge_phy_types
+From: netdev-bot+sashiko@kernel.org
+To: alexguo1023@gmail.com
+Cc: vikas.gupta@broadcom.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ bhargava.marreddy@broadcom.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 17 Dec 2026 15:45:34 +0000
+Message-ID: <179752233466.3147.6255348744794363657@kernel.org>
+In-Reply-To: <179730623930.3231201.14266343274211646282@gmail.com>
+References: <179730623930.3231201.14266343274211646282@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -120,53 +64,121 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-From: Stefano Garzarella <sgarzare@redhat.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Switch to a personal email account.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Signed-off-by: Stefano Garzarella <sgarzare@redhat.com>
----
- .mailmap    | 1 +
- MAINTAINERS | 4 ++--
- 2 files changed, 3 insertions(+), 2 deletions(-)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/.mailmap b/.mailmap
-index 3b79640629dd..d36287764991 100644
---- a/.mailmap
-+++ b/.mailmap
-@@ -929,6 +929,7 @@ Sriram Yagnaraman <sriram.yagnaraman@ericsson.com> <sriram.yagnaraman@est.tech>
- Stanislav Fomichev <sdf@fomichev.me> <sdf@google.com>
- Stanislav Fomichev <sdf@fomichev.me> <stfomichev@gmail.com>
- Stefan Wahren <wahrenst@gmx.net> <stefan.wahren@i2se.com>
-+Stefano Garzarella <sgarzare@osdev.it> <sgarzare@redhat.com>
- Stéphane Grosjean <s.grosjean@peak-system.fr> <s.grosjean@peak-system.com>
- Stéphane Grosjean <s.grosjean@peak-system.fr> <stephane.grosjean@free.fr>
- Stéphane Witzmann <stephane.witzmann@ubpmes.univ-bpclermont.fr>
-diff --git a/MAINTAINERS b/MAINTAINERS
-index d32831da7c9b..26639c9d4acc 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -29627,7 +29627,7 @@ F:	virt/lib/
- 
- VIRTIO AND VHOST VSOCK DRIVER
- M:	Stefan Hajnoczi <stefanha@redhat.com>
--M:	Stefano Garzarella <sgarzare@redhat.com>
-+M:	Stefano Garzarella <sgarzare@osdev.it>
- M:	Bobby Eshleman <bobbyeshleman@meta.com>
- L:	kvm@vger.kernel.org
- L:	virtualization@lists.linux.dev
-@@ -29944,7 +29944,7 @@ T:	git git://linuxtv.org/media.git
- F:	drivers/media/test-drivers/vivid/*
- 
- VM SOCKETS (AF_VSOCK)
--M:	Stefano Garzarella <sgarzare@redhat.com>
-+M:	Stefano Garzarella <sgarzare@osdev.it>
- M:	Bobby Eshleman <bobbyeshleman@meta.com>
- L:	virtualization@lists.linux.dev
- L:	netdev@vger.kernel.org
+- [Medium] The patch fixes 800G CR8 and SR8 but still leaves 800G_BASEDR8
+  (0x3d) unmapped, and the commit message's reason for skipping DR8 does…
+- [Low] The commit message says "On an 800G CR8 or SR8 port the media is
+  unknown".
+
+--
+
+bng_en: add the 800G CR8 and SR8 PHY types to bnge_phy_types
+
+This patch adds 800G_BASECR8 and 800G_BASESR8 entries to
+bnge_phy_types[]. With them, bnge_get_media() returns BNGE_MEDIA_CR and
+BNGE_MEDIA_SR for these PHY types instead of BNGE_MEDIA_UNKNOWN. The
+800G LR8, ER8, FR8 and DR8 types are intentionally left unmapped.
+
+> The 800G row of bnge_link_modes[] has CR8, SR8 and KR8 entries. On an
+> 800G CR8 or SR8 port the media is unknown, so bnge_get_link_mode()
+> returns BNGE_LINK_MODE_UNKNOWN, link ksettings fall back to the default
+> speeds, and the preference for the installed media in
+> bnge_set_ethtool_speeds() never matches.
+
+[Severity: Low]
+Is this accurate for CR8? bnge_get_media() returns BNGE_MEDIA_CR for DAC
+media before it looks at phy_type:
+
+drivers/net/ethernet/broadcom/bnge/bnge_link.c:bnge_get_media() {
+	switch (link_info->media_type) {
+	case PORT_PHY_QCFG_RESP_MEDIA_TYPE_DAC:
+		return BNGE_MEDIA_CR;
+	default:
+		if (link_info->phy_type < ARRAY_SIZE(bnge_phy_types))
+			return bnge_phy_types[link_info->phy_type];
+		return BNGE_MEDIA_UNKNOWN;
+	}
+}
+
+So a CR8 port whose firmware reports DAC media already resolved to
+BNGE_MEDIA_CR before this patch. The new 800G_BASECR8 entry only changes
+behaviour when firmware reports CR8 with a non-DAC media_type.
+
+The SR8 part of the description looks right. The CR8 mapping also
+matches the other BASECR entries.
+
+Could the commit message be reworded so it doesn't overstate the CR8
+impact?
+
+> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_link.c b/drivers/net/ethernet/broadcom/bnge/bnge_link.c
+> index 3b0dfcf273762..dca72ba6575a6 100644
+> --- a/drivers/net/ethernet/broadcom/bnge/bnge_link.c
+> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_link.c
+> @@ -50,6 +50,8 @@ static const enum bnge_media_type bnge_phy_types[] = {
+>  	[PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASESR4] = BNGE_MEDIA_SR,
+>  	[PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASELR4] = BNGE_MEDIA_LR_ER_FR,
+>  	[PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASEER4] = BNGE_MEDIA_LR_ER_FR,
+> +	[PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASECR8] = BNGE_MEDIA_CR,
+> +	[PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASESR8] = BNGE_MEDIA_SR,
+>  };
+
+[Severity: Medium]
+After this change bnge_phy_types[] ends at 800G_BASESR8 (0x39). What
+happens on an 800G DR8 port?
+
+Firmware can report PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASEDR8 (0x3d),
+which is also PHY_TYPE_LAST. In that case bnge_get_media() still fails
+the bounds check:
+
+	if (link_info->phy_type < ARRAY_SIZE(bnge_phy_types))
+		return bnge_phy_types[link_info->phy_type];
+	return BNGE_MEDIA_UNKNOWN;
+
+The 800G PAM4_112 row of bnge_link_modes[] has only these entries:
+
+	BNGE_LINK_M(800GB, PAM4_112, CR,        800000baseCR8),
+	BNGE_LINK_M(800GB, PAM4_112, SR,        800000baseSR8),
+	BNGE_LINK_M(800GB, PAM4_112, KR,        800000baseKR8),
+
+So bnge_get_link_mode() returns BNGE_LINK_MODE_UNKNOWN for DR8, and no
+code path ever produces 800000baseDR8.
+
+That leaves DR8 ports with the same symptoms the commit message
+describes:
+
+- bnge_get_link_ksettings() falls back to bnge_get_default_speeds().
+- The supported, advertised and link partner modes list
+  800000baseCR8/SR8/KR8 instead of DR8.
+- The installed-media preference in bnge_set_ethtool_speeds() never
+  matches.
+- bnge_update_speed() never matches an 800000baseDR8 request, so
+  advertising 800000baseDR8 sets no speed bit.
+
+The commit message gives this reason for leaving DR8 unmapped:
+
+  "ethtool has no 800G LR8, ER8 or FR8 link mode"
+
+That reason doesn't cover DR8, because include/uapi/linux/ethtool.h
+defines:
+
+	ETHTOOL_LINK_MODE_800000baseDR8_Full_BIT	 = 95,
+	ETHTOOL_LINK_MODE_800000baseDR8_2_Full_BIT	 = 96,
+
+Would it make sense to add an 800G entry that produces 800000baseDR8?
+One option is an 800G LR_ER_FR slot with DR8 mapped to it, another is a
+DR media class. Otherwise, could the commit message explain why DR8 is
+left out?
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179730623930.3231201.14266343274211646282%40gmail.com
