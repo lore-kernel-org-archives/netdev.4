@@ -1,81 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797547472;
-	b=gpfItptFM9rKIXoBsaTv80Af0EEv0Mw0iG2mXpjMoHGjESI7dc8KGxqqhk5A5/Ov8ThM
-	 gFAzYEZECjyiq0aZ8KzMU2GDPSXNVukfZVuieDIwsHw0P1Q3ehGZB5TDZ5FG4r82mLdIX
-	 iOFXgk9HPEjXdMTl1Zy8Lo23migQBc/EsZuTx0R2KmOQoxvfZCqHCsdTM6r3/Fwapf0Px
-	 BJI9U4UbdIKLzGHMaDPDMxg7cGGz9h3NQAlQ+OgDNwwMX4VAxVpW87inlICxyHaPIe/Dn
-	 MQXG9nhCbBeHrzwNAU3OA2mV17F3TeGI9+803YbIfebsWew+zeN/kLaeXYy6/4Ud3fg==
+	t=1797547475;
+	b=xMYNrLoFWQcRm5PUy5LgJxpvuNlpu3RaJlaN5Sj5EfGZazgJUUk4S3SqrytpE2BjZLMs
+	 pPjTSpzuHoJl70Nx4q/r0pR9cQmDVmzQFmZ1m8TysxvXfmaCWXMvNFqOi/HssKMGLmRdi
+	 sN39AvkfX4NYL/YcMWfzIxQzixHt2Uy+R87+ypc/S+nL+4aQ7yDRuLSz2Yvui/waCNlPy
+	 GpaHUcYWng0N5pNJKT5thr0z7ZnnX5pfXRz41caZEWUZZYnrt9g6Cqr+8pI9JRztF7CV8
+	 L9xq1PT+hqIsUhJ+gZW5eUY0Y2R/qT/IhQWkJ1c3sxq3Nq056vc1584Gg+bdQMJd+0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797547472;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797547475;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=9uZwWdnqRJHTZ/g+gEtm0VREs4o8X0rnL0i213ZccjY=;
-	b=3Rkxm/geLEJbr682UQ9FHD1jO4jpnRYSpUOM3lV9h7hil4aNKKfRDHSgAUkf1tzGBnFC
-	 RJWjP3H4i374zzs7lDjSCx+HOm2Xpi2Ht8QwVrXJZxP0nAVT6HmYWqplqZmna0fzAS0f3
-	 Vsl7L/GNK7PFUFAhMWoP1vZrE2FGtJPiBBfJxiD51tmzwGNWTF7eMJsG42W3Wvf8TXe0e
-	 7DwJe8hd4/vrij8/S/9mce6L7kLL5oTiuxKfqrd8cIO7hjsj6Asa/tlb/nv6XuEKC8X9I
-	 mo4DvSyGbVsUJHrBudN4Ym0rOIdTVQBeP3jmt8uriFUmyqHqBdoj1AO5JXYKjUwLBYw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MghnnXef4qsns1seic6hcImpVvqQRTv9ys8WyDMKbfM=;
+	b=l8mf2HmF88rOW/5HVSzdjHImYBCHvPIbIH68LyeVW/hg2cTe4elb88hA3v5gV+0BA/5k
+	 xtKox4OB6lBHE3FZxQajGLNm8UhCnbpqOxQL5VznpmSHufZciGAZ+R5TUWNJDZKHEEopn
+	 /x7SHHWWzK1g2Px1+FbiVDNdOsrGEoGBBhbfP+urz7RBbMio74lSsDf+gKnpe6K5aMKYD
+	 6KPdZWYw+QpO6Tepx2osq5ko+HdCEwoU7trbjR5rBUZbM0/kgZSya0HQBvVTA3RWxRxTl
+	 YYwojrFRyWh4YprahSdMKBg8Xicsk4ylSU8Kxm1cO/OyGIuLg7jPyNAgD90ZZCrgDjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cloudflare.com;
 	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=VoJ1B7RC;
-	arc=none smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=FElUIFUu;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD4E7606A323
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 22:44:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD4E7606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CEFE606A323
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 22:44:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CEFE606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=VoJ1B7RC
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso1685818a12.2
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 14:44:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=FElUIFUu
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so1463039a12.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 14:44:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1797547470; x=1798152270; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9uZwWdnqRJHTZ/g+gEtm0VREs4o8X0rnL0i213ZccjY=;
-        b=VoJ1B7RCFdZtsAxxXPMu4KPC1FpWIPknab0VYGYFIz8HO2IkhhN6QbC5+g8SqsUBh1
-         ZY9sHO+R5YXL+f0g1krVy4VunoxnxHfTObVZmiXkJZ31QRcmjTAX46VrGMG9k5Ir7Ivq
-         hQ8Yt0yxegmsugjOj8GIjTGEjNE8J+W4ZiyTJfmaNwyJDKdrsMlxIjbiPn7FTZMY5tr/
-         mdiaHxljhJQDG7SdM8TbMVYfKulnh/E0QAjbuLsQ2l/zWKuBn5TiNcViMRM51ZUnh+g9
-         sjfbGN38aB8UXUm86U1sXk3ymEc7GinCyPWC/SJCwqooxPdhfmIOQrQ1JkUIu1EUdAOq
-         x7GA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797547470; x=1798152270;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=cloudflare.com; s=google09082023; t=1797547473; x=1798152273; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9uZwWdnqRJHTZ/g+gEtm0VREs4o8X0rnL0i213ZccjY=;
-        b=L6c7eOjNUyLz1IJx+E4uhEUSxOmElejSvBqZ1e8kF5WOAPpzWXDpMYV9BG6yzKFe3g
-         OxSmRztdlZG45gr16r0LNIOFPn/0rnzS3xkMmdhY4vP6aDUdUxpw14uyTmiFI4O9QbwP
-         plqJsVgcsE0jfmBIxHit5f3yad38NLBxU7uwX2IidHLci/uWTLuP+sG1r/QSX/4AxzR7
-         CbxhlR63QAHdhhG9KQfo62PHojVAYOncb1EC15/JHJwS+q3a/9kd/iLW4tiVaoPBhBFN
-         jS+7v19fdTDVQRN+usW6rYIkubMU4m4Rs+0DXa8JvnHIafbYCg2bHtmV/jh//Vu0Hz3R
-         L3/w==
-X-Gm-Message-State: AB4q+uFY0HOckdXSEaRZZgPvUB9Hj67XTuPSYgRw/1XjXYC26pMvZbfs
-	iutIeoeUc+Hv+HXfnQwnTeZPCE1vwSJDN8PHn+G3iz72VHQsvhI3oD9JXZNLJ66pNx8L36PGPWm
-	WSD40Ko0=
-X-Gm-Gg: AZFdTZc8wLxoAh3+j4VuE3vwtXAvmpxHh/ogbPSJCdw7S4f4FCnhb9Zg/0sghbz7mCF
-	PA1ZfmfQcQ4HPss9MCmi57JmyjTecZn9D3HbuofFjNHxscTkw9FOCPGcDk3mWhT6y5RnhH+xXeO
-	SPrb7I05t1uFNiqnhukw+mBBp7+uVxMNm0G87kvW65JeUOU0umQ9chBx2gOC/1GgS9938d+Hxnb
-	6NeMC2yZ9FjrSV6/P/ocIZktg0PuKlbQDsZJ/uIpsrXJGwim/TxhLr1FKJ+m7X3xvvA/Ha5mEUc
-	s1sJAgJx4K+MtXUxjLiQB10zqFH5dBa54zPfHRe4jWD1nYJEpk4hDpGqiBt1T+Xv5RxchdfQ6bc
-	Zmm2zZadGYKCh9kcL6EmYpBBlUx/CwNmTpzCgbHuzZi9Cbiql2pNtABe2gmwMI3saFxWxYYzVH5
-	ajSA91JbiD5Ptys1Tn/+El5JtFVJgHk4lkdWWM8W2pN6LI4PHO2HFgxyTMTQCFYplUK8bUz0gfq
-	LQvc2rrsFKOXBAI9wFVaS5HkjR66mq8O8Ed3Lf0oUSRH4FbLqzbckDmfUXI9mshKaxWb1ANNBK/
-	bEFJT/FZJTmjEUzmdeqdf+OS93QhAY0wd/nAEdcGRM+WD19pApVuKEpYBdqDOSVZeZl8+g==
-X-Received: by 2002:a05:6402:4598:b0:6ba:860b:b544 with SMTP id 4fb4d7f45d1cf-6cb345d4276mr1964282a12.15.1797547470344;
-        Thu, 17 Dec 2026 14:44:30 -0800 (PST)
+        bh=MghnnXef4qsns1seic6hcImpVvqQRTv9ys8WyDMKbfM=;
+        b=FElUIFUu+L3yEiHDZVaFKi3D7X4uSert0ALOKCNYlEcWcNwVrSMWXnQ+PA8m7JEF8u
+         szP+jYVXo8ziGmQ/AF/2hGmcx+EDLSd+vEZ9dWVDBxYCLlKVPwzpM/pVFYsPkG2gljRU
+         C2AFYFAox00NW7T5SSw5S9dGRl5OE5mYhzNzIstQJ4dDj/HO3dEyblf3s/ZxALgjcFjJ
+         FOVaiku/y8n1BZ5Q5eTvR3FZdHVPRGd+a9p4riwmHRNN/VpibKAeWhBU/jXHza9m//GF
+         KU6nQWvmKsSTKhSvU9YDT9xDgJKq4pdMYwUCu32cnb80ulGhQoeF8bRiYyvzNty2mfpK
+         GqsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797547473; x=1798152273;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MghnnXef4qsns1seic6hcImpVvqQRTv9ys8WyDMKbfM=;
+        b=lfCcykl6QeZqOSnzZeZ18wCN5NlifDcmoeSG96/JLDSqqfcxkBHZOFlVlh7D9bfjbW
+         KLND/xNdQZGxy72Tan3cGZzQO8CWQsBHpjLr6W7T3HDsSxeodhL1LYszh38SNZzLkM+I
+         6+9zgBwO7wOCcik1LgEgNl30oYDNQwWksHNpA0RN/hzJYGfFqXL47mg5Upjb+OY+xmLH
+         H1yaTJWbMmL9Y/l9V1ItvoMKVAtBdTJDBmF/KtLajzWRBcuWdyK7dxmqInzeX22XiapM
+         RbUWP1E8tCX/KCevGjo0/dHdp3LZfQqpojaaFiGfUgjL9cfzY4I3xP3C97Kt3h9EYWIr
+         4qDg==
+X-Gm-Message-State: AB4q+uFdJx04CS7MEZbbQdelDuTYcphs7aEXVlA3/WakmyX2vg7Sqj0h
+	AkLJe/VIxLWQaNxjWLDyQOKgqspfeRcu8M2Ct5k/RFhbhkZr5s5e64G/MwM3k7MSc6G+ey54KHd
+	ZI5CHJH0=
+X-Gm-Gg: AZFdTZcWtnLKg129sh3j4Yg2gfPGgBJpV5wnBI5prCGNhkdSBLwl7mqSUpsuvJd9KPv
+	4awoG2G848rZcujb0cTkhwgIbPRuzNjXsyYoL15UMN+EdrCQ7Ox3yj4H4G3Ee1JEYrV/rR3XW6V
+	/pxE6KeZOO43KShlOUUhw3CXwGSuAWw8TjOJtDzTZHgyjsuoHeFS9Ifz4tIsTR/Wq2H/GXwPfQB
+	s5VhqcUp5Gd2c7thxCw0dcRVRJz5bsEfidbf0EmBy36S4hbMisTzVS910jW4vD8l9T375FfEiKz
+	wWkmUaoJuAcLd9b8C3IrpOQhvHtsPyZ4G2qlDXtL/BBqSPX7etuYY4h9ioXlcg0AtmcgvczOX5F
+	C5xfS4i4/IAZO2w3+N23wWPWu1v9+r7Cfv5dftHP12AJkYdzfNZ6WKWD/QyqXQjmWFItL072Nq1
+	kyzaK4WqsEEovayEf6YoWvkv5fWXk9LPS5Icj+vsQOZGG4c2aMZODSlbhZtp1XfRWQ+I5Jd8Pvf
+	XiJ6A90q4AgvlfliZYtciZt8BBfyEOTP6O029ObrbFC57MvTBE1+QK+HwBH1SGV5P1My+KhBGdZ
+	TKKpKIdg02JFdmCu65Dsh13zkONyTzuHqkwe5b4THMS7r7YfKC3BgrmakbtAlIsX175J
+X-Received: by 2002:aa7:c688:0:b0:6c4:4db9:1306 with SMTP id 4fb4d7f45d1cf-6cb3557cae2mr1502467a12.32.1797547473015;
+        Thu, 17 Dec 2026 14:44:33 -0800 (PST)
 Received: from L9JK9NPFH9 ([2a09:bac6:37ad:1e5a::306:a])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8036260e9sm3368558a12.4.2026.12.17.14.44.28
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8036260e9sm3368558a12.4.2026.12.17.14.44.30
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 14:44:29 -0800 (PST)
+        Thu, 17 Dec 2026 14:44:31 -0800 (PST)
 From: Tianyi Gao <tianyi@cloudflare.com>
 To: netdev@vger.kernel.org,
 	Jakub Kicinski <kuba@kernel.org>,
@@ -97,10 +99,12 @@ Cc: Willem de Bruijn <willemb@google.com>,
 	kernel-team@cloudflare.com,
 	tianyi.gao@linux.dev,
 	Tianyi Gao <tianyi@cloudflare.com>
-Subject: [PATCH net-next 0/2] veth: use the peer's NAPI for TCP and forwarded skbs
-Date: Thu, 17 Dec 2026 22:44:13 +0000
-Message-ID: <20261217224415.51884-1-tianyi@cloudflare.com>
+Subject: [PATCH net-next 1/2] veth: use the peer's NAPI for every skb
+Date: Thu, 17 Dec 2026 22:44:14 +0000
+Message-ID: <20261217224415.51884-2-tianyi@cloudflare.com>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261217224415.51884-1-tianyi@cloudflare.com>
+References: <20261217224415.51884-1-tianyi@cloudflare.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,139 +116,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Enabling GRO on a veth device enables NAPI on its RX queues, but not
-all skbs sent by the peer go through it. 47e550e0105b ("veth: refine
-napi usage") [1] added a check in veth_xmit() to avoid the GRO
-overhead. For skbs that GRO is unlikely to aggregate, the check skips
-the NAPI and uses the backlog of the sending CPU. With GRO enabled on
-veth1, the check on veth0 picks the path as follows:
+Commit 47e550e0105b ("veth: refine napi usage") added a check to avoid
+the GRO overhead for skbs that GRO is unlikely to aggregate. With TSO
+on the sender, it keeps TCP and forwarded skbs off the NAPI.
 
-                                              TSO off on    TSO on on
-                                              veth0, or XDP veth0 (the
-  skb                       destructor        on veth1      default)
-  local TCP data            tcp_wfree         NAPI          backlog
-  local TCP pure ACK        __sock_wfree      NAPI          backlog
-  TCP SYN-ACK               sock_edemux       NAPI          backlog
-  TCP SYN-ACK, syncookie    none              NAPI          backlog
-  IPv6 TCP RST, no socket   none              NAPI          backlog
-  AF_XDP in copy mode       xsk_destruct_skb  NAPI          backlog
-  ARP                       none              NAPI          backlog
-  forwarded skbs            none              NAPI          backlog
-  local UDP and ICMP        sock_wfree        NAPI          NAPI (*)
-  local SCTP                sock_wfree        NAPI          NAPI (*)
-  AF_PACKET                 sock_wfree        NAPI          NAPI (*)
-  IPv6 neighbour discovery  sock_wfree        NAPI          NAPI (*)
-  IPv4 TCP RST, no socket   sock_wfree        NAPI          NAPI (*)
-  TCP Fast Open SYN-ACK     sock_wfree        NAPI          NAPI (*)
+These skbs go to the backlog of the current CPU, even with threaded
+NAPI. GRO never aggregates the forwarded ones. They also bypass the
+qdisc backpressure of the ptr_ring. A flow can move between the two
+paths and be reordered. The check depends on skb->destructor, which
+other subsystems own. This makes it hard to maintain.
 
-  (*) only with UDP GRO forwarding or fraglist GRO on veth1,
-      else backlog
+Remove the check and send every skb through the peer's NAPI when the
+peer's RX queue has one.
 
-The table above shows how complex the path choice is. It also brings
-other problems:
+Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
+---
+ drivers/net/veth.c | 23 +----------------------
+ 1 file changed, 1 insertion(+), 22 deletions(-)
 
-  1. Maintenance. The path is chosen by skb->destructor, which other
-     subsystems own. An unrelated change there can silently move
-     traffic to the other path. The three SYN-ACK rows and the two TCP
-     RST rows show that even one packet type does not take one path.
-
-  2. Threaded NAPI. Since c6d21717a602 ("veth: link RX queues to their
-     NAPI instances") [2], user space can find the NAPI thread of each
-     RX queue and pin it. Skbs on the backlog are still processed on
-     the sending CPU.
-
-  3. Qdisc backpressure. Since dc82a33297fc ("veth: apply qdisc
-     backpressure on full ptr_ring to reduce TX drops") [3], a full
-     ptr_ring stops the TX queue, so a qdisc on veth0 can hold packets.
-     Skbs on the backlog never stop the TX queue. The qdisc never queues
-     them, and they are dropped once the backlog is full.
-
-  4. Reordering. A flow can move between the two paths. For example, a
-     TCP Fast Open SYN-ACK is owned by sock_wfree and can take the
-     ptr_ring, while the data of the same connection takes the backlog.
-
-Patch 1 removes the check. If the peer's RX queue has a NAPI, every
-skb goes through it, as already happens when XDP is attached.
-Patch 2 is a selftest that checks that TCP skbs go through the peer
-NAPI, with and without threaded NAPI.
-
-We have done extensive benchmarking. Two cases below show the effect,
-one with threaded NAPI and one without. Each number is the median of
-five runs. The scripts and raw results are in [4].
-
-The first case shows the gain with threaded NAPI. One sender sends one
-TCP flow to each of one, two, four or eight receivers over veth. Each
-receiver has its own namespace, veth pair and core. The core runs the
-receiver's server and its veth1 NAPI thread. With TSO on veth0 and
-before patch 1, the receive path of every receiver runs on the sending
-core. After it, the receive path runs in the NAPI threads on the
-receiver cores. The table gives the throughput and the busy time of one
-receiver core. The sending core is 100% busy in every run.
-
-                Gbit/s                     receiver core
-  receivers  TSO off  TSO on  TSO on    TSO off  TSO on  TSO on
-             before   before  after     before   before  after
-  1          10.4     21.3    22.0      97.2%    69.6%   86.2%
-  2          10.1     21.2    23.7      48.4%    35.0%   45.2%
-  4          9.9      20.8    25.6      24.2%    17.6%   23.4%
-  8          9.8      20.7    29.2      12.1%    8.8%    11.9%
-
-The patched throughput grows with the number of receivers, while stock
-stays near 21 Gbit/s, the limit of the sending core. Turning TSO off
-also puts the skbs on the NAPI threads, but halves the throughput.
-Without threaded NAPI, this series with TSO on lowers the throughput by
-about 4% compared to stock, because local TCP skbs now go through the
-NAPI poll and GRO.
-
-The second case shows the gain without threaded NAPI. One TCP flow
-arrives over FOU (IPv4 in UDP) in MTU-sized packets. No FOU socket
-exists, so GRO does not merge them. A tc program decapsulates the
-packets and redirects them to veth0 of a pair with GRO on veth1. With
-TSO on veth0 and before patch 1, the segments go to the backlog one by
-one, without GRO. After it, GRO on veth1 merges them before the TCP
-stack. The table gives the throughput, the number of segments that GRO
-merges into one skb, and the busy time of the receiver core. The sending
-core is 100% busy in every run.
-
-                               TSO off  TSO on  TSO on
-                               before   before  after
-  Gbit/s                       7.1      4.3     7.1
-  segments per skb after GRO   23.3     1.0     23.3
-  receiver core                35.0%    57.1%   35.4%
-
-Patch 1 raises the throughput from 4.3 to 7.1 Gbit/s. The sending core
-no longer runs the TCP receive path once per segment, and the receiver
-core drops from 57% to 35% busy.
-
-On a stock kernel, turning TSO off on veth0 also gives this gain. But
-then the throughput of the first case drops by more than 50%. With
-patch 1, we are able to keep TSO on and get near-optimal performance in
-both cases.
-
-With patch 1, an encapsulated TSO skb also goes through the peer's GRO.
-If the peer's namespace has a UDP tunnel socket, GRO leaves
-skb->transport_header on the inner header. A bridge can then forward the
-skb to a NIC with that header. Tunnel GRO already does this today. Bryon
-Fryer's series [5] fixes this in udp_gro_complete(). Its review
-suggested extending the fix to cover skbs that GRO does not merge.
-Locally sent encapsulated TSO skbs are among them.
-
-Link: https://lore.kernel.org/all/cover.1617965243.git.pabeni@redhat.com/ [1]
-Link: https://lore.kernel.org/all/20261115193531.57679-1-tianyi@cloudflare.com/ [2]
-Link: https://lore.kernel.org/all/174559294022.827981.1282809941662942189.stgit@firesoul/ [3]
-Link: https://github.com/breakertt/linux-upstream/tree/veth-threaded-napi-tso-v1 [4]
-Link: https://lore.kernel.org/all/20261112030708.1915665-1-bryon@fryer.io/ [5]
-
-Tianyi Gao (2):
-  veth: use the peer's NAPI for every skb
-  selftests: net: veth: test that TCP skbs go through the peer's NAPI
-
- drivers/net/veth.c                  | 23 +-----------
- tools/testing/selftests/net/veth.sh | 54 +++++++++++++++++++++++++++++
- 2 files changed, 55 insertions(+), 22 deletions(-)
-
-
-base-commit: b7b7a42a794cd3db87b993dd6ae806271a039263
+diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+index 601019ea1e82..549047275e16 100644
+--- a/drivers/net/veth.c
++++ b/drivers/net/veth.c
+@@ -345,25 +345,6 @@ static int veth_forward_skb(struct net_device *dev, struct sk_buff *skb,
+ 		__netif_rx(skb);
+ }
+ 
+-/* return true if the specified skb has chances of GRO aggregation
+- * Don't strive for accuracy, but try to avoid GRO overhead in the most
+- * common scenarios.
+- * When XDP is enabled, all traffic is considered eligible, as the xmit
+- * device has TSO off.
+- * When TSO is enabled on the xmit device, we are likely interested only
+- * in UDP aggregation, explicitly check for that if the skb is suspected
+- * - the sock_wfree destructor is used by UDP, ICMP and XDP sockets -
+- * to belong to locally generated UDP traffic.
+- */
+-static bool veth_skb_is_eligible_for_gro(const struct net_device *dev,
+-					 const struct net_device *rcv,
+-					 const struct sk_buff *skb)
+-{
+-	return !(dev->features & NETIF_F_ALL_TSO) ||
+-		(skb->destructor == sock_wfree &&
+-		 rcv->features & (NETIF_F_GRO_FRAGLIST | NETIF_F_GRO_UDP_FWD));
+-}
+-
+ static netdev_tx_t veth_xmit(struct sk_buff *skb, struct net_device *dev)
+ {
+ 	struct veth_priv *rcv_priv, *priv = netdev_priv(dev);
+@@ -388,10 +369,8 @@ static netdev_tx_t veth_xmit(struct sk_buff *skb, struct net_device *dev)
+ 
+ 		/* The napi pointer is available when an XDP program is
+ 		 * attached or when GRO is enabled
+-		 * Don't bother with napi/GRO if the skb can't be aggregated
+ 		 */
+-		use_napi = rcu_access_pointer(rq->napi) &&
+-			   veth_skb_is_eligible_for_gro(dev, rcv, skb);
++		use_napi = rcu_access_pointer(rq->napi);
+ 	}
+ 
+ 	skb_tx_timestamp(skb);
 -- 
 2.56.0
 
