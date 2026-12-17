@@ -1,82 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497824;
-	b=xAkE3IbjTwUXYYm5FukwYNpEz+VuH1QhsB8Y8byZ5qywI5sIeoEpt/W3EKPAV02lSzjU
-	 XeFJdMswA0oa7hiSU9HvPQnLu5Kn6NLOoRQvuFLHF5YQ+cKtF++gbkC241cUoG98zQmsa
-	 Bt1se/lVNDYeLz5nlVWaXTVRWEs6fNoa/THqnXi2Ro05wWuzJ5uGfsX0GRN4EwBZovUaX
-	 nhWEAWu95K1QRln+6e1Gs6qLJghOiXoxBhEIISGRWV/jShiKylbUX/48rrmeOs9dI0LQT
-	 H9P12uaF6lqDlGbENSOXDTykn5DXPADC2KvogsKcCSXU8/k8BdgGgvytbnJbgMKMhaQ==
+	t=1797497889;
+	b=ckzVt9m/ChohWqKfPB9RRfgxzVlr+2M/nRozTMl+VVXpjiksLyIZpxh46pHldgEC8ZP9
+	 QcHqwvQD/81qBYVu3+142EuS4QysMao8jPcDs9MKD0Tdo0Wi+VqlFIZhQwA5PBytKCdIb
+	 WJWTY9P2PRticzzoYemrOmq0Xfzu3pjB3ANiBIOnQiv1xH85hE7theMnFIyLzzbjeqekw
+	 Rc+H60B13NnYOAVsHNYUVRaVcKiGplJBzVgfKCoJRbl/o39DpTn6NhmoWTC5sDLxnqGYQ
+	 x661Sj1X8Wa7eulmDbzcWyoMS7v6YkK4s4aHo7+zyievZd49rGMLW4lHi2j5Ys78ljA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497824;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=6qrqdeMAUn+KqMo65HqrIVFj4KekzQNcMCZ7s3iX7hk=;
-	b=XT+uKKJ+GjiohjnsATJcrxV7XDuby3obA6b9w62kYeR/XsA3cvAnUilaHr4jZT88q1kd
-	 eGMAy4Q7zGSaoemXPY3rGyVax/iHUnmlqCVS3NhJlDBdaVdTSRU5ViCY+8BD1h0S3dI7f
-	 bbbFHCKNT2oXDujevOyn8dVY3CfNwQGqQpX71QV3/piGweXvE0bb06ERtv/MfhoZo3+Or
-	 lXv8NytmaGFjCjXd7CnWz1v6A2PQ7Ne5XoWOGJptXKUmMZwr6rxLdfzRUMXpuenHGs3yq
-	 vJ5DK5OSzyF+xkbkf3WioyngpwzbN6wYMHwDqZ/qHPMsJwjJqoGA/UtJi6pQXwBK52Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497889;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=WhnuDaP0m9Njovo5ICwy4rLamndJZKVBTZiytGFd0p8=;
+	b=3A6iSWmA+yyrNfuOfo2vlTQP1GH9LQFhRYA7BgtSn3+PpPoX+7yvic6f80C7wqBGGRq2
+	 +HMqiqjXwqykPDuo0N2BlvyACAj8FxKRIlkh0zO/gARNmDso5KNasXrkPPZ9ZrPC1Bbtx
+	 VahhcdEgyqg8RXH7Ec/b9bO0uUga7x8iDkr05I3GkzMh7czreQ+9wJLENJvwuCaU3LTpC
+	 ZvgirhZY+Ei2MEKG8lmqmQUL6EdgazcDCvS1dMR9GWAAuyG5yJZaVqNBL1n/nhSh5br/u
+	 Ain0fPP7Nheam1TZPc9e8rxO9FBhqAszUzTYEn947efZPgSFKQ0eH5od2S2lbY9GFIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="Bc/7JZSX";
-	arc=none smtp.remote-ip=195.10.208.42
-Received: from mout-b-112.mailbox.org (mout-b-112.mailbox.org [195.10.208.42])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUfthC+Q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F290606A680;
-	Thu, 17 Dec 2026 08:57:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F290606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFB6606A33C
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 08:58:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Bc/7JZSX
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-112.mailbox.org (Postfix) with ESMTPS id 4jql5g0JB0z5vQ1;
-	Thu, 17 Dec 2026 09:56:55 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797497815;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=6qrqdeMAUn+KqMo65HqrIVFj4KekzQNcMCZ7s3iX7hk=;
-	b=Bc/7JZSXxyzCwotvvx5pR4Bv7v3gixD59u5nTqasmVvkbW36Jut8C+PT0gEz6nDsDyKx4J
-	mKosIZoTvoSTEOW6gF6o7mc1OtFt1jJ5GU7TnE5/+x1N4y0/kEdd5IMa8Js3ktiXzL03n9
-	dANvp+KDRyywtKBMX5waXG/R+ZBT87v5L3vfdQCrOgaXZdcRASoL4VAzzAlVYbRCOPp3N2
-	iVd+2Rcfb+VgGyAF5XZ7nd3wTk6I7ZSDTT7/Kkz+UjZaTcup+LEtudOHSnmE7/HO3HAe0F
-	zxmrwdPCS6L/3TL5oORngyWeM8l5XOFenMHFZhT36fg4c/kNBzSrMfL5W4Lnkg==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUfthC+Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17DB71F00936;
+	Thu, 17 Dec 2026 08:58:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797497889;
+	bh=WhnuDaP0m9Njovo5ICwy4rLamndJZKVBTZiytGFd0p8=;
+	h=From:To:Cc:Subject:Date;
+	b=kUfthC+QJhuICIjOZ4E2lkkMToGjEhrhLCPHwYVFsUz+3VX6yVfxbxgozNTA7DdK6
+	 SBzcQ6pqxSdH2WSB4Vmy+7wlG34wWyMfYU8yqEzRUgwuXfhy5W7oFkUI8V6vFTtxL2
+	 rEb1M8XmuMpN5kd84rvW7M6Hd40NKsN6+lkGn/gWw0D2DGDE4STVpju0nRpG8jOGVw
+	 sm0rBustjj4wC4x4mcGCGg5kLMJMM0T3kaFAXClTBvy93DfDmwbzCbbWT5LSTnrhlU
+	 r2luKOFlHbNhkCu/nLz6SPjVgchAwuyEaEFS7sfVpiPZUBpP6rXH4bZYwxAqFItEJ8
+	 19uMlHsDOcmcw==
+From: Eric Dumazet <edumazet@kernel.org>
+To: "David S . Miller" <davem@davemloft.net>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
-	Sabrina Dubroca <sd@queasysnail.net>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
 	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: Re: [PATCH ipsec v4 2/2] selftests: net: add a test for xfrm policy removal
-Date: Thu, 17 Dec 2026 09:56:35 +0100
-Message-ID: <20261217085644.104192-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <ayOZ-aOoR7-o4DLQ@gauss4>
-References: <cover.1796810617.git.ralf@mandelbit.com> <d0446c928d1257025f200b2e71bf8cb5566518da.1796810617.git.ralf@mandelbit.com> <ayOZ-aOoR7-o4DLQ@gauss4>
+	Eric Dumazet <edumazet@kernel.org>,
+	Jamal Hadi Salim <jhs@mojatatu.com>
+Subject: [PATCH net] net/sched: pie: clear qdelay and prob in pie_reset() and fq_pie_reset()
+Date: Thu, 17 Dec 2026 09:58:04 +0100
+Message-ID: <20261217085804.800738-1-edumazet@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,20 +62,98 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jql5g0JB0z5vQ1
 
-On Thu, 17 Dec 2026 09:14:49 +0100, Steffen Klassert <steffen.klassert@secunet.com> wrote:
-> Please submit selftests to ipsec-next, even if it directly relates
-> to a fix. We need to care that just important fixes go to the
-> ipsec tee at this point of the development cycle.
+pie_vars_init() does not clear vars->qdelay, vars->qdelay_old,
+vars->prob and vars->backlog_old.
 
-Sure, will do. I'll send v5 of the fix alone to ipsec and the selftest
-separately to ipsec-next.
+With the default dq_rate_estimator=0, vars->qdelay is only refreshed
+from pie_process_dequeue(), which is not called for packets purged by
+a qdisc reset.
 
-pw-bot: cr
+If the queue was congested at reset time, pie_calculate_probability()
+keeps using the stale delay, and increases vars->prob at every tupdate
+for as long as the qdisc is idle. When traffic is back, packets are
+dropped until vars->prob decays, which can take several seconds.
 
-Thanks!
+Add pie_vars_reset() and use it from pie_reset() and fq_pie_reset().
 
+pie_vars_init() is not changed, because pie_calculate_probability()
+also calls it for active queues, where vars->qdelay is valid.
+
+Note that vars->prob can also exceed MAX_PROB, because the overflow
+check in pie_calculate_probability() only triggers on a u64 wrap since
+commit 105e808c1da2 ("pie: remove pie_vars->accu_prob_overflows").
+This will be fixed in a separate patch.
+
+Discovered by an AI code review agent (Sashiko).
+
+Reproduced on an unmodified kernel, with pie or fq_pie under a 10mbit
+tbf on a dummy device: build a backlog, set the link down for 20
+seconds, then up, and send 3.6 Mbit of traffic in 12 packet bursts.
+About 20% (pie) or 14% (fq_pie) of the packets were dropped for
+5 seconds. There are no drops with this patch. tc-testing pie and
+fq_pie tests pass.
+
+Fixes: cec2975f2b70 ("net: sched: pie: enable timestamp based delay calculation")
+Fixes: ec97ecf1ebe4 ("net: sched: add Flow Queue PIE packet scheduler")
+Link: https://lore.kernel.org/netdev/willemb.4900d4289b26@google.com/
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+---
+ include/net/pie.h      | 12 ++++++++++++
+ net/sched/sch_fq_pie.c |  2 +-
+ net/sched/sch_pie.c    |  2 +-
+ 3 files changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/include/net/pie.h b/include/net/pie.h
+index 1f3db0c355149b41823a891c9156cac625122031..15cf6abf584b87d4b91ad45a39831932d4b58489 100644
+--- a/include/net/pie.h
++++ b/include/net/pie.h
+@@ -107,6 +107,18 @@ static inline void pie_vars_init(struct pie_vars *vars)
+ 	WRITE_ONCE(vars->avg_dq_rate, 0);
+ }
+ 
++/* Used from qdisc reset: packets were purged without pie_process_dequeue()
++ * being called, forget the delay and probability they contributed to.
++ */
++static inline void pie_vars_reset(struct pie_vars *vars)
++{
++	WRITE_ONCE(vars->qdelay, 0);
++	vars->qdelay_old = 0;
++	WRITE_ONCE(vars->prob, 0);
++	vars->backlog_old = 0;
++	pie_vars_init(vars);
++}
++
+ static inline struct pie_skb_cb *get_pie_cb(const struct sk_buff *skb)
+ {
+ 	qdisc_cb_private_validate(skb, sizeof(struct pie_skb_cb));
+diff --git a/net/sched/sch_fq_pie.c b/net/sched/sch_fq_pie.c
+index a5e2a83efb6798db52396c65bdf483a985de0dc4..186baabed79ba5f1144412a569fa1be761422732 100644
+--- a/net/sched/sch_fq_pie.c
++++ b/net/sched/sch_fq_pie.c
+@@ -550,7 +550,7 @@ static void fq_pie_reset(struct Qdisc *sch)
+ 		flow->backlog = 0;
+ 
+ 		INIT_LIST_HEAD(&flow->flowchain);
+-		pie_vars_init(&flow->vars);
++		pie_vars_reset(&flow->vars);
+ 	}
+ 	q->memory_usage = 0;
+ }
+diff --git a/net/sched/sch_pie.c b/net/sched/sch_pie.c
+index 3b7863ffd284c97d86d07c1d3475beb18552bbeb..6b1ac5c543f8e5a42c07fb7106f55bb8ee6343c8 100644
+--- a/net/sched/sch_pie.c
++++ b/net/sched/sch_pie.c
+@@ -537,7 +537,7 @@ static void pie_reset(struct Qdisc *sch)
+ 	struct pie_sched_data *q = qdisc_priv(sch);
+ 
+ 	qdisc_reset_queue(sch);
+-	pie_vars_init(&q->vars);
++	pie_vars_reset(&q->vars);
+ }
+ 
+ static void pie_destroy(struct Qdisc *sch)
 -- 
-Ralf Lici
-Mandelbit Srl
+2.53.0
+
