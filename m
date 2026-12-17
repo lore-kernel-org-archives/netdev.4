@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797480930;
-	b=jIJuASrh7G6ykOIV2c/U3ha2waFj61Kt4/xQCpsd5v2Pv/DHSAKKC4KCjLxT2OR7GWJZ
-	 x9fEE62K6lUwqqKbsbJo5BO8cMEXj0/e8LIm4I/Xh8vTJabbhBJuxLGhPdaIPV7d81yzY
-	 Uv9ArPaj/YDXn5pW38d8yBrbts1wNEgpyrdc3ROaIUXNw/5WNXlQ+/r9sUAxbwIGSnjpA
-	 Wk2cWsZDHu2coc5E3C5sTXNOwTkQ0Us1XXKhFkrHc0TcMYO5pjuL9f3bh9uR9LdWlKPkr
-	 iXxrd7qsvwPqPAuIBWUOarqIVvp+ntUVsxxHuCdTqWoqSkhm2YvqVvPX2UXB8LD6+hw==
+	t=1797480925;
+	b=uzyJGIopOw7TwWgeG2bo6LGKJQzMmhXsQbjA5RvVX2MXk4y62FP0E9Wit3qO+u0uW4wb
+	 zxnQyx+l+f9f9B1ix/H5x7yxYLASEDV9fdi+QYu1hTNmgH1XevAAKpDNKPsKed0ml13vV
+	 h/M4kkEf8DBQYaqQbp2YwEZixhcuDLBwgVZZfwJ0AiTHER+1+0dxEbtc+2+zlQbF5E6OR
+	 KPxHpcOBmQu0M+HA4UtGIZGd2POBcZiFmOklV9yDjz60LXkFmjibjh/W0O4ASf5qONY8A
+	 hVxvkIfAb2S0IzTXzh51pRWBofcvj7EzL4wxYHiJsLiAmToFG1V7OjHcM6//CSjEiIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797480930;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797480925;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:X-Spam-Status:
 	 X-Spam-Checker-Version;
-	bh=xZd0BOZtjIS8u1j551DjQAiyLwISR8yoQBQ6f1W4Pq4=;
-	b=eunnErFAM7s3qwBsQivEdwjXP0bvLKPRyR0mRhJa5RiAZ5AG2DVep5nVqBL3LEchTbh2
-	 hniMC3Vz7rUxL2+DE+LTuBW5E3qTPHefBbi51Gp/cTKpUoWwE6e6Uofzp36u7o2dNfit3
-	 WxGiAUJa2gHS4t+sOFVk4BXLlPmPWLtmWh+MC8OyNB+a97RAfxGF5wrG2gp0BU4GJRmtd
-	 Nl3dxR+MCrdVPTjipP6mi664yFeOw2jYE4XcA0C01Y6ugdtNK47KwDXXuLh+OIciEpjjZ
-	 cqFk0XS4vhctqgaOLHW4+tOqkcos8F7ggYmBmL1WCx2lE5y0WMlytn9uxnQU/0eF1ew==
+	bh=Akxr1sV4bYDgRSRQd0yb96v0MbwWz4GFZ6rcgXVUDOE=;
+	b=qydQgUFVt5eEFtc60A9L4d9H81sZzA33lgQfZlTVvRMtOiwwXBOvCuL+JxmQGyw6NFbf
+	 MuoJWKe5fRGk5hOEnsJO4adGyrBLytCNfHbUGol9qZ8OicjwDgPqol/7AdKo2FFI6qNgg
+	 WvCOZYmu+Gspuwybc6EjjbyHF9EwlDaLwk3CDXocpQxIhSUyUSPMFe8GqL78d3y2z9C5e
+	 H3sepxxzfLq52xpME1FQoqT6+7BmpBYo0O5jgQ7CUhdYHSzTMWxDbtObDyOkr2HHZaP6v
+	 jIEbnvqKGLXnAoPuNWb7ceFXyNSgB15sCAxi+R8ia1Lfzz4K23pO2+0Hkp1F+VINkKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=MaHBlper;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=eQpoqbzO;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3D2B4606A32F;
-	Thu, 17 Dec 2026 04:15:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D2B4606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7CB59606A322;
+	Thu, 17 Dec 2026 04:15:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CB59606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=MaHBlper
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=eQpoqbzO
 Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 8561420B716D;
-	Wed, 16 Dec 2026 20:15:27 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 8561420B716D
+	by linux.microsoft.com (Postfix) with ESMTPSA id 3352720B7169;
+	Wed, 16 Dec 2026 20:15:23 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 3352720B7169
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797480928;
-	bh=xZd0BOZtjIS8u1j551DjQAiyLwISR8yoQBQ6f1W4Pq4=;
+	s=default; t=1797480924;
+	bh=Akxr1sV4bYDgRSRQd0yb96v0MbwWz4GFZ6rcgXVUDOE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=MaHBlperz1P2Fls37SVCiZRymzCnZo+opztXRdFwidu/W+I+W13HLqBN3MhJkE+P0
-	 jM6kXrskVA2/R04KF07FzGZc2+ytafiVVnkmU/K9WT/nqPWeq7+SR0O5fpH4nM16KL
-	 JdqF+kSeHUQSLdeaZi4I+CLLE7nVDPQVi1ylCTSc=
+	b=eQpoqbzOmTfmROpOfBHi3+YmmI+0xAbppF3EHHqLca+G9by87RypcaSZzHggF6v5B
+	 gPgf4iWNsk2hVfpO+cCZ3G4ciVX2JGnIg72C7zgXaqbjm8sck0AR1r3ETylLesy7kM
+	 v0AjkcNHpDWYmVoNcVKgPJedNWxxLcJEClNPrKLw=
 From: Wei Hu <weh@linux.microsoft.com>
 To: netdev-bot+sashiko@kernel.org
 Cc: longli@kernel.org,
@@ -65,12 +65,12 @@ Cc: longli@kernel.org,
 	linux-hyperv@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	weh@microsoft.com
-Subject: Re: [PATCH net-next v16 4/4] net: mana: add dynamic HWC queue depth with reinit path
-Date: Thu, 17 Dec 2026 04:15:15 +0000
-Message-ID: <hwc-v16-sashiko-reply.e9f756a59a4d122febe8e801c2e5a622.p4@linux.microsoft.com>
+Subject: Re: [PATCH net-next v16 1/4] net: mana: track when the HWC has been handed to the PF
+Date: Thu, 17 Dec 2026 04:15:12 +0000
+Message-ID: <hwc-v16-sashiko-reply.e9f756a59a4d122febe8e801c2e5a622.p1@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179741782199.3136.17674351232092291332@kernel.org>
-References: <hwc-v16.5fbcc46c021fbab95eb9a0844e9c7f63.4@linux.microsoft.com> <179741782199.3136.17674351232092291332@kernel.org>
+In-Reply-To: <179741781623.3136.14799115143441588271@kernel.org>
+References: <hwc-v16.5fbcc46c021fbab95eb9a0844e9c7f63.1@linux.microsoft.com> <179741781623.3136.14799115143441588271@kernel.org>
 Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -85,49 +85,46 @@ Content-Transfer-Encoding: 8bit
 
 Thanks for the review.
 
-> Is the crosswise mapping of the PF-reported limits documented somewhere?
+> Does the "even if EQ IRQ deregistration exits early" part of this
+> comment hold?
 
-Yes. This matches the existing upstream MANA HWC firmware contract
-already encoded in mana_hwc_init_queues(), where the PF's
-HWC_INIT_DATA_MAX_RESPONSE (stored in hwc->max_resp_msg_size) sizes the
-VF SQ (TX) buffers and HWC_INIT_DATA_MAX_REQUEST (stored in
-hwc->max_req_msg_size) sizes the VF RQ (RX) buffers (named from the PF's
-perspective). Patch 4 preserves that exact mapping, normalizes omitted
-(zero) PF values to the 4 KiB bootstrap defaults, and enforces the
-PF-advertised limits rather than overriding smaller PF-reported values.
+Agreed -- the comment and commit message overstated what the added
+synchronize_rcu() covers. If mana_gd_deregister_irq() returns early
+without unlinking the EQ (for example, in the pre-existing
+mana_gd_query_max_resources() failure path when num_msix_usable becomes
+0), a grace period before teardown cannot prevent a later interrupt on
+the still-linked EQ from reaching freed memory.
 
-In v17, we also add a minimum-size guard in mana_ib_gd_create_dma_region()
-against a PF-reported max_req_msg_size smaller than a single-page
-CREATE_DMA_REGION or ADD_DMA_REGION_PAGES request header so an
-unexpectedly small PF limit returns -EINVAL instead of underflowing
-unsigned arithmetic.
+In v17, we will tighten the comment and commit message to state only
+what the grace period guarantees (draining EQ completion and throttle
+readers after unpublishing gc->cq_table and detaching the HWC CQ), and
+collapse teardown into a single synchronize_rcu() by having
+mana_gd_deregister_eq_irq() report whether it already waited for an RCU
+grace period (running a fallback synchronize_rcu() only if it did not).
+The pre-existing num_msix_usable == 0 teardown bug is outside this
+series and will be addressed separately.
 
-> The commit message describes this as hardening for the new reinit path.
-> The issues it fixes also exist in the current depth-1 bootstrap path,
-> which runs on every probe and resume. Would it make sense to split these
-> fixes out with Fixes: tags so they can go to stable?
+> Does teardown actually run in the timeout case?
 
-These checks (doorbell validation, hwc_init_in_progress gating, and
-deferred HWC EQ IRQ registration) are tightly coupled to the multi-phase
-teardown and reinitialization lifecycle introduced in Patch 4. We are
-keeping them in net-next as part of this commit rather than splitting
-out separate net backports.
+Keeping hwc->setup_active set when mana_smc_read_response() times out or
+sees an invalid header is intentional. If the PF remains wedged,
+teardown does pay an extra SMC poll wait, which we will note in the
+commit message in v17. If the PF finishes processing a delayed
+ESTABLISH_HWC and releases the SMC aperture before or during teardown,
+however, attempting DESTROY_HWC gives the PF a chance to cleanly tear
+down the HWC instead of skipping teardown silently.
 
-> This isn't a bug introduced by this patch, but this patch makes it much
-> easier to hit. When mana_smc_teardown_hwc() fails, does
-> mana_hwc_teardown_queues() still free the ring memory the device may
-> still be using?
+As noted, freeing the DMA rings after a failed DESTROY_HWC is
+pre-existing driver behavior; changing that broader teardown/DMA
+retention policy is out of scope for this series and will be considered
+separately.
 
-As noted, freeing HWC DMA rings when mana_smc_teardown_hwc() fails is
-pre-existing upstream behavior in mana_hwc_destroy_channel(). In
-mana_hwc_rebuild_channel(), if mana_hwc_teardown_queues() returns an
-error from mana_smc_teardown_hwc(), rebuild aborts immediately instead
-of re-establishing on top of a failed teardown, and clearing
-setup_active intentionally avoids running a second 20-40 second SMC
-teardown timeout on the unwind path. Designing a safe DMA-retention
-policy for failed DESTROY_HWC teardown across probe, remove, resume, and
-reinit is broader pre-existing work that we leave out of scope for this
-series and will consider separately.
+> Should this patch carry Fixes: tags?
+
+This patch prepares HWC ownership tracking and teardown ordering for the
+net-next concurrent-HWC and dynamic-depth reinitialization series rather
+than targeting net/stable as separate standalone backports. Keeping it
+intact in net-next avoids splitting tightly coupled prerequisites.
 
 Regards,
 Wei
