@@ -1,132 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797546989;
-	b=fJSdJ8KclTYtH4nh/Ox6q5Y+XaHKXejf/d05JJMwrJgYXtVlLvdqg/2wqfQeuUYdmNel
-	 /H37gasTsfUqIg6wbVNxF4nZ8ak/HKzKxcTYViRp5NMgU8Mm3e50lCRFcsG8QpsZ3bnGY
-	 ALATNzb4PkHaKfx3Rkf92u0DBMyBHUXmMJOUbtXUs4lo3YOY4PK9jWaYN+rEKss/rrPZr
-	 Nu653TnuGmkUVAFrTN+zT257ds9B2x8p8Pd0AX96w9/5Yn23feSuTQayCEviOnniv4nzd
-	 cq+Im28uWHK5unOheWmcimAPiFuMwzB/UNUlWAr3L+ojpUcSo+/Kgqx7kBZLiJDcg8Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797546989;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=MXnV81NPhLoMSU0Jv6m60M3/h6cvI0ze8GXNEdNzhvE=;
-	b=p5fVr8f8J2HgnnDKMpWF9LTfggV0qWKRPo0L7eozeSRp9+aO3gnjsGuLqlEzfIK29zSq
-	 HsavDLpztBVvsN/hp9RUujGHR9UmcHvmDZ6+7hdWd3Y3PdiL3DfBlir2ktOca1NXzZBVq
-	 XopQd6NGSt+nwhXSUQO+9uMZlOOEIuJhRwfnNCBs5FhvFem/poZn2dZPYhHpd2YuofuSZ
-	 y2CpEbHGzJUqJ+xSwDjz3gMni/XxDVrSwTLjHuXdroRky1UqcljK0UBZIOEVcY2RWpevn
-	 BVX3gfhcQn5oJdH6yXcg+um9X2Whzlfe28aDu8WqIZ4w8fS7JP57hkjyfCPUqDwPFJA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VNm9InSh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797547472;
+	b=gpfItptFM9rKIXoBsaTv80Af0EEv0Mw0iG2mXpjMoHGjESI7dc8KGxqqhk5A5/Ov8ThM
+	 gFAzYEZECjyiq0aZ8KzMU2GDPSXNVukfZVuieDIwsHw0P1Q3ehGZB5TDZ5FG4r82mLdIX
+	 iOFXgk9HPEjXdMTl1Zy8Lo23migQBc/EsZuTx0R2KmOQoxvfZCqHCsdTM6r3/Fwapf0Px
+	 BJI9U4UbdIKLzGHMaDPDMxg7cGGz9h3NQAlQ+OgDNwwMX4VAxVpW87inlICxyHaPIe/Dn
+	 MQXG9nhCbBeHrzwNAU3OA2mV17F3TeGI9+803YbIfebsWew+zeN/kLaeXYy6/4Ud3fg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797547472;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=9uZwWdnqRJHTZ/g+gEtm0VREs4o8X0rnL0i213ZccjY=;
+	b=3Rkxm/geLEJbr682UQ9FHD1jO4jpnRYSpUOM3lV9h7hil4aNKKfRDHSgAUkf1tzGBnFC
+	 RJWjP3H4i374zzs7lDjSCx+HOm2Xpi2Ht8QwVrXJZxP0nAVT6HmYWqplqZmna0fzAS0f3
+	 Vsl7L/GNK7PFUFAhMWoP1vZrE2FGtJPiBBfJxiD51tmzwGNWTF7eMJsG42W3Wvf8TXe0e
+	 7DwJe8hd4/vrij8/S/9mce6L7kLL5oTiuxKfqrd8cIO7hjsj6Asa/tlb/nv6XuEKC8X9I
+	 mo4DvSyGbVsUJHrBudN4Ym0rOIdTVQBeP3jmt8uriFUmyqHqBdoj1AO5JXYKjUwLBYw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cloudflare.com;
+	spf=pass smtp.mailfrom=cloudflare.com;
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=VoJ1B7RC;
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDE8A606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 22:36:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDE8A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD4E7606A323
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 22:44:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD4E7606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VNm9InSh
+	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=VoJ1B7RC
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso1685818a12.2
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 14:44:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797546989; x=1829082989;
-  h=message-id:date:subject:to:references:from:in-reply-to:
-   content-transfer-encoding:mime-version;
-  bh=MXnV81NPhLoMSU0Jv6m60M3/h6cvI0ze8GXNEdNzhvE=;
-  b=VNm9InShCkgEkTKruNOeWU6brmvEMguLw40XeVv98x39J+xPrVNzJ/fn
-   H2owX6h6yX4mi4RMJG6bNH1WfMxQwIpt4mvU8RqhJmoZYjoLbDVYGsXzu
-   Yxtwxf2hojo1Qx4ug9PWvVQz0hU3lwlUFpOe8y+0mgdVzR/6UYai55tSe
-   oGnVke2dIkZxCn4bSqtHfbA61yo7h7tWFU4OnMspTiufd0JnE/e8lIH4m
-   YqBxPRHhU+h0lhRhA7yLl0x9JBFXMArwhLel7xUcRmOVS/q4e4eptP8wL
-   uZ320+VMI5uLvvFi5qne7Q3o2v1z8VfVbeLfumoJWNvIQtNsedrTzLfgl
-   g==;
-X-CSE-ConnectionGUID: MISzzkjrQ5evsNf/rsVhgw==
-X-CSE-MsgGUID: F3Ak67Z6Ru2aizxvBXKaLw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6698778"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6698778"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 14:36:29 -0800
-X-CSE-ConnectionGUID: jcUkgnzpTpGz/J75zczmjA==
-X-CSE-MsgGUID: JISMqRs0SZ2DEKkrivlemw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17697359"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
-  by orviesa008.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 14:36:28 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 14:36:27 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 14:36:27 -0800
-Received: from DM1PR04CU001.outbound.protection.outlook.com (52.101.61.68) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 14:36:28 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PpfQxx5nU62lqdxNwpiS7Qz8h7D1Eizl41BRpkDvqnp42uL8uScIpt4sv60Nw5GLg3plywWNdVceViOvggDoq/9rJctB0mx/EnEcFtGOgSdBV0eSIAC1gjGfr+Efgh1yDNkhQWltF67UJJO7TmevX5vJj9tJeZkdhNScKAohhRigSqXE/iwcOcL2vT/72tk7cXNwBTmu66RiC5EsAHLcRCpOMLP88/xEQqxuYGeD0hpox7uwK2Dc8akRtKju5MyB0wynfX3XlopnH10aax+0rS1aM+LaOtfrzgH44ePF+IG05GD6yTS0jSfLhomGz/A/+rfpTAAd/BRETwKR/NBjJg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MXnV81NPhLoMSU0Jv6m60M3/h6cvI0ze8GXNEdNzhvE=;
- b=npbYZCySR1B5fPIQnCJfOOdtWSvY5pc6kUhGFeF+2JgPHjADK51Y7J63+wJsxiYbBZD3tu8/dshjVZ+TOMGlgYatQL8dqrd3bNYUSPdtjoMy2uulYfFBhP8Kpxa8+AfhfnR5bXZqUa1eRnaKajYk7UaXcJYiip5wKYwyxGK1b0yUcY7CmQlpMvaEEO0GpJ7TX+ybRaJwhL0N1e/d3B8upnE+BzpE2A1uERWUNh5veInqs2KUC5YGDJ1uc5JbviTJAGEn5y0rJTd4Utf3wWSnlf2K9Oczf3HBVEDvShrKKUxPXV/xskZ9YjZiYRsXAoeiU4kJZkta0FjYtjbNp6YCsw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from PH0PR11MB7710.namprd11.prod.outlook.com (2603:10b6:510:298::9)
- by SAWPR11MB9709.namprd11.prod.outlook.com (2603:10b6:806:4ca::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 17 Dec
- 2026 22:36:25 +0000
-Received: from PH0PR11MB7710.namprd11.prod.outlook.com
- ([fe80::dc6:ac78:d884:137b]) by PH0PR11MB7710.namprd11.prod.outlook.com
- ([fe80::dc6:ac78:d884:137b%3]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
- 22:36:25 +0000
-Message-ID: <6a8e0452-d4d7-4276-8b2f-c03e0ff0766f@intel.com>
-Date: Thu, 17 Dec 2026 14:36:23 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] ice: Reject short IEEE App TLV before the length
- subtraction
-To: lirongqing <lirongqing@baidu.com>, Przemek Kitszel
-	<przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S
- . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
- Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	<intel-wired-lan@lists.osuosl.org>, <netdev@vger.kernel.org>
-References: <20261212042640.1706-1-lirongqing@baidu.com>
-Content-Language: en-US
-From: Tony Nguyen <anthony.l.nguyen@intel.com>
-In-Reply-To: <20261212042640.1706-1-lirongqing@baidu.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MW4PR04CA0163.namprd04.prod.outlook.com
- (2603:10b6:303:85::18) To PH0PR11MB7710.namprd11.prod.outlook.com
- (2603:10b6:510:298::9)
+        d=cloudflare.com; s=google09082023; t=1797547470; x=1798152270; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9uZwWdnqRJHTZ/g+gEtm0VREs4o8X0rnL0i213ZccjY=;
+        b=VoJ1B7RCFdZtsAxxXPMu4KPC1FpWIPknab0VYGYFIz8HO2IkhhN6QbC5+g8SqsUBh1
+         ZY9sHO+R5YXL+f0g1krVy4VunoxnxHfTObVZmiXkJZ31QRcmjTAX46VrGMG9k5Ir7Ivq
+         hQ8Yt0yxegmsugjOj8GIjTGEjNE8J+W4ZiyTJfmaNwyJDKdrsMlxIjbiPn7FTZMY5tr/
+         mdiaHxljhJQDG7SdM8TbMVYfKulnh/E0QAjbuLsQ2l/zWKuBn5TiNcViMRM51ZUnh+g9
+         sjfbGN38aB8UXUm86U1sXk3ymEc7GinCyPWC/SJCwqooxPdhfmIOQrQ1JkUIu1EUdAOq
+         x7GA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797547470; x=1798152270;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9uZwWdnqRJHTZ/g+gEtm0VREs4o8X0rnL0i213ZccjY=;
+        b=L6c7eOjNUyLz1IJx+E4uhEUSxOmElejSvBqZ1e8kF5WOAPpzWXDpMYV9BG6yzKFe3g
+         OxSmRztdlZG45gr16r0LNIOFPn/0rnzS3xkMmdhY4vP6aDUdUxpw14uyTmiFI4O9QbwP
+         plqJsVgcsE0jfmBIxHit5f3yad38NLBxU7uwX2IidHLci/uWTLuP+sG1r/QSX/4AxzR7
+         CbxhlR63QAHdhhG9KQfo62PHojVAYOncb1EC15/JHJwS+q3a/9kd/iLW4tiVaoPBhBFN
+         jS+7v19fdTDVQRN+usW6rYIkubMU4m4Rs+0DXa8JvnHIafbYCg2bHtmV/jh//Vu0Hz3R
+         L3/w==
+X-Gm-Message-State: AB4q+uFY0HOckdXSEaRZZgPvUB9Hj67XTuPSYgRw/1XjXYC26pMvZbfs
+	iutIeoeUc+Hv+HXfnQwnTeZPCE1vwSJDN8PHn+G3iz72VHQsvhI3oD9JXZNLJ66pNx8L36PGPWm
+	WSD40Ko0=
+X-Gm-Gg: AZFdTZc8wLxoAh3+j4VuE3vwtXAvmpxHh/ogbPSJCdw7S4f4FCnhb9Zg/0sghbz7mCF
+	PA1ZfmfQcQ4HPss9MCmi57JmyjTecZn9D3HbuofFjNHxscTkw9FOCPGcDk3mWhT6y5RnhH+xXeO
+	SPrb7I05t1uFNiqnhukw+mBBp7+uVxMNm0G87kvW65JeUOU0umQ9chBx2gOC/1GgS9938d+Hxnb
+	6NeMC2yZ9FjrSV6/P/ocIZktg0PuKlbQDsZJ/uIpsrXJGwim/TxhLr1FKJ+m7X3xvvA/Ha5mEUc
+	s1sJAgJx4K+MtXUxjLiQB10zqFH5dBa54zPfHRe4jWD1nYJEpk4hDpGqiBt1T+Xv5RxchdfQ6bc
+	Zmm2zZadGYKCh9kcL6EmYpBBlUx/CwNmTpzCgbHuzZi9Cbiql2pNtABe2gmwMI3saFxWxYYzVH5
+	ajSA91JbiD5Ptys1Tn/+El5JtFVJgHk4lkdWWM8W2pN6LI4PHO2HFgxyTMTQCFYplUK8bUz0gfq
+	LQvc2rrsFKOXBAI9wFVaS5HkjR66mq8O8Ed3Lf0oUSRH4FbLqzbckDmfUXI9mshKaxWb1ANNBK/
+	bEFJT/FZJTmjEUzmdeqdf+OS93QhAY0wd/nAEdcGRM+WD19pApVuKEpYBdqDOSVZeZl8+g==
+X-Received: by 2002:a05:6402:4598:b0:6ba:860b:b544 with SMTP id 4fb4d7f45d1cf-6cb345d4276mr1964282a12.15.1797547470344;
+        Thu, 17 Dec 2026 14:44:30 -0800 (PST)
+Received: from L9JK9NPFH9 ([2a09:bac6:37ad:1e5a::306:a])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8036260e9sm3368558a12.4.2026.12.17.14.44.28
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 17 Dec 2026 14:44:29 -0800 (PST)
+From: Tianyi Gao <tianyi@cloudflare.com>
+To: netdev@vger.kernel.org,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Eric Dumazet <edumazet@kernel.org>
+Cc: Willem de Bruijn <willemb@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Bryon Fryer <bryon@fryer.io>,
+	linux-kselftest@vger.kernel.org,
+	bpf@vger.kernel.org,
+	kernel-team@cloudflare.com,
+	tianyi.gao@linux.dev,
+	Tianyi Gao <tianyi@cloudflare.com>
+Subject: [PATCH net-next 0/2] veth: use the peer's NAPI for TCP and forwarded skbs
+Date: Thu, 17 Dec 2026 22:44:13 +0000
+Message-ID: <20261217224415.51884-1-tianyi@cloudflare.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -136,104 +110,141 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH0PR11MB7710:EE_|SAWPR11MB9709:EE_
-X-MS-Office365-Filtering-Correlation-Id: f89f6958-a351-4915-a664-08df5c8e2ef3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|22082099003|18002099003|261102123227099003|10067099003|56012099006|261028144727099003|261009223027099003|261022105027099003|261021121427099003|6133799003|11063799006|261022075727099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: Q5BOMTa4lIhxdlmM9iiWFXQ7YIr4reABMlt17+EaWRGXp9ey/THIk5JQ2KhTRoX5hCe/2tXrFzA7R3Z9V7L+bR/azdtFxsJdaBQol6dtvDa4nD2vmBUhnvoMNvQfzI5ukouSmell3hq5HmgM5aSVKYJMvAvkSX/2cYM3wTC3s+UphOY3q1YFcBJgBpypYFBP2Uv3w4GgEi1Y6Y0qsjJvJrI7eoM6a9eSKwnIefzQgQnEovZOz4FHHLqfc46KFb5w+CzLlUUtMXi7nImptHSzc3aHaBu61NdKot3uxOj86XWfNyOMzt8pyrhsa03+xRkWv0Hwf/g7qpf4P1KBwVgN56eT5WDfdWstKg2Y8tWO8cQiWkQ0ZthglH9U7lcHnx5jfA9oFHZYG+Wb57iwmsBmNBeodKMvWjZxlXZjXJFsB/r0GKVRfc+G+oaCyZb42eZNF9Zr53rymOHGf4ljCBuTHeS8p2Gu785rJrlEb9PoXXb0dkyTRcjoTZa81cVCG3umMdkBfOrnu7+Gwap93/CzcEgLIe4N1CCXdhsLB06oNywdaz/v1OtZJvC607Uq9qiR/6WcXCNqJ/PlZMwBCnNsI82U7FcA2vepH3WssYryDa6Q1PiQIdVbEUq1UKYe1uYfbO1N1HGV4BiAq8Bwow8ZKEqWuEF8co8h5XlGRJWpjHY=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0PR11MB7710.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(22082099003)(18002099003)(261102123227099003)(10067099003)(56012099006)(261028144727099003)(261009223027099003)(261022105027099003)(261021121427099003)(6133799003)(11063799006)(261022075727099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?eHFsWXphbWhraWRmbnYxbkZaSGwrdFhyb1p6b0ZaWnZJdE9CaWR2RmlSQTdW?=
- =?utf-8?B?YjVSVFdyd1VzbFNqVkdqb1MvSnZLZElZL0JKU3p0THQzNGEreG4zelpqcWo4?=
- =?utf-8?B?OTJKdTExTnJiTzRiUjA3YjFrQ2hqTFFndm1EV3ZNYlVPVWQrVUdoUlVIVkVX?=
- =?utf-8?B?M1lNdERrcmFxK2lZbXBja0hxVkJ0TEtjcmkxTHk3NngwNzBQMCtvMXBWcVlq?=
- =?utf-8?B?L2s2VG9Ebk9pcjY4MlZWV1hMLzdpYVN1YlJTS0o5N3dhZERGdDV4NWV5aEU2?=
- =?utf-8?B?eXN1KzlLaUhrQ2ptTm43WGhHYzF4eGxneFUyQzUxN1dzclRUN3BRSHRHVU41?=
- =?utf-8?B?L0dqNzZRTUJpT1FNN2w5NHU2V3VjajljUExrWUp5a3djQWZQMzR4eVNVdm9F?=
- =?utf-8?B?M1N2K2R3QWhpUEZPa2swNXduR0E3RXBTRVFSSGR5b1VLaG5LSTFkVVE3R21T?=
- =?utf-8?B?WXhOWWlXTkdJTjRDYzdkWEpYQzNxZjhvNDN2OU9sUlJJWDVDeXl4MkFDcGRq?=
- =?utf-8?B?eVQzeG9KWFRua3RPQnpNSjZSM2FSb1hUSXRwUGNlMzFpL2FpTXcrb0xSY2RV?=
- =?utf-8?B?c0FoUVl3blB3anJwODd1dFlQQzRMam1uTDJOTGpmUllwY1EvNHhaZjVFaEtN?=
- =?utf-8?B?R1E4d1FUZm9qSzU3NnFPWldiWW12K1YxOXAvWEFyUHA3T2F1eVpjaXU2UjFk?=
- =?utf-8?B?dHNaeWQ1a2ZwNGZKV2hqb2VWV3hvZ1VSSHRqME51djUzK0p1WThjN3BZeUds?=
- =?utf-8?B?L3NoclZ1cnVKKzVYRVlLOVhUclFreFBGbkZYRC9aeXhRbXNmKzNPMm1jQ3V0?=
- =?utf-8?B?R0dWSHozWnVKQm9qNDBwbW0yVlFOM0lHQnNKMFFOdlJyWHd5eCtFK0FrZitY?=
- =?utf-8?B?RGpnbjNOaHJ5L21Zekwva0M2RWFvcGhtdUZOYUdGeCtJS0QxaEJnM3pJaEZQ?=
- =?utf-8?B?RmEyelZVUjlDeGk1SnhacHIrMjBDSTRFLzJKaDMyVThUdlZVT0ZFQnowMnh1?=
- =?utf-8?B?WmZiS0pRNElmd3ZRcisvcVYwVU94d2Qwd01BRDFIM1pQZVUwVGVSSndRMEFK?=
- =?utf-8?B?QlNKM0RqUXl6UXZJZVZUL1IvNGVYdmVCWkNkMVV5d3BzSGM3ZHFDWG16VVUv?=
- =?utf-8?B?Y2tUYUtDYjMxd1dtQjgyalZBM1EyUWx6cjdSMWFhQnVZVGdLZVJJL2Y0QVJY?=
- =?utf-8?B?dGprbWVOQ05FOElKU1R6Y0VsTWxhdVk4UkVZWWNBbVMrUG5ydEZSMzdoNGVC?=
- =?utf-8?B?ZDd2LzdLR05QZUtjaHJXWkdXRlJTSzA2bVdSRWFQWWtUNkcwdU5jWlNFd0NX?=
- =?utf-8?B?V1NlSjBSRUpuamY0NlRlYlhXck1FaTVwcko3eFhKME4yYlJkSWFwVDR4ZXEy?=
- =?utf-8?B?RE91UWx0TUN5OGRuVnBvN1FRMnFEdVpPL2VJbmhoVHAvTmdiOXJqZGhXd0J3?=
- =?utf-8?B?eXBIUnZpQ0diWTZ0ZFVnaXRuV3d6MVFlNitQL0NBZkRLanU2SzIvMGtySHpU?=
- =?utf-8?B?Rm45ejFRL0VuQ2J2Uklodno0eXR1SGtGdktBNFFFaDEvT0RxUXJpVVQrYVlI?=
- =?utf-8?B?elBrMGFRQW5JSVdtRjRLL1BVQVljRDJSTTloNUI5YURQaWdWbnpSU2RqZjBH?=
- =?utf-8?B?UzJMSDl1R3hhSVk1akU2OUZJWDRVVUhxRlAxM0FhZzhLNlZkYVlBazF6WXo1?=
- =?utf-8?B?QVJwdXRScVZZY3NBOHh3a05hbTN4SktWWEd4RTltSXBjVmd3SGMyQTBqS0V3?=
- =?utf-8?B?T09pYS95dnh3MVBIZEtaQW5mamJPdCszOHJOR1RuRXk5d3ZzaHdUT1dFbW8v?=
- =?utf-8?B?OFVoZDVzMlFIYW9xbjBKNEpOUm9mRUM4NmlQcXRUNURIbGxjN3g0amNMU04w?=
- =?utf-8?B?RE9iMlpBNHYyMUs1SU4xUjlBc2thMVFxN0lrYnhlZmVXR3JlMG13REI1M0FV?=
- =?utf-8?B?eHVielZobW9YMTRXd0YrZVVja2VRemhlK0N1bFFMYmhWWGVmR1d6T01MaGxn?=
- =?utf-8?B?Z0poZ0dkOGhqOWdad3kvZGdXeG9sUU1Dam42aVZtb0dES3BjcWVjR09EY09t?=
- =?utf-8?B?WkFxSGYwYTJoY0VlRENlOVlZUkQyMUZseVVPWFpIR0tTZ0tvbDlsL3F5c0xR?=
- =?utf-8?B?YWZVVjZZYTg3R095MktUSW9mS2JQY2g5M1ZJVWJWaDlkOENwRXlQeFlXUG41?=
- =?utf-8?B?ZyswVjR5Vmt6Zk41RjhJWi9PUEdYTFFONCsrc1oxOStuTmNWSHBXclBsZ2pF?=
- =?utf-8?B?ZmQ1ZWFlU2lVS0NmbW1OL3E3NmszdzcycnlheTNPeHhRRTFYWTFabW9ySVRW?=
- =?utf-8?B?YUlhckZJcnpGdGtXWkNkc1pDYVZhTS80OHlHb2dIdnY3WENTVllhdEszWVhX?=
- =?utf-8?Q?+z6Bd/CXaG2PvK0E=3D?=
-X-Exchange-RoutingPolicyChecked: me7sDw/G9uXNePyLk+hNpmPLnh+ewhSLhxgYcoK0w+HXFtJ1sqGOiVA3j5KVyyufjSNWUAgNGccjmyyaeuV9D+YnlCY+BlJzGVp/8Cx7AAsocQjDeX/j3MfESQd2IvOL53Aw2eFHO4ntvvlHmC/rFEiLVAxE1Vbpu61GjeS8Ad5/vTQck3ztFBCgSXYNBHXShiyiz63lJUa79p2emuxCxIoajiU6LGbof2I97uLbSu9/VJ3PpJ9zMqXg4Icp9hZiwLvysoQuRDYZYxT2ZoWxepuk7bbOfWaoIk4C+KaztQ3esuuAN8oh5vPjgZcmPluoP1LoPv6O9wkmZUwojZnGGw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: f89f6958-a351-4915-a664-08df5c8e2ef3
-X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB7710.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 22:36:25.5442
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: yLxD4Pj1rN1z0Y5FfNdmczIi6QHR9hfk58EPHvfQWj544NhV/Y/axfSSrbtcevmJ2q4VGcCSLcRDtHkjiT0Vo/+xnqPN/Nn2X7WnmzlYy2A=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SAWPR11MB9709
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
+
+Enabling GRO on a veth device enables NAPI on its RX queues, but not
+all skbs sent by the peer go through it. 47e550e0105b ("veth: refine
+napi usage") [1] added a check in veth_xmit() to avoid the GRO
+overhead. For skbs that GRO is unlikely to aggregate, the check skips
+the NAPI and uses the backlog of the sending CPU. With GRO enabled on
+veth1, the check on veth0 picks the path as follows:
+
+                                              TSO off on    TSO on on
+                                              veth0, or XDP veth0 (the
+  skb                       destructor        on veth1      default)
+  local TCP data            tcp_wfree         NAPI          backlog
+  local TCP pure ACK        __sock_wfree      NAPI          backlog
+  TCP SYN-ACK               sock_edemux       NAPI          backlog
+  TCP SYN-ACK, syncookie    none              NAPI          backlog
+  IPv6 TCP RST, no socket   none              NAPI          backlog
+  AF_XDP in copy mode       xsk_destruct_skb  NAPI          backlog
+  ARP                       none              NAPI          backlog
+  forwarded skbs            none              NAPI          backlog
+  local UDP and ICMP        sock_wfree        NAPI          NAPI (*)
+  local SCTP                sock_wfree        NAPI          NAPI (*)
+  AF_PACKET                 sock_wfree        NAPI          NAPI (*)
+  IPv6 neighbour discovery  sock_wfree        NAPI          NAPI (*)
+  IPv4 TCP RST, no socket   sock_wfree        NAPI          NAPI (*)
+  TCP Fast Open SYN-ACK     sock_wfree        NAPI          NAPI (*)
+
+  (*) only with UDP GRO forwarding or fraglist GRO on veth1,
+      else backlog
+
+The table above shows how complex the path choice is. It also brings
+other problems:
+
+  1. Maintenance. The path is chosen by skb->destructor, which other
+     subsystems own. An unrelated change there can silently move
+     traffic to the other path. The three SYN-ACK rows and the two TCP
+     RST rows show that even one packet type does not take one path.
+
+  2. Threaded NAPI. Since c6d21717a602 ("veth: link RX queues to their
+     NAPI instances") [2], user space can find the NAPI thread of each
+     RX queue and pin it. Skbs on the backlog are still processed on
+     the sending CPU.
+
+  3. Qdisc backpressure. Since dc82a33297fc ("veth: apply qdisc
+     backpressure on full ptr_ring to reduce TX drops") [3], a full
+     ptr_ring stops the TX queue, so a qdisc on veth0 can hold packets.
+     Skbs on the backlog never stop the TX queue. The qdisc never queues
+     them, and they are dropped once the backlog is full.
+
+  4. Reordering. A flow can move between the two paths. For example, a
+     TCP Fast Open SYN-ACK is owned by sock_wfree and can take the
+     ptr_ring, while the data of the same connection takes the backlog.
+
+Patch 1 removes the check. If the peer's RX queue has a NAPI, every
+skb goes through it, as already happens when XDP is attached.
+Patch 2 is a selftest that checks that TCP skbs go through the peer
+NAPI, with and without threaded NAPI.
+
+We have done extensive benchmarking. Two cases below show the effect,
+one with threaded NAPI and one without. Each number is the median of
+five runs. The scripts and raw results are in [4].
+
+The first case shows the gain with threaded NAPI. One sender sends one
+TCP flow to each of one, two, four or eight receivers over veth. Each
+receiver has its own namespace, veth pair and core. The core runs the
+receiver's server and its veth1 NAPI thread. With TSO on veth0 and
+before patch 1, the receive path of every receiver runs on the sending
+core. After it, the receive path runs in the NAPI threads on the
+receiver cores. The table gives the throughput and the busy time of one
+receiver core. The sending core is 100% busy in every run.
+
+                Gbit/s                     receiver core
+  receivers  TSO off  TSO on  TSO on    TSO off  TSO on  TSO on
+             before   before  after     before   before  after
+  1          10.4     21.3    22.0      97.2%    69.6%   86.2%
+  2          10.1     21.2    23.7      48.4%    35.0%   45.2%
+  4          9.9      20.8    25.6      24.2%    17.6%   23.4%
+  8          9.8      20.7    29.2      12.1%    8.8%    11.9%
+
+The patched throughput grows with the number of receivers, while stock
+stays near 21 Gbit/s, the limit of the sending core. Turning TSO off
+also puts the skbs on the NAPI threads, but halves the throughput.
+Without threaded NAPI, this series with TSO on lowers the throughput by
+about 4% compared to stock, because local TCP skbs now go through the
+NAPI poll and GRO.
+
+The second case shows the gain without threaded NAPI. One TCP flow
+arrives over FOU (IPv4 in UDP) in MTU-sized packets. No FOU socket
+exists, so GRO does not merge them. A tc program decapsulates the
+packets and redirects them to veth0 of a pair with GRO on veth1. With
+TSO on veth0 and before patch 1, the segments go to the backlog one by
+one, without GRO. After it, GRO on veth1 merges them before the TCP
+stack. The table gives the throughput, the number of segments that GRO
+merges into one skb, and the busy time of the receiver core. The sending
+core is 100% busy in every run.
+
+                               TSO off  TSO on  TSO on
+                               before   before  after
+  Gbit/s                       7.1      4.3     7.1
+  segments per skb after GRO   23.3     1.0     23.3
+  receiver core                35.0%    57.1%   35.4%
+
+Patch 1 raises the throughput from 4.3 to 7.1 Gbit/s. The sending core
+no longer runs the TCP receive path once per segment, and the receiver
+core drops from 57% to 35% busy.
+
+On a stock kernel, turning TSO off on veth0 also gives this gain. But
+then the throughput of the first case drops by more than 50%. With
+patch 1, we are able to keep TSO on and get near-optimal performance in
+both cases.
+
+With patch 1, an encapsulated TSO skb also goes through the peer's GRO.
+If the peer's namespace has a UDP tunnel socket, GRO leaves
+skb->transport_header on the inner header. A bridge can then forward the
+skb to a NIC with that header. Tunnel GRO already does this today. Bryon
+Fryer's series [5] fixes this in udp_gro_complete(). Its review
+suggested extending the fix to cover skbs that GRO does not merge.
+Locally sent encapsulated TSO skbs are among them.
+
+Link: https://lore.kernel.org/all/cover.1617965243.git.pabeni@redhat.com/ [1]
+Link: https://lore.kernel.org/all/20261115193531.57679-1-tianyi@cloudflare.com/ [2]
+Link: https://lore.kernel.org/all/174559294022.827981.1282809941662942189.stgit@firesoul/ [3]
+Link: https://github.com/breakertt/linux-upstream/tree/veth-threaded-napi-tso-v1 [4]
+Link: https://lore.kernel.org/all/20261112030708.1915665-1-bryon@fryer.io/ [5]
+
+Tianyi Gao (2):
+  veth: use the peer's NAPI for every skb
+  selftests: net: veth: test that TCP skbs go through the peer's NAPI
+
+ drivers/net/veth.c                  | 23 +-----------
+ tools/testing/selftests/net/veth.sh | 54 +++++++++++++++++++++++++++++
+ 2 files changed, 55 insertions(+), 22 deletions(-)
 
 
-
-On 12/11/2026 8:26 PM, lirongqing wrote:
-> From: Li RongQing <lirongqing@baidu.com>
-> 
-> ice_parse_ieee_app_tlv() subtracts the OUI subtype and reserved byte
-> from the u16 TLV length without checking it first. A malformed APP TLV
-> shorter than 5 bytes underflows len to almost 65535, and the parse loop
-> then reads buf[offset + 2] far beyond the LLDP MIB buffer.
-> 
-> Return with no apps parsed when the TLV is too short.  Found by code
-> inspection and only compile-tested.
-> 
-> Fixes: 0ebd3ff13cca ("ice: Add code for DCB initialization part 2/4")
-> Signed-off-by: Li RongQing <lirongqing@baidu.com>
-
-Acked-by: Tony Nguyen <anthony.l.nguyen@intel.com>
-
-> ---
->   drivers/net/ethernet/intel/ice/ice_dcb.c | 5 +++++
->   1 file changed, 5 insertions(+)
-> 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_dcb.c b/drivers/net/ethernet/intel/ice/ice_dcb.c
-> index abea84f..e13527b 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_dcb.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_dcb.c
-> @@ -292,6 +292,11 @@ ice_parse_ieee_app_tlv(struct ice_lldp_org_tlv *tlv,
->   	/* Removing sizeof(ouisubtype) and reserved byte from len.
->   	 * Remaining len div 3 is number of APP TLVs.
->   	 */
-> +	if (len < sizeof(tlv->ouisubtype) + 1) {
-> +		dcbcfg->numapps = 0;
-> +		return;
-> +	}
-> +
->   	len -= (sizeof(tlv->ouisubtype) + 1);
->   
->   	/* Move offset to App Priority Table */
+base-commit: b7b7a42a794cd3db87b993dd6ae806271a039263
+-- 
+2.56.0
 
