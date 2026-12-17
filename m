@@ -1,101 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797502208;
-	b=fYJ+rKcOQ4gYg4XU+HhGdrWdxr5/CffvYAxqYILiAEQnMZIlIWcaixhwnU/koBEUXKXp
-	 yjEbITi8iRIqBoKO13ptdez3xVvcsStRguWHGF4lDfgc8WLMnpCFH/IGgJMViLj+ddVJG
-	 7LSfnGWGjAqri37EfjZAaLlnaAHQjaR2jtc9QUQd4xhWi9v1YSuaPbhK5cQo5v3J/+MGq
-	 pZAvmCvNtS0JhxYdVjtN0XFp0fnrh4sNL4qwKXLVaHfRzPTddad6sslpfw20smSaLiVzy
-	 +WtI3ZJLRifrkIsVkGUGhJBMSYANrRFITCWDGs8GnNb+Imn9tUehzY8Gzxd7xr1xnIg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502208;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Fr+NDKdrr1gyTycghawJ3Zg1s6Z6CJA7juO0VUUL3Xo=;
-	b=KlSKsZ4pZqyvxlethmxDAUKQxrEM87JlXN8gxYUHSi4+8CgsiHLrZEIva+T4X9YA5yp8
-	 2e1kx6UPPDWLj79cLbwqoRXzIX38B+RpmWuRFaRswV0ElGTxtMyZeIIbRt/1yUNTmFbhN
-	 6GvgK//6QJZS3S6WanPLv7YWf5oMWxQlOnYdJnHqId/XpkeGK13l73gUYzge5xi2ZXVOl
-	 l5JCvjCLsxB+MNyhrDmD2Hz/oJqQ1equyZkbCKLc/jwIsn2RfgZWPlCiiZSNtPvtviL3V
-	 JR1iyWCzKl+SpR7wWq/U/ZNPdnzT2Spj2ASzdp2X6P1ucAygsyAsFb2iZ8a9cnn6rjw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tccp6QC+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797502201;
+	b=N2R0TK+Wig1J2YoSstYNp3ZYIuDyJXISyGhwLCIyUmPBASTi5H3LB/elNm3VCnTydKTx
+	 +Zi2ry2FqTdsiThTFmfQEnGk1qfCCfLLUm4qa0HvNXO6wOKJMzbjEsohgFYxf2Z2NCGa2
+	 dPHvhYBLX10XpSKoXNpJldnbcSBzGAPpDWwPHyXLA1OO5kns6IK41edmmE5YWK9s9B2vA
+	 qX8IbJbLyhBQ0aA2f97ZMhC1wGSxSEY2bdnPdTxUQT2x+N4IHIU1lMdy5xu62b+cz6V5C
+	 Z0UQ/xyLN+UHgbF/w2LuBgB6pqCNntV61xNZquCIFgkbijsSOpk32rhTMcKkrt4sjeA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502201;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=3zWtGMZ1nMIOprF6oWCtRSvJby4BVJKLwxLkxXkckJE=;
+	b=hq3PSv01zgJbVFTjA06F8QvHcsFIT83H6W0odTFFNUUhKRrlCwZazWl0D62EZNdmyC6S
+	 UzHQ2vUOV3+n/HgJ9+k+F62zhGjIdLw0ITBOpRNwV7V6FAKPPNdBt+917D71pkzt0VUzS
+	 vmpQH0a0FJ3/zmjrYIR22yMp9Y0QmotTxeqqXAyscbfvmrjhmec7O3tRQagGxql6G/xo+
+	 iFuLWYhEC+W914tjpAwr+Wjm8vkEg+W8HcKfpiZpElMbcV8AmE4jdRAEaHdFUknfz/y10
+	 JU8RpbqkJvXjiK1QtyQxK53AA7j8XJLnC9KvmjaEgtOLgnCEvS1PLPxgthdRZN+Y6+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=gNmj5MDC;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C2FB606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:10:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C2FB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 381D3606A32C;
+	Thu, 17 Dec 2026 10:09:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 381D3606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tccp6QC+
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b315dd057bso3297747b3.1
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 02:10:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797502207; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pjNG8jY78nOZXYD52EQq6Zrs0ybjoP9y0vRwyhkwxx5xKTLhHgQa7e3UjMX0vXi+wC
-         Sg+dm1MUoPJrJKusZeMQyQlnjMB2u8iBWE/cDIrmtpOs9430KkQi2Mi78BNzebLTj1fJ
-         Zq2zu0/xFXo1xgbYyLBEvPtzRgSd49G6x+ncAx5RjrLQA9SpG+2QgJTC5xlLpmA60hX/
-         haslnE+EfCqPDyZ8bfnO4eOPRZjBHcnFjAZJs6HpihSmJJeqJX9HTAibyWWSMpAQE8KX
-         Qcv22ad1dCrRb+gqxCYXS9EXgIdV4hvbW+2cyTX3CCBONipOEsYkTgSHkE0wkkVl4Hn7
-         cowQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Fr+NDKdrr1gyTycghawJ3Zg1s6Z6CJA7juO0VUUL3Xo=;
-        fh=KHyHVYAIZ8Nub9rzosULpJ5/CcdRHc0CVHgo134cvuU=;
-        b=OLYOm6QbO3iZrIAhHvTBLijQLgy8pn3gMlh+gJTARhKo7FpcMawnKFmDItq3SDdkGD
-         IuwzP/5K36jPnE9ymDR5/+APZuyysLOAikaKYN9nLHHJkiL5r8XYKz1lskTLxvjndJv5
-         RuOcuPDX/IIYfnNFP1kkl8cPT3bOFv+sZJLWIIQqiOgbTdBFZtartLFqRfJ5W7yP61V0
-         T+UZpoGaib6Zoum0U5XCAcg/JMKVDoxDwP2taQP116R0nXvYJ2U4lAXAi/TF+/mLNH6d
-         uAAjsSi6QjMoEHqr5DGGsl8Wu+Sx/3fGLVGtROPFUWHFwMeg5AA/aRSS13s1FZQvzrAh
-         /2BQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797502207; x=1798107007; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Fr+NDKdrr1gyTycghawJ3Zg1s6Z6CJA7juO0VUUL3Xo=;
-        b=Tccp6QC+1uxFkcvrJ54maPuokzqbJCqgGOooj4oZopRr05QRrK/FjP8QvzFBLiZOoN
-         oB/giblj8RmWM8A8F27ttGXXL0iCsfVFf0MJRuVfwKpG3H17vrULOgmpTiJSiMl+Ypfb
-         ltp69zm5Rj9E9fTWF8x2ovDbksWxWB5v/+AY0E5JCzrv0igHPYXDbk9225ILED+kgfnS
-         BfSi/Gf/tJtoeefjhUkQz29mmsCp+MRn75OO4mcVDq/nYgkSmgorULmx5ipiQFFH8p4J
-         gLky9eetw4aJoaZIucSVvk7Wik/bX3k1UBLuaO6lhNGB56HK+Ol42+3DbFp1+geXVCnp
-         8ZZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797502207; x=1798107007;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Fr+NDKdrr1gyTycghawJ3Zg1s6Z6CJA7juO0VUUL3Xo=;
-        b=MJzHDLf1i/kQvta7r+R7L8JJgxCW648Q2wO5EsRYoKw0LGDNw9h+dZWqBhX1qh9yJG
-         pQ/Q/WejM4YrMGS4a/bOtSgKd0FsB7k+EUIvYHGIJwm+C3UBPx4cIGe9HJp/T9cX7FyE
-         crtOCjZhT82Guv4U6i3Qa8DbD5031yS/ixh+WGYOSxy2DHQCioNPGyrWTy6xSVqdv4EG
-         SJEgnxh/Lr53SPMRNMWNvp49wb4yAAE8zcxqF+chQiGchtzezvlxwNIWXCGFv6gp91Uw
-         MinDp6SWOm1hzBITl2CGOe1MyetVGuam020oQtZfVtvxVR/o2poKoAFpEkdhWKyDZJxJ
-         Q15Q==
-X-Forwarded-Encrypted: i=1; AL+hErHLYUqKtvUISiLMclGidZ55ewwr8suvz8/uAoYbzTc4sESy25b9jfKXVLET2YjUJy3Wiw50L6o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGnt4d02ORE0AamADJi/IZ0m+V85Lr6pb+0kug8wOk5CgXXORU0
-	xEcAqxzrYpnmLwAiDApgMNnijfvGmBYIQQTZEa/uYuhC2IlUaT7tLg/XZzbeBJ2ChxhWPLSX+Ho
-	GqXJIYoZi36rWKBbd31+K+ps73inyHac=
-X-Gm-Gg: AZFdTZeN5Lo89iFHvFnG7JyGxerRjQAbN+XBElfoElaFJ7BWPZRSZGglt9TWcw86SZn
-	TB3mktj2bOe/jnRpZnyyxM/ur5pYx6rwKEWJ4OAi7FL1pbhoZwMdH/tiUnRV7zVZa26wYqbbbRk
-	bxqK7oEWB0acSyn7fwvUg1HfuVi+uHEsZfk9L+SV2N+4oPcvjiF3NqAsa0nHdbBOGG0dehM65jT
-	CTjDse3nahnqV2FzbQuS1l6Ymr5cuifgVO5urjVpQbzgjfTMUEUT73VRIDTUhcO/QwzsCaxCcke
-	lEHeetEGyvkajwztV0gHDOYAXDYp7phjyeJGXXJIcOr8CHobs/It7cycTlAd6g3wRyXqd5umYKS
-	tACaLCZdQyraz5Ay51i84R6lSk7Yu0+n5K1+IQWLD2GDcF47ZO0DmEejsqhmPqkLBMflJd7l1eq
-	j+0pm+yhNbl8B8pq4QXJnD5Zm5eehuLZEd3XKj
-X-Received: by 2002:a05:690c:e3e2:b0:8b4:deb1:4b19 with SMTP id
- 00721157ae682-8b7d88cfb15mr4296457b3.7.1797502206897; Thu, 17 Dec 2026
- 02:10:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=gNmj5MDC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1797502197; bh=7+OR+uKaqXmmJZFt7WxL4aQlJHbmm9Ehuwc5GOrqSe0=;
+	h=From:To:Cc:Subject:Date:From;
+	b=gNmj5MDCdGVejcKviVCyfdf0sGD65cK0UQ0Ei/00Dtmyv+k5/gE2HOe3ifOHKCHOr
+	 J2bAAcwwk1Xm6RCy3tyZYZ5VYMm1Nt21uPIlM2JMdbaMzknxS+2V+1qYOq75LVzk0Z
+	 4Sx/p6fcyqnOf1K+x9Rp0Oeuay5vOeOacL+nZ5tYqT4jggaJhJVfoeTIXjF2ZX3ZZE
+	 1M8CZ/cvL5+hYG0a33+EM652JM2WlgK/Xm0egK2Ih507xcjF3VuJjDse0r/ihfsF8v
+	 jjBnOuQovvt+/tQ8d/XKeUbV/iH/IupttKM2D4xNE1Wq46aTS6k6CRS7BIvqq165aA
+	 I6CZEXYT4fX1g==
+Received: from lnxos-dev.home (82-66-150-212.subs.proxad.net [82.66.150.212])
+	by rcs.proxad.net (Postfix) with ESMTPSA id 46D2544C007E;
+	Thu, 17 Dec 2026 11:09:57 +0100 (CET)
+From: Alexandre Cassen <acassen@corp.free.fr>
+To: Saeed Mahameed <saeedm@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Jianbo Liu <jianbol@nvidia.com>,
+	Donald Hunter <donald.hunter@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Shuah Khan <shuah@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	=?UTF-8?q?Asbj=C3=B8rn=20Sloth=20T=C3=B8nnesen?= <ast@fiberby.net>
+Subject: [PATCH net-next v6 0/7] tc flower: tunnel key partitioning for RX queue steering
+Date: Thu, 17 Dec 2026 11:09:44 +0100
+Message-ID: <20261217100953.1155893-1-acassen@corp.free.fr>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,111 +84,144 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207171102.3101477-1-bestswngs@gmail.com> <179683635216.3148.3502435503695202801@kernel.org>
- <willemb.2173878dbfddf@google.com> <CANgPUi19__NT_bkjWhDvHEcoxyNSf3529uoMjAGEdp9iW7bOCQ@mail.gmail.com>
- <CAAVpQUC_7Rcv+B5Z46aa-T+DB0ZhXcXM=fyv3U-aRTJmX8ws2Q@mail.gmail.com>
-In-Reply-To: <CAAVpQUC_7Rcv+B5Z46aa-T+DB0ZhXcXM=fyv3U-aRTJmX8ws2Q@mail.gmail.com>
-From: Weiming Shi <bestswngs@gmail.com>
-Date: Thu, 17 Dec 2026 18:09:29 +0800
-X-Gm-Features: Aa3M54pMsTnZ1MN4GIrw9jhXAmVYCOrllEsJSzrIavm7eiha-FtugwNVryNh22o
-Message-ID: <CANgPUi2uD9SnDWVg5d7=PL7FO0nBBr7yWkZm5tT5HeBt63wPtA@mail.gmail.com>
-Subject: Re: [PATCH net v3] net: move security_sk_clone() out of sock_copy()
-To: Kuniyuki Iwashima <kuniyu@google.com>
-Cc: Willem de Bruijn <willemb@google.com>, netdev-bot+sashiko@kernel.org, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
-	ncardwell@google.com, matttbe@kernel.org, martineau@kernel.org, 
-	geliang@kernel.org, marcelo.leitner@gmail.com, lucien.xin@gmail.com, 
-	netdev@vger.kernel.org, mptcp@lists.linux.dev, linux-sctp@vger.kernel.org, 
-	bpf@vger.kernel.org, co+c4bff1ab7d214997@bugs.sh, xmei5@asu.edu
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 9:42=E2=80=AFAM Kuniyuki Iwashima <kuniyu@google.co=
-m> wrote:
->
-> On Mon, Dec 14, 2026 at 8:35=E2=80=AFPM Weiming Shi <bestswngs@gmail.com>=
- wrote:
-> >
-> > On Tue, Dec 15, 2026 at 10:02=E2=80=AFAM Willem de Bruijn <willemb@goog=
-le.com> wrote:
-> > >
-> > > netdev-bot+sashiko@ wrote:
-> > > > Thank you for your contribution! Sashiko AI review found 1 potentia=
-l
-> > > > issue(s) to consider.
-> > > >
-> > > > Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
-> > > >
-> > > > If you believe none of the issues are legitimate, please reply to e=
-ach
-> > > > issue of Medium severity or higher and explain why the AI is wrong.
-> > > > If any of them are legitimate and you plan to respin, please let pa=
-tchwork
-> > > > know by including "pw-bot: cr" as a separate line at the end of you=
-r reply
-> > > > (one such reply per series is enough).
-> > > >
-> > > > - [High] The patch moves only the lsm/sk_clone_security call site.
-> > > >
-> > > > --
-> > > >
-> > > > net: move security_sk_clone() out of sock_copy()
-> > > >
-> > > > This patch takes the security_sk_clone() call out of sock_copy(). T=
-he
-> > > > call now happens once the new socket is initialized, in
-> > > > inet_csk_clone_lock(), mptcp_sk_clone_init() and sctp_clone_sock().=
- The
-> > > > goal is to stop a BPF LSM program from creating sk storage on a
-> > > > half-initialized clone, because sk_clone() later orphans that stora=
-ge.
-> > > >
-> > > > > diff --git a/net/core/sock.c b/net/core/sock.c
-> > > > > index 5ed63d2d8976f..71096e2700317 100644
-> > > > > --- a/net/core/sock.c
-> > > > > +++ b/net/core/sock.c
-> > > > > @@ -2262,7 +2262,6 @@ static void sock_copy(struct sock *nsk, con=
-st struct sock *osk)
-> > > > >
-> > > > >  #ifdef CONFIG_SECURITY_NETWORK
-> > > > >     nsk->sk_security =3D sptr;
-> > > > > -   security_sk_clone(osk, nsk);
-> > > > >  #endif
-> > > > >  }
-> > > >
-> > > > [Severity: High]
-> > > > This moves the sk_clone_security hook. Can the same use-after-free =
-still
-> > > > be reached through lsm/sk_alloc_security on the clone path?
-> > >
-> > > Please respond to or address the sashiko finding.
-> >
-> > Sorry for the late reply.
-> >
-> > In v2, Kuniyuki suggested dropping the sk_prot_alloc() changes and
-> > blocking bpf_sk_storage_get() from those hooks in the verifier instead:
-> > https://lore.kernel.org/netdev/CAAVpQUDdvhwZDaji2e8HgeBzC9Gwp0Gjs0g0nPj=
-hpUkFV0=3D1QQ@mail.gmail.com/
->
-> Sorry, but I meant to forbid both _clone() and _alloc() hook"s" ;)
->
-> Since sk_storage_get() has never worked on the hooks, no reason
-> to support it unless there arises a real use case.
->
-> >
-> > sk_alloc_security and sk_free_security are already in
-> > untrusted_lsm_hooks in kernel/bpf/bpf_lsm.c, so we can reject
-> > bpf_sk_storage_get/delete for untrusted LSM hooks in
-> > bpf_lsm_func_proto().  I can send a separate patch to bpf if needed.
-> >
-> > Thanks,
-> > Weiming Shi
+RSS cant spread GTP-U traffic between a few endpoints. The outer headers
+barely vary and mlx5 does not hash the TEID. One flower rule per TEID does
+not scale.
 
-Got it, thanks for clarifying. I'll drop this net patch and send a bpf
-series rejecting bpf_sk_storage_get/delete on untrusted LSM hooks
-(including sk_clone_security) and on sk_clone() tracing hooks.
+Add a flower key for the GTP-U TEID with a mask and offload it on mlx5e
+NIC flows with skbedit queue_mapping. One rule then steers a block of
+TEIDs to an RX queue. This "TEID partitioning" supports fine-grained
+session placement. In a 5G mobile network, the UPF can place a session on
+a CPU by allocating its TEID from the right block [1]. Any scheduling
+algorithm can then pick that block.
 
-Thanks,
-Weiming
+  tc filter add dev eth0 ingress protocol ip flower skip_sw \
+      ip_proto udp dst_port 2152 gtpu_teid 0x40000000/0xc0000000 \
+      action skbedit queue_mapping 1 skip_sw
 
-pw-bot: cr
+The TEID key reads the packet as received, and software matches it
+too. enc_key_id keeps its meaning, the key of a decapsulated tunnel. A
+later series will add the same kind of key for the VXLAN and GENEVE VNI
+and for the GRE key. This series builds on an earlier GTP-U work [2].
+
+Patch 1 refuses the control actions that an RX queue offload ignores.
+Patch 2 adds queue mapping to mlx5e NIC flows. Patches 3 to 5 add the
+TEID key to the flow dissector and flower, with its test. Patch 6 offloads
+it on mlx5e NIC flows. Patch 7 documents the result.
+
+Tested on ConnectX-7 with firmware 28.48.1000 in NIC mode. GTP-U needs
+flex parser profile 3. The selftest passes under QEMU and skips on a
+kernel or a tc without the TEID key.
+
+Multiple AI tools were used to test this feature.
+
+The iproute2 support is posted separately as v2 [9].
+
+v6:
+- New patch 1: only offload RX queue mapping with pipe or pass. (Jianbo)
+- mlx5: flag an RX queue destination, zero is a valid TIR. (Jianbo)
+- Make the GTP version part of the key and match it in mlx5. (Jianbo)
+- selftest: send a packet too short for a GTP-U header.
+
+v5:
+- mlx5: check the queue of a rule against real_num_rx_queues. The
+  lockless read of num_channels could be torn.
+- flow_dissector: ignore a header with another GTP version. Patch 5
+  notes that ConnectX-7 does not check it.
+- selftest: send a GTP version 2 header. Report a skip on an old tc or
+  kernel and fail on a refused filter. The negative check uses its own
+  handle and removes its filter.
+- docs: say where mlx5 offloads the key. Move the channel note under the
+  queue_mapping item and fix its off by one.
+- mlx5: patch 1 notes that a rule skips the VLAN and MAC filters, like
+  an ethtool rule.
+- mlx5: move the GTPU key after CVLAN, away from the tunnel keys. This
+  series and the net fix [8] then apply in any order.
+The first four follow the netdev Sashiko review of v4 [10].
+
+v4:
+- Reduce the scope of the series to the GTP-U TEID only.
+- Replace enc_key_id without a tunnel device by a GTP-U TEID key that
+  software matches too, as Jianbo suggested [6]. Patches 2 to 5
+  replace patch 10 of v3.
+- Drop the enc_key_id mask. The TEID key has its own mask, and RX queue
+  steering no longer needs it. Patches 1 and 5 to 7 of v3 go with it.
+  Patches 2 to 4 of v3 still fix a key wider than the VNI and go in a
+  separate series [7].
+- Patch 9 of v3 fixes a bug of its own and goes to net alone [8].
+- mlx5: keep the TEID match to NIC flows, as Jianbo suggested [6]. The
+  eswitch part and its min inline check are gone.
+- Rebase on net-next.
+
+v3:
+- cxgb4: add the Reviewed-by from Potnuri.
+- selftest: skip when tc or the kernel drops the mask.
+- mlx5: new patch 9 refuses the tunnel keys that mlx5e used to ignore
+  without a tunnel device. Patch 10 now only lets enc_key_id through.
+- mlx5 outer key: refuse a VXLAN or GENEVE mask that leaves no VNI bit,
+  like cxgb4. In v2 the firmware refused such a NIC flow and tc got
+  EINVAL without a message.
+The selftest and patch 9 changes follow the Sashiko review of v2 [4]. The
+sashiko.dev review of v2 found the VNI mask one [5].
+
+v2:
+- cxgb4: also refuse a mask that leaves no VNI bit.
+- cxgb4, nfp and mlx5: add Fixes tags.
+- selftest: run the enc_key_id mask test in software only.
+- mlx5 queue mapping: refuse it after any terminating action.
+- mlx5 outer key: refuse other tunnel keys and representors that need
+  inlining.
+- docs: drop a wrong sentence about skip_sw and name the tunnel ports.
+- nfp and selftest: wrap two lines over 80 columns.
+The first six follow the Sashiko review of v1 [3].
+
+v5: https://lore.kernel.org/netdev/20261214180145.1290933-1-acassen@corp.free.fr/
+v4: https://lore.kernel.org/netdev/20261209160921.274900-1-acassen@corp.free.fr/
+v3: https://lore.kernel.org/netdev/20261122213200.3207385-1-acassen@corp.free.fr/
+v2: https://lore.kernel.org/netdev/20261117092915.255194-1-acassen@corp.free.fr/
+v1: https://lore.kernel.org/netdev/20261109131039.959438-1-acassen@corp.free.fr/
+[1] https://gtp-guard.org/articles/5g-upf-pump-up-the-volume/#benefits-of-range-partitioning
+[2] https://github.com/acassen/research/tree/main/UPF-flow-steering
+[3] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261109131039.959438-1-acassen%40corp.free.fr
+[4] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261117092915.255194-1-acassen%40corp.free.fr
+[5] https://lore.kernel.org/r/sashiko-outbox-220570@kernel.org/
+[6] https://lore.kernel.org/netdev/e70f147f-d9b0-46b2-8104-2c1f7ceb782d@nvidia.com/
+[7] https://lore.kernel.org/netdev/20261211072315.1733689-1-acassen@corp.free.fr/
+[8] https://lore.kernel.org/netdev/20261211071934.1730398-1-acassen@corp.free.fr/
+[9] https://lore.kernel.org/netdev/20261209160948.275391-1-acassen@corp.free.fr/
+[10] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209160921.274900-1-acassen%40corp.free.fr
+
+Alexandre Cassen (7):
+  net/sched: act_skbedit: check the control action of RX queue offload
+  net/mlx5e: TC, offload RX queue mapping in NIC flows
+  net: flow_dissector: add a GTP-U TEID key
+  net/sched: cls_flower: match the GTP-U TEID
+  selftests: forwarding: tc_flower: test the GTP-U TEID key
+  net/mlx5e: TC, match the GTP-U TEID in NIC flows
+  docs: networking: describe GTP-U TEID partitioning in TC queue
+    filtering
+
+ Documentation/netlink/specs/tc.yaml           |  8 ++
+ Documentation/networking/tc-queue-filters.rst | 18 +++++
+ .../net/ethernet/mellanox/mlx5/core/Makefile  |  3 +-
+ .../mellanox/mlx5/core/en/tc/act/act.c        |  1 +
+ .../mellanox/mlx5/core/en/tc/act/act.h        |  1 +
+ .../mellanox/mlx5/core/en/tc/act/rx_queue.c   | 68 +++++++++++++++++
+ .../net/ethernet/mellanox/mlx5/core/en_tc.c   | 37 ++++++++++
+ .../net/ethernet/mellanox/mlx5/core/en_tc.h   |  2 +
+ include/net/flow_dissector.h                  | 11 +++
+ include/net/flow_offload.h                    |  6 ++
+ include/uapi/linux/pkt_cls.h                  |  3 +
+ net/core/flow_dissector.c                     | 32 ++++++++
+ net/core/flow_offload.c                       |  7 ++
+ net/sched/act_skbedit.c                       | 10 +++
+ net/sched/cls_flower.c                        | 41 ++++++++++
+ .../selftests/net/forwarding/tc_flower.sh     | 74 +++++++++++++++++++
+ 16 files changed, 321 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c
+
+-- 
+2.43.0
+
