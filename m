@@ -1,59 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.198.224.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797490639;
-	b=wNHIaQ1f1j6hnNjy4l29eUGHC94H2Gu+hI+D70dxsAnMBITSJMR71mTkUEsw7PmaeeQl
-	 u21VzftHdufCP1ketw5yD6t8aQ8nxrSFhTTSkg9IViMqGac3GXlOQ2r9Xknus2xuYzWAN
-	 B3giyJd03cNLgGfmMvYJ5YQvCghEQen1XdEXJgLQCP5+ApDs3OfXs6Wt1Q+oPu+zVv4Na
-	 ip4lXB2dl8beqlIRaJ9OwuBZNytrUch0fbZ7m+3lSt3YQG5xGKNml0naQkLfuU+xXfXYd
-	 YS+57GKoJOusD7VOoyKaSJtuyjIFgrXp/56/z40xl6+E+2mDulHlVbIA+vspSAWKnuw==
+	t=1797490991;
+	b=r45ruhqyz8CuXXigIzOyQbhwBeLJ1do1qsYCf6uXtBETIXxI7ztJDPTRGX/xBThwH6y8
+	 VDFSjg9kXjwZGboeov1hABY0VX4qQSw4TkH0VtrObmkit2PUFtDeHpLPazW2RpKOZffyP
+	 0ixdaeXSTCnCHXMypbxjgqfc1qs9OUW8E49SubUb0v911ZSPuFwSjH4+3HooJzuYEiixX
+	 tM3lqkR/kLoTHli9IvIT2hky/iQXhzzBbMptXOax8AkTZTH7eQ3EhjGSr9yP+ksimduY4
+	 Ak+5hDWB5hp+cuPbFWCaS6hsm+M1WLyTnU1dYic/5D9V1BVKV8DtDtyKyC2MB8KuJmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797490639;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ZX/7nXd3Vgq5YeUd3VzlMsgOhFtbQmYnZmaGlHunwYc=;
-	b=2fRh/avgmOs9KR3EnyxUXKjh3zft3960ENHi9rD6/QpVLJLIBHXXvTHFERmkYe4yS2Bm
-	 hC4jwSEBqx6wauLNv5uvFtBToec/NwgmvQ1Ru2+r82QJeUiioxHwgt6LsRg+qKJ+yZq8S
-	 hHkmBZb8GyQ/LxuIjcWsatYOKO61St/L8aFm+QtXXgZqGE132GmGI1OI6RKaNc2AY2N9f
-	 QWPjNhNZ/+Zns+jRDIl0eT9jqTFqEvXg4l5rfPk+Ubav8cISpMkIe0Oj0QU0Ujs+Qiom+
-	 vZ4o+TG8zm/u6vNHm86A3ZFwajWCVazX1Dt1gHYF9rpFz2wGPpF+fK4GxoYKCdY0TSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797490991;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Spam-Status:
+	 X-Spam-Checker-Version:X-purgate:X-purgate-ID:X-purgate-type;
+	bh=yvQ5z8fUe46Of8psnpHYkvrBZPADEW0dFOIb6Od3Ye0=;
+	b=xRhAbmVoAvNVFUNcCbzoVhvK83MTQfogIRKc+/dElGMR/5yRyb6nWeWQHQ0ufM2OksA2
+	 YBBd6HP8lDhYx895NWJ5dOmDfZwcAL07vdtlpDwBlEFb8zFePJ0UAW0ObfLLlN6Gq4qey
+	 ZO3pJn/QugD5m01orI5F/1xu8oPSg6LpvNVeX5DCB5+eqdvk3lHcNYQlw+zorgsB4ZcMu
+	 k42JM3jqMUc+uydhF4jPN2n/6mlqDUhI4a1INt6xV4eUHCXVb7eXvMkA2ktrrSSDGs+6i
+	 HtVfXI+OXLHjLWu18cwpjjJI4UCLRLjel6a3jVv8IRg61U6BO8XRkV5lIYWdJhdjivQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kaihong.com;
-	spf=pass smtp.mailfrom=kaihong.com;
-	arc=none smtp.remote-ip=115.124.28.218
-Received: from out28-218.mail.aliyun.com (out28-218.mail.aliyun.com [115.124.28.218])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=dev.tdt.de;
+	spf=pass smtp.mailfrom=dev.tdt.de;
+	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=bOIVHXLO;
+	arc=none smtp.remote-ip=91.198.224.70
+Received: from mxout70.expurgate.net (mxout70.expurgate.net [91.198.224.70])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 510B8606A32E;
-	Thu, 17 Dec 2026 06:57:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 510B8606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07090046|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00710205-0.00109279-0.991805;FP=11966759159285796836|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024159255;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=16;RT=16;SR=0;TI=SMTPD_---.kPuunKN_1797490626;
-Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kPuunKN_1797490626 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 14:57:07 +0800
-From: Xiaolei Wang <wangxiaolei01@kaihong.com>
-To: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	almasrymina@google.com,
-	josef@bacik.io,
-	wangxiaolei01@kaihong.com,
-	arnd@arndb.de,
-	wang.zhan@smartx.com,
-	nilayvaish@google.com,
-	daniel@iogearbox.net,
-	fw@strlen.de
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next] net: net_test: align frag_list member buffers in gso_test
-Date: Thu, 17 Dec 2026 06:57:00 +0000
-Message-Id: <20261217065700.3594950-1-wangxiaolei01@kaihong.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFE2E606A32D;
+	Thu, 17 Dec 2026 07:03:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFE2E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=bOIVHXLO
+Received: from [194.37.255.9] (helo=mxout.expurgate.net)
+	by relay.expurgate.net with smtp (Exim 4.100.2)
+	(envelope-from <prvs=782564dcb6=ms@dev.tdt.de>)
+	id 1xe5W3-0000000Dmp6-2KCR;
+	Thu, 17 Dec 2026 08:03:03 +0100
+Received: from [195.243.126.94] (helo=securemail.tdt.de)
+	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:SECP256R1)
+	(Exim 4.100.2)
+	(envelope-from <ms@dev.tdt.de>)
+	id 1xe5W2-0000000CD9U-449q;
+	Thu, 17 Dec 2026 08:03:03 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
+	s=z1-selector1; t=1797490982;
+	bh=yvQ5z8fUe46Of8psnpHYkvrBZPADEW0dFOIb6Od3Ye0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=bOIVHXLODRe5+AoXeClHfro9WDFFqaC64WzkDiz5Z49fcrRw5/rhP2YoArOHuGwxp
+	 uKrg+rHZIm7fqeDEDCWRP74upPauH61agDdsq4980EgPOzc+zLf4f1N1jGF0Mhbs95
+	 tQuGupCSN3FiGlPaFCNhnxJbl20jjkZ4hxLUrSuSnLvjdnUeFpMEUetMISocuxzGj3
+	 PJYvIEVCWzNMtRwYEON41bnkpAh1MQB99VE0bj2ePx7vdhjnzUGcWLQMgWxT04Ue6c
+	 ouRo0byxEQGumkg9rAkx/Ypzr8OhBAfKLkpCR0D/QmCKAzQJY1E3mt0JXNzpCQ9mxJ
+	 3fCxEJHDgOlEg==
+Received: from securemail.tdt.de (localhost [127.0.0.1])
+	by securemail.tdt.de (Postfix) with ESMTP id 1725B24004F;
+	Thu, 17 Dec 2026 08:03:02 +0100 (CET)
+Received: from mail.dev.tdt.de (unknown [10.2.4.42])
+	by securemail.tdt.de (Postfix) with ESMTP id 0004F240047;
+	Thu, 17 Dec 2026 08:03:01 +0100 (CET)
+Received: from [127.0.1.1] (unknown [10.2.3.19])
+	by mail.dev.tdt.de (Postfix) with ESMTPSA id CF20B2BC3E;
+	Thu, 17 Dec 2026 08:03:01 +0100 (CET)
+From: Martin Schiller <ms@dev.tdt.de>
+Date: Thu, 17 Dec 2026 08:02:50 +0100 (CET)
+Subject: [PATCH net 2/2] net: dsa: ignore the ageing time of ports outside
+ of a bridge
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,53 +77,93 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261217-dsa-ageing-v1-2-d6f460b1b42f@dev.tdt.de>
+References: <20261217-dsa-ageing-v1-0-d6f460b1b42f@dev.tdt.de>
+In-Reply-To: <20261217-dsa-ageing-v1-0-d6f460b1b42f@dev.tdt.de>
+To: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, Jiri Pirko <jiri@resnulli.us>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Vivien Didelot <vivien.didelot@gmail.com>
+Cc: John Crispin <john@phrozen.org>, netdev@vger.kernel.org,
+	stable@vger.kernel.org, Martin Schiller <ms@dev.tdt.de>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797490981; l=2914;
+ i=ms@dev.tdt.de; s=20260220; h=from:subject:message-id;
+ bh=jCdjg5zUe4/g/G4wVGGW6KlciIJWtnWtGA3XzLRt84M=;
+ b=FvIFjqOf8lzfrbHL/0JkpQSdLkPWnVXPqGBJ5eX3lZGRNI59IjXcvb1ZEQv1u0au8pb16djTJ
+ socWSlyzz19Dgz5nLbT3VGL6ELi09bFIl7Gvtc1Sn6H/metW7/MIMli
+X-Developer-Key: i=ms@dev.tdt.de; a=ed25519;
+ pk=MAojd7D5IafMnqCYSFC7hY/u/jppX58CLIEhsEsSOYE=
+X-purgate: clean
+X-purgate-ID: 151534::1797490983-EACE6EF4-4D9254C0/0/0
+X-purgate-type: clean
 
-where frag_size is the member's logical length.  The non-uniform layout
-uses 1 and 2 byte members, so build_skb() ends up with skb->end == 1 and
-skb_shinfo() pointing at page + 1.  The skb_shared_info is then not
-naturally aligned.
+dsa_port_switchdev_unsync_attrs() deliberately leaves the ageing time
+alone when a port leaves its bridge, so dp->ageing_time keeps the value
+of that bridge, but dsa_switch_fastest_ageing_time() still counts it. A
+port that once was in a bridge with a short ageing time thus caps the
+ageing time of every bridge the switch offloads later, for as long as
+that port stays out of a bridge.
 
-That is normally harmless, since build_skb() only does a memset() and an
-atomic_set() on it, both plain accesses.  But with SG enabled
-skb_segment() clones such a frag_list member, and __skb_clone() does
-atomic_inc(&skb_shinfo(skb)->dataref).  On arm64 the LSE atomic needs a
-4-byte aligned address:
+Count only the ports that are in a bridge, since the stored value of
+the others belongs to a bridge they have left. The ports of all bridges
+keep counting, not only those of the bridge that changes: the ageing
+time of a switch is one for all its bridges, and a bridge that ages fast
+after a topology change must keep doing so next to one that ages slowly.
 
-    Unable to handle kernel paging request at virtual address
-    ESR = 0x96000021
-    FSC = 0x21: alignment fault
-    pc : __skb_clone+0x4f0/0x6e0
-    Call trace:
-     __skb_clone
-     skb_clone
-     skb_segment
-     gso_test_func
+DSA still does not program the switch when a port leaves its bridge, as
+the comment in dsa_port_switchdev_unsync_attrs() explains, so the stale
+value drops out with the next change of the ageing time or the next time
+a port joins a bridge.
 
-Request an aligned data area, keeping the logical length unchanged:
+Found by code inspection while looking into why a longer ageing time
+did not take effect with a DSA driver for the GSWIP 3.2 switch of the
+MaxLinear LGM SoCs, which is not in mainline. Reproduced on net with
+dsa_loop under User-Mode Linux, after giving dsa_loop, for this test
+only, a set_ageing_time() that just logs the value it gets, and with
+"net: dsa: let a longer ageing time take effect" applied: lan1 was in a
+bridge with an ageing time of 60 s and lan2 in one with 10 s. After lan2
+had left its bridge, raising the ageing time of the first bridge to 90 s
+programmed 10 s, and kept doing so until lan2 joined a bridge again.
+With this patch, the raise programs 90 s.
 
-Tested on arm64 and qemu x86_64: all gso_test_func
-cases pass, no oops on arm64.
+On Linux 6.12, where this code is the same as in net, the fix was also
+tested together with that patch on the GSWIP 3.2 switch: with a port
+that had been in a bridge with an ageing time of 10 s and had left it,
+raising the ageing time of the remaining bridge to 60 s let a learned
+FDB entry age out after about 59 s. The kernel selftests were not run.
 
-Fixes: 4688ecb1385f ("net: expand skb_segment unit test with frag_list coverage")
-Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
+Fixes: 34a79f63bbe4 ("net: dsa: support switchdev ageing time attr")
+Cc: stable@vger.kernel.org
+Signed-off-by: Martin Schiller <ms@dev.tdt.de>
 ---
- net/core/net_test.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/dsa/switch.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/net/core/net_test.c b/net/core/net_test.c
-index 80b41a2b6d7f..6985c110ef02 100644
---- a/net/core/net_test.c
-+++ b/net/core/net_test.c
-@@ -429,7 +429,7 @@ static void gso_test_func(struct kunit *test)
- 				page = alloc_page(GFP_KERNEL);
- 				KUNIT_ASSERT_NOT_NULL(test, page);
- 				frag_skb = build_skb(page_address(page),
--						     frag_size + shinfo_size);
-+						     SKB_DATA_ALIGN(frag_size) + shinfo_size);
- 			}
- 			KUNIT_ASSERT_NOT_NULL(test, frag_skb);
- 			__skb_put(frag_skb, frag_size);
+diff --git a/net/dsa/switch.c b/net/dsa/switch.c
+index a670a04edb7237a2606bc1959f6f2bb324c832ab..4d2fe55eab930d6b88b9b41af49dc002781f7244 100644
+--- a/net/dsa/switch.c
++++ b/net/dsa/switch.c
+@@ -25,8 +25,10 @@ static unsigned int dsa_switch_fastest_ageing_time(struct dsa_switch *ds,
+ {
+ 	struct dsa_port *dp;
+ 
++	/* Ports that left their bridge keep a stale ageing time */
+ 	dsa_switch_for_each_port(dp, ds)
+-		if (dp->ageing_time && dp->ageing_time < ageing_time)
++		if (dp->bridge && dp->ageing_time &&
++		    dp->ageing_time < ageing_time)
+ 			ageing_time = dp->ageing_time;
+ 
+ 	return ageing_time;
+
 -- 
-2.34.1
+2.47.3
 
