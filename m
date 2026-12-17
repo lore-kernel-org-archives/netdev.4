@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518913;
-	b=1jrixZM1Lf4NrRSHQn/6ljdbDkQnC1EYc6eTdQmo/an4orLTjvah9uK5wXpsDpXQetHk
-	 uZNDCvllA1PeB5BYiZWuiofvHU+goRz6xdaxnNl6vFZh3oJD2C/eTn26EE34ItH0eCkOK
-	 tbRJm61CP1V+R6yaSrrzLrezRDO3UiesUVeIImuObF0vVhoFAeMwG2+w+I1575WfbHflN
-	 14CmVhAZBzYX79cDIlRaRw4r9RkUcJi41gfJDuGttve4WWv6wbqFMQGxnxdq3TAdpdSmO
-	 mENykQa6GRrr4ag0abIBqGkqOzBEI2cVXCYqWv/CgwjPkP/GIMVsBsGzGyyalreSusg==
+	t=1797518999;
+	b=Ra/h16NQGkjtMWCRDUquo1qN0J7Zq7ZaqLulVXoexHlFdUG7naKQr6+HZADS3IKe2Xe6
+	 psGpOA3AZp1J62FZ7sISYI07l1xPLtE3a+cS6QgmkrWPZ2XOJYMNnENLnJwRcj9B4dvKg
+	 IZRQjqpTXWThrN2+9UKYhKKmZkr7v80GOV7xE2jKmJ+L2/VP577KLKdPSxljl+tgbOVW+
+	 IrpBf9BtDvIgDaf+JOkYjaKk96Mv0DeGn/a5eOM/sjqtIeGP0S19hrKAFXHGJ4vXU+LHv
+	 8CBVykMNpyQZ/6fkptkPrclOduoXOO2x45qOXgXu5kXMxSHgZo0dWlaf0jFRKGW8/bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518913;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=3oN2nlQtZB8W2qoSPThAhslj6hEaw0uWPz1+uANmw6E=;
-	b=XlEFyUANDy35stvVqYQe9jhXuqQODoFcVq1kPqYNmT+raJ5Jp+gCwXusYDl6mqTADJxX
-	 gv448z3YPT512hwJ+xIWCfCa7zvBCQG1XYW17DbHwZ9WNOx4o7GlPAo0bXCY9fyqcAAvu
-	 3spr1KQQ1TETPhS1cwG75pWpAKBTuKYmU0uw9Za6w7/gr6JoQBuvQYXg/CMGYOdaBLHhN
-	 13CF6srczQEhwpKbExwi8W9mb+fal8bkOyFENpExR+YrD0NSDLPM5zflk/qiEt41xT0Ts
-	 VmLfEejtCA5jbi69sivedAdeVc9HymyPl+0Qr6uPnk1sT7lmNbQru3bNjf5FirX/CjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518999;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	b=BoqkAYCRKSfe0tfFWIZlx8PbLN5GkIYyD3rJVZHUQ/yTehwoSpK1+1PkDpX1i3URtmWB
+	 NLTAPvld/uRM/M4c244dTVjBucrfEq4iDN52UHg0v8lKcPVnOL6zyH95R0O6PGt39N/Cj
+	 coKmM9xVLQO+d3lRhK+TSWljERZnkgIzQWaqqKIqsQEt4DnffsWW1BmcTMKsLXkRzGy0F
+	 RdMbDLve8hxKQBy+tu+Sp0Ghkf97x2JI6c6kS/UldwW2ERSlDM8eWAaln9ppWQ53mKBfe
+	 DcGdU2TJFYrkuHJ6P6ccg4fJ1YrQp4vdbS9kI9iXQ4jRSV+Mra8n8gtAPCr/EnOfmfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=voFoRDIC;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gujc+kEp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46028606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 14:48:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46028606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0941E606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 14:49:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=voFoRDIC
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 77F0D4E419FE;
-	Thu, 17 Dec 2026 14:48:31 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 4AE66604ED;
-	Thu, 17 Dec 2026 14:48:31 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7B2DC103C1F28;
-	Thu, 17 Dec 2026 15:48:24 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797518906; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=3oN2nlQtZB8W2qoSPThAhslj6hEaw0uWPz1+uANmw6E=;
-	b=voFoRDICHEvQchhbY9Ytwu9SPKt171iqS6xJxKeFoYnqW1mpyMOOJd7cLASN7wJNoef+hq
-	XsIQeMIW0PF5lugN34mxPwlAi0hhPOjZzXDQTmWkjbu4WqlJdMRU8WaMADBldFSGqLBReY
-	igmTq0kCtM/C4OuvEM3/jnzpsT8ud4w3A0HsYPjYBNR6km6QifHuK0wnbEbtE/UwYFRMIv
-	gcBS26CWodmez/vMlNDQ2Pv4wlaV12SJe2B6e0C1h32qQG22twuFGc7o+TdivxhmJaqAp/
-	x/OWUoO75sb6YuSobOkeShSyI0fVtztaevL6faFr/UvXFbDnaf9qrIH1Gp16EA==
-Message-ID: <2e8b3cb4-9d4b-4513-8951-b7670e728615@bootlin.com>
-Date: Thu, 17 Dec 2026 15:48:23 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gujc+kEp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17AC51F00936;
+	Thu, 17 Dec 2026 14:49:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797518998;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=gujc+kEpyjCe15pjRwgPb7lpPO9n3/+rn79t5oLtzlSjZPn2QqLfqBLiu+peiIiI3
+	 DfFuUlMTMKrtDcH+4ldOfAQx5hWENz3tM3F+9S4YELj31r1Cmy9Fsb1vJNU+5mLdZr
+	 UNMkpqMJIR2xs4wCxxfAZvyNPmfCHciktPvoztW2H3A2t4523qqUsLl2Vx7KWrKufv
+	 7XE8juKUnkIXCjO0mBi8GG5tpK5Myn8S3tR/LmpXwDd+7aKFWE6dzoKOuEu46mtkjA
+	 /GjGYbZ1hbxkOQEp5cLdsDpL9eRf4x/osphNjcRUBUtTq1CIX1F8egNI41SJnvtojS
+	 A33CzG6jg0n4w==
+From: netdev-bot+sinfo@kernel.org
+To: Tobias Klauser <tklauser@distanz.ch>
+Cc: Boon Khai Ng <boon.khai.ng@altera.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
+Subject: 
+ Re: [PATCH net-next] net: altera: Don't leak priv->rx_ring in free_skbufs()
+Date: Thu, 17 Dec 2026 14:49:57 +0000
+Message-ID: <179751899758.3303.3701336049842604229@kernel.org>
+In-Reply-To: <20261217144423.28133-1-tklauser@distanz.ch>
+References: <20261217144423.28133-1-tklauser@distanz.ch>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,52 +64,30 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] net: altera: Remove unused link state fields
-To: Tobias Klauser <tklauser@distanz.ch>,
- Boon Khai Ng <boon.khai.ng@altera.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org
-References: <20261217143643.19287-1-tklauser@distanz.ch>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261217143643.19287-1-tklauser@distanz.ch>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Tobias,
+Hi!
 
-On 12/17/26 15:36, Tobias Klauser wrote:
-> Remove oldspeed, oldduplex and oldlink from altera_tse_private. These
-> fields are no longer read or written since commit fef2998203e1 ("net:
-> altera: tse: convert to phylink").
-> 
-> Signed-off-by: Tobias Klauser <tklauser@distanz.ch>
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Ah true yeah, forgot to remove that :(
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-Maxime
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-> ---
->  drivers/net/ethernet/altera/altera_tse.h | 3 ---
->  1 file changed, 3 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/altera/altera_tse.h b/drivers/net/ethernet/altera/altera_tse.h
-> index e5a56bb989da..f7ec9a3d4fe1 100644
-> --- a/drivers/net/ethernet/altera/altera_tse.h
-> +++ b/drivers/net/ethernet/altera/altera_tse.h
-> @@ -462,9 +462,6 @@ struct altera_tse_private {
->  	int phy_addr;		/* PHY's MDIO address, -1 for autodetection */
->  	phy_interface_t phy_iface;
->  	struct mii_bus *mdio;
-> -	int oldspeed;
-> -	int oldduplex;
-> -	int oldlink;
->  
->  	/* ethtool msglvl option */
->  	u32 msg_enable;
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
