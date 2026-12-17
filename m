@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797479594;
-	b=epFfF1mXkGRpsrUzxCiVYMviGY3LovWmYDuKXJwJRggcmoVrOF1eZbBsP9WFD5sVVD2r
-	 TYJ0m1YXh7ob+LrAIi+DMdOGUq/zbXR5kgLHabM/fsMQ5OWBzES9Botf/0XjiX1B+sh0T
-	 n9rRU0st2ttzKdYVc5zBHUOeFSvFF68wgqmjwpRJtFnSg1cGL8VI6lJgEF7Y3n3q1c6RO
-	 ghTDEVNjpoCT21VtA9rfQZ5tSAMTiA8QPfTZFos16Q8aoy3kOY7JtcpKGzPlzbNg3uUeg
-	 KvUCs5qiTm+04M3gbbmejzxXt8p0du7nmb7edufOPX+pNQHTHnqRFuEW0KVhmOujVAQ==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.218.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797480404;
+	b=YyLOBLYa/9DMhaH0vPnF4iz21KiwaILwrJYXrJt17d+ihfeS0/7IvTVyxc108EemY0Ml
+	 TE4yJSfW2m5qKsEdegEmatJQUu+JanXA6rBkrx/zuWg+k2UNBV7NgTQUq5nO2oWRT7K+o
+	 iw8Ft8c4O07SEG7ZOk3lCA+xFH9/jByF+7ExexIQ+ToD8W3erBHp7SQYII7DrsyD3hOY7
+	 a2c4E/bpjFYFRNrBLuvKwsvFPfNg2qdVlIpH1DUdpyzp5kUjT9wO9XqMDSt/XJ9MRTBvV
+	 ktHQlu9LOe0mhTs/c0KTWKsB0OL99T0yPHDpZa2aq1HXXWZfJoA7XbBJ/7aOHhyIouw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797479594;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797480404;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=4h2ZKTQ9JnDCDyc9Z3cMsBg8KGHFiijoiiAtIQlGeI8=;
-	b=AioZmNowWzal70GiZt1S9tagvwliKuje6giMhqyiMZfkKtyfqstBsCz1XD+kPaE00qLK
-	 mjm+hBwS+fYtEiEjlGAD9Tuq5dVVxIvNgd29iBOFwDp3813cAp0SXXKSBoXNxINKf+cEM
-	 boilkTwon5CYoLxXvYZ94ISK/ddGXNHXZZMwWyN1B0J+YmGZuXGpkjbPyWqBbP8WT5sgm
-	 /db32PQVVsnuInTCcPt7WEpwiMgYZAoGkuvZ/he/5BDcuDB+zIZciFpOmi+l05BgJ62yr
-	 FalDR+d8mwlIMj6nvjm9d96UcyUT4z13y8l5vroK4hMalhMt5q9dLpaUjEn07rMu4pg==
+	bh=MFZ5g6ePWck4RnftCAKBYaj5N3MJY/Pg8EMG4OP6CPw=;
+	b=aktY4D8dGxpx3Sed88izXKnrCCq9jY+ybk3pRDdNddzKG9AGfe8TP+0PoUslX1O7poV7
+	 4/LK0Mx6UulaM0fqpCSs3Pq4M/pO+LuedPk4lZqTNgYekbeQpg/s0TL8gU68BgNYA7ITh
+	 R6DChUfW8baC+nb/d2JSnlXIhmHus2Doy3G/6KvmePLXVLWaeflM/+cRQUyTWX3EvdWL/
+	 prIaf0M4gQf0lRyE7U9hJ9YZ6Q9s4/+94i8acillM/su0Nbbhv/smmXovvAVRflkD9hgE
+	 WyxvoXcP9XfgaAQFN2lSvu0zky4OZUHqarQRL8J7asjMuhshv2D3M7uuo4LqtgnO3Xw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hVcWXDT7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
-Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
+	dmarc=pass header.from=cloudlinux.com;
+	spf=pass smtp.mailfrom=cloudlinux.com;
+	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=UpNbMJNk;
+	arc=fail smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B907E606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 03:53:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B907E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49AB2606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 04:06:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49AB2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cloudlinux.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudlinux.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hVcWXDT7
-Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-680956596cbso263874d50.0
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 19:53:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797479593; cv=none;
+	dkim=pass (2048-bit key) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=UpNbMJNk
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c4d28f75d62so54739266b.0
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 20:06:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797480403; cv=none;
         d=google.com; s=arc-20260327;
-        b=HDeDY/m8d3JU60NDSz9Jw9L3LZDMbviTnSRwN4LSxSctL6pE9x+pxRyHs84zLLU+Rq
-         jtSPVP48KFdPAYAAIlS9ofjAtXjoy+2jM+udhmIND2rVxrojZpNNr1jLxmEeLDpZ4COn
-         qQZKDswJ16Au+mlJt7As25Lkjmpu/Vqa/GxS6gytwQnjsT9Nq23lcwY2QoADllgKrmbO
-         5iBIuUZ5syMyTBCntWlSzf8PLEei+6DBsN3g+GUX67kWOrZUAx8rNOy2AbD67deI1gfV
-         cGm21WStSHQUetfrZjgvlu40cgKpBYXhEzR6O7aFPawUASvw0xzjBgjbECN5Y6qkr3wy
-         7w9Q==
+        b=r/2ulu7X6kuiwqvzaIsnH4wlNst5RR2KUrZSStYiKHxBkMcEz2Fw9vL0DxhTphPRqW
+         iGxlbqYGpnVUWAtiHJ3MgNuFghjFDE8p3LQbubh9vrhMpWAjFV4D/VLZS/VUP5udL1UF
+         hclDSPQ9Bew6n/bwhvkXRc8dnp6Mo5T0r2VwvapDZJNC52x5sZV/SC2792DkJl6UTRp9
+         B5CCBdc7JA9VZxJSyJa39frSpbXRbtmqNWcIWSxUAgWzhiwEDSY75vuTpXdCNen/MnXx
+         ljHZdcGBxajI49b25LnbGVaMlzsi7gVa64yBvYA4+35I846IQyLkVSUeytV1iyk2ZpWj
+         ukaA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=4h2ZKTQ9JnDCDyc9Z3cMsBg8KGHFiijoiiAtIQlGeI8=;
-        fh=yim3RAIyqbZqTjBGbFSj1B/nggfIo2Br0sscueB/kZI=;
-        b=F/ZR0gH3vcRATBY4gSL9Gjy4ky1NvGEfR+s7IKviHY8EoXthpxXBc911McwK6PXLjd
-         EzSvXO+vbyBBAKho7XBGnEL9wgIpsXuJYjXT0wjyZN20lQ1FzQdsVjKwLXcQsEGi00gz
-         N5sXDAn7PHmxVD7EmQgWkayXhzojNqlhagcIswViMMWsbBofgBKcqidM/AsYohZalMUh
-         ZMUZOxY7bOAY3lkiM9qNr4dqSwtJ6RmuimHsE9dHOzovruLOYUcWqAtPhDvklWH6Me/M
-         yjrdzvfaXqcxQTEougqqpAo0459Iobb36cIxZqugl/mCE3X30zff/+RyAHuYJT9d/L05
-         ZZAQ==;
+        bh=MFZ5g6ePWck4RnftCAKBYaj5N3MJY/Pg8EMG4OP6CPw=;
+        fh=ovTtOrIsL3BqQYxHupww1fsGC4cdsRpNK68jJAkn2Co=;
+        b=hjvKh9nvNAHaI+ZNBJeKKAn7c9n1jdPiF+cSJKq4Kh2z5cTOKMAK3Fi15qZEZ+/8sQ
+         H2On3xWw/BMGl/+spIKySnSvtfZHowlqciXvNzmW1tvkL36iHvl1O4gFeV/RumHoZSyi
+         R9AaNctRxw6Hk+j04MG1ZmHEq1XvhB5povyxaAFUiRll4PLT0MqhEtpI8YPw0T3g4icN
+         ys/6I+XFvKPYqc5bpmYcGXFl+3Jiv0x+VEjIAalkpX7DOYi8sKCYuUlRLKww+4cdfEpK
+         6pd51w4014745f4qqtgao4+vFnHdDukIUEtYcf2ZQnML6WbiFvdbLuM9fQAyYiqvHP+r
+         RF8A==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797479593; x=1798084393; darn=vger.kernel.org;
+        d=cloudlinux.com; s=google; t=1797480403; x=1798085203; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4h2ZKTQ9JnDCDyc9Z3cMsBg8KGHFiijoiiAtIQlGeI8=;
-        b=hVcWXDT7x7CioB9K3oJHxb+IZc242dl6s4Z1chgRQ3lqhwLTUuuah63FfehWc0uQsL
-         xFroEyv9SF8nV/mPEErWXbEkgoN9ZBkrfICjzeQ8yLgS227xU+zAPfTMWaw+fWwm8WPF
-         FX4S1hVjcJCiigT3jt8N/+33qhLfhabhkKaFfEp2ZiYlX71wb2yrkLYIkHnJoAVEs5lK
-         rERPFykObvogox3rP5H8BkJwxy52orOIUaNWgxDdXvHaFOHp/DlAeG5JySNk5vX/lK3t
-         SjiBMXrbxOVxc8MqbnQRNKqNxCSRxIQkA77AcJMUxAdXkkftvQlGKzl5pP5B+NTkyIif
-         MLug==
+        bh=MFZ5g6ePWck4RnftCAKBYaj5N3MJY/Pg8EMG4OP6CPw=;
+        b=UpNbMJNkyRTRZZuBjQCKKJf6rAmYKwS0fzY3/HB/U9DOeTYr/CllHQBjIZLmKOKqX4
+         GBe6/15j4vqJFB3v4rOz8RCAX0HMb2UEGTGOcvRxYgevODD4UgPoCn1J5vUf/fcEdrxO
+         xKaYrN25bHIY7SP8pXe663guyPPN7cQ+EMU2xBPdYy9FjsBIfZo1RoNNq8wzuL5oN2fN
+         XoYYZ6ry6S/qWQroWtKCAoI+ayMDw1/jNn/fTTzBIXIt3dVmEnggu4DnuEdqXWqBNVP/
+         SRsIiw6j5VVCxvPeWHczJ9b52Lxxdyhui5r9FsM8scIkZ1e4UvruCgjPKneRNsTbqpkx
+         4j9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797479593; x=1798084393;
+        d=1e100.net; s=20260707; t=1797480403; x=1798085203;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=4h2ZKTQ9JnDCDyc9Z3cMsBg8KGHFiijoiiAtIQlGeI8=;
-        b=0b0LeM59i3iSYocCkOebnMYK1mVHilZJY/qhm7w5Sisi1+iVwjns1g3KuX/YLXB0xa
-         ryiMFopZf0c7zrxFDn3nagV7DqwTHMIR0WskU49mWDXKQyZ3KJgQaYwxsvGGaJH10cGc
-         yN9dPndBuondllHvCAnuO6IBKDlV4pvFwVb8cgZzkatynM2+p9oYWFNQsi0M2U5hNdS3
-         Aa959538E3lIVyzhSknfjdS/dXF4HVr4tzWDGm44gw80mvKCYsmsLKEMGIVv4OeJMXmE
-         ilFw771Or5pLyQsCP+QEFERJn0pb2QVyM1o2Zo05z4TS07/gdZowmEmzcLeQVcNw5B9C
-         o1og==
-X-Forwarded-Encrypted: i=1; AL+hErFuMPMVpTP86HIRBJv5LkeKmEqDN84jqSydhWg4ErcSWOrnpGOt0xMbQnva2mmrv9M5pDsTsNw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDfrH3SrXb+0Gh2QEYap6zOT84t4ovF6erZp+JAbV5S4XeVZhF
-	3BQSYT10N2IlGLSXBqPfP2s5LnfIA8ks7y3H0G4M9QBCpbfr2mz60/LY2BIXdGWBvBJOkIVogZP
-	05V+uhhWF8yFXJ1zQJnXPoYJexPj06vw=
-X-Gm-Gg: AZFdTZcRlO9MssG1I1JGc0d8O6V8EPKKr8ATFgg5PDBXSjHH6Au7TQd9VHHyn1Orb8n
-	Lac56c+LcKnwL5f6HiHcRWQ8mBFvWmple3aPaXnnboHxBku7meDlCLZzLixLHb2gsvwq78X8SAz
-	xpt4HTM26RHiuAgb1bZGmsrmnKXN/PGi62aXGcxH+3Qxo1D+iiCGJmik+DsoYvxUuRB+TS+cVMj
-	/5mEwMoDkrlMqd5ju+7AK6Pl4jvduLs6ECwDkgJ97O0ZL+S5CcGCo8Ij6ztoWlZXoXwj5hob23F
-	BoelwAGh7JzhJvHueos7owH/R1JXqtzdiJ3QaF6NhxW9HxejRx3qtLqRD076aywx9BqVOqtJKsu
-	EdcIpLpm4xwXBFevKyIraaX0aqe4H+UGNboGLwaV9cQTT3YTYUMA4fJ69Qg==
-X-Received: by 2002:a05:690e:14c5:b0:67d:b54b:3cb8 with SMTP id
- 956f58d0204a3-680bd4793ccmr238359d50.34.1797479592757; Wed, 16 Dec 2026
- 19:53:12 -0800 (PST)
+        bh=MFZ5g6ePWck4RnftCAKBYaj5N3MJY/Pg8EMG4OP6CPw=;
+        b=hETUOrpOLB90z2qwlowQ2b1W4jmmH/96E+E3JcSsiUmW3wQjnkYUK53tGYsbqnlKYA
+         AnKnsn1xind5klvFHYZaATjOSTDmU+YrH9TQeMGqhxhpzKJVTSIJ9oAkKiUxO/917+96
+         oDBGMhVETI0IQ3Oe9jSzKxX5uVECi3mj+lDdYep/0B5i5EYg/mFvK78ejGMRZSt0e1yc
+         D6Vf81ifkHZTnTLry/12DVhpn1whyorlzZQ46t7bDFk7bZ0ntBxm7YGyxKwoO3zuqEDt
+         LMl5x0bv5FnvftsNINlKUxKW8vWYfNNrBzpGAG7SVyNwxHEcbz20bRD9qzwtwnlISt74
+         +fHQ==
+X-Forwarded-Encrypted: i=1; AL+hErGG+aphw9LOsPG/qdiYRrzFBvocFWfWfsO3MMmLw1K1veESwSqvqpMUtZv430rOInfBa3Yvza0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEfBdwl/9PKn7fp9vbwE9Zzn8QcZRo4hFcrOoFlUQ/sGVKen5Cr
+	P2W819EBTdvK2Pbvh50KxtihcVY5eTB3xt0U/uL+HjB254c1OItrzjJzksStR0kmpeo11q8LEXZ
+	PvZxox5ev8Fo+pULom05W0u3/ag5frD4hpkFoNuQOwg==
+X-Gm-Gg: AZFdTZcx5sGUZml82lQ7JmJttSt4+vXq1oHawZyS/MWMxhZlWuB4aqRheb71eChEXti
+	bN3yGkqGaPmul1n+6a8ojpUPHUYTamGB3MAp/jvMBqpKnlGTmisQtxhRnBDNtBFp5whJhDQN2+v
+	LPYozwNwB1NUjsxe2bfeESUEuHxz4paMViWD4DYoaRWB85Tb7iILDGbYeq5vyKQeCSnWVVZJcEV
+	PHu1zQBa9B3wSsjapBKVM/YoDLzxmYUw6UfFxJ1GDdqcewVPuPZZ68WaRunHJBkYTnz3/0bIiGU
+	OjjBDFsOhIt0SmcNRMRC8ykaKppXSXgbeyZpiD8kcIKnca1+9+0G5Jf1HTXYNSMWg1PDLM/Hgfi
+	S+JPfKgKBqq5LTefIROiIzWIczOeQQ3CM3EPZgWzZypXwy4knQGMIZHHhlmfT9palpuD0dtpQ+I
+	lHMF4r1GCe44ixSKs=
+X-Received: by 2002:a17:907:c17:b0:c51:3b09:f7f8 with SMTP id
+ a640c23a62f3a-c56a35bcdcemr33209966b.25.1797480402761; Wed, 16 Dec 2026
+ 20:06:42 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,121 +104,44 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213-kbug-l1965-v1-1-7fe3b3884257@gmail.com> <179742285833.3136.2028456935353499752@kernel.org>
-In-Reply-To: <179742285833.3136.2028456935353499752@kernel.org>
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Date: Thu, 17 Dec 2026 10:53:01 +0700
-X-Gm-Features: Aa3M54obnmp5IbbF0rxim6zcTuGoSaqquSGipKvyPvlEDpKNvb7_tRhaUg_Mu4Y
-Message-ID: <CABjBT5UL5GTn077NZ=pQH1O1oxui+o=Q93mFOHS2RsQdA42EVQ@mail.gmail.com>
-Subject: Re: [PATCH net] net: dsa: qca8k: do not keep a stale PVID as port
- default VID
+References: <20261215134256.1953484-2-rmustafin@cloudlinux.com> <179743181455.3136.16247710532776431380@kernel.org>
+In-Reply-To: <179743181455.3136.16247710532776431380@kernel.org>
+From: Rustam Mustafin <rmustafin@cloudlinux.com>
+Date: Thu, 17 Dec 2026 11:06:31 +0700
+X-Gm-Features: Aa3M54qsGsiRDEBhrW40Co3jtFWmxNWXjVrAtGp1G5AmaB1gWawUY8IRNn2hFrc
+Message-ID: <CAG6=z5v6XYZaDaTEY9OdeDfYLycEk1DWn8w74YN=-6X_hxA+bQ@mail.gmail.com>
+Subject: Re: [PATCH ipsec v4 2/2] selftests: net: add vxlan over xfrm tunnel
+ MTU exceeded test
 To: netdev-bot+sashiko@kernel.org
-Cc: ansuelsmth@gmail.com, andrew@lunn.ch, olteanv@gmail.com, 
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au, 
 	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	f.fainelli@gmail.com, noodles@earth.li, netdev@vger.kernel.org
+	willemb@google.com, horms@kernel.org, shuah@kernel.org, 
+	netdev@vger.kernel.org, ipsec@lists.linux.dev, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-On Wed, 16 Dec 2026 12:07:38 +0000, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Medium]
-> Can this clear the PVID on adds that are not bridge PVID flag removals?
-[...]
-> dsa_user_check_8021q_upper() and dsa_port_can_apply_vlan_filtering()
-> reject an 8021q VID only when br_vlan_get_info() finds it on the bridge
-> master. A VID that is configured only on the bridge port is therefore
-> allowed. For example, on a VLAN aware bridge:
+On Wed, Dec 16, 2026 at 9:36 PM <netdev-bot+sashiko@kernel.org> wrote:
+> > +     echo -e "$out" | grep -q -E "From fc00:2::2 icmp_seq=.* Packet too big: mtu=1360" || rc=1
 >
->   bridge vlan add dev lan1 vid 100 pvid untagged
->   ip link add link lan1 name lan1.100 type vlan id 100
+> Does this grep see the Packet Too Big from the __xfrm6_output() branch
+> that the companion fix changes?
+> [ ... ]
+> The test does reproduce the oops on an unfixed kernel. Could the commit
+> message say what the test actually verifies? Alternatively, could the
+> test check the PTB produced by the fixed path?
 
-This is not allowed. A port VLAN always has a master entry in the
-bridge's own VLAN group (__vlan_add() -> br_vlan_get_master()), and
-br_vlan_get_info(br, ...) finds it with br_vlan_find(). In the test
-setup from the patch, qca8k in UML on a register model, the second
-command fails with and without the patch:
+The test sends three oversized packets. Without the fix, the first one
+triggers the oops. With the fix, it is dropped in ip6_fragment(), and the
+Packet Too Big goes to s1 itself, the source of the vxlan packet. vxlan
+does not notify host a on a routed interface, it only updates the MTU of
+the route. The second packet exceeds that MTU, so s1 sends a Packet Too
+Big to host a. This is the one the grep sees.
 
-  Error: dsa_core: This VLAN is already configured by the bridge.
+So the test verifies that s1 survives the first oversized packet and that
+host a then gets the correct MTU.
 
-The other two orders are refused before the driver is called:
+The IPV6_DONTFRAG half of the fix is not covered, because vxlan does not
+set this option on its socket.
 
-  upper first, then "bridge vlan add dev lan2 vid 200 pvid untagged":
-    Error: dsa_core: Port already has a VLAN upper with this VID.
-  upper created with vlan_filtering 0, then vlan_filtering 1:
-    Error: dsa_core: Must first remove VLAN uppers having VIDs also
-    present in bridge.
-
-So the replay in dsa_user_manage_vlan_filtering() cannot carry the
-PVID VID either.
-
-The refused "ip link add" does reach the driver, though.
-register_vlan_dev() calls vlan_vid_add() before netdev_upper_dev_link()
-and undoes it with vlan_vid_del() when the link is refused, so the port
-sees port_vlan_add(vid 100, flags 0) and then port_vlan_del(vid 100).
-This is the same without the patch. After the refused command, without
-the patch:
-
-  p1 mode=secure cvid=100 svid=100 egvid=100
-  vlan 100: (no entry)
-
-and with the patch:
-
-  p1 mode=secure cvid=0 svid=0 egvid=0
-  vlan 100: (no entry)
-
-In both cases the bridge still shows VLAN 100 as the PVID of lan1 and
-the port is no longer in VLAN 100 in the VLAN table, so untagged frames
-are not accepted into VLAN 100 before the patch either. Checking
-vlan->changed in qca8k_port_vlan_add() would not change the result,
-because the port_vlan_del() that follows removes the port from the VLAN
-anyway. The cause is how a refused 8021q upper is unwound on a DSA user
-port, where VLANs are not refcounted. I would leave it out of this fix.
-
-> [Severity: Medium]
-> Can a failure here leave priv->port_pvid[port] wrong for good?
-[...]
-> Would it be better to clear port_pvid[port] in the delete path
-> even when the register write fails?
-
-The sequence is right. I see it when the model fails the PORT_VLAN_CTRL0
-write. I still think keeping port_pvid[] is better. While VLAN filtering
-is on, port_pvid[] is the value in the default VID registers. After a
-failed write it still says what the hardware has, and the next add of
-that VLAN repairs it:
-
-  bridge vlan del dev lan1 vid 100      (CTRL0 write fails)
-    p1 mode=secure cvid=100 svid=100 egvid=0
-    vlan 100: p1=- p2=tag
-  bridge vlan add dev lan1 vid 100
-    p1 mode=secure cvid=0 svid=0 egvid=0
-    vlan 100: p1=tag p2=tag
-
-If port_pvid[] were cleared on the failure, the second command would
-leave CVID 100 in place with the port a member of VLAN 100 again. That
-is the bug the patch fixes, and it would stay until VLAN filtering is
-toggled.
-
-Until that add, the port is not a member of VLAN 100, because
-qca8k_vlan_del() has already succeeded. The datasheet says secure mode
-discards frames with an ingress membership violation, so writing 100
-back on a filtering toggle should not let untagged frames in. As with
-the rest of the patch, this was not observed on a device. Writing
-EGRESS_VLAN without writing PORT_VLAN_CTRL0 can also happen before the
-patch, which did the same two writes in the same order.
-
-> [Severity: Low]
-[...]
-> Would adding the same "if (vid == 0) return 0;" early return to
-> qca8k_vlan_del() make the code enforce this, rather than rely on how the
-> hardware behaves?
-
-The patch does not change this path. qca8k_vlan_del() writes a VID 0
-entry back only if the READ of a missing VID shows another port as a
-member. If the hardware did that, qca8k_vlan_add() would give every new
-VLAN the same extra members, as it keeps the other ports' fields from
-that READ. So the patch does not rely on anything new here. The early
-return would still be cleaner, and I can send it as a separate patch if
-wanted.
-
-I can share the script and logs for the above on request.
-
-Thanks,
-Anh
+Br,
+Rustam
