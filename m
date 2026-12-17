@@ -1,59 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797475835;
-	b=q214dCsvGqLMBAGUJ320jZrWZm42f3bUKc2kDOkjBs+WNa/1/vC5kMzg6SKEE+C3xElP
-	 UAXyOXg10qxNEsn+KM5SOMO4GwdG/flQajAeLDn1gpcx0aS/s3wCIfCHQQATLVCnU6ACW
-	 7JWr+pNETiRYrdaW5oAEqXVpc+JoyKqSzYt94bMom1Rq4b9zUPhJzDgSET7ei63tgSZLT
-	 I1ky4n+fHixYCHkxwGMMlnIppihBUTpc+E06O5yQdqpVSvziHxUlBdXUqixEIuudhL82y
-	 9bSmSn7yFcw3yRXZd8+l997yCa0UBOAt0KemL7BxWSJxbEjrNlo51fiWyBiOOsE/Rpg==
+	t=1797476099;
+	b=3d3QcdvS7YyqSi4b0JXdbQ7TF25t+Smzbiu95I2zMJpWMJWLd/mtuURQsW1l5A60FFsk
+	 A3nCmlhUwhiFjV0x/tR06z4wdm0HfdU4lvxjkugj7RlMFG+NNYhmcmzJTgt67BQShu9W9
+	 Au0i3Kk/C954jbj0ZnvOQFYxK0FvhZaxqu1Ry5zW8ZxrRqpvx46wnh4d5i74mxGSnHD56
+	 xeRwTxINTcFDIiK853g0e75jHMymluL4T4epd9R5ziWR1+cZKobnJibgal6cxfufw+0pF
+	 Ku8KceyajKhwaaknr3dbDYKHyb1JElF/G7fft/Zil+PwnNQkOWgp37Vh1zQxd7ExgkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797475835;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=lmaz9cNGBHSFcUxprIX3wnC/rmJrLhenEDX1OywjWtE=;
-	b=T+JfqH93ksoPpLZ75mBJptr8tCUEvO2KHRilrbLPik7nQH9U1CDTnwUjDBcn1x55lVJs
-	 OUNkp+RvV2Rt6RnFOkskCHuU1zOJmtgOoXMS7lX3mtRC6pLOfJzbZDqwi00CasCi+jfFq
-	 OeDRs7p78gFN2XlZwbdYk9yN1rQGHXoTwqB7lGyyG/pLrSUXURXq8Ki0ewM/+M24qAXYH
-	 vjaupd+pCSnyY3eIWcMHyfBQ+JBJX3mNji1ytN+gVMZfIntm8AvkfndkBTrAQDE9udIqz
-	 R4Aqp3ZvL7gD/3iwbcIBwaAsB6yPjDQy8yMEnxUUMPD0RjgXt7UOvGRsm4BUr1kU+Qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797476099;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=uYFKfqh3A2PWHp5YbxBVUWkJRU5ZiAqwRBsyUM6n4mE=;
+	b=A+/2fPewed/EjjE7y2fwViCcOomBPM9wEB2b5B/qEAqgUh/i5X7+N4IJDBPsKLMu3USa
+	 88OfSaCYG2CiJaWPrY8Dw2ifLFj8xobig8MAubcSHvHt1EgKiMr/LDu+gbp8+sfkdk6k7
+	 IUnW2pgSVjFIBoK1KOZenVjWHIEAEeo5oodNuaIZxlM3E0UPQvGkiUggI+ZItkQWSBGYb
+	 LPJ+7/VpYUvsVzJB7csUVyD/EOaKDxaH6xB/xLZUjiib1n7ooESXn+IrJCEdKLTUWdBA6
+	 G3kOk4W8ul2R6PMgTN1PkXn31EjFWmsa1pEFS/Rhm5+DgbI6A8cMyMBpaNBMjfWOwdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VAVIBK/K";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TFWtGsmr;
+	arc=none smtp.remote-ip=209.85.222.200
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D45EE606A322;
-	Thu, 17 Dec 2026 02:50:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D48C7606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 02:54:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D48C7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VAVIBK/K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A25E1F01568;
-	Thu, 17 Dec 2026 02:50:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797475835;
-	bh=lmaz9cNGBHSFcUxprIX3wnC/rmJrLhenEDX1OywjWtE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VAVIBK/KOFbjNxrf9Ey7ewYKdFjbm+PzPbDinjPff9xk2CFYI8HsAntHo0EPpo2qE
-	 lANuecFFncPjjMPn5Gb4C8qt4LdjbkW4Gx/MWdKXOCBS9HqJksdi5YVOrWk3S8Na5k
-	 cFXHaL+AK9EDTEOJZK/9yVTVePwje1vvzp2eyRQVNTgq7KbzqUZmWQOj2cDiur8XG7
-	 NtOwavCZg+OfQP3HPYABMdJzjB7iXUd9rqTfEyTTGKCaQJ0Lk1J9D7SCM7xMtLrXQP
-	 oBLctWklkOL013DO9/22oc4iiI9usYwV65hjj7SIWI0x2JpGTdWrl6MZBjkPM1wzvv
-	 HwL13tFusm2Xw==
-Subject:
- Re: [PATCH net 1/2] netfilter: ipv6: stop the conntrack fragment search at AH
-From: netdev-bot+sashiko@kernel.org
-To: pablo@netfilter.org
-Cc: netfilter-devel@vger.kernel.org, davem@davemloft.net,
- netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
- edumazet@kernel.org, horms@kernel.org, fw@strlen.de, ja@ssi.bg
-Date: Thu, 17 Dec 2026 02:50:34 +0000
-Message-ID: <179747583482.3147.13315542055987519410@kernel.org>
-In-Reply-To: <20261216015355.3183366-2-pablo@netfilter.org>
-References: <20261216015355.3183366-2-pablo@netfilter.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TFWtGsmr
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9496ff065bcso48007385a.3
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 18:54:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797476098; x=1798080898; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uYFKfqh3A2PWHp5YbxBVUWkJRU5ZiAqwRBsyUM6n4mE=;
+        b=TFWtGsmrjdpCrbplT/t0EQWrONee4kfRAYFjHuFF00x6oFlqHt98QCo+Jb1MD8aWtk
+         T0sYcn3H3iKK35wJNSA4MQiXHOnJ9bVztlaTvpXRJzJV7anvdR5PO6YRlI30DEorW9Z3
+         moBSURCLGYBy69gDDkcS3JUE9AzDOzc0011eE7lHObdXiP6+IDSZGomWjmZfrJzs+7Xi
+         F2npC101ppqQXXufHCsJ3NSWVnreSyKxMJeiJHSy3ZASYyaiciCrEP2ZWDWKBIeOt/tG
+         Uc/Kd7Hi7x04TTtYtJ3ucYksU/mZgV1PBOw+lb4vuHYujsPd1jbgOztkzPDuukeztDlJ
+         TaYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797476098; x=1798080898;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uYFKfqh3A2PWHp5YbxBVUWkJRU5ZiAqwRBsyUM6n4mE=;
+        b=2BZ1z8ROjQUMFAWt/pw+3S2uCJnDr4JwUwiSkctD5u+cjelwIwYUoxargl9x2tzK7y
+         yW9J6/OS2iDRcQhRtFg/wUmkNPC7Gtpo0AEGMTCzM7C4eGYOBaO72QK2mM1RgC2liId6
+         7b0tMc9A+Uq8XNRtdi4cJnQ0qLTnEaJHsCKAcTJ7F+OQeaEgBU0YxnssiWqbFVkU04xo
+         BMeuQcqHV4XBRlGP09AIqfQ1G2xe5LgAr4yN/0dlz8F9w3ThwFFWD4Q22mPrbXz1IfMd
+         wSNsiIzSQLyuwzmtN1ZZINOptzO4+yP1RThOzQeiOgHlfgGwxkIdFS9fFcrkwuLNvMUX
+         rhhw==
+X-Gm-Message-State: AB4q+uFm48R8qxIeCe6d1yeONQjV9aEtjIK9TNJAOGdbUDE8AHzSuhMk
+	SDsff4X1ho7r0YWbn6fZopIg50TsSHh7p10S7tjtRmcROH0rq8BOI22L6+UGxXt8zxVk8i4Ev8h
+	a2wt+L/4v7Q==
+X-Received: from qkbg5.prod.google.com ([2002:a05:620a:a345:b0:94c:950b:3678])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:307:b0:947:b201:faba
+ with SMTP id af79cd13be357-94f1355f8d0mr45977885a.66.1797476097574; Wed, 16
+ Dec 2026 18:54:57 -0800 (PST)
+Date: Wed, 16 Dec 2026 21:54:56 -0500
+In-Reply-To: <20261208051402.62287-4-wangliang.w@bytedance.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,121 +76,107 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261208051402.62287-4-wangliang.w@bytedance.com>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261217025457.748033-1-willemb@google.com>
+Subject: Re: [PATCH net 0/2] vxlan: invalidate cached routes on learned MAC migration
+From: Willem de Bruijn <willemb@google.com>
+To: Wang Liang <wangliang.w@bytedance.com>
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	shuah@kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] This patch makes find_prev_fhdr() in
-  net/ipv6/netfilter/nf_conntrack_reasm.c accept only HOP, ROUTING and…
-
---
-
-netfilter: ipv6: stop the conntrack fragment search at AH
-
-This patch limits the extension header walk in find_prev_fhdr() to Hop-by-Hop,
-Routing and Destination Options headers. The search for a Fragment header
-now stops at AH, so conntrack no longer reassembles a datagram whose Fragment
-header comes after AH. A Fragment header placed before AH is still
-reassembled.
-
-> diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
-> index e8830a5d6bb84..5910596727d17 100644
-> --- a/net/ipv6/netfilter/nf_conntrack_reasm.c
-> +++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
-> @@ -417,13 +417,11 @@ find_prev_fhdr(struct sk_buff *skb, u8 *prevhdrp, int *prevhoff, int *fhoff)
->  		struct ipv6_opt_hdr hdr;
->  		int hdrlen;
+On Tue, 08 Dec 2026 13:14:03 +0800, Wang Liang wrote:
+> A learned MAC can migrate to another VTEP while its per-CPU destination
+> cache retains a route to the old VTEP. When the two VTEPs require different
+> underlay gateways or interfaces, the FDB shows the new destination but
+> subsequent unicast traffic fails to reach it.
 >
-> -		if (!ipv6_ext_hdr(nexthdr)) {
-> +		if (nexthdr != NEXTHDR_HOP &&
-> +		    nexthdr != NEXTHDR_ROUTING &&
-> +		    nexthdr != NEXTHDR_DEST)
->  			return -1;
-
-[Severity: Medium]
-With this change, the defrag walker and the conntrack L4 parser no longer
-cover the same headers. Can this let unreassembled fragments into
-conntrack?
-
-Take a datagram laid out as IPv6 -> [HOP/DEST/ROUTING]* -> AH -> Frag -> L4.
-find_prev_fhdr() now returns -1 when it reaches NEXTHDR_AUTH.
-nf_ct_frag6_gather() turns that into 0:
-
-    if (find_prev_fhdr(skb, &prevhdr, &nhoff, &fhoff) < 0)
-        return 0;
-
-ipv6_defrag() then maps 0 to NF_ACCEPT:
-
-    return err == 0 ? NF_ACCEPT : NF_DROP;
-
-So the fragment is accepted without reassembly. It also skips the RFC 8200
-check in ipv6frag_thdr_truncated().
-
-Conntrack itself still parses past AH. nf_conntrack_in()->get_l4proto()->
-ipv6_get_l4proto() calls ipv6_skip_exthdr(). That function skips AH and also
-skips a Fragment header with offset 0:
-
-net/ipv6/exthdrs_core.c:ipv6_skip_exthdr() {
-    ...
-            *frag_offp = *fp;
-            if (ntohs(*frag_offp) & ~0x7)
-                break;
-            hdrlen = 8;
-        } else if (nexthdr == NEXTHDR_AUTH)
-            hdrlen = ipv6_authlen(hp);
-    ...
-}
-
-Because of this, the first fragment is classified and tracked as a complete
-TCP/UDP/ICMPv6 packet, although it holds only part of the payload. TCP window
-tracking, NAT port rewriting and helpers would then all run on a partial L4
-payload.
-
-Every later fragment fails this check in ipv6_get_l4proto():
-
-    if (protoff < 0 || (frag_off & htons(~0x7)) != 0) {
-
-nf_conntrack_in() then increments the invalid counter and returns NF_ACCEPT
-with no ct attached. The ruleset sees those fragments as ct state invalid,
-and NAT is not applied to them.
-
-Before this patch, both walkers handled the same header set: ipv6_ext_hdr()
-plus ipv6_authlen() for AH, with the same IP6_MAX_EXT_HDRS_CNT limit. Any
-datagram conntrack could parse was therefore reassembled first.
-
-Now a sender can skip netfilter IPv6 defragmentation by putting an AH header
-in front of the Fragment header. Transit nodes do not verify AH, so the AH
-does not have to be valid.
-
-The commit message only says reassembly still happens when the Fragment
-header comes before AH. How should conntrack, NAT and the ruleset treat the
-AH-before-Fragment layout?
-
-Should ipv6_get_l4proto() or ipv6_skip_exthdr() also stop at a Fragment
-header that follows AH? Alternatively, should such packets be dropped or
-explicitly marked untracked, instead of having a ct entry built from the
-first fragment alone?
-
+> Patch 1 resets the remote destination cache in vxlan_snoop(), matching the
+> existing reset in vxlan_fdb_replace(). Patch 2 adds a network-namespace
+> regression test covering IPv4 and IPv6 outer tunnels and both migration
+> directions after warming caches on two CPUs.
 >
-> -		}
-> -		if (nexthdr == NEXTHDR_NONE) {
-> -			pr_debug("next header is none\n");
-> -			return -1;
-> -		}
-> +
->  		if (unlikely(exthdr_cnt++ >= IP6_MAX_EXT_HDRS_CNT))
->  			return -1;
+> The issue was validated on the upstream base below using two-CPU x86_64
+> QEMU guests with the same kernel configuration and test initramfs. No
+> kernel instrumentation or delay injection was used to trigger the bug.
+> The unpatched kernel passes learning, cache warming and FDB migration,
+> then fails unicast delivery for both outer families. With the one-line
+> fix, all 12 checks pass, including migration back to the original VTEP.
+> The reproducer also fails as expected on a BSK 5.15 host kernel.
+>
+> Validation:
+> - GCC 12.2.0 runtime kernel builds with W=1: pass, no compiler warnings.
+> - Upstream unpatched regression: both outer families fail at delivery.
+> - Upstream patched regression: all 12 checks pass on CPUs 0 and 1.
+> - Clang 19.1.7 full allmodconfig with W=1: fails in unchanged Coda code
+>   due to unused-but-set-variable warnings promoted by WERROR.
+> - Clang 19.1.7 VXLAN directory under allmodconfig with W=1 and WERROR:
+>   all four sources compile and the module object links without warnings.
+> - Clang 19.1.7 full allyesconfig with W=1: fails in the same unchanged
+>   Coda code due to unused-but-set-variable warnings promoted by WERROR.
+> - Clang 19.1.7 VXLAN directory under allyesconfig with W=1 and WERROR:
+>   all four sources compile and built-in.a is assembled without warnings.
+> - Strict checkpatch with human sign-offs: fix clean; selftest has only the generic
+>   new-file MAINTAINERS warning. Existing entries cover the new test.
+> - Both email patches apply with git am and reproduce the final files.
+>
+> An initial GCC allmodconfig build encountered a pre-existing
+> -Werror=format-truncation diagnostic in kernel/locking/lockdep_proc.c.
+> That file is unchanged from the upstream base. Clang 19 allmodconfig
+> also encounters pre-existing unused-but-set-variable errors in Coda.
+> These files match the upstream base, and no warnings have been suppressed.
+> Both Clang full configurations failed in unchanged Coda code. The
+> focused VXLAN builds passed for CONFIG_VXLAN=m and CONFIG_VXLAN=y,
+> retaining W=1 and CONFIG_WERROR=y. Whole-kernel build validation remains
+> limited by these baseline failures; no warnings have been suppressed.
+>
+> AI assistance and inputs: TRAE provided LLM assistance. The input was a
+> supplied proposal to invalidate the per-remote VXLAN destination cache
+> on learned-MAC migration, together with the VXLAN/dst_cache
+> implementation and existing networking selftests.
+>
+> Prompt summary for this extended session: review the proposed failure
+> mechanism and the introducing commit; implement a minimal upstream fix
+> and a CPU-pinned network-namespace regression test; validate unpatched
+> and patched kernels on a two-CPU VM; prepare the patch series,
+> descriptions, and AI-assistance disclosure.
+>
+> Affected content: the one-line kernel fix, the shell regression test and
+> Makefile registration, both changelogs, this cover letter, and the local
+> validation report and test harness. Validation used network namespaces,
+> mausezahn, taskset, traffic-control ingress counters, QEMU guests,
+> compiler builds, and checkpatch in validation mode. The observed
+> outcomes and full-build limitations are listed above.
+>
+> The human Signed-off-by lines are preserved as the final trailers.
+> The human submitter retains full responsibility for reviewing the
+> generated content, confirming GPL-2.0-only compatibility, certifying
+> the DCO, and defending the submission during review. AI assistance
+> is disclosed in prose following generated-content.rst. Upstream commit
+> 1e035297ffda ("docs: remove Assisted-by references") removed the
+> Assisted-by trailer requirement in October 2026.
+>
+> wangliang.w (2):
+>   vxlan: reset destination cache on MAC migration
+>   selftests: net: cover learned VXLAN FDB migration
+>
+>  drivers/net/vxlan/vxlan_core.c                |   1 +
+>  tools/testing/selftests/net/Makefile          |   1 +
+>  .../selftests/net/test_vxlan_fdb_migration.sh | 280 ++++++++++++++++++
+>  3 files changed, 282 insertions(+)
+>  create mode 100755 tools/testing/selftests/net/test_vxlan_fdb_migration.sh
+>
+>
+> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
 
-[ ... ]
+This series fails the NIPA shellcheck check. Please fix the shellcheck
+warnings/errors (you can verify locally with "shellcheck -x -e SC2317 -e
+SC2329") and resend as v2.
+
+  patch 2/2: https://netdev-ctrl.bots.linux.dev/logs/build/1235284/15065600/shellcheck/summary
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216015355.3183366-2-pablo%40netfilter.org
+pw-bot: cr
