@@ -1,59 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504895;
-	b=4HQSAtsSZLyBdT2HMAmND1cNmKSY9nMr2ClTOroNelfseMXgRT+/Z0NvyN1DiBx1jp3X
-	 AsQOOwVZewLZAoC89AhT+p4FGj28yj72l11ic0Xtli+bE0/GoPj6t0GmO//ECubxuZX1u
-	 xF+toMFvHmRHHcl1BVMzcGoj1QcbL6tNxKWq23wZpSiWnHQFfugVmFuyRJ7TkX7KV2F+I
-	 AXx3/TwRWppZId+rDmgJ34rN/A9ztZhXdQafzJbED1LytKJFFYP0Bh7i2g1bNBUf8/cH+
-	 udbnitzkPdVaSCXoksuCMMwnH798ymV7/5OSzBa4rVcx++MDdDIsO+aBM856OquWBUg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504895;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=A2DO0v00fPQvFus4JqScnoyQC4086GRvTFZEv83ObTA=;
-	b=F5fRLGJLoQWpjw55JSkAMsrdRbptN5LnOMZnC0NfnmjgZ8slKlJOJavFgNO+zdaZg6G+
-	 Tdae+pqxILJOoKBzlCnW10zWm1xW8LZ9c8zbbP6WTBTQB+UkonnDh4nzUrn+C0sJNgDAy
-	 jgt1gbgniev8rcyrO8vYTVT5zBgh0d/rDNc0OWAq7aqFxP+SQm6iJ3baFQuvdM/u2BjtJ
-	 i+4vLeOkxx/ENLE6q1et4W+XncWSkSDcYwCk3SbNAsNGHH0aEkXoko06VVeLEFBFJcUr7
-	 Ntsmc0iy/hWx6/jFYDwejPADNDbVh0TpskN0WBhs3tVSD14U6O14PD9OxrQIzex+AYA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nTH3NHUY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797504922;
+	b=mE2BEdyMrz3xD5z2Oy0+b3TAqewRxffU3xiou07HhbNwD4agO9MfaRH+2Qf6vQNyEitD
+	 CfkeXlZ09l/OdrQXuvSuHermb3NMi4juf5B6bt/Uu4dmC5Xv01mcuKTc0JT6dJCY6gRPW
+	 pMBnm0QdNral54GvXXCn0Ra6Dd5s1pgEkp95MOiuP4KZ7P+7S8IZDm8U6Pdjyvh7bvRN3
+	 ZpcPmCaXTXynogxmSl8FjMIPNhieUb0o0cVQH9nysh/8qCUNXHaY/Pl8WXuG61vSZjVMW
+	 jWqz5tUd8dZ9Z93kP+dv226ZXIWzMhrfcPPNZEqs6O4oYCySmPtAYq7KQQHdyWzaKaA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504922;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
+	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=6ikxDEffXqioAL7AKGmlJqAGam/95UFxvcG43+8Jud0=;
+	b=qiRkRv1EE+IXxoXQnKJjAY2i8DcHrP5zxUbzgVs58xDosOQTeA7BsiCbUxiFzil5L4fo
+	 ilkbuEFlh27ZsKmGVhlDsy+mmDvLy2XnhEumQ5cvt2Um7RhUd6X/r3ltWCCLR7j3UBv3k
+	 DoZIbqLBVoOqWYzvOBUcE/kn3dCZe2NTC0gMyNOR5s9QrsjeppHvk20i6lvTEgPF3HFm9
+	 ztg3Cuq039RvPYMRXTGcyYd2GgOxRnQfBZlqInBRPdeqEHmaRVz2Zk4U9G59Px8TNl+QO
+	 niWb08qytD2Ec1SvpBSizm9KitTf0P4Ex/ZlniRXh/PUP0ja3ocWp7XEGsdQxDTy+dQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=ta4xe8Zv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.14
+Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazolkn19011014.outbound.protection.outlook.com [52.103.66.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DF97606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:54:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5136F606A31D;
+	Thu, 17 Dec 2026 10:55:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5136F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nTH3NHUY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69CCF1F00936;
-	Thu, 17 Dec 2026 10:54:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797504894;
-	bh=A2DO0v00fPQvFus4JqScnoyQC4086GRvTFZEv83ObTA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nTH3NHUYaSY9aF3Hu3AQdbtxd9yVji1pGguIkX629JIte8rIdBF0y5GlCqFILV+h7
-	 VLJaxbXoeyEf8//Pv4nICySMw9eRSdiH5xHgXewkLUioTbQQwcbb1JGZujzwyWjSfp
-	 S2FU6A94Lhx5aP5hfYJiRDuvEyvzlEOZ2BzKXyJ9tw2XRwms1x/TIkllfOdwssq+zM
-	 M0jtGcdBLVVu+b+uqGh0pK/jZiU/DBXzJv4v+ziRORiLqIjpGGUkIQqfyX6YD4dNVX
-	 Ob9QH+raQhokhIGmiMIwhw3r90xOjtizVqwdYneJmm0t/q73GmylJ/V1dBtr8f18ON
-	 d/8ZGSwStjpsg==
-Subject: Re: [PATCH net v2] wireguard: device: wait for receive processing in
- wg_stop()
-From: netdev-bot+sashiko@kernel.org
-To: theodorlarionov@gmail.com
-Cc: Jason@zx2c4.com, wireguard@lists.zx2c4.com, netdev@vger.kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com
-Date: Thu, 17 Dec 2026 10:54:53 +0000
-Message-ID: <179750489398.3147.3225768221679609280@kernel.org>
-In-Reply-To: <20261215075220.973519-1-theodorlarionov@gmail.com>
-References: <20261215075220.973519-1-theodorlarionov@gmail.com>
-X-sashiko-severity: Medium
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=ta4xe8Zv
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=QD2jjqhtHQX8cMVn6tfahEbSIqd2fn+LbUbKoxJ0QBZgfmk/g7tTjO/7n+n8Q6QVvqSav7DvM6TfRS5L/CYp5813CxgLOtxrHeAfq+TpoEVX07c0PwWXiQn4eijHMhLXKel4uyPuI4bkWyLHY6s61yyy+Z37TIFyJtZcFyEV4G3yLpCV8lDFp2zDBVVctn+rC22CgzZ2Fl75HNB5yaeBkBwmuG9E0A4M2/dQdY1vbLN3b3Mf+gJWIuAZDt3VosHFCFUJr2DA5NYbFjTh0OTruaQpJqFlrxrQ/Sj/UvXO/q5lnXMedQD9ZrY0nkSyHwdgOu+lEmYIWNN29F5sXukfJg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6ikxDEffXqioAL7AKGmlJqAGam/95UFxvcG43+8Jud0=;
+ b=IxO7vXZkKdcemqlg0IX04VSHQTO/LSS2GoLDFm8+e6sZlInYRgDV//WJZg2/IJhzTlGQIXMrO5q/TE19W0JQBuSug5l90GVGMrLJePI9+i9TI0ub7h5kVK1Wb3q6Ry4Cxac0CF8+vp80Q26tHRNvX4ViOFbZg2GkHu110y2cBPdRKQ5cS+dwm9vw+woGIH3QE3Iu9rZYHCVYNyaIma3aqPIsURZ0qFNxwi5S+R1+a4/ZnZLoXB5eY9F8GITrRukzclCAUIdqNQqvwAxhGHOLI48Q57YHZQbshCvkG8PrIF9VJi+LhZndIaDx9Tf+fpPdzk9Ebb2bhs7VIXtT8PwxdQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6ikxDEffXqioAL7AKGmlJqAGam/95UFxvcG43+8Jud0=;
+ b=ta4xe8Zv5eg+n7gKp0FmsO3uLsBORjsTESs9HRVwLrBGbcHv5Pawi3axVqnN5NjCnldm4D5KEoRWEE/hlw+Kyyj6U3DZlMpKhgpHeR1ZOnH0Sl4Sr/deP9uhm8BZFFBBpJCZvlPVdkcSQSKilEwprg3vmYWOZ+NYFFy0HHIsTCQmPB5XFADbrzu7g98QT3otc1t8JONwgA0k8fR6UyPCZZt6v77F+r+26jCYYMa+Yi3p+bz4dsBF8ZSftxnf2yc+d6YUx6cPvpOyaYJFphwT9/TAlCVYz5pYwpVhjzvW5ggsWT127T3S/MOHDiMQafH0CoAxGKoGjJeGEc5e+zJvjA==
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+ by OS3PR01MB10280.jpnprd01.prod.outlook.com (2603:1096:604:1e1::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Thu, 17 Dec
+ 2026 10:55:15 +0000
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
+ 10:55:15 +0000
+From: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Subject: =?us-ascii?Q?Re:_[PATCH_net_v2]_vhost=5Fnet:_make_the_XDP_batch?=
+	=?us-ascii?Q?_path_drop_bad_TX_packets_like_sendmsg()?=
+Message-ID:
+ <OS3PR01MB10251111A97DD5EE5707BD336E75D2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+To: <mst@redhat.com>
+Cc: <yanhaishuang@cmss.chinamobile.com>, <jasowangio@gmail.com>, 
+	<eperezma@redhat.com>, <davem@davemloft.net>, 
+	<edumazet@kernel.org>, <kuba@kernel.org>, 
+	<pabeni@redhat.com>, <horms@kernel.org>, 
+	<willemb@google.com>, <wangyunjian@huawei.com>, 
+	<zhaogongyi@bytedance.com>, <kvm@vger.kernel.org>, 
+	<virtualization@lists.linux.dev>, <netdev@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
+In-Reply-To: <20261217040410-mutt-send-email-mst@kernel.org>
+References: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com>
+	<20261217040410-mutt-send-email-mst@kernel.org>
+Date: Thu, 17 Dec 2026 10:55:10 +0000
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: TPYP295CA0045.TWNP295.PROD.OUTLOOK.COM (2603:1096:7d0:7::6)
+ To OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+X-Microsoft-Original-Message-ID:
+ <69d1d2c7-77e4-4d16-95f9-c3846fcc5c8a@milk.local>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,201 +102,171 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|OS3PR01MB10280:EE_
+X-MS-Office365-Filtering-Correlation-Id: 46552920-4df0-4a56-eb56-08df5c2c3b7a
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|24021099003|55001999006|15080799012|25010399006|51005399006|4140399003|5072599009|8060799015|6090799003|23021999003|22091999003|24121999003|25031999004|19110799012|1602099012|40105399003|10035399007|440099028|4302099013|3412199025;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?Q1lkcGRPeno2d1VxUVNZRzlYbUVnNlYwdHF0cEVxcTRjaVlTT1FRRFVBcER0?=
+ =?utf-8?B?VlF0RlVJRCtpYThnWE5YS3RsNFYxOTVPL2xHaUV5bkRzbHl5M3UvbXk0MC9O?=
+ =?utf-8?B?aG1EcnM2aVBRY01obGMxMCttdUh4dkdXMFJRZDJxS2kwZVRqMXN5UnFJQmZI?=
+ =?utf-8?B?M1JaMVFvN3ZialJzdC8rdDFLRFFtWi9Jam1LNnZ4T0lFRnErczZjaTdla3dn?=
+ =?utf-8?B?Qm1HVDJaQzQxT2xYMmxJNGQ1Vnc4UWtHeHkxOHF4T21SVjBrSFlxS3k0dTJP?=
+ =?utf-8?B?alpQMUQ4aGVibm5PUG1TRUNtQ0NIRFY3QjJuaWxETmR6akt5UkZRditqdHh3?=
+ =?utf-8?B?M2lhcTlSZExUV09IS0hIMXRONWZpS3IydTBQQitGc2E5UzZRV1QwZVowc0ZW?=
+ =?utf-8?B?dGVNZXA3bjVKYUdYQ1FVcXZQUUg1MWV5SHUzN2Y0VjAyRXZEWEcraUR1cXBH?=
+ =?utf-8?B?amZVUXAzVnUvaDJBZ1BsUzhNQTNHUEFpTG4xMEdZOXNZN2htcW1PL3RUOEVx?=
+ =?utf-8?B?RHhTMjBqUUxxeDN3MXJHQ0w0VWliNXVjZlo3RmY1NzZBUm5mS29Ha1pRZUJ6?=
+ =?utf-8?B?OS9vSEh1RmJrbHltZUlFVExDdEU2c0UwcVB3aHpqZ05qV3pxZjAwd3c1elVS?=
+ =?utf-8?B?VmlkRGQyMlZ4clhZL3dzSUpzRDlXWXRybG1oTUE1UUJRS2V0ZGdWSURJQS9x?=
+ =?utf-8?B?UkE1UC96MTVlb0svTHlWMWJGNG1GU0ZLNmRvMFpNNDE4Y1hBZmd1T1l5WW1G?=
+ =?utf-8?B?K3o4RENtRmppaHcrTTVNZmcvWkYzcFF0OUpEa3JXZndrVnF2OVR1WEUxNm93?=
+ =?utf-8?B?d3ZiNlJSd1o4SUhkZUJTM01iSmc5N1p0Z1VoYmhqR0I3b1l1K240NUZzUTV0?=
+ =?utf-8?B?MFlyL0xJNE0xTU1MR2V4RlBzamN0RHozS1pPeGNHMzV6cVhQbnBLYmJyMjVk?=
+ =?utf-8?B?TFdVYWdtaW9yRXRkaE9yUC9iS2pPMS82QkFtSE5mYlVaQUVzTTBrM1krem5j?=
+ =?utf-8?B?eHJUc1RhZlg5bTZtdUFlNkV4U0Mrc2Ixb0JLb1F0WlhqZkUwOSsvb0Y0VGVJ?=
+ =?utf-8?B?SjFpSVRHSHV0bkVXbUsyMWxmME1GcXlpYUdUU0NIR3pHVVN1aW0zeWdFOUpO?=
+ =?utf-8?B?UUlqYXZzR0M0MUtKZGxGay9JMEk4b2tNMlFoYm04NjNPQUFRUE85TEd4bmZI?=
+ =?utf-8?B?REtZejcwUHplQW1WZDNqYUVhbW9vRjdnZEdXb3phQSt6elRQck4rK0FISFdm?=
+ =?utf-8?B?cU9NYXJ0TGVkc2I5ck9RTmdBTXhHWnVYVVc0NUx4cjdxY3ZnZW1hckVhVHNM?=
+ =?utf-8?B?OHBWaUFocHRhZU14K25nVU1ETTJkTy9tZk55cjNtYTJvL1ZmMHJ2Mk9BblNG?=
+ =?utf-8?B?dFVZRUxrMU43SWlWQUp4cVBRWlIzSzJNQ1JBQlZPZUtydHBGR2tKTXkyWnpQ?=
+ =?utf-8?B?c3FPOWtOZmtOdWJlSGJxKzFPK0tQMjNOSTIrV2Rjanh6MnZ2NDhYRHhSUFNp?=
+ =?utf-8?Q?KguRWiIvCCXB6nkv7SekiFuGcxq?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?LzJhS0ErRk52dTBkNU9MWVhvQUxXNkhYT1Z6MXp1Z29XSkFiSzh5dVdEemlr?=
+ =?utf-8?B?QzRibUgwTWFYT0xDeC83aktNa2dpWXNGcnl6T0d2UEwxNElKc0xjZEowNEZq?=
+ =?utf-8?B?cnd2UFRHUU1TNW1JNEcxKzE4NEkvVEIyKzlaUFZMM3hvdng3eUQzams5Y2Uv?=
+ =?utf-8?B?SXJaREU2cENwaTR6T2ZBeUtaT0x2TFY0a0F6WFhaSlEvQ1JyRitVWG8zSlQ3?=
+ =?utf-8?B?QU9YUjg1UXAyNG80L2FsWFowRnAza2lSUDhNYXdUK2wrRWp4STBmK2lFdzd6?=
+ =?utf-8?B?VjVKVzV3MXpFV01hZE5MWkZLamF2V0hTUC90NTlrOHRjKzliSHFwY2t4aDBi?=
+ =?utf-8?B?L2FFanZkd2tGSDJjUmluL2JCZmtPQkpnN01FNXo2VFlYKzREWGVkaW42VGpt?=
+ =?utf-8?B?MzNwTDZ3WktSN0RmN2cvMUVOcy9UQWM0ZmpGODFzb2pseU56MGg4RlE5Vjc2?=
+ =?utf-8?B?QWdNQ2NJMmx6eGE4dExCWGlGekt3MlU2aTFoeEVubDRCWHBMZE9LMEMwUnhJ?=
+ =?utf-8?B?K1BZbHFxd0dBdktQelJwSnBySVhzWlgyWG9HSHNsZkNNdHBFcktjKzZHRzVr?=
+ =?utf-8?B?a1Q5Um0yZlhJZldCTExpeUt3d2VOUnpSK0Zwa29WdGRyWFNOSFFNb3pUM0E0?=
+ =?utf-8?B?YlN6OS9VZW9vNTlqd1g3dkcwajBxNjBSdEdNKzJMNS9qVGljSmUzT3JOU2s1?=
+ =?utf-8?B?OHRhQjFxcmtBS3hZWThsc2htQWc4aEw0WnNBOHN0Y0dnQ2JYdkJab3JCYXdk?=
+ =?utf-8?B?cEozZlNUOXdoeER4ZXcvMnAwSCswL1JjeStpbXNsTjQ1NzdpdktYWFZUMnZl?=
+ =?utf-8?B?bzNidTBUcFR5WW5kbEdOQnpCVXZ0dHVkZTh3UHpNWTJhb1lHZnNPUHFYOU91?=
+ =?utf-8?B?TlJBd0x4enUrOFpTeU94dXZ6SXNpOG9xTnpGdUpHZUR3SHRESHhxblJIZDF5?=
+ =?utf-8?B?K2U5Lzh3ZjBCbWdHSElhNFhrWkhKN2ZtMFZtZGxSYWFZbVdNVUhvcndPSUZ5?=
+ =?utf-8?B?WGVocVZnclJ3VWNoU2tFNzdXRll3SzJJRzI1S3VxTE1mYSsxS0FKbE1CVXhG?=
+ =?utf-8?B?VXE1MlpvYzhMeG90K2RtVy8vbS9acWdWWmUxNStMMkxSODJMdmRjSThLV0pX?=
+ =?utf-8?B?SFdIVVlwN2lLZkFTUElVK2h2NWFVa0gvUlBHaDM5V2hubmVLWThteHRrRlAy?=
+ =?utf-8?B?WTV0ZysvVXRNZmwrN2UvOFFSemZzMTdGZ3ZGWEc2QTVaNklKTUh1dkRML1hN?=
+ =?utf-8?B?SGpKUkxmSHhxMUFNVitrWWFSUlpaMmpHL2xKaTRxb1YvNXBMTjUzTHpVSE93?=
+ =?utf-8?B?OHZBSEZKdGN5VlVXcjZtb2x2R3QzSUkxSnk3cmptMnptazlZeGJVZU1YeXFu?=
+ =?utf-8?B?YmRpRlJaQ1NNQTROSXFYUkVmOW5PWVZ0N21xcVFnWDNIVGdlOUhVcmdIUTh2?=
+ =?utf-8?B?SlN6K3B1YndBSEs0M0dxSWdyemljeXF5UnUrbUlOdWpKNnhqOUV2RGZOaXdX?=
+ =?utf-8?B?ZURxTCtTdGM5WnVVRExwWU1JZjZQMVNlNG8rMksxNDFRa21WdVNiRGk4VGhY?=
+ =?utf-8?B?bm4vU010SDRpYjFEamV6RUFTa2dUSDlvdW53ZXVzYjlKd2dsUnVpTkJya2Vi?=
+ =?utf-8?B?ZllhUGx3NUc3eHA1OCs2YU9odWFSbzBNcjVJSEduVjE4S0t3dkgzUm5sVjZC?=
+ =?utf-8?B?K3o1SkwxcFdnU1FpYTBMV3ZSK2pKakordXVzUnBBRUo3eG10RVpkKzB4T21D?=
+ =?utf-8?B?SHprbFBHL2hCaHJOYjlWdFRERnNkcnZTb25QaTJuYXpndnFwbHhBVjBveGNw?=
+ =?utf-8?B?cEdQUEZsbmdUK2NYLzBZbUQwdWhFaWdiejRTbmduYk1VWENXUW1ZZmxCaHM2?=
+ =?utf-8?Q?5YqwfIdkKcGER?=
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 46552920-4df0-4a56-eb56-08df5c2c3b7a
+X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 10:55:15.8581
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS3PR01MB10280
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+> On Tue, Dec 08, 2026 at 11:58:38PM -0800, Haishuang Yan wrote:
+> > With unlimited sndbuf, handle_tx_copy() batches packets as XDP buffers.
+> > A packet that vhost_net_build_xdp() rejects with -EINVAL or -EFAULT,
+> > e.g. one with a bad virtio-net header, is then retried forever and the
+> > TX queue stalls, while on the sendmsg() path tun rejects the same packe=
+t
+> > and vhost drops it.
+> >
+> > Drop it in the batch path too. -ENOMEM still falls back to the single
+> > packet path.
+> >
+> > Found by code review. Tested with a bad packet followed by a good one o=
+n
+> > /dev/vhost-net: the queue stalled before, both packets complete after.
+> >
+> > Fixes: 0a0be13b8fe2 ("vhost_net: batch submitting XDP buffers to underl=
+ayer sockets")
+>
+>
+> More like dc9c9e72ff3b?
+>
+> > Reviewed-by: Jiaming Fan <fan.jiaming@hotmail.com>
+> > Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+> > ---
+> > v2:
+> > - Drop patch 1, the oversized frame is now rejected in tun [1].
+> > - Reword (Michael, Jiaming), add the missing \n (Jiaming), remove the
+> >   vhost_tx_batch() call before the drop (Sashiko).
+> >
+> > v1: https://lore.kernel.org/netdev/20261206132636.17250-1-yanhaishuang@=
+cmss.chinamobile.com/
+> > [1] https://lore.kernel.org/netdev/20261208064041.21819-2-zhaogongyi@by=
+tedance.com/
+> >
+> > The issue was found with the help of an AI coding assistant.
+> >
+> >  drivers/vhost/net.c | 9 ++++-----
+> >  1 file changed, 4 insertions(+), 5 deletions(-)
+> >
+> > diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
+> > index 4b325e771645..438a0ef11a75 100644
+> > --- a/drivers/vhost/net.c
+> > +++ b/drivers/vhost/net.c
+> > @@ -824,11 +824,10 @@ static void handle_tx_copy(struct vhost_net *net,=
+ struct socket *sock)
+> >  			err =3D vhost_net_build_xdp(nvq, &msg.msg_iter);
+> >  			if (!err) {
+> >  				goto done;
+> > -			} else if (unlikely(err !=3D -ENOSPC)) {
+> > -				vhost_tx_batch(net, nvq, sock, &msg);
+> > -				vhost_discard_vq_desc(vq, 1, ndesc);
+> > -				vhost_net_enable_vq(net, vq);
+> > -				break;
+> > +			} else if (unlikely(err !=3D -ENOSPC && err !=3D -ENOMEM)) {
+> > +				/* Bad packet: drop it, as sendmsg() would. */
+> > +				pr_debug("Fail to build XDP buff: err %d\n", err);
+> > +				goto done;
+> >  			}
+> >
+> >  			if (nvq->batched_xdp) {
+>
+> The only issue is that we have an existing buglet:
+> sendmsg failures are retried but they increment the
+> dropped counter in tun.
+>
+> With this, it will happen more on -ENOMEM.
+>
+What I confused, is that if_link.h comments `rx_dropped` as "received but n=
+ot processed, e.g. due to lack of resources".  -ENOMEM is exactly that.
 
-Critical: 0 · High: 0 · Medium: 2 (1) · Low: 0
+I=E2=80=99m not sure if this actually counts as a bug, it is indeed a bit v=
+ague.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The new NAPI quiesce in wg_stop()
-  (drivers/net/wireguard/device.c:139-144, napi_disable(&peer->napi);…
-- [Medium] wireguard: per-peer napi_disable()/enable() loop in wg_stop()
-  stalls RTNL
-
-Pre-existing issues:
-- [Medium] In wg_stop(), the per-peer key/handshake clear and staged-
-  packet purge (device.c:122-130) run before receive processing is…
-
---
-
-wireguard: device: wait for receive processing in wg_stop()
-
-This patch changes the order of operations in wg_stop(). It now closes the
-sockets first and then waits for receive processing that is still in
-flight: wg_receive() callers, the handshake receive workers, the crypt
-workqueue, and each peer's NAPI poll. The aim is to keep update_rx_stats()
-from writing to dev->tstats after netdev_run_todo() has freed it.
-
-> diff --git a/drivers/net/wireguard/device.c b/drivers/net/wireguard/device.c
-> index 67b07ee2d6600..69faedee80099 100644
-> --- a/drivers/net/wireguard/device.c
-> +++ b/drivers/net/wireguard/device.c
-
-[ ... ]
-
-> @@ -127,10 +128,20 @@ static int wg_stop(struct net_device *dev)
->  		wg_noise_reset_last_sent_handshake(&peer->last_sent_handshake);
->  	}
->  	mutex_unlock(&wg->device_update_lock);
-> +	wg_socket_reinit(wg, NULL, NULL);
-> +	synchronize_net();
->  	while ((skb = ptr_ring_consume(&wg->handshake_queue.ring)) != NULL)
->  		kfree_skb(skb);
-> +	for_each_possible_cpu(cpu)
-> +		cancel_work_sync(&per_cpu_ptr(wg->handshake_queue.worker, cpu)->work);
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but the per-peer clear loop at
-the top of wg_stop() still runs before any of this quiescing:
-
-	list_for_each_entry(peer, &wg->peer_list, peer_list) {
-		wg_packet_purge_staged_packets(peer);
-		wg_timers_stop(peer);
-		wg_noise_handshake_clear(&peer->handshake);
-		wg_noise_keypairs_clear(&peer->keypairs);
-		...
-	}
-
-cancel_work_sync() lets a handshake worker that is already running finish.
-If that worker is handling a MESSAGE_HANDSHAKE_INITIATION, it can install a
-new keypair after the clear:
-
-wg_receive_handshake_packet()
-  wg_packet_send_handshake_response()
-    wg_noise_handshake_begin_session()
-      add_new_keypair()
-
-wg_noise_handshake_begin_session() only checks peer->is_dead, not
-netif_running(). A handshake response can also install a keypair and queue
-a keepalive into staged_packet_queue.
-
-__LINK_STATE_START is already cleared at this point, so mod_peer_timer()
-won't arm timer_zero_key_material for these keys.
-
-Can the device then stay down while holding live session keys, and reuse
-them on the next up? Would it make sense to move the clear loop after the
-sockets are closed and the workers are cancelled?
-
-The same window existed before this patch, and it was wider then, because
-the handshake workers weren't waited for at all.
-
->  	atomic_set(&wg->handshake_queue_len, 0);
-> -	wg_socket_reinit(wg, NULL, NULL);
-> +	flush_workqueue(wg->packet_crypt_wq);
-> +	mutex_lock(&wg->device_update_lock);
-> +	list_for_each_entry(peer, &wg->peer_list, peer_list) {
-> +		napi_disable(&peer->napi);
-> +		napi_enable(&peer->napi);
-
-[Severity: Medium]
-This second walk over wg->peer_list calls napi_disable() and then
-napi_enable() on every peer, one peer at a time. It does this while
-holding rtnl_lock and wg->device_update_lock. How does that scale on
-a hub with many peers? MAX_PEERS_PER_DEVICE is 1U << 20, and VPN
-concentrators with thousands of peers are common.
-
-Each peer adds several costs:
-
-- napi_disable() and napi_enable() each take and drop
-  netdev_lock(dev) on their own, so there are 2P lock cycles.
-- napi_disable_locked() calls napi_hash_del(). That takes the
-  system-wide napi_hash_lock with spin_lock_irqsave(), even though
-  wg_peer_create() sets NAPI_STATE_NO_BUSY_POLL.
-- If a peer's poll is still scheduled, napi_disable_locked() sleeps
-  in usleep_range(20, 200) until the poll finishes. That is likely
-  here, because flush_workqueue(wg->packet_crypt_wq) has just let
-  the decrypt workers queue packets to the peers.
-
-The waits run serially, peer by peer. An ifdown or a netns teardown
-can therefore hold RTNL for a time that grows linearly with the
-peer count.
-
-On device deletion the work is repeated. wg_destruct() calls
-wg_peer_remove_all(), and peer_remove_after_dead() calls
-napi_disable() on every peer again, right after wg_stop() has
-re-enabled them.
-
-Could the netdev lock be taken once around the loop, using
-napi_disable_locked() and napi_enable_locked() inside it? Separately,
-would it help to disable all peers in one pass and re-enable them in
-a second pass? Then the polls drain in parallel, and the total wait
-is roughly the longest single poll instead of the sum of all of
-them.
-
-[Severity: Medium]
-Can this leave decrypted skbs stranded in peer->rx_queue?
-
-When flush_workqueue(wg->packet_crypt_wq) returns, the decrypt workers have
-pushed all their packets into peer->rx_queue. That queue can hold up to
-MAX_QUEUED_PACKETS (1024) entries, and the NAPI weight is 64.
-
-wg_packet_rx_poll() stops at budget and relies on the core to poll again:
-
-drivers/net/wireguard/receive.c:wg_packet_rx_poll() {
-    ...
-		if (++work_done >= budget)
-			break;
-	}
-
-	if (work_done < budget)
-		napi_complete_done(napi, work_done);
-    ...
-}
-
-Once napi_disable() has set NAPI_STATE_DISABLE, __napi_poll() completes the
-NAPI instead of polling it again:
-
-net/core/dev.c:__napi_poll() {
-    ...
-	if (unlikely(napi_disable_pending(n))) {
-		napi_complete(n);
-		return work;
-	}
-    ...
-}
-
-napi_schedule_prep() refuses new schedules while DISABLE is set. After
-napi_enable(), the sockets are already NULL, so
-wg_queue_enqueue_per_peer_rx() won't call napi_schedule() again. Nothing
-polls the remaining entries.
-
-Each queued skb holds a peer reference and a keypair reference. Only the
-wg_packet_rx_poll() loop drops them:
-
-next:
-		wg_noise_keypair_put(keypair, false);
-		wg_peer_put(peer);
-
-When the device is deleted, the path is
-wg_destruct()->wg_peer_remove_all()->peer_remove_after_dead(). There,
-napi_disable() returns at once because the NAPI is idle. Then
-netif_napi_del() and the final wg_peer_put() run, and nothing drains
-rx_queue.
-
-Does the peer kref then never reach zero? If so, the wg_peer, its
-noise_keypairs, and up to 1024 skbs per peer would leak. rcu_release()
-would never wipe the preshared key and session keys, and wg_destruct()'s
-rcu_barrier() can't free the peer. Removing a peer while the device is down
-looks like it would leak in the same way.
-
-If the device is brought up again instead, the stale packets are delivered
-once new traffic schedules the NAPI.
-
-Before this patch, the NAPI kept polling after ndo_stop until rx_queue was
-empty, so ifdown and destroy couldn't hit this.
-
-Could rx_queue be drained while the NAPI is disabled, dropping each skb's
-keypair and peer references, before napi_enable() is called? For live peer
-removal, peer_remove_after_dead() has the same pattern: it flushes the
-workqueues and calls napi_disable() without draining rx_queue.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215075220.973519-1-theodorlarionov%40gmail.com
+And, including that fix as well would seem to go beyond the scope of this p=
+atch.
+>
+> How to fix that? Probably a sendmsg flag saying "do not increment
+> on ENOMEM"?
+>
+>
+>
+>
+> > base-commit: d7125270506fc835861b11c289d2202fea9fc777
+> > --
+> > 2.43.0
+> >
+> >
+> >
+>
