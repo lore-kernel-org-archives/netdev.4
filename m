@@ -1,99 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.210.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797513940;
-	b=OqjzSxtPsLzdViB5vGIDpMHNxL/dTKnik7RDfKyLw4nL2xWmAi6jkwi3pBOdfv5dgAZg
-	 qTnhTqOX9VfPWFTYUeUjzq1SOd6N5nTf9i8FbIF9nRN3zqDKfzuvkWY0G5j8meu5YCffw
-	 WBXx91ooGl9i7MdQ/QciuO8vzcx8tz+3zl+SN8flG7YkYeU/kPjbhlt2nCHQ9gcGMA9qz
-	 HmHaX6yDsIE9x67NUc3Ze9/flrlYJhVWfOMuVBwJfuyYM3hk7ba2gr+E6p67AGp+6EZOE
-	 A4JvGcxyUM/a7A0o2oH8HrLYsImZU5PES9rZQaTpl+MnbbFYhVKsG04s3+O6b1dUlPA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513940;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gUJWHbEJpZP5wOT8A+cScCLzDHJq4HGpwNemcJTQLvU=;
-	b=aq1t4FEarNhvl7TIOxFSdZqAAE1cq/bzVMYzGsbdBz1S2IyKkrcxjIzLOaET54wAcrsn
-	 0iM0P8xOBP02lLxZLOsRsjA41SHelAQdqMg5kGfYoJg8VoAAyHgeXQ7vi6tjuQLYRU2UW
-	 8MPQzDRkFxb3fcyq9z7plk7K+OaUcRgsJKuamXynmyf/DrgfV3hzL+CrjAK3Uf5Cg/Jdo
-	 IOezltzJ82XRUBoNOJme0rFfINznpUh/J+q+bIbB5jE522IoB7pXXr1RD6JtXu7ONSTuc
-	 BWaj2rE1cDptpYOVm2c76JhmMvIaLRHphnwBU51W/uxdOdXxqrsXrksSiL1PfVwPrdQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=ZyjYFKd1;
-	arc=fail smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797513965;
+	b=yDdJK59YDgnGXha5Io/I3pp9HzTeP5fOw9jkyPrL7woNM+GZp/iEwh1ARhN7sTO7bXW0
+	 dOX12G3EYnoQdgEa7WoyPanG9cvYDEb0uTZZmq6p3OBF+NQxULLkydean0HTDvPBSJJ5A
+	 8txc3s/8WTHMC8+L0Xp/UZbidulMg9Ngu9XNF+kXJiAFbiFkkg7u5AyTe1RKfU1aOh9W9
+	 uV/61/ga9l9dOs4xN03QPuSJSN62sOTVbSfXpB8pBd0UNZtx97rGHECvhpkDgcssCnKMg
+	 5FyX96+dxuG6C9Tvpe6rNEnRLDuWt4pk7KWSR0mzMcnnH2qmgN3q7+5Wv7W46oGw41A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513965;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=DcU7E8VBZ+yZE+c/dAcJHf4lHzamNyqSmm8yQ5hwIEo=;
+	b=sKj8gLaA/+UHaVveUF+hv8M3vRKHkvUOngho84Qkyo8WZcY2H09gvP3zFo5t37IY9Bau
+	 KMj68ZuER4T4QVVCTETeyhVBLgnUWonYXUHeiWc9MEmfF8rORuToqxtuJGBRcsrZ1O1qE
+	 FZxaRVVxqRG+chc6+GfHZed4zafocQpDa1EVERn4T3cij0gsBL0edmBzdnijfzmZJPjKU
+	 FDGW/tr8xkzRc7hPLcfFN57hy2/BPSQAgRooAT39d9boJRHMLi9PsZ35u6n94Vfh6QUH0
+	 836t/nB8cV1a6ZLax2YvAuK6Lo6zh6y5UxYEsue6RVuDj8Wzd7ZqroObFcG5gGogzYw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=Bc9ilhG2;
+	arc=none smtp.remote-ip=92.121.32.55
+Received: from inva130.nxp.com (inva130.nxp.com [92.121.32.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE85606A323
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 13:25:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABE85606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E2B606A31D;
+	Thu, 17 Dec 2026 13:26:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4E2B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=ZyjYFKd1
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-89d6bd67045so343729b3a.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 05:25:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797513939; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bal217hCbuLtGsmwVWFmYe1OxmkxjpTq4XX8Kft/DCxETqSLbY43v5CpR5bNJ/ouDU
-         0lpUv+HbsITqf+ijZPJjgPM3hmWNB6WZJQIoRHXATam2uJQnsvl36e4O4K8kr2lvz9nM
-         5xrfqxizvUGruK+A++rj+Uu//wOSUZQjjY1wgTAn/2DHmb7moa1urK0z3lz3fdUpH8am
-         Wk/bueW4zWzon2NQhj9hxeKMYG8t75Aj4N+KgZo3u8rhaF04TI9FP5yEH/3ED4bEunpF
-         RBFjrwy93omeYILAdC2lacdV++36Fqh9Ok/OpWgXaiSwcQBSSQaEZej/eQkwLOCql1QY
-         /QPw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=gUJWHbEJpZP5wOT8A+cScCLzDHJq4HGpwNemcJTQLvU=;
-        fh=xcodHe3sinuZ3fvmgePLJqj4B5UaGV1VFZlPeOETutc=;
-        b=NpYJpVh+XG4RPDm2B/1zXU0Oy/1Jir+DKZTQLG5URzGPQ59bkZwqA6zKfbBnmd8NbJ
-         51k2NEIR8lYkeWmo3ZcvqW0uqCDe8e0XD0GMFjb2XVlD8Xv0EM6gZs1nZDdb0MLTIyLD
-         i1ZUcwDEQATfvrl6nCctw1PX5iG6eLqR52dtxS0ovd5vF45K5pbYw/nupTW96vGWPFAU
-         0oLw6sSgTpcvV0DcRwQBlQ+DhmFATOE67E0fsp/nHfdVuie62N5c8b02ZV5SeSHgdwHT
-         Nkx4m79WXw8flGEDXt/tOLNllaFLNCBjin5ikGOOvkC8N2u9Yb9nL+oI488Vt9I65+mP
-         oURA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797513939; x=1798118739; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gUJWHbEJpZP5wOT8A+cScCLzDHJq4HGpwNemcJTQLvU=;
-        b=ZyjYFKd1PlmhWyXYqLKbM5nPCGRQyVmocTCzTqZbpKjq42x0y3jgCW7YoDIQsGZEis
-         wdpUu2i7tcz7R73f3FZnGsApe0e/rgGDLEf91mI0uLIiSfN9Esx1QYuhlTgQq+H6B4DL
-         nIeBA2k6sjroJmtx6F3SqqFaN0Io4QYaXxmFI=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797513939; x=1798118739;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gUJWHbEJpZP5wOT8A+cScCLzDHJq4HGpwNemcJTQLvU=;
-        b=KQUsaSQnndVD2hg67PRt4SrdNrlXD37e+hMZyjK9GTLrq88mPukz4te6buPYuU+l0h
-         VwmhmFXEQ/AszhJrdbPqfTl7JZLeNz/mgvrh535QMkHtoz0V5Mve7AX7kKq4wjBcsUFN
-         ZLlDT3LY0QzzEc7LDZECrL7Mb9nTcXGKPgh1yB0wVuteyyYUCJoZBcyJ0UPAK00V4Npn
-         F7k+AOB6eZo3B7WwRTVXFNfZbgH0z1h9ljA+l5lNWjHbhS5Wx0YYbADB1W2ztkYQ5wcf
-         Lsr8rqiELIg/cVBGqJta7a5+STYzGb00gMCDUbhG/m3HknA1XXWne18ziBo6CcJR+vNS
-         iWBQ==
-X-Forwarded-Encrypted: i=1; AL+hErFK+GZLXteh6MvT0RqgGZ3MWNphflxLSiwsBQ8ebv+p9pnWA9GruuRiEFcCAkutZzjUtGgGTn4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUAf+JEY1Gah3kmT6y5CTXE4hiCBSX0Z40kXoeaGsH4JhQoOmx
-	VJ0s2aMbqkZGYHLhL1oM5jvn5lqDB7TyVrFqakZ8IPtNqeNmdoTOnyy6/y3UQxY6pY3GzSCRlfq
-	gSh+7vIAZTccZMSPUhPzZxIRJti+bFWQLYwqaaDhL
-X-Gm-Gg: AZFdTZfxzvr53IxSKh2NArKTW9eJHTd46wmNR8OfHSyhMg7VMCVYdknk4hfAhM/VrHh
-	6aYgoiDoKT35Vcm8ELPqO6xt1xCVsYc5SQukECQ7A22gjEaM0H1tG5Z+0lXBeefeSHqhj/kJpkw
-	MqmwRFkx7Yq4MNkSduLzF1tZeDo0nUrl6O4FiZQUYpGto/gbw7HV60jO9LDuGA4I6hx/O05WwCa
-	0tB+KbI/CE88lS+Mrv8GS8wcta1PjOncXPwBzaldOYvtlT7sQDOy0JttizlYRchRiK0cxcXNM4p
-	bpzOZcTJ++JlAplsxv5FiVmfPDxNoptBckdE59hsnIR6jue3MqvdobSAqfELwFJJEQ76D/RvF6i
-	23of76IB9nIMJl5/K5/09ZfgsnFcchCfICoEvZw+Cf6Zn+F1Na82VbYbZWAX9EVCb6WPc8T3k+h
-	AtZvmUi5wgYcIUvonWnh0aJ/FSh/KruvyilJNIupWDFpINL9YU/cf47vKiJtVktJgZccZOK0bjP
-	SMxZwngXZzvT5DqxBwcJ0xFK6Eo
-X-Received: by 2002:a05:6a00:1a8b:b0:8df:49d8:9c9 with SMTP id
- d2e1a72fcca58-8f188dc9136mr2190501b3a.31.1797513939083; Thu, 17 Dec 2026
- 05:25:39 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=Bc9ilhG2
+Received: from localhost (localhost [127.0.0.1])
+	by inva130.nxp.com (Postfix) with ESMTP id 49AAE6000F1F;
+	Thu, 17 Dec 2026 14:26:03 +0100 (CET)
+X-Virus-Scanned: amavis at nxp.com
+Received: from inva130.nxp.com ([127.0.0.1])
+ by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id V7yonvI-r8AE; Thu, 17 Dec 2026 14:26:02 +0100 (CET)
+Received: from inva024.eu-rdc02.nxp.com (inva024.eu-rdc02.nxp.com [134.27.226.22])
+	by inva130.nxp.com (Postfix) with ESMTP id 032896000F1B;
+	Thu, 17 Dec 2026 14:26:02 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com 032896000F1B
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
+	s=nselector2; t=1797513962;
+	bh=DcU7E8VBZ+yZE+c/dAcJHf4lHzamNyqSmm8yQ5hwIEo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=Bc9ilhG2h79Mh3GbFQH2z3Vc0FvIlFxF+etcaX3Hi9RZ1Yhd1vp/ZVPTBmqahFkRc
+	 PhguONtELhlfyB6MWreY5NUVParJ3h509XfHo80qKtdVy4V0X61yoCLv/4cBYm73fq
+	 7fRrt5p8Nxd8JWFjFvmleOvvQednh4zweemCMY6lpZWyFVF78pkKYUUcckXXWIyiL0
+	 c5fwxsBz9d7ZQfWj+QCS/1sIamhrlBEuAMW7lvkZo48qyQ8Obo8jazpOEo3JdXlVvx
+	 eDsCGVOFqvLui0BWF+L3X95xwHgY6RV8ujcTB4Dh6K5+poEZuSB0gum9TSFoUHRyEN
+	 KgtLXRalhxH0w==
+Received: from lsv15141.swis.ro-buh01.nxp.com (lsv15141.swis.ro-buh01.nxp.com [10.162.246.138])
+	by inva024.eu-rdc02.nxp.com (Postfix) with ESMTP id C54BB20316;
+	Thu, 17 Dec 2026 14:26:00 +0100 (CET)
+From: Claudiu Manoil <claudiu.manoil@nxp.com>
+To: linux-pci@vger.kernel.org,
+	netdev@vger.kernel.org
+Cc: bhelgaas@google.com,
+	vladimir.oltean@nxp.com,
+	wei.fang@nxp.com,
+	xiaoning.wang@nxp.com,
+	imx@lists.linux.dev,
+	s32@nxp.com,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>
+Subject: [PATCH net-next v2 2/2] net: enetc: Reset ENETC v4 VFs through the PCI core at probe
+Date: Thu, 17 Dec 2026 15:25:58 +0200
+Message-Id: <20261217132558.2526772-3-claudiu.manoil@nxp.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261217132558.2526772-1-claudiu.manoil@nxp.com>
+References: <20261217132558.2526772-1-claudiu.manoil@nxp.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,73 +87,58 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CORE-ATNO.v2.r0.20261209023921-1@mojatatu.com>
- <179714931335.3136.17764672995718412632@kernel.org> <39644d23-a985-4fbe-8746-51b4380374e5@redhat.com>
-In-Reply-To: <39644d23-a985-4fbe-8746-51b4380374e5@redhat.com>
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-Date: Thu, 17 Dec 2026 08:25:28 -0500
-X-Gm-Features: Aa3M54oXZFSG0fGx-Sj7TlyBA7csOWpObmbBCWb1rsVR-kU3xLRflTqLp9qhfW4
-Message-ID: <CAM0EoM=0POQh_NrWF7R4No_NSqR1r3XZqSz73OFYRavirQ59WQ@mail.gmail.com>
-Subject: Re: [PATCH net] net: re-notify tx_queue_len when a qdisc resize is
- rolled back
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, willemb@google.com, horms@kernel.org, 
-	tariqt@nvidia.com, eranbe@nvidia.com, jiri@resnulli.us, adrianox@gmail.com, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 6:34=E2=80=AFAM Paolo Abeni <pabeni@redhat.com> wro=
-te:
->
-> On 12/13/26 09:08, netdev-bot+sashiko@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 2 potential
-> > issue(s) to consider.
-> >
-> > Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
-> >
-> > If you believe none of the issues are legitimate, please reply to each
-> > issue of Medium severity or higher and explain why the AI is wrong.
-> > If any of them are legitimate and you plan to respin, please let patchw=
-ork
-> > know by including "pw-bot: cr" as a separate line at the end of your re=
-ply
-> > (one such reply per series is enough).
-> >
-> > - [Medium] The rollback notification in `netif_change_tx_queue_len()`
-> >    (net/core/dev.c:10237) ignores its return value.
-> > - [Low] The re-notification is added on the shared `err_rollback` label
-> >    in `netif_change_tx_queue_len()` (net/core/dev.c), so it fires on bo=
-th=E2=80=A6
->
-> I think both the above should be addressed; the `low` one using separate
-> rollback labels, and the `mid` one adding the mentioned warn.
+enetc_pci_probe() issues a function level reset with pcie_flr() before
+enabling the device. pcie_flr() bypasses the device specific reset
+methods, so the work around for erratum ERR053454 is not applied: on
+ENETC v4 devices with a hardware coherent interconnect, a VSI FLR loads
+SIBCAR and SICCAR with the register map reset values instead of the
+IERB values, and the VF does not work.
 
-Not sure how the scripts missed this sashiko message.
+Reset ENETC v4 VFs with pci_reset_function_locked() instead, so that the
+PCI core uses the reset quirk for these devices, which saves SIBCAR and
+SICCAR before the FLR and restores them afterwards. The device lock is
+already held during probe, as required by this helper, and the helper
+also saves and restores the PCI state around the reset.
 
-The low is actually asking for a commit message change (unless i
-missed something)?
+Fail the probe if the reset fails, so that a VF is never used with the
+wrong cache attributes. All other ENETC devices keep using pcie_flr().
 
-On the medium:
-I would argue it is a best-effort rollback - even before this patch
-listeners were never told about the rollback at all. Re-notifying and
-reacting to that would be very invasive, for example
-tun/macvtap/ipvtap will have to allocate new rings again when already
-under memory pressure (which triggered this failure in the first
-place).
+Depends on "PCI: Add reset quirk for NXP ENETC v4 VFs (erratum
+ERR053454)".
 
-Would the following suffice (+ shows the patch changes)?
+Fixes: 24579bb24660 ("net: enetc: Enable probing of version 4.4 devices")
+Signed-off-by: Claudiu Manoil <claudiu.manoil@nxp.com>
+---
+ drivers/net/ethernet/freescale/enetc/enetc.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-    err_rollback:
-                netdev_err(dev, "refused to change device tx_queue_len\n");
-                WRITE_ONCE(dev->tx_queue_len, orig_len);
-            +    if
-(notifier_to_errno(call_netdevice_notifiers(NETDEV_CHANGE_TX_QUEUE_LEN,
-dev)))
-            +          netdev_warn(dev, "tx_queue_len rollback
-notification failed\n");
-            +   return res;
+diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c b/drivers/net/ethernet/freescale/enetc/enetc.c
+index d72e7dcbe606..a8a946254857 100644
+--- a/drivers/net/ethernet/freescale/enetc/enetc.c
++++ b/drivers/net/ethernet/freescale/enetc/enetc.c
+@@ -3784,7 +3784,19 @@ int enetc_pci_probe(struct pci_dev *pdev, const char *name, int sizeof_priv)
+ 	size_t alloc_size;
+ 	int err, len;
+ 
+-	pcie_flr(pdev);
++	if (pdev->revision == ENETC_REV4 &&
++	    pdev->device == NXP_ENETC_VF_DEV_ID) {
++		/* Reset through the PCI core, so that the device specific
++		 * reset method applies the ERR053454 workaround.
++		 */
++		err = pci_reset_function_locked(pdev);
++		if (err)
++			return dev_err_probe(&pdev->dev, err,
++					     "VF reset failed\n");
++	} else {
++		pcie_flr(pdev);
++	}
++
+ 	err = pci_enable_device_mem(pdev);
+ 	if (err)
+ 		return dev_err_probe(&pdev->dev, err, "device enable failed\n");
+-- 
+2.34.1
 
-cheers,
-jamal
