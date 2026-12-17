@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518039;
-	b=byjDE9NPmeX0C+H2i6y03CGpXyVjFOFl3CtF7e44J7dHqsgyjChFaHfCsAvtk+jJmbX6
-	 iS2AzaEglt/JEb6RACNhfaNVjqLl9hK0LfoS3ZMKuF449i1BmAlmy0M21qwmUZBGqSXpZ
-	 fsy8dZmxuP3h6DSmdCEiIvJWKhDVNZwNDVvWAXay5rRRKEfp0rISrGH3yYmUx5bnrjPnA
-	 Sa4JcwnM+zHnuhzI0//+uK63B7HSJYzW1NY3ZrKAT5w6NXsfdk7S02WkxMHRgyJ8rb1na
-	 wrdhp0qryv2ysq92SY3RLZ1Iot+WvuTtcA/UFe6tSmVlOZh4Tlx6VE43AgTzb3z2L+g==
+	t=1797518041;
+	b=D7lkNJbXLtOaWjKSEc+6Qd7QizIKeph3ruMJm5bhNBCcwzId/Az5kyUEP0u431HvJbxr
+	 h2wnmEu9RzWcVeC1/s3e51fOYUq+Vurs91Dy2SYJCGOvdpjkJhw2pQ+wzB03kX9z7YpE3
+	 eYyx7RtgI4lMzehffHu0jBchX6vTloyRkoE/++NeT3T4lWMtA7RmppVJJD/wSUMW4bq24
+	 LvV2sQfCPuEF5AxbsDF4jKVV37Hvxau7sEdkOk6u63/IjEegRSDhnJ7HKALTRwWxRR8R6
+	 8RPpns4/PY8fzGFqZyxOKAaTT5DXwUA0JE0k1pHK7W0sUR+3kVgPJSdKcWmt+8XA8cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518039;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518041;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=X/rt3HabujT7IcZ4ViDszPKd/XoLAQR6fVP/3iqrp58=;
-	b=EsgUin8AsAYI5XHRY0mxjypB8sCU2wVMLFh2K6JqIUIjQGraw6fXQNb/SusqzcYLa373
-	 7WUL5TwBHR0fX7UFlPpZegs94tSDXNeTF/C2JcoMzHiuc7BfFqQccLhp/rLVYnMZEKeGd
-	 Zwi7ta2ZBj1dDOoEoZVLN4wW0Q3HnluPrqHxDsvjHQTLiVwjAWp6m8l3EbUCRMoCIp74O
-	 82GCubekc4cOqKRBZ4vpHEJsW3QHarpSx1FWVjIEqSB4EMBDMirc2eICrsQzD6pUb0ahK
-	 JHFQdRHu5FfOwl3pVJhWQqmFBfa1H6XncSA5/uadNCSJ8y1OatdPb+UpWB7mp9ljxNw==
+	bh=HPNwIE0LuNmlqVOIFMeNuWmtsOgw043tmcqpUTPlxmk=;
+	b=olxXgiDHuollw+DEWlU8skicEmug8x5YrUudYMDsc+quc7I1gDn6X3brquEwmUWJ4ChQ
+	 rt8bGHIwfq0MggiWsuPUYQ23TSPiTHu8vhdHSxyOp4orgW8PuLQwG/J/NcfkAX0VQI1il
+	 /ETo0fRfBXZ6NrMJzAPYpNcTBxM/19WGdWW0bwQYOQFKAhFUNL4CLyQ/4cwKr79Is3Y3V
+	 qTnQt2thkhGvv2oWk4IP7exwtaLHeqdMIoL7LK/Y0z9LHD7C7epKAMEHtU+N6vj15qEEA
+	 mgcVSjchXJkPJ2g6e5WmNTRvS96lhyu96E0yiOAjvlOML8t4Rfp3euJF9w7Nu+CW75Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TX8GFt6u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZrG37Tni;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9AC7606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 14:33:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB4D606A329
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 14:34:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TX8GFt6u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E83D1F01564;
-	Thu, 17 Dec 2026 14:33:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZrG37Tni
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91E4B1F01564;
+	Thu, 17 Dec 2026 14:34:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797518039;
-	bh=X/rt3HabujT7IcZ4ViDszPKd/XoLAQR6fVP/3iqrp58=;
+	s=k20260515; t=1797518041;
+	bh=HPNwIE0LuNmlqVOIFMeNuWmtsOgw043tmcqpUTPlxmk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TX8GFt6uuockpYms4XIR1QXljlV80kFYzAlKlK+6qMC6PW72ftlJIReyGLaIQh7cG
-	 pw9GpEmMO0nv+v+G9zL+QyPCX8/KQt+3dmFLIGy6Igu8WGOgX1vJia8IoNYK374ZTA
-	 MN28OresthsAwKsDjh8d4cKp6A9vmOc+P7qqFGU2Ft53SQUy9JhcWZs5Mka6TabzT9
-	 Ark1PkUuCBq6D26YBNu7woBbYES4j0T7VjiXY474nVOpxad/RscRn30JXjRnHmy7KR
-	 JQdKnoNbdGjnSkVw+GFAW2QU9Ynb4nxO3eEvITLEl1k+Utg2bkAbRXEG1SdC9SETAz
-	 nsR/e3vIGcVqw==
-Subject: Re: [PATCH net-next v7 01/13] bnxt_en: Fix lockless read of
- bp->irq_tbl in bnxt_ulp_start()
+	b=ZrG37Tni+K5T/0PQ/emPF++77Ufm81KMjB6JYMYUZP4/lZoEs6rhhs4s7K+ByjbBC
+	 uSzBfam+WANSFejalfJ6wGcUtAh2NB+KkFA/bweKq9BqMObROyKvJ7xy87sb3WU85W
+	 89xy/TPMBwrdwtsaxioSwAXlgb9Obx9N9aJccCjI7AefiFVzfNI3fmgGecXEAw1Leg
+	 7wQRG0vPxJvbqom+HKUIJOZaOI7XOTa60RevgRSa2lwqRuAU/coB8sQ0rJwkI2LjzD
+	 laDZlIWhc3CeqLGKjhNheaYGPdIuvJsL1E38H7unGrsKSGQnZZoaw6HsJaYxonGQ+C
+	 tjewrlBGvXNRA==
+Subject: Re: [PATCH net-next v7 02/13] bnxt_en: Clear bp->total_irqs when
+ disabling IRQs
 From: netdev-bot+sashiko@kernel.org
 To: michael.chan@broadcom.com
 Cc: davem@davemloft.net, netdev@vger.kernel.org, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch,
  pavan.chebbi@broadcom.com, andrew.gospodarek@broadcom.com
-Date: Thu, 17 Dec 2026 14:33:58 +0000
-Message-ID: <179751803871.3147.6506626238408375212@kernel.org>
-In-Reply-To: <20261214113203.3711275-2-michael.chan@broadcom.com>
-References: <20261214113203.3711275-2-michael.chan@broadcom.com>
+Date: Thu, 17 Dec 2026 14:33:59 +0000
+Message-ID: <179751803984.3147.2287249687915201322@kernel.org>
+In-Reply-To: <20261214113203.3711275-3-michael.chan@broadcom.com>
+References: <20261214113203.3711275-3-michael.chan@broadcom.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 1
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,221 +75,112 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The patch adds a long-lived 'stay stopped' state and names 'a
-  ULP driver reload' as a way out of it.
-- [Medium] irq_tbl_lock in bnxt_fill_msix_vecs() only makes the snapshot
-  of the vector numbers in edev->msix_entries consistent.
-- [Low] The commit message leaves out two behaviour changes.
+- [High] The patch adds bp->irq_tbl_size so that bp->irq_tbl[] is not
+  read out of bounds when MSI-X resources change during re-init.
 
 --
 
-bnxt_en: Fix lockless read of bp->irq_tbl in bnxt_ulp_start()
+bnxt_en: Clear bp->total_irqs when disabling IRQs
 
-This patch adds a new bp->irq_tbl_lock mutex. It protects the bp->irq_tbl
-pointer and its vector values against the lockless read in
-bnxt_ulp_start() -> bnxt_fill_msix_vecs(). If the table is NULL, the ULP
-stays stopped, and BNXT_EN_FLAG_ULP_STOPPED is now cleared on ULP
-register and unregister.
+This commit clears bp->total_irqs whenever bp->irq_tbl is freed. Callers
+of bnxt_change_msix() now skip the call if the table is NULL. It also adds
+bp->irq_tbl_size to bound bnxt_change_msix(), and sizes the dynamic MSI-X
+table to bp->max_irqs. In bnxt_io_resume(), the second
+bnxt_init_int_mode() call is skipped when the table already exists.
 
 > diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> index d61f1663a163d..5da8e2e2af148 100644
+> index 5da8e2e2af148..5d44b955f3628 100644
 > --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 > +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-
-[ ... ]
-
-> @@ -11823,6 +11827,17 @@ static int bnxt_get_num_msix(struct bnxt *bp)
->  static int bnxt_init_int_mode(struct bnxt *bp)
->  {
->  	int i, total_vecs, max, rc, min = 1, ulp_msix, tx_cp, tbl_size;
-> +	struct bnxt_irq *irq_tbl = NULL;
+> @@ -11704,6 +11704,9 @@ static int bnxt_change_msix(struct bnxt *bp, int total)
+>  
+>  	mutex_lock(&bp->irq_tbl_lock);
+>  
+> +	if (!bp->irq_tbl || total > bp->irq_tbl_size)
+> +		goto msix_done;
 > +
-> +	if (bp->irq_tbl) {
-> +		netdev_err(bp->dev, "%s: IRQ table already valid\n", __func__);
-> +		mutex_lock(&bp->irq_tbl_lock);
-> +		kfree(bp->irq_tbl);
-> +		bp->irq_tbl = NULL;
-> +		mutex_unlock(&bp->irq_tbl_lock);
-> +		rc = -EINVAL;
-> +		goto msix_setup_exit;
-> +	}
-
-[Severity: Low]
-This isn't a bug, but the commit message doesn't describe this new guard.
-
-If bp->irq_tbl is already set, bnxt_init_int_mode() now logs "IRQ table
-already valid", frees the table, frees the MSI-X vectors through
-msix_setup_exit and returns -EINVAL. Before this patch, the same case hit
-the WARN_ON_ONCE(dev->msix_enabled) in pci_alloc_irq_vectors() and
-returned -ENODEV.
-
-The second unmentioned change is in bnxt_ulp_irq_restart(). It now calls
-ops->ulp_irq_restart() with a NULL entry list when bnxt_fill_msix_vecs()
-fails, even when err == 0:
-
-    if (bnxt_fill_msix_vecs(bp, ent)) {
-        kfree(ent);
-        ent = NULL;
-    }
-
-Before, a NULL entry list only meant err != 0. bnxt_re_start_irq() already
-handles ent == NULL, so nothing breaks at runtime.
-
-The patch has a Fixes: tag, so would it be worth describing both changes
-in the commit message?
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c b/drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c
-> index a515c368bac01..735dafbd4a0c5 100644
-> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c
-> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c
-> @@ -54,16 +54,21 @@ static struct bnxt_aux_device bnxt_aux_devices[__BNXT_AUXDEV_MAX] = {{
->  	.name		= "fwctl",
->  }};
->  
-> -static void bnxt_fill_msix_vecs(struct bnxt *bp, struct bnxt_msix_entry *ent)
-> +static int bnxt_fill_msix_vecs(struct bnxt *bp, struct bnxt_msix_entry *ent)
->  {
->  	struct bnxt_en_dev *edev = bp->edev[BNXT_AUXDEV_RDMA];
->  	int num_msix, i;
->  
->  	if (!edev->ulp_tbl->msix_requested) {
->  		netdev_warn(bp->dev, "Requested MSI-X vectors insufficient\n");
-> -		return;
-> +		return 0;
->  	}
->  	num_msix = edev->ulp_tbl->msix_requested;
-> +	mutex_lock(&bp->irq_tbl_lock);
-> +	if (!bp->irq_tbl) {
-> +		mutex_unlock(&bp->irq_tbl_lock);
-> +		return -ENODEV;
-> +	}
->  	for (i = 0; i < num_msix; i++) {
->  		ent[i].vector = bp->irq_tbl[i].vector;
->  		ent[i].ring_idx = i;
-> @@ -72,6 +77,8 @@ static void bnxt_fill_msix_vecs(struct bnxt *bp, struct bnxt_msix_entry *ent)
->  		else
->  			ent[i].db_offset = i * 0x80;
->  	}
-> +	mutex_unlock(&bp->irq_tbl_lock);
-> +	return 0;
->  }
-
-[Severity: Medium]
-Does irq_tbl_lock here fully close the race between bnxt_ulp_start() and
-the irq_tbl writers?
-
-The lock keeps the copy into edev->msix_entries consistent, but it is
-dropped right after the copy. bnxt_ulp_start() then calls adrv->resume()
-holding only auxdev_lock and en_dev_lock.
-
-bnxt_ulp_start() can run without netdev_lock, for example from
-bnxt_fw_reset_task():
-
-    netdev_unlock(bp->dev);
-    rtnl_unlock();
-    bnxt_ulp_start(bp);
-
-At that point BNXT_STATE_IN_FW_RESET is already cleared, so a concurrent
-ethtool -L can run in parallel. It goes through bnxt_set_channels() ->
-bnxt_close_nic() / bnxt_open_nic() -> bnxt_reserve_rings(irq_re_init=true).
-On a device without dynamic MSI-X, with irqs_required != total_irqs, that
-path does:
-
-    bnxt_ulp_irq_stop()
-    bnxt_clear_int_mode()    <- pci_free_irq_vectors() frees the copied virqs
-    bnxt_init_int_mode()
-    bnxt_ulp_irq_restart()
-
-bnxt_ulp_irq_stop() and bnxt_ulp_irq_restart() take neither en_dev_lock
-nor auxdev_lock. bnxt_re_stop_irq() and bnxt_re_start_irq() return early
-while en_info->rdev is NULL. The new vectors are only passed in a temporary
-buffer and are never written back to edev->msix_entries.
-
-Could bnxt_re_resume() -> bnxt_re_add_device() -> bnxt_re_dev_init() then
-copy the stale entries and request the CREQ/NQ IRQs on freed or reassigned
-virqs?
-
-    memcpy(rdev->nqr->msix_entries, rdev->en_dev->msix_entries,
-           sizeof(struct bnxt_msix_entry) * rdev->nqr->num_msix);
-
-If so, request_irq() would fail. If a virq number had been reused for a
-different vector index, RDMA interrupts would be bound to the wrong MSI-X
-vector instead.
-
-The race existed before this patch. However, the commit message says the
-new lock protects "the bp->irq_tbl pointer and the vector values in the
-table" against bnxt_ulp_start().
-
-[ ... ]
-
-> @@ -334,9 +343,15 @@ void bnxt_ulp_start(struct bnxt *bp)
->  			goto clear_flag_continue;
->  		}
->  
-> -		if (edev->ulp_tbl->msix_requested)
-> -			bnxt_fill_msix_vecs(bp, edev->msix_entries);
-> -
-> +		if (edev->ulp_tbl->msix_requested &&
-> +		    bnxt_fill_msix_vecs(bp, edev->msix_entries)) {
-> +			/* Stay stopped if there are no vectors */
-> +			mutex_unlock(&edev->en_dev_lock);
-> +			netdev_warn(bp->dev,
-> +				    "No IRQ vectors available for auxiliary device type %d during ULP start.\n",
-> +				    i);
-> +			continue;
-> +		}
 
 [Severity: High]
-Can the "ULP driver reload" recovery named in the commit message leave a
-stale ULP registration in bnxt_en?
 
-When bnxt_fill_msix_vecs() fails here, BNXT_EN_FLAG_ULP_STOPPED stays set
-and adrv->resume() is skipped. bnxt_re stays as bnxt_re_suspend() left it:
-bnxt_re_remove_device(PRE_RECOVERY_REMOVE) has run and en_info->rdev is
-NULL.
+The commit message says irq_tbl_size is added "to prevent OOB
+bp->irq_tbl[] array access in case MSI-X capabilities change during
+re-init". The new bound only seems to be enforced here in
+bnxt_change_msix().
 
-If bnxt_re is then unbound or unloaded, bnxt_re_remove() skips the complete
-removal because rdev is NULL:
+Can bnxt_fill_msix_vecs() in bnxt_ulp.c still read past the end of
+bp->irq_tbl[]?
 
-drivers/infiniband/hw/bnxt_re/main.c:bnxt_re_remove() {
+drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c:bnxt_fill_msix_vecs() {
     ...
-	rdev = en_info->rdev;
-
-	if (rdev)
-		bnxt_re_remove_device(rdev, BNXT_RE_COMPLETE_REMOVE, adev);
-	kfree(en_info);
+	num_msix = edev->ulp_tbl->msix_requested;
+	mutex_lock(&bp->irq_tbl_lock);
+	if (!bp->irq_tbl) {
+		mutex_unlock(&bp->irq_tbl_lock);
+		return -ENODEV;
+	}
+	for (i = 0; i < num_msix; i++) {
+		ent[i].vector = bp->irq_tbl[i].vector;
     ...
 }
 
-bnxt_unregister_dev() is only reached through bnxt_re_dev_uninit(), and
-only for BNXT_RE_COMPLETE_REMOVE:
+bnxt_register_dev() sets msix_requested once, and only
+bnxt_unregister_dev() resets it. bnxt_re does not unregister across
+suspend or recovery, so the value can be stale after the table is
+resized.
 
-	if (op_type == BNXT_RE_COMPLETE_REMOVE) {
-		if (test_and_clear_bit(BNXT_RE_FLAG_NETDEV_REGISTERED, &rdev->flags))
-			bnxt_unregister_dev(rdev->en_dev);
-	}
+One path that seems to reach this is when FW reports
+FUNC_DRV_IF_CHANGE_RESP_FLAGS_RESC_CHANGE without a FW reset. For
+example, the PF may have changed this VF's resources:
 
-So the new flag clearing in bnxt_unregister_dev() never runs on this path.
-ulp->ulp_ops, ulp->handle, msix_requested and async_events_bmap keep their
-old values, and async_events_bmap points into the freed
-rdev->event_bitmap.
+bnxt_open()
+  bnxt_hwrm_if_change(bp, true)
+    bnxt_cancel_reservations(bp, false)
+      bnxt_clear_reservations()        /* bp->tx_nr_rings = 0 */
+  __bnxt_open_nic()
+    bnxt_init_dflt_ring_mode()
+      bnxt_ulp_irq_stop()
+      bnxt_clear_int_mode()
+      bnxt_set_dflt_rings()
+        bnxt_set_ulp_msix_num(bp, ulp_num_msix)
+      bnxt_init_int_mode()
+      bnxt_ulp_irq_restart(bp, 0)
+        bnxt_fill_msix_vecs()
 
-bnxt_ulp_registered() would still return true after that. Could a later FW
-async event, such as a link change, reach bnxt_ulp_async_events() and read
-freed module memory if bnxt_re was unloaded?
+bnxt_set_dflt_rings() lowers ulp_num_msix_vec even though the RDMA ULP is
+still registered. bnxt_init_int_mode() then checks only against that
+smaller value:
 
-	ops = rcu_dereference(ulp->ulp_ops);
-	if (!ops || !ops->ulp_async_notifier)
+	ulp_msix = bnxt_get_ulp_msix_num(bp);
+	if (total_vecs < 0 || total_vecs < ulp_msix) {
 
-If bnxt_re was only unbound, bnxt_ulp_irq_stop() ->
-ops->ulp_irq_stop(ulp->handle, reset) would reach bnxt_re_stop_irq() with a
-NULL en_info from auxiliary_get_drvdata().
+Without dynamic MSI-X, the table is sized as tbl_size = total_vecs. That
+can be smaller than the stale msix_requested.
 
-The remove-while-suspended window in bnxt_re existed before, but only for
-the length of a FW reset. With this patch the suspended state has no time
-limit, and a ULP reload is the suggested way out of it.
+Wouldn't bnxt_fill_msix_vecs() then read irq_tbl[total_vecs] through
+irq_tbl[msix_requested - 1] past the end of the kzalloc'ed table? The
+same read can happen from bnxt_ulp_start(). bnxt_re would then use those
+values as IRQ numbers in bnxt_re_start_irq().
+
+With dynamic MSI-X, tbl_size = bp->max_irqs seems large enough, so this
+looks limited to the non-dynamic case.
+
+bnxt_fill_msix_vecs() already holds irq_tbl_lock. Could num_msix be
+clamped or rejected against bp->irq_tbl_size (or bp->total_irqs) there?
+As far as I can tell, the final patch in the series leaves both
+bnxt_fill_msix_vecs() and the bnxt_set_dflt_rings() update unchanged.
+
+>  	/* add MSIX to the end if needed */
+>  	for (i = bp->total_irqs; i < total; i++) {
+>  		map = pci_msix_alloc_irq_at(bp->pdev, i, NULL);
+> @@ -11860,7 +11863,7 @@ static int bnxt_init_int_mode(struct bnxt *bp)
+>  
+>  	tbl_size = total_vecs;
+>  	if (pci_msix_can_alloc_dyn(bp->pdev))
+> -		tbl_size = max;
+> +		tbl_size = bp->max_irqs;
+>  	irq_tbl = kzalloc_objs(*bp->irq_tbl, tbl_size);
+>  	if (!irq_tbl) {
+>  		rc = -ENOMEM;
 
 [ ... ]
 
