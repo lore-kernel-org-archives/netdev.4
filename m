@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797527510;
-	b=pNUjvyYFXStoiAihxHT9xWFQqiJN8D1eFPD0vZiEHmAZAhEvw7iPSv19dI0CoUC0U74u
-	 gkMTgjMjDw/1T7RP4LjCdEhOjCjDgqUUFx58n1/1Xj0BPHWrfeAINO7B9MwUXA2wsZma6
-	 QkPa2e5rAGnsQOSfHYOCrLpDtG/V9IIVPz21GzHg8m+kcDn8E88FIoCxQ8uz89HetETlV
-	 op0WT1lpraPXBN7V70gSx77I3HGYkTfF3J3JnPEAgH+MGD5H56xgTrnEzkbmUO4iVaA/M
-	 ct+4eGVa14FN/mMGX5zFSGbwLVjrcmO4SH71p3aOGIHa5UXq/DD1YLZnpun1nptv7HA==
+	b=YgoiAzJTHF56B7y19EZO/3UNq2Rpo1ryyI9NujUVrX32Ix0kuJUIbPMQpO4JPNRiY1yD
+	 k+iRSPrpIO0jjcFPSTaixN9OSYqMLgPKMLP9oBDBgy9ayAErN/qpDgMBMQTZcLRTel3S7
+	 hJgY24skKzVHFlOlktdhmyQ3L3Q332yv4mce1Ez5yfaMd4oPQ3jJw4vLIjAVZt8mbm/0s
+	 cgJtcELyeh9G66/pRBQwRjRpB43cGF4aaxQEs99w7Rf7LOzd1xINyPdaNoDx/7cu/9jKM
+	 qy40i4RukP71ELefNkcVIIyJfbyLlo5U3hOxqh8byxOFtGfrmeVRqP3W8EKt90m098Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797527510;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=2AeVwaFo3rxOzvlbmvguoHyMObNbBhhewjP4pAyzXi0=;
-	b=lAheMR+xEyGVLFcQGn1n2B2bf10YELDKUCMYqR1jwD6zVewprxjCPh+0AvL3YLHxWbCS
-	 sqh9WqMNWJj77CcOoB7fvhK/dqcwZzAXnb1VlGTXyigSBBlB3xrixlqUgQu6tm1hBXMv/
-	 ON3/AfEjn9YbRq7OF5FX8LD28XKFZat6Cij1omJ4xqYgQO2Fr0qWGznW8LUIls+BV+KVa
-	 l5ruKB9rnkw+NjcDxlnvrKzp5iSll3oXr7CATyXH9DREM7mQuxEiYmtklu9KiQABJdN2E
-	 7OI9PvKAVn2vtYWZSkF07xRDXyzEjOoFyYoM8xGOotogh9x7a6JRn+1XAR3+Wt5OWMw==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9oqqwXFasI3lGFxKcEut/fkWqecL1KGfX5lKvJ+Rky8=;
+	b=p44zAWf7qeRDxif1td4zZzkryUSXYmrBU+Vly50xJhxOMrcohwox1IZrD31QyDPzbvUk
+	 p2LJzk1gjhxAVtRA6hK4mDjmlsz/K+7MXM+5q3xP2cxG2detIQSWruATALQsfraBHQIbz
+	 wX8uWwKjRpaf1syBkZbWPEQZAyUWVZ/1XWBDt7y9oq49+g40gTcXoT/O2i3crVNTlAgQg
+	 GuxwuwFYq/f6O3gwWRGUzeB191bbPF5qMndKKugEUbxNumVfumB6KRgySakerr3C1th6i
+	 XEiUQbAqq/z5ovxIB+nrpEbL48hNorN1raBYEQ1RZAJ+mcI9LO1SD4W2VDtTY/NhDSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZPtQinSq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uoJj+xDg;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08AE260A6F4F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0D5860A6F47
 	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:11:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0D5860A6F47
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZPtQinSq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F5951F00AEA
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:11:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797527509;
-	bh=2AeVwaFo3rxOzvlbmvguoHyMObNbBhhewjP4pAyzXi0=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ZPtQinSqu2jYJ75LKdKePFAU3riBZfyuFGw3Hx16Zoe6Cb1j9cTW9h2BZ+HaPH1IA
-	 tNmvnFHsRDwFqoqtmcV51aTX/YdRez3gGcxmSeMyh2a2i0erDlaxWRXZiTEy7tQx93
-	 aS7D4vYCcK+LPwQn58wlrL9/TonOVfRDLWeGoQmdVdLkNKaqM9sZ3/a+sBsR+Edq9l
-	 MIR76fa5K/NcNYut+zWPsqs3yJJbKS1hZ489z2YtxF0Ct4yO7+8UUWbyj1aPUwq3Q1
-	 5xTZNrGBoylMJmSmmnCMXCyEgjbFkv5XhfETT9mYuqhnvLL0hpWe/ylEQe1FvBhloY
-	 lWHz27Dp4etUQ==
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-71ad1db7e31so1011997eaf.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uoJj+xDg
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so9781495e9.2
         for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:11:49 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEBHraiix9F7H5ePM4eSjEmmTPsczKJRNvmEK4MPLflMKA9hzP0nZOACk4nf66XiA72gn2CClw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWn1o4ZaIJ1vzK7ZnFPax3TGR2lYdIkj+6Z0NZF2gh/MV+g4v4
-	pAvFwRPs9lrGa8XHVuxewQswhiarq5XWPAXHJ5xVfesE5SY8K/hz4eihZX5uW92yybX5jOTyHui
-	JX6bUUEom+uhkG+XwRRtAaYFpcEltklQ=
-X-Received: by 2002:a05:6820:308a:b0:71a:f6be:4089 with SMTP id
- 006d021491bc7-723badf8edamr2599259eaf.38.1797527508967; Thu, 17 Dec 2026
- 09:11:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797527508; x=1798132308; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9oqqwXFasI3lGFxKcEut/fkWqecL1KGfX5lKvJ+Rky8=;
+        b=uoJj+xDg1SXhLJfp2HJ7X9JI1X7XR6pj9WimjS5mFVczP4pwodvIawgoEO/bUkpW3q
+         IpLEQh8yLqPkCfKdj5WUkVpSTXs6lDhglVnz1WwvX+P16WhIX4aLLpeBYQ1o8SffKTPG
+         Dk3A72PnLsFp15d7Pl7p/P2y7zAKNNq/4Me1oATyDdDMATRtjMQbEfaIypaaBztG1O69
+         0dWhy8KcqiKtsdGREH4RoeQfAvqleU+Cp5zYF6jn7FkV4ABLGov759jxCTbi/Vp9jdJH
+         rt3xMUqOJkyP0j7PQXo8CvGH/Q425b8ieI5SsQKllKPdhhCBuoHd1IasTzJ45EkIzb/1
+         mxSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797527508; x=1798132308;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9oqqwXFasI3lGFxKcEut/fkWqecL1KGfX5lKvJ+Rky8=;
+        b=2fs1qXVgfAl/Ji1yEvd88ICDnneDU6JM9AJ9C/OGB+K6GgJBtYzRAY2IUxomBjArFI
+         zg640TPPkJd9ThBp7RjkF+Ax/Sl+oAXYP7hPAIgzXy5eHC/zzVfebBcYgJa7zraWSfyq
+         enyqZdcNk9vDFQUekRbiRjoYZzozlyn3psmfLxN03N7lS8Ph50xbvp+oF8awfgtIsIoS
+         UNngdfn7h1SAqX3+r/N7Ts7jGB9XBawkHzeSmY8nfCgeXwBzzhmDYr9Qs+CbgthfmiOo
+         ujzi9trwP7fgQiYncqDnmh8yJ+yy3/bHDuWJM3fr8sRz3ws+bYlZeubgdxVo0WYn1H1q
+         panw==
+X-Gm-Message-State: AB4q+uE1OxB6YFgv7FUM1a8j8mn0AouATiLxOmSs+mMiujcDmbTtdvBJ
+	fnVpyQslL7IBlM5vZsGYWUgep9kl7p3iC7v0LdY7xqR0VEJMFhitv+Uw1bAtWcdW
+X-Gm-Gg: AZFdTZcR1g+na09Sdpg6bs+PZGo4L6DhpyJrf8HLWhdt9jlHYQNdkJokYIo9GNwLLnd
+	8lezUXFrUtIOXzDVgxA914mZCxJV58uTvE0yPE2WBGiAc67bhLbrgAdIv1CpyXXodt8EG3Js9uK
+	p7ulcmYg8DQPmpbCe4YI8pc5gJVG4Q+fhto7KXqNcllRfdEiBJCix9089Miztjd8iQK8cosZwJ/
+	iI74nedSY0z7pQRZI95pkm+CogezGlZqPMu4K2wn0CQq4S6xEOz7Ki6Ln3wI0jT+wpgDjEv0DPm
+	uDRkuxaW0tj/Tjqw+U+E5i/p26BxyW8DEXz2p8VWWSvG9rzl0INjxd4qK7FOR1dY40Kj/BdZEwO
+	NpHl14tOBSHnqdxcoMtfj5V5T8EdZ13XP26Bp8UQY9i7Zr+Y2dGq6WTyJ6cnqq/RNWm38mrkrvq
+	kKCwmGnfq/0coeVQyuj6R63+lbS1kWRtjU31hDeGbfN9Ojw/Id4O5kGXFAH6pORHvCYTK1L3+0t
+	Y4UMwjJHXIKYPhi7jarHFUqCJnDz1zPah7AVqG32YmIg/Cv4RXi2lbyJZIj1IIpdvVtB06fGUln
+	424A8ImLlsE9fgDILcH6/SS5CWfafea8DY64DDI7vD7Vr3oag3yE0YVpApylxjkpUwf2LAoU0Px
+	ybTHC4zt6nZZ+j08O
+X-Received: by 2002:a05:600c:4ecb:b0:4bd:813f:558a with SMTP id 5b1f17b1804b1-4bd9e0bf36amr47913965e9.13.1797527508173;
+        Thu, 17 Dec 2026 09:11:48 -0800 (PST)
+Received: from sagge.tailf1e5a2.ts.net ([2a01:4f8:1c19:6102::1])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecb42d4653sm2896567f8f.50.2026.12.17.09.11.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 09:11:47 -0800 (PST)
+From: Christian Sagstetter <christian.sagstetter@gmail.com>
+To: netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	David Heidelberg <david@ixit.cz>,
+	oe-linux-nfc@lists.linux.dev,
+	Kees Cook <kees@kernel.org>,
+	linux-hardening@vger.kernel.org
+Subject: [RFC net-next 3/3] NFC: nci: Use skb_peek_data() for notification headers
+Date: Thu, 17 Dec 2026 17:11:14 +0000
+Message-ID: <20261217171114.1457818-4-christian.sagstetter@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217171114.1457818-1-christian.sagstetter@gmail.com>
+References: <20261217171114.1457818-1-christian.sagstetter@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,210 +105,84 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216095929.98273-1-edumazet@kernel.org> <179751253191.3147.13395703085176492669@kernel.org>
-In-Reply-To: <179751253191.3147.13395703085176492669@kernel.org>
-From: Eric Dumazet <edumazet@kernel.org>
-Date: Thu, 17 Dec 2026 18:11:37 +0100
-X-Gmail-Original-Message-ID: <CAL4WiirqPy6KdUTPWfVY1dFC7gCRP4ckQi82mm+Tyj-WQUNxvQ@mail.gmail.com>
-X-Gm-Features: Aa3M54r1PvgUHU-qfQ2GCG9NchAhX4jPlMNFiwhfQOneXb7XsFBxOkO8F3EI8XY
-Message-ID: <CAL4WiirqPy6KdUTPWfVY1dFC7gCRP4ckQi82mm+Tyj-WQUNxvQ@mail.gmail.com>
-Subject: Re: [PATCH net] tcp: limit tcp_min_snd_mss to 65495
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, 
-	willemb@google.com, kuniyu@google.com, ncardwell@google.com, horms@kernel.org, 
-	netdev@vger.kernel.org, manas@hacktron.ai
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Le jeu. 17 d=C3=A9c. 2026 =C3=A0 14:02, <netdev-bot+sashiko@kernel.org> a =
-=C3=A9crit :
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 1
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [High] The new cap still lets TCP build IPv4 segments that are too long
->   for tot_len when the socket has IP options.
-> - [Low] The patch lowers the shared upper bound tcp_min_snd_mss_max from
->   65535 to 65495.
->
-> --
->
-> tcp: limit tcp_min_snd_mss to 65495
->
-> This commit lowers the upper bound of tcp_min_snd_mss from 65535 to
-> IP_MAX_MTU - sizeof(struct iphdr) - sizeof(struct tcphdr) =3D 65495. The
-> goal is to stop the MSS floor from producing gso_size =3D=3D GSO_BY_FRAGS=
-,
-> which led to a NULL dereference in skb_segment(). tcp_mtu_probe_floor
-> shares the same bound, and the new range is documented for
-> tcp_min_snd_mss.
->
-> > diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/net=
-working/ip-sysctl.rst
-> > index 0c48c29fbeeb7..8bd1ee7fa3e50 100644
-> > --- a/Documentation/networking/ip-sysctl.rst
-> > +++ b/Documentation/networking/ip-sysctl.rst
-> > @@ -425,6 +425,8 @@ tcp_min_snd_mss - INTEGER
-> >       If this ADVMSS option is smaller than tcp_min_snd_mss,
-> >       it is silently capped to tcp_min_snd_mss.
-> >
-> > +     Possible values: 48 - 65495
-> > +
->
-> [Severity: Low]
->
-> This isn't a bug, but should tcp_mtu_probe_floor get the same "Possible
-> values" line?
+After stripping the NCI control header, four notification handlers
+check skb->len and cast skb->data to the same type named in the size
+check. Use skb_peek_data() to derive the size from the destination
+and require the entire structure to be in the linear head.
 
-Sure, this can be added if a v2 is needed.
+Keep the existing -EINVAL path for short payloads. Leave the credit
+notification alone because its size depends on the number of entries.
 
->
-> Its ctl_table entry in ipv4_net_table uses the same bounds:
->
->         .extra1         =3D &tcp_min_snd_mss_min,
->         .extra2         =3D &tcp_min_snd_mss_max,
->
-> Writes of 65496 to 65535 to net.ipv4.tcp_mtu_probe_floor now return
-> -EINVAL. The commit message says so too. Its entry in ip-sysctl.rst still
-> lists only the description and "Default : 48".
->
-> >       Default : 48 (at least 8 bytes of payload per segment)
-> >
-> >  tcp_congestion_control - STRING
-> > diff --git a/net/ipv4/sysctl_net_ipv4.c b/net/ipv4/sysctl_net_ipv4.c
-> > index bf193e7ec5168..d3123d93bea19 100644
-> > --- a/net/ipv4/sysctl_net_ipv4.c
-> > +++ b/net/ipv4/sysctl_net_ipv4.c
-> > @@ -28,7 +28,9 @@ static int tcp_adv_win_scale_max =3D 31;
-> >  static int tcp_app_win_max =3D 31;
-> >  static int tcp_tso_rtt_log_max =3D 31;
-> >  static int tcp_min_snd_mss_min =3D TCP_MIN_SND_MSS;
-> > -static int tcp_min_snd_mss_max =3D 65535;
-> > +/* Largest MSS fitting in an IPv4 packet, and below GSO_BY_FRAGS. */
-> > +static int tcp_min_snd_mss_max =3D IP_MAX_MTU - sizeof(struct iphdr) -
-> > +                              sizeof(struct tcphdr);
->
-> [Severity: High]
->
-> Does 65495 really keep every segment within the IPv4 tot_len field once
-> the socket has IP options?
+All eight NCI selftests passed with the virtual NCI driver under
+User-Mode Linux, covering NCI 1.0 and 2.0.
 
-No, but this is harmless.
+OpenAI Codex identified these callers and drafted the changes and
+commit message. No device failure was observed.
 
-ip_finish_output_gso() and __ip_finish_output() compare the real
-segment length to the MTU, not iph->tot_len. These packets are dropped
-in ip_fragment() (IPSTATS_MIB_FRAGFAILS), or fragmented if DF is not set,
-and the receiver then fails to reassemble them.
+Signed-off-by: Christian Sagstetter <christian.sagstetter@gmail.com>
+---
+ net/nfc/nci/ntf.c | 20 ++++++++------------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
 
-I tested this with 40 bytes of Record Route and tcp_min_snd_mss=3D65495,
-with and without BIG TCP: the flow stalls, there is no crash, and no
-packet with a truncated tot_len reaches the device.
-
-This is what happens whenever tcp_min_snd_mss is bigger than what the
-path MTU allows, e.g. 1461 with a 1500 MTU and no IP options.
-Capping the MSS in __tcp_mtu_to_mss() would not change that.
-
-The patch is about GSO_BY_FRAGS, which can no longer be reached.
-
-
->
-> The bound assumes a bare 20 byte IPv4 header. However,
-> __tcp_mtu_to_mss() applies the sysctl floor after it subtracts
-> icsk_ext_hdr_len:
->
-> net/ipv4/tcp_output.c:__tcp_mtu_to_mss() {
->     ...
->         /* Now subtract optional transport overhead */
->         mss_now -=3D icsk->icsk_ext_hdr_len;
->
->         /* Then reserve room for full set of TCP options and 8 bytes of d=
-ata */
->         mss_now =3D max(mss_now,
->                       READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_min_snd_mss=
-));
->         return mss_now;
-> }
->
-> So the floor becomes the final MSS, and the IP option bytes are added on
-> top of it.
->
-> A TCP socket can raise icsk_ext_hdr_len by up to 40 bytes through
-> setsockopt(IP_OPTIONS):
->
-> net/ipv4/ip_sockglue.c:do_ip_setsockopt() {
->     ...
->                 if (optlen > 40)
->                         goto e_inval;
->     ...
->                                 if (opt)
->                                         icsk->icsk_ext_hdr_len +=3D opt->=
-opt.optlen;
->                                 icsk->icsk_sync_mss(sk, icsk->icsk_pmtu_c=
-ookie);
->     ...
-> }
->
-> The same happens with inherited options in tcp_v4_connect() and
-> tcp_v4_syn_recv_sock(). Record Route and Timestamp options need no
-> CAP_NET_RAW, and the sysctl is per netns. An unprivileged user in a user
-> namespace can therefore set tcp_min_snd_mss=3D65495, which this patch
-> accepts, and add 40 bytes of IP options.
->
-> Each datagram is then 20 + 40 + 20 + 65495 =3D 65575 bytes. Turning TCP
-> timestamps on does not help, because tcp_current_mss() only moves the
-> option bytes out of the payload.
->
-> On the software GSO path, inet_gso_segment() does:
->
->                 tot_len =3D skb->len - nhoff;
->         ...
->                 iph->tot_len =3D htons(tot_len);
->
-> This truncates 65575 to 39, which is smaller than ihl * 4 =3D 60. On the
-> non-GSO path, iph_set_totlen() writes 0 instead.
->
-> Would these packets then be dropped locally by ip_fragment() with DF set,
-> or go out on the wire as malformed IPv4 packets, so that the connection
-> stalls?
->
-> IPv6 behaves the same way. There icsk_ext_hdr_len is opt_flen +
-> opt_nflen, so more than 20 bytes of extension headers pushes payload_len
-> past 65535.
->
-> Given that, the commit message claims look inaccurate once IP options or
-> extension headers are present:
->
->   Values between 65496 and 65534 do not hit GSO_BY_FRAGS, but make TCP
->   build IPv4 segments that do not fit in the 16bit tot_len field.
->
-> and:
->
->   the largest MSS an IPv4 packet can carry.
->
-> The new comment has the same problem:
->
->   /* Largest MSS fitting in an IPv4 packet, and below GSO_BY_FRAGS. */
->
-> The GSO_BY_FRAGS NULL dereference itself does look fixed, since the floor
-> can no longer reach 0xFFFF. A constant sysctl bound cannot account for
-> per-socket header overhead, though. Would it be better to also cap the
-> floored MSS in __tcp_mtu_to_mss() using net_header_len and
-> icsk_ext_hdr_len?
->
-> >  static int tcp_rto_max_max =3D TCP_RTO_MAX_SEC * MSEC_PER_SEC;
-> >  static int ip_privileged_port_min;
-> >  static int ip_privileged_port_max =3D 65535;
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261216095929.98273-1-edumazet%40kernel.org
+diff --git a/net/nfc/nci/ntf.c b/net/nfc/nci/ntf.c
+index f5c9a8ab7..70b1d00a9 100644
+--- a/net/nfc/nci/ntf.c
++++ b/net/nfc/nci/ntf.c
+@@ -33,11 +33,10 @@ static int nci_core_reset_ntf_packet(struct nci_dev *ndev,
+ 	/* Handle NCI 2.x core reset notification */
+ 	const struct nci_core_reset_ntf *ntf;
+ 
+-	if (skb->len < sizeof(struct nci_core_reset_ntf))
++	ntf = skb_peek_data(skb, *ntf);
++	if (!ntf)
+ 		return -EINVAL;
+ 
+-	ntf = (struct nci_core_reset_ntf *)skb->data;
+-
+ 	ndev->nci_ver = ntf->nci_ver;
+ 	pr_debug("nci_ver 0x%x, config_status 0x%x\n",
+ 		 ntf->nci_ver, ntf->config_status);
+@@ -123,11 +122,10 @@ static int nci_core_conn_intf_error_ntf_packet(struct nci_dev *ndev,
+ {
+ 	struct nci_core_intf_error_ntf *ntf;
+ 
+-	if (skb->len < sizeof(struct nci_core_intf_error_ntf))
++	ntf = skb_peek_data(skb, *ntf);
++	if (!ntf)
+ 		return -EINVAL;
+ 
+-	ntf = (struct nci_core_intf_error_ntf *)skb->data;
+-
+ 	ntf->conn_id = nci_conn_id(&ntf->conn_id);
+ 
+ 	pr_debug("status 0x%x, conn_id %d\n", ntf->status, ntf->conn_id);
+@@ -918,11 +916,10 @@ static int nci_rf_deactivate_ntf_packet(struct nci_dev *ndev,
+ 	const struct nci_conn_info *conn_info;
+ 	const struct nci_rf_deactivate_ntf *ntf;
+ 
+-	if (skb->len < sizeof(struct nci_rf_deactivate_ntf))
++	ntf = skb_peek_data(skb, *ntf);
++	if (!ntf)
+ 		return -EINVAL;
+ 
+-	ntf = (struct nci_rf_deactivate_ntf *)skb->data;
+-
+ 	pr_debug("entry, type 0x%x, reason 0x%x\n", ntf->type, ntf->reason);
+ 
+ 	conn_info = ndev->rf_conn_info;
+@@ -969,11 +966,10 @@ static int nci_nfcee_discover_ntf_packet(struct nci_dev *ndev,
+ 	u8 status = NCI_STATUS_OK;
+ 	const struct nci_nfcee_discover_ntf *nfcee_ntf;
+ 
+-	if (skb->len < sizeof(struct nci_nfcee_discover_ntf))
++	nfcee_ntf = skb_peek_data(skb, *nfcee_ntf);
++	if (!nfcee_ntf)
+ 		return -EINVAL;
+ 
+-	nfcee_ntf = (struct nci_nfcee_discover_ntf *)skb->data;
+-
+ 	/* NFCForum NCI 9.2.1 HCI Network Specific Handling
+ 	 * If the NFCC supports the HCI Network, it SHALL return one,
+ 	 * and only one, NFCEE_DISCOVER_NTF with a Protocol type of
