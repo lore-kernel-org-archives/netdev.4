@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797478816;
-	b=z+CRXE9UXMCfVdj2h5KEFQ68GbSsXqrnW1nGMcdJukQ8QS7gjn1JglhfqkYJsb+95ThP
-	 h2jnEoXBAk3iyaSiixRsHMBieagu2yPv5SgeaXCroBBgJmwZE3ccMhMP9AopSbQPW7gjn
-	 ecRw5WUdVS+9Sf8xjZuBybLTYH3zO1yI+b69+mJjRJ29CLVFSyApd6uI/z1lfHb6edj78
-	 EjKJRFd90AJym7g8JQFBBZ7NZ6+V+1axzXtzx0Gr4elDRE98bbPYzjot+EPBkhr589ZrW
-	 EM1YXFkmUOn7cw183sOvBfZ8YfJo2Cw/e8rHU9J4RfY6Ose27BnV4j4zCiMKDniZLxw==
+	t=1797478818;
+	b=X6Up9eDPaqEM2LGvxu5Tv/WU1pddHCiE4PrrjgTka/a5Sl2X4XsPOcieDDX9bJcQTn+O
+	 +5ej9qeZW9mTtcDPOZ2uYopQPCRXGZ0D2GOYIz7YIdg47fMihv5ojTTN8af5FnKGlHBdQ
+	 nXqnVPQJC1OCuy/AsUNuR5dcmyDP60ccXLorDFwGFMBoFyQQMgI+k3R9gkbt8ebVuHahD
+	 YYETIXEBnfpw8JXWXluymY0SlUZdzXShDsBu/g4yrH+yZx2aEUAibaUqKGskfx2NnoTfp
+	 Qyw6Q3zmUiFsEPs3Xlps6XRQ5yNLCJ812h29/XIzMEe6yTvKR1a2lFLTAnVRz3rFjoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478816;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478818;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=ZUTP6YXdK/KsQZ6aZhwYcnEwN6hPvUuiAqrNdZ12lNQ=;
-	b=D6MAap0hGo3FOnZZZpXmfCg1sPtG/CTGIyDB47r3LhxSxHNot3fAEAzI/495D3yShfET
-	 gpLK38vJsbClqJ19m0ZvCEuKhDc/TXfKJ+swjUH5b4u0VKfkEiSvarzC5sN9kdm0ANqek
-	 61FMLjfp+MYigADbt9feQzjIH7qPaa3+uUeqltOongSEkNi+b/0XzjTithn3w5YwSEhJ1
-	 FbjGBHAESbN/P/q6auiB8BmNoqBj4us/04A197zAJ2fIzCNqGimB9ssrJ3jwFUh+khdA7
-	 FDe3nqN4k9Vboj0wnZeASPWQ7hel2t5i8gX5kfvmDen9lSgjQIJ9VNnlwRUm8O5Qs4g==
+	bh=1FK/WP6KawsJXDEOFCLaOqF1Wa3lpniLxBY70by0QT0=;
+	b=ZsjbDZ4/OMdH4EY+bFe49evgdhV4iWmbQzq4sVAzF+ou2jqQMDlPJdxFYfzYXAPLtvnh
+	 9DR4GOzN8ZjqAGZyltTQOme1Cm9aZF2BcRh0jdiWhn6o6PzaT6DOa+CcHuLRi5ZU+HKJP
+	 EvWXeIwtrncONraJqEnxbxRhvyjGMpVFljErSaTulKEOwuUgEXUgqmmAk+NI6AfZc4h4o
+	 /fqk7xfxnhO7wcX62Cz1wvlo1ku3a6fs6J0VvjsHuCRl6k5LVkxbrd+VMo3hcKrOHpMx0
+	 hm/xc2cNN08K91WBfceSdkl6/jU1rSkFz2C28JHxiAnWFJlVnPsLEUWf/SnB3scIOCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bsxLIVK/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfUMT2KD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD4E606A322;
-	Thu, 17 Dec 2026 03:40:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C122606A33B
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 03:40:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bsxLIVK/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 615B11F00936;
-	Thu, 17 Dec 2026 03:40:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfUMT2KD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD4081F01569;
+	Thu, 17 Dec 2026 03:40:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797478816;
-	bh=ZUTP6YXdK/KsQZ6aZhwYcnEwN6hPvUuiAqrNdZ12lNQ=;
+	s=k20260515; t=1797478817;
+	bh=1FK/WP6KawsJXDEOFCLaOqF1Wa3lpniLxBY70by0QT0=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=bsxLIVK/k0G2bDv27i72xwvvpwVOQCREfPb1vJW1lTnrEm34xKOzhxYPhpRaXVJiG
-	 7p2VmbQa6gkmWI7anbn/berSLG0ThLA6S8un2e4fHbuU+b4eCWuezvv5c8pz1O5AH4
-	 Zl/UDMv+B0OB7ISVDZex4hZ/Bu5dW/BfaMjDcmbSlsRcQ+nbj7FCEo2t2V0U4yBe8+
-	 KPuJ9He8PqSsC4hAyYgb7DnrkhXQDGKVhIO2aHTrJ8f1ZoJznG7xD0m7b0TLogAZDf
-	 FewgXyRFfzxwd6kfpKiNXFLRCX7kHsjmXbj6IiShd+oTzyTsib9OHHaq9i9vrl9r2R
-	 5V+WS9Cnnd12Q==
+	b=LfUMT2KDRB6xjsoJ+omzGWlrDru2YE1zy+r5WY5O+A4po/bv3ny8dP+zHT7M74TTO
+	 HXCvxQ8fB4aRdj/ICih7JNzTQ2aeur7HEAJ1yeQM2AoNXMrXeIz8ZY2kyBrVgixBiY
+	 asiUvv+6H6UnXn+esIM2wwkgd5suIvqP/tKY2uDPC7w7lKf+Uwq85o0JSqfUbkYG24
+	 mc28Vpil3B/748s2zs2KoPZML25FpHN6oPIDZSpjFxH+i6laPpz23tLeLIWvurEXXp
+	 ADHmopkGA2Kgr+CAA88J33uSLUtm8ar3tKk+9kLoyj0g+kq1xS8q8LvDz08H+Rus8C
+	 E8lSLJkrcTAOg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B133808236;
-	Thu, 17 Dec 2026 03:40:16 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BB03808236;
+	Thu, 17 Dec 2026 03:40:17 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,39 +54,43 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v3] selftests: net: test IPv4 and IPv6 nexthop
- fallback
+Subject: Re: [PATCH v2 net-next] tipc: remove dangling link in cluster_scope
+ list
+ in tipc_service_delete()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179747881489.2097651.9072754209844525221.git-patchwork-notify@kernel.org>
-Date: Thu, 17 Dec 2026 03:40:14 +0000
-References: <20261212125127.43075-1-yifei.sun@inria.fr>
-In-Reply-To: <20261212125127.43075-1-yifei.sun@inria.fr>
-To: Yifei Sun <yifei.sun@inria.fr>
-Cc: netdev@vger.kernel.org, idosch@nvidia.com, dsahern@kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, shuah@kernel.org,
- linux-kselftest@vger.kernel.org
+ <179747881639.2097651.16639776176258402029.git-patchwork-notify@kernel.org>
+Date: Thu, 17 Dec 2026 03:40:16 +0000
+References: <20261215040849.69048-1-tung.quang.nguyen@est.tech>
+In-Reply-To: <20261215040849.69048-1-tung.quang.nguyen@est.tech>
+To: Tung Quang Nguyen <tung.quang.nguyen@est.tech>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ edumazet@kernel.org, pabeni@redhat.com, jmaloy@redhat.com, horms@kernel.org,
+ tipc-discussion@lists.sourceforge.net, willemb@google.com
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Sat, 12 Dec 2026 13:51:27 +0100 you wrote:
-> Check that a lookup bound to dummy0 selects the preferred route, while
-> one bound to dummy1 falls back to another route in the same trie leaf.
-> Cover both a shorter prefix and a higher metric for the same prefix.
-> Run the same checks with legacy nexthops and for IPv6.
+On Tue, 15 Dec 2026 11:07:58 +0700 you wrote:
+> The TIPC name table uses the cluster_scope list to store the
+> following publications:
 > 
-> Signed-off-by: Yifei Sun <yifei.sun@inria.fr>
-> Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+> - User publications with cluster scope from the local node:
+> 
+>   __tipc_bind()
+>    tipc_sk_publish()
+>     tipc_nametbl_publish()
+>      tipc_named_publish()
+>       list_add_tail(&p->binding_node, &nt->cluster_scope)
+>     list_add(&p->binding_sock, &tsk->publications)
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v3] selftests: net: test IPv4 and IPv6 nexthop fallback
-    https://git.kernel.org/netdev/net-next/c/119b80dc521c
+  - [v2,net-next] tipc: remove dangling link in cluster_scope list in tipc_service_delete()
+    https://git.kernel.org/netdev/net-next/c/da33363d4e38
 
 You are awesome, thank you!
 -- 
