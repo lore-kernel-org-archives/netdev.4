@@ -1,90 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797527431;
-	b=wFgcXlVoNYJ8Q8FacVMqqRbYwDYBDoj0mrUFJZYs6hUUdcHMd/CrCM5VdLzfiv+LGeo+
-	 h2akxHkMFIQZ+vSmVRfnGkynKWTD7R1yldyU1bGLKHFQMVb0+XnGqFq5qvJB1kZIBXeCR
-	 7j/iu3idE1L32JDSjexukGqNMwa0lriLUWmVtTEmMMbx5V4yy91Vhopvu/al1PJUxUP+v
-	 pECsdi+FYs8iiMfVYk6hsuOMGqGClm/4S6wJ/+V+aaz4YVZsL7SLPezZy6Z0ZONGkXu0n
-	 BQFU8vAxGsS+1Wllr8sjEe0kBabADSl+y/zAebYg08+9aD0Q+/IviEAbTQs1m8lDXIg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527431;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=fk0mwEZkjWgYJ2CkOGMdpnu54JPB5k9zg8yVv8RtcUg=;
-	b=f9lsSy9AGqq5PkpZ4cNgJj7YoLp+s+Jv+zsNvKI2gJZlZFHKlbQklCDgA1DG7mjU7l06
-	 UTeadvfgNv5Eq8LBjalN2MwcuhZzrCdrQnpgiaGjQpXtE8/waIw2Wxd4T6iUryIUMMvG9
-	 oXMdYcf60GgpQTsfcop/KkuguDrFFLhYquIV6gjihVE0V5ux3wKF6eCHy+5mxSNJVTaUG
-	 97x9Cg5HD4QSECYa4xsMWPgvBDwfAaegWzPk+yGsN5kyhxz90j/DGi/RSCPMsCr0w8L8w
-	 j+O77/4ocRTUFPoQhamtiGZNr0UeEUxaNREuxkUL2HcMOSqs9wFa8YxxYN8A9SPY9Bg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=PVEvfw4U;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797527500;
+	b=DfFx0rVi2uwOiQ17VCMIPPqflYiPSr8lB0O23PqjyP6NuunykYMmGYR6jFSrAvaB6ZWb
+	 umFYNmiJ+9+jt9zPuGVPA34Tj2SjUz/EEwxr1jve/r4dH1/jw4gU8QUPXC07nmhpX7vD1
+	 RV2QSbMmkrgeXe0WDhArf53mO7xaTV/4p4+5CTfcuOYMOcHZ6ju/NQAW1UDzTpK3G0ei0
+	 WyUfrRFwcL2OXo9th4PWAUZ+mMU0AHHuKTS3+ZCOf4Tb30uiwnLb/eUHhVNDLgYqszbdB
+	 LKNvf92SxxEBp7YIi48yQ8EtKCjLEMnr7/aJELo5oIt5vQZ7IZJx+ymDVsuTRDU78Uw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527500;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=35qXbmEf6RDm8Brxx+9LrjQUcsp0iIFA/uK7xY7EgC8=;
+	b=rluejOc2SxZwcxiqNtkKEtEfmRgYbNI/uMtHga+oBweIE1asdTNMfJAmzzkDrgjgWbZd
+	 mqMO4ar7PMyhLDUCUyQTIyhCwP6lQ3ktV63su73ElHq5DJeTkTQ4WxCjiWU1icAsYVJVp
+	 YH7xBwTNtKnmfax/LoC4w1ul2X/Y0Dxh5gzAva5eAg4vjiUZT1yzJpT1ceSjbPjwPYbUf
+	 IljzpfoiQyWVhyOMR+l7JjJrNhCxg1PuoMxlethkrr44jZzfxBmlSTzl4eD0UZ12mZ4Ns
+	 07RtDevCnuVLXvh28XBVECfsIjTetPYacTffCFlILsq3zMpfjI9/9+gbbvUXNSVLwqA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0qC3VjMP;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ABAD606A32C;
-	Thu, 17 Dec 2026 17:10:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ABAD606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC91D60A3804
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:11:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC91D60A3804
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=PVEvfw4U
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.4.pengutronix.de [10.9.0.3])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id BB8C5202139;
-	Thu, 17 Dec 2026 18:10:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797527423;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fk0mwEZkjWgYJ2CkOGMdpnu54JPB5k9zg8yVv8RtcUg=;
-	b=PVEvfw4UM4qkF2kzApZ5ojKy0IjRk4o4QH5CnnIYfeffUn3b+mLQIm0YisKxTTtiXfFKYS
-	StFYNmGUFtPzmaWARvjDYbbX3zSkQ2VMhqFpsjXqe90cYLoUMWHmY+fnWFV0pFh/QJgtB2
-	7aoXPscv+p9wRAJ68zXroWAq6Z8LtKWPiQbYBG+jnWHIBUgU2X+lxroaNrum8UmdGFj16e
-	Qz4pRIpFQ4d1WjobuHxQSzAJhqkf9at0LCBGvT8frAhtp98JCzTQGWhQooOX8CZo1ss/P1
-	OKsweEQgYVs9720fqJIagzN1WYLTmfri+ou43JtD+hod/dEEYl+7vZD1tIOzTQ==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797527423; a=rsa-sha256;
-	cv=none;
-	b=dGrX+FTkIiGyJ7y7LdpG6CX1ut+n5QAeMOcbLyMoqSpukgEBFJY/XAosCOxoyBbeKIyNUS
-	qZmJahswKSCH4EcDPQWocBMA1e5mpwarhpgLHAmit3ids/UzgL+MtTJZ+onbdUw6j5qXJF
-	grW9ZLSJqbe3WAeAzRzgjzzge5UPCb+ZozuyfLBYote4Ax+BuPkMq1xZSHLVzMNk6kODWP
-	yD6zLKU4/WPJCPpK6EluZ2ttxjK0f/37+weKlJmTfYT+fXAAguDSB+7V/zthi4UNFmlXhD
-	T/QzHABktTYG7ZthPiym+CNRIZuVEg2mZrPhhyKA5UdzGj8kxf4Q6GIw4mCZBA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797527423;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fk0mwEZkjWgYJ2CkOGMdpnu54JPB5k9zg8yVv8RtcUg=;
-	b=XbKKVOPy3Z7cXfu/tbWkk7Wk4KkQqJo1jKTxUit8u0cPvfVOLgjqB3WsKx51i4keFj8vjn
-	+gn2uPpMdZCEz0IBgqeEmJQ6VbTRn6qSEY/unc9Li8RyjdyKd1w3dgEABME+um8kcFzbYI
-	NLmJemWy7Z7qbdDXo6gkQKhBnt4qPlMR91IQ0jyv7/SrarR5v5y6if931PKIUxWC63woki
-	HG1uB5JabL+TPv1CQPL0nAPo5jmqPblTNJjXk9ksvkQ09L6hFaZTxtg0CNc884zQm77Uji
-	RfntpCRYdfeA+cjO/Fy9i5CiNx/NbSJzmHcCvphxi/R03gm6yYOTE2eyNhG2sw==
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
-	id 9A1331BF719; Thu, 17 Dec 2026 18:10:23 +0100 (CET)
-Date: Thu, 17 Dec 2026 18:10:23 +0100
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-To: Carlo Szelinsky <github@szelinsky.de>
-Cc: Kory Maincent <kory.maincent@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0qC3VjMP
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ecce8cff9aso335577f8f.1
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:11:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797527498; x=1798132298; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=35qXbmEf6RDm8Brxx+9LrjQUcsp0iIFA/uK7xY7EgC8=;
+        b=0qC3VjMPRZA1kvoJT2tl1OXwHBR67/BGDrBz042U+xeCZbHZTldBH1zA6XLnffHO7x
+         55lTlA/4NMyjCuQf1xKb0yExsUb4mSl2DJFlsvMYJINffoiUDjdFoZufhGwoOTMxU8ak
+         W/XkS/Wi8zqWwTtIctuZLzGJxq6gFJpOy4sNm83p4KsR+bgycxbcgqGGuBGzUozXeD8R
+         u1R0QvuLXVFfG0iIj7SpyHB6vvdgZ5GegjheL/OpE/sRIaZ9AXfKxvHhSK59ei6/uFCU
+         1OpBgIJ7ybuDrqdMyah8/pdtwAR7tHOKlPAkfrFWQE4p6p/jdRrKRdhz7b/0d1ADYtZQ
+         0hYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797527498; x=1798132298;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=35qXbmEf6RDm8Brxx+9LrjQUcsp0iIFA/uK7xY7EgC8=;
+        b=Meoeh7SqswGAg7ZPzA4jEgywJFtBd+iU4UkRReEJJ0CGfPgf4PuDOp8eav8Picd6B/
+         kJu1FGERRAfFHYNdDNitmNLsidtzK4/jmbV37spDtki5oSWPM56+CsCU5xKbxV/by/r8
+         wgXPx8CXO4s3KJrVpMfLaprrBaFmFytSrrizQm5L7AfeXau5v3h+RFJ8qurFdFapPnOj
+         UIrXsn2472FqcLtIIO32R2UehjPNCQEmZSg01roe9+nWlW2//yxQU2g2FOrmzCIQFUIH
+         qO5UcKnyOYyhNbr3wYZJFcKGiEjZeIS6Uefa/Vt3k1fbowNyxW0XudlBgexV3kpjqvgm
+         RV8A==
+X-Gm-Message-State: AB4q+uHDyX3IkEAy/kcCproQtH+7/wMSwxsW0WDzFqQqJ7cpuBga2G69
+	CJHyqd2pXskaxNmf9uHpP5/0dIpa+H3b0IkQJfIZ5RdAJMTmiFVMk8TzpyNMwddX
+X-Gm-Gg: AZFdTZeHi9qyVCEJQ+nZdQ+rvJRuzp2hIXXyJRi1Bq5yhUPXlIMDrbRXrAxWvSPTpJV
+	x+mSxyHq6RImzFirMEAg2gqmWo45DOnOtejuEcBNINI1AuRd7BGBM8w5YbHnrqsbUTIlFN2MdQZ
+	u1PbNeurh4lL7Yoyc38ytbiAk8fpXqytrttfCUD+X8YohMHCGw3RLQ9FiGlQo2Mip1MvZVIaw2G
+	F9H6ueMqsvi6llJSA2j7tAF5Uc+occO6ToJnnn2lg4EHyPyZoDa1JxfdkD1j024aIz9CUjP0nYH
+	WZk4GKtOOSBdjU/stYoGTg4KlgxZqk7FUyDFvxYUm6vjB9U+fIKmuQ074SGpK8ZZb8x7kslNUMe
+	ug3ouQTFvF47VIhkPXYY1MxBZzOpTt/zRMiztUyoHNB58m8R4XCDYhfBbo73I0zXi0HGqXmLDNo
+	k2Q/9aNhvxgXS52O/J+22RuYnFWD2YzyU07Fv1oM8afGQyL8q4t7xXvjDp7hChc2ZkzhMwQpMz3
+	rMr578QZmiXAjica24r6ENtCdmbomKDsy0DhCAtpSrCFPmekxfDazmkDdqDmfmEp7MQgxGChbVW
+	Qf5wobRCcKTDYEeg0IKX6lXgsD/6d3dj3ihobz/et1hVcA6QmCaII0SPoKpU4vWkM6TcjAMV64x
+	DRl1N6IaCY5qq5O5/
+X-Received: by 2002:a05:6000:2012:b0:4b3:e605:1654 with SMTP id ffacd0b85a97d-4ec1da7efdbmr4457543f8f.52.1797527498211;
+        Thu, 17 Dec 2026 09:11:38 -0800 (PST)
+Received: from sagge.tailf1e5a2.ts.net ([2a01:4f8:1c19:6102::1])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecb42d4653sm2896567f8f.50.2026.12.17.09.11.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 09:11:37 -0800 (PST)
+From: Christian Sagstetter <christian.sagstetter@gmail.com>
+To: netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 3/4] net: pse-pd: pd692x0: set the firmware state
- under the PSE lock
-Message-ID: <ayQXf5tQJp5O9_9R@pengutronix.de>
-References: <20261212203813.2704048-1-github@szelinsky.de>
- <20261212203813.2704048-4-github@szelinsky.de>
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	David Heidelberg <david@ixit.cz>,
+	oe-linux-nfc@lists.linux.dev,
+	Kees Cook <kees@kernel.org>,
+	linux-hardening@vger.kernel.org
+Subject: [RFC net-next 0/3] net: Typed access to linear skb data
+Date: Thu, 17 Dec 2026 17:11:11 +0000
+Message-ID: <20261217171114.1457818-1-christian.sagstetter@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,27 +101,56 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261212203813.2704048-4-github@szelinsky.de>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 09:38:12PM +0100, Carlo Szelinsky wrote:
-> The PSE core calls the driver ops under pcdev->lock, and each op that
-> talks to the controller first checks fw_state. pd692x0_fw_prepare()
-> changes fw_state without that lock and then starts the programming
-> mode. An op that passed the check just before, for example from
-> "ethtool --show-pse", can then send a command in the middle of the
-> programming handshake and break the update.
->
-> Set fw_state to PD692X0_FW_PREPARE under pcdev->lock. An op that is
-> running finishes first, and later ops see the new state and return
-> -EBUSY.
->
-> This relies on the commits
-> "net: pse-pd: pd692x0: check the firmware state in get_pw_limit" and
-> "net: pse-pd: hold the PSE lock when a PHY gets a PI".
->
-> Fixes: 9a9938451890 ("net: pse-pd: Add PD692x0 PSE controller driver")
-> Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
+A packet can have enough bytes for a header while only part of that
+header is directly accessible through skb->data. Kees Cook suggested
+tying that check to the type of the header in KSPP #140 [1].
 
-Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
+This series proposes one accessor for callers that can reject a split
+header. It uses skb_pointer_if_linear() without pulling data, allocating
+storage or invalidating existing pointers. The call follows the same
+convention as kmalloc_obj(*ptr).
+
+	const struct nci_core_reset_ntf *ntf;
+
+	ntf = skb_peek_data(skb, *ntf);
+	if (!ntf)
+		return -EINVAL;
+
+The four NFC conversions keep their existing error paths. Callers that
+need to handle split headers can continue to use skb_header_pointer()
+or pskb_may_pull(). No change to skb_pull_data() is needed here.
+
+Is the typed wrapper useful to netdev and NFC maintainers, or would
+you prefer to see skb_pointer_if_linear(skb, 0, sizeof(*ntf)) at each
+call site?
+
+On x86-64 User-Mode Linux with GCC 16.2, the .text section of ntf.o
+was 5031 bytes before the conversion, 5063 bytes with open-coded
+skb_headlen() checks and 5111 bytes with skb_peek_data(). The latter
+also checks the returned pointer for NULL. These are code sizes only.
+
+All 32 net_core KUnit tests and all eight virtual NCI selftests passed
+under User-Mode Linux. The affected objects built with W=1 under
+x86-64 allyesconfig and allmodconfig. No physical NFC device was used.
+
+I asked OpenAI Codex to implement the KSPP proposal using
+skb_pointer_if_linear(), convert one subsystem and cover the
+boundaries with KUnit. It drafted the code, tests, changelogs and
+cover letter, and ran the checks above.
+
+[1] https://github.com/KSPP/linux/issues/140
+
+Christian Sagstetter (3):
+  net: skbuff: Add skb_peek_data() for typed access to linear data
+  net: test: Check skb_peek_data() at the linear data boundary
+  NFC: nci: Use skb_peek_data() for notification headers
+
+ include/linux/skbuff.h | 15 +++++++++++++++
+ net/core/net_test.c    | 32 ++++++++++++++++++++++++++++++++
+ net/nfc/nci/ntf.c      | 20 ++++++++------------
+ 3 files changed, 55 insertions(+), 12 deletions(-)
+
+
+base-commit: 06497eda6e95608178ea0fa6a64214e4936ebee2
