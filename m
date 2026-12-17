@@ -1,75 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522468;
-	b=J4nY190utOJ/0jcZYTMnJWVXVuAlAadOXMv24lRepnmrTLR17JLJ+iMWTY6i0jPOQBtH
-	 sU00dmlzVnpjCTeAJBTiPrb7eSa4rEUGyhXqzGdVgxwVk2ctYf7r/kzFriuRhh4hTuAnS
-	 giFIXM14G4FV/mz14/3/iSPpMI34ntO+ocOtUD3yA/8DPIyT2kjk7RcsR3Fyt3SXnjsN7
-	 Q8ZsO1S4lSwWRz2c9r963l4sFeAHNNmHOQchmad3i3eDdXPItFEo082tfqgGXfEkqaN0C
-	 KrLdCV42RIH0E/2Y8IV7hZq4noMrV00GcY2XW3DHlzWRmm3yHxhhLTa8/YhQPwcaWIQ==
+	t=1797522561;
+	b=WW1oVfHTYAMmCsKt9zVtAYFbtDTD1cnUm2WCPGxHo9wzFIyIKLetM3d0QojclixdjbNG
+	 SZc6pEtPRpTgVDYs4UR9cBHU/QEzRA1pLc8o0lPXokrOU8RRrksUPSa9O+3t5gidChK8Y
+	 wP1ygA1Rcvgsjhyo/oBxpcT4eWow2j9MI0jinVbdy0mq1211127hz7gOaNX6ooQZdPeEI
+	 F7J7iAAmd+tixx99dvtXg64MpoMz0ufkphYbb0MvlhaDwHoKTTPNij+UjLDsuiBs+cCG6
+	 ZKEVv46pRZPORf81k0nnOpGWvcwu1Ai5ruJgSBqGG9D4a9/jVf83glIPpkDrlxB3lEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522468;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=oYfZE6rfhItZhG7aBnd3uSWUz9tWjO5KJ0ITfzGQT7U=;
-	b=WSgXlfYS4A/qwK4xzwS76Fl9bIdxH6/cXNKzLHh38V5PrHU4h5c8uOVs66chIh0lnDaW
-	 fd31F9KB5BHrV6P3uQeK82AH9KuUPlNxwuy6hWBz5M1M1XchhLrSDxy4Q6wcVLvDR4jvJ
-	 o19HSxnyZyvhljma32Csx1QYou96p/dymXszaFWfZ/dVnVg1Ww8ymQnCE6Ku9/3QFPW8e
-	 KV8Un1aSHEfAhV754USq4a2i25eTY6UTTlp6dT0bqGoNqpHb3MLuFBF1e6pLyv4FbXUMI
-	 y+y47Kp623s/x6kNRbppHLPviYf9wRKVdlEvp/rShkQAkYHZgdWDQuF3YzyLfjf3HuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522561;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=a4megw2JeUp5Ohp0sfmwcSOG987Grav75ReZ8aWtqAA=;
+	b=ttJhfXuTqWn9Uhu5MNFVBI+ygzeBLRPVgFCTZBGaTVRnqPFHCfVqr2twiFzdQFc4rYMh
+	 kvBxYaMQPOuGy2mM5R4Qvn5wIYYW4hUynRl2+T1Y4tSy7UwnchlS/pE/jcO3Q+F09SXrT
+	 WxqximPggCvR6vEAj9eoCg3ipQ9rhdsbun26hm5EErevR4SzPIRZ9Fl+Jo/wHm/iFgw84
+	 0jCUsPYWRWd/zkzB0E0ep7BCVf1nw28t9Z/Cv9hA57dIoQOwclAQ6c7D7Pr6zxzYUNoRo
+	 pffSNeMm3IBCWu9M5SbpJQf36xoHDLjD6aDM3on40fBjwS6ZbcYe1k19Al8IfNE7fbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0dw0cOGF;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=caO1ztPQ;
+	arc=none smtp.remote-ip=195.10.208.55
+Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DC1606A323;
-	Thu, 17 Dec 2026 15:47:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57DC1606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA4CC606A323;
+	Thu, 17 Dec 2026 15:49:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA4CC606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0dw0cOGF
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 8A7FBC072A4;
-	Thu, 17 Dec 2026 15:48:03 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E311E60439;
-	Thu, 17 Dec 2026 15:47:45 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D4BCC103C1F49;
-	Thu, 17 Dec 2026 16:47:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797522460; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=oYfZE6rfhItZhG7aBnd3uSWUz9tWjO5KJ0ITfzGQT7U=;
-	b=0dw0cOGFibok6hKvYLR7ThD+iqJPxIGldJncD8EJ1LyUmgQsBzl5OisZ8cTbDG0BJ8Nuvo
-	B2cgOVBMpGILiEdgK4My7N+qy8FhXG3vEC0A4xdy5JBq/AeFGrlAahDV/Owb9xsrBSE2Tl
-	e+pTgDi3yjITJ4cEbaDrl4Goo1elN56XNhAdCcN/5SL472uWhdLT4351yb7SQB+G/WUDOj
-	6EBBF1LGcv6798DtfYc7dE0sXHuIUw21TNzvXkMK8GIlTU4CuJ5xjD1FUkIk2/GcK8Bfr/
-	as2d+GTG6rKUJBKJ2VXUxcXe5Pl9bA+uOcvxvhWo3YcR0dCuDfxzlEySP8Jq3Q==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Yuqi Xu <xuyuqiabc@gmail.com>
-Cc: netdev@vger.kernel.org,  linux-bluetooth@vger.kernel.org,
-  linux-wpan@vger.kernel.org,  Alexander Aring <alex.aring@gmail.com>,
-  "David S. Miller" <davem@davemloft.net>,  Eric Dumazet
- <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>,  Paolo Abeni
- <pabeni@redhat.com>,  Willem de Bruijn <willemb@google.com>,  Simon Horman
- <horms@kernel.org>,  Marcel Holtmann <marcel@holtmann.org>,  Luiz Augusto
- von Dentz <luiz.dentz@gmail.com>,  stable@vger.kernel.org,  Vega
- <vega@nebusec.ai>,  Ren Wei <weir@nebusec.ai>,  xuyq21@lenovo.com
-Subject: Re: [PATCH net 1/1] 6lowpan: validate the headers used by IPHC
- compression
-In-Reply-To: <702a3867a84661386b85220a24eb45a0f0290076.1797519720.git.xuyuqiabc@gmail.com>
-	(Yuqi Xu's message of "Mon, 14 Dec 2026 11:44:34 +0800")
-References: <cover.1797519720.git.xuyuqiabc@gmail.com>
-	<702a3867a84661386b85220a24eb45a0f0290076.1797519720.git.xuyuqiabc@gmail.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 17 Dec 2026 16:47:34 +0100
-Message-ID: <87sdzvdi3t.fsf@bootlin.com>
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=caO1ztPQ
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jqwFR67F3zNkxT;
+	Thu, 17 Dec 2026 16:49:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1797522555;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=a4megw2JeUp5Ohp0sfmwcSOG987Grav75ReZ8aWtqAA=;
+	b=caO1ztPQjP00u/jZwC23ggA3qoLRhRKrDsvDTmrLqtfc9GoO3rGlZxA9MgIfK5sgzQ/0pZ
+	rxqEH/oKtG9nS8vlYlpPecdYniP6WRuCYBDP2FxNeRRndpI9d+wFYHRE+ouohMBp8uJV8t
+	H2cxbj1JTHBocQCnHXmemjRk5ppwJr7lhu2nqCkJamV2mBBPr52yBhHRQUpEiy8iKeyUUo
+	ob1C2zU/2nO4BR7QLbrQJ3jD/QpsN1HuRT7pLyEKLCh4oMp/bjmuyZF01XBFRcWdHYeMxL
+	iJj2sSDX3dSr5+cHd5hHFJbYB/zdqMPbnjhYTor4N2L4LPEGEgjW2j4Vq6vOqA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Janis Edvarts Lacis <janislacis06@gmail.com>,
+	Jedrzej Jagielski <jedrzej.jagielski@intel.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Joe Damato <joe@dama.to>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sven Auhagen <sven.auhagen@voleatech.de>,
+	netdev@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v10 1/5] igb: resume the device before changing XDP or XSK settings
+Date: Thu, 17 Dec 2026 16:49:03 +0100
+Message-ID: <20261217154909.2455384-2-antonio@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217154909.2455384-1-antonio@mandelbit.com>
+References: <20261217154909.2455384-1-antonio@mandelbit.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,227 +98,326 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jqwFR67F3zNkxT
 
-On 14/12/2026 at 11:44:34 +08, Yuqi Xu <xuyuqiabc@gmail.com> wrote:
+igb_xdp() can run while the device is runtime suspended or resuming,
+and __igb_resume() rebuilds the queue counts and the rings without
+RTNL. igb_xdp_setup() and igb_xsk_pool_setup() can then see no rings,
+or a queue count whose rings don't exist yet (NULL dereference), or a
+NAPI that isn't enabled yet (napi_disable() never returns). Changing the
+XDP program of a runtime suspended device also opened it twice, leaking
+its rings and leaving IRQs requested for freed q_vectors.
 
-> lowpan_header_compress() parses the IPv6 header and, after looking at
-> hdr->nexthdr, may take the NHC compression path.  Neither step checks
-> that the bytes exist inside the skb or lie in its linear area.
->
-> The NHC compress callback reads the transport header and
-> lowpan_nhc_do_compression() then pulls nhc->nexthdrlen bytes.  A frame
-> that carries only an IPv6 header, or that keeps its transport header in
-> a fragment, therefore has the callback read past the end of the linear
-> area, and the pull that follows is charged against bytes that do not
-> hold a transport header.  Measured with dynamic debug on a 40-byte IPv6
-> frame whose nexthdr is UDP and which carries no UDP header at all:
-> udp_compress() runs, logs "UDP header: can't compress", and encodes the
-> source port, destination port and checksum that it read past the end of
-> the frame.  The IPHC header for that frame is 41 bytes instead of the 35
-> bytes the inline nexthdr encoding needs.
->
-> The callback also trusts skb->transport_header:
-> lowpan_nhc_do_compression() only sets it when it equals the network
-> header.  AF_PACKET can already set it through PACKET_VNET_HDR with a
-> csum_start near the end of the frame, so checking only the network
-> offset lets udp_compress() read past the linear area.
->
-> Validate the IPv6 header with pskb_may_pull() before it is parsed, and
-> in lowpan_nhc_check_compression() require the transport header to be in
-> the linear area.  Both checks are relative to the network header, not to
-> skb->data: lowpan devices reserve hard_header_len bytes, so an AF_PACKET
-> SOCK_RAW frame reaches compression with a non-zero network offset.  Drop
-> that link header after validating the IPv6 header, so the pulls removing
-> the IPv6 and transport headers start at the network header instead of
-> removing the link header.  If the transport header is not linear, fall
-> back to the inline nexthdr encoding, which needs no transport bytes.
-> Check linearity with skb_headlen() instead of calling pskb_may_pull()
-> after hdr was taken: a pull there can move skb->head and leave hdr
-> dangling.  Set the transport header to the position directly after the
-> IPv6 header before calling the compress callback; that is the position
-> lowpan_nhc_check_compression() validated.
->
-> Both callers ignored the result, so a frame that failed compression was
-> still transmitted.  Propagate the error from the ieee802154 transmit path
-> and from the Bluetooth setup_header() path, and validate the IPv6 header
-> in the Bluetooth path before it dereferences it.  The ieee802154 caller
-> also subtracts the link header from the datagram size it reports before
-> compression, so the fragment header size and offsets describe the IPv6
-> datagram.  On the Bluetooth side this also means a frame that fails
-> compression is now dropped instead of being sent unmodified, which is
-> the intended behaviour but a change from before.
+Resume the device for the duration of igb_xdp(), as ethtool does. A
+runtime resume can't take RTNL, and one that failed can be retried
+without it while igb_xdp() runs, so serialize igb_xdp() with the ring
+rebuild of a runtime resume through a new mutex, rpm_lock, taken after
+RTNL. Like the other RTNL holders that resume the device, e.g. ethtool,
+igb_xdp() can then wait for a runtime suspend in progress, which takes
+RTNL itself; that deadlock predates this patch and needs a runtime
+suspend that doesn't take RTNL.
 
-That is too long. Write it yourself.
+If resuming fails, the rings don't exist, or have no resources and their
+NAPIs were never enabled: don't touch them when disabling an XSK pool,
+and refuse to enable one. igb_close() doesn't close the device then, as
+it's detached: only update the software state when changing the XDP
+program.
 
-> Fixes: 44331fe2aa0d ("IEEE802.15.4: 6LoWPAN basic support")
-> Fixes: 3bd5b958c2a2 ("6LoWPAN: UDP header compression")
-> Fixes: 8df8c56a5abc ("6lowpan: Moving generic compression code into 6lowp=
-an_iphc.c")
-> Fixes: 18722c247023 ("Bluetooth: Enable 6LoWPAN support for BT LE devices=
-")
-> Fixes: 36b3dd250dde ("Bluetooth: 6lowpan: Ensure header compression does =
-not corrupt IPv6 header")
-> Fixes: 187625e18498 ("ieee802154: 6lowpan: remove tx full-size calc
-> workaround")
+Rings that a resume allocated while the interface is down aren't
+configured yet, so they don't know their Rx buffer size, and removing a
+program, or adding one with an MTU that needs 3K buffers, failed. Check
+the frame size only when adding or replacing a program, and for rings
+without resources, or none at all after a failed resume, against the
+largest buffer they can get, also when changing the MTU.
 
-That cannot be a real list. Trim it down please.
+PCI error recovery, which also detaches the device, isn't changed.
 
-> Cc: stable@vger.kernel.org
-> Reported-by: Vega <vega@nebusec.ai>
+Tested with the 82576 emulated by QEMU by closing a zero-copy AF_XDP
+socket and attaching an XDP program while the device is runtime
+suspended; the latter no longer warns in __netif_napi_del_locked()
+because of the double open. Also, with a test hook making the open fail
+on resume, by closing a socket and changing the XDP program after a
+failed resume, and by removing and adding a program that needs 3K
+buffers while the interface is down and runtime suspended. The races
+themselves weren't reproduced.
 
-We need individuals identities because there are rights attached to the
-contributions.
+Fixes: 9cbc948b5a20 ("igb: add XDP support")
+Fixes: 80f6ccf9f116 ("igb: Introduce XSK data structures and helpers")
+Cc: stable@vger.kernel.org
+Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+---
+v10: a system resume takes RTNL only around the open again, as taking it
+before rebuilding the rings could deadlock through pci_disable_sriov()
+and serialized the resets of multi-port cards (Sashiko); also check the
+frame size when a failed resume left no rings (Sashiko); "igb: don't
+wait for RTNL when runtime suspending" was dropped (Jedrzej): igb_xdp()
+can now wait for a runtime suspend like the other RTNL holders, see the
+message
+v9: moved before the XSK ring patch, so that a backport doesn't need it
+(Sashiko); a new mutex, rpm_lock, serializes igb_xdp() with the ring
+rebuild of a runtime resume, as a failed resume can be retried without
+RTNL meanwhile (Sashiko); a system resume takes RTNL before rebuilding
+the rings; the message describes what the double open did (Sashiko);
+this patch needs patch 1
+v8: only update the software state after a failed resume (rings
+without resources), and leave PCI error recovery as it was, as v7
+replaced its double open with an out-of-bounds write (Sashiko); check
+rings without resources against the largest buffer they can get, also
+when changing the MTU, as v7 refused an MTU that needs 3K buffers
+(Sashiko); fix a comment in igb_xdp() (Sashiko)
+v7: igb_xdp_setup(): only update the software state on a detached device
+(failed resume, PCI error recovery), and only check the Rx buffer size
+when adding or replacing a program (Sashiko)
+v6: handle a failed resume: skip rings without resources, refuse to
+enable a pool or add an XDP program, and only update the software state
+when removing or replacing one (Sashiko); dropped Janis's Reviewed-by
+v5: new patch (Sashiko)
 
-> Assisted-by: LLM
-> Signed-off-by: Yuqi Xu <xuyuqiabc@gmail.com>
-> Reviewed-by: Ren Wei <weir@nebusec.ai>
-> ---
->  net/6lowpan/iphc.c          | 12 ++++++++++++
->  net/6lowpan/nhc.c           | 21 ++++++++++++++++-----
->  net/bluetooth/6lowpan.c     |  8 +++++++-
->  net/ieee802154/6lowpan/tx.c | 11 +++++++++--
->  4 files changed, 44 insertions(+), 8 deletions(-)
->
-> diff --git a/net/6lowpan/iphc.c b/net/6lowpan/iphc.c
-> index 37eaff3f7b694..861e33574c7f7 100644
-> --- a/net/6lowpan/iphc.c
-> +++ b/net/6lowpan/iphc.c
-> @@ -1135,11 +1135,23 @@ int lowpan_header_compress(struct sk_buff *skb, c=
-onst struct net_device *dev,
->  	struct ipv6hdr *hdr;
->  	u8 head[LOWPAN_IPHC_MAX_HC_BUF_LEN] =3D {};
->  	struct lowpan_iphc_ctx *dci, *sci, dci_entry, sci_entry;
-> +	int network_offset =3D skb_network_offset(skb);
->  	int ret, ipv6_daddr_type, ipv6_saddr_type;
->=20=20
->  	if (skb->protocol !=3D htons(ETH_P_IPV6))
->  		return -EINVAL;
->=20=20
-> +	/* The IPHC encoder reads the whole IPv6 header. */
-> +	if (network_offset < 0 ||
+ drivers/net/ethernet/intel/igb/igb.h      |   6 ++
+ drivers/net/ethernet/intel/igb/igb_main.c | 114 ++++++++++++++++------
+ drivers/net/ethernet/intel/igb/igb_xsk.c  |  14 ++-
+ 3 files changed, 104 insertions(+), 30 deletions(-)
 
-This cannot happen, can it? Isn't this yet another LLM hallucinated case
-because the function returns an integer and the stupid machine believes
-every single case should be checked?
+diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/intel/igb/igb.h
+index 8c9b020..5b5f74f 100644
+--- a/drivers/net/ethernet/intel/igb/igb.h
++++ b/drivers/net/ethernet/intel/igb/igb.h
+@@ -676,6 +676,12 @@ struct igb_adapter {
+ 	struct vf_mac_filter *vf_mac_list;
+ 	/* lock for VF resources */
+ 	spinlock_t vfs_lock;
++
++	/* Held by a runtime resume, which can't take RTNL, while it rebuilds
++	 * the rings, and by the RTNL holders that use them while the device
++	 * may be resuming. Lock order: RTNL, then rpm_lock.
++	 */
++	struct mutex rpm_lock;
+ };
+ 
+ /* flags controlling PTP/1588 function */
+diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+index d4a897a..21605e3 100644
+--- a/drivers/net/ethernet/intel/igb/igb_main.c
++++ b/drivers/net/ethernet/intel/igb/igb_main.c
+@@ -2886,6 +2886,31 @@ static int igb_setup_tc(struct net_device *dev, enum tc_setup_type type,
+ 	}
+ }
+ 
++/* The Rx buffer an XDP frame must fit in. Rings without resources, e.g.
++ * allocated by a resume while the device is down, or no rings at all after a
++ * failed resume, aren't configured yet: they get the largest buffer that
++ * igb_set_rx_buffer_len() can choose, if needed.
++ */
++static unsigned int igb_xdp_rx_bufsz(struct igb_adapter *adapter)
++{
++	unsigned int bufsz = IGB_RXBUFFER_2048;
++	int i;
++
++#if (PAGE_SIZE < 8192)
++	if (!(adapter->flags & IGB_FLAG_RX_LEGACY))
++		bufsz = IGB_RXBUFFER_3072;
++#endif
++
++	for (i = 0; i < adapter->num_rx_queues; i++) {
++		struct igb_ring *ring = adapter->rx_ring[i];
++
++		if (ring->desc)
++			bufsz = min(bufsz, igb_rx_bufsz(ring));
++	}
++
++	return bufsz;
++}
++
+ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
+ {
+ 	int i, frame_size = dev->mtu + IGB_ETH_PKT_HDR_PAD;
+@@ -2894,17 +2919,26 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
+ 	bool running = netif_running(dev);
+ 	bool need_reset;
+ 
+-	/* verify igb ring attributes are sufficient for XDP */
+-	for (i = 0; i < adapter->num_rx_queues; i++) {
+-		struct igb_ring *ring = adapter->rx_ring[i];
++	ASSERT_RTNL();
++	lockdep_assert_held(&adapter->rpm_lock);
+ 
+-		if (frame_size > igb_rx_bufsz(ring)) {
+-			NL_SET_ERR_MSG_MOD(bpf->extack,
+-					   "The RX buffer size is too small for the frame size");
+-			netdev_warn(dev, "XDP RX buffer size %d is too small for the frame size %d\n",
+-				    igb_rx_bufsz(ring), frame_size);
+-			return -EINVAL;
+-		}
++	/* After a failed resume the device is detached and its rings have no
++	 * resources, and igb_close() wouldn't close it: only update the
++	 * software state
++	 */
++	if (running && !netif_device_present(dev) &&
++	    (!adapter->num_rx_queues || !adapter->rx_ring[0]->desc))
++		running = false;
++
++	/* verify igb ring attributes are sufficient for XDP when adding or
++	 * replacing a program
++	 */
++	if (prog && frame_size > igb_xdp_rx_bufsz(adapter)) {
++		NL_SET_ERR_MSG_MOD(bpf->extack,
++				   "The RX buffer size is too small for the frame size");
++		netdev_warn(dev, "XDP RX buffer size %d is too small for the frame size %d\n",
++			    igb_xdp_rx_bufsz(adapter), frame_size);
++		return -EINVAL;
+ 	}
+ 
+ 	old_prog = xchg(&adapter->xdp_prog, prog);
+@@ -2941,16 +2975,32 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
+ static int igb_xdp(struct net_device *dev, struct netdev_bpf *xdp)
+ {
+ 	struct igb_adapter *adapter = netdev_priv(dev);
++	int err;
++
++	/* The rings only exist while the device is resumed, and a runtime
++	 * resume rebuilds them holding rpm_lock. If resuming fails, the device
++	 * stays detached, with rings that have no resources: igb_xdp_setup()
++	 * and igb_xsk_pool_setup() check for that.
++	 */
++	pm_runtime_get_sync(&adapter->pdev->dev);
++	mutex_lock(&adapter->rpm_lock);
+ 
+ 	switch (xdp->command) {
+ 	case XDP_SETUP_PROG:
+-		return igb_xdp_setup(dev, xdp);
++		err = igb_xdp_setup(dev, xdp);
++		break;
+ 	case XDP_SETUP_XSK_POOL:
+-		return igb_xsk_pool_setup(adapter, xdp->xsk.pool,
+-					  xdp->xsk.queue_id);
++		err = igb_xsk_pool_setup(adapter, xdp->xsk.pool,
++					 xdp->xsk.queue_id);
++		break;
+ 	default:
+-		return -EINVAL;
++		err = -EINVAL;
+ 	}
++
++	mutex_unlock(&adapter->rpm_lock);
++	pm_runtime_put(&adapter->pdev->dev);
++
++	return err;
+ }
+ 
+ int igb_xdp_xmit_back(struct igb_adapter *adapter, struct xdp_buff *xdp)
+@@ -3426,6 +3476,7 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 
+ 	INIT_WORK(&adapter->reset_task, igb_reset_task);
+ 	INIT_WORK(&adapter->watchdog_task, igb_watchdog_task);
++	mutex_init(&adapter->rpm_lock);
+ 
+ 	/* Initialize link properties that are user-changeable */
+ 	adapter->fc_autoneg = true;
+@@ -6707,19 +6758,12 @@ static int igb_change_mtu(struct net_device *netdev, int new_mtu)
+ 	struct igb_adapter *adapter = netdev_priv(netdev);
+ 	int max_frame = new_mtu + IGB_ETH_PKT_HDR_PAD;
+ 
+-	if (igb_xdp_is_enabled(adapter)) {
+-		int i;
+-
+-		for (i = 0; i < adapter->num_rx_queues; i++) {
+-			struct igb_ring *ring = adapter->rx_ring[i];
+-
+-			if (max_frame > igb_rx_bufsz(ring)) {
+-				netdev_warn(adapter->netdev,
+-					    "Requested MTU size is not supported with XDP. Max frame size is %d\n",
+-					    max_frame);
+-				return -EINVAL;
+-			}
+-		}
++	if (igb_xdp_is_enabled(adapter) &&
++	    max_frame > igb_xdp_rx_bufsz(adapter)) {
++		netdev_warn(adapter->netdev,
++			    "Requested MTU size is not supported with XDP. Max frame size is %d\n",
++			    max_frame);
++		return -EINVAL;
+ 	}
+ 
+ 	/* adjust max frame to be at least the size of a standard frame */
+@@ -9619,9 +9663,17 @@ static int __igb_resume(struct device *dev, bool rpm)
+ 	pci_enable_wake(pdev, PCI_D3hot, 0);
+ 	pci_enable_wake(pdev, PCI_D3cold, 0);
+ 
++	/* Don't let igb_xdp() see the rings being rebuilt. A runtime resume
++	 * can't take RTNL, as RTNL holders resume the device synchronously:
++	 * it takes rpm_lock instead.
++	 */
++	if (rpm)
++		mutex_lock(&adapter->rpm_lock);
++
+ 	if (igb_init_interrupt_scheme(adapter, true)) {
+ 		dev_err(&pdev->dev, "Unable to allocate memory for queues\n");
+-		return -ENOMEM;
++		err = -ENOMEM;
++		goto unlock;
+ 	}
+ 
+ 	igb_reset(adapter);
+@@ -9639,7 +9691,7 @@ static int __igb_resume(struct device *dev, bool rpm)
+ 
+ 	if (!rpm)
+ 		rtnl_lock();
+-	if (!err && netif_running(netdev))
++	if (netif_running(netdev))
+ 		err = __igb_open(netdev, true);
+ 
+ 	if (!err)
+@@ -9647,6 +9699,10 @@ static int __igb_resume(struct device *dev, bool rpm)
+ 	if (!rpm)
+ 		rtnl_unlock();
+ 
++unlock:
++	if (rpm)
++		mutex_unlock(&adapter->rpm_lock);
++
+ 	return err;
+ }
+ 
+diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
+index ce4a7b5..39c0858 100644
+--- a/drivers/net/ethernet/intel/igb/igb_xsk.c
++++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
+@@ -110,6 +110,10 @@ static int igb_xsk_pool_enable(struct igb_adapter *adapter,
+ 	    qid >= netdev->real_num_tx_queues)
+ 		return -EINVAL;
+ 
++	/* After a failed resume the rings have no resources */
++	if (netif_running(netdev) && !adapter->rx_ring[qid]->desc)
++		return -ENODEV;
++
+ 	err = xsk_pool_dma_map(pool, &adapter->pdev->dev, IGB_RX_DMA_ATTR);
+ 	if (err)
+ 		return err;
+@@ -148,7 +152,12 @@ static int igb_xsk_pool_disable(struct igb_adapter *adapter, u16 qid)
+ 		return -EINVAL;
+ 
+ 	rx_ring = adapter->rx_ring[qid];
+-	if_running = netif_running(adapter->netdev) && igb_xdp_is_enabled(adapter);
++	/* After a failed resume the rings don't exist, or have no resources:
++	 * skip them
++	 */
++	if_running = netif_running(adapter->netdev) &&
++		     igb_xdp_is_enabled(adapter) &&
++		     qid < adapter->num_rx_queues && rx_ring->desc;
+ 	if (if_running)
+ 		igb_txrx_ring_disable(adapter, qid);
+ 
+@@ -169,6 +178,9 @@ int igb_xsk_pool_setup(struct igb_adapter *adapter,
+ 		       struct xsk_buff_pool *pool,
+ 		       u16 qid)
+ {
++	ASSERT_RTNL();
++	lockdep_assert_held(&adapter->rpm_lock);
++
+ 	return pool ? igb_xsk_pool_enable(adapter, pool, qid) :
+ 		igb_xsk_pool_disable(adapter, qid);
+ }
+-- 
+2.56.1
 
-> +	    !pskb_may_pull(skb, network_offset + sizeof(struct ipv6hdr)))
-> +		return -EINVAL;
-> +
-> +	/* AF_PACKET SOCK_RAW leaves a link header ahead of the network
-> +	 * header.  Drop it so the pulls below start at the IPv6 header.
-> +	 */
-> +	if (network_offset)
-> +		skb_pull(skb, network_offset);
-> +
->  	hdr =3D ipv6_hdr(skb);
->  	hc_ptr =3D head + 2;
->=20=20
-> diff --git a/net/6lowpan/nhc.c b/net/6lowpan/nhc.c
-> index a4dde85664f2f..ddf5e3b1f1010 100644
-> --- a/net/6lowpan/nhc.c
-> +++ b/net/6lowpan/nhc.c
-> @@ -47,7 +47,16 @@ int lowpan_nhc_check_compression(struct sk_buff *skb,
->  	spin_lock_bh(&lowpan_nhc_lock);
->=20=20
->  	nhc =3D lowpan_nexthdr_nhcs[hdr->nexthdr];
-> -	if (!(nhc && nhc->compress))
-> +	/*
-> +	 * The compress callback reads the transport header at
-> +	 * skb_network_offset(skb) + sizeof(struct ipv6hdr), and the
-> +	 * transport header plus IPv6 header are pulled afterwards, so those
-> +	 * bytes need to be in the linear area.  Fall back to the inline
-> +	 * nexthdr encoding otherwise.
-> +	 */
-> +	if (!(nhc && nhc->compress) ||
-> +	    skb_headlen(skb) < skb_network_offset(skb) +
-> +			       sizeof(struct ipv6hdr) + nhc->nexthdrlen)
->  		ret =3D -ENOENT;
->=20=20
->  	spin_unlock_bh(&lowpan_nhc_lock);
-> @@ -79,11 +88,13 @@ int lowpan_nhc_do_compression(struct sk_buff *skb, co=
-nst struct ipv6hdr *hdr,
->  		goto out;
->  	}
->=20=20
-> -	/* In the case of RAW sockets the transport header is not set by
-> -	 * the ip6 stack so we must set it ourselves
-> +	/* The NHC header directly follows the IPv6 header.  Normalize the
-> +	 * transport header here so the callback reads the bytes checked by
-> +	 * lowpan_nhc_check_compression(), not an AF_PACKET PACKET_VNET_HDR
-> +	 * supplied value.
->  	 */
-> -	if (skb->transport_header =3D=3D skb->network_header)
-> -		skb_set_transport_header(skb, sizeof(struct ipv6hdr));
-> +	skb_set_transport_header(skb, skb_network_offset(skb) +
-> +				      sizeof(struct ipv6hdr));
->=20=20
->  	ret =3D nhc->compress(skb, hc_ptr);
->  	if (ret < 0)
-> diff --git a/net/bluetooth/6lowpan.c b/net/bluetooth/6lowpan.c
-> index 68ca2f49dadc9..d668fc3e1b0cc 100644
-> --- a/net/bluetooth/6lowpan.c
-> +++ b/net/bluetooth/6lowpan.c
-> @@ -389,6 +389,10 @@ static int setup_header(struct sk_buff *skb, struct =
-net_device *netdev,
->  	u8 *daddr;
->  	int err, status =3D 0;
->=20=20
-> +	if (skb_network_offset(skb) < 0 ||
-> +	    !pskb_may_pull(skb, skb_network_offset(skb) + sizeof(*hdr)))
-> +		return -EINVAL;
-> +
->  	hdr =3D ipv6_hdr(skb);
->=20=20
->  	dev =3D lowpan_btle_dev(netdev);
-> @@ -420,7 +424,9 @@ static int setup_header(struct sk_buff *skb, struct n=
-et_device *netdev,
->  		status =3D 1;
->  	}
->=20=20
-> -	lowpan_header_compress(skb, netdev, daddr, dev->netdev->dev_addr);
-> +	err =3D lowpan_header_compress(skb, netdev, daddr, dev->netdev->dev_add=
-r);
-> +	if (err)
-> +		return err;
->=20=20
->  	err =3D dev_hard_header(skb, netdev, ETH_P_IPV6, NULL, NULL, 0);
->  	if (err < 0)
-> diff --git a/net/ieee802154/6lowpan/tx.c b/net/ieee802154/6lowpan/tx.c
-> index d346e906e41e2..94f80e40c8852 100644
-> --- a/net/ieee802154/6lowpan/tx.c
-> +++ b/net/ieee802154/6lowpan/tx.c
-> @@ -226,12 +226,19 @@ static int lowpan_header(struct sk_buff *skb, struc=
-t net_device *ldev,
->  {
->  	struct wpan_dev *wpan_dev =3D lowpan_802154_dev(ldev)->wdev->ieee802154=
-_ptr;
->  	struct ieee802154_mac_cb *cb =3D mac_cb_init(skb);
-> +	int network_offset =3D skb_network_offset(skb);
->  	struct lowpan_addr_info info;
-> +	int err;
-> +
-> +	if (network_offset < 0 || (unsigned int)network_offset > skb->len)
-> +		return -EINVAL;
->=20=20
->  	memcpy(&info, lowpan_skb_priv(skb), sizeof(info));
->=20=20
-> -	*dgram_size =3D skb->len;
-> -	lowpan_header_compress(skb, ldev, &info.daddr, &info.saddr);
-> +	*dgram_size =3D skb->len - network_offset;
-> +	err =3D lowpan_header_compress(skb, ldev, &info.daddr, &info.saddr);
-> +	if (err)
-> +		return err;
->  	/* dgram_offset =3D (saved bytes after compression) + lowpan header len=
- */
->  	*dgram_offset =3D (*dgram_size - skb->len) + skb_network_header_len(skb=
-);
-
-How has this worked since the begining? It cannot just be fully broken
-since day 1. or it means your network_offset is always 0 and purely
-defensive.
-
-Thanks,
-Miqu=C3=A8l
