@@ -1,49 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500401;
-	b=qSsOTBPk3F1wPrhpaqbvtlh1FfNda+N+pKecTY1eYHry9qNW53AvSSyzBHLV74m6Nq9K
-	 D/OOqpCw/pR4dZkcuIlfrRMmWYY+ooTRgobUD4XhEBvXSKB16XOIykkSwk9XSJJmwSx1r
-	 6z08Lv/VO48JHVpfOWHlyIPXKsPx7XUuydLIl4jaIqWqmzH2NXCD2rphcVSHUFH98U5lS
-	 kh35AVx+xQpjEFWVFbc1Fsoah8OCpBKLzPg+KIRvyxvtPx5tbWycZGtHL0SehBkggof6X
-	 LRKjmA1GCZialOcevsqCLwhiQ1f6nL6pUUC2QK3p+H3V+O0GAQ3cNbgJAUCcmbCtlCw==
+	t=1797500404;
+	b=sY4kUADsc56PYy950YKyUEo7kPlm0KilNKxPFpwQPs10nxfGqsrsHYvbf1HoxnQwGNzf
+	 w2fc9frM7HJ0JnhghuARjVSEeEaZgAYfTiDimI1l2Ekkzqt3e+N2vsI7wnygdFQ2CxM5b
+	 HKezpVX7sU3A7jmuL7TQwfFG7UDMk4PPOO0FC+GbHyTaB4wZxy6hYRU0nb/JbyQR9etGJ
+	 aurLI4KPj+6KT0dhks4nTk7Yz5QGqaceEihyVNiHBWRCfS4bTHdy8z6tdnmrCoj6SA9AO
+	 srXYbNiTQU0Fwa2RdF3eadvGC8oCyRYl7LVkrvZt0pvjvHGURi9Op2p3h8k8B8reENg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500401;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer;
-	bh=yjJxD0GVxsjlSF4BdJ/KLtdStXgt9PE3+Hrjaonii/4=;
-	b=z8R3NBSe3cAolaRsWYuzf4In+EpgePvq9vt4IxgGgAHN7HhEHvNJQGV6EjA17w1EugiM
-	 8wk/S7yq/VB1b4fLoQzQ71oDAOrMY8lf/6IxdZd/153C5+U5BZwQIthmlcHz6MfFy+c11
-	 TeqYVOvu0mhzUmrUuosZQKERkj8x9wYZBa6jEU6COgSolbiAeUHL5aMJvWFNYC1bAu65v
-	 An4AkAIeANDfZT4apmte2GEaXzDxzH/ZCBuXAtwZDVgXXnwgPtkBEDAMyOdhoDyeqA54y
-	 IoxLu6KBOuh49RuwcW5jyB9qTXBXyIyt7FTx2bBi7ORBavDT2RtPvf8jz+ZczlPKTYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500404;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Uwmzdp63ruQH4bJggDPmrdvszudE+A0KOu2VoAH8Fa4=;
+	b=dcBLlD/pM729d2nwJ2BswzMFt+05igqpPxsy8aKxKeEezUYI+gU7WU2Z03c3/G4rAiVq
+	 JedpMt16t9yR2s4Mr0H3McjwXV/VUNUdv7cR+JWS7Q162lczXmWymwhhPu8Jz9hVwQhF6
+	 KGDen0+R4z0W2XVexDyyISIv+fPGgB+mx5AQPKbdEalU1t6cPck1jkDax/yWP6j0fP9RQ
+	 /LF5CcUfI58dyM+8Z/K+R3o+yfH6ACOPs9zSYrVMugq715hfztOMg/SDOZvcldbg5t1Wx
+	 mw/2j7c/hxQ8reCVCigcmtQV86QV0ANVTZ9pb7i938Pk35VrL0q9XwuxI9D0Mtjzkqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ds1NIY1d;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b="mK7xi/CE";
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC0EC606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:40:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88E66606A31D;
+	Thu, 17 Dec 2026 09:40:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88E66606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ds1NIY1d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31F301F00936;
-	Thu, 17 Dec 2026 09:39:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797500401;
-	bh=yjJxD0GVxsjlSF4BdJ/KLtdStXgt9PE3+Hrjaonii/4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Ds1NIY1d8zEGmrGFiciSEAR5rO/+lBTRmnBG0gkvbJYCK/8ldKFnwk80M385k5YFW
-	 q06rgHNoqcbd8YDCSxzYlEFEMhX+CK1DI6V0eZFCeCxyK1J9Iu8vzBI9lJh5IvxzRg
-	 t+XOrfPK/KIVCZW6Bh+ZOjI933B6w2fZ8109iDNloBYIqQSxCTlYrnFo97/xnAHS9w
-	 VCb6hSjGXu5BaRBVqxxE3mHT4IdFAK/rHThi7Be1top9sHc+FjQmIb9CXDTjfq1kam
-	 TTRrESALki5n10McnOjGqQGrUZXFMx2LvRCDN7hGGDkLEVNEDZEhHJ+OH866wsGrXo
-	 QzMNds2scpZAA==
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 17 Dec 2026 10:39:29 +0100
-Subject: [PATCH net-next v12 13/14] net: ethernet: cortina: Release partial
- RX frames on stop
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=mK7xi/CE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1797500402; bh=bNOfLS9OLhCTDNH1g2OUP5ECQrhVwvmJKX9EMChhiBk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=mK7xi/CEGtrCHV6V8klBGq9swBTpEpGCiua1RTKyyCfMXg8bVFUlmxOtmWhg4/sED
+	 zfvNsJLrsgxOS49c/pHW3xS8jcPKgbFKBtZCs/UD8AaRksMFG1TJuT1CM5qei2tXHk
+	 21nS02xOpVqSN1FhfxXtir2QyBYAaGIs241NtyOLn45rxYxVw46tS366shFOuIEXSW
+	 Ex4xAiy9LBHjCrVyCh2WenfukrkF9P2tqKcD+pYG6sbWN7cknNTgUyhhk848ePKaR1
+	 ZwQJtqN0v2N7/sRyq5ilpzNXEzD5YTouq7D3PlaxB0NsP2XT1NteGG7NqQ08caleP2
+	 Hl4xFmJfZTdjQ==
+Received: from [0.0.0.0] (unknown [213.228.1.188])
+	by rcs.proxad.net (Postfix) with ESMTPSA id 5531F44C007E;
+	Thu, 17 Dec 2026 10:40:00 +0100 (CET)
+Message-ID: <baf230ee-5fc0-4d35-b6f4-af3bafe33221@corp.free.fr>
+Date: Thu, 17 Dec 2026 10:39:59 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,70 +56,84 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 3/6] net/sched: cls_flower: match the GTP-U
+ TEID
+Content-Language: en-US
+To: netdev-bot+sashiko@kernel.org
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, willemb@google.com, jianbol@nvidia.com,
+ donald.hunter@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
+ shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261214180145.1290933-4-acassen@corp.free.fr>
+ <179746572129.3147.14909368961286671677@kernel.org>
+From: Alexandre Cassen <acassen@corp.free.fr>
+In-Reply-To: <179746572129.3147.14909368961286671677@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-gemini-ethernet-fixes-3-v12-13-5734fa072481@kernel.org>
-References: <20261217-gemini-ethernet-fixes-3-v12-0-5734fa072481@kernel.org>
-In-Reply-To: <20261217-gemini-ethernet-fixes-3-v12-0-5734fa072481@kernel.org>
-To: Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
- Willem de Bruijn <willemb@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, 
- =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
- Myeonghun Pak <mhun512@gmail.com>, Eric Dumazet <edumazet@kernel.org>
-Cc: netdev@vger.kernel.org, Linus Walleij <linusw@kernel.org>
-X-Mailer: b4 0.16.0
 
-A NAPI poll can retain a partially assembled frame across invocations. The
-stop path clears port->rx_skb without freeing the skb retained in
-napi->skb. If the interface is reopened, napi_get_frags() returns that
-stale skb. The next frame overwrites its fragment array from index zero
-while len and data_len still include the partial frame.
 
-This can lose page references belonging to the old fragments or pass an
-skb with inconsistent fragment accounting to GRO. If the interface is
-removed without reopening, NAPI teardown eventually frees the stale skb.
 
-Free a pending fragment skb after disabling NAPI and before clearing the
-saved RX state. Count the discarded frame as dropped under the RX
-statistics sequence counter. Use the irqsave update helpers because
-ndo_stop runs in preemptible process context while 32-bit statistics
-writers must not be preempted.
+On 12/17/26 1:02 AM, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: Low]
+> Is the port 2152 requirement enough to tell a parsed TEID of 0 apart from
+> a packet where no GTPv1-U header was parsed?
+> 
+> fl_classify() zeroes the skb key before dissection. For UDP,
+> __skb_flow_dissect_gtpu() in net/core/flow_dissector.c then returns
+> without writing key_gtpu->teid in these cases:
+> 
+> net/core/flow_dissector.c:__skb_flow_dissect_gtpu() {
+>      ...
+> 	hdr = __skb_header_pointer(skb, nhoff, sizeof(_hdr), data, hlen, &_hdr);
+> 	if (!hdr || hdr->udp.dest != htons(GTP1U_PORT) ||
+> 	    (hdr->gtp.flags >> 5) != GTP_V1)
+> 		return;
+>      ...
+> }
+> 
+> So a UDP packet to port 2152 with fewer than 8 bytes of payload, or with
+> GTP version bits other than 1 (GTPv0, GTPv2, GTP' or garbage), still
+> passes the required dst_port match and is classified with TEID 0.
+> 
+> When a BPF flow dissector is attached, __skb_flow_dissect() returns after
+> __skb_flow_bpf_to_target(). That never fills FLOW_DISSECTOR_KEY_GTPU, so
+> in that case every UDP/2152 packet reads TEID 0.
+> 
+> Any rule whose TEID/mask block contains 0, such as gtpu_teid 0/0xf00,
+> would then match these packets. Flower has no "GTP-U header present"
+> indicator, so userspace can't exclude them.
+> 
+> The commit message says:
+> 
+>    "It requires UDP destination port 2152, as spi requires ESP or AH. Any
+>     other packet reads a TEID of zero and would match a block holding
+>     zero."
+> 
+> This seems to cover only packets on other ports. Packets on port 2152
+> without a valid GTPv1 header behave the same way.
+> 
+> The companion commit "net: flow_dissector: add a GTP-U TEID key" says
+> that a header with another GTP version is "ignored". For a block that
+> contains 0, wouldn't such headers match it instead?
+> 
+> The selftest in "selftests: forwarding: tc_flower: test the GTP-U TEID
+> key" checks the other-version case only against block 256/0xf00. That
+> block doesn't contain 0, so the test would not catch this.
+> 
+> Could the commit messages describe this, or could the key record whether
+> a GTPv1-U header was actually parsed?
 
-The issue was found by inspecting the partial frame lifetime and statistics
-writer contexts. The series was tested on a D-Link DIR-685 with media
-playback and ksmbd transfers under ping load.
 
-Signed-off-by: Linus Walleij <linusw@kernel.org>
----
- drivers/net/ethernet/cortina/gemini.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+v6 will record it. The GTP version is now part of the key. It reads zero 
+without a GTP-U header, and flower asks for version 1. A packet with 
+another version or without a header no longer matches a block holding 
+zero. The selftest sends both and checks such a block.
 
-diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
-index f3e61c901142..308b873009fa 100644
---- a/drivers/net/ethernet/cortina/gemini.c
-+++ b/drivers/net/ethernet/cortina/gemini.c
-@@ -2315,12 +2315,19 @@ static int gmac_open(struct net_device *netdev)
- static int gmac_stop(struct net_device *netdev)
- {
- 	struct gemini_ethernet_port *port = netdev_priv(netdev);
-+	unsigned long flags;
- 
- 	hrtimer_cancel(&port->rx_coalesce_timer);
- 	netif_tx_stop_all_queues(netdev);
- 	gmac_disable_tx_rx(netdev);
- 	gmac_stop_dma(port);
- 	napi_disable(&port->napi);
-+	if (port->rx_skb) {
-+		napi_free_frags(&port->napi);
-+		flags = u64_stats_update_begin_irqsave(&port->rx_stats_syncp);
-+		port->stats.rx_dropped++;
-+		u64_stats_update_end_irqrestore(&port->rx_stats_syncp, flags);
-+	}
- 	port->rx_skb = NULL;
- 	port->rx_frag_nr = 0;
- 	port->rx_dropping = false;
-
--- 
-2.56.1
+A BPF flow dissector does not fill the key. A TEID rule then matches no 
+packet.
 
