@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519498;
-	b=0cBB1UYXfn0O2Dxzvg+0RZiLtR7cSrAaB64bVK2AzxLlqF6xqJX2eMxDVOEFu9gRppz2
-	 S4HwgW7IxPwmaEme2uMvx63kBJsTiWH51lkHlmCTwOfZDiPtRmMKZVGaHwlNU9WOTJEDN
-	 fmKqcZGzFMCspNfkEBR4Z4Twozy/8J904IC0bG2YLRVxhi61WlzS1jdfhBVs+nV0fDXh9
-	 /lnmXLPlrGxNu4GvpVnq+qVTAa0PL5OVl1dFFOFYxrNHD3ThXic27U+znaNIjZG8S6GZA
-	 lE5qwjeweEu/TsH1qkrRxZWyKfXdFm2lzDVdk69yG0u5lEHtUqhfKDGhwhtwdzi8gcQ==
+	t=1797519543;
+	b=w2teYAhUyW5WGRF/i6OCLrcRj5nhroYIxXD14yM6euDZOf5IjAsMYGc9h1EKw1sJHitK
+	 mFQAyD1C1MU5UeTj7LEaW0l0/L3aCVxHe9Sag/nmhqhBYkex0ENSeCYMqBPeVSh7RNWLa
+	 B3k6TBc5EBAlBPlfERfoa4cE4zlqVnJ+xKRcESOcg/r5S77z/gHh4Ga2oyV+QY8NP1geY
+	 yphHegbV+8w7J5Eqh1sQp5AOvgJls5X531Fk3AUPpcDAWzBL/w6OWZI9WMzzRi1qSAodb
+	 GSb66ypHdWZARDVDj6f7MRsmanrFg+Vgom8OztTbZqdGrMSMFsB+LyZhg+n9tgIAWqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519498;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=/ArDcPsHOMfn/+LMX1KGyeKWmoynXipGDTfqLaVeNew=;
-	b=pml5A5JQO3M6w3NIHWZ8fVdpwoTLYuHAcfZ3iuAoZHgMAZOIC6PVif6vSja73mQyC81r
-	 eRvbrzbPlXGGj+sqJLsrihwz3+MtODjds2fRVY50kMHwLG5Q9VQN73yCrj0upbcYeivfX
-	 mmOsRxyCg4NysUKpqthMv3p9lIp5ai3PS148nySCa03eLAuYXeL8BNVATPSaJ9qEE+Nro
-	 VsxhZaSOsrt5hgMRheGSvbbcNJM78iwSlSpyfszNtT+jRV0HZcNe/PGLd08DV450l8YEK
-	 C0CW4hqWD50AuisX13PPr4GQ2Qs9uLVTGbfIsAIDBzHGZUXsH+8y/S+L6n89wSiLg+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519543;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=cpEzxFsBkxuThwMw4lhr9cz/Wt+u+bJEfQdRYRja3nM=;
+	b=X51RZ453RKglbHgUEZLuXwR0mq+1TfUYHV0LuLE+uX2QbUcrNZoSoM8jvB4cB2Fr05FP
+	 weLFWzxyVP7io/QVy+/k28X2COYQwiwCZRJC4lTvK54Ei/Z0rXUifGl2co5XRhCY5nqkQ
+	 QcwMFpmEStuzHQZjf6nL4HCMqjFpnRp8fd+Ia7iwTmOX8XSSHrok1Js50SRsmeuNrtoIP
+	 5rB3/4kiPryeX3qYG/HtYPFyqwG5kYoymEHFfLW/+CNxWePpn04IDKIl/mgsi72VhHS/O
+	 jXJ+YFr8I4D8tufAnteEZkpsh02alTJWFLoWNK58meTiuGNQIqUZ23o9m/PASMyOfVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Wds8g+sK;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FoeDJcXr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D45606A32F
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 14:58:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1D45606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B685606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 14:59:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Wds8g+sK
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 062DC4E419FF;
-	Thu, 17 Dec 2026 14:58:16 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C8C99604ED;
-	Thu, 17 Dec 2026 14:58:15 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 520D8103C110D;
-	Thu, 17 Dec 2026 15:58:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797519495; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=/ArDcPsHOMfn/+LMX1KGyeKWmoynXipGDTfqLaVeNew=;
-	b=Wds8g+sK7In8xDoAJRPs/znv/TmeruF1N5UHcK19syuzutP7oWM2PCeRLNkwSNA7LMVaLJ
-	1W0AVFf6qPF2J5jmWjaBZHIvDSaDRkvQYn3nwOXMKx66p4LGlMr60MTrVqSYEe/s9Y4Fkg
-	YdO7y13N2tiMEaHd6rbL7v1uPWRFkwS8EUGviJHmTuKpo8CMnD5CdTts7S9IhxOQIaEszx
-	qOesjwuE7pMEqgzFn9EKsi2LEuQM/JHY8bFH19TTmg1iQYQrCve0RfpVUyBBENrow+2cps
-	DaHaN9uXtt62jH37FQwADtjyv0J7Jrwjd5VC1TwW4Zw8QICdMh1+kWm+5ludZw==
-Message-ID: <2d91c185-1b1d-4216-8e13-78fbbbc479be@bootlin.com>
-Date: Thu, 17 Dec 2026 15:58:08 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FoeDJcXr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E42411F00936;
+	Thu, 17 Dec 2026 14:59:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797519543;
+	bh=cpEzxFsBkxuThwMw4lhr9cz/Wt+u+bJEfQdRYRja3nM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=FoeDJcXrPHnj1pQLNx1kgCg97uDewfNVac0uu80ThMnK0GE+6gaz22uI5PHol6w+2
+	 QFoMGlgtwtYwj076e/s0KpjBt5nHzhj7e8qAPaHvB7hZG9iRqT+x7ABsvpuajtlLy3
+	 CSQVWoXwAihQDEocWrCse6EWNaE32JA/Z4kM8JQEJpdkvmRcu3SrLX6MKNtmCYKpko
+	 UKdJvhYJ6SurpCGUtn8LGQnyaASa1VPE7+kwNNhSB1asQIQyjnQhcdBnREMaV+MmHh
+	 E1cPe4nr9dbED22KhvwdYpRB8ci4T+qXHUbaxbPh/R9ObiMsRHkDgz8Cd6hxIBTKvN
+	 w4c0SXqDNX29w==
+Subject:
+ Re: [PATCH net v2] net: ns83820: drain RX tasklet and refill work on stop
+From: netdev-bot+sashiko@kernel.org
+To: chenglingfei@foxmail.com
+Cc: andrew+netdev@lunn.ch, netdev@vger.kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ yuanfuxie@stu.pku.edu.cn, netdev-bot+sashiko@kernel.org
+Date: Thu, 17 Dec 2026 14:59:02 +0000
+Message-ID: <179751954245.3147.11873168415120358262@kernel.org>
+In-Reply-To: <tencent_FF1AD88B8EA2A839361ACF43DCF40F23A406@qq.com>
+References: <tencent_FF1AD88B8EA2A839361ACF43DCF40F23A406@qq.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,83 +63,202 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] net: dwc-xlgmac: clear skb after freeing on RX
- error path
-To: Ziheng Wei <zihengw03@163.com>, Jose Abreu <Jose.Abreu@synopsys.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261214132953.228176-1-zihengw03@163.com>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <20261214132953.228176-1-zihengw03@163.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-On 12/14/26 14:29, Ziheng Wei wrote:
-> In xlgmac_rx_poll(), when error or pkt_info->errors is set, the driver
-> frees skb with dev_kfree_skb(skb) and jumps to next_packet without
-> clearing skb.
-> 
-> If the same descriptor also has CONTEXT_NEXT set (CDA=1) and the NAPI
-> budget is exhausted on that iteration, the post-loop check
-> "if (received && (incomplete || context_next))" saves the freed skb
-> pointer into desc_data->state.skb of the next ring slot.  On the next
-> xlgmac_rx_poll() call, that dangling skb pointer is restored and freed a
-> second time.
-> 
-> Clear skb to NULL after dev_kfree_skb(skb) on the error path so any
-> saved state across poll boundaries holds NULL while still preserving
-> state.error and state.len for draining multi-descriptor frames.
-> 
-> Found by LLM-assisted static analysis. v1 was reproduced with KASAN in
-> QEMU; v2 drops the extra state-save guard (v2 compile-tested with clang on
-> x86_64; runtime verification pending).
-> 
-> Fixes: 65e0ace2c5cd ("net: dwc-xlgmac: Initial driver for DesignWare Enterprise Ethernet")
-> Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Critical: 0 · High: 0 (1) · Medium: 2 · Low: 1
 
-Is this driver even used ? It has no in-tree user, zero activity besides
-the LLM fixes and broad API conversion, and overlaps with stmmac (although
-the XLGMAC path in stmmac doesn't seem to be used too)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-from the few LLM generated commits that test it with Qemu [1], it seems that
-just bringing the interface down then up again is enough to crash it, so
-I guess no-one uses it ?
+- [Medium] The patch adds tasklet_kill(&dev->rx_tasklet) after free_irq()
+  in ns83820_remove_one() because the shared IRQ can schedule the…
+- [Medium] net: ns83820: tasklet_kill() before reset in ns83820_stop()
+  allows reschedule
+- [Low] The trailer block has 'Reported-by: Yuanfu Xie' followed directly
+  by 'Link:…
 
-[1]: https://lore.kernel.org/r/20260523104740.295650-1-pchelkin@ispras.ru
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it affects the
+  RX path that the drained tasklet runs.
 
-Maybe folks from Synopsys can shed some light on this ?
+--
 
-Maxime
+net: ns83820: drain RX tasklet and refill work on stop
 
-> ---
-> v1 -> v2:
-> - Drop the extra "skb &&" check in the post-loop state-save condition so
->   multi-descriptor frames with skb == NULL and error == 1 still save
->   their drain state across poll boundaries (caught by Sashiko AI review).
-> 
-> v1: https://lore.kernel.org/r/20261212040156.44321-1-zihengw03@163.com
->  drivers/net/ethernet/synopsys/dwc-xlgmac-net.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/net/ethernet/synopsys/dwc-xlgmac-net.c b/drivers/net/ethernet/synopsys/dwc-xlgmac-net.c
-> index 37101dc50d04..1ac66ae89e8b 100644
-> --- a/drivers/net/ethernet/synopsys/dwc-xlgmac-net.c
-> +++ b/drivers/net/ethernet/synopsys/dwc-xlgmac-net.c
-> @@ -1180,6 +1180,7 @@ read_again:
->  				netif_err(pdata, rx_err, netdev,
->  					  "error in received packet\n");
->  			dev_kfree_skb(skb);
-> +			skb = NULL;
->  			goto next_packet;
->  		}
+This commit adds tasklet_kill() and cancel_work_sync() to ns83820_stop().
+They drain rx_tasklet and tq_refill before the RX ring is cleaned up. It
+also adds tasklet_kill() after free_irq() in ns83820_remove_one(), because
+the shared IRQ can still schedule the tasklet while the interface is down.
+
+Link: https://lore.kernel.org/r/tencent_2CB61F7E483CB00A1D59D15D6C241E8A3807@qq.com
+
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Link: https://lore.kernel.org/r/tencent_2CB61F7E483CB00A1D59D15D6C241E8A3807@qq.com
+
+[Severity: Low]
+Is this the right target for the Link: tag after Reported-by?
+
+The notes below the cut give this same message-id as the "Previous
+version" of this patch. So the link points at v1 of the fix, not at what
+Yuanfu Xie reported.
+
+Could it point to the original report instead, or be dropped if the
+report isn't public?
+
+> diff --git a/drivers/net/ethernet/natsemi/ns83820.c b/drivers/net/ethernet/natsemi/ns83820.c
+> index cdbf82affa7be..bb80ece8ff82b 100644
+> --- a/drivers/net/ethernet/natsemi/ns83820.c
+> +++ b/drivers/net/ethernet/natsemi/ns83820.c
+> @@ -1533,6 +1533,9 @@ static int ns83820_stop(struct net_device *ndev)
+>  	dev->rx_info.up = 0;
+>  	synchronize_irq(dev->pci_dev->irq);
 >  
-> 
-> base-commit: 45bacdddb52a72fa32f4e46eb00b5f4219c46d97
+> +	tasklet_kill(&dev->rx_tasklet);
+> +	cancel_work_sync(&dev->tq_refill);
+> +
 
+[Severity: Medium]
+Can rx_tasklet be scheduled again after this tasklet_kill()?
+
+ns83820_disable_interrupts() only clears IMR and IER. The receiver
+keeps running and ISR keeps latching RX status until
+ns83820_do_reset(dev, CR_RST) completes. Since ns83820_irq() is
+registered with IRQF_SHARED, another device on the same line can still
+invoke it in that window, and ns83820_do_isr() reads ISR without
+checking rx_info.up:
+
+ns83820_do_isr()
+	if ((ISR_RXDESC | ISR_RXOK) & isr) {
+		...
+		tasklet_schedule(&dev->rx_tasklet);
+
+The window isn't tiny either. cancel_work_sync() can sleep while
+queue_refill() does its GFP_KERNEL allocations, and ns83820_do_reset()
+loops on schedule().
+
+tasklet_kill() only waits out a tasklet that is already scheduled or
+running, it doesn't prevent a later tasklet_schedule(). The second
+synchronize_irq() after the reset only waits for the hardirq handler,
+and nothing kills rx_tasklet again before ns83820_cleanup_rx().
+
+A late rx_action() still touches the hardware with rx_info.up == 0:
+
+rx_action()
+	writel(ihr, dev->base + IHR);
+	...
+	dev->IMR_cache |= ISR_RXDESC;
+	writel(dev->IMR_cache, dev->base + IMR);
+	...
+	ns83820_rx_kick(ndev);
+
+That would undo the IMR masking in ns83820_cleanup_rx(). And with
+rx_info.up == 0, ns83820_rx_kick() takes the kick_rx() branch, which
+writes RXDP and CR_RXE whenever rx_info.idle is set. ns83820_do_isr()
+sets it on ISR_RXIDLE, and ns83820_setup_rx() sets it on the next open.
+Could this restart RX DMA against a ring that ns83820_cleanup_rx() has
+just freed, or against a half initialised ring during ns83820_open()?
+
+Would it work to do the drain after ns83820_do_reset() and the second
+synchronize_irq(), or to kill the tasklet a second time there? Or is
+there something that keeps ISR from latching RX bits before the reset
+that I'm missing?
+
+[Severity: High]
+This is a pre-existing issue, not one introduced by this patch, but it
+sits in the RX path that rx_tasklet runs. The RX buffers are mapped with
+one size and unmapped with another:
+
+ns83820_add_rx_skb()
+	buf = dma_map_single(&dev->pci_dev->dev, skb->data, REAL_RX_BUF_SIZE,
+			     DMA_FROM_DEVICE);
+
+rx_irq()
+	dma_unmap_single(&dev->pci_dev->dev, bufptr, RX_BUF_SIZE,
+			 DMA_FROM_DEVICE);
+
+where:
+
+#define REAL_RX_BUF_SIZE (RX_BUF_SIZE + 14)	/* rx/tx mac addr + type */
+
+When the mapping is bounced through swiotlb, __swiotlb_tbl_unmap_single()
+copies back only the size passed to the unmap. That leaves the last 14
+bytes of a full-size 1514-byte frame uncopied. Does skb_put(skb, len)
+then pass those stale heap bytes up the stack?
+
+If the NIC has marked the checksum as verified (CHECKSUM_UNNECESSARY), the
+corrupted payload would reach the socket with no error. On non-coherent
+platforms the shorter unmap may also skip cache invalidation for the
+tail. CONFIG_DMA_API_DEBUG should flag the size mismatch on every
+received packet.
+
+Should rx_irq() unmap with REAL_RX_BUF_SIZE so it matches the mapping?
+
+>  	ns83820_do_reset(dev, CR_RST);
+>  
+>  	synchronize_irq(dev->pci_dev->irq);
+> @@ -2209,6 +2212,7 @@ static void ns83820_remove_one(struct pci_dev *pci_dev)
+>  
+>  	unregister_netdev(ndev);
+>  	free_irq(dev->pci_dev->irq, ndev);
+> +	tasklet_kill(&dev->rx_tasklet);
+>  	iounmap(dev->base);
+
+[Severity: Medium]
+Does the probe error path in ns83820_init_one() need the same
+tasklet_kill()?
+
+The tasklet is set up and the IRQF_SHARED handler is installed before two
+later failure points, dev_alloc_name() and register_netdevice():
+
+ns83820_init_one()
+	tasklet_setup(&dev->rx_tasklet, rx_action);
+	...
+	err = request_irq(pci_dev->irq, ns83820_irq, IRQF_SHARED,
+			  DRV_NAME, ndev);
+	...
+	err = dev_alloc_name(ndev, ndev->name);
+	if (err < 0) {
+		...
+		goto out_free_irq;
+	}
+
+Both failures end up in this unwind, which never kills the tasklet:
+
+out_cleanup:
+	ns83820_disable_interrupts(dev); /* paranoia */
+out_free_irq:
+	rtnl_unlock();
+	free_irq(pci_dev->irq, ndev);
+out_disable:
+	if (dev->base)
+		iounmap(dev->base);
+	...
+out_free:
+	free_netdev(ndev);
+
+ns83820_do_isr() schedules the tasklet whenever ISR_RXDESC or ISR_RXOK is
+set. It does not check whether the device is up or registered:
+
+	if ((ISR_RXDESC | ISR_RXOK) & isr) {
+		...
+		tasklet_schedule(&dev->rx_tasklet);
+
+The handler can run in this window in two ways: another device on the
+shared line fires, or free_irq() calls it under CONFIG_DEBUG_SHIRQ. RX
+bits may already be latched in ISR before ns83820_do_reset() runs. One
+example is after kexec, since the driver has no .shutdown hook.
+
+If probe then fails, can rx_action() run on the struct ns83820 inside the
+freed netdev? It would take rx_info.lock and misc_lock and call writel()
+on the unmapped dev->base.
+
+Would adding tasklet_kill() after free_irq() at out_free_irq close this,
+as it does here in ns83820_remove_one()?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/tencent_FF1AD88B8EA2A839361ACF43DCF40F23A406%40qq.com
