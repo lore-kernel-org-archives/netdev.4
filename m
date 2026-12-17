@@ -1,60 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518497;
-	b=omUI4YAHYfi9CCnB0LmBuUyIyoRqcImXxzw9QKujM4XlFgl3oM8Qh+06Cx0zam25iHVU
-	 S3vgD2zvFYDrbHhX6A7FCjBOkvoD+FnV+E4OG9Orvoy69ixkFFU8ThbbrNV+BV8XkBpuk
-	 rBDTOJniRFFxgTFbDTFOf7LqgtVE750TtBy3PXf0au7tIMAFPk0KawiE2YI3N3HPr5O1k
-	 QTtxP/kg2HUayX8VO83ifoJ5wr3z+oLRl9bCAtLH7JGhgokoFNUnNpDL8sWslmb6CFjx2
-	 PMDx+pSre4obssdX5WsjW5gwkNjfulqXCCqKNUJ4hOMsqvyEl56sjSKwUDSfmdEgj2A==
+	t=1797518492;
+	b=GuBNHR8EwHMSOrf8Q5tPfts6RtFyO9gsgSId9eXugb7YNR0pgRTXUySIP4YqszhvQDIZ
+	 qiMv2obJixubE7BoQoiIY7LJBh4/7d1XIkDorgUq6z8nNIxlE3ixhG+Sbl8GMH7fY7Opo
+	 Q18sB+eiT3nSkKnUW59dVdAPcGntGhlURW0iC8fgpEIpSPf0di+Y1cgLzYy8zFQvIDUtG
+	 oJZO39r51CIVFgcTQMSokbxZEx2h/uOmL0YC9CODxoAryU26q53ksHqCyUyDZWnFdruHj
+	 JKL6rmQoUUR+/KdDWivzhArztFMGdm+lF6SfKCDFC342ONa++YwIdvDcZe7hXhDiKfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518497;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=bS78GYKzWvolRVxLVWQIFk3TjXDRrJd1+B4BFnYKE58=;
-	b=x8OQuAuibZAizLFBlyYcbh9Q04SptEWz9H1Bgo6EF6KTQGaZ5s/9HwHQFTnx3jO3b9GX
-	 hRk4xMmoncl3G1jzZY8wbXIcBbyRCeZzW6f39v7Rk6SmwHJOlVvyCHZARjGGtRaGbY1KV
-	 1yN8fDTvggzSpnax7vlmfuElPY/4ea6Ogs8jKx2Kl4qmfIhN2gsIlgAQYX0WN3is9y1zh
-	 nnI8h+9GkzBVPG6GfL5tr53c9GF0F/dKE5TcUrvgCN45/qNcp061NrSuWIA/rx5To1NZs
-	 ttsrr5rOKekkNKgZN+DWjrBZiwrpcSydSZQGLvtCiLtCK7K/iixnPwEM2w5SJqF/1mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518492;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=s5YTMqsAUZPPr74dHgeO8llhV3jah5CTWV+yywyVlyM=;
+	b=XhKO7Au20UwXylL8G87YDGMDn4a1u2JaHqX8+gIvJpeLRgu03bWhmB3vXaiH/2nxKyTU
+	 hejxK0RZFdr19HEzmBrU/anqjBOfCR0nZjeRi+ofhXrcC3BoQ7LNtFjz6SbLnvl1TBKe4
+	 jZDXwQ/Hg3WFJn8ZDweXD72hdO4tekrnpkol4qTtCAYb0TMcFzOgaWdso+hE/pF3j+vq4
+	 7nHU4Cx981tOGcLvowmOhUMTly77Yi8CapO2eTqsiFMrd68CVh+L8Ddu1aSWL79dIdI4s
+	 7ts7GLjZdi2Zkvq2sQ5KpAsuDBV/WPFyxQxc+mQ9O8a19UO0C2b5NkdP0b32Eaq7O9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=hyhvaxhjv5dtxbt4icgr3aj2qq.protonmail2 header.b=Tbjo81TY;
-	arc=none smtp.remote-ip=109.224.244.28
-Received: from mail-24428.protonmail.ch (mail-24428.protonmail.ch [109.224.244.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fsqmKnmk;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 586B9606A329
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 14:41:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 586B9606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54753606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 14:41:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54753606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=hyhvaxhjv5dtxbt4icgr3aj2qq.protonmail2 header.b=Tbjo81TY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=hyhvaxhjv5dtxbt4icgr3aj2qq.protonmail2; t=1797518493;
-	x=1797777693; bh=bS78GYKzWvolRVxLVWQIFk3TjXDRrJd1+B4BFnYKE58=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Tbjo81TYZ9IFwErlWOrmorbLFqjIx/jP4BGFUeuDeKzDNPpdNXrcmZW2Zo+x6sMhY
-	 nF5aFUCMvKhZhrQHbEQQ/2PXrDnU8fF/FZINZ9D5QSpZsJqJsxOy+btFL9wSqEHZfU
-	 WMSgVPv/f0T1HVvNdtkCy1NKC0+g5cmAJqgV8WywOjiWP/MUAQitz68PZQEOUoxNni
-	 H0Oj8PBW/T39/vC5mOTwm8H4jorRJ1rdicK3DEXmez93VMr71Y/b6u45MMKpKqCUZ7
-	 Acu7TdoN9lN5yvN5YkzFdvw/T22tjVa0cO0bubmbd/NJwX/Pc58svmm5JD0O6HA/cZ
-	 kkcWc5mGUOJtA==
-Date: Thu, 17 Dec 2026 14:41:26 +0000
-To: Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>, Jacob Keller <jacob.e.keller@intel.com>
-From: faycalbaklouti <uugzozefng@proton.me>
-Cc: Alexander Lobakin <aleksander.lobakin@intel.com>, Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Yury Kylulin <yury.kylulin@intel.com>, Vinicius Costa Gomes <vinicius.gomes@intel.com>, intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org
-Subject: [RFC PATCH iwl-net 2/2] igb: do not move a MAC filter to another pool
-Message-ID: <179751846181.2053091.15861979562084096395@proton.me>
-In-Reply-To: <179751846180.2053091.14346563811317698271@proton.me>
-References: <179751846180.2053091.14346563811317698271@proton.me>
-Feedback-ID: 238960084:user:proton
-X-Pm-Message-ID: 730addd478062272411bde5b641462a88d87c31d
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fsqmKnmk
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a68f888a41so849715e9.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 06:41:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797518491; x=1798123291; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=s5YTMqsAUZPPr74dHgeO8llhV3jah5CTWV+yywyVlyM=;
+        b=fsqmKnmkG5rZKaJo+gV+lk8ipAeYKj/V7fTorq6ZDq1y9SyqaUnDR6AbuiZeuiXn9m
+         gtnv4O+Ltcwjrf+RNrBnFh+rAlulyF+E6m+owETalp+WlwSnpV/A8EqmDlZ7iZhS3SoB
+         XOo57z+W0dPYtCFoG5//QoO3m6KkYC8/T0/xk1QfT9WE3FToa+EvbNi3iPuXillnrj2S
+         u3MlRmXgRd21mXRXJZ+LUrN8cTbij9+c6EcF1Q9DoceJu5MoEla+nGmsWfb1Wc0bul8O
+         ZF3e8gd7vhY98scJAita+ehqfTpKMl0trFlJX2DK9e1l9pfoDFEEfOuEM2B+GQtaubxG
+         l0iA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797518491; x=1798123291;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=s5YTMqsAUZPPr74dHgeO8llhV3jah5CTWV+yywyVlyM=;
+        b=2Hj24asQLX2rkNh6Wr1oQpyT4vZK3fnMlpbq9v9aZzKEpK6ndyFlKbnxGrnp80UUMC
+         sg5vFK/ZkWUubmVFB4YiSmSTHCxMjBVRUexfzQDAhKlI3YEtYH/yzcUoeAoRogrKb7yR
+         j2IC5lqAOCOrwrrlllDcRf5KsKYx/thUjifcU4nXKayGupVaZTPUHAX0Z39CuwTLP3M/
+         pWgT+q+zFFM51eW6T8xek1aeI412V9B86NaRZlV24dOQafV3iKOOZar+FGNxPvA+bvRj
+         RO2hEFD9Wm+p7shTBmNeMsWPIVh3b2YuQ8goL4FRQzM4q2lQX67pAWUnfUv07CESFbIp
+         p9rQ==
+X-Forwarded-Encrypted: i=1; AL+hErFBJ5XdQBx/aVnf74RSY8fKnLNyqGySHsQ3LNrFFh4xNgA7jvvrwSFDXzB6R0zImUzj7zIgpqo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHXGUTVIw/Do03Scowla7PCxUWbDQNvohWEjJMNMcWB3mGamnbw
+	7jB7umfXntaReNwT/k/PEfKLlxIaj5/ScnDx2ThXvfRZmpl9aBAOqgSX
+X-Gm-Gg: AZFdTZfUC5yKVW0j9RYYJyRr1S9GFSAae3k81IBQtwhPVm4Gps4H96Q10oJmbsKDVk6
+	ZYlsau/nw/ibOn0W6sVkQ060qvY1l7B8J8+3wVDmT7jQQ48LEu6oa6aQzX87whk1dUGcp67qOh6
+	iBjuBnzNH3/cs0Dt8lzT3Nsb8vJgPSqHsrNmX23NI3nnB7Rzxx7T8SiZ8r589j7dHw+4WoDOr/O
+	70G9Qlyq2GHXWjlvA08OCUwGMoYLwkauxNpU5OnvPjiylXojI5EuXvoMoommgbCPtctxnX2We2j
+	HyXK8U1vBu4ghfdR+CtV5E/2+WD8Vx7mWk3CSm7hq/RzZZ8GlzLpxX/pbwRj2RBAYS7mIC1Fp76
+	i1VChmCgsyFqbiHkj8pdhPWRIco3zFM5wIa/uOvfkmP2c99jwZN0PgxXck5O1DP6DiiRlh6SIyW
+	aE4UX5qlwGmnWlj2aFjVXJcbIfXpaBDGEyRD2w35LXKMTl+iCz1zS72tfU4+wd4k+TxUAMsUHzV
+	smFKaLKVpCu6/SSPU4sYlZCin1dOiQ5olWWnvN7O8mROLDxI6hi57iYLOJ2wp39hlAM0P/Ox1pP
+	RK0VtadEKaQ2/7Itf2mwVqaQalTHEWK8QNj+FKntF/4=
+X-Received: by 2002:a05:600d:c:b0:4bd:857f:c20e with SMTP id 5b1f17b1804b1-4bd9e0bb301mr28238015e9.2.1797518490695;
+        Thu, 17 Dec 2026 06:41:30 -0800 (PST)
+Received: from skbuf ([2a02:2f04:d204:2901:cab3:127d:5571:8ee0])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm312256865e9.15.2026.12.17.06.41.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 06:41:29 -0800 (PST)
+Date: Thu, 17 Dec 2026 16:41:25 +0200
+From: Vladimir Oltean <olteanv@gmail.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: theo.lebrun@bootlin.com, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Conor Dooley <conor.dooley@microchip.com>, davem@davemloft.net, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Madalin Bucur <madalin.bucur@nxp.com>, Marcin Wojtas <marcin.s.wojtas@gmail.com>, 
+	Alexander Duyck <alexanderduyck@fb.com>, Willem de Bruijn <willemb@google.com>, 
+	Simon Horman <horms@kernel.org>, Russell King <linux@armlinux.org.uk>, kernel-team@meta.com, 
+	Stanislav Fomichev <sdf.kernel@gmail.com>, Bobby Eshleman <bobbyeshleman@meta.com>, bjorn@kernel.org, 
+	Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>, Daniel Zahka <daniel.zahka@gmail.com>, 
+	thomas.petazzoni@bootlin.com, alexis.lothore@bootlin.com, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next 4/5] net: dsa: Let phylink manage the carrier
+ state for user ports
+Message-ID: <ayP0fS6uSRqrd9cO@skbuf>
+References: <20261216105015.599270-1-maxime.chevallier@bootlin.com>
+ <20261216105015.599270-5-maxime.chevallier@bootlin.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,122 +106,19 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216105015.599270-5-maxime.chevallier@bootlin.com>
 
-A VF can take the receive address entry of another pool by asking for
-a MAC filter with the same address. With the MAC address of the PF,
-which is always in entry 0, the PF stops receiving frames for its own
-address, and the VF gets them. A VF can move the entry of a PF macvlan
-address or of another VF's filter the same way. When the PF adds the
-address of a VF filter to its unicast list, the entry can move from the
-VF to the PF.
+On Wed, Dec 16, 2026 at 11:50:13AM +0100, Maxime Chevallier wrote:
+> The carrier state is set to off on user ports, right before setting
+> phylink up for the port in question. phylink_create() will set the
+> carrier off too, so let it do so.
+> 
+> This should have no visible effect.
+> 
+> Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> ---
 
-igb_add_mac_filter_flags() takes the first entry that is free or that
-holds the same address, and writes the new queue into it. It has
-reused an entry with the same address since commit 872f923c5b38 ("igb:
-Allow filters to be added for the local MAC address"). This lets a
-steering filter change the queue of an existing entry. The same
-function also adds the filters of the PF and the VFs, and for those the
-queue is the pool.
-
-Reuse an entry of another queue only when the entry or the new filter
-is a steering filter. Each pool then gets its own entry for an address
-that another pool uses, as before that commit. When no entry is free,
-the request fails with -ENOSPC, as for any new address. Steering
-filters exist only on i210, which has no VFs. Without VFs, all other
-filters use the queue of the PF, so the new condition never applies
-there.
-
-The PF still lets a trusted VF, or one whose MAC the host hasn't set,
-request a filter for any valid unicast address, as such a VF may choose
-its own MAC. I don't know which pools a real 82576 or I350 delivers
-such a frame to. The emulated 82576 delivers it to every pool that has
-an entry for the address.
-
-An AI code review found this. AI tools wrote this patch, the test
-scripts and this message, and ran the tests. The tests confirmed the
-bug on an unmodified kernel, without error injection, on the 82576 that
-QEMU 8.2.2 emulates (-device igb). A VF asked for a filter with the
-address of the PF, once from the kernel that drives the PF and once
-from a KVM guest that got the VF through vfio-pci. Receive address
-register 0 then pointed to the pool of the VF, and the PF got none of
-three frames sent to its address. With this patch the same test found
-register 0 unchanged, and the PF got all three. For a PF macvlan
-address, a filter of the other VF and a VF filter whose address the PF
-added, the test checked that the first owner kept its entry and its
-frames. It also covered the PF removing such an address again, a reset
-of the requesting VF and a request made while all registers were in
-use. No kernel selftest was run, because none covers igb SR-IOV. Not
-tested on real hardware, and not on i210, which QEMU doesn't emulate.
-
-Fixes: 872f923c5b38 ("igb: Allow filters to be added for the local MAC addr=
-ess")
----
-AI agents wrote this patch, its message and the test scripts, and ran
-the tests. Models of other families reviewed the patch and the message.
-No person has reviewed or tested it. An AI agent can't certify the DCO,
-so there is no Signed-off-by. Please review the patch, and take it over
-under your own name if it looks right.
-
-Not new and not changed here: if no receive address entry is free, the
-failed request still keeps its slot in the VF filter list until the VF
-is reset. The patch also leaves alone an i210 case that QEMU can't
-test: a unicast address can still overwrite a steering entry for the
-same address.
-
-Models used: patch, test scripts and test runs by Claude Fable 5.2.
-Models used: message, test runs and rebase by Claude Opus 5.5.
-Models used: review by GPT 6.3 Astra, Gemini 4 Neon and Gemini 4 Carbon.
-Written with AI assistance.
-
- drivers/net/ethernet/intel/igb/igb_main.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethern=
-et/intel/igb/igb_main.c
-index a122a6d3e1ab..174da9af25c4 100644
---- a/drivers/net/ethernet/intel/igb/igb_main.c
-+++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -7900,10 +7900,12 @@ static void igb_set_default_mac_filter(struct igb_a=
-dapter *adapter)
- /* If the filter to be added and an already existing filter express
-  * the same address and address type, it should be possible to only
-  * override the other configurations, for example the queue to steer
-- * traffic.
-+ * traffic. Without steering the queue is a pool, and one pool must not
-+ * take over the entry of another.
-  */
- static bool igb_mac_entry_can_be_used(const struct igb_mac_addr *entry,
--=09=09=09=09      const u8 *addr, const u8 flags)
-+=09=09=09=09      const u8 *addr, const u8 queue,
-+=09=09=09=09      const u8 flags)
- {
- =09if (!(entry->state & IGB_MAC_STATE_IN_USE))
- =09=09return true;
-@@ -7915,6 +7917,10 @@ static bool igb_mac_entry_can_be_used(const struct i=
-gb_mac_addr *entry,
- =09if (!ether_addr_equal(addr, entry->addr))
- =09=09return false;
-=20
-+=09if (entry->queue !=3D queue &&
-+=09    !((entry->state | flags) & IGB_MAC_STATE_QUEUE_STEERING))
-+=09=09return false;
-+
- =09return true;
- }
-=20
-@@ -7941,7 +7947,7 @@ static int igb_add_mac_filter_flags(struct igb_adapte=
-r *adapter,
- =09 */
- =09for (i =3D 0; i < rar_entries; i++) {
- =09=09if (!igb_mac_entry_can_be_used(&adapter->mac_table[i],
--=09=09=09=09=09       addr, flags))
-+=09=09=09=09=09       addr, queue, flags))
- =09=09=09continue;
-=20
- =09=09ether_addr_copy(adapter->mac_table[i].addr, addr);
---=20
-2.43.0
-
-
+Reviewed-by: Vladimir Oltean <olteanv@gmail.com>
+Tested-by: Vladimir Oltean <olteanv@gmail.com>
