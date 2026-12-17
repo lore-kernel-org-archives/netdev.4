@@ -1,60 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797482281;
-	b=sQ22TxLY01gNGmLBgJl0YooaG5r7A9X6QblSLp2XC3TNSoiq4ULj72PopkY8ApNJz7fe
-	 3wh39Jekg3QIIKmps9TuWEXt2itnLEv7rFweh1/giELy5dFLsW2wDHgvxRkReArrikgiw
-	 l432m61Zt4tauDee8D3VL+97oXPwkEJkGO5OVnj5W7+nwtLVx6B2aSMMwgaZxUY4lzRF4
-	 fAUQmyhEVPTrxYcHlS3EOmtCA8xfO0i3uSepj9TvembJWnRUdmWmwPk3PPm87gf0Dpltq
-	 W/WdTj7te0e+cLTTIh3iLjCULjs/SaeIvzKw0XeutF5eNP4iKdoDVgHpG8kNakpBe2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797482281;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=9jpH84kMGuHZaD3tV4JLvXHcyb7NKHpIHTQ9nN9WyUM=;
-	b=gTOsNhVjr7FlGqUH92TIXiFh/O/0IWcd37sExRgpvHo2sGCby23oEAVXAMQ/DEbNVUno
-	 /Owdod57MOU6x+A3WyyBOoF/nFL0wfZUYv5zeHxD4WH8ZTNUOxa6la4F4oZArRxJb+LSi
-	 ifHabccd1GKaK5FVwYXGPBUGGJbGAUI4cNK0Zn1AUbRvB4BMkaWqPoJTvIqRN3q7PfkK6
-	 45rKJyPXo4LV1RTKxWb5dyY+HKLowHWZXE2EhuB2fm6t23eJHj7HF5O0mp9RnvTyCmeVh
-	 tW4ym+6I1mfHO4A1VR3O0NZCieeK1QknndG7FmKV43QmVn0ZlAxsoVGlfFW4fAzzgZA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHf3UL3Y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797482358;
+	b=Q7WrXNyaMLFj/YaCXsdt23VzpMwyxMEfPTzjsBul+uQsxVU5uUUzn0R+93Hn3WkEgHgy
+	 q7/JsQieh++kE0k9/bT3AMH/jKeUxRslAGV3i4dmFhyW9gDlNaSmdX26EX5koABaz1R7P
+	 l5e5zjluCNBLdyrUOUwvIWH9rsT0S16jYtwTACaow2XOc/U5WbdAlrSVccf/5Tf3oK6W/
+	 fSXPFIOsIqtDUgUMpLW9wPq7lRUm4iICikuoU71WASVoa8OrFrkt8CZuVZIexOe4Us2SV
+	 m6cYXJZUnhRe1FZg1kjpo0LfGgzGAxQuW/9cDXk86vxjVTFrALo8AS0mKQFKUkPXxcw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797482358;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:In-Reply-To:
+	 References:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Content-Type;
+	bh=M24hkK1bytxWg9FkQg3LFnIb8bcBpO4LKoaTqaujndU=;
+	b=4yS0wNGmLRJV6gGkZqRH0h9Ypopv4dkTlA6oxjLqL/AnFotxTP8H2TTs1gT4QYB3aWAA
+	 bFSx9JTBd0Lm+0lxjt+G0wVj+mEcEaiyb0EHTwEu5mThWKp5emS/iqrCkbFOcB66IU7mU
+	 FKZ+ClpMR6kubfkgr2PMskwCjJN3K2To5nUh7jEGFr4kWuAyjZ8hGPYqfRE2hxMLNFwB8
+	 M3tXVonE9Zj+lBNvp5mz5iXKMPqnyVooCwLveXmstFcuM+GT9GGpBrtWqYCEyJuZhc7ho
+	 ccmpILYR+j+oyxSlnZhgupGpfOGQ5AvbPf7YgmTbl8guT8OVZcgbu3qwDOk5sQsI0wA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HJ2eoAjM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 425C0606A31D;
-	Thu, 17 Dec 2026 04:38:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C5B606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 04:39:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67C5B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHf3UL3Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE6CC1F00936;
-	Thu, 17 Dec 2026 04:37:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797482280;
-	bh=9jpH84kMGuHZaD3tV4JLvXHcyb7NKHpIHTQ9nN9WyUM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kHf3UL3Yoe8JLtOI/23pNyMQYBIiVsA04LU3iDbFmdSebriq1L9yxF4usgEtcPWoN
-	 HnlJreV2LfCrQPgi6xgihmWFykkohbqQeeFgHFc0hWMIoX03EUrhIqn820A5R1y3vK
-	 7ex9pNQA0pI3W+M5VWSwqVD5jlbUeZphOI22TuaDK46Ijlm49hf/QK2tNa/W9lY2ih
-	 0Qvc8X3t5xoZ8wiKew2hTdfRL6dLj3fcBmrAI1mOs5JsWqWl7WKytJAn4z0hccXcDh
-	 avVBxD5l6vf21y3nTerLFFJEYD5xqSEGMps7Tam5GmiCsaDuataX/pQT7WW/G6OyTM
-	 yVNzeUhTf5/7g==
-Subject:
- Re: [PATCH net-next v6] mctp i2c: add sysfs control for mux child netdevs
-From: netdev-bot+sashiko@kernel.org
-To: kenny_hsieh@jabil.com
-Cc: netdev@vger.kernel.org, jk@codeconstruct.com.au, matt@codeconstruct.com.au,
- andi.shyti@kernel.org, peda@lysator.liu.se, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 17 Dec 2026 04:37:59 +0000
-Message-ID: <179748227951.3147.8957933541790310467@kernel.org>
-In-Reply-To: <20261214043546.922299-1-kenny_hsieh@jabil.com>
-References: <20261214043546.922299-1-kenny_hsieh@jabil.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HJ2eoAjM
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so351724c88.1
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 20:39:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797482357; cv=none;
+        d=google.com; s=arc-20260327;
+        b=sn0CyyaxIJWRsw/b3zeMo0YtcCTeXn8z8EEHqADX1Yq4pgmTNgUPcasF52HjPeuPnT
+         1vOAidD8KUFwZ8QdJFbo/IrDGdRZUeTv0qHvscmEJaS6Sn77ScijlvR4kcjRaziWi54F
+         onp8pgzBgq2R/1zC1rHY13asJjdz0oIqYSiMSZS6GNr2DTdDkY1jolFTIfOK/vny86lA
+         4VvE1crRxHqFpB97h/SzhZjsrwvGmzsrylNAfrE3MSWQoSnW00g07IGPW5er/tHtfiRF
+         CWpUyN9UWLAmDdMo0wHFlnd7clx65REpVae9xObhf5H2u2c+oS/0EsuLVx4wO6PvrELJ
+         WAdA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:mime-version:references:in-reply-to:from
+         :dkim-signature;
+        bh=M24hkK1bytxWg9FkQg3LFnIb8bcBpO4LKoaTqaujndU=;
+        fh=aDUZZ9N6NPmO6DMPx8G1ADwl9DVnQFUvUJ2oivftvxg=;
+        b=E22kgQVkMLXKBz+XlgRFcsW9WkUugxTQDe2N/y9bkt2ITjMGrfDcZOB5ASyTEwlXmN
+         lAc2fbMkSfORZvFw5twXppryvko8O0dk7Kmw2DxMp7v5A8WyXAaZ6qwxjsqaMDTkwMYa
+         texDeiNVXbPbh7oGBV0INN00kNEVXytrNI3sI8ADs3LCdyxentDQ2lzE1tp9jCHqMuA3
+         TkE09gqtuEdZbvcAwI4RXhc8VeCOtpU+sSyGnMtiJBGtau30bM1mOrrDRaNH2TghwuvX
+         CrbXFLnbM5auHM8xWay5zrj7TT15QS+xF0E338n1Ln2WNKEsbx6UT+kqDVtL15ipx6KY
+         HhUQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797482357; x=1798087157; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M24hkK1bytxWg9FkQg3LFnIb8bcBpO4LKoaTqaujndU=;
+        b=HJ2eoAjMi//d9kG+ktDZOaT9Q3U6Lu8hQgG0juh8Q8tbLMHIlRQee2fgvIACkwa4VM
+         YSn5+z5uPcDoy7fKD7jKBM1VVl/YWQB8iKqBDQFdXyPGFfMygqJ3bHWmAb4h+95RQWAK
+         EoqnBgQZQJXFOSJE7mA7Nlt/6P8Ii2teZ3jI58XZ8ldB/mLSmY/urBAr2zW7dDeY72Yd
+         0l4dfGJ5UyT3lZPl49uCnRf+E2/inF/nKOn3a5dczMg5QSLkqV70pTkFWEqsgIOaWlUG
+         +jWsE6gqrgBvuH5MoKiV8diqeVQaU5VHYfIWtvKJILapvUkwDXAlanceDlFst+htbFKq
+         N8Vg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797482357; x=1798087157;
+        h=content-type:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=M24hkK1bytxWg9FkQg3LFnIb8bcBpO4LKoaTqaujndU=;
+        b=ZqHWZnbGUdoTaX9kLJiif3pX7Ts+RmhCGp41jMlkkhvuML+VFxtQih9DhZzRGkZpX5
+         vJZbwTg121DfkSvVrdy5JQyzM4kOBf9U23YsKQWyggwEqbf5vwYw9TjKNIVQkQfvX2p9
+         Idp+TR+a07StmOFamnXMxZgLl80PRFWQ/xCxwHOVxs/1yulYPWxme8km3jdN8ALmuOyq
+         aXcQ2srhNMwmOoVkwVY26aYyayrqYf3LPbjnFbD5HdAy3nkPRNH8IMr9IhCKd/ywKify
+         urzngrklDlpblNacYuvsAuKdcpvKoYRXnq9no7f1jKxDmfXUYjvtZwFCKKuNWEGhnQcE
+         5epQ==
+X-Gm-Message-State: AB4q+uFgHTGRMVn4xDFLXrTsF/7KdAsV21WAvoSwRhR5FDorvg3Ne6tp
+	AV/8n0rI70qAwxOngIn6FlSIClRZsOk9TVx405L7BoUkGjA3DGoHMnLCEdOKukUxWgKTZ2wS1FW
+	MMgkxJB1iM+rhMSI6n6tyYz4t3LlLAvW4vf8Hwho=
+X-Gm-Gg: AZFdTZfFfdTG2vbHMNW5BwEBe57XiCxucTWu+EFLlH26wvBsQ2eWChOMQ6fuH/DJLBV
+	Opn1qtQA0/E+NUtIjkALq2RL75d8leQsedahhNt6bQmwyzJkC22uItLVLfksLi4Zx3HKidQTCFp
+	76adU1ruedME4Zc/h9OF4V7Ht4a62+tRMWUEzrVUXDSENMk9D5d6ZMi5L8eGFwwXiYgvqtQrHjw
+	7A5ESKnx+5M5N94FTAEmd7JkJ/v7hckgaG5KoJjSI2i7YmBXD4NCwDMJ70rPk0iRcQntGAncLnL
+	udDrihNy+/xN7Gy4U20hDgWicAPtBnwMD/eNWwQRv7gMreFK5lKzWzrVXF3c+X5VNJgBUJF5RgO
+	V/TxoL6pz3wtyF7+n79t4ausglFPTHkzfaJpLisnezoEPiCoqRFPN9JBK6OL7zsSWSdcsXdxkwc
+	I2ia2+
+X-Received: by 2002:a05:701a:6949:20b0:1b7:796b:290a with SMTP id
+ a92af1059eb24-1bc038ecf9fmr571797c88.1.1797482357275; Wed, 16 Dec 2026
+ 20:39:17 -0800 (PST)
+Received: from 407408718192 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 16 Dec 2026 23:39:16 -0500
+From: Uphold Justice <justiceupholdyqm@gmail.com>
+In-Reply-To: <179747583305.3147.18203737847197470434@kernel.org>
+References: <179747495597.32772.1155783845574929096@gmail.com> <179747583305.3147.18203737847197470434@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,231 +108,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Wed, 16 Dec 2026 23:39:16 -0500
+X-Gm-Features: Aa3M54p5Txuox9NsB3QFacGXvNbhh4c6Q-yzwkMfIydmKWmW3AEsq9g4uJf1HD0
+Message-ID: <CA+TLk-6DbysvgPykrrn8eYc91suVER6NTbqPY=qwdvkXi1jVqg@mail.gmail.com>
+Subject: Re: [PATCH net] cxgb4: bound the ETHTOOL_GRXCLSRLALL filter walk
+To: netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Hi,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+Thanks for the review. Both Medium points are legitimate; I will send a
+v2 with the following changes.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+1) Error propagation. The loop will skip only -ENOENT (an empty bitmap
+   slot) and return any other error:
 
-- [Medium] A write to add_mctp_controller can create a netdev for an
-  adapter that is still inside device_add() and has not yet sent…
-- [Low] The patch fixes real bugs that predate it, but it has no Fixes:
-  tag and is bundled into a net-next feature.
-- [Low] The new ABI document (Documentation/ABI/testing/sysfs-
-  bus-i2c-devices-mctp) says "Adding a bus that already has a network…
+       ret = cxgb4_ntuple_get_filter(dev, info, index);
+       if (!ret)
+           rules[count++] = index;
+       else if (ret != -ENOENT)
+           return ret;
 
---
+   This covers -EAGAIN when CXGB4_FULL_INIT_DONE has been cleared, so the
+   call no longer returns a successful empty list that disagrees with
+   ETHTOOL_GRXCLSRLCNT.
 
-mctp i2c: add sysfs control for mux child netdevs
+2) Truncation. v2 will fail with -EMSGSIZE when the caller's buffer is
+   too small, before writing the count back:
 
-This adds add_mctp_controller and remove_mctp_controller write-only
-attributes to the mctp-i2c-controller device. Userspace can use them to
-create or remove MCTP netdevs for I2C busses in the controller's mux tree
-that have no devicetree node. It also skips duplicate adds, handles
-BUS_NOTIFY_REMOVED_DEVICE, checks every controller on a root in
-mctp_i2c_notify_del(), and reorders notifier and driver registration.
+       if (adap->ethtool_filters->port[pi->port_id].in_use > info->rule_cnt)
+           return -EMSGSIZE;
 
-> diff --git a/drivers/net/mctp/mctp-i2c.c b/drivers/net/mctp/mctp-i2c.c
-> index f9a8c4e829e66..fc3a164b3e6bd 100644
-> --- a/drivers/net/mctp/mctp-i2c.c
-> +++ b/drivers/net/mctp/mctp-i2c.c
+   This follows the uAPI wording quoted in the review: a short buffer can
+   then be told apart from a complete list.
 
-[ ... ]
+On the High pre-existing issue: the cxgb4_ntuple_get_filter() race with
+filter teardown (clear_all_filters() without RTNL) exists before this
+patch, and the bounded walk does not widen it. Fixing the filter lifetime
+is a separate change; I will note it in the v2 cover letter rather than
+mixing it into this fix.
 
-> @@ -1117,6 +1128,79 @@ static void mctp_i2c_remove(struct i2c_client *client)
->  	mutex_unlock(&driver_clients_lock);
->  }
->  
-> +/* Returns the named adapter in mcli's mux tree, with a reference held */
-> +static struct i2c_adapter *mctp_i2c_find_named(struct mctp_i2c_client *mcli,
-> +					       const char *name)
-> +{
-> +	struct i2c_adapter *adap = NULL, *root = NULL;
-> +	struct device *dev;
-> +
-> +	dev = bus_find_device_by_name(&i2c_bus_type, NULL, name);
-> +	if (!dev)
-> +		return ERR_PTR(-ENODEV);
-> +
-> +	adap = mctp_i2c_get_adapter(dev, &root);
+On the identity mismatch: the From header is rewritten by the sending
+mail account, which produced the different name and address. v2 will use
+one identity for both From and Signed-off-by.
 
-[Severity: Medium]
-Can this leave a netdev holding a reference on an adapter that never
-finished registering?
+pw-bot: cr
 
-bus_find_device_by_name() can find the adapter once device_add() has
-called bus_add_device(). That happens before BUS_NOTIFY_ADD_DEVICE is
-sent, which is the window the commit message describes as "a sysfs write
-that lands before that notifier".
-
-If dpm_sysfs_add() then fails, device_add() unwinds without sending any
-bus notification:
-
-drivers/base/core.c:device_add() {
-    ...
- DPMError:
-	device_set_driver(dev, NULL);
-	bus_remove_device(dev);
-    ...
-}
-
-Neither BUS_NOTIFY_DEL_DEVICE nor BUS_NOTIFY_REMOVED_DEVICE arrives, so
-mctp_i2c_notify_del() never runs. The midev keeps the reference taken by
-get_device(&adap->dev) in mctp_i2c_midev_init().
-
-i2c_register_adapter() then waits in its error path:
-
-drivers/i2c/i2c-core-base.c:i2c_register_adapter() {
-    ...
-	init_completion(&adap->dev_released);
-	put_device(&adap->dev);
-	wait_for_completion(&adap->dev_released);
-    ...
-}
-
-That wait has no timeout and doesn't complete until the mctp controller is
-unbound. Meanwhile it blocks the mux driver's probe, or the userspace
-new_device write, that was registering the adapter.
-
-remove_mctp_controller can't clean this up either. After
-bus_remove_device(), bus_find_device_by_name() no longer finds the
-adapter, so the write returns -ENODEV.
-
-Should the add path only act on adapters that have fully completed
-registration?
-
-> +	if (!adap || root != mcli->client->adapter) {
-> +		put_device(dev);
-> +		return ERR_PTR(-EINVAL);
-> +	}
-> +	return adap;
-> +}
-> +
-> +static ssize_t mctp_i2c_controller_write(struct device *dev, const char *buf,
-> +					 size_t count, bool add)
-> +{
-
-[ ... ]
-
-> +	if (add && mctp_i2c_find_dev(mcli, adap))
-> +		rc = -EEXIST;
-> +	else if (add)
-> +		rc = mctp_i2c_add_netdev(mcli, adap);
-> +	else if (!mctp_i2c_find_dev(mcli, adap))
-> +		rc = -ENODEV;
-
-[Severity: Low]
-The new ABI document says:
-
-    Adding a bus that already has a network device fails with EEXIST, and
-    removing one that has none fails with ENODEV.
-
-However, mctp_i2c_find_dev() only walks this controller's mcli->devs. The
-comment this patch adds to mctp_i2c_notify_del() says several controllers
-can share a root and any of them can own the netdev. For example,
-i2c-stm32f7 accepts more than one slave registration.
-
-Say controller A owns the netdev for i2c-30, and i2c-30 is written to
-controller B's attributes. What happens then?
-
-For add_mctp_controller, the check passes and mctp_i2c_add_netdev(B, adap)
-runs. In the same netns, registration fails because the name "mctpi2c30"
-is already taken, so EEXIST comes back only by accident. From another
-netns there is no name clash, and a second MCTP netdev is created for a
-bus that already has one.
-
-For remove_mctp_controller, the write returns ENODEV even though the bus
-has a netdev.
-
-Should the documentation describe these errors per controller, or should
-the checks look at every controller on the root?
-
-> +	else
-> +		mctp_i2c_remove_netdev(mcli, adap);
-> +	put_device(&adap->dev);
-
-[ ... ]
-
-> @@ -1130,6 +1214,8 @@ static int mctp_i2c_notifier_call(struct notifier_block *nb,
->  		mctp_i2c_notify_add(dev);
->  		break;
->  	case BUS_NOTIFY_DEL_DEVICE:
-> +	/* A sysfs write or the probe walk can add a netdev after DEL_DEVICE */
-> +	case BUS_NOTIFY_REMOVED_DEVICE:
->  		mctp_i2c_notify_del(dev);
->  		break;
->  	}
-
-[Severity: Low]
-This isn't a bug in the new code, but it's a question about how the fixes
-are routed. The commit message says:
-
-    Both changes also close races between the probe walk and the notifier
-    that predate this patch.
-
-At least one of those races looks like a reachable hang on the
-devicetree-only path today. device_del() sends BUS_NOTIFY_DEL_DEVICE
-before bus_remove_device() unlinks the adapter from the bus klist. That
-means the i2c_for_each_dev(mcli, mctp_i2c_client_try_attach) walk in
-mctp_i2c_probe() can still reach the adapter:
-
-device_del()
-  bus_notify(dev, BUS_NOTIFY_DEL_DEVICE)
-                              mctp_i2c_probe()
-                                mctp_i2c_client_try_attach()
-                                  mctp_i2c_add_netdev()
-                                    mctp_i2c_midev_init()
-                                      get_device(&adap->dev)
-  bus_remove_device(dev)
-
-Without the REMOVED_DEVICE case, nothing removes that netdev.
-i2c_del_adapter() then blocks in wait_for_completion(&adap->dev_released)
-until the controller is unbound.
-
-The mctp_i2c_mod_init() and mctp_i2c_mod_exit() reorder below also changes
-existing behaviour. The old exit path unregistered the notifier before
-i2c_del_driver(), so adapter removal could be missed during that window.
-Only the v6 changelog describes this, and that text is dropped when the
-patch is applied.
-
-These fixes are bundled into a net-next feature without a Fixes: tag, so
-stable trees won't pick them up. Could they be split into a separate net
-patch with a Fixes: tag against the original "mctp i2c: MCTP I2C binding
-driver" commit? Could the init/exit reorder also be described in the
-commit body?
-
-[ ... ]
-
-> @@ -1167,12 +1254,13 @@ static __init int mctp_i2c_mod_init(void)
->  	int rc;
->  
->  	pr_info("MCTP I2C interface driver\n");
-> -	rc = i2c_add_driver(&mctp_i2c_driver);
-> +	/* The notifier must outlive the sysfs attributes, so it goes first */
-> +	rc = bus_register_notifier(&i2c_bus_type, &mctp_i2c_notifier);
->  	if (rc < 0)
->  		return rc;
-> -	rc = bus_register_notifier(&i2c_bus_type, &mctp_i2c_notifier);
-> +	rc = i2c_add_driver(&mctp_i2c_driver);
-
-[ ... ]
-
-> @@ -1182,10 +1270,10 @@ static __exit void mctp_i2c_mod_exit(void)
->  {
->  	int rc;
->  
-> +	i2c_del_driver(&mctp_i2c_driver);
->  	rc = bus_unregister_notifier(&i2c_bus_type, &mctp_i2c_notifier);
->  	if (rc < 0)
->  		pr_warn("MCTP I2C could not unregister notifier, %d\n", rc);
-> -	i2c_del_driver(&mctp_i2c_driver);
->  }
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214043546.922299-1-kenny_hsieh%40jabil.com
+Thanks,
+Hanyang Zhou
