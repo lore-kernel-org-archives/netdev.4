@@ -1,95 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797534671;
-	b=dTLIjqETuhm+9ZXxJ/9P3UD3C3WB/X4TPwnMu5inLlCwUcMTnXnV9wKYDRZmn5Zc1B3a
-	 FBAk67w36f3ZIqMI4CaITXkSqfGGyy0qLvJ0zSjxBSUPppxwNE/4TpsGXxvhuQtLnlEM3
-	 j/UoC533F7rbXHJTtI9xodPtsupMVM07iBxlusq2ATf5jlTnm/YgTzo82vEZxFGcOZFue
-	 8aLJBwIv9YjM25j4KVRmH6xWr6vA5lUk0JivdnHf/kt0RKuq6VXQ+cqTMnRm6Jp9RVn9v
-	 hen8owokCB7DZz6OJtdJITFcchMXmatbCLN6L9BsZZ2Hx9gR5g3wmk85TCuswm3iq7w==
+	t=1797534776;
+	b=fRdjku84hCKEVuoYk4azxCbEhDPOUBEnXrPyKcNluBvFU8PZQuTNVnOOVmJTN45ugCnL
+	 //823u/IUUKEegs3N8hlLhDprrSFnZzO4VqjrmKBFEIQyUyuHYX/uNlb2BltaU5NemAzJ
+	 hkMVHdHakkjQUjaU7FCxW0AQbNVL2o4J9Xxqu/SllGQQiblDzSmnjt4S3xpWy66OgO08s
+	 JEeOaiQV18vxSZwB7zvbtuw0MuGW1cb/K4NKUPQwRhIzFa5R1vngjW4pIO5V6Eua/2eNS
+	 U0nyQD/qcloUCzNjsgHGNZhs1+Jbd8nQ35PDs2nD422ar++j5PQTUCzZwaISx1QLLCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797534671;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534776;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BJQ2+o/lBP6+1MoEJieZk0FtzO9RR61uPmxSLNK2TCk=;
-	b=40/xf3SGn+ykuNfb7nyo8Ay0VX4ekROwOodEff/CFfyFxg1aOacgqFRvrVnLzbqkEsG/
-	 NMw+SA1I4hyF8cQBPrK1saBLmJS3T4awmHjNluUPB/rp3b5fGL7PnNogWyiQfE4FdWcy/
-	 lnQsRsVmSOhn9KfcqYF/XgrRAJRSpQ70NEtma805i1o57utoCyQjtLhQG0CH1LKzubhnM
-	 teioZZpHim/UWzj+kgp2CDK0dqOt8UwQY5xysDjPLDN9d5TZ+MXffuddQHZd9Exw6bmDH
-	 b9C/iLvjiNYctdPLldtLd2IJ2lLwJHKjToUlFMbI2Uvmn7wVzMk57dB+K5NGSXUYX4Q==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=vDp8YMuL/6zsqyqbqh8yyTGYdH6QA+FoQPTlJW8bip0=;
+	b=pTSsww5EwoyClEXHUNO/jUSxSrsA67uss1CIUoiS4E6I4irTx2QsS65jlDEliNCxEcg8
+	 kLj52TUSsYaS8HHvAfCoOmXiFLVTUtZJlM5v/VG6yh6HQhe4Tly+tmVyk0lxuaKz/UI+z
+	 hPK6d8qBzvdSN7hz+Mg8c/V30LHymzmczGCErvms4/Rc8z2EVLyd51ftPG7LdTcP53EkE
+	 HgUKSlh6ZeNRToj8DDsc/mROgOLZLmfkHs3pW/xV0I38+pxV62yXYE0uU3s92AXqipsdD
+	 Wvu/u03bAkt1o7ZB+0vQI8ILIn8UV/WjUk/v6WAzjkUED+sB+fG6nqkHiHKW1ZsgwFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oMSirU2T;
-	arc=none smtp.remote-ip=209.85.160.177
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QqW7NeLH;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB6AB606A323
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 19:11:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB6AB606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76824606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 19:12:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76824606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oMSirU2T
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-5364d86f7f0so14921371cf.1
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 11:11:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QqW7NeLH
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1a3c08d6928so1628314c88.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 11:12:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797534670; x=1798139470; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BJQ2+o/lBP6+1MoEJieZk0FtzO9RR61uPmxSLNK2TCk=;
-        b=oMSirU2TfnlgvoE9A6/QGvM5WoA5hOwlxH/dYkVd/yXPxGyeIm/Gnd4iL3IiSyUTsE
-         E/LtuMee6fh7tGju6i/fia6MoCqIpuq7cku9laEukvlCI4o08Z4KnxEwYoEj/oty9/R6
-         dNRMbiGzTKlMRsw/1YXIpqVRajqIKIcNDL0fUonQDq4DXO3CYZgCDSwfrIbynN8UQpkp
-         K7NHDfM0pCTkRNFrefFKdYQGNRFS5+3Xf1woP9vK77qDOgoEuRgasqOdu3RmvFdBu/2S
-         swpqdn82HXolHDnNDXzIesMHPmWeslnYYnojl0S4EZet6PAhwsaQ6mR+IsSXA03BMaW8
-         abXQ==
+        d=gmail.com; s=20260707; t=1797534776; x=1798139576; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vDp8YMuL/6zsqyqbqh8yyTGYdH6QA+FoQPTlJW8bip0=;
+        b=QqW7NeLHFHnwgIvbROXxrH3iSIAlrAtoDPukF+AfRVt7pNYGYOp/af6925mF5HEN9U
+         ooEPWwCrkDxvxjCLKPFWdn/ST7iq9+t7sjC28cbvMpC8EHKIVQO/Ekh072MQsAUCTaJg
+         292PM4JZpy/2R/7oEGccmvNhiwR+9rBFz3XNe/c+NRxfGwnzubquvYT+e6KSJ6BDBhW2
+         iw/x9KH3GefFequUAwbZ6A0sAyJe0d7HgPbIYEuQDB//GJyigYOFyALW8Y6aZ/Ee4rVG
+         KppWEI58Wrjwx2smJp64n8O+WT8ewPL/7NUF6twIZQbZsH1yypoCK+oxEjD0nSWBv+Wd
+         csMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797534670; x=1798139470;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797534776; x=1798139576;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BJQ2+o/lBP6+1MoEJieZk0FtzO9RR61uPmxSLNK2TCk=;
-        b=mErpgH4u1bmXWNq9z2bxYHGjO63Hjt85ib2ygdKPtT1FnvlNICktdEovLkB0sauSOd
-         yla+tzrvfpc1rrDdbjv+P9pYaSqFMwCp5mKLfrYrB/+V3XLwv94PGFkm+BlPwvDm4QTK
-         aETdYkq8LrU1v3HUgurSU6c0bnQTpAci0A1D/Lh4NACjxh/P8UHlMspYE6mC1VcN9UoD
-         W+XhQdCb4ENp2yEYBrX+9vyCBrKIZ7oTffAv+TdsjQChgxHv/yhI3jdPYgFliHNAcz6y
-         lLZBC2hCAbNPEsl++QZSVDxBefdqI9eIvtaaNfrKChV2x6xiMeKh0Lwbs2waCR9z46Zu
-         Uinw==
-X-Forwarded-Encrypted: i=1; AL+hErHjeXPZtTGCkV2RoYnXlrcq42uA2MCDaTv3rNX3EnPaA1BTDSGhsi2GLdgMI74riT3cvFBfnLQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGaCQ2bx3W7x336XYHicLHAUUA9RSgCqwAt5khxw9k4iKib18uw
-	pwtd+N/5Oq5IpDzuWQvXoNzSge+yd7qaO4r/9RhK8pt2pZdnhcexX8it
-X-Gm-Gg: AZFdTZduQ/Bq9qQ+33cXZ6I/GFrlzCxsLrsjzWdk5t4PeObPGzazs7E7duyeFT3hFNr
-	EhUqBzgkjGmMlu6nnuRx2fiiCYVDx8g7PRMRp1NtcbkoaYpw9BbwmgDwfTfjnvfOmjzySZAJlb4
-	rtWH4/XOtuyzxqgqMyHa0yWm0/PDfJQunj8VZM6pgbzdT1cR2C/w+WrC4qpFhX0oy5M3z+NcEiC
-	7+v3hEtk5XhuibFiOtN6p9t9BrZ0HNPo+yD0yIgWvCkGIe0e+kni3ww8hGuwYDfHOfKbo8iyVrM
-	iLfx8HkKDvTU+CmVBuY6MX52l5I4iOI0zk6m5krYCIz4p/tFwv9ogRAbVSZqy+JbYu8wvML5Tff
-	lTdrzWluJeN1XPwVquIGwzcWzSV/CIQtT5FaNGomVKfP2ARtLi5iSnpnl3Nxie+JDvHAHA/TU82
-	wSwbnlGW/j4O3nDCG0V5ypZ9gVK1s1E37CtOrLWxfJwlo4/Zl6hymvrsCgzmDF0UUJar0sNarvO
-	t3L/iAGS9LzlrpncpDlf9NeAbrUPeq5K+dEC7fnB9rtbE2hA1bGNGmgh0FuWWV7BhDvbj0vbEKn
-	w20o/bKEsOFIdeyh9lJkkhoEIPWoNgY8g+kLvU5380rcyws7GbEAJ9DEt7ey8cf0c9oRhoYVBNL
-	4+dpkgRSgaMnyHPnUFe70ymuc2A==
-X-Received: by 2002:a05:622a:452:b0:536:72b4:b84a with SMTP id d75a77b69052e-56050a34fe9mr45828761cf.42.1797534669661;
-        Thu, 17 Dec 2026 11:11:09 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e09d058sm51741381cf.12.2026.12.17.11.11.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 11:11:08 -0800 (PST)
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: "Michael S . Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
-Cc: kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] vhost-vdpa: fix 32-bit truncation in vhost_vdpa_va_map()
-Date: Thu, 17 Dec 2026 22:11:06 +0300
-Message-ID: <20261217191106.18-1-ndokutovich@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        bh=vDp8YMuL/6zsqyqbqh8yyTGYdH6QA+FoQPTlJW8bip0=;
+        b=LH6/3+BAsYJyKjSFnBvdoPORgJmsY7rjVRc9xt2+hUfEwPpodtpqmNTgTfh34W4mEz
+         XHN0i/D/n4P21whSmI8zc6HBC3NabHAuG5XCBmOI2zR4icUcGIjsRouwZC7nDbJHx7Je
+         LYWbWPhsMPEE8jZojXsROKkOBnnq7rDmoXA2vRWrGSu6xVv9R1qXX2gJTpVYY+8x+3N1
+         hVx4E+eJ7OO7VP1DngCPQB1REu00PRsxiDoYXbsTcYdLgZjEKAkFWf92woUI9k2J9Fdi
+         3hnT4+d6DsSdtcRxhmmhAueHmGXW3UZS18VvX0Mq6gqXlhXxh4rAHAt28qtheuKNXQPg
+         bi+A==
+X-Gm-Message-State: AB4q+uGUDXT4DlJHQj/IuBUKwHZ4vVAvbghYSKF9sNdXNbKuAnw6Kl2F
+	FRqUEXkmOtywMXlTsH0G6VtXQODWjR6loVA5JroBwk3pbYzAP/Iz6vlXC7ef5g==
+X-Gm-Gg: AZFdTZejW+ime5aVOZukfqRPVcaR2l13RsqTHj0Ua5QuG3W4lRsk5sTvzOEO9U0pxM3
+	HHP1IjyVzpXviaBsXBzQZ1Sr48m75tRIK3qkk3pz/FMX7KjKQEgdXc07ONLs440CrvizcWb5ngM
+	M/nx6GeLJuXUwe95n8vZwi4y9THbSH3PPOQgODukJ4/MpYltBh+Nex3SvBXBKYWmT+fNb9yWbga
+	CGIyJ+HPT/Zk+6d0O4lphVF0rZr2S6Vbh33Z83Z92RSAwe2rxoctRJJ4DC/d/sxAVEcd8RLwVCp
+	isR43nctRAk5D2cEGQIPJzWq/9a+q4MbaVu0oJK8fXasAqAfAaOTGKUaHhbq6rH1HWCnI745IwO
+	gHB34IDGdb0L5AZr4k8L5iqBjsc8DYKWiP2hm6v0s3FCweriDxpHOIpOrs4c/ahRCMpVjDyKNoB
+	xBFTHQoEgCmLmbTcg5zUEz+N7qjDVPAebaykU3DsSFWYVulkIXJraPlTmdabK6fPAWZfmZ0BeTW
+	XrNWygfElu+FYg0dAbfRXy31C8JzLkxbaB0jHkLIqXX5B4w0Z21PR5ptJFTKNJaTbCUt8Il032O
+	nvDlGkNIAd459QIltPqOTnU1zmYJc/qDsnRidHKTRqMLzaZsoygUMOyxsV73NQMhpBJhsIyyNTM
+	WpaS6OKZGG03FJS1H6TrMoSYTIoSHFmn3m7Su2uoV3mw=
+X-Received: by 2002:a05:701a:cb9c:10b0:191:a5b2:ef4a with SMTP id a92af1059eb24-1bc0c200d7emr2421855c88.28.1797534775403;
+        Thu, 17 Dec 2026 11:12:55 -0800 (PST)
+Received: from ?IPV6:2601:646:a101:439d:1083:41d5:7d94:8824? ([2601:646:a101:439d:1083:41d5:7d94:8824])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm19616040c88.1.2026.12.17.11.12.54
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 11:12:55 -0800 (PST)
+Message-ID: <0e4fa3b5-34b2-4bcf-b872-8ca2c6a5dcc0@gmail.com>
+Date: Thu, 17 Dec 2026 11:12:53 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,44 +91,70 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v3 09/11] selftests: drv-net: tc_flower_police:
+ Test policing across reconfiguration
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
+ juanlu@fastmail.com, bobbyeshleman@meta.com, dw@davidwei.uk,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261215234136.574254-10-mohsin.bashr@gmail.com>
+ <179751861251.3147.4921095422360279164@kernel.org>
+Content-Language: en-US
+From: Mohsin Bashir <mohsin.bashr@gmail.com>
+In-Reply-To: <179751861251.3147.4921095422360279164@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-vhost_vdpa_va_map() computes the file offset of a mapped virtual address
-as:
 
-    offset = (vma->vm_pgoff << PAGE_SHIFT) + uaddr - vma->vm_start;
+> [Severity: Medium]
+> Will this ksft_eq() give a false failure on drivers that round the
+> requested ring size up to a descriptor multiple?
+> 
+> The cur // 2 fallback ignores any step the hardware needs. Some drivers
+> accept a request that isn't aligned, round it up, and return success, so
+> the KsftXfailEx path above never runs. For example:
+> 
+> drivers/net/ethernet/intel/i40e/i40e_ethtool.c:i40e_set_ringparam() {
+>      ...
+> 	new_rx_count = ALIGN(ring->rx_pending, I40E_REQ_DESCRIPTOR_MULTIPLE);
+>      ...
+> }
+> 
+> drivers/net/ethernet/intel/ice/ice_ethtool.c:ice_set_ringparam() {
+>      ...
+> 	new_rx_cnt = ALIGN(ring->rx_pending, ICE_REQ_DESC_MULTIPLE);
+> 	if (new_rx_cnt != ring->rx_pending)
+> 		netdev_info(netdev, "Requested Rx descriptor count rounded up to %d\n",
+>      ...
+> }
+> 
+> Both multiples are 32.
+> 
+> Take an XL710 or E810 port with the RX ring set to the maximum of 8160.
+> Doubling would go over rx-max, so the test asks for 4080. The driver
+> programs 4096 and returns 0. rings_get() then reports 4096, and
+> ksft_eq(4096, 4080) fails before any policing traffic is sent. E830 does
+> the same thing: its max is 8096, the test asks for 4048, and the driver
+> programs 4064.
+> 
+> In general, any ring size above rx-max / 2 that is an odd multiple of 32
+> hits this. The result is a FAIL unrelated to police offload, and the check
+> that the policer survives the resize never runs.
+> 
+> Could the test compare against the size the device reports after the set,
+> or pick a new size that is still aligned?
+> 
+>> +    got = _iperf3(cfg, dst, OFFERED_MBIT)
+>> +    _check_rate(got, RATE_MBIT, "after ring resize")
+> 
+> [ ... ]
+> 
 
-The shift is performed in unsigned long before being widened to u64
-when added to uaddr.  On 32-bit kernels, a VMA mapped at a file offset
-at or above 4 GiB therefore produces a truncated map_file->offset.
-VDUSE exposes this offset through VDUSE_IOTLB_GET_FD and
-VDUSE_IOTLB_GET_FD2, and the vDPA backend uses it to locate the file
-mapping backing an IOVA; the caller can therefore access the wrong part
-of the file.
+As replied on v1, this follows ring_reconfig.py, which also checks the 
+exact ring size it set.
 
-Cast vma->vm_pgoff to u64 before shifting.
-
-Fixes: d8945ec41120 ("vdpa: Support transferring virtual addressing during DMA mapping")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
----
- drivers/vhost/vdpa.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
-index ac67e7eef7b1..ab35a3330bbb 100644
---- a/drivers/vhost/vdpa.c
-+++ b/drivers/vhost/vdpa.c
-@@ -1167,7 +1167,8 @@ static int vhost_vdpa_va_map(struct vhost_vdpa *v,
- 			ret = -ENOMEM;
- 			break;
- 		}
--		offset = (vma->vm_pgoff << PAGE_SHIFT) + uaddr - vma->vm_start;
-+		offset = ((u64)vma->vm_pgoff << PAGE_SHIFT) +
-+			 (uaddr - vma->vm_start);
- 		map_file->offset = offset;
- 		map_file->file = get_file(vma->vm_file);
- 		ret = vhost_vdpa_map(v, iotlb, map_iova, map_size, uaddr,
--- 
-2.43.0
-
+Furthermore, the halving path is only taken when the ring is already 
+above half of rx-max. For i40e and ice, the default sizes are powers of 
+two, so doubling them stays aligned.
