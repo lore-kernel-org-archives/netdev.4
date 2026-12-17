@@ -1,97 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499941;
-	b=uHgtv5ZX/bKkxCCNKLcGvooB7fC/8P8Xh7ojnPrX8rSlBraRga8OYgPbhocxj3LSBMrg
-	 WIPrkBDtbtW+/1SX1STnxPntjF1vONJHKy/9FcRH5jCS9csrsJfQsx9Exu9QlDeBgsibp
-	 wZdYE7TrCogH9YEKHV2Qo3zqnnVFJ39H7F2g2vavM8yyJ9Cv+2/DMtI6eyOX1etLSdmjw
-	 w1sfqZGiNF3kszYEEgHKJRC+d12MoEQ16YvsZzturJ42SYObM1WmimH5AqWpFgQDO/lp3
-	 +YncXsZeC29U3osr9N5K7MVOVfZ3jmNX3FdD1jgZQGLD56+54/NLX0fV2QtsBYRRy3g==
+	t=1797499947;
+	b=LyYQHQvnHm0HFb86ls/f2sPNCyed8Q5uOQeoj6kz1ckW0OXGkTBrV9EU92UwUWHtDCkE
+	 dTdHp+C7+mDdRNHyhRj7aTuwrucalw3YBIWAswagGYKOYsakeQCAJjCMHinHBI36pF4QA
+	 GxtniQj7PwotT89tPT0xHu9Jo7CAsRtPxZLdCVtVAOO2bPKTqPTKnPG+21B9z+eGX6vJp
+	 DurT3UsX77NF/TNEwYEL2+d57wq5jVnoji/MJcLf5D35NzwZI0N1vFMsWBgh40p6sM59G
+	 j8mtrKUtS501eidBD4h+uHWv438UsDMMtnmZH8HQCm7T4omlUMzuKqR1+uRv+g94u7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499941;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=22cfEbJDQy8EVH0O1Buh4nf3oNb8t7eOvLP0gOApXGM=;
-	b=Jhwvlzkt/vFsVYuPwP6or02IoTCcno/qLcVeLdwl0YJLl09h069T+MyNFjWDa0dIw70u
-	 PCDr7rq425hsgZc7ByfNjo7BnwORZP++itDftV0Jun/LzIFKBgBkhT67frF+CBL9lgMUX
-	 1Z8zi503RbPP1qi+hFlewpNWkN5h0rZBW+PW8eyQ6+CZOHGPCFkvqSTFvufsKkrecr5l9
-	 0vPoR0tvsKHOHxyhlsdofjuXnLwKEU1UfpZYfXT2G7WV3k2ngB79fbNdKYtZO66fjD7Ri
-	 VnCARfDBT7zcqbOBlgfeuVOwpv0yEJQrCzbh48hL3aUaRjCjAu9wbjP+Af1QnpG+zGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499947;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=BLS7ndDYGe1KkYAIevtaZyVHtwu4+QVXxASFranYlcI=;
+	b=rGXKviPj2RQ1VnlSVvZtLL7SBa6uJWo3nGl1YwDzr+RcV4bDAECHCSZ/zEcpekWWrqvd
+	 55HchJK+VsSfoxOvwesmHfF+Vn/3tLOObDiKzbd3hU3CpEAK5sLvRLSPCa7H/QSsIHwC4
+	 XnqqvxEP5/LsU04ocE4GPFTfcAle1bZXoZnn86yMHGvuVC1uG8WEPz4E/IVR/TscYvc5k
+	 fJODnA3sjlDZnlQl9btuySGE4FdsO8FfaPGnAEDN7BV0PJzmOKgg7DQfs83Az8+sA1gpl
+	 uXh5zf12v16fFALOssYWOXISIWQGY8VFsLqkTwzLR2IUczui+oPBkFwHtx4Jt4PsjJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=presceralabs.ai;
-	spf=pass smtp.mailfrom=presceralabs.ai;
-	dkim=pass header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=XhqWYAmq;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lZALG5sT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A12F606A32C
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:32:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A12F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=presceralabs.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=presceralabs.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5860D606A32E;
+	Thu, 17 Dec 2026 09:32:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=XhqWYAmq
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f533bc59c2so3559095ad.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 01:32:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=presceralabs.ai; s=google; t=1797499940; x=1798104740; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=22cfEbJDQy8EVH0O1Buh4nf3oNb8t7eOvLP0gOApXGM=;
-        b=XhqWYAmqkjJb+ei5O+kjARLU62FTlb4wcySlCDE2fm+arKEXmFKmnuwVagFsa73qUQ
-         ccrIHKkeYeN6qyJFN7cqSqwm4KC3VYFtFUYcUWdrc/ulzcgAM0rhQPNotDMK6A5EN/O5
-         edE5e5naGWxBU0tRZYYkGkf7hJJIcw9lz3Gxwec4DhpP5RSQKtrKn/8FV24AyuIHMlA7
-         N3GMoJK5fcZZh63Yie8LyX8RVtuVSuqySSDVHwxQX+5FbNOR0awX7xOBLP4y5EFKDcaG
-         6PfVdgA3sCEIE8/DAbQXEZ4r2yLF1Q0JKmlbIw5haPYQPV7VSDaNbSmvzQvZobymHF8t
-         pWSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797499940; x=1798104740;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=22cfEbJDQy8EVH0O1Buh4nf3oNb8t7eOvLP0gOApXGM=;
-        b=N/hlAu0+6y+K8Lo27Ti3q3/i582aX8n1FyJO1ydRmIHx5yvya3aOrqmpKhbo00A3R2
-         hGIP2Z3KeQIZ7uFQ2Avq2/fuQdRSXZt3JvxTlMuLaexPvx0rdvlxuALsd9S9Zg0A0vdF
-         LkA+42A3ll3DvfUWw3B5Ab6V/X6d2y1FR/8sralhPlgVimnen0Isg4eDmG/rHzkJjYiG
-         24Lham3SEvIBymjf2dv8UItQ9uKL27dqswh/zZm+1lf+aJ+wfZ7yR5IxXkTlWRDVuQwt
-         3vce9CbvFOSBi55LWXtufsLNz0OYonb/q8xSwvr1pRcnzYwMFVpj0lama3/Ma38qq81B
-         aidQ==
-X-Forwarded-Encrypted: i=1; AL+hErGwJY9jXFiFQ8mUIKfJudWpzSjGBKUVqb1fu6SrVK0TfGJXdH5HTF7EolKs7NVl+GOEGlVS8bk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFNYWHbfVYMnhol6CG9SKmruRDcWpq3Fxi0qu2NDt723lOkGQLp
-	qrnMxtRmpBeaywEMBym13XHdtla0VgTlPjnT0jh80MiMWbPiXtDIx1DWJ6Johi4xN7PV
-X-Gm-Gg: AZFdTZdcmET9UeHwHNjfYL6dhDaUymchwcOV4YKaTGYrg2r8eloJiJPcGbPDVbp8RhK
-	7jfLGkYXzKFxWYiQiKYPp8TNrasIygzvC9/W7UyFkSWzbPZaazQ4n7z/+Zsk7ZaRkpfk5EIBErX
-	qCgRQHk9Fne4YntdvFXsdlkYRVCVUh9HbMOl5PongpVe3M+n2iA5uPIr6EZcy78P07SM71aPgLW
-	XQp5LxaDlsf+G3mFggEkVfmSPufWgOrJeW0UCtLQAlQap1SKB6dFWBBLEj0YLU24Bgn+f2J/1lj
-	UBZScdqjiz+g4Kd7wK3MZKrXd3s24gmQKeXxmsZszCay3py6cDyzu/Ah6VghT4HdD7nwqyGH+vh
-	RL8r19oSLmrs4Z86nJVc2uSHEAQU1SPTzgu3sA4Dn9bg83Ltk8UH1h0aIdOW5gCMI1YbYNswYsO
-	T/YkRCQ4dptvZ1LKIDm7sSd3pRXA+oBq8ycvUaWgxUJyhLlvQY2qFFm/BLWae/XRmMHSDhW/Z5Y
-	cohxsQbAxygALZUh++NCGItiD7WDvpHm8v6A8NmT0+n+15JOIrYQyMeJfDfyfCcunBLDvnYQM5o
-	8JOC/scNDGnaJr4uE9Legx+lhiFDF1mfuokTVOPeijTBOw==
-X-Received: by 2002:a17:902:dad0:b0:2ef:d46a:aa2b with SMTP id d9443c01a7336-2f548b4fc24mr11578215ad.38.1797499940440;
-        Thu, 17 Dec 2026 01:32:20 -0800 (PST)
-Received: from sparc01 ([106.51.126.61])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5339e13e1sm31688705ad.25.2026.12.17.01.32.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:32:20 -0800 (PST)
-From: Piyus Kedia <piyus@presceralabs.ai>
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	netdev@vger.kernel.org
-Cc: Simon Horman <horms@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>,
-	Sabrina Dubroca <sd@queasysnail.net>
-Subject: [PATCH net] net: fix KASAN out-of-bounds read of alloc_skb_for_msg() headers
-Date: Thu, 17 Dec 2026 09:32:04 +0000
-Message-ID: <20261217093204.1095823-1-piyus@presceralabs.ai>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lZALG5sT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B91581F01565;
+	Thu, 17 Dec 2026 09:32:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797499947;
+	bh=BLS7ndDYGe1KkYAIevtaZyVHtwu4+QVXxASFranYlcI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=lZALG5sTXlMPqrsOLS/yaty2jriR/LTyg3IdEkV8qdFkn4YJsyZPlWwfF0XkAqown
+	 3BuqkKcgoaRM8yFRhzGBYmukCsSNovqcKKm3Ctw4txJpl7hhyvL1ZjXInR40k254q1
+	 4K+LX6Un3wdbHsq1NRjZUakrIvF5dJwVngztyjcetUsoSlAbkC9Sis9dDAGkngYMPF
+	 0VkLqgYxFGQYCCxiRVpQovc29HbEmnVWG/FMpk6PmFRQ2CMDLDlkJAVa5O8of+K+WD
+	 fV8gUItx7obJYR2SXH12dgk9enR2mry/4PvgNBX8BfX7bvlb1a14WcjNdvfaUzJLfY
+	 oSX81bSpC0wRw==
+Subject:
+ Re: [PATCH net] ixgbe: ptp: init timecounter before registering the clock
+From: netdev-bot+sashiko@kernel.org
+To: yuanfuxie@stu.pku.edu.cn
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ richardcochran@gmail.com, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, kuba@kernel.org
+Date: Thu, 17 Dec 2026 09:32:26 +0000
+Message-ID: <179749994630.3147.11476540256875660831@kernel.org>
+In-Reply-To: <20261214082939.2497544-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261214082939.2497544-1-yuanfuxie@stu.pku.edu.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,86 +64,156 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-When a stream message starts in an skb that has a frag_list, such as a
-TCP segment reassembled from IP fragments, strparser wraps that skb in
-a new empty one from alloc_skb_for_msg().  __copy_skb_header() gives
-the wrapper the header offsets of the first skb, but they are offsets
-from skb->head, and the wrapper's head does not hold those headers.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-espintcp then pulls the message into the wrapper and hands it to
-xfrm4_rcv_encap(), so the "IPv4 header" that xfrm finds there is
-stream data from the TCP peer.  It is used for the SA lookup, and when
-its ihl is larger than the room before skb->data, esp_input_done2()
-wraps the transport header and xfrm4_transport_input() calls memmove()
-with a length of -65476:
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-  BUG: KASAN: out-of-bounds in xfrm_input+0x3035/0x4090
-  Read of size 18446744073709486140 at addr ff1100004c414d10
-   xfrm4_transport_input (net/xfrm/xfrm_input.c:401)
-   xfrm_input (net/xfrm/xfrm_input.c:705)
-   xfrm4_rcv_encap (net/ipv4/xfrm4_protocol.c:84)
-   handle_esp (net/xfrm/espintcp.c:56)
-   strp_recv (net/strparser/strparser.c:301)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-A user in a user namespace can trigger this over loopback.  Without
-KASAN the memmove() overwrites the memory after the skb until it
-faults, and the machine goes down.
+- [Medium] When the PHC is re-created, ixgbe_ptp_create_clock() now
+  programs the hardware from the previous session's timestamp config and…
+- [Low] Stale comment: in ixgbe_ptp_create_clock() the early-return
+  branch is still commented '/* do nothing if we already have a clock…
+- [Low] If ptp_clock_register() fails, the PTP hardware may already be
+  timestamping with nothing maintaining it.
 
-Copy the first skb's headroom into the wrapper, so that the copied offsets
-lead to the same headers.  ESP-in-TCP messages that start in such an skb
-are then also decrypted with their real addresses; today they are dropped.
+--
 
-Fix it here rather than in espintcp, which cannot tell the wrapper from
-strparser's usual clone of the first skb.  The other strparser users,
-KCM, sockmap and ovpn, do not read these headers; for them the copy is
-a small cost, paid only when a message starts in such an skb.
+ixgbe: ptp: init timecounter before registering the clock
 
-This was found with syzkaller driven by an AI agent; the fix and this
-changelog were drafted with Claude Code and reviewed and tested by us.
+This patch moves the ixgbe_ptp_reset() and INIT_WORK() calls ahead of
+ptp_clock_register(), so adapter->hw_cc and adapter->hw_tc are set up
+before /dev/ptpN becomes visible. ixgbe_ptp_create_clock() now calls
+ixgbe_ptp_reset() on both the clock reuse path and the new clock path.
 
-Fixes: e27cca96cd68 ("xfrm: add espintcp (RFC 8229)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@presceralabs.ai>
----
-Tested with KASAN on net/main 57f37cc793dc and Linus' master
-db76e4b3b62c: our fuzzer's program (IP-fragmented TCP over loopback, a
-fake IPv4 header with ihl 15 in an IKE message ahead of the ESP one)
-reported in 14 of 14 runs before the fix, 4 as uid 65534 with no
-capabilities, and in none of 22 after.  A message that fits in one
-segment is decrypted on both kernels.  Reproducer available on request.
+> diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c
+> index 6885d2343c483..43f2ced4031d0 100644
+> --- a/drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c
+> +++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c
+> @@ -1375,8 +1375,10 @@ static long ixgbe_ptp_create_clock(struct ixgbe_adapter *adapter)
+>  	long err;
+>  
+>  	/* do nothing if we already have a clock device */
+> -	if (!IS_ERR_OR_NULL(adapter->ptp_clock))
+> +	if (!IS_ERR_OR_NULL(adapter->ptp_clock)) {
+> +		ixgbe_ptp_reset(adapter);
+>  		return 0;
+> +	}
 
- net/core/skbuff.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+[Severity: Low]
+This isn't a bug, but the "do nothing if we already have a clock device"
+comment above this branch no longer matches the code. The branch now does
+a full ixgbe_ptp_reset().
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 8ac7ad1378a1..9891b22769d0 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -1642,12 +1642,20 @@ static struct sk_buff *__skb_clone(struct sk_buff *n, struct sk_buff *skb)
-  */
- struct sk_buff *alloc_skb_for_msg(struct sk_buff *first)
- {
-+	unsigned int headroom = skb_headroom(first);
- 	struct sk_buff *n;
- 
--	n = alloc_skb(0, GFP_ATOMIC);
-+	n = alloc_skb(headroom, GFP_ATOMIC);
- 	if (!n)
- 		return NULL;
- 
-+	/* __copy_skb_header() copies the header offsets of @first, which
-+	 * point into its headroom.  Copy the headroom as well, so that the
-+	 * offsets still lead to its headers.
-+	 */
-+	skb_reserve(n, headroom);
-+	memcpy(n->head, first->head, headroom);
-+
- 	n->len = first->len;
- 	n->data_len = first->len;
- 	n->truesize = first->truesize;
+The kernel-doc for ixgbe_ptp_create_clock() still describes only the setup
+of the entry point table and the clock device.
+
+The kernel-doc for ixgbe_ptp_init() still says:
+
+  If PTP support has already been loaded it simply calls the
+  cyclecounter init routine and exits.
+
+That work now happens inside ixgbe_ptp_create_clock().
+
+Should these comments be updated as well?
+
+[ ... ]
+
+> @@ -1436,6 +1438,8 @@ static long ixgbe_ptp_create_clock(struct ixgbe_adapter *adapter)
+>  		return -EOPNOTSUPP;
+>  	}
+>  
+> +	ixgbe_ptp_reset(adapter);
+> +
+
+[Severity: Medium]
+Can this program the hardware from a stale timestamp config?
+
+ixgbe_ptp_reset() starts with:
+
+	ixgbe_ptp_set_timestamp_mode(adapter, &adapter->tstamp_config);
+
+The defaults are only applied later in ixgbe_ptp_create_clock(), after
+registration:
+
+	adapter->tstamp_config.rx_filter = HWTSTAMP_FILTER_NONE;
+	adapter->tstamp_config.tx_type = HWTSTAMP_TX_OFF;
+
+Consider this sequence:
+
+  ndo_hwtstamp_set()            /* user enables RX/TX timestamping */
+  ixgbe_close()
+    ixgbe_ptp_stop()            /* ptp_clock = NULL, tstamp_config kept */
+  ixgbe_open()
+    ixgbe_ptp_init()
+      ixgbe_ptp_create_clock()
+        ixgbe_ptp_reset()
+          ixgbe_ptp_set_timestamp_mode()  /* programs the old config */
+        ptp_clock_register()
+        tstamp_config set to HWTSTAMP_FILTER_NONE / HWTSTAMP_TX_OFF
+
+ixgbe_ptp_set_timestamp_mode() writes ETQF, TSYNCTXCTL, TSYNCRXCTL and
+RXMTRL from the old config. It also sets adapter->flags, including
+IXGBE_FLAG_RX_HWTSTAMP_ENABLED, plus IXGBE_FLAG_RX_HWTSTAMP_IN_REGISTER on
+82599/X540. Nothing reprograms the hardware after tstamp_config is reset.
+
+After that, ixgbe_ptp_hwtstamp_get() reports timestamping as disabled.
+However, ixgbe_process_skb_fields() still sees
+IXGBE_FLAG_RX_HWTSTAMP_ENABLED and keeps timestamping RX packets.
+
+On X550/E610 with HWTSTAMP_FILTER_ALL, that means every packet is
+converted under tmreg_lock. TSYNCTXCTL also stays enabled, while the TX
+path treats TX timestamping as off.
+
+Before this patch, the config was reset first and then programmed by the
+ixgbe_ptp_reset() call in ixgbe_ptp_init(). So each re-creation disabled
+timestamping in hardware, which is what the "set default timestamp mode
+to disabled here" comment describes. The same close/open path is also
+reached from ixgbe_setup_tc().
+
+Would it work to apply the defaults before this ixgbe_ptp_reset() call on
+the create path? Another option is to split the timecounter init out of
+ixgbe_ptp_reset().
+
+>  	adapter->ptp_clock = ptp_clock_register(&adapter->ptp_caps,
+>  						&adapter->pdev->dev);
+>  	if (IS_ERR(adapter->ptp_clock)) {
+
+[Severity: Low]
+What state is the hardware left in if ptp_clock_register() fails here?
+
+By this point ixgbe_ptp_reset() has already programmed the PTP hardware
+from tstamp_config. The error return skips the defaults. Then
+ixgbe_ptp_init() returns before setting __IXGBE_PTP_RUNNING:
+
+	if (ixgbe_ptp_create_clock(adapter))
+		return;
+
+Suppose tstamp_config still holds an enabled setting from an earlier
+session, as in the close/open sequence above. Then RX timestamping stays
+enabled in TSYNCRXCTL/ETQF, and IXGBE_FLAG_RX_HWTSTAMP_ENABLED stays set.
+
+With __IXGBE_PTP_RUNNING clear, ixgbe_service_task() skips
+ixgbe_ptp_overflow_check() and ixgbe_ptp_rx_hang(). ixgbe_reset() also
+does not re-apply the PTP state.
+
+RX timestamps would keep being converted through hw_tc with no overflow
+tracking. On 82599/X540, a latched RXSTMPL/H for a dropped packet would
+never be released, so RX timestamping would stop.
+
+Before this patch, a registration failure returned before any PTP
+hardware programming. Userspace could already reach a similar state by
+calling ndo_hwtstamp_set() after a failed registration, but this patch
+adds an automatic path into it.
+
+Applying the defaults before ixgbe_ptp_reset(), as suggested above, would
+also cover this case.
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214082939.2497544-1-yuanfuxie%40stu.pku.edu.cn
