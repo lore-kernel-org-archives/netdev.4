@@ -1,108 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516269;
-	b=vDCf3RNQloTb4A843R+6wtCpNT790u41Nt38ifNmdlYAT03Wy/k/fENPoyxG51gXYH7L
-	 rqTxBq5aqjfg9ZfaS+IHlcdlQTBjTt8l3XrCKptUqLiWeMtgroMqdnjlnf7uuRZTaxVKb
-	 MibZ3s2R0BJSkhVT7Spr+kl/YwaZms1GaR7MHshrKAsZitaXb2bAJHXxl4zFbdV2zwhPl
-	 33W+fhlEOIBWj3pdRZFw1fVoX/eUyI7ZAhlILzTXvtxGcow8Zv70ohXwKGDJxm0oNoHYa
-	 4roXgBzZ8SiuEsAfeCGh4ZZkIAgrs4lYHe0njjbg4bcfNUmZ7H1wmwvgtUALeNRto/g==
+	t=1797516681;
+	b=zdmWtM/eIFmFZDifuLR7u6syDH1xzA4bOdapewG70xluUWh3Is7TXodSyBL0D2BpkFXj
+	 FWSGbzBX5g+YyZVkxDezEJNNQrvTovdSfWzC8oB9hOE9mdVB7R08l6QRhLPAMAnfnLDXB
+	 lLm960PD5G1cuEjn04Gx95sKurah9CsIJc8589CllEfjrl56G1C78EKbhtuvdqzuvUlNQ
+	 HxjY3Gkn4xiqiyXpja21WDCxfFG3xdHN6MajNiaqYltpAfGLXvtyNzq/QgBc4ffus22gH
+	 OV0f60CW7J6ZqfSO9Fw1BQ488rh8DlpSTRP3wvL1MY/1twoHBflLeTGspZBChxV9NNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516269;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516681;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=LEzBgLBYLib7FOMmlT70Vibz8XCXa1QcjKFG8xSzf/c=;
-	b=jtEA0dwJl9mHRsrJ4JL91VGWgntx5Kq+lwYH7/IU0qw8WRVWRMmGBS1psTGw6d5SOgMd
-	 ahsyMKsBA31lIZ/SL/3cdMT91QV8lV9hXRvBN7zIgmPdt6Ip8bBGiRqENmfuAe0IVh6/F
-	 /cMalTGaFKdte0HoLAWHPrGiBDGeiltU3m/CgUDIULZ1BY7OTv48l0AodMabi6N+8BryX
-	 tHvtY0K91FkQCXwqzPpUHryscDGf14rGJLOdGQDoGJb916ywqMGgRGSayq76jLNJL2zGD
-	 4OdPVlqe+9j5cr1iaiIIHW79uFA3JsB2I3Wu8JuolmRxWS9VV3RN1do1BHT9MBYcLlg==
+	bh=Z5Z5eQKFt3fE400nSYeC9foLLnOb2S2xzk60NWHhOJ0=;
+	b=m7Qm+/07WaTUevJak46RvJSTP1zVuZMRuXepJt7IA//W6qotLYul1wQZo4gxUjqJB+hs
+	 Um5wRJcQCShaR1beDO82qsoA8iR5VPBIH7MeG/xL6pxroaEEipwSyVGFWg8/XEMY14elg
+	 KFQ0z35M40mF4zivjXv4nZ6ZfciIplI6DOmio0for/uelbK1qn2NXtUME8tf6Rtv+pyts
+	 FCGmkJGVUp6QA8y274K4Hy6DQrI0ugAmT9kJQVGkeT3LFoQINVG19Qx1ddnC19hFERVML
+	 6KX/TAk32cPmYEJ9fdmRSDUqCjNKdLRSDbHnHkCxbvRo2DDE00+QHY3LdEvgq8q5kMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MMbtat4g;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=gbUP5LQw;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=ya.ru;
+	spf=pass smtp.mailfrom=ya.ru;
+	dkim=pass header.d=ya.ru header.i=@ya.ru header.a=rsa-sha256 header.s=mail header.b=kkvXMeg4;
+	arc=none smtp.remote-ip=93.77.172.89
+Received: from forward504e.mail.yandex.net (forward504e.mail.yandex.net [93.77.172.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E42606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 14:04:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E42606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09ECB606A339;
+	Thu, 17 Dec 2026 14:11:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09ECB606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ya.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ya.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MMbtat4g;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=gbUP5LQw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797516267;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LEzBgLBYLib7FOMmlT70Vibz8XCXa1QcjKFG8xSzf/c=;
-	b=MMbtat4g5BIopSeglkUBPysY2gHmEOCSW9qyVbfS0r0Jgz/UsiJsBr5eKsWm+wwE0Sp/5b
-	eND30zXVDLVI86YWdRByzesIYPkuRfUVJq2WpcCF4m3I409XTEEGRvE+7d/bLScsgoERR2
-	1eKyfWj0pBrYvU60zC3lxOpHFb5wcAk=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-577-aP6HkEjGP7WxSQ2A0Oj1vA-1; Thu, 17 Dec 2026 14:04:25 +0000
-X-MC-Unique: aP6HkEjGP7WxSQ2A0Oj1vA-1
-X-Mimecast-MFC-AGG-ID: aP6HkEjGP7WxSQ2A0Oj1vA_1797516264
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4dddb4066baso842097f8f.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 06:04:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797516264; x=1798121064; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LEzBgLBYLib7FOMmlT70Vibz8XCXa1QcjKFG8xSzf/c=;
-        b=gbUP5LQw+gfePK7Xt6vZiJ+i4ZQXjht4BKwdX/EZRUmn9gjg6EneC7N5LM9+/IGBxx
-         nT8dNtNR8dyF0R+IqIXDd6n0CriOkXQj3XtyoKcqtkHSG3nRguf3r1piMUDEiBNIgyJn
-         t66GRTdUkVLoyPC3OUQYBkRQ20XhtjPL9kG0tQfjXoQam20yE+YKd1lDOH+PfPjzOz+i
-         NoeVlRtfBwShu/pXHJw9BJt3TxAgp8kJWMH+GSTkE7rbj1WTOZTKx1FUUoag0blZZJz3
-         CWzsmnpJ9soYbImQrU8lmPF5psgj+6NKv7Hn8wVQWpBVRE53lRUS0UCeW6wJfMsHq3PA
-         MZ/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797516264; x=1798121064;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LEzBgLBYLib7FOMmlT70Vibz8XCXa1QcjKFG8xSzf/c=;
-        b=udzKI9Ejp3c0YcJotRtsjkMNCQnKWxLOF2+xvvy36jF7ZDoWtwwD3HC3iQoB+LtSzN
-         XR87yTKuzWnt677RPhHYCdHmpUNIk4wJMAaLnSinUNR+s/mD1Wrf0UkHrjNpJmNeI1aD
-         nYz0UtCyZJDAs5mvps6vqX+qeghs1Jtgy00XRBPOSPgxj+J4EGe2erwRp418Df4ouFsp
-         1iri4BFbwtZLFmXWaqhiaIb8sNH/bjAKPJ2OrCpqNi6rajM1GKTVYIzbhRLSsGvj45R5
-         BTi3NRHCHlcL4/6CdBNgA36LJORt2aCQXgMhCycwtkx6SqZ6Iist3b4YohABJ47ZkoIl
-         fL8g==
-X-Forwarded-Encrypted: i=1; AL+hErHB5kMRrxOmXTpnttZiCZxH7lUbNvUtez3ixcvmjT7PrSB3/0+aL4UJAfdc+k5NA60RIKjYPXs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGKneOM7lUx5AFUdBdxf1Nd2gaoenBomMeTZkjccrRMspCF69Au
-	O1omYkCJxFrMzS58gGud8waiEIBpr9TfGH8D8bslNoEEAZ7p0XjdHQx59NmKsCWW4OEj19TAJqO
-	dQoscdU/UxGpTYXfPa2nI08BCaaz1+1n14ToFPYzMR7m5edvj9Z28+XZ/ScdnU17Lxg==
-X-Gm-Gg: AZFdTZcUv62hXMN465gHVV7qiNA9soXRms7AslP9ymw3gbus1QnJDz8pXKiDZ5IIk+D
-	A0K+ZGnXcVET1TJBUGEhWoiga2sNgr8CtKjBTe0HgWLx16kUyOwZ/wJzbRsSbrY2U1UniEF+f8P
-	t9DeJcN17jWvEOnmOUB972wZdX92oUnSoLOQshV/NlZB6BhE0ML44LhCpt1Wlt9AHDfIdsjNrW8
-	Qe5vEGspyp4w0BGf9uI0U4PGepd5yMf91akEXMYIj4Ab7AmLx3TWbyg3iWtHeej5PEWoiKb1Gh6
-	iyXs3U8O7R8J1bRaAPUyGoMsu+JMlKJc9kbB0LpoPxVLw85+Vsta4iTH5gTXVzfDII8GcIMWQY0
-	wjX1shoBvew2AjvZiuL4BXKdvGgDfT74+JDe8UNsRILEoQzyDDAq1FRPWlpYzVaW7xhaeyxDU+H
-	8yXpZViAW+uRXHTEGtIbpJ2EXDcX//co/zKaxqRUPwmIUSi0OPwV79FGM=
-X-Received: by 2002:a05:6000:e83:b0:4e9:e0df:4262 with SMTP id ffacd0b85a97d-4eb8483b286mr5935778f8f.16.1797516263982;
-        Thu, 17 Dec 2026 06:04:23 -0800 (PST)
-X-Received: by 2002:a05:6000:e83:b0:4e9:e0df:4262 with SMTP id ffacd0b85a97d-4eb8483b286mr5935720f8f.16.1797516263513;
-        Thu, 17 Dec 2026 06:04:23 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec982a2dcbsm2268922f8f.57.2026.12.17.06.04.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 06:04:23 -0800 (PST)
-Message-ID: <ba35ff52-1fb5-472c-99ca-d91f2e029a49@redhat.com>
-Date: Thu, 17 Dec 2026 15:04:21 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=ya.ru header.i=@ya.ru header.a=rsa-sha256 header.s=mail header.b=kkvXMeg4
+Received: from mail-nwsmtp-smtp-production-main-11 (mail-nwsmtp-smtp-production-main-11.yp-c.yandex.net)
+	by forward504e.mail.yandex.net (postfix) with ESMTPS id 4A503C03AE;
+	Thu, 17 Dec 2026 17:11:10 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-11 with ESMTPSA id 9BbHR93ewOs0-aUHcQgOY;
+	Thu, 17 Dec 2026 17:11:09 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ya.ru; s=mail;
+	t=1797516669; bh=Z5Z5eQKFt3fE400nSYeC9foLLnOb2S2xzk60NWHhOJ0=;
+	h=From:In-Reply-To:Cc:Date:References:To:Subject:Message-ID;
+	b=kkvXMeg4H7upciUR8LM1M405hqHu9hzuEwT882FhlpKUlGWi99ASQuoI8ZUPC3d3q
+	 AwMrySEShaN/YTOnVjkiiJLcUWy2XWzMpTG645trsWSRAzCTKhqA8uoLvALvn7OdM/
+	 qyWkqixFuuRSMSl17GmA2jW3tBlC33x/xrefA4VY=
+Authentication-Results: mail-nwsmtp-smtp-production-main-11; dkim=pass header.i=@ya.ru
+Message-ID: <9c83aad1-0c60-4d42-8f68-b7787ea1cf23@ya.ru>
+Date: Thu, 17 Dec 2026 17:11:09 +0300
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -113,74 +59,52 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: re-notify tx_queue_len when a qdisc resize is
- rolled back
-To: Jamal Hadi Salim <jhs@mojatatu.com>
-Cc: netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- willemb@google.com, horms@kernel.org, tariqt@nvidia.com, eranbe@nvidia.com,
- jiri@resnulli.us, adrianox@gmail.com, stable@vger.kernel.org
-References: <CORE-ATNO.v2.r0.20261209023921-1@mojatatu.com>
- <179714931335.3136.17764672995718412632@kernel.org>
- <39644d23-a985-4fbe-8746-51b4380374e5@redhat.com>
- <CAM0EoM=0POQh_NrWF7R4No_NSqR1r3XZqSz73OFYRavirQ59WQ@mail.gmail.com>
+Subject: Re: cdc_ncm doesn't detect link unless ethtool is run (ASIX AX88179B)
 Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <CAM0EoM=0POQh_NrWF7R4No_NSqR1r3XZqSz73OFYRavirQ59WQ@mail.gmail.com>
+To: Dmitry Sergeevich <desmitry@gmail.com>, Oliver Neukum <oneukum@suse.com>
+Cc: linux-usb@vger.kernel.org, netdev@vger.kernel.org
+References: <CAB6ZMDxrpiidWWaRKa4C1B5rOVJCR9b1oT0YjhB-=V-GCuoyow@mail.gmail.com>
+From: WGH <da-wgh@ya.ru>
+In-Reply-To: <CAB6ZMDxrpiidWWaRKa4C1B5rOVJCR9b1oT0YjhB-=V-GCuoyow@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On 12/17/26 14:25, Jamal Hadi Salim wrote:
-> On Thu, Dec 17, 2026 at 6:34 AM Paolo Abeni <pabeni@redhat.com> wrote:
->>
->> On 12/13/26 09:08, netdev-bot+sashiko@kernel.org wrote:
->>> Thank you for your contribution! Sashiko AI review found 2 potential
->>> issue(s) to consider.
->>>
->>> Critical: 0 · High: 0 · Medium: 1 · Low: 1
->>>
->>> If you believe none of the issues are legitimate, please reply to each
->>> issue of Medium severity or higher and explain why the AI is wrong.
->>> If any of them are legitimate and you plan to respin, please let patchwork
->>> know by including "pw-bot: cr" as a separate line at the end of your reply
->>> (one such reply per series is enough).
->>>
->>> - [Medium] The rollback notification in `netif_change_tx_queue_len()`
->>>     (net/core/dev.c:10237) ignores its return value.
->>> - [Low] The re-notification is added on the shared `err_rollback` label
->>>     in `netif_change_tx_queue_len()` (net/core/dev.c), so it fires on both…
->>
->> I think both the above should be addressed; the `low` one using separate
->> rollback labels, and the `mid` one adding the mentioned warn.
-> 
-> Not sure how the scripts missed this sashiko message.
-> 
-> The low is actually asking for a commit message change (unless i
-> missed something)?
+On 12/16/26 17:24, Dmitry Sergeevich wrote:
+> Hi,
+>
+> This is about the report from November 2025:
+> https://lore.kernel.org/r/1c3f0582-4c92-41b3-a3db-5158661d4e1a@ya.ru
+>
+> I see the same problem with the same chip (0b95:1790, bcdDevice 2.00),
+> and on my laptop the cause is USB autosuspend: the adapter is suspended
+> before the link comes up, and it does not wake the host when it does.
+>
+> TLP enables autosuspend for this device (power/control=auto), and my
+> autosuspend delay is 1000 ms. I polled sysfs while replugging the
+> adapter. Times are relative to "register 'cdc_ncm'" in dmesg:
+>
+> Autosuspend on:
+>    +0.7 s   control=auto, runtime_status=active, interface up, carrier=0
+>    +1.8 s   runtime_status=suspended, carrier=0
+>    ...      no change for 39 s
+>    +41 s    I restart NetworkManager: runtime_status=active, carrier=1
+>
+> Autosuspend off (control=on), same port and cable:
+>    about +2 s   carrier=1, and the network comes up by itself
+>
+> The device advertises remote wakeup (bmAttributes a0). It suspends and
+> resumes normally while the link is up.
+>
+> WGH, could you check power/control and power/runtime_status of the USB
+> device while it is stuck in NO-CARRIER? I suspect ethtool helped in your
+> case because it resumed the device.
 
-It suggests a commit  message change, but I think that avoiding the
-notification when reaching the rollback due to failed 1st notification
-would be cleaner.
+$ cat /sys/bus/usb/devices/4-1.2/power/control
+auto
+$ cat /sys/bus/usb/devices/4-1.2/power/runtime_status
+suspended
+$ ethtool enp6s0f4u1u2c3 > /dev/null 2>&1
+## link also goes up
+$ cat /sys/bus/usb/devices/4-1.2/power/runtime_status
+active
 
-> On the medium:
-> I would argue it is a best-effort rollback - even before this patch
-> listeners were never told about the rollback at all. Re-notifying and
-> reacting to that would be very invasive, for example
-> tun/macvtap/ipvtap will have to allocate new rings again when already
-> under memory pressure (which triggered this failure in the first
-> place).
-> 
-> Would the following suffice (+ shows the patch changes)?
-> 
->      err_rollback:
->                  netdev_err(dev, "refused to change device tx_queue_len\n");
->                  WRITE_ONCE(dev->tx_queue_len, orig_len);
->              +    if
-> (notifier_to_errno(call_netdevice_notifiers(NETDEV_CHANGE_TX_QUEUE_LEN,
-> dev)))
->              +          netdev_warn(dev, "tx_queue_len rollback
-> notification failed\n");
->              +   return res;
-To me, yes.
-
-/P
