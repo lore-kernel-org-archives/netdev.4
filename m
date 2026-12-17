@@ -1,84 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797484999;
-	b=iVz47tjYktyAO40m8WMDYmW61ZLHt2Snkz0dOZBXAJ6AQdjO33Bb3B2iQJVPgD9XKcCA
-	 wwpoDYW+6X6riBpisaLyhzZ6+9/eWUaCJi8SiwuNCJca5g8ib7ToOidAcNZKp8+vV96qq
-	 c/L1SJzmFCZIHo+Q4txwGgw+OKB6rXYeErOKhop5idXeiPgugeSy7wm9uGDoEA0wd5k3g
-	 P+SOoF2rLND50j5AkxKXAWxSDmFcWSASjFY7xuAz/iD5Dj0aarCkshnqUsGXqvMcS8Pcv
-	 rRYq3hdJ70tSkURBCb7V8JH26SKUaI10LEukCHBerJF7kwK5ml15NelWSE546OoLhOg==
+	t=1797485086;
+	b=hgr3XU6PgSUEhaXaPlbNwYd74L28HANzPL8o3iUhgluxfSuP1H44ODeV/RCKBDGI75Zt
+	 NXItmGI0CIE/KnEA83lNFPCqOJOJN1gZ0D28xukzeF0GSxzxjYbcpcjNO9Ap0w8K3HyHv
+	 B/hutLnhgWq3/s8ajz2jK2dv+GSBE2W1wqVmOyVYutyxghRNlyGNkzrmuFtMreHfLu7e1
+	 IOUY48AeYsXi2Qnysh+A83aRC7nbh8nRaZE1kKm6m8X4KafvGDnLVufT+Vb0xiqjiTVD/
+	 Bu4U0OmwyIz4jUOHJWdpKpWbz4iZfnpSr0q/e4W81irCI8b8rj5erHLHJZV/bZ/F77g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797484999;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=b69raZGgBmFshKe28/YuHbSM6frSFOFrwMXPre3hzbk=;
-	b=QVGjgXbPC0R7fXISx3nnXd+paWxeF5B5bRBts2gt09EAcBC/rb4nvzUk3ePKDNPHGoEt
-	 I3tarq8PljQyfRj7uF2O3pr4UVQQVGYGVrC6OyK318nSg8Zh2UzRlzlZsrKSRWOmIc6Ty
-	 GzTC/QBuQvFcAoXg+KDfXsk6iE6jCLzqOsJUUrC+LmDJaUOWwZ4iunl8EXP5xSJ7hqIFQ
-	 Mw/69Z5CnZ7L/s7LWeNlHY2irxHpFew6ts2Nke+sV06JstgVIHT89rwsEGpnb7rcAQIck
-	 tEh/iKD8K5iukj+HNc3Qv0ndJYw6P5p2tMmTGJEEFYY/J0c/jNwwQ8OMlTRE7Lm3rJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797485086;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=QVKMBNMJkZa3s43t9Fgp93UNUMVnVS0LFabWyouwzII=;
+	b=zYdMgHFW1Dz1s0nFaKrwDJ0PuZ1MCNEyu777sFVdP9ddEjKXnfHn0eeh+gCpO9KUev8U
+	 d/QYhCQ+h7w+gZ/YggjRp9VUeNgujYnAKLl1KgL35+sOmuIkqeYFXongtKsYymKdVE4xD
+	 xm+URRYph23aikmxiYICjVu3iYiEncaNVyOPqCxoNwtO9JXkNDm4A7H/YsOH8qlC3dl3L
+	 X09ybcCzrp18CkqgpmxiLgCwCUwr0qaxTZ7DrASU4humVKOLCt6f+fzjGOg7CfcF9hBAJ
+	 IYdBd/KO/Mw9D9OA7A0tJTdT8Zw3lq3JeUORWVmynlZlOgj27tK6XITPWgjXgBp6T0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nLBgE5gr;
-	arc=none smtp.remote-ip=91.218.175.166
-Received: from mta0.migadu.com (out-166.mta0.migadu.com [91.218.175.166])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A4F5606A322
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 05:23:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A4F5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nLBgE5gr
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=/unVOZWZeUaVMq0a5AFj4JIRX2VryFT9ZBuobFWbMaU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797484994; v=1; x=1798089794;
- b=nLBgE5grtCnFhRz3g0hmKrLIWTHplEEd6XB+GpDP31V4OCA/dTtgGlHNJbsV0lU0nN1HYZx8
- FtWVC+OPrp9KQKdc4QS9PdEStBA45ugnenk2C9xHBVFhKcRgBj3Roo/RqwEXzwkyUarKfeACg6P
- JG8bziufiOvrWHLSMFlc5qwg=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 345a49fa360e370d;
-	Thu, 17 Dec 2026 05:23:14 +0000
-X-Mizu-Trace-ID: 345a49fa360e370d
-X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: netdev@vger.kernel.org,
-	mptcp@lists.linux.dev,
-	kuniyu@google.com,
-	matttbe@kernel.org,
-	pabeni@redhat.com
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Mat Martineau <martineau@kernel.org>,
-	Geliang Tang <geliang@kernel.org>,
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6F8A5606A31D;
+	Thu, 17 Dec 2026 05:24:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F8A5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=QVKMBNMJkZ
+	a3s43t9Fgp93UNUMVnVS0LFabWyouwzII=; b=qNJ0A/ujvFeaSKx0LyCuByZRbW
+	l8ouVqbXT6K5VQxNPtIpV8fqdteOGh5ci+X1ElyS5MQT30Iod65ed25qDV6DnehT
+	EKQJnXipD67xxGEjEcVSasB4YszgPy5TMoUSLmkpZHOUVzDKrQdhXSG4imUYfAFl
+	QKKUM/1CcIHuAz1rk=
+Received: from localhost.localdomain (unknown [113.200.174.23])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkBWe5FzcSNr4rJgAA--.6885S2;
+	Thu, 17 Dec 2026 13:24:16 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Neal Cardwell <ncardwell@google.com>,
-	bpf@vger.kernel.org
-Subject: [PATCH net-next v1] bpf: tcp: Support MPTCP listener fallback in bpf_sk_assign_tcp_reqsk()
-Date: Thu, 17 Dec 2026 13:22:53 +0800
-Message-ID: <20261217052255.182931-1-jiayuan.chen@linux.dev>
-X-Mailer: git-send-email 2.43.0
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH] net: wwan: iosm: Skip ASPM checks when there is no upstream bridge
+Date: Thu, 17 Dec 2026 13:20:48 +0800
+Message-Id: <20261217052050.40021-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,136 +65,58 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkBWe5FzcSNr4rJgAA--.6885S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7tFWrKr43tFy8Ww43KFyrtFb_yoW8XryUpF
+	45XF109F98tr4rXa17A3ZIga45uwn0yry5KrW2ya4rZrsYyF1akry8Za43WFy3Cay5Wa4I
+	yFWUtF17ur15G3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBI14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr
+	0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
+	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJV
+	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI2
+	0VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxAIw28Icx
+	kI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2Iq
+	xVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42
+	IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY
+	6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aV
+	CY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7VUbQVy7UUUUU==
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUKCWsipIFmswAAs+
 
-We are deploying BPF SYN Cookie.  The cookie in the ACK is validated
-and decoded by a BPF prog at tc, and the kernel creates the reqsk from
-what the prog passes to bpf_sk_assign_tcp_reqsk().
+A QEMU Q35 fuzzing run hit a NULL pointer dereference during probe.
+ipc_pcie_config_aspm() checks the upstream bridge before the endpoint.
+On a root bus, bus->self is NULL, so the first PCIe capability read
+dereferences a missing bridge.
 
-bpf_sk_assign_tcp_reqsk() returns -EINVAL for an MPTCP listener.
-Go uses MPTCP by default for ListenConfig on Linux since 1.24, and
-such a listener is expected to fall back to TCP when the client does
-not use MPTCP.  So these applications cannot work with BPF SYN Cookie.
+Return early from ipc_pcie_config_aspm() when there is no bridge.
+This covers both the ASPM support and enablement checks. Codex helped
+analyze the logs and draft the fix. Testing was limited to x86-64
+driver builds with W=1.
 
-With BPF SYN Cookie, SYN-ACK is not sent by the kernel and MPTCP is
-not negotiated, so the child should fall back to TCP.
-
-An MPTCP listener can already take a TCP reqsk with is_mptcp 0.
-subflow_syn_recv_sock() and subflow_ulp_clone() check is_mptcp first
-and fall back to TCP without reading the MPTCP part of the reqsk.
-
-So allow an MPTCP listener in the kfunc and keep allocating a TCP
-reqsk.  In cookie_tcp_reqsk_init(), leave is_mptcp 0 for a BPF reqsk
-and do not call mptcp_subflow_init_cookie_req().
-
-Commit 84050f6a6892 ("tcp: do not pass a BPF reqsk to an MPTCP
-listener") drops the ACK in cookie_bpf_check() if reuseport picks an
-MPTCP listener, because mptcp_subflow_init_cookie_req() would write
-past the TCP reqsk.  It is not called for a BPF reqsk now, so the drop
-is not needed.
-
-A listener created by the in-kernel PM is also an MPTCP listener, but
-it is only for MP_JOIN and BPF SYN Cookie should not be used with it.
-Add mptcp_subflow_pm_listener() and return -EINVAL for it in the
-kfunc.
-
-Another option was to allocate an MPTCP reqsk with mp_capable 0 in the
-kfunc, like a SYN without MP_CAPABLE.  It needs a new alloc helper
-that initialises the MPTCP part for the destructor, and a check for
-!CONFIG_MPTCP_IPV6, so the TCP reqsk is simpler.
-
-Note that the fallback is counted in MPCapableFallbackACK.
-
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Fixes: 7e98d785ae61 ("net: iosm: entry point")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
 ---
- include/net/mptcp.h   | 6 ++++++
- net/core/filter.c     | 7 +++++--
- net/ipv4/syncookies.c | 6 +++---
- net/mptcp/subflow.c   | 6 ++++++
- 4 files changed, 20 insertions(+), 5 deletions(-)
+ drivers/net/wwan/iosm/iosm_ipc_pcie.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/include/net/mptcp.h b/include/net/mptcp.h
-index 53ec88673368..d9e1d1be50fb 100644
---- a/include/net/mptcp.h
-+++ b/include/net/mptcp.h
-@@ -226,6 +226,7 @@ int mptcp_subflow_init_cookie_req(struct request_sock *req,
- struct request_sock *mptcp_subflow_reqsk_alloc(const struct request_sock_ops *ops,
- 					       struct sock *sk_listener,
- 					       bool attach_listener);
-+bool mptcp_subflow_pm_listener(const struct sock *ssk);
- /* Caller must hold an RCU read-side lock. */
- void mptcp_subflow_reqsk_clone(struct request_sock *req,
- 			       struct request_sock *new_req);
-@@ -320,6 +321,11 @@ static inline struct request_sock *mptcp_subflow_reqsk_alloc(const struct reques
- 	return NULL;
- }
+diff --git a/drivers/net/wwan/iosm/iosm_ipc_pcie.c b/drivers/net/wwan/iosm/iosm_ipc_pcie.c
+index 49052eb511baa78a9094f9b2e470d4213ada3223..6f7f735881112ca4415b89d9efd1fd3316b6ebab 100644
+--- a/drivers/net/wwan/iosm/iosm_ipc_pcie.c
++++ b/drivers/net/wwan/iosm/iosm_ipc_pcie.c
+@@ -203,6 +203,9 @@ void ipc_pcie_config_aspm(struct iosm_pcie *ipc_pcie)
+ {
+ 	bool parent_aspm_enabled, dev_aspm_enabled;
  
-+static inline bool mptcp_subflow_pm_listener(const struct sock *ssk)
-+{
-+	return false;
-+}
++	if (!ipc_pcie->pci->bus->self)
++		return;
 +
- /* Caller must hold an RCU read-side lock. */
- static inline void mptcp_subflow_reqsk_clone(struct request_sock *req,
- 					     struct request_sock *new_req)
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 0b53d44f6f26..a12d51aba9f3 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -12710,8 +12710,11 @@ __bpf_kfunc int bpf_sk_assign_tcp_reqsk(struct __sk_buff *s, struct sock *sk,
- 		return -EINVAL;
- 	}
- 
--	if (sk->sk_type != SOCK_STREAM || sk->sk_state != TCP_LISTEN ||
--	    sk_is_mptcp(sk))
-+	if (sk->sk_type != SOCK_STREAM || sk->sk_state != TCP_LISTEN)
-+		return -EINVAL;
-+
-+	/* PM listener is only for MP_JOIN */
-+	if (sk_is_mptcp(sk) && mptcp_subflow_pm_listener(sk))
- 		return -EINVAL;
- 
- 	if (attrs->mss < min_mss)
-diff --git a/net/ipv4/syncookies.c b/net/ipv4/syncookies.c
-index f39600ee3f17..89a43d330dd8 100644
---- a/net/ipv4/syncookies.c
-+++ b/net/ipv4/syncookies.c
-@@ -296,7 +296,8 @@ static int cookie_tcp_reqsk_init(struct sock *sk, struct sk_buff *skb,
- 	treq->syn_ect_snt = 0;
- 
- #if IS_ENABLED(CONFIG_MPTCP)
--	treq->is_mptcp = sk_is_mptcp(sk);
-+	/* BPF reqsk is a TCP one and falls back to TCP */
-+	treq->is_mptcp = sk_is_mptcp(sk) && !req->syncookie;
- 	if (treq->is_mptcp)
- 		return mptcp_subflow_init_cookie_req(req, sk, skb);
- #endif
-@@ -312,8 +313,7 @@ struct request_sock *cookie_bpf_check(struct sock *sk, struct sk_buff *skb)
- 	skb->sk = NULL;
- 	skb->destructor = NULL;
- 
--	/* reuseport can pick an MPTCP listener: req is too small for it */
--	if (sk_is_mptcp(sk) || cookie_tcp_reqsk_init(sk, skb, req)) {
-+	if (cookie_tcp_reqsk_init(sk, skb, req)) {
- 		reqsk_free(req);
- 		req = NULL;
- 	}
-diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index 3c2aff563575..be2844db7e10 100644
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -793,6 +793,12 @@ struct request_sock *mptcp_subflow_reqsk_alloc(const struct request_sock_ops *op
- }
- EXPORT_SYMBOL(mptcp_subflow_reqsk_alloc);
- 
-+/* A listener created by the in-kernel PM only accepts MP_JOIN */
-+bool mptcp_subflow_pm_listener(const struct sock *ssk)
-+{
-+	return READ_ONCE(mptcp_subflow_ctx(ssk)->pm_listener);
-+}
-+
- /* validate hmac received in third ACK */
- static bool subflow_hmac_valid(const struct mptcp_subflow_request_sock *subflow_req,
- 			       const struct mptcp_options_received *mp_opt)
+ 	/* check if both root port and child supports ASPM L1 */
+ 	if (!ipc_pcie_check_aspm_supported(ipc_pcie, true) ||
+ 	    !ipc_pcie_check_aspm_supported(ipc_pcie, false))
 -- 
-2.43.0
+2.34.1
 
