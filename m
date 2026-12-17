@@ -1,60 +1,142 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521244;
-	b=QinYV8y/jVO7fCkG2gwU64zcExAvYrH/n8GOC6AVmulNqSkv6Gz2oSCoPRRsACmaqeCw
-	 CrqPYwvR8HBVIYobQu+F2K9IG4yl5htmZRc7i6+ClG7rW0G8qKPxnL7Eb5daI3Lkw0Azc
-	 hkrRpfxZrumP8BCMsByR89rjQ/0llmdbX17Msfspe08YxldqjHTToFrYwsm2lPPfnZoOM
-	 hbBVTNuwf4dYKtsh/yIlrA9wNXmKzU06q2RjLFtBuB3LpENGAqZvrpVeA8V8Sh6g6ScK1
-	 SG/igbTAS8rn6KT7ULfOQ71Uuy/bR3EK1bpJ4Jo69R995OInyh8WGT3TqFAcWQnv2oQ==
+	t=1797521336;
+	b=zPZV2HsDJ9WUfukuIn6b/5bYFbqky6UH18+/A+xXNziKn+wYErjg6S4JKs+3qWZQxlGm
+	 b9BqFesRrmdD9IktNRVHHzfcEt6vwM54MSeNipBmkLorQl2XkViuB/qEps/3HdDSGjN8/
+	 906rXUS2ONJCRoA5LplEittNxUFHM10U5UUWGrvaEEFY/2lfaeiPwWs4uF5dyJZ72NYJW
+	 mRWF9WbCDWmWf+axpMOhqCZTwPG5mLLvd9F4R5XXNPcQ+ll9yhQplliastGiSPTf9IH5k
+	 lKJNoKuIz+cLMFopV0QiSjIIXiPu8FvDZHmsLueqGi/riF6LyK3iqKcEJ/iGHvGldeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521244;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=SkP7EexWnoB5QELeME1GtgjignsqKBEow0nl9BJCin4=;
-	b=yBpleFptE+mdLF0L14gRUsFkb/qq1nX0V2t8kXPvafBWgQ+vQPDeXD2qa8rgzJDmYDhv
-	 BNPadq1pzlU2lJX5CLZIXQqJA2Ov6XBtVq5/bIAXs8CmjmQchz+Fvm/tuYdzYMR5QmQsV
-	 PdqTt+/y2ez8g8lTwM+dV0PqkkqLub8ewKVuQahSNOYzqwD8VN74Ak1569a14cnC5RwXI
-	 Dv++lKSmkbu8NTqQjMTcM1CPx4QOF0hWEYydUezMCHzCeiiZbRRgRM1DrzO/Fj4O5eENq
-	 CcJ36gy4JyaaDhdrFHsdN2WGTH2xTlvetJTD+DfvwjEd/xShXtOcdk+9hIt/EikjiCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521336;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=5hcUHAqn8Ikh0o7LVyckb0UrENjFxTKGkXn6yFk4Hxg=;
+	b=MjLxP9vRa4mYDsOYFjwciT4zXUVG7sMp0Vp1gKFIxb5sBVF4uci7RkOuSKQLBbMrwFrl
+	 nMrNjuYYUuJCrJHYLeqyYo85DeMSj5pKyKgLMuSZi/cHIvM/u9nBcl1kO7mFKQmrnKR69
+	 allFMa57yt1kG1LkEaaNFwAFq3xnA2gWsNeTsy2jCgGQvTn/QmDuwr8GHO4YazaM9Njf2
+	 deiF6Q1u8HALVeAG87u0WhQKa0kJ6wg9XCMjpk7tZv9NhrcrhiNodS4AsFRXUvRJdIMW3
+	 +IiK+IKqg3U5v8JL1FhEP9+Y7V+ku74b08EaopnhBJFXdhZS0uHKTDewWwBbPqooUbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seu.edu.cn;
-	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=SezIEc0z;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=SdHPJfG2;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=nU4v08VT;
+	arc=none smtp.remote-ip=202.12.124.141
+Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1908A606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 15:27:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1908A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B670606A329
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 15:28:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B670606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=SezIEc0z
-Received: from PC-202605011814.localdomain (unknown [221.228.238.82])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 715240e87;
-	Thu, 17 Dec 2026 23:27:19 +0800 (GMT+08:00)
-From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Jiri Pirko <jiri@resnulli.us>
-Cc: Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Kery Qi <qikeyu2017@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	Scott Feldman <sfeldma@gmail.com>,
-	Ido Schimmel <idosch@mellanox.com>,
-	netdev@vger.kernel.org,
-	Jianhao Xu <jianhao.xu@seu.edu.cn>,
-	Ziwen Wang <ziwenwang@seu.edu.cn>
-Subject: [PATCH net] rocker: Annotate concurrent accesses to FDB ageing intervals
-Date: Fri, 18 Dec 2026 00:27:13 +0900
-Message-Id: <20261217152713.2521186-1-runyu.xiao@seu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=SdHPJfG2;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=nU4v08VT
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id DDB2D13004C0
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:28:55 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:28:55 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797521329;
+	 x=1797524929; bh=5hcUHAqn8Ikh0o7LVyckb0UrENjFxTKGkXn6yFk4Hxg=; b=
+	SdHPJfG2mH5lGjXYADfFgUet/98yHfMmVx1HQHHc0goupDrBxT1PrGgSCalWMnpB
+	kNRM1oV/Tj9a+RtyF3ELYVwei3ygHh430gAprsC/rBTCEgDTCn9hJTYxl2vW5QdX
+	3FTQ7KL/1becb/Udw18qdXF+P4SeVTcTnoxrkLXF4b9w6JBf2H8TJNpBPF168VoZ
+	Z6rmFTZRXnSBh9j6/nsg9K/Kr1GVQUeBAAsx41uY6ECe3l1Ws6V3Ebn5SouPwuAf
+	sQ5KoegRnMaOUtBUkJAFM6h+mpD4SM4jefCYzrZqMio+D4j8Fnz4xljhGYwoTNSh
+	0lUe6T1O+qai7aZXjcR0bA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797521329; x=
+	1797524929; bh=5hcUHAqn8Ikh0o7LVyckb0UrENjFxTKGkXn6yFk4Hxg=; b=n
+	U4v08VT0Y0vuX2bTzNKykoQguh8qSxnuHNoRANGoDhPkKYxTxkCKKZgQys5lIAML
+	S1EfQ9WGymZw43G+j6E2v9QC8Qf2+JbUZnY4aNZcLuTYebKwU3CK5U+e5qpBnAXs
+	G5qb1/Y0v5IX3A4tZ/izI2H/yY+eZ7fCACrRRdQ4FhR+hZhSOicK1siVR5DxAuZD
+	FG/NycYtqamWvAHRjeM7AfI/PUwE4p/Yuge6EuDWaOYtYQKXVToH1vMs9zNvy8T+
+	xSdUfbF8LeJt/x/f/GExl/Cfx/Y/lI2JZu+1hxKxmRB7c1WScgI6zD24DbQ7MT2B
+	8F2+wLfe7VTz+bgfQB14Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797521329; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:D2Z3XeOSRqU9BfmzlvHrmonX2j5vS9jXzX/UbXj201Yfrq1
+	wx8nZ8uQ9jo5+3jjEXFhAEtrust8OSThpK7MXKwzQR61TCBtGSF5SuRgKFeRAkcT
+	hxKGNffFH/qTuIaxlU0gOvDom2fgDvbmAu70y5+acHeMOesWsb0BJEc2iI3DTVBq
+	7+6dGZtfePKms1tOhvh/DiS4zDLj8Gxb6M7W9ltAmyL+rgUga/fAULNhNifTzT7O
+	j/5yNTu+Z3t2BlpsbP5jsQGHUqxDlO4HskDBkxxjLB0wi3s5tNbVNJZweVrCiHg9
+	a8jBbyaQ18GP7Xwz+WfgbwkCGrRebF1qQBoYyaw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:VquqD3iZXJcOWpnUVP1xJjbD+isBhsrhyTw48/0NiFs=:6NxL2IlapEFxjY7aMrTjuB1sBHe0QFvg4gUE0lSImZ0=;
+X-ME-Sender: <xms:sP8ja8nYWxhcgMAf_B-RUkbQl4bBVeb9jsyhh0rx2mNslgTI4OPI8g>
+    <xme:sP8ja2q3uuZhsNi6yjRiLktoIp0pUcklxwuAj6n8kXDFa9FOcicQJVMunlXgq5h2t
+    qY2c1kRNgGEhl5y7oosjlfgmm9ZbFnD1FRjGJXsKT3ulvux5My84dpn>
+X-ME-Proxy-Cause: dmFkZTEXtCKqN0MAyIfCnVe0GVbAD2R9MCXoEXp11h+vqLKsys/rSXr5Y26m5Zgca4xWEj
+    FST4qxBiD9ylrQBXJsvro/5X0p4ZgMBac7xj6Hb/7VDMx0dtEtetIINV/CJCVw3uhSm4D6
+    +1pHQryJmZOle7RN5PL/L5lItleW7zgRTpQmU9HeF8+/pSytzmuj1l9kTNV7r8eHx0i463
+    snm9FxUAE8oEAu/V8T2xwdIGoU2650v9aT2V1oo5XT9QWWOqfJzfx707qib6QxnAScFTrD
+    Q9DnnOiJsX0B834oXw2uXZyuallDGFWOIP3UnbIYIkff0IyQ0txoROE0D4T5RDPbmdcRU2
+    FlI/QyrrwS50m1e3dO6GHI6Qs87XHYecuaD68HhfYghegWx4yekihuqAYbBE0QtOApxAIZ
+    LudY7ozAVsgwJZ/rtq2tK43CpHUvU6zImEUiRibWUlpkTH/VT+4o2+0qaaAl8wObIGKwAs
+    ATpIkr8QCkcJfydL1KWnX9QPb8cq+BqQwKxCMP8M3Pt7J+7JDsYChx6iqYZ6jOUL/ndPEu
+    zxr6kKmv79+IXjOuZVtEVyrk7WWS+3KAsUcEzPeUPH81zDkeuiHIVwd+SsvkaX7Wy0DCX0
+    PoFOUjgOuPZKuotTjYILTNtu4lgX9RcSXaQY0GkdWGXS8yB14+t9DhSzlKiA
+X-ME-Proxy: <xmx:sP8ja_MU3ozBnTRZbxvzY7Gamr_bg8l7ZVpw2bL4zqYfxdPqXpqIdg>
+    <xmx:sP8ja1GgzxJKbFqwViPwkEEcV4fQwd6WYzurc_hSe1IXyoyDUrXsmQ>
+    <xmx:sP8ja9pM9en8qGPDA0khoDjcdHRM9bV7sEypobxG_Yxu3btJrJ51GA>
+    <xmx:sP8jay-DB9xMvh5Qu4bvNEEMX0cqfiPnZE6-fvXg3_QZMrx9T0JrlQ>
+    <xmx:sf8ja6NFPsQlS4HEnbReP67Mzy-5oWVdLrydF8cIhlm38W1ifX274mpn>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 17B3CB6006E; Thu, 17 Dec 2026 10:28:48 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
+From: Josef Bacik <josef@bacik.io>
+To: Matthew Wilcox <willy@infradead.org>
+Cc: Christian Brauner <brauner@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
+ Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>,
+ Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>,
+ Aleksa Sarai <aleksa@amutable.com>,
+ Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>,
+ Kees Cook <kees@kernel.org>, Andy Lutomirski <luto@kernel.org>,
+ =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ =?utf-8?q?G=C3=BCnther?= Noack <gnoack@google.com>,
+ Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>,
+ Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Simon Horman <horms@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
+ linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
+ keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFC v2 00/15] fs: add seals to open files
+Date: Thu, 17 Dec 2026 15:27:04 +0000
+Message-ID: <1797466330.dfa579543106@bacik.io>
+In-Reply-To: <ayMfV-aASdqJgqus@casper.infradead.org>
+References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+ <ayMfV-aASdqJgqus@casper.infradead.org>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,90 +146,20 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2849d6e7203a1kunm25d725bd291b
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSx1IVk9KSkNDSE8dSE5OS1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUpVSUlDVUlIQ1VDSVlXWRYaDxIVHRRZQVlPS0hVSktISk
-	9ITFVKS0tVSkJLS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=SezIEc0zC2zSNSbNpXZoCf5r8BZVtqjVj49yEwUxPkBr8gZ4iK7Ni9cM/NMJzT7TG43gJKMQcf2Wg4zwIYAS1odP9ZHQcLeCEgXyfShIkIX7bTUYLeD8XXM1+tnjK3sFxVurSEVEIc/YqT+ifLco5In4vCmAlvhTKaE7vC+xmZI=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=SkP7EexWnoB5QELeME1GtgjignsqKBEow0nl9BJCin4=;
-	h=date:mime-version:subject:message-id:from;
 
-ofdpa_fdb_cleanup() reads the switch and port ageing intervals to
-schedule the next cleanup and check when learned entries expire.
-Bridge configuration can update these intervals while the timer
-callback is running.
+On Wed, Dec 16, 2026 at 11:31:35PM +0000, Matthew Wilcox wrote:
+> so we go from 23 objects per 4KiB page to 22 objects.  That may be a
+> price worth paying; I just want to make it explicit what the cost is.
 
-Use READ_ONCE() and WRITE_ONCE() for these shared accesses. Keep the
-converted interval in a local variable so the setter does not need to
-read it back from the port.
+It's 21 with and without this, because the filp cache has SLAB_HWCACHE_ALIGN.
+From /sys/kernel/slab/filp, before and after:
 
-The QEMU test also included fixes for port teardown and timer
-initialization. No separate test results are available for concurrent
-ageing interval updates.
+    object_size=176 slab_size=192 objs_per_slab=21
+    object_size=184 slab_size=192 objs_per_slab=21
 
-Testing:
-- Built this patch separately on net/main at
-  41c6ccdec670217047a390d35c2c86289a7cb470 with x86_64 allyesconfig and
-  allmodconfig using W=1. CONFIG_WERROR was disabled because GCC 15.2.0
-  reported unrelated warnings in the baseline; W=1 remained enabled.
-- Kernel selftests were not run. The QEMU test covered a combined
-  candidate; no separate results are available for this patch.
+What it does cost is that there are only 8 bytes left until it's 256.  I'll say
+that in the cover letter of v3.
 
-Our static analysis tool flagged this issue. An LLM assisted with this
-patch.
+Thanks,
 
-Fixes: d0cf57f9dddb ("rocker: handle setting bridge ageing_time")
-Fixes: 88de1cd457e5 ("rocker: set FDB cleanup timer according to lowest ageing time")
-Co-developed-by: Ziwen Wang <ziwenwang@seu.edu.cn>
-Signed-off-by: Ziwen Wang <ziwenwang@seu.edu.cn>
-Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
----
- drivers/net/ethernet/rocker/rocker_ofdpa.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/net/ethernet/rocker/rocker_ofdpa.c b/drivers/net/ethernet/rocker/rocker_ofdpa.c
-index 1e0558bd7..79d6317c8 100644
---- a/drivers/net/ethernet/rocker/rocker_ofdpa.c
-+++ b/drivers/net/ethernet/rocker/rocker_ofdpa.c
-@@ -1972,7 +1972,7 @@ static void ofdpa_fdb_cleanup(struct timer_list *t)
- 	struct ofdpa_port *ofdpa_port;
- 	struct ofdpa_fdb_tbl_entry *entry;
- 	struct hlist_node *tmp;
--	unsigned long next_timer = jiffies + ofdpa->ageing_time;
-+	unsigned long next_timer = jiffies + READ_ONCE(ofdpa->ageing_time);
- 	unsigned long expires;
- 	unsigned long lock_flags;
- 	int flags = OFDPA_OP_FLAG_NOWAIT | OFDPA_OP_FLAG_REMOVE |
-@@ -1985,7 +1985,7 @@ static void ofdpa_fdb_cleanup(struct timer_list *t)
- 		if (!entry->learned)
- 			continue;
- 		ofdpa_port = entry->key.ofdpa_port;
--		expires = entry->touched + ofdpa_port->ageing_time;
-+		expires = entry->touched + READ_ONCE(ofdpa_port->ageing_time);
- 		if (time_before_eq(expires, jiffies)) {
- 			ofdpa_port_fdb_learn(ofdpa_port, flags,
- 					     entry->key.addr,
-@@ -2505,12 +2505,13 @@ static int
- ofdpa_port_attr_bridge_ageing_time_set(struct rocker_port *rocker_port,
- 				       u32 ageing_time)
- {
-+	unsigned long ageing = clock_t_to_jiffies(ageing_time);
- 	struct ofdpa_port *ofdpa_port = rocker_port->wpriv;
- 	struct ofdpa *ofdpa = ofdpa_port->ofdpa;
- 
--	ofdpa_port->ageing_time = clock_t_to_jiffies(ageing_time);
--	if (ofdpa_port->ageing_time < ofdpa->ageing_time)
--		ofdpa->ageing_time = ofdpa_port->ageing_time;
-+	WRITE_ONCE(ofdpa_port->ageing_time, ageing);
-+	if (ageing < READ_ONCE(ofdpa->ageing_time))
-+		WRITE_ONCE(ofdpa->ageing_time, ageing);
- 	mod_timer(&ofdpa_port->ofdpa->fdb_cleanup_timer, jiffies);
- 
- 	return 0;
--- 
-2.53.0
-
+Josef
