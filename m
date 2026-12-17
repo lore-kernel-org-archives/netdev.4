@@ -1,89 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497110;
-	b=oxpVdT0hQr2M1PMv2Tz2stjPYSGY33fTT709+F2cUFZoJpkMILvoEwXfkSQf/cgpVQ7P
-	 Rt3ySLAI6jOIrSIEX2BbRLIdUr2iuGXZFWZKDhrNdDW9mRHkuTxfY54GuAgFMaSTfrGN7
-	 YqkbOvJUAKAqVc/3TpHMaiQXZdA/cTZfZm1zaLqyIz42TeNJW+Igj4sxRnnEFsFk3PMFn
-	 dJDS18lA0j7Xq3mtFnFFDfmQvtFyfBOPuys+6jOCuUulkjV7+2rb+8V8G3+YJyspyl4I4
-	 LEM4PGxzJUodvIM2NWjQkXIG4b5qPpgZ65e/VcTGq10I0CcB3wbUjwRFhqC/RnDCVew==
+	t=1797497411;
+	b=0tdMM1xHFZMeoRXL2sEQBc8I2usGocC230Npdfp//7BoS8KnxR2/eQhudPGnvinN6zuZ
+	 Ske2hp7d5SsXY6oU7vEvZYNKMdSKpqb79vYV07EEohEdr6D35IavNWZtDiKJynw0Xkfys
+	 t2CLzEY5+XrHLdTaM7bzAREd5cqn1IcqmyY7Vuh0CfeRvfOO6/XMLLxA1Xj6JQSErCtUS
+	 QdZ5EVPuPtUUMtKVJUHSVllQGzTUsn7zBA5AtqMm6EM5mrTHoluHGkEaKJlRBBAe+iGnU
+	 5A1s43eqzpczRige1SSLjGns4P9dw7VXj6cybNbtrLyJJpI9RaAQ+vfIzSz11gnHwDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497110;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Jfx9H+NtehOoREvv0hneZPN9RL4N9/XeOWlI0nyWkWw=;
-	b=plveWwL5Bm4Dop21c7Bfer+QBJgHpPoIiFtYJjKLG5NPs+3w+Q0yC+NmsRFd7x/l9gmF
-	 xCt0WFOaI3NoOte7bRXJEX+wvSxgfXRFhr1JTS7CHArclKgK8l5ONgbB3tF0jQfwHr6kb
-	 PECF6r93zQ35gqriXBJnyCm+8vlfdHNbdos2Ajj7xp28TLLUsMJpEG/Oiftw2s7Ir/lWv
-	 9qOIIj0MuAb3e4slmtFM+/ZYi+SDZjwz+JtU0h4zAqPbrx+KZEL2oNK7BecciBAKnvN6J
-	 U8/m0JPpc0o74MSv8qBw8TYiIx5kNU+L2AqDyl2yGmQNAWgoV5+Ytxg0fkESBpHxumg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497411;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=A1vLjOXle1F+Lc/DM3GhfKOQE/0gvoy5tFQUg4gIvP0=;
+	b=ammlwpyzBJCFJjj2kPHn6I5zAH1erlLmn0LI4Gz282hTeBlmKsHEZPqoQCjXx8z84NtD
+	 idlRXLOEQj5Tk+8XTVZfPtnh1k1OJVJ8Eu3oLgg7G5HrSzhchOzgyRr+syEXVSkuvTqNi
+	 6OniPem4yOjrKsAeSkH4DNEWda1m0CiwBkaZK908oayUND30XWooHzoxE85wAMwiptlMC
+	 EgTNigC9ut2GoLaR9nx3YFAQEBQb5oePfdniQx6hO+yAxbMHIQOCA/H4KdH2D/S88CC39
+	 +0MnMLaj4QYZTJVPES0JBu4JLrr2FvcOEIl5z0qYPV1Ew/0Vu5AuQrpqfBz2/C10O6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=YlCx9aKs;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.97
+Received: from out28-97.mail.aliyun.com (out28-97.mail.aliyun.com [115.124.28.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C84F606A68B
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 08:45:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C84F606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=YlCx9aKs
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so2999665e9.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 00:45:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797497106; x=1798101906; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Jfx9H+NtehOoREvv0hneZPN9RL4N9/XeOWlI0nyWkWw=;
-        b=YlCx9aKsLJBnugg0ntSg9o0ZjZNtMqghnBH+39toNoILGD2GAM6OdjIGu3vBWP/mrX
-         f4oc0Mm017EyfcVyWI4nEmHCL5XzcaffdStT/+d+h09e9ayBgLtCVfKlbhqdKM/JhxSv
-         +dYQFLfnVXsn9VRJQWW3mYk69pargmBihhj4xH/6keu0E093KYulWnnH700Ln3tXeo7u
-         SJzsD6puuZTP6iX0pgOkL+6L5iG8ZSodllQ9U78+TJi5im/PmZZn0Fk1t6vjem1GfqNY
-         xDO1tQrdfhRs6NpLuoWJ4HblaPfTcrFfTmQjx1XwmTi26TQLkKBQntFQf82j0i/dyCIw
-         Q6Mg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797497106; x=1798101906;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Jfx9H+NtehOoREvv0hneZPN9RL4N9/XeOWlI0nyWkWw=;
-        b=b0EsvznSN3XiHMp54QWWDkKD1d8jZ8+ZwYiFSLRTGXF3gYfZ9/p0PElXbGt6qWl2d+
-         GhkdR8NI7RceEQmOc9KSsu3HIbd2tgJ/QWyz8fUAIIbZv/h6prtDwfrnT1VPyBp3dJOy
-         vRizo0qicgKXixcEoF370WT5l+frl9ZgDgEOwsDMxmc3hTKmTa7imiT33dtySp4x/qww
-         V1dFJxrmvQM4k3g6+nmUbapD2rtKZ8t+kd4ZqGwv2SXQYnPJxa9qkhdh48f+0WnMBG61
-         e3p+jvPEbGDHztRi4OYCsP5rn23Ci+yyX/csu+JdzTZRDNFqVEEsIQVPebWbsUvnKp2C
-         coag==
-X-Forwarded-Encrypted: i=1; AL+hErGm/c7SoSc+TfathGKxJXgVWxyChfoDI/i4kweho9aRcK24hcC2upjJfBP1frSRrnlzaj3E0Gw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHhjztKHf+5CHa6vtTsvjrw2P8kiy7I2W33P5au7MIhSAkMDCF4
-	jN0sQkodANavOZNiobquMDnrdyhBLM3vn3oYW7Qgii0ot+RfBGqifhzW7XIG9elfKsk=
-X-Gm-Gg: AZFdTZdEXV5/pM2Jjt7/TltqzNfLPNHVICtWvgkpjxAMClIJc+tNg8DxSQWjh37FF1L
-	lF2ViA+FtFsuzLhrpKv59vswTpdI0F7Qgp4U7WdVDt9kXZgZMA7bP3Cp+ygoflp2QOf41AvWWhi
-	tkw5WG9U7b0+FfxTsmg5zIYn2CnkI2Y47fAgjuc6ZPaIicKF9wsmFkLCTTXPdI9/SUwLFg7aBBu
-	WVezzd0r8xG5EtXWEoVFWY0fzWyWMNhJsuBiSM8OBalRNwsnhGcy69R9tnOVn4TUCeS+/TnfTHO
-	HtxCS2Q9ReWvnuJPcuzZXzrLoZ677P4LSoCFzJ8IuQXzowpBPoy3oOn/Qk0tZ3SCuztVL8Ge7Vb
-	0q/lp+6L0uzg0FMkHpbOfNVyuQrBu5AXffJvIILGn2jWqjUkl2b98ZN2Ou/SPBm0m70LFIo9eq9
-	DvaD7wExTrMZ0XoVF4H1W7kamZvBCaW6J2ZeCwLGTgrDOHkYL6ezAbf2T3jtrHEpDw5wSQ2wAq8
-	kd8VBNyfqt+bWjopmaS7hSjXLLPZF+cKk+sQx/uoV3wXROjNrmtESSa45OIMBHrfJl9gvTDBJfG
-	jDVCN5w3ofsHmr+m+bsyi2msY6AvtsnHYGXLMnGFGcSfL/iVdojz3+G8zjHx5/GAVHyWkSOhjWJ
-	h1eyFeIkMiQsnnxUnbKH7juhgd3+u4w==
-X-Received: by 2002:a05:600c:3492:b0:4bc:309d:86a8 with SMTP id 5b1f17b1804b1-4bd9e0bbaeemr16111525e9.9.1797497105580;
-        Thu, 17 Dec 2026 00:45:05 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:67fa:886d:f506:99b3? ([2a01:e0a:106d:1080:67fa:886d:f506:99b3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd999a7eb4sm36624995e9.1.2026.12.17.00.45.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 00:45:05 -0800 (PST)
-Message-ID: <a9132908-7f14-4263-bcbb-34e56acf7e45@linaro.org>
-Date: Thu, 17 Dec 2026 09:45:04 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5AF6606A681;
+	Thu, 17 Dec 2026 08:50:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5AF6606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06712908|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.233013-0.000878133-0.766109;FP=7543936986710105842|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032106048;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kQ6u1zO_1797497394;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kQ6u1zO_1797497394 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Thu, 17 Dec 2026 16:50:01 +0800
+From: Kyle Switch <kyle.switch@motor-comm.com>
+To: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	andrew@lunn.ch,
+	hkallweit1@gmail.com,
+	linux@armlinux.org.uk,
+	Frank.Sae@motor-comm.com,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: ming.xu@motor-comm.com,
+	xiaolin.xu@motor-comm.com,
+	jianmin.wang@motor-comm.com
+Subject: [PATCH net-next v31 0/4] net: phy: Add driver for Motorcomm Quad 2.5GbE phy
+Date: Thu, 17 Dec 2026 16:49:50 +0800
+Message-Id: <20261217084954.2475807-1-kyle.switch@motor-comm.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,120 +65,212 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v9 4/4] arm64: dts: amlogic: t7: khadas-vim4: enable the
- ethernet port
-To: Lucas Tanure <tanure@linux.com>, xianwei.zhao@amlogic.com,
- Andrew Lunn <andrew+netdev@lunn.ch>, davem@davemloft.net,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
- Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: Igor Velkov <iav@iav.lv>, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261128071610.27855-1-tanure@linux.com>
- <20261128071610.27855-5-tanure@linux.com>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261128071610.27855-5-tanure@linux.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 11/28/26 08:16, Lucas Tanure wrote:
-> The board carries a Realtek RTL8211F gigabit PHY on the external
-> management bus, connected to the MAC over RGMII. Its address pins
-> strap it to 1; it also answers on 0, the RTL8211F broadcast address,
-> so the vendor tree lists 0.
-> 
-> Enable the controller and the management bus multiplexer, hand the
-> controller the ethernet pins and point it at the PHY. RGMII needs a
-> delay on each of its two clocks. The board traces add none, so the PHY
-> adds both, which is what rgmii-id asks of it.
-> 
-> The PHY interrupt is on GPIOH_6, so link changes are reported, not
-> polled. The reset is an RC network on the board, not a SoC pin: no
-> reset line.
-> 
-> Signed-off-by: Lucas Tanure <tanure@linux.com>
-> ---
->   .../amlogic/amlogic-t7-a311d2-khadas-vim4.dts | 23 +++++++++++++++++++
->   1 file changed, 23 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-> index 0fa83362b417..7b86ab2579aa 100644
-> --- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-> +++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-> @@ -14,6 +14,7 @@
->   	compatible = "khadas,vim4", "amlogic,a311d2", "amlogic,t7";
->   
->   	aliases {
-> +		ethernet0 = &ethmac;
->   		serial0 = &uart_a;
->   		mmc0 = &sd_emmc_c;
->   		mmc1 = &sd_emmc_b;
-> @@ -256,6 +257,28 @@
->   	};
->   };
->   
-> +&ethmac {
-> +	status = "okay";
-> +	pinctrl-0 = <&eth_pins>, <&eth_rgmii_pins>;
-> +	pinctrl-names = "default";
-> +	phy-mode = "rgmii-id";
-> +	phy-handle = <&external_phy>;
-> +};
-> +
-> +&eth_phy {
-> +	status = "okay";
-> +};
-> +
-> +&ext_mdio {
-> +	external_phy: ethernet-phy@1 {
-> +		/* Realtek RTL8211FD-CG */
-> +		reg = <1>;
-> +
-> +		interrupt-parent = <&gpio_intc>;
-> +		interrupts = <GPIOH_6 IRQ_TYPE_LEVEL_LOW>;
-> +	};
-> +};
-> +
->   &i2c_m_ao_a {
->   	status = "okay";
->   	pinctrl-0 = <&i2c0_ao_d_pins>;
+This patchset mainly implements the phy8824 driver. The phy8824 is
+an Ethernet PHY that provides one 10G SerDes output to four 2.5G ports.
+The driver mainly covers two application scenarios:
+ 1. external PHY8824
+ 2. PHY8824 embedded in a switch.
+The patchset mainly consists of three parts:
+ 1. the DTS for the phy8824
+ 2. a generic template testmode configuration api.
+ 3. the phy8824 functional functions.
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+changes in v31
+1) Modify the check range of the reg property in the DTS.
+2) Remove the reserved DUAL_TONE definition.
+3) Modify parameter check logic to require dual_tone for
+   TESTMODE4 only.
+4) Update the kernel-doc comments for the yt8824_soft_reset().
+5) Add helper phy_package_get_base_addr() in phylib.h.
+6) Use phy_package_get_base_addr() to identify the index of the UTPs.
+7) Fix YT8824 sibling port probe returning 1 by normalizing
+   the positive package_validated value back to 0.
 
-Thanks,
-Neil
+changes in v30
+1) Modify the dts reg validity check in patch1.
+2) Add pma testmode4 dual selection in patch2.
+3) Move the share register to the yt8824_config_utp_top_ext_init_paged
+   interface to avoid repeated configuration in patch3.
+4) Modify the code comments to keep them consistent with the code.
+
+changes in v29
+1) Add allOf/if-then constraints to the binding so reg is validated against
+   motorcomm,package-mode, instead of only being described in prose.
+2) Optimize the commit message for patch1.
+3) Remove GENMASK() in uapi/linux/mdio.h and replace it with plain hex.
+4) Rename genphy_c45_template_testmode() to genphy_c45_pma_test_mode().
+5) Modify the PHY8824 register layout.
+6) Add utp_shared_initialized to track whether the UTP shared register
+   initialization has completed.
+7) Add package_validated to indicate whether package initialization has
+   actually completed.
+
+changes in v28:
+1) Rebase.
+
+changes in v27:
+1) Remove unuse macros and "," after yt8824_read_page() and
+   yt8824_write_page().
+2) Modify the function description for yt8824_restore_working_status()
+   and yt8824_config_init().
+3) Add UTP power up operation after init success in yt8824_config_init().
+4) Set sds_initialized to 1 in resume.
+
+changes in v26:
+1) Rebase
+
+changes in v25:
+1) Correct the naming of some register name macro definitions used for
+phy8824 initialization to follow the conventional naming style.
+
+No functional change.
+
+changes in v24:
+1) Fix the typo during sds init.
+2) Add priv->sds_initialized to indicate whether the SDS extended
+registers shared by the four channels have been initialized.
+
+changes in v23:
+1) Remove meaningless comments in driver.
+2) Using #define to replace magic numbers during PHY8824 init.
+
+changes in v22:
+1) Using motorcomm,package-mode to replace phy-mode in DTS.
+2) The corresponding parsing has also been updated, using
+   "motorcomm,package-mode".
+
+changes in v21:
+patch 1: 1) Add maintainer for motorcomm,yt8824.yaml.
+    2) Using 10g-qxgmii instead of usxgmii.
+patch 3: 1) Change the usxgmii space to serdes space.
+         2) Add lock operation during phy-package init in probe()
+         3) Add check for whether auto-negotiation is enabled
+         when updating the link status in read_status().
+
+changes in v20:
+patch 1: Add phy-mode description in properties in motorcomm,yt8824.yaml
+
+changes in v19:
+patch 2: Replace the int type with the u16 type for test_mode.
+patch 3: 1) Merge yt8824_utp_normal_test_mode_paged() and
+         yt8824_utp_invalid_test_mode_paged() into 
+         yt8824_utp_set_template_test_mode().
+  2) Add a fatal error return when phy-mode is missing in
+         the DTS.
+
+changes in v18:
+1. Split the template_testmode() into a small patch 
+   and optimize the implementation.
+2. Optimize the definition and initialization of 
+   interface_mode by adopting the existing approach.
+
+changes in v17:
+patch 1: Remove redundant description.
+         Use phy-mode instead of motorcomm,interface to describe the
+         interface.
+         Add the required checks.
+patch 2: Use phy-mode to get interface mode.
+         Need return after init configuration is done to avoid falling
+         into the error path.
+
+changes in v16:
+1. Add DTS documentation.
+2. Fix redundant initialization.
+
+changes in v14:
+1. Refactor the error return path to preserve and return the initial error,
+   rather than letting later errors mask it.
+
+changes in v13:
+1. Fix the lock release issue on the error path to prevent potential
+   deadlock or resource leak.
+2. Add a func yt8824_restore_defaults() to restore configuration on
+   the error path,ensuring the hardware/device is left in a known
+   good state upon failure.
+
+changes in v12:
+1. Refactor the yt8824_read_status() function to ensure proper state
+   synchronization between hardware registers and the phy_device structure.
+
+changes in v11:
+1. Clean build_clang warning.
+
+changes in v10:
+1. Within the interface that swaps to the USXGMII reg space,the lock
+   include shared_lock and mdio mutex must remain held throughout 
+   the entire operation and should only be released after all steps
+   have completed.
+2. Improve the template interface in phy-c45.c
+3. Fix the handling of some failure paths.
+
+changes in v9:
+1. Add shared_lock mutex prevents UTPs from interfering with each other 
+   due to swapping reg space.
+
+change in v8:
+1. Clean up format warning.
+2. Fix exception handling code logic based on Sashiko/Gemini.
+3. Remove interrupt/handle function
+
+changes in v7:
+1. Refactor the using of mdio lock
+  In all cases of swapping to the USXGMII side interface, lock the MDIO bus
+  at the beginning, switch to the UTP address space after the operation is
+  completed, and then release the lock.The purpose of doing this is to
+  ensure that it will not affect other UTPs operating in the UTP address
+  space.
+2. Rename YT8824_RSSR_FIBER_SPACE to YT8824_RSSR_USXGMII_SPACE.
+
+changes in v6:
+1. Add  test mode helper in phy-c45.c
+2. Refactor the using of swapping paged for utp and fiber
+
+changes in v5:
+1. Fix diffs issue which caused by unexpected whitespace.
+2. Fix "exceeding 80 columns" warning.
+
+changes in v4:
+1. Remove motorcomm,yt8xxx.yaml, will update in other patch thread
+2. Fix locking issue. Since every interface requires switching of space, 
+   the bus is already locked during the space switching process in
+   phy_select_page(), other operations within the interface cannot 
+   be locked again before unlock in phy_restore_page().
+3. Fix warning log identified during the inspection process using
+   checkpatch.pl.
+4. Fix the way of using common api in phy_package.c
+
+
+changes in v3:
+1. Using common apis defined in phy_package.c to handle shared top
+extend register space.
+2. Add dts demo in motorcomm,yt8xxx.yaml.
+3. Fix unnecessary redundant judgments.
+4. Fix BMCR registers operation using magic number.
+5. Rename function based on its approximate functionality.
+
+changes in v2:
+1. Remove duplicate code and replace it with existing api.
+
+Kyle Switch (4):
+  dt-bindings: net: Document Motorcomm YT8824 PHY package
+  net: phy: add genphy_c45_pma_test_mode() helper
+  net: phy: add phy_package_get_base_addr() helper
+  net: phy: Add driver for Motorcomm Quad 2.5GbE phy
+
+ .../bindings/net/motorcomm,yt8824.yaml        |  113 +
+ MAINTAINERS                                   |    2 +
+ drivers/net/phy/Kconfig                       |    4 +-
+ drivers/net/phy/motorcomm.c                   | 2196 ++++++++++++++++-
+ drivers/net/phy/phy-c45.c                     |   54 +
+ drivers/net/phy/phy_package.c                 |    6 +
+ drivers/net/phy/phylib.h                      |    1 +
+ include/linux/phy.h                           |    1 +
+ include/uapi/linux/mdio.h                     |   19 +
+ 9 files changed, 2393 insertions(+), 3 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+
+-- 
+2.25.1
+
