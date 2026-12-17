@@ -1,123 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797490254;
-	b=dN8M5rtBk/+BxoKN2lG1aA61RysjwzxZMSMkPd4dMSvpzNCLitjuP6ahEfxI5SsMS6pK
-	 7La6rAxVqbAUiUmwjK+Kk22vipiikE97TY+JwOKF+HyUZfILjPifVMOF3UhmqKzltj10w
-	 xim3DTcCTsRX7Uriuw1XCjnwaqiyhMJDj/FRu0+6KuPluY8EBG+Efb5XtSuQ3PHp7e11a
-	 A9HIc/UWPpQ0fLFeQQAM37iMJdhJJXsaOQdI3vOAa24aGkR7f2kBHkiz2KGWb6KCORLpg
-	 KrCCy4SbKHjfGwS/JxFmyi9WwC1mucc9sGZy88ryF8GuJD2BfFdxZTRPYXyXfW4lBng==
+	t=1797490545;
+	b=TjJtMBrHgiCMae6ombwls657Q7vYExIQI/ZbnnqfhkhnIjbsIFtwOUxkRX9azi6GmtIt
+	 ZwUZsDpTTCUrOGb0HkqS7CeEHNJMMBEHznm5jqyZSrZ0U1yOPIgLG6m+LQ2Ii8TPWKUzz
+	 NhBpaCP5/LOM++E5W7m+ci88VRRIOrqMA92a8+I1PwWLozEVhoiSZQS2s/I5M5mhBWuWp
+	 3nD3ZBLGkoF+ZAzh0oizCh741KqHfuSB++5yoXPrB0klFd4r/HvMTXVsfaBnbhcGGSNEi
+	 enAWg25I8KixJKZXlJawlcPXwY/eITkdFLA7IW0j1p647YIMq1AygvQIx46CFO30WUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797490254;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=8dAJL4oh1yVugMquBVq7wQlfEhaUaCm5qHkQyY4oCQc=;
-	b=JDylpnOi7c3+ZLIJcrVHogYNSYj7iMs0dBE521Dum3ygIwT98bvsjH0dgsA8f2a8PXhz
-	 ENylSqcvO8DDVZnIVLdeiQ5dr1OrYhIXhtwWvaZ5bV+OhSDvY/g21whOz7GMBI6syCpaO
-	 ypQ+g2wPY+Rrz88kDeERD2LkGxK+nKnTpbESqKkR6nqestPVDJcHp1DFe6w98wo0jiSU/
-	 BDzAkDX/iQOXBvOoZvBvaImHBLXguGM3KvVBRvvY4RgNn7T0I7W14VWGBwWiOQtldhACo
-	 CuvHyhebhU98mABi+zm5TBoQXTPcN71q1GZaNoEeBvAu+CNqVXFj7q+hraXA3z0DskA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797490545;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=5TtU1+SkTibTMfqsIhxp3pGAr/dR5NTb7qoA5n+Oc8w=;
+	b=JpKrE0Ctjm3G0tmVD3RLXMp1kEG8cAJXz1cxn0TRoWqKXmii0nkXyG7Uv7umyyHBlHxb
+	 pd6XdmkJKFIfObfIwE126qlWN2MjjpLfOFYue6KDVl5MtCa2Fxet96qtL19wG21mAPORS
+	 iXERj6bJtw4JjxHK6H4NZvJZITbLXV3kwayuE6o5BvTUJFQEuviDevp9r82NhrlOEY/B3
+	 91NGQHruhHE0wni76U9IbJYwzFNVGtuVhlqbPHMi7zXSJy1t008FVw9OB8nsYn8Wv/6CL
+	 E/qWrBDEK/YlAlPMUxXmP1nACuFl39uHBdjYCVZBh0UECNF0bobsUCt5qgip5ChHaQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XkOFJ7xK;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ImcayR12;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=E0sNh1jT;
+	arc=none smtp.remote-ip=91.218.175.33
+Received: from mta0.migadu.com (out-33.mta0.migadu.com [91.218.175.33])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BEB7606A320
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 06:50:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BEB7606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35B54606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 06:55:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35B54606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XkOFJ7xK;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ImcayR12
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH3bSTp2402259
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 06:50:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=8dAJL4oh1yVugMquBVq7wQlf
-	EhaUaCm5qHkQyY4oCQc=; b=XkOFJ7xKomg1zSeNRLYAvIA6op8gIUJ4Fgrqc8TG
-	SthcVLMSLdN+dHNr8bKV8WH7T27lVWMZjs6N2KW7J9ZWZNdBdnd+02zcgROuIEgQ
-	tfcMtIpUVaVUUYil+lKR04T0mCeQZEi5xtrCP63LqtWp5j1kCPvh4DvM/ZSWYXez
-	8jZBxUQdZ3GwN57Uuw/uio/fezfQfRakBf1/V2pbmxmMoZ+4olqvonjc/TJ7puHJ
-	fBqEJuoFd5GRK0RhJY08V4o8D983cf/EPTVSeUENuvPXyKgsevX/KQpVbD26sVs0
-	Rx13KRZG5mbZBlnb/69yigWuHYOhPoArKK5WsvpFbGvPpw==
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm7hggt2q-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 06:50:52 +0000 (GMT)
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e3d18c5d8bso549863b3a.3
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 22:50:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797490252; x=1798095052; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8dAJL4oh1yVugMquBVq7wQlfEhaUaCm5qHkQyY4oCQc=;
-        b=ImcayR12PowJQ2VsQGHsbnETmiKgHkKKWrg+jNmHgStHUPkhb6UYGPxHcfbnMqfRsB
-         8C4ebU8PvkjpJ1qIwPLSOuFpk4Lxe/tDg+z3Ycxr3j9L+oumUrrMuD7GEjGjO8CTEbx3
-         9vLDdjpG9x9Eg05ygjuVkTB6CGdUnz8q2B5N/HaeL5Ldn41Y5hWKCFn/xtildAXqez25
-         LN/2CPcrA7u+ONWX4PSoEwBKuXz7gP1SEL8vmNvDXrcZBgpIr7oWsFxbF5x/vokK3Xz4
-         0SLAPSdhPZR8p5Gb6GC0t3+uSEsGcB5ande8P4ifZoR/4C7wb7wLaMO7GNqj4gLBAaT5
-         SjcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797490252; x=1798095052;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8dAJL4oh1yVugMquBVq7wQlfEhaUaCm5qHkQyY4oCQc=;
-        b=mNlv/f+lyq/VkJ8RUim4+0SDJ0zaMreInN7GaXehmYkLM2wHb1KgPjBjwuZLCBaCEn
-         0Gcw4IohqVZhHNAFNZeDrZpMP9HsFszBy+6zAlSoMbG174jj5evB/htZGNs5Yge1rJar
-         KOePzYeVHD1/Op+N1tArow9FSTzE1NmoJZ1o7KAb5/2BAXdr5ZHeNmhgVaPMod1fD92p
-         h0v5J2hP75MMGbJ3zj3Uq4vG57qrwArFUc8kZelRvNCKO/fDd9ylgewqMpYc3EbpM6o1
-         A0X8o6AeamxAHli3BDrxWddE8jl90qnOG1ndAGxlRlJS8i0bFfZgzVHCD26PHLgSciF4
-         fSQQ==
-X-Forwarded-Encrypted: i=1; AL+hErEsUhQ/IyJb6W8BrpxkGSOYzbQMnkVcYKCm8DCGGv7fUngg4OB8BaU+gJY9zkftLM7jaWtZRRM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0sPdhDLrj8wx8u6U6J9WShw1TE91jxwXu230uVNH6A44z1sVJ
-	6Cg0nC2uWgLdoNWSbjsLFgwpoGHzodLTyN5cRzd5tF6DPH3bW7/9K5iOPJAWgjMkqBZ6QM8n2aQ
-	wqFBlWLAXvoIU3bN4dVVXSmeQ3s8DwvN6ELUgpFZsdj9BTB6e5jwdK3OFaqg=
-X-Gm-Gg: AZFdTZdGUZ9IHgkJBhfF0wKPF1+CX1CCZXX2iQDSn7Fo6qma0coioBqeIrvqqCFycjP
-	kaK7HP2ZEdwwu64sVpIa7ryc9UJQQiA2/AsIxX0KbUYU2lecSK1bSJoMeuqnkHcq0BktLxH/bh4
-	/PqUuL3Um1kUMZVONiUypbaSzyhXXMv4bqIWbCEW62v3aaw05udp03/XarnVA19j42wwdUuA7A/
-	iRKh5NEWlKJoD5c6MEyyr3m4DM+UZn0WCXLX9D2ZT4pmbPfKDk/5oB/AkgOPJQ/uRnL9QFpRMSH
-	j+etbC6t5Hn9tDXIND9XH57Zw4lKZsXLylzn78cOM9Xq/q+GBT2nf8blRNkFjdAaxRL8+sQ1rjr
-	ito4IHvuJPHPnZF10Q3XD1QoIOE80VDEnah3dNq9apJFrRNsCVRXqo2hnmALkkuwxrw8aF0kl
-X-Received: by 2002:a05:6a00:1c98:b0:8e9:301c:89d9 with SMTP id d2e1a72fcca58-8f212c97208mr666589b3a.39.1797490251725;
-        Wed, 16 Dec 2026 22:50:51 -0800 (PST)
-X-Received: by 2002:a05:6a00:1c98:b0:8e9:301c:89d9 with SMTP id d2e1a72fcca58-8f212c97208mr666561b3a.39.1797490251234;
-        Wed, 16 Dec 2026 22:50:51 -0800 (PST)
-Received: from oss.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a0b9a42sm6999263b3a.34.2026.12.16.22.50.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 22:50:50 -0800 (PST)
-Date: Thu, 17 Dec 2026 12:20:43 +0530
-From: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-To: Alex Elder <elder@riscstar.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-        kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
-        krzk+dt@kernel.org, conor+dt@kernel.org, hkallweit1@gmail.com,
-        linux@armlinux.org.uk, Daniel Thompson <daniel@riscstar.com>,
-        ansuelsmth@gmail.com, donggeunyoo.kernel@gmail.com,
-        lorenzo.bianconi@oss.qualcomm.com, devicetree@vger.kernel.org,
-        netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Maxime Chevallier <maxime.chevallier@bootlin.com>
-Subject: Re: [PATCH net-next v3 2/2] net: phy: qcom: qca808x: Add regulator
- management
-Message-ID: <ayOGQ7+UwDTlsN6g@oss.qualcomm.com>
-References: <20261217001248.2558159-1-elder@riscstar.com>
- <20261217001248.2558159-3-elder@riscstar.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=E0sNh1jT
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ctz42hnGj/6ns1XGwxosrhNFrqhQjC8t3+RbkUkwgMI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797490542; v=1; x=1798095342;
+ b=E0sNh1jToWIJocgaSQ6yy8D6k3eEGNmaJAsOKOSfzoyBYoZuSE3kRAit6pu4savnDH8IucRd
+ oQYQSEz//qWG2znBHWUmwO31WxnMxHG9ouVzBgegedxqWX5lx3LLXGzAIJJNhiaiXFnUP3cMso9
+ F0yHKcLhN7bJ5W1/xkpUze1o=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id d6faf72afebb7d8d;
+	Thu, 17 Dec 2026 06:55:41 +0000
+X-Mizu-Trace-ID: d6faf72afebb7d8d
+X-Migadu-Flow: FLOW_OUT
+From: Hui Zhu <hui.zhu@linux.dev>
+To: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	JP Kobryn <jp.kobryn@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <shuah@kernel.org>,
+	davem@davemloft.net,
+	Jakub Kicinski <kuba@kernel.org>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	KP Singh <kpsingh@kernel.org>,
+	Tao Chen <chen.dylane@linux.dev>,
+	Mykyta Yatsenko <yatsenko@meta.com>,
+	Leon Hwang <leon.hwang@linux.dev>,
+	Anton Protopopov <a.s.protopopov@gmail.com>,
+	Amery Hung <ameryhung@gmail.com>,
+	Tobias Klauser <tklauser@distanz.ch>,
+	Eyal Birger <eyal.birger@gmail.com>,
+	Rong Tao <rongtao@cestc.cn>,
+	Hao Luo <haoluo@google.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Kees Cook <kees@kernel.org>,
+	Tejun Heo <tj@kernel.org>,
+	Jeff Xu <jeffxu@chromium.org>,
+	mkoutny@suse.com,
+	Jan Hendrik Farr <kernel@jfarr.cc>,
+	Christian Brauner <brauner@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Brian Gerst <brgerst@gmail.com>,
+	Masahiro Yamada <masahiroy@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Jason Xing <kerneljasonxing@gmail.com>,
+	Paul Chaignon <paul.chaignon@gmail.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Geliang Tang <geliang@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Cc: Hui Zhu <zhuhui@kylinos.cn>
+Subject: [RFC PATCH bpf-next v3 0/6] memcg_ext: dynamic memory.low protection requests
+Date: Thu, 17 Dec 2026 14:55:11 +0800
+Message-ID: <cover.1797488932.git.zhuhui@kylinos.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -127,101 +120,125 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217001248.2558159-3-elder@riscstar.com>
-X-Proofpoint-GUID: K9JSz6EBgRi5Brp1QjUHyBBXaq9yQjga
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAyNyBTYWx0ZWRfX+JV1dVoszjAD
- EKD8YoRM6CL3nyfVUTSe/p3Tel1LnX9zWjkROm95W6dxrZXTkdXl+oOrHlttCxu55ReDKLCWwbG
- Rj0awv+11+zJuupWY3CJNf0RJ7nYTGx+bQCI0Wv69Z+3gMX7lP5plmeGPMBMJRCJYP0882gGX0w
- 1qaQHRWK5Jx79a7CAWuqE/yN3s1WIvY3NLrRSVXdHXK55tku126ofoaEDoFOdc86G3ZIzaSTqm0
- Ufek1xiSs3QYoIo5+Udpea9w2aH6wMW2+Z7oxeBuD79Kv/hQALrOJF3qaKykugZYGYczYxC/NGw
- F74EKUEL1f0J8XqPaE2rC0TxNiSAYDjsnOKC7cL0mbtT8LQbzojdOwZUP76yHQjIUiS8f7iM9B5
- okZGdgGeiUD4stcG88afHjsG+7WMdI2wrLZ+bxvUkxRSaNZ99a87O0+1YOBNCrlZgpU3VTziJY5
- xdBL+Hp+LxBX5YL4hjw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAyNyBTYWx0ZWRfXxoZbNSQcLHdG
- oUHcLXBfVCh08cL+k92H4fHTgE86rAp7s5Fu4+mZTcXXeNgWEAz9CCggL2yNjhIHfuFtEmpWE+V
- cL9/dtVnGR6FF1f9W9KByWnMCkyuXfU=
-X-Authority-Analysis: v=2.4 cv=LdmpeTfi c=1 sm=1 tr=0 ts=6b23864c cx=c_pps
- a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=ee_2aqc6AAAA:8 a=P-IC7800AAAA:8 a=EUspDBNiAAAA:8 a=eHPiN4gzVGcp_sCE5DwA:9
- a=CjuIK1q_8ugA:10 a=OpyuDcXvxspvyRM73sMx:22 a=VOpmJXOdbJOWo2YY3GeN:22
- a=d3PnA9EDa4IxuAV0gXij:22
-X-Proofpoint-ORIG-GUID: K9JSz6EBgRi5Brp1QjUHyBBXaq9yQjga
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 adultscore=0 priorityscore=1501 clxscore=1015 phishscore=0
- spamscore=0 bulkscore=0 malwarescore=0 suspectscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170027
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 06:12:47PM -0600, Alex Elder wrote:
-> From: Daniel Thompson <daniel@riscstar.com>
-> 
-> QCA8081 appears in embedded board designs paired with GPIO controlled
-> regulators for its power rails. Add logic to allow these regulators to
-> be turned on during a probe.
-> 
-> In order to avoid the complexity of tracking state for suspend with and
-> without WoL we take a tremendously simple "always-on" approach to
-> regulator management, essentially relying on BMCR_PDOWN to conserve
-> power when the phy device exists.
-> 
-> Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
-> Co-developed-by: Alex Elder <elder@riscstar.com>
-> Signed-off-by: Alex Elder <elder@riscstar.com>
-> ---
-> v6: - Added Maxime's Reviewed-by tag
-> 
->  drivers/net/phy/qcom/qca808x.c | 29 +++++++++++++++++++++++++++++
->  1 file changed, 29 insertions(+)
-> 
-> diff --git a/drivers/net/phy/qcom/qca808x.c b/drivers/net/phy/qcom/qca808x.c
-> index 59084c03e7a95..ec05b77b99542 100644
-> --- a/drivers/net/phy/qcom/qca808x.c
-> +++ b/drivers/net/phy/qcom/qca808x.c
-> @@ -1,6 +1,7 @@
->  // SPDX-License-Identifier: GPL-2.0+
->  
->  #include <linux/phy.h>
-> +#include <linux/regulator/consumer.h>
->  #include <linux/module.h>
->  
->  #include "qcom.h"
-> @@ -181,15 +182,43 @@ static void qca808x_fill_possible_interfaces(struct phy_device *phydev)
->  		__set_bit(PHY_INTERFACE_MODE_2500BASEX, possible);
->  }
->  
-> +static int qca808x_power_on(struct phy_device *phydev)
-> +{
-> +	static const char * const regulator_names[] = {
-> +		"avdd18", "vdd", "vdd18", "vdd125"
-> +	};
-> +	struct device *dev = &phydev->mdio.dev;
-> +	u32 count = 0;
-> +	int ret;
-> +
-> +	for (u32 i = 0; i < ARRAY_SIZE(regulator_names); i++) {
-> +		ret = devm_regulator_get_enable_optional(dev, regulator_names[i]);
-> +		if (!ret)
-> +			count++;
-> +		else if (ret != -ENODEV)
-> +			return ret;
-> +	}
-> +
-> +	if (count)
-> +		fsleep(phydev->mdio.reset_assert_delay);
+From: Hui Zhu <zhuhui@kylinos.cn>
 
-Nit: should we just do fsleep(23000) here? Since "reset-assert-us" is
-not a required property in the binding.
+This is v3 of the RFC "memcg_ext: dynamic memory.low and memory.min
+protection" [1].  It lets a BPF policy request memory.low protection and
+be arbitrated like a write to memory.low, instead of deciding whether
+reclaim skips the cgroup.  The design is unchanged from v2 [2]; v3
+rebases onto current for-next, cleans up the commit messages and updates
+the measurement.  For review convenience it bundles Shakeel Butt's
+bpf_memcg_ops base [3] (patches 1-3) with the protection work.
 
-I am fine with both approaches, so:
+The RFC let a policy skip reclaim for a cgroup whose usage was above what
+its parent affords, bypassing the cap effective_protection() applies to
+keep delegation safe.  The fix, from v2 and kept here, collects the
+request before the effective value is derived and claims
+max(memory.low, request), capped by the parent's effective protection and
+shared among siblings by the same code as a declared value.  A request
+moves protection within the parent's budget but cannot lift the subtree
+above it.  memcontrol.h is untouched.  The callback now runs for every
+memcg on every pass; with nothing attached a call is a page counter read,
+a static key check and a comparison - measured at ~59k calls per 30s
+window, 58ns each, 0.01% of one core.
 
-Reviewed-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+The review asked why userspace cannot just write memory.low - the same
+question Michal asked on the v7 thread [4].  The conclusion, substantiated
+by the data below: deciding at the collection point protects the victim
+far better than a userspace agent writing memory.low - even one polled as
+fast as 1ms - and at a small fraction of its CPU.  Userspace can write
+memory.low, but only between reclaim passes: direct reclaim examines
+memcgs one at a time, and in a burst the working set is stolen within a
+pass, before an agent can be woken, read, decide and write.  The in-hook
+policy decides inside that pass and closes the window.
 
-	Ayaan
+Here is how it was tested.  Three arms run the same policy on the same
+evidence - the fall rate of the victim's memory.current, which reclaim
+uncharges synchronously - and differ only in where the decision runs: U, a
+userspace agent on a 5ms timer; B1, a bpf_wq callback on a 5ms timer whose
+verdict the hook executes, the control for "the action runs in the kernel";
+B2, the hook deciding from ctx->usage on every protection pass, the only
+arm that claims something userspace cannot do.  The workload places a
+victim A (32M file re-read on a 500ms pace, hooks attached), a filler B
+(112M of file cache rewritten continuously) and a one-shot 64M anon burst
+C under T (memory.max=160M, memory.low=64M, swap off); the metric is A's
+pgsteal over a 30s window.  On QEMU 8 GiB, no swap, psi=1, kernel
+7.4.0-rc4, 15 rounds in rotating order with a per-round sanity gate and
+cache dropped between runs:
+
+  pages stolen from A, median [IQR]
+    B2 in-hook     1108 [897-1346]
+    U  user        6297 [5690-7168]
+    B1 bpf-poll    5153 [4590-5588]
+
+B2 is 5.7x below U and 4.7x below B1 (Mann-Whitney p < 1e-5), with
+complete separation: B2's worst round (1478) beat both other arms' best
+(3564 / 3622) in all 15 rounds.  B2's whole in-hook cost is 0.01% of one
+core, 2.6% of the userspace agent's CPU.  B1 polls in the kernel and is
+still 4.7x worse than B2 - what matters is deciding at the collection
+point, not merely running in the kernel.  Sweeping U's polling interval
+(1/5/20/100ms) maps its latency/CPU frontier: even at 1ms U leaks 2384
+pages at 386ms of agent CPU, which B2 beats (1108) at 1/113 of that CPU.
+A PSI-poll trigger never fired: the victim stalls ~0.5ms/s, far below the
+trigger, while the filler stalls 30-46ms/s, so PSI-on-the-victim cannot see
+the theft.  The full method, protocol and raw rows are in the repository
+[5]; this run's CSV and per-run logs are at [6].
+
+memory.low is soft protection: reclaim can still override it when the
+parent's max cannot be satisfied from unprotected supply (this run had no
+such override storms).  memory.min, the hard guarantee, is out of scope.
+
+Patches 1-3 are Shakeel Butt's base [3], included so the series stands
+alone.  Patch 4 adds a prog_tests harness for the lock-holder sample.
+Patch 5 is the core change: page_counter grows low_req, the claim becomes
+max(low, low_req), and the callback moves to
+mem_cgroup_calculate_protection() so the request is collected before elow
+and recomputed every pass, with no cleanup on detach.  Patch 6 adds a
+selftest checking one request against three parent memory.low budgets
+(0/2M/16M): the effective value stays 0, is capped, or is granted in full
+with reclaim skipping the victim.
+
+[1] https://lore.kernel.org/all/cover.1793086858.git.zhuhui@kylinos.cn/
+[2] https://lore.kernel.org/all/cover.1794393349.git.zhuhui@kylinos.cn/
+[3] https://lore.kernel.org/all/20260921192559.2619635-1-shakeel.butt@linux.dev/
+[4] https://lore.kernel.org/all/cover.1779760876.git.zhuhui@kylinos.cn/
+[5] https://github.com/teawater/memcg-async-reclaim/tree/memcg_ext_20261109
+[6] https://github.com/teawater/memcg-async-reclaim/tree/memcg_ext_20261109/log/run-20261216-064618
+
+Hui Zhu (3):
+  selftests/bpf: add a prog_tests runner for memcg_ops_lockholder
+  memcg_ext: arbitrate low protection requests like memory.low
+  selftests/bpf: Add bpf_memcg_ops protection test
+
+Shakeel Butt (3):
+  memcg_ext: add cgroup-attached bpf_memcg_ops
+  memcg_ext: allow BPF to defer memory.high enforcement
+  selftests/bpf: add a cgroupfs lock-holder bpf_memcg_ops sample
+
+ MAINTAINERS                                   |   1 +
+ include/linux/bpf-cgroup-defs.h               |  21 +-
+ include/linux/bpf-cgroup.h                    |   5 +-
+ include/linux/bpf.h                           |   2 +-
+ include/linux/bpf_memcontrol.h                | 157 +++++++++
+ include/linux/cgroup.h                        |   7 +
+ include/linux/page_counter.h                  |   8 +
+ include/linux/sched.h                         |   4 +
+ mm/bpf_memcontrol.c                           | 271 ++++++++++++++-
+ mm/memcontrol.c                               |  61 +++-
+ mm/page_counter.c                             |  51 ++-
+ .../bpf/prog_tests/memcg_ops_lockholder.c     | 309 ++++++++++++++++++
+ .../bpf/prog_tests/memcg_ops_protection.c     | 297 +++++++++++++++++
+ .../bpf/progs/memcg_ops_lockholder.c          | 222 +++++++++++++
+ .../bpf/progs/memcg_ops_protection.c          |  82 +++++
+ 15 files changed, 1482 insertions(+), 16 deletions(-)
+ create mode 100644 include/linux/bpf_memcontrol.h
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/memcg_ops_lockholder.c
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/memcg_ops_protection.c
+ create mode 100644 tools/testing/selftests/bpf/progs/memcg_ops_lockholder.c
+ create mode 100644 tools/testing/selftests/bpf/progs/memcg_ops_protection.c
+
+-- 
+2.43.0
+
