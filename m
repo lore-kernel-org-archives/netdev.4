@@ -1,68 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797536930;
-	b=IT5MjamAvJv/8bt5i1JMFUYbORSmpnewPNCFT7dMKSZr6MRkwKXkKYTGp2RyvEYq5q0k
-	 l6WmltiXkiDfghwAcSnvcOrMiyhQ5lWtgJWDnpVCYG+suynpK8W9Sy9JWorxAkx4gujhy
-	 +HKHj4YgX0Bz+cqRYCwdoVUyPVcW9Gu1/hrEcPDPL2IgFdif+GzMfMq+Z6YcoJySCn6px
-	 kpPib1gbn07BYljbTL+r4axJll9M/BOF6ga1B5YJ722Vj1bk8QzhIwG7uWOktkpfWjDhp
-	 +A3x+uAQ2INzAjHenU292o/JpY1R90ipuDfvzUarqUyov3NcUU3pReRngbu82zia4sg==
+	t=1797537007;
+	b=oJBd4UVlf6z/nXt4jYAy6WXpOHmLP85L3uqZsvbM7fIml5Pzk32hFLPcLVK9BPSFveWR
+	 /sgaAj9WG92HZg4ENhtUNvgazWt3WYE56enOzxOuV0ls2ihn3j2VMjEV8nzRh6WUS73zq
+	 OmP/GbV5JZ9z5CuRUwMA6pms8hRyoqH3jyn5BjrOS5lXxho+QcxscFqsf88y07RTlht1K
+	 pFgbMbUKvz0bQsE3+gLjphGWJqkR0NY5x0eu9Zq7WB4S1ZyGkkzVRe+DcRSMXOZTEUz+I
+	 avX7m9AyjyfPyCVr4pQ0acAvhc5bmNvkUEYozfLp5/zz+tPJAAexVcbkWWT9LqiaZvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797536930;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=UOwB042ma2epJkvDsnNvLE0bLydY99Njnk+cMeHOPAM=;
-	b=bmZmpD1myjb8N4gHWDZKtos4s0cYf8Y2kHKbdHjPi7hSHgrlfO6Cg2kXFjt6AGBpdA4Q
-	 +8kbzyTltLKDl4SNQ6UHyZHd4XGi8YsTyVZdi8e8TaRg8W0v5NaB8N8/mF5oVpfDXm51L
-	 aflAGlirvpS9LuMf7QcPBry0vsGTrqms2gu4WhKW8cdFXSPJOMB1I/m4vdQuzdTqCeHxD
-	 /UmnYEoVjwTyVPBzDsb/Xl8xUGbgNc+sofJZg3jkmHyUkWSREc0zCQjnU5DjVBEyLWlAn
-	 RkqhOhnFKtN+Q3khtSKuW1oJuNtHQ9/Amx9palnV2PSIAPinDIO7tGvAXJZHgzW2u8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797537007;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=XlI/Vpex+TWa4ReEb4INPMXlN5hAXTx9YqqRZSnNjCI=;
+	b=1/hdRyDm417l7DQdP2yHQ+pBlqEWQOwYkh7E45pUBKdHzCH1ydK/NFhbxRbBCHF4QHqN
+	 5ckMZhngG9nJBe8tBz7Emca+eBfbd4i7JcB+MJAPC/kyDn8QgxJMjcLlXuIkdGNvWgOMh
+	 JY8K6z793EmqRYcZuikkT6Cqhn3j0M6kWJHaBxyVLiuWVaLfr8NqMKF1L1ucCuUXTjGBK
+	 pmwMom/5uO3H9OP4kRVcZno64v0PqhLPn/MGYNnfxTRoY+fvikZJ7b+s/v5qRtjjiR2a4
+	 X7TYH8naz78ntquy19XmWW689kgrJVz9uMMG2pjleSe2ae9rU/Gg1vkSjzmS4EyEMWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=QSefHbfp;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzlC3qnV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B481606A31D;
-	Thu, 17 Dec 2026 19:48:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B481606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E02B4606A32C;
+	Thu, 17 Dec 2026 19:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=QSefHbfp
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=UOwB042ma2epJkvDsnNvLE0bLydY99Njnk+cMeHOPAM=; b=QSefHbfpGlQaYW1oAaelYiI7fp
-	88Y11FXW2noRCivKbEGDcCpYh5Tuf6sTiT4fYExDkNhgyNfJXbY4FAx/R27VWWAYmeI+WnGwwThi0
-	o689OqYX0O+k52U+KRgpXPjMp6X1Qq5xDkzMDMt0gJDxBZC1BO7LceCBuONlZCXJ+3kE=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xeHSv-005kYW-R9; Thu, 17 Dec 2026 20:48:37 +0100
-Date: Thu, 17 Dec 2026 20:48:37 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Suraj Gupta <suraj.gupta2@amd.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	Michal Simek <michal.simek@amd.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
-	Daniel Borkmann <daniel@iogearbox.net>, netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, git@amd.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net v2 2/3] net: xilinx: axienet: Check device reset
- result in ndo_open
-Message-ID: <acda4968-1d5e-4924-bfc8-a4bf7de2cf38@lunn.ch>
-References: <20261217122704.3807004-1-suraj.gupta2@amd.com>
- <20261217122704.3807004-3-suraj.gupta2@amd.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzlC3qnV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B835E1F000DB;
+	Thu, 17 Dec 2026 19:50:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797537006;
+	bh=XlI/Vpex+TWa4ReEb4INPMXlN5hAXTx9YqqRZSnNjCI=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=MzlC3qnVSlkc9WoVjkBYL1G0ARHuv6ybzgwzKnk/ckP/nZQYoruuqPn46JSHZguf1
+	 CjOkZiV+C2ofebpahWepcxj/4CjbnsiP8wsF6JNWcal6o/nYj9/0Ov8ELYJs6dhSVg
+	 fAPzp6R7uw+WDSeMmx86Al7jdCVxGkFP88ap/mwDvUw+/b0c8Pmn5i4WZJ6hD3y1en
+	 SfNfK7ilywCR6bTeWfDTNRHDE5gnoNbLwsa71nRSpeL4TONTZ7S7lfGSvjM5zpmNcA
+	 TILUxWqu8n6e+Yd+yygigSYAhMtAXsVJe1uEWg0lofJtHmyEfT8DakdYhxwFCgKkEP
+	 tG6TBsXEQZNvA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACD91380823D;
+	Thu, 17 Dec 2026 19:50:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,27 +53,45 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217122704.3807004-3-suraj.gupta2@amd.com>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] tcp: fall back to a copy at the folio refcount limit
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179753700524.671388.12384098891138525204.git-patchwork-notify@kernel.org>
+Date: Thu, 17 Dec 2026 19:50:05 +0000
+References: <20261211172730.32051-1-mason@kernel.org>
+In-Reply-To: <20261211172730.32051-1-mason@kernel.org>
+To: Chris Mason <mason@kernel.org>
+Cc: edumazet@kernel.org, ncardwell@google.com, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, davem@davemloft.net, david@kernel.org,
+ netdev@vger.kernel.org, kuniyu@google.com, horms@kernel.org,
+ pfalcato@suse.de, hch@lst.de, linux-nvme@lists.infradead.org,
+ linux-kernel@vger.kernel.org
 
-On Thu, Dec 17, 2026 at 05:57:03PM +0530, Suraj Gupta wrote:
-> axienet_open() stores the axienet_device_reset() return value in ret and
-> then overwrites it with the phylink_fwnode_phy_connect() result without
-> checking it. On the non-dmaengine path, a DMA reset or PhyRstCmplt
-> timeout, or a failed descriptor ring allocation, goes unnoticed. The
-> rings are then NULL, but open carries on and the first transmit
-> dereferences the NULL TX ring.
+Hello:
+
+This patch was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
+
+On Fri, 11 Dec 2026 12:42:55 -0500 you wrote:
+> nvme-tcp corrupts data on disk when writing a page that has reached the
+> folio refcount limit.
 > 
-> The check was dropped together with the MDIO re-enable in commit
-> 253761a0e61b ("net: xilinx: axiethernet: Enable dynamic MDIO MDC").
-> Restore it. axienet_device_reset() releases the rings itself when their
-> allocation fails, so there is nothing to unwind.
+> TCP can't take a reference on such a page, so sendmsg(MSG_SPLICE_PAGES)
+> fails with -EFAULT, even though a copy would work. nvme-tcp then gives
+> up in the middle of a PDU, and the target takes the next PDUs for the
+> rest of the data. Other senders, such as iscsi_tcp and libceph, drop the
+> connection.
 > 
-> Fixes: 253761a0e61b ("net: xilinx: axiethernet: Enable dynamic MDIO MDC")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Suraj Gupta <suraj.gupta2@amd.com>
+> [...]
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Here is the summary with links:
+  - [net] tcp: fall back to a copy at the folio refcount limit
+    https://git.kernel.org/netdev/net/c/165445225ae2
 
-    Andrew
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
