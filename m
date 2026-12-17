@@ -1,73 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797542203;
-	b=nM4XV2iSdt6ZyLrTOt+iGGjJteaiGX3hWwtvdwADMoDWCMfURJWDfIRLI3KMDDcBdsWa
-	 7GwmJbpkZgQEe2tPV8CXwenMosQxhZ3SkfMQXNi2v/zL4YhxCJGG6l+gteXpUqqC4y2XH
-	 jp8Ite3bBxfo6KiFp2oFCJoEoIvYUjHIkwVmWW39y8rZYeX1ik6GG+PljdmLpi/36Xq/E
-	 eHDFJ6BQC0nrDbTiczkV7Hdn0rfbaAKK0Nnu+yQYO3CVtSpu2Fr0HhBh7DIexttxveNxr
-	 OiKguqEIi/pMGJ5XpJI6CKNvpQUUtRk0Fo/9jyFRLty6jBybqb9Bl1qnomVBQt0qknA==
+	t=1797542312;
+	b=W/Fd81lCzLe6bps37nX/uaO99nPfcnJgRdouRnJFwlV9kKg+kfLp4YlVkPMBjR1mLPHh
+	 eQaoZ/5EZ/8wCVy6qXtkTt9QxSXvHhALVogGLeUUVOXNZwBGYViDVjZLpTg2xibZaPQiO
+	 0qgwy6VW4c+1eJ9x6GYzYe9vAkUEgw7hdibhm9tFQW/4rl/vxoPIW9LkW8F63LrloJqxQ
+	 hZ7Rtbd9eDtnEbSrnjgn+q0X3Z/OYTss4QsYsWI57fPia05N3XomAr0FInIJFnDXZQxjH
+	 /I3nfWnRYIrrzEgzrEyFw10WnnWm+afW9z/uFGkl81SYpEFbWJ8JftXM14a3Xqc6fLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797542312;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=BF6pCGPL9LQNNpiBj49Ui4ckQPyyn0Y1GVTYGBCwgqw=;
-	b=MUaxJFIcwYiCg4bQrJNlId7GpoB52G5KOJuUSURnX6Lh+uQgJFdcucJPF59GsYprrD1v
-	 Y3tNtLi3N1QjeK7EUhfzHHhVztFJm6WHH5hMeWXmbZFDRNdFB6X7E9q4PZOkf2A/bdgqC
-	 eQCRW9oyLRE85Zgm0AJF02j6vRYL7D/sEcumIawTTJIwbagMvtc//VpJ8YMlsskNeeMmS
-	 EBR0wMVBMIBq6dnQafC4Cwf2aEgXFoJB+HhhSfMHGznuhEfXAMxI3opG4X/1GuQ1sgXiO
-	 oMfY/NEjjLvDzAysOJV6myhuwkCAopyfHukW8+sVlDwoa19oLBoAOq/xGiPDWyt2/Pw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=6apRJmRzPuDYIEoGp+TGOoJw/v2PR32GMyWi7NjuUjw=;
+	b=c9SLORzdYKm4T4naPNs3rnmmEO2FF7miBdYEdGIkdAW4nfQGi6tIl68BhW+TF+FPSrHS
+	 s5sKVzHZKNCJjzYMY7jFG9pb+0gkVSG2ZdpWW1wJ8mwGjKb8TTLTLHhGGn5WJftiaLjnO
+	 FS0GHZdQaH/H6VjlTfcRo67lPajs0vpEtPg5VO3hjlARa6rL07wWfrjjYSYf5ItZ9Z1Hh
+	 G3fSnt2rniYBePbRqS5/gyBd0ogu9fFlXxEs38k7vSU9TQQk8Lx4bTmVi/EQUQQW+gajm
+	 6+obGHV9dNY8MVRXwia1HLIXiF3q5p9HUNrW+RNBadkjnJgDUQvQ3qXQyQMFqfyLovg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Dg1o4hCB;
-	arc=none smtp.remote-ip=209.85.160.197
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YVPjU+IU;
+	arc=none smtp.remote-ip=209.85.219.69
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71855606A331
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 21:16:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71855606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5BC3606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 21:18:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5BC3606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Dg1o4hCB
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-560292e4c75so24182591cf.3
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 13:16:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YVPjU+IU
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-921df40991cso13365216d6.3
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 13:18:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797542201; x=1798147001; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797542311; x=1798147111; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BF6pCGPL9LQNNpiBj49Ui4ckQPyyn0Y1GVTYGBCwgqw=;
-        b=Dg1o4hCBKb+w9G4LrVdntUtffGW6uSIlbdj2ZizX8Ojiu2fHlWKGkhq2gJSP2tE3K2
-         mUTbDMcBFIWvZZD9zeECFRqCCVnB2qYiHmVK/yp7lnME3mGm6MF/5uu3Rp80Ijec2kI3
-         tNp2kascTmWbPAcqsY61hap+lxIh7YzP18zahf+oVKXQ2lk9yWqydf54TZU18S93OBe9
-         OgoOsoF3D5rilkTNOI3PWOjEjQzHJTf95OX95V8bUKRmx6nC125EGsXYolnx7FRDeZOL
-         SO5nfHz9Plzr6tHIJvUU8MpxdsOOXb7vSquBQhZoGR67zz/VxIYzC5yq68OgRiyFgXsd
-         4UBA==
+        bh=6apRJmRzPuDYIEoGp+TGOoJw/v2PR32GMyWi7NjuUjw=;
+        b=YVPjU+IUi8AqnuAsBU4TtmHodMgQyG8IokUgrniSZDKEu3UQKGofwXDiXHFbGlQZmR
+         R9YthenR0FHiq8qSvUtXrsClttfJsNwH0HHcxMZsVLRoyu6e4oTN3lVy6Dq3dnNHQzXE
+         ESVqJ4wIlBLlWC0h9D0ml26fAY+48rrnppdKaAT5bz3F5T2kEYk3yQO1E6fUxK2BbSHF
+         I85v9opsOxALAYXf+831wfS8a/b/RKtN1kwBvElKv+snZNHV7Evod2mHD4I4D+xo4Zzl
+         D4CZ3ODZ+kLE2zch4NtBbSnb37ul4Z5H+W7lWfX9pth56ClY58OAMb9TFCb0UfclHYUJ
+         zZKA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797542201; x=1798147001;
+        d=1e100.net; s=20260707; t=1797542311; x=1798147111;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BF6pCGPL9LQNNpiBj49Ui4ckQPyyn0Y1GVTYGBCwgqw=;
-        b=mjGL6mH1rZdUkgnseip1jbzzgUo+4VJ/AX7d/jL8cAaZGXV9+3FSr2001hqg+cwPIk
-         /kdOi52pIoCHLuYXNVL08H/Ou6sloH6oDEaOpu1mJ0lTjsVC4ZsQ2vAHy8cGgf40iPkW
-         fwDT5JZTFF+VB6qwk9btFEUWA0Z++q6TFqaaYmrnxAeurjfTO9/4G6aPDybvonbJbqIA
-         TvZ5E+R/tPZVHbD2OoME8Hka6AWGFa6Cbgsl9Jaoi064Q80g2RLFADv7a4BuVjbRWDLD
-         LQKSIsCHs6nl2qHTwqChJgt7w65h19hHxQKN/He63CvCAtLoWAN0M5i9h1pTg7gmrWxf
-         3ykQ==
-X-Gm-Message-State: AB4q+uF7Nsqb9I045LMPz3UrB+GgKv94GPbPgs6j7OEm1c/hUrw2xCfK
-	Ng7jIoxr7zaZx+NMiPBRCGlZWuH5lnL4juwVwt6q0lzYL3OxpbNuB80UHY677mU2SyP2fa8j6dK
-	F1XWJyU5znw==
-X-Received: from qtss1-n1.prod.google.com ([2002:a05:622a:a9c1:10b0:55d:38be:35af])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:a20f:b0:55c:cfe6:80c0
- with SMTP id d75a77b69052e-56050a1eaf5mr45563531cf.26.1797542201087; Thu, 17
- Dec 2026 13:16:41 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:16:40 -0500
-In-Reply-To: <20261210014221.546-1-chenaibing@cmss.chinamobile.com>
+        bh=6apRJmRzPuDYIEoGp+TGOoJw/v2PR32GMyWi7NjuUjw=;
+        b=tUCiZyhAK93NueXUdSfiI04xcg1WgbYQFaVzRkKuTbyogPH1j2nmBtjMQmhBi8rjHG
+         L6Z9R2lF1BKd6LhSizQuh0z6ww3zDGF/fvBDBJClpQIeuyXBHDnqFFDy7zUy2uLUm9z/
+         QOwM5i0LZznPzlvZjFCJENKtLOVbs7FA62yLswUJxUM1tAct5EfTjjUZ7f9FE1BcyoS8
+         IKIqsEYLVrJ7auWp1Fjq2FOsH0b/FgmT+CRiTwVJ2Vrp0rdEV2JJQNu3thexAzL4FF5q
+         tPAy/AQhAmAc96SMIV/EJYa4V9mdQq6+DQtpoHiY3D6l54n9cVOouEqvOpaHYNNHJBga
+         oJRQ==
+X-Forwarded-Encrypted: i=1; AL+hErFMh14rOV1fjv5HS2YScgQr2uNXtgSV7zKfu9FLTC2NZ7VVXk6o2IKslSOzpnC+3gaCJ2yam8Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/UAJ5bGyaiMzkzIPXDFuF9Uw19tmKcyqW4yN/PtMRbOE3Z3S9
+	oQs1Y2n9lHClrYxIKK6912mGXjk5s+KhL3hZj4RTaX/SjwN5j1RFIRXkQQXwlxw7e5hvvXNwkR8
+	cAc9Qtg0WsA==
+X-Received: from qvqh4.prod.google.com ([2002:a0c:fca4:0:b0:921:db34:3254])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ad4:5c47:0:b0:924:5280:fd95
+ with SMTP id 6a1803df08f44-92453213e07mr69366396d6.0.1797542310502; Thu, 17
+ Dec 2026 13:18:30 -0800 (PST)
+Date: Thu, 17 Dec 2026 16:18:29 -0500
+In-Reply-To: <20261210170758.5783-1-ahmadexp@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,80 +78,58 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261210014221.546-1-chenaibing@cmss.chinamobile.com>
-Message-ID: <willemb.16611cb8cfc4a@google.com>
-Subject: Re: [PATCH net-next v3 0/4] cxgb4/cxgb4vf: fix the W=1 name and
- fw_version warnings
+References: <20261210170758.5783-1-ahmadexp@gmail.com>
+Message-ID: <willemb.3204fe8a5867d@google.com>
+Subject: Re: [PATCH net v9 0/8] ptp: ocp: fix SMA routing and DPLL selector reporting
 From: Willem de Bruijn <willemb@google.com>
-To: Aibing Chen <chenaibing@cmss.chinamobile.com>, 
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+To: Ahmad Byagowi <ahmadexp@gmail.com>, netdev@vger.kernel.org
+Cc: richardcochran@gmail.com, vadim.fedorenko@linux.dev, andrew+netdev@lunn.ch, 
+	horms@kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+	pabeni@redhat.com, jiri@resnulli.us, arkadiusz.kubalewski@intel.com, 
+	jonathan.lemon@gmail.com, milena.olech@intel.com
 Content-Type: text/plain; charset="utf-8"
 
-Aibing Chen wrote:
-> Building cxgb4 and cxgb4vf with W=1 and the allmodconfig COMPILE_TEST
-> configuration fails today, because -Wformat-truncation is enabled there
-> and CONFIG_WERROR turns the warnings into errors:
+Ahmad Byagowi wrote:
+> Fix Time Card SMA routing and DPLL reporting. This series applies
+> independently of the SJA1105 and PTP core series.
 > 
->   cxgb4_main.c:1074:48: error: '%d' directive output may be truncated
->   cxgb4_main.c:1356:47: error: '%d' directive output may be truncated
->   cxgb4_uld.c:141:38: error: '%s' directive output may be truncated
->   cxgb4_ethtool.c:209:52: error: '%u' directive output may be truncated
->   cxgb4vf_main.c:371:38: error: '%d' directive output may be truncated
->   cxgb4vf_main.c:1560:44: error: '%u' directive output may be truncated
+> Changes since v8:
+> - Put DPLL readback before auxiliary route preservation so an
+>   intermediate commit never writes a route the getter cannot decode.
+> - Cover the actual DPLL core get/set sequence in the local fixture.
+> - Keep disabled-input handling with readback. Describe the output
+>   enable-bit fix and the empty SMA1 sysfs display without a default.
+> - Remove the auxiliary-route extack the DPLL core overwrote. The
+>   rejected 10 MHz request still returns EBUSY without writing.
+> - Wrap two driver comments and clarify that the ART tests used
+>   out-of-tree host fixtures, not physical hardware.
+> - Keep the bind patch read-only, with no SMA register writes at probe.
+>   The pre-existing both-enabled case can be fixed separately.
+>   ADVA capability reporting and debugfs snapshots are also separate.
 > 
-> These are not only build problems: the MSI-X interrupt names are cut in
-> /proc/interrupts for a full length port name plus a multi-digit queue
-> index, and the ethtool firmware version is cut as well.
+> Previous series: https://patchwork.kernel.org/series/1235107/
+> Review: https://patchwork.kernel.org/comment/27456768/
 > 
-> Patches 1 and 3 size the MSI-X name buffers for the worst case their
-> formats can produce, so the names are complete.  Patches 2 and 4 use
-> scnprintf() for the ethtool firmware version: the ethtool_drvinfo layout
-> is UAPI and cannot grow, so the string can still be truncated there, but
-> the call site now says so and the GCC builtin check no longer fails the
-> build.
+> Coding-assistant support was used to draft and split the SMA/DPLL
+> changes, prepare host regression tests and edit the changelogs.
 > 
-> Tested by building all four objects with W=1 in a COMPILE_TEST
-> configuration: all of them fail on mainline and pass with this series.
-> No cxgb4 hardware was available to exercise the drivers.
+> The local fixtures exercise driver callbacks and the DPLL core with
+> modeled registers. No physical Time Card or ART hardware was tested.
 > 
-> v3:
-> - fix the "%s-Rx%d" size (30 bytes: the queue index is an int).
-> - add 3/4 and 4/4 for cxgb4vf, which has the same two warnings.
-> - describe scnprintf() as silencing the GCC builtin check; a long
->   version string is still truncated, as before.
-> - realign the FW_HDR_FW_VER_*_G() continuation lines.
+> Ahmad Byagowi (8):
+>   ptp: ocp: serialize SMA routing across sysfs, PTP and DPLL
+>   ptp: ocp: program the encoded DPLL frequency selector
+>   ptp: ocp: decode SMA selectors before reporting DPLL frequencies
+>   ptp: ocp: preserve auxiliary SMA routes on DPLL changes
+>   ptp: ocp: recover SMA direction from both enable bits on bind
+>   ptp: ocp: correct the DCF output frequency
+>   ptp: ocp: correct the ART 10 MHz input selector frequency
+>   ptp: ocp: advertise only selector-supported ART frequencies
 > 
-> v2:
-> - size the MSI-X buffer as 2 * IFNAMSIZ + 11 instead of IFNAMSIZ + 27.
-> - use Link: instead of Closes:, as the lkp report is about an unrelated
->   thermal link error and only captured these warnings incidentally.
-> - add the cxgb4_ethtool.c fw_version fix.
-> 
-> v1:
-> - initial version, cxgb4 only.
-> 
-> Reported-by: kernel test robot <lkp@intel.com>
-> Link: https://lore.kernel.org/oe-kbuild-all/202604141419.a4vuNBN7-lkp@intel.com/
-> Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
-> 
-> Aibing Chen (4):
->   cxgb4: size the MSI-X interrupt name buffer
->   cxgb4: use scnprintf() for fw_version
->   cxgb4vf: size the MSI-X interrupt name buffer
->   cxgb4vf: use scnprintf() for fw_version
-> 
->  drivers/net/ethernet/chelsio/cxgb4/cxgb4.h    |  2 +-
->  .../ethernet/chelsio/cxgb4/cxgb4_ethtool.c    | 28 +++++++++----------
->  .../net/ethernet/chelsio/cxgb4vf/adapter.h    |  2 +-
->  .../ethernet/chelsio/cxgb4vf/cxgb4vf_main.c   | 20 ++++++-------
->  4 files changed, 26 insertions(+), 26 deletions(-)
+>  drivers/ptp/ptp_ocp.c | 182 +++++++++++++++++++++++++++++++++---------
+>  1 file changed, 146 insertions(+), 36 deletions(-)
 > 
 > 
-> 
+> base-commit: 08d0d57c8b4e3bb880f959d2ef94c67d4cce8a40
 
-This series conflicts with current net-next in
-drivers/net/ethernet/chelsio/cxgb4/cxgb4.h. Please rebase onto latest
-net-next and include the maintainers from scripts/get_maintainer.pl in v4.
-
-pw-bot: cr
+Please address the Medium sashiko findings
