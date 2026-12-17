@@ -1,95 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518428;
-	b=jJQpQrMIC4boYX3UC7ZA3oDcXgF9tWGGcW2FcYDl5QpVoQY9Z7dQOVqV168JjSI8vQpt
-	 969+CL7W/qxoSWTOJfDnoa3WtGox+uus7YBIkXSZIQSgVqRg4dybEWrLOvyS1Bhij1tKq
-	 48CKHmNadecSnGFyFPlpSXImNtlqid8FYTphGp49iQybro0Z21ULwxcyKpwL2eMSwonsW
-	 nqRX/mFgqXH6MBorO0ldboOE2zR0rCt8xQtHxCQ6yvBSoMAxdNeCySigaiEF4CSPaxIHk
-	 DxAYdYPEuDagEpegRam9wwcwdwW+ff+g4EN10advumpjIcc7R/KtsKDFF3vQ8nc67iQ==
+	t=1797518425;
+	b=aC6ta8n62SVGvunkGVLgoynhOsW+mz26V+wGuuFcVTPcjX9nC+XbEu4Zej4S3eJ4P7vi
+	 e6wNm24oNlOKKuU/Dr0sequEUYngKMoBqhTMrQUP/Dvsqxtv8Gm5lfnlGyFMSokDV7k6D
+	 ZNSQ7aS8kkftXot9O71Gik+7CfKSqsMY9yIBd28v2puRs35+o/apsR/le82FFkMJk9pZM
+	 APWk+6eXcqceqxE8pnd080V+6vqqkbGz6x6n6HNPvOqEaxpBUUR+Do6PdpLnIoW+1ai2D
+	 00/2SsmRfu9sHY9x8vtRCkBmovTSED0ZJWCDbZx9PxvsYq6gzCymPmKhWK/DmI3VkeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518428;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=M3DPmeKbpaUkDkpAdYhubgoItCRSbGmfZAPKIm8ZQnc=;
-	b=R677nJTXuKb8FxW4vFt2b7SeryU/FsBAaSYnGYFYTrz0VHYh9xiNoaiOyHeAj4Hf7AwR
-	 yEaLxwPQZnX5F7ncb8LV1zyzCPvv+NORVU38g8uKS+GEQ1XGJ4GYasoCKLysEbaISoxbR
-	 0IV4MKTup/0UOeSI3NdhQRwe6tjtV3xJ6ltiZ64Sm+Tx9vlCiWMcFtkV+xZno0wLh8KeM
-	 BO0GVND/xjDcixQu+I8upoqEJvFOr54to2AHjI3wdedrw6YU9qP/Mp6qBfg/BZu4AzyxK
-	 JbgqTTSlNyXksFxrOLM/A2OcypNFPtNKPpt4CheXwOlnD9gWn56yQQ9APnOp1GbKodw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518425;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=gdPVKCL8OTTGWvq44IeO0egkeFQOvr/FdcrlK60CJ3M=;
+	b=HQPtfBLtgCbsyfNwY+dAfTcLlrbMMXA7BJHK4Vu5HCFOdcxQvvSyISJWNagPANg5STOS
+	 Y2FB85L+3rDQhl8x65twsGOZPWNBXkmZ9h5/RKMC6LZ0ksKKl7QGLM19eHomLkt8wWamn
+	 kVgvNBjTO1/kxFIjsI5u9LfZFN07EuALFD1pVN35rI2ORGvOUTgwPbf6F40Iup/xrUVMw
+	 4Og3rVrY5neS9n1E+E1BMgSZIMvaddlExvrh/AFwC7jeDoWYKqMVNLpcR9GNB3qk3hKQO
+	 urdRKLou9p21nbvT1E4kPrf2oOgRuj/POJHcS+y07HrIR5s3H4FzXCOkNdU4rKN6H3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ElZS2tk4;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41CDD606A33D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 14:40:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41CDD606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=R4v2pNoA;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D663F606A323;
+	Thu, 17 Dec 2026 14:40:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D663F606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ElZS2tk4
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a7a3b29c11so364965e9.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 06:40:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797518426; x=1798123226; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=M3DPmeKbpaUkDkpAdYhubgoItCRSbGmfZAPKIm8ZQnc=;
-        b=ElZS2tk4/Up4G/Q6ZOfoL94EzjjIwKZWrFP0XC8ytea+b5VixOse43C2LvogOe6JtT
-         gcFdDZzsGFu1I7XvTInvu64oGA7NhnY4U+dbikAudh+FmcX7cV123G+gkxdeg/YHIXb9
-         cvJd/wUFlBLQJ8seQm2Fwq1uI5nyq+Q/am3tSsDxij4MsA31Qe+bW2JJGBfTJVhgo++T
-         hAyNxCIXzmsVH5cLapcp80Ng88hqYp1a5rBkpLXdoedKo4E02FhoPtHtgT3avKc8lgFx
-         bSPCrk1MWoIbb8Hs7N6Kk7Q5udlrjx/WJev85e8kDqxmP/YEyh3J58sh33FzSKSxY45v
-         SfTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797518426; x=1798123226;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=M3DPmeKbpaUkDkpAdYhubgoItCRSbGmfZAPKIm8ZQnc=;
-        b=P8ynr8fhplH9Sw+qBHRmF69+Pi2+e9URau7t10qt1Q0WVKsS8MHZ2UU7uOhXtOxK+4
-         rD2AR3I3hrhxaT2FLq8ZttV4trDtR+pNeXcREregeqhkUwyrBVuM9Sfsq9HU7D48EvZ1
-         ULvn17KpH0GWV8vtOdWQVo68oqX5wbkJH2xL7TvJRebojgmgxaaJCQKkUoiWQOU/XkT2
-         XOJsIJBJnxeWu67uJwJVgfG8pwhezQ46w3HkzO8Rjh4odEEc8YrQRKjhCPhxrB892Yni
-         D5QU2xxPRaNiNNBVrpBTLFSrwBZenhukhDbcPYczsMExRHrxhRqBN3HGmfKnvhBN1qSi
-         8WQg==
-X-Forwarded-Encrypted: i=1; AL+hErG0gugvZI5MmYrUr0yecUe7PkkIkvf35x4ztnqrqMbduEn8cv1Zdnx025c3uyDbw4CZ+Mcls7Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFs0j8CajVTTbICIiZFx4/NOz1kZbSCRjgJEc3FY/4XfhcKz3i1
-	IzxCtsIn+CBzv0JLNviD3yeJVWMwAM/L+OP9H96RJujNZwQbNk0Vpnft
-X-Gm-Gg: AZFdTZfgJwRiArv0tyJU8Z88DIz/we1Ttz2UZplRAWPd41mUziwDCw5wxRoKohqobJE
-	lQU6xB/0549KbBfPkQWt8yF2Ys7o8SO1MIlww+XY0kjQv2le7fDa/vo6rtx1lpyH+Tg/ppenzz2
-	gap+XrPHMpwC+b0LFCJQL/kIzir2qpxMwysXePtrr+99Zv+tXXumItsmx3bDqGYbT5OkyOojBEb
-	B1oCKMUdOG2IyAqfVICX8toXoJ7oPKblPtIoaq7FX128v160+2dfgUEwmj9zdwZIdUeVki1Dqft
-	FXxkt8hLkColjQ5qssLHWmUYAcud+dnor7HT2mc2KhX/u03A2ucaopIECSAn4HzEjpUcgQuP5xs
-	FqzG4Jc5v1G7QRCCJcbweZ+Ob7JEECT5Ops44tZo1OiARMRQss91mf7nZbCpbxU7mEQpbN7TmWl
-	Pc65+Eupqhq/s9srQSoND/jKEX+QThE4NNKwpwRlIwLFVGwiJs20lQzi7QJ4N/TlsBeXJ0oKB7d
-	SZ0T1uUWfuae1cBK7MrCAiuuVfeItQSdqyvjyykkZS/NWYABYHCVxDHG5x0MQP2I6IP+oTWx63f
-	XVBuYR7X34guBWtucWPksjig6nVCmkmOARxdUaVQFww=
-X-Received: by 2002:a05:600c:3f0e:b0:4bc:a43:762 with SMTP id 5b1f17b1804b1-4bd9e0a41f4mr33668035e9.1.1797518423499;
-        Thu, 17 Dec 2026 06:40:23 -0800 (PST)
-Received: from skbuf ([2a02:2f04:d204:2901:cab3:127d:5571:8ee0])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93488252sm117838375e9.3.2026.12.17.06.40.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:40:21 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:40:17 +0200
-From: Vladimir Oltean <olteanv@gmail.com>
-To: chan luna <NicoleBarnes6102@outlook.com>
-Cc: "akpm@linux-foundation.org" <akpm@linux-foundation.org>, 
-	Jakub Kicinski <kuba@kernel.org>, "przemyslaw.kitszel@intel.com" <przemyslaw.kitszel@intel.com>, 
-	"jacob.e.keller@intel.com" <jacob.e.keller@intel.com>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net v2] lib: packing: fix buffer underflow in
- calculate_box_addr()
-Message-ID: <ayPy-NeQIz59V5hb@skbuf>
-References: <DM5PR20MB2134B234F3251239A5187812D25E2@DM5PR20MB2134.namprd20.prod.outlook.com>
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=R4v2pNoA
+Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 6431720B716C;
+	Thu, 17 Dec 2026 06:40:22 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6431720B716C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797518423;
+	bh=gdPVKCL8OTTGWvq44IeO0egkeFQOvr/FdcrlK60CJ3M=;
+	h=From:To:Cc:Subject:Date:From;
+	b=R4v2pNoAz57Zge5e57T1e8krCFf5fmzbEyU79udiiqWOs16ja2qPVdybP7JZrahdt
+	 0iRrTAaxPCDlSSBV2ylZZfuTsxHvXlOqTZowkjrUMKWwqAILc5SNKZR8KXCd6NPqJs
+	 3BzxBtdX8St2+lb4hbbUC8FATlsODlMUstIkFMTI=
+From: Wei Hu <weh@linux.microsoft.com>
+To: longli@kernel.org,
+	kotaranov@microsoft.com,
+	kuba@kernel.org,
+	davem@davemloft.net,
+	pabeni@redhat.com,
+	edumazet@kernel.org,
+	andrew+netdev@lunn.ch,
+	willemb@google.com,
+	jgg@ziepe.ca,
+	leon@kernel.org,
+	haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	shradhagupta@linux.microsoft.com,
+	horms@kernel.org,
+	ernis@linux.microsoft.com
+Cc: netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	linux-hyperv@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	weh@microsoft.com
+Subject: [PATCH net-next v17 0/4] net: mana: concurrent HWC requests
+Date: Thu, 17 Dec 2026 14:40:16 +0000
+Message-ID: <hwc-v17.47d894491436d81db492091cf21791e8.0@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,205 +76,81 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DM5PR20MB2134B234F3251239A5187812D25E2@DM5PR20MB2134.namprd20.prod.outlook.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 01:15:15PM +0000, chan luna wrote:
-> From: luna chan <nicolebarnes6102@outlook.com>
-> 
-> calculate_box_addr() computes offset_of_group as
-> len - ((this_group + 1) * 4) when QUIRK_LSW32_IS_FIRST is clear. When
-> len is not a multiple of 4, bytes in the truncated most significant
-> group satisfy (this_group + 1) * 4 > len. The subtraction then
-> underflows size_t.
-> 
-> With QUIRK_LITTLE_ENDIAN set, adding offset_in_group produces a wrapped
-> index before pbuf. __pack() and __unpack() then access memory before
-> pbuf and shift the remaining bytes of that group. Without
-> QUIRK_LITTLE_ENDIAN, the underflow cancels during unsigned wraparound
-> and leaves the computed offset inside pbuf.
-> 
-> Compute group_size as min(4, len - this_group * 4) before selecting
-> offset_of_group. When QUIRK_LSW32_IS_FIRST is clear, set
-> offset_of_group to len - this_group * 4 - group_size. Every computed
-> address stays inside pbuf, and layouts for 4-byte-aligned buffers,
-> QUIRK_LSW32_IS_FIRST, and big-endian words stay unchanged.
-> 
-> Found by code inspection and verified with new KUnit test cases for
-> non-4-byte-aligned buffers touching the truncated most significant
-> group.
-> 
-> Fixes: a636ba5e8682 ("lib: packing: adjust definitions and implementation for arbitrary buffer lengths")
-> Signed-off-by: luna chan <nicolebarnes6102@outlook.com>
-> ---
-> Changes in v2:
-> - Add missing CCs (Jakub Kicinski, Przemek Kitszel, Jacob Keller).
-> - State how the bug was discovered in the commit description.
-> - Update author and Signed-off-by name and drop non-code notes.
-> 
-> Tested on RISC-V QEMU virt with KASAN and lockdep enabled; all 92
-> packing KUnit test cases pass.
-> 
->  lib/packing.c      |  6 +--
->  lib/packing_test.c | 93 ++++++++++++++++++++++++++++++++++++++++++++++
->  2 files changed, 95 insertions(+), 4 deletions(-)
-> 
-> diff --git a/lib/packing.c b/lib/packing.c
-> index bb1643d9e..8daf19489 100644
-> --- a/lib/packing.c
-> +++ b/lib/packing.c
-> @@ -61,14 +61,12 @@
->  static size_t calculate_box_addr(size_t box, size_t len, u8 quirks)
->  {
->  	size_t offset_of_group, offset_in_group, this_group = box / 4;
-> -	size_t group_size;
-> +	size_t group_size = min(4, len - this_group * 4);
->  
->  	if (quirks & QUIRK_LSW32_IS_FIRST)
->  		offset_of_group = this_group * 4;
->  	else
-> -		offset_of_group = len - ((this_group + 1) * 4);
-> -
-> -	group_size = min(4, len - offset_of_group);
-> +		offset_of_group = len - this_group * 4 - group_size;
->  
->  	if (quirks & QUIRK_LITTLE_ENDIAN)
->  		offset_in_group = box - this_group * 4;
-> diff --git a/lib/packing_test.c b/lib/packing_test.c
-> index ce3b83d33..33e69bc3d 100644
-> --- a/lib/packing_test.c
-> +++ b/lib/packing_test.c
-> @@ -364,6 +364,99 @@ static const struct packing_test_case cases[] = {
->  		.end_bit = 43,
->  		.quirks = QUIRK_MSB_ON_THE_RIGHT | QUIRK_LSW32_IS_FIRST | QUIRK_LITTLE_ENDIAN,
->  	},
-> +	/* These tests pack and unpack fields touching the truncated most
-> +	 * significant group of non-4-byte-aligned buffers.
-> +	 */
-> +	{
-> +		.desc = "little endian words, 1 byte",
-> +		PBUF(0xab),
-> +		.uval = 0xab,
-> +		.start_bit = 7,
-> +		.end_bit = 0,
-> +		.quirks = QUIRK_LITTLE_ENDIAN,
-> +	},
-> +	{
-> +		.desc = "little endian words, 2 bytes",
-> +		PBUF(0xcd, 0xab),
-> +		.uval = 0xabcd,
-> +		.start_bit = 15,
-> +		.end_bit = 0,
-> +		.quirks = QUIRK_LITTLE_ENDIAN,
-> +	},
-> +	{
-> +		.desc = "little endian words, 3 bytes",
-> +		PBUF(0xef, 0xcd, 0xab),
-> +		.uval = 0xabcdef,
-> +		.start_bit = 23,
-> +		.end_bit = 0,
-> +		.quirks = QUIRK_LITTLE_ENDIAN,
-> +	},
-> +	{
-> +		.desc = "little endian words, 5 bytes",
-> +		PBUF(0x11, 0x55, 0x44, 0x33, 0x22),
-> +		.uval = 0x1122334455,
-> +		.start_bit = 39,
-> +		.end_bit = 0,
-> +		.quirks = QUIRK_LITTLE_ENDIAN,
-> +	},
-> +	{
-> +		.desc = "little endian words, 6 bytes",
-> +		PBUF(0x22, 0x11, 0x66, 0x55, 0x44, 0x33),
-> +		.uval = 0x112233445566,
-> +		.start_bit = 47,
-> +		.end_bit = 0,
-> +		.quirks = QUIRK_LITTLE_ENDIAN,
-> +	},
-> +	{
-> +		.desc = "little endian words, 7 bytes",
-> +		PBUF(0x33, 0x22, 0x11, 0x77, 0x66, 0x55, 0x44),
-> +		.uval = 0x11223344556677,
-> +		.start_bit = 55,
-> +		.end_bit = 0,
-> +		.quirks = QUIRK_LITTLE_ENDIAN,
-> +	},
-> +	{
-> +		.desc = "little endian words, 18 bytes, top bits",
-> +		PBUF(0xfe, 0xca, 0xef, 0xbe, 0xad, 0xde, 0x00, 0x00,
-> +		     0xfe, 0xca, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-> +		     0x00, 0x00),
-> +		.uval = 0xcafedeadbeefcafe,
-> +		.start_bit = 143,
-> +		.end_bit = 80,
-> +		.quirks = QUIRK_LITTLE_ENDIAN,
-> +	},
-> +	{
-> +		.desc = "msb right + little endian words, 7 bytes",
-> +		PBUF(0xcc, 0x44, 0x88, 0xee, 0x66, 0xaa, 0x22),
-> +		.uval = 0x11223344556677,
-> +		.start_bit = 55,
-> +		.end_bit = 0,
-> +		.quirks = QUIRK_MSB_ON_THE_RIGHT | QUIRK_LITTLE_ENDIAN,
-> +	},
-> +	{
-> +		.desc = "no quirks, 7 bytes",
-> +		PBUF(0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77),
-> +		.uval = 0x11223344556677,
-> +		.start_bit = 55,
-> +		.end_bit = 0,
-> +		.quirks = NO_QUIRKS,
-> +	},
-> +	{
-> +		.desc = "lsw32 first, 7 bytes",
-> +		PBUF(0x44, 0x55, 0x66, 0x77, 0x11, 0x22, 0x33),
-> +		.uval = 0x11223344556677,
-> +		.start_bit = 55,
-> +		.end_bit = 0,
-> +		.quirks = QUIRK_LSW32_IS_FIRST,
-> +	},
-> +	{
-> +		.desc = "lsw32 first + little endian words, 7 bytes",
-> +		PBUF(0x77, 0x66, 0x55, 0x44, 0x33, 0x22, 0x11),
-> +		.uval = 0x11223344556677,
-> +		.start_bit = 55,
-> +		.end_bit = 0,
-> +		.quirks = QUIRK_LSW32_IS_FIRST | QUIRK_LITTLE_ENDIAN,
-> +	},
->  };
->  
->  KUNIT_ARRAY_PARAM_DESC(packing, cases, desc);
-> 
-> base-commit: e1a93c1918306748a44cba93fdb3acc0cbfc2c68
+The MANA hardware channel currently operates at queue depth 1 even when
+the PF advertises a larger depth. Reinitialize the HWC at the reported
+depth and allow callers to submit HWC requests concurrently without
+waiting for prior replies.
 
-The code is correct, the tests capture the bug well, but I'd drop the Fixes:
-tag and reroute to net-next, because there is no impact among mainline
-users (no one uses only the QUIRK_LITTLE_ENDIAN quirk).
+Changes since v16:
+- Patch 1: Have mana_gd_deregister_eq_irq() report whether it already
+  completed an RCU grace period, collapse HWC teardown in
+  mana_hwc_destroy_channel() to a single synchronize_rcu() (running a
+  fallback grace period only if EQ IRQ deregistration did not already
+  run one), and tighten the teardown comment and commit message so they
+  do not claim synchronize_rcu() covers an early-return EQ unlink
+  failure.
+- Patch 2: Clarify the commit message to distinguish timeout handling
+  (which still accepts a racing reply) from post failure (which
+  withdraws the caller buffer and returns the transmit error).
+- Patch 3: Keep healthy FIFO slot waiters waiting unboundedly
+  (schedule()) while hwc->abandoned_msgs == 0 instead of failing with
+  -EBUSY after a single hwc_timeout window, avoiding spurious -EBUSY
+  under normal contention and after late-reply recovery when
+  hwc_timeout has been reduced to 1 ms. Wake all queued waiters when
+  abandoned_msgs transitions from 0 to non-zero so they switch
+  immediately to bounded schedule_timeout() (-ETIMEDOUT), and return to
+  unbounded waiting if a late reply brings abandoned_msgs back to 0.
+  Have mana_hwc_set_timeout() return whether the timeout was actually
+  updated so mana_gd_verify_vf_version() logs dev_dbg() only when the
+  value changed.
+- Patch 4: Reuse Patch 1's single-RCU teardown path in
+  mana_hwc_teardown_queues(). Guard mana_ib_gd_create_dma_region()
+  against a PF-reported max_req_msg_size smaller than a single-page
+  CREATE_DMA_REGION or ADD_DMA_REGION_PAGES request header so unsigned
+  subtraction cannot underflow.
+- Rebase onto current net-next (e88a6476165f).
 
-Additionally, while reviewing Documentation/core-api/packing.rst, I
-found two more unrelated layout issues which you might also want to address.
+Built all four commits across the MANA Ethernet (gdma_core, mana,
+mana_cdx) and RDMA (mana_ib) modules with GCC 13.3.0 and Clang 18.1.3
+(W=1, full modpost, zero warnings), verified strict 80-column checkpatch
+(0 errors, 0 warnings, 0 checks) and KBUILD_EXTRA_WARN=2
+scripts/misc-check (0 MANA warnings across all four commits). Bounded
+host ASan/UBSan tests (14 suites on both GCC and Clang) covered SMC
+ownership/teardown, single-RCU EQ/CQ teardown, per-slot completion,
+concurrent FIFO handoff (including unbounded healthy waits across long
+contention and after late-reply recovery at hwc_timeout == 1, immediate
+transition to bounded -ETIMEDOUT on abandonment, and return to
+unbounded waiting on late reply), mana_hwc_set_timeout() update
+reporting, RX WQE setup/post lock serialization, deferred EQ IRQ
+registration and init-event gating, doorbell bounds, omitted-size
+normalization, depth-1 fallback recovery and timeout preservation, and
+mana_ib_gd_create_dma_region() minimum-size underflow rejection. No new
+hardware or performance testing is claimed.
 
-  No quirks:
+Previous revision:
+https://lore.kernel.org/all/hwc-v16.5fbcc46c021fbab95eb9a0844e9c7f63.0@linux.microsoft.com/
 
-  ::
+Long Li (4):
+  net: mana: track when the HWC has been handed to the PF
+  net: mana: give each HWC message slot its own completion state
+  net: mana: support concurrent HWC requests
+  net: mana: add dynamic HWC queue depth with reinit path
 
-              31         29         28        |   Group 7 (most significant)
-              ~~
-              typo: should be 30
+ drivers/infiniband/hw/mana/main.c             |   16 +-
+ .../net/ethernet/microsoft/mana/gdma_cdx.c    |    2 +
+ .../net/ethernet/microsoft/mana/gdma_main.c   |  204 +++-
+ .../net/ethernet/microsoft/mana/gdma_pci.c    |   10 +-
+ .../net/ethernet/microsoft/mana/hw_channel.c  | 1008 ++++++++++++++---
+ .../net/ethernet/microsoft/mana/shm_channel.c |   25 +-
+ include/net/mana/gdma.h                       |   11 +
+ include/net/mana/hw_channel.h                 |   35 +-
+ include/net/mana/shm_channel.h                |    2 +-
+ 9 files changed, 1075 insertions(+), 238 deletions(-)
 
-and:
 
-  QUIRK_LITTLE_ENDIAN:
+base-commit: e88a6476165f448f65b13e6a849fe1ff71779c40
+-- 
+2.43.0
 
-  ::
-
-              30         28         29        |   Group 7 (most significant)
-              ~~~~~~~~~~~~~~~~~~~~~~~~
-              should be: 28 29 30
-   24         25         26         27        |   Group 6
-
-With the above addressed:
-
-Reviewed-by: Vladimir Oltean <olteanv@gmail.com>
-Tested-by: Vladimir Oltean <olteanv@gmail.com> # sja1105
