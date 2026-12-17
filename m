@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517218;
-	b=owkS1yyEguRAKaVesE6bgzL5HM7KB7hKNoNUVMxBWqsKHxFYBMO4Oqtv1iQ/JiMKCoan
-	 W95RHGLmgtNGrj5CWj3t1/7xLr5L05RGGoMmz7N8TBtEvax+4er9MOfIBae77A6EXpipe
-	 /4mUXbv/4p7eSlzBD9MxpyJ9WDNUzTVwLnkxv6/VT9jTeyQdd9K9akwUhi4/ydFURf04w
-	 Ax1ilmDo2xUajv2pQpad4Wn1YvBHDTGrjRdv1ln87H6ac6jeY96xGzD7MUrthrTXXgC38
-	 EmYQO/COWGJBDt9X0tBYPJ53/5rqFuXufpBqXce2C1sStexi/W5hJK8iS9Dg2OMzF3A==
+	t=1797517264;
+	b=01vT9+VkXJvpmgD8U0ZTRz3Ox8pQGMT1qMXjAR+0P8/GDjE8jbFQ7yfqSE4ssdKCHHu6
+	 qG4yK+nbxo8ojzCzmNv/Rh9h8snYYCSkOreXzhPgdEoFQSBsgtyA6PZK7v+IHrgSq4Lv/
+	 GRFcwTkLBfznEYzjqHK5GbcqbQ7sS4eMwq8xwEdcfu3s8YN3v2iy4Jkke9PgbpJvbw62o
+	 r7NK0Xzgr0eXw/o1pe3qnax6YDzeRQKRjMa5xdQdsQikkDlbLa4qExOMUp4jySC289WKz
+	 Nd8Jf+vBpzFgr8VmZ3x87etTR6dWHaAN+g7vxqeQid0jBWfot9CarvQlfEe9xImHMHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517218;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Z6qK8TDLjcVaqXbtm+tb+g/YVDrbUvwRM8bygT5vmXE=;
-	b=U6kpW2MBUyu91EMaBALK5HAszibYuTrmBWXAgdQnoc/WOFZbBCwV//xxGk/gb+pj71M7
-	 9DYHhZCZaBl/4KpuZb4Oo1CnpJehs4vw9J6oxX4PJYXlO0jaozbFqiE5tSzmA6kjmPcen
-	 mT7KxlmZrLHR4Loy8NKT9fAYo7RdFUG3LO06Ve+mANVpjWwyN6NRpwPwnH1X/qLellpA0
-	 qPbN+G5VXvi1IXwl7eTOM/Qr4NBNFlC9woGWGgcGtk+GXLAiAcMeRbdhQDvV8q1IZI8TS
-	 rGTb+PRWAtBYHCNEDNo9fk4SHcvZd7Iqyexab5ojNyMl82utH9lS/YGhFMt8dypBnpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517264;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jpIF0gtcZ35qk5wT8ClG7YYFmD+xI1kUktvdn17YBCY=;
+	b=UqLnxyDibxUdHZ3XkOLJ4vjK1RKAmLsXPy8dN1mwAF03d93lG20ZPXKgZTmjdRMUlF6H
+	 aFvfs4A4FXyrZvhWnTOCkxxl9P965MlSlohiyAFflmb0Vt2MMuW3zR5eUjhDTj7heWCL4
+	 EOY/7r5u3Sgbn3BYW7rFI8ed98M8wyaX3hHE/JK84IGQDe4ZSUtOkD5GlSn2uaP50XFL3
+	 JuDAldzLLHEHQM4Nu83ZWv3HUH+d3n+AomhZkw+5avDOpPkQ3oBNrlWOEkdWEG72GIIv1
+	 PTqMCpSp0KLhX7mwIG8tVvG2L2zEdxoEpAv/aLdaRmrxtt/eGihze7HmbK4PLT2ySQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QEwIv5CY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB02606A31D;
-	Thu, 17 Dec 2026 14:20:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AB02606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xeAkC-000000005vp-1XGE;
-	Thu, 17 Dec 2026 14:20:16 +0000
-Date: Thu, 17 Dec 2026 14:20:13 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Oleksij Rempel <o.rempel@pengutronix.de>,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Piotr Kubik <piotr.kubik@adtran.com>, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org
-Cc: Chad Monroe <chad.monroe@adtran.com>,
-	Piotr Kubik <piotr.kubik@adtran.com>,
-	John Crispin <john@phrozen.org>
-Subject: [PATCH net-next 4/4] net: pse-pd: si3474: support reset-gpios
-Message-ID: <b7998df56d2ba305b2614406230ed5e6f51d2575.1797515533.git.daniel@makrotopia.org>
-References: <cover.1797515533.git.daniel@makrotopia.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDDAF606A31D;
+	Thu, 17 Dec 2026 14:21:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QEwIv5CY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3B811F01564;
+	Thu, 17 Dec 2026 14:21:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797517264;
+	bh=jpIF0gtcZ35qk5wT8ClG7YYFmD+xI1kUktvdn17YBCY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QEwIv5CYdRDSO8gITBLPjMrHBLVCQ6wQIAyV0v5MHjnTxEXEjz9ukLNx/orxXZfh3
+	 kCoRzxaTdlmJ/wdKskG//8xBx32cHYjUhR4szdU3tg99pW8CUW83rkBZjktPuJKTBl
+	 01+HcWc6RLanRvnL/F7WiOQ4qMQJ3X8pqQSPnLgWu+HHig1nc4ffPj/iizlH+5mKrt
+	 gU5pt/SdNk3k4R5eyJyAHSy0b4VK5qOmGu4iQNZoWNiAvSzagAlsTdY42W7Li+n7c2
+	 i8XljECoSbX+UI0J8F+6cPGEmGj7ed/yvql+THSp/KgFyNvlo8vvKpfkHDMc+7x2Ao
+	 pwvE5OPQBH2gA==
+Date: Thu, 17 Dec 2026 16:21:00 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Jacob Moroni <jmoroni@google.com>
+Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
+	przemyslaw.kitszel@intel.com, netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, willemb@google.com, jgg@ziepe.ca,
+	tatyana.e.nikolova@intel.com, emil.s.tantilov@intel.com,
+	jay.bhat@intel.com, joshua.a.hay@intel.com, madhu.chittim@intel.com,
+	brianvv@google.com
+Subject: Re: [PATCH iwl-net v3 0/3] idpf, RDMA/irdma: Wait for device reset
+ before releasing memory
+Message-ID: <20261217142100.GZ32164@unreal>
+References: <20261214234204.3449583-1-jmoroni@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,171 +65,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1797515533.git.daniel@makrotopia.org>
+In-Reply-To: <20261214234204.3449583-1-jmoroni@google.com>
 
-The Si3474 keeps its port configuration across a host reboot, so a PI
-that was enabled while waiting for a PD reads as disabled when the
-driver probes again. Pulse the RESETb input described by reset-gpios
-at probe and wait the 30 ms the firmware needs to boot (data sheet rev
-0.5, 2.13); the controller does not acknowledge its I2C address before
-that, although table 5.3 lists 5 ms. A hard reset requires
-the host to write PORT_REMAP and PORTnm_2P4P_MODE once (4.24, 4.26), so
-write the identity remap the channel numbering assumes and the 4-pair
-mode of each PI, and keep the power allocation set by the AUTO pin or
-the reset default.
+On Mon, Dec 14, 2026 at 11:42:01PM +0000, Jacob Moroni wrote:
+> When irdma requests a function reset (for example, after a CQP
+> timeout), idpf removes the RDMA aux devices before it triggers the
+> HW reset. irdma rejects all CQP commands once a reset is pending,
+> so the destroy calls made during device removal either fail, which
+> leaks pinned pages, or free memory that the hardware may still be
+> using.
+> 
+> Patch 1 changes idpf to trigger the reset and wait for it to
+> complete before the core is deinitialized, and adds an AFTER_RESET
+> event to notify irdma once the hardware has been reset. It also
+> adds a WARN_REMOVE event that is sent during remove/shutdown so
+> that irdma does not wait for an event that can never come.
+> 
+> Patches 2 and 3 use the events in irdma:
+>  - Patch 2 waits for AFTER_RESET when a destroy command fails
+>    because of a reset so that memory is only released after the
+>    hardware has stopped.
+>  - Patch 3 does the same when a dma-buf revoke fails.
+> 
+> Patches 2 and 3 depend on the events added in patch 1, so I think it
+> makes sense for the whole series to go through iwl-net, but please
+> let me know if another approach is preferred.
+> 
+> The wait only applies to idpf. ice and i40e do not send the events
+> and are unchanged by this series. They will be addressed
+> separately.
+> 
+> The series relies on "idpf: wait for the reset completed state in
+> idpf_check_reset_complete()", which is in dev-queue. Without it,
+> idpf_check_reset_complete() can return while the function still
+> reads as active, and AFTER_RESET would be sent before the reset has
+> taken effect.
+> 
+> These issues were hit in production when an unrelated device error
+> caused a CQP timeout, which then caused irdma to request a reset,
+> resulting in the IB device being deregistered while in use. This
+> resulted in the IB core warnings being triggered. After digging
+> into it (manually), the potential DMA-after-unpin scenario was
+> proven with a focused test (all on GEN3 HW).
+> 
+> Tested on an idpf VF (GEN3 HW) with resets requested through a
+> debug hook that simulates a CQP timeout, with the whole series
+> applied. The details are in each patch.
+> 
+> Changes in v3:
+>  - Call idpf_ptp_release() before triggering the reset so PTP MMIO
+>    accesses and the PTP aux worker do not keep running across reset or
+>    after a reset timeout (Sashiko).
+>  - Document the device_lock() trade-off for a manual unbind of irdma
+>    during a reset in the commit messages of patches 1 and 2, and the
+>    dependency on "idpf: wait for the reset completed state in
+>    idpf_check_reset_complete()" in patch 1.
+>  - Rebased onto the current dev-queue.
+> 
+> Changes in v2:
+>  - idpf sends WARN_REMOVE from idpf_remove() and idpf_shutdown(),
+>    and irdma stops waiting when it arrives. This removes a 30 second
+>    stall during idpf removal (Sashiko).
+>  - ig3rdma_core_remove() only cancels the wait if idpf has not
+>    started a reset. If irdma is unbound or unloaded during a reset,
+>    the removal now waits for the timeout instead of releasing memory
+>    while the hardware may still be running (Sashiko).
+>  - Rebased onto the current dev-queue.
+> 
+> v2: https://lore.kernel.org/r/20261212022755.747945-1-jmoroni@google.com
+> v1: https://lore.kernel.org/r/20261209030522.1257086-1-jmoroni@google.com
+> 
+> Jacob Moroni (3):
+>   idpf: reset the device before removing the RDMA aux devices
+>   RDMA/irdma: Wait for reset completion before releasing memory
+>   RDMA/irdma: Wait for the reset when a dma-buf revoke fails
 
-Signed-off-by: Daniel Golle <daniel@makrotopia.org>
----
- drivers/net/pse-pd/si3474.c | 86 ++++++++++++++++++++++++++++++++++++-
- 1 file changed, 84 insertions(+), 2 deletions(-)
+Please don't target RDMA patches or series at mailing lists outside the RDMA
+lists. CC them or add them to the To line instead.
 
-diff --git a/drivers/net/pse-pd/si3474.c b/drivers/net/pse-pd/si3474.c
-index 966a47cd026e2..f992cc12319d9 100644
---- a/drivers/net/pse-pd/si3474.c
-+++ b/drivers/net/pse-pd/si3474.c
-@@ -88,6 +88,8 @@
- 
- #include <linux/bitmap.h>
- #include <linux/bitops.h>
-+#include <linux/delay.h>
-+#include <linux/gpio/consumer.h>
- #include <linux/i2c.h>
- #include <linux/module.h>
- #include <linux/of.h>
-@@ -100,6 +102,16 @@
- #define IC_ID 0x05
- #define SI3474_DEVICE_ID (MANUFACTURER_ID << 3 | IC_ID)
- 
-+/* Data sheet rev 0.5: RESETb pulse width (pin 44) and boot time (2.13) */
-+#define SI3474_RESET_PULSE_US 10
-+#define SI3474_BOOT_US (30 * USEC_PER_MSEC)
-+
-+/* Port configuration registers, written once after a hard reset */
-+#define PORT_REMAP_REG 0x26
-+#define PORT_REMAP_IDENTITY 0xE4
-+#define POWER_ALLOCATION_REG 0x29
-+#define POWER_ALLOCATION_4P_MASK (BIT(7) | BIT(3))
-+
- /* Misc registers */
- #define VENDOR_IC_ID_REG 0x1B
- #define TEMPERATURE_REG 0x2C
-@@ -175,6 +187,9 @@
- /* PORT12 / PORT34 PCUT_FAULT_4P bits of SUPPLY_EVENT */
- #define CHAN_PCUT_FAULT_4P_BIT(chan) BIT(2 + CHAN_IDX(chan) / 2)
- 
-+/* PORT12 / PORT34 2P4P_MODE bits of POWER_ALLOCATION */
-+#define CHAN_2P4P_MODE_BIT(chan) BIT(3 + 4 * (CHAN_IDX(chan) / 2))
-+
- struct si3474_pi_desc {
- 	u8 chan[2];
- 	bool is_4p;
-@@ -200,6 +215,7 @@ struct si3474_priv {
- 	unsigned long class_pis;
- 	unsigned long power_pis;
- 	unsigned long pending_pis;
-+	bool hw_reset;
- };
- 
- static struct si3474_priv *to_si3474_priv(struct pse_controller_dev *pcdev)
-@@ -402,17 +418,59 @@ static int si3474_get_of_channels(struct si3474_priv *priv)
- 	return 0;
- }
- 
-+static int si3474_ports_init(struct si3474_priv *priv)
-+{
-+	u8 mode[2] = {};
-+	int quad, id;
-+	u8 chan;
-+	s32 ret;
-+
-+	for (id = 0; id < SI3474_MAX_CHANS; id++) {
-+		if (!priv->pi[id].is_4p)
-+			continue;
-+
-+		chan = priv->pi[id].chan[0];
-+		mode[si3474_chan_quad(chan)] |= CHAN_2P4P_MODE_BIT(chan);
-+	}
-+
-+	for (quad = 0; quad < 2; quad++) {
-+		ret = i2c_smbus_write_byte_data(priv->client[quad],
-+						PORT_REMAP_REG,
-+						PORT_REMAP_IDENTITY);
-+		if (ret)
-+			return ret;
-+
-+		ret = i2c_smbus_read_byte_data(priv->client[quad],
-+					       POWER_ALLOCATION_REG);
-+		if (ret < 0)
-+			return ret;
-+
-+		ret = (ret & ~POWER_ALLOCATION_4P_MASK) | mode[quad];
-+		ret = i2c_smbus_write_byte_data(priv->client[quad],
-+						POWER_ALLOCATION_REG, ret);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
- static int si3474_setup_pi_matrix(struct pse_controller_dev *pcdev)
- {
- 	struct si3474_priv *priv = to_si3474_priv(pcdev);
- 	s32 ret;
- 
- 	ret = si3474_get_of_channels(priv);
--	if (ret < 0)
-+	if (ret < 0) {
- 		dev_warn(&priv->client[0]->dev,
- 			 "Unable to parse DT PSE power interface matrix\n");
-+		return ret;
-+	}
- 
--	return ret;
-+	if (!priv->hw_reset)
-+		return 0;
-+
-+	return si3474_ports_init(priv);
- }
- 
- static int si3474_pi_power_on(struct si3474_priv *priv, int id)
-@@ -937,6 +995,26 @@ static const struct pse_controller_ops si3474_ops = {
- 	.pi_get_pw_status = si3474_pi_get_pw_status,
- };
- 
-+static int si3474_hw_reset(struct si3474_priv *priv, struct device *dev)
-+{
-+	struct gpio_desc *reset;
-+
-+	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
-+	if (IS_ERR(reset))
-+		return dev_err_probe(dev, PTR_ERR(reset),
-+				     "Failed to get reset GPIO\n");
-+
-+	if (!reset)
-+		return 0;
-+
-+	usleep_range(SI3474_RESET_PULSE_US, 2 * SI3474_RESET_PULSE_US);
-+	gpiod_set_value_cansleep(reset, 0);
-+	fsleep(SI3474_BOOT_US);
-+	priv->hw_reset = true;
-+
-+	return 0;
-+}
-+
- static void si3474_ancillary_i2c_remove(void *data)
- {
- 	struct i2c_client *client = data;
-@@ -960,6 +1038,10 @@ static int si3474_i2c_probe(struct i2c_client *client)
- 	if (!priv)
- 		return -ENOMEM;
- 
-+	ret = si3474_hw_reset(priv, dev);
-+	if (ret)
-+		return ret;
-+
- 	ret = i2c_smbus_read_byte_data(client, VENDOR_IC_ID_REG);
- 	if (ret < 0)
- 		return ret;
--- 
-2.56.1
+Thanks
