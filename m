@@ -1,94 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.24
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797509924;
-	b=BBs0QcEE41kUUwB49EkNaPHfoxKTst2qEl3jAdMQtQHuKT2rn72YCdqYYS2/P46VgzAP
-	 S24BOrezrh0MfNGCQeMFzVMtoetGbZkP+xJ+ATaqbNbcIlQZbPVPezAnE8odxt1MqyacW
-	 5UHlJjxl6y4sJLSsI+sf9YhCYbU+CJ2iCvKbnNFA3NLSckSGFV8iz3r660VxQBn/Hp1CO
-	 MjLGs06QsPM+BviwrgZCvb+Xo6t87LBYxTLQ6xhb13wwg85x6u9Z3pZLs4d2LxT4TV09U
-	 f1QjEdLhsbjRhTNfsH5hik15JAfT2oTgtJl/HC0tjQnj/F2D8YhMZqR3yL3TB05bPCQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509924;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
-	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=tmkoz0AZv+8fd2gbJBIheIgULmHOXEpYgLv1QX8J8n8=;
-	b=ZjZFl1H/m8tEXzBWGNQRBzWKgp9lCw2td6aIZN96bcYYKVzwjKRlKIp3YRtUCacN0VOo
-	 44EwkWcfTo/34u1bCSjB44371BefOR76XDvi575ngwXCRdNuMNgAlCfplGhHN4r7Bs9Ww
-	 Pjsfbrkfx2CE9U/QYpz8l9aZXA5DWpJ92xvj0loCg/FeeTJXWFum/UCyzfqTROsd3Jw3G
-	 N+EWgRZ+WEyZfTQfj+GM6wk3ghWeNrw2itPFDwGjoRNSe9Qga5m4Ydw9o0RyYfDTuU0g8
-	 8J+QoChTKGRuauOjekQ+VUjri9LRGkgNeNHVqRtU6nT9daGESuGeLrh28huiUZvl/PQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=JyoqIaEa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.24
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazolkn19011024.outbound.protection.outlook.com [52.103.66.24])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797510081;
+	b=2F3Hsjk2Sp1RWeUXbmFR+RlcoUIZwX4pEBqODX8U6FwzkvwOrgcITVVQaB+q9Og/gHio
+	 nUg9BQDX367s3CQ1J9j+w2XH86FDGJyhww21b75PHOMiRSzo8MW9CV+bcHTvifUngx2eQ
+	 puXKQoD5N1NEq3DnhQedkuCWz2WdA8bqvUjEceQKMkce2527QEcruoDY/cH2+OksKG67J
+	 QCq2tK/OwlDRSHl3RnJ73kd2CdEg+JYzJAkqP6ftS14TCHwhdCOB2V/usbdVehjxu1Vsy
+	 cDa4VPcBPfhPNnE61URz2ZflBL47RdN1Q2bK7E31rPicbzAn80RoWwfrIfh37sjU0MQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510081;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:
+	 X-Spam-Flag:X-Spam-Level;
+	bh=FnrD5gRn6uje4YLvTSgvgPpD2vKPlt/xIfSxjwFVpmc=;
+	b=imXrwJ9zrwF/kKxHxQAM64aElYTL6N6MvCOHf1zF9rdMe3UP4V7O5D8JPiAKPG0zW1O4
+	 b2dAFYQUoAgSDdNwC7kH/Mu73C1S+Zgllitr23r3sd4X11ooosDnooTIMkEMEdbw5RN6y
+	 iwKlK2dHe5dfUPLS7gX1V57gSKih6/KQmPM+/5vvkM7/iV6odu2VWbmm0OVbJ0cM0tTNx
+	 rp1H+xyFbmaP/59LEF8L1cKIDNW9jplKKI8SmkiNwRjgYiMQYrFAixQ88shGWQ7/O7H5j
+	 Gdxq570zYwJJG4ZbV/W+yBiAdJeEorjOAn8GjFFvhAC/bBVHc9ovoSqIsimNS4xvacQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=I00V8zVX;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=h38Ot4QN;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=I00V8zVX;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=h38Ot4QN;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE4D8606A323;
-	Thu, 17 Dec 2026 12:18:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE4D8606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0CCD606A33B;
+	Thu, 17 Dec 2026 12:21:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0CCD606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=JyoqIaEa
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dWTmbTImifsRslJWDQCmMC3J/5FIqrP906csuNlxN8ruG3C80jFl6zbZyds+Uj9EKUw4qdjOM/3xhMF9e3rBUVgzqKaMmsM0DqmVvY9fvfz16QFhF9e0r4SX6B6N3AwY8zoUHcunWru0J6yvuMIDOS3w1T4InHyldZlydAWKs9CVyBuo4NpMzC+Uz3pY9RJMbMjYEmjHd5QFfjS7sZlglMOLHHThAVAeJSzy5C3L6IXKicWm0hOK3NUEVZ8AiadgyRJZmC18IHlmuotuEQAkP3CzWNEMjgzQx3kZcQBZdYxRnnodotCxpeKn3vEcQ7bJHEWwFbqzeTt4b4/xevSepA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tmkoz0AZv+8fd2gbJBIheIgULmHOXEpYgLv1QX8J8n8=;
- b=EL9/2baxzqWm+TaQntPPWRTyCErzzs0bnrP+lmeCkBYuxIubvimgp+M5Eo8FJ30W/buY9VL6Tnl58Nv1rcOHNCAUUVyCXmeOIMh2rSCu4iaz275qJyb6QaVH73f73IGIZNLZ3/09+SaDy0xjMWbKFrWCHsQQVQ21IQOezGPdoAP6NkUvwuWim8anoUAJoEHhQhK0ZIrqJfc+icXv79TgZYtV5QufaQQ6QTkA4b2ievhpdjSY2vKH1k81WBv57BL9gd899TduHn8Tvq1pXR9RBQ0KP0FkdrtyMsopXINfnF5SdaArR8IbpoQZ1jmP6zNyyJMkb4a4mlItBfJVouZXfg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tmkoz0AZv+8fd2gbJBIheIgULmHOXEpYgLv1QX8J8n8=;
- b=JyoqIaEak8QEqpDKwdnM6mG5Y+6kIXNiO7WhUnV92m9Gk6jBaAtNZ4np9C5c2UoJweB/NELdSDJ0sSE13PKStI7HGKU/npsJiOUzIIVF2PZ1xeh8JtDntwVdt9U0IOim0Obt5NcA2nCyzacYePqmAmQsxjcArcrCqNKuosBJNeB9HGS6Vwu41IJ7qGAdULOAlgYKuyeCeIOmnFzPKGC/w9fNtjFm51aoWQj59gUuNt151T5ucXMqwCVG02BK2ksL5x/KYjKKXG6ujI/RC9rG+SS0xRYn/kEC3F+PO5B8mqXd9e9jj6maTMHsqG16zQN8VxglBadCcu7fTTf/r8Lsiw==
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
- by TY4PR01MB16893.jpnprd01.prod.outlook.com (2603:1096:405:335::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 17 Dec
- 2026 12:18:39 +0000
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
- 12:18:39 +0000
-From: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Subject: Re: [PATCH] vhost: properly report invalid HVA in dirty page logging
-Message-ID:
- <OS3PR01MB10251785149A4554B5E416186E75D2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-To: <kshk@linux.ibm.com>
-Cc: <mst@redhat.com>, <jasowangio@gmail.com>, 
-	<eperezma@redhat.com>, <davem@davemloft.net>, 
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, 
-	<netdev@vger.kernel.org>, <michael.christie@oracle.com>, 
-	<mjrosato@linux.ibm.com>
-In-Reply-To: <20261216213207.455768-1-kshk@linux.ibm.com>
-References: <20261216213207.455768-1-kshk@linux.ibm.com>
-Date: Thu, 17 Dec 2026 12:18:35 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: TPYP295CA0033.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:7d0:7::17) To OS3PR01MB10251.jpnprd01.prod.outlook.com
- (2603:1096:604:1e1::9)
-X-Microsoft-Original-Message-ID:
- <a4cf0857-5b20-4a88-9f6f-5d3ae5594077@milk.local>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=I00V8zVX;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=h38Ot4QN;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=I00V8zVX;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=h38Ot4QN
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 040F2221BA;
+	Thu, 17 Dec 2026 12:21:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797510077; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FnrD5gRn6uje4YLvTSgvgPpD2vKPlt/xIfSxjwFVpmc=;
+	b=I00V8zVXnjvLmkdzBHacS5Q/rsUt+B1do77rBdP5mPik12T3JFpcAsKIu8yTciHhIflaTa
+	G64cAmWJPqraSOP4yislxGXUYDLyi3OH1xzFXhiseEa0iL5fxDTyXcTg1MoybbJ2iKdApO
+	u4dEoYXm5tDY4RtXg1sw6yK8O3hPRfw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797510077;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FnrD5gRn6uje4YLvTSgvgPpD2vKPlt/xIfSxjwFVpmc=;
+	b=h38Ot4QNTzz9Vt/69tHnDacyGpceYl1ZGbQ7BM8IQ+y/nDhyx3ZEtXh2mjjGShR7L1AbKq
+	4jz4UZR14jwN7rBg==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797510077; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FnrD5gRn6uje4YLvTSgvgPpD2vKPlt/xIfSxjwFVpmc=;
+	b=I00V8zVXnjvLmkdzBHacS5Q/rsUt+B1do77rBdP5mPik12T3JFpcAsKIu8yTciHhIflaTa
+	G64cAmWJPqraSOP4yislxGXUYDLyi3OH1xzFXhiseEa0iL5fxDTyXcTg1MoybbJ2iKdApO
+	u4dEoYXm5tDY4RtXg1sw6yK8O3hPRfw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797510077;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FnrD5gRn6uje4YLvTSgvgPpD2vKPlt/xIfSxjwFVpmc=;
+	b=h38Ot4QNTzz9Vt/69tHnDacyGpceYl1ZGbQ7BM8IQ+y/nDhyx3ZEtXh2mjjGShR7L1AbKq
+	4jz4UZR14jwN7rBg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 230061348F;
+	Thu, 17 Dec 2026 12:21:16 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id l2QbA7zTI2stFwAAD6G6ig
+	(envelope-from <fmancera@suse.de>); Thu, 17 Dec 2026 12:21:16 +0000
+Message-ID: <6c4cab49-321f-4166-8ef8-a33fba59e8e6@suse.de>
+Date: Thu, 17 Dec 2026 13:19:39 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,123 +106,102 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TY4PR01MB16893:EE_
-X-MS-Office365-Filtering-Correlation-Id: a06c3188-3d21-4dcb-a5aa-08df5c37e1a3
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|19110799012|8060799015|51005399006|25010399006|55001999006|15080799012|24021099003|5072599009|23021999003|25031999004|22091999003|12121999013|24121999003|6090799003|41001999006|40105399003|3412199025|440099028;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?TVFjVExYcXVPMnpXMkliYTZPWGZMdkFUa2x1RXdrdncrcW9RQ2g5azBLSHBM?=
- =?utf-8?B?YW1EU1VRNUozMDFaT2NLM1J6MlhzRnlGakY0ZjQzUDYwRVZIY0tJZWpYYUNz?=
- =?utf-8?B?Zkt4SUljMGZ4Y0lFOXRoakkvVHo4RGdWR1FQdm83aXY4TWxFdUlyUHVyeVVM?=
- =?utf-8?B?THNUeWtwK3F6QWkwenpndUNaUkJsaEpyN2RXSGpnZm5BdWpFQWE2QkxrdmFz?=
- =?utf-8?B?MmxUcWx2OWJXcTV0ck9hK2lPTjRDaldXbDlOSjhyQldqTHZQTlNOWE9heUJp?=
- =?utf-8?B?Q001MkdhZExrZU0vS3VieGZ1eE1aUTgxa3habTVrdGp6MHViR0MyZEY2Z0tQ?=
- =?utf-8?B?d0o3MlJjaHBPZEtzRUNqaEJFYzBOR2hnMmdaeTVYVUJTK2xiSTNkNjJmY0F4?=
- =?utf-8?B?aFZRa3BPN1RZamsvQlYvbjlzczlkT3RqVktJdTdSR0Y4c0UxK3ZzMTRPN2RX?=
- =?utf-8?B?K2N0NkRuR2VkUVltYTl2K2hSeTFqcWdhbUQ5czFoWXEvZlhPTThmUXRPL0Fy?=
- =?utf-8?B?Z1VFWGVIUEhJTDluMGNBN1JEMEFROGJFanlxMm1VRFpaT1ZKbXJRK2lJQ1Z3?=
- =?utf-8?B?SUlBQWpDUzI1ZFllYmYwdE9pQ2oyVE5SY3YxSGdNVW1TZk9xTEZzZVV4Y2dB?=
- =?utf-8?B?Qm42T0l6K2RKZmg1V05abytUWmNGaEUxNkFwcmtqajFzeVBiZHAzcXFuS3RU?=
- =?utf-8?B?ZFByd0xDVTBvdnhGMDNFZDEza1BXdHFMS2lMVVdmdDhlaG9OMUMyUksrbHIx?=
- =?utf-8?B?cjNodkozMWJNeEc2cXJiMm9PRlFYQ0xuampsYXdTSnpnVE5jZGJRR1lkL2dr?=
- =?utf-8?B?R2Q5bnlkYkFQTVJ4dHBFeDE3UFhndHYzS2JZdU1WUEg5TWZwRHVFelp6VTlZ?=
- =?utf-8?B?VXlpK0xXenVzbW9hdnYwc08yQ2hEeHUzMWIrNytsaG5zNXdBTW5kZVBZR0Fz?=
- =?utf-8?B?ZlBVTXI3VW9RVndUdVJuUXZ4aXBBR0ZkOWxWd080Yk5kWUJvemhCTmFTaWdJ?=
- =?utf-8?B?S1JXZDdJYzU2M3dNSkZNcHN4QU02Sm03US83TVEyMlFPanpLdVFlWklid1pX?=
- =?utf-8?B?c21zeC9KTE41UW5GS1VYN1BqZmJWSTNIclVMTUUreEFjK2p0RC9LazlNNlFy?=
- =?utf-8?B?WFhBVjNjR3JaVnFzNnh3R1h5RFdtYVdGb1JwSXUwOHFqZ1FkRVd2YWhsT1ZI?=
- =?utf-8?B?dWVhRmFlUUk5SzcrbW14MGR5QkNndlNpZXdKWXhyRzJybEM1WFdvdVZjNGRh?=
- =?utf-8?B?YnlKYnVzMmxLekVqRDg3dk5PZVZteERjQXBBQ3Boc0hKcVRpeHBBN2pCcjVY?=
- =?utf-8?B?SHk3UUE3S25LdXBvOE5zQzF4Ti9HblNlTVRTdHpmMFZrZFJEdUN6amZBWDFi?=
- =?utf-8?B?by9qSThzQ3orMkZVaTQwTzVtZ1diOHRqTkFkQjlrK1c5aWFEeThZbHRXOFlp?=
- =?utf-8?B?c1F3TmxhOFI1SkdiTXloRndWckxiWE5yQVB3WWtleHpGV3dJZVRUdjYzbEhU?=
- =?utf-8?B?WWNGa21sbkU3bGt6cWFscUpKT1RPM1ZSM2Nma1oxQkJrSnZEemgvS1FpRzd3?=
- =?utf-8?B?aElBQT09?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eStSVng0aFhjZTNZSEg4NzgxZ3ZwaUhxVldURmprUHk3L2VXMzlXK09UdHZy?=
- =?utf-8?B?S29NbFRFWW1YQzMrQjVrMjBjNldpN2d6b0hvN2k5N1k4QWlZb0NyMWVqNkZD?=
- =?utf-8?B?QUo2OUlkN2VDZ0ZwNUNjaVJnL1hYRXJYY3BJQnBJaVhtbXJESE90RCtUVzVm?=
- =?utf-8?B?SVpDMVdmV2IzQUM3WVNrWU9lTjh5QjZDcEZhUUVlMUVZUmN2d2tyUS8yQ0ty?=
- =?utf-8?B?QWYveGcwUVpka2RNR2c0SktKMkpMQjdQZ04rT2x5d3N3a1lpaFFzOVFIVEc3?=
- =?utf-8?B?cHBGMHQ3WUdRYTdGQzZVK1JhRnBvT01iRk1SVmtWczdoTmsxTTc0T29OcVpO?=
- =?utf-8?B?OW9FOHRUUk5Rdk1iV0pOcWZMN1VsWWo0WENKZ3hKWjI0SG1YNmF5eG03aUR3?=
- =?utf-8?B?UzN1UlEvZDJXTnhHek9ETVU3UlhHTXRSais5bHkrSXdsZzI1d3JCMHRkVDRr?=
- =?utf-8?B?aitnSithS0Vzb2dNODlWaEZhL3AwQWVVNzFZOXE3K2svMW9mSlNQTWxpRkxr?=
- =?utf-8?B?MHhWUXhnUi9iQmpuZUc3bjRmNE5LelNMQmEvZVdmdGpjY3Z3L2IvcmtUTTdr?=
- =?utf-8?B?TktvbVZ2azd1Z0U1L0pxWXZTNmhzcGRpTmZ5K2EyU0dkaUZXdDhmaWhyVkcz?=
- =?utf-8?B?ZndCKy8xVTNzbUgzMlF0ZVljQm55TkxhWWVtWVB4NCt0WGk0RWNmUzB3Ukky?=
- =?utf-8?B?OTJjS01EWkZIdjU3Z0VxOXMzWE9wMExKb093dUpzT1EyWWZhSGd0NzFSeVU2?=
- =?utf-8?B?Ymg2TjFHZEJnMGsxeC96a1RFWGZGSUFkbWgraWlPcGVxYTkzZjByMGI3cExu?=
- =?utf-8?B?VFpqdVE1UlRVRWFTRENnZTVlRE1uNVBraTBUS0VPc1BZQjIySHFrRzNGaXV0?=
- =?utf-8?B?djlvTmRtbC80WE4xU29VNnVWMUExODREZkRUVDZXcDZiVE1wemhUUFczQTFU?=
- =?utf-8?B?WERPVHF1ZTgxbWU0Y3lQdHA1c0F4YTViQ1RVbFpVaWxtWnVkTFZXT0xUR2Ew?=
- =?utf-8?B?Q2h5SWZpNC9OS0dBTTA3c21qRjZaeTB6VGN5OUJDWGRTTy9qWDRQR1FJKzh4?=
- =?utf-8?B?cEdyd1A0M0h0VXQ0bWcxUE00b0ZtRGRrOElkMUxvWmFRNG5PV3ZiRkI5TGFl?=
- =?utf-8?B?RGE2bloyVU9OYmIrS0VIbjVpZ0E0TG9CTHE1Y0s4Z0NXWUxvU01KNjIzUDUy?=
- =?utf-8?B?UTREaytmRlFmZGR2bFZEK1pCK2ZPL2s2WVp3UUVQZkM2NkNxdlVYMkhJLy9T?=
- =?utf-8?B?RkorQkFCbW5HMHVHc3lEdW1LVHMrT1Y2L3hMMGZra3JvQnBhS3NCLytRM2JY?=
- =?utf-8?B?aHdTQldSRFVxaEU4QU1FTEdtUERCaEV3QSsrNy9RWnprTVBEUCtBVDhUMk1t?=
- =?utf-8?B?dStBNzl3RTkxZk5LVU1Xb2JHUm5pWGt5NWNiaDVEeUZwdVNnRHlpZXNSbzlW?=
- =?utf-8?B?RGR4K2pDeC9JZjcrT0k1RFhHUmJDV1hSclZxSzM2Y2VneUdGV1hUcjRhSFRl?=
- =?utf-8?B?RGV5d1FteERJdEJFWUhXWHNUV2QxaDAxRlJyeTlIb09pWlRKalgzeVgwckRE?=
- =?utf-8?B?eE5vVEFEL2NzeUFNRE10a3JDOWtNdUQ0aHhQeWxVelRmUFV2TG11SzgwZ09z?=
- =?utf-8?B?R0kzZDFnM0FLNXljTmI3Z2hSZVRFSnY4R0VjNDNKSHd5OHIrdDhteHVPWXds?=
- =?utf-8?B?aXIxNTRsU3dYeUVCLzQyUmNnbjhjZHU2VVloaUhSNWNjLzZCcDZEaTZpZEp0?=
- =?utf-8?B?V0VNWTA1aDZObDZCOTBBd1g3eUMwc2NvQUtHS2p2MXJzSGllbE13NEJpdTV5?=
- =?utf-8?B?QU5TRCtLVmFlTmYxZmkybGRJMnBTbXR1a0NMaUdMRjl2eS81QTF4cm5rWG1k?=
- =?utf-8?Q?t7Fk4td7KO+5C?=
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: a06c3188-3d21-4dcb-a5aa-08df5c37e1a3
-X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 12:18:39.2298
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY4PR01MB16893
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] vxlan: fix NULL deref when joining a group without
+ a socket
+To: Wentao Luo <luowentao077@gmail.com>, netdev@vger.kernel.org,
+ Jiri Benc <jbenc@redhat.com>
+Cc: Wen Gu <guwen@linux.alibaba.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>,
+ Antonio Quartulli <antonio@openvpn.net>, ecree.xilinx@gmail.com,
+ stable@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <57fbe990-2291-4680-8434-0aa6900062da@gmail.com>
+Content-Language: en-US
+From: Fernando Fernandez Mancera <fmancera@suse.de>
+In-Reply-To: <57fbe990-2291-4680-8434-0aa6900062da@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Spamd-Result: default: False [-11.79 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	RCVD_TLS_ALL(0.00)[];
+	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[14];
+	TAGGED_RCPT(0.00)[netdev];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[linux.alibaba.com,lunn.ch,davemloft.net,kernel.org,redhat.com,google.com,openvpn.net,gmail.com,vger.kernel.org];
+	FREEMAIL_TO(0.00)[gmail.com,vger.kernel.org,redhat.com];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
+X-Spam-Score: -11.79
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-I don't understand what this fix does.
+On 12/16/26 1:23 PM, Wentao Luo wrote:
+> vxlan_nl2conf() and vxlan_dev_configure() allow combining
+> IFLA_VXLAN_COLLECT_METADATA with an IPv6 multicast group (e.g.
+> "external group ff05::1"), even without vnifilter. Before commit
+> d074bf960044 ("vxlan: correctly handle ipv6.disable module parameter"),
+> vxlan_sock_add() failed with -EAFNOSUPPORT under ipv6.disable=1 before
+> vxlan_open() could join the group. Since then, vxlan_sock_add() ignores
+> -EAFNOSUPPORT on the IPv6 socket, creates the IPv4 socket, and returns 0
+> with vn6_sock NULL; vxlan_open() then proceeds to vxlan_multicast_join()
+> -> vxlan_igmp_join() and dereferences vn6_sock.
+> 
+> The same crash is also reached on an external vnifilter device when
+> adding an IPv6 multicast group while the device is up:
+> 
+>    BUG: KASAN: null-ptr-deref in vxlan_igmp_join+0xb8/0x18c
+>    Read of size 8 at addr 0000000000000010 by task bridge/729
+>    Call trace:
+>     show_stack+0x18/0x24 (C)
+>     dump_stack_lvl+0x78/0x90
+>     print_report+0x468/0x5cc
+>     kasan_report+0xa4/0xf0
+>     __asan_load8+0x7c/0xd0
+>     vxlan_igmp_join+0xb8/0x18c
+>     vxlan_vni_update_group+0x2b4/0x390
+>     vxlan_process_vni_filter+0xfe0/0x1750
+>     vxlan_vnifilter_process+0x218/0x270
+>     rtnetlink_rcv_msg+0x1ec/0x514
+>     netlink_rcv_skb+0xc0/0x1f0
+>     rtnetlink_rcv+0x18/0x24
+>     netlink_unicast+0x4b8/0x558
+>     netlink_sendmsg+0x2b8/0x584
+>     ...
+> 
+> Return -EAFNOSUPPORT from vxlan_igmp_join() when the socket for the
+> address family is NULL, and return 0 from vxlan_igmp_leave() since
+> there is no membership to drop.
+> 
+> Note that vxlan_igmp_leave() can still be reached with vn6_sock NULL
+> after a failed join: vxlan_multicast_join_vnigrp() runs its rollback
+> loop when the first join fails (vgood is NULL), and
+> vxlan_vni_update_group() stores vninode->remote_ip before joining so a
+> subsequent stop, delete, or group update calls vxlan_igmp_leave().
+> Returning 0 lets those callers continue instead of aborting on a missing
+> socket.
+> 
+> Fixes: d074bf960044 ("vxlan: correctly handle ipv6.disable module parameter")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Wentao Luo <luowentao077@gmail.com>
 
-is it simply fixing a return value that no one is receiving?
+Reviewed-by: Fernando Fernandez Mancera <fmancera@suse.de>
 
-maybe this cannot be a bugfix and carry `Fixes` ?
-
-> The inner loop intends to check if a HVA falls into known memory regions
-> and return -EFAULT if the check fails. However, once one HVA has checked
-> out successfully, failed checks on subsequent HVAs fail to return -EFAULT
-> and instead silently ignore the HVA and proceed to the next one.
->
-> Clear the "success" flag at the start of each iteration.
->
-> Fixes: cc5e71075947 ("vhost: log dirty page correctly")
-> Signed-off-by: Konstantin Shkolnyy <kshk@linux.ibm.com>
-> ---
->  drivers/vhost/vhost.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
-> index 241a2e2a6e24..5f8c5df01218 100644
-> --- a/drivers/vhost/vhost.c
-> +++ b/drivers/vhost/vhost.c
-> @@ -2589,9 +2589,10 @@ static int log_write_hva(struct vhost_virtqueue *v=
-q, u64 hva, u64 len)
->  	struct vhost_iotlb_map *u;
->  	u64 start, end, l, min;
->  	int r;
-> -	bool hit =3D false;
->=20
->  	while (len) {
-> +		bool hit =3D false;
-> +
->  		min =3D len;
->  		/* More than one GPAs can be mapped into a single HVA. So
->  		 * iterate all possible umems here to be safe.
-> --
-> 2.34.1
->
->
+Thanks!
