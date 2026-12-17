@@ -1,91 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797529559;
-	b=arfYAj5Y8wiCK/S3ONKqjJquN5ypWwECsLLMTLf/1rLdVs9vGsD5mehp9gNcQbB39aAu
-	 VZ170eHV/oHAMoXg7/lRvdewIaEr4ZtPyut5Q9nmLtOb+HQQG8kC06ZdTS25B5wL8VP1u
-	 26tadNMlG9Cb/qdbn17h5kDfyG1HzpbeJijr3tvNDHy4KarAjO8vaPSAQNONYuPtbf46n
-	 WwgMq0CC68OZuQadXgzcpiLJV598Pi/QGJzay78X46kw9JO++34QJ1K3Sg3wtJz1PsvCi
-	 4wljc19+o8oVeZBgADN9svw/JjaU/N8HC6GHzydQ7VPf9y8FeY2A5a9WYZJXtueXn4g==
+	t=1797529620;
+	b=fQRxQcwsDxJ1hmztXgRZaN3FYm2Kx+Ah6s6mjclFPSkIGESC1SgLs1TMrDg22ggeyIq8
+	 L1M/I7zSizYhaUmS0dotfZy0EG4C4XUjLjf/PYj8/pfSrbSWJGzLN5/MWOkANMhvDbFD6
+	 6+mIiByy83mQTuixnx4QzsWpJez2NqqyGfYv/TyhsW2qICoFW0Cr39/fp+LLnsBGDGphJ
+	 RrCmCbh8Drrqyx76MeYGuxoUch/w24NgM20BfSFuEJ7Oc2kNQWTrh+CsuyfjlU1a53I/4
+	 3yGn5W7d2pPLQRmf6T5JCxroaB8WsUCDKSp/kb6K7Kqbqgh6oSyM9MF+4wPi/5I6iJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529620;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=95Z/OW3BEKVkhHPCWQmoCUo7XCurZogTan9CfSCDk/w=;
-	b=Qr6ZUwScCNbpaFgVsJgWVWFs8ItDDAwueQXF2xWKofwat267Fa69bY7JFwbuRTLeliRe
-	 uceArJ/i3+oxVEwqrScuOpiqaeyimX7304WRDQn9nxEA6PVdd4gzVt+uTnE3tKPd23Ub4
-	 rJcRQEOwMY+W7d9OPWn6QRyUJJBP8lZUpyOtq/GOu+WiIfT7dBKu+/yPf130Gl39Ne2z/
-	 B5rGrE0Nby5LT1I/SpQWvBcaQ9JTSNhQwQ4bEEM/GrDvERwExKxVG7BbVuUeLMZzfA5dK
-	 OjnatQQ/jrqbgDbSY9G+YhpYTk/1EBUXMdGF8y75Cn3lIs2mY4lXv5kxkGDx7Njkg+g==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Date:
+	 Subject:Message-ID:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=ohx8Uo2Y1YG2FUZMaVJDMy4Itnj/iskR9zVGfB1mPQo=;
+	b=bTaU+PyUcM4K4dAwLkRmoLDsdIMsO3eHZX3VEWP5mBzONhY42ecuyRgpF54jnqEJQtTl
+	 3eGOiuxq1ApXH7hlXbxDYJ+R1BU/j7QEiZ3FrCrhzTtCF3z0ZaGlYByuLagjqti+bxbbj
+	 SGi7S8x7rXQX5Bc9oPgZQMdKfOmiRzgaZ46BcEEr9WHDoUtub5VphSeXklbG+VXUOyxs5
+	 dIYC4OphWsfrw0EZWuAOAT/PJ68wCb3Lkv902dxhUgTB5gbMLXounkgnmKgCFjE+P3pye
+	 yASJkLEfG1TVL70Y+HBfxxzEu6DppIS2fAwrtWJbnqbwhD5A9ogMfWoKPhyd7lqeeIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=networkplumber.org;
-	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jk+0vKYm;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c3LlA8TP;
+	arc=none smtp.remote-ip=74.125.227.131
+Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE215606A323
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:45:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE215606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00D37606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:46:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00D37606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jk+0vKYm
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1a6b24b52so580580a12.3
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:45:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c3LlA8TP
+Received: by mail-pj2-f3.google.com with SMTP id d9443c01a7336-2f03335ec43so4173225ad.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:46:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797529558; x=1798134358; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=95Z/OW3BEKVkhHPCWQmoCUo7XCurZogTan9CfSCDk/w=;
-        b=jk+0vKYmF6II+7WgdAyaomF2iZkaxUioL8hYMgNPkjWiBkiQ+u18VauC9gcUN/CBQk
-         nh2O4mIBwHMbbQT9rhRMlUB1+t001I4GzIIJdqa9Vk1n1LunHRGOtTluEXoEdinenPT/
-         XjK1H3gLUZliIPmqZMkQiyBWjSxlicnYzTnS9vOXu6nsL+NPCVfq1IBgiiNGuQ6LQUDQ
-         zmDta+ubxYM69lCurwXOsS5Vquk+24AgGPeucXRh9gLLSeLvNroAQa9VxqF9OtwD3fBf
-         ZdjAtxyj8MbOtzbWAQCkZ+LqXxGln+mSs+B9FpnZnPiJUMpOv7X3Hf215uLgM1oIOzyO
-         S0RQ==
+        d=gmail.com; s=20260707; t=1797529619; x=1798134419; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id
+         :subject:date:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ohx8Uo2Y1YG2FUZMaVJDMy4Itnj/iskR9zVGfB1mPQo=;
+        b=c3LlA8TPZMw4a/Be8jhPZU8oYF1rfQZ4w9bR77hHdkECDwidnjtnX4LkhOd6lVMKzo
+         SlsS+sByN7fabSLDZ6YvfUe83Ey5SpEVJjHs3sh4Wp1Evx+eJd9YYqk86k+z+ILNyVQD
+         jc9GK0zzUa/LPHfEO2tdoivqvhmKDcBewDr9EOjYWUf4czQUWLZNplIgMAnDSKRBtTtr
+         AXTFWM+LcTVLc/SY0pvzbKHQDLXVFio271mbiqDBY5s94VO6njUx9gNsQQcK3/5mw1hv
+         51tYTeT8htem32zAYu0iNF2bKu20UM66N5gZnfFNjW3eUprjL89C+5XT2nH6yK4ecEu3
+         UG3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797529558; x=1798134358;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=95Z/OW3BEKVkhHPCWQmoCUo7XCurZogTan9CfSCDk/w=;
-        b=RaVm3eBbcHRPZ+iXATqzNQjJDz7r5Ikpxu3YfIDW43WYoPfvf7cNwOAa6+dT/e5uXi
-         KEvRECUCWTNWEcBBu7ZhQuWnTc5BvL1cpNDyKt8DLc4OVxBWkFmqrThJX/vx9bz16rv9
-         33b6oK9BR+xvTPqH19ymuYxZY6V8dQQOYq386VOphYwg8O/CUo2ec7y7IkPWATn+NFX6
-         lz+LQTkR7SidLtQqCjwyJTjRzIWABLRgnf2csOjwsUU/ENFaazkwEFbvla+oSmcuaivS
-         sEAiyC32X2t7pYuLgvo7Hybsdjjb1dd+KBVWdz2DBzZMbWQhbFDM8y22xED9TPxMVw2s
-         uOUg==
-X-Gm-Message-State: AB4q+uG+zgQBteidozJOQo1Fqm50SAoTMuMSvHaAGvKM8EMfQL29E3tx
-	i68XmSY/0UIFVMz9IE0fwYk29m2+FtkoikH/QPmvWKjI+CZRS+BU8cYCrsxR9FL1EMjckT1aJ7t
-	0DdUzR+M=
-X-Gm-Gg: AZFdTZfi569eYghPpIQhBfYYIZK5CCLjQiPnga2HR/v+IUsEtu0xMbw+E6BW228HxNL
-	z6WcFfhAYXiWNcrwk/DaAk4rLYSOpBOeg6RpwDhYkbfCg4aMozx+p8sU2xkBw2p8RdWAjMwqcqC
-	G4GU6SGrQHcV+2ECPkTPgDWLWqapKsqKthjCWDuNga8Bnuji758lZiPADWlJrxQ8yz6ROs8KRon
-	FCIayzg6pTSMdI71dMnVDnWbMbCKaDn5iewEvZyHBTwL/LujjTRj5hcZ3VfpTKCV6Nkvhdh7eWq
-	8066hL3HcD+T9+nSHhJqirLBJmGKSiwHEeUbtJMDON4XZHCa5+NU0wEv4BxRGzcLIGIiRGef0YF
-	w1pJFkZfgk30jjObOkmCnqVChcrCPV+sh749I7zp03iDIqp4DimDI4/4a83N7QHE/m00zNWXUGf
-	JybKU9+yAxrUkkObrmvhjnK5bT52Hb99ARNsmKwEn8VWzSAbFE2japRWwUtt9F5VzmsW81KwsYA
-	jEILYusGw/tPDgR4VZAPvkpk6CVGvY3grtTW/dc7kb6RnNNmvu21XejDY1lwHoentssGoYvuc5I
-	mH8VwI+LKiATZ5zgun/i0sxbutgt72yEX6ddi11aWLJHwp5ooylZX5gJgNiavMf9hfYsnKTLC4o
-	Y2nCGqcgNh7oczJaKBnlXoGLpmXO9f8EEvJA=
-X-Received: by 2002:a17:90b:1fc8:b0:3b9:6260:318c with SMTP id 98e67ed59e1d1-3b9701a1d79mr2098451a91.39.1797529558070;
-        Thu, 17 Dec 2026 09:45:58 -0800 (PST)
-Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf7897bsm6640857a12.18.2026.12.17.09.45.57
+        d=1e100.net; s=20260707; t=1797529619; x=1798134419;
+        h=mime-version:content-transfer-encoding:content-type:message-id
+         :subject:date:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ohx8Uo2Y1YG2FUZMaVJDMy4Itnj/iskR9zVGfB1mPQo=;
+        b=sx/7PCH8HdJvtV3lWjxWdQ2li2eetJ27BjqR4XHjHrCXEX/TMqYXdeIh4QSfntvmu0
+         f9yHPmexRH0XaKmq+Rc/hqdHx7qihITfwcMPyuKgXIAu027njERbc3KVTnVGn5/yl1LW
+         RH+vkLWUz+7zynKDM+ZeigcTeEpCkODNZcq41TlG/wNlYgp96lVZu0egAV95CCerfRKZ
+         7rzKMg407U0XzLKNahfQZH8aiCZCgnKXKOZ2wHNVrXlBw3zKFCAdK/9FpZCsl60BTJpi
+         65qp1XO67X2/BAhLQChDxlrwHkpAKY32UkdJHtsR7HWN6xRAn9o/kR6aRRHLYagVrhGb
+         yvUA==
+X-Gm-Message-State: AB4q+uEb6Y4OPbcqRaH8UC6NjUeSjjwLR5wgIoYlAIxddT8s6iuynDpE
+	EvkzpUUI3BPHAHGuvKE5tQK1svc4vWqx85paMIyGvAK5/T0Vg1vMD5B/UsjbQpe5Oe0=
+X-Gm-Gg: AZFdTZe/Nfv2GUiIdCuH99DbE+FnOl2i0pp7DLo/tVCbN4+Q0MjTQa99CE38dBTxHbo
+	0x3piwrcBArAMdrSl+n6PEvkc1Dc/DWsCkWi0mCWhjFdLf2QK7XvFCnJgIOVwBAmzDH5AV3ULf4
+	UHT13mJ2YRqU3vU2cLR1HPiMkI1wdsJ7qevfOAHDlUmqPRjQvy9CHGkKdvn/y34Tkr1pSgvtlzO
+	IxWIQhZ1NYs2eCRJP8UlUB/RMkd+Ygj0L7TLqQt++lpcmFh920WIXjGakupBos35n2ROVR7jJJ6
+	gpHrKkaI9CqW90iexJxq6umg3zsTsn9dS3oXMHVJjRnlBLeNRM8PkpZb300YxdrV9XFdqyUx+gs
+	tJHAyUwcWpRi6Jlz+olnmneLqJ6SZA4ZSms2EOUcfVlwcEqsbyzNWK2RTNULdrC1O1tNeHfj37u
+	lHOJZzzPN1KrWcVEqD1vGkXQwHjWxOqIsy6/3BBj4qSboMSZ2FvuPqcn9HPBIfgq7OapI7nZaFC
+	bi32S7BRYr83vkMP+E0MKdtu8kwFN06lwYtjByO15EBcl5lTZrSjhtNqw0/wnaf1CDC2G9bgeF1
+	e9X/Kym/13ByujdlvrjYSEgXBcp506YDMc9Io9AqR/LECZjrcgEDfmECZA==
+X-Received: by 2002:a17:903:1b30:b0:2f5:1af0:36f5 with SMTP id d9443c01a7336-2f548b6c364mr26379235ad.15.1797529619130;
+        Thu, 17 Dec 2026 09:46:59 -0800 (PST)
+Received: from [169.254.153.211] ([131.143.181.212])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cf900esm80507435ad.69.2026.12.17.09.46.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:45:57 -0800 (PST)
-From: Stephen Hemminger <stephen@networkplumber.org>
+        Thu, 17 Dec 2026 09:46:58 -0800 (PST)
+From: Zhou Qiuyue <n0ps1edzz@gmail.com>
 To: netdev@vger.kernel.org
-Cc: dsahern@kernel.org,
-	jhs@mojatatu.com,
-	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2] tc: ematch: bound the match index by the number of matches
-Date: Thu, 17 Dec 2026 09:45:29 -0800
-Message-ID: <20261217174555.167796-1-stephen@networkplumber.org>
-X-Mailer: git-send-email 2.53.0
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, dsahern@kernel.org,
+ idosch@nvidia.com, weiwan@google.com, kafai@fb.com, kuniyu@google.com,
+ hangbin.liu@linux.dev
+Date: Thu, 17 Dec 2026 14:10:18 +0000
+Subject:
+ [PATCH net v4 0/4] net: close dst device lifetime gaps during unregister
+Message-ID: <20261217174653.2155100-1-n0ps1edzz@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -95,75 +98,33 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-A crafted ematch tree makes "tc filter show" read past the end of the
-match table and crash.
+Route teardown can replace dst->dev and drop the old device reference
+while readers still use it.  Patch 1 adds the missing writer-side grace
+period.  Patches 2-4 protect three readers with RCU.
 
-print_ematch_list() sizes tb[] from nmatches, but print_ematch_seq()
-walks it without knowing how big it is. iproute2 won't build such a
-tree, but a raw netlink message can.
+Using the same test-only two-second delay before and after each reader
+fix, KASAN reproduced all three use-after-frees before but none after.
+The delays are not included.
 
-Pass nmatches down and refuse to step past it. Check the container
-reference the way tcf_em_validate() does, forward references only, which
-also stops the recursion a self-reference would cause.
+This series does not change direct dst->dev readers in ip_setup_cork(),
+__ip_append_data(), or raw_send_hdrinc(); they need separate analysis.
 
-Fixes: 7a473c77e613 ("Overlooked one more file.")
-Reported-by: Anthropic OSS scanner (ANT-2026-6QB0PPNT)
-Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
+Zhou Qiuyue (4):
+  net: core: wait for late dst device RCU readers
+  ipv4: route: protect confirm_neigh device access
+  ipv6: route: protect confirm_neigh device access
+  ipv6: route: protect neighbour lookup device access
+
+ net/core/dev.c   | 15 +++++++++++----
+ net/ipv4/route.c | 12 +++++++++---
+ net/ipv6/route.c | 23 +++++++++++++++++------
+ 3 files changed, 37 insertions(+), 13 deletions(-)
+
 ---
- tc/m_ematch.c | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+v3: https://lore.kernel.org/netdev/20261216135017.742-1-n0ps1edzz@gmail.com/
 
-diff --git a/tc/m_ematch.c b/tc/m_ematch.c
-index 683d5486..3d1d917b 100644
---- a/tc/m_ematch.c
-+++ b/tc/m_ematch.c
-@@ -390,8 +390,8 @@ int parse_ematch(int *argc_p, char ***argv_p, int tca_id, struct nlmsghdr *n)
- 	return 0;
- }
-
--static int print_ematch_seq(FILE *fd, struct rtattr **tb, int start,
--			    int prefix)
-+static int print_ematch_seq(FILE *fd, struct rtattr **tb, int nmatches,
-+			    int start, int prefix)
- {
- 	int n, i = start;
- 	struct tcf_ematch_hdr *hdr;
-@@ -399,7 +399,7 @@ static int print_ematch_seq(FILE *fd, struct rtattr **tb, int start,
- 	void *data;
-
- 	for (;;) {
--		if (tb[i] == NULL)
-+		if (i > nmatches || tb[i] == NULL)
- 			return -1;
-
- 		dlen = RTA_PAYLOAD(tb[i]) - sizeof(*hdr);
-@@ -420,10 +420,14 @@ static int print_ematch_seq(FILE *fd, struct rtattr **tb, int start,
- 				return -1;
-
- 			ref = *(__u32 *) data;
-+			/* Like the kernel, only allow forward references */
-+			if (ref < i || ref >= nmatches)
-+				return -1;
- 			fprintf(fd, "(\n");
- 			for (n = 0; n <= prefix; n++)
- 				fprintf(fd, "  ");
--			if (print_ematch_seq(fd, tb, ref + 1, prefix + 1) < 0)
-+			if (print_ematch_seq(fd, tb, nmatches, ref + 1,
-+					     prefix + 1) < 0)
- 				return -1;
- 			for (n = 0; n < prefix; n++)
- 				fprintf(fd, "  ");
-@@ -481,7 +485,7 @@ static int print_ematch_list(FILE *fd, struct tcf_ematch_tree_hdr *hdr,
- 			goto errout;
-
- 		fprintf(fd, "\n  ");
--		if (print_ematch_seq(fd, tb, 1, 1) < 0)
-+		if (print_ematch_seq(fd, tb, hdr->nmatches, 1, 1) < 0)
- 			goto errout;
- 	}
-
---
-2.53.0
+base-commit: 484e57d2728ce26614e362891e2567e84245eab3
+-- 
+2.56.1
 
