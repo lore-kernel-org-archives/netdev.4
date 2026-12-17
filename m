@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797477878;
-	b=OMAGjvPHDyyFWaUuJuokFPKCjHnN4Qd5jkD/Ni6XWAv70MPLo5nn5O5YeExay66zMqDR
-	 62qGaZyBw0icJojcDf+T0gY+39CnxwCXFkrqprS2Ubnwkpq7yMqQaBiiGGLh0PkONWBZ0
-	 Ys+YT08fMeCUvkyuivTWPhgiOOw4qsr8CwZTttuREfstkqm9rCGpn6uM3URtt4PhM3L/J
-	 2EaLxEAMf+zDPgScLxeyaR+NZWKbvRQi/67saPQQ9HUFbYwDvsFMY2r4wvUTn+oOsDVQg
-	 hHrIg0Ei0Tt8DGg1RRbGJ8YILVmMDl/c6IKbZhGXUG88lkBO7OokmHNPtbenwhgQHlA==
+	t=1797477879;
+	b=0sC7JuzbtKZVZs453EWAPsOdv//sM93WtYa8lNCJdeITMjcZk4JKEgWn9KCRdqBAY6Nz
+	 7Xmc9FS8LmKUUbLgo59FsVgQPeFlFgtD+fvc1ytHjojavPMbeRIQlZCwmikpYVlwPZPRi
+	 WrbBN+qtHlSsxiosZP9sC9WEZKLFYfCZgzyaqYuyj5DldC9evCTu8p3AGKEc/f0l3at1j
+	 tMJzfIHsY5pFbsx5D21zug2I0ytqu68P0HCXLpVEOLtR6mSZHTWhi33OCJ9dZHkOHYmWu
+	 Pdplvxp8UHfvP69pvXNaZaLaIEa9s59gC4GWbeA0EYsvceaPV2UERkXFMhKl2QMPH9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797477878;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797477879;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Nv6VfKXrBI64Vy5m7gxmtfBwC1ccIRSdg6fC1DAWz9s=;
-	b=G3ZRSzm0Q6vJ+NF8o186PmfeHpsaDQQQX5IDXEptHkyib49n3HjEfOox2BsfAXuwqI3I
-	 x9LBxd29M3nQag2qzjwfXSEUFAaaqG4DMSUsm+LmW624+A0hKVrg7SqPnhwQW/hjcBg/I
-	 q99L9VbgTRVmE74iwsMEhZ0f7jitIr4FUUXUAJzIrLTyz+MZ42J3vTiwEchMdRUEQmMju
-	 Vu0xwLgplMnxaw7vxnML9b5R9B340VVFLlQ7V6Enx562lCIV376UcrUKo7rQAvUbZy43J
-	 b1GUKLPKLn/AqZJLSoV/DNwZYAkuu5AXvXWBqGF7AxnVxOKfjLjtlexzXlmQUXtEb0w==
+	bh=G5vqSebmMp6NA2hNV+hAWfk+IK8+HjWWvw7RmPF+LUE=;
+	b=T8vWr+M1zpFbMosFDvf/84OUQZNdLlysKuJ+NSv1l01Ya+QKAHFWSgFGWZ28izCrfRSR
+	 FyPiidS0NgfuXa19BM/Mq4qk9Yb9XLgambYpZqpIifYD/djIZ0fcIrD084Fr97gzoEzPZ
+	 J8aNZnwpKEYZnp+i/RJ0gjQZHvIS7/vbB/2qFcvLooWa4o3iqvn9mwxz+6VUjqvVzM3kt
+	 5KP0Oq6gpwWByCWTTR2hVX/0xrMJRIX06iQOVcwVGzNQc9yO1367avN/e7w4mdBFYvQPY
+	 KWWQO/Sm/mS4F17Pr6TbZ3521anQ23PjRpvs97z5jCyBTV8vlgdkBhIi3Re+3tuNzDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="X/6Tt4o7";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8uXVAPA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED47606A331
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 03:24:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BEF0606A33A
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 03:24:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X/6Tt4o7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E7131F00936;
-	Thu, 17 Dec 2026 03:24:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8uXVAPA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C06041F00936;
+	Thu, 17 Dec 2026 03:24:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797477878;
-	bh=Nv6VfKXrBI64Vy5m7gxmtfBwC1ccIRSdg6fC1DAWz9s=;
+	s=k20260515; t=1797477879;
+	bh=G5vqSebmMp6NA2hNV+hAWfk+IK8+HjWWvw7RmPF+LUE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=X/6Tt4o73OYGujoP0WiQ9nec//LkEJiQNzDh8XmY1usMy5jDAugkq9pgzlSOQPsba
-	 BCuyeUu67jx1yEnX3J1GID5pIBr4Fa10uED9qaIDKIIjsAIPEOucVSPaIVoMmFJCjg
-	 48wOUElzrse2gKXffIzqPBVWyaNrQDZfF48s7l7hPRsjvPPai4uKrTcYfZj/KpD7pR
-	 y8pQh98/FAdwtvLRojrz2ZHFCBovfAgb4DtTenq+ck+kHCvp2l78rTv4qlpmj+N+XF
-	 6YzOIxJUOSJL6ZeNDGfgMG3wZQDOZ+f7Cf2cfKkSoaQs0f5iNm7A0hf3HuGvRYWhpt
-	 3LRW/K5jfgrEQ==
-Subject: Re: [PATCH net-next v5 05/16] ipv4: raw: split IPv4 specific logic
- into raw_ipv4.c
+	b=G8uXVAPACbrHX9C33mKadQTkY/vjgK4vT4PkVa4EV03M9retox9dgEtUrLpE/x/cw
+	 ZDwSXfISsQbdrwyKaMTpLZyNJCMCWpV2gUqFjjysCVQ3fnmYkEkVIAy53f0P+Hw2zH
+	 arImQ3ZkKJrUqPuEyoZBhJqNvMJ3e63/HLtfAZkkFmY7hpfO4JOX1HDI26BjJaGipg
+	 rZApwvbvnTg1aCN6+I+Mjkp7bgujeV2mcl6+AWxlqRO1QKhif+K/RV0OM2wC/JdhDy
+	 CZyMckAgalKn6H7R9AUf91YeZCgP6UurrURCCpmhRHbQRebPiaoNEMzH2lFYpSLxH3
+	 XQHO9H+3cDCgg==
+Subject: Re: [PATCH net-next v5 06/16] ipv4: udp: split IPv4 specific logic
+ into udp_ipv4.c
 From: netdev-bot+sashiko@kernel.org
 To: fmancera@suse.de
 Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
  edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com,
  ebiggers@kernel.org, ardb@kernel.org, t.fuechsel@gmx.de
-Date: Thu, 17 Dec 2026 03:24:37 +0000
-Message-ID: <179747787714.3147.17553478253208714504@kernel.org>
-In-Reply-To: <20261213142444.4623-6-fmancera@suse.de>
-References: <20261213142444.4623-6-fmancera@suse.de>
-X-sashiko-severity: Low
+Date: Thu, 17 Dec 2026 03:24:38 +0000
+Message-ID: <179747787834.3147.5227723862349312077@kernel.org>
+In-Reply-To: <20261213142444.4623-7-fmancera@suse.de>
+References: <20261213142444.4623-7-fmancera@suse.de>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,143 +64,160 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] The commit message does not cover everything the patch changes.
-- [Low] The commit message says that "RAW socket IPv4 specific functions
-  must be isolated from the generic RAW socket infrastructure, similar…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] ipv6: udp: missing CONFIG_IPV4 guard in udpv6_pre_connect()
+- [Low] The commit message for "ipv4: udp: split IPv4 specific logic into
+  udp_ipv4.c" says only that functions move from net/ipv4/udp.c to a new…
 
 --
 
-ipv4: raw: split IPv4 specific logic into raw_ipv4.c
+ipv4: udp: split IPv4 specific logic into udp_ipv4.c
 
-This commit moves the IPv4 specific RAW socket functions (packet matching,
-input/output processing, ICMP filtering and the AF_INET raw_prot
-definition) from net/ipv4/raw.c into a new net/ipv4/raw_ipv4.c. The new
-file is built only when CONFIG_IPV4 is enabled, which prepares for building
-INET without IPv4.
+This patch moves the IPv4 specific UDP code (lookup, input/output,
+multicast, ICMP error handling and the AF_INET udp_prot) from
+net/ipv4/udp.c into a new net/ipv4/udp_ipv4.c. The new file is only built
+when CONFIG_IPV4 is enabled. The patch also adds CONFIG_IPV4 guards in
+net/ipv6/udp.c, net/ipv4/udp_bpf.c, net/ipv4/af_inet.c and
+include/net/udp.h.
 
-> diff --git a/net/ipv4/raw.c b/net/ipv4/raw.c
-> index f33a9dfc53099..e6d11f51a26ef 100644
-> --- a/net/ipv4/raw.c
-> +++ b/net/ipv4/raw.c
-
-[ ... ]
-
-> @@ -946,34 +111,6 @@ int raw_abort(struct sock *sk, int err)
->  	return 0;
->  }
->  
-> -struct proto raw_prot = {
-> -	.name		   = "RAW",
-
-[ ... ]
-
-> -	.diag_destroy	   = raw_abort,
-> -};
-> -
->  #ifdef CONFIG_PROC_FS
->  static struct sock *raw_get_first(struct seq_file *seq, int bucket)
->  {
+> This patch creates udp_ipv4.c and move all the functions for packet
+> matching, input/output processing, multicast and the AF_INET udp_prot
+> from udp.c to the new file. The Makefile is updated to compile
+> udp_ipv4.c only when CONFIG_IPV4 is enabled.
 
 [Severity: Low]
 
-The commit message says IPv4 specific functions "must be isolated from the
-generic RAW socket infrastructure, similar to how it is done for TCP".
-Should the AF_INET-only /proc/net/raw code in this CONFIG_PROC_FS block
-move to raw_ipv4.c as well?
+This isn't a bug, but should the commit message also describe what
+changes when CONFIG_IPV4 is disabled? The patch does more than move code
+and update the Makefile, and the message mentions none of the following.
 
-raw.c is still obj-y. It keeps raw_sock_seq_show(), raw_seq_show(),
-raw_seq_ops, raw_init_net(), raw_exit_net(), raw_net_ops, raw_proc_init()
-and raw_proc_exit().
+In net/ipv6/udp.c, udp6_hash4() no longer calls udp4_hash4() for a
+v4-mapped sk_v6_rcv_saddr. It falls through to the IPv6 hash4 path
+instead.
 
-raw_sock_seq_show() prints the IPv4 inet_daddr and inet_rcv_saddr values.
-raw_init_net() registers /proc/net/raw on top of raw_v4_hashinfo:
+Also in net/ipv6/udp.c:
 
-net/ipv4/raw.c:raw_init_net() {
-	if (!proc_create_net_data("raw", 0444, net->proc_net, &raw_seq_ops,
-			sizeof(struct raw_iter_state), &raw_v4_hashinfo))
+- udpv6_sendmsg() now returns -ENETUNREACH for AF_INET or v4-mapped
+  destinations.
+- udpv6_sendmsg() returns -EAFNOSUPPORT when up->pending is AF_INET.
+- udp_v6_push_pending_frames() returns -EAFNOSUPPORT in that same case.
+
+In net/ipv4/udp_bpf.c, sk_udp_recvmsg() gains an -EAFNOSUPPORT return,
+and udp_bpf_v4_build_proto() skips rebuilding the IPv4 protos.
+
+In net/ipv4/af_inet.c, inet_sendmsg() and inet_recvmsg() switch from
+INDIRECT_CALL_2 to INDIRECT_CALL_1.
+
+In include/net/udp.h, the new static inline stubs for __udp4_lib_lookup()
+and udp4_lib_lookup_skb() return NULL. Every caller, including the GRO,
+ICMP error, diag and BPF lookups, will then find no socket.
+
+The sibling patch "tcp: move protocol agnostic TCP functions out of
+tcp_ipv4.c" documents its equivalent tcp_ipv6.c errno policy and the
+tcp_bpf_v4_build_proto() change. Could this patch do the same?
+
+CONFIG_IPV4 is still def_bool y at this point in the series, so users
+will only see these errno choices after "ipv4: make CONFIG_IPV4 boolean"
+lands.
+
+Separately, the code moved into net/ipv4/udp_ipv4.c is not byte-identical
+to what was removed from net/ipv4/udp.c. For example, in udp_sendmsg(),
+net/ipv4/udp.c had:
+
+	saddr = ipc.addr;
+	ipc.addr = faddr = daddr;
 	...
-}
+	saddr = fl4->saddr;
+	if (!ipc.addr)
+		daddr = ipc.addr = fl4->daddr;
 
-raw_proc_init() is only reached through the IPv4-only init path:
+while net/ipv4/udp_ipv4.c now has:
 
-inet_init()
-  if (IS_ENABLED(CONFIG_IPV4))
-    inet4_late_init()
-      ipv4_proc_init()
-        raw_proc_init()
-
-So once CONFIG_IPV4 can be disabled (via "ipv4: make CONFIG_IPV4 boolean"
-later in the series), this code is still linked but never runs.
-raw_proc_init() is non-static and declared in raw.h, so no unused-function
-warning will show this.
-
-For comparison, the TCP split moved only the protocol agnostic iterators
-to tcp.c. tcp4_proc_init() stayed in the IPv4-only tcp_ipv4.c.
-
-raw_seq_start(), raw_seq_next(), raw_seq_stop(), raw_hash_sk(),
-raw_unhash_sk() and raw_abort() are shared with IPv6, so keeping them in
-raw.c makes sense. Would the v4-only show and registration code fit better
-in raw_ipv4.c?
-
-> diff --git a/net/ipv4/raw_diag.c b/net/ipv4/raw_diag.c
-> index 943e5998e0ad5..38a1e74af7cdd 100644
-> --- a/net/ipv4/raw_diag.c
-> +++ b/net/ipv4/raw_diag.c
-> @@ -40,7 +40,8 @@ static bool raw_lookup(struct net *net, const struct sock *sk,
->  	struct inet_diag_req_raw *r = (void *)req;
->  
->  	if (r->sdiag_family == AF_INET)
-> -		return raw_v4_match(net, sk, r->sdiag_raw_protocol,
-> +		return IS_ENABLED(CONFIG_IPV4) &&
-> +		       raw_v4_match(net, sk, r->sdiag_raw_protocol,
->  				    r->id.idiag_dst[0],
->  				    r->id.idiag_src[0],
->  				    r->id.idiag_if, 0);
-
-[Severity: Low]
-
-The commit message describes a move from raw.c to raw_ipv4.c plus a
-Makefile update. It doesn't mention this functional change to raw_lookup()
-in raw_diag.c. Could the commit message cover it?
-
-This guard prevents the link error. However, raw_get_hashinfo() still
-returns raw_v4_hashinfo for AF_INET requests:
-
-net/ipv4/raw_diag.c:raw_get_hashinfo() {
-	if (r->sdiag_family == AF_INET) {
-		return &raw_v4_hashinfo;
+	saddr = ipc.addr;
+	ipc.addr = daddr;
+	faddr = daddr;
 	...
-}
+	saddr = fl4->saddr;
+	if (!ipc.addr) {
+		daddr = fl4->daddr;
+		ipc.addr = fl4->daddr;
+	}
 
-raw_hashinfo_init(&raw_v4_hashinfo) is only called from inet4_init(), so
-with CONFIG_IPV4=n the table is never initialized. The table is in zeroed
-.bss and is only walked under RCU, so nothing crashes. An AF_INET RAW
-sock_diag dump on an IPv6-only kernel would return an empty result, and
-dump_one/destroy would return -ENOENT. Userspace gets no error saying the
-family is unsupported.
+There are other differences as well:
 
-Is that the intended userspace behaviour? If so, can it be noted in the
-commit message?
+- udp_err() gets braces on its else branches.
+- The kdoc and comments are reflowed.
+- Spacing changes around uh+1, MSG_CONFIRM, MSG_PROBE and
+  RTCF_BROADCAST|RTCF_MULTICAST.
+- The indentation in udp_queue_rcv_one_skb() is fixed.
+- Functions are reordered.
 
-On the "move" description, several functions were restyled on their way
-into raw_ipv4.c rather than copied verbatim:
+These rewrites look semantically equivalent. Because they are mixed into
+the move, the move can't be checked mechanically, for example with git
+diff --color-moved. Would it make sense to keep the move pure and do the
+cleanups in a separate patch?
 
-  raw_err(): braces added around the if/else if, comment block reformatted
-  raw_send_hdrinc(): flags&MSG_PROBE changed to flags & MSG_PROBE
-  raw_getfrag(): the csum_block_add() call rewrapped
-  raw_sendmsg(): blank line added after DECLARE_SOCKADDR, braces added
-                 around the hdrincl/else and err/else if branches
-  raw_bind(): local declarations reordered
+[ ... ]
 
-None of these appear to change behaviour. Could the commit message mention
-them, or could the cleanups go into a separate patch so the move stays
-verbatim?
+> diff --git a/net/ipv6/udp.c b/net/ipv6/udp.c
+> --- a/net/ipv6/udp.c
+> +++ b/net/ipv6/udp.c
+> @@ -1534,7 +1536,7 @@ int udpv6_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
+>  			msg->msg_name = &sin;
+>  			msg->msg_namelen = sizeof(sin);
+>  do_udp_sendmsg:
+> -			err = ipv6_only_sock(sk) ?
+> +			err = (!IS_ENABLED(CONFIG_IPV4) || ipv6_only_sock(sk)) ?
+>  				-ENETUNREACH : udp_sendmsg(sk, msg, len);
+>  			msg->msg_name = sin6;
+>  			msg->msg_namelen = addr_len;
+
+[Severity: Medium]
+This patch adds guards to udp6_hash4(), udp_v6_push_pending_frames()
+and udpv6_sendmsg(), but udpv6_pre_connect() in net/ipv6/udp.c is not
+guarded. Its AF_INET branch still checks only ipv6_only_sock(sk) before
+calling udp_pre_connect(). The comment there says the checks are
+replicated from __ip6_datagram_connect(), which earlier in the series
+was changed to reject AF_INET with -EAFNOSUPPORT when
+!IS_ENABLED(CONFIG_IPV4).
+
+inet_dgram_connect() calls prot->pre_connect() whenever
+BPF_CGROUP_PRE_CONNECT_ENABLED(sk) is true. That is the case when
+either CGROUP_INET4_CONNECT or CGROUP_INET6_CONNECT has a program
+attached. On a CONFIG_IPV4=n kernel with a connect program attached,
+connect() on an AF_INET6 UDP socket with an AF_INET sockaddr therefore
+reaches udp_pre_connect():
+
+- If addr_len < sizeof(struct sockaddr_in), it returns -EINVAL. Without
+  a BPF program attached, __ip6_datagram_connect() would return
+  -EAFNOSUPPORT.
+- With a full sockaddr_in, it calls
+  BPF_CGROUP_RUN_PROG_INET4_CONNECT_LOCK(). Any attached INET4 connect
+  program then runs on a kernel without IPv4, and its verdict (for
+  example -EPERM) is what userspace sees. __ip6_datagram_connect()
+  would reject the address anyway.
+
+The errno returned to userspace then depends on whether a cgroup BPF
+program is attached. Should the AF_INET branch of udpv6_pre_connect()
+use the same (!IS_ENABLED(CONFIG_IPV4) || ipv6_only_sock(sk)) test as
+__ip6_datagram_connect() and udpv6_sendmsg()?
+
+With that change, udp_pre_connect() would have only IPv4 callers.
+Could it then move into net/ipv4/udp_ipv4.c next to udp_connect() and
+udp_prot, instead of staying in the generic net/ipv4/udp.c?
+
+CONFIG_IPV4 is still def_bool y at this point in the series, so this
+path is only reachable once "ipv4: make CONFIG_IPV4 boolean" lands.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213142444.4623-1-fmancera%40suse.de
