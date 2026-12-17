@@ -1,124 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499632;
-	b=5eq2xTNHicJQR/V3nrkc0x5ZL1FT4s3Klnn7CyEpmqaHS0cINjZMr8v9nngJAo6eGHfB
-	 17YsdBHERl+xMn1y6Td9At9RvMrGakffVH2V3dLckc6Ky46LR/RzRKnk/ZoLi4O7oGuCe
-	 LS6KiI+/f/72vG9/dQ21f2OKysv16xh7CaJOfSdmwBsrxFpkrY1zarzayZ7XA1CGsDCiG
-	 zxL/sHvw+VFzJw0Hpx2gfYE8EO6rZbUT0Xbh6mz//NHbgIbZQv77oNzhTfaWEPeHJSZhH
-	 bx2X5H7scw6LtWokJLuzzpwW2Z4PTlChE0FxYYun7BrKRibbkUsL0Omm4k9ofLSOmyg==
+	t=1797499654;
+	b=jZtm4JRg2W7eSs9bJcKV8I+xHHaIUihxVGs3FlQfm9Z4DqyeLAR2MPPQikbVl8bQnRhj
+	 V1MDNv6fvlInxeDiyIJnloPjGFykXPIpoFKHDKbfW59o03aIGtOyuu+1rweNj59Jybw/r
+	 Xko3vYLQ6m80+FyUBRYe78Nfd7XRYB/Vbb8I77JMQ/vaPs9AKPIb/2tAlnMVP8KRUHnkd
+	 1iPWJYB8vKbEP03kSj42rUx6mNvrbK45rzrT50xrQbx1/JEmaGMoAR/rqFrFvORJLQxzU
+	 bTYy89XgZjLDX+lp3l76jbbHYDuew0V4ubMRZ3IYktSQGIBs43dJTxV5vu0jlS5fsGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499632;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=9XFsl0BYMOQ8wlNxfVwNHisAyua+EigeI5FWHUGph1g=;
-	b=vpGVRM/Q1pSdHJDXJnlbRyWYRN86QhvAYrfkl0nR+5gI1lrVxd9oYr/hBErhIE6Mrcuy
-	 e9VlGhmCWLia+/Z7RwboWbniw1ENr6OLCbdnRKEz87dUmiioUHq7dLJcmBmgs3Yhj1r/G
-	 vFsumkqmoKdtSIV2xUEAV7PXF/N+yPhV+44KqkMJSm4W6emEz8W/OXf/ZVuT1AtpCJE3t
-	 7VtxJHlmTAfrar8BmxShWS8rLkCrBMnSi2ifcAzGX2QWk3fbTx4l8UteugnpMKbpTw7cZ
-	 72LjarMtNlwagNt61jA/J9ot2MKfj2cFa8ShpP5vVQyg5p9ZZRWuaij8NQK3Y6OBWFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499654;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pN8jMhl8InDi0N/0nZ1UdrRb2UDmqBM2kb6ZNPHqVKM=;
+	b=sY08ItIZVOcA3nrutwuvoKvc0paXwBibQHu5Z5M+arF9JhmL2rYjV7taOsKhFb9SiL8Z
+	 fs/rpiOvAfTt6TKgAVG5sPW6jJKF4L1p0DPj6EUtblZsIKO/7N3KJ/bJlZGH0epL8gXru
+	 a76qD650NrRTUl/aYWXuwwd/OjxESv49/dZbPnRpvTcNDaArGUYZk40sqmv/8tHolC+M+
+	 vRu5Yzvw1dCUne0gEiozlo0dq8D7SkXyBwWQ/GMX9cUX6NNFTU27EjuJ8NWJX4ngih33z
+	 RUPdRSbfUtwre+2Be71B+PvvdnWuvtrVE/2IqRfCkFd7+E7s8UTh6brXWQi3gAGubVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jannau.net;
-	spf=pass smtp.mailfrom=jannau.net;
-	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm3 header.b=kqi8gQ96;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O+ruXuPt;
-	arc=none smtp.remote-ip=103.168.172.145
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=Y5xInarI;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D644A606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:27:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D644A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD40606A329;
+	Thu, 17 Dec 2026 09:27:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBD40606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm3 header.b=kqi8gQ96;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O+ruXuPt
-Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
-	by mailfout.phl.internal (Postfix) with ESMTP id 00FE6EC0235
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 04:27:11 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-07.internal (MEProxy); Thu, 17 Dec 2026 04:27:11 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797499630; x=1797586030; bh=9XFsl0BYMO
-	Q8wlNxfVwNHisAyua+EigeI5FWHUGph1g=; b=kqi8gQ96JO/jrXEeNamtD+mVdB
-	rTtwch2RTJ1AXufagVWgFWM7FFfhJRbrODT7nb79S6ueHt3yfTMtSn4OgYysJyAU
-	uwurD2/b9aGlDrv7Bw8NQ7xZtDM/8Xuk84rur5scVmC+SjwrOBsZ2ZinQzL7YW+7
-	gTLEzYhNNj/6TdPirmN2cJaq4l8/1dH7yOUmcQ+0ns6TGNm/69V8ZiNSotd/207A
-	qYNZ25oHY4dMbg5DC+j/+qRpfCkIKL08fwpSLqv9vPWD0qZC/LwA0h4gp8NUglrt
-	kKGu2p7aNyLEDWJTcXU3d8zf/VNfSleB1MKRt29ur0atNlxeQmwluc87PWkg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797499630; x=1797586030; bh=9XFsl0BYMOQ8wlNxfVwNHisAyua+EigeI5F
-	WHUGph1g=; b=O+ruXuPtd+/E/5TDqKYY/ole2D653DBDmaIbjZ1oTR1GaSTyc7g
-	NZAE7jhCkdaoX8P5k16Tf9XxaezXiG1Ej24wq86KhA14yE40f5cnSQXZxIQNcBGY
-	OrnlSXEoe6oNY3Tm9Ru372nvORC6081MDR6eQOFS+eOA+SeaGb0jke2b3TR9ogma
-	r3CA5xfC462pgqUXuWEElnbwyyntmXI6x+qpsPmvEnX8abuaxq2OOzXkFDh0mR8Q
-	Q091SaMb4+Zrpp88YRzS2stZZRLYmmertNbdw6JJcazQW0fBmxrPSJF1h8PCh806
-	kpiMWg7pXoK33MIXa5hovPxTvwwy6JKXxbA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797499630; d=jannau.net;
-	mf=PGpAamFubmF1Lm5ldD4=; rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:E2gkjp+qkmocbTdxhDROhBnyfmCuqLeNO3SD3DnEGtTEcHW
-	sLMPzX1hCIFP+ad4QRBdiQwrAWGES5RlreUd5lizlaOx1SapZGfExDjLPJ6j1KqG
-	8jCMuS6vmkkrbfWQi3Ong2h4DvpUcO1JlxtBbfgN9MH9JNpDX3c0PfUijDuuRgNz
-	mUalTOJbSzgohj034GdvcgPqjjYdV6JXDlGHV9vu93QsbyUa6+mOz9jIcPA1Q5Fh
-	rIDbqLp1tE+rw8FI5jWkp8yCuNaopI18y5gxTBoj8BT9dInPuYoWoT2DGFNV3FB/
-	xD8fHO2C/s7LeZQzXYPzeQ64pCNckpDEd5ce9lw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:A/PpszdVoDFzV0ijkxGSNtzKK020vj+neGqKY+Lq6wk=:RLZnUbdMZYdzS6kGC8e/qYG1NjcHPUURmPdbyvRCiTQ=;
-X-ME-Sender: <xms:7qoja-aENpf2X3bmwkinEHXS5CCNn_tbuMnGObyvDlw3Z2FKCYN9Zg>
-    <xme:7qoja-yiZek52C1tT_5wnr8RsGkZ9k4c3HITz36nabMn5j36bfPoa-2AWd895nBu5
-    E643RfK5Q5S_RCQZZZfOBity8thw-37bmJyXi7NnGxzF4eCcR8_R9Ge>
-X-ME-Received: <xmr:7qojayd3qEzu6sX5YFQ84wV-5rkN-sZZ2d7GlFn4FervrqpXhDZ7wOpvJFCDb6u2bjCsxcOpR7gOvBmYHW4YYXs-kTAeZqrPGQ>
-X-ME-Proxy-Cause: dmFkZTFjhLuxM+EMOC7Ah/rNXPg24VxiR4wNTkaAdIrSXtxg9itmsoCJJOB7NDYDAyPRup
-    cHZanKZJ883/BxrBJt8CQM6lztXlQBCufdOdeijoI4EH5ktEHanupwLNuHP049am8xfq+4
-    NZiQqDPFogcvf8b6pm+4/eN4sOPwK/48uYnq6/JnJiVapHcnkB+YB/bLM4fZBJt1cCnSzD
-    kOM5Cr2/YJXH9LLX6lZJprJvADi15I1cVv1WoX9xXMc0mQXwQzSQ9j217sXQx1vniCfyKA
-    fufn8f1sWLZiGvhLv4BgjZXJ4zKTltG2mdLgsvk8LzVbVFaOp0cCZVEdqvlEPF7yCl92fz
-    8Qr+9NpKenJUcj0yiyFIBFZAtgR8KL6LHFFTdq6G94XEEtw/gEsyvF5ZC5ATBtmuJ7gGwd
-    zn+trWlweBCNj9wXA9ouyn9qmeRIxK/ekYF0A2VWf/FRLwN7FE8VuESsz0yPXl8GcJ2xzS
-    eSCOPVAsxBmWMi8CjsB55h2SZn5/TfOycybzJECbY39jlxHoapWCnKflxlVgy4cPtCHh8s
-    efnfQlajo4M5jWRa3ziHJg0DpxVgTFPQl1hzkmHZ8N42ep76VskKNJ7yP0E1G6sCd5r4sA
-    qYAkscx60ZC/7/ZLQ2gGHL+v8eizHxbSXmbnsUjr33m1FcOHAeihlAS4D9+Q
-X-ME-Proxy: <xmx:7qoja76HNjIJEJG40SLHQNBSZwpUEVyB590LjzG0MILdwAESBrexZg>
-    <xmx:7qoja_IFzai7IyFqKHnByQ_QCzq69q-7a1pt99425ou3omsJfYOukQ>
-    <xmx:7qoja7w3CWG7xUdsIISIxkUY8C2sNekfDVZVs4esm4OqcCO34yC7ZQ>
-    <xmx:7qoja_J1NPlvIzujc_171_uNQvZwjjCNlHgp-wDBpCkMfFQMuxWO-w>
-    <xmx:7qojawiyMeUtdXNXXs3x5QbgDFtmMw9jSPVZrPK9IDzknY6SgzJWVKUU>
-Feedback-ID: i47b949f6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 04:27:10 -0500 (EST)
-Date: Thu, 17 Dec 2026 10:27:08 +0100
-From: Janne Grunau <j@jannau.net>
-To: Willem de Bruijn <willemb@google.com>
-Cc: Sukhdeep Singh <sukhdeeps@marvell.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v5 2/3] net: atlantic: AQC113: Limit multicast filters to
- available slots
-Message-ID: <20261217092708.GA1489325@robin.jannau.net>
-References: <20261208-net-atlantic-aq113-apple-l2-filter-slots-v5-0-0eba42c741ed@jannau.net>
- <20261208-net-atlantic-aq113-apple-l2-filter-slots-v5-2-0eba42c741ed@jannau.net>
- <willemb.1ba18a3e937e2@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=Y5xInarI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1797499645; bh=So+RlECq3eCYLchaFYnyg3uVi/Xbhkx+DecVu4CCHS4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Y5xInarIYtpBGestQo3bjVWjGQkrfMFeNwSrPPhqKKlLzz3MGIyFoatZAsOCDpW5e
+	 5OoHJUpjalvEQx/3caIHUyHpx6IlzaIma5IC5Y0M75XhidZJZT+71W/ioizbbZUbbK
+	 XOFqUjxLlTbJyGbPD8BHhgCSVrUBvCNMcuWFS2Dv1vBaQ8yM17Ar8AEoaRqKG+Y+wW
+	 ynhl1JFYl/IXIXZM7PkPMWvvczp/aSPcnUAogsgEGGiFKokHz0eLidImwDW9HuTFgT
+	 CxSuwkD6zwSQ27hfGAbH7xQv57ZZB75e+3eUhLoB3K/pX2S7A5yb3EVqaZCw8XoeqE
+	 K0rpHiLKpSX5Q==
+Received: from [0.0.0.0] (unknown [213.228.1.188])
+	by rcs.proxad.net (Postfix) with ESMTPSA id E6BB244C56ED;
+	Thu, 17 Dec 2026 10:27:23 +0100 (CET)
+Message-ID: <49ebff7e-3907-4866-b292-29b6f3618f3f@corp.free.fr>
+Date: Thu, 17 Dec 2026 10:27:23 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -128,71 +56,142 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <willemb.1ba18a3e937e2@google.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 1/6] net/mlx5e: TC, offload RX queue mapping
+ in NIC flows
+Content-Language: en-US
+To: netdev-bot+sashiko@kernel.org
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, willemb@google.com, jianbol@nvidia.com,
+ donald.hunter@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
+ shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261214180145.1290933-2-acassen@corp.free.fr>
+ <179746571739.3147.17121266187633463565@kernel.org>
+From: Alexandre Cassen <acassen@corp.free.fr>
+In-Reply-To: <179746571739.3147.17121266187633463565@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 09:30:30PM -0500, Willem de Bruijn wrote:
-> Janne Grunau wrote:
-> > Since commit 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART,
-> > L2 filter slot, MAC address") hw_atl2_hw_multicast_list_set() uses L2
-> > filter slots based on the firmware-assigned L2 filter base index.
-> > On Apple silicon systems with AQC113 the firmware returns
-> > `l2_filters_base_index = 9` and `l2_filter_count = 29` which is
-> > less than AQ_HW_MULTICAST_ADDRESS_MAX (32).
-> > Add a new `struct aq_hw_ops` function pointer
-> > hw_get_multicast_address_max to query the number of available L2 filter
-> > slots. hw_atl_a0 and hw_atl_b0 will return AQ_HW_MULTICAST_ADDRESS_MAX
-> > and hw_atl2 may return a smaller value based on l2_filter_count..
-> > aq_nic_set_multicast_list() uses the number of available L2 filter slots
-> > to configure the packet filter to IFF_PROMISC and/or IFF_ALLMULTI based
-> > on the number of unicast and multicast addresses.
-> > 
-> > Fixes: 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter slot, MAC address")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Janne Grunau <j@jannau.net>
-> > ---
-> >  drivers/net/ethernet/aquantia/atlantic/aq_hw.h            |  2 ++
-> >  drivers/net/ethernet/aquantia/atlantic/aq_nic.c           |  9 ++++++---
-> >  drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c |  7 +++++++
-> >  drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c |  7 +++++++
-> >  drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c  | 11 ++++++++++-
-> >  5 files changed, 32 insertions(+), 4 deletions(-)
-> > 
-> > diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_hw.h b/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
-> > index 338c956ad1f7..98b37d025e67 100644
-> > --- a/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
-> > +++ b/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
-> > @@ -374,6 +374,8 @@ struct aq_hw_ops {
-> >  
-> >  	int (*hw_read_module_eeprom)(struct aq_hw_s *self, u8 dev_addr,
-> >  				     u8 reg_start_addr, int len, u8 *data);
-> > +
-> > +	unsigned int (*hw_get_multicast_address_max)(struct aq_hw_s *self);
-> >  };
-> >  
-> >  struct aq_fw_ops {
-> > diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
-> > index 42e0fe9248f2..8ef54be36037 100644
-> > --- a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
-> > +++ b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
-> > @@ -976,11 +976,14 @@ int aq_nic_set_multicast_list(struct aq_nic_s *self, struct net_device *ndev)
-> >  	struct aq_nic_cfg_s *cfg = &self->aq_nic_cfg;
-> >  	unsigned int packet_filter = ndev->flags;
-> >  	struct netdev_hw_addr *ha = NULL;
-> > +	unsigned int mc_address_max;
-> >  	unsigned int i = 0U;
-> >  	int err = 0;
-> >  
-> > +	mc_address_max = hw_ops->hw_get_multicast_address_max(self->aq_hw);
-> > +
+
+
+On 12/17/26 1:01 AM, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: Medium]
+> Does anything keep act->rx_queue valid after this one-time check?
 > 
-> Does this have to be a callback, or can this just be a branch here for the
-> atl2 case?
+> The check runs without rtnl or priv->state_lock, because mlx5e sets
+> unlocked_driver_cb. tc_act_parse_rx_queue() then stores a fixed direct
+> TIR number. mlx5e_add_offloaded_nic_rule() installs that number as a
+> MLX5_FLOW_DESTINATION_TYPE_TIR destination, and nothing re-targets it
+> later.
+> 
+> A later shrink with ethtool -L <dev> combined M, where M <= rx_queue,
+> seems to succeed. mlx5e_ethtool_set_channels() refuses channel changes
+> when HTB or MQPRIO channel mode depend on the channel layout. It has no
+> equivalent check for TC rx_queue rules. ethtool_check_max_channel() in
+> the core only knows about rxnfc and rxfh users.
+> 
+> mlx5e_rx_res_channels_deactivate() points every direct RQT at drop_rqn.
+> mlx5e_rx_res_channels_activate() then only re-points the remaining
+> channels:
+> 
+> 	for (ix = 0; ix < nch; ix++)
+> 		mlx5e_rx_res_channel_activate_direct(res, chs, ix);
+> 
+> That leaves the rule's TIR on the drop RQ.
+> 
+> There is also a window between the check and the install.
+> mlx5e_num_channels_changed() raises real_num_rx_queues with
+> netif_set_real_num_rx_queues(netdev, count). If
+> mlx5e_update_tc_and_tx_queues() then fails, it rolls the value back to
+> old_num_rxqs. A concurrent flower add can pass this check during that
+> window with rx_queue between the old and new counts.
+> 
+> Other users of the same direct TIRs are protected. ethtool ntuple
+> validate_flow() checks priv->channels.params.num_channels, and the
+> ethtool core will not shrink channels below a referenced ring. aRFS
+> re-targets its rules with mlx5_modify_rule_destination().
+> 
+> Software skbedit with an out-of-range rx queue does not drop the
+> packet, so the offloaded behaviour also differs from the software path.
+> 
+> The commit message says:
+> 
+>    "Removing the channel of a rule drops its traffic until the channel
+>    returns. ethtool refuses such a change for its own rules, not for TC
+>    rules."
+> 
+> Could mlx5e_ethtool_set_channels() refuse the shrink while a TC rx_queue
+> rule references a channel that would be removed, as it already does for
+> HTB and MQPRIO? Alternatively, could these rules be re-targeted the way
+> aRFS rules are?
 
-From the driver design it can't be a branch as the information is in
-struct hw_atl2_priv only used within hw_atl2 subdirectory. It would be
-possible add a field to struct aq_hw_s and set it in the hw_reset ops.
-I'll update to that for v6.
 
-Janne
+Not in this series, as on v3. The commit message and the
+documentation describe the drop. ice behaves the same. Tracking the
+queues of TC rules would help every driver that offloads queue mapping.
+That is a separate change.
+
+There is no software path to differ from. On receive, act_skbedit only
+takes queue_mapping with skip_sw.
+
+
+> [Severity: Medium]
+> Can this index past the end of priv->rx_res->channels[]?
+> 
+> The range check in tc_act_can_offload_rx_queue() reads
+> netdev->real_num_rx_queues. This line reads priv->rx_res separately.
+> mlx5e_rx_res_get_tirn_direct() has no bounds check against
+> res->max_nch:
+> 
+> 	return mlx5e_tir_get_tirn(&res->channels[ix].direct_tir);
+> 
+> TC flower adds run without RTNL. The only guard against detach is the
+> unlocked netif_device_present() check in mlx5e_setup_tc_block_cb(), and
+> it runs before the add starts.
+> 
+> A devlink reload or suspend/resume can run at the same time. In that
+> case mlx5e_cleanup_nic_rx() does the following without changing
+> real_num_rx_queues:
+> 
+> 	mlx5e_rx_res_destroy(priv->rx_res);
+> 	priv->rx_res = NULL;
+> 
+> mlx5e_attach_netdev() then recomputes max_nch ("max number of channels
+> may have changed"). It creates the new rx_res with that size, which can
+> be smaller.
+> 
+> For example, the check could pass against an old real_num_rx_queues of
+> 64. Then a re-attach could set max_nch to 32 before this parse runs. In
+> that case res->channels[50] is read past the end of the array, and the
+> value goes into a firmware flow rule as a TIR number. If the parse runs
+> while the device is detached, priv->rx_res is NULL.
+> 
+> The commit message says:
+> 
+>    "real_num_rx_queues never exceeds the number of direct TIRs."
+> 
+> That holds at any single instant. It does not hold across these two
+> separate reads if rx_res is re-created between them.
+> 
+> The window is narrow. The TC thread would have to be preempted across a
+> full detach and attach between can_offload() and parse_action(). The
+> hairpin path in en_tc.c also reads priv->rx_res without a lock, so the
+> race between unlocked adds and detach is not new. This patch adds an
+> indexed access that can go out of bounds, which the existing code did
+> not have.
+> 
+> Would it make sense to bound the index against the rx_res that is
+> actually being indexed, or to take one snapshot for both the check and
+> the lookup?
+No... rx_res cannot change while TC adds a rule:
+
+. Driver unload and devlink reload call unregister_netdev() before the
+   detach. It unbinds the TC block and waits for a running add.
+. An eswitch mode change is refused while an add runs. An add is refused
+   while the mode changes. (code in mlx5_esw_hold())
+
+
