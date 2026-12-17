@@ -1,105 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797560242;
-	b=FqV4tnehjXnThfTsO4VrjBNHzMwJySxaC5FQko6+nHbb8hFQt1GTTzR5bsmkgySQVJyj
-	 Z1xjUtSyO/u11O1BRQZJtYG7eC/t5FAuU/np4ckYFl8Flw7lrhgDEWpviUrde2gHe5nrX
-	 Lsx7x+TF6uLyUSX7wPWmx/oFewXePXmkIZqfL7EyhyJI1EET96jdSRFBRosN05surSufA
-	 RKrm7m6NdgkTNzj57LkZD9PVukGlL15bwjSFQQsTxjGA+7S/Ci+1BjfbJB9LCCpNOC42g
-	 0/8rH1AN+MeizklDiV94OQEM6R6/pI5/cc3So+15+SxtE1qd99VvpH6P2PYiDOPylRQ==
+	t=1797560466;
+	b=AqhCUXklh1RoL0ms11EFv3jUvCAprsXACkiCJPj7pSeCwodv/S8oxuXp+X+n+Vx+f7C/
+	 VA2Lreu+TLj8qffBTfKX9RpVO/9+nzqWupJCYm8dpzk5gwZxOSqkm3Xs55CCnasIuhqgM
+	 CK2Ytg7N6VzxbwWiNbl3CaoYZBt8QgH5wzk1W4JZOVXhP2NFPEbTTIMni287jYu9+5CKi
+	 WDHu9gY/hiSicBXmgPw4CprKkoeAkhvUy5OVuN2RP6n338He4kUAvuzx7juALMzhostzA
+	 RvjHJbanc+N9qcGMzxlj6t8necxnqP3OpdZJNQwi+VqN739qC238is5tI+M2wJJKgbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797560242;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=6elo+jH1rOx2jfyeiFAQIns4BQsJGqXromiPTx4OiXs=;
-	b=VTLmBRlqcBWLtkDd/YgJ5RjRpSB/oar1VmUS38//nNRztjzDP1w4J+TUsJQUHFziSW+z
-	 XbKLCRf4boq+MBdmL7yzRitjE7ESWeX8fcQsDNEq2OAioIuYDMoBSlmeV8f+Ase11wMI4
-	 NgJKD4iKt0WA2f9EtICCmvTzoXqf9hQfBfR9SATq/+dId2XnyiVn/Dy8aEnR/uVWbx4aY
-	 +MWE1d0uiJsSlRCkauxlWDizzf5AGa4f2Anfakyfn6C0qYpS+SHz/yaptPWjTRTe9FePQ
-	 5/ntpFBjGEexAJ10jJy98xOPsbyjfTmrDSkiZGOmLH7+TOP5F5NgjgFuYCUKmveS/ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797560466;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=t4syxMaFPjenVvk6KnJnkrriKpaSDk0wOn/zPC+XvUw=;
+	b=182OqmlGs9xBCZzVSAVfNE6Be5zabchFidaZVS35NWKSjkJi2gvmZv0vt71nqIZIr774
+	 5Cv9sRQBeJDJDS1i8UNPZIFWkv5zoGdSjm7l9ZGuWlyw7G+JDhGyMtA9fY/NUTRMvyVsr
+	 qLtVQjdJKTiMq0BAkaGOzElQL4R66TJQxZAV0AZESb2yEN6QyYEVbzHeR1Z+5s+LQKujZ
+	 Wm0B67AxCqIc1M/IYHEfG7O53LzK/UXr6P8zKmhq7yW5/mqAleooJHVw41hVB/alcj1iS
+	 eRnwXAA6wMP8hfCdg4PBObImHBqbBgJl9FjGdhYcnSaXT6Gw6vzvl3GXclyTNO3JbZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hhl+zQa5;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A16606A32D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 02:17:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18A16606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=IEcuxK9q;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 061CD606A31D;
+	Fri, 18 Dec 2026 02:21:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 061CD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hhl+zQa5
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3282db206d3so3620145eec.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:17:21 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=IEcuxK9q
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797560241; x=1798165041; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6elo+jH1rOx2jfyeiFAQIns4BQsJGqXromiPTx4OiXs=;
-        b=Hhl+zQa5nNxEMOzuvD1O5JwqV/Rm8jfRRzLcfWCtIU74OKNgl8YoU3ECdWTjxuiY2N
-         Vgtw88yHTuRAHc7X91e39WqVE1dLjtVQxulrP3b4W9WcRlv2UjZq3CQtDFQnKktSMoC2
-         mya3+zwTiCt+gjBNlGxCXY7XDKkTAeMDCDGlQN8ThrsPzo5kyApc/PgrGcEi8gsLacFw
-         9pA/RQ3auVwUm4EsHVUE1/xnnU417w7BGCoqpUDKgsSZsL9okw+lGNcLe7V0w/t+nkXO
-         uyoBgnvH8Dy1QWLGvlkhH8sGIX6gg95WWpkZdlKbnqYuITopH7QDPnYg3pxrLyavtYGX
-         aUTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797560241; x=1798165041;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6elo+jH1rOx2jfyeiFAQIns4BQsJGqXromiPTx4OiXs=;
-        b=WrBTZ5QlD6PpCi9dXCHusoHJJiFNG/mFcqzo+iQtSyUZF/Kh96FsKFOikPX3IFw3VX
-         z1nyBt2gwMFu+4fqQXqJ4BPV0fvGaGSH3LF04/D3VKC+fAdrZwfEwEm2ibylThaP7neI
-         YR84LgQSgfbDXV9zGGWy3QbOeC/Ew/lw9+Kpe62mPsSs0S+slw70OyOfGQ20zHsfTnl5
-         7VmU9FzWay5wnrR84vIEJZedc7dpER1jvwZpwaGPSt1TpGwo1gtR+Mz8ybOuCUxxg2Zv
-         oZ+kFY5laRLxK6fkse8Dlc7wKA4DjxMwr1/DHCWH9NrnBIHGdPQgmy4g+NkaEn+dK7tW
-         cxJw==
-X-Gm-Message-State: AB4q+uHTQG+mmb8ukhVk+DU93CrPL5OmlTg03ddrDS3pG6El8aioGhwN
-	o5eb3wumQvJPGP8YzCl7YGMwU8gGZNMUwqy4CBtDCUMsSIPUVDdhXxJh
-X-Gm-Gg: AZFdTZfT5JgxgpvF2DmQ2CscA4n85gi61GkulC5BJb0N6fSKXJU0oAivxjhQLdtfbBj
-	4ibK+FtS3/tcV/3RC7dcXsPUeZBHxZjL7M3hkAHD9IpcX81XiPRudH2TzzRbT0rkESqDdXL5do1
-	C1VfwyUavNPBpYPYLYQ0sLF016Y1C+nDjw/Og+ECACLL+6gD5KVq/gk4M+wGv71DRX4Gy0EenNd
-	O8BAhZ/YqyMjesActZCWoc62JAAm5SoAi5SDSPQwTMW915Y9IeqRkDuCDaaOjojiqzDcOu5Kehe
-	N87ObXYoz9k2JZfY2o3DKfTC9jz0kvMuVlIciSPtib4FdeODzNimpNHSojU+wN0jxOg+qMH/vm7
-	MAGiTVPY5fBdlifpkDAAat3xeOXWDbQrK93weziLesQjuYldUiXvK+iAPhki+OGtuuVJk9a+K7l
-	NdLMCj52H86+1OYwBAA7nogCMAJp7Q2w1CCNpWQxsY0hrrdxHWwrUFVX0x4BbS5AauSiZVKIMof
-	zUgJhpuQeXZshSH4lOpopK/Yr0p2LT3xhAOB6HtnUJRkssrITwj7UsQE11pUNa2cEABPjCECAWU
-	lGyeYA93BoTB3SD1kT9mGvRsmefLVcFKj6qN7SJNgIAsTF1E5KJr++nUuAe3K1f4xttBkvoj/YQ
-	lnv8JBPBud9GKcYNfw1hr40ksPAeqVjeqHGumnvaq16wdqh4f4h+nladRU02SilRa5jxggA2i3o
-	91OTQStatV6vm3oYYHXQ==
-X-Received: by 2002:a05:7301:6783:b0:389:cbb7:257f with SMTP id 5a478bee46e88-38a72628b8emr4577404eec.26.1797560241100;
-        Thu, 17 Dec 2026 18:17:21 -0800 (PST)
-Received: from localhost.localdomain ([38.114.108.154])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b86sm21298690c88.3.2026.12.17.18.17.18
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 18:17:20 -0800 (PST)
-From: Jason Xing <kerneljasonxing@gmail.com>
-To: willemb@google.com,
-	magnus.karlsson@intel.com,
-	maciej.fijalkowski@intel.com,
-	sdf@fomichev.me,
-	bjorn@kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org
-Cc: netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	Jason Xing <kerneljasonxing@gmail.com>
-Subject: [PATCH net-next v3 8/8] xsk: group the Rx read-write members of xsk_buff_pool
-Date: Fri, 18 Dec 2026 10:16:45 +0800
-Message-ID: <20261218021645.7963-9-kerneljasonxing@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261218021645.7963-1-kerneljasonxing@gmail.com>
-References: <20261218021645.7963-1-kerneljasonxing@gmail.com>
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=IEcuxK9qcwdO/+3+hGLoMJprXmR1tcj9xqYnWJ2M+vHfHvF9burcOa6XpVv9TjhZlYMYVRAimy+vP
+	 VRXF71eRfCtA0/iVF5SERWqyhCjkT2520wcVNnMShoWEhcbCAy+7K43/w2THJ0g+gSi/2c6I98Xe7p
+	 eXJFE0jIqtEe/3Ak=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app06-12006 (RichMail) with SMTP id 2ee66b249885d3f-ed2c0;
+	Fri, 18 Dec 2026 10:20:56 +0800 (CST)
+X-RM-TRANSID:2ee66b249885d3f-ed2c0
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from localhost.localdomain (unknown[223.108.79.102])
+	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b24986e6a0-cb591;
+	Fri, 18 Dec 2026 10:20:55 +0800 (CST)
+X-RM-TRANSID:2ee56b24986e6a0-cb591
+From: lvjunyu <lvjunyu@cmss.chinamobile.com>
+To: ralf@mandelbit.com,
+	netfilter-devel@vger.kernel.org
+Cc: pablo@netfilter.org,
+	fw@strlen.de,
+	phil@nwl.cc,
+	netdev@vger.kernel.org,
+	lvjunyu <lvjunyu@cmss.chinamobile.com>
+Subject: Re: [PATCH v5 1/2] netfilter: nf_nat: Fix stale outer UDP checksum on VXLAN encapsulated packets
+Date: Thu, 17 Dec 2026 19:27:37 +0800
+Message-ID: <20261217112737.303525-1-lvjunyu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261216173654.894971-1-ralf@mandelbit.com>
+References: <20261216173654.894971-1-ralf@mandelbit.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,73 +73,35 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Rx path updates free_list, free_list_cnt and free_heads_cnt in
-xp_alloc(), xp_alloc_batch() and xp_free(), and takes rx_lock in
-generic receive.  xskb_list is updated by the same path when handling
-multi-buffer packets, by xsk_buff_add_frag(), xsk_buff_free() and
-xsk_rcv_zc(). Together they are the last unsorted members of the
-data path section.
+Hi Ralf,
 
-Mark them as the xsk_pool_write_rx group.  The two list heads go first
-so that the 4 byte members pack behind them without holes.  sinfo, on
-its own cache lines, and free_heads[] stay behind the group as they
-have the same writer.
+thanks for the review.
 
-No size assertion is made for this group as rx_lock changes size with
-the lock debugging configuration.
+The comment is shortened in v6 as you suggested.
 
-Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
-Acked-by: Magnus Karlsson <magnus.karlsson@intel.com>
-Reviewed-by: Björn Töpel <bjorn@kernel.org>
----
- include/net/xsk_buff_pool.h | 8 +++++---
- net/xdp/xsk.c               | 7 +++++++
- 2 files changed, 12 insertions(+), 3 deletions(-)
+I agree the CHECKSUM_PARTIAL seed assumption in the helpers is the
+root cause and I have a net/core fix under preparation: the same
+target-pointer discrimination, but living inside
+inet_proto_csum_replace*() so every caller (act_nat, OVS, IPVS,
+nft_payload, BPF) is covered at once.  It comes with an audit of
+all 55 in-tree callers: the behaviour only changes for
+CHECKSUM_PARTIAL skbs where the updated field is not the offload
+target and not GSO - the two cases that produce a wrong or stale
+checksum today; seed users such as TCP sequence adjustment are
+bit-identical.  Your suggested skb_csum_is_partial() shape is
+very close to what I had; I will take your ordering (target check
+before skb_is_gso, so the common non-encapsulated path does not
+touch skb_shinfo) into it.
 
-diff --git a/include/net/xsk_buff_pool.h b/include/net/xsk_buff_pool.h
-index b176bafb0be0..ebb13ba92ef7 100644
---- a/include/net/xsk_buff_pool.h
-+++ b/include/net/xsk_buff_pool.h
-@@ -106,13 +106,15 @@ struct xsk_buff_pool {
- 	 */
- 	spinlock_t cq_prod_lock ____cacheline_aligned_in_smp;
- 
--	/* Members written on the data path. */
--	/* Protects generic receive in shared and non-shared umem mode. */
--	spinlock_t rx_lock ____cacheline_aligned_in_smp;
-+	/* RX read-write hotpath cache lines */
-+	__cacheline_group_begin_aligned(xsk_pool_write_rx);
- 	struct list_head free_list;
- 	struct list_head xskb_list;
-+	/* Protects generic receive in shared and non-shared umem mode. */
-+	spinlock_t rx_lock;
- 	u32 free_list_cnt;
- 	u32 free_heads_cnt;
-+	__cacheline_group_end(xsk_pool_write_rx);
- 	/* Own cache lines, as zero-copy multi-buffer Rx writes it per packet */
- 	struct skb_shared_info sinfo ____cacheline_aligned_in_smp;
- 	struct xdp_buff_xsk *free_heads[];
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index f5497e1e934b..f1a85c593000 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -2375,6 +2375,13 @@ static void __init xsk_struct_check(void)
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct xsk_buff_pool, xsk_pool_write_txrx,
- 				      cached_tx_need_wakeup);
- 	CACHELINE_ASSERT_GROUP_SIZE(struct xsk_buff_pool, xsk_pool_write_txrx, 16);
-+
-+	/* RX read-write hotpath cache lines */
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct xsk_buff_pool, xsk_pool_write_rx, free_list);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct xsk_buff_pool, xsk_pool_write_rx, xskb_list);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct xsk_buff_pool, xsk_pool_write_rx, rx_lock);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct xsk_buff_pool, xsk_pool_write_rx, free_list_cnt);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct xsk_buff_pool, xsk_pool_write_rx, free_heads_cnt);
- }
- 
- static int __init xsk_init(void)
--- 
-2.43.7
+Until that lands (it needs its own discussion on netdev), this
+series keeps the fix local to the netfilter callers so the
+observable bug is fixed on the netfilter path independently of
+the net/core timeline.  v6 mentions the plan in the commit
+message.
+
+v6 incoming.
+
+
 
