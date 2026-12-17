@@ -1,70 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797542416;
-	b=HB7V5RbgLuMZC9QCDOMh86IuhGNr1qLfHnSCXBIgJKtI9mDXfWavL2ykEUmBWtWoXLNt
-	 rX/X+K+GHj7bVTWkmOlW6W7AbRa2eVGk3PUFwjb+dE2h9EwjUmbikYjAS0iNn45BVNDhV
-	 5awQ+K/4+oLX+LYa/DJjQrr4bg2KKQzwCNWDMK/y6ZZqw0W6ybWrPfCeylNvRndaWSaPa
-	 +BieqKINI75xae3b8hSzW9vZOFxp7m6EOhSDodOHw85n32FfLdt3cYs5QZG5pPcS2LvqC
-	 +sxcwGtl/EzCGHVtATMHisNpjRe2hMk9NagXed3JTGlVTA6RYfBvuYfuW1cBQ4WxCmw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542416;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=82hAe9zpU8eyUP8rz2I0umRI23sDySQACAYOyDUssUY=;
-	b=3PKhkUUX5L7LBHhF78sB92P9ZCb9OSgWUqc9meFTO1pUMKwLBE1Zs6EVCqA/0+cpWewZ
-	 lQvisY6l3E/I8xlomEzjmtJN0kmWNRWs1lqKnZ5Ol7nfi8DUuSXXsgRHKmElPO3kuNoK7
-	 n2eT77kMdvQdybhz/hb7iZoXLNbUYlW0EXkUUvz2LM5iqUE53dyFRMU58xEusMpRjq5ey
-	 /561CGLw2xK6Ut6q3DRvxZ/kOxWNYWW5oXvkBWurlZrQMFuXGTVXUIAkCa/n1JJJk8S2g
-	 T2CdQiUXnQlGKRgprue2O6ZK9PeY2j6cWIiVIikwkQgiox0ZqXvGPQMFnUcspnpJXxQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=rDwJOnSa;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797542979;
+	b=aDnvyc6gxPYFWRmqBD/kenXMMY5kmL5qR1t5X4PX2/j6RsMWpRtfkw7crU5K1O1rUKcT
+	 0kW+OE2pwQwsn0v3BBAXl8IGBVdxy1MBauos8a9v+zcGstgMhkEv+Ln/SZ7LjmNWrfXXr
+	 T6HBHpS1LZrQNxD8zo1mRGjmXsbZyCcAIlOjPU3prXHSzmnxoKfXC86vmQs8ByzkH2OCo
+	 tVJtC6x+bJHqsMq4wutWA3IEfMJysK0V7K4IN8ZDHw8kEnYrpHEu5aO9ztwNa8Qi6cNNF
+	 CjbNion+xcBp/oq2582fGLc5yYu5yAsMRd2Au7Bk3AUYY6ovXFpIs+vouCw+CL9Ea7w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797542979;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=GGsgwI7hc8s6Q8EnqngcWbN3P0JVGB0NMBN5w3uAKLY=;
+	b=Psi/nbDGKkaYj4LFgpAoPMRpnvlmoKlaArf4sPxBoByB3cGbY1bOu7Ixsr96yBpq608J
+	 c9xWtmbB/6F+usdQhq6L81mytorcoTgemQsAUZsWhDJFXK5lA2C7IigF36gphqoLMt3Nv
+	 OJ3sYiUrJSMos3tAQ+p5LV5bjkAft7RtNBtpDX3Q8ccjUz3feJgLVj3nvYLFc+w5jtFQu
+	 3Dhje3/H8FxoJOjhKbpTHILPgge04IyqjGGmxikgG8TRP9P1EhedApXqoQJ7hWM2/UnDP
+	 FzR5Dg/JG3RoVaQXpXl9IYrISmK/B+9ytFFw3pYsmFwRGkWjgYS4qvR0am2evv7ghmQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OiI0mKuJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EA57606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 21:29:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OiI0mKuJ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797542979;
+	b=DHFu64Ip6gh87evZmrGZUFofIcKOOTTK6AuMMJn4nacu7hwcRE0MdqYSX0XdHFEtc2nS
+	 ADoTWHfb+cc8zD9HnuO72otGPzoH1PAd9v63v7aR2oyfjkOiU/ukXosPq8a3q1EvGkgAj
+	 hkJESAI3d9im+bywRtkvuGQwGSBx/GsVHuzgmBE8/GsvbKghd8iHbX/lgyJL1o74XaCgn
+	 4zxWI6J43pXhctk1Dy8waK1JTv6+NWiUT2tka5B2h8DL9D5EVRkapDe96E9KQ/8z1l8In
+	 bYRnZVx7PXJSTCA9sqc8SJZtS4/B1vUUDSe+zePmuP7HwLhJYpvjtO2xHE3ThQ1XRHQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797542979;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=GGsgwI7hc8s6Q8EnqngcWbN3P0JVGB0NMBN5w3uAKLY=;
+	b=VdszYkVLrWa6wz9658mNFlU4k3dF+WE+Z6Q7lIQ+LGEqp8ls1ChYsYtZ9ZwIO8i2uYhu
+	 gbwmYYSvrSokDNgeQIbwaDXkfoypolyyTeDKoCZH1n2EncD0CJHamMkd+sTp9CXd3hva7
+	 PSxjJsug4jZVMnU+f3/Wxq8pUxxSbg2mYzMddkgOImr3vEZO5JQ0X3b84z7qOZpqu1R4l
+	 9Yh31Wo29ViFaKolYk/PtSE3wzxVWn2AtzDm5ZfK8lCRVedlzwwkiEN50MDefaIYezOAq
+	 IvIaqkPLz5JWSJho7nLzvxA7rmgjnzCFLcQl+4Qiz7z4z7llJtCi/wrVhKFV/VAEAyw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B827606A32E;
-	Thu, 17 Dec 2026 21:20:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B827606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=rDwJOnSa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797542413; bh=EWhz+44eGowPoKYk9HfYkFQ7N5dMy+bTKIQx0N8Roq0=;
-	h=From:To:Cc:Subject:Date:From;
-	b=rDwJOnSa1gCBtNCzTaJuA3ip4nEYOKFLvojok2lmnHWcsmzQvOmUROu0GCHQu/sXY
-	 kyZQlY/xzbZ94DOYGel/bDh4DlxjV2Kp55vP7emrcLcRITVEHgYiomr3mzsV4D2eWH
-	 uOuKYYOzUh6QqJpUog7SFfCtZKkVKgBcE3OEWqMtuMFQ4A3yPUhXnUL60mKMINoW+g
-	 4gWo8xW00DRSDK9abrjPsTsk3BdZuQsDwAvOevtChQc7gke9CrMJb6OfCXA4WaasnP
-	 jCTmEraVzo6TzJhcgqwXr/hQOFoSnedGCvSyBM+Qt1yiXfO++DMbSf5p309iqrEGXy
-	 l2g9XobSw/m4g==
-Received: from lnxos-dev.home (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id CE6A544C6C4E;
-	Thu, 17 Dec 2026 22:20:12 +0100 (CET)
-From: Alexandre Cassen <acassen@corp.free.fr>
-To: Saeed Mahameed <saeedm@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Boris Pismenny <borisp@nvidia.com>,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org
-Subject: [PATCH net] net/mlx5e: IPsec, fix NULL deref on xmit of a decrypted packet
-Date: Thu, 17 Dec 2026 22:20:03 +0100
-Message-ID: <20261217212006.1833772-1-acassen@corp.free.fr>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id ECAFE1F000DC;
+	Thu, 17 Dec 2026 21:29:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797542979;
+	bh=GGsgwI7hc8s6Q8EnqngcWbN3P0JVGB0NMBN5w3uAKLY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=OiI0mKuJtaIMEuZYoJwFySg7clD485AwBojsg/xhMBi7iu6GQYd7lPcqkrJxERul9
+	 SM5awaCxWOcsBSxjG8YNXkTseQnpTSvhf0yxKKaFlU970/9nWJFJYxlASnn5kxfxJ9
+	 zaR4n7Z+Mo8/85KRujl8/GJ2cB/lj3w6E92GNJ1W2knHDZ99LOD3cUv56DRJOLk6NU
+	 q/cZInsWxxCVzzof/+bzMQOk2Y4+hmPXgE5K/hwUlGhGq7BZp5D5iWFhjIWxsH6qbj
+	 RvOyTnxA8lQPS5y/eLGnAv+Ad3wCzuVuOz1ZBjBBHTW9cFbbjAGge7qTHx1EydzjIv
+	 YcEEwnGbwWOhQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2B58C412B8;
+	Thu, 17 Dec 2026 21:29:38 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Subject: [PATCH net 0/3] net: xgene: Fix three MDIO bus and PHY
+ registration error paths
+Date: Thu, 17 Dec 2026 15:29:36 -0600
+Message-Id: <20261217-kbug-l2876-v1-0-d94a49a35915@illinois.edu>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,142 +84,68 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAEBUJGsC/yWMwQqDMBAFf0XeuQGzglv6K6UHE1fdtqQlMSKI/
+ 25ajzMwsyFJVEm4VRuiLJr0EwrYSwU/dWEUo31hUE2tJcvm5fJo3nTl1lDX1N4xN9wLSvCNMuj
+ 6n90RZMbjlCm7p/j5t8G+H74iLpFzAAAA
+X-Change-ID: 20261217-kbug-l2876-2a30cb7737de
+To: Iyappan Subramanian <iyappan@os.amperecomputing.com>, 
+ Keyur Chudgar <keyur@os.amperecomputing.com>, 
+ Quan Nguyen <quan@os.amperecomputing.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Heiner Kallweit <hkallweit1@gmail.com>
+Cc: Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org, 
+ Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797542976; l=1422;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=cIZ0CLdgnBllktJ+5wb48bRd0dw4YOj0gb716z2J6Ak=;
+ b=Uo6AvGL3kktE/77aS5eltoQAO6g4UUC62d4MREno7Pe5RXcjxhO/m27DnunMeERb26ksEL0jC
+ G+GPjs1nIuKAL7PHGKMRhHHXhQkWn3dL/kE+QIN9oz1YHaTzkLbwNdX
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
 
-found while running non-regression tests for TC offload with IPsec
-packet offload. A TC ingress filter that redirects an IPsec decrypted
-packet in software passes it to xmit with the secpath of its RX SA.
-The TX data-path takes any secpath for a crypto offload request. It
-calls sa_entry->set_iv_op, which only a TX crypto offload SA has.
+The probe error path of the X-Gene ethernet driver calls
+xgene_enet_mdio_remove() with a NULL MDIO bus (patch 1).
+xgene_mdiobus_register() leaves the bus registered on the two error
+returns that follow mdiobus_register(), while its caller only calls
+mdiobus_free() (patch 2). xgene_enet_phy_register() returns a freed
+phy_device when phy_device_register() fails (patch 3).
 
-xfrm sets XFRM_XMIT on each packet that the device must encrypt. Handle
-only these packets as crypto offload on TX. The driver then sends the
-redirected packet without IPsec offload.
+The patches are ordered so that each failure ends in a path that an
+earlier patch has fixed.
 
-Reproduce with a 2 nodes setup:
-[node1]
-  ip xfrm state add src 192.0.2.2 dst 192.0.2.1 proto esp spi 0x1002 \
-      reqid 2 mode tunnel aead 'rfc4106(gcm(aes))' \
-      0x000102030405060708090a0b0c0d0e0f10111213 128 \
-      offload packet dev p0 dir in
-  ip xfrm policy add src 203.0.113.0/24 dst 198.51.100.0/24 dir in \
-      tmpl src 192.0.2.2 dst 192.0.2.1 proto esp reqid 2 mode tunnel \
-      offload packet dev p0
-  tc qdisc add dev p0 ingress
-  tc filter add dev p0 ingress protocol ip flower skip_hw \
-      dst_ip 198.51.100.50 action mirred egress redirect dev p1
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-[node2]
-  ip xfrm state add src 192.0.2.2 dst 192.0.2.1 proto esp spi 0x1002 \
-      reqid 2 mode tunnel aead 'rfc4106(gcm(aes))' \
-      0x000102030405060708090a0b0c0d0e0f10111213 128
-  ip xfrm policy add src 203.0.113.0/24 dst 198.51.100.0/24 dir out \
-      tmpl src 192.0.2.2 dst 192.0.2.1 proto esp reqid 2 mode tunnel
-  ping -c1 -I 203.0.113.1 198.51.100.50
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/net/ethernet/apm/xgene/xgene_enet_hw.o
+  drivers/net/mdio/mdio-xgene.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
 
-On node1, following kernel panic is observed (same result with crypto
-offload with GRO off):
-  BUG: kernel NULL pointer dereference, address: 0000000000000000
-  #PF: supervisor instruction fetch in kernel mode
-  #PF: error_code(0x0010) - not-present page
-  PGD 0
-  Oops: Oops: 0010 [#1] SMP
-  CPU: 9 UID: 0 PID: 0 Comm: swapper/9 Tainted: G        W           7.4.0-rc6+ #1 PREEMPT(full)
-  Tainted: [W]=WARN
-  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
-  RIP: 0010:0x0
-  Code: Unable to access opcode bytes at 0xffffffffffffffd6.
-  RSP: 0018:ff50426100348460 EFLAGS: 00010206
-  RAX: ff3950b6c9aacc00 RBX: ff3950b6c28c1300 RCX: 00000000ffff74c0
-  RDX: ff3950b71522a038 RSI: ff3950b6c7b8a300 RDI: ff3950b6c28c1300
-  RBP: ff504261003484b0 R08: ff3950b71449d04e R09: 0000000000000010
-  R10: 0000000000000000 R11: ff3950b6c53e7e28 R12: ff3950b6c7b8a300
-  R13: ff50426100348500 R14: ff3950b71522a038 R15: ff3950b6e7288000
-  FS:  0000000000000000(0000) GS:ff3950be618a4000(0000) knlGS:0000000000000000
-  CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-  CR2: ffffffffffffffd6 CR3: 00000002e723b005 CR4: 0000000000771ef0
-  PKRU: 55555554
-  Call Trace:
-   <IRQ>
-   mlx5e_ipsec_handle_tx_skb+0xe9/0x2e0 [mlx5_core]
-   mlx5e_xmit+0x6d0/0xd80 [mlx5_core]
-   ? mlx5e_tx_skb_update_ts_flags+0x2b/0x60 [mlx5_core]
-   ? validate_xmit_skb+0x284/0x680
-   ? netdev_pick_tx+0x101/0x2e0
-   dev_hard_start_xmit+0x5e/0x1c0
-   sch_direct_xmit+0x157/0x400
-   __dev_queue_xmit+0xf7f/0x1100
-   ? fl_mask_lookup+0x8b/0x1d0
-   ? fib_table_lookup+0x283/0x720
-   dev_queue_xmit+0xb/0x10
-   tcf_dev_queue_xmit+0xd/0x20
-   tcf_mirred_to_dev+0x29b/0x540
-   tcf_mirred_act+0x150/0x740
-   ? __xfrm4_dst_lookup+0x73/0xb0
-   tcf_action_exec+0x7f/0x160
-   fl_classify+0x1e8/0x1f0
-   ? rcu_do_enqueue+0xbe/0x760
-   ? kfree_skbmem+0x69/0x80
-   ? kmem_cache_free+0x2fe/0x3a0
-   ? skb_free_head+0x4d/0x80
-   ? kfree_skbmem+0x69/0x80
-   ? sk_skb_reason_drop+0x59/0x130
-   ? xfrm_output+0x537/0x5a0
-   ? nf_hook_slow+0x40/0xe0
-   ? xfrm4_output+0x52/0x110
-   ? xfrm4_rcv_encap_finish+0x44/0x70
-   tcf_classify+0x161/0x440
-   tc_run+0x95/0xf0
-
-Fixes: cb01008390bb ("net/mlx5: IPSec, Add support for ESN")
-Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
 ---
- .../net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h   | 5 +++--
- .../net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h | 8 ++++++++
- 2 files changed, 11 insertions(+), 2 deletions(-)
+Weidong Wang (3):
+      net: xgene: Check for a NULL MDIO bus in xgene_enet_mdio_remove()
+      net: xgene: Unregister the MDIO bus on xgene_mdiobus_register() errors
+      net: mdio: xgene: Return NULL when PHY registration fails
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-index 554c225f7376..9a439515271c 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-@@ -133,7 +133,8 @@ static inline bool mlx5e_accel_tx_begin(struct net_device *dev,
- #endif
- 
- #ifdef CONFIG_MLX5_EN_IPSEC
--	if (test_bit(MLX5E_SQ_STATE_IPSEC, &sq->state) && xfrm_offload(skb)) {
-+	if (test_bit(MLX5E_SQ_STATE_IPSEC, &sq->state) &&
-+	    mlx5e_ipsec_skb_is_offload(skb)) {
- 		if (unlikely(!mlx5e_ipsec_handle_tx_skb(dev, skb, &state->ipsec)))
- 			return false;
- 	}
-@@ -182,7 +183,7 @@ static inline void mlx5e_accel_tx_eseg(struct mlx5e_priv *priv,
- #endif
- 
- #ifdef CONFIG_MLX5_EN_IPSEC
--	if (xfrm_offload(skb))
-+	if (mlx5e_ipsec_skb_is_offload(skb))
- 		mlx5e_ipsec_tx_build_eseg(priv, skb, eseg);
- #endif
- 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
-index 45b0d19e735c..12059e914092 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
-@@ -82,6 +82,14 @@ static inline bool mlx5e_ipsec_eseg_meta(struct mlx5_wqe_eth_seg *eseg)
- 	return eseg->flow_table_metadata & cpu_to_be32(MLX5_ETH_WQE_FT_META_IPSEC);
- }
- 
-+/* An IPsec decrypted packet can reach xmit with the secpath of its RX SA */
-+static inline bool mlx5e_ipsec_skb_is_offload(struct sk_buff *skb)
-+{
-+	struct xfrm_offload *xo = xfrm_offload(skb);
-+
-+	return xo && (xo->flags & XFRM_XMIT);
-+}
-+
- void mlx5e_ipsec_tx_build_eseg(struct mlx5e_priv *priv, struct sk_buff *skb,
- 			       struct mlx5_wqe_eth_seg *eseg);
- 
--- 
-2.43.0
+ drivers/net/ethernet/apm/xgene/xgene_enet_hw.c | 11 +++++++++--
+ drivers/net/mdio/mdio-xgene.c                  |  4 +++-
+ 2 files changed, 12 insertions(+), 3 deletions(-)
+---
+base-commit: 57f37cc793dcbf3dc40dd35493c128e2577eadd2
+change-id: 20261217-kbug-l2876-2a30cb7737de
+
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
+
 
