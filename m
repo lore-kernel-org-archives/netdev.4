@@ -1,134 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797510146;
-	b=HGHdBcdojXakYW4n11jL+u4Nm0e1Vi+yENkb6p6hEjO+f4ReGqFgTm6xGrHN/csFimSx
-	 kYYl0+Mu1G7t+3ZM14VjbdpVM0tnPVHU6ipEc33Lld/u9N+RlaOijh6i5Z5L4U8NvHj/B
-	 lU9/wAue2kQA+wj+6yTQKHDsaoQ3rkx0v9Tl6PhenMyGONjH4Bv7k2rXjeSuJbZVRUa1U
-	 oL5q4zKd6xcjN/ekTLgmr9+fTjueZRCWGeEtfwtaDOlGZx5VhVMVCSXqrYBTnPhhzLYUU
-	 LR3DAVoATEKa5xL19wyJamrYq18L+A7cXakO3rC+eN9xBd8iM7w6DkeuLuO5Ay9sSIg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510146;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=OhzP/s5dAxV+39LbyakPZ2MpmOSkPeY17NUPX/SUqfM=;
-	b=wLoDvxEg5yDBTlG7xTuC3rkOiX0nbHyd3Xcye31MbRZoi7aBFvwU9lIYkLTE+T3CAQLf
-	 lbH7HEdP4a4MLKgJ8Qystk1+A3vOtEg60scp27ZPivEZ+D5sD0thzFD4SUovak335bm5p
-	 sdO892Xkdz5mco97WT7w+JinA/SodT0IZe1MqnY6dj17MJhHPHK2RIza8w8kvxWiabwb5
-	 gFz+kgXzQFyK3LJ86iwjW0a0q+LM8dksEFEiCcLdHyRgwDqsqEFbAMoje6umgKpD8S7YU
-	 4cunRxAhBeZaVMes2hqLUdS22wDkwM7hUZHe4OGFFDajf9WFr/iuDzuE49GbVSA6xww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QFITpLnX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797510218;
+	b=2qU1ZiYBkCT5rcj+fD1+FhP7x2PdHlj3h2L1KtTjW2WTss6Vg0gWG36EcgZDyr1551hZ
+	 jFDa4SZtFu05Ds/o2L2rfcz32kYHY9d/VTzxT0SqSgHj6oSYL7Da8kCqndRVuOTMEtg2X
+	 3JNBGuHj1/WO+lMFxS+Tw+uOk8h+xyTuWx78EGp26UIYd9/nx5bJvWvVSpvxussfr8xWj
+	 mRCWnFF8kAXmGI4qqaKuEQDf9Q87QSdk82GrqBa7autM9HT/BEzr9zzvcMsMjEIiuXIOP
+	 4UTHy0lrqOTh7wQTaqS2nGM/DysFf2wVJoUs+k2mdEsfAY4nRAZerlWDDpNLsCwqnJw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510218;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=MoSM2ILVxvzl1ZM/VCTjLzyJs+7u4hn0SLfNAA+P1d4=;
+	b=QuBocnUcml8RVQHi3K7Q8z+H4Lipz68TCw0LhzTzWac4WPBsZcd5IHK1tIDjDJFx6sb6
+	 N7KwFc2QdYev8oscpeak8y4/mG6an6r+Mp49ODcuHXgKpzt9xQWZAMPQOpC0EGRrsLap6
+	 6DvO1A3SIlPA5LiYPsBWMUD8EuzjtNK4zWHowMsLbVxVZUJ+TKn1+e+aAjHdpQ/N5Oe+C
+	 56V7x+4dVyfPhIN2x32c4C9tXXLeQiDB5nIEjFMURDh7DErLHTTS7Tx6K7iGmngVL8Y+C
+	 r4ttFzYZUysPn6gR4WHK967xOmwnLZnaR1kTWg1l9/+k9kuGUFk7aLnOFhmvmmiTUOg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnmUdgf+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A150606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 12:22:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A150606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 559A4606A31D;
+	Thu, 17 Dec 2026 12:23:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QFITpLnX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797510146; x=1829046146;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=OhzP/s5dAxV+39LbyakPZ2MpmOSkPeY17NUPX/SUqfM=;
-  b=QFITpLnXWZ24nOtB8uhHieB7OiNxAxH2szn4pCiMGs/+9b50ak2FP6up
-   kPOD8X5TUAJddbYlRdDVQDZ6yaAmdR33fOmHW4bqMLPFaJL08vIjHITgq
-   bnyC8L1ypKi9mqmOQp1ZdLn0XuM3XWj4hk4SgsdtAX9WwegvVTalyb6BC
-   TB29lCCxIo/oUrxkY8eFUMKIFjvM6RF6D/RRdcRLMi7WGb9jjhfYL3pu6
-   7GIYGy0L9zb0UcKLtTKuoVGpJ+5k1pm7IYUzEdpaRQvXbehLSuJDT9CQO
-   GzcunQpo4wO+JDHt6g9lIHlDHCQDcVVCWLYMVcAfwPQsElv2oLjhVzcBM
-   Q==;
-X-CSE-ConnectionGUID: Q+zeBr5BRmaaC9TILR+SVA==
-X-CSE-MsgGUID: kneJT8wBRW25wdVz0Q27BQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6623904"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6623904"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 04:22:19 -0800
-X-CSE-ConnectionGUID: h9jSeUcnTqyMg8mIoAmROA==
-X-CSE-MsgGUID: SYnJw9dXTbqNUysBohzkow==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17637708"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 04:22:19 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 04:22:18 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 04:22:18 -0800
-Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.24) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 04:22:18 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HZ4q+IfV8cF1co2Sv3Tv7qlrcKNTwR/t2dyCu816uXpblwabidd31J8b8q2Qx5pj+2HL43HF0sqMUD0nxGvzlnfIzQExH3rkHV88gC6R4Zuy1eSYieNsrgjb9jV/mfoUEQty9xWtqzmn+Zah/5lL/btjEUOTmJooh9Ma1H1G/O+M9m8/75/nzyuzkNUhpT/QFCXyDMgAwqrPX6OEhfXMGpuHQ+FP0xQiCo3EMXu1h/vIUc+zND8rQhXwAmcKVK2HMZnP0BP5fcFtgzfDpdEG//RiarE0XTmxgqZX5Z7yf9R2rlAA3MD7lPQmdMQDjBgaoldT5i9RyMwfKlQXD/MF2g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OhzP/s5dAxV+39LbyakPZ2MpmOSkPeY17NUPX/SUqfM=;
- b=eXfaexFUI9YHl69nyPx/25hbKbMP6nIoVMtAkaKh54leBHfU/DgnkrGRjX2o12/T6bLAgnreU4+5lFfLCPvsOw2f4eyiFpF2TCedzGuD5s5qULmFLWHk1pmuUUI0Yx/+T9FPpQNVfu5QqsNkKfbcqwX79p//TrAHTBvj1Ic3xu3uhxa5SsgMpjYYjKxyqLqXykeMZqO+9eadzQjHdHOfw+zte06uuF7PLCcfLQc1DBXglbE1O/VKi2eRQjWzcVDayV7F4tf6CmCtE3+aN4CPPh2wp/pjvMLSlwJX0NsrjG/HKCq1gotU8z9LdSNGXf+N5gHN/LKmEFqk/gagkRaOZQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from LV3PR11MB8508.namprd11.prod.outlook.com (2603:10b6:408:1b4::8)
- by PH8PR11MB7117.namprd11.prod.outlook.com (2603:10b6:510:217::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
- 2026 12:22:09 +0000
-Received: from LV3PR11MB8508.namprd11.prod.outlook.com
- ([fe80::a1e8:1786:e5d1:8e51]) by LV3PR11MB8508.namprd11.prod.outlook.com
- ([fe80::a1e8:1786:e5d1:8e51%5]) with mapi id 15.21.0688.013; Thu, 17 Dec 2026
- 12:22:09 +0000
-Message-ID: <304b7191-4bbb-45d5-a8a8-bbf28868d6e5@intel.com>
-Date: Thu, 17 Dec 2026 13:29:47 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] ice: make devlink param to configure misc ITR
-To: Vadim Fedorenko <vadim.fedorenko@linux.dev>, Tony Nguyen
-	<anthony.l.nguyen@intel.com>, Aleksandr Loktionov
-	<aleksandr.loktionov@intel.com>, Jacob Keller <jacob.e.keller@intel.com>,
-	Jakub Kicinski <kuba@kernel.org>
-CC: Jiri Pirko <jiri@resnulli.us>, Andrew Lunn <andrew+netdev@lunn.ch>, "Paolo
- Abeni" <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, "Eric
- Dumazet" <edumazet@kernel.org>, <netdev@vger.kernel.org>,
-	<intel-wired-lan@lists.osuosl.org>
-References: <20261216235204.2366330-1-vadim.fedorenko@linux.dev>
-From: Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Content-Language: en-US
-In-Reply-To: <20261216235204.2366330-1-vadim.fedorenko@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: VIUP296CA0168.AUTP296.PROD.OUTLOOK.COM
- (2603:10a6:800:35d::11) To LV3PR11MB8508.namprd11.prod.outlook.com
- (2603:10b6:408:1b4::8)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnmUdgf+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59FD81F00936;
+	Thu, 17 Dec 2026 12:23:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797510217;
+	bh=MoSM2ILVxvzl1ZM/VCTjLzyJs+7u4hn0SLfNAA+P1d4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=lnmUdgf+uyCFm99H1iwCH0dcIPRv3vOyRM+3hrODZqlrcD7XGRdzDuI27nOwlKQyc
+	 +8sTTzZdot83W5rp0zAR68qCpNa6ee2s6wHUgWVrROZNSm4CeOJ6ZzFIYiyKOgGHqF
+	 3vlByHBDei1gnSulk9yMc2ZRMhdmt6ku7xYAsPN+ObESfSynrF+7zQW7th5QPKcokh
+	 GNDwAOzOuVMS1AK77jzGhOL+ZIXerd7m9gpu/9tbu15bnV8SBo/xq81QOjlFafBUw6
+	 UvREcS/XJNMU4wBQ3ApYC9ff7/CNbWMmgsqEuZ1FMpHGkKO8ItVQHfvjfAyeslkT2o
+	 wkO9lkZIsm8mg==
+Message-ID: <355afc91-f067-4c5c-be65-117b173619d0@kernel.org>
+Date: Thu, 17 Dec 2026 13:23:27 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -138,212 +51,157 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV3PR11MB8508:EE_|PH8PR11MB7117:EE_
-X-MS-Office365-Filtering-Correlation-Id: d28e50e8-bde1-4e9d-a8c7-08df5c385ed0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|56012099006|11063799006|3023799007|18002099003|22082099003|261022075727099003|261026121527099003|261102123227099003|261021121427099003|261009220027099003|261009221227099003|261009223327099003|261009223027099003|261009221727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 1VHu0x7PmfFMeoWOXVgd7vuiWNgtGbk7xSA+fdihljcycCIjTPunCdwZjHwkQ87MbTHm66jn9m3XQqZlFBl6baW6tPX5khlKg3cPYuTqFPUlXzK7agV1Zs6T35IzAjUVkpSlcAL3SfY2P6hzFzxlXHBswwHian4oOE9NwPVRJslxboArFabxqD3W6C41KkXbXL+k2bu8Xf+Xr3DYtiOnR1/LsERXNSj/jmKH31ZrcAjoJMPVANausMJ2rCfA8KzW5mZym/+mEmnPTbMonPtBU/5ceHGbvID/N1OW5Lxb4/FN9Y2FEVlRw9xT1pXNSF+Zo7yfrmcQ0m1yHApZhjuVBoJxtaEVJgiracPDPrlWMBwGfRm15NdmFKP4WFlxNVd7A00YEhDOJoebMU+BxL1fGCM3M54DYznYBLyxKCWKDpN95Iy6Nk4F6ehdO6qgbb1N+GLmPex2puFQ2B6zx8LQR6BG+V5pqaHZDDBlgg5WGwwjXkeCS1421nS2944m33rg+Xc7K2IPsMKn+vxvpPZ5RYk+dTynS5uj1sc8UGy2WZggIw8mh4UvQRITWXj+q9jZ/qOHFGZx/n3rx+ACHSBjDTUZrgEM/jYeI3Gv21lMyJ94Rk1Y1souk7opxZLK5H3cYNvwrdHx3x55ObG+cqqFcmQHLBGN0vf0xIvKDSSUrj4=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV3PR11MB8508.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(56012099006)(11063799006)(3023799007)(18002099003)(22082099003)(261022075727099003)(261026121527099003)(261102123227099003)(261021121427099003)(261009220027099003)(261009221227099003)(261009223327099003)(261009223027099003)(261009221727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dGV1ejZZKzRTQ0kvUWljV3c2SmN4SHQ5ZGdmNlBiUUx4WDhoOU5mcDRrVTk3?=
- =?utf-8?B?SXdRMDMzZGlyQk5QcGRTcjhTd09IOVA4TnFpRWFMRlczYkREa0dIakJ2RW9B?=
- =?utf-8?B?Rkx4TW5LWEJHQ1AzdkhueEF4TWRoaGJlZUxTa3ZCdkl2ajRXTEdTNkN1bjgy?=
- =?utf-8?B?aHpEWmlxWDlFd3dBcnhJWlVjOUptbjRNTHZlbWJsVHUyTVZleFl1U3E5T1Vy?=
- =?utf-8?B?TUtDK1JVa1NoSkU4aXZGd2hYT1hMNGora1JNSGo5bVZwL2VzV2laam9GdHc2?=
- =?utf-8?B?emZMbWswSHRYWnNTTXFFbjAwbHlRV1hGRUlaN0Q1emNEVDRoU2Q5Q2FFT0k2?=
- =?utf-8?B?MG9PNi9vYURTMnRZN21aSllxT3pya0w0bHE3ZkVTR2FhM3BRQkJHc3oxSGtO?=
- =?utf-8?B?bTVKRUVBUnhZZlQzVzlwY0xOSS9NZFZvaTg0YzljVGI1djl5cG85bTFCZGVH?=
- =?utf-8?B?Z2tSS0xhV0I2cGtHZTFUODJnL0pZaEdTQkFLbTdJZFlEWG5OWnA2Qy9zVGNY?=
- =?utf-8?B?Q2ZXT1NlNjdBcXJPZXoyc2dNOFRUdUQzeXI0aEsxZm83UGZDZWphYlFINVE2?=
- =?utf-8?B?NHI1bERoV2VKRkk0SksyUnkxbmpWbnBScGdmdGJBQWZ1b3Fia05KMUloaE9t?=
- =?utf-8?B?NExxWllTQThtbElZOStVMHJFMTZ4eWpoMEtkeEgxM0JpQmFTYkF6MnJLSHJn?=
- =?utf-8?B?ZWhaZ3ltdnJRWE9lR0FqcnlvajM2d29hTmd6Vy82djJWTGpYSkE4U0l4R2lE?=
- =?utf-8?B?RUlvRnJVLzMvWHk0a2pCaWVBejlTb3BMQXUxOUZyTmpkTTAwNHF0TExJRGlP?=
- =?utf-8?B?QmxYNmZQaXBhRHQvUEhMTHR4clFJR3llb2o0VUpVcVZqNkhNbUlubnZiTFZy?=
- =?utf-8?B?Z0YrOGZDdlBSSU1EK2kxU2FRV1RkT1NKTTNkNk9VVXlQZTNzY202ZHBTaHhs?=
- =?utf-8?B?N09lSndZMGdnbmR1akdBREhSSDVQQ21UbzBvVm5GbUt4aTB4Wjd4S3hmVDJn?=
- =?utf-8?B?azlVRnRpNHUxNG0wVVJMVThqL1NZbmljczlDZVo1MkJwRU9kTWo1SjV1WHdC?=
- =?utf-8?B?bU1WczZ4cHMxcTN1UEc0aUh6U1NjZG1ycEd0ejBOOGErR3VJWk1TMWRma0hu?=
- =?utf-8?B?Ymg3dGRLS1BLKytWSjV0TXo2dE1BVW8yNjRuc3BnRTErN0tIelJJY2FrNGZT?=
- =?utf-8?B?T0c1dlFPYi90UmlJR1FDdjdaV1RJVU1adi9laGNwY0IyUnA1YVBvVG5KMnM2?=
- =?utf-8?B?dlgycXZrQXEwWXVrTmdKY01QODU3NGZoTFFBZ04zcFVsVlpqVHlmbU1TNkF3?=
- =?utf-8?B?OXhISEJOMEE5Uk5naG1LNTBrUGdNSFpLbWs0aDluVDNNNXNEZ2VZeXlEY294?=
- =?utf-8?B?U2UyMDVJQmdCais2bEt4R2dYWE1ueHpBMS9OK1lJWjJrYjhvS3J1OG1uUzRw?=
- =?utf-8?B?ck1aUXRsSjFwZHpzcVcrVmhtWmlOb2U0YlFORVorV1NvbFFWWGhBdXBUdlZV?=
- =?utf-8?B?a1FKVDdNUFFqck9ScjJsazAyeVliMGs2Yi9zWFNKM1grVDFHdmd1aXVMcXhk?=
- =?utf-8?B?YXB6Z0hUbG5PMGNxY3hYM2RjNWk2MXBBSnBIbFJIc2dYOXVYczBSSFNHa0cv?=
- =?utf-8?B?bVdOVDJsTzJCcVkyM1BtTE1LSm1rYzBid2U1R211SU1ETFhMK2Z5Sm5UdEhC?=
- =?utf-8?B?YVp1cW5HYWlvWlhpWW1vQmpYSnBBVGNJNkhFV0FzR3FPeWs0S25lYllFNnZB?=
- =?utf-8?B?R0hTWm5GMjMrU0pwQ3Q2M0h6SkdUdS85Y2F2UlB3KzhCbUFDT0tLSEZPczJz?=
- =?utf-8?B?T1BiZGNPZkJmY1hVT2ZnY3F6akk2UldxRi9UU25xOXJiYk9xYzdFQWVRazRi?=
- =?utf-8?B?WDFVRU9CSURZaUU4ekxoWGdpT2Z5ZGF6eFRoOW9XbmM1UzZLdmVwZDN1dWlr?=
- =?utf-8?B?cmlpSmJMa0dndUxGeFh4d2lKQVgxMFI0RUw2UXVaeVJ0bVI0RFJNeXRtUHMr?=
- =?utf-8?B?enFmYmNhbTVoZ2tYLzd3MFBXNVhqUDRSaTBaMm1ZNmM1NW1uVXhQNEdRTjlL?=
- =?utf-8?B?ZURyTUZlS3dvckVsQTZVZDRWMGVQZUgzd0gxcTA3RGRXNlIxWitqOW5qUjZy?=
- =?utf-8?B?WlVCMUpZNXFnaVZxQkZtbUc3WXo0c090QU9pcHl2NnFCTGNiZlJrdjl5Q1lu?=
- =?utf-8?B?b3FMZmFualE0RkZNejUrK2JSMkZ1WkJTazdOcHJ0M2haellXbjc5Qllab3Jq?=
- =?utf-8?B?cXpYeW1kazlySHc1Y0FKYXd2Ulg1dVAwOStuRy9VZld3dkZaREJDcFF3ZXho?=
- =?utf-8?B?OWY1b2FCRU1LRlBZblhRRkp2dFdHbGNtaWpiV0ZXUHErSVlNdjNDRlI0UldM?=
- =?utf-8?Q?MvTkdD/pSW/X4fIw=3D?=
-X-Exchange-RoutingPolicyChecked: QR0hGygbzIV5dxRKGUBYxiqrU+NmDaFVJFNuPFUV50TMyEZlPoLwH4NLzSW3Iexi3aYOwvrktKfIdHpsBOpJGrWk6Xg4eqEF9j7STlBt1fSjVNkyZSL5QhGOU4jfkYPmPy9Pmg/mLlnKyB5YP4sQePuQQAV7Dg0AUQ3k0VynVuSDRjNJ55b5e555lI8IM1/XurkQSrAn+vzAlCxq4Ani51iyBHHjniLEJ0zBnmMPCOGGyX4pWKqABbhrTj/R/A9mbO4iQSdpuIkLxtp8wHBjuxRbCQcyw7NmOatX+SSF7D2pgDr1gIMnS9rstkrU8jCNp0TqHGhACdgqZQuSAndLEw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: d28e50e8-bde1-4e9d-a8c7-08df5c385ed0
-X-MS-Exchange-CrossTenant-AuthSource: LV3PR11MB8508.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 12:22:09.2247
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Z0vJWEZY5183GqQk3lVQAh1auP1RURa27jD8JM2SnOpuTtEQRaBvBeyTx7mGJKbV1DYIKwT+xMUyTKalRX7NawgGn+yEKIW9Ehp4cMJFxZI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR11MB7117
-X-OriginatorOrg: intel.com
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next v1] bpf: tcp: Support MPTCP listener fallback in
+ bpf_sk_assign_tcp_reqsk()
+Content-Language: fr
+To: Jiayuan Chen <jiayuan.chen@linux.dev>
+Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, kuniyu@google.com,
+ pabeni@redhat.com, Mat Martineau <martineau@kernel.org>,
+ Geliang Tang <geliang@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Alexei Starovoitov <ast@kernel.org>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Neal Cardwell
+ <ncardwell@google.com>, bpf@vger.kernel.org
+References: <20261217052255.182931-1-jiayuan.chen@linux.dev>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261217052255.182931-1-jiayuan.chen@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 12/17/26 12:52 AM, Vadim Fedorenko wrote:
-> ICE driver processes Tx hardware timestamps in the misc hardirq.
-> At 124us the hardware holds ready timestamps long enough to cap
-> the Tx timestamp rate on high pps rates. Make the rate configurable
-> through devlink param with the range of 24 to 124 us keeping 124 us
-> as default. The low limit of 24 us was figured during extensive tests
-> and lower values showed no improvements.
+Hi Jiayuan,
+
+On 17/12/2026 06:22, Jiayuan Chen wrote:
+> We are deploying BPF SYN Cookie.  The cookie in the ACK is validated
+> and decoded by a BPF prog at tc, and the kernel creates the reqsk from
+> what the prog passes to bpf_sk_assign_tcp_reqsk().
 > 
-> Signed-off-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-> ---
->   Documentation/networking/devlink/ice.rst      |  3 +
->   .../net/ethernet/intel/ice/devlink/devlink.c  | 65 +++++++++++++++++++
->   drivers/net/ethernet/intel/ice/ice_txrx.h     |  1 +
->   3 files changed, 69 insertions(+)
-
-looks good, and it is an opt-in, so low risk
-Acked-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
-
+> bpf_sk_assign_tcp_reqsk() returns -EINVAL for an MPTCP listener.
+> Go uses MPTCP by default for ListenConfig on Linux since 1.24, and
+> such a listener is expected to fall back to TCP when the client does
+> not use MPTCP.  So these applications cannot work with BPF SYN Cookie.
 > 
-> diff --git a/Documentation/networking/devlink/ice.rst b/Documentation/networking/devlink/ice.rst
-> index 792e9f8c846a..4b1af6647add 100644
-> --- a/Documentation/networking/devlink/ice.rst
-> +++ b/Documentation/networking/devlink/ice.rst
-> @@ -79,6 +79,9 @@ Parameters
->        - Set the min MSI-X that will be used by the PF. This value inform how many
->          MSI-X will be allocated statically. The range is from 2 to value set
->          in msix_vec_per_pf_max.
-> +   * - ``misc_interrupt_rate``
-> +     - runtime
-> +     - Set the misc interrupt rate.  The range is from 24 to 124 us
->   
->   .. list-table:: Driver specific parameters implemented
->       :widths: 5 5 90
-> diff --git a/drivers/net/ethernet/intel/ice/devlink/devlink.c b/drivers/net/ethernet/intel/ice/devlink/devlink.c
-> index 5a69f0f8a7bc..141cb317c15e 100644
-> --- a/drivers/net/ethernet/intel/ice/devlink/devlink.c
-> +++ b/drivers/net/ethernet/intel/ice/devlink/devlink.c
-> @@ -1639,10 +1639,57 @@ static int ice_devlink_enable_rdma_validate(struct devlink *devlink, u32 id,
->   	return 0;
->   }
->   
-> +static int ice_devlink_misc_irq_rate_get(struct devlink *devlink, u32 id,
-> +					 struct devlink_param_gset_ctx *ctx,
-> +					 struct netlink_ext_ack *extack)
-> +{
-> +	struct ice_pf *pf = devlink_priv(devlink);
-> +	struct ice_hw *hw = &pf->hw;
-> +
-> +	ctx->val.vu8 = rd32(hw, GLINT_ITR(ICE_RX_ITR, pf->oicr_irq.index));
-> +	ctx->val.vu8 <<= ICE_ITR_GRAN_S;
-> +
-> +	return 0;
-> +}
-> +
-> +static int ice_devlink_misc_irq_rate_set(struct devlink *devlink, u32 id,
-> +					 struct devlink_param_gset_ctx *ctx,
-> +					 struct netlink_ext_ack *extack)
-> +{
-> +	struct ice_pf *pf = devlink_priv(devlink);
-> +	struct ice_hw *hw = &pf->hw;
-> +
-> +	wr32(hw, GLINT_ITR(ICE_RX_ITR, pf->oicr_irq.index),
-> +	     ITR_REG_ALIGN(ctx->val.vu8) >> ICE_ITR_GRAN_S);
-> +
-> +	return 0;
-> +}
-> +
-> +static int
-> +ice_devlink_misc_irq_rate_validate(struct devlink *devlink, u32 id,
-> +				   union devlink_param_value *val,
-> +				   struct netlink_ext_ack *extack)
-> +{
-> +	if (val->vu8 & ICE_ITR_GRAN_S) {
-> +		NL_SET_ERR_MSG_FMT_MOD(extack,
-> +				       "ITR granularity is always %ld us",
-> +				       ICE_ITR_GRAN_US);
+> With BPF SYN Cookie, SYN-ACK is not sent by the kernel and MPTCP is
+> not negotiated, so the child should fall back to TCP.
+> 
+> An MPTCP listener can already take a TCP reqsk with is_mptcp 0.
+> subflow_syn_recv_sock() and subflow_ulp_clone() check is_mptcp first
+> and fall back to TCP without reading the MPTCP part of the reqsk.
+> 
+> So allow an MPTCP listener in the kfunc and keep allocating a TCP
+> reqsk.  In cookie_tcp_reqsk_init(), leave is_mptcp 0 for a BPF reqsk
+> and do not call mptcp_subflow_init_cookie_req().
+> 
+> Commit 84050f6a6892 ("tcp: do not pass a BPF reqsk to an MPTCP
+> listener") drops the ACK in cookie_bpf_check() if reuseport picks an
+> MPTCP listener, because mptcp_subflow_init_cookie_req() would write
+> past the TCP reqsk.  It is not called for a BPF reqsk now, so the drop
+> is not needed.
+> 
+> A listener created by the in-kernel PM is also an MPTCP listener, but
+> it is only for MP_JOIN and BPF SYN Cookie should not be used with it.
+> Add mptcp_subflow_pm_listener() and return -EINVAL for it in the
+> kfunc.
+> 
+> Another option was to allocate an MPTCP reqsk with mp_capable 0 in the
+> kfunc, like a SYN without MP_CAPABLE.  It needs a new alloc helper
+> that initialises the MPTCP part for the destructor, and a check for
+> !CONFIG_MPTCP_IPV6, so the TCP reqsk is simpler.
+
+Thank you for working on this! This looks good to me for the MPTCP part:
+
+Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+
+
+I just have a possible pre-existing issue: if it is correct, this can
+then be addressed in a later patch, not blocking this one.
+
+> diff --git a/net/core/filter.c b/net/core/filter.c
+> index 0b53d44f6f26..a12d51aba9f3 100644
+> --- a/net/core/filter.c
+> +++ b/net/core/filter.c
+> @@ -12710,8 +12710,11 @@ __bpf_kfunc int bpf_sk_assign_tcp_reqsk(struct __sk_buff *s, struct sock *sk,
+>  		return -EINVAL;
+>  	}
+>  
+> -	if (sk->sk_type != SOCK_STREAM || sk->sk_state != TCP_LISTEN ||
+> -	    sk_is_mptcp(sk))
+
+We need to be careful with sk_is_mptcp(): it assumes 'sk' is a TCP
+socket (tp). Potentially here, sk->sk_protocol couldn't be IPPROTO_TCP,
+no? If yes, then we should either check the protocol, or use
+"sk_is_tcp()" instead of only checking the type.
+
+BTW I don't like this sk_is_mptcp()'s name, it should be renamed
+tp_is_mptcp() I think, but it is used in a few places in TCP...
+
+> +	if (sk->sk_type != SOCK_STREAM || sk->sk_state != TCP_LISTEN)
 > +		return -EINVAL;
-> +	}
-> +	if (val->vu8 < ICE_ITR_40K || val->vu8 > ICE_ITR_8K) {
-> +		NL_SET_ERR_MSG_FMT_MOD(extack,
-> +				       "ITR is between %d and %d us",
-> +				       ICE_ITR_40K, ICE_ITR_8K);
-> +		return -EINVAL;
-> +	}
-> +	return 0;
-> +}
 > +
->   enum ice_param_id {
->   	ICE_DEVLINK_PARAM_ID_BASE = DEVLINK_PARAM_GENERIC_ID_MAX,
->   	ICE_DEVLINK_PARAM_ID_TX_SCHED_LAYERS,
->   	ICE_DEVLINK_PARAM_ID_LOCAL_FWD,
-> +	ICE_DEVLINK_PARAM_ID_MISC_IRQ_RATE,
->   };
->   
->   static const struct devlink_param ice_dvl_rdma_params[] = {
-> @@ -1683,6 +1730,16 @@ static const struct devlink_param ice_dvl_sched_params[] = {
->   			     ice_devlink_local_fwd_validate),
->   };
->   
-> +static const struct devlink_param ice_dvl_misc_irq_rate_params[] = {
-> +	DEVLINK_PARAM_DRIVER(ICE_DEVLINK_PARAM_ID_MISC_IRQ_RATE,
-> +			     "misc_interrupt_rate",
-> +			     DEVLINK_PARAM_TYPE_U8,
-> +			     BIT(DEVLINK_PARAM_CMODE_RUNTIME),
-> +			     ice_devlink_misc_irq_rate_get,
-> +			     ice_devlink_misc_irq_rate_set,
-> +			     ice_devlink_misc_irq_rate_validate),
-> +};
-> +
->   static void ice_devlink_free(void *devlink_ptr)
->   {
->   	devlink_free((struct devlink *)devlink_ptr);
-> @@ -1797,6 +1854,11 @@ int ice_devlink_register_params(struct ice_pf *pf)
->   	if (status)
->   		goto unregister_msix_params;
->   
-> +	status = devl_params_register(devlink, ice_dvl_misc_irq_rate_params,
-> +				      ARRAY_SIZE(ice_dvl_misc_irq_rate_params));
-> +	if (status)
-> +		goto unregister_sched_params;
-> +
->   	value.vu32 = pf->msix.max;
->   	devl_param_driverinit_value_set(devlink,
->   					DEVLINK_PARAM_GENERIC_ID_MSIX_VEC_PER_PF_MAX,
-> @@ -1813,6 +1875,9 @@ int ice_devlink_register_params(struct ice_pf *pf)
->   
->   	return 0;
->   
-> +unregister_sched_params:
-> +	devl_params_unregister(devlink, ice_dvl_sched_params,
-> +			       ARRAY_SIZE(ice_dvl_sched_params));
->   unregister_msix_params:
->   	devl_params_unregister(devlink, ice_dvl_msix_params,
->   			       ARRAY_SIZE(ice_dvl_msix_params));
-> diff --git a/drivers/net/ethernet/intel/ice/ice_txrx.h b/drivers/net/ethernet/intel/ice/ice_txrx.h
-> index 5e517f219379..9d54b69d76d7 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_txrx.h
-> +++ b/drivers/net/ethernet/intel/ice/ice_txrx.h
-> @@ -230,6 +230,7 @@ struct ice_pkt_ctx {
->   #define ICE_TX_ITR	ICE_IDX_ITR1
->   #define ICE_ITR_8K	124
->   #define ICE_ITR_20K	50
-> +#define ICE_ITR_40K	24
->   #define ICE_ITR_MAX	8160 /* 0x1FE0 */
->   #define ICE_DFLT_TX_ITR	ICE_ITR_20K
->   #define ICE_DFLT_RX_ITR	ICE_ITR_20K
+> +	/* PM listener is only for MP_JOIN */
+> +	if (sk_is_mptcp(sk) && mptcp_subflow_pm_listener(sk))
+
+(eventually, as a follow-up, it might be good to cover this case in
+prog_tests/tcp_custom_syncookie.c, no?)
+
+
+Again, these comments are blocking this patch, only for possible
+follow-up one.
+
+Cheers,
+Matt
+-- 
+Sponsored by the NGI0 Core fund.
 
