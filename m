@@ -1,135 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533032;
-	b=NeA2vHTsf0Xxpb2av1xNy2AtwzOX6ZKUuDNJBMeOOrLmVyAxnofzgOt5CvUFbffrhL9M
-	 Si6MekoQUEJIbWXZryKdC5DLPcM6EyKYJKjBvgFB4omzx8gzAID7OF8uOk4eeIY9a3A1u
-	 VrXD/azOk6SgOIzSbLeDO5FubPtR2H/vxTYTGvtjGZU4Nc4snE0lh20XS1s4RqX70fk/l
-	 YvfCXxY8N/7aWBJG9tlanF4L92mA/w+9THZNyqpfKpKrUd+zaW2b5qMPh1zyEN7Hb1Tto
-	 auXFwT0Xfxsng+C+U9rwdj/K6he9D2fEbStVGVDxbh4SFYmY/HYOhtaTZmxlOylRLdw==
+	t=1797533339;
+	b=nGrcrUl5vDkR5vErVsgbQpd2bfHjbh+puS/K8qEvrISMwyI1GDPwjeFLtV2CAyi5N4zp
+	 aGPVGaojdqdAcDx5ptHKD9btEvI0P7DUnwm9WGqF9eiX6FNMSfwErA+gD4la4gxoi6p0o
+	 GprWT4WfYs/jdtnsiSIv54tD0Mr4IkLC+JXYKAjl8lc4HwaFJPpFnFI7Yg83WblZwwLFg
+	 UhHUBrpDy+xTkVqx5WLLV2jqBknyL7RkHzdGumzhx3li/2N31ZGRNUCUXbLNNuZUyJTC6
+	 2FvHWKY3WdnGKZFiiKfoA/qvwTSHwOGwjkh9dZ9q3kiAOHzQ9MaBa7dWTu9Z266GHLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533339;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Q0rDk2TMebIWB6LY+G3OghKBzhzlZ8wriyS6YtIf6rI=;
-	b=WSPP6wcjOICb9QCaANrmFKBl+M6WbKuP3jCx0ppxNzJ4EPkgLuHOj7oOC5cvq0S/9M3N
-	 nJJHZWwCGNY650TIEo+ozqyVgLT5asK2SQQ/J+2YFtTzck8AHVv2CNrTVYLABXKeQaxse
-	 IwU7EcQ/3zwuhDiiPAfNoI8IAgqsWzi2AGUt58yUV+VUqigEY8/J9nHo82bdlpRBMgdTE
-	 e7kP6UFp7FJHJNQex67qXqfN6xeq3c//Epngdz4vgG6ab2Y1sUQRqPxFIsvNaIpxWWKl0
-	 g4/nLK+CTbswTp2JeurrPCoi9k4eMMBj2TWgo+/5koo4v2o824Ftlw/+aoUCxOUI4rw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ArK2SP62NE6vx8HpPqSgdpd9i7I37M5HVmNSyXR4caY=;
+	b=duJ1LP2z4wIyo0el8UGlQKUxdIWBaoB96BffTuS7twqaZWqxutv/h5HvaqdtmyJC6gTN
+	 Sp2xOmO8as6QBHgEZs4gRahp595BTH/oGZGkMTgHbh2gIPVulCQFG8vDiLCATN+9huUSc
+	 1t9ufiNPMy6H9PhuAzWnL6juyQLJ1zCmNqk3UZlCk/K79ST5r2oL/8ae9Va59GxJf9yAl
+	 em/QfXwWxMf0xFAz4hdYHAVSHRKXZV2sx+QWPSGgNKeUoMyO28i4mkyUF0h0Yc/rYYX8n
+	 3D2OQezALHZ5Ed31UGTiNEnN40iL6zRjU4gV2nOF2Kew89QRP4sOLwZsdJ1aRrGkMBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=t0.technology;
-	spf=pass smtp.mailfrom=t0.technology;
-	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=eDM25Wdg;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A7T0opYi;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA3860A261B
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:43:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AA3860A261B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=t0.technology
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t0.technology
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F535606A686
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:48:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F535606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=eDM25Wdg
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8b612fd74e1so474068b3a.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:43:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A7T0opYi
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38a2a394335so1402689eec.1
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:48:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=t0.technology; s=google; t=1797533031; x=1798137831; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q0rDk2TMebIWB6LY+G3OghKBzhzlZ8wriyS6YtIf6rI=;
-        b=eDM25WdgJTFKCyK8E5F4ddIFbvvTH2sy5h2FX65FTNpvQCl7TN0lRMiLIl7D/Ekmpt
-         qHESglmioms3cizDNSNBVrGTNK5UFOl/W/gb09D32LJHPs5AwdeWVCdJnZLzJripnrSv
-         yxyO6OS5xOHFpxyqq+bMvlW8D5zBreOGcN9/ZNDI7QBpKsAnc22WHA309jcA1CB26RW4
-         VvNLjFomtgmjbeZcNtZIv2G+2ALT8nvauK6+iv8ksNf0YB34PDqrBc9X+L0nOUOvlrKr
-         Ozoh8CUciogAB6FUgvIbLJd59Ik8hBKddGGEzAV1AedTNAsGQwe07Ccw6ucQmll7sEk7
-         eChg==
+        d=gmail.com; s=20260707; t=1797533338; x=1798138138; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ArK2SP62NE6vx8HpPqSgdpd9i7I37M5HVmNSyXR4caY=;
+        b=A7T0opYiLO9FbnEE0AocussR/tdTytFu59g3LSBH4KpO2F+gfIAKsCOAg9e45ma1dm
+         624BclLH3QC/kp28QHxX8CiAYL6Tu+YsEjqF04eU0DjvxQ4pMksIhFBqknhWMI+8aX6o
+         b0sBR1XnOi0E9ct1v3h+fG0PDhDc7qAp05GbFy4W1uGYHtlDAtNAwmrmXsq7mMxunZch
+         gFEaqBnMhfg9vRXbBj9czu2NmzAXkPoqS1nNVtuEZo4duJzKQw/L4mr8QO6BigzWuXKp
+         LBmcRmreaTZ+avuIY15nXecQYD/ibGJY6qBwHcNbOyec7jeshJqxsX7R0yNmTjyE7K1M
+         Dmuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533031; x=1798137831;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q0rDk2TMebIWB6LY+G3OghKBzhzlZ8wriyS6YtIf6rI=;
-        b=JTAweUMmwSRV1YfYv7HgGQSEht+ul0SPaZNJvm1doWPaEdQN4F6RalUM7T9gx3pW2/
-         Fgo4+Uhsw+0zxLw8BFooQQvPhejVTdvdKR5OppDaNcisXgjtLHaoveZj9mFbmr8WLXSK
-         Ad/a3BIF+PBQH3xRnko9Gn3RAWW5h92hFOFx4GvN/bMJcubv5U8zhXneFL1i+LiFXDLa
-         BpWC8O4xaCf9CBZ6lszjuWcDOeFcQKyxnzle9GsberEAiAiy1YCPNRpW4qtEVPiarEOv
-         6YCWTj7pUJHBFztCc8MzUylJDu5Wcwm4Os/ezUvW0ERXRIvMQCY0TndK1Mu38QaywSCt
-         gOZQ==
-X-Gm-Message-State: AB4q+uFhDqlqtR+2M/hpSGNq+UdYHSA909b2fG6yibTRd+tfQCtFnE0R
-	SoK3VsQjDJOoGdIddLC2rMLJuEL3bz1m0leAw2ypY+ENBLrpj60j0ncoDodINTJLrMbpMwGvfKu
-	G8XRkLCQ=
-X-Gm-Gg: AZFdTZd96t3hFlwPfJHnxY5sBi8MViI65PXzsD/Kic1Qno0HJx6kDD8+9t7isLyu+o+
-	PcA+c5vzLiGZPrZIoyUjqFjFbVi05ZNaFvkDLZ5UqG8eABQsgV+tdR24ASOIGTqdg+ISsvHmy0r
-	CbBDaT+di+v6sKXf+6Da1tNpubYE0ZSgTpAQ8RLFEEsmwvyN40KkugIivk5w4WP6QNoQHPF4fEn
-	hAvOMYlC3/hhpfWlLmhINPXg0lDvQ/KWZK9i65VOiDg5AECgX9+plVgqRtcoWUZPLoRNrHCGxG5
-	QClJYs7gXn63TzA1TzR12qyiqkMpjsAfKxG8KFCZpzbyUqZhnoUZDf6wU6XZghhIg0FWlh9Xgme
-	rgLYn8KIewN3B3rEpRdf+0RCOht6t5zSlT9AklkTNJBicohbgrRw+wB1iSA63Ue/ZX4dm1BCeg5
-	U77E8//hGBzOitUvrhxER/a7rLP3NCM+voa3pHf8zzK/NpxPB0ICxGHEMtlM5pooVeZdPfTkH0+
-	MjESdU5EUbD/9WvAqkRD+4TQC0QvJH+qrF+t6Tq/EB5QKueKj9QvxjUw3N8kcdn6wTfIkdNKACy
-	6K1yEst0zGS/xu7ZXjACrvbkIRAUVEsj5N6y/P9WtD9wKVzMGic6yNT4YUmqNO9UEjbdv+XBUE/
-	XWXBAdp3Edwo=
-X-Received: by 2002:a17:90b:1d0a:b0:3b9:54a6:5a5f with SMTP id 98e67ed59e1d1-3b9702a214bmr2011416a91.46.1797533030913;
-        Thu, 17 Dec 2026 10:43:50 -0800 (PST)
-Received: from spillway.. (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc45csm17817580a91.13.2026.12.17.10.43.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:43:50 -0800 (PST)
-From: Graeme Smecher <gsmecher@t0.technology>
-To: netdev@vger.kernel.org
-Cc: bpf@vger.kernel.org,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	intel-wired-lan@lists.osuosl.org,
-	Joshua Washington <joshwash@google.com>,
-	Harshitha Ramamurthy <hramamurthy@google.com>,
-	Gerhard Engleder <gerhard@engleder-embedded.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Dima Ruinskiy <dima.ruinskiy@intel.com>,
-	Jacob Keller <jacob.e.keller@intel.com>,
-	Jeroen de Borst <jeroendb@google.com>,
-	Kurt Kanzenbach <kurt@linutronix.de>,
-	Praveen Kaligineedi <pkaligineedi@google.com>,
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
-	MD Danish Anwar <danishanwar@ti.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Meghana Malladi <m-malladi@ti.com>,
-	David Carlier <devnexen@gmail.com>,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH net v2 9/9] ixgbe: fix cleanup of multi-buffer XDP frames on AF_XDP Tx rings
-Date: Thu, 17 Dec 2026 11:43:26 -0700
-Message-ID: <20261217184316.28888-20-gsmecher@t0.technology>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261217184316.28888-11-gsmecher@t0.technology>
-References: <20261217184316.28888-11-gsmecher@t0.technology>
+        d=1e100.net; s=20260707; t=1797533338; x=1798138138;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ArK2SP62NE6vx8HpPqSgdpd9i7I37M5HVmNSyXR4caY=;
+        b=0j9fcmXsf/PXHBAH/kscmr24XQIPS5TwN/i7YmYTYwgycvyJJzDyJ6iAIGTE0dWZX4
+         EPfXpAr+7CuydKjF8OhYC5stf4E2vrd1u9yiHiRoSpAPCoM8AoKE3hzCE1Enp6fsxz9h
+         K3ZSzUyxAGUgwRIospqHsCooafmipbLYqovjYkZmEZ/jZRDrW3ZhT105Es82oiY7ONe1
+         VH32FzwgPr3oJhEaVBLEpo9dU8PoA053SW00i43cLTsI/hJDU/SckF01iD2BL7Lk5u/N
+         UBUQJFeLbQnH9z4ArPDQ6WCCVFL4ebjinqNuPDpfcudOGlHzWbSOXb7LnO1TqVpjpdr6
+         1LEA==
+X-Gm-Message-State: AB4q+uHWfkC0g/r/709OOyWOHSKpjEKhEITx9IGm2diqPk6SbEPrVGPq
+	caBGNOObwCdAqRlPHrgNp0CT23SO/bprEdC47V+9KwvlpcXIntEzqiui
+X-Gm-Gg: AZFdTZcTn0NDEHrKIByO97fx6Vj+CqyWxOziWI/doL0PlGqqENvWXfTqCZjZAP3TIRO
+	nxhQr+zqgFymVHNbMaBEPFUhz+jOog030DxGJZje0LYRqsBErgKHKXaBNmAl5z2MLAtKOlspZD9
+	GQn+pp8joGUKoaKNo377OuhrYdJkH5rc9seMCGGas5hdAQ7iI/jTvWTAWwTiiGmNsMSZSe5rOES
+	0UUJ1qVC6+b49pKzBLD/Gae3xh1lVOsJUvzHQcSHNe/YWtD9OIBPT/ZByVrs85aujAXf8NSbv++
+	0OQeEGQscWevvpGxdKGbSNTZZCB/6DEw7a6dO7m5hjya6ZaguniqGsnYu3i4jrx3VfssQJpSCdm
+	2mYjOc3CNktf6ZCOw9oVfYjWA3oA+CFRf7kmHxKB06LVBz3IDSHqgcedY6jrFiXlHYA+n4JC6KH
+	YJWrJ0aElufvLlGVjDxO8QAjGStWIo8DCt8I0TVsT+YvZ6YYycCKT0mXesVoxgkJWF0qcHHfmKh
+	krLIk6Bqu+rsw2nCAx707gvOO0uViJTx14f8uX5VMlddLF3+Ogd/2B0O9jYy162jRAvt7MG3Gde
+	xwtiCN5hFPgF2ZBahLq4baIswZtvoM3nAFtw7py7xeBniZrkhkaF7riiyFR52NTnSvaoE5OCSTR
+	a1NM0fpAG2PW95Dqn+tl0FW3Orzb6wUyCJUoYPZ9FWuc=
+X-Received: by 2002:a05:693c:2d94:b0:38a:5ce0:3919 with SMTP id 5a478bee46e88-38a725857d9mr2831582eec.7.1797533338118;
+        Thu, 17 Dec 2026 10:48:58 -0800 (PST)
+Received: from ?IPV6:2601:646:a101:439d:1083:41d5:7d94:8824? ([2601:646:a101:439d:1083:41d5:7d94:8824])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a5fd0a24fsm11725509eec.16.2026.12.17.10.48.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 10:48:57 -0800 (PST)
+Message-ID: <a7d745bc-56eb-45ae-ac85-b973b8b6902a@gmail.com>
+Date: Thu, 17 Dec 2026 10:48:56 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -139,153 +91,117 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v3 02/11] selftests: drv-net: Add tc-flower
+ police offload test
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
+ juanlu@fastmail.com, bobbyeshleman@meta.com, dw@davidwei.uk,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261215234136.574254-3-mohsin.bashr@gmail.com>
+ <179751860610.3147.11892701455219500924@kernel.org>
+Content-Language: en-US
+From: Mohsin Bashir <mohsin.bashr@gmail.com>
+In-Reply-To: <179751860610.3147.11892701455219500924@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-An XDP frame with frags uses one descriptor per buffer, and only the last
-one has the RS bit. The cleanup for rings with an AF_XDP socket frees the
-frame when the first one is done, and treats the others as AF_XDP
-descriptors: it reports bogus completions to userspace, and never unmaps
-the frags.
 
-Wait for the last descriptor of a frame, and clean all of them together.
 
-Tested on X520 by redirecting 1000 and 3014 byte frames to a ring with an
-AF_XDP socket.
+On 12/17/26 6:43 AM, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in case
+> you want to address the nit picks below when you respin.
+> 
+> Low priority / nit picks for your consideration:
+> 
+> - [Low] In tools/testing/selftests/drivers/net/hw/tc_flower_police.py,
+>    _add_filter() (lines 51-54) raises KsftXfailEx("Rule not offloaded")…
+> 
+> --
+> 
+> selftests: drv-net: Add tc-flower police offload test
+> 
+> This adds tc_flower_police.py, a selftest for tc flower police offload.
+> The first test, offload_flags, checks that a skip_sw rule is reported
+> in_hw and that a skip_hw rule is not. Tests report XFAIL when the device
+> does not offload the rule or hw-tc-offload cannot be enabled.
+> 
+>> diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+>> new file mode 100755
+>> index 0000000000000..fb4fe2ec6901b
+>> --- /dev/null
+>> +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+> 
+> [ ... ]
+> 
+>> +def _try_filter(cfg, rule, action, pref):
+>> +    res = cmd(f"tc filter add dev {cfg.ifname} ingress pref {pref} handle 1 "
+>> +              f"{rule} skip_sw {action}", fail=False)
+>> +    if res.ret == 0:
+>> +        defer(cmd, f"tc filter del dev {cfg.ifname} ingress pref {pref}",
+>> +              fail=False)
+>> +    return res.ret == 0, res.stderr.strip()
+>> +
+>> +
+>> +def _add_filter(cfg, rule, action, pref):
+>> +    added, err = _try_filter(cfg, rule, action, pref)
+>> +    if not added:
+>> +        raise KsftXfailEx(f"Rule not offloaded: {err}")
+> 
+> [Severity: Low]
+> Can this report XFAIL for failures that have nothing to do with device
+> offload capability?
+> 
+> _add_filter() raises KsftXfailEx whenever the skip_sw "tc filter add"
+> exits non-zero, and it never looks at the error. The commit message says
+> XFAIL means "the device does not offload the rule". The same path is also
+> taken when:
+> 
+>    - act_police or cls_flower is not built or cannot be loaded
+>    - the tc binary cannot parse the police syntax
+>    - a driver that used to offload this rule now returns an error
+> 
+> The last case hides a driver regression. A FAIL would be the expected
+> result there.
+> 
+> offload_flags() adds the software-only sanity rule after the skip_sw rule:
+> 
 
-Fixes: 470bcfd6039b ("ixgbe: add xdp frags support to ndo_xdp_xmit")
-Cc: stable@vger.kernel.org
-Signed-off-by: Graeme Smecher <gsmecher@t0.technology>
----
- drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c | 84 +++++++++++---------
- 1 file changed, 46 insertions(+), 38 deletions(-)
+The test's config lists CONFIG_NET_CLS_FLOWER and CONFIG_NET_ACT_POLICE, 
+so on a correctly configured system I expect a refusal to come from the 
+device.
 
-diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
-index 37ca74862331..ac46a71f4105 100644
---- a/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
-+++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
-@@ -446,14 +446,34 @@ static bool ixgbe_xmit_zc(struct ixgbe_ring *xdp_ring, unsigned int budget)
- 	return !!budget && work_done;
- }
- 
--static void ixgbe_clean_xdp_tx_buffer(struct ixgbe_ring *tx_ring,
--				      struct ixgbe_tx_buffer *tx_bi)
-+/* Unmap and free the XDP frame that starts at ntc. Returns the index of the
-+ * descriptor after the frame.
-+ */
-+static u16 ixgbe_clean_xdp_tx_frame(struct ixgbe_ring *tx_ring, u16 ntc)
- {
--	xdp_return_frame(tx_bi->xdpf);
--	dma_unmap_single(tx_ring->dev,
--			 dma_unmap_addr(tx_bi, dma),
--			 dma_unmap_len(tx_bi, len), DMA_TO_DEVICE);
--	dma_unmap_len_set(tx_bi, len, 0);
-+	struct ixgbe_tx_buffer *tx_bi = &tx_ring->tx_buffer_info[ntc];
-+	union ixgbe_adv_tx_desc *eop_desc = tx_bi->next_to_watch;
-+	struct xdp_frame *xdpf = tx_bi->xdpf;
-+	union ixgbe_adv_tx_desc *tx_desc;
-+
-+	tx_bi->xdpf = NULL;
-+
-+	do {
-+		tx_bi = &tx_ring->tx_buffer_info[ntc];
-+		tx_desc = IXGBE_TX_DESC(tx_ring, ntc);
-+
-+		dma_unmap_single(tx_ring->dev,
-+				 dma_unmap_addr(tx_bi, dma),
-+				 dma_unmap_len(tx_bi, len), DMA_TO_DEVICE);
-+		dma_unmap_len_set(tx_bi, len, 0);
-+
-+		if (++ntc == tx_ring->count)
-+			ntc = 0;
-+	} while (tx_desc != eop_desc);
-+
-+	xdp_return_frame(xdpf);
-+
-+	return ntc;
- }
- 
- bool ixgbe_clean_xdp_tx_irq(struct ixgbe_q_vector *q_vector,
-@@ -462,38 +482,32 @@ bool ixgbe_clean_xdp_tx_irq(struct ixgbe_q_vector *q_vector,
- 	u16 ntc = tx_ring->next_to_clean, ntu = tx_ring->next_to_use;
- 	unsigned int total_packets = 0, total_bytes = 0;
- 	struct xsk_buff_pool *pool = tx_ring->xsk_pool;
--	union ixgbe_adv_tx_desc *tx_desc;
-+	union ixgbe_adv_tx_desc *eop_desc;
- 	struct ixgbe_tx_buffer *tx_bi;
- 	u32 xsk_frames = 0;
- 
--	tx_bi = &tx_ring->tx_buffer_info[ntc];
--	tx_desc = IXGBE_TX_DESC(tx_ring, ntc);
--
- 	while (ntc != ntu) {
--		if (!(tx_desc->wb.status & cpu_to_le32(IXGBE_TXD_STAT_DD)))
-+		tx_bi = &tx_ring->tx_buffer_info[ntc];
-+
-+		/* Only the last descriptor of an XDP frame has the RS bit */
-+		eop_desc = tx_bi->xdpf ? tx_bi->next_to_watch :
-+					 IXGBE_TX_DESC(tx_ring, ntc);
-+		if (!(eop_desc->wb.status & cpu_to_le32(IXGBE_TXD_STAT_DD)))
- 			break;
- 
- 		total_bytes += tx_bi->bytecount;
- 		total_packets += tx_bi->gso_segs;
- 
--		if (tx_bi->xdpf)
--			ixgbe_clean_xdp_tx_buffer(tx_ring, tx_bi);
--		else
-+		if (tx_bi->xdpf) {
-+			ntc = ixgbe_clean_xdp_tx_frame(tx_ring, ntc);
-+		} else {
- 			xsk_frames++;
--
--		tx_bi->xdpf = NULL;
--
--		tx_bi++;
--		tx_desc++;
--		ntc++;
--		if (unlikely(ntc == tx_ring->count)) {
--			ntc = 0;
--			tx_bi = tx_ring->tx_buffer_info;
--			tx_desc = IXGBE_TX_DESC(tx_ring, 0);
-+			if (unlikely(++ntc == tx_ring->count))
-+				ntc = 0;
- 		}
- 
- 		/* issue prefetch for next Tx descriptor */
--		prefetch(tx_desc);
-+		prefetch(IXGBE_TX_DESC(tx_ring, ntc));
- 	}
- 
- 	tx_ring->next_to_clean = ntc;
-@@ -544,22 +558,16 @@ void ixgbe_xsk_clean_tx_ring(struct ixgbe_ring *tx_ring)
- {
- 	u16 ntc = tx_ring->next_to_clean, ntu = tx_ring->next_to_use;
- 	struct xsk_buff_pool *pool = tx_ring->xsk_pool;
--	struct ixgbe_tx_buffer *tx_bi;
- 	u32 xsk_frames = 0;
- 
- 	while (ntc != ntu) {
--		tx_bi = &tx_ring->tx_buffer_info[ntc];
--
--		if (tx_bi->xdpf)
--			ixgbe_clean_xdp_tx_buffer(tx_ring, tx_bi);
--		else
-+		if (tx_ring->tx_buffer_info[ntc].xdpf) {
-+			ntc = ixgbe_clean_xdp_tx_frame(tx_ring, ntc);
-+		} else {
- 			xsk_frames++;
--
--		tx_bi->xdpf = NULL;
--
--		ntc++;
--		if (ntc == tx_ring->count)
--			ntc = 0;
-+			if (++ntc == tx_ring->count)
-+				ntc = 0;
-+		}
- 	}
- 
- 	if (xsk_frames)
--- 
-2.47.3
+Regarding XFAIL hiding regressions, I'd expect the CI to catch such 
+regressions per device. The reason is same would hold if we used SKIP, 
+which would also hide regressions. If we used FAIL instead, devices that 
+do not support the feature would always FAIL rather than XFAIL.
+
+>> +    _add_filter(cfg, hw_rule, _police(100), pref=10)
+>> +    _check_in_hw(cfg, 10)
+>> +    # A software-only rule only needs flower and act_police
+>> +    tc(f"filter add dev {cfg.ifname} ingress pref 11 {sw_rule} skip_hw "
+>> +       f"{_police(100)}")
+> 
+> So a kernel config or tc userspace problem stops at the XFAIL in
+> _add_filter() and never reaches the skip_hw rule. It never gets reported
+> as SKIP or FAIL.
+> 
+> This is still present at the end of the series. offload_flags() does not
+> change, and police_rate, police_isolation, police_dst_prefix,
+> police_independent, police_delete, police_channels, police_ring_size,
+> police_rss_ctx and police_link_flap all reuse _add_filter().
+> 
+> The later commit "selftests: drv-net: tc_flower_police: Test police
+> parameters" already handles this in police_params(). It adds a skip_hw
+> rule first and skips if that fails.
+> 
+> Could offload_flags() and the other users of _add_filter() do the same?
+> Adding the skip_hw rule before the skip_sw one would work. So would a
+> software check that the action can be created, done before a skip_sw
+> failure is treated as XFAIL.
+> 
+> [ ... ]
+> 
 
