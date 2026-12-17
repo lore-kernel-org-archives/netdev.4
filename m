@@ -1,94 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797477229;
-	b=Lgz86DXgbixe8O8KDy/rYbD3OfwLiWw0n8Dv/cFeTAkN6OeCPc2asdLJgKUY1mM6xTqm
-	 n1aKwvlApfGZkckQlbOiH+TF5JoO5Fk/lDClIfy12B2XwgrndRuFRA8aPbIufablZgIFM
-	 9LXbcm1thO1atVA0BF4wlKRmKLbsZ72KfAPMcbyb5VWYM17vTUQ7HCovzsO+bZKTNyass
-	 bB1h7N9NEhvh7m18h68JC9A8V+2bYTmu6Ibg1xnJoiu9hTarWFwTIIZ9wPhLmNM/mHjk2
-	 5JuxzLUTwK6/G1G9m4N/5X5neZ2QzrfV6nSD2qxbOFwkYiUbMAdtR1jEQDmDDfX1o1Q==
+	t=1797477686;
+	b=bPcC0oRDPx/LPCelOUVjdkpSCXkZPLom3dBmGIAtV4n6qNn678WfTGFGWQ2sbP9jMPrQ
+	 rE7JCloVT7MCHcwCWB8KgIqyvGTAiUXK3C/VN2oEpVoEKzh6h2Da7rKxD9eTctc0/Rcjc
+	 qghTBT8MXc4WpMN3z0HNb6WgY6tQ7fQSeKAgC22ZRO+SvguAGZr+PlFEwABEQI74d07Xr
+	 6ZD/RIryNNP32zet+bwy6gpJFP+OFt3MgJTSoknF/CIoEWszw95oqeap2590GnMtRar6h
+	 kv/J+kM+1VyA0oD9nxdtAIZLxVIJzpqk7UBu2LN5JyKVSMyH6sQSw5BQV845MgCkF0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797477229;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=n4sahP/WsXVw9s6ZrqGv8IYxYyTURijoJACxcJDdRzs=;
-	b=qrEVkfdRJEWKRCDKbnEjeAWBt5kNVIqKcsZ1cKFlXjAJgspY9UDskkcWeKZBCEls5IGw
-	 Elc61YQpy588YUMzBOs7BI8lvUUqHB9fw91n4DJOk2o06bcXoemOqsr4ybr3F7lI5P+9b
-	 m9BiUnRLmU5mhE6FCMq2p5MHZj0GTgXfsC7/14dmIpp5+JbyyFjMrYH0znlU2IdM5Ivg3
-	 jGcxm3x13ZJZPDBR3KhJlaYYOqfdhxOhU7wP2HSXb78XcBXK1tm9joNWThcdbilGrqePQ
-	 0dnp5nhuS4+pKRGhscOwko6zqsc9L/mN03S0DIEYUlt9DsSyV1Ua8pGDdgi48HLjp1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797477686;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Hc6mfEcjf1sGCNjW0lh7+U+FzMaOuzcE6M4GraO2+2U=;
+	b=U7sNCU/Zl+Wb9CGza7oQabVv1TToZi+Av1ZsXdBThQ/xY27vt/82CIcVGOgkPi7SmPxo
+	 AMbTkfh5qW/OH02G3im4C8HmMPBh9JK4KpZucHPRprrGTJkkyGTucE5+kT+GVFYFXxGAr
+	 6p+MFRovBcDK7u/514H/EOORKykaSQBHaW/PNTHosvgcvgMKBwweKYjlwyTrCG2we7k/a
+	 tm6BoZRmxq4WHnR6HUVKCgSdoTR583vZOYJgGwHtnNRahyZ7TQbDOFCc+D8pzT58Ft2MN
+	 ODb3318RbKMcQz0iQpe/CPWAB9MhmLgqleZ62yfdy7r27555zTE0Mcp87OpOoRkiKdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=INsnhbni;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ewf4nvUa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F0E606A683
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 03:13:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2F0E606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5FB8606A68A;
+	Thu, 17 Dec 2026 03:21:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=INsnhbni
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b567ae3c66so104868a91.0
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 19:13:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797477228; x=1798082028; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n4sahP/WsXVw9s6ZrqGv8IYxYyTURijoJACxcJDdRzs=;
-        b=INsnhbniHMCIrs4psfr7ETPb/r9G59enoB4MoxO35ZOC0HVsZ5VdeQPU33z7NdAMt+
-         k9La76VNnN8GqiwigCkRL+3FKmbYH4EzotaOIaSCpcuboKgLo8g/yndVMCBhX72mHsi6
-         PmfCLHl7uxRqgNOVOHtwvEp+AMd5R9tV0nL6x7Je3cL1xX+J5e/eUbZ5PiZzlWWz6AS3
-         R9aEdU2xyATBMBbme8HBQ8y1Eo36ni3205zju8LG3P40QOEHCn13M6pXirdeF5i5Et5c
-         SgxTIhlbPm9MxNWyhRiYjmbes+rZzWWFw2UVWCIPe7H5KUUKhsVBdCaX/dJ2jCrfEYp7
-         yQoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797477228; x=1798082028;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=n4sahP/WsXVw9s6ZrqGv8IYxYyTURijoJACxcJDdRzs=;
-        b=F3TAd4PV7/oepdlFTqd2ju007VXLvR12uXcB3yW48xzIam0bZRbbrQqv9j1W3uFGgF
-         atLfFHtX0Tc5RLjQe7nR9IfRvSeFzO8kheS0W8Vfx0FDW/8zkov+Wpl1tTi+25G89JqN
-         nHirlPCSI80aQmH4oWCUK3U9Nnvfsq85jYMQac2lmR1xU+61idxzQACY+HvwOfqINnkP
-         iawbTYGjn+CafyVBzBwghRN+qGM9iGX4R5cq5h3UJ9IzOmfAXxYUe2C/wz7mnDL68Vbk
-         /biYwEdKDjS8U2lB5rUqi7VxR59ljZVrrF94uKjo9ygEyMgp6RcVqEXXZUKAHs0OwN27
-         zzQw==
-X-Gm-Message-State: AB4q+uFkICDOTm5Nngxab1vpY23eJfLjzo+RLjll/KfyE2S17cjpgGqe
-	MLMk4dYmsoqI4FvyqxkQyEEHDymDYr0baMcwUEQm5zyMSH/+HtjrrbsQJ8eVfi9rzw2wsw==
-X-Gm-Gg: AZFdTZdxxMEIfBYGontKUJAoNe+y1Aa8WpkEmk4njC+dJTzbvPpn25tT8uBBamXKWqc
-	GVBy5rtk/oLWNeJ8Fny1h1otBbksLjtFBoGQ2Dl9EPwUAji80zEwFZFvOLLTFzefE0To+dSMSv/
-	nk2QTI3Btp7DaMK8AtnixgJT8F3VR5ZjkqrVmFN64x9da0Wh9u5JWa5vHC0gpecDlnhh3YhQp5Y
-	D2VEQlmmFncBaRdin5XBJJ9e1z1ABMknvNR4eochh73dtWlyMVHvUa9VRHZHlYD32NK1PEwccBq
-	zCtGVIDRNpDz+YDJvlXwfzzEGnINJ9XtJuWG9R2tsE9TtkD6pyDgJ/JGsIk+MhUN+XH4sW6MYZ0
-	MK8zbZETxKKFyBjWWZeTfL08tJ8iNbQvhdo4aK9Iyp6SclYFiE4+o983RmwSKSWE5RJtSjeTXE7
-	L9uUobLFaoeWWxh55Ktedoiusq0NqochKoOaLxdinHo6/Ua/GH/jfbRguOBlDcnCZd/Z5nFZtpe
-	0tHHvimtglPlAeSIzMWzjAM3BZo2Bx8q/zUkQ6e6c3mqz4uhUoOObElyI+NORtMcC6a0XQokFNL
-	casb3lce5dnUAtdSB/q0k31khhU7GmZqs2Gnwx+Bi47JThMajcU2X7Od92lSkLdMy/Je+nTCCwA
-	dKoG3oZ/HjyHd73cvzQs9shPsLuRxZgHMSyPE8kZM7yCR2vPUXPnnAfkbfZSHIg==
-X-Received: by 2002:a17:90b:3b8a:b0:3b3:be94:8ddc with SMTP id 98e67ed59e1d1-3b96fe5ea41mr351084a91.12.1797477228159;
-        Wed, 16 Dec 2026 19:13:48 -0800 (PST)
-Received: from localhost.localdomain ([128.14.112.111])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba4c75sm15803245a91.9.2026.12.16.19.13.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 19:13:47 -0800 (PST)
-From: a879650736@gmail.com
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	stable@vger.kernel.org,
-	steffen.klassert@secunet.com,
-	alice.kernel@fastmail.im,
-	SiyunaSun <a879650736@gmail.com>
-Subject: [PATCH net v3] udp: gso: preserve outer pseudo-header checksum for non-partial GSO segments
-Date: Thu, 17 Dec 2026 11:13:39 +0800
-Message-ID: <20261217031339.68080-1-a879650736@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ewf4nvUa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99B9E1F00936;
+	Thu, 17 Dec 2026 03:21:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797477686;
+	bh=Hc6mfEcjf1sGCNjW0lh7+U+FzMaOuzcE6M4GraO2+2U=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Ewf4nvUaNCOt5KBhUDuVmT9DYkuxAZofmMQyhNLMmkw0UorUGgRezjIEEQmBkFO34
+	 d+Pgk0XamsRd7Dw2tV4QyFSySMhzRQMb10gnWDh//Dxj+3GJxKkJGndEfIOxlyh/26
+	 l9D+blqBwGtIN+m6qgLNGUKa/+TFMRpW/MACMt082BNQEdJDd+RNgDK7J8cyw7KvBA
+	 fKkimqf2uKQ4PcPw279Cz2VS+RcYDkN3d4F6p5kERbX6w5aEid9Fm8M6deMoVpLNXn
+	 xs0KTSSGCoUPDGMCTT+M9xZE/PYgO3Enhu2vuSitkmOEZV4El0gTsXL8WW0Ft+BocF
+	 F0AutdhGealNw==
+Subject: Re: [PATCH net-next v25 14/15] net: dsa: realtek: rtl8365mb: use PCP
+ numbering on family D
+From: netdev-bot+sashiko@kernel.org
+To: namiltd@yahoo.com
+Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
+ davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
+ linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
+ fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
+ o.rempel@pengutronix.de
+Date: Thu, 17 Dec 2026 03:21:25 +0000
+Message-ID: <179747768521.3147.9139865406927867943@kernel.org>
+In-Reply-To: <56864ec2-9fd4-4175-a290-52621d163116@yahoo.com>
+References: <56864ec2-9fd4-4175-a290-52621d163116@yahoo.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,86 +67,101 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: SiyunaSun <a879650736@gmail.com>
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Cross-host TCP performance tests over Geneve showed low throughput.
-In the test setup, a veth pair connected the gateway network namespace
-to the host routing stack. The receiver dropped packets with UDP_CSUM.
-Packet captures showed that their inner TCP checksums were valid and
-their outer UDP checksums were incorrect. Tracing on the sender showed
-that the outer checksum was already wrong when the second round of
-software segmentation returned on the bond slave, before the driver
-received the packet.
+Low priority / nit picks for your consideration:
 
-Software segmentation of a UDP tunnel packet with a frag_list can
-return segments that are still GSO without setting SKB_GSO_PARTIAL. If
-an inner segment uses CHECKSUM_PARTIAL, __skb_udp_tunnel_segment() sets
-encapsulation and calls gso_make_checksum() for the outer UDP header.
-This overwrites the pseudo-header sum that a second round of software
-segmentation needs to adjust for the new segment length.
+- [Low] This patch rewrites the shared apptrust error in
+  rtl83xx_port_set_apptrust() (drivers/net/dsa/realtek/rtl83xx-qos.c) to…
 
-In the software checksum path, keep the pseudo-header sum when the
-segment remains GSO without SKB_GSO_PARTIAL. Continue to initialize the
-outer CHECKSUM_PARTIAL metadata when the device can offload the outer
-checksum and the inner checksum does not require encapsulation. This
-also covers remote checksum offload, which clears ip_summed after inner
-segmentation.
+--
 
-On a veth/bond/Geneve setup, receiver-side verification found 1643 bad
-outer UDP checksums in 1997 packets on the unpatched kernel. All 1997
-passed on the updated kernel. A separate in-kernel test with a
-controlled inner segmentation callback confirmed that a non-partial GSO
-child with remote checksum offload retained the pseudo-header sum and
-had csum_start and csum_offset set for outer UDP. An IPv4 VXLAN remote
-checksum offload transfer also delivered 1 MiB intact.
+net: dsa: realtek: rtl8365mb: use PCP numbering on family D
 
-On the d712527-based kernel used for testing, all 1995 packets checked
-in a repeat Geneve run had valid outer checksums. The udpgso.sh,
-udpgro_frglist.sh and udpgro_fwd.sh networking selftests passed on the
-same kernel.
+On family D, this converts between 802.1Q traffic types and the chip's
+PCP-style internal priority numbering at the register boundary. It makes
+the qos_set_untag_pcp hook optional and rejects PCP apptrust when the hook
+is unset. It also rewords the shared apptrust error message in
+rtl83xx-qos.c.
 
-With GCC 16.2.1 on x86-64, W=1 C=1 allmodconfig and allyesconfig builds
-completed successfully on both the d712527 parent and patched trees
-using identical configs. The patch introduced no new diagnostics in
-either configuration. In allmodconfig, five existing sparse diagnostics
-moved with the changed lines. These builds and runtime tests were
-completed before rebasing onto 035e85510185, and have not yet been rerun
-on the updated net tree.
+Closes: https://github.com/openwrt/openwrt/pull/19644#issuecomment-7067296792
 
-Codex assisted with analysis, patch drafting, and test execution.
+> diff --git a/drivers/net/dsa/realtek/rtl8365mb_qos.c b/drivers/net/dsa/realtek/rtl8365mb_qos.c
+> index d422955f112cd..a525fabdf2e43 100644
+> --- a/drivers/net/dsa/realtek/rtl8365mb_qos.c
+> +++ b/drivers/net/dsa/realtek/rtl8365mb_qos.c
 
-Fixes: 07b26c9454a2 ("gso: Support partial splitting at the frag_list pointer")
-Cc: stable@vger.kernel.org
-Cc: steffen.klassert@secunet.com
-Cc: alice.kernel@fastmail.im
-Signed-off-by: SiyunaSun <a879650736@gmail.com>
+[ ... ]
 
----
-Changes in v3:
-- Preserve patch whitespace when sending through email.
----
- net/ipv4/udp_offload.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> @@ -531,10 +551,20 @@ int rtl8365mb_qos_set_apptrust(struct realtek_priv *priv, int port,
+>  	if (n != ARRAY_SIZE(rtl8365mb_qos_apptrust_src))
+>  		return -EINVAL;
+>  
+> +	fi = rtl8365mb_get_family_info(priv);
+> +
+>  	ret = rtl8365mb_qos_check_port(priv, port);
+>  	if (ret)
+>  		return ret;
+>  
+> +	/* Without a configurable PCP for untagged frames, the switch cannot
+> +	 * assign the requested PCP before 802.1Q priority classification.
+> +	 */
+> +	if (!fi->qos_set_untag_pcp && trust[RTL83XX_APPTRUST_PCP]) {
+> +		dev_err(priv->dev, "PCP apptrust is not supported on this chip\n");
+> +		return -EOPNOTSUPP;
+> +	}
+> +
+>  	for (i = 0; i < n; i++)
+>  		any |= trust[i];
+>  
+> diff --git a/drivers/net/dsa/realtek/rtl83xx-qos.c b/drivers/net/dsa/realtek/rtl83xx-qos.c
+> index f294222987eff..37b84504cd187 100644
+> --- a/drivers/net/dsa/realtek/rtl83xx-qos.c
+> +++ b/drivers/net/dsa/realtek/rtl83xx-qos.c
+> @@ -196,7 +196,7 @@ int rtl83xx_port_set_apptrust(struct dsa_switch *ds, int port, const u8 *sel,
+>  
+>  		if (slot < 0 || slot <= prev) {
+>  			dev_err(priv->dev,
+> -				"unsupported apptrust order; supported: dscp, pcp, dscp pcp\n");
+> +				"unsupported apptrust selector or order; dscp must precede pcp\n");
+>  			return -EOPNOTSUPP;
+>  		}
 
-diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
-index 8c77f6f95..9f6d4cffb 100644
---- a/net/ipv4/udp_offload.c
-+++ b/net/ipv4/udp_offload.c
-@@ -295,7 +295,9 @@ static struct sk_buff *__skb_udp_tunnel_segment(struct sk_buff *skb,
- 				       (__force __wsum)htonl(len)));
- 
- 		if (skb->encapsulation || !offload_csum) {
--			uh->check = gso_make_checksum(skb, ~uh->check);
-+			/* Keep the pseudo-header sum for the next segmentation. */
-+			if (!skb_is_gso(skb) || gso_partial)
-+				uh->check = gso_make_checksum(skb, ~uh->check);
- 			if (uh->check == 0)
- 				uh->check = CSUM_MANGLED_0;
- 		} else {
+[Severity: Low]
+Could this new message in rtl83xx_port_set_apptrust() mislead users on
+family D chips?
 
-base-commit: c4d02c5edb1218ccb97c886b0ba2034689c677dc
+The front end only checks that each selector is valid and that the
+selectors are in order. The wording suggests that pcp is accepted as long
+as dscp comes first.
+
+The same patch makes rtl8365mb_qos_set_apptrust() reject PCP trust in any
+position when fi->qos_set_untag_pcp is NULL. Later in the series,
+rtl8365mb_family_d in rtl8365mb_main.c sets only the iprio hooks:
+
+static const struct rtl8365mb_family_info rtl8365mb_family_d = {
+	.family = RTL8365MB_FAMILY_D,
+	...
+	.qos_iprio_to_hw = rtl8365mb_d_qos_iprio_to_hw,
+	.qos_hw_to_iprio = rtl8365mb_d_qos_hw_to_iprio,
+};
+
+The RTL8367S-VB uses this family info.
+
+On an RTL8367S-VB with CONFIG_DCB, setting apptrust to "pcp dscp" prints
+"dscp must precede pcp". Retrying with "dscp pcp" then fails in the backend
+with "PCP apptrust is not supported on this chip".
+
+Both paths return -EOPNOTSUPP and leave the hardware unchanged. Only the
+diagnostic is affected.
+
+The updated kernel-doc in realtek.h says hardware without a configurable
+untagged PCP must reject PCP trust. Would it be better to keep the shared
+message free of any claim that pcp is supported? Another option is to
+reject PCP before the order check on backends that cannot support it.
+
 -- 
-2.50.1 (Apple Git-155)
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/9d1c4cee-d768-44a5-8a5e-bdd666391f53%40yahoo.com
