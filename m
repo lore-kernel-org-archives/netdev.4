@@ -1,95 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797472238;
-	b=KtEcZ/i0V6jiGyUoFZARAgj2WOokJ5Ha08FjTDzta2ljDNLaDzXOlrR/kTIsa+ubjnn5
-	 gZ6C+c1f5O+iw7HIGSs0hnJGBmmc5y09Nr43+lXfsYc1T9Aq86tEIfFJ0sb3Ki4/3W6xZ
-	 3MYDnfiSdOF1GTNwyquBehub44odWQHxdS9s5Hgo4eH1f99de/hxDyzC8mKUQdjLsAQCE
-	 dKCoiFDeWTZiB06c5cp7Z5phcVp1u+eivVNMgV6ruLTCeDv4DRn3raeZwkDFVYSrGbLkq
-	 TDTaQIJNjZ+3AO72DMZ8QPzX2ZasBlfnrubE7jY1sPUnQFPOGKoA31G4bkIYC/pU+Bg==
+	t=1797472381;
+	b=AOXTTC0i03+ZGRS10CnCwY6L3qecXUv0SoEycBr3fiyzpiDv7LCLs3Re1s8u/BXAVgif
+	 /i19zVocf4Mnyl5tma2jbzuTNBEh1c7Yxw4Q234p4sSAJq6foCq6HDBL4cc5MtElI8Lzm
+	 m/S0FoYGGUob4Kp1QuHbhgp8VJbNxq6GgxcFuphaLgBNRRvst9wL6Xl6wDYJG1zRcX522
+	 6c6K+TfZKIph6ywbIoh3rHce4iSLPRR/Iei/MMa9WZJubWWpmH5X4ALF6zpkLOWEMUvfG
+	 hytL/4VCbGTIYnq5ClpgozKvVjWF5OPp8rQi1f9qdtdfnbm2cF9kQQkER2OQo+c4qCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797472238;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797472381;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=pneNLpJWO7sYrjd/8M+VQ+M24IpeV2ZsPi10j19gtKA=;
-	b=YkKA4FU7+p9dOodGdYJv1jyJO7XiVAj6fgDB8Vefot4GaVV5uOS29xpCL26Q/LjVqbgD
-	 EIsp8oCqRL//pY//wxdsQlo2U+huO5RNN2o8rDD8xHHRr8jd8S1k8PmaIIjmU5XjjbNa/
-	 uUi0ZR0qkEaSNlCkUzdRI/WCoSKhKFXbm4odFsjFd/tR6GfW7+ldRA3hKamK9G1OquGiH
-	 SLDNpjaDkWmjn2iHrYgKvBU4DxdtzBzr2W0K4ipW/WqVOTaiggXAk9RB7u0g/rreuNROG
-	 SQ1G4ytefWp8bF7n9hrwT+Dlbm4jSbx11hCOroW1OVMrn/9yBNsgLllwNGRbuGs7ZOw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=HWPdZ9KlyiAN7OQV1junrdyCeW7fcpcK120IvBAx5xs=;
+	b=QidM3oLb8+WPhRHrW+BM45R8hDQ1/1vW78XKi+qLuXkInIRitF78Lw3WfEuN1qp4gHBY
+	 o4cqD4b5ZbkHCRINEcTtK/ug/gbL46oFPzRD4u4j8Ul/zMeuheewVNUbJrF2Df1SK0P7N
+	 4BhvlPQK1thmLFH8ArcuZT/5MBazMTmmJ48W9xuFUTMjkgEer8ePn/9pUTEWzY3zMTGCm
+	 wrSsPK0p9Wn+nHFffozVmU99HWqDIJUdCEHnBO9uAYMvvx9/gsJNWdSfpKtaV5efE4/q6
+	 ORvpCQAbB2FUCtI7uLOQIHeOsPmWpZZL0JOxF4Rd4GrwSqx1W+cRkSXOwIrHM5z1iyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TBtAFGTW;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bWqncaTR;
+	arc=none smtp.remote-ip=209.85.160.198
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC098606A321
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 01:50:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC098606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0821F606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 01:53:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0821F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TBtAFGTW
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38a2dca7d39so298771eec.0
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 17:50:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bWqncaTR
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-5602a8d7ca4so5547081cf.3
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 17:53:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797472237; x=1798077037; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pneNLpJWO7sYrjd/8M+VQ+M24IpeV2ZsPi10j19gtKA=;
-        b=TBtAFGTWntUq0IpkAxrrw8J5+f9jK2Shr/lFfkAB0oiaT0vpWDQ1YoZcEyQTqKrG3S
-         jQCZJfzBVn7tpuztf1K+5OhrCgc9lddS5XJ2CZpteyqvYIxd8h4SIP90aUj+AJUYwQRT
-         1LKgMleYSPZnFV1Bj4gC70UcTRBEHCdMi2842RkEAD2zYlWkXLgSSV02zl8DyAQtOkJz
-         R6cr1MrVE9nrQ6s8g1SzKaHgvtixx3l8t7C5NAnYej7GYp/P2DhiTMfM92aW3m7RTr5J
-         PfKOP9DgXSCW2J8Qf/cAALovfrXK3p2MSn24Xn+vqC+d7EgKnRyv2SqzEGd7D7rMsmXd
-         VJ8Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797472237; x=1798077037;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797472380; x=1798077180; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pneNLpJWO7sYrjd/8M+VQ+M24IpeV2ZsPi10j19gtKA=;
-        b=tg/odo96BJ1V4tc5LWStTHSbUi5WIjtcVGXbuc4wYzo7YZ3/Fhlz/9rUsh1pk+BW/Y
-         1BZn1WCkOEfh6y3QifoDVrsl3PPd55MqMaHRSHK8EV8gqXsxRZXxtexX1KdpglVDmGuQ
-         MV7BMYxJTQBpIRjezPKLvk+M2DKWk3+FkfTMtpEDboOt2e7ZoMeB/ur4Dydrp5/nY0AX
-         qW6/1bo34iTtF1D+ZuWuPAAWa11eA/5ZdKYqnFwo9YgbtBd5gf/9rL/DlBwK3t34YpKq
-         cGf2epsgaIa1CwUBRNnTO7G4B8tvuQbnBFRsyRwp9xG40oMcdP78QRzDhlCpwmPf7Exe
-         ShGQ==
-X-Forwarded-Encrypted: i=1; AL+hErEL0gsbQgFPmPTXMiq5Zf1QlFtVWk+w114GTce/4VqGYOf6dyPpMEx9iouOQ/MopQSeJJMuVO4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5v9sm+YBcTrpN5wQFnD6+PL9C9GoTgx9B4yK1VY0cqKX9ng64
-	aCpB1Pn2zokUu64nHaeRQc/kc/VWp84YZzfoLcf8Kq9bFiTl48Y6Osbj
-X-Gm-Gg: AZFdTZehX73bj0EeuZyWvb1fxmiQBwBBWm4TztaCHnffZVaRLxYbOsgxQbtvc3YHUU+
-	jn0PFvMcEDvoi7g7eB0DDU/hScurQpF8lEMJOPhFjT7Pf149g9JlmoYVGwSmedqgIla+rnEZAQ0
-	3ixaDdZqI3XKesg9Atv4RbJtxWNedOEato7XxRiKOM3V8NV9UPbvJIlieurYpi6IK4ndmsVuyrY
-	jnPuWMfqUhnWG2Ra8Tvj6vadzct9NRJOpTk3SMrID89mO2YrmTpOTNqkGXjNIi7KhJ4xLn3+65O
-	KPkmr7Ox2ZAZj9tNyfiy3sDs6PuZxZFdiK0wDsFC4H+FqNjspIlWaI+PpE728jNTfHxhQu638kM
-	iypLm6POowt4Hg381PbQa4p6VIgGmGRLcTG5F50zz0EmNWyh9A7iDd7ZQXIvHM+yCrCvrk8wAQB
-	E0VwthywSSmWEVTPWisLFTLlx37Um3i3s9yc2jSQP3XM+CsOhnKFBdrbTAmi+R1PHCZoyU8yn0T
-	PBxvpSQA2V2RDAILdB8GPhatOJn/feHqbfV6rNQPRAmW98qeNII3l3XpNRVnGcUG2aSMs3iRbJA
-	dzMuAL0auRBStFcUiJ5JIQ9WxsgmPN3NmLhRXv3rPSj0QXEFpwS/32ct2u9pZ0V+yCSf2tA5cnw
-	6kWzutfm+bSRiPUlbACx/FXZJMCn0Vxqni4gVPr1MyZ/8zQ==
-X-Received: by 2002:a05:7301:9f0a:b0:38a:44df:5d19 with SMTP id 5a478bee46e88-38a725efbedmr226491eec.19.1797472236355;
-        Wed, 16 Dec 2026 17:50:36 -0800 (PST)
-Received: from [127.0.1.1] ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b783dc76c5sm13976295c88.0.2026.12.16.17.50.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 17:50:35 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: sashiko-bot@kernel.org, Wei Fang <wei.fang@nxp.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Frank Li <frank.li@nxp.com>, Frank.Li@kernel.org, Shenwei Wang <shenwei.wang@nxp.com>, Richard Cochran <richardcochran@gmail.com>, imx@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v4 2/3] net: fec: ptp: guard PTP register accesses when PTP clock is disabled
-Date: Thu, 17 Dec 2026 09:50:31 +0800
-Message-ID: <179747223111.1071602.5972796294387759059@gmail.com>
-In-Reply-To: <sashiko-outbox-272125@kernel.org>
-References: <20261215050030.1809001-1-shunsheng1218@gmail.com> <20261215050030.1809001-3-shunsheng1218@gmail.com> <sashiko-outbox-272125@kernel.org>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+        bh=HWPdZ9KlyiAN7OQV1junrdyCeW7fcpcK120IvBAx5xs=;
+        b=bWqncaTRXNvaypT3iXTJxmVqevljMV+J64oG2IZ8RIm2NWi9oSK4DMA/N8y8Np3EKY
+         dbIlWFqTXLzu1YCoVYAUHaHn6TOpQvI49JzRMl4xEwaS9YnRjTFMizGcwb/yh0RlZ05c
+         uP2Aqpg7gQnGhCpBu7ZIommT6UgpgiG3u81Ri4ncKJ9xlx8wYypsGAUswTIvLswjcbXA
+         JpCbPcWya8zshpufeATyV8ktAUEdGFc6KpUWLbN6sXKQIMsyE/3CGm/vyB6VXOUJn6JP
+         wt8HfSOFj9QjhU3AGXgeJzbhiSOkFNntBmwy7VkLcIOrXkHrQQ1iDbXXI/Lzn15UZIxX
+         EOOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797472380; x=1798077180;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HWPdZ9KlyiAN7OQV1junrdyCeW7fcpcK120IvBAx5xs=;
+        b=p5QK1S6Uh7aS3wlwr0GNjCCDxpCSTW3pvTbwUkmJkJsLaM/mjs+yPZS6MaG57hcDsl
+         FWkW3BzvQNggR6li1MrWaCdoc1gtM+Ya+fa+z2SoepVp39gCgNRGmXYQUaA3t/JpBmy4
+         FpM9u0q44U7ZhBncv4PLPr2LbxMkvYBO4N5/WHRnsdgmpiOGYK/F1nrwaQIKAULXLkun
+         sgYEB9Xe5c3hchCXGmpg2TSJHeZr6V8bDH30cr+Q5tPcqcPxMXhMtRl2wCWx9INClvX5
+         p8hyP+DALtctUgTshm2VksJMT56kpD7knp0YeOn6bVfRq57SYXMIhFHKDnVRZJHGUT9z
+         /Tbg==
+X-Forwarded-Encrypted: i=1; AL+hErFp2YV8dyCe5r1z6SgpydnjOTJi3wnsxiEz4fO5s4YH5aTKL4WUJ46iMVsSR3YqQlOAfzCZFq0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+WIYYB4a2VI9u6CGdRYGCZxxLLug3pdGWc6dlo5vinjx5Qlzu
+	Yb2ipRgWL/sprAxf2DICuvMsQTEnhqJKWrdTYdRCF1RldW0+QJhSkjZc+xFphbbO9d2mVHfgC2I
+	VYWQpe7vGig==
+X-Received: from qvbgh8.prod.google.com ([2002:a05:6214:29c8:b0:924:226c:c119])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:489b:b0:55f:62f7:6254
+ with SMTP id d75a77b69052e-56050b13c2cmr2400071cf.41.1797472379888; Wed, 16
+ Dec 2026 17:52:59 -0800 (PST)
+Date: Wed, 16 Dec 2026 20:52:59 -0500
+In-Reply-To: <20261216035032.1403-1-chenaibing@cmss.chinamobile.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,33 +78,46 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261216035032.1403-1-chenaibing@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261217015259.643841-1-willemb@google.com>
+Subject: Re: [PATCH net-next v10] net/rds: check the loopback address directly
+From: Willem de Bruijn <willemb@google.com>
+To: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Cc: Allison Henderson <achender@kernel.org>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, Dec 16, 2026 at 05:01:05AM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Can acquiring fep->tmreg_lock in fec_pps_interrupt() introduce lock
-> contention and hardirq latency when hardware timestamping is active
-> alongside PPS or PEROUT?
+On Wed, 16 Dec 2026 11:50:31 +0800, Aibing Chen wrote:
+> __rds_conn_create() decides whether a connection is loopback by calling
+> rds_trans_get_preferred() with the destination address.  That runs from
+> the rdma_cm handler path, where cma_ib_req_handler() already holds
+> handler_mutex, so the check ends up locking the probe id's own
+> handler_mutex, a different instance of the lock class that is already
+> held, or takes rds_trans_sem under handler_mutex.  Lockdep reports these
+> as recursive and circular locking, but neither is a real deadlock since
+> the probe id is private.
 >
-> fec_pps_interrupt() now holds fep->tmreg_lock across the cross-clock-domain
-> FEC_TCSR write/readback polling loop. That same lock is taken on every
-> received packet in fec_build_skb() -> fec_enet_hwtstamp() whenever RX
-> hardware timestamping is enabled, and held across udelay(1) in
-> fec_ptp_read() on FEC_QUIRK_BUG_CAPTURE SoCs.
+> All the decision needs is whether the destination is a local address, so
+> check that directly instead of probing every transport: compare against
+> the loopback network for IPv4-mapped addresses, inet_addr_type() for
+> IPv4 and ipv6_chk_addr() for IPv6.
+>
+> This is the same answer rds_tcp_laddr_check() gives, without taking any
+> transport lock in the rdma_cm handler context.
+>
+> Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=ccdb5058c3df2d94811c
+> Suggested-by: Allison Henderson <achender@kernel.org>
+> Link: https://lore.kernel.org/all/6f68f3e15dcbe159ccb4503f27329de05c125047.camel@kernel.org/
+> Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
+> Reviewed-by: Allison Henderson <achender@kernel.org>
+> Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
 
-Thanks for the review.
+This patch does not apply cleanly to the current net-next tree. As a
+result, the NIPA checks could not run. Please rebase onto the latest
+net-next and resend as v11.
 
-Some additional contention on tmreg_lock is possible.  The per-packet
-timestamp conversion uses timecounter_cyc2time() without reading the
-hardware counter, while the TCSR readback loop already exists in
-fec_pps_interrupt().
-
-The shared lock is intended to serialize PTP register accesses with
-clock gating.  I don't have i.MX hardware to quantify the additional
-contention.
-
-Wei, do you think this warrants a separate channel lock, or is the
-current locking scheme acceptable?
-
-Thanks,
-Yaohan
+-- 
+pw-bot: cr
