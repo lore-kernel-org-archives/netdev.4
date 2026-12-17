@@ -1,86 +1,159 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797488321;
-	b=YJpJLjmCXPM2954koxNXw+nS2lEPibwtIC+cnjyyG/XZ1OzZbjYVuqdn54D+oIQhx6yG
-	 D9ea8RYts8yUNCm8NvC16ZCuTiq4vBhrag9TWQFf8bilNfKzP6ucSwepuJns2h5JdXJOf
-	 3pKfzt/ZM0dSLorEH7rBaNAEqymuYCrdt0c/PhUVrjiZz/Uzxy/PAqTQnRQNvs1OqNRe2
-	 J+N+G9ASBcxPUoWM6SZ2MGRqDOZw6g4yiBn8leC75ggSmdDyMSy61B6WsJdjG3Znvz4JA
-	 knjgrR6WYHcilsECGv316WGAM0vJxANQKngqrG76ulwOfJttHussru4wQ7bWYNIBfLw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797488321;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=YfSRyNa0GgpHix+ee9otxeAeJXfaHTyy46YGshWOfwk=;
-	b=nZlRK2Q3xiVs+vfzvg1O3xsqKVQ6BGYxdAkjU3ga6MfmhyG+uo5cUOdQwyMKh79TSRGe
-	 fOha01Uk58z1y54b05IweYa+Y2Lbe42163lWQNty9fH0LHOqohkamoRSVUcJ5fTQj7osH
-	 LiW6h35Zhzv4WEJkAl4EcwbcmmYLWbPiv89bUfIqmR2JJZMFHKHDGJDGalz0bBgcqfJlM
-	 k6B1MT/s14TiwiJUQMWFAaj4XyoNunnCewFT0NIsD0ES288yl3dSugrAxDX8K0Cy1wM0s
-	 0ih1Ot/VQn5AqeTVj2FCyqdPSnTOL9KqGDB6UTWohEAEveYAlsT3Eu/TPbsOf0MCJbA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=CqLW2zzB;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797488733;
+	b=i30357n1y06m4+hB1sBz1XQ+eh1uvUXNropgNU+QHBwju6zAnsDKjtNbd4UJtHUqSDj2
+	 Im1UYpFxpAFgVcHMwAIn4L2U3eu9TNVn4R55VlpvD5CzuptvSA7H0jE6YINwzBlq00Ey3
+	 dVR2TNKfN9Ls8qoxUtqK41JKKvOS+i/mrwKMXkUVjk/r+Vy81GG95ilM4hxdJzxhcbLZq
+	 UjEdiSzzO2BN1nVssv1seJISm73gxZ6OuaeeSW4w6EIIn+6vxJ2gafk0ecl/DdibjPMXI
+	 pdLWiKUP2ZE3s+O1XhPrPpNK38mK3snDM7Sp3BZkZnOYCl0Ys2pT4HSdzBjaHDJ5yOg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797488733;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=hBmFKd/IjhQjeA+s1oIBFmsRjwYy8r3zh+Hyz7+/7Vg=;
+	b=yBKBHd9Zg0j9kGlwA5cwBl0do2EnZbY7mNGG/FROPDDme3saomoivI+Xlxqh9eTrYkp+
+	 VCpaPiMuRoIhNea5GqlTSWMu85QWBep12TEvaIufDWWO2lXFew+RYZ66nrRvwQ7ML4tlB
+	 qjNgAL4LCiAnqQrjKMyVC2KKEJU1FORyUh8c/Fd0ibgpzDtmQvZXi/zXxzO9ebkeH198g
+	 zf9CDAMpoLMpqJXbaFwknGk3EjYXZIzOiTfBFT4ewjl5xwGyR5STh6J7+Tv0b8v01kGUs
+	 S+BhFrg8rLcxYajfQPPw+Sh0vvpIqCxrW9qFU2PCiX1Sa279n9fDYp3b6fw8zbOGEcQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=jabil.com;
+	spf=pass smtp.mailfrom=jabil.com;
+	dkim=pass header.d=jabil.com header.i=@jabil.com header.a=rsa-sha256 header.s=selector1 header.b="h/4U3Gto";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.49
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012049.outbound.protection.outlook.com [52.101.53.49])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 003ED606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 06:18:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 003ED606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B69BC606A31D;
+	Thu, 17 Dec 2026 06:25:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B69BC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jabil.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jabil.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=CqLW2zzB
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so2740615e9.3
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 22:18:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1797488319; x=1798093119; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YfSRyNa0GgpHix+ee9otxeAeJXfaHTyy46YGshWOfwk=;
-        b=CqLW2zzBBn1tnshLGGq6sX9SXVHrLs3L/v4DWGTWOEOmbjxzUk1KmsfHzjCe0IbOwP
-         ovQnJKSltKxyROobnRiq0xnJzjV4Jvmr5VD3+33LD+YFg7wsvQvrN7o99s3Dc6KTI/r2
-         1+gEBB7G869hkIp07PgQwiqrG/aryNVp//5FjW+fJC+oQ2sDBnm9f7PiW3RRoXB5EDEB
-         440JRSw8cos/TcVtWRlCR5fAvRupUg0dz1upg+EDGJydBtd1qrGuGMlf7RCQhJPDBr+J
-         J6HR+SAhjnLXjnvJgKaWV5Wn9HeoYIpa2CcmTnBQt16Vmkvkq/VvpNmpobWynG6Ijtt4
-         qMPQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797488319; x=1798093119;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YfSRyNa0GgpHix+ee9otxeAeJXfaHTyy46YGshWOfwk=;
-        b=saWC4VoimFhBCb9j8//q23z4Qxu8oWbRsijlIKC5jszOcZjD25NPaxGJZVuKEqVJ8K
-         VltyRs8Ghghg8xKK59RFpIYG2BpXlZPwxhDbO+inUiQfkWZBjWZfulfm6oHbuUlvNht5
-         AkbAEFgqwakM2XHiA4lobnRxo7eIQwlMwfZoATiA1H1cLCaZHZDrmDzMbR3VYlKDJokR
-         9/eN73Ina8boIjuM3KDuA3cSEdWnjXC7bveaNisZqxRgLqPZ4Pqha+V8Z5Ma7BoXA9SI
-         U1KSGWrdAEbJc25FtvnvZcdKsW8VxURVupp4A8RRccB34OEXDbe3AyTu9P6pmK6oE/mJ
-         uQXw==
-X-Gm-Message-State: AB4q+uGJWpIjVaY2wefrkVcB8pZpNj/hNx8EV051qt0s3tddxr3ee1La
-	IFCQEL2/lTP28LttTh/dNXDqfFZMlP4M12JleGrl+OsSy2iOXAKgw/NZuYnQxFokaPI=
-X-Gm-Gg: AZFdTZf5TaUx7nLf2qt6rwX1uFnyjIEVvqcMI08i7gMil8dT1Mwt0bLYkgEtxOjhsUb
-	X23OFpbF7eh0mBZ8RC9Uovyjdp+zrtW2/oyyxBJe02Xw2Cdwv6ZXZ/hJO4+vwWzQanw6Ja/2C9k
-	9N6QmiwYBm1A62Fga9J1fsSvuICKlsNtlm9xWJ0teq3jLs93k5AdWMez9rKpzkwe9jJFwrL/0ev
-	Il7sXDokV7qGMO8O8TQIDh6Cxtlls45orzFlWqoaq1f6tT5MZ47FhtGP/GWCAK1sbKM0mJCVUyS
-	9TFHICAI849+ZiYIr+Kb56M0KzcypUlKS0+7Rx3J0OqHWj92SjTfLjaMiEO9vFWgP5gxfv2ZJzB
-	wjy+EkEYw0YZrjxezLJjk6vP2U8FTeFIGApnu8P7kg/dKDkR+Y9uJ+pS000fmlog0yis32qx1Rv
-	7OvOYV97YJxTs6quktVX4CUM/6bCmYCdvukhTl+4ytMBnDXimriWNhZwyK1mOSIEkjpVImScwqZ
-	hAcnIj9bSDc/NDSztmx/eoLZi9Si50ze0Y9sGlFc26w8DU7+l3wqXWciwy+w90PcHSJSvIa9mlP
-	mE/hMay8fg2LORTxJYcBs0ud8JxgVou6tesUiK/cSwsp07iyv8Vjg4fkiv89W9lun79fiZHR2IM
-	jWoteHGRch1rZ6eLDLTskmxwf8A==
-X-Received: by 2002:a05:600c:8b6d:b0:4bc:1e19:74d2 with SMTP id 5b1f17b1804b1-4bd9e0eaa05mr10032435e9.35.1797488318789;
-        Wed, 16 Dec 2026 22:18:38 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd999a7eb4sm31550205e9.1.2026.12.16.22.18.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 22:18:38 -0800 (PST)
-Message-ID: <c73f4e07-ccb2-4979-9950-dd829c46bd28@blackwall.org>
-Date: Thu, 17 Dec 2026 08:18:37 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=jabil.com header.i=@jabil.com header.a=rsa-sha256 header.s=selector1 header.b=h/4U3Gto
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=XTvF5VDRR602aUiH40V93Uu+owapUbM9ArnHkFriVzluz6+5hfufD2YSkEhYfZgyM2l+4rJqUZ4jY3+89csS/LmAm5OXwm9qTpEWR2YwrdsjbcQU6AxJHfi/XQ/pgOv8r4n9tQ0Gn3OnZU2pvtlQcDYHUyv+posNmD1z7rQbWmfi6U+S66/ADON9Okfe/nXZx7oQm3f8nuEXI5ytXx4lJWVAf+8R4gZ2VGOuX/MQPMjw8NGK11mppClMt0Che80y7fRLVyTwD3lEUQSnrVnrfLmHx6TthoPfRz57Q94DLOigx6CT5UMuzfLwvrdGtvFj3j7D6NE+FQFtU/AHJlSMzg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=hBmFKd/IjhQjeA+s1oIBFmsRjwYy8r3zh+Hyz7+/7Vg=;
+ b=k6FKlMLBzPQFV+FkW+6/feAHrG3Dt8L9Lx3aC/DWIN6iXCucHyA+vK+UIu1Kjitqj6G1W+yfWZtGkn8HFvhRd85qZBfy9gArXdyjwOdxZ4LkRAiy1hq+MtaBs3E/M3ccBHJTWssISr+1WMRAywI78j5D1lWu4zXLeRe3hqm+fkCpqLU0O7DwfFbchJUJOxRicUXYQg+uDfv+gBv2wJuAV0oitFqmofwMGXEZ2NAiHQPblLSEwh5eYf6mNBf0vtq+LSwARK4IIXgLWyIKN4aCOgYkWa5oXc9hKH91zsSsXOypv62L3+HppFmwoaNOppFO8JRVLX9df77fOuy2+2hL7g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=jabil.com; dmarc=pass action=none header.from=jabil.com;
+ dkim=pass header.d=jabil.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jabil.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=hBmFKd/IjhQjeA+s1oIBFmsRjwYy8r3zh+Hyz7+/7Vg=;
+ b=h/4U3Gtoq6pG6T1kSbu70GTwJzo6xT8hnKoPNiS/fSZkR6U3tv4JC2pFDaW3nbsIM/oP6JfjJTE4koAvoFSf5IgzQtDgF8bQsHsgXaQBPUUwDdmveKkMxEcP5I8kp20fgpK/hcHZD8ySEpCU4xiPbtRnK25VuQVLfKs4JsyNxmyg3mp55IJr9E1we1WZajYTrXRkIbLrpEv7DvRWLNuF3UDIZVQDzRLK0FrBlQyhUGaITDyQ/ePNTaTf6E50wD/Aa3IeX0ZnFWgPxHwJvpYfiSoQe/NQLNgO/W2vy/syuBblKxiwPYOWo0jVRAKvsrsUggQsM4p04K4z4tQ6b9qosA==
+Received: from DM8PR02MB8087.namprd02.prod.outlook.com (2603:10b6:8:1b::11) by
+ DS4PR02MB11307.namprd02.prod.outlook.com (2603:10b6:8:2fd::17) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.9; Thu, 17 Dec 2026 06:25:29 +0000
+Received: from DM8PR02MB8087.namprd02.prod.outlook.com
+ ([fe80::6e40:b3cf:7280:6497]) by DM8PR02MB8087.namprd02.prod.outlook.com
+ ([fe80::6e40:b3cf:7280:6497%4]) with mapi id 15.21.0709.014; Thu, 17 Dec 2026
+ 06:25:28 +0000
+From: Kenny Hsieh <kenny_hsieh@jabil.com>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"jk@codeconstruct.com.au" <jk@codeconstruct.com.au>,
+	"matt@codeconstruct.com.au" <matt@codeconstruct.com.au>,
+	"andi.shyti@kernel.org" <andi.shyti@kernel.org>, "peda@lysator.liu.se"
+	<peda@lysator.liu.se>, "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
+	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@kernel.org"
+	<edumazet@kernel.org>, "kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>, "willemb@google.com"
+	<willemb@google.com>, "linux-i2c@vger.kernel.org"
+	<linux-i2c@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net-next v6] mctp i2c: add sysfs control for mux child
+ netdevs
+Thread-Topic: [PATCH net-next v6] mctp i2c: add sysfs control for mux child
+ netdevs
+Thread-Index: AQHdjeBpefiZ9NR3eE+k0HRDA4et7LdgwpiA
+Date: Thu, 17 Dec 2026 06:25:28 +0000
+Message-ID:
+ <DM8PR02MB8087A258E80C775EBF4CDECE8E5D2@DM8PR02MB8087.namprd02.prod.outlook.com>
+References: <20261214043546.922299-1-kenny_hsieh@jabil.com>
+ <179748227951.3147.8957933541790310467@kernel.org>
+In-Reply-To: <179748227951.3147.8957933541790310467@kernel.org>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=jabil.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM8PR02MB8087:EE_|DS4PR02MB11307:EE_
+x-ms-office365-filtering-correlation-id: d70fb1c0-33ee-4709-9c1d-08df5c068b6e
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|18002099003|38070700021|22082099003|261026121527099003|261009223027099003|10067099003|56012099006|4143699003|11063799006;
+x-microsoft-antispam-message-info:
+ w8ZeuOBifjOYe53G64/ISH2l2Ej3KWzheh/tiHTmuYzEphJA7QvXE1vN+u0GpEMYWpSZ93QuiHuPmT08AvB71sN08dCK914WS8QcIsvlPZKD2oV5Q4DHkWyIMAw8EYMId8SKr18jyfM4F9IQUerpBiG5EU7+hOeI7QqMEbcVBHHJj5y47Yj0/C+61zq+Oz9Uq0ULdXFZ/Oq6XcE8bDv8DuQQAoHzlZ7R3uqkmQ4yqkfWF1BYtRZR+VzAOAX5FcF9v1Cdms8u6PjxutcA1sJlHXF9nzJAEvvxcZDE4ydOds99TGZCV4x8zXOY/GWP1gKkBUf/gz/jPn727xkqPWOrzXvnh8U8r377IPoRBxB5P7h0TvGC3VDOt8KISFAjX0xNTqDg9QAEoD46LuKPX2t9td1R8trAhgGVMleaUprf2cXYo4MX7xAr3Cox2SpZEQ/0ClrEg8mACPiEohFoJMoIvdAWqRayzgXTvHVbUQkS960gR59mtTkwvB6T/6Cv+s2gVRCPfyYaqFV69i3XkvTpaKHbN2z3+pxgJQiCIR5CM6Q3IdFuZ9MtGCWyniouRjG6q38tot1WCWopItdVBq49NYHN5ricKtDtkyyj4q4hpRyfr75CHr7Jq1PKQRfO08S/8pcNgO9KMsN3BBzdOeOwW5qvon8dRXGcEG31I7w5/wbFNgZevbflogX1Idymu8/J/PEBO10xIm9ZqQcGhrgEQjNlS2mxB7WHTx5391ZIZ+Y=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:zh-tw;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM8PR02MB8087.namprd02.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(38070700021)(22082099003)(261026121527099003)(261009223027099003)(10067099003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?SmxpRytnZyszVmFlLzBkTG1vZ1l2YmNKZGQzYmVZRlNmMkpudVJnVDhkcHRW?=
+ =?utf-8?B?MHdUN2xxMHVHZ091U2Z0b1pqU2hOODZlNlVmR2JlNEJPS1JXYUNlNTVtZUtw?=
+ =?utf-8?B?QnJwQjE1ZjhRTlRzbTU3OWgrV0IzUWJ2eTlNWGMxcmJ0dnhDY25RSExwTnNF?=
+ =?utf-8?B?SUVvWVQ2alhxR3Z3SFdxQUc1ekN2cnVXdGFlbnVnSXdmV0ZCNzh5aUxMTk5p?=
+ =?utf-8?B?ajVZL3d4azV4MUh2REsyTFM1d1VBK2prbGlyRnk2OGZrNkhra1NSaEMrc05S?=
+ =?utf-8?B?dWhNTlFuTjlCZlJKZ01xTjZ5WGxmNGRCcjViN2lUbUk3dkIxK3Z2c1ZYUFBO?=
+ =?utf-8?B?cW1LaGFtWGROemdDMFBDcGNlcFM5T1RHVFFIMllzYUo2cmJ5RVNkdXhHVzVU?=
+ =?utf-8?B?OFJCMDcxaFhZQnREbTY2N0FERWR4U2tnZmZxNnptL3dLQ2JxM1UyM05XU2oy?=
+ =?utf-8?B?S0hMUkwvakd0MVU4dzZncjUrNjFLck1QeHFVc1BpY1YvWWZCZkQxZEM0RGFi?=
+ =?utf-8?B?eExnRE0yRTlXMDRIZzNtMkZ0Nzl2N1FSL05xbHBVRXoyU3dLMFBvcnBCUkw3?=
+ =?utf-8?B?YUk4ejlsNWdKSnlVd1B2MThPR1B5bCtjQU9YRUdpTW5nYllxQ3J1eVZhVm5Y?=
+ =?utf-8?B?Zm5LV3pCRnVWUXk2a1lsZlE4Z1ZJQ25IZURjejdlb2FaMHhUQmJCbE9qUE9W?=
+ =?utf-8?B?eTVnREJoZmRGaEUvZlVMMkRpSmEvM0RLempUUnZRRVBxOXF4Nk5kS3VVZU80?=
+ =?utf-8?B?SEI5aTcvZFdGb2p5NXZMdE5YU25aSDRieWFJQ1gvckZ3elF1cDVoSFBNKzdB?=
+ =?utf-8?B?QnhzQ2hjT0pVZ1BQUldYeHFKL3FHMEpyaFJnMFNxcW94U0UyTjhCN0ppWktT?=
+ =?utf-8?B?bmxYVTJsZ3FIM2YzbzhHdW9hZTVtZGcxK3diQkdPUEJCRm1ydHZUdVhuWkJq?=
+ =?utf-8?B?OERYTTAvb0hZWG1DZWdqYThPMUl5ZjVqZzk2ZkV0bjA5MGhOaDdtdkIzOCta?=
+ =?utf-8?B?ZkpFU2RxY3FqNzVUcVF2QURTVE11WE9XdDRVWmY2SXBUVnRFVzhlcWRKaVMy?=
+ =?utf-8?B?OG0vNDI4NklwWnVNT1U0NVF5Y3Z0dEJTdDhINytqeTNvbXM4U2ZGVlQ2NFox?=
+ =?utf-8?B?Qys4bFNEV1NvY1ZVL29vUldoMkg2d0s0MkFsUHdLVjJLdjlqMmxoUW5GWDYr?=
+ =?utf-8?B?ZEJyQUFCaEJ5Q1Z1S09rOWFucHRxWWdubkxhS3lVTHhvbE9kRzlRS3E0ZWJz?=
+ =?utf-8?B?UFZwWkxsSC9iU0M5VVVlaS9kZ3FOdzZETElwa21WVVByT3l6dHJwSmZJVWxU?=
+ =?utf-8?B?cVh0QzFwYUpwMS9DcVpOWjFrbEU5cWwwci9mMTcrVmRSclVxTkQxMkNLWW5U?=
+ =?utf-8?B?ZlZKaHJFaTNOU1dFSkVXejVyZG9DYU8raWdlQmloWmVCL3lxY2w1TGNWYVN0?=
+ =?utf-8?B?cjFqWXRzUUFUNXQ4WW5WdGx4bDk5VUsrejVROSt0NlptcThmZTZaNStMejI1?=
+ =?utf-8?B?R2RZQ2k0Sjc5UmNYcGVDdWgwbFVLN3lzNklpYlVpOHdFNlo4cjlaRDYzdVRW?=
+ =?utf-8?B?dStMWkhXcUgzK2tqbWpGUVdiVW4vUnBvZlRjU0RlMG1qWlU3cDV1Z1RnSTVy?=
+ =?utf-8?B?YVF2L3YrRkN0SlowanJNZ1FXZFc0Qkp0N1BOODY3Q3pTdU5hMW01UWdqV1Yz?=
+ =?utf-8?B?Y3laT21UU3hDNUkvZUtPY1N6VWVGTFJKU3BsdW90RXZLbzBZRzF4Q0ZtNWdr?=
+ =?utf-8?B?UDB3K0dwZkxaaTIzMEp1M0tReVA1bnZadmJTL2VKU0J6dVVxTW5jVi9IMjFP?=
+ =?utf-8?B?d3lYRTJqMjFDcUdYMDBpY1NBU20yVVAweitEclZtZ0FBcUw0L1IzbkxTdStv?=
+ =?utf-8?B?Yi96b0NVeWhSdURaWFBScXJNbkRLaDM2MlJUMjhwaC9FcDR4eWFaWkxRTlVM?=
+ =?utf-8?B?QjVVRXdqRzhReGlJaE40dVY2RVdveWdFUTViTFYydlQ1cmh6M29TYy9haHpy?=
+ =?utf-8?B?RGszT2FxcUt1ZnA2SkNqZnFCTVBIeTJ0UFl0YllEWG5RSHNaTTZKVURNWEp6?=
+ =?utf-8?B?U09qR1JrelNUNk9pN0NFUFVGbnFETThUUitnZTkxem9SL0VhU1hSS1MrUDJy?=
+ =?utf-8?B?MGkyYk9HemMwU3VQSHpZcldibTZpb0lsc3laSFZzeU56d3VlVnB2WXhQd25n?=
+ =?utf-8?B?VkExdWw2a2RCd09GcC80WFh4aFhoRFVLR21jR3lRNHZpWkEzY2hVa0duOXli?=
+ =?utf-8?B?M0ZmL0RWYTBLWTFSWEVQQnVmeU5BRDl4cGdzbHpkZmZKMGhxVjdkNndxUTdX?=
+ =?utf-8?B?QXYzTlpxRkhsWDRaanlhN0t4dVVNNi9PdGVBOVppa0p5RDZMeE1FUT09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -90,254 +163,29 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v1 1/2] ipv6: fix IPv6 route being linked to an IPv4
- nexthop
-Content-Language: en-US, bg
-To: Ido Schimmel <idosch@nvidia.com>, Jiayuan Chen <jiayuan.chen@linux.dev>,
- kuniyu@google.com
-Cc: netdev@vger.kernel.org, dsahern@kernel.org,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
-References: <20261215074219.196856-1-jiayuan.chen@linux.dev>
- <20261216163112.GA2149125@shredder>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <20261216163112.GA2149125@shredder>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-OriginatorOrg: jabil.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DM8PR02MB8087.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d70fb1c0-33ee-4709-9c1d-08df5c068b6e
+X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 06:25:28.8395
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: bc876b21-f134-4c12-a265-8ed26b7f0f3b
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: ZsHY47uBzvDcVs8ai7yQzcAvxwYoQnmLTRcuW7WthpYwAZOlTTkYOhOIC7MlyMrb2MrCNlE6ZDZEOf+F+nmrZw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR02MB11307
 
-On 16/12/2026 18:31, Ido Schimmel wrote:
-> Thanks for the very clear description!
-> 
-> On Tue, Dec 15, 2026 at 03:42:14PM +0800, Jiayuan Chen wrote:
->> syzbot reported crashes which are consistent with this race [1] [2].
->>
->> Since RTM_NEWROUTE does not hold RTNL anymore, a nexthop can be replaced
->> with an IPv4 one after the route checked it and before the route is
->> linked to it:
->>
->>    CPU0 (RTM_NEWROUTE)                 CPU1 (RTM_NEWNEXTHOP, replace)
->>
->>    ip6_route_info_create_nh()
->>      fib6_check_nexthop(nh) // IPv6
->>      rt->nh = nh
->>                                        rtnl_net_lock()
->>                                        replace_nexthop()
->>                                          fib6_check_nh_list()
->>                                            // old->f6i_list is empty
->>                                          replace_nexthop_single()
->>                                            old->nh_info = newi // IPv4
->>                                        rtnl_net_unlock()
->>    fib6_add_rt2node_nh()
->>      spin_lock(&nh->lock)
->>      list_add(&rt->nh_list, &nh->f6i_list)
->>      spin_unlock(&nh->lock)
->>
->> The routes are linked either to the replaced nexthop or to the groups it
->> is a member of, and each of them has its own nh->lock, so there is no
->> single lock to hold from the f6i_list check to the nh_info update.
->>
->> Add a no_v6 flag to struct nexthop instead. fib6_check_nh_list() sets it
->> under nh->lock when no IPv6 route is linked and the new nexthop can't be
->> used by IPv6, and fib6_add_rt2node_nh() rejects the route when it is set.
->>
->> The flag is cleared once replace_nexthop() is done, so
->> fib6_add_rt2node_nh() also checks the nexthop again under nh->lock.
-> 
-> This adds more complexity to the nexthop object code for the sole
-> benefit of IPv6 (IPv4 and the nexthop code run under RTNL). I would like
-> to instead reinstate RTNL for IPv6 RTM_NEWROUTE messages that specify a
-> nexthop ID and avoid this complexity. Something like:
-> 
-> [a]
-> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-> --- a/net/ipv6/route.c
-> +++ b/net/ipv6/route.c
-> @@ -5693,6 +5693,7 @@ static int inet6_rtm_delroute(struct sk_buff *skb, struct nlmsghdr *nlh,
->   static int inet6_rtm_newroute(struct sk_buff *skb, struct nlmsghdr *nlh,
->   			      struct netlink_ext_ack *extack)
->   {
-> +	struct net *net = sock_net(skb->sk);
->   	struct fib6_config cfg;
->   	int err;
->   
-> @@ -5705,8 +5706,15 @@ static int inet6_rtm_newroute(struct sk_buff *skb, struct nlmsghdr *nlh,
->   
->   	if (cfg.fc_mp)
->   		return ip6_route_multipath_add(&cfg, extack);
-> -	else
-> +
-> +	if (!cfg.fc_nh_id)
->   		return ip6_route_add(&cfg, GFP_KERNEL, extack);
-> +
-> +	rtnl_net_lock(net);
-> +	err = ip6_route_add(&cfg, GFP_KERNEL, extack);
-> +	rtnl_net_unlock(net);
-> +
-> +	return err;
->   }
-> 
-> Nik, I vaguely remember that you mentioned a problem with nexthop
-> objects and IPv6. Is this it?
-> 
-
-Oh yes, that is one of the problems. IIRC there were multiple different
-scenarios that could lead to null ptr deref wrt the notifier. I recall
-2 fib del sequences that could also trigger null deref. ip6_route_info_create_nh
-had a race too because it reads nexthop twice.
-
-Unfortunately my fixes back then didn't get to upstream and I can't find them.
-But I fully support reinstating RTNL, there are probably more issues in there.
-
-I only found a partial work-in-progress change that I've tested back then [1] that
-deals with the route insertion race but I've lost the rest.
-
-I do prefer the rtnl solution though, it will close all these.
-
-Cheers,
-  Nik
-
-
-[1]
-diff --git a/include/net/nexthop.h b/include/net/nexthop.h
-index f86c115074d7..a69498279dfb 100644
---- a/include/net/nexthop.h
-+++ b/include/net/nexthop.h
-@@ -155,7 +155,8 @@ struct nexthop {
-         u8                      nh_flags;
-         bool                    is_group;
-         bool                    dead;
--       spinlock_t              lock;       /* protect dead and f6i_list */
-+       bool                    replacing;
-+       spinlock_t              lock;       /* protect dead, replacing and f6i_list */
-  
-         refcount_t              refcnt;
-         struct rcu_head         rcu;
-diff --git a/net/ipv4/nexthop.c b/net/ipv4/nexthop.c
-index a7c2b8dced4e..4a5e980d9749 100644
---- a/net/ipv4/nexthop.c
-+++ b/net/ipv4/nexthop.c
-@@ -1604,12 +1604,11 @@ static int fib6_check_nh_list(struct nexthop *old, struct nexthop *new,
-                               struct netlink_ext_ack *extack)
-  {
-         struct fib6_info *f6i;
-+       bool have_f6i;
-         int err = 0;
-  
--       if (list_empty(&old->f6i_list))
--               return 0;
--
-         spin_lock_bh(&old->lock);
-+       have_f6i = !list_empty(&old->f6i_list);
-         list_for_each_entry(f6i, &old->f6i_list, nh_list) {
-                 err = check_src_addr(&f6i->fib6_src.addr, extack);
-                 if (err)
-@@ -1617,7 +1616,7 @@ static int fib6_check_nh_list(struct nexthop *old, struct nexthop *new,
-         }
-         spin_unlock_bh(&old->lock);
-  
--       if (err)
-+       if (err || !have_f6i)
-                 return err;
-  
-         return fib6_check_nexthop(new, NULL, extack);
-@@ -2573,6 +2572,23 @@ static void nexthop_replace_notify(struct net *net, struct nexthop *nh,
-                 __nexthop_replace_notify(net, nhge->nh_parent, info);
-  }
-  
-+static void nexthop_replace_gate_one(struct nexthop *nh, bool replacing)
-+{
-+       spin_lock_bh(&nh->lock);
-+       nh->replacing = replacing;
-+       spin_unlock_bh(&nh->lock);
-+}
-+
-+static void nexthop_replace_gate(struct nexthop *old, bool replacing)
-+{
-+       struct nh_grp_entry *nhge;
-+
-+       nexthop_replace_gate_one(old, replacing);
-+
-+       list_for_each_entry(nhge, &old->grp_list, nh_list)
-+               nexthop_replace_gate_one(nhge->nh_parent, replacing);
-+}
-+
-  static int replace_nexthop(struct net *net, struct nexthop *old,
-                            struct nexthop *new, const struct nh_config *cfg,
-                            struct netlink_ext_ack *extack)
-@@ -2581,16 +2597,18 @@ static int replace_nexthop(struct net *net, struct nexthop *old,
-         struct nh_grp_entry *nhge;
-         int err;
-  
-+       nexthop_replace_gate(old, true);
-+
-         /* check that existing FIB entries are ok with the
-          * new nexthop definition
-          */
-         err = fib_check_nh_list(old, new, extack);
-         if (err)
--               return err;
-+               goto out;
-  
-         err = fib6_check_nh_list(old, new, extack);
-         if (err)
--               return err;
-+               goto out;
-  
-         if (!new->is_group) {
-                 struct nh_info *nhi = rtnl_dereference(new->nh_info);
-@@ -2605,16 +2623,17 @@ static int replace_nexthop(struct net *net, struct nexthop *old,
-                 if (new_is_reject &&
-                     nexthop_num_path(nhge->nh_parent) > 1) {
-                         NL_SET_ERR_MSG(extack, "Blackhole nexthop can not be a member of a group with more than one path");
--                       return -EINVAL;
-+                       err = -EINVAL;
-+                       goto out;
-                 }
-  
-                 err = fib_check_nh_list(nhge->nh_parent, new, extack);
-                 if (err)
--                       return err;
-+                       goto out;
-  
-                 err = fib6_check_nh_list(nhge->nh_parent, new, extack);
-                 if (err)
--                       return err;
-+                       goto out;
-         }
-  
-         if (old->is_group)
-@@ -2629,6 +2648,9 @@ static int replace_nexthop(struct net *net, struct nexthop *old,
-                 nexthop_put(new);
-         }
-  
-+out:
-+       nexthop_replace_gate(old, false);
-+
-         return err;
-  }
-  
-diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
-index 3e382ba1573e..0ddc8156097f 100644
---- a/net/ipv6/ip6_fib.c
-+++ b/net/ipv6/ip6_fib.c
-@@ -1368,8 +1368,16 @@ static int fib6_add_rt2node_nh(struct fib6_node *fn, struct fib6_info *rt,
-         if (rt->nh->dead) {
-                 NL_SET_ERR_MSG(extack, "Nexthop has been deleted");
-                 err = -EINVAL;
-+       } else if (rt->nh->replacing) {
-+               NL_SET_ERR_MSG(extack, "Nexthop is being replaced");
-+               err = -EAGAIN;
-         } else {
--               err = fib6_add_rt2node(fn, rt, info, extack, purge_list);
-+               rcu_read_lock();
-+               err = fib6_check_nexthop(rt->nh, NULL, extack);
-+               rcu_read_unlock();
-+               if (!err)
-+                       err = fib6_add_rt2node(fn, rt, info, extack,
-+                                              purge_list);
-                 if (!err)
-                         list_add(&rt->nh_list, &rt->nh->f6i_list);
-         }
-
+PiAtIFtNZWRpdW1dIEEgd3JpdGUgdG8gYWRkX21jdHBfY29udHJvbGxlciBjYW4gY3JlYXRlIGEg
+bmV0ZGV2IGZvciBhbg0KPiAgIGFkYXB0ZXIgdGhhdCBpcyBzdGlsbCBpbnNpZGUgZGV2aWNlX2Fk
+ZCgpIC4uLg0KDQpTYW1lIGFzIG9uIHY0IGFuZCB2NS4gVGhlIHByb2JlIHdhbGsgaGFzIHRoZSBz
+YW1lIHdpbmRvdywgYW5kIHRoZQ0KcHJvcGVyIGZpeCBiZWxvbmdzIGluIHRoZSBkcml2ZXIgY29y
+ZS4NCg0KPiAtIFtMb3ddIFRoZSBwYXRjaCBmaXhlcyByZWFsIGJ1Z3MgdGhhdCBwcmVkYXRlIGl0
+LCBidXQgaXQgaGFzIG5vIEZpeGVzOg0KPiAgIHRhZyBhbmQgaXMgYnVuZGxlZCBpbnRvIGEgbmV0
+LW5leHQgZmVhdHVyZS4NCg0KQW5zd2VyZWQgb24gdjQsIHRoZXkgc3RheSBpbiB0aGlzIHBhdGNo
+LiB2NyB3aWxsIGRlc2NyaWJlIHRoZSBpbml0IGFuZA0KZXhpdCByZW9yZGVyIGluIHRoZSBjb21t
+aXQgbWVzc2FnZS4NCg0KPiAtIFtMb3ddIFRoZSBuZXcgQUJJIGRvY3VtZW50IChEb2N1bWVudGF0
+aW9uL0FCSS90ZXN0aW5nL3N5c2ZzLQ0KPiAgIGJ1cy1pMmMtZGV2aWNlcy1tY3RwKSBzYXlzIC4u
+Lg0KDQpSaWdodCwgdGhlIGNoZWNrcyBhcmUgcGVyIGNvbnRyb2xsZXIuIEVhY2ggY29udHJvbGxl
+ciBoYXMgaXRzIG93bg0KYWRkcmVzcywgc28gb25lIG5ldGRldiBwZXIgY29udHJvbGxlciBhbmQg
+YnVzIGlzIGV4cGVjdGVkLiB2NyB3aWxsIHNheQ0KIm9uIHRoaXMgY29udHJvbGxlciIgaW4gdGhl
+IEFCSSBkb2MuDQoNCnB3LWJvdDogY3INCg==
