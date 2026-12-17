@@ -1,47 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797534905;
-	b=DMNq1ylHzBU2j5Zrp85tWNQr5umkHJaLutW6usZeKoywmklXmp2aDqHpfvGFQTPauwQK
-	 pi/kdlKXZvZU0ngoXvsqkJxtAb8rZEefa5AfCC0SLZxYHt2CSIxzYn4Ct7KWHj7qxKXWB
-	 XkvBOe1XgQBJQMVjH7ntKRSSVoAA2nc4CIJxUlgroI1btSEDSQW33NgFT78tVcTXhJV2l
-	 1Rf3q0YthTIAMiG3e+QHnsMd0q7UYZ160yJ68qeVAEhFcrYdwvhYa1qrPz2+bXwXVyeht
-	 vCQTJtwCBS+2strPe5GQRc+MnEI2HuKWHX085kTGW3FAM9I77lOBDJwk34uRQ/fziRw==
+	t=1797534949;
+	b=1xJo4FjV6S8f1cq9Y5C2UEI+b3ocdk0jgT6XBRAiKUJ/6iGjPzCf1GHQP/Ijr/9ddBGj
+	 SWp6O/5cz1eit4ArEqELyw89m+gXG8h/5dEBGXrVXO4WVubX0E8NjaiOXIX+6EHz/XH/S
+	 yu/NABcn6oh0KfONGsKnEZ0HLU+sZ4Rz+lb+8fyZQM8nHApZ7koTON9behTmCd+YW8quY
+	 Be8/8l1xEvGES07tUGZdfNDD80kQXWaXfFCB8oHmNjKZOQiT1/lcdN+C4iIg2k8Opr82T
+	 8gQHe+Ojk5rXE6syqW1FLCKMZUQ6pIBc1aYsoW3BcmJWLlJ2GfnlAv65S+MWPeJ3YGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797534905;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=hF/va7w5UG5HsbX1SbFsswf58KXSVrepXI7zl43vRrI=;
-	b=LD2syNZ6XIWcTp9UVyzuGhnvQLMpctv5YWPO+np56oHGxwWXRne3MPu1TEJlabfAEo2K
-	 YFEw22ysuLgVfLs7FWsicRQvz7gHR8Emsz4dfJyLe4vmJmImvyHqJiTK7RmP4Lv2922Q1
-	 VxVfrj40LkqluJddsfgHY5FEHdd5SYHpMHNK/ZTVp02z2cavieC0Q+pzuxiWUITF+55p3
-	 Wudi4mV5smYLfrcJjVAlXu6c1+jz94Q635Z0xSfr64Zxgud0P0vVhpRHpjhQ5rtZaQ5u4
-	 zTbSgjJ8m3P3InMG5FAlX1KQbPY/noZd7rDKYDcwF25x1SVFmhlI2FoWPipdHHL8lsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534949;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=5xusT2TMdK/BClrAwNAslwMXXXpO1HXGugDltlNxEu8=;
+	b=0moqSsHIvV/r9S6k58q9lnNq1pv0r8OGMaEpsE0txPrbde91lzOQOYFWGeC34pZn35GE
+	 AetHYMs33dXUeZipa00zSKqDVG9utsKl73Qt441eQ4ocVNrGfVaE5AVHlz1ZVfjHMZ/bO
+	 5zuNgC/AgNvzzZgv8k/MC68PeLBgoFzRkLjLTBqQdVUZg/8SYFepMYsH+uqDDGV2J4YU/
+	 RTeCfffl+etL57vy2/SnN/Cef1QcgIg5ha6aQkB/7gzOzcAGLQci3aSxaPXkle1Swx3FU
+	 qHQDlBcggPwS1KVDmHA6Yh5yRJdbjcpHnVYt7Y2ZUIgWGTylZRZPnKGISs16CY9xa/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YmipJ4LM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=networkplumber.org;
+	spf=pass smtp.mailfrom=networkplumber.org;
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qvtb9ALG;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6334F606A6A0;
-	Thu, 17 Dec 2026 19:15:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B50DF606A695
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 19:15:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B50DF606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YmipJ4LM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F02AD1F000D9;
-	Thu, 17 Dec 2026 19:15:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797534905;
-	bh=hF/va7w5UG5HsbX1SbFsswf58KXSVrepXI7zl43vRrI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=YmipJ4LMnuH/Jxy6DTrQpXE/+D160uotQm60obC1GyJQP1kiKWXZ4wh5SN9etirOC
-	 CsL0U67hPGnZVW/5MXG0lfch+gHs1o/fT5732bSvrIkoR+ZMAy93hffqVll3eYoZUE
-	 HROhyv8e51lAXxtGzuKQ4+gWYG1eI4YW6GLbIyS/IAaIhmB0rXroeEE/0/piSdvILB
-	 yCQ82MD0XAGyzWZxxwWqlRqBJ//slMo7jHewW/qfhcOgAhGZJ4krkhUbhFu+s236M/
-	 6VnscSskLXSIwhbAUtTAdh/6Q+L3hsXK0bht1h/au5UI8yGuf1eXf0SrVDXx8wDwoq
-	 ni/euRIA+EQNw==
-Message-ID: <cffd03c3-db53-4b49-ad79-1f47217c8036@kernel.org>
-Date: Thu, 17 Dec 2026 20:15:00 +0100
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qvtb9ALG
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f53ed6a424so7519725ad.2
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 11:15:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797534937; x=1798139737; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5xusT2TMdK/BClrAwNAslwMXXXpO1HXGugDltlNxEu8=;
+        b=qvtb9ALG0dXKfXQnL6eqIABSddXs7/r6OZytbxNUFAYq33vtF0FiLkzzSL8ucCSWL/
+         UBTIQ+YkrInpIATeqYSov0naPDq53e5bYqBfP1eKrXknTAwbs2KBdcH3qyupUHFK6uvv
+         PRWH2uO0SkcZLQIep7Ic8LzRUWFZcFFIH1/yn69VsZVydtCnsJ5/VYObsOeavNBlblVm
+         1+RYLADxIQ7TIde6n7wEdZaVwlV0V/Y86LM1Mbhv82jv3YW2O7Y4Z4NeaF5ASEqg4p82
+         K3iQ38VzyMhfADf05cSFfM2yG9d2QuHjJXK3MhZT8iP1807jaiz+i8h0v0L+vqG75Dki
+         8IrA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797534937; x=1798139737;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5xusT2TMdK/BClrAwNAslwMXXXpO1HXGugDltlNxEu8=;
+        b=twOQCsVT+bl0WsBh2JBlgLqKRz4nddhtQlaJnhOSwQRat7lIwiHLp0lcNyBxLOlBWu
+         ydjYN5oTPOAlSn4dGDr6yLh0Frp+355Jiy067RKMNGZA+Z+oO/hKx07jWFALlGQhsoct
+         uZj8clSFwn8um2Dw0kQG/0boGPH84nVSFol5M0rlCV5Sks4fatwiIKJXfGBP19YEgG6L
+         WHu0glShDJTYrCF8TlrXHJoIWsd3OY6jRshv9evNzpOhDoDyJu+1OnXX1mReC91Lm+AB
+         /o88NXvGpyRKyDpAWl/7wtaJcA7DQeLOYaamix9mT762NA2YMB2cr7CgEI2UdCuDdNet
+         XnwA==
+X-Gm-Message-State: AB4q+uGXJKLGNcjE7HwiMG9YXIEdo0I8W5TuPWMuHoI22heA5W0KQ46X
+	srzWe5H+38vD3d+BI665q9OVBSHmgXQe8MRtDOHABeawGC/Z5BaOLkq8YJZw0tFxx5d1K9yhnei
+	NQbiPO5g=
+X-Gm-Gg: AZFdTZcmoHI8GpW9mF+p+LiSv6i51TqQlfOI0bdz1MdD5TD88NHbYHCMtSOnpdsN26l
+	SSDeDgSg+x1oPT3JbMyoN5uyMrIUWqFLQzl3NflDJYCNiXyzWrjz+1srZxF9VI5qFud7CDWuXGy
+	gUMGCwnt7k20+9HZH12RJOpSGnN5JxiRo69LuIzH6umFN6ZsWVTVEPka4+PyNh33Dg1X1OyXOUi
+	gg6r8/L0B6sEHy1jh3fMd/olm2/ZW/z87ENH6QmxidFdGVjV6pIpMGvXeUSDZmNQFeyZqwqX5t0
+	7J1P4TbB3/oOGJixcViAILTdg1XWNm8oCcV/4944xNx83IU5YY1sst3IRw8plgZD9Q8B7m2vi9n
+	Q0deBqHe/QNoCIqUkYPDwY1FC5wXPcnGtJo9j65Nbaq2UalFEU+gjCG5vHVPS/Mmcx3p9UuQ7Av
+	czjKV4H0ePg58jLpJFYWJUoQ7Iu0qIb4zqXTxrwruYHxFsICjSyRtLQ2p0U1rRgjQ1nfgbA8g0x
+	EzQpT4WzCMPETls+esg/NNxglgDCkQZvITEA5fmC4wybT79ZO3u/vo8txpRxYuyOtgx95Xr//m5
+	GrrRK/FOCWQwbwcvNZvUSwrcomxul25CJPVn+ncjHkRx9EpqarosVLE3X7XiyViuGonROONRE3M
+	MxGE9v7DQpGcgIA==
+X-Received: by 2002:a17:903:94c:b0:2f5:3a4b:e040 with SMTP id d9443c01a7336-2f548cc8b9fmr22030115ad.58.1797534937022;
+        Thu, 17 Dec 2026 11:15:37 -0800 (PST)
+Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509ba0d91sm83011715ad.53.2026.12.17.11.15.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 11:15:36 -0800 (PST)
+From: Stephen Hemminger <stephen@networkplumber.org>
+To: netdev@vger.kernel.org
+Cc: dsahern@kernel.org,
+	jhs@mojatatu.com,
+	Stephen Hemminger <stephen@networkplumber.org>
+Subject: [PATCH iproute2-next] tc: end show records with a real newline
+Date: Thu, 17 Dec 2026 11:15:28 -0800
+Message-ID: <20261217191528.533547-1-stephen@networkplumber.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,126 +95,114 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next 00/13] mptcp: misc non-urgent fixes for v7.5
-Content-Language: fr
-To: netdev@vger.kernel.org
-Cc: Geliang Tang <geliang@kernel.org>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Florian Westphal <fw@strlen.de>, mptcp@lists.linux.dev,
- Josef Bacik <josef@toxicpanda.com>, Shuah Khan <shuah@kernel.org>,
- linux-kselftest@vger.kernel.org, Lin Lei <llleigoing@gmail.com>,
- Zqiang <qiang.zhang@linux.dev>, Mat Martineau <martineau@kernel.org>
-References: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hello,
+print_nl() emits _SL_, which in oneline mode is the backslash marking
+where a separator newline would go.  Using it to end a record leaves a
+trailing backslash and no newline at all:
 
-On 14/12/2026 19:47, Matthieu Baerts (NGI0) wrote:
-> Here are some unrelated fixes, for issues mostly found by code
-> inspection or during reviews. They are not urgent, and can be backported
-> if it is easy to do so:
-> 
-> - Patch 1: clear the error of the previous connection on connect(), as
->   TCP does, not to report it for the new one. A fix for v5.17.
-> 
-> - Patch 2: clear DEFER_CONNECT on disconnect, as TCP does, not to try to
->   connect again at the next write(). A fix for v6.1.
-> 
-> - Patch 3: no longer send a reset when disconnecting in SYN_SENT: TCP
->   does not send one either. A fix for a fix introduced in v6.18 and
->   backported to v6.1.
-> 
-> - Patch 4: when sendto(MSG_FASTOPEN) fails, do not close a listener, nor
->   drop the data still to be read on a closed connection. A fix for a fix
->   introduced in v6.2 and backported to v6.1.
-> 
-> - Patch 5: do not copy the fastopening flag from a listener to a new
->   socket: its disconnect could be refused. A fix for a fix introduced in
->   v6.2 and backported to v6.1.
-> 
-> - Patch 6: when listen() is called again on a listener, do not count it
->   twice, nor send a second creation event. A fix for v6.2.
-> 
-> - Patch 7: do not charge the memory of a subflow twice to the memory
->   cgroup when it joins during accept(). A fix for v6.19.
-> 
-> - Patches 8-9: do not count the endpoint of the initial subflow as used
->   each time it is re-added with the signal and subflow flags: new
->   endpoints were no longer used after a while. A fix, with a test, for a
->   fix introduced in v6.11 and backported to v6.1.
-> 
-> - Patch 10: add missing memory barriers when a DATA_FIN is received, not
->   to delay its processing on weakly-ordered architectures. A fix for
->   v5.9.
-> 
-> - Patch 11: do not count the data read with MSG_PEEK in the receive
->   buffer autotuning: reading the same data several times was growing
->   this buffer, up to its limit. Found when investigating another issue
->   with this autotuning. A fix for a fix introduced in v6.12 and
->   backported to v6.1.
-> 
-> - Patch 12: do not count the DATA_FIN in SIOCINQ: TCP does not count the
->   FIN either. A fix for v5.17.
-> 
-> - Patch 13: with TCP_CM_INQ, only count the end of the stream after a
->   DATA_FIN or a FIN, as TCP does, e.g. no longer after a reset.
+  $ tc -o qdisc show dev lo
+  qdisc noqueue 0: root refcnt 2 \
 
-TL;DR regarding the AI reviews: pointing at pre-existing issues (some of
-them were already fixed, the rest is fixed on my side) so no new version
-expected from my side.
+Move the separator to the head of each optional block and terminate the
+record with a literal newline, as ip does.
 
-Cheers,
-Matt
+Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
+---
+ tc/tc_class.c  | 6 +++---
+ tc/tc_filter.c | 5 ++---
+ tc/tc_qdisc.c  | 9 ++++-----
+ 3 files changed, 9 insertions(+), 11 deletions(-)
+
+diff --git a/tc/tc_class.c b/tc/tc_class.c
+index 6f032147..5c4c2f23 100644
+--- a/tc/tc_class.c
++++ b/tc/tc_class.c
+@@ -368,21 +368,21 @@ int print_class(struct nlmsghdr *n, void *arg)
+ 		else
+ 			fprintf(stderr, "[cannot parse class parameters]");
+ 	}
+-	print_nl();
+ 	if (show_stats) {
+ 		struct rtattr *xstats = NULL;
+ 		open_json_object("stats");
+ 		if (tb[TCA_STATS] || tb[TCA_STATS2]) {
++			print_nl();
+ 			print_tcstats_attr(fp, tb, " ", &xstats);
+-			print_string(PRINT_FP, NULL, "\n", NULL);
+ 		}
+ 		if (q && (xstats || tb[TCA_XSTATS]) && q->print_xstats) {
++			print_nl();
+ 			q->print_xstats(q, fp, xstats ? : tb[TCA_XSTATS]);
+-			print_string(PRINT_FP, NULL, "\n", NULL);
+ 		}
+ 		close_json_object();
+ 	}
+ 	close_json_object();
++	print_string(PRINT_FP, NULL, "\n", NULL);
+ 	return 0;
+ }
+ 
+diff --git a/tc/tc_filter.c b/tc/tc_filter.c
+index a67288e4..ac580cd2 100644
+--- a/tc/tc_filter.c
++++ b/tc/tc_filter.c
+@@ -366,15 +366,14 @@ int print_filter(struct nlmsghdr *n, void *arg)
+ 			close_json_object();
+ 		}
+ 	}
+-	print_nl();
+-
+ 	if (show_stats && (tb[TCA_STATS] || tb[TCA_STATS2])) {
+-		print_tcstats_attr(fp, tb, " ", NULL);
+ 		print_nl();
++		print_tcstats_attr(fp, tb, " ", NULL);
+ 	}
+ 
+ 	print_ext_msg(tb);
+ 	close_json_object();
++	print_string(PRINT_FP, NULL, "\n", NULL);
+ 	return 0;
+ }
+ 
+diff --git a/tc/tc_qdisc.c b/tc/tc_qdisc.c
+index 18818fbf..45361622 100644
+--- a/tc/tc_qdisc.c
++++ b/tc/tc_qdisc.c
+@@ -320,29 +320,28 @@ int print_qdisc(struct nlmsghdr *n, void *arg)
+ 	}
+ 	close_json_object();
+ 
+-	print_nl();
+-
+ 	if (show_details && tb[TCA_STAB]) {
+-		print_size_table(tb[TCA_STAB]);
+ 		print_nl();
++		print_size_table(tb[TCA_STAB]);
+ 	}
+ 
+ 	if (show_stats) {
+ 		struct rtattr *xstats = NULL;
+ 
+ 		if (tb[TCA_STATS] || tb[TCA_STATS2] || tb[TCA_XSTATS]) {
+-			print_tcstats_attr(fp, tb, " ", &xstats);
+ 			print_nl();
++			print_tcstats_attr(fp, tb, " ", &xstats);
+ 		}
+ 
+ 		if (q && xstats && q->print_xstats) {
+-			q->print_xstats(q, fp, xstats);
+ 			print_nl();
++			q->print_xstats(q, fp, xstats);
+ 		}
+ 	}
+ 
+ 	print_ext_msg(tb);
+ 	close_json_object();
++	print_string(PRINT_FP, NULL, "\n", NULL);
+ 	return 0;
+ }
+ 
 -- 
-Sponsored by the NGI0 Core fund.
+2.53.0
 
