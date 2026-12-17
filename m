@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797487211;
-	b=gy0Rfo2XrsRwkaEjSj/KrTMXDJr8jsZhOpcZFyFA4oUBpTuSJrKPJQxYsjqZGQS3y0fp
-	 wpv3JWgLk/tl0hMFIXHPLxHYh6s9VJD7FTbrd56lJjKp8/cSTkoH31QaWW1askxrvkbzZ
-	 Hs3PI0AN7GOoIq05lRWFW6l35RxYwIOv1PPSC6RRzBdqxyeItZgAo4mi8CF2U0p8H2a93
-	 V6cW/KJIwV50RSs4d2Gv49RFaGd6cUumWvLv0LS5DOJ4bgG6uol0AJ/YXAAm14q9GQQ2/
-	 tgC7/t4fRFipRNJv2jx+1cQ/augp/tYbRdNmo1fDbQdgJI9wHQJ/24HhxUsuMj/w/9Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797487211;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
-	 Received:In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=UTh/Q1oJh4SMbhM81n84Fw0657Ni/yNbTNy46pTQH0Y=;
-	b=GaLyLRbEeTk7G65QYD7nqi/nEbz3yOlq7LHrLrt8cb+xBtoWrK5zJGgAemBs/KoJFoiD
-	 pDy7OrmUdIpzba/+Wnt5uLwAt+ezvDTIUZ1o/yO6d47Ktl+uPaHtHxkZufhzSKCWHFByD
-	 dheD4QSraJegDhQ75varJcgdkGt/iohfpWxugGWzZVmNsPAVARY9t9jNMJniDQOfbXTNd
-	 BtSZ9Y5ZnNCzcYyJZv1q/jDUSpzA6R9XsAr40/bBDGa/ZyXNSRajCFIkMpbDe53T1lDH2
-	 MFMdToRuM2wxlU6qJV02DF5Yraej4ms2zfOpzMEcsx4+x1H1sUR0WXAz/RW26KJCGTA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=certik.com;
-	spf=pass smtp.mailfrom=certik.com;
-	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=CsKGlrJW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797487279;
+	b=QtIFxXw7e/C/tTXtDGlfOPodjpnxuhXvVdCJjIEKw9dLrj6pzJZgrWmka3XttE1Tpk/0
+	 Pgby9ZhB3a9ntPpa5SHjYy6CiuJgQ3JqdRibq9GOjdiAIAuY7dwCaaxt80GrPXGe26PBl
+	 ZHk78DdiqIFrsIwu95UKOcSEm1TY2KVPZ7CQBcX5mufW8M07KXudmLUodS8nv8DXk5CMA
+	 B2UOctzPK3Xz/fxaSVI0ZcE+4UzrmQqMrMw/cRTEzAo6Ofq4mFc1p05gMBOOky4Qfu3Gd
+	 d94iGxM0uhhkLpPkzEeriHIKjd4u0D68xX1XEdfSZw2RQiBAT9bX3snTIbcIhvkHKAw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797487279;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=2k9ym8ZNiXN16cW/2rUMnObVZk1WZIJqexkLcMujpxA=;
+	b=j9AvX/yCLJ5Of0YLH/vdk5KVwRWcwDE7+RakcAkkKeMMfcL20vzwvVNVi7zPM8sfR/+2
+	 OmbcZ5BHDMqiwoZ9qjzyFHX0e+9YeH38NbAkU8qrtvpySv4lGV23vcHosb9va4qMPr+KV
+	 8X1XepqmUJ1fXqCKigs/KsaO0VW+Mqlpokp4CnOg5qjqDbalFkpF1SRVnTkG8dqWmFibJ
+	 UKf5sEdivgueBAn75CdroX9/4CfmQsKkPOifTP1yfahjsXzXNTHHs9v952aByoLBa4upp
+	 0i4Pk6WyaQn8/80bm1rV0a8C7EYVBgYaaqzgy+mwFJ+h646Ut5uJdC58aHyUzu7/9Yg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvY9UaYF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A30C9606A324
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 06:00:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A30C9606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 431F4606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 06:01:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=CsKGlrJW
-Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-67da69e7c31so328087d50.3
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 22:00:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797487210; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qR6jUqjoKnECmcB7pqL1wyp+HkixJm8Kl9nhoQepLuqZ6fxJS/w/1FJ5Secspoie51
-         eumizCErwrnv9/QUtBVURqScKCgpNbQQ0ybq6ee5X2oUJvZ4CXV/sQdFcLjav8GwN6Xu
-         /ePwNeg7BO8amD341F7TLK6k5nU/tbkXtEWDWbAYAhLu4P6xxZtoIbFhp4uiF3lBFi0V
-         xsLxlQJMrDc7ZXlVwMD4yfx0MqTM0dml03wNhmJoUJ3fSuL0Y1/aXAvRjMV8ARwGDgtF
-         Xcr5zyxtbIBOaxMQL0rslCzMeCBnRP8FcPJw50LpK8Rd7sdRL2rZk5nc9+j3TcdfT7j4
-         zoDQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=UTh/Q1oJh4SMbhM81n84Fw0657Ni/yNbTNy46pTQH0Y=;
-        fh=CnSeEqGLji/uJeHWPNHvYcgw+TKGM/h7HmVlCluWubo=;
-        b=G64TZAX7Q6b4A8ja3z6NXwC96Yv06hJPXCuOfLjE2Cdw/S3eI1xGPFy2JmMKdHaKDI
-         a2G54qEfjg8qj/d3h/AfukdJlhn9QzpDzRLk76Kpypc1BUH9SezVyiwZKL/LvkX+ppT+
-         0u0MmptBqAsJRCb/SW6BuTq7ub+95gR1VDMTjGKN5MSX8kMp0VykeKV5xwDinBnA5/5X
-         mP6fVU/oQ7k+IxOR6eucTMsr2RiXWDvpQyDZao6E7Tsz94sKbppzHhO+9paMws9wt8El
-         ewsQBRECQgkbuz80PdD0x8kZC2e2Df6em5iKCOlHxzOjZ1UWclDtkuW6L/xCdgCXLGys
-         3NZg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=certik.com; s=google; t=1797487210; x=1798092010; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=UTh/Q1oJh4SMbhM81n84Fw0657Ni/yNbTNy46pTQH0Y=;
-        b=CsKGlrJWIcmEg2xHu7OSTTWaxoVSUih6ABQLYu8Suy8N+NlxFNYrAmVI2DPt3ZN3m8
-         9JH6KXEkhzK4fOvQOHhRNrFdLLdT6K0azgTUHrsO7HzIROhAA4Cd8vLQDLgzpkXpmljS
-         FDfO3wzkwThPXm/7S9jBolkB588F3A5lIvOt0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797487210; x=1798092010;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=UTh/Q1oJh4SMbhM81n84Fw0657Ni/yNbTNy46pTQH0Y=;
-        b=nSYS+Lv+8CHh4ZYUA4yEM1CFhz0EVFrfjLwus5gkMbckMcFApqABypEf/umC7pSfl8
-         FzBlFwpnwnnV1Rpc7OWz8fjKYHGUBLpPUjx+1dYINuiJZysTvqBqKlrMcge7gwxvso6e
-         InuFszp5FRIUUjKhzKveW/gj6+uYfb1mZuMh/0C5PWMI7uZvQ3IYFZjQJUUHSgi/rtDk
-         NR4f/gAUAePOB0t1zW9qdnzEpl4f6xKFM8wHLT4WssDKFL5dzQytqcLUJGnexqD1Bxwn
-         3mmS1tQySz950X+1UP7Jyo6jc7/EeIeJXPDROKKvqSASEzh3xB2nEq6HImHL5ARyMHcU
-         3LFw==
-X-Gm-Message-State: AB4q+uFK9ais6/RQ3V8UkdtkSp3vtiqqhacEOAZwyXKWQRXVwqkHHrtj
-	Yv93maLc/aV+f+P6lxHWsdMozYPwWTNBW7Xerh8lIzWTpshFU8nvi6E+X0ST6x5GVZAtILu4AtS
-	7LY2SZ0jR/xom/blBJ+w4fAOAwhTah9IOsfc/RqUADQ==
-X-Gm-Gg: AZFdTZf8Tp/eyoI9/MvoJb6BZhxBVzoFo7tNXHfBRDpDnDZrN1naM9iuecEZf8TN6v7
-	ebIRYaV3Uq+oljDpvNcbJ9JVjQC5slJlqjnmK7ObJ3wR3tprzVnL7phg78TDP3E8hg9xd/+Kwtg
-	CGYbDxVnqp7zER7UDL42ThU3aEF+LdfdJHLDSdbH0bN3kYRRKiXDamYu7Nlsi6m0BDKOZfYhzCx
-	z3kwaf/3z/6X4+RIwMh9hWNRaEgtgNHHKIORaf8ddPuSvU3P/UUmA6bvboYk5fr4i5YhlcASP6v
-	/oLiO2BpHzAYEEmOCkQWPM0O/Fz3TI12Kqp9cqkRQpqwTkpimohc+3rUh+wOaew1RDjTx8ITF4D
-	WZqyTAJNOc/OqQBha2wTVa5pTp+NZIvMJF/qkb8HCXWGncoe85DsfzfKiQEZh4nAt3AMRI7isZM
-	wOc2pyLL3xgcyfgFBBa1aH0pYt7UVD/uJOsMgDnPGvJ04EZfWidCMM1OVwedUAG3q9F3KtrmKZJ
-	/JaEYiOBGKdTcxLFHwtiC+xr0TwF4flHJLgX5kL6wwMWyObsmxS+NwSjQ==
-X-Received: by 2002:a05:690e:1181:b0:67c:2752:e528 with SMTP id
- 956f58d0204a3-680bd4b4c1bmr280108d50.63.1797487209698; Wed, 16 Dec 2026
- 22:00:09 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Thu, 17 Dec 2026 01:00:09 -0500
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 16 Dec 2026 21:59:55 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvY9UaYF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72C161F00936;
+	Thu, 17 Dec 2026 06:01:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797487278;
+	bh=2k9ym8ZNiXN16cW/2rUMnObVZk1WZIJqexkLcMujpxA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=OvY9UaYFcd8uBTwpUMdc0XdF8TgmyroMLYJnE5SE3GDP5bETSp6HwuzfSviXuqLiS
+	 ZhcSAnbUJoqkqHR4wRg3kPSfuOSWEukBNFRry/nuvBGjxlBqsp0ClSdw2PzN0j+bkf
+	 MMpLpOlaOaxpv02vHorMb4lzqs/HsCj7C/THvyZY2GrPHn+zQNcqBA0ESzkeO2cZdw
+	 WmLxQ0w0jh8u8eWlVmZ0yo+gRpZGOLSUSx+prTzGRuBW5SskW+yORWXXtUzTz4i7KR
+	 3TCqsAutdv2arnI/sSjJO6sLRCBTLW217/FwX3zSGNlmyrsYrUkIMB/jx3rxzOzgkk
+	 vnjIUhNgni3Dg==
+Subject: Re: [PATCH net-next v2] net: ibm: emac: use page_pool for RX buffers
+From: netdev-bot+sashiko@kernel.org
+To: rosenp@gmail.com
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Date: Thu, 17 Dec 2026 06:01:18 +0000
+Message-ID: <179748727801.3147.9897583384515922589@kernel.org>
+In-Reply-To: <20261213054212.3226004-1-rosenp@gmail.com>
+References: <20261213054212.3226004-1-rosenp@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,32 +61,141 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Wed, 16 Dec 2026 21:59:31 -0800
-In-Reply-To: <20261217030554.760758-1-willemb@google.com>
-References: <20261211-gro-tc-meta-v2-1-f658c62d6606@certik.com> <20261217030554.760758-1-willemb@google.com>
-From: Dickson Wu <dickson.wu@certik.com>
-Date: Thu, 17 Dec 2026 01:00:09 -0500
-X-Gm-Features: Aa3M54oA8M7gSYFGJidQ7t5CNOcMDUyRNK2jx-4IqtAUn6lkQWXMF2kCnBwmTaM
-Message-ID: <CAFaZ9eq3nN7OTseVHoBBXtH-PB57_sDof6tbAC3k_ihOA7Vi9w@mail.gmail.com>
-Subject: Re: [PATCH net v2] net: gro: preserve TC CT and MRU metadata
-To: willemb@google.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, jhs@mojatatu.com, 
-	jiri@resnulli.us
-Content-Type: text/plain; charset="UTF-8"
 
-On Thu, 17 Dec 2026 03:05:54 +0000, Willem de Bruijn wrote:
-> This patch introduces new kernel-doc warnings, which causes the NIPA
-> kdoc gate check to fail and blocks the remaining CI tests from running.
-> Please fix them (check locally with "./scripts/kernel-doc -Wall -none
-> <files>" or see "New warnings added:" at the end of the log below) and
-> resend as v3.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Thanks Willem, sorry about that. v3 adds the missing tc_ct_valid
-kernel-doc entry and nothing else changes in the code:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-https://lore.kernel.org/r/20261217-gro-tc-meta-v3-1-de274b6c1a26@certik.com
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Best,
-Dickson
+- [Medium] RX skbs report a truesize smaller than the memory they
+  actually hold.
+- [Low] emac_rx_sg_append() runs in NAPI (softirq) context and now reads
+  `dev->ndev->mtu` with a plain load (core.c:1781-1782) to decide…
+
+--
+
+net: ibm: emac: use page_pool for RX buffers
+
+This commit switches the EMAC RX ring from preallocated skbs to page_pool
+buffers. Skbs are now built with napi_build_skb() once a frame arrives.
+Frames spanning several BDs get the following buffers attached as page
+fragments, and the shared MAL NAPI instance is stopped around pool
+destruction and RX ring reallocation.
+
+> diff --git a/drivers/net/ethernet/ibm/emac/core.c b/drivers/net/ethernet/ibm/emac/core.c
+> index 1b95b4d5deff5..9c058dcfeacbc 100644
+> --- a/drivers/net/ethernet/ibm/emac/core.c
+> +++ b/drivers/net/ethernet/ibm/emac/core.c
+
+[ ... ]
+
+> @@ -1020,10 +1021,30 @@ static int emac_set_mac_address(struct net_device *ndev, void *sa)
+>  	return 0;
+>  }
+>  
+> +static void *emac_alloc_rx_buf(struct emac_instance *dev, unsigned int size,
+> +			       gfp_t gfp)
+> +{
+> +	return page_pool_alloc_va(dev->rx_pool, &size, gfp);
+> +}
+
+[Severity: Medium]
+Is the size that page_pool_alloc_va() writes back lost here? size is
+passed by value. When page_pool_alloc_netmem() enlarges *size for the last
+fragment in a page (to max_size - *offset, so truesize is not
+underestimated), the caller never sees the new value.
+
+Both consumers then report dev->rx_buf_size as the buffer truesize:
+
+emac_build_rx_skb():
+    skb = napi_build_skb(dev->rx_buf[slot], dev->rx_buf_size);
+
+emac_rx_sg_append():
+    skb_add_rx_frag(skb, skb_shinfo(skb)->nr_frags,
+                    virt_to_page(buf),
+                    offset_in_page(buf) + EMAC_RX_HEADROOM,
+                    len, dev->rx_buf_size);
+
+With 4K pages and MTU 1500, rx_buf_size is about 1.8K, so two buffers share
+a page. The second one actually owns about 2.2K but is charged about 1.8K.
+
+emac_resize_rx_ring() also has two cases where the ring holds buffers
+larger than dev->rx_buf_size. On an MTU decrease the reallocation is
+skipped, but the size is still lowered:
+
+    if (rx_buf_size <= dev->rx_buf_size)
+        goto skip;
+    ...
+    dev->rx_buf_size = rx_buf_size;
+
+So the older, larger buffers (often whole pages) stay in the ring and are
+reported with the new, smaller size.
+
+The second case is an MTU increase where allocation fails partway. The loop
+breaks and jumps to oom. The slots already refilled then hold larger
+buffers, and dev->rx_buf_size keeps the old, smaller value.
+
+The driver doesn't record the allocated size per slot. Can these skbs
+under-report truesize, so that sockets and GRO pin more memory than
+sk_rcvbuf accounting sees? The previous netdev_alloc_skb_ip_align() path
+gave an accurate truesize.
+
+> +
+> +static void emac_prepare_rx_buf(struct emac_instance *dev, int slot, void *va)
+
+[ ... ]
+
+> @@ -1717,23 +1739,69 @@ static inline void emac_rx_csum(struct emac_instance *dev,
+
+[ ... ]
+
+>  static inline int emac_rx_sg_append(struct emac_instance *dev, int slot)
+>  {
+> -	if (likely(dev->rx_sg_skb != NULL)) {
+> +	struct sk_buff *skb = dev->rx_sg_skb;
+> +
+> +	if (likely(skb)) {
+>  		int len = dev->rx_desc[slot].data_len;
+> -		int tot_len = dev->rx_sg_skb->len + len;
+> +		void *buf = dev->rx_buf[slot];
+> +		void *va;
+>  
+> -		if (unlikely(tot_len + NET_IP_ALIGN > dev->rx_skb_size)) {
+> +		if (unlikely(skb->len + len >
+> +			     dev->ndev->mtu + EMAC_MTU_OVERHEAD ||
+> +			     skb_shinfo(skb)->nr_frags >= MAX_SKB_FRAGS)) {
+
+[Severity: Low]
+emac_rx_sg_append() runs in NAPI context and reads dev->ndev->mtu with a
+plain load here. The old code checked the driver-private rx_skb_size, which
+only changed while polling was disabled.
+
+emac_change_mtu() writes the field with WRITE_ONCE(ndev->mtu, new_mtu).
+That write happens after emac_resize_rx_ring() has already restarted
+polling. When the resize is skipped, polling is never stopped at all.
+
+The comment on struct net_device::mtu recommends READ_ONCE() for lockless
+reads. Should this be READ_ONCE(dev->ndev->mtu)? As written, KCSAN is
+likely to report it as a data race.
+
+The plain store in emac_change_mtu() is similar:
+
+    dev->rx_buf_size = emac_rx_buf_size(new_mtu);
+
+NAPI reads that field concurrently, although in every reachable case the
+store writes the value the field already holds.
+
+>  			++dev->estats.rx_dropped_mtu;
+> -			dev_kfree_skb(dev->rx_sg_skb);
+> -			dev->rx_sg_skb = NULL;
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213054212.3226004-1-rosenp%40gmail.com
