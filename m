@@ -1,99 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797514052;
-	b=jQkA5Xpwc/QPEHLitkpRJnH8rXFb5i2IwTSoYzr07CNzk7WTG0X231mEAexHNHpuq68h
-	 YkNnOUY4pIb4mu7XxWhR49Z5dhw12u++165GylBRsbuHFVTA8iOrI+rmMlPNyRF711aRw
-	 32X1fzrgIdaNt57OP/3fMyt5k5+O+pfSC0whCJTF3plZVhM+xgi/G9g2paz/PAKtK0duc
-	 V3Lc36qqN75crGlFd5J98kC8Ia2P3rcRqKT5YtaBFAvvQfsRPhm423kmx8NPmti3Hxead
-	 CvJddLaH5XadyuivKa116eNfAraGsMX8UpVBGDmhl/mepezxp1JodmUbsIwIU/XrVuA==
+	t=1797514136;
+	b=GCb/x7wO2ix9xbqcqXtEHogxHceatgvBAFeEe4X1g1nQOhLzDizV++OgrIG5mNGA3RpN
+	 +p3yhcTogFQAvQWy/gq/7qSBCjPBEuas7+MqDisQY3HAuRVvSQsHCCf4P04H7sso3mNzx
+	 DyqcaPowC3dRgGGHZR6eXOo+mEr1xl9TrmMZ7K3fKkP2Mk330cQ2bOjJK9NqIeOmby0iT
+	 ZzVYod9SUf/u2Mg6StqgMikkJHTgoNO4+1pwW8e/Tays0KsOvlyI5mXEzi+zxiavMrchd
+	 w+3FYrFdk7pXJsC/kRcwpAKlEu9MIPfM1Im7R2/UE+FwjtGhp5Adl9SWbzXLPPTAN9Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514052;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=CPrfGLj7avFTh3jixZh63Ke4R8VfWOX4Mu+D3rtYGOY=;
-	b=i7E7viF/t1Ju4KQVkMwVyGFT3zBTTvmdxcE/y9t6+yi53pkIVl3MJ9QqpfvPMoD7sLeX
-	 qY4cCdjS3qky/PfDGqfJOfXH1cdCiB7vLhwXXeQru4wcovRMJqmgIh2cc1Rkx9pglTWr/
-	 XaUA03BOTAXn0mczv9iF6aoOBhlZ/r2jnRzjR53TbRUyEFoZ76o6U5jgZT2Kp27NxP2bQ
-	 daslvCeoHrmNta33hC/H/Z/y291Ij25Y3LB6GOepXdblHlzuPCqjys3JBz2fUSBweostj
-	 XYazUgpodDszrseOUFjPA1r0Nk4ShXWElNTipW7hQNqEC4TaTIgzACLtUnMjWkEz2rQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514136;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=hopHB2wDqN5tZ5dahTCGPykJqYvqS7EJUWxHSK8HAdY=;
+	b=j2yn1lQakUt9qo835X/1kiyRf3EE/kkj6TScz4qGDkLjC573uJ4+oUEpdXObglL2xpwn
+	 rlKSlRWJAmj9k5P+vwwg8FIjiI4gmOQLQmaWhooCcF9PAPwnTrBvubGwjYUhcO3/sX+EX
+	 QNP/eUJsMTe3xf0wSGETf2BX0nKDIUHBZfYytOId7UzmAMyENIqsHdwL/uVY1DncUQpmY
+	 LllaxCn7iQrT85YNNe1I00R8c+MFkB3h7Qsr69+rOcTaUFW0KPgruN5VcdlribA7Aw6p7
+	 w+krK0dEmgqnqZDV2y3CUnIWsSj5Rn6fkel+Wws0p6B8FJwBCFUdia46LuBTkPEGWXw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=vLWmsteH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5HPEN0Q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A22606A684;
+	Thu, 17 Dec 2026 13:28:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5HPEN0Q
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797514135;
+	b=pMiCBisfa2aaG6iVLeYEAlHM9AUvYk9884FbByHYguZIaP2W5cePByaxG9dgFRu+zh1h
+	 eLkq5uh8ZjoLPwDBxkJeJtr8lZgNVgzEut63z0dXNY83X+omIgy8PtsaaUDQ+9bkCOQvE
+	 +Q9x3JtKdvzHJlsjB0L8xGt9ORIQ815lJttGKlYhcfeIRg+6qebAnvKAYXqE4LeAm4cZU
+	 8wBYbKjrP9xS1XMPJmpj4nu4SEsbY3B8yyDOxxWZcZzh0qF4iQRJKzJjPDQuyhq1u1Be+
+	 XcCs5c+5weLzRItlCfLpdtaq6TRKEvvQkH7MSuB8JmdtEsyFYaH1P1dTUgpB1Ifw4IA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797514135;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=hopHB2wDqN5tZ5dahTCGPykJqYvqS7EJUWxHSK8HAdY=;
+	b=EIAePXE1bBNzk0bIdMCcKdcDPIQDW3F9Xf8uz445AOXR4o3vb9W7eFu/CWhsfzFAYakn
+	 BslWTuaYGLrv3zZrPIun8gqt2jES9oQBd/KzftLitAp4WVklMXQjmEi62H9etU0l2JVOR
+	 6vDR7d+ntT91rMbSvEpg8AQmLxjjaO3t0biR/pIBN8bm+LRP3gidPojtBfD9eXBxAJwas
+	 YbnTJmQR0IIVomLEdRAAOWusG3OJyDn7xe4CLSmM9y/k7KxpFZi6UnD+BNjIt6BrfnyU7
+	 4sQ827bJFzRCwwsTdpZYXfsTxnmgA8P8imLan8bXkTumWsT/gcC1KPqKMoGxC8HO3SA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F12CB606A32F
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 13:27:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F12CB606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=vLWmsteH
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8b2382bf051so362349b3a.3
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 05:27:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797514051; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qQpEOup73FXOrBq0JS4cBIizkv+213mISlsMTlaNbWuhEAlLF+qdXOoAoDti6NOH/D
-         Q+wlToOvJ0GP0Sxpn0CYtXy0+HxAsb6WgUlzpv0+z75rKqNd6PjRE/6DVacJIZEANxzL
-         nGtABGDkrrK5WzTKv/n20qPWSbIhZT+0jrPayAWkctCWhI3T9ZCh2PIzPFhFNPqWPQ1q
-         vsdUXuOnyVOMTPXCA4r0ucXhfo2jj24HSACnYjF8ZPwrpaPdu8xRcpCQCu/3AQrQtXA9
-         4GcnOxiwY67JCOLIIMAX7FkeMZlueLO2Mukg3P0Yfz0h0OvfRIPyFqxhfNJIfvDq9PHw
-         lpGw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=CPrfGLj7avFTh3jixZh63Ke4R8VfWOX4Mu+D3rtYGOY=;
-        fh=TFskutDUpBVRruEs+iZzNvCLXGVLQV4oor5H9EuoVn4=;
-        b=rAqn0VLI6oOTiux0MS3dD5xvBC06spHk+5DJUMdDyCWA8mXn1Qw2HsGsdhnYWW9TIH
-         h993Rttrgo8VSm2K7xG7n7ogCoYArhfbcFwC0/JtT/vcJhEIx+Egv2rYia3jGiROXLno
-         2NsomJf/gQfimnd6c9p9MiAUBoemEUrDqMoaBaUdqJ6vh2KquGJwgp3yN5iVz/0ipW0A
-         wP8O7cciCfNRHDOxbhr/8+TSBG1GxtoJGFv7+9OTsQbt7TgMf9BLZNm9q0652VA2DAn/
-         +MN04vd+bLDsjLEqmwmTfxTHKrZL8vaaQRxI9K0nmPIus74HtevsYzd+anpXr5foy//Z
-         CHCQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797514051; x=1798118851; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CPrfGLj7avFTh3jixZh63Ke4R8VfWOX4Mu+D3rtYGOY=;
-        b=vLWmsteHzYlHi0dHCPw1NVMrMaYqfh0sftwPOuCg/1DaDGnH31yuL2LZc35X73WDNa
-         N63oXpB00lB1sAw/b2YXDY8P82mPclm7/WM3SFIFR0DdO1Lh01kvYVuOnpntQprlsEfE
-         /AOj9CPNkQTAqdKkpKvrzpKcX7cudrWmtcgEc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797514051; x=1798118851;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CPrfGLj7avFTh3jixZh63Ke4R8VfWOX4Mu+D3rtYGOY=;
-        b=GLKVvLwpZjmallBJ6lQ/lilJnkdhsrILIn68M+KE1At2j7g/f5BZ/HEOdq1L/iprJ5
-         YuWGpImEJHbB7IO4ydFQaoduVo4m+zWDEbDQVQdYFWRY8ti4LD9f1MLcoo3v9EzWkmjT
-         jZyWMzpGDj5u6ijuxrTdly6/VxmkHhH2ZT0bFo3S28DrixoyASexilweVfXLjFuZdUUY
-         CRLfurzGG3C+Y/+toJh/0HQ72TajnyOXp/tPt5r8oNQmLYo7t3bb1QdmULuRmarKi5+h
-         2j4H+PNqn177ukM+rb0klFiNM5mdy6HVmIdpj3kmgR/jPXQnr+il2YN+e5aeBaCOGKfh
-         dhWg==
-X-Forwarded-Encrypted: i=1; AL+hErFFttC2mIaIIGvMksac17ZhR7/vOOjCLRj2NJ9un2vtU0bO8sBt4XG9zn9qj9S3QgEhhNwiZkk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0dYYpUbKegHWO62yhzRdwC6JBURin8LlVblKBtwVZR9+PYyGI
-	nCbggLVkDeAY0f+H2TN6xrdc6vWwGxtUHqyQt6P9L94KraRI7gGz8quSilBF7UYZ7Hjyoo4aiDC
-	BwocRGfk7HXWipRGfvtIHlkrbiqE0FBp/4v6HZWx+RjTTZtiGmar/rQ==
-X-Gm-Gg: AZFdTZfnNBYs6UKummpI+PucLnSS/5WQWwr7ld0ARR74pKdMNK0bFpjy0UbS55ZN4CX
-	bwEHggkCmWwsYutZwj96dHwcfoxGiRgAQ+t8jn1zOMhID/gLDZ8zWGyKWvK9maWhPsM4gBXvjcv
-	ZPl//P/2H+uiXp+wF2u41wfH0xU19061S9sVk0EEJlw0szTpGlXPMMDiRKpDJaMqRhy3ARBpOE+
-	RnJr+c/U5ebGyWGMzp9Jo22SQJPRyW4vRSxh0uaykTExZyVfV/ryaHiKtLwnxrT8zHO6mJ73taj
-	SUAatAZPCnqbl/1xkE3HGmQxGTxNB/C1D+Cl3HnFeuHr55GFDXmYpjrPs6m1aTfu7AJp01ZjjgN
-	Jyt/8lRMJHTeF2owxbVP3ou1IBP2gq7l836QeyvZ4UUp0kjFdNiqvDA3+M4cS7FQt3x6Vbk2iwf
-	WDlhoR9d8N5uSaM2RaFNudru/G2qZ839xlBIC6+2pGu4th0rbKTbOzmMwHjpvPsdGy1aLJwNlAD
-	0MDCi443n/TBEpHkSRQe0mraKKh
-X-Received: by 2002:a05:6a00:b50:b0:881:158b:ea8c with SMTP id
- d2e1a72fcca58-8f210a10948mr1452611b3a.26.1797514051329; Thu, 17 Dec 2026
- 05:27:31 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id D17901F01567;
+	Thu, 17 Dec 2026 13:28:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797514135;
+	bh=hopHB2wDqN5tZ5dahTCGPykJqYvqS7EJUWxHSK8HAdY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=f5HPEN0Q3/+21l4oglMiVZqSrkP3yWjWzML5FnG33kzgRKL+g6UQGBQavEKtLbwsp
+	 Z/7d0q9DsIWFCNxomkNOrZAPKJYbHGZJ6bKeBO9/IYtw7lU+1i+gAoKn0Ul93NTeVb
+	 yNmndogAip8sLlKGx1Anv//1MvT3WqadawBVy95XQzNas0fLpRXcDNSTpQFclq4hVF
+	 D3E//GNSuvxqvjfHY3xFsfMKI4LAmFAxDcAwuxobt6qFk1hLjGBoo75zaM6XEYX1xu
+	 Th5tBGwo96Tzjl7lxuHIL/tkJpDWNtFdgJHWCwbyvnEQzZrC+Z1utdDT5BWCcd7rB6
+	 lQVurdfrKDrQw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5DF9954CAF;
+	Thu, 17 Dec 2026 13:28:54 +0000 (UTC)
+From: Martin Belanger via B4 Relay <devnull+martin.nvme.dev.gmail.com@kernel.org>
+Date: Thu, 17 Dec 2026 08:28:27 -0500
+Subject: [PATCH RFC net-next v3 3/4] handshake: pass the traffic secrets in
+ the DONE command
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,87 +83,198 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CORE-ATNO.v2.r0.20261209023921-1@mojatatu.com>
- <179714931335.3136.17764672995718412632@kernel.org> <39644d23-a985-4fbe-8746-51b4380374e5@redhat.com>
- <CAM0EoM=0POQh_NrWF7R4No_NSqR1r3XZqSz73OFYRavirQ59WQ@mail.gmail.com>
-In-Reply-To: <CAM0EoM=0POQh_NrWF7R4No_NSqR1r3XZqSz73OFYRavirQ59WQ@mail.gmail.com>
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-Date: Thu, 17 Dec 2026 08:27:19 -0500
-X-Gm-Features: Aa3M54rTbu2PIxTUgzcmfBAOwf52lZG4AbaU4i61QGNZm-OxkNsMb-eQZZ05fvQ
-Message-ID: <CAM0EoMnwZxSkWDJw80EDRxjugG7F9Kkvs6Vo0uqYSMHSSsOu7A@mail.gmail.com>
-Subject: Re: [PATCH net] net: re-notify tx_queue_len when a qdisc resize is
- rolled back
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, willemb@google.com, horms@kernel.org, 
-	tariqt@nvidia.com, eranbe@nvidia.com, jiri@resnulli.us, adrianox@gmail.com, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-keyupdate-handshake-rfc-v3-3-e45efc101fde@gmail.com>
+References: <20261217-keyupdate-handshake-rfc-v3-0-e45efc101fde@gmail.com>
+In-Reply-To: <20261217-keyupdate-handshake-rfc-v3-0-e45efc101fde@gmail.com>
+To: Sabrina Dubroca <sd@queasysnail.net>, 
+ John Fastabend <john.fastabend@gmail.com>, Jakub Kicinski <kuba@kernel.org>, 
+ Chuck Lever <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: Willem de Bruijn <willemb@google.com>, 
+ Donald Hunter <donald.hunter@gmail.com>, 
+ =?utf-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>, 
+ Hannes Reinecke <hare@kernel.org>, 
+ =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>, 
+ Eric Biggers <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
+ Ard Biesheuvel <ardb@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+ Alistair Francis <alistair.francis@wdc.com>, 
+ David Laight <david.laight.linux@gmail.com>, 
+ Martin Belanger <martin.nvme.dev@gmail.com>, netdev@vger.kernel.org, 
+ kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org, 
+ linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Martin Belanger <martin.belanger@dell.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797514132; l=5115;
+ i=martin.nvme.dev@gmail.com; s=20261014; h=from:subject:message-id;
+ bh=1fsMTf4rGVVNT8VWQ86XaqjJ/5f03uYOxXCSZW/dIT8=;
+ b=0nn+YqIWlm1E217c0xc69utVg02c0dGmEN0huI2vZ+OXsPJWupsStXx+E9OFt23qNaoPEuWqa
+ h4my0/547YxDkA/FTdVCzE3VBh3A8bUPiaDwa+PzqBVWTNRQ5jSXc0U
+X-Developer-Key: i=martin.nvme.dev@gmail.com; a=ed25519;
+ pk=4K+XXetGK35w2LzRRddd/bbHawZU222BN+YZRuSpN+k=
+X-Endpoint-Received: by B4 Relay for martin.nvme.dev@gmail.com/20261014
+ with auth_id=1176
+X-Original-From: Martin Belanger <martin.nvme.dev@gmail.com>
+Reply-To: martin.nvme.dev@gmail.com
 
-On Thu, Dec 17, 2026 at 8:25=E2=80=AFAM Jamal Hadi Salim <jhs@mojatatu.com>=
- wrote:
->
-> On Thu, Dec 17, 2026 at 6:34=E2=80=AFAM Paolo Abeni <pabeni@redhat.com> w=
-rote:
-> >
-> > On 12/13/26 09:08, netdev-bot+sashiko@kernel.org wrote:
-> > > Thank you for your contribution! Sashiko AI review found 2 potential
-> > > issue(s) to consider.
-> > >
-> > > Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
-> > >
-> > > If you believe none of the issues are legitimate, please reply to eac=
-h
-> > > issue of Medium severity or higher and explain why the AI is wrong.
-> > > If any of them are legitimate and you plan to respin, please let patc=
-hwork
-> > > know by including "pw-bot: cr" as a separate line at the end of your =
-reply
-> > > (one such reply per series is enough).
-> > >
-> > > - [Medium] The rollback notification in `netif_change_tx_queue_len()`
-> > >    (net/core/dev.c:10237) ignores its return value.
-> > > - [Low] The re-notification is added on the shared `err_rollback` lab=
-el
-> > >    in `netif_change_tx_queue_len()` (net/core/dev.c), so it fires on =
-both=E2=80=A6
-> >
-> > I think both the above should be addressed; the `low` one using separat=
-e
-> > rollback labels, and the `mid` one adding the mentioned warn.
->
-> Not sure how the scripts missed this sashiko message.
->
-> The low is actually asking for a commit message change (unless i
-> missed something)?
->
-> On the medium:
-> I would argue it is a best-effort rollback - even before this patch
-> listeners were never told about the rollback at all. Re-notifying and
-> reacting to that would be very invasive, for example
-> tun/macvtap/ipvtap will have to allocate new rings again when already
-> under memory pressure (which triggered this failure in the first
-> place).
->
-> Would the following suffice (+ shows the patch changes)?
->
->     err_rollback:
->                 netdev_err(dev, "refused to change device tx_queue_len\n"=
-);
->                 WRITE_ONCE(dev->tx_queue_len, orig_len);
->             +    if
-> (notifier_to_errno(call_netdevice_notifiers(NETDEV_CHANGE_TX_QUEUE_LEN,
-> dev)))
->             +          netdev_warn(dev, "tx_queue_len rollback
-> notification failed\n");
->             +   return res;
->
+From: Martin Belanger <martin.belanger@dell.com>
 
-forgot to say
-pw-bot: cr
+Add the tx-secret and rx-secret attributes, so that the handshake agent
+can pass the TLS 1.3 application traffic secrets to the kernel. An agent
+that does not send them gets the current behavior. An agent detects
+support from the policy of the DONE command.
 
-cheers,
-jamal
-> cheers,
-> jamal
+Clear both attributes in the netlink message before the DONE command
+returns.
+
+The new attributes start at 5. Attribute 4 is reserved for the session
+tag of the "TLS session tags" series.
+
+Link: https://lore.kernel.org/r/20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Signed-off-by: Martin Belanger <martin.belanger@dell.com>
+---
+ Documentation/netlink/specs/handshake.yaml | 13 +++++++++++++
+ include/uapi/linux/handshake.h             |  2 ++
+ net/handshake/genl.c                       |  6 ++++--
+ net/handshake/netlink.c                    | 25 +++++++++++++++++++------
+ 4 files changed, 38 insertions(+), 8 deletions(-)
+
+diff --git a/Documentation/netlink/specs/handshake.yaml b/Documentation/netlink/specs/handshake.yaml
+index 0498ada2dd97..35953d0af7c7 100644
+--- a/Documentation/netlink/specs/handshake.yaml
++++ b/Documentation/netlink/specs/handshake.yaml
+@@ -96,6 +96,17 @@ attribute-sets:
+         name: remote-auth
+         type: s32
+         multi-attr: true
++      -
++        name: tx-secret
++        type: binary
++        value: 5
++        checks:
++          max-len: 48
++      -
++        name: rx-secret
++        type: binary
++        checks:
++          max-len: 48
+ 
+ operations:
+   list:
+@@ -133,6 +144,8 @@ operations:
+             - status
+             - sockfd
+             - remote-auth
++            - tx-secret
++            - rx-secret
+ 
+ mcast-groups:
+   list:
+diff --git a/include/uapi/linux/handshake.h b/include/uapi/linux/handshake.h
+index f907aa082520..896a5c92ce89 100644
+--- a/include/uapi/linux/handshake.h
++++ b/include/uapi/linux/handshake.h
+@@ -59,6 +59,8 @@ enum {
+ 	HANDSHAKE_A_DONE_STATUS = 1,
+ 	HANDSHAKE_A_DONE_SOCKFD,
+ 	HANDSHAKE_A_DONE_REMOTE_AUTH,
++	HANDSHAKE_A_DONE_TX_SECRET = 5,
++	HANDSHAKE_A_DONE_RX_SECRET,
+ 
+ 	__HANDSHAKE_A_DONE_MAX,
+ 	HANDSHAKE_A_DONE_MAX = (__HANDSHAKE_A_DONE_MAX - 1)
+diff --git a/net/handshake/genl.c b/net/handshake/genl.c
+index 26e3efec64ca..245cf0875de8 100644
+--- a/net/handshake/genl.c
++++ b/net/handshake/genl.c
+@@ -18,10 +18,12 @@ static const struct nla_policy handshake_accept_nl_policy[HANDSHAKE_A_ACCEPT_HAN
+ };
+ 
+ /* HANDSHAKE_CMD_DONE - do */
+-static const struct nla_policy handshake_done_nl_policy[HANDSHAKE_A_DONE_REMOTE_AUTH + 1] = {
++static const struct nla_policy handshake_done_nl_policy[HANDSHAKE_A_DONE_RX_SECRET + 1] = {
+ 	[HANDSHAKE_A_DONE_STATUS] = NLA_POLICY_MAX(NLA_U32, MAX_ERRNO),
+ 	[HANDSHAKE_A_DONE_SOCKFD] = { .type = NLA_S32, },
+ 	[HANDSHAKE_A_DONE_REMOTE_AUTH] = { .type = NLA_S32, },
++	[HANDSHAKE_A_DONE_TX_SECRET] = NLA_POLICY_MAX_LEN(48),
++	[HANDSHAKE_A_DONE_RX_SECRET] = NLA_POLICY_MAX_LEN(48),
+ };
+ 
+ /* Ops table for handshake */
+@@ -37,7 +39,7 @@ static const struct genl_split_ops handshake_nl_ops[] = {
+ 		.cmd		= HANDSHAKE_CMD_DONE,
+ 		.doit		= handshake_nl_done_doit,
+ 		.policy		= handshake_done_nl_policy,
+-		.maxattr	= HANDSHAKE_A_DONE_REMOTE_AUTH,
++		.maxattr	= HANDSHAKE_A_DONE_RX_SECRET,
+ 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
+ 	},
+ };
+diff --git a/net/handshake/netlink.c b/net/handshake/netlink.c
+index 73b8314d9010..fc4ce822cbf7 100644
+--- a/net/handshake/netlink.c
++++ b/net/handshake/netlink.c
+@@ -130,6 +130,12 @@ int handshake_nl_accept_doit(struct sk_buff *skb, struct genl_info *info)
+ 	return err;
+ }
+ 
++static void handshake_wipe_attr(struct nlattr *attr)
++{
++	if (attr)
++		memzero_explicit(nla_data(attr), nla_len(attr));
++}
++
+ int handshake_nl_done_doit(struct sk_buff *skb, struct genl_info *info)
+ {
+ 	struct net *net = sock_net(skb->sk);
+@@ -137,20 +143,21 @@ int handshake_nl_done_doit(struct sk_buff *skb, struct genl_info *info)
+ 	struct socket *sock;
+ 	int fd, status, err;
+ 
+-	if (GENL_REQ_ATTR_CHECK(info, HANDSHAKE_A_DONE_SOCKFD))
+-		return -EINVAL;
++	if (GENL_REQ_ATTR_CHECK(info, HANDSHAKE_A_DONE_SOCKFD)) {
++		err = -EINVAL;
++		goto out;
++	}
+ 	fd = nla_get_s32(info->attrs[HANDSHAKE_A_DONE_SOCKFD]);
+ 
+ 	sock = sockfd_lookup(fd, &err);
+ 	if (!sock)
+-		return err;
++		goto out;
+ 
+ 	req = handshake_req_hash_lookup(sock->sk);
+ 	if (!req) {
+ 		err = -EBUSY;
+ 		trace_handshake_cmd_done_err(net, req, sock->sk, err);
+-		sockfd_put(sock);
+-		return err;
++		goto out_put;
+ 	}
+ 
+ 	trace_handshake_cmd_done(net, req, sock->sk, fd);
+@@ -160,8 +167,14 @@ int handshake_nl_done_doit(struct sk_buff *skb, struct genl_info *info)
+ 		status = -(int)nla_get_u32(info->attrs[HANDSHAKE_A_DONE_STATUS]);
+ 
+ 	handshake_complete(req, status, info);
++	err = 0;
++
++out_put:
+ 	sockfd_put(sock);
+-	return 0;
++out:
++	handshake_wipe_attr(info->attrs[HANDSHAKE_A_DONE_TX_SECRET]);
++	handshake_wipe_attr(info->attrs[HANDSHAKE_A_DONE_RX_SECRET]);
++	return err;
+ }
+ 
+ static unsigned int handshake_net_id;
+
+-- 
+2.55.0
+
+
