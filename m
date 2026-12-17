@@ -1,103 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797503530;
-	b=juhH7Nwsk6ru/OrJgCZTsiI2aqljO6B0wXjY6E8MsIzLv44rp3WCyBO/DLTShA3F9ztM
-	 IProqLMbSpoEf2PIz6prYyW7Jjb8qc4eV7Uw7liYL1/WPIP8N+KbzHAIqOAPmGybeSous
-	 4HaC/mcNmZ7+92V3kj3Onw8QKGdPAGSywjGhz4qIhTg9bko0JmJRdePB3jE981dZRIvhc
-	 yw7kGY25B8Iz5cw5PWmWJCsW8efqY5/wd3Q1p6sIz52AHqZO40CnqUdQ+go7AFgzr0PBE
-	 h+Uru1MYM+o/j9sWsoK35Pf1i2mdEiq1VVR+aEnEpV2qwWsZiesHr5E0js3eF1CelpA==
+	t=1797503585;
+	b=G4Y0Zzt0EtycxPBmcuQpFCc2hqGQeGaVfEg7aVDtYcx/fEWrfMNvXWO3zTr6AmX3NgtW
+	 DFLUm8aOHTwrAWpt68QHt7/TX9sGkOjJSZ42A7VSIHnMyqKh7GvZq3rOapuHUEU6p6gE0
+	 FQ5ECLlUZv3zGbDmGzdf11kJefMoEDwJvw9s10AzI4YqZfcJHZoGOnmoF/UP2R5Z8WwAN
+	 FDn9ImU90wci5YrvWg0BKj2mvoVQ6imN46+35D1ytFGINuhPqsrOBCO2SHKZ6jDpYap/9
+	 eUn+yO+QNQgQM7sqFs8iWFQr7otj5DkHdlb8XY1Tuh4eSf5o/yCpRgXuDjBdYBn23/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797503530;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=GQOMN9EVvhoR4yxTSpzU/hJV7EqMgnWF1Q56wNE6fyM=;
-	b=5szOUSNV7tdWQcscHBoHp7jZQBHPOB7q3cZ7Hlv6DHhIjs9eKdUZ55lwOdOp2pXBkFS3
-	 IhswUT4AEEFtjI2l+udx+woEs6Mkpn9ncxh4pyElxwereQfHA0evHXy0xRuhiIEiHdTpl
-	 3USFtg94FHYzlwEbAbPlemz0dYK+ChjkIHGyMu3zKRf7CoZuIGm1WOy3NtXA3TgUvuADy
-	 dHp+J7+uCMQCLXhcwKz0r+9rNUrAdAUV0kGpLRrccjt92yd1BSusgKdieiVF7s4z7TF/4
-	 7wQziXx6btEjg4xVgN7mYFw8wzW7HVZ71kUxfvN7S7Ssvo4EgmtaG59JwrdqjeijO0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797503585;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=qtRHlROXD2hA2qMAWcHg1aI+kCvP83AM4mkZpcUXyQM=;
+	b=Yg80etsmY8/u8ieCgEosoCZj3NyjuSUeFXv3GRiSdoZS2+3WAdvLWlX6MmwTg2TyOsVx
+	 qKxkrtJJmFmWcVt/oS/mcMY1hxFO0y7AE6use9tTdvDGEexjWWeHnd/N3WEUf+N+VikFH
+	 d17dEmYl8WDniKlwN4je2dooTUr3lrqbsd7Ftcw+x3Xq8bhu0ZR8jmnhBuB3RP7Dx3q0o
+	 znkdeNWJ6c1Nud4YW21HQpPSn8lDyz88JEP9dat9vOfl/f+vRDSa7CgYa7KFrjOU+cD82
+	 ol+H6YNsBdJlnT+UNC1OS1YWE6tOsLctYucwNAeKixk3MxSFf+JFplUKuNFrIJ28PiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HMitIuK0;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UTNL5h7s;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h4sXpNLw;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA6D606A32C
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:32:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFA6D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685A4606A32C
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:33:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 685A4606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HMitIuK0
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ec72108a00so209258f8f.2
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 02:32:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UTNL5h7s;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h4sXpNLw
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7cHZ02773097
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:33:04 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	qtRHlROXD2hA2qMAWcHg1aI+kCvP83AM4mkZpcUXyQM=; b=UTNL5h7sbAKX7C2c
+	zHbRz/gBZvH60TKqwH6tQBGM6nigx8ncCWRtNkZoe5qRC6ysruGy6E5kfkG5fGe2
+	BFKtmvSvE09mNgGcYywdg9WEUsHb6gTTZHwJZCAuXoz7oAocWGTsaSdWZkT15ZY2
+	oSw58U6Bq1Ustt3OPjE0RGQ8f668qNv7We0qM2zFTfa6IX2yZp1nbvwoKCiP26U1
+	lo05lR9JtyeEUs7nzQBt2RBf38/fUTF2AZXToo9DpsbBhdvgrN2k1r122xpUh6dB
+	ttg/ty/Kw4OXVZhmRIdc+E762nL5JaITiRqinNhx22/T/nSFRbSovaSxYo2zRpS9
+	9ehWrg==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm01e3g1v-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:33:04 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-943fffbc5dbso14738185a.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 02:33:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797503528; x=1798108328; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GQOMN9EVvhoR4yxTSpzU/hJV7EqMgnWF1Q56wNE6fyM=;
-        b=HMitIuK0NWKmLK+EKl2iWS0O+e/WO/2lDEsWLRpA3lRa0TH1E4wYreAJF+Ts98Uill
-         kB0Eajy2I2vkq1y0NVnExVrqAJb226EWeU9O1UIZO1DLtwspjXjU9rJqvZqfNtNLwtva
-         q3Wz5v0L22vjm4xPsKaTM/EoeLY8I2YGTBu+KEcRnXogGXZ8waaMz+Ecxy1Y45Bht9oJ
-         mEguQ97zbSQ4jA01GSeP5Ilvq/0yzrIlgMwzfDAbAwNpxHuYxeOEDRGeYfbN7kTJG4jk
-         CSj87kDgn+MVqzFlybhqOYLIUdGa/j7r/TYyNqA+P/1GzI7UUejdFbvxc4Ou0crJKLzH
-         BItA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797503528; x=1798108328;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797503584; x=1798108384; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GQOMN9EVvhoR4yxTSpzU/hJV7EqMgnWF1Q56wNE6fyM=;
-        b=OH0QcswfSb4EhhgFx+d85+nBMdL4PfpFFK08Nrvi1L2UfghGQNR3Em8N8vM7mzi5Rh
-         9DDHIgtdy3Y4zlQs6lhnadwWqBf2hcvR7pkeg1TOMwIjQkggeOBRtLVpYezggPYHf/sZ
-         EQVkgIFVJd+oezwtn3ZX2mn1KdF9rmTO76QzWp8yZrWObAk2fRArXO59EQp3HrlReAh3
-         K2rtq8cMaaWJxoS6CwgkZRen9sik1lY8bFRhbHyCYXsYZieES62bd+HQlN2I3hm4y7FR
-         JS3i6U9EuYSkuCO5kRaryZHIosIjzfEOuL2axEnC1AS5M4uCtsJSP2XkLx5gxUJ5uo1J
-         WB9Q==
-X-Forwarded-Encrypted: i=1; AL+hErHQr6DFNFQcKUZ0j/Vsbq1LmVB7kZksU+efQ1d6N6yDc/v79uV1KB8NRbinCTQZ+JfpA+1n1m0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOH+1yBkx/NmPOHOSjcAnNwRlUbMGDYxvRvZlsIXyNX+FmtF7D
-	llcWBxPLK+W74xtyLy7j+lKLpCz8x0jVqwetI++w8Son1hbc+hq9WxYW
-X-Gm-Gg: AZFdTZcwR+nw0NVWVTL3zQFiT+hranNAbzuCRhB+ukF6iuuK5AMroKR53a9qxZq3rEe
-	JyFhrq4NbEdzwztFcpM7tzfJMDtSzY7E71bhNM6retXwvPXAhIYF+pt9RcafAOGIiLtN0pkIdG4
-	o5BThpscy/HvDMueQ7lZnS4+0atQxrsRVJPoJ1suA6emvSW2AVQ3O5nnxCqbCkVKgPtFae480RQ
-	p7q+6BWDmr8Ie6vjkkKVFJb78AZabBTaC+8YD+v7s2tlidPHrmViY67ktjmcm9YS2hkiVLue5wL
-	XWfbM7d1Rvw4JPhLAGmHVSTlgJAwAbEWdRWQi039UlGVDIjnt5Z02ZnneH85R4RsjwEUPzVkSwQ
-	k0e//G/Omon+Ot2YUC9aA1eQdwNia6V5yDz2Cw0hRBPqubZ3o2VK+lMZGir+Xj+HHBjbu1y+hJA
-	XCNmQGzSVgZG3LZNVu81IcCEt+RTamoXAdGLNDdobFsCO5KK3QfejTiS7hhcuQXvpoBVG9yhqZt
-	E7nonhi2nQdYofVmBBb57ka8KpERkpgvQDW61kicyNreTZd1cNFpsEc4/arNxaUTA2UGHEtfRW3
-	2oGMu5IE1iB0HmUfFYO7f34mfGHpnMGBw7B2ycf827o/kTtSZz7yAqVHb0rVw8yuf4aCpVigbAu
-	GG+oenBk0MMZQnWWyQouIZzGJy3PBcgm7
-X-Received: by 2002:a05:600c:698d:b0:4bd:812a:56e with SMTP id 5b1f17b1804b1-4bd9e069888mr22206545e9.4.1797503527930;
-        Thu, 17 Dec 2026 02:32:07 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd7ec72sm255897575e9.2.2026.12.17.02.32.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:32:07 -0800 (PST)
-Date: Thu, 17 Dec 2026 10:32:06 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang
- <jasowangio@gmail.com>, Eugenio =?UTF-8?B?UMOpcmV6?= <eperezma@redhat.com>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Jiaming Fan
- <fan.jiaming@hotmail.com>, Willem de Bruijn <willemb@google.com>, Yunjian
- Wang <wangyunjian@huawei.com>, Zhao Gongyi <zhaogongyi@bytedance.com>,
- kvm@vger.kernel.org, virtualization@lists.linux.dev,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2] vhost_net: make the XDP batch path drop bad TX
- packets like sendmsg()
-Message-ID: <20261217103206.556b7e76@pumpkin>
-In-Reply-To: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        bh=qtRHlROXD2hA2qMAWcHg1aI+kCvP83AM4mkZpcUXyQM=;
+        b=h4sXpNLwTrq6gmOW3QWILGIBfhq5tYDr7P1ioafMxEuRRs2lQsVL1J9LPYPy5IXRbT
+         8rnaAytjbUtgLsCi8ANuBY/6LhRXnLNnchl0dBZi3Ao16HckmJUAOvE5zrAud6KZOzC5
+         BpQm5G4iueNckhnMQgsPMbivPluyOrX9eOFFPJeoGdS4g0jmjN3uO6t49xD8ZDuSAphi
+         UdoZ3eob/PiklRxxGeVl9xnJhbKtBP+44c2EVYYgC8/YWBm1H4XuhCysejH02o6aoXdJ
+         kWglQ0HpdovkXi47oDVgGCxFIyY48zpNuAn75mwOqBX73koa1BEGrL2z8KddOOYKbbND
+         MzHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797503584; x=1798108384;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qtRHlROXD2hA2qMAWcHg1aI+kCvP83AM4mkZpcUXyQM=;
+        b=c3FvCaJa7o8tBDs43R/5k8kcCdG8quWGDd7TtEVDIYQUdHdG3r5F07B5ocFrB2TiSW
+         tZxy14VojoPS1idP1jR9gVIoohCrif2vWdzxyOKashROjn3MPCbZlwS7fGCZZQiJBUPj
+         2jDWoXWw5Ln8NtmzExAYTZ2lKGfVj/iIwXMFWF7tgYvOUH++KomwIFrgdy9XrjbkgdMQ
+         5gQkg1/QJIb0uc/KG/BVso7Y5twOSuiChU8X63JigXYmwlNH8Ebrx+Zi6hU2cP/QwICg
+         qrfURaTZLn77oAUQJXRK9rhD5tjyvDYg7tquG1yyL0rJ/K0QzhvYU5DGBiAU5NxzI7/u
+         L4wA==
+X-Forwarded-Encrypted: i=1; AL+hErFHlSSNzLGn2b94GJRPCdVPi4TG+/2jtsefZ1MqvrZz+z5yqrLug5U2tZT33iHWrr7w1hUPCUI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEovAqwZ9TSMoBOdGYqaD8d/FBegafo4daSBgKWm4w/oUmDct9L
+	aSkcaG1SrWnpv0qM6Eq4nYImda34N6LpUELKlHLT5MCZNmR6gv47Eqtmqy6mbPAEMNUPORJPsvX
+	Y2wOsp0+gOkaHj8MCOf7aS1VCxeNFoTSP/gMT97BoMO09ygguUhyQErutfEA=
+X-Gm-Gg: AZFdTZekQ4E8XoPOJdK/6fl/2y8iLHGryjKN35UuSk5EgnuVIRfZKexMT77JgAoZ/c3
+	ZCAZ1RNLnSeAWheujl1+HJb8ULxjg+4MAC8c8KyxFI6wjDRzHM+14b2I+Qhw1P08t2hjW4Ndc2V
+	ncMONbHiSqhabWW5V8Y6iL0u2H8gXxhHnrrqIc/K2kPc2cUsCYJB7vStAqa4GvguTAqmXWaVOkX
+	FYYCBp+lpFvIoLt40cpoF+AIdliPBxtcUDjgu03AQYyVGE170aQx/xZ9y7kuzD+wl84z4n5bWVa
+	nJAA5mmPAHzLIYRW81b7/Qsj48lncP1aSd5uV78Uxt6jxojNfL1vZn7g7AQHMLF5aLYJLq7COmh
+	iBQwVhzc5QwdhaYvFWJbbzsQemCULbUSi5k07aSaM2dtGscVT4/GKg1pdhWpD7Jbvr8jOw6Xjl6
+	VWE8u4ag==
+X-Received: by 2002:a05:620a:a705:b0:94a:fdd6:11c0 with SMTP id af79cd13be357-94f139420b8mr200715285a.6.1797503583795;
+        Thu, 17 Dec 2026 02:33:03 -0800 (PST)
+X-Received: by 2002:a05:620a:a705:b0:94a:fdd6:11c0 with SMTP id af79cd13be357-94f139420b8mr200709685a.6.1797503583276;
+        Thu, 17 Dec 2026 02:33:03 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8063e01b8sm2807363a12.29.2026.12.17.02.32.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 02:33:01 -0800 (PST)
+Message-ID: <0d1d65b1-c9dc-4882-9e69-fa799645c4e7@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 11:32:55 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,69 +116,85 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/9] Migrate PAS clients to qcom_mdt_pas_load() and
+ qcom_pas_prepare_and_auth_reset()
+To: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+        Sumit Garg <sumit.garg@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov
+ <lumag@kernel.org>, David Airlie <airlied@gmail.com>,
+        Simona Vetter <simona@ffwll.ch>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab
+ <mchehab@kernel.org>,
+        Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller"
+ <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Jeff Johnson <jjohnson@kernel.org>,
+        Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, Sean Paul <sean@poorly.run>,
+        Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-media@vger.kernel.org,
+        netdev@vger.kernel.org, linux-wireless@vger.kernel.org,
+        ath12k@lists.infradead.org, linux-remoteproc@vger.kernel.org
+References: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=NbFzRGD4 c=1 sm=1 tr=0 ts=6b23ba60 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=oDnw5ChOTzSnzWG-7g0A:9 a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-GUID: 3VXQSh-LU0oYOvxbZm_Ei2Haac6tkASM
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0MSBTYWx0ZWRfX/jc4UWIUr7Ca
+ 2b1gpF4m08+MtvgE1+OnmvCz2UhawYqWS283EemoOcJ/0TALftTvNEcsrptfKWO3qHzYkdCVQOI
+ +EBXGIiYTrTeM6I+vlL7o3WfeSwfGjo=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0MSBTYWx0ZWRfXyZ65uoGkvpxr
+ u0eWI6ldLLgElpcPiwgSjXkZjlFwEU8/LB0oS8IgAxKvP50UdAFYCL+MYDXETLeK/Q9MOJpfmMw
+ QTKOIM2ugGAD/8LslYi72Xi/cJjCvAx3yHlZQPNRd16mMfgHHDhOGFEGQl7zY4AOKnDg0GUWuyy
+ tmyGa6/3EHDdGKk191lVg2dPx0N51Kjfc/OWlImp/n94+d70/PBAWvwwdnZ5DtAA8dGYLIMF1fT
+ SyCqhiM7rou++3ikkLwIbUr31hFtln/kfckikhTdQVcNFzGkUPFOQbqQvsUpsdFuGqp/jU+n0m/
+ Vv/jYyAzH4KG2KiUQDF1bWjZiDxem6KXUZCUEdN7KF4TjZ/XE7aZVHNbFJP+Bi0kAWO8E4ICoFJ
+ bGirHnBxB5VFWn7732lq/f+OlW4w+hiRtUqGQGP0OA3PT22XivrD1nvXjCGz92DVQLbnu1ot82i
+ P8g5k0SYSdf/4MUCQ0Q==
+X-Proofpoint-ORIG-GUID: 3VXQSh-LU0oYOvxbZm_Ei2Haac6tkASM
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 malwarescore=0 bulkscore=0 adultscore=0 phishscore=0
+ suspectscore=0 clxscore=1015 spamscore=0 impostorscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170041
 
-On Tue,  8 Dec 2026 23:58:38 -0800
-Haishuang Yan <yanhaishuang@cmss.chinamobile.com> wrote:
+On 12/9/26 8:24 PM, Mukesh Ojha wrote:
+> In preparation to remove qcom_mdt_load() and qcom_pas_auth_and_reset()
+> public function, migrate every user to the new PAS context-aware API
+> qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset().
+> 
+> This series migrates every remaining caller of the deprecated APIs
+> (qcom_wcnss, adreno zap shader, iris, venus, IPA, ath12k) and then
+> removes qcom_mdt_load() and qcom_pas_auth_and_reset() entirely.
+> 
+> Requesting the Ack from subsystem owners to get this series merge
+> through Bjorn's tree.
+> 
+> Changes in v4:
+>  - Addressed Sasiko comments and added new R-b tags.
 
-> With unlimited sndbuf, handle_tx_copy() batches packets as XDP buffers.
-> A packet that vhost_net_build_xdp() rejects with -EINVAL or -EFAULT,
-> e.g. one with a bad virtio-net header, is then retried forever and the
-> TX queue stalls, while on the sendmsg() path tun rejects the same packet
-> and vhost drops it.
-> 
-> Drop it in the batch path too. -ENOMEM still falls back to the single
-> packet path.
-> 
-> Found by code review. Tested with a bad packet followed by a good one on
-> /dev/vhost-net: the queue stalled before, both packets complete after.
-> 
-> Fixes: 0a0be13b8fe2 ("vhost_net: batch submitting XDP buffers to underlayer sockets")
-> Reviewed-by: Jiaming Fan <fan.jiaming@hotmail.com>
-> Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-> ---
-> v2:
-> - Drop patch 1, the oversized frame is now rejected in tun [1].
-> - Reword (Michael, Jiaming), add the missing \n (Jiaming), remove the
->   vhost_tx_batch() call before the drop (Sashiko).
-> 
-> v1: https://lore.kernel.org/netdev/20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com/
-> [1] https://lore.kernel.org/netdev/20261208064041.21819-2-zhaogongyi@bytedance.com/
-> 
-> The issue was found with the help of an AI coding assistant.
-> 
->  drivers/vhost/net.c | 9 ++++-----
->  1 file changed, 4 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-> index 4b325e771645..438a0ef11a75 100644
-> --- a/drivers/vhost/net.c
-> +++ b/drivers/vhost/net.c
-> @@ -824,11 +824,10 @@ static void handle_tx_copy(struct vhost_net *net, struct socket *sock)
->  			err = vhost_net_build_xdp(nvq, &msg.msg_iter);
->  			if (!err) {
->  				goto done;
-> -			} else if (unlikely(err != -ENOSPC)) {
-> -				vhost_tx_batch(net, nvq, sock, &msg);
-> -				vhost_discard_vq_desc(vq, 1, ndesc);
-> -				vhost_net_enable_vq(net, vq);
-> -				break;
-> +			} else if (unlikely(err != -ENOSPC && err != -ENOMEM)) {
+Sashiko has a number more comments
 
-There is no point using unlikely() there.
-Not only is it already an error path but the compiler can't actually generate
-a 'fall through' path for the 'likely' case.
-A 'likely' on the !err check higher up would make sense.
-
-David
-
-> +				/* Bad packet: drop it, as sendmsg() would. */
-> +				pr_debug("Fail to build XDP buff: err %d\n", err);
-> +				goto done;
->  			}
->  
->  			if (nvq->batched_xdp) {
-> 
-> base-commit: d7125270506fc835861b11c289d2202fea9fc777
-
+Konrad
