@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500368;
-	b=DjsrdRa3z130txZslDJAvMacKNJASclHxeebUmHMJ559YXfk0cTZG2psJ2SFgWiiD9f9
-	 1dcgw3tLnJn6KIaLRAsWFzgGiE4/txeSXH19QIOt0bSruzNEk6O1dF4na/oa+0CvIdTMa
-	 tzw6IHUi2jguIHSouQvdCx0goenfF4SK7Suu1s1ESQJDqG1uwsgeJYPhjl7TkiwwhgPHM
-	 zMkRR31TjiUUbGfweVDDKP+42Kuxjsq2Gsjj2lfdxPn7OlTN7yVf1/9mkuyQcXLlx7BT6
-	 /B7VHyCfFZqViQgQYOgLdamajcreiQQlld3sTHotZ1B/9V8IMePt3bv6QPmJvdEqCzQ==
+	t=1797500371;
+	b=p8kynXT5GombXujXRpXxGXH/Tpkg6WazkYpk5KobW/veGxkKHjcbPI+zHfjr6CuZd0Ay
+	 b3x1EG8TTd2BHYUyxY1NHcQ8G/vxvlxokJ33Cu66S9V+wXDr2khlE231V052lDHGK/COI
+	 z6jIsYCzuYDNKUjFi4hC3L7/WZcyWQ2JL0+zR2Xv0idNFyHVRmR1I1S9COphhrjIHGvow
+	 CpKJp0Q5E7Xc0W2wW321unRQJTvKV3C8w4rA4BxXZGk+18WCvrGpyfmGYwjdMwgogvY1h
+	 MNGyHUVs7Q4LR6ASDP67hKwRE7tpk10NxZtk/6uMdQI+a+3ce5bOkZ7lOokXYHNgRwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500368;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500371;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=lf1vEPmwSDmYVlxY96/OZcGG4f7uD7uk2XomyVT3thY=;
-	b=J8amlzPeZ+P6EjbRlfWX+VWKWgclAUt4ns+/gVivNWhY/iNc7mx6cMtY+1gw9yJVR/KG
-	 Inc9K5Dn5kx8T0btGxCViPwKMG3sn82dKZyvyKWjZdufKLExyxx3EcGERCzwkB4vvA5Cv
-	 0OzMGpdNUWrC2mq0iOxh03TL/y2363/JcBQVrxTmFvkxGQfhVTMLCM1oM/sk+w4m1lRXz
-	 zUGtA7vtAnW+pa6T2MSyAloCyR5fpYr7eyCGU0o020jRxHi9A9YB/X3CBBJnYKRPgTLc5
-	 7B19R99362HCilihoqsg80HefGvr1niBfOr3ptukspQYxObU6XFQBcza46KWsXH8cwA==
+	bh=QWJNE4pb96oHTg9Vvs6509D4jfIofbNGyJHsaUqWGmE=;
+	b=vlwO2RrnTyXjzDU94Gkaz4gKMxz9LLV8GrMlG+Kci4FIBwLw8sOc9Ug2sRMx8DiDis/o
+	 V0Vl7VKsx4wRzrjfsEMg2dv+VPfOu9oqXAWXq3rly8sWsfyQDO/cchjlioWQJ/vlJQbvn
+	 M7mJwacXECLKygU+60bHr86c6oakcazPqdq9L3FwwTSpeYgaJzDKABB+3hwU9SZchMvwu
+	 4JcjXheIyZVmQFTXsKCRTowUWtNPd39BMLuA7y54oYur07UMu1JtzWJHIjzwqUuulXsT4
+	 w3IKRQJ/gWZeBn13qmLRyPdx51KuzmiM4KiP2K5J1YrpPyOK6lUOcWRpbFVAJW89hfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=myuvBplh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ok3r0s35;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FCF0606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:39:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A019B606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:39:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=myuvBplh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 064B21F00936;
-	Thu, 17 Dec 2026 09:39:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ok3r0s35
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F30E81F00936;
+	Thu, 17 Dec 2026 09:39:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797500368;
-	bh=lf1vEPmwSDmYVlxY96/OZcGG4f7uD7uk2XomyVT3thY=;
+	s=k20260515; t=1797500371;
+	bh=QWJNE4pb96oHTg9Vvs6509D4jfIofbNGyJHsaUqWGmE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=myuvBplhPtHhw8g77z8/WordeRW5GTfdHsl2TZsUgzBBwVLvR7wcQDwUu9tbMSecF
-	 kspovj6mVDKGzOIIV7Hzoj8H/enk6a894afVl9J4dEBNosqNumEav4tLs+jjAuUity
-	 uhbh/9JzlBC2fXvTC8kpI3NCKW40vrhT04Qi9HPX8gOWfaytCM76cgpTH4wlTo0Bj1
-	 Pjkp1vmYZzV/YIcCLMTDTV4tu5oGLqwf756LR8hvrB4iiwnsC3oYQ+pR5pTPrjxSLR
-	 qdcLKk4WHRhdR+s7E16Vh7naDhnzpW72kYmnbKIcbeuUh7dHAFcVt6no3sIw2JbIsw
-	 zJqzK7xNMGoHw==
+	b=Ok3r0s35z0MhQcq/adOevxorLK+cLdHR+dzIqSK1ZnETKtXs5dnCG/UyWdWWNG5Z+
+	 WuP/WxYYgJUSeIyflJo2gdXhza1wimNXNiT0h/Dpzs1xLrSEsF/aTH5wDYsZhnmdIi
+	 YxJ0u5p3RQQXUGX/K/cWXxTUWkvGXkhXGj1vMOP4qGGc29O0+i2+LWyZ2q4UEpj8vm
+	 gjzy6MaPOTQub84sQOJpElJuB5voiWIZIaTOUjfkw8YpvkDsL0m9sYTgpWoT21RQBY
+	 xwsBJvZ26v6DjsKS3T13G0Tzn6P4N+DXx2DKSAvmGt6FO7/u4MaWY0pp1UbpCvhf0M
+	 mpZRR3anwSMEw==
 From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 17 Dec 2026 10:39:18 +0100
-Subject: [PATCH net-next v12 02/14] net: ethernet: cortina: Keep ports
- bound for shared IRQ
+Date: Thu, 17 Dec 2026 10:39:19 +0100
+Subject: [PATCH net-next v12 03/14] net: ethernet: cortina: Drain free
+ queue IRQ before resize
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-gemini-ethernet-fixes-3-v12-2-5734fa072481@kernel.org>
+Message-Id: <20261217-gemini-ethernet-fixes-3-v12-3-5734fa072481@kernel.org>
 References: <20261217-gemini-ethernet-fixes-3-v12-0-5734fa072481@kernel.org>
 In-Reply-To: <20261217-gemini-ethernet-fixes-3-v12-0-5734fa072481@kernel.org>
 To: Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
@@ -67,388 +67,136 @@ To: Hans Ulli Kroll <ulli.kroll@googlemail.com>,
 Cc: netdev@vger.kernel.org, Linus Walleij <linusw@kernel.org>
 X-Mailer: b4 0.16.0
 
-The software free queue interrupt is routed through port 1 even on
-boards which only connect a PHY to port 0. Since PHY setup was moved
-into probe, the PHY-less port fails to bind and releases the threaded
-handler needed by the shared queue.
+The software free queue interrupt remains registered while both netdevs
+are down. Merely masking the device source does not stop a threaded
+handler which was already woken. That handler can refill the queue while
+resize frees its ring and page metadata, or re-enable the source after
+teardown.
 
-Publishing the port before PHY setup also leaves a dangling parent pointer
-when probe fails and devres frees the netdev private data. Opening the
-sibling can then dereference freed memory.
+The free queue interrupt is routed through port 1, but both port IRQs
+register the global handler. Ignore the source on port 0, then disable the
+port 1 Linux IRQ for the entire resize. disable_irq() drains hard and
+threaded handlers and prevents a new thread from being woken.
 
-Keep children bound as IRQ-only ports when no PHY is described or when PHY
-setup or netdev registration fails permanently, so an unusable interface
-does not disable its sibling. Disconnect any attached PHY after
-registration failure. Continue to propagate deferred-probe and mandatory
-resource errors.
-
-Resolve referenced PHYs explicitly and apply the driver core deferred-probe
-policy while waiting for them. Once that policy expires, retain the port
-IRQ-only instead of indefinitely blocking its healthy sibling.
-Preserve fixed-link registration and PHY connection errors, and release
-fixed links on probe failure or removal. This avoids permanently binding
-a port IRQ-only just because its MDIO bus has not probed yet.
-
-Publish each prepared port under RTNL, but defer netdev registration until
-both ports are published and shared hardware initialization is complete.
-This prevents userspace or DSA from opening a visible but unusable netdev.
-Initialize RX ring sizing before publication and handle removal of pending,
-unregistered netdevs. Registration failure leaves that port IRQ-only.
-
-Mark the parent as removing under RTNL before depopulating its children.
-Reject late port publication so a concurrent probe cannot reinitialize
-shared hardware or register another netdev during teardown.
-
-Keep shared hardware initialization parent-owned across individual child
-removal so recreating one child cannot reset a live sibling. Mask
-firmware interrupt state before child IRQ handlers are registered, and
-use the allocated ring rather than an order sentinel to decide whether
-the queue still needs initial setup.
+After the drain, mask the device source and rebuild the queue. If setup
+succeeds, re-enable the source before the Linux IRQ. On failure, keep the
+source masked, clear freed queue state and restore the Linux IRQ so a later
+open retries setup safely.
 
 Signed-off-by: Linus Walleij <linusw@kernel.org>
 ---
- drivers/net/ethernet/cortina/gemini.c | 197 +++++++++++++++++++++++++++-------
- 1 file changed, 156 insertions(+), 41 deletions(-)
+ drivers/net/ethernet/cortina/gemini.c | 53 +++++++++++++++++++++--------------
+ 1 file changed, 32 insertions(+), 21 deletions(-)
 
 diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
-index 8f65097e284c..71930aa94cca 100644
+index 71930aa94cca..2bd2bf64b0ec 100644
 --- a/drivers/net/ethernet/cortina/gemini.c
 +++ b/drivers/net/ethernet/cortina/gemini.c
-@@ -18,6 +18,7 @@
- #include <linux/module.h>
- #include <linux/net.h>
- #include <linux/platform_device.h>
-+#include <linux/device/driver.h>
- #include <linux/spinlock.h>
- #include <linux/slab.h>
- #include <linux/dma-mapping.h>
-@@ -25,6 +26,7 @@
- #include <linux/interrupt.h>
- #include <linux/reset.h>
- #include <linux/clk.h>
-+#include <linux/rtnetlink.h>
- #include <linux/of.h>
- #include <linux/of_mdio.h>
- #include <linux/of_net.h>
-@@ -155,9 +157,11 @@ struct gemini_ethernet_port {
- struct gemini_ethernet {
- 	struct device *dev;
- 	void __iomem *base;
-+	/* Protected by RTNL. */
- 	struct gemini_ethernet_port *port0;
- 	struct gemini_ethernet_port *port1;
- 	bool initialized;
-+	bool removing;
- 
- 	spinlock_t	irq_lock; /* Locks IRQ-related registers */
- 	unsigned int	freeq_order;
-@@ -359,18 +363,51 @@ static void gmac_adjust_link(struct net_device *netdev)
- 	gmac_enable_tx_rx(netdev);
- }
- 
-+static void gmac_deregister_fixed_link(void *data)
-+{
-+	of_phy_deregister_fixed_link(data);
-+}
-+
- static int gmac_setup_phy(struct net_device *netdev)
- {
- 	struct gemini_ethernet_port *port = netdev_priv(netdev);
- 	union gmac_status status = { .bits32 = 0 };
- 	struct device *dev = port->dev;
-+	struct device_node *phy_np;
-+	phy_interface_t interface;
- 	struct phy_device *phy;
-+	int ret;
-+
-+	ret = of_get_phy_mode(dev->of_node, &interface);
-+	if (ret)
-+		return ret;
-+
-+	if (of_phy_is_fixed_link(dev->of_node)) {
-+		ret = of_phy_register_fixed_link(dev->of_node);
-+		if (ret)
-+			return ret;
-+
-+		ret = devm_add_action_or_reset(dev, gmac_deregister_fixed_link,
-+					       dev->of_node);
-+		if (ret)
-+			return ret;
-+
-+		phy_np = of_node_get(dev->of_node);
-+	} else {
-+		phy_np = of_parse_phandle(dev->of_node, "phy-handle", 0);
-+		if (!phy_np)
-+			return -ENODEV;
-+	}
- 
--	phy = of_phy_get_and_connect(netdev,
--				     dev->of_node,
--				     gmac_adjust_link);
-+	phy = of_phy_find_device(phy_np);
-+	of_node_put(phy_np);
- 	if (!phy)
--		return -ENODEV;
-+		return driver_deferred_probe_check_state(dev);
-+
-+	ret = phy_connect_direct(netdev, phy, gmac_adjust_link, interface);
-+	put_device(&phy->mdio.dev);
-+	if (ret)
-+		return ret;
- 	netdev->phydev = phy;
- 
- 	phy_set_max_speed(phy, SPEED_1000);
-@@ -531,7 +568,6 @@ static int gmac_init(struct net_device *netdev)
- 	writel(sw_weigh.bits32,
- 	       port->dma_base + GMAC_TX_WEIGHTING_CTRL_1_REG);
- 
--	port->rxq_order = DEFAULT_GMAC_RXQ_ORDER;
- 	port->txq_order = DEFAULT_GMAC_TXQ_ORDER;
- 	port->rx_coalesce_nsecs = DEFAULT_RX_COALESCE_NSECS;
- 
-@@ -1051,10 +1087,17 @@ static int geth_resize_freeq(struct gemini_ethernet_port *port)
- 	u32 en;
- 	int ret;
- 
-+	ASSERT_RTNL();
-+
-+	/* The software free queue interrupt is routed through port 1. */
-+	if (!geth->initialized || !geth->port0 || !geth->port1)
-+		return -ENODEV;
-+
- 	if (netdev->dev_id == 0)
--		other_netdev = geth->port1->netdev;
-+		other_port = geth->port1;
- 	else
--		other_netdev = geth->port0->netdev;
-+		other_port = geth->port0;
-+	other_netdev = other_port ? other_port->netdev : NULL;
- 
- 	if (other_netdev && netif_running(other_netdev))
- 		return -EBUSY;
-@@ -1065,7 +1108,6 @@ static int geth_resize_freeq(struct gemini_ethernet_port *port)
- 		   new_size,
- 		   port->rxq_order);
- 	if (other_netdev) {
--		other_port = netdev_priv(other_netdev);
- 		new_size += 1 << (other_port->rxq_order + 1);
- 		netdev_dbg(other_netdev, "port %d size: %d order %d\n",
- 			   other_netdev->dev_id,
-@@ -1076,7 +1118,7 @@ static int geth_resize_freeq(struct gemini_ethernet_port *port)
- 	new_order = min(15, ilog2(new_size - 1) + 1);
- 	dev_dbg(geth->dev, "set shared queue to size %d order %d\n",
- 		new_size, new_order);
--	if (geth->freeq_order == new_order)
-+	if (geth->freeq_ring && geth->freeq_order == new_order)
- 		return 0;
- 
- 	spin_lock_irqsave(&geth->irq_lock, flags);
-@@ -2387,29 +2429,52 @@ static irqreturn_t gemini_port_irq(int irq, void *data)
- 	return ret;
- }
- 
-+static void gemini_port_clear(struct gemini_ethernet_port *port)
-+{
-+	struct gemini_ethernet *geth = port->geth;
-+
-+	ASSERT_RTNL();
-+
-+	if (!port->id && geth->port0 == port)
-+		geth->port0 = NULL;
-+	else if (port->id && geth->port1 == port)
-+		geth->port1 = NULL;
-+	else
-+		return;
-+}
-+
-+static void gemini_ethernet_disable_irqs(struct gemini_ethernet *geth)
-+{
-+	writel(0, geth->base + GLOBAL_INTERRUPT_ENABLE_0_REG);
-+	writel(0, geth->base + GLOBAL_INTERRUPT_ENABLE_1_REG);
-+	writel(0, geth->base + GLOBAL_INTERRUPT_ENABLE_2_REG);
-+	writel(0, geth->base + GLOBAL_INTERRUPT_ENABLE_3_REG);
-+	writel(0, geth->base + GLOBAL_INTERRUPT_ENABLE_4_REG);
-+}
-+
- static void gemini_port_remove(struct gemini_ethernet_port *port)
- {
--	if (port->netdev) {
--		unregister_netdev(port->netdev);
-+	rtnl_lock();
-+	gemini_port_clear(port);
-+	if (port->netdev && port->netdev->reg_state == NETREG_REGISTERED)
-+		unregister_netdevice(port->netdev);
-+	rtnl_unlock();
-+
-+	if (port->netdev)
- 		phy_disconnect(port->netdev->phydev);
--	}
- }
- 
- static void gemini_ethernet_init(struct gemini_ethernet *geth)
- {
-+	ASSERT_RTNL();
-+
- 	/* Only do this once both ports are online */
- 	if (geth->initialized)
- 		return;
--	if (geth->port0 && geth->port1)
--		geth->initialized = true;
--	else
-+	if (!geth->port0 || !geth->port1)
- 		return;
- 
--	writel(0, geth->base + GLOBAL_INTERRUPT_ENABLE_0_REG);
--	writel(0, geth->base + GLOBAL_INTERRUPT_ENABLE_1_REG);
--	writel(0, geth->base + GLOBAL_INTERRUPT_ENABLE_2_REG);
--	writel(0, geth->base + GLOBAL_INTERRUPT_ENABLE_3_REG);
--	writel(0, geth->base + GLOBAL_INTERRUPT_ENABLE_4_REG);
-+	gemini_ethernet_disable_irqs(geth);
- 
- 	/* Interrupt config:
- 	 *
-@@ -2441,10 +2506,53 @@ static void gemini_ethernet_init(struct gemini_ethernet *geth)
- 	writel(0, geth->base + GLOBAL_HWFQ_RWPTR_REG);
- 
- 	geth->freeq_frag_order = DEFAULT_RX_BUF_ORDER;
--	/* This makes the queue resize on probe() so that we
--	 * set up and enable the queue IRQ. FIXME: fragile.
--	 */
--	geth->freeq_order = 1;
-+	geth->initialized = true;
-+}
-+
-+static void gemini_port_register(struct gemini_ethernet_port *port)
-+{
-+	struct net_device *netdev = port->netdev;
-+	int ret;
-+
-+	ASSERT_RTNL();
-+
-+	if (!netdev || netdev->reg_state != NETREG_UNINITIALIZED)
-+		return;
-+
-+	ret = register_netdevice(netdev);
-+	if (!ret)
-+		return;
-+
-+	phy_disconnect(netdev->phydev);
-+	port->netdev = NULL;
-+	dev_err(port->dev, "netdev registration failed: %d; keeping IRQ-only port\n",
-+		ret);
-+}
-+
-+static int gemini_port_publish(struct gemini_ethernet_port *port)
-+{
-+	struct gemini_ethernet *geth = port->geth;
-+
-+	rtnl_lock();
-+	if (geth->removing) {
-+		rtnl_unlock();
-+		if (port->netdev)
-+			phy_disconnect(port->netdev->phydev);
-+		return -ENODEV;
-+	}
-+
-+	if (!port->id)
-+		geth->port0 = port;
-+	else
-+		geth->port1 = port;
-+	gemini_ethernet_init(geth);
-+	if (geth->initialized && geth->port0 && geth->port1) {
-+		gemini_port_register(geth->port0);
-+		gemini_port_register(geth->port1);
-+	}
-+	rtnl_unlock();
-+
-+	return 0;
- }
- 
- static void gemini_port_save_mac_addr(struct gemini_ethernet_port *port)
-@@ -2496,6 +2604,7 @@ static int gemini_ethernet_port_probe(struct platform_device *pdev)
- 	port->geth = geth;
- 	port->dev = dev;
- 	port->msg_enable = netif_msg_init(debug, DEFAULT_MSG_ENABLE);
-+	port->rxq_order = DEFAULT_GMAC_RXQ_ORDER;
- 
- 	/* DMA memory */
- 	port->dma_base = devm_platform_get_and_ioremap_resource(pdev, 0, NULL);
-@@ -2534,15 +2643,6 @@ static int gemini_ethernet_port_probe(struct platform_device *pdev)
- 	reset_control_reset(port->reset);
- 	usleep_range(100, 500);
- 
--	/* Assign pointer in the main state container */
--	if (!id)
--		geth->port0 = port;
--	else
--		geth->port1 = port;
--
--	/* This will just be done once both ports are up and reset */
--	gemini_ethernet_init(geth);
--
- 	platform_set_drvdata(pdev, port);
- 
- 	/* Set up and register the netdev */
-@@ -2593,18 +2693,26 @@ static int gemini_ethernet_port_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
-+	if (!of_property_present(np, "phy-handle") &&
-+	    !of_phy_is_fixed_link(np)) {
-+		dev_info(dev, "no PHY\n");
-+		goto irq_only;
-+	}
-+
- 	ret = gmac_setup_phy(netdev);
- 	if (ret) {
--		netdev_err(netdev,
--			   "PHY init failed\n");
--		return ret;
-+		dev_err_probe(dev, ret, "PHY init failed\n");
-+		if (ret == -EPROBE_DEFER)
-+			return ret;
-+		goto irq_only;
+@@ -1020,6 +1020,8 @@ static int geth_setup_freeq(struct gemini_ethernet *geth)
  	}
  
--	ret = register_netdev(netdev);
--	if (ret)
--		return ret;
-+	return gemini_port_publish(port);
+ 	kfree(geth->freeq_pages);
++	geth->freeq_pages = NULL;
++	geth->num_freeq_pages = 0;
+ err_freeq:
+ 	dma_free_coherent(geth->dev,
+ 			  sizeof(*geth->freeq_ring) << geth->freeq_order,
+@@ -1060,20 +1062,37 @@ static void geth_cleanup_freeq(struct gemini_ethernet *geth)
+ 	}
  
--	return 0;
-+irq_only:
-+	dev_info(dev, "keeping port for shared IRQ\n");
-+	port->netdev = NULL;
-+	return gemini_port_publish(port);
+ 	kfree(geth->freeq_pages);
++	geth->freeq_pages = NULL;
++	geth->num_freeq_pages = 0;
+ 
+ 	dma_free_coherent(geth->dev,
+ 			  sizeof(*geth->freeq_ring) << geth->freeq_order,
+ 			  geth->freeq_ring, geth->freeq_dma_base);
++	geth->freeq_ring = NULL;
++}
++
++static void geth_set_freeq_irq(struct gemini_ethernet *geth, bool enable)
++{
++	unsigned long flags;
++	u32 val;
++
++	spin_lock_irqsave(&geth->irq_lock, flags);
++	val = readl(geth->base + GLOBAL_INTERRUPT_ENABLE_4_REG);
++	if (enable)
++		val |= SWFQ_EMPTY_INT_BIT;
++	else
++		val &= ~SWFQ_EMPTY_INT_BIT;
++	writel(val, geth->base + GLOBAL_INTERRUPT_ENABLE_4_REG);
++	spin_unlock_irqrestore(&geth->irq_lock, flags);
  }
  
- static void gemini_ethernet_port_remove(struct platform_device *pdev)
-@@ -2695,6 +2803,9 @@ static int gemini_ethernet_probe(struct platform_device *pdev)
- 	spin_lock_init(&geth->irq_lock);
- 	spin_lock_init(&geth->freeq_lock);
- 
-+	/* Quiesce firmware state before child IRQ handlers are registered. */
-+	gemini_ethernet_disable_irqs(geth);
-+
- 	/* The children will use this */
- 	platform_set_drvdata(pdev, geth);
- 
-@@ -2706,10 +2817,14 @@ static void gemini_ethernet_remove(struct platform_device *pdev)
+ /**
+  * geth_resize_freeq() - resize the software queue depth
+  * @port: the port requesting the change
+  *
+- * This gets called at least once during probe() so the device queue gets
+- * "resized" from the hardware defaults. Since both ports/net devices share
+- * the same hardware queue, some synchronization between the ports is
+- * needed.
++ * This is called when a port is opened or its RX ring size changes. Since
++ * both ports/net devices share the same hardware queue, some synchronization
++ * between the ports is needed.
+  */
+ static int geth_resize_freeq(struct gemini_ethernet_port *port)
  {
- 	struct gemini_ethernet *geth = platform_get_drvdata(pdev);
+@@ -1083,8 +1102,6 @@ static int geth_resize_freeq(struct gemini_ethernet_port *port)
+ 	struct net_device *other_netdev;
+ 	unsigned int new_size = 0;
+ 	unsigned int new_order;
+-	unsigned long flags;
+-	u32 en;
+ 	int ret;
  
-+	rtnl_lock();
-+	geth->removing = true;
-+	geth->initialized = false;
-+	rtnl_unlock();
-+
- 	devm_of_platform_depopulate(&pdev->dev);
- 	writel(0, geth->base + GLOBAL_INTERRUPT_ENABLE_4_REG);
- 	geth_cleanup_freeq(geth);
--	geth->initialized = false;
+ 	ASSERT_RTNL();
+@@ -1121,13 +1138,8 @@ static int geth_resize_freeq(struct gemini_ethernet_port *port)
+ 	if (geth->freeq_ring && geth->freeq_order == new_order)
+ 		return 0;
+ 
+-	spin_lock_irqsave(&geth->irq_lock, flags);
+-
+-	/* Disable the software queue IRQs */
+-	en = readl(geth->base + GLOBAL_INTERRUPT_ENABLE_4_REG);
+-	en &= ~SWFQ_EMPTY_INT_BIT;
+-	writel(en, geth->base + GLOBAL_INTERRUPT_ENABLE_4_REG);
+-	spin_unlock_irqrestore(&geth->irq_lock, flags);
++	disable_irq(geth->port1->irq);
++	geth_set_freeq_irq(geth, false);
+ 
+ 	/* Drop the old queue */
+ 	if (geth->freeq_ring)
+@@ -1137,14 +1149,10 @@ static int geth_resize_freeq(struct gemini_ethernet_port *port)
+ 	geth->freeq_order = new_order;
+ 	ret = geth_setup_freeq(geth);
+ 
+-	/* Restart the interrupts - NOTE if this is the first resize
+-	 * after probe(), this is where the interrupts get turned on
+-	 * in the first place.
+-	 */
+-	spin_lock_irqsave(&geth->irq_lock, flags);
+-	en |= SWFQ_EMPTY_INT_BIT;
+-	writel(en, geth->base + GLOBAL_INTERRUPT_ENABLE_4_REG);
+-	spin_unlock_irqrestore(&geth->irq_lock, flags);
++	/* Enable the queue interrupt only after successful setup. */
++	if (!ret)
++		geth_set_freeq_irq(geth, true);
++	enable_irq(geth->port1->irq);
+ 
+ 	return ret;
  }
+@@ -2407,6 +2415,9 @@ static irqreturn_t gemini_port_irq(int irq, void *data)
+ 	irqreturn_t ret = IRQ_NONE;
+ 	u32 val, en;
  
- static const struct of_device_id gemini_ethernet_of_match[] = {
++	if (!port->id)
++		return IRQ_NONE;
++
+ 	geth = port->geth;
+ 	spin_lock(&geth->irq_lock);
+ 
 
 -- 
 2.56.1
