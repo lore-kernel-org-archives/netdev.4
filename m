@@ -1,49 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797489661;
-	b=xr/By+jBpfMDh0YzXyoe+9VMXeIoxscyhEyQLp+xS/CdjnIyRv8sN49azYyKsqm26+7h
-	 nVk5JgKDNcUVQ21hbe1Zd6MI2/l/loMZf6MEdizZSW8nheI7xFaCOd3CFFwAsFJhw/u92
-	 0a2yt8r1YOhJZnsXBpAHJ7CwiXBEzuZ7lTfU8UPS7WRShNLwa1A2glkFZhfRBRM7nKZmJ
-	 sQXIeLjQDTJ8k47G6sX3vO7jQx5fn8Lxp54miGXowyGqxFz8osfz3jTjLOlEc3Bvk/LhC
-	 LL558rpAXAMvGYLDDcJvXEGq2V9/jZ9955Hj5sQ7YQcXPc+7+K+7j6r85cpsGVLKe2g==
+	t=1797489741;
+	b=sC8biyNJ1F+M+U/VjgvS8ptWkTNzKLjY0QcUsvQe5A7/TgneAyrNjJ4I6WH7abF7AYbK
+	 AslDB8jKOwyUVD/iLEwq+XjYKBz1W1UTKV8AViSlnzpb9rc6N4y/wioX+8HucxtrKld2v
+	 YEw2cAnxt11iPYZn1YYrYXV/rEaXVSf6sMp02LIrZVn7wvncOd+l3bZF3JbzpWitIb5pH
+	 TSoIefpM5xC9VKwnXKbfgoNL9dbwF15/DsYED06zf8Ap2e7qsW0KEmmem9wMvbth6SRDj
+	 Jr338lUIA8l7EbQJUzep1iQG3sr9dU8itusS+tN4LCal8vFF9w0zjgRbQQHctRMpntA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797489661;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=mw7VmiOZY1dx06P11G25nqmNeVZgTSFs+EmnekNF8CA=;
-	b=yBss0j7vcKaY2EI+p5s5vOzwOBg29OdD7BL7JF266zP9Az3GyPCeeBOyxNsm1COdLPXE
-	 sB8AIIstVlN5BeOCZRO0s/XVk8nJuHMZZEJb5+Q4rilc958Bkf0Xo3CCfuoFEvSelbEih
-	 A8IG/cHoCXNZzadnL1lgkL/nEaE42NC38SSd5Gs2+P+spYjXbMbOWSrmEyskwwoa9KhQ/
-	 iA9dkj5fDgg05zor3g8SWzyfbsafj6U/wBtLVzU7pSMu541Ub6lFYnKsgE76fFlbFid3I
-	 Hec2HG/moMa6SlTeg9IAO13fSFDN7h/XmYHcfxiec5hA8+3OTj36PqqqS5VwCUQ12rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489741;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VYJ+BMnrgGoW8KfYN06ZLp1v8ueHEhpE1Syh5bhtDVw=;
+	b=oxXhhIHmu7ADVaIIkhI7UoJ8+LxvULxbvBvthhvDaeDvsP3TKVTrCR7K4B77p1eyxAVk
+	 AaXEDrjhyva7R6pNep+SqvzWlCVr7q2QIiPbrobbcALo3gu0OidYJIlFrqRvsF/26wZrw
+	 oR74MjUS1MmI8cjSLeQs5KKfhZ5zrmbKYsxnKQEUeKXcw51OYOx/Y/xI7/lfO587YL79D
+	 NekPc6gqqy0g5gOPVavgCYmWujx7jcb64KegEFNCjE09iZRopXVzBkm+bo9H0pD0bVSvb
+	 qEjaVpknP+MEoDFrzlbeuKnvX5Atq+g6kv3MBUr3u7XTkXylgt/bHWiXrvNUg/0ZpDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dXuYdwt0;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 59FB7606A31D;
-	Thu, 17 Dec 2026 06:41:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59FB7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=ixOn7lBC;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0CAC606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 06:42:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0CAC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dXuYdwt0
-Received: from [100.79.224.137] (unknown [4.194.122.136])
-	by linux.microsoft.com (Postfix) with ESMTPSA id B399320B7169;
-	Wed, 16 Dec 2026 22:40:55 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com B399320B7169
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797489659;
-	bh=mw7VmiOZY1dx06P11G25nqmNeVZgTSFs+EmnekNF8CA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=dXuYdwt0nhdWeAUNd6QTrgfBmHEW6NqbBqTw8IZBPN9hnwAppwH5PvuxhEPQXKtYB
-	 XGfSecUxycs05njAaqOi8QJK+RlsFnTQfguIWUpxGlHoMNUgeGwN16RnEvS6nAnhax
-	 96MHDB6M1c4Y2KJ1wj33NDKrNPGMmCkumWtJ45Q0=
-Message-ID: <e0235a75-af30-411b-940a-bfda1aab1096@linux.microsoft.com>
-Date: Thu, 17 Dec 2026 12:10:53 +0530
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=ixOn7lBC
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so3694695e9.2
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 22:42:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=blackwall.org; s=google; t=1797489739; x=1798094539; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VYJ+BMnrgGoW8KfYN06ZLp1v8ueHEhpE1Syh5bhtDVw=;
+        b=ixOn7lBCx5bHeM9cTEbEEWY+349N3qdxiVLZcAwbaFjPjiH1RUpue8U1CJP9M5+EMF
+         iZ5D9ec/QHGXCEntcTtk7rhOBkgP30gOfAZSQ4znMVQyyqor29R8C5KebOxwl2fcDz0Q
+         ZNd3UEY7c3W/qaaANVQeaziKEfX8RRsg3mB3kqKjs1ixnS16gJNsTSB9agAop0ZGRwF8
+         muyPG/AjYsDj6GYKxYnjL8/qQggmD8qBqidwJVFgR3m+SHQ+gvT7kLAsrGTdEJQhtwKi
+         p4DheM9d5JcY4XId6RISOaXy9NkKXlrq13efnr8RMOBPsTTS3GBK02PvRTHyPfxY7IPy
+         h7eQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797489739; x=1798094539;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VYJ+BMnrgGoW8KfYN06ZLp1v8ueHEhpE1Syh5bhtDVw=;
+        b=RMubez90IJdtPyBoxPVHfObz50Nejd8xNVPHmHab4Zn8gMfWdYad6iw2Az/vRHo5gw
+         nCpuTgKJhl5TPlne1hrmMYw/QRelqqLsQE3y1ylPtdSLzsgYkZegVfe816/rZSnSCl1B
+         ePgePCGILsuHyTf9/0Mxqh+5qHrHParI14LAPeGgcCad4bEpbFgNhrGQGjUiMWqdkIqh
+         zh9weAFmUonh5KBZkcyTWwNOlrP5yz6jgwRYtuwDjW+rvGP+eByM9Gt1KBsp7PvqVtJj
+         jw1GQ6hkD6GQpS3uXjjZ3kVzHfcDzRaZ8d8N6a5F494rrKW2JgrMkPMh3gHH1/xXF3gU
+         /GVA==
+X-Forwarded-Encrypted: i=1; AL+hErEEGFg56QadAOz0Rp4MmBmAR5RMiI213BBFmbFxUwgC4C8vuh7j4HgH/Aq8+jarozpyNBjWV0c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHqHt9PTQVPd/rdFpSRlywcd5kaUPE4pwMYALNJqYKaMQVflO+o
+	LOXOeTaWADbEJyNk2+PBQ0roMd3Iqncl+xiYC5HbxY1pIYGfLIvRY2Q+/LGVe8FHN95k4M7gXV+
+	0Xojy
+X-Gm-Gg: AZFdTZcOL8Cj0bGXysf6MmIiIGvg8GvUkSPx39X755nviGNznEgMdWIHeNqIybb2VFM
+	//dFtDh10lNl1DpVeB1FtZ3MjGyj32zhlu1Ec7pCXvTcLfRtwOuh61DUtzxVHptQErH4gv28jkm
+	Lb7waiwSwoOZrweZbC/emcwjyYbt6aD8ESzqchofApkfmWBz/GHf/gEwmuEeGXK7hJVRVOXxcBU
+	DMjuN2aopDIXCQsVKJ5Xp0/mbTNVhwlLH5pE+P/k4YTWY71Iv/deSQcHZJwfiPv2lO4RHIVkuiw
+	xLsrQepGREZqCMT0Z350Lmoum5w8shGsvduaPBetMwH84xkDz2dKKLKv8MGgtTKuix+ZQoukwCZ
+	HQvm4nIhemnJHvWn5m2GfYGzA3CZbDv+uxcxzL1MhftiWHhrLHICfdJ4yEo5uaVGx8Vwr85akWw
+	LLIUpTzmgVVCPeQMffoY3rEGlmqQpwNXfNwJhYT/GQ1ONo7S2/P3Ow9xEetSsD1vwbnZ3dN374O
+	3+T3sqQwp17tqCtocwp8KmkUpDYX+Vof26QnxZ/qtI66bw3JHvPOTGXbgUsggDkGOiRYJKMdZxM
+	f5RQLvUbqBB2pTcV6IARaZjFOlIHc+S3E8NqdsDxK4TC5/jDPsg4w3sRBdn+zJjEo+nPT/Oy1Hz
+	v4nzQ
+X-Received: by 2002:a05:600c:3b8b:b0:4bd:a0a3:4dab with SMTP id 5b1f17b1804b1-4bda0a34f72mr5993075e9.29.1797489739108;
+        Wed, 16 Dec 2026 22:42:19 -0800 (PST)
+Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd934852a2sm53711445e9.2.2026.12.16.22.42.18
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 22:42:18 -0800 (PST)
+Message-ID: <24ac407f-ebbf-4453-9531-ac53a8cd94b6@blackwall.org>
+Date: Thu, 17 Dec 2026 08:42:17 +0200
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -54,158 +94,67 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v3] net: hv_netvsc: Preserve RSS indirection table
- across device recreation
-To: Simon Horman <horms@kernel.org>
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, shradhagupta@linux.microsoft.com,
- linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
- gargaditya@microsoft.com, ssengar@linux.microsoft.com,
- Amir Boussejra <amir@boussejra.com>
-References: <20261208111811.795852-1-gargaditya@linux.microsoft.com>
- <20261216135559.GD192805@horms.kernel.org>
-Content-Language: en-US
-From: Aditya Garg <gargaditya@linux.microsoft.com>
-In-Reply-To: <20261216135559.GD192805@horms.kernel.org>
+Subject: Re: [PATCH RFC net] bridge: match the leaving host when shortening
+ the group timer
+Content-Language: en-US, bg
+To: a2071264258@gmail.com, Ido Schimmel <idosch@nvidia.com>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
+Cc: bridge@lists.linux.dev, netdev@vger.kernel.org
+References: <20261217-bridge-m2u-leave-v1-1-458a646acccb@gmail.com>
+From: Nikolay Aleksandrov <razor@blackwall.org>
+In-Reply-To: <20261217-bridge-m2u-leave-v1-1-458a646acccb@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 16-12-2026 19:25, Simon Horman wrote:
-> On Tue, Dec 08, 2026 at 03:18:06AM -0800, Aditya Garg wrote:
->> Changing the MTU, channel count or ring sizes, as well as suspend/resume,
->> recreates the RNDIS device and frees the RSS indirection table. The
->> replacement is zeroed, but the user-configured flag survives and prevents
->> default initialization, directing all RX traffic to queue 0.
->>
->> Save the custom table before teardown and restore it after host queue
->> negotiation if its size and queue indices remain valid. Otherwise use
->> defaults and report the lost configuration only after attachment succeeds.
->> Preserve the cached RSS key across successful recreation.
->>
->> If subchannel setup or RSS programming fails, keep the device usable but
->> clear the active table and key caches and report the custom table lost
->> after attachment succeeds. This prevents nonzero netlink retries from
->> being skipped because they match settings that were not restored.
->>
->> Also free the saved device information if detach fails during suspend,
->> releasing the RSS snapshot and any retained BPF program reference.
->>
->> Use GFP_KERNEL for the saved device information and RSS table allocations,
->> as all callers run in sleepable context.
->>
->> The lost-table notification uses ethtool_rxfh_indir_lost(), introduced by
->> commit 0475f9e779b456 ("ethtool: Track user-provided RSS indirection table
->> size").
->> Backports to trees without that commit must adapt the user-configured
->> state handling to the older IFF_RXFH_CONFIGURED mechanism.
->>
->> Fixes: 4cab498f33f7 ("hv_netvsc: Allocate rx indirection table size dynamically")
->> Reported-by: Amir Boussejra <amir@boussejra.com>
->> Closes: https://lore.kernel.org/all/40fb2352-4859-4334-849b-f6a4229605a1@boussejra.com/
->> Signed-off-by: Aditya Garg <gargaditya@linux.microsoft.com>
->> ---
->> Changes in v3:
->> - Clear the cached RSS hash key in rndis_filter_device_add()'s single-channel
->>    fallback, matching the subchannel failure path in netvsc_attach().
->> - Log guidance to reconfigure both the RSS hash key and indirection table
->>    after RSS restoration failure or fallback with an RSS table.
->> - Update commit message.
->>
->> Changes in v2:
->> - Use GFP_KERNEL for the RSS table snapshot and the existing device-info
->>    allocation.
->> - Update the commit message to cover all recreation triggers, failed-suspend
->>    cleanup, and the lost-table notification dependency for older backports.
->>
->> v2: https://lore.kernel.org/all/20261203071129.396360-1-gargaditya@linux.microsoft.com/
->> v1: https://lore.kernel.org/all/20261125065620.1604647-1-gargaditya@linux.microsoft.com/
->>
->>   drivers/net/hyperv/hyperv_net.h   |  2 ++
->>   drivers/net/hyperv/netvsc_drv.c   | 46 ++++++++++++++++++++++++++++++-
->>   drivers/net/hyperv/rndis_filter.c | 37 +++++++++++++++++++------
->>   3 files changed, 75 insertions(+), 10 deletions(-)
->>
->> diff --git a/drivers/net/hyperv/hyperv_net.h b/drivers/net/hyperv/hyperv_net.h
->> index 4841367fdab2..aef30cb52010 100644
->> --- a/drivers/net/hyperv/hyperv_net.h
->> +++ b/drivers/net/hyperv/hyperv_net.h
->> @@ -182,6 +182,8 @@ struct netvsc_device_info {
->>   	struct bpf_prog *bprog;
->>   
->>   	u8 rss_key[NETVSC_HASH_KEYLEN];
->> +	u16 *rss_indir_table;
->> +	u32 rss_indir_size;
->>   };
->>   
->>   enum rndis_device_state {
->> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
->> index 1d43c73fd73f..d2a1a38bd744 100644
->> --- a/drivers/net/hyperv/netvsc_drv.c
->> +++ b/drivers/net/hyperv/netvsc_drv.c
->> @@ -928,10 +928,11 @@ static void netvsc_get_channels(struct net_device *net,
->>   static
->>   struct netvsc_device_info *netvsc_devinfo_get(struct netvsc_device *nvdev)
->>   {
->> +	struct net_device_context *ndc;
->>   	struct netvsc_device_info *dev_info;
->>   	struct bpf_prog *prog;
+On 17/12/2026 04:04, huanglicheng via B4 Relay wrote:
+> From: huanglicheng <a2071264258@gmail.com>
 > 
-> Please preserve reverse xmas tree - longest line to shortest - order
-> for local variable declarations.
+> With multicast-to-unicast enabled, a bridge can maintain multiple port
+> groups for the same multicast group and port, distinguished by source
+> MAC address.
 > 
->>   
->> -	dev_info = kzalloc_obj(*dev_info, GFP_ATOMIC);
->> +	dev_info = kzalloc_obj(*dev_info);
->>   
->>   	if (!dev_info)
->>   		return NULL;
+> The final loop in br_multicast_leave_group() only compares the port before
+> shortening a port group's timer. Unlike the preceding loop, it does not
+> use br_port_group_equal(). A Leave from one host can therefore shorten
+> an unrelated host's timer to the last-member interval. Without another
+> report, that unrelated host loses its membership prematurely.
 > 
-> ...
+> Use br_port_group_equal() in the final loop as well. This matches the
+> leaving host when multicast-to-unicast is enabled and preserves the
+> port-only match when it is disabled.
 > 
-> 
->> @@ -1023,6 +1040,7 @@ static int netvsc_attach(struct net_device *ndev,
->>   	struct netvsc_device *nvdev;
->>   	struct rndis_device *rdev;
->>   	struct bpf_prog *prog;
->> +	bool rss_failed = false;
->>   	int ret = 0;
->>   
->>   	nvdev = rndis_filter_device_add(hdev, dev_info);
-> 
-> Ditto.
-> 
->> @@ -1036,6 +1054,19 @@ static int netvsc_attach(struct net_device *ndev,
->>   		if (ret) {
->>   			nvdev->max_chn = 1;
->>   			nvdev->num_chn = 1;
->> +		} else {
->> +			ret = rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key);
-> 
-> Please prefer lines less than 80 columns wide in Networking code
-> where it does not reduce readability (subjectively, that is the case here).
-> 
-> 			ret = rndis_filter_set_rss_param(nvdev->extension,
-> 			                                 dev_info->rss_key);
-> 
->> +		}
->> +
->> +		if (ret) {
->> +			netdev_err(ndev,
->> +				   "unable to restore RSS parameters (ret %d); reconfigure both RSS hash key and indirection table.\n",
-> 
-> But leave strings unbroken (no need to update the line above).
-> 
->> +				   ret);
-> 
-> ...
-> 
-> pw-bot: changes-requested
+[snip]
 
+The change makes sense and it seems this case has been broken since mcast-to-unicast
+day 1, so I'd suggest targeting net-next.
 
-Thanks for the review, Simon. I've addressed all of these points in v4:
-https://lore.kernel.org/all/20261217062839.273246-1-gargaditya@linux.microsoft.com/
-
-Regards,
-Aditya
+> ---
+>   net/bridge/br_multicast.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/net/bridge/br_multicast.c b/net/bridge/br_multicast.c
+> index ae4fa050b..3ea377643 100644
+> --- a/net/bridge/br_multicast.c
+> +++ b/net/bridge/br_multicast.c
+> @@ -3833,7 +3833,7 @@ br_multicast_leave_group(struct net_bridge_mcast *brmctx,
+>   	for (p = mlock_dereference(mp->ports, brmctx->br);
+>   	     p != NULL;
+>   	     p = mlock_dereference(p->next, brmctx->br)) {
+> -		if (p->key.port != pmctx->port)
+> +		if (!br_port_group_equal(p, pmctx->port, src))
+>   			continue;
+>   
+>   		if (!hlist_unhashed(&p->mglist) &&
+> 
+> ---
+> base-commit: c4d02c5edb1218ccb97c886b0ba2034689c677dc
+> change-id: 20261217-bridge-m2u-leave-bbcab0c8e475
+> 
+> Best regards,
+> --
+> huanglicheng <a2071264258@gmail.com>
+> 
+> 
 
