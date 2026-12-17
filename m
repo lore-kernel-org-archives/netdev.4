@@ -1,66 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797491329;
-	b=umoz5yp+uSqsp27l9RZv75WQfhtpjTQDTkXl1VBHgfcplXxcg4ZZVrKOHhNwzwEOirwf
-	 qh1KLX8hN4wCrBDMMGyRq0EbdmVCpNGJruiBZk4gJ0psySZrsPtF5OUjrxXITJBParGqV
-	 M/Msu4DySD8lT8nAHIlTtHAq4R5mWusQkwNhAmBVO9o0XHsj7BTKP/pP6/jd2zJOYMYxa
-	 mnbcQlQR4+il8vVWTUkQpFTXLN0WAZO9f2JAyg2q6MLBlDZjGnuuL262FqlczcZMzN8Rc
-	 k9ma314prv+KbLEF/ttTP2Rewe41eMsvYENZMJCBSBLmeZO609d6bA4z+Ib2lDKme3w==
+	t=1797491610;
+	b=RjT7lSvsg1LWRV8eQQWNXrGa2qegdVh3nIO2k595g0J6ilNJPjx8fRKmq84/ewS6U1f/
+	 gIGJ286kR3JAQVt/zbWYwGBWfLzk7/rNdQyQzrjfkTRb8SeEiZmz2QwSC/8bSddtcJrd1
+	 S8bfRTpU07iAe7UpgwwkqUvDzHdEwuNWy1qF1NOrzGmbiA2vKMBMyXJLp+ac0hws+4tn7
+	 CP+VfKH0yGLpJ9KfzZyisV1aGi7BvsWpMwTFweYpx9DXdi0g4tbuxSqkYp2FNxhDhzWLd
+	 OR0aIYASnfVM1Rt1cVuDFYIMACROdTbMnILuFQVpmbrR+lDcWG58ymwr6YNdez2gC8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797491329;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=s1p0g/lxseDwdXwrPZpmHhSynPxkjLa4cDxmONhcLOw=;
-	b=J6B8DRO3z49jwCdtpWLAOhUNTH/SxdfTgGyZt9Mor+TdwdnNJavaYafodAwXbZOVFszU
-	 +NyCgS3M3STIEqG5X/zXmdt/vlxxXF9za2EorDUeUiYHZlQ+tpvVIEYK1c5Cq6s48qoRj
-	 tD1w9zvcnklHvzSV1F9ZZJAjwoXmCOfpMC3rR8k6UOPSO0cBEIzCXPgke8oZccpHlS/GH
-	 RlUDQBPN+4wkEY7/RR4kuQclSmRGKHYhul3m8Ab65scUq5zkYm5/h/LBFegPlNwiqsNQb
-	 vt2Rl/3GE/2y2Wx4s1W040RGXK79GjetNuVO2MCV5teIbf5CZRE2GkoCbqusch4q/mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797491610;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=EsqoLNoXieqZ2muid7wMpR3llLg6thA+NNuT9B4jZ0E=;
+	b=fnCtlzxukbEiFIrpTcXc3f35iUASe2uT1kjwiVDhU8QzJJpRyjA2oX7CPr9H+peG4xNL
+	 /1tA/oDX/+oDfKpZRNliRowAOK9T3pSnZprJBLMcs01CzLoG9XlQIiQbtnQIuBdrYbnTm
+	 qA1xJvnHmLhyZkb7E3Ewsne2Sz0dhW9ZySHNYk9YOUECFBS9sj5+XhKhf9M9O5M3Aeh/u
+	 PT4BHEXU4VnSuQ5uCP6VOqii6yRd15p0zXHjOtaSlySRyf/Bp4HsFW/KqzEH2Cm7iOH1J
+	 yJt+j5c8nnJSK49zrdAu/Fi15k6KgAP4DIBnaf4Vcsf1nGNelZdxqpvMJGu0nBE6J+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=tOuapOfd;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=T5JtH6yJ;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1BC5606A31D;
-	Thu, 17 Dec 2026 07:08:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1BC5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E08B8606A32D;
+	Thu, 17 Dec 2026 07:13:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E08B8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=tOuapOfd
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=s1p0g/lxseDwdXwrPZpmHhSynPxkjLa4cDxmONhcLOw=; b=tOuapOfdC5f5sjJRtCDb5vfndJ
-	41DjisXPGEryCnISwty7RgHojHwZUFFwmP08kWXey+zl60ekuVorkW1aQWchULqiMqbIvtH8tLhf+
-	zVHhpddwr7nZ21PbaMPAM0w5xWFMmdFelHAHH0jHg/qk+x30lyOOofTLxKZa7PlIij8A=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xe5bS-005ciS-50; Thu, 17 Dec 2026 08:08:38 +0100
-Date: Thu, 17 Dec 2026 08:08:38 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Martin Schiller <ms@dev.tdt.de>
-Cc: Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Jiri Pirko <jiri@resnulli.us>,
-	Florian Fainelli <f.fainelli@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Vivien Didelot <vivien.didelot@gmail.com>,
-	John Crispin <john@phrozen.org>, netdev@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net 0/2] net: dsa: two fixes for the fastest ageing time
-Message-ID: <7e0726c0-2c5c-496e-b399-68905ebeab57@lunn.ch>
-References: <20261217-dsa-ageing-v1-0-d6f460b1b42f@dev.tdt.de>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=T5JtH6yJ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id A9A814E419F8;
+	Thu, 17 Dec 2026 07:13:25 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 75A68604ED;
+	Thu, 17 Dec 2026 07:13:25 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 46FFC103C125C;
+	Thu, 17 Dec 2026 08:13:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797491604; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=EsqoLNoXieqZ2muid7wMpR3llLg6thA+NNuT9B4jZ0E=;
+	b=T5JtH6yJBFs4rj63slxxud17f6ocexgXMcibklxlYVQm/LpGGsEEE3qvaApUA14CPhDObs
+	u+jE5RcTlw4S/z83p0LYxo2yb59FAwpdiErUx9AaTHkL2bOTFi4a6JNJK9my9q1ZSr8t1f
+	i6I6Ht+afl0fTucyOWDO2dNyHu/wlUPlHwkBpRyme3JcirnozedBJZ3J5wbqd0a/0grHQq
+	9Q9IVM55G3pQsjbtAKyKaF5zCMgSR8nkojv1XqscdPpyHIZfA8l8gx9uaNSHlCe2tczPrZ
+	8/E9qL6eU4J8JQTsePsE0kkTXEB4h3bNZY5Qix1uQPrIB69LPu8DHd3gngXsnQ==
+Message-ID: <5ceb7e9f-6423-4ce7-ae22-2154cd241db9@bootlin.com>
+Date: Thu, 17 Dec 2026 08:13:16 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,16 +62,98 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-dsa-ageing-v1-0-d6f460b1b42f@dev.tdt.de>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 2/2] selftests: drv-net: Introduce a selftest for
+ ethtool EEE
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
+ Willem de Bruijn <willemb@google.com>, Eric Dumazet <edumazet@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Russell King <linux@armlinux.org.uk>, Heiner Kallweit
+ <hkallweit1@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Oleksij Rempel <o.rempel@pengutronix.de>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>,
+ Florian Fainelli <f.fainelli@gmail.com>, thomas.petazzoni@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org
+References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
+ <20261210155631.149671-3-maxime.chevallier@bootlin.com>
+ <37e6bb37-9cd5-42e7-ae37-541fc4c451e8@lunn.ch>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <37e6bb37-9cd5-42e7-ae37-541fc4c451e8@lunn.ch>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, Dec 17, 2026 at 08:02:48AM +0100, Martin Schiller wrote:
-> DSA programs the shortest ageing time of all ports of a switch, as
-> computed by dsa_switch_fastest_ageing_time(), because the ageing time of
-> most switches is one for all their bridges. Two things go wrong there:
 
-Please search the archive. There have been patches posted which i
-think are fixing these issues.
 
-      Andrew
+On 12/15/26 14:26, Andrew Lunn wrote:
+>> +def eee_test_active(cfg):
+>> +    """ Validate that the EEE status matches what both ends advertise.
+>> +
+>> +    EEE is reported as active only when it's enabled, and when both the local
+>> +    device and the peer advertise it for the speed the link runs at.
+>> +
+>> +    Failing this test can happen if the MAC driver reports EEE as active
+>> +    without looking at the negotiation result.
+>> +    """
+>> +
+>> +    eee = eee_setup(cfg)
+>> +    link = ethtool(f"{cfg.ifname}", json=True)[0]
+>> +
+>> +    ret, lp_adv = get_local_eee_lp_advertising(cfg)
+>> +    if ret != 0:
+>> +        raise KsftSkipEx(f"{cfg.ifname} doesn't report the LP's advertising")
+> 
+> If we have got this far, we know the device under test has basic EEE
+> support. Rather than skip if LP is missing, maybe it should return a
+> failure, in order to encourage LP being provided?
+
+Yes good point
+
+> 
+>> +@ksft_disruptive
+>> +def eee_test_advertise_disabled(cfg):
+>> +    """ Validate that we don't advertise EEE when it's disabled.
+>> +
+>> +    This runs with 'eee off', or as-is on devices that don't support EEE at
+>> +    all. In both cases the LP must not see any EEE mode from us.
+>> +
+>> +    Some PHYs advertise EEE out of reset. phylib clears the advertisement when
+>> +    EEE is disabled, which is also the case when the MAC driver never called
+>> +    phy_support_eee().
+>> +
+>> +    Failing this test likely means that the PHY keeps advertising EEE on its
+>> +    own, either because nothing clears its advertisement, or because the PHY
+>> +    driver uses the wrong register for it.
+> 
+> I can think of one more reason. The PHY device is doing EEE on its
+> own, without the help of the MAC, and without any controls. For
+> phylib, the PHY driver is missing the .disable_autonomous_eee callback
+> to turn this off.
+
+Ah true yes, I'll update that
+
+> 
+> EEE only works in full duplex modes. So you could check that:
+> 
+> 1: Local supported/advertised/LP never lists Half link modes.
+> 
+> 2: If both ends support a common Half link mode, start in a common
+> Full link mode with EEE enabled, and then cause the link to
+> renegotiate to the Half mode. Check that EEE is disabled. Then return
+> back to the Full mode and ensure EEE is enabled again and no settings
+> have changed.
+
+Ok for that too yes :)
+
+I was also wondering if we should throw-in some tests that would actually
+run traffic through the interfaces with LPI on/off on each end, as a poorly
+configured EEE can also create instabilities, but that would also substantially
+increase the tests's runtime...
+
+Maxime
+
+
