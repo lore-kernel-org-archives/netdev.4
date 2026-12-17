@@ -1,69 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495227;
-	b=PEKmdiwvK+6JUvnSkprOZca4PZ1kTQsVYC8gOuvrSr/+m2jBjGyXSO4dAFPfu2ddAB4C
-	 p9lXiFj7cwviXKei165lu7UijdOdRbwxrIGg3GbvZifoAjixgjGl7e1nSxj/skwzRRIvA
-	 xpPH2aHvz7fEfWYuRHWzETMmi1USHV5ySWygCpSHs11QQzDKkVo/GWXzftRa+9oRHaXF8
-	 Y5O9xlCTXL+N7R2JRWGCM3uPVdAXEb/bIyh/knaVSHnoWnvMUW3RJv5dGz+aHYk45f3jK
-	 2HGmVzVjhqGZ97E119pZhl1I0aF6R0Xpz2q5QLh7ACeH7V1Re7JkvntwPs1rbfa/hbg==
+	t=1797495295;
+	b=T5vSXpLW3FpwSHztfr1BtMU0y2q+c+GgQfkXZu87PDH82mwlLT67Khjupq2eoYwe3JX5
+	 +rEW1QetdnF1BhSPdbORILoylMTGAJ9IuB2wXm/emDqXU/B23Tj5vwiXjr20xhwv5G7CC
+	 WluI/7ARQeDNaw/2Bs11Ey5Zce9vGWoNxBGI6kIMvtilt2XktEA8ZFw3tO+UfSnGpzHtR
+	 rf3T95fuCOy5AmVgyx8ullgZrs5TYyPMC7USsU9O//Fy49QgQ7Weahu2mqmCqum2Al8Sg
+	 9KTE3/x0FT2mYrme9ZnUu+d4D00Uvx66Boaktz7k/0sd4WA3YnqD4Y1WtBy9dZeVz4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495227;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
-	bh=7Fu20h/+WLLdC85gXXckPbKmjTzs2eIxm3NX4uZYo9o=;
-	b=nmaaQvS2kxBhV2nhWsjQ3Rgr65sDFofpcOlOhxceuEAGqBIJXusEofuh4YCJNSv6mXCo
-	 wxr2g7g60rTSbw/2Li1UvFrAbst3RfLjVyyHH+hRM1LUbcCMqDJ1kRWyzCE0Om28yL7/J
-	 mbvP3dFzsfpm7DBMn0155zYuvegsU1JWVq1319mmf72Tjawydu7d3J7CKsJs6HEF3Nzo3
-	 DNRfMULRWVpYCP0Fg30alg+VJQlrJcKWzXBFlUlZnlkbcI4W+PRrXBQHDiVc+s0OHXOJH
-	 bhWKxVtJouu2NJ4MnISf8dRdhjNl6mpxIDjF7JybOH/UwUvdDrYiEBLkdB2T6B0vKZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495295;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy;
+	bh=paTDAeBQm9SCQ/aC7DVI4ph7I1SbHSQNPwzuCRKSyH4=;
+	b=2NLnPt+lqh/cvP0i1oxhRjNaTtitgBQ5hg60Z09pRMc9smO3C9KCtge4OvgVS9/vnlDM
+	 zEZakgpg14syDBQOSXI4sQ/4XjsC5gsuWxgtAmzV8i4kLrCsCoDvHF1vJojOugiCgZ0A2
+	 /1Cx2YXJgHTee8l59wUom8BhfpbhmUei3KDRMop86lWDx99JMyFsBVduvl/mmBrBlZ5Qv
+	 2/5VAzTEgHxgSh3qHPiSNLKK53sphn355+QwJBYcEZttc9EHpdG27agG0jgU/M/WEhabP
+	 R4TEGfMUmyP666JYo7qczTF5pgfVObA0UWYkCtqVYYek4YiKpkJUF6ZWYdxdVhsfgfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="lXZewd/f";
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=cbmsVE2e;
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E431606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 08:13:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E431606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86910606A329;
+	Thu, 17 Dec 2026 08:14:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86910606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lXZewd/f
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 503311A1AF3;
-	Thu, 17 Dec 2026 08:13:44 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1BDDB604ED;
-	Thu, 17 Dec 2026 08:13:44 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1408E103C1116;
-	Thu, 17 Dec 2026 09:13:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797495223; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=7Fu20h/+WLLdC85gXXckPbKmjTzs2eIxm3NX4uZYo9o=;
-	b=lXZewd/fg1AsO60uQsk1XarmpzVQqxLCOBXohDtCjdpXdMHJ//vwJbfiLVnMOyIrwE0Fcd
-	NrjkwmeYgxCA6mzyDkB8QcCl37cybe8AoxX6lPpD3qXl0NH0hLH4PJvJ+zDlHQaMssC7sF
-	VPAGdBjDf7Z8kx+9k2SICcpIbvvRNtdSq+TcTy7uAMBSALeiFmcDOqm38lMN7thXJZ+ggP
-	L6fcK4NWAkyjZlLkCuMUFuqCOJo3oMmQlcBwB7RglP6yhoir8eY2fbvusUbILKjrCVQ3/L
-	XzDSvWDzf5R6ov9ag1+Fla4c595JAZ/cRlYpt+9JESBNPViUQmXWOTQFDN9Yyw==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Cc: Marcin Wojtas <marcin.s.wojtas@gmail.com>,  Russell King
- <linux@armlinux.org.uk>,  zzjas98@gmail.com,  Andrew Lunn
- <andrew+netdev@lunn.ch>,  "David S. Miller" <davem@davemloft.net>,  Eric
- Dumazet <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>,  Paolo
- Abeni <pabeni@redhat.com>,  netdev@vger.kernel.org
-Subject: Re: [PATCH net v2] net: mvpp2: don't arm stats_work from ethtool
- get_stats on a down port
-In-Reply-To: <20261216-kbug-l2870-v2-1-6b497121cb77@gmail.com> (Zijie Zhao
-	via's message of "Wed, 16 Dec 2026 14:03:30 -0600")
-References: <20261216-kbug-l2870-v2-1-6b497121cb77@gmail.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 17 Dec 2026 09:13:33 +0100
-Message-ID: <87bj6k72aa.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=cbmsVE2e
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id CEB1120754;
+	Thu, 17 Dec 2026 09:14:52 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id vII-GLaHsyQc; Thu, 17 Dec 2026 09:14:52 +0100 (CET)
+Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1.secunet.com (Postfix) with ESMTPS id 29CB4205CF;
+	Thu, 17 Dec 2026 09:14:52 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 29CB4205CF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1797495292;
+	bh=paTDAeBQm9SCQ/aC7DVI4ph7I1SbHSQNPwzuCRKSyH4=;
+	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
+	b=cbmsVE2eemLLhecdMJwafAlkNmVTaAI4nWjtc/Nadzlre9DkzDIpGEBOHA2TiGCsw
+	 MxZXC6NBjWukXkHaoVOvKY5VtawLEtX8fQuMb2fWk12JZkrnLY0jiN4hj4flbxYJTE
+	 hju8euRHLJ9s2Ebh2z56SL0eWm+Do2UGjkGw9kqDZS2J18UtSOgrH3chMdCwkVjIv8
+	 3Qt0R7jC0t8VqU/6iBoaHZXv0zePnexFzcQVFQ09I8gqxPGaHF+23TDBTkzlVwkErT
+	 HFddFBw1SDDm5rwNW7VudOkTjEclqKK2+3XoGpGpxnrcA+u1wlSronEylP773vE/t+
+	 TssW2oZuItn7Q==
+Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Thu, 17 Dec
+ 2026 09:14:50 +0100
+Received: (nullmailer pid 2875626 invoked by uid 1000);
+	Thu, 17 Dec 2026 08:14:49 -0000
+Date: Thu, 17 Dec 2026 09:14:49 +0100
+From: Steffen Klassert <steffen.klassert@secunet.com>
+To: Ralf Lici <ralf@mandelbit.com>
+CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+	<willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan
+	<shuah@kernel.org>, Nicolas Dichtel <nicolas.dichtel@6wind.com>, Sabrina
+ Dubroca <sd@queasysnail.net>, <netdev@vger.kernel.org>,
+	<ipsec@lists.linux.dev>, <linux-kselftest@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Antonio Quartulli <antonio@mandelbit.com>
+Subject: Re: [PATCH ipsec v4 2/2] selftests: net: add a test for xfrm policy
+ removal
+Message-ID: <ayOZ-aOoR7-o4DLQ@gauss4>
+References: <cover.1796810617.git.ralf@mandelbit.com>
+ <d0446c928d1257025f200b2e71bf8cb5566518da.1796810617.git.ralf@mandelbit.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,26 +87,22 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <d0446c928d1257025f200b2e71bf8cb5566518da.1796810617.git.ralf@mandelbit.com>
+X-ClientProxiedBy: EXCH-03.secunet.de (10.32.0.183) To EXCH-01.secunet.de
+ (10.32.0.171)
 
-On 16/12/2026 at 14:03:30 -06, Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org> wrote:
+On Wed, Dec 09, 2026 at 11:37:53AM +0100, Ralf Lici wrote:
+> Check that a connected UDP socket that cached its route through an allow
+> policy stops sending in plaintext once that policy is deleted, deleted
+> by index, expires or is flushed.
+> 
+> Signed-off-by: Ralf Lici <ralf@mandelbit.com>
+> Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
 
-> From: Zijie Zhao <zzjas98@gmail.com>
->
-> mvpp2_ethtool_get_stats() goes through mvpp2_gather_hw_statistics(),
-> which re-arms the self-rearming stats_work, even when the interface is
-> down. Only mvpp2_stop() cancels the work, so it keeps polling the
-> counters every second, and removing the device frees the port with the
-> work still pending, leading to a use-after-free.
->
-> Only re-arm the work when the interface is running; otherwise just
-> read the counters under gather_stats_lock.
->
-> Found by a static analysis tool.
->
-> Fixes: e5c500eb298a ("net: mvpp2: fix GOP statistics loop start and stop conditions")
-> Suggested-by: Miquel Raynal <miquel.raynal@bootlin.com>
-> Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+Please submit selftests to ipsec-next, even if it directly relates
+to a fix. We need to care that just important fixes go to the
+ipsec tee at this point of the development cycle.
 
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Thanks!
