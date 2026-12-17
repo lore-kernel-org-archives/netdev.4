@@ -1,64 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497414;
-	b=ul34/AXddsO2KrSVBuKg0EpWmjMWeF69O9HGzsMAanx5DgP9JHWPQhV/NgqZz3JitUJr
-	 u+Ms3mIwe2ToUraDqNHS1/+tEv/f1kqVubvvfv7DyB8VMSyyIXvCmMXfJG5yI+T1veRtd
-	 +vuujoHogE6OgCr5+C8yhK3u8HUABDT2r0SxPmmZXYpQVqookJMuafMheRyhpTwWRQ6MK
-	 CGGNqAl9Hp0MOwarpGTTtjwpedfzF47iIwp8nnn0TCZgLhBfvfjiPit7d+SyxLVyPfh/2
-	 2IFogtHYz9ycXd+r3QDnHqLHcW0rpdU3Dt7uyiEp/4E7EuSDKgIfMUogESfLCxU4nOg==
+	t=1797497422;
+	b=IWVtFzcU6FIW4eNMBXZkna4tSy1zQobxXxhWcwsnSCsJMqDcESXCWlv9mVsq6Ak2BawT
+	 NiFjokiRr2XqCc7F+VRuCdyucCYXhKxZSI+mTFCI/g3yniPC0Yl5Dk+/JzeVffrtbZhef
+	 MnZv6cemH3jobf2FoJtIfJY+oAQvGVWWdaFdiY7zSeVZ399CNy7Ww5sr0wFD5cBYg5KiZ
+	 ZHZ2G6SvpHMgYYqwYoG7pQ8eTd4ss7EwVUrTtLTTH14WpNGgBFsMmcgIYUWJsbxaKohXg
+	 uS0aGUv/g4yvN/dk9hM3A1P4WzlKwGn9g6ABgQHZx0HS4KvTWfOIRnvzgXjjy6qmOMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497414;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497422;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=g+IptD74HGEZyciuIca4bGgvVF5vamyMA6Vx932AHa4=;
-	b=LRgl2LePQtaKsjookjJjqYGAY4S40F+zXKNBRA0zP0TtUoMzrm+au8VFcjNeTXqFZnRS
-	 l1YqixOr380qaZ+/WNPJw2aGpRhUejxANCUUO14y9ko8+Y9T68oduL38KuQ72i1li/CKX
-	 Iqqx3toK1/i5z6DJ7aXpTMcMRwmld4E01xxmn+E+pFb3Dtu3B8ukmbP6H9SsuM7H2cn8c
-	 7KvnG36/OD3etP5DquwS3Q0idZ2vwL8eWMLUbxLiCzFIQS4sB1X7I+mbgFNd7bS4mEjrw
-	 VvV3b1bH9zYrq+6rqEY6RJUsnbSxcZw4fmm7UkT80PwCpZbiPHrFxu/EDw5BQkaaFYg==
+	bh=6R2KF1NYAcrj0w1QOsfzBB3gGEbAFvdgromS0LZWlUw=;
+	b=TO6FfMe7W4jBhOTi0Td0kG5sR+D34qkaDb+r07NcHgSpwyKub6K4S3uPK88qal5o+Yju
+	 ksfSPwGzd4sBPdtZzeZ7rr3yDq8IiGuarFhY/ylrIWJaz2bxb+ZaG7K048h9D95WbwSTJ
+	 ily2zD2hVrWvh4Y18Z+4j6/4HI0G7Uwxk9UdOy2ok4RSgbF5b4Z3jxKfvBLkMtBaJcMBS
+	 hsl9W6u1THLH+ccwJYqRsgz79+o7fQRnfVzD9GLOkYSAaww+6m0tuTcllcP71te8VcIaQ
+	 tWx0ymf+9i4g/tdnBz/YW6rE0EnhlbCWiiy1hEmRiWs9m1G34nSrLEkXd1D4hbAvIkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.49
-Received: from out28-49.mail.aliyun.com (out28-49.mail.aliyun.com [115.124.28.49])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hVrfvcma;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Wtyj1aee;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1B99606A696;
-	Thu, 17 Dec 2026 08:50:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1B99606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06713431|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0844309-0.00110973-0.914459;FP=18374515763565841970|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037026024;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kQ6u274_1797497402;
-Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kQ6u274_1797497402 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 16:50:03 +0800
-From: Kyle Switch <kyle.switch@motor-comm.com>
-To: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	andrew@lunn.ch,
-	hkallweit1@gmail.com,
-	linux@armlinux.org.uk,
-	Frank.Sae@motor-comm.com,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: ming.xu@motor-comm.com,
-	xiaolin.xu@motor-comm.com,
-	jianmin.wang@motor-comm.com
-Subject: [PATCH net-next v31 2/4] net: phy: add genphy_c45_pma_test_mode() helper
-Date: Thu, 17 Dec 2026 16:49:52 +0800
-Message-Id: <20261217084954.2475807-3-kyle.switch@motor-comm.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261217084954.2475807-1-kyle.switch@motor-comm.com>
-References: <20261217084954.2475807-1-kyle.switch@motor-comm.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F230606A696
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 08:50:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F230606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hVrfvcma;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Wtyj1aee
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797497420;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=6R2KF1NYAcrj0w1QOsfzBB3gGEbAFvdgromS0LZWlUw=;
+	b=hVrfvcmarbbEFBh/qTQ69aBuij0baAeqTOUAlYk9KinrzUiqn1FCHtctQxhcs+BGBAINaV
+	2KxscSv6iKciw1WAfQZyaPNuJKI1nfwShsUI/DT3fpKp+PSY8Pze9SgXVj+CtpXZr6Jbxb
+	syvSx6KQM7zqt9Xbx0/7wypkB3HebZc=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-662-fgfhhIBPNkGIbukxt_sq9Q-1; Thu, 17 Dec 2026 08:50:17 +0000
+X-MC-Unique: fgfhhIBPNkGIbukxt_sq9Q-1
+X-Mimecast-MFC-AGG-ID: fgfhhIBPNkGIbukxt_sq9Q_1797497417
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4eb3f785deaso350842f8f.1
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 00:50:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797497416; x=1798102216; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6R2KF1NYAcrj0w1QOsfzBB3gGEbAFvdgromS0LZWlUw=;
+        b=Wtyj1aeelBCjRIdK9cuCLB1XQPGK+0JA2fsP1J6JMY6sh/zzkZ7b4p7v8iDyaUdYtq
+         S2p92qBCwqyNQkPbHIsqNCmMwA4v1F5tSX6XyWHYCwwtfjzAxoYJUf4Xks0QG+O3siR5
+         jZM8x7lFo+JOXQ9dXsIfpclqi9MO+siuu4Tz9qssi6FkzJnpQiJdkJ6TgOGYrv33WgnX
+         SsfUdEMJehzJFD6waLpNFipUzK62S7xxMVxQJnuP6VcIppVjPa2xgopX3MfisekDPiGP
+         ucwyKcZuqH1hZEZA/++mYtCbHNRU3tD66yJGCnC0qhbs0wCjxqjuddNNn2fhnfow8fXr
+         Qu9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797497416; x=1798102216;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6R2KF1NYAcrj0w1QOsfzBB3gGEbAFvdgromS0LZWlUw=;
+        b=lQ/fKsNi8SfJZtFkzQtalnhu5r1BS/MRfUEd1njXyPK67GrUu/RLCtY8ZWvRoEUI21
+         aBbwJfs6BtyRVGKFqutWF+uihLNqjT9P+Chg82zgJx+o4MBCTWBmfQPJTIQYF6gWhgOa
+         Ou03jxbljPQGtG6eWZn9Q7coDVwdSK8PRdnSfpOT20JXeG7O1Di1N7LfvuCr5lQbm6Pr
+         EeHR3RNguLH/R/KGZ5lLIRtHTvWQdjZFIWfDItV6hbGgxQ5xFGjRZBmHpu2xcF5viCBQ
+         2yoAxa+pNtQaGfFUQn306/sAjXWxPxWHiUW+bYc9nunQm1LJnS4jKkLfHkPij8Rse1+c
+         uxbA==
+X-Forwarded-Encrypted: i=1; AL+hErG0xA4WiHy2qZgIaK0coHd3TOO2VD4+LwDa/FA6isbjYAjY9a9ZrO1q7vyOEUe0mHJ84+uT4mQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHajK6RQyaeBRLnvEuy2jpFNHesWcPaMVVAINJLAh1LLGghG2D/
+	yM6Zn9O/Y5YX6UBUFZIT14QdVGwAEyjNlJ/GUse9IMERka4JJor9EHZYyGefcywHphXbmIKqalq
+	KtL+PX111MuH0M1BUPeDbuwKP1RexlJqrtBdyit2U8PQ6gzL9Yvos/Qdbpj/7IDNEHQ==
+X-Gm-Gg: AZFdTZeLuwJi8otdlqYzanRyMaKbY+d243J/Ikiv0UkKiUHbtHhAkq6Kd40Z6s2bKRP
+	Zu2DusdYOUxfbAc0bIofySbwlb64vDLU0be4lG/rt5ulrirDjWDzZcRs4PJjwJwAm3TEf+1o9Ch
+	Ay3JQto6HWcqyKpvPUbom5yCEhT3OIRqt7YhTkIjwb5vpLfNVFUDsxMKHkOPt0gdxsjFpLle2P1
+	oA3oLx/FHNOWFrsLzKKrZnSTic/f0biehUToRKmSielGNWxz9tALg925NmAeI4HbhRK76BEAYDJ
+	6KYK+qeFog8TSULJb+dGiZmVst4AYEzFGSEbx613o0V0e3qjE8lY3oAtj2IkJGm3A0T9FaRKu7c
+	YrwX0jnBLLN5HDgrH2n1PhXTIdk93cqHMoxUop2pOd6EC0IvVy/p5BCTpV++rHIV9fif8Iwi0mM
+	STJrHk5nURHn1L1MKX9YqgW43QkprqxFy46DR5ARMC
+X-Received: by 2002:a05:6000:2489:b0:4e3:7b17:2463 with SMTP id ffacd0b85a97d-4eb83caac3emr5513208f8f.6.1797497416501;
+        Thu, 17 Dec 2026 00:50:16 -0800 (PST)
+X-Received: by 2002:a05:6000:2489:b0:4e3:7b17:2463 with SMTP id ffacd0b85a97d-4eb83caac3emr5513157f8f.6.1797497416009;
+        Thu, 17 Dec 2026 00:50:16 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec0ebf1e36sm2286294f8f.59.2026.12.17.00.50.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 00:50:15 -0800 (PST)
+Message-ID: <4109a1a1-df55-4d9c-9d59-264c9243d9eb@redhat.com>
+Date: Thu, 17 Dec 2026 09:50:13 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,143 +112,53 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2 7/7] eth: bnxt_en: restart Rx queues when
+ their IRQ moves to another NUMA node
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: davem@davemloft.net, michael.chan@broadcom.com, netdev@vger.kernel.org,
+ edumazet@google.com, andrew+netdev@lunn.ch, horms@kernel.org,
+ pavan.chebbi@broadcom.com, bjorn@kernel.org, joe@dama.to
+References: <20261120035214.369158-1-kuba@kernel.org>
+ <20261120035214.369158-8-kuba@kernel.org>
+ <3071ab77-670d-46d1-aa5b-f01274b5f7cf@redhat.com>
+ <20261216160952.67f30cde@kernel.org>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261216160952.67f30cde@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Add an exported helper to program the 10GBASE-T PMA test mode control
-register (1.132). Bits 15:13 select Normal or Test Mode 1..7, and bits
-12:10 select the dual-tone pair used in Test Mode 4.
+On 12/17/26 01:09, Jakub Kicinski wrote:
+> On Tue, 24 Nov 2026 11:02:31 +0100 Paolo Abeni wrote:
+>> Sashiko feedback looks relevant.
+> 
+> AFAICT all the Sashiko reports are pre-existing bugs.
+> Sashiko doesn't flag the as pre-existing because they used to only
+> trigger with TPH, and now trigger with on cross-NUMA moves as well.
+> 
+> AFAIU TPH on any moderately recent AMD system == an L3 cache
+> (which is <= than a NUMA node). So if restarting queues when IRQs
+> move is a problem the TPH logic will trigger a lot more of those
+> than NUMA tracking.
 
-The helper takes a single @test_mode argument into which the mode and
-frequency selectors are OR'ed, so both fields are written in one
-read-modify-write. Test Mode 4 requires a valid frequency selector;
-missing or reserved encodings (000, 011, 111) return -EINVAL. Other
-modes leave bits 12:10 unchanged.
+Thanks, I was not aware of the full context.
 
-Add the pre-shifted MDIO_PMA_10GBT_TESTMODE_* and
-MDIO_PMA_10GBT_TESTFREQ_* defines to the uAPI header accordingly.
+>> On top of that, some systems (many?) have irqbalanced enabled by default,
+>> and that will move around NIC irqs routinely (!!!). I'm wondering if it
+>> make sense some flag private flag to make this behavior optional?
+> 
+> irqbalanced still touches networking interrupts? I thought (tho no
+> idea where I got that from) that after decades of step 1 of networking
+> optimization guides being "disable irqbalance" they got their act
+> together?
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
----
- drivers/net/phy/phy-c45.c | 54 +++++++++++++++++++++++++++++++++++++++
- include/linux/phy.h       |  1 +
- include/uapi/linux/mdio.h | 19 ++++++++++++++
- 3 files changed, 74 insertions(+)
+AFAIK yes. Also I think it's not the only case touched here. My
+understanding is that restarting the queue should increase chances of
+dropping packets when moving IRQs around. Some users may want to keep
+such drops to the minimum at the expense of performances after the
+move (RT/zero drop use-cases).
 
-diff --git a/drivers/net/phy/phy-c45.c b/drivers/net/phy/phy-c45.c
-index 828af4c4e9d4..0693ea343b8b 100644
---- a/drivers/net/phy/phy-c45.c
-+++ b/drivers/net/phy/phy-c45.c
-@@ -1444,6 +1444,60 @@ int genphy_c45_fast_retrain(struct phy_device *phydev, bool enable)
- }
- EXPORT_SYMBOL_GPL(genphy_c45_fast_retrain);
- 
-+/**
-+ * genphy_c45_pma_test_mode - configure the 10GBASE-T PMA test mode
-+ * @phydev: target phy_device struct
-+ * @test_mode: test mode selector, optionally OR'ed with a transmitter
-+ *             test frequency selector
-+ *
-+ * Program register 1.132. Bits 15:13 select Normal or one of Test Mode
-+ * 1..7; bits 12:10 select the dual-tone pair transmitted in Test Mode 4.
-+ *
-+ * @test_mode must be one of the MDIO_PMA_10GBT_TESTMODE_* values. For
-+ * modes other than Test Mode 4, bits 12:10 are left unchanged. Test
-+ * Mode 4 requires a valid frequency selector to be OR'ed in, using one
-+ * of MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_1..5; the reserved encodings
-+ * 000, 011 and 111 are rejected.
-+ *
-+ * Return: 0 on success, -EINVAL for an invalid mode or frequency
-+ * selector, or a negative error code on register access failure.
-+ */
-+int genphy_c45_pma_test_mode(struct phy_device *phydev, u16 test_mode)
-+{
-+	u16 mode = test_mode & MDIO_PMA_10GBT_TESTMODE_MASK;
-+	u16 freq = test_mode & MDIO_PMA_10GBT_TESTFREQ_MASK;
-+	u16 mask = MDIO_PMA_10GBT_TESTMODE_MASK;
-+	u16 val;
-+
-+	/* Reject bits outside the two supported fields. */
-+	if (test_mode & ~(MDIO_PMA_10GBT_TESTMODE_MASK |
-+			  MDIO_PMA_10GBT_TESTFREQ_MASK))
-+		return -EINVAL;
-+
-+	if (mode == MDIO_PMA_10GBT_TESTMODE_4) {
-+		/* Validate that freq is a legal dual-tone encoding */
-+		switch (freq) {
-+		case MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_1:
-+		case MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_2:
-+		case MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_3:
-+		case MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_4:
-+		case MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_5:
-+			mask |= MDIO_PMA_10GBT_TESTFREQ_MASK;
-+			break;
-+		default:
-+			return -EINVAL;
-+		}
-+	} else if (freq) {
-+		return -EINVAL;
-+	}
-+
-+	val = mode | freq;
-+
-+	return phy_modify_mmd(phydev, MDIO_MMD_PMAPMD, MDIO_PMA_10GBT_TESTMODE,
-+			      mask, val);
-+}
-+EXPORT_SYMBOL_GPL(genphy_c45_pma_test_mode);
-+
- /**
-  * genphy_c45_plca_get_cfg - get PLCA configuration from standard registers
-  * @phydev: target phy_device struct
-diff --git a/include/linux/phy.h b/include/linux/phy.h
-index f1b1ad1dd82f..7b401169ebe1 100644
---- a/include/linux/phy.h
-+++ b/include/linux/phy.h
-@@ -2368,6 +2368,7 @@ int genphy_c45_loopback(struct phy_device *phydev, bool enable, int speed);
- int genphy_c45_pma_resume(struct phy_device *phydev);
- int genphy_c45_pma_suspend(struct phy_device *phydev);
- int genphy_c45_fast_retrain(struct phy_device *phydev, bool enable);
-+int genphy_c45_pma_test_mode(struct phy_device *phydev, u16 test_mode);
- int genphy_c45_plca_get_cfg(struct phy_device *phydev,
- 			    struct phy_plca_cfg *plca_cfg);
- int genphy_c45_plca_set_cfg(struct phy_device *phydev,
-diff --git a/include/uapi/linux/mdio.h b/include/uapi/linux/mdio.h
-index 2806f60ed105..eea7b2ed6217 100644
---- a/include/uapi/linux/mdio.h
-+++ b/include/uapi/linux/mdio.h
-@@ -63,6 +63,7 @@
- /* Media-dependent registers. */
- #define MDIO_PMA_10GBT_SWAPPOL	130	/* 10GBASE-T pair swap & polarity */
- #define MDIO_PMA_10GBT_TXPWR	131	/* 10GBASE-T TX power control */
-+#define MDIO_PMA_10GBT_TESTMODE 132 /* Test mode control */
- #define MDIO_PMA_10GBT_SNR	133	/* 10GBASE-T SNR margin, lane A.
- 					 * Lanes B-D are numbered 134-136. */
- #define MDIO_PMA_10GBR_FSRT_CSR	147	/* 10GBASE-R fast retrain status and control */
-@@ -320,6 +321,24 @@
- /* PMA 10GBASE-R Fast Retrain status and control register. */
- #define MDIO_PMA_10GBR_FSRT_ENABLE	0x0001	/* Fast retrain enable */
- 
-+/* PMA 10GBASE-T test mode register */
-+#define MDIO_PMA_10GBT_TESTMODE_MASK	0xE000	/* Test mode control */
-+#define MDIO_PMA_10GBT_TESTMODE_NORMAL	0x0000	/* Normal */
-+#define MDIO_PMA_10GBT_TESTMODE_1	0x2000	/* Test Mode 1 */
-+#define MDIO_PMA_10GBT_TESTMODE_2	0x4000	/* Test Mode 2 */
-+#define MDIO_PMA_10GBT_TESTMODE_3	0x6000	/* Test Mode 3 */
-+#define MDIO_PMA_10GBT_TESTMODE_4	0x8000	/* Test Mode 4 */
-+#define MDIO_PMA_10GBT_TESTMODE_5	0xA000	/* Test Mode 5 */
-+#define MDIO_PMA_10GBT_TESTMODE_6	0xC000	/* Test Mode 6 */
-+#define MDIO_PMA_10GBT_TESTMODE_7	0xE000	/* Test Mode 7 */
-+/* PMA 10GBASE-T Transmitter test frequencies (valid in Test Mode 4) */
-+#define MDIO_PMA_10GBT_TESTFREQ_MASK		0x1C00
-+#define MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_1	0x0400	/* 001: 47 / 53   */
-+#define MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_2	0x0800	/* 010: 101 / 103 */
-+#define MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_3	0x1000	/* 100: 179 / 181 */
-+#define MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_4	0x1400	/* 101: 277 / 281 */
-+#define MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_5	0x1800	/* 110: 397 / 401 */
-+
- /* PCS 10GBASE-R/-T status register 1. */
- #define MDIO_PCS_10GBRT_STAT1_BLKLK	0x0001	/* Block lock attained */
- 
--- 
-2.25.1
+Possibly a tiny reason, I'm not sure if you already considered it.
 
+/P
