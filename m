@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495555;
-	b=ON9K+syNK68WKJ5t6akGXTrG8DNWZDMQQogs0Gy5L8qnyMlYWeiEBay3HkYC540nQnHy
-	 YujpyB2QLH+GWCENUHJpaylolkZtEpQ8v4MVcz2kU570Ny2QENyGH0S5Gp9SHIdWdAEJQ
-	 Af7eebN6Y6kyZhzIO0PFRRhn5/Z3ZtAXqtOHokE/s/EQLfpOfbsK5+cf25pssfWvUVbKN
-	 K41U+ra9T8EJU4qbTQqs8CKcggS5l9LS6qER/BFfEOr2kgFE+Kfw/iwSUQYkLnswvHg6W
-	 4eogMwsY2CGYUvt6KvtI6aFMvPJ9ohn1ZEfK51z3oq2UYA/mrZ4Ul7DHynERnhBWB8A==
+	t=1797495605;
+	b=OVqbC5R4l0Eish+SIPA2bNeWt6aUz/653TECMkG23KzlIwYJkMFECRiYOHRccaUDA44m
+	 KPHiNHa6CHEglT7s1MBgwh0oz7bSSr46N8C5m49DdFWdCRsJ5PcPKTByGc+Zn37TYkYDN
+	 whHdHAWWJ7LvOzrdrMqQpTG7flxJf/AHHok5ifALYniFRSzK3fsYFVFGYsofDfIHkaQvk
+	 e/eIa4XzcZf2/iDkhAcftfi2zx1bqPYhYyRcWG1ipX9ylsHx0kvGqwdAdXqjG/sgGfhpb
+	 emDgvHfdFi1qT6k77LM6rj/b2Cc7Gx+OerDLc+2Vb4blll621Kx7E5o1ZMBe4txRfxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495555;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zV9Q84TCi52XOR/MKzDYE1xuU3WjPacQXUe8M40xzTc=;
-	b=Jhe+8p7A8mcqszIxO5GP50JCt/tul31D75yhC8F8kJT8fsADdQawzzCOp20ZkQQQs3/z
-	 D6dsK2SDygdkx4FA2nuEw9zmQDt/doKFxyT8hW/17e/FC9F/RrKrIVD60TuR7RSMq+lS7
-	 vWINuLNvY61kUk+FtedhCqx9SXhSFu+NRkrKDPJioANHT+v62loDNs9Lw/DvgADyZ9YAa
-	 +VSudtkfDuOYOpyGPhP5wUqoB7+buUbJBrDl9CR9GSphAO4vzUqoHWa4ffMa/ytlooqsw
-	 9BTaef6eN5gYDoHrlnfopBzPCcsM1TAEPgKmRC71G6NLztiXhvaE64jgKQgeU3CV8JQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495605;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
+	bh=4gANPXx2blnW2T2dmwOef63i/t2n8hh6uM08yLYUG8g=;
+	b=5SGZK0UueD4IKce4BpE6fX7x6j6TAr6i5l/56VnTsPibIgDpvZ4UiqpBhJu1rI6NOZ1r
+	 VQoAv0yzqm/W/+6EOvP3SyD00QQNz49Au0v05Z9aveMOxGynD8TD5LR3SR+z0ulP+iULz
+	 0YgNcrfIVU+86PRek7KLuQMyZxSWqINBip5g+b3qtVmiY5OENiT5TNF2z8Os7A8x+9Azz
+	 W0yt21v43JomktJxbl62X/YPdv5DOhNQ0guhNixEZMXG8NuAHFw4T1OP2+AoNNe8wQl5S
+	 tnWP6iImnyTo6A823MMIAPgOCvM356vg3a18fb0N8C0COzKIEIiW7locweak5/eM14Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8sjHUA4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=j24TItvv;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D1DA606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 08:19:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F147E606A337
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 08:20:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F147E606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8sjHUA4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEECB1F00936
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 08:19:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797495554;
-	bh=zV9Q84TCi52XOR/MKzDYE1xuU3WjPacQXUe8M40xzTc=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=l8sjHUA4qqP3oPgt3nsJy9H6gk5HtrdN8ytWtsHtehJ13Bz6C+V2com5y/XWXG2N+
-	 i6SoHdyEhstrBT4wsaNx3RxYMLj4bADV0um08YufB3H4HL+ChhZqqAav2Jnb/Okwm0
-	 Bk1DyeeJMR2VG1wAPBOKku2E+ENL4M4gdDNbwvt+j1RmXaT8zLLIUOfXzqidjUYKES
-	 OohZGOcOHSmnC5Zj8FDLRvrfqymfYN7DPmhSZ1CVg8Btpa24StJy+K+eUs4WA/1vin
-	 pQzk+p5g4vAdSeeDKfmil1dClaZbWvUl8Q2+iYXVoqDcY69jsCze2JWaI2aXbOhYtW
-	 Ocg1CTFBNI4Tw==
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5be4fea434bso828031e87.1
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 00:19:14 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGyy1aEsKVg1fCxG7k0uZLBMccZHRtF9CZz0JlKgOyMvfhHoMCMWNZTvjljiQM3mgLVNe75C4Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJUatWagX26U9XmQo7M31Ef53w0DdbsGHP4ZZ3jVRysHzZdzeA
-	DoUg95LJXUtH6fu6TILtVv0N14O+2QFZDVW9F5f0jZjAuINk29GDv7cazZdEDH9kHs3bOxbNPkU
-	B/Z0UxBbTvUHnOFJrtKh0m+QOns8q+GA=
-X-Received: by 2002:a05:6512:65d4:20b0:5c1:4ef6:ac11 with SMTP id
- 2adb3069b0e04-5c5555a4215mr445821e87.42.1797495553299; Thu, 17 Dec 2026
- 00:19:13 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=j24TItvv
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 2CA2E240103
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:20:02 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1797495602;
+	bh=4gANPXx2blnW2T2dmwOef63i/t2n8hh6uM08yLYUG8g=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding:From;
+	b=j24TItvv6zGj2kFnfHQnudiHIDtVTxTukgfnPS2dgFmxB6QWgFicb+Uxw9AdZPqJ+
+	 Gr00mZEcSxlHpVj6Pj7VkJ++RtI/tfrjqUF+DCryLFwFfI/jqnv2Q6jL+oOXag/l78
+	 g5OlT/pM+OsevPaM+N8cVTbq+OF/X648eUy9WBKgng2XJUz5OUQgrB0z5/YyFYtu0R
+	 JI0dqUEvLjClopuH6tKn+yJjkqE3r00H5QNEPWwMax4unAV/sNViOPDLXhqpZcsHaU
+	 ByIMpKuFkhJIf6B4PQWh+aL6AhE7LmlV8es8zeHSu0lxZp1xPbS0txDJ7V2b73bvvm
+	 Ic3+p4LB2YZ0A==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jqkGy5RtBz9rxX;
+	Thu, 17 Dec 2026 09:19:54 +0100 (CET)
+From: Nick Hainke <nick.hainke@posteo.de>
+To: intel-wired-lan@lists.osuosl.org
+Cc: Nick Hainke <nick.hainke@posteo.de>,
+	netdev@vger.kernel.org,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Dima Ruinskiy <dima.ruinskiy@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Paul Menzel <pmenzel@molgen.mpg.de>,
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>
+Subject: [PATCH iwl-net] igc: return -EBUSY from getcrosststamp() while PTM is stopped
+Date: Thu, 17 Dec 2026 08:19:57 +0000
+Message-ID: <20261217081946.2014243-1-nick.hainke@posteo.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,293 +79,152 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213112607.477267-2-wens@kernel.org> <179744560788.3136.5042029879660244897@kernel.org>
-In-Reply-To: <179744560788.3136.5042029879660244897@kernel.org>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Thu, 17 Dec 2026 16:19:00 +0800
-X-Gmail-Original-Message-ID: <CAGb2v66XN8R=5k+Xnk3SA_2D_v1RWfX+wmg9rGBVWs0soMKPYg@mail.gmail.com>
-X-Gm-Features: Aa3M54rMJj72NEBlYTigfHDRWQiNR0Du1TSuMKTJSAS2DgxepR7nSlycNzTtRNQ
-Message-ID: <CAGb2v66XN8R=5k+Xnk3SA_2D_v1RWfX+wmg9rGBVWs0soMKPYg@mail.gmail.com>
-Subject: Re: [PATCH net v2 1/2] net: stmmac: align BUF_SIZE_2KiB to 16 bytes
- within 11-bit descriptor field
-To: netdev-bot+sashiko@kernel.org
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net, 
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, 
-	netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	aiyengar1990@gmail.com, david.laight.linux@gmail.com, 
-	james.hilliard1@gmail.com, lorenzo.bianconi@oss.qualcomm.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 2:26=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wro=
-te:
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 (1) =C2=B7 Medium: 1 =C2=B7 Low: 1
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] For normal descriptors, the patch hard-caps the RX buffer at
->   2032 bytes but leaves the MTU limits as they were.
+igc_down() stops PTM before it resets the adapter: igc_ptp_suspend()
+calls igc_ptm_stop(), which clears IGC_PTM_CTRL_EN. PTM stays off for
+more than 10 ms, until igc_reset() calls igc_ptp_reset().
+igc_ptp_getcrosststamp() takes ptm_lock, but it does not know that PTM is
+off. A PTP_SYS_OFFSET_PRECISE request in this window triggers a PTM cycle
+that cannot complete, logs "Timeout reading IGC_PTM_STAT register" and
+fails with -ETIMEDOUT.
 
-This is covered by Arun's patch "net: stmmac: Limit the MTU of normal
-descriptors to one RX buffer", but it targets net-next and has changes
-request.
+Switching a taprio offload on or off schedules such a reset. phc2sys from
+linuxptp exits when the ioctl fails with ETIMEDOUT. With 325 of these
+resets in about 12 hours and phc2sys reading the PHC of an I226 once per
+second, phc2sys exited 14 times, each time within 40 ms of the "Reset
+adapter" message.
 
-Either way RX MTU > 2040 or 2044 is already broken due to size
-alignment issues, as mentioned in the commit message.
+Record under ptm_lock whether PTM is active, and return -EBUSY without
+touching the PTM registers while it is not. Other drivers return -EBUSY
+when a cross timestamp is temporarily unavailable (mlx5, ice, stmmac).
+Since linuxptp 4.0, phc2sys skips the sample on -EBUSY instead of exiting.
 
-> - [Low] Lowering the shared BUF_SIZE_2KiB constant from 2048 to 2032
->   (common.h:526) also changes RX buffer sizing on enhanced-descriptor,=E2=
-=80=A6
+Some callers of igc_reset() do not go through igc_down(), for example an
+ethtool or MTU change while the interface is down. Stop PTM in
+igc_reset() before the hardware reset, so that they are covered as well.
 
-Functionality is not affected, but memory usage is. I think a follow
-up patch excluding stmmac_get_bfsize() use from normal descriptors and
-then cleaning up the buffer size macros would make this cleaner.
+Tested on an I226 with v7.3.5 by switching a taprio offload 200 times
+while reading PTP_SYS_OFFSET_PRECISE every 5 ms. Without this patch,
+every reset caused -ETIMEDOUT and phc2sys exited 13 times. With it, there
+was no -ETIMEDOUT, every reset caused -EBUSY for less than 50 ms, and
+phc2sys kept running.
 
-> Pre-existing issues:
-> - [High] This problem wasn't introduced by this patch, but the patch
->   edits the affected function and leaves it broken.
+Fixes: 822f52e7efdc ("igc: Fix suspending when PTM is active")
+Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
+---
+Not tested on hardware: system suspend, runtime PM, PCI error recovery
+and the ethtool paths, these were only checked by reading the code. There
+was no run with lockdep. The test ran on v7.3.5; the same change on net
+was built (W=1 C=2), not booted.
 
-This is fixed by Arun's patch "net: stmmac: Drop TX buffers too long for
-normal descriptors":
-https://lore.kernel.org/r/20261128-stmmac-ndesc-tx-len-v1-1-69f737224dc0@gm=
-ail.com
+Stable kernels before v6.15 have no ptm_lock (1a931c4f5e68) and need a
+different patch.
 
-> --
->
-> net: stmmac: align BUF_SIZE_2KiB to 16 bytes within 11-bit descriptor fie=
-ld
->
-> This patch lowers BUF_SIZE_2KiB from 2048 to 2032 so it fits the 11-bit
-> normal descriptor size field and is aligned to the DMA bus width. It drop=
-s
-> the "- 1" workaround and the RBS2 programming for normal RX descriptors, =
-and
-> caps dma_buf_sz at BUF_SIZE_2KiB for normal descriptors. The normal
-> descriptor TX ring split stays at 2047.
->
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net=
-/ethernet/stmicro/stmmac/common.h
-> > index a972bee66504b..aa0f6c1f4bfb8 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/common.h
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
-> > @@ -523,7 +523,7 @@ struct dma_features {
-> >  #define BUF_SIZE_16KiB 16368
-> >  #define BUF_SIZE_8KiB 8188
-> >  #define BUF_SIZE_4KiB 4096
-> > -#define BUF_SIZE_2KiB 2048
-> > +#define BUF_SIZE_2KiB 2032
->
-> [Severity: Low]
-> Does lowering the shared constant also change RX buffer sizing on enhance=
-d
-> descriptor, GMAC4 and XGMAC cores?
->
-> Those cores still go through stmmac_set_bfsize() in the else branch of
-> stmmac_setup_dma_desc():
->
->         else if (len > BUF_SIZE_2KiB)
->                 ret =3D BUF_SIZE_4KiB;
->         else if (len > DEFAULT_BUFSIZE)
->                 ret =3D BUF_SIZE_2KiB;
->
-> For len 2033..2048 (MTU 2007..2022), they now get dma_buf_sz =3D 4096 ins=
-tead
-> of 2048. Then __alloc_dma_rx_desc_resources() computes:
->
->         dma_buf_sz_pad =3D stmmac_rx_offset(priv) + dma_conf->dma_buf_sz =
+Tool use: the analysis, the patch, the changelog, the test scripts and
+this note were written with Claude Code (model Claude Fable 5.2) in a
+longer session. Summary of the prompts: find out why phc2sys exits on
+the sender of my test setup, find the right fix, implement, test and
+review it. Two review passes by a second model (Claude Opus) led to the
+stop in igc_reset() and to wording changes. The numbers come from kernel
+and phc2sys logs of my test setup.
+I went through the analysis and the test results, reviewed the complete
+diff myself and agree with the change.
+
+ drivers/net/ethernet/intel/igc/igc.h      |  2 ++
+ drivers/net/ethernet/intel/igc/igc_main.c |  4 ++++
+ drivers/net/ethernet/intel/igc/igc_ptp.c  | 18 +++++++++++++++++-
+ 3 files changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/intel/igc/igc.h b/drivers/net/ethernet/intel/igc/igc.h
+index 17f213cc93e4..a3e5743d7586 100644
+--- a/drivers/net/ethernet/intel/igc/igc.h
++++ b/drivers/net/ethernet/intel/igc/igc.h
+@@ -330,6 +330,7 @@ struct igc_adapter {
+ 	struct system_time_snapshot snapshot;
+ 	clockid_t snapshot_clock_id;
+ 	struct mutex ptm_lock; /* Only allow one PTM transaction at a time */
++	bool ptm_active; /* PTM is enabled, protected by ptm_lock */
+ 
+ 	char fw_version[32];
+ 
+@@ -778,6 +779,7 @@ void igc_ptp_init(struct igc_adapter *adapter);
+ void igc_ptp_reset(struct igc_adapter *adapter);
+ void igc_ptp_suspend(struct igc_adapter *adapter);
+ void igc_ptp_stop(struct igc_adapter *adapter);
++void igc_ptm_stop(struct igc_adapter *adapter);
+ ktime_t igc_ptp_rx_pktstamp(struct igc_adapter *adapter, __le32 *buf);
+ int igc_ptp_hwtstamp_get(struct net_device *netdev,
+ 			 struct kernel_hwtstamp_config *config);
+diff --git a/drivers/net/ethernet/intel/igc/igc_main.c b/drivers/net/ethernet/intel/igc/igc_main.c
+index a3b153bbb081..61d56a3d64bc 100644
+--- a/drivers/net/ethernet/intel/igc/igc_main.c
++++ b/drivers/net/ethernet/intel/igc/igc_main.c
+@@ -102,6 +102,10 @@ void igc_reset(struct igc_adapter *adapter)
+ 	fc->send_xon = 1;
+ 	fc->current_mode = fc->requested_mode;
+ 
++	/* igc_ptp_reset() below enables PTM again. */
++	if (adapter->ptp_flags & IGC_PTP_ENABLED)
++		igc_ptm_stop(adapter);
 +
->                          SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
->         num_pages =3D DIV_ROUND_UP(dma_buf_sz_pad, PAGE_SIZE);
->
-> With 4K pages that goes from one page to two, and the page_pool switches =
-to
-> order-1 allocations.
->
-> 2048 is already a multiple of 4, 8 and 16, and it fits the enhanced, GMAC=
-4
-> and XGMAC size fields. The commit message says:
->
->   Because stmmac_set_bfsize() is shared across all cores (including 64-
->   and 128-bit DMA cores), BUF_SIZE_2KiB must be 16-byte aligned just like
->   DEFAULT_BUFSIZE (1536), BUF_SIZE_4KiB (4096), and BUF_SIZE_16KiB
->   (16368).
->
-> but 2048 already meets that requirement. Only the 11-bit normal descripto=
-r
-> field needs a smaller value.
->
-> The patch already adds a normal-descriptor-only branch in
-> stmmac_setup_dma_desc() and a cap in ndesc_init_rx_desc(). Could the 2032
-> limit stay local to normal descriptors? If not, could the commit message
-> mention the change for the other cores?
->
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/descs_com.h b/drivers/=
-net/ethernet/stmicro/stmmac/descs_com.h
-> > index 9d1a94a4fa49c..9ac37f53d556f 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/descs_com.h
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
->
-> [ ... ]
->
-> > @@ -80,7 +72,7 @@ static inline void ndesc_end_tx_desc_on_ring(struct d=
-ma_desc *p, int end)
-> >  /* The maximum buffer 1 size is 2KiB - 1, limited by the mask width */
-> >  static inline void norm_set_tx_desc_len_on_ring(struct dma_desc *p, in=
-t len)
-> >  {
-> > -     unsigned int buffer1_max_length =3D BUF_SIZE_2KiB - 1;
-> > +     unsigned int buffer1_max_length =3D FIELD_MAX(TDES1_BUFFER1_SIZE_=
-MASK);
-> >
-> >       if (unlikely(len > buffer1_max_length)) {
-> >               p->des1 |=3D cpu_to_le32(FIELD_PREP(TDES1_BUFFER2_SIZE_MA=
-SK,
->
-> [Severity: High]
-> This isn't a bug introduced by this patch, but this function is being
-> modified here. Can a normal descriptor TX buffer longer than 2047 bytes
-> reach this split without a valid TDES3?
->
-> stmmac_xmit() only checks for jumbo frames on enhanced descriptors:
->
->         if (enh_desc)
->                 is_jumbo =3D stmmac_is_jumbo_frm(priv, skb->len, enh_desc=
-);
->
-> So the normal descriptor jumbo handling in chain_mode.c and ring_mode.c i=
-s
-> never reached, even though it holds the TX-side BUF_SIZE_2KiB users. The
-> non-jumbo head and fragment paths only set des2 with
-> stmmac_set_desc_addr(). They then pass nopaged_len or the fragment size,
-> which can be above 2047, to stmmac_prepare_tx_desc().
->
-> In ring mode, ndesc_prepare_tx_desc()->norm_set_tx_desc_len_on_ring()
-> programs TBS1 =3D 2047 and TBS2 =3D len - 2047. ndesc_ops has no
-> set_sec_addr(), and ring_mode.c jumbo_frm() is the only TX writer of des3=
-.
-> TDES3 therefore stays 0, or whatever clean_desc3() left there.
->
-> Would the MAC then fetch len - 2047 bytes from a bus address the driver n=
-ever
-> mapped and send them on the wire? With an IOMMU, would it fault instead?
->
-> In chain mode, norm_set_tx_desc_len_on_chain() does:
->
->         p->des1 |=3D cpu_to_le32(len & TDES1_BUFFER1_SIZE_MASK);
->
-> A 2048 byte buffer is therefore programmed as 0 bytes, and 2049..4095 byt=
-es
-> wrap modulo 2048.
->
-> The MTU path does not seem to prevent this. Normal descriptor cores get
-> max_mtu =3D SKB_MAX_HEAD(NET_SKB_PAD + NET_IP_ALIGN), around 3.7K with 4K
-> pages. stmmac_change_mtu() only checks txfifosz and BUF_SIZE_16KiB. With =
-an
-> MTU above about 2033, an ordinary UDP send can build a linear skb head
-> larger than 2047 bytes.
->
-> This looks like the TX counterpart of the RBS2-without-RDES3 problem that
-> this patch removes from ndesc_rx_set_on_ring(). The v2 changelog also
-> mentions TX spilling into an uninitialized TDES3.
->
-> Would one of these options work?
->
-> - program TDES3 =3D des2 + 2047 in ring mode
-> - send normal descriptor TX through a working split path
-> - cap max_mtu for normal descriptors so TX buffers cannot exceed 2047 byt=
-es
->
-> The follow-up commit "net: stmmac: align BUF_SIZE_8KiB to 16 bytes within
-> 13-bit descriptor field" does not change this, so it is still present aft=
-er
-> that commit.
->
-> [ ... ]
->
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driver=
-s/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > index 39a65e9753ab9..82b15f1c673e3 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > @@ -4125,13 +4125,22 @@ stmmac_setup_dma_desc(struct stmmac_priv *priv,=
- unsigned int mtu)
-> >
-> >       len =3D mtu + ETH_HLEN + 2 * VLAN_HLEN + ETH_FCS_LEN;
-> >
-> > -     /* Returns 0 or BUF_SIZE_16KiB if len > 8KiB and dwmac4 or ring m=
-ode */
-> > -     bfsize =3D stmmac_set_16kib_bfsize(priv, len);
-> > -     if (bfsize < 0)
-> > -             bfsize =3D 0;
-> > +     if (!dwmac_is_xmac(priv->plat->core_type) && !priv->plat->enh_des=
-c) {
-> > +             /* Normal descriptors have an 11-bit buffer size field an=
-d RX
-> > +              * DMA requires a bus-width multiple. Cap dma_buf_sz to a
-> > +              * single aligned buffer1 (BUF_SIZE_2KiB) since normal
-> > +              * descriptors do not program a buffer2 address.
-> > +              */
-> > +             bfsize =3D min(stmmac_set_bfsize(len), BUF_SIZE_2KiB);
->
-> [Severity: Medium]
-> With dma_buf_sz capped at BUF_SIZE_2KiB here, and ndesc_init_rx_desc() no
-> longer programming RBS2, a normal descriptor RX buffer holds at most 2032
-> bytes. The MTU limits for these cores are unchanged, though. max_mtu is
-> still SKB_MAX_HEAD(NET_SKB_PAD + NET_IP_ALIGN), and stmmac_change_mtu() o=
-nly
-> does:
->
->         if ((txfifosz < new_mtu) || (new_mtu > BUF_SIZE_16KiB))
->                 return -EINVAL;
->
-> So MTUs above about 2014 (about 2006 with the double VLAN allowance) are
-> still accepted. Won't every received frame over 2032 bytes then spill int=
-o a
-> second descriptor and be dropped by ndesc_get_rx_status()?
->
->         if (unlikely(!(rdes0 & RDES0_LAST_DESCRIPTOR))) {
->                 x->rx_length++;
->                 return discard_frame | rx_not_ls;
->         }
->
-> The only visible sign is the rx_length counter. Chain mode devices such a=
-s
-> sun8i used RBS1 =3D 2047 and received 2033..2044 byte frames in a single
-> descriptor. Those frames are now always dropped.
->
-> The commit message documents this trade-off. Could max_mtu for normal
-> descriptors, or the check in stmmac_change_mtu(), be lowered to match the=
- new
-> single buffer limit? That would reject the configuration instead of losin=
-g
-> traffic silently. This is still present at the end of the series.
->
-> > +     } else {
-> > +             /* Returns 0 or BUF_SIZE_16KiB if len > 8KiB and dwmac4 o=
-r ring mode */
-> > +             bfsize =3D stmmac_set_16kib_bfsize(priv, len);
-> > +             if (bfsize < 0)
-> > +                     bfsize =3D 0;
-> >
-> > -     if (bfsize < BUF_SIZE_16KiB)
-> > -             bfsize =3D stmmac_set_bfsize(len);
-> > +             if (bfsize < BUF_SIZE_16KiB)
-> > +                     bfsize =3D stmmac_set_bfsize(len);
-> > +     }
->
-> [ ... ]
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261213112607.477267-1-wens%40kernel.org
+ 	hw->mac.ops.reset_hw(hw);
+ 
+ 	if (hw->mac.ops.init_hw(hw))
+diff --git a/drivers/net/ethernet/intel/igc/igc_ptp.c b/drivers/net/ethernet/intel/igc/igc_ptp.c
+index b40aba9ab685..1a5a9cfe9bbe 100644
+--- a/drivers/net/ethernet/intel/igc/igc_ptp.c
++++ b/drivers/net/ethernet/intel/igc/igc_ptp.c
+@@ -1103,10 +1103,19 @@ static int igc_ptp_getcrosststamp(struct ptp_clock_info *ptp,
+ 	/* This blocks until any in progress PTM transactions complete */
+ 	mutex_lock(&adapter->ptm_lock);
+ 
++	/* PTM is stopped while the adapter is reset or suspended. A PTM
++	 * cycle cannot complete then, so do not wait for it to time out.
++	 */
++	if (!adapter->ptm_active) {
++		ret = -EBUSY;
++		goto unlock;
++	}
++
+ 	adapter->snapshot_clock_id = cts->clock_id;
+ 
+ 	ret = get_device_system_crosststamp(igc_phc_get_syncdevicetime,
+ 					    adapter, &adapter->snapshot, cts);
++unlock:
+ 	mutex_unlock(&adapter->ptm_lock);
+ 
+ 	return ret;
+@@ -1249,12 +1258,18 @@ static void igc_ptp_time_restore(struct igc_adapter *adapter)
+ 	igc_ptp_write_i225(adapter, &ts);
+ }
+ 
+-static void igc_ptm_stop(struct igc_adapter *adapter)
++/**
++ * igc_ptm_stop - Disable PTM until the next igc_ptp_reset()
++ * @adapter: Board private structure
++ */
++void igc_ptm_stop(struct igc_adapter *adapter)
+ {
+ 	struct igc_hw *hw = &adapter->hw;
+ 	u32 ctrl;
+ 
+ 	mutex_lock(&adapter->ptm_lock);
++	adapter->ptm_active = false;
++
+ 	ctrl = rd32(IGC_PTM_CTRL);
+ 	ctrl &= ~IGC_PTM_CTRL_EN;
+ 
+@@ -1366,6 +1381,7 @@ void igc_ptp_reset(struct igc_adapter *adapter)
+ 			netdev_err(adapter->netdev, "Timeout reading IGC_PTM_STAT register\n");
+ 
+ 		igc_ptm_reset(hw);
++		adapter->ptm_active = true;
+ 		break;
+ 	default:
+ 		/* No work to do. */
+
+base-commit: 57f37cc793dcbf3dc40dd35493c128e2577eadd2
+-- 
+2.56.1
+
