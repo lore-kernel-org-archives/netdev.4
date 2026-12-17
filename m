@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797476217;
-	b=uzfez5Iyiph0U+b81e0y3dHXWQuHf5+pqF9YG8RzP4XXq1tsa8cYdz6LYg31f1eyun0H
-	 Kc8AfREBQEsIFm+BNsuViGVFiC3OlufQVqZRnV+77L12X9r9/11OQAbbzB42jbt4r+srj
-	 3DmzLL9X4SEip1hYVQWmVCNJ7ZEZkyqkGWUHi82LVHzRoPBsreFQx2ur1bl5oQ0SGzFPN
-	 qdvey0JsCjc2z01m3DeqAukLD8LdQvqh2MQXDT7clibE8A30dp7MlEkb38OKxGlboU2b8
-	 yeSoiPeccTKAtyMKHr0x5+aBTrpTeik1G5bipmY1Gzses1X2CElPOF/iDZDWJQ4mlPQ==
+	t=1797476263;
+	b=SsEpF4p5iokP0YlGGYxkZXaftBr45/bu0TdUyk2gvqWMM25vRsQagWmRPhWxk7fyzF7G
+	 oWTfBXs+YLlgvg1TlrIXkAF7ycwNzknWkABHmuKL1ku2yuj65pxZimXNtRvBOX7MoCqL8
+	 iIXYVQix+0kDy5Ok29e8tZE+H3eyhaVukz9ovReRVEc5OT+SFfwtUTEjGJEBwDcMZNVkD
+	 Q9WFImwLz+3Jh8iYu7dmARpZtAOcG/LJj+r3zzlN8ow8uBbfV4I/lf9Bnhn5FJ66dcEa5
+	 j+zjwHwwQ/FdZIMKb8YTOlGkDphCUQwS+Fl/O8LE8r/wNnXzFUHhcvm/jhN8/vdXCSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797476217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797476263;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=+tfxxlKziLAev9UxWShlC4/XEOTc/9CTLzsghl1lfvU=;
-	b=IbsYXbhG98totipSD2SB4KnIwaoQnRZlyN06svfXHCMG5ErfdGFeY/AxtQRZQas1RqVS
-	 Hk/wOhxYceypZf1Q2DxrVSYd2MNADi3WhPQHzQFbyJTz+hKJNv6/97GvNj5pjc76Hk3xO
-	 mRagjXHAumbdc5kFxIYW2h2W3fIPcUFUk01a515LLMCQbpCpogts/snA9KpV2F2YUAKEe
-	 YndeGlWWG2ercjYHQ5TVdL2pNTWy21ku6GuG9Ko2bUiPjSEm+G3HGDVxh5G3bLTrgfH/X
-	 trPIF5H//57Z+449+SiExPr3uZTucdSCECtlxpL68YXTF1SZDK+dR1ew9pOuXdQcd0w==
+	bh=KiwiT7ReXFC7A+4YTX/y8j/hwFTx5BQoZv4jZ436g7c=;
+	b=MuhDiwArxC4dJVfHKp7huc7r56gavNCj0FHtUTdzdmlyLJWDcyVVJ+D6LVK2qTZGf8fc
+	 /LBxFu3hUSDPl0qdP/L4SIDhNighGvvYd4fUohJOLCBgq8TzhLCAyXbgB+mpOwUlyFrBA
+	 SpdVmF7ekurXe2N3YkooEX6AVe94iv/99vCu+qQjElm+aK1Q4Uh99kW+dDXm5cU8ZGVMc
+	 U562K9jRbmhYqy3ghyES+gCPKNihzGZOhnLOTN86qYwqIsfcIyh2x5qNvBDFY6wb3NHKM
+	 YWoXPyJzP7XYnYgzEFyx9SV8aELw/3mbfF6ptNeoxnlb6xD6KN7lTxe0hGfOKLk6CNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RlSdfZBC;
-	arc=none smtp.remote-ip=95.215.58.148
-Received: from mta1.migadu.com (out-148.mta1.migadu.com [95.215.58.148])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=K9F6G4D5;
+	arc=none smtp.remote-ip=91.218.175.97
+Received: from mta0.migadu.com (out-97.mta0.migadu.com [91.218.175.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A48F606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 02:56:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A48F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93A3606A320
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 02:57:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B93A3606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RlSdfZBC
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=K9F6G4D5
 X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=zwD6fYKoKaARO962aWW3GW5oOgT5e/EtxtmK/7fSTiY=;
+DKIM-Signature: a=rsa-sha256; bh=knSd4UL7s8xvwcsq0rONcjptN4P5TYVY6zRcbJzev34=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797476213; v=1; x=1798081013;
- b=RlSdfZBC4LqhMykibGbaGOzJYfLC3QN22RAWfzJVqfIWJYTD5BjcRTfVIRBK2JPimdUomzq0
- 73dXMQD8JHaetS7MYCbNPjtTOv3/+Zr0i0fhGxigMaa49K/U8CW3ZzCl7Y1Aj6t1WaSpgrj7/ys
- fp1KqzUZpKKLekJR3Nrdn+ro=
+ t=1797476260; v=1; x=1798081060;
+ b=K9F6G4D5gxCzwHwADcyM8YTEtHIvBrNhHVvJrCoyfTtwp2S+KfMQJ+jAG+vlNrjzNlnoMuYC
+ Szjpd5JEu/HVHtL36XK8CCMcbuieFO7j5TFgPsbtv4r2H3I9cxnF5Cp7xqAngS1sobDDbD0POmT
+ ze70UE18lTFAxx8bmOTn9uM4=
 X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9718eef6ce1bc31d;
-	Thu, 17 Dec 2026 02:56:53 +0000
-X-Mizu-Trace-ID: 9718eef6ce1bc31d
+Received: by smtp.migadu.com with ESMTPS id 03a976d542f3bbfd;
+	Thu, 17 Dec 2026 02:57:40 +0000
+X-Mizu-Trace-ID: 03a976d542f3bbfd
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <810521ae-6447-4e51-807c-316f350e9059@linux.dev>
-Date: Thu, 17 Dec 2026 11:56:37 +0900
+Message-ID: <e94a9503-6e00-4343-93e0-c7e4343e83e5@linux.dev>
+Date: Thu, 17 Dec 2026 10:57:28 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,188 +59,183 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2 2/6] ipv4: avoid a stack canary in
- ip_finish_output2()
-To: Eric Dumazet <edumazet@kernel.org>
-Cc: netdev@vger.kernel.org, Simon Horman <horms@kernel.org>,
- David Laight <david.laight.linux@gmail.com>, Gang Yan <gang.yan@linux.dev>,
- "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- John Fastabend <john.fastabend@gmail.com>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, Matthieu Baerts
- <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>,
- Geliang Tang <geliang@kernel.org>, David Ahern <dsahern@kernel.org>,
- Ido Schimmel <idosch@nvidia.com>, Stanislav Fomichev <sdf@fomichev.me>,
- Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>,
- Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
- Phil Sutter <phil@nwl.cc>, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org, mptcp@lists.linux.dev,
- netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-References: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
- <20261214020143.1677305-3-xuanqiang.luo@linux.dev>
- <CAL4Wiiqwnv0wz5kFkaSm9=HQNC8-rkbvuFg5DtdkeFCsf9nASQ@mail.gmail.com>
-From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-In-Reply-To: <CAL4Wiiqwnv0wz5kFkaSm9=HQNC8-rkbvuFg5DtdkeFCsf9nASQ@mail.gmail.com>
+Subject: Re: [PATCH net v1 1/2] ipv6: fix IPv6 route being linked to an IPv4
+ nexthop
+To: Ido Schimmel <idosch@nvidia.com>, razor@blackwall.org, kuniyu@google.com
+Cc: netdev@vger.kernel.org, dsahern@kernel.org,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
+References: <20261215074219.196856-1-jiayuan.chen@linux.dev>
+ <20261216163112.GA2149125@shredder>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <20261216163112.GA2149125@shredder>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On 2026/12/17 at 3:11 Eric Dumazet wrote:
-> Le lun. 14 déc. 2026 à 03:03, Xuanqiang Luo <xuanqiang.luo@linux.dev> a écrit :
->>
->> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
->>
->> ip_neigh_gw4() passes the address of its by-value @daddr argument to
->> __neigh_create() when the lockless lookup finds no neighbour.
->>
->> Once inlined, this forces a stack canary (CONFIG_STACKPROTECTOR_STRONG=y)
->> into its callers, ip_finish_output2() being the one in the transmit path
->> of every IPv4 packet, although creating a neighbour is rare compared to
->> finding one.
->>
->> Change ip_neigh_gw4() to take a pointer to the address, like
->> ip_neigh_gw6(). All callers have the address in the route, in the packet,
->> in static storage or in another object that is not on their stack.
->>
->> Call it only once in ip_neigh_for_gw() and ipv4_dst_neigh_lookup(), so
->> that the lookup and the creation are no longer inlined twice there.
->>
->> Change the type of ipv4_nh in struct bpf_nh_params to __be32, since its
->> address is now given to ip_neigh_gw4().
->>
->> Note that skb_do_redirect() and nf_flow_offload_ip_hook() still need a
->> canary for other reasons.
->>
->> $ scripts/bloat-o-meter -t vmlinux.old vmlinux.new
->> add/remove: 0/0 grow/shrink: 1/5 up/down: 3/-769 (-766)
->> Function                                     old     new   delta
->> nf_flow_offload_ip_hook                     2065    2068      +3
->> ip_do_fragment                              1441    1425     -16
->> skb_do_redirect                             4529    4446     -83
->> ipv4_dst_neigh_lookup                        684     587     -97
->> vrf_finish_output                           1614    1345    -269
->> ip_finish_output2                           1775    1471    -304
->> Total: Before=24077656, After=24076890, chg -0.00%
->>
->> Reviewed-by: Simon Horman <horms@kernel.org>
->> Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
->> ---
->>  include/linux/filter.h           |  2 +-
->>  include/net/route.h              | 16 ++++++++--------
->>  net/core/filter.c                |  6 ++++--
->>  net/ipv4/route.c                 | 15 +++++++--------
->>  net/netfilter/nf_flow_table_ip.c |  4 +++-
->>  5 files changed, 23 insertions(+), 20 deletions(-)
->>
->> diff --git a/include/linux/filter.h b/include/linux/filter.h
->> index 84d770aea722..71002d80b91d 100644
->> --- a/include/linux/filter.h
->> +++ b/include/linux/filter.h
->> @@ -871,7 +871,7 @@ struct bpf_skb_data_end {
->>  struct bpf_nh_params {
->>         u32 nh_family;
->>         union {
->> -               u32 ipv4_nh;
->> +               __be32 ipv4_nh;
->>                 struct in6_addr ipv6_nh;
->>         };
->>  };
->> diff --git a/include/net/route.h b/include/net/route.h
->> index 3fccd31eb74d..1571e1c6082c 100644
->> --- a/include/net/route.h
->> +++ b/include/net/route.h
->> @@ -406,15 +406,15 @@ static inline int ip4_dst_hoplimit(const struct dst_entry *dst)
->>  }
->>
->>  static inline struct neighbour *ip_neigh_gw4(struct net_device *dev,
->> -                                            __be32 daddr)
->> +                                            const __be32 *daddr)
->>  {
->>         struct neighbour *neigh;
->>
->> -       neigh = __ipv4_neigh_lookup_noref(dev, (__force u32)daddr);
->> +       neigh = __ipv4_neigh_lookup_noref(dev, (__force u32)*daddr);
->>         if (unlikely(!neigh)) {
->>                 struct neigh_table *tbl = arp_table(dev_net(dev));
->>
->> -               neigh = __neigh_create(tbl, &daddr, dev, false);
->> +               neigh = __neigh_create(tbl, daddr, dev, false);
->>         }
-> 
-> I think Sashiko is right on this one [1].
-> 
-> rt->rt_gw4 can be changed while we only hold rcu_read_lock():
-> when an ICMP redirect is received, update_or_create_fnhe() calls
-> fill_route_from_fnhe() on the cached fnhe_rth_input / fnhe_rth_output
-> routes, and rt->rt_gw4 is overwritten in place, under fnhe_lock.
-> 
-> Before this patch, rt->rt_gw4 was read once, and both the lookup and
-> ___neigh_create() were using this private copy.
-> 
-> After it, ___neigh_create() reads rt->rt_gw4 again, in
-> trace_neigh_create() and more importantly in
-> 
-> memcpy(n->primary_key, pkey, key_len);
-> 
-> key_len is not a constant, so nothing guarantees a single 4-byte load
-> here. In theory we could insert in arp_tbl a neighbour for an address
-> that is neither the old gateway nor the new one.
-> 
-> The window is tiny, but there is no good reason to add this, and a much
-> smaller patch avoids both the canary and the issue.
-> 
-> Please keep the current ip_neigh_gw4(dev, __be32 daddr) prototype, and
-> only move the slow path out of line, something like (untested):
-> 
-> /* net/ipv4/arp.c */
-> struct neighbour *ip_neigh_gw4_create(struct net_device *dev, __be32 daddr)
-> {
-> return __neigh_create(arp_table(dev_net(dev)), &daddr, dev, false);
-> }
-> EXPORT_SYMBOL(ip_neigh_gw4_create);
-> 
-> /* include/net/route.h */
-> static inline struct neighbour *ip_neigh_gw4(struct net_device *dev,
->     __be32 daddr)
-> {
-> struct neighbour *neigh;
-> 
-> neigh = __ipv4_neigh_lookup_noref(dev, (__force u32)daddr);
-> if (unlikely(!neigh))
-> neigh = ip_neigh_gw4_create(dev, daddr);
-> 
-> return neigh;
-> }
-> 
-> (The export is needed, ip_neigh_gw4() and ip_neigh_for_gw() are used
-> from modules.)
-> 
-> The address of @daddr is only taken in the out of line helper, so
-> ip_finish_output2() and friends no longer need a canary, and the
-> creation path is no longer duplicated in each caller.
-> 
-> Then there is no need for:
-> 
-> - the static const __be32 in bpf_out_neigh_v4()
-> - the bpf_nh_params.ipv4_nh type change
-> - open-coding rt_nexthop() in nf_flow_queue_xmit4()
-> - the changes in ipv4_dst_neigh_lookup()
-> 
-> Calling ip_neigh_gw4() once in ip_neigh_for_gw() is still fine if this
-> helps the generated code, but this could be a separate patch.
-> 
-> [1] https://lore.kernel.org/netdev/179744053738.3136.4752608148687368101@kernel.org/
-> 
-> pw-bot: cr
 
-Makes sense, I missed the in-place rt_gw4 update from ICMP redirect.
-I'll switch to ip_neigh_gw4_create() (marked noinline) in v3.
 
-Thanks!
-Xuanqiang
+On 12/17/26 12:31 AM, Ido Schimmel wrote:
+> Thanks for the very clear description!
+> 
+> On Tue, Dec 15, 2026 at 03:42:14PM +0800, Jiayuan Chen wrote:
+>> syzbot reported crashes which are consistent with this race [1] [2].
+>>
+>> Since RTM_NEWROUTE does not hold RTNL anymore, a nexthop can be replaced
+>> with an IPv4 one after the route checked it and before the route is
+>> linked to it:
+>>
+>>   CPU0 (RTM_NEWROUTE)                 CPU1 (RTM_NEWNEXTHOP, replace)
+>>
+>>   ip6_route_info_create_nh()
+>>     fib6_check_nexthop(nh) // IPv6
+>>     rt->nh = nh
+>>                                       rtnl_net_lock()
+>>                                       replace_nexthop()
+>>                                         fib6_check_nh_list()
+>>                                           // old->f6i_list is empty
+>>                                         replace_nexthop_single()
+>>                                           old->nh_info = newi // IPv4
+>>                                       rtnl_net_unlock()
+>>   fib6_add_rt2node_nh()
+>>     spin_lock(&nh->lock)
+>>     list_add(&rt->nh_list, &nh->f6i_list)
+>>     spin_unlock(&nh->lock)
+>>
+>> The routes are linked either to the replaced nexthop or to the groups it
+>> is a member of, and each of them has its own nh->lock, so there is no
+>> single lock to hold from the f6i_list check to the nh_info update.
+>>
+>> Add a no_v6 flag to struct nexthop instead. fib6_check_nh_list() sets it
+>> under nh->lock when no IPv6 route is linked and the new nexthop can't be
+>> used by IPv6, and fib6_add_rt2node_nh() rejects the route when it is set.
+>>
+>> The flag is cleared once replace_nexthop() is done, so
+>> fib6_add_rt2node_nh() also checks the nexthop again under nh->lock.
+> 
+> This adds more complexity to the nexthop object code for the sole
+> benefit of IPv6 (IPv4 and the nexthop code run under RTNL). I would like
+> to instead reinstate RTNL for IPv6 RTM_NEWROUTE messages that specify a
+> nexthop ID and avoid this complexity. Something like:
+> 
+> [a]
+> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+> --- a/net/ipv6/route.c
+> +++ b/net/ipv6/route.c
+> @@ -5693,6 +5693,7 @@ static int inet6_rtm_delroute(struct sk_buff *skb, struct nlmsghdr *nlh,
+>  static int inet6_rtm_newroute(struct sk_buff *skb, struct nlmsghdr *nlh,
+>  			      struct netlink_ext_ack *extack)
+>  {
+> +	struct net *net = sock_net(skb->sk);
+>  	struct fib6_config cfg;
+>  	int err;
+>  
+> @@ -5705,8 +5706,15 @@ static int inet6_rtm_newroute(struct sk_buff *skb, struct nlmsghdr *nlh,
+>  
+>  	if (cfg.fc_mp)
+>  		return ip6_route_multipath_add(&cfg, extack);
+> -	else
+> +
+> +	if (!cfg.fc_nh_id)
+>  		return ip6_route_add(&cfg, GFP_KERNEL, extack);
+> +
+> +	rtnl_net_lock(net);
+> +	err = ip6_route_add(&cfg, GFP_KERNEL, extack);
+> +	rtnl_net_unlock(net);
+> +
+> +	return err;
+>  }
+> 
+> Nik, I vaguely remember that you mentioned a problem with nexthop
+> objects and IPv6. Is this it?
+
+Yes. I was chasing the same syzbot panic and sent commit 29c95185ba32
+("nexthop: fix IPv6 route referencing IPv4 nexthop"). I thought that
+stopped the panic from the syzbot reports, but it turned out it didn't.
+
+> 
+>> An empty f6i_list does not mean that no IPv6 route is using the nexthop
+>> either. A route being deleted is unlinked from f6i_list first, and its
+>> nexthop is still read for the notification:
+>>
+>>   CPU0 (RTM_DELROUTE)                 CPU1 (RTM_NEWNEXTHOP, replace)
+>>
+>>   spin_lock_bh(&table->tb6_lock)
+>>   fib6_del_route()
+>>     fib6_purge_rt()
+>>       spin_lock(&nh->lock)
+>>       list_del_init(&rt->nh_list)
+>>       spin_unlock(&nh->lock)
+>>                                       rtnl_net_lock()
+>>                                       replace_nexthop()
+>>                                         fib6_check_nh_list()
+>>                                           // old->f6i_list is empty
+>>                                         replace_nexthop_single()
+>>                                           old->nh_info = newi // IPv4
+>>                                       rtnl_net_unlock()
+>>     inet6_rt_del_notify()
+>>       rt6_fill_node()
+>>         rt6_fill_node_nexthop()
+>>           nexthop_fib6_nh(nh) // NULL
+>>           fib_nexthop_info()  // NULL deref
+>>   spin_unlock_bh(&table->tb6_lock)
+>>
+>> No new route can be linked once no_v6 is set, so call synchronize_net()
+>> after that and before the nexthop is replaced, to wait for the routes
+>> which were just unlinked.
+> 
+> This problem is actually older than the RTNL removal in IPv6. Apparently
+> you can do:
+> 
+> # ip route add 2001:db8:1::/64 nhid 1 expires 10
+> 
+> And the route will be deleted by GC (no RTNL). Not sure if anyone is
+> actually doing that ^o^
+> 
+> Anyway, my point is that I agree that we need this synchronize_net()
+
+> (which should rarely fire in production) so that we wait for IPv6 route
+> deletion to complete before changing the nexthop from IPv6 to IPv4:
+> 
+> [b]
+> diff --git a/net/ipv4/nexthop.c b/net/ipv4/nexthop.c
+> --- a/net/ipv4/nexthop.c
+> +++ b/net/ipv4/nexthop.c
+> @@ -2617,6 +2617,10 @@ static int replace_nexthop(struct net *net, struct nexthop *old,
+>  			return err;
+>  	}
+>  
+> +	if (!fib6_check_nexthop(old, NULL, NULL) &&
+> +	    fib6_check_nexthop(new, NULL, NULL))
+> +		synchronize_net();
+> +
+>  	if (old->is_group)
+>  		err = replace_nexthop_grp(net, old, new, cfg, extack);
+>  	else
+> 
+> But the Fixes tag should blame commit 7bf4796dd099 ("nexthops: add
+> support for replace") instead.
+> 
+> Assuming Kuniyuki and you agree, I prefer v2 to be two patches ([a],
+> then [b]). The second patch in the current set is no longer necessary
+> with [a].
+
+
+Agreed, reinstating rtnl_net_lock() for nexthop-id routes is the simplest
+fix: it serializes the route add against replace_nexthop() directly, so
+no_v6 is no longer needed.
+
+@Kuniyuki, does reinstating rtnl_net_lock() here fit the per-netns RTNL
+conversion, and is that conversion still moving forward? I want to be sure
+the per-netns mutex will keep serializing this route add against the
+nexthop replace once rtnl_lock() is eventually dropped.
+
+> 
+> Note that we need [a] before [b] because in replace_nexthop() we rely on
+> RTNL to prevent new routes from using the nexthop while it changes from
+> IPv6 to IPv4.
+> 
+> Once [a] is in net-next we can simplify the code further. For example,
+> by removing nh->dead given that IPv6 RTM_NEWROUTE can no longer find a
+> nexthop that is being deleted.
+
