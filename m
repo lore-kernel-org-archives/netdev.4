@@ -1,90 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533682;
-	b=OI0zu0OISZgLhbPGaf/Br2U7cv48Hyu7XMQKq1h3b0tKbFyrIUfzlQBiy/ABTr+n5OEF
-	 f1oqyMMNX4vGh1slWojBLq0MIrclQdBHbYT2kLwC78BcqlpJrzJ8gsZqM9jPSXjsWLZFF
-	 HbyRCrbEMiWtn0dUOeyrbQ7I6nK1NKfGOJ8FPUC4904cjCiPsT4gLeCIgLFIPG5RVQIJV
-	 WhSyv7uKZQj+5ufo7kutncWyslKaNfSaub2aER68eBMuvoefNXKXS3wcMDveg/+ucbfgw
-	 e0TPIMeEhW3HH6/XBSFrmH5XtbYJ0ygNripZFuiDv6xM6COyFQ6MQozdVLrFilGn03Q==
+	t=1797533693;
+	b=xBW1t6/c2ryqZw8/gZoqn7tNoPxfQbhkAPCksag9OeNBar+FZ0iCFWCzZhdqPywo54s0
+	 3noLxr8j8415PV+oNV0cApyBAYW6HLXE/VxO6rEFZWb2ZR8tucQ5q5vFSIEJrH6P5TEYO
+	 Y1xW/rTeEjDRRXD5MsVbdYW6lf34XDCA2tzLZ+IvL6KUfZtFah3Z5dWXWV7iX9jP7G9QP
+	 4TTdLkgGNBgsf2bm1hZVJxtme3F7lwxRVqC0TDDzYDnRvtIX1ZEI+7hp3AC8B2R7tTh9A
+	 VubBaApJD1XSUWNzo4/N9NTI0jALyw//rcP/IEaoaJndZZ69130F1YC2PUC7BIRXArw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533682;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533693;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=kEzZHamZMjzImc/LdAa6RjCAx7s1DPa3B3jq7x64VGM=;
-	b=JLlOtZ2XFKV8OW+8fEPMsmukHySEu9fKTHWmFxbpYCzNEbUXlHpZf9RlfrAZKzbFQJ4Z
-	 iDT9MMDzydr+IO9G0v/Qtrh8o1HyoaKjjKFiKfhz4o2MJPGSy4e1IlSmC/yf1Y2JMgMmQ
-	 ozlw1xtASmkWMc+0NugVSDAFjsHS1/d9+tTadAINnbxYEITJHLnVqdAsr5MqcIiH2Me6l
-	 FDI74CZuB/YgfyeR/eyE9M3DrrOSSSZibXuAsPjBN9oUIppH5fqdHcW4ZLNzMeFzfndk3
-	 oU27BwJwn+SLmEV1PeuCotVnulf4sfy7m0ZCSGG0uISRbE6lHMOYux1BQuuwTEdQXXg==
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=8IisWScpWJrZ7ZbEzaoSqqLh83nWcuagMwv3N6n0sZI=;
+	b=qXaOBa2UwjPIQTqHXtRzhJYBz9sww9iOomCDLm/UeZ1NkTpmXjvTX/rYkjUb6EKYvwLm
+	 Asv3t6b0tie4ZJyp8xeeF54MRqfD4p8y6ZIk9bmf5novdlUt1kJpD4E9XfHpF17z8e4V6
+	 a5vfda11VEs5PRK4uynVDQk4rJR2dyQQOhbSJLuC3ErRyuOgXShP6UOTk+068IZ+UvB4m
+	 /p/DS3vIryy8BSibhdRnmTHoxMf9+ybfsBhYrdc8Xr1T14plTzJZCrM25ihKADIuHoVw2
+	 Q065OrMch/qM1f3OlMUvJ4bebM2BXDxJFA1qkQNUC90ucHw2oxQOrPfsZ7blxzOtCMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=networkplumber.org;
-	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NvA3ctro;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=eaJ8KmFe;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB128606B797
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:54:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB128606B797
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 033B0606A6B0
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:54:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 033B0606A6B0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NvA3ctro
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so799849b3a.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:54:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=eaJ8KmFe
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so10931925e9.1
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:54:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797533681; x=1798138481; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kEzZHamZMjzImc/LdAa6RjCAx7s1DPa3B3jq7x64VGM=;
-        b=NvA3ctroZfkMU81uoZay6s5TtMSJL2sWqKfedDJmlw5Trtofa5FD5l05c3aEf2N/3+
-         izNklkD6nPWgg4iy6yrWbU7+rKvDy0frs/c+grPJ55FoHn07FnsoPPI3YKQqZgBbWGsl
-         sS8+qnuG8QI7kyzQnhShlABXMC/ag2R8I8v+WILTiYhvePhdNJJ7YqM0R6IwwLtK8jj3
-         V93UYvbo8xMaulfc1bgAK33GEicWExVRFflXB5QAM7U3ZkD5ssaY+2JGxKCVcB5Q63Mp
-         XEilrnt2RNKuSGRqy0l+hhtHTP9Eyyb5a1o7VWmTmMoMoLmI9aLJZJDtQhkCF1URGf1q
-         r3LA==
+        d=baylibre.com; s=google; t=1797533691; x=1798138491; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8IisWScpWJrZ7ZbEzaoSqqLh83nWcuagMwv3N6n0sZI=;
+        b=eaJ8KmFeUD0/Adso9KCyzRo5NNYLJvKTWyG87tK1/BHQ7J86BX9kOXfnrKDDz3qrs2
+         At5rng9XIKfO5BL+ppHlAyJUdvsC3Y0FeE/+VahDv7l39QXquPcoG24Mc+XcWckpjD2/
+         xfk0WdC/MJBGdeocscKc11j1ImdcYh1nOzPZO7GAEnFL/8cNvBe4Vnxk4jPEMwjgtmqF
+         eXq7NMxog4PxV6nfmEvY8/c6MF2KJc6cZaEQ2oaLnpqzGexYT8syGJ0LLszOA7IKL7mT
+         62GpRhDvOtWugBTfSFgnEIrhK4mXCvPII8MbX7ERDvNzhM1x9IkFKN0AZluyIaI17zaf
+         7zuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533681; x=1798138481;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kEzZHamZMjzImc/LdAa6RjCAx7s1DPa3B3jq7x64VGM=;
-        b=L69dRreXOWrzZpMMtP0INlKB1/W1KjPapw4DXzdAhhK2igbL5ANHTiyPWKEKabY3U1
-         wTsc9RmLB4t7FWt0ZFv+M0ku3B74i3nBJ+v/oOZLc+KAia8dMCZIdQ5dinhgMkWYiYBU
-         KSWYKhBc0Ok8fV5QKmfFH/ljvpOacAIRd7S42pd1iZJ7CF//EjzBGnoBfDwEZw8Jx4zt
-         f4z8CDwfhglUcYNaWAgChYlXaneqQtXAfu0NMO0Wl0hXGbimWs0SrjdOPobiYgxh3lMz
-         UzQrwsDNxfI6lTXb5y88fOQNGb/6tImrhQPjuswTw/RUtyX67I/wTOuRQ3/4L5r168yN
-         er/A==
-X-Gm-Message-State: AB4q+uFPCUMEsKaqtRsbgeTi/yJbw77nPOg6P0X8xztQ0mlV1Tm/fNoL
-	Ny0BX66n2Mnd4xUe3RF2ecPWj9vsEBz0CZhKYS1GGOdFiQi2HaybVfiApw5xd+44wOxaYGqj8TE
-	s34S91pM=
-X-Gm-Gg: AZFdTZeALjh1knhbpKNFOXqmLtRZb/YbXd30wu+IvIAJxpQZE5Bcs7m1Mnf+AhTEIw6
-	SYSP5JsZJwf3uwV/6nel40QMJUryTqPWWjTQGrslZ1tmOa7IrrJls5Oh8hDZ9kME6EKnYxwOgOW
-	IHbhc9NO/QYrJmrmsiqa1khWIM1QpY9/m15ohha+AvucsWVel17O3nzLA0I94kHAJEvJpBQzPt8
-	iAEiB1Rr0RxlAW0qBa10M6qA59x9JGKDpaaDDg8k2lorUg3DwuALHXp1Laevetbioo4rXHEQWnX
-	PHSJK8gmdQZfjlLDuMNPIMINu40odLsOTCK/t1G+z++VR3vJHIyCku/YI0gNbv7bcRpEE1BiMR5
-	UgeyOzcJRMlqzwk115bZfZaEuwTwv+TUtthrGbXx3NPG9C6RgguD5BFMgaXw3/QDVy/L8dgB7yQ
-	UMrsmWD2UZQjR33zxA3jTmzrutZOupaPCfw/xIQ3D8qmfo6FWF4N2stK4a6Nz6hPFiCgWQop3wS
-	78IBmqNHB5fBoJVngGUkVooAJxDdOr2ywJKvRp014drkZVfTowqcRH2KUvew9nmqNyqE7Ocgaky
-	WN5P8Xx+v1Y8bbJJwXBhW+JZTh2HTbCtXfDkmzXwsHX2Po1qtkseZYv6+1TiiXvlVv+MmgtLxaq
-	+XHj378W6h+tXn07p5bqn/5k7eohh2PV37UI=
-X-Received: by 2002:a05:6a00:a12:b0:8e3:873e:ccb5 with SMTP id d2e1a72fcca58-8f210629e7dmr2273922b3a.41.1797533681174;
-        Thu, 17 Dec 2026 10:54:41 -0800 (PST)
-Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79be2f9csm9238494b3a.31.2026.12.17.10.54.40
+        d=1e100.net; s=20260707; t=1797533691; x=1798138491;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8IisWScpWJrZ7ZbEzaoSqqLh83nWcuagMwv3N6n0sZI=;
+        b=o7oUM2hyzk038P24tOjLDXKiuokxc4bk6WBJ+56Jd44qrW2f0Y56ON6vAdXS+0OhIH
+         yr/ZgX3HKHNsmOBsspYLMa8bzeXQh/7avd6JB9L1y6AunHBvdEiTPnpLfgBLQUTt9kki
+         kiRm+3Z8nyzDzmVJW/BKmzWHDfJb0iIrh04fuz7K03gDWdEtiLGrcGoa+Zby96Fa5dAG
+         Qn3H5RMoEiTpYtWSKakCenTIf7r2ZBnwuNtplnzGz8FJW0zZ1fg6X3scPeXaDcFsic8C
+         XyQqamEZnOAj1GNWno+Wmp5DVGg2tLqjxsDoANUAt3IzJPc926MTQYr3yv1gYhYXRLBT
+         EQsw==
+X-Gm-Message-State: AB4q+uGqag4xiMGu9BM9rX+FdUT4s7VQpGmNWgXCtSjNYhrGAJs01tgf
+	KMfTEExRkC2kZ4eCPDWlrc7G1f0SXKhYekPnomIfEK2+rA4RlayhaCWBYYzu5H69QutVa5nJadt
+	5P8qf
+X-Gm-Gg: AZFdTZdRRqGQ3+YV+f/B9Jnn+HBjoF4Y7DQ7rM890ow9HKRRV1ZX7TWDCQzwisd5OCo
+	QLmr4PnuOxi14QqIsVphwj47mAkcSmoCxIsx+r8JMUwLsqFnVp+0lNDFKrPMZ8lIz24O7LwJKei
+	UAOQOVhy5bm1DCdFB699UKNEWXIdWwNeZgQwlyGomUjCbEqvkrzXkcR1lRU8J5JUy82S2fkqCM8
+	cj4PeoKg/1CT5tVnzzgdgMGlFXKXoffXTq4w0gDN6P1bwRLzZ7Nn/FAjdSs/fMNp3Gmvtzbd2Ms
+	U4DvUgh5Sm/UwgFl6LIsf4eWhw55lEynixmZNWIB4tNKC5B1prZkY8+aBPNFXZKnxU/1u30P78b
+	GVEKr81KG/ZlFCbvLHvBuDBSeDWzIacyAiqtBny3qiKhNKzotZ/TgDU2zGqu9RJbO2c6Js140fT
+	PPNeH0+f2yh3iyHYLkMDA6YnqbRRezyjBf9otZNkAupa0i6HaWjPa6vIvK+a8HvuZK/WkVLg1t+
+	29zcIYsonCK77ThhqcerWVP+sK+c979zY4HgFckK/l6aqHBqhoRm5asdOe1nHJhdbEJGzd6JYxc
+	7hiNjUfiOMojFKoSY/CTDR6G2WTIaKOLj1rRL3hV8h0KMJxcX4uyn0KLzwxfc80CjxVkaCA=
+X-Received: by 2002:a05:600c:628c:b0:4bd:88e5:58aa with SMTP id 5b1f17b1804b1-4bd9e0badd5mr58796155e9.15.1797533691362;
+        Thu, 17 Dec 2026 10:54:51 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ebec508575sm6367189f8f.5.2026.12.17.10.54.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:54:40 -0800 (PST)
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: netdev@vger.kernel.org
-Cc: dsahern@kernel.org,
-	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2-next] tc: JSON output for ematch expressions
-Date: Thu, 17 Dec 2026 10:54:36 -0800
-Message-ID: <20261217185436.461457-1-stephen@networkplumber.org>
-X-Mailer: git-send-email 2.53.0
+        Thu, 17 Dec 2026 10:54:50 -0800 (PST)
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Andrew Lunn <andrew@lunn.ch>, Alastair D'Silva <alastair@d-silva.org>
+Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>, Maxime Chevallier
+ <maxime.chevallier@bootlin.com>, Maxime Ripard <mripard@kernel.org>
+Subject: Re: [PATCH 5/5] arm64: dts: allwinner: sun60i-a733-orangepi-4-pro:
+ Enable GMAC0 Ethernet
+In-Reply-To: <9d53ad67-33c5-4626-b98e-98c86393ecba@lunn.ch>
+References: <20261125130613.4191841-1-alastair@d-silva.org>
+ <20261125130613.4191841-6-alastair@d-silva.org>
+ <292b18e4-dbad-42ba-9f1f-cfbe2af52148@lunn.ch>
+ <20261125211335.719843-1-alastair@d-silva.org>
+ <9d53ad67-33c5-4626-b98e-98c86393ecba@lunn.ch>
+Date: Thu, 17 Dec 2026 19:54:50 +0100
+Message-ID: <1jpkuz3fgl.fsf@starbuckisacylon.baylibre.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,252 +107,64 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-The tc ematch printers never got converted to JSON output.  They wrote
-straight to the stream while their callers were already using print_*,
-so -j produced bare text in the middle of the object:
+On mer. 25 nov. 2026 at 22:26, Andrew Lunn <andrew@lunn.ch> wrote:
 
-          "handle": "1",
-          "flowid": "1:"
-    meta(nf_mark eq 5)
-    AND cmp(u8 at 0 layer 2 eq 1)
+>> For v2, I will switch the board DTS to phy-mode = "rgmii-id".
+>
+> Good.
+>
+>> and drop
+>> tx-internal-delay-ps so the YT8531 PHY provides the standard ~2 ns
+>> delays,
+>
+> Good.
+>> while keeping ERXIE = 0 and setting rx-internal-delay-ps = <2160>
+>> to compensate for the RX clock phase (matching existing dwmac-sun55i
+>> boards).
+>
+> Not good. Please fix the clock inversion. Since this is a new
+> compatible, there is no need to preserve old broken behaviour.
+>
+> The majority of boards should not need rx|tx-internal-delay-ps. The
+> RGMII standard says there needs to be 2ns. phy-mode rgmii-id means the
+> MAC/PHY pair will add 2ns. That is typically all that is needed. 
+>
+> rx|tx-internal-delay-ps are only really needed for badly designed
+> boards where the lines have not been kept equal length.
 
-Build the expression in a memory stream and print it as one value:
+Hey Andrew,
 
-          "handle": "1",
-          "flowid": "1:",
-          "ematch": "meta(nf_mark eq 5) AND cmp(u8 at 0 layer 2 eq 1)"
+First, thanks for pointing this out. It allowed to unearth something odd
+about this SoC, though not really in the direction you would hope.
 
-Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
----
- tc/f_basic.c  |   2 +-
- tc/f_cgroup.c |   2 +-
- tc/f_flow.c   |   2 +-
- tc/m_ematch.c | 109 +++++++++++++++++++++++++++++++++++++++++++-------
- tc/m_ematch.h |   2 +-
- 5 files changed, 98 insertions(+), 19 deletions(-)
+Here [1], I was telling you that the PHY strap should have put 2ns on
+the Rx path but, still I needed a 1.8ns delay from MAC to make it work.
+This was not aligned with what we were expecting.
 
-diff --git a/tc/f_basic.c b/tc/f_basic.c
-index eac9d19a..9ba529dc 100644
---- a/tc/f_basic.c
-+++ b/tc/f_basic.c
-@@ -126,7 +126,7 @@ static int basic_print_opt(const struct filter_util *qu, FILE *f,
- 	}
- 
- 	if (tb[TCA_BASIC_EMATCHES])
--		print_ematch(f, tb[TCA_BASIC_EMATCHES]);
-+		print_ematch(tb[TCA_BASIC_EMATCHES]);
- 
- 	if (tb[TCA_BASIC_POLICE]) {
- 		print_nl();
-diff --git a/tc/f_cgroup.c b/tc/f_cgroup.c
-index 9b94b62e..7f264d5f 100644
---- a/tc/f_cgroup.c
-+++ b/tc/f_cgroup.c
-@@ -89,7 +89,7 @@ static int cgroup_print_opt(const struct filter_util *qu, FILE *f,
- 		print_0xhex(PRINT_ANY, "handle", "handle %#llx ", handle);
- 
- 	if (tb[TCA_CGROUP_EMATCHES])
--		print_ematch(f, tb[TCA_CGROUP_EMATCHES]);
-+		print_ematch(tb[TCA_CGROUP_EMATCHES]);
- 
- 	if (tb[TCA_CGROUP_POLICE]) {
- 		print_nl();
-diff --git a/tc/f_flow.c b/tc/f_flow.c
-index 1a1faa90..bf3d7a67 100644
---- a/tc/f_flow.c
-+++ b/tc/f_flow.c
-@@ -345,7 +345,7 @@ static int flow_print_opt(const struct filter_util *fu, FILE *f, struct rtattr *
- 			   rta_getattr_u32(tb[TCA_FLOW_PERTURB]));
- 
- 	if (tb[TCA_FLOW_EMATCHES])
--		print_ematch(f, tb[TCA_FLOW_EMATCHES]);
-+		print_ematch(tb[TCA_FLOW_EMATCHES]);
- 	if (tb[TCA_FLOW_POLICE])
- 		tc_print_police(tb[TCA_FLOW_POLICE]);
- 	if (tb[TCA_FLOW_ACT]) {
-diff --git a/tc/m_ematch.c b/tc/m_ematch.c
-index 683d5486..a5f8b9dc 100644
---- a/tc/m_ematch.c
-+++ b/tc/m_ematch.c
-@@ -390,10 +390,43 @@ int parse_ematch(int *argc_p, char ***argv_p, int tca_id, struct nlmsghdr *n)
- 	return 0;
- }
- 
-+/*
-+ * The ematch expression is laid out over several indented lines for human
-+ * readers.  Neither JSON nor oneline mode can carry that layout: in JSON the
-+ * whole expression is a single string value, and oneline needs the record to
-+ * stay on one line.  Both collapse a line break to a single space, which
-+ * keeps the terms apart; _SL_ covers the plaintext and oneline cases.
-+ */
-+static bool ematch_is_flat(void)
-+{
-+	return is_json_context() || oneline;
-+}
-+
-+static void ematch_separate(FILE *fd)
-+{
-+	if (is_json_context())
-+		fprintf(fd, " ");
-+	else if (oneline)
-+		fprintf(fd, "%s ", _SL_);
-+	else
-+		fprintf(fd, "%s", _SL_);
-+}
-+
-+static void ematch_indent(FILE *fd, int depth)
-+{
-+	int n;
-+
-+	if (ematch_is_flat())
-+		return;
-+
-+	for (n = 0; n < depth; n++)
-+		fprintf(fd, "  ");
-+}
-+
- static int print_ematch_seq(FILE *fd, struct rtattr **tb, int start,
- 			    int prefix)
- {
--	int n, i = start;
-+	int i = start;
- 	struct tcf_ematch_hdr *hdr;
- 	int dlen;
- 	void *data;
-@@ -420,13 +453,19 @@ static int print_ematch_seq(FILE *fd, struct rtattr **tb, int start,
- 				return -1;
- 
- 			ref = *(__u32 *) data;
--			fprintf(fd, "(\n");
--			for (n = 0; n <= prefix; n++)
--				fprintf(fd, "  ");
-+			fprintf(fd, "(");
-+			/* The break after "(" and the one before ")" are part
-+			 * of the indented layout; flattened output puts the
-+			 * sub-expression right inside the parentheses.
-+			 */
-+			if (!ematch_is_flat()) {
-+				ematch_separate(fd);
-+				ematch_indent(fd, prefix + 1);
-+			}
- 			if (print_ematch_seq(fd, tb, ref + 1, prefix + 1) < 0)
- 				return -1;
--			for (n = 0; n < prefix; n++)
--				fprintf(fd, "  ");
-+			if (!ematch_is_flat())
-+				ematch_indent(fd, prefix);
- 			fprintf(fd, ") ");
- 
- 		} else {
-@@ -434,17 +473,22 @@ static int print_ematch_seq(FILE *fd, struct rtattr **tb, int start,
- 
- 			e = get_ematch_kind_num(hdr->kind);
- 			if (e == NULL)
--				fprintf(fd, "[unknown ematch %d]\n",
--				    hdr->kind);
-+				fprintf(fd, "[unknown ematch %d]", hdr->kind);
- 			else {
- 				fprintf(fd, "%s(", e->kind);
- 				if (e->print_eopt(fd, hdr, data, dlen) < 0)
- 					return -1;
--				fprintf(fd, ")\n");
-+				fprintf(fd, ")");
- 			}
--			if (hdr->flags & TCF_EM_REL_MASK)
--				for (n = 0; n < prefix; n++)
--					fprintf(fd, "  ");
-+			/* The separator goes between terms: a trailing one
-+			 * would show up as padding before a ")" or at the
-+			 * end of the expression.
-+			 */
-+			if (hdr->flags & TCF_EM_REL_MASK) {
-+				ematch_separate(fd);
-+				ematch_indent(fd, prefix);
-+			} else if (!ematch_is_flat())
-+				ematch_separate(fd);
- 		}
- 
- 		switch (hdr->flags & TCF_EM_REL_MASK) {
-@@ -480,7 +524,9 @@ static int print_ematch_list(FILE *fd, struct tcf_ematch_tree_hdr *hdr,
- 		if (parse_rtattr_nested(tb, hdr->nmatches, rta) < 0)
- 			goto errout;
- 
--		fprintf(fd, "\n  ");
-+		if (!ematch_is_flat())
-+			fprintf(fd, "%s", _SL_);
-+		ematch_indent(fd, 1);
- 		if (print_ematch_seq(fd, tb, 1, 1) < 0)
- 			goto errout;
- 	}
-@@ -491,10 +537,14 @@ errout:
- 	return err;
- }
- 
--int print_ematch(FILE *fd, const struct rtattr *rta)
-+int print_ematch(const struct rtattr *rta)
- {
- 	struct rtattr *tb[TCA_EMATCH_TREE_MAX+1];
- 	struct tcf_ematch_tree_hdr *hdr;
-+	char *buf = NULL;
-+	size_t len = 0;
-+	FILE *expr;
-+	int err;
- 
- 	if (parse_rtattr_nested(tb, TCA_EMATCH_TREE_MAX, rta) < 0)
- 		return -1;
-@@ -516,7 +566,36 @@ int print_ematch(FILE *fd, const struct rtattr *rta)
- 
- 	hdr = RTA_DATA(tb[TCA_EMATCH_TREE_HDR]);
- 
--	return print_ematch_list(fd, hdr, tb[TCA_EMATCH_TREE_LIST]);
-+	/*
-+	 * Render into a memory stream first.  The ematch printers below are
-+	 * all FILE * based, and buffering lets the finished expression be
-+	 * handed to print_string() as a single "ematch" value - the callers
-+	 * (basic, flow, cgroup) are JSON aware, so writing to their stream
-+	 * directly would put raw text in the middle of the JSON output.
-+	 */
-+	expr = open_memstream(&buf, &len);
-+	if (expr == NULL) {
-+		fprintf(stderr, "Unable to allocate ematch buffer\n");
-+		return -1;
-+	}
-+
-+	err = print_ematch_list(expr, hdr, tb[TCA_EMATCH_TREE_LIST]);
-+	fclose(expr);
-+
-+	/*
-+	 * The last term is followed by a separator.  Trim it for JSON so the
-+	 * string does not end in a space; the plaintext form keeps its
-+	 * trailing newline, which is what ends the filter's output line.
-+	 */
-+	if (is_json_context())
-+		while (len > 0 && buf[len - 1] == ' ')
-+			buf[--len] = '\0';
-+
-+	if (err == 0 && len > 0)
-+		print_string(PRINT_ANY, "ematch", "%s", buf);
-+
-+	free(buf);
-+	return err;
- }
- 
- struct bstr *bstr_alloc(const char *text)
-diff --git a/tc/m_ematch.h b/tc/m_ematch.h
-index c4443ee2..9cdd6fd0 100644
---- a/tc/m_ematch.h
-+++ b/tc/m_ematch.h
-@@ -104,7 +104,7 @@ static inline int parse_layer(const struct bstr *b)
- __attribute__((format(printf, 5, 6)))
- int em_parse_error(int err, struct bstr *args, struct bstr *carg,
- 		   struct ematch_util *, char *fmt, ...);
--int print_ematch(FILE *, const struct rtattr *);
-+int print_ematch(const struct rtattr *);
- int parse_ematch(int *, char ***, int, struct nlmsghdr *);
- 
- #endif
+I tried setting ERXIE = 1, changing the clock polority, which is
+basically worth 4ns one way or the other. Why this, on the cubie A7A,
+no rx value between 0 to 2ns work. I pushed to absurd values and it
+started working again from 4.68ns to 5.58 (maximum possible)
+
+I think it shows that the PHY on my device does add the 2ns delay as
+the documentation says. This SoC, somehow, needs a total of ~4ns.
+
+I don't think unconditionnaly setting ERXIE = 1 would be wise. When
+a PHY adds the 2ns, like here, it would put us in a tricky position.
+
+We could add a 2ns offset in the driver, so the value in DT make sense
+but we would have to make them signed. It seems simpler to just accept
+show what the HW needs (1.8ns on my device, ~4ns on the one used by
+Alastair)
+
+Please, let me know what you prefer, I've change the driver accordingly.
+
+[1] https://lore.kernel.org/all/1jecec3xnd.fsf@starbuckisacylon.baylibre.com/
+
+>
+> 	    Andrew
+
 -- 
-2.53.0
-
+Jerome
