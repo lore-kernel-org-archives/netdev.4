@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497102;
-	b=Fda3qbrjB8e1yNtQrHI1G4+xp38YGLvuRI1toJ4GazRwREoi74HI4LSA9IqXJveYO6ip
-	 dO1z4q2oc5K4dXDjuu7Ia3ce4CnKfP/LuS/ATimbV6nlb7rXzgSd/df2YsjFrT2z68L8W
-	 +SaZBd5HsevOIoN0o2qt6pfAqkHgmQbmDVj2F+wpiXtxkxpMcrMZV3fX4wgoNovMM2e5Q
-	 tlJWuub0Q5V4bMK941ZINH4/rtL7LqtVAhkJxSfz4H1t4NucQhtvdU6xjAl2vqbBNRt0o
-	 aJiC8eEN6Ud3UrJxBeqODlVqa/gq7a5q8e8ERAwEF2NC2ldsRunKW9GblimmN6sClxQ==
+	t=1797497110;
+	b=oxpVdT0hQr2M1PMv2Tz2stjPYSGY33fTT709+F2cUFZoJpkMILvoEwXfkSQf/cgpVQ7P
+	 Rt3ySLAI6jOIrSIEX2BbRLIdUr2iuGXZFWZKDhrNdDW9mRHkuTxfY54GuAgFMaSTfrGN7
+	 YqkbOvJUAKAqVc/3TpHMaiQXZdA/cTZfZm1zaLqyIz42TeNJW+Igj4sxRnnEFsFk3PMFn
+	 dJDS18lA0j7Xq3mtFnFFDfmQvtFyfBOPuys+6jOCuUulkjV7+2rb+8V8G3+YJyspyl4I4
+	 LEM4PGxzJUodvIM2NWjQkXIG4b5qPpgZ65e/VcTGq10I0CcB3wbUjwRFhqC/RnDCVew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497102;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497110;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
 	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=2Urb+1/SIlQu7MKIUPcvAVFw3XiaYSob5Vq6ABUEo2k=;
-	b=vE2CfsYS8TFdVbOIqzXoTtQljR/7IXwOwGLAxP6oNITdb6dotvLTDLi9gAb2xVSi2otf
-	 G5FAvK1wPrWSI/Ayy7dfZr3GUn/iQI/4uK/8lM93fJxBMZ7uJWQWGqjiaxrNGgeuAhAe1
-	 9F4jbv+gZgWF0MKcfA3bHXAYjddw1MhZ26+PTo62ncezdnFZb/tjljFHkPpi/zr5qYODQ
-	 U+LkDnSXI2THMCecavhUREHQ26JX4Xa9rZSdL1dKcxavwQedUsnrNIsGhjd0bIsJ5wH/6
-	 +zVdFH6AzElb5iuJK0k/WiBDNTSZNp1N6e5G8cMz0qBO8BILaL0tYQZ3A5weVjL4iRw==
+	bh=Jfx9H+NtehOoREvv0hneZPN9RL4N9/XeOWlI0nyWkWw=;
+	b=plveWwL5Bm4Dop21c7Bfer+QBJgHpPoIiFtYJjKLG5NPs+3w+Q0yC+NmsRFd7x/l9gmF
+	 xCt0WFOaI3NoOte7bRXJEX+wvSxgfXRFhr1JTS7CHArclKgK8l5ONgbB3tF0jQfwHr6kb
+	 PECF6r93zQ35gqriXBJnyCm+8vlfdHNbdos2Ajj7xp28TLLUsMJpEG/Oiftw2s7Ir/lWv
+	 9qOIIj0MuAb3e4slmtFM+/ZYi+SDZjwz+JtU0h4zAqPbrx+KZEL2oNK7BecciBAKnvN6J
+	 U8/m0JPpc0o74MSv8qBw8TYiIx5kNU+L2AqDyl2yGmQNAWgoV5+Ytxg0fkESBpHxumg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=r5snZ8sb;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=YlCx9aKs;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BCB7606A690
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 08:44:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BCB7606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C84F606A68B
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 08:45:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C84F606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=r5snZ8sb
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-49d05d51553so3125695e9.2
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 00:44:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=YlCx9aKs
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so2999665e9.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 00:45:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797497094; x=1798101894; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797497106; x=1798101906; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2Urb+1/SIlQu7MKIUPcvAVFw3XiaYSob5Vq6ABUEo2k=;
-        b=r5snZ8sbJM/Ix0QPUUqAe1HDti+9u8Dg4BZjbVpNHYp/ah4j9/t/gIVxwr/HaqRL/V
-         QklqZz/VoyLaZcNgu9wjPI5jZloxenfiltrR9iGN85a6PhC4ITtxJROwQlB/lnxbO+2K
-         NGnA35N3YwrvpIAXctGFtEv2xDkVzGy1YFzfsxwKK5JYiBDFqITnbsTxiwMI1NJB3/fS
-         7AHbewCfRuzbxtDEFXodwS5s2MamIAhJsUtHXUNQGHI+PDqnolz9UtvNaLyTKGN2cyq1
-         fr2Q02BeE6tOSRU2e8xv0wq/9aenVLlfNFrffky0wNwauZduHHOxcATJaptgRCLSfeBc
-         5cag==
+        bh=Jfx9H+NtehOoREvv0hneZPN9RL4N9/XeOWlI0nyWkWw=;
+        b=YlCx9aKsLJBnugg0ntSg9o0ZjZNtMqghnBH+39toNoILGD2GAM6OdjIGu3vBWP/mrX
+         f4oc0Mm017EyfcVyWI4nEmHCL5XzcaffdStT/+d+h09e9ayBgLtCVfKlbhqdKM/JhxSv
+         +dYQFLfnVXsn9VRJQWW3mYk69pargmBihhj4xH/6keu0E093KYulWnnH700Ln3tXeo7u
+         SJzsD6puuZTP6iX0pgOkL+6L5iG8ZSodllQ9U78+TJi5im/PmZZn0Fk1t6vjem1GfqNY
+         xDO1tQrdfhRs6NpLuoWJ4HblaPfTcrFfTmQjx1XwmTi26TQLkKBQntFQf82j0i/dyCIw
+         Q6Mg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797497094; x=1798101894;
+        d=1e100.net; s=20260707; t=1797497106; x=1798101906;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2Urb+1/SIlQu7MKIUPcvAVFw3XiaYSob5Vq6ABUEo2k=;
-        b=O42fT+mFJnuPTNXy8oMLRKPfZ1vQ4BCx/g0RxNqf6MfOVvuu5MviqUxDWTTzS2csJq
-         YS9nDnzsUsmlPnFxXhiRqqGJc5A/7DbtXFtsxlr1yofaWMfH7tEIXUyVQT7ig7Zv7CT7
-         u3s5AMfL72lNM8AKlzEKF2IBXSoE/CFuhVy5lvLa9YXFEYfIxdJ1SVPEDLW6CMGWzqgb
-         KMSmpto73iaA5n2clO79/a/5H5x7DFJKVVV/lfWtf68R7UIIAUY47KXUDJf6SPyJBENi
-         zEHOtJBsNtRaL39a7dZgGCK1z9JqYMNjzVQvMb8cmWB/ubkbjfyib0s3MxqmL1LY+ujC
-         nMCw==
-X-Forwarded-Encrypted: i=1; AL+hErGV9pRe6h5hsY7IbvGNrN8N2Tn6tp52J4bWTeoQwZ8CjGgukuRKvCB9RLmx3CdeUTI1yQJi8YY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHcbChPdff4N3r1YxQfRC1PueC31q7J/R0n3HD3xw72MB0KkfAM
-	PYOosSM/M5bGWpQ49v4DdpEBBG4NIkDPnM5H7PxLM8BAu3T0lmpK6+bWOqxBGobdrAo=
-X-Gm-Gg: AZFdTZe3xqrStFa0NfUBWbAGcILS7cWz+1fU6STs00JlTwvGIvurPzIuVjwcXxkCKJY
-	hEbhcSWxB7M5s5aFkcSAhe9Izo+lG1Yf4Dy9YXvaaJmNxoYRa0EcJcvHYvuoBGP2LJhtmIGGvGD
-	GYD4/gx5BeDqJEwoc+TWFuPp58iPTwyoJX60kG8NAQH18J+l6fW3FfBP2FNbO53oPqoiw/l0Z3A
-	0xyQvYsDLLvYdhVS2jnpmM4nBvWZ6TRlT6TIAZbF6xuFD79lVvuUO2QSuCdzfPvhEZ8t/HBGTDf
-	QGjjB8JT00JvkRfCAvrO2fwRqCHkygoUY09/0qSpAFNGLgsgD/l/ep8amqXK79GApD2cT2PojwC
-	Z7fBZvXjGCJFLec0+7k04rLamQmpJiV2pjeRTO68lmJ83pvjKiNFghUZnt3dN/VKXDjZsRn1Tx/
-	A5X5hmNIythzFy5vDQ+GDqZeBnxGowm0QGIVkvv62suJiCyqnzYozQF92Sz8qHaaUtCEGIldSPY
-	BigACL++JBLHDBOniZMnLtl9MCMLOmoysFdaSgg+kcUbpraHTWxmOtmpPJLpn7/VZcj1xtd15xU
-	df4LjPUkoIweARbkkSpoNROLRsB2sYKq8CeaQLAGxe76xT7uO+sufhvd3tZMqQ5xWkaFLA0/kY+
-	EAfsQm6A0jgvt4gV6NRPmCTnlei/quO0MGCXVR1tQ6SbBSOZ8MV8=
-X-Received: by 2002:a05:600c:1d07:b0:4bb:6c71:b269 with SMTP id 5b1f17b1804b1-4bd9e0dc30emr18955255e9.28.1797497094436;
-        Thu, 17 Dec 2026 00:44:54 -0800 (PST)
+        bh=Jfx9H+NtehOoREvv0hneZPN9RL4N9/XeOWlI0nyWkWw=;
+        b=b0EsvznSN3XiHMp54QWWDkKD1d8jZ8+ZwYiFSLRTGXF3gYfZ9/p0PElXbGt6qWl2d+
+         GhkdR8NI7RceEQmOc9KSsu3HIbd2tgJ/QWyz8fUAIIbZv/h6prtDwfrnT1VPyBp3dJOy
+         vRizo0qicgKXixcEoF370WT5l+frl9ZgDgEOwsDMxmc3hTKmTa7imiT33dtySp4x/qww
+         V1dFJxrmvQM4k3g6+nmUbapD2rtKZ8t+kd4ZqGwv2SXQYnPJxa9qkhdh48f+0WnMBG61
+         e3p+jvPEbGDHztRi4OYCsP5rn23Ci+yyX/csu+JdzTZRDNFqVEEsIQVPebWbsUvnKp2C
+         coag==
+X-Forwarded-Encrypted: i=1; AL+hErGm/c7SoSc+TfathGKxJXgVWxyChfoDI/i4kweho9aRcK24hcC2upjJfBP1frSRrnlzaj3E0Gw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHhjztKHf+5CHa6vtTsvjrw2P8kiy7I2W33P5au7MIhSAkMDCF4
+	jN0sQkodANavOZNiobquMDnrdyhBLM3vn3oYW7Qgii0ot+RfBGqifhzW7XIG9elfKsk=
+X-Gm-Gg: AZFdTZdEXV5/pM2Jjt7/TltqzNfLPNHVICtWvgkpjxAMClIJc+tNg8DxSQWjh37FF1L
+	lF2ViA+FtFsuzLhrpKv59vswTpdI0F7Qgp4U7WdVDt9kXZgZMA7bP3Cp+ygoflp2QOf41AvWWhi
+	tkw5WG9U7b0+FfxTsmg5zIYn2CnkI2Y47fAgjuc6ZPaIicKF9wsmFkLCTTXPdI9/SUwLFg7aBBu
+	WVezzd0r8xG5EtXWEoVFWY0fzWyWMNhJsuBiSM8OBalRNwsnhGcy69R9tnOVn4TUCeS+/TnfTHO
+	HtxCS2Q9ReWvnuJPcuzZXzrLoZ677P4LSoCFzJ8IuQXzowpBPoy3oOn/Qk0tZ3SCuztVL8Ge7Vb
+	0q/lp+6L0uzg0FMkHpbOfNVyuQrBu5AXffJvIILGn2jWqjUkl2b98ZN2Ou/SPBm0m70LFIo9eq9
+	DvaD7wExTrMZ0XoVF4H1W7kamZvBCaW6J2ZeCwLGTgrDOHkYL6ezAbf2T3jtrHEpDw5wSQ2wAq8
+	kd8VBNyfqt+bWjopmaS7hSjXLLPZF+cKk+sQx/uoV3wXROjNrmtESSa45OIMBHrfJl9gvTDBJfG
+	jDVCN5w3ofsHmr+m+bsyi2msY6AvtsnHYGXLMnGFGcSfL/iVdojz3+G8zjHx5/GAVHyWkSOhjWJ
+	h1eyFeIkMiQsnnxUnbKH7juhgd3+u4w==
+X-Received: by 2002:a05:600c:3492:b0:4bc:309d:86a8 with SMTP id 5b1f17b1804b1-4bd9e0bbaeemr16111525e9.9.1797497105580;
+        Thu, 17 Dec 2026 00:45:05 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:67fa:886d:f506:99b3? ([2a01:e0a:106d:1080:67fa:886d:f506:99b3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm285333405e9.15.2026.12.17.00.44.53
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd999a7eb4sm36624995e9.1.2026.12.17.00.45.04
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 00:44:54 -0800 (PST)
-Message-ID: <3eead2a3-eeb3-4667-9acf-7bba42683fa1@linaro.org>
-Date: Thu, 17 Dec 2026 09:44:53 +0100
+        Thu, 17 Dec 2026 00:45:05 -0800 (PST)
+Message-ID: <a9132908-7f14-4263-bcbb-34e56acf7e45@linaro.org>
+Date: Thu, 17 Dec 2026 09:45:04 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -96,8 +96,8 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
 Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v9 3/4] arm64: dts: amlogic: t7: add the ethernet
- controller
+Subject: Re: [PATCH v9 4/4] arm64: dts: amlogic: t7: khadas-vim4: enable the
+ ethernet port
 To: Lucas Tanure <tanure@linux.com>, xianwei.zhao@amlogic.com,
  Andrew Lunn <andrew+netdev@lunn.ch>, davem@davemloft.net,
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
@@ -113,7 +113,7 @@ Cc: Igor Velkov <iav@iav.lv>, netdev@vger.kernel.org,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
 References: <20261128071610.27855-1-tanure@linux.com>
- <20261128071610.27855-4-tanure@linux.com>
+ <20261128071610.27855-5-tanure@linux.com>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -140,107 +140,71 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <20261128071610.27855-4-tanure@linux.com>
+In-Reply-To: <20261128071610.27855-5-tanure@linux.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 11/28/26 08:16, Lucas Tanure wrote:
-> The SoC has a Synopsys gigabit MAC, glue registers for the interface
-> type and clock timing, and a multiplexer that points the management bus
-> at the on-chip 100M PHY or the external pins. None of it was described.
+> The board carries a Realtek RTL8211F gigabit PHY on the external
+> management bus, connected to the MAC over RGMII. Its address pins
+> strap it to 1; it also answers on 0, the RTL8211F broadcast address,
+> so the vendor tree lists 0.
 > 
-> The controller reaches memory through a pipeline stage with a gate
-> nothing else claims, so it is switched off as unused. The
-> glue registers share a clock with the multiplexer, which probes after
-> the controller has programmed them: unless the controller holds that
-> clock, the writes are lost and the port keeps the
-> bootloader's delays.
+> Enable the controller and the management bus multiplexer, hand the
+> controller the ethernet pins and point it at the PHY. RGMII needs a
+> delay on each of its two clocks. The board traces add none, so the PHY
+> adds both, which is what rgmii-id asks of it.
 > 
-> The multiplexer and the on-chip PHY bus start disabled: a board enables
-> the multiplexer with the controller, and the on-chip bus only when it
-> uses that PHY.
+> The PHY interrupt is on GPIOH_6, so link changes are reported, not
+> polled. The reset is an RC network on the board, not a SoC pin: no
+> reset line.
 > 
 > Signed-off-by: Lucas Tanure <tanure@linux.com>
 > ---
->   arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 58 +++++++++++++++++++++
->   1 file changed, 58 insertions(+)
+>   .../amlogic/amlogic-t7-a311d2-khadas-vim4.dts | 23 +++++++++++++++++++
+>   1 file changed, 23 insertions(+)
 > 
-> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-> index 7bd53ec16607..eb7f46c98b0b 100644
-> --- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-> +++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-> @@ -250,6 +250,31 @@
->   			interrupts = <GIC_PPI 9 (GIC_CPU_MASK_SIMPLE(8) | IRQ_TYPE_LEVEL_HIGH)>;
->   		};
+> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+> index 0fa83362b417..7b86ab2579aa 100644
+> --- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+> +++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+> @@ -14,6 +14,7 @@
+>   	compatible = "khadas,vim4", "amlogic,a311d2", "amlogic,t7";
 >   
-> +		ethmac: ethernet@fdc00000 {
-> +			compatible = "amlogic,t7-dwmac", "snps,dwmac-5.10a";
-> +			reg = <0x0 0xfdc00000 0x0 0x10000>,
-> +			      <0x0 0xfe024000 0x0 0x8>;
-> +			interrupts = <GIC_SPI 74 IRQ_TYPE_LEVEL_HIGH>;
-> +			interrupt-names = "macirq";
-> +			clocks = <&clkc_periphs CLKID_SYS_ETH>,
-> +				 <&scmi_clk CLKID_FCLK_DIV2>,
-> +				 <&mpll CLKID_MPLL2>,
-> +				 <&clkc_periphs CLKID_SYS_AMPIPE_ETH>,
-> +				 <&clkc_periphs CLKID_SYS_ETHPHY>;
-> +			clock-names = "stmmaceth", "clkin0", "clkin1", "pipeline",
-> +				      "pclk";
-> +			power-domains = <&pwrc PWRC_T7_ETH_ID>;
-> +			rx-fifo-depth = <4096>;
-> +			tx-fifo-depth = <2048>;
-> +			status = "disabled";
-> +
-> +			mdio0: mdio {
-> +				compatible = "snps,dwmac-mdio";
-> +				#address-cells = <1>;
-> +				#size-cells = <0>;
-> +			};
-> +		};
-> +
->   		apb4: bus@fe000000 {
->   			compatible = "simple-bus";
->   			reg = <0x0 0xfe000000 0x0 0x480000>;
-> @@ -645,6 +670,39 @@
->   					<10 11 12 13 14 15 16 17 18 19 20 21>;
->   			};
+>   	aliases {
+> +		ethernet0 = &ethmac;
+>   		serial0 = &uart_a;
+>   		mmc0 = &sd_emmc_c;
+>   		mmc1 = &sd_emmc_b;
+> @@ -256,6 +257,28 @@
+>   	};
+>   };
 >   
-> +			eth_phy: mdio-multiplexer@28000 {
-> +				compatible = "amlogic,t7-mdio-mux", "amlogic,g12a-mdio-mux";
-> +				reg = <0x0 0x28000 0x0 0xa4>;
-> +				clocks = <&clkc_periphs CLKID_SYS_ETHPHY>,
-> +					 <&xtal>,
-> +					 <&scmi_clk CLKID_FCLK_50M>;
-> +				clock-names = "pclk", "clkin0", "clkin1";
-> +				mdio-parent-bus = <&mdio0>;
-> +				#address-cells = <1>;
-> +				#size-cells = <0>;
-> +				status = "disabled";
+> +&ethmac {
+> +	status = "okay";
+> +	pinctrl-0 = <&eth_pins>, <&eth_rgmii_pins>;
+> +	pinctrl-names = "default";
+> +	phy-mode = "rgmii-id";
+> +	phy-handle = <&external_phy>;
+> +};
 > +
-> +				ext_mdio: mdio@0 {
-> +					reg = <0>;
-> +					#address-cells = <1>;
-> +					#size-cells = <0>;
-> +				};
+> +&eth_phy {
+> +	status = "okay";
+> +};
 > +
-> +				int_mdio: mdio@1 {
-> +					reg = <1>;
-> +					#address-cells = <1>;
-> +					#size-cells = <0>;
-> +					status = "disabled";
+> +&ext_mdio {
+> +	external_phy: ethernet-phy@1 {
+> +		/* Realtek RTL8211FD-CG */
+> +		reg = <1>;
 > +
-> +					internal_ephy: ethernet-phy@8 {
-> +						compatible = "ethernet-phy-id0180.3301",
-> +							     "ethernet-phy-ieee802.3-c22";
-> +						interrupts = <GIC_SPI 340 IRQ_TYPE_LEVEL_HIGH>;
-> +						reg = <8>;
-> +					};
-> +				};
-> +			};
+> +		interrupt-parent = <&gpio_intc>;
+> +		interrupts = <GPIOH_6 IRQ_TYPE_LEVEL_LOW>;
+> +	};
+> +};
 > +
->   			uart_a: serial@78000 {
->   				compatible = "amlogic,t7-uart", "amlogic,meson-s4-uart";
->   				reg = <0x0 0x78000 0x0 0x18>;
+>   &i2c_m_ao_a {
+>   	status = "okay";
+>   	pinctrl-0 = <&i2c0_ao_d_pins>;
 
 Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
