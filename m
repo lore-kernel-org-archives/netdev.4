@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501776;
-	b=ndO8/Ttv3lAWAZ3qSt+8mF206aHq+EQ6GH8+T/Pfnso+nDP/aEYwfZbxOs8iTeuIQuvq
-	 fj3X3cQPYXdpgBi3XVzRxQaGfRIpNIuEXDZfyt7cl0AucA6KRqfkDvOxSJu9ENIcIibZn
-	 Il6M4XD7i28f7tJrnopSqWPPclTRWEHw8dxpc9D8yya/oV62oiVKRdsPEwCO4SLgoyns6
-	 gSSQiMDSgwJjSstd3Fo7caPxBhwRq3FEUSCHVMb5T3Z2WT3F3ALv755Zj4X4rwlRk3YYC
-	 9NiLcwG4w11G0UAEVtVqwQlwcsUQxgai5AAuJEhk24k+FHH4U8skpMUrI0Ndta1+mzQ==
+	t=1797501784;
+	b=0Y+gFyuX/7qXjF8q3Nc2g8VmAAAr3eZZeYvkKs6wxdj6Phut7bG2nFtahQHDNcoWjf/s
+	 ZJCVdZ9ljL4fOowI+R8Pdk1yeBLDxKt8uDJT99VSGmTXNPlfPNVy9vr1HewaVgxLB3TXd
+	 WDlnnVNJKLITGL2mh3aKbTD4yt6D3WA8heRJEiYMcN3xq+PmYEoKtCeMzl3EeFu3/ZtWu
+	 Ex+MqKvLiN68A2btRxJbzIy25153RvsMTStSK5QZVP5Akg/+wZHl/8aIfDFAUtlc07Xvd
+	 8cU78UCcxJs/Q8FqSkXOHYwc7cGPv69tr8ZYpr+dO840C1NXHoGQxx2cnGw3XzlY24Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501776;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501784;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=P1+8NlYJK8amfVltfMoKLXfc2T0syQ2lJnj73HVOhck=;
-	b=MUGA9tHmmLOVXKn+NLw6IxJwE0q5byxOfNj9I9Q1m6k1B+kMZH3jupsIpyO2Vo07EAwU
-	 9csi5/Zh9iakc4LAWz8FnMEA/z9QQKprOHj43dY6SDbQF8g8YLjca5u64gO78KomTp5NA
-	 c01gKjr5wwOpTdj5RCAIBXpi5qZ1b62jcQ6cbVq9Dfxu5fACXjCugoFPbarmls0fJnG1x
-	 8+/N6fS5JSWMfyY+RTswzjAczCJVrW56Cg8TwSarluc9ljU02UzC99ld/at/52V3NSm5n
-	 T3gw2mit8Ew+ios16NNbAC60dQl5XMpmgqxA410nZQ+1MtejXstAQmHJ3odKlHcy6+g==
+	bh=Fu2flo9aJNGVj3e+zuaFb79V/qxzrHmX0Aw/PSxKK5A=;
+	b=nTXFxGeowOlJAbNkw73V+7NKsqjsh3gUTl4dKFmuKzMI8fPWo+7IcNET/J9SgMS7QEgc
+	 rsEZJIxqkhISSMlip9337W12u1tgqYeOgz25eRLoraho5L7q5on41014OMjNerbaIW9r9
+	 RrgzfgyzPPfbCdcvO91GK/783Oqx+zcxL+PmL2GnaVad80b637+5k4Xcc43XVhIcg2Dyf
+	 f7OIXiIQt6wScHQjxMfteWWmSUQBOHgst8tDGhwCe13p/fIIh4V0TPIGDtgyOmIhrYZ1q
+	 8d0VAX/hZGGZ7SygIeGFlBJCXuXBo0ALvwwOWTwCfVgvSw1YBQq9V4WEwTWZZEBogmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCNLhPfk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOdTNkDr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F20606A31D;
-	Thu, 17 Dec 2026 10:02:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA55606A31D;
+	Thu, 17 Dec 2026 10:03:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCNLhPfk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F34331F01822;
-	Thu, 17 Dec 2026 10:02:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOdTNkDr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E6BF1F0156D;
+	Thu, 17 Dec 2026 10:03:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797501775;
-	bh=P1+8NlYJK8amfVltfMoKLXfc2T0syQ2lJnj73HVOhck=;
+	s=k20260515; t=1797501784;
+	bh=Fu2flo9aJNGVj3e+zuaFb79V/qxzrHmX0Aw/PSxKK5A=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=bCNLhPfkbBM6YoNTFGXMC6CGHMRemLrbQdv7cRkYxFEy0TX6ZMNbrkMUM++tS6oxk
-	 wo1qLoNsCQfzyl9zDtV1BWJjXjbBUok46jmWd3Rnbd7XmAStLM/SfT/wl7Y63gUlhw
-	 OQaLlKYTHiJT1aMpkfbtsIu0Wbdb8X+fksF+LCo9oM3tkMzaFLSWZOrT8FppHfC1cn
-	 K1jhVoTxf2y1hzNBu/3MnuTSonFp19SSOj14RfsBpr01JEIqDqTGpL5i1Tmb7QJ8BY
-	 QgkPCatYVnIY+TKrrJaAzwmzBcIBIIgsc710sPi0aYjkLAcHR01RpUDE8ZoAOEAkBz
-	 w6pjBrs2rudEg==
-Message-ID: <c0b18d9d-eba1-4d7f-943d-4fd78fb881d4@kernel.org>
-Date: Thu, 17 Dec 2026 11:02:37 +0100
+	b=VOdTNkDrOADaB1pxoksUT8UKNIJDu+rOC3ITcPaVYBpImKTxxZC3Cz4eQHD0GnTJW
+	 mfyAcMoltpD09sFuNe2pg1dKV1Jnj55F3oO6b+e+Rf2MdOdROSOTscFBA4CuCOIpuH
+	 jPVx/fBQnzRL34ZWkUEOJfpPKtP3q8iMjeUgvmq8lIr0QG4d7Cfq2ZSn3v/HmeCH9n
+	 yb2GxyMHGAqHSA9NgOmcth65/gP5EtHBcdNDJD+QPDAXizNTRIFyQIxIwABuKFQXgO
+	 mLgY0ZGpwogJTmx46G91XKfhwYaKOinIEgEo0MIYev687JRarXio7mAvc1zjaVg5lU
+	 GTPL4Vdb8n2gQ==
+Message-ID: <3f01621e-4b8e-4b2b-8e29-19d5ac0eff54@kernel.org>
+Date: Thu, 17 Dec 2026 11:02:50 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -52,16 +52,19 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net 5/9] mptcp: keep room for infinite map after fallback
+Subject: Re: [PATCH net 0/9] mptcp: misc fixes for v7.5-rc0
 Content-Language: fr
-To: netdev-bot+sashiko@kernel.org
-Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, dcaratti@redhat.com, cpaasch@openai.com, fw@strlen.de,
- dmytro@shytyi.net, netdev@vger.kernel.org, mptcp@lists.linux.dev,
- mason@kernel.org, stable@vger.kernel.org
-References: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-5-39063154cdfb@kernel.org>
- <179744128854.3136.10141536414697888946@kernel.org>
+To: netdev@vger.kernel.org
+Cc: Geliang Tang <geliang@kernel.org>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Davide Caratti <dcaratti@redhat.com>, Christoph Paasch <cpaasch@openai.com>,
+ Florian Westphal <fw@strlen.de>, Dmytro Shytyi <dmytro@shytyi.net>,
+ mptcp@lists.linux.dev, stable@vger.kernel.org, Chris Mason
+ <mason@kernel.org>, Kyuwon Cho <kyuwoncho18@gmail.com>,
+ Mat Martineau <martineau@kernel.org>
+References: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-0-39063154cdfb@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -107,41 +110,44 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179744128854.3136.10141536414697888946@kernel.org>
+In-Reply-To: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-0-39063154cdfb@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 Hello,
 
-On 16/12/2026 18:14, netdev-bot+sashiko@kernel.org wrote:
->> diff --git a/net/mptcp/options.c b/net/mptcp/options.c
->> index bd9b2b73cad55..4643025c4c13d 100644
->> --- a/net/mptcp/options.c
->> +++ b/net/mptcp/options.c
->> @@ -894,9 +894,11 @@ int mptcp_established_options(struct sock *sk, struct sk_buff *skb,
->>  	opts->suboptions = 0;
->>  
->>  	/* Force later mptcp_write_options(), but do not use any actual
->> -	 * option space.
->> +	 * option space, except for an infinite mapping still to be sent.
->>  	 */ 
->> -	if (unlikely(__mptcp_check_fallback(msk) && !mptcp_check_infinite_map(skb)))
->> +	if (unlikely(__mptcp_check_fallback(msk) &&
->> +		     !mptcp_check_infinite_map(skb) &&
->> +		     (skb || !subflow->send_infinite_map)))
->>  		return 0;
+On 15/12/2026 17:47, Matthieu Baerts (NGI0) wrote:
+> Here are some unrelated fixes:
 > 
-> [Severity: Medium]
+> - Patch 1: avoid reading past truncated MPTCP options. A fix for v5.6.
+> 
+> - Patch 2: process a DATA_FIN received with old data: it might never be
+>   acked, and the reader never get the EOF. A fix for v5.9.
+> 
+> - Patch 3: force the charge for the first skb of an idle subflow, not to
+>   leave data unsent above the memory limit. A fix for v5.11.
+> 
+> - Patch 4: set SEND_SHUTDOWN when a subflow error closes the connection:
+>   a sender could stay blocked forever. A fix for v5.12.
+> 
+> - Patch 5: keep room for the infinite mapping after a fallback, not to
+>   stall the connection after an MP_FAIL. A fix for v5.19.
+> 
+> - Patch 6: let TCP send the data of an orphan after a fallback, instead
+>   of resetting it after the close timeout. A fix for v6.1.
+> 
+> - Patch 7: fix SIOCINQ reporting INT_MAX while the data from a TFO SYN
+>   is queued, also affecting the rcvbuf autotuning. A fix for v6.2.
+> 
+> - Patch 8: count port-based endpoint listeners as in use, and avoid a
+>   warning. A fix for a fix introduced in v6.4 and backported to v6.1.
+> 
+> - Patch 9: continue the last mapping after a fallback, not to stall
+>   after a probe or a reinjection. A fix for v6.19, backported to v6.6.
 
-(...)
-
-> Could the DSS room be kept until the infinite-map skb is acked?
-
-This would need more state for a rare corner case: right after an
-MP_FAIL, without TCP timestamps (with them, there is no room for SACK
-blocks), and with SACK blocks to send when (re)transmitting this skb.
-This is not a regression: before this patch, this skb was always too
-big. So that's a pre-existing issue that can be addressed later on.
+TL;DR regarding the AI reviews: pointing at pre-existing issues (plus
+asking me to add dependences that are already in stable...), some of
+them are already fixed.
 
 Cheers,
 Matt
