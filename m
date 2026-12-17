@@ -1,52 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499654;
-	b=jZtm4JRg2W7eSs9bJcKV8I+xHHaIUihxVGs3FlQfm9Z4DqyeLAR2MPPQikbVl8bQnRhj
-	 V1MDNv6fvlInxeDiyIJnloPjGFykXPIpoFKHDKbfW59o03aIGtOyuu+1rweNj59Jybw/r
-	 Xko3vYLQ6m80+FyUBRYe78Nfd7XRYB/Vbb8I77JMQ/vaPs9AKPIb/2tAlnMVP8KRUHnkd
-	 1iPWJYB8vKbEP03kSj42rUx6mNvrbK45rzrT50xrQbx1/JEmaGMoAR/rqFrFvORJLQxzU
-	 bTYy89XgZjLDX+lp3l76jbbHYDuew0V4ubMRZ3IYktSQGIBs43dJTxV5vu0jlS5fsGw==
+	t=1797499748;
+	b=h2A/wnnuRBih+2GK+nGMq+kNp1mk1HiBvbNhUeQegn92jM4csxWDqQuC0K0RnLPZfSOg
+	 3tmPScAH0ymTwCcULd8R3uBjHYaFCtuCOTKEqzk+Zjgzq4BrEdffHPhZjPRw2nJyIanNr
+	 zcRIksxTEHQTY6xs3nSEWgz7Og6Y3AoO2AyahbY4JIi2ujmkflJndBmHIqJIYiS0kxRK+
+	 J+aWxFNtzgdIqEd3d0LjYZ453JRBTPznW3CnCUBXTsp8SCV6gDd7dlLAi0BuUP/pDZ7i+
+	 gytR3isACSTxDHGy6lYJBxP5dezwiykclAJcT9pCWcxemXokBeMPyehA0q+i+YiRKOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499654;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pN8jMhl8InDi0N/0nZ1UdrRb2UDmqBM2kb6ZNPHqVKM=;
-	b=sY08ItIZVOcA3nrutwuvoKvc0paXwBibQHu5Z5M+arF9JhmL2rYjV7taOsKhFb9SiL8Z
-	 fs/rpiOvAfTt6TKgAVG5sPW6jJKF4L1p0DPj6EUtblZsIKO/7N3KJ/bJlZGH0epL8gXru
-	 a76qD650NrRTUl/aYWXuwwd/OjxESv49/dZbPnRpvTcNDaArGUYZk40sqmv/8tHolC+M+
-	 vRu5Yzvw1dCUne0gEiozlo0dq8D7SkXyBwWQ/GMX9cUX6NNFTU27EjuJ8NWJX4ngih33z
-	 RUPdRSbfUtwre+2Be71B+PvvdnWuvtrVE/2IqRfCkFd7+E7s8UTh6brXWQi3gAGubVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499748;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sJBviM1aNV0FRmQA/blP3KweD7Z5YlEB3BeFuHH9nUg=;
+	b=qFDOkESLE4f4u/EctNRDXlb0Zp12LL7zWatF6352TAwKRAAjsW2Xj+VcffyBP6kJxMlB
+	 ACiX1wmK/XDjPxwcS9Isl0UdN+WCtSUCb7fTEGbpSjh7y/mV/+HadZZNiQROvSyzvG3Nq
+	 ujB3SF8uh19pfhN5LA908c8qguK92GYVf4Z+vsdqF6mJ6EZSn+T9TqLXzFYWrsdmjW7aO
+	 mYGmjjy10aaa7hdXhJUs9Z+zcGnB1C6++B5TX+/tucM0J1/Mp+DpAUbYa9HfQbgYTX1SJ
+	 KAcCkI7t8S9gTMfa1xzhoW8uuMXKjDdptx9Ygiul/oRG1TzXbMIvu/IZBLb8ZOZdMKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=Y5xInarI;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G5DoZ1cA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD40606A329;
-	Thu, 17 Dec 2026 09:27:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBD40606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47E2606A329;
+	Thu, 17 Dec 2026 09:29:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=Y5xInarI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797499645; bh=So+RlECq3eCYLchaFYnyg3uVi/Xbhkx+DecVu4CCHS4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Y5xInarIYtpBGestQo3bjVWjGQkrfMFeNwSrPPhqKKlLzz3MGIyFoatZAsOCDpW5e
-	 5OoHJUpjalvEQx/3caIHUyHpx6IlzaIma5IC5Y0M75XhidZJZT+71W/ioizbbZUbbK
-	 XOFqUjxLlTbJyGbPD8BHhgCSVrUBvCNMcuWFS2Dv1vBaQ8yM17Ar8AEoaRqKG+Y+wW
-	 ynhl1JFYl/IXIXZM7PkPMWvvczp/aSPcnUAogsgEGGiFKokHz0eLidImwDW9HuTFgT
-	 CxSuwkD6zwSQ27hfGAbH7xQv57ZZB75e+3eUhLoB3K/pX2S7A5yb3EVqaZCw8XoeqE
-	 K0rpHiLKpSX5Q==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id E6BB244C56ED;
-	Thu, 17 Dec 2026 10:27:23 +0100 (CET)
-Message-ID: <49ebff7e-3907-4866-b292-29b6f3618f3f@corp.free.fr>
-Date: Thu, 17 Dec 2026 10:27:23 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G5DoZ1cA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29D0E1F01565;
+	Thu, 17 Dec 2026 09:29:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797499748;
+	bh=sJBviM1aNV0FRmQA/blP3KweD7Z5YlEB3BeFuHH9nUg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=G5DoZ1cAnUBmS5v5evmKJQ8PW7vjy5Viax/d8zFWDdjx0Y5tqwWEQYgF/uRoEenIE
+	 Z45+ZxZly4nTJIVfbKewb2uEMkx0TvVUfEdPxuooInv+0P70+l0PaZ5pPMBDCWagxq
+	 kBlvtPeh/uExmJ1fc1eMrDRHdZXigxD5KAY08BwQLpaNYw+yGDo2sAgeeq8qn6w9UY
+	 X3qKT6AYMCKmIOXD7+TKroz147NZUaveNETIMc9zSgFeaYlgfWnEg8HJpUUCO2BkjX
+	 VT7z0KQIntAwj08Ys+5vZTV/qarqlgnzLwkHT9+DKnmGUrZuiD6dBJbVZJAfDOjCKS
+	 GZg2QlE3ot9eA==
+Subject: Re: [net-next v3 1/7] net: z87: add the driver header
+From: netdev-bot+sashiko@kernel.org
+To: dev-josejavier.rodriguez@duagon.com
+Cc: netdev@vger.kernel.org, dev-Felipe.Jensen@duagon.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, mohsin.bashr@gmail.com,
+ linux-kernel@vger.kernel.org
+Date: Thu, 17 Dec 2026 09:29:07 +0000
+Message-ID: <179749974771.3147.17683619464708503299@kernel.org>
+In-Reply-To: <20261214152855.68066-2-dev-josejavier.rodriguez@duagon.com>
+References: <20261214152855.68066-2-dev-josejavier.rodriguez@duagon.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -56,142 +63,269 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 1/6] net/mlx5e: TC, offload RX queue mapping
- in NIC flows
-Content-Language: en-US
-To: netdev-bot+sashiko@kernel.org
-Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, willemb@google.com, jianbol@nvidia.com,
- donald.hunter@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
- shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261214180145.1290933-2-acassen@corp.free.fr>
- <179746571739.3147.17121266187633463565@kernel.org>
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <179746571739.3147.17121266187633463565@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
+Low priority / nit picks for your consideration:
 
-On 12/17/26 1:01 AM, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Medium]
-> Does anything keep act->rx_queue valid after this one-time check?
-> 
-> The check runs without rtnl or priv->state_lock, because mlx5e sets
-> unlocked_driver_cb. tc_act_parse_rx_queue() then stores a fixed direct
-> TIR number. mlx5e_add_offloaded_nic_rule() installs that number as a
-> MLX5_FLOW_DESTINATION_TYPE_TIR destination, and nothing re-targets it
-> later.
-> 
-> A later shrink with ethtool -L <dev> combined M, where M <= rx_queue,
-> seems to succeed. mlx5e_ethtool_set_channels() refuses channel changes
-> when HTB or MQPRIO channel mode depend on the channel layout. It has no
-> equivalent check for TC rx_queue rules. ethtool_check_max_channel() in
-> the core only knows about rxnfc and rxfh users.
-> 
-> mlx5e_rx_res_channels_deactivate() points every direct RQT at drop_rqn.
-> mlx5e_rx_res_channels_activate() then only re-points the remaining
-> channels:
-> 
-> 	for (ix = 0; ix < nch; ix++)
-> 		mlx5e_rx_res_channel_activate_direct(res, chs, ix);
-> 
-> That leaves the rule's TIR on the drop RQ.
-> 
-> There is also a window between the check and the install.
-> mlx5e_num_channels_changed() raises real_num_rx_queues with
-> netif_set_real_num_rx_queues(netdev, count). If
-> mlx5e_update_tc_and_tx_queues() then fails, it rolls the value back to
-> old_num_rxqs. A concurrent flower add can pass this check during that
-> window with rx_queue between the old and new counts.
-> 
-> Other users of the same direct TIRs are protected. ethtool ntuple
-> validate_flow() checks priv->channels.params.num_channels, and the
-> ethtool core will not shrink channels below a referenced ring. aRFS
-> re-targets its rules with mlx5_modify_rule_destination().
-> 
-> Software skbedit with an out-of-range rx queue does not drop the
-> packet, so the offloaded behaviour also differs from the software path.
-> 
-> The commit message says:
-> 
->    "Removing the channel of a rule drops its traffic until the channel
->    returns. ethtool refuses such a change for its own rules, not for TC
->    rules."
-> 
-> Could mlx5e_ethtool_set_channels() refuse the shrink while a TC rx_queue
-> rule references a channel that would be removed, as it already does for
-> HTB and MQPRIO? Alternatively, could these rules be re-targeted the way
-> aRFS rules are?
+- [Low] The comments in drivers/net/ethernet/men/z87/men_z87_main.h give
+  the wrong location for the buffer descriptors.
+- [Low] In drivers/net/ethernet/men/z87/men_z87_main.h, the base
+  addresses are typed as plain integers.
+- [Low] The comment above the main private structure in
+  drivers/net/ethernet/men/z87/men_z87_main.h (line 79) names it…
+- [Low] net: z87: unnecessary raw_spinlock_t for np->lock hurts
+  PREEMPT_RT latency
 
+--
 
-Not in this series, as on v3. The commit message and the
-documentation describe the drop. ice behaves the same. Tracking the
-queues of TC rules would help every driver that offloads queue mapping.
-That is a separate change.
+net: z87: add the driver header
 
-There is no software path to differ from. On receive, act_skbedit only
-takes queue_mapping with skip_sw.
+This commit adds men_z87_main.h, the shared header for the MEN Z087
+ethernet driver. It defines the buffer descriptor structures, the I2C and
+PHY helper structures, and struct z87_private. The source files later in
+the series use these definitions.
 
+> diff --git a/drivers/net/ethernet/men/z87/men_z87_main.h b/drivers/net/ethernet/men/z87/men_z87_main.h
+> new file mode 100644
+> index 0000000000000..d4c859a2a5ac6
+> --- /dev/null
+> +++ b/drivers/net/ethernet/men/z87/men_z87_main.h
+> @@ -0,0 +1,108 @@
 
-> [Severity: Medium]
-> Can this index past the end of priv->rx_res->channels[]?
-> 
-> The range check in tc_act_can_offload_rx_queue() reads
-> netdev->real_num_rx_queues. This line reads priv->rx_res separately.
-> mlx5e_rx_res_get_tirn_direct() has no bounds check against
-> res->max_nch:
-> 
-> 	return mlx5e_tir_get_tirn(&res->channels[ix].direct_tir);
-> 
-> TC flower adds run without RTNL. The only guard against detach is the
-> unlocked netif_device_present() check in mlx5e_setup_tc_block_cb(), and
-> it runs before the add starts.
-> 
-> A devlink reload or suspend/resume can run at the same time. In that
-> case mlx5e_cleanup_nic_rx() does the following without changing
-> real_num_rx_queues:
-> 
-> 	mlx5e_rx_res_destroy(priv->rx_res);
-> 	priv->rx_res = NULL;
-> 
-> mlx5e_attach_netdev() then recomputes max_nch ("max number of channels
-> may have changed"). It creates the new rx_res with that size, which can
-> be smaller.
-> 
-> For example, the check could pass against an old real_num_rx_queues of
-> 64. Then a re-attach could set max_nch to 32 before this parse runs. In
-> that case res->channels[50] is read past the end of the array, and the
-> value goes into a firmware flow rule as a TIR number. If the parse runs
-> while the device is detached, priv->rx_res is NULL.
-> 
-> The commit message says:
-> 
->    "real_num_rx_queues never exceeds the number of direct TIRs."
-> 
-> That holds at any single instant. It does not hold across these two
-> separate reads if rx_res is re-created between them.
-> 
-> The window is narrow. The TC thread would have to be preempted across a
-> full detach and attach between can_offload() and parse_action(). The
-> hairpin path in en_tc.c also reads priv->rx_res without a lock, so the
-> race between unlocked adds and detach is not new. This patch adds an
-> indexed access that can go out of bounds, which the existing code did
-> not have.
-> 
-> Would it make sense to bound the index against the rx_res that is
-> actually being indexed, or to take one snapshot for both the check and
-> the lookup?
-No... rx_res cannot change while TC adds a rule:
+[ ... ]
 
-. Driver unload and devlink reload call unregister_netdev() before the
-   detach. It unbinds the TC block and waits for a running add.
-. An eswitch mode change is refused while an add runs. An add is refused
-   while the mode changes. (code in mlx5_esw_hold())
+> +/* BDDEF Buffer Descriptor defines
+> + * Buffer Descriptor defines. ETH MAC can maintain up to 128 BDs in total.
+> + * (0x80) BD location = base + 0x400 - base + 0x7ff ( =0x400 )
+> + */
 
+[ ... ]
 
+> +/*
+> + * TX/RX Buffer Descriptors
+> + * located between z87_base+0x400 and z87_base+0x800
+> + */
+> +struct z87_bd {
+> +	void *addr;		/* pointer to buffer (cpu addr) */
+> +	dma_addr_t dma;		/* dma handle from dma_map_single or dma_alloc_coherent */
+> +	struct sk_buff *skb;	/* pointer to skb for this BD */
+> +};
+
+[Severity: Low]
+Are these location comments accurate? Three comments put the descriptors
+in the device register window: the BDDEF comment, the comment above
+struct z87_bd, and the comment above struct z87_desc ("They are located
+between z87_base+0x400 and z87_base+0x800.").
+
+Later in the series, the probe path in men_z87_main.c allocates the
+descriptor table in host memory:
+
+	mem_virt_dma = dma_alloc_coherent(mdev->dma_dev,
+					  Z087_BD_AREA_SIZE, &mem_hw_dma, GFP_KERNEL);
+
+z87_chipset_init() then gives the core the table's DMA address:
+
+	z87_write32(dev, Z087_REG_BDSTART, np->bd_hw);
+
+This matches the "BDs in RAM" comments on bd_base and bd_hw in struct
+z87_private. It does not match the three base+0x400 comments.
+
+Also, struct z87_bd only holds driver bookkeeping: a CPU pointer, a
+dma_addr_t and an skb pointer. It never lives at a device offset, whatever
+the memory model is.
+
+Could these comments be changed to describe the coherent host memory
+layout?
+
+> +
+> +/*
+> + * z87_i2c: structure for i2c core
+> + */
+> +struct z87_i2c {
+> +	unsigned long base_addr;
+
+[Severity: Low]
+This isn't a bug, but should base_addr be a void __iomem * rather than an
+unsigned long? It holds an ioremap cookie. men_z87_main.c stores
+(unsigned long)devm_ioremap(...) and passes it down to z87_i2c_alloc().
+
+Because of the integer type, every register access needs a cast. For
+example, z87_mmio_read32() in men_z87_hw.h does:
+
+	return readl((void __iomem *)(base + reg));
+
+Storing the cookie as an integer also hides it from sparse's __iomem
+address space checking.
+
+bd_base in struct z87_private has the same problem. It holds the coherent
+descriptor area from dma_alloc_coherent() but is declared as unsigned
+long. In men_z87_main.c it gets cast to (struct z87_desc *), (void *) and
+(char *) wherever it is used.
+
+Would struct z87_desc * (or void *) be a better type for it?
+
+> +	struct i2c_adapter adapter;
+> +	struct i2c_algo_bit_data algo_bit;
+> +	unsigned int i2c_bug;
+> +};
+
+[ ... ]
+
+> +/*
+> + * z087_private: main data struct for the driver
+> + */
+> +struct z87_private {
+
+[Severity: Low]
+This isn't a bug, but the comment says z087_private while the structure
+is struct z87_private.
+
+[ ... ]
+
+> @@ -0,0 +1,108 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +/* men_z87_main.h: MEN Z087 ethernet driver.
+> + *
+> + * Copyright (c) 2026 duagon Germany GmbH
+> + *
+> + * See MAINTAINERS file for support contact information.
+> + */
+> +
+> +#ifndef _MEN_Z87_MAIN_
+> +#define _MEN_Z87_MAIN_
+> +
+> +#include <linux/netdevice.h>
+> +#include <linux/etherdevice.h>
+> +#include <linux/ethtool.h>
+> +#include <linux/skbuff.h>
+> +#include <linux/mii.h>
+> +#include <linux/phy.h>
+> +#include <linux/phylink.h>
+> +#include <linux/i2c.h>
+> +#include <linux/bits.h>
+> +#include <linux/bitops.h>
+> +#include <linux/i2c-algo-bit.h>
+> +
+> +/* BDDEF Buffer Descriptor defines
+> + * Buffer Descriptor defines. ETH MAC can maintain up to 128 BDs in total.
+> + * (0x80) BD location = base + 0x400 - base + 0x7ff ( =0x400 )
+> + */
+> +#define Z087_TBD_NUM		0x40		/* default number of TBDs */
+> +#define Z087_RBD_NUM		0x40		/* Z087_TBD_NUM make both equal	*/
+> +
+> +enum z87_state {
+> +	__Z87_DOWN,	/* block TX and NAPI IRQ rearming while down */
+> +	__Z87_HW_DEAD,	/* core failed to idle, DMA buffers retained */
+> +};
+> +
+> +/*
+> + * TX/RX Buffer Descriptors
+> + * located between z87_base+0x400 and z87_base+0x800
+> + */
+> +struct z87_bd {
+> +	void *addr;		/* pointer to buffer (cpu addr) */
+> +	dma_addr_t dma;		/* dma handle from dma_map_single or dma_alloc_coherent */
+> +	struct sk_buff *skb;	/* pointer to skb for this BD */
+> +};
+> +
+> +/*
+> + * z87_i2c: structure for i2c core
+> + */
+> +struct z87_i2c {
+> +	unsigned long base_addr;
+> +	struct i2c_adapter adapter;
+> +	struct i2c_algo_bit_data algo_bit;
+> +	unsigned int i2c_bug;
+> +};
+> +
+> +/*
+> + * z87_desc: structure for a single buffer descriptor used by the hardware.
+> + * They are located between z87_base+0x400 and z87_base+0x800.
+> + * This structure represents a single buffer descriptor used by the Z87 hardware.
+> + * It contains the flags and the address of the buffer associated with this descriptor.
+> + * It is used by the driver to manage the transmission and reception of network packets.
+> + */
+> +struct z87_desc {
+> +	__le32 flags;	/* flags for the buffer descriptor */
+> +	__le32 addr;	/* address of the buffer */
+> +};
+> +
+> +#define Z087_BD_AREA_SIZE	((Z087_TBD_NUM + Z087_RBD_NUM) * sizeof(struct z87_desc))
+> +
+> +struct z87_phy {
+> +	struct mii_bus *mdiobus;
+> +	struct phy_device *phydev;
+> +	struct phylink *phylink;
+> +	struct phylink_config phylink_config;
+> +	bool hf_supported;		/* half/full duplex capability */
+> +};
+> +
+> +/*
+> + * z087_private: main data struct for the driver
+> + */
+> +struct z87_private {
+> +	u32 cur_rx;				/* current position of the Rx Bd */
+> +	u32 cur_tx;				/* next Tx BD to be filled */
+> +	u32 dty_tx;				/* oldest dirty Tx BD */
+> +	unsigned long bd_base;			/* start address of BDs in RAM */
+> +	dma_addr_t bd_hw;			/* DMA address of BDs in RAM */
+> +	u32 features;				/* feature flags for the driver */
+> +	struct work_struct reset_task;		/* process context resetting (ndo_tx_timeout) */
+> +	struct z87_bd tx_bd[Z087_TBD_NUM];	/* Tx Buffer Descriptor address */
+> +	struct z87_bd rx_bd[Z087_RBD_NUM];	/* Rx Buffer Descriptor address */
+> +	struct z87_desc *tx_desc;		/* pointer to Tx descriptors */
+> +	struct z87_desc *rx_desc;		/* pointer to Rx descriptors */
+> +	raw_spinlock_t lock;			/* main lock, taken in hardirq */
+> +	spinlock_t tx_lock;			/* lock for TX */
+> +	struct device *dma_dev;			/* the device we belong to */
+> +	struct device *parent;			/* parent device */
+> +	struct z87_phy phy;			/* PHY device information */
+> +	u32 msg_enable;				/* debug message level */
+> +	struct napi_struct napi;		/* NAPI struct */
+> +	struct net_device *dev;			/* net device */
+> +	struct z87_i2c *i2c;			/* i2c private data */
+> +	struct resource *mem;			/* memory resource */
+> +	unsigned long state;
+> +};
+> +
+> +extern const struct ethtool_ops men_z87_ethtool_ops;
+> +
+> +#endif /* _MEN_Z87_MAIN_ */
+
+[Severity: Low]
+Does np->lock need to be a raw_spinlock_t? The comment says it is
+taken in hardirq. But later in the series, z87_open() registers
+z87_irq() with request_irq() using IRQF_SHARED and without
+IRQF_NO_THREAD.
+
+On non-RT kernels a plain spinlock_t already spins and is fine in
+hardirq context. On PREEMPT_RT the handler is force-threaded, so
+z87_irq() does not run in hardirq context there either.
+
+The raw lock has a cost on PREEMPT_RT. z87_set_rx_mode() holds
+raw_spin_lock_irqsave(&np->lock, flags) across z87_hash_table_setup().
+That function walks dev->mc.list with netdev_for_each_mc_addr() and
+computes ether_crc() for every entry. Hard interrupts stay disabled
+for a time that grows with the multicast list.
+Documentation/locking/locktypes.rst says raw spinlocks should not be
+used for that kind of section.
+
+There is also a problem once the handler is threaded. z87_irq() takes
+raw_spin_lock(&np->lock) with hard interrupts enabled, so it can be
+interrupted while holding the lock. The other users, such as
+z87_poll(), z87_hw_start(), z87_hw_stop(), z87_core_reset(),
+z87_chipset_init() and z87_mac_link_up(), take the lock with
+raw_spin_lock_irqsave(). They then spin with interrupts off for as
+long as that unrelated interrupt runs.
+
+None of the np->lock sections in the series nest a sleeping lock, so
+this does not break anything today. Could np->lock be a regular
+spinlock_t instead? It may also be worth computing the hash values in
+z87_hash_table_setup() before taking the lock, so only the register
+writes happen under it.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214152855.68066-1-dev-josejavier.rodriguez%40duagon.com
