@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517669;
-	b=FPMYBxb9HyqyUxgifwLvaILRYEp5SM2/iQ3yly06INcl9bMsYqswnsfVFjVJItoh280q
-	 J1YbmSP67dZbKpHVSoL1ZUgW+mSkYQ2745iDXZZ96ut1uIE8Y/9wucIOoKunmMlxrl8be
-	 nQ2fYwpfydOu1JgUrp+jbKMSrWIocjhkBU5QJwaLp7ao9uTORkq4gq8WPFWChd83H3CMQ
-	 Cbrenc/MlwyO0vlEb6fNaeOWIIyjUBPBWask62iPcZ5LP0ntn4Juy9/fxsq6Ipfprw264
-	 0tCgUyfo23pnVOgISfEcHgjPYmYZD8XyGut50vBTDPykhciDqyclhQpJCzDEtsLTogg==
+	t=1797517754;
+	b=W9FvchQ1ucrg2ZSKNp/F/bzbGGAzzDMwWE3Nw2ZZLm2H2ihyFRu6A/Q+UB7MUbnkZ52G
+	 E7FsVCKjvUOTJ0Iy2ItOZdnemmFu5walMRpMOVF6JBAWqybRWv0F4zT+zmUatA3EVn9nT
+	 Dz1Ndl0p84spc/NKuGkhHi3THN6dk8re0u2xOBCoiqgERKyYp56bfgHy4C5s1E7mTBFsU
+	 M8XdyF8OFDbGe40YV2tjgNWjdMara3F5n0yyysaqvVdxLV40w4YlMUYgO5tyggb6YiW5d
+	 mir5GP91weiFwQvIUlmwU2zxoT/IF59WXV9Vbhwz7XiO5+cWe24Hxg/ggKi8jcp/x7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517669;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=co4sAsXEnDWasXFfekP9MlZzLsRkiHXENONii8bAZ8k=;
-	b=RFDuV+/h22TQytCefTO5Q5RshCkmFWwQxaAwd5+gfMF9AVyr8hXZl80FuDmqVGo6uAFW
-	 sFkiJjzfVr8hYRNObFd54dMh2OuP1oWp9GmnXdXt+XaJatWDBjAlGyemnA2cQjXCip61T
-	 pcn7uhBhYpd7fBvRo0TxR3wTAaJhno/tfngKY8pW3Vw581LpXC9mk4GK2QPClQrBClOYH
-	 Z22ECAKWtVLeSG5GRjWUtjarvMAONJDpzeaZKb5Tkmwcx2E0l4YYCu9r8on5JoPja3Q+t
-	 WVYcArNh5DNhWe6M4Z5hRyeDTFdSKipnzaPZurP7kYG/MDyLbSMebZVtRh0L7D0We3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517754;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=OjWlBGAV1AlL68+9UiSru3ZngTEyo+N0hiz/ol1wO9Q=;
+	b=egnXShnTWAGjRpY7qnx/TyKm5TvnmGOymf5kx0isBo/Q68JSBReav0FEbh4Z2g6UFmeo
+	 l3PHDGlTtZjrKWNC/AAOrSP1y4LGqNwDTidLmUR8RUjAe0nSDADTosRom3tVk7taewk7r
+	 RPiMIyu8sAupy4+tob1xkyIYMHQPCY/clQTRubQ0RZJ1PYfZzDzWOwwh4DqxenqyOnq0B
+	 btqtGOElu/+GcCUstvE9Axu4wF18kGZmCZEREA4Cbf71i+SwSaMq2+oNpkEENMN2J+voO
+	 OvTrAm66Rm0IscKfmqW87RQZ959X6qYOu3W+q70Dds8m2WIoqWiK7KWXefrL2LdvWog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=EzmgzXex;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E0F56606A334;
-	Thu, 17 Dec 2026 14:27:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0F56606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mftIZ0wU;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BADD606A329
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 14:29:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BADD606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=EzmgzXex
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=co4sA
-	sXEnDWasXFfekP9MlZzLsRkiHXENONii8bAZ8k=; b=EzmgzXexY344cvMk8XK+S
-	M/pOws3p8SoFF4BZOhaNfZagxM0b4y7GtJ9TWIEhKBOy994Dzqxiq3Ez1d6X/lx0
-	wln8qAKb5JbI2tUzjypzpEGkLhq6LBLgvXuOMQAxGXx0tmWqtLY2e/jl4spAmfDN
-	BRJO9K3qoq4Hgk7sJxVMzM=
-Received: from jbt.. (unknown [183.173.30.191])
-	by web2 (Coremail) with SMTP id yQQGZQAXRGg48SNrkbK7AQ--.55687S2;
-	Thu, 17 Dec 2026 22:27:15 +0800 (CST)
-From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>
-Cc: Simon Horman <horms@kernel.org>,
-	Fernando Fernandez Mancera <fmancera@suse.de>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-Subject: [PATCH net] net_sched: do not defer qdisc_dequeue_drop() when root is not running
-Date: Thu, 17 Dec 2026 22:27:04 +0800
-Message-ID: <20261217142704.839675-1-jbt24@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mftIZ0wU
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id EB746C072A5;
+	Thu, 17 Dec 2026 14:29:27 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 47B68604ED;
+	Thu, 17 Dec 2026 14:29:10 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8C648103C1195;
+	Thu, 17 Dec 2026 15:28:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797517745; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=OjWlBGAV1AlL68+9UiSru3ZngTEyo+N0hiz/ol1wO9Q=;
+	b=mftIZ0wUd9LPOKGgxzF/dlV0FAe7n0NmF66iBq7sNn/qYr503H0EjZQ6psIwCQ325KDOM6
+	QSjJgrRHPYc8S5Oxa7AbZddhQKyEskMN8tLg3w1FMc1eQ+a2tTnD01L7nVd3g0t8LivgWf
+	dpwTmoWAeyqIJqYZL7YxDB2aUYqko6BJapq8wPS7vxaYXwIyDVzZjVVxSaS6VHjvy/X8/f
+	7jNcJ7HgnblBGi9EzjwbAusDT8+McESiU88SqU1iDmwkFsNQSyHZqwJDMB2Gme7O0ErFz1
+	zTNR13tIjydNWqOfs4yRZjtXB7kELrjo1BtXsKYJvwyBNRvmhSk5O8IJnGzzXg==
+Message-ID: <14182718-261a-47e7-8aa1-23460f833267@bootlin.com>
+Date: Thu, 17 Dec 2026 15:28:56 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,79 +62,115 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yQQGZQAXRGg48SNrkbK7AQ--.55687S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxCw48XFW5Gr1fKw45Aw47Jwb_yoW5GrW3pF
-	1q9FyUKrn7XrWYvrWkZrW7Xw4xWwsxKwsrX3y0gr4rJwn8ta4Fqan29w15JFnrurWS9w47
-	tFsru347CF1rCFJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPj14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
-	6r4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oV
-	Cq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
-	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr0_Gr
-	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IE
-	rcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14
-	v_Xryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AK
-	xVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrx
-	kI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v2
-	6r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8Jw
-	CI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUrwIDUUUU
-	U
-X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAgEEDGsjyMcxVAAAsp
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 2/2] net: stmmac: xgmac: fix disabling flexible PPS
+ outputs 1-3 before core 3.20
+To: James Clark <jjc@jclark.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, Furong Xu
+ <0x1207@gmail.com>, Serge Semin <fancer.lancer@gmail.com>,
+ Jacob Keller <jacob.e.keller@intel.com>, Jose Abreu
+ <Jose.Abreu@synopsys.com>,
+ Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+ netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org
+References: <20261217120421.1533890-1-jjc@jclark.com>
+ <20261217120421.1533890-3-jjc@jclark.com>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261217120421.1533890-3-jjc@jclark.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Commit a6efc273ab82 ("net_sched: use qdisc_dequeue_drop() in cake,
-codel, fq_codel") deferred fq_codel dequeue drops via to_free, and
-commit a6bd339dbb35 ("net_sched: fix skb memory leak in deferred qdisc
-drops") gated deferral on root->flags & TCQ_F_DEQUEUE_DROPS. Both
-assumed callers execute between qdisc_run_begin() and qdisc_run_end(),
-where qdisc_run_end() drains root->to_free.
+Hi,
 
-fq_codel_change() violates that assumption: when shrinking limit or
-memory_limit under RTNL and sch_tree_lock(), it trims packets via
-qdisc_dequeue_internal(sch, false) -> fq_codel_dequeue() ->
-codel_dequeue() -> drop_func() -> qdisc_dequeue_drop() without
-qdisc_run_begin(). On a congested root fq_codel (including a per-TXQ
-leaf such as under mq/mqprio, where qdisc_root_sleeping(sch) == sch),
-CoDel drops are queued on root->to_free when root is not running.
-Since only qdisc_run_end() drains to_free, those skbs stay stranded
-even across qdisc_reset() until a later qdisc_run_end(), and leak if
-the qdisc is destroyed first.
+On 12/17/26 13:04, James Clark wrote:
+> On XGMAC cores before 3.20, disabling PPS outputs 1-3 with
+> PTP_PEROUT_REQUEST after a MAC reset returns success, but the output
+> keeps generating 1 PPS. This was found in the netdev Sashiko review of
+> the enable-path fix and reproduced on a Terasic DE25-Nano (Agilex 5,
+> XGMAC core 3.10), where PPS output 1 is the periodic output on JP1
+> pin 6.
+> 
+> In MAC_PPS_CONTROL on XGMAC cores before 3.20, PPSEN0 switches all PPS
+> outputs between fixed and flexible mode, and PPSEN1-3 are read-only 0.
+> While PPSEN0 is clear, every output carries the fixed mode signal set
+> by PPSCTRL0 (1 PPS after reset). PPSEN0 remains clear after a MAC reset
+> until an output is started. Since commit 95eaf3cd0a90 ("net: stmmac:
+> dwxgmac: Add Flexible PPS support"), the disable path has written the
+> stop command without setting PPSEN0 for outputs 1-3, so those outputs
+> stay in fixed mode.
+> 
+> Run the PPSEN0 check before the disable branch. On XGMAC cores before
+> 3.20, disabling outputs 1-3 while PPSEN0 is clear then clears output
+> 0's field and sets PPSEN0, stopping the fixed 1 PPS on all outputs.
+> 
+> Tested on the DE25-Nano: disabling output 1 after a MAC reset now stops
+> the 1 PPS instead of leaving it running.
 
-Check qdisc_is_running(root) before deferring to root->to_free,
-otherwise falling back to the existing immediate kfree_skb_reason()
-path. Since TCQ_F_DEQUEUE_DROPS roots are never TCQ_F_NOLOCK, both
-qdisc_dequeue_drop() and qdisc_run_end() run under qdisc_lock(root),
-so any skb deferred while root->running is set is detached before
-root->running is cleared.
+Thanks for taking the care of actually reproducing sashiko issues,
 
-Found by a formal verification tool under development, reproduced and
-tested with a local in-kernel ARCH=um KUnit + KASAN test against
-unmodified net/sched code without error injection; tc-testing
-selftests were not run.
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 
-Fixes: a6efc273ab82 ("net_sched: use qdisc_dequeue_drop() in cake, codel, fq_codel")
-Signed-off-by: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
----
-AI tools assisted with the local KUnit test and polishing the commit
-message.
+Maxime
 
- include/net/sch_generic.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/include/net/sch_generic.h b/include/net/sch_generic.h
-index 1acaadb3e2..07fce01706 100644
---- a/include/net/sch_generic.h
-+++ b/include/net/sch_generic.h
-@@ -1244,7 +1244,7 @@ static inline void qdisc_dequeue_drop(struct Qdisc *q, struct sk_buff *skb,
- 	rcu_read_lock();
- 	root = qdisc_root_sleeping(q);
- 
--	if (root->flags & TCQ_F_DEQUEUE_DROPS) {
-+	if ((root->flags & TCQ_F_DEQUEUE_DROPS) && qdisc_is_running(root)) {
- 		tcf_set_qdisc_drop_reason(skb, reason);
- 		skb->next = root->to_free;
- 		root->to_free = skb;
--- 
-2.43.0
+> 
+> Fixes: 95eaf3cd0a90 ("net: stmmac: dwxgmac: Add Flexible PPS support")
+> Signed-off-by: James Clark <jjc@jclark.com>
+> ---
+> Changes in v2:
+> - New patch, fixing the disable path for outputs 1-3 (Sashiko)
+> 
+>  .../ethernet/stmicro/stmmac/dwxgmac2_core.c   | 21 +++++++++----------
+>  1 file changed, 10 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> index 49c9cd44aaab..828abe001680 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> @@ -1170,16 +1170,6 @@ static int __dwxgmac2_flex_pps_config(void __iomem *ioaddr, int index,
+>  
+>  	val &= ~XGMAC_PPSx_MASK(index);
+>  
+> -	if (!enable) {
+> -		val |= XGMAC_PPSCMDx(index, XGMAC_PPSCMD_STOP);
+> -		val |= XGMAC_PPSENx(index);
+> -		writel(val, ioaddr + XGMAC_PPS_CONTROL);
+> -		return 0;
+> -	}
+> -
+> -	val |= XGMAC_PPSCMDx(index, XGMAC_PPSCMD_START);
+> -	val |= XGMAC_TRGTMODSELx(index, XGMAC_PPSCMD_START);
+> -
+>  	/* XGMAC Core has 4 PPS outputs at most.
+>  	 *
+>  	 * Prior XGMAC Core 3.20, only PPSEN0 is writable: PPSEN{1,2,3} are
+> @@ -1199,6 +1189,15 @@ static int __dwxgmac2_flex_pps_config(void __iomem *ioaddr, int index,
+>  		val |= XGMAC_PPSENx(0);
+>  	}
+>  
+> +	if (!enable) {
+> +		val |= XGMAC_PPSCMDx(index, XGMAC_PPSCMD_STOP);
+> +		writel(val, ioaddr + XGMAC_PPS_CONTROL);
+> +		return 0;
+> +	}
+> +
+> +	val |= XGMAC_PPSCMDx(index, XGMAC_PPSCMD_START);
+> +	val |= XGMAC_TRGTMODSELx(index, XGMAC_PPSCMD_START);
+> +
+>  	writel(cfg->start.tv_sec, ioaddr + XGMAC_PPSx_TARGET_TIME_SEC(index));
+>  
+>  	if (!(systime_flags & PTP_TCR_TSCTRLSSR))
+> @@ -1237,7 +1236,7 @@ static int dwxgmac2_flex_pps_config(struct stmmac_priv *priv,
+>  }
+>  
+>  /* Whether PPSEN0 switches every PPS output on XLGMAC is not known, so leave
+> - * it unchanged when starting outputs 1-3.
+> + * it unchanged when starting or stopping outputs 1-3.
+>   */
+>  static int dwxlgmac2_flex_pps_config(struct stmmac_priv *priv,
+>  				     void __iomem *ioaddr, int index,
 
