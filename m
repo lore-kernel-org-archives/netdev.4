@@ -1,68 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521673;
-	b=2AbCzxIvQyZ1PplrgQdQjInXLWb+8gLTc47Xkl54DT3Zfwf1O3M4rVSdFMRGvnkpEg0f
-	 Aj2b2O+WbnmLMZytp39o9wfj50AuJLFZIGavVHbQ5rPn436y/60/GjqIwKJ81ZyfMtqjA
-	 WDmKiCL7/PEUC6IBzQ70tXV/+Z3G21pqAlhXEEBH7/tixoitGghUjI1cQO4aCU2ksGcWA
-	 UzsPxJ5a2NfnNEPtFAWTfKPAp2tlFEqDqljpRDgd0wrh7shH593CGWW/FMUr5iQRqEAU5
-	 cD2yOL29lk7tZWOkqNTdIHcDCLGJ4eGrRvXUGCWySVp49p07Fa+Ce/O8eKPEDjMu3Lw==
+	t=1797521837;
+	b=LyNliLXJTbQVlWH6sT+P3pgEhrp7Ur/jd64IRYT8Rtoahc8xm6RBTsZbEho8mcNjmgYX
+	 seTiDFrhmGY8nQrubNauI1NoXsbGNBNzpLQMqUmaGZBB1fpAH7Za4A9jFW04LIS4YEQSv
+	 hVuE0mbVEnOxxJZGriU59ueTSQOjbMqs6zAO+sajIwnozGV4nR+SalSX8oy8HQG/CwCLu
+	 VlHZM4ZpuQFEmU2G1/AIG9+QbINMZstwxspStku36R6X+Rw+g5gUiKK7HIqZCN4s1psMq
+	 bt0pj8jU19ghZPHef74533cnSg94GPeeScsjikxVSxxybwVyt+bcRiuDb9iawQNPqCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521673;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PLfJSNPh5qKoYD6MNuw3ViE8oD8ocY/pY+jNXCAwKxU=;
-	b=drGFoWd+TjMrCJ84qL9OHWJQX1Cs6VBJZG34ulU7HezkdekRRXnPW10pOyk3NLpXYUgH
-	 NaI7hgDOoMl3GfUPZ8OJ6UIn3cMR2soPnamBXY9dSe2bS68UldP2mUq2TO+gQhXy6BdCO
-	 zD1oSnWAwJoFZ/6WRvJDUCSn4nNeJJEiOVKUPYM2G2PMW00iuyvffAjCwFYmt7PX80mWJ
-	 gLhvwb3/Wr7gp1uLfawyQH2yqJLNdDOroNvQeDLNfGb1yOvavoceMfQsWk9cw0AVOR4BN
-	 NaOoea5tTl9aVSxRoVGa/8SYWGNW01yB7/K5F0HuTI4N6R3jCApNd/s4PoessNGknmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521837;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=2tWkpPEYhMgRZMzRCnIxtLYTQraIXyTE/LxFlRbMsL8=;
+	b=kR3NVq7LNBHPdxuyOR3XSHume0z3Y02SBnt6J6vx5l9zlGCoENxlXklUiC4WYksC360a
+	 MVUr0FXsRPBYcxKsESumulha6ckbK1oCkJxAQdqrhNDxOGf04+jlSQolZOMl4KF2Z/S04
+	 0zwI5TH0W48sTDiSIojBWDB2Ohm4dcHWSnxcSQ06HzFjKU/xzbx99sr4ckvzAp/Shegj8
+	 cnPvE0q83DGVNFgkDQTm92xqaFpUkdGshOOEU7i7f5/tW6R6CWZ8jU1X/HEPZPy5ftvBl
+	 ZCExnoHYOd6xZhJB73uBa3RdX50EwZElXvR7h+8AAl7cYJ6ZdWj5NqpK7pLeYOzj0Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Cn3Qm/kI";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=permerror header.from=sipsolutions.net;
+	spf=pass smtp.mailfrom=sipsolutions.net;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=Q0+qZpM8;
+	arc=none smtp.remote-ip=168.119.38.16
+Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D236606A32F;
-	Thu, 17 Dec 2026 15:34:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1525606A31D;
+	Thu, 17 Dec 2026 15:37:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cn3Qm/kI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A1171F000DA;
-	Thu, 17 Dec 2026 15:34:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797521672;
-	bh=PLfJSNPh5qKoYD6MNuw3ViE8oD8ocY/pY+jNXCAwKxU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Cn3Qm/kIsvrtSqypgztkvUXs8SbB26FSDGRXadBWNvjv4Qq9N9kd2LFLMcT7n/xmM
-	 jtstwh1zzP/lrjsk25yCU3O/ncBRctsQ7fJSRKTiiADJoKRWfJ1Jtf80G9VXFmNtEH
-	 fQOmMDUcV4a6PfSLbEhE/DW2A860UBsXjRldjxk2QWKp0vajmCOweEPwtnPbr0hvHT
-	 yUSX3BDETIqBe6NedmGU37K7ntYy5/2pYTH9n6KsXxoU7WralNS6CKXHOMaNAST0Gs
-	 15ni//967OXcFg6j2GVNfZK/XESbBF+r5zqwS3DlpPNHr/Cqn7ObkXlbxxtV7Uz6TO
-	 tbcAlsZ9hQZCw==
-Date: Thu, 17 Dec 2026 09:34:30 -0600
-From: Rob Herring <robh@kernel.org>
-To: Srinivas Neeli <srinivas.neeli@amd.com>
-Cc: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Michal Simek <michal.simek@amd.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rt-devel@lists.linux.dev, git@amd.com,
-	neelisrinivas18@gmail.com
-Subject: Re: [PATCH net-next v5 1/8] dt-bindings: net: add Xilinx TSN
- Endpoint Ethernet MAC
-Message-ID: <20261217153430.GA177601-robh@kernel.org>
-References: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
- <20261216-patches_v2_external-v5-1-94be9c41fec7@amd.com>
+	dkim=pass (2048-bit key, unprotected) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=Q0+qZpM8
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=sipsolutions.net; s=mail; h=Content-Transfer-Encoding:MIME-Version:
+	Message-ID:Date:Subject:Cc:To:From:Content-Type:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-To:Resent-Cc:
+	Resent-Message-ID:In-Reply-To:References;
+	bh=2tWkpPEYhMgRZMzRCnIxtLYTQraIXyTE/LxFlRbMsL8=; t=1797521835; x=1798731435; 
+	b=Q0+qZpM8tRjEgovl6usUBIvh4rMqdkJ0hzRpzlvWKlZ0xeQTHSyhL8Z6jr17oSUjZY0rHSX4tT5
+	7/9KJ2JrfKizYYpa6y+25tepGi6n3008GJwOAqWyQtB27rOm0cBi6n+ftuhldpT6BK04KGIu+vKCy
+	zjMcfJJZp1oDqK47gdLSITcmtglgmEs65c3UX+av8sVy5dLQOwfsPCIvmQeGmHzyV85/Xo8SHjt3B
+	KqdvfbaGwSK2EjtOOW4pUm+RQnSLQ93EbnNp6WRtHPVm4JtU4kWCvYo2Ovl8RYfDyBGmAm6qy2oka
+	d8K7pexoU1TNfQUS3FuRQWs8DV2xv/qJFN5g==;
+Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2)
+	(envelope-from <johannes@sipsolutions.net>)
+	id 1xeDXW-0000000H8bJ-0fl0;
+	Thu, 17 Dec 2026 16:37:06 +0100
+From: Johannes Berg <johannes@sipsolutions.net>
+To: netdev@vger.kernel.org
+Cc: linux-wireless@vger.kernel.org
+Subject: [GIT PULL] wireless-next-2026-12-17
+Date: Thu, 17 Dec 2026 16:35:20 +0100
+Message-ID: <20261217153701.218782-3-johannes@sipsolutions.net>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,335 +63,259 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-patches_v2_external-v5-1-94be9c41fec7@amd.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 11:30:58PM +0530, Srinivas Neeli wrote:
-> Add a binding for the Xilinx TSN Endpoint Ethernet MAC IP. The
-> top-level node describes the IP wrapper, which owns the six shared
-> IP clocks and the xlnx,num-priorities parameter, and has two
-> children:
-> 
->   - xlnx,tsn-ep-mac: the endpoint MAC, owning the host-side DMA
->     channels (dmas / dma-names / tx-queues-config).
-> 
->   - xlnx,tsn-switch: the three-port Ethernet switch covering the
->     switch fabric and the two per-MAC register windows. The MDIO
->     controller and PTP block of each MAC sit at fixed offsets inside
->     that MAC's window. Each external ethernet-port node holds its
->     MAC's interrupts and an mdio child for its MDIO bus, and references
->     its PHY through phy-handle. The PTP timer interrupt is shared by
->     the switch and stays on the switch node.
-> 
-> Co-developed-by: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
-> Signed-off-by: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
-> Signed-off-by: Srinivas Neeli <srinivas.neeli@amd.com>
-> 
-> ---
-> Changes in v5:
-> - Move the MDIO bus and the PTP RX, PTP TX and MAC interrupts of each
->   MAC into the matching ethernet-port node. Keep the PTP timer interrupt
->   on the switch node. The MAC register windows stay on the switch node,
->   as reg in a DSA port node is the port number.
+Hi,
 
-I don't understand why the MAC is split up like this. I assume there was 
-some reason, but no link to v4 here.
+So I didn't have a pull request from Miri the other day
+because there were some minor issues and I neglected to
+tell her, that's (mostly) on me. I also threw in a few
+maintainer file updates now, a regulatory fix and - for
+laughs - a retrocomputing fix for AARP from Ben.
 
-> - Reference dsa-port.yaml from each ethernet-port node so the added port
->   properties are validated.
-> 
-> Changes in v4:
-> - Bound the queueN children from above as well as below. Each
->   xlnx,num-priorities branch now narrows patternProperties to
->   "^queue[0-N-1]$" and sets additionalProperties: false, so a device tree
->   that describes more queues than the IP has priorities is rejected at
->   dt_binding_check and the offending nodes are named. The driver keeps its
->   own check, since a device tree is not required to have been validated.
-> - Clarify that each priority queue must use a distinct TX channel listed
->   in dma-names. The driver rejects two queues mapped to the same channel.
-> - Add the optional xlnx,max-learning-entries switch property for the
->   per-port MAX_LEARNING_ENTRIES IP parameter (256 to 1920, default 1920).
-> 
-> Changes in v3:
-> - Rename ports to ethernet-ports and port@0..2 to ethernet-port@0..2, the
->   preferred names for a new binding.
-> - Require reg on the CPU ethernet-port@0. dsa_switch_parse_ports_of() reads reg
->   from every port before classifying it, so a DT that omits reg on the CPU port
->   passes dt_binding_check but fails switch registration.
-> - Pin reg to the unit address on the external ports. Replace the shared
->   ^port@[1-2]$ subschema with literal ethernet-port@1 (reg const 1) and
->   ethernet-port@2 (reg const 2), so the node name and reg value can no longer
->   disagree and each MAC/MDIO binds to the intended port.
-> - Require queue0 in tx-queues-config. An empty node, or one without queue0,
->   is now rejected at dt_binding_check. The logical queue index is dense from
->   0, so queue0 is always present. The driver validates the full queue set.
-> - Add contains rules to dma-names so a TX-only or RX-only list no longer
->   validates. At least one tx_chan and one rx_chan are required.
-> - Tie the queueN children to xlnx,num-priorities. tx-queues-config now
->   requires queue0 and queue1, which hold for every allowed value, and for
->   each value 3 to 8 the schema requires queue0 through queueN-1. A device
->   tree with fewer queues than the IP has priorities is rejected at
->   dt_binding_check.
-> 
-> Changes in v2:
-> - Describe only the Bridged Endpoint configuration. The IP has so far been
->   simulated only as a bridged endpoint, so the binding and driver describe
->   that configuration alone. Support for an Endpoint-only design will be added
->   once that IP variant is simulated.
-> - Rename ep-mac@ to ethernet@ and mdio-mac1/mdio-mac2 to mdio-1/mdio-2, and
->   anchor the node names (^ethernet@[0-9a-f]+$, ^switch@[0-9a-f]+$), per
->   ethernet-controller.yaml and mdio.yaml.
-> - Cap TX at 8 and RX at 8 channels. The IP exposes 8 priorities, so it
->   drives at most 8 TX and 8 RX MCDMA channels. dma-names lists both
->   directions, so its combined maxItems is 16 (8 TX + 8 RX). V1 allowed up
->   to 16 per direction, which the hardware cannot use.
-> - Set additionalProperties: false on tx-queues-config and its queue nodes.
-> - Drop reg from the wrapper node. It has no registers of its own, ranges
->   already describes the child windows.
-> - Add minItems: 7 to the switch interrupts to match interrupt-names.
-> - Use a ^(ethernet-)?ports$ container with additionalProperties: false and its
->   own #address-cells/#size-cells, and require either ports or ethernet-ports.
-> - Require ethernet on the CPU port@0.
-> - Add reg (enum [1, 2]) on the external port@[1-2] ports and require reg,
->   phy-mode and phy-handle. MAC1 and MAC2 use gmii/rgmii/rgmii-id.
-> - Require port@0, port@1 and port@2. The IP is a fixed three-port bridged
->   design (port@0 CPU, port@1 MAC1, port@2 MAC2), so a device tree missing
->   any of them cannot describe working hardware.
-> - Add #address-cells and #size-cells (both const 1) on the wrapper node,
->   which the child ethernet@/switch@ windows need now that reg is dropped,
->   and set unevaluatedProperties: false on the endpoint node.
-> ---
->  .../net/xlnx,tsn-endpoint-ethernet-mac.yaml        | 557 +++++++++++++++++++++
->  MAINTAINERS                                        |   7 +
->  2 files changed, 564 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml b/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml
-> new file mode 100644
-> index 000000000000..a2f6ee5c351b
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml
-> @@ -0,0 +1,557 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/net/xlnx,tsn-endpoint-ethernet-mac.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Xilinx TSN Endpoint Ethernet MAC
-> +
-> +description:
-> +  TSN Endpoint Ethernet MAC IP implements IEEE 802.1 Time-Sensitive
-> +  Networking (TSN) standards and provides low-latency network connectivity
-> +  in the Bridged Endpoint configuration. The IP integrates a three-port
-> +  switch, with two ports connected to the external network and one port
-> +  connected to an internal endpoint. It also supports GMII/RGMII interfaces
-> +  for connection to an external PHY, enabling full-duplex operation at
-> +  100 Mb/s and 1 Gb/s speeds.
-> +
-> +maintainers:
-> +  - Srinivas Neeli <srinivas.neeli@amd.com>
-> +  - Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
-> +
-> +properties:
-> +  compatible:
-> +    const: xlnx,tsn-endpoint-ethernet-mac-3.0
-> +
-> +  clocks:
-> +    items:
-> +      - description: GTX clock for transmitter logic and RTC
-> +      - description: GTX 90-degree phase shifted clock for RGMII
-> +      - description: Host RX FIFO clock
-> +      - description: Host TX FIFO clock
-> +      - description: Reference clock for IDELAY control
-> +      - description: AXI-Lite register interface clock
-> +
-> +  clock-names:
-> +    items:
-> +      - const: gtx
-> +      - const: gtx90
-> +      - const: host_rxfifo
-> +      - const: host_txfifo
-> +      - const: ref
-> +      - const: s_axi
-> +
-> +  ranges: true
-> +
-> +  '#address-cells':
-> +    const: 1
-> +
-> +  '#size-cells':
-> +    const: 1
-> +
-> +  xlnx,num-priorities:
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    minimum: 2
-> +    maximum: 8
-> +    description:
-> +      Number of traffic classes (priorities) configured in the IP.
-> +      This is an IP configuration parameter that determines the number of
-> +      priority queues available for QoS scheduling. Traffic classes map to
-> +      IEEE 802.1Q priority levels (0-7).
-> +
-> +patternProperties:
-> +  "^ethernet@[0-9a-f]+$":
-> +    type: object
-> +    $ref: /schemas/net/ethernet-controller.yaml#
-> +    unevaluatedProperties: false
-> +    description:
-> +      Endpoint MAC sub-node. Provides the host-side data path through the
-> +      DMA channels described by its dmas / dma-names.
-> +    properties:
-> +      compatible:
-> +        const: xlnx,tsn-ep-mac
-> +
-> +      reg:
-> +        maxItems: 1
-> +
-> +      dmas:
-> +        minItems: 2
-> +        maxItems: 16
-> +
-> +      dma-names:
-> +        minItems: 2
-> +        maxItems: 16
-> +        items:
-> +          pattern: "^(tx|rx)_chan[0-7]$"
-> +        allOf:
-> +          - contains:
-> +              pattern: "^tx_chan[0-7]$"
-> +          - contains:
-> +              pattern: "^rx_chan[0-7]$"
-> +        description: |
-> +          Names matching the entries in 'dmas', one per DMA channel and in
-> +          the same order. TX channel names use "tx_chan<N>" and RX channel
-> +          names use "rx_chan<N>", where N is 0..7. At least one TX and one RX
-> +          channel are required. Example: "tx_chan0", "tx_chan1", ...,
-> +          "rx_chan0", "rx_chan1", ....
-> +
-> +      tx-queues-config:
-> +        type: object
-> +        additionalProperties: false
-> +        description:
-> +          TX queue configuration node that maps IP priority queues to
-> +          DMA TX channels. The TSN IP supports multiple priority queues for
-> +          QoS scheduling. Each priority queue must be described exactly
-> +          once and map to a distinct TX channel listed in dma-names. Two
-> +          queues must not use the same TX channel. The mapping need not
-> +          follow the channel numbering. For example, queue0 with
-> +          xlnx,dma-channel-num set to 5 means priority queue 0 uses tx_chan5
-> +          for data transfer.
-> +
-> +        patternProperties:
-> +          "^queue[0-7]$":
-> +            type: object
-> +            additionalProperties: false
-> +
-> +            description:
-> +              Each subnode represents a priority queue. The
-> +              xlnx,dma-channel-num property specifies which DMA TX channel
-> +              (tx_chan0 to tx_chan7) is connected to this queue for
-> +              transmitting packets.
-> +            properties:
-> +              xlnx,dma-channel-num:
-> +                $ref: /schemas/types.yaml#/definitions/uint32
-> +                description:
-> +                  DMA channel that transmits this priority queue, given as
-> +                  the N of the tx_chanN entry in dma-names.
-> +                minimum: 0
-> +                maximum: 7
-> +
-> +            required:
-> +              - xlnx,dma-channel-num
-> +
-> +        required:
-> +          - queue0
-> +          - queue1
-> +
-> +    required:
-> +      - compatible
-> +      - reg
-> +      - dmas
-> +      - dma-names
-> +      - tx-queues-config
-> +
-> +  "^switch@[0-9a-f]+$":
-> +    type: object
-> +    $ref: /schemas/net/dsa/dsa.yaml#
-> +    unevaluatedProperties: false
-> +    description:
-> +      Three-port Ethernet switch sub-node. Contains the switch fabric
-> +      register window and the two per-MAC register windows. Each per-MAC
-> +      window houses an MDIO controller and a PTP register block at fixed
-> +      offsets.
-> +
-> +    properties:
-> +      compatible:
-> +        const: xlnx,tsn-switch
-> +
-> +      reg:
-> +        items:
-> +          - description: Switch fabric register window
-> +          - description: MAC1 register window (includes MDIO and PTP)
-> +          - description: MAC2 register window (includes MDIO and PTP)
-> +
-> +      reg-names:
-> +        items:
-> +          - const: switch
-> +          - const: mac1
-> +          - const: mac2
-> +
-> +      interrupts:
-> +        maxItems: 1
-> +
-> +      interrupt-names:
-> +        items:
-> +          - const: ptp_timer
-> +
-> +      xlnx,max-learning-entries:
-> +        $ref: /schemas/types.yaml#/definitions/uint32
-> +        minimum: 256
-> +        maximum: 1920
-> +        default: 1920
-> +        description:
-> +          Maximum number of addresses the hardware address learning engine
-> +          can learn on each network port (MAC1 and MAC2). This is the
-> +          MAX_LEARNING_ENTRIES IP configuration parameter, and no register
-> +          reports it. The endpoint port does not take part in hardware
-> +          address learning.
-> +
-> +      ethernet-ports:
-> +        type: object
-> +        additionalProperties: false
-> +
-> +        properties:
-> +          '#address-cells':
-> +            const: 1
-> +
-> +          '#size-cells':
-> +            const: 0
-> +
-> +          ethernet-port@0:
-> +            type: object
-> +            $ref: /schemas/net/dsa/dsa-port.yaml#
-> +            unevaluatedProperties: false
-> +            description:
-> +              CPU port. Wired internally to the endpoint MAC sibling.
-> +
-> +            properties:
-> +              reg:
-> +                const: 0
-> +
-> +              phy-mode:
-> +                const: internal
-> +
-> +            required:
-> +              - reg
-> +              - ethernet
-> +
-> +          ethernet-port@1:
+Sorry about the new pull request, I thought I had what
+we needed.
 
-port 1 and 2 look like the same schema other than reg. Please combine 
-them.
+Please pull and let us know if there's any problem.
 
-Rob
+Thanks,
+johannes
+
+
+
+The following changes since commit efc24ec80017ce5a8566aedcf2bb67d2b5d8c4ea:
+
+  Merge tag 'wireless-next-2026-12-16' of https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless-next (2026-12-16 09:43:16 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless-next.git tags/wireless-next-2026-12-17
+
+for you to fetch changes up to f5a117028015ec3f135673e3c2584df4a1c9a238:
+
+  wifi: mac80211: keep the SNAP header of AARP and IPX on fast-rx (2026-12-17 13:11:28 +0100)
+
+----------------------------------------------------------------
+Couple of updates I missed previously:
+ - two maintainer file updates
+ - mac80211: a retrocomputing fix
+ - cfg80211: fix a regulatory validation issue
+ - iwlwifi:
+   - UHR work
+   - context analysis support
+   - CIP (control frame protection) support
+
+----------------------------------------------------------------
+Benjamin Berg (14):
+      wifi: iwlwifi: mld: handle CIP key installation
+      wifi: iwlwifi: mld: enable Control Integrity Protocol support
+      wifi: iwlwifi: mld: simplify status decoding
+      wifi: iwlwifi: mld: remove TSF_OVERLOAD flag usage
+      wifi: iwlwifi: pcie: split iwl_pcie_rx_handle_rb
+      wifi: iwlwifi: prepare for split RX command buffer handling
+      wifi: iwlwifi: pcie: handle split RX buffers
+      wifi: iwlwifi: mvm/mld: build fragmented SKBs for split RX packets
+      wifi: iwlwifi: tell the firmware to split RX packets across RBs
+      wifi: iwlwifi: mvm/mld: use 2K RBs when split RB mode is enabled
+      wifi: iwlwifi: mld: keep sniffer configuration over HW restarts
+      wifi: iwlwifi: mld: export BSS2 color in usig1 when valid
+      wifi: iwlwifi: mld: report UHR user information without data
+      wifi: iwlwifi: mld: handle MU-MIMO UHR user info format
+
+Benjamin Herrenschmidt (1):
+      wifi: mac80211: keep the SNAP header of AARP and IPX on fast-rx
+
+Emmanuel Grumbach (11):
+      wifi: iwlwifi: mld: set cip_defer before association
+      wifi: iwlwifi: mld: support CIGTK rekey in D3
+      wifi: iwlwifi: stop the firmware completely after the reset handshake
+      wifi: iwlwifi: fw: poll the right LMAC when dumping PHY prph
+      wifi: iwlwifi: mld: fail change_vif_links if the FW is dead
+      wifi: iwlwifi: mvm: clamp offloaded TID before storing it
+      wifi: iwlwifi: mvm: validate TID in TX response
+      wifi: iwlwifi: validate BAID in per-MPDU RX paths
+      wifi: iwlwifi: mvm: clear vif_id_to_mac on AP/IBSS interface removal
+      wifi: iwlwifi: mvm: clear vif_id_to_mac on add_interface failure
+      wifi: iwlwifi: mvm: validate FW TX queue ids before reclaim
+
+Florian Fainelli (1):
+      MAINTAINERS: Take on the BCMA subsystem maintenance
+
+Johannes Berg (24):
+      wifi: iwlwifi: mld: request per-STA GTKs for the AP
+      wifi: iwlwifi: partially enable context analysis
+      wifi: iwlwifi: load external FSEQ if present/needed
+      wifi: iwlwifi: mld: enable context analysis
+      wifi: iwlwifi: mvm: enable context analysis
+      wifi: iwlwifi: dvm: enable context analysis
+      wifi: iwlwifi: mei: enable context analysis
+      wifi: iwlwifi: enable 2x LDPC TX support
+      wifi: iwlwifi: mvm: don't take RTNL for NVM/INIT ucode
+      wifi: iwlwifi: mld: don't take RTNL for NVM/INIT ucode
+      wifi: iwlwifi: mld: unify SCD command flags check
+      wifi: iwlwifi: fw: api: update BAID modify API
+      wifi: iwlwifi: fw: api: update key API
+      wifi: iwlwifi: pcie: release partial allocation page
+      wifi: iwlwifi: mld: use link_sta->link_conf
+      wifi: iwlwifi: mld: fix 2 MHz narrow RU checks
+      wifi: iwlwifi: mld: use wiphy-locked debugfs for reads
+      wifi: iwlwifi: mld: don't buffer wiphy-locked debugfs reads
+      wifi: iwlwifi: mld: enable DPS/NPCA only from debugfs
+      wifi: iwlwifi: mld: add a stricter fw-link lookup variant
+      wifi: iwlwifi: mld: handle EMLSR failures in UHR
+      Merge tag 'iwlwifi-next-2026-12-17' of https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/iwlwifi-next
+      MAINTAINERS: remove quantenna qtnfmac entry again
+      wifi: cfg80211: fully validate IR relaxation
+
+Miri Korenblit (39):
+      wifi: iwlwifi: rename IWL_MAX_CMD_TBS_PER_TFD
+      wifi: iwlwifi: mld: dump the FW error logs from dump_error
+      wifi: iwlwifi: dbg: rename the time point sync argument
+      wifi: iwlwifi: don't send sync host commands from atomic context
+      wifi: iwlwifi: mld: PHC: don't read GP2 under the PTP spinlock
+      wifi: iwlwifi: mld: take the PTP lock for the monitor timestamp
+      wifi: iwlwifi: mld: remove unused variables
+      wifi: iwlwifi: let the op_mode send the TXQ allocation command
+      wifi: iwlwifi: ctx-info: align structure layout to the FW
+      wifi: iwlwifi: give each op mode its own configure_rxq()
+      wifi: iwlwifi: dbg: apply the debug config only when the FW isn't running
+      wifi: iwlwifi: mld: validate the iwl_wowlan_info_notif
+      wifi: iwlwifi: pcie: don't send commands with irq off
+      wifi: iwlwifi: validate host commands in the transport layer
+      wifi: iwlwifi: move the fragmented PNVM indication to trans conf
+      wifi: iwlwifi: rework the PNVM transport APIs
+      wifi: iwlwifi: stop supporting cores 102 to 106
+      wifi: iwlwifi: mld: stop supporting UCODE_ALIVE_NTFY version 7
+      wifi: iwlwifi: mld: stop supporting TX_CMD version 11
+      wifi: iwlwifi: mld: stop supporting SCAN_REQ_UMAC version 17
+      wifi: iwlwifi: mld: stop supporting BEACON_TEMPLATE_CMD version 14
+      wifi: iwlwifi: mld: stop supporting REDUCE_TX_POWER_CMD version 10
+      wifi: iwlwifi: mld: stop supporting MAC_PM_POWER_TABLE version 2
+      wifi: iwlwifi: mld: stop supporting MCC_UPDATE_CMD response version 8
+      wifi: iwlwifi: mld: stop supporting MAC_CONFIG_CMD version 3
+      wifi: iwlwifi: mld: stop supporting STA_CONFIG_CMD version 2
+      wifi: iwlwifi: mld: stop supporting PER_CHAIN_LIMIT_OFFSET_CMD version 5
+      wifi: iwlwifi: mld: stop supporting PER_PLATFORM_ANT_GAIN_CMD version 7
+      wifi: iwlwifi: mld: stop supporting RFH_QUEUE_CONFIG_CMD version 2
+      wifi: iwlwifi: mld: stop supporting WOWLAN_INFO_NOTIFICATION version 5
+      wifi: iwlwifi: mld: stop supporting LARI_CONFIG_CHANGE versions 12 and 13
+      wifi: iwlwifi: mld: stop supporting MCC_ALLOWED_AP_TYPE_CMD version 1
+      wifi: iwlwifi: mld: stop supporting STATISTICS_OPER_NOTIF version 3
+      wifi: iwlwifi: mld: assume RSC_NOTIF is always supported
+      wifi: iwlwifi: mld: stop supporting NAN_CFG_CMD version 1
+      wifi: iwlwifi: mld: stop supporting NAN_SCHEDULE_CMD version 1
+      wifi: iwlwifi: bump core version for BZ/SC/DR to 110
+      wifi: iwlwifi: remove stale comment in iwl_tx_tso_segment()
+      wifi: iwlwifi: simplify selection of the next fw_index
+
+Pagadala Yesu Anjaneyulu (4):
+      wifi: iwlwifi: move UEFI GUID lock status to transport
+      wifi: iwlwifi: add PDGC platform config reader
+      wifi: iwlwifi: support mandatory external FSEQ images for SCP2 platforms
+      wifi: iwlwifi: fw: add Alienware to TAS allow list
+
+Sasha Levin (1):
+      wifi: iwlwifi: mld: annotate iwl_mld_rx_with_sta() as called under RCU
+
+Shahar Tzarfati (1):
+      wifi: iwlwifi: mld: return standard errno from iwl_mld_tx_mpdu()
+
+ MAINTAINERS                                        |  10 +-
+ drivers/net/wireless/intel/iwlwifi/Makefile        |   2 +
+ drivers/net/wireless/intel/iwlwifi/cfg/bz.c        |   4 +-
+ drivers/net/wireless/intel/iwlwifi/cfg/dr.c        |   4 +-
+ drivers/net/wireless/intel/iwlwifi/cfg/sc.c        |   4 +-
+ drivers/net/wireless/intel/iwlwifi/dvm/Makefile    |   2 +
+ drivers/net/wireless/intel/iwlwifi/dvm/agn.h       |   5 +-
+ drivers/net/wireless/intel/iwlwifi/dvm/rx.c        |   6 +
+ drivers/net/wireless/intel/iwlwifi/fw/acpi.c       |  43 +-
+ drivers/net/wireless/intel/iwlwifi/fw/acpi.h       |  16 +-
+ .../wireless/intel/iwlwifi/fw/api/ctxt-info-v2.h   |   8 +-
+ .../net/wireless/intel/iwlwifi/fw/api/datapath.h   |  41 +-
+ .../net/wireless/intel/iwlwifi/fw/api/mac-cfg.h    |  55 ++-
+ drivers/net/wireless/intel/iwlwifi/fw/api/rx.h     |  40 +-
+ drivers/net/wireless/intel/iwlwifi/fw/dbg-old.c    |   3 +
+ drivers/net/wireless/intel/iwlwifi/fw/dbg.c        |  28 +-
+ drivers/net/wireless/intel/iwlwifi/fw/file.h       |  12 +-
+ drivers/net/wireless/intel/iwlwifi/fw/img.h        |   5 +
+ drivers/net/wireless/intel/iwlwifi/fw/init.c       |  64 ---
+ drivers/net/wireless/intel/iwlwifi/fw/notif-wait.c |   7 +-
+ drivers/net/wireless/intel/iwlwifi/fw/notif-wait.h |  20 +-
+ drivers/net/wireless/intel/iwlwifi/fw/pnvm.c       |  23 +-
+ drivers/net/wireless/intel/iwlwifi/fw/regulatory.c |  49 +--
+ drivers/net/wireless/intel/iwlwifi/fw/regulatory.h |   5 +-
+ drivers/net/wireless/intel/iwlwifi/fw/runtime.h    |   5 -
+ drivers/net/wireless/intel/iwlwifi/fw/uefi.c       |  52 ++-
+ drivers/net/wireless/intel/iwlwifi/fw/uefi.h       |  22 +-
+ drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c   |  36 +-
+ drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.h   |   2 +-
+ .../wireless/intel/iwlwifi/iwl-devtrace-iwlwifi.h  |   4 +-
+ drivers/net/wireless/intel/iwlwifi/iwl-devtrace.c  |  12 +-
+ drivers/net/wireless/intel/iwlwifi/iwl-devtrace.h  |  10 +-
+ drivers/net/wireless/intel/iwlwifi/iwl-drv.c       | 234 +++++++++-
+ drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c |  10 +-
+ drivers/net/wireless/intel/iwlwifi/iwl-prph.h      |   1 -
+ drivers/net/wireless/intel/iwlwifi/iwl-trans.c     | 111 +++--
+ drivers/net/wireless/intel/iwlwifi/iwl-trans.h     | 247 ++++++++---
+ drivers/net/wireless/intel/iwlwifi/iwl-utils.c     |   8 +-
+ drivers/net/wireless/intel/iwlwifi/mei/Makefile    |   2 +
+ drivers/net/wireless/intel/iwlwifi/mei/main.c      |   8 +-
+ drivers/net/wireless/intel/iwlwifi/mld/Makefile    |   2 +
+ drivers/net/wireless/intel/iwlwifi/mld/ap.c        |   4 -
+ drivers/net/wireless/intel/iwlwifi/mld/constants.h |   7 -
+ drivers/net/wireless/intel/iwlwifi/mld/d3.c        | 480 ++++++++-------------
+ drivers/net/wireless/intel/iwlwifi/mld/debugfs.c   |  93 ++--
+ drivers/net/wireless/intel/iwlwifi/mld/debugfs.h   | 115 ++---
+ drivers/net/wireless/intel/iwlwifi/mld/fw.c        |  71 ++-
+ drivers/net/wireless/intel/iwlwifi/mld/iface.c     |  18 +-
+ drivers/net/wireless/intel/iwlwifi/mld/key.c       |  67 +--
+ drivers/net/wireless/intel/iwlwifi/mld/key.h       |   6 +-
+ drivers/net/wireless/intel/iwlwifi/mld/link.c      |  92 +++-
+ drivers/net/wireless/intel/iwlwifi/mld/link.h      |  15 +
+ drivers/net/wireless/intel/iwlwifi/mld/mac80211.c  | 273 +++++++-----
+ drivers/net/wireless/intel/iwlwifi/mld/mcc.c       |  20 -
+ drivers/net/wireless/intel/iwlwifi/mld/mld.c       |  46 +-
+ drivers/net/wireless/intel/iwlwifi/mld/mld.h       |  90 ++--
+ drivers/net/wireless/intel/iwlwifi/mld/mlo.c       |  32 +-
+ drivers/net/wireless/intel/iwlwifi/mld/mlo.h       |   5 +-
+ drivers/net/wireless/intel/iwlwifi/mld/nan.c       | 112 +----
+ drivers/net/wireless/intel/iwlwifi/mld/nan.h       |   2 -
+ drivers/net/wireless/intel/iwlwifi/mld/notif.c     |  14 +-
+ drivers/net/wireless/intel/iwlwifi/mld/power.c     | 176 +-------
+ drivers/net/wireless/intel/iwlwifi/mld/ptp.c       |  10 +-
+ .../net/wireless/intel/iwlwifi/mld/regulatory.c    | 194 ++-------
+ drivers/net/wireless/intel/iwlwifi/mld/rx.c        | 148 +++++--
+ drivers/net/wireless/intel/iwlwifi/mld/scan.c      |  42 +-
+ drivers/net/wireless/intel/iwlwifi/mld/sta.c       |  92 ++--
+ drivers/net/wireless/intel/iwlwifi/mld/stats.c     |  33 +-
+ .../net/wireless/intel/iwlwifi/mld/tests/utils.c   |   1 +
+ drivers/net/wireless/intel/iwlwifi/mld/tlc.c       |   9 +-
+ drivers/net/wireless/intel/iwlwifi/mld/tx.c        | 100 +++--
+ drivers/net/wireless/intel/iwlwifi/mld/tx.h        |   6 +-
+ drivers/net/wireless/intel/iwlwifi/mvm/Makefile    |   2 +
+ drivers/net/wireless/intel/iwlwifi/mvm/d3.c        |   5 +-
+ drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c   |  10 +-
+ drivers/net/wireless/intel/iwlwifi/mvm/fw.c        |  59 ++-
+ drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c  |  14 +-
+ .../net/wireless/intel/iwlwifi/mvm/mld-mac80211.c  |   5 +-
+ drivers/net/wireless/intel/iwlwifi/mvm/ops.c       |  52 ++-
+ drivers/net/wireless/intel/iwlwifi/mvm/rx.c        |   6 +-
+ drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c      |  19 +-
+ drivers/net/wireless/intel/iwlwifi/mvm/sta.c       |  88 +++-
+ .../net/wireless/intel/iwlwifi/mvm/time-event.c    |   1 +
+ drivers/net/wireless/intel/iwlwifi/mvm/tx.c        |  24 +-
+ .../net/wireless/intel/iwlwifi/pcie/ctxt-info-v2.c | 226 +++++++---
+ drivers/net/wireless/intel/iwlwifi/pcie/internal.h |  42 +-
+ .../intel/iwlwifi/pcie/iwl-context-info-v2.h       |  16 +-
+ drivers/net/wireless/intel/iwlwifi/pcie/rx.c       | 433 +++++++++++--------
+ .../net/wireless/intel/iwlwifi/pcie/trans-gen2.c   |   3 +
+ drivers/net/wireless/intel/iwlwifi/pcie/trans.c    |  22 +-
+ drivers/net/wireless/intel/iwlwifi/pcie/tx-gen2.c  | 173 ++------
+ drivers/net/wireless/intel/iwlwifi/pcie/tx.c       |  69 +--
+ drivers/net/wireless/intel/iwlwifi/pcie/utils.h    |   7 +-
+ net/mac80211/rx.c                                  |   7 +-
+ net/wireless/chan.c                                |  52 ++-
+ net/wireless/tests/Makefile                        |   2 +-
+ net/wireless/tests/reg.c                           | 276 ++++++++++++
+ 97 files changed, 3030 insertions(+), 2178 deletions(-)
+ create mode 100644 net/wireless/tests/reg.c
