@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797466527;
-	b=dZbWYqz/3Y726bq6MlQ8Ki7qLwPgApo37TIQ0i3D1o3BE+X0JE5N+PgZ3FHNRYTJci2y
-	 wKfs9/zxhM3bO8qyigmz+Z3iUu8exchs9ByPTLewmMVffCa7INbfMJDN0VUR6L7YIKVhb
-	 6MqlgkphSIMoge9HBJdchezb4tnao3n1EaDVcTKjogOy6sEY1ntmSZq21JXPIBCA8538E
-	 OFRORiEXNzHqBQP2gFOSnLYGfCD5Q1KDG+s7DW3ZkBSXJre5HHqpI+8gpLZp89gIi6cvC
-	 Oq3M69Ojn/HsDeyQEWuJ/25bgt/9jZ3sbLSY8SDrOpPgYwKkUPaLv1vE2Nx1hAUEbmw==
+	t=1797466530;
+	b=QzQs/TeuyHnVUU7izG3zT8VnZkNdO0UIMPhHeqqwvCR2rju4D6AVtFMirHP2Pu0+8EoK
+	 KQtN1txKooNEVr9s/b4sDFJhcMTj8JMcFoozkLpfO2VASWC0hE+9zh2qEE3IFS9zDqU8i
+	 YqrHTnYqjhj1XLSUO5SCHnWglBgGZEYjKLCHP7PZoY82LC5gxkGCyS8yylQuwo1GAk/ut
+	 3JYsUBZL8QKCKZ3KJ+av5JC5wv0I2VpKOArl4hMKeWd1oDMlhsnyCZXRMp6gsG4qa5O3E
+	 z59dChdJOQqejQftILuwSBc6/VyFRfBO4rCtF9vu4U+kaiqBQ0nuIVI1/cPeWfDve6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797466527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466530;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Z1iD+TCa5f3ROzq9F7QitR8XfgQ+XENWdfZ3e7C5eH8=;
-	b=C4714zpdZLJvmNySXPX+GUmp/wB5TB7HvxBqPecAX1G6kJjUx13tsunkmjnoZqNS/aL8
-	 YGfqEUFKW6/aedp1oNXuq7usf6CMBd/pNzdWhvvQ57UO664exEQAHZGu222Zff8YkMwK3
-	 Du4AAADXg0vbLQpBYebCEE5XkutwYJaIvHyJ4IpDfi0RPKhe8MQq3QDBejn/5OB+kWmp+
-	 tvqhYFLQo3dWuG4axW+bVjNFrbqoqWCcSMuYRjg5ovQfLiZNeXnuj0t++rJNlmxJpGySE
-	 Pwv1MFICjHdwPgZBEZDYn0wXSQB+oQSLkpCBPLK/WesBGVWU9iYEnjlm2F7w3gvPfEA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rvE1mTi7HpZlSAt9QBAMt2sIum5Qz1kUIVsgQ2hOtx8=;
+	b=Eu0y59bduuCbdCs3eSK1MGPuKI0xGqWeb47KS86ExldPRkkq1pof8cioZkeTgbsrEM8D
+	 YbBA+Jsoyn0gQ1nbOPHqNiiKziKqfnpy4iZ7IkLpzJVjmmvgdGN6jB9jXxMyyHi9wiNia
+	 6uw0Kzj2WUU/A5l/TkKup+5tE/himhBSB+8R5HFqy8fdUSBGrb8Jn0hF9Rz7MEF54Pl4X
+	 NlPI0jRqal9l/SBB42l/EN4ls6PR44nFLhLDr4yPzkJ/tU30ebGP5BJrSfUfxVFdQPWp1
+	 SHX6hTxfOQ8bwWHUygPCAOBuTs9lacqfPRJmgyqVL28MJzteUmDfTOueIh971Gzr4aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=ikotaslabs.com;
 	spf=pass smtp.mailfrom=ikotaslabs.com;
-	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=m6Bl8OpO;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=EYFaH2A6;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2032606A329
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 00:15:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2032606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63916606A320
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 00:15:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63916606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=m6Bl8OpO
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b6202bd026so99477c88.0
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 16:15:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=EYFaH2A6
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b546061d58so367488c88.1
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 16:15:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ikotaslabs.com; s=google; t=1797466526; x=1798071326; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Z1iD+TCa5f3ROzq9F7QitR8XfgQ+XENWdfZ3e7C5eH8=;
-        b=m6Bl8OpOdUcCa+FxEkdiDl4mhAxNi+bBvsyp3y3eUHfJrizR1lI65TnTbiz6+fuD5W
-         9sYdq+GEPd0t/BGZIPW64/r6mBLA1MXWFl2axuqJX4NJevt3Y5xjRDaU4pHQtyFzV4A8
-         sN3mgSak46YZYO+2rVVO1h+2bMx1hT1PmIiQDCpYkpBHg5AQhUOL0ohC34lzLr6vlD+I
-         Q7ExJe3bLIKQ0bECnSpXLSgtLpWjZ8GCv2GCvRKypnOxuSyKFrDgYBKQKTwU0J0Qa39o
-         DpSiM9LMjh5dkSFtiB3REplwxVGhLB746fqj199YiyYUESvWup1A6064137NCb5yW043
-         6bDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797466526; x=1798071326;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=ikotaslabs.com; s=google; t=1797466529; x=1798071329; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Z1iD+TCa5f3ROzq9F7QitR8XfgQ+XENWdfZ3e7C5eH8=;
-        b=SAVozTQJbMtK2FagYdBtikq7D5/W/G/OeYGchbf6spuuqy7kKqq9RsCRsMnl3UdVgv
-         tpTsYicDFKTC/pdjrCfejP5fDmWimwEEfl3XH0X/l2umXJmrxmjn+FnYL9DyC9bcANk5
-         b0fkPzLl/06k1047nKdGx/ZZH319OiU2E5e+dqQOd2+IG0FCoFWZ7iGhfd53ua7UC5Tg
-         VnY5rgy/tAAO9gM2dg/8nHs2UhuxYtcD+d//JQcFm6zWferBJP/Ln66yWHpK9D6Vavg9
-         rzmDmMqOhu2m1zsJRcBzznqLMgPNCA8XXA97v8bGXnZBhO4cYyHgJHVviupFXUY3zIRh
-         B59w==
-X-Forwarded-Encrypted: i=1; AL+hErGoOqqXcSHr/ojbDMUmvW5JLXmIzJWuOJ3LC+vIsnZVfLna98qwYWELEfnDtatdhDOK+xmkR80=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYc93sN6CgehzwdNpsbBINM1eial9QVEye+SibVJiMlugr5+si
-	qWRJQTFfE376VC2J35fmkw95pTsoxIwzkCBp0e7pytgaglGfntXMWsUaIG+78vM5FtHe
-X-Gm-Gg: AZFdTZd8fhHDB10QYdtToNCxNEwHedT+ZPpjwL7kRiSrgSpAL5BXxxm/6WjfTZi2h5Y
-	/lzU7aZgpF5rUNONld1kZ6P61oUg5TR8FgRyoiooTCPtdHUSSFbeAsVcb8qEerwr6eg3afY85iW
-	9AkGbNUAYXEv9IWfRDOlm3D7EPEXdghnkvo2Jfey2/IT9W2NODVWXHw1LtPL0h8eMu+pdOMkQUZ
-	Uq/1JPqgWqcejYWyyoI+ucoDzAFEEe++4UaOl9ZqJNUrR2PUWYcR+HTCHzHplmpws7EKX3kSKJB
-	M1gjTfzO498kBVbO3CoUwfiXuVuTs9/6Tk1TS7Z5fhCVwbUO0Z/lphKBsTw2Q59boTmfujSh6Hc
-	XFvbDIT77F/UpHkmtiBeksE+xj4QHnh7lY47dS1VhvjM2Oi/FiqCT1t+Xa6xMUJGAk1Vnp5eQmd
-	42fjI/S74r4RDsc1dx24y7kAoaZ5DCn4SA2CGY+2IAWMtcXRnkHycGWH8ssGUHhDaRrev7b9rSy
-	bVQHTGfIBI7NxrK6pj510VAz6Nv9CLO7DgW/F+8J+GljwoAcP2+cKBhfMSGxTZ02PNggwmjQISi
-	FO9MpQ7er7a/fQrlotN01gEIb8uCpo05w5xYOBlsccb3fuk7qboZKiGQPoTtfHWPZybEW/xNVan
-	El9IvS0GQMNwEeZkU783arxIM9t2DyWQEt3dEvcDNkD6gpDBzLJrM/NAgZgnN+tHojMMJmpoXrN
-	yiRZOU7bx7EJrRxrEc4ompq5liH27rsd5u
-X-Received: by 2002:a05:7023:ce2:20b0:1b3:a8fc:6306 with SMTP id a92af1059eb24-1bad0169b56mr1581554c88.6.1797466525694;
-        Wed, 16 Dec 2026 16:15:25 -0800 (PST)
+        bh=rvE1mTi7HpZlSAt9QBAMt2sIum5Qz1kUIVsgQ2hOtx8=;
+        b=EYFaH2A6htCqDkvQang3Om/jzppvMfjPOUSsF5rGZQ4rmJd/kc4/B7MGvL/9nj3W5c
+         E43CtMrnbhHDyUKJF8UDszQqupkiDMwDc+GQHyY0g1cZ2mNCk6HI8s2kI2sRWHy+FD3a
+         2ssnJdAbuCmOCEMCSlGji9kkj3f/hSCUfb4lJuLAM+cPdJZVcrt/Q2P/6mMzh+f8t2ne
+         vKTF/cw0xHgqi7Nwl85b9GWWSuZN+X5iX34plRSuuP/+KkC9uJWj67t7OQKCl2knt4b8
+         Xn1gzJ2tBVLJTnUy1ySDP0LeXOCeBV89CCAGgUSYk0W9aqlQExLy+mOSup5Un7vz4Osa
+         i0Xg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797466529; x=1798071329;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rvE1mTi7HpZlSAt9QBAMt2sIum5Qz1kUIVsgQ2hOtx8=;
+        b=rlSPr9XxeNu5vPq5/QpmBPviD372tkFuTl2mvlzTifK9SFkV7Bak7xzfqYSN76wa3W
+         4MhDHQZRmF7A2RPiuloFFH808D+Y9lLCxu5E+hkCC/ysUnwfkyNH1/KAR1B9LF1bvFH9
+         NPiDO5jwtv9JlSW2swnsMSE3RiKghoD2ZslUigteUWIUgjlpEt7qDUhLTWiXJ6jr8m+f
+         /x4DJA47CoXDhwgNmQ35nNfI49LR5STbBtabNLSCCpv4nwHAE1wrhp+QCKD0s86TR9ei
+         0OXoS1NNsgPOkfB3JIEfEQeTYGM1cQ5AuZ7xYaIMWnkva32vWUVTv0xGVQ9PTGb6Sqzs
+         gZOw==
+X-Forwarded-Encrypted: i=1; AL+hErHBYQLgcRBZdhZALQHeX7ueVaX6t5CIrfyisNQlJ6711BwbeRGvqE7nqQ+9npZZLmS0x+oiAA4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZQN+JZucWGCPPJtLq1glU2GkcHgKkZJMa51FplmAiutbHpn+9
+	JR/tItOY7GBfClGlMS3yGn7M55u8oZ+oap48s6h7Rcr7akiiZuv7Yp+Uja9eOCN29Y04
+X-Gm-Gg: AZFdTZfknQbAmtsDIPHhgk+Cx88Q+DiLs2udKCRsdAVdfTw0GiRnSw9+capwopAc/kY
+	8+NrhK237q6Ebr0ML8elnhka3Y6ydX19O9qSu1Ucwh+fl0QuEIdY3lxl8E1WCTrZ0A7LXGF16gL
+	TxztY6eGPj+OIILMgE505/lwtUDf60wc5tHvPnKFDOdjkXGw9VUknR6KD2O8QlEUvh8pSjsO3FC
+	ZqzOO9ppJbMZSZHN98RMVzB0zYVQPJ25A1OaHPEe/sX/gWLA8nQ4YpHq8ZTGfaFqjZSLiZt2hJC
+	/Plz4/QlIWvDWluhqOs2Km1C4SgFdP12eu1O1LwSBIOJtIRpy0v3g9vjr3Np7/aqjqvnPjL7Clg
+	IR/1qzT9EzIaiYLq3cl2q1bnG94cUbMojkVKUN43G/j1rpi/8eJ80lonLVnThjILJ9FdW4GRiBM
+	Fp0y/RHbzqM/x0DBiz7tBs9EkNd/lvihpdRa6VnLIisDzIknLp0ChvPvxFJz65RRfgcCIajKb1h
+	HujWOT6iba3ml6W3ag5UuG0dU2vMThis50TBwRQ91XHBU5G8CzC9oG/lohHjFonzdYZGSMgoGLh
+	HMpTZLnGdLJafKXHHnEbuaHKZIR0i/3sbr5Z2/Ophhy/PkwoVfJOSp843/2UtDKjB5Nskm++1QN
+	QgwcB01m0f1bptXSyis77chAeWX58UpmxFm8V4lhKNH434Fc/VE2IIdSZoxq6ogYNP2Yl0rwpDM
+	Kc9VseIjXq2T1//ahOen1He69vDbGJaQBD
+X-Received: by 2002:a05:701a:815c:20b0:1b9:5994:2faa with SMTP id a92af1059eb24-1bc0c201bd0mr17859c88.27.1797466529445;
+        Wed, 16 Dec 2026 16:15:29 -0800 (PST)
 Received: from gx81.localdomain ([240b:11:99c0:1c00:9e6b:ff:fe84:e26e])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a6739sm13819299c88.6.2026.12.16.16.15.23
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a6739sm13819299c88.6.2026.12.16.16.15.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 16:15:25 -0800 (PST)
+        Wed, 16 Dec 2026 16:15:29 -0800 (PST)
 From: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
 To: sgarzare@redhat.com
 Cc: bobbyeshleman@meta.com,
@@ -95,10 +96,12 @@ Cc: bobbyeshleman@meta.com,
 	satoki@ikotaslabs.com,
 	leonardi@redhat.com,
 	niuxuewei.nxw@antgroup.com
-Subject: [PATCH net v3 0/3] vsock: fix receive queue counts above INT_MAX
-Date: Thu, 17 Dec 2026 09:13:27 +0900
-Message-ID: <20261217001330.2669971-1-ryosuke@ikotaslabs.com>
+Subject: [PATCH net v3 1/3] vsock: avoid narrowing the receive queue length to int
+Date: Thu, 17 Dec 2026 09:13:28 +0900
+Message-ID: <20261217001330.2669971-2-ryosuke@ikotaslabs.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217001330.2669971-1-ryosuke@ikotaslabs.com>
+References: <20261217001330.2669971-1-ryosuke@ikotaslabs.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,39 +113,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-A virtio vsock stream can queue more than INT_MAX bytes. Return 1
-for a positive count in vsock_connectible_wait_data() and clamp the
-SIOCINQ result to INT_MAX. Add a regression test for both fixes.
+Virtio stream sockets can queue more than INT_MAX bytes.
+vsock_connectible_has_data() returns an s64, but
+vsock_connectible_wait_data() returns the count as an int. A positive
+count can therefore become negative, which both callers interpret as an
+error.
 
-Changes since v2
+On hardened-v1-7.2-rc5 with 2,147,549,184 bytes queued, a one-byte
+MSG_PEEK returned -2147418112 before this change and 1 after it.
 
-Patches 1 and 2 are unchanged. Move the test into vsock_test.c and
-reuse vsock_bind_try(). Run it for any peer CID and describe client
-loopback in the test name and README. Pause between SIOCINQ retries
-and allow time for a full client wait between progress updates.
-Explain how the shared test runner reports a skip at run time.
+Neither caller needs the byte count. Return 1 when data is available and
+preserve the existing zero and -ENOMEM cases.
 
-I tested this in a 6 GiB x86-64 QEMU/KVM guest based on net 8c702ac3974b.
-With only patch 1, SIOCINQ reported a negative count. With only patch 2
-or neither fix, MSG_PEEK returned -2147483647. With both fixes, the
-test passed for peer CIDs 1, 2 and 3. It skipped under a 2 GiB limit
-on the client cgroup or its parent. It also passed with the delays
-that reproduced the v2 server timeout.
+Found in an LLM-assisted review of the vsock code for kernelCTF.
 
-Codex assisted with the changes, VM tests and editing. Claude Fable
-5.2 helped draft the original descriptions. I used Claude Opus 5.5 for
-initial v3 drafts based on review comments and VM test results.
+Fixes: b3f7fd54881b ("af_vsock: separate wait data loop")
+Signed-off-by: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
+---
+ net/vmw_vsock/af_vsock.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Previous versions
-https://lore.kernel.org/netdev/20261215201143.1215653-1-ryosuke@ikotaslabs.com/
-https://lore.kernel.org/netdev/CAN2NGG68dKx9L5sezmDhBNizJVAMGUPEnY0S78---NLRa-frUA@mail.gmail.com/
-https://lore.kernel.org/netdev/cover.1796693971.git.ryosuke@ikotaslabs.com/
-
- net/vmw_vsock/af_vsock.c         |   6 +-
- tools/testing/vsock/README       |   7 +
- tools/testing/vsock/control.c    |   9 +-
- tools/testing/vsock/control.h    |   1 +
- tools/testing/vsock/util.c       |   5 +
- tools/testing/vsock/util.h       |   2 +
- tools/testing/vsock/vsock_test.c | 374 +++++++++++++++++++++++++++++++
- 7 files changed, 399 insertions(+), 5 deletions(-)
+diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+index 782bcb2eb956..360e1c3d4fae 100644
+--- a/net/vmw_vsock/af_vsock.c
++++ b/net/vmw_vsock/af_vsock.c
+@@ -2480,7 +2480,7 @@ static int vsock_connectible_wait_data(struct sock *sk,
+ 	if (data < 0)
+ 		return -ENOMEM;
+ 
+-	return data;
++	return data > 0;
+ }
+ 
+ static int __vsock_stream_recvmsg(struct sock *sk, struct msghdr *msg,
