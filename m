@@ -1,60 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522142;
-	b=FG186wQlVxs86YdR7XWe5KP+y+LT68XUGY0/EEMCfSw4cPnbYxKKUXhI5jq06NEC5tbh
-	 FZ2gRF4fKhL1AcNfpEs/wL45DAYQOoiRyIxadpVqF/Ja4SCZsJ0U0Plve3l9EhW7zjMXq
-	 D8KbroW+u/lZyNVC6s+NiSsyFI9f7+V3BdPjKi4yQ1ZUKwru5LyeYJDunSp5go5kv+KfV
-	 6ZFEWkcnUs8EAq2ZyFQX6fZrcO/3Y+lxWmnzM53fRdmf7UNFJFS7IkudlHdUBw3r0ElEO
-	 HeWKNm1Ht6WxC8NKN/p1yJbOH47yoyoRb2hu5XcO0nqCX+vWfVwZkPDREjrkhT2xZzg==
+	t=1797522249;
+	b=17u+2Xkr9t7SkGJZdNNj3kSuM/Cdu52G1u4U1w9Dpfmv76wXvwp0v1rvuf+dmZHN3wZq
+	 AG6zg0PK7j6cf91jXoB2GC/9ssL5pnA9gn/FrlJJJo3LYxjSm55bqkiiiqZisc/MZS6L3
+	 +R1IuMrbREff0CVVuDPlk9iFB5kSeyxHZ5nkg6W4JOudUoMSyytMa+8sEEcdTKGL8vsOH
+	 AddeYLncIzu6W3iyDsXlWCCnHPcyZy7a/3fB/vL6XAKfOYSYoJoWboKst5cubYbdAPjB9
+	 bDSE969g9gW8B/tkq4eHeLyMdZm721XVRNbg6+yDSuMUu5CRbMv2G5Lz7SxMESZQr2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522142;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=tf7G7LEjQxcVh22pmilB2FkBhK6PniKCMIf1O4WKSfo=;
-	b=xrzFT3E8eUcmZQiEc09aj8tUCZagPUXRaaPAXdFKG16PyykHAevS1P/piVNmn9Q9rkM3
-	 kKjWMEjee81uG6+v4w7K5giXkZXkIbF9SMwQo1+0uYyG3XfJWv5psIiFJCColAfY+YPdb
-	 6Tg+vqFxPsyJhxIQaVMvcxfcYKghMajEwQdbTf7SLvp0NvtdYp8TpNAoGNnPq/R9gIcXT
-	 fF4wPFsxAJkQqhQCzSwanmqOQoaEjDNqp18gdS6nDnmfStDqTqiNsQT5nXl4Ce0YPyR9M
-	 vDEl47OWUIPL8qzgMoC9TNk+TmP5bz+2Ur/Q94CULhMZXW6oDhYH7rkPv8eZe2N62gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522249;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Qgso2FtPUcwRWsAKcbnf2XqYF8x/yn9xWXLIn+ArHeM=;
+	b=tWMViufX0+zU4ZeKCc38UDT70eP2J4DTdn8YEc1VZ8xWMmRqPnJaPyX2IjslsIt9H2pk
+	 U5eXtwHEEwQRvYtkkPBdfnFNXPrnmkM6/f+pwdSUt08LzOlvCQcKdYkTtwx8GpV5trxMK
+	 z4otfsqxGo26yJCrumVKn0ucl1bDXQAfecCV7l88xR3Yrx8NQabdy4ABmhzJt8YHZ5iCM
+	 pqr1pnCT/4sNQaAijpGGoWZVQssoGEVjvNf5N/UxNllffWkP9vR2SIbXS+aLIoX8t+Xtg
+	 A+Eu4kSn+CjNF7+KMChjmtc4SfjHFeRx2DWOn8WgSRyqEvMwOyrp1qlFPdkr+IQuJZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZVKlaZt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VhKxSrCc;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LuWoRl2T;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5891E606A31D;
-	Thu, 17 Dec 2026 15:42:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50BDC606A332
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 15:44:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50BDC606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZVKlaZt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72FF91F000D9;
-	Thu, 17 Dec 2026 15:42:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797522142;
-	bh=tf7G7LEjQxcVh22pmilB2FkBhK6PniKCMIf1O4WKSfo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mZVKlaZtytNhQLygjoy5Qmpw+/cEQOhp2tO4KugFhT1X3B+tvxOcM9nPKeGQHfhl9
-	 mlE3v7XKNxaPptV33x4v5oby8o+n/TjnS78L5Mv+SsW4C+RNW8gBhHYfGlzZBwnwOc
-	 xoL7OIhhi3yorb4/Q4BQ4OHO27qtnU5mQkAoypShG/2DlSmtqGFxFE5hk/aeubhTmD
-	 HMOZ/A4zmtlP3vR4mmrIlLrHNWisHI6hPqnjbqX71ViPn73hMt0xbzaG8j+HJo8zjp
-	 FG0M3XnczkGNb+Ma3u3S3rXkWD9OzaoW9TgBQQHrXdxgbKamSVY7zdo+JZn7lpvvH+
-	 kjt8k14L4LgiA==
-Subject: Re: [PATCH net-next v8 1/4] net: ethtool: tsconfig: allow selecting a
- provider
-From: netdev-bot+sashiko@kernel.org
-To: javen_xu@realsil.com.cn
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- nb@tipi-net.de, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, daniel@makrotopia.org, vladimir.oltean@nxp.com
-Date: Thu, 17 Dec 2026 15:42:20 +0000
-Message-ID: <179752214098.3147.11837779462758854789@kernel.org>
-In-Reply-To: <20261214064136.617-2-javen_xu@realsil.com.cn>
-References: <20261214064136.617-2-javen_xu@realsil.com.cn>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VhKxSrCc;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LuWoRl2T
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797522248;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=Qgso2FtPUcwRWsAKcbnf2XqYF8x/yn9xWXLIn+ArHeM=;
+	b=VhKxSrCcSvZ+ryhSxOpZTLPKaXfVCCvCmRUtmeG8CTptKelpqST8AdBgW/LWqeq0lYvwuB
+	akF2C+3PsEZ0LpW+qQGPKPdd+OMnozVQ4s0uRhbgQ6j0uc002mOvDs48A1bug/j5ahtdGQ
+	q5AjCSnb7qQNG+9ZcA9OH3OuPJXaJ/E=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-8-Y9tpSchBPbW4lSKpMBaYFw-1; Thu, 17 Dec 2026 15:44:05 +0000
+X-MC-Unique: Y9tpSchBPbW4lSKpMBaYFw-1
+X-Mimecast-MFC-AGG-ID: Y9tpSchBPbW4lSKpMBaYFw_1797522244
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc07bcb7ebso7120025e9.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 07:44:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797522244; x=1798127044; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Qgso2FtPUcwRWsAKcbnf2XqYF8x/yn9xWXLIn+ArHeM=;
+        b=LuWoRl2TT5BguxFCU/5VQMB9K+0tw62YX3RAWiranx1zWE/BMYXfPTGsyS7LdAMa4O
+         Rj7kwXzkrv6FCeoH8T7gE8dgm8rLwzuytmaS7n8Ucyr/SH1tzS+T/eUl6X9Tu3eAoBva
+         S9CwYGC3mPIyyJNb1C6mlKZJUND/tTjYK8ZBTwSM49q3VVBfoEM0YsQY48LELjpkxWVR
+         901tamdxykpiG4yFrNON3tj7m2m9biCWmEDYMiAjwUlujCJPj/Kg01+QKrq6mRee4CMw
+         Sd0C0gfRFHHQlD0vkmw/bIfJi4J/iVVv9xwLgxYgA6eeZg3SVqgUvGrPeSMj4cE6ph0M
+         ISHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797522244; x=1798127044;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Qgso2FtPUcwRWsAKcbnf2XqYF8x/yn9xWXLIn+ArHeM=;
+        b=lu4BzzuQ9VmQwfPDOpUr6mNwnOywW7BjlIrxF2LIjnKeuARmRwR51gW+jrhzM1URbY
+         WQequlTVi/QukwAkX68Z6sD9YZAZUgkpuqDkBA6BZs7cxEEHfzBjLhJjVfjq0cCq5vFR
+         iUokMENYHEZVFVbMgcoLgJxBbE4gSdqs7+xCbQPhxk9kuZOgswfsLKMdgfRMEfRLDe/v
+         CpLYc9MruoUVz5B2cTTcxX62lMj7V6gxjIIEdvsdUpdEZrOwSC5iFQG55oeMso3vIJ6z
+         wGRloIpuQwG6hfgUp2uVSTHyt7Az0zIGvE8J/jSbtyh5+IrzmDv3wRhQFNEEeZAMYFq4
+         Dd3Q==
+X-Gm-Message-State: AB4q+uGe55NLSUTFMC/IwaiGVQpGT7NO8IOz6kVgWAcN0yZgUV5+aUgu
+	4A6lQMjZ99+24AlhzTD07TzeN0rmgvUubM9c8UUY5FJB7dqGm7uklTuZJ28lqAaZut8Xi3MJMB+
+	i4VRkD5AoBXOlrrJIXuwIml5YRjQpXlY0Cohn2fF7PiQfqCF/OuEGVF0GWQQ9YBzYrWt64Iz76x
+	BaKzHpMJ3MyChCMo780GfyhbYjHAAoNZUeB9+ApmdJAA==
+X-Gm-Gg: AZFdTZc/q5glau97nuXHRNNkZ/yU9MGpE7lfXBp/XBPLojXVWaezxapGT3aiDo2Yycj
+	chV6kG6sz+QajTj10IHggzc9QylWqDTCjOpF0aCU7c1SFFMMO8PMHgNrqpzUnR1D1PCx4wIOtqE
+	zi8XhrxZAYVkNYWq3R8131bghmlhQVNDTsXtVNoGgl6lNfmyqxP4+EjLwFJGIGgSYLXSUXwYpu0
+	QSvWRNavtRuM9l0+nYcWwigr7gCpdMde87NEq6r/OHW44pz+7mWAkRjwVIJ3O05fxVmPui/hPGk
+	T1kp3aHiDF3PRrthJMoUQLsy1w+kLofVOi1yBy0F+UwO5yf50XU4U2AzkHFfbaxjv6w1EAadD53
+	xJj6ZZm80widiYfC6k3WGEfpPgd5unwcSRgJwCt/KkOd8ZyNXr0s=
+X-Received: by 2002:a05:600c:c08b:b0:4bd:a2c5:1baa with SMTP id 5b1f17b1804b1-4bda2c51d6bmr6539065e9.14.1797522237873;
+        Thu, 17 Dec 2026 07:43:57 -0800 (PST)
+X-Received: by 2002:a05:600c:c08b:b0:4bd:a2c5:1baa with SMTP id 5b1f17b1804b1-4bda2c51d6bmr6538505e9.14.1797522237313;
+        Thu, 17 Dec 2026 07:43:57 -0800 (PST)
+Received: from stex1 ([80.116.143.202])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfe1070sm264247605e9.15.2026.12.17.07.43.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 07:43:55 -0800 (PST)
+From: Stefano Garzarella <sgarzare@redhat.com>
+To: netdev@vger.kernel.org
+Cc: Paolo Abeni <pabeni@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	linux-kernel@vger.kernel.org,
+	Stefano Garzarella <sgarzare@osdev.it>,
+	Stefano Garzarella <sgarzare@redhat.com>
+Subject: [PATCH net] MAINTAINERS: Update Stefano Garzarella's email address
+Date: Thu, 17 Dec 2026 16:43:46 +0100
+Message-ID: <20261217154354.757047-1-sgarzare@redhat.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,203 +120,53 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+From: Stefano Garzarella <sgarzare@redhat.com>
 
-Low priority / nit picks for your consideration:
+Switch to a personal email account.
 
-- [Low] ethnl_set_tsconfig() (net/ethtool/tsconfig.c) now returns a
-  different errno to userspace, and the commit message does not say so.
+Signed-off-by: Stefano Garzarella <sgarzare@redhat.com>
+---
+ .mailmap    | 1 +
+ MAINTAINERS | 4 ++--
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-Pre-existing issues:
-- [Medium] The provider selection code and the PHY TX timestamp datapath
-  look at different PHYs.
-- [Medium] ethnl_set_tsconfig() installs the new provider in dev->hwprov
-  with rcu_replace_pointer() and frees the old one with kfree_rcu()…
-- [Medium] A dev->hwprov object with source HWTSTAMP_SOURCE_NETDEV is
-  never freed when the net_device is unregistered or freed.
-
---
-
-net: ethtool: tsconfig: allow selecting a provider
-
-This commit relaxes the early -EOPNOTSUPP check in ethnl_set_tsconfig(). A
-hwtstamp provider can now be selected with ETHTOOL_MSG_TSCONFIG_SET even
-when the device has no active time stamping source. If no source is
-active, the step that disables the current time stamping before the switch
-is skipped.
-
-> diff --git a/net/ethtool/tsconfig.c b/net/ethtool/tsconfig.c
-> index 2db0e7ba8b9f5..9c983666a1b02 100644
-> --- a/net/ethtool/tsconfig.c
-> +++ b/net/ethtool/tsconfig.c
-> @@ -300,14 +300,16 @@ static int ethnl_set_tsconfig(struct ethnl_req_info *req_base,
->  	struct hwtstamp_provider *hwprov = NULL;
->  	struct net_device *dev = req_base->dev;
->  	struct nlattr **tb = info->attrs;
-> +	bool has_hwts;
->  	int ret;
->
->  	if (!netif_device_present(dev))
->  		return -ENODEV;
->
-> -	if (!dev->netdev_ops->ndo_hwtstamp_set &&
-> -	    !phy_is_default_hwtstamp(dev->phydev) &&
-> -	    !netdev_ops_lock_dereference(dev->hwprov, dev))
-> +	has_hwts = dev->netdev_ops->ndo_hwtstamp_set ||
-> +		   phy_is_default_hwtstamp(dev->phydev) ||
-> +		   netdev_ops_lock_dereference(dev->hwprov, dev);
-> +	if (!has_hwts && !tb[ETHTOOL_A_TSCONFIG_HWTSTAMP_PROVIDER])
->  		return -EOPNOTSUPP;
-
-[Severity: Low]
-Is the change in errno for devices with no time stamping source intended?
-The commit message doesn't mention it.
-
-Before this patch, such a device always got -EOPNOTSUPP from
-TSCONFIG_SET. Now a request that carries a HWTSTAMP_PROVIDER nest skips
-this check.
-
-dev->hwprov is NULL, so __hwprov_desc.index starts at -1. The policy
-limits the index to 0..INT_MAX, so hwprov_mod is always true and
-tsconfig_set_hwprov_from_desc() is always reached. If no PHY matches, or
-the qualifier isn't PRECISE, the PHY lookup fails:
-
-net/ethtool/tsconfig.c:tsconfig_set_hwprov_from_desc() {
-    ...
-	ret = ethtool_net_get_ts_info_by_phc(dev, &ts_info, hwprov_desc);
-	if (!ret && dev->netdev_ops->ndo_hwtstamp_set) {
-		/* Found */
-		source = HWTSTAMP_SOURCE_NETDEV;
-	} else {
-		phy = ethtool_phy_get_ts_info_by_phc(dev, &ts_info, hwprov_desc);
-		if (IS_ERR(phy)) {
-			if (PTR_ERR(phy) == -ENODEV)
-				NL_SET_ERR_MSG_ATTR(info->extack,
-						    tb[ETHTOOL_A_TSCONFIG_HWTSTAMP_PROVIDER],
-						    "phc not in this net device topology");
-			return ERR_CAST(phy);
-		}
-    ...
-}
-
-Userspace now gets ENODEV and "phc not in this net device topology" where
-it used to get EOPNOTSUPP.
-
-The extack text can also be wrong. Suppose the MAC's get_ts_info()
-reports the requested PHC but the MAC has no ndo_hwtstamp_set().
-ethtool_net_get_ts_info_by_phc() returns 0, but the NETDEV source is
-rejected and control falls through to the PHY lookup. The message then
-says the PHC is not in the topology, but the real cause is the missing
-MAC hwtstamp ops.
-
-[Severity: Medium]
-This is a pre-existing issue and not introduced by this patch. The relaxed
-check makes it reachable on MACs that have no time stamping of their own.
-Can the PHY selected here differ from the PHY that the TX datapath checks?
-
-ethtool_phy_get_ts_info_by_phc() walks dev->link_topo->phys. It can
-return any topology PHY as hwprov->phydev, not just dev->phydev. On TX,
-skb_clone_tx_timestamp() takes phydev from hwprov->phydev, then calls
-classify(), which only looks at dev->phydev:
-
-net/core/timestamping.c:classify() {
-	if (likely(skb->dev && skb->dev->phydev &&
-		   skb->dev->phydev->mii_ts))
-		return ptp_classify_raw(skb);
-	else
-		return PTP_CLASS_NONE;
-}
-
-net/core/timestamping.c:skb_clone_tx_timestamp() {
-    ...
-	type = classify(skb);
-	if (type == PTP_CLASS_NONE)
-		return;
-    ...
-}
-
-Suppose the selected PHY isn't dev->phydev and dev->phydev has no
-mii_ts. Would TX hardware timestamps then never be requested, with no
-error? TSCONFIG_SET would still report success, and TSCONFIG_GET would
-still show the PHY as the provider.
-
-skb_defer_rx_timestamp() calls ptp_classify_raw() directly, so the TX and
-RX paths also disagree here.
-
-[ ... ]
-
-> @@ -411,9 +413,12 @@ static int ethnl_set_tsconfig(struct ethnl_req_info *req_base,
->  		/* Disable current time stamping if we try to enable
->  		 * another one
->  		 */
-> -		ret = dev_set_hwtstamp_phylib(dev, &zero_config, info->extack);
-> -		if (ret < 0)
-> -			goto err_free_hwprov;
-> +		if (has_hwts) {
-> +			ret = dev_set_hwtstamp_phylib(dev, &zero_config,
-> +						      info->extack);
-> +			if (ret < 0)
-> +				goto err_free_hwprov;
-> +		}
->
->  		/* Change the selected hwtstamp source */
->  		__hwprov = rcu_replace_pointer(dev->hwprov, hwprov,
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but should the previous
-provider be restored when applying the config fails? The new provider is
-installed, and the old one freed, before the requested config is applied:
-
-	__hwprov = rcu_replace_pointer(dev->hwprov, hwprov,
-				       netdev_is_locked_ops_compat(dev));
-	if (__hwprov)
-		kfree_rcu(__hwprov, rcu_head);
-	}
-
-	if (config_mod) {
-		ret = dev_set_hwtstamp_phylib(dev, &hwtst_config,
-					      info->extack);
-		if (ret < 0)
-			return ret;
-	}
-
-This second dev_set_hwtstamp_phylib() call can fail. For example, the PHY
-may reject the requested RX filter or TX type. It can also return
--EOPNOTSUPP from the see_all_hwtstamp_requests path when ndo_hwtstamp_get
-is missing. Userspace then gets an error, but the active time stamping
-source has already changed.
-
-With this patch, a MAC without ndo_hwtstamp_set and with a non-default PHY
-timestamper can now reach this path. That takes a TSCONFIG_SET that
-carries both a PROVIDER and RX_FILTERS or TX_TYPES.
-
-[Severity: Medium]
-This is also a pre-existing issue. Is a HWTSTAMP_SOURCE_NETDEV provider in
-dev->hwprov ever freed when the net_device is unregistered?
-
-The only frees seem to be the kfree_rcu() above, when the provider is
-replaced, and the one in phy_detach():
-
-drivers/net/phy/phy_device.c:phy_detach() {
-    ...
-		/* Disable timestamp if it is the one selected */
-		if (hwprov && hwprov->phydev == phydev) {
-			rcu_assign_pointer(dev->hwprov, NULL);
-			kfree_rcu(hwprov, rcu_head);
-		}
-    ...
-}
-
-A NETDEV-source provider has phydev == NULL. The unregister and
-free_netdev paths in net/core/dev.c don't touch dev->hwprov. So the
-struct hwtstamp_provider looks like it leaks when userspace has selected a
-MAC PHC and the device is then destroyed.
-
-PHY-source providers, which this patch newly allows, are still freed in
-phy_detach(), so this patch doesn't make the leak worse.
-
+diff --git a/.mailmap b/.mailmap
+index 3b79640629dd..d36287764991 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -929,6 +929,7 @@ Sriram Yagnaraman <sriram.yagnaraman@ericsson.com> <sriram.yagnaraman@est.tech>
+ Stanislav Fomichev <sdf@fomichev.me> <sdf@google.com>
+ Stanislav Fomichev <sdf@fomichev.me> <stfomichev@gmail.com>
+ Stefan Wahren <wahrenst@gmx.net> <stefan.wahren@i2se.com>
++Stefano Garzarella <sgarzare@osdev.it> <sgarzare@redhat.com>
+ Stéphane Grosjean <s.grosjean@peak-system.fr> <s.grosjean@peak-system.com>
+ Stéphane Grosjean <s.grosjean@peak-system.fr> <stephane.grosjean@free.fr>
+ Stéphane Witzmann <stephane.witzmann@ubpmes.univ-bpclermont.fr>
+diff --git a/MAINTAINERS b/MAINTAINERS
+index d32831da7c9b..26639c9d4acc 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -29627,7 +29627,7 @@ F:	virt/lib/
+ 
+ VIRTIO AND VHOST VSOCK DRIVER
+ M:	Stefan Hajnoczi <stefanha@redhat.com>
+-M:	Stefano Garzarella <sgarzare@redhat.com>
++M:	Stefano Garzarella <sgarzare@osdev.it>
+ M:	Bobby Eshleman <bobbyeshleman@meta.com>
+ L:	kvm@vger.kernel.org
+ L:	virtualization@lists.linux.dev
+@@ -29944,7 +29944,7 @@ T:	git git://linuxtv.org/media.git
+ F:	drivers/media/test-drivers/vivid/*
+ 
+ VM SOCKETS (AF_VSOCK)
+-M:	Stefano Garzarella <sgarzare@redhat.com>
++M:	Stefano Garzarella <sgarzare@osdev.it>
+ M:	Bobby Eshleman <bobbyeshleman@meta.com>
+ L:	virtualization@lists.linux.dev
+ L:	netdev@vger.kernel.org
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214064136.617-1-javen_xu%40realsil.com.cn
+2.56.1
+
