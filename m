@@ -1,99 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797531721;
-	b=rQQhZ1xYitScFIgRS/nCfOJtoSVrb3q6caJeOQnVh9SehAx1KECK+eyI4sSRbkWIlX2o
-	 T0JrTWHpfrfcyZksPXN0lBEKb3Mcj7eXLp6OjBNR23P4MYMkIryRDPMcKd0AAc/MRos5q
-	 fgVuVktFbNEHdPxkaA4NAGqDZaSkiipG+BrqaPJIet+Kk3tE6xwTwJk0DPSBnzQkX9X1i
-	 w7gH3s77GAQzKiXPsDpSV4SFemSiBLl65wCps3G/WXc6TaZUBn3xydPK+Dil5IsgKWAbJ
-	 YGYonyeJHrJkBwcCFyBrcg9bWDGReiffyaI62OGP8JeqZR7yybvZeVWmEcyKxrIlaJQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531721;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9nDHmDVeycN4VRBG5+x4rx2F7b4h8sBNmOeDG0u17/k=;
-	b=xrPeukQnCJMVNWixJsq4JB/eqDGuyX48B9Rjh2dpd9SaaHOtBDnYhjogTlHOcF64vP0a
-	 9P5u6Ekhv1QyK9sqD3hu5UiVEe5f/eZ5Ov+8bvPF+EzudVRMjWozl6cXn5onPLOhF3sES
-	 n/3DCbgqKWaYAzN7WuDFXMp88xQbxzAfSF6SZZzx6/J3fK8Q5BK5f6XeRCU0JoMUGcKCy
-	 rQGOA2CfskYpbJTR8tyaYW4AWt7YBobNNC0U2Ne+gHXCOfhwp98VsWBpoGf2kXMx4Bjmc
-	 rGvEoZ6nirb/JkaieJ0M8f5I+39CRS2GxJz6GVF9RmYXc6G9Nrf/S0+LiXcDgmQCiXA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=cpiZ9miN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797531999;
+	b=fjERmMStDM2oKHuBSKZrO4IE0Va/F1LI6kDq+DjjMXjTq+FY3O8ozgrcexRA+Z2vlG5U
+	 nAsBuvGbFGuLe3qaHMV3QkHrcYL32+WmItA4WXDAAEfqWBuWF8eABX7voLO/l/ZPEmIRB
+	 OgJO2rqLjI29Ic7JxxU6LsCOXvETcBI7z64OMtllCNboZ+dUfoSG8mW1IJBO7B9DLJ0yY
+	 f8wzdriqJiVuGdnHsnKdHJNrf5Bx4CV58wpNDGuCYTl2n+N/XO650UD8twgO1ZXaaoOXK
+	 j78f4bT7gIyxk15g7GlS+B4Tf4Z0WvdQfu/3wgMdoZsKokOjoeg1F9kdSoLzQi6XoMA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531999;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=cV8YUVqVDfuxQGA3q/VYIzIchTjQsxor7PPP1uL6H2I=;
+	b=Ds3icRGZQHYVgEcXm1A8YjjfQtxGim5RHahtqonzcdDFsSA/J707pIr+32MCupiWYTnc
+	 u0UExuP+jX5vIIgA5dcYW+f6KsshAz443qMtBwKejH4n5Ms5wV74iT8pzmDPoWEBM9zp5
+	 2LspeBptABJOYedGozsh1YGw/1MKKnPstplqgx8uG6IPFV3A4L8ccImSLGAT6rFfRShPY
+	 It3MRq+xfj6L1iq3VJrG1pRAb04HLEhh4oSnVph78ebw33evqA0ebJ3RKzWbIfN74ZYcm
+	 DTRnM4w66IqHqngA0farA9TZ3tuMjYPULsFMJFinybjB8ZY1xLpKhS2o2P/4lzcC8RA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIldWbb4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F8E606A689
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:22:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33F8E606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B4C7606A329
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:26:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=cpiZ9miN
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce3cb325425so468701a12.1
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:22:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797531720; cv=none;
-        d=google.com; s=arc-20260327;
-        b=f371Dlip/0PBXo1jkvQYIT5B3afqfIdmV/QLuwxwy0fmEeXAL8L0hEocDqS+APO/2J
-         04yeApWaekz0/27IukDsK+t/ESYAKzVapofBvnD8+f+LUjG07LPrxyu0stceBo+L1Yp5
-         RdstTmC6gsDgWWq0y1cu5ZvEuIOzKKQOkCLSowSkbQbYTqr+/1mtVsbwnO0N8nQjxLQm
-         y+SHM7OdIJSVytC96zQjVJfBMuQ/Svk6aSnmVacDXePW42WxpgzzayW0Ftqa1mYKfs1Q
-         FQPpgu5ijuQVDBNCF3dHBcUCbAGmxoEJkzPcKTholiGddgJ2tBJYe3XPNVWGYOzFG8w1
-         V0IQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9nDHmDVeycN4VRBG5+x4rx2F7b4h8sBNmOeDG0u17/k=;
-        fh=JtL1nt2B1ICnhJxdYabdtJvoJuinhShsJBdeI2xbEgE=;
-        b=XPz6u6lJh6SIHcmDU54l7OWVgxtUbpDunNvSmXSbGpWOqV2jx5f5fCvh0w3WC3crVL
-         0H+7RAyzCFAflG95Jo6MJGcgvd0Ghz0W2F1E1LdjEHjE4dBL1QmaIb0tqBEE18Qg7d8W
-         Dy7Rft2RTOt8QNyXImWEtxOZPEdo/FrtVg8r/8i48S9tGyfDSwBQ/RhK22by060w6jvJ
-         TeyvmVPYozmucpWyHYWLrHJruyW+uJR5fVKzi75w6U4YJwQa4rUYR2q/ZRhOHq9zUgAr
-         KwNykdIWT1W8lM5tLeH43G226OUDdLZjFeHOuVNF7J+H0qltHQ5WeFqHYCUq4XoAIwWe
-         eZ5A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797531720; x=1798136520; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9nDHmDVeycN4VRBG5+x4rx2F7b4h8sBNmOeDG0u17/k=;
-        b=cpiZ9miNbR9YEoY/FzaeQvsRltVfzdAGMrws7iw1HLvVntF6pseQ3me2evA/twhIn8
-         ZoGETv8dukSapQl7KZsBSCq2eLCLJ6KPHVVpRt3wUbCexUIZ3DEgfOa0EaSeZSF8fjDH
-         FGgQCrMLP72cvjGuXcZgwOwGfYskaSw8aQwHg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797531720; x=1798136520;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9nDHmDVeycN4VRBG5+x4rx2F7b4h8sBNmOeDG0u17/k=;
-        b=TthM8NFyeqzVw/nz4Y1m/FWfy+IuWHkj0qCcQMZj57utPUYsw6p6FFc79xZKSwJwHz
-         sCT1XY19gvKB48k8cjmID638MvU1WtpjttVPYRhWKy3QUWXCGKoTYAy9YxU6d0P3ZCh8
-         nWDRwKVpx34jSNTTfxfv42Piy3MwjvaUkTc3IY8zJahacfFg7RYqJ0PEPrUQMlS5JCop
-         uPD/rm4Iwi89sADPXNmkIzVuOGhdgXdqKdSQHopZBd7ivmA2UQWMR55BtxfUvG+/o23Q
-         FN8E54Hdm8Lle/BJ71A5iKfKNKwc1okir6Q5hA6bpD/NfsAD9DEfI8GTczZ/vebKVach
-         61KA==
-X-Forwarded-Encrypted: i=1; AL+hErGzrekpeZdxP0Pv78saXWuNlQNZe9iima99lT5PO3F2FXWLTMOgGkvGGu6sshO4IuMXbWkuXHI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEPrAUqEJoP398pwn6ht1Nos9gQ8TAtCSTVGJ+Q2AP2YLUbIWWH
-	0D2RNN6WjRDbeFrsSE54Z+10wKb4j1SBL7z1ri7JjlJjUb4fTctRekC/s1NWuWrSLJ6K/4xDIey
-	LdJYtP4mQiIU4WTHoo8FB4RnQPS2NGq9q9OxgN9+I
-X-Gm-Gg: AZFdTZf4N/OFoPjeeTa+ApzdRlXUFLNGdjmKoMShr/4qFpuX68an0aZ4Sk2ciTqH+mJ
-	Px9DTk1+Sqmu5Hm8tXCT3eoj/Hdr/C6gELnL3fcqqIc1cBtAegNgsdafIfm0VF4WsM385KObqPi
-	21f/Q4zaH5OPduQC7KLgmb8WQlAq2kJalmMUHqleGCFyd/seONP+NnY05HZtOONqDNmGuS1fuWB
-	4NnbxMQXpCTzu+tJV7k0sbfLNMBB8LQXg1GI+QjHIPNqLx7uKUJMufHdtBnuVfiKw5vMabuafO2
-	Haf2HFUMqYu0o0q8YaBAUPXA/IscGHwaYW4ewWtSdeWUw9VULs60ALVOVwhPT0+9hd8TkmMiY6L
-	HdQLvluIbtARNikcodS1+CE0NwedQRfwFvAbnkC5VWPVn6f+3NSMGx6LyBGzES0ROIkC6D0Vwdq
-	h4o75N1x5XjODVjJ6aUezoSPTx4fM3YbguwVYDU3CFE0YaXKlZsXD0KA9EgyBmYk1KQBaYBl25x
-	oIfNdmUwYNzci/oFe4jnnj3Yqfl
-X-Received: by 2002:a17:90b:264d:b0:3b9:47e9:97a2 with SMTP id
- 98e67ed59e1d1-3b9701ebe6emr2183347a91.58.1797531720342; Thu, 17 Dec 2026
- 10:22:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIldWbb4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38B4F1F000DC
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:26:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797531999;
+	bh=cV8YUVqVDfuxQGA3q/VYIzIchTjQsxor7PPP1uL6H2I=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=BIldWbb4liUT+YCxmghoGiKE/UqP131PrTFUNocnNmpuo3lMMktyQ9IrBE7LA4zCu
+	 +2sotznhOgbBhcD7LWbEVDOtidGOVKYuwUvS4thXDqG5m88y5vXiee8LVYb4THzC4N
+	 Z1tCAw1J5eqByDKpB1lCSasuCvLMmvDHDhlgszkrHIE0GmIRXHAonXPtZDYEU5NQtg
+	 yozJu2xfpcVSIdO2lilSJBHg4JCYGt1r3YIsWOh6I5Fsnw3mO5P0BgWlQTecbiCbxk
+	 9GTY+6gJlvd0vSZMtmA3sGptbHaCZV0dnypsT00hNEhry/lwzwvJgXBmyobHJvjj+o
+	 dgeFc5Nyf+FuA==
+Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-483a66818edso629738fac.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:26:39 -0800 (PST)
+X-Gm-Message-State: AB4q+uGy7ElmVYYB8VaoGXxLRJYO/Uh1cjYrnVkoOEkYabgXPKCw0qdn
+	HMFP07octQpUWIy7dOBm9NeE28ybCZ1vZGfx0393nAw6ONFSqA71X6QkOfv7Ji0hGJcdgyzeNIb
+	VPwxaO4Y5vWzSes8ryPQF/kmlGuUdiVo=
+X-Received: by 2002:a05:6870:ac88:b0:499:6b20:13df with SMTP id
+ 586e51a60fabf-50c8cc8611amr1831807fac.30.1797531998537; Thu, 17 Dec 2026
+ 10:26:38 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,252 +58,140 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <QDISC-TIAE.v4.r0.20261214094809-2@mojatatu.com> <179752327079.3147.9886526406752794573@kernel.org>
-In-Reply-To: <179752327079.3147.9886526406752794573@kernel.org>
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-Date: Thu, 17 Dec 2026 13:21:48 -0500
-X-Gm-Features: Aa3M54r0sghtcqTEGZiILAPEq-4fvFnruh4aiD49akfZ6gJdQ8cyb6w5-J4JHMQ
-Message-ID: <CAM0EoMk440Hf08Wg-f5aSE7CgMBuwjbHOf-03_6FuxQPf+HfGg@mail.gmail.com>
-Subject: Re: [PATCH net-next v4 2/6] net/sched: fq_codel: skip empty rounds in
- the deficit refill loop
-To: netdev-bot+sashiko@kernel.org
-Cc: victor@mojatatu.com, netdev@vger.kernel.org, jiri@resnulli.us, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, willemb@google.com, 
-	pabeni@redhat.com, horms@kernel.org, sashiko-bot@kernel.org
+References: <20261217174653.2155100-1-n0ps1edzz@gmail.com> <20261217174653.2155100-2-n0ps1edzz@gmail.com>
+In-Reply-To: <20261217174653.2155100-2-n0ps1edzz@gmail.com>
+From: Eric Dumazet <edumazet@kernel.org>
+Date: Thu, 17 Dec 2026 19:26:27 +0100
+X-Gmail-Original-Message-ID: <CAL4WiioGBCWs9-8BQb1i-NbZOCbQXY+cTROF+20_E-dgxFTqEg@mail.gmail.com>
+X-Gm-Features: Aa3M54rVnrwT9AgIxslrEsqf4yn1NCXYr7rJdKBR60ED-ESERaXsim6an99TA2Y
+Message-ID: <CAL4WiioGBCWs9-8BQb1i-NbZOCbQXY+cTROF+20_E-dgxFTqEg@mail.gmail.com>
+Subject: Re: [PATCH net v4 1/4] net: core: wait for late dst device RCU readers
+To: Zhou Qiuyue <n0ps1edzz@gmail.com>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org, dsahern@kernel.org, 
+	idosch@nvidia.com, weiwan@google.com, kafai@fb.com, kuniyu@google.com, 
+	hangbin.liu@linux.dev
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 17, 2026 at 11:10=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wr=
-ote:
+Le jeu. 17 d=C3=A9c. 2026 =C3=A0 18:47, Zhou Qiuyue <n0ps1edzz@gmail.com> a=
+ =C3=A9crit :
 >
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 1 =C2=B7 Low: 1
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [High] The bulk skip in __fq_codel_dequeue() (net/sched/sch_fq_codel.c)
->   only bounds the work until the first flow can be served.
+> dst_dev_put() can run from RCU callbacks such as rt_fibinfo_free_cpus()
+> and fib6_nh_release_dsts().  Those callbacks may run after
+> netdev_run_todo()'s initial rcu_barrier() and drop the last dst-held
+> reference to an unregistering device.
 
-trudat.
+This is too terse, and I think the rcu_barrier() part is misleading.
 
-pw-bot:cr
+Whether the callback runs before or after the initial rcu_barrier()
+does not matter: rcu_barrier() waits for queued callbacks, not for
+readers. What matters is that nothing waits for a grace period after
+the last synchronize_net() of unregister_netdevice_many_notify().
 
-cheers,
-jamal
+Please spell out the whole chain:
 
-> - [Medium] net/sched: futile O(N) scans in __fq_codel_dequeue() on mixed-
->   deficit traffic
-> - [Low] The commit is a bug fix for a DoS reachable from an unprivileged
->   user namespace.
+1) Per-cpu dsts cached in a nexthop (nhc_pcpu_rth_output, rt6i_pcpu)
+   keep pointing to the device until free_fib_info_rcu() or
+   fib6_info_destroy_rcu() run. Removing the routes under RTNL only
+   queues these callbacks.
+
+2) From these callbacks, dst_dev_put() both replaces dst->dev_rcu
+   and releases the device reference.
+
+3) The grace period preceding these callbacks does not help a reader
+   owning a reference on the dst (sk_dst_cache for instance). It can
+   enter an RCU read-side critical section and load dst->dev_rcu
+   right before the callback runs.
+
+4) Once the device refcount reaches one, netdev_run_todo() frees
+   the device without waiting for this reader.
+
+If you want to keep the mention of callbacks queued after the initial
+rcu_barrier(), please give a concrete example, e.g.
+rt6_uncached_list_flush_dev(NULL) -> ip6_dst_ifdown() ->
+fib6_info_release() -> call_rcu_hurry(fib6_info_destroy_rcu).
+
+Please also say in the changelog that this patch was not reproduced
+on its own, as you wrote in your v3 reply.
+
 >
-> --
+> The later batching changes moved rt_flush_dev(NULL) and
+> rt6_uncached_list_flush_dev(NULL) into netdev_run_todo().  Those flushes
+> also replace dst->dev and drop the old reference after the barrier.
 >
-> net/sched: fq_codel: skip empty rounds in the deficit refill loop
+> In either case, netdev_wait_allrefs_any() can observe the final reference
+> while an RCU reader still uses the old pointer.  Freeing the device then
+> causes a use-after-free.
 >
-> This patch adds fq_codel_skip_rounds(). Once __fq_codel_dequeue() has don=
-e
-> FQ_CODEL_SKIP_ROUNDS_THRESH one-quantum refills, it adds all the owed
-> quantum rounds to every flow on old_flows in a single pass. The goal is t=
-o
-> avoid the long spin under the qdisc lock that happens when a size table
-> inflates packet lengths far beyond the quantum, and later scans are limit=
-ed
-> by a refill counter local to the dequeue call.
+> Collect completed devices, wait for one network RCU grace period after
+> the whole batch completes, then free them.  This avoids one grace period
+> per device.
 >
-> Link: https://lore.kernel.org/netdev/179182028153.434549.4854377793269282=
-267@kernel.org/
-> Link: https://lore.kernel.org/netdev/3ab59725-e34c-4243-bc72-d93f837bcad1=
-@redhat.com/
-> Link: https://lore.kernel.org/netdev/CAL4Wiir0Gev+Uh6+S9oMkKnb6Keq=3D84PZ=
-Wj81zTEySbv0zqOvQ@mail.gmail.com/
+> Sashiko reported the missing writer-side grace period.  Ido Schimmel
+> confirmed it and suggested the fix.
 >
-> > Reported-by: Sashiko (nipa) <sashiko-bot@kernel.org>
-> > Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260819143=
-213.57401-1-jhs@mojatatu.com
+> Fixes: 4a6ce2b6f2ec ("net: introduce a new function dst_dev_put()")
+> Fixes: ca6854799069 ("ipv4: Batch rt_flush_dev() in netdev_run_todo().")
+> Fixes: f12d2907992d ("ipv6: Batch rt6_uncached_list_flush_dev() in netdev=
+_run_todo().")
+> Cc: stable@vger.kernel.org
+> Reported-by: Sashiko <netdev-bot+sashiko@kernel.org>
+> Link: https://lore.kernel.org/netdev/179550368695.3135.125790946049541751=
+82@kernel.org/
+> Suggested-by: Ido Schimmel <idosch@nvidia.com>
+> Link: https://lore.kernel.org/netdev/20261125190113.GA421469@shredder/
+> Signed-off-by: Zhou Qiuyue <n0ps1edzz@gmail.com>
+> ---
+>  net/core/dev.c | 15 +++++++++++----
+>  1 file changed, 11 insertions(+), 4 deletions(-)
 >
-> [Severity: Low]
->
-> Should this have a Fixes: tag?
->
-> The one-quantum refill loop in __fq_codel_dequeue() goes back to the
-> original fq_codel commit 4b549a2ef4be ("fq_codel: Fair Queue Codel AQM").
-> The commit this follows up, 8f735d64382d ("net/sched: bound qdisc_pkt_len
-> to prevent qdisc soft lockup"), has "Fixes: 1da177e4c3f4".
->
-> Without a Fixes: tag, stable trees that took 8f735d64382d might not pick
-> up this follow-up. The sibling patches for fq, fq_pie, drr and sfq also
-> seem to have no Fixes: tag.
->
-> > diff --git a/net/sched/sch_fq_codel.c b/net/sched/sch_fq_codel.c
-> > index e0fcda26ff621..81b27008febb3 100644
-> > --- a/net/sched/sch_fq_codel.c
-> > +++ b/net/sched/sch_fq_codel.c
-> > @@ -281,12 +281,81 @@ static void drop_func(struct sk_buff *skb, void *=
-ctx)
->
-> [ ... ]
->
-> > +static bool fq_codel_skip_rounds(const struct fq_codel_sched_data *q,
-> > +                              unsigned int *scanned)
-> > +{
->
-> [ ... ]
->
-> > +     /* All flows have the same quantum: the non-empty flow with the
-> > +      * highest deficit is the first one to get credit.
-> > +      */
-> > +     if (max_deficit !=3D INT_MIN)
-> > +             add =3D DIV_ROUND_UP(1U - (u32)max_deficit, quantum) * qu=
-antum;
->
-> [ ... ]
->
-> > @@ -298,6 +367,16 @@ static struct sk_buff *__fq_codel_dequeue(struct Q=
-disc *sch)
-> >       flow =3D list_first_entry(head, struct fq_codel_flow, flowchain);
-> >
-> >       if (flow->deficit <=3D 0) {
-> > +             if (unlikely(++refills >=3D next_skip) &&
-> > +                 head =3D=3D &q->old_flows) {
-> > +                     unsigned int scanned;
-> > +                     bool skipped =3D fq_codel_skip_rounds(q, &scanned=
-);
-> > +
-> > +                     /* Bound the cost of scans to the number of refil=
-ls. */
-> > +                     next_skip =3D refills + scanned;
-> > +                     if (skipped)
-> > +                             goto begin;
-> > +             }
-> >               WRITE_ONCE(flow->deficit, flow->deficit + q->quantum);
-> >               list_move_tail(&flow->flowchain, &q->old_flows);
-> >               goto begin;
->
-> [Severity: Medium]
-> Can this make __fq_codel_dequeue() scan old_flows twice on ordinary
-> traffic, with no size table involved?
->
-> refills counts every deficit <=3D 0 head flow. That includes a flow the
-> one-quantum loop has just refilled to a positive deficit and moved to
-> the tail of old_flows. Once a non-empty flow with deficit > 0 sits at
-> the tail, this dequeue call already has a servable flow, so
-> fq_codel_skip_rounds() cannot change anything.
->
-> When refills reaches next_skip, fq_codel_skip_rounds() still walks
-> all the remaining flows of old_flows. It stops at that tail flow and
-> returns false. The one-quantum refill loop then walks the same flows a
-> second time.
->
-> Take the default fq_codel setup: flows 1024, quantum 1514, no stab.
-> Add eight or more backlogged TSO flows sitting at a deficit around
-> -64000 after a 64KB packet, plus one flow sending MTU sized packets.
-> Each time the list rotates, this happens:
->
->   - the MTU flow at the head is refilled to > 0 and moved to the tail
->   - the eighth refill starts a scan over all the TSO flows that stops
->     at the MTU flow
->   - the refill loop then visits those TSO flows again before it
->     reaches the MTU flow
->
-> That roughly doubles the flow visits and flow struct cache misses
-> compared to the current loop. It runs under the qdisc root lock with
-> BH disabled, in the normal dequeue_skb() path. It repeats for the ~42
-> rounds the TSO flows need.
->
-> next_skip =3D refills + scanned does not help here. Both refills and
-> next_skip are locals that are reset on every call, so the backoff is
-> lost when __fq_codel_dequeue() returns. The next dequeue pays for the
-> same futile scan again.
->
-> The counter also advances while head is new_flows, because ++refills
-> is evaluated before the head =3D=3D &q->old_flows test. If seven or more
-> exhausted new flows get refilled and moved to old_flows, the first
-> deficit <=3D 0 flow seen on old_flows triggers a scan right away. That
-> scan walks old_flows up to the flows just moved from new_flows, which
-> often already have a positive deficit.
->
-> Would it work to count only refills taken from old_flows, and to skip
-> the scan for the rest of the call once a refill has left a non-empty
-> flow with a positive deficit at the tail? Or is there another cheap
-> way to know the scan cannot help before starting it?
->
-> [Severity: High]
->
-> Is the work in a single __fq_codel_dequeue() call still bounded once CoDe=
-l
-> starts dropping packets?
->
-> fq_codel_skip_rounds() computes add from the non-empty flow with the
-> highest deficit. Only that flow's round class becomes positive. Every flo=
-w
-> ahead of it in old_flows stays <=3D 0, so each one still goes through the
-> one-quantum refill and list_move_tail() above. With
-> next_skip =3D refills + scanned, the next skip is only allowed after abou=
-t n
-> more refills.
->
-> If codel_dequeue() then drops the packets of the flow that got credit, it
-> returns NULL. The existing !skb path in __fq_codel_dequeue() then jumps
-> back to begin within the same call:
->
->         if (!skb) {
->                 /* force a pass through old_flows to prevent starvation *=
-/
->                 if ((head =3D=3D &q->new_flows) && !list_empty(&q->old_fl=
-ows))
->                         list_move_tail(&flow->flowchain, &q->old_flows);
->                 else
->                         list_del_init(&flow->flowchain);
->                 goto begin;
+> diff --git a/net/core/dev.c b/net/core/dev.c
+> index fc8b79d604c..4bae07d8baf 100644
+> --- a/net/core/dev.c
+> +++ b/net/core/dev.c
+> @@ -12018,6 +12018,7 @@ void netdev_run_todo(void)
+>  {
+>         struct net_device *dev, *tmp;
+>         struct list_head list;
+> +       LIST_HEAD(done);
+>         int cnt;
+>  #ifdef CONFIG_LOCKDEP
+>         struct list_head unlink_list;
+> @@ -12060,13 +12061,19 @@ void netdev_run_todo(void)
+>                 rt6_uncached_list_flush_dev(NULL);
 >         }
 >
-> The rotation gave the rotated flows one more quantum, so the next round
-> class is now positive at the tail, and the cycle repeats:
+> -       cnt =3D 0;
+>         while (!list_empty(&list)) {
+> -               struct net *net;
+> -
+>                 dev =3D netdev_wait_allrefs_any(&list);
+> +               list_move_tail(&dev->todo_list, &done);
+> +       }
+> +
+> +       if (!list_empty(&done))
+> +               synchronize_net();
+
+I think that such a costly barrier in such a place needs a comment, like
+
+/* dst_dev_put(), rt_flush_dev(NULL) and
+ * rt6_uncached_list_flush_dev(NULL) can replace dst->dev_rcu
+ * and release the device reference without a grace period.
+ * Wait for dst_dev_rcu() users before freeing this group.
+ */
+
+
+> +
+> +       cnt =3D 0;
+> +       list_for_each_entry_safe(dev, tmp, &done, todo_list) {
+> +               struct net *net =3D dev_net(dev);
+> +
+>                 list_del(&dev->todo_list);
+> -               net =3D dev_net(dev);
 >
->   fq_codel_skip_rounds() scan
->   about n one-quantum refills + list_move_tail()
->   codel_dequeue() drops the head class and returns NULL
->   list_del_init(), goto begin
->
-> This can happen once per distinct round class, up to about
-> QDISC_PKT_LEN_MAX / quantum =3D 4096 classes, all inside one ->dequeue().
->
-> Here is one possible setup, reachable with unshare -Urn:
->
->   - a root tbf with a stab that maps packet sizes to distinct inflated
->     lengths
->   - a child fq_codel with flows 65536, quantum 256, and target and interv=
-al
->     set to 0 (fq_codel_change() has no lower bound on TCA_FQ_CODEL_TARGET
->     or TCA_FQ_CODEL_INTERVAL)
->   - two non-ECT packets per flow
->
-> The first packet of each flow is served from new_flows. That sets
-> cvars.first_above_time and leaves the flow on old_flows with a deficit of
-> 256 - len. On the flow's next visit, the second packet takes the drop
-> branch in codel_dequeue().
->
-> Would the total cost then stay around K * n list operations? That is
-> about the same as the unpatched loop, or more once the scan passes are
-> counted, and it runs under the qdisc root lock with BH disabled.
->
-> Scaling from the 72.7 ms figure in the commit message, n =3D 65536 with
-> about 4096 classes would take hundreds of milliseconds per call.
->
-> The reproducer in the commit message sets target and interval to 100s so
-> the AQM never drops, so it would not exercise this path.
->
-> Would it work to compute the skip so the head flow itself gets credit, or
-> to cap the refills, drops or detaches per dequeue call?
->
+>                 /* paranoia */
+>                 BUG_ON(netdev_refcnt_read(dev) !=3D 1);
 > --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/QDISC-TIAE.v4.r0.20261214094809%40mojatatu.com
+> 2.56.1
+>
