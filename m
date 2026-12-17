@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797529475;
-	b=wBpQC+pLqOQ8qyUbJUAG19cKph05o31FNoHR3wxY9xjqDKsZYvUAFN+vCg7JTxYOBps0
-	 nsdQoNtueVWogmJpDlzjL7LeX0YE61tLfirEAIFapfYaqLI4KrdTfG1IPPxkL/ajKBXU2
-	 rywE1eYnVz4elMGRqkiKw+8I5idb8XZRMPUz48uRLKYrUYITj1zlZbi3rXFf6yTt/XLuR
-	 UWC2pLRKuEO+5vAj+qEQP8rEabxgyLAfst3eCdwpHcXVdWTzOWA1jdOmy9Mzo+VA4pABo
-	 Oael4Xt4eBtwXlTwOzrdsLYTOi89fwGPMYbeqWGHpHxd2bi5yjgFSQxNibhdD7x9Gpg==
+	t=1797529476;
+	b=eZPYTSFBfPLoA35mcBfglldpd2UA9MSP0d7Be3AxJt+JSCpe+EjbeaM6TreKTFB+HoQR
+	 LPfNvMUtPiwXXdLREda69I1KKGs/SOr4k9HqLsXi16JFSnCG5sNhdDWBKxeQPamqaTt0S
+	 bjzN0EVNRp1oxmG/jRJFxX6UbPq9wqns9E6RTltyOA7xT6AG0VzTM6evGI1uMQhsltUiw
+	 DfzfM5bnVBQSPdEus0U+BdMmpNJiF6BQXVTlXtmvvqqEYB70cs+rnrvnd/lqAuLMCvc3T
+	 yklHpXsk6OzzXhX2+9U4RyMcfGPNPHAwcOEQU9b4G+lms5Vto4rlj8mqGatF2NO7wlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529475;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529476;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=PrTbzuHObpoFhVdsziT7syFZz5kPRuf5opi0354whj4=;
-	b=KXSvuz/Qh7AxTwHNfw3BX3vmhJGe9HNoUruqIs5N6aWG+c9umFuiY+PLV31A0bnGdKRy
-	 W8xxSIQ3HURy4hwX290NFHpb2jTbzqR9Vq2OzEWw5nZdBnEUYOp/JR/1UcRq8cMyNlpFJ
-	 l1uunxBuZ19VaMYQU+Gjm7AsIWylBRN3PN7C9wBYuuUiu1lewLTQI6HOB7r25hePOlgyo
-	 +hlVmRRuVOZZ4n7oVQKcnShsx4lOz35mb/ToQSLn3gqSthiRoJvr8Xl0GFbpHHTVa8ynk
-	 WGNjZCVV9PX9WOFDv1QL1y5feIRRvyM0f1dR4kjlBxv0jBYxAUZnQ3/97p2Rrl1p6Jg==
+	bh=b96UYrDtI5YOVXm5DyygJO7PlF8U0thxpN8tglFqv9s=;
+	b=SQdrNNTNF7UWDurBI+ZKvByS4bKS1ZoKXOzx9Aml7BnZkvmlJH+7moq7H6zjg6D69no5
+	 RjPJRYqts21YN5raaWzlxM64Ec0Yp6JKZvbsn4V/fKYH8ldOnkg8ZzFu7u2Y3pRmJztjk
+	 uTEZVBt7KF9xtvq1fCClE5n5jzF4RBa3n9ZUnTQzLd6JDdpHyCotmkkChaFhqgNMkrr6s
+	 +4V01w8T83FCwCTmO95wpzsqV5aw6JNS+d1206uKKw+3PiV9G4w5d3xj2ja4DjBF550/T
+	 Yj9EUB5Th9I7dFZBAAUblOnE7X2OY96dRm5GD4KqiwRBghZEeyAFQMflB2LMB2nz3Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mojatatu.com;
 	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b="s03K+A2/";
-	arc=none smtp.remote-ip=209.85.222.173
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=rAUHsmF8;
+	arc=none smtp.remote-ip=209.85.222.176
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F056B606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC54C606A329
 	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:44:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F056B606A32C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC54C606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=s03K+A2/
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94965745d92so103878385a.2
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=rAUHsmF8
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-93f22a8515eso83305985a.2
         for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:44:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=mojatatu.com; s=google; t=1797529474; x=1798134274; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=PrTbzuHObpoFhVdsziT7syFZz5kPRuf5opi0354whj4=;
-        b=s03K+A2/fbFOOIijlxRHgHwLclxCZX+v/sP1ZZsdWfBJjmBvisDQ9up/jNaDqHvKy3
-         00wQcLMblF9qkAJ/dZIob1HSnrgV3wJpXiKjRKgZEH1JbmqvcmnwMspuXA3yNmY5BKQ3
-         wctGVJ08bIDRKGdD5VW+e9j/sk6l3wbMJsrHU=
+        bh=b96UYrDtI5YOVXm5DyygJO7PlF8U0thxpN8tglFqv9s=;
+        b=rAUHsmF8bOb5typUsZD64lfUpXY2JvwL/UFDljSscVlBVmRP2c17hHRpJQ4dPYHbJB
+         InZ617XBvJQqFK6465kyu99/dCcXfR7OW9yL2NKI4MVcjOwDhNkLPPsIHLInFErZ90gV
+         +sVvfb6gx9H3JrtllC8iZnj20OoYTtjFJrFKM=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797529474; x=1798134274;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PrTbzuHObpoFhVdsziT7syFZz5kPRuf5opi0354whj4=;
-        b=m93I/5NN0zQax04/cy3Y6WtKnBBVZncfE8hCLtlC8vIn6zZPR+mlpJBLRt0+gjXA0s
-         gv8TyDSiDGndbCXGSVPbLLaVyUjJysdNaEOYCBcI8FhbqZvNisicERgqmGigbkKASWGx
-         TZYlhuJzFZFVDbRRdtpvw4GLubUl9huIoWIx96BeTUZ/msWGZY9bNwfI+nnVYnNTiDEv
-         EReaeXfOwFvRB8u+pMb499QlKBcmoRLrAXOGXMK8AcFsVgr/Gl8PmAc/DwHQXfJWu1U7
-         15LwoB1DUvh0hp8PIT6Ix6ai5LYP+ndjDAe8FrWC8CPBMD2a5mi3AxGpGHuSx2FyuORd
-         ZaXA==
-X-Gm-Message-State: AB4q+uEkuO8doT8/fWSr06A2CWIBSSVBzI6yyMzCV2ZjnW1p5VnoyUWT
-	GTZq3kmAjpZyBx7ZQOlyhUEqJJ7Snb33yAtXyoDY03r35oxQ3vaVA3vd9IyRUEqw0mMIH+4TBAN
-	I1/4cTQ==
-X-Gm-Gg: AZFdTZcGAH5xmMu89EBKtVqt+eYooAf/yCu9Xc1USitwRnj1jiTMagSPl4maRJeKF2r
-	eIx7DtdSKxAxzQat8rqcdizvNBlhQD2ybhCIR3KM3TWcLiGm+p/+Hxetp/Jcx1QhSPZO4j8nCDd
-	BXTTaYlfhqsmNtjaNbbYuAxRjCyLcXyvmSWWWEIoV+6pdAzoDN4x5OdQJ5S6EbzCHK3siwqJEdH
-	zxjxBq3n0tuo/dIREjKohmUWd/4JshIiJAJ54caQLc47i+qug+cCZ9AgEA+4d28W/m6/8WWgdMv
-	U96WTru7umMwcbmvam2ZogrEmNx/1ILOKkjXv9dNm1QO9si1sBo5VK4hYOfJrgrpNBkiaf+AIW2
-	BkKS2QaSqaPFVSiHHWM4Ncx41QTHMIE0pGUaVCi5yu8zBNxQMdn0HOqgOqqTb8amK48HmRcA8y5
-	aJCR0v7GAJQ6XnfoY+dcIVeswl8K3FMJrGbRK2IWqkMiXNukuNJ6FkxYChBTEv7ev+I4Oj0zwF3
-	S4GFsh3fdV2Ekmq9G49EKAPN5XIvAZT/329zVAvD6TrcoNcvdcZyvijDpoUMNK6UD4vKkuYHd3C
-	OyYtnXubT+eer1nYjdivM53L2fMUbWdNmGL+SdVTlB8VWrYk/tZEK2ndCaURcDrT9/lxTvigmAF
-	F3TSoHZ6WPP3KWDWeRivNHO0pgUaiR+u7c1+Y4sFl9gcM95JrbZHNViBiJeDkDuH2HccEC9vskv
-	+8jCI0PK9/CiY9bvtmhuOI
-X-Received: by 2002:a05:620a:a90c:b0:94e:49e3:6df5 with SMTP id af79cd13be357-94f12c9fc73mr346755585a.67.1797529473917;
-        Thu, 17 Dec 2026 09:44:33 -0800 (PST)
+        bh=b96UYrDtI5YOVXm5DyygJO7PlF8U0thxpN8tglFqv9s=;
+        b=Hwiq3LAw+yvRD61+V65lOvuO6qdN+6ahJTFhb3xY5wE8IJsXrDSPZSu31zSVPQ6WhD
+         UQS9gqs61puZ5LhJCqbFrOwPtYohElFNO3rPckeMgXYfzywmhBxr9QcOsA+fXUy1kE7G
+         0TLlvYB4QZfKRwOdxdnw7v/0YMY0eOu/gvFt4zPX3o5qE+Sg68+7UdwA9IhGODr/9wl+
+         T/iTrL84pzm0QTpZCX8vjsIOsb+D/8oDiav0yGslVgDlqFJntxTjHKqtSQzxMUeqTnor
+         fTvf9jbwMl3YTK2h+d8gSbZ9cCBu76oO3fnXVfu/b2/tJrbrOaC09UIeGc3EIfgXj8Mr
+         i/LA==
+X-Gm-Message-State: AB4q+uEiKhN518vAUrKVaUa6w3sRGzJU9l22IR4O4xxe4gToIKeytvcG
+	aAUK9choxv/JyS6s/yBCTaa7jJqS5nJqhKkSRiBVgfew3tr/IT3Hz7HBMkR3qVtXCqZASopW2K/
+	Qs8n0Cg==
+X-Gm-Gg: AZFdTZfgFchiWppcAcR+ibGyN5jKVBPnYZu6lvcQON7AK3JLx+LzdSlwoDeCZnIM9rF
+	4Dhymn4gwKjcWUYE91h+VvDWavY7keJHWtbheDxiP343Wi9sdCGkt2LKxRj1FE5VQK98yf3tXAT
+	JKowJSMpc8/E8F7gJhVGP1spswtzyovhI7Im0IByGPb3yL0mEnSNAr7bbRtf1Ab5SHWZ/ZMeopH
+	SJRsShknhFh9f5QgCB8+lN3nqBqYIbofoNxuAQKbGbN9DDs64E4s4ncLWEtqQq4V7dwgGAmyUZz
+	jvgpOrwZrUyiFjI1tOFgMqUKFi3DpeGGZG7AQJytoegJXb2SWIeSeyiF76jB5FjjBMug7VOTrJ+
+	nJoDKCEWnfpv6axPWewXR/xy5sZLX5VarqjFRcrvEtZ54KN2qu3vY3odHTjioPb50rmNu++pAML
+	z5aE0xa5hf15VAXwduDmDVbp2BAM09to4VBFzeWyAEwVmKwTbmascthtu8Du2k3a3Xdq0BT9nDg
+	ZQHVeeMhDT2KhRURLXByS4RN+5goHuVQgKu6cbRhTtWXCODl/2nE8TEndjaZgf1SlY8uO6zNa0t
+	Uk7DMDW+ektW4L0WVzP44Quwy7cdQiU/iYUjZHahk0aRz3AVjykS6ygLAWUbFZovm/qqWVVCN6l
+	k8ySqfbQj/O1zAFUz4oMmWKxAq8Fv1eIrxHzHaNFDiy/ABHV3nEwiBCDZPJBVK+O2n5/5T8TnAc
+	GM6ECPcEyeqmASScoh6BQJ
+X-Received: by 2002:a05:620a:307:b0:947:b201:faba with SMTP id af79cd13be357-94f1355f8d0mr351963485a.66.1797529472634;
+        Thu, 17 Dec 2026 09:44:32 -0800 (PST)
 Received: from tg.tail33bf8.ts.net ([174.94.28.232])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3e554674sm461717185a.16.2026.12.17.09.44.32
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3e554674sm461717185a.16.2026.12.17.09.44.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:44:33 -0800 (PST)
+        Thu, 17 Dec 2026 09:44:32 -0800 (PST)
 From: Jamal Hadi Salim <jhs@mojatatu.com>
 To: netdev@vger.kernel.org
 Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
@@ -94,9 +94,9 @@ Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
 	Stephen Hemminger <stephen@networkplumber.org>,
 	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
 	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH net-next v19 4/4] net/sched: cake: resolve the flow only after the split is admitted
-Date: Thu, 17 Dec 2026 12:43:56 -0500
-Message-ID: <QDISC-BA27.v19.r0.20261217123841-4@mojatatu.com>
+Subject: [PATCH net-next v19 3/4] net/sched: cap the accounted backlog before it can wrap
+Date: Thu, 17 Dec 2026 12:43:55 -0500
+Message-ID: <QDISC-BA27.v19.r0.20261217123841-3@mojatatu.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <QDISC-BA27.v19.r0.20261217123841@mojatatu.com>
 References: <QDISC-BA27.v19.r0.20261217123841@mojatatu.com>
@@ -112,36 +112,111 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Fix: 3/4 bounds cake at enqueue, but a split can still grow the
-ancestors by the headers replicated per segment without passing their
-enqueue guard, so refuse such a split here.
+This is a followup of commit 8f735d64382d ("net/sched: bound qdisc_pkt_len
+to prevent qdisc soft lockup") as reported by Sashiko.
 
-To make the refusal leave no state behind, segment before the flow is
-resolved: split cake_hash() into a side-effect-free key extraction (still
-on the original skb) and a resolution that runs only on admission.  This
-also stops a failed skb_gso_segment() from leaving the set-associative
-table updated for a packet that was dropped.
+The issue: every built-in qdisc that books into the shared 32-bit
+sch->qstats.backlog can be made to wrap it.  A size table inflates
+qdisc_pkt_len() to QDISC_PKT_LEN_MAX, and a BIG TCP aggregate adds the
+headers replicated per segment, so a few thousand packets wrap the
+counter.  An AQM then reads a small backlog and drops the wrong flow; in
+fq_codel it can pick an empty flow and dereference NULL.
 
-A split an ancestor cannot absorb is refused, because
-qdisc_tree_reduce_backlog() would grow it without its enqueue guard
-seeing the sum.  The list is deferred to free so the tail segment's
-sock_wfree() never runs under the qdisc lock.
+The Fix: drop at enqueue once the stored backlog cannot represent the
+packet's accounted length.  QDISC_MAX_BACKLOG leaves room for one packet
+and a netem duplicate of it; a larger wire estimate is tested against the
+room that remains.  The writers below the ceiling saturate so its
+precondition holds, and the tree reconciliation stays modular, so a child
+that compensates before its parent has booked still cancels.
 
-Found by our review of an earlier revision of this series, and refined by
-Sashiko's reviews of the split path.
+The requeue side has to be exact for that guard to mean anything.  A
+segmented GSO list is booked by each segment's share of the parent's
+accounted length: __copy_skb_header() copies the parent's pkt_len onto
+every segment, so when dev_requeue_skb() put a list back it booked the
+whole packet once per segment, past anything the enqueue guard bounded.
 
-Some context: tag every deferred segment with QDISC_DROP_OVERLIMIT --
-skb_gso_segment() keeps the control block at cb offset 32, aliasing the
-qdisc drop reason into every segment, so tagging only the head left the
-rest with a headroom-sized value. Read the flow mode once with READ_ONCE()
-so a concurrent cake_mq reconfiguration cannot extract and resolve in
-different modes.
+validate_xmit_skb_list() is the only place that still knows which segments
+came from which parent, so it now spreads the parent's length over them; a
+requeue then re-books exactly what the dequeue removed.
 
-The reconciliation's length is signed, so the segment-sum subtraction
-cannot be mistaken for growth.
+The other callers either drop a segmented skb (__dev_direct_xmit()) or hand
+it straight to the driver, where upstream already left a meaningless copy
+of the parent's length.
+
+The bulk dequeue path needs its own room as well: dev_requeue_skb()
+re-books every element of a chain after sch_direct_xmit() dropped the root
+lock, with no ceiling check of its own.  Both bulk builders cap the
+chain's accounted bytes at QDISC_BULK_MAX, and QDISC_MAX_BACKLOG keeps
+that reserve below U32_MAX on top of the enqueue headroom.
+
+An offloaded qdisc is exempt, because its counter carries hardware bytes
+the core does not own.  The test is coarse on purpose: it keys on
+TCQ_F_OFFLOADED, not on whether the counter holds hardware bytes right
+now.  An exact latch would have to follow the driver's own writes to the
+counter, and the stats path still makes those; that is a separate change.
+
+When an offloaded qdisc falls back to software (the device clears
+NETIF_F_HW_TC or ndo_setup_tc() fails), the driver's share leaves with the
+offload.  qdisc_offload_dump_helper() reconciles the counter on that
+transition under the qdisc tree lock: zero, because the saturating
+decrements leave it low only by the bytes already queued and exact once
+the queue drains, so a wrapped subtraction cannot black-hole software TX.
+
+Qdiscs that book into per-CPU statistics are outside the ceiling too: the
+shared counter stays zero there, the per-CPU counters are stats-only, and
+no AQM reads them.
+
+htb_init() reaches the same state through htb_offload(), so it needs no
+second setter.
+
+taprio mirrors its child's net change, so it rebuilds from the children
+plus the packets it parks on itself in ->dump(), reporting one qlen and
+backlog sample.  htb bumps q->overlimits, which htb_dump() copies over the
+qstats field.
+
+Software and txtime-assist taprio keep that mirror live, clamped to [0,
+QDISC_MAX_BACKLOG] and resynced at dump, at graft, and when the guard
+refuses.  Full-offload taprio publishes nothing and keeps a zero counter,
+like mq and mqprio; it is not marked TCQ_F_NO_BACKLOG because a qdisc's
+flag is static while taprio's mirror is live in two of its three modes.
+
+A child's ->change() or class delete can drop queued packets without
+reaching the mirror, so it can stay stale-high until a dump, graft or
+refusal resyncs it and wrongly refuse a descendant's split within the room
+it reserves; the mirror is clamped to [0, QDISC_MAX_BACKLOG], so it cannot
+wrap low and hand the guard a false low reading.
+
+The ancestor-room check covers a split whose segments would grow an
+ancestor past the room: tbf, dualpi2 and netem's corrupt split here; cake
+gets it in the next patch.  It reserves one copy where no duplicate can be
+booked (cake, dualpi2) and two where one can: netem's clone and tbf's
+duplicating child.
+
+Some context: qdisc_pkt_len() stays truthful, so BPF wire_len, act_police
+and the HTB/TBF shapers read the real length.
+
+What else changes, all of it a consequence of the same bound:
+
+  - netem books the original before its duplicate clone re-enters the
+    root, and plug's limit test counts qdisc_pkt_len(), so it follows a
+    size table.
+  - hhf and skbprio reconcile the packet they evict on the CN path.
+  - taprio refuses a pass-through child it cannot mirror; netem refuses
+    its duplicate when an ancestor has no room, counting it in overlimits.
+  - taprio stops counting a child's drops as its own and reports qlen and
+    backlog from the child mirror; red tests its child's counter as well
+    as its own, since it feeds that backlog into its average.
+  - a corrupt-split GSO under duplication yields the split plus exactly
+    one clone: its re-entering tail segments can no longer be duplicated
+    again.
+  - htb, drr, ets, hfsc, qfq, prio, sfq and sfb classify before the
+    ceiling test, so a terminal tc verdict still consumes its packet at
+    the ceiling instead of being replaced by the guard's drop.
+  - after a requeue, tc -s reports the parked segments at their share,
+    not at N times the parent.
 
 Conditions to recreate the bug:
-  # Create the device and set its tx queue before attaching the held fd:
+  # Create the device and set its tx queue, then attach the held fd:
   # tun_attach() sizes the tx ring from tx_queue_len, so the ring takes
   # that many frames before the qdisc sees them.  Setup needs
   # CAP_NET_ADMIN in a user namespace of its own (unshare -Urn); the
@@ -151,298 +226,1733 @@ Conditions to recreate the bug:
   ip addr add 10.99.0.1/24 dev tun0
   # Attach a held fd with TUNSETIFF(IFF_TUN | IFF_NO_PI |
   # IFF_BACKPRESSURE) and never read it: with the ring at 32, the first 32
-  # frames fill it and the next 4091 queue in cake.
-  # The stab overhead accounts each 92-byte frame at 1048560 bytes, so:
-  #   - 4091 frames queued in cake leave 1114031 bytes below
-  #     QDISC_MAX_BACKLOG.
-  #   - The split's segment sum is 66316 bytes, so it is admitted.
-  #   - One more frame queued in cake (4092) leaves 65471, 845 short, and
-  #     the split is refused before it books anything.
-  #   - A 65000-byte UDP_SEGMENT payload at a 1400-byte segment size sums
-  #     to 66316 bytes.
-  tc qdisc add dev tun0 root handle 1: stab overhead 1048468 \
-      cake split-gso memlimit 512Mb
-  # Send 32 frames for the ring and 4091 for cake, then the split.
-  python3 -c 'import socket
-s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-s.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 33554432)
-for _ in range(4123):
-    s.sendto(b"A" * 64, ("10.99.0.2", 9))'
-  python3 -c 'import socket
-s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-s.setsockopt(socket.IPPROTO_UDP, socket.UDP_SEGMENT, 1400)
-s.sendto(b"A" * 65000, ("10.99.0.2", 9))'
-  # The split books the segment sum, not the clamped qdisc_pkt_len(): the
-  # parent's `len` booking is cancelled by the reduce's `len` term, so the
-  # net growth is the 66316-byte sum.  The checks compare that sum against
-  # QDISC_MAX_BACKLOG before any state is committed.
-  #
-  # The ancestor-room half of the check is a defensive bound, not a proven
-  # one: the shape that reaches it is an encapsulated trusted TSO with a
-  # small inner MSS, where every segment replicates the outer and inner
-  # headers.
+  # frames fill it and the rest park in fq_codel.
+  tc qdisc add dev tun0 root handle 1: stab overhead 2000000000 \
+      fq_codel flows 1 limit 20000 ecn
+  # Send 32 frames for the ring and 6000 for the qdisc: the counter wraps
+  # on the unfixed kernel and the fixed one drops at the ceiling.
 
-Fixes: 0c850344d388 ("sch_cake: Conditionally split GSO segments")
-Link: https://lore.kernel.org/netdev/179231933068.3135.80340792633077986@kernel.org/
-Link: https://lore.kernel.org/netdev/179269577270.3135.16072065138845192450@kernel.org/
+Fixes: 175f9c1bba9b ("net_sched: Add size table for qdiscs")
+Reported-by: Sashiko (nipa) <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/netdev/20260818101130.16203-1-jhs@mojatatu.com/
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260818101130.16203-1-jhs@mojatatu.com
+Link: https://lore.kernel.org/netdev/CANn89iLfMJV7ancKH1Gjzzm7ZUG-gKcrczkJjJEWN5sCuWd-ug@mail.gmail.com/
+Link: https://lore.kernel.org/netdev/CANn89i+GOFH_8g+vSV0jUj0aBqLYVWuFOrHuDggZu9kPC_m6tQ@mail.gmail.com/
+Link: https://lore.kernel.org/netdev/87a4oottcj.fsf@toke.dk/
+Link: https://lore.kernel.org/netdev/87pkxks68f.fsf@toke.dk/
+Link: https://lore.kernel.org/netdev/179231932946.3135.7497478990186385688@kernel.org/
+Link: https://lore.kernel.org/netdev/179269577131.3135.3967915390403138015@kernel.org/
 Suggested-by: Toke Høiland-Jørgensen <toke@toke.dk>
 Reviewed-by: Victor Nogueira <victor@mojatatu.com>
 Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
 ---
- net/sched/sch_cake.c | 137 +++++++++++++++++++++++++++++++------------
- 1 file changed, 100 insertions(+), 37 deletions(-)
+v19:
+ - validate_xmit_skb_list() compares skb->prev with skb, not the returned
+   pointer: skb_segment_list() reuses the original skb as the list head, so
+   the fraglist arm kept the parent's accounted length on every segment.
+   (gemini 3/4 Critical, nipa 3/4 High; witnessed: 46 segments carrying the
+   parent's 65,688 B instead of their own 1,428 B)
+ - a bulk chain is bounded by accounted bytes, not by the DQL byte budget: a
+   requeue re-books the chain with no ceiling check of its own, and one batch
+   can account for 64 MiB against the 2 MiB the ceiling reserves.  (gemini
+   3/4 Critical, nipa 3/4 Critical; witnessed: max chain 64 -> 2 elements at
+   the same DQL limit)
+ - the offload state is published once, after ndo_setup_tc(), and when the
+   offload goes away the counter is reconciled: a driver's baseline minus a
+   counter the core has reset wraps, and the guard then refuses every
+   enqueue.  (gemini 3/4 High, nipa 3/4 High; witnessed: 4,293,967,296 -> 0
+   with the queue empty, 50 dropped -> 50 sent)
+ - netem reserves a second copy when the packet is also duplicated: the clone
+   re-enters at the root before either copy is booked and can be split on its
+   own, so an ancestor can be charged the segment sum twice.  tbf reserves it
+   for a child that duplicates the segments it is handed.  cake and dualpi2
+   keep one copy, which is what the v18 revision got wrong in both
+   directions.  (gemini 3/4 Medium, nipa 3/4 Medium)
+ - a refused netem split counts one drop for the packet, not one per
+   segment; the flag writers that can race use the cmpxchg helpers; taprio
+   accepts a pass-through child when fully offloaded, where there is no
+   mirror to keep.
+ - taprio's reconcile callback is removed: every enqueue below a taprio runs
+   inside its mirror transaction, so the callback could never resync.  (nipa
+   3/4 Medium)
+---
+ include/net/pkt_sched.h   |   5 +-
+ include/net/sch_generic.h |  87 ++++++++++++++++++-
+ net/core/dev.c            |  28 ++++++
+ net/sched/sch_api.c       |  93 ++++++++++++++++++--
+ net/sched/sch_cake.c      |   8 +-
+ net/sched/sch_cbs.c       |   3 +
+ net/sched/sch_choke.c     |   3 +
+ net/sched/sch_codel.c     |  22 ++---
+ net/sched/sch_drr.c       |   3 +
+ net/sched/sch_dualpi2.c   |  39 ++++++++-
+ net/sched/sch_etf.c       |   3 +
+ net/sched/sch_ets.c       |   3 +
+ net/sched/sch_fifo.c      |   9 +-
+ net/sched/sch_fq.c        |   3 +
+ net/sched/sch_fq_codel.c  |   9 +-
+ net/sched/sch_fq_pie.c    |   3 +-
+ net/sched/sch_generic.c   |  26 ++++++
+ net/sched/sch_gred.c      |   4 +
+ net/sched/sch_hfsc.c      |   3 +
+ net/sched/sch_hhf.c       |  18 +++-
+ net/sched/sch_htb.c       |  29 +++++--
+ net/sched/sch_mq.c        |   2 +-
+ net/sched/sch_mqprio.c    |   2 +-
+ net/sched/sch_multiq.c    |   2 +
+ net/sched/sch_netem.c     | 108 +++++++++++++++++++++--
+ net/sched/sch_pie.c       |   3 +-
+ net/sched/sch_plug.c      |   3 +-
+ net/sched/sch_prio.c      |   3 +
+ net/sched/sch_qfq.c       |   4 +
+ net/sched/sch_red.c       |   5 ++
+ net/sched/sch_sfb.c       |   2 +
+ net/sched/sch_sfq.c       |  11 ++-
+ net/sched/sch_skbprio.c   |  14 ++-
+ net/sched/sch_taprio.c    | 176 +++++++++++++++++++++++++++++++++-----
+ net/sched/sch_tbf.c       |  29 ++++++-
+ 35 files changed, 681 insertions(+), 84 deletions(-)
 
-diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
-index ea9df977219d..e731354a6862 100644
---- a/net/sched/sch_cake.c
-+++ b/net/sched/sch_cake.c
-@@ -709,19 +709,28 @@ static u16 cake_get_flow_quantum(struct cake_tin_data *q,
- 		get_random_u16()) >> 16;
+diff --git a/include/net/pkt_sched.h b/include/net/pkt_sched.h
+index 90d3e7943b19..1a3d55aea505 100644
+--- a/include/net/pkt_sched.h
++++ b/include/net/pkt_sched.h
+@@ -12,7 +12,6 @@
+ 
+ #define DEFAULT_TX_QUEUE_LEN	1000
+ #define STAB_SIZE_LOG_MAX	30
+-#define QDISC_PKT_LEN_MAX	(1 << 20)	/* 1 MiB */
+ 
+ struct qdisc_walker {
+ 	int	stop;
+@@ -287,10 +286,10 @@ static inline bool tc_qdisc_stats_dump(struct Qdisc *sch,
+ 
+ static inline void qdisc_warn_nonwc(const char *txt, struct Qdisc *qdisc)
+ {
+-	if (!(qdisc->flags & TCQ_F_WARN_NONWC)) {
++	if (!(READ_ONCE(qdisc->flags) & TCQ_F_WARN_NONWC)) {
+ 		pr_warn("%s: %s qdisc %X: is non-work-conserving?\n",
+ 			txt, qdisc->ops->id, qdisc->handle >> 16);
+-		qdisc->flags |= TCQ_F_WARN_NONWC;
++		qdisc_flag_set(qdisc, TCQ_F_WARN_NONWC);
+ 	}
  }
  
--static u32 cake_hash(struct cake_tin_data *q, const struct sk_buff *skb,
--		     int flow_mode, u16 flow_override, u16 host_override)
-+struct cake_hash_keys {
-+	u32 srchost_hash;
-+	u32 dsthost_hash;
-+	u32 flow_hash;
-+};
+diff --git a/include/net/sch_generic.h b/include/net/sch_generic.h
+index 1acaadb3e2cf..0b3d442de335 100644
+--- a/include/net/sch_generic.h
++++ b/include/net/sch_generic.h
+@@ -92,6 +92,7 @@ struct Qdisc {
+ #define TCQ_F_NOLOCK		0x100 /* qdisc does not require locking */
+ #define TCQ_F_OFFLOADED		0x200 /* qdisc is offloaded to HW */
+ #define TCQ_F_DEQUEUE_DROPS	0x400 /* ->dequeue() can drop packets in q->to_free */
++#define TCQ_F_NO_BACKLOG	0x800 /* does not book qstats.backlog */
+ 
+ 	u32			limit;
+ 	const struct Qdisc_ops	*ops;
+@@ -142,6 +143,27 @@ struct Qdisc {
+ 	long privdata[] ____cacheline_aligned;
+ };
+ 
++/* Concurrent flag updates can lose a bit; use cmpxchg. */
++static inline void qdisc_flag_set(struct Qdisc *q, unsigned int flag)
++{
++	unsigned int old, new;
 +
-+static void cake_hash_keys(const struct sk_buff *skb, int flow_mode,
-+			   u16 flow_override, u16 host_override,
-+			   struct cake_hash_keys *out)
- {
- 	bool hash_flows = (!flow_override && !!(flow_mode & CAKE_FLOW_FLOWS));
- 	bool hash_hosts = (!host_override && !!(flow_mode & CAKE_FLOW_HOSTS));
- 	bool nat_enabled = !!(flow_mode & CAKE_FLOW_NAT_FLAG);
--	u32 flow_hash = 0, srchost_hash = 0, dsthost_hash = 0;
--	u16 reduced_hash, srchost_idx, dsthost_idx;
- 	struct flow_keys keys, host_keys;
- 	bool use_skbhash = skb->l4_hash;
- 
-+	out->flow_hash = 0;
-+	out->srchost_hash = 0;
-+	out->dsthost_hash = 0;
-+
- 	if (unlikely(flow_mode == CAKE_FLOW_NONE))
--		return 0;
-+		return;
- 
- 	/* If both overrides are set, or we can use the SKB hash and nat mode is
- 	 * disabled, we can skip packet dissection entirely. If nat mode is
-@@ -756,50 +765,62 @@ static u32 cake_hash(struct cake_tin_data *q, const struct sk_buff *skb,
- 	switch (host_keys.control.addr_type) {
- 	case FLOW_DISSECTOR_KEY_IPV4_ADDRS:
- 		host_keys.addrs.v4addrs.src = 0;
--		dsthost_hash = flow_hash_from_keys(&host_keys);
-+		out->dsthost_hash = flow_hash_from_keys(&host_keys);
- 		host_keys.addrs.v4addrs.src = keys.addrs.v4addrs.src;
- 		host_keys.addrs.v4addrs.dst = 0;
--		srchost_hash = flow_hash_from_keys(&host_keys);
-+		out->srchost_hash = flow_hash_from_keys(&host_keys);
- 		break;
- 
- 	case FLOW_DISSECTOR_KEY_IPV6_ADDRS:
- 		memset(&host_keys.addrs.v6addrs.src, 0,
- 		       sizeof(host_keys.addrs.v6addrs.src));
--		dsthost_hash = flow_hash_from_keys(&host_keys);
-+		out->dsthost_hash = flow_hash_from_keys(&host_keys);
- 		host_keys.addrs.v6addrs.src = keys.addrs.v6addrs.src;
- 		memset(&host_keys.addrs.v6addrs.dst, 0,
- 		       sizeof(host_keys.addrs.v6addrs.dst));
--		srchost_hash = flow_hash_from_keys(&host_keys);
-+		out->srchost_hash = flow_hash_from_keys(&host_keys);
- 		break;
- 
- 	default:
--		dsthost_hash = 0;
--		srchost_hash = 0;
-+		out->dsthost_hash = 0;
-+		out->srchost_hash = 0;
- 	}
- 
- 	/* This *must* be after the above switch, since as a
- 	 * side-effect it sorts the src and dst addresses.
- 	 */
- 	if (hash_flows && !use_skbhash)
--		flow_hash = flow_hash_from_keys(&keys);
-+		out->flow_hash = flow_hash_from_keys(&keys);
- 
- skip_hash:
- 	if (flow_override)
--		flow_hash = flow_override - 1;
-+		out->flow_hash = flow_override - 1;
- 	else if (use_skbhash && (flow_mode & CAKE_FLOW_FLOWS))
--		flow_hash = skb->hash;
-+		out->flow_hash = skb->hash;
- 	if (host_override) {
--		dsthost_hash = host_override - 1;
--		srchost_hash = host_override - 1;
-+		out->dsthost_hash = host_override - 1;
-+		out->srchost_hash = host_override - 1;
- 	}
- 
- 	if (!(flow_mode & CAKE_FLOW_FLOWS)) {
- 		if (flow_mode & CAKE_FLOW_SRC_IP)
--			flow_hash ^= srchost_hash;
-+			out->flow_hash ^= out->srchost_hash;
- 
- 		if (flow_mode & CAKE_FLOW_DST_IP)
--			flow_hash ^= dsthost_hash;
-+			out->flow_hash ^= out->dsthost_hash;
- 	}
++	do {
++		old = READ_ONCE(q->flags);
++		new = old | flag;
++	} while (cmpxchg(&q->flags, old, new) != old);
 +}
 +
-+/* Commit the flow into the set-associative table, only after admission. */
-+static u32 cake_hash_resolve(struct cake_tin_data *q,
-+			     const struct cake_hash_keys *keys, int flow_mode)
++static inline void qdisc_flag_clear(struct Qdisc *q, unsigned int flag)
 +{
-+	u32 flow_hash = keys->flow_hash, srchost_hash = keys->srchost_hash,
-+	    dsthost_hash = keys->dsthost_hash;
-+	u16 reduced_hash, srchost_idx, dsthost_idx;
++	unsigned int old, new;
 +
-+	if (unlikely(flow_mode == CAKE_FLOW_NONE))
-+		return 0;
++	do {
++		old = READ_ONCE(q->flags);
++		new = old & ~flag;
++	} while (cmpxchg(&q->flags, old, new) != old);
++}
++
+ static inline void qdisc_refcount_inc(struct Qdisc *qdisc)
+ {
+ 	if (qdisc->flags & TCQ_F_BUILTIN)
+@@ -734,7 +756,9 @@ void qdisc_reset(struct Qdisc *qdisc);
+ void qdisc_destroy(struct Qdisc *qdisc);
+ void qdisc_put(struct Qdisc *qdisc);
+ void qdisc_put_unlocked(struct Qdisc *qdisc);
+-void qdisc_tree_reduce_backlog(struct Qdisc *qdisc, int n, int len);
++void qdisc_tree_reduce_backlog(struct Qdisc *qdisc, int n, s64 len);
++/* Is there room for @extra more bytes on every ancestor of @sch? */
++bool qdisc_ancestors_backlog_room(struct Qdisc *sch, u64 extra);
  
- 	reduced_hash = flow_hash % CAKE_QUEUES;
+ static inline void dev_reset_queue(struct net_device *dev,
+ 				   struct netdev_queue *dev_queue,
+@@ -775,7 +799,7 @@ static inline int
+ qdisc_offload_dump_helper(struct Qdisc *q, enum tc_setup_type type,
+ 			  void *type_data)
+ {
+-	q->flags &= ~TCQ_F_OFFLOADED;
++	qdisc_flag_clear(q, TCQ_F_OFFLOADED);
+ 	return 0;
+ }
  
-@@ -1767,11 +1788,18 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
- 	struct cake_sched_data *q = qdisc_priv(sch);
- 	int len = qdisc_pkt_len(skb), ret;
- 	u16 flow_override, host_override;
-+	struct sk_buff *segs = NULL;
- 	struct sk_buff *ack = NULL;
-+	struct cake_hash_keys keys;
- 	ktime_t now = ktime_get();
- 	struct cake_tin_data *b;
- 	struct cake_flow *flow;
- 	bool same_flow = false;
-+	int flow_mode;
-+	u64 slen = 0;
-+	u64 reserve;
-+
-+	flow_mode = READ_ONCE(q->config->flow_mode);
+@@ -915,6 +939,36 @@ static inline unsigned int qdisc_pkt_len(const struct sk_buff *skb)
+ 	return qdisc_skb_cb(skb)->pkt_len;
+ }
  
- 	/* Classify first: a terminal verdict means do not enqueue. */
- 	if (cake_tcf_classify(sch, skb, &flow_override, &host_override, &ret)) {
-@@ -1785,12 +1813,52 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
- 	if (unlikely(qdisc_backlog_overflow(sch, skb)))
- 		return qdisc_drop_overlimit(skb, sch, to_free);
++#define QDISC_PKT_LEN_MAX	BIT(20)	/* 1 MiB */
++
++/* Keep the unguarded bulk requeue chain out of the room below U32_MAX. */
++#define QDISC_BULK_MAX		(2 * QDISC_PKT_LEN_MAX)
++
++/* Headroom below U32_MAX for a bulk chain plus the largest packet twice
++ * over (a netem child books its clone before the original).
++ */
++#define QDISC_MAX_BACKLOG	(U32_MAX - 2 * QDISC_PKT_LEN_MAX - \
++				 QDISC_BULK_MAX)
++
++/* Would this packet wrap sch->qstats.backlog?  GSO can exceed
++ * QDISC_PKT_LEN_MAX; an offloaded counter is not core-owned.
++ */
++static inline bool qdisc_backlog_overflow(const struct Qdisc *sch,
++					  const struct sk_buff *skb)
++{
++	u32 len = qdisc_pkt_len(skb);
++	u32 backlog;
++
++	if (unlikely(READ_ONCE(sch->flags) & TCQ_F_OFFLOADED))
++		return false;
++
++	backlog = READ_ONCE(sch->qstats.backlog);
++	if (likely(len <= QDISC_PKT_LEN_MAX))
++		return backlog >= QDISC_MAX_BACKLOG;
++	/* Account for a netem clone booked in the same enqueue. */
++	return (u64)backlog + 2 * (u64)len > U32_MAX - QDISC_BULK_MAX;
++}
++
+ static inline unsigned int qdisc_pkt_segs(const struct sk_buff *skb)
+ {
+ 	u32 pkt_segs = qdisc_skb_cb(skb)->pkt_segs;
+@@ -991,13 +1045,30 @@ static inline void qdisc_bstats_update(struct Qdisc *sch,
  
--	/* choose flow to insert into */
-+	/* Select the tin and extract the keys before segmenting:
-+	 * skb_gso_segment() rewrites encapsulated headers, which
-+	 * changes the keys.
-+	 */
- 	b = cake_select_tin(sch, skb);
--	idx = cake_hash(b, skb, q->config->flow_mode, flow_override,
--			host_override) + 1;
-+	cake_hash_keys(skb, flow_mode, flow_override, host_override, &keys);
+ static inline void qstats_backlog_sub(struct Qdisc *sch, u32 val)
+ {
+-	WRITE_ONCE(sch->qstats.backlog, sch->qstats.backlog - val);
++	u32 backlog = READ_ONCE(sch->qstats.backlog);
 +
-+	if (qdisc_pkt_segs(skb) > 1 &&
-+	    q->config->rate_flags & CAKE_FLAG_SPLIT_GSO) {
-+		netdev_features_t features = netif_skb_features(skb);
-+		struct sk_buff *nskb, *seg;
++	/* Saturate: an offload update can leave the counter short. */
++	WRITE_ONCE(sch->qstats.backlog, backlog > val ? backlog - val : 0);
++}
 +
-+		segs = skb_gso_segment(skb, features & ~NETIF_F_GSO_MASK);
-+		if (IS_ERR_OR_NULL(segs))
-+			return qdisc_drop_reason(skb, sch, to_free,
-+						 QDISC_DROP_GENERIC);
++/* Apply a signed net change: positive removes, negative grows.  Do not
++ * clamp a split's debt: the child may compensate before the parent books.
++ */
++static inline void qdisc_qstats_backlog_apply(struct Qdisc *sch, s64 delta)
++{
++	u32 backlog = READ_ONCE(sch->qstats.backlog);
 +
-+		/* we never use the original skb after splitting */
-+		consume_skb(skb);
-+		skb = NULL;
++	WRITE_ONCE(sch->qstats.backlog, (u32)(backlog - delta));
+ }
+ 
+ static inline void qdisc_qstats_backlog_dec(struct Qdisc *sch,
+ 					    const struct sk_buff *skb)
+ {
+-	qstats_backlog_sub(sch, qdisc_pkt_len(skb));
++	u32 backlog = READ_ONCE(sch->qstats.backlog);
++	u32 len = qdisc_pkt_len(skb);
 +
-+		/* The split books the segment sum; one copy, see
-+		 * qdisc_ancestors_backlog_room().
++	/* An offload update can leave the counter short; saturate. */
++	WRITE_ONCE(sch->qstats.backlog, backlog > len ? backlog - len : 0);
+ }
+ 
+ static inline void qdisc_qstats_cpu_backlog_dec(struct Qdisc *sch,
+@@ -1432,6 +1503,14 @@ static inline int qdisc_drop_reason(struct sk_buff *skb, struct Qdisc *sch,
+ 	return qdisc_drop(skb, sch, to_free);
+ }
+ 
++/* Refuse a packet the backlog ceiling cannot hold. */
++static inline int qdisc_drop_overlimit(struct sk_buff *skb, struct Qdisc *sch,
++				       struct sk_buff **to_free)
++{
++	qdisc_qstats_overlimit(sch);
++	return qdisc_drop_reason(skb, sch, to_free, QDISC_DROP_OVERLIMIT);
++}
++
+ static inline int qdisc_drop_all(struct sk_buff *skb, struct Qdisc *sch,
+ 				 struct sk_buff **to_free)
+ {
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 9d08c3a33600..4e1cf1abf539 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -4288,11 +4288,33 @@ static struct sk_buff *validate_xmit_skb(struct sk_buff *skb, struct net_device
+ 	return NULL;
+ }
+ 
++/* __copy_skb_header() copied the parent's accounted length onto every
++ * segment; split it back so a requeue books each segment once.
++ */
++static void qdisc_split_pkt_len(struct sk_buff *list, unsigned int pkt_len)
++{
++	unsigned int nseg = 0, each, last;
++	struct sk_buff *skb = list;
++
++	for (; skb; skb = skb->next)
++		nseg++;
++	if (nseg < 2)
++		return;
++
++	each = pkt_len / nseg;
++	last = pkt_len - each * (nseg - 1);
++	for (skb = list; --nseg; skb = skb->next)
++		qdisc_skb_cb(skb)->pkt_len = each;
++	qdisc_skb_cb(skb)->pkt_len = last;
++}
++
+ struct sk_buff *validate_xmit_skb_list(struct sk_buff *skb, struct net_device *dev, bool *again)
+ {
+ 	struct sk_buff *next, *head = NULL, *tail;
+ 
+ 	for (; skb != NULL; skb = next) {
++		unsigned int pkt_len = qdisc_pkt_len(skb);
++
+ 		next = skb->next;
+ 		skb_mark_not_on_list(skb);
+ 
+@@ -4303,6 +4325,12 @@ struct sk_buff *validate_xmit_skb_list(struct sk_buff *skb, struct net_device *d
+ 		if (IS_ERR_OR_NULL(skb))
+ 			continue;
+ 
++		/* skb_segment_list() reuses the original skb, so test skb->prev
++		 * rather than the input pointer.
 +		 */
++		if (skb->prev != skb)
++			qdisc_split_pkt_len(skb, pkt_len);
++
+ 		if (!head)
+ 			head = skb;
+ 		else
+diff --git a/net/sched/sch_api.c b/net/sched/sch_api.c
+index f36c41224bcc..b64d86f37976 100644
+--- a/net/sched/sch_api.c
++++ b/net/sched/sch_api.c
+@@ -844,7 +844,7 @@ static int qdisc_alloc_handle(struct net_device *dev, u32 *handlep)
+ 	return 0;
+ }
+ 
+-void qdisc_tree_reduce_backlog(struct Qdisc *sch, int n, int len)
++void qdisc_tree_reduce_backlog(struct Qdisc *sch, int n, s64 len)
+ {
+ 	const struct Qdisc_class_ops *cops;
+ 	unsigned long cl;
+@@ -877,30 +877,109 @@ void qdisc_tree_reduce_backlog(struct Qdisc *sch, int n, int len)
+ 			cops->qlen_notify(sch, cl);
+ 		}
+ 		WRITE_ONCE(sch->q.qlen, sch->q.qlen - n);
+-		qstats_backlog_sub(sch, len);
++		/* A pass-through parent never booked these bytes. */
++		if (!(READ_ONCE(sch->flags) & TCQ_F_NO_BACKLOG))
++			qdisc_qstats_backlog_apply(sch, len);
+ 		__qdisc_qstats_drop(sch, drops);
+ 	}
+ 	rcu_read_unlock();
+ }
+ EXPORT_SYMBOL(qdisc_tree_reduce_backlog);
+ 
++/* Is there room for @extra more bytes on every ancestor of @sch?  A split's
++ * growth reaches them without passing their enqueue guard.  Callers bound
++ * @extra: the segment sum, because the original is not booked yet and the
++ * reduce's len cancels the parent's later booking; and the same sum again
++ * where a clone can re-enter the root and be split on its own.
++ */
++bool qdisc_ancestors_backlog_room(struct Qdisc *sch, u64 extra)
++{
++	struct Qdisc *p = sch;
++	u32 parentid;
++
++	if (!extra)
++		return true;
++
++	rcu_read_lock();
++	while ((parentid = p->parent)) {
++		if (parentid == TC_H_ROOT)
++			break;
++
++		/* Cross NOPARENT: a mirror parent books the child's growth, a
++		 * pass-through parent never does.
++		 */
++		p = qdisc_lookup_rcu(qdisc_dev(p), TC_H_MAJ(parentid));
++		if (!p)
++			break;
++
++		/* Hardware bytes are not ours to bound. */
++		if (unlikely(READ_ONCE(p->flags) &
++			     (TCQ_F_OFFLOADED | TCQ_F_NO_BACKLOG)))
++			continue;
++
++		if (unlikely((u64)READ_ONCE(p->qstats.backlog) + extra >
++			     QDISC_MAX_BACKLOG)) {
++			rcu_read_unlock();
++			return false;
++		}
++	}
++	rcu_read_unlock();
++
++	return true;
++}
++EXPORT_SYMBOL(qdisc_ancestors_backlog_room);
++
++/* The driver's share leaves with the offload; a later subtraction can wrap
++ * a counter the core already reset.  Reset to zero on the transition: the
++ * saturating decrements leave the count short only by queued bytes and exact
++ * once the queue drains.
++ */
++static void qdisc_backlog_reconcile(struct Qdisc *sch)
++{
++	if (!qdisc_qlen_lockless(sch) &&
++	    skb_queue_empty_lockless(&sch->gso_skb) &&
++	    skb_queue_empty_lockless(&sch->skb_bad_txq))
++		WRITE_ONCE(sch->qstats.backlog, 0);
++	else if (READ_ONCE(sch->qstats.backlog) > QDISC_MAX_BACKLOG)
++		WRITE_ONCE(sch->qstats.backlog, 0);
++}
++
+ int qdisc_offload_dump_helper(struct Qdisc *sch, enum tc_setup_type type,
+ 			      void *type_data)
+ {
++	bool was_offloaded = READ_ONCE(sch->flags) & TCQ_F_OFFLOADED;
+ 	struct net_device *dev = qdisc_dev(sch);
+ 	int err;
+ 
+-	sch->flags &= ~TCQ_F_OFFLOADED;
+-	if (!tc_can_offload(dev) || !dev->netdev_ops->ndo_setup_tc)
++	if (!tc_can_offload(dev) || !dev->netdev_ops->ndo_setup_tc) {
++		qdisc_flag_clear(sch, TCQ_F_OFFLOADED);
++		if (was_offloaded) {
++			sch_tree_lock(sch);
++			qdisc_backlog_reconcile(sch);
++			sch_tree_unlock(sch);
++		}
+ 		return 0;
++	}
+ 
+ 	err = dev->netdev_ops->ndo_setup_tc(dev, type, type_data);
++
++	/* Publish once after the call: a clear before it lets a concurrent
++	 * enqueue treat an offloaded counter as core-owned.
++	 */
++	if (!err) {
++		qdisc_flag_set(sch, TCQ_F_OFFLOADED);
++	} else {
++		qdisc_flag_clear(sch, TCQ_F_OFFLOADED);
++		if (was_offloaded) {
++			sch_tree_lock(sch);
++			qdisc_backlog_reconcile(sch);
++			sch_tree_unlock(sch);
++		}
++	}
++
+ 	if (err == -EOPNOTSUPP)
+ 		return 0;
+ 
+-	if (!err)
+-		sch->flags |= TCQ_F_OFFLOADED;
+-
+ 	return err;
+ }
+ EXPORT_SYMBOL(qdisc_offload_dump_helper);
+diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
+index 7b34107b0f13..ea9df977219d 100644
+--- a/net/sched/sch_cake.c
++++ b/net/sched/sch_cake.c
+@@ -1781,6 +1781,10 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 		return ret;
+ 	}
+ 
++	/* Drop before touching the hash or shaper state. */
++	if (unlikely(qdisc_backlog_overflow(sch, skb)))
++		return qdisc_drop_overlimit(skb, sch, to_free);
++
+ 	/* choose flow to insert into */
+ 	b = cake_select_tin(sch, skb);
+ 	idx = cake_hash(b, skb, q->config->flow_mode, flow_override,
+@@ -1980,7 +1984,7 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 
+ 	if (same_flow) {
+ 		qdisc_tree_reduce_backlog(sch, prev_qlen - 1,
+-					  prev_backlog - len);
++					  (s64)prev_backlog - (s64)len);
+ 		return NET_XMIT_CN;
+ 	}
+ 	qdisc_tree_reduce_backlog(sch, prev_qlen, prev_backlog);
+@@ -2669,7 +2673,7 @@ static void cake_reconfigure(struct Qdisc *sch)
+ 		buffer_limit = ~0;
+ 	}
+ 
+-	sch->flags &= ~TCQ_F_CAN_BYPASS;
++	qdisc_flag_clear(sch, TCQ_F_CAN_BYPASS);
+ 
+ 	WRITE_ONCE(qd->buffer_limit,
+ 		   min(buffer_limit,
+diff --git a/net/sched/sch_cbs.c b/net/sched/sch_cbs.c
+index 1c93469c56e3..9f56838648f0 100644
+--- a/net/sched/sch_cbs.c
++++ b/net/sched/sch_cbs.c
+@@ -92,6 +92,9 @@ static int cbs_child_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	unsigned int len = qdisc_pkt_len(skb);
+ 	int err;
+ 
++	if (unlikely(qdisc_backlog_overflow(sch, skb)))
++		return qdisc_drop_overlimit(skb, sch, to_free);
++
+ 	err = child->ops->enqueue(skb, child, to_free);
+ 	if (err != NET_XMIT_SUCCESS)
+ 		return err;
+diff --git a/net/sched/sch_choke.c b/net/sched/sch_choke.c
+index 73d3e673dc7b..d9a785ea99eb 100644
+--- a/net/sched/sch_choke.c
++++ b/net/sched/sch_choke.c
+@@ -215,6 +215,9 @@ static int choke_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	struct choke_sched_data *q = qdisc_priv(sch);
+ 	const struct red_parms *p = &q->parms;
+ 
++	if (unlikely(qdisc_backlog_overflow(sch, skb)))
++		return qdisc_drop_overlimit(skb, sch, to_free);
++
+ 	choke_skb_cb(skb)->keys_valid = 0;
+ 	/* Compute average queue usage (see RED) */
+ 	q->vars.qavg = red_calc_qavg(p, &q->vars, sch->q.qlen);
+diff --git a/net/sched/sch_codel.c b/net/sched/sch_codel.c
+index a1ba2e355f2d..e82b420acd1c 100644
+--- a/net/sched/sch_codel.c
++++ b/net/sched/sch_codel.c
+@@ -116,15 +116,17 @@ static struct sk_buff *codel_peek(struct Qdisc *sch)
+ static int codel_qdisc_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 			       struct sk_buff **to_free)
+ {
+-	struct codel_sched_data *q;
++	struct codel_sched_data *q = qdisc_priv(sch);
+ 
+-	if (likely(qdisc_qlen(sch) < sch->limit)) {
+-		codel_set_enqueue_time(skb);
+-		return qdisc_enqueue_tail(skb, sch);
++	if (unlikely(qdisc_qlen(sch) >= sch->limit) ||
++	    unlikely(qdisc_backlog_overflow(sch, skb))) {
++		WRITE_ONCE(q->drop_overlimit, q->drop_overlimit + 1);
++		return qdisc_drop_reason(skb, sch, to_free,
++					 QDISC_DROP_OVERLIMIT);
+ 	}
+-	q = qdisc_priv(sch);
+-	WRITE_ONCE(q->drop_overlimit, q->drop_overlimit + 1);
+-	return qdisc_drop_reason(skb, sch, to_free, QDISC_DROP_OVERLIMIT);
++
++	codel_set_enqueue_time(skb);
++	return qdisc_enqueue_tail(skb, sch);
+ }
+ 
+ static const struct nla_policy codel_policy[TCA_CODEL_MAX + 1] = {
+@@ -215,11 +217,11 @@ static int codel_init(struct Qdisc *sch, struct nlattr *opt,
+ 	}
+ 
+ 	if (sch->limit >= 1)
+-		sch->flags |= TCQ_F_CAN_BYPASS;
++		qdisc_flag_set(sch, TCQ_F_CAN_BYPASS);
+ 	else
+-		sch->flags &= ~TCQ_F_CAN_BYPASS;
++		qdisc_flag_clear(sch, TCQ_F_CAN_BYPASS);
+ 
+-	sch->flags |= TCQ_F_DEQUEUE_DROPS;
++	qdisc_flag_set(sch, TCQ_F_DEQUEUE_DROPS);
+ 
+ 	return 0;
+ }
+diff --git a/net/sched/sch_drr.c b/net/sched/sch_drr.c
+index 8621d057edd9..abedcba583b5 100644
+--- a/net/sched/sch_drr.c
++++ b/net/sched/sch_drr.c
+@@ -350,6 +350,9 @@ static int drr_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 		return err;
+ 	}
+ 
++	if (unlikely(qdisc_backlog_overflow(sch, skb)))
++		return qdisc_drop_overlimit(skb, sch, to_free);
++
+ 	err = qdisc_enqueue(skb, cl->qdisc, to_free);
+ 	if (unlikely(err != NET_XMIT_SUCCESS)) {
+ 		if (net_xmit_drop_count(err)) {
+diff --git a/net/sched/sch_dualpi2.c b/net/sched/sch_dualpi2.c
+index 79eba7209e3d..21383cac3731 100644
+--- a/net/sched/sch_dualpi2.c
++++ b/net/sched/sch_dualpi2.c
+@@ -392,6 +392,7 @@ static int dualpi2_enqueue_skb(struct sk_buff *skb, struct Qdisc *sch,
+ 	struct dualpi2_skb_cb *cb;
+ 
+ 	if (unlikely(qdisc_qlen(sch) >= sch->limit) ||
++	    unlikely(qdisc_backlog_overflow(sch, skb)) ||
+ 	    unlikely((u64)q->memory_used + skb->truesize > q->memory_limit)) {
+ 		qdisc_qstats_overlimit(sch);
+ 		if (skb_in_l_queue(skb))
+@@ -431,6 +432,19 @@ static int dualpi2_enqueue_skb(struct sk_buff *skb, struct Qdisc *sch,
+ 	return qdisc_enqueue_tail(skb, sch);
+ }
+ 
++static void dualpi2_mark_overlimit(struct sk_buff *skb)
++{
++	tcf_set_qdisc_drop_reason(skb, QDISC_DROP_OVERLIMIT);
++}
++
++/* True when a segmented GSO packet fits this qdisc and its ancestors. */
++static bool dualpi2_split_room(struct Qdisc *sch, u64 reserve)
++{
++	return (u64)READ_ONCE(sch->qstats.backlog) + reserve <=
++		QDISC_MAX_BACKLOG &&
++	       qdisc_ancestors_backlog_room(sch, reserve);
++}
++
+ /* By default, dualpi2 will split GSO skbs into independent skbs and enqueue
+  * each of those individually. This yields the following benefits, at the
+  * expense of CPU usage:
+@@ -467,6 +481,24 @@ static int dualpi2_qdisc_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 		cnt = 0;
+ 		byte_len = 0;
+ 		orig_len = qdisc_pkt_len(skb);
++		{
++			struct sk_buff *seg;
++			u64 slen = 0;
++			u64 reserve;
++
++			skb_list_walk_safe(nskb, seg, next)
++				slen += seg->len;
++
++			/* One copy: see qdisc_ancestors_backlog_room(). */
++			reserve = slen;
++			if (unlikely(!dualpi2_split_room(sch, reserve))) {
++				consume_skb(skb);
++				qdisc_qstats_overlimit(sch);
++				skb_list_walk_safe(nskb, seg, next)
++					dualpi2_mark_overlimit(seg);
++				return qdisc_drop_all(nskb, sch, to_free);
++			}
++		}
+ 		skb_list_walk_safe(nskb, nskb, next) {
+ 			skb_mark_not_on_list(nskb);
+ 
+@@ -496,7 +528,8 @@ static int dualpi2_qdisc_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 			 * backlog, compensate this if any nskb is enqueued.
+ 			 */
+ 			qdisc_tree_reduce_backlog(sch, 1 - cnt,
+-						  orig_len - byte_len);
++						  (s64)orig_len -
++						  (s64)byte_len);
+ 		}
+ 		consume_skb(skb);
+ 		return cnt > 0 ? NET_XMIT_SUCCESS : err;
+@@ -797,7 +830,7 @@ static int dualpi2_change(struct Qdisc *sch, struct nlattr *opt,
+ {
+ 	struct nlattr *tb[TCA_DUALPI2_MAX + 1];
+ 	struct dualpi2_sched_data *q;
+-	int old_backlog;
++	u32 old_backlog;
+ 	int old_qlen;
+ 	int err;
+ 
+@@ -941,7 +974,7 @@ static int dualpi2_change(struct Qdisc *sch, struct nlattr *opt,
+ 	WRITE_ONCE(q->c_head_ts, head_enqueue_time(sch));
+ 	WRITE_ONCE(q->l_head_ts, head_enqueue_time(q->l_queue));
+ 	qdisc_tree_reduce_backlog(sch, old_qlen - qdisc_qlen(sch),
+-				  old_backlog - sch->qstats.backlog);
++				  (s64)old_backlog - (s64)sch->qstats.backlog);
+ 
+ 	sch_tree_unlock(sch);
+ 	return 0;
+diff --git a/net/sched/sch_etf.c b/net/sched/sch_etf.c
+index aaafcf640bc7..0473d86fa842 100644
+--- a/net/sched/sch_etf.c
++++ b/net/sched/sch_etf.c
+@@ -168,6 +168,9 @@ static int etf_enqueue_timesortedlist(struct sk_buff *nskb, struct Qdisc *sch,
+ 	ktime_t txtime = nskb->tstamp;
+ 	bool leftmost = true;
+ 
++	if (unlikely(qdisc_backlog_overflow(sch, nskb)))
++		return qdisc_drop_overlimit(nskb, sch, to_free);
++
+ 	if (!is_packet_valid(sch, nskb)) {
+ 		report_sock_error(nskb, EINVAL,
+ 				  SO_EE_CODE_TXTIME_INVALID_PARAM);
+diff --git a/net/sched/sch_ets.c b/net/sched/sch_ets.c
+index 6cc902a03838..e646c9bbefcc 100644
+--- a/net/sched/sch_ets.c
++++ b/net/sched/sch_ets.c
+@@ -428,6 +428,9 @@ static int ets_qdisc_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 		return err;
+ 	}
+ 
++	if (unlikely(qdisc_backlog_overflow(sch, skb)))
++		return qdisc_drop_overlimit(skb, sch, to_free);
++
+ 	err = qdisc_enqueue(skb, cl->qdisc, to_free);
+ 	if (unlikely(err != NET_XMIT_SUCCESS)) {
+ 		if (net_xmit_drop_count(err)) {
+diff --git a/net/sched/sch_fifo.c b/net/sched/sch_fifo.c
+index 1b6388d50967..dacff351b631 100644
+--- a/net/sched/sch_fifo.c
++++ b/net/sched/sch_fifo.c
+@@ -29,6 +29,9 @@ static int bfifo_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ static int pfifo_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 			 struct sk_buff **to_free)
+ {
++	if (unlikely(qdisc_backlog_overflow(sch, skb)))
++		return qdisc_drop_overlimit(skb, sch, to_free);
++
+ 	if (likely(sch->q.qlen < READ_ONCE(sch->limit)))
+ 		return qdisc_enqueue_tail(skb, sch);
+ 
+@@ -43,6 +46,9 @@ static int pfifo_tail_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	if (unlikely(READ_ONCE(sch->limit) == 0))
+ 		return qdisc_drop(skb, sch, to_free);
+ 
++	if (unlikely(qdisc_backlog_overflow(sch, skb)))
++		return qdisc_drop_overlimit(skb, sch, to_free);
++
+ 	if (likely(sch->q.qlen < READ_ONCE(sch->limit)))
+ 		return qdisc_enqueue_tail(skb, sch);
+ 
+@@ -52,7 +58,8 @@ static int pfifo_tail_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	qdisc_qstats_drop(sch);
+ 	qdisc_enqueue_tail(skb, sch);
+ 
+-	qdisc_tree_reduce_backlog(sch, 0, prev_backlog - sch->qstats.backlog);
++	qdisc_tree_reduce_backlog(sch, 0, (s64)prev_backlog -
++				  (s64)sch->qstats.backlog);
+ 	return NET_XMIT_CN;
+ }
+ 
+diff --git a/net/sched/sch_fq.c b/net/sched/sch_fq.c
+index a282812c192e..bfebcd207854 100644
+--- a/net/sched/sch_fq.c
++++ b/net/sched/sch_fq.c
+@@ -628,6 +628,9 @@ static int fq_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	u64 now;
+ 	u8 band;
+ 
++	if (unlikely(qdisc_backlog_overflow(sch, skb)))
++		return qdisc_drop_overlimit(skb, sch, to_free);
++
+ 	band = fq_prio2band(q->prio2band, skb->priority & TC_PRIO_MAX);
+ 	if (unlikely(q->band_pkt_count[band] >= sch->limit)) {
+ 		q->stat_band_drops[band]++;
+diff --git a/net/sched/sch_fq_codel.c b/net/sched/sch_fq_codel.c
+index e0fcda26ff62..090ba11af628 100644
+--- a/net/sched/sch_fq_codel.c
++++ b/net/sched/sch_fq_codel.c
+@@ -201,6 +201,13 @@ static int fq_codel_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	}
+ 	idx--;
+ 
++	/* Drop before touching flow state. */
++	if (unlikely(qdisc_backlog_overflow(sch, skb))) {
++		q->drop_overlimit++;
++		return qdisc_drop_reason(skb, sch, to_free,
++					 QDISC_DROP_OVERLIMIT);
++	}
++
+ 	codel_set_enqueue_time(skb);
+ 	flow = &q->flows[idx];
+ 	flow_queue_add(flow, skb);
+@@ -243,7 +250,7 @@ static int fq_codel_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	 */
+ 	if (ret == idx) {
+ 		qdisc_tree_reduce_backlog(sch, prev_qlen - 1,
+-					  prev_backlog - pkt_len);
++					  (s64)prev_backlog - (s64)pkt_len);
+ 		return NET_XMIT_CN;
+ 	}
+ 	qdisc_tree_reduce_backlog(sch, prev_qlen, prev_backlog);
+diff --git a/net/sched/sch_fq_pie.c b/net/sched/sch_fq_pie.c
+index a5e2a83efb67..358f245ee6f8 100644
+--- a/net/sched/sch_fq_pie.c
++++ b/net/sched/sch_fq_pie.c
+@@ -155,7 +155,8 @@ static int fq_pie_qdisc_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	memory_limited = q->memory_usage > q->memory_limit + skb->truesize;
+ 
+ 	/* Checks if the qdisc is full */
+-	if (unlikely(qdisc_qlen(sch) >= sch->limit)) {
++	if (unlikely(qdisc_qlen(sch) >= sch->limit) ||
++	    unlikely(qdisc_backlog_overflow(sch, skb))) {
+ 		q->stats.overlimit++;
+ 		goto out;
+ 	} else if (unlikely(memory_limited)) {
+diff --git a/net/sched/sch_generic.c b/net/sched/sch_generic.c
+index d2e0d20f3ba1..cc64a4c166ad 100644
+--- a/net/sched/sch_generic.c
++++ b/net/sched/sch_generic.c
+@@ -216,6 +216,9 @@ static inline void dev_requeue_skb(struct sk_buff *skb, struct Qdisc *q)
+ 			qdisc_qstats_cpu_qlen_inc(q);
+ 		} else {
+ 			q->qstats.requeues++;
++			/* Each segment carries its share, so re-book adds
++			 * exactly what dequeue removed.
++			 */
+ 			qdisc_qstats_backlog_inc(q, skb);
+ 			qdisc_qlen_inc(q);
+ 		}
+@@ -242,6 +245,7 @@ static void try_bulk_dequeue_skb(struct Qdisc *q,
+ 				 int *packets, int budget)
+ {
+ 	int bytelimit = qdisc_avail_bulklimit(txq) - skb->len;
++	u64 accounted = qdisc_pkt_len(skb);
+ 	int cnt = 0;
+ 
+ 	while (bytelimit > 0) {
+@@ -250,9 +254,18 @@ static void try_bulk_dequeue_skb(struct Qdisc *q,
+ 		if (!nskb)
+ 			break;
+ 
++		/* dev_requeue_skb() re-books each element unguarded; cap the
++		 * chain.
++		 */
++		if (accounted + qdisc_pkt_len(nskb) > QDISC_BULK_MAX) {
++			qdisc_enqueue_skb_bad_txq(q, nskb);
++			break;
++		}
++
+ 		/* Every element of an ONETXQUEUE qdisc is pinned to q->dev_queue. */
+ 		qdisc_cap_skb_tx_queue(q, nskb);
+ 		bytelimit -= nskb->len; /* covers GSO len */
++		accounted += qdisc_pkt_len(nskb);
+ 		skb->next = nskb;
+ 		skb = nskb;
+ 		if (++cnt >= budget)
+@@ -269,6 +282,7 @@ static void try_bulk_dequeue_skb_slow(struct Qdisc *q,
+ 				      struct sk_buff *skb,
+ 				      int *packets)
+ {
++	u64 accounted = qdisc_pkt_len(skb);
+ 	struct sk_buff *nskb;
+ 	int cnt = 0;
+ 
+@@ -276,12 +290,18 @@ static void try_bulk_dequeue_skb_slow(struct Qdisc *q,
+ 		nskb = q->dequeue(q);
+ 		if (!nskb)
+ 			break;
++		/* Same chain bound as the ONETXQUEUE variant. */
++		if (accounted + qdisc_pkt_len(nskb) > QDISC_BULK_MAX) {
++			qdisc_enqueue_skb_bad_txq(q, nskb);
++			break;
++		}
+ 		/* A tc BPF store may have changed the mapping; cap it. */
+ 		if (unlikely(qdisc_cap_skb_tx_queue(q, nskb) !=
+ 			     skb_get_queue_mapping(skb))) {
+ 			qdisc_enqueue_skb_bad_txq(q, nskb);
+ 			break;
+ 		}
++		accounted += qdisc_pkt_len(nskb);
+ 		skb->next = nskb;
+ 		skb = nskb;
+ 	} while (++cnt < 8);
+@@ -824,6 +844,12 @@ static int pfifo_fast_enqueue(struct sk_buff *skb, struct Qdisc *qdisc,
+ 	unsigned int pkt_len = qdisc_pkt_len(skb);
+ 	int err;
+ 
++	/* Graft can strip TCQ_F_CPUSTATS, making this book the shared
++	 * backlog.
++	 */
++	if (unlikely(qdisc_backlog_overflow(qdisc, skb)))
++		return qdisc_drop_overlimit(skb, qdisc, to_free);
++
+ 	err = skb_array_produce(q, skb);
+ 
+ 	if (unlikely(err)) {
+diff --git a/net/sched/sch_gred.c b/net/sched/sch_gred.c
+index f3d9a7252949..258d30fe0b87 100644
+--- a/net/sched/sch_gred.c
++++ b/net/sched/sch_gred.c
+@@ -170,6 +170,10 @@ static int gred_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	unsigned long qavg = 0;
+ 	u16 dp = tc_index_to_dp(skb);
+ 
++	/* Per-VQ limits don't bound the shared u32 backlog; check it first. */
++	if (unlikely(qdisc_backlog_overflow(sch, skb)))
++		return qdisc_drop_overlimit(skb, sch, to_free);
++
+ 	if (dp >= t->DPs || (q = t->tab[dp]) == NULL) {
+ 		dp = t->def;
+ 
+diff --git a/net/sched/sch_hfsc.c b/net/sched/sch_hfsc.c
+index e64df0642923..8d8c37bcc128 100644
+--- a/net/sched/sch_hfsc.c
++++ b/net/sched/sch_hfsc.c
+@@ -1576,6 +1576,9 @@ hfsc_enqueue(struct sk_buff *skb, struct Qdisc *sch, struct sk_buff **to_free)
+ 		return err;
+ 	}
+ 
++	if (unlikely(qdisc_backlog_overflow(sch, skb)))
++		return qdisc_drop_overlimit(skb, sch, to_free);
++
+ 	first = !cl->qdisc->q.qlen;
+ 	err = qdisc_enqueue(skb, cl->qdisc, to_free);
+ 	if (unlikely(err != NET_XMIT_SUCCESS)) {
+diff --git a/net/sched/sch_hhf.c b/net/sched/sch_hhf.c
+index fca20c50c97c..f4bd5efef245 100644
+--- a/net/sched/sch_hhf.c
++++ b/net/sched/sch_hhf.c
+@@ -373,9 +373,13 @@ static int hhf_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 		       struct sk_buff **to_free)
+ {
+ 	struct hhf_sched_data *q = qdisc_priv(sch);
+-	enum wdrr_bucket_idx idx;
++	unsigned int len = qdisc_pkt_len(skb);
+ 	struct wdrr_bucket *bucket;
+ 	unsigned int prev_backlog;
++	enum wdrr_bucket_idx idx;
++
++	if (unlikely(qdisc_backlog_overflow(sch, skb)))
++		return qdisc_drop_overlimit(skb, sch, to_free);
+ 
+ 	idx = hhf_classify(skb, sch);
+ 
+@@ -409,11 +413,19 @@ static int hhf_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	/* Return Congestion Notification only if we dropped a packet from this
+ 	 * bucket.
+ 	 */
+-	if (hhf_drop(sch, to_free) == idx)
++	if (hhf_drop(sch, to_free) == idx) {
++		/* Parent does not book on CN; pass the net change on. */
++		qdisc_tree_reduce_backlog(sch, 0,
++					  (s64)prev_backlog -
++					  (s64)sch->qstats.backlog -
++					  (s64)len);
+ 		return NET_XMIT_CN;
++	}
+ 
+ 	/* As we dropped a packet, better let upper stack know this. */
+-	qdisc_tree_reduce_backlog(sch, 1, prev_backlog - sch->qstats.backlog);
++	qdisc_tree_reduce_backlog(sch, 1,
++				  (s64)prev_backlog -
++				  (s64)sch->qstats.backlog);
+ 	return NET_XMIT_SUCCESS;
+ }
+ 
+diff --git a/net/sched/sch_htb.c b/net/sched/sch_htb.c
+index 63403112da43..d1a56960fee2 100644
+--- a/net/sched/sch_htb.c
++++ b/net/sched/sch_htb.c
+@@ -625,10 +625,26 @@ static inline void htb_deactivate(struct htb_sched *q, struct htb_class *cl)
+ static int htb_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 		       struct sk_buff **to_free)
+ {
+-	int ret;
+-	unsigned int len = qdisc_pkt_len(skb);
+ 	struct htb_sched *q = qdisc_priv(sch);
+-	struct htb_class *cl = htb_classify(skb, sch, &ret);
++	unsigned int len = qdisc_pkt_len(skb);
++	struct htb_class *cl;
++	int ret;
++
++	cl = htb_classify(skb, sch, &ret);
++
++	if (!cl) {
++		if (ret & __NET_XMIT_BYPASS)
++			qdisc_qstats_drop(sch);
++		__qdisc_drop(skb, to_free);
++		return ret;
++	}
++
++	if (unlikely(qdisc_backlog_overflow(sch, skb))) {
++		/* htb_dump() copies this over sch->qstats.overlimits. */
++		WRITE_ONCE(q->overlimits, q->overlimits + 1);
++		return qdisc_drop_reason(skb, sch, to_free,
++					 QDISC_DROP_OVERLIMIT);
++	}
+ 
+ 	if (cl == HTB_DIRECT) {
+ 		/* enqueue to helper queue */
+@@ -638,11 +654,6 @@ static int htb_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 		} else {
+ 			return qdisc_drop(skb, sch, to_free);
+ 		}
+-	} else if (!cl) {
+-		if (ret & __NET_XMIT_BYPASS)
+-			qdisc_qstats_drop(sch);
+-		__qdisc_drop(skb, to_free);
+-		return ret;
+ 	} else if ((ret = qdisc_enqueue(skb, cl->leaf.q,
+ 					to_free)) != NET_XMIT_SUCCESS) {
+ 		if (net_xmit_drop_count(ret)) {
+@@ -1161,7 +1172,7 @@ static int htb_init(struct Qdisc *sch, struct nlattr *opt,
+ 	 * parts (especially calling ndo_setup_tc) on errors.
+ 	 */
+ 	q->offload = true;
+-	sch->flags |= TCQ_F_OFFLOADED;
++	qdisc_flag_set(sch, TCQ_F_OFFLOADED);
+ 
+ 	return 0;
+ }
+diff --git a/net/sched/sch_mq.c b/net/sched/sch_mq.c
+index 5a6b14557d85..d0756e4b1f31 100644
+--- a/net/sched/sch_mq.c
++++ b/net/sched/sch_mq.c
+@@ -99,7 +99,7 @@ int mq_init_common(struct Qdisc *sch, struct nlattr *opt,
+ 		qdisc->flags |= TCQ_F_ONETXQUEUE | TCQ_F_NOPARENT;
+ 	}
+ 
+-	sch->flags |= TCQ_F_MQROOT;
++	sch->flags |= TCQ_F_MQROOT | TCQ_F_NO_BACKLOG;
+ 	return 0;
+ }
+ EXPORT_SYMBOL_NS_GPL(mq_init_common, "NET_SCHED_INTERNAL");
+diff --git a/net/sched/sch_mqprio.c b/net/sched/sch_mqprio.c
+index 6ced7008ef5c..1deec020ecca 100644
+--- a/net/sched/sch_mqprio.c
++++ b/net/sched/sch_mqprio.c
+@@ -424,7 +424,7 @@ static int mqprio_init(struct Qdisc *sch, struct nlattr *opt,
+ 	for (i = 0; i < TC_BITMASK + 1; i++)
+ 		netdev_set_prio_tc_map(dev, i, qopt->prio_tc_map[i]);
+ 
+-	sch->flags |= TCQ_F_MQROOT;
++	sch->flags |= TCQ_F_MQROOT | TCQ_F_NO_BACKLOG;
+ 	return 0;
+ }
+ 
+diff --git a/net/sched/sch_multiq.c b/net/sched/sch_multiq.c
+index 66df30939aa5..b58e9454345b 100644
+--- a/net/sched/sch_multiq.c
++++ b/net/sched/sch_multiq.c
+@@ -255,6 +255,8 @@ static int multiq_init(struct Qdisc *sch, struct nlattr *opt,
+ 	for (i = 0; i < q->max_bands; i++)
+ 		q->queues[i] = &noop_qdisc;
+ 
++	sch->flags |= TCQ_F_NO_BACKLOG;
++
+ 	return multiq_tune(sch, opt, extack);
+ }
+ 
+diff --git a/net/sched/sch_netem.c b/net/sched/sch_netem.c
+index 1dc2924890eb..6cc459fd1454 100644
+--- a/net/sched/sch_netem.c
++++ b/net/sched/sch_netem.c
+@@ -446,10 +446,36 @@ static struct sk_buff *netem_segment(struct sk_buff *skb, struct Qdisc *sch,
+ 		qdisc_drop(skb, sch, to_free);
+ 		return NULL;
+ 	}
++
+ 	consume_skb(skb);
+ 	return segs;
+ }
+ 
++static void netem_mark_overlimit(struct sk_buff *skb)
++{
++	tcf_set_qdisc_drop_reason(skb, QDISC_DROP_OVERLIMIT);
++}
++
++/* Per-segment headers grow the split past what the guard admitted. */
++static bool netem_split_over_ceiling(struct Qdisc *sch,
++				     const struct sk_buff *skb,
++				     const struct sk_buff *segs,
++				     bool duplicate)
++{
++	const struct sk_buff *seg;
++	u64 slen, reserve;
++
++	slen = skb ? skb->len : 0;
++	for (seg = segs; seg; seg = seg->next)
++		slen += seg->len;
++
++	/* Reserve what qdisc_ancestors_backlog_room() derives. */
++	reserve = duplicate ? 2 * slen : slen;
++	return (u64)READ_ONCE(sch->qstats.backlog) + reserve >
++		QDISC_MAX_BACKLOG ||
++	       !qdisc_ancestors_backlog_room(sch, reserve);
++}
++
+ /*
+  * Insert one skb into qdisc.
+  * Note: parent depends on return value to account for queue length.
+@@ -467,6 +493,9 @@ static int netem_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	unsigned int prev_len = qdisc_pkt_len(skb);
+ 	int count = 1;
+ 
++	if (unlikely(qdisc_backlog_overflow(sch, skb)))
++		return qdisc_drop_overlimit(skb, sch, to_free);
++
+ 	/* Do not fool qdisc_drop_all() */
+ 	skb->prev = NULL;
+ 
+@@ -517,6 +546,8 @@ static int netem_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	 */
+ 	if (q->corrupt && q->corrupt >= get_crandom(&q->corrupt_cor, &q->prng)) {
+ 		if (skb_is_gso(skb)) {
++			struct sk_buff *seg;
++
+ 			skb = netem_segment(skb, sch, to_free);
+ 			if (!skb) {
+ 				WRITE_ONCE(q->allocation_errors, q->allocation_errors + 1);
+@@ -526,6 +557,25 @@ static int netem_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 			segs = skb->next;
+ 			skb_mark_not_on_list(skb);
+ 			qdisc_skb_cb(skb)->pkt_len = skb->len;
++
++			if (unlikely(netem_split_over_ceiling(sch, skb, segs,
++							      !!skb2))) {
++				enum qdisc_drop_reason reason =
++					QDISC_DROP_OVERLIMIT;
++
++				if (skb2) {
++					netem_mark_overlimit(skb2);
++					__qdisc_drop(skb2, to_free);
++				}
++				qdisc_qstats_overlimit(sch);
++				/* Count one drop for the packet, not one
++				 * per segment.
++				 */
++				skb->next = segs;
++				for (seg = skb; seg; seg = seg->next)
++					tcf_set_qdisc_drop_reason(seg, reason);
++				return qdisc_drop_all(skb, sch, to_free);
++			}
+ 		}
+ 
+ 		skb = skb_unclone_full(skb, GFP_ATOMIC);
+@@ -537,7 +587,8 @@ static int netem_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 		if (skb_linearize(skb) ||
+ 		    (skb->ip_summed == CHECKSUM_PARTIAL && skb_checksum_help(skb))) {
+ 			WRITE_ONCE(q->allocation_errors, q->allocation_errors + 1);
+-			qdisc_drop(skb, sch, to_free);
++			qdisc_drop_reason(skb, sch, to_free,
++					  QDISC_DROP_GENERIC);
+ 			skb = NULL;
+ 			goto finish_segs;
+ 		}
+@@ -550,11 +601,17 @@ static int netem_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	}
+ 
+ 	if (unlikely(sch->q.qlen >= sch->limit)) {
++		struct sk_buff *seg;
++
+ 		/* re-link segs, so that qdisc_drop_all() frees them all */
+ 		skb->next = segs;
++		for (seg = skb; seg; seg = seg->next)
++			tcf_set_qdisc_drop_reason(seg, QDISC_DROP_OVERLIMIT);
+ 		qdisc_drop_all(skb, sch, to_free);
+-		if (skb2)
++		if (skb2) {
++			tcf_set_qdisc_drop_reason(skb2, QDISC_DROP_OVERLIMIT);
+ 			__qdisc_drop(skb2, to_free);
++		}
+ 		return NET_XMIT_DROP;
+ 	}
+ 
+@@ -567,8 +624,27 @@ static int netem_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 		struct Qdisc *rootq = qdisc_root_bh(sch);
+ 
+ 		skb2->tc_depth++; /* prevent duplicating a dup... */
+-		rootq->enqueue(skb2, rootq, to_free);
+-		skb2 = NULL;
++		/* Clone re-enters before this packet is booked; pre-book and
++		 * undo.
++		 */
++		if (unlikely(!qdisc_ancestors_backlog_room(sch, prev_len))) {
++			netem_mark_overlimit(skb2);
++			__qdisc_drop(skb2, to_free);
++			qdisc_qstats_overlimit(sch);
++			skb2 = NULL;
++		} else {
++			/* The guard above bounds this; undo the pre-book
++			 * once the clone is in.
++			 */
++			qstats_backlog_add(sch, prev_len);
++			qdisc_qlen_inc(sch);
++			qdisc_tree_reduce_backlog(sch, 0, -(s64)prev_len);
++			rootq->enqueue(skb2, rootq, to_free);
++			qdisc_tree_reduce_backlog(sch, 0, prev_len);
++			qstats_backlog_sub(sch, prev_len);
++			qdisc_qlen_dec(sch);
++			skb2 = NULL;
++		}
+ 	}
+ 
+ 	qdisc_qstats_backlog_inc(sch, skb);
+@@ -643,8 +719,10 @@ static int netem_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	}
+ 
+ finish_segs:
+-	if (skb2)
++	if (skb2) {
++		tcf_set_qdisc_drop_reason(skb2, QDISC_DROP_GENERIC);
+ 		__qdisc_drop(skb2, to_free);
++	}
+ 
+ 	if (segs) {
+ 		unsigned int len, last_len;
+@@ -656,6 +734,11 @@ static int netem_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 		while (segs) {
+ 			skb2 = segs->next;
+ 			skb_mark_not_on_list(segs);
++			/* Mark only re-entering segments; tc_depth is
++			 * shared with act_mirred.
++			 */
++			if (q->duplicate && !segs->tc_depth)
++				segs->tc_depth = 1;
+ 			qdisc_skb_cb(segs)->pkt_len = segs->len;
+ 			last_len = segs->len;
+ 			rc = qdisc_enqueue(segs, sch, to_free);
+@@ -669,7 +752,8 @@ static int netem_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 			segs = skb2;
+ 		}
+ 		/* Parent qdiscs accounted for 1 skb of size @prev_len */
+-		qdisc_tree_reduce_backlog(sch, -(nb - 1), -(len - prev_len));
++		qdisc_tree_reduce_backlog(sch, -(nb - 1),
++					  -((s64)len - (s64)prev_len));
+ 	} else if (!skb) {
+ 		return NET_XMIT_DROP;
+ 	}
+@@ -726,6 +810,14 @@ static void netem_erase_head(struct netem_sched_data *q, struct sk_buff *skb)
+ 	}
+ }
+ 
++/* CN reduce can leave this counter wrapped; unwind modulo, don't clamp. */
++static void netem_unbook_cn(struct Qdisc *sch, unsigned int pkt_len)
++{
++	qdisc_qstats_backlog_apply(sch, pkt_len);
++	qdisc_qlen_dec(sch);
++	qdisc_tree_reduce_backlog(sch, 1, pkt_len);
++}
++
+ static struct sk_buff *netem_dequeue(struct Qdisc *sch)
+ {
+ 	struct netem_sched_data *q = qdisc_priv(sch);
+@@ -777,9 +869,7 @@ static struct sk_buff *netem_dequeue(struct Qdisc *sch)
+ 				if (err != NET_XMIT_SUCCESS) {
+ 					if (net_xmit_drop_count(err))
+ 						qdisc_qstats_drop(sch);
+-					qstats_backlog_sub(sch, pkt_len);
+-					qdisc_qlen_dec(sch);
+-					qdisc_tree_reduce_backlog(sch, 1, pkt_len);
++					netem_unbook_cn(sch, pkt_len);
+ 				}
+ 				goto tfifo_dequeue;
+ 			}
+diff --git a/net/sched/sch_pie.c b/net/sched/sch_pie.c
+index 3b7863ffd284..2a5fc493a7e5 100644
+--- a/net/sched/sch_pie.c
++++ b/net/sched/sch_pie.c
+@@ -89,7 +89,8 @@ static int pie_qdisc_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	struct pie_sched_data *q = qdisc_priv(sch);
+ 	bool enqueue = false;
+ 
+-	if (unlikely(qdisc_qlen(sch) >= sch->limit)) {
++	if (unlikely(qdisc_qlen(sch) >= sch->limit) ||
++	    unlikely(qdisc_backlog_overflow(sch, skb))) {
+ 		WRITE_ONCE(q->stats.overlimit, q->stats.overlimit + 1);
+ 		goto out;
+ 	}
+diff --git a/net/sched/sch_plug.c b/net/sched/sch_plug.c
+index b60ddfee6a68..5654e5310fb5 100644
+--- a/net/sched/sch_plug.c
++++ b/net/sched/sch_plug.c
+@@ -89,7 +89,8 @@ static int plug_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ {
+ 	struct plug_sched_data *q = qdisc_priv(sch);
+ 
+-	if (likely((u64)sch->qstats.backlog + skb->len <= q->limit)) {
++	if (likely((u64)sch->qstats.backlog + qdisc_pkt_len(skb) <=
++		   q->limit)) {
+ 		if (!q->unplug_indefinite)
+ 			q->pkts_current_epoch++;
+ 		return qdisc_enqueue_tail(skb, sch);
+diff --git a/net/sched/sch_prio.c b/net/sched/sch_prio.c
+index 79437c587e7e..e2760d8832ad 100644
+--- a/net/sched/sch_prio.c
++++ b/net/sched/sch_prio.c
+@@ -83,6 +83,9 @@ prio_enqueue(struct sk_buff *skb, struct Qdisc *sch, struct sk_buff **to_free)
+ 	}
+ #endif
+ 
++	if (unlikely(qdisc_backlog_overflow(sch, skb)))
++		return qdisc_drop_overlimit(skb, sch, to_free);
++
+ 	ret = qdisc_enqueue(skb, qdisc, to_free);
+ 	if (ret == NET_XMIT_SUCCESS) {
+ 		qstats_backlog_add(sch, len);
+diff --git a/net/sched/sch_qfq.c b/net/sched/sch_qfq.c
+index 3e2b40bea668..13dd35d3a2f3 100644
+--- a/net/sched/sch_qfq.c
++++ b/net/sched/sch_qfq.c
+@@ -1244,6 +1244,10 @@ static int qfq_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 		__qdisc_drop(skb, to_free);
+ 		return err;
+ 	}
++
++	if (unlikely(qdisc_backlog_overflow(sch, skb)))
++		return qdisc_drop_overlimit(skb, sch, to_free);
++
+ 	pr_debug("qfq_enqueue: cl = %x\n", cl->common.classid);
+ 
+ 	if (unlikely(cl->agg->lmax < len)) {
+diff --git a/net/sched/sch_red.c b/net/sched/sch_red.c
+index d7598214270b..87efa849e614 100644
+--- a/net/sched/sch_red.c
++++ b/net/sched/sch_red.c
+@@ -76,6 +76,11 @@ static int red_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	unsigned int len;
+ 	int ret;
+ 
++	/* Both RED's own counter and the child backlog need room. */
++	if (unlikely(qdisc_backlog_overflow(sch, skb) ||
++		     qdisc_backlog_overflow(child, skb)))
++		return qdisc_drop_overlimit(skb, sch, to_free);
++
+ 	q->vars.qavg = red_calc_qavg(&q->parms,
+ 				     &q->vars,
+ 				     child->qstats.backlog);
+diff --git a/net/sched/sch_sfb.c b/net/sched/sch_sfb.c
+index ed39869199c0..2e9982f30473 100644
+--- a/net/sched/sch_sfb.c
++++ b/net/sched/sch_sfb.c
+@@ -327,6 +327,8 @@ static int sfb_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 		sfbhash = skb_get_hash_perturb(skb, &q->bins[slot].perturbation);
+ 	}
+ 
++	if (unlikely(qdisc_backlog_overflow(sch, skb)))
++		return qdisc_drop_overlimit(skb, sch, to_free);
+ 
+ 	if (!sfbhash)
+ 		sfbhash = 1;
+diff --git a/net/sched/sch_sfq.c b/net/sched/sch_sfq.c
+index 8bbcfc9e85d9..6dd894250ed1 100644
+--- a/net/sched/sch_sfq.c
++++ b/net/sched/sch_sfq.c
+@@ -360,6 +360,9 @@ sfq_enqueue(struct sk_buff *skb, struct Qdisc *sch, struct sk_buff **to_free)
+ 	}
+ 	hash--;
+ 
++	if (unlikely(qdisc_backlog_overflow(sch, skb)))
++		return qdisc_drop_overlimit(skb, sch, to_free);
++
+ 	x = q->ht[hash];
+ 	slot = &q->slots[x];
+ 	if (x == SFQ_EMPTY_SLOT) {
+@@ -426,8 +429,8 @@ sfq_enqueue(struct sk_buff *skb, struct Qdisc *sch, struct sk_buff **to_free)
+ 
+ 		/* We know we have at least one packet in queue */
+ 		head = slot_dequeue_head(slot);
+-		delta = qdisc_pkt_len(head) - qdisc_pkt_len(skb);
+-		qstats_backlog_sub(sch, delta);
++		delta = (s64)qdisc_pkt_len(head) - (s64)qdisc_pkt_len(skb);
++		qdisc_qstats_backlog_apply(sch, delta);
+ 		WRITE_ONCE(slot->backlog, slot->backlog - delta);
+ 		qdisc_drop_reason(head, sch, to_free, QDISC_DROP_FLOW_LIMIT);
+ 
+@@ -466,7 +469,9 @@ sfq_enqueue(struct sk_buff *skb, struct Qdisc *sch, struct sk_buff **to_free)
+ 	 * from this flow.
+ 	 */
+ 	if (qlen != slot->qlen) {
+-		qdisc_tree_reduce_backlog(sch, 0, dropped - qdisc_pkt_len(skb));
++		qdisc_tree_reduce_backlog(sch, 0,
++					  (s64)dropped -
++					  (s64)qdisc_pkt_len(skb));
+ 		return NET_XMIT_CN;
+ 	}
+ 
+diff --git a/net/sched/sch_skbprio.c b/net/sched/sch_skbprio.c
+index 52abfb4015a3..870af18a9d52 100644
+--- a/net/sched/sch_skbprio.c
++++ b/net/sched/sch_skbprio.c
+@@ -70,11 +70,15 @@ static int skbprio_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ {
+ 	const unsigned int max_priority = SKBPRIO_MAX_PRIORITY - 1;
+ 	struct skbprio_sched_data *q = qdisc_priv(sch);
+-	struct sk_buff_head *qdisc;
+ 	struct sk_buff_head *lp_qdisc;
++	struct sk_buff_head *qdisc;
++	unsigned int to_drop_len;
+ 	struct sk_buff *to_drop;
+ 	u16 prio, lp;
+ 
++	if (unlikely(qdisc_backlog_overflow(sch, skb)))
++		return qdisc_drop_overlimit(skb, sch, to_free);
++
+ 	/* Obtain the priority of @skb. */
+ 	prio = min(skb->priority, max_priority);
+ 
+@@ -113,10 +117,11 @@ static int skbprio_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	lp_qdisc = &q->qdiscs[lp];
+ 	to_drop = __skb_dequeue_tail(lp_qdisc);
+ 	BUG_ON(!to_drop);
++	to_drop_len = qdisc_pkt_len(to_drop);
+ 	qdisc_qstats_backlog_dec(sch, to_drop);
+ 	qdisc_drop(to_drop, sch, to_free);
+ 
+-	q->qstats[lp].backlog -= qdisc_pkt_len(to_drop);
++	q->qstats[lp].backlog -= to_drop_len;
+ 	q->qstats[lp].drops++;
+ 	q->qstats[lp].overlimits++;
+ 
+@@ -133,6 +138,11 @@ static int skbprio_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	if (prio > q->highest_prio)
+ 		q->highest_prio = prio;
+ 
++	/* Parent does not book on CN; pass the net change on. */
++	qdisc_tree_reduce_backlog(sch, 0,
++				  (s64)to_drop_len -
++				  (s64)qdisc_pkt_len(skb));
++
+ 	return NET_XMIT_CN;
+ }
+ 
+diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
+index 5a1dca9d5e9d..f6c79d7202bf 100644
+--- a/net/sched/sch_taprio.c
++++ b/net/sched/sch_taprio.c
+@@ -122,6 +122,8 @@ struct taprio_sched {
+ 	int cur_txq[TC_MAX_QUEUE];
+ 	u32 max_sdu[TC_MAX_QUEUE]; /* save info from the user */
+ 	u32 fp[TC_QOPT_MAX_QUEUE]; /* only for dump and offloading */
++	/* Child whose net change the in-flight mirror is accounting. */
++	struct Qdisc *mirror_child;
+ 	u32 txtime_delay;
+ };
+ 
+@@ -585,10 +587,89 @@ static bool taprio_skb_exceeds_queue_max_sdu(struct Qdisc *sch,
+ 	return exceeds;
+ }
+ 
++/* Rebuild from children plus parked skbs; caller holds qdisc_lock. */
++static void taprio_resync_backlog(struct Qdisc *sch)
++{
++	struct taprio_sched *q = qdisc_priv(sch);
++	struct net_device *dev = qdisc_dev(sch);
++	struct sk_buff *skb;
++	u64 backlog = 0;
++	int qlen = 0;
++	int i;
++
++	/* Full offload bypasses this path; a published mirror would freeze. */
++	if (FULL_OFFLOAD_IS_ENABLED(q->flags))
++		return;
++
++	for (i = 0; i < dev->num_tx_queues; i++) {
++		struct Qdisc *child = q->qdiscs[i];
++
++		if (!child || child == &noop_qdisc)
++			continue;
++		backlog += READ_ONCE(child->qstats.backlog);
++		qlen += qdisc_qlen_lockless(child);
++	}
++
++	skb_queue_walk(&sch->gso_skb, skb) {
++		backlog += qdisc_pkt_len(skb);
++		qlen++;
++	}
++	skb_queue_walk(&sch->skb_bad_txq, skb) {
++		backlog += qdisc_pkt_len(skb);
++		qlen++;
++	}
++
++	/* Clamp at the ceiling, not U32_MAX; the next add needs headroom. */
++	WRITE_ONCE(sch->qstats.backlog,
++		   (u32)min_t(u64, backlog, QDISC_MAX_BACKLOG));
++	WRITE_ONCE(sch->q.qlen, qlen);
++}
++
++static bool taprio_backlog_overflow(struct Qdisc *sch,
++				    const struct sk_buff *skb)
++{
++	struct taprio_sched *q = qdisc_priv(sch);
++
++	if (!qdisc_backlog_overflow(sch, skb))
++		return false;
++
++	if (!q->mirror_child)
++		taprio_resync_backlog(sch);
++	return qdisc_backlog_overflow(sch, skb);
++}
++
++/* The child cannot correct us (TCQ_F_NOPARENT); mirror its net change. */
++static void taprio_mirror_child(struct Qdisc *sch, struct Qdisc *child,
++				u32 backlog_before, int qlen_before)
++{
++	s64 backlog;
++
++	/* Saturate: peek() can exceed the room and wrap low. */
++	backlog = (s64)READ_ONCE(sch->qstats.backlog) +
++		  (s64)READ_ONCE(child->qstats.backlog) - (s64)backlog_before;
++	if (backlog < 0)
++		backlog = 0;
++	else if (backlog > (s64)QDISC_MAX_BACKLOG)
++		backlog = QDISC_MAX_BACKLOG;
++	WRITE_ONCE(sch->qstats.backlog, (u32)backlog);
++	WRITE_ONCE(sch->q.qlen,
++		   sch->q.qlen + (int)(qdisc_qlen(child) - qlen_before));
++}
++
+ static int taprio_enqueue_one(struct sk_buff *skb, struct Qdisc *sch,
+ 			      struct Qdisc *child, struct sk_buff **to_free)
+ {
+ 	struct taprio_sched *q = qdisc_priv(sch);
++	struct Qdisc *mirror_prev;
++	u32 backlog;
++	int qlen;
++	int ret;
++
++	if (unlikely(taprio_backlog_overflow(sch, skb))) {
++		qdisc_qstats_overlimit(sch);
++		return qdisc_drop_reason(skb, sch, to_free,
++					 QDISC_DROP_OVERLIMIT);
++	}
+ 
+ 	/* sk_flags are only safe to use on full sockets. */
+ 	if (skb->sk && sk_fullsock(skb->sk) && sock_flag(skb->sk, SOCK_TXTIME)) {
+@@ -600,10 +681,21 @@ static int taprio_enqueue_one(struct sk_buff *skb, struct Qdisc *sch,
+ 			return qdisc_drop(skb, sch, to_free);
+ 	}
+ 
+-	qdisc_qstats_backlog_inc(sch, skb);
+-	qdisc_qlen_inc(sch);
++	/* Snapshot before the handoff; the child can evict or the clone
++	 * re-enter.
++	 */
++	if (q->mirror_child == child)
++		return qdisc_enqueue(skb, child, to_free);
++
++	mirror_prev = q->mirror_child;
++	q->mirror_child = child;
++	backlog = READ_ONCE(child->qstats.backlog);
++	qlen = qdisc_qlen(child);
++	ret = qdisc_enqueue(skb, child, to_free);
++	taprio_mirror_child(sch, child, backlog, qlen);
++	q->mirror_child = mirror_prev;
+ 
+-	return qdisc_enqueue(skb, child, to_free);
++	return ret;
+ }
+ 
+ static int taprio_enqueue_segmented(struct sk_buff *skb, struct Qdisc *sch,
+@@ -620,29 +712,31 @@ static int taprio_enqueue_segmented(struct sk_buff *skb, struct Qdisc *sch,
+ 		return qdisc_drop(skb, sch, to_free);
+ 
+ 	skb_list_walk_safe(segs, segs, nskb) {
++		unsigned int seg_len = segs->len;
++
+ 		skb_mark_not_on_list(segs);
+-		qdisc_skb_cb(segs)->pkt_len = segs->len;
++		qdisc_skb_cb(segs)->pkt_len = seg_len;
+ 		qdisc_skb_cb(segs)->pkt_segs = 1;
+-		slen += segs->len;
+ 
+ 		/* FIXME: we should be segmenting to a smaller size
+ 		 * rather than dropping these
+ 		 */
+ 		if (taprio_skb_exceeds_queue_max_sdu(sch, segs))
+-			ret = qdisc_drop(segs, sch, to_free);
++			ret = qdisc_drop_reason(segs, sch, to_free,
++						QDISC_DROP_GENERIC);
+ 		else
+ 			ret = taprio_enqueue_one(segs, sch, child, to_free);
+ 
+-		if (ret != NET_XMIT_SUCCESS) {
+-			if (net_xmit_drop_count(ret))
+-				qdisc_qstats_drop(sch);
+-		} else {
++		/* SDU drops count taprio's; child drops count the child's. */
++		if (ret == NET_XMIT_SUCCESS) {
++			slen += seg_len;
+ 			numsegs++;
+ 		}
+ 	}
+ 
+ 	if (numsegs > 1)
+-		qdisc_tree_reduce_backlog(sch, 1 - numsegs, len - slen);
++		qdisc_tree_reduce_backlog(sch, 1 - numsegs,
++					  (s64)len - (s64)slen);
+ 	consume_skb(skb);
+ 
+ 	return numsegs > 0 ? NET_XMIT_SUCCESS : NET_XMIT_DROP;
+@@ -743,8 +837,11 @@ static struct sk_buff *taprio_dequeue_from_txq(struct Qdisc *sch, int txq,
+ 	struct net_device *dev = qdisc_dev(sch);
+ 	struct Qdisc *child = q->qdiscs[txq];
+ 	int num_tc = netdev_get_num_tc(dev);
+-	struct sk_buff *skb;
++	struct sk_buff *skb = NULL;
++	struct Qdisc *mirror_prev;
+ 	ktime_t guard;
++	u32 backlog;
++	int qlen;
+ 	int prio;
+ 	int len;
+ 	u8 tc;
+@@ -752,18 +849,28 @@ static struct sk_buff *taprio_dequeue_from_txq(struct Qdisc *sch, int txq,
+ 	if (unlikely(child == &noop_qdisc))
+ 		return NULL;
+ 
++	/* Mirror the child's net change (peek/dequeue can drop); the
++	 * transaction mark keeps a descendant's room check from resyncing.
++	 */
++	backlog = READ_ONCE(child->qstats.backlog);
++	qlen = qdisc_qlen(child);
++	mirror_prev = q->mirror_child;
++	q->mirror_child = child;
++
+ 	if (TXTIME_ASSIST_IS_ENABLED(q->flags))
+ 		goto skip_peek_checks;
+ 
+ 	skb = child->ops->peek(child);
+ 	if (!skb)
+-		return NULL;
++		goto out;
+ 
+ 	prio = skb->priority;
+ 	tc = netdev_get_prio_tc_map(dev, prio);
+ 
+-	if (!(gate_mask & BIT(tc)))
+-		return NULL;
++	if (!(gate_mask & BIT(tc))) {
++		skb = NULL;
++		goto out;
++	}
+ 
+ 	len = qdisc_pkt_len(skb);
+ 	guard = ktime_add_ns(taprio_get_time(q), length_to_duration(q, len));
+@@ -772,22 +879,27 @@ static struct sk_buff *taprio_dequeue_from_txq(struct Qdisc *sch, int txq,
+ 	 * guard band ...
+ 	 */
+ 	if (gate_mask != TAPRIO_ALL_GATES_OPEN &&
+-	    !taprio_entry_allows_tx(guard, entry, tc))
+-		return NULL;
++	    !taprio_entry_allows_tx(guard, entry, tc)) {
++		skb = NULL;
++		goto out;
++	}
+ 
+ 	/* ... and no budget. */
+ 	if (gate_mask != TAPRIO_ALL_GATES_OPEN &&
+-	    taprio_update_budgets(entry, len, tc, num_tc) < 0)
+-		return NULL;
++	    taprio_update_budgets(entry, len, tc, num_tc) < 0) {
++		skb = NULL;
++		goto out;
++	}
+ 
+ skip_peek_checks:
+ 	skb = qdisc_dequeue_peeked(child);
++out:
++	taprio_mirror_child(sch, child, backlog, qlen);
++	q->mirror_child = mirror_prev;
+ 	if (unlikely(!skb))
+ 		return NULL;
+ 
+ 	qdisc_bstats_update(sch, skb);
+-	qdisc_qstats_backlog_dec(sch, skb);
+-	qdisc_qlen_dec(sch);
+ 
+ 	return skb;
+ }
+@@ -2286,6 +2398,8 @@ static int taprio_init(struct Qdisc *sch, struct nlattr *opt,
+ 		if (i < dev->real_num_tx_queues)
+ 			qdisc_hash_add(qdisc, false);
+ 
++		/* Same contract as a grafted child (see taprio_graft()). */
++		qdisc->flags |= TCQ_F_ONETXQUEUE | TCQ_F_NOPARENT;
+ 		q->qdiscs[i] = qdisc;
+ 	}
+ 
+@@ -2359,6 +2473,16 @@ static int taprio_graft(struct Qdisc *sch, unsigned long cl,
+ 	if (!new)
+ 		new = &noop_qdisc;
+ 
++	/* A pass-through child books nothing; in full offload there is no
++	 * mirror to keep and this data path never runs.
++	 */
++	if (!FULL_OFFLOAD_IS_ENABLED(q->flags) && new != &noop_qdisc &&
++	    (new->flags & TCQ_F_NO_BACKLOG)) {
++		NL_SET_ERR_MSG_MOD(extack,
++				   "taprio cannot mirror a pass-through qdisc");
++		return -EOPNOTSUPP;
++	}
++
+ 	if (dev->flags & IFF_UP)
+ 		dev_deactivate(dev, false);
+ 
+@@ -2382,6 +2506,11 @@ static int taprio_graft(struct Qdisc *sch, unsigned long cl,
+ 	if (new != &noop_qdisc)
+ 		new->flags |= TCQ_F_ONETXQUEUE | TCQ_F_NOPARENT;
+ 
++	/* A replaced child can park or free packets the mirror counted. */
++	spin_lock_bh(qdisc_lock(sch));
++	taprio_resync_backlog(sch);
++	spin_unlock_bh(qdisc_lock(sch));
++
+ 	if (dev->flags & IFF_UP)
+ 		dev_activate(dev);
+ 
+@@ -2562,6 +2691,11 @@ static int taprio_dump(struct Qdisc *sch, struct sk_buff *skb)
+ 	struct nlattr *nest, *sched_nest;
+ 	u32 txtime_delay;
+ 
++	/* Resync here: tc_fill_qdisc() samples qlen before ->dump_stats(). */
++	spin_lock_bh(qdisc_lock(sch));
++	taprio_resync_backlog(sch);
++	spin_unlock_bh(qdisc_lock(sch));
++
+ 	mqprio_qopt_reconstruct(dev, &opt);
+ 
+ 	nest = nla_nest_start_noflag(skb, TCA_OPTIONS);
+diff --git a/net/sched/sch_tbf.c b/net/sched/sch_tbf.c
+index 58c9687efb0f..85e8222fed03 100644
+--- a/net/sched/sch_tbf.c
++++ b/net/sched/sch_tbf.c
+@@ -221,6 +221,29 @@ static int tbf_segment(struct sk_buff *skb, struct Qdisc *sch,
+ 	if (IS_ERR_OR_NULL(segs))
+ 		return qdisc_drop(skb, sch, to_free);
+ 
++	{
++		struct sk_buff *seg;
++		u64 slen = 0;
++		u64 reserve;
++
 +		skb_list_walk_safe(segs, seg, nskb)
 +			slen += seg->len;
 +
-+		reserve = slen;
-+		if (unlikely((u64)READ_ONCE(sch->qstats.backlog) + reserve >
-+			     QDISC_MAX_BACKLOG ||
++		/* See qdisc_ancestors_backlog_room(). */
++		reserve = 2 * slen;
++		if (unlikely((!(READ_ONCE(sch->flags) & TCQ_F_OFFLOADED) &&
++			      (u64)READ_ONCE(sch->qstats.backlog) + reserve >
++				      QDISC_MAX_BACKLOG) ||
 +			     !qdisc_ancestors_backlog_room(sch, reserve))) {
++			consume_skb(skb);
 +			qdisc_qstats_overlimit(sch);
-+			/* __skb_gso_segment() leaves SKB_GSO_CB over
-+			 * tc_skb_cb.drop_reason; tag every segment.
-+			 */
 +			skb_list_walk_safe(segs, seg, nskb)
 +				tcf_set_qdisc_drop_reason(seg,
 +							  QDISC_DROP_OVERLIMIT);
-+
 +			return qdisc_drop_all(segs, sch, to_free);
 +		}
 +	}
 +
-+	/* Admitted: resolve the flow. */
-+	idx = cake_hash_resolve(b, &keys, flow_mode);
- 	tin = (u32)(b - q->tins);
--	idx--;
- 	flow = &b->flows[idx];
- 
- 	/* ensure shaper state isn't stale */
-@@ -1817,14 +1885,9 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
- 	if (unlikely(len > b->max_skblen))
- 		WRITE_ONCE(b->max_skblen, len);
- 
--	if (qdisc_pkt_segs(skb) > 1 && q->config->rate_flags & CAKE_FLAG_SPLIT_GSO) {
--		struct sk_buff *segs, *nskb, *seg;
--		netdev_features_t features = netif_skb_features(skb);
--		unsigned int slen = 0, numsegs = 0;
--
--		segs = skb_gso_segment(skb, features & ~NETIF_F_GSO_MASK);
--		if (IS_ERR_OR_NULL(segs))
--			return qdisc_drop(skb, sch, to_free);
-+	if (segs) {
-+		struct sk_buff *nskb, *seg;
-+		unsigned int numsegs = 0;
- 
- 		skb_list_walk_safe(segs, seg, nskb) {
- 			skb_mark_not_on_list(seg);
-@@ -1838,7 +1901,6 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
- 			qdisc_qlen_inc(sch);
- 			numsegs++;
- 			q->buffer_used += seg->truesize;
--			slen += seg->len;
- 			WRITE_ONCE(b->packets, b->packets + 1);
- 		}
- 
-@@ -1849,10 +1911,10 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
- 		WRITE_ONCE(b->tin_backlog, b->tin_backlog + slen);
- 		WRITE_ONCE(b->backlogs[idx], b->backlogs[idx] + slen);
- 
--		qdisc_tree_reduce_backlog(sch, 1-numsegs, len-slen);
--		consume_skb(skb);
-+		qdisc_tree_reduce_backlog(sch, 1 - numsegs,
-+					  (s64)len - (s64)slen);
- 	} else {
--		/* not splitting */
-+		/* not splitting - skb pointer still valid */
- 		int ack_pkt_len = 0;
- 
- 		cobalt_set_enqueue_time(skb, now);
-@@ -1946,7 +2008,8 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
- 		flow->set = CAKE_SET_SPARSE;
- 		WRITE_ONCE(b->sparse_flow_count, b->sparse_flow_count + 1);
- 
--		WRITE_ONCE(flow->deficit, cake_get_flow_quantum(b, flow, q->config->flow_mode));
-+		WRITE_ONCE(flow->deficit,
-+			   cake_get_flow_quantum(b, flow, flow_mode));
- 	} else if (flow->set == CAKE_SET_SPARSE_WAIT) {
- 		/* this flow was empty, accounted as a sparse flow, but actually
- 		 * in the bulk rotation.
-@@ -1955,8 +2018,8 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
- 		WRITE_ONCE(b->sparse_flow_count, b->sparse_flow_count - 1);
- 		WRITE_ONCE(b->bulk_flow_count, b->bulk_flow_count + 1);
- 
--		cake_inc_srchost_bulk_flow_count(b, flow, q->config->flow_mode);
--		cake_inc_dsthost_bulk_flow_count(b, flow, q->config->flow_mode);
-+		cake_inc_srchost_bulk_flow_count(b, flow, flow_mode);
-+		cake_inc_dsthost_bulk_flow_count(b, flow, flow_mode);
+ 	nb = 0;
+ 	skb_list_walk_safe(segs, segs, nskb) {
+ 		skb_mark_not_on_list(segs);
+@@ -239,7 +262,8 @@ static int tbf_segment(struct sk_buff *skb, struct Qdisc *sch,
+ 	WRITE_ONCE(sch->q.qlen, sch->q.qlen + nb);
+ 	qstats_backlog_add(sch, len);
+ 	if (nb > 0) {
+-		qdisc_tree_reduce_backlog(sch, 1 - nb, prev_len - len);
++		qdisc_tree_reduce_backlog(sch, 1 - nb,
++					  (s64)prev_len - (s64)len);
+ 		consume_skb(skb);
+ 		return NET_XMIT_SUCCESS;
  	}
+@@ -255,6 +279,9 @@ static int tbf_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	unsigned int len = qdisc_pkt_len(skb);
+ 	int ret;
  
- 	if (q->buffer_used > u64_stats_read(&q->buffer_max_used)) {
++	if (unlikely(qdisc_backlog_overflow(sch, skb)))
++		return qdisc_drop_overlimit(skb, sch, to_free);
++
+ 	if (qdisc_pkt_len(skb) > q->max_size) {
+ 		if (skb_is_gso(skb) &&
+ 		    skb_gso_validate_mac_len(skb, q->max_size))
 -- 
 2.43.0
 
