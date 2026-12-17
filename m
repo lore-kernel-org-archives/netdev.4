@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797465917;
-	b=Uk+DtZ5JrrJ4rfHNvFhanGGHsmpLrbB7IyDbWQI/FXQoRO+kHIa+XYvUWetBa0MJnZzS
-	 HF87UUKUvnTECZL4aOKG7KxgDhP5H1xMcsNkHst95wV8g0sHaz0HUFjAdqpuD5CAE3yq+
-	 mJJDYJnMJraizxx1q6ZLeSMALl9mT5OuLxZy53C94hE8G8mbFBBgRZmcIeR60yxP7RrGZ
-	 rBo0UpyPLfjkuhRMeYznLLhypKJaSyVezQTQyi/s3nrKBZIbprupVI5WsWs2Coc9Do6Os
-	 57WP+yQ8iyXAZw0JSbR1z0MwEybGshDukmJMq+5k/hOiHC2E2xclrXHNu9o7QrLgumQ==
+	t=1797465918;
+	b=0yX7pvcH1/qL6M+u3kVtLcELhHxqHInL3z5bA1LT7ZL4KJNwxG6+M7MQBt/lMwgD0Czg
+	 DinUvInJUnawtcBfWFl6PNdaGxr6F9h/Yf41lFre847iMd2VbV0vT6sZebBFhLeg+NWyz
+	 6m8rjR6r5dCvN5n3sIil5OHdjyWWT2qacviu+kZB+9bhDPr6VTMFSHi6tEalg1fkdlKuc
+	 ATQUQs3OfWQpPaQSkPKHV5ussW4E0JIrEn+P+fT2yFnGanApr97uVk+h7W9/u2bFJprE4
+	 TxanZeJmnMOerVxA1VZC1Iob6tXD++4SFVY85Imo3nwCXhDEZwAvkHG2useMWPtoOMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797465917;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797465918;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=+k5UG2V/e/UadWVP3EEOY649y/sm/znk3OV0DJsosKY=;
-	b=eUTY90lQD7HqhsPU54xhOCb+YleA+qZmeseSW8TwvVzIkljQOWFP+ITA9UIKZCjv/Df4
-	 opnjc5BVAvJuQGjdtPMI+NcLf31WsJ1IGVi830IpMgfQbIviahFPAU+qSrt3/ZrYW4wpt
-	 ch572fyX/9+FVJUe9CgxJhuilrj9CdTx2ZYWkm+2/M9jW9cjHWxqacGdyYMJKOzjnaXXF
-	 CN6gSxr7eTCAf1mZh+4spLy20ymQiuF5Nqm/TbXxwFS/esCbMLks73Eh/MhlAab74xnLU
-	 +ODT2y15M7bSBw/vA0T7f4fIZT0SIsmEaCFI1WGPUV7qeP5aXB+6jJZ6Q+QPqaoW72Q==
+	bh=XEeXbyimM3jaSNtqHY7J5eU541t6tdbHXGYl4rakoJ0=;
+	b=q1UbXZ7LWAAMY0cm+caddgkGnTFAZZFx0Ei1E3wkksyOx+RA9rw4l8RxXkzgefw8dFlH
+	 EBezZ5c6Lqb7+ihn6xL7/iOuNDF8JnK7T8/DiXwKkwUmt1Qv9sDLuBKxNxQhj0k6xUWWR
+	 5HScR84f8DJlQ38ngSNvBK30benzA8b/CX40ak3ROvzYDC2bQPxMvZUpYYFT6MUtBDbAt
+	 fK5p4NGlRtxZE5iOwpgPApzzb/BuqpK2eZfbN5vte0mTZNXT++NScGWI/sz/2jlcsKuxM
+	 SWFCWnaKTIO/GuBWGrFtQoZJlCJMqu8598t3yHzaxRFYlOXoEniw/JM2uU1X3pGSTQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mxukvk3S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFBI4b3j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D2D606A327;
-	Thu, 17 Dec 2026 00:05:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C83F4606A31D;
+	Thu, 17 Dec 2026 00:05:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mxukvk3S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85A3D1F01564;
-	Thu, 17 Dec 2026 00:05:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFBI4b3j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB8741F01565;
+	Thu, 17 Dec 2026 00:05:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797465917;
-	bh=+k5UG2V/e/UadWVP3EEOY649y/sm/znk3OV0DJsosKY=;
+	s=k20260515; t=1797465918;
+	bh=XEeXbyimM3jaSNtqHY7J5eU541t6tdbHXGYl4rakoJ0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mxukvk3S8ospDJDkz3cAE+IUkSAjEOp2H1wsbyxr13fM7hYukEZ3ytQqE8+5jpNp0
-	 /c4JU8ltPLvSvaKC90bB7J6VKt3BrVW347P1/EFdQWgx1QbJm26Mu5KYHJUePoSsiH
-	 mo+zs1H7hTg8vYKGPyIkmekBCWx5+eFVzhxoLb5+gCTLxRMlgFGoKxNUzQ5GHzWPd2
-	 MPFgVY5O+5w4v/O/oWsB1OA9XwCs95gwCZ/s6Zeg9ZXtTulEiYluuKT2mIbuqNXCgl
-	 /ooatBNjywtT29L6CxRqR6MEktarfSst+n92kX/i5P0B5vIjSFtOZnKdsV/mDhSeb9
-	 7p6EaBBpY4EHQ==
-Subject: Re: [PATCH net-next v21 04/15] net: homa: create homa_tx_pool.h and
- homa_tx_pool.c
+	b=IFBI4b3j+ke5zK0IOKZCtdh7SK4Q84QC9SFT/phLvr+7sOdi467t9K8X9XXXi7fA7
+	 3qmowtPLMENTxiFMyIUNwNmra0Sb6hFosPPWnjN/DjxBlflXM2WvFYfcOY/oRpv/1w
+	 rfFjn3ysYGIRNzTW4JLqJTaIUUZXMwA3IEAV54VnMYmHA+epiVkelFBqoj6QL52G95
+	 B7Trfe2GQlmWqdfCP5aCCwzNrHrMslgxkFEPrAc5Nl2jOOCb2sZuMsfZ2dlqUXAWlD
+	 QhZ9j3M58rwiLFz0vxT7cCtd4Ne9aBmia7MhN7d0xQ6Ti84lygTK6Wrcr4++lZmr7R
+	 /X3yiXTWqQ3OQ==
+Subject:
+ Re: [PATCH net-next v21 05/15] net: homa: create homa_peer.h and homa_peer.c
 From: netdev-bot+sashiko@kernel.org
 To: ouster@cs.stanford.edu
 Cc: netdev@vger.kernel.org, pabeni@redhat.com, edumazet@google.com,
  horms@kernel.org, kuba@kernel.org, skhan@linuxfoundation.org,
  bagasdotme@gmail.com, linux-doc@vger.kernel.org, corbet@lwn.net
-Date: Thu, 17 Dec 2026 00:05:16 +0000
-Message-ID: <179746591608.3147.12582094287029789006@kernel.org>
-In-Reply-To: <20261215214635.67984-5-ouster@cs.stanford.edu>
-References: <20261215214635.67984-5-ouster@cs.stanford.edu>
+Date: Thu, 17 Dec 2026 00:05:17 +0000
+Message-ID: <179746591732.3147.2903803235750835893@kernel.org>
+In-Reply-To: <20261215214635.67984-6-ouster@cs.stanford.edu>
+References: <20261215214635.67984-6-ouster@cs.stanford.edu>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 13 potential
+Thank you for your contribution! Sashiko AI review found 11 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 5 · Low: 7
+Critical: 0 =C2=B7 High: 2 =C2=B7 Medium: 3 =C2=B7 Low: 6
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,958 +75,1187 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] Bulk user-driven TX payload is allocated with GFP_ATOMIC and is
-  never charged to a memcg.
-- [Medium] homa_tx_pool_gc() never gives any pool page back to the
-  kernel, so the per-node TX pools only grow.
-- [Medium] Memory reclaim cannot touch the per-node TX page pools.
-- [Medium] net: homa: hardcoded HOMA_TX_PAGE_ORDER inflates pool size
-  across page sizes
-- [Medium] net: homa: racy lockless _zonerefs walk in
-  homa_tx_pool_mem_nid()
-- [Medium] net: homa: min() signedness build error in fragment copy
-  helpers
-- [Low] The commit message is one sentence that mentions only "reusable
-  pools of pages (one per NUMA node)".
-- [Low] Several comments and kernel-doc contracts do not match the code.
-- [Low] The new code nests locks in a way the Homa lock hierarchy in
-  homa_impl.h does not allow.
-- [Low] The homa_copy_iter_to_frags() kernel-doc lists only "0 for
-  success; -EINVAL if there isn't enough room", but the function also…
-- [Low] Ownership of the frags array is documented inconsistently.
-- [Low] homa_tx_pool_alloc_page() reads pool->avail with a plain load
-  outside pool->mutex (`if (pool->avail) {`) as a fast-path check.
-- [Low] net: homa: frag_page_set() duplicates skb_frag_fill_page_desc()
+- [High] Nothing hard-limits the number of homa_route/homa_peer objects,
+  and remote, unauthenticated packets can create them at line rate.
+- [High] net: homa: use-after-free of homa_net in homa_peer_free_net() vs
+  GC
+- [Medium] homa_route_key_init() chooses the source address from the
+  socket family: for AF_INET it uses the v4-mapped inet_saddr, which=E2=80=A6
+- [Medium] homa_route_xmit() gives IPv4 and IPv6 packets different
+  skb->mark and skb->priority.
+- [Medium] net: homa: unconditional route_ht walk and rcu_barrier() on
+  netns exit
+- [Low] homa_peer.h and homa_peer.c still carry declarations and kernel-
+  doc from earlier versions of the series that the code no longer=E2=80=A6
+- [Low] The permanent commit message describes only 'a small amount of
+  information for each peer ... plus routing information'.
+- [Low] homa_route_xmit()'s kernel-doc says 'Return: 0 for success,
+  otherwise a negative errno.' It actually returns the raw result of=E2=80=A6
+- [Low] net: homa: homa_route_pick_victims() can insert duplicate victims
+- [Low] net: homa: unmarked num_routes updates race with lockless GC
+  readers
+- [Low] net: homa: homa_route_free() locks peertab even when route->peer
+  is NULL
 
 --
 
-net: homa: create homa_tx_pool.h and homa_tx_pool.c
+net: homa: create homa_peer.h and homa_peer.c
 
-This commit adds per-NUMA-node pools of order-4 pages that hold the data
-of outgoing Homa messages. It also adds a per-CPU cached page for carving
-smaller fragments, and a timer-driven gc that returns idle pool pages to
-the kernel. Two helpers for copying data into fragment arrays are
-included as well.
+This commit adds homa_peer.c and homa_peer.h. They keep per-peer state
+(struct homa_peer) and per-route state (struct homa_route, which holds a
+dst_entry, a flowi and pending acks) in rhashtables shared across network
+namespaces. A timer-driven garbage collector evicts idle routes once the
+route count passes a threshold.
 
-> diff --git a/net/homa/homa_tx_pool.c b/net/homa/homa_tx_pool.c
+> Homa needs to keep a small amount of information for each peer that
+> it has communicated with, including information about the peer itself
+> plus routing information to communicate with that peer. These files define
+> the peer-specific state and provide functions for storing and accessing it.
+
+[Severity: Low]
+This isn't a bug, but should the commit message describe the route cache
+design?
+
+The patch adds a route cache (struct homa_route) that is shared across
+namespaces. It is keyed on saddr, daddr, hnet, the XFRM policy pointer,
+uid, mark, secid and bound_dev_if. A peer can have several routes, each
+route holds its own pending acks, and the GC policy (gc_threshold,
+net_max, idle_secs_min/max) lets one namespace's route count affect
+eviction of other namespaces' routes.
+
+That rationale only appears in the v20/v21 notes below the "---" line,
+and those notes are dropped when the patch is applied.
+
+> diff --git a/net/homa/homa_peer.c b/net/homa/homa_peer.c
 > new file mode 100644
-> index 0000000000000..763272093fe1d
+> index 0000000000000..3cab50e0a4020
 > --- /dev/null
-> +++ b/net/homa/homa_tx_pool.c
-> @@ -0,0 +1,583 @@
-> +// SPDX-License-Identifier: BSD-2-Clause OR GPL-2.0+
-> +
-> +/* This file manages a reusable pools of pages (one per NUMA node), that
-> + * are used to hold the data of outgoing Homa messages. Homa uses these
-> + * custom pools rather than, say, page_pools because Homa can free pages
-> + * from its pools more aggressively than in page_pool. And, this module
-> + * also implements a one-page cache page per core to use for allocating
-> + * smaller chunks of tx memory.
-> + */
-
-[Severity: Low]
-The commit message only says:
-
-  These files manage reusable pools of pages (one per NUMA node), which
-  are used to hold the data of outgoing Homa messages.
-
-The patch adds more than that:
-
-  - a per-CPU page fragment cache with refcount-based reuse in
-    __homa_tx_pool_alloc_frag()
-  - a timer-driven gc tuned by tx_page_frees_per_sec and
-    tx_page_pool_min_kb
-  - a copy of the MM zonelist walk in homa_tx_pool_mem_nid(), whose own
-    comment says it duplicates __next_zones_zonelist
-  - two frag copy helpers
-
-The comment above compares against page_pool, which is an RX/DMA facility.
-Could the commit message explain why the existing TX-side page_frag_cache
-and sk_page_frag() infrastructure is not enough here? Could it also give
-the memory ceiling of these pools and say how they interact with reclaim?
-
-Also, the v21 changelog entry "Fix arithmetic and pointer-related bugs"
-does not say what was changed.
+> +++ b/net/homa/homa_peer.c
+> @@ -0,0 +1,699 @@
 
 [ ... ]
 
-> +/**
-> + * __homa_tx_pool_alloc_frag() - Allocate space for a single fragment.
-> + * Caller must have disabled interrupts.
-
-[Severity: Low]
-This isn't a bug, but is this precondition accurate? The only caller,
-homa_tx_pool_alloc(), disables BH and holds preempt_lock, but leaves
-interrupts enabled:
-
-	local_bh_disable();
-	local_lock_nested_bh(&homa_tx_pool_core.preempt_lock);
-
-The callee path also does spin_lock_bh()/spin_unlock_bh() on pool->mutex
-in homa_tx_pool_alloc_page(). That is not allowed with interrupts
-disabled.
-
-A few other comments also don't match the code.
-
-The homa_tx_pool_alloc_page() kernel-doc says "Any existing page is
-released", but nothing in that function releases tx_core->page. The
-caller, __homa_tx_pool_alloc_frag(), does that, and only conditionally.
-
-In homa_impl.h, max_numa is documented as "Highest NUMA node id in use by
-any core". homa_tx_pool_init() sets it from for_each_node(), which also
-includes nodes without CPUs.
-
-In homa_tx_pool.h, the HOMA_TX_PAGE_SIZE and HOMA_TX_PAGE_SHIFT comments
-refer to HOMA_PAGE_ORDER and HOMA_PAGE_SIZE, which don't exist.
-
-[ ... ]
-
-> +struct page *homa_tx_pool_alloc_page(struct homa_tx_pool_core *tx_core,
-> +				     struct homa_tx_pool *pool, int *length)
+> +struct homa_route *homa_route_get(struct homa_sock *hsk,
+> +				  const struct in6_addr *addr)
 > +{
-> +	struct page *page;
 
 [ ... ]
 
-> +	/* Step 2: can we retrieve a page from the pool for this NUMA node? */
-> +	if (pool->avail) {
-
-[Severity: Low]
-This reads pool->avail without holding pool->mutex. Other CPUs update it
-under the lock in homa_tx_pool_alloc_page(), homa_tx_pool_free() and
-homa_tx_pool_gc().
-
-The value is rechecked under the lock, so the result is still correct.
-Should this lockless read use READ_ONCE() or data_race() so that KCSAN
-does not report it?
-
-> +		spin_lock_bh(&pool->mutex);
-
-[Severity: Low]
-This lock is taken while homa_tx_pool_alloc() holds
-homa_tx_pool_core.preempt_lock through local_lock_nested_bh(). The error
-path in homa_tx_pool_alloc() does the same nesting through
-homa_tx_pool_free().
-
-The locking strategy comment in homa_impl.h says:
-
- * 1. Except for RPC locks, socket locks, and the grant lock, all locks
- *    should be considered "leaf" locks: don't acquire other locks while
- *    holding them.
-
-preempt_lock is tracked by lockdep, and on PREEMPT_RT it is a real
-per-CPU lock. I don't see the reverse nesting anywhere in the series.
-
-Should the preempt_lock -> pool->mutex order be added to the documented
-hierarchy?
-
-> +
-> +		/* Must recheck: could have changed before locked. */
-> +		if (pool->avail) {
-
-[ ... ]
-
-> +	/* Step 3: can we allocate a big page? */
-> +	page = alloc_pages(GFP_ATOMIC | __GFP_COMP | __GFP_NOWARN |
-> +			   __GFP_NORETRY, HOMA_TX_PAGE_ORDER);
-> +	if (likely(page)) {
-> +		*length = HOMA_TX_PAGE_SIZE;
-> +		return page;
-> +	}
-> +
-> +	/* Step 4: can we allocate a normal page? */
-> +	page = alloc_page(GFP_ATOMIC);
-
-[Severity: Medium]
-net: homa: hardcoded HOMA_TX_PAGE_ORDER inflates pool size across page sizes
-
-Consequence and blast radius: Hardcoding HOMA_TX_PAGE_ORDER to 4 in net/homa/homa_tx_pool.h scales HOMA_TX_PAGE_SIZE and per-NUMA pool capacity proportionally to PAGE_SIZE, causing excessive memory retention (up to 1 GB per NUMA node plus 1 MB per CPU on 64KB-page kernels) and defeating NUMA page pooling under fragmentation on non-4KB-page architectures, without causing crashes or memory corruption. Actor, privilege, and threat-model boundary: Triggered by normal Homa traffic from any sender on 16KB- or 64KB-page kernels; this is a regular portability and memory-footprint defect rather than a security vulnerability because pool retention remains bounded by HOMA_TX_POOL_LIMIT and is drained by homa_tx_pool_gc(). Likelihood and preconditions: Directly affects all 16KB- and 64KB-page architectures (such as arm64 and powerpc64) running Homa under normal traffic, as HOMA in net/homa/Kconfig is architecture-independent.
-
-1. net/homa/homa_tx_pool.h defines HOMA_TX_PAGE_ORDER as 4 (line 15), HOMA_TX_PAGE_SIZE as (PAGE_SIZE << HOMA_TX_PAGE_ORDER) (line 20), and HOMA_TX_POOL_LIMIT as 1000 (line 45).
-2. On 4KB-page kernels (such as x86_64), each pooled page is 64 KB (order 4, exceeding PAGE_ALLOC_COSTLY_ORDER of 3) and each per-NUMA pool caches up to 64 MB. On 16KB-page kernels, each pooled page grows to 256 KB (256 MB per NUMA node). On 64KB-page kernels (such as arm64 or powerpc64 with 64K pages), each pooled page balloons 16x to 1 MB, causing homa_tx_pool_alloc_page() (net/homa/homa_tx_pool.c:333) to request 1 MB physically contiguous GFP_ATOMIC buddy allocations and allowing up to 1 GB to be cached per NUMA node plus 1 MB per CPU in homa_tx_pool_core.page.
-3. When 1 MB order-4 GFP_ATOMIC allocations fail under memory fragmentation on 64KB-page systems, Step 4 falls back to order-0 alloc_page(GFP_ATOMIC) (64 KB, line 341), which homa_tx_pool_free() (line 381) refuses to cache because compound_order(page) == HOMA_TX_PAGE_ORDER is false, bypassing the NUMA TX pool even though 64 KB matches the intended pool page size.
-4. By contrast, receive buffers in include/uapi/linux/homa.h (HOMA_BPAGE_SIZE = 1 << 16) and core kernel fragment caches in include/linux/mm_types_task.h (PAGE_FRAG_CACHE_MAX_SIZE and PAGE_FRAG_CACHE_MAX_ORDER via get_order()) derive page order from a fixed byte target so allocation order and pool memory stay bounded across page sizes. Verified unchanged through series end commit 30d783bb3058.
+> +	/* No existing entry, so we have to create a new one. Switch from
+> +	 * RCU to real locking for this.
+> +	 */
+> +	rcu_read_unlock();
+> +	route =3D homa_route_alloc(hsk, &route_key);
+> +	if (IS_ERR(route))
+> +		return route;
 
 [Severity: High]
-These allocations hold user payload from sendmsg(). Is GFP_ATOMIC the
-right choice for them?
+Is there anything that limits how many routes this can create? Each miss
+here allocates a homa_route with GFP_ATOMIC, takes a dst reference, may
+allocate a homa_peer, and inserts into route_ht. None of these steps
+compares peertab->num_routes against a limit.
 
-The whole loop in homa_tx_pool_alloc() runs under local_bh_disable() and
-local_lock_nested_bh(). The caller, homa_tx_copy_from_user(), also holds
-rpc->bucket->lock. So every allocation on this path has to be atomic,
-including the kvmalloc_array() for the frag array. Userspace decides the
-amount:
+Later in the series, homa_need_ack_pkt() and homa_xmit_unknown() call
+homa_route_get(hsk, &saddr) with the source address of NEED_ACK and
+RESEND packets that match no RPC. If the sender_id is client-side, the
+socket only needs a bound or default port. Each spoofed source address
+then leaves a route in route_ht.
 
-sendmsg()
-  homa_tx_copy_from_user()
-    homa_tx_pool_alloc()
-      homa_tx_pool_alloc_page()
-        alloc_pages(GFP_ATOMIC | ...)
+The only reclaim is homa_route_gc(), which runs once per homa_timer tick:
 
-GFP_ATOMIC includes __GFP_HIGH. Can an unprivileged user use this path to
-drain the reserves below the min watermark? Real atomic users, such as RX
-refill, depend on those reserves.
+	if (READ_ONCE(peertab->num_routes) < peertab->gc_threshold)
+		return;
+	...
+	num_victims =3D homa_route_pick_victims(peertab, victims,
+					      EVICT_BATCH_SIZE);
 
-None of these allocations use __GFP_ACCOUNT, and there is no socket memory
-charging, so the pages are never charged to the sender's memcg. The only
-bound is sk_wmem_alloc against sk_sndbuf, per socket. sk_sndbuf comes
-from wmem_max, which defaults to 100000000. With no protocol-wide limit,
-N sockets can pin about N x 100 MB.
+Each call scans 10 entries and removes at most 5 (roughly 5000 per
+second). homa_route_pick_victims() also never evicts a route accessed
+within idle_jiffies_min, which is 10 seconds by default.
 
-Other Homa allocations are accounted. For example, homa_sock_kzalloc()
-uses set_active_memcg() with GFP_ATOMIC | __GFP_ACCOUNT, and homa_pool
-uses __GFP_ACCOUNT.
+Could a remote sender using spoofed source addresses at more than a few
+thousand packets per second grow route_ht and slab memory without bound
+(roughly 0.5-1 KB per route)? The peertab is shared by all namespaces, so
+a flood in one namespace would also push other namespaces' routes toward
+eviction.
 
-Also, the order-0 fallback has no __GFP_NOWARN. Under ordinary memory
-pressure, could these failures flood the log with allocation warnings?
+The v9 notes say this implements "limits on the number of active
+homa_peer objects", but there doesn't appear to be a hard cap. Should
+homa_route_get() refuse to create new routes above some limit?
 
-> +	if (likely(page)) {
-> +		*length = PAGE_SIZE;
-> +		return page;
-> +	}
-> +	return NULL;
-> +}
+[ ... ]
+
+> diff --git a/net/homa/homa_peer.h b/net/homa/homa_peer.h
+> new file mode 100644
+> index 0000000000000..cf3b20f54e5b6
+> --- /dev/null
+> +++ b/net/homa/homa_peer.h
+> @@ -0,0 +1,465 @@
+
+[ ... ]
+
+> +struct homa_peer
+> +	*homa_peer_alloc(struct homa_sock *hsk, const struct in6_addr *addr);
+> +struct homa_peertab
+> +	*homa_peer_alloc_peertab(void);
+> +int      homa_peer_dointvec(const struct ctl_table *table, int write,
+> +			    void *buffer, size_t *lenp, loff_t *ppos);
+> +void     homa_peer_free(struct homa_peer *peer);
+> +void     homa_peer_free_net(struct homa_net *hnet);
+> +void     homa_peer_free_peertab(struct homa_peertab *peertab);
+> +struct homa_peer
+> +	*homa_peer_get(struct homa_sock *hsk, const struct in6_addr *addr);
+> +void     homa_peer_update_sysctl_deps(struct homa_peertab *peertab);
+> +void     homa_peer_set_cutoffs(struct homa_peer *peer, int c0, int c1,
+> +			       int c2, int c3, int c4, int c5, int c6, int c7);
+
+[ ... ]
+
+> +void     homa_route_lock_slow(struct homa_route *route);
+
+[Severity: Low]
+These prototypes don't appear to have definitions anywhere in the series:
+
+    homa_peer_dointvec()
+    homa_peer_set_cutoffs()
+    homa_route_lock_slow()
+
+homa_peer_set_cutoffs() takes 8 cutoff values, but struct homa_peer has
+no cutoff fields. The v7 notes also say the lock_slow functions were
+removed. Can these prototypes be dropped?
+
+Some related comments also look out of date.
+
+struct homa_peertab documents gc_threshold, net_max, idle_secs_min and
+idle_secs_max as "Set externally via sysctl". The kernel-doc for
+homa_peer_update_sysctl_deps() says it is "invoked anytime a peer sysctl
+value is updated". There is no ctl_table in net/homa, though, and the
+values are hard-coded in homa_peer_alloc_peertab().
+
+The homa_peer_get() kernel-doc tells callers to "eventually call
+homa_peer_release", but that function doesn't exist. The only release
+path seems to be homa_peer_unlink(), which takes a route and requires
+peertab->lock.
+
+The homa_peer_free() kernel-doc refers to peer->grantable_rpcs, which
+isn't a field of struct homa_peer.
+
+[ ... ]
+
+> +/**
+> + * homa_route_xmit() - Transmit a packet according to a given route.
+> + * @skb:      Packet to transmit.
+> + * @hsk:      Socket on which to transmit packet.
+> + * @route:    Route to use to transmit packet.
+> + * @priority: Priority for packet.
+> + * Return:    0 for success, otherwise a negative errno.
+> + */
+
+[Severity: Low]
+Does the return value match this kernel-doc? __ip_queue_xmit() and
+ip6_xmit() pass back the result of ip_local_out() or
+NF_HOOK(... dst_output). That result can be a positive NET_XMIT_DROP or
+NET_XMIT_CN from the qdisc enqueue.
+
+__homa_xmit_control() and homa_xmit_control() pass this value up and
+document the same zero-or-negative-errno contract. All current callers
+ignore the return value. Would net_xmit_eval() or a doc update make
+sense here?
+
+> +static inline int homa_route_xmit(struct sk_buff *skb, struct homa_sock *h=
+sk,
+> +				  struct homa_route *route, int priority)
+> +{
+> +	rcu_read_lock();
+> +	dst_hold(rcu_dereference(route->dst));
+> +	skb_dst_set(skb, rcu_dereference(route->dst));
+> +	rcu_read_unlock();
+> +	if (ipv6_addr_v4mapped(&route->peer->addr))
+> +		return __ip_queue_xmit(&hsk->inet.sk, skb, &route->flow,
+> +				       priority << 5);
+> +	return ip6_xmit(&hsk->inet.sk, skb, &route->flow.u.ip6, 0,
+> +			NULL, priority << 5, 0);
+
+[Severity: Medium]
+Should the IPv6 branch pass the socket's mark and priority? The IPv4
+branch ends up in __ip_queue_xmit(), which does:
+
+	skb->priority =3D READ_ONCE(sk->sk_priority);
+	skb->mark =3D READ_ONCE(sk->sk_mark);
+
+ip6_xmit() sets skb->priority and skb->mark from its arguments, so both
+become 0 here.
+
+The route was looked up with flowi6_mark =3D key->mark (sk_mark). After
+LOCAL_OUT, netfilter, tc and ip6_route_me_harder() would therefore see a
+different mark than the one used for routing. SO_PRIORITY is also ignored
+for IPv6 Homa traffic.
+
+For comparison, inet6_csk_xmit() passes sk->sk_mark and sk->sk_priority
+to ip6_xmit().
+
+[ ... ]
+
+> +static inline void homa_route_key_init(struct homa_route_key *key,
+> +				       const struct homa_sock *hsk,
+> +				       const struct in6_addr *daddr)
+> +{
+> +	struct flowi_common flowic;
 > +
-> +/**
-> + * homa_tx_pool_free() - Release one or more fragments previously allocated
-> + * by homa_tx_pool_alloc.
-
-[ ... ]
-
-> + * @frags:       Pointer to array of fragments to free; must not be used
-> + *               after this function returns.
-> + */
-
-[Severity: Low]
-This isn't a bug, but the comment suggests that homa_tx_pool_free() takes
-ownership of the frags array. It never kvfree()s it, and both callers
-keep using the pointer and free it themselves.
-
-Here is the error path in homa_tx_pool_alloc():
-
-	homa_tx_pool_free(homa, nid, frags_allocated, cur_frags);
-	if (cur_frags != *frags)
-		kvfree(cur_frags);
-
-homa_rpc_reap() also calls kvfree(rpc->msgout.frags) right after
-homa_tx_pool_free().
-
-Could the comment say that the caller still owns the array and must free
-it? The homa_tx_pool_alloc() kernel-doc says *frags may be replaced with a
-kvmalloc'd block, but it also doesn't say who frees that block.
-
-> +void homa_tx_pool_free(struct homa *homa, int nid, int num_frags,
-> +		       skb_frag_t *frags)
-> +{
-
-[ ... ]
-
-> +		if (compound_order(page) == HOMA_TX_PAGE_ORDER &&
-> +		    page_to_nid(page) == nid &&
-> +		    page_ref_count(page) == 1 &&
-> +		    pool->avail < HOMA_TX_POOL_LIMIT) {
-> +			pool->pages[pool->avail] = page;
-> +			pool->avail++;
+> +	memset(key, 0, sizeof(*key));
+> +	if (hsk->sock.sk_family =3D=3D AF_INET)
+> +		ipv6_addr_set_v4mapped(hsk->inet.inet_saddr, &key->saddr);
+> +	else
+> +		key->saddr =3D hsk->inet.pinet6->saddr;
+> +	key->daddr =3D *daddr;
 
 [Severity: Medium]
-Can memory reclaim get any of these pages back?
+Is saddr chosen consistently with the protocol that ends up being used?
+Here saddr comes from the socket family. homa_route_alloc() and
+homa_route_xmit() choose IPv4 or IPv6 based on daddr instead:
 
-Each possible NUMA node's pool can hold up to HOMA_TX_POOL_LIMIT (1000)
-idle order-4 pages. That is about 64 MB per node with 4K pages, or about
-1 GB per node with 64K pages.
+homa_route_alloc() {
+    ...
+	if (ipv6_addr_v4mapped(&route->key.daddr)) {
+    ...
+	} else {
+		...
+		route->flow.u.ip6.saddr =3D route->key.saddr;
+    ...
+}
 
-There is no shrinker or other memory pressure hook. The only release path
-is homa_tx_pool_gc(), which:
+homa_sock_find() matches sockets by port without checking the family, so
+an AF_INET Homa socket can receive packets from an IPv6 host.
 
-  - runs from the Homa timer
-  - is rate-limited by tx_page_frees_per_sec
-  - ignores memory pressure
-  - drains only one pool every 0.5 seconds, the one with the highest
-    low_mark
+Suppose a DATA, NEED_ACK or RESEND packet arrives with a native IPv6
+source address. homa_route_get() builds a key with saddr ::ffff:0.0.0.0,
+because inet_saddr is never set, and homa_route_alloc() takes the IPv6
+branch. ip6_dst_lookup_tail() then rejects the flow:
 
-Normal TX traffic from any user who can send Homa messages fills these
-pools. Can the system then hit OOM while kswapd and direct reclaim cannot
-touch this idle cache?
+	if (ipv6_addr_v4mapped(&fl6->saddr) &&
+	    !(ipv6_addr_v4mapped(&fl6->daddr) || ipv6_addr_any(&fl6->daddr))) {
+		err =3D -EAFNOSUPPORT;
 
-> +		} else {
-> +			put_page(page);
-> +		}
-> +	}
-> +	spin_unlock_bh(&pool->mutex);
-> +}
+Wouldn't each such packet cost a kzalloc and a route lookup and then be
+dropped silently? That would mean server RPCs from IPv6 clients to
+AF_INET sockets can never complete.
 
-[ ... ]
+The opposite case, an AF_INET6 socket with a v4-mapped peer, happens to
+work. pinet6->saddr is always ::, so ipv6_to_ipv4() returns INADDR_ANY,
+even though :: isn't the mapped address ipv6_to_ipv4() expects.
 
-> +void homa_tx_pool_gc(struct homa *homa)
-> +{
-
-[ ... ]
-
-> +	/* Make sure we have space in which to collect pages to free. */
-> +	release_max = homa->tx_page_frees_per_sec / 2;
-
-[Severity: Medium]
-Is tx_page_frees_per_sec ever set to a nonzero value?
-
-homa_init() memsets struct homa to zero. homa_tx_pool_init() sets
-tx_page_pool_min_kb but not tx_page_frees_per_sec, and neither does the
-defaults block in homa_init(). No sysctl table in net/homa references the
-field, even though homa_impl.h says "Set externally via sysctl".
-
-If it stays 0, then release_max is 0, release is capped at 0 further
-down, and this loop never runs:
-
-	for (i = 0; i < release; i++) {
-		max_pool->avail--;
-		homa->tx_pages_to_free[i] = max_pool->pages[max_pool->avail];
-	}
-
-Doesn't that mean homa_tx_pool_gc() never returns pool pages to the
-kernel? Each node's pool would then stay filled up to HOMA_TX_POOL_LIMIT
-until the module is unloaded.
+The v20 notes say address info should be preferred over socket info.
+Should saddr also follow the family of daddr?
 
 [ ... ]
 
-> +/**
-> + * homa_copy_iter_to_frags() - Copy data from an iterator (presumably
-> + * referring to user-space data) into an array of fragments.
-
-[ ... ]
-
-> + * Return:     0 for success; -EINVAL if there isn't enough room in the
-> + *             fragments for the new bytes.
-> + */
-
-[ ... ]
-
-> +			result = copy_from_iter(vaddr + p_off, p_len, iter);
-> +			kunmap_local(vaddr);
-> +			if (result != p_len)
-> +				return -EFAULT;
-
-[Severity: Low]
-This isn't a bug, but the kernel-doc above lists only 0 and -EINVAL.
-Could it also list this -EFAULT return? It could also note that after this
-failure the iterator has advanced but filler->offset has not.
-
-[ ... ]
-
-> @@ -0,0 +1,583 @@
+> @@ -0,0 +1,699 @@
 > +// SPDX-License-Identifier: BSD-2-Clause OR GPL-2.0+
 > +
-> +/* This file manages a reusable pools of pages (one per NUMA node), that
-> + * are used to hold the data of outgoing Homa messages. Homa uses these
-> + * custom pools rather than, say, page_pools because Homa can free pages
-> + * from its pools more aggressively than in page_pool. And, this module
-> + * also implements a one-page cache page per core to use for allocating
-> + * smaller chunks of tx memory.
+> +/* This file provides functions related to homa_peer, homa_route, and
+> + * homa_peertab objects.
 > + */
 > +
 > +#include "homa_impl.h"
-> +#include "homa_tx_pool.h"
+> +#include "homa_peer.h"
+> +#include "homa_rpc.h"
 > +
-> +DEFINE_PER_CPU(struct homa_tx_pool_core, homa_tx_pool_core);
+> +#include <linux/xxhash.h>
 > +
-> +static void frag_page_set(skb_frag_t *frag, struct page *page)
+> +/* Wrapper to allow xxhash to be used as rhashtable hash function. */
+> +static u32 xxh32_hash(const void *data, u32 len, u32 seed)
 > +{
-> +	frag->netmem = page_to_netmem(page);
+> +	return xxh32(data, len, seed);
 > +}
 > +
-> +/**
-> + * homa_tx_pool_init() - Invoked when a struct homa is created; initializes
-> + * information related to this module.
-> + * @homa:        Shared information about the Homa transport; pool-related
-> + *               fields are assumed to have been initialized to zero.
-> + * Return:       0 for success, negative errno on error
-> + */
-> +int homa_tx_pool_init(struct homa *homa)
-> +{
-> +	u64 min_kb;
-> +	int i, nid;
+> +const struct rhashtable_params peer_ht_params =3D {
+> +	.key_len     =3D sizeof(struct homa_peer_key),
+> +	.key_offset  =3D offsetof(struct homa_peer, ht_key),
+> +	.head_offset =3D offsetof(struct homa_peer, ht_linkage),
+> +	.nelem_hint =3D 10000,
+> +	.hashfn =3D xxh32_hash,
+> +	.obj_cmpfn =3D homa_peer_compare
+> +};
 > +
-> +	min_kb = 3 * HOMA_MAX_MESSAGE_LENGTH;
-> +	do_div(min_kb, 1000);
-> +	homa->tx_page_pool_min_kb = min_kb;
-> +
-> +	/* Create a page pool for each NUMA node. */
-> +	homa->max_numa = -1;
-> +	for_each_node(nid) {
-> +		struct homa_tx_pool *pool;
-> +
-> +		pool = kzalloc_obj(*pool, GFP_KERNEL);
-> +		if (!pool)
-> +			goto error;
-> +		spin_lock_init(&pool->mutex);
-> +		homa->tx_pools[nid] = pool;
-> +		homa->max_numa = nid;
-> +	}
-> +
-> +	/* Associate each core with the appropriate NUMA node. */
-> +	for_each_possible_cpu(i) {
-> +		struct homa_tx_pool_core *tx_core;
-> +		int nid;
-> +
-> +		nid = homa_tx_pool_mem_nid(i);
-> +		tx_core = &per_cpu(homa_tx_pool_core, i);
-> +		local_lock_init(&tx_core->preempt_lock);
-> +		tx_core->nid = nid;
-> +	}
-> +	pr_notice("%s found max NUMA node %d\n", __func__, homa->max_numa);
-> +	return 0;
-> +
-> +error:
-> +	homa_tx_pool_cleanup(homa);
-> +	return -ENOMEM;
-> +}
+> +const struct rhashtable_params route_ht_params =3D {
+> +	.key_len     =3D sizeof(struct homa_route_key),
+> +	.key_offset  =3D offsetof(struct homa_route, key),
+> +	.head_offset =3D offsetof(struct homa_route, ht_linkage),
+> +	.nelem_hint =3D 10000,
+> +	.hashfn =3D xxh32_hash
+> +};
 > +
 > +/**
-> + * homa_tx_pool_mem_nid() - Given a core number, return the NUMA node id
-> + * that will be used by default for allocating memory on that core. This may
-> + * be different from core's NUMA node if core's NUMA node is memoryless.
-> + * @core:   Core whose memory NUMA node is needed.
-> + * Return:  See above.
+> + * homa_peer_alloc_peertab() - Allocate and initialize a homa_peertab.
+> + *
+> + * Return:    A pointer to the new homa_peertab, or ERR_PTR(-errno) if the=
+re
+> + *            was a problem.
 > + */
-> +int homa_tx_pool_mem_nid(int core)
-
-[Severity: Medium]
-net: homa: racy lockless _zonerefs walk in homa_tx_pool_mem_nid()
-
-Consequence and blast radius: Reaching directly into MM-private zonelist internals without zonelist_update_seq synchronization or READ_ONCE() can cause a kernel NULL pointer dereference in zone_to_nid() under CONFIG_NUMA (crash), torn (zone, zone_idx) reads, or walking past an overwritten NULL terminator during concurrent memory hotplug, while also violating kernel subsystem layering by duplicating unexported MM internals. Actor, privilege, and threat-model boundary: Memory hotplug is a privileged administrative or hypervisor/hardware operation (outside the unprivileged user security boundary under Documentation/process/threat-model.rst), while homa_tx_pool_gc() runs every 0.5 seconds in the homa_timer kthread. Likelihood and preconditions: Requires CONFIG_NUMA and CONFIG_MEMORY_HOTPLUG with an active memory hotplug zonelist rebuild racing against the narrow window in homa_tx_pool_mem_nid(), making Medium the calibrated severity.
-
-1. homa_tx_pool_mem_nid() at net/homa/homa_tx_pool.c:75-90 explicitly comments that it duplicates unexported __next_zones_zonelist() and walks node_zonelist(nid, GFP_ATOMIC)->_zonerefs directly. Across the entire kernel tree, net/homa/homa_tx_pool.c is the sole caller outside mm/ and include/linux/mmzone.h accessing struct zonelist._zonerefs directly.
-2. homa_tx_pool_gc() at net/homa/homa_tx_pool.c:483-491 invokes homa_tx_pool_mem_nid(i) periodically at runtime for all possible CPUs specifically to react to hotplug updates.
-3. During memory hotplug, __build_all_zonelists() (mm/page_alloc.c:6055-6112) acquires write_seqlock_irqsave(&zonelist_update_seq, flags) (without stop_machine()) and rewrites _zonerefs in place via build_zonelists() -> build_node_zonelist(), updating zoneref->zone and zoneref->zone_idx separately and writing zonerefs->zone = NULL (mm/page_alloc.c:5985). Because hotplug modifies zonelists in place, include/linux/mmzone.h:1855-1859 defines zonelist_zone() with READ_ONCE(zoneref->zone), and core MM readers retry under zonelist_update_seq.
-4. homa_tx_pool_mem_nid() holds neither zonelist_update_seq nor reads z->zone once via zonelist_zone()/READ_ONCE(): it reads z->zone in the loop condition (line 86) and reads z->zone a second time in zone_to_nid(z->zone) (line 88), which dereferences zone->node under CONFIG_NUMA (include/linux/mmzone.h:1756-1759). If concurrent hotplug shortens the zonelist and writes z->zone = NULL between the two loads, zone_to_nid(NULL) dereferences NULL and crashes the kernel; even with a single load, concurrent in-place rewrites without zonelist_update_seq can yield torn (zone, zone_idx) pairs or walk past a temporarily overwritten terminator.
-5. Instead of duplicating private MM internals without synchronization, Homa should use existing topology/MM APIs (such as cpu_to_mem(), which __build_all_zonelists() updates safely via set_cpu_numa_mem() under zonelist_update_seq) or work with MM to export a synchronized helper.
-
+> +struct homa_peertab *homa_peer_alloc_peertab(void)
 > +{
-> +	/* This function regrettably duplicates code from __next_zones_zonelist,
-> +	 * which isn't exported for modules.
-> +	 */
-> +	enum zone_type highest = gfp_zone(GFP_ATOMIC);
-> +	int nid = cpu_to_node(core);
-> +	struct zoneref *z;
-> +
-> +	if (nid >= 0 && nid < MAX_NUMNODES) {
-> +		for (z = node_zonelist(nid, GFP_ATOMIC)->_zonerefs;
-> +		z->zone; z++) {
-> +			if (zonelist_zone_idx(z) <= highest)
-> +				return zone_to_nid(z->zone);
-> +		}
-> +	}
-> +
-> +	/* Shouldn't ever get here; fall back to some node with memory
-> +	 * (only impact will be poor caching of pages).
-> +	 */
-> +	return first_node(node_states[N_MEMORY]);
-> +}
-> +
-> +/**
-> + * homa_tx_pool_cleanup() - Invoked when a struct homa is deleted; cleans
-> + * up information related to this module.
-> + * @homa:  Overall information about the Homa transport. Once this module
-> + *         returns, the APIs in this file must not be used with @homa.
-> + */
-> +void homa_tx_pool_cleanup(struct homa *homa)
-> +{
-> +	int i, j;
-> +
-> +	for_each_possible_cpu(i) {
-> +		struct homa_tx_pool_core *tx_core;
-> +
-> +		tx_core = &per_cpu(homa_tx_pool_core, i);
-> +		if (tx_core->page) {
-> +			put_page(tx_core->page);
-> +			tx_core->page = NULL;
-> +			tx_core->page_size = 0;
-> +			tx_core->allocated = 0;
-> +		}
-> +	}
-> +
-> +	for_each_node(i) {
-> +		struct homa_tx_pool *pool = homa->tx_pools[i];
-> +
-> +		if (!pool)
-> +			continue;
-> +		for (j = pool->avail - 1; j >= 0; j--)
-> +			put_page(pool->pages[j]);
-> +		pool->avail = 0;
-> +		kfree(pool);
-> +		homa->tx_pools[i] = NULL;
-> +	}
-> +
-> +	kfree(homa->tx_pages_to_free);
-> +	homa->tx_pages_to_free = NULL;
-> +	homa->tx_pages_to_free_slots = 0;
-> +}
-> +
-> +/**
-> + * homa_tx_pool_alloc() - Allocate a block of memory in one or more
-> + * fragments.
-> + * @homa:        Shared information about the Homa transport.
-> + * @length:      Total number of bytes to allocate.
-> + * @num_frags:   Number of fragments of storage initially available at **frags;
-> + *               modified to hold the total number of fragments
-> + *               allocated.
-> + * @frags:       Pointer to pointer to space in which to store fragments;
-> + *               if this initial space is insufficient to hold all of the
-> + *               fragments needed, will be overwritten with a block
-> + *               dynamically allocated with kvmalloc.
-> + * Return:       On success, returns the NUMA node id on whose behalf the
-> + *               memory was allocated; this should be passed into
-> + *               homa_tx_pool_free when freeing the frags. On error, returns
-> + *               a negative errno.
-> + */
-> +int homa_tx_pool_alloc(struct homa *homa, int length, int *num_frags,
-> +		       skb_frag_t **frags)
-> +{
-> +	struct homa_tx_pool_core *tx_core;
-> +	struct homa_tx_pool *tx_pool;
-> +	skb_frag_t *cur_frags = *frags;
-> +	int max_frags = *num_frags;
-> +	int bytes_left = length;
-> +	int frags_allocated = 0;
-> +	skb_frag_t *frag;
-> +	int nid;
+> +	struct homa_peertab *peertab;
 > +	int err;
 > +
-> +	/* Asssure atomicity with respect to SoftIRQ invocations or
-> +	 * task preemption (so we can access per-core info without races).
-> +	 */
-> +	local_bh_disable();
-> +	local_lock_nested_bh(&homa_tx_pool_core.preempt_lock);
-> +	tx_core = &per_cpu(homa_tx_pool_core, smp_processor_id());
-> +	nid = READ_ONCE(tx_core->nid);
-> +	tx_pool = homa->tx_pools[nid];
+> +	peertab =3D kzalloc_obj(*peertab, GFP_KERNEL);
+> +	if (!peertab)
+> +		return ERR_PTR(-ENOMEM);
 > +
-> +	while (bytes_left  > 0) {
-> +		/* Expand the frag array if needed. */
-> +		if (frags_allocated == max_frags) {
-> +			skb_frag_t *new_frags;
-> +			int num_new, order;
-> +
-> +			/* If this is the first time we've expanded the array,
-> +			 * get enough space to meet all our needs with
-> +			 * high-order pages. If it's the second time, we must
-> +			 * not have been able to allocate high-order pages, so
-> +			 * assume fragments will only hold a single page.
-> +			 */
-> +			if (cur_frags == *frags)
-> +				order = HOMA_TX_PAGE_ORDER;
-> +			else
-> +				order = 0;
-> +			num_new = ((bytes_left + (PAGE_SIZE << order) - 1) >>
-> +				   (PAGE_SHIFT + order)) + frags_allocated;
-> +			new_frags = kvmalloc_array(num_new, sizeof(*new_frags),
-> +						   GFP_ATOMIC);
-> +			if (!new_frags) {
-> +				err = -ENOMEM;
-> +				goto error;
-> +			}
-> +			memcpy(new_frags, cur_frags,
-> +			       frags_allocated * sizeof(*new_frags));
-> +			if (cur_frags != *frags)
-> +				kvfree(cur_frags);
-> +			cur_frags = new_frags;
-> +			max_frags = num_new;
-> +		}
-> +
-> +		frag = &cur_frags[frags_allocated];
-> +		err = __homa_tx_pool_alloc_frag(tx_core, tx_pool, bytes_left,
-> +						frag);
-> +		if (err != 0)
-> +			goto error;
-> +		frags_allocated++;
-> +		bytes_left -= skb_frag_size(frag);
+> +	spin_lock_init(&peertab->lock);
+> +	err =3D rhashtable_init(&peertab->peer_ht, &peer_ht_params);
+> +	if (err)
+> +		goto error;
+> +	err =3D rhashtable_init(&peertab->route_ht, &route_ht_params);
+> +	if (err) {
+> +		rhashtable_destroy(&peertab->peer_ht);
+> +		goto error;
 > +	}
-> +	local_unlock_nested_bh(&homa_tx_pool_core.preempt_lock);
-> +	local_bh_enable();
-> +	*frags  = cur_frags;
-> +	*num_frags = frags_allocated;
-> +	return nid;
+> +	peertab->route_ht_valid =3D true;
+> +	rhashtable_walk_enter(&peertab->route_ht, &peertab->route_ht_iter);
+> +	peertab->gc_threshold =3D 5000;
+> +	peertab->net_max =3D 10000;
+> +	peertab->idle_secs_min =3D 10;
+> +	peertab->idle_secs_max =3D 120;
+> +
+> +	homa_peer_update_sysctl_deps(peertab);
+> +	return peertab;
 > +
 > +error:
-> +	homa_tx_pool_free(homa, nid, frags_allocated, cur_frags);
-> +	if (cur_frags != *frags)
-> +		kvfree(cur_frags);
-> +	*num_frags = 0;
-> +	local_unlock_nested_bh(&homa_tx_pool_core.preempt_lock);
-> +	local_bh_enable();
-> +	return err;
+> +	homa_peer_free_peertab(peertab);
+> +	return ERR_PTR(err);
 > +}
 > +
 > +/**
-> + * __homa_tx_pool_alloc_frag() - Allocate space for a single fragment.
-> + * Caller must have disabled interrupts.
-> + * @tx_core:   Core-specific information to use for the allocation.
-> + * @pool:     NUMA-specific page pool to use for allocation, if needed.
-> + * @length:    Desired length: actual length of fragment may be less
-> + *             than this.
-> + * @frag:      Store information about the allocated fragment here. Its
-> + *             length may be less than @length. A reference will be taken
-> + *             on its page.
-> + * Return:     0 for success, otherwise a negative errno.
+> + * homa_peer_free_net() - Free all of the routes (and hence peers)
+> + * associated with a particular network namespace.
+> + * @hnet:    Network namespace whose routes should be freed. There must not
+> + *           be any active sockets or RPCs for this namespace.
 > + */
-> +int __homa_tx_pool_alloc_frag(struct homa_tx_pool_core *tx_core,
-> +			      struct homa_tx_pool *pool, int length,
-> +			      skb_frag_t *frag)
+> +void homa_peer_free_net(struct homa_net *hnet)
 > +{
-> +	struct page *page;
-> +	int page_size;
+> +	struct homa_peertab *peertab =3D hnet->homa->peertab;
+> +	struct rhashtable_iter iter;
+> +	struct homa_route *route;
 > +
-> +	/* See if the allocation can be handled with the core's cached page. */
-> +	if (tx_core->page_size - tx_core->allocated >= length) {
-> +		get_page(tx_core->page);
-> +		frag_page_set(frag, tx_core->page);
-> +		frag->offset = tx_core->allocated;
-> +		skb_frag_size_set(frag, length);
-> +		tx_core->allocated += length;
-> +		if (tx_core->allocated == tx_core->page_size) {
-> +			put_page(tx_core->page);
-> +			tx_core->page = NULL;
-> +			tx_core->page_size = 0;
-> +			tx_core->allocated = 0;
-> +		}
-> +		return 0;
-> +	}
-> +
-> +	/* Must allocate a new page. */
-> +	page = homa_tx_pool_alloc_page(tx_core, pool, &page_size);
-> +	if (!page)
-> +		return -ENOMEM;
-> +	frag_page_set(frag, page);
-> +	frag->offset = 0;
-> +	skb_frag_size_set(frag, min(page_size, length));
-> +
-> +	/* Retain the leftover part of the page as the core's cached page,
-> +	 * if it has more space available than the current cached page.
-> +	 */
-> +	if (tx_core->page_size - tx_core->allocated <
-> +	    page_size - skb_frag_size(frag)) {
-> +		if (tx_core->page)
-> +			put_page(tx_core->page);
-> +		get_page(page);
-> +		tx_core->page = page;
-> +		tx_core->page_size = page_size;
-> +		tx_core->allocated = skb_frag_size(frag);
-> +	}
-> +	return 0;
-> +}
-> +
-> +/**
-> + * homa_tx_pool_alloc_page() - Allocate a new page for skb allocation for a
-> + * given core. Any existing page is released.
-> + * @tx_core:    Core-specific info; the page will be allocated using the pool
-> + *              for this core.
-> + * @pool:      NUMA-specific page pool to use for allocation, if needed.
-> + * @length:     The length of the allocated page (if any) will be stored here.
-> + * Return:      The allocated page (with reference count 1) or NULL if
-> + *              no page could be allocated.
-> + */
-> +struct page *homa_tx_pool_alloc_page(struct homa_tx_pool_core *tx_core,
-> +				     struct homa_tx_pool *pool, int *length)
-> +{
-> +	struct page *page;
-> +
-> +	/* Step 1: can we reuse the core's cached page? */
-> +	page = tx_core->page;
-> +	if (page && page_ref_count(page) == 1) {
-> +		*length = tx_core->page_size;
-> +		tx_core->page = NULL;
-> +		tx_core->page_size = 0;
-> +		tx_core->allocated = 0;
-> +		return page;
-> +	}
-> +
-> +	/* Step 2: can we retrieve a page from the pool for this NUMA node? */
-> +	if (pool->avail) {
-> +		spin_lock_bh(&pool->mutex);
-> +
-> +		/* Must recheck: could have changed before locked. */
-> +		if (pool->avail) {
-> +			pool->avail--;
-> +			if (pool->avail < pool->low_mark)
-> +				pool->low_mark = pool->avail;
-> +			page = pool->pages[pool->avail];
-> +			spin_unlock_bh(&pool->mutex);
-> +			*length = HOMA_TX_PAGE_SIZE;
-> +			return page;
-> +		}
-> +		spin_unlock_bh(&pool->mutex);
-> +	}
-> +
-> +	/* Step 3: can we allocate a big page? */
-> +	page = alloc_pages(GFP_ATOMIC | __GFP_COMP | __GFP_NOWARN |
-> +			   __GFP_NORETRY, HOMA_TX_PAGE_ORDER);
-> +	if (likely(page)) {
-> +		*length = HOMA_TX_PAGE_SIZE;
-> +		return page;
-> +	}
-> +
-> +	/* Step 4: can we allocate a normal page? */
-> +	page = alloc_page(GFP_ATOMIC);
-> +	if (likely(page)) {
-> +		*length = PAGE_SIZE;
-> +		return page;
-> +	}
-> +	return NULL;
-> +}
-> +
-> +/**
-> + * homa_tx_pool_free() - Release one or more fragments previously allocated
-> + * by homa_tx_pool_alloc.
-> + * @homa:        Shared information about the Homa transport.
-> + * @nid:         NUMA node used to allocate the fragments (returned by
-> + *               homa_tx_pool_alloc); used to cache fragments with that
-> + *               node instead of freeing.
-> + * @num_frags:   Number of fragments at *frags.
-> + * @frags:       Pointer to array of fragments to free; must not be used
-> + *               after this function returns.
-> + */
-> +void homa_tx_pool_free(struct homa *homa, int nid, int num_frags,
-> +		       skb_frag_t *frags)
-> +{
-> +	struct homa_tx_pool *pool;
-> +	int i;
-> +
-> +	if (num_frags <= 0)
-> +		return;
-> +
-> +	pool = homa->tx_pools[nid];
-> +	spin_lock_bh(&pool->mutex);
-> +	for (i = 0; i < num_frags; i++) {
-> +		struct page *page = skb_frag_page(&frags[i]);
-> +
-> +		/* Don't save this page for future use unless it is "full
-> +		 * size". Also, if the page doesn't actually live on the
-> +		 * given NUMA node (perhaps that node ran out of space so the
-> +		 * page was allocated on another node) then don't cache it;
-> +		 * hopefully there will be space on the NUMA node available
-> +		 * in the future.
-> +		 */
-> +		if (compound_order(page) == HOMA_TX_PAGE_ORDER &&
-> +		    page_to_nid(page) == nid &&
-> +		    page_ref_count(page) == 1 &&
-> +		    pool->avail < HOMA_TX_POOL_LIMIT) {
-> +			pool->pages[pool->avail] = page;
-> +			pool->avail++;
-> +		} else {
-> +			put_page(page);
-> +		}
-> +	}
-> +	spin_unlock_bh(&pool->mutex);
-> +}
-> +
-> +/**
-> + * homa_tx_pool_gc() - This function is invoked occasionally; its
-> + * job is to gradually release pages from the page pools back to
-> + * Linux, based on sysctl parameters such as tx_page_frees_per_sec.
-> + * It also updates NUMA hints for cores.
-> + * @homa:  Overall information about the Homa transport.
-> + */
-> +void homa_tx_pool_gc(struct homa *homa)
-> +{
-> +	int i, max_low_mark, min_pages, release, release_max;
-> +	struct homa_tx_pool *max_pool;
-> +	u64 now = homa_clock();
-> +
-> +	if (now < homa->tx_page_free_time)
-> +		return;
-> +
-> +	/* Free pages every 0.5 second. */
-> +	homa->tx_page_free_time = now + (500 * homa_clock_khz());
-> +
-> +	/* Make sure we have space in which to collect pages to free. */
-> +	release_max = homa->tx_page_frees_per_sec / 2;
-> +	if (homa->tx_pages_to_free_slots < release_max) {
-> +		struct page **old = homa->tx_pages_to_free;
-> +
-> +		homa->tx_pages_to_free = kmalloc_array(release_max,
-> +						       sizeof(struct page *),
-> +						       GFP_ATOMIC);
-> +		if (homa->tx_pages_to_free) {
-> +			kfree(old);
-> +			homa->tx_pages_to_free_slots = release_max;
-> +		} else {
-> +			/* Couldn't allocate space; reuse existing space
-> +			 * and reduce how many pages we'll free.
-> +			 */
-> +			homa->tx_pages_to_free = old;
-> +			release_max = homa->tx_pages_to_free_slots;
-> +		}
-> +	}
-> +
-> +	/* Find the pool with the largest number of pages that haven't
-> +	 * been used recently.
-> +	 */
-> +	max_low_mark = -1;
-> +	for (i = 0; i <= homa->max_numa; i++) {
-> +		struct homa_tx_pool *pool = homa->tx_pools[i];
-> +
-> +		if (!pool)
+> +	rhashtable_walk_enter(&peertab->route_ht, &iter);
+> +	rhashtable_walk_start(&iter);
+> +	while (1) {
+> +		route =3D rhashtable_walk_next(&iter);
+> +		if (!route)
+> +			break;
+> +		if (IS_ERR(route))
 > +			continue;
-> +		spin_lock_bh(&pool->mutex);
-> +		if (pool->low_mark > max_low_mark) {
-> +			max_low_mark = pool->low_mark;
-> +			max_pool = pool;
-> +		}
-> +		pool->low_mark = pool->avail;
-> +		spin_unlock_bh(&pool->mutex);
+> +		if (route->key.hnet !=3D hnet)
+> +			continue;
+> +		homa_route_remove(route, peertab);
 > +	}
-> +
-> +	/* Collect pages to free (but don't free them until after
-> +	 * releasing the lock, since freeing is expensive).
-> +	 */
-> +	spin_lock_bh(&max_pool->mutex);
-> +	min_pages = (int)((((u64)homa->tx_page_pool_min_kb * 1000) +
-> +			   (HOMA_TX_PAGE_SIZE - 1)) >> HOMA_TX_PAGE_SHIFT);
-> +
-> +	/* Note: may need to adjust max_low_mark to reflect changes made
-> +	 * while lock wasn't held.
-> +	 */
-> +	if (max_low_mark > max_pool->low_mark)
-> +		max_low_mark = max_pool->low_mark;
-> +	release = max_low_mark - min_pages;
-> +	if (release > release_max)
-> +		release = release_max;
-> +	for (i = 0; i < release; i++) {
-> +		max_pool->avail--;
-> +		homa->tx_pages_to_free[i] = max_pool->pages[max_pool->avail];
-> +	}
-> +	max_pool->low_mark = max_pool->avail;
-> +	spin_unlock_bh(&max_pool->mutex);
-> +
-> +	/* Free the pages that were collected. */
-> +	for (i = 0; i < release; i++) {
-> +		struct page *page = homa->tx_pages_to_free[i];
-> +
-> +		put_page(page);
-> +	}
-> +
-> +	/* Check each core to make sure its NUMA node is still correct
-> +	 * (the value will only change in the face of hotplug updates).
-> +	 */
-> +	for_each_possible_cpu(i) {
-> +		struct homa_tx_pool_core *tx_core;
-> +		int nid;
-> +
-> +		nid = homa_tx_pool_mem_nid(i);
-> +		tx_core = &per_cpu(homa_tx_pool_core, i);
-> +		if (READ_ONCE(tx_core->nid) != nid)
-> +			WRITE_ONCE(tx_core->nid, nid);
-> +	}
-> +}
-> +
-> +/**
-> + * homa_copy_to_frags() - Copy a block of data into an array of fragments.
-> + * @filler:    Describes the current position in the array of fragments;
-> + *             will be updated to reflect the copied data.
-> + * @src:       Copy bytes from here into the fragments.
-> + * @num_bytes: Number of bytes to copy.
-> + * Return:     0 for success; -EINVAL if there isn't enough room in the
-> + *             fragments for the new bytes.
-> + */
-> +int homa_copy_to_frags(struct homa_frag_filler *filler, void *src,
-> +		       int num_bytes)
-> +{
-> +	int p_off, copied, p_len;
-> +	int bytes_this_frag;
-> +	struct page *p;
-> +	u8 *src_cur;
-> +
-> +	src_cur = src;
-> +	while (num_bytes > 0) {
-> +		if (filler->offset >= skb_frag_size(filler->frag)) {
-> +			filler->frag++;
-> +			filler->num_frags--;
-> +			if (filler->num_frags <= 0)
-> +				return -EINVAL;
-> +			filler->offset = 0;
-> +		}
-> +		bytes_this_frag = min(num_bytes,
+> +	rhashtable_walk_stop(&iter);
+> +	rhashtable_walk_exit(&iter);
+> +	WARN(hnet->num_routes !=3D 0, "%s ended up with hnet->num_routes %d",
 
 [Severity: Medium]
-net: homa: min() signedness build error in fragment copy helpers
+net: homa: unconditional route_ht walk and rcu_barrier() on netns exit
 
-Consequence and blast radius: Compile-time BUILD_BUG_ON_MSG failure breaks building net/homa/homa_tx_pool.c under compilers/configurations where __builtin_constant_p() does not fold range analysis from while (num_bytes > 0), notably Clang (a standard supported Linux kernel compiler). Actor, privilege, and threat-model boundary: Build-time defect only (no security boundary crossed). Likelihood and preconditions: Deterministically fails standard Clang and non-VRP kernel builds, warranting Medium severity as a concrete compile-time breakage on supported toolchains.
+Consequence and blast radius: Contained multi-instance teardown performance a=
+nd latency degradation on every network namespace exit, turning teardown of N=
+ namespaces (for example during container churn) into N serialized full-table=
+ linear bucket walks plus N global all-CPU rcu_barrier() stalls (typically te=
+ns of milliseconds each), even for namespaces that never opened a Homa socket=
+. Actor, privilege, and kernel threat-model boundary: Normal container or net=
+work namespace lifecycle operations on any host where Homa is loaded or built=
+ in (regular performance/scalability bug, not a security vulnerability). Like=
+lihood and preconditions: Deterministically hit on every single netns exit be=
+cause homa_net_ops (net/homa/homa_plumbing.c:17-22 in the complete series) re=
+gisters a per-namespace .exit =3D homa_net_exit callback (rather than .exit_b=
+atch) which calls homa_net_destroy() -> homa_peer_free_net(). Code proof: (1)=
+ homa_peer_free_net() (net/homa/homa_peer.c:87-100) unconditionally walks the=
+ entire global peertab->route_ht without checking hnet->num_routes =3D=3D 0. =
+Because route_ht_params sets nelem_hint =3D 10000 without automatic_shrinking=
+, tbl->size is at least roundup_pow_of_two(10000 * 4 / 3) =3D 16384 buckets (=
+and permanently larger after any spike), and __rhashtable_walk_find_next() li=
+nearly scans every empty bucket and every route belonging to other namespaces=
+. (2) Line 107 unconditionally executes rcu_barrier() for every exiting netns=
+ solely because homa_route_free() (line 325) and homa_peer_unlink() (net/homa=
+/homa_peer.h:423) dereference route->key.hnet->homa->peertab to reach the sin=
+gle global peertab. Storing peertab directly in struct homa_route eliminates =
+the hnet UAF dependency in homa_route_free() (removing the per-netns rcu_barr=
+ier()), and skipping the walk when hnet->num_routes =3D=3D 0 (or batching via=
+ .exit_batch) avoids scanning all global buckets for unused namespaces.
 
-1. Both homa_copy_to_frags() (net/homa/homa_tx_pool.c:520-522) and homa_copy_iter_to_frags() (net/homa/homa_tx_pool.c:564-566) call min(num_bytes, skb_frag_size(filler->frag) - filler->offset).
-2. num_bytes is a non-constant runtime parameter of signed type int, whereas skb_frag_size() returns unsigned int (include/linux/skbuff.h:380), making skb_frag_size(filler->frag) - filler->offset an unsigned int expression.
-3. In include/linux/minmax.h:49-95, min() expands to __careful_cmp_once(), which checks BUILD_BUG_ON_MSG(!__types_ok(ux, uy), ...). For signed int ux, __sign_use(ux) evaluates to 2 + statically_true((long long)(ux) >= 0); for 32-bit unsigned int uy, __sign_use(uy) evaluates to 1. Thus __types_ok(ux, uy) requires __builtin_constant_p((long long)(ux) >= 0) to be true.
-4. Because ux is a runtime loop variable, Clang and non-VRP builds evaluate statically_true((long long)(ux) >= 0) to 0, causing __types_ok(ux, uy) == 0 and triggering the compile-time min(...) signedness error. Using umin(), min_t(int, ...), or matching unsigned int types fixes the build.
+[Severity: High]
+net: homa: use-after-free of homa_net in homa_peer_free_net() vs GC
 
-> +				      skb_frag_size(filler->frag) -
-> +				      filler->offset);
-> +		skb_frag_foreach_page(filler->frag,
-> +				      skb_frag_off(filler->frag) +
-> +				      filler->offset, bytes_this_frag, p,
-> +				      p_off, p_len, copied) {
-> +			u8 *vaddr = kmap_local_page(p);
+Consequence and blast radius: kernel heap write use-after-free (route->key.hn=
+et->num_routes-- in homa_route_remove()), kernel heap read/spinlock use-after=
+-free (spin_lock_bh(&route->key.hnet->homa->peertab->lock) in homa_route_free=
+()), and a spurious WARN(hnet->num_routes !=3D 0), leading to kernel oops/pan=
+ic or heap corruption. Actor and threat model: reachable during routine conta=
+iner/network-namespace teardown and by unprivileged local users on CONFIG_USE=
+R_NS kernels via unshare(CLONE_NEWUSER | CLONE_NEWNET) while creating Homa so=
+ckets that push global peertab->num_routes above peertab->gc_threshold (defau=
+lt 5000). Likelihood and preconditions: requires racing cleanup_net() against=
+ the 1 ms homa_timer thread inside the window between rhashtable_remove_fast(=
+) and homa_route_release()/hnet->num_routes-- under spin_lock_bh(&peertab->lo=
+ck) (preemptible on PREEMPT_RT or via IRQ/vCPU preemption on virtualized host=
+s).
+
+1. struct homa_peertab is shared globally across all network namespaces, so h=
+oma_timer_main() -> homa_timer() -> homa_route_gc(homa->peertab) runs concurr=
+ently with individual network namespace teardown in cleanup_net() -> homa_net=
+_exit() -> homa_net_destroy() -> homa_peer_free_net(hnet).
+2. Suppose hnet owns a cached route R with refs =3D=3D 1 and hnet->num_routes=
+ =3D=3D 1. On CPU 1, homa_route_gc() selects R and calls homa_route_remove(R,=
+ peertab), which takes spin_lock_bh(&peertab->lock) and calls rhashtable_remo=
+ve_fast(&peertab->route_ht, &R->ht_linkage, route_ht_params), unlinking R fro=
+m route_ht and returning 0.
+3. Before CPU 1 executes homa_route_release(R) (line 446, which calls call_rc=
+u(&R->rcu_head, homa_route_free)) and R->key.hnet->num_routes-- (line 448), C=
+PU 2 enters homa_peer_free_net(hnet). Because R is already unlinked from rout=
+e_ht, CPU 2's rhashtable walk skips R and never acquires peertab->lock.
+4. CPU 2 hits WARN(hnet->num_routes !=3D 0, ...) at line 101 and calls rcu_ba=
+rrier() at line 107. Because rcu_barrier() only waits for already-queued call=
+_rcu() callbacks and CPU 1 has not queued R's callback yet, rcu_barrier() can=
+ return immediately.
+5. homa_peer_free_net(hnet) returns to cleanup_net(), where ops_free_list() (=
+net/core/net_namespace.c:216) calls kfree(net_generic(net, *ops->id)), immedi=
+ately freeing hnet.
+6. CPU 1 then executes homa_route_release(R) (queuing homa_route_free) and R-=
+>key.hnet->num_routes-- (write UAF on freed hnet), and later homa_route_free(=
+) dereferences R->key.hnet->homa->peertab->lock (read UAF / crash).
+7. budget: acquires=3D[route_ht table ref in homa_route_get; rcu_read_lock in=
+ homa_route_gc], releases=3D[rhashtable_remove_fast unlinks R in homa_route_r=
+emove before call_rcu; homa_peer_free_net calls rcu_barrier without acquiring=
+ peertab->lock; ops_free_list calls kfree(hnet)], refs_live_at_free=3D0 on hn=
+et, free_reachable_without_pin=3Dyes (homa_route_remove writes hnet->num_rout=
+es-- and homa_route_free reads hnet->homa->peertab->lock after kfree(hnet)); =
+logical_free=3Dstorage-free, use=3Dwrite.
+8. Acquiring and releasing peertab->lock in homa_peer_free_net() after the rh=
+ashtable walk (before checking hnet->num_routes and calling rcu_barrier()) se=
+rializes with any in-flight homa_route_remove() so hnet->num_routes-- and cal=
+l_rcu() complete before rcu_barrier() runs; updating route->key.hnet->num_rou=
+tes before homa_route_release(route) also avoids accessing route after droppi=
+ng its table reference.
+
+> +	     __func__, hnet->num_routes);
 > +
-> +			memcpy(vaddr + p_off, src_cur, p_len);
-> +			kunmap_local(vaddr);
-> +			src_cur += p_len;
+> +	/* homa_route_free uses hnet, which will be freed as soon as we
+> +	 * return, so wait for the callbacks queued above.
+> +	 */
+> +	rcu_barrier();
+> +}
+> +
+> +/**
+> + * homa_route_delete_fn() - This function is invoked for each entry in
+> + * the route_ht hash table by the rhashtable code when the table is being
+> + * deleted. It frees its argument.
+> + * @object:     homa_route to free.
+> + * @arg:        The homa_peertab containing the route.
+> + */
+> +void homa_route_delete_fn(void *object, void *arg)
+> +{
+> +	struct homa_peertab *peertab =3D arg;
+> +	struct homa_route *route =3D object;
+> +
+> +	/* Must unlink from the peer here (peertab is going away so
+> +	 * it won't be safe to do it later, if the reference count doesn't
+> +	 * drop to zero here).
+> +	 */
+> +	spin_lock_bh(&peertab->lock);
+> +	homa_peer_unlink(route);
+> +	spin_unlock_bh(&peertab->lock);
+> +	homa_route_release(route);
+> +}
+> +
+> +/**
+> + * homa_peer_free_peertab() - Destructor for homa_peertabs.
+> + * @peertab:  The table to destroy. Caller must ensure that it will never
+> + *            be accessed again.
+> + */
+> +void homa_peer_free_peertab(struct homa_peertab *peertab)
+> +{
+> +	if (peertab->route_ht_valid) {
+> +		rhashtable_walk_exit(&peertab->route_ht_iter);
+> +		rhashtable_free_and_destroy(&peertab->route_ht,
+> +					    homa_route_delete_fn,
+> +					    peertab);
+> +		rcu_barrier();
+> +		rhashtable_destroy(&peertab->peer_ht);
+> +		peertab->route_ht_valid =3D false;
+> +	}
+> +	kfree(peertab);
+> +}
+> +
+> +/**
+> + * homa_peer_alloc() - Allocate and initialize a new homa_peer object.
+> + * @hsk:        Socket for which the peer will be used.
+> + * @addr:       Address of the desired host: IPv4 addresses are represented
+> + *              as IPv4-mapped IPv6 addresses.
+> + * Return:      The peer associated with @addr, or a negative errno if an
+> + *              error occurred. On a successful return the reference count
+> + *              will be incremented for the returned peer. Sets hsk->error=
+_msg
+> + *              on errors.
+> + */
+> +struct homa_peer *homa_peer_alloc(struct homa_sock *hsk,
+> +				  const struct in6_addr *addr)
+> +{
+> +	struct homa_peer *peer;
+> +
+> +	peer =3D homa_sock_kzalloc(hsk, sizeof(*peer));
+> +	if (!peer) {
+> +		homa_sock_set_msg(hsk, "couldn't allocate memory for homa_peer");
+> +		return (struct homa_peer *)ERR_PTR(-ENOMEM);
+> +	}
+> +	peer->ht_key.addr =3D *addr;
+> +	peer->ht_key.hnet =3D hsk->hnet;
+> +	refcount_set(&peer->refs, 1);
+> +
+> +	return peer;
+> +}
+> +
+> +/**
+> + * homa_peer_free() - Release any resources in a peer and free the homa_pe=
+er
+> + * struct.
+> + * @peer:   Peer to free. The @refs field must be zero (this also implies
+> + *          for example, that the peer is not on any lists and
+> + *          peer->grantable_rpcs is empty).
+> + */
+> +void homa_peer_free(struct homa_peer *peer)
+> +{
+> +	kfree(peer);
+> +}
+> +
+> +/**
+> + * homa_peer_get() - Returns the peer associated with a given host; creates
+> + * a new homa_peer if one doesn't already exist.
+> + * @hsk:        Socket where the peer will be used.
+> + * @addr:       Address of the desired host: IPv4 addresses are represented
+> + *              as IPv4-mapped IPv6 addresses.
+> + *
+> + * Return:      The peer associated with @addr, or a negative errno if an
+> + *              error occurred. On a successful return the reference count
+> + *              will be incremented for the returned peer. The caller must
+> + *              eventually call homa_peer_release to release the reference.
+> + */
+> +struct homa_peer *homa_peer_get(struct homa_sock *hsk,
+> +				const struct in6_addr *addr)
+> +	__must_hold(hsk->homa->peertab->lock)
+> +{
+> +	struct homa_peertab *peertab =3D hsk->homa->peertab;
+> +	struct homa_peer_key key;
+> +	struct homa_peer *peer;
+> +	int status;
+> +
+> +	key.addr =3D *addr;
+> +	key.hnet =3D hsk->hnet;
+> +
+> +	/* Fast path: use existing entry if it exists. */
+> +	peer =3D rhashtable_lookup_fast(&peertab->peer_ht, &key, peer_ht_params);
+> +	if (peer) {
+> +		refcount_inc(&peer->refs);
+> +		return peer;
+> +	}
+> +
+> +	/* No existing entry, so we have to create a new one. */
+> +	peer =3D homa_peer_alloc(hsk, addr);
+> +	if (IS_ERR(peer))
+> +		return peer;
+> +	status =3D rhashtable_lookup_insert_fast(&peertab->peer_ht,
+> +					       &peer->ht_linkage,
+> +					       peer_ht_params);
+> +	if (status !=3D 0) {
+> +		homa_sock_set_msg(hsk, "unexpected error return from rhashtable_lookup_i=
+nsert_fast");
+> +		homa_peer_free(peer);
+> +		return ERR_PTR(status);
+> +	}
+> +	return peer;
+> +}
+> +
+> +/**
+> + * homa_route_alloc() - Allocate and initialize a new homa_route.
+> + * @hsk:       Socket for which the homa_route will be used.
+> + * @key:       Key that will be used for this entry in peertab->route_ht.
+> + *             Contains the destination address and other information need=
+ed
+> + *             to create a flowi and a dst_entry.
+> + * Return:     A new homa_route corresponding to @hsk and @key, or a
+> + *             negative errno if an error occurred. Sets hsk->error_msg on
+> + *             errors. On success, all fields have been initialized except
+> + *             @peer; the route has not been inserted in route_ht and its
+> + *             reference count will be one.
+> + */
+> +struct homa_route *homa_route_alloc(struct homa_sock *hsk,
+> +				    const struct homa_route_key *key)
+> +{
+> +	struct homa_route *route;
+> +	struct dst_entry *dst;
+> +	int err;
+> +
+> +	route =3D homa_sock_kzalloc(hsk, sizeof(*route));
+> +	if (!route) {
+> +		homa_sock_set_msg(hsk, "couldn't allocate memory for homa_route");
+> +		return ERR_PTR(-ENOMEM);
+> +	}
+> +	spin_lock_init(&route->lock);
+> +	refcount_set(&route->refs, 1);
+> +	route->access_jiffies =3D jiffies;
+> +	route->key =3D *key;
+> +
+> +	/* Find a dst_entry to use for this route. */
+> +	if (ipv6_addr_v4mapped(&route->key.daddr)) {
+> +		struct rtable *rt;
+> +
+> +		flowi4_init_output(&route->flow.u.ip4, key->bound_dev_if,
+> +				   key->mark, 0, RT_SCOPE_UNIVERSE,
+> +				   IPPROTO_HOMA, 0,
+> +				   ipv6_to_ipv4(route->key.daddr),
+> +				   ipv6_to_ipv4(route->key.saddr), 0, 0,
+> +				   key->uid);
+> +		route->flow.u.ip4.flowi4_secid =3D key->secid;
+> +		rt =3D ip_route_output_flow(sock_net(&hsk->sock),
+> +					  &route->flow.u.ip4, &hsk->sock);
+> +		if (IS_ERR(rt)) {
+> +			err =3D PTR_ERR(rt);
+> +			goto error;
 > +		}
-> +		filler->offset += bytes_this_frag;
-> +		num_bytes -= bytes_this_frag;
+> +		rcu_assign_pointer(route->dst, &rt->dst);
+> +	} else {
+> +		/* This code is derived from code in tcp_v6_connect. */
+> +		route->flow.u.ip6.flowi6_proto =3D IPPROTO_HOMA;
+> +		route->flow.u.ip6.daddr =3D route->key.daddr;
+> +		route->flow.u.ip6.saddr =3D route->key.saddr;
+> +		route->flow.u.ip6.flowlabel =3D ip6_make_flowinfo(0, 0);
+> +		route->flow.u.ip6.flowi6_oif =3D key->bound_dev_if;
+> +		route->flow.u.ip6.flowi6_mark =3D key->mark;
+> +		route->flow.u.ip6.fl6_dport =3D 0;
+> +		route->flow.u.ip6.fl6_sport =3D 0;
+> +		route->flow.u.ip6.flowi6_uid =3D key->uid;
+> +		route->flow.u.ip6.flowi6_secid =3D key->secid;
+> +		dst =3D ip6_dst_lookup_flow(sock_net(&hsk->sock), &hsk->sock,
+> +					  &route->flow.u.ip6, NULL);
+> +		if (IS_ERR(dst)) {
+> +			err =3D PTR_ERR(dst);
+> +			goto error;
+> +		}
+> +		rcu_assign_pointer(route->dst, dst);
+> +		route->dst_cookie =3D rt6_get_cookie(dst_rt6_info(dst));
+> +	}
+> +	return route;
+> +error:
+> +	homa_sock_set_msg(hsk, "couldn't find route for peer");
+> +	kfree(route);
+> +	return ERR_PTR(err);
+> +}
+> +
+> +/**
+> + * homa_route_free() - Release any resources in a homa_route and
+> + * free the object's memory. May be invoked either as an RCU callback
+> + * or directly (if invoked directly, caller must ensure exclusive
+> + * access to the object, e.g. it was never actually published in
+> + * route_ht).
+> + * @head:     @rcu_head field  in the route to free.
+> + */
+> +void homa_route_free(struct rcu_head *head)
+> +{
+> +	struct homa_route *route;
+> +
+> +	route =3D container_of(head, struct homa_route, rcu_head);
+> +	dst_release(rcu_dereference_protected(route->dst, 1));
+> +	spin_lock_bh(&route->key.hnet->homa->peertab->lock);
+
+[Severity: Low]
+net: homa: homa_route_free() locks peertab even when route->peer is NULL
+
+Consequence and blast radius: breaks homa_route_delete_fn()'s explicit teardo=
+wn handling for routes whose reference count does not reach zero during homa_=
+peer_free_peertab(), causing a use-after-free on freed peertab/hnet (or NULL =
+pointer dereference on homa->peertab after homa_destroy()) when homa_route_fr=
+ee() eventually runs, and exposing any surviving route holder that calls homa=
+_route_xmit() or homa_route_validate() to a NULL pointer dereference on route=
+->peer->addr; also causes an unnecessary peertab->lock acquire/release on the=
+ homa_peer_get() error path in homa_route_get(). Actor and threat model: modu=
+le unload / unit-test teardown path only (privileged unload; no security boun=
+dary crossed). Likelihood and preconditions: in normal module unload (homa_un=
+load()), sockets, protocol handlers, timer_kthread, and pernet namespaces are=
+ quiesced before homa_destroy() -> homa_peer_free_peertab(), so this crash pa=
+th is only reachable if a route reference outlives homa_peer_free_peertab() (=
+the exact edge case homa_route_delete_fn() explicitly tries to handle).
+
+1. In homa_route_delete_fn() (net/homa/homa_peer.c:122-129), the code explici=
+tly unlinks route->peer (setting route->peer =3D NULL under peertab->lock) be=
+fore calling homa_route_release(route), specifically noting that peertab is g=
+oing away so unlinking later would not be safe if the route's reference count=
+ does not drop to zero here.
+2. However, when that remaining reference is later dropped after homa_peer_fr=
+ee_peertab() has freed peertab (and homa_destroy() has set homa->peertab =3D =
+NULL), homa_route_release() queues homa_route_free().
+3. homa_route_free() (net/homa/homa_peer.c:325-327) unconditionally executes =
+spin_lock_bh(&route->key.hnet->homa->peertab->lock) before calling homa_peer_=
+unlink(route), where the if (!route->peer) return guard resides. Dereferencin=
+g route->key.hnet->homa->peertab->lock after peertab (and potentially hnet) h=
+as been freed causes a UAF or NULL dereference.
+4. In addition, clearing route->peer =3D NULL while refs > 0 means any remain=
+ing holder calling homa_route_xmit() (net/homa/homa_peer.h:398) or homa_route=
+_validate() (net/homa/homa_peer.c:478) would dereference route->peer->addr an=
+d crash even though the destination address is stored directly in route->key.=
+daddr.
+5. Guarding the peertab->lock acquisition in homa_route_free() with if (route=
+->peer) avoids touching peertab when route->peer is already NULL (both after =
+homa_route_delete_fn() and on the homa_peer_get() error path in homa_route_ge=
+t()).
+
+> +	homa_peer_unlink(route);
+> +	spin_unlock_bh(&route->key.hnet->homa->peertab->lock);
+> +	kfree(route);
+> +}
+> +
+> +/**
+> + * homa_route_get() - Returns a homa_route object that can be
+> + * used to communicate with a given host over a given socket. Indirectly
+> + * provides access to a homa_peer object for @addr.
+> + * @hsk:        Socket where the peer will be used.
+> + * @addr:       Address of the desired host: IPv4 addresses are represented
+> + *              as IPv4-mapped IPv6 addresses.
+> + *
+> + * Return:      The homa_route associated with @addr, or a negative
+> + *              errno if an error occurred. On a successful return the
+> + *              reference count will be incremented for the returned objec=
+t.
+> + *              The caller must eventually call homa_route_release to
+> + *              release the reference.
+> + */
+> +struct homa_route *homa_route_get(struct homa_sock *hsk,
+> +				  const struct in6_addr *addr)
+> +{
+> +	struct homa_peertab *peertab =3D hsk->homa->peertab;
+> +	struct homa_route *route, *other;
+> +	struct homa_route_key route_key;
+> +	struct homa_peer *peer;
+> +
+> +	/* See if we already have a suitable route cached. */
+> +	rcu_read_lock();
+> +	homa_route_key_init(&route_key, hsk, addr);
+> +	route =3D rhashtable_lookup(&peertab->route_ht, &route_key,
+> +				  route_ht_params);
+> +
+> +	/* Note: if the refcount is zero below we don't have to remove
+> +	 * the entry from the table: the fact that the reference count
+> +	 * is zero means the entry has already been removed from the
+> +	 * table.
+> +	 */
+> +	if (route && refcount_inc_not_zero(&route->refs)) {
+> +		/* Make sure the route is still valid. */
+> +		if (dst_check(rcu_dereference_protected(route->dst, 1),
+> +			      route->dst_cookie)) {
+> +			/* jiffies advances every few ms; an unconditional
+> +			 * store here dirties the line ~1M times/s under load
+> +			 * for no extra freshness.
+> +			 */
+> +			if (READ_ONCE(route->access_jiffies) !=3D jiffies)
+> +				WRITE_ONCE(route->access_jiffies, jiffies);
+> +			rcu_read_unlock();
+> +			return route;
+> +		}
+> +
+> +		/* Drop the reference we just acquired above, then remove
+> +		 * the entry from the table.
+> +		 */
+> +		homa_route_release(route);
+> +		homa_route_remove(route, peertab);
+> +	}
+> +
+> +	/* No existing entry, so we have to create a new one. Switch from
+> +	 * RCU to real locking for this.
+> +	 */
+> +	rcu_read_unlock();
+> +	route =3D homa_route_alloc(hsk, &route_key);
+> +	if (IS_ERR(route))
+> +		return route;
+> +
+> +	spin_lock_bh(&peertab->lock);
+> +	peer =3D homa_peer_get(hsk, addr);
+> +	if (IS_ERR(peer)) {
+> +		spin_unlock_bh(&peertab->lock);
+> +		homa_route_free(&route->rcu_head);
+> +		route =3D ERR_PTR(PTR_ERR(peer));
+> +		return route;
+> +	}
+> +	route->peer =3D peer;
+> +
+> +	/* Insert the new entry in the flow table. It's possible that
+> +	 * someone else already created the entry concurrently.
+> +	 */
+> +	other =3D rhashtable_lookup_get_insert_fast(&peertab->route_ht,
+> +						  &route->ht_linkage,
+> +						  route_ht_params);
+> +	if (IS_ERR(other)) {
+> +		/* Couldn't insert; return the error info. */
+> +		homa_sock_set_msg(hsk, "rhashtable_lookup_get_insert_key failed in homa_=
+route_get");
+> +		spin_unlock_bh(&peertab->lock);
+> +		homa_route_free(&route->rcu_head);
+> +		route =3D other;
+> +	} else if (other) {
+> +		/* Someone else already created the desired object; use that
+> +		 * one instead of ours.
+> +		 */
+> +		refcount_inc(&other->refs);
+> +		spin_unlock_bh(&peertab->lock);
+> +		homa_route_free(&route->rcu_head);
+> +		route =3D other;
+> +		WRITE_ONCE(route->access_jiffies, jiffies);
+> +	} else {
+> +		/* The new object was inserted in the hash table. */
+> +		refcount_inc(&route->refs);
+> +		peertab->num_routes++;
+
+[Severity: Low]
+net: homa: unmarked num_routes updates race with lockless GC readers
+
+Consequence and blast radius: KCSAN data races and potential compiler load/st=
+ore tearing on peertab->num_routes and hnet->num_routes, with negligible func=
+tional impact on standard builds (only heuristic GC threshold checks and a te=
+ardown WARN). Actor and threat model: internal counter synchronization / debu=
+g Kconfig (KCSAN) issue, no security boundary crossed. Likelihood and precond=
+itions: occurs during normal operation whenever homa_route_get() or homa_rout=
+e_remove() updates num_routes concurrently with the 1 ms homa_timer -> homa_r=
+oute_gc() thread.
+
+1. Both net/homa/homa_peer.h:48 and net/homa/homa_impl.h:238 document that pe=
+ertab->num_routes and hnet->num_routes are modified only under peertab->lock =
+and may be read locklessly via READ_ONCE().
+2. However, homa_route_get() (lines 427-428) and homa_route_remove() (lines 4=
+47-448) perform plain peertab->num_routes++/-- and hnet->num_routes++/-- with=
+out WRITE_ONCE(), racing with lockless READ_ONCE() reads in homa_route_gc() (=
+line 501), homa_route_pick_victims() (line 569), and homa_route_prefer_evict(=
+) (lines 610, 611, 617) =E2=80=94 unlike route->num_acks in the same file, wh=
+ich properly uses WRITE_ONCE(). In addition, homa_peer_free_net() (lines 101-=
+102) performs an unmarked unlocked read of hnet->num_routes.
+3. Note on sysctl fields: in the current 15-patch series (verified at series =
+end commit 30d783bb3058), no sysctl table is registered yet and homa_peer_upd=
+ate_sysctl_deps() is only called during homa_peer_alloc_peertab() before publ=
+ication, so the sysctl fields (gc_threshold, net_max, idle_jiffies_min, idle_=
+jiffies_max) do not currently race at runtime. However, once sysctl handlers =
+call homa_peer_update_sysctl_deps() at runtime, in-place clamping and plain s=
+tores there (lines 692-698) plus repeated plain loads of peertab->net_max in =
+homa_route_prefer_evict() (lines 610, 611, 617) will also need WRITE_ONCE()/R=
+EAD_ONCE() and single-snapshot reads to avoid KCSAN races, transient negative=
+ values, and inconsistent comparator results.
+
+> +		route_key.hnet->num_routes++;
+> +		spin_unlock_bh(&peertab->lock);
+> +	}
+> +	return route;
+> +}
+> +
+> +/**
+> + * homa_route_remove() - Remove a route entry from its hash table.
+> + * @route:     Route to remove (if for some reason this route is no longer
+> + *             in @peertab than this function does nothing).
+> + * @peertab:   Contains the table from which to remove route. Must not
+> + *             be locked by caller.
+> + */
+> +void homa_route_remove(struct homa_route *route, struct homa_peertab *peer=
+tab)
+> +{
+> +	spin_lock_bh(&peertab->lock);
+> +	if (rhashtable_remove_fast(&peertab->route_ht, &route->ht_linkage,
+> +				   route_ht_params) =3D=3D 0) {
+> +		homa_route_release(route);
+> +		peertab->num_routes--;
+> +		route->key.hnet->num_routes--;
+> +	}
+> +	spin_unlock_bh(&peertab->lock);
+> +}
+> +
+> +/**
+> + * homa_route_validate() - Check to be sure that the information in the
+> + * route for an RPC is still valid; if not, try to allocate a new route
+> + * for the RPC.
+> + * @rpc:    RPC whose routing information should be checked.
+> + * Return:  Zero for success, or a negative errno if the route was invalid
+> + *          and no new route could be created.
+> + */
+> +int homa_route_validate(struct homa_rpc *rpc)
+> +	__must_hold(rpc->bucket->lock)
+> +{
+> +	struct homa_route *route, *old;
+> +	struct dst_entry *dst;
+> +
+> +	old =3D rpc->route;
+> +	rcu_read_lock();
+> +	dst =3D rcu_dereference_protected(old->dst, 1);
+> +	rcu_read_unlock();
+> +	if (!dst_check(dst, rpc->route->dst_cookie)) {
+> +		struct homa_peertab *peertab =3D rpc->hsk->homa->peertab;
+> +
+> +		/* Existing route is no longer valid; remove it from
+> +		 * the hash table and try to create a new one.
+> +		 */
+> +		homa_route_remove(old, peertab);
+> +		route =3D homa_route_get(rpc->hsk, &rpc->route->peer->addr);
+> +		if (IS_ERR(route))
+> +			return PTR_ERR(route);
+> +		old =3D xchg(&rpc->route, route);
+> +		homa_route_release(old);
 > +	}
 > +	return 0;
 > +}
 > +
 > +/**
-> + * homa_copy_iter_to_frags() - Copy data from an iterator (presumably
-> + * referring to user-space data) into an array of fragments.
-> + * @filler:    Describes the current position in the array of fragments;
-> + *             will be updated to reflect the copied data.
-> + * @iter:      Copy bytes from here into the fragments.
-> + * @num_bytes: Number of bytesto copy.
-> + * Return:     0 for success; -EINVAL if there isn't enough room in the
-> + *             fragments for the new bytes.
+> + * homa_route_gc() - This function is invoked by Homa at regular intervals;
+> + * its job is to ensure that the number of routes stays within limits. If
+> + * the number grows too large, it selectively deletes routes (and peers)
+> + * to get back under the limit.
+> + * @peertab:   Structure to garbage-collect.
 > + */
-> +int homa_copy_iter_to_frags(struct homa_frag_filler *filler,
-> +			    struct iov_iter *iter, int num_bytes)
+> +void homa_route_gc(struct homa_peertab *peertab)
 > +{
-> +	int p_off, copied, p_len;
-> +	int bytes_this_frag;
-> +	struct page *p;
+> +#define EVICT_BATCH_SIZE 5
+> +	struct homa_route *victims[EVICT_BATCH_SIZE];
+> +	int num_victims;
+> +	int i;
 > +
-> +	while (num_bytes > 0) {
-> +		if (filler->offset >= skb_frag_size(filler->frag)) {
-> +			filler->frag++;
-> +			filler->num_frags--;
-> +			if (filler->num_frags <= 0)
-> +				return -EINVAL;
-> +			filler->offset = 0;
-> +		}
-> +		bytes_this_frag = min(num_bytes,
-> +				      skb_frag_size(filler->frag) -
-> +				      filler->offset);
-> +		skb_frag_foreach_page(filler->frag,
-> +				      skb_frag_off(filler->frag) +
-> +				      filler->offset, bytes_this_frag, p,
-> +				      p_off, p_len, copied) {
-> +			int result;
-> +			u8 *vaddr = kmap_local_page(p);
+> +	if (READ_ONCE(peertab->num_routes) < peertab->gc_threshold)
+> +		return;
 > +
-> +			result = copy_from_iter(vaddr + p_off, p_len, iter);
-> +			kunmap_local(vaddr);
-> +			if (result != p_len)
-> +				return -EFAULT;
+> +	/* Keeps victims from being freed before they are removed (the
+> +	 * walk's RCU read lock ends in homa_route_pick_victims).
+> +	 */
+> +	rcu_read_lock();
+> +	num_victims =3D homa_route_pick_victims(peertab, victims,
+> +					      EVICT_BATCH_SIZE);
+> +	for (i =3D 0; i < num_victims; i++)
+> +		homa_route_remove(victims[i], peertab);
+> +	rcu_read_unlock();
+> +}
+> +
+> +/**
+> + * homa_route_pick_victims() - Select a few routes that can be freed.
+> + * @peertab:      Choose routes that are stored here.
+> + * @victims:      Return addresses of victims here.
+> + * @max_victims:  Limit on how many victims to choose (and size of @victims
+> + *                array).
+> + * Return:        The number of routes stored in @victims; may be zero.
+> + */
+> +int homa_route_pick_victims(struct homa_peertab *peertab,
+> +			    struct homa_route *victims[], int max_victims)
+> +{
+> +	unsigned long access_jiffies;
+> +	struct homa_route *route;
+> +	int num_victims =3D 0;
+> +	int to_scan;
+> +	int i;
+> +
+> +	/* Scan 2 routes for every potential victim and keep the "best"
+> +	 * routes for removal.
+> +	 */
+> +	rhashtable_walk_start(&peertab->route_ht_iter);
+> +	for (to_scan =3D 2 * max_victims; to_scan > 0; to_scan--) {
+> +		route =3D rhashtable_walk_next(&peertab->route_ht_iter);
+> +		if (!route) {
+> +			/* Reached the end of the table; restart at
+> +			 * the beginning.
+> +			 */
+> +			rhashtable_walk_stop(&peertab->route_ht_iter);
+> +			rhashtable_walk_exit(&peertab->route_ht_iter);
+> +			rhashtable_walk_enter(&peertab->route_ht,
+> +					      &peertab->route_ht_iter);
+> +			rhashtable_walk_start(&peertab->route_ht_iter);
+> +			route =3D rhashtable_walk_next(&peertab->route_ht_iter);
+> +			if (!route)
+> +				break;
 > +		}
-> +		filler->offset += bytes_this_frag;
-> +		num_bytes -= bytes_this_frag;
+> +		if (IS_ERR(route)) {
+> +			/* rhashtable decided to restart the search at the
+> +			 * beginning.
+> +			 */
+> +			route =3D rhashtable_walk_next(&peertab->route_ht_iter);
+> +			if (!route || IS_ERR(route))
+> +				break;
+> +		}
+> +
+> +		/* Has this route been idle long enough to be candidate for
+> +		 * eviction?
+> +		 */
+> +		access_jiffies =3D READ_ONCE(route->access_jiffies);
+> +		if (time_before(jiffies, access_jiffies +
+> +				peertab->idle_jiffies_min))
+> +			continue;
+> +		if (time_before(jiffies, access_jiffies +
+> +				peertab->idle_jiffies_max) &&
+> +		    READ_ONCE(route->key.hnet->num_routes) <=3D peertab->net_max)
+> +			continue;
+> +
+> +		/* Sort the candidate into the existing list of victims. */
+> +		for (i =3D 0; i < num_victims; i++) {
+> +			if (route =3D=3D victims[i]) {
+> +				/* This can happen if there aren't very many
+> +				 * routes and we wrapped around in the hash
+> +				 * table.
+> +				 */
+> +				route =3D NULL;
+> +				break;
+> +			}
+> +			if (homa_route_prefer_evict(peertab, route, victims[i]))
+> +				swap(route, victims[i]);
+> +		}
+> +
+> +		if (num_victims < max_victims && route) {
+> +			victims[num_victims] =3D route;
+> +			num_victims++;
+> +		}
 > +	}
-> +	return 0;
+> +	rhashtable_walk_stop(&peertab->route_ht_iter);
+> +	return num_victims;
+> +}
+> +
+> +/**
+> + * homa_route_prefer_evict() - Given two routes, determine which one is
+> + * a better candidate for eviction.
+> + * @peertab:    Overall information used to manage routes.
+> + * @route1:     First route.
+> + * @route2:     Second route.
+> + * Return:      True if @route1 is a better candidate for eviction than @r=
+oute2.
+> + */
+> +int homa_route_prefer_evict(struct homa_peertab *peertab,
+> +			    struct homa_route *route1,
+> +			    struct homa_route *route2)
+> +{
+> +	/* Prefer a route whose homa_net is over its limit; if both are either
+> +	 * over or under, then prefer the route with the longest idle time.
+> +	 */
+> +	if (READ_ONCE(route1->key.hnet->num_routes) > peertab->net_max) {
+> +		if (READ_ONCE(route2->key.hnet->num_routes) <=3D peertab->net_max)
+> +			return true;
+> +		else
+> +			return time_before(READ_ONCE(route1->access_jiffies),
+> +					   READ_ONCE(route2->access_jiffies));
+> +	}
+> +	if (READ_ONCE(route2->key.hnet->num_routes) > peertab->net_max)
+> +		return false;
+> +	else
+> +		return time_before(READ_ONCE(route1->access_jiffies),
+> +				   READ_ONCE(route2->access_jiffies));
+> +}
+> +
+> +/**
+> + * homa_route_add_ack() - Add a given RPC to the list of unacked
+> + * RPCs for its route. Once this method has been invoked, it's safe
+> + * to delete the RPC, since it will eventually be acked to the server.
+> + * @rpc:    Client RPC that has now completed. Must be locked by caller.
+> + */
+> +void homa_route_add_ack(struct homa_rpc *rpc)
+> +	__must_hold(rpc->bucket->lock)
+> +{
+> +	struct homa_route *route =3D rpc->route;
+> +	struct homa_ack_hdr ack;
+> +
+> +	homa_route_lock(route);
+> +	if (route->num_acks < HOMA_MAX_ACKS_PER_PKT) {
+> +		route->acks[route->num_acks].client_id =3D cpu_to_be64(rpc->id);
+> +		route->acks[route->num_acks].server_port =3D htons(rpc->dport);
+> +		WRITE_ONCE(route->num_acks, route->num_acks + 1);
+> +		homa_route_unlock(route);
+> +		return;
+> +	}
+> +
+> +	/* The route has filled up; send an ACK message to empty it. The
+> +	 * RPC in the message header will also be considered ACKed.
+> +	 */
+> +	memcpy(ack.acks, route->acks, sizeof(route->acks));
+> +	ack.num_acks =3D htons(route->num_acks);
+> +	WRITE_ONCE(route->num_acks, 0);
+> +	homa_route_unlock(route);
+> +	homa_xmit_control(ACK, &ack, sizeof(ack), rpc);
+> +}
+> +
+> +/**
+> + * homa_route_get_acks() - Copy acks out of a route, and remove them from =
+the
+> + * route.
+> + * @route:   Route to check for possible unacked RPCs.
+> + * @count:   Maximum number of acks to return.
+> + * @dst:     The acks are copied to this location.
+> + *
+> + * Return:   The number of acks extracted from the route (<=3D count).
+> + */
+> +int homa_route_get_acks(struct homa_route *route, int count,
+> +			struct homa_ack *dst)
+> +{
+> +	/* Don't waste time acquiring the lock if there are no ids available. */
+> +	if (READ_ONCE(route->num_acks) =3D=3D 0)
+> +		return 0;
+> +
+> +	homa_route_lock(route);
+> +
+> +	if (count > route->num_acks)
+> +		count =3D route->num_acks;
+> +	memcpy(dst, &route->acks[route->num_acks - count],
+> +	       count * sizeof(route->acks[0]));
+> +	WRITE_ONCE(route->num_acks, route->num_acks - count);
+> +
+> +	homa_route_unlock(route);
+> +	return count;
+> +}
+> +
+> +/**
+> + * homa_peer_update_sysctl_deps() - Update any peertab fields that depend
+> + * on values set by sysctl. This function is invoked anytime a peer sysctl
+> + * value is updated.
+> + * @peertab:   Struct to update.
+> + */
+> +void homa_peer_update_sysctl_deps(struct homa_peertab *peertab)
+> +{
+> +	/* Clamp values to appropriate ranges to avoid errors. */
+> +	peertab->gc_threshold =3D max(peertab->gc_threshold, 0);
+> +	peertab->net_max =3D max(peertab->net_max, 0);
+> +	peertab->idle_secs_min =3D clamp(peertab->idle_secs_min, 0, INT_MAX / HZ);
+> +	peertab->idle_secs_max =3D clamp(peertab->idle_secs_max, 0, INT_MAX / HZ);
+> +
+> +	peertab->idle_jiffies_min =3D peertab->idle_secs_min * HZ;
+> +	peertab->idle_jiffies_max =3D peertab->idle_secs_max * HZ;
 > +}
 
 [Severity: Low]
-net: homa: frag_page_set() duplicates skb_frag_fill_page_desc()
+net: homa: homa_route_pick_victims() can insert duplicate victims
 
-Consequence and blast radius: Maintainability and API layering defect with no immediate runtime failure; open-coding direct writes to frag->netmem and frag->offset risks breakage as netmem/skb_frag_t internals evolve. Actor, privilege, and threat-model boundary: None (code maintainability / API contract issue). Likelihood and preconditions: Always present in the patch, matching Low severity for concrete minor technical/maintainability defects violating general maintainer guidance against duplicating existing helpers and reaching into internal struct fields.
+Consequence and blast radius: minor algorithmic logic defect in GC victim sel=
+ection that can place duplicate homa_route pointers in victims[], wasting a v=
+ictim slot / displacing a distinct candidate for one GC batch and invoking a =
+redundant no-op homa_route_remove() call (no crash, UAF, or misaccounting bec=
+ause homa_route_gc() holds rcu_read_lock() across all removals and rhashtable=
+_remove_fast() returns -ENOENT on the second removal). Actor and threat model=
+: internal GC timer path only, no security boundary crossed. Likelihood and p=
+reconditions: occurs when the rhashtable walk wraps around or restarts after =
+a resize and a concurrent lookup or removal changes homa_route_prefer_evict()=
+ ordering between two already-selected victims.
 
-1. net/homa/homa_tx_pool.c:16-19 defines a local helper frag_page_set() that assigns frag->netmem = page_to_netmem(page) directly, and __homa_tx_pool_alloc_frag() follows it at lines 254-256 and 271-273 with direct writes to frag->offset and skb_frag_size_set().
-2. include/linux/skbuff.h:2562-2567 already provides skb_frag_fill_page_desc(skb_frag_t *frag, struct page *page, int off, int size), which performs the exact same initialization through skb_frag_fill_netmem_desc().
-3. Reusing skb_frag_fill_page_desc() removes the redundant local helper and avoids reaching directly into internal skb_frag_t fields.
+1. In homa_route_pick_victims() (net/homa/homa_peer.c:573-589), the duplicate=
+ check (if (route =3D=3D victims[i])) is interleaved inside the same loop tha=
+t performs insertion-sort swaps via homa_route_prefer_evict().
+2. homa_route_prefer_evict() reads route->access_jiffies and route->key.hnet-=
+>num_routes locklessly with READ_ONCE(), and both fields are concurrently upd=
+ated on other CPUs by homa_route_get() and homa_route_remove().
+3. Suppose victims[] holds [A, B] (num_victims =3D=3D 2), where A was initial=
+ly preferred over B, and another CPU updates A->access_jiffies =3D jiffies (o=
+r changes hnet->num_routes across peertab->net_max) so B is now preferred ove=
+r A.
+4. If the rhashtable walk wraps around (lines 538-550) or restarts after a re=
+size (lines 551-558) and yields route =3D B again: at i =3D 0, route (B) !=3D=
+ victims[0] (A), homa_route_prefer_evict(peertab, B, A) returns true, and swa=
+p(route, victims[0]) sets victims[0] =3D B and route =3D A. At i =3D 1, route=
+ (A) !=3D victims[1] (B), so the duplicate check misses B completely and homa=
+_route_prefer_evict(peertab, A, B) returns false.
+5. After the loop, route is still non-NULL (A), so lines 586-589 append A to =
+victims[2], producing victims[] =3D [B, B, A] (or displacing a distinct tail =
+victim if num_victims =3D=3D max_victims).
+6. Checking whether route already exists in victims[0..num_victims-1] in a se=
+parate pass before the swap loop prevents duplicates unconditionally.
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215214635.67984-1-ouster%40cs.stanford.edu
+--=20
+Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patchset/=
+20261215214635.67984-1-ouster%40cs.stanford.edu
