@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797523846;
-	b=e1XJlkTbAWQ2wXLJD6+lkQs2yBXU2RpiT625phXbhuYBgQkvuwrxGuCF/jZ5C6sKZ+er
-	 moRxPy0+WpDOVjTSq9s2WGaAUKCpFw8wKQZGls63nFJww6m2slsy9fMcbvxA+6W3+l7tg
-	 4arZjTiT+QfS83Y8Bhz0lLb9XbtYl0Wef08W+57ob2emChEoV2fScfo7BjrivMh6qOxNa
-	 /rr73AIUitxUz2vgpVEqBoLLdboYc2U7g8Je98Iz3sdj3BxCJcB3pHbEUnCz3uDBF8MUs
-	 LMdlU45ZSAAR7abd0L6h6p3U4zBlPkwj07YFRePKBUboiT0ChBq1PcRzwPlmTg7J0wQ==
+	b=AeNskRDPrFCm7CndOZigUxdraMy6zqeB40hUgy3xLT8KMZ2aAJBr7bbV6vZT6d9Rigzd
+	 IcDLnLFpnMIpFBXHf+FR1OJQBPn3es/I8KZQLTXJF5FsiDO1oaaSYWPFfJF/BkZPhxe5Q
+	 uZqcCuBAT6c1Hd5A5P1JGoV0IN8KuaKW8sig7iX1d84mE5BU4RJsjCn22j386Fk44hjbI
+	 8D3Zd+qTiq8Ndmra03cU3tFzGv9EEeFF7dpjE8g7inCs7jKtbXRGAzsNivwDZSKdpgO1N
+	 Ygr1Ekk0afxCdWEQAgAEGwo7HIgmqLOEwIUB+m8DHMXOcpRwfGFCcfH6U4i9Xez3KHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797523846;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=tZKD1g8pIkPvmFRfu/k0yhQOI68cJi+Hi7g5Su75ieI=;
-	b=Zl0AQ9ObkC5tcpkeNLJQRLr/kZCobnAp5kmizI/ksgq71N2rGbrIu9xJzvNHF7tPNzsi
-	 GrMZxeHeZj4h6eFJ+dzV+L6gKgwWlf5PYZoFp81cqQWYox62Qllr0L91ljF98EA28HysA
-	 ECkLFdz9sfF8S4ZJlgvmxCjFjbEUvvH7iTL3u5zwH8OnvwR+B/ojIbuxgvKBkNyQgrPFT
-	 AsecVyZ1cRoQCfCiDmBbUDzVDJGAcGdzN71WNITm6kXLhgVi4Ka2jru02D5ZeNJDJkYvB
-	 VREGTVasSBI/h99JQ5swZ60OcAi2BaepE7+DuKUqznP0TtW9q9j9j520+MUNYtGQucA==
+	bh=aRIrqPUXjc83iNUKSYywr6EHl0ytmPqv5yMgBJW2taE=;
+	b=tM86sZauaWKRpf1cBny5B6RxLDxnOfdKrmSHqBQYtvCSHJ4yOa7Sq6FmII42N5B3MWq2
+	 dd7zvyQTnqALR6c8wW/WZ3Ps+NdfxpFqhPr8XcONPfMtG0+xvk4GXOclpnAjjfZhrWnK5
+	 U1SNvpJThACFSQRTGQu4sQRDPWrsrjBxSLihIZy1P0huvXqYS7fFTAIuK8zx73sGHne/m
+	 YZHmQopx/NsYYloymZLP9pUDMzNZ4dqobt+35B/hU6b/Xh5k3TJA58A6p+MWLVnUtvfe3
+	 DzohHdUPin7CiaKh3Ver+2ZG9iIj8iboc0rSqIkNsDn+jfsKHLLpfuxMGolusqt28iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nA5OB68/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/vB4oNJ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D2D1606A337;
-	Thu, 17 Dec 2026 16:10:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD1F606A33E
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 16:10:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nA5OB68/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B545D1F031C9;
-	Thu, 17 Dec 2026 16:04:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/vB4oNJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C87A1F00AFB;
+	Thu, 17 Dec 2026 16:01:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797523463;
-	bh=tZKD1g8pIkPvmFRfu/k0yhQOI68cJi+Hi7g5Su75ieI=;
+	s=k20260515; t=1797523276;
+	bh=aRIrqPUXjc83iNUKSYywr6EHl0ytmPqv5yMgBJW2taE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nA5OB68/d3Ih53d+VciEuRRh/54JiHksaRZAjM4zsPby62L9f9/NiLrqmfav/yGUU
-	 Ya66mzIK53088HeTdh4tjwK9lRd0+eZPmf40P1OHV/lbgcpOJxLP/iO+vFgPkXEkNW
-	 ETJ+3jpJuiGPeqVqH5v66kv+1ItrX7FkOi4uamXB/PnmFKUwjYHH6a9kcJZWeJlJBk
-	 suC8HnQ10HqmglekMqC64AOWqSEK+e0hdQpdSKTYI/DWsQ0h94aRMno6SErBv8b8kZ
-	 v7FEsYOriV97NDODBwUda4aR2TLBQK/T7jOVYmosjCgikSR1IlT3JBjH/eM4R8Vl8a
-	 8UYT536prIaIw==
-Subject: Re: [PATCH net v2 2/3] vlan: fix MTU propagation over macsec
+	b=a/vB4oNJ3XvQgtUzLmvqDuQxKY2wG/8mjcwY8kf6hDtn9GnGF/GEUgwMNz/RsbOVT
+	 6gLbOYMY5MW2pAN+xedYQkqaHSoUDP/5R/hPs4FbZIN54jAnCfkLLMqehaDUkmLwXo
+	 ILWxTFMyDIsCHQzruc3KVIOwQ3wSBAnfGI9r40OvoXqi/jqo13FzEltZiWI+if2oOd
+	 PJom0kJJs4QuplqSdPyb8SBLq1bpFlRl1mNwsAu9ddtWg6UVkxoLj/wPwBJSWuX8ct
+	 u2X+DCwEVllKCqZXhQ5Z743vHRx8Av2ozgv7toVoqNFwbWcmyxpO4v2NpJzAd4X8vd
+	 6K1bNuMCDQ+Ug==
+Subject: Re: [PATCH net-next v4 6/6] selftests: tc-testing: pin the DRR
+ deficit refill semantics
 From: netdev-bot+sashiko@kernel.org
-To: xiaolinkui@126.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, shuah@kernel.org, sd@queasysnail.net,
- netdev@vger.kernel.org, horms@kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, xiaolinkui@kylinos.cn
-Date: Thu, 17 Dec 2026 16:04:22 +0000
-Message-ID: <179752346228.3147.2240246137327129296@kernel.org>
-In-Reply-To: <20261214100406.2291385-3-xiaolinkui@126.com>
-References: <20261214100406.2291385-3-xiaolinkui@126.com>
+To: victor@mojatatu.com
+Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, willemb@google.com, pabeni@redhat.com,
+ horms@kernel.org, jhs@mojatatu.com, sashiko-bot@kernel.org
+Date: Thu, 17 Dec 2026 16:01:15 +0000
+Message-ID: <179752327560.3147.17271896306162067970@kernel.org>
+In-Reply-To: <QDISC-TIAE.v4.r0.20261214094809-6@mojatatu.com>
+References: <QDISC-TIAE.v4.r0.20261214094809-6@mojatatu.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 2 · Low: 3
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,128 +75,247 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The new guard in vlan_dev_work()
-  (net/8021q/vlan_dev.c:1099-1101), `if (vlandev->mtu > max_mtu &&…
-- [Low] The updated VLAN_WORK_MTU comment in net/8021q/vlan.h:139 reads
-  "clamp mtu to vlan_max_mtu(real_dev)".
+- [Medium] The new tests do not cover the multi-class logic of
+  drr_skip_rounds().
+- [Medium] 6b1d's only assertion is `matchPattern: "deficit 0b"`, and an
+  idle class also produces that output.
+- [Low] The commit message describes 6b1d as "the same as 3f3e under a
+  size table that inflates the packet to 1 MiB, so the refill takes 4096…
+- [Low] 57a1 is named "DRR serves the class that fits its deficit first",
+  but its expected stats for class 1:1 (bytes 0, packets 0, backlog…
+- [Low] 57a1 passes only if the first backgrounded python3 sender
+  (drr.json line 136) sends A1/B1 within roughly 0.5s of being launched.
 
 --
 
-vlan: fix MTU propagation over macsec
+selftests: tc-testing: pin the DRR deficit refill semantics
 
-This patch makes vlan_device_event() (NETDEV_CHANGEMTU) and vlan_dev_work()
-(VLAN_WORK_MTU) use vlan_max_mtu(). As a result, a VLAN over macsec is
-clamped to real_dev->mtu - VLAN_HLEN when the lower device shrinks. The
-clamp is skipped when the lower device is macsec and the saturated limit
-is 0.
+This adds three tc-testing cases to drr.json that check the DRR deficit
+refill at a class quantum of 256. 3f3e and 57a1 use plain 1514- and
+514-byte packets, and 6b1d uses a size table to inflate the packet to
+1 MiB so that the refill takes thousands of rounds.
 
-> diff --git a/net/8021q/vlan.h b/net/8021q/vlan.h
-> index c23704e2a04b9..a8eae98e11078 100644
-> --- a/net/8021q/vlan.h
-> +++ b/net/8021q/vlan.h
-> @@ -136,7 +136,7 @@ void vlan_filter_drop_vids(struct vlan_info *vlan_info, __be16 proto);
->  /* netdev_work events propagated from the real device, see vlan_dev_work(). */
->  enum {
->  	VLAN_WORK_LINK_STATE	= BIT(0), /* sync up/down with real_dev */
-> -	VLAN_WORK_MTU		= BIT(1), /* clamp mtu to real_dev's */
-> +	VLAN_WORK_MTU		= BIT(1), /* clamp mtu to vlan_max_mtu(real_dev) */
+Link: https://lore.kernel.org/netdev/CAL4Wiir0Gev+Uh6+S9oMkKnb6Keq=84PZWj81zTEySbv0zqOvQ@mail.gmail.com/
+
+> diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/drr.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/drr.json
+> index 2b61d8d79bde8..215baa86fdcfd 100644
+> --- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/drr.json
+> +++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/drr.json
+> @@ -86,5 +86,114 @@
+
+[ ... ]
+
+> +    {
+> +        "id": "57a1",
+> +        "name": "DRR serves the class that fits its deficit first",
+
+[ ... ]
+
+> +            "python3 -c \"import socket; a=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); b=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); a.sendto(b'A'*1472,('10.10.11.11',1111)); b.sendto(b'B'*472,('10.10.11.11',2222))\" >/dev/null 2>&1 &",
+> +            "sleep 1",
+> +            "python3 -c \"import socket; a=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); b=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); a.sendto(b'A'*1472,('10.10.11.11',1111)); b.sendto(b'B'*472,('10.10.11.11',2222))\" >/dev/null 2>&1 &"
+> +        ],
+> +        "cmdUnderTest": "sleep 2.5",
 
 [Severity: Low]
-This isn't a bug, but the commit message says the comment was updated "to
-match the new behavior". The new comment describes a clamp that always
-happens.
+How much slack does this timing leave for the first sender?
 
-vlan_dev_work() skips the clamp when vlan_max_mtu(real_dev) is 0 and
-real_dev is a netif_reduces_vlan_mtu() device:
+The first python3 starts in the background at t0. Setup then runs
+"sleep 1" and cmdUnderTest sleeps another 2.5s, so verifyCmd runs at
+about t0+3.5s plus tdc overhead.
 
-    (max_mtu || !netif_reduces_vlan_mtu(real_dev))
+netem on 1:2 releases B1 at t0 + startup + 3s. Here startup is the time
+ip netns exec and the python3 interpreter take to reach sendto().
 
-Should the comment mention that exception?
+If startup goes over about 0.5s, B1 is still inside netem when the stats
+are read. Class 1:2 would then show bytes 0, packets 0, backlog 1028,
+qlen 2 instead of the expected bytes 514, packets 1, backlog 514, qlen 1.
 
->  	VLAN_WORK_FEATURES	= BIT(2), /* re-inherit real_dev features */
->  };
->  
-> diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
-> index c51a6b9b12560..369aa3cf84e69 100644
-> --- a/net/8021q/vlan_dev.c
-> +++ b/net/8021q/vlan_dev.c
-> @@ -1093,8 +1093,13 @@ static void vlan_dev_work(struct net_device *vlandev, unsigned long events)
->  		}
->  	}
->  
-> -	if ((events & VLAN_WORK_MTU) && vlandev->mtu > real_dev->mtu)
-> -		netif_set_mtu(vlandev, real_dev->mtu);
-> +	if (events & VLAN_WORK_MTU) {
-> +		unsigned int max_mtu = vlan_max_mtu(real_dev);
-> +
-> +		if (vlandev->mtu > max_mtu &&
-> +		    (max_mtu || !netif_reduces_vlan_mtu(real_dev)))
-> +			netif_set_mtu(vlandev, max_mtu);
+Could this become flaky under tdc.sh? It runs ./tdc.py -J"$(nproc)" and
+puts nsPlugin tests in the parallel pool, so python3 may start slowly
+under CPU contention, especially on debug or KASAN kernels.
+
+> +        "expExitCode": "0",
+> +        "verifyCmd": "$TC -j -s class show dev $DUMMY",
+> +        "matchJSON": [
+> +            {
+> +                "class": "drr",
+> +                "handle": "1:1",
+> +                "root": true,
+> +                "stats": {
+> +                    "bytes": 0,
+> +                    "packets": 0,
+> +                    "backlog": 3028,
+> +                    "qlen": 2
+> +                }
+> +            },
+
+[Severity: Low]
+Do these 1:1 stats check the ordering the test name describes, or the
+head-of-line stall in drr_dequeue()?
+
+Here is the trace from about t0+3s, with both deficits at 256. The two
+classes alternate one-quantum refills. Class 1:2 reaches 768 >= 514 and
+is served first, which leaves 1:1 at 1024.
+
+Class 1:2 still holds B2, so it stays at the head of q->active. The next
+dequeue then hits this without ever looking at 1:1:
+
+net/sched/sch_drr.c:drr_dequeue() {
+    ...
+		skb = cl->qdisc->ops->peek(cl->qdisc);
+		if (skb == NULL) {
+			qdisc_warn_nonwc(__func__, cl->qdisc);
+			goto out;
+		}
+    ...
+}
+
+Without that stall, 1:1 would be served about two refills later
+(1024 -> 1280 -> 1536 >= 1514) and would show packets 1, bytes 1514. The
+"serves the class that fits its deficit first" property would still
+hold, but this matchJSON would fail.
+
+The expectation also requires verifyCmd to run inside the 1s window
+between the first and second netem releases.
+
+Should the commit message say that 57a1 also pins the NULL-peek stop in
+drr_dequeue()?
+
+[ ... ]
+
+> +    {
+> +        "id": "6b1d",
+> +        "name": "DRR bulk refill keeps the deficit of a stab-inflated packet",
+
+[ ... ]
+
+> +        "setup": [
+> +            "$IP addr add 10.10.11.10/24 dev $DUMMY",
+> +            "$TC qdisc add dev $DUMMY root handle 1: stab mtu 2048 tsize 0 overhead 1048576 drr",
+
+[Severity: Low]
+Is the commit message description of 6b1d accurate?
+
+  "the same as 3f3e under a size table that inflates the packet to
+  1 MiB, so the refill takes 4096 rounds; the deficit ends at 0"
+
+With tsize 0, __qdisc_calculate_pkt_len() skips the table, so pkt_len is
+1514 + 1048576 = 1050090. The clamp is what brings it to exactly 1 MiB:
+
+net/sched/sch_api.c:__qdisc_calculate_pkt_len() {
+    ...
+	pkt_len = skb->len + stab->szopts.overhead;
+	if (unlikely(!stab->szopts.tsize))
+		goto out;
+    ...
+out:
+    ...
+	pkt_len = clamp_t(int, pkt_len, 1, QDISC_PKT_LEN_MAX);
+    ...
+}
+
+Without commit 8f735d64382d ("net/sched: bound qdisc_pkt_len to prevent
+qdisc soft lockup"), the class would need 4102 quanta (1050112). The
+deficit would then end at 22, and 6b1d would fail on a kernel without
+that commit.
+
+The expected "deficit 0b" also holds only while QDISC_PKT_LEN_MAX
+(1 << 20) is a multiple of 256.
+
+Should the commit message mention that the test depends on the clamp?
+
+A smaller point: from the initial deficit of 256, reaching 1048576 takes
+4095 refills, not 4096 rounds.
+
+> +            "$TC class add dev $DUMMY parent 1: classid 1:1 drr quantum 256",
 
 [Severity: Medium]
-Does this still leave the state the commit message says it fixes, "the
-VLAN device keeps an MTU that the lower device can no longer carry", when
-the macsec lower device is set to an MTU between 0 and VLAN_HLEN?
+Do any of the three cases exercise the multi-class logic in
+drr_skip_rounds()?
 
-macsec_setup() sets min_mtu = 0, so something like
-"ip link set macsec0 mtu 2" is accepted. vlan_max_mtu() then saturates to
-0 and netif_reduces_vlan_mtu() returns true. netif_set_mtu() is skipped,
-so a VLAN at 1464 stays at 1464.
+drr_dequeue() calls drr_skip_rounds() only once ++refills >= next_skip,
+and next_skip starts at DRR_SKIP_ROUNDS_THRESH (8).
 
-The commit message says there is "no meaningful clamp target" in this
-case. But 0 looks like a valid target. vlan_setup() sets min_mtu = 0, and
-vlan_dev_change_mtu() accepts new_mtu == 0 when vlan_max_mtu() is 0:
+3f3e needs 5 one-quantum refills (256 -> 1536 >= 1514). In 57a1, class
+1:2 is served within 5 refills. Neither case reaches the bulk path.
 
-net/8021q/vlan_dev.c:vlan_dev_change_mtu() {
+6b1d is the only case that does, but q->active holds one class with
+quantum 256. That means this min() only ever sees one candidate:
+
+net/sched/sch_drr.c:drr_skip_rounds() {
     ...
-	if (vlan_max_mtu(real_dev) < new_mtu)
-		return -ERANGE;
+		skb = cl->qdisc->ops->peek(cl->qdisc);
+		if (!skb)
+			goto out;
+		pkt_len = qdisc_pkt_len(skb);
     ...
-}
-
-vlan_newlink() already uses 0 for a VLAN created over the same macsec
-device:
-
-net/8021q/vlan_netlink.c:vlan_newlink() {
-    ...
-	max_mtu = vlan_max_mtu(real_dev);
-	if (!tb[IFLA_MTU])
-		dev->mtu = max_mtu;
+		rounds = min(rounds, DIV_ROUND_UP(pkt_len - cl->deficit,
+						  READ_ONCE(cl->quantum)));
     ...
 }
 
-The mtu_limit_no_wrap selftest that goes with "vlan: saturate VLAN_HLEN
-subtraction in the MTU limit" expects that.
+Per-class quanta are never mixed, and the "if (!skb) goto out" stop on
+a non-head class cannot be reached.
 
-So a VLAN created over macsec at MTU 2 gets MTU 0. An existing VLAN whose
-macsec lower device shrinks to MTU 2 keeps 1464, and
-vlan_dev_change_mtu() would reject that value with -ERANGE. Is this
-difference intended?
+An implementation that used the head class's rounds, max() instead of
+min(), or the head's quantum for every class would still pass all three
+tests.
 
-Does this also change behavior when the macsec MTU is exactly 0? Before
-this patch, vlan_dev_work() called netif_set_mtu(vlandev, 0) and
-vlan_dev_change_mtu() accepted it, so the VLAN went to 0. With this patch
-the VLAN keeps its old MTU.
+That cross-class handling is the main design point of "net/sched: drr:
+skip empty rounds in the deficit refill loop": "A class can have its own
+quantum, so the scan derives the rounds for each class with one divide
+and keeps the smallest".
 
-The VLAN MTU never drops below the IPv4/IPv6 minimum, so the IP
-configuration on the VLAN is not torn down. Routes keep pointing at a link
-that silently drops full-size frames.
+The commit message says the tests exist "so a change to the refill loop
+can't silently alter the result". Would a bulk-refill case with two or
+more active classes of different quanta be needed to back that up?
 
-vlan_device_event() also has no matching exemption. Every
-NETDEV_CHANGEMTU on the macsec device still schedules VLAN_WORK_MTU, and
-vlan_dev_work() then does nothing with it.
+> +            "$TC qdisc add dev $DUMMY parent 1:1 handle 10: netem delay 2s limit 10",
+> +            "$TC filter add dev $DUMMY parent 1: protocol ip prio 1 u32 match u32 0 0 flowid 1:1",
+> +            "ping -c 2 -s 1472 -i 1 10.10.11.11 -I $DUMMY -W 0.01 >/dev/null 2>&1 &"
+> +        ],
+> +        "cmdUnderTest": "sleep 2.5",
+> +        "expExitCode": "0",
+> +        "verifyCmd": "$TC -s class show dev $DUMMY",
+> +        "matchPattern": "deficit 0b",
 
-The later patch "selftests: net: add VLAN over macsec MTU test" does not
-change this. Its mtu_shrink_below_vlan_hlen case asserts that the VLAN MTU
-stays unchanged.
+[Severity: Medium]
+Can this assertion tell a correct bulk refill apart from an empty class?
 
-Would it be simpler to drop the max_mtu/netif_reduces_vlan_mtu() guard and
-always clamp to vlan_max_mtu(real_dev)?
+drr_dump_class_stats() reports the deficit only when the child has
+packets queued:
 
-> +	}
->  
->  	if (events & VLAN_WORK_FEATURES)
->  		vlan_transfer_features(real_dev, vlandev);
+net/sched/sch_drr.c:drr_dump_class_stats() {
+    ...
+	memset(&xstats, 0, sizeof(xstats));
+	if (qlen)
+		xstats.deficit = READ_ONCE(cl->deficit);
+    ...
+}
+
+256 divides QDISC_PKT_LEN_MAX exactly, so the correct result is also 0.
+"deficit 0b" would therefore also match in two other cases.
+
+(a) The inflated packets never reached 1:1. This could come from a filter
+mismatch, an enqueue drop, or a future change that drops oversized stab
+packets instead of clamping them. Nobody would notice, because the ping
+output goes to /dev/null.
+
+(b) verifyCmd ran after the second ping had also been released and
+dequeued, leaving qlen 0. This is more likely because tdc.sh runs
+./tdc.py -J"$(nproc)" and nsPlugin tests run in the parallel pool.
+
+3f3e and 57a1 don't have this weakness, but 6b1d is the only case that
+reaches drr_skip_rounds().
+
+Would either of these make the check meaningful?
+
+- Assert qlen 1, packets 1 and bytes/backlog 1048576 with matchJSON.
+- Use a quantum that does not divide 1 MiB. For example, 300 gives
+  deficit 224 on both paths.
+
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214100406.2291385-1-xiaolinkui%40126.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-TIAE.v4.r0.20261214094809%40mojatatu.com
