@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538796;
-	b=I5B3oSg7sgcVrUSqBZKiv0pmX2ogcmmAorKGiAnttRJDP9rc1vepOIDMxKzzlGhLt3jT
-	 BCNvtRzgtUMcxiD0RkAJ1WyhWKXlEQ1jt3RVl8uGF20R91w8ACc27NWaHGUuqatSlOmSp
-	 heD7ZNvyipm9NTuEkKJlaMZ+9HBKie+dQahyMblUAY3pxbQKFkgi4tBrm5sc9D6yLrM6v
-	 3ONZ9DJiuLV6carz/rHEMDuXrmIu2ECd9ZcOdGfaLaBQ93v7JhrGV22+1+vwynPQbk/iZ
-	 auSJQ79qPI/pTNawld2xhHgVP+aoXMj7VW09aFkCduq6xrLsfyBvoQGZcrW2kCqJNuQ==
+	t=1797539113;
+	b=MNUHEMmphXbdk4MkwUd3Up/EUPbhbWzpFef9ks9anxhPuLIIl/DKXPBHttz/p19euB/q
+	 UVvS7FbaONrZ8Xw3EMdi3M07QsVMmZ6FUgYbrlRUFq5L98iEDNEzjG31wImLrwxf6m+GV
+	 wzNVJufTsUKtBfyLssZC90GH6h5QL9DPJdJYrjDKGHabKiQFAOOZFloxUQzgt/r2fI2xx
+	 rCZ4DdHc6sNrzC6P750bDWwO5Xi+kfFgr4CSLLcej2EEVDbDMuxUHqZe+BKbzhSld6W/T
+	 ctA5gNhzLXzaL6XDGVJpLXlKvwl22Mfc4PHRPvCqQOD0cYM4EBIrt8OLZYvV+ZdkaHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538796;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=45cGFDamFsxYvOLSI3FmfyarOzAZDuOlqU3O4+xewP4=;
-	b=fBz8W5if2yL6RgeLIS+hEA2Svmtco7NpQrU6ONe3nGd0KmXKsznYKybD+5Qc8qCb1RNq
-	 ytHErIkDXRMD6SN5gURyRZTyNXV+9mfmGw7uq3wO8jRVBfz3xeVXkyg7UD0hQW6hPyuhR
-	 DKcGukBQeJxoIP4SdrjBevsLPyOKjV6Tla/9pOm5x+3JbGUzIPmnd75AoE7+XXK01G0um
-	 Q+dqODyNtHjSplCsdncpllhDqh9sRSyIraVp7xPGnJ9erRWJhsmf6Afbq+fTHTK0fKpP8
-	 2IN8w64U72RRP9WeTVOJP9BcGlUwQmzoNGqVD3rtGJx7e7yhctsd5aIV8MaP+l441Zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797539113;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=e8z08nGYqYpli4QYZpt1dQPNiq681OcGHRbrku1v+Kw=;
+	b=F6xUwofJ5j3kuW9u1u1dFPDAidOYGuDogSZFAtnGlUv2PNjJf89O9GNiraeozYfjFEOb
+	 1c5yD0nQD8czS7uErP9ZVzRKzbrTP+5bX+R3xiy/hz8pS+kLNQ7oFwu6RfXV81e35nTPT
+	 ApR0rC027sqwzeFuP2aGOEraC9RyTSkqeVxkDWCOnbVM2lMpTK2vuLkzoHuVoORDJGUyT
+	 sYLavhoaxo2EUAB7TQujCai41/F76KKR7wHF3pODcBKBVjuzZXI2WZLvM1apANfUgkhdc
+	 +YYM2GFWmozsi2SzZbhDtmPrAxlFqsJ/Uhr0AJx3k+ln1FaQVQ6JQFYPGMeIdqYPRhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Qhe6sNfb;
-	arc=none smtp.remote-ip=109.224.244.122
-Received: from mail-244122.protonmail.ch (mail-244122.protonmail.ch [109.224.244.122])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOjqjV3z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35AE1606A33E
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 20:19:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35AE1606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F16CC606A323;
+	Thu, 17 Dec 2026 20:25:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Qhe6sNfb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797538791; x=1797797991;
-	bh=45cGFDamFsxYvOLSI3FmfyarOzAZDuOlqU3O4+xewP4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Qhe6sNfbX54CWlerSgqb4nv2MDUSbhdAjHX+HWb9TnO2OEoJ61LkqkU1n7oHBvGvY
-	 qcuD/Cp7gI8365iJEvjXQdQnDapEsB/0FxWQi+5X1K9Zb8JjE5wq+1rnp8VaB7HH/G
-	 uMhh5OY9GGvm66oXqH2USZntfl3T80GLHgETzRf35Wdu3C1QtuJOwBTzPLy16ly6s6
-	 G02YRqZT9KlCIE93U7kWL5jVddlqG+cAiYVoRr9aOAxVo1vEqS6Xf8Os1XuFvA4zS8
-	 aJZxM882RwTdQBfdhjLlS3ZnyNliTcYvqUgAxV4aISChdBKwX9vnTpjGoAfw60LRKb
-	 kQzp22e5/a61w==
-Date: Thu, 17 Dec 2026 20:19:39 +0000
-To: "swing.chen" <swing.chen@ugreen.com>, Hanson Wang <hanson.wang@ugreen.com>
-From: Richard DeFrese <richard.defrese@proton.me>
-Cc: netdev@vger.kernel.org, Heiner Kallweit <hkallweit1@gmail.com>, nic_swsd@realtek.com, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Vlad Banea <montrealtango@gmail.com>, netdev-bot+sashiko@kernel.org
-Subject: Re: [PATCH net v2] r8169: order TX completion reads after observing cur_tx
-Message-ID: <20261217201841.807855-1-richard.defrese@proton.me>
-In-Reply-To: <179749697004.3147.7533372420061426373@kernel.org>
-References: <20261215054141.1102872-1-swing.chen@ugreen.com> <179749697004.3147.7533372420061426373@kernel.org>
-Feedback-ID: 216883557:user:proton
-X-Pm-Message-ID: c074d9c7610a94e25d3e8731f0ce7e7345883214
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOjqjV3z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 362491F000D9;
+	Thu, 17 Dec 2026 20:25:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797539112;
+	bh=e8z08nGYqYpli4QYZpt1dQPNiq681OcGHRbrku1v+Kw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=KOjqjV3zKdz3iSbJHc8o5yNvG3mAsgb5ASZLGqZMDvKWg3mHES88hrqCxIFo00eJA
+	 uDyG9SOk6GQAItRGyGH/h8t2lwavmTY2Ojzifu+h7EJTZeEW8YnC5h3oHFhOzUK15W
+	 1nkaeVbgNCfLezXFBhVtBooysBx3KGnpF/v0GQGiQbtd8hEUk6uM6HnY83V1JW/2T4
+	 zsiso5h4lLOd7GYGhZhk4GI/zssmlWQE7WZjLjN04DfjzhuzxXV6jWTRDEHAeuUfuN
+	 Y9zrnxi3VH4uztez4TD0KU3kX6u8TyNPLuFjnszGZXGupdgnWcsXKJ/U3+FJQNdDUz
+	 ysYI8wE3gDZnw==
+Subject:
+ Re: [PATCH net v2] r8169: use new Tx descriptor format for TSO on RTL8127A
+From: netdev-bot+sashiko@kernel.org
+To: javen_xu@realsil.com.cn
+Cc: hkallweit1@gmail.com, nic_swsd@realtek.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Thu, 17 Dec 2026 20:25:11 +0000
+Message-ID: <179753911172.3147.9705193820685547193@kernel.org>
+In-Reply-To: <20261214082344.1762-1-javen_xu@realsil.com.cn>
+References: <20261214082344.1762-1-javen_xu@realsil.com.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,139 +63,189 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-Sorry for the length; this answers all three points. The last part,
-on the 6.1.84 BUG, is mainly for Swing and Hanson.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-On Thu, 17 Dec 2026 08:42:50 +0000, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: High]
+Critical: 0 · High: 1 · Medium: 1 · Low: 2
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] r8169: unbounded gso_size overflows opts[1] flags in
+  rtl8169_tso_csum_v3()
+- [Medium] The patch and the existing code describe MAC OCP register
+  0xeb58 in conflicting ways, and the commit message does not match the…
+- [Low] The comment added by this patch, "/* Hardware treats TD2_GTSENV4
+  == 0 as IPv6 */", is in the wrong function.
+- [Low] r8169: missing return false on unknown gso_type in
+  rtl8169_tso_csum_v3()
+
+--
+
+r8169: use new Tx descriptor format for TSO on RTL8127A
+
+This patch adds a new TSO descriptor encoding for RTL8127A
+(RTL_GIGA_MAC_VER_80) that puts the GiantSend flags in opts2. It also
+writes MAC OCP register 0xeb58 in rtl_hw_start_8127a() to enable the new
+layout. The new encoding is used from rtl8169_start_xmit() through a new
+rtl8169_tso_csum_v3() helper.
+
+> diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
+> index 1da64c6e39e26..105287384f9c0 100644
+> --- a/drivers/net/ethernet/realtek/r8169_main.c
+> +++ b/drivers/net/ethernet/realtek/r8169_main.c
+
 [ ... ]
-> Richard's 0 out of 200 result suggests this direction is rarer than the
-> cur_tx one.
->
-> Would a matching smp_store_release(&tp->dirty_tx, dirty_tx), or an
-> smp_wmb() before the WRITE_ONCE(), be needed to close this direction as
-> well?
 
-My 0 of 200 result says nothing about this direction; the reason is
-below. None of this is an objection to v2, and my Tested-by stands.
-What goes into the changelog or a v3 is Swing's call.
+> @@ -4365,6 +4373,9 @@ static void rtl_hw_start_8127a(struct rtl8169_private *tp)
+>  {
+>  	rtl_set_def_aspm_entry_latency(tp);
+>  	rtl_hw_start_8125_common(tp);
+> +
+> +	/* enable new TSO descriptor layout */
+> +	r8168_mac_ocp_modify(tp, 0xeb58, 0x0003, 0x0002);
+>  }
 
-As in my earlier mails, an AI coding agent (Claude Code) did the work
-below at my request: the code reading, a userspace model and the
-draft of this mail. I have read it and will answer for it. The runs
-marked "tested" are earlier ones; the only new checks on the board
-were "ethtool -k" and the IOMMU group.
+[Severity: Medium]
+Which bit of 0xeb58 selects the layout that rtl8169_tso_csum_v3() relies
+on?
 
-Those 200 reads were on 6.1.y. There rtl_tx() calls
-netdev_completed_queue() before it stores dirty_tx, and
-netdev_tx_completed_queue() does smp_mb() whenever bytes !=3D 0 (with
-CONFIG_BQL). So the memset()s were ordered before the dirty_tx store.
-The exception would be a poll that reaps only descriptors that are
-not the last of their packet. That needs SG, which is off on the
-board (the 6.1.y default for this chip, not changed by my test
-scripts; confirmed with "ethtool -k" now, not during the runs).
+rtl_hw_start_8125_common() also runs for RTL_GIGA_MAC_VER_80, and it
+already describes bit 0 of the same register as the new Tx descriptor
+format and clears it:
 
-In net, since commit 1a31ae00482c ("r8169: use new macro
-netif_subqueue_completed_wake in the tx cleanup path"), v6.4,
-WRITE_ONCE(tp->dirty_tx, ...) comes first and that smp_mb() no longer
-sits between the memset()s and the store. From reading the code, a
-store barrier before publishing dirty_tx looks right to me there. I
-have not tested one, and my 6.1 setup would not show a difference.
-Whether it belongs in this patch or in a separate one is for Swing
-and Heiner.
+rtl_hw_start_8125_common() {
+    ...
+	/* disable new tx descriptor format */
+	r8168_mac_ocp_modify(tp, 0xeb58, 0x0001, 0x0000);
+    ...
+}
 
-> The code change itself looks correct for this. Since the patch is tagged
-> for stable, could the changelog mention that DMA from a freed or unmapped
-> buffer was possible?
+This new write then clears bit 0 again and sets bit 1. After this patch,
+the bit the driver calls the "new tx descriptor format" stays disabled on
+RTL8127A.
 
-Two runs bear on this (tested, same board and load as in my reply to
-the RFC). In the "unmodified + recorder" run from that reply, which
-prints nothing from rtl_tx(), each of the 162 recorded stale reads
-was followed by a Tx timeout, so each time the device evidently found
-the descriptor already cleared.
+The commit message says:
 
-An earlier detector, not reported before, did print. Like the
-recorder, it read opts1 again after a barrier (smp_mb() here); when
-that showed DescOwn it did a pr_warn() in rtl_tx(), before the unmap,
-and then went on with the stale opts1 as the unmodified driver does.
-Its barrier also ordered the later loads, so the unmap and the free
-used the new skb, address and length. In 200 reads it logged 36 stale
-reads and there was no Tx timeout. I take that to mean that with the
-clean-up delayed by the print, the device fetched the descriptor
-first each time, and rtl_tx() then unmapped and freed the buffer.
-Whether the device was still reading the buffer then I cannot tell.
-No IOMMU is in use for this device (the SoC's SMMU nodes for PCIe are
-disabled in the device tree, and it has no IOMMU group), so it would
-not have shown as a fault here.
+    RTL8127A should be used with the new Tx descriptor format, where the
+    GiantSend (TSO) flags live in opts2.
 
-> Could the body describe the DQL panic and say this patch is not yet
-> confirmed to fix it? Alternatively, could the Reported-by and Link for
-> that report be dropped until the fix is verified?
+The commit message doesn't say that a separate bit (bit 1) is what
+actually changes. The two sites also use different names ("tx descriptor
+format" and "TSO descriptor layout").
 
-That is Swing's call. Hanson's report raised the missing barrier
-that v2 adds; if the tags stay, the body could say that the
-BUG he reported is not confirmed fixed.
+Suppose bit 0 is actually the selector the new opts2 TSO encoding needs.
+The MAC would then stay in legacy mode while rtl8169_tso_csum_v3() sets
+TD2_LSO, TD2_GTSTCP and TD2_GTSENV4 at opts2 bits 16, 30 and 29. Bits 29
+and 30 are the legacy TD1_IPv4_CS and TD1_TCP_CS positions, and opts1
+would have no legacy GTSENV bit. Could that bring back the TSO hang this
+patch is meant to fix?
 
-I should also narrow what I wrote in my reply to the RFC, that "the
-acquire load covers the BQL ordering Hanson asked about". It does,
-but reading 6.1.y again, that read was already ordered there for
-unshared skbs, which I had missed. So, although I called the stale
-read "the mechanism Hanson described", I do not see how the missing
-barrier alone produces the dql_completed() BUG on 6.1.84. This is
-from stable v6.1.84; I have not seen the vendor tree. Hanson wrote
-"I may be missing an ordering guarantee that already covers this",
-and for the BQL read I believe there is one:
+Could the 0xeb58 bits get named defines? It would also help if the commit
+message said which bit selects the new TSO layout and how it relates to
+the bit 0 cleared in rtl_hw_start_8125_common().
 
-rtl8169_start_xmit() stores num_queued (__netdev_sent_queue()), then
-DescOwn, then smp_wmb(), then cur_tx. rtl_tx() adds to bytes_compl
-only for an entry that has an skb, and the next statement is
-napi_consume_skb(skb, budget). With a non-zero budget that calls
-skb_unref(), which does smp_rmb() for an unshared skb. (Budget 0 goes
-through dev_consume_skb_any(), which has the same smp_rmb() on both
-of its paths.) So the completion side has loaded cur_tx, passed a
-read barrier, and only then loads num_queued in dql_completed(). It
-must see that packet's charge, stale opts1 load or not. I may be
-missing a path here as well.
+[ ... ]
 
-That barrier is a side effect of skb_unref(), not something the
-driver asks for. In net an unshared skb allocated on another CPU no
-longer goes through skb_unref() there, since commit e20dfbad8aab
-("net: fix napi_consume_skb() with alien skbs"), v6.19. The acquire
-load in v2 orders the BQL read either way, so the changelog sentence
-about BQL state is right for net.
+> @@ -5001,6 +5012,7 @@ static bool rtl8169_tso_csum_v2(struct rtl8169_private *tp,
+>  		if (shinfo->gso_type & SKB_GSO_TCPV4) {
+>  			opts[0] |= TD1_GTSENV4;
+>  		} else if (shinfo->gso_type & SKB_GSO_TCPV6) {
+> +			/* Hardware treats TD2_GTSENV4 == 0 as IPv6 */
+>  			if (skb_cow_head(skb, 0))
+>  				return false;
+>  
 
-For the 6.1.84 BUG there is another candidate. It is from code reading
-and a userspace model of the ring and BQL arithmetic, not reproduced on
-hardware, and it assumes how the chip treats the odd slot. Swing noted
-in the RFC that the vendor baseline lacks commit c71e3a5cffd5 ("r8169:
-Fix possible ring buffer corruption on fragmented Tx packets."); stable
-has it since v6.1.93. Without it and with SG on, a short one-frag skb
-that gets padded leaves its skb pointer P in a slot with len 0, after a
-first descriptor of len 60, with 60 bytes charged. A reset before
-rtl_tx() has reaped that first descriptor (a Tx timeout on a stalled
-ring, link down, or a "PCI error" reset, which v6.1.84 can take on any
-chip version as it predates commit 10ce0db78700 ("r8169: avoid
-unsolicited interrupts")) leaves P there, since rtl8169_tx_clear_range()
-skips entries with len 0, and netdev_reset_queue() zeroes the BQL
-counters. When that slot is later the first or a middle descriptor of a
-multi-descriptor packet, rtl_tx() completes P->len =3D 60 bytes whose
-charge the reset wiped, and dql_completed() hits the BUG_ON at the next
-poll that drains the queue. That would fit "delta =3D 0x3c" in Hanson's
-four oopses and "exactly 60" in the RFC. Against it: SG is not the 6.1
-default for this chip, and it needs a reset within one ring lap before
-each BUG.
+[Severity: Low]
+Is this comment in the wrong function?
 
-The acquire load removes the Tx timeouts behind some of those resets,
-so it would make such a BUG rarer without fixing it; a BUG-free
-acquire-only run would not clear this candidate. "ethtool -k eth0"
-on an affected unit and the r8169 lines in dmesg before each BUG
-("Link is Down", "PCI error", NETDEV WATCHDOG, the last printed only
-once per boot on 6.1.84) would tell the two apart, as would a run
-with only the 6.1.y backport of c71e3a5cffd5 (0c48185a9530) and
-without the acquire load. I can post the model if it is of use.
+rtl8169_tso_csum_v2() is the legacy-layout path for every csum_v2 chip
+except RTL_GIGA_MAC_VER_80. It never uses TD2_GTSENV4, and a few lines
+below it selects IPv6 explicitly:
 
-Richard
+			tcp_v6_gso_csum_prep(skb);
+			opts[0] |= TD1_GTSENV6;
 
+The comment contradicts the code next to it.
+
+The v2 changelog says "Document that TD2_GTSENV4 clear selects IPv6 in
+rtl8169_tso_csum_v3()". However, the SKB_GSO_TCPV6 branch in
+rtl8169_tso_csum_v3() below still has no comment:
+
+> +	} else if (shinfo->gso_type & SKB_GSO_TCPV6) {
+> +		if (skb_cow_head(skb, 0))
+> +			return false;
+> +
+> +		tcp_v6_gso_csum_prep(skb);
+> +	} else {
+
+[Severity: Low]
+What happens to an skb that has gso_size set but neither
+SKB_GSO_TCPV4 nor SKB_GSO_TCPV6 in gso_type?
+
+In rtl8169_tso_csum_v2() the else branch only warns. TD1_GTSENV4 and
+TD1_GTSENV6 are set inside their own branches, so giant send stays
+off for that skb. In rtl8169_tso_csum_v3() the else branch also only
+warns, but the code after the if/else then sets TD2_LSO and TD2_GTSTCP
+unconditionally, with TD2_GTSENV4 clear. The hardware reads that as an
+IPv6 TCP TSO request, even though tcp_v6_gso_csum_prep() was never
+called and the frame may not be TCPv6 at all.
+
+This should be rare, but it does not look impossible. An skb with
+gso_size set, gso_type 0 and CHECKSUM_PARTIAL gets through
+gso_features_check(), because net_gso_ok() returns true for a zero
+gso_type. Generic XDP redirect via generic_xdp_tx() also calls
+netdev_start_xmit() without validate_xmit_skb(), so for example a small
+SKB_GSO_UDP_L4 skb from a tun device could reach rtl8169_start_xmit().
+Both need a misbehaving upper layer or a privileged setup, so this is
+not a security issue, but programming a bogus IPv6 TSO descriptor seems
+worse than dropping the packet.
+
+Since rtl8169_start_xmit() already drops the skb at err_dma_0 when
+rtl8169_tso_csum_v3() returns false, could the else branch return
+false after the WARN_ON_ONCE()?
+
+[Severity: High]
+rtl8169_tso_csum_v3() shifts mss straight into opts[1] without
+bounding it to TD_MSS_MAX. The MSS field is 11 bits wide at bits
+18..28, so any gso_size above 0x7ff spills into bit 29 (TD2_GTSENV4),
+bit 30 (TD2_GTSTCP) and bit 31, while the MSS that the chip actually
+sees is truncated.
+
+For example, an IPv6 TSO skb with gso_size 0x800 ends up with
+TD2_GTSENV4 set and an MSS of 0. By that point tcp_v6_gso_csum_prep()
+has already zeroed payload_len, so the chip gets an IPv4 giant send
+request with MSS 0 for an IPv6 frame. With gso_size 0x2000, bit 31 is
+set instead, again with MSS 0. The commit message already says that
+TSO descriptors the chip does not expect can hang RTL8127A, so
+couldn't this stall the TX queue?
+
+Nothing on the way to rtl8169_start_xmit() seems to stop such an skb.
+__virtio_net_hdr_to_skb() accepts any gso_size up to 0xfffe as long as
+the payload is longer than it, which is reachable from a guest through
+vhost-net or a bridged tap, and from an unprivileged user namespace
+through AF_PACKET with PACKET_VNET_HDR. gso_features_check() only
+looks at gso_segs and skb->len. rtl8169_fix_features() only compares
+dev->mtu against TD_MSS_MAX, which says nothing about forwarded or
+vnet_hdr skbs. rtl8169_features_check() only checks the transport
+offset against GTTCPHO_MAX. For SKB_GSO_DODGY skbs, tcp_gso_segment()
+then returns NULL segs because the device advertises TSO, so the skb
+reaches the driver unchanged.
+
+The same unbounded shift already exists in rtl8169_tso_csum_v1() and
+rtl8169_tso_csum_v2(), but the new layout puts the TSO selector bits
+right above the MSS field. Would it make sense to clear
+NETIF_F_ALL_TSO in rtl8169_features_check() when
+skb_shinfo(skb)->gso_size > TD_MSS_MAX, the way cp_features_check()
+does in 8139cp.c? That would cover all three paths.
+
+Should the comment move into this branch instead?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214082344.1762-1-javen_xu%40realsil.com.cn
