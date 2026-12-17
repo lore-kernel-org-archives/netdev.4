@@ -1,55 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797509057;
-	b=DJk50CmQVX7c/nievzeTrA4ioCYxhzazoGohgZ7+8k527jtp1XY7aMP/drGplSn66VNS
-	 ckhuODJXSulZRGIzJqukt6HsE8tp34O5D9Z1MXQyBdKc7dokiZ2nGbvpbBKS4Q2pXawgl
-	 4zUHjfKazZgP/rjl5J2H6iM4HYphQtZs+zw4wTau5atxWciiKcri0fcaAinrcFtFLskeT
-	 sO3pdS4KMOMEQ/RMc0OE1d8NlKrgvgmspRqHODqySJnVafw7smCL0654/WdWh+BNqTGbF
-	 x1N1cC1n9e8q47etCijQAO4tm5G4SGaQVclJPQT0+BB15rgFH6xr6gLOeqAz3FV4aQQ==
+	t=1797509069;
+	b=SYsbDH+T41K/KBRZHT1ZDoEhGJaRv29l3TpKDwNskbNsRoy9thP2NMoFll34Laxxb5so
+	 lq8xscg6EITTnesXrTUim7TryH9ChjlUge5uv+ld1Q8AOGsSp0VnFOB9zQ5XDP11kWBYo
+	 9QWw47/jMl3dZ8lspXHRA89ETKFRSAJH3knyCC6VvIBHaCjVaxoc1/6gjuaPmocNEyuUG
+	 6hXoyZ69tDzUgrx+qED4vcmYw6U8ZXnSPFjm+upHlshhdiDsl3MXP7CGYjT6ykIsBhw3v
+	 gO2ZOMuDxQUVHatH68733D259B6T5aCh08j+JgRq905bmgUwHVPrGiCFKuUc3lQyyng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509057;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mEvm+FshtJdvPwEKDdkbHbz3u3Jstm5iJVhvpB0w/Bk=;
-	b=qkxKhDqDW89m3RkHRMk2LePcIy5gZ7/0u8+imTAnvZjFhXEDR0/YG6p9DcQs7HnBMnpt
-	 56nhhDdwtT1veGrK0OCn5IyqBIw9fCxl2AzlBkFwmd6kXhAC19CyYNfirGLMBDbppDZwf
-	 uUjRm7UHoh/A1MOZ+GS42PJzy5kXX5UsU8bl1gG8ps6EUDeUW55n0CoaacRCIN8bURFAI
-	 ZBUijHHDx1BkoVcDcf8Ck68AQzZt5ZD/tt655w/DgnpD2CR2S0bjJgyh7/IUOQuq2F3dd
-	 z6pmQve57e8IgDUleerMoyfjcf4ppB+2gj0KmnqZfnO/Rhju8wkcVrcj4Q/CGxBEOnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509069;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=koo9876mjRL+DgRlx7FiNHp1NxpQdFDXpE3AFXnnUzU=;
+	b=h6llswpF1JXfVOzFPPpdJ1KdUmeKqFLyzXMtX1SR5RyyWy5oh11srmCgCHH5g71lvb8T
+	 5r/pK/2yvVUCLA51lqHrDGH+4nJmYmGplseTPpNA46OsOH4V7j+bDCTKGqSqipRloo3lM
+	 bTf6hxDnQNBJGjnCtUThPmtvrF0YrOLK4+VnmF6kZsx5fYbmuP6DKTDaK6eFrEuTnrOUO
+	 vdSqwknw1o2aNIe59vFqyA81MV+lE1sMscyqC33q9CgAuwfUESsHiFFJJnuoA3Hmw+HRy
+	 PJobxAHNeW/P04517eYSOy+GS3Pvcv3ScIv6we+MmZNUdDOHrs1PslhcXbXjTTWDDLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Il1ljScC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=jclark.com;
+	spf=pass smtp.mailfrom=jclark.com;
+	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=gefAAB5g;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E92C1606A31D;
-	Thu, 17 Dec 2026 12:04:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D315C606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 12:04:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D315C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Il1ljScC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C72B1F00936;
-	Thu, 17 Dec 2026 12:04:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797509056;
-	bh=mEvm+FshtJdvPwEKDdkbHbz3u3Jstm5iJVhvpB0w/Bk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Il1ljScCkU/FFFj04kLsxAUbDB2rt4fQ/ktPG3wLk7rFYsZIpsY14rGVFej/DwOO6
-	 VO8foa6pTvSlldyJjKE2GEbHU8iXIrcsFN3qZux+MPnC2n0LORPCjvy71ypuD0dydQ
-	 FRcaMWStMHHm5cUEcgCpzsLGJlDu8gYlSWb0TqUOkbh1QWcNdihmQ9C4d8WbvXHCyM
-	 meUmqIFqh5hwoQvu018SXcQXxWnU/T+n7xocj2uoK65wsAcFkQHJ77JQaAtkeOKxT4
-	 qBlN3VL2E9EM7l8KXiuwJ/0oMDS5i1BxmXqaYSMxmEEqeh3kmOQy86tKLVvsMqKMil
-	 h4SX/ui1v+KCQ==
-Date: Thu, 17 Dec 2026 12:04:11 +0000
-From: Simon Horman <horms@kernel.org>
-To: Ramakrishna Koduri <ramakrishna.koduri@broadcom.com>
-Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
-	pabeni@redhat.com, andrew+netdev@lunn.ch, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, vsrama-krishna.nemani@broadcom.com,
-	vikas.gupta@broadcom.com, bhargava.marreddy@broadcom.com,
-	ajit.khaparde@broadcom.com, mkubecek@suse.cz
-Subject: Re: [PATCH net-next v2 0/3] bnge: Add ethtool register dump support
-Message-ID: <20261217120411.GS192805@horms.kernel.org>
-References: <20261211043201.170957-1-ramakrishna.koduri@broadcom.com>
+	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=gefAAB5g
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cd69954c755so482699a12.3
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 04:04:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1797509068; x=1798113868; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=koo9876mjRL+DgRlx7FiNHp1NxpQdFDXpE3AFXnnUzU=;
+        b=gefAAB5gvcJjVNQTjDUKThs69DxfMeeCDKpFGYpKjAv6YGTJA9sCoI3VtXK4wFk8oy
+         kj1Kyq2AcMJHva02oj7eWWx55UNYxer3oJua6MA7Rrq+oNxm7TBOZhWqhkwzfnC3RMx3
+         LG4Q2A2nypaSyCIA/c6jb8IFjxGhpXiFOPM75+f8Miv317kztkMjk+oCJbO11fn314i8
+         +3QgQSN/+27bWmBKFKA3TE7W4rQbYBugkR5jn5XRWnje1VP5bXmZgccwCmAWzHGmUDrV
+         pgMct2obhHne4phfISWM3z788HBuZOw/gx8P9Q3AW8GXKktVW1lXuwD5E4YEJ0DHm0UA
+         ynAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797509068; x=1798113868;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=koo9876mjRL+DgRlx7FiNHp1NxpQdFDXpE3AFXnnUzU=;
+        b=yBcOo4Tw8SjipnFgTX/wWqy0wLhmXCOIHzxv/lWqVJINdmu+fapYH086VjqVsTRlS7
+         jdb7Qrug0OuUjyoH3wlLmaM/Cl1wjb87YV3t6mhASnF6Ec72z1ZlwXo8LUU5Lm9/iNkx
+         5EXUx2u8YOaVyAO0nO1JVkc9e+qP97yfw3O+LFTyBGFRwol+gzbmgKicc8/OyWSroES8
+         WB51lufLbB2GMFQZObSUE1Md0IwlNMzP09Rhb7D+BN/sdvevEzkWcz+adYS2gM1knzmi
+         JPANyBIu6kEC4e680TWkTzDT3jyr4S0SOG8eHhBGuTX73NQtKQ3HR121hxn9OkMEK7MM
+         0YPg==
+X-Forwarded-Encrypted: i=1; AL+hErH+z2cVWarfrLnB0Cd7SmmdN/rKc5JrPXM6h/YgytFalNG8l/Y3hfsNydtC2QgnCSdRWHsS0gU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHd/dJzozXQPcIIsTDivIjBx7abHwZIkHOKeoup4GZSqDGCcGvm
+	czwXMm82wYJVD/aVHLLGEZnQYPBMxs+i53OZRYUyG2AxqaVatz0D2D/r/vazxe38RA==
+X-Gm-Gg: AZFdTZde1koQx3vaLbZAsBT95w6JvhPocZX0JLBTBrNRJ+6AYAkjvyNgA8omyNTt73Q
+	zucg7JySQh6iaKEN4EuLkIrJhrFPB461UCek9fbfKzCHVeA/s8G0aosJeNyOejQjd/wiAxXAHqc
+	+AaiCmTsjBGuitIV2PRWj1IJB9/5akexzbcp6lbglTA/z7wMq2sLJDnp7D2+HJcHceLpIiXuGlz
+	et8iGiBwKqmfhieqeFN8FUOvrQdn1P4polZgVHda9u/OuvVNjsgBkn3Bn4T779DyQ84Crsd86Rr
+	YUzk6XBzEhIaKcoYjXtRXO6nlyZKp8YgMeZDsEUY+JgOhzYCXWziWXZFld1HjoDOJrNSzAPnTeX
+	gUIYmNxI2UNivJFbH5jemVCypj5ZltHk62lDj2ggKR9Bg8MLNM0Xty3Ne7/hxoypVyN9/3bC4Li
+	A02HNJxzC8Dej2BtQTIBB1TQP6ZxQR2NJdv7C+3b0titDfEiMeDlMV64XA7Tm6KBQMn05QSjV/b
+	lFrVrYvX1FFLPCFiF5fQBxT/X3k95V5FFcxhHyyrKPmGjRMBtruMjce4IUM0YbFtZLS7uPK0WA6
+	mEJucMvoKKvEKGxCNYzJrUNhhxvLJhW0YCvoagCWkEpi75M6edbuP5/ZrgM13rBJuiXL0VH2gv5
+	66c+kpvsxyeBUtQa+kokgHgVMr8PfwqjCFWqXT4wp
+X-Received: by 2002:a17:902:e5ca:b0:2f0:6576:280f with SMTP id d9443c01a7336-2f548caa25amr18261695ad.19.1797509068277;
+        Thu, 17 Dec 2026 04:04:28 -0800 (PST)
+Received: from cantal.lan ([58.136.231.126])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cc6a8esm73194715ad.61.2026.12.17.04.04.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 04:04:27 -0800 (PST)
+From: James Clark <jjc@jclark.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Furong Xu <0x1207@gmail.com>,
+	Serge Semin <fancer.lancer@gmail.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Jose Abreu <Jose.Abreu@synopsys.com>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+	netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH net v2 0/2] net: stmmac: xgmac: fix flexible PPS outputs 1-3 before core 3.20
+Date: Thu, 17 Dec 2026 19:04:19 +0700
+Message-ID: <20261217120421.1533890-1-jjc@jclark.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,58 +108,49 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211043201.170957-1-ramakrishna.koduri@broadcom.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 10:31:58PM -0600, Ramakrishna Koduri wrote:
-> Hi,
-> 
-> This patch series adds ethtool register dump support (`ethtool -d`) for
-> the Broadcom BNGE Ethernet driver by implementing the `.get_regs` and
-> `.get_regs_len` ethtool callbacks.
-> 
-> Patch 1 adds the HSI definitions. Patch 2 dumps the PXP registers and
-> the extended PCIe statistics. Patch 3 adds the adaptive QoS RX/TX MBUF
-> counters.
-> 
-> The dump buffer is laid out as follows:
-> 
->   Dump offset         Size   Content
->   0x0000 - 0x310f   0x3110   PXP registers
->   0x3110 - 0x3347    0x238   PCIe statistics
->   0x3800 - 0x3877     0x78   Adaptive QoS RX MBUF info
->   0x3878 - 0x38db     0x64   reserved, not written
->   0x38dc - 0x392b     0x50   Adaptive QoS TX MBUF info
-> 
-> ethtool_regs.version tells userspace which data is present, and each
-> version includes the data of the previous one: 0 is PXP registers only,
-> 1 to 3 add the PCIe statistics (96 bytes, up to 567 bytes, and the full
-> 568 bytes), and 4 adds the MBUF blocks.
-> 
-> A decoder for the bnge driver is being added to ethtool community separately.
-> 
-> v2:
->    Addressed comments from Sashiko
->    https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124100751.179270-1-ramakrishna.koduri%40broadcom.com
->    - Split the register dump patches into three: HSI definitions,
->      PXP and PCIe statistics, and the MBUF counters.
->    - Report version 4 only when the complete PCIe statistics (version 3)
->      were collected, so a version 4 dump always carries valid PCIe data.
->    - Copy the PCIe equalization time as one 64-bit little endian value,
->      as it is defined in the firmware interface.
->    - Describe the dump layout, the version rules and the reserved gap in
->      the commit messages.
-> 
-> v1: 
->    https://lore.kernel.org/netdev/20261124100751.179270-1-ramakrishna.koduri@broadcom.com/
-> 
-> Ramakrishna Koduri (3):
->   bnge: Add HSI definitions for register dump
->   bnge: Register dump support for extended PCIe statistics
->   bnge: Register dump support for adaptive QoS TX/RX MBUF counters
+On XGMAC cores before 3.20, PPSEN0 switches all PPS outputs between
+fixed and flexible mode, while PPSEN1-3 are read-only 0. While PPSEN0
+is clear, every output carries the fixed mode signal (1 PPS after
+reset).
 
-For the series:
+Patch 1 fixes enabling flexible PPS outputs 1-3 on these cores by
+clearing output 0's field and setting PPSEN0 when it is clear. Patch 2
+applies the same handling to the disable path, so disabling outputs 1-3
+after a MAC reset stops the fixed 1 PPS.
 
-Reviewed-by: Simon Horman <horms@kernel.org>
+I used an LLM coding assistant to help prepare these patches.
+
+This can be tested on the DE25-Nano with the FPGA design at
+https://github.com/jclark/de25-nano-debian, which connects PPS output 1
+to pin 6 of JP1. My notes on commit 5b9348168b13 ("net: stmmac: xgmac:
+fix disabling flexible PPS output") mistakenly said output 0 was
+connected to pin 6: disabling output 0 left about 15 pulses a second on
+pin 6 because clearing PPSEN0 puts all outputs in fixed mode.
+
+Changes in v2:
+- Patch 1: passed priv to flex_pps_config to read priv->synopsys_id
+  instead of MAC_Version (Maxime); gave dwxlgmac2_ops its own callback;
+  documented the output 0 side effect and XLGMAC scope (Sashiko)
+- Patch 2: added fix for disabling outputs 1-3 while PPSEN0 is clear
+  (Sashiko)
+- Link to v1: https://lore.kernel.org/all/20261210111619.874604-1-jjc@jclark.com/
+
+James Clark (2):
+  net: stmmac: xgmac: fix flexible PPS outputs 1-3 before core 3.20
+  net: stmmac: xgmac: fix disabling flexible PPS outputs 1-3 before core
+    3.20
+
+ drivers/net/ethernet/stmicro/stmmac/common.h  |  1 +
+ drivers/net/ethernet/stmicro/stmmac/dwmac5.c  |  4 +-
+ drivers/net/ethernet/stmicro/stmmac/dwmac5.h  |  4 +-
+ .../ethernet/stmicro/stmmac/dwxgmac2_core.c   | 64 +++++++++++++------
+ drivers/net/ethernet/stmicro/stmmac/hwif.h    |  9 +--
+ 5 files changed, 56 insertions(+), 26 deletions(-)
+
+
+base-commit: 57f37cc793dcbf3dc40dd35493c128e2577eadd2
+-- 
+2.56.1
 
