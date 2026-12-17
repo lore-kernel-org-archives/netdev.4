@@ -1,89 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797467834;
-	b=OYs4na/emHf7fzXf698lmXqivYe/F1iiDam5VcnhwdFf/mwdmfCILj5QdDSvFC5TJa+l
-	 nxhseyWI51DeM0ePwilbGJjIn2vbfE8ejMYa8OgbzOLV4h7DtGkC9V50B5nL07Jezp9Ms
-	 bVUXturJcJ4RYeLU5oChqrr7CiWgPpaeXmptUOA+3LFqPzsrMzfStkRou2ly4vJ8uwMZy
-	 7jX9FZH6KdoMEip3GK/fnqLSPSrLDO3Xti/vel0eGz+RDGgUBZBE0sbpBffAyz55yyYbw
-	 UZEeNC95YPKol04oFojf2gpo58Ya9ufpHte6M6edwFNQjJSI5lNn95doVEHlgAt41vA==
+	t=1797467958;
+	b=gAjK+R6x7J2alsnXHzhF7wJ5NTVxnDz93Q1kvn3DovyvP1kxo7SrLFK98pseWchwhs3N
+	 Kytp41PRGD+JqKxP+q+tI+eSejr2WMp25JO/y8OvafsupQYKsKsljK0wkTG7frsgVbWBm
+	 tzBwzW/NBFFnVeLRCVy+0hEzbfYR3KqhECb1fDDux/noGkMGZwbf6MSlcuWlPp3ZRqg9z
+	 eM9trNUMLKIS97zVGmlWDRLLXHyey1DRAS4XJdjKUNcu0k09twlzeTRf1kUzDst39Rp0d
+	 6HWjxWZJKcOlhf1YRY8VhjOLEijrysp4MwiQROAZqPhO73vzGnOv46kGsDR318Nzaxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797467834;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797467958;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Om/GtWjpVUZIPTtqqPEfT0H2Q+QgMhglt4hXla1aUXY=;
-	b=4H8UFJAazTP9KrPz9x7t6AAaQ/Ytdp1ZG1ESlkL7VV4sO40MrIrRMBvfj7vMmuqInwMg
-	 398c+NcC0uIbqGhAzHAJ9B24pNeH9NaEt1SYThJLtRbmkDxGPJVkp6ukauOMD8wAdWK1L
-	 QxjUDIJaaStEPnDsUxAfP8R6FU0f5sld+vBn8vaIKaYO26Bvh97YsBDNoZR2N+1hIMpke
-	 mKSRw+2JR0dQ6GX6CqodEip7M+z/vSElKW62ydAL8aUi5+zIUvbU5E9uNe9/9FHevJuo8
-	 3B6m++OaeYw5dz7pyvrB3wdUWl8zZZjTwVyp5zHUxNau76O5IR60lgty3xFlxqeOu/g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=DnDsKCLXKxkJk9ZodiRd+CDL/lJVQlUMYbWNcLFdTc8=;
+	b=EAYckh7bAzZmItWGBadddn+oFzmLjLc/lV22UtTeMUzPBiZsU+VsOWHrdob39pRsciEQ
+	 PimzHfRbv/HtGECqSXLAFdxOMDSIicj7bQWxngRIwbSa1DaWdt0Ib/MIF+uFilAB3jWHN
+	 W/i9qQiY81cu6X2jkuQBx9fwVq8StZdrkXXnvaKewGd9rLGNjuNyNMEXK+n6faHCEfmnB
+	 +2N5EsUNyDtuiypqpm469Muc5eACniQfRK2ybcp7ClDWA4o9pLLRRo5qwkUAJ/XwTkIsD
+	 hIijH3qlLAiqqQ3cN35Px8Lbb/msIjatYGDEmcyji3pNTMa1MEICWQufAAUcjvUINIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zYTkRqxS;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TpOnkZul;
+	arc=none smtp.remote-ip=209.85.222.199
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 979B5606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 00:37:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 979B5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEE46606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 00:39:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEE46606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zYTkRqxS
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-33fb4680717so395772eec.1
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 16:37:13 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TpOnkZul
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93909014c85so57320185a.0
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 16:39:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797467833; x=1798072633; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797467957; x=1798072757; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Om/GtWjpVUZIPTtqqPEfT0H2Q+QgMhglt4hXla1aUXY=;
-        b=zYTkRqxSSN9EmWZgTGQ3hr4r04RN6OYkhsWv0B9047WnV9KZ89S5KAIJ2uXnb3my3M
-         PDQSxSqpEdRIBkrxGd0PQJgtO3Y1MnH5xZPg3UBYUMXj07DPQDe1BzmvllscyS6dg0mh
-         nZwKJbiQcs2iOC4Md0WxA703AGzP8nc2siSNKBwQN57krKBzMXi/58ReUzPbwrEPy7Pf
-         RSD7kRt/9CMZ/+t97CVj9oW0gyik5dCF4kWcvHKIJhrUvxG3ATsEqURkQJyahmhbMGKm
-         oeH03TEGRMkXLHRopc9Hd2U78gUTMnT4NI2GCBHQfs2qyItrw23udslEBHPDMZEYBTM0
-         BEKg==
+        bh=DnDsKCLXKxkJk9ZodiRd+CDL/lJVQlUMYbWNcLFdTc8=;
+        b=TpOnkZul0VEmBs8/K7EyoeQxPBL6keIzw+kYFKvuNdez9d1f/+IUPhEbOSRDijKKs6
+         sp+JO5ByOaO/B3PsyQmm7e5f6fDjR2d1F5Fe7UUHElt6E3RrmHHgeUyNBNDZ1HtqzvPw
+         54zGVMwAwRWkj8bZwHLMUylnnCh8Vs3gmCi778aX56+7NnzcwvTlIVXqDglFfTKkctPD
+         wdnQun3wXVf36aoLfPJZYMrNnZ75D06O2FVdbpuqVPX77EcvWb39VOyzIEfcHyOOc9DG
+         cZvTzOOXFsi/VPVbH4CjVFY2Vx1CDcxdxI6xnAAFpzjzk3sGpyg46HQhP0EkPppKdnAO
+         pyRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797467833; x=1798072633;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797467957; x=1798072757;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Om/GtWjpVUZIPTtqqPEfT0H2Q+QgMhglt4hXla1aUXY=;
-        b=HkbCnXZgQzxxXn5jk7apjCoPsMAbnm9n4avORseoqt7vDdqm2ysHIzsYMmAJ0RHWbf
-         qwrdxvPPLeDYbVlnHJMyr6g5sALW3+G38S2h++moTjtMfr0hI3s6nyElR9ATFBwngw2R
-         iOWUfhp6rUVgeZN0FQzCSn1mBrC96UgsiSJNo1XRlInFSFsj3miQ2glaIlf2AqqohsEH
-         ek5UanntH0OzmS6K7lU6OAc+bY5Am0BCydNLk/P0syMWWy422D+CWtRBIptDG9V79zrV
-         paDhWLeiAueLIwnCgIMczIW9tLKVKn3JYNbdi5RYBo98CtNKwMlohifdePSvseq7/ivZ
-         iRBA==
-X-Forwarded-Encrypted: i=1; AL+hErHBIbG84HyOaqFizmgXifdKpoU+2K42pFMcQ2xAL+X4qQEdYNvvV4aH8rlcVmdIXHu42GXORy8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+kXaOyIAV1ioYpygPSCnw/TceYGm5Qg5ygF5jnnskGHEUByW3
-	XsdgSYEuEGIOQdSjnQNgfx3zxLidEuOfjM+w0Ux6OklIPF9zOT+Eapa83Oy85RED0Ug=
-X-Gm-Gg: AZFdTZdPLBlG5jwprP9sjYY6eqTCCAQyQDzA1njHfkw0lfNN8KD3pBt/piogJHUNi34
-	lRdo5FpQvVieP1+elLs2Ex6ntl7EE/YPGBjI7NpUwHB0xd8bIiXF5x0Xr0oV7YYwmAf1m5kBNTM
-	Q1YItPkT1npqUj+yVXrjZS3/oL2Z+IBeeP/asPyD5WhFtnlz+/kGisQeL31VzCmu+9NcIoK0zLW
-	hJcmWQk2t5Iq69UIOzX0u5q+y+zPXyrXKZM9O1km5sPBLNsJWVGdCJWRNuNth/vNY/oiVREow9E
-	vdkQm7b3677HKqwQ8GEzoFb39xqXxajoOTNtOKapwOSDQne5qhpsWII8BjUDg/ck5VlnGwDx4A8
-	FRnsB4AmXZYssKEpdaNCY/dbxvjxjlLMdUkWTI9wbYFdTP4yYNULA0oeVxNUPKco50p2GJLknaA
-	V77x7yDhgDjGih65dpyAOtX9xJ0OyweNhxRs1lTsFxAwT94jV3ZwW5F+KiE9OKVNXo6AO31Tt+Z
-	OPwl8GMevCJrI7ieHkVahisBMX7bn+E6L/vR97KRtc8FKbLAizTQFHCSenjBg0y/+VmoMM0t96g
-	pwO3yCSzsPWOItMxhV7Y02ZQmfjuRKthYjHzsgar6q/i6odBVYIXM/DMgMyDGUCA7mTYQVEQdGI
-	TvM3QeDkUWs+MCQZ6Vkl2KhaIjYyrxVHQsCRts+JZo8i9RYLHV6sZS/h7QUrE+Zp1vCXKRUU=
-X-Received: by 2002:a05:7300:7b92:b0:382:8358:9e03 with SMTP id 5a478bee46e88-38a725d9be0mr23025eec.17.1797467832471;
-        Wed, 16 Dec 2026 16:37:12 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ca5a3sm14873971eec.4.2026.12.16.16.37.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 16:37:11 -0800 (PST)
-Message-ID: <8116c860-1309-482e-855b-1ef74dba4c88@kernel.dk>
-Date: Wed, 16 Dec 2026 17:37:10 -0700
+        bh=DnDsKCLXKxkJk9ZodiRd+CDL/lJVQlUMYbWNcLFdTc8=;
+        b=zZmnF4x+Iiadnh1GIjMhnuJMbKoef/esGEVGPfDwHOixHl5R7WWl2yF4LLO4BDK9Pf
+         K/Oz2n5qSGsEquinuNP7gzqF41c7I5UPnRliu2w32fqIx6JSK7rl19OqJq2NLOnWuUQ6
+         /B7fCt4CM7LKDQmSDZ6xXfyw+DK41ZZ7sgW09qGbd6qhJ/avz9e8EYPOEOBu57oslzr9
+         7ZaqrCBF2kLJBf/5Poyobg4ZhAl1k0L0QN9w9LmOVYZdaqeR0CZEOLq9xPaRP6GDsjXR
+         SQ+WOfyQKyjoVXvcuNxdG8Zj+1iIbE1yhLCnZJWUo7Mv210vCyiKkCIjCFXijaHUuO62
+         mZAQ==
+X-Forwarded-Encrypted: i=1; AL+hErE80VtpSOJJprxYNFgxC+YtKuHaF4vaweQBbkhhAMOSdSS0zgFW75Eo+vg4mDjnYfgVfj9WVB4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGP2nqHG+z7ekCqSCoTDiMX4D0TOX9+bGmJGVhha9/4IzMDNqgI
+	FLAtfWoq7mCG+k4MYgQuW4QyYb2DAYAh2lKCSu3kVOG8fTGg1Q8FlC9HyFRQwpL45F2FR0IpwPI
+	DpxEQLrMdfg==
+X-Received: from qkbbp37.prod.google.com ([2002:a05:620a:45a5:b0:93f:6448:7e42])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:a8ce:20b0:949:743e:9149
+ with SMTP id af79cd13be357-94f0f41e4fdmr12883685a.6.1797467956500; Wed, 16
+ Dec 2026 16:39:16 -0800 (PST)
+Date: Wed, 16 Dec 2026 19:39:15 -0500
+In-Reply-To: <20261210104933.232032-2-przemyslaw.kitszel@intel.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,55 +77,108 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2 0/2] net: qrtr: tun: honor IOCB_NOWAIT
-To: Willem de Bruijn <willemb@google.com>,
- Manivannan Sadhasivam <mani@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org
-References: <20261214-nowait-qrtr-v2-0-3f7bc8d87107@kernel.dk>
- <willemb.1fbaf954e4970@google.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <willemb.1fbaf954e4970@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261210104933.232032-1-przemyslaw.kitszel@intel.com> <20261210104933.232032-2-przemyslaw.kitszel@intel.com>
+Message-ID: <willemb.27e5509c9c16d@google.com>
+Subject: Re: [net-next 1/2] ice: clear stale rate_node pointers in ice_tear_down_devlink_rate_tree()
+From: Willem de Bruijn <willemb@google.com>
+To: Przemek Kitszel <przemyslaw.kitszel@intel.com>, netdev@vger.kernel.org, pabeni@redhat.com, 
+	willemb@google.com
+Cc: andrew+netdev@lunn.ch, anthony.l.nguyen@intel.com, davem@davemloft.net, 
+	edumazet@kernel.org, horms@kernel.org, jacob.e.keller@intel.com, 
+	kuba@kernel.org, poros@redhat.com, 
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Content-Type: text/plain; charset="utf-8"
 
-On 12/16/26 4:08 PM, Willem de Bruijn wrote:
-> Jens Axboe wrote:
->> Hi,
->>
->> This makes the qrtr tun file usable for nonblocking IO that is asked
->> for per call, which is what io_uring and RWF_NOWAIT do, rather than
->> only with O_NONBLOCK set on the file.
->>
->> Patch 1 is a fix for an existing problem, poll never reports the file
->> as writable even though a write never waits. Patch 2 honors IOCB_NOWAIT
->> for a read, and sets FMODE_NOWAIT.
->>
->> Signed-off-by: Jens Axboe <axboe@kernel.dk>
->> ---
->> Changes in v2:
->> - Add patch 1, report the file as writable in poll
->> - Note in the commit message that FMODE_NOWAIT covers writes as well,
->>   and why nothing is needed there (Sashiko)
->> - Link to v1: https://patch.msgid.link/20261207-nowait-qrtr-v1-1-47f9704c33a2@kernel.dk
+Przemek Kitszel wrote:
+> ice_tear_down_devlink_rate_tree() frees the devlink rate nodes with
+> devl_rate_nodes_destroy(), but leaves ice_sched_node::rate_node pointing at
+> them. The pointers are only reset when the last representor goes away, in
+> ice_eswitch_detach().
 > 
-> Patch 2 from v1 was already applied. Please resend patch 1 on its own.
+> If DCB is turned on and off again while representors exist, the next
+> ice_devlink_rate_init_tx_topology() (e.g. on adding an SF port) sees the
+> stale pointers as already exported nodes and passes one of them as the
+> parent to devl_rate_leaf_create(), which writes to freed memory.
+> 
+> Clear the pointers before destroying the nodes, as ice_eswitch_detach() does.
+> 
+> dcbnl ops can call ice_tear_down_devlink_rate_tree() while a reset is in
+> flight, or after a failed one, when the Tx scheduler tree is gone. Make
+> ice_devlink_rate_clear_tx_topology() skip the clearing then, as other Tx
+> scheduler helpers do when the port is not ready.
+> 
+> Reproducer:
+>   PF=eth3
+>   BDF=$(basename $(readlink /sys/class/net/$PF/device))
+>   ethtool --set-priv-flags $PF fw-lldp-agent off
+>   devlink dev eswitch set pci/$BDF mode switchdev
+>   echo 1 > /sys/class/net/$PF/device/sriov_numvfs
+>   dcb ets set dev $PF tc-tsa all:ets tc-bw all:0 0:50 1:50 prio-tc all:0 4:1
+>   dcb ets set dev $PF tc-tsa all:ets tc-bw all:0 0:100 prio-tc all:0
+>   devlink port add pci/$BDF flavour pcisf pfnum 0 sfnum 1
+> 
+>   BUG: KASAN: slab-use-after-free in devl_rate_leaf_create+0x109/0x390
+> 
+> Fixes: 86197ad5800b ("ice: set Tx topology every time new repr is added")
+> Signed-off-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+> ---
+>  drivers/net/ethernet/intel/ice/devlink/devlink.c | 5 +++++
+>  1 file changed, 5 insertions(+)
+> 
+> diff --git a/drivers/net/ethernet/intel/ice/devlink/devlink.c b/drivers/net/ethernet/intel/ice/devlink/devlink.c
+> index 5a69f0f8a7bc..80c79d167c95 100644
+> --- a/drivers/net/ethernet/intel/ice/devlink/devlink.c
+> +++ b/drivers/net/ethernet/intel/ice/devlink/devlink.c
+> @@ -705,6 +705,7 @@ void ice_tear_down_devlink_rate_tree(struct ice_pf *pf)
+>  	}
+>  	mutex_unlock(&pf->vfs.table_lock);
+>  
+> +	ice_devlink_rate_clear_tx_topology(ice_get_main_vsi(pf));
+>  	devl_rate_nodes_destroy(devlink);
+>  	devl_unlock(devlink);
 
-I'm confused, the reply to this very thread was:
+Apparently clashiko was unable to test. I'll share two offline review
+comments (only sharing the high ones). Let me know if they hold water
+and this needs a respin.
 
-Here is the summary with links:
-  - [net-next,v2,1/2] net: qrtr: tun: report the file as writable in poll
-    (no matching commit)
-  - [net-next,v2,2/2] net: qrtr: tun: honor IOCB_NOWAIT
-    https://git.kernel.org/netdev/net-next/c/86fd18c9fcf0
+Skipping ice_devlink_rate_clear_tx_topology() when the Tx scheduler tree
+is gone during or after a failed reset is not enough to make this path
+safe: if devlink->rate_list is non-empty (i.e. a rate tree was exported
+before the reset, since ice_prepare_for_reset() clears pi->root via
+ice_sched_clear_port() without destroying devlink rate nodes), the very
+next call to devl_rate_nodes_destroy(devlink) crashes with a NULL pointer
+dereference.
 
-which I took to mean that patch 2/2 was applied from this thread, not
-patch 1/2. Then I ask about patch 1/2, and you want it resent?!
+Specifically, devl_rate_nodes_destroy() invokes
+ops->rate_{leaf,node}_parent_set(..., NULL) -> ice_devlink_set_parent()
+and ops->rate_node_del(..., NULL) -> ice_devlink_rate_node_del(). Both
+callbacks unconditionally execute `tc_node = pi->root->children[0]`
+(devlink.c:1197 and devlink.c:1045) *before* checking `if (!extack)
+return 0;`.
 
--- 
-Jens Axboe
+This hits deterministically with Patch 1 alone (and via
+ice_eswitch_detach() after a failed reset), and remains reachable with
+Patch 2 if a reset clears pi->root between
+ice_devlink_rate_tree_is_exported() and devl_rate_nodes_destroy().
+Checking `if (!extack) return 0;` before dereferencing `pi->root` in both
+callbacks fixes all of these cleanly.
+
+
+>  }
+> @@ -842,6 +843,10 @@ void ice_devlink_rate_clear_tx_topology(struct ice_vsi *vsi)
+>  {
+>  	struct ice_port_info *pi = vsi->port_info;
+>  
+> +	/* the Tx scheduler tree is gone during a reset */
+> +	if (pi->port_state != ICE_SCHED_PORT_STATE_READY)
+> +		return;
+> +
+>  	mutex_lock(&pi->sched_lock);
+>  	ice_clear_rate_nodes(pi->root->children[0]);
+>  	mutex_unlock(&pi->sched_lock);
+> -- 
+> 2.54.0
+> 
+
+
