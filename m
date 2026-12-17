@@ -1,100 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.218.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797480404;
-	b=YyLOBLYa/9DMhaH0vPnF4iz21KiwaILwrJYXrJt17d+ihfeS0/7IvTVyxc108EemY0Ml
-	 TE4yJSfW2m5qKsEdegEmatJQUu+JanXA6rBkrx/zuWg+k2UNBV7NgTQUq5nO2oWRT7K+o
-	 iw8Ft8c4O07SEG7ZOk3lCA+xFH9/jByF+7ExexIQ+ToD8W3erBHp7SQYII7DrsyD3hOY7
-	 a2c4E/bpjFYFRNrBLuvKwsvFPfNg2qdVlIpH1DUdpyzp5kUjT9wO9XqMDSt/XJ9MRTBvV
-	 ktHQlu9LOe0mhTs/c0KTWKsB0OL99T0yPHDpZa2aq1HXXWZfJoA7XbBJ/7aOHhyIouw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797480404;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=MFZ5g6ePWck4RnftCAKBYaj5N3MJY/Pg8EMG4OP6CPw=;
-	b=aktY4D8dGxpx3Sed88izXKnrCCq9jY+ybk3pRDdNddzKG9AGfe8TP+0PoUslX1O7poV7
-	 4/LK0Mx6UulaM0fqpCSs3Pq4M/pO+LuedPk4lZqTNgYekbeQpg/s0TL8gU68BgNYA7ITh
-	 R6DChUfW8baC+nb/d2JSnlXIhmHus2Doy3G/6KvmePLXVLWaeflM/+cRQUyTWX3EvdWL/
-	 prIaf0M4gQf0lRyE7U9hJ9YZ6Q9s4/+94i8acillM/su0Nbbhv/smmXovvAVRflkD9hgE
-	 WyxvoXcP9XfgaAQFN2lSvu0zky4OZUHqarQRL8J7asjMuhshv2D3M7uuo4LqtgnO3Xw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudlinux.com;
-	spf=pass smtp.mailfrom=cloudlinux.com;
-	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=UpNbMJNk;
-	arc=fail smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49AB2606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 04:06:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49AB2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cloudlinux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudlinux.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797480928;
+	b=Lo19ObGTJMquuDkHxNJZMdSK3egv/udikv7MFVjXZvoC1WiFVezjKWxxrIf/4S1AWrwi
+	 M0M41sxLmqTV1M/OivNSGikxrl6eMT8jYIzc4A1kARilZaSJ9NTv4Mx0FhFu8m7+Snqri
+	 AAg2YU5XPxzQdtV28pZJ2+N+tfA+YCobnt2RBeA57i3MkYcn2ApngHqbrc+GMOdvVU+hl
+	 WbQMLu231r6FRtTqlhupSFBWC0rSLE+sisDa37iaA5k6YohlZwQxB5K1zjllThm0RQQxQ
+	 Mt7l4yIoQ7cnzspykH9F5m7BMY9rFQh6PlKJg7p49SHWKysbT7i8Qt3wspMel2OMQuA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797480928;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=GTabusRUh62lVXfzInncnS0w2NVJBAYiCfw0hSkzGs0=;
+	b=q18Bp2qnQIhgC2C2FCRRxz2IpU7tJup1iFHdIyMHjIEbOPpHb7pQfg6i80Cndi4Enpmm
+	 epf01BSOMEYrvuS6H1C8bZoHpIkdss5cd5XJglc3K9N844H0vAjFv/2MB2YyUyo/7KJrk
+	 6EIGH/bQ0XWzSGtaeRfo/ZWz5vOBSO/catcejeumVLolfbRBJoQxtC9hDLeWAlNzJHLSP
+	 fN8QzzkrmX00/n6Oba3b1Oj6p/XWVDj3PToqRRitV/FIT6xb0fZyJIBmBsSa4GqzYpSIZ
+	 UI5xMeC49W8bQ+jdEakVSHCKMQdsBXxjb4MGp4/Asd/OFwLIsjEZX9fYSWZAEVGAd0w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jHzHG6PU;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3C11D606A327;
+	Thu, 17 Dec 2026 04:15:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C11D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=UpNbMJNk
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c4d28f75d62so54739266b.0
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 20:06:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797480403; cv=none;
-        d=google.com; s=arc-20260327;
-        b=r/2ulu7X6kuiwqvzaIsnH4wlNst5RR2KUrZSStYiKHxBkMcEz2Fw9vL0DxhTphPRqW
-         iGxlbqYGpnVUWAtiHJ3MgNuFghjFDE8p3LQbubh9vrhMpWAjFV4D/VLZS/VUP5udL1UF
-         hclDSPQ9Bew6n/bwhvkXRc8dnp6Mo5T0r2VwvapDZJNC52x5sZV/SC2792DkJl6UTRp9
-         B5CCBdc7JA9VZxJSyJa39frSpbXRbtmqNWcIWSxUAgWzhiwEDSY75vuTpXdCNen/MnXx
-         ljHZdcGBxajI49b25LnbGVaMlzsi7gVa64yBvYA4+35I846IQyLkVSUeytV1iyk2ZpWj
-         ukaA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=MFZ5g6ePWck4RnftCAKBYaj5N3MJY/Pg8EMG4OP6CPw=;
-        fh=ovTtOrIsL3BqQYxHupww1fsGC4cdsRpNK68jJAkn2Co=;
-        b=hjvKh9nvNAHaI+ZNBJeKKAn7c9n1jdPiF+cSJKq4Kh2z5cTOKMAK3Fi15qZEZ+/8sQ
-         H2On3xWw/BMGl/+spIKySnSvtfZHowlqciXvNzmW1tvkL36iHvl1O4gFeV/RumHoZSyi
-         R9AaNctRxw6Hk+j04MG1ZmHEq1XvhB5povyxaAFUiRll4PLT0MqhEtpI8YPw0T3g4icN
-         ys/6I+XFvKPYqc5bpmYcGXFl+3Jiv0x+VEjIAalkpX7DOYi8sKCYuUlRLKww+4cdfEpK
-         6pd51w4014745f4qqtgao4+vFnHdDukIUEtYcf2ZQnML6WbiFvdbLuM9fQAyYiqvHP+r
-         RF8A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudlinux.com; s=google; t=1797480403; x=1798085203; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MFZ5g6ePWck4RnftCAKBYaj5N3MJY/Pg8EMG4OP6CPw=;
-        b=UpNbMJNkyRTRZZuBjQCKKJf6rAmYKwS0fzY3/HB/U9DOeTYr/CllHQBjIZLmKOKqX4
-         GBe6/15j4vqJFB3v4rOz8RCAX0HMb2UEGTGOcvRxYgevODD4UgPoCn1J5vUf/fcEdrxO
-         xKaYrN25bHIY7SP8pXe663guyPPN7cQ+EMU2xBPdYy9FjsBIfZo1RoNNq8wzuL5oN2fN
-         XoYYZ6ry6S/qWQroWtKCAoI+ayMDw1/jNn/fTTzBIXIt3dVmEnggu4DnuEdqXWqBNVP/
-         SRsIiw6j5VVCxvPeWHczJ9b52Lxxdyhui5r9FsM8scIkZ1e4UvruCgjPKneRNsTbqpkx
-         4j9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797480403; x=1798085203;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=MFZ5g6ePWck4RnftCAKBYaj5N3MJY/Pg8EMG4OP6CPw=;
-        b=hETUOrpOLB90z2qwlowQ2b1W4jmmH/96E+E3JcSsiUmW3wQjnkYUK53tGYsbqnlKYA
-         AnKnsn1xind5klvFHYZaATjOSTDmU+YrH9TQeMGqhxhpzKJVTSIJ9oAkKiUxO/917+96
-         oDBGMhVETI0IQ3Oe9jSzKxX5uVECi3mj+lDdYep/0B5i5EYg/mFvK78ejGMRZSt0e1yc
-         D6Vf81ifkHZTnTLry/12DVhpn1whyorlzZQ46t7bDFk7bZ0ntBxm7YGyxKwoO3zuqEDt
-         LMl5x0bv5FnvftsNINlKUxKW8vWYfNNrBzpGAG7SVyNwxHEcbz20bRD9qzwtwnlISt74
-         +fHQ==
-X-Forwarded-Encrypted: i=1; AL+hErGG+aphw9LOsPG/qdiYRrzFBvocFWfWfsO3MMmLw1K1veESwSqvqpMUtZv430rOInfBa3Yvza0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEfBdwl/9PKn7fp9vbwE9Zzn8QcZRo4hFcrOoFlUQ/sGVKen5Cr
-	P2W819EBTdvK2Pbvh50KxtihcVY5eTB3xt0U/uL+HjB254c1OItrzjJzksStR0kmpeo11q8LEXZ
-	PvZxox5ev8Fo+pULom05W0u3/ag5frD4hpkFoNuQOwg==
-X-Gm-Gg: AZFdTZcx5sGUZml82lQ7JmJttSt4+vXq1oHawZyS/MWMxhZlWuB4aqRheb71eChEXti
-	bN3yGkqGaPmul1n+6a8ojpUPHUYTamGB3MAp/jvMBqpKnlGTmisQtxhRnBDNtBFp5whJhDQN2+v
-	LPYozwNwB1NUjsxe2bfeESUEuHxz4paMViWD4DYoaRWB85Tb7iILDGbYeq5vyKQeCSnWVVZJcEV
-	PHu1zQBa9B3wSsjapBKVM/YoDLzxmYUw6UfFxJ1GDdqcewVPuPZZ68WaRunHJBkYTnz3/0bIiGU
-	OjjBDFsOhIt0SmcNRMRC8ykaKppXSXgbeyZpiD8kcIKnca1+9+0G5Jf1HTXYNSMWg1PDLM/Hgfi
-	S+JPfKgKBqq5LTefIROiIzWIczOeQQ3CM3EPZgWzZypXwy4knQGMIZHHhlmfT9palpuD0dtpQ+I
-	lHMF4r1GCe44ixSKs=
-X-Received: by 2002:a17:907:c17:b0:c51:3b09:f7f8 with SMTP id
- a640c23a62f3a-c56a35bcdcemr33209966b.25.1797480402761; Wed, 16 Dec 2026
- 20:06:42 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jHzHG6PU
+Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
+	by linux.microsoft.com (Postfix) with ESMTPSA id DD0BE20B7175;
+	Wed, 16 Dec 2026 20:15:25 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com DD0BE20B7175
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797480926;
+	bh=GTabusRUh62lVXfzInncnS0w2NVJBAYiCfw0hSkzGs0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=jHzHG6PUfqR5vGv+q70hnZzCFHxNnfDOIpYtyvL39YnqO7KY8LQzPZmBNtqjqTDJD
+	 NoEPBzohCc9mrpaOHvrQ76F7FTRXmZ0vdjf+Knd9YnETVPqkqPiGHSxt/7DqrTaXgZ
+	 BBl8qmUr32UNxRR3NWE0ZAZtTThBf5se60o1JzNc=
+From: Wei Hu <weh@linux.microsoft.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: longli@kernel.org,
+	kotaranov@microsoft.com,
+	kuba@kernel.org,
+	davem@davemloft.net,
+	pabeni@redhat.com,
+	edumazet@kernel.org,
+	andrew+netdev@lunn.ch,
+	willemb@google.com,
+	jgg@ziepe.ca,
+	leon@kernel.org,
+	haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	shradhagupta@linux.microsoft.com,
+	horms@kernel.org,
+	ernis@linux.microsoft.com,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	linux-hyperv@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	weh@microsoft.com
+Subject: Re: [PATCH net-next v16 3/4] net: mana: support concurrent HWC requests
+Date: Thu, 17 Dec 2026 04:15:14 +0000
+Message-ID: <hwc-v16-sashiko-reply.e9f756a59a4d122febe8e801c2e5a622.p3@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179741782007.3136.4095936945373520615@kernel.org>
+References: <hwc-v16.5fbcc46c021fbab95eb9a0844e9c7f63.3@linux.microsoft.com> <179741782007.3136.4095936945373520615@kernel.org>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,44 +81,74 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215134256.1953484-2-rmustafin@cloudlinux.com> <179743181455.3136.16247710532776431380@kernel.org>
-In-Reply-To: <179743181455.3136.16247710532776431380@kernel.org>
-From: Rustam Mustafin <rmustafin@cloudlinux.com>
-Date: Thu, 17 Dec 2026 11:06:31 +0700
-X-Gm-Features: Aa3M54qsGsiRDEBhrW40Co3jtFWmxNWXjVrAtGp1G5AmaB1gWawUY8IRNn2hFrc
-Message-ID: <CAG6=z5v6XYZaDaTEY9OdeDfYLycEk1DWn8w74YN=-6X_hxA+bQ@mail.gmail.com>
-Subject: Re: [PATCH ipsec v4 2/2] selftests: net: add vxlan over xfrm tunnel
- MTU exceeded test
-To: netdev-bot+sashiko@kernel.org
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	willemb@google.com, horms@kernel.org, shuah@kernel.org, 
-	netdev@vger.kernel.org, ipsec@lists.linux.dev, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 9:36 PM <netdev-bot+sashiko@kernel.org> wrote:
-> > +     echo -e "$out" | grep -q -E "From fc00:2::2 icmp_seq=.* Packet too big: mtu=1360" || rc=1
->
-> Does this grep see the Packet Too Big from the __xfrm6_output() branch
-> that the companion fix changes?
-> [ ... ]
-> The test does reproduce the oops on an unfixed kernel. Could the commit
-> message say what the test actually verifies? Alternatively, could the
-> test check the PTB produced by the fixed path?
+Thanks for the review.
 
-The test sends three oversized packets. Without the fix, the first one
-triggers the oops. With the fix, it is dropped in ip6_fragment(), and the
-Packet Too Big goes to s1 itself, the source of the vxlan packet. vxlan
-does not notify host a on a routed interface, it only updates the MTU of
-the route. The second packet exceeds that MTU, so s1 sends a Packet Too
-Big to host a. This is the one the grep sees.
+We will respin the series as v17 to address the healthy slot-waiter
+timeout regression and the timeout debug-log issue below.
 
-So the test verifies that s1 survives the first oversized packet and that
-host a then gets the correct MTU.
+> Can requests to a healthy device now fail here under contention?
 
-The IPV6_DONTFRAG half of the fix is not covered, because vxlan does not
-set this option on its socket.
+Agreed. Bounding healthy FIFO slot waiters with a single hwc_timeout
+budget starting at enqueue can return spurious -EBUSY under normal
+contention (especially at depth 1, and even more acutely after a late
+reply brings abandoned_msgs back to 0 while hwc_timeout remains clamped
+to 1 ms), and callers do not retry -EBUSY.
 
-Br,
-Rustam
+In v17, mana_hwc_get_msg_index() will keep queued FIFO waiters sleeping
+unboundedly (schedule()) while hwc->abandoned_msgs == 0, matching the
+original blocking semantics on a healthy channel. When any in-flight
+request times out and transitions abandoned_msgs from 0 to non-zero, all
+queued waiters are woken immediately and switch to a bounded
+schedule_timeout() clamped to hwc_timeout (returning -ETIMEDOUT if slots
+remain quarantined). If a concurrent late reply brings abandoned_msgs
+back to 0, remaining waiters return to unbounded FIFO waiting.
+
+> Can the choice between -EBUSY and -ETIMEDOUT here race with the slot
+> holder?
+
+Agreed. With the v17 change above -- where waiters sleep unboundedly
+while abandoned_msgs == 0 and only enter bounded schedule_timeout() once
+abandoned_msgs > 0 -- this expiry race and the -EBUSY return path are
+eliminated.
+
+> Does this debug message still match what was applied?
+
+Good catch. In v17, mana_hwc_set_timeout() will return a bool indicating
+whether hwc->hwc_timeout was actually updated, and
+mana_gd_verify_vf_version() will log the dev_dbg() message only when the
+update took effect.
+
+> What happens if the device never answers the timed-out request?
+
+Quarantining a timed-out msg_id until a late reply arrives or the
+channel is torn down is intentional. Reusing a timed-out slot while the
+PF may still deliver a late response for that msg_id risks copying the
+stale reply into a later caller's buffer and completing the wrong
+request. On PCI, the resulting -ETIMEDOUT triggers service-work recovery
+via mana_gf_stats_work_handler(); the absence of .schedule_serv_work on
+CDX is pre-existing bus behavior outside the scope of this series.
+
+> This isn't a bug, but the quarantine looks like a fix for an existing
+> problem, and the message only describes it as a mechanism.
+
+We are keeping slot quarantine integrated with the concurrent HWC
+request model in net-next rather than splitting it into a separate net
+patch, since the per-slot reference counting, waiter handoff, and
+channel-stop draining in Patches 2 and 3 are designed together.
+
+> This is a pre-existing issue, but the newly exported helper keeps the
+> old semantics. It reports hwc->max_req_msg_size, which sizes the RQ
+> buffers, as the request limit.
+
+As noted, at Patch 3 both bootstrap limits are 0x1000 so the two values
+agree, and Patch 4 updates mana_hwc_get_max_req_size() to return
+mana_hwc_tx_msg_limit(hwc) together with the rest of the PF-reported
+limit enforcement. Keeping the limit-semantics change in Patch 4 keeps
+Patch 3 focused on concurrency and lifetime serialization.
+
+Regards,
+Wei
+
+pw-bot: cr
