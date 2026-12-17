@@ -1,142 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521336;
-	b=zPZV2HsDJ9WUfukuIn6b/5bYFbqky6UH18+/A+xXNziKn+wYErjg6S4JKs+3qWZQxlGm
-	 b9BqFesRrmdD9IktNRVHHzfcEt6vwM54MSeNipBmkLorQl2XkViuB/qEps/3HdDSGjN8/
-	 906rXUS2ONJCRoA5LplEittNxUFHM10U5UUWGrvaEEFY/2lfaeiPwWs4uF5dyJZ72NYJW
-	 mRWF9WbCDWmWf+axpMOhqCZTwPG5mLLvd9F4R5XXNPcQ+ll9yhQplliastGiSPTf9IH5k
-	 lKJNoKuIz+cLMFopV0QiSjIIXiPu8FvDZHmsLueqGi/riF6LyK3iqKcEJ/iGHvGldeg==
+	t=1797521359;
+	b=Z3UVD+J6HogyqmYQM26NmUeKCCrrbpNue4fFPLNfKiDnnxlW2oZnBDMPD9vnP+V3z4DP
+	 yr57sUymp70PDYQyQakPIKQ2EbMOglMWdUpoALUHTFmYpt7pHaL9tkzGkDT4DXBhNc++w
+	 6CACgWd0nsvkkVzpdr/wQRCfQO2yxOuQxnh+wCtDaLH/fzOVxnDQOxp6dTVc2nSQBkGmf
+	 W0Rr5aoPK8y8OSfw8frOJSA7XFE2i8IvIriN1GK/LiHXvpK2pAYKMnz1wH2Bete8EdrBj
+	 nrsUJzD2I5SsrY3ZJzA75tZCcyUzKnY0hq6EZ2exfavn4gdIbgYNvJFuk7XYEoWOu3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521336;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=5hcUHAqn8Ikh0o7LVyckb0UrENjFxTKGkXn6yFk4Hxg=;
-	b=MjLxP9vRa4mYDsOYFjwciT4zXUVG7sMp0Vp1gKFIxb5sBVF4uci7RkOuSKQLBbMrwFrl
-	 nMrNjuYYUuJCrJHYLeqyYo85DeMSj5pKyKgLMuSZi/cHIvM/u9nBcl1kO7mFKQmrnKR69
-	 allFMa57yt1kG1LkEaaNFwAFq3xnA2gWsNeTsy2jCgGQvTn/QmDuwr8GHO4YazaM9Njf2
-	 deiF6Q1u8HALVeAG87u0WhQKa0kJ6wg9XCMjpk7tZv9NhrcrhiNodS4AsFRXUvRJdIMW3
-	 +IiK+IKqg3U5v8JL1FhEP9+Y7V+ku74b08EaopnhBJFXdhZS0uHKTDewWwBbPqooUbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521359;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Date:Message-ID:In-Reply-To:References:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=iC+8LzPMZavj1+KzyQSN1uHtVFd+PIIpaH/UesagexQ=;
+	b=qagsjX3mWlfPfCH1/ErLj2n/UUAGf3znXehUymi9jI1Aw2ZVLjnONhtOgFz6SG/sbt3H
+	 qOQqlO0P9a5K5QAx5rLaXLBTCdexGCT2fTVv/pUqCFyF6zvjZ9A9p+TCwlPWNM91xWsSF
+	 DukWUt0i3V3zQsqA3P3lX571BwlnAAtOqdsGaE63GZ2UocgQt6Jpe8LsqtN9xPcDjf+Ef
+	 Jwe50R6/kZFvyRumajF9rSt8Jo/R961gzBmtjIbVXVcvqYj9pq9fNLMVBU2h0B6uExoTK
+	 fqLoH359ZaM4vJ68S6hv/No0evtdgBlCj8FtX6pRxy88DaMSwEJsJx7zfAij8pzYLUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=SdHPJfG2;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=nU4v08VT;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OTgt8veZ;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B670606A329
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 15:28:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B670606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72339606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 15:29:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72339606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=SdHPJfG2;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=nU4v08VT
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id DDB2D13004C0
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:28:55 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:28:55 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797521329;
-	 x=1797524929; bh=5hcUHAqn8Ikh0o7LVyckb0UrENjFxTKGkXn6yFk4Hxg=; b=
-	SdHPJfG2mH5lGjXYADfFgUet/98yHfMmVx1HQHHc0goupDrBxT1PrGgSCalWMnpB
-	kNRM1oV/Tj9a+RtyF3ELYVwei3ygHh430gAprsC/rBTCEgDTCn9hJTYxl2vW5QdX
-	3FTQ7KL/1becb/Udw18qdXF+P4SeVTcTnoxrkLXF4b9w6JBf2H8TJNpBPF168VoZ
-	Z6rmFTZRXnSBh9j6/nsg9K/Kr1GVQUeBAAsx41uY6ECe3l1Ws6V3Ebn5SouPwuAf
-	sQ5KoegRnMaOUtBUkJAFM6h+mpD4SM4jefCYzrZqMio+D4j8Fnz4xljhGYwoTNSh
-	0lUe6T1O+qai7aZXjcR0bA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797521329; x=
-	1797524929; bh=5hcUHAqn8Ikh0o7LVyckb0UrENjFxTKGkXn6yFk4Hxg=; b=n
-	U4v08VT0Y0vuX2bTzNKykoQguh8qSxnuHNoRANGoDhPkKYxTxkCKKZgQys5lIAML
-	S1EfQ9WGymZw43G+j6E2v9QC8Qf2+JbUZnY4aNZcLuTYebKwU3CK5U+e5qpBnAXs
-	G5qb1/Y0v5IX3A4tZ/izI2H/yY+eZ7fCACrRRdQ4FhR+hZhSOicK1siVR5DxAuZD
-	FG/NycYtqamWvAHRjeM7AfI/PUwE4p/Yuge6EuDWaOYtYQKXVToH1vMs9zNvy8T+
-	xSdUfbF8LeJt/x/f/GExl/Cfx/Y/lI2JZu+1hxKxmRB7c1WScgI6zD24DbQ7MT2B
-	8F2+wLfe7VTz+bgfQB14Q==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797521329; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:D2Z3XeOSRqU9BfmzlvHrmonX2j5vS9jXzX/UbXj201Yfrq1
-	wx8nZ8uQ9jo5+3jjEXFhAEtrust8OSThpK7MXKwzQR61TCBtGSF5SuRgKFeRAkcT
-	hxKGNffFH/qTuIaxlU0gOvDom2fgDvbmAu70y5+acHeMOesWsb0BJEc2iI3DTVBq
-	7+6dGZtfePKms1tOhvh/DiS4zDLj8Gxb6M7W9ltAmyL+rgUga/fAULNhNifTzT7O
-	j/5yNTu+Z3t2BlpsbP5jsQGHUqxDlO4HskDBkxxjLB0wi3s5tNbVNJZweVrCiHg9
-	a8jBbyaQ18GP7Xwz+WfgbwkCGrRebF1qQBoYyaw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:VquqD3iZXJcOWpnUVP1xJjbD+isBhsrhyTw48/0NiFs=:6NxL2IlapEFxjY7aMrTjuB1sBHe0QFvg4gUE0lSImZ0=;
-X-ME-Sender: <xms:sP8ja8nYWxhcgMAf_B-RUkbQl4bBVeb9jsyhh0rx2mNslgTI4OPI8g>
-    <xme:sP8ja2q3uuZhsNi6yjRiLktoIp0pUcklxwuAj6n8kXDFa9FOcicQJVMunlXgq5h2t
-    qY2c1kRNgGEhl5y7oosjlfgmm9ZbFnD1FRjGJXsKT3ulvux5My84dpn>
-X-ME-Proxy-Cause: dmFkZTEXtCKqN0MAyIfCnVe0GVbAD2R9MCXoEXp11h+vqLKsys/rSXr5Y26m5Zgca4xWEj
-    FST4qxBiD9ylrQBXJsvro/5X0p4ZgMBac7xj6Hb/7VDMx0dtEtetIINV/CJCVw3uhSm4D6
-    +1pHQryJmZOle7RN5PL/L5lItleW7zgRTpQmU9HeF8+/pSytzmuj1l9kTNV7r8eHx0i463
-    snm9FxUAE8oEAu/V8T2xwdIGoU2650v9aT2V1oo5XT9QWWOqfJzfx707qib6QxnAScFTrD
-    Q9DnnOiJsX0B834oXw2uXZyuallDGFWOIP3UnbIYIkff0IyQ0txoROE0D4T5RDPbmdcRU2
-    FlI/QyrrwS50m1e3dO6GHI6Qs87XHYecuaD68HhfYghegWx4yekihuqAYbBE0QtOApxAIZ
-    LudY7ozAVsgwJZ/rtq2tK43CpHUvU6zImEUiRibWUlpkTH/VT+4o2+0qaaAl8wObIGKwAs
-    ATpIkr8QCkcJfydL1KWnX9QPb8cq+BqQwKxCMP8M3Pt7J+7JDsYChx6iqYZ6jOUL/ndPEu
-    zxr6kKmv79+IXjOuZVtEVyrk7WWS+3KAsUcEzPeUPH81zDkeuiHIVwd+SsvkaX7Wy0DCX0
-    PoFOUjgOuPZKuotTjYILTNtu4lgX9RcSXaQY0GkdWGXS8yB14+t9DhSzlKiA
-X-ME-Proxy: <xmx:sP8ja_MU3ozBnTRZbxvzY7Gamr_bg8l7ZVpw2bL4zqYfxdPqXpqIdg>
-    <xmx:sP8ja1GgzxJKbFqwViPwkEEcV4fQwd6WYzurc_hSe1IXyoyDUrXsmQ>
-    <xmx:sP8ja9pM9en8qGPDA0khoDjcdHRM9bV7sEypobxG_Yxu3btJrJ51GA>
-    <xmx:sP8jay-DB9xMvh5Qu4bvNEEMX0cqfiPnZE6-fvXg3_QZMrx9T0JrlQ>
-    <xmx:sf8ja6NFPsQlS4HEnbReP67Mzy-5oWVdLrydF8cIhlm38W1ifX274mpn>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 17B3CB6006E; Thu, 17 Dec 2026 10:28:48 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
-From: Josef Bacik <josef@bacik.io>
-To: Matthew Wilcox <willy@infradead.org>
-Cc: Christian Brauner <brauner@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
- Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>,
- Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>,
- Aleksa Sarai <aleksa@amutable.com>,
- Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>,
- Kees Cook <kees@kernel.org>, Andy Lutomirski <luto@kernel.org>,
- =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- =?utf-8?q?G=C3=BCnther?= Noack <gnoack@google.com>,
- Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>,
- Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Simon Horman <horms@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
- linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
- keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC v2 00/15] fs: add seals to open files
-Date: Thu, 17 Dec 2026 15:27:04 +0000
-Message-ID: <1797466330.dfa579543106@bacik.io>
-In-Reply-To: <ayMfV-aASdqJgqus@casper.infradead.org>
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
- <ayMfV-aASdqJgqus@casper.infradead.org>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OTgt8veZ
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f1a4443407so4715715ad.3
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 07:29:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797521359; x=1798126159; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:subject
+         :references:in-reply-to:message-id:date:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=iC+8LzPMZavj1+KzyQSN1uHtVFd+PIIpaH/UesagexQ=;
+        b=OTgt8veZGKLk3Thw3yEEkqs7e5G5m1iTrOSkJuy+nULejbfOVcwqNHIIS6YoE71o0c
+         5eGw4lg5rnd6gfTHf5cg1rUlhAch2dVH3p0cOAyOSZCJ88Q/lXN3JM6tVqAHLxf2MRUs
+         MxogNYfO4i9ThFe83BYFkUJUmDvbVlLHlPZNhvwRwvhgdOPFNCQ1O6MTE76tW1a24jNn
+         3TuNvASsqhr/Y/lZQkDTyBWAXuxYszjjzVM4N/lEeI3XMZQ4ATsq2V+IdqR7G68i+5QL
+         o9WMVQZ6g6VrjzvFiblgSPVlpi3OB9NgcupR/TbrZTw248VIpklWlQKAG0EvZDgIOwSJ
+         ++Zw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797521359; x=1798126159;
+        h=content-transfer-encoding:content-type:mime-version:subject
+         :references:in-reply-to:message-id:date:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iC+8LzPMZavj1+KzyQSN1uHtVFd+PIIpaH/UesagexQ=;
+        b=z8P2zxt95riMq6ucrvX7Z7hv54TG82GJacI64LiiAPHzRlRG+TesyTuJS5oYMSNfkm
+         CwJ9PxWDmJl5oBF+3AYauczDkmUXhEGZ6wcvhH2ZZG4A2FrNc4+EWNPROcEqJ1KWpG9l
+         7V2yXTayiPi9DIlhugLYOlhKHGvXknQNjrTYN7JYUABMea1AyKvXHETEHQ0WU4DHyzSu
+         /KBLv47634f2t0bYoOWJuWLy6X84SzxSTvRIbPc2cX7ilyMMljkYdCUKeKbnV0Z0O4LS
+         4F9S72r2ahD3FNalGBsUuXBSWbJe3GHphy/5BBZoV1ZtgkcCynh6Z7oRli56fdghtjId
+         OfDA==
+X-Forwarded-Encrypted: i=1; AL+hErEcV4mULbxfVbJXMMoKyVOfktTtu5ynCpHi5dBCmiJURsP63xI1ey3/myaU0Sf0RKOJOanYpug=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEiOqcrPOoL+ieD8+XjxSS5ppSddslHEKzv4z/6tB1sc6nK1w1H
+	hsb+v/5MuZD5ldHlWY3+jsk0BWUBzhHC8T38n5mBmOseTPUhNcA9EX2U
+X-Gm-Gg: AZFdTZfU3wFS7e5gCZt2FbnX6TZPgSVhHbOHBBy3iioipcKlL0WF7PvWJIUbkSasbI2
+	zoxVJNxAG3RbpHp49iWausTdGdKAc8h4paqCiYdLaHgL76kQYvq7+/TlNGLC8IzZL3xv1wVTf2Z
+	8NB4SWEhcmrKcOVl4z8yE9/5DamqzZ+VjT+h0tMY7EDOf5Kiaik+kGWTciHVdJdaU4Xpl5DxMxp
+	lSLG9pU2hwA18lvTwIBTCbVM/nCP3gL2ZlMxYK51klQyhYRKQkabUMMLleYT1iZD+lDDY1u0BfC
+	hF4+UP0zVDNJLcv21+OEu/fdFr7VCYndJWxSOZdxLOkoIAJ0y0JwTA0Lpk8y3vT/LFtIr/ZWlfh
+	rZ0IplyULD9RcFrpzW8lhPc2BHAYu2fYZH17w4+lWu5xeXT/R8hJYTV0RvYRBbC/1Wc+efjTNTS
+	nj3Qz6jxbCCKTmc1ywwXPC5UJ5BWAMiMn2l8uE4z79k+kOh/EgLSNysikXOwD9QPYeUZbSSyqZm
+	aqBxltq+JnpkVPGiFjYuQf693+FT1zF1Do4HWOVcK2MFanODyRqp5BoeLxf7iKHXf4T3dgdo2g1
+	Vt/0ypTh1T/g4UlRGPoxFrHdi2/wo1RAAsDh1GDyqHXY5/N8Ki5UwfXG0Gg/IPbT/9od1rPGSOk
+	awtBkOXq1UxqY1B2HjWEEQ8Lw0WvPKYM=
+X-Received: by 2002:a17:903:1b30:b0:2f5:1af0:36f5 with SMTP id d9443c01a7336-2f548b6c364mr22726315ad.15.1797521358785;
+        Thu, 17 Dec 2026 07:29:18 -0800 (PST)
+Received: from reply.eml (n058152022226.netvigator.com. [58.152.22.226])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a6e197sm76126875ad.37.2026.12.17.07.29.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 07:29:18 -0800 (PST)
+From: Yuqi Xu <xuyuqiabc@gmail.com>
+To: netdev-bot+sinfo@kernel.org,
+    netdev@vger.kernel.org
+Cc: linux-bluetooth@vger.kernel.org,
+    linux-wpan@vger.kernel.org,
+    Alexander Aring <alex.aring@gmail.com>,
+    "David S. Miller" <davem@davemloft.net>,
+    Eric Dumazet <edumazet@kernel.org>,
+    Jakub Kicinski <kuba@kernel.org>,
+    Paolo Abeni <pabeni@redhat.com>,
+    Willem de Bruijn <willemb@google.com>,
+    Simon Horman <horms@kernel.org>,
+    Marcel Holtmann <marcel@holtmann.org>,
+    Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+    Miquel Raynal <miquel.raynal@bootlin.com>,
+    stable@vger.kernel.org,
+    Vega <vega@nebusec.ai>,
+    Ren Wei <weir@nebusec.ai>,
+    xuyq21@lenovo.com
+Date: Thu, 17 Dec 2026 23:29:08 +0800
+Message-ID: <20261217232908.90905-rreply-sinfo-xuyuqiabc@gmail.com>
+In-Reply-To: <179752080260.3303.17436201498636568042@kernel.org>
+References: <cover.1797519720.git.xuyuqiabc@gmail.com> <179752080260.3303.17436201498636568042@kernel.org>
+Subject: Re: [PATCH net 0/1] 6lowpan: validate the headers used by IPHC
+ compression
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -146,20 +114,20 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 11:31:35PM +0000, Matthew Wilcox wrote:
-> so we go from 23 objects per 4KiB page to 22 objects.  That may be a
-> price worth paying; I just want to make it explicit what the cost is.
+Hi,
 
-It's 21 with and without this, because the filp cache has SLAB_HWCACHE_ALIGN.
-From /sys/kernel/slab/filp, before and after:
+The issue was found during LLM-assisted static analysis of the 6LoWPAN
+IPHC/NHC compression paths (no production crash or syzbot report).  It
+was then checked with manual code inspection and confirmed with the
+40-byte IPv6/UDP and 80-byte SOCK_RAW frames in the x86 QEMU
+mac802154_hwsim setup described in the cover letter.  A Sashiko review
+of a related 6lowpan patch also flagged the same unchecked header paths
+as a pre-existing issue.
 
-    object_size=176 slab_size=192 objs_per_slab=21
-    object_size=184 slab_size=192 objs_per_slab=21
-
-What it does cost is that there are only 8 bytes left until it's 256.  I'll say
-that in the cover letter of v3.
+No repost is needed.
 
 Thanks,
-
-Josef
+Yuqi Xu
