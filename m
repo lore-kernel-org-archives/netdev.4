@@ -1,64 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797543337;
-	b=pc7pUMGjQeRpHrA0n8ooajND88DcF3FOmFHhAmWwvfnBZFNu8IqQC34dJ3Ot7BKi1ym5
-	 L3raga0qZoBg7+thL+sy4CJc5CgCdvYy6yLC0ua8egUYjPuMO8EGVMy0QNXTlVsm6H1Vl
-	 Hu44M1/ynovpe2NctixWBBIAo+8IfsCvc1tmc1bFLR6fNcBazad0ZGML8PitThtYF1zAs
-	 SgVwe4rU/7PDH2rM3WhL7eu9QFIkvnMa2Z+MOUqufWjSz4v2X+qQbpt7hb8v7tqlfgyWH
-	 x9U30aPw+5VmCSdLhwfud59oM37U2v+evrxuHN9UdXsdIuQnknE5NrhrhJlaP4hzxjw==
+	t=1797543338;
+	b=1dK2CoePaPfnukxXGSmA9CR0VlsNLmlIAbvLhd23gbyNjIRsYipa6J2MtWN/ZyswYDLr
+	 PE1Gs7hC5/FV3Ep400OmC97K6SH+HvOCfhGEIOy+MQ2sMw6LjxJxFAqOpOd2FCuAKlFev
+	 Bu2inO3/+WibC1FHP4LHw1ruyi0CpAHvBsi5TZKz8XO0OdO06ypM0tgPaEkvlBbA1KXHj
+	 RYqZDkDSbcXt+Nk7uuhFY6FOhqJSUQGCDUwxJFX1Y46MLNr8mxoaXZuDswGEqBYzMltMU
+	 Ua4c1gPtbkx91tLMflU6BE5mkQhc9qlu7zxp3vkMipokIiPu9+iS/ZT6CG+dLl8n3Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797543337;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=JIrHimtephN0S75VftIKjhdGekwQRbf8hb1RfJOIoBw=;
-	b=Ly9dcMs5raBwIoyCDRwWxxnYun4GSpDpnRI2yZVV2hEyrbN3xFLmzbBkUxVou0N4EhuJ
-	 S7NIxkPiCOlMIthh1U/+mqeN2jV79EOMixc57GFFMCGP4DB3xDklEdj49LQMs4PF61wrB
-	 Cr30bOmegMlISnsJpP8ZOBriyRlbMNCh9AWFT6X52H8s5bGtbTnD8sAFsh6S//sshfBi6
-	 xOasXUFZiXQyzR8uLMxzuCsShzQ3x5Rakkc9Wwfl/8k6meUiqdzG08P2zrYwC8SV70efx
-	 RFTJA0Mxpc1eqTJBdZjsKlmYqfzpi9OlqCuiW0fWFA9CEQwrAgX68BB2xUH+W8KA8Lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797543338;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=mZ2B+SCPNndBPjr4HCzWxzQpriRtYN8udXZkdN/MHSg=;
+	b=elcBeLyMFuGhCndP4OPf2xOUBWj13SBZWVI+N11/84J6GcFopjeUmOWWQBGhI7SCDQHS
+	 ZEjAMj0MgDcUx+rk3rCI5xcEhtD2NhR6mG/tVzn0nw2zO6K2L6oRCowQoCWIOEE/1eqrn
+	 sQs6Ydk3mUypzcm86WSGvmEAixlvfQfB2TK7g8M6WXA6uBsipVzsia27eJkh451hPJiE5
+	 uLteFHXs2pWNvNndz8vT3jdosXp2Rcm1ApQWUTWWcxJ+rsxw0opOcD2RWrgpf8uiB5SwS
+	 aFavuvbWT6H3vssv9ZdGYms1Ld+IwWdk2OaLCzIYYwdyN9jfmZM12tYk95KfLaRVadg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rbox.co;
 	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b="m/igfmmj";
-	arc=none smtp.remote-ip=185.226.149.38
-Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=OZuozTRL;
+	arc=none smtp.remote-ip=185.226.149.37
+Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80ABA606A698
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 21:35:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80ABA606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7776C606A337
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 21:35:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7776C606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=m/igfmmj
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=OZuozTRL
 Received: from mailtransmit02.runbox ([10.9.9.162] helo=aibo.runbox.com)
-	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
 	(Exim 4.93)
 	(envelope-from <mhal@rbox.co>)
-	id 1xeJ8H-00AnEI-FR; Thu, 17 Dec 2026 22:35:25 +0100
+	id 1xeJ8I-00AbFK-Qc; Thu, 17 Dec 2026 22:35:26 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector1; h=Cc:To:In-Reply-To:References:Message-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From;
-	bh=JIrHimtephN0S75VftIKjhdGekwQRbf8hb1RfJOIoBw=; b=m/igfmmjRDI7P5bvM1hFH5cSlG
-	pU+76k2cNIERFrY53YZK4W/2uxOijy1sTg5Jwp6LjKoaI3HjXWi7aFD26CkaK8qY5lswxrMVmb+FN
-	0f+ZjXlQ4053dy6MphUrr4qiDNxNZb13tp6bFaSi+KBMKrDdgnr0DQvIdq0KT28yizf7GcxyiiKcF
-	AlQM8dFueGeVGexC6rLXoXfZoEIRY1xf6MQXIYhvJbKvmpI910qeRPCdQWgk7Zqkir2g9DyZz38Ef
-	hoBWGv2GWsglVTyHO0a9BOdPhydSMN1H6wrFmnbAL/V24pzkXS9DutnZRsoND8MnqdRhE8b4qoX5G
-	vi4YqGaQ==;
+	s=selector1; h=Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Message-Id:Date:Subject:From; bh=mZ2B+SCPNndBPjr4HCzWxzQpriRtYN8udXZkdN/MHSg=
+	; b=OZuozTRLBuWaxIuk123z4ZhikMpUoTxNT+MmfN51PZ9RGLmlHiqghxuGXFYcVHLFINyVj7oSW
+	3HwT3zWRk1yWYXtNB76WLiQUHNru+qwnjl57BS0CBvktK+ksWm4/40/4kTxdgBkIst5lEQT5unme+
+	V3GeBcWEm8Tm6LCrsXYrg2531vvCn25EmDRtbMiVsaTkyLwqHEYJ/MCUqhuUZd9YNibQ0gz8LXb4h
+	pYJdZQzO2HZS6vBgBD5g8dHy2DO8+wy0QIUaknAkDqwCds2RRnCk3CRMU+gSlpsmKpPyySf79pAID
+	PYr2vLSoew93XVAzjCnJpl1WLh8oaPd4mdV4Bg==;
 Received: from [10.9.9.74] (helo=submission03.runbox)
 	by mailtransmit02.runbox with esmtp (Exim 4.86_2)
 	(envelope-from <mhal@rbox.co>)
-	id 1xeJ8B-0001kt-W3; Thu, 17 Dec 2026 22:35:20 +0100
+	id 1xeJ8D-0001lo-CP; Thu, 17 Dec 2026 22:35:21 +0100
 Received: by submission03.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
 	(Exim 4.95)
-	id 1xeJ7x-00EENI-1p;
-	Thu, 17 Dec 2026 22:35:05 +0100
+	id 1xeJ7w-00EENI-Aa;
+	Thu, 17 Dec 2026 22:35:04 +0100
 From: Michal Luczaj <mhal@rbox.co>
-Date: Thu, 17 Dec 2026 22:33:45 +0100
-Subject: [PATCH net v2 1/5] vsock: allow SEQPACKET for local-mode same-ns
- loopback
+Subject: [PATCH net v2 0/5] vsock: fix loopback ns local-mode SEQPACKET
+ permission
+Date: Thu, 17 Dec 2026 22:33:44 +0100
+Message-Id: <20261217-vsock-ns-loopback-seqpack-v2-0-27b740ab40e6@rbox.co>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,9 +70,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-vsock-ns-loopback-seqpack-v2-1-27b740ab40e6@rbox.co>
-References: <20261217-vsock-ns-loopback-seqpack-v2-0-27b740ab40e6@rbox.co>
-In-Reply-To: <20261217-vsock-ns-loopback-seqpack-v2-0-27b740ab40e6@rbox.co>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32OwRKCMAxEf4XJ2Tq0IIIn/8Ph0NYoVafBBjs4D
+ P9uQc+ekt3Z7MsEjMEhwyGbIGB07MgnoTYZ2E77Kwp3ThpUriqppBSRyd6FZ/Eg6o1OO+OzX6b
+ eo27qoq5MbiHd9wEvbly7T+BxgPZr8svc0A5L6xLrHA8U3usHUa7hH2z3BxalyIVtEhBLjaYoj
+ 8HQuLUE7TzPHxT/tCDXAAAA
+X-Change-ID: 20261211-vsock-ns-loopback-seqpack-a7ea98386b0c
 To: Stefano Garzarella <sgarzare@redhat.com>, 
  Bobby Eshleman <bobbyeshleman@meta.com>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
@@ -83,34 +85,41 @@ Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
  linux-kselftest@vger.kernel.org, Michal Luczaj <mhal@rbox.co>
 X-Mailer: b4 0.15.2
 
-Since virtio transports ns support was added, SEQPACKET socks (unlike
-STREAM ones) have only been allowed in global mode; local-mode same-ns case
-was broken. Flip the enable switch for SEQPACKET. The actual ns-to-ns
-validity is checked in vsock_net_check_mode().
+Local-mode same-ns loopback SEQPACKET should be allowed.
 
-Fixes: a69686327e42 ("vsock: add netns support to virtio transports")
-Suggested-by: Bobby Eshleman <bobbyeshleman@meta.com>
-Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
-Reviewed-by: Bobby Eshleman <bobbyeshleman@meta.com>
+Extend vsock/vmtest.sh to check SEQPACKET connectivity as well.
+
+Stefano, Bobby, I wasn't sure if you'd be okay with the v2 approach in
+"selftests/vsock: parametrize __test_loopback_two_netns()", so I didn't
+carry some of your R-b. Please take a look.
+
+Issue found during review. See
+https://lore.kernel.org/netdev/170b397a-0ccb-43d0-9405-a496f873309d@rbox.co/
+
 Signed-off-by: Michal Luczaj <mhal@rbox.co>
 ---
- net/vmw_vsock/vsock_loopback.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes in v2:
+- Make terminate_pids() wait for processes to exit (Sashiko)
+- Handle MIPS unusual SOCK_STREAM value (Sashiko)
+- Move `shift` after extracting args (Bobby)
+- Link to v1: https://patch.msgid.link/20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34@rbox.co
 
-diff --git a/net/vmw_vsock/vsock_loopback.c b/net/vmw_vsock/vsock_loopback.c
-index 8068d1b6e851..f66dcfd6a313 100644
---- a/net/vmw_vsock/vsock_loopback.c
-+++ b/net/vmw_vsock/vsock_loopback.c
-@@ -117,7 +117,7 @@ static struct virtio_transport loopback_transport = {
- static bool
- vsock_loopback_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
- {
--	return vsock_net_mode_global(vsk);
-+	return true;
- }
- 
- static void vsock_loopback_work(struct work_struct *work)
+---
+Michal Luczaj (5):
+      vsock: allow SEQPACKET for local-mode same-ns loopback
+      selftests/vsock: make terminate_pids() synchronous
+      selftests/vsock: parametrize __test_loopback_two_netns()
+      selftests/vsock: simplify loopback tests
+      selftests/vsock: extend loopback tests with SEQPACKET
 
--- 
-2.56.1
+ net/vmw_vsock/vsock_loopback.c          |  2 +-
+ tools/testing/selftests/vsock/vmtest.sh | 69 +++++++++++++++++----------------
+ 2 files changed, 37 insertions(+), 34 deletions(-)
+---
+base-commit: 201d2a039c74e51989e8d6ddf900068efe274621
+change-id: 20261211-vsock-ns-loopback-seqpack-a7ea98386b0c
+
+Best regards,
+--  
+Michal Luczaj <mhal@rbox.co>
 
