@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506572;
-	b=sSzR4nYgTjJRJt8HxrsxgIBZFoiZM+mmnW08RCt/njlppmD/rHfnDeA3ztx5/t+YuugB
-	 UldZ/4La5fJ22QB23YlZPCnbJa3bTTxweynero2/2uraXQ/s+5tyBzK4IcMPJIN5zI0UZ
-	 S5xfOaezU/qu2AqmFJR9B1kMrd38HJ6hgYRWFNRoK8rWZPuefbA2m7CzfoMMRpq5I1pmV
-	 9/eGAwjIeQOXvURSgMxstFGl5RZhkwsIjaTq4L+NpsP54V2c4y3NolVwt9ZZeIYYgvrqK
-	 fIbD5ihdKMAMsfw/YriOr/MY5R+UPg/V8pNLIQofau9UdCnoL7TnRkG+U6EaJzgxqoQ==
+	t=1797506573;
+	b=oOozib3Cb+XQKCgtPAWIOD7uEWpr8oC4p/nxxFpMD86JlGtkQu4k2G8rrLlL2LXjM5OO
+	 lemsG3j9nim7MAfx6YgmwZ7hJx0tRL04FL0brPqend18qkJeDJXUvt9rU0cHRUuiqcQhI
+	 TZN8HX3L6aqG4ugwr+yXAC+d9PWa4aXhXV3kGkzXE2pbfcYd/2vJcYyP4CzWr3RoU9ggm
+	 yFTQQMm7KB2N1vMh5+MJXcKUdX8NFeracmiTCWgAcQNJXvAKlqQPMOWl+/2uIPjyKKz7c
+	 ixJcAiyJqYHiOVZ/DuOitcRljAzlkcnx9am5v82ukbFdlYnvb8EnJLMPsON2CbmGq0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506573;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=/1SvHliQZl1OhlgwxuAZ9TJveIIs1Zk7hp0POPlFXn8=;
-	b=4D4O6uzpAbyvsxTU8pjr+375+f2BKfpIJ0D51HQFl+nnpdMhKIskvbTl4AkVcvhaKtlG
-	 zhFVeMizX/m0jdEmOYUBWJg5R9xh5XKd6Fw+6yvnbDPww+n+mJ9nZYQHFTHab1nq/+hM7
-	 UIayKapdocBO02KBIaSo5DyZ6NSKypa0mTnG5x3/j5oS/VFYAI152V04TSb/bhTXcshTU
-	 H3DpcqKO90lprSRVOhokzBtDQK5FI0EO6Nf52Ewa8gegDwamIgw5P1psCCUJaPy4R49i0
-	 O287Yvl4Q3VqiAF/Z7M25czcpNjR6quK9r5F2NGlLDIFJxVJJsQiOawbmDJ/4x1HP0A==
+	bh=+4OWd5juPJV2MqaTNDQCwe9MxVFj0tmx+RV4WgCR5zk=;
+	b=Ok8xtwBmCE/UA0WqqXXhnnSYIDV1DvecvW0iW6CnSZPS7QAcsG4qLjRRXxV4PrBIO1O5
+	 SFSnvsnc9+LkAfe5EMCEHi/eMT0vXiRAxh3+d1ycoUp/ZRNo4k+zY5IQsDHHv/So88NDB
+	 dlyJtIS8ePjfnIQmDPSwL4hSnFhhG+qglmLjdEZc5C/MJgcl4CI0rRAkZkaWueR0V2GPA
+	 +A5YkvrRfgK8zj6nIWvTfATVaySTf2BnRhcGOIUSGDc+djSrCxl/lyvYUvLTaN0n34/d8
+	 z4WoTjwmrO99NptoC6uTq9fJOvKs5SpWR/qJsA1PnVzGx+Q+clUkn9Mb2ssqIbRPRfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ku734S8N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMhJSjJA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DB58606A33F
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 11:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 672E3606A684
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 11:22:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ku734S8N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9643E1F01565;
-	Thu, 17 Dec 2026 11:22:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMhJSjJA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B599D1F00936;
+	Thu, 17 Dec 2026 11:22:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797506572;
-	bh=/1SvHliQZl1OhlgwxuAZ9TJveIIs1Zk7hp0POPlFXn8=;
+	s=k20260515; t=1797506573;
+	bh=+4OWd5juPJV2MqaTNDQCwe9MxVFj0tmx+RV4WgCR5zk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ku734S8NmKCbAYdzqPh2zbikQPM9wcI6vZ6dIgNGfK+24FOjRchLVldB/xtrmaWfT
-	 rVQXQKtw9b79FetHafFoIp6Id4b7MISccyL1r9hIHrpmCmsEc1y/GuUoHwVWz7g2o+
-	 0rsBq/fuAsVNeAY2+55I4FTsoV4r9GLPz6KD0/S9v0p4VaUuFUo4rQ8dvNSWydldhX
-	 QgPEWbsFVff5Gm6DcAdrCpQ6XePWkV+kUM4lv0zB0gtuYJN5K6Tibdn72CMYvnhO96
-	 if4rUO6DS18u0Smkp+7Dk1e/+IZG23K2nDZbe/z66fNTra1rUytEUQ7LrgWkllBjn0
-	 jKANoB0H2q2PA==
-Subject: Re: [PATCH net 4/5] dpaa2-eth: Stop the MAC before disconnecting it
- at runtime
+	b=lMhJSjJAxBVbDQIHsmPfr9OmSO7ul4o9NK3PMIorxsWu1S5AynS18vAXV7/JkQ/n3
+	 06+sgj9tyIK5Mhkd2Wp+8EcbA9YHxDLelwVD0bgpWU1Yf4kVB4M1ENP2y/GmqIMLWu
+	 zHB3gGKuGQNWLJaGVai513YzM7BXj7RkHif3EuG6Y/lf0nMsKlG3Pd/NK1TE++EjOc
+	 ywo3sij4XkdFWM27c+4BzZYoZcgaRFVEA6KCpzaKA/QFg1cDBljLwzdu2OWIGY0zkz
+	 Hw+5jt5dmda8w2Uz1RIe96iwQnfbnjo6yMHz9K/6BS4rvRd+Ym23TuSD9NiZlkPI1x
+	 Bn/q2IV0xNL0A==
+Subject: Re: [PATCH net 5/5] dpaa2-switch: Stop the MAC before disconnecting
+ it at runtime
 From: netdev-bot+sashiko@kernel.org
 To: josua@solid-run.com
 Cc: ioana.ciornei@nxp.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  linux@armlinux.org.uk, ruxandra.radulescu@nxp.com, netdev@vger.kernel.org,
  andrew@lunn.ch
-Date: Thu, 17 Dec 2026 11:22:51 +0000
-Message-ID: <179750657118.3147.378567442215225727@kernel.org>
-In-Reply-To: <20261214-dpaa2-crashes-v1-4-6e48e8b23bb4@solid-run.com>
-References: <20261214-dpaa2-crashes-v1-4-6e48e8b23bb4@solid-run.com>
+Date: Thu, 17 Dec 2026 11:22:52 +0000
+Message-ID: <179750657232.3147.9479258148387695895@kernel.org>
+In-Reply-To: <20261214-dpaa2-crashes-v1-5-6e48e8b23bb4@solid-run.com>
+References: <20261214-dpaa2-crashes-v1-5-6e48e8b23bb4@solid-run.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -76,136 +76,155 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] This patch restarts the TX queues in only one of the two places
-  where phylink takes over link management.
-- [Medium] When a PHY-type MAC is disconnected while the netdev is
-  running, dpaa2_eth_disconnect_mac() now calls dpaa2_mac_stop() (line…
+- [High] dpaa2_switch_port_connect_mac() now calls dpaa2_mac_start() when
+  a PHY or BACKPLANE DPMAC is connected while the port netdev is running.
+- [Medium] dpaa2_switch_port_disconnect_mac() now calls dpaa2_mac_stop()
+  on a running port (lines 1715-1716).
 
 --
 
-dpaa2-eth: Stop the MAC before disconnecting it at runtime
+dpaa2-switch: Stop the MAC before disconnecting it at runtime
 
-The patch changes the endpoint changed IRQ path: if the netdev is running,
-it now stops the MAC (phylink and SerDes phy) before disconnecting it, and
-starts it after connecting it. It also restarts the TX queues before
-starting a newly connected MAC, since they may have been stopped while
-firmware was managing the link state.
+This patch changes the endpoint changed IRQ path in dpaa2-switch. If the
+port netdev is running, the MAC is now started after a runtime connect and
+stopped before a runtime disconnect. Both paths are wrapped in rtnl_lock()
+so the ASSERT_RTNL() checks in dpaa2_mac_start() and dpaa2_mac_stop() are
+satisfied.
 
-> diff --git a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
-> index 19427e16df114..0ee0b566be692 100644
-> --- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
-> +++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
-> @@ -4698,10 +4698,17 @@ static int dpaa2_eth_connect_mac(struct dpaa2_eth_priv *priv)
+> diff --git a/drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c b/drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c
+> index 8e76e59a54db7..759b49e6e8209 100644
+> --- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c
+> +++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c
+> @@ -1682,10 +1682,15 @@ static int dpaa2_switch_port_connect_mac(struct ethsw_port_priv *port_priv)
 >  		}
 >  	}
->  
+>
 > +	rtnl_lock();
->  	mutex_lock(&priv->mac_lock);
->  	priv->mac = mac;
->  	mutex_unlock(&priv->mac_lock);
->  
-> +	if (dpaa2_mac_is_type_phy(mac) && netif_running(priv->net_dev)) {
-> +		netif_tx_start_all_queues(priv->net_dev);
+>  	mutex_lock(&port_priv->mac_lock);
+>  	port_priv->mac = mac;
+>  	mutex_unlock(&port_priv->mac_lock);
+>
+> +	if (dpaa2_mac_is_type_phy(mac) && netif_running(port_priv->netdev))
 > +		dpaa2_mac_start(mac);
-> +	}
 
 [Severity: High]
-The commit message says the TX queues are restarted "as they may have been
-stopped while the link state was not managed by phylink". Here the restart
-only happens when netif_running() is true. What happens if a PHY-type DPMAC
-is connected while the netdev is down?
+Should the TX queues be restarted here before dpaa2_mac_start()?
 
-Consider this sequence.
+In this driver the TX queues are stopped only by code that does not use
+phylink. On a firmware link down, dpaa2_switch_port_link_state_update()
+does this:
 
-First, the netdev is up with no endpoint or with a non-PHY endpoint, and
-is then brought down. dpaa2_eth_stop() takes the non-PHY branch:
+    } else {
+        netif_carrier_off(netdev);
+        netif_tx_stop_all_queues(netdev);
+    }
 
-	} else {
-		netif_tx_stop_all_queues(net_dev);
-		netif_carrier_off(net_dev);
-	}
+dpaa2_switch_port_stop() also calls netif_tx_stop_all_queues() in non-PHY
+mode. dpaa2_switch_port_open() never restarts the queues.
 
-Next, an ENDPOINT_CHANGED IRQ connects a PHY or BACKPLANE type DPMAC.
-dpaa2_eth_connect_mac() sees that netif_running() is false and skips the
-new block above.
+phylink only calls netif_carrier_on() and netif_carrier_off(), and
+dpaa2-mac.c has no netif_tx_* calls. Once a PHY MAC is attached,
+dpaa2_switch_port_link_state_update() returns early:
 
-Finally, the netdev is brought up. dpaa2_eth_open() now sees that
-dpaa2_eth_is_type_phy() is true, so it only does:
+    if (dpaa2_mac_is_type_phy(port_priv->mac))
+        return 0;
 
-	if (dpaa2_eth_is_type_phy(priv))
-		dpaa2_mac_start(priv->mac);
+So if the queues were stopped while the port's link was managed by the
+firmware, and a PHY or BACKPLANE DPMAC is then connected while the netdev
+is running, the port gets carrier on but its TX queues stay stopped. An
+ifdown/ifup does not recover it, because port_open and port_stop only call
+dpaa2_mac_start() and dpaa2_mac_stop() in PHY mode.
 
-phylink_link_up() only calls mac_link_up() and netif_carrier_on(), and
-neither one clears the stopped state of the TX queues. The only other
-netif_tx_start_all_queues() call in dpaa2-eth.c is in
-dpaa2_eth_link_state_update(), which returns early in PHY mode:
+The dpaa2-eth patch in this series, "dpaa2-eth: Stop the MAC before
+disconnecting it at runtime", covers this case in dpaa2_eth_connect_mac():
 
-	if (dpaa2_mac_is_type_phy(priv->mac))
-		goto out;
+    if (dpaa2_mac_is_type_phy(mac) && netif_running(priv->net_dev)) {
+        netif_tx_start_all_queues(priv->net_dev);
+        dpaa2_mac_start(mac);
+    }
 
-Would the interface then report carrier up but never transmit? Another
-down/up cycle wouldn't fix it either, because in PHY mode neither
-dpaa2_eth_open() nor dpaa2_eth_stop() touches the queue state.
+Its commit message says "Restart the TX queues before starting the MAC, as
+they may have been stopped while the link state was not managed by
+phylink."
 
-The same scenario existed before this patch. Since this patch sets out to
-handle queues stopped while phylink wasn't managing the link, should the
-restart also be done in the PHY branch of dpaa2_eth_open(), or in a common
-start helper?
+Does the switch port need the same netif_tx_start_all_queues() call? As it
+stands, the case "A MAC connected while the netdev is up is never started"
+still seems to leave a port that cannot transmit.
 
-[ ... ]
-
-> @@ -4717,11 +4724,16 @@ static void dpaa2_eth_disconnect_mac(struct dpaa2_eth_priv *priv)
+> +	rtnl_unlock();
+> +
+>  	return 0;
+>
+>  err_close_mac:
+> @@ -1701,11 +1706,16 @@ static void dpaa2_switch_port_disconnect_mac(struct ethsw_port_priv *port_priv)
 >  {
 >  	struct dpaa2_mac *mac;
->  
+>
 > +	rtnl_lock();
->  	mutex_lock(&priv->mac_lock);
->  	mac = priv->mac;
->  	priv->mac = NULL;
->  	mutex_unlock(&priv->mac_lock);
->  
-> +	if (dpaa2_mac_is_type_phy(mac) && netif_running(priv->net_dev))
+>  	mutex_lock(&port_priv->mac_lock);
+>  	mac = port_priv->mac;
+>  	port_priv->mac = NULL;
+>  	mutex_unlock(&port_priv->mac_lock);
+>
+> +	if (dpaa2_mac_is_type_phy(mac) && netif_running(port_priv->netdev))
 > +		dpaa2_mac_stop(mac);
 
 [Severity: Medium]
-Can this leave the netdev without carrier once link handling passes back
-to firmware?
+Can the port end up stuck with no carrier after this?
 
-dpaa2_mac_stop() calls phylink_stop(), which reaches
-phylink_run_resolve_and_disable(). That calls netif_carrier_off() if the
-link was up. After this, priv->mac is NULL, so dpaa2_eth_link_state_update()
-takes over the carrier.
+dpaa2_mac_stop() calls phylink_stop(), which brings the link down and turns
+the carrier off. port_priv->link_state is not reset, and the firmware link
+state is not read again.
 
-While phylink owned the link, dpaa2_eth_link_state_update() kept saving the
-firmware DPNI state into the cache:
+Once port_priv->mac is NULL, only dpaa2_switch_port_link_state_update()
+drives the carrier, and it only acts when the cached state differs:
 
-out:
-	priv->link_state = state;
+    if (state.up != port_priv->link_state) {
+        if (state.up) {
+            netif_carrier_on(netdev);
+            ...
+        port_priv->link_state = state.up;
+    }
 
-So priv->link_state.up can still be 1 at this point. The disconnect path
-doesn't reset priv->link_state, doesn't stop the TX queues, and doesn't
-re-read the DPNI link state.
+link_state is not updated while the port is PHY-type (early return) or
+while the netdev is down. So it can still be 1 from before the PHY period.
 
-Suppose firmware next reports up without the driver first seeing a down.
-That could happen if there is no LINK_CHANGED event for the detach, or if a
-down/up pair is merged between two dpni_get_link_state() reads. This check
-then treats the report as no change:
+For example: the link is up in non-PHY mode, so link_state is 1. Then ifdown
+runs and link-down IRQs are ignored. A PHY DPMAC is connected and the port
+is opened. Then a runtime disconnect calls dpaa2_mac_stop() and the carrier
+goes off.
 
-	if (priv->link_state.up == state.up)
-		goto out;
+If the new non-PHY endpoint's link is up, the next LINK_CHANGED IRQ sees
+state.up == link_state and skips netif_carrier_on().
 
-and netif_carrier_on() is never called. Before this patch, phylink was
-destroyed without being stopped, so the carrier and the cached state stayed
-consistent (both up).
+Also, dpaa2_switch_irq0_handler_thread() handles LINK_CHANGED before
+ENDPOINT_CHANGED:
 
-Whether this triggers depends on the MC firmware always raising an
-observable link down event for the DPNI when the DPMAC is detached. I
-couldn't verify that.
+    if (status & DPSW_IRQ_EVENT_LINK_CHANGED)
+        dpaa2_switch_port_link_state_update(port_priv->netdev);
 
-Would it make sense to clear priv->link_state.up and stop the TX queues on
-this path, or to resync from dpni_get_link_state() after the disconnect?
+    if (status & DPSW_IRQ_EVENT_ENDPOINT_CHANGED) {
+        ...
+        if (had_mac)
+            dpaa2_switch_port_disconnect_mac(port_priv);
 
-[ ... ]
+So nothing reads the link again after the disconnect.
+
+The stale link_state itself predates this patch. But before this change,
+phylink_destroy() ran without phylink_stop(), so this carrier off
+transition did not happen. Would it make sense to reset port_priv->link_state
+after dpaa2_mac_stop(), or call dpaa2_switch_port_link_state_update() after
+the disconnect, so the carrier matches the firmware link state?
+
+Whether link_state can go stale without the ifdown sequence depends on
+whether the MC firmware sends a LINK_CHANGED when the old endpoint
+disconnects. That could not be confirmed from the code.
+
+> +	rtnl_unlock();
+> +
+>  	if (!mac)
+>  		return;
+>
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-dpaa2-crashes-v1-0-6e48e8b23bb4%40solid-run.com
