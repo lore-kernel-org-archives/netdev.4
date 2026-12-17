@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.19
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797481148;
-	b=bIxzHNU2q8x2fOOmIA4s19vHaFg1qDSAG3IieJmbZyZnQrmpPg1zJ4vxevTU6beFwFdQ
-	 PcmAKxtxbExcGHoqPFU78c+bGVOn+VjmvCPoIvXfzkPw1w0GHDO34ahuVrHLsg+9cjQbZ
-	 ZLDeJUT6MPDrmFGAj0NB5ra3N1vMyQmHLYeqjnThOEsHjDyStWWUJhZhYEiLiJOe3tAYR
-	 gXn9Ganv2F/qb8u4ey5M18eegI4SMJQSXSnahl9vTrtjdQN4HWWFkcJ/RT+nU8yB1/vmA
-	 8voxWRJUkdiM1g5ixiASMznbJp5Z19ozGwr+VGsyXNvX1AVQtLRjidHkKRXHwc4OHXQ==
+	t=1797481518;
+	b=GuI1iYrgj6CLV3gRdr1PYHxIcsedfO6ADdtH7aQUezOwxiPuZcznQtwqzIIlbAQa9J/J
+	 B66d5uBjEtN5ZggNUqAKR20BmC34gLAgJY7OYwKt4RefhdUIuJZukdYcmbb+CMTBnItxh
+	 TumYSXvLSFdSkdWN3AhZ9y4JWHeHvxFi9KoO3mnmv427A8Sz6SGSqNafDDoH/uYuq1SjD
+	 mnv0R5aS7VJBcT4cGHOcGacKOSaMdL56Jn8eMK45xr8aFcKSw/8/l9DKeZvHzdD/QZYHp
+	 gh9aOJlp8gS92/qKGnPwxeAcWZz6QJgpvoS6eMWqC/PmPwYIgzdZ8r28UBoumz+wFaQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797481148;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=WaVU7X45FaufstVDBrY1tv+S8iL6mCYNrlbocjhEe1k=;
-	b=xQIQpbvbEa4gByqNvLtb/bzZXH6sJ5kUCYjpQv2fNP6wSHA/KeXMXo959caj+UNgYTv6
-	 +80BCZ/TRttugNu2Ojt+2ZrGDN2Sw7sVJrE3ygUeL9cUnAxBU0xFF3Mf4Rpr5VfEneQaC
-	 GFVWHIYb6S6NZ/CbeDv6pnHJ8LAGO0ToHXrmRHNSudQaOnO0cfrac2199v5aTefxVAObi
-	 a54rmN9I7mPbPfwKtL69JoO2m0ZbrUtlCvG4/t65e8rZYn9GLSBDZA1P1BIH73UwWEUWJ
-	 L9bavBBn961zLj1+O0M/svzekIOHiDN1dDkdeD+avXqVDehwTmi8zswYlp/RBm+OhoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797481518;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=DTmiLxdARpENYTq0FkltZ1p61v/IhHdKzBe1mtDDchQ=;
+	b=piNlaIaBqBXeKeEx6RDM73WR9QEbW4OMnA4iTAOpjWm99LE1QA6QgIP4JGLTpRhNPjo3
+	 olS6SZVP+Ja/NQYV3zyf8vMFo3gfhryYLBdSI6tFrJyL2SBW49kt8od61lYjNxqgSe2DH
+	 ScvkBelIQrEgYV0LAiTpwDpPgWI7Cm5W6vY+N4hYbpQXyE1yI8i5YuGQkK6VnjGawpAyS
+	 MOTx5UvLxnUIa5t1EzxELsPTZUlkwk17XmoXil66YQU3xlI3lWBedpIdbD9qpkF/QcxNE
+	 rUF1mwYimPeVSyEy32cZu6B61dJV63nSTQY0VIZn3K+/2wTzNrde0OQNqRq97hCr9Zw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=citrix.com;
-	spf=pass smtp.mailfrom=citrix.com;
-	dkim=pass header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=N2Adr6+C;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.19
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013019.outbound.protection.outlook.com [40.93.196.19])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CGNVCrfv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28102606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 04:19:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28102606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9FA1606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 04:25:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9FA1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=N2Adr6+C
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LUJj21pGfmf1qs0Om/oKf1IOCzWj7cxzFXMx53WwdXY8GP9jmoJUa4GwKX+Sg7B6VVpF5yLMy0b8whH8uC3PdaZfxJCkTLBaL95YPnWuj1SWxfbMtQyLVR7OF26i8H7Au8zvfO4LeXCkkuu3FXOaNEQRq78g1cauV8/UH9pPZVF4QTYtCfw+w/vuPYzfmNrYfBaMTIMoObKM60sP7KPeweDjjTThMyT+Ox4YuS8+5sa/16Zq1sqZcc32M2N3PIpydxk5IkLxOyqLHYe0aL1IN3wlpZwzx4ckYulK1LzmzpLTCFnGnNYym3t4nUuTMAs6nzdblUF1pVquhOtXOlDyKw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=WaVU7X45FaufstVDBrY1tv+S8iL6mCYNrlbocjhEe1k=;
- b=qJsmvlpHwLFBNZOgsNaJTg1XuWyUWyglFTnGEw0d7lezYE5mZtI5AlM3qF2VlIAsxBNjNaknNJrL9X0owSniWxzOl6vJMt5iKDyjlbyrcOg3DMIRbs8LvJr3iUCrzldaI8Bp0rXJ89u5JDwqjOs+IIFe2k1tDh3POy9SC1W6DJfeJ/F11B9fLFyZ5K4Z3RMmAgCxbx2uJXs1LeSXWybTzWQs2wEDdJ8VW8tEeHcbnWPCRbTreHxFdeKoiU74XarxDwr30N/ImCJxK5BYmHdfkuGIwfbiwVET/g2UcFtmTsgU7eqwoi/ZYU5v/IfR2KZbmtDkN3Kr8t1F980vTRvl3g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
- dkim=pass header.d=citrix.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=citrix.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=WaVU7X45FaufstVDBrY1tv+S8iL6mCYNrlbocjhEe1k=;
- b=N2Adr6+CyT99PwXaw+AknkgOd6q4kp8ohdISRoUZbtRil3pcdspSPoWuc8cB5zpMKp+6rrun7Si1aX9kpUz2UhEEz3ENmaoqPlktmsl5at1R86WYO17prhjFlxOa9fAkSVNIM5Iox/MENxFg0dMmTWE7/wQihaCUoYZWkFpJ/FM=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=citrix.com;
-Received: from LVXPR03MB989161.namprd03.prod.outlook.com
- (2603:10b6:408:37e::6) by PH7PR03MB7266.namprd03.prod.outlook.com
- (2603:10b6:510:24d::12) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Thu, 17 Dec
- 2026 04:19:05 +0000
-Received: from LVXPR03MB989161.namprd03.prod.outlook.com
- ([fe80::f728:f8a9:4e0c:d902]) by LVXPR03MB989161.namprd03.prod.outlook.com
- ([fe80::f728:f8a9:4e0c:d902%6]) with mapi id 15.21.0709.005; Thu, 17 Dec 2026
- 04:19:05 +0000
-From: chunjie.zhu@citrix.com
-To: pointerliu@126.com
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	jonathan.lemon@gmail.com,
-	kuba@kernel.org,
-	netdev@vger.kernel.org,
-	pabeni@redhat.com,
-	paul@xen.org,
-	wei.liu@kernel.org,
-	xen-devel@lists.xenproject.org,
-	Chunjie Zhu <chunjie.zhu@citrix.com>
-Subject: Re: [PATCH net] xen-netback: set SKBFL_SHARED_FRAG in xenvif_skb_zerocopy_prepare()
-Date: Thu, 17 Dec 2026 12:18:54 +0800
-Message-Id: <20261217041854.40079-1-chunjie.zhu@citrix.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261211155652.4156412-1-pointerliu@126.com>
-References: <20261211155652.4156412-1-pointerliu@126.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI2P153CA0027.APCP153.PROD.OUTLOOK.COM
- (2603:1096:4:190::22) To LVXPR03MB989161.namprd03.prod.outlook.com
- (2603:10b6:408:37e::6)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CGNVCrfv
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-560369c1dbbso165721cf.1
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 20:25:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797481517; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cdtlInGgH+Ub8VZj3NShopog4nMCMAXyfz7SosU45JynHusJOB+TCxm5xY/QUAcwp3
+         di/9PjFfbE/VzATXCyx91gNFrdSpnCitnXe5/1SHeO/YcVS15ByOq6jxvEPf/WEoUK65
+         WEQiWmvoLGasZuILLZRZ7GwGdBhsQ1FE/hKNt6d3fAgpQwGiJp+rgNtM3CNHqnzYhLTY
+         cd1yewsrCHdFtVA95dOy5GvZ6NdeGEqS4RYOe2350pyHaEC0g8SZ8J9NDda+yGlrfYQS
+         FxNUw83brMvyIeflVxdWBKl6wj6eIQN+lQpDkHq7Gx8pagYlXzRC6LEQwIigaLkBlU/U
+         jr9g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=DTmiLxdARpENYTq0FkltZ1p61v/IhHdKzBe1mtDDchQ=;
+        fh=JupsyHbqpGRdjSGB0bbheMpo1UEx6Aek7wN3pSu7VHo=;
+        b=PpjV6qJrLqKtHsH4KI6aCgwKe0bndudrKs2i8IrqCI8Ua5bekrKDUPjY6QdhtYuI4J
+         1zkOJvuwG09s4QbYwVKfr1czNvuInxkXFDsJ1ZMjlwZvSUcAOHjkDcXqbXMcQCv0EUxh
+         uQFmT0+S44Xp6VlacEdKBHa+Azhsvtu7lrXT6JGv+UlN+gw+n0TBh0JChLNF2H9wbXHU
+         +voVvT3hLiYiOQZxwsJclzulQqYbcygltYjGKhj0ageVSy9ELCSOpzBPSL7xMscxJwSb
+         hx3Pl1nubWbDZfD93swMkaGIATd+CV/ROFj/2ld3gclsf77pCHlzs3AnwBD3l8eUszZ6
+         7jug==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797481517; x=1798086317; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DTmiLxdARpENYTq0FkltZ1p61v/IhHdKzBe1mtDDchQ=;
+        b=CGNVCrfvICY3r8kYObXq5H+PZuNG8Hm6Rni0wKdJRyFxTcrQACa4vQ+RQ3or7f2mv7
+         G0EDq7P4sR1IiZXZAk4iMpMQ+riE0bwYPNirGCplD2rhJQFzG6WNT/ahcGWBFwfOs695
+         YYBX/WoFAnjUQNYXTapDlhGjTnBlPGJlFOg5FTCrRGQteR5QHwnr8BASFUANrdgBZkRv
+         dB6ASjAfcF4KZsOBDX52Ixvz07LrbDUcSlRN6AkWGGxtuqZEMhbcWxE2niUFk1eVcs9w
+         xFCbal5OvRcCv+wYx2NNFTKSTwNMcQrP8R8nYG02iXeXcg17mXY/bxqNccY1YJgmHVZ3
+         hy9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797481517; x=1798086317;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DTmiLxdARpENYTq0FkltZ1p61v/IhHdKzBe1mtDDchQ=;
+        b=uncFMWDD+49gPfwMrCSh/pJVekTKKUFx+OftDxCW2EyShykhxPDX4fccGF0ikHMTE9
+         2CL7TvICI+SxMsG3a0/6qdYFVnTLafB7JvEL3qVe8gYNgsgEArjtOqVn/8u2rFEHx4US
+         zNRoxBfQYknQVu8AvtKJUWGj1d+oDsVk4/iQMYD+X7unzFXCJ3hKkB4gjzNb9fOR11SF
+         7o5ilIXdbNeWtXCesI/lLy3VxYQQ7E8JuvvZ7p77F5oGd1rGau8fkWlQ6kqG5Zokzr6n
+         YRCGTfuEii+VLWTaEsJ4cFn9sM+3oRjo6UIEst90h2T8tJZCzHy6f7YRCNjZcLO6pQwE
+         jBog==
+X-Forwarded-Encrypted: i=1; AL+hErEnmeeLDtUExn/PU9f+Jn6ASIdbhB5lsXA7O6VgpgRMbrL0G5oI3XMjTqt0+TArxw0QfFhdM2A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFOlXamn9EYldqQLvpRX72GMHw0qwmyHTxSremDyW6cxNjg+ADl
+	FrFBprzsvXNeOBNqqCJS21xCcrShsXrkLT9qTeFWi1B1LdFBqnh9WO0+Z3GBycKH96y45aYo/Dp
+	YSgFUV/PJpIT/NFZdEIs1n6vbWMvNKYUSCN68hzcq
+X-Gm-Gg: AZFdTZdVXut0mY487LbRyEwP5GNzCLh+tNG4mS0+LqBrgXyQNztFmKHGQfQsqoUpPHG
+	7xcbG4AqzbGeLseFKcs+84X2QeS9ecckNFNJm4A8k0u2IW0FCRFAmz+EGYPvAokexAs5rqYYvde
+	zWqxbtYG8EDl+tc7j4lr5u2Qp3vvLzevR6kW0n2vVf1kX8N7tXc+5sRxH1fm7ERQy+wyK5Gzs6j
+	5zx12XV7kq7RFFDgiVVwH+xvsfxW42hjqzu6SmJKYV6sFxmuDfitmam9TCTIjSUFcTsStEvpKXx
+	x0Ka2PoCVZwN0K1JEAtrQeAUwF37cEJ/V1eC3jIVkdBwTqZG9Gh2EN20QjnQTJWs1wom69gPviu
+	fOTVzfg/boWIQE7OULX9sWB9RGb75+8xDkK9fvtoyhzXEYSb2A5vW0BaqmQTElYK9An21iXbC/P
+	QMhGI1rWZrus84joaQMWoqYBEiHMOrSLGArcVzVaB3Vyg/YLjJOxlBsax/p8oI/y+YKqa9Ag==
+X-Received: by 2002:a05:622a:260d:b0:55b:ab4a:6fad with SMTP id
+ d75a77b69052e-5604a1c898dmr7260941cf.9.1797481515948; Wed, 16 Dec 2026
+ 20:25:15 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,78 +105,48 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LVXPR03MB989161:EE_|PH7PR03MB7266:EE_
-X-MS-Office365-Filtering-Correlation-Id: e8ae3b4e-a84e-4c37-caab-08df5bf4e340
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|7416014|376014|366016|22082099003|18002099003|10067099003|56012099006|261026121527099003|261022105027099003|261026140227099003|261028144727099003|261022075727099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	ZTVqYwZATUe7R1VIwm6JfKIUZvjaSXEioZt/JrwpBWTL2OE8EjeI46H3WFV2FJg9kDGKdvQWEe4T3zQy+AYEmtYEWY85lZtLat2mAvBNORqQtZgcRnsMmCfsHvxYIjplwNN98QZNik+IgqONzgZaAN+fBnjXZQX5AHa7fvjDjY3WjRvjaNPymqUmWJcjExcwh0mhc80r1vHAhha3Rz6LI0gagy2her1p35eRVgVxvYf3qM9H9izbsxIsDeEEKBnclcqLq8alrPoctxGUWC2lJP7lZfUCq2oBHvkS6m771K3o05YRiwwexH5syEuTOENmQNCOyHD5OoUt+gd8F5e0REUQzl/onCsl9Q+epSLQihiKsGrExTLNBOimOj00hUlISmLa33WRkJoK1i+3PzjkqfWxJuh9CzrIealceqlPYOpA1n8uq0d4kJ86CC262b8EOj7EjFZk4YeefmY7pIgv5Ogak+ZgMqtgg/vHJDWIm59XCRZN9S1F2VrOBZVifYSXyaCqIWYAxYZV0J/QKrqHjDr4bUonwPylFECZ01u4XzZ84o8LV2UP4PlnvmsW4Wk/vjUbDYynX4qVjMM7XUR//6mglSlSzS/4tA0DTrvogdO16OE9subgjHWrHrxHSraArXazxnfvVnEkfx56AIAEou1FWxEfjOUreffjTt/ZBho=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVXPR03MB989161.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(7416014)(376014)(366016)(22082099003)(18002099003)(10067099003)(56012099006)(261026121527099003)(261022105027099003)(261026140227099003)(261028144727099003)(261022075727099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?CZu+mdM2LkRWR1xZ1USmTNsQTo6xBWP2rHar19z732hMes0dSZx6qCntMjmZ?=
- =?us-ascii?Q?C3g1GjWfeWVvUUPJ4NDU+ePBepA5v8wzIgZgUEYtD74nlqf2OGFaDA8YUNNs?=
- =?us-ascii?Q?qrB9A4VMnMfndFP0ylblwPC4L8Thcj/IJM8j/Fed4LAvPTsANMpmmtHTaA4t?=
- =?us-ascii?Q?0EIN8azmkjkBDSOC65XTM0/ZWBs+JHCWgF45dIhWNg5925Nnh0IFY0lOto8Q?=
- =?us-ascii?Q?Jh3cqWGMKywoXZYh6K5daDCfaPASjPr9Fz+PQ4/pwKUn0mhAlsICjU4/SCVu?=
- =?us-ascii?Q?h1Jrle4DrOfo9HIZnZv0ugcxO7BU+nJ/72M2N/i/9R5AGWMKaKYY46g5NGsT?=
- =?us-ascii?Q?o7RBRe8iNtyqJJVvMfm6ojWF4xmwRru4lB7TpNE2AJuhf0z6+R4kIH+RZFq0?=
- =?us-ascii?Q?jKMCeCvy/kqD/bkSgfLEY3U5kOm2cHIftZ4ZH1qefNR0sbTcM4mS0oUoRT3H?=
- =?us-ascii?Q?8hLPHDiA+lLIQgxp+8fWQFDszfPvxJPSJ9Ryq+al96RO9QhAvhnfyt6/vFah?=
- =?us-ascii?Q?UW6cuVSqVY5vlu7G1yZtOQmExBvW4OQsqrMmZZ3+VwdypBrViSB2dTswRzIp?=
- =?us-ascii?Q?Xehq7zTaM97pqEdTXOSVpGk1Ch7UcnmIcm6rdnzxPGT8RDyxsH9xtHQJXag6?=
- =?us-ascii?Q?I7SgzgxkTdv/Pe0CZtq0eo2ml0dC0FKbbBHppWlPuajbi9uraiTVnlX68udG?=
- =?us-ascii?Q?cp0zZZ7Q1yUT/UmfjwVQh6cs4OASqGGI5S2tbiS7GZc14gFouUWdQTl/KUHb?=
- =?us-ascii?Q?r9dmzYD+LwLl8/oLEbSWaK+v8vYKoz7qCfoONItuON3w46OIAMlp13TB7QQi?=
- =?us-ascii?Q?47IkaQvK+XH4fksgogAkxA4txWCDqS2eD/OUh1ytHsZW7Fk9XXBuM+e8oRWG?=
- =?us-ascii?Q?+sQ0BSQcySpjP+zpFg/fGQqgHFptvn9Xok8ZAjzEXuf/lSsh5w34WGgKo00h?=
- =?us-ascii?Q?PvCVc+Mp3sEib/ph7US5BAQbigPf08LR031YZ1QR8jBhPIe0dc0ySmx1ytvl?=
- =?us-ascii?Q?NG5lc8BCr1DTZtVbMKchZFEFPDDC/SccpJSO5yTcTIwxMQcSvLzy4GM1MyJY?=
- =?us-ascii?Q?xD4LOnTT4VY4Nzha/ooFG7IeL1KLmGCHL7iu8YxPCmXFV/UoqpXqhZe9Pxkn?=
- =?us-ascii?Q?taZtMzaPRt81Fvm0GvlA+0ikfoGXsEXNXOXqT8x00d6G2v0QDOwR1ZsklpP8?=
- =?us-ascii?Q?vwHR1Oh3FzxlEMR7mF07Ln0zef1CfOjCy8/nsKYbc/gUEB2QNaIe8E+cTm7P?=
- =?us-ascii?Q?aXUG+JASzBqTsqZIbU3ywC2E4jMNTr2dYEIpk2YFF5/uzDlRpCAbMW2P/rTm?=
- =?us-ascii?Q?H96I1BlnLMgOf1qUt2IvxO2ZyEpth9rfMHS86qdx5Um6mKLn+/fPYFrItw60?=
- =?us-ascii?Q?lL/w4J9ZCa/FcPDgU+VM7u3lWsxNry99lyDHMc4oh6SmZIE4gRxyCCpcjYtA?=
- =?us-ascii?Q?bjIzu0UGplsLtZtL+Onx4IPpmcI9Vte/Z8p8jsqpDs37b8AxJntBN6es9ckA?=
- =?us-ascii?Q?0WvnPMjB8aNyK5jIVr2N/rJFOtIg5TJID5U3M+zRT+NDBcycGdOzYByyo1VT?=
- =?us-ascii?Q?y7eymVgcYI4xr+38V9uBH67s8N3E7sW0wmVgw4wMr2pGH/b++LJBrdkCVB0P?=
- =?us-ascii?Q?fTE7X2Wj0YQU2kqvabGl+yKsL3GSo2PlRnnRpxdGotffNFM3ud9Ckg4vDE42?=
- =?us-ascii?Q?D+gjpADDN1RtjPSeXyJEGarSLij0PgBXa6b/am8KAEqLaUMnKVPEFhuXJJeo?=
- =?us-ascii?Q?mfI0JYjayg=3D=3D?=
-X-OriginatorOrg: citrix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e8ae3b4e-a84e-4c37-caab-08df5bf4e340
-X-MS-Exchange-CrossTenant-AuthSource: LVXPR03MB989161.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 04:19:05.3933
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: VSy15YxpgYAFqg9+AZdNqY0i39+FXRpWERRkBSUQBlLhl25IYHOlAm+4e0Mo5mnhPxE/nTLt4nMylZsSZZ9voA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR03MB7266
+References: <20261217034734.253531-1-jmaxwell37@gmail.com>
+In-Reply-To: <20261217034734.253531-1-jmaxwell37@gmail.com>
+From: Neal Cardwell <ncardwell@google.com>
+Date: Wed, 16 Dec 2026 23:24:58 -0500
+X-Gm-Features: Aa3M54pz7gY59A23AD9eMut4Kvinnbg5E6oyjUKhsokseMoAChP2rAEihTk9IXg
+Message-ID: <CADVnQy=D9n4z3CpU0GAVAyh8fQmUd_=+zR=Qr7LMnAXnAx7tuA@mail.gmail.com>
+Subject: Re: [PATCH net] tcp: fix tp->retrans_out leak after non-SACK undo
+To: Jon Maxwell <jmaxwell37@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Jian Johnston <jian.johnston@gmail.com>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Chunjie Zhu <chunjie.zhu@citrix.com>
+On Wed, Dec 16, 2026 at 10:47=E2=80=AFPM Jon Maxwell <jmaxwell37@gmail.com>=
+ wrote:
+>
+> tcp_mark_skb_lost() only reconciles tp->retrans_out when the skb is
+> already marked TCPCB_LOST.  A spurious-RTO undo, however, clears
+> TCPCB_LOST on every skb in the retransmit queue
+> (tcp_undo_cwnd_reduction(), unmark_loss=3Dtrue) while leaving
+> TCPCB_SACKED_RETRANS set and the skb still accounted in
+> tp->retrans_out.
 
-On Fri, Dec 11, 2026 at 11:56:52PM +0800, Zizhen Liu wrote:
-> Netback TX fragments are grant-mapped DomU pages that remain writable by
-> the guest while in flight in Dom0. Because skb_has_shared_frag(skb)
-> returns false, software checksum paths such as skb_checksum_help() and
-> skb_crc32c_csum_help() skip linearizing the skb before computing the L4
-> checksum over guest-mutable pages, allowing concurrent guest mutations
-> to produce frames with mismatched checksums on egress.
+Thanks for the report and patch!
 
-Agreed. Netback maps the pages read-only, but the frontend still owns
-them and can change them while they are in flight, which is the case
-SKBFL_SHARED_FRAG describes. vhost-net sets SKBFL_ZEROCOPY_FRAG for the
-same reason.
+It seems bad to do an undo operation while there are retransmits out
+in the network. That's because, if some of those retransmits repair
+actual sequence holes, then that means there could be real packet loss
+that the connection never reacts to with congestion control. That's
+why tcp_try_undo_partial() checks for a non-zero tp->retrans_out and
+bails out if that's the case, rather than actually performing an undo.
 
-Only the guest's own frames end up with a bad checksum, and a guest can
-send such frames anyway, so I'd see this as a correctness fix rather
-than a security issue.
+Do you have a sense of how the connections are performing an undo
+operation while there are retransmits out in the network? Do you
+happen to have traces or packetdrill tests for this case?
 
-The code change looks correct to me.
+I am busy with other stuff right now, but will ask an LLM to try to
+figure out what might be going on in your scenarios, and write a
+packetdrill repro test case.
+
+Thanks,
+neal
