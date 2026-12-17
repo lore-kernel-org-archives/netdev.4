@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797477686;
-	b=bPcC0oRDPx/LPCelOUVjdkpSCXkZPLom3dBmGIAtV4n6qNn678WfTGFGWQ2sbP9jMPrQ
-	 rE7JCloVT7MCHcwCWB8KgIqyvGTAiUXK3C/VN2oEpVoEKzh6h2Da7rKxD9eTctc0/Rcjc
-	 qghTBT8MXc4WpMN3z0HNb6WgY6tQ7fQSeKAgC22ZRO+SvguAGZr+PlFEwABEQI74d07Xr
-	 6ZD/RIryNNP32zet+bwy6gpJFP+OFt3MgJTSoknF/CIoEWszw95oqeap2590GnMtRar6h
-	 kv/J+kM+1VyA0oD9nxdtAIZLxVIJzpqk7UBu2LN5JyKVSMyH6sQSw5BQV845MgCkF0g==
+	t=1797477683;
+	b=Q2tcHbkO6IVBAp+wXiNuCWjCxlQB57puC/1vIi422FJ4UzYa+87cBJEV25Yqd7QbmaL6
+	 zC2kw2t5DtXF9EanBor8+Vc8ZlJMZFccDF6xY3kqBLyxOcTazTUsttNUNg+etLuQlSHZV
+	 ItmBNOc2faR2W9EigvLu6FNIDE12GAil9jU+6SHNBENi8BE1yyNOtJVhMB6abWHV3lXHt
+	 DC4oJP5byZwhqfDa1CGDYY4ogOeDYUaZ4s6LhDqrYmVzQ6280XzREqrW1/43sukx9H0pV
+	 b3l7LaGc1UPrB73X9vJ8cH/V2nrTnVKji4Dcn96lpBP1Mljt8GKWRotnIrwzGiF8ZeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797477686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797477683;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Hc6mfEcjf1sGCNjW0lh7+U+FzMaOuzcE6M4GraO2+2U=;
-	b=U7sNCU/Zl+Wb9CGza7oQabVv1TToZi+Av1ZsXdBThQ/xY27vt/82CIcVGOgkPi7SmPxo
-	 AMbTkfh5qW/OH02G3im4C8HmMPBh9JK4KpZucHPRprrGTJkkyGTucE5+kT+GVFYFXxGAr
-	 6p+MFRovBcDK7u/514H/EOORKykaSQBHaW/PNTHosvgcvgMKBwweKYjlwyTrCG2we7k/a
-	 tm6BoZRmxq4WHnR6HUVKCgSdoTR583vZOYJgGwHtnNRahyZ7TQbDOFCc+D8pzT58Ft2MN
-	 ODb3318RbKMcQz0iQpe/CPWAB9MhmLgqleZ62yfdy7r27555zTE0Mcp87OpOoRkiKdg==
+	bh=ypTu2D205BQJbyBFBdbj5LPE+nZDnxQKhx6g0Xq/WVc=;
+	b=wHrLkFOTb2SQxWbOJIWyfownW6mN9uzkSDIHDu+T/vSzrJ5v1Gx6HQSfZFJOdHzAkE9G
+	 pn/3IWILvoHBUIO142ZP31W6IshtZcoKBmN0XXQv9zWDemWcoPJBO+q03lZmvBBGybf0A
+	 tkQGvvnMaZq7uH5SYMU6qTnWBgsEuJJMrLezAUffDb3Jol7flqtwW+A4y5GzwL9ivcIC9
+	 wDwqFlMDIbS6XujtLLdNzUdsKWogDq7U9ODGjRUXk2ga9DJcnBu3qwEOHnr/J1AG/m0v4
+	 9a0Sp5f7LXzml1DtXIqETtHxE+kwkxSViLEXMBNybbkPbhGfE70mVs+lVdXhoHVBM4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ewf4nvUa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EkDDXXWC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5FB8606A68A;
-	Thu, 17 Dec 2026 03:21:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2339606A320;
+	Thu, 17 Dec 2026 03:21:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ewf4nvUa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99B9E1F00936;
-	Thu, 17 Dec 2026 03:21:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EkDDXXWC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6379C1F00936;
+	Thu, 17 Dec 2026 03:21:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797477686;
-	bh=Hc6mfEcjf1sGCNjW0lh7+U+FzMaOuzcE6M4GraO2+2U=;
+	s=k20260515; t=1797477683;
+	bh=ypTu2D205BQJbyBFBdbj5LPE+nZDnxQKhx6g0Xq/WVc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Ewf4nvUaNCOt5KBhUDuVmT9DYkuxAZofmMQyhNLMmkw0UorUGgRezjIEEQmBkFO34
-	 d+Pgk0XamsRd7Dw2tV4QyFSySMhzRQMb10gnWDh//Dxj+3GJxKkJGndEfIOxlyh/26
-	 l9D+blqBwGtIN+m6qgLNGUKa/+TFMRpW/MACMt082BNQEdJDd+RNgDK7J8cyw7KvBA
-	 fKkimqf2uKQ4PcPw279Cz2VS+RcYDkN3d4F6p5kERbX6w5aEid9Fm8M6deMoVpLNXn
-	 xs0KTSSGCoUPDGMCTT+M9xZE/PYgO3Enhu2vuSitkmOEZV4El0gTsXL8WW0Ft+BocF
-	 F0AutdhGealNw==
-Subject: Re: [PATCH net-next v25 14/15] net: dsa: realtek: rtl8365mb: use PCP
- numbering on family D
+	b=EkDDXXWCGNWjgKIRyR54ABUfkfL9Z0+/3hzaecHKLVNEnbWgAtZn5ESIJbzQ1GRTr
+	 k5PIUQi9KTEXJF/hy+64x4iovdzNoTkMvFWObwneUwPuePevQMaosboyvoUYsseZRx
+	 lm5D7L85cRsQnmg3TaXQ03uYcujcLIaD+5AWm0BVQW9D1WTWxIGp7/pGmOblbC69aJ
+	 hqmpro0LNAPxFgmgcL6Yj2ia95cyPcwOxB/5mVvcck8TDOoxx0MQVHNIx/TpQVTUEi
+	 M+CAudPXJgX+YRXRFlUF0X1Inc8UfMEvmO4W8wyKvjadwDeQ9wVuUqnW0px0x4h4aL
+	 regoxu/eb/JCQ==
+Subject: Re: [PATCH net-next v25 07/15] net: dsa: realtek: rtl8365mb: add VLAN
+ 4k/IVL for family D
 From: netdev-bot+sashiko@kernel.org
 To: namiltd@yahoo.com
 Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
@@ -51,11 +51,11 @@ Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
  alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
  fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
  o.rempel@pengutronix.de
-Date: Thu, 17 Dec 2026 03:21:25 +0000
-Message-ID: <179747768521.3147.9139865406927867943@kernel.org>
-In-Reply-To: <56864ec2-9fd4-4175-a290-52621d163116@yahoo.com>
-References: <56864ec2-9fd4-4175-a290-52621d163116@yahoo.com>
-X-sashiko-severity: Low
+Date: Thu, 17 Dec 2026 03:21:21 +0000
+Message-ID: <179747768192.3147.3918359864772833874@kernel.org>
+In-Reply-To: <9160eca9-fdda-4e9b-858a-6b0672e83554@yahoo.com>
+References: <9160eca9-fdda-4e9b-858a-6b0672e83554@yahoo.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -68,100 +68,134 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] This patch rewrites the shared apptrust error in
-  rtl83xx_port_set_apptrust() (drivers/net/dsa/realtek/rtl83xx-qos.c) to…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] In rtl8365mb_d_vlan_4k_set_ivl()
+  (drivers/net/dsa/realtek/rtl8365mb_vlan.c), one flag,…
 
 --
 
-net: dsa: realtek: rtl8365mb: use PCP numbering on family D
+net: dsa: realtek: rtl8365mb: add VLAN 4k/IVL for family D
 
-On family D, this converts between 802.1Q traffic types and the chip's
-PCP-style internal priority numbering at the register boundary. It makes
-the qos_set_untag_pcp hook optional and rejects PCP apptrust when the hook
-is unset. It also rewords the shared apptrust error message in
-rtl83xx-qos.c.
+This patch adds a two-word 4K VLAN table pack/unpack for family D. It
+also makes IVL_EN follow a switch-wide policy derived from the ports'
+VLAN filtering state. A vlan_filtering transition rewrites IVL_EN on the
+used VIDs tracked in a new bitmap, flushes dynamic L2 entries, and tries
+to roll back on failure.
 
-Closes: https://github.com/openwrt/openwrt/pull/19644#issuecomment-7067296792
-
-> diff --git a/drivers/net/dsa/realtek/rtl8365mb_qos.c b/drivers/net/dsa/realtek/rtl8365mb_qos.c
-> index d422955f112cd..a525fabdf2e43 100644
-> --- a/drivers/net/dsa/realtek/rtl8365mb_qos.c
-> +++ b/drivers/net/dsa/realtek/rtl8365mb_qos.c
+> diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.c b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
+> index 566c6bc1449af..e2b97f1239fc6 100644
+> --- a/drivers/net/dsa/realtek/rtl8365mb_vlan.c
+> +++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
 
 [ ... ]
 
-> @@ -531,10 +551,20 @@ int rtl8365mb_qos_set_apptrust(struct realtek_priv *priv, int port,
->  	if (n != ARRAY_SIZE(rtl8365mb_qos_apptrust_src))
->  		return -EINVAL;
->  
+> @@ -277,6 +326,179 @@ int rtl8365mb_c_vlan_4k_write(struct realtek_priv *priv,
+
+[ ... ]
+
+> +/* Set IVL_EN of every 4K entry in use to @want_ivl. If the current state is
+> + * known, a failed update is rolled back to it. If it is unknown after an
+> + * earlier rollback failure, leave it invalid on error so a later call retries
+> + * the complete scan. Must be called with &priv->vlan_lock held.
+> + */
+> +static int rtl8365mb_d_vlan_4k_set_ivl(struct dsa_switch *ds, bool want_ivl)
+> +{
+
+[ ... ]
+
 > +	fi = rtl8365mb_get_family_info(priv);
+> +	can_rollback = priv->vlan_4k_ivl_valid;
 > +
->  	ret = rtl8365mb_qos_check_port(priv, port);
->  	if (ret)
->  		return ret;
->  
-> +	/* Without a configurable PCP for untagged frames, the switch cannot
-> +	 * assign the requested PCP before 802.1Q priority classification.
-> +	 */
-> +	if (!fi->qos_set_untag_pcp && trust[RTL83XX_APPTRUST_PCP]) {
-> +		dev_err(priv->dev, "PCP apptrust is not supported on this chip\n");
-> +		return -EOPNOTSUPP;
+> +	for_each_set_bit(vid, priv->vlan_4k_used, VLAN_N_VID) {
+> +		cond_resched();
+> +
+> +		ret = fi->vlan_4k_read(priv, vid, &vlan4k);
+> +		if (ret) {
+> +			failed = vid;
+> +			goto rollback;
+> +		}
+> +		if (!vlan4k.member || vlan4k.ivl_en == want_ivl)
+> +			continue;
+> +
+> +		vlan4k.ivl_en = want_ivl;
+> +		ret = fi->vlan_4k_write(priv, &vlan4k);
+> +		if (ret) {
+> +			failed = vid + 1;
+> +			goto rollback;
+> +		}
 > +	}
+
+[ ... ]
+
+> +rollback:
+> +	/* Even a successful table rollback cannot rule out dynamic entries
+> +	 * learned with the temporary IVL/SVL key. Force the next filtering
+> +	 * operation (including DSA's error restore) to rescan the table and
+> +	 * retry the L2 flush instead of accepting the cached state.
+> +	 */
+> +	priv->vlan_4k_ivl_valid = false;
 > +
->  	for (i = 0; i < n; i++)
->  		any |= trust[i];
->  
-> diff --git a/drivers/net/dsa/realtek/rtl83xx-qos.c b/drivers/net/dsa/realtek/rtl83xx-qos.c
-> index f294222987eff..37b84504cd187 100644
-> --- a/drivers/net/dsa/realtek/rtl83xx-qos.c
-> +++ b/drivers/net/dsa/realtek/rtl83xx-qos.c
-> @@ -196,7 +196,7 @@ int rtl83xx_port_set_apptrust(struct dsa_switch *ds, int port, const u8 *sel,
->  
->  		if (slot < 0 || slot <= prev) {
->  			dev_err(priv->dev,
-> -				"unsupported apptrust order; supported: dscp, pcp, dscp pcp\n");
-> +				"unsupported apptrust selector or order; dscp must precede pcp\n");
->  			return -EOPNOTSUPP;
->  		}
+> +	if (!can_rollback)
+> +		return ret;
 
-[Severity: Low]
-Could this new message in rtl83xx_port_set_apptrust() mislead users on
-family D chips?
+[Severity: Medium]
+Can two failed transitions in a row leave the 4K table with mixed
+IVL_EN bits?
 
-The front end only checks that each selector is valid and that the
-selectors are in order. The wording suggests that pcp is accepted as long
-as dscp comes first.
+Every failure clears priv->vlan_4k_ivl_valid before the restore loop
+runs. Nothing sets it back when the restore succeeds. The only place
+that sets it to true is rtl8365mb_d_vlan_4k_refresh_ivl(), and only after
+a fully successful transition:
 
-The same patch makes rtl8365mb_qos_set_apptrust() reject PCP trust in any
-position when fi->qos_set_untag_pcp is NULL. Later in the series,
-rtl8365mb_family_d in rtl8365mb_main.c sets only the iprio hooks:
+	ret = rtl8365mb_d_vlan_4k_set_ivl(ds, want_ivl);
+	if (!ret) {
+		priv->vlan_4k_ivl = want_ivl;
+		priv->vlan_4k_ivl_valid = true;
+	}
 
-static const struct rtl8365mb_family_info rtl8365mb_family_d = {
-	.family = RTL8365MB_FAMILY_D,
-	...
-	.qos_iprio_to_hw = rtl8365mb_d_qos_iprio_to_hw,
-	.qos_hw_to_iprio = rtl8365mb_d_qos_hw_to_iprio,
-};
+Consider this sequence on family D:
 
-The RTL8367S-VB uses this family info.
+1. A vlan_filtering transition fails in rtl8365mb_d_vlan_4k_set_ivl().
+   This can be a table read or write error after some lower VIDs were
+   flipped, or a failure in rtl83xx_port_fast_age_checked() after the
+   full scan. The restore loop then restores every entry, but
+   vlan_4k_ivl_valid stays false.
 
-On an RTL8367S-VB with CONFIG_DCB, setting apptrust to "pcp dscp" prints
-"dscp must precede pcp". Retrying with "dscp pcp" then fails in the backend
-with "PCP apptrust is not supported on this chip".
+2. The next transition calls rtl8365mb_d_vlan_4k_set_ivl() with
+   can_rollback = false.
 
-Both paths return -EOPNOTSUPP and leave the hardware unchanged. Only the
-diagnostic is affected.
+3. That attempt also fails at VID N. The function returns at the
+   if (!can_rollback) check above without restoring the VIDs below N,
+   and nothing is logged for them.
 
-The updated kernel-doc in realtek.h says hardware without a configurable
-untagged PCP must reject PCP trust. Would it be better to keep the shared
-message free of any claim that pcp is supported? Another option is to
-reject PCP before the order check on backends that cannot support it.
+rtl8365mb_port_vlan_filtering() then unwinds the egress mode, frame
+filter, transparent VLAN and ingress filtering, and DSA keeps the old
+dp->vlan_filtering.
+
+At that point some used VIDs would be in IVL and others in SVL. Would
+the VLANs left in SVL share one learning key while the bridge is
+VLAN-aware? Meanwhile rtl8365mb_vlan_4k_port_set() keeps writing new
+entries with the stale priv->vlan_4k_ivl. This lasts until another
+vlan_filtering transition rescans the table.
+
+The comment above the function says rollback is skipped only when the
+state is "unknown after an earlier rollback failure". The code skips it
+after any earlier failure, even one whose rollback succeeded.
+
+Could this use two separate pieces of state? One would record whether
+the table contents are known, and the other whether an L2 flush or
+rescan is still pending. A successful restore would then leave rollback
+available for the next attempt.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/9d1c4cee-d768-44a5-8a5e-bdd666391f53%40yahoo.com
