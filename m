@@ -1,68 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526460;
-	b=n8nWAzGYQiOG/U4Q/UcjtWFUBaAe4M/zQpWfWB7sB9uzJBihjt6ekXajSb0UVhIpuK0V
-	 K8S/4kUowPAW03/Ryp3EgwGml0g1bE0u0DbtBKwG/kXGD7As8BJ3ElIl9qtlz9xOMSKIO
-	 jffD126+5a8K4RQRlkiZIczEFfHXfDovcT+r/0JCnsyZR9TlnMOY5P0Um+sGQY34+6svh
-	 3DUN+KMGDtQePQeRf2MfadHy/Fz8iliCyIu3FTF56x5sKlqUoZiPmTJNKS5+COUCyQl+c
-	 /KsTGzX/gKqA5rArvZkQa57reJtbRJgIaN3dR5Tx9ESFsl++kkCplKnYspVkuyHjrtA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526460;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=kSYwYnzS66U36m61jtpIal/i8VuA5McGRCtORbb0kSw=;
-	b=XKbf5KWg8RCWVqGBqpK+YRpOYRayXDYeA9jx2n+nxvzjXV/0vgxjZSHRcGJ2A/e3DT/X
-	 JcFzKFr4uzXeVoqHyT62dsQZMr/2/wG+Smr3+lL1aNaOfi3a0CT6DgoIjKTCNNPkStkD6
-	 1fSiDWQBlSzR83qIA2DMdnlmF0fhE+PNw6LFE3TxaUqF80LCJdnkVIAO8Ru8MUyU4H0gn
-	 hbDKNVaamfFcazWTO61p5pw+0ZEQ69+Ug5cR2tHxmf5xgpQWUKXhStD3/PcTpBOp2sj+B
-	 PrIypbMX3zhUTeNL3fBoWL32VxkEBuDBGsoCUSjwiVwS0vyKfuQDuHMXrLbAzgESH/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E8C1B60A2614;
-	Thu, 17 Dec 2026 16:54:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8C1B60A2614
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id E2F83C9019; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: "Michael S . Tsirkin" <mst@redhat.com>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	netdev@vger.kernel.org
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Simon Horman <horms@kernel.org>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Richard Weinberger <richard@nod.at>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Chris Arges <carges@cloudflare.com>,
-	Paulos Yibelo <habte.yibelo@gmail.com>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Jiri Pirko <jiri@resnulli.us>,
-	Jay Vosburgh <jv@jvosburgh.net>,
-	virtualization@lists.linux.dev,
-	linux-um@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v14 13/15] virtio_net: accept the inner checksum of plain encapsulated packets
-Date: Fri, 18 Dec 2026 01:54:13 +0900
-Message-ID: <20261217165415.20980-14-zakinko@snowrabbit.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217165415.20980-1-zakinko@snowrabbit.org>
-References: <20261217165415.20980-1-zakinko@snowrabbit.org>
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797526831;
+	b=mHe/FWWXXsyJJfRn24NGQTFSs2FxBTnio0a7CQ/BF57Dsx7SHWRHRdINCA0HqwRhNqP6
+	 8Ze9MsC0JdWQ5Eimg+8MY3o4F3EfoAADHY7uj2iGpZVEIRkAHCNoGGK237paihJQb07ZP
+	 fG2ZUjZ9QOzsYrjmqZmZbCgqW1OjFviCa/lE/TTVlTknYVavht6f5Wm77T99du5SJrVMZ
+	 4oMOKWrlz/OVuBrVggvru/wXFyvTX3CrpCZAavc2k4HOxwtZPb6EJYIH9UXppPTV/ZTHr
+	 JUf25nx/r+9/WteR0U0/6kzITK7IcxrpbMlrmy4otgE4u4Qc3JS1RNdFWxM8tWwPtag==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526831;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=BIAqGyDvWD8rEVQ9bEyv1z5zRRaskzFwUuneFr0bXVc=;
+	b=QET1hH8NlJTxCeca7GxWtcbmD4JMPpxVd4UT6nfgvUlv6ndk5w4oxxsZmNY/CE8m3BY3
+	 EnQUkDss9lkTykQleMpE6zedfyGFgmpRExQWHQNKyFSYmRlo1Rje8qzoZ57hK+1zcd4oT
+	 KWU1lM4cNnlVV59Ev5ZqPHMwjHhhOxV+3S9eewf5mF3zf9yqy2Z/w7fkvJiTCGDOEDquo
+	 NUvN/gx6bQrbqg7fUAe14rvnUiqkW36qsI9uBG99o3adi4qL4vLZta5DBiHYk7QteADmT
+	 hat1uEqs8oq4PL1Ns/HX7LD1Du7YnNMBE5tErp6uzyv37dXvt4sKWk4LruXq123415w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=udrorj7R;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.13
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010013.outbound.protection.outlook.com [52.101.61.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47B5D606EDFD
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:00:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47B5D606EDFD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=udrorj7R
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TleZbxd1zfsqa75JerOhDV/rLqwwcygau0b/Njd6PU6bTNuIA1sbp1YxNoOpQKF7u0yvrMmkMrwaV6Us8ikqH2WrXRNLlLE1IuE5028bZm1vI7a72kcr5ISnwjOeWx6tw9v6BL3tuVvEBVk6KVuw4KpCCIuaUqkjXDv2O6bPrC4R5+v78i4wzOA5unoPT9/jhM4k+v3r67VHD1y4nvq0GK52qQADpvB1lSiQ4tolv1x1wolSRK3uh2u0zgrjje+nWng4JO9NrVsWfyYqVPKkBEin4d3BmArMxQHkl5fpdN0SP9gIj6fErJhkZna6zVual7vh+vO9uwRFaAbUdGoJHQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=BIAqGyDvWD8rEVQ9bEyv1z5zRRaskzFwUuneFr0bXVc=;
+ b=YhAwldBhhO9k5djktQTyUdeVEKIqtpkKjhdD4glLLtjiSTZS+beboEBogt2qz8LqxejKvG8JhROuj9ortwKITz+v2BvkE/7QVbxKxUZuiZ6foyUA5j31rzKn4np8GHAGWN0iQ4YBerklayqhNGK9xJy3Yf/BHRhDH20PY4SjUw+sj/KVnejNECp9ypQ0byxoe4ybfordQobw5PYjVKpM1IQV3EabhZ+jsTsSSLPu1pSWtnChmf8UO/doLrNQQBc9BLsYSXjxObpkG/GGAVfjCsER1mxdgGoQaGeznX7PY8Sr8XylO3iopoEmaSiBIeuWz76Qdvc4CB0p2G86eRG1yg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=BIAqGyDvWD8rEVQ9bEyv1z5zRRaskzFwUuneFr0bXVc=;
+ b=udrorj7RXOb2W27UJGRcLMwZuwrbgzJ4QoGljjnPEL4difWGquavoUs3uV7ZLLl/4iSReeXojTXyU4JRKa4nI4/bNwZ+EaWDa+DpSspKMDYknQuV3k3pdxdCrujGBpiwPEGzUbKDz79M6HXFmHZoxpJ23AXWxC9EQCDAWNYNczM=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from DM4PR12MB5389.namprd12.prod.outlook.com (2603:10b6:5:39e::8) by
+ SJ1PR12MB6124.namprd12.prod.outlook.com (2603:10b6:a03:459::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 17 Dec
+ 2026 17:00:26 +0000
+Received: from DM4PR12MB5389.namprd12.prod.outlook.com
+ ([fe80::1f4e:98f9:2c94:8e4e]) by DM4PR12MB5389.namprd12.prod.outlook.com
+ ([fe80::1f4e:98f9:2c94:8e4e%7]) with mapi id 15.21.0709.014; Thu, 17 Dec 2026
+ 17:00:25 +0000
+Message-ID: <959843e4-b3c5-46c8-9de8-aee7f6b636be@amd.com>
+Date: Thu, 17 Dec 2026 09:00:23 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ionic: clean up NAPI for hardware timestamp queues
+To: Guanxin Li <202635561@mail.sdu.edu.cn>,
+ Brett Creeley <brett.creeley@amd.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Shannon Nelson <sln@onemain.com>, Allen Hubbe <allenbh@pensando.io>,
+ netdev@vger.kernel.org
+References: <20261213103217.2087141-1-202635561@mail.sdu.edu.cn>
+Content-Language: en-US
+From: "Creeley, Brett" <bcreeley@amd.com>
+In-Reply-To: <20261213103217.2087141-1-202635561@mail.sdu.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SJ0PR03CA0178.namprd03.prod.outlook.com
+ (2603:10b6:a03:338::33) To DM4PR12MB5389.namprd12.prod.outlook.com
+ (2603:10b6:5:39e::8)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,318 +99,127 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM4PR12MB5389:EE_|SJ1PR12MB6124:EE_
+X-MS-Office365-Filtering-Correlation-Id: ffafc2e2-5f05-49e5-5faa-08df5c5f3ed4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|11063799006|261021121427099003|261026121527099003|261021135927099003|261022105027099003|261022075727099003|261026140227099003|261021123027099003|921020|18002099003|22082099003|56012099006|261102123227099003|261028144727099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	Osr2P9jMgGzXRpazWqXOq9edlBpfZGhjHjL6TkWKfdddDKUVv7lFCeustGCc1VTV8bDMrhmf7soSkkRz56C578J//12U3hwtPgpjB3Hq+UUL9XXmR7EyiZ7TGdpx4ho4V67+DWlmIWOzJK9h9T4byqWCc2mNzX8zmDOE729zFjJHtfGzfIn3Kg2Lc3fUOjkn8emQvrt+QRZ1w+bYSKqhCRwaAUfds21OQgAvFAZ22XA3ZxI0JLvEzsGDlfbsgqNuDZkXnX4830MkpA02tAYcJuY3YtzZVKrWLYwivaDKfiHZ/5UISCV73eKJ1AiVFkGnAIGrIwks05sW0GGz6YMgVC9wyGShJI3nvuhVAgbF9lS1F0MdaBsWWx0AaSeNB1Pet4SGtMgdMl6W6ZsPS8U/y7Q4k7DM1qVl6izjjMOZuPcgMfOxsEhmjgCc8wdb4fnS9AtYlp+0U8wsGTLVn4C75/LJWZnRGz2xyuhOLGH5fWbyeJBLKsih7VWRwXThsceRfMkw8FgSOfJrnEO2FWLIIH2bCu5mMxEkud9mRx5svuGAq0kAL+PWCe5Y+zHH8YrIGwklTC/eb7n5AQp/hN5PAsM7uL1lB1BmSnkMrSfYdB1T2mFm+FROdGSN+uYp4vbWb9Hs4rBfPRDewakrtEGOOW9F7VvrGBFfEiXi/970qcEzYdZLuKxZ4CVxxapT0GUFEOLll5qmMOpgdDDwpRKldA==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5389.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(261021121427099003)(261026121527099003)(261021135927099003)(261022105027099003)(261022075727099003)(261026140227099003)(261021123027099003)(921020)(18002099003)(22082099003)(56012099006)(261102123227099003)(261028144727099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?VkMvc00xT2xJbUg3S1Z4dVFvRVcxWUJIdnArK01wU1YvL1FPeE4yWUx0cGdH?=
+ =?utf-8?B?S25pN3NNRzU1eFRiTEpyV2h5TFBWdHNJNitjclZ4Vmd0M1ZPK05ZbjRHWCtY?=
+ =?utf-8?B?T0dPdlFUZUxrMUtZdHE2YTlxK1pVSkN2aE1GYXNPTnM3SUJBWDk5Q3lGYzI1?=
+ =?utf-8?B?eUsxSDExZFRialcyU1lPVXg5SG5uSm5ZL29kK1M4Y0tISHd0QkRLbDVBVmhD?=
+ =?utf-8?B?b0pFeFo0VmVRQmVzam5tK1RwMkRSUmxnb05idEdsQmRzdk1neFBZNTlvOFpm?=
+ =?utf-8?B?Rkc3NHBPMWExK3FBbmNHYnRxSW1hMityVWd4cWZiRkpEK2hUZmVqU0dWQ0t3?=
+ =?utf-8?B?RlJ1TWsza1hvdFB4ZjAwL0NGaThHYjl0aGtVRVEvd0ppQ2MzRmN6M2FLVzlJ?=
+ =?utf-8?B?L2U5V09BaGhGd0QzWHRkaFQyMVEyMUNCeGlHMUYrQlJjNzBYaFluWnZlb0Nv?=
+ =?utf-8?B?Vi9TekZ0Z2J2Qm5GdnJvVGhwRDZYdlJTNkZlSis5YllqL1RYY1NINktjelZz?=
+ =?utf-8?B?UklQTnJNNTBNK0t3eEdWdE5UT0hhWWxDak0zcTFsUFU0UTltYnZiU0VMZmJo?=
+ =?utf-8?B?aTNIQlo5bW9RS1gramdRckJQWlpITURYYXRjSGFIMEUxTndsS1lhNHFWeEFW?=
+ =?utf-8?B?R1I0MDhmMHZ2UDhEL3praTVndlZrdkZlalQxUXA2VjV6LzlVWmo2S2ZOd1Fv?=
+ =?utf-8?B?eVFVdGhxVTNNZXBqUWt4OGlyeEI1RDI1T0NKd25rTDhOSStUWlE1VjhCZHVw?=
+ =?utf-8?B?aTE3L0ZrRGU5b3AvYnFuZ2xNc2xmdXd1Zm5RWDFJaEk4THhsMDZnOGFqRlhJ?=
+ =?utf-8?B?N2I4b3E2RXNUQmIyS3ZJTFlscWdYTnlwYmtMZmZRcW5JUk81K3hNRzVFNCtI?=
+ =?utf-8?B?WFU2RzhMc2Z3KzFmU2NrclEwNjZ0OUVnZjZjcStCbVFDS21YZ2N0L0lvNWJw?=
+ =?utf-8?B?cnlVcis2LzFrRGgxeG9zZ2lreksxM0E2Y05IZURLRGszS1k4QUJYRnEyVjI0?=
+ =?utf-8?B?NXpJNXVQakNMeDdPZXNPQVovMWo4UGNaVG8rd1JhWlVhSjlKZEszRU9Id3I0?=
+ =?utf-8?B?bjF3N0lNQkkvWnFhTkpsNjdSa1ZQVCtvbll4ZHVoM29sYk1ZSzBOVjlwYjJw?=
+ =?utf-8?B?azdPSnN5cU5udUF4T2l5Ykx2VkJkMXA3T2lnTlB2SkVmbm5jUmQwbW9DL2Ri?=
+ =?utf-8?B?SEhNQUZJTUYxdGU0NkhJa0ZRVEVXOHlma2NuYStJMzI0N3ZweC9vQ0pjZGJT?=
+ =?utf-8?B?OTZBcDM2b1ZSeXhRYU9wRXMwZExMZHhwZmJuVEk1aW02TUpNaWRWSzZ6UjlZ?=
+ =?utf-8?B?VWJVTnhSUStyc0JMaGlMc2IydFBGRENzZmlxS29WRFhsYlAwcjFQc1BWaVNq?=
+ =?utf-8?B?NnFOcXM3bmZlMUtjbnhvalo0WnNyakxUWklaRXRiWnMrUTFQVVlCeFE5bVBs?=
+ =?utf-8?B?bFJLV1RHTUs3WHRzaStjaWFHdXRyUEp2bjNxMzhWSlJTYW9EV0l3SGNhanIx?=
+ =?utf-8?B?Vng3c3BYSlRmWlRYMGpCWktoQWtIWHloSm9JNlY1bUpmUFd0NEs1L1h1dHNp?=
+ =?utf-8?B?NGRtZ1ViTmVwdTJycTdMQzJ5a2hjT0J0TXArSlhSOWgrVCtwTGZLV0FmSGJN?=
+ =?utf-8?B?UXEvTE16VWVRaEYvUDVSdGo5VXFaVE1xSGFjUDIzWEZSM3c5Qnd1cEN3c3Rx?=
+ =?utf-8?B?TDlVVUlOYVpLeUFuSWZkbm9iY21pSDRhVGMxRndXSE9nZ2JxNUhhcUFZdUR3?=
+ =?utf-8?B?MFgwMW1PdU5vbzhScHNZbE1HNm5UZWduVTJxY0pLeXBHZTRyckRKcnZGNFhF?=
+ =?utf-8?B?dnlRVFVtV24rcW9VTVFHbnpzTU1DMmtxajEzY1hYdTRaMG9QejlINC9QOSt6?=
+ =?utf-8?B?SWRzREhXMmR5cmdGMmpWQk1ab3NFZzhvUThCY2NUdzQ1SlZYOUVRdmlocUYy?=
+ =?utf-8?B?Mkc5SW9zZkxnSWZSNWNWdkk2TmEyYnk2a0RrTXNyRXdSMmhkakk3WjZ2TkpO?=
+ =?utf-8?B?c1RnbVY0d0ZZcElHNkFNdW1sNjFRVGZXQjhUZnhXbVN1ZldwMDQ4TnBJbDgw?=
+ =?utf-8?B?d3RGRkxoSE10K3ZsaE5nUTFWRVVmQnd0cy95YTlodFpuVnkrSjdQUHdlZGRL?=
+ =?utf-8?B?S083QUZQTHZ3NlV1S0taOERhV1lvQVBwYXVwckQyQUV6aG1RV2JxSTRiVXNx?=
+ =?utf-8?B?dlpZek9sZ3YzcFAyc3l5YlhzZFc2V0NzWEFpQ1VSYVpySlhRQ25Ya0N0VzB0?=
+ =?utf-8?B?Z0JTQmUzR0RHQzU0ZFZoRVMvbUZjTDVmMHFSYTZJY21VbWV2YUNxTFhmM2Jo?=
+ =?utf-8?Q?GpNcCMeMZmH4ePdz8Y?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ffafc2e2-5f05-49e5-5faa-08df5c5f3ed4
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5389.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 17:00:25.7535
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: AV7BUh1/Huo8wtl9jcTV9+wGsttVJK1mPVFMkw36egXluBNrcM3IBsWdWgdIFIcT2/0yBArC+3O82rBQCb7HCA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6124
 
-A guest whose virtio_net has NETIF_F_HW_CSUM but no UDP tunnel offload
-still sends IPIP, GRE and VXLAN or GENEVE packets with the inner TCP or
-UDP checksum partial: no tunnel GSO type, and csum_start at the inner
-transport header.  Only the outer transport header was matched, so
-these well-formed packets had their checksum completed at ingress, a
-full checksum per packet for an overlay network in the guest.
 
-For packets that are not GSO, look inside when csum_start is behind the
-outer transport header.  The inner network header is worked out from
-the IPIP, GRE or UDP tunnel header in the packet, the last only on the
-IANA ports of VXLAN and GENEVE and only behind a plain header: with the
-next protocol bit of VXLAN-GPE the inner packet can start 14 bytes
-earlier.  The checksum field must lie within the UDP datagram.
 
-Look inside the inner packet once more.  GRO at a router merges a
-tunnel in a GENEVE tunnel with the GRO hint only while the inner
-checksum is partial, and two encapsulations is as deep as the stack
-goes itself.  The outer headers are walked once for all of this.
+On 12/13/2026 2:32 AM, Guanxin Li wrote:
+> [You don't often get email from 202635561@mail.sdu.edu.cn. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> Caution: This message originated from an External Source. Use proper caution when opening attachments, clicking links, or responding.
+>
+>
+> Hardware timestamp queues share the admin queue interrupt. The timestamp
+> RX queue registers a NAPI instance, as does the timestamp TX queue in
+> split-interrupt mode. If ionic_qcq_enable() fails, ionic_lif_qcq_deinit()
+> skips NAPI deletion because the queue lacks IONIC_QCQ_F_INTR. The error
+> path then frees the queue while its embedded NAPI is still on the device
+> list. With threaded NAPI, its thread can also outlive the queue.
+>
+> Check NAPI_STATE_LISTED before deleting the NAPI instance. This covers
+> both timestamp queues and skips the TX instance in combined mode, where
+> it was never added. Keep interrupt masking conditional on IRQ ownership.
+>
+> Fixes: f0790bcd3606 ("ionic: set up hw timestamp queues")
+> Signed-off-by: Guanxin Li <202635561@mail.sdu.edu.cn>
+> ---
+>   drivers/net/ethernet/pensando/ionic/ionic_lif.c | 5 +++--
+>   1 file changed, 3 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/net/ethernet/pensando/ionic/ionic_lif.c b/drivers/net/ethernet/pensando/ionic/ionic_lif.c
+> index 339a3c4c5b43..8e75de33f2d1 100644
+> --- a/drivers/net/ethernet/pensando/ionic/ionic_lif.c
+> +++ b/drivers/net/ethernet/pensando/ionic/ionic_lif.c
+> @@ -393,11 +393,12 @@ static void ionic_lif_qcq_deinit(struct ionic_lif *lif, struct ionic_qcq *qcq)
+>                  return;
+>
+>          ionic_unregister_rxq_info(&qcq->q);
+> -       if (qcq->flags & IONIC_QCQ_F_INTR) {
+> +       if (qcq->flags & IONIC_QCQ_F_INTR)
+>                  ionic_intr_mask(idev->intr_ctrl, qcq->intr.index,
+>                                  IONIC_INTR_MASK_SET);
+> +
+> +       if (test_bit(NAPI_STATE_LISTED, &qcq->napi.state))
+>                  netif_napi_del(&qcq->napi);
+> -       }
+Hi,
 
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
- include/linux/virtio_net.h | 206 ++++++++++++++++++++++++++++++++-----
- 1 file changed, 180 insertions(+), 26 deletions(-)
+We are working on a fix for this locally and will push some changes 
+upstream soon.
 
-diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
-index c51cd49f36ad..9b899f668af6 100644
---- a/include/linux/virtio_net.h
-+++ b/include/linux/virtio_net.h
-@@ -2,6 +2,7 @@
- #ifndef _LINUX_VIRTIO_NET_H
- #define _LINUX_VIRTIO_NET_H
- 
-+#include <linux/if_tunnel.h>
- #include <linux/if_vlan.h>
- #include <linux/ip.h>
- #include <linux/ipv6.h>
-@@ -270,17 +271,13 @@ virtio_net_l4_start(struct sk_buff *skb, unsigned int nhoff, __be16 proto,
- 	return false;
- }
- 
--/* Does checksum metadata match a known TCP or UDP header? */
-+/* Does checksum metadata match the TCP or UDP header that
-+ * virtio_net_l4_start() found at @thoff?
-+ */
- static inline bool
--virtio_net_csum_partial_ok_at_offset(struct sk_buff *skb, u8 hdr_gso_type,
--				     unsigned int nhoff, __be16 proto)
-+virtio_net_csum_partial_ok_l4(struct sk_buff *skb, u8 hdr_gso_type,
-+			      __be16 proto, unsigned int thoff, int ip_proto)
- {
--	unsigned int thoff;
--	int ip_proto;
--
--	if (!virtio_net_l4_start(skb, nhoff, proto, &thoff, &ip_proto))
--		return false;
--
- 	if (skb_checksum_start_offset(skb) != thoff)
- 		return false;
- 
-@@ -318,6 +315,21 @@ virtio_net_csum_partial_ok_at_offset(struct sk_buff *skb, u8 hdr_gso_type,
- 	}
- }
- 
-+/* Does checksum metadata match a known TCP or UDP header? */
-+static inline bool
-+virtio_net_csum_partial_ok_at_offset(struct sk_buff *skb, u8 hdr_gso_type,
-+				     unsigned int nhoff, __be16 proto)
-+{
-+	unsigned int thoff;
-+	int ip_proto;
-+
-+	if (!virtio_net_l4_start(skb, nhoff, proto, &thoff, &ip_proto))
-+		return false;
-+
-+	return virtio_net_csum_partial_ok_l4(skb, hdr_gso_type, proto, thoff,
-+					     ip_proto);
-+}
-+
- /* Skip an inner Ethernet header and its VLAN tags at *@off. */
- static inline bool virtio_net_skip_teb(struct sk_buff *skb, unsigned int *off,
- 				       __be16 *proto)
-@@ -341,18 +353,31 @@ static inline bool virtio_net_skip_teb(struct sk_buff *skb, unsigned int *off,
- 	return true;
- }
- 
-+/* How many encapsulations deep the inner headers are followed.  The
-+ * stack itself goes no deeper: GRO takes one UDP tunnel (encap_mark in
-+ * udp_gro_receive()), and the GENEVE GRO hint describes the one tunnel
-+ * nested in it (struct geneve_opt_gro_hint has a single nested network
-+ * and transport header).  Neither bound is from a specification.
-+ */
-+#define VIRTIO_NET_ENCAP_MAX_DEPTH	2
-+
- /* Where does the VXLAN header at *@off put the inner network header?
-  *
-- * RFC 7348 5: the I flag, the other bits reserved.  The two extensions
-- * that leave the inner packet where the header itself says are followed
-- * too, as laid out in <net/vxlan.h>: GBP (the G flag; an inner Ethernet
-- * frame as before) and GPE (the P flag and a next protocol of IPv4, IPv6
-- * or Ethernet, version 0 and no OAM, as vxlan_parse_gpe_proto() takes).
-- * Remote checksum offload is not: it has a GSO type of its own, which
-- * the virtio header cannot carry.
-+ * RFC 7348 5: the I flag, the other bits reserved.  With any of them
-+ * set this is an extension, or not VXLAN at all: vxlan_rcv() drops what
-+ * it has no extension enabled for.
-+ *
-+ * With @ext the two extensions that leave the inner packet where the
-+ * header itself says are followed too, as laid out in <net/vxlan.h>:
-+ * GBP (the G flag; an inner Ethernet frame as before) and GPE (the P
-+ * flag and a next protocol of IPv4, IPv6 or Ethernet, version 0 and no
-+ * OAM, as vxlan_parse_gpe_proto() takes).  Remote checksum offload is
-+ * not: it has a GSO type of its own, which the virtio header cannot
-+ * carry.
-  */
- static inline bool virtio_net_vxlan_inner(struct sk_buff *skb,
--					  unsigned int *off, __be16 *proto)
-+					  unsigned int *off, __be16 *proto,
-+					  bool ext)
- {
- 	const struct vxlanhdr_gpe *gpe;
- 	const struct vxlanhdr *vxh;
-@@ -367,12 +392,12 @@ static inline bool virtio_net_vxlan_inner(struct sk_buff *skb,
- 
- 	if (flags == VXLAN_HF_VNI) {
- 		*proto = htons(ETH_P_TEB);
--	} else if (flags & VXLAN_HF_GBP &&
-+	} else if (ext && flags & VXLAN_HF_GBP &&
- 		   (flags & ~(VXLAN_HF_GBP | cpu_to_be32(VXLAN_GBP_MASK))) ==
- 		   VXLAN_HF_VNI) {
- 		*proto = htons(ETH_P_TEB);
--	} else if ((flags & ~cpu_to_be32(0xff)) ==
--		   (VXLAN_HF_VNI | VXLAN_HF_NP)) {
-+	} else if (ext && (flags & ~cpu_to_be32(0xff)) ==
-+			  (VXLAN_HF_VNI | VXLAN_HF_NP)) {
- 		/* The low byte is the next protocol. */
- 		gpe = (const void *)vxh;
- 		*proto = tun_p_to_eth_p(gpe->next_protocol);
-@@ -407,8 +432,42 @@ static inline bool virtio_net_geneve_inner(struct sk_buff *skb,
- }
- 
- /* Where does the tunnel header behind the UDP header at @th put the
-- * inner network header of a packet the sender says is a UDP tunnel (a
-- * tunnel GSO type in the virtio header)?  The port does not say what
-+ * inner network header?  Only the IANA ports of VXLAN and GENEVE are
-+ * known.  Returns 1 with *@off and *@proto set, 0 for another port,
-+ * -EINVAL if the tunnel header is truncated or not one that is followed
-+ * here.
-+ */
-+static inline int virtio_net_udp_tnl_inner(struct sk_buff *skb,
-+					   unsigned int th, unsigned int *off,
-+					   __be16 *proto)
-+{
-+	const struct udphdr *uh;
-+
-+	*off = th + sizeof(*uh);
-+	if (!pskb_may_pull(skb, *off))
-+		return -EINVAL;
-+	uh = (const void *)(skb->data + th);
-+
-+	switch (ntohs(uh->dest)) {
-+	case IANA_VXLAN_UDP_PORT:
-+		if (!virtio_net_vxlan_inner(skb, off, proto, false))
-+			return -EINVAL;
-+		break;
-+	case GENEVE_UDP_PORT:
-+		if (!virtio_net_geneve_inner(skb, off, proto))
-+			return -EINVAL;
-+		break;
-+	default:
-+		return 0;
-+	}
-+
-+	if (*proto == htons(ETH_P_TEB) && !virtio_net_skip_teb(skb, off, proto))
-+		return -EINVAL;
-+	return 1;
-+}
-+
-+/* The same for a packet the sender says is a UDP tunnel (a tunnel GSO
-+ * type in the virtio header), on any port: the port does not say what
-  * the tunnel is, the header does.  Followed are VXLAN with the
-  * extensions above, GENEVE, and bareudp, which puts the IP header right
-  * behind the UDP header.
-@@ -445,7 +504,7 @@ static inline bool virtio_net_udp_tnl_hdr_inner(struct sk_buff *skb,
- 		return true;
- 	}
- 
--	if (!virtio_net_vxlan_inner(skb, off, proto) &&
-+	if (!virtio_net_vxlan_inner(skb, off, proto, true) &&
- 	    !virtio_net_geneve_inner(skb, off, proto))
- 		return false;
- 	if (*proto == htons(ETH_P_TEB))
-@@ -453,11 +512,72 @@ static inline bool virtio_net_udp_tnl_hdr_inner(struct sk_buff *skb,
- 	return *proto == htons(ETH_P_IP) || *proto == htons(ETH_P_IPV6);
- }
- 
-+/* Where is the inner network header of an IPIP, IPv6-in-IP, GRE, or
-+ * VXLAN or GENEVE (IANA port) packet whose transport header is at
-+ * @th?  Each is worked out from the headers in the packet, not from
-+ * anything the sender claims.
-+ */
-+static inline bool virtio_net_encap_inner(struct sk_buff *skb,
-+					  unsigned int th, int ip_proto,
-+					  unsigned int *off, __be16 *proto,
-+					  unsigned int *end)
-+{
-+	const struct udphdr *uh;
-+	const __be16 *greh;
-+	unsigned int ulen;
-+	__be16 flags;
-+
-+	*end = skb->len;
-+	switch (ip_proto) {
-+	case IPPROTO_IPIP:
-+		*off = th;
-+		*proto = htons(ETH_P_IP);
-+		return true;
-+	case IPPROTO_IPV6:
-+		*off = th;
-+		*proto = htons(ETH_P_IPV6);
-+		return true;
-+	case IPPROTO_GRE:
-+		if (!pskb_may_pull(skb, th + 4))
-+			return false;
-+		greh = (const void *)(skb->data + th);
-+		flags = greh[0];
-+		/* As gre_parse_header(): no routing, version 0
-+		 * (RFC 2784 2.1); checksum, key and sequence number
-+		 * (RFC 2890) are 4 bytes each.
-+		 */
-+		if (flags & (GRE_VERSION | GRE_ROUTING))
-+			return false;
-+		*proto = greh[1];
-+		*off = th + 4 + (flags & GRE_CSUM ? 4 : 0) +
-+		       (flags & GRE_KEY ? 4 : 0) + (flags & GRE_SEQ ? 4 : 0);
-+		if (*proto == htons(ETH_P_TEB))
-+			return virtio_net_skip_teb(skb, off, proto);
-+		return true;
-+	case IPPROTO_UDP:
-+		if (virtio_net_udp_tnl_inner(skb, th, off, proto) <= 0)
-+			return false;
-+		/* The length is from the frame: the datagram can end
-+		 * before the frame does, and what is behind it is not
-+		 * the inner packet.
-+		 */
-+		uh = (const void *)(skb->data + th);
-+		ulen = ntohs(uh->len);
-+		if (ulen < sizeof(*uh) || ulen > skb->len - th)
-+			return false;
-+		*end = th + ulen;
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
- static inline bool
- virtio_net_csum_partial_ok(struct sk_buff *skb, bool has_eth,
- 			   u8 hdr_gso_type)
- {
--	int nhoff;
-+	unsigned int thoff, inner, end, min_end = skb->len;
-+	int nhoff, ip_proto, depth;
- 	__be16 proto;
- 
- 	if (!virtio_net_l3_start(skb, has_eth, &nhoff, &proto))
-@@ -471,8 +591,42 @@ virtio_net_csum_partial_ok(struct sk_buff *skb, bool has_eth,
- 	    !virtio_net_nsh_l3_start(skb, &nhoff, &proto))
- 		return false;
- 
--	return virtio_net_csum_partial_ok_at_offset(skb, hdr_gso_type, nhoff,
--						   proto);
-+	/* The outer headers are walked once, for both cases below. */
-+	if (!virtio_net_l4_start(skb, nhoff, proto, &thoff, &ip_proto))
-+		return false;
-+
-+	if (skb_checksum_start_offset(skb) <= thoff)
-+		return virtio_net_csum_partial_ok_l4(skb, hdr_gso_type, proto,
-+						     thoff, ip_proto);
-+
-+	/* A guest without tunnel offload, but with NETIF_F_HW_CSUM, leaves
-+	 * the inner checksum of IPIP, GRE or UDP tunnel packets partial:
-+	 * csum_start is at the inner transport header, behind the outer
-+	 * one.  That is not a mismatch, so look inside, and inside that
-+	 * once more: a tunnel in a GENEVE tunnel with the GRO hint is
-+	 * merged by GRO only while its inner checksum is still partial.
-+	 * Not for GSO, where segmentation would need the tunnel GSO type.
-+	 */
-+	if ((hdr_gso_type & ~VIRTIO_NET_HDR_GSO_ECN) != VIRTIO_NET_HDR_GSO_NONE)
-+		return false;
-+
-+	for (depth = 0; depth < VIRTIO_NET_ENCAP_MAX_DEPTH; depth++) {
-+		if (!virtio_net_encap_inner(skb, thoff, ip_proto, &inner,
-+					    &proto, &end) ||
-+		    !virtio_net_l4_start(skb, inner, proto, &thoff, &ip_proto))
-+			return false;
-+		min_end = min(min_end, end);
-+		if (skb_checksum_start_offset(skb) > thoff)
-+			continue;
-+		/* The checksum field is in the inner packet the outer
-+		 * headers describe, not behind it.
-+		 */
-+		return virtio_net_csum_partial_ok_l4(skb, hdr_gso_type, proto,
-+						     thoff, ip_proto) &&
-+		       skb_checksum_start_offset(skb) + skb->csum_offset +
-+		       sizeof(__sum16) <= min_end;
-+	}
-+	return false;
- }
- 
- /*
--- 
-2.54.0 (Apple Git-157)
+I was concerned about accessing napi state like this and Sashiko agrees 
+in its latest response.
+
+I am going to NACK this patch as we will have a proper fix soon.
+
+Thanks for finding the issue.
+
+Brett
+>          qcq->flags &= ~IONIC_QCQ_F_INITED;
+>   }
+> --
+> 2.43.0
+>
 
