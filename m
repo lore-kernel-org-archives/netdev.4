@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797523846;
-	b=QsU0fGI0w0XinxonWMwxHUKnHFnsywhrrJqYuIVLe/2jm4CuVDAQbKKBqqXjaPa+4G3M
-	 mLQZEfnfoEl2hetRTqTL99ii0X13eBEeTsDKAd69yt+JlUfvhdH0n1mc6tg8OEeQzTGVl
-	 ca7bnnIAMM8I+JPQIPUyusMNBbh8T33ka5JxKG0MbPNHGA7TiC8UanAvO8GZOfbeATo9X
-	 j6E4hOodOETZ84e40XZKsQPtDk5hmNwx2uch3/42D52Mu8rr42QcAUDqkTgh6vF9+hM1H
-	 /s6mnAXYz/KGwXQMbWD1Ni08KF6RT+pty01Fy7I5d/aADTsQBu1mOkJnAX+jnz+jW5A==
+	b=eWFT19fVgclrLi0jawwG/Aidx7DsVakJmAatf1MzSB5ZA//DVgs+BWU8hDl++5xUo62b
+	 X3quyfKRXf7hc/atgBzeFRFqNdpeio7yfpze0FDpBj5CteMGzjXA73rwt9jc+r7mZnS1c
+	 FMrXyR3VLdLscYGNATqbieRSbV9aBacOE8y7s6+Ib2Yfdp+m6piAT/tlmLRcjMqvre3gw
+	 uXJB78F7gfISC691ReDJoKrXGM189fMB1UdOA6quT8mvg59W1JbwcfJh5885TRlQbyyEw
+	 10r3fuY8a8tAOoooFzLLNMLHXt9axAbXwUNCWd3gxTp7C4yAaqfaeARUfXAIQ2ADHIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797523846;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Eh9fKi96hFulswWl8978ZkfrnbvzkeGDuhAmabF2JcI=;
-	b=XOKSxOL98z9kKKELRmGjYqIpJjOf+nRcmej6xGv0EZsI+ywR1CJgnoC36AxZXGcjDQ8p
-	 I0TV4CboGDmYBr+N0478nGM7nX7AMNosnpD9IDye4hJFEZSOCUlF0JxGXb32iOjPE6YbW
-	 YwltzfnXoCOA5eUPCXxd9rWmaAdMqnbo4AfRq7naTP5Qv+3/NJWjYJnhiW11ldqa+NZed
-	 x/ddw405tVXXwZcVcQXRadAa/FbMtnceg7RLIlbOFwVAxQoFnX+tjqRrlbSieyQVlzJr4
-	 CyofzJUs6EJ09CeAsu92cgFXyzN79Usj9ULAYTB0L19bbp2znQ6UBpux2NxYU2IZIPg==
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=phD0t7iVeQxMApOXrgGx9SXzzIgz98O0F5W3tCM+Vlw=;
+	b=3wqZiHcftCVkpSCeTGkHda5wJHSbJfjrD9Ki9uy7CZzNG7ublhGSjf+H68AuGyto/n0t
+	 XVjG7qV77ABrOdaiwLND9YaSl0BCgVLX+FwrWrQKrqEjlgxNziSJVY235xVmAOKoa+K6a
+	 rJFu7lsRALAD/sX6WPR/WAPyVDKxc7T9GPE6O/I8V3rRVcAxlEUzvq+LoglK77qO33h71
+	 HJu6Mj47QMUTXU5u/yJ3x44rhIcaEH0nweRZem0O6+RT/aGRBe9nA5sbbzCksrpILYeXQ
+	 pwBsuZ8wZscdHNAmw7ONIBRjmyOkiCshGsKKHGTTa8oWujZeTEdsYImhhtvr9ME03EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HHuIiBOQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="k4EzZ/Lk";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97F14606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CD2D606A32D
 	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 16:10:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HHuIiBOQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54C421F000DC;
-	Thu, 17 Dec 2026 16:01:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4EzZ/Lk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBF731F000D9;
+	Thu, 17 Dec 2026 16:01:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797523265;
-	bh=Eh9fKi96hFulswWl8978ZkfrnbvzkeGDuhAmabF2JcI=;
-	h=From:To:Cc:Subject:Date;
-	b=HHuIiBOQyCLhImADzWiOPsecPXnjAlphdKrgqaMVqbVG3z5SmrO5icSFXThDKaKDW
-	 NEImoJdHALwbx8GwIKcqxVEZCCNBl4RgwSSgyRiuDEuKeISp4xoF4C31z8SO3DPTFs
-	 Kw9U+XT4+JOX77NXPyaolO7REK9pY5W8R06m5mYL1FMjx1jG5kGblhwSzxfzkk14PW
-	 QdUkyZ/gJwHDtGt+movP17AfnXjQcCiP/OZeQE1EpFDoEK/ZHO5+46PGg/Y1JzMDSJ
-	 K2cyYoGYCkwyVWz2vbBOf+sk43uKmgbxU6SYdEZ8ODKotHQWl4bn/AMojEr4kwcWg1
-	 URWZScX73IXOg==
-From: Eric Dumazet <edumazet@kernel.org>
-To: "David S . Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jamal Hadi Salim <jhs@mojatatu.com>
-Subject: [PATCH net] net/sched: pie: do not let prob exceed MAX_PROB
-Date: Thu, 17 Dec 2026 17:01:00 +0100
-Message-ID: <20261217160100.823430-1-edumazet@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1797523275;
+	bh=phD0t7iVeQxMApOXrgGx9SXzzIgz98O0F5W3tCM+Vlw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=k4EzZ/LkIo2Q9jjUXPNGAQTN03wBrI/Lydz0+mAiSlVV0f7aPv+2mg3wRyVvyOKVX
+	 Ke3a1iU3ayCoXJ+mx966TSfPQm89LVRC4bww7OAJ+7hlLdb7wWIWoO2mrKStuNpUUc
+	 1/3+Sg+hnG0nfDE9oYpWxu4ypqxT8g7rbUaO6nNEgV/ok8AH71s0f1EPujGHCa1/3Y
+	 NQ3+aiOtWE69ggjc1SuxA7iLAuOpIU2Fd6uCWq8Z6K80dOffBRjVHpIy1pm9YFs2SH
+	 umRw1Fwq26cM6NYt6zQXGkRMWMNqzwxsYf8VFuF6LqdYQnlo4CVgb0OCzIgr0Sc8w7
+	 Dva5X3W2FCCug==
+Subject: Re: [PATCH net-next v4 5/6] net/sched: sfq: skip empty rounds in the
+ deficit refill loop
+From: netdev-bot+sashiko@kernel.org
+To: victor@mojatatu.com
+Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, willemb@google.com, pabeni@redhat.com,
+ horms@kernel.org, jhs@mojatatu.com, sashiko-bot@kernel.org
+Date: Thu, 17 Dec 2026 16:01:14 +0000
+Message-ID: <179752327448.3147.15349224535728627597@kernel.org>
+In-Reply-To: <QDISC-TIAE.v4.r0.20261214094809-5@mojatatu.com>
+References: <QDISC-TIAE.v4.r0.20261214094809-5@mojatatu.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,56 +63,179 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Blamed commit changed MAX_PROB from U64_MAX to U64_MAX >> 8, but
-pie_calculate_probability() still relies on a u64 wrap to detect that
-vars->prob went over its maximum value.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-vars->prob can then grow up to 256 times MAX_PROB when the queue delay
-stays above the target. This has two effects:
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-- tc -s qdisc reports a wrong probability for pie, because
-  pie_dump_stats() shifts vars->prob left by 8 bits.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-- Packets are dropped for a longer time after the congestion is over,
-  because vars->prob has to decay from a much higher value.
+- [Medium] net/sched: sfq: sfq_dequeue() triggers futile O(N) scan after
+  credit refill
+- [Low] The commit message of "net/sched: sfq: skip empty rounds in the
+  deficit refill loop" has no Fixes: tag (and no Cc: stable).
+- [Low] The comment above SFQ_SKIP_ROUNDS_THRESH in net/sched/sch_sfq.c
+  says it is the "Number of one-quantum refills in sfq_dequeue() before…
 
-Compare vars->prob to MAX_PROB instead.
+--
 
-Discovered by an AI code review agent (Sashiko).
+net/sched: sfq: skip empty rounds in the deficit refill loop
 
-Reproduced on a kernel without debugging changes, with pie or fq_pie
-under a 500kbit tbf on a dummy device: send 1 Mbit of traffic for 60
-seconds, then change the tbf rate to 10mbit and send 3.6 Mbit of
-traffic in 12 packet bursts.
+This patch bounds the cost of the deficit refill loop in sfq_dequeue().
+After a threshold of one-quantum refills, the new sfq_skip_rounds()
+works out how many empty rounds are still owed. It then adds them to every
+slot in the ring in one pass.
 
-Before this patch, the probability reported for pie wrapped 5 times,
-and fq_pie dropped 132 packets in 4 seconds after the rate change.
-After this patch, there is no wrap, and fq_pie dropped 22 packets in
-1.5 seconds. tc-testing pie and fq_pie tests pass.
+Link: https://lore.kernel.org/netdev/3ab59725-e34c-4243-bc72-d93f837bcad1@redhat.com/
+Link: https://lore.kernel.org/netdev/CA+NMeC_kwd5yihR3SSqb+Z8wX+NuobntbvpKtAyOwjZ1Xa4mVg@mail.gmail.com/
+Link: https://lore.kernel.org/netdev/CAL4Wiir0Gev+Uh6+S9oMkKnb6Keq=84PZWj81zTEySbv0zqOvQ@mail.gmail.com/
 
-Fixes: 105e808c1da2 ("pie: remove pie_vars->accu_prob_overflows")
-Link: https://lore.kernel.org/netdev/179554612514.3135.4817357528010046097@kernel.org/
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
----
- net/sched/sch_pie.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> This is a followup of commit 8f735d64382d ("net/sched: bound qdisc_pkt_len
+> to prevent qdisc soft lockup") as reported by Sashiko.
 
-diff --git a/net/sched/sch_pie.c b/net/sched/sch_pie.c
-index 6b1ac5c543f8e5a42c07fb7106f55bb8ee6343c8..4da93eb500901f7cfe00b652061cf83f8794239a 100644
---- a/net/sched/sch_pie.c
-+++ b/net/sched/sch_pie.c
-@@ -378,7 +378,7 @@ void pie_calculate_probability(struct pie_params *params, struct pie_vars *vars,
- 
- 	if (delta > 0) {
- 		/* prevent overflow */
--		if (vars->prob < oldprob) {
-+		if (vars->prob > MAX_PROB) {
- 			WRITE_ONCE(vars->prob, MAX_PROB);
- 			/* Prevent normalization error. If probability is at
- 			 * maximum value already, we normalize it here, and
+[Severity: Low]
+Should this have a Fixes: tag, and maybe Cc: stable?
+
+The trailers include Reported-by, Closes, Link, Suggested-by and
+Signed-off-by, but there is no Fixes: line.
+
+Commit 8f735d64382d has Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2"). Its
+1 MiB cap on qdisc_pkt_len bounds the refill loop for a single flow. It
+does not bound a full SFQ round over all slots.
+
+In sfq_dequeue(), the one-quantum refill path:
+
+    q->tail = slot;
+    WRITE_ONCE(slot->allot, slot->allot + q->quantum);
+    goto next_slot;
+
+can run about maxflows * (QDISC_PKT_LEN_MAX / quantum) times in one
+dequeue. That is roughly 65408 * 4096 iterations, all under the qdisc lock
+with BH disabled.
+
+sfq_change() allows a quantum as low as 256 and up to SFQ_MAX_FLOWS flows.
+The reproducer in the commit message only needs CAP_NET_ADMIN inside a user
+namespace.
+
+Without a Fixes: tag, stable trees that take 8f735d64382d may not take this
+follow-up. The sfq soft lockup would then still be reachable there.
+
+The other qdisc patches in the series (fq, fq_codel, fq_pie, drr) don't
+have the tag either.
+
+> diff --git a/net/sched/sch_sfq.c b/net/sched/sch_sfq.c
+> index 8bbcfc9e85d94..2514930e4362f 100644
+> --- a/net/sched/sch_sfq.c
+> +++ b/net/sched/sch_sfq.c
+> @@ -475,13 +475,70 @@ sfq_enqueue(struct sk_buff *skb, struct Qdisc *sch, struct sk_buff **to_free)
+
+[ ... ]
+
+> +/* Number of one-quantum refills in sfq_dequeue() before sfq_skip_rounds()
+> + * is tried.
+> + */
+> +#define SFQ_SKIP_ROUNDS_THRESH  8
+> +
+>  static struct sk_buff *
+>  sfq_dequeue(struct Qdisc *sch)
+>  {
+> +	unsigned int next_skip = SFQ_SKIP_ROUNDS_THRESH;
+>  	struct sfq_sched_data *q = qdisc_priv(sch);
+> +	unsigned int refills = 0;
+> +	struct sfq_slot *slot;
+>  	struct sk_buff *skb;
+>  	sfq_index a, next_a;
+> -	struct sfq_slot *slot;
+
+[ ... ]
+
+> @@ -491,6 +548,15 @@ sfq_dequeue(struct Qdisc *sch)
+>  	a = q->tail->next;
+>  	slot = &q->slots[a];
+>  	if (slot->allot <= 0) {
+> +		if (unlikely(++refills >= next_skip)) {
+> +			unsigned int scanned;
+> +			bool skipped = sfq_skip_rounds(q, &scanned);
+> +
+> +			/* Bound the cost of scans to the number of refills. */
+> +			next_skip = refills + scanned;
+> +			if (skipped)
+> +				goto next_slot;
+> +		}
+>  		q->tail = slot;
+>  		WRITE_ONCE(slot->allot, slot->allot + q->quantum);
+>  		goto next_slot;
+
+[Severity: Medium]
+Can sfq_skip_rounds() get called here after it can no longer succeed?
+
+sfq_skip_rounds() returns false as soon as it finds any slot in the
+ring with allot > 0. Each one-quantum refill in sfq_dequeue() also
+moves q->tail to the refilled slot. If that refill made slot->allot
+positive, the servable slot now sits at the far end of the ring from
+q->tail->next.
+
+Nothing else touches the allots while the dequeue runs. So every later
+sfq_skip_rounds() call in the same dequeue has to walk all of the
+remaining unfunded slots and then bail out on that slot.
+
+This doesn't need a stab. Take the default quantum of 1514, more than
+8 backlogged flows, and packets between quantum and 2 * quantum, for
+example 2-MSS GSO packets around 3000 bytes. At a round boundary, say
+s_{N-1} is at the head needing two refills and s_0..s_{N-2} each need
+one:
+
+  - iteration 1 refills s_{N-1}, which is still negative
+  - iterations 2..7 refill s_0..s_5, which go positive
+  - on the 8th visit sfq_skip_rounds() starts at s_6, scans about
+    N - 5 slots, hits s_0 and returns false
+  - sfq_dequeue() then visits s_6..s_{N-1} a second time to refill
+    them before serving s_0
+
+That takes the round-boundary dequeue from about N + 1 slot visits to
+about 2N - 4, all under the qdisc lock with BH disabled. With up to
+65408 flows the slots array is several MiB, so the extra pass is
+mostly cache misses.
+
+The next_skip = refills + scanned bound keeps the cost amortized. But
+this is still a pass that can never pay off, and it hits ordinary
+traffic, not only the inflated-stab case the patch is aimed at.
+
+Would it make sense to stop trying once a refill makes the slot
+positive, for example by setting next_skip to UINT_MAX at that point?
+In the reproducer from the commit message no refill goes positive
+before the bulk add, so the skip would still trigger there.
+
+[Severity: Low]
+This isn't a bug, but is the comment above SFQ_SKIP_ROUNDS_THRESH off by
+one?
+
+The comment says:
+
+    Number of one-quantum refills in sfq_dequeue() before sfq_skip_rounds()
+    is tried.
+
+refills starts at 0 and next_skip starts at 8. The increment happens before
+the refill.
+
+Visits 1 through 7 each add a quantum. On the 8th visit, ++refills == 8, so
+sfq_skip_rounds() is called before an 8th refill happens. That means only 7
+one-quantum refills come before the first scan.
+
+There is a similar mismatch when sfq_skip_rounds() returns true. The code
+jumps to next_slot without adding a quantum, but refills has already been
+incremented.
+
+So the "Bound the cost of scans to the number of refills" comment really
+counts visits to an unfunded head slot, not quanta added.
+
+The amortized bound still holds when counted that way. Could the comments
+or the counter name be adjusted to match?
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-TIAE.v4.r0.20261214094809%40mojatatu.com
