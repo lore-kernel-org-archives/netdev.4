@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535544;
-	b=qSTmj9um/7j/Wh5j7j+t2q1AVapLlzm2WWdwOP8W4vTbR2KlhLXCKkjHVOvkDRyaYEho
-	 u5Hc3hrH5t3HJEBtWZa2GJMO+kSSfMeTZmdqg2LGDWWpY8DLA/w0Jz2VOzEF4EE/cDfU2
-	 4f+BPIALTuuu513csOZge0xLUy+xoLr7xaNw5DcIbrh71JzjIJVGoswNv0Gpk9uaiaieq
-	 FSYJ1YEx2jIqKTOZEgJ4gRBLQnHkAqL5Quf0ieYjLFgh4hUZ5+X5KwfTNMrATEjEBE2MQ
-	 BuUXZkbXnRh/YSelIr9NTikqT5T42oaeqF3W/yWy79eumIHeeVBr21suqeRM5FnBtYA==
+	t=1797535549;
+	b=rU9NzWFbA1tmwrEnQ3m/N5PBUlmNesTOMy6Z+6tARi7Nf9ObT3Yw/qJhH/lWcLrkgyhN
+	 bcI66isbP34Gr7VzmcZPlTN/rbHdFK3VlLzRGmU58neQkGUEyvNfE7qyI38khKiBwNdwN
+	 7ICNU005W3uz4d64DasklBpSend14yqmEwa9mC8/HlUhXQgzhBurkEEKfyUTqMFbPfFWF
+	 zuIHiHkWgOXB9XBYO8kDZH4yoDiHcuBasEx7/JzHGOuKDZF9uZqad0UeHzvywi6o+63iv
+	 dv/s1LE0sLZDcoEYas7pD5iKEO3GPD4YipWnsfuuQ6oPDQYHeDxp3DqxPC0U2raCmEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797535549;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=E0CWYbFx/pSb2Z975hnqrOCY2hZtQ+1fm2GE3Mp3wKs=;
-	b=2Y6bUdOwybRHTtqAwJ+d1GwGwk1/RaHsXEp1FZis5omKUhMY8e252pGcwE3qmrsLDoa/
-	 +20lvOmXaDyATk2y4AM0O3MHrF1zVbpYD7GIhBGpJxStx2jYI7OD2UoKtlSyNMps2koIq
-	 h8HiU9U4go3cmAJ2V/n51TtFqqEBGx0s+dIRCd67gzfCWikki0NNkiLyS4YAm/2G+8Uik
-	 qUmtXm3TTsnPCeJKHI7mFVnCifpMq1SttRuNYmxHIufpqhNWCGdILWoeFV0H3v2aeF3WS
-	 VBOPCShGf129xVOR97IXVe6TXV7/OqGHc7aT4Dd7+PWfo3ptiT0P8bsioVqwb8I3HUw==
+	bh=hvmY6Q5iCR1ujk4U6jh20SRPOLQkE4Eb79Dn388TbfM=;
+	b=cJ0NgOjrVTptm/Ngrsqcpb7/dJjcDsh2Bji5V4HOQZISNY0ZQv45Oj6tDICYKcEGFIuB
+	 hMX2pRTBcaefi6WbaQrf3v8yNy/2W1IxJkevk8VDOpz8cRKXJsi5su9K8hN0sZc2frZ/1
+	 PzjgQzuSccc3Wyuak1isgyD2tH7ErUeDR+BNFygd9GPpz1AaaAMF1jvGFCpbf7qukAQaY
+	 iyKstX4o+kmwjGsJEiAXinypmeKzj8Gh4YTiWbrg4IGzetHx1UHpyTTf+DKb9rtrztKY7
+	 e3UsALAh+jc6SiakLf2NAEo5z//MPuMRk8mBCJ5BuDVHwL0RakxU52e5Ktidk/A7I8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbDMLIYU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2aUKcci;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3425A606A6A2;
-	Thu, 17 Dec 2026 19:25:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C97360A263E;
+	Thu, 17 Dec 2026 19:25:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbDMLIYU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 519DB1F000E7;
-	Thu, 17 Dec 2026 19:25:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2aUKcci
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62D451F008B4;
+	Thu, 17 Dec 2026 19:25:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797535544;
-	bh=E0CWYbFx/pSb2Z975hnqrOCY2hZtQ+1fm2GE3Mp3wKs=;
+	s=k20260515; t=1797535549;
+	bh=hvmY6Q5iCR1ujk4U6jh20SRPOLQkE4Eb79Dn388TbfM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HbDMLIYUz80KC5r/EpqwhlL/bqawUU7oDOHaSckkteyxS49Gg/fNKrtGUMbWV2Fb3
-	 +f6svoQ3mTK78lQNpbmY7C6H1fcZo5XaL4PoNf48WcuN2skZa3rBAkU2C/ZyTkjqTf
-	 LoE83NvkP5e4tHS5PsqOOil76KmOMRqL8dSASS5TSOhCuD6Cm9bf8SRKcPaOOc8Z3y
-	 sz5O3aBcpJGVCyqj+rFWwmrKzi8FyaHOSjhxMBFNCpibDNgprLCbYeB7vrLLemS+9W
-	 nyc1OT1f4nq2fNAIbloax6airRqUp9SqP1UTu9PtaC7qwt3Yz3r2+2KgOUdWLvSzA0
-	 eP6mEQ1dU2tKw==
-Subject: Re: [PATCH net v3] net/ncsi: keep the request alive through transmit
+	b=f2aUKcci/mYoSFbOJpu1mXzoZrlQXEJoxccIgeGEkqKWZh/D9gd0jwhGpxHE4kAuu
+	 nw39FZ/lEQHRXe4LQs478u3dgabPByGhoVLChx0XWIEx2Zmhlglpg1oRhX7qk0Cz1I
+	 hvn/RY3FAnpagjvtWH3VpOsHnPJfb4tClRXcRwGZMcce+Zku8jtCtVNbK9lpD3rXRf
+	 PynqNjkdMT2QTOoUy+f+qVPt6L9D0w/EdJ/5TzowS1s78iuDI0rRoI6Ii88y5PqTOY
+	 C2dcZACgVhJ9flVBfVV7eO+imPqU5GzEG/rQpSlF6qLc7KQLpkB5PogF8cdFp/PGCB
+	 d1xV1V7gnPnsQ==
+Subject: Re: [PATCH net-next v5] net: dsa: b53: mirror CPU-bound frames to
+ port 5 when port 8 is unused
 From: netdev-bot+sashiko@kernel.org
-To: xuyuqiabc@gmail.com
-Cc: netdev@vger.kernel.org, sam@mendozajonas.com, fercerpav@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, gwshan@linux.vnet.ibm.com,
- joel@jms.id.au, lvsr1@lenovo.com, xuyq21@lenovo.com, stable@vger.kernel.org
-Date: Thu, 17 Dec 2026 19:25:42 +0000
-Message-ID: <179753554286.3147.2293022525564440763@kernel.org>
-In-Reply-To: <20261216072303.2220069-1-xuyuqiabc@gmail.com>
-References: <20261216072303.2220069-1-xuyuqiabc@gmail.com>
+To: joseph@telaak.dev
+Cc: florian.fainelli@broadcom.com, jonas.gorski@gmail.com, andrew@lunn.ch,
+ olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, f.fainelli@gmail.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 17 Dec 2026 19:25:47 +0000
+Message-ID: <179753554792.3147.16648920143339976249@kernel.org>
+In-Reply-To: <20261216-b53-bpdu-mirror-v5-1-16f673c331fa@telaak.dev>
+References: <20261216-b53-bpdu-mirror-v5-1-16f673c331fa@telaak.dev>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +65,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (2) · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,224 +76,169 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] In ncsi_xmit_cmd() (net/ncsi/ncsi-cmd.c:405-417), when
-  dev_queue_xmit() returns a negative errno and timer_delete() returns…
-
-Pre-existing issues:
-- [High] ncsi_unregister_dev() (net/ncsi/ncsi-manage.c:1937-1955) frees
-  ndp with kfree(ndp) at line 1954.
-- [High] ncsi_rcv_rsp() and ncsi_validate_rsp_pkt() (net/ncsi/ncsi-rsp.c)
-  never check the received frame length.
+- [Medium] Before this patch, b53_setup() disabled port 8 Tx/Rx through
+  b53_disable_port() whenever the DT left port 8 out.
+- [Low] The commit message describes a user-visible failure: on a 531x5
+  switch with port 5 as the CPU port and port 8 not connected, BPDUs and…
+- [Low] The CPU-mirror state has a lifecycle gap: it is not undone on
+  error or teardown, and a second setup reads a stale flag.
 
 --
 
-net/ncsi: keep the request alive through transmit
+net: dsa: b53: mirror CPU-bound frames to port 5 when port 8 is unused
 
-This patch replaces the used/enabled flags in struct ncsi_request with a
-refcount. The sender holds one reference and the response timer holds a
-second, and a response or a transmit error claims the timer reference
-only if timer_delete() succeeds. The pending_req_num accounting moves
-under ndp->lock on the final put.
+On 531x5 switches (except the BCM53101) where port 5 is the
+Broadcom-tagged CPU port and port 8 is left out of the device tree, this
+patch uses the switch's only mirror to copy frames trapped to port 8 in
+dual-IMP mode over to port 5. Port 8 gets Tx enabled with its link forced
+up, and b53_disable_port() leaves it alone. tc mirror offload is refused
+while the CPU mirror is in use.
 
-> diff --git a/net/ncsi/ncsi-cmd.c b/net/ncsi/ncsi-cmd.c
-> index b3ff37a181d73..636cce7636602 100644
-> --- a/net/ncsi/ncsi-cmd.c
-> +++ b/net/ncsi/ncsi-cmd.c
+> On an external switch whose port 8 is not connected these are
+> lost, so STP never sees its peers and a loop between two user ports
+> takes the host off the network.
+
+[Severity: Low]
+Should the commit message still name where the standalone traffic loss
+comes from?
+
+v3 and v4 carried a Fixes: tag for 4227ea91e265 ("net: dsa: b53: prevent
+standalone from trying to forward to other ports"). That commit added
+this to b53_setup_port() for user ports:
+
+    b53_set_eap_mode(dev, port, EAP_MODE_SIMPLIFIED);
+
+That sends the port's ingress to the IMP. In the dual-IMP mode that
+b53_brcm_hdr_setup() selects, the IMP is port 8, and port 8 has Tx
+disabled.
+
+4227ea91e265 has its own Fixes: ff39c2d68679 tag, so it was picked up for
+stable. v5 drops the tags because this patch takes the only mirror and
+should not go to stable. That is a fair reason not to backport this
+implementation.
+
+Could a Fixes: tag, or at least a mention of 4227ea91e265 in the body, be
+kept so that backporters and bisectors can see where the regression came
+from? The patch can still target net-next and say it should not be
+backported.
+
+> diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
+> index ee2d27732c0c8..a8ea832e446df 100644
+> --- a/drivers/net/dsa/b53/b53_common.c
+> +++ b/drivers/net/dsa/b53/b53_common.c
 
 [ ... ]
 
-> @@ -389,20 +392,27 @@ int ncsi_xmit_cmd(struct ncsi_cmd_arg *nca)
->  	else
->  		eth_broadcast_addr(eh->h_source);
->  
-> -	/* Start the timer for the request that might not have
-> -	 * corresponding response. Given NCSI is an internal
-> -	 * connection a 1 second delay should be sufficient.
-> +	/* Keep the sender's reference until dev_queue_xmit() returns.
-> +	 * The timer owns a second reference which a response or a transmit
-> +	 * error can claim by cancelling the timer before it expires.
->  	 */
-> -	nr->enabled = true;
-> -	mod_timer(&nr->timer, jiffies + 1 * HZ);
-> +	skb = skb_get(nr->cmd);
-> +	spin_lock_irqsave(&ndp->lock, flags);
-> +	refcount_inc(&nr->refs);
-> +	mod_timer(&nr->timer, jiffies + HZ);
-> +	spin_unlock_irqrestore(&ndp->lock, flags);
+> @@ -1326,6 +1330,69 @@ int b53_setup_devlink_resources(struct dsa_switch *ds)
 
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but
-what happens to a pending request timer when the device is torn down?
+[ ... ]
 
-ncsi_unregister_dev() frees ndp, which embeds requests[] and every
-request timer_list. It does not cancel any of the request timers first:
-
-net/ncsi/ncsi-manage.c:ncsi_unregister_dev() {
-	dev_remove_pack(&ndp->ptype);
-	...
-	disable_work_sync(&ndp->work);
-
-	kfree(ndp);
-}
-
-With this patch the timer holds its own reference on nr, which keeps
-nr->cmd alive. Only the timer callback or a successful timer_delete()
-can drop that reference. dev_remove_pack() runs first, so no response
-can arrive to cancel the timer.
-
-If a request is still in flight at teardown, can ncsi_request_timeout()
-run up to 1s after kfree(ndp)? Examples are a channel monitor GLS, a
-netlink command, or a probe to an absent package, which always waits
-the full second. The callback would then touch freed memory:
-
-ncsi_request_timeout()
-    skb_network_header(nr->cmd)            <- freed nr
-    ncsi_find_package_and_channel(ndp,...) <- freed package list
-    ncsi_put_request(nr)
-        refcount_dec_and_lock_irqsave(&nr->refs, &ndp->lock, &flags)
-        schedule_work(&ndp->work)
-        consume_skb(cmd)
-
-The timer wheel would also still link the freed timer_list. Any cmd or
-rsp skbs still attached at teardown would leak.
-
-ftgmac100_remove() calls ncsi_unregister_dev() before
-unregister_netdev(), while the interface may still be up:
-
-drivers/net/ethernet/faraday/ftgmac100.c:ftgmac100_remove() {
-	if (priv->ndev)
-		ncsi_unregister_dev(priv->ndev);
-	unregister_netdev(netdev);
-}
-
-Now that the timer owns a reference, would it be enough to call
-timer_shutdown_sync() on each request timer before kfree(ndp)? When the
-timer was still pending, its reference would also need to be dropped.
-
->  
-> -	/* Send NCSI packet */
-> -	skb_get(nr->cmd);
-> -	ret = dev_queue_xmit(nr->cmd);
-> +	ret = dev_queue_xmit(skb);
->  	if (ret < 0) {
-> -		ncsi_free_request(nr);
-> -		return ret;
-> +		/* If the timer was already claimed, RX or the timeout
-> +		 * handler owns completion and will report the outcome.
-> +		 */
-> +		if (timer_delete(&nr->timer))
-> +			ncsi_put_request(nr);
-> +		else
-> +			ret = 0;
+> +static int b53_setup_cpu_mirror(struct dsa_switch *ds)
+> +{
+> +	struct b53_device *dev = ds->priv;
+> +	int ret;
+> +
+> +	dev->cpu_mirror = false;
+> +	/* 531x5 only: SoC switches wire port 8 to a MAC, 539x is untested.
+> +	 * Port 8 of the BCM53101 defaults to MII, so it can't send unattached.
+> +	 */
+> +	if (!is531x5(dev) || dev->chip_id == BCM53101_DEVICE_ID ||
+> +	    dev->tag_protocol == DSA_TAG_PROTO_NONE ||
+> +	    ds->num_ports <= B53_CPU_PORT ||
+> +	    !dsa_is_cpu_port(ds, B53_CPU_PORT_25) ||
+> +	    !dsa_is_unused_port(ds, B53_CPU_PORT))
+> +		return 0;
+> +
+> +	/* Tx only, STP disabled, nothing flooded to it: only trapped frames */
+> +	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_CTRL(B53_CPU_PORT),
+> +			 PORT_CTRL_RX_DISABLE | PORT_CTRL_DIS_STATE);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_OVERRIDE_CTRL,
+> +			 PORT_OVERRIDE_EN | PORT_OVERRIDE_SPEED_1000M |
+> +			 PORT_OVERRIDE_FULL_DUPLEX | PORT_OVERRIDE_LINK);
+> +	if (ret)
+> +		return ret;
 
 [Severity: Medium]
-Can this report success for a command that was never sent?
+Before this patch, b53_disable_port() turned off both Tx and Rx on an
+unused port 8. Here PORT_CTRL_TX_DISABLE is cleared, the link is forced up
+at 1000/full, and from then on b53_disable_port() returns early for port
+8:
 
-Every negative return from __dev_queue_xmit() is a drop path (-EINVAL,
--ENOMEM or -ENETDOWN). The skb is freed without being transmitted, so
-the Network Controller never sees this command.
+	if (port == B53_CPU_PORT && dev->cpu_mirror)
+		return;
 
-If RX won timer_delete() in ncsi_rcv_rsp(), the frame it matched cannot
-be a reply to this command. It would have to be a stale or foreign
-frame with the same 8-bit IID.
+In dual-IMP mode, port 8 gets BPDUs, the IGMP/MLD copies, and, because of
+EAP_MODE_SIMPLIFIED, most ingress traffic of standalone user ports. The
+only gate above is the chip ID and port 8 being absent from the device
+tree. Nothing checks that port 8 is actually unwired.
 
-ncsi_rcv_rsp() matches on hdr->id only and picks the handler from the
-response's own type. ncsi_validate_rsp_pkt() never compares that type
-with nr->cmd. So the stale response's handler has already changed
-channel state by the time this path returns 0.
+Suppose a board wires port 8 to a second host MAC or another device but
+leaves it out of the device tree. Would that peer now receive copies of
+host-bound traffic from the user ports? Before this patch it received
+nothing.
 
-Before this patch the TX error was always returned to the caller. For
-example, ncsi_suspend_channel() has this on its error path:
+The commit message says this "relies on nothing being wired to port 8
+when the device tree leaves it out" and that no documented register
+reports the straps. If that assumption is wrong, the setup fails open,
+not closed.
 
-error:
-	nd->state = ncsi_dev_state_functional;
+The in-tree BCM53125 device trees (lamobo-r1, linksys-panamera) use port 8
+as the CPU port, so they are not affected. It is not known whether any
+board wires port 8 but leaves it out of the device tree.
 
-With ret forced to 0, ncsi_suspend_channel(), ncsi_configure_channel()
-and ncsi_probe_channel() skip their error branches. They continue as if
-the dropped command (Select Package, Enable Channel, Set MAC and so on)
-had executed.
+> +
+> +	/* Select the destination before enabling the sources */
+> +	ret = b53_write16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL,
+> +			  MIRROR_EN | B53_CPU_PORT_25);
+> +	if (ret)
+> +		return ret;
 
-For netlink-driven requests, userspace can get a successful reply built
-from a response that does not belong to its command.
+[Severity: Low]
+What happens to port 8 if this write fails, or any of the later writes to
+B53_IG_MIR_MAC, B53_IG_MIR_CTL or B53_EG_MIR_CTL?
 
-The same applies when the timeout handler claimed the timer. That path
-only reports a timeout or advances the state machine, while
-ncsi_xmit_cmd() returns 0 for a frame that was dropped.
+By that point, the PORT_CTRL write has cleared the PORT_CTRL_TX_DISABLE
+that b53_disable_port() had just set, and the link override is on.
+Nothing on these error paths restores TX_DISABLE, clears PORT_OVERRIDE_EN
+or clears MIRROR_EN. Port 8 is left transmitting with its link forced up,
+while dev->cpu_mirror is false.
 
->  	}
-> +	ncsi_put_request(nr);
->  
-> -	return 0;
-> +	return ret < 0 ? ret : 0;
->  }
+On unbind, b53_teardown() only does:
+
+static void b53_teardown(struct dsa_switch *ds)
+{
+	dsa_devlink_resources_unregister(ds);
+}
+
+so the forced link, port 8 Tx and the mirror stay active afterwards, and
+dev->cpu_mirror stays true.
+
+There is also an ordering question in b53_setup():
+
+	for (port = 0; port < dev->num_ports; port++) {
+		if (dsa_is_cpu_port(ds, port))
+			b53_enable_cpu_port(dev, port);
+		else
+			b53_disable_port(ds, port);
+	}
+
+	ret = b53_setup_cpu_mirror(ds);
+
+b53_disable_port(ds, 8) reads dev->cpu_mirror before
+b53_setup_cpu_mirror() resets it. Setup can run again on the same
+b53_device. In a multi-switch tree, for example, removing another member
+calls dsa_tree_teardown(), and the tree is set up again when that member
+re-registers. Is the port 8 disable skipped in that case because of the
+flag left over from the previous setup?
+
+Would it make sense to clear dev->cpu_mirror before the port loop, undo
+the port 8 and mirror settings on these error paths, and undo them in
+b53_teardown() as well?
 
 [ ... ]
 
-> diff --git a/net/ncsi/ncsi-rsp.c b/net/ncsi/ncsi-rsp.c
-> index 84cc8ac0ca2f8..43282684cbfea 100644
-> --- a/net/ncsi/ncsi-rsp.c
-> +++ b/net/ncsi/ncsi-rsp.c
-> @@ -1211,18 +1211,19 @@ int ncsi_rcv_rsp(struct sk_buff *skb, struct net_device *dev,
->  	/* Associate with the request */
->  	spin_lock_irqsave(&ndp->lock, flags);
->  	nr = &ndp->requests[hdr->id];
-> -	if (!nr->used) {
-> +	if (!refcount_read(&nr->refs)) {
->  		spin_unlock_irqrestore(&ndp->lock, flags);
->  		ret = -ENODEV;
->  		goto err_free_skb;
->  	}
->  
-> -	nr->rsp = skb;
-> -	if (!nr->enabled) {
-> +	/* Only the caller that stops the timer owns its reference. */
-> +	if (!timer_delete(&nr->timer)) {
->  		spin_unlock_irqrestore(&ndp->lock, flags);
->  		ret = -ENOENT;
-> -		goto out;
-> +		goto err_free_skb;
->  	}
-> +	nr->rsp = skb;
->  
->  	/* Validate the packet */
->  	spin_unlock_irqrestore(&ndp->lock, flags);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but since this function is
-being reworked: is the received frame length checked anywhere before
-ncsi_validate_rsp_pkt() reads the payload and checksum?
-
-Several response types have payload -1 in ncsi_rsp_handlers[]: GP,
-OEM, PLDM, QPNPR, SNPR and GMCMA. For these, the payload comes straight
-from the wire:
-
-	payload = nrh->payload;
-	if (payload < 0)
-		payload = ntohs(hdr->length);
-	ret = ncsi_validate_rsp_pkt(nr, payload);
-
-The length check in ncsi_validate_rsp_pkt() then compares that value
-with itself:
-
-	if (ntohs(h->common.length) != payload) {
-
-The checksum code then reads at offsets derived from it:
-
-	pchecksum = (__be32 *)((void *)(h + 1) + ALIGN(payload, 4) - 4);
-	if (ntohl(*pchecksum) == 0)
-		return 0;
-
-	checksum = ncsi_calculate_checksum((unsigned char *)h,
-					   sizeof(*h) + payload - 4);
-
-There is no skb->len, skb_headlen() or pskb_may_pull() check anywhere
-in ncsi-rsp.c. ftgmac100 allocates RX buffers of RX_BUF_SIZE, which is
-1536 bytes.
-
-Could a short frame with a large length field read up to about 64KB
-past the skb data in RX softirq context? The frame only needs an IID
-that matches an outstanding request and must win timer_delete(). Probe
-and netlink requests keep their timers pending for up to 1s.
-
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216072303.2220069-1-xuyuqiabc%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216-b53-bpdu-mirror-v5-1-16f673c331fa%40telaak.dev
