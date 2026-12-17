@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797485096;
-	b=XcpGg5st0UqoknmZiD3ez4WPzXenulXKaQqjZd5Tfc6GuHKEL2vW8jRJ7ANlIpeFxEEC
-	 UMoM9I42VQAZHYweVsyWaIGYFstNV4F/Xz87iIK0wcVvPfltte/irWNbk00H9++T9T/lo
-	 T7n30/IjtqmDoEIAju5J1Co3GP7Lx1P3E4gjc1G14jg0iR/Ia2Q3h+ohxxLxnuT8dNt2F
-	 Z2yVYc1C8WX8/o1ETzmczbRNcuCHcASDeIRKQEaQXZfu0BbQzpjRwyFGpgcXX+qKe5kQ2
-	 Gqqt0je3cpoCfbRQ9yYtI65V6fxDBWwtij4Vf76Un9kER8qmPZqdiBis0+vSGPe3nWw==
+	t=1797485408;
+	b=IXzOaAVRR7l5od7kTFy4gsBMUercHsxbnJ8nrC19Akm8+QqyA3tn/do8AZSswryWNJkE
+	 8BAPnuZ3d/hKD2vofUp6PndbTZxCAI2B616ttjxTPm2qRzUIpkzjCPBQqNzhHN+VxKlQ5
+	 jFbGDIkT1jwn8uF7Mmci0V12qQj6AacEYCW6tOQZrUCLAPgUg1DAwVIP9NDmTFGs70ySg
+	 dH3cpTCj0vwsYuuAaY3oVZ9hx0sC579tTpNGz/S238oqkdNs/T5aFkNlEnh93LYUL7/1E
+	 o0/+TDLZI0ChKUkCMGvvlNimlf5PzYxF4b8+URQoBAzCVgF+lo/xHBJicgEyezsKSIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797485096;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=MaN38qwEfdzfPBDsF3b0TD1pfx3RPci/+FjPAnHKYHU=;
-	b=TYPSGZ7iogp7wp91azhSE7WZgKyY/+XTWC751SmJdXDRZLVs7yJPuyhU7kN0fkv+ca8I
-	 xem8K+/SFSaBe+kK2eWV3ystCxZmE/QjFElcIQ3RV5UCWGwOeXttfKXvNsJq7gSo+DxXp
-	 uDZrzfwv0ZCDmaz617aKxp34N/0Bv7IFQ0WDEyddbXoRwNFvZ3i85EjhU0//5pdz/tqd4
-	 yrfZtAiwakDaHrRh9AYsbLhKBdE/0ZlyjiR2e4Y0C3mamMuNjRpwwgrXWSQbc9id7hdaG
-	 uv/UR1wvFGDyPB13sMUvEccKiMiLjNoSsBjfEzvybAL5LSN2GhpxFUUi2q/6dJKyiww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797485408;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Y+/5GxaEzDOGjXYqkr2rILOWJW4xQ25nyCdplS+nbIw=;
+	b=DIeNIQfMS5+UTnPZH4ogXo5JwTlxQimzCi1HCtNfaQkPmsMRTZQY1/5pUAryHPCsr5VU
+	 oLF37dKnUNEjIx6QECeThNU9g1qekoMKz2NMoRSE4Z5EuYHVZikqlojoZXaDT+MY+CE6W
+	 bZmNypw+OVotyZcY5Dr7GZSCAxfwHsJ5UAIYkF/oGJ86Xt7U0wpD1XUUjCJrMw4gIkGGg
+	 qR7aP/QxndVUUMCzslDz11CdV/NNJPF1cPjXHSDNx6Z3CYci6+IJKGRUjJE/ose4PYi7e
+	 xPVDBsAYFRcVgnOV57UR72mkwm+bFjyqbiMJ7Rus3tISsd/sDz4nAsSLiQp/cq1N+uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7310E606A31D;
-	Thu, 17 Dec 2026 05:24:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7310E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=MaN38qwEfd
-	zfPBDsF3b0TD1pfx3RPci/+FjPAnHKYHU=; b=Oeu8rWz9x/umSWOsBDNNy+2lzW
-	u5gQ/1bgPFs7v7eRe1hOfWUekD0KP4ZihPojCsvM90GquLvUVHuEoZkdktCTGrqb
-	DxAR3hwESouKwyrO4R0r/eK4Wia/0BoqHz8Eph7OfyHy7Izsy+RJuenHdm+n9ftG
-	QseBic/GCg4KO9I34=
-Received: from localhost.localdomain (unknown [113.200.174.23])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkBWe5FzcSNr4rJgAA--.6885S4;
-	Thu, 17 Dec 2026 13:24:46 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: David Dillow <dave@thedillows.org>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH] net: typhoon: Balance PCI enable and disable calls on device removal
-Date: Thu, 17 Dec 2026 13:20:50 +0800
-Message-Id: <20261217052050.40021-3-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1lnnVds;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 673BB606A31D;
+	Thu, 17 Dec 2026 05:30:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1lnnVds
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A95D1F00936;
+	Thu, 17 Dec 2026 05:30:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797485408;
+	bh=Y+/5GxaEzDOGjXYqkr2rILOWJW4xQ25nyCdplS+nbIw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=K1lnnVdsIe7QwAAxZfINfvLAVWDD55TnkBVhCEHz3wKOyAT0Jq088ZSbhY117IRSL
+	 lSyAHP6XoxAj1YphNt1V9eIK+xvyg9u0sJ1dk6Sifg6btwEayC9lM0FO4akXSF+UzB
+	 VMJluNwgb3ThX+4+yxaONLcYTtnjrg0rx3oY1Oq0bvOEo5nZBIca3qicwTjhvKFJXx
+	 DVDfVuvBv2hKYw8sSgJgysnjoLkp1v1jFt6NfSDBEPHIRa54FEenz+A6PlgVpjG78A
+	 D1EdNpxHLzClCuXeou+1I1BwipszqafNQt7cH4Tco4f7OLQYoHMpPWe+0wG4E/x8W2
+	 jfN5oPHdinlIw==
+Subject: Re: [PATCH] sctp: validate flow labels on transmit
+From: netdev-bot+sashiko@kernel.org
+To: foresthhys@163.com
+Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, linux-sctp@vger.kernel.org, netdev@vger.kernel.org
+Date: Thu, 17 Dec 2026 05:30:06 +0000
+Message-ID: <179748540688.3147.13152482387167297761@kernel.org>
+In-Reply-To: <20261214142903.790373-1-foresthhys@163.com>
+References: <20261214142903.790373-1-foresthhys@163.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,68 +62,285 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkBWe5FzcSNr4rJgAA--.6885S4
-X-Coremail-Antispam: 1UD129KBjvJXoW7tr4kAF15WF4rCrWrWFyDWrg_yoW8Aw4Upa
-	90ka48Kr93tr1vka1DAw4jvF95Wan0vrWrCrWkC34xuws8AF90yFy0gFWUWFy3JrW8GF1a
-	yryqy3ZrGan8JaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUQ214x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jryl82xGYIkIc2
-	x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
-	Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84
-	ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4UJVWxJr1l
-	nxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4
-	CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvj
-	eVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I
-	1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vI
-	r41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8Gjc
-	xK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0
-	cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8V
-	AvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E
-	14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUOzV1UUUUU
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUKCWsipmBkFQAAs6
 
-QEMU Q35 fuzzing triggered a warning in typhoon_remove_one() about
-disabling an already disabled device. Probe enables the device once,
-but typhoon_sleep() drops that reference before registration. Removing
-the device without opening it then drives the enable count below zero.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-Keep the enable reference until probe failure or removal. Clear bus
-mastering before entering D3hot and set it again after restoring PCI
-state on open. This keeps the PCI core's bus master flag in sync with
-the device. Codex helped analyze the logs and draft the fix. Testing
-was limited to x86-64 driver builds with W=1.
+Critical: 0 · High: 2 · Medium: 4 · Low: 0
 
-Fixes: bae94d02371c ("PCI: switch pci_{enable,disable}_device() to be nestable")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
----
- drivers/net/ethernet/3com/typhoon.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/drivers/net/ethernet/3com/typhoon.c b/drivers/net/ethernet/3com/typhoon.c
-index fadc86907ec2cff966f55bcc6fd3d8182c51a739..f6f30dff4140c95cb05ee82a711a7ca063d79563 100644
---- a/drivers/net/ethernet/3com/typhoon.c
-+++ b/drivers/net/ethernet/3com/typhoon.c
-@@ -1861,7 +1861,7 @@ typhoon_sleep(struct typhoon *tp, pci_power_t state, __le16 events)
- 		return err;
- 
- 	pci_enable_wake(tp->pdev, state, 1);
--	pci_disable_device(tp->pdev);
-+	pci_clear_master(tp->pdev);
- 	return pci_set_power_state(tp->pdev, state);
- }
- 
-@@ -2075,6 +2075,7 @@ typhoon_open(struct net_device *dev)
- 
- 	pci_set_power_state(tp->pdev, PCI_D0);
- 	pci_restore_state(tp->pdev);
-+	pci_set_master(tp->pdev);
- 
- 	err = typhoon_wakeup(tp, WaitSleep);
- 	if (err < 0) {
+- [High] The new check in sctp_v6_xmit() (net/sctp/ipv6.c:238-248) calls
+  fl6_sock_lookup() on every packet that carries an explicit flow label.
+- [High] The new lease check in sctp_v6_xmit() runs against skb->sk.
+- [Medium] SCTP accepts an unleased flow label at configuration time and
+  reports success.
+- [Medium] Every other IPv6 transmit path reads sin6_flowinfo only when
+  IPV6_FLOWINFO_SEND (SNDFLOW) is set: udpv6_sendmsg (udp.c:1580),…
+- [Medium] After this patch, the same transport flow label is checked
+  twice with fl6_sock_lookup(), and the two checks follow different…
+- [Medium] sctp: per-packet fl6_sock_lookup() in sctp_v6_xmit() regresses
+  TX performance
+
+--
+
+sctp: validate flow labels on transmit
+
+This patch adds a fl6_sock_lookup() check of the cached transport flow
+label in sctp_v6_xmit(). The check is not gated on IPV6_FLOWINFO_SEND.
+If the lookup fails, the dst and skb are released and -EINVAL is
+returned before either the direct or the UDP-encapsulated transmit path
+runs.
+
+> diff --git a/net/sctp/ipv6.c b/net/sctp/ipv6.c
+> index ad5c951efdf06..679cfaafc1d0c 100644
+> --- a/net/sctp/ipv6.c
+> +++ b/net/sctp/ipv6.c
+> @@ -235,6 +235,18 @@ static int sctp_v6_xmit(struct sk_buff *skb, struct sctp_transport *t)
+>  	if (t->dscp & SCTP_DSCP_SET_MASK)
+>  		tclass = t->dscp & SCTP_DSCP_VAL_MASK;
+>  
+> +	if (fl6->flowlabel & IPV6_FLOWLABEL_MASK) {
+> +		struct ip6_flowlabel *flowlabel;
+> +
+> +		flowlabel = fl6_sock_lookup(sk, fl6->flowlabel);
+
+[Severity: Medium]
+Is a lease lookup on every transmitted packet intended here?
+
+sctp_packet_transmit() calls tp->af_specific->sctp_xmit() once per
+packet. Once ipv6_flowlabel_exclusive is enabled and
+flowlabel_has_excl is set in the netns, every IPv6 SCTP packet with an
+explicit label goes through __fl6_sock_lookup(). Any exclusive,
+process, user or option-carrying lease sets that flag, including one
+taken by the SCTP application itself, and nothing clears it.
+
+__fl6_sock_lookup() does the following on each call:
+
+ - takes rcu_read_lock()
+ - walks inet_sk(sk)->ipv6_fl_list, which holds up to FL_MAX_PER_SOCK
+   entries, or more with CAP_NET_ADMIN
+ - does atomic_inc_not_zero(&fl->users)
+ - writes fl->lastuse = jiffies unconditionally
+
+fl6_sock_release() then immediately does atomic_dec(&fl->users).
+sctp_v6_xmit() never uses the returned object. The only result is the
+pass/fail decision, which is the same for every packet on that
+transport until the label changes.
+
+The cost is worse for IPV6_FL_S_PROCESS and IPV6_FL_S_USER leases.
+ipv6_flowlabel_get() links every sharing socket to the same struct
+ip6_flowlabel. Concurrent senders on different CPUs would then bounce
+the cachelines holding fl->users and fl->lastuse on every packet.
+
+The other connected IPv6 users check the lease once, when the route
+is set up, not per packet. That covers tcp_v6_connect(),
+ip6_datagram_dst_update() for connected UDP, and sctp_v6_get_dst()
+itself. In SCTP, t->fl.u.ip6.flowlabel is filled in from t->flowlabel
+in sctp_v6_get_dst(). t->flowlabel only changes on control paths
+(peer params setsockopt, peer address addition, sendmsg address
+handling).
+
+Could the check be done on those paths instead? Dropping the SNDFLOW
+gate in sctp_v6_get_dst() and refreshing the route when the label
+changes would be one option. The commit message does not mention the
+per-packet cost. If it is accepted deliberately, please say so and
+include some numbers.
+
+[Severity: High]
+Does this check also reject labels that nobody else has leased?
+
+fl6_sock_lookup() does not check whether another socket holds the label
+exclusively. It only looks for the label on this socket's own
+ipv6_fl_list:
+
+include/net/ipv6.h:fl6_sock_lookup() {
+	if (static_branch_unlikely(&ipv6_flowlabel_exclusive.key) &&
+	    READ_ONCE(sock_net(sk)->ipv6.flowlabel_has_excl))
+		return __fl6_sock_lookup(sk, label) ? : ERR_PTR(-ENOENT);
+
+	return NULL;
+}
+
+fl_create() sets flowlabel_has_excl for any exclusive, process-, user- or
+option-carrying lease, and nothing clears it:
+
+net/ipv6/ip6_flowlabel.c:fl_create() {
+    ...
+	if (fl_shared_exclusive(fl) || fl->opt) {
+		WRITE_ONCE(sock_net(sk)->ipv6.flowlabel_has_excl, 1);
+		static_branch_deferred_inc(&ipv6_flowlabel_exclusive);
+	}
+    ...
+}
+
+An unprivileged user in the netns can call
+setsockopt(IPV6_FLOWLABEL_MGR) with IPV6_FL_F_CREATE and IPV6_FL_S_EXCL
+on any unrelated label. After that, any SCTP-over-IPv6 association that
+set a label with SPP_IPV6_FLOWLABEL or sin6_flowinfo, without leasing it
+on its own socket, would have every outgoing packet dropped here. That
+includes INIT, DATA, SACK, HEARTBEAT and ABORT.
+
+This happens even when no other socket holds that particular label.
+Before this patch these sockets worked with SNDFLOW off. The comment
+above sctp_setsockopt_peer_addr_params() documents spp_ipv6_flowlabel as:
+
+ *                     label.  This setting has precedence over any IPv6-layer
+ *                     setting.
+
+The commit message describes the problem as transmitting "a label
+exclusively leased to another socket". The testing notes say "the
+no-exclusive-lease path remained unchanged". Are these descriptions
+accurate, given that conflict-free unleased labels are now rejected
+whenever any exclusive lease exists anywhere in the netns?
+
+[Severity: Medium]
+When SNDFLOW is off, should SCTP ignore sin6_flowinfo, as the other IPv6
+transmit paths do?
+
+udpv6_sendmsg(), rawv6_sendmsg(), l2tp_ip6 and tcp_v6_connect() only read
+sin6_flowinfo when SNDFLOW is set:
+
+net/ipv6/udp.c:udpv6_sendmsg() {
+    ...
+		if (inet6_test_bit(SNDFLOW, sk)) {
+			fl6->flowlabel = sin6->sin6_flowinfo&IPV6_FLOWINFO_MASK;
+    ...
+}
+
+sctp_assoc_add_peer() copies any non-zero sin6_flowinfo into
+peer->flowlabel without checking SNDFLOW. The sendv cmsg path in
+net/sctp/socket.c behaves the same way:
+
+net/sctp/associola.c:sctp_assoc_add_peer() {
+    ...
+	if (addr->sa.sa_family == AF_INET6) {
+		__be32 info = addr->v6.sin6_flowinfo;
+
+		if (info) {
+			peer->flowlabel = ntohl(info & IPV6_FLOWLABEL_MASK);
+			peer->flowlabel |= SCTP_FLOWLABEL_SET_MASK;
+    ...
+}
+
+Take an application that leaves SNDFLOW off and passes a stale
+sin6_flowinfo to connect(), sendmsg() or connectx(). With this patch it
+keeps working on UDP, TCP and raw sockets. On SCTP, every packet to that
+peer is dropped once any exclusive lease exists in the netns.
+
+For the sin6_flowinfo case, would gating the copy in sctp_assoc_add_peer()
+on SNDFLOW match the other protocols and avoid this?
+
+[Severity: High]
+What happens here for associations that accept() or peeloff has moved to
+a new socket?
+
+skb->sk is the socket that currently owns the association.
+sctp_clone_sock() does not copy the lease list to the new socket:
+
+net/sctp/socket.c:sctp_clone_sock() {
+    ...
+		newinet->pinet6 = &((struct sctp6_sock *)newsk)->inet6;
+		newinet->ipv6_fl_list = NULL;
+    ...
+}
+
+sctp_assoc_migrate() then sets assoc->base.sk = newsk. The transports
+keep their cached t->fl.u.ip6.flowlabel. That value came from
+sp->flowlabel -> asoc->flowlabel -> peer->flowlabel, or from
+sin6_flowinfo.
+
+Now consider a TCP-style listener that correctly leases label L with
+IPV6_FL_S_EXCL, which also sets flowlabel_has_excl, and then sets
+SPP_IPV6_FLOWLABEL=L. After accept():
+
+sctp_packet_transmit()
+  sctp_v6_xmit()                   /* skb->sk == newsk */
+    fl6_sock_lookup(newsk, L)
+      __fl6_sock_lookup()          /* newsk->ipv6_fl_list is empty */
+      returns ERR_PTR(-ENOENT)
+    kfree_skb(skb)
+
+Wouldn't every packet on the accepted or peeled-off association be
+dropped, even though the application leased the label correctly? For
+comparison, TCP does not re-check leases on the child sockets created by
+tcp_v6_syn_recv_sock().
+
+> +		if (IS_ERR(flowlabel)) {
+> +			dst_release(dst);
+> +			kfree_skb(skb);
+> +			return -EINVAL;
+
+[Severity: Medium]
+Does anything ever see this -EINVAL?
+
+The only caller, sctp_packet_transmit(), uses the return value only to
+decide whether to clear dst_pending_confirm, and it always returns 0:
+
+net/sctp/output.c:sctp_packet_transmit() {
+    ...
+	if (tp->af_specific->sctp_xmit(head, tp) >= 0 &&
+	    tp->dst_pending_confirm)
+		tp->dst_pending_confirm = 0;
+    ...
+}
+
+The label was accepted earlier with no error. sctp_apply_peer_addr_params()
+stores spp_ipv6_flowlabel without a lease lookup, and
+sctp_assoc_add_peer() stores sin6_flowinfo the same way.
+
+So setsockopt() or connect() succeeds, and then every packet is freed
+here. The chunks are retransmitted and dropped until the association
+times out and aborts. No MIB counter is incremented either. The
+!tp->dst drop in sctp_packet_transmit() does count one:
+
+	if (!tp->dst) {
+		IP_INC_STATS(sock_net(sk), IPSTATS_MIB_OUTNOROUTES);
+		kfree_skb(head);
+		goto out;
+	}
+
+udpv6_sendmsg(), rawv6_sendmsg() and tcp_v6_connect() return -EINVAL for
+this condition directly from the syscall. Should SCTP report the
+rejection to userspace, or at least count it?
+
+[Severity: Medium]
+The same transport label is now checked twice with fl6_sock_lookup(),
+under different policies. sctp_v6_get_dst() still checks only when
+SNDFLOW is set:
+
+net/sctp/ipv6.c:sctp_v6_get_dst() {
+    ...
+	if (inet6_test_bit(SNDFLOW, sk) &&
+	    (fl6->flowlabel & IPV6_FLOWLABEL_MASK)) {
+		struct ip6_flowlabel *flowlabel;
+
+		flowlabel = fl6_sock_lookup(sk, fl6->flowlabel);
+		if (IS_ERR(flowlabel))
+			goto out;
+		fl6_sock_release(flowlabel);
+	}
+    ...
+}
+
+When that check fails, t->dst stays NULL. sctp_packet_transmit() then
+drops the packet and counts IPSTATS_MIB_OUTNOROUTES. With SNDFLOW off, the
+new check in sctp_v6_xmit() drops the same unleased label with -EINVAL
+and no counter.
+
+With SNDFLOW on, a failing label never reaches the new check because
+routing has already failed. Should the two checks be reconciled, so the
+same violation is handled and counted the same way whatever SNDFLOW is
+set to?
+
+> +		}
+> +		fl6_sock_release(flowlabel);
+> +	}
+> +
+
 -- 
-2.34.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214142903.790373-1-foresthhys%40163.com
