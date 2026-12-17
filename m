@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797523846;
-	b=03hyUVrXWbvHfAjMbaZdbTWRfpCE6FRFLzLKGGCuu0oIaI6bMjjA0pu4sC2oLQvYQ/Zi
-	 Kwzm64pgHPgWIS1IVowBRv0p+NMsVQksu7/OSfe2jIb/iPMBhUbukJCC3a0u1JDKnNFfE
-	 CFIKzfqOM8A/SP68IalFNkWshOAbM9ZRbdUsIDekWWwDGJlFXXNPkVWexBghXMxL/B/jo
-	 bpreUcdgyY9R+nsnal8Hx3XnQz37vZpyOl+m4WewyHWHnRECvVfTXfzkC/+j9rOeJ+9XL
-	 TPegG56xZlS2zgVe7yimgySeDuz7CVhTQfaTIUpUFArjARDPHauFWXhRrL5Pt0A8ENQ==
+	t=1797524027;
+	b=A1gz4QxXLJcBVS166L4IqXBuSmrGjEFodNSM/BLYuCpGZLbex3uPJxwxuQZq/wU7RVpD
+	 4Q0XzyFX6DiD50UBkUnSpc3imBlLHA+JNDjDmUIwfhHIZa4XyRbgRzBS0PdOFH1vjX60K
+	 WkejOsimmZbxwy4peDjgtRa3try4gbm3/cubUIW7X4E4FuUtar0Sp99LMhlD2mRVf3ycb
+	 Q/ndL/TLg2RiLDyYCRUvrv0zMRwMhNPhCjQ4huDsfbwwwj1iOyJBL4UiCsVamDA0ZC9UU
+	 6vmrNkeKitz6ukiO3AvUwK4uZtMSilkmopVCKJ3r0M+g3tqIr39FFoGuK7lsseavU0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797523846;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524027;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=EO9oqa7n3XDrpgdNy/sdV+gawRn8STSM4FhziZE3E6M=;
-	b=cBahmv1glqwl/ACEkJx2+7ItCeBeMU09oQPkSg1T8YZhtq19Go3ri94L0QPasliNGCth
-	 tJv3lgOcDtqw2CW6PO0W+WJvGWyBjKpGDl6EswW4NxCLDbxz31DSjoVcywy0TPDV7RR+J
-	 nEBfZBCuuzQHWAYCaW/YzshkHk6lgSJkYk2XeVTXVFJYIbwfahI5895gemf0/FlmldqbD
-	 TzdR48h9OJCRDt1OySJz0PPTBpuWHljPuwCezgOYjkA2uZG/PRebIiNbD/Jx7hTfqi/VX
-	 kJ57HbxyTpsxYTxjQ4wgdoGxKwLFos46Ris+c2V8mkpViWb9fxmDcuq6PJzsE3dBctQ==
+	bh=T8/UgYhq8mo7Jmv4+n+o+83iJYk93wgKoKOlvlDl+J0=;
+	b=ofiGXiuYtQE4l2G/xETK6TvKBgw/TZpqlP62VZTxRud223P/0tpKYbvJpVYW432U79oc
+	 jzNwre0cHn0NLR4XaYPUBvyYqAXTdRAA4OJeT+IV/BV0Y/cI64nOhjuiKl+1lVhJ7cW7l
+	 Y+fdwBYaACgNHUTnG8QSUBfS/R5c4jLD/WxrDfnzTVObe/PLoF+AMX5V7nkMYPnw5phTB
+	 a198F9EsNPqxgaswhBXQsUW+Yyt+F5qGi2fD565E17ifet54EZWqRCiquQz81UNAbO76F
+	 en7CMWvbi7hhlaxDUAFKiaDIl7ZepUkriq7bOnT4oDtPhODJVqzXeZ0CJ2F9LvQannw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lvGwZXGM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHq6ncCX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D294606A336
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 16:10:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 258A6606A6B3;
+	Thu, 17 Dec 2026 16:13:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lvGwZXGM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC3B01F00AF2;
-	Thu, 17 Dec 2026 16:01:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHq6ncCX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD24A1F008B3;
+	Thu, 17 Dec 2026 16:13:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797523274;
-	bh=EO9oqa7n3XDrpgdNy/sdV+gawRn8STSM4FhziZE3E6M=;
+	s=k20260515; t=1797524026;
+	bh=T8/UgYhq8mo7Jmv4+n+o+83iJYk93wgKoKOlvlDl+J0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lvGwZXGM0i3dM3LWbr12FVL5aQfrvV78y58g9CiWlLOVV0dvsfNBQzTSpXHm3ADlY
-	 yqiCNTts4W6XVC7ssM6TDex5AQpHqydLliUE6ZZ0BKplaz4mWKaFr4ZIGwNzsPtV2i
-	 R5CmcUpavk5rXsinV8Y7ghBlV5W/w1ISXZflbfh3hLc+hsQRY2BbtDd/wILhCQCYms
-	 ADb5aTeUslCPb5WGXWxf0xUCmor8B7K3zlen9Ju4akjOmcQlthescxF6NFvg7XC2CR
-	 tG7fjPWueOmIuUB/8Js37I4GOWsi245Zd+neoH/+HpjgoA9LuX5oMcg2qXjq4oXQ7m
-	 EvguA8F3IcxcA==
-Subject: Re: [PATCH net-next v4 4/6] net/sched: drr: skip empty rounds in the
- deficit refill loop
+	b=OHq6ncCX5GiDyoxa5HK893QgEWlqXt1HTOTvQiK6EHfWpJODh2+1UL8dONea4hunG
+	 KoguqRxsc5eSwHryaRtlTtUxyRuSJKu8uy1WF+hvCFuD1PojMuXsbaJ4OBZ3UB8HGJ
+	 X1bdT8qBFbn1pHBEfPsfpSgD/7b1RwMkTA5XdQUhtv2kKTpxIupJuQsYsxvoF2TrvP
+	 eha2U2XIF/V2LWl9VPPmrTD8YpM7v8VJudWqNOeTvSL1zDaB36FKCkn1RSJzgzegZZ
+	 nN/QGcCmay3QVdEAsXsouNosmg/BKYCG9/lqUw9fHq99uGPdm//TdUShViPibrj5od
+	 nso2+KyBC+ptw==
+Subject: Re: [PATCH net v3 1/5] skbuff: add skb_clear_encap()
 From: netdev-bot+sashiko@kernel.org
-To: victor@mojatatu.com
-Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, willemb@google.com, pabeni@redhat.com,
- horms@kernel.org, jhs@mojatatu.com, sashiko-bot@kernel.org
-Date: Thu, 17 Dec 2026 16:01:13 +0000
-Message-ID: <179752327334.3147.9754310940230553395@kernel.org>
-In-Reply-To: <QDISC-TIAE.v4.r0.20261214094809-4@mojatatu.com>
-References: <QDISC-TIAE.v4.r0.20261214094809-4@mojatatu.com>
-X-sashiko-severity: Medium
+To: kyuwoncho18@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, dsahern@kernel.org, idosch@nvidia.com, willemb@google.com,
+ horms@kernel.org, i.maximets@ovn.org, jbenc@redhat.com, ecree@solarflare.com,
+ ecree.xilinx@gmail.com, jesse@kernel.org, julius@bairaktaris.de,
+ andrew+netdev@lunn.ch, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
+ song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
+ emil@etsalapatis.com, ihor.solodrai@linux.dev, john.fastabend@gmail.com,
+ sdf@fomichev.me, david.lebrun@uclouvain.be, alex.aring@gmail.com,
+ nhudson@akamai.com, mtottenh@akamai.com, aglasgal@akamai.com,
+ m.xhonneux@gmail.com, netdev@vger.kernel.org, bpf@vger.kernel.org
+Date: Thu, 17 Dec 2026 16:13:44 +0000
+Message-ID: <179752402445.3147.5668784005343265554@kernel.org>
+In-Reply-To: <ff5d1c5c2cde5e1296dbdf2afeb02c4bc127b284.1797260836.git.kyuwoncho18@gmail.com>
+References: <ff5d1c5c2cde5e1296dbdf2afeb02c4bc127b284.1797260836.git.kyuwoncho18@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,182 +71,142 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] net/sched: drr: wasted O(N) scan in drr_dequeue() after
-  servable refill
-- [Low] The commit fixes a user-triggerable stall in drr_dequeue()
-  (net/sched/sch_drr.c) but carries no Fixes: tag.
-- [Low] The commit message says 'Some context: a class quantum is changed
-  under the tree lock, the same lock the dequeue path holds, so the…
-- [Low] The comment above DRR_SKIP_ROUNDS_THRESH in net/sched/sch_drr.c
-  says it is the 'Number of one-quantum refills in drr_dequeue() before…
+- [Low] Concern: "skbuff: add skb_clear_encap()" converts only
+  skb_carve_reset_headers().
+- [Low] Concern: skb_clear_encap() (include/linux/skbuff.h:2988) zeroes
+  inner_protocol but leaves inner_network_header alone.
 
 --
 
-net/sched: drr: skip empty rounds in the deficit refill loop
+skbuff: add skb_clear_encap()
 
-This patch adds drr_skip_rounds(). It finds the smallest number of rounds
-owed across the active list and adds them to every class in one pass, so
-drr_dequeue() no longer spins one quantum at a time when packet lengths
-are much larger than the quantum. It also takes the tree lock around the
-quantum update in drr_change_class().
+This adds skb_clear_encap(), which clears skb->encapsulation,
+encap_hdr_csum and inner_protocol, and resets inner_protocol_type. The
+inner header offsets are left as they are. skb_carve_reset_headers() is
+converted to use the new helper.
 
-Link: https://lore.kernel.org/netdev/3ab59725-e34c-4243-bc72-d93f837bcad1@redhat.com/
-Link: https://lore.kernel.org/netdev/CA+NMeC_kwd5yihR3SSqb+Z8wX+NuobntbvpKtAyOwjZ1Xa4mVg@mail.gmail.com/
-Link: https://lore.kernel.org/netdev/CAL4Wiir0Gev+Uh6+S9oMkKnb6Keq=84PZWj81zTEySbv0zqOvQ@mail.gmail.com/
-
-> This is a followup of commit 8f735d64382d ("net/sched: bound qdisc_pkt_len
-> to prevent qdisc soft lockup") as reported by Sashiko.
-
-[Severity: Low]
-Should this patch have a Fixes: tag?
-
-The commit message describes a stall in drr_dequeue() that a user can
-trigger. It has Reported-by:, Closes: and "Conditions to recreate the bug",
-and the stall can be reached with CAP_NET_ADMIN from unshare -Urn. But the
-message only mentions 8f735d64382d in prose.
-
-8f735d64382d itself has "Fixes: 1da177e4c3f4". That commit only bounded the
-refill loop and did not make it cheap. The one-quantum-per-iteration refill
-in drr_dequeue() has been there since DRR was introduced.
-
-Without a tag, stable tooling may not pair this patch with 8f735d64382d.
-Would a Fixes: tag naming either the commit that introduced sch_drr.c or
-8f735d64382d fit here?
-
-> diff --git a/net/sched/sch_drr.c b/net/sched/sch_drr.c
-> index 8621d057edd9f..af2c99992a7f9 100644
-> --- a/net/sched/sch_drr.c
-> +++ b/net/sched/sch_drr.c
-> @@ -98,8 +98,15 @@ static int drr_change_class(struct Qdisc *sch, u32 classid, u32 parentid,
->  			}
->  		}
+> diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+> index cf6a8e64b4031..c5c7e5e8cb717 100644
+> --- a/include/linux/skbuff.h
+> +++ b/include/linux/skbuff.h
+> @@ -2985,6 +2985,14 @@ static inline void skb_reset_inner_headers(struct sk_buff *skb)
+>  	skb->inner_transport_header = skb->transport_header;
+>  }
 >  
-> -		if (tb[TCA_DRR_QUANTUM])
-> +		if (tb[TCA_DRR_QUANTUM]) {
-> +			/* The dequeue path reads the quantum under the tree
-> +			 * lock; take it here so that a bulk refill uses one
-> +			 * quantum for the class.
-> +			 */
-> +			sch_tree_lock(sch);
->  			WRITE_ONCE(cl->quantum, quantum);
-> +			sch_tree_unlock(sch);
-> +		}
+> +static inline void skb_clear_encap(struct sk_buff *skb)
+> +{
+> +	skb->encapsulation = 0;
+> +	skb->encap_hdr_csum = 0;
+> +	skb->inner_protocol = 0;
+> +	skb->inner_protocol_type = ENCAP_TYPE_ETHER;
+> +}
 
 [Severity: Low]
-The commit message says:
 
-    Some context: a class quantum is changed under the tree lock, the same
-    lock the dequeue path holds, so the rounds and the refill come from one
-    snapshot.
+The commit message says "The cleared protocol and encapsulation fields
+keep them inactive". Is that accurate for
+skb_inner_network_header_was_set()? That check only looks at the
+offset:
 
-That reads like a description of existing behaviour. Before this patch,
-drr_change_class() updated an existing class's quantum with a plain
-WRITE_ONCE() and no tree lock. This hunk is what adds the
-sch_tree_lock()/sch_tree_unlock() pair.
+include/linux/skbuff.h:skb_inner_network_header_was_set() {
+	return skb->inner_network_header > 0;
+}
 
-Could the commit message say that drr_change_class() now takes the tree
-lock for the quantum update? The "one snapshot" argument for
-drr_skip_rounds() depends on this hunk. The v3 -> v4 notes will not be in
-the applied commit, so a backporter might treat the hunk as unrelated and
-drop it.
+mpls_gso_segment() gates on that check and then uses inner_protocol
+directly:
 
-[ ... ]
+net/mpls/mpls_gso.c:mpls_gso_segment() {
+	...
+	if (!skb_inner_network_header_was_set(skb))
+		goto out;
+	...
+	skb->protocol = skb->inner_protocol;
+	...
+}
 
-> +/* Number of one-quantum refills in drr_dequeue() before drr_skip_rounds()
-> + * is tried.
-> + */
-> +#define DRR_SKIP_ROUNDS_THRESH  8
+If skb_clear_encap() runs and the offset is still set, MPLS GSO would
+take the inner path with protocol 0.
+
+This doesn't seem to change behaviour in practice:
+
+- skb_mpls_push() rebuilds the record when inner_protocol is 0, and
+  mpls_xmit() always sets both fields.
+- With protocol 0, skb_mac_gso_segment() returns -EINVAL. The skip path
+  returns the same result.
+- bpf_skb_adjust_room() rejects anything other than ETH_P_IP and
+  ETH_P_IPV6, so the later bpf_skb_net_shrink() change in the series
+  cannot clear a valid MPLS record.
+
+Could the changelog wording be tightened? Or could a comment above
+skb_clear_encap() say that callers which destroy the referenced bytes
+must zero the inner offsets themselves?
+
 > +
->  static struct sk_buff *drr_dequeue(struct Qdisc *sch)
+>  static inline int skb_mac_header_was_set(const struct sk_buff *skb)
 >  {
-> +	unsigned int next_skip = DRR_SKIP_ROUNDS_THRESH;
->  	struct drr_sched *q = qdisc_priv(sch);
-> +	unsigned int refills = 0;
-
-[ ... ]
-
-> @@ -402,6 +459,16 @@ static struct sk_buff *drr_dequeue(struct Qdisc *sch)
->  			return skb;
->  		}
->  
-> +		if (unlikely(++refills >= next_skip)) {
-> +			unsigned int scanned;
-> +			bool skipped = drr_skip_rounds(q, &scanned);
-> +
-> +			/* Bound the cost of scans to the number of refills. */
-> +			next_skip = refills + scanned;
-> +			if (skipped)
-> +				continue;
-> +		}
-
-[Severity: Medium]
-Can drr_skip_rounds() be called here when it is already certain to
-return false?
-
-The one-quantum refills in passes 1-7 can make a class servable. The
-refill adds the quantum to cl->deficit, and list_move_tail() puts the
-class at the end of q->active, but nothing records that len now fits.
-When refills reaches DRR_SKIP_ROUNDS_THRESH, drr_skip_rounds() walks
-from the head. It peeks and divides for every class in front of that
-refilled class, and only then hits pkt_len <= cl->deficit and returns
-false. drr_dequeue() then walks the same classes a second time, one
-refill at a time.
-
-For example, take N > 8 backlogged classes with the default 1500 byte
-quantum: one class S sending 1500 byte packets and N - 1 classes
-holding 64 KiB GSO packets. After S is served it stays at the head
-with deficit 0. On the next dequeue:
-
-- pass 1 refills S to 1500 and moves it to the tail
-- passes 2-7 refill six of the bulk classes
-- pass 8 calls drr_skip_rounds()
-
-The scan peeks the remaining N - 7 bulk classes and does a
-DIV_ROUND_UP() for each before it reaches S. That comes to about
-2 * N - 5 child peek() calls, against N + 1 before this patch, plus
-N - 7 divisions. All of this runs under the qdisc lock with BH
-disabled. S is back at the head with deficit 0 after each packet, so
-the failed scan repeats on every dequeue until the bulk classes have
-built up enough deficit, which is roughly 43 rounds for 64 KiB.
-
-The same thing happens with N > 8 classes whose head packets fall in
-(quantum, 2 * quantum], for example 3000 byte GSO packets. The first
-class refilled becomes servable, and the scan fails behind it in the
-same way.
-
-The cost stays O(N), so this is a constant factor. But it shows up on
-common mixed workloads, not only in the stab case the patch targets.
-Would it work to check len <= cl->deficit after the one-quantum refill
-and, if it fits, disable the scan for the rest of this drr_dequeue()
-call, for example by setting next_skip to UINT_MAX? Or is there a
-reason the scan has to run in that case?
+>  	return skb->mac_header != (typeof(skb->mac_header))~0U;
+> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+> index 8ac7ad1378a12..aec663a3ff4d9 100644
+> --- a/net/core/skbuff.c
+> +++ b/net/core/skbuff.c
+> @@ -7050,8 +7050,7 @@ static void skb_carve_reset_headers(struct sk_buff *skb)
+>  	skb->inner_mac_header = 0;
+>  	skb->inner_network_header = 0;
+>  	skb->inner_transport_header = 0;
+> -	skb->inner_protocol = 0;
+> -	skb->encapsulation = 0;
+> +	skb_clear_encap(skb);
 
 [Severity: Low]
-This isn't a bug, but the comment above DRR_SKIP_ROUNDS_THRESH seems to be
-off by one from what drr_dequeue() does.
 
-refills starts at 0 and next_skip at 8. Passes 1-7 each do a one-quantum
-refill. On pass 8, ++refills == 8 calls drr_skip_rounds() before an 8th
-refill happens, so only DRR_SKIP_ROUNDS_THRESH - 1 refills run before the
-first scan.
+skb_carve_reset_headers() is the only caller converted here, and it
+already zeroed inner_protocol and encapsulation before this patch. On
+its own, this patch leaves the decap paths alone. Those paths clear
+only skb->encapsulation and leave a stale inner_protocol for
+skb_mpls_push() and mpls_gso_segment().
 
-Also, when drr_skip_rounds() returns true, the continue skips the refill
-after refills has already been incremented. So refills counts refill
-attempts, not completed refills. The "Bound the cost of scans to the
-number of refills" comment has the same imprecision.
+Later patches in the series convert those paths:
 
-Neither correctness nor the scan cost bound is affected.
+- iptunnel_pull_offloads() in "ip_tunnel: clear encapsulation metadata
+  on decapsulation".
+- ipv6_srh_rcv() and ipv6_rpl_srh_rcv() in "ipv6: clear encapsulation
+  metadata after SRH decapsulation".
+- bpf_skb_clear_encap(), bpf_skb_net_shrink() and bpf_lwt_seg6_action()
+  in "bpf: clear encapsulation metadata after decapsulation".
+
+After the full series, xfrm_output_one() is the only site that still
+clears just the bit:
+
+net/xfrm/xfrm_output.c:xfrm_output_one() {
+	...
+			/* Inner headers are invalid now. */
+			skb->encapsulation = 0;
+	...
+}
+
+That looks intentional. It is an output-side step that removes no
+headers. xfrm4_tunnel_encap_add() records inner headers only when
+!skb->inner_protocol, and xfrm_output() falls back to software GSO when
+inner_protocol is set in tunnel mode.
+
+Could the changelog say that xfrm_output_one() is left alone on
+purpose?
+
+This isn't a bug, but the static bpf_skb_clear_encap() in
+net/core/filter.c has almost the same name as the new helper and does
+something different. It returns early when encapsulation is clear and
+it adjusts the transport header. Would renaming one of them avoid
+confusion?
+
+>  
+>  	if (skb->ip_summed == CHECKSUM_PARTIAL)
+>  		skb->ip_summed = CHECKSUM_NONE;
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-TIAE.v4.r0.20261214094809%40mojatatu.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797260836.git.kyuwoncho18%40gmail.com
