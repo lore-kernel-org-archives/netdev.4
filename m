@@ -1,75 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797472546;
-	b=LSDuWrZbDQN8hzNn/qjhTljF5V8wOJ03yLuNDY/5BVh4O3wTX+t2mrI4HdONo6wcGSaq
-	 wPpxwwnJNZRR4RriTbVNW6ZjO8T+UgypkocSCoI7PKBDmCfMPMuLgxZib3E0ZW+uS2cZ+
-	 B0ZEPgjvGZNO4T/aA0WNPXAgf0Th/xF1wk4EoHTOY1nKtxY9TVz1gL40DB6zOG7l5eBGq
-	 GIJSy/ScaTRSW9LHWEElOAoTzNi+nr1RHkLcyyeRD9a06sFSfcqT+HIOdm3dtrt+4Cqh4
-	 5DDEuxSM+nCtP+ZEQ2M5e0Nxm6S7Dnm+XvkahGX1/u0tQxSv2lB0KeisDaDL562pgPg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797472546;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=z7Ma/EpDXm2fOPNT16jwEMOXXqDPaX+/9S+prUMvYis=;
-	b=hrS82hiSHfVI3os+8DqkaslYvD2X9x2PACh2EdsiCSYE3T9HBczSGHlmFLoSdi+bwLm7
-	 kr+FOTCAoKSONVn6ybSbFlCDEeyYjJdfeks+omEgdtMk+bqJLiBQBV51mw7Sr72b/Gco3
-	 hunJM7fFICtlCn6Ae581Ml/PfneRHZgnhmmeiPqRmQ36YPYWbIDDe1EqL6YuIvBacEKOs
-	 stSXMe8vgSCSnG6u+Fu7QfCNgC01nSRdPR347ixhpJcywryPFugmO3YaFGnMgq2qcSDen
-	 yqVKpyfAszOerNCDkKf6MomlAnSYTDFsxt/EYRELVRo4i9mxkFCKNna9EQ/du6wyttA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aYbuw33e;
-	arc=none smtp.remote-ip=209.85.219.71
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797473066;
+	b=GHZiLQUyinr2XuhbxCXn//SPT5xdXMZaBzgFIuIisRQjQ1Gh5UhWt2EzSGhml/D0kfPn
+	 CgyCYTQWuWDSd5aeTx4DzI+LuvQyfIA9wp/v7cEWBiHA4QwQSZfGrpKxeahu9eTjQfFqd
+	 ZokR0YBaloPr8FtM9obW7jKWHjZrMdvG5n5IOHlYqsNbtDFz+vxDl+K9dgKRJRL0ADiBw
+	 FauH7v8KRn/U/ERyOuHahuHMBa4L6nsdKjn4m7EzlgsnHY44IRDmNrVCbbpdV1VrbdsBm
+	 /a/xXoom3UAZaQ398+09H0TRtZFsrhBc2u7cQEKSQB3Gedq/ogg9KfaotwvHYG+0fkQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797473066;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jAd0cvtvWPrU/nwVgYJgcEZiuoHjrEqhUvLTRZvSDDo=;
+	b=Dj59N0h9PeKRZOqH/L2uYZQSWdLJT5C2LHas5Smq1pXPwjyv7eU+FOh0n5+2n88RJudY
+	 9a1wSdE86w45HUl9NfLBqpUx0lbmD4pUdf6WpJoad+dveV1Vea+jEsQFHV+qhTKfS9kaR
+	 LVqgnRitkBJOEL+aF/7FmgvktpPttnq7XlFeX+Vf35jYd67cvV9yfM5Bof3O2Qf95Fwou
+	 DEwSdlgBG/n/tBF0pmDRU/Fxmt3tVO3OFpZzQadSnUWUUML46A5IKt2x/7uME9zhmgXFB
+	 hgq8+FGk/BOGxrAKX1rfgxaDctoxKAPTVPuHTV3ZnD+JX8fN52cqm/2x6PKlP1LP+5Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gruzjlh9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22575606A31D;
+	Thu, 17 Dec 2026 02:04:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gruzjlh9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797473065;
+	b=rdNVyCqhkfFaWq64elmO6QmgduyGCyiUPSXvLo2V0cD24IdCHClVOyQDNie+9WMxRSbR
+	 TWeNDIVa95O2xmHXAVfk1X8PwiTaBthmsg6lHKmU3KjD5xmVfjsVLfaVBQdEQMfBPIwe2
+	 B1c9SxVoHpktvfh7kePMkR2wnTSWfPfMQh+3y0ff7r/UFQNmoYExM3cuCIy1JMDJytra6
+	 ChYZO8d3Q6XCHev94Sirs6fMFPd59cxZ+SqRppkXeacLHI3HM8EWAlcbatU7cZf57cakx
+	 vzSJIa18iS8mE1Od05QExQftLMZgntkFByOw/qmUI6tTWIJafe3PnU+m9Z/OTUbsDFA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797473065;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jAd0cvtvWPrU/nwVgYJgcEZiuoHjrEqhUvLTRZvSDDo=;
+	b=F8ZjTD4dQipmYyLIZFK/eIAbBwuzEkreM1yT6nL9eJ01M6cdC9JTwxVCObD7kqOvomuh
+	 ayNRNcQVipSs52MR6nY0YEZSI2IleT6elZLSVPpktO+ZnEsGpAjpRw6I09SYA1Gyw7j9+
+	 hR6S8J132L4NwSsaG0yROIzTmVGQ6NQPQXQB7HN+QxZ8VJzCE/h07xDnWZyhDFwLBgNtT
+	 tHnE4vcOeyR2iua5UqAQxgMhsrSZjshFKkjFIOM9lO8rpcBtlPoLknIxvSGWEG0t/Qv1a
+	 yjgoFxVty+/VSJQQ0Bn9TqzdwO/UuJFKD6k/epv0PmDxqnt2lQk29qpzXyT+QrEz+Qg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 558BA606A338
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 01:55:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 558BA606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aYbuw33e
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-921dfb7ca12so2788256d6.1
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 17:55:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797472544; x=1798077344; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=z7Ma/EpDXm2fOPNT16jwEMOXXqDPaX+/9S+prUMvYis=;
-        b=aYbuw33e3Rqsyrd6Z/+ARk+8dv/F6MOWBtQmv+m6cQVFdM6CDHIoo6a+1LXgPtZikM
-         rkWd6sHkmQcx/5/dlmRFMQ/T9BGMUX9+SwXBXs04QtfvrsneVnrXx2+IktE/JfEsMU68
-         xYEafpJiii7xPqjjAIIHDstDwj6U6qDApdhVItIiFoDVBe5b30LCWO+HzAUs+qEPI2kN
-         WI7n4DyXvXxvtsiAX57yylAqHn2qw4uUUFYQs+J680yZD/Sj40WlZX8y+Cu6tvp6qTQU
-         J4yOJ8qEVcgTEu2WoJbn2H9DX9ZG31w9i3pME9FLDJY1GCCYGhzpblqRnmpQnjq9fLRh
-         rcwA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797472544; x=1798077344;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=z7Ma/EpDXm2fOPNT16jwEMOXXqDPaX+/9S+prUMvYis=;
-        b=btjuJyVRAdVNib3mLvJ6WBrtYegVI0glNJjqvsSzbHQlPb3GZ+IFdBFIKLjZrlJ2f7
-         XW3PuiDw+PzYvlPkDdcDU77xYdCZFff9PQ5GaHS4eTqkeNXeFWiPy2x0eMeh+WHGcJt8
-         tzjxYz10nGED/7RdK2UFiHo86RM2E665RCrzcMc0nMEBM9pLjJuukuAh7EPiLjbJ0Vko
-         jHamWbxMzK8rb6pIcNW2esFXBffPbAIxut5sgDka5bdWNw+gPhq/kkPECGwDdJ3EDk7C
-         Z5NcIeOEisY5DUuFTqdd3+SLVr1WegPb4UUmMfk9Sc61h3DsHktDhWbUcITqkIdjpZFN
-         Qs0w==
-X-Forwarded-Encrypted: i=1; AL+hErEJ0vVZ+mt6/vM3ExsyywoxiqjfRmaA32gLHpq5lQrEm1sEgXFju7vpefjSLwVu6e690WxKsjU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHHlBibNQYIWYzrRafNaG11UImzajNhzJAKAV9nBvrUO9OuCkVm
-	TS32GszC2swrnfw1qevoD4esDoFMRqMmoLghWVPdLJETgXgJ6Qt5S4Kv2SJ7NLqA7XyBlhpMl+s
-	pyPf2795l0Q==
-X-Received: from qvbpz10.prod.google.com ([2002:ad4:550a:0:b0:923:f539:a9cc])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:19c7:b0:923:d2a4:9f2f
- with SMTP id 6a1803df08f44-9245336f797mr7292156d6.21.1797472544036; Wed, 16
- Dec 2026 17:55:44 -0800 (PST)
-Date: Wed, 16 Dec 2026 20:55:43 -0500
-In-Reply-To: <20261216-safety_fix-v5-0-29d639b506a1@oss.qualcomm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 1605C1F00936;
+	Thu, 17 Dec 2026 02:04:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797473065;
+	bh=jAd0cvtvWPrU/nwVgYJgcEZiuoHjrEqhUvLTRZvSDDo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=gruzjlh95kYMnVb9mmhyou44vviRIid7tIl+kz+PFmtU+NQ4PPlXcVbwtN6PUxUQQ
+	 QMeddB4RHlNepOEOFQcfpCY/OBxVwYdF7rPbIfCM2DdLYvkmyAXzqFD2hCc//gsdyG
+	 19DyCf/V6Xu4Apdu/lAUTvUPY+zpsQFWr0MbnBXaOsbnO0sb+JrikzjP8q+zxRs/w6
+	 T4sLm52PjvVlhtu0KHgC3Cbn/a8BKDbOJewj73KSVCwJdjle0FwNj+PuciFtGQYNgl
+	 zXO7KMXCPJDJSn304t2xXse5h6hjzJLasLpgGx2wfGlIAE7SfqmhBazc/ntCibUzQN
+	 aPtKm1hGlN2gA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 698C0549F6;
+	Thu, 17 Dec 2026 02:04:24 +0000 (UTC)
+From: huanglicheng via B4 Relay <devnull+a2071264258.gmail.com@kernel.org>
+Date: Thu, 17 Dec 2026 10:04:24 +0800
+Subject: [PATCH RFC net] bridge: match the leaving host when shortening the
+ group timer
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,170 +82,215 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261216-safety_fix-v5-0-29d639b506a1@oss.qualcomm.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217015543.647889-1-willemb@google.com>
-Subject: Re: [PATCH net v5 0/2] net: stmmac: Fix regressions from dedicated
- safety IRQ support
-From: Willem de Bruijn <willemb@google.com>
-To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Cc: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, lorenzo.bianconi@oss.qualcomm.com, 
-	Maxime Chevallier <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Serge Semin <fancer.lancer@gmail.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Russell King <linux@armlinux.org.uk>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Suraj Jaiswal <quic_jsuraj@quicinc.com>, netdev@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
-	linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev, 
-	Andrew Lunn <andrew@lunn.ch>, Jianrong Wu <jianrong.wu@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-bridge-m2u-leave-v1-1-458a646acccb@gmail.com>
+X-B4-Tracking: v=1; b=H4sIACdDI2sC/yWMQQrCMBREr1JmbaAJasWt4AHciov8dNQvmkrSF
+ qH07qa6fG+YNyEzKTP21YTEUbN2sYBdVQh3H2802haGq93WOtsYSdoW+3KDedKPNCLBSx12XDc
+ blNs78aqfX/KM0/GwuMgel/+WB3kw9EsT8/wFFdcJSoAAAAA=
+X-Change-ID: 20261217-bridge-m2u-leave-bbcab0c8e475
+To: Nikolay Aleksandrov <razor@blackwall.org>, 
+ Ido Schimmel <idosch@nvidia.com>, "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: bridge@lists.linux.dev, netdev@vger.kernel.org, 
+ huanglicheng <a2071264258@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797473063; l=7768;
+ i=a2071264258@gmail.com; s=kernel-bridge-20261217;
+ h=from:subject:message-id;
+ bh=uMN6X91clCvqbDUrcB4gWCqp4+9MRm2jGoTdENo4khc=;
+ b=7Bxak17mGLhFnanpOpI7DSwv96Zeqln9jBkqtHrDjhe1MIWk7vuQRWu/W05UXJ4kEpjJryUp7
+ 7Rx5LwFpQwABhvWahOQkswL+2Te1NC9nZjXGWDjeVxZlJTEePJ9gbhc
+X-Developer-Key: i=a2071264258@gmail.com; a=ed25519;
+ pk=YCxLjS8qhsEAkciqhlYJqmehUp9V13HXprjDzOgjgjE=
+X-Endpoint-Received: by B4 Relay for
+ a2071264258@gmail.com/kernel-bridge-20261217 with auth_id=1903
+X-Original-From: huanglicheng <a2071264258@gmail.com>
+Reply-To: a2071264258@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Wed, 16 Dec 2026 14:38:11 +0800, Hongmei Xu wrote:
-> This series contains 2 patches, both fixing regressions introduced by
-> commit 5c2215167d12 ("net: stmmac: Add driver support for common safety
-> IRQ"), which added a dedicated sfty_irq line to the stmmac driver.
->
-> Patch 1 fixes a DMA soft reset hang in dwmac-qcom-ethqos. After a
-> functional safety error, stmmac_reset_subtask() performs
-> dev_close()/dev_open(). During dev_close(), serdes_powerdown() shuts
-> down the SerDes. When dev_open() calls stmmac_reset() shortly after
-> serdes_powerup(), the external PHY has not yet recovered its CDR lock,
-> so the GMAC4 RX clock domain has no clock and the DMA soft reset hangs.
-> The fix registers a pre_reset hook that enables SGMII TX-to-RX loopback
-> before each DMA reset, providing an internal clock reference independent
-> of the external PHY. The loopback is cleared on subsequent link start
-> via mac_finish(). This issue is reported from Qualcomm 8775 and 8255
-> devices when performing FuSa error injecting test.
->
-> Patch 2 fixes a watchdog crash on PREEMPT_RT kernels caused by an IRQ
-> storm on the dedicated safety IRQ line. The XGMAC MAC fault hardware
-> interrupt is enabled by default at power-on and stale status accumulates
-> during boot. When stmmac_open() registers the safety IRQ, the interrupt
-> fires immediately. On PREEMPT_RT, ifconfig is preempted repeatedly by the
-> safety IRQ handle looping through stmmac_global_err() ->
-> stmmac_reset_subtask() -> dev_close()/dev_open() again, leading to
-> RCU stalls and a watchdog crash. The fix masks all FuSa interrupt enables
-> and drains stale status registers in stmmac_hw_setup() before IRQ
-> registration, and re-enables them after link is established. This issue is
-> reported in Qualcomm 8797 device when performing device reboot loop test.
->
-> Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-> ---
-> Changes in v5:
-> - All changes are in patch 2, no changes in patch 1, patch 1 got
->   reviewed-by tag from Bartosz Golaszewski
-> - Update bits 16,17,18,20,21,22 in dwxgmac3_mtl_errors[]
-> - Add hdmaee to stmmac_safety_feature_cfg structure and guard HDMA ECC
->   error enablement
-> - Skip safety configuration for stmmac_xdp
-> - Move safety_lock to its own cacheline
-> - Link to v4: https://patch.msgid.link/20261214-safety_fix-v4-0-46e0555123c9@oss.qualcomm.com
->
-> Changes in v4:
-> - Change in patch 1:
->   1. Replace fix_soc_reset with a new pre_reset hook in
->      plat_stmmacenet_data structure. And assign callback in the Qualcomm Ethqos
->      glue driver. The glue driver previously called stmmac_do_callback() via
->      fix_soc_reset, which is a core-internal macro not intended for platform
->      drivers. The pre_reset callback now only performs pre-reset setup, leaving
->      the DMA reset to the core.
->   2. Call pre_reset in stmmac_reset().
-> - Change in patch 2:
->   1. Add drain of MAC_DPP_FSM_INT_STATUS in dwmac5_safety_feat_config() when
->      asp > 0x1
->   2. Add early return in stmmac_safety_feat_interrupt() when !dma_cap.asp to
->      skip spinlock acquisition on non-FuSa devices.
->   3. Remove unbalanced phylink_stop() from irq_error: in __stmmac_open(),
->      introduced by moving phylink_start() to after stmmac_request_irq().
->   4. Move safety_lock next to sfty_irq in stmmac_priv structure.
-> - Link to v3: https://patch.msgid.link/20261211-safety_fix-v3-0-b083bfdba935@oss.qualcomm.com
->
-> Changes in v3:
-> - Update commit message for both patches with detail changes
-> - Add disable and drain logic for dwmac5_safety_feat_config()
-> - Add XGMAC_DCEIE back
-> - Add a IRQ-safe spinlock to serializing safety status registers
->   accessing to avoid race between draining and hwirq safety reading
-> - Move safety config call before phylink_start() to avoid safety being
->   re-enabled before IRQ registration.
-> - Link to v2: https://patch.msgid.link/20261209-safety_fix-v2-0-4412819ed6ef@oss.qualcomm.com
->
-> Changes in v2:
-> - Rebase onto net incorporating commit ed3135d0881a ("net: stmmac: program
->   the FSM timeout timer") and 9c9863f9b9f1 ("net: stmmac: re-enable on-chip
->   parity checkers for XGMAC ASP 0x2")
-> - Change in patch 1:
->   1. Call stmmac_do_callback() directly in qcom_ethqos_dma_reset() instead of
->      dereferencing priv->hw->dma->reset
->   2. Remove plat_dat->core_type check before assigning the fix_soc_reset
->      callback
-> - Change in patch 2:
->   1. Change error status clear to be based on RCWE
->   2. Add mrxfee field to struct stmmac_safety_feature_cfg and guard
->      XGMAC_RXFCEIE enable on mrxfee
->   3. Disable MTL_ECC_CONTROL in the XGMAC safety disable path
->   4. Enable MTL_ECC_CONTROL based on safety_cfg settings in the XGMAC safety
->      enable path
->   5. Add early return in dwmac4 safety config when safety_feat_cfg is non-NULL
->      but all-zero
->   6. Remove stmmac_safety_irq_configuration(); HW-level FuSa interrupt masking
->      ensures no spurious IRQ fires before requesting irq
->   7. Check asp in xgmac safety disable path, skip DPP/FSM settings if
->      asp = 0x4 to align with enable path
-> - Link to v1: https://patch.msgid.link/20261207-safety_fix-v1-0-ff8edc23f44c@oss.qualcomm.com
->
-> To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-> To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-> To: Andrew Lunn <andrew+netdev@lunn.ch>
-> To: "David S. Miller" <davem@davemloft.net>
-> To: Eric Dumazet <edumazet@kernel.org>
-> To: Jakub Kicinski <kuba@kernel.org>
-> To: Paolo Abeni <pabeni@redhat.com>
-> To: Maxime Coquelin <mcoquelin.stm32@gmail.com>
-> To: Alexandre Torgue <alexandre.torgue@foss.st.com>
-> To: Bartosz Golaszewski <brgl@kernel.org>
-> To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-> To: Clark Williams <clrkwllms@kernel.org>
-> To: Steven Rostedt <rostedt@goodmis.org>
-> To: Russell King <linux@armlinux.org.uk>
-> To: Serge Semin <fancer.lancer@gmail.com>
-> To: Suraj Jaiswal <quic_jsuraj@quicinc.com>
-> Cc: Andrew Lunn <andrew@lunn.ch>
-> Cc: netdev@vger.kernel.org
-> Cc: linux-arm-msm@vger.kernel.org
-> Cc: linux-stm32@st-md-mailman.stormreply.com
-> Cc: linux-arm-kernel@lists.infradead.org
-> Cc: linux-rt-devel@lists.linux.dev
->
-> ---
-> Hongmei Xu (2):
->       net: stmmac: dwmac-qcom-ethqos: fix DMA reset timeout after safety error
->       net: stmmac: fix MAC safety IRQ storm before handler registration
->
->  .../ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c    |  15 +++
->  drivers/net/ethernet/stmicro/stmmac/dwmac5.c       |  39 +++++-
->  drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h     |  10 ++
->  .../net/ethernet/stmicro/stmmac/dwxgmac2_core.c    | 134 +++++++++++++++++----
->  drivers/net/ethernet/stmicro/stmmac/hwif.c         |   3 +
->  drivers/net/ethernet/stmicro/stmmac/stmmac.h       |   2 +
->  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  |  75 ++++++++----
->  include/linux/stmmac.h                             |  21 ++--
->  8 files changed, 241 insertions(+), 58 deletions(-)
-> ---
-> base-commit: 83b32e3aedf0b12c2f07f35819d3c227132c17a5
-> change-id: 20261202-safety_fix-3fb031b0f589
->
-> Best regards,
-> --
-> Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+From: huanglicheng <a2071264258@gmail.com>
 
-This series does not apply cleanly to the current net tree. As a result,
-the NIPA checks could not run. Please rebase onto the latest net and
-resend as v6.
+With multicast-to-unicast enabled, a bridge can maintain multiple port
+groups for the same multicast group and port, distinguished by source
+MAC address.
 
--- 
-pw-bot: cr
+The final loop in br_multicast_leave_group() only compares the port before
+shortening a port group's timer. Unlike the preceding loop, it does not
+use br_port_group_equal(). A Leave from one host can therefore shorten
+an unrelated host's timer to the last-member interval. Without another
+report, that unrelated host loses its membership prematurely.
+
+Use br_port_group_equal() in the final loop as well. This matches the
+leaving host when multicast-to-unicast is enabled and preserves the
+port-only match when it is disabled.
+
+This was investigated after multicast discovery failures were observed
+on a deployed access point. Packet-capture analysis and code inspection
+were assisted by a coding agent. A standalone network-namespace/veth
+reproducer on Ubuntu kernel 7.0.0-42-generic confirmed that two IGMPv2
+members with roughly 600 seconds remaining both fall to roughly two
+seconds after only the second member sends a Leave. Both records then
+expire. Fast leave was disabled; the bridge was its own querier.
+
+The same reproducer was then run in an isolated QEMU VM using Linux
+6.8.12 built from the locally available Ubuntu kernel source package.
+Before the fix both entries expired. After applying only this condition
+change and rebuilding with the same configuration, only A expired; B's
+timer retained its original lifetime (596.38 seconds at the final check).
+No kernel modifications or error injection were needed to reproduce the
+bug before applying the proposed fix. Kernel selftests were not run.
+
+The original multicast-to-unicast commit converted the earlier matching
+loops to br_port_group_equal(), but left this final loop port-only.
+
+Fixes: 6db6f0eae605 ("bridge: multicast to unicast")
+Signed-off-by: huanglicheng <a2071264258@gmail.com>
+---
+RFC: this one-line fix has been built and runtime-tested on Linux 6.8.12
+in QEMU, with the same configuration and reproducer before and after the
+change. Reproduction on the unmodified Ubuntu 7.0.0-42-generic kernel
+was also successful. Kernel selftests have not been run.
+
+The patch is based on the current net.git tree at
+c4d02c5edb1218ccb97c886b0ba2034689c677dc. It applies cleanly there.
+Runtime testing was performed on Linux 6.8.12 as described above, not on
+this current net.git revision.
+
+The reproduction uses one bridge with snooping, querier and
+multicast-to-unicast enabled on one veth port. Synthetic host B joins
+239.10.0.10 first, then host A joins. Only A sends an IGMPv2 Leave.
+B does not answer queries, so its timer should retain the original
+membership lifetime rather than be shortened by A's departure.
+
+Observed MDB timers:
+  before A leaves:       599.59, 599.79 seconds
+  0.2 s after A leaves:    1.79,   1.79 seconds
+  3.2 s after A leaves:  no remaining entries
+
+After the one-line fix (Linux 6.8.12 QEMU VM, same configuration):
+  before A leaves:       599.59, 599.79 seconds
+  0.2 s after A leaves:  599.38,   1.79 seconds
+  3.2 s after A leaves:  596.38 seconds (one remaining entry)
+
+Standalone reproducer (run as root; creates and removes an isolated
+network namespace):
+
+"""Send two synthetic IGMPv2 members through one isolated bridge port.
+
+Run with sudo. Creates and removes only a uniquely named network namespace.
+No production interface or network settings are changed.
+"""
+import os
+from pathlib import Path
+import socket
+import struct
+import subprocess
+import sys
+import time
+
+def run(*args):
+    return subprocess.check_output(args, text=True).strip()
+
+def checksum(data):
+    if len(data) % 2:
+        data += b"\0"
+    total = sum(struct.unpack("!%dH" % (len(data) // 2), data))
+    while total >> 16:
+        total = (total & 0xffff) + (total >> 16)
+    return (~total) & 0xffff
+
+def send(sock, mac, source, leave=False):
+    group = socket.inet_aton("239.10.0.10")
+    dest = socket.inet_aton("224.0.0.2") if leave else group
+    igmp = struct.pack("!BBH4s", 0x17 if leave else 0x16, 0, 0, group)
+    igmp = igmp[:2] + struct.pack("!H", checksum(igmp)) + igmp[4:]
+    ip = struct.pack("!BBHHHBBH4s4s", 0x46, 0, 32, 0, 0, 1, 2, 0,
+                     socket.inet_aton(source), dest) + bytes.fromhex("94040000")
+    ip = ip[:10] + struct.pack("!H", checksum(ip)) + ip[12:]
+    eth_dest = bytes.fromhex("01005e000002" if leave else "01005e0a000a")
+    sock.send(eth_dest + bytes.fromhex(mac.replace(":", "")) + b"\x08\x00" + ip + igmp)
+
+def child():
+    sock = socket.socket(socket.AF_PACKET, socket.SOCK_RAW, socket.htons(0x0800))
+    sock.bind(("tx", 0))
+
+    def snapshot(label):
+        print(label, run("bridge", "-s", "-d", "mdb", "show", "dev", "br0"),
+              sep="\n", flush=True)
+
+    # B is first on the per-group port list. A sends the Leave.
+    send(sock, "02:00:00:00:00:0b", "192.0.2.11")
+    time.sleep(0.2)
+    send(sock, "02:00:00:00:00:0a", "192.0.2.10")
+    time.sleep(0.2)
+    snapshot("BEFORE LEAVE (B then A joined)")
+    print("MDB JSON", run("bridge", "-j", "-s", "-d", "mdb", "show", "dev", "br0"), flush=True)
+    send(sock, "02:00:00:00:00:0a", "192.0.2.10", leave=True)
+    time.sleep(0.2)
+    snapshot("0.2 SECONDS AFTER A LEAVES")
+    time.sleep(3)
+    snapshot("3.2 SECONDS AFTER A LEAVES (B should remain)")
+
+def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "--child":
+        child()
+        return
+    if os.geteuid() != 0:
+        sys.exit("Run with sudo; only an isolated network namespace is modified.")
+    name = "m2u-leave-%d" % os.getpid()
+    run("ip", "netns", "add", name)
+    try:
+        def ns(*args):
+            return run("ip", "netns", "exec", name, *args)
+
+        ns("sysctl", "-qw", "net.ipv6.conf.all.disable_ipv6=1")
+        ns("sysctl", "-qw", "net.ipv6.conf.default.disable_ipv6=1")
+        ns("ip", "link", "add", "br0", "type", "bridge",
+           "mcast_snooping", "1", "mcast_querier", "1",
+           "mcast_membership_interval", "60000")
+        ns("ip", "addr", "add", "192.0.2.1/24", "dev", "br0")
+        ns("ip", "link", "add", "rx", "type", "veth", "peer", "name", "tx")
+        ns("ip", "link", "set", "dev", "rx", "master", "br0")
+        ns("bridge", "link", "set", "dev", "rx", "mcast_to_unicast", "on", "fastleave", "off")
+        for dev in ("lo", "br0", "rx", "tx"):
+            ns("ip", "link", "set", "dev", dev, "up")
+        print("KERNEL", run("uname", "-r"), flush=True)
+        print("BRIDGE", ns("ip", "-d", "link", "show", "br0"), flush=True)
+        print("PORT", ns("bridge", "-d", "link", "show", "dev", "rx"), flush=True)
+        subprocess.run(["ip", "netns", "exec", name, sys.executable,
+                        str(Path(__file__).resolve()), "--child"], check=True)
+    finally:
+        run("ip", "netns", "del", name)
+
+if __name__ == "__main__":
+    main()
+---
+ net/bridge/br_multicast.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/net/bridge/br_multicast.c b/net/bridge/br_multicast.c
+index ae4fa050b..3ea377643 100644
+--- a/net/bridge/br_multicast.c
++++ b/net/bridge/br_multicast.c
+@@ -3833,7 +3833,7 @@ br_multicast_leave_group(struct net_bridge_mcast *brmctx,
+ 	for (p = mlock_dereference(mp->ports, brmctx->br);
+ 	     p != NULL;
+ 	     p = mlock_dereference(p->next, brmctx->br)) {
+-		if (p->key.port != pmctx->port)
++		if (!br_port_group_equal(p, pmctx->port, src))
+ 			continue;
+ 
+ 		if (!hlist_unhashed(&p->mglist) &&
+
+---
+base-commit: c4d02c5edb1218ccb97c886b0ba2034689c677dc
+change-id: 20261217-bridge-m2u-leave-bbcab0c8e475
+
+Best regards,
+--  
+huanglicheng <a2071264258@gmail.com>
+
+
