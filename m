@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499748;
-	b=h2A/wnnuRBih+2GK+nGMq+kNp1mk1HiBvbNhUeQegn92jM4csxWDqQuC0K0RnLPZfSOg
-	 3tmPScAH0ymTwCcULd8R3uBjHYaFCtuCOTKEqzk+Zjgzq4BrEdffHPhZjPRw2nJyIanNr
-	 zcRIksxTEHQTY6xs3nSEWgz7Og6Y3AoO2AyahbY4JIi2ujmkflJndBmHIqJIYiS0kxRK+
-	 J+aWxFNtzgdIqEd3d0LjYZ453JRBTPznW3CnCUBXTsp8SCV6gDd7dlLAi0BuUP/pDZ7i+
-	 gytR3isACSTxDHGy6lYJBxP5dezwiykclAJcT9pCWcxemXokBeMPyehA0q+i+YiRKOQ==
+	t=1797499750;
+	b=XhipZUwA0r60pyagedIq1w1CVRHJIQITRgdYU8zflk6qXLRSuvVWhSpazJTwc+sKh8An
+	 H8+h6ddq/ZNH/6nwGl7sUUYp3DkA5hET647bUvBgQfrtYYr13dA5ZpjD8w+a1pxooXSNe
+	 BeI+8cg7n2JV4j/j4Ngf2bDhRslvtGcw/gFvqEUfNULiUxQVl2iRdVrH+4V/XlJOABpFE
+	 iQ1H7JxoQNBFHXbeRz+YTN9kG3yJeOOkH8ma3Wp4VNnA+lM+QNtC62LK3OYWxEcwZ7SqG
+	 x9IMuy30FEOIdtyflHcLC/h/6rRNu0PBKBRHJZ6JCStA8jSAIyeFrJLeYkO/m9m1u9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499748;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499750;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=sJBviM1aNV0FRmQA/blP3KweD7Z5YlEB3BeFuHH9nUg=;
-	b=qFDOkESLE4f4u/EctNRDXlb0Zp12LL7zWatF6352TAwKRAAjsW2Xj+VcffyBP6kJxMlB
-	 ACiX1wmK/XDjPxwcS9Isl0UdN+WCtSUCb7fTEGbpSjh7y/mV/+HadZZNiQROvSyzvG3Nq
-	 ujB3SF8uh19pfhN5LA908c8qguK92GYVf4Z+vsdqF6mJ6EZSn+T9TqLXzFYWrsdmjW7aO
-	 mYGmjjy10aaa7hdXhJUs9Z+zcGnB1C6++B5TX+/tucM0J1/Mp+DpAUbYa9HfQbgYTX1SJ
-	 KAcCkI7t8S9gTMfa1xzhoW8uuMXKjDdptx9Ygiul/oRG1TzXbMIvu/IZBLb8ZOZdMKw==
+	bh=O3tfh1Ghv51/6gVHR+QGcDRILmCsED2i/1ecxgPwJiE=;
+	b=asheUdOD/zX9yOXuWBWZ4QYRiCBp7eET/aY7E1UrKZ9pRmKuLM1SOJXeXEA8g/4f8xmz
+	 relPhG/iHnsbRuT/jYqFkwobcrCY6V5glPp4XfZHGGRbuOvyfoJBqQFaAHl4HeKHO166x
+	 Mur+AeLQYCpPb25THT1QimwjBFUs06tHU2bV06RiqblMGgKC7HmX17exNW5Oyj/3c0RZS
+	 e6usmwU1U/B9nSBCem/81cmun9BqXOcMCEyd9ngcSNPDEpGBN6VOXX8rxkDQqY1vawhAM
+	 Yc51E9BSFUx9XwWa6ISBICrBAcUGMatnwnmcWROh4FddSnwIIciuWShR2Cxbs2lL7Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G5DoZ1cA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAqRfL0S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47E2606A329;
-	Thu, 17 Dec 2026 09:29:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE2AF606A686;
+	Thu, 17 Dec 2026 09:29:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G5DoZ1cA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29D0E1F01565;
-	Thu, 17 Dec 2026 09:29:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAqRfL0S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 454FA1F01567;
+	Thu, 17 Dec 2026 09:29:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797499748;
-	bh=sJBviM1aNV0FRmQA/blP3KweD7Z5YlEB3BeFuHH9nUg=;
+	s=k20260515; t=1797499749;
+	bh=O3tfh1Ghv51/6gVHR+QGcDRILmCsED2i/1ecxgPwJiE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=G5DoZ1cAnUBmS5v5evmKJQ8PW7vjy5Viax/d8zFWDdjx0Y5tqwWEQYgF/uRoEenIE
-	 Z45+ZxZly4nTJIVfbKewb2uEMkx0TvVUfEdPxuooInv+0P70+l0PaZ5pPMBDCWagxq
-	 kBlvtPeh/uExmJ1fc1eMrDRHdZXigxD5KAY08BwQLpaNYw+yGDo2sAgeeq8qn6w9UY
-	 X3qKT6AYMCKmIOXD7+TKroz147NZUaveNETIMc9zSgFeaYlgfWnEg8HJpUUCO2BkjX
-	 VT7z0KQIntAwj08Ys+5vZTV/qarqlgnzLwkHT9+DKnmGUrZuiD6dBJbVZJAfDOjCKS
-	 GZg2QlE3ot9eA==
-Subject: Re: [net-next v3 1/7] net: z87: add the driver header
+	b=SAqRfL0Sx+h6WzA6InBxIQxG2oI3g0dVQeMx5Ud/3f9zGCLu1DW2CPS4M3DTa4LNH
+	 vrPhk7ztatTgxBdsHXk52/jdez9J0J3wWq25Nm23/D34mg+KnJa2q7JFvsUdgmL+oj
+	 07JrCJAqQ9EslcQ8C2It1S2LqPanIyfDRr4SW+wW+4nDjt1P93fYUUAblp5nhYrBzR
+	 CGRR+mpTS0FK+MPUMfbFE3gtQsKr/ofYT1mBKJGyEybMzehlua5FPN3fvbzYi8ESVj
+	 Y8U2WkLvEdO6/D0ztmm3Pk5BCtPH05hxdRc1+YHwRWNZWf4BbV264aQXeWTT02lWj3
+	 58w74MKy623/w==
+Subject: Re: [net-next v3 2/7] net: z87: add register and buffer descriptor
+ definitions
 From: netdev-bot+sashiko@kernel.org
 To: dev-josejavier.rodriguez@duagon.com
 Cc: netdev@vger.kernel.org, dev-Felipe.Jensen@duagon.com,
  andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, mohsin.bashr@gmail.com,
  linux-kernel@vger.kernel.org
-Date: Thu, 17 Dec 2026 09:29:07 +0000
-Message-ID: <179749974771.3147.17683619464708503299@kernel.org>
-In-Reply-To: <20261214152855.68066-2-dev-josejavier.rodriguez@duagon.com>
-References: <20261214152855.68066-2-dev-josejavier.rodriguez@duagon.com>
-X-sashiko-severity: Low
+Date: Thu, 17 Dec 2026 09:29:08 +0000
+Message-ID: <179749974882.3147.8078436140464072288@kernel.org>
+In-Reply-To: <20261214152855.68066-3-dev-josejavier.rodriguez@duagon.com>
+References: <20261214152855.68066-3-dev-josejavier.rodriguez@duagon.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,268 +65,141 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-- [Low] The comments in drivers/net/ethernet/men/z87/men_z87_main.h give
-  the wrong location for the buffer descriptors.
-- [Low] In drivers/net/ethernet/men/z87/men_z87_main.h, the base
-  addresses are typed as plain integers.
-- [Low] The comment above the main private structure in
-  drivers/net/ethernet/men/z87/men_z87_main.h (line 79) names it…
-- [Low] net: z87: unnecessary raw_spinlock_t for np->lock hurts
-  PREEMPT_RT latency
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] OETH_MODER_BRO (MODER bit 3) in
+  drivers/net/ethernet/men/z87/men_z87_regs.h is commented "Broadcast…
+- [Low] The register map in men_z87_regs.h repeats the OpenCores 10/100
+  ethmac layout that drivers/net/ethernet/ethoc.c already drives.
+- [Low] This patch adds Z087_REG_BDSTART (0x5c, "Startaddr of TxRx BDs").
 
 --
 
-net: z87: add the driver header
+net: z87: add register and buffer descriptor definitions
 
-This commit adds men_z87_main.h, the shared header for the MEN Z087
-ethernet driver. It defines the buffer descriptor structures, the I2C and
-PHY helper structures, and struct z87_private. The source files later in
-the series use these definitions.
+This commit adds men_z87_regs.h. The header defines the Z87 register
+offsets, the MODER, interrupt and MII register bits, and the TX/RX buffer
+descriptor status bits that the rest of the series uses.
 
-> diff --git a/drivers/net/ethernet/men/z87/men_z87_main.h b/drivers/net/ethernet/men/z87/men_z87_main.h
+> diff --git a/drivers/net/ethernet/men/z87/men_z87_regs.h b/drivers/net/ethernet/men/z87/men_z87_regs.h
 > new file mode 100644
-> index 0000000000000..d4c859a2a5ac6
+> index 0000000000000..8f5b50c2ef0a1
 > --- /dev/null
-> +++ b/drivers/net/ethernet/men/z87/men_z87_main.h
-> @@ -0,0 +1,108 @@
+> +++ b/drivers/net/ethernet/men/z87/men_z87_regs.h
+> @@ -0,0 +1,94 @@
 
 [ ... ]
 
-> +/* BDDEF Buffer Descriptor defines
-> + * Buffer Descriptor defines. ETH MAC can maintain up to 128 BDs in total.
-> + * (0x80) BD location = base + 0x400 - base + 0x7ff ( =0x400 )
-> + */
-
-[ ... ]
-
-> +/*
-> + * TX/RX Buffer Descriptors
-> + * located between z87_base+0x400 and z87_base+0x800
-> + */
-> +struct z87_bd {
-> +	void *addr;		/* pointer to buffer (cpu addr) */
-> +	dma_addr_t dma;		/* dma handle from dma_map_single or dma_alloc_coherent */
-> +	struct sk_buff *skb;	/* pointer to skb for this BD */
-> +};
+> +/* Z087_REGISTERS */
+> +#define Z087_REG_MODER		0x00	        /* Mode control */
+> +#define Z087_REG_INT_SRC	0x04	        /* IRQ source */
+> +#define Z087_REG_INT_MASK	0x08	        /* IRQ Masking */
 
 [Severity: Low]
-Are these location comments accurate? Three comments put the descriptors
-in the device register window: the BDDEF comment, the comment above
-struct z87_bd, and the comment above struct z87_desc ("They are located
-between z87_base+0x400 and z87_base+0x800.").
+This isn't a bug, but the registers from Z087_REG_MODER through
+Z087_REG_TXCTRL appear to repeat the OpenCores 10/100 ethmac layout. That
+layout is already handled by drivers/net/ethernet/ethoc.c:
 
-Later in the series, the probe path in men_z87_main.c allocates the
-descriptor table in host memory:
+drivers/net/ethernet/ethoc.c:
+#define	MODER		0x00
+#define	INT_SOURCE	0x04
+#define	INT_MASK	0x08
+...
 
-	mem_virt_dma = dma_alloc_coherent(mdev->dma_dev,
-					  Z087_BD_AREA_SIZE, &mem_hw_dma, GFP_KERNEL);
+The two maps match exactly over 0x00-0x50, from PACKETLEN at 0x18 to
+TXCTRL at 0x50. The MODER, INT_SOURCE, MIICOMMAND, MIISTATUS and TX/RX BD
+status bit positions are identical too. The OETH_ prefix comes from the
+OpenCores open_eth.h.
 
-z87_chipset_init() then gives the core the table's DMA address:
+Neither this commit message nor the rest of the series mentions ethoc.
 
+Could the series explain why a separate driver is needed instead of
+extending ethoc with the MEN-specific parts? Those parts are BDSTART for
+descriptors in host DMA memory, the RX/TXEMPTY bitmaps, RXBDSTAT, SMBCTRL,
+COREREV, the error counters, and MODER bits 17-19.
+
+Keeping a separate copy of these definitions may also be how the
+OETH_MODER_BRO polarity question below came about.
+
+[ ... ]
+
+> +#define Z087_REG_TXCTRL		0x50	        /* TX control */
+> +#define Z087_REG_BDSTART	0x5c	        /* Startaddr of TxRx BDs */
+
+[Severity: Low]
+Later in the series, the driver loads this register with the DMA handle
+of a descriptor table that dma_alloc_coherent() allocates in host RAM:
+
+drivers/net/ethernet/men/z87/men_z87_main.c:
 	z87_write32(dev, Z087_REG_BDSTART, np->bd_hw);
 
-This matches the "BDs in RAM" comments on bd_base and bd_hw in struct
-z87_private. It does not match the three base+0x400 comments.
+The comments that "net: z87: add the driver header" adds to
+men_z87_main.h describe a fixed MMIO window instead:
 
-Also, struct z87_bd only holds driver bookkeeping: a CPU pointer, a
-dma_addr_t and an skb pointer. It never lives at a device offset, whatever
-the memory model is.
+drivers/net/ethernet/men/z87/men_z87_main.h:
+ * (0x80) BD location = base + 0x400 - base + 0x7ff ( =0x400 )
 
-Could these comments be changed to describe the coherent host memory
-layout?
+Both struct z87_bd and struct z87_desc are also described as "located
+between z87_base+0x400 and z87_base+0x800". That is the ethoc on-chip BD
+window.
 
-> +
-> +/*
-> + * z87_i2c: structure for i2c core
-> + */
-> +struct z87_i2c {
-> +	unsigned long base_addr;
-
-[Severity: Low]
-This isn't a bug, but should base_addr be a void __iomem * rather than an
-unsigned long? It holds an ioremap cookie. men_z87_main.c stores
-(unsigned long)devm_ioremap(...) and passes it down to z87_i2c_alloc().
-
-Because of the integer type, every register access needs a cast. For
-example, z87_mmio_read32() in men_z87_hw.h does:
-
-	return readl((void __iomem *)(base + reg));
-
-Storing the cookie as an integer also hides it from sparse's __iomem
-address space checking.
-
-bd_base in struct z87_private has the same problem. It holds the coherent
-descriptor area from dma_alloc_coherent() but is declared as unsigned
-long. In men_z87_main.c it gets cast to (struct z87_desc *), (void *) and
-(char *) wherever it is used.
-
-Would struct z87_desc * (or void *) be a better type for it?
-
-> +	struct i2c_adapter adapter;
-> +	struct i2c_algo_bit_data algo_bit;
-> +	unsigned int i2c_bug;
-> +};
+Are the men_z87_main.h comments stale? They are still there at the end
+of the series. They contradict BDSTART and the DMA-allocated BD table,
+and a reader could take them to mean the BDs are MMIO.
 
 [ ... ]
 
-> +/*
-> + * z087_private: main data struct for the driver
-> + */
-> +struct z87_private {
+> +/* MODER Register bits description */
+> +#define OETH_MODER_RXEN		BIT(0)		/* Receive Enable */
+> +#define OETH_MODER_TXEN		BIT(1)		/* Transmit Enable */
+> +#define OETH_MODER_BRO		BIT(3)		/* Broadcast Enable*/
 
-[Severity: Low]
-This isn't a bug, but the comment says z087_private while the structure
-is struct z87_private.
+[Severity: Medium]
+Is the polarity in this comment correct? The rest of this header matches
+the OpenCores ethmac. On that core, setting MODER bit 3 with PRO clear
+makes the MAC reject broadcast frames.
 
-[ ... ]
+The in-tree driver for the same IP treats the bit that way:
 
-> @@ -0,0 +1,108 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +/* men_z87_main.h: MEN Z087 ethernet driver.
-> + *
-> + * Copyright (c) 2026 duagon Germany GmbH
-> + *
-> + * See MAINTAINERS file for support contact information.
-> + */
-> +
-> +#ifndef _MEN_Z87_MAIN_
-> +#define _MEN_Z87_MAIN_
-> +
-> +#include <linux/netdevice.h>
-> +#include <linux/etherdevice.h>
-> +#include <linux/ethtool.h>
-> +#include <linux/skbuff.h>
-> +#include <linux/mii.h>
-> +#include <linux/phy.h>
-> +#include <linux/phylink.h>
-> +#include <linux/i2c.h>
-> +#include <linux/bits.h>
-> +#include <linux/bitops.h>
-> +#include <linux/i2c-algo-bit.h>
-> +
-> +/* BDDEF Buffer Descriptor defines
-> + * Buffer Descriptor defines. ETH MAC can maintain up to 128 BDs in total.
-> + * (0x80) BD location = base + 0x400 - base + 0x7ff ( =0x400 )
-> + */
-> +#define Z087_TBD_NUM		0x40		/* default number of TBDs */
-> +#define Z087_RBD_NUM		0x40		/* Z087_TBD_NUM make both equal	*/
-> +
-> +enum z87_state {
-> +	__Z87_DOWN,	/* block TX and NAPI IRQ rearming while down */
-> +	__Z87_HW_DEAD,	/* core failed to idle, DMA buffers retained */
-> +};
-> +
-> +/*
-> + * TX/RX Buffer Descriptors
-> + * located between z87_base+0x400 and z87_base+0x800
-> + */
-> +struct z87_bd {
-> +	void *addr;		/* pointer to buffer (cpu addr) */
-> +	dma_addr_t dma;		/* dma handle from dma_map_single or dma_alloc_coherent */
-> +	struct sk_buff *skb;	/* pointer to skb for this BD */
-> +};
-> +
-> +/*
-> + * z87_i2c: structure for i2c core
-> + */
-> +struct z87_i2c {
-> +	unsigned long base_addr;
-> +	struct i2c_adapter adapter;
-> +	struct i2c_algo_bit_data algo_bit;
-> +	unsigned int i2c_bug;
-> +};
-> +
-> +/*
-> + * z87_desc: structure for a single buffer descriptor used by the hardware.
-> + * They are located between z87_base+0x400 and z87_base+0x800.
-> + * This structure represents a single buffer descriptor used by the Z87 hardware.
-> + * It contains the flags and the address of the buffer associated with this descriptor.
-> + * It is used by the driver to manage the transmission and reception of network packets.
-> + */
-> +struct z87_desc {
-> +	__le32 flags;	/* flags for the buffer descriptor */
-> +	__le32 addr;	/* address of the buffer */
-> +};
-> +
-> +#define Z087_BD_AREA_SIZE	((Z087_TBD_NUM + Z087_RBD_NUM) * sizeof(struct z87_desc))
-> +
-> +struct z87_phy {
-> +	struct mii_bus *mdiobus;
-> +	struct phy_device *phydev;
-> +	struct phylink *phylink;
-> +	struct phylink_config phylink_config;
-> +	bool hf_supported;		/* half/full duplex capability */
-> +};
-> +
-> +/*
-> + * z087_private: main data struct for the driver
-> + */
-> +struct z87_private {
-> +	u32 cur_rx;				/* current position of the Rx Bd */
-> +	u32 cur_tx;				/* next Tx BD to be filled */
-> +	u32 dty_tx;				/* oldest dirty Tx BD */
-> +	unsigned long bd_base;			/* start address of BDs in RAM */
-> +	dma_addr_t bd_hw;			/* DMA address of BDs in RAM */
-> +	u32 features;				/* feature flags for the driver */
-> +	struct work_struct reset_task;		/* process context resetting (ndo_tx_timeout) */
-> +	struct z87_bd tx_bd[Z087_TBD_NUM];	/* Tx Buffer Descriptor address */
-> +	struct z87_bd rx_bd[Z087_RBD_NUM];	/* Rx Buffer Descriptor address */
-> +	struct z87_desc *tx_desc;		/* pointer to Tx descriptors */
-> +	struct z87_desc *rx_desc;		/* pointer to Rx descriptors */
-> +	raw_spinlock_t lock;			/* main lock, taken in hardirq */
-> +	spinlock_t tx_lock;			/* lock for TX */
-> +	struct device *dma_dev;			/* the device we belong to */
-> +	struct device *parent;			/* parent device */
-> +	struct z87_phy phy;			/* PHY device information */
-> +	u32 msg_enable;				/* debug message level */
-> +	struct napi_struct napi;		/* NAPI struct */
-> +	struct net_device *dev;			/* net device */
-> +	struct z87_i2c *i2c;			/* i2c private data */
-> +	struct resource *mem;			/* memory resource */
-> +	unsigned long state;
-> +};
-> +
-> +extern const struct ethtool_ops men_z87_ethtool_ops;
-> +
-> +#endif /* _MEN_Z87_MAIN_ */
+drivers/net/ethernet/ethoc.c:ethoc_set_multicast_list() {
+    ...
+	/* receive broadcast frames if requested */
+	if (dev->flags & IFF_BROADCAST)
+		mode &= ~MODER_BRO;
+	else
+		mode |=  MODER_BRO;
+    ...
+}
 
-[Severity: Low]
-Does np->lock need to be a raw_spinlock_t? The comment says it is
-taken in hardirq. But later in the series, z87_open() registers
-z87_irq() with request_irq() using IRQF_SHARED and without
-IRQF_NO_THREAD.
+Later in the series, the Z87 probe path follows this header's comment and
+always sets the bit:
 
-On non-RT kernels a plain spinlock_t already spins and is fine in
-hardirq context. On PREEMPT_RT the handler is force-threaded, so
-z87_irq() does not run in hardirq context there either.
+drivers/net/ethernet/men/z87/men_z87_main.c:
+	np->features = OETH_MODER_IFG | OETH_MODER_EXDFREN | OETH_MODER_CRCEN |
+		       OETH_MODER_BRO | OETH_MODER_PAD | OETH_MODER_RECSMALL;
 
-The raw lock has a cost on PREEMPT_RT. z87_set_rx_mode() holds
-raw_spin_lock_irqsave(&np->lock, flags) across z87_hash_table_setup().
-That function walks dev->mc.list with netdev_for_each_mc_addr() and
-computes ether_crc() for every entry. Hard interrupts stay disabled
-for a time that grows with the multicast list.
-Documentation/locking/locktypes.rst says raw spinlocks should not be
-used for that kind of section.
+The open path writes this value to MODER via
+z87_set_mode_flags(dev, np->features). The rx-mode handler never clears
+the bit and never checks IFF_BROADCAST.
 
-There is also a problem once the handler is threaded. z87_irq() takes
-raw_spin_lock(&np->lock) with hard interrupts enabled, so it can be
-interrupted while holding the lock. The other users, such as
-z87_poll(), z87_hw_start(), z87_hw_stop(), z87_core_reset(),
-z87_chipset_init() and z87_mac_link_up(), take the lock with
-raw_spin_lock_irqsave(). They then spin with interrupts off for as
-long as that unrelated interrupt runs.
+If Z87 keeps the OpenCores meaning of this bit, won't the interface drop
+every incoming broadcast frame unless it is in promiscuous mode? That
+would include ARP requests from peers and broadcast DHCP offers and acks.
 
-None of the np->lock sections in the series nest a sleeping lock, so
-this does not break anything today. Could np->lock be a regular
-spinlock_t instead? It may also be worth computing the hash values in
-z87_hash_table_setup() before taking the lock, so only the register
-writes happen under it.
+Outgoing traffic would still seem to work, because peers learn the MAC
+from the host's own ARP request and reply unicast.
+
+If MEN inverted this bit in Z87, could the comment say so? As written, it
+contradicts the IP core this header is based on.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214152855.68066-1-dev-josejavier.rodriguez%40duagon.com
