@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797514136;
-	b=QuOx1WZlU25+4vx5KHKSJ4cnTOb4TgD6r783Oa4yioAnlFi+lP7Y71PrmAuV70lFh7RQ
-	 Lnc7ckC0WFoJLzvuhp4vAJRijgo6w+KmxXqJ8HFSpTB7821oM7fsen1RC4c/BFAk9UHA0
-	 jKwLTMMJnLqKhVNedwBcFzdBXxwv4BS3HUTiwUwVRyzOdBl/4F9W2RPJSdO8yOn+eO770
-	 3oSHTsBS4Ygme2RV0ludBLwWfxREaw43zCYBpMu84xa8/MGM0kt4+Cxu+hS/3K2kAko97
-	 fX2Yl4+pjJBHlGrdMEHgekHI4Fij6xoQ5JH+GnWIEaUbxPl23fGnuY109xe2EXijpgA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514136;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=AWyyyeac2uzhaYJaUqqVK7ctmxDyZ485QhJ8ZUYBTzI=;
-	b=OwtOAioOJ86eOAZXoRCOxLxQKqXYrLUOiTa2+qhl+1OXlIzQ5HJJsvenKV470VntZsSb
-	 zf+P1g7p9lmNHhKk16RmHMRjUHNGYXrg/6h2AmSwOcOin7OH6plLzw7qQAJq6UJ2JZLIj
-	 UFD2pUL5ptPxwGLoh+su1K7vbvtPafU8/Bjj23IBqZDd8sK0ObZdJEIsCV2QYV9vwoXGO
-	 +5pjFFph3PmchMRVO+DWbktcHizy+Uc/yUBozkfwkhzRJDbYl+LkdyUOrznLDXQ7jyCm1
-	 v3CU00PJWwU33mXJvyJ9qNI0n3IszPJuoO/xFpT2EgAutdnMO9h6LcydiVe/6gk887g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYc+knT6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797514190;
+	b=UEQLaxhnNftrW3NvW9zTjGrYLw9BAHEtFhnQX3QD6Oa8J0YoTGGx/FtbZsK3GeXgUD+K
+	 UJoyKvOoRwf/1IoAveVaFs8hA2qKAfhIGgRSSC0hvxKNv4TjjC2h6tEPWF5hMT3MxyH8e
+	 wHZ9mzn96hNHbHCqsTBN4feb1+A6SPqXTb7uvG7H+TeGJOntvOJMstZ9E5inUBJrkqc04
+	 KJoZiYGcAlCIwVLA1n6lCLNKVd29oeg8UD5tTI95ysEt0Dr7Suz/G4fksLRknBbQ5IWEt
+	 XxLP/9pOtt8yQjcApZZpSQel+fVorqBord9Cjyr0DoWJkJuuOwomhQC/3Qwgdbkhc1Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514190;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=2qPsKgKAEvqiJLWEz8eNXVLwYGtGVxTG85FHBjNt5Tw=;
+	b=Y7K5+AZ9hX6zXcaDdHyqhpLB+HtoWwXmt4XWfJNTbOATF0GNEpzODp2vl/3pDin/JWKA
+	 WD2KcNjyypKTqt9Hv0Qw9HSNpBEdpMwzHud3WWfb4a67pJqLfKMVbdIW1ATG7CbCIDf/m
+	 OhYngMGD5joq+AX6ZzmZe10Qe2mYMezvWSifXd/OhSMM75KBvols43zs+WlFL2LyURd8j
+	 n7YWParR9JG73geM+EpeMxXXcbHniYtGqmBwDOwYvEbddg4CZV5dG/2E6lq2AprXJ/DG6
+	 xgRQdE17TrxeNdQmXxli4uSSVH1Sq0EwvqEIJqqpo79ZCNkC08MRh8vHGwVh7I3XIwg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FOq/X+8d";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E973606A68F;
-	Thu, 17 Dec 2026 13:28:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 914DE606A31D;
+	Thu, 17 Dec 2026 13:29:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYc+knT6
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797514136;
-	b=WbcaoBq3qnpMhKAY3ieCLMtRtOhtgvwn59ot5ASSOFnDEbV4NOLYFO61vMRoXruE7cfW
-	 Ih4ZsTUn1zrseLM3GzWH2Co2Lt//0ddS2IHKn5wDeH8JDOLKAERUVPPnzkxm+5ltcXV98
-	 xLQPl/HKmPKALVaJEGoMsN9XItwXxA3t3EF/2KB68btcW8phh0CPd6BkEJ+TFnjFvPgwQ
-	 HSykzATRjv+SP5s2FzR/OP+IgHMLT8UNRiNOHaXMLpaUlrRsrqN41JGn0ZWXEbC5BCbID
-	 TTMYaiEQ7BDndX1TrXNHpaaW3zr6di0Bwh7YXgChT47ArkwcaPXHvfZ9Ik9G6Tfy5Ig==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797514136;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=AWyyyeac2uzhaYJaUqqVK7ctmxDyZ485QhJ8ZUYBTzI=;
-	b=devDkAbpElAqIhYsv9CnYrKIwDIFQYZkWFSC3UtVbsTYB9DMb5oEj34s8IE0vmrquDbL
-	 vtN3livehl+pvrzPRslliAYIK5lJN+FS54SdqrefWkyXIolF2Wb8zwLFTaukTUTmyKFZF
-	 9m5yk7KWgokql/AeV5/4hBSYw2Cz9vqYySfjCwXJzkUWDsDIcl8PVRWrokrXh1n3UGJGr
-	 aLl4iL+49VnraTMms6IpHB1CjZmmt9lQmTb0pYNtR7YCF7t9WHg+72iyLvQohCsyVjnYy
-	 vNh5LW7wT7Tt3Q/d0U0at2OLGlfcm3uupqJsMWkEsU2FLkqezmJXyNXIqhX42DPKXGA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A24DB1F01566;
-	Thu, 17 Dec 2026 13:28:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FOq/X+8d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7F3D1F00936;
+	Thu, 17 Dec 2026 13:29:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514136;
-	bh=AWyyyeac2uzhaYJaUqqVK7ctmxDyZ485QhJ8ZUYBTzI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=EYc+knT60cUW77KCnp14opoM2O4BwVQy8Hd2vceUjah5fSZQktRZlRaxOO2gzWK+s
-	 YF1MSBBuNehtRaTdbHlrr36KrNq+utOVGZ61GYDQLtMNoOBRCEBCx4q+/QuI/ndCwb
-	 sXF6skjrEdCVXMMQMcN8nU7siGrTLSH7feMzTKEQDj2ujGW4UPsgycsesC3DCbAFec
-	 +ikmBf0VR40z5mkXQaWQyAMJUTKQyFH7uTSTpqFhs+c2QwQHTtZ1nIVmIrUy3ljSUo
-	 na1Tz+BAjN9qUhxZ8yuZnQJYE9O5iEp+MI+omipk2d13jxNuLyaF8Usjay2tbwpEeW
-	 6gScI9xjt23xg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2D08D54CAB;
-	Thu, 17 Dec 2026 13:28:54 +0000 (UTC)
-From: Martin Belanger via B4 Relay <devnull+martin.nvme.dev.gmail.com@kernel.org>
-Date: Thu, 17 Dec 2026 08:28:26 -0500
-Subject: [PATCH RFC net-next v3 2/4] tls: let an in-kernel handler perform
- KeyUpdate
+	s=k20260515; t=1797514190;
+	bh=2qPsKgKAEvqiJLWEz8eNXVLwYGtGVxTG85FHBjNt5Tw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=FOq/X+8dhuzj/gBJulijY2J7Og2nS4V/U+RkEeyNmwBIVeOTVKsALFpLTUnzSHgs/
+	 sTV4RzpeCZcq4xHTjh4foF9KzVJPPjkd96AN1sUEDnSS5Fr022LnYtO4uc4hwJLECn
+	 O7jpApkHGtb0Vy7AJp62BmCKQru9M7MAwo2Wzv6oElrFaQtaXg2IO/AOve4jJECJ2O
+	 htxYwUufwxtWkS1/a8HXFTT1hA7Ii5Lo8nV1QIR/x+gumN7UlcMZIYGLpdvCocLfLJ
+	 w28ptXkeZIvRjJgCC2jWkbdtRRjGK53vKM8Ks45bWZJFY5wWBpd6/MsrMztrIdEKze
+	 TTJXTixNZyxfg==
+Subject:
+ Re: [PATCH net v2] net: amd-xgbe: clear skb after freeing on RX error path
+From: netdev-bot+sashiko@kernel.org
+To: zihengw03@163.com
+Cc: Raju.Rangoju@amd.com, PrashanthKumar.K.R@amd.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Thu, 17 Dec 2026 13:29:49 +0000
+Message-ID: <179751418950.3147.12388514332602945369@kernel.org>
+In-Reply-To: <20261214132926.228160-1-zihengw03@163.com>
+References: <20261214132926.228160-1-zihengw03@163.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,371 +63,251 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-keyupdate-handshake-rfc-v3-2-e45efc101fde@gmail.com>
-References: <20261217-keyupdate-handshake-rfc-v3-0-e45efc101fde@gmail.com>
-In-Reply-To: <20261217-keyupdate-handshake-rfc-v3-0-e45efc101fde@gmail.com>
-To: Sabrina Dubroca <sd@queasysnail.net>, 
- John Fastabend <john.fastabend@gmail.com>, Jakub Kicinski <kuba@kernel.org>, 
- Chuck Lever <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: Willem de Bruijn <willemb@google.com>, 
- Donald Hunter <donald.hunter@gmail.com>, 
- =?utf-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>, 
- Hannes Reinecke <hare@kernel.org>, 
- =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>, 
- Eric Biggers <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
- Ard Biesheuvel <ardb@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
- Alistair Francis <alistair.francis@wdc.com>, 
- David Laight <david.laight.linux@gmail.com>, 
- Martin Belanger <martin.nvme.dev@gmail.com>, netdev@vger.kernel.org, 
- kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org, 
- linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Martin Belanger <martin.belanger@dell.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797514132; l=11640;
- i=martin.nvme.dev@gmail.com; s=20261014; h=from:subject:message-id;
- bh=lZJFsNxjnA5yPOqek+ub9P8LKZd6ZvZsCVjEL7rwJ6M=;
- b=xrUALfZKO4RejJBaSaE1sqKgMX68JiAUbU/tlGSEWytPnoPID7LZ94AvddV0Zgtltas9WlAxB
- QE9obwWxPFoAhtxkoN4MIgrOoofnHs5/gT+eb76vyilZpS6Hc0LV87k
-X-Developer-Key: i=martin.nvme.dev@gmail.com; a=ed25519;
- pk=4K+XXetGK35w2LzRRddd/bbHawZU222BN+YZRuSpN+k=
-X-Endpoint-Received: by B4 Relay for martin.nvme.dev@gmail.com/20261014
- with auth_id=1176
-X-Original-From: Martin Belanger <martin.nvme.dev@gmail.com>
-Reply-To: martin.nvme.dev@gmail.com
 
-From: Martin Belanger <martin.belanger@dell.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-After a handshake through net/handshake, a kernel consumer owns the
-socket. A KeyUpdate from the peer then stops the connection: no user
-space reads the record or installs the next key.
+Critical: 0 · High: 0 · Medium: 1 (3) · Low: 1
 
-Add struct tls_handshake_ops for an in-kernel handler. kTLS calls
-rx_record() for each received handshake record. It calls tx_record()
-before a data record, when the TX key has protected as many records as
-the handler allows. The handler does the whole rekey in these calls. For
-that, kTLS passes it two functions: one sends a KeyUpdate and installs
-the next TX key, the other installs the next RX key. Both run under the
-locks kTLS already holds, so no other record can get between the
-KeyUpdate and the new key. They are function pointers because the
-handler in net/handshake is built in, and TLS can be a module.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-A KeyUpdate the handler consumes does not reach the reader. It does not
-count as an empty record. The handler limits how many it accepts.
+- [Medium] net: amd-xgbe: xgbe_rx_poll() fails to drain context desc on
+  packet->errors
+- [Low] The commit message body, above the `---` line, says: "v1 was
+  reproduced with KASAN in QEMU; v2 drops the extra state-save guard…
 
-The handler stays attached until the socket is closed. Meanwhile TLS_TX
-and TLS_RX fail with -EBUSY: a key set from user space would not match
-the secrets of the handler, and sending a KeyUpdate can release the
-socket lock.
+Pre-existing issues:
+- [Medium] The same double free this patch fixes in amd-xgbe is still
+  present in the derived driver drivers/net/ethernet/synopsys/dwc-…
+- [Medium] In xgbe_rx_poll() (drivers/net/ethernet/amd/xgbe/xgbe-drv.c),
+  a frame whose last descriptor has a frame error (packet->errors set by…
+- [Medium] A partly assembled RX skb that xgbe_rx_poll() parks in
+  rdata->state.skb across NAPI polls is never freed at teardown.
 
-tls_finish_key_update() now does nothing when no KeyUpdate is pending.
-The in-kernel rekey installs the key while the KeyUpdate record is still
-queued, and must not wake up readers for it. User space that sets TLS_RX
-without a pending KeyUpdate does not get this wake-up either.
+--
 
-Signed-off-by: Martin Belanger <martin.belanger@dell.com>
----
- include/net/tls.h  |  54 +++++++++++++++++++++++++++
- net/tls/tls_main.c |  11 +++++-
- net/tls/tls_sw.c   | 108 ++++++++++++++++++++++++++++++++++++++++++++++++++++-
- 3 files changed, 170 insertions(+), 3 deletions(-)
+net: amd-xgbe: clear skb after freeing on RX error path
 
-diff --git a/include/net/tls.h b/include/net/tls.h
-index 0b001b8ab1c3..cf95602b2096 100644
---- a/include/net/tls.h
-+++ b/include/net/tls.h
-@@ -225,6 +225,58 @@ struct tls_prot_info {
- 	u16 tail_size;
- };
- 
-+/**
-+ * struct tls_rekey_ops - what kTLS does for a handshake handler
-+ * @send_key_update: send @msg, a KeyUpdate record, with the current TX key
-+ *	and then install @next. If the record could not be encrypted, e.g.
-+ *	-EAGAIN, the current key stays in use and the handler can try again
-+ *	at the next tx_record() call. Any later error ends the connection.
-+ *	Only for use in tx_record().
-+ * @install_rx_key: install @next for the records after the current one.
-+ *	Only for use in rx_record().
-+ */
-+struct tls_rekey_ops {
-+	int (*send_key_update)(struct sock *sk, struct msghdr *msg,
-+			       size_t size, struct tls_crypto_info *next);
-+	int (*install_rx_key)(struct sock *sk, struct tls_crypto_info *next);
-+};
-+
-+/**
-+ * struct tls_handshake_ops - in-kernel handler of post-handshake messages
-+ * @rx_record: handle a received handshake record. Return 1 if the handler
-+ *	consumed it, 0 to pass it to the reader, or a negative errno to end
-+ *	the connection.
-+ * @tx_record: the TX key reached the @tx_limit of the handler: send a
-+ *	KeyUpdate and install the next key. @flags are the flags of the
-+ *	current send. Return 0 to go on with the data, or a negative errno.
-+ * @release: free @priv, when the socket is closed.
-+ *
-+ * All calls are made with the socket locked, tx_record() also with
-+ * tx_lock held.
-+ */
-+struct tls_handshake_ops {
-+	int (*rx_record)(struct sock *sk, void *priv, struct sk_buff *skb,
-+			 const struct tls_rekey_ops *rekey);
-+	int (*tx_record)(struct sock *sk, void *priv, int flags,
-+			 const struct tls_rekey_ops *rekey);
-+	void (*release)(void *priv);
-+};
-+
-+/**
-+ * struct tls_handshake_handler - the in-kernel handshake handler of a socket
-+ * @ops: the handler, NULL if none is attached
-+ * @priv: private data of the handler
-+ * @tx_limit: call tx_record() before the next data record once the TX key
-+ *	has protected this many records. 0: before the next data record.
-+ *
-+ * Protected by the socket lock.
-+ */
-+struct tls_handshake_handler {
-+	const struct tls_handshake_ops *ops;
-+	void *priv;
-+	u64 tx_limit;
-+};
-+
- struct tls_context {
- 	/* read-only cache line */
- 	struct tls_prot_info prot_info;
-@@ -267,6 +319,8 @@ struct tls_context {
- 	union tls_crypto_context crypto_send;
- 	union tls_crypto_context crypto_recv;
- 
-+	struct tls_handshake_handler handshake;
-+
- 	struct list_head list;
- 	refcount_t refcount;
- 	struct rcu_head rcu;
-diff --git a/net/tls/tls_main.c b/net/tls/tls_main.c
-index 7b117caf7602..5b6e42da76e4 100644
---- a/net/tls/tls_main.c
-+++ b/net/tls/tls_main.c
-@@ -356,6 +356,11 @@ static void tls_sk_proto_cleanup(struct sock *sk,
- 		tls_device_offload_cleanup_rx(sk);
- 		TLS_DEC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXDEVICE);
- 	}
-+
-+	if (ctx->handshake.ops) {
-+		ctx->handshake.ops->release(ctx->handshake.priv);
-+		memset(&ctx->handshake, 0, sizeof(ctx->handshake));
-+	}
- }
- 
- static void tls_sk_proto_close(struct sock *sk, long timeout)
-@@ -715,9 +720,11 @@ static int do_tls_setsockopt_conf(struct sock *sk, sockptr_t optval,
- 
- 	if (TLS_CRYPTO_INFO_READY(crypto_info)) {
- 		/* Currently we only support setting crypto info more
--		 * than one time for TLS 1.3
-+		 * than one time for TLS 1.3. An in-kernel handshake
-+		 * handler owns the keys of its socket.
- 		 */
--		if (crypto_info->version != TLS_1_3_VERSION) {
-+		if (crypto_info->version != TLS_1_3_VERSION ||
-+		    ctx->handshake.ops) {
- 			TLS_INC_STATS(sock_net(sk), tx ? LINUX_MIB_TLSTXREKEYERROR
- 						       : LINUX_MIB_TLSRXREKEYERROR);
- 			return -EBUSY;
-diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
-index a1c31398d763..26fcce32b17f 100644
---- a/net/tls/tls_sw.c
-+++ b/net/tls/tls_sw.c
-@@ -40,6 +40,7 @@
- #include <linux/module.h>
- #include <linux/kernel.h>
- #include <linux/splice.h>
-+#include <linux/unaligned.h>
- #include <crypto/aead.h>
- 
- #include <net/strparser.h>
-@@ -785,6 +786,9 @@ static int tls_sw_sendmsg_splice(struct sock *sk, struct msghdr *msg,
- 	return 0;
- }
- 
-+/* Passed to the in-kernel handshake handler */
-+static const struct tls_rekey_ops tls_sw_rekey_ops;
-+
- static int tls_sw_sendmsg_locked(struct sock *sk, struct msghdr *msg,
- 				 size_t size)
- {
-@@ -827,6 +831,25 @@ static int tls_sw_sendmsg_locked(struct sock *sk, struct msghdr *msg,
- 			goto send_end;
- 		}
- 
-+		/* Update the key before this data if the limit is reached.
-+		 *
-+		 * A KeyUpdate cannot go into a record that already has data.
-+		 * An open record can be empty: a previous send allocated it
-+		 * and then failed, e.g. because the send buffer was full.
-+		 */
-+		if (tls_ctx->handshake.ops &&
-+		    record_type == TLS_RECORD_TYPE_DATA &&
-+		    (!ctx->open_rec || !ctx->open_rec->msg_plaintext.sg.size) &&
-+		    get_unaligned_be64(tls_ctx->tx.rec_seq) >=
-+		    tls_ctx->handshake.tx_limit) {
-+			ret = tls_ctx->handshake.ops->tx_record(sk,
-+						tls_ctx->handshake.priv,
-+						msg->msg_flags,
-+						&tls_sw_rekey_ops);
-+			if (ret)
-+				goto send_end;
-+		}
-+
- 		if (ctx->open_rec)
- 			rec = ctx->open_rec;
- 		else
-@@ -1027,6 +1050,47 @@ static int tls_sw_sendmsg_locked(struct sock *sk, struct msghdr *msg,
- 	return copied > 0 ? copied : ret;
- }
- 
-+static int tls_sw_send_key_update(struct sock *sk, struct msghdr *msg,
-+				  size_t size, struct tls_crypto_info *next)
-+{
-+	struct tls_sw_context_tx *ctx = tls_sw_ctx_tx(tls_get_ctx(sk));
-+	int ret;
-+
-+	/* A control record closes the open record first, so all data
-+	 * written so far goes out with the current key, ahead of it.
-+	 */
-+	ret = tls_sw_sendmsg_locked(sk, msg, size);
-+	if (ret < 0)
-+		return ret;
-+
-+	/* The length counts the bytes taken from @msg. It does not tell
-+	 * that the record was encrypted, or that TCP accepted it.
-+	 */
-+	if (ret != size || ctx->open_rec || sk->sk_err ||
-+	    sk->sk_shutdown & SEND_SHUTDOWN)
-+		ret = sk->sk_err ? -sk->sk_err : -EPIPE;
-+	else
-+		ret = tls_encrypt_async_wait(ctx);
-+	if (!ret)
-+		ret = tls_install_crypto_info(sk, 1, next);
-+	if (ret) {
-+		TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXREKEYERROR);
-+		tls_err_abort(sk, ret);
-+	}
-+
-+	return ret;
-+}
-+
-+static int tls_sw_install_rx_key(struct sock *sk, struct tls_crypto_info *next)
-+{
-+	return tls_install_crypto_info(sk, 0, next);
-+}
-+
-+static const struct tls_rekey_ops tls_sw_rekey_ops = {
-+	.send_key_update	= tls_sw_send_key_update,
-+	.install_rx_key		= tls_sw_install_rx_key,
-+};
-+
- int tls_sw_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
- {
- 	struct tls_context *tls_ctx = tls_get_ctx(sk);
-@@ -1554,6 +1618,9 @@ tls_decrypt_device(struct sock *sk, struct msghdr *msg,
- 	return 1;
- }
- 
-+/* Return 1 if the in-kernel handler consumed the record, 0 to pass the
-+ * record to the reader, or a negative errno.
-+ */
- static int tls_check_pending_rekey(struct sock *sk, struct tls_context *ctx,
- 				   struct sk_buff *skb)
- {
-@@ -1565,6 +1632,24 @@ static int tls_check_pending_rekey(struct sock *sk, struct tls_context *ctx,
- 	if (likely(tlm->control != TLS_RECORD_TYPE_HANDSHAKE))
- 		return 0;
- 
-+	/* With an in-kernel handler, the KeyUpdate is handled here: the
-+	 * handler installs the next RX key, and the record is not passed
-+	 * to the reader. Without one, user space has to set the new key.
-+	 */
-+	if (ctx->handshake.ops) {
-+		err = ctx->handshake.ops->rx_record(sk, ctx->handshake.priv,
-+						    skb, &tls_sw_rekey_ops);
-+		if (err > 0)
-+			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXREKEYRECEIVED);
-+		if (err < 0) {
-+			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXREKEYERROR);
-+			tls_err_abort(sk, err);
-+			/* callers free the record only on success */
-+			consume_skb(skb);
-+		}
-+		return err;
-+	}
-+
- 	if (rxm->full_len < 1)
- 		return 0;
- 
-@@ -1585,7 +1670,8 @@ static int tls_check_pending_rekey(struct sock *sk, struct tls_context *ctx,
- }
- 
- /* On decrypt failure the connection is aborted (sk_err set) before
-- * returning a negative errno.
-+ * returning a negative errno. Return 1 for a record the kernel consumed
-+ * (a KeyUpdate): the caller frees it and does not pass it to the user.
-  */
- static int tls_rx_one_record(struct sock *sk, struct msghdr *msg,
- 			     struct tls_decrypt_arg *darg)
-@@ -1926,6 +2012,11 @@ int tls_sw_recvmsg(struct sock *sk,
- 		err = tls_rx_one_record(sk, msg, &darg);
- 		if (err < 0)
- 			goto recv_end;
-+		if (err > 0) {
-+			tls_rx_rec_done(ctx);
-+			consume_skb(darg.skb);
-+			continue;
-+		}
- 
- 		async |= darg.async;
- 
-@@ -2086,6 +2177,10 @@ ssize_t tls_sw_splice_read(struct socket *sock,  loff_t *ppos,
- 				goto splice_read_end;
- 
- 			tls_rx_rec_done(ctx);
-+			if (err > 0) {
-+				consume_skb(darg.skb);
-+				continue;
-+			}
- 			skb = darg.skb;
- 		}
- 
-@@ -2175,6 +2270,11 @@ int tls_sw_read_sock(struct sock *sk, read_descriptor_t *desc,
- 			err = tls_rx_one_record(sk, NULL, &darg);
- 			if (err < 0)
- 				goto read_sock_end;
-+			if (err > 0) {
-+				tls_rx_rec_done(ctx);
-+				consume_skb(darg.skb);
-+				continue;
-+			}
- 
- 			released = tls_read_flush_backlog(sk, prot, INT_MAX,
- 							  0, decrypted,
-@@ -2574,6 +2674,12 @@ static void tls_finish_key_update(struct sock *sk, struct tls_context *tls_ctx)
- {
- 	struct tls_sw_context_rx *ctx = tls_ctx->priv_ctx_rx;
- 
-+	/* Only a pending KeyUpdate holds poll() back. The in-kernel rekey
-+	 * runs while the KeyUpdate record is still queued.
-+	 */
-+	if (!READ_ONCE(ctx->key_update_pending))
-+		return;
-+
- 	WRITE_ONCE(ctx->key_update_pending, false);
- 	/* wake-up pre-existing poll() */
- 	ctx->saved_data_ready(sk);
+This patch sets skb to NULL after dev_kfree_skb() on the error path in
+xgbe_rx_poll(). Without it, a freed skb can be saved in rdata->state.skb
+and freed a second time on the next poll. This happens when an errored
+descriptor also has CDA set and the NAPI budget runs out on it.
+
+> Found by LLM-assisted static analysis. v1 was reproduced with KASAN in
+> QEMU; v2 drops the extra state-save guard (pending x86_64 compile and
+> runtime verification).
+
+[Severity: Low]
+This isn't a bug, but this paragraph is above the --- line, so it will
+end up in the git history. Could the testing status and the v1/v2 notes
+move below the --- line?
+
+The text also says the submitted version has not yet been compile or
+runtime tested. Can that be confirmed before the patch is applied?
+
+QEMU doesn't appear to have an AMD XGBE device model. How was the
+hardware condition produced for the KASAN reproduction? The condition
+is an errored last descriptor with CDA=1 and the budget running out on
+that descriptor.
+
+It may also be worth saying in the message that CDA is only set when RX
+hardware timestamping is enabled.
+
+> diff --git a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
+> index 2d6d00e3689ba..edfc8944f013f 100644
+> --- a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
+> +++ b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
+> @@ -2333,6 +2333,7 @@ static int xgbe_rx_poll(struct xgbe_channel *channel, int budget)
+>  
+>  		if (error || packet->errors) {
+>  			dev_kfree_skb(skb);
+> +			skb = NULL;
+>  			goto next_packet;
+>  		}
+>  
+
+[Severity: Medium]
+Does this fix the root cause, or only the budget-exhausted symptom?
+
+The frame dropped here can have the local error at 0, with the error
+coming only from packet->errors (ES=1 with a non-checksum ETLT on the
+LD=1 descriptor). The drain check just above only tests the local
+variable:
+
+	/* Earlier error, just drain the remaining data */
+	if ((!last || context_next) && error)
+		goto read_again;
+
+With context_next set, the frame is retired here before its timestamp
+context descriptor has been consumed. That happens whatever the
+remaining budget is.
+
+If the budget runs out on this iteration, the save block at the end of
+xgbe_rx_poll() stores state.skb = NULL (with this patch) and
+state.error = 0. The commit message says state.error is preserved for
+draining, but here it is 0.
+
+The next poll only drains the context descriptor because
+ring->packet_data is not cleared on restore, so packet->errors and
+LAST are still set. That path calls dev_kfree_skb(NULL) and increments
+packet_count again. The same dropped frame is therefore charged against
+the NAPI budget twice.
+
+If budget remains, the memset() at the top of the loop clears
+packet->errors and LAST. xgbe_dev_read() then parses the orphan context
+descriptor as the start of a new frame. xgbe_get_rx_tstamp() sets
+RX_TSTAMP and packet->rx_tstamp while LAST stays 0, so the descriptor
+is merged into the next frame. That frame can then be delivered with
+the dropped frame's timestamp.
+
+The same thing happens if dev_read() returns 1 because hardware still
+owns the context descriptor. In that case the zeroed packet is what
+gets saved, together with the stale local context_next.
+
+Would it be better to also test packet->errors in the drain check, so
+the context descriptor is consumed in the same iteration as the errored
+frame? The frame would then only reach next_packet after its context
+descriptor, and the save block would not see context_next set for it.
+
+With that change, is the skb = NULL still needed as a defensive
+measure, or does it become unnecessary? Either way, could the commit
+message say which descriptor sequences are actually fixed?
+
+[Severity: Medium]
+This is a pre-existing issue, but what happens to the timestamp context
+descriptor that belongs to this errored frame?
+
+Suppose the error comes only from packet->errors, so the local error is
+0, and context_next is 1. Then the drain check just above this branch
+doesn't fire:
+
+	/* Earlier error, just drain the remaining data */
+	if ((!last || context_next) && error)
+		goto read_again;
+
+The frame is retired here before the context descriptor in the next
+slot has been consumed.
+
+If budget remains, the next loop iteration clears packet with memset().
+xgbe_dev_read() then parses the orphan context descriptor as the start
+of a new frame:
+
+xgbe_dev_read()
+	if (XGMAC_GET_BITS_LE(rdesc->desc3, RX_NORMAL_DESC3, CTXT)) {
+		/* Timestamp Context Descriptor */
+		xgbe_get_rx_tstamp(packet, rdesc);
+		...
+		return 0;
+	}
+
+xgbe_get_rx_tstamp() sets RX_TSTAMP and packet->rx_tstamp, and LAST
+stays 0. xgbe_rx_poll() therefore goes back to read_again and merges
+this descriptor into the next real frame.
+
+The same thing happens on the next poll if hardware still owned the
+context descriptor and a zeroed packet state was saved. The descriptor
+is only drained correctly when the budget runs out exactly on the
+errored frame, because only then is packet restored without the
+memset().
+
+Nothing on a normal descriptor clears RX_TSTAMP. Wouldn't the next
+delivered skb then get the dropped frame's timestamp?
+
+xgbe_rx_poll()
+	if (XGMAC_GET_BITS(packet->attributes,
+			   RX_PACKET_ATTRIBUTES, RX_TSTAMP)) {
+		hwtstamps = skb_hwtstamps(skb);
+		hwtstamps->hwtstamp = ns_to_ktime(packet->rx_tstamp);
+	}
+
+Two things have to be true for this to happen: RX hardware timestamping
+is enabled, and an errored frame reaches the ring.
+
+[Severity: Medium]
+This is a pre-existing issue in a separate driver and is not introduced
+by this patch. Does xlgmac_rx_poll() in the derived dwc-xlgmac driver
+have the same double free?
+
+drivers/net/ethernet/synopsys/dwc-xlgmac-net.c:xlgmac_rx_poll() {
+	...
+	if (error || pkt_info->errors) {
+		if (pkt_info->errors)
+			netif_err(pdata, rx_err, netdev,
+				  "error in received packet\n");
+		dev_kfree_skb(skb);
+		goto next_packet;
+	}
+	...
+	if (received && (incomplete || context_next)) {
+		desc_data = XLGMAC_GET_DESC_DATA(ring, ring->cur);
+		desc_data->state_saved = 1;
+		desc_data->state.skb = skb;
+	...
+}
+
+Suppose the last descriptor has both ES and CDA set and the budget runs
+out on that iteration. The freed skb is then saved in
+desc_data->state.skb.
+
+The next poll restores it without the memset(), so pkt_info->errors is
+still set when the context descriptor is read. dev_kfree_skb() is then
+called on the stale pointer a second time.
+
+dwc-xlgmac doesn't seem to program MAC_TSCR or have a hwtstamp
+configuration path, so it isn't clear whether CDA can ever be set on
+that hardware. If it can, should the same skb = NULL change go there
+too?
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but is a partly built skb
+that was saved in rdata->state.skb ever freed at teardown?
+
+The save block at the end of xgbe_rx_poll() stores a live skb, with
+frags already added by skb_add_rx_frag(), in two cases:
+
+- dev_read() hits a descriptor that hardware still owns in the middle
+  of a multi-descriptor frame.
+- The budget runs out on a good frame with CDA=1.
+
+	if (received && (!last || context_next)) {
+		rdata = XGBE_GET_DESC_DATA(ring, ring->cur);
+		rdata->state_saved = 1;
+		rdata->state.skb = skb;
+
+On ifdown, restart, MTU change or ring reconfiguration,
+xgbe_free_rx_data() calls xgbe_unmap_rdata() on every rdata. That
+function only drops the pointer:
+
+drivers/net/ethernet/amd/xgbe/xgbe-desc.c:xgbe_unmap_rdata() {
+	...
+	if (rdata->state_saved) {
+		rdata->state_saved = 0;
+		rdata->state.skb = NULL;
+		rdata->state.len = 0;
+		rdata->state.error = 0;
+	}
+}
+
+Does this leak the skb and its frag pages? xgbe_rx_refresh() can't
+release it either, because it only unmaps entries in [dirty, cur) and
+the saved state sits at cur.
+
+Adding dev_kfree_skb() to xgbe_unmap_rdata() would not be enough on its
+own. The restore at the top of the loop never clears state_saved or
+state.skb:
+
+	if (!received && rdata->state_saved) {
+		skb = rdata->state.skb;
+		error = rdata->state.error;
+		len = rdata->state.len;
+
+A slot that has already been restored would still hold a stale pointer,
+and freeing it at teardown would be a double free. Would the restore
+path also need to clear the saved state when it uses it?
 
 -- 
-2.55.0
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214132926.228160-1-zihengw03%40163.com
