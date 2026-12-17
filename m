@@ -1,97 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797502721;
-	b=KbiK53g5JSPWU7ixmhuE4R3R6o0XT4Ue4yJUDbODEmBQco6uKVXDrKhOLQyzBYbmGYH5
-	 HGosZpCrTVRyEIqFhnhoLt00swORdwueWTLv7cbEkyoDaIpUf2YMSR4LqM19Vlt8c9RE/
-	 EG9wiXpiy6NJ0xTTzMd2xYEw5YCkbRVe7GjnHQ1bys5Bup27AVALk5nXugisGO0aRm5V7
-	 up70e4oPPc82pst/6BCw3xo64vqhmfJOWF8ZhqUO7PCYlnoHThKbw9XFyH/oTN6+vO4Pz
-	 MY8NTZ1GnBSrP0aNOVH6JJ/JTJifAtoYABmythpfdZ/fNBrOlPw29AjIn/zyQ+dNyHQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502721;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=7xNe9oHjxsI4NgazO8qQyP0JK9NkkJthvgsYv5MJR8I=;
-	b=ItTfiK4LmSbzlUYOlYVeymqtH8jFIA8/gZGF7SxjR+SIz2M5K6xi1eA/kYiba6NfT+Ps
-	 QJZa7qqQZh2dfMdCmiOwoyeU9NNosdL32LQ73T4wGqL2/DmNFzhJP7pZK1h+eGmsvt4o2
-	 0qDbnyGUeHOqRYqMg5rK03G8E8zChIPiSilIfG+cHzkWQ+AOjjnQgJUQGwI9caM4NHYVw
-	 wPV3ZV8LhBWvmcOSCHxek/4lKSNuwQAxVZ1jrXOnq+9mRhkSN5wIEkE/ULjVMPJK2MHzB
-	 iZGRiVENWHCDeLctacnjLg+sDpx6Lm/lekH0wnfgshVUhWAd1Xv38Y4BKKv6Ct7+91Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=HtqMfDse;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797502853;
+	b=CsJ95q5TMqlC5WiGBbsK92fTCGtGjSFQVp5jNEHTFnLf+waSJ3o91GquV0tGFlxQ7Fmu
+	 w8CtrGGVkg20LoJSX6w2ZLsmM3RasEBTrpvJlpIglCvtfsBEItM75oYEbq3NLxUirWyqR
+	 2XkAa25lKLMHfvGowgpjq1jR1j8oJLTC8JEa4bfjcS+PUEpCVgHbNGndWefjnljp+dLCW
+	 7Oz+Xw++MZYrUrl0nhAjN40wxP9y38J7IaJwMnJetS3K/tRgO4qWRFnOjhzh/sKSG9EZV
+	 NBZzJY7S93kOzV2rbyqMMp3k0Gd/Xgc1DQQPfeNfz4PThXiZgcO2pEB5wpPuPfMlD7Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502853;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=VqfGLfBR0tJU2q0S5/f/HDQbDHERqgcI7fMaw05pIgs=;
+	b=0XHMxMQmO5IdaKSylRcK5k8tHtdu9wcR9YOqe54rvq98fnhjc+Bpoz6EBVwdpyKdF5Gw
+	 AHPRzxQ5EiWI6kXYkLmDzFrR0P3T/4lkhD3A1K2WpgDf8DbAQGPzhB2XXHykvF+10dXKj
+	 r879LmlUgj4ad11hHnQmfHFwCWilrZ6YgmDPunDFIKcX2C23uKTKpIIzwYhNbiEeBO6tQ
+	 YA08Uw80x5GCipn3qenNb61kEjoeJcvem+QOWcdCGRBJIvWlv9vabQVF36zA7mzA8Uv6S
+	 OIpiBC9biJG6H46N3EgsMr4CfOiWDJPJMFu62JVkYumsmCIve1EDDwl4ULMeDoq+HbQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dr3suThB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43920606A329
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:18:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43920606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CD2D606A31D;
+	Thu, 17 Dec 2026 10:20:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=HtqMfDse
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8dfbecb6b2eso251221b3a.3
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 02:18:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797502719; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KCzw9eMxvL24T5Lugp6hUQob4t+vjyNnJz4yWgVnZ6v092n5KxOI41gigv86ltmNEI
-         oU4GanF3cp33I4Nuej91rb8Xnfa5oVJ/Zqqqx0oqIvBfqRFCq/ojBLXNfx/j/gnISC4p
-         f5ACdynEJGJsofnaVEXYAzE7t3rUVJaVEo080dLWoXbCSKP1YuGE1uv/rpgidLvunZoi
-         m88KdlQrtkjwqu7rpjK3Nm0GGLi4xNreHlVLGZX9WkA/MeT+Q7hphpye79EcHR4gU3eh
-         KEUgOoRuIo0K0l+poqFYWtC6xrbUwaWcc2f+96zmvCjhu05HkUyQWuofDfq233tjL2h0
-         4ipw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=7xNe9oHjxsI4NgazO8qQyP0JK9NkkJthvgsYv5MJR8I=;
-        fh=g04hWRia5zjZKDf9pi8C6QFBAKlqqVYCGv2WBKaCLoE=;
-        b=TsZr9Xjma2PBvVq3uA1UaBOTreQfszzkQxhaswgG5UZmaHaof/2tm0a+40E9KB5McA
-         H2nG4gotAN9pvFelPxBsbkaDr7hDWAHYFHk/eNrY6ZfYbGwBmn76G8rAVWzyfY0HYHxN
-         kJHjTgcJVK5T0BIKFvnCpaarfDqyETVUURbSYUAiODFkWYCdwO2cfcBfurzGj4yGDHep
-         HPJt1nVcBZecl4bccYxO4FNmCkjMaZVU+VzNS1bBmZsftf/TrFQpY4CE+vAh2FP0/Z6w
-         eQ1vnvKrw8F2wbLfztM8+BGP685ydqYMcX4npJob1+M08C+6+qP4jdSaGq5IR7QtbZP8
-         h8YA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797502719; x=1798107519; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7xNe9oHjxsI4NgazO8qQyP0JK9NkkJthvgsYv5MJR8I=;
-        b=HtqMfDsenIYlLUPnCbT2Xk0XMtc9cp3d8fVxIVYBQYUvh0Rac+s/r7QI+zghMHdBr1
-         IbZoZVGUSRFvR7cPKaQtLSo+dQpUshAuv46vPlswIh+wVn0SVkzoKIElydOvGnvFEOxs
-         3V5xzgDQrD4Nmk8zORL0hs3yZhBx8JLMOgVVY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797502719; x=1798107519;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7xNe9oHjxsI4NgazO8qQyP0JK9NkkJthvgsYv5MJR8I=;
-        b=dTT1vozGzwhiZevXlzBySWrA/o67I8ujs7wsZNzh7mEsHrOp2hdns3a3d4n0Vus8V0
-         4riH0avpCs88cdvyqnrgpDV49QzFWBqcPRxcrA6oWnASyoqxtGRBcw428RLBIaoiVD6U
-         a6k2zkRUm/J4KJSlF9HS6v1UP7fP1FSUsCrFgMckDnpSpXusnwgTK0ntYqMwLQqair1E
-         EiyqxzVOkhtG/lpKe0ihb21uer3tPMp40o592i1BWf0xhIVf5gT9JYLAjot89Zu7+uPl
-         JzuiDBr/x7Jyi2FV07x+ovEgLeXjVtIPAgWPIk+xCp3kzW3t5aq6nlYDW1EdMKblbJwC
-         DxUw==
-X-Gm-Message-State: AB4q+uFa5JHlldwQM4mNVYYtBgvfsEhMQObjRvFU1CGyKk8Mxy0kTB/n
-	sV90FuxIze4i9UnTGyc+BKJRNiapDvK4BGVQn5srCQX0+aeGSCjvW54RMa1enkWci2fMp55R9Dt
-	A2CNVgKlnMsDCZGJ4xLCz3EMw4wp9Ux93yyp7Hx+t
-X-Gm-Gg: AZFdTZcqF5UFTiDsnjlpohyoP2ndft5ZJch/+60WfRt48JgYVyx6DkeBXLsiGEhHu5v
-	RXrNE0GIElImcQE/L+pWb1SSveSNqa7gYiin2+4UNtge+fP+kbUgED9e4HlhYwRJBg9yJnK3w65
-	zOzl5X2C9wYbqRSQRbMhrwM71Jc4GBhP6D2RORS+vt3PiSvWF+6PBVQdcP4wm6YACvppRU6CAVr
-	ZDr660t9avXKAui3G6KcQTvTVFzt8iuyCkMmimu8ljXLde0XEA9otepPJeS6UznmnbVr+a2b1XZ
-	QJFzRw4PlMRstb0ehidBAv8PVEEnV5VcR+0YqiphNvUcuddH5bspGK57w7HQnqRhIiFLlS8sO0J
-	oz0TjtZI2oA/2/PVegp5xnn8rBTci6JnbPJVhBOdhLKNtrWKoBijPqKAWnqJmatg94UrSJHxG+s
-	BcLm8muQKvRr61zVcALk06kTHtM3zCqpd6wiKMkFZLT9W4zdO4rjAyXkUULhAdaWxjgS6zKtjEk
-	KJPAKxqn+73C0XDqw8A169mWVgocQ==
-X-Received: by 2002:a05:6a00:23c9:b0:8e0:5b4b:309c with SMTP id
- d2e1a72fcca58-8f210cf4ef0mr1032085b3a.44.1797502719500; Thu, 17 Dec 2026
- 02:18:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dr3suThB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 938F01F00936;
+	Thu, 17 Dec 2026 10:20:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797502853;
+	bh=VqfGLfBR0tJU2q0S5/f/HDQbDHERqgcI7fMaw05pIgs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=dr3suThBL4zg6cNSMWx/+U+aoRHqP6SO4xGTuQyCkrTkV1EmZvQ/lyiptEsTPA0w/
+	 9jdZ4p2Y7rUR1v5+dk8nzPxByNjBno+c5zNWOAuWr9nKDRSFOSnfjwn/ZdgPlA8t+f
+	 8jkGKQ8bSgUMussZZ0Cvf82gy3Zvr53jByqF+NfQUzvHqu2QjVOoZ0hYIsHSxqL/L1
+	 KOb1jnSmuoIaL/1aGTCbiljUl6J5nPfQDZHcnFhsYiLhUuT579ZpPuLWIe8J0nVwrF
+	 FCjYYO72qzqx+pFTECw46vasb96MiU39IMlgxSdiZ+2Q8ojpPEUTvJHESoXQ4wlwcs
+	 QDwDHpP7OjH6Q==
+Subject: Re: [PATCH net-next v3] net: dsa: b53: add LED support for BCM53125
+From: netdev-bot+sashiko@kernel.org
+To: joseph@telaak.dev
+Cc: florian.fainelli@broadcom.com, jonas.gorski@gmail.com, andrew@lunn.ch,
+ olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, linux@armlinux.org.uk, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, lee@kernel.org, linux-leds@vger.kernel.org
+Date: Thu, 17 Dec 2026 10:20:52 +0000
+Message-ID: <179750285207.3147.2644482060991538304@kernel.org>
+In-Reply-To: <20261214-b53-leds-v3-1-df831e90b502@telaak.dev>
+References: <20261214-b53-leds-v3-1-df831e90b502@telaak.dev>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,541 +63,430 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CORE-YCVG.v3.r0.20261207115554-1@mojatatu.com>
- <axlJ8smRlaihn7Wt@chamomile> <CAM0EoMnWynN8pjgOnmOrhJ--D=KepfwcEWT0ct2ZQ=2Tiby-NA@mail.gmail.com>
- <axmTb_-0LB2rWk7M@chamomile> <CAM0EoM=T+7uRV6Mz466VbbXFvwZxJcdueEVrSDjHYi77GPz7WA@mail.gmail.com>
- <ayMwrNhCgnNixSJ_@chamomile>
-In-Reply-To: <ayMwrNhCgnNixSJ_@chamomile>
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-Date: Thu, 17 Dec 2026 05:18:28 -0500
-X-Gm-Features: Aa3M54oec1_lvXmaVM31NPIboBPyiqSOOyCNXx4aQo2HRxTh1eNCcdDyWMx-kSA
-Message-ID: <CAM0EoMnTC8dQa6JGrdAtshOXY2WY21Uo91z_KYSJjLDbD0+CRg@mail.gmail.com>
-Subject: Re: [PATCH net] net/sched: cls_api: unwind a failed indirect bind
-To: Pablo Neira Ayuso <pablo@netfilter.org>
-Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Eli Cohen <elic@nvidia.com>, 
-	Jiri Pirko <jiri@resnulli.us>, Victor Nogueira <victor@mojatatu.com>, 
-	Qihang <q.h.hack.winter@gmail.com>, sashiko-bot@kernel.org, stable@vger.kernel.org
-Content-Type: multipart/mixed; boundary="0000000000001454450662d1b72a"
 
---0000000000001454450662d1b72a
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 9 potential
+issue(s) to consider.
 
-On Wed, Dec 16, 2026 at 7:45=E2=80=AFPM Pablo Neira Ayuso <pablo@netfilter.=
-org> wrote:
->
-> Hi jamal,
->
-> On Wed, Dec 16, 2026 at 06:50:29AM -0500, Jamal Hadi Salim wrote:
-> > On Wed, Dec 9, 2026 at 12:44=E2=80=AFPM Pablo Neira Ayuso <pablo@netfil=
-ter.org> wrote:
-> > >
-> > > Hi Jamal,
-> > >
-> > > On Wed, Dec 09, 2026 at 09:33:45AM -0500, Jamal Hadi Salim wrote:
-> > > > Hi Pablo,
-> > > >
-> > > > On Wed, Dec 9, 2026 at 7:30=E2=80=AFAM Pablo Neira Ayuso <pablo@net=
-filter.org> wrote:
-> > > > >
-> > > > > Hi Jamal,
-> > > > >
-> > > > > On Wed, Dec 09, 2026 at 02:33:36AM -0500, Jamal Hadi Salim wrote:
-> > > > > > This is a followup of commit 1fac52da5942c ("net: flow_offload:
-> > > > > > consolidate indirect flow_block infrastructure") as reported by=
- Sashiko.
-> > > > > >
-> > > > > > The issue:
-> > > > > > When an indirect bind fails, tcf_block_bind()'s err_unroll free=
-s the
-> > > > > > callbacks that the indirect provider created. flow_indr_block_c=
-b_alloc()
-> > > > > > had linked each callback on flow_block_indr_list, but err_unrol=
-l leaves
-> > > > > > that link in place, so the next flow_indr_dev_unregister() walk=
-s the list
-> > > > > > and reads freed memory; the cleanup it then runs touches the sa=
-me freed
-> > > > > > node.
-> > > > >
-> > > > > It looks like a notifier to drivers is missing, so they can clean=
- up
-> > > > > what they have internally allocated and registered on this error =
-path.
-> > > > >
-> > > > > Would it be possible to follow that path instead?
-> > > > >
-> > > >
-> > > > The driver is already asked to clean up on that path: the failed bi=
-nd
-> > > > frees each callback, dropping its per-bind state. The only thing le=
-ft
-> > > > over is the core's own entry on the indirect list i.e following the
-> > > > unbind notifier wouldn't reach those callbacks. On a failed bind th=
-ey
-> > > > never made it into the block's callback list, so the providers woul=
-d
-> > > > just report they can't find them, and the unbind would then ask for
-> > > > filters that were never added. That's why I kept the unlink in the
-> > > > core for this fix. I can implement the provider-notified side as a
-> > > > separate net-next cleanup.
-> > >
-> > > Please, let me take a look and see if I can provide anything else,
-> > > give me a few days, otherwise we can proceed with your patch.
-> >
-> > Pablo, Sashiko pointed out some issues. Can I post a v4 while you
-> > continue to think about it?
->
-> The indirect flow_block already started being a complex piece of code,
-> which got more complexity in incremental updates it seems.
->
-> I am exploring if there is a way to address this without adding
-> another layer of complexity.
+Critical: 0 · High: 1 · Medium: 4 · Low: 4
 
-No worries, but since I already worked on it and tested it, I am
-attaching it here in case it gives you some ideas.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-cheers,
-jamal
+- [High] The netdev trigger can follow the LED's hw_control_get_device()
+  pointer into a user netdev that is either not yet named or already…
+- [Medium] The commit message says the port's other LEDs "keep their
+  functions if the order allows, else take others that fit".
+- [Medium] The b53 LEDs set only hw_control_* callbacks and
+  max_brightness = 1 (b53_port_setup_leds(), line 1123).
+- [Medium] Checking support and applying the change happen in separate
+  critical sections.
+- [Medium] The planner changes how many functions are set in a port's
+  function word, and the commit message says that count is what the port…
+- [Low] b53_led_hw_control_set() writes FUNC_CTL(plan.set) if rewrite is
+  set, then FUNC_MAP, then MODE_MAP(0), MODE_MAP(1) and EN_MAP (lines…
+- [Low] The LED class devices are registered with unmanaged
+  led_classdev_register_ext() on kzalloc'd b53_led objects…
+- [Low] Known user-visible limitations are documented only below the
+  '---' line and will not reach git history.
+- [Low] When a non-held LED can neither keep its current function nor
+  take one of the current word's that fits, b53_led_build_word() takes…
 
---0000000000001454450662d1b72a
-Content-Type: text/x-patch; charset="US-ASCII"; 
-	name="0001-net-sched-cls_api-unwind-a-failed-indirect-bind.patch"
-Content-Disposition: attachment; 
-	filename="0001-net-sched-cls_api-unwind-a-failed-indirect-bind.patch"
-Content-Transfer-Encoding: base64
-Content-ID: <f_mxrep6wz0>
-X-Attachment-Id: f_mxrep6wz0
+--
 
-RnJvbSA5MzI4NmQyMDkxODlmYmE1ZTNjZGYyYTk5NzczYTVjNjRmNzllNGZlIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpNZXNzYWdlLUlkOiA8Q09SRS1ZQ1ZHLnY0LnIwLjIwMjYxMjEzMTgyNzMy
-LTFAbW9qYXRhdHUuY29tPgpGcm9tOiBKYW1hbCBIYWRpIFNhbGltIDxqaHNAbW9qYXRhdHUuY29t
-PgpEYXRlOiBTdW4sIDEzIERlYyAyMDI2IDE2OjM4OjIzIC0wNTAwClN1YmplY3Q6IFtQQVRDSCBu
-ZXQgdjRdIG5ldC9zY2hlZDogY2xzX2FwaTogdW53aW5kIGEgZmFpbGVkIGluZGlyZWN0IGJpbmQK
-VG86IG5ldGRldkB2Z2VyLmtlcm5lbC5vcmcKQ2M6ICJEYXZpZCBTLiBNaWxsZXIiIDxkYXZlbUBk
-YXZlbWxvZnQubmV0PiwKICAgIEVyaWMgRHVtYXpldCA8ZWR1bWF6ZXRAa2VybmVsLm9yZz4sCiAg
-ICBKYWt1YiBLaWNpbnNraSA8a3ViYUBrZXJuZWwub3JnPiwKICAgIFBhb2xvIEFiZW5pIDxwYWJl
-bmlAcmVkaGF0LmNvbT4sCiAgICBXaWxsZW0gZGUgQnJ1aWpuIDx3aWxsZW1iQGdvb2dsZS5jb20+
-LAogICAgU2ltb24gSG9ybWFuIDxob3Jtc0BrZXJuZWwub3JnPiwKICAgIFBhYmxvIE5laXJhIEF5
-dXNvIDxwYWJsb0BuZXRmaWx0ZXIub3JnPiwKICAgIEVsaSBDb2hlbiA8ZWxpY0BudmlkaWEuY29t
-PiwKICAgIEphbWFsIEhhZGkgU2FsaW0gPGpoc0Btb2phdGF0dS5jb20+LAogICAgSmlyaSBQaXJr
-byA8amlyaUByZXNudWxsaS51cz4sCiAgICBWaWN0b3IgTm9ndWVpcmEgPHZpY3RvckBtb2phdGF0
-dS5jb20+LAogICAgUWloYW5nIDxxLmguaGFjay53aW50ZXJAZ21haWwuY29tPiwKICAgIHNhc2hp
-a28tYm90QGtlcm5lbC5vcmcsCiAgICBzdGFibGVAdmdlci5rZXJuZWwub3JnCgpUaGlzIGlzIGEg
-Zm9sbG93dXAgb2YgY29tbWl0IDFmYWM1MmRhNTk0MmMgKCJuZXQ6IGZsb3dfb2ZmbG9hZDoKY29u
-c29saWRhdGUgaW5kaXJlY3QgZmxvd19ibG9jayBpbmZyYXN0cnVjdHVyZSIpIGFzIHJlcG9ydGVk
-IGJ5IFNhc2hpa28uCgpUaGUgaXNzdWU6CldoZW4gYW4gaW5kaXJlY3QgYmluZCBmYWlscywgdGNm
-X2Jsb2NrX2JpbmQoKSdzIGVycl91bnJvbGwgZnJlZXMgdGhlCmNhbGxiYWNrcyB0aGF0IHRoZSBp
-bmRpcmVjdCBwcm92aWRlciBjcmVhdGVkLiBmbG93X2luZHJfYmxvY2tfY2JfYWxsb2MoKQpoYWQg
-bGlua2VkIGVhY2ggY2FsbGJhY2sgb24gZmxvd19ibG9ja19pbmRyX2xpc3QsIGJ1dCBlcnJfdW5y
-b2xsIGxlYXZlcwp0aGF0IGxpbmsgaW4gcGxhY2UsIHNvIHRoZSBuZXh0IGZsb3dfaW5kcl9kZXZf
-dW5yZWdpc3RlcigpIHdhbGtzIHRoZSBsaXN0CmFuZCByZWFkcyBmcmVlZCBtZW1vcnk7IHRoZSBj
-bGVhbnVwIGl0IHRoZW4gcnVucyB0b3VjaGVzIHRoZSBzYW1lIGZyZWVkCm5vZGUuCgpUaGUgZmFp
-bGVkIGJpbmQgYWxzbyBsZWF2ZXMgdGhlIGZsb3dfaW5kaXJfZGV2X2luZm8gdGhhdApmbG93X2lu
-ZHJfZGV2X3NldHVwX29mZmxvYWQoKSByZWNvcmRlZCBvbiBmbG93X2luZGlyX2Rldl9saXN0LiBB
-IGxhdGVyCmluZGlyZWN0LXByb3ZpZGVyIHJlZ2lzdHJhdGlvbiByZXBsYXlzIGl0IGFuZCBzcGxp
-Y2VzIGludG8gdGhlIGZyZWVkCmJsb2NrJ3MgY2JfbGlzdC4KCldlIG9ic2VydmVkIHRoZSBmaXJz
-dCBvbiBhIEtBU0FOIGtlcm5lbCB3aXRoIGFuIGluZGlyZWN0IHByb3ZpZGVyOgoiQlVHOiBLQVNB
-Tjogc2xhYi11c2UtYWZ0ZXItZnJlZSBpbiBmbG93X2luZHJfZGV2X3VucmVnaXN0ZXIiLCBhbGxv
-Y2F0ZWQKZnJvbSBmbG93X2luZHJfYmxvY2tfY2JfYWxsb2MoKSBhbmQgZnJlZWQgYnkgdGNmX2Js
-b2NrX2JpbmQoKSdzCmVycl91bnJvbGwuCgpUaGUgRml4OgpJbml0aWFsaXNlIGJvdGggY2FsbGJh
-Y2sgbGlzdHMgd2hlbiB0aGUgY2FsbGJhY2sgaXMgYWxsb2NhdGVkLiBPbiB0aGUKZmFpbGVkIGJp
-bmQsIHVubGluayB0aGUgY2FsbGJhY2sgZnJvbSBmbG93X2Jsb2NrX2luZHJfbGlzdCB1bmRlcgpm
-bG93X2luZHJfYmxvY2tfbG9jayB1bmxlc3MgYSBjb25jdXJyZW50IGZsb3dfaW5kcl9kZXZfdW5y
-ZWdpc3RlcigpIGhhcwphbHJlYWR5IGNsYWltZWQgaXQ7IGEgY2xhaW1lZCBjYWxsYmFjayBpcyBs
-ZWZ0IHRvIHRoYXQgcGF0aCwgd2hpY2ggb3ducwp0aGUgZnJlZSwgYW5kIGV2ZXJ5IGNsYWltZWQg
-Y2FsbGJhY2sgcGlucyB0aGUgYmxvY2sgd2l0aCBhIHJlZmVyZW5jZQp1bnRpbCB0aGF0IHBhdGgg
-cnVucy4gVGhlIGNsZWFudXAgcmVhZHMgdGhlIGhhbmRvZmYgc3RhdGUgdW5kZXIgdGhlCmJsb2Nr
-J3MgY2FsbGJhY2sgbG9jay4gQSBjYWxsYmFjayB0aGF0IHdhcyBuZXZlciBwbGF5ZWQgYmFjaywg
-ZWl0aGVyCmZyb20gYSBmYWlsZWQgYmluZCBvciBmcm9tIHJlcGxheWluZyBhbiBleGlzdGluZyBi
-bG9jayB3aGVuIGEgcHJvdmlkZXIKcmVnaXN0ZXJzLCBpcyB1bmxpbmtlZCBmcm9tIHRoZSBibG9j
-ayBiZWZvcmUgaXQgaXMgZnJlZWQuIFJlbW92ZSB0aGUKZmxvd19pbmRpcl9kZXZfaW5mbyByZWNv
-cmRlZCBmb3IgdGhpcyBiaW5kLCBtYXRjaGVkIGJ5IHRoZSBiaW5kaW5nCmRldmljZSwgc28gbm8g
-bGF0ZXIgcmVnaXN0cmF0aW9uIHJlcGxheXMgaXQgaW50byBhIGZyZWVkIGJsb2NrLiBBCmNhbGxi
-YWNrIHJlY29yZHMgdGhlIGJpbmQncyB1bmxvY2tlZF9kcml2ZXJfY2Igc2V0dGluZyBzbyB0aGUg
-ZGVmZXJyZWQKdW5iaW5kIGtlZXBzIGxvY2tlZGRldmNudCBiYWxhbmNlZC4KClRoZSBjYWxsYmFj
-a3MgYSBzdWNjZXNzZnVsIGluZGlyZWN0IHBsYXliYWNrIGJvdW5kIGFyZSB1bndvdW5kIHdoZW4g
-dGhlCm5vLW5kbyBiaW5kIGlzIHRoZW4gcmVqZWN0ZWQ7IGEgY2xhc3NmdWwgdGMgYmxvY2sgYmlu
-ZCdzCmZsb3dfaW5kaXJfZGV2X2luZm8gaXMga2VwdCBvdXQgb2YgYSBjb25jdXJyZW50IHByb3Zp
-ZGVyIHJlcGxheSB1bnRpbCB0aGF0CmJpbmQgY29tcGxldGVzOyB0aGUgaGFuZG9mZiBzdGF0ZSBp
-cyBzYW1wbGVkIHVuZGVyIHRoZSBibG9jayBjYWxsYmFjayBsb2NrOwphbmQgdGhlIGJpbmQncyB1
-bmxvY2tlZF9kcml2ZXJfY2IgaXMgY2FycmllZCBpbnRvIHRoZSB1bmJpbmQuIFRoZQpub3JtYWwt
-cGF0aCByZWNvcmQgcmVtb3ZhbCAobWF0Y2hlZCBieSB0aGUgYmluZGluZyBkZXZpY2UpIGFuZCB0
-aGUKbG9ja2VkZGV2Y250IGJhbGFuY2UgYXJlIGludGVudGlvbmFsIGZpeGVzLgoKVGhlIGluLWZs
-aWdodCByZWNvcmQgb2YgYSBjbGFzc2Z1bCB0YyBibG9jayBiaW5kIGlzIHNraXBwZWQgYnkgYSBw
-cm92aWRlcgpyZWdpc3RyYXRpb24gdW50aWwgdGhhdCBiaW5kIGNvbXBsZXRlczsgYSByZWdpc3Ry
-YXRpb24gaW5zaWRlIHRoZSB3aW5kb3cKbWlzc2VzIHRoZSByZWNvcmQuCgpDb25kaXRpb25zIHRv
-IHJlY3JlYXRlIHRoZSBidWc6Ci0gYSBzaGFyZWQgYmxvY2sgb2ZmbG9hZGVkIGJ5IGEgZGV2aWNl
-IHdpdGggbmRvX3NldHVwX3RjKCksIHBsdXMgYQogIGNsYXNzaWZpZXIgd2l0aG91dCAtPnJlb2Zm
-bG9hZCBvbiB0aGUgc2FtZSBibG9jazsKLSBiaW5kIGEgZGV2aWNlIHdpdGhvdXQgbmRvX3NldHVw
-X3RjKCkgdG8gdGhhdCBibG9jazsgdGhlIGJpbmQgZmFpbHMgaW4KICB0Y2ZfYmxvY2tfYmluZCgp
-IHBsYXliYWNrOwotIENPTkZJR19LQVNBTj15LCBhbmQgYSBkZXZpY2UgdGhhdCByZWdpc3RlcnMg
-YW4gaW5kaXJlY3QgcHJvdmlkZXIKICAoaGFyZHdhcmUsIG9yIGEgc29mdHdhcmUgcHJvdmlkZXIg
-YnVpbHQgZm9yIHRlc3RpbmcpOwotIHJlbW92aW5nIHRoZSBpbmRpcmVjdCBwcm92aWRlciB0aGVu
-IHdhbGtzIGZsb3dfYmxvY2tfaW5kcl9saXN0IGFuZCByZWFkcwogIHRoZSBmcmVlZCBjYWxsYmFj
-azsgcmUtcmVnaXN0ZXJpbmcgb25lIHJlcGxheXMgdGhlIHN0YWxlIHJlY29yZC4KLSBDQVBfTkVU
-X0FETUlOIGluIHRoZSBkZXZpY2UncyBuZXR3b3JrIG5hbWVzcGFjZSAodW5zaGFyZSAtVXJuKS4K
-CkZpeGVzOiAxZmFjNTJkYTU5NDJjICgibmV0OiBmbG93X29mZmxvYWQ6IGNvbnNvbGlkYXRlIGlu
-ZGlyZWN0IGZsb3dfYmxvY2sgaW5mcmFzdHJ1Y3R1cmUiKQpGaXhlczogNzRmYzRmODI4NzY5YyAo
-Im5ldDogRml4IG9mZmxvYWRpbmcgaW5kaXJlY3QgZGV2aWNlcyBkZXBlbmRlbmN5IG9uIHFkaXNj
-IG9yZGVyIGNyZWF0aW9uIikKUmVwb3J0ZWQtYnk6IFFpaGFuZyA8cS5oLmhhY2sud2ludGVyQGdt
-YWlsLmNvbT4KTGluazogaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvbmV0ZGV2LzIwMjYxMDEzMTYy
-OTQ5LjI1NjIyLTEtcS5oLmhhY2sud2ludGVyQGdtYWlsLmNvbS8KTGluazogaHR0cHM6Ly9sb3Jl
-Lmtlcm5lbC5vcmcvbmV0ZGV2LzIwMjYxMDE4MTEyOTU1LjYxNDcwLTEtcS5oLmhhY2sud2ludGVy
-QGdtYWlsLmNvbS8KUmVwb3J0ZWQtYnk6IFNhc2hpa28gKGdlbWluaSkgPHNhc2hpa28tYm90QGtl
-cm5lbC5vcmc+CkNsb3NlczogaHR0cHM6Ly9zYXNoaWtvLmRldi8jL3BhdGNoc2V0LzIwMjYxMDE4
-MTEyOTU1LjYxNDcwLTEtcS5oLmhhY2sud2ludGVyJTQwZ21haWwuY29tClJlcG9ydGVkLWJ5OiBT
-YXNoaWtvIChuaXBhKSA8c2FzaGlrby1ib3RAa2VybmVsLm9yZz4KQ2xvc2VzOiBodHRwczovL25l
-dGRldi1haS5ib3RzLmxpbnV4LmRldi9zYXNoaWtvLyMvcGF0Y2hzZXQvMjAyNjEwMTgxMTI5NTUu
-NjE0NzAtMS1xLmguaGFjay53aW50ZXIlNDBnbWFpbC5jb20KQ2M6IHN0YWJsZUB2Z2VyLmtlcm5l
-bC5vcmcKU2lnbmVkLW9mZi1ieTogSmFtYWwgSGFkaSBTYWxpbSA8amhzQG1vamF0YXR1LmNvbT4K
-LS0tCnY0OgotIHVud2luZCB0aGUgY2FsbGJhY2tzIGEgc3VjY2Vzc2Z1bCBpbmRpcmVjdCBwbGF5
-YmFjayBib3VuZCB3aGVuIHRoZSBuby1uZG8KICBiaW5kIGlzIHRoZW4gcmVqZWN0ZWQgKG1haW4t
-MS0wKTsKLSBob25vdXIgYGJvdW5kYCBpbiB0Y2ZfYmxvY2tfdW5iaW5kKCk6IGEgbmV2ZXItcGxh
-eWVkLWJhY2sgY2FsbGJhY2sgc2tpcHMgdGhlCiAgcmVtb3ZhbCBwbGF5YmFjayBhbmQgdGhlIGxv
-Y2tlZGRldmNudCBkZWNyZW1lbnQ7Ci0gb25lIGJsb2NrIHJlZmVyZW5jZSBwZXIgcHVibGlzaGVk
-IGluZGlyZWN0IGNhbGxiYWNrLCB0YWtlbiBiZWZvcmUgaXQgaXMKICByZWFjaGFibGUgYW5kIGRy
-b3BwZWQgb24gdGhlIGZyZWUgKGNvdmVycyB0aGUgcmVwbGF5LWNyZWF0ZWQgY2FsbGJhY2tzKTsK
-ICBvbmx5IGluZGlyZWN0IGNhbGxiYWNrcyBkcm9wIGl0ICh0aGUgbmRvX3NldHVwX3RjIGVycl91
-bnJvbGwgaGFzIG5vbmUpOwotIGRlZmVyIHRob3NlIHBpbiBkcm9wcyB1bnRpbCBibG9jay0+Y2Jf
-bG9jayBpcyByZWxlYXNlZDogdGhlIGxhc3QgZHJvcCBjYW4KICBmcmVlIHRoZSBibG9jaywgYW5k
-IGl0cyBjaGFpbiBmbHVzaCByZS1lbnRlcnMgY2JfbG9jazsKLSBtYXJrIGEgcmVjb3JkIGluIGZs
-aWdodCBvbmx5IGZvciB0aGUgY2xhc3NmdWwgdGMgYmxvY2sgYmluZCwgdGhlIG9ubHkgYmluZGVy
-CiAgdGhhdCBjbG9zZXMgaXQgKGZsb3dfaW5kcl9kZXZfYmluZF9kb25lKCkpOwotIGRlY2lkZSBs
-b2NrZWRkZXZjbnQgcGVyIGNhbGxiYWNrIGZyb20gaW5kci51bmxvY2tlZDsKLSBrZWVwIGEgYmlu
-ZCdzIGZsb3dfaW5kaXJfZGV2X2luZm8gb3V0IG9mIGEgY29uY3VycmVudCBwcm92aWRlciByZXBs
-YXkgdW50aWwKICB0aGUgYmluZCBjb21wbGV0ZXMgKHRoZSB0cmFkZS1vZmYgaXMgaW4gdGhlIGJv
-ZHkpOwotIHJlYWQgdGhlIGhhbmRvZmYgc3RhdGUgdW5kZXIgcnRubC9jYl9sb2NrIGFuZCBjYXJy
-eSBpbmRyLnVubG9ja2VkIGludG8gdGhlCiAgdW5iaW5kIChtYWluLTUtMTEvMTMpOwotIHRoZSBu
-ZXZlci1wbGF5ZWQtYmFjayBjbGVhbnVwIHN0YXlzIHBsYXliYWNrLWZyZWUgKG1haW4tMS0xKS4K
-CiBpbmNsdWRlL25ldC9mbG93X29mZmxvYWQuaCB8ICAxNSArKysKIG5ldC9jb3JlL2Zsb3dfb2Zm
-bG9hZC5jICAgIHwgIDkzICsrKysrKysrKysrKysrKy0tCiBuZXQvc2NoZWQvY2xzX2FwaS5jICAg
-ICAgICB8IDIwMSArKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrLS0tLS0tCiAzIGZpbGVz
-IGNoYW5nZWQsIDI2NSBpbnNlcnRpb25zKCspLCA0NCBkZWxldGlvbnMoLSkKCmRpZmYgLS1naXQg
-YS9pbmNsdWRlL25ldC9mbG93X29mZmxvYWQuaCBiL2luY2x1ZGUvbmV0L2Zsb3dfb2ZmbG9hZC5o
-CmluZGV4IDcwYTAyZWUxNDMwOC4uMjkzYmYwNzFhNWU4IDEwMDY0NAotLS0gYS9pbmNsdWRlL25l
-dC9mbG93X29mZmxvYWQuaAorKysgYi9pbmNsdWRlL25ldC9mbG93X29mZmxvYWQuaApAQCAtNTk5
-LDYgKzU5OSw5IEBAIHN0cnVjdCBmbG93X2Jsb2NrX29mZmxvYWQgewogCXN0cnVjdCBuZXRsaW5r
-X2V4dF9hY2sgKmV4dGFjazsKIAlzdHJ1Y3QgUWRpc2MgKnNjaDsKIAlzdHJ1Y3QgbGlzdF9oZWFk
-ICpjYl9saXN0X2hlYWQ7CisJLyogVGFrZS9kcm9wIG9uZSBibG9jayByZWZlcmVuY2UgcGVyIHB1
-Ymxpc2hlZCBpbmRpcmVjdCBjYWxsYmFjay4gKi8KKwl2b2lkICgqYmxvY2tfZ2V0KSh2b2lkICpk
-YXRhKTsKKwl2b2lkICgqYmxvY2tfcHV0KSh2b2lkICpkYXRhKTsKIH07CiAKIGVudW0gdGNfc2V0
-dXBfdHlwZTsKQEAgLTYxNSw2ICs2MTgsOSBAQCBzdHJ1Y3QgZmxvd19ibG9ja19pbmRyIHsKIAl2
-b2lkCQkJCSpkYXRhOwogCXZvaWQJCQkJKmNiX3ByaXY7CiAJdm9pZAkJCQkoKmNsZWFudXApKHN0
-cnVjdCBmbG93X2Jsb2NrX2NiICpibG9ja19jYik7CisJdm9pZAkJCQkoKmJsb2NrX3B1dCkodm9p
-ZCAqZGF0YSk7CisJYm9vbAkJCQl1bmxvY2tlZDsKKwlib29sCQkJCWNsYWltZWQ7CiB9OwogCiBz
-dHJ1Y3QgZmxvd19ibG9ja19jYiB7CkBAIC02MjYsNiArNjMyLDcgQEAgc3RydWN0IGZsb3dfYmxv
-Y2tfY2IgewogCXZvaWQJCQkoKnJlbGVhc2UpKHZvaWQgKmNiX3ByaXYpOwogCXN0cnVjdCBmbG93
-X2Jsb2NrX2luZHIJaW5kcjsKIAl1bnNpZ25lZCBpbnQJCXJlZmNudDsKKwlib29sCQkJYm91bmQ7
-CiB9OwogCiBzdHJ1Y3QgZmxvd19ibG9ja19jYiAqZmxvd19ibG9ja19jYl9hbGxvYyhmbG93X3Nl
-dHVwX2NiX3QgKmNiLApAQCAtNjQwLDYgKzY0Nyw5IEBAIHN0cnVjdCBmbG93X2Jsb2NrX2NiICpm
-bG93X2luZHJfYmxvY2tfY2JfYWxsb2MoZmxvd19zZXR1cF9jYl90ICpjYiwKIAkJCQkJICAgICAg
-IHZvaWQgKmluZHJfY2JfcHJpdiwKIAkJCQkJICAgICAgIHZvaWQgKCpjbGVhbnVwKShzdHJ1Y3Qg
-Zmxvd19ibG9ja19jYiAqYmxvY2tfY2IpKTsKIHZvaWQgZmxvd19ibG9ja19jYl9mcmVlKHN0cnVj
-dCBmbG93X2Jsb2NrX2NiICpibG9ja19jYik7Citib29sIGZsb3dfaW5kcl9ibG9ja19jYl91bmxp
-bmsoc3RydWN0IGZsb3dfYmxvY2tfY2IgKmJsb2NrX2NiKTsKK3ZvaWQgZmxvd19pbmRyX2Rldl9i
-aW5kX2RvbmUodm9pZCAqZGF0YSwgc3RydWN0IG5ldF9kZXZpY2UgKmRldiwKKwkJCSAgICAgc3Ry
-dWN0IFFkaXNjICpzY2gpOwogCiBzdHJ1Y3QgZmxvd19ibG9ja19jYiAqZmxvd19ibG9ja19jYl9s
-b29rdXAoc3RydWN0IGZsb3dfYmxvY2sgKmJsb2NrLAogCQkJCQkgICBmbG93X3NldHVwX2NiX3Qg
-KmNiLCB2b2lkICpjYl9pZGVudCk7CkBAIC02NjMsNiArNjczLDExIEBAIHN0YXRpYyBpbmxpbmUg
-dm9pZCBmbG93X2Jsb2NrX2NiX3JlbW92ZShzdHJ1Y3QgZmxvd19ibG9ja19jYiAqYmxvY2tfY2Is
-CiBzdGF0aWMgaW5saW5lIHZvaWQgZmxvd19pbmRyX2Jsb2NrX2NiX3JlbW92ZShzdHJ1Y3QgZmxv
-d19ibG9ja19jYiAqYmxvY2tfY2IsCiAJCQkJCSAgICAgc3RydWN0IGZsb3dfYmxvY2tfb2ZmbG9h
-ZCAqb2ZmbG9hZCkKIHsKKwkvKiBDYXJyeSB0aGUgYmluZCdzIHNldHRpbmcgb24gdGhlIHVuYmlu
-ZCBvZmZsb2FkIGZvciBjb25zdW1lcnMgdGhhdAorCSAqIHJlYWQgaXQ7IHRjZl9ibG9ja191bmJp
-bmQoKSBiYWxhbmNlcyBsb2NrZWRkZXZjbnQgZnJvbQorCSAqIGJsb2NrX2NiLT5pbmRyLnVubG9j
-a2VkIGl0c2VsZi4KKwkgKi8KKwlvZmZsb2FkLT51bmxvY2tlZF9kcml2ZXJfY2IgPSBibG9ja19j
-Yi0+aW5kci51bmxvY2tlZDsKIAlsaXN0X2RlbCgmYmxvY2tfY2ItPmluZHIubGlzdCk7CiAJbGlz
-dF9tb3ZlKCZibG9ja19jYi0+bGlzdCwgJm9mZmxvYWQtPmNiX2xpc3QpOwogfQpkaWZmIC0tZ2l0
-IGEvbmV0L2NvcmUvZmxvd19vZmZsb2FkLmMgYi9uZXQvY29yZS9mbG93X29mZmxvYWQuYwppbmRl
-eCA1MDcxZDdmZTZjZTIuLjhiNmM2NmViNDY5NiAxMDA2NDQKLS0tIGEvbmV0L2NvcmUvZmxvd19v
-ZmZsb2FkLmMKKysrIGIvbmV0L2NvcmUvZmxvd19vZmZsb2FkLmMKQEAgLTI2Niw2ICsyNjYsOSBA
-QCBzdHJ1Y3QgZmxvd19ibG9ja19jYiAqZmxvd19ibG9ja19jYl9hbGxvYyhmbG93X3NldHVwX2Ni
-X3QgKmNiLAogCWlmICghYmxvY2tfY2IpCiAJCXJldHVybiBFUlJfUFRSKC1FTk9NRU0pOwogCisJ
-SU5JVF9MSVNUX0hFQUQoJmJsb2NrX2NiLT5kcml2ZXJfbGlzdCk7CisJSU5JVF9MSVNUX0hFQUQo
-JmJsb2NrX2NiLT5pbmRyLmxpc3QpOworCiAJYmxvY2tfY2ItPmNiID0gY2I7CiAJYmxvY2tfY2It
-PmNiX2lkZW50ID0gY2JfaWRlbnQ7CiAJYmxvY2tfY2ItPmNiX3ByaXYgPSBjYl9wcml2OwpAQCAt
-NDEwLDYgKzQxMyw5IEBAIHN0cnVjdCBmbG93X2luZGlyX2Rldl9pbmZvIHsKIAllbnVtIGZsb3df
-YmxvY2tfY29tbWFuZCBjb21tYW5kOwogCWVudW0gZmxvd19ibG9ja19iaW5kZXJfdHlwZSBiaW5k
-ZXJfdHlwZTsKIAlzdHJ1Y3QgbGlzdF9oZWFkICpjYl9saXN0OworCXZvaWQgKCpibG9ja19nZXQp
-KHZvaWQgKmRhdGEpOworCXZvaWQgKCpibG9ja19wdXQpKHZvaWQgKmRhdGEpOworCWJvb2wgaW5f
-ZmxpZ2h0OwogfTsKIAogc3RhdGljIHZvaWQgZXhpc3RpbmdfcWRpc2NzX3JlZ2lzdGVyKGZsb3df
-aW5kcl9ibG9ja19iaW5kX2NiX3QgKmNiLCB2b2lkICpjYl9wcml2KQpAQCAtNDE4LDkgKzQyNCwx
-NiBAQCBzdGF0aWMgdm9pZCBleGlzdGluZ19xZGlzY3NfcmVnaXN0ZXIoZmxvd19pbmRyX2Jsb2Nr
-X2JpbmRfY2JfdCAqY2IsIHZvaWQgKmNiX3ByaQogCXN0cnVjdCBmbG93X2luZGlyX2Rldl9pbmZv
-ICpjdXI7CiAKIAlsaXN0X2Zvcl9lYWNoX2VudHJ5KGN1ciwgJmZsb3dfaW5kaXJfZGV2X2xpc3Qs
-IGxpc3QpIHsKKwkJLyogVGhlIGJpbmQgdGhhdCBwdWJsaXNoZWQgdGhpcyByZWNvcmQgaXMgc3Rp
-bGwgcnVubmluZzsgYQorCQkgKiByZXBsYXkgbm93IHdvdWxkIHNwbGljZSBpbnRvIGEgbGlzdCB0
-Y2ZfYmxvY2tfYmluZCgpIG93bnMuCisJCSAqLworCQlpZiAoY3VyLT5pbl9mbGlnaHQpCisJCQlj
-b250aW51ZTsKIAkJbWVtc2V0KCZibywgMCwgc2l6ZW9mKGJvKSk7CiAJCWJvLmNvbW1hbmQgPSBj
-dXItPmNvbW1hbmQ7CiAJCWJvLmJpbmRlcl90eXBlID0gY3VyLT5iaW5kZXJfdHlwZTsKKwkJYm8u
-YmxvY2tfZ2V0ID0gY3VyLT5ibG9ja19nZXQ7CisJCWJvLmJsb2NrX3B1dCA9IGN1ci0+YmxvY2tf
-cHV0OwogCQlJTklUX0xJU1RfSEVBRCgmYm8uY2JfbGlzdCk7CiAJCWNiKGN1ci0+ZGV2LCBjdXIt
-PnNjaCwgY2JfcHJpdiwgY3VyLT50eXBlLCAmYm8sIGN1ci0+ZGF0YSwgY3VyLT5jbGVhbnVwKTsK
-IAkJbGlzdF9zcGxpY2UoJmJvLmNiX2xpc3QsIGN1ci0+Y2JfbGlzdCk7CkBAIC00NjUsOCArNDc4
-LDEwIEBAIHN0YXRpYyB2b2lkIF9fZmxvd19ibG9ja19pbmRyX2NsZWFudXAodm9pZCAoKnJlbGVh
-c2UpKHZvaWQgKmNiX3ByaXYpLAogCiAJbGlzdF9mb3JfZWFjaF9lbnRyeV9zYWZlKHRoaXMsIG5l
-eHQsICZmbG93X2Jsb2NrX2luZHJfbGlzdCwgaW5kci5saXN0KSB7CiAJCWlmICh0aGlzLT5yZWxl
-YXNlID09IHJlbGVhc2UgJiYKLQkJICAgIHRoaXMtPmluZHIuY2JfcHJpdiA9PSBjYl9wcml2KQor
-CQkgICAgdGhpcy0+aW5kci5jYl9wcml2ID09IGNiX3ByaXYpIHsKIAkJCWxpc3RfbW92ZSgmdGhp
-cy0+aW5kci5saXN0LCBjbGVhbnVwX2xpc3QpOworCQkJdGhpcy0+aW5kci5jbGFpbWVkID0gdHJ1
-ZTsKKwkJfQogCX0KIH0KIApAQCAtNTIzLDYgKzUzOCwxNCBAQCBzdGF0aWMgdm9pZCBmbG93X2Js
-b2NrX2luZHJfaW5pdChzdHJ1Y3QgZmxvd19ibG9ja19jYiAqZmxvd19ibG9jaywKIAlmbG93X2Js
-b2NrLT5pbmRyLmRldiA9IGRldjsKIAlmbG93X2Jsb2NrLT5pbmRyLnNjaCA9IHNjaDsKIAlmbG93
-X2Jsb2NrLT5pbmRyLmNsZWFudXAgPSBjbGVhbnVwOworCWZsb3dfYmxvY2stPmluZHIudW5sb2Nr
-ZWQgPSBiby0+dW5sb2NrZWRfZHJpdmVyX2NiOworCS8qIFBpbiB0aGUgYmxvY2sgYmVmb3JlIHRo
-ZSBjYWxsYmFjayBiZWNvbWVzIHJlYWNoYWJsZSBvbgorCSAqIGZsb3dfYmxvY2tfaW5kcl9saXN0
-OyB0aGUgZnJlZSBwYXRoIGRyb3BzIHRoZSByZWZlcmVuY2UuCisJICovCisJaWYgKGJvLT5ibG9j
-a19nZXQpIHsKKwkJYm8tPmJsb2NrX2dldChkYXRhKTsKKwkJZmxvd19ibG9jay0+aW5kci5ibG9j
-a19wdXQgPSBiby0+YmxvY2tfcHV0OworCX0KIH0KIAogc3RydWN0IGZsb3dfYmxvY2tfY2IgKmZs
-b3dfaW5kcl9ibG9ja19jYl9hbGxvYyhmbG93X3NldHVwX2NiX3QgKmNiLApAQCAtNTgxLDI0ICs2
-MDQsNzIgQEAgc3RhdGljIGludCBpbmRpcl9kZXZfYWRkKHZvaWQgKmRhdGEsIHN0cnVjdCBuZXRf
-ZGV2aWNlICpkZXYsIHN0cnVjdCBRZGlzYyAqc2NoLAogCWluZm8tPmNvbW1hbmQgPSBiby0+Y29t
-bWFuZDsKIAlpbmZvLT5iaW5kZXJfdHlwZSA9IGJvLT5iaW5kZXJfdHlwZTsKIAlpbmZvLT5jYl9s
-aXN0ID0gYm8tPmNiX2xpc3RfaGVhZDsKLQorCWluZm8tPmJsb2NrX2dldCA9IGJvLT5ibG9ja19n
-ZXQ7CisJaW5mby0+YmxvY2tfcHV0ID0gYm8tPmJsb2NrX3B1dDsKKwkvKiBPbmx5IHRoZSBjbGFz
-c2Z1bCB0YyBibG9jayBiaW5kIGNsb3NlcyB0aGUgcmVjb3JkOiBjbHNfYXBpIGNhbGxzCisJICog
-Zmxvd19pbmRyX2Rldl9iaW5kX2RvbmUoKSBvbmNlIHRjZl9ibG9ja19iaW5kKCkgaGFzIHRha2Vu
-IG93bmVyc2hpcAorCSAqIG9mIHRoZSBjYWxsYmFjayBsaXN0LiBUaGUgbmZ0IGFuZCBmbG93LXRh
-YmxlIGJpbmRlcnMgbmV2ZXIgY2FsbCBpdCwKKwkgKiBzbyBtYXJraW5nIHRoZWlyIHJlY29yZHMg
-d291bGQga2VlcCB0aGVtIG91dCBvZiBhIGxhdGVyIHJlcGxheS4KKwkgKi8KKwlpbmZvLT5pbl9m
-bGlnaHQgPSB0eXBlID09IFRDX1NFVFVQX0JMT0NLICYmIHNjaDsKIAlsaXN0X2FkZCgmaW5mby0+
-bGlzdCwgJmZsb3dfaW5kaXJfZGV2X2xpc3QpOwogCXJldHVybiAwOwogfQogCi1zdGF0aWMgaW50
-IGluZGlyX2Rldl9yZW1vdmUodm9pZCAqZGF0YSkKK3N0YXRpYyBpbnQgaW5kaXJfZGV2X3JlbW92
-ZSh2b2lkICpkYXRhLCBzdHJ1Y3QgbmV0X2RldmljZSAqZGV2LAorCQkJICAgIHN0cnVjdCBRZGlz
-YyAqc2NoKQogewotCXN0cnVjdCBmbG93X2luZGlyX2Rldl9pbmZvICppbmZvOworCXN0cnVjdCBm
-bG93X2luZGlyX2Rldl9pbmZvICpjdXI7CiAKLQlpbmZvID0gZmluZF9pbmRpcl9kZXYoZGF0YSk7
-Ci0JaWYgKCFpbmZvKQotCQlyZXR1cm4gLUVOT0VOVDsKKwkvKiBBIHJlY29yZCBpcyBtYWRlIG9u
-Y2UgcGVyIGJsb2NrLCBieSB0aGUgZmlyc3QgaW5kaXJlY3QgYmluZGVyOyBtYXRjaAorCSAqIGRl
-diBhbmQgc2NoIHRvbywgb3IgYSBsYXRlciBiaW5kZXIncyBmYWlsdXJlIHJlbW92ZXMgaXQuCisJ
-ICovCisJbGlzdF9mb3JfZWFjaF9lbnRyeShjdXIsICZmbG93X2luZGlyX2Rldl9saXN0LCBsaXN0
-KSB7CisJCWlmIChjdXItPmRhdGEgIT0gZGF0YSB8fCBjdXItPmRldiAhPSBkZXYgfHwgY3VyLT5z
-Y2ggIT0gc2NoKQorCQkJY29udGludWU7CisJCWxpc3RfZGVsKCZjdXItPmxpc3QpOworCQlrZnJl
-ZShjdXIpOworCQlyZXR1cm4gMDsKKwl9CiAKLQlsaXN0X2RlbCgmaW5mby0+bGlzdCk7CisJcmV0
-dXJuIC1FTk9FTlQ7Cit9CiAKLQlrZnJlZShpbmZvKTsKLQlyZXR1cm4gMDsKKy8qIFRoZSBiaW5k
-IHRoYXQgcHVibGlzaGVkIHRoZSByZWNvcmQgaGFzIGNvbXBsZXRlZDsgYSBwcm92aWRlcgorICog
-cmVnaXN0cmF0aW9uIG1heSByZXBsYXkgaXQgZnJvbSBub3cgb24uCisgKi8KK3ZvaWQgZmxvd19p
-bmRyX2Rldl9iaW5kX2RvbmUodm9pZCAqZGF0YSwgc3RydWN0IG5ldF9kZXZpY2UgKmRldiwKKwkJ
-CSAgICAgc3RydWN0IFFkaXNjICpzY2gpCit7CisJc3RydWN0IGZsb3dfaW5kaXJfZGV2X2luZm8g
-KmN1cjsKKworCW11dGV4X2xvY2soJmZsb3dfaW5kcl9ibG9ja19sb2NrKTsKKwlsaXN0X2Zvcl9l
-YWNoX2VudHJ5KGN1ciwgJmZsb3dfaW5kaXJfZGV2X2xpc3QsIGxpc3QpIHsKKwkJaWYgKGN1ci0+
-ZGF0YSA9PSBkYXRhICYmIGN1ci0+ZGV2ID09IGRldiAmJiBjdXItPnNjaCA9PSBzY2gpIHsKKwkJ
-CWN1ci0+aW5fZmxpZ2h0ID0gZmFsc2U7CisJCQlicmVhazsKKwkJfQorCX0KKwltdXRleF91bmxv
-Y2soJmZsb3dfaW5kcl9ibG9ja19sb2NrKTsKK30KK0VYUE9SVF9TWU1CT0woZmxvd19pbmRyX2Rl
-dl9iaW5kX2RvbmUpOworCisvKiBUcnVlIHdoZW4gdGhlIGNhbGxlciBzdGlsbCBvd25zIHRoZSBj
-YWxsYmFjazsgZmFsc2Ugb25jZSBhIGNvbmN1cnJlbnQKKyAqIHVucmVnaXN0ZXIgaGFzIGNsYWlt
-ZWQgaXQgYW5kIG93bnMgdGhlIGZyZWUuCisgKi8KK2Jvb2wgZmxvd19pbmRyX2Jsb2NrX2NiX3Vu
-bGluayhzdHJ1Y3QgZmxvd19ibG9ja19jYiAqYmxvY2tfY2IpCit7CisJYm9vbCBvdXJzOworCisJ
-bXV0ZXhfbG9jaygmZmxvd19pbmRyX2Jsb2NrX2xvY2spOworCW91cnMgPSAhYmxvY2tfY2ItPmlu
-ZHIuY2xhaW1lZDsKKwlpZiAob3VycykKKwkJbGlzdF9kZWxfaW5pdCgmYmxvY2tfY2ItPmluZHIu
-bGlzdCk7CisJbXV0ZXhfdW5sb2NrKCZmbG93X2luZHJfYmxvY2tfbG9jayk7CisKKwlyZXR1cm4g
-b3VyczsKIH0KK0VYUE9SVF9TWU1CT0woZmxvd19pbmRyX2Jsb2NrX2NiX3VubGluayk7CiAKIGlu
-dCBmbG93X2luZHJfZGV2X3NldHVwX29mZmxvYWQoc3RydWN0IG5ldF9kZXZpY2UgKmRldiwJc3Ry
-dWN0IFFkaXNjICpzY2gsCiAJCQkJZW51bSB0Y19zZXR1cF90eXBlIHR5cGUsIHZvaWQgKmRhdGEs
-CkBAIC02MTQsNyArNjg1LDcgQEAgaW50IGZsb3dfaW5kcl9kZXZfc2V0dXBfb2ZmbG9hZChzdHJ1
-Y3QgbmV0X2RldmljZSAqZGV2LAlzdHJ1Y3QgUWRpc2MgKnNjaCwKIAkJaWYgKGJvLT5jb21tYW5k
-ID09IEZMT1dfQkxPQ0tfQklORCkKIAkJCWluZGlyX2Rldl9hZGQoZGF0YSwgZGV2LCBzY2gsIHR5
-cGUsIGNsZWFudXAsIGJvKTsKIAkJZWxzZSBpZiAoYm8tPmNvbW1hbmQgPT0gRkxPV19CTE9DS19V
-TkJJTkQpCi0JCQlpbmRpcl9kZXZfcmVtb3ZlKGRhdGEpOworCQkJaW5kaXJfZGV2X3JlbW92ZShk
-YXRhLCBkZXYsIHNjaCk7CiAJfQogCiAJbGlzdF9mb3JfZWFjaF9lbnRyeSh0aGlzLCAmZmxvd19i
-bG9ja19pbmRyX2Rldl9saXN0LCBsaXN0KSB7CmRpZmYgLS1naXQgYS9uZXQvc2NoZWQvY2xzX2Fw
-aS5jIGIvbmV0L3NjaGVkL2Nsc19hcGkuYwppbmRleCA1YjNjOTc3YTUyNWIuLmRkZWVhZWVlMmYx
-NSAxMDA2NDQKLS0tIGEvbmV0L3NjaGVkL2Nsc19hcGkuYworKysgYi9uZXQvc2NoZWQvY2xzX2Fw
-aS5jCkBAIC03ODYsNyArNzg2LDQ0IEBAIHN0YXRpYyB2b2lkIHRjZl9jaGFpbl9mbHVzaChzdHJ1
-Y3QgdGNmX2NoYWluICpjaGFpbiwgYm9vbCBydG5sX2hlbGQpCiB9CiAKIHN0YXRpYyBpbnQgdGNm
-X2Jsb2NrX3NldHVwKHN0cnVjdCB0Y2ZfYmxvY2sgKmJsb2NrLAotCQkJICAgc3RydWN0IGZsb3df
-YmxvY2tfb2ZmbG9hZCAqYm8pOworCQkJICAgc3RydWN0IGZsb3dfYmxvY2tfb2ZmbG9hZCAqYm8s
-CisJCQkgICBzdHJ1Y3QgbGlzdF9oZWFkICpkZWZlcnJlZCk7CisKK3N0YXRpYyB2b2lkIHRjZl9i
-bG9ja19yZWZjbnRfcHV0KHN0cnVjdCB0Y2ZfYmxvY2sgKmJsb2NrLCBib29sIHJ0bmxfaGVsZCk7
-CisKKy8qIE9uZSBibG9jayByZWZlcmVuY2UgcGVyIHB1Ymxpc2hlZCBpbmRpcmVjdCBjYWxsYmFj
-azogdGFrZW4gYmVmb3JlIHRoZQorICogY2FsbGJhY2sgaXMgcmVhY2hhYmxlIG9uIGZsb3dfYmxv
-Y2tfaW5kcl9saXN0IGFuZCBkcm9wcGVkIG9uIHRoZSBmcmVlLgorICovCitzdGF0aWMgdm9pZCB0
-Y2ZfYmxvY2tfb2ZmbG9hZF9nZXQodm9pZCAqZGF0YSkKK3sKKwlzdHJ1Y3QgdGNmX2Jsb2NrICpi
-bG9jayA9IGRhdGE7CisKKwlyZWZjb3VudF9pbmMoJmJsb2NrLT5yZWZjbnQpOworfQorCitzdGF0
-aWMgdm9pZCB0Y2ZfYmxvY2tfb2ZmbG9hZF9wdXQodm9pZCAqZGF0YSkKK3sKKwl0Y2ZfYmxvY2tf
-cmVmY250X3B1dChkYXRhLCB0cnVlKTsKK30KKworLyogUnVuIHRoZSBwaW4gZHJvcHMgYW4gdW5i
-aW5kIGNvbGxlY3RlZCBhZnRlciBibG9jay0+Y2JfbG9jayBpcyByZWxlYXNlZDoKKyAqIHRoZSBs
-YXN0IGRyb3AgY2FuIGZyZWUgdGhlIGJsb2NrLCBhbmQgaXRzIGNoYWluIGZsdXNoIHJlLWVudGVy
-cyBjYl9sb2NrLgorICovCitzdGF0aWMgdm9pZCB0Y2ZfYmxvY2tfcHV0X2RlZmVycmVkKHN0cnVj
-dCBsaXN0X2hlYWQgKmRlZmVycmVkKQoreworCXN0cnVjdCBmbG93X2Jsb2NrX2NiICpibG9ja19j
-YiwgKm5leHQ7CisJdm9pZCAoKmJsb2NrX3B1dCkodm9pZCAqZGF0YSk7CisJdm9pZCAqcHV0X2Rh
-dGE7CisKKwlsaXN0X2Zvcl9lYWNoX2VudHJ5X3NhZmUoYmxvY2tfY2IsIG5leHQsIGRlZmVycmVk
-LCBsaXN0KSB7CisJCWJsb2NrX3B1dCA9IGJsb2NrX2NiLT5pbmRyLmJsb2NrX3B1dDsKKwkJcHV0
-X2RhdGEgPSBibG9ja19jYi0+aW5kci5kYXRhOworCQlsaXN0X2RlbF9pbml0KCZibG9ja19jYi0+
-bGlzdCk7CisJCWZsb3dfYmxvY2tfY2JfZnJlZShibG9ja19jYik7CisJCWlmIChibG9ja19wdXQp
-CisJCQlibG9ja19wdXQocHV0X2RhdGEpOworCX0KK30KIAogc3RhdGljIHZvaWQgdGNmX2Jsb2Nr
-X29mZmxvYWRfaW5pdChzdHJ1Y3QgZmxvd19ibG9ja19vZmZsb2FkICpibywKIAkJCQkgICBzdHJ1
-Y3QgbmV0X2RldmljZSAqZGV2LCBzdHJ1Y3QgUWRpc2MgKnNjaCwKQEAgLTc5NSw2ICs4MzIsOCBA
-QCBzdGF0aWMgdm9pZCB0Y2ZfYmxvY2tfb2ZmbG9hZF9pbml0KHN0cnVjdCBmbG93X2Jsb2NrX29m
-ZmxvYWQgKmJvLAogCQkJCSAgIHN0cnVjdCBmbG93X2Jsb2NrICpmbG93X2Jsb2NrLAogCQkJCSAg
-IGJvb2wgc2hhcmVkLCBzdHJ1Y3QgbmV0bGlua19leHRfYWNrICpleHRhY2spCiB7CisJYm8tPmJs
-b2NrX2dldCA9IHRjZl9ibG9ja19vZmZsb2FkX2dldDsKKwliby0+YmxvY2tfcHV0ID0gdGNmX2Js
-b2NrX29mZmxvYWRfcHV0OwogCWJvLT5uZXQgPSBkZXZfbmV0KGRldik7CiAJYm8tPmNvbW1hbmQg
-PSBjb21tYW5kOwogCWJvLT5iaW5kZXJfdHlwZSA9IGJpbmRlcl90eXBlOwpAQCAtODA3LDI5ICs4
-NDYsNzggQEAgc3RhdGljIHZvaWQgdGNmX2Jsb2NrX29mZmxvYWRfaW5pdChzdHJ1Y3QgZmxvd19i
-bG9ja19vZmZsb2FkICpibywKIH0KIAogc3RhdGljIHZvaWQgdGNmX2Jsb2NrX3VuYmluZChzdHJ1
-Y3QgdGNmX2Jsb2NrICpibG9jaywKLQkJCSAgICAgc3RydWN0IGZsb3dfYmxvY2tfb2ZmbG9hZCAq
-Ym8pOworCQkJICAgICBzdHJ1Y3QgZmxvd19ibG9ja19vZmZsb2FkICpibywKKwkJCSAgICAgc3Ry
-dWN0IGxpc3RfaGVhZCAqZGVmZXJyZWQpOwogCiBzdGF0aWMgdm9pZCB0Y19ibG9ja19pbmRyX2Ns
-ZWFudXAoc3RydWN0IGZsb3dfYmxvY2tfY2IgKmJsb2NrX2NiKQogewogCXN0cnVjdCB0Y2ZfYmxv
-Y2sgKmJsb2NrID0gYmxvY2tfY2ItPmluZHIuZGF0YTsKIAlzdHJ1Y3QgbmV0X2RldmljZSAqZGV2
-ID0gYmxvY2tfY2ItPmluZHIuZGV2OwogCXN0cnVjdCBRZGlzYyAqc2NoID0gYmxvY2tfY2ItPmlu
-ZHIuc2NoOworCXZvaWQgKCpibG9ja19wdXQpKHZvaWQgKmRhdGEpID0gTlVMTDsKIAlzdHJ1Y3Qg
-bmV0bGlua19leHRfYWNrIGV4dGFjayA9IHt9OwogCXN0cnVjdCBmbG93X2Jsb2NrX29mZmxvYWQg
-Ym8gPSB7fTsKKwl2b2lkICpwdXRfZGF0YSA9IE5VTEw7CiAKKwkvKiB0Y2ZfYmxvY2tfb2ZmbG9h
-ZF9pbml0KCkgcmVhZHMgZGV2X25ldChkZXYpOyB0aGUgaGFuZG9mZiBmaWVsZHMgYXJlCisJICog
-d3JpdHRlbiB1bmRlciBjYl9sb2NrLiBUYWtlIGJvdGggYmVmb3JlIHJlYWRpbmcgZWl0aGVyLgor
-CSAqLworCXJ0bmxfbG9jaygpOworCWRvd25fd3JpdGUoJmJsb2NrLT5jYl9sb2NrKTsKIAl0Y2Zf
-YmxvY2tfb2ZmbG9hZF9pbml0KCZibywgZGV2LCBzY2gsIEZMT1dfQkxPQ0tfVU5CSU5ELAogCQkJ
-ICAgICAgIGJsb2NrX2NiLT5pbmRyLmJpbmRlcl90eXBlLAogCQkJICAgICAgICZibG9jay0+Zmxv
-d19ibG9jaywgdGNmX2Jsb2NrX3NoYXJlZChibG9jayksCiAJCQkgICAgICAgJmV4dGFjayk7Ci0J
-cnRubF9sb2NrKCk7Ci0JZG93bl93cml0ZSgmYmxvY2stPmNiX2xvY2spOwotCWxpc3RfZGVsKCZi
-bG9ja19jYi0+ZHJpdmVyX2xpc3QpOwotCWxpc3RfbW92ZSgmYmxvY2tfY2ItPmxpc3QsICZiby5j
-Yl9saXN0KTsKLQl0Y2ZfYmxvY2tfdW5iaW5kKGJsb2NrLCAmYm8pOworCS8qIFRoZSBiYWxhbmNl
-IGluIHRjZl9ibG9ja191bmJpbmQoKSByZWFkcyBpbmRyLnVubG9ja2VkOyBjYXJyeSBpdCBvbgor
-CSAqIHRoZSBvZmZsb2FkIHRvbyBmb3IgY29uc3VtZXJzIHRoYXQgcmVhZCB1bmxvY2tlZF9kcml2
-ZXJfY2IuCisJICovCisJYm8udW5sb2NrZWRfZHJpdmVyX2NiID0gYmxvY2tfY2ItPmluZHIudW5s
-b2NrZWQ7CisJYmxvY2tfcHV0ID0gYmxvY2tfY2ItPmluZHIuYmxvY2tfcHV0OworCXB1dF9kYXRh
-ID0gYmxvY2tfY2ItPmluZHIuZGF0YTsKKwlpZiAoIWJsb2NrX2NiLT5ib3VuZCkgeworCQkvKiBO
-ZXZlciBwbGF5ZWQgYmFjayAoZmFpbGVkIGJpbmQsIG9yIHJlcGxheWVkIGZyb20gYW4gZXhpc3Rp
-bmcKKwkJICogYmxvY2spOiBubyBvZmZsb2FkIHRvIHVud2luZCwgYnV0IHVubGluayBpdCBiZWZv
-cmUgZnJlZWluZy4KKwkJICovCisJCWxpc3RfZGVsX2luaXQoJmJsb2NrX2NiLT5kcml2ZXJfbGlz
-dCk7CisJCWxpc3RfZGVsX2luaXQoJmJsb2NrX2NiLT5saXN0KTsKKwkJZmxvd19ibG9ja19jYl9m
-cmVlKGJsb2NrX2NiKTsKKwl9IGVsc2UgeworCQlsaXN0X2RlbF9pbml0KCZibG9ja19jYi0+ZHJp
-dmVyX2xpc3QpOworCQlsaXN0X21vdmUoJmJsb2NrX2NiLT5saXN0LCAmYm8uY2JfbGlzdCk7CisJ
-CXRjZl9ibG9ja191bmJpbmQoYmxvY2ssICZibywgTlVMTCk7CisJfQogCXVwX3dyaXRlKCZibG9j
-ay0+Y2JfbG9jayk7CisJaWYgKGJsb2NrX3B1dCkKKwkJYmxvY2tfcHV0KHB1dF9kYXRhKTsKIAly
-dG5sX3VubG9jaygpOwogfQogCisvKiBVbmRvIHRoZSBpbmRpcmVjdCBiaW5kIHRjZl9ibG9ja19z
-ZXR1cCgpIHBlcmZvcm1lZCBmb3IgYSBkZXZpY2Ugd2l0aG91dAorICogbmRvX3NldHVwX3RjKCku
-IFRoZSBjYWxsZXIgaG9sZHMgYmxvY2stPmNiX2xvY2sgKGFuZCBydG5sKS4gVW5saWtlCisgKiB0
-Y2ZfYmxvY2tfb2ZmbG9hZF91bmJpbmQoKSB0aGlzIGRvZXMgbm90IHRvdWNoIG5vb2ZmbG9hZGRl
-dmNudDogYSByZWplY3RlZAorICogYmluZCBuZXZlciBpbmNyZW1lbnRlZCBpdC4KKyAqLworc3Rh
-dGljIGludCB0Y2ZfYmxvY2tfb2ZmbG9hZF91bmJpbmRfaW5kcihzdHJ1Y3QgdGNmX2Jsb2NrICpi
-bG9jaywKKwkJCQkJIHN0cnVjdCBuZXRfZGV2aWNlICpkZXYsCisJCQkJCSBzdHJ1Y3QgUWRpc2Mg
-KnNjaCwKKwkJCQkJIHN0cnVjdCB0Y2ZfYmxvY2tfZXh0X2luZm8gKmVpLAorCQkJCQkgc3RydWN0
-IG5ldGxpbmtfZXh0X2FjayAqZXh0YWNrLAorCQkJCQkgc3RydWN0IGxpc3RfaGVhZCAqZGVmZXJy
-ZWQpCit7CisJc3RydWN0IGZsb3dfYmxvY2tfb2ZmbG9hZCBibyA9IHt9OworCWludCBlcnI7CisK
-Kwl0Y2ZfYmxvY2tfb2ZmbG9hZF9pbml0KCZibywgZGV2LCBzY2gsIEZMT1dfQkxPQ0tfVU5CSU5E
-LAorCQkJICAgICAgIGVpLT5iaW5kZXJfdHlwZSwgJmJsb2NrLT5mbG93X2Jsb2NrLAorCQkJICAg
-ICAgIHRjZl9ibG9ja19zaGFyZWQoYmxvY2spLCBleHRhY2spOworCWVyciA9IGZsb3dfaW5kcl9k
-ZXZfc2V0dXBfb2ZmbG9hZChkZXYsIHNjaCwgVENfU0VUVVBfQkxPQ0ssIGJsb2NrLCAmYm8sCisJ
-CQkJCSAgdGNfYmxvY2tfaW5kcl9jbGVhbnVwKTsKKwlpZiAoZXJyIDwgMCkKKwkJcmV0dXJuIGVy
-cjsKKworCXJldHVybiB0Y2ZfYmxvY2tfc2V0dXAoYmxvY2ssICZibywgZGVmZXJyZWQpOworfQor
-CiBzdGF0aWMgYm9vbCB0Y2ZfYmxvY2tfb2ZmbG9hZF9pbl91c2Uoc3RydWN0IHRjZl9ibG9jayAq
-YmxvY2spCiB7CiAJcmV0dXJuIGF0b21pY19yZWFkKCZibG9jay0+b2ZmbG9hZGNudCk7CkBAIC04
-MzksNyArOTI3LDggQEAgc3RhdGljIGludCB0Y2ZfYmxvY2tfb2ZmbG9hZF9jbWQoc3RydWN0IHRj
-Zl9ibG9jayAqYmxvY2ssCiAJCQkJIHN0cnVjdCBuZXRfZGV2aWNlICpkZXYsIHN0cnVjdCBRZGlz
-YyAqc2NoLAogCQkJCSBzdHJ1Y3QgdGNmX2Jsb2NrX2V4dF9pbmZvICplaSwKIAkJCQkgZW51bSBm
-bG93X2Jsb2NrX2NvbW1hbmQgY29tbWFuZCwKLQkJCQkgc3RydWN0IG5ldGxpbmtfZXh0X2FjayAq
-ZXh0YWNrKQorCQkJCSBzdHJ1Y3QgbmV0bGlua19leHRfYWNrICpleHRhY2ssCisJCQkJIHN0cnVj
-dCBsaXN0X2hlYWQgKmRlZmVycmVkKQogewogCXN0cnVjdCBmbG93X2Jsb2NrX29mZmxvYWQgYm8g
-PSB7fTsKIApAQCAtODU3LDEyICs5NDYsMTQgQEAgc3RhdGljIGludCB0Y2ZfYmxvY2tfb2ZmbG9h
-ZF9jbWQoc3RydWN0IHRjZl9ibG9jayAqYmxvY2ssCiAJCQlyZXR1cm4gZXJyOwogCQl9CiAKLQkJ
-cmV0dXJuIHRjZl9ibG9ja19zZXR1cChibG9jaywgJmJvKTsKKwkJcmV0dXJuIHRjZl9ibG9ja19z
-ZXR1cChibG9jaywgJmJvLCBkZWZlcnJlZCk7CiAJfQogCiAJZmxvd19pbmRyX2Rldl9zZXR1cF9v
-ZmZsb2FkKGRldiwgc2NoLCBUQ19TRVRVUF9CTE9DSywgYmxvY2ssICZibywKIAkJCQkgICAgdGNf
-YmxvY2tfaW5kcl9jbGVhbnVwKTsKLQl0Y2ZfYmxvY2tfc2V0dXAoYmxvY2ssICZibyk7CisJdGNm
-X2Jsb2NrX3NldHVwKGJsb2NrLCAmYm8sIGRlZmVycmVkKTsKKwlpZiAoY29tbWFuZCA9PSBGTE9X
-X0JMT0NLX0JJTkQpCisJCWZsb3dfaW5kcl9kZXZfYmluZF9kb25lKGJsb2NrLCBkZXYsIHNjaCk7
-CiAKIAlyZXR1cm4gLUVPUE5PVFNVUFA7CiB9CkBAIC04NzIsNiArOTYzLDcgQEAgc3RhdGljIGlu
-dCB0Y2ZfYmxvY2tfb2ZmbG9hZF9iaW5kKHN0cnVjdCB0Y2ZfYmxvY2sgKmJsb2NrLCBzdHJ1Y3Qg
-UWRpc2MgKnEsCiAJCQkJICBzdHJ1Y3QgbmV0bGlua19leHRfYWNrICpleHRhY2spCiB7CiAJc3Ry
-dWN0IG5ldF9kZXZpY2UgKmRldiA9IHEtPmRldl9xdWV1ZS0+ZGV2OworCUxJU1RfSEVBRChkZWZl
-cnJlZCk7CiAJaW50IGVycjsKIAogCWRvd25fd3JpdGUoJmJsb2NrLT5jYl9sb2NrKTsKQEAgLTg4
-NywyMyArOTc5LDMwIEBAIHN0YXRpYyBpbnQgdGNmX2Jsb2NrX29mZmxvYWRfYmluZChzdHJ1Y3Qg
-dGNmX2Jsb2NrICpibG9jaywgc3RydWN0IFFkaXNjICpxLAogCQlnb3RvIGVycl91bmxvY2s7CiAJ
-fQogCi0JZXJyID0gdGNmX2Jsb2NrX29mZmxvYWRfY21kKGJsb2NrLCBkZXYsIHEsIGVpLCBGTE9X
-X0JMT0NLX0JJTkQsIGV4dGFjayk7CisJZXJyID0gdGNmX2Jsb2NrX29mZmxvYWRfY21kKGJsb2Nr
-LCBkZXYsIHEsIGVpLCBGTE9XX0JMT0NLX0JJTkQsIGV4dGFjaywKKwkJCQkgICAgJmRlZmVycmVk
-KTsKIAlpZiAoZXJyID09IC1FT1BOT1RTVVBQKQogCQlnb3RvIG5vX29mZmxvYWRfZGV2X2luYzsK
-IAlpZiAoZXJyKQogCQlnb3RvIGVycl91bmxvY2s7CiAKIAl1cF93cml0ZSgmYmxvY2stPmNiX2xv
-Y2spOworCXRjZl9ibG9ja19wdXRfZGVmZXJyZWQoJmRlZmVycmVkKTsKIAlyZXR1cm4gMDsKIAog
-bm9fb2ZmbG9hZF9kZXZfaW5jOgotCWlmICh0Y2ZfYmxvY2tfb2ZmbG9hZF9pbl91c2UoYmxvY2sp
-KQorCWlmICh0Y2ZfYmxvY2tfb2ZmbG9hZF9pbl91c2UoYmxvY2spKSB7CisJCWlmICghZGV2LT5u
-ZXRkZXZfb3BzLT5uZG9fc2V0dXBfdGMpCisJCQl0Y2ZfYmxvY2tfb2ZmbG9hZF91bmJpbmRfaW5k
-cihibG9jaywgZGV2LCBxLCBlaSwKKwkJCQkJCSAgICAgIGV4dGFjaywgJmRlZmVycmVkKTsKIAkJ
-Z290byBlcnJfdW5sb2NrOworCX0KIAogCWVyciA9IDA7CiAJYmxvY2stPm5vb2ZmbG9hZGRldmNu
-dCsrOwogZXJyX3VubG9jazoKIAl1cF93cml0ZSgmYmxvY2stPmNiX2xvY2spOworCXRjZl9ibG9j
-a19wdXRfZGVmZXJyZWQoJmRlZmVycmVkKTsKIAlyZXR1cm4gZXJyOwogfQogCkBAIC05MTEsMTgg
-KzEwMTAsMjIgQEAgc3RhdGljIHZvaWQgdGNmX2Jsb2NrX29mZmxvYWRfdW5iaW5kKHN0cnVjdCB0
-Y2ZfYmxvY2sgKmJsb2NrLCBzdHJ1Y3QgUWRpc2MgKnEsCiAJCQkJICAgICBzdHJ1Y3QgdGNmX2Js
-b2NrX2V4dF9pbmZvICplaSkKIHsKIAlzdHJ1Y3QgbmV0X2RldmljZSAqZGV2ID0gcS0+ZGV2X3F1
-ZXVlLT5kZXY7CisJTElTVF9IRUFEKGRlZmVycmVkKTsKIAlpbnQgZXJyOwogCiAJZG93bl93cml0
-ZSgmYmxvY2stPmNiX2xvY2spOwotCWVyciA9IHRjZl9ibG9ja19vZmZsb2FkX2NtZChibG9jaywg
-ZGV2LCBxLCBlaSwgRkxPV19CTE9DS19VTkJJTkQsIE5VTEwpOworCWVyciA9IHRjZl9ibG9ja19v
-ZmZsb2FkX2NtZChibG9jaywgZGV2LCBxLCBlaSwgRkxPV19CTE9DS19VTkJJTkQsIE5VTEwsCisJ
-CQkJICAgICZkZWZlcnJlZCk7CiAJaWYgKGVyciA9PSAtRU9QTk9UU1VQUCkKIAkJZ290byBub19v
-ZmZsb2FkX2Rldl9kZWM7CiAJdXBfd3JpdGUoJmJsb2NrLT5jYl9sb2NrKTsKKwl0Y2ZfYmxvY2tf
-cHV0X2RlZmVycmVkKCZkZWZlcnJlZCk7CiAJcmV0dXJuOwogCiBub19vZmZsb2FkX2Rldl9kZWM6
-CiAJV0FSTl9PTihibG9jay0+bm9vZmZsb2FkZGV2Y250LS0gPT0gMCk7CiAJdXBfd3JpdGUoJmJs
-b2NrLT5jYl9sb2NrKTsKKwl0Y2ZfYmxvY2tfcHV0X2RlZmVycmVkKCZkZWZlcnJlZCk7CiB9CiAK
-IHN0YXRpYyBpbnQKQEAgLTE2MzksMTAgKzE3NDIsMTEgQEAgdGNmX2Jsb2NrX3BsYXliYWNrX29m
-ZmxvYWRzKHN0cnVjdCB0Y2ZfYmxvY2sgKmJsb2NrLCBmbG93X3NldHVwX2NiX3QgKmNiLAogfQog
-CiBzdGF0aWMgaW50IHRjZl9ibG9ja19iaW5kKHN0cnVjdCB0Y2ZfYmxvY2sgKmJsb2NrLAotCQkJ
-ICBzdHJ1Y3QgZmxvd19ibG9ja19vZmZsb2FkICpibykKKwkJCSAgc3RydWN0IGZsb3dfYmxvY2tf
-b2ZmbG9hZCAqYm8sCisJCQkgIHN0cnVjdCBsaXN0X2hlYWQgKmRlZmVycmVkKQogewogCXN0cnVj
-dCBmbG93X2Jsb2NrX2NiICpibG9ja19jYiwgKm5leHQ7Ci0JaW50IGVyciwgaSA9IDA7CisJaW50
-IGVycjsKIAogCWxvY2tkZXBfYXNzZXJ0X2hlbGQoJmJsb2NrLT5jYl9sb2NrKTsKIApAQCAtMTY1
-MywxMCArMTc1NywxMCBAQCBzdGF0aWMgaW50IHRjZl9ibG9ja19iaW5kKHN0cnVjdCB0Y2ZfYmxv
-Y2sgKmJsb2NrLAogCQkJCQkJICBiby0+ZXh0YWNrKTsKIAkJaWYgKGVycikKIAkJCWdvdG8gZXJy
-X3Vucm9sbDsKKwkJYmxvY2tfY2ItPmJvdW5kID0gdHJ1ZTsKKwkJYmxvY2tfY2ItPmluZHIudW5s
-b2NrZWQgPSBiby0+dW5sb2NrZWRfZHJpdmVyX2NiOwogCQlpZiAoIWJvLT51bmxvY2tlZF9kcml2
-ZXJfY2IpCiAJCQlibG9jay0+bG9ja2VkZGV2Y250Kys7Ci0KLQkJaSsrOwogCX0KIAlsaXN0X3Nw
-bGljZSgmYm8tPmNiX2xpc3QsICZibG9jay0+Zmxvd19ibG9jay5jYl9saXN0KTsKIApAQCAtMTY2
-NCw5ICsxNzY4LDE2IEBAIHN0YXRpYyBpbnQgdGNmX2Jsb2NrX2JpbmQoc3RydWN0IHRjZl9ibG9j
-ayAqYmxvY2ssCiAKIGVycl91bnJvbGw6CiAJbGlzdF9mb3JfZWFjaF9lbnRyeV9zYWZlKGJsb2Nr
-X2NiLCBuZXh0LCAmYm8tPmNiX2xpc3QsIGxpc3QpIHsKLQkJbGlzdF9kZWwoJmJsb2NrX2NiLT5k
-cml2ZXJfbGlzdCk7Ci0JCWlmIChpLS0gPiAwKSB7Ci0JCQlsaXN0X2RlbCgmYmxvY2tfY2ItPmxp
-c3QpOworCQkvKiBVbmxpbmsgZmlyc3Q6IGEgZnJlZWQgbm9kZSBtdXN0IG5vdCBzdGF5IGEgbGlz
-dCBuZWlnaGJvdXIuICovCisJCWxpc3RfZGVsX2luaXQoJmJsb2NrX2NiLT5saXN0KTsKKwkJaWYg
-KCFmbG93X2luZHJfYmxvY2tfY2JfdW5saW5rKGJsb2NrX2NiKSkgeworCQkJLyogQ2xhaW1lZCBi
-eSBhIGNvbmN1cnJlbnQgdW5yZWdpc3Rlciwgd2hpY2ggb3ducyB0aGUKKwkJCSAqIGZyZWUgYW5k
-IGRyb3BzIHRoZSBwdWJsaXNoLXRpbWUgcmVmZXJlbmNlLgorCQkJICovCisJCQljb250aW51ZTsK
-KwkJfQorCQlsaXN0X2RlbF9pbml0KCZibG9ja19jYi0+ZHJpdmVyX2xpc3QpOworCQlpZiAoYmxv
-Y2tfY2ItPmJvdW5kKSB7CiAJCQl0Y2ZfYmxvY2tfcGxheWJhY2tfb2ZmbG9hZHMoYmxvY2ssIGJs
-b2NrX2NiLT5jYiwKIAkJCQkJCSAgICBibG9ja19jYi0+Y2JfcHJpdiwgZmFsc2UsCiAJCQkJCQkg
-ICAgdGNmX2Jsb2NrX29mZmxvYWRfaW5fdXNlKGJsb2NrKSwKQEAgLTE2NzQsNDMgKzE3ODUsNjcg
-QEAgc3RhdGljIGludCB0Y2ZfYmxvY2tfYmluZChzdHJ1Y3QgdGNmX2Jsb2NrICpibG9jaywKIAkJ
-CWlmICghYm8tPnVubG9ja2VkX2RyaXZlcl9jYikKIAkJCQlibG9jay0+bG9ja2VkZGV2Y250LS07
-CiAJCX0KLQkJZmxvd19ibG9ja19jYl9mcmVlKGJsb2NrX2NiKTsKKwkJaWYgKCFkZWZlcnJlZCkg
-eworCQkJLyogTm8gaW4tdHJlZSBjYWxsZXIgcGFzc2VzIE5VTEwgdG8gYSBiaW5kOyBkcm9wIHRo
-ZQorCQkJICogcGluIGhlcmUgZm9yIGEgaHlwb3RoZXRpY2FsIHN5bmNocm9ub3VzIG9uZS4gVGhl
-CisJCQkgKiBjYWxsZXIgc3RpbGwgaG9sZHMgaXRzIGJsb2NrIHJlZmVyZW5jZSwgc28gdGhpcwor
-CQkJICogZHJvcCBjYW5ub3QgYmUgdGhlIGxhc3QuCisJCQkgKi8KKwkJCWlmIChibG9ja19jYi0+
-aW5kci5ibG9ja19wdXQpCisJCQkJYmxvY2tfY2ItPmluZHIuYmxvY2tfcHV0KGJsb2NrKTsKKwkJ
-CWZsb3dfYmxvY2tfY2JfZnJlZShibG9ja19jYik7CisJCQljb250aW51ZTsKKwkJfQorCQlsaXN0
-X21vdmUoJmJsb2NrX2NiLT5saXN0LCBkZWZlcnJlZCk7CiAJfQogCiAJcmV0dXJuIGVycjsKIH0K
-IAogc3RhdGljIHZvaWQgdGNmX2Jsb2NrX3VuYmluZChzdHJ1Y3QgdGNmX2Jsb2NrICpibG9jaywK
-LQkJCSAgICAgc3RydWN0IGZsb3dfYmxvY2tfb2ZmbG9hZCAqYm8pCisJCQkgICAgIHN0cnVjdCBm
-bG93X2Jsb2NrX29mZmxvYWQgKmJvLAorCQkJICAgICBzdHJ1Y3QgbGlzdF9oZWFkICpkZWZlcnJl
-ZCkKIHsKIAlzdHJ1Y3QgZmxvd19ibG9ja19jYiAqYmxvY2tfY2IsICpuZXh0OwogCiAJbG9ja2Rl
-cF9hc3NlcnRfaGVsZCgmYmxvY2stPmNiX2xvY2spOwogCiAJbGlzdF9mb3JfZWFjaF9lbnRyeV9z
-YWZlKGJsb2NrX2NiLCBuZXh0LCAmYm8tPmNiX2xpc3QsIGxpc3QpIHsKLQkJdGNmX2Jsb2NrX3Bs
-YXliYWNrX29mZmxvYWRzKGJsb2NrLCBibG9ja19jYi0+Y2IsCi0JCQkJCSAgICBibG9ja19jYi0+
-Y2JfcHJpdiwgZmFsc2UsCi0JCQkJCSAgICB0Y2ZfYmxvY2tfb2ZmbG9hZF9pbl91c2UoYmxvY2sp
-LAotCQkJCQkgICAgTlVMTCk7Ci0JCWxpc3RfZGVsKCZibG9ja19jYi0+bGlzdCk7Ci0JCWZsb3df
-YmxvY2tfY2JfZnJlZShibG9ja19jYik7Ci0JCWlmICghYm8tPnVubG9ja2VkX2RyaXZlcl9jYikK
-LQkJCWJsb2NrLT5sb2NrZWRkZXZjbnQtLTsKKwkJaWYgKGJsb2NrX2NiLT5ib3VuZCkgeworCQkJ
-Ym9vbCBpbl91c2UgPSB0Y2ZfYmxvY2tfb2ZmbG9hZF9pbl91c2UoYmxvY2spOworCisJCQl0Y2Zf
-YmxvY2tfcGxheWJhY2tfb2ZmbG9hZHMoYmxvY2ssIGJsb2NrX2NiLT5jYiwKKwkJCQkJCSAgICBi
-bG9ja19jYi0+Y2JfcHJpdiwgZmFsc2UsCisJCQkJCQkgICAgaW5fdXNlLCBOVUxMKTsKKwkJCWlm
-ICghYmxvY2tfY2ItPmluZHIudW5sb2NrZWQpCisJCQkJYmxvY2stPmxvY2tlZGRldmNudC0tOwor
-CQl9CisJCS8qIEEgTlVMTCBsaXN0IG1lYW5zIHRoZSBjYWxsZXIgZHJvcHMgdGhlIHBpbiBhZnRl
-ciBjYl9sb2NrIGlzCisJCSAqIHJlbGVhc2VkICh0Y19ibG9ja19pbmRyX2NsZWFudXAoKSk7IGl0
-cyBjYWxsYmFjayBjYW4gYmUgdGhlCisJCSAqIGxhc3QgYmxvY2sgcmVmZXJlbmNlLCBzbyB0aGUg
-ZHJvcCBtdXN0IHN0YXkgb3V0IG9mIHRoaXMgbG9jay4KKwkJICovCisJCWlmICghZGVmZXJyZWQp
-IHsKKwkJCWxpc3RfZGVsX2luaXQoJmJsb2NrX2NiLT5saXN0KTsKKwkJCWZsb3dfYmxvY2tfY2Jf
-ZnJlZShibG9ja19jYik7CisJCQljb250aW51ZTsKKwkJfQorCQlsaXN0X21vdmUoJmJsb2NrX2Ni
-LT5saXN0LCBkZWZlcnJlZCk7CiAJfQogfQogCiBzdGF0aWMgaW50IHRjZl9ibG9ja19zZXR1cChz
-dHJ1Y3QgdGNmX2Jsb2NrICpibG9jaywKLQkJCSAgIHN0cnVjdCBmbG93X2Jsb2NrX29mZmxvYWQg
-KmJvKQorCQkJICAgc3RydWN0IGZsb3dfYmxvY2tfb2ZmbG9hZCAqYm8sCisJCQkgICBzdHJ1Y3Qg
-bGlzdF9oZWFkICpkZWZlcnJlZCkKIHsKIAlpbnQgZXJyOwogCiAJc3dpdGNoIChiby0+Y29tbWFu
-ZCkgewogCWNhc2UgRkxPV19CTE9DS19CSU5EOgotCQllcnIgPSB0Y2ZfYmxvY2tfYmluZChibG9j
-aywgYm8pOworCQllcnIgPSB0Y2ZfYmxvY2tfYmluZChibG9jaywgYm8sIGRlZmVycmVkKTsKIAkJ
-YnJlYWs7CiAJY2FzZSBGTE9XX0JMT0NLX1VOQklORDoKIAkJZXJyID0gMDsKLQkJdGNmX2Jsb2Nr
-X3VuYmluZChibG9jaywgYm8pOworCQl0Y2ZfYmxvY2tfdW5iaW5kKGJsb2NrLCBibywgZGVmZXJy
-ZWQpOwogCQlicmVhazsKIAlkZWZhdWx0OgogCQlXQVJOX09OX09OQ0UoMSk7Ci0tIAoyLjQzLjAK
-Cg==
---0000000000001454450662d1b72a--
+net: dsa: b53: add LED support for BCM53125
+
+This patch registers the BCM53125 port LEDs described under a user port's
+"leds" DT node as LED class devices that the netdev trigger can offload
+to the switch's LED controller. It plans the shared function words and
+maps under a new led_mutex. Only chips flagged with has_leds, today the
+BCM53125, register LEDs.
+
+> The mode maps act per port, so one LED cannot be switched on, off or
+> made to blink alone: there are no brightness or blink operations,
+> default-state is not applied, and an LED keeps its hardware function,
+> and its place in the order, when its trigger is removed.
+
+[Severity: Low]
+
+This isn't a bug, but some user-visible limitations are only described
+below the --- line, so they won't reach git history.
+
+A DT linux,default-trigger = "netdev" can't bind at boot. The LEDs
+register from .port_setup before dp->user exists, so
+b53_led_hw_control_get_device() returns NULL. netdev_trig_activate() then
+leaves the trigger with no device and no hw control.
+
+An LED can also be reported as offloaded when b53_led_hw_control_set()
+failed its recheck, because the netdev trigger ignores the return value.
+
+The trigger can also reach the user netdev outside its registered
+lifetime. See the comment on b53_led_hw_control_get_device() below.
+
+Could these be mentioned in the commit message itself?
+
+> diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
+> index ee2d27732c0c8..05d1329448d22 100644
+> --- a/drivers/net/dsa/b53/b53_common.c
+> +++ b/drivers/net/dsa/b53/b53_common.c
+
+[ ... ]
+
+> +static int b53_led_build_word(const u16 *funcs, u16 cur, u16 *word)
+> +{
+
+[ ... ]
+
+> +			if (keep & fits)
+> +				bit = keep;
+> +			else if (cur & fits)
+> +				bit = BIT(__fls(cur & fits));
+> +			else if (fits)
+> +				bit = BIT(__fls(fits));
+
+[Severity: Low]
+
+Can this fallback pick a function the driver doesn't model? The candidate
+mask includes B53_LED_PHYLED3, B53_LED_PHYLED4, COL and DPX_COL:
+
+#define B53_LED_FUNCS	(GENMASK(13, 0) | B53_LED_PHYLED3)
+
+Suppose LED1 is held as 1G_ACT (bit 13) and the current word has nothing
+above it. For LED0, b53_led_between(bit 13, 0) leaves only bit 15. LED0
+then shows the integrated PHY's LED3 signal, which depends on PHY LED
+registers this driver never programs.
+
+If LED0 has a DT node, b53_led_hw_control_get() then returns -EOPNOTSUPP,
+because PHYLED3 has no b53_led_funcs[] entry.
+
+> +			else if (i < last)
+> +				return -EOPNOTSUPP;
+> +		}
+> +		if (!bit)
+> +			break;
+
+[ ... ]
+
+> +static int b53_led_word_rank(u16 word, u16 new, const u16 *funcs,
+> +			     u16 users, u16 led_users)
+> +{
+> +	if (b53_led_head(word, hweight16(new)) == new)
+> +		return 0;
+> +	if (!users)
+> +		return 1;
+> +	if (b53_led_word_shows(word, funcs))
+> +		return 2;
+
+[Severity: Medium]
+
+The commit message says the port's other LEDs "keep their functions if
+the order allows, else take others that fit". The v3 changelog says "LEDs
+without a DT node no longer go dark". Does that still hold when the
+chosen word ranks 2 here?
+
+b53_led_word_shows() only checks the held positions, and b53_led_plan()
+doesn't rewrite a rank 2 word:
+
+	plan->rewrite = rank[plan->set] == 1 || rank[plan->set] == 3;
+
+So the plan->word that b53_led_build_word() built to keep the other LEDs
+lit is dropped. The port just switches FUNC_MAP to the other word.
+
+For example, port A has a DT node only for LED0 and requests LNK. A's
+current word is shared with another LED port and ranks 4. The other word
+is used by an LED port and holds only LNK, so it ranks 2. After the
+switch, LED1 shows b53_led_nth_func(word, 1) == 0 and goes dark.
+
+b53_led_build_word() can also return success with fewer LEDs lit. Take
+funcs = {LNK, 0, 0, 0} and a 4-function current word. LED1 gets PHYLED4
+(bit 0). For LED2, b53_led_between(0, BIT(0)) is 0, so nothing fits and
+the loop ends at:
+
+	if (!bit)
+		break;
+
+That leaves LEDs 2 and 3 dark. The comment above b53_led_build_word()
+says an LED "keeps one if it had one, as it may have no DT node".
+
+Should the commit message and changelog be adjusted, or should these
+cases be handled?
+
+[ ... ]
+
+> +	plan->set = rank[!cur] < rank[cur] ? !cur : cur;
+> +	plan->rewrite = rank[plan->set] == 1 || rank[plan->set] == 3;
+> +	plan->map = plan->set ? map | BIT(led->port) : map & ~BIT(led->port);
+
+[Severity: Medium]
+
+Can this change how many functions are set in a word, and so how many
+bits a port shifts out?
+
+The commit message says "A port shifts out the functions set in its
+word".
+
+b53_led_build_word() can shrink the word. A 4-function strap word with
+LED0 = LNK becomes LNK | PHYLED4, which is 2 bits. It can also grow the
+word when a DT LED index is past the current count.
+
+The rank 0 check in b53_led_word_rank() only compares the head of the
+candidate word, and rank 2 only the held positions. So switching FUNC_MAP
+can also change the port's count.
+
+Rank 1 and rank 3 rewrites never compare popcounts. A rank 3 rewrite also
+changes the count for every port without LED nodes that selects that
+word.
+
+Suppose a board feeds the serial LED stream into a chain of external
+shift registers, with positions fixed by the strap layout. Wouldn't a
+different bit count for one port move every later port's LEDs onto the
+wrong physical LEDs? This depends on how the BCM53125 lays out the
+stream, which I couldn't confirm from the code.
+
+[ ... ]
+
+> +static int b53_led_hw_control_set(struct led_classdev *ldev,
+> +				  unsigned long rules)
+> +{
+
+[ ... ]
+
+> +	mutex_lock(&dev->led_mutex);
+> +	ret = b53_led_plan(led, rules, &plan);
+> +	if (ret) {
+> +		dev_warn_ratelimited(dev->dev,
+> +				     "port %d LED %u: rules %#lx not offloaded\n",
+> +				     led->port, led->index, rules);
+> +		goto out;
+> +	}
+
+[Severity: Medium]
+
+b53_led_hw_control_is_supported() computes the plan under led_mutex and
+drops the lock, and this function computes it again. The plan depends on
+state shared by every LED on the switch: FUNC_CTL(0/1), FUNC_MAP,
+EN_MAP, the other LEDs' led_funcs and dev->led_ports.
+
+If another LED's hw_control_set() commits in between, this recheck fails
+and nothing is written. set_baseline_state() in ledtrig-netdev.c ignores
+the result, after can_hw_control() has already set hw_control = true:
+
+	led_cdev->hw_control_set(led_cdev, trigger_data->mode);
+
+Wouldn't the LED then stay in hardware mode, showing a stale function
+while offloaded reads 1 and with no software fallback?
+
+The netdev trigger only serializes per LED. Two LEDs on the same port, or
+on ports sharing a function word, can be configured at the same time
+from sysfs. The cover letter notes this, but nothing in the driver closes
+the window.
+
+> +
+> +	if (plan.rewrite) {
+> +		ret = b53_write16(dev, B53_CTRL_PAGE,
+> +				  B53_LED_FUNC_CTL(plan.set), plan.word);
+> +		if (ret)
+> +			goto out;
+> +	}
+> +	ret = b53_write16(dev, B53_CTRL_PAGE, B53_LED_FUNC_MAP, plan.map);
+> +	if (ret)
+> +		goto out;
+> +
+> +	/* The mode is per port, not per LED: auto lets the function drive */
+> +	for (i = 0; i < 2; i++) {
+> +		ret = b53_read16(dev, B53_CTRL_PAGE, B53_LED_MODE_MAP(i), &val);
+> +		if (ret)
+> +			goto out;
+> +		ret = b53_write16(dev, B53_CTRL_PAGE, B53_LED_MODE_MAP(i),
+> +				  val | BIT(led->port));
+> +		if (ret)
+> +			goto out;
+> +	}
+> +	ret = b53_read16(dev, B53_CTRL_PAGE, B53_LED_EN_MAP, &val) ?:
+> +	      b53_write16(dev, B53_CTRL_PAGE, B53_LED_EN_MAP,
+> +			  val | BIT(led->port));
+> +	if (!ret)
+> +		dev->ports[led->port].led_funcs[led->index] = plan.func;
+
+[Severity: Low]
+
+What happens if one of these register accesses fails part way through?
+
+Nothing is rolled back, and led_funcs[] is only updated when every step
+succeeds. Hardware and software state can then diverge, and later
+b53_led_plan() calls copy stale held functions into funcs[].
+
+A rank 3 FUNC_CTL rewrite followed by a FUNC_MAP failure changes other
+ports' LEDs without moving this one.
+
+If MODE_MAP(0) is written and MODE_MAP(1) fails, the port is left in a
+non-auto mode. All its LEDs are then forced on, off or blinking, and
+b53_led_hw_control_get() returns -EINVAL.
+
+The netdev trigger ignores the error. Is there anything that would bring
+this back in sync?
+
+[ ... ]
+
+> +static struct device *b53_led_hw_control_get_device(struct led_classdev *ldev)
+> +{
+> +	struct b53_led *led = container_of(ldev, struct b53_led, cdev);
+> +	struct dsa_port *dp = dsa_to_port(led->dev->ds, led->port);
+> +
+> +	return dp && dp->user ? &dp->user->dev : NULL;
+> +}
+
+[Severity: High]
+
+Can the netdev trigger follow this pointer into a user netdev that isn't
+named yet, or has already been freed? There is no lock and no reference
+on dp->user here.
+
+The LEDs are registered from .port_setup, which runs before
+dsa_user_create():
+
+dsa_port_setup()
+  dsa_port_devlink_setup()
+    b53_setup_port()
+      b53_port_setup_leds()
+
+They are unregistered from .port_teardown, which runs after
+dsa_user_destroy().
+
+Before registration, dsa_user_create() sets port->user before
+dsa_user_phy_setup() and register_netdevice():
+
+	port->user = user_dev;
+	dsa_user_setup_tagger(user_dev);
+	...
+	ret = dsa_user_phy_setup(user_dev);
+	...
+	ret = register_netdevice(user_dev);
+
+The device name is only set later, by netdev_register_kobject() calling
+dev_set_name(). In this window dev_name() returns NULL, and
+netdev_trig_activate() does:
+
+	const char *name = dev_name(dev);
+
+	trigger_data->hw_control = true;
+	set_device_name(trigger_data, name, strlen(name));
+
+This can be reached at boot with no user action. With
+linux,default-trigger = "netdev" and the netdev trigger built as a
+module, led_trigger_set_default() calls
+request_module_nowait("ledtrig:netdev") when the LED registers.
+
+When the module loads, led_trigger_register() activates the trigger on
+the b53 LED. That can happen between setting port->user and
+register_netdevice().
+
+At teardown, dsa_port_teardown() frees the netdev before clearing the
+pointer:
+
+	dsa_user_destroy(dp->user);
+	dp->user = NULL;
+
+The LEDs stay registered until .port_teardown runs afterwards, from
+dsa_port_devlink_teardown(). A trigger activation in between would make
+dev_name() read freed memory.
+
+The dsa_user_create() error path has the same ordering: free_netdev()
+runs before port->user = NULL.
+
+The cover letter says the fix belongs in DSA, but this patch adds a new
+reachable instance. Could the driver avoid it, for example by returning
+NULL until the netdev is registered, or by not letting the LEDs outlive
+the user netdev?
+
+[ ... ]
+
+> +static int b53_port_setup_leds(struct b53_device *dev, int port)
+> +{
+
+[ ... ]
+
+> +		led->dev = dev;
+> +		led->port = port;
+> +		led->index = reg;
+> +		led->cdev.max_brightness = 1;
+> +		led->cdev.hw_control_trigger = "netdev";
+> +		led->cdev.hw_control_is_supported =
+> +					b53_led_hw_control_is_supported;
+> +		led->cdev.hw_control_set = b53_led_hw_control_set;
+> +		led->cdev.hw_control_get = b53_led_hw_control_get;
+> +		led->cdev.hw_control_get_device = b53_led_hw_control_get_device;
+
+[Severity: Medium]
+
+These LEDs have no brightness_set or brightness_set_blocking. What does
+the netdev trigger do when it falls back to software mode?
+
+include/linux/leds.h describes leaving hw control as "setting brightness
+to LED_OFF via the brightness_set() callback". The netdev trigger calls
+led_set_brightness() from set_baseline_state(), netdev_trig_work() and
+__led_trigger_set() on trigger changes.
+
+Here __led_set_brightness() just returns, though led_cdev->brightness is
+still updated:
+
+	if (!led_cdev->brightness_set)
+		return -ENOTSUPP;
+
+Software fallback happens in three cases:
+
+- any mode b53_led_hw_control_is_supported() rejects (tx-only, rx-only,
+  half duplex, link_2500 and so on)
+- no netdev is attached
+- the interval is changed
+
+In those cases, doesn't the LED keep showing its previous hardware
+function while sysfs reports a different state? And aren't brightness
+writes silently dropped?
+
+The commit message says there are no brightness operations. qca8k,
+mv88e6xxx and others provide brightness_set_blocking for this path.
+
+> +		init_data.fwnode = of_fwnode_handle(np);
+> +		init_data.devicename = kasprintf(GFP_KERNEL,
+> +						 "b53-%u.%u:%02d:%u",
+> +						 dev->ds->dst->index,
+> +						 dev->ds->index, port, reg);
+> +		if (!init_data.devicename) {
+> +			kfree(led);
+> +			ret = -ENOMEM;
+> +			break;
+> +		}
+> +
+> +		ret = led_classdev_register_ext(dev->dev, &led->cdev,
+> +						&init_data);
+
+[Severity: Low]
+
+These registrations are unmanaged, and their only release is
+.port_teardown from dsa_unregister_switch(). What happens on the
+.shutdown path?
+
+b53_mdio_shutdown() calls b53_switch_shutdown(), which calls
+dsa_switch_shutdown() and doesn't tear down ports. It then clears
+drvdata, so a later .remove does nothing:
+
+	b53_switch_shutdown(dev);
+
+	dev_set_drvdata(&mdiodev->dev, NULL);
+
+The mmap, spi and srab drivers do the same.
+
+If the device is unbound after that, devres frees the b53_device. The LED
+classdevs stay on leds_list with led->dev pointing at freed memory, and
+the hw_control callbacks use it through led->dev->led_mutex.
+
+Would devm_led_classdev_register_ext(), as mv88e6xxx and qca8k use, avoid
+this?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-b53-leds-v3-1-df831e90b502%40telaak.dev
