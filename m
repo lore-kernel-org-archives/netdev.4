@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797477881;
-	b=k/u7tBE++Xmuvnoy0B+HzNg0vv5RnfS/NdrI6RBF7HL2fgRK1Oyn/oR79WwPoBfini8D
-	 a+IB7RwwzQqUgczyHwjeKjhxYVDeGNwiWj4kbTbkeo5nTKcCIqkmfzhg03s3L/O3J1JH4
-	 G8M4R3scztkZvik7VYYa5Kdt5G4/KtyGRdGViRE2w0Gpj6uuqRbo4ly+ig0dZJOxA8EzU
-	 j8CYWgyD6R696kr37iguLA86I7wGb+MvMvuYYNlZJ6XcvNg57TnQTyPnwzazkyLvi4wpZ
-	 mLN56WOxJNabzMxkw+A7QJONGbFTwy+lyFIzeSVkYblSKxiz6WnJQ4scOHLioiyy0OQ==
+	t=1797477882;
+	b=Ul+b+SWf1x2YmwMEDqu3C/qNWPq2ah4l8equz2upmm/HWoyMYpRFLtnC/AeK6U0b++s2
+	 Ur73FZYmWLerfi501o3Z0OKXMwWDpFu6kD86EeSt268+Upi2H84LTEV0DHwaqj5tOpWik
+	 ubEuDxTfApwNg+yxsEFI+gYmu78YtxM05CkFJtBVNWnkubZ7DDvSkbJJo8aGY/wtQHc3e
+	 KxG1T2dR0wJjAzDfzmYRrP27gR5JMmKj+73dtkcBz8iG4+bDZ9kFCqJbpovILK6VMGGoo
+	 pTTvVVAUvWdm6b4zycuD7NNUyRAcFonQei+PttVSGa0wrzjiO9W49t6w1PnImy/Z4rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797477881;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797477882;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=eBUtlyu7jsc8uIEuMoQCiTB0s3nxuUTbJ79RDg7L8z8=;
-	b=uF+SF19WmtKIzy0cns8ZygNRbjNbpfz6jCQeYSKCZws3DzvGrz8QsJJaLBcIBI1CJI3M
-	 gN7MWCE1pOSaLxKuFR6/+0ngE/xmj4DN7sVOM/7KjqZI0TtXELAAvfSFT770kHYXfwYWL
-	 OnRqXkYXlayYsxIx0Qghz8Zbcm7s1GUU8pT2g6lDDq1ii62AvpBD0thPFo07GFmHv9fxb
-	 5Aag6nVdj/tXiS7AAOmjHN24bGLYxX059zJMo7J4vDxRwV899uzMC6FRIpA1xeKOZRHtu
-	 mrlh2EZ/wfOlfqb6ln20k2qvchxkH4xpvwf0X05Usla2PylyZalwtJM0dlscZHPaNJQ==
+	bh=mNKDE6Dbj83fdEEPr/wQSiPKmOK0yitXj5ysYEU9hG4=;
+	b=JsumxXXEaLur7oolReX8aXxyg2YEcx1PTc5S9uIJAC2HlPGxwFgMPSDkI4HWBNPQobGu
+	 +YOBZkPgEWRUrIyD0fWI4XFUbRW6/TgtC5UVBVUHlI4CbUJevmv71MXqDfbF90n7QSin5
+	 YidyuB4PICntrJTVamoLnMoOxDM3ORxuQDdI4THeUOTkm87eh9DM1MhV1Ci9x2dZDv4Ia
+	 BSxNzRnjLF22rF846gaU7S8X8LBR6eC6A8hkL1w8U8Er4MSodxmL8rdoRa0u7bnb9lqva
+	 9/xwx9wKVxQpaozNcWY13M/dl+H+2wTbPqq4e0+Oa28FsVnFvabbpD7Kd/lXqp7Otlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faol5INZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HigYCVpW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E810A606A331
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 03:24:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D770606A681
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 03:24:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faol5INZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 056201F01564;
-	Thu, 17 Dec 2026 03:24:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HigYCVpW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40D081F00936;
+	Thu, 17 Dec 2026 03:24:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797477880;
-	bh=eBUtlyu7jsc8uIEuMoQCiTB0s3nxuUTbJ79RDg7L8z8=;
+	s=k20260515; t=1797477881;
+	bh=mNKDE6Dbj83fdEEPr/wQSiPKmOK0yitXj5ysYEU9hG4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=faol5INZ5xdVkpYCbbb91xAp3eJVUQ74v7s+mdq3y+DPBOSlM8v4CxMHcBxEGseHe
-	 +bKHGnyx56IK19wmOvGd7EESCCEgYRuh8RuBBnBW0HACs0Xsy1KwUwBPPb7qcaO0KL
-	 L2X18qVJKdvDt+9U1JPolpGpjyrv2RZ/y79CXh09YmwQodU1reRGDXVpG8tlQc4oWM
-	 x7PEMN/yJ4ZvX/siqvIOvPCX4p/YKX6zGyGpBDrJE5xloHEeV1r4zIINFn0kU+wfhN
-	 ysl93wpqVzT4Daz+rFIoT+taXKzaGuyZrLosKy4+nm2VTCuj4o3mfxBB2itLIofDXa
-	 PQZqMyLW1ZaDQ==
-Subject: Re: [PATCH net-next v5 07/16] ipv4: icmp: split IPv4 specific logic
- into icmp_ipv4.c
+	b=HigYCVpWrBmX9ShfSAQI/sFGALiONK1hz8TXOFMdo24nb/nY4rpslz2VtxrYyvUiv
+	 /FO30dtM/p16dMRdgN6BYT90peO5p616aqB/udFXOZ1zZ7C1QDHOG02kCe2fEohav0
+	 WlxvvLTay8SSAScTkr38avL7sF81Wx8bJEJv7JrsT71tVk3fewjv8x+CaaM9cNjrBE
+	 1Dk57orTTTtxqYOVGgD3emXnLMqYvuLS8TdCzFr+qmf7i8j9aqCgChd3XmPTMT/a9E
+	 1uwPlxLaVoMQXQGYw5uxMRX2zkfo0BObdbYrqEcX3MjGKEeggmelkUr1JnK0BySGOT
+	 xeRjHmRrCzp1Q==
+Subject: Re: [PATCH net-next v5 08/16] ipv4: ping: split IPv4 specific logic
+ into ping_ipv4.c
 From: netdev-bot+sashiko@kernel.org
 To: fmancera@suse.de
 Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
  edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com,
  ebiggers@kernel.org, ardb@kernel.org, t.fuechsel@gmx.de
-Date: Thu, 17 Dec 2026 03:24:39 +0000
-Message-ID: <179747787956.3147.10889021218500465239@kernel.org>
-In-Reply-To: <20261213142444.4623-8-fmancera@suse.de>
-References: <20261213142444.4623-8-fmancera@suse.de>
+Date: Thu, 17 Dec 2026 03:24:40 +0000
+Message-ID: <179747788078.3147.13663490340770329953@kernel.org>
+In-Reply-To: <20261213142444.4623-9-fmancera@suse.de>
+References: <20261213142444.4623-9-fmancera@suse.de>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -70,114 +70,75 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message describes a pure move of the IPv4 ICMP
-  functions into the new net/ipv4/icmp_ipv4.c plus a Makefile update.
+- [Low] The commit message for "ipv4: ping: split IPv4 specific logic
+  into ping_ipv4.c" describes a pure move: the IPv4 transmit functions…
 
 --
 
-ipv4: icmp: split IPv4 specific logic into icmp_ipv4.c
+ipv4: ping: split IPv4 specific logic into ping_ipv4.c
 
-This commit moves the IPv4-specific ICMP code (the send and receive paths,
-the icmp_pointers table and the per-cpu control sockets) from
-net/ipv4/icmp.c into a new net/ipv4/icmp_ipv4.c. The new file is built only
-with CONFIG_IPV4, and the shared helpers stay in icmp.c. icmp_init() now
-calls a new icmp_init_ipv4() to create the per-cpu sockets.
+This commit moves ping_pre_connect(), ping_v4_push_pending_frames(),
+ping_v4_sendmsg() and the AF_INET ping_prot definition from
+net/ipv4/ping.c into a new net/ipv4/ping_ipv4.c. The new file is only
+built with CONFIG_IPV4. The goal is to allow building INET without IPv4.
 
-> diff --git a/net/ipv4/icmp.c b/net/ipv4/icmp.c
-> index 02cf9d9c11e24..5e8dcf71d135f 100644
-> --- a/net/ipv4/icmp.c
-> +++ b/net/ipv4/icmp.c
-
-[ ... ]
-
-> @@ -1370,7 +226,8 @@ bool icmp_build_probe(struct sk_buff *skb, struct icmphdr *icmphdr)
->  			goto send_mal_query;
->  		switch (ntohs(iio->ident.addr.ctype3_hdr.afi)) {
->  		case ICMP_AFI_IP:
-> -			if (iio->ident.addr.ctype3_hdr.addrlen != sizeof(struct in_addr))
-> +			if (!IS_ENABLED(CONFIG_IPV4) ||
-> +			    iio->ident.addr.ctype3_hdr.addrlen != sizeof(struct in_addr))
->  				goto send_mal_query;
->  			dev = ip_dev_find(net, iio->ident.addr.ip_addr.ipv4_addr);
->  			break;
-
-[ ... ]
-
-> @@ -1772,28 +366,11 @@ static struct pernet_operations __net_initdata icmp_sk_ops = {
->  
->  int __init icmp_init(void)
->  {
-> -	int err, i;
-> -
-> -	for_each_possible_cpu(i) {
-> -		struct sock *sk;
-> +	if (IS_ENABLED(CONFIG_IPV4)) {
-> +		int err = icmp_init_ipv4();
->  
-> -		err = inet_ctl_sock_create(&sk, PF_INET,
-> -					   SOCK_RAW, IPPROTO_ICMP, &init_net);
-> -		if (err < 0)
-> +		if (err)
->  			return err;
-
-[ ... ]
-
->  	}
->  	return register_pernet_subsys(&icmp_sk_ops);
->  }
-> diff --git a/net/ipv4/icmp_ipv4.c b/net/ipv4/icmp_ipv4.c
-> new file mode 100644
-> index 0000000000000..347407488f9dd
-> --- /dev/null
-> +++ b/net/ipv4/icmp_ipv4.c
-> @@ -0,0 +1,1463 @@
-> +// SPDX-License-Identifier: GPL-2.0-or-later
-
-[ ... ]
-
-> +#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+> To enable compiling INET subsystem withot IPv4, ping socket IPv4
+> specific functions must be isolated from the generic ping
+> infrastructure.
+>
+> This patch creates ping_ipv4.c and move all the functions for packet
+> transmission and the AF_INET ping_prot definition from ping.c to the new
+> file. The Makefile is updated to compile ping_ipv4.c only when
+> CONFIG_IPV4 is enabled.
 
 [Severity: Low]
-Does this change the prefix on the log messages that were moved?
+This isn't a runtime bug, but should the commit message cover the other
+changes in this patch? It reads as a pure move. The patch also adds new
+IS_ENABLED(CONFIG_IPV4) guards to net/ipv4/ping.c, and that file is still
+built unconditionally.
 
-For a built-in object, KBUILD_MODNAME is the object's basename. Here that
-is now "icmp_ipv4" instead of "icmp". So the moved messages now start with
-"icmp_ipv4: " instead of "icmp: ":
+In ping_check_bind_addr():
 
-  icmp_route_lookup():
-    net_warn_ratelimited("detected local route for %pI4 during ICMP sending, ...")
+    if (!IS_ENABLED(CONFIG_IPV4))
+            return -EAFNOSUPPORT;
 
-  icmp_unreach():
-    net_dbg_ratelimited("%pI4: fragmentation needed and DF set\n", ...)
-    net_dbg_ratelimited("%pI4: Source Route Failed\n", ...)
-    net_warn_ratelimited("%pI4 sent an invalid ICMP type %u, code %u error to a broadcast: ...")
+In ping_err(), on both IPv4 branches:
 
-The dynamic debug module name for the debug sites also changes to
-icmp_ipv4. Log monitoring that matches the old prefix would stop matching.
+    if (IS_ENABLED(CONFIG_IPV4) && skb->protocol == htons(ETH_P_IP)) {
+    ...
+    if (IS_ENABLED(CONFIG_IPV4) && family == AF_INET) {
+            ip_icmp_error(sk, skb, err, 0 /* no remote port */,
 
-The similar udp_ipv4.c split hard-codes its prefix:
+Take CONFIG_IPV4=n and an ETH_P_IP skb on a socket with RECVERR set. Both
+blocks would be skipped. ping_err() would then reach this with err == 0
+instead of returning early:
 
-  #define pr_fmt(fmt) "UDP: " fmt
+    sk->sk_err = err;
+    sk_error_report(sk);
 
-Would using #define pr_fmt(fmt) "icmp: " fmt here keep the current output?
+That can't happen today. The only ETH_P_IP caller of ping_err() is in
+net/ipv4/icmp_ipv4.c, which isn't built without CONFIG_IPV4. The other
+caller, net/ipv6/icmp.c, only passes IPv6 skbs.
 
-Separately, the commit message says:
+The moved code was also edited, so git diff --color-moved doesn't show
+it as an identical move. In ping_v4_sendmsg():
 
-  "This patch creates icmp_ipv4.c and move all the functions for packet
-  processing, error handling, and other from icmp.c to a new file."
+    -	ipc.addr = faddr = daddr;
+    +	ipc.addr = daddr;
+    +	faddr = daddr;
 
-The patch also makes two changes that are not moves. These are the
-icmp_build_probe() and icmp_init() hunks above.
+There are three more small edits:
 
-icmp_build_probe() stays in icmp.c and is shared with icmpv6_echo_reply().
-It gains a new !IS_ENABLED(CONFIG_IPV4) check in the ICMP_AFI_IP case. With
-IPv4 disabled, an RFC 8335 PROBE that identifies the interface by an IPv4
-address now gets an ICMP_EXT_CODE_MAL_QUERY reply.
+  - braces added to the else if (!ipc.oif) arm
+  - a blank line added after DECLARE_SOCKADDR()
+  - the csum_partial() continuation line in ping_v4_push_pending_frames()
+    re-indented
 
-icmp_init() is also restructured. It now calls the new icmp_init_ipv4(),
-declared in include/net/icmp.h, only when IS_ENABLED(CONFIG_IPV4).
+The result behaves the same. Would review be easier if the code moved
+verbatim, with the cleanups and the new guards in separate patches? If
+not, could the commit message at least describe them?
 
-Could the commit message mention these two changes as well?
+Also, there's a typo in the first paragraph: "withot" should be "without".
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213142444.4623-1-fmancera%40suse.de
