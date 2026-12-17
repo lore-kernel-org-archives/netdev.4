@@ -1,113 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502096;
-	b=f8M9dKZ/e6dNNfFvfQKmdy26qbbTOKitxLb2DkAV9xQl6o+DGny7KYX6bNY8xHdmO/TX
-	 2Rd0YHtyqIlpS4hY1uyKCIPVE3tYqKRO5xzaaW3VbS5AnVlktM4lfk2ydztWDyOL29aWJ
-	 ATI7GreZ0wNutQND4rc36MMjNnn/K+ixXKCpTH6oiIaXXNxIHJzI8nxitsaoCE9TMBjBn
-	 0l9NTqkC6nQ/J2NXtcSyRqC2zJCIeeHpHsDmMcjm0kdmH1gmNBm15jEdtfuONusnl14uq
-	 r7c6PvwES61jRzWUVDj/4P6RgrwIKhiQmP1Zo1dyOCRKuETDef1auDDbwySYim+4vMQ==
+	t=1797502200;
+	b=m/GJ68/dNOz7G4y2AfyK+OSbTQPvcr+VP7qPLQOHu7GGIy2/E9TonLddp2hiT6L+9mLR
+	 FwKwesRGFRTW0iswPrhR06JJMPyroOf86c+G1MMQ1DGzoKf/leURlDsFXEtnpWDhKaxub
+	 WUEQv4mEUv2N8SwwgXszeXT6kNllR2ji9z5PTXWdFxQweZna1jMnQX2npWPMh6ti/I2NZ
+	 7/8QItFK2Vv33jeaxHATAUqujpwY4E8Zbc919wQ9NjOUGN9lmokwEc8AuuROIypk7aBUt
+	 cQqTqLW9FlIgsPwL8lufJW5NHj8yMv5XFKQaj/rEv7B0gfSBinu1sMIrDKR+SfM4nxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502096;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=4hEo64fURwq519OjRA7n0uB/lUSlrtDw9/xLC9MGr+c=;
-	b=h3yiSfMxq8DVYyR1g7rmTkyw0wHwNHyCHNXOGlMDPSLersATuT/z/fyQWgLC7g2IQJwN
-	 yoyUPEbqiLFFSyfyPnRY8NkzQgXrdeFmtvg12I54hp/uYtdtd2Dr7TtOoHvkokk0fRAQj
-	 c74g5zRXFgEIh81wlyHe0UMd7vSJJyIFkV8OUZevNFHthxzJYOTIzVMoWg2F7QzLDPSBQ
-	 7AFFr7i4nGelNXQpkA4ccEmn9kFUtgC9ewQjln+rw/MtjWj8lRMqJfKVZXBLvnIk4wvcK
-	 0M7ciqaQ1SigwVqxw0xKYJTJRGiwPDL5i9e5KCTa2eTyJ9mM7zXWN68EocowblKjlmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502200;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DNlu20V+N3xEa6jIQpQHr/HNwbhp7LnQsp1vh7iWVnU=;
+	b=k6l0k3pdZOhuN3AFUhobev/0AtnW+eLtaG5u7/9g0ZcoPsVKR2/FvPT0qBltSAzZ7zbi
+	 N5YkS98t50R+4ij5JVj42SCyc57wWjsOWVm4WsniIzxpp7NA/xw30F0PZBH2JEtdVlcnv
+	 OjPxG+/5VXs0XKno5u0wIWOC6uNwij6XysaeURXPDj0s2mtr6k5jJwGcehsH2xsfHT86e
+	 JyWdgsG1zOEywJsUPQaPHtYRCbbMqUz4ynl260fdZo5HffvTWN/1M6aUxYKmte161GRE5
+	 xA53k4IwMMLDgqSzA4HAIzuhtvSw7CWCBjffJwaUjwWj+IqyeQJaTvkPS9U12vSTOJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dLlYOZ3b;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=RQE7e3oH;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95C4F606A32D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:08:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95C4F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38117606A329;
+	Thu, 17 Dec 2026 10:09:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38117606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dLlYOZ3b
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so320984f8f.3
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 02:08:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797502095; x=1798106895; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4hEo64fURwq519OjRA7n0uB/lUSlrtDw9/xLC9MGr+c=;
-        b=dLlYOZ3b6mtkqsXBM5CNXU8CV9W4EfkRq3JZrlxcYvELe3ZojgWQx2vi/r/dFxRSoe
-         4q6f7QuzGdkEU+8c/dzxWDssIM+3r75yhe2FsqegJKJw7B8RUnI3TIW0/Udg+ILmkZzD
-         ulGt57NrAdZm7+stAg3yG5St3OuH4i2f4MTk2Epi1vvIN6MRv3G+1L6w0sQjn0FHA1pw
-         siVLt4wwjWWpvMsiC0NCZjubI+b+R7RTwI2RBDKeVK0FA0pGi4SUnjH1J45vgEWpmeFZ
-         cX/vihYe/K7sCeDQljhaWtGJO/3JHYgykZ93hAn6hwq3ylcplK+uYSfmuZEidijS4Ba1
-         EZbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797502095; x=1798106895;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4hEo64fURwq519OjRA7n0uB/lUSlrtDw9/xLC9MGr+c=;
-        b=PLFfve/KlD2zOeMCuQznrpnNEcl11aOeITXAbEw5XZIJBZGCLqwfu1LAhGro6NMbVi
-         ufa+Rt/Z5pwCVHtMkVGZAHqxVpdVoRF0GcQuPfCufqkyM9lhAm9qR7ibUDUVuCzYzwDu
-         yHWDqtgf+wRGt+v93hBAOHlo6WTxvsxubvCjnm/f4ZKlL9Cp2KqKMuxZVtgj77Xq4lEv
-         Dsm/sVSXZu/CgjvBvOoSD2BuaJfRIq7wcANs+/NU/y0eitFB8nL/31buSm0FKo0JSbj5
-         SdMGfrMacwpCBBhP2D30nPUJa9ya7/WwFmGdDF3C4TyCiAd5jMglq7NKTy8EN11ZSBld
-         7ukg==
-X-Forwarded-Encrypted: i=1; AL+hErH3k4LY/JbavNujnZVmWpBkcEQdoHHkpy0DXQCAHfiGXYynn9b8o9YWRJzuwqeDAqOArxT6Gvg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0ojVLxsPhmfKGwXMmIabf1uDDyNLh71kehIsuv+jD3eaasn/l
-	ix4s/o4ttYal3OreAeJE4AyTCAiGUeK8wZPdx8P+6u4YJ76LDHG7mErv
-X-Gm-Gg: AZFdTZeqdtS9hZQ4FpqED3S5GG6LCZaFjWEcqsP6OLK8/eabPSLJL+69vP+P61uaait
-	8N8LwOfOa1omvJznZCnwI0r2R8Zgxj5lTVr5kwI1r/FQzIMmGrsmT2PBSU+sI7r3pRMsyQD0skZ
-	OeGyqF9TODJbrgvl0ay1EKCUyoqHM1yJh/nilfaQ6paRUZftqwfVYCznyPeP1N2VWDWO5c/69Q9
-	yBRfYtjbwbVsY03g0IFXcwybMEPW9de08QO7v4IMbzKLI8Q6vQaPh1NRTF25Bm1Q/o1FKBIe+FG
-	ZhMeHag51rAhEMdYH9soHs3ikYLQVeSgLlE2u0ewEVoSHgERNNqRe4g0+fQyrdfBhotCYEN0FYI
-	CA3HFnI37lGBe3JMlZJBKpgMPS24JayckhQt0dwfridtmVt/65RAOTp31KlqxfzLUWydk4rE462
-	elq7aZpOD5gthrEnqcO52ecJMfhK+UNW7CTKt6W9VxlQTQrLVibsM0Ohm2WmO7OdDZpb1ZWhXz6
-	kyZ4XC+zTHNrcKorDPojI3qqUfl8v/zPno0rSL9d9NNGgeFSoxRjNbgs3wxTnwrFCls2fTfl19h
-	Nl9IAATFp0hyEXQrJ9lKt9tC3paRhe9iqfqzOln01R0YB/4k2CC270WNJFN53R62oe86lIrfWkf
-	Y+mRMTo0n/CfCKhIIdhWYMd7bGalleWupwjAPoXZF90bliBnBOZpnsct50XGRe5M0UJ+ac7livB
-	E/IbNyZUMCxC3DZw==
-X-Received: by 2002:adf:e007:0:20b0:4a7:1428:13dd with SMTP id ffacd0b85a97d-4ec1ecd5f7emr1695616f8f.21.1797502094781;
-        Thu, 17 Dec 2026 02:08:14 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecb42d4648sm254441f8f.48.2026.12.17.02.08.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:08:14 -0800 (PST)
-Date: Thu, 17 Dec 2026 13:08:10 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: Richard Cheng <icheng@nvidia.com>
-Cc: bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org,
-	dave.jiang@intel.com, alison.schofield@intel.com,
-	vishal.l.verma@intel.com, djbw@kernel.org,
-	karol.wachowski@linux.intel.com, andrzej.kacprowski@linux.intel.com,
-	ogabbay@kernel.org, yangxingui@huawei.com,
-	James.Bottomley@hansenpartnership.com, mkp@kernel.org,
-	jeff.hugo@oss.qualcomm.com, iweiny@kernel.org, ming.li@zohomail.com,
-	carl.vanderlip@oss.qualcomm.com, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-cxl@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
-	mhi@lists.linux.dev, linux-crypto@vger.kernel.org,
-	qat-linux@intel.com, dmaengine@vger.kernel.org,
-	linux-media@vger.kernel.org, netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org, linux-wireless@vger.kernel.org,
-	linux-nvme@lists.infradead.org, linux-scsi@vger.kernel.org,
-	linux-staging@lists.linux.dev, kvm@vger.kernel.org,
-	virtualization@lists.linux.dev, intel-xe@lists.freedesktop.org,
-	newtonl@nvidia.com, kristinc@nvidia.com, kaihengf@nvidia.com,
-	kobak@nvidia.com
-Subject: Re: [PATCH v4 2/7] PCI: Propagate state restoration failures through
- function reset
-Message-ID: <ayO0ilvHXE2GxnY9@stanley.mountain>
-References: <20261217091617.24097-1-icheng@nvidia.com>
- <20261217091617.24097-3-icheng@nvidia.com>
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=RQE7e3oH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1797502198; bh=CrM823LIiN2chQK3DRw35uuxYpOW5hXs5BEwn/k1Z2w=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=RQE7e3oH2pYwMqhLCVc3KyDZTJ+at3lh+de+3nQmIuHi2BtTq8wm4ZAn5k+bKma+B
+	 yqO5+FD6kFAqMHVD2FNVMcU119I+KZJ9vXFgeYKum6w786AbSNwDYk4E2blP5l+rH4
+	 pAgpQJrLaYX2CGFsvyp9x/2TllzsORVSF6weOElgjFSMu3snvpkiONu4Qp4itkRcsp
+	 X6W1z4h/VydXpVFckZZoZkxnStg/pWrQnIFg823juhsM8kZpKd7jt++bUXYFIOfJcI
+	 DuBfQ/5Uv0Qu9eVoaYrqJ6EWU99Z6rj8nLUOx6fuuND9mm2cJzWGxpv6MF20am1WKI
+	 GE0EHcX28wwFA==
+Received: from lnxos-dev.home (82-66-150-212.subs.proxad.net [82.66.150.212])
+	by rcs.proxad.net (Postfix) with ESMTPSA id BD6EA44C0081;
+	Thu, 17 Dec 2026 11:09:57 +0100 (CET)
+From: Alexandre Cassen <acassen@corp.free.fr>
+To: Saeed Mahameed <saeedm@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Jianbo Liu <jianbol@nvidia.com>,
+	Donald Hunter <donald.hunter@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Shuah Khan <shuah@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH net-next v6 1/7] net/sched: act_skbedit: check the control action of RX queue offload
+Date: Thu, 17 Dec 2026 11:09:45 +0100
+Message-ID: <20261217100953.1155893-2-acassen@corp.free.fr>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217100953.1155893-1-acassen@corp.free.fr>
+References: <20261217100953.1155893-1-acassen@corp.free.fr>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -117,25 +86,50 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217091617.24097-3-icheng@nvidia.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 05:16:12PM +0800, Richard Cheng wrote:
-> A successful reset does not guarantee successful state restoration.
-> Currently, PCI function reset interfaces return only the reset result
-> and may report success even when state restoration fails.
-> 
-> Return the restoration error if the reset succeeded.
-> Preserve reset error even both operation fail.
+On ingress, skbedit queue_mapping only runs in hardware. Drivers get the
+queue but not the control action. This rule reports in_hw and still
+delivers its packets to queue 1:
 
-It's unclear what the motivation is for this.  Is this part of an
-incoming feature or does it fix a bug for users or is it just a
-correctness issue that doesn't have a known effect for runtime?
+  tc filter add dev <dev> ingress protocol ip flower skip_sw \
+      ip_proto udp dst_port 2152 \
+      action skbedit queue_mapping 1 drop skip_sw
 
-I'm all in favour of correctness fixes, but the commit message
-should be a bit more clear.
+Refuse the action unless its control action is pipe (the default) or
+pass. The check also covers ice, iavf, hns3 and octeontx2.
 
-regards,
-dan carpenter
+Check it in init, before "tc actions change" stores the control action.
+The offload setup also runs when the qdisc goes away. A refusal there
+would leave the rule in the device.
+
+Suggested-by: Jianbo Liu <jianbol@nvidia.com>
+Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
+---
+ net/sched/act_skbedit.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/net/sched/act_skbedit.c b/net/sched/act_skbedit.c
+index 52e999b14284..5d24de668013 100644
+--- a/net/sched/act_skbedit.c
++++ b/net/sched/act_skbedit.c
+@@ -237,6 +237,16 @@ static int tcf_skbedit_init(struct net *net, struct nlattr *nla,
+ 			return -EEXIST;
+ 		}
+ 	}
++
++	/* Drivers never see the control action */
++	if (queue_mapping && is_tcf_skbedit_ingress((*a)->tcfa_flags) &&
++	    parm->action != TC_ACT_PIPE && parm->action != TC_ACT_OK) {
++		NL_SET_ERR_MSG_MOD(extack,
++				   "\"queue_mapping\" option on receive side only supports \"pipe\" and \"pass\" control actions");
++		err = -EOPNOTSUPP;
++		goto release_idr;
++	}
++
+ 	err = tcf_action_check_ctrlact(parm->action, tp, &goto_ch, extack);
+ 	if (err < 0)
+ 		goto release_idr;
+-- 
+2.43.0
 
