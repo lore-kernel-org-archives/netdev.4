@@ -1,67 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500645;
-	b=MjucCW9mTob3CgJfbVzKUe+jIFtvSBtVSGx+g/jeHxVkv3C3JKM83N+L8VpIfm8AWz3C
-	 o85aWjLklmXwK97AX0t8A1YuHJ34Q8SlEnbUuh9jTwDptE3RB00+oz9v0HcqFGlmJIYbc
-	 0JxQQqo86OF+b9NPKj1cipE0yok/V4Eioggo419sK+pKu7Qc9EgFD9bxFXkg2EYKpoCtz
-	 OqSnI+coWdlCp+sCbniFR375JGQ3bvZAjZeJwa+ugeaE4wKhoHwKgA8P1TZCY3S3bnyXF
-	 HIH4b1o/duIRNGjA6ebfwgU1TvOvKRevaRyNvrrGZn+RadgXCFFCac3iOupwHoeNbcw==
+	t=1797500749;
+	b=l86x3VVaEvMMWsNtn073oaRpnDEHk/PkA+k1i3/lA5xVSztNsDuut2ivjveIFS6ch7gj
+	 qcEXNw0U5MGyXRVSDDGM5S1ixsRPOdyA7df4zHhhDFtF+IWlKYkbIzMfz1WIweGCo76TZ
+	 5LFMdMJq5mYdWlBqKyXjkg2t9pR/JGuknUFUX0MvLG4oy+/igLco+N6NmOk1z4UKAS0UD
+	 s1JnxLhy1hdZMB2I/pJxo3OV1tq9TgvCAW8kVWEcOWGbdnzjHGItK+b0ByDooMoYR7GRI
+	 ABMPJODWOXnIswYKm5qDewUxMbkp25bYbbDzrMinablJQSCiJCL6uOcf7qowuGuSKXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500645;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500749;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:Subject:CC:
 	 From:To:X-Mailer:References:In-Reply-To;
-	bh=1a64UnXmGO1jXBXdveJ1p5iRAYNJ6AwXq4gFWtWoSpc=;
-	b=5r/BhG+LQy6J4P9RZb7nLuHqRD1PkB5LR5os5B8OttagCwXARzHGYwQRdvyzeR5Lf1ae
-	 01HkE5K5d9UFySA6WVEBKokTyYBqaCiSdiitEDtKgXXIgQ197dqjIeVp4dG2a4NVWcpXj
-	 768fZPYA6r7FS4ZBOCB2OtHuWuqnuRLq3ujCDiaemPTITkoK+X2iA4TyrG6ITScgWo+1f
-	 ZZQPnW/1MeuzxZpeqWWe6iUEPpt0/F63BIIVN6qOCmgTXhjA3UFqMFcy0SIdpYOkctBTj
-	 j37ePC5xl3GGftb6ux6vGiMu4nmfOnbZa9nImtey7HroqmSShcjy6aHvQBsZ6O4Cx8w==
+	bh=zK+9ymJvUx2eTa3D6kNme8v0qAJYXuLGG879f1gEsto=;
+	b=ZsOXi0oHJbiiwEY2fUurm+bvjcuvN8qqpqbyBQe7ImkaBKpbc04yaNOREgW+JNvG+Pup
+	 /vC8mc2BBUc3e8JLRNNtYPyloyv7SUMBL5sRWRxvVxrkBirzI1AFSky5W1x9hJeLX40wJ
+	 0dz1WtbmO4pOpwb68+zuLcBJa1ciKqEoZrMwoUJDib20/zTe+PFqMko9Aa+bNIUYGkLgT
+	 fzXBOUyztPh3ym8DTPUdOBfCPRKtrFAxXs5jjBLFNW5WYhav+8hfD9Tdpxarj1QQqIyZs
+	 ewjFUGPHtYFaeO1IbdwgKxUOb/m8XCp5Kow+RfuI6oEhWSGyg745b1zhJ134QItk66w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=1ji8fAoK;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=n+QZc+j+;
 	arc=none smtp.remote-ip=68.232.153.233
 Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F82B606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:44:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F82B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D215606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:45:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D215606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=1ji8fAoK
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=n+QZc+j+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797500644; x=1829036644;
+  t=1797500758; x=1829036758;
   h=mime-version:content-transfer-encoding:date:message-id:
    subject:cc:from:to:references:in-reply-to;
-  bh=DjhlXcLy6LfSBg4nLN/+oqSmwyy2NEMZz7tzqLxI278=;
-  b=1ji8fAoKTw7Ljk2piRs/I/gnZ5bYdBxd/VoTeeEcSmB9RDzVQ91K5N3u
-   hOmG4MuCa4F41iLTeDodwTIZ1OosSqOdA1YlB/oW2pDx8arQ98MdoHnIs
-   +z0s3KaagKzi/pa8+UhfETJ3I8wukrFxR7c1gX5FmI6IQPslsWEIC6/oe
-   6muyo7VchgRWMhChNRuLAUOg/rOr+aVoJe6qXp91omxZ4QpDrUGu9xAUX
-   nbxz2mEEPFuACQZurc0PRWwBBctxDj3JH+t2Zz6lFPNM/Q2wtWugDrGIV
-   bYtJy8JxdQfrj/gje0+PymFFmydwVxw/PMnHqZJdVwl3yLJ4bRUDAkjvb
-   A==;
-X-CSE-ConnectionGUID: h+215SmcSzG5xwYAyezX/g==
-X-CSE-MsgGUID: cgOe5m4MRNuE+jYd/wRyKg==
+  bh=nNw6xsX4xw5Gdmjrq5H4J23B1nKdObBzwcOanuVXcIU=;
+  b=n+QZc+j+UuKl2dn3iSMe7AYl908u7QkkTniHO7zndgU1lm95gMkUdoD1
+   iBzVuKl8g4ZMjfd8pelOVnuDqNSM6Meg9/pySjZnVxy9iVmFhGGC7ZFvU
+   N7dMkuAqzeFImZn6vMAtdy48fb4bR32VOAbTFsSEDOtzN5k+UXv/rE4yx
+   0uALFBQS6wWrMhY4bmlv0LXVNjZjJSbCcGgzDj+Dx5NEEFnOt5a1DVBt6
+   zozbCksZViF4CATFsS7db4rcSCNtOR6Qm9EpJzpPism/fQwmc1nQJOmxa
+   3vLhwVJFOS4lqdD/tXBesTS6QIHppyxghFQWJoTHxCqxor+27nSKLcasD
+   Q==;
+X-CSE-ConnectionGUID: RWGhlsB9QpK1Yka3fZ2heA==
+X-CSE-MsgGUID: KwVoi0CHTDO/vz33v+PgGw==
 X-IronPort-AV: E=Sophos;i="6.29,107,1794898800"; 
-   d="scan'208";a="299454480"
+   d="scan'208";a="79085558"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 17 Dec 2026 02:43:58 -0700
-Received: from chn-vm-ex02.mchp-main.com (10.10.85.144) by
- chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server
+  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 17 Dec 2026 02:45:57 -0700
+Received: from chn-vm-ex03.mchp-main.com (10.10.85.151) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Thu, 17 Dec 2026 02:43:57 -0700
-Received: from localhost (10.10.85.11) by chn-vm-ex02.mchp-main.com
- (10.10.85.144) with Microsoft SMTP Server (version=TLS1_2,
+ 15.1.2507.58; Thu, 17 Dec 2026 02:45:47 -0700
+Received: from localhost (10.10.85.11) by chn-vm-ex03.mchp-main.com
+ (10.10.85.151) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Thu, 17 Dec 2026 02:43:57 -0700
+ Transport; Thu, 17 Dec 2026 02:45:47 -0700
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,10 +73,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="UTF-8"
-Date: Thu, 17 Dec 2026 10:43:56 +0100
-Message-ID: <DNMWSOI1PRTO.CBWDIT45RTM5@microchip.com>
-Subject: Re: [PATCH net-next v3 01/10] net: microchip: vcap: fix rule move
- for rules of coprime size
+Date: Thu, 17 Dec 2026 10:45:45 +0100
+Message-ID: <DNMWU2XP917S.3GNSBXD2K4VC4@microchip.com>
+Subject: Re: [PATCH net-next v3 08/10] net: sparx5: track IPv4 and IPv6 FIB
+ entries
 CC: <Steen.Hegelund@microchip.com>, <daniel.machon@microchip.com>,
 	<UNGLinuxDriver@microchip.com>, <andrew+netdev@lunn.ch>,
 	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
@@ -86,14 +86,14 @@ From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
 	<jensemil.schulzostergaard@microchip.com>
 To: <netdev-bot+sashiko@kernel.org>, <jensemil.schulzostergaard@microchip.com>
 X-Mailer: aerc 0.21.0
-References: <20261215-sparx5-l3-fib-tracking-v3-1-5f6325333bea@microchip.com> <179741539588.3136.15469012997551698835@kernel.org>
-In-Reply-To: <179741539588.3136.15469012997551698835@kernel.org>
+References: <20261215-sparx5-l3-fib-tracking-v3-8-5f6325333bea@microchip.com> <179741540011.3136.17134179689042328103@kernel.org>
+In-Reply-To: <179741540011.3136.17134179689042328103@kernel.org>
 
 On Wed Dec 16, 2026 at 11:03 AM CET, netdev-bot+sashiko wrote:
 > Thank you for your contribution! Sashiko AI review found 2 potential
 > issue(s) to consider.
 >
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1 (1)
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
 >
 > If you believe none of the issues are legitimate, please reply to each
 > issue of Medium severity or higher and explain why the AI is wrong.
@@ -103,116 +103,128 @@ k
 y
 > (one such reply per series is enough).
 >
-> - [Medium] In drivers/net/ethernet/microchip/vcap/vcap_api.c,
->   vcap_fill_rule_gap() / vcap_del_rule() no longer clear, in software,=E2=
-=80=A6
-> - [Low] In drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c, the
->   patch seeds vcap_api_rule_insert_reverse_order_test with a fixed X12=E2=
-=80=A6
->
-> Pre-existing issues:
-> - [Low] Inconsistent value of last_used_addr for an empty VCAP.
+> - [Medium] In sparx5_rr_fib_event()
+>   (drivers/net/ethernet/microchip/sparx5/sparx5_router.c), a failed=E2=80=
+=A6
+> - [Low] In drivers/net/ethernet/microchip/sparx5/sparx5_router.c,
+>   sparx5_rr_fib_event() returns a bare NOTIFY_BAD when a GFP_ATOMIC=E2=80=
+=A6
 >
 > --
 >
-> net: microchip: vcap: fix rule move for rules of coprime size
+> net: sparx5: track IPv4 and IPv6 FIB entries
 >
-> This commit reworks vcap_insert_rule() and vcap_fill_rule_gap() so that
-> all rules below an insertion or deletion point move as one block. The
-> offset is a multiple of the LCM of the rule sizes in that block. On
-> delete, the removed rule's addresses are now initialized before the move,
-> instead of clearing the vacated range afterwards. Inserts also get
-> -ENOSPC checks under the vcap lock.
+> This commit registers a FIB notifier and keeps a software copy of every
+> route in the main and local tables. Each entry is keyed by prefix, prefix
+> length and table, and holds references to the kernel fib_info or to the
+> fib6_info siblings. FIB events are moved out of atomic context onto the
+> ordered router workqueue, and no LPM rules are programmed yet.
 >
->> diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api.c b/drivers/ne=
-t/ethernet/microchip/vcap/vcap_api.c
->> index 0f8d98f2094d0..4fed72509422a 100644
->> --- a/drivers/net/ethernet/microchip/vcap/vcap_api.c
->> +++ b/drivers/net/ethernet/microchip/vcap/vcap_api.c
->
-> [ ... ]
->
->> @@ -2501,59 +2558,51 @@ int vcap_mod_rule(struct vcap_rule *rule)
+>> diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c b/dri=
+vers/net/ethernet/microchip/sparx5/sparx5_router.c
+>> index 068bf8c71b78c..06c6ff7830dd0 100644
+>> --- a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
+>> +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
 >
 > [ ... ]
 >
->>  /* Rules needs to be moved to fill the gap of the deleted rule */
->>  static int vcap_fill_rule_gap(struct vcap_rule_internal *ri)
->>  {
->
-> [ ... ]
->
->> -	/* Update the move info */
->> -	move.addr =3D admin->last_used_addr;
->> -	move.count =3D ri->addr - admin->last_used_addr - gap;
->> -	move.offset =3D -(ri->size + gap + offset);
->> +	/* Initialize space used by ri, as it may not be overwritten by move *=
-/
->> +	ri->vctrl->ops->init(ndev, admin, ri->addr, ri->size);
+>> @@ -487,6 +1078,72 @@ static int sparx5_rr_inetaddr_event_handle(struct =
+sparx5 *sparx5,
+>>  	return NOTIFY_DONE;
+>>  }
 >> =20
->> -	/* Do the actual move operation */
->> +	/* Apply move to HW. Move operations disable the rules they move, as
->> +	 * VCAP_UPDATE_CTRL documents, so the vacated positions need no init.
->> +	 */
->>  	vcap_move_rules(ri, &move);
+>> +/* Handle fib events. Called in atomic context, with rcu_read_lock(). *=
+/
+>> +static int sparx5_rr_fib_event(struct notifier_block *nb, unsigned long=
+ event,
+>> +			       void *ptr)
+>> +{
+>
+> [ ... ]
+>
+>> +	router =3D container_of(nb, struct sparx5_router, fib_nb);
+>> +
+>> +	fib_work =3D kzalloc_obj(*fib_work, GFP_ATOMIC);
+>> +	if (!fib_work)
+>> +		return NOTIFY_BAD;
+>
+> [Severity: Low]
+> What errno does userspace get when this GFP_ATOMIC allocation fails?
+>
+> call_fib_notifiers() passes the result through notifier_to_errno().
+> NOTIFY_BAD is NOTIFY_STOP_MASK | 0x0002. Once the mask is stripped, the
+> result is NOTIFY_OK - 2, which is -EPERM.
+>
+> fib_table_insert() and fib6_add_rt2node() reject and undo the route on an=
+y
+> non-zero notifier result. So "ip route add" would fail with "Operation no=
+t
+> permitted" and no extack message, rather than -ENOMEM.
+>
+> The allocation also runs before any filtering.
+> sparx5_rr_fib_info_should_track() and sparx5_rr_fib_info_should_ignore()
+> only run later in the work item. Routes the driver never tracks can be
+> vetoed too, such as routes in other tables or IPv6 multicast and
+> link-local routes.
+>
+> The same path runs during the initial dump in register_fib_notifier().
+> fib_net_dump() returns the error directly and nothing retries it, so a
+> temporary allocation failure would make sparx5_rr_router_init() fail with
+> -EPERM.
+>
+> The err_free_work path behaves the same way when sparx5_rr_fib6_work_init=
+()
+> fails to allocate rt_arr.
+>
+> Would it be better to return notifier_from_errno(-ENOMEM) here? Could the
+> table and ignore filtering also run before the allocation?
 >
 > [Severity: Medium]
-> Can the hardware move leave stale copies of the moved rules, still valid,
-> at the vacated source addresses?
+> What happens to the tracked entry if this allocation fails for a
+> FIB_EVENT_ENTRY_DEL event? The same question applies to the rt_arr
+> allocation in sparx5_rr_fib6_work_init().
 >
-> Before this patch, vcap_del_rule() called ops->init() on the bottom of th=
+> No work is queued, so sparx5_rr_fib4_del() and sparx5_rr_fib6_del() never
+> run. The core ignores notifier errors on delete:
+>
+> net/ipv4/fib_trie.c:fib_notify_alias_delete() {
+>     ...
+> 	call_fib_entry_notifiers(net, fib_event, key, KEYLENGTH - slen,
+> 				 fa_to_notify, extack);
+>     ...
+> }
+>
+> fib6_del_route() also ignores the return value of
+> call_fib6_entry_notifiers(). The kernel removes the route anyway.
+>
+> The sparx5_rr_fib_entry then stays in fib_ht and fib_list. It keeps the
+> reference taken in sparx5_rr_fib_entry_fib4_info_set() or
+> sparx5_rr_fib_entry_fib6_info_add(). Only a later REPLACE for the same ke=
+y,
+> a dump flush, or sparx5_rr_router_deinit() releases that reference.
+>
+> Can this leak the fib_info and pin the egress netdev? fib_check_nh*() tak=
+es
+> netdev_hold() on the nexthop device. The matching netdev_put() in
+> fib_nh_common_release() only runs after fib_clntref drops to zero.
+>
+> Every main and local route is tracked, whatever its egress device. Suppos=
 e
-> old block after the move:
+> a DEL is lost during a device teardown flush. Could unregister_netdevice(=
+)
+> then keep waiting for that device to become free until the sparx5 router
+> is torn down?
 >
-> 	vctrl->ops->init(ndev, admin, admin->last_used_addr, ri->size + gap);
+> NOTIFY_BAD also sets NOTIFY_STOP_MASK, so FIB notifiers registered after
+> this one would not see the DEL either.
 >
-> The new init covers only the deleted rule's own range, and the move
-> usually overwrites that range right afterwards.
->
-> In vcap_api_rule_remove_in_middle_test, deleting the X6 at 774 now inits
-> 774..779. The X3/X2 block at 768..773 is then moved up by 6 into 774..779=
-,
-> and 768..773 is never cleared.
->
-> Correctness now depends on the move clearing its source. Looking at
-> sparx5_vcap_move() and lan966x_vcap_move(), they only program MV_CFG and
-> UPDATE_CTRL, with the entry, action and counter disable bits left at 0:
->
-> 	lan_wr(VCAP_UPDATE_CTRL_UPDATE_CMD_SET(cmd) |
-> 	       VCAP_UPDATE_CTRL_UPDATE_ENTRY_DIS_SET(0) |
-> 	       VCAP_UPDATE_CTRL_UPDATE_ACTION_DIS_SET(0) |
-> 	       VCAP_UPDATE_CTRL_UPDATE_CNT_DIS_SET(0) |
-> 	...
->
-> The register headers in the tree also don't describe the move semantics.
->
-> The insert path relies on the same assumption in two places. One is when
-> vcap_move_from_block() returns a negative offset and the block moves up
-> into a gap. The other is the padding left by roundup().
->
-> move.offset is a multiple of the block LCM. So any source entries left
-> behind would be complete, aligned copies of the lowest rules, sitting
-> below admin->last_used_addr. They would keep matching traffic after
-> software has deleted the rule, until a later append overwrites them.
->
-> Is the VCAP_UPDATE_CTRL behaviour confirmed for every instance that uses
-> this code? That would be sparx5 IS0/IS2/ES0/ES2, lan966x IS1/IS2/ES0 and
-> the upcoming LPM. If not, would it be safer to keep initializing the
-> vacated range after the move?
+> In the later patches of the series, the stale entry would also keep an LP=
+M
+> trap rule programmed in hardware. This code is unchanged at the end of th=
+e
+> series.
 
-
-False positive, same as on v1 and v2.
-
-The VCAP_UPDATE_CTRL description, the same on sparx5, lan969x and
-lan966x, says:
-
-  "Move operations automatically disable rules when moved; so it is OK
-   when source and destination ranges overlap."
-
-The moved rules are left disabled at their source addresses, which is
-why a move into an overlapping range is safe.
-
-It is confirmed, and tested, for all clients. The old init was simply
-unnecessary, the hardware does it.
-
-[...]
+Yes, until a later REPLACE of the same key, a dump flush or the router
+deinit. It needs a GFP_ATOMIC failure on the DEL itself. mlxsw
+(mlxsw_sp_router_fib_event()) and prestera allocate their work item the
+same way and have the same behaviour on a lost DEL.
