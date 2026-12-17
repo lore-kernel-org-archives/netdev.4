@@ -1,58 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797485408;
-	b=IXzOaAVRR7l5od7kTFy4gsBMUercHsxbnJ8nrC19Akm8+QqyA3tn/do8AZSswryWNJkE
-	 8BAPnuZ3d/hKD2vofUp6PndbTZxCAI2B616ttjxTPm2qRzUIpkzjCPBQqNzhHN+VxKlQ5
-	 jFbGDIkT1jwn8uF7Mmci0V12qQj6AacEYCW6tOQZrUCLAPgUg1DAwVIP9NDmTFGs70ySg
-	 dH3cpTCj0vwsYuuAaY3oVZ9hx0sC579tTpNGz/S238oqkdNs/T5aFkNlEnh93LYUL7/1E
-	 o0/+TDLZI0ChKUkCMGvvlNimlf5PzYxF4b8+URQoBAzCVgF+lo/xHBJicgEyezsKSIg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797485408;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Y+/5GxaEzDOGjXYqkr2rILOWJW4xQ25nyCdplS+nbIw=;
-	b=DIeNIQfMS5+UTnPZH4ogXo5JwTlxQimzCi1HCtNfaQkPmsMRTZQY1/5pUAryHPCsr5VU
-	 oLF37dKnUNEjIx6QECeThNU9g1qekoMKz2NMoRSE4Z5EuYHVZikqlojoZXaDT+MY+CE6W
-	 bZmNypw+OVotyZcY5Dr7GZSCAxfwHsJ5UAIYkF/oGJ86Xt7U0wpD1XUUjCJrMw4gIkGGg
-	 qR7aP/QxndVUUMCzslDz11CdV/NNJPF1cPjXHSDNx6Z3CYci6+IJKGRUjJE/ose4PYi7e
-	 xPVDBsAYFRcVgnOV57UR72mkwm+bFjyqbiMJ7Rus3tISsd/sDz4nAsSLiQp/cq1N+uQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1lnnVds;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797486992;
+	b=kUStIhR6pO07/WIDMDe7scA0ayT8YTHejDmhVDly8Ioyoi18YxR8cFqzUixEP9aABI9j
+	 +yrtWVBrKvlfQucj1nKhjgSL3A8y+F3z1el11p2h482ExtHPEXkgNMom52bnXi0lAlXMU
+	 OTuvudHDPIVVDLjXtTR5VGuxg91s4dLgRVNCoZbjjIt/K6ZWyMk69X+oKumqytFAoL8JQ
+	 AhJ62CUb4x+nVq5yyS4SHALgu7GO6J7EfAaamYBXjFn38lRKPyGV0FalC9wL2KrbkGWRc
+	 RfR3DzcNhCpTZxFP97KMdimBHfRMNLo6fqQRzeXpXYBN5pX4v2FFxCwCb+Ua6fn6B3w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486992;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zjy0SzFjAID7jgY5A/HZWThCRcXJx+C4t+DnynCBasY=;
+	b=GaI27CX+7r5fORhc/mFztN2tnGhXAf2Jz2YLvE0Esi2QF/fjaHBr7+OGl/IgorR3PueA
+	 66deTwOrvs2y0X6oi6GJYWVfG974hBxllYTcH9ubBCcyduC4+QHmoJtOQqzD3aJHel/W9
+	 s30uKqaqm7QmP0uvAs5HlxgL+gTJf8YQ+E6clMssZT2Pi0UqKBiBGzO8hE2ENLSHLt+g7
+	 +dzEr+X7cmd+yGF/3U8nW7iyzrBd0+MyA/6lYN7pKLtQMYZCoRs0xn986Icdc4240pAbD
+	 MEUfYF+G7okwlcsWYFd4wANcQ95JjBgEr2xPBEaa7O0TouRb42wbuWrXNdm4NrXGstw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vtw+Myzt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 673BB606A31D;
-	Thu, 17 Dec 2026 05:30:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E62D606A31D;
+	Thu, 17 Dec 2026 05:56:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1lnnVds
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A95D1F00936;
-	Thu, 17 Dec 2026 05:30:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vtw+Myzt
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797486992;
+	b=hI2q02o01PaE/jxOoJBWurd3eqkM27jrMM5Y7y3GXiRKaODn+4aRDgWfPEZ2jUmRaEH5
+	 sxvgF907OxRhS2E1nKHfuPoRnxAOJs1TSeqNraCMvMk2Lq0QurBXy8+iDDOQiz1fzDdyt
+	 GhGQkFzHIcUFHEvGWVAlSw6LCUpEsLjN4JYRZfMdQlnwwS/geG9enSh1lSa6GZU0plZQy
+	 OXUyqm6+IdivR+VODAPAVRH1k3VS51Ec/hwUUbVTzQA2JUHOmSmh1PvcIgBm3142pI2Z9
+	 w+VFr9u5h2Xii//+FBIG1GbMdxorygWC7eS+zFBovx1wP9d06q++UTQAawDM+AuiJNw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797486992;
+	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
+	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zjy0SzFjAID7jgY5A/HZWThCRcXJx+C4t+DnynCBasY=;
+	b=oDWXKjKpsPOri692Rp14bbHaXhchwGHAMVk2Dm32i1CFNjFeTlttp6XHSYY0+dsSVBIL
+	 AbY+Ti3vskMw1EaG/madwDkCPK3CbSYxI5ZrAq5BQmluHiM634duKZraOdmxmrwl0sTvW
+	 faNGraOIIwueIQUTuD10T8WBAQcyJ0DyIooTC8w9A6nhszCBurAKpASS/hgdlli5G0Jkt
+	 9QgnzgQLJuXjzkBbyGPAP43sLDhR7fNF6v/U+FxSU/PvEjtvZ0eXDm/uJjic1PWLE3cUx
+	 U+zyUTIJYfU/6Me2NeFab9hf5ps9a2yN417r8cN8O2hMDaN17oaNwOPYH1OK5vrzc7Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4A6DA1F01568;
+	Thu, 17 Dec 2026 05:56:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797485408;
-	bh=Y+/5GxaEzDOGjXYqkr2rILOWJW4xQ25nyCdplS+nbIw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=K1lnnVdsIe7QwAAxZfINfvLAVWDD55TnkBVhCEHz3wKOyAT0Jq088ZSbhY117IRSL
-	 lSyAHP6XoxAj1YphNt1V9eIK+xvyg9u0sJ1dk6Sifg6btwEayC9lM0FO4akXSF+UzB
-	 VMJluNwgb3ThX+4+yxaONLcYTtnjrg0rx3oY1Oq0bvOEo5nZBIca3qicwTjhvKFJXx
-	 DVDfVuvBv2hKYw8sSgJgysnjoLkp1v1jFt6NfSDBEPHIRa54FEenz+A6PlgVpjG78A
-	 D1EdNpxHLzClCuXeou+1I1BwipszqafNQt7cH4Tco4f7OLQYoHMpPWe+0wG4E/x8W2
-	 jfN5oPHdinlIw==
-Subject: Re: [PATCH] sctp: validate flow labels on transmit
-From: netdev-bot+sashiko@kernel.org
-To: foresthhys@163.com
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, linux-sctp@vger.kernel.org, netdev@vger.kernel.org
-Date: Thu, 17 Dec 2026 05:30:06 +0000
-Message-ID: <179748540688.3147.13152482387167297761@kernel.org>
-In-Reply-To: <20261214142903.790373-1-foresthhys@163.com>
-References: <20261214142903.790373-1-foresthhys@163.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797486992;
+	bh=zjy0SzFjAID7jgY5A/HZWThCRcXJx+C4t+DnynCBasY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Vtw+Myzt//vaSG2s3ZYf8NmgTfgOAZZNWmagf5a3NGkpABUcx0HOaoh3tQMOLf+4z
+	 yyRORtdPOLMilhqYilQUU8gFX1srfIcrxP4DTOq5hvgAWJ14afVZpxNvq0jQAJJq6O
+	 P3Re8qVTUwqWtIqPspkRlBB7Otpo5PsdHS98nQiNC4KXxzuZecTSiZI3DS3SFQGFt/
+	 aStCAq8hOhEWOCQpgHT8OoSt+6aGqWlJEZRJsv+v7PeBuwTXUkuTgLF/5W+OrFEpkA
+	 jY/orTIMjD57feVp61EWa1LRwN6Zil+OopNIqv91yB6758gM6/OBBD2fTt3AUeFq7J
+	 AMPmYobLijKSg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B89D454AAE;
+	Thu, 17 Dec 2026 05:56:30 +0000 (UTC)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,285 +79,326 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-ipv6-rthdr-bound-v6-1-e5e891496975@certik.com>
+X-B4-Tracking: v=1; b=H4sIAFN0I2sC/yWMywrCMBBFf6XM2gEbdBR/RVzkMTUjkpRJWoTSf
+ zfR5TncezYorMIFbsMGyqsUyakBHQbw0aYno4TGYI6GRjNeUOaVUGsMii4vKSA5muz1ZMmeGdp
+ tVp7k80veIXGFx1+Wxb3Y1x7rM2cLo1ObfOyqcAo15zd2D/v+BelrAQyZAAAA
+X-Change-ID: 20261217-ipv6-rthdr-bound-6b6fa84a6a5e
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Thu, 17 Dec 2026 05:54:11 +0000
+Subject: [PATCH net v6] ipv6: bound routing header recursion
+To: netdev@vger.kernel.org
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net, 
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+ horms@kernel.org, andrew+netdev@lunn.ch, david.lebrun@uclouvain.be, 
+ alex.aring@gmail.com, andrea.mayer@uniroma2.it, rostedt@goodmis.org, 
+ bigeasy@linutronix.de, clrkwllms@kernel.org, linux-rt-devel@lists.linux.dev, 
+ sdf.kernel@gmail.com, kuniyu@google.com, wang.zhan@smartx.com, 
+ mkarsten@uwaterloo.ca
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797485651; l=11224;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=aOWpx44urGjfWM6mDtMkzkqyQUSbmA+zUckj9bbn+rE=;
+ b=VkhhB/Tl1My4tsDu3vl6h1YPydXEIK8latd3kvDpn9mCZPGcjFRUISJeAEtmLR2e5ZJtfuxki
+ CGhf6qb3351CoeuK/sq27qP2N9cvO0fXiAlj6kginGng9tGwIT20ztd
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
+From: Dickson Wu <dickson.wu@certik.com>
 
-Critical: 0 · High: 2 · Medium: 4 · Low: 0
+The SRH and RPL receivers call dst_input() after looking up each next
+segment. A non-loopback route can select ip6_input() and re-enter the
+receiver without consuming Hop Limit. A long routing header can then
+overflow the kernel stack, with or without a VRF.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Bound synchronous non-loopback routing-header handoffs with a separate
+receive depth in struct netdev_xmit. Make the routing-header, lwtunnel,
+BPF, and noqueue device guards check the sum of receive and transmit
+recursion. Tunnel transmit keeps its five-level transmit-only threshold
+when receive depth is zero and also checks the sum when routing-header
+handoffs are active. An admitted guarded handoff can raise the sum to
+XMIT_RECURSION_LIMIT + 1; the next guarded handoff is rejected in either
+entry order.
 
-- [High] The new check in sctp_v6_xmit() (net/sctp/ipv6.c:238-248) calls
-  fl6_sock_lookup() on every packet that carries an explicit flow label.
-- [High] The new lease check in sctp_v6_xmit() runs against skb->sk.
-- [Medium] SCTP accepts an unleased flow label at configuration time and
-  reports success.
-- [Medium] Every other IPv6 transmit path reads sin6_flowinfo only when
-  IPV6_FLOWINFO_SEND (SNDFLOW) is set: udpv6_sendmsg (udp.c:1580),…
-- [Medium] After this patch, the same transport flow label is checked
-  twice with fl6_sock_lookup(), and the two checks follow different…
-- [Medium] sctp: per-packet fl6_sock_lookup() in sctp_v6_xmit() regresses
-  TX performance
+The routing-header path does not increment transmit recursion, so
+dev_recursion_level() keeps its meaning for multicast loopback and
+socket MTU or fragmentation decisions. Keep dst_input() so LOCAL_IN
+sees each processed segment. Count routing-header limit drops as input
+discards and describe their recursion drop reason accurately. Report a
+combined-limit drop as a recursion limit rather than a virtual-device
+dead loop.
 
---
+AI-assisted source review found the re-entry path. QEMU guests confirmed
+it by sending deep SRH and RPL packets through VRF, veth, and no-VRF
+anycast local routes. Base panicked; patched survived and dropped at the
+limit. A routing-header chain forwarded into nested IPv6 tunnels reached
+the receiver on base, while patched stopped at the shared limit.
+Reproduction needed no kernel changes or error injection, only guest
+network setup and crafted packets. Twelve SRv6 selftests had identical
+results on base and patched kernels.
 
-sctp: validate flow labels on transmit
+This bug was found and the fix prepared with AI coding tools (OpenAI
+Codex agents, with review by Claude).
 
-This patch adds a fl6_sock_lookup() check of the cached transport flow
-label in sctp_v6_xmit(). The check is not gated on IPV6_FLOWINFO_SEND.
-If the lookup fails, the dst and skb are released and -EINVAL is
-returned before either the direct or the UDP-encapsulated transmit path
-runs.
+Fixes: 1ababeba4a21 ("ipv6: implement dataplane support for rthdr type 4 (Segment Routing Header)")
+Fixes: 8610c7c6e3bd ("net: ipv6: add support for rpl sr exthdr")
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+Changes in v6:
+- Make the routing-header, lwtunnel, BPF, and noqueue device guards use
+  the combined depth, addressing the Sashiko review of v5.
+- Keep routing-header depth next to transmit depth in struct netdev_xmit
+  on both normal and PREEMPT_RT kernels.
+- Preserve the five-level transmit-only tunnel threshold when no
+  routing-header handoff is active.
+- Report a combined-limit drop as a recursion limit in the tunnel and
+  noqueue paths. Put validation in the commit body.
+- v5: https://lore.kernel.org/r/20261215-ipv6-rthdr-bound-v5-1-aeec68f8d318@certik.com
 
-> diff --git a/net/sctp/ipv6.c b/net/sctp/ipv6.c
-> index ad5c951efdf06..679cfaafc1d0c 100644
-> --- a/net/sctp/ipv6.c
-> +++ b/net/sctp/ipv6.c
-> @@ -235,6 +235,18 @@ static int sctp_v6_xmit(struct sk_buff *skb, struct sctp_transport *t)
->  	if (t->dscp & SCTP_DSCP_SET_MASK)
->  		tclass = t->dscp & SCTP_DSCP_VAL_MASK;
->  
-> +	if (fl6->flowlabel & IPV6_FLOWLABEL_MASK) {
-> +		struct ip6_flowlabel *flowlabel;
-> +
-> +		flowlabel = fl6_sock_lookup(sk, fl6->flowlabel);
+Tested: W=1 normal and KASAN touched objects and images on base and v6,
+and W=1 PREEMPT_RT touched objects on v6, at net tip 57f37cc793dc.
+Touched objects had zero warnings; all four images shared two unrelated
+kernel-doc warnings. Base deep SRH and RPL guests panicked; v6 survived
+and counted the no-VRF anycast limit drops. Both mixed receive orders
+stopped after nine admitted handoffs on v6. A seven-segment SRH tunnel
+control delivered on base and v6 with zero new transmit errors. The
+forwarding routing-header egress case delivered on base and stopped at
+the combined limit on v6, with a recursion-limit diagnostic.
+Twelve SRv6 selftests had identical exit statuses on both images.
+A KASAN depth-zero tunnel guest reached three tunnel entries and
+delivered on base and v6 with no errors. A four-handoff routing-header
+egress guest delivered on KASAN base and dropped at the combined limit
+on KASAN v6, with the recursion-limit diagnostic.
 
-[Severity: Medium]
-Is a lease lookup on every transmitted packet intended here?
+ include/linux/netdevice.h      | 36 ++++++++++++++++++++++++++++++++--
+ include/linux/netdevice_xmit.h |  1 +
+ include/net/dropreason-core.h  |  5 ++---
+ include/net/ip6_tunnel.h       | 13 +++++++++---
+ net/core/dev.c                 |  8 ++++++--
+ net/ipv4/ip_tunnel_core.c      | 13 +++++++++---
+ net/ipv6/exthdrs.c             | 18 +++++++++++++++--
+ 7 files changed, 79 insertions(+), 15 deletions(-)
 
-sctp_packet_transmit() calls tp->af_specific->sctp_xmit() once per
-packet. Once ipv6_flowlabel_exclusive is enabled and
-flowlabel_has_excl is set in the netns, every IPv6 SCTP packet with an
-explicit label goes through __fl6_sock_lookup(). Any exclusive,
-process, user or option-carrying lease sets that flag, including one
-taken by the SCTP application itself, and nothing clears it.
-
-__fl6_sock_lookup() does the following on each call:
-
- - takes rcu_read_lock()
- - walks inet_sk(sk)->ipv6_fl_list, which holds up to FL_MAX_PER_SOCK
-   entries, or more with CAP_NET_ADMIN
- - does atomic_inc_not_zero(&fl->users)
- - writes fl->lastuse = jiffies unconditionally
-
-fl6_sock_release() then immediately does atomic_dec(&fl->users).
-sctp_v6_xmit() never uses the returned object. The only result is the
-pass/fail decision, which is the same for every packet on that
-transport until the label changes.
-
-The cost is worse for IPV6_FL_S_PROCESS and IPV6_FL_S_USER leases.
-ipv6_flowlabel_get() links every sharing socket to the same struct
-ip6_flowlabel. Concurrent senders on different CPUs would then bounce
-the cachelines holding fl->users and fl->lastuse on every packet.
-
-The other connected IPv6 users check the lease once, when the route
-is set up, not per packet. That covers tcp_v6_connect(),
-ip6_datagram_dst_update() for connected UDP, and sctp_v6_get_dst()
-itself. In SCTP, t->fl.u.ip6.flowlabel is filled in from t->flowlabel
-in sctp_v6_get_dst(). t->flowlabel only changes on control paths
-(peer params setsockopt, peer address addition, sendmsg address
-handling).
-
-Could the check be done on those paths instead? Dropping the SNDFLOW
-gate in sctp_v6_get_dst() and refreshing the route when the label
-changes would be one option. The commit message does not mention the
-per-packet cost. If it is accepted deliberately, please say so and
-include some numbers.
-
-[Severity: High]
-Does this check also reject labels that nobody else has leased?
-
-fl6_sock_lookup() does not check whether another socket holds the label
-exclusively. It only looks for the label on this socket's own
-ipv6_fl_list:
-
-include/net/ipv6.h:fl6_sock_lookup() {
-	if (static_branch_unlikely(&ipv6_flowlabel_exclusive.key) &&
-	    READ_ONCE(sock_net(sk)->ipv6.flowlabel_has_excl))
-		return __fl6_sock_lookup(sk, label) ? : ERR_PTR(-ENOENT);
-
-	return NULL;
-}
-
-fl_create() sets flowlabel_has_excl for any exclusive, process-, user- or
-option-carrying lease, and nothing clears it:
-
-net/ipv6/ip6_flowlabel.c:fl_create() {
-    ...
-	if (fl_shared_exclusive(fl) || fl->opt) {
-		WRITE_ONCE(sock_net(sk)->ipv6.flowlabel_has_excl, 1);
-		static_branch_deferred_inc(&ipv6_flowlabel_exclusive);
-	}
-    ...
-}
-
-An unprivileged user in the netns can call
-setsockopt(IPV6_FLOWLABEL_MGR) with IPV6_FL_F_CREATE and IPV6_FL_S_EXCL
-on any unrelated label. After that, any SCTP-over-IPv6 association that
-set a label with SPP_IPV6_FLOWLABEL or sin6_flowinfo, without leasing it
-on its own socket, would have every outgoing packet dropped here. That
-includes INIT, DATA, SACK, HEARTBEAT and ABORT.
-
-This happens even when no other socket holds that particular label.
-Before this patch these sockets worked with SNDFLOW off. The comment
-above sctp_setsockopt_peer_addr_params() documents spp_ipv6_flowlabel as:
-
- *                     label.  This setting has precedence over any IPv6-layer
- *                     setting.
-
-The commit message describes the problem as transmitting "a label
-exclusively leased to another socket". The testing notes say "the
-no-exclusive-lease path remained unchanged". Are these descriptions
-accurate, given that conflict-free unleased labels are now rejected
-whenever any exclusive lease exists anywhere in the netns?
-
-[Severity: Medium]
-When SNDFLOW is off, should SCTP ignore sin6_flowinfo, as the other IPv6
-transmit paths do?
-
-udpv6_sendmsg(), rawv6_sendmsg(), l2tp_ip6 and tcp_v6_connect() only read
-sin6_flowinfo when SNDFLOW is set:
-
-net/ipv6/udp.c:udpv6_sendmsg() {
-    ...
-		if (inet6_test_bit(SNDFLOW, sk)) {
-			fl6->flowlabel = sin6->sin6_flowinfo&IPV6_FLOWINFO_MASK;
-    ...
-}
-
-sctp_assoc_add_peer() copies any non-zero sin6_flowinfo into
-peer->flowlabel without checking SNDFLOW. The sendv cmsg path in
-net/sctp/socket.c behaves the same way:
-
-net/sctp/associola.c:sctp_assoc_add_peer() {
-    ...
-	if (addr->sa.sa_family == AF_INET6) {
-		__be32 info = addr->v6.sin6_flowinfo;
-
-		if (info) {
-			peer->flowlabel = ntohl(info & IPV6_FLOWLABEL_MASK);
-			peer->flowlabel |= SCTP_FLOWLABEL_SET_MASK;
-    ...
-}
-
-Take an application that leaves SNDFLOW off and passes a stale
-sin6_flowinfo to connect(), sendmsg() or connectx(). With this patch it
-keeps working on UDP, TCP and raw sockets. On SCTP, every packet to that
-peer is dropped once any exclusive lease exists in the netns.
-
-For the sin6_flowinfo case, would gating the copy in sctp_assoc_add_peer()
-on SNDFLOW match the other protocols and avoid this?
-
-[Severity: High]
-What happens here for associations that accept() or peeloff has moved to
-a new socket?
-
-skb->sk is the socket that currently owns the association.
-sctp_clone_sock() does not copy the lease list to the new socket:
-
-net/sctp/socket.c:sctp_clone_sock() {
-    ...
-		newinet->pinet6 = &((struct sctp6_sock *)newsk)->inet6;
-		newinet->ipv6_fl_list = NULL;
-    ...
-}
-
-sctp_assoc_migrate() then sets assoc->base.sk = newsk. The transports
-keep their cached t->fl.u.ip6.flowlabel. That value came from
-sp->flowlabel -> asoc->flowlabel -> peer->flowlabel, or from
-sin6_flowinfo.
-
-Now consider a TCP-style listener that correctly leases label L with
-IPV6_FL_S_EXCL, which also sets flowlabel_has_excl, and then sets
-SPP_IPV6_FLOWLABEL=L. After accept():
-
-sctp_packet_transmit()
-  sctp_v6_xmit()                   /* skb->sk == newsk */
-    fl6_sock_lookup(newsk, L)
-      __fl6_sock_lookup()          /* newsk->ipv6_fl_list is empty */
-      returns ERR_PTR(-ENOENT)
-    kfree_skb(skb)
-
-Wouldn't every packet on the accepted or peeled-off association be
-dropped, even though the application leased the label correctly? For
-comparison, TCP does not re-check leases on the child sockets created by
-tcp_v6_syn_recv_sock().
-
-> +		if (IS_ERR(flowlabel)) {
-> +			dst_release(dst);
-> +			kfree_skb(skb);
-> +			return -EINVAL;
-
-[Severity: Medium]
-Does anything ever see this -EINVAL?
-
-The only caller, sctp_packet_transmit(), uses the return value only to
-decide whether to clear dst_pending_confirm, and it always returns 0:
-
-net/sctp/output.c:sctp_packet_transmit() {
-    ...
-	if (tp->af_specific->sctp_xmit(head, tp) >= 0 &&
-	    tp->dst_pending_confirm)
-		tp->dst_pending_confirm = 0;
-    ...
-}
-
-The label was accepted earlier with no error. sctp_apply_peer_addr_params()
-stores spp_ipv6_flowlabel without a lease lookup, and
-sctp_assoc_add_peer() stores sin6_flowinfo the same way.
-
-So setsockopt() or connect() succeeds, and then every packet is freed
-here. The chunks are retransmitted and dropped until the association
-times out and aborts. No MIB counter is incremented either. The
-!tp->dst drop in sctp_packet_transmit() does count one:
-
-	if (!tp->dst) {
-		IP_INC_STATS(sock_net(sk), IPSTATS_MIB_OUTNOROUTES);
-		kfree_skb(head);
-		goto out;
-	}
-
-udpv6_sendmsg(), rawv6_sendmsg() and tcp_v6_connect() return -EINVAL for
-this condition directly from the syscall. Should SCTP report the
-rejection to userspace, or at least count it?
-
-[Severity: Medium]
-The same transport label is now checked twice with fl6_sock_lookup(),
-under different policies. sctp_v6_get_dst() still checks only when
-SNDFLOW is set:
-
-net/sctp/ipv6.c:sctp_v6_get_dst() {
-    ...
-	if (inet6_test_bit(SNDFLOW, sk) &&
-	    (fl6->flowlabel & IPV6_FLOWLABEL_MASK)) {
-		struct ip6_flowlabel *flowlabel;
-
-		flowlabel = fl6_sock_lookup(sk, fl6->flowlabel);
-		if (IS_ERR(flowlabel))
-			goto out;
-		fl6_sock_release(flowlabel);
-	}
-    ...
-}
-
-When that check fails, t->dst stays NULL. sctp_packet_transmit() then
-drops the packet and counts IPSTATS_MIB_OUTNOROUTES. With SNDFLOW off, the
-new check in sctp_v6_xmit() drops the same unleased label with -EINVAL
-and no counter.
-
-With SNDFLOW on, a failing label never reaches the new check because
-routing has already failed. Should the two checks be reconciled, so the
-same violation is handled and counted the same way whatever SNDFLOW is
-set to?
-
-> +		}
-> +		fl6_sock_release(flowlabel);
-> +	}
-> +
-
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index 6c0c38d8884a4..e5dd58fd8bb92 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -3705,9 +3705,15 @@ static inline int dev_recursion_level(void)
+ 	return this_cpu_read(softnet_data.xmit.recursion);
+ }
+ 
++static inline int dev_rthdr_recursion_level(void)
++{
++	return __this_cpu_read(softnet_data.xmit.rthdr_recursion);
++}
++
+ static inline bool dev_xmit_recursion(void)
+ {
+-	return unlikely(__this_cpu_read(softnet_data.xmit.recursion) >
++	return unlikely(__this_cpu_read(softnet_data.xmit.recursion) +
++			__this_cpu_read(softnet_data.xmit.rthdr_recursion) >
+ 			XMIT_RECURSION_LIMIT);
+ }
+ 
+@@ -3720,15 +3726,31 @@ static inline void dev_xmit_recursion_dec(void)
+ {
+ 	__this_cpu_dec(softnet_data.xmit.recursion);
+ }
++
++static inline void dev_rthdr_recursion_inc(void)
++{
++	__this_cpu_inc(softnet_data.xmit.rthdr_recursion);
++}
++
++static inline void dev_rthdr_recursion_dec(void)
++{
++	__this_cpu_dec(softnet_data.xmit.rthdr_recursion);
++}
+ #else
+ static inline int dev_recursion_level(void)
+ {
+ 	return current->net_xmit.recursion;
+ }
+ 
++static inline int dev_rthdr_recursion_level(void)
++{
++	return current->net_xmit.rthdr_recursion;
++}
++
+ static inline bool dev_xmit_recursion(void)
+ {
+-	return unlikely(current->net_xmit.recursion > XMIT_RECURSION_LIMIT);
++	return unlikely(current->net_xmit.recursion +
++			current->net_xmit.rthdr_recursion > XMIT_RECURSION_LIMIT);
+ }
+ 
+ static inline void dev_xmit_recursion_inc(void)
+@@ -3740,6 +3762,16 @@ static inline void dev_xmit_recursion_dec(void)
+ {
+ 	current->net_xmit.recursion--;
+ }
++
++static inline void dev_rthdr_recursion_inc(void)
++{
++	current->net_xmit.rthdr_recursion++;
++}
++
++static inline void dev_rthdr_recursion_dec(void)
++{
++	current->net_xmit.rthdr_recursion--;
++}
+ #endif
+ 
+ void __netif_schedule(struct Qdisc *q);
+diff --git a/include/linux/netdevice_xmit.h b/include/linux/netdevice_xmit.h
+index 286ae5a6101e8..c80147149243b 100644
+--- a/include/linux/netdevice_xmit.h
++++ b/include/linux/netdevice_xmit.h
+@@ -10,6 +10,7 @@ struct net_device;
+ 
+ struct netdev_xmit {
+ 	u16 recursion;
++	u8  rthdr_recursion;
+ 	u8  more;
+ #ifdef CONFIG_NET_EGRESS
+ 	u8  skip_txqueue;
+diff --git a/include/net/dropreason-core.h b/include/net/dropreason-core.h
+index 903d6a3a0ff19..95e5faad5c41f 100644
+--- a/include/net/dropreason-core.h
++++ b/include/net/dropreason-core.h
+@@ -608,9 +608,8 @@ enum skb_drop_reason {
+ 	/** @SKB_DROP_REASON_PSP_OUTPUT: PSP output checks failed */
+ 	SKB_DROP_REASON_PSP_OUTPUT,
+ 	/**
+-	 * @SKB_DROP_REASON_RECURSION_LIMIT: Dead loop on virtual device, e.g. a
+-	 * tunnel whose route to its remote end goes out of the tunnel device
+-	 * itself.
++	 * @SKB_DROP_REASON_RECURSION_LIMIT: Recursion limit reached in a
++	 * virtual device or IPv6 routing header receive path.
+ 	 */
+ 	SKB_DROP_REASON_RECURSION_LIMIT,
+ 	/**
+diff --git a/include/net/ip6_tunnel.h b/include/net/ip6_tunnel.h
+index d1f0a427e9c82..0ac2631e31cdc 100644
+--- a/include/net/ip6_tunnel.h
++++ b/include/net/ip6_tunnel.h
+@@ -156,11 +156,18 @@ static inline void ip6tunnel_xmit(struct sock *sk, struct sk_buff *skb,
+ 				  struct net_device *dev, u16 ip6cb_flags)
+ {
+ 	int pkt_len, err;
++	bool rthdr_limit;
+ 
+-	if (unlikely(dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT)) {
++	rthdr_limit = dev_rthdr_recursion_level() && dev_xmit_recursion();
++	if (unlikely(dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT ||
++		     rthdr_limit)) {
+ 		if (dev) {
+-			net_crit_ratelimited("Dead loop on virtual device %s, fix it urgently!\n",
+-					     dev->name);
++			if (rthdr_limit)
++				net_crit_ratelimited("Recursion limit reached on virtual device %s\n",
++						     dev->name);
++			else
++				net_crit_ratelimited("Dead loop on virtual device %s, fix it urgently!\n",
++						     dev->name);
+ 			DEV_STATS_INC(dev, tx_errors);
+ 		}
+ 		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
+diff --git a/net/core/dev.c b/net/core/dev.c
+index fc8b79d604ce5..a2a8db78eb219 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -5122,8 +5122,12 @@ int __dev_queue_xmit(struct sk_buff *skb, struct net_device *sb_dev)
+ 	} else {
+ 		/* Recursion is detected! It is possible unfortunately. */
+ recursion_alert:
+-		net_crit_ratelimited("Dead loop on virtual device %s (net %llu), fix it urgently!\n",
+-				     dev->name, dev_net(dev)->net_cookie);
++		if (dev_rthdr_recursion_level() && dev_xmit_recursion())
++			net_crit_ratelimited("Recursion limit reached on virtual device %s (net %llu)\n",
++					     dev->name, dev_net(dev)->net_cookie);
++		else
++			net_crit_ratelimited("Dead loop on virtual device %s (net %llu), fix it urgently!\n",
++					     dev->name, dev_net(dev)->net_cookie);
+ 
+ 		rc = -ENETDOWN;
+ 	}
+diff --git a/net/ipv4/ip_tunnel_core.c b/net/ipv4/ip_tunnel_core.c
+index 6c2855adff289..e4f65a9ce0519 100644
+--- a/net/ipv4/ip_tunnel_core.c
++++ b/net/ipv4/ip_tunnel_core.c
+@@ -57,11 +57,18 @@ void iptunnel_xmit(struct sock *sk, struct rtable *rt, struct sk_buff *skb,
+ 	struct net_device *dev = skb->dev;
+ 	struct iphdr *iph;
+ 	int err;
++	bool rthdr_limit;
+ 
+-	if (unlikely(dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT)) {
++	rthdr_limit = dev_rthdr_recursion_level() && dev_xmit_recursion();
++	if (unlikely(dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT ||
++		     rthdr_limit)) {
+ 		if (dev) {
+-			net_crit_ratelimited("Dead loop on virtual device %s (net %llu), fix it urgently!\n",
+-					     dev->name, dev_net(dev)->net_cookie);
++			if (rthdr_limit)
++				net_crit_ratelimited("Recursion limit reached on virtual device %s (net %llu)\n",
++						     dev->name, dev_net(dev)->net_cookie);
++			else
++				net_crit_ratelimited("Dead loop on virtual device %s (net %llu), fix it urgently!\n",
++						     dev->name, dev_net(dev)->net_cookie);
+ 			DEV_STATS_INC(dev, tx_errors);
+ 		}
+ 		ip_rt_put(rt);
+diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+index 843f78d2c6c08..b24980011fbbe 100644
+--- a/net/ipv6/exthdrs.c
++++ b/net/ipv6/exthdrs.c
+@@ -368,6 +368,20 @@ static void seg6_update_csum(struct sk_buff *skb)
+ 			   (__be32 *)addr);
+ }
+ 
++static void ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
++				 struct inet6_dev *idev)
++{
++	if (dev_xmit_recursion()) {
++		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INDISCARDS);
++		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
++		return;
++	}
++
++	dev_rthdr_recursion_inc();
++	dst_input(skb);
++	dev_rthdr_recursion_dec();
++}
++
+ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ {
+ 	struct inet6_skb_parm *opt = IP6CB(skb);
+@@ -473,7 +487,7 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ 		goto looped_back;
+ 	}
+ 
+-	dst_input(skb);
++	ipv6_rthdr_dst_input(skb, net, idev);
+ 
+ 	return -1;
+ }
+@@ -639,7 +653,7 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ 		goto looped_back;
+ 	}
+ 
+-	dst_input(skb);
++	ipv6_rthdr_dst_input(skb, net, idev);
+ 
+ 	return -1;
+ }
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214142903.790373-1-foresthhys%40163.com
+2.43.0
+
+
