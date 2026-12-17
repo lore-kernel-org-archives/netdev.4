@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517203;
-	b=krTHjui/PvSe/c6TwHctPh7XLb9+PYdfL7R34m7gvr4tykLiZUMPuhOW/uIaN3+3ln7Z
-	 No8oA3kb5koujgumOkRO6CpFhbp979k/3oeyUQSm/cRR2v4LhhglArZUkHwYj3NXQEBNs
-	 g8cLqeHeSS7PRO+cub8cF2FOflhOISX5LEmrmSK8Clx3dlN9VtsoM7sB/0kBiaSDRm5DH
-	 R9upR8VWElToPe1rOBH3bGgNUZE50fIZIWBeFDlk0tw+28zmrY2xfdS+mw94gPvcdjrzP
-	 NUOqN2MjcRGIKcYMkgfyZPnpYw8MueBVOxa1wIGyuoH48y8ZC4Ht/yQMMsR1r7A7kiQ==
+	t=1797517210;
+	b=sVlopJEFxXbNCaT/cUMsu/n0H39Orlme5S/e8jPwcfVHxFBVngg0UoHxlMNMw9ulspEK
+	 GRq9w7LXF1Xg4DEFPhecSgG0o02LlOcH9xWn1AjDWff8kJ8UrZvTRlYbJXiQ0aSuIbb3M
+	 RH0Fmw4yalZDI3+3mZLBfTUXee+hoODtjkOwezusvJvp1RjBekJ6eZCI2rDb5oik5Uzat
+	 UUPlzUiWiG62CVJ1fcJQh573iN1Op3sqbuxl8ML66DLrNjwv81YFKXOz1X9CUrQbsP4Ph
+	 DX7winR48OTmJFXFZ5sV9buNb21emEDQUPjixxN3C3PAOMaokgmjKWjy7tV6aBYPPcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517210;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=z3qByOOFWV3ld0YjFDUjKFQcUG2aluTaFjySmuq7aUA=;
-	b=uXVIaJpVK3GLAOMb9YoDVMJ9dOzEZPaoQ5tLTA2aYLbsKgwnmibdaiN+TKA0dV8Epeev
-	 JHG8PrJA3n/uXPVTJaVz52B00IR4nkg3gE9DWDaWGML04YdTiMTRnZwzrDqEX1s08hGEZ
-	 R1ZvXbQ0o0KgrIa95gpabxhrPqrHILRMFrUhzOoH6SvW/2Zci4bJoRGh9EV+BYqQ/N1E3
-	 VIAwfl1Sg6YWCR/0CfeEglqUOsxV/Wdc2SePbI+SbHo2nl+gJhyKdn0vNWO052xvZ+lwl
-	 svvoStwf3pJzRaAVXBeKrw2T2jZSuuUI7cREaLMojs+C1G7+I7VRjEJIF8gb/qyjLNw==
+	bh=zfK4JX1g0YOvoS1dDtGVPd0g16tdjCor3EnoD2bxEEE=;
+	b=U77a9wilejCrKfsMoEQSH1gmirUw9keiQaCQRG60BghAP2uGmedocczUFXUCg97rAHtO
+	 WX494VAtmrP5aDvtU9g10cALXj0sNlvdRqzxBx/SoqeXnyxzgM6x7dkuMNFCRpKE2rcTV
+	 LYv9FJTCuztfCQWCgaoKyidt4EVxCmUDaU8MzGh83GEM/32TL7hFGoMdVp3i+Q/j+24fa
+	 E7b/xrVN4nCcElWRbUUjtI560QodRkttSbQhWqPaFvFRaUTDqPha2k2edWzTVg72MSHTe
+	 l5ZCOXaxrSCalPeErECDeWXzT2PWn34tSTCK2b9b9HMdiTGTtETNiPKH+Nz4WvQskgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=makrotopia.org;
 	spf=pass smtp.mailfrom=makrotopia.org;
@@ -24,18 +24,18 @@ Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28057606A31D;
-	Thu, 17 Dec 2026 14:20:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28057606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E11606A31D;
+	Thu, 17 Dec 2026 14:20:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28E11606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
 Received: from local
 	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
 	 (Exim 4.100.1)
 	(envelope-from <daniel@makrotopia.org>)
-	id 1xeAjv-000000005v6-3mff;
-	Thu, 17 Dec 2026 14:20:00 +0000
-Date: Thu, 17 Dec 2026 14:19:57 +0000
+	id 1xeAk4-000000005vH-05of;
+	Thu, 17 Dec 2026 14:20:08 +0000
+Date: Thu, 17 Dec 2026 14:20:05 +0000
 From: Daniel Golle <daniel@makrotopia.org>
 To: Oleksij Rempel <o.rempel@pengutronix.de>,
 	Kory Maincent <kory.maincent@bootlin.com>,
@@ -51,8 +51,9 @@ To: Oleksij Rempel <o.rempel@pengutronix.de>,
 Cc: Chad Monroe <chad.monroe@adtran.com>,
 	Piotr Kubik <piotr.kubik@adtran.com>,
 	John Crispin <john@phrozen.org>
-Subject: [PATCH net-next 2/4] net: pse-pd: si3474: add interrupt support
-Message-ID: <10f29f3c198598ff918d687eccd07093872b7485.1797515533.git.daniel@makrotopia.org>
+Subject: [PATCH net-next 3/4] dt-bindings: net: pse-pd: skyworks,si3474: add
+ reset-gpios
+Message-ID: <cca466f42cdeaacf00ad6a4df0a0ef93123377d0.1797515533.git.daniel@makrotopia.org>
 References: <cover.1797515533.git.daniel@makrotopia.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -67,629 +68,30 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <cover.1797515533.git.daniel@makrotopia.org>
 
-The Si3474 reports port events on its INTb output. Service it and
-report over-current, over-temperature, classification and disconnection
-events to the PSE core.
-
-With an interrupt, the core enables a PI only once its PD is
-classified, so detection and classification have to go on while the PI
-is off. Run such PIs in SEMI_AUTO mode and switch them with the
-pushbutton commands, as tps23881 does. The Si3474 trips its current
-limit on a second power-on request during the detection that precedes
-power-up, so a PI gets one request at a time. In this mode a class 4 PD
-is powered over one pair set, which the data sheet allows (table 5.2,
-note 4).
+The Si3474 has an active-low RESETb input that boards may connect to a
+GPIO. A hard reset is the only way to bring the controller back to its
+power-up state, as it otherwise keeps its port configuration across a
+host reboot. Document it as reset-gpios.
 
 Signed-off-by: Daniel Golle <daniel@makrotopia.org>
 ---
- drivers/net/pse-pd/si3474.c | 478 +++++++++++++++++++++++++++++++++++-
- 1 file changed, 470 insertions(+), 8 deletions(-)
+ .../devicetree/bindings/net/pse-pd/skyworks,si3474.yaml       | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/net/pse-pd/si3474.c b/drivers/net/pse-pd/si3474.c
-index c18df3c2ceb6e..966a47cd026e2 100644
---- a/drivers/net/pse-pd/si3474.c
-+++ b/drivers/net/pse-pd/si3474.c
-@@ -86,6 +86,8 @@
-  * (Note: Actual mapping depends on Device Tree and PORT_REMAP config)
-  */
+diff --git a/Documentation/devicetree/bindings/net/pse-pd/skyworks,si3474.yaml b/Documentation/devicetree/bindings/net/pse-pd/skyworks,si3474.yaml
+index fb74732b3acda..3e3fc94f65c41 100644
+--- a/Documentation/devicetree/bindings/net/pse-pd/skyworks,si3474.yaml
++++ b/Documentation/devicetree/bindings/net/pse-pd/skyworks,si3474.yaml
+@@ -30,6 +30,10 @@ properties:
+     description: INTb output, asserted low by an unserved event in either
+       quad.
  
-+#include <linux/bitmap.h>
-+#include <linux/bitops.h>
- #include <linux/i2c.h>
- #include <linux/module.h>
- #include <linux/of.h>
-@@ -104,10 +106,44 @@
- #define FIRMWARE_REVISION_REG 0x41
- #define CHIP_REVISION_REG 0x43
- 
-+/* Interrupt registers */
-+#define INTERRUPT_REG 0x00
-+#define INTERRUPT_MASK_REG 0x01
-+#define POWER_EVENT_COR_REG 0x03
-+#define CLASS_DETECT_EVENT_COR_REG 0x05
-+#define DISCONNECT_PCUT_FAULT_COR_REG 0x07
-+#define ILIM_START_FAULT_COR_REG 0x09
-+#define SUPPLY_EVENT_COR_REG 0x0B
-+#define POWER_ON_FAULT_COR_REG 0x25
-+
-+/* INTERRUPT and INTERRUPT_MASK bits */
-+#define INT_SUPPLY_EVENT BIT(7)
-+#define INT_START_EVENT BIT(6)
-+#define INT_P_I_FAULT BIT(5)
-+#define INT_CLASS_DONE BIT(4)
-+#define INT_DISCONNECT BIT(2)
-+#define INT_POWER_GOOD_CHANGE BIT(1)
-+#define INT_POWER_ENABLE_CHANGE BIT(0)
-+
-+#define SI3474_INT_MASK                                            \
-+	(INT_SUPPLY_EVENT | INT_START_EVENT | INT_P_I_FAULT |      \
-+	 INT_CLASS_DONE | INT_DISCONNECT | INT_POWER_GOOD_CHANGE | \
-+	 INT_POWER_ENABLE_CHANGE)
-+
-+/* SUPPLY_EVENT bits that power off all ports of the quad */
-+#define SUPPLY_OVER_TEMP BIT(7)
-+#define SUPPLY_VDD_UVLO_FAIL BIT(6)
-+#define SUPPLY_VDD_UVLO_WARN BIT(5)
-+#define SUPPLY_VPWR_UVLO BIT(4)
-+#define SUPPLY_SHUTDOWN                                         \
-+	(SUPPLY_OVER_TEMP | SUPPLY_VDD_UVLO_FAIL |              \
-+	 SUPPLY_VDD_UVLO_WARN | SUPPLY_VPWR_UVLO)
-+
- /* Main status registers */
- #define POWER_STATUS_REG 0x10
- #define PORT_MODE_REG 0x12
- #define DETECT_CLASS_ENABLE_REG 0x14
-+#define PB_POWER_ENABLE_REG 0x19
- 
- /* PORTn Current */
- #define PORT1_CURRENT_LSB_REG 0x30
-@@ -133,18 +169,37 @@
- #define CHAN_UPPER_BIT(chan) BIT(CHAN_IDX(chan) + 4)
- 
- #define CHAN_MASK(chan) (0x03U << (2 * CHAN_IDX(chan)))
-+#define CHAN_SEMI_AUTO(chan) (0x02U << (2 * CHAN_IDX(chan)))
- #define CHAN_REG(base, chan) ((base) + (CHAN_IDX(chan) * 4))
- 
-+/* PORT12 / PORT34 PCUT_FAULT_4P bits of SUPPLY_EVENT */
-+#define CHAN_PCUT_FAULT_4P_BIT(chan) BIT(2 + CHAN_IDX(chan) / 2)
-+
- struct si3474_pi_desc {
- 	u8 chan[2];
- 	bool is_4p;
- };
- 
-+/* Per-quad snapshot of the event registers, read clear-on-read */
-+struct si3474_events {
-+	u8 power;
-+	u8 class_detect;
-+	u8 pcut;
-+	u8 ilim_start;
-+	u8 supply;
-+	u8 power_on_fault;
-+};
-+
- struct si3474_priv {
- 	struct i2c_client *client[2];
- 	struct pse_controller_dev pcdev;
- 	struct device_node *np;
- 	struct si3474_pi_desc pi[SI3474_MAX_CHANS];
-+	unsigned long fault_pis;
-+	unsigned long hosted_pis;
-+	unsigned long class_pis;
-+	unsigned long power_pis;
-+	unsigned long pending_pis;
- };
- 
- static struct si3474_priv *to_si3474_priv(struct pse_controller_dev *pcdev)
-@@ -159,32 +214,93 @@ static void si3474_get_channels(struct si3474_priv *priv, int id,
- 	*chan1 = priv->pi[id].chan[1];
- }
- 
-+static unsigned int si3474_chan_quad(u8 chan)
-+{
-+	return chan < 4 ? 0 : 1;
-+}
-+
- static struct i2c_client *si3474_get_chan_client(struct si3474_priv *priv,
- 						 u8 chan)
- {
--	return (chan < 4) ? priv->client[0] : priv->client[1];
-+	return priv->client[si3474_chan_quad(chan)];
-+}
-+
-+static int si3474_reg_update(struct i2c_client *client, u8 reg, u8 mask,
-+			     u8 val)
-+{
-+	s32 ret;
-+
-+	ret = i2c_smbus_read_byte_data(client, reg);
-+	if (ret < 0)
-+		return ret;
-+
-+	if ((ret & mask) == val)
-+		return 0;
-+
-+	return i2c_smbus_write_byte_data(client, reg, (ret & ~mask) | val);
-+}
-+
-+static bool si3474_chans_auto(u8 port_mode, u8 chan0, u8 chan1)
-+{
-+	return (port_mode & CHAN_MASK(chan0)) == CHAN_MASK(chan0) ||
-+	       (port_mode & CHAN_MASK(chan1)) == CHAN_MASK(chan1);
-+}
-+
-+static int si3474_pi_enabled(struct si3474_priv *priv, u8 chan0, u8 chan1)
-+{
-+	struct i2c_client *client = si3474_get_chan_client(priv, chan0);
-+	s32 ret;
-+
-+	ret = i2c_smbus_read_byte_data(client, PORT_MODE_REG);
-+	if (ret < 0)
-+		return ret;
-+
-+	/* A port in AUTO powers any PD by itself */
-+	if (si3474_chans_auto(ret, chan0, chan1))
-+		return 1;
-+
-+	ret = i2c_smbus_read_byte_data(client, POWER_STATUS_REG);
-+	if (ret < 0)
-+		return ret;
-+
-+	return !!(ret & (CHAN_BIT(chan0) | CHAN_BIT(chan1)));
-+}
-+
-+static int si3474_pi_semi_auto(struct si3474_priv *priv, u8 chan0, u8 chan1)
-+{
-+	struct i2c_client *client = si3474_get_chan_client(priv, chan0);
-+	u8 mask, val;
-+	int ret;
-+
-+	mask = CHAN_MASK(chan0) | CHAN_MASK(chan1);
-+	val = CHAN_SEMI_AUTO(chan0) | CHAN_SEMI_AUTO(chan1);
-+	ret = si3474_reg_update(client, PORT_MODE_REG, mask, val);
-+	if (ret)
-+		return ret;
-+
-+	mask = CHAN_BIT(chan0) | CHAN_UPPER_BIT(chan0) |
-+	       CHAN_BIT(chan1) | CHAN_UPPER_BIT(chan1);
-+	return si3474_reg_update(client, DETECT_CLASS_ENABLE_REG, mask, mask);
- }
- 
- static int si3474_pi_get_admin_state(struct pse_controller_dev *pcdev, int id,
- 				     struct pse_admin_state *admin_state)
- {
- 	struct si3474_priv *priv = to_si3474_priv(pcdev);
--	struct i2c_client *client;
- 	bool is_enabled;
- 	u8 chan0, chan1;
- 	s32 ret;
- 
- 	si3474_get_channels(priv, id, &chan0, &chan1);
--	client = si3474_get_chan_client(priv, chan0);
- 
--	ret = i2c_smbus_read_byte_data(client, PORT_MODE_REG);
-+	ret = si3474_pi_enabled(priv, chan0, chan1);
- 	if (ret < 0) {
- 		admin_state->c33_admin_state =
- 			ETHTOOL_C33_PSE_ADMIN_STATE_UNKNOWN;
- 		return ret;
- 	}
- 
--	is_enabled = ret & (CHAN_MASK(chan0) | CHAN_MASK(chan1));
-+	is_enabled = ret;
- 
- 	if (is_enabled)
- 		admin_state->c33_admin_state =
-@@ -216,11 +332,15 @@ static int si3474_pi_get_pw_status(struct pse_controller_dev *pcdev, int id,
- 
- 	delivering = ret & (CHAN_UPPER_BIT(chan0) | CHAN_UPPER_BIT(chan1));
- 
--	if (delivering)
-+	if (delivering) {
-+		clear_bit(id, &priv->fault_pis);
- 		pw_status->c33_pw_status =
- 			ETHTOOL_C33_PSE_PW_D_STATUS_DELIVERING;
--	else
-+	} else if (test_bit(id, &priv->fault_pis)) {
-+		pw_status->c33_pw_status = ETHTOOL_C33_PSE_PW_D_STATUS_FAULT;
-+	} else {
- 		pw_status->c33_pw_status = ETHTOOL_C33_PSE_PW_D_STATUS_DISABLED;
-+	}
- 
- 	return 0;
- }
-@@ -295,6 +415,68 @@ static int si3474_setup_pi_matrix(struct pse_controller_dev *pcdev)
- 	return ret;
- }
- 
-+static int si3474_pi_power_on(struct si3474_priv *priv, int id)
-+{
-+	struct i2c_client *client;
-+	u8 chan0, chan1;
-+	int ret;
-+
-+	si3474_get_channels(priv, id, &chan0, &chan1);
-+	client = si3474_get_chan_client(priv, chan0);
-+
-+	ret = si3474_pi_enabled(priv, chan0, chan1);
-+	if (ret < 0)
-+		return ret;
-+
-+	set_bit(id, &priv->power_pis);
-+	clear_bit(id, &priv->fault_pis);
-+
-+	/* A second PB_POWER_ON during the power-up sequence trips ILIM */
-+	if (ret || test_bit(id, &priv->pending_pis))
-+		return 0;
-+
-+	ret = si3474_pi_semi_auto(priv, chan0, chan1);
-+	if (ret)
-+		return ret;
-+
-+	ret = i2c_smbus_write_byte_data(client, PB_POWER_ENABLE_REG,
-+					CHAN_BIT(chan0) | CHAN_BIT(chan1));
-+	if (ret)
-+		return ret;
-+
-+	set_bit(id, &priv->pending_pis);
-+
-+	return 0;
-+}
-+
-+static int si3474_pi_power_off(struct si3474_priv *priv, int id)
-+{
-+	struct i2c_client *client;
-+	u8 chan0, chan1;
-+	int ret;
-+
-+	si3474_get_channels(priv, id, &chan0, &chan1);
-+	client = si3474_get_chan_client(priv, chan0);
-+
-+	ret = si3474_pi_semi_auto(priv, chan0, chan1);
-+	if (ret)
-+		return ret;
-+
-+	ret = i2c_smbus_write_byte_data(client, PB_POWER_ENABLE_REG,
-+					CHAN_UPPER_BIT(chan0) |
-+					CHAN_UPPER_BIT(chan1));
-+	if (ret)
-+		return ret;
-+
-+	clear_bit(id, &priv->power_pis);
-+	clear_bit(id, &priv->pending_pis);
-+	clear_bit(id, &priv->fault_pis);
-+	clear_bit(id, &priv->class_pis);
-+
-+	/* PB_POWER_OFF also clears DETECT_CLASS_ENABLE */
-+	return si3474_pi_semi_auto(priv, chan0, chan1);
-+}
-+
- static int si3474_pi_enable(struct pse_controller_dev *pcdev, int id)
- {
- 	struct si3474_priv *priv = to_si3474_priv(pcdev);
-@@ -303,6 +485,9 @@ static int si3474_pi_enable(struct pse_controller_dev *pcdev, int id)
- 	s32 ret;
- 	u8 val;
- 
-+	if (test_bit(id, &priv->hosted_pis))
-+		return si3474_pi_power_on(priv, id);
-+
- 	si3474_get_channels(priv, id, &chan0, &chan1);
- 	client = si3474_get_chan_client(priv, chan0);
- 
-@@ -319,6 +504,8 @@ static int si3474_pi_enable(struct pse_controller_dev *pcdev, int id)
- 	if (ret)
- 		return ret;
- 
-+	clear_bit(id, &priv->fault_pis);
-+
- 	/* DETECT_CLASS_ENABLE must be set when using AUTO mode,
- 	 * otherwise PI does not power up - datasheet section 2.10.2
- 	 */
-@@ -345,6 +532,9 @@ static int si3474_pi_disable(struct pse_controller_dev *pcdev, int id)
- 	s32 ret;
- 	u8 val;
- 
-+	if (test_bit(id, &priv->hosted_pis))
-+		return si3474_pi_power_off(priv, id);
-+
- 	si3474_get_channels(priv, id, &chan0, &chan1);
- 	client = si3474_get_chan_client(priv, chan0);
- 
-@@ -361,6 +551,8 @@ static int si3474_pi_disable(struct pse_controller_dev *pcdev, int id)
- 	if (ret)
- 		return ret;
- 
-+	clear_bit(id, &priv->fault_pis);
-+
- 	return 0;
- }
- 
-@@ -468,6 +660,273 @@ static int si3474_pi_get_actual_pw(struct pse_controller_dev *pcdev, int id)
- 	return DIV_ROUND_CLOSEST_ULL(tmp_64, 1000000000);
- }
- 
-+static int si3474_events_read(struct i2c_client *client,
-+			      struct si3474_events *ev)
-+{
-+	s32 ret;
-+
-+	ret = i2c_smbus_read_byte_data(client, INTERRUPT_REG);
-+	if (ret < 0)
-+		return ret;
-+
-+	if (!(ret & SI3474_INT_MASK))
-+		return 0;
-+
-+	ret = i2c_smbus_read_byte_data(client, POWER_EVENT_COR_REG);
-+	if (ret < 0)
-+		return ret;
-+	ev->power = ret;
-+
-+	ret = i2c_smbus_read_byte_data(client, CLASS_DETECT_EVENT_COR_REG);
-+	if (ret < 0)
-+		return ret;
-+	ev->class_detect = ret;
-+
-+	ret = i2c_smbus_read_byte_data(client, DISCONNECT_PCUT_FAULT_COR_REG);
-+	if (ret < 0)
-+		return ret;
-+	ev->pcut = ret;
-+
-+	ret = i2c_smbus_read_byte_data(client, ILIM_START_FAULT_COR_REG);
-+	if (ret < 0)
-+		return ret;
-+	ev->ilim_start = ret;
-+
-+	ret = i2c_smbus_read_byte_data(client, SUPPLY_EVENT_COR_REG);
-+	if (ret < 0)
-+		return ret;
-+	ev->supply = ret;
-+
-+	/* START_EVENT stays set until POWER_ON_FAULT is read as well */
-+	ret = i2c_smbus_read_byte_data(client, POWER_ON_FAULT_COR_REG);
-+	if (ret < 0)
-+		return ret;
-+	ev->power_on_fault = ret;
-+
-+	return 0;
-+}
-+
-+static bool si3474_chan_over_current(const struct si3474_events *ev, u8 chan)
-+{
-+	return (ev->pcut & CHAN_BIT(chan)) ||
-+	       (ev->ilim_start & (CHAN_BIT(chan) | CHAN_UPPER_BIT(chan))) ||
-+	       (ev->supply & CHAN_PCUT_FAULT_4P_BIT(chan));
-+}
-+
-+static int si3474_pgood(struct si3474_priv *priv, u8 chan,
-+			u8 upper_chan_bits)
-+{
-+	struct i2c_client *client = si3474_get_chan_client(priv, chan);
-+	s32 ret;
-+
-+	ret = i2c_smbus_read_byte_data(client, POWER_STATUS_REG);
-+	if (ret < 0)
-+		return ret;
-+
-+	return !!(ret & upper_chan_bits);
-+}
-+
-+static int si3474_chan_pgood(struct si3474_priv *priv, u8 chan)
-+{
-+	return si3474_pgood(priv, chan, CHAN_UPPER_BIT(chan));
-+}
-+
-+/* The two channels of a 4-pair PI form a channel pair, so they share a quad
-+ * and a single POWER_STATUS register.  The PD is considered present if either
-+ * channel is power good.
-+ */
-+static int si3474_pi_pgood(struct si3474_priv *priv, u8 chan0, u8 chan1)
-+{
-+	return si3474_pgood(priv, chan0, CHAN_UPPER_BIT(chan0) |
-+			   CHAN_UPPER_BIT(chan1));
-+}
-+
-+static void si3474_pi_fet_change(struct si3474_priv *priv, int id,
-+				 u8 chan0, u8 chan1)
-+{
-+	clear_bit(id, &priv->pending_pis);
-+
-+	if (!test_bit(id, &priv->hosted_pis) ||
-+	    test_bit(id, &priv->power_pis))
-+		return;
-+
-+	/* PB_POWER_OFF does not cancel a PB_POWER_ON still in progress */
-+	if (si3474_pi_enabled(priv, chan0, chan1) > 0)
-+		si3474_pi_power_off(priv, id);
-+}
-+
-+static void si3474_pi_map_event(struct si3474_priv *priv, int id,
-+				const struct si3474_events *ev,
-+				unsigned long *notifs,
-+				unsigned long *notifs_mask)
-+{
-+	bool over_current = false, power_change = false;
-+	bool classification = false, disconnection = false;
-+	bool power_on_fault = false, fet_change = false;
-+	bool over_temp = false, supply_off = false;
-+	const struct si3474_events *quad_ev;
-+	u8 chan[2];
-+	int i;
-+
-+	if (!priv->pi[id].is_4p)
-+		return;
-+
-+	si3474_get_channels(priv, id, &chan[0], &chan[1]);
-+
-+	for (i = 0; i < 2; i++) {
-+		bool chan_class, chan_dis;
-+
-+		quad_ev = &ev[si3474_chan_quad(chan[i])];
-+		over_current |= si3474_chan_over_current(quad_ev, chan[i]);
-+		power_change |= quad_ev->power &
-+				(CHAN_BIT(chan[i]) | CHAN_UPPER_BIT(chan[i]));
-+		fet_change |= quad_ev->power & CHAN_BIT(chan[i]);
-+		power_on_fault |= quad_ev->power_on_fault & CHAN_MASK(chan[i]);
-+		over_temp |= quad_ev->supply & SUPPLY_OVER_TEMP;
-+		supply_off |= quad_ev->supply & SUPPLY_SHUTDOWN;
-+		chan_class = quad_ev->class_detect & CHAN_UPPER_BIT(chan[i]);
-+		chan_dis = quad_ev->pcut & CHAN_UPPER_BIT(chan[i]);
-+
-+		/* CLASS_DONE and DISCONNECTION latch independently, so both
-+		 * can be set if the PD was unplugged and replugged before the
-+		 * events were read.  The power good state resolves the
-+		 * conflict, which the core rejects for a single PI.  Keep the
-+		 * classification on a status read error, as a stuck-off port
-+		 * is worse than a ghost delivery.
-+		 */
-+		if (chan_class && chan_dis) {
-+			if (!si3474_chan_pgood(priv, chan[i]))
-+				chan_class = false;
-+			else
-+				chan_dis = false;
-+		}
-+		classification |= chan_class;
-+		disconnection |= chan_dis;
-+	}
-+
-+	/* The per-channel resolution above assumes the two channels of a
-+	 * 4-pair PI reflect the same PD.  If they disagreed, the PI can still
-+	 * carry both CLASSIFICATION and DISCONNECTION, which the core rejects
-+	 * for a single PI.  Fall back to the PI power good state, keeping the
-+	 * classification on a status read error.
-+	 */
-+	if (classification && disconnection) {
-+		if (!si3474_pi_pgood(priv, chan[0], chan[1]))
-+			classification = false;
-+		else
-+			disconnection = false;
-+	}
-+
-+	/* A refused PB_POWER_ON only shows in POWER_ON_FAULT, without INTb */
-+	if (over_current || disconnection || power_on_fault || supply_off) {
-+		clear_bit(id, &priv->class_pis);
-+		clear_bit(id, &priv->pending_pis);
-+	}
-+
-+	if (fet_change)
-+		si3474_pi_fet_change(priv, id, chan[0], chan[1]);
-+
-+	/* SEMI_AUTO repeats the class probe for as long as the PI is off */
-+	if (classification && test_and_set_bit(id, &priv->class_pis))
-+		classification = false;
-+
-+	if (over_current) {
-+		set_bit(id, &priv->fault_pis);
-+		notifs[id] |= ETHTOOL_PSE_EVENT_OVER_CURRENT;
-+	}
-+
-+	if (over_temp)
-+		notifs[id] |= ETHTOOL_PSE_EVENT_OVER_TEMP;
-+	if (classification)
-+		notifs[id] |= ETHTOOL_C33_PSE_EVENT_CLASSIFICATION;
-+	if (disconnection)
-+		notifs[id] |= ETHTOOL_C33_PSE_EVENT_DISCONNECTION;
-+
-+	if (over_current || over_temp || classification || disconnection ||
-+	    power_change)
-+		set_bit(id, notifs_mask);
-+}
-+
-+static int si3474_map_event(int irq, struct pse_controller_dev *pcdev,
-+			    unsigned long *notifs, unsigned long *notifs_mask)
-+{
-+	struct si3474_priv *priv = to_si3474_priv(pcdev);
-+	struct si3474_events ev[2] = {};
-+	int quad, id, ret = 0, err;
-+
-+	/* Events of a quad that was read are consumed even if the other fails */
-+	for (quad = 0; quad < 2; quad++) {
-+		err = si3474_events_read(priv->client[quad], &ev[quad]);
-+		if (err)
-+			ret = err;
-+	}
-+
-+	for (id = 0; id < SI3474_MAX_CHANS; id++)
-+		si3474_pi_map_event(priv, id, ev, notifs, notifs_mask);
-+
-+	return bitmap_empty(notifs_mask, pcdev->nr_lines) ? ret : 0;
-+}
-+
-+static int si3474_pi_hosted_init(struct si3474_priv *priv, int id)
-+{
-+	struct i2c_client *client;
-+	u8 chan0, chan1;
-+	s32 ret;
-+
-+	si3474_get_channels(priv, id, &chan0, &chan1);
-+	client = si3474_get_chan_client(priv, chan0);
-+
-+	ret = i2c_smbus_read_byte_data(client, PORT_MODE_REG);
-+	if (ret < 0)
-+		return ret;
-+
-+	if (si3474_chans_auto(ret, chan0, chan1)) {
-+		set_bit(id, &priv->power_pis);
-+		return 0;
-+	}
-+
-+	ret = si3474_pi_enabled(priv, chan0, chan1);
-+	if (ret < 0)
-+		return ret;
-+
-+	if (ret)
-+		set_bit(id, &priv->power_pis);
-+
-+	return si3474_pi_semi_auto(priv, chan0, chan1);
-+}
-+
-+static int si3474_setup_irq(struct si3474_priv *priv, int irq)
-+{
-+	struct pse_irq_desc irq_desc = {
-+		.name = "si3474-irq",
-+		.map_event = si3474_map_event,
-+	};
-+	int quad, id, ret;
-+
-+	/* The core only controls the power of a PI in a power domain */
-+	for (id = 0; id < SI3474_MAX_CHANS; id++) {
-+		if (!priv->pi[id].is_4p || !priv->pcdev.pi[id].pw_d)
-+			continue;
-+
-+		ret = si3474_pi_hosted_init(priv, id);
-+		if (ret)
-+			return ret;
-+
-+		set_bit(id, &priv->hosted_pis);
-+	}
-+
-+	/* Latched events stay pending to sync the PIs already powered */
-+	for (quad = 0; quad < 2; quad++) {
-+		ret = i2c_smbus_write_byte_data(priv->client[quad],
-+						INTERRUPT_MASK_REG,
-+						SI3474_INT_MASK);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return devm_pse_irq_helper(&priv->pcdev, irq, 0, &irq_desc);
-+}
-+
- static const struct pse_controller_ops si3474_ops = {
- 	.setup_pi_matrix = si3474_setup_pi_matrix,
- 	.pi_enable = si3474_pi_enable,
-@@ -558,7 +1017,10 @@ static int si3474_i2c_probe(struct i2c_client *client)
- 		return dev_err_probe(dev, ret,
- 				     "Failed to register PSE controller\n");
- 
--	return 0;
-+	if (client->irq <= 0)
-+		return 0;
-+
-+	return si3474_setup_irq(priv, client->irq);
- }
- 
- static const struct i2c_device_id si3474_id[] = {
++  reset-gpios:
++    maxItems: 1
++    description: RESETb input, resets both quads to their power-up state.
++
+   channels:
+     description: The Si3474 is a single-chip PoE PSE controller managing
+       8 physical power delivery channels. Internally, it's structured
 -- 
 2.56.1
