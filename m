@@ -1,75 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495605;
-	b=OVqbC5R4l0Eish+SIPA2bNeWt6aUz/653TECMkG23KzlIwYJkMFECRiYOHRccaUDA44m
-	 KPHiNHa6CHEglT7s1MBgwh0oz7bSSr46N8C5m49DdFWdCRsJ5PcPKTByGc+Zn37TYkYDN
-	 whHdHAWWJ7LvOzrdrMqQpTG7flxJf/AHHok5ifALYniFRSzK3fsYFVFGYsofDfIHkaQvk
-	 e/eIa4XzcZf2/iDkhAcftfi2zx1bqPYhYyRcWG1ipX9ylsHx0kvGqwdAdXqjG/sgGfhpb
-	 emDgvHfdFi1qT6k77LM6rj/b2Cc7Gx+OerDLc+2Vb4blll621Kx7E5o1ZMBe4txRfxw==
+	t=1797495628;
+	b=pdkPfVzLUmBP0OdSEFPlKEI5p3c1G/vGNfSpK8gKIfeli8OAjNKs6LFhwGrAgP10K3jP
+	 FBh/AqutJPAksQxrQaNxVvh3Jrp4Ca0ehiv1oEs42vnKT79Nkh7pHfoXBkl8dTKB+4gdU
+	 CYtPDTqLjqC9qby1bt3ByPC0hLy7hWgqpUKFFtpg97GGZwN8N8BI17z/2+BgBWOmKMyYl
+	 wBlF984MGkR9w3QngqVBSJEkSTf/5H7l1tJI3H6K9PQo7hvShGFVq7Euyc1ht7Wf9ef0g
+	 wMX4/HE7Uo5/ZJ4OoM24VtLo5iVoLz+P+fFjQmcJbUXvW8CESabXrRFUV7Te6ViUcNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495605;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=4gANPXx2blnW2T2dmwOef63i/t2n8hh6uM08yLYUG8g=;
-	b=5SGZK0UueD4IKce4BpE6fX7x6j6TAr6i5l/56VnTsPibIgDpvZ4UiqpBhJu1rI6NOZ1r
-	 VQoAv0yzqm/W/+6EOvP3SyD00QQNz49Au0v05Z9aveMOxGynD8TD5LR3SR+z0ulP+iULz
-	 0YgNcrfIVU+86PRek7KLuQMyZxSWqINBip5g+b3qtVmiY5OENiT5TNF2z8Os7A8x+9Azz
-	 W0yt21v43JomktJxbl62X/YPdv5DOhNQ0guhNixEZMXG8NuAHFw4T1OP2+AoNNe8wQl5S
-	 tnWP6iImnyTo6A823MMIAPgOCvM356vg3a18fb0N8C0COzKIEIiW7locweak5/eM14Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495628;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=DZEkcLm6uqNuv157eOtNNYSG/yxKrhfgQY9PJ0jSIG4=;
+	b=Xq0lPViKmgctdtashfga7AbXXo3llhvmjmZbISvEBRU4R9Q6F+Rgj+IiVBV0gw5sxw2z
+	 SmxzYL/k8kVWryZKwiBLyxk5ZqN+y6QTryu+j1Aq/XYzPynBRr/FHXioIYz0L07hUMWcG
+	 1kpxj4ib4Hgx+5/fCO19wST3CAR1I81RFKmVM/p8lbkk8QVvQMjocv8ubE8EXZ3HzJe+q
+	 Ih/A+QCkK05YEuWpuSCELfFCv3P7qn5KwX7oWQlJZU0u6RUymbDkL03xiWQbTbf8SuOUY
+	 DHSfJcDK6Q9GARF9AITCkpt+L+AKEBPYrcClv5ESOFnI8Nyd0IllVIXACuSB6ss+FjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=j24TItvv;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.173
+Received: from out28-173.mail.aliyun.com (out28-173.mail.aliyun.com [115.124.28.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F147E606A337
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 08:20:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F147E606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=j24TItvv
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 2CA2E240103
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:20:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1797495602;
-	bh=4gANPXx2blnW2T2dmwOef63i/t2n8hh6uM08yLYUG8g=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:From;
-	b=j24TItvv6zGj2kFnfHQnudiHIDtVTxTukgfnPS2dgFmxB6QWgFicb+Uxw9AdZPqJ+
-	 Gr00mZEcSxlHpVj6Pj7VkJ++RtI/tfrjqUF+DCryLFwFfI/jqnv2Q6jL+oOXag/l78
-	 g5OlT/pM+OsevPaM+N8cVTbq+OF/X648eUy9WBKgng2XJUz5OUQgrB0z5/YyFYtu0R
-	 JI0dqUEvLjClopuH6tKn+yJjkqE3r00H5QNEPWwMax4unAV/sNViOPDLXhqpZcsHaU
-	 ByIMpKuFkhJIf6B4PQWh+aL6AhE7LmlV8es8zeHSu0lxZp1xPbS0txDJ7V2b73bvvm
-	 Ic3+p4LB2YZ0A==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jqkGy5RtBz9rxX;
-	Thu, 17 Dec 2026 09:19:54 +0100 (CET)
-From: Nick Hainke <nick.hainke@posteo.de>
-To: intel-wired-lan@lists.osuosl.org
-Cc: Nick Hainke <nick.hainke@posteo.de>,
-	netdev@vger.kernel.org,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Jacob Keller <jacob.e.keller@intel.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Dima Ruinskiy <dima.ruinskiy@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Paul Menzel <pmenzel@molgen.mpg.de>,
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>
-Subject: [PATCH iwl-net] igc: return -EBUSY from getcrosststamp() while PTM is stopped
-Date: Thu, 17 Dec 2026 08:19:57 +0000
-Message-ID: <20261217081946.2014243-1-nick.hainke@posteo.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346D0606A31D;
+	Thu, 17 Dec 2026 08:20:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 346D0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1351395|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0118902-0.000177375-0.987932;FP=8061743345130683729|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032106048;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kPxdOcS_1797495611;
+Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kPxdOcS_1797495611 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Thu, 17 Dec 2026 16:20:14 +0800
+Message-ID: <26aabf73-7066-494f-9449-3f2fdea049da@motor-comm.com>
+Date: Thu, 17 Dec 2026 16:20:10 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,152 +45,53 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v19 4/6] dt-bindings: net: dsa: add Motorcomm
+ YT9224
+To: David Yang <mmyangfl@gmail.com>
+Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ linux@armlinux.org.uk, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ david.laight.linux@gmail.com, ming.xu@motor-comm.com,
+ xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com,
+ wei.zhang@gl-inet.com, sijia.huang@gl-inet.com, robh@kernel.org,
+ willemb@google.com, mail@tioan.org
+References: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
+ <20261215064004.2133749-5-kyle.switch@motor-comm.com>
+ <CAAXyoMOV5sZ_kEuZa4tpcvZTkUrddovuq2eVQP3b_S41dBgL=w@mail.gmail.com>
+Content-Language: en-US
+From: Kyle Switch <kyle.switch@motor-comm.com>
+In-Reply-To: <CAAXyoMOV5sZ_kEuZa4tpcvZTkUrddovuq2eVQP3b_S41dBgL=w@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-igc_down() stops PTM before it resets the adapter: igc_ptp_suspend()
-calls igc_ptm_stop(), which clears IGC_PTM_CTRL_EN. PTM stays off for
-more than 10 ms, until igc_reset() calls igc_ptp_reset().
-igc_ptp_getcrosststamp() takes ptm_lock, but it does not know that PTM is
-off. A PTP_SYS_OFFSET_PRECISE request in this window triggers a PTM cycle
-that cannot complete, logs "Timeout reading IGC_PTM_STAT register" and
-fails with -ETIMEDOUT.
 
-Switching a taprio offload on or off schedules such a reset. phc2sys from
-linuxptp exits when the ioctl fails with ETIMEDOUT. With 325 of these
-resets in about 12 hours and phc2sys reading the PHC of an I226 once per
-second, phc2sys exited 14 times, each time within 40 ms of the "Reset
-adapter" message.
+On 12/15/26 21:03, David Yang wrote:
+> On Tue, Dec 15, 2026 at 2:40 PM Kyle Switch <kyle.switch@motor-comm.com> wrote:
+>> Add a device tree binding for the Motorcomm YT9224, a member of the
+>> YT922x Ethernet switch family. It has 4 internal 2.5GbE PHYs on ports 4-7
+>> and 2 SerDes ports on ports 0 and 8. Any port can be used as the CPU
+>> port.
+>>
+>> The YT9224 port layout differs from the YT921x family described by
+>> motorcomm,yt921x.yaml (internal PHYs on ports 0-7, SerDes on 8-9), so
+>> give it its own binding instead of extending the existing one. This
+>> also avoids the dt_binding_check failure caused by yt921x.yaml
+>> declaring compatible as a const for motorcomm,yt9215.
+>>
+>> Also add the new binding file to the Motorcomm YT921x switch driver
+>> MAINTAINERS entry so that it is covered by get_maintainer.pl.
+>>
+>> Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
+>> ---
+>>   .../bindings/net/dsa/motorcomm,yt9224.yaml    | 140 ++++++++++++++++++
+>>   MAINTAINERS                                   |   1 +
+>>   2 files changed, 141 insertions(+)
+>>   create mode 100644 Documentation/devicetree/bindings/net/dsa/motorcomm,yt9224.yaml
+> I think sashiko is correct, add compatible to motorcomm,yt921x.yaml
+> and fix the descriptions for mdio[-external].
 
-Record under ptm_lock whether PTM is active, and return -EBUSY without
-touching the PTM registers while it is not. Other drivers return -EBUSY
-when a cross timestamp is temporarily unavailable (mlx5, ice, stmmac).
-Since linuxptp 4.0, phc2sys skips the sample on -EBUSY instead of exiting.
-
-Some callers of igc_reset() do not go through igc_down(), for example an
-ethtool or MTU change while the interface is down. Stop PTM in
-igc_reset() before the hardware reset, so that they are covered as well.
-
-Tested on an I226 with v7.3.5 by switching a taprio offload 200 times
-while reading PTP_SYS_OFFSET_PRECISE every 5 ms. Without this patch,
-every reset caused -ETIMEDOUT and phc2sys exited 13 times. With it, there
-was no -ETIMEDOUT, every reset caused -EBUSY for less than 50 ms, and
-phc2sys kept running.
-
-Fixes: 822f52e7efdc ("igc: Fix suspending when PTM is active")
-Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
----
-Not tested on hardware: system suspend, runtime PM, PCI error recovery
-and the ethtool paths, these were only checked by reading the code. There
-was no run with lockdep. The test ran on v7.3.5; the same change on net
-was built (W=1 C=2), not booted.
-
-Stable kernels before v6.15 have no ptm_lock (1a931c4f5e68) and need a
-different patch.
-
-Tool use: the analysis, the patch, the changelog, the test scripts and
-this note were written with Claude Code (model Claude Fable 5.2) in a
-longer session. Summary of the prompts: find out why phc2sys exits on
-the sender of my test setup, find the right fix, implement, test and
-review it. Two review passes by a second model (Claude Opus) led to the
-stop in igc_reset() and to wording changes. The numbers come from kernel
-and phc2sys logs of my test setup.
-I went through the analysis and the test results, reviewed the complete
-diff myself and agree with the change.
-
- drivers/net/ethernet/intel/igc/igc.h      |  2 ++
- drivers/net/ethernet/intel/igc/igc_main.c |  4 ++++
- drivers/net/ethernet/intel/igc/igc_ptp.c  | 18 +++++++++++++++++-
- 3 files changed, 23 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/intel/igc/igc.h b/drivers/net/ethernet/intel/igc/igc.h
-index 17f213cc93e4..a3e5743d7586 100644
---- a/drivers/net/ethernet/intel/igc/igc.h
-+++ b/drivers/net/ethernet/intel/igc/igc.h
-@@ -330,6 +330,7 @@ struct igc_adapter {
- 	struct system_time_snapshot snapshot;
- 	clockid_t snapshot_clock_id;
- 	struct mutex ptm_lock; /* Only allow one PTM transaction at a time */
-+	bool ptm_active; /* PTM is enabled, protected by ptm_lock */
- 
- 	char fw_version[32];
- 
-@@ -778,6 +779,7 @@ void igc_ptp_init(struct igc_adapter *adapter);
- void igc_ptp_reset(struct igc_adapter *adapter);
- void igc_ptp_suspend(struct igc_adapter *adapter);
- void igc_ptp_stop(struct igc_adapter *adapter);
-+void igc_ptm_stop(struct igc_adapter *adapter);
- ktime_t igc_ptp_rx_pktstamp(struct igc_adapter *adapter, __le32 *buf);
- int igc_ptp_hwtstamp_get(struct net_device *netdev,
- 			 struct kernel_hwtstamp_config *config);
-diff --git a/drivers/net/ethernet/intel/igc/igc_main.c b/drivers/net/ethernet/intel/igc/igc_main.c
-index a3b153bbb081..61d56a3d64bc 100644
---- a/drivers/net/ethernet/intel/igc/igc_main.c
-+++ b/drivers/net/ethernet/intel/igc/igc_main.c
-@@ -102,6 +102,10 @@ void igc_reset(struct igc_adapter *adapter)
- 	fc->send_xon = 1;
- 	fc->current_mode = fc->requested_mode;
- 
-+	/* igc_ptp_reset() below enables PTM again. */
-+	if (adapter->ptp_flags & IGC_PTP_ENABLED)
-+		igc_ptm_stop(adapter);
-+
- 	hw->mac.ops.reset_hw(hw);
- 
- 	if (hw->mac.ops.init_hw(hw))
-diff --git a/drivers/net/ethernet/intel/igc/igc_ptp.c b/drivers/net/ethernet/intel/igc/igc_ptp.c
-index b40aba9ab685..1a5a9cfe9bbe 100644
---- a/drivers/net/ethernet/intel/igc/igc_ptp.c
-+++ b/drivers/net/ethernet/intel/igc/igc_ptp.c
-@@ -1103,10 +1103,19 @@ static int igc_ptp_getcrosststamp(struct ptp_clock_info *ptp,
- 	/* This blocks until any in progress PTM transactions complete */
- 	mutex_lock(&adapter->ptm_lock);
- 
-+	/* PTM is stopped while the adapter is reset or suspended. A PTM
-+	 * cycle cannot complete then, so do not wait for it to time out.
-+	 */
-+	if (!adapter->ptm_active) {
-+		ret = -EBUSY;
-+		goto unlock;
-+	}
-+
- 	adapter->snapshot_clock_id = cts->clock_id;
- 
- 	ret = get_device_system_crosststamp(igc_phc_get_syncdevicetime,
- 					    adapter, &adapter->snapshot, cts);
-+unlock:
- 	mutex_unlock(&adapter->ptm_lock);
- 
- 	return ret;
-@@ -1249,12 +1258,18 @@ static void igc_ptp_time_restore(struct igc_adapter *adapter)
- 	igc_ptp_write_i225(adapter, &ts);
- }
- 
--static void igc_ptm_stop(struct igc_adapter *adapter)
-+/**
-+ * igc_ptm_stop - Disable PTM until the next igc_ptp_reset()
-+ * @adapter: Board private structure
-+ */
-+void igc_ptm_stop(struct igc_adapter *adapter)
- {
- 	struct igc_hw *hw = &adapter->hw;
- 	u32 ctrl;
- 
- 	mutex_lock(&adapter->ptm_lock);
-+	adapter->ptm_active = false;
-+
- 	ctrl = rd32(IGC_PTM_CTRL);
- 	ctrl &= ~IGC_PTM_CTRL_EN;
- 
-@@ -1366,6 +1381,7 @@ void igc_ptp_reset(struct igc_adapter *adapter)
- 			netdev_err(adapter->netdev, "Timeout reading IGC_PTM_STAT register\n");
- 
- 		igc_ptm_reset(hw);
-+		adapter->ptm_active = true;
- 		break;
- 	default:
- 		/* No work to do. */
-
-base-commit: 57f37cc793dcbf3dc40dd35493c128e2577eadd2
--- 
-2.56.1
+okay,The next patch will merge the yt9224 definition into the 
+motorcomm,yt921x.yaml file.
 
