@@ -1,62 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531517;
-	b=xJPRvOH/vUUZCfe5nYnStrt3FLsxiwEuRVqKgIzQWY5Nc2C9ZMKPXiRf1co2OVZ4RCg+
-	 N0Ey2Kb5b0ruD0wwxWJBDUWez79po7bTG9b59RtQvtSi4mBNzXq85BAWJDOA3oukhArYc
-	 O11miVfMrz3Sna2heFPPjB1XYFXIt3gO/MdNlIt2fKsVFd5OvtWO/8ZSiSS4pnBtdGyYY
-	 shnG3P1zF+nk2ZDI4pMYwJ2moPTV3qKPNBEQeWhXI4UCLICyORa25I8p/QUteVO+UCOw3
-	 QYwLfRdBRYNmGj/TaXSvzlMxHsQRobrxScRU6oVUo0yiCFuDgdDrsnZJba3GAGzTeTw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531517;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=OSxUQbfZsHqn33nzMhrrEgBH2b22jE9wICVah6NhsWc=;
-	b=BbAwblltjF/trK72yhx92JmYW6NyiqMmGTq/cPIA5Rr/aSfg32GIbGjBi9XR1Lr1ELUr
-	 HpBcsfXq/KvcK3hB7PzbnvOXx8uA0Ao08Cxd2e/kGB8k1BkG1j9Bgik1z66GBWE/7IzF2
-	 7xhvJHxeYKLtj3zDO2UfqY5uVC4BJyiL6HMXCEKl6mIBc1DaadRe5rdCmdx3lHVSs/iVn
-	 JNRymRMud4rnnBIE0o9uyyPxXgS77uKnlhQa9WAZLusCVtOsDIbK6deT3GnLsEAUUvWdF
-	 tglpc7LwgO75yO8hPTFjhs9VT4Kn6eSUgiIUh0h4X/98wJmz98KxZl1s6yfWCoU1LgA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkasEbdP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797531721;
+	b=rQQhZ1xYitScFIgRS/nCfOJtoSVrb3q6caJeOQnVh9SehAx1KECK+eyI4sSRbkWIlX2o
+	 T0JrTWHpfrfcyZksPXN0lBEKb3Mcj7eXLp6OjBNR23P4MYMkIryRDPMcKd0AAc/MRos5q
+	 fgVuVktFbNEHdPxkaA4NAGqDZaSkiipG+BrqaPJIet+Kk3tE6xwTwJk0DPSBnzQkX9X1i
+	 w7gH3s77GAQzKiXPsDpSV4SFemSiBLl65wCps3G/WXc6TaZUBn3xydPK+Dil5IsgKWAbJ
+	 YGYonyeJHrJkBwcCFyBrcg9bWDGReiffyaI62OGP8JeqZR7yybvZeVWmEcyKxrIlaJQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531721;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=9nDHmDVeycN4VRBG5+x4rx2F7b4h8sBNmOeDG0u17/k=;
+	b=xrPeukQnCJMVNWixJsq4JB/eqDGuyX48B9Rjh2dpd9SaaHOtBDnYhjogTlHOcF64vP0a
+	 9P5u6Ekhv1QyK9sqD3hu5UiVEe5f/eZ5Ov+8bvPF+EzudVRMjWozl6cXn5onPLOhF3sES
+	 n/3DCbgqKWaYAzN7WuDFXMp88xQbxzAfSF6SZZzx6/J3fK8Q5BK5f6XeRCU0JoMUGcKCy
+	 rQGOA2CfskYpbJTR8tyaYW4AWt7YBobNNC0U2Ne+gHXCOfhwp98VsWBpoGf2kXMx4Bjmc
+	 rGvEoZ6nirb/JkaieJ0M8f5I+39CRS2GxJz6GVF9RmYXc6G9Nrf/S0+LiXcDgmQCiXA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=cpiZ9miN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1CE9606A31D;
-	Thu, 17 Dec 2026 18:18:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F8E606A689
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:22:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33F8E606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkasEbdP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 331501F000D9;
-	Thu, 17 Dec 2026 18:18:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797531517;
-	bh=OSxUQbfZsHqn33nzMhrrEgBH2b22jE9wICVah6NhsWc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DkasEbdPRn6lqyYfnDU3yeXpW4ikXhW4N3m++PcEr5WXYDMxXEM5U3VunaGNYXorV
-	 dnQ5Idx/BwS6YHYYBLRSv0kuArRAIfdiQ2WmbKzFAFjwXFoxSV/URvp07tjz0anwyT
-	 MoM+e+9xNFQof5i+jhbyTU0c5LDAmRtRJLqNvuJ3gjdTRopraYPwm0T7Z3E0sRNYfO
-	 9eerkxy1uKry9BtPyka9gTvTF+U8D6w9zqnWwbsZvQvDv/lSzND8UpexPeBDF8gEGt
-	 t0d+O0+vg/rERIwpCzLuscWeBIHJ8O7gZGQs8uGJnFNCGrQ6c92IyKP4qOk1b2t2yc
-	 EqKUj7m+sBudw==
-Subject: Re: [PATCH net-next 2/2] octeontx2-pf: handle XDP prog attach and XSK
- pool enable/disable in any order
-From: netdev-bot+sashiko@kernel.org
-To: nshettyj@marvell.com
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, sgoutham@marvell.com,
- gakula@marvell.com, rkannoth@marvell.com, sbhatta@marvell.com,
- bbhushan2@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me
-Date: Thu, 17 Dec 2026 18:18:35 +0000
-Message-ID: <179753151575.3147.18048799019302233800@kernel.org>
-In-Reply-To: <20261215001650.323570-3-nshettyj@marvell.com>
-References: <20261215001650.323570-3-nshettyj@marvell.com>
-X-sashiko-severity: Critical
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=cpiZ9miN
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce3cb325425so468701a12.1
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:22:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797531720; cv=none;
+        d=google.com; s=arc-20260327;
+        b=f371Dlip/0PBXo1jkvQYIT5B3afqfIdmV/QLuwxwy0fmEeXAL8L0hEocDqS+APO/2J
+         04yeApWaekz0/27IukDsK+t/ESYAKzVapofBvnD8+f+LUjG07LPrxyu0stceBo+L1Yp5
+         RdstTmC6gsDgWWq0y1cu5ZvEuIOzKKQOkCLSowSkbQbYTqr+/1mtVsbwnO0N8nQjxLQm
+         y+SHM7OdIJSVytC96zQjVJfBMuQ/Svk6aSnmVacDXePW42WxpgzzayW0Ftqa1mYKfs1Q
+         FQPpgu5ijuQVDBNCF3dHBcUCbAGmxoEJkzPcKTholiGddgJ2tBJYe3XPNVWGYOzFG8w1
+         V0IQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=9nDHmDVeycN4VRBG5+x4rx2F7b4h8sBNmOeDG0u17/k=;
+        fh=JtL1nt2B1ICnhJxdYabdtJvoJuinhShsJBdeI2xbEgE=;
+        b=XPz6u6lJh6SIHcmDU54l7OWVgxtUbpDunNvSmXSbGpWOqV2jx5f5fCvh0w3WC3crVL
+         0H+7RAyzCFAflG95Jo6MJGcgvd0Ghz0W2F1E1LdjEHjE4dBL1QmaIb0tqBEE18Qg7d8W
+         Dy7Rft2RTOt8QNyXImWEtxOZPEdo/FrtVg8r/8i48S9tGyfDSwBQ/RhK22by060w6jvJ
+         TeyvmVPYozmucpWyHYWLrHJruyW+uJR5fVKzi75w6U4YJwQa4rUYR2q/ZRhOHq9zUgAr
+         KwNykdIWT1W8lM5tLeH43G226OUDdLZjFeHOuVNF7J+H0qltHQ5WeFqHYCUq4XoAIwWe
+         eZ5A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mojatatu.com; s=google; t=1797531720; x=1798136520; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9nDHmDVeycN4VRBG5+x4rx2F7b4h8sBNmOeDG0u17/k=;
+        b=cpiZ9miNbR9YEoY/FzaeQvsRltVfzdAGMrws7iw1HLvVntF6pseQ3me2evA/twhIn8
+         ZoGETv8dukSapQl7KZsBSCq2eLCLJ6KPHVVpRt3wUbCexUIZ3DEgfOa0EaSeZSF8fjDH
+         FGgQCrMLP72cvjGuXcZgwOwGfYskaSw8aQwHg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797531720; x=1798136520;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9nDHmDVeycN4VRBG5+x4rx2F7b4h8sBNmOeDG0u17/k=;
+        b=TthM8NFyeqzVw/nz4Y1m/FWfy+IuWHkj0qCcQMZj57utPUYsw6p6FFc79xZKSwJwHz
+         sCT1XY19gvKB48k8cjmID638MvU1WtpjttVPYRhWKy3QUWXCGKoTYAy9YxU6d0P3ZCh8
+         nWDRwKVpx34jSNTTfxfv42Piy3MwjvaUkTc3IY8zJahacfFg7RYqJ0PEPrUQMlS5JCop
+         uPD/rm4Iwi89sADPXNmkIzVuOGhdgXdqKdSQHopZBd7ivmA2UQWMR55BtxfUvG+/o23Q
+         FN8E54Hdm8Lle/BJ71A5iKfKNKwc1okir6Q5hA6bpD/NfsAD9DEfI8GTczZ/vebKVach
+         61KA==
+X-Forwarded-Encrypted: i=1; AL+hErGzrekpeZdxP0Pv78saXWuNlQNZe9iima99lT5PO3F2FXWLTMOgGkvGGu6sshO4IuMXbWkuXHI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPrAUqEJoP398pwn6ht1Nos9gQ8TAtCSTVGJ+Q2AP2YLUbIWWH
+	0D2RNN6WjRDbeFrsSE54Z+10wKb4j1SBL7z1ri7JjlJjUb4fTctRekC/s1NWuWrSLJ6K/4xDIey
+	LdJYtP4mQiIU4WTHoo8FB4RnQPS2NGq9q9OxgN9+I
+X-Gm-Gg: AZFdTZf4N/OFoPjeeTa+ApzdRlXUFLNGdjmKoMShr/4qFpuX68an0aZ4Sk2ciTqH+mJ
+	Px9DTk1+Sqmu5Hm8tXCT3eoj/Hdr/C6gELnL3fcqqIc1cBtAegNgsdafIfm0VF4WsM385KObqPi
+	21f/Q4zaH5OPduQC7KLgmb8WQlAq2kJalmMUHqleGCFyd/seONP+NnY05HZtOONqDNmGuS1fuWB
+	4NnbxMQXpCTzu+tJV7k0sbfLNMBB8LQXg1GI+QjHIPNqLx7uKUJMufHdtBnuVfiKw5vMabuafO2
+	Haf2HFUMqYu0o0q8YaBAUPXA/IscGHwaYW4ewWtSdeWUw9VULs60ALVOVwhPT0+9hd8TkmMiY6L
+	HdQLvluIbtARNikcodS1+CE0NwedQRfwFvAbnkC5VWPVn6f+3NSMGx6LyBGzES0ROIkC6D0Vwdq
+	h4o75N1x5XjODVjJ6aUezoSPTx4fM3YbguwVYDU3CFE0YaXKlZsXD0KA9EgyBmYk1KQBaYBl25x
+	oIfNdmUwYNzci/oFe4jnnj3Yqfl
+X-Received: by 2002:a17:90b:264d:b0:3b9:47e9:97a2 with SMTP id
+ 98e67ed59e1d1-3b9701ebe6emr2183347a91.58.1797531720342; Thu, 17 Dec 2026
+ 10:22:00 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,328 +103,252 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <QDISC-TIAE.v4.r0.20261214094809-2@mojatatu.com> <179752327079.3147.9886526406752794573@kernel.org>
+In-Reply-To: <179752327079.3147.9886526406752794573@kernel.org>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+Date: Thu, 17 Dec 2026 13:21:48 -0500
+X-Gm-Features: Aa3M54r0sghtcqTEGZiILAPEq-4fvFnruh4aiD49akfZ6gJdQ8cyb6w5-J4JHMQ
+Message-ID: <CAM0EoMk440Hf08Wg-f5aSE7CgMBuwjbHOf-03_6FuxQPf+HfGg@mail.gmail.com>
+Subject: Re: [PATCH net-next v4 2/6] net/sched: fq_codel: skip empty rounds in
+ the deficit refill loop
+To: netdev-bot+sashiko@kernel.org
+Cc: victor@mojatatu.com, netdev@vger.kernel.org, jiri@resnulli.us, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, willemb@google.com, 
+	pabeni@redhat.com, horms@kernel.org, sashiko-bot@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
+On Thu, Dec 17, 2026 at 11:10=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wr=
+ote:
+>
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 1 =C2=B7 Low: 1
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [High] The bulk skip in __fq_codel_dequeue() (net/sched/sch_fq_codel.c)
+>   only bounds the work until the first flow can be served.
 
-Critical: 1 · High: 1 · Medium: 2 · Low: 2
+trudat.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+pw-bot:cr
 
-- [Critical] Every bind or unbind of an XSK pool while an XDP program is
-  loaded now runs a full otx2_stop(), which tears down every live zero-…
-- [High] The patch leans on otx2_stop()/otx2_open() to "set up ... XDP
-  send queues again for the new pool type".
-- [Medium] In otx2_xsk_pool_enable() (otx2_xsk.c:51-63), when the
-  interface is up and an XDP program is loaded, the code calls…
-- [Medium] Now that every XSK bind and unbind runs a full otx2_stop(),
-  otx2_xsk_wakeup() races with interface teardown for every other live…
-- [Low] Several pool-related errors in the octeontx2 driver came in with
-  commit efabce290151 ("octeontx2-pf: AF_XDP zero copy receive support").
-- [Low] When the XSK fill ring cannot supply every RQ buffer,
-  otx2_rq_aura_pool_init() (otx2_common.c:1659-1665) stores the…
+cheers,
+jamal
 
---
-
-octeontx2-pf: handle XDP prog attach and XSK pool enable/disable in any order
-
-This commit allows an XDP program to be attached and an AF_XDP pool to be
-bound or unbound in any order. Zero-copy is active only when both are
-present. If the interface is up and a program is loaded, pool enable and
-disable now run a full otx2_stop()/otx2_open(). RQ setup now tolerates a
-short fill ring, and NAPI is kicked at the end of otx2_open().
-
-> Add support for attaching an XDP program and enabling or disabling an
-> AF_XDP pool in any order. A queue runs in zero-copy mode only when an
-> AF_XDP pool is bound to it and an XDP program is loaded.
-
-[Severity: Low]
-This isn't a bug, but is this new support, or a fix for problems that
-came in with commit efabce290151 ("octeontx2-pf: AF_XDP zero copy receive
-support")?
-
-The code being removed has these failures:
-
-- Binding a pool with the interface up and a program loaded went through
-  otx2_clean_up_rq()->otx2_xsk_ctx_disable(). That wrote ena=0 to the RQ,
-  aura and pool contexts and nothing turned them back on, so the queue
-  stayed dead.
-
-- otx2_xsk_pool_disable() disabled the RQ and then put it back into RSS
-  with otx2_set_rss_table(), so flows were steered to a disabled RQ.
-
-- otx2_xsk_pool_disable() always did sq = &pf->qset.sq[...];
-  sq->xsk_pool = NULL. qset->sq is NULL after otx2_stop(), so closing an
-  AF_XDP socket after ifdown could oops via
-  xp_release_deferred()->xp_disable_drv_zc()->ndo_bpf.
-
-- An unfilled fill ring made otx2_open() fail with -ENOMEM, and
-  otx2_xdp_setup() ignored that error.
-
-Would it make sense to add a Fixes: tag and describe these failures in the
-commit message, so stable picks this up?
-
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-> index 7e8f7519830fb..5c205373da692 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-
-[ ... ]
-
-> @@ -1652,11 +1653,16 @@ int otx2_rq_aura_pool_init(struct otx2_nic *pfvf)
->  		for (ptr = 0; ptr < num_ptrs; ptr++) {
->  			err = otx2_alloc_rbuf(pfvf, pool, &bufptr, pool_id, ptr);
->  			if (err) {
-> -				if (pool->xsk_pool) {
-> -					while (ptr)
-> -						xsk_buff_free(pool->xdp[--ptr]);
-> -				}
-> -				return -ENOMEM;
-> +				if (!pool->xsk_pool)
-> +					return -ENOMEM;
-> +
-> +				refill = min_t(u32, num_ptrs - ptr, U16_MAX);
-> +				if (refill < num_ptrs - ptr)
-> +					netdev_warn(pfvf->netdev,
-> +						    "RQ %d: %d buffers missing, refilling at most %u\n",
-> +						    pool_id, num_ptrs - ptr, refill);
-> +				pfvf->qset.cq[pool_id].pool_ptrs = refill;
-> +				break;
-
-[Severity: Low]
-cq->pool_ptrs is a u16, so refill is clamped to U16_MAX. ethtool -G
-accepts RX rings of 64K and larger (rx_max_pending allows up to 1M), so
-the shortfall can be more than 65535.
-
-Does anything ever post the part above the clamp? NAPI refill in
-otx2_refill_pool_ptrs()/cn10k_refill_pool_ptrs() posts only pool_ptrs
-buffers, and after that it only replaces consumed ones. The aura was set
-up with count = limit = num_ptrs.
-
-As far as I can tell, the remainder stays unposted for the life of the RQ.
-That doesn't match "let NAPI refill the rest" in the commit message.
-
-The practical impact is small. XSK with rqe_cnt >= 64K already has
-problems from the u16 xdp_cnt and xdp_top fields in struct otx2_pool.
-
->  			}
->  
->  			pfvf->hw_ops->aura_freeptr(pfvf, pool_id,
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c
-> index ba10480523229..04e7f4a20aadc 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c
-
-[ ... ]
-
-> @@ -130,30 +47,50 @@ int otx2_xsk_pool_enable(struct otx2_nic *pf, struct xsk_buff_pool *pool, u16 qi
->  		return err;
->  
->  	set_bit(qidx, pf->af_xdp_zc_qidx);
-> -	otx2_clean_up_rq(pf, qidx);
-> -	/* Reconfigure RSS table as 'qidx' cannot be part of RSS now */
-> -	otx2_set_rss_table(pf, DEFAULT_RSS_CONTEXT_GROUP, NULL);
-> -	/* Kick start the NAPI context so that receiving will start */
-> -	return otx2_xsk_wakeup(pf->netdev, qidx, XDP_WAKEUP_RX);
-> +
-> +	if (!(pf->flags & OTX2_FLAG_INTF_DOWN) && pf->xdp_prog) {
-> +		otx2_stop(pf->netdev);
-> +		err = otx2_open(pf->netdev);
-
-[Severity: Critical]
-This tears down every RQ, including other queues whose AF_XDP sockets are
-still open. Can the teardown return an XSK buffer to the pool while
-userspace still owns it?
-
-otx2_stop()->otx2_free_hw_resources()->otx2_free_aura_ptr() frees every
-non-NULL slot up to xdp_cnt:
-
-otx2_free_aura_ptr() {
-    ...
-		for (idx = 0 ; idx < pool->xdp_cnt; idx++) {
-			if (!pool->xdp[idx])
-				continue;
-
-			xsk_buff_free(pool->xdp[idx]);
-		}
-    ...
-}
-
-The RX path takes buffers without clearing the slot:
-
-otx2_xdp_rcv_pkt_handler() {
-    ...
-	if (pool->xsk_pool) {
-		xsk_buff = pool->xdp[--cq->rbpool->xdp_top];
-    ...
-}
-
-Sometimes the refill deficit is non-zero, for example when the fill ring
-lags, which this patch now allows on purpose. Then the slots between
-xdp_top and xdp_cnt still point to buffers already handed off: redirected
-to the user RX ring, dropped, or queued for XDP_TX. The extra
-xsk_buff_free() puts these buffers back on pool->free_list.
-
-The next otx2_open()->otx2_rq_aura_pool_init()->xsk_buff_alloc() takes from
-free_list first and posts that chunk to the NIC. Could the hardware then
-DMA into a frame the application is still reading? In unaligned mode,
-could duplicates also be pushed into free_heads[] past heads_cnt?
-
-otx2_free_aura_ptr() already behaved this way before this patch. However,
-a bind or unbind on one queue never used to tear down other queues. Now
-every bind, and every socket close through xp_release_deferred(), reaches
-this code for all live zero-copy queues.
-
-> +		if (err) {
-> +			netdev_err(pf->netdev,
-> +				   "Failed to reopen interface after binding XSK pool on queue %u: %d, interface is down\n",
-> +				   qidx, err);
-> +			clear_bit(qidx, pf->af_xdp_zc_qidx);
-> +			xsk_pool_dma_unmap(pool, DMA_ATTR_SKIP_CPU_SYNC |
-> +					   DMA_ATTR_WEAK_ORDERING);
-> +			return err;
-> +		}
-
-[Severity: Medium]
-Suppose otx2_open() fails here, for example on an allocation, mbox or
-request_irq failure. All hardware resources are freed and
-OTX2_FLAG_INTF_DOWN stays set, but netif_running() is still true. Should
-this path try to reopen the interface in its previous non-zero-copy
-configuration?
-
-The failure also looks hidden from userspace. In xp_assign_dev():
-
-err_unreg_pool:
-	if (!force_zc)
-		err = 0; /* fallback to copy mode */
-
-So a bind without XDP_ZEROCOPY succeeds in copy mode. Meanwhile every queue
-on the port, including normal stack traffic, stays down until someone
-cycles the link by hand.
-
-otx2_xsk_pool_disable() and otx2_xdp_setup() use the same stop/open
-pattern. Both return 0 and leave the interface down if the reopen fails.
-The commit message only mentions a short carrier drop.
-
-> +	}
-> +
-> +	return 0;
->  }
->  
->  int otx2_xsk_pool_disable(struct otx2_nic *pf, u16 qidx)
->  {
-> -	struct net_device *netdev = pf->netdev;
-> -	struct xsk_buff_pool *pool;
-> -	struct otx2_snd_queue *sq;
-> +	struct xsk_buff_pool *xsk_pool;
-> +	int err;
->  
-> -	pool = xsk_get_pool_from_qid(netdev, qidx);
-> -	if (!pool)
-> +	xsk_pool = xsk_get_pool_from_qid(pf->netdev, qidx);
-> +	if (!xsk_pool)
->  		return -EINVAL;
->  
-> -	sq = &pf->qset.sq[qidx + pf->hw.tx_queues];
-> -	sq->xsk_pool = NULL;
-> -	otx2_clean_up_rq(pf, qidx);
-
-[Severity: High]
-With this removed, only otx2_open()->otx2_sq_init() sets up the XDP SQ
-xsk_pool. Does otx2_sq_init() attach the pool to the right SQ?
-
-otx2_sq_init() {
-    ...
-	/* Attach XSK_BUFF_POOL to XDP queue */
-	if (qidx > pfvf->hw.xdp_queues)
-		otx2_attach_xsk_buff(pfvf, sq, (qidx - pfvf->hw.xdp_queues));
-    ...
-}
-
-Here xdp_queues equals rx_queues. The datapath, however, puts the XDP SQ
-for RX queue q at sq[tx_queues + q]:
-
-otx2_xdp_rcv_pkt_handler() {
-    ...
-	case XDP_TX:
-		qidx += pfvf->hw.tx_queues;
-    ...
-}
-
-otx2_tx_napi_handler() {
-    ...
-	qidx = cq->cq_idx - pfvf->hw.rx_queues;
-	sq = &pfvf->qset.sq[qidx];
-    ...
-}
-
-In the default case tx_queues == rx_queues == N, so queue 0's XDP SQ is
-sq[N]. N > N is false, so that SQ never gets an xsk_pool. Would zero-copy
-TX on queue 0 then never send anything?
-
-With tx_queues != rx_queues (for example ethtool -L rx 4 tx 8), sq[5..7]
-are regular stack TX SQs, yet they would get the pools for queues 1..3.
-The real XDP SQs, sq[8..11], would look up pools for queues 4..7, which
-don't exist.
-
-otx2_tx_napi_handler() would then push AF_XDP descriptors onto a stack SQ
-via otx2_xsk_sq_append_pkt(). Nothing serialises that against
-ndo_start_xmit on the same SQ. Can that corrupt the SQ ring?
-
-The condition was already there before this patch. However, the commit
-message says stop/open "sets up the pools, auras, RQs and XDP send queues
-again for the new pool type", and that is now the only setup path.
-
-[ ... ]
-
-> @@ -178,6 +115,9 @@ int otx2_xsk_wakeup(struct net_device *dev, u32 queue_id, u32 flags)
->  	if (queue_id >= pf->hw.rx_queues || queue_id >= pf->hw.tx_queues)
->  		return -EINVAL;
->  
-> +	if (!otx2_xsk_zc_active(pf, queue_id))
-> +		return -EINVAL;
-> +
->  	cq_poll = &qset->napi[queue_id];
->  	if (!cq_poll)
->  		return -EINVAL;
-
-[Severity: Medium]
-Every bind and unbind now runs otx2_stop(). Can otx2_xsk_wakeup(), called
-from another live socket, race with that teardown?
-
-xsk_sendmsg(), xsk_recvmsg() and xsk_poll() call ndo_xsk_wakeup() under
-rcu_read_lock() only. The OTX2_FLAG_INTF_DOWN and otx2_xsk_zc_active()
-checks take no lock, and they are followed by:
-
-	if (!napi_if_scheduled_mark_missed(&cq_poll->napi)) {
-		otx2_write64(pf, NIX_LF_CINTX_ENA_W1S(cq_poll->cint_idx), BIT_ULL(0));
-		otx2_write64(pf, NIX_LF_CINTX_INT_W1S(cq_poll->cint_idx), BIT_ULL(0));
-	}
-
-A caller could pass the INTF_DOWN check and then be delayed, for example
-by preemption inside its RCU section. If it resumes after otx2_stop() has
-done NIX_LF_CINTX_ENA_W1C, synchronize_irq() and napi_synchronize() for
-each CINT, it can re-enable and raise the interrupt.
-
-At that point the IRQ is still requested and NAPI is still enabled.
-otx2_cq_intr_handler() calls napi_schedule_irqoff() without checking
-INTF_DOWN.
-
-Could otx2_napi_handler() then run alongside otx2_free_hw_resources()?
-That function cleans CQEs, frees the CQE rings in otx2_free_cq_res() and
-frees qset.pool in otx2_aura_pool_free().
-
-The kfree of qset->napi itself looks safe, because netif_napi_del() calls
-synchronize_net() first. The same window also existed for ifdown and XDP
-program changes. With this patch, though, every bind and every deferred
-socket release can trigger it.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215001650.323570-1-nshettyj%40marvell.com
+> - [Medium] net/sched: futile O(N) scans in __fq_codel_dequeue() on mixed-
+>   deficit traffic
+> - [Low] The commit is a bug fix for a DoS reachable from an unprivileged
+>   user namespace.
+>
+> --
+>
+> net/sched: fq_codel: skip empty rounds in the deficit refill loop
+>
+> This patch adds fq_codel_skip_rounds(). Once __fq_codel_dequeue() has don=
+e
+> FQ_CODEL_SKIP_ROUNDS_THRESH one-quantum refills, it adds all the owed
+> quantum rounds to every flow on old_flows in a single pass. The goal is t=
+o
+> avoid the long spin under the qdisc lock that happens when a size table
+> inflates packet lengths far beyond the quantum, and later scans are limit=
+ed
+> by a refill counter local to the dequeue call.
+>
+> Link: https://lore.kernel.org/netdev/179182028153.434549.4854377793269282=
+267@kernel.org/
+> Link: https://lore.kernel.org/netdev/3ab59725-e34c-4243-bc72-d93f837bcad1=
+@redhat.com/
+> Link: https://lore.kernel.org/netdev/CAL4Wiir0Gev+Uh6+S9oMkKnb6Keq=3D84PZ=
+Wj81zTEySbv0zqOvQ@mail.gmail.com/
+>
+> > Reported-by: Sashiko (nipa) <sashiko-bot@kernel.org>
+> > Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260819143=
+213.57401-1-jhs@mojatatu.com
+>
+> [Severity: Low]
+>
+> Should this have a Fixes: tag?
+>
+> The one-quantum refill loop in __fq_codel_dequeue() goes back to the
+> original fq_codel commit 4b549a2ef4be ("fq_codel: Fair Queue Codel AQM").
+> The commit this follows up, 8f735d64382d ("net/sched: bound qdisc_pkt_len
+> to prevent qdisc soft lockup"), has "Fixes: 1da177e4c3f4".
+>
+> Without a Fixes: tag, stable trees that took 8f735d64382d might not pick
+> up this follow-up. The sibling patches for fq, fq_pie, drr and sfq also
+> seem to have no Fixes: tag.
+>
+> > diff --git a/net/sched/sch_fq_codel.c b/net/sched/sch_fq_codel.c
+> > index e0fcda26ff621..81b27008febb3 100644
+> > --- a/net/sched/sch_fq_codel.c
+> > +++ b/net/sched/sch_fq_codel.c
+> > @@ -281,12 +281,81 @@ static void drop_func(struct sk_buff *skb, void *=
+ctx)
+>
+> [ ... ]
+>
+> > +static bool fq_codel_skip_rounds(const struct fq_codel_sched_data *q,
+> > +                              unsigned int *scanned)
+> > +{
+>
+> [ ... ]
+>
+> > +     /* All flows have the same quantum: the non-empty flow with the
+> > +      * highest deficit is the first one to get credit.
+> > +      */
+> > +     if (max_deficit !=3D INT_MIN)
+> > +             add =3D DIV_ROUND_UP(1U - (u32)max_deficit, quantum) * qu=
+antum;
+>
+> [ ... ]
+>
+> > @@ -298,6 +367,16 @@ static struct sk_buff *__fq_codel_dequeue(struct Q=
+disc *sch)
+> >       flow =3D list_first_entry(head, struct fq_codel_flow, flowchain);
+> >
+> >       if (flow->deficit <=3D 0) {
+> > +             if (unlikely(++refills >=3D next_skip) &&
+> > +                 head =3D=3D &q->old_flows) {
+> > +                     unsigned int scanned;
+> > +                     bool skipped =3D fq_codel_skip_rounds(q, &scanned=
+);
+> > +
+> > +                     /* Bound the cost of scans to the number of refil=
+ls. */
+> > +                     next_skip =3D refills + scanned;
+> > +                     if (skipped)
+> > +                             goto begin;
+> > +             }
+> >               WRITE_ONCE(flow->deficit, flow->deficit + q->quantum);
+> >               list_move_tail(&flow->flowchain, &q->old_flows);
+> >               goto begin;
+>
+> [Severity: Medium]
+> Can this make __fq_codel_dequeue() scan old_flows twice on ordinary
+> traffic, with no size table involved?
+>
+> refills counts every deficit <=3D 0 head flow. That includes a flow the
+> one-quantum loop has just refilled to a positive deficit and moved to
+> the tail of old_flows. Once a non-empty flow with deficit > 0 sits at
+> the tail, this dequeue call already has a servable flow, so
+> fq_codel_skip_rounds() cannot change anything.
+>
+> When refills reaches next_skip, fq_codel_skip_rounds() still walks
+> all the remaining flows of old_flows. It stops at that tail flow and
+> returns false. The one-quantum refill loop then walks the same flows a
+> second time.
+>
+> Take the default fq_codel setup: flows 1024, quantum 1514, no stab.
+> Add eight or more backlogged TSO flows sitting at a deficit around
+> -64000 after a 64KB packet, plus one flow sending MTU sized packets.
+> Each time the list rotates, this happens:
+>
+>   - the MTU flow at the head is refilled to > 0 and moved to the tail
+>   - the eighth refill starts a scan over all the TSO flows that stops
+>     at the MTU flow
+>   - the refill loop then visits those TSO flows again before it
+>     reaches the MTU flow
+>
+> That roughly doubles the flow visits and flow struct cache misses
+> compared to the current loop. It runs under the qdisc root lock with
+> BH disabled, in the normal dequeue_skb() path. It repeats for the ~42
+> rounds the TSO flows need.
+>
+> next_skip =3D refills + scanned does not help here. Both refills and
+> next_skip are locals that are reset on every call, so the backoff is
+> lost when __fq_codel_dequeue() returns. The next dequeue pays for the
+> same futile scan again.
+>
+> The counter also advances while head is new_flows, because ++refills
+> is evaluated before the head =3D=3D &q->old_flows test. If seven or more
+> exhausted new flows get refilled and moved to old_flows, the first
+> deficit <=3D 0 flow seen on old_flows triggers a scan right away. That
+> scan walks old_flows up to the flows just moved from new_flows, which
+> often already have a positive deficit.
+>
+> Would it work to count only refills taken from old_flows, and to skip
+> the scan for the rest of the call once a refill has left a non-empty
+> flow with a positive deficit at the tail? Or is there another cheap
+> way to know the scan cannot help before starting it?
+>
+> [Severity: High]
+>
+> Is the work in a single __fq_codel_dequeue() call still bounded once CoDe=
+l
+> starts dropping packets?
+>
+> fq_codel_skip_rounds() computes add from the non-empty flow with the
+> highest deficit. Only that flow's round class becomes positive. Every flo=
+w
+> ahead of it in old_flows stays <=3D 0, so each one still goes through the
+> one-quantum refill and list_move_tail() above. With
+> next_skip =3D refills + scanned, the next skip is only allowed after abou=
+t n
+> more refills.
+>
+> If codel_dequeue() then drops the packets of the flow that got credit, it
+> returns NULL. The existing !skb path in __fq_codel_dequeue() then jumps
+> back to begin within the same call:
+>
+>         if (!skb) {
+>                 /* force a pass through old_flows to prevent starvation *=
+/
+>                 if ((head =3D=3D &q->new_flows) && !list_empty(&q->old_fl=
+ows))
+>                         list_move_tail(&flow->flowchain, &q->old_flows);
+>                 else
+>                         list_del_init(&flow->flowchain);
+>                 goto begin;
+>         }
+>
+> The rotation gave the rotated flows one more quantum, so the next round
+> class is now positive at the tail, and the cycle repeats:
+>
+>   fq_codel_skip_rounds() scan
+>   about n one-quantum refills + list_move_tail()
+>   codel_dequeue() drops the head class and returns NULL
+>   list_del_init(), goto begin
+>
+> This can happen once per distinct round class, up to about
+> QDISC_PKT_LEN_MAX / quantum =3D 4096 classes, all inside one ->dequeue().
+>
+> Here is one possible setup, reachable with unshare -Urn:
+>
+>   - a root tbf with a stab that maps packet sizes to distinct inflated
+>     lengths
+>   - a child fq_codel with flows 65536, quantum 256, and target and interv=
+al
+>     set to 0 (fq_codel_change() has no lower bound on TCA_FQ_CODEL_TARGET
+>     or TCA_FQ_CODEL_INTERVAL)
+>   - two non-ECT packets per flow
+>
+> The first packet of each flow is served from new_flows. That sets
+> cvars.first_above_time and leaves the flow on old_flows with a deficit of
+> 256 - len. On the flow's next visit, the second packet takes the drop
+> branch in codel_dequeue().
+>
+> Would the total cost then stay around K * n list operations? That is
+> about the same as the unpatched loop, or more once the scan passes are
+> counted, and it runs under the qdisc root lock with BH disabled.
+>
+> Scaling from the 72.7 ms figure in the commit message, n =3D 65536 with
+> about 4096 classes would take hundreds of milliseconds per call.
+>
+> The reproducer in the commit message sets target and interval to 100s so
+> the AQM never drops, so it would not exercise this path.
+>
+> Would it work to compute the skip so the head flow itself gets credit, or
+> to cap the refills, drops or detaches per dequeue call?
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/QDISC-TIAE.v4.r0.20261214094809%40mojatatu.com
