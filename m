@@ -1,33 +1,33 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526459;
-	b=2126FZpShXKBtmiImnvwsrEOmeHcq041a8Vp5LOMTtzX38h5r6K+H/y/05wFnSvW66Qe
-	 cuzaayptqfBdBZF5X9FArR4v7MWBpyGHdfnkf0s9PitT4ofzQMpqyc4/KWK0+OCWdYyVL
-	 osK8g1Y5wmZttctMK9hBaweJVNA11M8K0cQmeUWXhHK5Sx7+U2N9nnZbyLXMKwdGmr6Yg
-	 /6bq7ONyrucSPYi5T+1DeBA3r1HYLtBPg7ye793Lr80bLxsjNUi3V+eoqDE85KK6aCBve
-	 +IF/DVh/u9CeSe/w24EeS86ZvTYSncNNXga3Fax1xhgM0tn0ZbQrQ2F0EBQZ9qyWvHA==
+	t=1797526460;
+	b=n8nWAzGYQiOG/U4Q/UcjtWFUBaAe4M/zQpWfWB7sB9uzJBihjt6ekXajSb0UVhIpuK0V
+	 K8S/4kUowPAW03/Ryp3EgwGml0g1bE0u0DbtBKwG/kXGD7As8BJ3ElIl9qtlz9xOMSKIO
+	 jffD126+5a8K4RQRlkiZIczEFfHXfDovcT+r/0JCnsyZR9TlnMOY5P0Um+sGQY34+6svh
+	 3DUN+KMGDtQePQeRf2MfadHy/Fz8iliCyIu3FTF56x5sKlqUoZiPmTJNKS5+COUCyQl+c
+	 /KsTGzX/gKqA5rArvZkQa57reJtbRJgIaN3dR5Tx9ESFsl++kkCplKnYspVkuyHjrtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526459;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526460;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=KtLgOpbls2aj0AOu3cd3CaZ5syK5XKvgSrVx9YKyzAQ=;
-	b=nCAApYRGh5CnIypI3FttBVyzvN7pBBMFFat+QdSkbXKYJ3lUa04aVB4ZLaXk6oWRRNnE
-	 QXOTdVPHzBKNECfkhe5ByAQf5CqGE0dCvGYUaXV3iOpXxGrxauc7RpP31o9CagOpATJCm
-	 9854PaFfJL4OyrjPBwl9hIeVO9GhMaPgKbUXPqbt7OmoZgmbGoEbfXAcb4lAzxoKBrzhy
-	 9LeauHf0tmoF7YQjUVcVvqTXO5lfg1sGsmSwkwuupM45hu9XJI32D41qf9VRk1QH4Zgnu
-	 hxluIYs2XUZ2tV8YZDFV1AijsWADlOiGFNZ455he29B1632FeEq0Tnh+7lLe5qRuY5Q==
+	bh=kSYwYnzS66U36m61jtpIal/i8VuA5McGRCtORbb0kSw=;
+	b=XKbf5KWg8RCWVqGBqpK+YRpOYRayXDYeA9jx2n+nxvzjXV/0vgxjZSHRcGJ2A/e3DT/X
+	 JcFzKFr4uzXeVoqHyT62dsQZMr/2/wG+Smr3+lL1aNaOfi3a0CT6DgoIjKTCNNPkStkD6
+	 1fSiDWQBlSzR83qIA2DMdnlmF0fhE+PNw6LFE3TxaUqF80LCJdnkVIAO8Ru8MUyU4H0gn
+	 hbDKNVaamfFcazWTO61p5pw+0ZEQ69+Ug5cR2tHxmf5xgpQWUKXhStD3/PcTpBOp2sj+B
+	 PrIypbMX3zhUTeNL3fBoWL32VxkEBuDBGsoCUSjwiVwS0vyKfuQDuHMXrLbAzgESH/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B008606A6AF;
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E8C1B60A2614;
 	Thu, 17 Dec 2026 16:54:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B008606A6AF
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8C1B60A2614
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 77D2AC9357; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
+	id E2F83C9019; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: "Michael S . Tsirkin" <mst@redhat.com>,
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
@@ -57,9 +57,9 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v14 06/15] team: flush senders when a port changes how frames start
-Date: Fri, 18 Dec 2026 01:54:06 +0900
-Message-ID: <20261217165415.20980-7-zakinko@snowrabbit.org>
+Subject: [PATCH RFC net v14 13/15] virtio_net: accept the inner checksum of plain encapsulated packets
+Date: Fri, 18 Dec 2026 01:54:13 +0900
+Message-ID: <20261217165415.20980-14-zakinko@snowrabbit.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217165415.20980-1-zakinko@snowrabbit.org>
 References: <20261217165415.20980-1-zakinko@snowrabbit.org>
@@ -74,182 +74,316 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A team device takes the type, header_ops and hard_header_len of the
-first port added to it, while it stays up.  The next patches make
-af_packet decide from them how to validate the virtio net header of a
-frame, without RTNL, and for a bond or team also from whether every
-port builds an Ethernet header: an IFF_TUN device that TUNSETLINK made
-ARPHRD_ETHER has the type and builds none.  af_packet holds the RCU
-read lock from there until the frame is queued.  A frame validated as
-Ethernet could then be sent through a port that was just added and
-carries something else, with its checksum offsets never checked against
-what that port parses.
+A guest whose virtio_net has NETIF_F_HW_CSUM but no UDP tunnel offload
+still sends IPIP, GRE and VXLAN or GENEVE packets with the inner TCP or
+UDP checksum partial: no tunnel GSO type, and csum_start at the inner
+transport header.  Only the outer transport header was matched, so
+these well-formed packets had their checksum completed at ingress, a
+full checksum per packet for an overlay network in the guest.
 
-dev_has_eth_header() is the question af_packet asks of a device.
+For packets that are not GSO, look inside when csum_start is behind the
+outer transport header.  The inner network header is worked out from
+the IPIP, GRE or UDP tunnel header in the packet, the last only on the
+IANA ports of VXLAN and GENEVE and only behind a plain header: with the
+next protocol bit of VXLAN-GPE the inner packet can start 14 bytes
+earlier.  The checksum field must lie within the UDP datagram.
 
-netdev_flush_senders() is for the master, between making the change
-visible and letting the port transmit; bonding uses it next.  It waits
-for the senders that looked before, and drops what they left in a qdisc
-of the master or of a device stacked on it, where the same frames can
-sit: the master is not deactivated across the change.  Whatever else
-those qdiscs hold goes with them.  A frame taken out of a qdisc just
-before the reset is in the next device down when the wait ends, so
-there is one pass for each level of devices.
-
-Write the team's fields with WRITE_ONCE() for the lockless readers, and
-flush when the type has changed, or when a port of the same type that
-builds no Ethernet header has been linked, before the port is enabled.
-A port that leaves the answer as it was does not wait.
+Look inside the inner packet once more.  GRO at a router merges a
+tunnel in a GENEVE tunnel with the GRO hint only while the inner
+checksum is partial, and two encapsulations is as deep as the stack
+goes itself.  The outer headers are walked once for all of this.
 
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- drivers/net/team/team_core.c | 28 ++++++++++++++++++-----
- include/linux/netdevice.h    | 14 ++++++++++++
- net/core/dev.c               | 43 ++++++++++++++++++++++++++++++++++++
- 3 files changed, 79 insertions(+), 6 deletions(-)
+ include/linux/virtio_net.h | 206 ++++++++++++++++++++++++++++++++-----
+ 1 file changed, 180 insertions(+), 26 deletions(-)
 
-diff --git a/drivers/net/team/team_core.c b/drivers/net/team/team_core.c
-index 65ac25e97ae3..65bcc8461caa 100644
---- a/drivers/net/team/team_core.c
-+++ b/drivers/net/team/team_core.c
-@@ -2319,13 +2319,14 @@ static void team_setup_by_port(struct net_device *dev,
- {
- 	struct team *team = netdev_priv(dev);
+diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
+index c51cd49f36ad..9b899f668af6 100644
+--- a/include/linux/virtio_net.h
++++ b/include/linux/virtio_net.h
+@@ -2,6 +2,7 @@
+ #ifndef _LINUX_VIRTIO_NET_H
+ #define _LINUX_VIRTIO_NET_H
  
-+	/* Read without locks by af_packet (packet_vnet_hdr_to_skb()). */
- 	if (port_dev->type == ARPHRD_ETHER)
--		dev->header_ops	= team->header_ops_cache;
-+		WRITE_ONCE(dev->header_ops, team->header_ops_cache);
- 	else
--		dev->header_ops	= port_dev->header_ops ?
--				  &team_header_ops : NULL;
--	dev->type = port_dev->type;
--	dev->hard_header_len = port_dev->hard_header_len;
-+		WRITE_ONCE(dev->header_ops, port_dev->header_ops ?
-+					    &team_header_ops : NULL);
-+	WRITE_ONCE(dev->type, port_dev->type);
-+	WRITE_ONCE(dev->hard_header_len, port_dev->hard_header_len);
- 	dev->needed_headroom = port_dev->needed_headroom;
- 	dev->addr_len = port_dev->addr_len;
- 	dev->mtu = port_dev->mtu;
-@@ -2349,8 +2350,17 @@ static int team_dev_type_check_change(struct net_device *dev,
- 	char *portname = port_dev->name;
- 	int err;
- 
--	if (dev->type == port_dev->type)
-+	if (dev->type == port_dev->type) {
-+		/* A port of the team's type that builds no Ethernet
-+		 * header, an IFF_TUN device that TUNSETLINK made
-+		 * ARPHRD_ETHER: the type does not change, what af_packet
-+		 * takes the team for does.  The port is linked and not
-+		 * yet enabled.
-+		 */
-+		if (dev_has_eth_header(dev) && !dev_has_eth_header(port_dev))
-+			netdev_flush_senders(dev);
- 		return 0;
-+	}
- 	if (!list_empty(&team->port_list)) {
- 		netdev_err(dev, "Device %s is of different type\n", portname);
- 		return -EBUSY;
-@@ -2364,6 +2374,12 @@ static int team_dev_type_check_change(struct net_device *dev,
- 	dev_uc_flush(dev);
- 	dev_mc_flush(dev);
- 	team_setup_by_port(dev, port_dev);
-+	/* af_packet decides how to validate a frame from the device type
-+	 * and keeps the RCU read lock until the frame is queued.  The
-+	 * device stays up across the change, unlike a bond, which closes
-+	 * it: leave no frame from before it for the port.
-+	 */
-+	netdev_flush_senders(dev);
- 	call_netdevice_notifiers(NETDEV_POST_TYPE_CHANGE, dev);
- 	return 0;
- }
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index 6c0c38d8884a..0ef84dbbd825 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -3600,6 +3600,19 @@ static inline bool dev_has_header(const struct net_device *dev)
- 	return dev->header_ops && dev->header_ops->create;
++#include <linux/if_tunnel.h>
+ #include <linux/if_vlan.h>
+ #include <linux/ip.h>
+ #include <linux/ipv6.h>
+@@ -270,17 +271,13 @@ virtio_net_l4_start(struct sk_buff *skb, unsigned int nhoff, __be16 proto,
+ 	return false;
  }
  
-+/* Does the device build a link layer header with room for an Ethernet
-+ * one?  Its type does not tell: TUNSETLINK can make an IFF_TUN device
-+ * ARPHRD_ETHER, and its frames still start with the L3 header.  For
-+ * readers without RTNL.
+-/* Does checksum metadata match a known TCP or UDP header? */
++/* Does checksum metadata match the TCP or UDP header that
++ * virtio_net_l4_start() found at @thoff?
 + */
-+static inline bool dev_has_eth_header(const struct net_device *dev)
-+{
-+	const struct header_ops *ops = READ_ONCE(dev->header_ops);
-+
-+	return ops && ops->create &&
-+	       READ_ONCE(dev->hard_header_len) >= ETH_HLEN;
-+}
-+
- struct numa_drop_counters {
- 	atomic_t	drops0 ____cacheline_aligned_in_smp;
- 	atomic_t	drops1 ____cacheline_aligned_in_smp;
-@@ -5292,6 +5305,7 @@ int netdev_walk_all_upper_dev_rcu(struct net_device *dev,
- 				  int (*fn)(struct net_device *upper_dev,
- 					    struct netdev_nested_priv *priv),
- 				  struct netdev_nested_priv *priv);
-+void netdev_flush_senders(struct net_device *dev);
+ static inline bool
+-virtio_net_csum_partial_ok_at_offset(struct sk_buff *skb, u8 hdr_gso_type,
+-				     unsigned int nhoff, __be16 proto)
++virtio_net_csum_partial_ok_l4(struct sk_buff *skb, u8 hdr_gso_type,
++			      __be16 proto, unsigned int thoff, int ip_proto)
+ {
+-	unsigned int thoff;
+-	int ip_proto;
+-
+-	if (!virtio_net_l4_start(skb, nhoff, proto, &thoff, &ip_proto))
+-		return false;
+-
+ 	if (skb_checksum_start_offset(skb) != thoff)
+ 		return false;
  
- bool netdev_has_upper_dev_all_rcu(struct net_device *dev,
- 				  struct net_device *upper_dev);
-diff --git a/net/core/dev.c b/net/core/dev.c
-index c39a588d9c0a..d45658b90077 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -8585,6 +8585,49 @@ int netdev_walk_all_upper_dev_rcu(struct net_device *dev,
+@@ -318,6 +315,21 @@ virtio_net_csum_partial_ok_at_offset(struct sk_buff *skb, u8 hdr_gso_type,
+ 	}
  }
- EXPORT_SYMBOL_GPL(netdev_walk_all_upper_dev_rcu);
  
-+static int __netdev_reset_qdiscs(struct net_device *dev,
-+				 struct netdev_nested_priv *priv)
++/* Does checksum metadata match a known TCP or UDP header? */
++static inline bool
++virtio_net_csum_partial_ok_at_offset(struct sk_buff *skb, u8 hdr_gso_type,
++				     unsigned int nhoff, __be16 proto)
 +{
-+	qdisc_reset_all_tx_gt(dev, 0);
-+	return 0;
++	unsigned int thoff;
++	int ip_proto;
++
++	if (!virtio_net_l4_start(skb, nhoff, proto, &thoff, &ip_proto))
++		return false;
++
++	return virtio_net_csum_partial_ok_l4(skb, hdr_gso_type, proto, thoff,
++					     ip_proto);
 +}
 +
-+/**
-+ * netdev_flush_senders - wait out the frames sent to a master before a change
-+ * @dev: master device
+ /* Skip an inner Ethernet header and its VLAN tags at *@off. */
+ static inline bool virtio_net_skip_teb(struct sk_buff *skb, unsigned int *off,
+ 				       __be16 *proto)
+@@ -341,18 +353,31 @@ static inline bool virtio_net_skip_teb(struct sk_buff *skb, unsigned int *off,
+ 	return true;
+ }
+ 
++/* How many encapsulations deep the inner headers are followed.  The
++ * stack itself goes no deeper: GRO takes one UDP tunnel (encap_mark in
++ * udp_gro_receive()), and the GENEVE GRO hint describes the one tunnel
++ * nested in it (struct geneve_opt_gro_hint has a single nested network
++ * and transport header).  Neither bound is from a specification.
++ */
++#define VIRTIO_NET_ENCAP_MAX_DEPTH	2
++
+ /* Where does the VXLAN header at *@off put the inner network header?
+  *
+- * RFC 7348 5: the I flag, the other bits reserved.  The two extensions
+- * that leave the inner packet where the header itself says are followed
+- * too, as laid out in <net/vxlan.h>: GBP (the G flag; an inner Ethernet
+- * frame as before) and GPE (the P flag and a next protocol of IPv4, IPv6
+- * or Ethernet, version 0 and no OAM, as vxlan_parse_gpe_proto() takes).
+- * Remote checksum offload is not: it has a GSO type of its own, which
+- * the virtio header cannot carry.
++ * RFC 7348 5: the I flag, the other bits reserved.  With any of them
++ * set this is an extension, or not VXLAN at all: vxlan_rcv() drops what
++ * it has no extension enabled for.
 + *
-+ * For a master that stays up while its lower devices change what a sender
-+ * takes it for; af_packet reads from them whether its frames start with an
-+ * Ethernet header.  A sender decides and transmits in one RCU read side
-+ * section, to @dev or to a device stacked on it.  On return the senders
-+ * that decided before the call are done, and what they left in a qdisc of
-+ * @dev or of a device above it is dropped.  The caller keeps the change
-+ * from taking effect on transmits until then.
++ * With @ext the two extensions that leave the inner packet where the
++ * header itself says are followed too, as laid out in <net/vxlan.h>:
++ * GBP (the G flag; an inner Ethernet frame as before) and GPE (the P
++ * flag and a next protocol of IPv4, IPv6 or Ethernet, version 0 and no
++ * OAM, as vxlan_parse_gpe_proto() takes).  Remote checksum offload is
++ * not: it has a GSO type of its own, which the virtio header cannot
++ * carry.
+  */
+ static inline bool virtio_net_vxlan_inner(struct sk_buff *skb,
+-					  unsigned int *off, __be16 *proto)
++					  unsigned int *off, __be16 *proto,
++					  bool ext)
+ {
+ 	const struct vxlanhdr_gpe *gpe;
+ 	const struct vxlanhdr *vxh;
+@@ -367,12 +392,12 @@ static inline bool virtio_net_vxlan_inner(struct sk_buff *skb,
+ 
+ 	if (flags == VXLAN_HF_VNI) {
+ 		*proto = htons(ETH_P_TEB);
+-	} else if (flags & VXLAN_HF_GBP &&
++	} else if (ext && flags & VXLAN_HF_GBP &&
+ 		   (flags & ~(VXLAN_HF_GBP | cpu_to_be32(VXLAN_GBP_MASK))) ==
+ 		   VXLAN_HF_VNI) {
+ 		*proto = htons(ETH_P_TEB);
+-	} else if ((flags & ~cpu_to_be32(0xff)) ==
+-		   (VXLAN_HF_VNI | VXLAN_HF_NP)) {
++	} else if (ext && (flags & ~cpu_to_be32(0xff)) ==
++			  (VXLAN_HF_VNI | VXLAN_HF_NP)) {
+ 		/* The low byte is the next protocol. */
+ 		gpe = (const void *)vxh;
+ 		*proto = tun_p_to_eth_p(gpe->next_protocol);
+@@ -407,8 +432,42 @@ static inline bool virtio_net_geneve_inner(struct sk_buff *skb,
+ }
+ 
+ /* Where does the tunnel header behind the UDP header at @th put the
+- * inner network header of a packet the sender says is a UDP tunnel (a
+- * tunnel GSO type in the virtio header)?  The port does not say what
++ * inner network header?  Only the IANA ports of VXLAN and GENEVE are
++ * known.  Returns 1 with *@off and *@proto set, 0 for another port,
++ * -EINVAL if the tunnel header is truncated or not one that is followed
++ * here.
 + */
-+void netdev_flush_senders(struct net_device *dev)
++static inline int virtio_net_udp_tnl_inner(struct sk_buff *skb,
++					   unsigned int th, unsigned int *off,
++					   __be16 *proto)
 +{
-+	struct netdev_nested_priv priv = {};
-+	int i;
++	const struct udphdr *uh;
 +
-+	ASSERT_RTNL();
++	*off = th + sizeof(*uh);
++	if (!pskb_may_pull(skb, *off))
++		return -EINVAL;
++	uh = (const void *)(skb->data + th);
 +
-+	synchronize_net();
-+	/* A frame that was dequeued just before its qdisc was reset has
-+	 * reached the next device down by the end of the wait.  One pass
-+	 * for each level of devices, @dev included, leaves it nowhere
-+	 * to be.
-+	 */
-+	for (i = dev->upper_level; i > 0; i--) {
-+		rcu_read_lock();
-+		netdev_walk_all_upper_dev_rcu(dev, __netdev_reset_qdiscs,
-+					      &priv);
-+		rcu_read_unlock();
-+		qdisc_reset_all_tx_gt(dev, 0);
-+		synchronize_net();
++	switch (ntohs(uh->dest)) {
++	case IANA_VXLAN_UDP_PORT:
++		if (!virtio_net_vxlan_inner(skb, off, proto, false))
++			return -EINVAL;
++		break;
++	case GENEVE_UDP_PORT:
++		if (!virtio_net_geneve_inner(skb, off, proto))
++			return -EINVAL;
++		break;
++	default:
++		return 0;
++	}
++
++	if (*proto == htons(ETH_P_TEB) && !virtio_net_skip_teb(skb, off, proto))
++		return -EINVAL;
++	return 1;
++}
++
++/* The same for a packet the sender says is a UDP tunnel (a tunnel GSO
++ * type in the virtio header), on any port: the port does not say what
+  * the tunnel is, the header does.  Followed are VXLAN with the
+  * extensions above, GENEVE, and bareudp, which puts the IP header right
+  * behind the UDP header.
+@@ -445,7 +504,7 @@ static inline bool virtio_net_udp_tnl_hdr_inner(struct sk_buff *skb,
+ 		return true;
+ 	}
+ 
+-	if (!virtio_net_vxlan_inner(skb, off, proto) &&
++	if (!virtio_net_vxlan_inner(skb, off, proto, true) &&
+ 	    !virtio_net_geneve_inner(skb, off, proto))
+ 		return false;
+ 	if (*proto == htons(ETH_P_TEB))
+@@ -453,11 +512,72 @@ static inline bool virtio_net_udp_tnl_hdr_inner(struct sk_buff *skb,
+ 	return *proto == htons(ETH_P_IP) || *proto == htons(ETH_P_IPV6);
+ }
+ 
++/* Where is the inner network header of an IPIP, IPv6-in-IP, GRE, or
++ * VXLAN or GENEVE (IANA port) packet whose transport header is at
++ * @th?  Each is worked out from the headers in the packet, not from
++ * anything the sender claims.
++ */
++static inline bool virtio_net_encap_inner(struct sk_buff *skb,
++					  unsigned int th, int ip_proto,
++					  unsigned int *off, __be16 *proto,
++					  unsigned int *end)
++{
++	const struct udphdr *uh;
++	const __be16 *greh;
++	unsigned int ulen;
++	__be16 flags;
++
++	*end = skb->len;
++	switch (ip_proto) {
++	case IPPROTO_IPIP:
++		*off = th;
++		*proto = htons(ETH_P_IP);
++		return true;
++	case IPPROTO_IPV6:
++		*off = th;
++		*proto = htons(ETH_P_IPV6);
++		return true;
++	case IPPROTO_GRE:
++		if (!pskb_may_pull(skb, th + 4))
++			return false;
++		greh = (const void *)(skb->data + th);
++		flags = greh[0];
++		/* As gre_parse_header(): no routing, version 0
++		 * (RFC 2784 2.1); checksum, key and sequence number
++		 * (RFC 2890) are 4 bytes each.
++		 */
++		if (flags & (GRE_VERSION | GRE_ROUTING))
++			return false;
++		*proto = greh[1];
++		*off = th + 4 + (flags & GRE_CSUM ? 4 : 0) +
++		       (flags & GRE_KEY ? 4 : 0) + (flags & GRE_SEQ ? 4 : 0);
++		if (*proto == htons(ETH_P_TEB))
++			return virtio_net_skip_teb(skb, off, proto);
++		return true;
++	case IPPROTO_UDP:
++		if (virtio_net_udp_tnl_inner(skb, th, off, proto) <= 0)
++			return false;
++		/* The length is from the frame: the datagram can end
++		 * before the frame does, and what is behind it is not
++		 * the inner packet.
++		 */
++		uh = (const void *)(skb->data + th);
++		ulen = ntohs(uh->len);
++		if (ulen < sizeof(*uh) || ulen > skb->len - th)
++			return false;
++		*end = th + ulen;
++		return true;
++	default:
++		return false;
 +	}
 +}
-+EXPORT_SYMBOL_GPL(netdev_flush_senders);
 +
- static bool __netdev_has_upper_dev(struct net_device *dev,
- 				   struct net_device *upper_dev)
+ static inline bool
+ virtio_net_csum_partial_ok(struct sk_buff *skb, bool has_eth,
+ 			   u8 hdr_gso_type)
  {
+-	int nhoff;
++	unsigned int thoff, inner, end, min_end = skb->len;
++	int nhoff, ip_proto, depth;
+ 	__be16 proto;
+ 
+ 	if (!virtio_net_l3_start(skb, has_eth, &nhoff, &proto))
+@@ -471,8 +591,42 @@ virtio_net_csum_partial_ok(struct sk_buff *skb, bool has_eth,
+ 	    !virtio_net_nsh_l3_start(skb, &nhoff, &proto))
+ 		return false;
+ 
+-	return virtio_net_csum_partial_ok_at_offset(skb, hdr_gso_type, nhoff,
+-						   proto);
++	/* The outer headers are walked once, for both cases below. */
++	if (!virtio_net_l4_start(skb, nhoff, proto, &thoff, &ip_proto))
++		return false;
++
++	if (skb_checksum_start_offset(skb) <= thoff)
++		return virtio_net_csum_partial_ok_l4(skb, hdr_gso_type, proto,
++						     thoff, ip_proto);
++
++	/* A guest without tunnel offload, but with NETIF_F_HW_CSUM, leaves
++	 * the inner checksum of IPIP, GRE or UDP tunnel packets partial:
++	 * csum_start is at the inner transport header, behind the outer
++	 * one.  That is not a mismatch, so look inside, and inside that
++	 * once more: a tunnel in a GENEVE tunnel with the GRO hint is
++	 * merged by GRO only while its inner checksum is still partial.
++	 * Not for GSO, where segmentation would need the tunnel GSO type.
++	 */
++	if ((hdr_gso_type & ~VIRTIO_NET_HDR_GSO_ECN) != VIRTIO_NET_HDR_GSO_NONE)
++		return false;
++
++	for (depth = 0; depth < VIRTIO_NET_ENCAP_MAX_DEPTH; depth++) {
++		if (!virtio_net_encap_inner(skb, thoff, ip_proto, &inner,
++					    &proto, &end) ||
++		    !virtio_net_l4_start(skb, inner, proto, &thoff, &ip_proto))
++			return false;
++		min_end = min(min_end, end);
++		if (skb_checksum_start_offset(skb) > thoff)
++			continue;
++		/* The checksum field is in the inner packet the outer
++		 * headers describe, not behind it.
++		 */
++		return virtio_net_csum_partial_ok_l4(skb, hdr_gso_type, proto,
++						     thoff, ip_proto) &&
++		       skb_checksum_start_offset(skb) + skb->csum_offset +
++		       sizeof(__sum16) <= min_end;
++	}
++	return false;
+ }
+ 
+ /*
 -- 
 2.54.0 (Apple Git-157)
 
