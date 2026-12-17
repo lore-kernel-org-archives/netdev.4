@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.29
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518478;
-	b=WC/K9OVvU+NbvtlDWbDT7am+7ShBrk4FASpbviH4tG45fj8QNm369eSTOjwxMg+qqzdz
-	 4yx2jaHhXRmDJSdW5TYesLrSMxh4TSo2J0bA6HYpJnSi1bjc1b8BbcCGYesrz8ijJhaTa
-	 GNhHDhnmK1x0EeAV06bIZhXGyFBtBrepITXEhR8TvaYYh7M38/JsWIkHc978Zd7YNk78f
-	 hTCCgmXU1b9wIWdcxmGmzvhlwRccNE9va/lROu3YkP6IU5DrgDrPydHi51Oi7NBPQYppF
-	 gMjjueeblnKhz3uaotRL6LL9xSxtBUpiP2n9+jNaL5jaGc5iN3MJPM+wWVRxL5hGWDw==
+	t=1797518487;
+	b=cCxs+M95xA50dyuQSb8Wu9UxXfUlk9P0qPT2BcFqyEj3Ohy+Ei3V6CLq7xHHokwN6Cuj
+	 4SGcLnIl9UtdxOkbvS4IAh1vqL7VkQY4PtBXJM6diCXzzxI11gzD3jVar0VR4zV2F34ay
+	 +4/yPYv/A5DpDgtgS4pJAZ55F9ooti4akM9DDjocZrOGol/UXoIEO2EI8kC9zYBTwRRmP
+	 3pO5nSNpxcZI8FtZLvVWaZXb4mSwEr2yOot/F5J7Ky4bDRQLRAS3cXwbK6cHbgQ49kCyq
+	 1C86lq3btrj9+MY7i4NPpZIYqWx0EspFiEiWk5yzqqf4xphQyIeaKHXw+JElfs6ckLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518478;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518487;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=r7BNfMYKTBfB8NkW8xFlAy57dnMqaohDewxpiFXL0Xg=;
-	b=tmBJW5LrNv1cTtR8dnoUM7tGt8fTAdke9J60Vz+cnf/SmxQkrPYSNDWPyUh9LeOXB0qd
-	 zMLWIF4m5GTmR1/b8B0KMK0J+q9eQaQa0WPPyUOBkPxxREkvypkuKngAZzRmDb0k+E1ve
-	 2HF+kEKsx/o4AzhgvOXmxdNykFswHXnkd6Yg4zGyYa2PVx+B3IN/Ga5pKjK2BRLAzfkCV
-	 K+Y7u3XE2Qbdmpo5zGRRheQYN6FRShmSlXI60P7SGpJOmgy1lLAPEnNlKw6X1VyW+XxPM
-	 KNmrGtuD/uJ1tEOLD6KaLl6+6NCKmWW+E9q3BhrCH6H8DM1fHvR3tOdrUia+1A9XfUw==
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=HEOMJ8nVHj0AoIvED7eIGiD0pQsrXCOc736p5Z7gBlQ=;
+	b=BDra23V3Y7MCdO3KdIROI32cNCbxT4j2eV10lTMLir0HWlY/GLIf5Oh4AFOCRWgupIvE
+	 zFzbZ8QqwXvQjmS9mhocxVMOB2pOZvfVgnz0DUzl8vNveBzPnlP5fwIwnhHo2nFCZgZXR
+	 UJxK2suBlq+nF6VtMQ3jNCf/E3Qp9CNMrA4CoNRfs3n0mI5g1qhB9znGioJeXiM45a5Ra
+	 TjGq7PUeeuVNLp+1cjrjGqENZsHsfcriVZwkneSw/Du+5bGMY/hm4qpNlhETR3n2rHwHL
+	 9YaCHBFhjKfYGPeuQHSDM559A3yubp9yAbrLVArryu2XI5CVUybrztF9FGiTl/e+B5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Rv3TGmwP;
-	arc=none smtp.remote-ip=185.70.43.25
-Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=b23bv664dvh2tbitn2ref76dly.protonmail2 header.b=Q99+rOtg;
+	arc=none smtp.remote-ip=109.224.244.29
+Received: from mail-24429.protonmail.ch (mail-24429.protonmail.ch [109.224.244.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C69D5606A323
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 14:41:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C69D5606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FCD8606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 14:41:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FCD8606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Rv3TGmwP
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=b23bv664dvh2tbitn2ref76dly.protonmail2 header.b=Q99+rOtg
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797518475; x=1797777675;
-	bh=r7BNfMYKTBfB8NkW8xFlAy57dnMqaohDewxpiFXL0Xg=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=Rv3TGmwPAxSStkqEGNnYQoqrdTIrKoubH61Xv4OTbjgB+vheOqfCH7i6AsMlCNkAD
-	 922oFZkNgU686bEEQ/9j5LGrpQNU5LjouVCanmpwiMCPsrMLs08QbjIh7jlHvhBMSY
-	 G6vHZUWPw8YCX35pyDqYSECg/W++BrLdbwxsxexJQZmJilwzYgYGMmd7mA3N+jcdRE
-	 M9jPZ7CzbNElJVcrLVkuj5zQD5oA5TJYP51/ohpF1K57i+kB41VM1T9GEr53DAnDBG
-	 QVmILpS6RGvm+0qhIY/Yhp408DuqujPjsv+pphairwfR/uba+ngsfsNQi7FiR8f+QS
-	 g9IABMaFrOTbA==
-Date: Thu, 17 Dec 2026 14:41:12 +0000
+	s=b23bv664dvh2tbitn2ref76dly.protonmail2; t=1797518484;
+	x=1797777684; bh=HEOMJ8nVHj0AoIvED7eIGiD0pQsrXCOc736p5Z7gBlQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Q99+rOtgTASSCdFtfKDAjsPHHF2Xu8Hb4LQkdWMrMCRPYvJK4aSYWYum6PiBYaR8H
+	 TKS2uo2R/HpBXz1LMRKd/2sAyDtcgbmW2ULBC3WwFsYr5aaAgxsiVtCNSkf8o1U78k
+	 73jM7OWJdqaJFKrDgijIWlzhm8YGFDdx9GzfxikHISGqXx7pbNZSCvDPm2k162UYKq
+	 3AoPsdhvlESjdMj8aeOtmVsIHXIBh3nGP55kB0nOU6ydudAz3WH+cdLawHqKYeMox+
+	 xwQcJYegmwNVVPDlSYzuzBBLtJHwxbruL4vBLEvOr45aAMaom1JeaLAU0mWEo+jybw
+	 w8r2EAF6tM6mA==
+Date: Thu, 17 Dec 2026 14:41:20 +0000
 To: Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>, Jacob Keller <jacob.e.keller@intel.com>
 From: faycalbaklouti <uugzozefng@proton.me>
 Cc: Alexander Lobakin <aleksander.lobakin@intel.com>, Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Yury Kylulin <yury.kylulin@intel.com>, Vinicius Costa Gomes <vinicius.gomes@intel.com>, intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org
-Subject: [RFC PATCH iwl-net 0/2] igb: fix MAC filters requested by a VF
-Message-ID: <179751846180.2053091.14346563811317698271@proton.me>
+Subject: [RFC PATCH iwl-net 1/2] igb: remove the MAC filters of a VF when the VF is reset
+Message-ID: <179751846180.2053091.6310825663826132360@proton.me>
+In-Reply-To: <179751846180.2053091.14346563811317698271@proton.me>
+References: <179751846180.2053091.14346563811317698271@proton.me>
 Feedback-ID: 238960084:user:proton
-X-Pm-Message-ID: 3c41235d5f3fcfa8f9049e7497c6b81f2932b33e
+X-Pm-Message-ID: 0ec23f39b6ffb764c312f97e751cdf66399909fa
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,117 +67,113 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-An untrusted guest can use an igb VF that it controls to take the
-receive address entry of the PF. The PF on the host then stops
-receiving frames for its own MAC address. The guest needs no privilege
-on the host. It needs a trusted VF or one whose MAC the host hasn't
-set, and igb creates VFs with no MAC set and with trust off. The guest
-asks the PF for an extra MAC filter with the address of the PF, and
-the PF moves its own entry to the pool of the VF. A guest can take the
-entry of an extra MAC filter of another VF the same way. The MAC
-addresses of the VFs themselves have entries that these requests don't
-touch.
+A VF can ask the PF for extra unicast MAC filters. When the VF is reset,
+the PF resets the VLAN and multicast filters of the VF but keeps its
+extra unicast filters. They stay in the receive address registers while
+the VF is down, after its driver is unbound and after a function level
+reset. They also keep their slots in the list that all VFs share. When
+another driver binds the VF, possibly in another guest, it receives
+frames for addresses it never asked for.
 
-The PF also keeps the filters of a VF when the VF is reset. So the next
-guest that gets the VF receives the frames meant for the previous
-guest's filters, and the PF still gets none for its own address.
+Remove the filters in igb_vf_reset(), as ixgbe_vf_reset_event() does.
+igbvf adds its filters again each time it comes up, as it does for its
+multicast addresses.
 
-AI agents found both bugs, wrote the patches, the test scripts and this
-text, and ran the tests. Models of other families reviewed the patches
-and the text. No person has reviewed or tested this series. An AI agent
-can't certify the DCO, so the patches have no Signed-off-by, and the
-series is an RFC. Please review it, and take it over under your own
-name if it looks right.
+The PF rejects filter requests from an untrusted VF whose MAC the host
+has set. Such a VF can still hold filters that it added while it was
+trusted, or before the host set its MAC. It now loses them at its next
+reset and can't add them again.
 
-Assisted-by: Claude Fable 5.2 (finding, patches, test scripts, test runs)
-Assisted-by: Claude Opus 5.5 (verification, text, test runs, rebase)
-Assisted-by: Gemini 4 Neon (finding, review of patches and text)
-Assisted-by: GPT 6.3 Astra (verification, review of patches and text)
-Assisted-by: Gemini 4 Carbon (review of patches and text)
+An AI code review found this. AI tools wrote this patch, the test
+scripts and this message, and ran the tests. The tests confirmed the
+bug on an unmodified kernel, without error injection, on the 82576 that
+QEMU 8.2.2 emulates (-device igb). A filter that a VF had added stayed
+in the receive address registers after the VF went down, after unbind
+and after an FLR. With the VF passed through to a KVM guest, the next
+guest given the same VF got the frames meant for the previous guest's
+filters. With this patch the filters were gone in each case, and a VF
+that went down and up had its filters again. No kernel selftest was
+run, because none covers igb SR-IOV. Not tested on real hardware.
 
-Patch 1 removes the filters of a VF when the VF is reset, as ixgbe
-does. Patch 2 lets a filter reuse the entry of another queue only when
-a steering filter is involved. The PF and each VF then get their own
-entry for a shared address, as before v4.18.
+Fixes: 4827cc37796a ("igb/igbvf: Add VF MAC filter request capabilities")
+---
+AI agents wrote this patch, its message and the test scripts, and ran
+the tests. Models of other families reviewed the patch and the message.
+No person has reviewed or tested it. An AI agent can't certify the DCO,
+so there is no Signed-off-by. Please review the patch, and take it over
+under your own name if it looks right.
 
-The tests ran on the 82576 that QEMU 8.2.2 emulates (-device igb), with
-kernels built from net-queue dev-queue 41ffdc2844dc of 14 Dec. That
-branch has been rebased since. On its head, 78bbcc7d51cb, git am
-applies both patches unchanged. The igb driver there differs from the
-tested one only in its AF_XDP zero-copy code, by one memcpy() length.
-VF0 went to a KVM guest through vfio-pci, and the guest drove it with
-igbvf. A second NIC on the same wire sent three frames for each check.
-
-                                                       before  after
-  while the guest holds a filter for the PF address
-    the PF gets frames for its own address              0/3     3/3
-    the guest gets frames for the PF address            3/3     3/3
-  after the guest is gone, the next guest gets VF0
-    the PF gets frames for its own address              0/3     3/3
-    the next guest gets frames for each old filter      3/3     0/3
-
-On the emulated 82576 a frame goes to every pool that has an entry for
-its address, so with the series the guest still gets the frames for the
-PF address.
-
-A second run drove the PF and both VFs from one kernel and covered more
-cases, including a filter of the other VF, a PF macvlan and a full
-table. All 17 checks for the fixes failed before the series and passed
-with it. All 25 regression checks passed on every kernel. The PF has
-rejected the request of igbvf to clear its filters since commit
-584af82154f5 ("igb: Fix removal of unicast MAC filters of VFs"),
-because the request carries a zero address. That bug is outside
-these fixes, so five checks on the results page fail on every kernel.
-
-On the new head the igb directory builds with W=3D1 and no warnings,
-before and after the series, under allmodconfig and with SR-IOV support
-off. checkpatch.pl in strict mode reports only the missing
-Signed-off-by. Results, test scripts and build logs:
-https://github.com/faycalbaklouti/qubes-os-security-lab/blob/f3a27e56da4a21=
-5d006dba3a2c5e5b97c46a8733/proofs/linux__igb__vf-mac-filter-requests/README=
-.md
-
-Not tested: real 82576 or I350 hardware, and i210, which QEMU doesn't
-emulate.
-
-Three questions:
-
- - What do the 82576 and I350 do with a frame that matches two receive
-   address entries? After patch 2 a VF gets an entry of its own for an
-   address that another pool uses, as before v4.18. The emulated 82576
-   delivers such a frame to both pools.
- - Should igb also reject duplicate addresses across pools? Patch 2
-   doesn't. Rejecting them would fail the filter requests of the second
-   VF in a bond that gives every VF the same unicast list, and a VF can
-   take the address as its own MAC anyway.
- - Should an untrusted VF lose its filters at its next reset when the
-   host has set its MAC? With patch 1 it does, as on ixgbe, and it
-   can't add them again. Such a VF can only hold filters from before
-   the host set its MAC, or from a time when it was trusted.
-
-The finding and a reproducer with its logs have been public on GitHub
-since 15 Dec:
-https://github.com/faycalbaklouti/qubes-os-security-lab/blob/12a51e0859991b=
-4e0ad50968e59020bcb752164a/advisories/02-outside-threat-model-worth-fixing/=
-69-LOW-OPTIN-linux-igb-vf-mac-filter-takeover-and-reset-leak.md
-https://github.com/faycalbaklouti/qubes-os-security-lab/tree/12a51e0859991b=
-4e0ad50968e59020bcb752164a/proofs/linux__igb__vf-mac-filter-takeover-and-re=
-set-leak
-
-The bugs date from v4.12 and v4.18. Please consider both fixes for
-stable once they are merged.
-
+Models used: patch, test scripts and test runs by Claude Fable 5.2.
+Models used: message, test runs and rebase by Claude Opus 5.5.
+Models used: review by GPT 6.3 Astra, Gemini 4 Neon and Gemini 4 Carbon.
 Written with AI assistance.
 
-faycalbaklouti (2):
-  igb: remove the MAC filters of a VF when the VF is reset
-  igb: do not move a MAC filter to another pool
+ drivers/net/ethernet/intel/igb/igb_main.c | 25 ++++++++++++++++-------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
 
- drivers/net/ethernet/intel/igb/igb_main.c | 37 +++++++++++++++++------
- 1 file changed, 27 insertions(+), 10 deletions(-)
-
-
-base-commit: 78bbcc7d51cb6e043c739bc2402188dac8ed34e1
+diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethern=
+et/intel/igb/igb_main.c
+index 4ad11a038367..a122a6d3e1ab 100644
+--- a/drivers/net/ethernet/intel/igb/igb_main.c
++++ b/drivers/net/ethernet/intel/igb/igb_main.c
+@@ -155,6 +155,7 @@ static void igb_set_default_mac_filter(struct igb_adapt=
+er *);
+ static int igb_uc_sync(struct net_device *, const unsigned char *);
+ static int igb_uc_unsync(struct net_device *, const unsigned char *);
+ static void igb_restore_vf_multicasts(struct igb_adapter *adapter);
++static void igb_clear_vf_mac_filters(struct igb_adapter *adapter, int vf);
+ static int igb_ndo_set_vf_mac(struct net_device *netdev, int vf, u8 *mac);
+ static int igb_ndo_set_vf_vlan(struct net_device *netdev,
+ =09=09=09       int vf, u16 vlan, u8 qos, __be16 vlan_proto);
+@@ -7797,6 +7798,9 @@ static inline void igb_vf_reset(struct igb_adapter *a=
+dapter, u32 vf)
+ =09/* reset multicast table array for vf */
+ =09adapter->vf_data[vf].num_vf_mc_hashes =3D 0;
+=20
++=09/* remove the MAC filters the vf asked for */
++=09igb_clear_vf_mac_filters(adapter, vf);
++
+ =09/* Flush and reset the mta with the new values */
+ =09igb_set_rx_mode(adapter->netdev);
+ }
+@@ -8057,6 +8061,19 @@ static int igb_uc_unsync(struct net_device *netdev, =
+const unsigned char *addr)
+ =09return 0;
+ }
+=20
++static void igb_clear_vf_mac_filters(struct igb_adapter *adapter, int vf)
++{
++=09struct vf_mac_filter *entry;
++
++=09list_for_each_entry(entry, &adapter->vf_macs.l, l) {
++=09=09if (entry->vf =3D=3D vf) {
++=09=09=09entry->vf =3D -1;
++=09=09=09entry->free =3D true;
++=09=09=09igb_del_mac_filter(adapter, entry->vf_mac, vf);
++=09=09}
++=09}
++}
++
+ static int igb_set_vf_mac_filter(struct igb_adapter *adapter, const int vf=
+,
+ =09=09=09=09 const u32 info, const u8 *addr)
+ {
+@@ -8083,13 +8100,7 @@ static int igb_set_vf_mac_filter(struct igb_adapter =
+*adapter, const int vf,
+ =09switch (info) {
+ =09case E1000_VF_MAC_FILTER_CLR:
+ =09=09/* remove all unicast MAC filters related to the current VF */
+-=09=09list_for_each_entry(entry, &adapter->vf_macs.l, l) {
+-=09=09=09if (entry->vf =3D=3D vf) {
+-=09=09=09=09entry->vf =3D -1;
+-=09=09=09=09entry->free =3D true;
+-=09=09=09=09igb_del_mac_filter(adapter, entry->vf_mac, vf);
+-=09=09=09}
+-=09=09}
++=09=09igb_clear_vf_mac_filters(adapter, vf);
+ =09=09break;
+ =09case E1000_VF_MAC_FILTER_ADD:
+ =09=09/* try to find empty slot in the list */
 --=20
 2.43.0
 
