@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.183
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797469694;
-	b=AL1zD/UEqPANl5EZilIwt1dx1msOdMu1mS9Hz3Icok+ZhVxoLLxoX2t+LJpKfJEX+mfC
-	 R3jFkhH+pGFYZv3fN5R2A862Vt49DfV8/V4bTXJnc7b+4Wz2BbXtw/Qq05mU4SlIJeSIV
-	 J8vi1BypXcXIjEgl66AyckYJvVqobUhdvosK6sydXdUIQC4GPJn4cHrms4VrQEwmZj3NB
-	 lXJKJXc0wr5DYa4+KHWdHE9nmsTLs81zD5w6VKyihFQmSbb3M1YnKPHJR+2sWAz2EcMDc
-	 r/0FhToze8XzCqO8ybhPewZV0NzVHoXB9mOJ7EdRg8mfQlYGfIdTdLtMopNWyvRvyqw==
+	t=1797469801;
+	b=QOG4vcCNTBfr+3/mHf7Oj72LoU5PQBKpDWKpWURZS+rC2aNXkAdLNsJeJOs0gwNe20+5
+	 zrnBnjeYG7iVv62TGbiumDJc1gOmUYSTZ7XYMdWq42I+XAfmCPOEU5FaLAulLEAb3H4Me
+	 yxtzV08oFob4sCas1BkBQc17+sKoPOE+J609atH1vT3VnsCJibWZ4BkeGQlaVr+o2+kd/
+	 +huHMzeBGFJZ6V0Y6p5XeU3ptuR1Q4K4RjO6sXtNUGrnFh0o78cY8NplWcT+DznLcADRR
+	 wd3cH4GARCXlzVgrQMuHgfiajch6owktQ39YvN2e+reA0dE6F87Ta/2KOHdm+gL817w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797469694;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
-	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
-	 X-Virus-Status;
-	bh=oSy+VJqySzKQccf4+VbmySozCRf8tcDm5gCFp8B4jS4=;
-	b=gcwFF4X4M+KVraoRJnDZ1x7dh1P1eydHcLBlsC4+pQ8c+BKTzaykBlMMJDDnXfNQ2LZd
-	 1rv2QZO5l4RMZqskAwQPkW4o0vL7TjtE5cW9j01DrD7bViFUOKANMyS4v7XRbQOUARviO
-	 Sbc4ZGZaLBZ3eXK8BMLqaamgXPPVgMGUWsDoGcLG6uzBkeL6AHIu+R7itodgVEGkV8q7F
-	 x/erKpesdQhrkgthcuKosb4QU0X6fe0OdBNlmqSxftDteBCwa4DnxcxlHhBsSZuXqK7+k
-	 ULS9sJyqWKRt52iICm8lnkPL7jMq49+0RWIjl8LJpMelXVDR7ciGBhmax6oB4ImIEIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797469801;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=h5EI6+wjyEQtXw1cio9z3Xh3+WOGoKKZZoFMloM5hP8=;
+	b=a5vwwlYCyjqvcqmQvkm0TQkx+jUlfmKBv8ZpXzF4IeQ4C9WCqeryjwJArfztOrkFd8b+
+	 zazLgpaebuPU0D3uW3txoamyVUCNjW4X3Z5QcwCbGpvTJnTYmmnGsCovOVkViAv2yOJx6
+	 rHhRHQY1KpHopAayHfBBJi1akW8hvg1H/ZLAVxq0TI/aVw3i3pF/ezEOPtzgQJ+etzs1s
+	 8tERMJB8kKOfQI989WIpRaJVg5FBgx9QpPluimTgnvCOVyoFBwOH4Jsl7aP+B13yA09Kz
+	 FffgiX0A/1b7j5X0SCCcx9jflb0U5CNa06Uoc5NfnuA/stzssmf9MiUFJE/mwDBcJjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniroma2.it;
-	spf=pass smtp.mailfrom=uniroma2.it;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=eL+26aLx;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=TARpqDjV;
-	arc=none smtp.remote-ip=160.80.4.32
-Received: from smtp.uniroma2.it (smtp.uniroma2.it [160.80.4.32])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 345AD606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 01:08:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 345AD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BlG9hwKW;
+	arc=none smtp.remote-ip=95.215.58.183
+Received: from mta1.migadu.com (out-183.mta1.migadu.com [95.215.58.183])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCC61606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 01:10:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCC61606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=eL+26aLx;
-	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=TARpqDjV
-Received: from smtpauth-2019-1.uniroma2.it (smtpauth-2019-1.uniroma2.it [160.80.5.46])
-	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6BH17g56001809;
-	Thu, 17 Dec 2026 02:07:47 +0100
-Received: from lubuntu-18.04 (unknown [160.80.103.126])
-	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id 7AEDF120542;
-	Thu, 17 Dec 2026 02:07:37 +0100 (CET)
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
-	s=ed201904; t=1797469658; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=oSy+VJqySzKQccf4+VbmySozCRf8tcDm5gCFp8B4jS4=;
-	b=eL+26aLxhwfe25Of6LKaVc0Gxpy7M3oCnhaCBhsqrKoGmUegfMKUpoGw75Tya05LQMvxjp
-	bTSFHyOCfc2j/RAA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
-	t=1797469658; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=oSy+VJqySzKQccf4+VbmySozCRf8tcDm5gCFp8B4jS4=;
-	b=TARpqDjV25BLlXmMjd8FtP6JB9aEAmXOJGLSQvpwD8rAJwr31loTTvRJJJlcyNyIw+Tkuw
-	70K1u4PRtHpQBVXYCRb5dZ9Zb8F4vJS1dx0okIXARFVeT/rLEzPhlcwM/Y7cQ/2jelKrk2
-	D8QpzJFVwzrkHiJNuPZ8/A4mn376MSp6dvCdVmO057wzNrjDoblSC+SpHXmH9xR2X1NW2D
-	kjOH/GU0m47MmLJeZEzO/BvGVWwmaOwckUwyJGINt5a05hM8Erx1CGvNYDUODgu5qwSJxO
-	bb/udWFjXH0/HXCpgti+oeEN47uxKgV/G81RVwgmCnigZyke3+V+m9qt6k+9ug==
-Date: Thu, 17 Dec 2026 02:07:37 +0100
-From: Andrea Mayer <andrea.mayer@uniroma2.it>
-To: Yunzhi Ke <1578597627@qq.com>
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
-        Stefano
- Salsano <stefano.salsano@uniroma2.it>,
-        Andrea Mayer
- <andrea.mayer@uniroma2.it>
-Subject: Re: [PATCH net 0/2] ipv6: sr: fix RFC 8754 receiver validation for
- SRH HMAC
-Message-Id: <20261217020737.40f92a980d7d9ce1cef1e600@uniroma2.it>
-In-Reply-To: <tencent_7B028D9CEC2D1C8B9C2602669A010947F808@qq.com>
-References: <tencent_7B028D9CEC2D1C8B9C2602669A010947F808@qq.com>
-X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BlG9hwKW
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=XpElgxke+wHy/t2VeG95q7SE9w3YvkEpfBTAHlKL0/c=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797469799; v=1; x=1798074599;
+ b=BlG9hwKWQ21rgBlS4rL4oARAc3hM0orZHNjlwuyRrL90IG0+QZqUIe7Vbjh5//wxZLk3nVJe
+ uoYVBqMrlzoH83RQKuaLv8DJSJpAMuqR5qbc7uHseh0ovnO7EFRfWvmKN9MWAwZmlTgka7ZjbFw
+ sUwVo45OpAqjxf8QWZBDtz7I=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id a1e1f208b394d4ce;
+	Thu, 17 Dec 2026 01:09:58 +0000
+X-Mizu-Trace-ID: a1e1f208b394d4ce
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 17 Dec 2026 09:09:49 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: phil@nwl.cc
+Cc: Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
+Subject: Re: [net-next PATCH] vlan: netlink: Reject unsupported NIC changes
+Message-ID: <ayM2XU7jYJ0UUOqT@fedora>
+References: <20261215163139.3625340-1-phil@nwl.cc>
+ <ayIqbJKBo746Op4s@fedora>
+ <ayKLTMqBeM9aXR6E@tia.vnet>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,35 +63,77 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
-X-Virus-Status: Clean
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayKLTMqBeM9aXR6E@tia.vnet>
 
-On Mon, 14 Dec 2026 17:11:52 +0800, Yunzhi Ke wrote:
-> RFC 8754 requires two receiver-side checks for HMAC-protected SRv6 packets
-> that Linux does not enforce: the Last Entry / Segments Left bounds
-> (section 4.3.1.1, S09-S11) and the current-segment destination address
-> check (section 2.1.2.1).  As a result, one valid HMAC-signed SRH can be
-> replayed with a modified destination address, Segments Left and TLV-area
-> bytes; the kernel then forwards the packet to an attacker-chosen address,
-> or decapsulates an attacker inner packet through a seg6local
-> decapsulation SID.
->
-> Patch 1 adds the S09-S11 checks to ipv6_srh_rcv().  Patch 2 adds the
-> destination address check to seg6_hmac_validate_skb().  Linux's HMAC text
-> does not cover the HMAC TLV D/RESERVED bits, so the D bit is not
-> authenticated; patch 2 therefore rejects reduced-SRH HMAC packets
-> (Segments Left > Last Entry) rather than trusting the D bit.  Details are
-> in the individual commit messages.
->
-> Tested by building v7.4-rc7 with the patches: the reproducer's attack
-> cases are rejected, the SRv6 selftests pass, and sparse is clean.
+On Wed, Dec 16, 2026 at 01:59:56PM +0100, phil@nwl.cc wrote:
+> Hi Hangbin,
+> 
+> On Wed, Dec 16, 2026 at 02:06:36PM +0800, Hangbin Liu wrote:
+> > On Tue, Dec 15, 2026 at 05:31:39PM +0100, Phil Sutter wrote:
+> > > The driver's changelink RTNL callback simply ignored attributes it
+> > > wasn't interested in, returning 0 even if no other action happened.
+> > > 
+> > > Return EOPNOTSUPP if unhandled attributes are present and their value
+> > > differs from the old one.
+> > > 
+> > > Signed-off-by: Phil Sutter <phil@nwl.cc>
+> > > ---
+> > >  net/8021q/vlan_netlink.c | 21 +++++++++++++++++++--
+> > >  1 file changed, 19 insertions(+), 2 deletions(-)
+> > > 
+> > > diff --git a/net/8021q/vlan_netlink.c b/net/8021q/vlan_netlink.c
+> > > index 8c0c33cff453..5dd5081c88d0 100644
+> > > --- a/net/8021q/vlan_netlink.c
+> > > +++ b/net/8021q/vlan_netlink.c
+> > > @@ -101,7 +101,7 @@ static int vlan_validate(struct nlattr *tb[], struct nlattr *data[],
+> > >  	return 0;
+> > >  }
+> > >  
+> > > -static int vlan_changelink(struct net_device *dev, struct nlattr *tb[],
+> > > +static int __vlan_changelink(struct net_device *dev, struct nlattr *tb[],
+> > >  			   struct nlattr *data[],
+> > >  			   struct netlink_ext_ack *extack)
+> > >  {
+> > > @@ -135,6 +135,23 @@ static int vlan_changelink(struct net_device *dev, struct nlattr *tb[],
+> > >  	return 0;
+> > >  }
+> > >  
+> > > +static int vlan_changelink(struct net_device *dev, struct nlattr *tb[],
+> > > +			   struct nlattr *data[],
+> > > +			   struct netlink_ext_ack *extack)
+> > > +{
+> > > +	struct vlan_dev_priv *vlan = vlan_dev_priv(dev);
+> > > +
+> > > +	if (data[IFLA_VLAN_ID] &&
+> > > +	    nla_get_u16(data[IFLA_VLAN_ID]) != vlan->vlan_id)
+> > > +		return -EOPNOTSUPP;
+> > > +
+> > > +	if (data[IFLA_VLAN_PROTOCOL] &&
+> > > +	    nla_get_be16(data[IFLA_VLAN_PROTOCOL]) != vlan->vlan_proto)
+> > > +		return -EOPNOTSUPP;
+> > 
+> > Maybe -EINVAL for invalid vlan id and proto?
+> 
+> The provided values may be entirely valid, the driver just doesn't
+> support changing them. So I find EOPNOTSUPP more appropriate, aside from
+> the fact that excessive use of EINVAL led to extack introduction in the
+> first place.
 
-The series has some delicate points on the SRH HMAC receiver
-validation, so I need more time to review it. I will follow up with
-detailed comments.
+OK, make sense to me.
 
-Thanks,
-Andrea
+> 
+> > The extack also could be updated.
+> 
+> That's right, though IMO there's not much more to communicate to user
+> space other than "operation not supported". OK, it may allow users to
+> distinguish between accidental change of VID vs. protocol, I'll send a
+> v2.
+
+Yes, a reminder that changing the VID or protocol is unsupported would let
+users understand what is failing.
+
+Thanks
+Hangbin
