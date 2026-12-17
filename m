@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797528256;
-	b=DoumnGkAWrxddEidwab+4XgdGwi6wBwDi43s+vSiSf93eRPg57a9kS9nt89314BJQR6K
-	 V0kQOZxAJtGhMpp+biVpCjG7SkbqHM6p6tFUq9TGZ2n0SO+t4JsfWFlIp5VSCQW8nLpFZ
-	 b5iKefKagleQvjBNgRN4zCDV/9/ECJsdk8CTI6Jfd5HRmnXWsNqUkvbZ7iTjCxCPyb1+/
-	 qaOiHXAyGxzS7aAtVRdnbEUfi32hSLONnkUdFcbtPNSPmwWCKcwfxWy6oJuGiVmSQYorj
-	 pHR8morHZoBymlXjiRh9MrTosjorP5ah9c6kinjF4aCT/MP4zVGmqHyoZ/K7rZJM7IQ==
+	t=1797528423;
+	b=Qc6ZLbQj4hpnenHKML4AGWw5KkxsmetCvC438U8Sj+G0qCay9k70fiSIKgtuQmpf0AOW
+	 X28HwkABbjCt9c0FDO7hinIZhxIwsRWNHcuRvMmPQHPtbncym2Sf0mD+JRWT/BRDmEKE/
+	 g6t+qz1a6hSbw4UOmn1rasRH0Jw/Nswn9KhgQ/m9Un94bEQh5A20kqRNEhFLG+NGaNxHS
+	 yye3E4sIPRlhL0oGzR0j//1UGJEyPAj/gblC7nrrq8sBhBoC/Ts9LouOfM8Ydsz3lhHcU
+	 xYMle2oB68sy/jnKk4Zf8fNKHqPmLOltQrsC7VHPfOERwNCCgc1xNkUY0QLg65XMLyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528256;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528423;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=AtXBQRL+pLzV4c1zy3tJ37M8yVkm+nXGWzAokHNjGQE=;
-	b=Jimmx9Igo73gh2ycjLA/Zixu+nsQ1CJehe2itk8PytKG14bU9ufLvCm2z0ZXwioJi9Ap
-	 n1AB83QMVB1KX5FB1e2rAACLBxXTp+CSk9lZAU0rORmgNAeowMoOtbpCZFYeXdpaZTvfR
-	 0fGSxRsti3CK2RjgzOUluwuKnMk8N2w20tm+3CAleZst+Ydx+y7EW7q71nF9adWa+uXCe
-	 6PsL1JmeDNnqMauPrE3FJW1JzUOYftnCWodA4tOmimKTsHzhuvS7cSjobhgfnaaj4gC9F
-	 Uip4Y+MiIGWxF51ev351GOh0hIry2GAahUeoXy5KmKv7CFpIaGFXPfeb8pDbhtV66HA==
+	bh=XgmxPCOzewGpT7ItDm3RKM7ahYpwaTpe89KRsUZ3CvA=;
+	b=ZhLT/eojANzTwpxlM62i4uISk6qv0aKZX6dY4VDgIjUAxBouu4QAVtjZ/X72uem1J9EF
+	 VkPazfN3lV+R0kvpfBZJ6QF8Qgt0iZ/jpCPPWnNlUQz07KMm0Enhol2RFd/qh0beQiQvY
+	 JDcyWLCHu7DaMqzbPonFlJPJnozvRXpcwPmZ2jxl8+aHssZpldYHIkyjKRcfIrivgTNTO
+	 inXbf18+j7aIDbDe8Z4YlqyF+pwIV3ri8JIW1Sb+zGldkhTxvqMruzgY1uuvcxRSLn36/
+	 bggNIyQYK5oNMq1cGjV5n7xhcyQCsAmHk5gXwK4R9cvUHK5aI1P66cuQRCV7o8dKaJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=9elements.com;
-	spf=pass smtp.mailfrom=9elements.com;
-	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=YfKPMAhZ;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qInL4GKv;
+	arc=none smtp.remote-ip=209.85.222.179
+Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90DDE606A68B
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:24:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90DDE606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6628606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:27:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6628606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=YfKPMAhZ
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so9440615e9.2
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:24:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qInL4GKv
+Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-94b098d8ce5so66099485a.3
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:27:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=9elements.com; s=google; t=1797528254; x=1798133054; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AtXBQRL+pLzV4c1zy3tJ37M8yVkm+nXGWzAokHNjGQE=;
-        b=YfKPMAhZSh5j/2e7QkTYi0cl/s9bgClUG0K5xKKNY1Sq1eV/rh+sNW1qOCeoB4w+NM
-         /wPo+rj/N79+6rnTpSdL1/oujUN1xrM2nAbrM4mxTOi1eHZnGXYcepZR81PQ0QqIwl/d
-         qXnUfpRmG8lZNlbUKhFnvF4fCwXjynoVYnOte68zTLvb7cArzl+f+oeR8OIMZT6eeLnY
-         TFPizLPdymOltoPxqr1mjBFAJCRjNeQvTmes+fEWh0opaoXND0BDbVH6TEhupVFHcvEK
-         L7iQEsNTQWYtu+q6A/C7bqNH+RYOrKbG1cgmGk2uiealz7A3IYvSQUPLnMWJr+gbl/+5
-         3clw==
+        d=gmail.com; s=20260707; t=1797528422; x=1798133222; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=XgmxPCOzewGpT7ItDm3RKM7ahYpwaTpe89KRsUZ3CvA=;
+        b=qInL4GKvXqZxxVU0rQ+nqTgPjRsAE5zIYWP19dvA5l3DDdb3wfrlHaNh1C2BugzcEa
+         Tq1tkWKEOWEUhcdBy3yi6YuJa3/exCb+ijja3cFDmKunSJYE/zr8BEKniVYQ+ACO4258
+         oNxjdCGXSq5mh2k2jgPHgHV9q2dK7R56EMjjqKLDLW6jD50h8QnTL1+L5iYlujbCQcvi
+         GptrEbhyrLy7xdqWG9O4rya85RFOTVu3+9NBnwki5gNk/tstETdgBKlKoi8N2j6MlQKV
+         JcaW8wZ2+Iam3En2+LOln22sKysQDY2hiGE98rCxPrB622My1oSUsz9xNXu0hTPb9kQ5
+         P0Wg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797528254; x=1798133054;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AtXBQRL+pLzV4c1zy3tJ37M8yVkm+nXGWzAokHNjGQE=;
-        b=uPVWojOYGyJ8uo7vvBmVMgsjdjUYruihR0cqhHmj4z2heRPTegUgiN+oUq61p0EzZ9
-         zLrOq5S5/uXBFbvH0VLSyfLYdwAGBTMP6+uMfcF0JVnjk8VuzKqyitVvyb03ZD/fPl5a
-         sM/sQamS1gNbC1rtnFk9+q9ef+L5qkf413XnkEcPM0mwteAZW2E6t30kpGVLJuDnKETO
-         Ks30N3V8dch8vV6/fRNl6wbHag/Jdh3BTI/Mr8dlJFTkRnuY64jBzPlFuSR/vbKhao8q
-         Uzk4Ektyn/9tA4q8lm2Rx13XJJzvBkhKomwZdxPIOfYQSD3kCJVIQT6ueJLnpOqZCPCd
-         z2ng==
-X-Forwarded-Encrypted: i=1; AL+hErFRzOnH0WqUeo6gczJ8J9QvEUHEpr0ZbY/CfaHdmQRO8afKJNq/iO7+A5rXwQQ1LQajr/35V24=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGpf351VbmXInGmKqncaqGXxXrMxIcwEdSmWcEKDqgDLTWELut
-	UjCHa+R/Y2lgxDVsGwpA/CqrAJYRYkCFdm2XJSkDrAhwJGZJF9VCXtoJPpQNBKgMdg==
-X-Gm-Gg: AZFdTZf0bbCKSlL2NKhEuwHJuBQFaTBpZh5qzY5xfffYA29/xHGqGIsZ1m4UfT7Htyw
-	Dn1SAj5boysQpbpOKGvtB0Gj46UJrV78j5LzwywF7IM/mrfNaXcR6pW++6ZidG7FE6IxiOMJMQf
-	d8Nii7qinNg3VDegxFKpCDLUct2ilyvQ7EeZfvcCKhip+4UhvgbWHq/k0IPXL29mt8O5gd3bfn3
-	MvvGi1ezBH5OMNp3iZInt6oo+INzkEK3wbExq371ao1iWqdME4W7yffaEzySPQYqn2YbEoHmAzQ
-	96bkkUfBxKTAsMgmBi6yj7jaaX4iYxZyGoynPnCwzzIUs4meJ+s/kolzhFPAABFsVqDXkJBqwvs
-	e1jB5KZUMp6MOUw3dQI/d57UEVvfMeHAsu+7DmTrLCi/0z1tb0+xJI4JUFUHHeM0fmTgU4NFcTn
-	T6klKtHBLHDLKHEJJB56gCrNYtzIE3H2b3s27dsTiZClNPNJZxZdYanrFqG2P93I4YYo4FWlV9A
-	5LI5GwHQqK8vgtsMbXb8P3UKl0EQtZ6XU6BtK3BPZnu0RIbUjFx/ot5CeaIYjc1fs8ByN2Mijoz
-	lMPTs2fJB9ULMafl3trhZVMizm2HpQOu1I/Jb77sfLtA5Y7YahwErROi/Ecn
-X-Received: by 2002:a05:600c:4ed1:b0:4bc:309e:7353 with SMTP id 5b1f17b1804b1-4bd9e0a5cddmr48378975e9.8.1797528253965;
-        Thu, 17 Dec 2026 09:24:13 -0800 (PST)
-Received: from [127.0.0.2] ([151.241.171.103])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3712e39sm3531625e9.5.2026.12.17.09.24.12
+        d=1e100.net; s=20260707; t=1797528422; x=1798133222;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=XgmxPCOzewGpT7ItDm3RKM7ahYpwaTpe89KRsUZ3CvA=;
+        b=hvwL3C93e+ncm746C9VwTN9gR9aDCaM8I1w+qBfYL3Hi5saY/w5wXCZUtxRaIec4/h
+         cKaHEocoGnlkzhK06aQFRiIqb+XRveTfqSWSD3rOt0QfCPpVBk+r8gE2HXhz0hTh1yP1
+         Uop9Dlka00R4WzYt71UUojVXZnaf867jH866Io/G8n+alq1eMvSeAxYZIxWdkcd2RCWd
+         9//oLVgt9Yt4WHLYANSazI4n+o65cnQKUzDUxuaSBwGtUzUba1Ao86moiztgzthAjTIK
+         ZmDm0922UvtlUVg/ADxWmVlPMYiDM9b1U2jmkyyK3i6hAuKhTUUy+tWsUNXbFiCLE6Tj
+         2MXA==
+X-Forwarded-Encrypted: i=1; AL+hErEFaU60xigLvnQ4kulgKiDnWlHlVb7T/zIzpMUOZaWU71RG+r55tsDoUCdDIqXoWsmDxDjr1mw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9550Har6JSUa8ztIkYEFmDtFa8NECc+Aun9VT9AsT9JzVDqCQ
+	Bf+uYUmv6mHlhCqv2vl7fCdMYNEnDRTsVx8NtPI+hN6wT2SIRDAqSDXs
+X-Gm-Gg: AZFdTZdAInj421KhCsUkaNa3pH/YzdSF7bZuNKKwbiGW4ZWjVsha9MF5H3pXZmHC8Rv
+	sY2icBlKvA3yQWXsiqHL1w6KWgfm8/WExXwWB8hC+zlh7T6NIBxQa/9ej6StEJldIC9PVVvMSII
+	xhTSRimyp8h8vyxUZqCFITP4CYdEH7gNnyoxhTRsQfTyympbKa7fOzzn/hlzzDyptRDs1/BaHq9
+	5xJDuvcTsiUKZkFnWeTzHUge6OO8nf83kUG49T4C49zLedbiZ7FoAe20eJFFsGZaWO5/ml7rpuy
+	Ag301Q/1QKlkmwGjS0XEbILY8WjRU18HVX1P1x9jcLIpuRxruuDdJZ1MUmglsdeKeWNlueEVfTr
+	XkGauYB5K5WUWeACzLLQ5ch8CCpWJ3Rvl33j5c6zeCR7fmasmQyors5fIYtLCS1WTq6WvI0jbhn
+	jDKLwstFf+YMolvRnph8Ehbsafdjyy25s+qww5KE9S0F6BDsCUi+SZaLHrvg6MHutjerhYsCBU3
+	QtYxzWsacRwOAnlTXk0QRdCk+DPo+KSvWFHHIOLiZQUN7GcIhRJQptflFoPBXlKcl9NMyK3MJQE
+	tBoVutPHV9r4RoyHE1UEfLURAjSkLl3N2xyC8fCxAw==
+X-Received: by 2002:a05:620a:2ad8:b0:94d:b3e2:e312 with SMTP id af79cd13be357-94f123e2c8amr365794085a.60.1797528421628;
+        Thu, 17 Dec 2026 09:27:01 -0800 (PST)
+Received: from localhost ([2a03:2880:30ff:45::])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3aa7f5f8sm457372785a.1.2026.12.17.09.27.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:24:13 -0800 (PST)
-From: Michal Gorlas <michal.gorlas@9elements.com>
-Date: Thu, 17 Dec 2026 18:23:41 +0100
-Subject: [PATCH net-next v4 6/6] MAINTAINERS: Add HPE GXP UMAC entry
+        Thu, 17 Dec 2026 09:27:01 -0800 (PST)
+From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
+Subject: [PATCH bpf-next v2 0/6] bpf: tcp: Prefetch sk storage before TCP
+ transmit
+Date: Thu, 17 Dec 2026 09:26:43 -0800
+Message-Id: <20261217-sk_storage_prefetch-v2-0-20d342ea2f4f@meta.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,68 +95,166 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-umac-v4-6-5b09ed224277@9elements.com>
-References: <20261217-umac-v4-0-5b09ed224277@9elements.com>
-In-Reply-To: <20261217-umac-v4-0-5b09ed224277@9elements.com>
-To: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Heiner Kallweit <hkallweit1@gmail.com>, 
- Po-Yu Chuang <ratbert@faraday-tech.com>, 
- Marcello Sylvester Bauer <marcello.bauer@9elements.com>, 
- Russell King <linux@armlinux.org.uk>
-Cc: Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=860;
- i=michal.gorlas@9elements.com; h=from:subject:message-id;
- bh=sMQkoFWZJpOX+kLFn+/TOsS7Xo8xu33+2Tf2vGa2jn8=;
- b=owEBbQKS/ZANAwAKAWKaksyA3pPLAcsmYgBrJBqtOUm3DkiWpNg14nK9ZRlFTwoHoHqASKz81
- Go8O5+ui1yJAjMEAAEKAB0WIQTgoC0bQQLz7jVH2W9impLMgN6TywUCayQarQAKCRBimpLMgN6T
- y3OdD/49jZrpnk5OiXgSdv+jxLRLTDLzdEcDXxGJBNrfKNxxN31o+KobkrAqSDdEpZYrUrjNfGJ
- XYzK4bkY5p5b84mabSFW3MAIrmJ7xYLMARAXD7mQPSGG5boeRt+Jbgc2H7+jD2tCFhhtFRHR/BC
- vT1ZoIp51aG/1mycSrQska2HpxilX0zj7l6N4tOfWvobfX34e5FjS64/H62eYGD8haa0rtL80/r
- kr3I4fJDrTkgGpZlzMrmPuCSFa0Ijd227PCcDkRMHN6RTuG179wM2JhY5ci3Th41a8tguwESlPB
- TeVxQkafoDBEGOxf3JjbIts+QpPeKiS9XZY/SwKYvHxdux5OPH9nVlkxSAsP4NHA2WjqGVbIkm8
- mK2ufijG+xFgACMQ4qJBBaRj5UthHUUkFrhBKLjhlwH/1jgopUmB5iefeIcqq/F55/EHbNZ2zSU
- LbXqhd/upBZLug1uVJaTsDpcXN/Md213/SIOxN2Dq1hswFMiMNNP93v04qCvRj72IfeFCAF+BLp
- Rxe0kPnqcENZXVFA0JrWtN09akKBbpUiPNhf+TCY4Htza+76FHs6RE9iGmzHq/kVjU0Z8z3kGCy
- ARutTB9ZRxERqgyHz69E1xRWXDQRIUES4Qvwf8z+CWdMZULP1VhMIE+URZrpIVF+VqrexRAcyGC
- mjrmOUXkp18orCg==
-X-Developer-Key: i=michal.gorlas@9elements.com; a=openpgp;
- fpr=B4EB74EA41969D1140A4D1791596726986433F8C
+X-B4-Tracking: v=1; b=H4sIAFMbJGsC/23NQQ6DIBCF4auQWUsDU6mtK+/RGAM6KGkUA8TYG
+ O/eyLrrP+97B0QKjiLU7IBAm4vOL1AzLBj0k15G4m6AmgEKfEh5Fzx+uph80CN1ayBLqZ+4qhR
+ Vg0WU1QsKBldwe1bfYFbLF9oTtAWDyV3jb77bZO5ZRlH+lTfJBSet0JryaRSaZqakb72foT3P8
+ wcbojx0vwAAAA==
+X-Change-ID: 20261130-sk_storage_prefetch-575e7df22179
+To: Alexei Starovoitov <ast@kernel.org>, 
+ Andrii Nakryiko <andrii@kernel.org>, Eric Dumazet <edumazet@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Jakub Kicinski <kuba@kernel.org>, 
+ Neal Cardwell <ncardwell@google.com>, daniel@iogearbox.net, 
+ kernel-team@meta.com
+Cc: Mykyta Yatsenko <yatsenko@meta.com>, bpf@vger.kernel.org, 
+ netdev@vger.kernel.org
+X-Mailer: b4 0.16-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797528419; l=7151;
+ i=yatsenko@meta.com; s=20260324; h=from:subject:message-id;
+ bh=tzgG8nFbVzvmpimuPaNKyWQEdi+xP8q+bBmyHtqerBk=;
+ b=pW5GxsINrkieoFomTtb+mpRLJBYdFkdp+86M+twwxwFGSW4w2Te8+xALfdl1/tqcEtl8zl1Mv
+ 2USeDAfH37yAHP/vjEktKwvjXhpZd48SyNAMMhMOZxDKSQOR/+PKhne
+X-Developer-Key: i=yatsenko@meta.com; a=ed25519;
+ pk=1zCUBXUa66KmzfjNsG8YNlMj2ckPdqBPvFq2ww3/YaA=
 
-Create a section for HPE GXP UMAC.
+An egress program that looks up the sk storage of a cold socket waits
+for two cache misses in a row. The first miss is on cache[] of the
+storage, and the second miss is on the element. A lookup of a value
+that the socket does not have is worse: it walks the whole list of the
+storage, with one miss for each element. With many connections, these
+misses are a large part of the program cost.
 
-Signed-off-by: Michal Gorlas <michal.gorlas@9elements.com>
+This series replaces the BPF_F_INLINE_VALUE series [1] with the design
+that Alexei proposed [2], [3]:
+- Patch 1 makes a NULL cache[] slot mean that the storage has no value
+  for the slot, so that a lookup of an absent value stops at the first
+  load [3]. This patch is generic: task, inode and cgroup storage get
+  it too. Patch 2 tests maps that share slots.
+- Patch 3 moves sk_bpf_storage to the sock_read_tx group of struct
+  sock, so that the hooks read it from a cache line that the transmit
+  path uses already.
+- Patch 4 prefetches cache[] when sendmsg starts and when a transmit
+  starts, because TCP knows the socket before the egress programs run.
+- Patch 5 learns on each CPU which cache[] slots the programs look up,
+  and prefetches the elements of these slots just before
+  ->queue_xmit(). Patch 6 tests the hooks under traffic.
+Patches 1-2 do not need patches 3-6. There is no UAPI change and no new
+limit.
+
+Changes from the prototype in [2]:
+- A work item changes the static key from a count of the maps. Map
+  create can run, and map free always runs, with migration disabled,
+  and a change of a static key takes cpus_read_lock(). This can
+  deadlock with a CPU offline: the key code of the prototype hung in a
+  CPU hotplug and light skeleton stress test.
+- Only bpf_sk_storage_get() marks a slot, for any socket. The prototype
+  marked the lookups of the last socket that sent on the CPU.
+- One mask of marked slots, cleared after 256 transmits that find a
+  mark. The prototype kept a second mask with the slots of the last
+  round.
+- The cache[] prefetch runs only on a CPU that has a marked slot.
+- The sendmsg prefetch is in tcp_sendmsg_locked(), so that kTLS,
+  sockmap and espintcp get it too.
+- this_cpu operations, because the hooks can run in preemptible process
+  context.
+
+Limits:
+- Patches 4-5 cover only TCP transmit and sk storage. The lookups of
+  all programs mark slots, so a map that only ingress or sock_ops
+  programs use also gets a prefetch on each transmit.
+- The static key is on while any sk storage map exists. While a CPU has
+  a hot slot, each transmit on that CPU loads sk->sk_bpf_storage, from a
+  cache line that the transmit path reads anyway (patch 3). A gate for
+  each socket can come later, if a workload needs it.
+- With more than 16 maps, maps share cache[] slots, and a lookup of an
+  absent value in a shared slot can still walk the list.
+
+On x86-64, clang emits no instruction for prefetch(), because the
+kernel builds with -mno-sse [4], [5]. Thus the hooks use prefetchw(),
+as Alexei asked [6]. prefetchw() requests the line for write, so it
+can take a line from another CPU that reads the same storage. When
+clang emits prefetch() on x86-64, a follow-up can change the hooks to
+prefetch().
+
+Results on a production-like benchmark, where 3 tc egress programs
+look up sk storage. The table shows cycles for each transmitted packet:
+
+                                      base    change
+  sk storage lookups                   499    -418 (-84%)
+  tc egress programs (with lookups)   1273    -521 (-41%)
+  bpf_sk_storage_prefetch_hot()          0     +35
+
+Results on a synthetic benchmark: AMD Zen 5 KVM guest, 4 server vCPUs,
+IPv6 over veth, 131072 connections, 9 sk storage maps for each socket,
+bpf-next 2bf3351c5f89. 2 tc egress programs do 2 sk storage lookups on
+each packet. The change of the time in each lookup against base, from
+perf profiles, mean of 3 runs:
+
+                                  lookup 1    lookup 2
+  both values present              -95.7%      -93.7%
+  lookup 2 finds no value          -96.4%      -99.5%
+
+With patch 1 alone, the lookup that finds no value takes 98.7% less
+time, and the other lookups change by less than 4%. The local storage
+benchmarks in selftests show no change larger than the noise between
+runs.
+
+Signed-off-by: Mykyta Yatsenko <yatsenko@meta.com>
+
+[1] https://lore.kernel.org/bpf/20261123-sls_f1-v2-0-76474de9b052@meta.com/
+[2] https://lore.kernel.org/bpf/DN8A36W906WG.1BTUYRC2FIIR@gmail.com/
+[3] https://lore.kernel.org/bpf/DN92BUAQMX7H.3NKLFY0FRORT7@gmail.com/
+[4] https://lore.kernel.org/all/20261103060658.696994-1-martin.ankerl@gmail.com/
+[5] https://github.com/llvm/llvm-project/pull/248194
+[6] https://lore.kernel.org/bpf/DNAPOYTT6B0G.2RZJJ80T3HFKU@gmail.com/
+
+To: Alexei Starovoitov <ast@kernel.org>
+To: Andrii Nakryiko <andrii@kernel.org>
+To: Eric Dumazet <edumazet@kernel.org>
+To: Paolo Abeni <pabeni@redhat.com>
+To: Jakub Kicinski <kuba@kernel.org>
+To: Neal Cardwell <ncardwell@google.com>
+Cc: bpf@vger.kernel.org
+Cc: netdev@vger.kernel.org
+
+Changes in v2:
+- New patch 3: move sk_bpf_storage to the sock_read_tx group, so that
+  the transmit path does not read it from a cold cache line (Sashiko).
+- Patch 5: prefetch the second cache line of cache[] only when a marked
+  slot is in it (Sashiko).
+- Patch 5: read the marks before the transmit counter, so that a
+  transmit with no mark makes no write. Thus the marks are cleared
+  after 256 transmits that find a mark (Sashiko).
+- Patch 5: write a mark only when it is not set (Sashiko).
+- Patch 6: delete at least once in churn(), so that a slow main thread
+  does not fail the test (Sashiko).
+- Link to v1: https://patch.msgid.link/20261204-sk_storage_prefetch-v1-0-ea52fb48b52b@meta.com
+
 ---
- MAINTAINERS | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Mykyta Yatsenko (6):
+      bpf: Make a NULL cache slot mean that local storage has no value
+      selftests/bpf: Test sk storage maps that share cache slots
+      net: Move sk_bpf_storage to the sock_read_tx group
+      bpf: tcp: Prefetch sk storage cache[] before TCP transmit
+      bpf: tcp: Prefetch values of hot sk storage maps before transmit
+      selftests/bpf: Test sk storage lookups during TCP transmit
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index cdbc1350ce8c..46062862e37b 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -12290,6 +12290,15 @@ S:	Maintained
- F:	Documentation/hwmon/hp-wmi-sensors.rst
- F:	drivers/hwmon/hp-wmi-sensors.c
- 
-+HPE GXP UMAC DRIVER
-+M:	Michal Gorlas <michal.gorlas@9elements.com>
-+M:	Marcello Sylvester Bauer <marcello.bauer@9elements.com>
-+L:	netdev@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml
-+F:	Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
-+F:	drivers/net/ethernet/hpe/
-+
- HPET:	High Precision Event Timers driver
- M:	Clemens Ladisch <clemens@ladisch.de>
- S:	Maintained
+ include/linux/bpf_local_storage.h                  |  14 +-
+ include/net/bpf_sk_storage.h                       |  61 ++++++++
+ include/net/sock.h                                 |   6 +-
+ kernel/bpf/bpf_local_storage.c                     |  23 +++-
+ net/core/bpf_sk_storage.c                          |  71 +++++++++-
+ net/core/sock.c                                    |   3 +
+ net/ipv4/tcp.c                                     |   2 +
+ net/ipv4/tcp_output.c                              |   3 +
+ .../bpf/prog_tests/sk_storage_shared_slots.c       |  57 ++++++++
+ .../selftests/bpf/prog_tests/sk_storage_xmit.c     | 153 +++++++++++++++++++++
+ .../testing/selftests/bpf/progs/sk_storage_xmit.c  |  46 +++++++
+ 11 files changed, 431 insertions(+), 8 deletions(-)
+---
+base-commit: a003b9ddae7d517d52279bb0ccec45a986b618ed
+change-id: 20261130-sk_storage_prefetch-575e7df22179
 
--- 
-2.56.1
+Best regards,
+--  
+Mykyta Yatsenko <yatsenko@meta.com>
 
