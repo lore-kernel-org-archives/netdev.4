@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797531443;
-	b=5m42hcUiYTndR1KpqUa7bTrhtWoMti0id39PeQfdmwvSWC8iY0rQSDbV5j7apa3sjOGy
-	 QJokDKLp0CJqSsbRQZcBU+G4V4gSujyMbwBPCRm1CRCnyNL5J7Zry696/yoR7nb6VP7wK
-	 aosns9017UNye2EZZDH0a0uXIaPB3KJwYBUCHOJhRTIkkxFU8U+/LfrM4AvyrPabte6Rr
-	 vHBSUHiTkRRx4+JekX+HgvRopMkD3ZhR/gUa6JcboRfOlUqDA1ujZSLDXS/HRJTd0tSnP
-	 K+oRlWpUYfuYl28s+8HLESrIIjIdw1YiYD+pbSTIlxZBaEbC9PCqgLg97gfdUW17NKw==
+	b=A/Cjejl0Ftl4NbWFdZ/V+gHULAmMf/QHM/9lsBF/yq/hI/f7jGAaY2VBHbZB9/t42oob
+	 /t9K7h+rZIjeNOBH73tyirC2eNq8PQw5oqaUA/AA/jk0x2YHPMifufyPZIzF3b+WcB+eW
+	 RtkvaUWeoWE0YifSzPxNVpDCvd+2BuVHHLwiFPGFOlCCKr3fMo4MNibqCCJ+j7DiBSNbC
+	 UhdQ0TfxnnbHCD0KjEhZD5RILK9gGpLPI2bqZdq5YRsKqz9SWWLz0Q9s9aPwc+GkbkEMj
+	 g5r259J3G5nhX30JVYHorN6HUhpJp5fS+K0iUGU7prCTVgdcnlJNd1me1SPiV3PD8Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797531443;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=GtqdiWuPPmGIc/c63OH1ZHeuIloWJnZKRweTrR9ZK/s=;
-	b=MaNIAEfgfgI9GexOPo5ph+9K1R0LFy8KddeZuG4CVqQGW5RlVlIoRDptfqh4v6AaPVzf
-	 tbCf3ZMVN2t2jRDNJC890Bif+koaYQxaRwxtd6ocINxx4l3fukDMFY1nAzvoM7YyDMuMh
-	 P7Kha/TIQneup2GBnDFr7xrNSAaQfuycwujbINZTIiuxhVjewuVny416kOQyMW9P8ixeU
-	 +I950ZwtlCRK0NPXdpY5g9cdkiGmoJQ37WQc3iFl5FesXYXRVmrd88qDni9LoiEy2LYe8
-	 rb1Hkry81wfT/mlpzg3jyC8lEg8uuKbJ9P0RY+M9rWc0ntcf6w859aLBQSfEuQLrHtg==
+	bh=v9dD9HaLpPglQCPXlfljYubO3SdoROh2SJwXX0y1x3I=;
+	b=WOTOrll7lR63OfR98pw9YDtfJSL113Z/xknzEm44hcF0eSzpLBFnDWJOepVma44ItvAL
+	 2S/nBctFZBKNPioMAlkDJXjnl0GSsKH+N+n6Fid9ACa1CljuQGeOW9BLHNgGLe4rlb2e4
+	 wuA2T+yC5j7lfoUuZzncxfhSySS67orE2u7rvBAnPcIP8CL0CYTn/if8c597w0GiTvXae
+	 54g3EqibhYBy5RxFxhe2kCd0bOfG7reM7r+olweyPHrROteVgeVpYQTS61zYpJHO07dTB
+	 kdq8JG9Y67awVFZcLShAlDJIaN40eSOT3gok9ZAnaVmCY4AKaXU8ZqtOLuj2n6UWIQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=networkplumber.org;
 	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=edvC8wij;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ciM4XOGM;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E76C606A32E
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:17:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E76C606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69FBA606A339
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:17:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69FBA606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=edvC8wij
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso486835a91.1
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:17:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ciM4XOGM
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so511497b3a.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:17:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797531442; x=1798136242; darn=vger.kernel.org;
+        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797531443; x=1798136243; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GtqdiWuPPmGIc/c63OH1ZHeuIloWJnZKRweTrR9ZK/s=;
-        b=edvC8wij1iUaL90DItu8XdsJOwM/mC8KvJFmqOZblsrHfs5Avj4Wa/ZpBwbtn8f4RZ
-         FK8NYlTIfnkJ7Vldu/hf2MnlY2DI/EqqtstllwkBk/ngwZldR85MFDCaqxTDf4cDVLFs
-         p9mMbMbhsGZxMJf321s+TKbeia9PD2i7Rhuuo/711gfYD/Pxbctq8VTXgWxbWXYF5cSb
-         7Ov/Xq2k7eavQntiC/MfiTxdlVHMX6H9RzqDLN26UdbZJJ+WOW0SwjBneAYsbvfcPVYB
-         Zl9cuYQMM244F21BVsVUfwxdRzp0LR1m5Ts8OYNOVc5z4h+Y+OMfInCzhKk95U5PwHrQ
-         Zoig==
+        bh=v9dD9HaLpPglQCPXlfljYubO3SdoROh2SJwXX0y1x3I=;
+        b=ciM4XOGMmK0UEZpqhdqUzbOaEH36vsV03gxo0a/qdLApXyFQEwdMhcIm0z1wq86LDW
+         7pWte7pZX6o6A3SXAjKNn/5u5z0zNKa/mzxt78wTpJhaPOAJjsEjuhaeUDPOd1r2Snw9
+         2LBraF+2OHEcolAhLdoxuS4ExBlXwBzWstuTgg2Hyex5Rl2S+9xt4hXVJJCpNNj02oOv
+         aHpQ/palxzd6tRxhOZuiNCAXs8WTPaxJUZIPR0yzRmQGPht2NjMVzAFaDE8sb0sqcxQm
+         Bsw4I1RabfoWj+vL2noYFDrIQWULnLBjQeNW13JNYUqj+4WXu7InD2M+r9bu2/LO2xMa
+         Z3/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797531442; x=1798136242;
+        d=1e100.net; s=20260707; t=1797531443; x=1798136243;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GtqdiWuPPmGIc/c63OH1ZHeuIloWJnZKRweTrR9ZK/s=;
-        b=RwkON0yEPagxeaWTBavwz2MRU9+Gls9yVRoZl3UBinC1W68fXLJCIksE5sLfjtmJQ0
-         cZ+v57tzwXUnyWBDouw65Tr7LvYKXa4jnvaOK2sWZf+I/laCafWm2GZ+8zmH8nsmSEEK
-         Iy1dBnQNQGH2OAPfiSZrtGfmeWtJaMLL7u0j1r1x0xlehmS1Gu5kvV+kgYtknPtfIydu
-         USyxoO4DRQQIbckPRFiIprHALR6MqKPIhh2chmNvJ8FEhD1O/nRQWyHpWIYaJXj+6tRm
-         QRRMTNC/r9mhCfisLgZpNQ27i3PzbGRxpnt6wXUL6MggZKPay+Y9ioyddz3XwpomJX0+
-         zTOQ==
-X-Gm-Message-State: AB4q+uHpGeRNDgeLJ/qQZHDYQ9+0OOOs3dC2Wsip1NhOrfZYZHoT+4zS
-	rBO1E3XO04ufMvOgfxaLXmY1cQiT2vKSDGQQo2NKpKXU+Hq6wcv0EKCxcDjx/VV2feyTrlU2u3B
-	gppNx
-X-Gm-Gg: AZFdTZeGGdv1q+l0RsDibT489gpFncCVbHIh2FJW3IDFYiqQhJrUXD6GZY1KFxVxvye
-	uhbrfgovjsKQWXlsilxhtbnZD5AiFwUlujQx/5eCn//3ZVezHN1+r17X7RpT4IcBmterhvEQNum
-	sHS37ldi+tPNLBWx5Rn7hi+DpIIeuwOeTa6zoYsuvXCPM6zGS9l2UHX/JlWhvokcAjyfuFbUlyd
-	zBhHupDN9lBM9cFdbnslH/fNa2Me/Yq9pta4ns0p1xiB8AOs4F3MaWu1+36iEP7LhB1I6T9b1CO
-	/2PMvfst2QzfSuL/6yVmUGcrYEXAiRa9Yeh3UwMv5WaqIRc0bmDsY1AmoH4gqhyWIUKnFB0p/r3
-	4tA3sQQeGCmlLqj/jzK+bDatoVcVYBH5GO+BzTIJ3PYHFxkGaiO+re2niW+4H5PFz+o6frUZhid
-	NkBWis9TejwcFso3gHXcYIDG4fq/xYmAtZRW4DJv+hZn1ZZau0DeYaTNDEJcz2Yqg+cLMCo5BKJ
-	1exzoVbq6HO/ACuYBQOyh62WUgfalg94ETRlOByp45Uhq16rebSvrRYyBcMtDiQTSo5ZYaA3x1A
-	EeJPRxJO26DAEX51jBFSbPqm5KYVUW4HJNEHu/t8o1vQa1LQBTc62fzhkpD5I/Lj6a9dsSAnBAt
-	PCDWFBqVMB8BvtOM16X0gSbkN0pPKxZj6WAk=
-X-Received: by 2002:a17:90b:5246:b0:3b3:b5b4:e4a9 with SMTP id 98e67ed59e1d1-3b96fe84cf7mr2147993a91.3.1797531441783;
-        Thu, 17 Dec 2026 10:17:21 -0800 (PST)
+        bh=v9dD9HaLpPglQCPXlfljYubO3SdoROh2SJwXX0y1x3I=;
+        b=bbAfnpmqdCYlTGn/KEmNITLRG/9RdoHfsvKO9JAWjKIzI+fj7im92t+g0VbXVZ8gJM
+         U2QW5O6x36bO/taUkziMT1D2iLkKwOC5jcpxZ8QmF95uYf1kQsRL56mfpktr9RGpYpN4
+         UXc3FjUWRaGntN2VSLDyIrMVCYUFnpL6TchnoM8Z88jSBD8G16PHLTzoAX7N0A1n8w3F
+         UlgZna0nI/SlBH0D0bS2+DpLI1BMAVbLeshpaPGtUjY5ejPmsj31Rl4lKb5Da5TzI3SP
+         kS1EBgg1nudUWHPkycQVE7zm3E5eGGtCKC1syRbsv58EqTaTfbvyhPG0TEeH+zKY18Hw
+         hlSA==
+X-Gm-Message-State: AB4q+uGDgJ6/Gtw4JLED4lzziFm/xOo4FeOaAzg+3/6YIZLTyHUI4j5d
+	dghZW9ZEWhIMoSdByFF4DBjo7wR7E7EvbVicHzqai91yWnzDZz/3eIkMgYYPTuh/oc3s5Wb6Z1B
+	MSUSMBEM=
+X-Gm-Gg: AZFdTZdBKrBDRUvR780XqDXNvPYw7fH6SBmfQq5VVpjxOzy7mYelsWqfCtTXNDVMEyj
+	xU2m8JT92F2BmGGui1U4e56wiF9za3FHa00EvnoZKsZBX/YuDr5Cs9VI8HLitVSkr0XlIMqFe+N
+	FNzUZR4nEfVJBRiMkvZ1DHTwNX1iTRNdMX0+lDeBMlX6K+SSsNDd7LRERMzN9+1hlAeLRifGTb8
+	JqmAVcJ5HO187VUpFRfJZH41QysG1IrL8QAY7YTsi3Y1miwCF/e/6bhPySJ96/1vTxW2+aL6vR1
+	ojQTCtQvtkem2XGzoh9hgFjqd0ty+Mb5XqreykzuvCZgXPV2McK3eQaL1HQ7PAtySEBP1lhHn1h
+	UHB62Rw4zWT+jwQ9bXmPWTG9cPQiyI69etyqAmZqFmhbR9cYUPHEo//8d5yxoCFDOm+XWlxdI9k
+	upO086WVhobyXTxIB7EJslQ4e69qdWwy/2f5WkRPgae7kKsuhpErZJJEehXw++ITDXHDiNJOywU
+	0gC5IBvhrO57NSjsRT4Huhc3J7+6FDwSrz7gDYMzWBuSjR5ZWdc9+LvsH+RJKnDsquicEKRZC3i
+	sn8kKZzhFe0d7ua8dYDgQBulyf54C0HnZVMWGP0wwdYkFXB0WveQO7QClsn0km0TSQV4RvA3JBA
+	4TRf35BM/EW5GMA==
+X-Received: by 2002:a17:90b:2749:b0:3b0:9976:c1c6 with SMTP id 98e67ed59e1d1-3b970319956mr2146771a91.66.1797531442440;
+        Thu, 17 Dec 2026 10:17:22 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
         by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b958b0cc91sm9255114a91.12.2026.12.17.10.17.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:17:21 -0800 (PST)
+        Thu, 17 Dec 2026 10:17:22 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: netdev@vger.kernel.org
 Cc: dsahern@kernel.org,
 	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2-next 01/10] ip xfrm: JSON and color output for xfrm_selector_print
-Date: Thu, 17 Dec 2026 10:15:42 -0800
-Message-ID: <20261217181719.309782-2-stephen@networkplumber.org>
+Subject: [PATCH iproute2-next 02/10] ip xfrm: JSON and color output for xfrm_id_info_print
+Date: Thu, 17 Dec 2026 10:15:43 -0800
+Message-ID: <20261217181719.309782-3-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217181719.309782-1-stephen@networkplumber.org>
 References: <20261217181719.309782-1-stephen@networkplumber.org>
@@ -100,122 +100,142 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-First patch in a series adding JSON support to ip xfrm. Splits
-src/dst into separate address and prefix-length keys ("src"/"srclen",
-"dst"/"dstlen") to match ip rule. Addresses and dev pick up color.
-Text output is unchanged.
+Convert the SA identity helper (src/dst/proto/spi/reqid/mode) called
+by state and tmpl printers. Adds strxf_mode() for the mode string.
+SPI emits as a hex string via print_0xhex; show_stats decorations
+remain text-only.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- ip/ipxfrm.c | 58 ++++++++++++++++++++++++++++++-----------------------
- 1 file changed, 33 insertions(+), 25 deletions(-)
+ ip/ipxfrm.c | 84 ++++++++++++++++++++++++++++-------------------------
+ 1 file changed, 45 insertions(+), 39 deletions(-)
 
 diff --git a/ip/ipxfrm.c b/ip/ipxfrm.c
-index 29b493ef..4374b673 100644
+index 4374b673..1c5843bc 100644
 --- a/ip/ipxfrm.c
 +++ b/ip/ipxfrm.c
-@@ -419,6 +419,7 @@ static void xfrm_lifetime_print(struct xfrm_lifetime_cfg *cfg,
- void xfrm_selector_print(struct xfrm_selector *sel, __u16 family,
- 			 FILE *fp, const char *prefix)
- {
-+	enum color_attr color;
- 	__u16 f;
+@@ -255,59 +255,66 @@ const char *strxf_ptype(__u8 ptype)
+ 	return str;
+ }
  
- 	f = sel->family;
-@@ -427,19 +428,24 @@ void xfrm_selector_print(struct xfrm_selector *sel, __u16 family,
- 	if (f == AF_UNSPEC)
- 		f = preferred_family;
- 
-+	color = ifa_family_color(f);
++static const char *strxf_mode(__u8 mode)
++{
++	static char str[16];
 +
- 	if (prefix)
--		fputs(prefix, fp);
-+		print_string(PRINT_FP, NULL, "%s", prefix);
++	switch (mode) {
++	case XFRM_MODE_TRANSPORT:
++		return "transport";
++	case XFRM_MODE_TUNNEL:
++		return "tunnel";
++	case XFRM_MODE_ROUTEOPTIMIZATION:
++		return "ro";
++	case XFRM_MODE_IN_TRIGGER:
++		return "in_trigger";
++	case XFRM_MODE_BEET:
++		return "beet";
++	}
++	sprintf(str, "%u", mode);
++	return str;
++}
++
+ static void xfrm_id_info_print(xfrm_address_t *saddr, struct xfrm_id *id,
+ 			__u8 mode, __u32 reqid, __u16 family, int force_spi,
+-			FILE *fp, const char *prefix, const char *title)
++			const char *prefix, const char *title)
+ {
++	enum color_attr color = ifa_family_color(family);
++
+ 	if (title)
+-		fputs(title, fp);
++		print_string(PRINT_FP, NULL, "%s", title);
  
--	fprintf(fp, "src %s/%u ",
--		rt_addr_n2a(f, sizeof(sel->saddr), &sel->saddr),
--		sel->prefixlen_s);
+-	fprintf(fp, "src %s ", rt_addr_n2a(family, sizeof(*saddr), saddr));
+-	fprintf(fp, "dst %s", rt_addr_n2a(family, sizeof(id->daddr), &id->daddr));
+-	fprintf(fp, "%s", _SL_);
 +	print_string(PRINT_FP, NULL, "src ", NULL);
-+	print_color_string(PRINT_ANY, color, "src", "%s",
-+			   rt_addr_n2a(f, sizeof(sel->saddr), &sel->saddr));
-+	print_uint(PRINT_ANY, "srclen", "/%u ", sel->prefixlen_s);
- 
--	fprintf(fp, "dst %s/%u ",
--		rt_addr_n2a(f, sizeof(sel->daddr), &sel->daddr),
--		sel->prefixlen_d);
++	print_color_string(PRINT_ANY, color, "src", "%s ",
++			   rt_addr_n2a(family, sizeof(*saddr), saddr));
 +	print_string(PRINT_FP, NULL, "dst ", NULL);
 +	print_color_string(PRINT_ANY, color, "dst", "%s",
-+			   rt_addr_n2a(f, sizeof(sel->daddr), &sel->daddr));
-+	print_uint(PRINT_ANY, "dstlen", "/%u ", sel->prefixlen_d);
++			   rt_addr_n2a(family, sizeof(id->daddr), &id->daddr));
++	print_nl();
  
- 	if (sel->proto)
--		fprintf(fp, "proto %s ", strxf_proto(sel->proto));
-+		print_string(PRINT_ANY, "proto", "proto %s ",
-+			     strxf_proto(sel->proto));
- 	switch (sel->proto) {
- 	case IPPROTO_TCP:
- 	case IPPROTO_UDP:
-@@ -447,41 +453,43 @@ void xfrm_selector_print(struct xfrm_selector *sel, __u16 family,
- 	case IPPROTO_DCCP:
- 	default: /* XXX */
- 		if (sel->sport_mask)
--			fprintf(fp, "sport %u ", ntohs(sel->sport));
-+			print_uint(PRINT_ANY, "sport", "sport %u ", ntohs(sel->sport));
- 		if (sel->dport_mask)
--			fprintf(fp, "dport %u ", ntohs(sel->dport));
-+			print_uint(PRINT_ANY, "dport", "dport %u ", ntohs(sel->dport));
- 		break;
- 	case IPPROTO_ICMP:
- 	case IPPROTO_ICMPV6:
- 		/* type/code is stored at sport/dport in selector */
- 		if (sel->sport_mask)
--			fprintf(fp, "type %u ", ntohs(sel->sport));
-+			print_uint(PRINT_ANY, "type", "type %u ", ntohs(sel->sport));
- 		if (sel->dport_mask)
--			fprintf(fp, "code %u ", ntohs(sel->dport));
-+			print_uint(PRINT_ANY, "code", "code %u ", ntohs(sel->dport));
- 		break;
- 	case IPPROTO_GRE:
--		if (sel->sport_mask || sel->dport_mask)
--			fprintf(fp, "key %u ",
--				(((__u32)ntohs(sel->sport)) << 16) +
--				ntohs(sel->dport));
-+		if (sel->sport_mask || sel->dport_mask) {
-+			__u32 key = ((__u32)ntohs(sel->sport) << 16) + ntohs(sel->dport);
-+
-+			print_uint(PRINT_ANY, "key", "key %u ", key);
-+		}
- 		break;
- 	case IPPROTO_MH:
- 		if (sel->sport_mask)
--			fprintf(fp, "type %u ", ntohs(sel->sport));
--		if (sel->dport_mask) {
--			if (show_stats > 0)
--				fprintf(fp, "(dport) 0x%.4x ", sel->dport);
--		}
-+			print_uint(PRINT_ANY, "type", "type %u ", ntohs(sel->sport));
-+		if (sel->dport_mask && show_stats > 0)
-+			print_0xhex(PRINT_ANY, "dport", "(dport) 0x%.4x ", sel->dport);
- 		break;
+ 	if (prefix)
+-		fputs(prefix, fp);
+-	fprintf(fp, "\t");
++		print_string(PRINT_FP, NULL, "%s", prefix);
++	print_string(PRINT_FP, NULL, "\t", NULL);
+ 
+-	fprintf(fp, "proto %s ", strxf_xfrmproto(id->proto));
++	print_string(PRINT_ANY, "proto", "proto %s ",
++		     strxf_xfrmproto(id->proto));
+ 
+ 	if (show_stats > 0 || force_spi || id->spi) {
+ 		__u32 spi = ntohl(id->spi);
+ 
+-		fprintf(fp, "spi 0x%08x", spi);
++		print_0xhex(PRINT_ANY, "spi", "spi 0x%08x", spi);
+ 		if (show_stats > 0)
+-			fprintf(fp, "(%u)", spi);
+-		fprintf(fp, " ");
++			print_uint(PRINT_FP, NULL, "(%u)", spi);
++		print_string(PRINT_FP, NULL, " ", NULL);
  	}
  
--	if (sel->ifindex > 0)
--		fprintf(fp, "dev %s ", ll_index_to_name(sel->ifindex));
-+	if (sel->ifindex > 0) {
-+		print_string(PRINT_FP, NULL, "dev ", NULL);
-+		print_color_string(PRINT_ANY, COLOR_IFNAME, "dev", "%s ",
-+				   ll_index_to_name(sel->ifindex));
-+	}
- 
+-	fprintf(fp, "reqid %u", reqid);
++	print_uint(PRINT_ANY, "reqid", "reqid %u", reqid);
  	if (show_stats > 0)
--		fprintf(fp, "uid %u", sel->user);
-+		print_uint(PRINT_ANY, "uid", "uid %u", sel->user);
+-		fprintf(fp, "(0x%08x)", reqid);
+-	fprintf(fp, " ");
++		print_0xhex(PRINT_FP, NULL, "(0x%08x)", reqid);
++	print_string(PRINT_FP, NULL, " ", NULL);
  
+-	fprintf(fp, "mode ");
+-	switch (mode) {
+-	case XFRM_MODE_TRANSPORT:
+-		fprintf(fp, "transport");
+-		break;
+-	case XFRM_MODE_TUNNEL:
+-		fprintf(fp, "tunnel");
+-		break;
+-	case XFRM_MODE_ROUTEOPTIMIZATION:
+-		fprintf(fp, "ro");
+-		break;
+-	case XFRM_MODE_IN_TRIGGER:
+-		fprintf(fp, "in_trigger");
+-		break;
+-	case XFRM_MODE_BEET:
+-		fprintf(fp, "beet");
+-		break;
+-	default:
+-		fprintf(fp, "%u", mode);
+-		break;
+-	}
 -	fprintf(fp, "%s", _SL_);
++	print_string(PRINT_ANY, "mode", "mode %s", strxf_mode(mode));
 +	print_nl();
  }
  
- static void __xfrm_algo_print(struct xfrm_algo *algo, int type, int len,
+ static const char *strxf_limit(__u64 limit)
+@@ -629,7 +636,7 @@ static void xfrm_tmpl_print(struct xfrm_user_tmpl *tmpls, int len,
+ 			fputs(prefix, fp);
+ 
+ 		xfrm_id_info_print(&tmpl->saddr, &tmpl->id, tmpl->mode,
+-				   tmpl->reqid, tmpl->family, 0, fp, prefix, "tmpl ");
++				   tmpl->reqid, tmpl->family, 0, prefix, "tmpl ");
+ 
+ 		if (show_stats > 0 || tmpl->optional) {
+ 			if (prefix)
+@@ -1008,8 +1015,7 @@ void xfrm_state_info_print(struct xfrm_usersa_info *xsinfo,
+ 	int force_spi = xfrm_xfrmproto_is_ipsec(xsinfo->id.proto);
+ 
+ 	xfrm_id_info_print(&xsinfo->saddr, &xsinfo->id, xsinfo->mode,
+-			   xsinfo->reqid, xsinfo->family, force_spi, fp,
+-			   prefix, title);
++			   xsinfo->reqid, xsinfo->family, force_spi, prefix, title);
+ 
+ 	if (prefix)
+ 		strlcat(buf, prefix, sizeof(buf));
 -- 
 2.53.0
 
