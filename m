@@ -1,73 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797471761;
-	b=o2ihoZmW9D3L0jnvt/a+2v3lx6PGozPkzm8Q1WxVBAYvgGy5xEdKeis5QpYdA26k/m87
-	 ZIVF3j0/x0xyip9fFoCcqhTGiagg9Td6qkjBaKEXebBsMs/eZ+A6Dp40J9t6JNSXnH6AZ
-	 jClsXOm5s7qxx2AAS/TbGCiYDieMOjM/Mz5cXE5w6kafQG26p/fcy6lqMOwx0sBpPCb6P
-	 bL4zEFnm6mvdRv6By5RRAXPhDUlYMA2GWdc7vDVih+d4sFwlYifOaTU/2M3sx871ShrZK
-	 0kcZuIniXSyqHPblVgFZsC80yDklyA9f+C4wJIyEnhJWm+9AnSAoVWzETfcwWEOLvlg==
+	t=1797471975;
+	b=Px8d+uxrKNbDMtuDYimAnKAdXVWTIwLOyMpVayaqp0S2QwPpJtKUIBtR1fwqv+gvmBY2
+	 iOGCNwmrXPAnX48ImqfBAXPPbNIqnGNtdFayoN7fuzuEqABUeOL79DwZSaSWlG2hhYxZ3
+	 C9ow/gCQOpd7W6dlGmuuawYrJc02jpGQPdtA4y/b9AZOIu/aPzjv1fqQ+/YqEmNdgIn4M
+	 R2T8IvwXKvHhP94tZzTq3/1HzAh52B6jB8W3q/IcXmS6pv+KXMz+v88NmXkFXdEC6odff
+	 5KlxXMfF3wHb/409EShuWUDZyobt+G4pdip4kLqB2kKXdhC6DxpTi3UrLvP1dhSfdAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797471761;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797471975;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=x6zCX+ki5PvAg4OI+yI1dEK4nV6hiNPWMUM/l8FqfqY=;
-	b=ym2+qZ6vD8noElNh53/eDsShET6mw5oTTU5/im4LHsTclBxrfQR03WO1snTHf+TnnSBX
-	 6Nqpu/c9OdHiEdj0GlYl7onwSp03cAkyhkCABq4ucIjoXBf4XFWmtUtIamZLud3NJxHeF
-	 re+SHrcWrMKmh0Wx3yV6dKyxXjg8NIAei4H9a8M+RXcJRYSSSdwVloJPoD7GUzd8h6fIu
-	 OMk+NkUDVYXlp6HFXyzSxdxLDUrchwkJzVYJDrHYzb9TEQYEGIGSy2UFlAFVrdmr3+Gxm
-	 PF3uX7aV4nJ69RT0QSOZAC0OZND6aCow9qB+MyMSdk43L+vpV4hpnlNQyEX01gRenSQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=MRcB8w8AqFvMEskf3ow28kKDVP7U7v+OHEc3AOoN3aE=;
+	b=pvf4a0w7U3s8XK8XWBb0LnEKKNVLnBGyEKcTx0uqa9SJJn/ra1wNHmUnZUcby9LwqRcD
+	 yqF8JLwxM5YIMhBcZedKUbS/ooNFxZEvPMjIcy0aN16gb571YAU3X2z5m6Wt1pYp4guas
+	 smhBKI9HROAdIUWtu4MeMGUmyYOeIal6CHC9zskT8zhkOp7XiZRa8qeV7VknmpjnL3CNG
+	 i7uDp3onU6RNf5MgcmhueSRZBt4MkhdGhMpXf46nJmQnA8OFp7kmCy6BEdND7yL6uTeaX
+	 CiMZuv8sTElNfURKr2L85LxLE0JOEX9Ci3vESCxuXuSIq8s0Jg8ZEMSvBxAsqXHzZhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J+I6Nt1y;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HJAifh8Y;
 	arc=none smtp.remote-ip=209.85.222.199
 Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF92B606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 01:42:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF92B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B05606A320
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 01:46:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3B05606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J+I6Nt1y
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f33438950so63174085a.1
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 17:42:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HJAifh8Y
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93cb7f9bb86so57815485a.2
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 17:46:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797471760; x=1798076560; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797471974; x=1798076774; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=x6zCX+ki5PvAg4OI+yI1dEK4nV6hiNPWMUM/l8FqfqY=;
-        b=J+I6Nt1yQBa9fYSyk0Suly6rZP/JsiiwSSx0LAaNZzM/tMn9xGPQSfSSbpzpuBIqVa
-         MyLkh47CQW8MbKPrjnNyOAj32toT6wc6h00xHzs9u3hLYPYExVkdsHyuuTdmsTeWnXa7
-         m06h/UBYkzdY22Yn44DUqGuyCu8b1bZydnC/uPWSFYy1sR+I45lO6wO3kxT2pClV5IRC
-         3ZYKDoRpjGGlqnUGoJOCYFYr93AG/JFgQMrlXkJ3Az5sp3y+zxZv9X7eHJ1Gj7JYHzkt
-         4EVI6cepOnmgaIv7Faq90uz6+I7J7/lbkr1g2T0JeBROCvnxHbS+1snz+UqFbjD8FNKB
-         Oklw==
+        bh=MRcB8w8AqFvMEskf3ow28kKDVP7U7v+OHEc3AOoN3aE=;
+        b=HJAifh8YD3WMIMJl2uhh5qnOQUnhzHRF5WVUKhR0QuzyssXp4mcnrZLBMgKEPmFiMF
+         G9mo5puNSRYIzVgh5lCd0rp6mtSOWBLs0Vcx4dcvJijZg4t3pfODLy4Xi9xtFKYUo3rP
+         GDpO8t9mqfnS+5PweBB0f38F9fpIqLtQAw8vUqiEjbwctzZRB5g9DqUX78fd75EMeoGk
+         qvnzHnHGRYoBYmjnwcE0qbVoZbz6wbD0p7F0vdBVYn8V5oWdL+WblF50m7Srt75pRMB/
+         UZ92AwAWJg6qqMk8W5wpVa/D6AgWeKeyOD6RwiMufjp8oguD1Gd26/tymvIZ+it02Ej1
+         vAnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797471760; x=1798076560;
+        d=1e100.net; s=20260707; t=1797471974; x=1798076774;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=x6zCX+ki5PvAg4OI+yI1dEK4nV6hiNPWMUM/l8FqfqY=;
-        b=h3rxviVjmppssMRP/N8dWCQ01DLNWufk+2XTQh8JtWCT641OPKhSHurwpsK1hWPM3T
-         rCfw0CkM7j6ggab7+ANFF3EGum4pgdhOcmKdB00e3Dy7TdsibRnRrXacYlcP3sZqUUqH
-         cW0ggWTL6lNBWRilTdfa/QV2676b/MA4zn2TobrbX5N1t6IXX94JekjYnlZZw7NHmJaA
-         Ak7NLTQliKhoZV7vWoXDVrfguJYgRx2F4Jcl7t3h6zj1D5jMpejrh0XBU0MktjDqquIq
-         TGBaWKDWZE8HkZxexkR5vJCrAIzNjQ3p0p0kP0WuxJmbjvjhFSSAlSn3LMzHkx8eUNom
-         p1mg==
-X-Gm-Message-State: AB4q+uF3SzI5rtMZiRdz3mW4+nebJYZKwKCJAcDSOgwvKFxH1/j8t4NN
-	SQbpAIF0ikKtyLO6HTK4gri1r0EhEs0IeYgOGmMBeEMeEeZnB0HeEXSt8qfDKHChrrl3FLdAUme
-	vzyD3EaRM9g==
-X-Received: from qkbe13-n2.prod.google.com ([2002:a05:620a:a40d:20b0:94c:983d:b0f3])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:f02:b0:94a:7e2d:e0bb
- with SMTP id af79cd13be357-94f11b00607mr30544985a.40.1797471759659; Wed, 16
- Dec 2026 17:42:39 -0800 (PST)
-Date: Wed, 16 Dec 2026 20:42:38 -0500
-In-Reply-To: <20261214235642.3644989-1-florian.fainelli@broadcom.com>
+        bh=MRcB8w8AqFvMEskf3ow28kKDVP7U7v+OHEc3AOoN3aE=;
+        b=d7+L8qMO8nh7kjXaZtrjItIm5aQ5HWsHoBHWDB814Ws7i6cDCwAgjvidmKtNpKI2B1
+         ORw+xQYJHykPJ2ar9CZtDbwVDHYD6nLF5kazYVjS6e0OVF8EfWd/Ho72zEaVFsitByrK
+         xpGDpDh0A5s91HwgzzBTvsD/JqB6hpcUrNTsZaCjNViTTp7el14t+F67bV4xwmWQg3/Y
+         Nohix887j5mb8VBzqwigah6ALAw8GA7rHsjwj7w9pFkvg4SKvoE4mq0hqzTl3jYgyCDv
+         l1vwgeLj3XLNEEYNOENbQ6dZproxEfxx9TFtA37AAf7EuPE6F0tSF+uHxfJ1v94rEZjD
+         AV0Q==
+X-Forwarded-Encrypted: i=1; AL+hErFlnYsUJlZuUsG59d2Hr3aJqYjLYOZYLlxs5sbP5F2rM3VWLilmmqW2A7aLO87UayOVEzAUbwU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHs3d6ETQg/0znS5XwAtYmw8fqJPbIpa+FWYaOmFNiI2GqgNt/E
+	r+ezDTWDsvz5Piz7oUtcXTA3I2ND4FoQdKuzC9LIVtzcQ0JtcGaFOGgZcAiXXKqfiG+BUn35Gbv
+	eOupPuP51/w==
+X-Received: from qkjw25.prod.google.com ([2002:a05:620a:1499:b0:94d:e799:a060])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:6d5b:b0:94c:9791:fdf6
+ with SMTP id af79cd13be357-94f0e979194mr37725285a.12.1797471973555; Wed, 16
+ Dec 2026 17:46:13 -0800 (PST)
+Date: Wed, 16 Dec 2026 20:46:12 -0500
+In-Reply-To: <CADjP6_DcFfzn3MvzurrSkXAoA=ybCQeGkV-_7JqCYXHj1fPjrQ@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,92 +79,52 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261214235642.3644989-1-florian.fainelli@broadcom.com>
+References: <CADjP6_DcFfzn3MvzurrSkXAoA=ybCQeGkV-_7JqCYXHj1fPjrQ@mail.gmail.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217014238.631140-1-willemb@google.com>
-Subject: Re: [PATCH net-next v4 0/7] net: phy: broadcom: Add cable test
- support for BCM54210E
+Message-ID: <20261217014613.634672-1-willemb@google.com>
+Subject: Re: [PATCH net] net: atlantic: drop redundant PCI state restore in atl_resume_common
 From: Willem de Bruijn <willemb@google.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: netdev@vger.kernel.org, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Andrew Lunn <andrew@lunn.ch>, 
-	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Richard Cochran <richardcochran@gmail.com>, Michael Walle <michael@walle.cc>, 
-	Jonathan Lemon <jonathan.lemon@gmail.com>
+To: Joshua Warren <joshua.s.warren@gmail.com>
+Cc: sukhdeeps@marvell.com, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-On Mon, 14 Dec 2026 15:56:35 -0800, Florian Fainelli wrote:
-> This series adds cable diagnostics (ethtool --cable-test) support for
-> the BCM54210E and BCM54210PE PHYs, reusing the ECD helpers shared with
-> the BCM54140. It was verified on a Raspberry Pi 4 Model B (BCM54210E)
-> and on Raspberry Pi CM4 and CM5 boards (BCM54210PE).
+On Sat, 12 Dec 2026 12:45:50 -0500, Joshua Warren wrote:
+> aq_pm_ops uses generic dev_pm_ops callbacks and relies on the PCI PM core
+> to save and restore PCI configuration space and power state across sleep.
+> aq_suspend_common() never calls pci_save_state(), yet atl_resume_common()
+> unconditionally calls pci_set_power_state(pdev, PCI_D0) and
+> pci_restore_state(pdev).
 >
-> The first patch fixes the shared result handler to report pairs for
-> which the ECD engine failed as unspecified rather than as a fault at a
-> bogus distance. The remaining patches add the BCM54210E specific
-> initialization, wire up the cable test operations, and make sure the
-> PHY recovers when a cable test gets stuck or is aborted. Patches 3 and 5
-> are prerequisites found while addressing the review feedback.
+> If system suspend aborts after dpm_suspend_start() and before
+> dpm_suspend_noirq() (for example on an early wakeup event, another device
+> failing suspend, or pm_test=devices), pci_pm_suspend_noirq() never runs
+> and pci_save_state() has never populated pdev->saved_config_space. Because
+> pci_restore_state() does not check dev->state_saved, atl_resume_common()
+> overwrites PCI_COMMAND (clearing PCI_COMMAND_MEMORY and
+> PCI_COMMAND_MASTER) and the BARs with zeroes before pci_restore_msi_state()
+> sets DisINTx+, leaving PCI_COMMAND at 0x0400.
 >
-> Changes in v4:
-> - Patch 1: propagate a failure to read the length register instead of
->   dropping it, bcm_phy_cable_test_report_pair() now returns an error and
->   the status handler bails out; document that the ECD engine refreshes
->   all four length registers on every run, so the failure marker is never
->   stale (Sashiko)
-> - Patch 3 (new): make bcm_phy_read_shadow() return the MDIO error rather
->   than masking it into a plausible register value, which made the
->   "< 0" checks in all of its callers dead code (Sashiko)
-> - Patch 4 (was patch 3): when the cable test fails to start, also
->   restore BMCR, MII_ADVERTISE and MII_CTRL1000 from the cached
->   configuration with genphy_config_aneg() before re-applying auto
->   power-down and the forced master mode, phylib does not reprogram the
->   PHY in that case (Sashiko)
-> - Patch 5 (new): BCM54616S stored a struct bcm54616s_phy_priv in
->   phydev->priv while using callbacks shared with the other bcm54xx PHYs
->   that expect struct bcm54xx_phy_priv, move mode_1000bx_en there and
->   probe through bcm54xx_phy_probe(), this lets the PTP hooks added in
->   the next patch dereference priv->ptp safely (Sashiko)
-> - Patch 6 (was patch 4): purge the TX timestamp queue since the reset
->   dropped the pending captures, serialize against bcm_ptp_hwtstamp_set()
->   with the PTP mutex, mention that this also covers resume with
->   PHY_BRCM_IDDQ_SUSPEND, and add a Fixes: tag (Sashiko)
-> - Patch 7 (was patch 5): stop the EXTTS/PEROUT pins and the aux worker
->   before the reset like suspend does; save and restore the PHC time and
->   frequency across the reset, since it clears the NCO, and log when the
->   time cannot be saved; also preserve the LED selector shadow registers;
->   drop the saved clock state if config_init() fails before it can be
->   restored (Sashiko)
-> - Remove Gerrit Change-Id lines, fix Signed-off-by ordering
+> The immediately following aq_nic_init() -> hw_atl2_utils_soft_reset() then
+> writes HW_ATL2_MCP_HOST_REQ_INT_CLR_ADR (BAR0 + 0x0f08) to a
+> memory-disabled endpoint, triggering an AER Unsupported Request, 0xffffffff
+> MMIO reads, "atlantic: Boot code hanged", a WARN in aq_a2_fw_deinit(), and
+> a -ETIMEDOUT (-110) resume failure that leaves the NIC unusable until
+> driver reload and PCI reset.
 >
-> Not changed: bcm54210e_cable_test_reset() can still be reached without
-> phydev->lock through a raw BMCR_RESET write via phy_mii_ioctl(), which
-> is a pre-existing phylib limitation, and PHC read/set/adjust calls that
-> land in the reset window are not serialized against it.
+> On normal resume, thaw, and restore, the PCI PM core already restores D0
+> and saved config space in pci_pm_resume_noirq(), pci_pm_thaw_noirq(), and
+> pci_pm_restore_noirq() (and guards the error path in pci_pm_resume() and
+> pci_pm_restore() with pci_dev->state_saved). Drop the redundant calls from
+> atl_resume_common().
 >
-> Florian Fainelli (5):
->   net: phy: broadcom: Implement cable test initialization for BCM54210E
->   net: phy: broadcom: Propagate shadow register read errors
->   net: phy: broadcom: Wire-up cable tests for BCM54210E
->   net: phy: broadcom: Use struct bcm54xx_phy_priv for BCM54616S
->   net: phy: broadcom: Restore PTP timestamping config on PHY init
->
-> Nicolai Buchwitz (2):
->   net: phy: broadcom: Report failed ECD pairs as unspecified
->   net: phy: broadcom: Recover BCM54210E from aborted cable tests
->
->  drivers/net/phy/bcm-phy-lib.c | 230 +++++++++++++++++++++++++++++----
->  drivers/net/phy/bcm-phy-lib.h |  20 +++
->  drivers/net/phy/bcm-phy-ptp.c | 182 +++++++++++++++++++-------
->  drivers/net/phy/broadcom.c    | 233 +++++++++++++++++++++++++++++++---
->  include/linux/brcmphy.h       |   1 +
->  5 files changed, 575 insertions(+), 91 deletions(-)
+> Fixes: 8aaa112a57c1 ("net: atlantic: refactoring pm logic")
+> Signed-off-by: Joshua Warren <joshua.s.warren@gmail.com>
 
-This series does not apply cleanly to the current net-next tree. As a
-result, the NIPA checks could not run. Please rebase onto the latest
-net-next and resend as v5.
+This patch does not apply cleanly to the current net tree. As a result,
+the NIPA checks could not run. Please rebase onto the latest net and
+resend as v2.
 
 -- 
 pw-bot: cr
