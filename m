@@ -1,87 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533658;
-	b=P6FAzaXEkFsn+XIiHjytdTESyoE39rdLVy9oJKhpp5pyPq0fjdsitjluVWvKQ0VopWkn
-	 2kC2lNObrj5fE75Pxue89GRLl2EXw4NLtOvUqLkVAlakt7EbvCaQ65eZbLDyTYeUnpD4L
-	 GZILMzmgh/oP2s8Wkf5punmxxQKY1eg6g2SPhTx6/8//xsNHcjHg2HVp9Ag+L0qb07M2b
-	 USZeaHIjTW+skW2C8lc29Ksh6Efp+qQ3kGd8NKq/iyyEXuAi22Z9N4YXmBGqLNwp8sQ/D
-	 AVHeslFFdiDRCDzpSJYuRgBP5HOflJuAlF7aRueeWY0Vjw92Syx3etOQ0mHk86r/xwA==
+	t=1797533682;
+	b=OI0zu0OISZgLhbPGaf/Br2U7cv48Hyu7XMQKq1h3b0tKbFyrIUfzlQBiy/ABTr+n5OEF
+	 f1oqyMMNX4vGh1slWojBLq0MIrclQdBHbYT2kLwC78BcqlpJrzJ8gsZqM9jPSXjsWLZFF
+	 HbyRCrbEMiWtn0dUOeyrbQ7I6nK1NKfGOJ8FPUC4904cjCiPsT4gLeCIgLFIPG5RVQIJV
+	 WhSyv7uKZQj+5ufo7kutncWyslKaNfSaub2aER68eBMuvoefNXKXS3wcMDveg/+ucbfgw
+	 e0TPIMeEhW3HH6/XBSFrmH5XtbYJ0ygNripZFuiDv6xM6COyFQ6MQozdVLrFilGn03Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533658;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533682;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=p9Cc5vlBLyPGbGaAGt0Rfhg3dtfmaYTu73KjFrekvXE=;
-	b=Jg3escl+C7Npzb7vpUOzZLU/UFqu0+DdYCH1bxkNK6VElGjLlc1zi4L32lInteA1Z90Y
-	 qlq56I1oSMtFKgcEw/PNVn4luohfgP5dWjuZSiX4USVUfhFZathyKWzcAL0PtlFaumlW4
-	 gxr767/rS2878kTtrxP/iwj+3GQIHmLzEBwGP/7T9R9pcs2DWeYGuuUO7C/5wVe36bOrw
-	 3ZDn5TCwWdai5aI3knDbXTchZpDBEGVR3q9WUl2M2XsaF3g9gpO1Z4RUkWcWdAD4LNsFD
-	 FasdkbyHA7ntEYSxiiV4S3aH/YzLYY4B4VOB3Z1+LDZBRJJpmfmboIgEB0NdLGOifaQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=kEzZHamZMjzImc/LdAa6RjCAx7s1DPa3B3jq7x64VGM=;
+	b=JLlOtZ2XFKV8OW+8fEPMsmukHySEu9fKTHWmFxbpYCzNEbUXlHpZf9RlfrAZKzbFQJ4Z
+	 iDT9MMDzydr+IO9G0v/Qtrh8o1HyoaKjjKFiKfhz4o2MJPGSy4e1IlSmC/yf1Y2JMgMmQ
+	 ozlw1xtASmkWMc+0NugVSDAFjsHS1/d9+tTadAINnbxYEITJHLnVqdAsr5MqcIiH2Me6l
+	 FDI74CZuB/YgfyeR/eyE9M3DrrOSSSZibXuAsPjBN9oUIppH5fqdHcW4ZLNzMeFzfndk3
+	 oU27BwJwn+SLmEV1PeuCotVnulf4sfy7m0ZCSGG0uISRbE6lHMOYux1BQuuwTEdQXXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vlqes8bj;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dmarc=pass header.from=networkplumber.org;
+	spf=pass smtp.mailfrom=networkplumber.org;
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NvA3ctro;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA35606B978
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:54:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AA35606B978
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB128606B797
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:54:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB128606B797
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vlqes8bj
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-389abda70cbso1551572eec.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:54:18 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NvA3ctro
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so799849b3a.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:54:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797533657; x=1798138457; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=p9Cc5vlBLyPGbGaAGt0Rfhg3dtfmaYTu73KjFrekvXE=;
-        b=Vlqes8bjv+KglgVGMTpcvVZ1mBHe+1aJyRuXN0D6t3LoJvn7Ys0tnCAn9YnKGX78Je
-         C4Bd5swRvxujXjcr9XeRAM8IwsE71G9Gee34cz6nb1la++ycKGR9djjpkX8gZEaqW+c9
-         IP9EF6jL5qRZyZ4xQJ9APOqs9JCJiPztFAdQ5YenZkJkCf4eIM0Wpr9xmtT7ZJ5wgQwm
-         knj1bN2nqa10frvf4IbE5iWvVhEXJaLSVpF4aQY4DxSzm0xoeI3J7fyBtqfKVse8DbSV
-         ra1Vhp25JobCTDJ/ScJxZ4cmpEUXL11qUxo9RGL4FE4zJ7TeIJV6wfYWhZhTVYo6zO9p
-         Hd7Q==
+        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797533681; x=1798138481; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kEzZHamZMjzImc/LdAa6RjCAx7s1DPa3B3jq7x64VGM=;
+        b=NvA3ctroZfkMU81uoZay6s5TtMSJL2sWqKfedDJmlw5Trtofa5FD5l05c3aEf2N/3+
+         izNklkD6nPWgg4iy6yrWbU7+rKvDy0frs/c+grPJ55FoHn07FnsoPPI3YKQqZgBbWGsl
+         sS8+qnuG8QI7kyzQnhShlABXMC/ag2R8I8v+WILTiYhvePhdNJJ7YqM0R6IwwLtK8jj3
+         V93UYvbo8xMaulfc1bgAK33GEicWExVRFflXB5QAM7U3ZkD5ssaY+2JGxKCVcB5Q63Mp
+         XEilrnt2RNKuSGRqy0l+hhtHTP9Eyyb5a1o7VWmTmMoMoLmI9aLJZJDtQhkCF1URGf1q
+         r3LA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533657; x=1798138457;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797533681; x=1798138481;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=p9Cc5vlBLyPGbGaAGt0Rfhg3dtfmaYTu73KjFrekvXE=;
-        b=fLrWLbeuTY0qOWEtMIXfSl+PCrCQN9DO55nzgflOqXezH6udaLDLg7CHuJ2uvN7i5m
-         oT+TrOcY81deBBvIux5kho+UyufITO5n1lLIFCW0+gxllyTbeELL9vxQXrRHkABCcF7s
-         AvKAuFmtU7xM94e/o4DXunzU/HHr22fi1xqmMHOjJbPxxmIjvflYsWKL/NTyoe5mC2wX
-         wQF8hMr6sE4gehzv5cghC0QmWA+vZ/RHKQ6228Xn19mgJNilNgKJbTsoJH9+ybEe3RqK
-         9aEqJMAJgnoJ5GUyjxuUYRVVCbimy8YAKJer46XJVvp4jUDtXHkasmq8YZ1nfnUBqUiP
-         wd8w==
-X-Gm-Message-State: AB4q+uFIQcEDy/kuUf3eJNnit4nYBlegJDPogRmLQUP7q6S1X63ecUuD
-	C9DKYodq2rfjuRhA51Ja2OeXUFghkB1DJXgVraKD5ruhtSqWul8SkVqF
-X-Gm-Gg: AZFdTZfqgtPJr4MSsPpwQ+rxJre8F8oHgPPI7HfK9agJXoZnumW3tpByqwA8o0k9NuY
-	jZbHgGJOaD5fYywr1bLJMbTjDL3EFeVJs2jOv4hW02C4oRH3FLSIolkJPLqFKdspE3IJXoc7T05
-	Ge0aOCHQuovNpFuKR6nPG7VWwR3f9xAhAQZG9shkPyoXKqcO3MzQXyFXyLzRTCCpN4a4OPekTK2
-	51KQJiMU3kj4IKTUUOhzaDIBR1/I+J796dWqm0GdZkScQv+osxJU5oGXZ1Ux2BcfWxTxpRoB48+
-	b4QznxUPKuUaOcejgjwdsL+LuJM64pkCGs5uHzark58Q0+j353r/D6Sbq3lGYChfSZyHkhr6WcQ
-	pZl8d1qFPIGiIKjlX/XcIeYMQ2FAse7/bUv6CFfNCT1ZsivrwgzOa/+E/eZXIHUKVUkM0ermDdV
-	TFYkLdAPL3RzADf91WQSBshSXGyklXGMfyLoZ11perKPx4UsVN2bc/QP0XxwFw+0egxVA1GxdzX
-	9Oe9eU+eRL0+R06ZtDm0yIaRuW857aB4OW6XKs8+fsSe9ECraUmbpfGWVR5nJzpQ5RPkkw9aXkO
-	fZucnEEGa9X//e6wg+YLLDmMmCj2KS9TgM1WgIBJqNtYR5CnLKWrqOjBauj2fJ6WxjcTwLvg/VL
-	2YcM0vVa4w3Pv9hmtBcmSVlDR+Ch7rPYYTrDyI8nPN3szi+T3xhEL6ZhY5OHH9MQc
-X-Received: by 2002:a05:7300:80d2:b0:36f:202c:48 with SMTP id 5a478bee46e88-38a725d1881mr3424802eec.14.1797533657291;
-        Thu, 17 Dec 2026 10:54:17 -0800 (PST)
-Received: from ?IPV6:2601:646:a101:439d:1083:41d5:7d94:8824? ([2601:646:a101:439d:1083:41d5:7d94:8824])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9ee9sm21246165eec.7.2026.12.17.10.54.16
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 10:54:16 -0800 (PST)
-Message-ID: <bb5650e4-015f-47e5-b314-3ec783b3e1cb@gmail.com>
-Date: Thu, 17 Dec 2026 10:54:16 -0800
+        bh=kEzZHamZMjzImc/LdAa6RjCAx7s1DPa3B3jq7x64VGM=;
+        b=L69dRreXOWrzZpMMtP0INlKB1/W1KjPapw4DXzdAhhK2igbL5ANHTiyPWKEKabY3U1
+         wTsc9RmLB4t7FWt0ZFv+M0ku3B74i3nBJ+v/oOZLc+KAia8dMCZIdQ5dinhgMkWYiYBU
+         KSWYKhBc0Ok8fV5QKmfFH/ljvpOacAIRd7S42pd1iZJ7CF//EjzBGnoBfDwEZw8Jx4zt
+         f4z8CDwfhglUcYNaWAgChYlXaneqQtXAfu0NMO0Wl0hXGbimWs0SrjdOPobiYgxh3lMz
+         UzQrwsDNxfI6lTXb5y88fOQNGb/6tImrhQPjuswTw/RUtyX67I/wTOuRQ3/4L5r168yN
+         er/A==
+X-Gm-Message-State: AB4q+uFPCUMEsKaqtRsbgeTi/yJbw77nPOg6P0X8xztQ0mlV1Tm/fNoL
+	Ny0BX66n2Mnd4xUe3RF2ecPWj9vsEBz0CZhKYS1GGOdFiQi2HaybVfiApw5xd+44wOxaYGqj8TE
+	s34S91pM=
+X-Gm-Gg: AZFdTZeALjh1knhbpKNFOXqmLtRZb/YbXd30wu+IvIAJxpQZE5Bcs7m1Mnf+AhTEIw6
+	SYSP5JsZJwf3uwV/6nel40QMJUryTqPWWjTQGrslZ1tmOa7IrrJls5Oh8hDZ9kME6EKnYxwOgOW
+	IHbhc9NO/QYrJmrmsiqa1khWIM1QpY9/m15ohha+AvucsWVel17O3nzLA0I94kHAJEvJpBQzPt8
+	iAEiB1Rr0RxlAW0qBa10M6qA59x9JGKDpaaDDg8k2lorUg3DwuALHXp1Laevetbioo4rXHEQWnX
+	PHSJK8gmdQZfjlLDuMNPIMINu40odLsOTCK/t1G+z++VR3vJHIyCku/YI0gNbv7bcRpEE1BiMR5
+	UgeyOzcJRMlqzwk115bZfZaEuwTwv+TUtthrGbXx3NPG9C6RgguD5BFMgaXw3/QDVy/L8dgB7yQ
+	UMrsmWD2UZQjR33zxA3jTmzrutZOupaPCfw/xIQ3D8qmfo6FWF4N2stK4a6Nz6hPFiCgWQop3wS
+	78IBmqNHB5fBoJVngGUkVooAJxDdOr2ywJKvRp014drkZVfTowqcRH2KUvew9nmqNyqE7Ocgaky
+	WN5P8Xx+v1Y8bbJJwXBhW+JZTh2HTbCtXfDkmzXwsHX2Po1qtkseZYv6+1TiiXvlVv+MmgtLxaq
+	+XHj378W6h+tXn07p5bqn/5k7eohh2PV37UI=
+X-Received: by 2002:a05:6a00:a12:b0:8e3:873e:ccb5 with SMTP id d2e1a72fcca58-8f210629e7dmr2273922b3a.41.1797533681174;
+        Thu, 17 Dec 2026 10:54:41 -0800 (PST)
+Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79be2f9csm9238494b3a.31.2026.12.17.10.54.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 10:54:40 -0800 (PST)
+From: Stephen Hemminger <stephen@networkplumber.org>
+To: netdev@vger.kernel.org
+Cc: dsahern@kernel.org,
+	Stephen Hemminger <stephen@networkplumber.org>
+Subject: [PATCH iproute2-next] tc: JSON output for ematch expressions
+Date: Thu, 17 Dec 2026 10:54:36 -0800
+Message-ID: <20261217185436.461457-1-stephen@networkplumber.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,57 +94,252 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 04/11] selftests: drv-net: tc_flower_police:
- Test the policed rate and its scope
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- juanlu@fastmail.com, bobbyeshleman@meta.com, dw@davidwei.uk,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261215234136.574254-5-mohsin.bashr@gmail.com>
- <179751860853.3147.3273120040919427816@kernel.org>
-Content-Language: en-US
-From: Mohsin Bashir <mohsin.bashr@gmail.com>
-In-Reply-To: <179751860853.3147.3273120040919427816@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
->> +def _dst_ip_rule(cfg):
->> +    dst = _add_secondary_addr(cfg)
->> +    return f"protocol ipv6 flower dst_ip {dst}", dst
->> +
->> +
->>   def offload_flags(cfg):
->>       """
->>       Check that a skip_sw police rule is offloaded and reported in_hw, and
-> 
-> [Severity: Low]
-> If the iperf3 server has not exited within 5 seconds,
-> server.process() raises subprocess.TimeoutExpired out of this finally
-> block. Looking at cmd._process_terminate() in lib/py/utils.py, when
-> communicate() times out the child is neither killed nor reaped, and
-> proc.stdout and proc.stderr are never closed.
-> 
-> Nothing registers a defer() for the server either. The iperf3 -s -1
-> process can therefore outlive the test case. Since ksft_run() catches
-> the exception and moves on, police_rate and police_isolation would run
-> with a stray server and its pipes still around. The server could also
-> still be bound to an address that the deferred cleanup has already
-> removed.
-> 
-> On the error path, where done is False, the TimeoutExpired from the
-> finally block also replaces the KsftFailEx raised for the client
-> failure. The iperf3 client error then only shows up as implicit
-> exception context instead of being the reported failure.
-> 
-> Could you catch TimeoutExpired here and kill and reap the server,
-> similar to what kperf.py does? Or do you think this is better handled
-> generically in cmd.process(), so that other background users get the
-> same cleanup?
-> 
+The tc ematch printers never got converted to JSON output.  They wrote
+straight to the stream while their callers were already using print_*,
+so -j produced bare text in the middle of the object:
 
-The server runs with -1, so technically, it should only timeout if 
-iperf3 itself hangs. I believe this should be a separate fix in 
-cmd.process() instead of a test specific handling.
+          "handle": "1",
+          "flowid": "1:"
+    meta(nf_mark eq 5)
+    AND cmp(u8 at 0 layer 2 eq 1)
+
+Build the expression in a memory stream and print it as one value:
+
+          "handle": "1",
+          "flowid": "1:",
+          "ematch": "meta(nf_mark eq 5) AND cmp(u8 at 0 layer 2 eq 1)"
+
+Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
+---
+ tc/f_basic.c  |   2 +-
+ tc/f_cgroup.c |   2 +-
+ tc/f_flow.c   |   2 +-
+ tc/m_ematch.c | 109 +++++++++++++++++++++++++++++++++++++++++++-------
+ tc/m_ematch.h |   2 +-
+ 5 files changed, 98 insertions(+), 19 deletions(-)
+
+diff --git a/tc/f_basic.c b/tc/f_basic.c
+index eac9d19a..9ba529dc 100644
+--- a/tc/f_basic.c
++++ b/tc/f_basic.c
+@@ -126,7 +126,7 @@ static int basic_print_opt(const struct filter_util *qu, FILE *f,
+ 	}
+ 
+ 	if (tb[TCA_BASIC_EMATCHES])
+-		print_ematch(f, tb[TCA_BASIC_EMATCHES]);
++		print_ematch(tb[TCA_BASIC_EMATCHES]);
+ 
+ 	if (tb[TCA_BASIC_POLICE]) {
+ 		print_nl();
+diff --git a/tc/f_cgroup.c b/tc/f_cgroup.c
+index 9b94b62e..7f264d5f 100644
+--- a/tc/f_cgroup.c
++++ b/tc/f_cgroup.c
+@@ -89,7 +89,7 @@ static int cgroup_print_opt(const struct filter_util *qu, FILE *f,
+ 		print_0xhex(PRINT_ANY, "handle", "handle %#llx ", handle);
+ 
+ 	if (tb[TCA_CGROUP_EMATCHES])
+-		print_ematch(f, tb[TCA_CGROUP_EMATCHES]);
++		print_ematch(tb[TCA_CGROUP_EMATCHES]);
+ 
+ 	if (tb[TCA_CGROUP_POLICE]) {
+ 		print_nl();
+diff --git a/tc/f_flow.c b/tc/f_flow.c
+index 1a1faa90..bf3d7a67 100644
+--- a/tc/f_flow.c
++++ b/tc/f_flow.c
+@@ -345,7 +345,7 @@ static int flow_print_opt(const struct filter_util *fu, FILE *f, struct rtattr *
+ 			   rta_getattr_u32(tb[TCA_FLOW_PERTURB]));
+ 
+ 	if (tb[TCA_FLOW_EMATCHES])
+-		print_ematch(f, tb[TCA_FLOW_EMATCHES]);
++		print_ematch(tb[TCA_FLOW_EMATCHES]);
+ 	if (tb[TCA_FLOW_POLICE])
+ 		tc_print_police(tb[TCA_FLOW_POLICE]);
+ 	if (tb[TCA_FLOW_ACT]) {
+diff --git a/tc/m_ematch.c b/tc/m_ematch.c
+index 683d5486..a5f8b9dc 100644
+--- a/tc/m_ematch.c
++++ b/tc/m_ematch.c
+@@ -390,10 +390,43 @@ int parse_ematch(int *argc_p, char ***argv_p, int tca_id, struct nlmsghdr *n)
+ 	return 0;
+ }
+ 
++/*
++ * The ematch expression is laid out over several indented lines for human
++ * readers.  Neither JSON nor oneline mode can carry that layout: in JSON the
++ * whole expression is a single string value, and oneline needs the record to
++ * stay on one line.  Both collapse a line break to a single space, which
++ * keeps the terms apart; _SL_ covers the plaintext and oneline cases.
++ */
++static bool ematch_is_flat(void)
++{
++	return is_json_context() || oneline;
++}
++
++static void ematch_separate(FILE *fd)
++{
++	if (is_json_context())
++		fprintf(fd, " ");
++	else if (oneline)
++		fprintf(fd, "%s ", _SL_);
++	else
++		fprintf(fd, "%s", _SL_);
++}
++
++static void ematch_indent(FILE *fd, int depth)
++{
++	int n;
++
++	if (ematch_is_flat())
++		return;
++
++	for (n = 0; n < depth; n++)
++		fprintf(fd, "  ");
++}
++
+ static int print_ematch_seq(FILE *fd, struct rtattr **tb, int start,
+ 			    int prefix)
+ {
+-	int n, i = start;
++	int i = start;
+ 	struct tcf_ematch_hdr *hdr;
+ 	int dlen;
+ 	void *data;
+@@ -420,13 +453,19 @@ static int print_ematch_seq(FILE *fd, struct rtattr **tb, int start,
+ 				return -1;
+ 
+ 			ref = *(__u32 *) data;
+-			fprintf(fd, "(\n");
+-			for (n = 0; n <= prefix; n++)
+-				fprintf(fd, "  ");
++			fprintf(fd, "(");
++			/* The break after "(" and the one before ")" are part
++			 * of the indented layout; flattened output puts the
++			 * sub-expression right inside the parentheses.
++			 */
++			if (!ematch_is_flat()) {
++				ematch_separate(fd);
++				ematch_indent(fd, prefix + 1);
++			}
+ 			if (print_ematch_seq(fd, tb, ref + 1, prefix + 1) < 0)
+ 				return -1;
+-			for (n = 0; n < prefix; n++)
+-				fprintf(fd, "  ");
++			if (!ematch_is_flat())
++				ematch_indent(fd, prefix);
+ 			fprintf(fd, ") ");
+ 
+ 		} else {
+@@ -434,17 +473,22 @@ static int print_ematch_seq(FILE *fd, struct rtattr **tb, int start,
+ 
+ 			e = get_ematch_kind_num(hdr->kind);
+ 			if (e == NULL)
+-				fprintf(fd, "[unknown ematch %d]\n",
+-				    hdr->kind);
++				fprintf(fd, "[unknown ematch %d]", hdr->kind);
+ 			else {
+ 				fprintf(fd, "%s(", e->kind);
+ 				if (e->print_eopt(fd, hdr, data, dlen) < 0)
+ 					return -1;
+-				fprintf(fd, ")\n");
++				fprintf(fd, ")");
+ 			}
+-			if (hdr->flags & TCF_EM_REL_MASK)
+-				for (n = 0; n < prefix; n++)
+-					fprintf(fd, "  ");
++			/* The separator goes between terms: a trailing one
++			 * would show up as padding before a ")" or at the
++			 * end of the expression.
++			 */
++			if (hdr->flags & TCF_EM_REL_MASK) {
++				ematch_separate(fd);
++				ematch_indent(fd, prefix);
++			} else if (!ematch_is_flat())
++				ematch_separate(fd);
+ 		}
+ 
+ 		switch (hdr->flags & TCF_EM_REL_MASK) {
+@@ -480,7 +524,9 @@ static int print_ematch_list(FILE *fd, struct tcf_ematch_tree_hdr *hdr,
+ 		if (parse_rtattr_nested(tb, hdr->nmatches, rta) < 0)
+ 			goto errout;
+ 
+-		fprintf(fd, "\n  ");
++		if (!ematch_is_flat())
++			fprintf(fd, "%s", _SL_);
++		ematch_indent(fd, 1);
+ 		if (print_ematch_seq(fd, tb, 1, 1) < 0)
+ 			goto errout;
+ 	}
+@@ -491,10 +537,14 @@ errout:
+ 	return err;
+ }
+ 
+-int print_ematch(FILE *fd, const struct rtattr *rta)
++int print_ematch(const struct rtattr *rta)
+ {
+ 	struct rtattr *tb[TCA_EMATCH_TREE_MAX+1];
+ 	struct tcf_ematch_tree_hdr *hdr;
++	char *buf = NULL;
++	size_t len = 0;
++	FILE *expr;
++	int err;
+ 
+ 	if (parse_rtattr_nested(tb, TCA_EMATCH_TREE_MAX, rta) < 0)
+ 		return -1;
+@@ -516,7 +566,36 @@ int print_ematch(FILE *fd, const struct rtattr *rta)
+ 
+ 	hdr = RTA_DATA(tb[TCA_EMATCH_TREE_HDR]);
+ 
+-	return print_ematch_list(fd, hdr, tb[TCA_EMATCH_TREE_LIST]);
++	/*
++	 * Render into a memory stream first.  The ematch printers below are
++	 * all FILE * based, and buffering lets the finished expression be
++	 * handed to print_string() as a single "ematch" value - the callers
++	 * (basic, flow, cgroup) are JSON aware, so writing to their stream
++	 * directly would put raw text in the middle of the JSON output.
++	 */
++	expr = open_memstream(&buf, &len);
++	if (expr == NULL) {
++		fprintf(stderr, "Unable to allocate ematch buffer\n");
++		return -1;
++	}
++
++	err = print_ematch_list(expr, hdr, tb[TCA_EMATCH_TREE_LIST]);
++	fclose(expr);
++
++	/*
++	 * The last term is followed by a separator.  Trim it for JSON so the
++	 * string does not end in a space; the plaintext form keeps its
++	 * trailing newline, which is what ends the filter's output line.
++	 */
++	if (is_json_context())
++		while (len > 0 && buf[len - 1] == ' ')
++			buf[--len] = '\0';
++
++	if (err == 0 && len > 0)
++		print_string(PRINT_ANY, "ematch", "%s", buf);
++
++	free(buf);
++	return err;
+ }
+ 
+ struct bstr *bstr_alloc(const char *text)
+diff --git a/tc/m_ematch.h b/tc/m_ematch.h
+index c4443ee2..9cdd6fd0 100644
+--- a/tc/m_ematch.h
++++ b/tc/m_ematch.h
+@@ -104,7 +104,7 @@ static inline int parse_layer(const struct bstr *b)
+ __attribute__((format(printf, 5, 6)))
+ int em_parse_error(int err, struct bstr *args, struct bstr *carg,
+ 		   struct ematch_util *, char *fmt, ...);
+-int print_ematch(FILE *, const struct rtattr *);
++int print_ematch(const struct rtattr *);
+ int parse_ematch(int *, char ***, int, struct nlmsghdr *);
+ 
+ #endif
+-- 
+2.53.0
 
