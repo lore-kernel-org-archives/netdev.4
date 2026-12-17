@@ -1,60 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797529256;
-	b=tSSpMOzIPMBYMn2I+fq/a0l/PyYkkRVzrfQ2Hfl8aEp5jkaJbCNTuSKDm90W/JvEHSKJ
-	 p1K1AMTKXoePTONJsj0S43iYzGhGgG41uxVl6v5f0HurHaLMwkRNSDRAChlmM8RKesDI+
-	 bpSGhw6oCAm3CuJbONYGzxYklYXg+11Yudxl9TrT94IYwTooDdIEqZwXacpt2ArZuA8IK
-	 H7WNgFnEXicbC0TRQnn7SshTPVgPkzpklO+2pQuuOp8JAvzKCPLIdG6HX0hPuNhs/7NKD
-	 qRiUDrUyh8+/aXH2rvmbb1Yy4inT/iQbhH8J7LlUO8tPvPnaQVcGEyVLZ7OAiM3YlGw==
+	t=1797529281;
+	b=ukdcC1hLbEJyRyYTk/AJNlaI6IXlM63rgWHCpIv47ly515LEsBeZ/U+WdI2T9ODp19H8
+	 WeP6rQs4kNT3jSB6Hz9yBDp63uXh0UKrWcZovYpHG03kp8FmqHSQwsDVZAd7Pab7EWFDz
+	 gL6GXaySletgFtD8xLtPd6eZB4uBFaVPHnUJZNjw7VeftIA41tQrsWDZY3TPYDaCS4JKV
+	 mcktZMqIZYs3vg1RStjoIuRU+iW8e+8e+oQtS75w/zaci4AsoDy+jzkr52QoQ8e1oWO3H
+	 yTVEzzRi05g1hTf/Q+n5H404hKhjPE32RRJag91fcBgRYCcXTOwou/PB/69DqDHyfGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529256;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=FTX3TsobdXlcfXHeZIeqjnA5+yoTFqtxLRZehYufr3M=;
-	b=D+oxL8GRwD4yqb9TuEOCYMXcqA9aTfmXdxqNjd0QXnhBKBZo5GyXxGW3ngR4jxjmeyzW
-	 QToJ9vR2mTHFubO1RZGp1uYColdXM7LM0WCjPC94Gy478c2zM087M6izQ025SXzGxMekg
-	 736HkcHRzTdbd9ouVDclz5O5Mvvr93b0QCmzBHpt/cjYlrEO2sqCzsDsojnWYu7m22S52
-	 3HtO++jmBZjToqRNpSiK+7/0ZO6jY1YwKff9oELa7jzGHCrmQBFlOvH93WWMFgpVQgWWQ
-	 mYixJvW1cahEUK/gHL0LLve06HwWqFxm5utskCMF+jWJY5/QaDv6YS4i5+wMVR34/Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529281;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=4lRv7VyVZvWo269TiQ2VqnBbTDWDPHw1YCS6Zl3RUPM=;
+	b=t5Pd+WDGiDwCqFyu86wUCmfyctOl0uxwhJnxpT1SSO2KbbpZ8nf/qYN8jJ0pPDFQHhUN
+	 PmorVNnj/bRJ6a1zRMAz3rwVnR8QvRUmQt15IphQOGMzovam5qSU7Oc6NVU9phObg3Y7Q
+	 6G4kIJAFziBmgd5mIB8FoIk7Z0Ga9l9wLyILkeNFlCHRL1Zz604kmjsDvp2ob8iKCssr4
+	 s05XM41DmX8a59yEvjD2O0dEbcZFBRZatGrrUioQdPN7DEtfYip9ztZxaiE0I/IIE1FMR
+	 ab3TxYcu/tnGZFlCre5qb+fjPvaFJcca2C5dS6cPhYTnu8dc5KNX9tVjnJ4VA9bgFjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=H2BBNjbL;
-	arc=none smtp.remote-ip=109.224.244.122
-Received: from mail-244122.protonmail.ch (mail-244122.protonmail.ch [109.224.244.122])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=networkplumber.org;
+	spf=pass smtp.mailfrom=networkplumber.org;
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bjvV1oWS;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 308A8606A68D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:40:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 308A8606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2508606A6A3
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:41:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2508606A6A3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=H2BBNjbL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797529243; x=1797788443;
-	bh=FTX3TsobdXlcfXHeZIeqjnA5+yoTFqtxLRZehYufr3M=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=H2BBNjbLH9kQnJDXmqWlMlNntcKMAxmBlkkqCMlyzC6Z4b3M8bSodK8SFEFT5e/gZ
-	 OTD2aFI/3Q8EoJg69qn/kpQWny/wQmBhkPRepERQ2aIzJpiQHk9q3K1MFK+fDOresy
-	 bvIHmc7f3GHAFPbGUyghWQgWhSMbniA5PJVRnXcYyzOnfgdsH6QZN1tAg28Z/T25m9
-	 1ukEgvRa9fJ1xvh1ArY08AoiKKrRerniQk024ZW7qIDZpnQXxQapWdoVZLjt+X3JL+
-	 gcbTi5Ck1f9crIrwee7CYsL6DjDSevTr+FFiGwcZg/PG4YdinqhZSDbrSjh4lOnqVx
-	 8Dkp4puWjgv/Q==
-Date: Thu, 17 Dec 2026 17:40:38 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bjvV1oWS
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so828504a91.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:41:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797529280; x=1798134080; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4lRv7VyVZvWo269TiQ2VqnBbTDWDPHw1YCS6Zl3RUPM=;
+        b=bjvV1oWSvOG4xRdbJ3B0t+KPohbWY6BP09yPyZl/wo7VObDpPIFGPUvHbPvAMzOcV6
+         +vINya+kk//ymWr/U3EdMhuL3qeJQIAiJQXy3XMdNarCoac4CxXtXILZVQKUN0sMiM2Z
+         0O4h7FS08VUkM1y7fvFc0kM09qufU9a9f/p74nsZJaa0Uv7dgPLluKaPaLUCqNfZnOnD
+         3XFFggtD+5B0HH1QFSAUy9Bo5GeX1gawHBUrHQTU6w+yGAJG99G/ANa5VureWnu8YKtz
+         Z2VB9/4swWAvy1NPOWeVOiAkHbeFw1HLgN6eec2/KN3+A8q6sXblgHfMJIcskfoUVjbC
+         aapg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797529280; x=1798134080;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4lRv7VyVZvWo269TiQ2VqnBbTDWDPHw1YCS6Zl3RUPM=;
+        b=gnAzSybPN8o6o/WeI37qh1wHTOFDvfVmZYxl4ZOduTa4+qeHCxAvb2J4dwKul+gVvc
+         E5s853rXfcT2Xk5W75JiAL2kDXMdWvNtUMJkBp+kJM6BcXCtsFN1YFWA+2+Ui0ZaaBJ1
+         jXb0fzjpip3gq/ILMWxGF3GLW6cN3av1Sxwd7L8yUAwIcYgVhu41H0nv+iaW6Awvak1z
+         9paFypkZRTaPVOs6ka2D7EyKM2qj2rmgfE/XiB2OyknkeWWivIkJx+l/8R1+XHCoT+xI
+         SAVHxg11K/dC9tF9kvWRlLHVqhKW1NeXJF3qRRA2RT6fo7ISFXHwUKHm3g8EHUWKFBnZ
+         txOA==
+X-Gm-Message-State: AB4q+uFykfcwGvBGjBwK9sKWPqKR8D/rhbTtG2cTBzee1LbjwRA0kTPq
+	q89j2mzkU7Q8Uh0O+2DPDvTzbnaC5ks4qMviwWe4BcfWapSFS7sSdU+8LB5FHr/KFUVEIvKgDk/
+	1HCOyZOg=
+X-Gm-Gg: AZFdTZckVtOuLcDWw8TDcMKcmE9fr5lml20KpyMC+2s2Nzy6gZc8MeYtxUxbvpeYuIz
+	G8qgx1ElLGvjkRHY/1edsjuAq77qkfAk4/2SNVI25pYuC3kp8ImXtDiW4F77tnOW28ARuFxeb93
+	v4qQMBhrtpc9GxWexjtMMer74aDsDmeFvi2aWs78gCzJZ5gojhvJ8xM+S1EJreyAt94Qnt1vGng
+	N6we+CKiEY0an5hhIjiZHzbQqQOjxUv2NaS6sHzMExIZfhuDszj2ZBvY85GK0WzwDSX2FvpclcI
+	uYS7npiGfkftNTt3ifZMPFGt4BZRUt0KLI+tq0LIcNlaLvUNZxkh57ttiNHqeRt6BHZ0s8D80+K
+	j7+UTlV0vSdB69Ij9//m/8+AW05dKBa48KLu3Qy349HwH/tEwh2UDWJgHhC80mFZndAa43my6yk
+	Ks9h6bONfrikyDM5Fx4iwgVFVoJ+naZAneed2LIJX9e9hLD+/KfIWdzir/vg5Lff5/z46UIHmXt
+	MXE/El3Fdhubj7ssqCCz2XH7bYcbrqltVlolWzDdch2IpJB5Offxc2rZ/hHHY2Y91K9Wsgt2bSI
+	5grHd6YCPwDkf2xAIo2TVFZZRSkoamuyJjiksMSe74MPg3GD7pjkHFWIJ1AAER5BvdDo5gt5H6W
+	c/WLOHTRfld8ZoQ==
+X-Received: by 2002:a17:90b:4406:b0:3a7:9ec3:ea0e with SMTP id 98e67ed59e1d1-3b97013de88mr1752195a91.22.1797529280098;
+        Thu, 17 Dec 2026 09:41:20 -0800 (PST)
+Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba4ccbsm17318946a91.8.2026.12.17.09.41.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 09:41:19 -0800 (PST)
+From: Stephen Hemminger <stephen@networkplumber.org>
 To: netdev@vger.kernel.org
-From: Lee Keon-Hyeong <leegun25@proton.me>
-Cc: "David S.Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org
-Subject: [PATCH net 2/2] selftests: net: test ping flowlabel ownership
-Message-ID: <179752922045.186053.14105258601641997567@proton.me>
-In-Reply-To: <179752922044.186053.14700198201617141523@proton.me>
-References: <179752922044.186053.14700198201617141523@proton.me>
-Feedback-ID: 167971190:user:proton
-X-Pm-Message-ID: 116e2002b4de66e92827a8ae228ad9487589566d
+Cc: dsahern@kernel.org,
+	david.lebrun@uclouvain.be,
+	Stephen Hemminger <stephen@networkplumber.org>
+Subject: [PATCH iproute2] ip: lwtunnel: check for the seg6 HMAC TLV before reading it
+Date: Thu, 17 Dec 2026 09:41:01 -0800
+Message-ID: <20261217174111.160273-1-stephen@networkplumber.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,143 +95,49 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-The existing ping flowlabel tests check sends from the socket
-that owns the label but not from a second socket.
+Printing of SR6 HMAC will crash with a bogus route created
+with raw netlink. The function print_srh() takes SR6_FLAG1_HMAC
+to mean the last 40 bytes of the header are an HMAC TLV but
+was missing checks that data was valid.
 
-Extend the tests to check that a second socket cannot send
-with the exclusive label using either IPV6_FLOWINFO or
-sin6_flowinfo.  Check that sends without an explicit
-flowlabel still succeed.
+A tenant with CAP_NET_ADMIN in its own namespace can add such a route
+over raw netlink, which kills ip route show, ip nexthop show and
+ip monitor in the root namespace for as long as the route exists.
 
-Tested with ipv6_flowlabel -l 1 -p and -l 2 -p -s on 7.4-rc7
-and net/main.  Both tests fail on the unpatched kernels and
-pass with the fix applied.
-
-Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
+Fixes: e8493916a8ed ("iproute: add support for SR-IPv6 lwtunnel encapsulation")
+Reported-by: Anthropic OSS scanner (ANT-2026-R332ALXO)
+Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- tools/testing/selftests/net/ipv6_flowlabel.c | 52 +++++++++++++++++---
- 1 file changed, 45 insertions(+), 7 deletions(-)
+ ip/iproute_lwtunnel.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/tools/testing/selftests/net/ipv6_flowlabel.c b/tools/testing/s=
-elftests/net/ipv6_flowlabel.c
-index 708a982..b2fc290 100644
---- a/tools/testing/selftests/net/ipv6_flowlabel.c
-+++ b/tools/testing/selftests/net/ipv6_flowlabel.c
-@@ -50,9 +50,11 @@ static struct sockaddr_in6 addr =3D {
- =09.sin6_addr =3D IN6ADDR_LOOPBACK_INIT,
- };
-=20
--static void do_send(int fd, bool with_flowlabel, uint32_t flowlabel)
-+static void do_send(int fd, bool with_flowlabel, uint32_t flowlabel,
-+=09=09    int expected_errno)
- {
- =09char control[CMSG_SPACE(sizeof(flowlabel))] =3D {0};
-+=09struct sockaddr_in6 dst =3D addr;
- =09struct msghdr msg =3D {0};
- =09struct iovec iov =3D {
- =09=09.iov_base =3D (char *)cfg_data,
-@@ -69,8 +71,9 @@ static void do_send(int fd, bool with_flowlabel, uint32_t=
- flowlabel)
- =09msg.msg_iovlen =3D 1;
-=20
- =09if (use_flowinfo_send) {
--=09=09msg.msg_name =3D &addr;
--=09=09msg.msg_namelen =3D sizeof(addr);
-+=09=09dst.sin6_flowinfo =3D htonl(flowlabel);
-+=09=09msg.msg_name =3D &dst;
-+=09=09msg.msg_namelen =3D sizeof(dst);
- =09} else if (with_flowlabel) {
- =09=09struct cmsghdr *cm;
-=20
-@@ -84,9 +87,20 @@ static void do_send(int fd, bool with_flowlabel, uint32_=
-t flowlabel)
- =09=09msg.msg_controllen =3D sizeof(control);
- =09}
-=20
-+=09errno =3D 0;
- =09ret =3D sendmsg(fd, &msg, 0);
-+=09if (expected_errno) {
-+=09=09if (ret !=3D -1 || errno !=3D expected_errno)
-+=09=09=09error(1, 0, "send label %u: ret=3D%d errno=3D%d, expected errno=
-=3D%d",
-+=09=09=09      flowlabel, ret, errno, expected_errno);
-+=09=09fprintf(stderr, "send with label %u rejected as expected\n",
-+=09=09=09flowlabel);
-+=09=09return;
-+=09}
- =09if (ret =3D=3D -1)
- =09=09error(1, errno, "send");
-+=09if (ret !=3D (int)iov.iov_len)
-+=09=09error(1, 0, "send: length mismatch");
-=20
- =09if (with_flowlabel)
- =09=09fprintf(stderr, "sent with label %u\n", flowlabel);
-@@ -151,6 +165,28 @@ parse_cmsg:
- =09}
+diff --git a/ip/iproute_lwtunnel.c b/ip/iproute_lwtunnel.c
+index 91cc772e..bf15de4b 100644
+--- a/ip/iproute_lwtunnel.c
++++ b/ip/iproute_lwtunnel.c
+@@ -120,13 +120,15 @@ static void print_srh(FILE *fp, struct ipv6_sr_hdr *srh)
+ 	else
+ 		fprintf(fp, "] ");
+
+-	if (sr_has_hmac(srh)) {
++	if (sr_has_hmac(srh) &&
++	    srh->hdrlen >= (srh->first_segment + 1) * 2 + 5) {
+ 		unsigned int offset = ((srh->hdrlen + 1) << 3) - 40;
+-		struct sr6_tlv_hmac *tlv;
++		const struct sr6_tlv_hmac *tlv
++			= (struct sr6_tlv_hmac *)((char *)srh + offset);
+
+-		tlv = (struct sr6_tlv_hmac *)((char *)srh + offset);
+-		print_0xhex(PRINT_ANY, "hmac",
+-			    "hmac %llX ", ntohl(tlv->hmackeyid));
++		if (tlv->tlvhdr.type == SR6_TLV_HMAC && tlv->tlvhdr.len == 38)
++			print_0xhex(PRINT_ANY, "hmac",
++				    "hmac %llX ", ntohl(tlv->hmackeyid));
+ 	}
  }
-=20
-+static void test_ping_flowlabel_ownership(void)
-+{
-+=09const int one =3D 1;
-+=09int fd;
-+
-+=09fd =3D socket(PF_INET6, SOCK_DGRAM, IPPROTO_ICMPV6);
-+=09if (fd =3D=3D -1)
-+=09=09error(1, errno, "socket ping");
-+
-+=09if (connect(fd, (void *)&addr, sizeof(addr)))
-+=09=09error(1, errno, "connect ping");
-+=09if (use_flowinfo_send &&
-+=09    setsockopt(fd, SOL_IPV6, IPV6_FLOWINFO_SEND, &one, sizeof(one)))
-+=09=09error(1, errno, "setsockopt flowinfo_send");
-+
-+=09do_send(fd, true, cfg_label, EINVAL);
-+=09do_send(fd, false, 0, 0);
-+
-+=09if (close(fd))
-+=09=09error(1, errno, "close ping");
-+}
-+
- static bool get_autoflowlabel_enabled(void)
- {
- =09int fd, ret;
-@@ -245,26 +281,28 @@ int main(int argc, char **argv)
-=20
- =09if (get_autoflowlabel_enabled()) {
- =09=09fprintf(stderr, "send no label: recv auto flowlabel\n");
--=09=09do_send(fdt, false, 0);
-+=09=09do_send(fdt, false, 0, 0);
- =09=09do_recv(fdr, true, FLOWLABEL_WILDCARD);
- =09} else {
- =09=09fprintf(stderr, "send no label: recv no label (auto off)\n");
--=09=09do_send(fdt, false, 0);
-+=09=09do_send(fdt, false, 0, 0);
- =09=09do_recv(fdr, false, 0);
- =09}
-=20
- =09if (use_flowinfo_send) {
- =09=09fprintf(stderr, "using IPV6_FLOWINFO_SEND to send label\n");
--=09=09addr.sin6_flowinfo =3D htonl(cfg_label);
- =09=09if (setsockopt(fdt, SOL_IPV6, IPV6_FLOWINFO_SEND, &one,
- =09=09=09       sizeof(one)) =3D=3D -1)
- =09=09=09error(1, errno, "setsockopt flowinfo_send");
- =09}
-=20
- =09fprintf(stderr, "send label\n");
--=09do_send(fdt, true, cfg_label);
-+=09do_send(fdt, true, cfg_label, 0);
- =09do_recv(fdr, true, cfg_label);
-=20
-+=09if (use_ping)
-+=09=09test_ping_flowlabel_ownership();
-+
- =09if (close(fdr))
- =09=09error(1, errno, "close r");
- =09if (!use_ping && close(fdt))
---=20
-2.56.1
 
+--
+2.53.0
 
