@@ -1,100 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797539287;
-	b=PFNadmohPEFFB2B0UThYACy+8dyIUWHr/zFY17EHJ7AO9RlxpWiaRCaFJNICc18bOdTP
-	 kGTZd+6tAwa8g+6dAJ4qX4EpY150yd55mUpxlv+Qw2P6WsP1A7/aMB0ZvyLGQGEpA2t7i
-	 H1L7RkWMUA3K9tF/XOfoZ9BiE7z3YXqp2GL9tKQ6KKFT7mXDgUGN5VLzrEtGfLiy7D8eL
-	 vV37GYni9DO5rXGBXL9sYnVbNicbIXxGLEKeXQXR5X2w+2F3k+fgtc9fKJDNjU0EyUewR
-	 PUjkdBwrvg2PlN0CJwaTzdLyZ9bLLgWZV9IjpVmRvIyTkD3kNtIn9vjWuLkoTCeKQ4A==
+	t=1797539300;
+	b=oDK8zr1I5T9O7UYxQrNobnjP3TT+PlGw9W/RkS+sBVZ3ZkR6HgH9hXGlYHBBp8yqK7Gv
+	 7r+28E/FSCnYdqDj0lBWap9nM/C7VVKh3LONoTplWR7JDftDb6u44O3/inUTMq7E9A80E
+	 BN31ayHDwzrM/Ug7q8owghl50VLsytl/822KH60M/aMi3cYFQNgISrpUolxZ3eIwmmG5C
+	 JDHSqK6rQE2kiqhFpnBnlYjs3aSXaofO3LHonvaAJ3nKizTu96/8JNt4uFrBaano0e7t6
+	 lQGfQaTQAV5zJIqLaoUBW7pCVLv2BPAE+wYJcI0/e9WZle0HVj0j3b+J6GOlbv4+M0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797539287;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=jnFnryd+U5d308gWMb4bNM7K2Ky5jUvS5uQ3+RCR7sI=;
-	b=tiR8G5SYroZiHtzsFElwXRdpoV3pk3GsXxW1J2aAV8Uf0RWIv086OpU1gfQBR+ZqCOvI
-	 ZWbF+rX2YgGFgqIelMdWdEpxlZrGmRDnpiR3D0rS3DhI150a21ikA5dg4P7V1mGYcgRi9
-	 ydpIggRxDxlnQ98nrh8HpxTfoZOwGa4CCpaqvAx34ODUcNQwuWsVXa1LYSoPr+iPiUaK1
-	 Tuf8vfOPkFiJJFJpjvsnH7K35yWdMaf6ja7ddQYjSAILO9AVv0TJMbP7R9RYwYB4kHwEr
-	 oDR4v1q/U7cyXd01bsmU1pXFB2F3C1V9Bai/epp/9jgCgaYAceVu77J5Ni3Fy6XGORw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797539300;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ZNTJKaKE+MOOTdP33u4N+tcBVTALCpMv5bMMsGqpQk8=;
+	b=gvPv4qYjOIXmDNGML+RU9bTceRfjxsMHezFCL2F2LO97OuUhjj4cS8AN9oXELsu3Ds6n
+	 /GLVObY2y6oZmnOpQ7elMNk3BFNeek9EBnyfz7YuJOHnQhOZZJ8nGBWRhuJBa17yoKZdY
+	 0rdHD3QbagVDhD1Vp9VxTxFhXy4uljzazmBCHtoXjgZl+dBG442rD1Wi0h0zWw3JckG/k
+	 a8F8i0kbJPfD1dNEbPAn/yGJZ/wy75GEqA1ApBZnkRmlRi29/fYHo7iH9LOmPownxJUs1
+	 daYYJiKknYSkcF4QJKoWJF2JAqsA5IMpI3u5s2n2k4pOAlMDatYtSxDO6+SF7i5B3zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Di9KwqQj;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kc0SzgtU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50AAB606A32D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 20:28:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50AAB606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7260606A31D;
+	Thu, 17 Dec 2026 20:28:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Di9KwqQj
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38699cf08dfso1733345eec.1
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 12:28:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797539285; x=1798144085; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jnFnryd+U5d308gWMb4bNM7K2Ky5jUvS5uQ3+RCR7sI=;
-        b=Di9KwqQjaSbqOEHHIPMCiM+dG3/wXeehoSkgbQopoWegviGZV4Um+ViRvb0XFuUMQ6
-         lORt1FKPhLOqCgzRzKWuHFw4tmh0LipXFt7oNO24vzjFc5mE1bUCeE1HtA98oQal6iCs
-         2Z97I36YEHtSdPRZbJEmtZ8PbpJtpyPUjZAYerDfW3xDnS5FwRnGOO39mZSr0ao6HPVg
-         qxV3ZrtVeAq7HUoePgXLiYx5BOkSdU/XGz+hh1hzT9iZEo9T79eRKSYwFeBcGk6DX7t0
-         VHxiUGJ7kCfyf7Vr0z4Ol8J3fr0bGlkvzpRk4LxvJr1urvxMnPAZOBwbuxc+S9FahwI6
-         mwkA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797539285; x=1798144085;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jnFnryd+U5d308gWMb4bNM7K2Ky5jUvS5uQ3+RCR7sI=;
-        b=tvIL/7Rhcs3Rqiaguc0CZHa3S+mrieOU8GRQidnfKIcc1XW8EPlaEmXjx+83rlGZEP
-         eSNBoz7RvoVAVA9tyvGfhGpRpmtG5XFPB1hzR5lWtgjR0rLEeIj/qMNBGQoQP1Wi2lGP
-         qiRgX6zEfBZNeyF9PJogTBy8DS7ZTC+XRlWSd29lAvhSF3LJ1m638Prf9tr/7VmXlNnP
-         fRxNk4zzqKpszlLe+EJjF/X5YcCtNcCk1pYiRwWhZJIcBA9lopQjQoCuIzqgGrKFUlcu
-         I1q1oeo1dl/4emLukp0hk0r9z/lBNlFF4YyjJJ3rCknHvILDsvMHJYKByn+iXRY21wDm
-         GWUg==
-X-Forwarded-Encrypted: i=1; AL+hErH4/8X8+xgjaGdc1HitbqrkO9o8zteZ7jbtI2ZxKw7JLFnirwG9GnTpuJgNyZPzm+Z5cUq1M20=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHO05TXTCapIa8ktmuVsDK/3qxuwykHSvU6NX/ZGyqaZChQ0Vgq
-	DeUOhmw9BbExuoGO82XJpsahG4Qc/ARkBPpIB+A/PrOLEwMw3veeLJKA
-X-Gm-Gg: AZFdTZeW8QSGx3UH4rViJXq6CbsKdAP6b1rdbgFJsstE9BB8IH7ZUTDIWAy1eRXcucm
-	Cw5uOJunaRXO3FNTMwx0eNS2vvvF9iXyHQb11wcSNPSRqs/iU+eJ/a/+R0eFjb84c/pEvqAfh9L
-	uocXH7V7TzRW1AF/4nwP0nbFGsuBaNB1tM5WDXsk/lBVvtHjmXcrv78uF2JWTLD25EDjmUGL96g
-	INUxLym0tVedg98h+KUJjVpDrZkCGrhwFj1FibzdSstAgEObAf9sK1HnWi2dtRKApBHVD7cLWQ4
-	8GghGLOSpZYBXLJfczUcmvAWj9MbjrX0wjBt61Ok/WAcIJrKUaUh7dRJV3Yrf0szb+tSqNMbLQ2
-	V0qlI7bY09nJJeJFBkjzxsd0WQxmQXv1rE77tkwMCdD9rZS7//nqjoiW2ulKgHKMCIgnIbiMRjk
-	7GxoMIiyhG7fc6LbeYspRCjuePO6CKSGW+CNBR4wY3c9+LPGXoeUD5GBCo1f+7I+KW3VYB89Ha1
-	LWrXYHaVVvCspYCR3/OepQRajHRMxN1vEqpc+CZj3zUeGEqco/+Tcnz2eFXERaKyk3OpvjIE+43
-	KAt+M/tKQa0p8LOmY0uw/e0W4F39RGTuLL0DLFD7Od2a3/tJTp425R/AwQrekDsGq+qdlk/+mjP
-	kqfsb8GDhEyhI7O8vj/8KunqAXFEkiOjOTkQ=
-X-Received: by 2002:a05:7300:a59a:b0:386:b26b:d67a with SMTP id 5a478bee46e88-38a725ca4c7mr3185208eec.12.1797539284943;
-        Thu, 17 Dec 2026 12:28:04 -0800 (PST)
-Received: from Desktop-Devnak.lan ([182.130.250.223])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f9dcesm21462089eec.12.2026.12.17.12.28.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 12:28:04 -0800 (PST)
-From: Beyonme Devnak <devnakx@gmail.com>
-To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	cake@lists.bufferbloat.net,
-	Beyonme Devnak <devnakx@gmail.com>
-Subject: [PATCH net] net/sched: sch_cake: initialize cobalt rec_inv_sqrt in cobalt_vars_init()
-Date: Fri, 18 Dec 2026 04:27:48 +0800
-Message-ID: <20261217202748.8783-1-devnakx@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kc0SzgtU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEE311F000DA;
+	Thu, 17 Dec 2026 20:28:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797539300;
+	bh=ZNTJKaKE+MOOTdP33u4N+tcBVTALCpMv5bMMsGqpQk8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=kc0SzgtUbu0l688a+oJlkKg3JRtBm1Tjt3/9fUcDTHTBieOGc1jQF1H08lDg1kEH2
+	 79hpilhoqNr/XwvnWizipTHy12Um0CsAUGtuQBao/CuNi0Wnt4ct1JmBWIgLAb/26x
+	 7+idUH1UewMF1QDDnXsOPCear4a028JUG5tI1+kPdnZksVnKtnxrbygRESMMGJwvHY
+	 4q+kZJYLYvsV2GGkI+IEhwlG3xUqprL8zB4UNMoY06Upwj9ydoSy/rPSFnr6p40Xoo
+	 xeOumvNg8grLwFr5uYap/gJYFYXcVnT0TraGW6kAfFtlPn9bUwCBzPzdqsQMX5MEqV
+	 nq49cEYURsaDA==
+Subject:
+ Re: [PATCH wpan v2 2/3] mac802154: Fix the cleanup after a failed start
+From: netdev-bot+sashiko@kernel.org
+To: shyckless@gmail.com
+Cc: alex.aring@gmail.com, miquel.raynal@bootlin.com,
+ linux-wpan@vger.kernel.org, pabeni@redhat.com, edumazet@kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, linux-kernel@vger.kernel.org,
+ michael.hennerich@analog.com, horms@kernel.org, netdev@vger.kernel.org,
+ kuba@kernel.org
+Date: Thu, 17 Dec 2026 20:28:19 +0000
+Message-ID: <179753929944.3147.13408884097473125631@kernel.org>
+In-Reply-To: <20261214-wpan-v2-2-c4688fefa57a@gmail.com>
+References: <20261214-wpan-v2-2-c4688fefa57a@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,51 +65,268 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-cobalt_vars_init() clears struct cobalt_vars with memset(), leaving
-vars->rec_inv_sqrt set to 0 instead of inv_sqrt_cache[0] (~0U).
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-As noted in the comment above cobalt_should_drop(), both entries 0 and 1
-of inv_sqrt_cache[] are ~0U (~1.0 in Q0.32 fixed-point) so that the first
-packet exceeding the sojourn target schedules vars->drop_next at
-now + p->interval via cobalt_control(). However, on a freshly initialized
-flow bucket where cobalt_invsqrt() has never been called,
-vars->rec_inv_sqrt is still 0. As a result:
+Critical: 0 · High: 1 · Medium: 3 · Low: 0
 
-1. On the first over-target packet, cobalt_should_drop() sets
-   vars->dropping = true, sets vars->count = 1, and computes
-   vars->drop_next = cobalt_control(now, p->interval, 0) = now.
-2. On the very next over-target packet, next_due evaluates to true
-   immediately (without waiting p->interval), causing a premature
-   drop or ECN mark on transient slow-start bursts.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Once that first premature drop or mark occurs, cobalt_invsqrt() populates
-vars->rec_inv_sqrt from inv_sqrt_cache[], masking the bug for subsequent
-flows hashing to the same bucket.
+- [High] mac802154_scan_cleanup_locked() (net/mac802154/scan.c) still
+  drops the return value of drv_start(local, sdata->required_filtering,…
+- [Medium] The patch adds a rule to the ieee802154_ops kernel-doc
+  (include/net/mac802154.h): a failed start() "must undo what it did,…
+- [Medium] ieee802154: mcr20a: regmap cache desync leaves radio IDLE
+  after failed start
+- [Medium] mac802154: adf7242_rx_cal_work() keeps running after ifdown on
+  start error
 
-Initialize vars->rec_inv_sqrt to inv_sqrt_cache[0] in cobalt_vars_init()
-so fresh flow buckets wait a full interval before the first congestion
-signal as intended.
+--
 
-Fixes: 046f6fd5daef ("sched: Add Common Applications Kept Enhanced (cake) qdisc")
-Signed-off-by: Beyonme Devnak <devnakx@gmail.com>
----
- net/sched/sch_cake.c | 1 +
- 1 file changed, 1 insertion(+)
+mac802154: Fix the cleanup after a failed start
 
-diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
-index c1652c0..ea539a3 100644
---- a/net/sched/sch_cake.c
-+++ b/net/sched/sch_cake.c
-@@ -428,6 +428,7 @@ static void cobalt_invsqrt(struct cobalt_vars *vars, u32 count)
- static void cobalt_vars_init(struct cobalt_vars *vars)
- {
- 	memset(vars, 0, sizeof(*vars));
-+	vars->rec_inv_sqrt = inv_sqrt_cache[0];
- }
- 
- /* CoDel control_law is t + interval/sqrt(count)
+With this patch, drv_start() clears local->started when the driver's
+start() fails, so later drv_stop() calls return early. It also adds
+disable_irq() to the error paths of at86rf230_start(), adf7242_start() and
+mcr20a_start(), and makes adf7242 cancel its calibration work. The
+ieee802154_ops kernel-doc now says that a failed start must undo its own
+work.
+
+> diff --git a/drivers/net/ieee802154/at86rf230.c b/drivers/net/ieee802154/at86rf230.c
+> index f1adca942e3dc..416ed8e210d81 100644
+> --- a/drivers/net/ieee802154/at86rf230.c
+> +++ b/drivers/net/ieee802154/at86rf230.c
+> @@ -913,11 +913,16 @@ static int
+>  at86rf230_start(struct ieee802154_hw *hw)
+>  {
+>  	struct at86rf230_local *lp = hw->priv;
+> +	int ret;
+>  
+>  	at86rf230_awake(lp);
+>  	enable_irq(lp->spi->irq);
+>  
+> -	return at86rf230_sync_state_change(lp, STATE_RX_AACK_ON);
+> +	ret = at86rf230_sync_state_change(lp, STATE_RX_AACK_ON);
+> +	if (ret)
+> +		disable_irq(lp->spi->irq);
+> +
+> +	return ret;
+>  }
+
+[Severity: Medium]
+With this patch, can adf7242_rx_cal_work() keep running after the
+interface is taken down?
+
+The new error path cancels lp->work and clears FLAG_START, but the work
+can be armed again afterwards. mac802154_scan_cleanup_locked() calls
+ieee802154_mlme_op_post(), which wakes the TX queue, and then ignores
+the return value of drv_start(). If adf7242_start() fails there, the
+interface stays up with the queue running, and local->started is now
+false.
+
+Neither ieee802154_tx() nor adf7242_xmit() checks local->started or
+FLAG_START, so the next frame still reaches adf7242_xmit(). With the
+IRQ disabled, the wait on tx_complete times out. The err: label then
+calls adf7242_cmd_rx() unconditionally, which does:
+
+    mod_delayed_work(lp->wqueue, &lp->work, msecs_to_jiffies(400));
+
+adf7242_rx_cal_work() only checks FLAG_XMIT, not FLAG_START. It calls
+adf7242_cmd_rx() again, so it re-arms itself every 400ms and keeps
+sending CMD_RC_PHY_RDY and CMD_RC_RX over SPI.
+
+When the interface is closed, ieee802154_stop_device() calls
+drv_stop(). drv_stop() now returns early because local->started is
+false, so adf7242_stop() and its cancel_delayed_work_sync(&lp->work)
+are never reached. The work keeps running with the interface down
+until adf7242_remove() cancels it. Before this patch, ifdown always
+reached adf7242_stop() in this case.
+
+Should adf7242_rx_cal_work() and the adf7242_xmit() error path check
+FLAG_START before re-arming the work? Or should mac802154 stop the TX
+path when the restart in the scan cleanup fails?
+
+[Severity: Medium]
+
+The new kernel-doc for start says a failed start "must undo what it did,
+because stop is not called after a failed start". Does this error path do
+that?
+
+Only enable_irq() is undone here. The SLP_TR change made by
+at86rf230_awake() is left in place.
+
+On a timeout, at86rf230_sync_state_change() starts an async recovery and
+returns:
+
+    if (!rc) {
+        at86rf230_async_error(lp, &lp->state, -ETIMEDOUT);
+        return -ETIMEDOUT;
+    }
+
+That recovery then reaches at86rf230_async_error_recover():
+
+    at86rf230_async_state_change(lp, ctx, STATE_RX_AACK_ON,
+                                 at86rf230_async_error_recover_complete);
+
+So after start() has returned the error, the chip ends up awake in
+RX_AACK_ON. It receives and auto-ACKs frames that match its address
+filter, while the host IRQ is masked.
+
+at86rf230_stop() does FORCE_TRX_OFF and then at86rf230_sleep(). It is the
+only code that puts the chip back to sleep. Because drv_start() now clears
+local->started, paths that used to reach at86rf230_stop() no longer do.
+
+One example is a failed ieee802154_resume():
+
+    ret = drv_start(local, local->phy->filtering, &local->addr_filt);
+    if (ret)
+        return ret;
+
+When the interface is closed after that,
+ieee802154_stop_device()->drv_stop() now returns early. The same happens
+when a restart fails in mac802154_scan_cleanup_locked() and the interface
+is closed later. Before this patch, both paths called at86rf230_stop().
+
+Can this leave the transceiver powered and ACKing after the interface is
+down? Can stale IRQ and frame buffer state then be serviced on the next
+enable_irq()?
+
+The commit message explains why stop() can't be called right away while
+the recovery still uses lp->state. It doesn't explain why the radio is
+left awake with no cleanup later.
+
+The other two drivers also leave some state that their own stop()
+callbacks would reset:
+
+adf7242_start() doesn't send CMD_RC_IDLE or call adf7242_clear_irqstat()
+on its error path.
+
+mcr20a_start() leaves the SEQ interrupt unmasked in DAR_PHY_CTRL2 on its
+error path, and it doesn't write MCR20A_XCVSEQ_IDLE.
+
+[ ... ]
+
+> diff --git a/net/mac802154/driver-ops.h b/net/mac802154/driver-ops.h
+> index 1f5fe1df3e108..4e6c5c6d920e5 100644
+> --- a/net/mac802154/driver-ops.h
+> +++ b/net/mac802154/driver-ops.h
+> @@ -209,6 +209,10 @@ static inline int drv_start(struct ieee802154_local *local,
+>  	smp_mb();
+>  	ret = local->ops->start(&local->hw);
+>  	trace_802154_drv_return_int(local, ret);
+> +	/* A failed start() cleans up after itself, do not call stop() for it */
+> +	if (ret)
+> +		local->started = false;
+> +
+>  	return ret;
+>  }
+
+[Severity: Medium]
+If one of the regmap_update_bits() calls fails here, can the next
+start() silently skip the register write it depends on?
+
+mcr20a_dar_regmap uses REGCACHE_MAPLE, and mcr20a_dar_volatile() only
+marks DAR_IRQ_STS1..3 as volatile. That means DAR_PHY_CTRL1 and
+DAR_PHY_CTRL2 are cached. _regmap_write() updates the cache with
+regcache_write() before calling map->reg_write(). It does not roll the
+cache back when the SPI write fails. _regmap_update_bits() then
+compares against the cached value and skips the bus write when nothing
+would change.
+
+So if the DAR_PHY_CTRL1 update to MCR20A_XCVSEQ_RX fails, the cache
+holds RX while the chip is still in MCR20A_XCVSEQ_IDLE. The
+err_disable_irq path only calls disable_irq().
+
+Before this patch, the scan path happened to repair this. When the
+worker's drv_start() failed, mac802154_scan_cleanup_locked() called
+drv_stop(), and mcr20a_stop() wrote MCR20A_XCVSEQ_IDLE to
+DAR_PHY_CTRL1. That value differs from the cached RX, so the write
+reached the chip and the cache matched again.
+
+Now drv_start() clears local->started, so that drv_stop() returns
+early. The following drv_start() in mac802154_scan_cleanup_locked()
+runs mcr20a_start() again. The DAR_PHY_CTRL1 update sees
+MCR20A_XCVSEQ_RX in the cache, skips the SPI write and returns 0. The
+driver reports success and local->started becomes true, but the
+transceiver stays idle and receives nothing until something else
+writes DAR_PHY_CTRL1.
+
+The DAR_PHY_CTRL2_SEQMSK update has the same problem. If it fails, the
+cache says the SEQ interrupt is unmasked, and a later start() won't
+write it again.
+
+The new kernel-doc says a failed start() must undo its own work.
+Should this error path also resynchronize these registers? For
+example, it could drop the cached entries with regcache_drop_region()
+or mark the cache dirty. Writing MCR20A_XCVSEQ_IDLE back may not be
+enough if the bus is still failing.
+
+[Severity: High]
+
+What happens when this path is hit from mac802154_scan_cleanup_locked()?
+That caller still ignores the return value:
+
+net/mac802154/scan.c:mac802154_scan_cleanup_locked() {
+    ...
+    /* Cleanup software stack */
+    ieee802154_mlme_op_post(local);
+    ...
+    drv_stop(local);
+    synchronize_net();
+    sdata->required_filtering = sdata->iface_default_filtering;
+    drv_start(local, sdata->required_filtering, &local->addr_filt);
+
+    return 0;
+}
+
+Before this patch, a failed restart there left the driver IRQ enabled and
+local->started set to true. For at86rf230, the async recovery put the chip
+back into RX_AACK_ON, so the interface kept working.
+
+With this patch, at86rf230_start() calls disable_irq() after -ETIMEDOUT,
+mcr20a_start() calls disable_irq() at err_disable_irq, and local->started
+is cleared. The interface is still up, though, and
+ieee802154_mlme_op_post() has already released the TX queue.
+
+Nothing on the TX path checks local->started:
+
+ieee802154_subif_start_xmit()
+  ieee802154_hot_tx()
+    ieee802154_tx()
+      ieee802154_hold_queue()
+      atomic_inc(&local->phy->ongoing_txs)
+      drv_xmit_async()
+
+at86rf230 and mcr20a complete TX only from their IRQ handlers:
+
+at86rf230_isr()->...->at86rf230_tx_complete()
+mcr20a_irq_isr()->...->mcr20a_handle_tx_complete()
+
+With the IRQ disabled, does the first frame ever complete? If it doesn't,
+ongoing_txs stays non-zero and the queue stays held.
+
+In that case, bringing the last interface down would hang while RTNL is
+held:
+
+mac802154_slave_close()
+  ieee802154_sync_and_hold_queue()
+    ieee802154_sync_queue()
+      wait_event(local->phy->sync_txq,
+                 !atomic_read(&local->phy->ongoing_txs));
+
+This can happen when a scan is aborted or finishes, and the restart in the
+cleanup then fails. That includes the end_scan path in
+mac802154_scan_worker() after the worker's own drv_start() fails.
+
+The later patch in the series, "mac802154: Hold the RTNL while the scan
+worker restarts the device", only moves where RTNL is taken. The cleanup
+still ignores the return value of drv_start(), so the problem remains at
+the end of the series.
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-wpan-v2-0-c4688fefa57a%40gmail.com
