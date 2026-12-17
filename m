@@ -1,49 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797509406;
-	b=4kp28s3FND0ps45032AeaWRh+cid8T+orshQ2h1PoWfZvPbJcsPtIe1+IAzkzNphePIE
-	 23qbHXIoQgWlDK3YdY1UjVW5p4VETErcEG/KZBoilMDp4twDBZv1aMvhIp5gjSKfwpClN
-	 xvFQzG5EXD/QVPDW+tX04NxsCPLoKG9E3q7uWpn+DUEGChmitUfStJQlw1RUn/uvmmLT/
-	 gdJKMeTu0c7fuJq2syP5yi0xs9THdcbAlyee3Scpe3TQLW8dw/kVe70yzXUPfTEpxZXJw
-	 UnsY4x4VYJDzireMdWnfjOAq632HYd3sQWNhX53z4BNWEcTIpMXgpi/YYatRsbEIhJQ==
+	t=1797509511;
+	b=NNtnfaFEzj08NAH8oaXjzIm5GH8DoGPuLx3QR1+1QOTnMMADi2SbrIl3oJYvuHt9lGHf
+	 LRgPwen62tgSbQDpIfTAqxeVxOiN1qfp1Wl2kb1Ak1VbYbpz7CNzaLLOQaQjgOXaAd57a
+	 LLa2B7Nj+DlSHCawCUcqle8mF1uzeTeHSdzWFonaUvebMP8+F2k+GiPw9xT3VQWmkVC1x
+	 rSIn9heZs72co+OlxW474pPEsBcXCiWJs/BXi7WeY45LOLQ0HvSUpaVQ7dINm5qy+QLB6
+	 iEGYCNmmxG+7nVlugvCRY0jzJ41raemle8oV+HYcTsMMWwtIwTsLPmQ/WD8NKJNM0eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509406;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=ejVmsWxQzx9+IBUBjkXeyjKwp6bX2TRdKyjHHlcSsFc=;
-	b=W3HHiX/W1hR5fmRKn16FFnh5p+fJLAdi9HymulPKRMtrqdNBlQMu1yFmfUZKq8zGCyIP
-	 Ta6ryOpJ4SCls1CoCO+eF4TW4O6OCQ/5bs9z1TYLLeCtefAo1XlbNBwIfK112RVB7eiUn
-	 xPY9yxYFgaTJ2834PzJq58gNn59G2GjN5ZN9vr8IEB4lDTa+iSDp6v0rul/Ykd8iqbOEL
-	 yoZvTF6GihysPwIf3GT+CYS7hTyzQpa74GBW0DHyiUztLT2GunTJVXr1J+cq1AxyIKV0k
-	 8W2yE+92wXYvXKD6kEdTwEkcDgZBFTrtM5y92my0ImAyFHv+MSB4pDkZ1G3SvKiSnRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509511;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=95k2Iy13yoDS+kywNlvIjNWyQBsXVtjAHDEMSkqvDoU=;
+	b=Onsvb5KUGomUHOQwO18MrANQXIlck457D0uzpRIQo+wgfcP2MGEQFBqUreBq9LUZOS7b
+	 fFENLcC4ReMaeb/TmFT6dUHKBMs8tw8/7AVML9E6e9JNx/4Tv63GieF6XqmElFhtEoLB1
+	 hmduRlm6iG7iXC653cMbJSDsK9pDwCrUzD/sG+ulLUZSNH2nblL/LMz+t9uiGL7DN+nNI
+	 EaPugtiHSHnFtzp0/+PvBd5/17jKBZrBl+Im8sk7M2blDmB49wWVrGYRIWYAZPsEunpEN
+	 dhIz679rHwR0mfFOOiXJbThDyiSqappAsvYQvXk1kuq/eWABNWCmJX9S+JoObfbCoHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odyS7avC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMl3AkR4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D311606A31D;
-	Thu, 17 Dec 2026 12:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A6D3606A680
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 12:11:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odyS7avC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2764E1F00936;
-	Thu, 17 Dec 2026 12:10:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMl3AkR4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C8EF1F01564;
+	Thu, 17 Dec 2026 12:11:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797509406;
-	bh=ejVmsWxQzx9+IBUBjkXeyjKwp6bX2TRdKyjHHlcSsFc=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=odyS7avC7hKSgscmEMGBok58hC5km6Xeg9xGGez9W7LKnNoyqnXzdeUxnWrt7Gofi
-	 WR7Kpaw9cmrIQUEunWmR9kMx1KA5e+FlazySkiGnmutWxEUaGdKvyeaTZOnSVeShtw
-	 S4qA/tm1GESCMozj/ZtapyufQ8xLNbRf48D/ryqq2knnyw0AihsmSuI4XNMRMkGXxU
-	 DGe+MDZ5bwAmwW8/onmcmvSUCO3DjFsIfesNz0+g2jAyS2Ddwa6ckPYcVtR6hy0dSb
-	 IGyW/yAwQjWMDpuKu5xXWPd5BDBwa55n4rZxNkF5uUmMLsx9hPNepeOGMKiTBabmOc
-	 5/nDOToalXCBw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CADD380AA4D;
-	Thu, 17 Dec 2026 12:10:06 +0000 (UTC)
+	s=k20260515; t=1797509510;
+	bh=95k2Iy13yoDS+kywNlvIjNWyQBsXVtjAHDEMSkqvDoU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=XMl3AkR4nHMKLbFMisBMa/aaSoGx0kAd59sN/DclBjbnzEX/M+ZcMcF7nU557dpAE
+	 4/hQtZEVsJ7yRuN09zWoWAZeICnm7jbFTN/GhtiA6cAhdTZLQv+9JfvMnT/n81J/md
+	 9oc4KZdEnzvapa/FAaABCptNnU/PjLVYOq+tDTGHPnod5nhMlz9gCpbEJv5mCb5eu6
+	 iyP5FXjtwUxBbXRqFfTJHg5rP1NcNcLIrnFPc7AqzB6H9qKym54szVAeUk5to1zl+u
+	 coECVCG8/OmmM8ebKSiqTw1Q5jdgcuk1SQVp7/icUUL5IecX+fMJuqiKEiHnO6y8uU
+	 aC/xYmncCldIA==
+From: netdev-bot+sinfo@kernel.org
+To: Zhiqi Zhang <zhiqizhangg@gmail.com>
+Cc: netdev@vger.kernel.org, marcin.s.wojtas@gmail.com, linux@armlinux.org.uk,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com
+Subject: Re: [PATCH] net: mvpp2: fix fwnode leak in ACPI fixed-link check
+Date: Thu, 17 Dec 2026 12:11:49 +0000
+Message-ID: <179750950972.3303.10987568700814274904@kernel.org>
+In-Reply-To: <20261217120926.2743-1-zhiqizhangg@gmail.com>
+References: <20261217120926.2743-1-zhiqizhangg@gmail.com>
+Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,46 +62,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: phy: micrel: init PTP state before registering
- the
- PHC
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179750940500.2357291.17262662493027125144.git-patchwork-notify@kernel.org>
-Date: Thu, 17 Dec 2026 12:10:05 +0000
-References: <20261210125019.979393-1-yuanfuxie@stu.pku.edu.cn>
-In-Reply-To: <20261210125019.979393-1-yuanfuxie@stu.pku.edu.cn>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: netdev@vger.kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, richardcochran@gmail.com,
- stable@vger.kernel.org
 
-Hello:
+Hi!
 
-This patch was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-On Thu, 10 Dec 2026 20:50:18 +0800 you wrote:
-> lan8841_probe() publishes the PTP clock with ptp_clock_register() before
-> initializing part of the state its callbacks use: ptp_priv->phydev, the
-> tx queue, ptp_lock and seconds_lock are only set up after the
-> registration returns. ptp_clock_register() makes /dev/ptpN available to
-> userspace before it returns, so a clock_gettime() or ioctl() arriving in
-> that window reaches lan8841_ptp_gettime64() while ptp_priv->phydev is
-> still NULL (ptp_priv comes from a devm_kzalloc in kszphy_probe()) and
-> ptp_lock is uninitialized.
-> 
-> [...]
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-Here is the summary with links:
-  - [net] net: phy: micrel: init PTP state before registering the PHC
-    https://git.kernel.org/netdev/net-next/c/2d7c304aac2a
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-You are awesome, thank you!
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
