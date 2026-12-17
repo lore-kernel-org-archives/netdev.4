@@ -1,83 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495295;
-	b=T5vSXpLW3FpwSHztfr1BtMU0y2q+c+GgQfkXZu87PDH82mwlLT67Khjupq2eoYwe3JX5
-	 +rEW1QetdnF1BhSPdbORILoylMTGAJ9IuB2wXm/emDqXU/B23Tj5vwiXjr20xhwv5G7CC
-	 WluI/7ARQeDNaw/2Bs11Ey5Zce9vGWoNxBGI6kIMvtilt2XktEA8ZFw3tO+UfSnGpzHtR
-	 rf3T95fuCOy5AmVgyx8ullgZrs5TYyPMC7USsU9O//Fy49QgQ7Weahu2mqmCqum2Al8Sg
-	 9KTE3/x0FT2mYrme9ZnUu+d4D00Uvx66Boaktz7k/0sd4WA3YnqD4Y1WtBy9dZeVz4A==
+	t=1797495342;
+	b=UtqlVb4+xgQYnRVJF+uqdvMHF+d8qLvC7GheyvLtX5UBe8ds3uwgQbDUw0bXXv1llP17
+	 /4T4HO4q5KGQYT0Bn5wQBGr9QsgakQUJTxP9frIPHOxDBmIXj0tSJzzEdfweFMXFagQ4W
+	 cnQfKULC5bmmTg4HjAbNouoZljEHItJxPXGaC7Mxxmt2fZS/VuJ/huhx9FteZysc56JGf
+	 5wTYtqh5OeGHVOGreOf470vGVmtKSKOsqWsfYivAKeCZkPoQN4rIdJePokVjmYzeYWt/D
+	 9vTFIkMN5e4R9KkY1nlzdvimOS8moGmAPfsCC+zYsvXuqeKYEaklgRzMN2+pElGA1IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495295;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy;
-	bh=paTDAeBQm9SCQ/aC7DVI4ph7I1SbHSQNPwzuCRKSyH4=;
-	b=2NLnPt+lqh/cvP0i1oxhRjNaTtitgBQ5hg60Z09pRMc9smO3C9KCtge4OvgVS9/vnlDM
-	 zEZakgpg14syDBQOSXI4sQ/4XjsC5gsuWxgtAmzV8i4kLrCsCoDvHF1vJojOugiCgZ0A2
-	 /1Cx2YXJgHTee8l59wUom8BhfpbhmUei3KDRMop86lWDx99JMyFsBVduvl/mmBrBlZ5Qv
-	 2/5VAzTEgHxgSh3qHPiSNLKK53sphn355+QwJBYcEZttc9EHpdG27agG0jgU/M/WEhabP
-	 R4TEGfMUmyP666JYo7qczTF5pgfVObA0UWYkCtqVYYek4YiKpkJUF6ZWYdxdVhsfgfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495342;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=1mYxuFf6pSWvqEf6bhti/vTH1NbdI2IkxhML0cNO8s0=;
+	b=zysnxxZftIwCMECjaxvNu/uJMMu7n2x5PxZ1T46zAMz2QAK4G0NSNOUaGcDRJmOsXd74
+	 jInVQqf8dJ5oa+4o5azvTlLW3CLREF8+OJZtFO3C2TPaDv+G2tZr2EFVZaiK0yqf3dZaJ
+	 gvWLc46ZE9bpcbgY4X5sPcNJe+eaRsSQEzJZ6e1HskYVmIcHVcmG4ar0eQFUzwy2pfGON
+	 KfRXX1ZLBHJXndqg/v7PyZFORPgnI273yTgp0YWhxaAne814Qbznk+GOSh4FwY2Qd1Kkc
+	 SadglMSKNsUUjgWZsrdKl9nTCmEfHi5F3bxUZL1hMz7CqsobbtpFfLteWhX0KUlpozg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=cbmsVE2e;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6O7bcWW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86910606A329;
-	Thu, 17 Dec 2026 08:14:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86910606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D773D606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 08:15:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=cbmsVE2e
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id CEB1120754;
-	Thu, 17 Dec 2026 09:14:52 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id vII-GLaHsyQc; Thu, 17 Dec 2026 09:14:52 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id 29CB4205CF;
-	Thu, 17 Dec 2026 09:14:52 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 29CB4205CF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1797495292;
-	bh=paTDAeBQm9SCQ/aC7DVI4ph7I1SbHSQNPwzuCRKSyH4=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=cbmsVE2eemLLhecdMJwafAlkNmVTaAI4nWjtc/Nadzlre9DkzDIpGEBOHA2TiGCsw
-	 MxZXC6NBjWukXkHaoVOvKY5VtawLEtX8fQuMb2fWk12JZkrnLY0jiN4hj4flbxYJTE
-	 hju8euRHLJ9s2Ebh2z56SL0eWm+Do2UGjkGw9kqDZS2J18UtSOgrH3chMdCwkVjIv8
-	 3Qt0R7jC0t8VqU/6iBoaHZXv0zePnexFzcQVFQ09I8gqxPGaHF+23TDBTkzlVwkErT
-	 HFddFBw1SDDm5rwNW7VudOkTjEclqKK2+3XoGpGpxnrcA+u1wlSronEylP773vE/t+
-	 TssW2oZuItn7Q==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Thu, 17 Dec
- 2026 09:14:50 +0100
-Received: (nullmailer pid 2875626 invoked by uid 1000);
-	Thu, 17 Dec 2026 08:14:49 -0000
-Date: Thu, 17 Dec 2026 09:14:49 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: Ralf Lici <ralf@mandelbit.com>
-CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
-	<willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan
-	<shuah@kernel.org>, Nicolas Dichtel <nicolas.dichtel@6wind.com>, Sabrina
- Dubroca <sd@queasysnail.net>, <netdev@vger.kernel.org>,
-	<ipsec@lists.linux.dev>, <linux-kselftest@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, Antonio Quartulli <antonio@mandelbit.com>
-Subject: Re: [PATCH ipsec v4 2/2] selftests: net: add a test for xfrm policy
- removal
-Message-ID: <ayOZ-aOoR7-o4DLQ@gauss4>
-References: <cover.1796810617.git.ralf@mandelbit.com>
- <d0446c928d1257025f200b2e71bf8cb5566518da.1796810617.git.ralf@mandelbit.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6O7bcWW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59C771F01567
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 08:15:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797495342;
+	bh=1mYxuFf6pSWvqEf6bhti/vTH1NbdI2IkxhML0cNO8s0=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=O6O7bcWWxN5XWbUniv0OB1WDHGLPrVKumU1LAIB84q1A6SoQ2+FNjV/t8btZthr3R
+	 wGPJ9RYrODJzJJZlEt1VJQetSjyPAJMvmiY/+LyRsew+9JI8Zgw1LdceDZKP4aYUPW
+	 J0i3HJ+0QgO9U9G/H2knMf6lrNFflC0gv+ds/np0SeRAYuMaZ3sFvFnD51w7bDqH+c
+	 Jz4f6QMBohF6pykKmNC5hDQvyKVuAVN4OztSc91DUe+DZFhglMVrYc3wNv7N6tFnnG
+	 CurhsqPlaqkei9dy2adyBEbvPDAShL8lMGEBEiyN/T5b22/2T2f7ApZGpmN2UoGU6J
+	 5+RJjtUDh6beA==
+Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-4d113bb814eso362497fac.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 00:15:42 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHURu7Za6cBRkDj/4jZUtay2FAqgODKpPp2gpFToHN83nAdDrJjiqzk17O0mGN7pdwGyjd08W0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/WQC6cVnoELNu/KDGY51C7Y4i4XWXDdq/7ppsyg9UH7+9FOim
+	Iw4+GBKVWq9V6r1lnNXmT3hjhnzvpOisOzjcZMkf717wpuIcrMmvkJ5xAKcUGjnkQG6OgHnoemN
+	4L206fdaz73MfWbCPZHKnby1kagYQ/OM=
+X-Received: by 2002:a05:6870:1d1:b0:48f:e0f6:bd51 with SMTP id
+ 586e51a60fabf-50b534fb0acmr1558149fac.38.1797495341617; Thu, 17 Dec 2026
+ 00:15:41 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,22 +59,145 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <d0446c928d1257025f200b2e71bf8cb5566518da.1796810617.git.ralf@mandelbit.com>
-X-ClientProxiedBy: EXCH-03.secunet.de (10.32.0.183) To EXCH-01.secunet.de
- (10.32.0.171)
+References: <20261123184602.386372-1-edumazet@kernel.org> <179554612514.3135.4817357528010046097@kernel.org>
+ <willemb.4900d4289b26@google.com>
+In-Reply-To: <willemb.4900d4289b26@google.com>
+From: Eric Dumazet <edumazet@kernel.org>
+Date: Thu, 17 Dec 2026 09:15:29 +0100
+X-Gmail-Original-Message-ID: <CAL4WiioZ9aLB4=M_9QT2Byo3rQ=74wL121tJjj7Hba+wxD+Knw@mail.gmail.com>
+X-Gm-Features: Aa3M54p7wyRBsEJuBYvS4-Yo2lmAJRczDLxB89nxJgW4KdYNjVcBQ4qJWwh2Zbg
+Message-ID: <CAL4WiioZ9aLB4=M_9QT2Byo3rQ=74wL121tJjj7Hba+wxD+Knw@mail.gmail.com>
+Subject: Re: [PATCH net] net/sched: fq_pie: clear memory_usage and flow
+ backlog in fq_pie_reset()
+To: willemb@google.com
+Cc: netdev-bot+sashiko@kernel.org, davem@davemloft.net, kuba@kernel.org, 
+	pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org, jhs@mojatatu.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 11:37:53AM +0100, Ralf Lici wrote:
-> Check that a connected UDP socket that cached its route through an allow
-> policy stops sending in plaintext once that policy is deleted, deleted
-> by index, expires or is flushed.
-> 
-> Signed-off-by: Ralf Lici <ralf@mandelbit.com>
-> Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+Le lun. 30 nov. 2026 =C3=A0 16:15, <willemb@google.com> a =C3=A9crit :
+>
+> netdev-bot+sashiko@ wrote:
+> > Thank you for your contribution! Sashiko AI review found 1 potential
+> > issue(s) to consider.
+>
+> > Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
+>
+> > If you believe none of the issues are legitimate, please reply to each
+> > issue of Medium severity or higher and explain why the AI is wrong.
+> > If any of them are legitimate and you plan to respin, please let patchw=
+ork
+> > know by including "pw-bot: cr" as a separate line at the end of your re=
+ply
+> > (one such reply per series is enough).
+>
+> > - [High] This patch leaves the problem it gives as its reason for
+> >    clearing `flow->backlog` in place for the default configuration.
+>
+> > --
+>
+> > net/sched: fq_pie: clear memory_usage and flow backlog in fq_pie_reset(=
+)
+>
+> > This commit makes fq_pie_reset() clear q->memory_usage, matching
+> > fq_codel_reset(), so tc statistics and the overmemory counter stay corr=
+ect
+> > after a non-empty qdisc is reset. It also clears flow->backlog, since
+> > fq_pie_timer() keeps passing it to pie_calculate_probability() for flow=
+s
+> > that no longer hold packets.
+>
+> > > diff --git a/net/sched/sch_fq_pie.c b/net/sched/sch_fq_pie.c
+> > > index 5982847df8f85..a5e2a83efb679 100644
+> > > --- a/net/sched/sch_fq_pie.c
+> > > +++ b/net/sched/sch_fq_pie.c
+> > > @@ -547,10 +547,12 @@ static void fq_pie_reset(struct Qdisc *sch)
+> > >             /* Removes all packets from flow */
+> > >             rtnl_kfree_skbs(flow->head, flow->tail);
+> > >             flow->head =3D NULL;
+> > > +           flow->backlog =3D 0;
+> > >
+> > >             INIT_LIST_HEAD(&flow->flowchain);
+> > >             pie_vars_init(&flow->vars);
+>
+> > [Severity: High]
+> > Is clearing flow->backlog enough to stop fq_pie_timer() from feeding st=
+ale
+> > per-flow state into pie_calculate_probability()?
+>
+> > With the default dq_rate_estimator=3D0, pie_calculate_probability() doe=
+s not
+> > derive the delay from the backlog argument. It reads the cached values:
+>
+> > net/sched/sch_pie.c:pie_calculate_probability() {
+> >      ...
+> >       } else {
+> >               qdelay =3D vars->qdelay;
+> >               qdelay_old =3D vars->qdelay_old;
+> >       }
+> >      ...
+> >       delta +=3D alpha * (qdelay - params->target);
+> >       delta +=3D beta * (qdelay - qdelay_old);
+> >      ...
+> > }
+>
+> > In that mode backlog only gates update_prob when qdelay is 0.
+>
+> > pie_vars_init() only resets burst_time, dq_tstamp, accu_prob, dq_count =
+and
+> > avg_dq_rate. It leaves vars->qdelay, vars->qdelay_old, vars->prob and
+> > vars->backlog_old as they were.
+>
+> > When the dequeue-time estimator is off, pie_process_dequeue() is the on=
+ly
+> > place that writes a fresh vars->qdelay. The reset frees the packets
+> > without
+> > going through it. If the flow was congested at reset time, vars->qdelay
+> > therefore keeps the last sojourn time of the purged queue.
+>
+> > adapt_timer is only stopped in fq_pie_destroy(), so it keeps running af=
+ter
+> > a reset such as:
+>
+> > linkwatch -> dev_deactivate() -> dev_deactivate_many() ->
+> > dev_reset_queue()
+> >    -> qdisc_reset() -> fq_pie_reset()
+>
+> > If the stale qdelay is above target, can each tupdate round compute a
+> > positive delta and keep raising prob for as long as the flow is idle? T=
+he
+> > decay branch for qdelay =3D=3D 0 && qdelay_old =3D=3D 0 never runs in t=
+hat case.
+> > prob is only clamped when the u64 wraps, so it looks like it can grow p=
+ast
+> > MAX_PROB.
+>
+> > When traffic hashed to that bucket comes back, the 150ms burst_time run=
+s
+> > out. After that, pie_drop_early() no longer takes this early return:
+>
+> >       if ((vars->qdelay < params->target / 2) &&
+> >           (vars->prob < MAX_PROB / 5))
+> >               return false;
+>
+> > Would that flow then see almost every packet dropped once its backlog
+> > reaches 2 MTU? It looks like this would last until prob decays, which c=
+an
+> > take seconds or longer depending on how long the flow was idle.
+>
+> > Should the reset path also clear vars->qdelay, vars->qdelay_old,
+> > vars->prob
+> > and vars->backlog_old? That could go either in fq_pie_reset() or in a
+> > full-reset helper. pie_reset() in sch_pie.c appears to have the same ga=
+p.
+>
+> PTAL at this.
+>
 
-Please submit selftests to ipsec-next, even if it directly relates
-to a fix. We need to care that just important fixes go to the
-ipsec tee at this point of the development cycle.
+Ack, I am working on it.
+
+> Looks like it can go in a separate follow-up.
+>
+> Applying this fix as is.
 
 Thanks!
