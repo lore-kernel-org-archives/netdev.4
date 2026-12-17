@@ -1,54 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531999;
-	b=fjERmMStDM2oKHuBSKZrO4IE0Va/F1LI6kDq+DjjMXjTq+FY3O8ozgrcexRA+Z2vlG5U
-	 nAsBuvGbFGuLe3qaHMV3QkHrcYL32+WmItA4WXDAAEfqWBuWF8eABX7voLO/l/ZPEmIRB
-	 OgJO2rqLjI29Ic7JxxU6LsCOXvETcBI7z64OMtllCNboZ+dUfoSG8mW1IJBO7B9DLJ0yY
-	 f8wzdriqJiVuGdnHsnKdHJNrf5Bx4CV58wpNDGuCYTl2n+N/XO650UD8twgO1ZXaaoOXK
-	 j78f4bT7gIyxk15g7GlS+B4Tf4Z0WvdQfu/3wgMdoZsKokOjoeg1F9kdSoLzQi6XoMA==
+	t=1797532268;
+	b=aa0A8rhXVnjIYYohUCKyvkWBKDZCUaxIbJrPaPZOzw4wa+Lqk0IiT5eQ/nPysdWhOFW9
+	 JR5tBAUovWjs+nDi7ktTyV2amsLC9DOAyHSUtACYX+gMFQtcteenrouUId4W2yLftqrNM
+	 yg9qXhK0CMNAf+lz64tTi8yrtsPA7L6qbpgmvRKQAGslk5pZFc7GRfCjeZkn+iO5Gm2bR
+	 G3c0syclMx389NFAtEQSb9OKO88+1pWlwhSKUvaM1WtJba5tPBqC2r2ulFvDoqVPsMIab
+	 98KUHDPg8HDy1G7vMSrZbQ4T8jGHcvSSmx579Ttqre50s/CaDmXRj4FgYvq5CTQVWgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531999;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=cV8YUVqVDfuxQGA3q/VYIzIchTjQsxor7PPP1uL6H2I=;
-	b=Ds3icRGZQHYVgEcXm1A8YjjfQtxGim5RHahtqonzcdDFsSA/J707pIr+32MCupiWYTnc
-	 u0UExuP+jX5vIIgA5dcYW+f6KsshAz443qMtBwKejH4n5Ms5wV74iT8pzmDPoWEBM9zp5
-	 2LspeBptABJOYedGozsh1YGw/1MKKnPstplqgx8uG6IPFV3A4L8ccImSLGAT6rFfRShPY
-	 It3MRq+xfj6L1iq3VJrG1pRAb04HLEhh4oSnVph78ebw33evqA0ebJ3RKzWbIfN74ZYcm
-	 DTRnM4w66IqHqngA0farA9TZ3tuMjYPULsFMJFinybjB8ZY1xLpKhS2o2P/4lzcC8RA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532268;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=lFN6LRoDZcRr4ZVvYRUAREgF9+RoFAhpQgl5mKnGNuc=;
+	b=MeYRRV7ZwEsi7aCzOYyz3kLE16dygdsK0augIIZIzOiCWxQ/Q0VEfbkge+/Lf45EVm1Y
+	 zDfMU6CJqiImt1XISGTanctLiuPRQL2LzHW2HhQznVr09sbcArIw8MsQm1bk8pAXNt60M
+	 D9EDDRqndVHgpYy8w9fYdqbHDyt1gRGkL3/mHfVV/12nHabJO/evjMYmCeHlc1xz+9FVY
+	 Q2BO9pddP3lPtX79BgGSWiexcKbbd1+pgNurTKJ5Fc0PSmd4KpRTFsI2JfUyYPw6Adji2
+	 KZV6cAXyphu+OiDeLJ6s27JHbOxpDJaKjcYJUZFQoH7IPonEcWb9MQE+brI9NgurBhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIldWbb4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TNyPdt5/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B4C7606A329
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:26:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63CC6606A31D;
+	Thu, 17 Dec 2026 18:31:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIldWbb4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38B4F1F000DC
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:26:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TNyPdt5/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD11E1F000D9;
+	Thu, 17 Dec 2026 18:31:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797531999;
-	bh=cV8YUVqVDfuxQGA3q/VYIzIchTjQsxor7PPP1uL6H2I=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=BIldWbb4liUT+YCxmghoGiKE/UqP131PrTFUNocnNmpuo3lMMktyQ9IrBE7LA4zCu
-	 +2sotznhOgbBhcD7LWbEVDOtidGOVKYuwUvS4thXDqG5m88y5vXiee8LVYb4THzC4N
-	 Z1tCAw1J5eqByDKpB1lCSasuCvLMmvDHDhlgszkrHIE0GmIRXHAonXPtZDYEU5NQtg
-	 yozJu2xfpcVSIdO2lilSJBHg4JCYGt1r3YIsWOh6I5Fsnw3mO5P0BgWlQTecbiCbxk
-	 9GTY+6gJlvd0vSZMtmA3sGptbHaCZV0dnypsT00hNEhry/lwzwvJgXBmyobHJvjj+o
-	 dgeFc5Nyf+FuA==
-Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-483a66818edso629738fac.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:26:39 -0800 (PST)
-X-Gm-Message-State: AB4q+uGy7ElmVYYB8VaoGXxLRJYO/Uh1cjYrnVkoOEkYabgXPKCw0qdn
-	HMFP07octQpUWIy7dOBm9NeE28ybCZ1vZGfx0393nAw6ONFSqA71X6QkOfv7Ji0hGJcdgyzeNIb
-	VPwxaO4Y5vWzSes8ryPQF/kmlGuUdiVo=
-X-Received: by 2002:a05:6870:ac88:b0:499:6b20:13df with SMTP id
- 586e51a60fabf-50c8cc8611amr1831807fac.30.1797531998537; Thu, 17 Dec 2026
- 10:26:38 -0800 (PST)
+	s=k20260515; t=1797532268;
+	bh=lFN6LRoDZcRr4ZVvYRUAREgF9+RoFAhpQgl5mKnGNuc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=TNyPdt5/c+SVXDbSdgeDs9rsaJPS/dDwd6OGi5+n38+g1F0R3gnmsO+2Tygc1/ZQT
+	 cK/cybhy+Wa6qWlvXOAFjkBhrG1bA2ROsbtaxJ8ZhTDOSVGbXJwKkJUaj17Z4pfrhV
+	 k2eubxXhZE6uYXwsPA1cNwCmCrGrvlEPEfJpKE0I6oT3I+J5Rt2cZDPzIP4JfEzxfB
+	 E7E12LdVC/Dl0gfZ+sP6mlAsTUdHrQza2gU5r08Ne8amBK7WwI4/wzbxPBPnJ6ZBNv
+	 3E283KK8srRqqaAJ7LGiKAozc3qofw5hr5uPbe35lo6xCJydMkqiOUA9zPTZ9+Um6Y
+	 ogrWDn5rC+enQ==
+Subject: Re: [PATCH net] r8152: Initialize the tally counters in
+ rtl8152_get_ethtool_stats()
+From: netdev-bot+sashiko@kernel.org
+To: weidongw@illinois.edu
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, hayeswang@realtek.com,
+ linux-usb@vger.kernel.org, netdev@vger.kernel.org
+Date: Thu, 17 Dec 2026 18:31:07 +0000
+Message-ID: <179753226728.3147.7331571903850847054@kernel.org>
+In-Reply-To: <20261214-kbug-l2877-v1-1-8c9b8371f041@illinois.edu>
+References: <20261214-kbug-l2877-v1-1-8c9b8371f041@illinois.edu>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,140 +63,103 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217174653.2155100-1-n0ps1edzz@gmail.com> <20261217174653.2155100-2-n0ps1edzz@gmail.com>
-In-Reply-To: <20261217174653.2155100-2-n0ps1edzz@gmail.com>
-From: Eric Dumazet <edumazet@kernel.org>
-Date: Thu, 17 Dec 2026 19:26:27 +0100
-X-Gmail-Original-Message-ID: <CAL4WiioGBCWs9-8BQb1i-NbZOCbQXY+cTROF+20_E-dgxFTqEg@mail.gmail.com>
-X-Gm-Features: Aa3M54rVnrwT9AgIxslrEsqf4yn1NCXYr7rJdKBR60ED-ESERaXsim6an99TA2Y
-Message-ID: <CAL4WiioGBCWs9-8BQb1i-NbZOCbQXY+cTROF+20_E-dgxFTqEg@mail.gmail.com>
-Subject: Re: [PATCH net v4 1/4] net: core: wait for late dst device RCU readers
-To: Zhou Qiuyue <n0ps1edzz@gmail.com>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org, dsahern@kernel.org, 
-	idosch@nvidia.com, weiwan@google.com, kafai@fb.com, kuniyu@google.com, 
-	hangbin.liu@linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Le jeu. 17 d=C3=A9c. 2026 =C3=A0 18:47, Zhou Qiuyue <n0ps1edzz@gmail.com> a=
- =C3=A9crit :
->
-> dst_dev_put() can run from RCU callbacks such as rt_fibinfo_free_cpus()
-> and fib6_nh_release_dsts().  Those callbacks may run after
-> netdev_run_todo()'s initial rcu_barrier() and drop the last dst-held
-> reference to an unregistering device.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-This is too terse, and I think the rcu_barrier() part is misleading.
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-Whether the callback runs before or after the initial rcu_barrier()
-does not matter: rcu_barrier() waits for queued callbacks, not for
-readers. What matters is that nothing waits for a grace period after
-the last synchronize_net() of unregister_netdevice_many_notify().
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Please spell out the whole chain:
+- [High] The patch fixes only one caller of a bug that lives in a shared
+  helper.
 
-1) Per-cpu dsts cached in a nexthop (nhc_pcpu_rth_output, rt6i_pcpu)
-   keep pointing to the device until free_fib_info_rcu() or
-   fib6_info_destroy_rcu() run. Removing the routes under RTNL only
-   queues these callbacks.
+--
 
-2) From these callbacks, dst_dev_put() both replaces dst->dev_rcu
-   and releases the device reference.
+r8152: Initialize the tally counters in rtl8152_get_ethtool_stats()
 
-3) The grace period preceding these callbacks does not help a reader
-   owning a reference on the dst (sk_dst_cache for instance). It can
-   enter an RCU read-side critical section and load dst->dev_rcu
-   right before the callback runs.
+This patch zero-initializes the on-stack struct tally_counter in
+rtl8152_get_ethtool_stats(). When the device is inaccessible,
+generic_ocp_read() returns -ENODEV without writing the buffer. The
+uninitialized stack contents would then be copied to user space.
 
-4) Once the device refcount reaches one, netdev_run_todo() frees
-   the device without waiting for this reader.
-
-If you want to keep the mention of callbacks queued after the initial
-rcu_barrier(), please give a concrete example, e.g.
-rt6_uncached_list_flush_dev(NULL) -> ip6_dst_ifdown() ->
-fib6_info_release() -> call_rcu_hurry(fib6_info_destroy_rcu).
-
-Please also say in the changelog that this patch was not reproduced
-on its own, as you wrote in your v3 reply.
-
->
-> The later batching changes moved rt_flush_dev(NULL) and
-> rt6_uncached_list_flush_dev(NULL) into netdev_run_todo().  Those flushes
-> also replace dst->dev and drop the old reference after the barrier.
->
-> In either case, netdev_wait_allrefs_any() can observe the final reference
-> while an RCU reader still uses the old pointer.  Freeing the device then
-> causes a use-after-free.
->
-> Collect completed devices, wait for one network RCU grace period after
-> the whole batch completes, then free them.  This avoids one grace period
-> per device.
->
-> Sashiko reported the missing writer-side grace period.  Ido Schimmel
-> confirmed it and suggested the fix.
->
-> Fixes: 4a6ce2b6f2ec ("net: introduce a new function dst_dev_put()")
-> Fixes: ca6854799069 ("ipv4: Batch rt_flush_dev() in netdev_run_todo().")
-> Fixes: f12d2907992d ("ipv6: Batch rt6_uncached_list_flush_dev() in netdev=
-_run_todo().")
-> Cc: stable@vger.kernel.org
-> Reported-by: Sashiko <netdev-bot+sashiko@kernel.org>
-> Link: https://lore.kernel.org/netdev/179550368695.3135.125790946049541751=
-82@kernel.org/
-> Suggested-by: Ido Schimmel <idosch@nvidia.com>
-> Link: https://lore.kernel.org/netdev/20261125190113.GA421469@shredder/
-> Signed-off-by: Zhou Qiuyue <n0ps1edzz@gmail.com>
-> ---
->  net/core/dev.c | 15 +++++++++++----
->  1 file changed, 11 insertions(+), 4 deletions(-)
->
-> diff --git a/net/core/dev.c b/net/core/dev.c
-> index fc8b79d604c..4bae07d8baf 100644
-> --- a/net/core/dev.c
-> +++ b/net/core/dev.c
-> @@ -12018,6 +12018,7 @@ void netdev_run_todo(void)
+> diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+> index d3bb7ee9c9bf3..d514509541a31 100644
+> --- a/drivers/net/usb/r8152.c
+> +++ b/drivers/net/usb/r8152.c
+> @@ -9075,7 +9075,7 @@ static void rtl8152_get_ethtool_stats(struct net_device *dev,
+>  				      struct ethtool_stats *stats, u64 *data)
 >  {
->         struct net_device *dev, *tmp;
->         struct list_head list;
-> +       LIST_HEAD(done);
->         int cnt;
->  #ifdef CONFIG_LOCKDEP
->         struct list_head unlink_list;
-> @@ -12060,13 +12061,19 @@ void netdev_run_todo(void)
->                 rt6_uncached_list_flush_dev(NULL);
->         }
->
-> -       cnt =3D 0;
->         while (!list_empty(&list)) {
-> -               struct net *net;
-> -
->                 dev =3D netdev_wait_allrefs_any(&list);
-> +               list_move_tail(&dev->todo_list, &done);
-> +       }
-> +
-> +       if (!list_empty(&done))
-> +               synchronize_net();
+>  	struct r8152 *tp = netdev_priv(dev);
+> -	struct tally_counter tally;
+> +	struct tally_counter tally = {};
 
-I think that such a costly barrier in such a place needs a comment, like
+[Severity: High]
+This fixes the tally. Can the same leak still be reached through the other
+callers of generic_ocp_read()?
 
-/* dst_dev_put(), rt_flush_dev(NULL) and
- * rt6_uncached_list_flush_dev(NULL) can replace dst->dev_rcu
- * and release the device reference without a grace period.
- * Wait for dst_dev_rcu() users before freeing this group.
- */
+The commit message places the root cause in generic_ocp_read():
 
+drivers/net/usb/r8152.c:generic_ocp_read() {
+    ...
+	if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
+		return -ENODEV;
+    ...
+}
 
-> +
-> +       cnt =3D 0;
-> +       list_for_each_entry_safe(dev, tmp, &done, todo_list) {
-> +               struct net *net =3D dev_net(dev);
-> +
->                 list_del(&dev->todo_list);
-> -               net =3D dev_net(dev);
->
->                 /* paranoia */
->                 BUG_ON(netdev_refcnt_read(dev) !=3D 1);
-> --
-> 2.56.1
->
+The -EPERM early returns after it also leave the caller's buffer unwritten.
+So does the kmalloc() failure path in get_registers().
+
+ocp_read_dword(), ocp_read_word() and ocp_read_byte() follow the same
+pattern as the tally. Each one has an uninitialized __le32 on the stack,
+ignores the return value of generic_ocp_read(), and returns the result:
+
+drivers/net/usb/r8152.c:ocp_read_word() {
+	u32 data;
+	__le32 tmp;
+    ...
+	generic_ocp_read(tp, index, sizeof(tmp), &tmp, type | byen);
+
+	data = __le32_to_cpu(tmp);
+    ...
+}
+
+These values reach user space through ocp_reg_read() and r8152_mdio_read().
+Several ethtool getters use them. Like rtl8152_get_ethtool_stats(), they
+only check usb_autopm_get_interface() and never test RTL8152_INACCESSIBLE:
+
+  rtl8152_get_wol()->__rtl_get_wol()->ocp_read_word()
+  rtl8152_get_pauseparam()->r8152_mdio_read(MII_BMCR/MII_ADVERTISE/MII_LPA)
+  rtl_ethtool_get_eee()->r8153_get_eee()->ocp_reg_read(OCP_EEE_ABLE ...)
+  rtl8152_get_link_ksettings()->ocp_reg_read(OCP_10GBT_CTRL/OCP_10GBT_STAT)
+
+dev_ethtool_locked() lets unprivileged users issue ETHTOOL_GPAUSEPARAM,
+ETHTOOL_GEEE and ETHTOOL_GLINKSETTINGS.
+
+rtl8152_ioctl(SIOCGMIIREG) tests RTL8152_INACCESSIBLE only on entry. Inside
+ocp_reg_read(), the ocp_write_word() of PLA_OCP_GPHY_BASE can fail. In that
+case r8152_control_msg() calls rtl_set_inaccessible(). The next
+ocp_read_word() can then return up to 16 bits of stack in data->val_out.
+
+The flag can be set while the netdev is still registered:
+
+  - on any failed control transfer after probe
+  - in rtl8152_disconnect(), before unregister_netdev()
+  - on the RTL_VER_17 backup-restore timeout
+
+Would it be better to fill the buffer in generic_ocp_read() on its early
+returns, and in the kmalloc() failure path of get_registers()? For example,
+memset(data, 0xff, size) would match what get_registers() already does
+when the control transfer fails. That would cover every caller, and the
+initialization added here would no longer be needed.
+
+>  
+>  	if (usb_autopm_get_interface(tp->intf) < 0)
+>  		return;
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-kbug-l2877-v1-1-8c9b8371f041%40illinois.edu
