@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797551302;
-	b=S1uQ0HKfvNm/9z2L5qm90Av/cXgUTQwXonCBqjazOdSSao49dPxZnYXgvTRJYi1sllXr
-	 RwFI6ghrQTXTA45N3FjqW+NqZDrHEvk4jBmL091k78AeLbMd303Up6hv2PXhsxCIfWCFG
-	 a+KnHUDjgs5ZDSpMn3SDk23uLJ4cgO995aFPP8CyMc+HxZLaLhIPSfLdhecyfpw7zXSFm
-	 PDiQJFpqvwU6iBr7Dtx1Oj5SjC8x0YHT/zIQI4FvdfUzMsOtPEWsO3nyjM9aMVcvdAwge
-	 CmndvYyIMd9s0uhzKfXTMc18rr6c+E6MNOsa2QxSKODWqLCOr7ctfbx8vGu3TTCFGyg==
+	t=1797551306;
+	b=wzDmzQDMwGxttuSJF/EkpsuZahPL+UOsdUNuYvUTgeineqgh8/TSd/PoOON5AgZV+LnQ
+	 fQHJRlMCqFhjoYt1mSyrdWctujYt2bBj8dlM/J8oJ8cQg5KoczQk1F/G/5SaLJAQVFLI6
+	 bMv/vetoYCFRKJjw+gU5HW92XskWF6ww4mAwTs8vmo2M2vE6M0mTNhTKINSkWmFMuReja
+	 x4h2VPnSBq6MGeWnCE1tt7m0OtRiU0Lc2ZMGHGEPoYwQCnjjFOsTfjeA02qgFaWpMpE8V
+	 Pz1hylEQv/Ovyj2G+ZRRSVDhYrmssOr6RYM7iBcgbBtBRVYz4b8Hd1Bd1r+2hkfZYjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797551302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797551306;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version;
-	bh=LUaqJJnuOU7Qb0yFk/+d8WnF66isPUrGHbIQ8hpaw2w=;
-	b=RDrrBIM3q2Z2toMrQ2dd1tnnwZI8PWQHgVrekVXSIul7Im8KY9J0goptMkbmsv6TLLpf
-	 ug6n0+AKwVOqoffxmUTw6obxE1KA6EegCVXEfzo8GeUzHsA0g6xxlrR+aVglMf/NxfFLL
-	 hVD3m7eHC7bUfYIb/6ThYGKZJcyEsAvA/xJ7YRt5WCHrX5UX82Kj36n3pvyXTF0+JrFZm
-	 /+eelYOWCW8poQJcGnJdXSksDnDgFoabcCYf3ECeBFGZLKLEAAckOAZw99KAZI5tzmZfx
-	 7A+aiWKeAPeSQh4oNqqXugfaOUVHz27vaoBtsjqHNRhwGOxfyH9zpvuh6OUweN9yFAg==
+	bh=ScQHeRflkvnpgu1XqOrS9YpFaO7je/mPJHX5xKCGo+Q=;
+	b=qcDdVSHnS7HJlfun2OxoLmStfFEbwvPpyIkRDxJTnupEoS/GzvZR9rqrFXtskeHFk9uP
+	 wV++Y0a1HNN0QfHcQ7kbUciEHbYIUrxb/MSwdS2X8289BW7TZshE5DR99ll5BjNot2va9
+	 9Yr4M/fDaUzqOZPJIElTWaE/YTR8GV+wDcv/zdCjf0aHnPkNETnI3wOtrOKGYsFW2Ehxr
+	 iqlAVQw4NiM44MR+oAlUU85JXGTI2YhrkhYILX5bVs1RQApmcJ1UNrROUVHKqUWpM8hkJ
+	 CC7JHdbQ54QstR9OmoTyINzruwnA2JpNa8dEQNi0GgSmy02TCxswFIlFG7lBW+AL93g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meta.com;
 	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=jDUA37cQ;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=cMgeqCfq;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C08A606A6B7;
-	Thu, 17 Dec 2026 23:48:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C08A606A6B7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C90960A5BDF;
+	Thu, 17 Dec 2026 23:48:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C90960A5BDF
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=jDUA37cQ
-Received: from pps.filterd (m0528006.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHMMU8n450724;
-	Thu, 17 Dec 2026 15:48:00 -0800
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=cMgeqCfq
+Received: from pps.filterd (m0109333.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHMMTOQ1658118;
+	Thu, 17 Dec 2026 15:47:54 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=LUaqJJnuOU7Qb0yFk/+d8WnF66isPUrGHbIQ8
-	hpaw2w=; b=jDUA37cQ2TWQcqwSPrnQD4fy57E3FAii2De4rvF5+62xjAAJatOr3
-	Gz3lVw8aKBlH2FolZQo6uv7ZlK8NFRaV1mBOzZQ8Srpqoat+eGSC+vRUmT6Rd+ql
-	uzGHGQnFCaT1Eti7+n5lLVUE1nc20ty8rgvLI8B9Er6vjJUGfNhGmPdaxxdQl16i
-	jpzREP0WwdDL3a7uB4Q+H8FVdz6rcGAqkUrfkPTZwIVFhfx6gJIm6diObKCsyDbc
-	5CKl4OKSfliPP+OAHnpP+5gbPzgPRZ/Glek72AN0uo+CwBivhpiHttSGVq49Aiut
-	DaHrX+z/faElopE+4whoAAS6jVPgTahsQ==
+	pps82601-s2048-2026-q3; bh=ScQHeRflkvnpgu1XqOrS9YpFaO7je/mPJHX5x
+	KCGo+Q=; b=cMgeqCfqHHktPSRHKOf7gojkLngxFro0LNl8mrV5iQrQo9CffGmM8
+	WQreNY6AAdduetcvtPXWJ8hxLSWR7KEZlDKW9/VoT9wmR2k9qORXOHhSXJVdHplb
+	UyYmTX6Q8XKdkQSRPaZoX2Qpz9sGGSL71EFpyg5Bqco+AfPD6Nf1n0lFGrQmqUqx
+	IUfnjDvOPpkq4fccPboNKl0WeIPQPZlNIhkuhldegPSE0lRUjBZ59oCM2a+/l6O/
+	KyVqs5tPb4I8WY5B8TxHm6a9nNKI4iUVMP1jEFfNH7AOK6a1gyGipr9oXQwjbx7w
+	rl3Shz29B37bJ9mGPswyhZl6VYferB9EA==
 Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jmcncdkc1-1
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jm3vcg2sw-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Thu, 17 Dec 2026 15:47:59 -0800 (PST)
-Received: from localhost (2620:10d:c0a9:76::238a) by mail.thefacebook.com
- (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server (version=TLS1_2,
+	Thu, 17 Dec 2026 15:47:54 -0800 (PST)
+Received: from localhost (2620:10d:c0a9:76::b5d3) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Thu, 17 Dec
- 2026 23:47:59 +0000
+ 2026 23:47:52 +0000
 From: Todd Freed <toddfreed@meta.com>
 To: <netdev@vger.kernel.org>
 CC: "David S. Miller" <davem@davemloft.net>,
@@ -104,9 +104,9 @@ CC: "David S. Miller" <davem@davemloft.net>,
         Hangbin Liu
 	<hangbin.liu@linux.dev>,
         Alexandre Cassen <acassen@corp.free.fr>
-Subject: [PATCH net-next v5 11/12] selftests: drv-net: psp: test socket-less associations
-Date: Thu, 17 Dec 2026 15:47:17 -0800
-Message-ID: <20261217234735.3362754-11-toddfreed@meta.com>
+Subject: [PATCH net-next v5 10/12] selftests: tc-testing: add tests for the psp action
+Date: Thu, 17 Dec 2026 15:47:16 -0800
+Message-ID: <20261217234735.3362754-10-toddfreed@meta.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261217-psp-sockless-v5-0-toddfreed@meta.com>
 References: <20261217-psp-sockless-v5-0-toddfreed@meta.com>
@@ -121,170 +121,628 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA5NCBTYWx0ZWRfXzcADmOl3oeUU
- 5hzJ6MdDOtCS7CO9A7JpnSR+POkCFqKMcmozA7LXcGomhz0F+KkP2tyQRyD0DN0nV4Shojk0Zkc
- TvxZLENbcrWBMPnyflR/CAiCKgES0koz4b6kuWYZbRoVdnZx+QGRtoJ76vajW4RU3vNJV4uVw2g
- WE0Y34owrYyF5vI//hZ4uSXCrh7ri/PfrNkDuCc6qEPfKlDvFJxSzZkvZ5KmBA9Iv03MGZ7NXvE
- yjuBsdBNpDUvnVSNsZ/EgWuzlt5+YRZhlU/uTR0/q1MeQQB1Cl6Wo3ygUKy7Yq81y+L1sTHskz1
- OmTelSsKcVKKmsk/AoIj4FtzOwLDFOm6vBdujsv1hk7qjCfmdYfUMUX2GNo2cMuHwYLP3ItG4qM
- MNYvQ8qbMTHwTM1qTLs4A0P7hNaGxW5DsDKKs2Kz1yi/VYXS+ZWndw4xv5mm1NPJ+0MkM05y7GE
- +2GsNGvIzO8YvmWt5CQ==
-X-Proofpoint-GUID: N4EuD-h37rtDQSDSI8-59VFW-EOcTZqV
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA5NCBTYWx0ZWRfX/zmhUxgYGvFz
- 2cpDsk07EndYolv+tnhVRRNek8j3Hyzl/JtJHZonjqGPfoY6hrXhfnTc28j6cb69bAPSuZnxpPz
- 32x6K35nUor4E3sl9uRjRXhT9paZpTo=
-X-Proofpoint-ORIG-GUID: N4EuD-h37rtDQSDSI8-59VFW-EOcTZqV
-X-Authority-Analysis: v=2.4 cv=GfaCDgXL c=1 sm=1 tr=0 ts=6b2474b0 cx=c_pps
+X-Proofpoint-ORIG-GUID: _p59y0UiK9hQWRnwUObrWHrwRAl-39Eh
+X-Proofpoint-GUID: _p59y0UiK9hQWRnwUObrWHrwRAl-39Eh
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA5NCBTYWx0ZWRfX5qz2obTN7Tw9
+ aYvZAsYZJ3sfSFq59BhUvgNywJUN84WIwPL6eU5qwielfOy59DRLnxA2+LNnWWDFxghGnTXb4fE
+ /fl1c11pz+IR7kQmBaKkxp219Zf4F9I=
+X-Authority-Analysis: v=2.4 cv=O6+sLx9W c=1 sm=1 tr=0 ts=6b2474aa cx=c_pps
  a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=kkcUborcUVj0H7zxAXTl:22 a=VabnemYjAAAA:8 a=BXZmcRn5WBKURdvvFbsA:9
+ a=tpM8CJlwf7uhpglF1g9U:22 a=VabnemYjAAAA:8 a=cgAYVYslidG-imEsWtcA:9
  a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA5NCBTYWx0ZWRfX1/9OtQcbReSl
+ VECbZj5/g9gIrEqE23NyDOWr31VfypW6loWmmGC2WNG2E9N8UC6ke6fHTO7jNMDAc1SVur2vXPh
+ fwO/25OVo+Fl98wz5oV+w23kPN6UDjllejrX1s7e89ZxeJ2pYIxKdxwia6/GMCk0UeNtIFNzFRy
+ /JXdP9exh+sESDE7KBBmHcr6+K//TXfpKIPZ5xrFaeUUioFj5GgxxJR36+snt0dgIPPYcbsEjmk
+ v3aq0RMHOZ/AoUwniuOlHZO9SUGe83j9KcK0qcqwDPFPEcrtD6CKFR9oG0xDSZMtHgXY7N+fg1m
+ T4mS/0DxmcgtygvtxWgLeVIkWkD04uilC4mLvgEf0mcurJWT33eK04BIOOUahwhkhVUQ962SWuR
+ Fbs4hovwSewNPYAjM0VWy8OorLWxkrtBajCL54m7jIy1kVq3bfAxcTSwyD+9/wOPU2SMjQsOGj4
+ oQa2iatp7XCNbmtX/rw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_06,2026-12-14_01,2025-10-01_01
 
-Test the netlink commands of socket-less PSP, on netdevsim or a PSP
-capable device:
+Add / delete / flush psp decap actions, check that replacing an action
+is refused, that encap without skip_sw is rejected, as an action or in a
+filter, that associations which don't exist are rejected, and that the
+outer addresses of encap must be of the same family, and add flower
+filters matching on psp_spi, psp_ver and psp_dev, out of range psp_ver
+and psp_dev rejected. Check that a netns can only have one PSP tunnel
+device.
 
-  assoc_sockless_basic      rx-spi-alloc returns an SPI and key and the
-                            key rotations, and keeps no state; assoc-add
-                            adds a Tx association, which assoc-get
-                            reports, without its key; assoc-del deletes
-                            it
-  assoc_sockless_rotations  rx-spi-alloc reports each key rotation, and
-                            Tx associations don't become stale
-  assoc_sockless_bad        a PSP device which doesn't exist, a key of
-                            the wrong size for the version, and a missing
-                            key are rejected
+The tests of rejected actions and filters match the kernel's extack
+message, or ERANGE for flower's range checks, which have none, so that
+they don't pass on tc's own argument checks, or on another error. tc
+itself refuses decap with an association, and encap without one or
+without an outer destination, so those kernel checks aren't covered
+here.
+
+Creating associations takes the PSP netlink family and a PSP device,
+and encap takes a driver which offloads it: tests on hardware cover
+actions using them.
+
+The tests need a tc with the psp action and the flower psp_* keys.
+tdc.sh preloads act_psp and psp_tunnel.
 
 Signed-off-by: Todd Freed <toddfreed@meta.com>
 ---
- tools/testing/selftests/drivers/net/psp.py | 112 +++++++++++++++++++++
- 1 file changed, 112 insertions(+)
+ tools/testing/selftests/tc-testing/config     |   3 +
+ .../tc-testing/tc-tests/actions/psp.json      | 530 ++++++++++++++++++
+ tools/testing/selftests/tc-testing/tdc.sh     |   2 +
+ 3 files changed, 535 insertions(+)
+ create mode 100644 tools/testing/selftests/tc-testing/tc-tests/actions/psp.json
 
-diff --git a/tools/testing/selftests/drivers/net/psp.py b/tools/testing/selftests/drivers/net/psp.py
-index 36645b06c996..5a39fc911270 100755
---- a/tools/testing/selftests/drivers/net/psp.py
-+++ b/tools/testing/selftests/drivers/net/psp.py
-@@ -1636,6 +1636,118 @@ def _setup_psp_attributes(cfg):
+diff --git a/tools/testing/selftests/tc-testing/config b/tools/testing/selftests/tc-testing/config
+index f7724c463e56..96e28840177a 100644
+--- a/tools/testing/selftests/tc-testing/config
++++ b/tools/testing/selftests/tc-testing/config
+@@ -100,6 +100,9 @@ CONFIG_NET_ACT_TUNNEL_KEY=m
+ CONFIG_NET_ACT_CT=m
+ CONFIG_NET_ACT_MPLS=m
+ CONFIG_NET_ACT_GATE=m
++CONFIG_INET_PSP=y
++CONFIG_NET_ACT_PSP=m
++CONFIG_PSP_TUNNEL=m
+ CONFIG_NET_IFE_SKBMARK=m
+ CONFIG_NET_IFE_SKBPRIO=m
+ CONFIG_NET_IFE_SKBTCINDEX=m
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/actions/psp.json b/tools/testing/selftests/tc-testing/tc-tests/actions/psp.json
+new file mode 100644
+index 000000000000..e210d6ab62bb
+--- /dev/null
++++ b/tools/testing/selftests/tc-testing/tc-tests/actions/psp.json
+@@ -0,0 +1,530 @@
++[
++    {
++        "id": "8357",
++        "name": "Add psp decap action",
++        "category": [
++            "actions",
++            "psp"
++        ],
++        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            [
++                "$TC actions flush action psp",
++                0,
++                1,
++                255
++            ]
++        ],
++        "cmdUnderTest": "$TC actions add action psp decap index 1",
++        "expExitCode": "0",
++        "verifyCmd": "$TC actions get action psp index 1",
++        "matchPattern": "action order [0-9]+: psp decap pipe.*index 1 ref",
++        "matchCount": "1",
++        "teardown": [
++            "$TC actions flush action psp"
++        ]
++    },
++    {
++        "id": "7676",
++        "name": "Add psp decap action with drop control",
++        "category": [
++            "actions",
++            "psp"
++        ],
++        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            [
++                "$TC actions flush action psp",
++                0,
++                1,
++                255
++            ]
++        ],
++        "cmdUnderTest": "$TC actions add action psp decap drop index 2",
++        "expExitCode": "0",
++        "verifyCmd": "$TC actions get action psp index 2",
++        "matchPattern": "action order [0-9]+: psp decap drop.*index 2 ref",
++        "matchCount": "1",
++        "teardown": [
++            "$TC actions flush action psp"
++        ]
++    },
++    {
++        "id": "9a26",
++        "name": "Add psp decap action without index",
++        "category": [
++            "actions",
++            "psp"
++        ],
++        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            [
++                "$TC actions flush action psp",
++                0,
++                1,
++                255
++            ]
++        ],
++        "cmdUnderTest": "$TC actions add action psp decap",
++        "expExitCode": "0",
++        "verifyCmd": "$TC actions list action psp",
++        "matchPattern": "action order [0-9]+: psp decap pipe",
++        "matchCount": "1",
++        "teardown": [
++            "$TC actions flush action psp"
++        ]
++    },
++    {
++        "id": "156e",
++        "name": "Replace a psp action",
++        "category": [
++            "actions",
++            "psp"
++        ],
++        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            [
++                "$TC actions flush action psp",
++                0,
++                1,
++                255
++            ],
++            "$TC actions add action psp decap index 3"
++        ],
++        "cmdUnderTest": "$TC actions replace action psp decap pass index 3 2>&1 | grep -q \"can't be replaced\"",
++        "expExitCode": "0",
++        "verifyCmd": "$TC actions get action psp index 3",
++        "matchPattern": "action order [0-9]+: psp decap pipe.*index 3",
++        "matchCount": "1",
++        "teardown": [
++            "$TC actions flush action psp"
++        ]
++    },
++    {
++        "id": "006b",
++        "name": "Add psp action with an existing index",
++        "category": [
++            "actions",
++            "psp"
++        ],
++        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            [
++                "$TC actions flush action psp",
++                0,
++                1,
++                255
++            ],
++            "$TC actions add action psp decap index 4"
++        ],
++        "cmdUnderTest": "$TC actions add action psp decap pass index 4 2>&1 | grep -q 'PSP action already exists'",
++        "expExitCode": "0",
++        "verifyCmd": "$TC actions get action psp index 4",
++        "matchPattern": "action order [0-9]+: psp decap pipe.*index 4 ref",
++        "matchCount": "1",
++        "teardown": [
++            "$TC actions flush action psp"
++        ]
++    },
++    {
++        "id": "3f41",
++        "name": "Delete psp action",
++        "category": [
++            "actions",
++            "psp"
++        ],
++        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            [
++                "$TC actions flush action psp",
++                0,
++                1,
++                255
++            ],
++            "$TC actions add action psp decap index 5"
++        ],
++        "cmdUnderTest": "$TC actions del action psp index 5",
++        "expExitCode": "0",
++        "verifyCmd": "$TC actions list action psp",
++        "matchPattern": "action order [0-9]+: psp",
++        "matchCount": "0",
++        "teardown": [
++            "$TC actions flush action psp"
++        ]
++    },
++    {
++        "id": "2b21",
++        "name": "Flush psp actions",
++        "category": [
++            "actions",
++            "psp"
++        ],
++        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            [
++                "$TC actions flush action psp",
++                0,
++                1,
++                255
++            ],
++            "$TC actions add action psp decap index 6",
++            "$TC actions add action psp decap drop index 7"
++        ],
++        "cmdUnderTest": "$TC actions flush action psp",
++        "expExitCode": "0",
++        "verifyCmd": "$TC actions list action psp",
++        "matchPattern": "action order [0-9]+: psp",
++        "matchCount": "0",
++        "teardown": [
++            "$TC actions flush action psp"
++        ]
++    },
++    {
++        "id": "2d50",
++        "name": "Add psp action without encap or decap",
++        "category": [
++            "actions",
++            "psp"
++        ],
++        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            [
++                "$TC actions flush action psp",
++                0,
++                1,
++                255
++            ]
++        ],
++        "cmdUnderTest": "$TC actions add action psp index 12 2>&1 | grep -q 'Missing PSP action, encap or decap'",
++        "expExitCode": "0",
++        "verifyCmd": "$TC actions list action psp",
++        "matchPattern": "action order [0-9]+: psp",
++        "matchCount": "0",
++        "teardown": [
++            "$TC actions flush action psp"
++        ]
++    },
++    {
++        "id": "3203",
++        "name": "Add psp encap action with an unknown assoc",
++        "category": [
++            "actions",
++            "psp"
++        ],
++        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            [
++                "$TC actions flush action psp",
++                0,
++                1,
++                255
++            ]
++        ],
++        "cmdUnderTest": "$TC actions add action psp encap assoc 4294967295 dst_ip 192.0.2.1 index 9 skip_sw 2>&1 | grep -q 'PSP association not found'",
++        "expExitCode": "0",
++        "verifyCmd": "$TC actions list action psp",
++        "matchPattern": "action order [0-9]+: psp",
++        "matchCount": "0",
++        "teardown": [
++            "$TC actions flush action psp"
++        ]
++    },
++    {
++        "id": "5e8b",
++        "name": "Add psp encap action without skip_sw",
++        "category": [
++            "actions",
++            "psp"
++        ],
++        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            [
++                "$TC actions flush action psp",
++                0,
++                1,
++                255
++            ]
++        ],
++        "cmdUnderTest": "$TC actions add action psp encap assoc 1 dst_ip 192.0.2.1 index 9 2>&1 | grep -q 'requires skip_sw'",
++        "expExitCode": "0",
++        "verifyCmd": "$TC actions list action psp",
++        "matchPattern": "action order [0-9]+: psp",
++        "matchCount": "0",
++        "teardown": [
++            "$TC actions flush action psp"
++        ]
++    },
++    {
++        "id": "8c9c",
++        "name": "Add psp encap action with outer addresses of different families",
++        "category": [
++            "actions",
++            "psp"
++        ],
++        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            [
++                "$TC actions flush action psp",
++                0,
++                1,
++                255
++            ]
++        ],
++        "cmdUnderTest": "$TC actions add action psp encap assoc 1 src_ip 2001:db8::1 dst_ip 192.0.2.1 index 9 skip_sw 2>&1 | grep -q 'must be of the same family'",
++        "expExitCode": "0",
++        "verifyCmd": "$TC actions list action psp",
++        "matchPattern": "action order [0-9]+: psp",
++        "matchCount": "0",
++        "teardown": [
++            "$TC actions flush action psp"
++        ]
++    },
++    {
++        "id": "27ac",
++        "name": "Add a second PSP tunnel device in a netns",
++        "category": [
++            "actions",
++            "psp"
++        ],
++        "dependsOn": "$IP netns add tdcpspprobe && $IP -n tdcpspprobe link add psptdc0 type psp; r=$?; $IP netns del tdcpspprobe; exit $r",
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            "$IP link add psptdc0 type psp"
++        ],
++        "cmdUnderTest": "$IP link add psptdc1 type psp 2>&1 | grep -q 'already a PSP tunnel device'",
++        "expExitCode": "0",
++        "verifyCmd": "$IP -br link show type psp",
++        "matchPattern": "psptdc",
++        "matchCount": "1",
++        "teardown": [
++            "$IP link del psptdc0"
++        ]
++    },
++    {
++        "id": "a744",
++        "name": "Add flower psp_spi filter with psp decap",
++        "category": [
++            "actions",
++            "psp",
++            "filter"
++        ],
++        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi && $TC actions add action psp help 2>&1 | grep -q dst_ip",
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            "$TC qdisc add dev $DEV1 ingress"
++        ],
++        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower psp_spi 0x1234 action psp decap",
++        "expExitCode": "0",
++        "verifyCmd": "$TC filter show dev $DEV1 ingress",
++        "matchPattern": "psp_spi 0x1234.*psp decap pipe",
++        "matchCount": "1",
++        "teardown": [
++            "$TC qdisc del dev $DEV1 ingress"
++        ]
++    },
++    {
++        "id": "be4e",
++        "name": "Add flower psp_spi filter with mask",
++        "category": [
++            "actions",
++            "psp",
++            "filter"
++        ],
++        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi",
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            "$TC qdisc add dev $DEV1 ingress"
++        ],
++        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ipv6 pref 1 flower psp_spi 0x80001234/0x8000ffff action drop",
++        "expExitCode": "0",
++        "verifyCmd": "$TC filter show dev $DEV1 ingress",
++        "matchPattern": "psp_spi 0x80001234/0x8000ffff",
++        "matchCount": "1",
++        "teardown": [
++            "$TC qdisc del dev $DEV1 ingress"
++        ]
++    },
++    {
++        "id": "4e1f",
++        "name": "Add flower psp_spi, psp_ver and psp_dev filter with psp decap",
++        "category": [
++            "actions",
++            "psp",
++            "filter"
++        ],
++        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi && $TC actions add action psp help 2>&1 | grep -q dst_ip",
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            "$TC qdisc add dev $DEV1 ingress"
++        ],
++        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower psp_spi 0x1234 psp_ver 1 psp_dev 7 action psp decap",
++        "expExitCode": "0",
++        "verifyCmd": "$TC filter show dev $DEV1 ingress",
++        "matchPattern": "psp_spi 0x1234.*psp_ver 1.*psp_dev 7.*psp decap pipe",
++        "matchCount": "1",
++        "teardown": [
++            "$TC qdisc del dev $DEV1 ingress"
++        ]
++    },
++    {
++        "id": "c1d7",
++        "name": "Add flower filter with psp encap without skip_sw",
++        "category": [
++            "actions",
++            "psp",
++            "filter"
++        ],
++        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            "$TC qdisc add dev $DEV1 ingress"
++        ],
++        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower action psp encap assoc 1 dst_ip 192.0.2.1 2>&1 | grep -q 'requires skip_sw'",
++        "expExitCode": "0",
++        "verifyCmd": "$TC filter show dev $DEV1 ingress",
++        "matchPattern": "psp encap",
++        "matchCount": "0",
++        "teardown": [
++            "$TC qdisc del dev $DEV1 ingress"
++        ]
++    },
++    {
++        "id": "7c3a",
++        "name": "Add flower psp_ver 0 filter",
++        "category": [
++            "actions",
++            "psp",
++            "filter"
++        ],
++        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi",
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            "$TC qdisc add dev $DEV1 ingress"
++        ],
++        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ipv6 pref 1 flower psp_ver 0 action drop",
++        "expExitCode": "0",
++        "verifyCmd": "$TC filter show dev $DEV1 ingress",
++        "matchPattern": "psp_ver 0",
++        "matchCount": "1",
++        "teardown": [
++            "$TC qdisc del dev $DEV1 ingress"
++        ]
++    },
++    {
++        "id": "b58d",
++        "name": "Add flower psp_ver filter with an invalid version",
++        "category": [
++            "actions",
++            "psp",
++            "filter"
++        ],
++        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi",
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            "$TC qdisc add dev $DEV1 ingress"
++        ],
++        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower psp_ver 4 action drop 2>&1 | grep -q 'Numerical result out of range'",
++        "expExitCode": "0",
++        "verifyCmd": "$TC filter show dev $DEV1 ingress",
++        "matchPattern": "psp_ver",
++        "matchCount": "0",
++        "teardown": [
++            "$TC qdisc del dev $DEV1 ingress"
++        ]
++    },
++    {
++        "id": "2f96",
++        "name": "Add flower psp_dev filter with an invalid device",
++        "category": [
++            "actions",
++            "psp",
++            "filter"
++        ],
++        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi",
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            "$TC qdisc add dev $DEV1 ingress"
++        ],
++        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower psp_dev 65536 action drop 2>&1 | grep -q 'Numerical result out of range'",
++        "expExitCode": "0",
++        "verifyCmd": "$TC filter show dev $DEV1 ingress",
++        "matchPattern": "psp_dev",
++        "matchCount": "0",
++        "teardown": [
++            "$TC qdisc del dev $DEV1 ingress"
++        ]
++    },
++    {
++        "id": "d0fe",
++        "name": "Add flower psp_dev filter with device 0",
++        "category": [
++            "actions",
++            "psp",
++            "filter"
++        ],
++        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi",
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            "$TC qdisc add dev $DEV1 ingress"
++        ],
++        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower psp_dev 0 action drop 2>&1 | grep -q 'Numerical result out of range'",
++        "expExitCode": "0",
++        "verifyCmd": "$TC filter show dev $DEV1 ingress",
++        "matchPattern": "psp_dev",
++        "matchCount": "0",
++        "teardown": [
++            "$TC qdisc del dev $DEV1 ingress"
++        ]
++    }
++]
+diff --git a/tools/testing/selftests/tc-testing/tdc.sh b/tools/testing/selftests/tc-testing/tdc.sh
+index d286e70ec987..914440b773b5 100755
+--- a/tools/testing/selftests/tc-testing/tdc.sh
++++ b/tools/testing/selftests/tc-testing/tdc.sh
+@@ -12,6 +12,7 @@ try_modprobe() {
+ }
  
- 
- 
-+#
-+# Socket-less associations
-+#
-+
-+def _assoc_del(cfg, assoc_id):
-+    """ Delete a socket-less assoc, unless the test already did """
-+    try:
-+        cfg.pspnl.assoc_del({"id": assoc_id})
-+    except NlError as e:
-+        if e.nl_msg.error != -errno.ENOENT:
-+            raise
-+
-+
-+def _sockless_assocs(cfg, version=0):
-+    """ Allocate an Rx SPI and add a Tx assoc with its key """
-+    rx = cfg.pspnl.rx_spi_alloc({"dev-id": cfg.psp_dev_id,
-+                                 "version": version})
-+    tx = cfg.pspnl.assoc_add({"dev-id": cfg.psp_dev_id,
-+                              "version": version,
-+                              "tx-key": rx['rx-key']})
-+    defer(_assoc_del, cfg, tx['id'])
-+    return rx, tx
-+
-+
-+def assoc_sockless_basic(cfg):
-+    """ Test socket-less Rx SPIs and Tx associations """
-+    _init_psp_dev(cfg)
-+    _require_version(cfg, 0)
-+
-+    before = [x['id'] for x in cfg.pspnl.assoc_get({}, dump=True)]
-+    rx, tx = _sockless_assocs(cfg)
-+    ksft_eq(rx['dev-id'], cfg.psp_dev_id)
-+    ksft_gt(rx['rx-key']['spi'], 0)
-+    ksft_eq(len(rx['rx-key']['key']), 16)
-+    ksft_eq(rx['key-rotations'], _get_stat(cfg, 'key-rotations'))
-+    ksft_eq(tx['dev-id'], cfg.psp_dev_id)
-+    # The kernel keeps no state for an Rx SPI: only the Tx assoc is new
-+    ids = [x['id'] for x in cfg.pspnl.assoc_get({}, dump=True)]
-+    ksft_eq(sorted(ids), sorted(before + [tx['id']]))
-+
-+    # Only the SPI is ever reported, never the key
-+    version = cfg.pspnl.consts["version"].entries_by_val[0].name
-+    assoc = cfg.pspnl.assoc_get({"id": tx['id']})
-+    ksft_eq(assoc['dev-id'], cfg.psp_dev_id)
-+    ksft_eq(assoc['version'], version)
-+    ksft_eq(assoc['tx-key'], {'spi': rx['rx-key']['spi']})
-+    ksft_true('rx-key' not in assoc)
-+
-+    cfg.pspnl.assoc_del({"id": tx['id']})
-+    with ksft_raises(NlError) as cm:
-+        cfg.pspnl.assoc_get({"id": tx['id']})
-+    ksft_eq(cm.exception.nl_msg.error, -errno.ENOENT)
-+    with ksft_raises(NlError) as cm:
-+        cfg.pspnl.assoc_del({"id": tx['id']})
-+    ksft_eq(cm.exception.nl_msg.error, -errno.ENOENT)
-+
-+
-+def assoc_sockless_rotations(cfg):
-+    """ Test rx-spi-alloc reports the key rotations, Tx assocs survive them """
-+    _init_psp_dev(cfg)
-+    _require_version(cfg, 0)
-+
-+    # Make the associations left by earlier tests (e.g. of time-wait
-+    # sockets) stale, so that stale-events only counts ours below
-+    for _ in range(2):
-+        cfg.pspnl.key_rotate({"id": cfg.psp_dev_id})
-+
-+    rx, tx = _sockless_assocs(cfg)
-+    rotations = _get_stat(cfg, 'key-rotations')
-+    stales = _get_stat(cfg, 'stale-events')
-+    ksft_eq(rx['key-rotations'], rotations)
-+    for i in range(2):
-+        cfg.pspnl.key_rotate({"id": cfg.psp_dev_id})
-+        new = cfg.pspnl.rx_spi_alloc({"dev-id": cfg.psp_dev_id,
-+                                      "version": 0})
-+        ksft_eq(new['key-rotations'], rotations + i + 1)
-+    # A Tx assoc holds the peer's key, which the device key rotation
-+    # doesn't affect: it doesn't become stale
-+    ksft_eq(_get_stat(cfg, 'stale-events'), stales)
-+    assoc = cfg.pspnl.assoc_get({"id": tx['id']})
-+    ksft_eq(assoc['tx-key'], {'spi': rx['rx-key']['spi']})
-+
-+
-+def assoc_sockless_bad(cfg):
-+    """ Test socket-less associations with bad arguments """
-+    _init_psp_dev(cfg)
-+    _require_version(cfg, 0)
-+
-+    # PSP device IDs are 16 bit: this one can't exist
-+    with ksft_raises(NlError) as cm:
-+        cfg.pspnl.rx_spi_alloc({"dev-id": cfg.psp_dev_id + 1234567,
-+                                "version": 0})
-+    ksft_eq(cm.exception.nl_msg.error, -errno.ENODEV)
-+
-+    with ksft_raises(NlError) as cm:
-+        cfg.pspnl.assoc_add({"dev-id": cfg.psp_dev_id + 1234567,
-+                             "version": 0,
-+                             "tx-key": {"spi": 1, "key": b'\0' * 16}})
-+    ksft_eq(cm.exception.nl_msg.error, -errno.ENODEV)
-+
-+    # Key of the wrong size for the version
-+    with ksft_raises(NlError) as cm:
-+        cfg.pspnl.assoc_add({"dev-id": cfg.psp_dev_id,
-+                             "version": 0,
-+                             "tx-key": {"spi": 1, "key": b'\0' * 32}})
-+    ksft_eq(cm.exception.nl_msg.error, -errno.EINVAL)
-+
-+    with ksft_raises(NlError) as cm:
-+        cfg.pspnl.assoc_add({"dev-id": cfg.psp_dev_id, "version": 0})
-+    ksft_eq(cm.exception.nl_msg.error, -errno.EINVAL)
-+
-+
- def main() -> None:
-     """ Ksft boiler plate main """
- 
+ try_modprobe netdevsim
++try_modprobe psp_tunnel
+ try_modprobe act_bpf
+ try_modprobe act_connmark
+ try_modprobe act_csum
+@@ -24,6 +25,7 @@ try_modprobe act_mpls
+ try_modprobe act_nat
+ try_modprobe act_pedit
+ try_modprobe act_police
++try_modprobe act_psp
+ try_modprobe act_sample
+ try_modprobe act_simple
+ try_modprobe act_skbedit
 -- 
 2.53.1-Meta
 
