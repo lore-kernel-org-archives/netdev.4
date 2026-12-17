@@ -1,87 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797534776;
-	b=fRdjku84hCKEVuoYk4azxCbEhDPOUBEnXrPyKcNluBvFU8PZQuTNVnOOVmJTN45ugCnL
-	 //823u/IUUKEegs3N8hlLhDprrSFnZzO4VqjrmKBFEIQyUyuHYX/uNlb2BltaU5NemAzJ
-	 hkMVHdHakkjQUjaU7FCxW0AQbNVL2o4J9Xxqu/SllGQQiblDzSmnjt4S3xpWy66OgO08s
-	 JEeOaiQV18vxSZwB7zvbtuw0MuGW1cb/K4NKUPQwRhIzFa5R1vngjW4pIO5V6Eua/2eNS
-	 U0nyQD/qcloUCzNjsgHGNZhs1+Jbd8nQ35PDs2nD422ar++j5PQTUCzZwaISx1QLLCg==
+	t=1797534873;
+	b=swlIy4XL/cA77vNFAIsRWTIH5VSa2Nt59SGyK3nLir+mVRLMyzKD6wMQgc6oP4TABbJm
+	 DN88eWIKw3N2V4VoERiCkGnrMwGFMszEQzPMALCTuSenXz3vCMxmDulnXzs35tI4E//h6
+	 ZEFhAYTE4rumj/vEW+CmB0nXiHTXRYTrrOl1yfPad8AzvWGLCfFfB19B2wPORP2lYoydq
+	 23QtARXyzqo86BEf2HarJoCM4MqZL2VSoAPwWwDBBdloA0XFVsbGGPXrQFp2s6bA5QM45
+	 Imx3sbXONIkRJKv/iaMjlWjhE4LtIW/tt2VHWLwQIHGejgQBQTE2++sU85XfFtUtYEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797534776;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=vDp8YMuL/6zsqyqbqh8yyTGYdH6QA+FoQPTlJW8bip0=;
-	b=pTSsww5EwoyClEXHUNO/jUSxSrsA67uss1CIUoiS4E6I4irTx2QsS65jlDEliNCxEcg8
-	 kLj52TUSsYaS8HHvAfCoOmXiFLVTUtZJlM5v/VG6yh6HQhe4Tly+tmVyk0lxuaKz/UI+z
-	 hPK6d8qBzvdSN7hz+Mg8c/V30LHymzmczGCErvms4/Rc8z2EVLyd51ftPG7LdTcP53EkE
-	 HgUKSlh6ZeNRToj8DDsc/mROgOLZLmfkHs3pW/xV0I38+pxV62yXYE0uU3s92AXqipsdD
-	 Wvu/u03bAkt1o7ZB+0vQI8ILIn8UV/WjUk/v6WAzjkUED+sB+fG6nqkHiHKW1ZsgwFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534873;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=h8rIUTVL1LJr81q45cIX6fPVq/verzcyTtUm0v9AwSU=;
+	b=2kexdAhbTUrcL8EY2YdcxOcDYJX33efaKoWcXKcE7/00GXzlYoK1bHbBPMAgUBxoeys5
+	 k9HlAXDfh3t0ulb7mt6bafTgQrXW5vvU1felIdmGe2AcKuHAeAXRxgfj4VtzzDMrZtLDR
+	 vX/D+uvqAZAepj9H8Kw8yqkOV0Tn0hyFHgt+0OlkgYG/SRLoCTm7bf8B1FB45ShLAlfyT
+	 D0fRnkGd7ZGtMK/uJ/9eQL7zZGrMvMiTA+i0RBRr7xzAEdJoCl2OZ8GOwzkAvrOkm3ave
+	 hEL8BQAeZ8oqF0AgRrngnxmHgs6q0sy8vt8n0Bor618Uc918e91ijM9uc9CgHxD8gIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QqW7NeLH;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiuSQnW2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76824606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 19:12:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76824606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D74F606A332;
+	Thu, 17 Dec 2026 19:14:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QqW7NeLH
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1a3c08d6928so1628314c88.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 11:12:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797534776; x=1798139576; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vDp8YMuL/6zsqyqbqh8yyTGYdH6QA+FoQPTlJW8bip0=;
-        b=QqW7NeLHFHnwgIvbROXxrH3iSIAlrAtoDPukF+AfRVt7pNYGYOp/af6925mF5HEN9U
-         ooEPWwCrkDxvxjCLKPFWdn/ST7iq9+t7sjC28cbvMpC8EHKIVQO/Ekh072MQsAUCTaJg
-         292PM4JZpy/2R/7oEGccmvNhiwR+9rBFz3XNe/c+NRxfGwnzubquvYT+e6KSJ6BDBhW2
-         iw/x9KH3GefFequUAwbZ6A0sAyJe0d7HgPbIYEuQDB//GJyigYOFyALW8Y6aZ/Ee4rVG
-         KppWEI58Wrjwx2smJp64n8O+WT8ewPL/7NUF6twIZQbZsH1yypoCK+oxEjD0nSWBv+Wd
-         csMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797534776; x=1798139576;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vDp8YMuL/6zsqyqbqh8yyTGYdH6QA+FoQPTlJW8bip0=;
-        b=LH6/3+BAsYJyKjSFnBvdoPORgJmsY7rjVRc9xt2+hUfEwPpodtpqmNTgTfh34W4mEz
-         XHN0i/D/n4P21whSmI8zc6HBC3NabHAuG5XCBmOI2zR4icUcGIjsRouwZC7nDbJHx7Je
-         LYWbWPhsMPEE8jZojXsROKkOBnnq7rDmoXA2vRWrGSu6xVv9R1qXX2gJTpVYY+8x+3N1
-         hVx4E+eJ7OO7VP1DngCPQB1REu00PRsxiDoYXbsTcYdLgZjEKAkFWf92woUI9k2J9Fdi
-         3hnT4+d6DsSdtcRxhmmhAueHmGXW3UZS18VvX0Mq6gqXlhXxh4rAHAt28qtheuKNXQPg
-         bi+A==
-X-Gm-Message-State: AB4q+uGUDXT4DlJHQj/IuBUKwHZ4vVAvbghYSKF9sNdXNbKuAnw6Kl2F
-	FRqUEXkmOtywMXlTsH0G6VtXQODWjR6loVA5JroBwk3pbYzAP/Iz6vlXC7ef5g==
-X-Gm-Gg: AZFdTZejW+ime5aVOZukfqRPVcaR2l13RsqTHj0Ua5QuG3W4lRsk5sTvzOEO9U0pxM3
-	HHP1IjyVzpXviaBsXBzQZ1Sr48m75tRIK3qkk3pz/FMX7KjKQEgdXc07ONLs440CrvizcWb5ngM
-	M/nx6GeLJuXUwe95n8vZwi4y9THbSH3PPOQgODukJ4/MpYltBh+Nex3SvBXBKYWmT+fNb9yWbga
-	CGIyJ+HPT/Zk+6d0O4lphVF0rZr2S6Vbh33Z83Z92RSAwe2rxoctRJJ4DC/d/sxAVEcd8RLwVCp
-	isR43nctRAk5D2cEGQIPJzWq/9a+q4MbaVu0oJK8fXasAqAfAaOTGKUaHhbq6rH1HWCnI745IwO
-	gHB34IDGdb0L5AZr4k8L5iqBjsc8DYKWiP2hm6v0s3FCweriDxpHOIpOrs4c/ahRCMpVjDyKNoB
-	xBFTHQoEgCmLmbTcg5zUEz+N7qjDVPAebaykU3DsSFWYVulkIXJraPlTmdabK6fPAWZfmZ0BeTW
-	XrNWygfElu+FYg0dAbfRXy31C8JzLkxbaB0jHkLIqXX5B4w0Z21PR5ptJFTKNJaTbCUt8Il032O
-	nvDlGkNIAd459QIltPqOTnU1zmYJc/qDsnRidHKTRqMLzaZsoygUMOyxsV73NQMhpBJhsIyyNTM
-	WpaS6OKZGG03FJS1H6TrMoSYTIoSHFmn3m7Su2uoV3mw=
-X-Received: by 2002:a05:701a:cb9c:10b0:191:a5b2:ef4a with SMTP id a92af1059eb24-1bc0c200d7emr2421855c88.28.1797534775403;
-        Thu, 17 Dec 2026 11:12:55 -0800 (PST)
-Received: from ?IPV6:2601:646:a101:439d:1083:41d5:7d94:8824? ([2601:646:a101:439d:1083:41d5:7d94:8824])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm19616040c88.1.2026.12.17.11.12.54
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 11:12:55 -0800 (PST)
-Message-ID: <0e4fa3b5-34b2-4bcf-b872-8ca2c6a5dcc0@gmail.com>
-Date: Thu, 17 Dec 2026 11:12:53 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiuSQnW2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 965E21F000D9;
+	Thu, 17 Dec 2026 19:14:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797534873;
+	bh=h8rIUTVL1LJr81q45cIX6fPVq/verzcyTtUm0v9AwSU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=QiuSQnW2Kk3fRaq3U26Ve1fIXS7bXtjldzn1cEVcVqQSRoocVc2xvDC18mvg9N/cq
+	 fSHDmog9j1tpamdqawi3VyiOnUprZAnRq1xtrLRVDoriSqNQQg8nQAlk2Q15hOyZyl
+	 4zy7M/WiI3bEVll31eHtb7OQEpKP5YPm4GfI08dTa7CQ0Mftfzpr0VZbMOlk1sCSpR
+	 k9jEtHiz+H9LyorOy5ixB9EIQs7k4hoysXY93hvHTi5wtWmFovFxlt+nygFTwU5pwp
+	 qL8aPMZNP6jXpvBqefyHp5RHnZxQbLh4RSROLALu8vlLsev2M+yXNKhOidbltW/4xM
+	 67ilpI8zMAtiQ==
+Message-ID: <2b91e113-b251-4e6f-96f9-056b4f9af28c@kernel.org>
+Date: Thu, 17 Dec 2026 20:14:27 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,70 +51,107 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 09/11] selftests: drv-net: tc_flower_police:
- Test policing across reconfiguration
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next 04/13] mptcp: fastopen: keep listeners and
+ connections
+Content-Language: fr
 To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- juanlu@fastmail.com, bobbyeshleman@meta.com, dw@davidwei.uk,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261215234136.574254-10-mohsin.bashr@gmail.com>
- <179751861251.3147.4921095422360279164@kernel.org>
-Content-Language: en-US
-From: Mohsin Bashir <mohsin.bashr@gmail.com>
-In-Reply-To: <179751861251.3147.4921095422360279164@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, fw@strlen.de, netdev@vger.kernel.org, mptcp@lists.linux.dev
+References: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-4-93da7d8d2e37@kernel.org>
+ <179749012496.3147.16366683047493818101@kernel.org>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <179749012496.3147.16366683047493818101@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
+Hello,
 
-> [Severity: Medium]
-> Will this ksft_eq() give a false failure on drivers that round the
-> requested ring size up to a descriptor multiple?
-> 
-> The cur // 2 fallback ignores any step the hardware needs. Some drivers
-> accept a request that isn't aligned, round it up, and return success, so
-> the KsftXfailEx path above never runs. For example:
-> 
-> drivers/net/ethernet/intel/i40e/i40e_ethtool.c:i40e_set_ringparam() {
->      ...
-> 	new_rx_count = ALIGN(ring->rx_pending, I40E_REQ_DESCRIPTOR_MULTIPLE);
->      ...
-> }
-> 
-> drivers/net/ethernet/intel/ice/ice_ethtool.c:ice_set_ringparam() {
->      ...
-> 	new_rx_cnt = ALIGN(ring->rx_pending, ICE_REQ_DESC_MULTIPLE);
-> 	if (new_rx_cnt != ring->rx_pending)
-> 		netdev_info(netdev, "Requested Rx descriptor count rounded up to %d\n",
->      ...
-> }
-> 
-> Both multiples are 32.
-> 
-> Take an XL710 or E810 port with the RX ring set to the maximum of 8160.
-> Doubling would go over rx-max, so the test asks for 4080. The driver
-> programs 4096 and returns 0. rings_get() then reports 4096, and
-> ksft_eq(4096, 4080) fails before any policing traffic is sent. E830 does
-> the same thing: its max is 8096, the test asks for 4048, and the driver
-> programs 4064.
-> 
-> In general, any ring size above rx-max / 2 that is an odd multiple of 32
-> hits this. The result is a FAIL unrelated to police offload, and the check
-> that the policer survives the resize never runs.
-> 
-> Could the test compare against the size the device reports after the set,
-> or pick a new size that is still aligned?
-> 
->> +    got = _iperf3(cfg, dst, OFFERED_MBIT)
->> +    _check_rate(got, RATE_MBIT, "after ring resize")
-> 
-> [ ... ]
-> 
+On 17/12/2026 07:48, netdev-bot+sashiko@kernel.org wrote:
 
-As replied on v1, this follows ring_reconfig.py, which also checks the 
-exact ring size it set.
+>> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+>> index 25d58e8a0e958..a98b0a4abc6fa 100644
+>> --- a/net/mptcp/protocol.c
+>> +++ b/net/mptcp/protocol.c
+>> @@ -1938,11 +1938,14 @@ static int mptcp_sendmsg_fastopen(struct sock *sk, struct msghdr *msg,
+>>  		 */
+>>  		if (ret && ret != -EINPROGRESS && ret != -ERESTARTSYS && ret != -EINTR)
+>>  			*copied_syn = 0;
+>> -	} else if (ret && ret != -EINPROGRESS) {
+>> +	} else if (ret && ret != -EINPROGRESS && sk->sk_state != TCP_LISTEN &&
+>> +		   sk->sk_socket->state != SS_CONNECTED) {
+> 
+> [Severity: High]
+> 
+> The commit message gives this reason for the skip:
+> "__inet_stream_connect() returned without trying to disconnect them".
+> The same is true for other socket states. With this 
 
-Furthermore, the halving path is only taken when the ring is already 
-above half of rx-max. For i40e and ice, the default sizes are powers of 
-two, so doubling them stays aligned.
+(...)
+
+> Could the retry be gated on whether a disconnect was actually tried and
+> failed? __inet_stream_connect() sets SS_DISCONNECTING exactly when its
+> disconnect fails:
+
+Yes, this is what is done in "mptcp: fastopen: no disconnect on early
+errors", a follow-up patch that will be sent later. The cases mentioned
+here are not regressions: before this patch, the disconnect was retried
+after any error. No need for a new version.
+
+(...)
+
+> If the socket is kept in the deferred case, does mptcp_sendmsg_fastopen()
+> also need to stop clearing DEFER_CONNECT on the msk every time?
+
+Yes, this is also done in this follow-up patch.
+
+Cheers,
+Matt
+-- 
+Sponsored by the NGI0 Core fund.
+
