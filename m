@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515277;
-	b=ZP0+hdG13XoJUcYhPrCBwzhQNZYkUR+bJYnk3LfHZ8x8NURK7qcNygYdvjwPeD5FfbbY
-	 SaA91BCev3bw2prHo9DCvGxuK87hL+/nBoyuttVrHAzZW+VruKcDNFTR7M7whHYke29YO
-	 LAYMeffEkscfo8lE4svMVzBAAx+9y+j3QEjp/cLnBUd6WCkQ/YeBgsWQgVjQ7gOSmDiiw
-	 aE/jLBRz8/8oU2nSP1cEDxJp9zMbtRS/Dbwf8XB5xhJkGnz2J47jOrXpYZNQ9yEdRgTx9
-	 k8gIP/vtcvlzRb2mWlGLgk+ZWHOQUKIgs4EliBAA48/SGJ0h9fDZaRDI/12NpH+KwJw==
+	t=1797515358;
+	b=iCL5uwMcezk8B817xIdjEnnMe+PCdI35reVRG++ixUlMwEygnVefIz5cboONfJV+q3jH
+	 b3ZOAFj9r/nxbWucepfgXzlR8kKAC4u9zQwQhOtf2tU0wfYE95OtJI2Qq8/LXgwG15Qfu
+	 TP75TVehfT77yKQzbBftM/oCBBrQPn2rJ/e+8UY04sp/ctq3wdN9PFYWjwwJ59mbl+b1L
+	 DBZGGRarzfQTTrB9NgM1ViMar2MxW1uXRKWI4DVSp5AGksilVJ5HNQFj9A9IFVFhe1L91
+	 xJmGf8yWEMLgcaILjJP7PWheRhMI1H0MkTeJBcW3HU7DyZRMmqSpbKDZiJ8n8bXvVUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515277;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=mYT5lDeMHWOxazG0HKZSmVu/NzViylUd4DHtagPi8FY=;
-	b=ZiShSwvc23SJKI5IyZ2MEHsbEmTm9zHLTacltzuR6u4qBEou1EPPpc7Ke/a2Eylk4GfN
-	 l7IgZ94hwukuvQpreidf5OhgSYJWPlv9WyDPes96pfDg+spWkkcNsDgEPZ4cak7cR6blX
-	 IEK5DDnCm9khadk4gn0BI2sdRXQIGtOL08gkUEhwvxLeBYRk9MP76RwxT3YE28kCs1M2G
-	 8Qht19up/A5HVBdwjC+DlANRDa7+XwoTWyHQL60vXUHmyvDbyWLqw938gAjTWjMnIrAu8
-	 Lo0bs4xlLbliV/ipqHjXob2lJ6VIF4VGQ+qyVXSC4jPgu2NGQpPVZhh9Ba20KUfe4xA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515358;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8GZzieMbkp1C+Wc+DJ5bxZglx9D+9Gaf491BdNGXCAA=;
+	b=ZKMQwSasp6h5H4euojMUgLcdqtULT0/UbjquO/YG7YUcbSuz7ucSN1Qrg607Dom0zj6Y
+	 6lQZ1jkHLS8p9IC39Mxo1oFOL/3fufRCbA3idWblrYvZWvCqmdaixY+pVbMk7KaYH2WQJ
+	 xcIvbWOpMaBqfquMP5KWoz53CBvhlSXte7vVFFIqbmrN7Ag0t+ee5RdwfiWcy8Mhc+8JI
+	 OpyJ7r8y6Az1kwRkKcwSO/mo+Wau3b8hhKH6uu4NGyRCXw1QpU+vBzXNDFM2CKWENpwR/
+	 8pKScb+SNWQB2H3vD3Du5Qa1tXhHi4zIqACHPhJrPRjOAmrg6qvGI0hb1qHcbbuRBxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=JgbBLfVp;
-	arc=none smtp.remote-ip=195.10.208.51
-Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACC08606A690;
-	Thu, 17 Dec 2026 13:47:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACC08606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=JgbBLfVp
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jqsYJ00cKzpJ;
-	Thu, 17 Dec 2026 14:47:48 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797515268;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=mYT5lDeMHWOxazG0HKZSmVu/NzViylUd4DHtagPi8FY=;
-	b=JgbBLfVptwXumoQ0EwbHT6WFwdnKyRaqg3xu2VSFa50BRK2HPvXUSuwygph4tsnIoEKsn0
-	TzXVbTwYXIVWHBnZDxGz9++PElP4MM0Bw1af1sDKJqZrcmkE+b7yD/1IxlnBIrofQqVVqN
-	gdkZuovXb/EdaX81NUIcShNB5Qtqql+d2mz7BN86yGY6OgHEsaxtKY3ou4PPFCw6ULRttz
-	rXf91zi95MeBtb1X6f8cBrfI0ca3wVlz67Ye9orIdESCJHiqLg2a7KIb73gk7cXS3EhH2Z
-	8E0pMZ7JMHrq7DBp60yRwpj7BqzjEV5H8rkAJ3cgU+vVNY7wJiYHrrFJ1S/mhQ==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: netdev@vger.kernel.org
-Cc: David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83BCF606A31D;
+	Thu, 17 Dec 2026 13:49:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83BCF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xeAG0-000000005j5-187R;
+	Thu, 17 Dec 2026 13:49:04 +0000
+Date: Thu, 17 Dec 2026 13:49:01 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Ross Cawston <ross@r-sc.ca>
+Cc: Kory Maincent <kory.maincent@bootlin.com>,
+	Carlo Szelinsky <github@szelinsky.de>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Chad Monroe <chad@monroe.io>, John Crispin <john@phrozen.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>,
-	Andrea Mayer <andrea.mayer@uniroma2.it>
-Subject: [PATCH net-next 4/4] net: dst: fix the comment on a bundle's route child
-Date: Thu, 17 Dec 2026 14:47:26 +0100
-Message-ID: <6d9ed2aabbb6998196a7696faf829ca71126ca2b.1797513940.git.ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1797513940.git.ralf@mandelbit.com>
-References: <cover.1797513940.git.ralf@mandelbit.com>
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] net: pse-pd: do not re-enable the PI being disabled
+Message-ID: <179751523683.1861308.10829266586324036051@makrotopia.org>
+References: <ffd0ced13f1d9de3e73d8136ec93f890fac80f79.1797334293.git.daniel@makrotopia.org>
+ <20261216211125.2152-1-ross@r-sc.ca>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,40 +60,34 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jqsYJ00cKzpJ
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216211125.2152-1-ross@r-sc.ca>
 
-Commit f74c11a5edc9 ("net: dst: release a bundle's route child after a
-grace period") releases a child without a transformation after a grace
-period, with a comment saying that such a child is the route at the end
-of the bundle. xfrm_bundle_create links each new xfrm_dst as a child
-before setting its transformation, though, so a bundle it fails to
-finish can also end with a private, half-built xfrm_dst. Releasing that
-one after a grace period is harmless and only delays its free.
+Hi Ross,
 
-Reword the comment so that it no longer says that such a child is
-always the route.
+On Wed, Dec 16, 2026 at 02:11:25PM -0700, Ross Cawston wrote:
+> I hit the same bug in October, and have a fix for it on the list:
+> https://lore.kernel.org/netdev/20261019220835.613-1-ross@r-sc.ca/
 
-Signed-off-by: Ralf Lici <ralf@mandelbit.com>
----
- net/core/dst.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I missed that one, sorry.
 
-diff --git a/net/core/dst.c b/net/core/dst.c
-index a1b58850d56f..fe37cc1c271a 100644
---- a/net/core/dst.c
-+++ b/net/core/dst.c
-@@ -122,8 +122,8 @@ static void dst_destroy(struct dst_entry *dst)
- 		kmem_cache_free(dst->ops->kmem_cachep, dst);
- 
- 	if (child) {
--		/* The last child of a bundle is a route that lookups may still
--		 * use without a reference so release it after a grace period.
-+		/* The route at the end of a bundle has no xfrm, and lookups may
-+		 * still use it without a reference, so delay the release.
- 		 */
- 		if (dst_xfrm(child))
- 			dst_release_immediate(child);
--- 
-2.56.1
+> Would you be fine with going with that series? A test on your hardware
+> would be very welcome then. Which PSE controller do you see this on?
 
+Yes, please go ahead with your series, I'm dropping this patch.
+
+I see it on the SmartRG SDG-9000, which has two Skyworks Si3474, with
+interrupt support for the si3474 driver that I'm about to post. With
+the interrupt the core controls the power of each PI, and an admin
+disable of a port with a PD attached left the port powered, as you
+describe. Moving the retry into pse_pi_disable() and the disconnection
+branch of pse_set_config_isr(), after they update the PI's state, as
+your v2 does, fixed that on the board in admin disable and enable
+cycles, unplug and replug, and a disable during power-up.
+
+I'll test v3 on the SDG-9000 once you send it, please Cc me.
+
+pw-bot: rejected
+
+Daniel
