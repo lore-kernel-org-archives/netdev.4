@@ -1,61 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797529810;
-	b=H48YdM1Dl+NVBy1pjQUvRhHWzgXv9WB8N2wQzeBbdWKuDy/6mLuBFjYf7hEZ0+QmSjTt
-	 ymPylUlJbHyhavlp/bG8q5nOObb8BgtatrYE7XdY14vRqPtZLu4ebQ0Uu25HWWVKEGgit
-	 LqqFQclj+DGsLiGW6BgfntsePx0k2RBgjQudAplY6GJXS8msYXzi16GNY2Oob/t52ciTP
-	 3kCmogiZFjrm3BfUe25uGgNDXIlPtNdoSfEJhOdEa1xJHhB2jGbW+kEs1aL20i1GFt+ol
-	 9zZk10JNeEY20Az3xPSykjXDefqC4tl3st6qRSU89GRnoRgMdheJSjGoQ4U6JatBbPg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529810;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=HpV0akZW7/CW+i3vwsjhV4ygtSu+NPQ+PulNXuhYhOA=;
-	b=ggRrMvYdTU5ZSEuR6WVGpoexzhp65ZGiF9RCHKER0AWS8TxqbcWVeRuJJYXCZMxLPQZR
-	 H92tDqWCnzRGDSAjkU5eOo8FP0tg27YIayYcqjR2IStIwxwCHBsQJBnFxXj2ZTSJ1rAtn
-	 zQWsE3bx+NcaoqsgzpnXt12AvPbMnGEj7LyasTO76VWnUlsESmH7uEgrIpXvqnks5AzV5
-	 z0trP3/52P25pQrO20CJdswPmLn71UKMfZV3fnUMVCDiVAK30M0sFPQC8xVSZm9t1lj0g
-	 eiCUEvZI9hT9t4KUlwGkTnt8wQBNjEWojFduVFXIyWuSHGzvPf1uXqnqaQVnowYRF7A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtsxoDJI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.19
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797529899;
+	b=cG7lJC5tiykI08AZz3V8VIfpR+brD0V4gm8pbCp2CPqmONSXFvhGqT/bpWCcvkFKGox0
+	 20QWs16kMXOZ7l+EdPBOd/E/ggY0w/Y6STGnn1Yao+hxuJASwCYi8Om0Wau9kdV+ZM/pD
+	 nqiIZjgMmwo6ALPntQE279GodTZqi4mY8B+XcM46yzImNUSVIgk887p+U/lbkq2A7m9jx
+	 FvVbhfK21rvM0oMvbHjJBMby2Ch3xXR5xTglbOxXevT7bmG0Ifn/yrFxW63Jt5bbO0tQU
+	 2XrIP/TBHn/oBNtj6pQbep9ce8QU/3jF9cyMt/XOxhkxwYSnA8XkYTs2t7YaiQh2eew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529899;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=kAiqP9WIM1BP2a5ON5OlPpTvpdDV36N101L+JnKm9Zk=;
+	b=RYk2uX/qtgXhIIKVlxtoYM75Elc2ebvK3Pkdb5Ue3yVHv5xywtQDC2UI9Tui+cHnji4Z
+	 4It2nApSIlqlXKYJA/oeM+NIczdkXcDxkDD6ii36XMIUEuzKGOJb97VGXru0tiPS5ZL8r
+	 nvg4DTDUJLHPMLugyw6XDnE6e6g3UyhzpjQjm8eiT1a1wskkHtSOrWMtJM4co+3/pRdMd
+	 XGmG2MwV3kyB/+OZa10KTy8k45VK9izozMeuwTkqELo++nt5gUDSN/pOsO0ZubClnPIg1
+	 9CoTnEZJ4+k4Vw4eLQw2REKHJZMliGYv/KaykNYS+yRzlEzw4oz0C+b80+AkzJvrqDg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VdcSGarv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D96B606A323;
-	Thu, 17 Dec 2026 17:50:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6043606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:51:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6043606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtsxoDJI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C39B1F000DA;
-	Thu, 17 Dec 2026 17:50:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797529810;
-	bh=HpV0akZW7/CW+i3vwsjhV4ygtSu+NPQ+PulNXuhYhOA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HtsxoDJIx7zbueTVn5Xorq/162+Hq8iJfqRMy3GeW0IwcEJiGbuCG44KAMZMTaEIm
-	 QtMbWSpF2RGvL2GcSUXSxJN4oDHSBYCWzzaNomF4aoOanCAUjOsgOXZPRz4C0qPhSE
-	 Jl/SazhnQ7HmEHdEtc0bFT0p/hNqB3KBLIJElrC9Dxc2TX5NqnbgjIXpSPWRrQciXW
-	 0P0iSJc0egtX+gO6CjtCcI5WeQq2HWQh5DwM9u4UHTCLd5NwJcxO/y/P0qjCilal8g
-	 bPAiCRxveG5beIVDriATUv0ZRkM8jgTSuhft1rnDU+8Dj2A4CbkKPC0dBzxzgk8OhK
-	 fCYK9Q5l0p+vg==
-Subject: Re: [PATCH net-next v3] net: xilinx: axienet: Derive RX frame length
- from residue in dmaengine path
-From: netdev-bot+sashiko@kernel.org
-To: srinivas.neeli@amd.com
-Cc: radhey.shyam.pandey@amd.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, michal.simek@amd.com,
- horms@kernel.org, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- git@amd.com
-Date: Thu, 17 Dec 2026 17:50:08 +0000
-Message-ID: <179752980892.3147.10878915059531619930@kernel.org>
-In-Reply-To: <20261214144754.501532-1-srinivas.neeli@amd.com>
-References: <20261214144754.501532-1-srinivas.neeli@amd.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VdcSGarv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797529899; x=1829065899;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=kAiqP9WIM1BP2a5ON5OlPpTvpdDV36N101L+JnKm9Zk=;
+  b=VdcSGarvVwGWBtvXzWwG9vAgplfJU6Db2VSqsTQisCRHBpEYLf41T0Hr
+   Ya2L9+Tl4ALf13CfkhWGvBIlHgeG4EM+5astmbBEi3WFs/MM7KwRkEm0J
+   rA0W1u4aSX6IMAUs5hTKs/wXKim0KFctR7fI8wJt2B15Hh8k2NSi4acnP
+   l8FbZPB1rAsrCwnyKXh8agyKZEAPNZK3TGausIKcuwyZYM7t61T8E2SOy
+   /EdtgQ0E2t0UpKQg+1c2E5MumF7531bkGR6DQo+e12ah3yE4mEoZmOmnh
+   pAL9TGb5ilq680jeuZxou7rwtwD1eNlGfQwgesitT2ILrQByuuCt6632Y
+   w==;
+X-CSE-ConnectionGUID: Bmf3/O2NSRmbkw2klflR5g==
+X-CSE-MsgGUID: 6O5XPLnoSZ+8+l/BZlNzpw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6685932"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6685932"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 09:51:38 -0800
+X-CSE-ConnectionGUID: zFNWPzggQ2iegCk2+cfLdA==
+X-CSE-MsgGUID: hSsK5sQyTnWT6m+eda/d9A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="18014761"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 09:51:39 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 09:51:37 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 09:51:37 -0800
+Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.25) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 09:51:36 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fUT1lEvKsIlIu92CPTLTNGuFxxxYzea+HtPyr2N+mQSWZ1/UXzmpOU7O2FG5MsRv+z0e+5qCxcabAhHny5vFaUvBi6dL06Uo1oiuOh/tO0FEJyZ5BLC9fLCy4DUdYOWia53w5od3DnCaFrZrT70x+RwoZRrVkz95Ggach/BlC1xe6iffgA+oa0x2Rr7KLVNU9RJcFmIdOBq/0RNoSVstjY47C+fIWYw7bIHb+yfMoxS/F1RxNpJ8RCyBKhCRy+l/7kzhIU34K/I1yNBa2ZeLLWwnGb/Rsh0ZjK+rTocD/sU4LliKwgiSF4RHnzv4yzbXz4NlrlS2oHmWkCE60ck6gQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kAiqP9WIM1BP2a5ON5OlPpTvpdDV36N101L+JnKm9Zk=;
+ b=PjswAW+Icr5JMu7gnrWV8m/a9IKfkdWTmMMi6qu/KhIv8913TjTrfCkd+14Xtb5a9q5SZVBS0NeaBVHsKepiCqFf/n6AItg5UxaiMz4qBFuCMPBMejjEJX+A+C9kSHHQrau8QC3VOFfts/z3e6/ZUwLUFaSBPW1oBhh6i1wyMYbmutx3p4BwYHqtaNG581sDFEg25phPlscLRA77V901fV+xDW30vZQ1YSQHN/D15cSM6WxGlg0fbPvqpNt/Slp6RcKMIUNU6MpaCiADWaQxHTv1PL/kOMS6/vwohNxEMoWVGbGtLDG4Vxb3sOfjz1/85Te6jnbmAX2gKnnsHr9oMQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from SJ2PR11MB8451.namprd11.prod.outlook.com (2603:10b6:a03:56e::20)
+ by SA2PR11MB5209.namprd11.prod.outlook.com (2603:10b6:806:110::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Thu, 17 Dec
+ 2026 17:51:33 +0000
+Received: from SJ2PR11MB8451.namprd11.prod.outlook.com
+ ([fe80::7d5f:b2ba:92d4:5f3c]) by SJ2PR11MB8451.namprd11.prod.outlook.com
+ ([fe80::7d5f:b2ba:92d4:5f3c%6]) with mapi id 15.21.0731.009; Thu, 17 Dec 2026
+ 17:51:33 +0000
+Message-ID: <cb940119-334a-4e2a-a9fc-7d81a648ef58@intel.com>
+Date: Thu, 17 Dec 2026 09:51:31 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH iwl-net] igc: return -EBUSY from getcrosststamp() while
+ PTM is stopped
+To: Nick Hainke <nick.hainke@posteo.de>, <intel-wired-lan@lists.osuosl.org>
+CC: <netdev@vger.kernel.org>, Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Alexander Lobakin
+	<aleksander.lobakin@intel.com>, Maciej Fijalkowski
+	<maciej.fijalkowski@intel.com>, Dima Ruinskiy <dima.ruinskiy@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, "Paolo
+ Abeni" <pabeni@redhat.com>, Richard Cochran <richardcochran@gmail.com>, "Paul
+ Menzel" <pmenzel@molgen.mpg.de>, Vinicius Costa Gomes
+	<vinicius.gomes@intel.com>
+References: <20261217081946.2014243-1-nick.hainke@posteo.de>
+Content-Language: en-US
+From: Jacob Keller <jacob.e.keller@intel.com>
+In-Reply-To: <20261217081946.2014243-1-nick.hainke@posteo.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MW4PR04CA0388.namprd04.prod.outlook.com
+ (2603:10b6:303:81::33) To SJ2PR11MB8451.namprd11.prod.outlook.com
+ (2603:10b6:a03:56e::20)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,193 +141,100 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ2PR11MB8451:EE_|SA2PR11MB5209:EE_
+X-MS-Office365-Filtering-Correlation-Id: 454210e8-251f-4da2-d722-08df5c66635b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|56012099006|11063799006|6133799003|18002099003|22082099003|261022105027099003|261102123227099003|261026140227099003|261021121427099003|261021135927099003|261022075727099003|261028144727099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 3LIxLE4I5qVcDV737a6XfSF8z+9VrGFl3swnB+1INCsWey+42Si24LKtngFJiSgVfA1viGGzGXmlicf3BE+CDIOxCZz7R6Q9OPLiNOnIbEnbINm+jVt9JcEGx+/dRAxECV3hLgFXDpT9hIDsYhYeKaMKFxVEQ2F/uyLlY3pwEBYcnPn0or1ku1I4lmXaZuLn9i/2umYgJXLB0HJE/m+9N0CZ3qquXmUsPXnoCPqxxTtO/BsN6p+YO3IPpgD4MQHJ7ag0bUABu/hC4/GWRmlBPIL7uuXStKIeX3DGNg5IsuhSiADJ3iivesv58j0xl2lDk2drLsj/MXVDq9v69AI4atuRB8DucB7zuXRcvHnU2BbTY2ISklX/L855qga0+sU6Rf6D1XWMi3T7+WyNbUU7IPOZg2rtV2wcIcEjHmA/L1KZLBDISJYlv3bx8HYZAvcT8TK8hac66bDXx6n/6vweSIkAC+5cLAT0Dpf7p7n5zZ/EfFiwptBQ43EiWY8bqHpJCd4EBaCnD6tYBvABmQl1KEUZkB1JB0idNq/uVqSd7070Uteyn3X1Vo0XHyt+zRcYTMEYWNLEcxQenqLedHgW86K76rD9eQyfxtGasH1Z/pziv3+0aEId6DqxVKXT0UMBlT6Yf7Fy05fkTg31PoJTrzdGSBODSJMx+NsrSUTllaY=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8451.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(56012099006)(11063799006)(6133799003)(18002099003)(22082099003)(261022105027099003)(261102123227099003)(261026140227099003)(261021121427099003)(261021135927099003)(261022075727099003)(261028144727099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Q3lkQzF2ZU1JbGs1Sm14cjFNWVM1QktOS2xXelJOelhSazNtTUgyUDBSWHdx?=
+ =?utf-8?B?UkZIMzFmS2I5djgzUzRKSENBaXZXNXI2cWVxOGNVaUZGdjFWUEtpdlVSeVR4?=
+ =?utf-8?B?cW5Bdm1DQllmRldaU0lVWWZYdFpYaHd2RlNGNTJNRXVoVDdtNVNjRHNHTGd0?=
+ =?utf-8?B?b0RXNm5HWGZYa2tqaXFtcVlwdUtZUlg3M3hNY1ZCRlhrLzZRSzRnaDQwTkJU?=
+ =?utf-8?B?cndQcjMwdERxcEZpdnpmajVKUUNzdW00elBTTUxWODh3RmRQUEMvV0JYY05m?=
+ =?utf-8?B?RkwzalRnSVgzSUwvRSs4eWhqL3JNcjdYalZkV1MxWFV0SEltZWNWVVdFUFdw?=
+ =?utf-8?B?T2ozbHI4TXVBazlpNENKcTM0ZUw0cVJ5RWtHNmJ3V1dneDNLajRVcGhjQ2dV?=
+ =?utf-8?B?VlQvK0s4aksxN01CRlFvUnc3RE4rRkZHVHF6b2ZJUXM1RC92S2RZUGdabm92?=
+ =?utf-8?B?MDBWdlZBSGpKY0JrajMvQWczbGxaUXJzZDhoVmV6N1gzRnhKYTdKMHo1eFFR?=
+ =?utf-8?B?T1p6enNCYzkrMFc0cXhyTVRjUWFFa0I0d3FkMTArUWZaYUg3OXU4WHplRnBa?=
+ =?utf-8?B?L0N2cnlieWxFaXhvOUlPMHR6cHdVMGhPMFhpMVdZM2tsa2RQZnE1UWswejlJ?=
+ =?utf-8?B?Uys5Qm16QmIwMHpZN1NmanEzeFZ4ZDdWYUV0eG5jTlJLUXJOVnZDMTRkWVUz?=
+ =?utf-8?B?UVBxYlZyS2JacmU5dEZWMXdxMFRNTmdjMzRJbS9LYVBEeG4zemVEZy9hL1FB?=
+ =?utf-8?B?K1o5WG8rejZQQkc2akJPbFVtVWZxZGczQ3ZDclg3YitHcmd0VjlFMXFQSkZv?=
+ =?utf-8?B?WFhwVnk3UitndVQrZUM5eE9kMU9saVZIbEQ0UFNtZGU4WnVUYVFsVXc4Qm1t?=
+ =?utf-8?B?UWkyMFFYc1k5T0E4THhNSlhHdDk1YnNQM3dySzBPNXFJa0ZNWG9DSEQ0VHVp?=
+ =?utf-8?B?eWRSN1VvV3JxM2pIVUU5M2R5SDkxSWFtVWp2bXQrL2t3Rm9SNGJCMDZBcjFz?=
+ =?utf-8?B?UHUvTXR3UGpLUDArMldnL3Bnd1VIVWJnWWp5OWFsUldhbEhHQjRBK3pCNmZU?=
+ =?utf-8?B?THE4VGowSitIdFV1WDY1eklobHIyaHVoNnM2TjduQUFuRjJuUGE1WFRmRnFX?=
+ =?utf-8?B?akpjQ3EwVm5wUmU0ajV1ODgrWGpLQ3dwU0s0ZWkzWjdxVHphWndhVVZJMGQ3?=
+ =?utf-8?B?UmYwSlJwQVpCOTFRa0xXZDZlU000WDlLa0NkdEhIT0hpekRQMmVjcWsrbnI0?=
+ =?utf-8?B?MS9oYXpHRVRZNnppdHJnNWNGc2RQc3I4eCtjTzFSWDU4alZ4VzRCZTIzQzFB?=
+ =?utf-8?B?ejMwa1ZocUNxRHBFWHdMbjluUnVIMElZaTFDeGh6NjIrRXJpTm5VYUY3WEty?=
+ =?utf-8?B?RlJHYTVLNUJjRVVHbkNJUDFkbVJOMkhFcEZGWjQ4Y2Y5N2N0dGhwUW52WXJ0?=
+ =?utf-8?B?YlpmMkozKytuMi9XZHZxSnRxS2hpT2ltYStFbm1FRVBVS0JJMFZVay90bTNU?=
+ =?utf-8?B?RlBqelJpSHBFeDJWM2kxWWlFaFhkc1NrSjlacWZtNUpoVDFzVGhjbVg1Nndu?=
+ =?utf-8?B?NloxVk9iSHdFdFgya1BjbXJCK1dnWXpCRDdBc2REbEtyRGo1WUNsSzJIVHY5?=
+ =?utf-8?B?bm1pZEprcU0xUlNKeGpPTlY3UnhvWlNIa25hSGpOWStrL3kvS0tCUHNlK3Y5?=
+ =?utf-8?B?QnNVUVI2bEZYUitpRUgvbmhtbG9sYnBaRk4yQzdhbHdPTUlsMDlkOXdScDVw?=
+ =?utf-8?B?Zkw4YXlYRWpSY2NKNmVDcFpJUjhjdzgzdkZoUTFPUGdqWmFZdURGNG41Ujgx?=
+ =?utf-8?B?TDA5ZjI2UFVRYkhEZEIweFFzcXdIcTBuWjRROVhXTDNseUc5Z2Y2RlMrNk5J?=
+ =?utf-8?B?Q003SmdzYkVmb09rbjlDN1l0RmJhMEFjMVp1dCtEOGlYMWlwZmo4QzlaUTlj?=
+ =?utf-8?B?WUZRTFdXSTZRc0J2WVRibXBPeHpZSk5rL0dzM2xZZndVL29pakZSV3R3czNw?=
+ =?utf-8?B?dmJqZUNKK3dTRVBpS1Ywclhia2hlaEtBRCtmOTRDOGtiMW9Nd2dGSEZqYUIr?=
+ =?utf-8?B?M0xLRkY1eHpCTGYvNDI2UTJveDFlbEpWWGsrelk2a3FkbEd4TXhDaWVJUVQ0?=
+ =?utf-8?B?QWorZ25HYjl1OENoQ0pQMEJwMjJHM0wxVEVqanFKQlJFY2VBUE5VQlduMGYy?=
+ =?utf-8?B?Q2hIdFpXcVU0NUo3c2RHcU5yaXE1NmpuNlZOQWZZaitDTnNvL0w5bHdjTlho?=
+ =?utf-8?B?TE92Y3ZINWdoLzNOSEo0bzRoWVdITlBxdnc5a3oweWVJMGU5aDNNSU1CSXc2?=
+ =?utf-8?B?TldYK0NRZHR5Z3JhVXVINWdVNGo4Ky9qNFdrY2ljVk5hclBSWXVFaWdVQlFW?=
+ =?utf-8?Q?c4XhfaCTPCayofcw=3D?=
+X-Exchange-RoutingPolicyChecked: Oi1HVrA0NdDSfTwfU92HX2aUROSlHXB4biECM4g90AscdT+H3Xr8w4TRVjTz6xzgdKqZP/FHL69MOFtB4nJeADG9XnmzrtNUoo7/w7xSiUZ7kO2mkmpX7UfdOFE6P6pdTFRbG9T43nR/wBj2m+zz6AibiqjQ9tuWpKf4ap00IxKLBwI57rHLDFsullFP1gSVkBuroINT9M6cLhLIT/VYXiRFjcORDhA89GjBfH9O43nFCN61fjFzP4vD4xJHgsTJ0s5RQVXP5sHgb6JpLDg5bImHLwGCUuMmsALEuB1ke43GdXAvSu6LBx2yZ4Bac98PQ0cnVyVZ+cQpDY7EnXfXRQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 454210e8-251f-4da2-d722-08df5c66635b
+X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8451.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 17:51:33.5607
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: V/ZSosHHrTjWxO56QgwJ694gtNZUE7KhERlRizYNWUpjAy0AbWAE8tvF409fbPn0P50AEiuqYOOETKlw4h4mY6T22gUJl/U334LLvliWHJM=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA2PR11MB5209
+X-OriginatorOrg: intel.com
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On 12/17/2026 12:19 AM, Nick Hainke wrote:
+> igc_down() stops PTM before it resets the adapter: igc_ptp_suspend()
+> calls igc_ptm_stop(), which clears IGC_PTM_CTRL_EN. PTM stays off for
+> more than 10 ms, until igc_reset() calls igc_ptp_reset().
+> igc_ptp_getcrosststamp() takes ptm_lock, but it does not know that PTM is
+> off. A PTP_SYS_OFFSET_PRECISE request in this window triggers a PTM cycle
+> that cannot complete, logs "Timeout reading IGC_PTM_STAT register" and
+> fails with -ETIMEDOUT.
+> 
+> Switching a taprio offload on or off schedules such a reset. phc2sys from
+> linuxptp exits when the ioctl fails with ETIMEDOUT. With 325 of these
+> resets in about 12 hours and phc2sys reading the PHC of an I226 once per
+> second, phc2sys exited 14 times, each time within 40 ms of the "Reset
+> adapter" message.
+> 
+> Record under ptm_lock whether PTM is active, and return -EBUSY without
+> touching the PTM registers while it is not. Other drivers return -EBUSY
+> when a cross timestamp is temporarily unavailable (mlx5, ice, stmmac).
+> Since linuxptp 4.0, phc2sys skips the sample on -EBUSY instead of exiting.
+> 
+> Some callers of igc_reset() do not go through igc_down(), for example an
+> ethtool or MTU change while the interface is down. Stop PTM in
+> igc_reset() before the hardware reset, so that they are covered as well.
+> 
+> Tested on an I226 with v7.3.5 by switching a taprio offload 200 times
+> while reading PTP_SYS_OFFSET_PRECISE every 5 ms. Without this patch,
+> every reset caused -ETIMEDOUT and phc2sys exited 13 times. With it, there
+> was no -ETIMEDOUT, every reset caused -EBUSY for less than 50 ms, and
+> phc2sys kept running.
+> 
+> Fixes: 822f52e7efdc ("igc: Fix suspending when PTM is active")
+> Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
+> ---
 
-Critical: 0 · High: 0 · Medium: 1 (1) · Low: 2
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch has a Fixes: tag pointing at 6a91b846af85 (v6.7), so
-  it will be picked for stable.
-- [Low] rx_len = lp->max_frm_size - result->residue is computed in u32
-  with no bounds check.
-- [Low] net: xilinx: axienet: unused write-only skbuf_dma->desc field
-
-Pre-existing issues:
-- [Medium] The legacy (non-dmaengine) RX path, axienet_rx_poll(), still
-  takes the frame length from the APP4 status word (`length =…
-
---
-
-net: xilinx: axienet: Derive RX frame length from residue in dmaengine path
-
-This patch changes axienet_dma_rx_cb() to compute the RX frame length as
-the posted buffer length minus the dmaengine residue. It no longer reads
-the APP4 metadata word. Failed transfers are now detected through
-result->result, and the unused LEN_APP macro is removed.
-
-> diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-> index 7e83c4b5f1931..5b4998e2ca148 100644
-> --- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-> +++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-
-[ ... ]
-
-> @@ -1219,30 +1218,27 @@ axienet_start_xmit(struct sk_buff *skb, struct net_device *ndev)
->  static void axienet_dma_rx_cb(void *data, const struct dmaengine_result *result)
->  {
-
-[ ... ]
-
-> -	/* TODO: Derive app word index programmatically */
-> -	rx_len = (app_metadata[LEN_APP] & 0xFFFF);
-> +	/* Actual length = posted buffer length - residue. */
-> +	rx_len = lp->max_frm_size - result->residue;
-
-[Severity: Medium]
-In direct (non-SG) mode, does this change rely on commit 5c9142a8063f71
-("dmaengine: xilinx_dma: Add support for residue on direct AXIDMA S2MM")
-to be correct?
-
-The Fixes: tag points at 6a91b846af85, so this patch will probably be
-picked up for stable. 5c9142a8063f71 has no Fixes: or stable tag. Without
-that commit, xilinx_dma_complete_descriptor() takes the fallback branch
-for AXI DMA S2MM without SG:
-
-drivers/dma/xilinx/xilinx_dma.c:xilinx_dma_complete_descriptor() {
-    ...
-	else
-		desc->residue = 0;
-    ...
-}
-
-On such a tree, axienet_dma_rx_cb() would set rx_len to lp->max_frm_size
-for every frame. skb_put() would then pass up the bytes of the
-netdev_alloc_skb() buffer that the DMA never wrote, and rx_bytes would
-be too high.
-
-The commit message says:
-
-    The AXI DMA engine already reports how many bytes it wrote into the
-    buffer through the standard dmaengine residue mechanism.
-
-For direct mode, that is only true once 5c9142a8063f71 is applied.
-
-Could the dependency be noted, for example with a stable dependency line
-that names 5c9142a8063f71, or a sentence in the commit message?
-
->  	skb_put(skb, rx_len);
-
-[Severity: Low]
-This isn't a bug, but the subtraction that feeds skb_put() has no bounds
-check. If result->residue were ever larger than lp->max_frm_size, the
-u32 subtraction would wrap and skb_put() would end in skb_over_panic().
-Runt or zero-length frames are also passed up without being dropped.
-
-xilinx_dma_get_residue() computes residue as the programmed length minus
-the bytes transferred. So this can only happen if the hardware
-misbehaves.
-
-Would it be worth checking residue and rx_len before calling skb_put()?
-
->  	skb->protocol = eth_type_trans(skb, lp->ndev);
->  	skb->ip_summed = CHECKSUM_NONE;
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch. Does
-the legacy (non-dmaengine) RX path depend on the status/control
-interface in the same way?
-
-axienet_rx_poll() still reads the frame length from APP4:
-
-drivers/net/ethernet/xilinx/xilinx_axienet_main.c:axienet_rx_poll() {
-    ...
-		if (likely(skb)) {
-			length = cur_p->app4 & 0x0000FFFF;
-    ...
-			skb_put(skb, length);
-    ...
-}
-
-The commit message says APP4 is only filled in when the optional
-AXI4-Stream status/control interface is present. On a legacy-mode design
-without that interface, would the RX length be wrong here as well?
-
-The legacy path also uses the APP words for RX checksum. So the status
-stream may already be required in practice for legacy mode.
-
-If not, could the transferred-length field of the BD status word
-(XAXIDMA_BD_STS_ACTUAL_LEN_MASK) be used here? It does not depend on the
-status stream.
-
-[ ... ]
-
-> @@ -1219,30 +1218,27 @@ axienet_start_xmit(struct sk_buff *skb, struct net_device *ndev)
->  static void axienet_dma_rx_cb(void *data, const struct dmaengine_result *result)
->  {
->  	struct skbuf_dma_descriptor *skbuf_dma;
-> -	size_t meta_len, meta_max_len, rx_len;
->  	struct axienet_local *lp = data;
->  	struct sk_buff *skb;
-> -	u32 *app_metadata;
-> +	size_t rx_len;
->  	int i;
->  
->  	skbuf_dma = axienet_get_rx_desc(lp, lp->rx_ring_tail++);
->  	skb = skbuf_dma->skb;
-> -	app_metadata = dmaengine_desc_get_metadata_ptr(skbuf_dma->desc, &meta_len,
-> -						       &meta_max_len);
->  	dma_unmap_single(lp->dev, skbuf_dma->dma_address, lp->max_frm_size,
->  			 DMA_FROM_DEVICE);
->  	skbuf_dma->skb = NULL;
->  
-> -	if (IS_ERR(app_metadata)) {
-> +	if (result->result != DMA_TRANS_NOERROR) {
->  		if (net_ratelimit())
-> -			netdev_err(lp->ndev, "Failed to get RX metadata pointer\n");
-> +			netdev_err(lp->ndev, "RX DMA transfer failed\n");
->  		dev_kfree_skb_any(skb);
->  		lp->ndev->stats.rx_dropped++;
->  		goto rx_submit;
->  	}
->  
-> -	/* TODO: Derive app word index programmatically */
-> -	rx_len = (app_metadata[LEN_APP] & 0xFFFF);
-> +	/* Actual length = posted buffer length - residue. */
-> +	rx_len = lp->max_frm_size - result->residue;
->  	skb_put(skb, rx_len);
->  	skb->protocol = eth_type_trans(skb, lp->ndev);
->  	skb->ip_summed = CHECKSUM_NONE;
-
-[Severity: Low]
-This isn't a bug, but now that the dmaengine_desc_get_metadata_ptr()
-call is gone, does anything still read skbuf_dma->desc?
-
-As far as I can tell, the only remaining reference to the field in the
-driver is the store in axienet_rx_submit_desc():
-
-	skbuf_dma->desc = dma_rx_desc;
-
-The dmaengine TX path in axienet_start_dmaengine_xmit() never sets it,
-and axienet_dma_rx_cb() no longer reads it. That leaves the desc member
-of struct skbuf_dma_descriptor in xilinx_axienet.h as a write-only
-field in every TX and RX ring entry.
-
-On RX, the field also keeps pointing at the dma_async_tx_descriptor
-after xilinx_dma_chan_desc_cleanup() has freed it via
-xilinx_dma_free_tx_descriptor(). Nothing dereferences it today, but a
-future reader would be looking at freed memory.
-
-The patch already drops LEN_APP because it is unused. Could the desc
-member, its @desc kernel-doc line, and the assignment in
-axienet_rx_submit_desc() be removed as well? Or does a follow-up in the
-MCDMA series expect to read it again?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214144754.501532-1-srinivas.neeli%40amd.com
+Reviewed-by: Jacob Keller <jacob.e.keller@intel.com>
