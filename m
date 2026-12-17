@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530976;
-	b=lZog3ZROjHkauCD81+tss2UcczCYn9IIpdKHTyCsOzM3brfXiTxKnFp3G9HIiYq0wlIZ
-	 qPbPGrwGLUZPEsfCsDdBu8mxxEaCjeSCeKuxpNuXF0dvPQvbVG9mvUQkEcHfYNjg3rXoV
-	 r2a3izsF0KszoKwpbM2IhRMh9RwZMuD1uC1h14GBhqmibwsl4t2i8Cf8gGgVCHcqqavWl
-	 IDGEjTmuSsOWsYFRsfr7RLjkSHVKzNKfP72hM1Ffg5nXsbI2MQwXgskmI99nF35t4yU86
-	 STd1djqhAhDOYVm2tTJVCX7mWNZEZV6idFQABx9vvKfwTBFYtc2N3oxG88Y6q2hxhuA==
+	t=1797530979;
+	b=jBFnTEXC+NziwilZjEVsAXDiG7tGY4ng8QprKTvRzAqAN4Vi6xX7y3+UOH9ztrMKk6kf
+	 FRSJdlxicO3r73Rqqp8FiFuKVrRGf7EHgnpkzGTNvVpaSetghwju095+0/sR8bLHZq1dT
+	 TvGLrPmkDHyexUN9+TCuPGXz5st9vRtEp7RAIhc3HJeGZ6cFXYSzfPVjsHpyG9u5kO8O0
+	 D4KTLXeRDyCMo+3ldch+C/kfUXjwCMYyIcgUUEJMLvIps2SRo5Qf/4jucCkYvYwHZWCEe
+	 c/K+gayM7Po4WjBtHfuk3iA8k9GksEbmScUQ4FrprupDUcc5JvLb/C/1SzDFT0jrtJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530979;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=D2wZI+KflMY5U8WSvw086/mi9dZhDall3jr59lQAnns=;
-	b=rZMAHf2s0JGM7+aSneXde/J0/e0kNS4LxmzWOr5vk+JnD4PejFyJiBqToPG6JZJYWcZp
-	 QHsgXzzxzqAV8BlWxg//PAZ/yA2yhuIaoZsrQ+8hZ+1CKc+gdowEvVC9noExN4BFYsa++
-	 Hv5CcESl5BdjE9SoqBOS8DIXwGqb7Rrh3VHYJsAb7wcIScoqC+NyIZxWbOU9+U5oK7ZFo
-	 ojOb09T1Y30WUle1/YI6pjv6mjy7SlsxQUMRIncxRSKoEdEiLIvlfQPsArZQrBboVHN3c
-	 RkcnqRYJH7JQ64ZL5t/fAxYmG7dj/piUn85D56sbuK2kd48dj78+KTtjnxTRX4ZyOIA==
+	bh=KWwJEjaIq7TbEP5aIHVsvAHhfc15fkQrUtu4wHNjy3Q=;
+	b=V6DmYjMHzsMTnLkUhSg6OTdBoPicSQlTiSjF4u1GNV6t9f1+wmXO/965yeyu4snZd4RH
+	 rYeJ+x0zxs280bwQhCWttygIjqqMbKqsDU1Ljn4OyaPdoh7PR1DZxGOCaT7PiUG4mNTbK
+	 xPOC4TG3la2kZzSqAjzT1VDfbdPj4tTwPi58JnKiLCfUMlaIP7EvIhCu6zPicOpHO3FjI
+	 O2lsWJIoQMah0s/rOQGxVoa1UlHryz/QIv1KGF0mzPDQORGWP6C6OqTYvS4dkQIMHFMc4
+	 6IWrUkUDUu0o73U49F1yS1GDJsPLy9o4YHFXChQK19cal6hAuEQ7Fr114gIaLjrxNqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Vz9n/Ouo";
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cwv9z275;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83621606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:09:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83621606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5E92606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:09:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5E92606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vz9n/Ouo
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b8eab3b6b5so1032220a91.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:09:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cwv9z275
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b439e37813so612537a91.3
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:09:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797530976; x=1798135776; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797530978; x=1798135778; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=D2wZI+KflMY5U8WSvw086/mi9dZhDall3jr59lQAnns=;
-        b=Vz9n/OuoZlF+ZDA3H8BSbDlKVLT03wkW3gv+BEJfNRi1mSXhsiLCr04gZVNk9U+wnm
-         gBBRJSi+zWMGRext1euHxcFSaN/0E+R1WbBsQYUHyRcymfqPk4EvmhvUIKRq4TKJPJUm
-         2DmAfr2Xz0lSQ9dRDXp/g5z2ddJe+XivX7Njg+WA2w+1opHfDEOdsgQtk9oGRu8KM6f4
-         iy5WJ+k6x9/KnyYHbx7wmZ5aAghJg86ovsfszzbfsGMzjJe+bxCVCNIcmja0qy0UEKV4
-         yGCt8UzmjpvtPohqg4HH5KcKx7AJIw/KDXG6R6xe5dc3nJLriXmOkrYIpMWbjpROsmL7
-         dK4g==
+        bh=KWwJEjaIq7TbEP5aIHVsvAHhfc15fkQrUtu4wHNjy3Q=;
+        b=Cwv9z275QBnIUuTq5l1DLDW5s+ZqZEMkkxsdO3UHB9y2H6NCB5yWqt7B9bfzRwnlUG
+         qpt0FPs4x8Pdan+zACSiQ0Xy93TS2TZsSCxALTzDbdUBTIYnZ3COLbPrGjgTy7dFCcDM
+         7xw1reIbRlzc929QGhJQbcMwldnQPvDtpr6xw541Ya6Ka5B9cXZNqhf9qVptIgU+d6x9
+         /SDtu5jGYWJmk05INjy2QQ7QEtfA/quJKj+FYSIa72ZM7AoH2JKHlsL0o/aWlhDJLKW+
+         zaHXKinwEJhH2JamI55vkyDvnGYp16Bn/NcWfc7fXpHq5v9fKPyX2PqiWT6wahZs5kOY
+         RGlw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797530976; x=1798135776;
+        d=1e100.net; s=20260707; t=1797530978; x=1798135778;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D2wZI+KflMY5U8WSvw086/mi9dZhDall3jr59lQAnns=;
-        b=Z6Mw9e+mwI2zfoeyxPRGKsFdGbIdlDkNzEWGDoyLEpPBIKuLg2khmPZBosgkDNZakV
-         TX6eTzAet0mXuad8Nl6MhxJJPpbezn6GSS62eOE1b8UFN2vwAkgUfpffMQ1DAVyQ+vrz
-         ICaEQhrSoS8wVN4dO3NAElwBB8FMc6+JBMetPC8Q5AsF5QNlm+utOosuNfUHDkuGPUnA
-         61PT4/SEiRa0dvfG5ZXTtvb8h1hOaRk2t+yeEDafaDkk9EjQJkYCeS9crQNRxRCWcort
-         aAg8I9xeN60RG5DNxiap1fpWBA1u1SnGQbGjbTA4XegW5Lz0Od1+UVuo+mogyy7HsT6a
-         BzMQ==
-X-Gm-Message-State: AB4q+uEfWBPlpn6Zbg+DMy0dwoq9jaWh5okh1t3Ee0rpc18uDyhHJpkG
-	HWTVGJKNszst8Tps/hmd8l8tJms/4XydEV4qdt4S9iJmOFY7FwGvXD7SH4zKEQ==
-X-Gm-Gg: AZFdTZeuuAxHG80d2b0QP+ZJBimeINR82Uh5utTJMAxkY0t5TQJsNofgKZH49xrAONy
-	XAC5FclQTts3cYyrg+AmigXhuyMrkd5PLjelmzK5tYUqoKE3C1FdSqA/MQE+NcSgqnKRoobnsWV
-	5oqsmWchG/E6QF8jjzmHRTblV8rw7exTATZ2qHD4qhOlHoLURL/Nz06a9XXYEeJyBYINqiN9V/N
-	ZHJSxZ9+2e2yc/CECAN2Q+e/V0bE+WI1ySyCGbAIFKqI1gw18sZQ+xfv19LtvDKRCdGyBOmSD/j
-	pohgGk5W1Mn5OejphnCw6hxFayb1TFC7l37dQ3UwIxUZfdwuQ5aDs1r3MLU9LkGtYxEpKCRyutK
-	lM7qGSq51TPsZ7Nc8LMlIHjtTvq59d8U5cAdQGaPLn/dbIvSmLC6IbxB20y2QgVbBgMLYQABbe/
-	eBg4rfMFOAc998dgeS2MJLbjss/VhwqLOGrMIR7dB3OkTqsaDpFoyQ5rRzsqpDUMdvhZ1qqoBbP
-	Lo44f7+ZnaVeMew7ISaaDL+7NCcRL1Dls+FFnJEx3H+TklSn7cEsuhvnlYFYWzfMgt6ieXMUkbD
-	aKsIbXrsyOEn0NsYEYR7FEbYbm1vxgdLVhqQ+aQt8W68DSeY2+9EJPYSPkG4EnZGcfDqz7Olj1A
-	ogQ==
-X-Received: by 2002:a17:90b:3b4e:b0:3b3:c04e:4b74 with SMTP id 98e67ed59e1d1-3b96fe3a395mr1929166a91.15.1797530975645;
-        Thu, 17 Dec 2026 10:09:35 -0800 (PST)
+        bh=KWwJEjaIq7TbEP5aIHVsvAHhfc15fkQrUtu4wHNjy3Q=;
+        b=0PkKs3t5uO/LrTraJyaKOcPZYtJTXPmSgK7F/JknP1XV23cUKp/SA7Y5AbtMETg9xM
+         0bQWHqGeNbxeEFGM8oFynoGQiGV/wFXxaUIGuHnbtCBrRRSNjlO41/isRN32CwZp7lH5
+         zbeoRE4x3WO122EWm1mdX1CzCFD6AQ1SfFU6UGb5Yj+srEz0xArZ5XMqH2tZS4m257Gj
+         bfc16FD2I+e8LFH5kJHJ3i/Zg/x16PM+Bb3v1P2tFzF6vHalzppIXAzVPpKmpLQzyLjx
+         m8P4+AlsWhqjJZMGC94axFzeDbScDAVhZ/9p/Sb2kVoA646eQYdBcKH0QbeDz2XVND4s
+         9l4w==
+X-Gm-Message-State: AB4q+uF9tsthsetdp50IALCa3SzyYwQrTL3xMM4Rj4NHgkErIwWtTFM2
+	Z+VDtBQZ7majfVRW61kWZoI4yeaLmHePDmQfNCGpWomCSdSoJchOQ7Aw5YNxMg==
+X-Gm-Gg: AZFdTZd0oLsmRJBd5ggylYJLGJMpmfguhTVUzlXZd6mZ2oZhvTswCo9KJYgW3pfD6HK
+	lGvJOn1EyFI5GSM4cDCLuMWDDK38mBZicGvyjcBmAmifZrpnNSoUJTl+PAzl1zs6nOnDGAvFWIt
+	i0wCYykle7mBy2kYBxwcN6hQwk5RldX6vewxhcduLF7ZBdF/4l2AtGFyVDuSpCP6ZYD7fiBBVv8
+	iSQyAVqVAVAqHwhPdfKhfA08W7Yod2eIygjMFBFFs6IjFFDUFsYwjxj7Ks5Wu1NmJd8AzlcocnB
+	EkP7Dpv4g1XMXkCBXcLKlgx5LDN2ATLMHavtL1Ox93arYvFAiu4sLdZ+RTaFC2gVZZOr75ZncSo
+	wPLd3iyOzFxU24hFkfckV6fWGQ5PiI1iBc/Uyg0iz3hMBSon1T565wM9sOlmubJnHQW/Vw6nW3W
+	bTCczOAKnzj/A/FB76CsarlXcX1Rr08We5EVdlzMt8aTsf9wv4Ec+9AvV5tqw7Fz/HDH9dmvkdx
+	FJL+H0KOZj2ismPv8MUv0nbQhu1W2CJtrTJTe06yiWZzXumBHhazl9Y8VQ8GSOSmSdA/r/Cs4KX
+	4RPbb/5FGTr6cXkInrZmoS8ikFjo1e/OH1JT3tViS0qp0qQPARn8cRvE78rcYTPGP6tDnDb+ZIV
+	3yeM=
+X-Received: by 2002:a17:90b:258c:b0:3b7:e55b:c579 with SMTP id 98e67ed59e1d1-3b970142e5bmr1811718a91.63.1797530977872;
+        Thu, 17 Dec 2026 10:09:37 -0800 (PST)
 Received: from d.home.yangfl.dn42 ([2a09:bac5:661e:3050::4d0:31])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934b9a35csm16872041a91.0.2026.12.17.10.09.33
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934b9a35csm16872041a91.0.2026.12.17.10.09.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:09:35 -0800 (PST)
+        Thu, 17 Dec 2026 10:09:37 -0800 (PST)
 From: David Yang <mmyangfl@gmail.com>
 To: netdev@vger.kernel.org
 Cc: David Yang <mmyangfl@gmail.com>,
@@ -87,9 +87,9 @@ Cc: David Yang <mmyangfl@gmail.com>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH net-next v9 2/6] net: dsa: motorcomm: Treat the whole LAG as a hairpin unit
-Date: Fri, 18 Dec 2026 02:09:09 +0800
-Message-ID: <20261217180916.3472398-3-mmyangfl@gmail.com>
+Subject: [PATCH net-next v9 3/6] net: dsa: motorcomm: Do not block hairpins on standalone ports
+Date: Fri, 18 Dec 2026 02:09:10 +0800
+Message-ID: <20261217180916.3472398-4-mmyangfl@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217180916.3472398-1-mmyangfl@gmail.com>
 References: <20261217180916.3472398-1-mmyangfl@gmail.com>
@@ -104,70 +104,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The bridge port of a LAG member is the whole LAG, so with hairpin off a
-frame must not loop back through any member of the group.
+Port isolation takes after REDIR judgment. An ACL rule redirected to
+itself on a standalone port was blocked before.
 
-Fixes: 0b42aeb46873 ("net: dsa: yt921x: Add LAG offloading support")
+Lift that block despite rare usage.
+
+Fixes: 8eb9e7520b17 ("net: dsa: yt921x: Add ACL support")
 Signed-off-by: David Yang <mmyangfl@gmail.com>
 ---
- drivers/net/dsa/motorcomm/chip.c | 24 ++++++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+ drivers/net/dsa/motorcomm/chip.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
-index c96512faeca2..409ff5305a93 100644
+index 409ff5305a93..357f6fe4de66 100644
 --- a/drivers/net/dsa/motorcomm/chip.c
 +++ b/drivers/net/dsa/motorcomm/chip.c
-@@ -1319,12 +1319,26 @@ static int yt921x_isolate(struct yt921x_priv *priv, int port)
- 	return 0;
- }
- 
-+static u32
-+dsa_lag_ports(struct dsa_switch *ds, const struct dsa_lag *lag)
-+{
-+	struct dsa_port *dp;
-+	u32 mask = 0;
-+
-+	dsa_lag_foreach_port(dp, ds->dst, lag)
-+		if (dp->ds == ds)
-+			mask |= BIT(dp->index);
-+
-+	return mask;
-+}
-+
- /* Make sure to include the CPU port in ports_mask, or your bridge will
-  * not have it.
-  */
- static int yt921x_bridge(struct yt921x_priv *priv, u16 ports_mask)
- {
- 	unsigned long targets_mask = ports_mask & ~dsa_cpu_ports(&priv->ds);
-+	struct dsa_switch *ds = &priv->ds;
- 	u32 isolated_mask;
+@@ -1261,7 +1261,7 @@ static int yt921x_userport_standalone(struct yt921x_priv *priv, int port)
  	u32 ctrl;
- 	int port;
-@@ -1341,17 +1355,19 @@ static int yt921x_bridge(struct yt921x_priv *priv, u16 ports_mask)
- 	/* Block from non-cpu bridge ports ... */
- 	for_each_set_bit(port, &targets_mask, YT921X_PORT_NUM) {
- 		struct yt921x_port *pp = &priv->ports[port];
-+		struct dsa_port *dp = dsa_to_port(ds, port);
-+		u32 lag_mask;
-+
-+		lag_mask = dp->lag ? dsa_lag_ports(ds, dp->lag) : BIT(port);
+ 	int res;
  
- 		/* to non-bridge ports */
- 		ctrl = ~ports_mask;
- 		/* to isolated ports when isolated */
- 		if (pp->isolated)
- 			ctrl |= isolated_mask;
--		/* to itself when non-hairpin */
-+		/* to itself (or LAG members) when non-hairpin */
- 		if (!pp->hairpin)
--			ctrl |= BIT(port);
--		else
--			ctrl &= ~BIT(port);
-+			ctrl |= lag_mask;
- 
- 		res = yt921x_reg_write(priv, YT921X_PORTn_ISOLATION(port),
- 				       ctrl);
+-	ctrl = ~dsa_cpu_ports(ds);
++	ctrl = ~(dsa_cpu_ports(ds) | BIT(port));
+ 	res = yt921x_reg_write(priv, YT921X_PORTn_ISOLATION(port), ctrl);
+ 	if (res)
+ 		return res;
 -- 
 2.53.0
 
