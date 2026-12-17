@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797531450;
-	b=zw5f4vhpOpu7/teRoKm7I5U0yTe2ej+4XUIyOo3lsacYibINI6ZtpCw5xqPtVcCIWerW
-	 RxSIjG0+GS7jUKhM3J1V54sAsNxYMDz1tLBZeAV468P5eimeZnTEGA2lgbH/XsD0RTn4t
-	 io6r775BjhgA5vNefCGksU15PSFxfUCWU665mMY8i3pfS8uF9SBFf1ntMJZ7Ew22Wsi55
-	 KdqGryHU5Xvn5t+PciUGdHhvZztQnyABQW6/AXFDZtl41hJf+XDFemxYykOt4uD/L1yJV
-	 bcagz8Iq7zd5+uSV6cFNdrB0sxufIIDF+khjySIRBzes/rrfSJD+O0BmzV1MhwSvNsw==
+	b=M2q5r/pW4L+7yOruZ7UybKkGb/WoMB6UnSDs9mVFLOsPCfusoBU0x1fT6KvlucrP+ixC
+	 gn2ZzutAh7Ao0JRhiVQyB7bpB7uIZ2KEPQOzBCPFRRnyHL/XZXuZOxKxDBaBIQxIeopkj
+	 OkcXL+6KStPvBPkLc7xYRhOyhVQcaYKZwViHXBI8vaEZdqulXfJV/KtgZHP1RXgpszt1Z
+	 9VFmTxopV0HYHym+g8nA+6fof11is4mAGNshc/zodYXZlc7R50V3pB6rLqYiOBc/GIZSG
+	 agOZQJLpPjdJNVzjsRwkFrpIWzuS/yLM5WbwXPsEUAhwv80PzeAlHcYNy0QYZ9bzzGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797531450;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Ao5XOFgLTVeGcvMnmblU1GBfpeMVGj1EqqvmTbrIUwQ=;
-	b=dfRGbbi04SnxRErYVgfj1pckZph489H6HBjmhJFQwi15x6GySV7QGGBCj18pFNK/AZ8A
-	 stZQj+0W4kDxP2hNE0PdcUEh6sMU0Q4Dcig6+kRu2hxg8q7Y+G0l0kdBwsceOnUck7DO9
-	 PY3TzQd+VCUAdsWPZgwyhURPf2stdwKNTrYuD0/sqfN4zFuZMmWc5z01Bbu6G4AXn2Dbz
-	 /z0JmyS0mIdtf55U3KCoCLqEOLAVxrbCyoxNiQQZVcjZQHlSe0MpayamXNJ5xo7zK7It9
-	 T5TOvd4yXhF0FD/rezbPNm4Ac4bAAAzDuKt377ksY2Yva7m0Wwu31e8YITlz4P1MpWg==
+	bh=RhGL6QBTqp9eCDpezZVkfuTYYK3U11CdG4308g+53Yk=;
+	b=XcCSy/BkXM6PLGJhtmtNWe0/XRml8z1TZFPOWeKFfXd4ugOrAQh9vMWjEIrixKX3iS7u
+	 KcZkJ8HIQuOxYBXU4zm+bPTtcCdVIw1X2tp4FYMl90OxRINTfhVdM4sLn+AyGRIY4rTgS
+	 yuf7hA+MS0D/UP0+vVEHJhPj9mPoLIHg0Ke7I7R896zP/axQ9d46dr7cPW78zEzzP/IWf
+	 X3LdtDiesEVxbKAchsrq1lmVJ3fThzPjRhTRUfGjfBGLMDKxipPaO5CJlmGGmNXYNDZ/k
+	 HvEBXaO1H1dABQteqjIQ3qGLsa9Qdw6caCiV6vm/QxidKu5/6iwstkAaA4ozts+5P5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=networkplumber.org;
 	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PNl5DOZX;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WrUlAh8L;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3DDB606A684
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:17:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3DDB606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70187606A68F
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:17:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70187606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PNl5DOZX
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b955c296b6so553498a91.1
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:17:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WrUlAh8L
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so733488b3a.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:17:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797531449; x=1798136249; darn=vger.kernel.org;
+        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797531450; x=1798136250; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ao5XOFgLTVeGcvMnmblU1GBfpeMVGj1EqqvmTbrIUwQ=;
-        b=PNl5DOZX08HV48CBEa6/qss0L0PXRGuofN8gZxw9d2N6QAAtmw9QsNNQ/mi+jgxNnt
-         myDC6nSL1cMLga5gEdz/2f1+0kQ+TnrVTFwafCqwwYxLHwN1sSHZKMHhN2ZZboqp6AIF
-         95q78RRwDkL7SIcleYkxTcn9oR38UrmmkD8nV1Rne52XeLkbH3+h5yZKto03Mn3qYipB
-         rmp8OS1OuWJPOUtJ8dVrJYLXqy7oFpxHHEhE6A5XmKJ2KagFJ4BIuUMcOuJ0GZUU54y8
-         RbeEdJS/NIz7sTw4GsJdbxceIWY9O7n5TQaPo079cpN8FtXVVKktPkUnHM4SRwTb8VaN
-         UryA==
+        bh=RhGL6QBTqp9eCDpezZVkfuTYYK3U11CdG4308g+53Yk=;
+        b=WrUlAh8LMttYCqy3RChm5cWeKAH1iaqr6xTbkwVnaqN5wMBa5iz0ZeGpRmL+PnlUUR
+         dDPlwmMbjaPscl2OiX2OiflHd7gkjg+mvhg7EYHJcT4dKub8tdLxGRj2jLanayK/NSBB
+         lcHtWcfCdSa1z8a8Ina0/VSaMHpOx9uaoyk0H+2jXObkMTUkfX4XPettxsB+rZ4yDLOG
+         kPP3SsLfyVIKH4FDtJLlc2CMePABmhQ+gsGJyk23Ahw+Xgs4uxcep7H652YQVREoOqHP
+         dmVzYIQV0TxK6ReJgtzFVfvwVOKo7Bmf62DADZCkKX5uLB6W9wd1PHKp9Yg4Fwqiq8Nv
+         9smw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797531449; x=1798136249;
+        d=1e100.net; s=20260707; t=1797531450; x=1798136250;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ao5XOFgLTVeGcvMnmblU1GBfpeMVGj1EqqvmTbrIUwQ=;
-        b=26WtwE2EH/8DJGz9KPmeOa3P6EcvenSxQYxJs5JVS7MmXXla8HAeMdmRile6m4WUHG
-         KRXIEJrWYm4BIqG5km1eo/7OrcaJ0vrMG0eXms7q33Gb2eu4VYNTn0jECVyXi7Mtl3R8
-         IrWSwSzmFeq5T/6UQQjkqG69bt4HuSxGnKQRsaae5uA5A0Z2HanOmvaqw0EIlIVjJ1Tc
-         dCYtQT72ie2SuUD6KgG+y/4v6lOiz+PswxtwJxuqJLfR4sg/BfMu2wPc/H79p22C69cU
-         ddm2QX4mIYx1dTDQ5wd7RCuyufdQ7ZyWRlAqYG746Fd83pmknHJrh/dNkKpV7oLxRQe/
-         AV1g==
-X-Gm-Message-State: AB4q+uG64do2pQ0eKzpg2d2t8AHDtfZllA8yGm6Mw3y5mdkkrDCEi2kW
-	Et0PmCh9WqNvD2gB4O7uteN+N8xG6FsRgI5Nc7cxrymbY5ST6IEqd5YqLsdR/XJcCDx5DrVkmc5
-	+98yf
-X-Gm-Gg: AZFdTZfJJTvZnquCeMyZCutqBiA/jY1rRWPNCiawJYAOy1nvzew6aRZPFx2lLgioQsh
-	X6WHs+4eh1t6x1uN4dCgjpSNw5BudM0HNlShupj54iSams4YBpNvB07UCxH6V1wBtIzNMJq/O4V
-	DzL7pZbO+Cbl+qeyFA8Yw2WgEbTXvh8p0GXt8XTPI/P1RxVnftGtkRrn9KOqZnkN6vMJWNkmRSc
-	2D6uXF3QjB9b0IWJa6AWiGBlJrpyYVqghIr5tjRwZTCpLW7gItvumaMgtnZ5I1JxA1Lxpa0tSyx
-	o/YtegEMUq8U422igqP7rnofJOtNJ7XpZHjJfn2IApZNSvbZcIQo7F8nGec2PFHgwfWpfuMrB/Y
-	bH5gQRAr2kFVGMcddo/C+CkIDoiDpv0nCR+33mT5KIKNq5vC/T7cIxujX5U5F9TXNHPbBupo+4T
-	/McbdNlGAHWg+dlyNz6S9t/gWMvJiuiD8YP0cFHwGcd8naRFPzYxyEKeYJTX+Plmofcsfah3D6G
-	Eg3mpnAzNOlpYAF14zPj32X6X2HRNSXysO8qaF/6+M5+Ojt9liI4ClNmSC/nCUl+TQ2h6ZpCP3W
-	jWJxsLTW/jWUkW/H9ztFF6OINJjwrrVXpP+FmpCEcoL8N5SU7C+OaYe9wQZ8ppogBT0cWDhJnAy
-	lqOwXxIxZD0dvtw==
-X-Received: by 2002:a17:90b:55cb:b0:3b5:6f17:c2f1 with SMTP id 98e67ed59e1d1-3b97013dd4emr2091074a91.63.1797531449150;
+        bh=RhGL6QBTqp9eCDpezZVkfuTYYK3U11CdG4308g+53Yk=;
+        b=m3rqmzcorpiViG1n+Jbaasorc7SRMZ7Tg+JEx+u3BFrJ12ZG5efybI8BFeViAaGODp
+         1ey9kq5Yw+MGchQOm6Y0Ik5U7stkM+tqoalqNxISJbAUZPn2dYym39s5ADIgTkmffvIn
+         voMRtJPE3qjjQ0WXoypyt5ywVkCTcMr7Y6wJRd4fueDYpOozAhk6jifIQkUopSFNsPQ9
+         PJlBdqHjp9W8qRfq3+Lm69PozTDhbIjbRKtVHE7BpcTeMOY/FIehhW3XkODvHscnglSf
+         OQcveTMx2YOkV6fbWpYtYLi1dVk9ULP+9AHpAFWt+QQqhIQN8nM1s5ZPz3UIvJ3baYHj
+         jG6A==
+X-Gm-Message-State: AB4q+uFxpfKu5rIytyzbc/klX+0sfvrWrSANyGwC0zYZPAW2Vo4HslzY
+	decQi1lNnO0DLNyNXipYbToxq7lDM3pyx7dZMKGIQe5Zq0KEE9QxcehG6OTURd3fpYX+N4viTZK
+	0e9ti8EY=
+X-Gm-Gg: AZFdTZfkQWeh8aD2XXYDJ9rrnMPbgJ4eDfQUwPJ0VEOtNxijx7btVysyzOziKay9+Du
+	K4OSTck+N5GF2FxKH7tANDNn5nZozfACjWh5g47P5Ir9VEqBC4NJlJQIb3v+TaJmZrIiBjudcAY
+	DP0XB6uJItPhTxovi43qgZ9w0MJktBrf8vcwgXrEFzoEzpaR/OQkQ1iHYwQ/BbZACZ3Z8HffiLx
+	5RHXA6xurc+UOUXM52eahYz5UF2B+mO3UkkX73GXkrAT475wKH1Q5VVzxdpNPZ17pD4HsDzF5cw
+	7HfZNxnMIs0Xsx9bveVFrWJn/w4Ah6MTE99gGDn5llpRuPRZcc8ecLJYnfsYZDjIPIc6BA3uEvY
+	Az9Zf2B17qCjfp1qgrfTRYjYR/S1ximrEKkJ6IVrHMadEAjB3aEnM4sdQ37mnJn4WoaJ1E5vb7I
+	0uazgAffMyi4tMnXy9TyNpmWlP6VjiOCL6YjnEDd2Mq70h2TDyDiVvkxuC6tmZondf+myH0HEQm
+	7Z8FQQxkfmYK7Rk6mEb16ffcWvjrfjfxhTrXOIJguL4MK7e4Zoo2aPuw/GdEZVAr3DMWxW3/06t
+	U6Uwzf0fCPId61g/WNhdoQ1lOOvbNWr1N6ZVPqSTNcJKRjhr2ZAX76UG0M78XxE9z2MMCUtcJhl
+	PYksJzZg0xcCUVg==
+X-Received: by 2002:a17:90b:1e4f:b0:3b5:35eb:5e9d with SMTP id 98e67ed59e1d1-3b96fe698damr2334426a91.3.1797531449814;
         Thu, 17 Dec 2026 10:17:29 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b958b0cc91sm9255114a91.12.2026.12.17.10.17.28
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b958b0cc91sm9255114a91.12.2026.12.17.10.17.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:17:28 -0800 (PST)
+        Thu, 17 Dec 2026 10:17:29 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: netdev@vger.kernel.org
 Cc: dsahern@kernel.org,
 	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2-next 08/10] ip xfrm: wrap state list/get/sadinfo in JSON context
-Date: Thu, 17 Dec 2026 10:15:49 -0800
-Message-ID: <20261217181719.309782-9-stephen@networkplumber.org>
+Subject: [PATCH iproute2-next 09/10] ip xfrm: wrap policy list/get/spdinfo/default in JSON context
+Date: Thu, 17 Dec 2026 10:15:50 -0800
+Message-ID: <20261217181719.309782-10-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217181719.309782-1-stephen@networkplumber.org>
 References: <20261217181719.309782-1-stephen@networkplumber.org>
@@ -100,62 +100,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Wrap each record in open_json_object(NULL)/close_json_object() in
-__do_xfrm_state_print; Deleted/Updated/Expired markers go through
-print_null so they surface as JSON booleans. print_sadinfo grows
-a nested "buckets" object and no longer takes fp. The list, get,
-and sad_getinfo command paths call new_json_obj/delete_json_obj
-around their dump or talk.
+xfrm_policy_print gains per-record open/close_json_object and
+print_null-based Deleted/Updated/Expired markers. print_spdinfo
+grows nested "sock", "buckets", "ipv4-thresholds", and
+"ipv6-thresholds" objects and no longer takes fp.
+xfrm_policy_default_print emits in/fwd/out as JSON string fields.
+The list, get, spd_getinfo, and spd_getdefault paths wrap their
+output with new_json_obj/delete_json_obj.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- ip/xfrm_state.c | 77 +++++++++++++++++++++++++++++--------------------
- 1 file changed, 46 insertions(+), 31 deletions(-)
+ ip/xfrm.h         |   2 +-
+ ip/xfrm_monitor.c |   4 +-
+ ip/xfrm_policy.c  | 114 +++++++++++++++++++++++++++++-----------------
+ 3 files changed, 76 insertions(+), 44 deletions(-)
 
-diff --git a/ip/xfrm_state.c b/ip/xfrm_state.c
-index a67f9c86..35b54526 100644
---- a/ip/xfrm_state.c
-+++ b/ip/xfrm_state.c
-@@ -1011,12 +1011,14 @@ static int __do_xfrm_state_print(struct nlmsghdr *n, void *arg, bool nokeys)
- 	if (xsinfo && !xfrm_state_filter_match(xsinfo))
+diff --git a/ip/xfrm.h b/ip/xfrm.h
+index 75d31f7c..f5d5fbce 100644
+--- a/ip/xfrm.h
++++ b/ip/xfrm.h
+@@ -119,7 +119,7 @@ void xfrm_state_info_print(struct xfrm_usersa_info *xsinfo,
+ void xfrm_policy_info_print(struct xfrm_userpolicy_info *xpinfo,
+ 			    struct rtattr *tb[], FILE *fp, const char *prefix,
+ 			    const char *title);
+-int xfrm_policy_default_print(struct nlmsghdr *n, FILE *fp);
++int xfrm_policy_default_print(struct nlmsghdr *n);
+ int xfrm_id_parse(xfrm_address_t *saddr, struct xfrm_id *id, __u16 *family,
+ 		  int loose, int *argcp, char ***argvp);
+ int xfrm_mode_parse(__u8 *mode, int *argcp, char ***argvp);
+diff --git a/ip/xfrm_monitor.c b/ip/xfrm_monitor.c
+index a96358b0..61c817bc 100644
+--- a/ip/xfrm_monitor.c
++++ b/ip/xfrm_monitor.c
+@@ -180,7 +180,7 @@ static int xfrm_report_print(struct nlmsghdr *n, void *arg)
+ 
+ 	parse_rtattr(tb, XFRMA_MAX, XFRMREP_RTA(xrep), len);
+ 
+-	xfrm_xfrma_print(tb, family, fp, "  ", nokeys, true);
++	xfrm_xfrma_print(tb, family, "  ", nokeys, true);
+ 
+ 	if (oneline)
+ 		fprintf(fp, "\n");
+@@ -303,7 +303,7 @@ static int xfrm_accept_msg(struct rtnl_ctrl_data *ctrl,
+ 		xfrm_mapping_print(n, arg);
+ 		return 0;
+ 	case XFRM_MSG_GETDEFAULT:
+-		xfrm_policy_default_print(n, arg);
++		xfrm_policy_default_print(n);
+ 		return 0;
+ 	default:
+ 		break;
+diff --git a/ip/xfrm_policy.c b/ip/xfrm_policy.c
+index ee2274ec..01c26c13 100644
+--- a/ip/xfrm_policy.c
++++ b/ip/xfrm_policy.c
+@@ -537,21 +537,25 @@ int xfrm_policy_print(struct nlmsghdr *n, void *arg)
+ 	if (xpinfo && !xfrm_policy_filter_match(xpinfo, ptype))
  		return 0;
  
 +	open_json_object(NULL);
 +
- 	if (n->nlmsg_type == XFRM_MSG_DELSA)
+ 	if (n->nlmsg_type == XFRM_MSG_DELPOLICY)
 -		fprintf(fp, "Deleted ");
 +		print_null(PRINT_ANY, "deleted", "Deleted ", NULL);
- 	else if (n->nlmsg_type == XFRM_MSG_UPDSA)
+ 	else if (n->nlmsg_type == XFRM_MSG_UPDPOLICY)
 -		fprintf(fp, "Updated ");
 +		print_null(PRINT_ANY, "updated", "Updated ", NULL);
- 	else if (n->nlmsg_type == XFRM_MSG_EXPIRE)
+ 	else if (n->nlmsg_type == XFRM_MSG_POLEXPIRE)
 -		fprintf(fp, "Expired ");
 +		print_null(PRINT_ANY, "expired", "Expired ", NULL);
  
- 	if (n->nlmsg_type == XFRM_MSG_DELSA)
- 		rta = XFRMSID_RTA(xsid);
-@@ -1032,10 +1034,12 @@ static int __do_xfrm_state_print(struct nlmsghdr *n, void *arg, bool nokeys)
- 
- 		if (!tb[XFRMA_SA]) {
- 			fprintf(stderr, "Buggy XFRM_MSG_DELSA: no XFRMA_SA\n");
+ 	if (n->nlmsg_type == XFRM_MSG_DELPOLICY) {
+ 		/* xfrm_policy_id_print(); */
+ 		if (!tb[XFRMA_POLICY]) {
+ 			fprintf(stderr, "Buggy XFRM_MSG_DELPOLICY: no XFRMA_POLICY\n");
 +			close_json_object();
  			return -1;
  		}
- 		if (RTA_PAYLOAD(tb[XFRMA_SA]) < sizeof(*xsinfo)) {
+ 		if (RTA_PAYLOAD(tb[XFRMA_POLICY]) < sizeof(*xpinfo)) {
  			fprintf(stderr, "Buggy XFRM_MSG_DELPOLICY: too short XFRMA_POLICY len\n");
 +			close_json_object();
  			return -1;
  		}
- 		xsinfo = RTA_DATA(tb[XFRMA_SA]);
-@@ -1044,13 +1048,16 @@ static int __do_xfrm_state_print(struct nlmsghdr *n, void *arg, bool nokeys)
- 	xfrm_state_info_print(xsinfo, tb, fp, NULL, NULL, nokeys);
+ 		xpinfo = RTA_DATA(tb[XFRMA_POLICY]);
+@@ -560,14 +564,17 @@ int xfrm_policy_print(struct nlmsghdr *n, void *arg)
+ 	xfrm_policy_info_print(xpinfo, tb, fp, NULL, NULL);
  
- 	if (n->nlmsg_type == XFRM_MSG_EXPIRE) {
+ 	if (n->nlmsg_type == XFRM_MSG_POLEXPIRE) {
 -		fprintf(fp, "\t");
--		fprintf(fp, "hard %u", xexp->hard);
+-		fprintf(fp, "hard %u", xpexp->hard);
 -		fprintf(fp, "%s", _SL_);
 +		print_string(PRINT_FP, NULL, "\t", NULL);
-+		print_uint(PRINT_ANY, "hard", "hard %u", xexp->hard);
++		print_uint(PRINT_ANY, "hard", "hard %u", xpexp->hard);
 +		print_nl();
  	}
  
@@ -164,30 +200,31 @@ index a67f9c86..35b54526 100644
  	if (oneline)
 -		fprintf(fp, "\n");
 +		print_string(PRINT_FP, NULL, "\n", NULL);
-+	fflush(fp);
  
++	fflush(stdout);
  	return 0;
  }
-@@ -1133,10 +1140,13 @@ static int xfrm_state_get_or_delete(int argc, char **argv, int delete)
- 		if (rtnl_talk(&xrth, &req.n, &answer) < 0)
- 			exit(2);
  
-+		new_json_obj(json);
- 		if (xfrm_state_print(answer, (void *)stdout) < 0) {
- 			fprintf(stderr, "An error :-)\n");
-+			delete_json_obj();
+@@ -711,10 +718,13 @@ static int xfrm_policy_get(int argc, char **argv)
+ 
+ 	xfrm_policy_get_or_delete(argc, argv, 0, &n);
+ 
++	new_json_obj(json);
+ 	if (xfrm_policy_print(n, (void *)stdout) < 0) {
+ 		fprintf(stderr, "An error :-)\n");
++		delete_json_obj();
+ 		exit(1);
+ 	}
++	delete_json_obj();
+ 
+ 	free(n);
+ 	return 0;
+@@ -948,10 +958,13 @@ static int xfrm_policy_list_or_deleteall(int argc, char **argv, int deleteall)
  			exit(1);
  		}
-+		delete_json_obj();
  
- 		free(answer);
- 	}
-@@ -1351,10 +1361,13 @@ static int xfrm_state_list_or_deleteall(int argc, char **argv, int deleteall)
- 
- 		rtnl_filter_t dump_filter = nokeys ?
- 				xfrm_state_print_nokeys : xfrm_state_print;
 +		new_json_obj(json);
- 		if (rtnl_dump_filter(&xrth, dump_filter, stdout) < 0) {
+ 		if (rtnl_dump_filter(&xrth, xfrm_policy_print, stdout) < 0) {
  			fprintf(stderr, "Dump terminated\n");
 +			delete_json_obj();
  			exit(1);
@@ -196,82 +233,179 @@ index a67f9c86..35b54526 100644
  	}
  
  	rtnl_close(&xrth);
-@@ -1364,10 +1377,10 @@ static int xfrm_state_list_or_deleteall(int argc, char **argv, int deleteall)
+@@ -959,13 +972,11 @@ static int xfrm_policy_list_or_deleteall(int argc, char **argv, int deleteall)
+ 	exit(0);
+ }
  
- static int print_sadinfo(struct nlmsghdr *n, void *arg)
+-static int print_spdinfo(struct nlmsghdr *n, void *arg)
++static int print_spdinfo(struct nlmsghdr *n)
  {
 -	FILE *fp = (FILE *)arg;
  	__u32 *f = NLMSG_DATA(n);
- 	struct rtattr *tb[XFRMA_SAD_MAX+1];
+ 	struct rtattr *tb[XFRMA_SPD_MAX+1];
  	struct rtattr *rta;
-+	struct xfrmu_sadhinfo *si = NULL;
+-
  	int len = n->nlmsg_len;
  
  	len -= NLMSG_LENGTH(sizeof(__u32));
-@@ -1379,34 +1392,34 @@ static int print_sadinfo(struct nlmsghdr *n, void *arg)
+@@ -977,28 +988,32 @@ static int print_spdinfo(struct nlmsghdr *n, void *arg)
  	rta = XFRMSAPD_RTA(f);
- 	parse_rtattr(tb, XFRMA_SAD_MAX, rta, len);
+ 	parse_rtattr(tb, XFRMA_SPD_MAX, rta, len);
  
--	if (tb[XFRMA_SAD_CNT]) {
--		__u32 cnt;
--
--		fprintf(fp, "\t SAD");
--		cnt = rta_getattr_u32(tb[XFRMA_SAD_CNT]);
--		fprintf(fp, " count %u", cnt);
--	} else {
--		fprintf(fp, "BAD SAD info returned\n");
-+	if (!tb[XFRMA_SAD_CNT]) {
-+		fprintf(stderr, "BAD SAD info returned\n");
- 		return -1;
- 	}
- 
--	if (show_stats) {
--		if (tb[XFRMA_SAD_HINFO]) {
--			struct xfrmu_sadhinfo *si;
--
--			if (RTA_PAYLOAD(tb[XFRMA_SAD_HINFO]) < sizeof(*si)) {
--				fprintf(fp, "BAD SAD length returned\n");
--				return -1;
--			}
--
--			si = RTA_DATA(tb[XFRMA_SAD_HINFO]);
--			fprintf(fp, " (buckets ");
--			fprintf(fp, "count %d", si->sadhcnt);
--			fprintf(fp, " Max %d", si->sadhmcnt);
--			fprintf(fp, ")");
-+	if (show_stats && tb[XFRMA_SAD_HINFO]) {
-+		if (RTA_PAYLOAD(tb[XFRMA_SAD_HINFO]) < sizeof(*si)) {
-+			fprintf(stderr, "BAD SAD length returned\n");
-+			return -1;
- 		}
-+		si = RTA_DATA(tb[XFRMA_SAD_HINFO]);
-+	}
-+
+-	fprintf(fp, "\t SPD");
 +	open_json_object(NULL);
-+	print_string(PRINT_FP, NULL, "\t SAD", NULL);
-+	print_uint(PRINT_ANY, "count", " count %u",
-+		   rta_getattr_u32(tb[XFRMA_SAD_CNT]));
-+
-+	if (si) {
-+		open_json_object("buckets");
-+		print_string(PRINT_FP, NULL, " (buckets", NULL);
-+		print_int(PRINT_ANY, "count", " count %d", si->sadhcnt);
-+		print_int(PRINT_ANY, "max", " Max %d", si->sadhmcnt);
-+		print_string(PRINT_FP, NULL, ")", NULL);
-+		close_json_object();
++	print_string(PRINT_FP, NULL, "\t SPD", NULL);
+ 	if (tb[XFRMA_SPD_INFO]) {
+ 		struct xfrmu_spdinfo *si;
+ 
+ 		if (RTA_PAYLOAD(tb[XFRMA_SPD_INFO]) < sizeof(*si)) {
+ 			fprintf(stderr, "SPDinfo: Wrong len %d\n", len);
++			close_json_object();
+ 			return -1;
+ 		}
+ 		si = RTA_DATA(tb[XFRMA_SPD_INFO]);
+-		fprintf(fp, " IN  %d", si->incnt);
+-		fprintf(fp, " OUT %d", si->outcnt);
+-		fprintf(fp, " FWD %d", si->fwdcnt);
++		print_uint(PRINT_ANY, "in", " IN  %d", si->incnt);
++		print_uint(PRINT_ANY, "out", " OUT %d", si->outcnt);
++		print_uint(PRINT_ANY, "fwd", " FWD %d", si->fwdcnt);
+ 
+ 		if (show_stats) {
+-			fprintf(fp, " (Sock:");
+-			fprintf(fp, " IN %d", si->inscnt);
+-			fprintf(fp, " OUT %d", si->outscnt);
+-			fprintf(fp, " FWD %d", si->fwdscnt);
+-			fprintf(fp, ")");
++			open_json_object("sock");
++			print_string(PRINT_FP, NULL, " (Sock:", NULL);
++			print_uint(PRINT_ANY, "in", " IN %d", si->inscnt);
++			print_uint(PRINT_ANY, "out", " OUT %d", si->outscnt);
++			print_uint(PRINT_ANY, "fwd", " FWD %d", si->fwdscnt);
++			print_string(PRINT_FP, NULL, ")", NULL);
++			close_json_object();
+ 		}
+ 
+-		fprintf(fp, "%s", _SL_);
++		print_nl();
  	}
--	fprintf(fp, "\n");
-+	print_nl();
+ 	if (show_stats > 1) {
+ 		struct xfrmu_spdhinfo *sh;
+@@ -1006,45 +1021,55 @@ static int print_spdinfo(struct nlmsghdr *n, void *arg)
+ 		if (tb[XFRMA_SPD_HINFO]) {
+ 			if (RTA_PAYLOAD(tb[XFRMA_SPD_HINFO]) < sizeof(*sh)) {
+ 				fprintf(stderr, "SPDinfo: Wrong len %d\n", len);
++				close_json_object();
+ 				return -1;
+ 			}
+ 			sh = RTA_DATA(tb[XFRMA_SPD_HINFO]);
+-			fprintf(fp, "\t SPD buckets:");
+-			fprintf(fp, " count %d", sh->spdhcnt);
+-			fprintf(fp, " Max %d", sh->spdhmcnt);
+-			fprintf(fp, "%s", _SL_);
++			open_json_object("buckets");
++			print_string(PRINT_FP, NULL, "\t SPD buckets:", NULL);
++			print_uint(PRINT_ANY, "count", " count %d", sh->spdhcnt);
++			print_uint(PRINT_ANY, "max", " Max %d", sh->spdhmcnt);
++			close_json_object();
++			print_nl();
+ 		}
+ 		if (tb[XFRMA_SPD_IPV4_HTHRESH]) {
+ 			struct xfrmu_spdhthresh *th;
+ 
+ 			if (RTA_PAYLOAD(tb[XFRMA_SPD_IPV4_HTHRESH]) < sizeof(*th)) {
+ 				fprintf(stderr, "SPDinfo: Wrong len %d\n", len);
++				close_json_object();
+ 				return -1;
+ 			}
+ 			th = RTA_DATA(tb[XFRMA_SPD_IPV4_HTHRESH]);
+-			fprintf(fp, "\t SPD IPv4 thresholds:");
+-			fprintf(fp, " local %d", th->lbits);
+-			fprintf(fp, " remote %d", th->rbits);
+-			fprintf(fp, "%s", _SL_);
+-
++			open_json_object("ipv4-thresholds");
++			print_string(PRINT_FP, NULL, "\t SPD IPv4 thresholds:", NULL);
++			print_uint(PRINT_ANY, "local", " local %d", th->lbits);
++			print_uint(PRINT_ANY, "remote", " remote %d", th->rbits);
++			close_json_object();
++			print_nl();
+ 		}
+ 		if (tb[XFRMA_SPD_IPV6_HTHRESH]) {
+ 			struct xfrmu_spdhthresh *th;
+ 
+ 			if (RTA_PAYLOAD(tb[XFRMA_SPD_IPV6_HTHRESH]) < sizeof(*th)) {
+ 				fprintf(stderr, "SPDinfo: Wrong len %d\n", len);
++				close_json_object();
+ 				return -1;
+ 			}
+ 			th = RTA_DATA(tb[XFRMA_SPD_IPV6_HTHRESH]);
+-			fprintf(fp, "\t SPD IPv6 thresholds:");
+-			fprintf(fp, " local %d", th->lbits);
+-			fprintf(fp, " remote %d", th->rbits);
+-			fprintf(fp, "%s", _SL_);
++			open_json_object("ipv6-thresholds");
++			print_string(PRINT_FP, NULL, "\t SPD IPv6 thresholds:", NULL);
++			print_uint(PRINT_ANY, "local", " local %d", th->lbits);
++			print_uint(PRINT_ANY, "remote", " remote %d", th->rbits);
++			close_json_object();
++			print_nl();
+ 		}
+ 	}
+ 
 +	close_json_object();
++
+ 	if (oneline)
+-		fprintf(fp, "\n");
++		print_string(PRINT_FP, NULL, "\n", NULL);
  
  	return 0;
  }
-@@ -1431,7 +1444,9 @@ static int xfrm_sad_getinfo(int argc, char **argv)
+@@ -1135,7 +1160,9 @@ static int xfrm_spd_getinfo(int argc, char **argv)
  	if (rtnl_talk(&xrth, &req.n, &answer) < 0)
  		exit(2);
  
+-	print_spdinfo(answer, (void *)stdout);
 +	new_json_obj(json);
- 	print_sadinfo(answer, (void *)stdout);
++	print_spdinfo(answer);
++	delete_json_obj();
+ 
+ 	free(answer);
+ 	rtnl_close(&xrth);
+@@ -1223,7 +1250,7 @@ static int xfrm_spd_setdefault(int argc, char **argv)
+ 	return 0;
+ }
+ 
+-int xfrm_policy_default_print(struct nlmsghdr *n, FILE *fp)
++int xfrm_policy_default_print(struct nlmsghdr *n)
+ {
+ 	struct xfrm_userpolicy_default *up = NLMSG_DATA(n);
+ 	int len = n->nlmsg_len - NLMSG_SPACE(sizeof(*up));
+@@ -1235,10 +1262,13 @@ int xfrm_policy_default_print(struct nlmsghdr *n, FILE *fp)
+ 		return -1;
+ 	}
+ 
+-	fprintf(fp, "Default policies:\n");
+-	fprintf(fp, " in:  %s\n", xfrm_policy_to_str(up->in));
+-	fprintf(fp, " fwd: %s\n", xfrm_policy_to_str(up->fwd));
+-	fprintf(fp, " out: %s\n", xfrm_policy_to_str(up->out));
++	open_json_object(NULL);
++	print_string(PRINT_FP, NULL, "Default policies:\n", NULL);
++	print_string(PRINT_ANY, "in", " in:  %s\n", xfrm_policy_to_str(up->in));
++	print_string(PRINT_ANY, "fwd", " fwd: %s\n", xfrm_policy_to_str(up->fwd));
++	print_string(PRINT_ANY, "out", " out: %s\n", xfrm_policy_to_str(up->out));
++	close_json_object();
++	fflush(stdout);
+ 
+ 	return 0;
+ }
+@@ -1262,7 +1292,9 @@ static int xfrm_spd_getdefault(int argc, char **argv)
+ 	if (rtnl_talk(&xrth, &req.n, &answer) < 0)
+ 		exit(2);
+ 
+-	xfrm_policy_default_print(answer, (FILE *)stdout);
++	new_json_obj(json);
++	xfrm_policy_default_print(answer);
 +	delete_json_obj();
  
  	free(answer);
