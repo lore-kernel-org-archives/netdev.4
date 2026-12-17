@@ -1,87 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533806;
-	b=B0dXpfTTgTq/EHbokC9YqoiMUOdu+8qTTAzO+ueeQ1RF73ZQ2zpd3n3QZVctp8p5Ii3o
-	 g23ArcyGgUz+zFpWgH3umD/7W6C4vvA6lQT0brK6DjVn1pri4tGob674bWWCbLWArlcFT
-	 paMzNxCzMRf1196OGFqEgibG96B0I+qiiNM9Ob3NDRSX62OV69bctsurItsQqzfEweY8Z
-	 2aTm/ZQhGb6skJY7my0iix+q02rEOnkVbOJiQ4ATREh9JHkgOZ869bpTbLTrv95VGI6Ze
-	 tOQ9oN3IIC0CuOz2NJbl1KLX5rW4WaPirdEwJpGYF6OsNRGRtgk2Pw1j3rd9iEhaJPw==
+	t=1797533873;
+	b=oJO2sCeMHc2JSiLQrEh7XWEFLPwnm/29eFQxC8xftkCsZfcQmLt5L7ggurZVE+bfFj35
+	 q93ZnQKuMbjFq0QedbSo9b1/qRO0Pai4I5ly5jllMgMdKNC4gUs5uPvjrR0oQ7Pv5KW/j
+	 tZvzpdJ8pqymNiOkAl7Bhyvi09f1GmCqBn8prycqxp2LL4Rn9XuYv4/7CUI9Tap0c0thg
+	 70tS+Lb/gQikK/GTxXFwbYe8bdeedFLlwGQzeGHZfAAG1xehmfRMzJdRCjpDjNcW1u6h8
+	 3YatgthE0sYQrxedxKXZfoG3ZWNv73ufw3lLwBBi1/9xQGd4DT2TsWNvCOT5d0SWlGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533806;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=qGWhnEL0FYnGdFIfG+gtUKgnReHQV5MJObR8FflBAIg=;
-	b=gwpwCKCyN1x4tmXvoeQsND6kg0AhYBWJElBUf++30umwXGvWHpo4ccfpOTzCiK9ELFQ2
-	 cB1MJK0z3fQqsfN6BhF/DhrkImSFwf6UtMNla0H3doIbUL98hCBOPN5JFZ1KIMZqwoo6j
-	 dDzYuOskVotT2ZDlLZvRD47XXeMou5+VsgeVGV/sxytLuqnJMQQElkqbQC7n01ZgZ+qBc
-	 GtIg2/3F8YhcIB0vuQuyYj0YVuk31Br+D0ZJ9AWXebT4I4HtGUt7T/94/ZYvFfV7EkzAp
-	 bQi0OuWM9sR1tQjsnoL+pWH21mvwvY8obxHDG9zCqoVkBN/4bzu3at/xVrPZ1mQQ4+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533873;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mJVGAkFoPs4gAMYShURyS+uRQsLYxM9/3ZojE4alHYU=;
+	b=yY7tN99HWQi2Eno4o7C5cVfk8eLsi37Yv7ipFT/dQjRx7D5ysHokWhPoMvWXMt5M3G36
+	 iQqL7eS7rrWZM6wmrLmE92I0MHq+rwWFwqwUKRXxyYpLESggoHynXKC1KePwZWt9WcOX2
+	 iEqg65Y6HsujnLMaYeOPhlMt92sGKnmerJgx9dxXu42U+2gMWKfUHQmk5l2m6S/cNtAmd
+	 3btRJtIyzu9DugrsBoySGch58n5B4yyNTPS6TIauwy8iXM4nax+P1vs6yqvm6ybym7yqk
+	 rpFAr/M+t+4D+37hbcWcVbp0n5fOuHgWhxdNmIsscwndn1+zMH6in+eYPmgJ2l+7DrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UyYGqhg9;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVWoVPKN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7782A606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:56:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7782A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B5E606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:57:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UyYGqhg9
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38a2dca7d39so1672354eec.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:56:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797533805; x=1798138605; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qGWhnEL0FYnGdFIfG+gtUKgnReHQV5MJObR8FflBAIg=;
-        b=UyYGqhg91EQOoyG7Yk9TCDsZF374tTVPFeq9vhrH1eYQgU8gTZWDnc0LzELjkA2gCh
-         2qCRuS/5e+4FrOWhr7b/YCS+bPqjw2hpHWOdqVCQY7GeG7oMM3jSQByjIlqF7cJyp2WN
-         nGlaNUmT33xV8vZZo3Io8+LdzwzMdROueJH6mQHad/h+clJ33FkW0E8BCtfO+aRibvAG
-         OlfQoGie04TkifqUzKu/wQ36dyUyT/MCeFTJeNfw90WVsvuTumJBlcUmpcyW6FXAqfWR
-         3i0PJUvjvFuov70sAnHpUirWBjOBLpLsKPvYqZkzhyjswCOmQHe+0S4U57hv2kIPHuQT
-         44+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533805; x=1798138605;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qGWhnEL0FYnGdFIfG+gtUKgnReHQV5MJObR8FflBAIg=;
-        b=E8NV0f0RSRGo0LXW+cOaov9I/BrCV2LGcUd59BUdeLr0O7hTznVrcjr3jV2ROHx+Dz
-         tlS44cjTN/uDq3SiEOCCPrlyn0PW6/jP1u75ACzWnAiVwNedTc9EKWQMayDJKZNF7Oll
-         4mub4uNbUK93fHuwEfj9R9LUcqIFYAyKrs6czzQRKOHSR4ioa/j5WHFbwUPgICyvtmOr
-         FHDNmbQfxETpJMuDrWMadiB/g95iknKNPnW7VEHfAlmubQL1w20XcfXH5YghB+1pUa/F
-         g+5iUv6K3axr9QjIPXXTyh2Ej7KNwQxhJxUHzkNVi2OuvW7Rq6orM1MrZsZGiSW5aT2r
-         xJaQ==
-X-Gm-Message-State: AB4q+uHWjs+rnwFGboFv0ifvOAbLzGRs4WQdBmLuzMytu3pPq03VD4fL
-	e1HQYQjwW+eg1S9oU4O7SrYhuyekXkDOdAHPBXOkGytJe9Iyp3B3eAHi
-X-Gm-Gg: AZFdTZcbi0hhIGI6hTJ3lhN9seXgTRifUwpxdcVMT8Soy/HO8zPKRSMGXSn5NFgFfcu
-	fek1xk6eqqAZEZTf1LFML3JQRkXdlgGCHYfEnv1/JtOkVzrxbIShGC4azkhWINGhV1fODZWSXU3
-	nPTq+isANj+UcKbHmSnjreLfNTBuJy4LtNW8kjHRBNXc3N8yMMqZJ/CsVPvJD2uDJKOrAB3v8W0
-	pbCQcRjklW5SFBtkpCrclal0gyl4BQYv/j8T7mym39Ohw+b9RNCvmQaLLGdYBa5BUOpaUJtW5n8
-	9Xqr23fs12Z3HPS6rNOA+Qt2DvGN0JOwhuBzXEFtvf0e9S3vLpVaDoZC2hssHxqpSEahpSZLDcM
-	TjnXKZHEzfOGwHQJ50NaJRZd99/I6h4xETke12eOC43wbzMieogJQRNaqACZHGJNGLmFEGyPGnF
-	kSdROS1loMhKekhrOroUd5SX6Lywyz23G5lukwMJ+I1uJhec9IDi5tFYqclnic8Ee0ieNhi3I3Q
-	V6mLPN1Zz1VTH1L/L5IhSMLLMFt/birdblohevxpgGMj8k1wvydY/gtoRLdRej4PoWLpPlfLZRC
-	+xoOqi+USL3rF4HIxxQiqNcvZUVZ19tSFusn6l5sQhwrxJCoQK0VSmdOSBt/mlN8yeYnmzskcVi
-	/9vKixp9rxltLa8WplKrexXhpNVGXV0s0PkHdJpuKOKM=
-X-Received: by 2002:a05:7300:6d06:b0:38a:468a:3b4e with SMTP id 5a478bee46e88-38a72595bc4mr3843515eec.9.1797533804270;
-        Thu, 17 Dec 2026 10:56:44 -0800 (PST)
-Received: from ?IPV6:2601:646:a101:439d:1083:41d5:7d94:8824? ([2601:646:a101:439d:1083:41d5:7d94:8824])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb72dsm24124277eec.8.2026.12.17.10.56.43
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 10:56:43 -0800 (PST)
-Message-ID: <75bafd45-ad23-40fd-9543-9ae072217d40@gmail.com>
-Date: Thu, 17 Dec 2026 10:56:43 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVWoVPKN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55C3D1F000DA
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:57:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797533873;
+	bh=mJVGAkFoPs4gAMYShURyS+uRQsLYxM9/3ZojE4alHYU=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=YVWoVPKNEAYYw7MfyvA1N0R+sQy2UKTm2mH9DbQ3C7KvcFoFe0Mmqp4DDOSzQAb6l
+	 B+R99hF4lxvwYPWHn52M/BYuS1BBo4xTF2g8XiwuAUng02q0gHrcYxUINO2sXIX8s6
+	 e0w0OfR5d7+2231YbK5gEIseLyA/fd4Siru8Q6u4wDhxIwOJ+porRKqLhyzXDcbwy6
+	 BrX7cxpKTpWVpK+i/hiBmT/8FFWPW0/04j73nGbfs3v3C+DArlu+1VgdGw/FGFQq9E
+	 CMWxtO2bpLdYqGQTEhGUyaQi5XnGgAg4SHfUCr+JQ56SS0rTjRThAQ0Amh9164bu9a
+	 HFqbXwbrF+y3w==
+Received: by mail-oi1-f181.google.com with SMTP id 5614622812f47-4b190cdc9feso756286b6e.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:57:53 -0800 (PST)
+X-Gm-Message-State: AB4q+uHZcfidV4ZoBkSecrTkxIpiPlgenInK6rOYnoWZJxYXbmg8PBVA
+	jj4iF0ET6uGkrmvnbpK829SkWTN8uT9u/gCwTJk99nKfDYJLwYVAd8zlpucRjED3yutHHeQGKL8
+	5yq8Q1GSmbyjCjZh8AByMZRl9MQTRHUQ=
+X-Received: by 2002:a05:6808:250c:b0:4df:5cd0:89c1 with SMTP id
+ 5614622812f47-582711b99c6mr1968962b6e.23.1797533872708; Thu, 17 Dec 2026
+ 10:57:52 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,127 +58,164 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 07/11] selftests: drv-net: tc_flower_police:
- Test multiple policers
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- juanlu@fastmail.com, bobbyeshleman@meta.com, dw@davidwei.uk,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261215234136.574254-8-mohsin.bashr@gmail.com>
- <179751861128.3147.1161313515664534011@kernel.org>
-Content-Language: en-US
-From: Mohsin Bashir <mohsin.bashr@gmail.com>
-In-Reply-To: <179751861128.3147.1161313515664534011@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+References: <20261217031339.68080-1-a879650736@gmail.com>
+In-Reply-To: <20261217031339.68080-1-a879650736@gmail.com>
+From: Eric Dumazet <edumazet@kernel.org>
+Date: Thu, 17 Dec 2026 19:57:41 +0100
+X-Gmail-Original-Message-ID: <CAL4WiionaS2ayPYxnugdt55Fsk+oGjgDA6jXozjLEwEYhUv_XA@mail.gmail.com>
+X-Gm-Features: Aa3M54qzxCDaW6dTTMMU4qrvNZG5ixLe8fCE0aLle7D_t0ywCT5JUfPWX-3pGIo
+Message-ID: <CAL4WiionaS2ayPYxnugdt55Fsk+oGjgDA6jXozjLEwEYhUv_XA@mail.gmail.com>
+Subject: Re: [PATCH net v3] udp: gso: preserve outer pseudo-header checksum
+ for non-partial GSO segments
+To: a879650736@gmail.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
+	stable@vger.kernel.org, steffen.klassert@secunet.com, 
+	alice.kernel@fastmail.im
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+Le jeu. 17 d=C3=A9c. 2026 =C3=A0 04:13, <a879650736@gmail.com> a =C3=A9crit=
+ :
+>
+> From: SiyunaSun <a879650736@gmail.com>
+>
+> Cross-host TCP performance tests over Geneve showed low throughput.
+> In the test setup, a veth pair connected the gateway network namespace
+> to the host routing stack. The receiver dropped packets with UDP_CSUM.
+> Packet captures showed that their inner TCP checksums were valid and
+> their outer UDP checksums were incorrect. Tracing on the sender showed
+> that the outer checksum was already wrong when the second round of
+> software segmentation returned on the bond slave, before the driver
+> received the packet.
+>
+> Software segmentation of a UDP tunnel packet with a frag_list can
+> return segments that are still GSO without setting SKB_GSO_PARTIAL. If
+> an inner segment uses CHECKSUM_PARTIAL, __skb_udp_tunnel_segment() sets
+> encapsulation and calls gso_make_checksum() for the outer UDP header.
+> This overwrites the pseudo-header sum that a second round of software
+> segmentation needs to adjust for the new segment length.
+>
+> In the software checksum path, keep the pseudo-header sum when the
+> segment remains GSO without SKB_GSO_PARTIAL. Continue to initialize the
+> outer CHECKSUM_PARTIAL metadata when the device can offload the outer
+> checksum and the inner checksum does not require encapsulation. This
+> also covers remote checksum offload, which clears ip_summed after inner
+> segmentation.
 
+I do not think the remcsum sentence is accurate. With remcsum, a GSO
+child can only be produced when offload_csum is true (otherwise
+NETIF_F_HW_CSUM is not added to features and skb_segment() does not
+split at the frag_list), and in that case we take the else branch,
+which your patch does not touch. Please drop or reword.
 
-On 12/17/26 6:43 AM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] police_shared_action() in
->    tools/testing/selftests/drivers/net/hw/tc_flower_police.py checks the…
-> 
-> --
-> 
-> selftests: drv-net: tc_flower_police: Test multiple policers
-> 
-> This commit adds three tests to tc_flower_police.py: police_independent,
-> police_shared_action and police_priority. They check that a device keeps
-> separate policers apart, shares a policer when rules use the same action
-> index, and applies overlapping rules in priority order. A new helper,
-> _iperf3_flows(), runs two iperf3 UDP flows at the same time.
-> 
->> diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
->> index 95f99bf0e1991..0940a25c29f3c 100755
->> --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
->> +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> 
-> [ ... ]
-> 
->> @@ -381,6 +382,99 @@ def police_params(cfg, action, expect):
->>       _check_rate(got, expect, "policed flow")
->>   
->>   
->> +def _iperf3_flows(cfg, dsts, bw_mbit):
->> +    runners = [Iperf3Runner(cfg, port=port, server_ip=dst)
->> +               for dst, port in zip(dsts, rand_ports(len(dsts)))]
->> +    servers, clients = [], []
->> +    try:
->> +        for runner in runners:
->> +            servers.append(runner.start_server(json=True))
->> +        for runner in runners:
->> +            clients.append(runner.start_client(background=True,
->> +                                               duration=MEASURE_SEC, omit=1,
->> +                                               udp_mbit=_payload_mbit(bw_mbit),
->> +                                               length=UDP_PAYLOAD))
-> 
-> [ ... ]
-> 
->> +    return [_rx_mbit(server.stdout) for server in servers]
-> 
-> [ ... ]
-> 
->> +def police_shared_action(cfg):
-> 
-> [ ... ]
-> 
->> +    total = sum(_iperf3_flows(cfg, [dst1, dst2], RATE_MBIT * 4 // 5))
->> +    _check_rate(total, RATE_MBIT, "aggregate of shared action")
-> 
-> [Severity: Medium]
-> Can this check fail on a device that shares the policer correctly?
-> 
-> Each value that _iperf3_flows() returns is a _rx_mbit() average taken over
-> that server's own non-omitted intervals. The two clients are started one
-> after the other with background=True. On a remote host each one gets its
-> own ssh Popen and its own iperf3 control handshake, so nothing limits the
-> start gap d between them.
-> 
-> Once the first flow stops, the later flow runs alone for about |d| seconds
-> at its full 80 Mbit/s offered rate. That is below the 100 Mbit/s policer,
-> so none of it is dropped, and all of it falls inside that flow's measured
-> window. The sum then comes out at roughly:
-> 
->      100 + |d| * (80 - s_late) / MEASURE_SEC
-> 
-> Here s_late is the later flow's share of the policer while both flows are
-> running.
-> 
-> The commit message says:
-> 
->      The second flow starts slightly later, so with a shared
->      action the sum reads a few percent high, within the 10% tolerance.
-> 
-> That seems to hold only when d is small and the split is roughly fair.
-> The docstring itself notes that a shared policer does not guarantee a fair
-> share.
-> 
-> With s_late = 50, the 110 Mbit/s upper bound is crossed once |d| is above
-> about 1.67s. With s_late = 20, it is crossed once |d| is above about
-> 0.83s. If |d| is above 1s, the earlier flow also runs alone for part of
-> its own window, which adds to the bias.
-> 
-> Would it be more robust to measure both flows over a common time window,
-> for example by trimming the intervals to the overlap, or to synchronize
-> the client starts?
-> 
+>
+> On a veth/bond/Geneve setup, receiver-side verification found 1643 bad
+> outer UDP checksums in 1997 packets on the unpatched kernel. All 1997
+> passed on the updated kernel. A separate in-kernel test with a
+> controlled inner segmentation callback confirmed that a non-partial GSO
+> child with remote checksum offload retained the pseudo-header sum and
+> had csum_start and csum_offset set for outer UDP.
 
-Right. The thing is clients are started back to back in the background, 
-and the gap is only the difference between the two ssh connects and 
-iperf3 handshakes which I expect to be a few ms maybe?. Even at 100 ms 
-that adds about 1 Mbit/s to the sum, which is well within the tolerance.
+Can you turn the veth/bond/geneve reproducer into a selftest
+(tools/testing/selftests/net/, udpgro_fwd.sh might be a good place) ?
+This path has apparently been broken since 2016, so it clearly has no
+coverage.
 
-In my testing on mlx5 over ssh, the sum was measured 99.6–99.7 Mbit/s.
+> An IPv4 VXLAN remote
+> checksum offload transfer also delivered 1 MiB intact.
+>
+> On the d712527-based kernel used for testing, all 1995 packets checked
+> in a repeat Geneve run had valid outer checksums. The udpgso.sh,
+> udpgro_frglist.sh and udpgro_fwd.sh networking selftests passed on the
+> same kernel.
+>
+> With GCC 16.2.1 on x86-64, W=3D1 C=3D1 allmodconfig and allyesconfig buil=
+ds
+> completed successfully on both the d712527 parent and patched trees
+> using identical configs. The patch introduced no new diagnostics in
+> either configuration. In allmodconfig, five existing sparse diagnostics
+> moved with the changed lines. These builds and runtime tests were
+> completed before rebasing onto 035e85510185, and have not yet been rerun
+> on the updated net tree.
+
+None of this belongs in the changelog. d712527 means nothing to
+readers, and build logs are not useful in git history. Put this
+after the --- marker if you want to share it.
+
+More importantly, please test the patch you are actually sending,
+on the tree you are sending it for.
+
+>
+> Codex assisted with analysis, patch drafting, and test execution.
+>
+
+If you must disclose this, use Assisted-by: tag, see
+Documentation/process/coding-assistants.rst
+
+> Fixes: 07b26c9454a2 ("gso: Support partial splitting at the frag_list poi=
+nter")
+> Cc: stable@vger.kernel.org
+> Cc: steffen.klassert@secunet.com
+> Cc: alice.kernel@fastmail.im
+> Signed-off-by: SiyunaSun <a879650736@gmail.com>
+
+Please use your real name, spelled the same way in From: and
+Signed-off-by: (v2 was sent as "si yuan sun").
+
+>
+> ---
+> Changes in v3:
+> - Preserve patch whitespace when sending through email.
+
+v2 and v3 were sent 27 minutes apart. Please wait 24 hours between
+versions, see Documentation/process/maintainer-netdev.rst
+
+Also please run scripts/get_maintainer.pl, you missed several people
+
+> ---
+>  net/ipv4/udp_offload.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+>
+> diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
+> index 8c77f6f95..9f6d4cffb 100644
+> --- a/net/ipv4/udp_offload.c
+> +++ b/net/ipv4/udp_offload.c
+> @@ -295,7 +295,9 @@ static struct sk_buff *__skb_udp_tunnel_segment(struc=
+t sk_buff *skb,
+>                                        (__force __wsum)htonl(len)));
+>
+>                 if (skb->encapsulation || !offload_csum) {
+> -                       uh->check =3D gso_make_checksum(skb, ~uh->check);
+> +                       /* Keep the pseudo-header sum for the next segmen=
+tation. */
+> +                       if (!skb_is_gso(skb) || gso_partial)
+> +                               uh->check =3D gso_make_checksum(skb, ~uh-=
+>check);
+>                         if (uh->check =3D=3D 0)
+>                                 uh->check =3D CSUM_MANGLED_0;
+>                 } else {
+
+The code change looks correct to me.
+
+A non-partial GSO child should look like what udp_set_csum() built
+for the original packet: uh->check holding the pseudo-header sum,
+because the next __skb_udp_tunnel_segment() round starts with
+
+partial =3D csum_sub(csum_unfold(uh->check), htonl(skb->len));
+
+Note this is not only about a second round of software segmentation.
+A NIC accepting the child for SKB_GSO_UDP_TUNNEL_CSUM TSO also expects
+the pseudo-header sum there (see i40e_tso() for instance), so I think
+the changelog could mention that, and the comment could be less
+specific, something like:
+
+/* Non-partial GSO segments must keep the pseudo-header sum,
+* as expected by drivers or a later software segmentation.
+*/
+
+Please send a v4 with a shorter changelog (after 24 hours delay),
+tested on the net tree.
+
+Thanks.
+
+pw-bot: cr
