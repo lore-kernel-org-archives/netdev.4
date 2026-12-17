@@ -1,82 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797529470;
-	b=0QadKN9jBtzk3YwLsCtin+otrc17udU0DAT2hAbIAgKQw21jP8dq+y8CPnAVzU1JrKM8
-	 948gjcP/Kkddn8ouyWN/+h3lH7x4nHz33CEkBTcFPPHXJVZiNyNd9oi00U/iyCIscIcxS
-	 UUF3b62ma60ZAXbe8iyJFwVTBCNxRHgavHJ22GxZJ7Km3uO6NujhTK2paZu3aRexm1C71
-	 MRdW0fZCAtwNt7kl1snhu4E+LKaADwff5IJu0W+xzQeZdB2/E4pf0tf3OwekLr8h2NbUd
-	 ICVpdRnQK9H/YTd7+1cxgL0W4FtuWL5wwL9gw0IT5hmgx3xh7LVjjZrtCDaJRPFv2Gg==
+	t=1797529475;
+	b=wBpQC+pLqOQ8qyUbJUAG19cKph05o31FNoHR3wxY9xjqDKsZYvUAFN+vCg7JTxYOBps0
+	 nsdQoNtueVWogmJpDlzjL7LeX0YE61tLfirEAIFapfYaqLI4KrdTfG1IPPxkL/ajKBXU2
+	 rywE1eYnVz4elMGRqkiKw+8I5idb8XZRMPUz48uRLKYrUYITj1zlZbi3rXFf6yTt/XLuR
+	 UWC2pLRKuEO+5vAj+qEQP8rEabxgyLAfst3eCdwpHcXVdWTzOWA1jdOmy9Mzo+VA4pABo
+	 Oael4Xt4eBtwXlTwOzrdsLYTOi89fwGPMYbeqWGHpHxd2bi5yjgFSQxNibhdD7x9Gpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529470;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529475;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Qz5c0o2bn3sJj8emMpX48hZB2CheXwcCHOYYG3e+hIM=;
-	b=SzJB41HIPiTF8bOQGpOy/Wr0YMXAHYh/asDkFH/5L8OtdsAOYqJisGl4qixYDsRCyDsM
-	 qNU/WLI0sILcPoXRieURobgOm+IG89Q/0YU8jpb2s4zRrixBPIwC5fIu0qMogT2EQbzsQ
-	 /MUKHrJGu6Aj+YM58R2GzQ8i6mScAV8X2oaPlQHcg9S7wTxDrrls/qLeRLcLu2zE8OdcI
-	 wNmAYZchenkMJHPjH14caXrx0LPCqLowDsZDjJd0he00U9vLiu6L56lZTdYyIe8QYICWZ
-	 /BuNZ3I6W+7vBY1JM6DyOaRttHQ44ppORnOf4x1GXw5OTFWW1PmJANlWkaNKMplWIZg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=PrTbzuHObpoFhVdsziT7syFZz5kPRuf5opi0354whj4=;
+	b=KXSvuz/Qh7AxTwHNfw3BX3vmhJGe9HNoUruqIs5N6aWG+c9umFuiY+PLV31A0bnGdKRy
+	 W8xxSIQ3HURy4hwX290NFHpb2jTbzqR9Vq2OzEWw5nZdBnEUYOp/JR/1UcRq8cMyNlpFJ
+	 l1uunxBuZ19VaMYQU+Gjm7AsIWylBRN3PN7C9wBYuuUiu1lewLTQI6HOB7r25hePOlgyo
+	 +hlVmRRuVOZZ4n7oVQKcnShsx4lOz35mb/ToQSLn3gqSthiRoJvr8Xl0GFbpHHTVa8ynk
+	 WGNjZCVV9PX9WOFDv1QL1y5feIRRvyM0f1dR4kjlBxv0jBYxAUZnQ3/97p2Rrl1p6Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mojatatu.com;
 	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=YN05Wekl;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b="s03K+A2/";
 	arc=none smtp.remote-ip=209.85.222.173
 Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2B8B606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:44:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2B8B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F056B606A32C
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:44:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F056B606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=YN05Wekl
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-949589c1495so92369085a.3
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:44:29 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=s03K+A2/
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94965745d92so103878385a.2
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:44:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797529468; x=1798134268; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Qz5c0o2bn3sJj8emMpX48hZB2CheXwcCHOYYG3e+hIM=;
-        b=YN05WeklSXbfMPNPHsoDGt1ViTh84Lgx7LSUnEgjOL1LvYbGIZ3e+ovtMAjeH+LUvz
-         /aEj7qkknSUxr1bXdIAP/UQRB5vs6vJILoW2qOfZGsIhWG7fsSpNYwys84REUYps41Pe
-         2N+qgdtBjfaBz7O7tFvY814/cYhcaTngmo+ik=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797529468; x=1798134268;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=mojatatu.com; s=google; t=1797529474; x=1798134274; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Qz5c0o2bn3sJj8emMpX48hZB2CheXwcCHOYYG3e+hIM=;
-        b=zj2bxXMGY3OfhtBkf5Efg4MztOgkZV82ajoxr81TbQSZWrUZRUJtEzRXGDRJDcvZXl
-         oYrJZ9d06tvBE6GoxXDQdKKKeF4A9fbVvHMgvWWfe0Os0BBBUCifvMDCEMIe/YTwXR+l
-         757ZGpoRoMrnOGLtQg14sajePtLrk8mFDLXMqsphAsGe32QMEvUYhBgzKIUWTwAgEEC+
-         bMmDHDyAL6ciMdFyjbLbxnMUz+vwOogS+sVCJIeifnCWXEpLK0UZtYtVt+1Jz/PqwntR
-         wk4nsPBziihqRybWsoVrX/t1TWxNN0OOGJ4ukPA/hfH7WG6OA4n8hFivdsQUzXg3iUww
-         NhAg==
-X-Gm-Message-State: AB4q+uGQvcD63Os9gR7nK2bNd6RF/kJfFrBkD0hRB/bIcgf5sxgRKGDn
-	WQ7glD1/r5AY3rZnbagUj2nuMWGVkyYTfboh+ZspH6ckICtREMQiMKeDdznxJDafVaWZkIpGBp2
-	hP4fQvw==
-X-Gm-Gg: AZFdTZdBbwHMimVOpSzA4ZYXHi2+z13/cV5s62lPJ1yxZUZlNusYW8UrV0EjTdPbBWv
-	wHtINZifTZFwkG8Tqg6X0GlF1RgFfycoA9xW/T9G2IjZA8X6N9JQqZy9z+twS27J+JXTnawLzvp
-	vO7TiCkg+vUKudEP2WkrO1SxiF1l7XvVK3Jp2w93WeASGk0i9DHes43x5bWa4nsAH4kKTNuFbiC
-	TH0UQBVVo1G2H7wcefyuazHEa+EAc9sTtMjKE9QjmpGHgoOsS8yypQHegrsuXpTO1LrkLak5B9E
-	P+H8uW1njn4UFOsjMvr4VDaqPp42L7m01c30T6eE7X96dxdnEsQ8OSljMyoURSiQan/z4V0F73O
-	ObR0VKRMKeeeSTnoDmMr+OJkx0dShD6tJric5PtvhcUWpdEoi/icY87FNeqQBcoZ/Bzar0dGrsT
-	MS2OKfQN70Hjz+SUewXACXRGV5eIg5QyvWUMYpQpBcPk+/CNKF08Y/vPr52o5m0DcuUh4NABagp
-	TD9wd+FccHLBd1hCtC1PSD4H+prWgR75NwSjgrzef5XFnStXgWUsVyeY063f51vaKU4wjXPDKk9
-	wGzTJyi6Y6e8gQX6faFQ4eQDwTrPEOYCyKibGSBgVtVr8pQYMaHO/KS1UtVLvoWRsWvtyEfauAJ
-	ORzaSE5S1eX61Hmj+DxRY5kdRWmX2H/pEv3IdNa9w+l0q9jblS/rklHM3qDU0Y64V1vmK7fwan4
-	jpvEtF1ihGPsjJH1zSLPlC
-X-Received: by 2002:a05:620a:9371:b0:94a:5471:55a2 with SMTP id af79cd13be357-94f13e1cb75mr358762285a.79.1797529468494;
-        Thu, 17 Dec 2026 09:44:28 -0800 (PST)
+        bh=PrTbzuHObpoFhVdsziT7syFZz5kPRuf5opi0354whj4=;
+        b=s03K+A2/fbFOOIijlxRHgHwLclxCZX+v/sP1ZZsdWfBJjmBvisDQ9up/jNaDqHvKy3
+         00wQcLMblF9qkAJ/dZIob1HSnrgV3wJpXiKjRKgZEH1JbmqvcmnwMspuXA3yNmY5BKQ3
+         wctGVJ08bIDRKGdD5VW+e9j/sk6l3wbMJsrHU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797529474; x=1798134274;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PrTbzuHObpoFhVdsziT7syFZz5kPRuf5opi0354whj4=;
+        b=m93I/5NN0zQax04/cy3Y6WtKnBBVZncfE8hCLtlC8vIn6zZPR+mlpJBLRt0+gjXA0s
+         gv8TyDSiDGndbCXGSVPbLLaVyUjJysdNaEOYCBcI8FhbqZvNisicERgqmGigbkKASWGx
+         TZYlhuJzFZFVDbRRdtpvw4GLubUl9huIoWIx96BeTUZ/msWGZY9bNwfI+nnVYnNTiDEv
+         EReaeXfOwFvRB8u+pMb499QlKBcmoRLrAXOGXMK8AcFsVgr/Gl8PmAc/DwHQXfJWu1U7
+         15LwoB1DUvh0hp8PIT6Ix6ai5LYP+ndjDAe8FrWC8CPBMD2a5mi3AxGpGHuSx2FyuORd
+         ZaXA==
+X-Gm-Message-State: AB4q+uEkuO8doT8/fWSr06A2CWIBSSVBzI6yyMzCV2ZjnW1p5VnoyUWT
+	GTZq3kmAjpZyBx7ZQOlyhUEqJJ7Snb33yAtXyoDY03r35oxQ3vaVA3vd9IyRUEqw0mMIH+4TBAN
+	I1/4cTQ==
+X-Gm-Gg: AZFdTZcGAH5xmMu89EBKtVqt+eYooAf/yCu9Xc1USitwRnj1jiTMagSPl4maRJeKF2r
+	eIx7DtdSKxAxzQat8rqcdizvNBlhQD2ybhCIR3KM3TWcLiGm+p/+Hxetp/Jcx1QhSPZO4j8nCDd
+	BXTTaYlfhqsmNtjaNbbYuAxRjCyLcXyvmSWWWEIoV+6pdAzoDN4x5OdQJ5S6EbzCHK3siwqJEdH
+	zxjxBq3n0tuo/dIREjKohmUWd/4JshIiJAJ54caQLc47i+qug+cCZ9AgEA+4d28W/m6/8WWgdMv
+	U96WTru7umMwcbmvam2ZogrEmNx/1ILOKkjXv9dNm1QO9si1sBo5VK4hYOfJrgrpNBkiaf+AIW2
+	BkKS2QaSqaPFVSiHHWM4Ncx41QTHMIE0pGUaVCi5yu8zBNxQMdn0HOqgOqqTb8amK48HmRcA8y5
+	aJCR0v7GAJQ6XnfoY+dcIVeswl8K3FMJrGbRK2IWqkMiXNukuNJ6FkxYChBTEv7ev+I4Oj0zwF3
+	S4GFsh3fdV2Ekmq9G49EKAPN5XIvAZT/329zVAvD6TrcoNcvdcZyvijDpoUMNK6UD4vKkuYHd3C
+	OyYtnXubT+eer1nYjdivM53L2fMUbWdNmGL+SdVTlB8VWrYk/tZEK2ndCaURcDrT9/lxTvigmAF
+	F3TSoHZ6WPP3KWDWeRivNHO0pgUaiR+u7c1+Y4sFl9gcM95JrbZHNViBiJeDkDuH2HccEC9vskv
+	+8jCI0PK9/CiY9bvtmhuOI
+X-Received: by 2002:a05:620a:a90c:b0:94e:49e3:6df5 with SMTP id af79cd13be357-94f12c9fc73mr346755585a.67.1797529473917;
+        Thu, 17 Dec 2026 09:44:33 -0800 (PST)
 Received: from tg.tail33bf8.ts.net ([174.94.28.232])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3e554674sm461717185a.16.2026.12.17.09.44.27
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3e554674sm461717185a.16.2026.12.17.09.44.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:44:27 -0800 (PST)
+        Thu, 17 Dec 2026 09:44:33 -0800 (PST)
 From: Jamal Hadi Salim <jhs@mojatatu.com>
 To: netdev@vger.kernel.org
 Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
@@ -93,10 +94,12 @@ Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
 	Stephen Hemminger <stephen@networkplumber.org>,
 	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
 	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH net-next v19 0/4] net/sched: cap the accounted backlog before it can wrap
-Date: Thu, 17 Dec 2026 12:43:52 -0500
-Message-ID: <QDISC-BA27.v19.r0.20261217123841@mojatatu.com>
+Subject: [PATCH net-next v19 4/4] net/sched: cake: resolve the flow only after the split is admitted
+Date: Thu, 17 Dec 2026 12:43:56 -0500
+Message-ID: <QDISC-BA27.v19.r0.20261217123841-4@mojatatu.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <QDISC-BA27.v19.r0.20261217123841@mojatatu.com>
+References: <QDISC-BA27.v19.r0.20261217123841@mojatatu.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,136 +112,337 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This series bounds the shared qdisc backlog (sch->qstats.backlog) so that
-it cannot wrap mod 2^32.  A qdisc with per-CPU statistics books into
-cpu_qstats and is outside this guard (stats-only).
+The Fix: 3/4 bounds cake at enqueue, but a split can still grow the
+ancestors by the headers replicated per segment without passing their
+enqueue guard, so refuse such a split here.
 
-  1/4  cake: classifier refactor: cake_tcf_classify() returns its result
-       to the caller.
+To make the refusal leave no state behind, segment before the flow is
+resolved: split cake_hash() into a side-effect-free key extraction (still
+on the original skb) and a resolution that runs only on admission.  This
+also stops a failed skb_gso_segment() from leaving the set-associative
+table updated for a packet that was dropped.
 
-  2/4  cake: use a dedicated split-GSO list iterator.
+A split an ancestor cannot absorb is refused, because
+qdisc_tree_reduce_backlog() would grow it without its enqueue guard
+seeing the sum.  The list is deferred to free so the tail segment's
+sock_wfree() never runs under the qdisc lock.
 
-  3/4  the fix: drop at enqueue once the stored backlog cannot represent
-       the packet's accounted length, book a segmented list by each
-       segment's share so a requeue re-books exactly what the dequeue
-       removed, and keep the tree reconciliation modular.  The
-       ancestor-room check is shared by tbf, dualpi2 and netem; cake adds
-       it in 4/4.
+Found by our review of an earlier revision of this series, and refined by
+Sashiko's reviews of the split path.
 
-  4/4  cake: split cake_hash() into key extraction (on the unsegmented
-       skb) and resolution (after admission), move the split-GSO path
-       ahead of the resolution, and refuse a split an ancestor cannot
-       absorb.
+Some context: tag every deferred segment with QDISC_DROP_OVERLIMIT --
+skb_gso_segment() keeps the control block at cb offset 32, aliasing the
+qdisc drop reason into every segment, so tagging only the head left the
+rest with a headroom-sized value. Read the flow mode once with READ_ONCE()
+so a concurrent cake_mq reconfiguration cannot extract and resolve in
+different modes.
 
-v18 -> v19, from the Sashiko review of the v18 posting
-(https://sashiko.dev/#/patchset/QDISC-BA27.v18.r0.20261213053114%40mojatatu.com):
- - The split reservation reserves a second copy where a duplicate can
-   also be booked (netem's clone, tbf's duplicating child); cake and
-   dualpi2 keep one, which is what v18 got wrong in both directions.
-   (gemini 3/4 Medium, nipa 3/4 Medium)
- - validate_xmit_skb_list() recognises the fraglist segmentation arm by
-   skb->prev: skb_segment_list() reuses the original skb, so those
-   segments kept the parent's length and a requeue booked it once each.
-   (gemini 3/4 Critical, nipa 3/4 High)
- - A bulk chain is bounded by accounted bytes against the room the
-   ceiling reserves, so a requeue cannot re-book 64 MiB on top of a full
-   queue.  (gemini 3/4 Critical, nipa 3/4 Critical)
- - The offload state is published once after ndo_setup_tc() and the
-   counter is reconciled when the offload goes away, so a driver's
-   wrapped subtraction cannot black-hole software TX.  (gemini 3/4 High,
-   nipa 3/4 High)
- - taprio's reconcile callback is removed: every enqueue below a taprio
-   runs inside its mirror transaction, so it could never run.  (nipa 3/4
-   Medium)
- - A refused netem split counts one drop for the packet; racing flag
-   writers use the cmpxchg helpers; a fully offloaded taprio accepts a
-   pass-through child.
- - 3/4 defers cake's split path to 4/4, and both now carry a Fixes:, so
-   a Fixes:-driven backport takes the pair rather than leaving cake's
-   split unbounded.
+The reconciliation's length is signed, so the segment-sum subtraction
+cannot be mistaken for growth.
 
-Changes in v18, from the Sashiko review of the v17 posting
-(https://sashiko.dev/#/patchset/QDISC-BA27.v17.r0.20261210000809%40mojatatu.com)
-and Toke Høiland-Jørgensen's review:
-  - Account a segmented GSO list by each segment's share of the parent's
-    length.  __copy_skb_header() copied the whole packet's accounted
-    length onto every segment, so a requeue booked it once per segment;
-    the saturating add that stood in for that then discarded bytes the
-    per-segment decrements still removed, leaving the counter below what
-    was queued and letting the enqueue guard admit the difference.  The
-    requeue now re-books exactly the length the dequeue removed.  (gemini
-    3/4, Critical)
-  - Reserve one split copy, not two, and reserve the segment sum: the
-    original is not booked on the ancestors yet, and the reduce's `len`
-    term cancels against the parent's later booking.  The reservation is
-    bounded at `QDISC_MAX_BACKLOG`, not `U32_MAX`, so a split cannot park
-    the counter above the guard's ceiling.  (Toke)
-  - Keep the tree reconciliation modular: the signed apply has to cancel
-    the pre-book a splitting child makes for an ancestor that has not
-    booked yet, so a clamp at 0 turns the transient into a permanent
-    overstatement.  (gemini 3/4's 0-clamp suggestion, refuted)
-  - Classify before the ceiling test in htb, drr, ets, hfsc, qfq, prio, sfq
-    and sfb, so a terminal tc verdict still consumes its packet at the
-    ceiling instead of being replaced by the guard's drop.
-  - Mark taprio's dequeue as a mirror transaction and iterate
-    num_tx_queues (immutable) when resyncing, so a resync cannot run with
-    a snapshot open or against a shrinking queue count.  (gemini 3/4,
-    Medium)
-  - Netem's duplicate pre-book no longer needs a saturating add; the
-    enqueue guard already bounds that counter.
-  - 1/4 and 2/4 are unchanged from v17 and carry no revision-history
-    block.
+Conditions to recreate the bug:
+  # Create the device and set its tx queue before attaching the held fd:
+  # tun_attach() sizes the tx ring from tx_queue_len, so the ring takes
+  # that many frames before the qdisc sees them.  Setup needs
+  # CAP_NET_ADMIN in a user namespace of its own (unshare -Urn); the
+  # packets themselves do not.
+  ip tuntap add dev tun0 mode tun
+  ip link set tun0 txqueuelen 32 up
+  ip addr add 10.99.0.1/24 dev tun0
+  # Attach a held fd with TUNSETIFF(IFF_TUN | IFF_NO_PI |
+  # IFF_BACKPRESSURE) and never read it: with the ring at 32, the first 32
+  # frames fill it and the next 4091 queue in cake.
+  # The stab overhead accounts each 92-byte frame at 1048560 bytes, so:
+  #   - 4091 frames queued in cake leave 1114031 bytes below
+  #     QDISC_MAX_BACKLOG.
+  #   - The split's segment sum is 66316 bytes, so it is admitted.
+  #   - One more frame queued in cake (4092) leaves 65471, 845 short, and
+  #     the split is refused before it books anything.
+  #   - A 65000-byte UDP_SEGMENT payload at a 1400-byte segment size sums
+  #     to 66316 bytes.
+  tc qdisc add dev tun0 root handle 1: stab overhead 1048468 \
+      cake split-gso memlimit 512Mb
+  # Send 32 frames for the ring and 4091 for cake, then the split.
+  python3 -c 'import socket
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+s.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 33554432)
+for _ in range(4123):
+    s.sendto(b"A" * 64, ("10.99.0.2", 9))'
+  python3 -c 'import socket
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+s.setsockopt(socket.IPPROTO_UDP, socket.UDP_SEGMENT, 1400)
+s.sendto(b"A" * 65000, ("10.99.0.2", 9))'
+  # The split books the segment sum, not the clamped qdisc_pkt_len(): the
+  # parent's `len` booking is cancelled by the reduce's `len` term, so the
+  # net growth is the 66316-byte sum.  The checks compare that sum against
+  # QDISC_MAX_BACKLOG before any state is committed.
+  #
+  # The ancestor-room half of the check is a defensive bound, not a proven
+  # one: the shape that reaches it is an encapsulated trusted TSO with a
+  # small inner MSS, where every segment replicates the outer and inner
+  # headers.
 
-net-next, no Cc: stable: the fix is a shared-accounting change that adds
-observable refusals and drops.  3/4 and 4/4 carry a Fixes: naming the
-size-table commit that makes the wrap reachable and the cake commit that
-introduced the split, documenting origin without requesting a backport.
+Fixes: 0c850344d388 ("sch_cake: Conditionally split GSO segments")
+Link: https://lore.kernel.org/netdev/179231933068.3135.80340792633077986@kernel.org/
+Link: https://lore.kernel.org/netdev/179269577270.3135.16072065138845192450@kernel.org/
+Suggested-by: Toke Høiland-Jørgensen <toke@toke.dk>
+Reviewed-by: Victor Nogueira <victor@mojatatu.com>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+---
+ net/sched/sch_cake.c | 137 +++++++++++++++++++++++++++++++------------
+ 1 file changed, 100 insertions(+), 37 deletions(-)
 
-Jamal Hadi Salim (4):
-  net/sched: cake: return the classifier result to the caller
-  net/sched: cake: use a dedicated split-GSO list iterator
-  net/sched: cap the accounted backlog before it can wrap
-  net/sched: cake: resolve the flow only after the split is admitted
-
- include/net/pkt_sched.h   |   5 +-
- include/net/sch_generic.h |  95 ++++++++++++++++++-
- net/core/dev.c            |  31 +++++++
- net/sched/sch_api.c       | 100 ++++++++++++++++++--
- net/sched/sch_cake.c      | 191 ++++++++++++++++++++++++++------------
- net/sched/sch_cbs.c       |   3 +
- net/sched/sch_choke.c     |   3 +
- net/sched/sch_codel.c     |  22 +++--
- net/sched/sch_drr.c       |   3 +
- net/sched/sch_dualpi2.c   |  41 +++++++-
- net/sched/sch_etf.c       |   3 +
- net/sched/sch_ets.c       |   3 +
- net/sched/sch_fifo.c      |   9 +-
- net/sched/sch_fq.c        |   3 +
- net/sched/sch_fq_codel.c  |  11 ++-
- net/sched/sch_fq_pie.c    |   3 +-
- net/sched/sch_generic.c   |  28 ++++++
- net/sched/sch_gred.c      |   6 ++
- net/sched/sch_hfsc.c      |   3 +
- net/sched/sch_hhf.c       |  20 +++-
- net/sched/sch_htb.c       |  29 ++++--
- net/sched/sch_mq.c        |   2 +-
- net/sched/sch_mqprio.c    |   2 +-
- net/sched/sch_multiq.c    |   2 +
- net/sched/sch_netem.c     | 116 +++++++++++++++++++++--
- net/sched/sch_pie.c       |   3 +-
- net/sched/sch_plug.c      |   3 +-
- net/sched/sch_prio.c      |   3 +
- net/sched/sch_qfq.c       |   4 +
- net/sched/sch_red.c       |   7 ++
- net/sched/sch_sfb.c       |   2 +
- net/sched/sch_sfq.c       |  11 ++-
- net/sched/sch_skbprio.c   |  16 +++-
- net/sched/sch_taprio.c    | 190 ++++++++++++++++++++++++++++++++-----
- net/sched/sch_tbf.c       |  32 ++++++-
- 35 files changed, 865 insertions(+), 140 deletions(-)
-
-
-base-commit: 82560a7ce5dd73a01856b11124e81fd868e7bf54
+diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
+index ea9df977219d..e731354a6862 100644
+--- a/net/sched/sch_cake.c
++++ b/net/sched/sch_cake.c
+@@ -709,19 +709,28 @@ static u16 cake_get_flow_quantum(struct cake_tin_data *q,
+ 		get_random_u16()) >> 16;
+ }
+ 
+-static u32 cake_hash(struct cake_tin_data *q, const struct sk_buff *skb,
+-		     int flow_mode, u16 flow_override, u16 host_override)
++struct cake_hash_keys {
++	u32 srchost_hash;
++	u32 dsthost_hash;
++	u32 flow_hash;
++};
++
++static void cake_hash_keys(const struct sk_buff *skb, int flow_mode,
++			   u16 flow_override, u16 host_override,
++			   struct cake_hash_keys *out)
+ {
+ 	bool hash_flows = (!flow_override && !!(flow_mode & CAKE_FLOW_FLOWS));
+ 	bool hash_hosts = (!host_override && !!(flow_mode & CAKE_FLOW_HOSTS));
+ 	bool nat_enabled = !!(flow_mode & CAKE_FLOW_NAT_FLAG);
+-	u32 flow_hash = 0, srchost_hash = 0, dsthost_hash = 0;
+-	u16 reduced_hash, srchost_idx, dsthost_idx;
+ 	struct flow_keys keys, host_keys;
+ 	bool use_skbhash = skb->l4_hash;
+ 
++	out->flow_hash = 0;
++	out->srchost_hash = 0;
++	out->dsthost_hash = 0;
++
+ 	if (unlikely(flow_mode == CAKE_FLOW_NONE))
+-		return 0;
++		return;
+ 
+ 	/* If both overrides are set, or we can use the SKB hash and nat mode is
+ 	 * disabled, we can skip packet dissection entirely. If nat mode is
+@@ -756,50 +765,62 @@ static u32 cake_hash(struct cake_tin_data *q, const struct sk_buff *skb,
+ 	switch (host_keys.control.addr_type) {
+ 	case FLOW_DISSECTOR_KEY_IPV4_ADDRS:
+ 		host_keys.addrs.v4addrs.src = 0;
+-		dsthost_hash = flow_hash_from_keys(&host_keys);
++		out->dsthost_hash = flow_hash_from_keys(&host_keys);
+ 		host_keys.addrs.v4addrs.src = keys.addrs.v4addrs.src;
+ 		host_keys.addrs.v4addrs.dst = 0;
+-		srchost_hash = flow_hash_from_keys(&host_keys);
++		out->srchost_hash = flow_hash_from_keys(&host_keys);
+ 		break;
+ 
+ 	case FLOW_DISSECTOR_KEY_IPV6_ADDRS:
+ 		memset(&host_keys.addrs.v6addrs.src, 0,
+ 		       sizeof(host_keys.addrs.v6addrs.src));
+-		dsthost_hash = flow_hash_from_keys(&host_keys);
++		out->dsthost_hash = flow_hash_from_keys(&host_keys);
+ 		host_keys.addrs.v6addrs.src = keys.addrs.v6addrs.src;
+ 		memset(&host_keys.addrs.v6addrs.dst, 0,
+ 		       sizeof(host_keys.addrs.v6addrs.dst));
+-		srchost_hash = flow_hash_from_keys(&host_keys);
++		out->srchost_hash = flow_hash_from_keys(&host_keys);
+ 		break;
+ 
+ 	default:
+-		dsthost_hash = 0;
+-		srchost_hash = 0;
++		out->dsthost_hash = 0;
++		out->srchost_hash = 0;
+ 	}
+ 
+ 	/* This *must* be after the above switch, since as a
+ 	 * side-effect it sorts the src and dst addresses.
+ 	 */
+ 	if (hash_flows && !use_skbhash)
+-		flow_hash = flow_hash_from_keys(&keys);
++		out->flow_hash = flow_hash_from_keys(&keys);
+ 
+ skip_hash:
+ 	if (flow_override)
+-		flow_hash = flow_override - 1;
++		out->flow_hash = flow_override - 1;
+ 	else if (use_skbhash && (flow_mode & CAKE_FLOW_FLOWS))
+-		flow_hash = skb->hash;
++		out->flow_hash = skb->hash;
+ 	if (host_override) {
+-		dsthost_hash = host_override - 1;
+-		srchost_hash = host_override - 1;
++		out->dsthost_hash = host_override - 1;
++		out->srchost_hash = host_override - 1;
+ 	}
+ 
+ 	if (!(flow_mode & CAKE_FLOW_FLOWS)) {
+ 		if (flow_mode & CAKE_FLOW_SRC_IP)
+-			flow_hash ^= srchost_hash;
++			out->flow_hash ^= out->srchost_hash;
+ 
+ 		if (flow_mode & CAKE_FLOW_DST_IP)
+-			flow_hash ^= dsthost_hash;
++			out->flow_hash ^= out->dsthost_hash;
+ 	}
++}
++
++/* Commit the flow into the set-associative table, only after admission. */
++static u32 cake_hash_resolve(struct cake_tin_data *q,
++			     const struct cake_hash_keys *keys, int flow_mode)
++{
++	u32 flow_hash = keys->flow_hash, srchost_hash = keys->srchost_hash,
++	    dsthost_hash = keys->dsthost_hash;
++	u16 reduced_hash, srchost_idx, dsthost_idx;
++
++	if (unlikely(flow_mode == CAKE_FLOW_NONE))
++		return 0;
+ 
+ 	reduced_hash = flow_hash % CAKE_QUEUES;
+ 
+@@ -1767,11 +1788,18 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	struct cake_sched_data *q = qdisc_priv(sch);
+ 	int len = qdisc_pkt_len(skb), ret;
+ 	u16 flow_override, host_override;
++	struct sk_buff *segs = NULL;
+ 	struct sk_buff *ack = NULL;
++	struct cake_hash_keys keys;
+ 	ktime_t now = ktime_get();
+ 	struct cake_tin_data *b;
+ 	struct cake_flow *flow;
+ 	bool same_flow = false;
++	int flow_mode;
++	u64 slen = 0;
++	u64 reserve;
++
++	flow_mode = READ_ONCE(q->config->flow_mode);
+ 
+ 	/* Classify first: a terminal verdict means do not enqueue. */
+ 	if (cake_tcf_classify(sch, skb, &flow_override, &host_override, &ret)) {
+@@ -1785,12 +1813,52 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	if (unlikely(qdisc_backlog_overflow(sch, skb)))
+ 		return qdisc_drop_overlimit(skb, sch, to_free);
+ 
+-	/* choose flow to insert into */
++	/* Select the tin and extract the keys before segmenting:
++	 * skb_gso_segment() rewrites encapsulated headers, which
++	 * changes the keys.
++	 */
+ 	b = cake_select_tin(sch, skb);
+-	idx = cake_hash(b, skb, q->config->flow_mode, flow_override,
+-			host_override) + 1;
++	cake_hash_keys(skb, flow_mode, flow_override, host_override, &keys);
++
++	if (qdisc_pkt_segs(skb) > 1 &&
++	    q->config->rate_flags & CAKE_FLAG_SPLIT_GSO) {
++		netdev_features_t features = netif_skb_features(skb);
++		struct sk_buff *nskb, *seg;
++
++		segs = skb_gso_segment(skb, features & ~NETIF_F_GSO_MASK);
++		if (IS_ERR_OR_NULL(segs))
++			return qdisc_drop_reason(skb, sch, to_free,
++						 QDISC_DROP_GENERIC);
++
++		/* we never use the original skb after splitting */
++		consume_skb(skb);
++		skb = NULL;
++
++		/* The split books the segment sum; one copy, see
++		 * qdisc_ancestors_backlog_room().
++		 */
++		skb_list_walk_safe(segs, seg, nskb)
++			slen += seg->len;
++
++		reserve = slen;
++		if (unlikely((u64)READ_ONCE(sch->qstats.backlog) + reserve >
++			     QDISC_MAX_BACKLOG ||
++			     !qdisc_ancestors_backlog_room(sch, reserve))) {
++			qdisc_qstats_overlimit(sch);
++			/* __skb_gso_segment() leaves SKB_GSO_CB over
++			 * tc_skb_cb.drop_reason; tag every segment.
++			 */
++			skb_list_walk_safe(segs, seg, nskb)
++				tcf_set_qdisc_drop_reason(seg,
++							  QDISC_DROP_OVERLIMIT);
++
++			return qdisc_drop_all(segs, sch, to_free);
++		}
++	}
++
++	/* Admitted: resolve the flow. */
++	idx = cake_hash_resolve(b, &keys, flow_mode);
+ 	tin = (u32)(b - q->tins);
+-	idx--;
+ 	flow = &b->flows[idx];
+ 
+ 	/* ensure shaper state isn't stale */
+@@ -1817,14 +1885,9 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	if (unlikely(len > b->max_skblen))
+ 		WRITE_ONCE(b->max_skblen, len);
+ 
+-	if (qdisc_pkt_segs(skb) > 1 && q->config->rate_flags & CAKE_FLAG_SPLIT_GSO) {
+-		struct sk_buff *segs, *nskb, *seg;
+-		netdev_features_t features = netif_skb_features(skb);
+-		unsigned int slen = 0, numsegs = 0;
+-
+-		segs = skb_gso_segment(skb, features & ~NETIF_F_GSO_MASK);
+-		if (IS_ERR_OR_NULL(segs))
+-			return qdisc_drop(skb, sch, to_free);
++	if (segs) {
++		struct sk_buff *nskb, *seg;
++		unsigned int numsegs = 0;
+ 
+ 		skb_list_walk_safe(segs, seg, nskb) {
+ 			skb_mark_not_on_list(seg);
+@@ -1838,7 +1901,6 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 			qdisc_qlen_inc(sch);
+ 			numsegs++;
+ 			q->buffer_used += seg->truesize;
+-			slen += seg->len;
+ 			WRITE_ONCE(b->packets, b->packets + 1);
+ 		}
+ 
+@@ -1849,10 +1911,10 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 		WRITE_ONCE(b->tin_backlog, b->tin_backlog + slen);
+ 		WRITE_ONCE(b->backlogs[idx], b->backlogs[idx] + slen);
+ 
+-		qdisc_tree_reduce_backlog(sch, 1-numsegs, len-slen);
+-		consume_skb(skb);
++		qdisc_tree_reduce_backlog(sch, 1 - numsegs,
++					  (s64)len - (s64)slen);
+ 	} else {
+-		/* not splitting */
++		/* not splitting - skb pointer still valid */
+ 		int ack_pkt_len = 0;
+ 
+ 		cobalt_set_enqueue_time(skb, now);
+@@ -1946,7 +2008,8 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 		flow->set = CAKE_SET_SPARSE;
+ 		WRITE_ONCE(b->sparse_flow_count, b->sparse_flow_count + 1);
+ 
+-		WRITE_ONCE(flow->deficit, cake_get_flow_quantum(b, flow, q->config->flow_mode));
++		WRITE_ONCE(flow->deficit,
++			   cake_get_flow_quantum(b, flow, flow_mode));
+ 	} else if (flow->set == CAKE_SET_SPARSE_WAIT) {
+ 		/* this flow was empty, accounted as a sparse flow, but actually
+ 		 * in the bulk rotation.
+@@ -1955,8 +2018,8 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 		WRITE_ONCE(b->sparse_flow_count, b->sparse_flow_count - 1);
+ 		WRITE_ONCE(b->bulk_flow_count, b->bulk_flow_count + 1);
+ 
+-		cake_inc_srchost_bulk_flow_count(b, flow, q->config->flow_mode);
+-		cake_inc_dsthost_bulk_flow_count(b, flow, q->config->flow_mode);
++		cake_inc_srchost_bulk_flow_count(b, flow, flow_mode);
++		cake_inc_dsthost_bulk_flow_count(b, flow, flow_mode);
+ 	}
+ 
+ 	if (q->buffer_used > u64_stats_read(&q->buffer_max_used)) {
 -- 
 2.43.0
 
