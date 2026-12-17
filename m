@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797471593;
-	b=jnzbAFGmy4JKGoeinFz6y24zD03FaghiGrgD51uyE+sTZJoBzQwaXaZLL68DKYlP2HOo
-	 ddz6qJRq55DIORLU04jpvVfMXXriuNoenrx5IeXMeKEU/yKSJFIiTAsupZacnqtBVz8DW
-	 D2hwVjFkTER79DHGcO7WoUxvP+RVMo+iMrsv0VOvuM2zYNAhxiLSFORt6c//fxSFXT92i
-	 9mGy1LsVZOicuD5gvMG4X1iu5wOFHwMkvuIKVsvKNC0/Gqsa8ZYVQq0MQQ2tLfYFpNPuU
-	 0rAkyy0RsiTmPmjU18Mz73ujAtlvDhaJpte1NvOkIyAovokumCCbSURDOKLh2qZSHlg==
+	t=1797471674;
+	b=VG/FF87h8hZDLpgjJGY+SqVe2/P9ia4b+z1ZTCIADOt5M74ch/+6BoORjO9/DzRN+Lit
+	 AtJ9KKmsZTFNj3pSkC4DNipB/z1TKR7qR1642L2cjElZY4Tc76J/wfwAOyvXMW+ukazjs
+	 nO7F31e6M3NwHQx0aiUzx21sdY+vtrLaS7Bqz1AQ+8gCHmGFgvxOMQRN2CbMsbflBlhtd
+	 MfBgw6w2+BJCouZiNOD/jEY18HnDt79E9ECblIXOCy9WFcMPPJTq0Lhj+OSpr4aOi9Rr4
+	 BtXD1iDAJKDRzI+70+5jxvzGv2mwqLe+oqRJ9TquQ2uw2+CenW+EE3311HLgK+P8ZQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797471593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797471674;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=oeiIb8LZfAHPmjk9M1eLOODUDgrj+2Hx1kTlafh0vfo=;
-	b=JqwGP9NayBRSAqniap0A1x1eF2eQdLi6hUcBqAGgu8c8BiHgGt89m/JKg2T5YrlRrYS6
-	 ArcsuxQwpZHZeZqoDj5aX0KG7c07jT7GzAC0qpwngaK6rWsDmiViGCDNPmL0gkw71YPDR
-	 WdjmZWa8DbCixvur9YV5KESjhV85PcbI+2v3evKnh6ksPI7A+rJTPtkqDV9cx5Hm+Vo1P
-	 uoa6VK3wMUgZLoJfipP7z7vBoJA6b/outJSirwEsL1C4xMhlJzY8ZMzergJyvnNEi1w4z
-	 61sSvV5MyqBEl7C2VbKk/15gLlVuhfBGKgMyWH9qYkIPgxX6ZurMJ7mkzE55xlJ2hEg==
+	bh=bhJisXkYurWGn6ntuylHL6bDYzek3oxruFDZ733Q7j4=;
+	b=KxHwNSKkk6W1sLblm0744q7ZmYv23jci3c7laiZRFSaTjxAtOWHIAbL6cYF3QQtkllQn
+	 RZFppKe7bV5vCf/A2/ZiqlAThfgXD+5f3WiG6qUPO5Gtt5763W3x2LZnpWnsraDBCSwx9
+	 wiTn8YteV6wR6Wrei/pgieIDF4ikB+2xikct09643A57tthuKv58WZbOYUp5pJpYUWznQ
+	 3GzWWAkETaGU2PNXA4J9jHWTjRGHplyCD2Mam+VpL2Qmrrt0EdohIcUGfK9mIDWlBQ/8a
+	 4Y6VJCWopyiEoyHr8islzkLS+19Jxz2TbJvPW/BVloHmm1mVN1LdN0U70IXcGiWNBRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CoGEA2pe;
-	arc=none smtp.remote-ip=209.85.219.69
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=I5Zl3E88;
+	arc=none smtp.remote-ip=209.85.222.199
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39C98606A320
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 01:39:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39C98606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A3F0606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 01:41:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A3F0606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CoGEA2pe
-Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-921dd972129so2770676d6.3
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 17:39:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=I5Zl3E88
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f33438950so62979285a.1
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 17:41:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797471592; x=1798076392; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797471673; x=1798076473; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=oeiIb8LZfAHPmjk9M1eLOODUDgrj+2Hx1kTlafh0vfo=;
-        b=CoGEA2peOoZd0lTlYRlFF9/OTnaEyNbBm4zvQ5ZsxNOmWlktneGKRQURwsWTSWQOX/
-         /1LJUwkKtYJao5EsJxdzcECqqDGsm0Aqd8gaM4hf59f96NpoLVlX/yRkFKCVi61tlwy9
-         huUAuq1MsLRfTYicxx7cDhQd/XB86vr36pdmMlLxurAw/Ww2YfcBvoVVuYbOHfORi17t
-         3g4x6mv3MZ+vaV7K5YJ2XYghjYoRr6wcLAydZfQaqX411AkybJTClwPaeeBOyohf0JM2
-         kyd49ARUEWufhJnihv1HsxSAjxagw3K7srRkKVavuni4Yp9jJ7RK3mttYg5t7cp0Tbr+
-         wE6A==
+        bh=bhJisXkYurWGn6ntuylHL6bDYzek3oxruFDZ733Q7j4=;
+        b=I5Zl3E88XVdH7yoZGPA7F/5TRZk77Vv+0+cVK79fU78KLRqPwsQAmot+FxYmzZD7og
+         bbrtIrfLlrIHmc+O1jQobWsaMxhRo5knpbSTvO+ABsW1Zpg0+TiWSVb1YlrpTTcg3MGH
+         F+6+Fdo3a5eTcpuNOHOJJvILou5NJNhZK6Atq6yOSuR7+J+keOn1cISgvg9C2DA6kOsA
+         C3dJO/gggBBD0p+be7vogsditMFSAxBh+kXNNbIYqeStXQQfg1WhkLFz6o4ZTD33bcHN
+         IIQNIWQZtffk4oNVLbRr3M2iooD4rNcIE3VC5ElbVSjZLsYaRI7WPN6Daiyrd8ZB/Eub
+         mZfA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797471592; x=1798076392;
+        d=1e100.net; s=20260707; t=1797471673; x=1798076473;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oeiIb8LZfAHPmjk9M1eLOODUDgrj+2Hx1kTlafh0vfo=;
-        b=VhJXRirHXl/+X9LnWpfc6mralPnpaWDqx8H6PtmBAh3m7h5UExYeJ4d9CZgsHV6zUF
-         2EVu+5Ws9C1YVqhZZVZdbOWU3pVyDQmu5+FITKgrF8MZVVJBEC9FQLc4wN1X89wEZ6rT
-         guipL2JZXr01m30+hs0YltBSFb669x1pTi0tvw0grc5hPH08drXT/7bwHkv8Pcxnywzj
-         NU5NuQ/g6NI9cf+JfRimOW15xJTd80StehqT0pc9qqETmv+XLNgKTsmP7fmCfWkkFi45
-         rQB/XaI2Oh607CFkERHX5ERxBfaCPGQXABjf2YwZaoGSvpYaSyWoG+Pi65PFpQYnpUra
-         yBug==
-X-Forwarded-Encrypted: i=1; AL+hErHtB13OiwShd9krgv4VyNqXmtr6HiBVx08JeCtPL3ImSI/yibyB+EkCyfOY5YKRO2vg1JMo/Wg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4B/NxRsynQmLmVQqwTkdMCwjONIc2769YwOXSg3emPZik4vGs
-	s7yAbC9pmkJsVku1g39lPGuqtVNX21gm3mQHaiwBgFrZX9rB/LaN2aoqP/XY0yhs45QUmwxP8S3
-	OJWC20p5FiA==
-X-Received: from qknoq16.prod.google.com ([2002:a05:620a:6110:b0:94c:6592:233f])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:a99a:20b0:94e:31fc:28d9
- with SMTP id af79cd13be357-94f125d1f70mr25045585a.53.1797471591951; Wed, 16
- Dec 2026 17:39:51 -0800 (PST)
-Date: Wed, 16 Dec 2026 20:39:48 -0500
-In-Reply-To: <CAMr8NgqzxwjCOwhphuW9D=4mn38oeYB6jmdLL-x=DaVuseuvCQ@mail.gmail.com>
+        bh=bhJisXkYurWGn6ntuylHL6bDYzek3oxruFDZ733Q7j4=;
+        b=zO0nrsv9JMLk5hpQxJDT5dr/b/J5jWllZnerMb/iKRzQ5JABo9NFOhQkvbQXqALCHG
+         GnY/4oZqzM6UJBURCPbcdszXOrU92+h2rBamy92YGiNagtcIv3jnbvrTONq7bp8I2L0o
+         4p1l7kf1O/eRiA8dhIMjEBXz/myeHUcEgwvINvLiRbJeUAUdlHqMH07YJfEe/PnDS4NY
+         +x7IK58680RRTxUaMOKJUa08S+yqyZwD9L9asGPc3gQPXwBkZdCJ6Ei0M38oZhJ+cZ5R
+         /DmTuW1WCGNUbhl9n0xlQ4yJ0qll+FvbGRthRQoFJpEDzdSMdeYdqih9vQGEf8Sp7yJJ
+         YZ1Q==
+X-Forwarded-Encrypted: i=1; AL+hErED9Amt7HFeZmYaAHH+TLvmklJZKtQhxn/Vkke9mfGMAKR95pnqdvKy49pPOwXPhuBf12gNv6Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBMENjUz14alM+lzpbBS8/6rr7uvxJxKHp0An/+WfG+r+WDng6
+	Tx99o7Oz8vwc/QRfWpKIC1vd9QsXDeoTTV9ILMuDNcHIOsIkGV3Tp+Ig30+h7lYXpTZAZGZWp6h
+	lOCq6GpIAuA==
+X-Received: from qknwg5.prod.google.com ([2002:a05:620a:5685:b0:94a:d154:4a1c])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:a218:b0:93f:1dbf:6cfc
+ with SMTP id af79cd13be357-94f1162182cmr27830485a.36.1797471672979; Wed, 16
+ Dec 2026 17:41:12 -0800 (PST)
+Date: Wed, 16 Dec 2026 20:41:12 -0500
+In-Reply-To: <20261211154449.32216-1-ansuelsmth@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,38 +79,38 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <CAMr8NgqzxwjCOwhphuW9D=4mn38oeYB6jmdLL-x=DaVuseuvCQ@mail.gmail.com>
+References: <20261211154449.32216-1-ansuelsmth@gmail.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217013948.627421-1-willemb@google.com>
-Subject: Re: [PATCH net v2] net/sched: em_meta: reject out-of-range INT shift values
+Message-ID: <20261217014112.628563-1-willemb@google.com>
+Subject: Re: [PATCH net] net: phylink: do not request link replay when stopped
 From: Willem de Bruijn <willemb@google.com>
-To: azaalijani06@gmail.com
-Cc: jhs@mojatatu.com, jiri@resnulli.us, netdev@vger.kernel.org, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	horms@kernel.org, stable@vger.kernel.org, 
-	syzbot+7721fa414292e0f5af61@syzkaller.appspotmail.com
+To: Christian Marangi <ansuelsmth@gmail.com>
+Cc: Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew@lunn.ch>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>, Vladimir Oltean <vladimir.oltean@nxp.com>, 
+	netdev@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-On Sun, 13 Dec 2026 09:23:38 -0600, azaalijani06@gmail.com wrote:
-> The meta ematch stores the shift values from the userspace-supplied
-> header without any validation. When a packet is classified,
-> meta_int_apply_extras() shifts an unsigned long by that value, so a
-> shift of 64 or more is undefined behaviour and triggers a UBSAN
-> shift-out-of-bounds splat.
+On Fri, 11 Dec 2026 16:44:39 +0100, Christian Marangi wrote:
+> phylink_replay_link_end() unconditionally sets force_major_config,
+> even when the phylink instance is stopped.
 >
-> Reject such configurations in em_meta_change(): if either value is
-> of INT type and its shift is >= BITS_PER_LONG, fail with -EINVAL so
-> the invalid filter is never created. Reproduced with the syzbot C
-> reproducer: UBSAN splat before this change, clean run after.
+> Since PHYLINK_DISABLE_STOPPED prevents resolve from being scheduled,
+> the flag may remain set and be consumed by a subsequent resolve
+> worker while phylink is still stopped, resulting in an unexpected
+> major configuration.
 >
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Reported-by: syzbot+7721fa414292e0f5af61@syzkaller.appspotmail.com
-> Cc: stable@vger.kernel.org
-> Signed-off-by: yealux <azaalijani06@gmail.com>
+> Do not request a forced major configuration when phylink is stopped.
+> The initial configuration will be performed by phylink_start() when
+> the instance is started again.
+>
+> Fixes: 96969b132bf1 ("net: phylink: introduce helpers for replaying link callbacks")
+> Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
 
 This patch does not apply cleanly to the current net tree. As a result,
 the NIPA checks could not run. Please rebase onto the latest net and
-resend as v3.
+resend as v2.
 
 -- 
 pw-bot: cr
