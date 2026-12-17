@@ -1,54 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506463;
-	b=kc0QOxAMIrRhj78gJzEC/vnLDFLW5VuleyNxHZVz5mOTR+RyYPU0ls4737N2WzDz05rX
-	 dTwNbEhiVzaOaf1bDEDJeyOfW01blkE990Xi/1HbR2aFTLGpeI111iT9bbkMQfDdciazs
-	 cBPi/fMYC0O7ViFyx66mjr0b5tUgJz0DdPXXu/H+nEX9LzPuSNj0oebeLyXF8K84PxttJ
-	 KOKzvV3JpqYl54ZAvFzM8AOh0ZarL8TgN5Cy8HD74DFY4f5ApO+XsK1omk+GcyauiliKb
-	 fE40myxaGVd6s+rN13gxDAXGpw3g+JJFak+fSR49Kd6uQzSldZjTORp3k1f+VZSEckg==
+	t=1797506517;
+	b=q/ovEdpK6E7gl7eoPwG36uZ/wv19cMOPmk+zXX/xM53h4PBLTBEnpANtnZb3e+KS+TRV
+	 CJcIPmA08aigyrRNK3c7I5cW7hR538xxD+WkrqPg6UdUy8OCfDOWuxoSXBoON/AeFj6+A
+	 atswv6MuNknRzPXUepEwIcQjrSJxOmaX8mO3e7ztz8bXhy2vh1c/OY4834CLTwQzJjmhM
+	 nyzvZ6/NWEOVnagxVXfIXdXj8owTw/r5gxZL9vo5kXmlJ/Ezfp5jQoLzZRssB6RCmYCnX
+	 U1WVb8b8ALbaq+ZKx8MF9XXSacRExunRTyBMZor09XdN49lthTQRoVJScSTRz1acIpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506517;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rHsanKHd/ISgHig8pB5Rb3ANIPiIBkUaEHyRkWOAxNg=;
-	b=hIyqRhoVAc8lKNG9VCTK6L5w9xsGV23kckeHKoa8vQHuSjWcX9x8BkSWEoUk4Wo2qE6k
-	 9aGJ1Ea+OEk7oRuIFg1raJ/NjkFwsxZ9h7HlDxX8P/ffhg3D7sc/veNG8uWPdVqo5hpYI
-	 ywkcx/REyqWYTI4oahLcbptfWY+vg7TtOH70WwVM6AtXbnElN/rUq74JwRBRilzJIMauN
-	 YNceHDiBAg/eU3DUSSgeyUy1ktjv719h6OV1KjzFsEhrsZjYB2N7rrCduQ5ejxTuGAUOD
-	 O1MeysvGy3GDcrt59NvVuO5PpVdupsSi6YFqZ8raCcSNjOD9LeMit+A1XZDrkQ0UKdQ==
+	bh=euiafQd9RAX3W6b+aXUnculPU6RckuC21+b0q+ghW6E=;
+	b=mQowVo3fT+UIb2zqDMKqqSDKyB84VdrDjcjPf9++0NB8sD4faFYW5UvO/PkOVkoO4eVQ
+	 RYT5qPprK2W09Zrcc35KO2AHBcTNI08kr9px9B6ccCpgJzVmOTSt+w+ZV4j7MhxCWtKtE
+	 HospS7yymno9gj6I7x9/+2IDgWtLteX9qL85nEv2URf8craSDcdxJCaKnHkp2x/k1dkoJ
+	 sj9yxvOicA3/xS9O/WjbwN5MBKx5AHh20s56k2K0naZtn8/2AT0Gxv1OaJ3iqVAdPVdp+
+	 qAUO/Pk6drjjkB3j5HPQAMrtCe29+2iJS1Y5VocIG2jEvaaUg5DmbejD2nrZBQhi4CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtFc4z5E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bMItN09i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 367A4606A32C
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 11:21:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06B4C606A331;
+	Thu, 17 Dec 2026 11:21:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtFc4z5E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04B191F00936;
-	Thu, 17 Dec 2026 11:21:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bMItN09i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D40E51F00936;
+	Thu, 17 Dec 2026 11:21:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797506462;
-	bh=rHsanKHd/ISgHig8pB5Rb3ANIPiIBkUaEHyRkWOAxNg=;
+	s=k20260515; t=1797506516;
+	bh=euiafQd9RAX3W6b+aXUnculPU6RckuC21+b0q+ghW6E=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CtFc4z5EbTk8hVUWFH+GA/7iiR/I4h7tHjL7/bWdO5vNSy4n5warwpxrsLx0kZp7G
-	 BWrjoyTesR9+YyIWJZ/mxFuAstdcSFHT5crrEYF2FelNlkykyEZriLBRxxA/yeDqVK
-	 HX1bpYahAfXuvvfEijxNw/wIMkQvfMPvWiWO8yJ6nmxo9Bu03xeKtnjjNyBrJ2ChBf
-	 dbxU97IV+eLw439RWNFasrGvgDSel6keizrqJikPRYY452akPJ99bGyNpnSJiY+7Ru
-	 6ATjbXS9vzRnUQBMrH0JkaF4szPvp2T7nWMUV6HJhBgll4N75Hxugy07M3ITTD4+DU
-	 ur00McB7hczMQ==
-Date: Thu, 17 Dec 2026 11:20:58 +0000
+	b=bMItN09iYHA5ixynG6q1e8vG7BlHOS02ZR/9D0SxeSV1MHvo/W9LM7P7gvtTIzp6x
+	 Jbeb6VAhWq1vPOeRDJ6TQ+NNFe1fN0sjvb3H3VF6p5Lz/1OMUh3Q/+0HtkWPdcWtMq
+	 CggDInQ0WnvdRF3pvnkNUuK1w6NCmhNm8iCkditLl9ZuBV4EnP3aQ2U3Y/s6zUMw4M
+	 tUd026pTRE3A3PiOYxevMnH+2Qy1nAPYZeJhjxA2gU/dkecc+iFXfRoR0rJLB5Wtpt
+	 KVFg2wFSZ9TQIiKrDI78TGvMsEo5uw8K393c4XrOqJZsgIK/lFFFzXusp5wT1vJFmv
+	 D8PkJGQFLKxfg==
+Date: Thu, 17 Dec 2026 11:21:51 +0000
 From: Simon Horman <horms@kernel.org>
-To: Anant Garg <anantxgarg@gmail.com>
-Cc: netdev@vger.kernel.org, john.fastabend@gmail.com, kuba@kernel.org,
-	sd@queasysnail.net, davem@davemloft.net, edumazet@kernel.org,
-	pabeni@redhat.com, willemb@google.com, jiayuan.chen@linux.dev
-Subject: Re: [PATCH net v3 0/3] net/tls: fix offload teardown on device
- shutdown
-Message-ID: <20261217112058.GO192805@horms.kernel.org>
-References: <20261210122938.75109-1-anantxgarg@gmail.com>
+To: Tianyi Gao <tianyi@cloudflare.com>
+Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>, bpf@vger.kernel.org,
+	Naman Gulati <namangulati@google.com>, kernel-team@cloudflare.com,
+	tianyi.gao@linux.dev, Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH net] veth: wait for in-flight XDP before unregistering
+ rxq with GRO on
+Message-ID: <20261217112151.GP192805@horms.kernel.org>
+References: <20261210185239.38424-1-tianyi@cloudflare.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,28 +68,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210122938.75109-1-anantxgarg@gmail.com>
+In-Reply-To: <20261210185239.38424-1-tianyi@cloudflare.com>
 
-On Thu, Dec 10, 2026 at 05:59:35PM +0530, Anant Garg wrote:
-> Thanks, Jiayuan. Patch 1 moves the fallback store into the locked
-> loop. Patch 2 separates the TX and RX modes from the socket options
-> and pairs RX mode publication with the lockless reader.
+On Thu, Dec 10, 2026 at 06:52:39PM +0000, Tianyi Gao wrote:
+> veth_disable_xdp() clears rq->xdp_prog and then calls
+> xdp_rxq_info_unreg(), which sets rxq->dev to NULL. RCU requires a grace
+> period between the two steps. A NAPI poll may have loaded the old
+> program before it was cleared, and the program still uses rxq->dev. With
+> GRO off or the device down, veth_napi_del() calls synchronize_net() in
+> between.
 > 
-> In QEMU/KVM with KASAN and lockdep, 8/8 netdevsim offload tests and
-> 965/965 software TLS tests passed. Built with W=1, including net/tls
-> with CONFIG_TLS_DEVICE disabled. The shutdown ordering was checked
-> by source inspection.
+> But when GRO is on and the device is up, veth_disable_xdp() skips
+> veth_napi_del(), so nothing waits for a grace period. Then a program
+> that reads ctx->ingress_ifindex, or calls a helper that uses rxq->dev
+> such as bpf_fib_lookup(), dereferences a NULL pointer.
 > 
-> The v3 revision was LLM-assisted.
+> Call synchronize_net() in that case too.
 > 
-> v2: https://lore.kernel.org/netdev/20261208173113.144471-1-anantxgarg@gmail.com/
+> Fixes: d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/sashiko-outbox-206173@kernel.org/
+> Link: https://lore.kernel.org/all/20260917185814.0f944e78@kernel.org/
+> Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
+> ---
+> Sashiko reported this in [1], Jakub pointed out the same race in [2],
+> and I also mentioned it in [3].
 > 
-> Anant Garg (3):
->   net/tls: update the TX fallback under tls_device_lock
->   net/tls: publish offload state inside device_offload_lock
->   net/tls: don't use the TX software fallback for RX-only sockets
-
-For the series:
+> I reproduced the race with pktgen flooding one end of a veth pair while
+> an XDP program was attached and detached on the other end 3000 times.
+> The program reads rxq->dev through bpf_cast_to_kern_ctx() and counts the
+> NULLs. It saw rxq->dev == NULL in 83 of 23.8 million runs without this
+> patch, and in none of 12.5 million runs with it. Tested on net at
+> 08d0d57c8b4e in an arm64 VM.
+> 
+> On net at d7f2d9b6c7d0, which has the same veth.c, and on 6.12 and 6.18,
+> a program that reads ctx->ingress_ifindex crashes the kernel with a NULL
+> pointer dereference. With this patch, the same test runs without a
+> crash.
+> 
+> There is no selftest, as hitting the race needs a packet flood.
+> 
+> Naman Gulati's pending patch [4] changes the same veth_gro_requested()
+> check. The two patches apply in either order with git am -3. With [4]
+> alone, the test above still saw rxq->dev == NULL in 406 of 10.8 million
+> runs.
+> 
+> In net-next, commit 774a5a756d20 ("veth: refactor NAPI enable paths")
+> removed the last argument of the veth_disable_xdp_range() call after
+> that check, so this patch does not apply there as is. git am -3 and the
+> merge of net into net-next resolve it.
+> 
+> [1] https://lore.kernel.org/all/sashiko-outbox-206173@kernel.org/
+> [2] https://lore.kernel.org/all/20260917185814.0f944e78@kernel.org/
+> [3] https://lore.kernel.org/all/20261105143356.17062-1-tianyi@cloudflare.com/
+> [4] https://lore.kernel.org/all/20261210010619.2951903-1-namangulati@google.com/
 
 Reviewed-by: Simon Horman <horms@kernel.org>
 
