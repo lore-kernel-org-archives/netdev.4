@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.59
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.36
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797496539;
-	b=Hh/UPvXyKv5enJ09LWBTr3YM2MBtU+Ggk/NogqERAZEsxDMLBoW4B8f45GsCA6DGRKzL
-	 g6BZ1WpX0YhRTXzL1392Dw4rwsvrRoMqe7Hr8rygyjuydzagTkuP1naXCC1Sy6hMV93g0
-	 ycBWGxtDNkJk5jbm9fsJaq3Aep+TWuSje+Uck/qaAMQXLVs4393MqP6trhbqSeZZe54d2
-	 wcV/zBU6Ut44cldZKJ5AwT6f334Ny5t7OMDkJt1Ju7BoU3uoeKMWW8G10wLaKmxgRfGcf
-	 ZtwgGbHE7Jo5kPyxkpKS83jl8UBn0xsrsPiUn2SG/sCqHzb5j4y4uE+LMbExEbNrz6A==
+	t=1797496604;
+	b=fctCAP9ko+To7UWQ83qGbJzmh9Kkkis0p7EpLuKokPPK5U4v2FTJ/JGHI4gkOYHNWT3M
+	 z3bEBggrOg6tiplSn75BIg7thuyJK5/ar0n0YH2Kjt/BhxZeLLRyM0BsslrnvDX9PqmzQ
+	 AqpSan2ySaVbVrTc6YpbzhZTmphuw2175aYmZa3EbU5H2YIArCw8AmFTmfyYXW43+lOs+
+	 C1FysTzBby4FjW8GVEvsnKYzpzxkx47guNfsyaCLtEP/EyYQnyIg0SBnZRadOo1EbJ1hI
+	 Rg6J6O6hsTVDKFa9Zdv6iCrbqsKC3MJ3kBZLYw+21YQlyFzRt1//73Tg2/GM9orrDTg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496539;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496604;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=0pkpbgbbnxtVaDdW7UrUVMyW58YLFpt9CNuOoZt4mB0=;
-	b=s9qik4s5+S8WKdn/C7WHS4uEBDh2noGeZhLjEMYIv4tinBwm/CvDJP7553LCjAppoW66
-	 q+XAE7wbYXWiFgycT2pBZKEZxon5fwXMzKygezh9nmJIObUlymxArfJPIx+hwb/xKwiR1
-	 pjxRuQUvmaTlloHwN9uQVmBtny4x4VI8Y7hHgyMWpxVWTjSHsE2lfY8PLMk9wsXuCDQwx
-	 bnLAraU3KpAXMaoXJPEsztivX/3yYmx/z65GkQXb5Hs8+/lIvm04act51/b/YsvSoM8lR
-	 5qi4y7Jte7NdVtsehWW0ZHkfFJB+1DCab1zY7Y7v0kwlFHRA+rgB+SrgZVcmn5BIpQg==
+	bh=XIc4NTu1QryJdNKabuQJwPN7DQT2pLc+ZgnqXuGPtGQ=;
+	b=KiVJ1f3I2Bq/iUwlj97/nMF+lZ0S+lLJ1O3/9pIr9/Bl7lUs8XrsU6R6qLLmqWaeVRLl
+	 OBClw3ybAMVfkADtSMAnjTcsNrWBJNGhppTkmNgG6jdoCaaFWOEKpqX2dg+6xbU6a9RjO
+	 S+2w97uPqEEoLNgu5i8HnSLFaRcoMK8CsrMydgdc0dKbkTUMet0hVEpmOrxYRZowa8k2H
+	 VhWckfazOSzTyBaro/H3mWzKEGf/QKbl1ctDxQkaenOuBWUnKOuJ+3p8NPMrQJMtFbUAF
+	 JDV10mjDGrZIv26vYMNffw/7Dxcu060YG4JOdyzVF/IYAtBNYdbnRP5YpN2gbfTQ8mw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=N9guBRFH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.59
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010059.outbound.protection.outlook.com [52.101.85.59])
+	dmarc=none header.from=est.tech;
+	spf=pass smtp.mailfrom=est.tech;
+	dkim=pass header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=wwPU4Zei;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.36
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010036.outbound.protection.outlook.com [52.101.84.36])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAD52606A696;
-	Thu, 17 Dec 2026 08:35:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAD52606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 886FA606A693
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 08:36:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 886FA606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=est.tech
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=est.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=N9guBRFH
+	dkim=pass (2048-bit key, unprotected) header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=wwPU4Zei
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Xf6I/5+9F1vMtn8PRQnZWiD8SSV6neXlGOcM868hp2eRMJgwiPkGnMbhcrfUaibYqhihQHGtoqQ01fljrfvIMJTRNoj9vSXe0c7o+b1zzkH2WX5PzxxAIO+0djKbwrTBTKaOTvFqbl+G/37TzW34HKN8f/r7HbootiQ86XYGlvsCtAqHEiePKVrl6rLBop/ykJiH0tkhh3er7LBSQyHrWRE9JnbyYIDYdYqHL4Pgexjhh6CEyZUWDbLpGSCGyM/FzKUR+LAxAzdqYdKBG3G0UNF+MJ0rlV3Yalss8SX44izShJGHgAvZva3JH+FG4JTnRCMI8Itk+0xBO63E/hK+Lw==
+ b=OSY2tKjrrxcGPsLtDhqNIVQQgN2qXEZt8zBuqiWjkIT13c2waBd/KzAvpvnebO/vYzvSiU/SqW8jUaZjZBsutjNEC97ikzMhNUjuK72VB5TiCadhtuJs1TpJzB48ZW5HnjL5HxPY7jofz/aVsxm7gCC3xxjy4rK7cp90ZX466XO+VkKOGN+4Zsljf0K88Pu6vUkcqNrcJbhWNOJ3ArUxMdnlzbLgQYxm0OPBMFMyGmneYj6ncEHN39aq84nUTDiiTAX7FxZUWcVmTrKsbCcZcWVYzMqWfZyuIl3rpBkYnWBbmmGqmJSP5KPzEI83P9rqQAoigXInMU78jr4dDZuZ8w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0pkpbgbbnxtVaDdW7UrUVMyW58YLFpt9CNuOoZt4mB0=;
- b=yRz+vOHgoCgOJ7T+TxrCHN17iigouJY+gu/1EUJZhgzLuQnJ3g7w/Ua8CNOqUkT12YcrgwkvK6Z5sgq5AEblvsOoQbH8E2aKNGZtylyqbwugmaq57iYlq0qqY0SJTnoAqzcG/COOMLsG8UpiGi/RVjFNW4akHV0JmxniSzKg7/Cey48Zdv6s61lVqyYRbG6BrZRnbg6Favv84h3ccGW3C3pCa3JEsoEDytiBe2aLE6gQNLbHc7KK16YaNKrsE+sQ+MGycvXTSMsPzxuC9QiqH62iPPANvPhnttd1ENMZYESmkZOrjaPQQs3F9vUkLNNwaOPNa/59KSJNeyFNWR4SnA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
+ bh=XIc4NTu1QryJdNKabuQJwPN7DQT2pLc+ZgnqXuGPtGQ=;
+ b=oBiUrVA86Z2OLMhUo1fsvzv0u+t1XvbeL3vcpC/5kgZNqrqMhDu/JtjhskjM4v964h5yhq6fHfdzlbahHe2vNpf8wYxkVIPL1OzcSZIEjFQW8hfZ9mij4HodFWDHYvlTpHUJjaSDyzD474iR3XQTIevbWgGGFAyYIIZ9R4sDQSu7dUwU1/oSKABrEDF0tzz0n1b1FKaf2buEiCkqCddWJLLmWGrkN2CTYiAHMx4eWLszGcBwFsM5C4thnfeouawzPmd6EfOyyKFYMI51sLbpXpvnNuiPXiEcael5Q4htIaNyeD3zdTH1LnuZVAhjIqXNXLLXuEcVSFOuR/vDJ4O2Aw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
+ dkim=pass header.d=est.tech; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0pkpbgbbnxtVaDdW7UrUVMyW58YLFpt9CNuOoZt4mB0=;
- b=N9guBRFHH359srlHwaTmDfCfY4rtH0Nben0Tt8BVyMayvtscoa6qzqL/IHxb9eS4kSeU7Mdy+XENglDFPzK6XMtMJquWz4giAYtu0awoJ+gI/T+3aFoS4fHDsttmdZt2hXG1UJ1lYTmr62wJu4BEn4XYG8QuxT67YkUDrDNFdimTovkut0devM4jKTvt8eabCFBrz+cgtgasvTZa1R0Os8hyHtkA/k2+sw7PaVcNRvNLcLru/277oCydW5hw6LkjoVfspngQSZR5WvG6KDzOhsKUv5SPdy2FVUao16aNPRn8aI43PH+kV3Haa4ycOoel1wXl5ZjUsEA4m4vBnajIYA==
-Received: from SJ0PR03CA0137.namprd03.prod.outlook.com (2603:10b6:a03:33c::22)
- by PH0PR12MB5632.namprd12.prod.outlook.com (2603:10b6:510:14c::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
- 2026 08:35:34 +0000
-Received: from SJ1PEPF000037A4.namprd04.prod.outlook.com
- (2603:10b6:a03:33c:cafe::33) by SJ0PR03CA0137.outlook.office365.com
- (2603:10b6:a03:33c::22) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.10 via Frontend Transport; Thu,
- 17 Dec 2026 08:35:34 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- SJ1PEPF000037A4.mail.protection.outlook.com (10.167.244.136) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 08:35:34 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 00:35:21 -0800
-Received: from [10.221.229.87] (10.126.230.37) by rnnvmail201.nvidia.com
- (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 00:35:16 -0800
-Message-ID: <73a05023-9043-481c-84c1-b45e2a394149@nvidia.com>
-Date: Thu, 17 Dec 2026 10:35:14 +0200
+ bh=XIc4NTu1QryJdNKabuQJwPN7DQT2pLc+ZgnqXuGPtGQ=;
+ b=wwPU4ZeigY7SwsuVqEhVlszHppDfnsywDi7tx3gLaYRoSH2Vm9PfdANBR84l/dU/FAKD4FRQg2DqVc8vI3lzRcPGgEWa7I0yFx7pYfLe1Yfl6oi+z1a6qZnX+g9rIK02sKqpLCrMszsyonYvVJEPk6IPmZi0E4VX5pVpsSavkbMtYirNoUIVekIJFFrU1f+zgY06sDKvS+hygwvh+u+fy2sVAcdgKiIEmbr16MbLMF7V6BS/2PovR1jW6rp2i0x9sXftwGkKmDv14hHa2jJ+ziNW93rzM1+W5kgvpFsetI7gOr873RtYcwv++7+WlriFoRM692Fl+bYg629V4+J/rQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=est.tech;
+Received: from DU0P189MB2369.EURP189.PROD.OUTLOOK.COM (2603:10a6:10:472::8) by
+ VI2P189MB3564.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Thu, 17 Dec 2026
+ 08:36:36 +0000
+Received: from DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
+ ([fe80::9135:8fe0:943e:9ec2]) by DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
+ ([fe80::9135:8fe0:943e:9ec2%6]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 08:36:36 +0000
+From: Tung Nguyen <tung.quang.nguyen@est.tech>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	kuba@kernel.org,
+	edumazet@kernel.org,
+	pabeni@redhat.com,
+	jmaloy@redhat.com,
+	horms@kernel.org,
+	tipc-discussion@lists.sourceforge.net,
+	willemb@google.com,
+	Tung Nguyen <tung.quang.nguyen@est.tech>
+Subject: [PATCH net-next] tipc: require global CAP_NET_ADMIN for netlink configuration
+Date: Thu, 17 Dec 2026 15:35:43 +0700
+Message-ID: <20261217083628.193036-1-tung.quang.nguyen@est.tech>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI3PR01CA0003.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:296::18) To DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:10:472::8)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,190 +99,233 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 3/4] net/mlx5: SD, derive pf_num from the SD
- devcom index
-To: <netdev-bot+sashiko@kernel.org>, <tariqt@nvidia.com>
-CC: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
-	<kuba@kernel.org>, <netdev@vger.kernel.org>, <pabeni@redhat.com>,
-	<willemb@google.com>, <agoldberger@nvidia.com>, <gal@nvidia.com>,
-	<leon@kernel.org>, <linux-rdma@vger.kernel.org>, <mbloch@nvidia.com>,
-	<saeedm@nvidia.com>
-References: <20261214185738.523873-4-tariqt@nvidia.com>
- <179744747043.3136.17636752443841345696@kernel.org>
-Content-Language: en-US
-From: Shay Drori <shayd@nvidia.com>
-In-Reply-To: <179744747043.3136.17636752443841345696@kernel.org>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
+X-MS-TrafficTypeDiagnostic: DU0P189MB2369:EE_|VI2P189MB3564:EE_
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037A4:EE_|PH0PR12MB5632:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0b4194a3-3ea7-4e53-e99c-08df5c18b7ee
+client-request-id: 519239ae-36c9-4047-be0b-0a93e7d2ceaa
+request-id: ce8c240f-033f-4579-bca2-08df5c18dc98
+X-MS-Office365-Filtering-Correlation-Id: ce8c240f-033f-4579-bca2-08df5c18dc98
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|7416014|376014|82310400026|22082099003|18002099003|10067099003|261021121427099003|261022075727099003|261026121527099003|261102123227099003|261028144727099003|261022105027099003|261026140227099003|261009223027099003|4143699003|11063799006|56012099006;
+	BCL:0;ARA:13230040|23010399003|41320700013|366016|1800799024|10070799003|5023799004|11063799006|261026140227099003|261022105027099003|261021121427099003|261026121527099003|261022075727099003|6133799003|261021123027099003|18002099003|3023799007|56012099006|261009223027099003|261102123227099003|261028144727099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	gYz7sAhjp+zBCzmDy2m/YRXpZaTZ83WUX8jPlzZWg8vXn+ioiTVosbG3FQTVWO2RBHz5S9dhoLcIFE6nh5wGER2fD5u97a0Mx77nZW91ZTvg8yQAF6FDzCHm+mpPI/1FPRYfZjwo7L0PgyjXgfhEP5KhrBl9+Ne324bQO5LMs8jl6YJd3oTIHaaS74897yEU2ql0UL1t7zM/dv654zd4zL6LaG+Qq1NnWSLvsh16OKWXN8RsA9bTK4MG3HFXwGcyre0BkswmiG5oERJDDf5RDaJf8OL+e57UN9QtPTiZ/HPI1Pla02Q6FdGbMy6OoyUCh+7uVusuwHGnOGAy51PhMJTvWS6TgxBpXGOVgKcLYG9W+Y/S4sJ3VPH3A9eO3i33DRWW5LEWMUWSxJR0xWfOR9+RdK/lQ6JV6RJHB5X04Q49UYCkSx4bZFmtithrS/KMy7AXt+PidfWGCD7GsJBaWgzkjXVbctLa2GJQHrCYLtytgweKO3fr/VKR654FzflUWMFI9EX4LaxySBi/BZQM3OUANYRm7h7fTOxiMTrL32kCh2puXxHA2BU4zYL1PzufdtUfhPbZ4bzrgF1c4BfjeKd2sO7qf7pZZqvvsLhOQQmooZdcR3v7m9x6UoKmiq+ye3nEEHxaK5XLujCTEP8uGQJ15HJ+j1yi2uBDcCDgv243bBWJOJvJmvZg/EGm2Hw9QxjBgfAu4v0ikfgsZdkSXg==
+	rX5qyQldX7cKLdcfI9uzQY6QWHg0ZOEU3qRwEa9Hc7c/46tZBtQ1GDgkXFQtiHipgDjOpne/xr0j5m016opjqAzcNTo/0vGQh2XiFSCH0GEbHjK29pvmVGcEQqQGdpPSaIrFnIDYgVqO8XxKkGrXvjnywNRXVn2TDY9hDnyZEL5koiU6zJUo8+ZzKs3CR7YrPgB2XpGtR9T6owxj9BVOPHbsz5gk+DW7DBGfruXskmYnj6PJfo6mAykyytt7G8GfBJDZwvrhvozE2wPdCnhjElJD1GCqyoeFBXX1j+2+rVN6S04w2f/p6hgmbaPF4q5KkQ0trh0Cmym/OwHE0dy0aLtxIquNv7FhzDvOvE8TBcIjlKrtIpdBpoDo+Lv43NmCEIk8vzU+EZ7JTqLXRfTffHbruGPfQkWZYrQg3QLZhr3Tp0ZZxHH0Yxhp/nha9zufCKFKFkNbwzCrw586auUAEJ/Y2/kKS83nF+TwpOt0x88IjcLwNebe43h6lkT9WlFcmD7hZJ23vsg+l0b8qoHQGN+Ke9bsf9FiETQjVGyxkpyMw0q8A6mUqqrdjVXe/hBhUcwazfmLInptbKbzNXFwXlw2x3HzI7+RdtCLN1RyHYovKve+yZrDfaMRPc4h0CQCKFNo2yRk4Ypv7ml1mdFk66FEL/NeJLN7rF4maIIqKUY=
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(7416014)(376014)(82310400026)(22082099003)(18002099003)(10067099003)(261021121427099003)(261022075727099003)(261026121527099003)(261102123227099003)(261028144727099003)(261022105027099003)(261026140227099003)(261009223027099003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(41320700013)(366016)(1800799024)(10070799003)(5023799004)(11063799006)(261026140227099003)(261022105027099003)(261021121427099003)(261026121527099003)(261022075727099003)(6133799003)(261021123027099003)(18002099003)(3023799007)(56012099006)(261009223027099003)(261102123227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	saxSJS5Acty0wCqeuiEU3BF8aXU0ErgvvEd8LWvFm1kbWxOtW/hHjCde7T8S6HWZXuPN9v6Dx3UNFSCROCAsJzpujCKdzrXUWnb+6FHsyZfZWa8PG1d037axVHA52WZDoO4QNKkWXi5iRV5+teNEW1TBZYoM0YBTQjpNY3QtSOVNDTdDbEWApSYP7b1N0qH5xk7qASbsNLoMHHLowmEVBrLAWs5tbODnudDq5pzgqKzSlQwlS2pGJAL1DlazqJn56KDDwR2Bzf9oR7hSfAQ/Q6c4sYalYQ/KCkhilOL342q6TZ0ryKJujUYQ672wg1kXyqq1+xQNjeXQYWSVK9DGDhNp+1/1nWHS49qfH5JUsy2NWS+XrC/rUp/2b0d2Qhp8yjZgPLBAY/smxl9X5KP7P4n72D9ejO6i1Cu3B4tq+7dV3BvBnrvFRId4wDgiMFb4
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 08:35:34.4475
+	=?us-ascii?Q?kwvUu/NfaoOQek2yhb3AqaW5009MNADgfZVwvLZcC/eOUe7YbegLNtojpOO5?=
+ =?us-ascii?Q?a4AIWVDURVfSaY8UKk+oQ7AzEdIDtGkYUtUaMXChLu92pn3zSsDiDkVZ46zY?=
+ =?us-ascii?Q?aJb4sLQ6vUdenlWE+C0z7DVXIkbE9UQGzDXGRNnjpO8q7wukY+UWl+1a4uPg?=
+ =?us-ascii?Q?ptlwb9xCjFIN3KNx38+jTbNEmteR/xz1ZDIGILCx9m+oFc6C6nACAJnsnA1s?=
+ =?us-ascii?Q?/opjMlD0pK8AfkpFVWJh4fqA/pb31Nk54183JufX3Al9ktfn56/d1wlrJ7sL?=
+ =?us-ascii?Q?/Zn+sN6fAIu97PJCwXJBrszMX5A4IzyKCRe+Wdl5+YvehgEsXCZZn7PlHGq/?=
+ =?us-ascii?Q?JH+zuMge87WSaV7WoSJoaGHbK4Q9eSQBzb2sgiCWevuNrDpfhhdyXr1fRClj?=
+ =?us-ascii?Q?VguTW1Kvg8q6fKvBYBXiiVp+90q3yauUaCFTOF86DmZDE4Bx/n/bzoM5hkae?=
+ =?us-ascii?Q?cMveJOCZ48D2fkCb9D1WMAGCG7dRjzVuT1P2wZaDc7lK36OG0avkZuzp9QM7?=
+ =?us-ascii?Q?qtXVLug9To0kdC74pPPkrcHKAts8nWYGm7P4+U83HmTSNuLR558ufMQ4NTaM?=
+ =?us-ascii?Q?hd+YDLryQ+Hj0Ux/a2qeJaNZRVfPf3fl3tjh4+m5ACTU7U3Twf2kGM3IuvqA?=
+ =?us-ascii?Q?5bYofKoJNTFbvoA85gXXfXRLt7WyM+Cf5F495vqFIMBt+Th8oz084tT7xfEf?=
+ =?us-ascii?Q?P2TjUa3P7EVksUcQOGIpzWA7nyYdZCzRoZfZfC7sfMC1m996eXXT+Dm/E4QV?=
+ =?us-ascii?Q?JGyd3P4gewXyXi16D8eHe2azZ/2t/thb9lqz9tWC//ChhLNIHLdQe9EyLpMY?=
+ =?us-ascii?Q?ZsDhZEMK29Juezp9sy8cLVZFPgZg+Oa40+Outam07TdwBDfeBA4Q6AaUrLvi?=
+ =?us-ascii?Q?yhIz9Indfr227yoz9Ceb47wTAE9/m7c91is4hRGin3UDQIGDuPbDpy6aXih/?=
+ =?us-ascii?Q?w7xUxVHUSuR2EHvTJz935TNHG7SdGGS86JeF+lF2bDtjBBA/+7Y7wxHA/uEq?=
+ =?us-ascii?Q?v3CBUHFAcgy80PmAewrmvG1fF7WQ3g9BN752c6MLIcclcGNN7GwB+S2KdWpq?=
+ =?us-ascii?Q?eCteUuyL4Qgs0T/EnVczUmEazPlnUfAchDhqgM7xmrmAIw9LJD9SIvMU572p?=
+ =?us-ascii?Q?uxUnOJ+DfTEAE7WtMBn46/XENGof7Q7278w3HdBPgU2G5RPGB52W2BNpyDAt?=
+ =?us-ascii?Q?zgQdR6Jvvd1o1QzhsIUUPQv02+Gw0eoZ+3sUeSxlzWgiGVinmG4fH73KXstO?=
+ =?us-ascii?Q?Qb/DrQzpvYqxzD/ADSRFABe5fKePkJkfNpzugzI8HA2n85+u7XFzLmAmYgGY?=
+ =?us-ascii?Q?KUuF9Qi0Hv1JN2muNMPpwZ4FcdQGjE7MEzuFbYfRfaucNtZq5W7Z6ihx96aB?=
+ =?us-ascii?Q?4N4lATmUB+Kf/k2YmqV7JUpyp2YZwM5nCLZ/qrlvpmibI6s21F4zzXWughY0?=
+ =?us-ascii?Q?0bSJFYmUKzqEg9WO+7TqFBk4hUBJsEGd76OvqW5JCtRkp7v9Djl1ErYqKMzg?=
+ =?us-ascii?Q?HMzR0yY54bI6A96tiAoUbrgAU8dc0Zz7IGGs4svePldxPCv33nsIZuzkhZj6?=
+ =?us-ascii?Q?ntlxHtEycHpPn8DdbEZEUJrUEiZqVJUXi1xE1GRt4jiE/sC+Jt0mTwowGAP5?=
+ =?us-ascii?Q?onauOYJyilQ5WgBNipy/pLlQz2Q8o8QTPCNxX3mLvrIA5MdXPWuVDJoZm43E?=
+ =?us-ascii?Q?3ERtxvrewWX7ZLtmK2biVToLZ5tvjfeMCCoW+Qn97yYMLG9EqZ9o9tGqKx06?=
+ =?us-ascii?Q?XmuLjDFKNn/Xtj/nbf46QkPxvqMS3/5z5g8twjqp+Yx/o9Mcutgic63AsOCv?=
+X-MS-Exchange-AntiSpam-MessageData-1: KpabBPR9zebr5H+4CPMnhFmCIzp1IZns2WE=
+X-OriginatorOrg: est.tech
+X-MS-Exchange-CrossTenant-Network-Message-Id: ce8c240f-033f-4579-bca2-08df5c18dc98
+X-MS-Exchange-CrossTenant-AuthSource: DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 08:36:36.2021
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0b4194a3-3ea7-4e53-e99c-08df5c18b7ee
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF000037A4.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB5632
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 19IjPZMiAQ/SuUF18opCOKfDn13oGjiz3k75Ql9Ab3ywr2sdfcdIZmPmuWT03M4+bpnnCApo9LpaYw5SM78w5t/3/rD+lK8pChYRSH3XIYU=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI2P189MB3564
 
+TIPC is a special-purpose transport protocol designed to operate
+within a secure, closed network interconnecting nodes in a
+cluster.
 
+Currently, TIPC allows netlink configuration commands from processes
+holding CAP_NET_ADMIN in the user namespace that owns the target
+network namespace (via GENL_UNS_ADMIN_PERM in tipc_genl_v2_ops and
+netlink_net_capable() in tipc_nl_compat_recv()).
 
-On 16/12/2026 20:57, netdev-bot+sashiko@kernel.org wrote:
-> External email: Use caution opening links or attachments
-> 
-> 
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 1
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] Strides are still mixed after the patch.
-> - [Low] The commit fixes a real bug, but it has no Fixes: tag.
-> 
-> --
-> 
-> net/mlx5: SD, derive pf_num from the SD devcom index
-> 
-> With this commit, devcom gives each component member the lowest free IDA
-> index when it registers. mlx5_sd_pf_num_get() uses that index as the SD
-> group position, so it no longer needs the SD devcom lock or a ready group.
-> SD members also move to a fixed MLX5_SD_MAX_GROUP_SZ stride, and PFs that
-> firmware reports as an SD group of size 1 (sd_single) get the same stride.
-> 
->> The strides also mix. Non-SD devices use dev_index as is. On BlueField-4
->> Socket-Direct with HIDE_SECOND_PORT, port 1 has a two-PF SD group and
->> port 2 a single PF. The SD secondary gets pf_num 0 * 2 + 1 = 1, and so
->> does the single PF. Once MPESW shares one FDB, vports of both devices
->> get identical metadata.
-> 
-> [Severity: Low]
-> 
-> This fixes duplicate vport metadata in a shared FDB, but the patch has no
-> Fixes: tag. Should it have one?
-> 
-> The mixed stride in mlx5_sd_pf_num_get() came from:
-> 
-> a1bfe9f1da83 ("net/mlx5: SD, expend vport metadata for SD secondary devices")
-> 
-> The colliding PFs first shared one MPESW FDB after:
-> 
-> de464720489c ("net/mlx5: LAG, add MPESW over SD LAG support")
-> 
-> [ ... ]
-> 
->> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c b/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c
->> index 37e2a05fac23c..76424cb767d1c 100644
->> --- a/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c
->> +++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c
->> @@ -95,21 +95,16 @@ int mlx5_sd_pf_num_get(struct mlx5_core_dev *dev)
->>   {
->>        struct mlx5_sd *sd = mlx5_get_sd(dev);
->>        int pf_num = mlx5_get_dev_index(dev);
->> -     struct mlx5_core_dev *pos;
->> -     int i;
->> +     int idx;
->>
->>        if (!sd)
->> -             return pf_num;
->> +             return dev->sd_single ? pf_num * MLX5_SD_MAX_GROUP_SZ : pf_num;
->>
->> -     mlx5_devcom_comp_assert_locked(sd->devcom);
->> -     if (!mlx5_devcom_comp_is_ready(sd->devcom))
->> -             return -ENODEV;
->> -
->> -     mlx5_sd_for_each_dev(i, mlx5_sd_get_primary(dev), pos)
->> -             if (pos == dev)
->> -                     break;
->> +     idx = mlx5_devcom_comp_get_index(sd->devcom);
->> +     if (idx < 0 || idx >= sd->group_size)
->> +             return -EINVAL;
->>
->> -     return pf_num * sd->group_size + i;
->> +     return pf_num * MLX5_SD_MAX_GROUP_SZ + idx;
-> 
-> [Severity: Medium]
-> 
-> Are the strides still mixed after this change? The MLX5_SD_MAX_GROUP_SZ
-> stride is used only for SD members and for PFs with dev->sd_single set.
-> Every other PF still gets plain mlx5_get_dev_index().
-> 
-> sd_init() sets sd_single only after the PF and eth checks, and only when
-> group_size is explicitly 1:
-> 
->      dev->sd_single = sd_group && group_size == 1;
-> 
-> So sd_single stays false in several cases:
-> 
->    - sd_init() returns early because eth is disabled
->    - sd_group == 0
->    - group_size == U8_MAX and the mpir cap is missing
->    - mlx5_query_sd() returns !sdm
->    - mlx5_sd_caps_supported() fails
-> 
-> mlx5_load() calls mlx5_lag_add_mdev() whether or not mlx5_sd_init() set
-> up SD. Such a PF can therefore still be in the same ldev as SD-strided PFs
-> and share an MPESW FDB with them.
-> 
-> Can two collisions still happen in that setup?
-> 
-> The first one is the case from the commit message. A plain PF with
-> dev_index 1 gets pf_num 1, the same as the SD secondary on dev_index 0
-> (0 * 2 + 1).
-> 
-> The second one is new with this patch. An sd_single PF with dev_index k
-> now gets 2k. A plain PF with dev_index 2k also gets 2k, for example with
-> native_port_num 3 or through the PCI_FUNC() fallback in
-> mlx5_get_dev_index(). These two did not collide before.
-> 
-> mlx5_esw_match_metadata_alloc() puts pf_num in the upper bits of the vport
-> metadata:
-> 
->      id = (pf_num << ESW_VPORT_BITS) | id;
-> 
-> Once mlx5_lag_enable_mpesw()->mlx5_mpesw_metadata_set() shares one FDB,
-> the vports of both PFs would get identical source metadata.
-> 
-> The code doesn't show whether firmware ever reports such a mixed setup
-> within one ASIC. Could one stride be used for every PF that can share an
-> FDB with an SD-strided PF, instead of special-casing sd_single?
+This allows unprivileged users to create user and network namespaces
+(e.g., via unshare -Urn) and configure TIPC bearers, links, media, node
+identity, and encryption keys. Enabling TIPC bearers attaches the TIPC
+protocol stack to underlying network devices or UDP sockets, exposing
+complex kernel discovery, reassembly, and link state machines to
+external peers and significantly expanding the attack surface
+accessible to unprivileged local users.
 
-SD is per adapter, so all its PFs get the SD stride and never share an
-FDB with a plain-stride PF.
-As for ETH being disabled, in next version sd_init no longer depends on
-ETH.
+As a security hardening measure, require CAP_NET_ADMIN in the initial
+user namespace (&init_user_ns) for all mutating TIPC netlink operations
+by:
+- Changing the permission requirement for mutating operations in
+  tipc_genl_v2_ops from GENL_UNS_ADMIN_PERM to GENL_ADMIN_PERM.
+- Adding netlink_capable() checks to mutating operations in
+  tipc_nl_compat_recv().
 
-> 
->>   }
->>
->>   struct mlx5_core_dev *
-> 
-> [ ... ]
-> 
-> --
-> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214185738.523873-1-tariqt%40nvidia.com
+Read-only netlink queries (e.g., *_GET commands) handled by
+tipc_genl_v2_ops remain unrestricted.
+
+Read-only netlink queries handled by the legacy netlink interface
+in tipc_nl_compat_recv() also remain unrestricted, except for
+TIPC_CMD_GET_REMOTE_MNG, TIPC_CMD_GET_MAX_PORTS, and
+TIPC_CMD_GET_NETID.
+
+Privileged processes with CAP_NET_ADMIN in init_user_ns can
+still configure TIPC in both the initial and non-initial network
+namespaces.
+
+Signed-off-by: Tung Nguyen <tung.quang.nguyen@est.tech>
+---
+ net/tipc/netlink.c        | 24 ++++++++++++------------
+ net/tipc/netlink_compat.c | 11 ++++++++++-
+ 2 files changed, 22 insertions(+), 13 deletions(-)
+
+diff --git a/net/tipc/netlink.c b/net/tipc/netlink.c
+index 4a861a7eb3f6..cc940a021f50 100644
+--- a/net/tipc/netlink.c
++++ b/net/tipc/netlink.c
+@@ -157,13 +157,13 @@ static const struct genl_ops tipc_genl_v2_ops[] = {
+ 	{
+ 		.cmd	= TIPC_NL_BEARER_DISABLE,
+ 		.validate = GENL_DONT_VALIDATE_STRICT | GENL_DONT_VALIDATE_DUMP,
+-		.flags	= GENL_UNS_ADMIN_PERM,
++		.flags	= GENL_ADMIN_PERM,
+ 		.doit	= tipc_nl_bearer_disable,
+ 	},
+ 	{
+ 		.cmd	= TIPC_NL_BEARER_ENABLE,
+ 		.validate = GENL_DONT_VALIDATE_STRICT | GENL_DONT_VALIDATE_DUMP,
+-		.flags	= GENL_UNS_ADMIN_PERM,
++		.flags	= GENL_ADMIN_PERM,
+ 		.doit	= tipc_nl_bearer_enable,
+ 	},
+ 	{
+@@ -175,13 +175,13 @@ static const struct genl_ops tipc_genl_v2_ops[] = {
+ 	{
+ 		.cmd	= TIPC_NL_BEARER_ADD,
+ 		.validate = GENL_DONT_VALIDATE_STRICT | GENL_DONT_VALIDATE_DUMP,
+-		.flags	= GENL_UNS_ADMIN_PERM,
++		.flags	= GENL_ADMIN_PERM,
+ 		.doit	= tipc_nl_bearer_add,
+ 	},
+ 	{
+ 		.cmd	= TIPC_NL_BEARER_SET,
+ 		.validate = GENL_DONT_VALIDATE_STRICT | GENL_DONT_VALIDATE_DUMP,
+-		.flags	= GENL_UNS_ADMIN_PERM,
++		.flags	= GENL_ADMIN_PERM,
+ 		.doit	= tipc_nl_bearer_set,
+ 	},
+ 	{
+@@ -206,13 +206,13 @@ static const struct genl_ops tipc_genl_v2_ops[] = {
+ 	{
+ 		.cmd	= TIPC_NL_LINK_SET,
+ 		.validate = GENL_DONT_VALIDATE_STRICT | GENL_DONT_VALIDATE_DUMP,
+-		.flags	= GENL_UNS_ADMIN_PERM,
++		.flags	= GENL_ADMIN_PERM,
+ 		.doit	= tipc_nl_node_set_link,
+ 	},
+ 	{
+ 		.cmd	= TIPC_NL_LINK_RESET_STATS,
+ 		.validate = GENL_DONT_VALIDATE_STRICT | GENL_DONT_VALIDATE_DUMP,
+-		.flags	= GENL_UNS_ADMIN_PERM,
++		.flags	= GENL_ADMIN_PERM,
+ 		.doit   = tipc_nl_node_reset_link_stats,
+ 	},
+ 	{
+@@ -224,7 +224,7 @@ static const struct genl_ops tipc_genl_v2_ops[] = {
+ 	{
+ 		.cmd	= TIPC_NL_MEDIA_SET,
+ 		.validate = GENL_DONT_VALIDATE_STRICT | GENL_DONT_VALIDATE_DUMP,
+-		.flags	= GENL_UNS_ADMIN_PERM,
++		.flags	= GENL_ADMIN_PERM,
+ 		.doit	= tipc_nl_media_set,
+ 	},
+ 	{
+@@ -240,7 +240,7 @@ static const struct genl_ops tipc_genl_v2_ops[] = {
+ 	{
+ 		.cmd	= TIPC_NL_NET_SET,
+ 		.validate = GENL_DONT_VALIDATE_STRICT | GENL_DONT_VALIDATE_DUMP,
+-		.flags	= GENL_UNS_ADMIN_PERM,
++		.flags	= GENL_ADMIN_PERM,
+ 		.doit	= tipc_nl_net_set,
+ 	},
+ 	{
+@@ -251,7 +251,7 @@ static const struct genl_ops tipc_genl_v2_ops[] = {
+ 	{
+ 		.cmd	= TIPC_NL_MON_SET,
+ 		.validate = GENL_DONT_VALIDATE_STRICT | GENL_DONT_VALIDATE_DUMP,
+-		.flags	= GENL_UNS_ADMIN_PERM,
++		.flags	= GENL_ADMIN_PERM,
+ 		.doit	= tipc_nl_node_set_monitor,
+ 	},
+ 	{
+@@ -269,7 +269,7 @@ static const struct genl_ops tipc_genl_v2_ops[] = {
+ 	{
+ 		.cmd	= TIPC_NL_PEER_REMOVE,
+ 		.validate = GENL_DONT_VALIDATE_STRICT | GENL_DONT_VALIDATE_DUMP,
+-		.flags	= GENL_UNS_ADMIN_PERM,
++		.flags	= GENL_ADMIN_PERM,
+ 		.doit	= tipc_nl_peer_rm,
+ 	},
+ #ifdef CONFIG_TIPC_MEDIA_UDP
+@@ -284,13 +284,13 @@ static const struct genl_ops tipc_genl_v2_ops[] = {
+ 	{
+ 		.cmd	= TIPC_NL_KEY_SET,
+ 		.validate = GENL_DONT_VALIDATE_STRICT | GENL_DONT_VALIDATE_DUMP,
+-		.flags	= GENL_UNS_ADMIN_PERM,
++		.flags	= GENL_ADMIN_PERM,
+ 		.doit	= tipc_nl_node_set_key,
+ 	},
+ 	{
+ 		.cmd	= TIPC_NL_KEY_FLUSH,
+ 		.validate = GENL_DONT_VALIDATE_STRICT | GENL_DONT_VALIDATE_DUMP,
+-		.flags	= GENL_UNS_ADMIN_PERM,
++		.flags	= GENL_ADMIN_PERM,
+ 		.doit	= tipc_nl_node_flush_key,
+ 	},
+ #endif
+diff --git a/net/tipc/netlink_compat.c b/net/tipc/netlink_compat.c
+index d9a4f94ea2d4..3a9b8e8a6408 100644
+--- a/net/tipc/netlink_compat.c
++++ b/net/tipc/netlink_compat.c
+@@ -1306,7 +1306,16 @@ static int tipc_nl_compat_recv(struct sk_buff *skb, struct genl_info *info)
+ 	msg.net = genl_info_net(info);
+ 	msg.dst_sk = skb->sk;
+ 
+-	if ((msg.cmd & 0xC000) && (!netlink_net_capable(skb, CAP_NET_ADMIN))) {
++	/* Keep the historic network-namespace-scoped check for the three
++	 * protected read-only commands; all other protected/private commands
++	 * now require CAP_NET_ADMIN in the initial user namespace.
++	 */
++	if ((msg.cmd & 0xC000) &&
++	    ((msg.cmd == TIPC_CMD_GET_REMOTE_MNG ||
++	      msg.cmd == TIPC_CMD_GET_MAX_PORTS ||
++	      msg.cmd == TIPC_CMD_GET_NETID) ?
++	     !netlink_net_capable(skb, CAP_NET_ADMIN) :
++	     !netlink_capable(skb, CAP_NET_ADMIN))) {
+ 		msg.rep = tipc_get_err_tlv(TIPC_CFG_NOT_NET_ADMIN);
+ 		err = -EACCES;
+ 		goto send;
+-- 
+2.53.0
 
