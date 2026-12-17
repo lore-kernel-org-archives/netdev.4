@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797544806;
-	b=4ZK/j4hY/VWtk3a8UXtRao4jsJijbdWdNKMiCIVp6wKtY7iS1l+JZ8BOI+9Ykusl6V4R
-	 JXQviKfvLb+MMmYfKObHVux2KFtjXMZ3dylG80N837cQcbBDMAALV/BejpeV+O3uVjdGv
-	 XUIL7lpTX69vplEDf89IVsnGP+Q2ZfDM9FGD/sLtE1KVnZNwnVLn6M4UJpfaV456PkZd7
-	 balegMqPeaGdwpjzOtqLe6zEmjp09w9KhH8nlFP56axBUOslWOg5qUapjscOVkzgE9ntL
-	 +ME93GUNhgR2eQrck6DUJEoscIR9HlYPWzLMdPb1dPoDAMsGgWXpdrNY4YoxjCgXrew==
+	t=1797544808;
+	b=MibTO7a7oic75nenFAkxcJxeJO3IkNb5np/lcsWGR/PvCrbMmRwHFZrSQHF1q2WWUGMW
+	 FFMuotNXSkinutK++aONiwSERZ8rcOW1uk7waPzz9DV2vsDKzfa/fF/PzSzi6toOOUM+/
+	 1c6U+kixcdN5s9CNvoSbl0Y0nt2l+/tRAqTALspYHIJmT4z0R0XvUvH5TH7jemrJ8h6Yt
+	 4soO8gkXNIaOdaWuwCsLiGk3cgnbW9Ak/JHZAo1h61O3NKhCZe46z9rieaw5zERCMqZ5R
+	 5h2ukiIRn6+ix6s3fVnNFrzy2fP1zfuF7Xf9OeVngaB1Lj8oTt1hvMb4MNqgO1Vya6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797544806;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797544808;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=LOEKLBMsMl/kAeiYj/rSY/EnWSTnztUABto+gH207l0=;
-	b=ZC9ss82TgZIiene0jrKvSSWv6WQgU+D+yuk30SYtKXULH1UCERe+/XBI6zr0IflNr0P0
-	 +3XeAD4g6WDW2mLgItFRYppERiyRn0c3V+rKJo7aleUVqyPan9dpWe6hgwKHXlRbfQSAB
-	 OL1iXHE5sbJ2oOe5UuIi8+bPDCeGWYnVQf2pzM0Y5XFWsk8KR5XGtHVW/lXcWBQFtIyEN
-	 NHRcrMBnaRdkae5UzZUkocXAOfr2IMH0Fm3JvIcU29mYT1s4YoaPux6OOEEwYFQGnON42
-	 vIW8d1x5fPUFAh/kfmjy/NHBbqGh1SdHrHO357OCoawuN26Z8M/8PvZ5J7l79wa0U7Q==
+	bh=xN7ZSc/8Vruu7flrnzDLX4Ke/n+HGuwfGPllkvCbiuY=;
+	b=X3AAJR/ycG9YJzxO7fPK7Q9/vyQqfBtCchCehKW76//jwCkR43Ll+IM56eVo4P0WE6Ik
+	 GrMRh7rSkmBnPBkSZs/ZCe2j7hSq138oROqov+UUsHoXrPIO7gk/YZ79ThtOlBYc6PkfF
+	 t6eKfclxWNtFNCYuhlcc5O1mXlgiUQQD8vVLNc43UAV4m6FxwjrTkdw7ipBPJq7dK1U0X
+	 8g2ThULz53UZTTXEkcyrvSgrEljueJdIW3bnjVvze4JiCiGnK9gSAtpV2KkP2C1KWPxaR
+	 UPNwCe9rS0sXPeXKJ7rtImFkXY+UUzx4VysNxgsjCNltmlh9pe3Br0hGU6N72YEXkRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VopSnG0O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4lrKpxw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D29606A32F;
-	Thu, 17 Dec 2026 22:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A95606A339;
+	Thu, 17 Dec 2026 22:00:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VopSnG0O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A33A1F000DB;
-	Thu, 17 Dec 2026 22:00:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4lrKpxw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 029F11F000DA;
+	Thu, 17 Dec 2026 22:00:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797544806;
-	bh=LOEKLBMsMl/kAeiYj/rSY/EnWSTnztUABto+gH207l0=;
+	s=k20260515; t=1797544808;
+	bh=xN7ZSc/8Vruu7flrnzDLX4Ke/n+HGuwfGPllkvCbiuY=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=VopSnG0OyxQLiSmiJpM9OC4fmLD7fEeSbNWMUUPwSZ6BVAIWCE9e1YAHMRZdO22XC
-	 xxbWOgc+xYH3WXoX6ECnxiJMTXzWOnncsoMmRDN/yJor3awyiS5l/9vTRMXxIanIBy
-	 aWSP+gSAvC2zbtWrbOf9kH4iBUncjNtD/i5EvPAAuRll5cNGbOHG3Bmrc9KnTZgCXw
-	 6VDMYfyT4cCeIXMSKrdTS/liaB2hQMvwwFA6EqtsIK5NhPdNc0nkqozXv1mMZHY0Iw
-	 fWgz/Di5gOy5BOoRbLELrDfovHfM8RqJ6qR2cXGFwjJpPfXUhJPykwxoRLZIyRTnY8
-	 2ozgOB5QWVXuQ==
+	b=L4lrKpxw8L0DFxOvCiRKoSLlLygkHbYQ0wIw/dPaB+GLid/PG6TyNhz3dw1tEzZfl
+	 SFzwN6pA2n6RDVjIJreuqJI8zeCaBuGHHETYoguyrihZkfKktrDPLQdMatSGoqtKOb
+	 gu4TaMC3iliD67ZQTzKvjNtZ4sA233gUckK6PNPDfTZDcjz1Vpj+G5GkjKoo45h4cT
+	 JfSuD/fzK3tS1fUJAEwLUwE1pXXo/r9LrpMioovB493+ucuDCUR8JGT6rwAkD7L/RI
+	 stzu+kGECDz4ZX3p9sEzP6qYHlMYlmlYRmi7am2s4CAH3NH59754viQYj/gK6HD/my
+	 GLINaOgsEP1wA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FBC4380823D;
-	Thu, 17 Dec 2026 22:00:06 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9EE8380823D;
+	Thu, 17 Dec 2026 22:00:07 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,41 +54,45 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH] selftests: bonding: fix shebang of
- bond-break-lacpdu-tx.sh
+Subject: Re: [PATCH net-next v8 0/2] net: stmmac: add SL2610 ethernet support
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179754480524.737902.16106999323654213912.git-patchwork-notify@kernel.org>
-Date: Thu, 17 Dec 2026 22:00:05 +0000
-References: <20261211053509.544014-1-wangyan01@kylinos.cn>
-In-Reply-To: <20261211053509.544014-1-wangyan01@kylinos.cn>
-To: Wang Yan <wangyan01@kylinos.cn>
-Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- hangbin.liu@linux.dev, przemyslaw.kitszel@intel.com, netdev@vger.kernel.org,
- linux-kselftest@vger.kernel.org
+ <179754480648.737902.5864702009285769277.git-patchwork-notify@kernel.org>
+Date: Thu, 17 Dec 2026 22:00:06 +0000
+References: <20261215130541.17085-1-jszhang@kernel.org>
+In-Reply-To: <20261215130541.17085-1-jszhang@kernel.org>
+To: Jisheng Zhang <jszhang@kernel.org>
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ sebastian.hesselbarth@gmail.com, maxime.chevallier@bootlin.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ richard.genoud@bootlin.com
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Fri, 11 Dec 2026 13:35:09 +0800 you wrote:
-> bond-break-lacpdu-tx.sh declares '#!/bin/sh' but uses two bash-only
-> features: it sources net/forwarding/lib.sh (which uses 'declare -A')
-> and uses the '&>' redirection. When /bin/sh is dash, 'source' is not
-> a builtin (dash only supports the POSIX '.' command), so loading the
-> library fails; in addition, dash parses '&>' as a background command
-> followed by a redirection, making the test's 'if' condition always
-> true and the test falsely report PASS. Change the shebang to
-> '#!/bin/bash', consistent with the ten other scripts in the same
-> directory that source the same library.
+On Tue, 15 Dec 2026 21:05:39 +0800 you wrote:
+> This series add Synaptics SL2610 ethernet support.
+> 
+> A consolidated MAINTAINERS update will follow once the subsystem series
+> have merged, avoiding overlapping changes to the Synaptics entry.
+> 
+> since v7:
+>   - update the description to address the latest netdev-bot+sashiko
+>     issues.
 > 
 > [...]
 
 Here is the summary with links:
-  - selftests: bonding: fix shebang of bond-break-lacpdu-tx.sh
-    https://git.kernel.org/netdev/net-next/c/4ff805cf4b87
+  - [net-next,v8,1/2] dt-bindings: net: Add Synaptics SL2610 DWMAC
+    https://git.kernel.org/netdev/net-next/c/d01dbe76fed3
+  - [net-next,v8,2/2] net: stmmac: Add glue layer for Synaptics SL2610 SoC
+    https://git.kernel.org/netdev/net-next/c/74620ee31890
 
 You are awesome, thank you!
 -- 
