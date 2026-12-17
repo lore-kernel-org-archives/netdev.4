@@ -1,79 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797542980;
-	b=pO+Grcv+Kl3LmmhYr30+TVcFcK9RJTWFGONhp59YNuujSQyl3UoVsIMhBwaaRnGf0aCf
-	 iYT//nMx6cLN/B06rW7TFx0MYBobBYi6AG7bq8fs/E6+i9mIgHuyZ3+GwAFYeD61jPdJd
-	 wRkjWwT9VUvpaG3EW2RBCKyCeaahOOZBv4rzECaFZL36oCIGfuFAKoinJehXxeeKfYyr+
-	 QfqvdMBWAO2A1jhPZFZ5WuyuAJzvgT7qep+B9h+uzkJ16yFRNvG3Qu4Kv4OloPQ91hhED
-	 omznBzwqOWrtJBvsPILefJ+pvawfcNRJdEAf21M0DFXvCNLnQomwNB58yXg3TkbMPrg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542980;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=l4mfNhStBHo6TiA7dL9CtTBPjAXCY/dz6PcgjydwnEI=;
-	b=PJM9MVUDSJRXivYHzQXuyeA56kNTNCALrqQJxE/MdrWf6x8cZKNXLP+jgmMG/mBghEvN
-	 3RRmkHgTjvrnT/zLRKMOLmr56GC3QuE/7AQQflWNcu5YkmttpMKyPD1+ZC+/s9Wz0RsV2
-	 2wrmR0csXoMJ/3JMd8it3KdVlBKtjaL93DLb3gY3H3va58L0PYBYti4ugpyXr6sWFtfVW
-	 QazIIzeTA8j5b33LzXuYviBDNY/f3MQXikWuHwzszeunPNx8DQLPp5hMGyfZxs7gouvQT
-	 d5LXt8xDJmWf62GK3X4UEbefQ5T8I3tpXOfWW9nNOdepaDnA3iBEWQdHyhD6U3z6xYw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aoO5ls6s;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797543287;
+	b=nw3Zb+kqgasmcri03XABr8Sul4lcHsKpjpm7rDRuYj57ZsoeDm4JHZ0U0T31MfveUlau
+	 UTEZYwCuY1hZxIzmJw/nEkl0r3x/86RYXh+SLeVPKW6JH2Gi8lxRjr+QDAB7PbAkKUlZJ
+	 cNZIU/lJM/MldtUnJbKMVFuxJsOV5qVj8fsXnzwM2m2/1hF5+Fs+hXSPnf5zVe9NBiRQB
+	 o1/EdAtdt38C8OR/pVyXwAN4umVG9+yeBL+DGdthwHXlfv0NJqJR+njJn3ZAzitvt9V+Y
+	 nHPimQ5svIZ0J2G5pfc++MYI+DwFJYfPldgONk61rqiqvowwuOTH05rCjGcR7rPLpUA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797543287;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=OMMO0lsAyEZ2SWliVxD47TT1+vYjbQBFzm0UmoWPauI=;
+	b=Dt/IqYC7/9WegHZ5e/EfPpcQvWClo4RU26dT+P6Ok1AKG1usXu0aowJAsmo17iRe1aum
+	 CkFb+VuZ9k3gE7VGedLzEZQHWN/66MmkBhFr1zWFDI8gZBtjelublqlj+ja18DWpD59qB
+	 IwjjYTWp5xM+WGAPNqh+p/KxceRxmmLGzCd+XqY/bEMf3g0qhHrrJx8YpxXlLQqwJpUkI
+	 plxk6SBDnX3/KBKHjd18jFUJqB4VZebF/cPXz7fyyiF62AvOQLgZ7S9DBkY3tx3SxglTn
+	 ftXxxoC5QSCET/hgwh1FjoLtuuNsmt1efmAwgqaC6ENF/73H/0GDSvaXZLQTDR+c3Qw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvkZ0X+O;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F507606A333
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 21:29:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0E3F606A31D;
+	Thu, 17 Dec 2026 21:34:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aoO5ls6s
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797542980;
-	b=0WNijrQfgfvWoA9HBGPKGsHlTP8R23MTk1sV2flm0cnjWzjujh1wqd+8PvRbgq6OV9Gf
-	 0YdoTNStqlOxyc5elwpLoxkoMXUc4bJhFGfFM236uIC4PuYJJlU156v65B/uhCk86mY0G
-	 UNpkZiOKkcLVanAAWX/eHmyxNyMJiCS+zjfT3eCIbFhZs2HqHZmu/bV9Hvz4FVVjvP8JI
-	 ykEf/pnrcvkq/jCZlYHLRbVfjeWZaiwVtf7xkZYWwLeqXFytAwD+OppsNxrg9T+X2u56Z
-	 QGpHCundh5wpeMXEvyVjrCsaEgxVcG2c/HQkuqXibpcRpK0BhoPw80nPIIXH8q5NF8A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797542980;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=l4mfNhStBHo6TiA7dL9CtTBPjAXCY/dz6PcgjydwnEI=;
-	b=ax6/JqYycicO1P7g2t7mOlv6yn2OLyfoY3kRZsDJU4F1SCxpziU9dcGhBUF+A3sanUFY
-	 gpQP+F1xBDX7r3QaVJzJrBZQ5uiR12hv7Ry4L3h+FxibZf+l8Zwp8MLgK0kcN2gqRbHqI
-	 m/Dr44yPA0bxhhFJZ45lPzok2r1asz9pQ+KjMIAblOIDaHMo/jnAV4+NmVx/Dk3hSjruw
-	 BDqjxeaoLypvpodKgyfvdfAzFIvpiL3D3og6wZoF3iIL2gCF/UGSgNUAJ+I9ojAK8KXU6
-	 iS7bpxvnBIq0uaB5U02EkIxkciJ+BnvZraWf1RYfwJ0W7U62jL1N9o97cNGeD+S4Gpw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0510B1F000DB;
-	Thu, 17 Dec 2026 21:29:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvkZ0X+O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B3451F000D9;
+	Thu, 17 Dec 2026 21:34:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797542980;
-	bh=l4mfNhStBHo6TiA7dL9CtTBPjAXCY/dz6PcgjydwnEI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=aoO5ls6sqU3Oa0oEfH5rNiwbjJmFpSQ5cZ7upryXt7fALloVNPsSwqrxuxjSj/g4+
-	 KeEl1I8bkTLHxJmlSN7Ufek6hQr8cySp7Zw0UbHTGw9RqRJbOukWTP8V+Ubf/QVUnH
-	 A614tNOl6IcZfVa5DI4FRF5DwC582dvT9a8iyYmrgbnoK19fIcjoH+rGOQeBXxS7/x
-	 0aDyJOto/XFx252U4miPIDdUCuAsdbLCFNtW+zgWUKilu8mnx933QTRdVAZOsDc69Y
-	 uuDFhgJ3kr+2U1cEWKLoyEJ6MLjFSN/3xkAAvv0GMKd1CK81KkI3S6sOodXHbif91T
-	 QPZGQ1PujCNsw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 879C1412BC;
-	Thu, 17 Dec 2026 21:29:39 +0000 (UTC)
-From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Thu, 17 Dec 2026 15:29:38 -0600
-Subject: [PATCH net 2/3] net: xgene: Unregister the MDIO bus on
- xgene_mdiobus_register() errors
+	s=k20260515; t=1797543286;
+	bh=OMMO0lsAyEZ2SWliVxD47TT1+vYjbQBFzm0UmoWPauI=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=FvkZ0X+O5hci9jwWah06lOReKTF93Y89qDSrx+ZNnv4olyq46keKyWuea9bbD4JmF
+	 ESuvfEE9PGa+jux/o4ZrnIxaMYPX+TzAkTzg0yX0s4yKA05ykI+7hXm9vIs2xBmIFf
+	 nfypAyDIhudX0PMLlBAsYlBD90lPW2/1BkYDRteDEDF4JBXfYEzyAvWkcd+1qf+1ET
+	 aasfp2+cVsQq1CH2s9mrjDK1eqPm2EpJAm1HATPoWHvtrxXeaFGo7x3ncjjI8+mGQa
+	 fwEr3KVHVVyBi9QNlP9MeQZicIzEq7l0kBJRK7h71yd9rG/LNtm24xpl4LG5bQImaq
+	 1d3J3j+BjL/pQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FE11380823D;
+	Thu, 17 Dec 2026 21:34:46 +0000 (UTC)
+Subject: Re: [GIT PULL] Networking for v7.4-rc8 / final
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <20261217210443.2497224-1-kuba@kernel.org>
+References: <20261217210443.2497224-1-kuba@kernel.org>
+X-PR-Tracked-List-Id: <netdev.vger.kernel.org>
+X-PR-Tracked-Message-Id: <20261217210443.2497224-1-kuba@kernel.org>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git tags/net-7.4-rc8
+X-PR-Tracked-Commit-Id: f1dc90163e7e78033f1b37a8a331f4c98a42c829
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: f6d1bb828be5f391126146200bc99f4b4ad0fee3
+Message-Id: <179754328488.725221.252600510255414001.pr-tracker-bot@kernel.org>
+Date: Thu, 17 Dec 2026 21:34:44 +0000
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: torvalds@linux-foundation.org, kuba@kernel.org, davem@davemloft.net, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, pabeni@redhat.com
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,76 +67,16 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-kbug-l2876-v1-2-d94a49a35915@illinois.edu>
-References: <20261217-kbug-l2876-v1-0-d94a49a35915@illinois.edu>
-In-Reply-To: <20261217-kbug-l2876-v1-0-d94a49a35915@illinois.edu>
-To: Iyappan Subramanian <iyappan@os.amperecomputing.com>, 
- Keyur Chudgar <keyur@os.amperecomputing.com>, 
- Quan Nguyen <quan@os.amperecomputing.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Heiner Kallweit <hkallweit1@gmail.com>
-Cc: Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org, 
- Weidong Wang <weidongw@illinois.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797542976; l=1381;
- i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=LQP/Ey/iQ8Hq04fIXZAKAPeSpCUzyS0EZI9H/gujzw4=;
- b=CVYvSFqP+nxwXZkrBQnr90OqC7NYHY+3P3ypiPtHLXTZGJYYudr2keW/T+q3H8lfEzxzhdMaF
- qc4Z3D/ZPrMDreragrK1qPl6bN5vYeTrPIuCSJPqGC8fdPDvTTX7Jtd
-X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
- pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
-X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
- auth_id=1449
-X-Original-From: Weidong Wang <weidongw@illinois.edu>
-Reply-To: weidongw@illinois.edu
-Content-Transfer-Encoding: 7bit
 
-From: Weidong Wang <weidongw@illinois.edu>
+The pull request you sent on Thu, 17 Dec 2026 13:04:43 -0800:
 
-On the non-DT path, xgene_mdiobus_register() returns -EINVAL or -EIO
-after mdiobus_register() has succeeded and leaves the bus registered.
-xgene_enet_mdio_config() then calls mdiobus_free(), which triggers the
-"not in UNREGISTERED state" WARN and leaks the registered bus device.
+> git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git tags/net-7.4-rc8
 
-Unregister the bus before these two returns.
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/f6d1bb828be5f391126146200bc99f4b4ad0fee3
 
-Found by a static analysis tool.
-
-Fixes: de7b5b3d790a ("net: eth: xgene: change APM X-Gene SoC platform ethernet to support ACPI")
-Signed-off-by: Weidong Wang <weidongw@illinois.edu>
----
- drivers/net/ethernet/apm/xgene/xgene_enet_hw.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/ethernet/apm/xgene/xgene_enet_hw.c b/drivers/net/ethernet/apm/xgene/xgene_enet_hw.c
-index b943016037de..9b4be36b68b0 100644
---- a/drivers/net/ethernet/apm/xgene/xgene_enet_hw.c
-+++ b/drivers/net/ethernet/apm/xgene/xgene_enet_hw.c
-@@ -926,12 +926,16 @@ static int xgene_mdiobus_register(struct xgene_enet_pdata *pdata,
- 	ret = device_property_read_u32(dev, "phy-channel", &phy_addr);
- 	if (ret)
- 		ret = device_property_read_u32(dev, "phy-addr", &phy_addr);
--	if (ret)
-+	if (ret) {
-+		mdiobus_unregister(mdio);
- 		return -EINVAL;
-+	}
- 
- 	phy = xgene_enet_phy_register(mdio, phy_addr);
--	if (!phy)
-+	if (!phy) {
-+		mdiobus_unregister(mdio);
- 		return -EIO;
-+	}
- 
- 	return ret;
- }
+Thank you!
 
 -- 
-2.56.1
-
-
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
