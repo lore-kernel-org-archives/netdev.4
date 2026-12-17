@@ -1,79 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797488053;
-	b=B3z6/s91zDky0ilV5srQ48TSjXHOsurCfio3iE3i0OpBo6J09IpNbvx709b8fyFcgvJi
-	 Wd6cjR8BzwhK/P8ed+LtXATfW9uIJKofDRB6l5LqJv455TW45RfGnGsCQISKPA4gHUFBg
-	 j1NdMtnwj3equHWI784syvhsYQS3AJVPrEcajf+09FIwyxOOWQLDWAD3E/0XGlJvLhGIB
-	 tOqagIZM+lv89vKV3LPrxgZ7mgFEHsiGh5WQzjUqJFvW8GRxFffZvbOKfhudwdqvKLo5d
-	 ujWYJaybiaCHEJOGm4+GcVSfUXPdzG1PZQftRPdS4xJR4XfeD3v1VPnfV3jPG4/oQPw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797488053;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=imbebZkEIzwrcp9gXr1n1XMn0apc3o7wzoPfwhBB2Z0=;
-	b=2eS6UfXdh+98IdASZEfozPZcK4eaF+xDOcoRIH1DPWCQ0cmM1ertBfDkg7lwy/av+oYI
-	 DQOb1FHxG/7yJMjIINESy20R5ASzAN3TghaSwP7cYUjsE1LPyYLWotKQ5Tkp2gxe9vfrP
-	 fkh4VlOIwebE/2IattiUtYs551ktGRxQDAETfPOzW2ECMuYGKDzd9f7dn/hlTk3S/icTJ
-	 he087U2PvP6iH81nYBEDpPlm30/C+GIAYx8zzQl6D0KofYW7cBLz1m+uQgl1QltdnBBqw
-	 UnuIky43wmlKPHkbMH8iKkOxO/lTorAJ4KW3QOW/oYhPIM7wiuut38O01GmJUxyPfkA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZ7tXmsa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B83BD606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 06:14:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZ7tXmsa
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797488053;
-	b=xde5VTPCVq5fUJtmvMBmmJ1yP5QgU8YRxZdLJ4Pu6zyZ1LLbkEEAiNUWiXw3nbr9M9Ln
-	 wKQ0jaH7ca5KKOL4WUmPJ3LxYYD9Jn8LUsvUlbH4x/Zs2eucw4j3s+fu22WKz7rGGR2Df
-	 j/Yr8WpcCAauAVUitkcCuE6xGEcRYHm+SuBlxMHgkDCzh/E6Skzadmh3ZKeR1e0+Ppohz
-	 h5ivYI+e/GTpn9w4EXz2ZNGc9+j0FwM++RuodYhZ+OVYWmqt2zjQeOid3IPCxl47Efb9J
-	 giRO9CbTGXTWpxaOOOyTqZuHwjPNZEC6h1mZO105wfUcGAGdkthbuwo2cisAmEL5SDw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797488053;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=imbebZkEIzwrcp9gXr1n1XMn0apc3o7wzoPfwhBB2Z0=;
-	b=yVlFBaQgVZQnhW4i5mAngGvoI7lasDeD+HqoTj7tsrVng4N6O40JUB1Ll1W/HenEqvYJ
-	 EQ5jLYkriox2w0U99jj+0eMCBFJx5Q+buZWUlaQRHJIS8Tseo9XqBiN+R+3+yrPellmo5
-	 q3nGd2sqqm/RcQjsFb854wVBV0vpYVfKZHgaRKE77cgcEhZtyjKJvVri5bDXGazIdnrz2
-	 w5Ni/IskxkMuEYEwEijFF7BcDLBCYgl+7i/fpwAubjaR/+vcB7MNEw+w1nXN6W0M1j5qh
-	 xrzdYnGo3bIs+mhFelSbmHuE1Xs/ke8NVkV654iscJ0os27x+AwXXet/+ruWOu+zKQA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797488081;
+	b=Bs4/3dvX1UyD5/jnpgsLp9r1mtiVJ+WKjNp1gliiYoXcBhQkdefgcfUJuMcVYN3k01BE
+	 lInrTxQUNusuPlfROem6Gu/GXxjoPEP/jZ7kVY2o04L5VeZWK9ZOqs94UOeVrFe+tvZXo
+	 VV6ifSXZ+693Hx4Y8HREka3yynPP3RkElWRjG7yCnP64kUHsytfueEXRk+qu43Wldu286
+	 glmledZ70g9+ucz9R0UBYvAsndcWCTgIOu7GCplnXc3o/NS3Ufn+0gvBSpycRqzhNuDDC
+	 vQChKaCONhxgBJGZ10C2r0L9COK1EDw9YPzn2w9ZsUlYMk/UwJG9VWa9OEs+9akLR6Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797488081;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ZL9E5xwl3rj3HLY/gb7LdsDlmaFlEREjlV4Zzpc8SEM=;
+	b=PlelSoZUctyKrx56TD8DNg3Wl+JpJzXmdgUJlNAoYA4eOPgNPQGOQx4CDYcnYQHngpSP
+	 odRCwm5X4LFTsfPY8oHM5J3YW78NbEXVkc87xFpkhjzwA84eu8/U/j9ByG//u8aonsTRq
+	 9t9/f+Qtd357/l4+vgoWfNNYUPYBmOdjM/jyxhM/FPrEcqwU64LEpv6Qm6dMpNh4FEOxD
+	 1YesuXFnjFvxaRChDTQ+JM/7z41sKqIOLbNsNAa2EYs4p4OFEwGBjAR6feC6Ht8UMiuXg
+	 HSYgvEvETwH5HGftFly+LfLlovIY+SmOevHBwec3eAE8IBLlVF125nYE1Zs0tyqJTbg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Q7qzzCS1;
+	arc=none smtp.remote-ip=115.124.30.100
+Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5D4601F01565;
-	Thu, 17 Dec 2026 06:14:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797488053;
-	bh=imbebZkEIzwrcp9gXr1n1XMn0apc3o7wzoPfwhBB2Z0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=nZ7tXmsaYo33s4oj0MShO2BrBn/e8yzwNl0zV5og8xP3/Ih6XKEH5obLlIutAJfuu
-	 +y5sDTN3sz+EQlWhpYIICl9PSD80TXFrplr9r5ru2u7K05MddfD5lBA+VeDqwI5G/W
-	 VQI5O7LaqbccvWdzpBAGNE2BSyxW/jirCK18pVsCbS2TjWuzJBw3wRl8J9R/IvY3/P
-	 kZ7kY58w6WBm+B2Jifnstyx6ahad4PCaLfaHsqr3OlTQRRyjTWEXFIAnYnhHkf5BCy
-	 +k33XV2Aqs9HdvcJOjsalb/hd7tCAIEqb4LQheADE/qSQxRUU59bM5WkPj95mHDwYW
-	 oEXCVob2EHqtw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E5B7154AB6;
-	Thu, 17 Dec 2026 06:14:11 +0000 (UTC)
-From: Maksim Kukuruza via B4 Relay <devnull+cyeteam.proton.me@kernel.org>
-Date: Thu, 17 Dec 2026 10:14:12 +0400
-Subject: [PATCH RFC net-next] r8169: release RX descriptors before calling
- napi_gro_receive()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E0A2606A31D;
+	Thu, 17 Dec 2026 06:14:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E0A2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Q7qzzCS1
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797488075; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=ZL9E5xwl3rj3HLY/gb7LdsDlmaFlEREjlV4Zzpc8SEM=;
+	b=Q7qzzCS1TfZHXuF8DHKC/bIWHyyyrdO3iPjoiGTeMzi+Td1w2lcaMkKv8l82ybClbMk8P/dC7PtEWUwkO+S0NkBm6wklfuEhJCbh/bIdS14O3CEH9tVHujGAABvv/nvonXUboRuWQSbyt6TTsVi/8pOq9eHs8yCiWqGzpUjqqcY=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R941e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=guwen@linux.alibaba.com;NM=1;PH=DS;RN=14;SR=0;TI=SMTPD_---0XHap-zI_1797488073;
+Received: from 30.221.130.211(mailfrom:guwen@linux.alibaba.com fp:SMTPD_---0XHap-zI_1797488073 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 17 Dec 2026 14:14:34 +0800
+Message-ID: <1decc62c-c15f-4fb4-b951-23dedf432a9a@linux.alibaba.com>
+Date: Thu, 17 Dec 2026 14:14:33 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,140 +53,72 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-r8169-rx-batch-rearm-v1-1-c1cc687b7a1d@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBBFf6XM2oEmQn1sBT/ArXQxSaZ2BGOZx
- BIo/XdTXZ7LPWeBxCqc4NwsoDxLknesYHYN+JHig1FCZbCt7Yw1B9Sj6U6oBR1lP6Iy6QtNoNa
- 5PYWBPVR1Uh6k/LJ3uF0v2xY5Y+SSof8f0sc92ectDuv6BR2Ea5OJAAAA
-X-Change-ID: 20261217-r8169-rx-batch-rearm-1da0bb3adfec
-To: Heiner Kallweit <hkallweit1@gmail.com>, nic_swsd@realtek.com, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, Maksim Kukuruza <cyeteam@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797488051; l=4478;
- i=cyeteam@proton.me; s=proton; h=from:subject:message-id;
- bh=aLFnJKb3nFv6xvBRFJFLSsmYU4w4R11ogFoX/rNBN7Q=;
- b=tzz12wQqXRAg7f4SmoIBPkaPjvDY3gmDzjThJNDe+N6Ub70SgXkLRripT1qv43LorVKMHj9/P
- +9PFu7uOFmRD5S3ZAXzrboUInUynfpxGuMUm1+jU5JI5Vmt7GMv+TYc
-X-Developer-Key: i=cyeteam@proton.me; a=ed25519;
- pk=uUJG+WREb5BxI+5gcvuWh+gdI+boUQNjJ4NhBkL1ptI=
-X-Endpoint-Received: by B4 Relay for cyeteam@proton.me/proton with
- auth_id=1847
-X-Original-From: Maksim Kukuruza <cyeteam@proton.me>
-Reply-To: cyeteam@proton.me
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] vxlan: fix NULL deref when joining a group without
+ a socket
+To: Wentao Luo <luowentao077@gmail.com>, netdev@vger.kernel.org,
+ Jiri Benc <jbenc@redhat.com>, Fernando Fernandez Mancera <fmancera@suse.de>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>,
+ Antonio Quartulli <antonio@openvpn.net>, ecree.xilinx@gmail.com,
+ stable@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <57fbe990-2291-4680-8434-0aa6900062da@gmail.com>
+From: Wen Gu <guwen@linux.alibaba.com>
+In-Reply-To: <57fbe990-2291-4680-8434-0aa6900062da@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Maksim Kukuruza <cyeteam@proton.me>
-
-Under sustained full-duplex 1GbE TCP traffic (iperf3 -P 64), RTL8168H /
-RTL8111H (XID 541, PCI rev 15) suffers hardware RX FIFO overruns
-(ethtool -S rx_missed increments and raw IntrStatus latches RxFIFOOver
-0x0040, observed even without RxOverflow 0x0010). This was reproduced
-across four x86_64 platforms (Intel B660 PCH, Intel H410 PCH, AMD
-Phoenix CPU-direct, AMD Zen 2 Hudson FCH) on kernels 6.12 through
-untainted mainline 7.4.0-rc7, as well as with out-of-tree vendor r8168
-8.057.00.
-
-Currently rtl_rx() copies the frame, syncs DMA back to the device, reads
-the VLAN tag, and calls napi_gro_receive() before rtl8169_mark_to_asic().
-Synchronous GRO flushes (gro_normal_one() ->
-netif_receive_skb_list_internal() -> bridge/TCP/egress) can keep rtl_rx()
-inside the network stack for 115-350 us before returning descriptors and
-draining remaining ready RX entries.
-
-Collect received skbs on a local LIST_HEAD(rx_list) and rearm each
-descriptor immediately via rtl8169_mark_to_asic(), then pass the drained
-batch to napi_gro_receive() after the loop. This preserves FIFO RX
-order, error paths, NAPI budget (64), and default PCIe MRRS and IRQ
-coalescing settings.
-
-Measurements on Intel Core i5-10500T / H410 PCH (RTL8168H XID 541,
-rtl8168h-2_0.0.2, fq, bbr TX / cubic peer, 15s full-duplex -P 64,
-default gro_flush_timeout=20000 / napi_defer_hard_irqs=1, ~1.34M RX
-packets per 15s window):
-
-1) Untainted Linux 7.4.0-rc7 (tainted=0, ethtool -A eth0 rx off tx off,
-   peer Pause negotiated off; note: switch link partner still negotiated
-   Pause on the test host under 7.4.0-rc7, while earlier 7.0.14 runs
-   with switch Pause physically off showed the same overruns at higher
-   counts):
-   - SG/TSO ON, MRRS=4096: +19 (14.2/1M RX), +18 (13.4/1M RX) at
-     934.8 / 908.4 Mbps TCP.
-   - SG/TSO OFF, MRRS=4096: +51 (38.1/1M RX) at 932.8 / 912.8 Mbps TCP.
-   - TBF 815M + fq (BBR/BBR3): MRRS=4096 +39 (28.7/1M RX) vs MRRS=512 +0
-     at 773.8 / 914.1 vs 773.7 / 910.0 Mbps TCP.
-
-2) 2x2 interleaved A/B/A on Linux 7.4.0-rc7 (SG/TSO ON, 20 us, two 15s
-   runs per cell):
-   - stock   + MRRS=4096: +13 (9.6/1M),  +88 (65.3/1M), sum 101,
-     934.6-934.7 Mbps TX, IRQ +565/+682
-   - batched + MRRS=4096: +29 (21.6/1M), +16 (11.9/1M), sum 45 (-55%),
-     934.6-934.7 Mbps TX, IRQ +546/+621
-   - stock   + MRRS=2048: +86 (64.0/1M), +29 (21.5/1M), sum 115,
-     934.7 Mbps TX, IRQ +1187/+632
-   - batched + MRRS=2048: +23 (17.1/1M), +6  (4.5/1M),  sum 29 (-75%),
-     934.7-934.8 Mbps TX, IRQ +577/+1422
-
-3) Earlier A/B/A with switch Pause physically disabled (7.0.14,
-   MRRS=4096, 12s, ~1.26-1.29M RX packets per run):
-   - TBF 815M + fq: stock +603 -> batched +273 (-55%) -> stock +545
-   - SG/TSO ON:     stock +146 -> batched +73 (-50%)
-
-Signed-off-by: Maksim Kukuruza <cyeteam@proton.me>
----
- drivers/net/ethernet/realtek/r8169_main.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
-index 0d51ac912..2e6112ff7 100644
---- a/drivers/net/ethernet/realtek/r8169_main.c
-+++ b/drivers/net/ethernet/realtek/r8169_main.c
-@@ -5374,12 +5374,13 @@ static int rtl_rx(struct net_device *dev, struct rtl8169_private *tp,
- 		  struct napi_struct *napi)
- {
- 	struct device *d = tp_to_dev(tp);
-+	struct sk_buff *skb, *next;
-+	LIST_HEAD(rx_list);
- 	int count;
- 
- 	for (count = 0; count < budget; count++, ring->cur_rx++) {
- 		unsigned int pkt_size, entry = ring->cur_rx % NUM_RX_DESC;
- 		struct RxDesc *desc = ring->rx_desc_array + entry;
--		struct sk_buff *skb;
- 		const void *rx_buf;
- 		dma_addr_t addr;
- 		u32 status;
-@@ -5466,15 +5467,19 @@ static int rtl_rx(struct net_device *dev, struct rtl8169_private *tp,
- 			u64_stats_update_end(&ring->stats.syncp);
- 		}
- 
--		napi_gro_receive(napi, skb);
--
- 		dev_sw_netstats_rx_add(dev, pkt_size);
-+		list_add_tail(&skb->list, &rx_list);
- release_descriptor:
- 		if (tp->init_rx_desc_type == RX_DESC_TYPE_RSS)
- 			desc->rss_addr = cpu_to_le64(ring->rx_buf_dma_addr[entry]);
- 		rtl8169_mark_to_asic(tp, desc);
- 	}
- 
-+	list_for_each_entry_safe(skb, next, &rx_list, list) {
-+		skb_list_del_init(skb);
-+		napi_gro_receive(napi, skb);
-+	}
-+
- 	return count;
- }
- 
-
----
-base-commit: 21abd13cee92d1d86ae6f12867de1ecbb38f1897
-change-id: 20261217-r8169-rx-batch-rearm-1da0bb3adfec
-
-Best regards,
---  
-Maksim Kukuruza <cyeteam@proton.me>
 
 
+On 2026/12/16 20:23, Wentao Luo wrote:
+> vxlan_nl2conf() and vxlan_dev_configure() allow combining
+> IFLA_VXLAN_COLLECT_METADATA with an IPv6 multicast group (e.g.
+> "external group ff05::1"), even without vnifilter. Before commit
+> d074bf960044 ("vxlan: correctly handle ipv6.disable module parameter"),
+> vxlan_sock_add() failed with -EAFNOSUPPORT under ipv6.disable=1 before
+> vxlan_open() could join the group. Since then, vxlan_sock_add() ignores
+> -EAFNOSUPPORT on the IPv6 socket, creates the IPv4 socket, and returns 0
+> with vn6_sock NULL; vxlan_open() then proceeds to vxlan_multicast_join()
+> -> vxlan_igmp_join() and dereferences vn6_sock.
+> 
+> The same crash is also reached on an external vnifilter device when
+> adding an IPv6 multicast group while the device is up:
+> 
+>    BUG: KASAN: null-ptr-deref in vxlan_igmp_join+0xb8/0x18c
+>    Read of size 8 at addr 0000000000000010 by task bridge/729
+>    Call trace:
+>     show_stack+0x18/0x24 (C)
+>     dump_stack_lvl+0x78/0x90
+>     print_report+0x468/0x5cc
+>     kasan_report+0xa4/0xf0
+>     __asan_load8+0x7c/0xd0
+>     vxlan_igmp_join+0xb8/0x18c
+>     vxlan_vni_update_group+0x2b4/0x390
+>     vxlan_process_vni_filter+0xfe0/0x1750
+>     vxlan_vnifilter_process+0x218/0x270
+>     rtnetlink_rcv_msg+0x1ec/0x514
+>     netlink_rcv_skb+0xc0/0x1f0
+>     rtnetlink_rcv+0x18/0x24
+>     netlink_unicast+0x4b8/0x558
+>     netlink_sendmsg+0x2b8/0x584
+>     ...
+> 
+> Return -EAFNOSUPPORT from vxlan_igmp_join() when the socket for the
+> address family is NULL, and return 0 from vxlan_igmp_leave() since
+> there is no membership to drop.
+> 
+> Note that vxlan_igmp_leave() can still be reached with vn6_sock NULL
+> after a failed join: vxlan_multicast_join_vnigrp() runs its rollback
+> loop when the first join fails (vgood is NULL), and
+> vxlan_vni_update_group() stores vninode->remote_ip before joining so a
+> subsequent stop, delete, or group update calls vxlan_igmp_leave().
+> Returning 0 lets those callers continue instead of aborting on a missing
+> socket.
+> 
+> Fixes: d074bf960044 ("vxlan: correctly handle ipv6.disable module parameter")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Wentao Luo <luowentao077@gmail.com>
+> ---
+Reviewed-by: Wen Gu <guwen@linux.alibaba.com>
