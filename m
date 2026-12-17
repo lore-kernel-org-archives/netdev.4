@@ -1,58 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797491931;
-	b=FVTxuk37VNXNf0lOfY5p3cJqJMUPmUAzRmqOUe1X4n0PVYRKvXw5AG/P/0hL7Rb5NTuw
-	 fEzKGuJs6my3UmE/bt8Kg/r7ESXRVDWfxbkbRtPECXAgKLcCCG21wuEwJur5zPxRiF/jW
-	 m3ItGaxfnwV9Dl2j1w26jQYzxajmJ39EgysvckPnybGBi2jhDZx0sex/ta4dd1h6jKnpc
-	 sr+kUIuHz8H2NxFiYOALqTmtSaiIVf0KoqPOpnb4oxUvH/PFgnNZ3B+4RmgLtBcA8Y3lA
-	 mK58+C/BET7tXFgNCFFlLFGTP/rSdp6fTHEZP+lijxlpg4vJomas0vsci+1hrH9G1yQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797491931;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=hDaMlAiCMZoV3BiWRbCY7WoAC+q2dUoRjJEPFrE8gn8=;
-	b=vUHAmxGqNC8+tBT/LR9T9V8xL4+SjrkYYVUGrIxDUYEVrmF7NopoFrrRbPk+88qe5l16
-	 Yf2/j+KsooJS/RIdZ7f+ZkSYXpJGIgkrwLhncTUpm6kgnsu9nsgd4W6c70hoG5lHXV+y+
-	 JgBOj37pHQaZL8LeQjimh5tKCpjlVvwseysrvN1+rgNrDoLyU2D1spRyzndX2F1YWBCdD
-	 87erfs1Fi0JXxWG+gZ23jvktzd4UGW6RR5oMIZfr2CQi/3td2go7xD5zZxb1a0xktCxLM
-	 M5QWgbA9mNBi7LUO6aySOli0OA324aXItdzZtPq4lYkjspN+enoumuxbPctALRDSSKw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOdEnj5q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.71
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797492089;
+	b=CqX3/LvVsgd16B0wQX+RdFjrCw76wm0BhgzzW/u4727/DQeSaOb+qFrQFGDePJ64X01D
+	 g0ACy9hkyKaO1kYORsuRv5f/BoUs+v44ktCOmEnQwK1TQoQ4d4bB9yfJLgNBoVUtp70Sa
+	 TmBB7aYu1ZPaV7+etQZQT+9LDyGnpGvM+TLFKk9nHj1oxbb9115tdNh4Kf9B2RQWBJgCU
+	 9dKOVqadbEurgFNSSJsVE7TD8fK1U7RNc3mbORjdMaDhkMh5VAU7qGH+iUzvAwFHG0gAW
+	 P2ujjYwhk9ce1sOVEs8ZQr2j6UOttyeFHo17+ye+CczlAwz4kCSImArAxzCwoZaNJjA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797492089;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=o4uq8vWQKJHSsURgpFDKFwnn5ujfHnltqd4/H3aAcic=;
+	b=kKYg/9XxKkolx/bxgemMkSSa5B1ZkYD7qYxJdAFCW4dC5Oo0vKftdlGC9u9nijsLn+Vi
+	 IYJ/rqARvFOj9suAymYQscIt9W1NfEPgKtYpHTfdmWSNhEQt8cbSv48iDaLnbhAvVFKD4
+	 t1dDGw3G8tLyTHBkKWwXOFAEXwV0lHzLsf1+1I03Iu/DXKPYLo9xWe89PDHm9RPqhGvDc
+	 N7uPIClENCYxcqm2ZrhUJBem2rws7rTzUv/x5TaiUFSR8GtKl85T2gY3IAbvN9dFwHtfJ
+	 I/MnNRMcg6c/9/jyN7bOZnBeB/ZUr6Dw2KAADvQXImcmZ23LY2ok6tUpWX0W7uE5b2Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=o1EfQDW6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.71
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011071.outbound.protection.outlook.com [40.107.208.71])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01953606A31D;
-	Thu, 17 Dec 2026 07:18:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 896FF606A32F;
+	Thu, 17 Dec 2026 07:21:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 896FF606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOdEnj5q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 111521F00936;
-	Thu, 17 Dec 2026 07:18:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797491930;
-	bh=hDaMlAiCMZoV3BiWRbCY7WoAC+q2dUoRjJEPFrE8gn8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bOdEnj5qmuWzvU3bQj2tnGCWxLkt0ADd0aMg/+uiFY++uq3j9GYvBJVb6QIkOogNR
-	 MnehbAXF1PEhT/ILGvqxnNzv7ETwGhDr8xKzAQZAFOFg2nD/D1lL1Jtb8u4zaYPMfY
-	 Q3ib/FAdRlYjiyy2n5D5VcpI6UDCrPS/ukqrBiCiWzWYitoAGFxubCqSHw4PCvd7L9
-	 BMLe4zDuI/48XprODSW+Jex3kJXewSxzaEV9cwcApi0ISZU4Njp3GxNPPxabiRdrha
-	 J6WcKvKK3Lru9iPiINUrPIvIxtLwjWqc3jw8KAabHwOO+Ru7Ye4j1AisObE5dRPX+1
-	 HoBq3Oyzd51Pw==
-Subject: Re: [PATCH RESEND] sctp: validate flow labels on transmit
-From: netdev-bot+sashiko@kernel.org
-To: foresthhys@163.com
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, linux-sctp@vger.kernel.org, netdev@vger.kernel.org
-Date: Thu, 17 Dec 2026 07:18:49 +0000
-Message-ID: <179749192960.3147.5892826658976727253@kernel.org>
-In-Reply-To: <20261214161645.951042-1-foresthhys@163.com>
-References: <20261214161645.951042-1-foresthhys@163.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=o1EfQDW6
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=C5dntUapkaFtJL+ECNjLOBLoJtfRqnehQyKwOo8Sh+r0ZB+A604UmrTff0FbPeviqK0Gppo0xxGi0ec0DkL2Da9VkVupSDGksCrXuGbZH1gra4F5sTTEkJCaVHfKGqdtOFxV9yVv9/dZS82RiS5ZIHsrxtTJrQnnhD3URPCG2/ItAfhSDBMc+koxovf035CY6dYIsXjkFjYuMkbiNOE43Jetbc9kLiMMjtEVoV904wcgNdSn+OKG8veVZxxTcJ6HogObvpN/R48Xijzfz1sxPEuhfgcUfFnGkkPI5pHzqHJSLn6qt32Ah4upNVBpMQc3Tk3Gbe6F57HiYliCtRxU1w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=o4uq8vWQKJHSsURgpFDKFwnn5ujfHnltqd4/H3aAcic=;
+ b=Yc/Y9SCXkuTX9ptnYTjK46NwUxt8ZetMchcuE0FBcVBVidqq+cwnIXmmSOO4BrCi1pXvd6/GnfhJQ0eq6Gh17n1w/o4tHyMUhtUiMUkaFbfEKS6VXI2TyZihe8ArpPss8IpMCgvWuW1XRSPcpeHZ/cp1OCcWvwBob5ugDFXl5O8igS0AZgvsIRMkZW+uNj5fFPUzrhwNadBj26QICSLazDqRdt8zRvVu+rZMo4SdMAwB30X6DJYO4TBXkOH7zVPqokpFIiv+nJCrzadZ7U/1PW4LpUEb4a7QNJQBV3MLpjdTiUGcINkSkeKYiB8jgFc50OtbpyCH22wwHOp0o1BOeQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lunn.ch smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=o4uq8vWQKJHSsURgpFDKFwnn5ujfHnltqd4/H3aAcic=;
+ b=o1EfQDW6IQMODWryPHL57uzezVH/2oEZRAc2U+aS+rf94qj8OkMTT9R15LppyTFuG7RaSYtkYhbtXJ0v+Oc/9stj86vH4bKXzi96ohUKlistWO7cXoQOLxtsKVRrdt3VaP1dZ4q9eve18wbOyKLtL4gJPUrnUDM5rclpFIb9PTQ=
+Received: from MW4PR03CA0287.namprd03.prod.outlook.com (2603:10b6:303:b5::22)
+ by CY8PR12MB7313.namprd12.prod.outlook.com (2603:10b6:930:53::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Thu, 17 Dec
+ 2026 07:21:21 +0000
+Received: from MWH0EPF000D8952.namprd05.prod.outlook.com
+ (2603:10b6:303:b5:cafe::6b) by MW4PR03CA0287.outlook.office365.com
+ (2603:10b6:303:b5::22) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
+ 17 Dec 2026 07:21:21 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ MWH0EPF000D8952.mail.protection.outlook.com (10.167.249.218) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 07:21:20 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
+ 2026 01:21:19 -0600
+Received: from xhdsuragupt40.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Thu, 17 Dec 2026 01:21:15 -0600
+From: Suraj Gupta <suraj.gupta2@amd.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>
+CC: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>, Michal Simek
+	<michal.simek@amd.com>, Russell King <linux@armlinux.org.uk>,
+	<netdev@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<git@amd.com>
+Subject: [PATCH net-next v6 0/5] net: xilinx: axienet: Add 10G/25G (XXV) ethernet support
+Date: Thu, 17 Dec 2026 12:51:09 +0530
+Message-ID: <20261217072114.3620317-1-suraj.gupta2@amd.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,198 +113,214 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MWH0EPF000D8952:EE_|CY8PR12MB7313:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9dbb4d71-20d9-42c5-861c-08df5c0e596b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|1800799024|7416014|376014|56012099006|11063799006|261009223027099003|3023799007|13003099007|18002099003|261026140227099003|261102123227099003|261021121427099003|261022075727099003|261026121527099003|261028144727099003|261021123027099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	2/LnxA2VkufHTAp0RnXflOn5UQUpFrG14Rjngp3W2gXQ82/DJLgzcMGDFXgB6plKMDDZCRwdQDRJIgBuWfnNrKAO3nNLgUjIHk0NkKunP/XnMVQfpxoDB0wf7U5tty027IJtZDu++lb9qf/wf4mnYzlXV2fquiSfU85GuaVJ7Fp+XgSZjjAsO5lq2JJK/ZFjP9XRdxV+C0hTNZXHBf8Tx2wT9Ghfe76jywHfB55rlsI+v0SOSIbXs368RnY7IhKHsOr2zAbWTPyaCN8b/RzYP2KWqQVc21qMI5waRtrO5TpTVBt3Ly95WJ9cdYW4PjbNNY5Hlb/WLFznt3hWUVNEUjTr47Mrb5JncaNPDGiSes1mIAUuB7WLs305D5xf3SYI/LdNMjZEgDtj+AN3vYj49oXbzt0FNJysMSKb7SuyeNP6KOhO5zuUg6o5Ku2wUYoSMS9iq19BERMlBkjVY3Ow63qsNwVEduJiJuERj2Q/kF5StvwaQ9c2Wgx7NfKMDJipjJzFESI9OpHMC53v24H60WF9VVMJ8rilZdDswRJCfXsGJ/3XvTCLemOTv2g7O28vCNf3byejTD+lpeVnSGw4/Ha2JFva2a0kQzaROvHWNYwLagbTPoBunMJ1mGLp5zJWQC+Zg6NEzHvs4P1qYMK1cQ==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(7416014)(376014)(56012099006)(11063799006)(261009223027099003)(3023799007)(13003099007)(18002099003)(261026140227099003)(261102123227099003)(261021121427099003)(261022075727099003)(261026121527099003)(261028144727099003)(261021123027099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	LkCFQWhbvtOvZd9zHqY/ybv+tfg/qEa8AHHPMdhLlS1LEuuXQVU/Z/zuQeGiPJ+dQ+sEmh/gi1VKpvKjBZ1etQJ8ZPBnkQQuxnAy1u/LH4ivTibIzXN1vUoz9qh7YBgzlXKzyjmoMct91rnHRMLoHoaOKKht9aS3mnj0CfsM0ZrjxlY/d6YTJycTKHB/K40kf7h+zTUV/1AxjciRGeJC0y/NiUtqXbOFryAu0OmuM+2GymHlnefNcZxQVvdVTQRh7iCbttUZluFFT+Ut++oH620DWsX53n+wa+/1f35bWOIuXtfWc+sjU0ifv+s2lGo3Vv11ir3WZN24+iqUgxcpwh9n3xiPH8EZ3d6hICX4YXpOsLRwzYUfead8E7/qGSHFJNhRC9NKcgXRXw/YZ7hFOLIlXL66mn6zQyhrF6IElmpaQ41ZwY41nkfuUL+QYBos
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 07:21:20.8076
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9dbb4d71-20d9-42c5-861c-08df5c0e596b
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MWH0EPF000D8952.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7313
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+This patch series extends the AXI Ethernet driver to support the
+XXV Ethernet subsystem.
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 1
+- Refactor through struct axienet_config so per-MAC behaviour is
+  expressed as capability flags and callbacks instead of runtime
+  MAC-type checks in the shared code.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+- Document the XXV IP in Devicetree.
 
-- [High] The new check in sctp_v6_xmit() (net/sctp/ipv6.c:238-248) is too
-  broad, and an unprivileged local user can use it to black-hole other…
-- [Medium] Associations moved to a new socket by accept() or peeloff can
-  no longer transmit when they use a label that was legitimately leased…
-- [Medium] The commit message says the patch makes SCTP "fail with
-  -EINVAL when the lease lookup fails".
-- [Low] net/sctp/ipv6.c now holds two lease checks on the same label that
-  disagree.
+- Add support for the XXV Ethernet subsystem.
 
---
+- Refactor the statistics into struct axienet_config ops, and add
+  ethtool / ndo_get_stats64 counter reporting for XXV.
+---
+Notes:
+- This series depends on:
+  * the net series "net: xilinx: axienet: Fix teardown after failed MDIO
+    setup and open" [1]. Its ndo_open fixes are needed because the XXV
+    mac_init() can fail on a GT reset-done timeout.
+  * "net: xilinx: axienet: Derive RX frame length from residue in
+    dmaengine path" [2], which XXV needs for the RX completion length, as
+    the MAC has no status stream to fill the APP length word.
+  Neither is included here to avoid duplication.
+- The series advertises the core's active 10G or 25G rate only. Runtime
+  switching between 10GBASE-R and 25GBASE-R is not supported and can be
+  added later.
+- Pause/flow control is not advertised for XXV yet; it is not validated
+  on this IP and will be enabled in a later change.
 
-sctp: validate flow labels on transmit
+[1]: https://lore.kernel.org/r/20261209174554.547951-1-suraj.gupta2@amd.com
+[2]: https://lore.kernel.org/r/20261214144754.501532-1-srinivas.neeli@amd.com
 
-This commit adds a flow label lease check to sctp_v6_xmit(). The check
-runs whatever IPV6_FLOWINFO_SEND is set to. If fl6_sock_lookup() fails
-for the cached transport flow label, the dst and skb are released and
--EINVAL is returned. The existing check in sctp_v6_get_dst() is still
-gated on SNDFLOW.
+Changes in v6:
+- Drop v5 3/6. Its ndo_open reset check moves, with the mii_bus guard,
+  to a separate net series [1]; the resume handling is left for a later
+  change.
+- Patch 1/5: Skip the XAE_IE write and the missing MAC IRQ message on
+  MACs without a MAC interrupt.
+- Patch 2/5: Disallow fixed-link.
+- Patch 3/5:
+  * Poll the latched-low link status bit; use STAT_RX_BLOCK_LOCK on
+    cores older than v3.2.
+  * Limit ethtool -d to registers present in every build and stop
+    reading the AN status register.
+  * Update the Kconfig prompt and help text for XXV.
+- Patch 5/5:
+  * Latch the counters in the ethtool statistics callbacks while the
+    interface is up.
+  * Make the statistics work interval per MAC (1G 13 s, XXV 1 s).
+  * Do not start the statistics work when the counters are absent.
+  * Report FrameTooLongErrors from the RX oversize counter.
 
-> diff --git a/net/sctp/ipv6.c b/net/sctp/ipv6.c
-> index ad5c951efdf06..679cfaafc1d0c 100644
-> --- a/net/sctp/ipv6.c
-> +++ b/net/sctp/ipv6.c
-> @@ -235,6 +235,18 @@ static int sctp_v6_xmit(struct sk_buff *skb, struct sctp_transport *t)
->  	if (t->dscp & SCTP_DSCP_SET_MASK)
->  		tclass = t->dscp & SCTP_DSCP_VAL_MASK;
->  
-> +	if (fl6->flowlabel & IPV6_FLOWLABEL_MASK) {
+V5: https://lore.kernel.org/r/20261114182947.2908628-1-suraj.gupta2@amd.com
 
-[Severity: Low]
-This isn't a bug, but net/sctp/ipv6.c now has two lease checks on the
-same label, and they are gated differently. sctp_v6_get_dst() still has:
+Changes in v5:
+- Patch 1/6:
+  * Move the comment on why axienet_dma_err_handler() ignores the
+    mac_init() return value into the patch that adds the call.
+  * Explain the lp->mii_bus NULL guard in the commit message, and fix the
+    axienet_config kernel-doc for pcs_ops, stats_update and internal_pcs.
+  * Keep a single axienet_setoptions() and put the option table in
+    axienet_config instead of adding a setoptions callback, which every
+    MAC would have implemented identically.
+- Patch 2/6:
+  * Constrain "managed" to in-band-status and disallow phy-handle,
+    pcs-handle and the deprecated phy and phy-device spellings.
+  * Add an optional "ref" GT reference clock, clarify that the second
+    clock is the GT helper (dclk), and require the first Tx/Rx DMA
+    channel pair. Note that dmas and dma-names pair up by position.
+  * Add xlnx,has-statistics-counters: the counters are a PG210 build
+    option and no ability register reports whether they were included.
+  * Explain in the commit message why xlnx,rxmem is required: probe reads
+    it unconditionally and it bounds the largest frame accepted.
+  * Drop Rob Herring's Reviewed-by, as the binding has changed since v3.
+- Patch 3/6 (new):
+  * Split the ndo_open / ndo_stop / resume changes out of the XXV patch,
+    as they change 1G behaviour and are a prerequisite for it.
+  * Propagate the axienet_device_reset() error, previously overwritten
+    by phylink_fwnode_phy_connect() before being checked.
+  * Clear reset_in_progress on the __axienet_device_reset() error paths,
+    which the propagated error would otherwise leave set, freezing the 1G
+    statistics readers.
+  * Make axienet_stop() a no-op after a failed open, replacing the
+    per-pointer NULL checks posted earlier, which covered neither the
+    NAPI and interrupt paths nor a failed dma_request_chan().
+- Patch 4/6:
+  * Derive the line rate from phy-mode instead of STAT_CORE_SPEED, which
+    PG210 provides only on 64-bit AXI4-Stream builds.
+  * Program the MAC RX max packet length from max_frm_size so oversized
+    frames are truncated rather than spilling across descriptors, and
+    finalize max_mtu from the MAC's jumbo capability.
+  * Set default_an_inband, request the optional "ref" clock, and skip the
+    GT registers in ethtool -d on IP versions that lack them.
+  * Stop advertising pause until flow control is validated, and demote
+    the RX block-lock timeout to a debug message.
+  * Name the XXV status registers after PG210; two of them described the
+    wrong register (0x0400 is STAT_TX_STATUS, 0x0408 is STAT_STATUS).
+- Drop the "Make axienet_rmon_ranges non-static for reuse" patch. The XXV
+  RMON callback reports only aggregate counters and leaves ranges NULL, so
+  the table was never reused and can stay static.
+- Patch 6/6:
+  * Gate XAE_FEATURE_STATS on xlnx,has-statistics-counters, and gate the
+    TICK drain, the periodic work and the final snapshot on it, so a
+    design without the block is never touched.
+  * Move the draining tick after GT reset-done, as the readable STAT_*
+    registers hold unknown data until the first TICK.
+  * Mask the counter MSB to its low 16 bits, so bits outside the 48-bit
+    counter are not accumulated.
+  * Report FrameCheckSequenceErrors / rx_crc_errors from
+    stat_rx_packet_bad_fcs, and drop "TX Bad FCS" and "TX Frame Error"
+    from ethtool -S, as both are already folded into tx_errors.
+  * Keep collection on the periodic work; queries copy the software
+    accumulator and can therefore lag it.
 
-	if (inet6_test_bit(SNDFLOW, sk) &&
-	    (fl6->flowlabel & IPV6_FLOWLABEL_MASK)) {
-		...
-		flowlabel = fl6_sock_lookup(sk, fl6->flowlabel);
-		if (IS_ERR(flowlabel))
-			goto out;
+V4: https://lore.kernel.org/all/20261006110550.1990213-1-suraj.gupta2@amd.com/
 
-With SNDFLOW set, the label is checked twice, and each check fails in a
-different way. The get_dst check leaves t->dst unset, which
-sctp_packet_transmit() counts as OUTNOROUTES. The new check calls
-kfree_skb() on each packet. With SNDFLOW clear, only the new check runs.
+Changes in v4:
+- Drop the "legacy" nomenclature and use dmaengine / non-dmaengine terminology
+ as it might confuse with MAC instead of driver flow (Andrew Lunn).
+- Patch 1/6: Gate the "xlnx,txcsum" DT property behind the MAC's tx_csum
+  capability, so TX checksum offload is not advertised for a MAC whose
+  hardware cannot complete checksums.
+- Patch 2/6: Reword the binding description to state that the
+  PCS/PMA is integrated into the IP, and that MDIO bus unavailability and
+  SFP module (I2C) management are detailed in the IP (Andrew Lunn).
+- Patch 3/6: Reword the dma_err_handler comment from "legacy embedded-DMA
+  (1G) path" to "non-dmaengine flow (1G MAC)" (Andrew Lunn).
+- Advertise only the core's active line rate.
 
-Should the two checks be unified so the file applies one policy?
+V3: https://lore.kernel.org/all/20260831150816.1020883-1-suraj.gupta2@amd.com/
 
-> +		struct ip6_flowlabel *flowlabel;
-> +
-> +		flowlabel = fl6_sock_lookup(sk, fl6->flowlabel);
+Changes in v3:
+- Dropped patch 1/7 ("clk: Add devm_clk_bulk_get_enable()"); it has been
+  applied to mainline as commit b698927accb1.
+- Patch 2/6 (dt-bindings):
+  * Added Reviewed-by from Rob Herring. Thanks Rob!
 
-[Severity: High]
-Can an unprivileged local user use this check to black-hole other users'
-SCTP/IPv6 associations?
+V2: https://lore.kernel.org/all/20260806181153.1213996-1-suraj.gupta2@amd.com/
 
-fl6_sock_lookup() only searches the calling socket's own ipv6_fl_list:
+Changes in v2:
+- Patch 1/7:
+  * Add Reviewed-by: Brian Masney <bmasney@redhat.com>. Thanks Brian!
+- Patch 3/7:
+  * Split the XXV binding into its own schema file
+    (xlnx,xxv-ethernet.yaml) instead of extending xlnx,axi-ethernet.yaml
+    with if/then branches, per Rob Herring's review.
+  * Add a multichannel (MCDMA) example.
+- Patch 4/7:
+  * Require both GT reset-done bits in axienet_xxv_poll_link_ready()
+    so polling does not exit before both the TX and RX resets complete.
+V1: https://lore.kernel.org/all/20260723123838.125145-1-suraj.gupta2@amd.com/
 
-include/net/ipv6.h:fl6_sock_lookup() {
-	if (static_branch_unlikely(&ipv6_flowlabel_exclusive.key) &&
-	    READ_ONCE(sock_net(sk)->ipv6.flowlabel_has_excl))
-		return __fl6_sock_lookup(sk, label) ? : ERR_PTR(-ENOENT);
-	...
-}
 
-It doesn't check whether another socket actually holds the label
-exclusively.
+Suraj Gupta (5):
+  net: xilinx: axienet: Introduce axienet_config for MAC-specific ops
+  dt-bindings: net: xlnx,xxv-ethernet: Add Xilinx XXV 10G/25G Ethernet
+  net: xilinx: axienet: Add 10G/25G (XXV) ethernet support
+  net: xilinx: axienet: Dispatch statistics through axienet_config ops
+  net: xilinx: axienet: Add statistics support for XXV ethernet
 
-fl_create() sets the netns flag for any EXCL, PROCESS or USER share
-label, or any label with options. There is no capability check, and
-nothing clears the flag:
+ .../bindings/net/xlnx,xxv-ethernet.yaml       | 148 ++++
+ MAINTAINERS                                   |   1 +
+ drivers/net/ethernet/xilinx/Kconfig           |   7 +-
+ drivers/net/ethernet/xilinx/Makefile          |   3 +-
+ drivers/net/ethernet/xilinx/xilinx_axienet.h  | 101 ++-
+ .../net/ethernet/xilinx/xilinx_axienet_main.c | 621 +++++++++++-----
+ .../net/ethernet/xilinx/xilinx_axienet_xxv.c  | 661 ++++++++++++++++++
+ .../net/ethernet/xilinx/xilinx_axienet_xxv.h  | 118 ++++
+ 8 files changed, 1474 insertions(+), 186 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
+ create mode 100644 drivers/net/ethernet/xilinx/xilinx_axienet_xxv.c
+ create mode 100644 drivers/net/ethernet/xilinx/xilinx_axienet_xxv.h
 
-net/ipv6/ip6_flowlabel.c:fl_create() {
-	...
-	if (fl_shared_exclusive(fl) || fl->opt) {
-		WRITE_ONCE(sock_net(sk)->ipv6.flowlabel_has_excl, 1);
-		static_branch_deferred_inc(&ipv6_flowlabel_exclusive);
-	}
-	...
-}
 
-So the sequence would be:
-
-1. A victim socket sets a label with SNDFLOW off and no lease. The label
-   comes either from SPP_IPV6_FLOWLABEL in sctp_apply_peer_addr_params()
-   or from sin6_flowinfo in sctp_assoc_add_peer().
-2. Any process in the same netns calls setsockopt(IPV6_FLOWLABEL_MGR,
-   IPV6_FL_A_GET | IPV6_FL_F_CREATE) on any label, with
-   flr_share = IPV6_FL_S_EXCL.
-3. Every INIT, DATA, SACK, HEARTBEAT and ABORT the victim sends is now
-   freed here. This includes associations that are already established.
-
-Before this patch, these associations worked with SNDFLOW off.
-
-This also rejects labels nobody has leased, including labels in the
-RFC 6437 stateless range. ipv6_flowlabel_get() refuses to lease those
-when flowlabel_state_ranges is set:
-
-	if (READ_ONCE(net->ipv6.sysctl.flowlabel_state_ranges) &&
-	    (freq->flr_label & IPV6_FLOWLABEL_STATELESS_FLAG))
-		return -ERANGE;
-
-An SCTP socket using such a label can therefore never pass this check.
-
-Would it be more precise to reject only labels that another socket
-actually holds exclusively?
-
-[Severity: Medium]
-Does this break associations moved to a new socket by accept() or
-peeloff, when the parent socket legitimately leased the label?
-
-sctp_clone_sock() starts the new socket with no leases:
-
-	newinet->ipv6_fl_list = NULL;
-
-sctp_sock_migrate()->sctp_assoc_migrate() then moves the association. It
-keeps asoc->flowlabel, t->flowlabel and the cached
-t->fl.u.ip6.flowlabel, so skb->sk here is the new socket.
-
-The parent created an exclusive lease, so flowlabel_has_excl and the
-static key are both set. fl6_sock_lookup(newsk, label) then returns
-ERR_PTR(-ENOENT) on every packet.
-
-For an IPV6_FL_S_EXCL label, the new socket has no way to recover.
-Requesting the same label through IPV6_FLOWLABEL_MGR fails with -EPERM
-in ipv6_flowlabel_get():
-
-	if (fl1->share == IPV6_FL_S_EXCL ||
-
-So this seems to drop the lease holder's own traffic. Before this patch,
-with SNDFLOW off, this case worked.
-
-> +		if (IS_ERR(flowlabel)) {
-> +			dst_release(dst);
-> +			kfree_skb(skb);
-> +			return -EINVAL;
-
-[Severity: Medium]
-The commit message says:
-
-    Release the clone and skb and fail with -EINVAL when
-    the lease lookup fails; release a successful lookup before sending.
-
-Does the -EINVAL reach anyone? The only caller of ->sctp_xmit() is
-sctp_packet_transmit(). It uses the return value only for
-dst_pending_confirm, and it always returns 0:
-
-net/sctp/output.c:sctp_packet_transmit() {
-	...
-	if (tp->af_specific->sctp_xmit(head, tp) >= 0 &&
-	    tp->dst_pending_confirm)
-		tp->dst_pending_confirm = 0;
-	...
-	return 0;
-}
-
-setsockopt(SPP_IPV6_FLOWLABEL), connect(), and sendmsg() with
-sin6_flowinfo all still succeed. The skbs are then freed here with
-SKB_DROP_REASON_NOT_SPECIFIED. INIT or DATA is retransmitted until
-max_init_attempts or pathmaxrxt runs out, and then the association
-aborts.
-
-IPv6 UDP and raw sockets reject the same case synchronously at sendmsg
-time.
-
-Could the commit message describe this silent drop? It could also
-mention that established associations can start failing once an
-exclusive label exists in the netns. The testing notes only cover the
-case where no exclusive lease exists.
-
-The enforcement lasts only while some exclusive or option-carrying label
-exists on the system, because fl_free() drops the deferred static key.
-
-The existing SNDFLOW-gated check in sctp_v6_get_dst() also fails
-silently. This patch extends that silent failure to the default case
-where SNDFLOW is off.
-
-> +		}
-> +		fl6_sock_release(flowlabel);
-> +	}
-> +
-
+base-commit: 3a3cf3118f1f4fa3b5a51f5d88b27dd43737c380
+prerequisite-patch-id: c8894e69d68c93bfa735633e114d5e13473ef683
+prerequisite-patch-id: f5bf34385c746239e83d1a9754f9e2c8d1508385
+prerequisite-patch-id: ad35df3f48ea4049f4b5bcad8d3ce738936245ce
+prerequisite-patch-id: 8105f0d3af85df7aff29219b541efded94a10c77
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214161645.951042-1-foresthhys%40163.com
+2.25.1
+
