@@ -1,110 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797475532;
-	b=lIX3gL13p2UTisShUyHsRR2zTAHdZkz+PSsGxGjjuJnFjCnKLKH8poorx812kLZrgTls
-	 oeS0VeeWdvSpcmGQB2EgBP/SqkBzuEaNav/GcVnA77iPW3V6LERYpZdIPqwy05R2YsuBu
-	 ibiLuNA93u3CS0ZzvczZ0lkuCGlDXevV67Az0NeMlsJlCISO6PcTkzsxkmsN5HizRzuns
-	 AItPc78BbA0YotG72+r1gxfvQwvBQ4E7x1E+x/3E4JxWmFlW5Niy3gYvaAO/Jm5ShGAl+
-	 EfwztHTgTMr7EvfyF62U60nIQTaBJi3Is3Mnq9SKMtFN16LGVKpmpGGENBtqeMyRO8Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797475532;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:Subject:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=fdDNVfvPR9fLwFMsy2A0IVO4SHy1YuD73Eb2SFbvFDA=;
-	b=g+x/8fGpKfokNrDbR+ltICtoMYKHTYeeI8afEjPO+XS6hGwTbzgKN5VIUDf/SpF6E/o7
-	 LwWLPPOgBY25z8wCdOodKARLKoY5pG10I1lu+RrpYa/b1UH5tTKO2HDwZjvxt6TrpAcNh
-	 VvoTFB/YaIYTkX5R17IgiMN15OcCcBBy6ZFq6bUc84YEMlOU9FHQ5G2/NdVS4Qz1C5SPU
-	 XyZEY+mi9TnarxIw5t5oCRv1JTE5jCC3qaYpv4cCQwS/6IK/uWnW1cmayXCAr3vor0w0n
-	 3bu5HqMT7zvdDpo+eins+Apgn4r7cczY5R6IzrPEWzP6SiGYIUR+oj2ud8M4hpphnzA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=johnmcgee.net;
-	spf=pass smtp.mailfrom=johnmcgee.net;
-	dkim=pass header.d=johnmcgee.net header.i=@johnmcgee.net header.a=rsa-sha256 header.s=fm1 header.b=NFwUQ+7m;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YXEYt3QG;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797475583;
+	b=vxcSIpkOBs5IeaPsIdGFhidrPaFZZQIAtp4R1X6qziGGZczEBemxb/1xr0U7xWIoTc/H
+	 kQIYWfsILK/1g9J+lUzQt/0ycsSEU2GYfoxTfTwtt+jR4nKEpSJGGnmSloUH3RvPf/XbG
+	 m+7p4hwXsc9oxz7iiSb1PsuTv2b7PzptbU9gqUN2jv4EbkobkOZMq4e6E0vh1u1zwgwtM
+	 qncaCYEy7NLzBEpyYWxLs3BrVKtFMRZWtAgFelEK+rqcOrIsDCGaNP37E8m2aKRMo26l4
+	 Dnm7MPX6wENGdYX83xk8IwOlBfhiSSxnAvXE7hsRvysaboPHCcd3ykTENfTJQ0iuJ3A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797475583;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=OOBM9fC7Ltcs8HGxy86mSfWV48iaqBUGvxn0rPAkVM4=;
+	b=SrHUX/SOEGvF2fGLZggiCzxV6WvLL7GOuiOvjmN/UI7vVkJLnG1CUgDXEb/BlliLHRPY
+	 daHLLnvrsIV08MrgfqYNmJLAcJhOVUuBkJFyDSUve2uAMqEpHH8BrOz6/4+F1oQLM1iig
+	 oomam+YNKwIDs+HAmy3CAtMJJwGGTyKwXhX0t3rCCTO6v3FMIJd/atgUE17uCM4/eSyQ5
+	 7kvxPDs4fnD7Ro5SiDjno3wWyMXxvS0f4wygJq8GXWYuttKUR1dE4refIZxcE4D49YLKM
+	 9dxILAL4OPLxcoJOTMMPJMN6sYJxaR40oXH6doiDTeJCgYzqhQRdAkh7rmfwALvQWDw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zeXKvlwa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.173
+Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A17606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 02:45:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06A17606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=johnmcgee.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=johnmcgee.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E47606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 02:46:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94E47606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=johnmcgee.net header.i=@johnmcgee.net header.a=rsa-sha256 header.s=fm1 header.b=NFwUQ+7m;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YXEYt3QG
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 66BC47A0119
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 21:45:31 -0500 (EST)
-Received: from stl-imap-03 ([10.204.2.94])
-  by stl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 21:45:31 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=johnmcgee.net;
-	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:message-id:mime-version
-	:reply-to:subject:subject:to:to; s=fm1; t=1797475531; x=
-	1797561931; bh=fdDNVfvPR9fLwFMsy2A0IVO4SHy1YuD73Eb2SFbvFDA=; b=N
-	FwUQ+7mJgLw93uWD8V3QSZoDSe5YR8OQi5I17+7AHlSCAe0ynfh3PCuD86CFJFcZ
-	gkeoLEziAKEYDV4xFh9KQP+iYR66968T4ZapEZdL+22Q5C5VSHfReAk3F/Yds5KK
-	lDRC5qCB3QOjTZ8kpW2IEzXptCsmXkAgKGCVVGPhn8aSNd7m6HonMDwi/3jYwvyz
-	E/xkaCv5ywx9embAWIizNJi2YAwyQ0h838ngc7elqm9ve7uUaSpGeI01oWFmKMBd
-	/LQaRzrV+WjPWrlKPu33AQzQH6pELhfQOxdRt4H6VHLI9YE0bfOH7Wnro//TJGHt
-	7W7kt9nIWRjXM8BKAEgRQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797475531; x=1797561931; bh=fdDNVfvPR9fLwFMsy2A0IVO4SHy1
-	YuD73Eb2SFbvFDA=; b=YXEYt3QGZus69fspebjiIPIwZotyIYGupFp37rtJCNWz
-	0wWNvy2oA8HE9SNxZve70vuBUK8rOSpsH9vk3Q29eFDjV31EcTeFZ7zv3+4Naw9X
-	7Vh6o1RyukSU4diIw+lCt/jOoOkTpUsFPee3m1fvYcEzoHZaani6IYKKnitmGK0n
-	AD4QxDoxhtJg8mZJLffH8pyzw/PKuJNbxdtJoHB9ixenFsh+5q3HAwrlBzBlDtcM
-	jcB2L4lMF/+URIPQ0CVvcNFjzBGfQNchPKlej+ChMNdiGMNWCH2299qNfof7+ILE
-	kGyuGMMSyn/xm5GchzCxluLxH45+Nbo/6Lsng2XrlQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=johnmcgee.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797475531; d=johnmcgee.net;
-	mf=PGpvaG5Aam9obm1jZ2VlLm5ldD4=;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:h5Xq4ZyFMtcdb5kL4jVSJzFvH4L//Wy1fvOleDmG9wLRlhK
-	EtFdeIKWeWLAF23/d/V7wD2lx5siW0JPMk4pbVOizBTx7m402t6cvf6ugPvJFuhp
-	vaJoXoVaYhVL5JVb9H4nyUv8GOAbGSXqR0Rm7xvkGTryYtHAYwK8w2RS8Z/z+1Pl
-	3CVHiRpMVEwq3xUQpMiymr5/o+OsWur3YB6CZ8e9dM4UT0Wgq+dvtpczawfQo4R2
-	nUDcVG2lhkXwXXHRvf4I0iMBrhhZzl7SAdMS/R5vHd6jTUp+yplJksP0uwCfsOmK
-	/CkbwjrshAuBpasMiMbRoEiuwB9uRO748CPXtyA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:JH1m07F6ZVh60T+zoI9ktrsAi3gk/GFJWHsMRxwTRvw=:ANkGbCoxagGk+3NWEr5TJJ4ZeicxI9L9AkQXyLq8B3Y=;
-X-ME-Sender: <xms:y0wjawCbUjuRdw6rsOGO_y7BofSpzalZMCKJshLJBjlTNYCWBX5oug>
-    <xme:y0wja9XS_DjJDlBaTvRvy3wJWlP46lX7JLHS29qxafPJjLzpWFB8TtYWzMV5JvyvR
-    PnbG-JW8wEt9As6SGxXOtcIatXCYux6HyL8KGGqxzccuHWxzUall7Q>
-X-ME-Proxy-Cause: dmFkZTGHlWJURap2h4EbMCLRJAXlLbpPcdjnmcFRB03nGiU2GfQhhjM0LsF8Dmk2cnJn3t
-    4daWjKPpVPMYraoZQfeTiXN8TKoPvihPq9bf2VEXtGEonkMRI/rFiRFDf2UDarKZLWUkbn
-    U6sgmxOJsSDFGKP+RUbGBiuUInFgAtGuYsfCMRWCadnP+ldlKvwNV+Pgh+nYS9OxefOuW4
-    Z3qzJHBkGOxT7iDMgQZJW6LY70ErQFIlvxwcnU5ATs2+GSZ/NVtNvjoIR9pQUH/u3SkZVx
-    jwDTBieQaXygU5iudSQl8LwJ3EhJdKJ1oX0OuJ8860wjW+K64qp368XG5egCDj2svhKZnW
-    hwqDkjp4HNJ39jCxGRGzPmpbAYKbOIxV0s1vNq35i6gg+Td3EXXX76lt7G8xS2vbLs6+55
-    h/7X0CYy0CmlgGfcJrtitv8qIa+NWDg48vtPLmuviJgorx3693q9tgaR32eMrV5nIE8etp
-    pu18JLP4Vi0bCaRHCj5QR2xGm2oyxKj3wd4uPC7SBXngeKMD3B52Wi6erRcOk4W98DgQm0
-    Iq50pbwd7vU3Elu0FtWDdAIAQF2IOPo0xmh0bnE5PepdoNCVuxpstzQlTHrZfT01fuoXvj
-    a4j/Y0hmq8Kc8BE9TkltcmbueCJ7TS0jagG5Khig2Mo/RxYovmvQCgPhT1pg
-X-ME-Proxy: <xmx:y0wja6pABIHtuIdAXXZma8byvUGQGeeWQJKrTdifjn-TEuyrfktC0A>
-    <xmx:y0wja2dSwKJ2bVzddX2I-PZ4JEisMRHMOuH16jKks9XgJjB9Eym4YQ>
-    <xmx:y0wja5rVIAz4IL7tr33AwE6DvyCP_Hm4bpz40DIwINmX0b-_GGDPIw>
-    <xmx:y0wja3GccW5k-ckJ2T9I0BTuQ1zHMRStefwTaKo1RTRwMe1mSa0aNA>
-    <xmx:y0wja2yfxlXV9Rpfm935-XddrKgguYt-6WHI3t1OFeVHZf_5e3Smbagv>
-Feedback-ID: ib02146cf:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 2DAAA1FC0092; Wed, 16 Dec 2026 21:45:31 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zeXKvlwa
+Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5ecd9a400cbso154747e0c.0
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 18:46:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797475581; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Tns8P25O+nNlyI6TWQHmLUGjAulZT7Bx2LXe/ZtCcGdRiyNLXN0EqFJtW7S1Hi1fP3
+         Be7oo9itQeJa7TYSOc15lrAD3ieKu9SC/+S/HawO57YvxCvM15uyqa/bnbi/2JWIPSSZ
+         OOuKiGKFqjwWkQ+2W7S+kUUvkWJmfROcALA6HhGBC/ihlemj0X9s8+AKwIl8E89GzZxh
+         fNznfTuRSI9/3xKBmamsuatGuWqZK+IDHc7Es8e0OHSdqAbaA6hBH1C3Kw1f592n70DQ
+         h/Lca5DwHrRV0U5R7Qzd8KT/n3bavlkEqp8qeq4ehcQi114s4dPUqhARNdZP7OT343k4
+         WA9w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=OOBM9fC7Ltcs8HGxy86mSfWV48iaqBUGvxn0rPAkVM4=;
+        fh=Uef3Ddt6SS7t0xdvk0mSn2okabCKhuQ0KhqRXUcTb24=;
+        b=ChTFXGg8gUatQmuIYtOwbhL3kfwwT9JutLvbA+oedoSvjr70s3jlMX7Rx0X/TzxyOk
+         D4uUwfj4RDyi9oPi+zvd1n5JjbWc4njcWK0gCeZbYCUhNe1I0Zn2BUfMfeJoaWdtzruY
+         76Urf1N6jdBiSJjvLnc8B5TMRq60bum+Iw8zej5vyDPo9k7YjIlkc7dEVJMoAc30wgD1
+         S3ots/zlGC04HH2Juq23QkIiO/o8O28WWMU17OscCtDjRNvmSz2nUpOA9i3IqQ9HHyQJ
+         ahc3pfWYwZaHufmbovRwioSW+zonrnwFhb3/2BnimlkiLRoc9tucBppX1F/hsq2G6yv8
+         S1eQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797475581; x=1798080381; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OOBM9fC7Ltcs8HGxy86mSfWV48iaqBUGvxn0rPAkVM4=;
+        b=zeXKvlwa2SZDE9Udx8eoJ9TKSmo1nEGt+p1aceoc5swI5fDHuP1b5vxl6iN1QJIZg7
+         +A7Nq4o09fIWxUkLxerdSXUv3SVsG292D4V55sbOKODGiHyO22K8/0pnCsUHTAi7fde+
+         ir2GYUMOaSxlQM7fKk+h4vXN5gWmm+VkMbJcLYDa/794zMRy1JXGCEhsaxyCA5pmP8km
+         /D/KsDn5QHfNIvNLGYrqb9ODe5dDt0WRD8Kfu+5vjtTl1Bi1iQXR3BYJu+JMXRP/rTo5
+         R9vgw3FnInbTXJmBykKjd5xuQKDLFKJ6V/quMkAtr+lJysqKDbpRMM40yxKSSQR4Jo+i
+         X9uA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797475581; x=1798080381;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=OOBM9fC7Ltcs8HGxy86mSfWV48iaqBUGvxn0rPAkVM4=;
+        b=YDmazpSDRLdt1C4BhWwOZJrneBsVdmcrRqF13cY/O66ev7+Cy5zCGFpQCHpgFAXeRg
+         L07Rp2+qQ7XnvuqoYueFuXLIpC5Ubeoz9qf+1XFlVGqzV6mFOfpwQOyDoG6xhOrEgigm
+         nHk+NbzZfzJTH8sePTiihp/ScJolXrv5NThmmOwddPCTZLcYw+Up1oW3APNvLTurqZ0q
+         YZ8FE63YrKAFVFTgDXZXMuugZTmHR3EZzg38Ba7E8VNjOA/B9UdSZfDgoQr2+6xuygxE
+         AVi7pW5XKZ9guikGv7tFifdI5dCUEg7aY2kh/ZlaLWLsleznVDZ2/Ek0HA2HmLSxGf9U
+         LMkg==
+X-Gm-Message-State: AB4q+uFSBGOIwWdA0BVcCnFHrPs+aCvcGWzhGGlr/mDFieEFFvY7n3Zl
+	GPhchv4QtBifj9Bz0MkAqum832fV/B8lPd4wy2y973Idv1NNKCE4hG3D2SSxd+F637Bducd//t1
+	0dRrfY6RFid5QQcx+M2mIH8N0bJgSTVI/oKfKLCp90ytE7kc=
+X-Gm-Gg: AZFdTZdxGB1Vjd4qVwR6NWvN8hbfFQCzc3GWJRzKkCFH2bGN33KBGr124pUPYVBlold
+	vQVDBNtGA4iblLFabTjnkqjyO/x+nT6ptIDvVrLprhjWhIaawRQZC9Rp2ZbH4bGAniJWKHLO6DI
+	hQzWPd3w1PomXE6LfsSkd4+aRVo5vnpEI3ijZlzoFRkWNV7arPuQCDyoLGQrqqc3mT+SmXUBVzB
+	FjJ52xmbzD1BztbXehrnC3ro/cLo3e7++dRMVsZpMHrIku0mVgGpX+wVSBKqr332orxvGvYYlPG
+	oq0FiVH5D62SLSt3Z0VtvsFXSdCUSpZgeiPZNCYrihvgIoBgF9fjdJbTrg0mVJtr8rpo7OWAGyb
+	FacfdIMkX8Yc6rhImMtKHHEECwmO6ghrYw2Elvgxd2VwottFtOFnBXq4a/r32GvljypOCFpwU/f
+	RQ/QHkZ6arW8WkAfeKZKYOm0DY4Gf99kiK8B6AHzAO
+X-Received: by 2002:a05:6122:e011:10b0:5f0:36dd:5381 with SMTP id
+ 71dfb90a1353d-5f1bfbc6d46mr80975e0c.13.1797475581501; Wed, 16 Dec 2026
+ 18:46:21 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -114,52 +100,96 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 21:45:10 -0500
-From: "John McGee" <john@johnmcgee.net>
+From: si yuan sun <a879650736@gmail.com>
+Date: Thu, 17 Dec 2026 10:46:09 +0800
+X-Gm-Features: Aa3M54qTXdQD4h4UC5Lzo26lrxnuUYLeQ_kz51Y79asH7s7iuCSRbLsACrHBh3Y
+Message-ID: <CAFdca_2Gu5rEJcnw_Hga9hSUMUKEdYiq+ScZpMUfnaW_WeGXRQ@mail.gmail.com>
+Subject: [PATCH net v2] udp: gso: preserve outer pseudo-header checksum for
+ non-partial GSO segments
 To: netdev@vger.kernel.org
-Cc: hkallweit1@gmail.com, nic_swsd@realtek.com, jure.rebernik@luxonis.com
-Message-Id: <c5326aaf-9e8d-4ca1-ae84-ba0e0a7734a6@app.fastmail.com>
-Subject: r8169: RTL8125B RX stalls with carrier up after RxOverflow fix
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+	stable@vger.kernel.org, steffen.klassert@secunet.com, 
+	alice.kernel@fastmail.im
+Content-Type: text/plain; charset="UTF-8"
 
-Hardware: Realtek RTL8125B (XID 641), PCIe add-in card, PCI ID 10ec:8125
-Driver:   r8169
-Kernel:   7.3.4-300.fc45.x86_64, with upstream commit 9d71a9bfd9cb
-          ("r8169: clear RxOverflow before unmasking interrupts")
-          backported via stable commit ae0b89abd2a0
-Link:     1 Gbps full duplex, carrying an 802.1Q VLAN trunk
+Cross-host TCP performance tests over Geneve showed low throughput.
+In the test setup, a veth pair connected the gateway network namespace
+to the host routing stack. The receiver dropped packets with UDP_CSUM.
+Packet captures showed that their inner TCP checksums were valid and
+their outer UDP checksums were incorrect. Tracing on the sender showed
+that the outer checksum was already wrong when the second round of
+software segmentation returned on the bond slave, before the driver
+received the packet.
 
-Under normal traffic, the adapter intermittently stops delivering RX
-packets while carrier remains up. TX counters continue to advance and
-RX misses/drops increase. There is no reliable trigger yet. One stall
-persisted for nearly five hours until the physical interface was
-cycled down/up. A reboot was not required.
+Software segmentation of a UDP tunnel packet with a frag_list can
+return segments that are still GSO without setting SKB_GSO_PARTIAL. If
+an inner segment uses CHECKSUM_PARTIAL, __skb_udp_tunnel_segment() sets
+encapsulation and calls gso_make_checksum() for the outer UDP header.
+This overwrites the pseudo-header sum that a second round of software
+segmentation needs to adjust for the new segment length.
 
-Pre-reset register dumps from multiple stalls show the same values:
+In the software checksum path, keep the pseudo-header sum when the
+segment remains GSO without SKB_GSO_PARTIAL. Continue to initialize the
+outer CHECKSUM_PARTIAL metadata when the device can offload the outer
+checksum and the inner checksum does not require encapsulation. This
+also covers remote checksum offload, which clears ip_summed after inner
+segmentation.
 
-    IntrMask_8125   = 0x0000002f
-    IntrStatus_8125 = 0x00000040
-    ChipCmd         = 0x0c
+On a veth/bond/Geneve setup, receiver-side verification found 1643 bad
+outer UDP checksums in 1997 packets on the unpatched kernel. All 1997
+passed on the updated kernel. A separate in-kernel test with a
+controlled inner segmentation callback confirmed that a non-partial GSO
+child with remote checksum offload retained the pseudo-header sum and
+had csum_start and csum_offset set for outer UDP. An IPv4 VXLAN remote
+checksum offload transfer also delivered 1 MiB intact.
 
-On Dec 16 at 09:57 EST, a watchdog confirmed zero RX packets in two
-four-second samples and no gateway replies. It captured the register
-state before cycling the physical interface. By 09:58 it recorded
-9,738 RX packets over four seconds and successful gateway replies.
-No direct register writes were performed.
+On the d712527-based kernel used for testing, all 1995 packets checked
+in a repeat Geneve run had valid outer checksums. The udpgso.sh,
+udpgro_frglist.sh and udpgro_fwd.sh networking selftests passed on the
+same kernel.
 
-This resembles the earlier RTL8125B XID 641 report, but that report
-captured IntrStatus=0x50 and restored RX by clearing RxOverflow (0x10).
-Here, on the patched driver, the pre-reset dumps show only RxFIFOOver
-(0x40). These snapshots do not show whether RxOverflow was set at
-stall onset or whether RxFIFOOver is a cause or a consequence.
+With GCC 16.2.1 on x86-64, W=1 C=1 allmodconfig and allyesconfig builds
+completed successfully on both the d712527 parent and patched trees
+using identical configs. The patch introduced no new diagnostics in
+either configuration. In allmodconfig, five existing sparse diagnostics
+moved with the changed lines. These builds and runtime tests were
+completed before rebasing onto 035e85510185, and have not yet been rerun
+on the updated net tree.
 
-Related discussion:
-https://patchew.org/linux/20261101102720.702600-1-jure.rebernik@luxonis.com/
+Codex assisted with analysis, patch drafting, and test execution.
 
-What additional pre-reset diagnostics would help distinguish this from
-the RX descriptor exhaustion issue fixed by 9d71a9bfd9cb? I can provide
-ethtool register and statistics dumps and kernel logs from the stalls.
+Fixes: 07b26c9454a2 ("gso: Support partial splitting at the frag_list pointer")
+Cc: stable@vger.kernel.org
+Cc: steffen.klassert@secunet.com
+Cc: alice.kernel@fastmail.im
+Signed-off-by: SiyunaSun <a879650736@gmail.com>
 
-John McGee
-john@johnmcgee.net
+---
+Changes in v2:
+- Rebased on the latest net tree.
+- Added missing maintainer Cc entries and fixed the checkpatch line length.
+---
+ net/ipv4/udp_offload.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
+index 8c77f6f95..9f6d4cffb 100644
+--- a/net/ipv4/udp_offload.c
++++ b/net/ipv4/udp_offload.c
+@@ -295,7 +295,9 @@ static struct sk_buff
+*__skb_udp_tunnel_segment(struct sk_buff *skb,
+        (__force __wsum)htonl(len)));
+
+  if (skb->encapsulation || !offload_csum) {
+- uh->check = gso_make_checksum(skb, ~uh->check);
++ /* Keep the pseudo-header sum for the next segmentation. */
++ if (!skb_is_gso(skb) || gso_partial)
++ uh->check = gso_make_checksum(skb, ~uh->check);
+  if (uh->check == 0)
+  uh->check = CSUM_MANGLED_0;
+  } else {
+
+base-commit: c4d02c5edb1218ccb97c886b0ba2034689c677dc
+-- 
+2.50.1 (Apple Git-155)
