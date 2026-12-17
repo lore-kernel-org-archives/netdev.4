@@ -1,33 +1,33 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797526460;
-	b=z9bahlnDRiXhvlrxQxGXttKCpaXRvt1VeGNUR4QutaumwmkXz4egRImucb0LH17zbmST
-	 OpLBUyY5TCdSMSuX0I0i0tyUoKBk+rv8rxjlaJtUxrz+EkVn67ABVmXYj2GtDGw2LvwFE
-	 J5cZI4GgUi18ESgxie7JVKsvkmAXPv/uoTWl23H2E9s2Lrwc/8mv8vethkcDq0Kr2n7vX
-	 C5KBJIy8AtMNrf5lhSKIQ1/s0Z7tx/ZFMTLIA3r0yevTL/deFgrClTKNS4FCyiFkcPnfg
-	 bcnYi6HkrUHe9f0DMVUcn+hWTnCWcBaNYfNwMF6QL4iUgtxDJYWnD2RrhTbNIu9/Sog==
+	b=yuaJ5U6r/XD+ku4QbuvoadfmrMbtpjqER48EnWeFO3Fkj0Nn1DIPPnD7kzWjuqg2v6va
+	 w9bCE9CkknfopR+NqOQAZU/OANW+13b/F2IBF8QBpxRoRMK+KpN39+a9B5zKZu1g4PFW+
+	 GcKcDNuOwFtrZDvqLuMEH0xXizY0UMhAJ9xwE18ZRycZvb363S5PDN1Buh7y2vGav7EUf
+	 y3GqAXx6ron0s1rKDR4cZ7PW6DGLWrKXU2yeXFEZYXy7jh81YyBTny6YRXDxl3+VvT9Qq
+	 feRcey8f2U4VbnvgT3ndSUmeG6FTrMWP7xIaOvpaZ5/ymQq9GLaK5+48+CcGC3aRC7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797526460;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=218Uq5JPSF1VIgksvnGQAOiqByQ1uT+Uduv48R6/yds=;
-	b=v9DY80JpQzi8otyNjXiNugUdpdAK87uISzEs6ZxFQANSkoCal+2dpYChjcNLiFrCvbbs
-	 PMRg4tAb6fnJOOTJjn9lME0JFWZZQ46ZuqA91p60c7/PJtyHRW4voITdRjOnCbRL5VsZr
-	 3e2T7Ba1APnPnNdap83GE+wDGfoovhO+OYS2706S4D7iIW0GkwmcM24a62B0hF4NlzYAZ
-	 NQwxUylBZZNH9JxT85gTog67hQBfBW3yPuwkKdQbtvvYRLJC8X5NdX3r+tVuHzriKwcno
-	 X/5yheAUd8TRV5uCiegbvHwyEy1k2SdVmpTWhuSX/P5VXokzpoL35ZuD0XwmW6y927Q==
+	bh=jCTXtqCIbAX88XAXkMuZzZ5Oj+2TXruOSlLxd7PpJPY=;
+	b=pjlDViawz4/SUjUpUQtrjmkDg4W5537zJ5Hl+e13V/xtTY0/sDacKymoEFOo5UmUqRyV
+	 dldLqx4wBCAkT7u3b+f8I9BcZXlgPBVdvbbgDElteXIPS3/g4Cv6cE94f3B5f7eck3x6b
+	 BYwUVzBQ7qJ4FMo3y+Tw50kgTgit7Km2vbw0BYfCIi87fslbYIgWHImOm38rDdDTt34nu
+	 vpMicq5ZvH5jXs+wv942UwsW9zBTScWkVzfuxxwtqNZdWtHXZrAkoFHCVUeccW9w2TKR3
+	 otca3ZGkwJplA+UqLMviQEhFG04YzNQicF6aF79clI1bT6buwPvEmHB8Smvpqbo/O0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8C0660A260E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B0E3606A6B4;
 	Thu, 17 Dec 2026 16:54:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8C0660A260E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B0E3606A6B4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id C11DBC935D; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
+	id 870F0C9358; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: "Michael S . Tsirkin" <mst@redhat.com>,
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
@@ -57,9 +57,9 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v14 11/15] virtio_net: validate checksum metadata behind NSH headers
-Date: Fri, 18 Dec 2026 01:54:11 +0900
-Message-ID: <20261217165415.20980-12-zakinko@snowrabbit.org>
+Subject: [PATCH RFC net v14 07/15] bonding: flush senders when a slave changes how frames start
+Date: Fri, 18 Dec 2026 01:54:07 +0900
+Message-ID: <20261217165415.20980-8-zakinko@snowrabbit.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217165415.20980-1-zakinko@snowrabbit.org>
 References: <20261217165415.20980-1-zakinko@snowrabbit.org>
@@ -74,110 +74,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The checksum validation only finds a transport header behind IPv4 or
-IPv6, so a GSO packet with NSH in front of the IP header never matches
-and is dropped.  The stack can segment such a packet: nsh_gso_segment()
-skips the NSH headers and hands the rest to the GSO handler of the next
-protocol.  tools/testing/selftests/net/nsh_gso.sh sends exactly this
-through a packet socket with a vnet header, and fails.
+A bond takes the type of its first slave.  The next patch makes
+af_packet decide from the type how to validate a frame, and for a bond
+also from whether every slave builds an Ethernet header, holding the
+RCU read lock from there until the frame is queued.
 
-Skip NSH headers the same way before looking for the IP header.  Only
-IP directly behind NSH is followed; an inner Ethernet frame is left
-unvalidated as before.
+bond_ether_setup() changes the type of a device that stays up.
+bond_setup_by_slave() closes the device first, which waits for the
+senders there are, but one that checked IFF_UP earlier and slept can
+still pick up the old type between the dev_close() and the change.
+Either way a frame validated for the old type can be sent through the
+new slave.  Call netdev_flush_senders() after the change and before the
+slave is attached, as team does.
 
-Without an Ethernet header the protocol is taken from the IP version
-nibble, which NSH does not have.  A tun device without IFF_NO_PI is
-given NSH with the protocol in struct tun_pi: take it from
-skb->protocol there, as the stack does.
+A slave of the bond's type that builds no Ethernet header, an IFF_TUN
+device that TUNSETLINK made ARPHRD_ETHER, changes no type.  af_packet
+sees it once it is linked, and from then on it can be picked to
+transmit: tlb_get_least_loaded_slave() and bond_get_slave_by_id() walk
+the same list.  Link such a slave in the backup state, which
+bond_slave_can_tx() refuses, flush, and then make it active if its mode
+had.  Only such a slave pays for the wait.
 
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- include/linux/virtio_net.h | 50 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
+ drivers/net/bonding/bond_main.c | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
-diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
-index f002c556004c..485caa7ddd0d 100644
---- a/include/linux/virtio_net.h
-+++ b/include/linux/virtio_net.h
-@@ -12,7 +12,9 @@
- #include <net/ip.h>
- #include <net/ip6_checksum.h>
- #include <net/ipv6.h>
-+#include <net/nsh.h>
- #include <net/tcp.h>
-+#include <net/tun_proto.h>
- #include <net/udp.h>
- #include <uapi/linux/tcp.h>
- #include <uapi/linux/virtio_net.h>
-@@ -114,6 +116,37 @@ static inline bool virtio_net_hdr_validate_disabled(struct sk_buff *skb)
- 	return disabled;
- }
+diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+index 042d7c75548f..079b8b11469b 100644
+--- a/drivers/net/bonding/bond_main.c
++++ b/drivers/net/bonding/bond_main.c
+@@ -1893,6 +1893,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+ 	struct slave *new_slave = NULL, *prev_slave;
+ 	struct sockaddr_storage ss;
+ 	int res = 0, i;
++	bool flush, hold;
  
-+/* nsh_gso_segment() gives up once the GSO recursion count passes
-+ * IP_TUNNEL_RECURSION_LIMIT, and the IP header behind NSH counts too.
-+ */
-+#define VIRTIO_NET_NSH_MAX_DEPTH	4
-+
-+/* Skip NSH headers as nsh_gso_segment() does, to the IP header behind
-+ * them.  An Ethernet frame or MPLS behind NSH is not followed.
-+ */
-+static inline bool
-+virtio_net_nsh_l3_start(struct sk_buff *skb, int *nhoff, __be16 *proto)
-+{
-+	int depth;
-+
-+	for (depth = 0; *proto == htons(ETH_P_NSH); depth++) {
-+		const struct nshhdr *nsh;
-+		unsigned int len;
-+
-+		if (depth == VIRTIO_NET_NSH_MAX_DEPTH)
-+			return false;
-+		if (!pskb_may_pull(skb, *nhoff + NSH_BASE_HDR_LEN))
-+			return false;
-+		nsh = (const struct nshhdr *)(skb->data + *nhoff);
-+		len = nsh_hdr_len(nsh);
-+		if (len < NSH_BASE_HDR_LEN)
-+			return false;
-+		*proto = tun_p_to_eth_p(nsh->np);
-+		*nhoff += len;
-+	}
-+	return true;
-+}
-+
- /* Where does the L3 header start, and what protocol is it?
-  * With @has_eth, the frame starts with an Ethernet header, possibly
-  * followed by VLAN tags. Otherwise the L3 header starts at the network
-@@ -161,6 +194,15 @@ virtio_net_l3_start(struct sk_buff *skb, bool has_eth, int *nhoff,
- 		 */
- 		if (*nhoff < 0 || (unsigned int)*nhoff >= skb->len)
- 			return false;
-+		/* NSH has no version nibble to tell it by (RFC 8300 2.2
-+		 * has a 2-bit version of 0): here only the sender says so,
-+		 * as tun does from the protocol in struct tun_pi.  The
-+		 * stack goes by the same claim.
-+		 */
-+		if (skb->protocol == htons(ETH_P_NSH)) {
-+			*proto = skb->protocol;
-+			return true;
-+		}
- 		/* No L2 header to cross-check with: take the protocol
- 		 * from the IP version at the network header.
- 		 */
-@@ -284,6 +326,14 @@ virtio_net_csum_partial_ok(struct sk_buff *skb, bool has_eth,
- 	if (!virtio_net_l3_start(skb, has_eth, &nhoff, &proto))
- 		return false;
+ 	if (slave_dev->type == ARPHRD_CAN ||
+ 	    slave_dev->type == ARPHRD_IEEE802154 ||
+@@ -1986,6 +1987,16 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+ 			else
+ 				bond_ether_setup(bond_dev);
  
-+	/* Here only: virtio_net_l3_start() is shared with the UDP tunnel
-+	 * GSO checks, and a tunnel GSO packet behind NSH is not one the
-+	 * stack segments.
++			/* af_packet decides how to validate a frame from
++			 * the device type and keeps the RCU read lock until
++			 * the frame is queued.  bond_ether_setup() does not
++			 * close the device, and a sender can wake between
++			 * the dev_close() in bond_setup_by_slave() and the
++			 * change: leave no frame from before it for the
++			 * slave, as team_dev_type_check_change() does.
++			 */
++			netdev_flush_senders(bond_dev);
++
+ 			call_netdevice_notifiers(NETDEV_POST_TYPE_CHANGE,
+ 						 bond_dev);
+ 		}
+@@ -2241,12 +2252,32 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+ 		goto err_detach;
+ 	}
+ 
++	/* A slave of the bond's type that builds no Ethernet header, an
++	 * IFF_TUN device that TUNSETLINK made ARPHRD_ETHER: the type does
++	 * not change, what af_packet takes the bond for does, once the
++	 * slave is linked.  From then on the slave can be picked as well:
++	 * tlb_get_least_loaded_slave() walks the list af_packet does.
++	 * Link it in the backup state, which bond_slave_can_tx() refuses,
++	 * until the frames from before the link are gone.  A slave that
++	 * its mode left a backup is not touched: the ARP monitor and the
++	 * 802.3ad mux change that state without RTNL.
 +	 */
-+	if (proto == htons(ETH_P_NSH) &&
-+	    !virtio_net_nsh_l3_start(skb, &nhoff, &proto))
-+		return false;
++	flush = dev_has_eth_header(bond_dev) && !dev_has_eth_header(slave_dev);
++	hold = flush && bond_is_active_slave(new_slave);
++	if (hold)
++		new_slave->backup = BOND_STATE_BACKUP;
 +
- 	return virtio_net_csum_partial_ok_at_offset(skb, hdr_gso_type, nhoff,
- 						   proto);
- }
+ 	res = bond_master_upper_dev_link(bond, new_slave, extack);
+ 	if (res) {
+ 		slave_dbg(bond_dev, slave_dev, "Error %d calling bond_master_upper_dev_link\n", res);
+ 		goto err_unregister;
+ 	}
+ 
++	if (flush)
++		netdev_flush_senders(bond_dev);
++	if (hold)
++		new_slave->backup = BOND_STATE_ACTIVE;
++
+ 	bond_lower_state_changed(new_slave);
+ 
+ 	res = bond_sysfs_slave_add(new_slave);
 -- 
 2.54.0 (Apple Git-157)
 
