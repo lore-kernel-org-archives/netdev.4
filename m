@@ -1,104 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797540227;
-	b=WbH2U9t5jyrp3Tvbik4GIFPVTZZNk41aPt5MTZ3yzc4SDRgkSVo5w79KEsE1SPDlYgz4
-	 63AcJ2ngbXAfrInq7EFN2AzzwMmNKQlVqaAV/EVf3RZ9EM87uj9cwvXSbTCJEmLppo3/5
-	 Ubg7ZaG/RiIyLM0iIElUobKl3GOyx3NocwMqF14ejHwL5ezXAjh8PiEBeumO5sTW8y5fd
-	 BRh5gj60jB0sL0nIBlPfITmrOukLGmHlup7lKHUFHbfqbatFQp9Wr/v6TxwjaxQgG0oW9
-	 8jjUhlzTQwzRSjGh2QxRh/oz68xlzcW98FF7AfY9FwJC3vmEoYqcTeedDDq8aQKAisw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540227;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Content-Type;
-	bh=gt6TUduhZia9BQdMor42JP0EcwvvrOS94l0V6zZzC1o=;
-	b=UUz0e+eSpTtYHhLgfRF8eC8UJeBX11jiN0fZ6fGL4r+nL+WQUhR86xKCBTBnnovIOw57
-	 HSHaktsBGbv3oQxCyIr7gK5cPqy3NIXriVZ3tK1ML4RBssdlyOSdMmpUsFo3dQOdBImfX
-	 xkPGNWwn1QdcCaU/cqbn1ww9U6lLTYkClt75jZT1TVUYv820bqqayAZVN3e7zJYpu/L3y
-	 WhdvWjsu2FnBXB+IDW4rnquKAfHBuAxLPTuMn9LTFtBCkE9tB7Bz+3Mvcibf3L5Fcxy37
-	 8IgKIC9oZxSMvGCWScT6BwWXU9+pHbE65ROu0s7PfsyTQ6F2pjCEJkmgmWLcxxYEgew==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M1mAajw+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797540254;
+	b=CrhUR3+7VZs//dacjCIShsCAi+5c1giCc027Ij/zxX+nuPrVS60Fl8cDCXhpOozeZnuA
+	 o0SnDO4gi96LfM7xYq8SuOPrOf0gnBBx+4h/3xcnQtqvxPioSROXsSZTpwOXRpJ8rDTQk
+	 ywIs1XbX6Y19p9yfWInEErqiQs6+n8HaABWGnjiNPN3X+1lZrHZ7wKYSQAFFwnMPRZUxU
+	 d5P9HQpEh+AcvqaBT/q+JrPzwEo3HGfqvHj6Cgs0Tqy1kG8+nbiYOlm8JY6zwH52pE+aF
+	 n2fQdEq73e09fZdm0/XwardByTsEkjQgF97UxtpYCJe8CbSbh6rTmJPDEL63dEbCphg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540254;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=D3gSinwWUHjjYs3SNgdjkIKS/gp01ziMzysYfW92yb4=;
+	b=2O43+tTLC1u/90ZcG7RWne24t++ZoeGeiLdNCKwaZPqX79RIbEkK2cNX6eAWQ3Qifi1n
+	 WAW+bVfqUy/q/8u/MlQ2ZS+BzIrfHxjCwOL9JjFL1/XeO8yEywgUu8B6KtZt6Ny0agsh1
+	 PpFZ4ApG2UYelASvwmeqkqAS4SBEI/MAFbKaPk1N4QeyAO437A//uyp2zF8Pcf3/FxSt1
+	 LjPSfVv+KxY8gz9sCIIZ5/pHJHp9TFHWfKFCk2u4nNV4oLMkMY3vYSigj0jDxEzPT17Yq
+	 TyWQrdPKasH3JLyziEASqg/UfHiuB3Te+WiYygVrss2xmF5zgHVvXnwkiu+yDb2+X6A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xfexvc+l;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 228F9606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 20:43:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 228F9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98CE9606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 20:44:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M1mAajw+
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6c930481f2cso1739822a12.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 12:43:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797540225; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kLnVM7vkOoKJgsggMSmFseS5HcMjNtK4J21sFPqhyQSIPxsBH6y11pLj9C16F90+7G
-         EzmlbDrnRcej/VG9zwmjUvTyh8jCD65oPycP6yYN7OdE3Y4afXBZR9yf73FuIpRFjcsf
-         0YHR//XwC6CaSr/MftrVL/KnBdJLbRKBDz1jIfeEeLBuLj7GlBm48eIlRVBd7MNtzv6E
-         z2iDIFiHonYT/U8b3mauz65tss4voGFCbmsKO7nxqTQEHLp4maTK6waULPP28SBrnG9g
-         3oYa/2/k/aJOVYUiO4+tCswpQyEo//eleatjzJ8wtpSGgZqWYGQgvVH21PtiZkyzBimP
-         nSSg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
-         :dkim-signature;
-        bh=gt6TUduhZia9BQdMor42JP0EcwvvrOS94l0V6zZzC1o=;
-        fh=rz1PVNKQzjWMMxI3TjITg7g4WSWB52SGPYuQLVXOiVw=;
-        b=sjc9OKyvfjae8C51+FRFDimPWYjqj7fhkWvNhoLYGr+YfpLA3IK1JgejRESvo7RyF0
-         fSyiIKxHkFVk+wi1EFwT7v0L/wspUxNzR9E850G1DNq3VAkyw1997BC7d5FuDN9aVGh/
-         BHf46WqmyMtRonLnQrCRFZ+50rYThoc2qNbmhGf4kZIgehksjb939MhbP4lPjGFvFn4K
-         v6Xzi/BBZudCyIjf8dP2LI7GUCV5o/hhR2F3mD8Mbhw5S45r+76ay9P7yNWi+1d0Mlp9
-         41c1g9qugtKL3FoF/wQbOZj1UWGgZ+6E7t0T6tKqrJiUfYX2i5YfBFcMJ5geP/35aJnY
-         fAtw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797540225; x=1798145025; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gt6TUduhZia9BQdMor42JP0EcwvvrOS94l0V6zZzC1o=;
-        b=M1mAajw+QiVvt7poJ3jhdP4w8bxySSBuyjulf2ax2UiG7nd64StZ/B7msaJ1GduE/c
-         lJPNjBx159wLu6dFeLnn0j/s7lfGV4jPvVBp3WeFRNmuw6MQLcjzqWRXSX8vQOLu4qyU
-         Ea0QX/eIS9G+GcBSNMSkAztFDI1ABaUleieSgLqLh6UhM8fSr2Pcm2JCcvpVsybHxTGS
-         gotWViK86VC48u7jD47H7DiMBQ8r96975H3CpHcTJg6KlCVuQdcjm/bznhXzDk1uR3av
-         YUJywh94lEgj1Go6qzBfxvBzgVMC+MwIMPJq3Xl3tfJobhcgpyt0QRCsW2sFXS7+2jZ3
-         vIZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797540225; x=1798145025;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=gt6TUduhZia9BQdMor42JP0EcwvvrOS94l0V6zZzC1o=;
-        b=xRRh03AIc98ZvafRdYJFQe/7Q4c9RDGdJ6AQGE+hkKq69UHiN/5EqG8G68rcDlvddR
-         8WyUYux8Z6ZlrBfVxLahfwfaaOb5tJzf8vO/HG/3SnCRn/Mt3y4oVfTK6FCoAP5U36MI
-         AcViKgMkZiY47UoaJr4bjgQi3EtYLbb0SzjvNePUzejQR9OWtG300lyEJlzUGoAPjc2N
-         xqEHNK6YBUB+mj39DDy3bxidBrLTAdLfSIPt9AAUPjD5+7WfCHQmBdiRvMbCMHTSesRC
-         TaiR9lHH2hC3dgY6YLxhfn7kutQ4eMylVixU+A2e1mJp1GecBEgbx0yjrWZ1jv76QvEw
-         JPDA==
-X-Forwarded-Encrypted: i=1; AL+hErEFgTkIc6MR4AuXD76DGHmyueDGX1PxxBF6fPH5glI84PkelAoSIzGJ0/ptCmtENZzGGGPJbL0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGMOGHZ5SM/ir6l78tvx0Ywa7ovO5n7PqdY1Ni+40AqU7nbc7SN
-	dU1m34lsOmc4qCrP3eEVIDtPmUPQpwNWrlEOp1zJOmrjw1g+ltytXb3QZb+xHTiO5mjTizE69M1
-	Pwd9pNYw0Gjf7hyoiNLtoLAST8lTEhomj8VoeNMnNSuCD
-X-Gm-Gg: AZFdTZfkmkUrISiNHaxH4CztD6LFxyCIpeDzEadhUtGMVD+KmdAIIs/K3G8enyvExlH
-	FuntC3DPxHUzZQgBIF/fw5vHsc1d7eBb+uh/9CsW6ahMJANqJMaXegkByxzBmyd1LOvAGCS9T6c
-	68rvPKhqAeC8HzlrI6N6bPe8XUsPpEiGgj4Cw8hpK+pdhqK1CRgcA00gE0R6f9HYRZYe+UdS7Mg
-	x7BcVaaGU0adntFBha5SdRUOc4DCXWo8fHzSCfRKqALlCZSuyvgFtlnuPxWyyPV4yQJ3HB1nOP1
-	VrGSbrPO7Xx3+ycAKDhC5djKBZtKsQG8+vjZpIIKOaBf4FbCiHuTxowDMMidkPiLYWwRnIZbanI
-	Qd1fYYZKQe7cHS0Ls0EBs5LYocChMbLL0GkthZqaxQHHK/EUeGdyMUAFPAs01gN7eMwzwb07UT0
-	DUiYyioSv3OHwzcRk=
-X-Received: by 2002:a05:6402:4416:b0:6b1:ef16:1855 with SMTP id
- 4fb4d7f45d1cf-6cb345d6971mr1831259a12.18.1797540225291; Thu, 17 Dec 2026
- 12:43:45 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 17 Dec 2026 12:43:44 -0800
-In-Reply-To: <179753965868.3303.2660577048787623124@kernel.org>
-References: <20261217202748.8783-1-devnakx@gmail.com> <179753965868.3303.2660577048787623124@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xfexvc+l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA5D61F000D9;
+	Thu, 17 Dec 2026 20:44:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797540254;
+	bh=D3gSinwWUHjjYs3SNgdjkIKS/gp01ziMzysYfW92yb4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Xfexvc+lUc5pz43OyNzzWXq+hpYXfGHBJBoktIMgc3L4xzdetZCTDIcp3azBdJuyi
+	 KliigAIHBHIMGjn/FOZXpQWSA4CrPvhhz40u1BE57cBmkZpuuNw33YRjtxikn7zoP+
+	 D8ngGE0N19BUE1JMRCuhF7dxUcyB/Luitys952M3qfz5YbIfsxkvSmQd+fAvngZAYN
+	 U5mFpfkYc1/rDwyI2Qj0vVgTU0Nh1RzFdiLSSbRiYkuElNGbfHy0rFbLqpMq4UUQvy
+	 Ss/DBGfkuNhQoO1kjhKUo7/+kAp5paJkKyhMbaSuBSn/o2gqC1FxoPzPGvPGNjlh0u
+	 FrjrOHi3Adr0w==
+Subject: Re: [PATCH] tcp: roccet: skip the control path until ->init() has run
+From: netdev-bot+sashiko@kernel.org
+To: haoruiqiang@kaihong.com
+Cc: edumazet@kernel.org, ncardwell@google.com, netdev@vger.kernel.org,
+ kuniyu@google.com, davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, t.fuechsel@gmx.de,
+ lukas.prause@ikt.uni-hannover.de
+Date: Thu, 17 Dec 2026 20:44:13 +0000
+Message-ID: <179754025334.3147.16691613796183207808@kernel.org>
+In-Reply-To: <20261215054147.3563120-1-haoruiqiang@kaihong.com>
+References: <20261215054147.3563120-1-haoruiqiang@kaihong.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,64 +63,148 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Beyonme Devnak <devnakx@gmail.com>
-Date: Thu, 17 Dec 2026 12:43:44 -0800
-X-Gm-Features: Aa3M54rao0pxU7vZ5N9hxb8xR4F2Hgb4iac9V8RCw0OjVaTV-FR9JlMs5b5w6fc
-Message-ID: <CAAkBwc0p8TxQL48yZrDKBSc9XnTRPqkyBV9Bo60ZyLHqnpGa8Q@mail.gmail.com>
-Subject: Re: [PATCH net] net/sched: sch_cake: initialize cobalt rec_inv_sqrt
- in cobalt_vars_init()
-To: netdev-bot+sinfo@kernel.org, Beyonme Devnak <devnakx@gmail.com>, 
-	=?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?= <toke@toke.dk>, 
-	Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
-	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Thanks for the reminder. Here are the details on how this issue was
-discovered and verified at runtime:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-1. How it was discovered:
-Hit in a real home router setup running OpenWrt (Linux 6.12.122 x86_64)
-while troubleshooting poor single-stream TCP upload throughput from LAN
-clients to a remote VPS (~166 ms RTT) through an egress CAKE shaper.
-After reproducing the drop via simultaneous LAN/WAN packet captures and
-tc -s qdisc counters, I traced the behavior in net/sched/sch_cake.c
-with AI-assisted code inspection and identified the missing
-rec_inv_sqrt initialization in cobalt_vars_init().
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-2. Runtime reproduction and verification:
-The issue was triggered and reproduced reliably at runtime (not
-theoretical).
+- [Medium] In net/ipv4/tcp_roccet.c, roccet_control() now returns early
+  when icsk_ca_initialized is 0.
+- [Low] The commit message says the only other callback reached before
+  ->init() is ->pkts_acked.
 
-Setup:
-- Router: OpenWrt (Linux 6.12.122 x86_64), 2.5 Gbps LAN -> PPPoE WAN
-- Egress qdisc on pppoe-wan:
-  cake bandwidth 65Mbit diffserv4 dual-srchost nat nowash ack-filter
-  split-gso rtt 100ms noatm overhead 44 (non-ECN)
-- Clients: Windows 11 and WSL2 (Linux 6.6) running single-stream TCP
-  CUBIC iperf3 to a ~166 ms RTT remote host.
+--
 
-Observed symptoms before the fix:
-- On freshly initialized CAKE flow buckets (e.g. after SQM restart), a
-  LAN-to-WAN slow-start burst pushed queue sojourn past the 5 ms target
-  (5.01 ms measured between eth0 and pppoe-wan captures), and the very
-  next packet (0.18 ms later) was immediately dropped by CAKE without
-  waiting for the 100 ms interval (drops incremented by +1 in
-  tc -s qdisc). Increasing rtt to 150 ms still dropped on the first
-  burst because cobalt_control(now, interval, 0) evaluated to now.
-- That single premature drop cut CUBIC cwnd to ~131 KB in second 1,
-  holding 15s single-stream throughput down to ~8.4-9.6 Mbps (whereas
-  local router-originated CUBIC had 0 drops and reached ~59 Mbps).
+tcp: roccet: skip the control path until ->init() has run
 
-After applying this patch (sch_cake.ko rebuilt and hot-swapped on
-Linux 6.12.122, default rtt 100ms):
-- No premature drop in second 1 (Retr = 0 during initial slow start).
-- 15s single-stream CUBIC upload improved from 8.39 Mbps to 38.2 Mbps
-  on WSL2 (Linux 6.6, total Retr = 5, av_delay 527 us) and from
-  9.58 Mbps to 36.4 Mbps on Windows 11 (av_delay 400 us).
+This patch makes roccet_control() return early when icsk_ca_initialized
+is not set. On an active open, the SYN-ACK goes through tcp_ack() before
+tcp_finish_connect() has run ->init(), so this stops the control path
+from running on a zeroed private area. It also stops the false
+"Recorded curr_min_rtt is 0" message.
 
-Best regards,
-Beyonme Devnak
+> The other callback reached before ->init(), ->pkts_acked, only
+> records samples that roccet_reset() later overwrites, so it needs no
+> guard.
+
+[Severity: Low]
+Is this accurate? Other roccet callbacks also seem to run on the zeroed
+private area before ->init():
+
+  - ->set_state(TCP_CA_Open) runs from tcp_ca_openreq_child() for every
+    passive child, after icsk_ca_initialized is cleared. It also runs
+    from tcp_disconnect() after the memset of icsk_ca_priv.
+
+  - ->ssthresh and ->set_state(TCP_CA_Loss) run from
+    tcp_retransmit_timer()->tcp_enter_loss() while the socket is still
+    in SYN_SENT.
+
+  - ->cwnd_event_tx_start runs from
+    tcp_event_data_sent()->tcp_ca_event(CA_EVENT_TX_START), for example
+    for a Fast Open SYN carrying data.
+
+On a zeroed struct these all look harmless:
+
+  - roccet_state() calls roccet_reset() for TCP_CA_Loss.
+  - roccet_recalc_ssthresh() returns cwnd in LAUNCH.
+  - The Open transition does nothing.
+  - roccet_cwnd_event_tx_start() only adjusts epoch_start when it is
+    non-zero.
+
+So no code change seems needed. Could the commit message list these
+callbacks too, so that the reason for guarding only ->cong_control is
+complete?
+
+> diff --git a/net/ipv4/tcp_roccet.c b/net/ipv4/tcp_roccet.c
+> index 23230e315bbc9..9512c18749b33 100644
+> --- a/net/ipv4/tcp_roccet.c
+> +++ b/net/ipv4/tcp_roccet.c
+> @@ -1307,11 +1307,19 @@ static void roccet_drain_update(struct sock *sk, u32 now)
+>  static void roccet_control(struct sock *sk, u32 ack, int flag,
+>  			   const struct rate_sample *rs)
+>  {
+> +	struct inet_connection_sock *icsk = inet_csk(sk);
+>  	struct roccettcp *ca = inet_csk_ca(sk);
+>  
+>  	u32 now = jiffies_to_usecs(tcp_jiffies32);
+>  	enum roccet_state prev_state = ca->state;
+>  
+> +	/* ACKs can arrive before ->init() has run (the SYN-ACK is processed
+> +	 * as an ACK before tcp_finish_connect()), so stay out of the state
+> +	 * machine until roccet_reset() has set the RTT state up.
+> +	 */
+> +	if (!icsk->icsk_ca_initialized)
+> +		return;
+
+[Severity: Medium]
+Does this early return also skip roccet_update_pacing_rate() at the end
+of roccet_control() for the SYN-ACK?
+
+roccet_update_pacing_rate() is the only place ROCCET writes
+sk->sk_pacing_rate. tcp_cong_control() returns right after calling
+->cong_control(), so the generic tcp_update_pacing_rate() never runs for
+this CC:
+
+net/ipv4/tcp_input.c:tcp_cong_control() {
+    ...
+	if (icsk->icsk_ca_ops->cong_control) {
+		icsk->icsk_ca_ops->cong_control(sk, ack, flag, rs);
+		return;
+	}
+    ...
+}
+
+Before this patch, the SYN-ACK went through this path:
+
+tcp_rcv_synsent_state_process()->tcp_ack()->tcp_cong_control()
+  ->roccet_control()->roccet_update_pacing_rate()
+
+That set sk_pacing_rate to roughly 2 * cwnd * mss / srtt, using the srtt
+just measured from the SYN. The calculation reads tp fields and checks
+ca->state == RTT_PROBE. A zeroed state is LAUNCH, so the calculation did
+not depend on the uninitialised private area.
+
+After the patch, roccet_init() only enables pacing and never sets a
+rate, unlike bbr_init(), which calls bbr_init_pacing_rate_from_rtt():
+
+net/ipv4/tcp_roccet.c:roccet_init() {
+    ...
+	cmpxchg(&sk->sk_pacing_status, SK_PACING_NONE, SK_PACING_NEEDED);
+}
+
+Wouldn't sk_pacing_rate then stay at the ~0UL default from
+sock_init_data() for the whole first flight? It would only be updated by
+the first ACK after the connection is established.
+
+With rate == ~0UL, tcp_update_skb_after_send() skips internal pacing:
+
+	if (rate != ~0UL && rate && tp->data_segs_out >= 10) {
+
+sch_fq does not pace in that case either. With a route initcwnd above
+10, segments after the 10th would go out as an unpaced burst.
+tcp_tso_autosize() would also allow full sk_gso_max_size TSO bursts,
+where long-RTT flows used to get small chunks.
+
+This also seems to contradict the commit message:
+
+    roccet_reset() initialises the RTT state from scratch afterwards, so
+    nothing is lost by ignoring that ACK.
+
+Could roccet_update_pacing_rate() be called before the
+icsk_ca_initialized check, since it is safe on the zeroed struct? Or
+could roccet_init() set an initial pacing rate the way bbr_init() does?
+
+> +
+>  	/* Update ack rate. Even on no new acks/sacks. */
+>  	update_ack_rate(ca, rs->acked_sacked, now);
+>  	/* Only update RTT metrics if we have new acks/sacks in order to keep
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215054147.3563120-1-haoruiqiang%40kaihong.com
