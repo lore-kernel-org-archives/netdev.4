@@ -1,73 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797468166;
-	b=RQv/15h1V3wV97rEKOYY556pCZdvr29nQ6feNDrGr8ju6WgmVMX+l3eVa4PNrlab9jVo
-	 0QQOG+Vf9YQASWs1ww1AlwjsNy9TAZEez18cTzyCWXkT4kMXywK9dMUTbDtDke63p2ENq
-	 4B4O6XEHt+/An8bAnCeHUjwoQGSClr4gueHUyqSNeaHOI7L4LmlZzoyCw0TZHLuH51DHb
-	 DQaISsXnIBOVS+dAzxNQ8iRhtJgCZkvbQi+ignKYdYVZ0ZbSbDC3Eemd0/oUrFA/cZoCP
-	 Vw36s8mXYliWX6yv/4QKtvokqwbn75hfVmutoyF9qN9gOds0gPaxBX2QRxbvyf9beeQ==
+	t=1797468275;
+	b=JlOBLlOflpFFAE+/ZE0j7PCctJsllG/9fDQabNrh5W0EslOw2mBTsx2aEGp3kU4qtnBh
+	 e7dRP+ZnOsE018lLbnuBkS0ZXibCG1lWt/zcOwTmnT5Y6Yh66PyP9gIBH7A/q4dV7b0ex
+	 9l6+0BCK+JGcmIk0/kRGAywdpYtx5eto813C1VIT6QARpXXGbJ3SGDuDXbKm70ailTG+e
+	 NmTE/DYTYVaSOYdZi4cRrq10ZdLX41BEeDgkuyo5P0lhJ+2q36WHAtZO8JPBF+ng0/NUk
+	 En4hnSlQ4IJVELVHbp1Bj+LRumNMz7elW8tbC5pAThf2tc7CjLMzA+rSCFUjIp1l+qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797468166;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=HOLsu0b7y7zNYQ5ka48+/koGG295RQ3+j+CSP9n236s=;
-	b=QpiXWQZBS48bV1Io5KFjPfzD5mIa8lRADxc1Jpw5B0dPT73Uu2Mjjyw/MuEIuTG8rojw
-	 SvPACLfOmSpGOg5xpAFh4LGAHKRjNJk+caZt47Tri4JH8hYNtNBXxi44KkFLYx5YQwviu
-	 Sn42nERRPt0jvyjtbm+XaliswhVSfpvve96/riM1rRKwxaHEOdJbA5a8p3pmxc2QHAhRl
-	 sP+Mw69HYPl40asnLPgJ0RMEQJXW/6/dcHUBxNzWvqsebGa7yx6Hg/Snhq0F1kuxemHiH
-	 E2E0H3gFXArwHUreB9f2sn3ZDYls8zseMkWll/apmUH4eMHhMZaWp4/C2bMPeWtMyZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797468275;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=0/uzDuUHu0dKPW8wHijNt2r8uuhdcHm2xZG+qO6TyB8=;
+	b=AP5GnsyORjgpev3mMTXgzo0QiunJzS3FVDcuggZdDCqBlkCXMk0lNuiJTF0h+wxXXq+5
+	 HK92UIqgzcRpiCqMKYXa90HUBRsIsMEPluoW/6MEoIEI415FKhleVn5IvGs1/dITvSPc9
+	 pfW9xjoDDzCRVSaQ44eSm4oU1czf75lvio1Iudzu0BzQRtOKK2rxfWEj7gPn53/fD4gel
+	 dNBmRVA6JL4B18nETjXKwv8jNrob1zGXwDjPjInMjV9Nw8o7wQre9xksN4c4kAYx1njRD
+	 d1UFqiuCAp/eN2jt5hMjSb+3NRDmrpt6TYPykYhCvCsBMSTpIFzYWmexOmS6O8I5vwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GS530hRh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Agg03W5W;
+	arc=none smtp.remote-ip=209.85.222.197
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6CDA606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 00:42:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F224606A321
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 00:44:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F224606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GS530hRh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 842431F01565;
-	Thu, 17 Dec 2026 00:42:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797468166;
-	bh=HOLsu0b7y7zNYQ5ka48+/koGG295RQ3+j+CSP9n236s=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=GS530hRhjb7k+m+4+18/9Cljv0a3KgPHPDZGf8TdlOZxZWQOw7XrA8L8YUoNBa/yC
-	 YfISn7PcCk6U/9Eb/LZBU7qhUwzxQbD16E0y6qN8aZdNwT99lHLtBynl9T6AaAfluL
-	 E8vQS5AyT0K+NA+yTb9XYYMUyYRKePU/oHl4BFa6eQuJW+KzddKXFQf9YcNVSOAH6x
-	 wybmzWk70V/UTIuKkWZtduTzvQ8DTilZy+KpAz+a0uIiw0DQ9uoa/y06k4CNBWSzC1
-	 vtb1AI5lS/+M/cgF2Sgk/F6lwFZFJqdVN3DoDEZzr0+G0J5yUU9DKE+Z+91bjq6Xl9
-	 VSsiz/qXCsLNA==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id DF8B8780043;
-	Wed, 16 Dec 2026 19:42:45 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 19:42:45 -0500
-X-ME-Sender: <xms:BTAja_3Cc7sAqQClERFiBNlQLYgYBXDYC7CRwst1i7q9gq_vNvWl4Q>
-    <xme:BTAja44nRNSXjvHsDJ2RiG07IJDUWli5L15qAD4RUhihIwZI4JBlK7jgCbQowzo-T
-    grZWsNxjn0WDuJFT0Ei9eLmsehl64x03kiRNXnluhzf52XYFNJloCU>
-X-ME-Proxy-Cause: dmFkZTFEA9gGXmqYJ6axvX4Fu89CWs2OqNCk9xpolpnIXR+KSofF2g7sPOhgb5GKRzR5iZ
-    2Hwk+ZGS8PB2yYDR6UGYC1a42owe//UEMqzYfwh8iY/+5pDh11JDVsGkj0h55vNvLecE9V
-    hDpsuThl3vr7mJkrGVLobMnptOEchNjtDKAuwHFIJCKZWfQ3RTZpPPvzDTnN8IrSvGBLsy
-    OvS9w3iO5lAigyCIKWAD+01aap5cBB80c/b0YBrG+4nY2Eed8SRGIwq7vW2qk12dThrUxY
-    g7utiOVZRnOHmJyMacympQ693iUq8MJc5q4D9m1zvrYBso4K3Ia7cQKfqcVyftDJ6jSUEm
-    tc4CHtLtwrOXG3PCoTBpwPb9fvQy+CwiRbJ+L0btMLfzrm5EqD7XoGjJ9uAPihP5viEWKm
-    T7dJ3dCWzti32/ch7KhWfD0E+lFaWYTjwhwZamwgdChPiwisgUmX75rVbQ7kl6urOXW1u5
-    CZOavOLK0F9AP90mZztE7fhdEEB/7Zgci6H7l4W13RSMRBohecUSw0aPcRZQLxrAKuPyIc
-    htkOqyqa5kLGfWdHXSWQMcfsnwpIqie7t0BS0+ocpQTnCp+oF606DXqA6j9fe5JQw89PP2
-    +DtRAZUEr8GRJblw9/RlRK9MR0+QczCWLdS9S8pyJ6n5qMV9NwexPt1cB+gg
-X-ME-Proxy: <xmx:BTAja3ZngTIhhlRQzUQ_Ts3wd5W8nGTDDnq6n-9ydGARk-pxfSGLWw>
-    <xmx:BTAjayTkuW_NqZhGQfctjC29PuC1MgnjzKqgHpld_hueL-x2WzRt3Q>
-    <xmx:BTAja2-WGe4hZmpffP19CFQMfsoIgwFrSN5_brPieN-sxQEUHTQ2ww>
-    <xmx:BTAjaygykgvSNB7eCiQOrZfigfgzb6pLTLUIUqWKUZHcLI6ps7MVqg>
-    <xmx:BTAja3aEgPsihNgoc96bTkp1ubFTsDQRY_sJuiKmoRncQiC6McMLL9qD>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 85D8BF6008E; Wed, 16 Dec 2026 19:42:45 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Agg03W5W
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f2373e9b4so29119485a.1
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 16:44:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797468274; x=1798073074; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0/uzDuUHu0dKPW8wHijNt2r8uuhdcHm2xZG+qO6TyB8=;
+        b=Agg03W5WTFTTyFadk8KwGeN43Jn1xM7vGLTuFJG2S3HuVtlOeyl/HcBLXqYcZfejiK
+         rbM3IASFwRbu/+98G3yxIX40e9sPe8RifquYuPX0OJPHobs+FiVXIQ5ae7+ttOQgzxWC
+         ZHG0iuCDt3G/0sao8RcfEvLIg/ClUPRPnA8yILFXqbCRbzQK5HQbalcsiva+9gsaOZlw
+         AaDlaq39yjTgF3wsZfvusMSY0D2Ovh3ANwn2Mp5jkfW1RUnVa+0hfTu+iq56WAPRekzQ
+         h9LXElnqlAympVkDgFVqROHgJ3uY4W7DvxK4jcwPyg/eJ58OtfaRLFD8q0HJ5Tt6noIo
+         ISZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797468274; x=1798073074;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0/uzDuUHu0dKPW8wHijNt2r8uuhdcHm2xZG+qO6TyB8=;
+        b=ana7+ch5odRrA+MgdB5G7rerwv4PMx3JRPVE1NoMtZ5Q+H4B/feIe4jkwb4SCRrpBR
+         Gx0kCb/YqnanCElM5IAFPBSmYjDRMQZ9PqUv6PcXSjcnTP9OcUBiRphhc+wPo6o8QQRF
+         py8V3h2WkCTTvpvdhJ/iQUmnmwp/6ozefnTg7oTRmt1ZQ3nymNn3+7ukb7YMDy6BrStx
+         b1Fa2goRNQ5ISNlZN4LGSPXtOnww8qZsNP0WJ2jPA72TMUSDm7gFOzrYjP+1l71zOzB0
+         NB9wPXam9qgdDHO8ZeAfdnx6w65dAjoB9VgTRdS3lMKnU5/H+O1Epw1exa4dEeBwLPAY
+         BKAg==
+X-Forwarded-Encrypted: i=1; AL+hErEjiVKnJ08WDV9Oc3sYQwjsRFKn6YdInqeB2sx0MEYlCrcb1r+G8/pQ7y+eaYWAaK6okSmFrvY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFinIJbKET+ikmlwQxHrvspcfjeuvuf/RRPxTCPg+qxL4tbHJB1
+	FZkCMa3VufpL7CfcYoCruyHn7g1GBCB1fEzpySiWhgxmly5uIPFPM8nHLLDvmsOlz06DICR2rij
+	wVpzKqXma6g==
+X-Received: from qkak3-n1.prod.google.com ([2002:a05:620a:a0c3:10b0:94b:8f6:1555])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:5394:10b0:94a:ea8e:5379
+ with SMTP id af79cd13be357-94f12f888f0mr8009385a.81.1797468274115; Wed, 16
+ Dec 2026 16:44:34 -0800 (PST)
+Date: Wed, 16 Dec 2026 19:44:33 -0500
+In-Reply-To: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,44 +77,82 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: Af4hSbEc9BCR
-Date: Wed, 16 Dec 2026 19:42:25 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "Jakub Kicinski" <kuba@kernel.org>
-Cc: john.fastabend@gmail.com, sd@queasysnail.net, netdev@vger.kernel.org,
- davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org,
- "Rishikesh Jethwani" <rjethwani@purestorage.com>,
- linux-kernel@vger.kernel.org
-Message-Id: <1797467892.1.2.0@kernel.org>
-In-Reply-To: <20261216163005.02aa58a3@kernel.org>
-References: <20261209193735.17030-1-mason@kernel.org>
- <20261216163005.02aa58a3@kernel.org>
-Subject: Re: [PATCH net] tls: fix length underflow in tls_enc_record()
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com>
+Message-ID: <willemb.1b75332dc151b@google.com>
+Subject: Re: [PATCH net v2] vhost_net: make the XDP batch path drop bad TX
+ packets like sendmsg()
+From: Willem de Bruijn <willemb@google.com>
+To: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>, 
+	"Michael S. Tsirkin" <mst@redhat.com>
+Cc: Jason Wang <jasowangio@gmail.com>, 
+	"=?UTF-8?B?RXVnZW5pbyBQw6lyZXo=?=" <eperezma@redhat.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Simon Horman <horms@kernel.org>, Jiaming Fan <fan.jiaming@hotmail.com>, 
+	Willem de Bruijn <willemb@google.com>, Yunjian Wang <wangyunjian@huawei.com>, 
+	Zhao Gongyi <zhaogongyi@bytedance.com>, kvm@vger.kernel.org, 
+	virtualization@lists.linux.dev, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-On Wed, Dec 16, 2026, at 7:30 PM, Jakub Kicinski wrote:
-> On Wed, 09 Dec 2026 14:42:27 -0500 Chris Mason wrote:
->> TLS never builds a record that short.  But if a send() from before TLS is
->> still under way, its data can end up between the records, and be mistaken
->> for one.
+Haishuang Yan wrote:
+> With unlimited sndbuf, handle_tx_copy() batches packets as XDP buffers.
+> A packet that vhost_net_build_xdp() rejects with -EINVAL or -EFAULT,
+> e.g. one with a bad virtio-net header, is then retried forever and the
+> TX queue stalls, while on the sendmsg() path tun rejects the same packet
+> and vhost drops it.
+> 
+> Drop it in the batch path too. -ENOMEM still falls back to the single
+> packet path.
+> 
+> Found by code review. Tested with a bad packet followed by a good one on
+> /dev/vhost-net: the queue stalled before, both packets complete after.
+> 
+> Fixes: 0a0be13b8fe2 ("vhost_net: batch submitting XDP buffers to underlayer sockets")
+> Reviewed-by: Jiaming Fan <fan.jiaming@hotmail.com>
+> Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+> ---
+> v2:
+> - Drop patch 1, the oversized frame is now rejected in tun [1].
+> - Reword (Michael, Jiaming), add the missing \n (Jiaming), remove the
+>   vhost_tx_batch() call before the drop (Sashiko).
 
-[ ... ]
+Michael (mst): opinion on v2?
 
-> This is a Tx offload, to make sure I understand - in your PoC either
-> the fake driver or something else in the kernel intentionally mangled
-> the TCP payload between the TLS Tx and the driver Tx?
+> v1: https://lore.kernel.org/netdev/20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com/
+> [1] https://lore.kernel.org/netdev/20261208064041.21819-2-zhaogongyi@bytedance.com/
+> 
+> The issue was found with the help of an AI coding assistant.
+> 
+>  drivers/vhost/net.c | 9 ++++-----
+>  1 file changed, 4 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
+> index 4b325e771645..438a0ef11a75 100644
+> --- a/drivers/vhost/net.c
+> +++ b/drivers/vhost/net.c
+> @@ -824,11 +824,10 @@ static void handle_tx_copy(struct vhost_net *net, struct socket *sock)
+>  			err = vhost_net_build_xdp(nvq, &msg.msg_iter);
+>  			if (!err) {
+>  				goto done;
+> -			} else if (unlikely(err != -ENOSPC)) {
+> -				vhost_tx_batch(net, nvq, sock, &msg);
+> -				vhost_discard_vq_desc(vq, 1, ndesc);
+> -				vhost_net_enable_vq(net, vq);
+> -				break;
+> +			} else if (unlikely(err != -ENOSPC && err != -ENOMEM)) {
+> +				/* Bad packet: drop it, as sendmsg() would. */
+> +				pr_debug("Fail to build XDP buff: err %d\n", err);
+> +				goto done;
+>  			}
+>  
+>  			if (nvq->batched_xdp) {
+> 
+> base-commit: d7125270506fc835861b11c289d2202fea9fc777
+> -- 
+> 2.43.0
+> 
+> 
+> 
 
-No, the main reproducer doesn't mangle anything.  Its fake driver only makes
-veth claim TLS offload, and the bad length comes from userspace.
 
-One thread is still blocked in a plain send() when TLS gets turned on.
-When that send() continues, its data lands between the TLS records that
-another thread is sending.  If those packets go through the software
-fallback, tls_enc_record() reads user data as the next record header.
-
-(happy to send the setup if it'll help)
-
--chris
