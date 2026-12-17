@@ -1,61 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527644;
-	b=mDLERGnjDZCPoEMxKrln0REMQquKeJMzMGpXa0v22Ocu7IizngT5Yin/V4Vz8j6yAM06
-	 KtjdDw2QNeaoSGz+Wyd33XL/WaHA9o+4uSnsZ4pVx68Imfp9WJn7zSHRmvxmg8yKKvwLP
-	 XpQKFGDZkBqccWiBSaeVxi8bNugHE6rKL0QzYl2o0V4qOm/2OqIDwnB2zsg9NUlL1kcD7
-	 nkXQlU5CxBH+xpKuLWuag8sppsmGC/Sx2gJ2oyiTvyl/YP/XrfnmhSDzoRxOzxcWv1BYu
-	 hKRFGRwSYotpVzUxUnkm2dA5E5fpC3ze8ZnLx5j2m9Ic2yiaup3Glcm5saIxpAjZakg==
+	t=1797527652;
+	b=vPyAVyugcG7fQF0kruPzOqBZ2h48IRQuHAr355ApWg7O1Fi+DSBwFqwJwDFLRsOeBjQY
+	 L5NePWP+608733sLrPdxpodfWiaHaRtPwD+O3WyFuCRUJYTgkEGLhS98PXHXvGb9L9kWC
+	 BSRIYrb/0kEM6WOr3tP+HbuyQmqSuIH5VEwCI56ufAOxVYh45ulemKj0AVUHH5jfU8nE7
+	 L6tNgGn2duff4mvyPEta/A95n8h/F/ZwnCAujDhCdiyHIke8+UcOxKnELYdRvk7mVvBRH
+	 AU3rdL9TvW4N0EMQ8xhvD5OY/WvgUFT7dZadKpOhFqccueDm/h/n4xoYdizsK8OywCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527644;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=9jBVRPXWyCNo5KTa/A/0WErWH/AUYaEqW3UYMvUyALw=;
-	b=UuZhE/+cAPPjvAf829UT9BrhLbVWsx6ruBTC5i0oiFGJ/8r/AFADXmF41h4lyTMU4HJu
-	 qEy4dDY09hQR89ytUfy9Q2vftFaLgPKYuMA/xhlF8Ri3y2eXePUwluSBkf8tbF3bg61wb
-	 NTKnxDbvHovDue6c6NJPwWenYAuXkAeJjAOh9yGku8nnB1RC3jSEfXtz9OmN5/uGb+tJ5
-	 7uiQgQnvQo6m3dNsKut9f2JdafZl0UFd5XbAk/fDNBl8czyHcByZzgR9lZziYmaBl3IDO
-	 y4nvx2mK1a0hOOiNJeM5YKNBNT9krtP3LoVW8ZaC9RhkzdtsfRcOV1YxOPSnPHvkk+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527652;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OqHPWyRd+xJseiziZ8uWD0X3z+Ls4Evu/M9u89Iht20=;
+	b=j35mC0llUJXXZg+tZyRePWv5n2aLrIA6efWHvPiI5de4YkbtZjKo4V06pb3seYkcz8RB
+	 BF6Aqdu9dvYOdvB5iJZyuvUTH4JJdBhdtFLXug+gZ6PQx3pnhkH/VUAOnUs2Yzc+Hnv1Q
+	 z44UZHlJYDelvjUZBBc5a9sNzYHEaaFP44TriVWpHRlJB7fuUMyRmahpFjY+xMVbVzE7i
+	 175jis6zEQjgorBOFVNX3hBEKDooK7xmGsWyFqFLoJK/kbkNzfhnQSqkvx/rgQqSyGMO/
+	 XWdmjoqOh+VKwPZzD0Y1e7MUQotoQXVxwrjn5qi4/SZM3DsKJH9BGr9KoEmwR39qqBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=hS18V6GA;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3A56D606A6BF;
-	Thu, 17 Dec 2026 17:14:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A56D606A6BF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ifwiv5vu;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=RVxeZPXG;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24587606A68F
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:14:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24587606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=hS18V6GA
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ifwiv5vu;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=RVxeZPXG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797527651;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OqHPWyRd+xJseiziZ8uWD0X3z+Ls4Evu/M9u89Iht20=;
+	b=ifwiv5vuLJIqUXNUReDsQP9RdO8NiOaK6wJt4ynItf315FWQXHcv+A19W+Q3SV5c1aOyaA
+	ZFF3Rtm6HkGUVAtlvUBNI7DtqMNNtj2CB7uTwnMhjDIyJO8cupZibzLNI6UuQwtkJ2P42W
+	pf94/AXqueYNtMksauRB/evTNGFYp3w=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-554-rT3vUKzgMG6Rz5ubL8bXwg-1; Thu, 17 Dec 2026 17:14:09 +0000
+X-MC-Unique: rT3vUKzgMG6Rz5ubL8bXwg-1
+X-Mimecast-MFC-AGG-ID: rT3vUKzgMG6Rz5ubL8bXwg_1797527648
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4e4e1376c6fso717480f8f.1
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:14:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=9jBVR
-	PXWyCNo5KTa/A/0WErWH/AUYaEqW3UYMvUyALw=; b=hS18V6GAl/VSaXKylm/ZM
-	EO3nT9wfXTZuw/XPNr/wEo6kggL1XHoit8az1mIT7LkQk+S7/ZkypTy7s/PJ9pT5
-	lxsBjGYCpgFI8oM7WYnVn2+0d8LUtRdnvESBNKWh9mTGc35jTbFN1LEd8XYKekIU
-	rKzRNib46UZaBzzeHRZmH4=
-Received: from jbt.. (unknown [183.173.30.191])
-	by web4 (Coremail) with SMTP id ywQGZQCHQgBDGCRrAyfTAg--.24138S2;
-	Fri, 18 Dec 2026 01:13:47 +0800 (CST)
-From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-To: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-Subject: [PATCH net] net/sched: sch_fq: avoid signed overflow in band credit refill
-Date: Fri, 18 Dec 2026 01:13:38 +0800
-Message-ID: <20261217171338.1107500-1-jbt24@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.43.0
+        d=redhat.com; s=google; t=1797527648; x=1798132448; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OqHPWyRd+xJseiziZ8uWD0X3z+Ls4Evu/M9u89Iht20=;
+        b=RVxeZPXGOrf4WfchGdFc6Mnb1LmnA86msUDcYGiy2ArJqtKCGY5wkLp5THttzjA8kc
+         r4gwuOTxiIpVHkYTzT6WkAurzmMcjwu5/OdcsGLWvPOutIr0hv1RDSqgCqAN+iVx4Lps
+         KxcNPkMrjqlHGSPluBXqaIcUXh84eWKIoQeXKK5cIQhnXtmD0dV1XETo8q0KCm7Of8BW
+         Uyu6w6HCugr7ArOreEDhscpHT6ueREzFxizYkxb+G3Vvo6uAMu4vyg0rgVt5R+001pE+
+         ybl1GBbN/eJ4y21L+FBg4DjBcOLH2s5yg4w54kYBZNz/7VljxH2SzS80yzbHcL3aM7QR
+         3a+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797527648; x=1798132448;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OqHPWyRd+xJseiziZ8uWD0X3z+Ls4Evu/M9u89Iht20=;
+        b=H/2pw76LgR/iRk3b7Q2AxJYXojvDiAFhjJzcTqMNsl+SdCRZKDEZvvngQhyfCzm76J
+         YDDFi5Zxg0mv9W7Lt+1A/rVUopw1aqB589XrjYCN26qN/erw5ELmNjsPHsI1ue1sKx6u
+         c41RwVOTAsp7B14EgtQBtO+GjIvl1EsygN+Uwm835jVvY+AGLE6E11dETdeaoHLtOMV7
+         ePXiIdcTQDxPi957yEdEDwrirhITWAn/pXhCd+demsUUrB/bGLTimj0j/nqtijhYDY7D
+         EnBPflpxO/eTd00W6VnbDCBzrEE055lsp9X+vxgHx99XTMyWjSUUIuCRoo176lJLWUbX
+         zFsQ==
+X-Forwarded-Encrypted: i=1; AL+hErEcE0WQp31hdv03nkPKRRMIQXRDgD25rpG9CZ0o0PfjINeIxLzNk93+wDhj3KaQyYIArrtr/SY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1tHP3rLeFVc0bvUoKtHjP1oOXgHCO0zj+PteOl3h67Bdf2kVe
+	rZT696fmq+o9+yB+M8/MiU98A6nRX68em3mL5LHAXVL6Qx8cyJ03duYQsdEexPeI+5LfhvqouRE
+	4w8Mh9+y/IdDZvlXvdrzhgBqrvTY64TC4QuMZWPRamcfDVUIoe3RXItty3A==
+X-Gm-Gg: AZFdTZfFJJpfTrXAqYCxykRX4OzQEB1GDNEW+UwiWYHmSPhshP0VLMyRHZYkxBNcjug
+	5Mxq5veUYeBABWAjRcNrz2SJGiz+SBRMRIbiYRvv8Ctj5VtpYBWzN4QTZViVUgF8ggnMUVYTUdo
+	Gn0sHegRl2rZWapw6rzI8KCVDX40kWPta+7Aek1L6kEbbiWiNiSFvbnPzlaHthCAEMG/5qBqEJi
+	8kllVy4T+fA53i2cC0BKoOi0LJ/yjbka2QMxDrrDuXAdBBuVn31zNERX/pJnQLCSlu6aampJALO
+	+9xjx/RAc0hd5MbjxO0XEy9bjWWOh/Ih5KnBdXupQ5zle3UBeaE1hIQ2WAWbhVGyKjLSzLGmrH1
+	4VQdOlLa5kK/33RU7dCrfDwWFu9LjqJ4kYH/zdn2zZCBoIElsrdSHrEpxLFGgG3R/4Y3r0uq8mO
+	Q7j8fD9GBmack7V6l3ZYceY4cHilq5iGLKU2NpMvVvJpMcPo/rcbXciCM=
+X-Received: by 2002:a05:6000:613:b0:4ec:d913:46ee with SMTP id ffacd0b85a97d-4ecd9134961mr1728613f8f.2.1797527647721;
+        Thu, 17 Dec 2026 09:14:07 -0800 (PST)
+X-Received: by 2002:a05:6000:613:b0:4ec:d913:46ee with SMTP id ffacd0b85a97d-4ecd9134961mr1728552f8f.2.1797527647184;
+        Thu, 17 Dec 2026 09:14:07 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327ac1sm15368712f8f.36.2026.12.17.09.14.05
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 09:14:06 -0800 (PST)
+Message-ID: <63c3b37a-8cc1-4e50-828d-073f7a36d633@redhat.com>
+Date: Thu, 17 Dec 2026 18:14:05 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,84 +111,49 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQCHQgBDGCRrAyfTAg--.24138S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxurW5XrWUKFW3WF4rWw1fCrg_yoW5Ww48pF
-	Z5Z3WUKa1UGrn7Wa48Cw18ZFWUWws3Ar48Cr10v34v9w4Uu3WYvry09rW5tF9rCan7W3y3
-	trWqqwn2vFsxZFJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUm214x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
-	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
-	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr
-	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8v
-	x2IErcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4
-	vE14v_GwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwCFI7km07C267AK
-	xVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67
-	AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI
-	42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMI
-	IF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVF
-	xhVjvjDU0xZFpf9x0JU-SdgUUUUU=
-X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAgAEDGsjyMdsJQABsF
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v25 00/15] net: dsa: realtek: rtl8365mb: add
+ support for RTL8367S-VB
+To: Mieczyslaw Nalewaj <namiltd@yahoo.com>, linusw@kernel.org,
+ andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org, davem@davemloft.net,
+ edumazet@google.com, linux@armlinux.org.uk, luizluca@gmail.com,
+ maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, alvin.sipraga@analog.com, gusfmora@gmail.com,
+ kuncy7@gmail.com, fabianotassotti@gmail.com, gabonpivovich@gmail.com,
+ contact@c127.dev, o.rempel@pengutronix.de
+References: <9d1c4cee-d768-44a5-8a5e-bdd666391f53.ref@yahoo.com>
+ <9d1c4cee-d768-44a5-8a5e-bdd666391f53@yahoo.com>
+ <b2e1c364-c5a5-4bc5-aa2f-21b223b5d9fa@redhat.com>
+ <388b8c0d-8ae4-47fa-badc-6dabff2048d3@yahoo.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <388b8c0d-8ae4-47fa-badc-6dabff2048d3@yahoo.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Commit 29f834aa326e ("net_sched: sch_fq: add 3 bands and WRR
-scheduling") refills int pband->credit in fq_dequeue() with
-min(pband->credit + pband->quantum, pband->quantum) using fixed weights,
-and commit 49e7265fd098 ("net_sched: sch_fq: add TCA_FQ_WEIGHTS
-attribute") exposes signed 32-bit weights in [FQ_MIN_WEIGHT, INT_MAX].
-If pband->credit > 0 and the sum exceeds INT_MAX (e.g.
-weight >= 0x40000000, or on the next refill after lowering a weight from
-INT_MAX via fq_change()), the addition wraps negative and min() selects
-that negative debt instead of pband->quantum, starving the band.
+On 12/17/26 17:25, Mieczyslaw Nalewaj wrote:
+> On 12/14/2026 12:46 PM, Paolo Abeni wrote:
+>> On 12/13/26 17:21, Mieczyslaw Nalewaj wrote:
+>>> This series adds support for the RTL8367S-VB (chip ID 0x6642) to the
+>>> rtl8365mb driver. The chip belongs to a new "family D" that differs from
+>>> the existing family C in its VLAN and L2 table layouts, speed/RGMII
+>>> configuration, SerDes (SDS13) and untagged PCP handling.
+> [...]
+> 
+>> This grossly violates the netdev policies:
+>>
+>> https://elixir.bootlin.com/linux/v7.4-rc4/source/Documentation/process/maintainer-netdev.rst#L15
+>>
+>> Additionally this series is threaded to some lore-unknown message. That in
+>> turn has a good chance of breaking the nipa tools.
+>>
+>> I'm setting this series to 'changes requested'. Do not repost before upcoming
+>> merge window completes.
+> 
+> Even though net-next is not closed yet, I understand that I should wait until the 
+ > upcoming merge window completes and net-next reopens before posting v26.
+ > Please correct me if I am wrong.
 
-Since commit bc21000e99f9 ("net_sched: sch_fq: fix incorrect behavior
-for small weights") resets retry = 0 whenever pband->credit <= 0,
-setting all three weights to 0x40000000 with a low maxrate lets a
-CAP_NET_ADMIN user (including in a user and network namespace) leave
-band 0 with slightly less credit than bands 1 and 2 after dequeuing one
-packet from band 0; once a second packet on that flow is throttled, at
-least one band refills to <= 0 on every pass, so ++retry never exceeds
-FQ_BANDS and fq_dequeue() loops forever under qdisc_lock with BH
-disabled.
+Exactly.
 
-Clamp pband->credit to at most zero before adding pband->quantum:
-min(pband->credit, 0) + pband->quantum. On refill, non-negative credit
-resets to pband->quantum without overflowing and negative deficit
-(<= -1) adds pband->quantum <= INT_MAX without overflowing, preserving
-multi-round deficit repayment for small weights without imposing a new
-UAPI upper bound on TCA_FQ_WEIGHTS.
-
-Found by a formal verification tool under development, reproduced and
-tested with a local in-kernel ARCH=um KUnit + KASAN test against
-unmodified net/sched code without error injection (covering band
-starvation, dynamic weight reduction, small-weight deficit regression,
-and the two-packet throttled loop, which timed out in UML before the
-fix); tc-testing selftests were not run.
-
-Fixes: 49e7265fd098 ("net_sched: sch_fq: add TCA_FQ_WEIGHTS attribute")
-Cc: stable@vger.kernel.org
-Signed-off-by: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
----
-AI tools assisted with the local KUnit test and polishing the commit
-message; I reviewed the scheduler code, the fix, and the test results.
- net/sched/sch_fq.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/net/sched/sch_fq.c b/net/sched/sch_fq.c
-index a282812c19..cdddaa7823 100644
---- a/net/sched/sch_fq.c
-+++ b/net/sched/sch_fq.c
-@@ -767,8 +767,7 @@ static struct sk_buff *fq_dequeue(struct Qdisc *sch)
- 			if (++q->band_nr == FQ_BANDS)
- 				q->band_nr = 0;
- 			pband = &q->band_flows[q->band_nr];
--			pband->credit = min(pband->credit + pband->quantum,
--					    pband->quantum);
-+			pband->credit = min(pband->credit, 0) + pband->quantum;
- 			if (pband->credit > 0)
- 				goto begin;
- 			retry = 0;
--- 
-2.43.0
-
+/P
