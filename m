@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797543609;
-	b=ZgV4+gd+FjtevLXrWtRfkd/MWWZkWQeFpyY0CPclptzZwmEUr5AXN/1Np6hR1c9UB2HE
-	 cFshe1EulDigy1p30+zVE8NkdXmEoJeFr7MTRo3/YcpQNFHvOybQYah5qyCiIWW0Im6BO
-	 x1Bp1xbY8qiiiA4HGy0dDrtgdHWbr8A9vh4Ip6rILM1lHU9COMF9/d30fwfxtnUvN/a+Y
-	 VQPwunuAwk2ncD4gSj4nDqCxua/Lin7+Bq7+Z98ZGu9pUg7B/KqZjbg/gjbzqtiAGvFsU
-	 IOryggWY/UVTQ7HFklQp8EIAVHiAqfAzB0OGd53gRYTtiObAVbNNUNMSoAfxBEUG4pA==
+	t=1797543614;
+	b=N0neR4QbmNrdDN3vaCg4tjeg4gkHpnOg2ZwntPmzncJDsj9YCSDa16wt6HW80OU5/68o
+	 zt0YGxaVE+gARtVLFfLOO21I8VxDEKtZlWfwxb6EUjA0YIESEezE+tfaJq55V94uTUi3V
+	 rktptNd5BMu1HdMKXd6Bt4LxymNZ3bzGY+i1ydNJd7VjiXFDvcEKlhGZ4Mm1IaCEBZl7d
+	 M/LuQvKOqwS0QtmOvqu2CrENTU3CSyBz8rHrFPSbMp2yXur6woO2bp4VUD2OMTS5hr0h8
+	 vpR2LJoseLg44+dX1DXSsbGrUPKZbelHKGQ0HPX90y/7SlKhiZlbUgTXqqNF/teG99A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797543609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797543614;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=2ls6yML97CcBl8Bk5TQUUv0WoWUkAFhYJWbTI/ivcW8=;
-	b=sDRlyOGKqS9mUs2sQJ/l9ymCISblocNdIfl74OlZkTZxkGVpwIsMPFYv+N/fnTJTJBDt
-	 4uysfqGZYTIA1FsGGcZSKF2659M0mr+Cr3dLXcKhB0Ip0HwSnmfWGL8nhugVeTQU84CyL
-	 GffYcCjQoIr14i9Zli3K817nAarcJyrqA6DAXrmSJrawXbUTy6E5J67dzK0+8iwCzHO9W
-	 sZEjtq0quKY1NltDIf5eLfWLUeSdcDfO0iWjgZLYA4/jI5n/ykOBEeUNntoIwjlLwdQUH
-	 1VL5M15uF7SMW4UTIuiI98z86ZlghcHibY9jkb4PLRdmeSvg1Lr9unrdGuq7wbYZPKg==
+	bh=rvCd4/8MV/SknZjQSsAU34C23LJp2ICb3+xYExFswq0=;
+	b=tTOfOtPv8Lko+lZAf/BDOWdxpcnKPlX8GiIrxoHaW/taUgn7DZvLSN6edCUCI7LQS8Id
+	 7o104f9WHCm4gabRR8prxUsDmwrEFQyVouExQXqir3ZNc5dr+efYZhDN3jcHe+nAx98pL
+	 h3LZ2+FBlVyfwPEqFHpHmfPwqcIbL6PwclZZr4xPKmQIrSaHFzS781xjvYje0D29i83WE
+	 aXkOcT2J/gR41X0eL0d+8R6na4dmRVBKPt0f5BdODFRymIpzRnyYx7j2exlqpyLGHFsEL
+	 1ywWIsl+6UbCrlAFi8zJWIfhU0OAeoEfC5VM0uadnZwaWxc/5MMUs8Ug1J8PY/SlJWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkVUZ95f;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTD9Gfji;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E23E3606A323;
-	Thu, 17 Dec 2026 21:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C445E606A681;
+	Thu, 17 Dec 2026 21:40:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkVUZ95f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 793741F000D9;
-	Thu, 17 Dec 2026 21:40:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTD9Gfji
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79C531F000D9;
+	Thu, 17 Dec 2026 21:40:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797543608;
-	bh=2ls6yML97CcBl8Bk5TQUUv0WoWUkAFhYJWbTI/ivcW8=;
+	s=k20260515; t=1797543614;
+	bh=rvCd4/8MV/SknZjQSsAU34C23LJp2ICb3+xYExFswq0=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=bkVUZ95f86jxIW5Ke8aLaLg4dq/sXjMoUxbIEvTEYUvGk9/OIY3NyC6D/6xNEbGEe
-	 DPwETLfh2Mz40+sZhGyv0hKerXfF4VoPvcnymDeMoNp3sOhyD2o/DImzAH+XDhfZHQ
-	 aRVVj9ydOdPp+3N6AMctiFd3NgbiYT4BkBEypHZDXEnB2GWnXdqFRWE7s93cruy+rC
-	 XulWxFVzoNe+PdpmYCOxwhOkQFGc+tPHYvRh5pKKT6XVIIuhRfLloer53+4YraNq6M
-	 oBx92bzShMHftqK7kdSEjvaWKaG6x8kP2AqpxfHJvS2XH/KRqJ+NrdriX3iysdi2n+
-	 DExIK4tazxIsg==
+	b=XTD9GfjiAs4OTzo43s/bu+dyHkqboWoagixPsBv4e3XlboY/Hz1hU3DtsGR3q8bcB
+	 CzQnaAoE0LTE9l/Vv6Cn5C5JyFIKms3Ci14TPPW2KHiMqZ/vdrzwzyR9J9cQafFUbF
+	 OKz5B1s60OhLyc6pOglzSLDtZtps2efvzOcV/XIM4vFf4+jPNkDbQgcexqhun+2Zkc
+	 JygTln6sFKD0Wh5Zcq8aQZnEiZ80nL4k6qy5iCbXSBb3oH4NrG4MZnoX/4H24yJOzP
+	 aNm9D9mr5Ph83sFELE/MqkKz6M+aT4CJXWea3FFzZzZHVx7aql18xUMZ4C/HxEUhya
+	 p/kZmqzH3oQXQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FC0D380823D;
-	Thu, 17 Dec 2026 21:40:08 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB92380823D;
+	Thu, 17 Dec 2026 21:40:14 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,39 +54,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] ptp: Create debugfs root before registering posix
- clock
+Subject: Re: [PATCH net-next] mlx5: Propagate data direct notifier
+ registration
+ errors
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179754360699.728182.11862120623239296855.git-patchwork-notify@kernel.org>
-Date: Thu, 17 Dec 2026 21:40:06 +0000
-References: <20261213150736.1791-1-kerem300yt@gmail.com>
-In-Reply-To: <20261213150736.1791-1-kerem300yt@gmail.com>
-To: Kerem KIRMACI <kerem300yt@gmail.com>
-Cc: richardcochran@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+ <179754361299.728182.4204178468454791021.git-patchwork-notify@kernel.org>
+Date: Thu, 17 Dec 2026 21:40:12 +0000
+References: <20261212042819.1872-1-lirongqing@baidu.com>
+In-Reply-To: <20261212042819.1872-1-lirongqing@baidu.com>
+To: lirongqing <lirongqing@baidu.com>
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Sun, 13 Dec 2026 18:07:36 +0300 you wrote:
-> ptp_clock_register() creates ptp->debugfs_root only after
-> posix_clock_register() returns. Because posix_clock_register() exposes
-> the character device via cdev_device_add() before returning, userspace
-> can open /dev/ptpN before ptp->debugfs_root is initialized.
+On Sat, 12 Dec 2026 12:28:19 +0800 you wrote:
+> From: Li RongQing <lirongqing@baidu.com>
 > 
-> When that race happens, ptp_open() reads a NULL (or concurrently written)
-> ptp->debugfs_root and creates the per-reader debugfs directory directly
-> at the top level of debugfs instead of under /sys/kernel/debug/ptpN/.
+> mlx5_data_direct_register() ignores the return value of
+> blocking_notifier_chain_register() and always reports success, hiding a
+> failed registration from mlx5_ib_data_direct_init().
+> 
+> Found by code inspection and only compile-tested.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] ptp: Create debugfs root before registering posix clock
-    https://git.kernel.org/netdev/net-next/c/a696fc13c03a
+  - [net-next] mlx5: Propagate data direct notifier registration errors
+    https://git.kernel.org/netdev/net-next/c/055d62948c2a
 
 You are awesome, thank you!
 -- 
