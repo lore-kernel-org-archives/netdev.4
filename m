@@ -1,110 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.19
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797510447;
-	b=F3kBgXQzgIHipk0YNm6KQkf5Hl7UX2eWyLOtS1GyVz9q4iWI/sqyRHb+8096zq0hkoHr
-	 S1sS3cZoJ7b00tdghXTq7FWaHSxI4nBRNUy32fAAkWe7SR3xGqylloRMs8+aPeSxtLaQP
-	 mDsr75cbG6dllBe6sqrHR823yhrH1ALiihWUE3Zi3mSrhxNheWw6G4tZzb1cHY9+g7yo0
-	 3F7WScTEwo+mOhoHqp1hOAkx6PKrFcUfHAdVPQgoNX7Dc74k8zrwhiZvQYGR8RzJT0BbR
-	 aThsOcjeHoTZH4BMcA61IOngOuC3XjJoA95pihqTJfiMNpApBzH2A+R70VNuuQTZxKg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510447;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=6NakgijA2i1kCddrswuM2e3miug/4HyUojbD1JsGzT4=;
-	b=a5xI/FwZTl6Og+om4kVUcUglsSFxeJ/XWKeVpK7ounzePGkNNkYapxGq3TSqcsw/I9Fe
-	 GNEpQhLjGNQQP/9vk3ZU9tQAxhYgIGXaBB1AOMlalAqMkHe9YVxXQji5aqEbpYR6/uHpg
-	 H5KgcC1o+Dmkv1k0W5b9yEZ4kFlNLqqJDTbxX+MHhTBVSuuAYZG6dYxHSkKeMkEviTRuI
-	 zCxJTnV0hu24gM39C5KqC2tOCCOMly62y0gjPErxc2e+u4XiI324QzGJdRxdAnV7tXoo1
-	 0nYnFqnkeT9gsokgCEZ6oK3NYLUAAYCkUgTs03XQYLPPBFz+nLoIXfvgSqgGM3qkrfA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zbaXSe63;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.19
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010019.outbound.protection.outlook.com [52.101.201.19])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.111
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797510583;
+	b=SJNyApyrOMT2nC8jtYvU7KRH8jCPwv+OMdk+XgJU9zIQ6RrNccE58EAwYtSaJ9XZTrga
+	 yjBF5TeYEae+/5Ex/CPqDbdqFT0KFcFLKAoH2bIu15GoK6qlRsi05PO9ShdLW8qRL+ny4
+	 38jW4PYpbv9K5dKgLoFRSbgUQU8j6JeRfIJp4N8U6Wd967H6Y00mKUHTSaUQwFWwy8s3X
+	 KD0VCrFVnzRWqKwl/eZfyEjXfJrLpPQoGDkeLFmk1sNlBbXUBL1O4DJ5G0uKDpTi4u+r+
+	 YluAbptmtLxLEOM9bBmrx0Ejg96U8k4ucoaqY/c1JHiGFJbsh2Uy9CV+SKCmVTvaIhw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510583;
+	h=DMARC-Filter:DKIM-Signature:Cc:X-Lms-Return-Path:Date:X-Mailer:
+	 Content-Type:Content-Transfer-Encoding:X-Original-From:To:Message-Id:
+	 Mime-Version:From:Subject;
+	bh=Iy+6tkgyTPsJzuXs+CRWhmdULEHHMsHkbjxtTTA6NRM=;
+	b=kUAizMcHRbH4TaI0nvRGLAm9sWHMGq0utMkOH5vqjz8s1HQejoOWUlV4KylhTB6fVOXs
+	 H0zgUULL1czyFhIS5MNZmUk5Q7DK6jP/ka04egaxGWXfxsyD6X9YEREfYG67AyJys8cJu
+	 vgi1r894hzll61YOmsP3sTu41FbiPPNM/7rbCN3bWWQToDNGSngXhc8gAwEl89UOI+VGe
+	 FsJGAaT6Qm+uCTA1Aa37rgerOES+gV+m10uVgpEwaFz1QMzLzKMdqZKfVqNtZcNw3E3qc
+	 9310QRHr4FBAosfQ0khIiqkspTamDsi6DkkvlksFY1UFfg7BpiOoCU/QL+Xige9HE9Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=G8NIUDqM;
+	arc=none smtp.remote-ip=209.127.231.111
+Received: from va-2-111.ptr.blmpb.com (va-2-111.ptr.blmpb.com [209.127.231.111])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED809606A32C;
-	Thu, 17 Dec 2026 12:27:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED809606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24635606A337
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 12:29:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24635606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zbaXSe63
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EB+F/zRd5feHNKyJvczf5f1SGOn9/9i5O8JlEouhTl1757iXlPrDKYeloWcZrd5Ouqo2WXGgLZunZHLOx6FTFS9cEZOMrSnPcLeRpi8xRTdiPsmHyDfZlZvkqlNQt1GMg1F2F5FP9C0URwz88FxDuj/Wbhl8Xm7E9POm8/etV3IPNY8FY0TT8FMKLh3w+tClL1PPIZHZTyyIapbkVJ5DOIaL8syzruKWaX2+iG4dasiuKKJpw2NB9vDsFtq5pAMlVqUQzpcNv5mW0HEAmy2SaOyfuzIc020OQ7D19StL7Qsh6acSz8/6WgTsC4Q/qSmka0z4ET8r8Wqw8PszTtXWrw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6NakgijA2i1kCddrswuM2e3miug/4HyUojbD1JsGzT4=;
- b=RcUEJwqbpLCaDLJxR25uZK+01CMnUNWuQRrtAvRTzxOma0k/Il28EeLdtGJAw3zd0a8X77Ln3W9COIDSEubU62OoXYIpxZWE2mqc6ch+JT8/7hbTJEOMeSmikGKXzkmMCmBJA7HS+zoA7kusn34wJ/3jdIMHyBVIPWKaG3WjDbU0x6a+EgopMvA6e7PWJKTsxWdzQMo32yizph1qxTb+UXZG/+7uYK3rC6VgFwbwkxk90U9hicBQ7wWgvDe2MZKTVSpOLCAV4PT5IPq8CnUIn0zxEZmffYSuuZZ9zoHIbpz1BWjDEv8xyzwJWmXUWlVt/f+eeEv5Cnm/3kPKfK+Z3A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lunn.ch smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6NakgijA2i1kCddrswuM2e3miug/4HyUojbD1JsGzT4=;
- b=zbaXSe63qGWlnHZrBhkYhgDgo2N/RqcQsctSDLXfEnsbvwyz2tQ6uFCZL9NT6D5ADZMDMoVZn+VuT6jIUpr9ilWCFTkPe5mKXQPqJAfGfnHcKZmm1zeEqEWh6wrFy9JilmJP91xMz7+a71z2vWTKHXLfscFPEKBWHL1lckgsywc=
-Received: from CYZPR17CA0024.namprd17.prod.outlook.com (2603:10b6:930:8c::8)
- by MW6PR12MB8998.namprd12.prod.outlook.com (2603:10b6:303:249::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.17; Thu, 17 Dec
- 2026 12:27:23 +0000
-Received: from CY5PEPF00000E85.namprd05.prod.outlook.com
- (2603:10b6:930:8c:cafe::9d) by CYZPR17CA0024.outlook.office365.com
- (2603:10b6:930:8c::8) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 12:27:23 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- CY5PEPF00000E85.mail.protection.outlook.com (10.167.247.185) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 12:27:21 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
- 2026 06:27:20 -0600
-Received: from xhdsuragupt40.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Thu, 17 Dec 2026 06:27:17 -0600
-From: Suraj Gupta <suraj.gupta2@amd.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-CC: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>, Michal Simek
-	<michal.simek@amd.com>, Russell King <linux@armlinux.org.uk>, "Shubhrajyoti
- Datta" <shubhrajyoti.datta@amd.com>, Daniel Borkmann <daniel@iogearbox.net>,
-	<netdev@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<git@amd.com>, <stable@vger.kernel.org>
-Subject: [PATCH net v2 3/3] net: xilinx: axienet: Unwind reset state on ndo_open failure
-Date: Thu, 17 Dec 2026 17:57:04 +0530
-Message-ID: <20261217122704.3807004-4-suraj.gupta2@amd.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261217122704.3807004-1-suraj.gupta2@amd.com>
-References: <20261217122704.3807004-1-suraj.gupta2@amd.com>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=G8NIUDqM
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797510577; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=Iy+6tkgyTPsJzuXs+CRWhmdULEHHMsHkbjxtTTA6NRM=;
+ b=G8NIUDqM1SkQw9lSuBD7yx9/XS+j/kchhfqV+1T/qdwmAiKouxD0gxy7IxBG/J5tYC/Vvd
+ Bi1KzMulWF/lcTCRF8BbBfEQDj6BXC0WRqw47dnmgej91PKAoUTSY7DfIYfsNkKGIWxwlA
+ dtURoE204gStqtiliHMm7AX2VRVEDfCC0JYiGVwa8Yd9GA0k5G+9eq7Zbr6H57+ImziQL3
+ 2pf4LWM33nuzBIIhmqFNbKlpFGLUHDFVGK/dBbkMhx8JYKgkM9B+vevCDj88bVG4Lk9RDw
+ DqY8MtkRE79P4oyPvMtOLU+nmjnsADmprKyM7hxJWfDC7py7CgjV1RAUXAB+ew==
+Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>, 
+	<kuba@kernel.org>, <pabeni@redhat.com>, <willemb@google.com>, 
+	<horms@kernel.org>, <shuah@kernel.org>, 
+	<linux-kselftest@vger.kernel.org>, 
+	"wangliang.w" <wangliang.w@bytedance.com>
+X-Lms-Return-Path: <lba+26b23d5b0+2641ae+vger.kernel.org+wangliang.w@bytedance.com>
+Date: Thu, 17 Dec 2026 20:29:27 +0800
+X-Mailer: git-send-email 2.50.1
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Original-From: Wang Liang <wangliang.w@bytedance.com>
+To: <netdev@vger.kernel.org>
+Message-Id: <20261217122929.38361-1-wangliang.w@bytedance.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -113,90 +64,113 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PEPF00000E85:EE_|MW6PR12MB8998:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8a8f909e-cf22-4d6b-c9a6-08df5c39197c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|82310400026|376014|7416014|1800799024|36860700016|261009221727099003|5023799004|11063799006|261021121427099003|261009223027099003|261009223327099003|261009221227099003|261022105027099003|261009220027099003|261021123027099003|22082099003|18002099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	m3OwWhHq7E11k0Z02fR+kQDbE7aEIHJbO+e+xtb7gYiZgFL3uAkSugnulJeqCUzY23/mwG9jMicFmifik2xRV4hhZdWObukfHk4I7NLxHlfZC9/HcFLxJ3NjGHK15NelmUBJR62Wbq61VcxRmn3LYb4pheG7L6NHHSH//5uBRnRNhcjEUaUVsmQSMPGqN0fWX38Ss1IRn/CF8J+CIA6Hp5ZfJWp2xUMBMsPGbBnV+YNaVT7ie9iONUZcpsp412BCp7WWIdQn4curUUlDTU+RY5Aw4wiMWuztrIGk1jQ7xr6kY/V6dEvuvtHCoNbLDi4GRcDiri6UJwtSUVVDxhpjNlYj0iD01tI0IQ89X2xXYjRi/FPQeJCLWp6ZJ9TW896yCBADWV2MFlMBJafY8FkV8bXqnulyiFrKVk+wkyQW0llahjcruBqk/TdLJv7kJECs+LImw2Ve9rbdi9d2eOKVm+sluLZeuZxFZTblaX5Q+A73Qv7fLU/5jbIDTMecWCH8LEgkwDFd8viPKiSDToqbw1Q+AXph9bw6ycGlEZ/C7rjSY7B2y0FPUJZ9h0rRD41NWNvGWokaPxEtpL4r3Lt3tEMYYUatjAe05xZOnq/oRBzHcz/44bDXBQic6/1PlikRRrCwL6v2iPO5umsM6tmE2k6Wjb8CpPFGpE3I9lOR0aGFU1Tnq9oKt8eBysSRi/yruZupZ8UbUv2pDA295wJ9Rw==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(376014)(7416014)(1800799024)(36860700016)(261009221727099003)(5023799004)(11063799006)(261021121427099003)(261009223027099003)(261009223327099003)(261009221227099003)(261022105027099003)(261009220027099003)(261021123027099003)(22082099003)(18002099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	lhZoH1acmexnxpk1Ysq60lCUk0Bx37GVhwh1GJVlssy7GKhLvRlPacc9QG9jkx9qA4nydEC+jg9bSU6lCBmm+r1B4rWP9jta2cslqaVcONs+uZCGnscpj8dIoledFaiWjz9ye6+eGbPs+xFkQ9mka9hwWn/YmfRfKmAaPaX1A+ta3y9sxJFD9iWnIAVA5ZPCEFSCOiKHAI5dt1y/cOF6fjfbKJR9IwxOr+fdwYbtsBQBqRJKazL8KE2PVNoOH3to8txbO+JuMCZmfQQsAaHRgVg/hG0S5pN4/c0Mjoxu2AdUNKll0lJXu/EfxQI7c86JSJhh3kTHbvbQF9ZbkEYSiLJi8aXVryAs9E7Oc1+7j+QmJ3VctndyyxadsAOVhbgOOvVvydd2+2IoC4mM0CZaEOBFbml+TIfbDTqXMC1X5X5afMKKa7WCbPdAQjxnsWPz
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 12:27:21.9491
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8a8f909e-cf22-4d6b-c9a6-08df5c39197c
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CY5PEPF00000E85.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR12MB8998
+Mime-Version: 1.0
+From: "Wang Liang" <wangliang.w@bytedance.com>
+Subject: [PATCH net v2 0/2] vxlan: invalidate cached routes on learned MAC migration
 
-On the non-dmaengine path, axienet_device_reset() allocates the
-descriptor rings and RX buffers and starts the DMA. When
-phylink_fwnode_phy_connect() or axienet_init_legacy_dma() fails after
-that, axienet_open() returns without stopping the DMA or freeing them.
-The DMA keeps running on buffers the driver no longer tracks, and the
-next open overwrites the ring pointers, leaking the old allocation.
+From: "wangliang.w" <wangliang.w@bytedance.com>
 
-On both paths, axienet_device_reset() also enables the MAC transmitter
-and receiver and, when the core has an interrupt, its error interrupt.
-No error path disables them again, so after a failed open the MAC keeps
-receiving with nothing to service it.
+Changes in v2:
+- Initialize local_ns, a_ns, and b_ns before setup_ns() assigns their
+  namespace names indirectly, fixing the three SC2154 warnings reported
+  by NIPA. No additional shellcheck suppressions are added.
+- The kernel fix in patch 1 is unchanged. Patch 2 changes only the three
+  empty namespace-variable initializations; its test flow is unchanged.
+- Re-ran the exact requested shellcheck command, bash syntax validation,
+  and whitespace checks. Prior runtime/build results are retained.
 
-Add an error label that undoes axienet_device_reset(): on the
-non-dmaengine path stop the DMA and release the rings, then disable the
-MAC transmitter, receiver and interrupts. The MAC is disabled last
-because the core reset in axienet_dma_stop() enables the transmitter
-and receiver again.
+v1: https://lore.kernel.org/netdev/20261208051402.62287-4-wangliang.w@bytedance.com/
+NIPA report: https://netdev-ctrl.bots.linux.dev/logs/build/1235284/15065600/shellcheck/summary
 
-Fixes: 8a3b7a252dca ("drivers/net/ethernet/xilinx: added Xilinx AXI Ethernet driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Suraj Gupta <suraj.gupta2@amd.com>
----
- drivers/net/ethernet/xilinx/xilinx_axienet_main.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+A learned MAC can migrate to another VTEP while its per-CPU destination
+cache retains a route to the old VTEP. When the two VTEPs require different
+underlay gateways or interfaces, the FDB shows the new destination but
+subsequent unicast traffic fails to reach it.
 
-diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-index e43bbfd2b0fb..877bb3d891e7 100644
---- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-+++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-@@ -1748,7 +1748,7 @@ static int axienet_open(struct net_device *ndev)
- 	ret = phylink_fwnode_phy_connect(lp->phylink, dev_fwnode(lp->dev), 0);
- 	if (ret) {
- 		dev_err(lp->dev, "phylink_of_phy_connect() failed: %d\n", ret);
--		return ret;
-+		goto err_reset;
- 	}
- 
- 	phylink_start(lp->phylink);
-@@ -1784,6 +1784,15 @@ static int axienet_open(struct net_device *ndev)
- 	cancel_delayed_work_sync(&lp->stats_work);
- 	phylink_stop(lp->phylink);
- 	phylink_disconnect_phy(lp->phylink);
-+err_reset:
-+	/* The core reset in axienet_dma_stop() re-enables the MAC TX and RX */
-+	if (!lp->use_dmaengine) {
-+		axienet_dma_stop(lp);
-+		axienet_dma_bd_release(ndev);
-+	}
-+	axienet_setoptions(ndev, lp->options &
-+			   ~(XAE_OPTION_TXEN | XAE_OPTION_RXEN));
-+	axienet_iow(lp, XAE_IE_OFFSET, 0);
- 	return ret;
- }
- 
+Patch 1 resets the remote destination cache in vxlan_snoop(), matching the
+existing reset in vxlan_fdb_replace(). Patch 2 adds a network-namespace
+regression test covering IPv4 and IPv6 outer tunnels and both migration
+directions after warming caches on two CPUs.
+
+The issue was validated on the upstream base below using two-CPU x86_64
+QEMU guests with the same kernel configuration and test initramfs. No
+kernel instrumentation or delay injection was used to trigger the bug.
+The unpatched kernel passes learning, cache warming and FDB migration,
+then fails unicast delivery for both outer families. With the one-line
+fix, all 12 checks pass, including migration back to the original VTEP.
+The reproducer also fails as expected on a BSK 5.15 host kernel.
+
+Validation:
+- v2: shellcheck -x -e SC2317 -e SC2329 with ShellCheck 0.12.0: pass.
+- v2: bash -n and git diff --check: pass.
+- The runtime and compiler results below were obtained for v1.
+- GCC 12.2.0 runtime kernel builds with W=1: pass, no compiler warnings.
+- Upstream unpatched regression: both outer families fail at delivery.
+- Upstream patched regression: all 12 checks pass on CPUs 0 and 1.
+- Clang 19.1.7 full allmodconfig with W=1: fails in unchanged Coda code
+  due to unused-but-set-variable warnings promoted by WERROR.
+- Clang 19.1.7 VXLAN directory under allmodconfig with W=1 and WERROR:
+  all four sources compile and the module object links without warnings.
+- Clang 19.1.7 full allyesconfig with W=1: fails in the same unchanged
+  Coda code due to unused-but-set-variable warnings promoted by WERROR.
+- Clang 19.1.7 VXLAN directory under allyesconfig with W=1 and WERROR:
+  all four sources compile and built-in.a is assembled without warnings.
+- Strict checkpatch with human sign-offs: fix clean; selftest has only the generic
+  new-file MAINTAINERS warning. Existing entries cover the new test.
+- Both email patches apply with git am and reproduce the final files.
+
+An initial GCC allmodconfig build encountered a pre-existing
+-Werror=format-truncation diagnostic in kernel/locking/lockdep_proc.c.
+That file is unchanged from the upstream base. Clang 19 allmodconfig
+also encounters pre-existing unused-but-set-variable errors in Coda.
+These files match the upstream base, and no warnings have been suppressed.
+Both Clang full configurations failed in unchanged Coda code. The
+focused VXLAN builds passed for CONFIG_VXLAN=m and CONFIG_VXLAN=y,
+retaining W=1 and CONFIG_WERROR=y. Whole-kernel build validation remains
+limited by these baseline failures; no warnings have been suppressed.
+
+AI assistance and inputs: TRAE provided LLM assistance. The input was a
+supplied proposal to invalidate the per-remote VXLAN destination cache
+on learned-MAC migration, together with the VXLAN/dst_cache
+implementation and existing networking selftests.
+
+Prompt summary for this extended session: review the proposed failure
+mechanism and the introducing commit; implement a minimal upstream fix
+and a CPU-pinned network-namespace regression test; validate unpatched
+and patched kernels on a two-CPU VM; prepare the patch series,
+descriptions, and AI-assistance disclosure.
+
+For v2, the additional input was the NIPA SC2154 report. The requested
+update was to correct the shellcheck warnings and resend the series. LLM
+assistance affected the three explicit namespace-variable
+initializations, their explanation, and the v2 submission metadata.
+
+Affected content: the one-line kernel fix, the shell regression test and
+Makefile registration, both changelogs, this cover letter, and the local
+validation report and test harness. Validation used network namespaces,
+mausezahn, taskset, traffic-control ingress counters, QEMU guests,
+compiler builds, and checkpatch in validation mode. The observed
+outcomes and full-build limitations are listed above.
+
+The human Signed-off-by lines are preserved as the final trailers.
+The human submitter retains full responsibility for reviewing the
+generated content, confirming GPL-2.0-only compatibility, certifying
+the DCO, and defending the submission during review. AI assistance
+is disclosed in prose following generated-content.rst. Upstream commit
+1e035297ffda ("docs: remove Assisted-by references") removed the
+Assisted-by trailer requirement in October 2026.
+
+wangliang.w (2):
+  vxlan: reset destination cache on MAC migration
+  selftests: net: cover learned VXLAN FDB migration
+
+ drivers/net/vxlan/vxlan_core.c                |   1 +
+ tools/testing/selftests/net/Makefile          |   1 +
+ .../selftests/net/test_vxlan_fdb_migration.sh | 283 ++++++++++++++++++
+ 3 files changed, 285 insertions(+)
+ create mode 100755 tools/testing/selftests/net/test_vxlan_fdb_migration.sh
+
+
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
 -- 
-2.25.1
-
+2.50.1 (Apple Git-155)
