@@ -1,94 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.37
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797520163;
-	b=1ojng6wvqM8Hz/xkok9KqdujoG7c5hwyFDqf9tqqaQGQzbiL5AwczEMqEROjj5uovaQi
-	 V3cEIhZ+b12K0QYYyIzrGqFKR2FlfGABWXfRKfE/U55Bsjj8Na4G5eSLTKs2iXc0uDkVJ
-	 aeyYwVgmoxmGusbqFnwdyE0ewXFwsisZe2LfFnlOReVvNtXVSPN65OKJUlLx230cxEWce
-	 jGGKqlmNuD75b6WMgMLa3HiVuoqhjsaCQjDmu3P5lrN5OpyNQYMwhmOvZU2Pl4Or5b+Of
-	 l+dOErmbffhZevXw2o0NwiCK/hd9WddLViRorFansJ0T5q2OFGo11wNXrL29NoOF7Nw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520163;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=pTl9vQ/gqLqFRsSsYBld3kZZjwOYWYAvCm/iZPB9Dfk=;
-	b=AKJoX/f381bVsvHpdAdzu2CfpMa5BkpGlAQuiULjVblEQ3AeM1eyUIoTPYHh/U4ZCTzG
-	 4V7UfNgg3ybCSTfXcj6Y6d68qr41KYFyx4G+cWFvzWGe21TjaSqgIVvYUTVGjxgsl9gdv
-	 96SPAhRzSeuLpojDJU1sPh6jjEFu5JnqCeZibggdAxvhJKy6TUzYHkZuZH0mHPbA/7oGp
-	 3UcW0uHz+8ctVVH6Cb61D2IWb4PpcwEPc5F4+kfv0tu12oXAVczi99x2vD5XweWbtRHNc
-	 CQvhJfwzkmmYVaZdQ2UFJtasB2RzxF5BX3aB8RCTHt+taZTxIbwklD7i5g8gsRdO7ng==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JAhTxl6a;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.37
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010037.outbound.protection.outlook.com [52.101.61.37])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797520653;
+	b=Hrzt5el7NcxBC8+uS7Rvh4FgOaKrU8A63fDQX3oLrUFtZ9DNVXpko+oB5btmcKP9BDqU
+	 hpcqEzIk45ybz7WrwiQhUNuIDFbfQRCG4bVRLIRniPVwlboviyYSSdpiCaSjw6vTgpDIn
+	 nfA+Fy78ajEcl60vobdk3NcbC1xkR6P5OVDSv4fhxUBaL/hINfkqt/GGoHkx0GBlHJA+k
+	 EDcMyPNjabSWDXvH4xSuvk1oOU5Ah9Bu5eLtDK1WJjhowmVxfgLXWivWy8r8Xyjgdb9gF
+	 cu3t8CtDwHJbtfSWpqrViH/AIVfwxk8eAkLhXsLGROvWfQMrbGSv9sqnC/y7hYZmhkQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520653;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Date:
+	 Message-ID:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=hy2NzoOyor5A8d3stOVIzPe3buV+K81mnRjc9z5D7Rw=;
+	b=1AigpLzt4oeslkYzMdsbjY9/NHj16a5WPAPoZixCZhnR7HJf8zLqaQ/wc5u5Dmg4sN5S
+	 kjubrmuRMYYiNqFGIekhpgxAQws5Wa8NLAjq0laJsDDQ+H4qoktuW8c8U9GdEmfg61zXD
+	 SN2fsyzMtjzwCRILWUp3Xd5FbnsDJbY8A+ZG83q3+/aRO3nBDGPRfaP0M2HUKCJNDdHn3
+	 u0k42OYTy5KD+O2h9g85INuaxmBEHhwE8wOriZvFsCFAn9wna0/HEs7/XO+DUIoF++gO/
+	 bOodQF/oWhYP7BRFO+gU5VPIXACrUUsbBrGyWoMdgXvFl6n3C2X6V1KzLIcxJypnNFQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FfgkUXgB;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A8E606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 15:09:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79A8E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D519606A331
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 15:17:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D519606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JAhTxl6a
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SyM99YMBmeFerpvUKnN84PGM2vh20yZQazOdRFIAuFCFQkMRN9GtwMfCRRsIz2fo3t5eYZPRtWo4WTYwZWK1xE5adVdBQT7M1L7ytaKzYBIiW/X12IVsroddn5o7+d6PPV/NTmHz0RbNaAHhJauYn6+E1HB9cnKYh+mJQko4B5Pkt5Iv8+gyUfJzgpidoo8JVV/qWnsXLil/Mmld4sqEAeHN6ZWjSMVdRJcrY4GoY/THvGaFzd66MBgM52oMN1cc0YfODy6y7QoUZevrHmjHBWozC1cUzkmd3JP7FoNR98xhvHNBf+VO5EK0VeXW5TlUv9kqUOwa+hkF/nIq3fuBcQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=pTl9vQ/gqLqFRsSsYBld3kZZjwOYWYAvCm/iZPB9Dfk=;
- b=Yx8cDKVIt5UbF1w6nLrH4Tf6lXyauDxx7kIl07+iiuiL9e8L9da0diZa7P2OS1MH6x3WaLUNMCExkj9rr4WDmsbjxpeYc1RHhKZUCOpmCtRF09b5OUulrAwhOIsMJhpd1L08M2TM4gNE4ndMhyUFQHmI/A7d+l1pcQkAUXIfQWeZQwc6aGbQQRVKVAaDSkFEzw2KWTFXFlDsjilNig7zhrmoZLxgI6HJZrd1F8U+b2i1YNPpfUV27zPfRy1FFF6kVl+RRaPLxAoZ8NNbZhHlxSKaFEXxa2jAvC0dT8FnNUUic2R6qUzVO9itGwLPS7aBQcmY7X24NC4rV+K4HWoNRw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=pTl9vQ/gqLqFRsSsYBld3kZZjwOYWYAvCm/iZPB9Dfk=;
- b=JAhTxl6aT6zmsxATwbEI29dFJ7NQ/MXY9bojJv7Dk766hEqzfkDROlblWf80hHyvwYNB83RBCAbjX5g6smrVrObPSgDVvVnDOjrYJmzMuL4awLDm7V04cPFrTY0EipVrl9LO8jvwqDxGdMzK4ebFtKEOHXxhBoBmbIHAGlzB/3qPNvxzGefzk/J1UXysoPDp6t+MHf0Oso7d4hecd8wqofMl5i0ccGFTy8UicTxtlGhF2Uj2pfACBjZ6WzavJwi7ztSKMSNR46Jv1jJ2JH39CKdeYk3Nzy5KqZd/Jptyev/hqxTInlcoifrrKPmrYCQBXt45CQqcZhjjELK3GV0rlw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by DM4PR12MB5964.namprd12.prod.outlook.com (2603:10b6:8:6b::6) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.18; Thu, 17 Dec 2026 15:09:16 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0731.009; Thu, 17 Dec 2026
- 15:09:15 +0000
-Date: Thu, 17 Dec 2026 17:09:06 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: Qing Ming <a0yami@mailbox.org>
-Cc: dsahern@kernel.org, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
-	horms@kernel.org, alex.aring@gmail.com, netdev@vger.kernel.org,
-	benquike@gmail.com
-Subject: Re: [PATCH net v2 2/2] ipv6: rpl: save the MAC header aside across
- the SRH rebase
-Message-ID: <20261217150906.GB2668595@shredder>
-References: <20261215134005.64036-1-a0yami@mailbox.org>
- <20261215134005.64036-3-a0yami@mailbox.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215134005.64036-3-a0yami@mailbox.org>
-X-ClientProxiedBy: TL2P290CA0011.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:2::14) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FfgkUXgB
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b9619b0d0bso473793a91.2
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 07:17:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797520652; x=1798125452; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:subject
+         :message-id:date:cc:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=hy2NzoOyor5A8d3stOVIzPe3buV+K81mnRjc9z5D7Rw=;
+        b=FfgkUXgBdOLh7QPTNfko31FE7ZqycN6u1Wh4PG2pGd+ZAxK37lHU6pduwkBvaUTyWZ
+         B7E1Tu+coKNIC1YUZqXrqT795R5Jyg8a7zssEVMEbubUTDQRCmwNDn+QB3E+0jhaT+TC
+         f8dqvSkXICo3CUzTJY9N3ZQXVBKeVdrcfVZLGBcfGaq+PRolSqLvKpkKswhV38YrKrN5
+         x1W4wfG8Ix6o7IDRua/dw4c91MD8Q57ZxSJQmQjjLQTJ2hdf+2+fUSqHasI9vJjudRqP
+         V75M+JYyOBrgCFcIpK/cpPJN9tNzeAd0jiePZzymdRi9pjdllntWMQhsNrvVnZ3Tcb0+
+         ztwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797520652; x=1798125452;
+        h=content-transfer-encoding:content-type:mime-version:subject
+         :message-id:date:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=hy2NzoOyor5A8d3stOVIzPe3buV+K81mnRjc9z5D7Rw=;
+        b=keoulAYuN7AsB122c9rAJ1mvbyW/kITUStoLYLngrE5kfhAwdw4aAL0JeINtWASdcF
+         yvb+UL3JEORvy1NlqJFfzjYlNp33KJ7lyfNqsEy39FQMcrkeRP4aCQobaz3gxbauQW+N
+         kyzym+30RbxHvoUXTLE5lBQyY+v04Cohnxi5NC1LCd5aTK9N7SbBvLmvbTWNoCeZRJ1H
+         B2WVJZaV3tbJxZUqISYC4eMhApjpm802gCPO4RSQ4qaKZ0HW9tJifOeBZkf3JtLzIoTf
+         A2rrM2b4obMSTtj7E3S6bOOGJjF02e9T8+5R2+dtEkxJFVAG6EPIhmIDO1KHe9C2YLA6
+         QuRA==
+X-Gm-Message-State: AB4q+uEjQCpord3BNfFGtk6g23MGBph+sgJz9wpeGvKThHYoXnynWZcn
+	Duf0gsjSIZSJjTdAT3wrCOPuBFSN/mEA+pVXWKniMmhGr8MyKVK18dUUu3XJkw==
+X-Gm-Gg: AZFdTZeUKnXy3b+eoe4KtPrpf4lNhgbebXOBARpUuGKpmY4DGm6XPdZ0C2/Ta8QO/eS
+	e2r+8d3jYbwhXXvTOEeZQm8wwJGvbS3A8ZUMz45Pp9dPwzxKJgltTnM24dK9mW9SOZvH5vqL9nV
+	iItE5w9wDBHqvER42JOkILTpzjOR6ZqGTA7M7G3p/f0u0KQv8RYBRiLLOVVRGzTBWUBQw5JabOL
+	07hx/g5kctXYOzHOHlwpGnRidot6rKmW7gSI+6jMXi9J8qjocG+vG6xkSoKfq9iMyuwgneWACXg
+	4X4gr3KvO1RDax1AlmjuAFcrPjs7gJSirgMlMYpQsJ5KhhLRrJYiwWwOXCGUOSE5J3r8Oj3G/6y
+	nWTTuIc61+Mn6WoCmvZWUW6a8KGYb3UvgIsELUY4JpVXBXR30/HAKy7FpWLtuykuJ/rCOOGa9gb
+	h+RiZz5CSAIwSZG/Fg81u6EzZmz792FJRxMQFhRnXSnq7BwrhlEitP+nzv9favSxh3sI75P/sZb
+	U4iwm0nbogQY0V5Mx2dia4pJV8EqNR5UyDjgaqzUBJoxf41SVoixpkTSm2bL6oKvvVDBV1ISUgr
+	ke+6LZcUTQmnxM1E1aGF+lYxhISqFp3EHjQ+xiTm4926ofQRD2+HZJYi/L4mOSUskZgOWF9YpoF
+	EAopRN7mK9ebD5VcZO+Zfur2+Z1UvW2E=
+X-Received: by 2002:a17:90b:3908:b0:3b9:461b:5f6f with SMTP id 98e67ed59e1d1-3b96ffd55f5mr1878320a91.45.1797520651390;
+        Thu, 17 Dec 2026 07:17:31 -0800 (PST)
+Received: from cover.eml (n058152022226.netvigator.com. [58.152.22.226])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b93531975csm17328004a91.15.2026.12.17.07.17.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 07:17:31 -0800 (PST)
+From: Yuqi Xu <xuyuqiabc@gmail.com>
+To: netdev@vger.kernel.org,
+    linux-bluetooth@vger.kernel.org,
+    linux-wpan@vger.kernel.org
+Cc: Alexander Aring <alex.aring@gmail.com>,
+    "David S. Miller" <davem@davemloft.net>,
+    Eric Dumazet <edumazet@kernel.org>,
+    Jakub Kicinski <kuba@kernel.org>,
+    Paolo Abeni <pabeni@redhat.com>,
+    Willem de Bruijn <willemb@google.com>,
+    Simon Horman <horms@kernel.org>,
+    Marcel Holtmann <marcel@holtmann.org>,
+    Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+    Miquel Raynal <miquel.raynal@bootlin.com>,
+    stable@vger.kernel.org,
+    Vega <vega@nebusec.ai>,
+    Ren Wei <weir@nebusec.ai>,
+    xuyq21@lenovo.com
+Date: Thu, 17 Dec 2026 23:02:00 +0800
+Message-ID: <cover.1797519720.git.xuyuqiabc@gmail.com>
+Subject: [PATCH net 0/1] 6lowpan: validate the headers used by IPHC
+ compression
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,161 +109,236 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|DM4PR12MB5964:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4ca1c0a0-fb98-49c2-8d4b-08df5c4fb748
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|18002099003|22082099003|10067099003|261021121427099003|261022113327099003|261021130227099003|261009223027099003|261022115727099003|261022105027099003|261021133027099003|261026130827099003|261026121527099003|261026135527099003|261022075727099003|261021135927099003|261028144727099003|261102123227099003|261021123027099003|261026140227099003|4143699003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	Y02oQZKg8j7XSJ8JJPXVG/TLdu2kXmSJYHJmnswiaRNLQKh2DjNRkUGXnT2QUie9s+vGgSYTmu4qbBhek1iWzl263BaD/JlzLtjNbe4Sx9pCyfErUoESehU+Gb6vatgoCKUg8Bs0fX5zfP0dgw5AZO6KN3GD28IgwyB8WxobMPhCRqPvirwXbm6khhRhN5JxYERy82KBHkzOUA5rPB7x9DAOTRtCajHHIHzedlMLI3jMdxgEOsV4JXSkuQG7QC/Vh5fkHW0t98aN2Cb1brTg8J97v/gzmioW8i05NGq2JSpdY2ctUjOZ4f/xjOytwTcV9RfkPU0bb5RJEkZK1tsXlDL5hIlJ3doT06A4mXz8aFZJY9z8WawvF+bEBp1KElXKCSSdyAG7VTeQZITS108jyLblJSpxmYOXy+L1f2qmS3HO8kTGR1NvWYRNJLcdEC5N+eNQCwpy8C/mRUd03ee1wLDIOW4IbGtaw920y5r82K7Mmk7VOXY+jcs0YxHhEr1Q/xRnniA3HV5pogVjADC/Jk4rBB/R2QEdrPh+czFEaeR2kUSC3tbJLFDSW9JJ9B8hN0dJIhZe4LC9yrZK/i3QHXI5BOkTjFZG4lk1R7NtZyGzcRNSW5/q7tr4x1/aq/UwHMeBdx+DFGL48JcQ/ep8EA2oMCBp6Ez/FzOhu6Y5qss=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261021121427099003)(261022113327099003)(261021130227099003)(261009223027099003)(261022115727099003)(261022105027099003)(261021133027099003)(261026130827099003)(261026121527099003)(261026135527099003)(261022075727099003)(261021135927099003)(261028144727099003)(261102123227099003)(261021123027099003)(261026140227099003)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?8bSa2+IZDpHAqnIMOW0Cb4SpBM4Rbgj4zkbeG1A1bii/IcQPHHO6lFGi69YX?=
- =?us-ascii?Q?cOSOnY7JP0jzyb95BobV0utFpgJn9SVJba4TVd+VSrMO4Wr/Nu2eP8aVFTWS?=
- =?us-ascii?Q?ikMJbdSRsWrT87+Z5F/UWlneG8EORh6E7Q7rt0Z5Ng1rvqVQlENozx3a6HNN?=
- =?us-ascii?Q?C94jpYax6eiS9jbzamOtmPZ6+QPAZoNgtCnCntk5HC/hV8BNorNmlLUWibZ1?=
- =?us-ascii?Q?Hv0kW8DJg/Sbkk98h74Bw4EhKoqxfwPWj7Ft2fMwXcEYulJybuqQF9+S3WOv?=
- =?us-ascii?Q?yJLabNU2dxTcvJKh9Aq8qfSXGtMgjzC/1zA8i10x4qEdEf0ivDP9cpmltFig?=
- =?us-ascii?Q?kS/E4keQkDGn7v2roTlFP6sS2Tkh5/3lblySoNQXVIvL6mwjXCHMt1ArP11U?=
- =?us-ascii?Q?pwugExKxk0CcVAUgkOQbthwGblMS3Klx7bW8JbABghiC1xxL7O4S8DYp6euv?=
- =?us-ascii?Q?3r+X7tfp2kapb/FC8I1bc+6iCet8ys/dVJTBCBHYPOfxEJdEZPprhXZJKWR4?=
- =?us-ascii?Q?lVNwIKfuQT9965vdVV2sEYJtU8UmaOeTYnmAx4hdBVoEET/Dtm1zwLCntEht?=
- =?us-ascii?Q?AlFzyrjwaiiU3R5NjUYcLV4AdLio0xFJjKWc8v7Wib+R8uOw3/W0tZJJE6RJ?=
- =?us-ascii?Q?fJF7rEuIsHTlgW8LrQ7xjzISCM5pETqNqC4V4soj9A2AYAnmW1fXzaBFHXkJ?=
- =?us-ascii?Q?wGP9YoZ9GTopw8DAwPxv1P8FjJEPawhTlTmlQPfLXoNHB28VjiAc0T2gULl0?=
- =?us-ascii?Q?zC0SWXU9OHlJD2D98ilWKHYI0Xp+mnGQc5QUJWdtCDuAVExqN9iqogo79OKs?=
- =?us-ascii?Q?hercA+9+TMofH7Ch4hEe6aayenjsktKA7e3z3D7NTcTbxskt5KjoeTvoeFxa?=
- =?us-ascii?Q?6RQqMmIj0eSiKiqOIsqJW3xZ/P6hL8BFrk2CN8rbxolqsezuqZw5yWCFKDqH?=
- =?us-ascii?Q?9QAqXeuM+D/3bUil94PdjeDb/K8RTdMDwMioGU7dtDwCU8zz4Ao+kYjB7FcI?=
- =?us-ascii?Q?0SKyp5OkHpt4XTjdSKzlS+8zYta9Rol7y4geOikQbwH8oRUPjQFxx7Bsx1rb?=
- =?us-ascii?Q?EZ2upT8yHHOvSd5xY2eOfFgExKvgXbDDMBV5b6x+0BOCEfwEUaKvjGHj/T0W?=
- =?us-ascii?Q?3q3MH8N/OP33NImHB8lEtMno+HJ/1leSjHR7KEKgvvG+aIikPYSXogeieh1V?=
- =?us-ascii?Q?AO+7DGd5llXfftgmP4lXO4w/wzu9oaqGoUAXmPiUFTwanzamH1wNpXEDU9tI?=
- =?us-ascii?Q?ndb0mAfq9rpV+A564VaTiAJzgApWxsVysYiQv0R99I6orOHoXbJ+gYYS7l+U?=
- =?us-ascii?Q?HxYiXH7kQ1oSxzXkO8Wy1B+tYfr1LXq9IRp2evW141jxPy2ZlB6XE2VJR7if?=
- =?us-ascii?Q?yTrNbxVeRb0+60YHy6SH+/NqMRYLn8fH0dJe0mnJiIukV0a2q3Q8+G27cnAU?=
- =?us-ascii?Q?EHmnQW43S2prHiwMOqWcQIrqJIDmsn1/C3gKLkOB3YvO/GuhAsI1kHdhwigu?=
- =?us-ascii?Q?WtyQZcx29kULQsDj278BsdLkCCeDodrjNM9EOduyEBMamzX6XkbOGG2LvKR4?=
- =?us-ascii?Q?QwcHQavghOpNAZz2YBdHyj37KRrtRJC679zFxoxGB2PoHExtwYcY0UwQSWYi?=
- =?us-ascii?Q?R1Q7PGsg8Y0LKgO8nE9zrxNKSdPTz0Kxf2s9rMGzAUScv6sFoUFzX1vU5srK?=
- =?us-ascii?Q?XRnBIqkdxLXTPYVxZ61Rl7CByBcx5Hr/X11fB3ux5c69d/n8?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4ca1c0a0-fb98-49c2-8d4b-08df5c4fb748
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 15:09:15.8097
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: K5jtFhYlX9iT+yTZTdUc3odvA56FDumbug7HH0rln/B+PFiPikQKKZzlTs2Q9A6XpimnnOFAkTsX6yNsD3hheg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB5964
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 09:40:05PM +0800, Qing Ming wrote:
-> skb_mac_header_rebuild() moves the MAC header before
-> ipv6_rpl_srh_rcv() copies the old IPv6 header chain.  If RPL header
-> recompression shortens the packet, the MAC write overwrites bytes
-> still needed by that copy.  The IPv6 source address is corrupted
-> and UDP rejects the packet for a bad checksum.
-> 
-> Reversing the two copies is not enough: if recompression lengthens
-> the RPL header, copying the chain first overwrites the old MAC header
-> before it can be moved.
-> 
-> Keep a private copy of the MAC header in the scratch buffer and
-> rebuild it only after the header chain has been copied, so neither
-> direction can clobber a source the other step still needs.
-> 
-> With IPv6 + RPL SRH and no preceding extension headers, the old
-> code corrupts 14 bytes of the source address and increments
-> Udp6InCsumErrors.  The patched kernel delivers the UDP payload in
-> this case and when the recompressed RPL header grows.
-> 
-> The growing case was identified by a local AI-assisted Sashiko
-> review; both the shrinking and the growing case were verified by
-> packet delivery tests.
-> 
-> Fixes: 8610c7c6e3bd ("net: ipv6: add support for rpl sr exthdr")
-> Reported-by: Hui Peng <benquike@gmail.com>
-> Link: https://lore.kernel.org/20260919210618.3028986-1-benquike@gmail.com
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Qing Ming <a0yami@mailbox.org>
-> ---
->  net/ipv6/exthdrs.c | 19 ++++++++++++++++---
->  1 file changed, 16 insertions(+), 3 deletions(-)
+Hi Linux kernel maintainers,
 
-[...]
+We found an issue in net/6lowpan/iphc.c, net/6lowpan/nhc.c,
+net/ieee802154/6lowpan/tx.c and net/bluetooth/6lowpan.c.  The reproducer
+requires root: it needs a 6LoWPAN netdev on top of a mac802154_hwsim
+radio, which is not tied to a net namespace.  Valid frames from the IPv6
+stack and AF_PACKET SOCK_DGRAM keep taking the same compression path.
+A frame with a missing or non-linear header falls back to the inline
+nexthdr encoding or is rejected, and a transport header supplied at a
+different offset is ignored in favour of the header directly after the
+IPv6 header.
 
-> @@ -595,14 +597,25 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
->  
->  	oldhdr = ipv6_hdr(skb);
->  
-> +	/* Either order of the MAC rebuild and the header-chain copy can
-> +	 * clobber the other's source (shrink vs grow); keep a private
-> +	 * copy of the MAC header and rebuild it last.
-> +	 */
-> +	if (skb_mac_header_was_set(skb))
-> +		memcpy(mac_save, skb_mac_header(skb), skb->mac_len);
-> +
->  	skb_push(skb, chdr_len);
->  	skb_reset_network_header(skb);
-> -	skb_mac_header_rebuild(skb);
->  	skb_set_transport_header(skb, nhlen);
->  
->  	memmove(ipv6_hdr(skb), oldhdr, nhlen);
->  	memcpy(skb_transport_header(skb), chdr, (chdr->hdrlen + 1) << 3);
->  
-> +	if (skb_mac_header_was_set(skb)) {
-> +		skb_set_mac_header(skb, -skb->mac_len);
-> +		memcpy(skb_mac_header(skb), mac_save, skb->mac_len);
-> +	}
-> +
->  	ipv6_hdr(skb)->daddr = addr;
->  	ipv6_hdr(skb)->payload_len = htons(skb->len - sizeof(struct ipv6hdr));
->  	skb_postpush_rcsum(skb, ipv6_hdr(skb), chdr_len);
+This bug is tracked at: https://bugtracker.nebusec.ai/f/10805
 
-I think this can be made simpler with no extra scratch space.
+We will provide detailed information about the bug
+in this email, along with a PoC to trigger it.
 
-If the RPL header grows (i.e., MAC header moves backwards), then first
-rebuild the MAC header and then memmove() the IPv6 and extension
-headers. The MAC header will not overwrite the IPv6 header since it's
-moving backwards and the IPv6 header will overwrite the old MAC header,
-which is fine.
+---- details below ----
 
-Otherwise, if the RPL header shrinks (i.e., MAC header moves forward) or
-stays the same, then first memmove() the IPv6 and extension headers and
-then rebuild the MAC header on top of the old IPv6 header.
+Bug details:
 
-Something like:
+lowpan_header_compress() parses the IPv6 header and then decides whether
+to use NHC compression based on hdr->nexthdr.  Neither step checks that
+the bytes exist inside the frame or lie in its linear area.
 
-diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-index ca0b0148dfad..ac43f80cfe9f 100644
---- a/net/ipv6/exthdrs.c
-+++ b/net/ipv6/exthdrs.c
-@@ -597,10 +597,15 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
- 
- 	skb_push(skb, chdr_len);
- 	skb_reset_network_header(skb);
--	skb_mac_header_rebuild(skb);
- 	skb_set_transport_header(skb, nhlen);
- 
--	memmove(ipv6_hdr(skb), oldhdr, nhlen);
-+	if (ipv6_hdr(skb) < oldhdr) {
-+		skb_mac_header_rebuild(skb);
-+		memmove(ipv6_hdr(skb), oldhdr, nhlen);
-+	} else {
-+		memmove(ipv6_hdr(skb), oldhdr, nhlen);
-+		skb_mac_header_rebuild(skb);
-+	}
- 	memcpy(skb_transport_header(skb), chdr, (chdr->hdrlen + 1) << 3);
- 
- 	ipv6_hdr(skb)->daddr = addr;
+The NHC compress callback reads the transport header and
+lowpan_nhc_do_compression() then pulls nhc->nexthdrlen bytes.  A frame
+that carries only an IPv6 header, or that keeps its transport header in
+a fragment, therefore has the callback read past the end of the linear
+area, and the pull that follows is charged against bytes that do not
+hold a transport header.
 
-Please adjust the commit message accordingly. No need for extra comments
-in the code given the commit message explains the rationale.
+The callback also trusts skb->transport_header:
+lowpan_nhc_do_compression() only set it when it equalled the network
+header, and AF_PACKET can already set it through PACKET_VNET_HDR with a
+csum_start near the end of the frame.  Checking only the network offset
+would let udp_compress() read past the linear area.
 
-pw-bot: cr
+Measured with dynamic debug on a 40-byte IPv6 frame whose nexthdr is UDP
+and which carries no UDP header at all.  udp_compress() runs, logs
+"UDP header: can't compress", and encodes the source port, destination
+port and checksum it read past the end of the frame.  The IPHC header
+for that frame is 41 bytes instead of the 35 bytes the inline nexthdr
+encoding needs.
+
+The same happens on the AF_PACKET SOCK_RAW path.  A lowpan device
+reserves hard_header_len bytes, so an 80-byte raw frame with the IPv6
+header at offset 40 reaches compression with a non-zero network offset,
+and the transport header lands one byte past the last byte of the
+frame.  An 80-byte raw frame reproduced the same "UDP header: can't
+compress" line on the unpatched tree.
+
+The fix validates the IPv6 header before it is parsed, drops the link
+header ahead of a non-zero network offset so the pulls that follow start
+at the IPv6 header, requires the transport header to be in the linear
+area before taking the NHC path, and sets the transport header to the
+position directly after the IPv6 header before calling the compress
+callback.  The header is still pulled in with pskb_may_pull() before hdr
+is taken; only the later linear-area test uses skb_headlen(), because a
+pull at that point can move skb->head and leave hdr dangling.  Both
+tests are relative to the network header, not to skb->data.  The
+ieee802154 caller subtracts the dropped link header from the datagram
+size it reports, so fragment header size and offsets describe the IPv6
+datagram.  Both callers now propagate the compression error; on the
+Bluetooth side a frame that fails compression is dropped instead of
+being sent unmodified.
+
+Farhad Alemi posted a fix for the same missing checks in September
+(https://lore.kernel.org/all/CA+0ovCgMrVBnn+0d198i0th0bcr0EAwNZ=0juh1ug8DdJX5mPw@mail.gmail.com/).
+It added a caller-side pull, but also pulled again inside
+lowpan_nhc_check_compression(), where a pull can move skb->head under the
+caller's hdr pointer, and it did not change the two callers that ignore
+the error.  This patch keeps the pull in the caller that owns hdr, tests
+the linear area with skb_headlen() without reallocating, and updates both
+callers.  The six Fixes tags point at the commits that introduced the
+missing checks, the ignored errors, and the dropped link-header
+accounting: IPv6 header dereferences without a linear check in the
+ieee802154 and Bluetooth code, UDP header compression reading the
+transport header without a linear check, the ieee802154 and Bluetooth
+callers discarding lowpan_header_compress()'s return value, and the
+ieee802154 datagram size no longer subtracting the link header.
+
+Reproducer:
+
+  # modprobe mac802154_hwsim
+  # ip link set wpan0 up ; ip link set wpan1 up
+  # ip link add link wpan0 name lowpan0 type lowpan
+  # ip link set lowpan0 up
+  # gcc -O2 -static -o poc poc.c
+  # ./poc lowpan0
+
+  poc.c sends one 40-byte IPv6 header with nexthdr set to UDP and no
+  transport header at all.  packetdrill cannot express this trigger: it
+  depends on a 6LoWPAN netdev created over a simulated 802.15.4 radio.
+
+We reproduced the behaviour on the unpatched tree and on the patched tree
+in the same x86 QEMU guest (2 vCPU, 2 GiB) with CONFIG_KASAN=y, loading
+mac802154_hwsim, and dynamic debug enabled for the 6lowpan and nhc_udp
+modules.
+
+Observed on the unpatched tree.  The frame enters compression with
+skb->len = 40 and the transport header at network_header + 40, one byte
+past the last byte of the frame.  The DBGENTRY line below comes from a
+temporary print added to the test kernel, not from this patch:
+
+  DBGENTRY len=40 data_len=0 headlen=40 th=136 nh=96
+                  nexthdr = 0x11
+                  dest    = 2001:db8::2
+  UDP header: can't compress
+  header len 41 skb 73
+
+The final length follows from the pulls: 40 - 8 (the pull keyed on
+nhc->nexthdrlen, which removes the first 8 bytes of the IPv6 header) = 32,
+the pull of the 40-byte IPv6 header is a no-op because skb_pull()
+returns early when len > skb->len, and pushing the 41-byte IPHC header
+gives 73.
+
+With the patch the same frame does not take the NHC path, so no
+transport byte is read or pulled and the inline nexthdr encoding gives a
+35-byte header:
+
+                  nexthdr = 0x11
+  header len 35 skb 35
+
+Both lines above, and the patched raw line below, come from a kernel
+built from commit 702a3867a84661386b85220a24eb45a0f0290076 (version
+7.4.0-rc6-00241-g702a3867a846).  The unpatched raw line below comes from
+the baseline test kernel.
+
+The 80-byte SOCK_RAW frame reaches compression with the same IPv6 header
+and network offset 40:
+
+  unpatched:  "UDP header: can't compress", "header len 41 skb 73"
+  patched:    "header len 35 skb 35", no NHC line
+
+  The raw variant is the same program with SOCK_RAW and a 40-byte link
+  header prepended to the IPv6 header.  The patched run drops the 40-byte
+  link header after validating the IPv6 header, then removes the IPv6
+  header and pushes the inline 35-byte header, so skb->len is 35.
+
+Neither kernel reported a KASAN splat for these frames.  The read lands
+inside the skb head allocation for these producers, so the bug is
+visible through the encoded header rather than through KASAN.  The other
+nexthdr blocks in the logs are unrelated IPv6 traffic on the same radio.
+The trailing "Kernel panic - not syncing: Attempted to kill init" in the
+logs is the test script powering the guest off, not a crash from the PoC.
+
+------BEGIN poc.c------
+#define _GNU_SOURCE
+
+#include <arpa/inet.h>
+#include <errno.h>
+#include <linux/if_packet.h>
+#include <linux/if_ether.h>
+#include <net/if.h>
+#include <netinet/ip6.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/socket.h>
+#include <unistd.h>
+
+static void die(const char *msg)
+{
+	perror(msg);
+	exit(1);
+}
+
+int main(int argc, char **argv)
+{
+	const char *ifname = argc > 1 ? argv[1] : "lowpan0";
+	struct sockaddr_ll addr = {
+		.sll_family = AF_PACKET,
+		.sll_protocol = htons(ETH_P_IPV6),
+		.sll_halen = 8,
+	};
+	struct ip6_hdr hdr = { 0 };
+	unsigned char frame[sizeof(hdr)];
+	unsigned char bcast[8] = { 0xff, 0xff, 0xff, 0xff,
+				   0xff, 0xff, 0xff, 0xff };
+	int fd;
+	ssize_t ret;
+
+	addr.sll_ifindex = if_nametoindex(ifname);
+	if (!addr.sll_ifindex) {
+		fprintf(stderr, "if_nametoindex(%s) failed\n", ifname);
+		return 1;
+	}
+	memcpy(addr.sll_addr, bcast, sizeof(bcast));
+
+	fd = socket(AF_PACKET, SOCK_DGRAM, htons(ETH_P_IPV6));
+	if (fd < 0)
+		die("socket(AF_PACKET)");
+
+	hdr.ip6_flow = htonl(6u << 28);
+	hdr.ip6_plen = htons(0);
+	hdr.ip6_nxt = IPPROTO_UDP;
+	hdr.ip6_hlim = 64;
+	if (inet_pton(AF_INET6, "2001:db8::1", &hdr.ip6_src) != 1)
+		die("inet_pton(src)");
+	if (inet_pton(AF_INET6, "2001:db8::2", &hdr.ip6_dst) != 1)
+		die("inet_pton(dst)");
+
+	memcpy(frame, &hdr, sizeof(frame));
+
+	ret = sendto(fd, frame, sizeof(frame), 0,
+		     (struct sockaddr *)&addr, sizeof(addr));
+	if (ret < 0)
+		die("sendto");
+
+	printf("sent %zd-byte IPv6 header-only packet on %s\n", ret, ifname);
+	close(fd);
+	return 0;
+}
+------END poc.c------
+
+Best regards,
+Yuqi Xu
+
+Yuqi Xu (1):
+  6lowpan: validate the headers used by IPHC compression
+
+ net/6lowpan/iphc.c          |   12 ++++++++++++
+ net/6lowpan/nhc.c           |   21 ++++++++++++++++-----
+ net/bluetooth/6lowpan.c     |    8 +++++++-
+ net/ieee802154/6lowpan/tx.c |   11 +++++++++--
+ 4 files changed, 44 insertions(+), 8 deletions(-)
+
+-- 
+2.56.1
