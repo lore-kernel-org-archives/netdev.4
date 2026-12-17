@@ -1,63 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535913;
-	b=0JMDneB+KzozXLEiTNANX0mZtUf9hZYii72g+bJexcFBwIsWQ+ksK17KOgi0muJp93US
-	 knv/CgzvJ6Z2ESdFPjxkCoqqk0ZcdC0LshgLuoG+79iCw/tm6PPIasxJD8hMA0TttCa1V
-	 7iBH7yzTMPjUcn5FjRrX9ket93+7YQUi44Ldwpd1wdzyKiQUHNjvyBZfYYVJdUiA6ggtS
-	 cLBNghn/hIsFH6Aw++E1Hqf5sR3qIj6YF/Wb0xkd5ZBcPsMfzDJ3uVQ/7ezDYQzDTjBLH
-	 ad2zqUPB7X5nBBX2RdR80iQMFjqRmdmm7WqR9z/OVQ+L+YwnOFxIr4kUtuHwX0fwjGA==
+	t=1797536347;
+	b=tKLdbwsbv22c1qDDFOiNGseiHR4Ihct7U7b/rRpGMHOgskFPx1u4w2b+pSDWlqEMXJT/
+	 u37RihHXWmJtgSY8ti0+Abpk/k9cmGyyxuqiu81TMyuuAxJXGmxolJBx8wd1Pr64QTL0U
+	 jkkdm2vCNS4iXc5IZZTAXbplQKqbSWEXfJhrUPxBgxF+qSuCnOvFcjHDaS9dhf7W+fyf1
+	 qn21qGZKjrSPULMdIDtT6hGu1zClRZnSsUOPJLCOS5V4YZftmyZKWLqyuU/tt+mouPwsh
+	 qBOTzmPt/zvOaj6cztqweoo6FzqV6IiYkJRLcn3Ov3CZaif6Hkk3wKuN5xtYKbXOTfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535913;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=g3oAmxPsdYYCkFKEXbS/XLX2KacFNMdjw8UKtuBnbVI=;
-	b=JFPGIGYRyM7VlwTzHwtXBnOVvSN1wyzZwcKIy4CSGWqzyl+iT0JPJvi+knjN6ioubkkj
-	 S5J4dbiTS2/+wNFNxpArmGOCvBe7jmBIMdZapNCPor2aoo7k2zUNQGwyAfaFLDRVAAl6p
-	 EtcHdD2KXomXHLJ0YhhZrUm1y2X91S7drDJjZud+hZRWI2jWi7sfAuxcBSJdQKrVWzVWs
-	 R92QrVZapBpwKBJSBsJgz8Vo9jLOb/yb/fKvcjTosnND9bStbPpO/53BZhSre9exVn7xG
-	 l0YIZmFIS7c5NQXhALH7UjWXvW1l7xnyN8mwHilvaBrmFkcBLGJHhIWmzZDEP72T3lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797536347;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=/gDEAqRFzT+eucB0PwAJgfDuwxGF82USwEC7qzJ7KrI=;
+	b=dCrvU9TrrwxtxMsJEbOWhJzPto5F5iVZgI3dEtUhHIBcGqAzCrz1YrSPdXTmxYir0NfL
+	 lUcL3ZpWdA9l77nzd/sUdULjmRRdTyA1XIc+ObiBHT5kH0ledQi9DGDls0TV7/DuWHvN/
+	 W+rS41VliqJhY3fddgWvb/5Aj8TSROvGVQOxO6UmdAACY/pkMBxQDPPhPGgZjJf1FgvmF
+	 RCRDufrJj/fbRty+oJfsiJg+ktRZfnzT7ERFyfeUF9cD9EIhuWRTv8GaEUe7cLjy/Vu4K
+	 n74MsHcawrSOyGP/tU4jrkgyXkGUJjwcm4N/XuHRqlyBG4UTpLg+EKxkj1SO/Tm/5BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hN/3FKqK";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=3hvNWqWX;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7268606A323;
-	Thu, 17 Dec 2026 19:31:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 121FE606A323
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 19:39:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 121FE606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hN/3FKqK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0BF01F000DA;
-	Thu, 17 Dec 2026 19:31:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797535913;
-	bh=g3oAmxPsdYYCkFKEXbS/XLX2KacFNMdjw8UKtuBnbVI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=hN/3FKqKSs7STrN09cRbfSsHSt+KvJgSvPfpXJjoyXIx1i08Ifb6O/o5fgw9RVW5X
-	 TicDJFlOiQrlTBSPViu7GAic1WYeZjVau3xO4Ly2vaLUYXDTXJ6aAer4Dkwqs39emt
-	 U5RnPRImeBUtBROE2ma69NtrE+SOMhIFC3E9BqelTOKMDK5JpSxUkUGgiuUlcIeiD9
-	 EzBarQPcuvo7gDiXdbxjUNxnpvcyo0mWCTldWRCLzKmv802/uCj4jsda9k6Gi8XDRe
-	 3jymGEsIABrinA3hIugsWt9oks2/rFzZ1ESPvYRdjwHlAKFxN6CCdskYAqbqO7Y1qz
-	 L4O6DC8LanjAQ==
-Date: Thu, 17 Dec 2026 11:31:52 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Luke Dashjr <luke@dashjr.org>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
- netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon
- Horman <horms@kernel.org>, Breno Leitao <leitao@debian.org>, Gustavo Luiz
- Duarte <gustavold@gmail.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
-Subject: Re: [PATCH net 1/1] net: stmmac: use plain TX queue lock in the
- NAPI poll
-Message-ID: <20261217113152.1f664bc3@kernel.org>
-In-Reply-To: <50dd925f-88ad-4ee7-9171-9c77fe42c6b4@dashjr.org>
-References: <4083b9a1-a447-4dde-a377-4aafd41bd182@dashjr.org>
-	<50dd925f-88ad-4ee7-9171-9c77fe42c6b4@dashjr.org>
+	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=3hvNWqWX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=/gDEAqRFzT+eucB0PwAJgfDuwxGF82USwEC7qzJ7KrI=; b=3hvNWqWXjQJqAmNDPD1ULgIGFa
+	7VnSGkzYUPiYhycvO1mmdDxAr8X9wd5tkYc/tpAu6batxH1sUpjv5fylnDU2zFDva2KSfhtYPLzks
+	wfTB+feAtyWy1kBurUnoAK1Ja+Joy4PqjToANxMi3tiyVTtj3445ldX/xjpUc4nQRq5A=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xeHJQ-005kSj-R5; Thu, 17 Dec 2026 20:38:48 +0100
+Date: Thu, 17 Dec 2026 20:38:48 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Tobias Klauser <tklauser@distanz.ch>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net-next] liquidio: omit unnecessary memset of netdev
+ private data
+Message-ID: <a684bad8-1eaf-447f-8782-d61f6bebacb7@lunn.ch>
+References: <20261217105015.30630-1-tklauser@distanz.ch>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,10 +65,16 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217105015.30630-1-tklauser@distanz.ch>
 
-On Wed, 2 Dec 2026 19:03:53 -0500 Luke Dashjr wrote:
-> Subject: [PATCH net 1/1] net: stmmac: use plain TX queue lock in the NAPI poll
+On Thu, Dec 17, 2026 at 11:50:15AM +0100, Tobias Klauser wrote:
+> alloc_etherdev() already zeroes the private data, so there is no need to
+> clear it again in lio_vf_rep_create().
+> 
+> Signed-off-by: Tobias Klauser <tklauser@distanz.ch>
 
-FTR this doesn't apply.
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+
+    Andrew
