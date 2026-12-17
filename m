@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494839;
-	b=Jlrqx5H7WR1GE1/O4pQHed9nxk5ihXic+gKE1gFd3ybRO+iS0K9ZmdbyCBU+Heww54Wm
-	 SFHRiY+33tXTvXJFd5UEhAyUMVe0sZp7yurg1spNHQtfCxLuophoMGQ580z4av5eLIkC5
-	 7F9YiIbDrxEph9Rhphkpv5cd7K+kkWvJU0pjzwMeRQyMW0EBjTCn2TEOovd9r35iYJ1ZY
-	 twmJ13witFHPWmXL7iaScuAAybeCg69IacA2cfHOb9H2wBzstKCpq9nwVVR7arTezcGLQ
-	 ooVLRqYD8Z6fVoupQ1V7z1ErPT4y3aXhgDiBduIXM3oMjs8t93RcA75BJ6zVBlBXTjg==
+	t=1797494859;
+	b=Hh8STJFeGbEZHf7N3pe6TuBLMtjgwwms7OxslhFk/AOkfkdaXEnwwHH4T+sKWPsuk0nJ
+	 uhSWz/odZ+p6QGrNcebMf6sM1mnlxxWEe8Hncv7fHh1zAvM1NwJz/0NN+GjGtEW4ihiyT
+	 UAn0cu+wvZuRqxEMhxkY/lESwN6UtdodDZA0duGsLcv9mL4FXTHIBok4shOtE0QKzOkxl
+	 oXHAQn7auEd7C3ZaTBJsDu/fEHUjzV3R9enhzn4b4510I2r6s62IW/K75v2gr4eizqZi1
+	 b2EIhymP95QQDIqQnQUCB5EeZnYYv6J8LRTzINZHPgroBJAF7JJIZyWkKFlAiUgsdUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494839;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy;
-	bh=vC4H8x3+MGtJrKBLVbN0y7WF3gq/b+vhFBQUuHU++XY=;
-	b=ZVDFwQfVhufiGk2Q5cnyq2Vu/xMni+8gpEnyFgb6Ru8LAWaSIOA1OnvqSj3CNYB4wG+D
-	 tm7kzkFPjDvTmmsvQrxjhpHHOFpVqEAzdIKa+NgrcaNGnRaP21iC26Y1y/QV06HPPThkx
-	 cen03fIEBbbU9VSZDxguOqvWfD66hDbrFc0LHblGotdI+8/y8naIB27QNF3g8YDRWqtdO
-	 rZiYdRDKRzloW01B77XoxswYZta8bGGU7HErZHm2o7zfLqLxyLKH5U8TKn8uPYUmr7NPh
-	 2zWWwOMMKa7YA9/YauAApr9vVQEQrpdYu82oru3F+h6azZcdwzFSnIi2vmyOkN4y/DQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494859;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=IPzRVMcFZHRb5f9TE4YktGL7/2WieQ/1CMs3pvol/cM=;
+	b=pXtj4gKMaWkfrdMkZ5lXUKcwiW8Fuw89v9Ibt5SvPppaxzbT+CdxH69mU/KLqD1Cbd66
+	 8HqMFAOA4K0Ck0gLyox5oAMsyeE9t6B0f4WhUv0XjKriayiZwHpcx8lwwTiIZ3yBHszLJ
+	 H8h9JlH27v4o4A6DtvcevIcQ4BqfhO6vNUQDJTKMvrehlAHiRjJGoaVKfuhxzW5+COj7M
+	 wUdIs2VtAdEseOBx49fvJ6sGGvChrqyONKnB5jSpBH36tDkJ0BJfthRYPMdbDRQ4BelAI
+	 gdQ+/f9Tr+EMygQn+Imw6H/egfjmDLrZMaOpcBdxWGXXFKR78KAz9yJS62DrbEcI8fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=k1Vrf0Rb;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=ttuM6a71;
+	arc=none smtp.remote-ip=115.124.28.195
+Received: from out28-195.mail.aliyun.com (out28-195.mail.aliyun.com [115.124.28.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7084F606A329;
-	Thu, 17 Dec 2026 08:07:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7084F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1963606A336;
+	Thu, 17 Dec 2026 08:07:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1963606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=k1Vrf0Rb
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id 756BF20820;
-	Thu, 17 Dec 2026 09:07:16 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id HMqH0H2c9OWW; Thu, 17 Dec 2026 09:07:15 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id D40CE2080B;
-	Thu, 17 Dec 2026 09:07:15 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com D40CE2080B
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1797494835;
-	bh=vC4H8x3+MGtJrKBLVbN0y7WF3gq/b+vhFBQUuHU++XY=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=k1Vrf0Rb5CA5bdrXftyGeJYYseeT3kXGeL/Hh0+jhmf6Llta10qXzJA1dWqUGVOiI
-	 Ufy9uRFq01V6T1PqmWYFVoaUhJmghoU2ljuxPpw266PfIgNUaOLKw58WgZe5QPpFX2
-	 v0D2bM+Xfn/l7KTvEggyeMlqhLqJ0U26JImTrIgbAWyk/TKB4Pwudnhs+TiVbLPcWb
-	 c51xjaWoKA/3Ja1Lwn/o4bq6P7vRC2YPliedbE0zGtW0M62YN45S4bZ2Pzi+ogSFhc
-	 9a5aUYbZDqZoyo0OwkD+IOpCu6DCyj3d5O6cJJDOH1WV0sKdDf1u909JywOJ7/3E+I
-	 w4B9jDLRMqkrA==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Thu, 17 Dec
- 2026 09:07:14 +0100
-Received: (nullmailer pid 2858720 invoked by uid 1000);
-	Thu, 17 Dec 2026 08:07:13 -0000
-Date: Thu, 17 Dec 2026 09:07:13 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: <netdev-bot+sashiko@kernel.org>
-CC: <pointerliu@126.com>, <herbert@gondor.apana.org.au>,
-	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <willemb@google.com>, <horms@kernel.org>,
-	<ipsec@lists.linux.dev>, <netdev@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH net] xfrm: ipcomp: clear SKBFL_MANAGED_FRAG_REFS after
- trimming skb
-Message-ID: <ayOYMXQLsU0zfZjt@gauss4>
-References: <20261209080949.1268029-1-pointerliu@126.com>
- <179715262420.3136.9381860221874594857@kernel.org>
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=ttuM6a71
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797494850; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	bh=IPzRVMcFZHRb5f9TE4YktGL7/2WieQ/1CMs3pvol/cM=;
+	b=ttuM6a71gimAYXqvA170DFYg4HQdq1tG7+1xuFMj9cLZkXrulveXi99fmguoBavbldcA8aINB4fZBfyuf3ivabN/RqRCDT9vrL83YIOlGM4vrho4TYtr8ugiNxVgKQvQJk1jDi2XfxpFdcVAIf0tuuXjMgDER6Su3Kasx3O5L5Y=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1164108|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0137383-0.000366727-0.985895;FP=11454567356773238390|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam011083006203;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kPvswXx_1797494849;
+Received: from 127.0.0.1(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kPvswXx_1797494849 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Thu, 17 Dec 2026 16:07:29 +0800
+From: Guo Zihao <guozh23@xiaopeng.com>
+To: netdev-bot+sinfo@kernel.org
+Cc: Lino Sanfilippo <LinoSanfilippo@gmx.de>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net: slicoss: reject transmit completions that name
+ an invalid buffer
+Date: Thu, 17 Dec 2026 16:07:29 +0800
+Message-ID: <179749484909.2814839.6603652329288149469@xiaopeng.com>
+In-Reply-To: <179749242947.3303.3491775114715261469@kernel.org>
+References: <20261217072118.2322030-1-guozh23@xiaopeng.com>
+ <179749242947.3303.3491775114715261469@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,76 +66,25 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179715262420.3136.9381860221874594857@kernel.org>
-X-ClientProxiedBy: EXCH-03.secunet.de (10.32.0.183) To EXCH-01.secunet.de
- (10.32.0.171)
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 13, 2026 at 09:03:44AM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The Fixes: tag blames the wrong commit.
-> 
-> Pre-existing issues:
-> - [High] IPTFS output aggregation leaks page references through the same
->   SKBFL_MANAGED_FRAG_REFS mechanism this patch fixes in ipcomp, and the…
-> 
-> --
-> 
-> xfrm: ipcomp: clear SKBFL_MANAGED_FRAG_REFS after trimming skb
-> 
-> This patch clears SKBFL_MANAGED_FRAG_REFS in ipcomp_post_acomp() right
-> after pskb_trim_unique(skb, 0) drops the original fragments. Without it,
-> skb_release_data() skips the unref for the newly allocated GFP_ATOMIC
-> compression pages that get attached as frags, and those pages leak.
-> 
-> > Fixes: 753f1ca4e1e5 ("net: introduce managed frags infrastructure")
-> > Cc: stable@vger.kernel.org
-> 
-> [Severity: Medium]
-> Is this the right commit for the Fixes: tag?
-> 
-> The sequence being fixed is pskb_trim_unique(skb, 0) in
-> ipcomp_post_acomp(), followed by attaching the pages that
-> ipcomp_setup_req() allocated as frags:
-> 
-> net/xfrm/xfrm_ipcomp.c:ipcomp_setup_req() {
->     ...
-> 		page = alloc_page(GFP_ATOMIC);
-> 		if (!page)
-> 			break;
-> 		sg_set_page(dsg + i, page, PAGE_SIZE, 0);
->     ...
-> }
-> 
-> All of that code appears to come from eb2953d26971 ("xfrm: ipcomp: Use
-> crypto_acomp interface"), which went into v6.15.
-> 
-> Before that commit, ipcomp_output() called skb_linearize_cow(skb). That
-> goes through __skb_linearize()->__pskb_pull_tail(), which calls
-> skb_zcopy_clear() once data_len reaches 0. That clears
-> SKBFL_MANAGED_FRAG_REFS.
-> 
-> ipcomp_compress() then memcpy()'d the compressed output from a per-CPU
-> scratch buffer into the linear area. It never attached page frags to the
-> outgoing skb.
-> 
-> With Cc: stable, the current tag points at 6.1.y, 6.6.y and 6.12.y. Those
-> trees have no ipcomp_post_acomp(), so the bug isn't there and the patch
-> won't apply.
-> 
-> Should this be the following instead?
-> 
-> Fixes: eb2953d26971 ("xfrm: ipcomp: Use crypto_acomp interface")
+Hi,
 
-This should be easy to address, please fix it with a v2.
+Thanks for the reminder.  The two missing pieces of information:
+
+ - How it was discovered: an internal static analysis scan of the kernel
+   tree flagged the missing bound on the completion index in
+   slic_next_compl_idx(), which was then confirmed by manual review
+   against torvalds master (db76e4b3b62c): the index comes straight from
+   the status descriptor written by the device and is used to index
+   txq->txbuffs[] in slic_xmit_complete().
+
+ - Hardware: the change has not been tested on real hardware; no slicoss
+   adapter was available.  The out-of-bounds access was reproduced with
+   a userspace copy of slic_xmit_complete() built with AddressSanitizer:
+   a status descriptor with hnd = 0x101 makes the driver index
+   txbuffs[256], past the 256-entry array (heap-buffer-overflow, READ of
+   size 8).  The same copy with the bound check applied is clean.
+
+Thanks,
+Guo Zihao
