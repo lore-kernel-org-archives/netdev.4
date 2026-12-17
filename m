@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797550339;
-	b=QRIoGou2pVqzg8fVSbHjEsYA8tPtKtf7yUogvS5dq4S1GUliqCyvb2jHqOlj1Lz8Jb9M
-	 37iKvxUk6YtZ49NZ3Ux2UAqO6lzvRS9RiCfQIxawetFPGlMN2mvjdg0VwNYujTsJma96y
-	 dqkkqA2WkF8QdnqsAdVkO3EhwpH9GJ+UQYpoPOw1EeaHKjB1wCPZO0IEd/WsD8W0bZvV6
-	 MYbLFydbCurSaRqD9np59wIE6UVCh3S3Cjn8Isnot2cUk2OnnHQK6Gm3zlIEbaFElwdoa
-	 vxbwnC8/9YK1OIO4r2yXhTrB7kDfiYZCN4vYmfQaMnK+yOGvdw5bLfc83L8opKpXaMQ==
+	t=1797550793;
+	b=G9iSwYPzHq7FAj2jOmhEQuobU1FfuOR21Q3irmgq3b0rmu6CHXyvCqhiUG7/O2J1HqJZ
+	 V4wx1lJC6V+DHPIWt5p9g7n+8IBq6EwPlo1G3CWSiLE/hdOamJVgXQdGgcvayGgm04BKj
+	 +5bCyCNd5RTjSYQJPDF9Df3PvgmwsS/KvmaNCoIlVxEUbzhaxSSe6Bdqc2mc0FVlal1yU
+	 /pdDiHrRatFZwpRcP+OBiNKJAgN7wSIaehdCq9IZMeqzM0LrG9XHAwZ8DCt0di4u0gFWG
+	 eAqFBS12UqWyJqGSdf+nbJlYcl0w5VDM1+W4oLcSqMikMjRX/hFKcHyKvDUobi/VX1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797550339;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=eq2K8t6i9V0u+UoyAuC5c/4oEXadd3EjChSev3yCHp0=;
-	b=t265MRhrLt98R+QOYpHvb8TkxmUWU6Zx7I7cP5yfXNmL0Q9nS7UgqzvPywoAIcom3wri
-	 izNJLcLuR+/e4Lxa3wthStdSpDbyDBX5q60NIHQgXFXGsYtEsAoA0EGupPGqwoJAVN/rR
-	 poe/HPnQjI9OdBA3V5VPoi79BKNxLygYjcBH83EX34F4ni8B/v4E6GnThSLGQ9U6YOCog
-	 cSqmRUBnH5AqTnjO0opNlXkayt3BPXhU9eAPH33iymvMM9sytFbJjpxhFY25i072UMAD2
-	 EYvid/p7hZnyzqfY5EwqQgRHC+SmV03/QgkMEfxXwpJLhF9CAMGuzYjKErA4+n37fiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797550793;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=LB/X3FncCW3k+0BpJr4Dcu2En6HdoJTHniMRoJXeZO0=;
+	b=KeQcoVB0QdKbd4q1VEiZcNARf5edJxH1uUXRr/rmvWYc74wdQgwlk61dJuj4814DTjWv
+	 OMY2CXPAf3RWOe8pXaXoZXxTHOeEg66Sbfe/Ehi/vWnEJ9RFIWGHpb2tSO+imZ9K/jhfI
+	 2uxtRoFUwnssHw35+rUd4qZlpOa9XGk33q2E0hDZINgx1Ox+nqY66tGfPo3OXKBT8GwBv
+	 caz0c+KUrVLmQ0OdVlor6+17/wHX4+0HPpgIRtDuTKj+j1Q7cz99jgcglm6Vh7hD0Q1vR
+	 WDf8CZexd1+kFJS2yimWf30p4qllq0AZPI75RKsn3zAmtj5dz77I8Rc8/3YOPpMPb9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=ubd8V3rt;
-	arc=none smtp.remote-ip=109.224.244.18
-Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mnpuHrv0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AAE1606A32F;
-	Thu, 17 Dec 2026 23:32:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AAE1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B4A606A31D;
+	Thu, 17 Dec 2026 23:39:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=ubd8V3rt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797550335; x=1797809535;
-	bh=eq2K8t6i9V0u+UoyAuC5c/4oEXadd3EjChSev3yCHp0=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=ubd8V3rtwhGJA/g/rX2CFw8AIXQluW3gHC4iUzDE/Wq0Ej9rVwu525lGHfHxOYP7D
-	 qqwXanZnDGoguuQcNNpGkOGPSxOk57DCs7JvRhQ3THMWqlgAo1FFwVzW+q6/QdhKYX
-	 OA9R5AREZxSW1THeylJgV2y8YzNdFuQvMh/EVua8+mNfRiVKLNsfWqlPdDSqwyiIYS
-	 WE/EOaCGU1FOeooAYfJi7Ty7+KUtk50yD2vx8sPIlUVSYkO+BM4ejUMKZwcPXJ2UsQ
-	 xxN+9545mEPYfI9dIMo8e7SyGa4WW1adh5Fi009VGEed0N2w2ZwgNqU0f5/AfcYOOa
-	 Fw+eza6ZS1zdA==
-Date: Thu, 17 Dec 2026 23:32:09 +0000
-To: netdev@vger.kernel.org
-From: Lee Keon-Hyeong <leegun25@proton.me>
-Cc: bpf@vger.kernel.org, andrea.mayer@uniroma2.it, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, john.fastabend@gmail.com, sdf@fomichev.me
-Subject: [PATCH net] seg6: reset IP6CB after BPF End.DT6 decapsulation
-Message-ID: <179755031766.264047.2738421551197204319@proton.me>
-Feedback-ID: 167971190:user:proton
-X-Pm-Message-ID: 5f91bf893cc0ac12a7e32aa97a84976e2f790125
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mnpuHrv0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 304821F000D9;
+	Thu, 17 Dec 2026 23:39:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797550793;
+	bh=LB/X3FncCW3k+0BpJr4Dcu2En6HdoJTHniMRoJXeZO0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=mnpuHrv0l4xlZsq9YVYj7sgXvLW7kjDjNehTfJLLnyhb+2oSHX5UifpCbvMPGYyMp
+	 JRIkMOyFZu6NkfIB3rZE86cmoxSehg0zG0omCzYq/d0RfsFL7yUurh0npb9PKj54L4
+	 1fT6Il8AqOFwv/PsaShITpnSDWweu0+LjCEnB3xXkA6VOy54MKLOJLFXjtznEq7Pg4
+	 1b6HEMwhTv41iudAiwxsu0vBoE8Noq7FbILCq+1EiYzDin+GodnJhCkHvjg1PWzsKT
+	 5A1+YcZtCmMnCQ955pS6eyfnttxTSLmi+ONLi6JPsZOIEGfawHq5L9VonGcnSm9UbL
+	 YiVDe/iRH9m4w==
+Subject: Re: [PATCH net 2/6] net: stmmac: dwmac-sun8i: Fix the RX_TH threshold
+ encoding
+From: netdev-bot+sashiko@kernel.org
+To: wens@kernel.org
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, jernej@kernel.org, samuel@sholland.org,
+ linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ clabbe.montjoie@gmail.com, aiyengar1990@gmail.com, james.hilliard1@gmail.com,
+ nb@tipi-net.de
+Date: Thu, 17 Dec 2026 23:39:51 +0000
+Message-ID: <179755079167.3147.3908895943200658108@kernel.org>
+In-Reply-To: <20261214173815.1457826-3-wens@kernel.org>
+References: <20261214173815.1457826-3-wens@kernel.org>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,131 +66,89 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-The End.DT6 action in bpf_lwt_seg6_action() removes the outer IPv6
-headers but leaves IP6CB(skb) containing offsets and flags from the
-outer packet.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-When the inner packet is delivered locally, ip6_protocol_deliver_rcu()
-can use the stale nhoff to access data beyond the skb head, resulting
-in a KASAN slab-out-of-bounds report.
+Low priority / nit picks for your consideration:
 
-Commit f967455fb2a5 ("seg6: reset IP6CB after IPv6 decapsulation")
-fixed this issue in decap_and_validate(), but does not cover the
-End.BPF path.
+- [Low] In sun8i_dwmac_dma_operation_mode_rx()
+  (drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c), this patch swaps…
 
-Record the decapsulation in the per-CPU SEG6 BPF state and reset
-IP6CB after the BPF program returns, since bpf_prog_run_save_cb()
-can restore stale control block fields. Reuse the initialization
-logic from decap_and_validate() to preserve iif and IP6SKB_L3SLAVE.
+--
 
-Found during an LLM-assisted code review. Reproduced with a
-standalone userspace program on v7.4-rc7 and net/main
-(f6d1bb828be5), both built with KASAN and BPF enabled.
+net: stmmac: dwmac-sun8i: Fix the RX_TH threshold encoding
 
-On patched net/main, the inner packet was delivered without a KASAN
-report. The existing lwt_seg6local BPF selftest also passed.
+This commit swaps the EMAC_RX_TH_32 and EMAC_RX_TH_64 encodings in
+dwmac-sun8i to match the H616 user manual, where RX_TH 00 means 64 bytes
+and 01 means 32 bytes. The values only matter in RX threshold DMA mode,
+which needs snps,force_thresh_dma_mode.
 
-No kernel source modifications or fault injection were required
-to reproduce the issue.
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> index 2ece7ba9dd73b..acb7be45255d0 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> @@ -198,8 +198,9 @@ static const struct emac_variant emac_variant_h616_emac1 = {
+>  /* Used in RX_CTL1*/
+>  #define EMAC_RX_MD              BIT(1)
+>  #define EMAC_RX_TH_MASK		GENMASK(5, 4)
+> -#define EMAC_RX_TH_32		0
+> -#define EMAC_RX_TH_64		(0x1 << 4)
+> +/* RX_CTL1 RX_TH encoding (H616 UM 6.5.10): 00 = 64, 01 = 32 bytes */
+> +#define EMAC_RX_TH_32		(0x1 << 4)
+> +#define EMAC_RX_TH_64		0
 
-Fixes: 486cdf21583e ("bpf: add End.DT6 action to bpf_lwt_seg6_action helper=
-")
-Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
----
- include/net/seg6_local.h |  1 +
- net/core/filter.c        |  1 +
- net/ipv6/seg6_local.c    | 24 ++++++++++++++++--------
- 3 files changed, 18 insertions(+), 8 deletions(-)
+[Severity: Low]
+The encoding looks correct now. Does this commit on its own make the
+programmed threshold worse for some tc values, though?
 
-diff --git a/include/net/seg6_local.h b/include/net/seg6_local.h
-index 888c1ce6f..0431b2797 100644
---- a/include/net/seg6_local.h
-+++ b/include/net/seg6_local.h
-@@ -23,6 +23,7 @@ struct seg6_bpf_srh_state {
- =09struct ipv6_sr_hdr *srh;
- =09u16 hdrlen;
- =09bool valid;
-+=09bool reset_ip6cb;
- };
-=20
- DECLARE_PER_CPU(struct seg6_bpf_srh_state, seg6_bpf_srh_states);
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 4e1e1b710..79952830f 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -7178,6 +7178,7 @@ BPF_CALL_4(bpf_lwt_seg6_action, struct sk_buff *, skb=
-,
- =09=09skb_reset_network_header(skb);
- =09=09skb_reset_transport_header(skb);
- =09=09skb->encapsulation =3D 0;
-+=09=09srh_state->reset_ip6cb =3D true;
-=20
- =09=09bpf_compute_data_pointers(skb);
- =09=09bpf_update_srh_state(skb);
-diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-index 27157a445..306a5a1d9 100644
---- a/net/ipv6/seg6_local.c
-+++ b/net/ipv6/seg6_local.c
-@@ -250,6 +250,18 @@ static struct ipv6_sr_hdr *get_and_validate_srh(struct=
- sk_buff *skb)
- =09return srh;
- }
-=20
-+static void seg6_reset_ip6cb(struct sk_buff *skb)
-+{
-+=09bool l3slave =3D ipv6_l3mdev_skb(IP6CB(skb)->flags);
-+=09int iif =3D IP6CB(skb)->iif;
-+
-+=09memset(IP6CB(skb), 0, sizeof(*IP6CB(skb)));
-+=09IP6CB(skb)->iif =3D iif;
-+=09IP6CB(skb)->nhoff =3D offsetof(struct ipv6hdr, nexthdr);
-+=09if (l3slave)
-+=09=09IP6CB(skb)->flags |=3D IP6SKB_L3SLAVE;
-+}
-+
- static bool decap_and_validate(struct sk_buff *skb, int proto)
- {
- =09struct ipv6_sr_hdr *srh;
-@@ -286,14 +298,7 @@ static bool decap_and_validate(struct sk_buff *skb, in=
-t proto)
- =09=09if (l3slave)
- =09=09=09IPCB(skb)->flags |=3D IPSKB_L3SLAVE;
- =09} else if (proto =3D=3D IPPROTO_IPV6) {
--=09=09bool l3slave =3D ipv6_l3mdev_skb(IP6CB(skb)->flags);
--=09=09int iif =3D IP6CB(skb)->iif;
--
--=09=09memset(IP6CB(skb), 0, sizeof(*IP6CB(skb)));
--=09=09IP6CB(skb)->iif =3D iif;
--=09=09IP6CB(skb)->nhoff =3D offsetof(struct ipv6hdr, nexthdr);
--=09=09if (l3slave)
--=09=09=09IP6CB(skb)->flags |=3D IP6SKB_L3SLAVE;
-+=09=09seg6_reset_ip6cb(skb);
- =09}
-=20
- =09return true;
-@@ -1631,6 +1636,7 @@ static int input_action_end_bpf(struct sk_buff *skb,
- =09srh_state->srh =3D srh;
- =09srh_state->hdrlen =3D srh->hdrlen << 3;
- =09srh_state->valid =3D true;
-+=09srh_state->reset_ip6cb =3D false;
-=20
- =09rcu_read_lock();
- =09bpf_compute_data_pointers(skb);
-@@ -1650,6 +1656,8 @@ static int input_action_end_bpf(struct sk_buff *skb,
-=20
- =09if (srh_state->srh && !seg6_bpf_has_valid_srh(skb))
- =09=09goto drop;
-+=09if (srh_state->reset_ip6cb)
-+=09=09seg6_reset_ip6cb(skb);
- =09local_unlock_nested_bh(&seg6_bpf_srh_states.bh_lock);
-=20
- =09if (ret !=3D BPF_REDIRECT)
+The only user of these macros is sun8i_dwmac_dma_operation_mode_rx(), and
+this patch does not change its comparison ladder:
 
-base-commit: f6d1bb828be5f391126146200bc99f4b4ad0fee3
---=20
-2.55.0
+drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c:sun8i_dwmac_dma_operation_mode_rx() {
+    ...
+		if (mode < 32)
+			v |= EMAC_RX_TH_32;
+		else if (mode < 64)
+			v |= EMAC_RX_TH_64;
+		else if (mode < 96)
+			v |= EMAC_RX_TH_96;
+		else if (mode < 128)
+			v |= EMAC_RX_TH_128;
+    ...
+}
 
+When force_thresh_dma_mode is set, stmmac_dma_operation_mode() passes
+rxmode = tc (TC_DEFAULT is 64). At this commit, the RX_TH values work out
+as follows:
 
+  tc < 32          -> 0x10 (32 bytes)
+  32 <= tc < 64    -> 0x00 (64 bytes)
+  64 <= tc < 96    -> 0x20 (96 bytes)
+  96 <= tc < 128   -> 0x30 (128 bytes)
+  tc >= 128        -> 0x00 (64 bytes)
+
+That means tc = 32/64/96/128 program 64/96/128/64 bytes.
+
+Before this patch, tc in [32, 63] got 32 bytes, because the swapped encoding
+cancelled out the off-by-one in the ladder. This patch fixes the tc < 32
+case, but the [32, 63] range goes from accidentally correct to wrong.
+
+The next patch in the series, "net: stmmac: dwmac-sun8i: Fix DMA RX/TX
+threshold comparisons", changes the ladder to <= with a final else. After
+that change, tc = 32/64/96/128 map to 0x10/0x00/0x20/0x30. That patch also
+carries the same Fixes: 9f93ac8d4085 tag, so only the bisect state between
+the two patches is affected.
+
+Should the commit message say that the comparison fix is needed for correct
+behaviour? Right now that is only mentioned in the notes below the "---"
+line. Would folding the two changes together, or ordering the ladder fix
+first, avoid the intermediate state?
+
+>  #define EMAC_RX_TH_96		(0x2 << 4)
+>  #define EMAC_RX_TH_128		(0x3 << 4)
+>  #define EMAC_RX_DMA_EN  BIT(30)
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214173815.1457826-1-wens%40kernel.org
