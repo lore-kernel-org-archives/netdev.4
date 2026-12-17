@@ -1,64 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797543338;
-	b=1dK2CoePaPfnukxXGSmA9CR0VlsNLmlIAbvLhd23gbyNjIRsYipa6J2MtWN/ZyswYDLr
-	 PE1Gs7hC5/FV3Ep400OmC97K6SH+HvOCfhGEIOy+MQ2sMw6LjxJxFAqOpOd2FCuAKlFev
-	 Bu2inO3/+WibC1FHP4LHw1ruyi0CpAHvBsi5TZKz8XO0OdO06ypM0tgPaEkvlBbA1KXHj
-	 RYqZDkDSbcXt+Nk7uuhFY6FOhqJSUQGCDUwxJFX1Y46MLNr8mxoaXZuDswGEqBYzMltMU
-	 Ua4c1gPtbkx91tLMflU6BE5mkQhc9qlu7zxp3vkMipokIiPu9+iS/ZT6CG+dLl8n3Vw==
+	t=1797543336;
+	b=REFPGxBmspJ+QpQaXQDxfcXcDx+JrUxwNn84m+QvUaBjkt2hgwMTpcoPOOA92Cv0ctNU
+	 isSFwmTWcSh8svWoxr7zO+ZcZsImReAUA/gvAARAFZ9a/omyB21isj3j0ljpdY9HJb8Pc
+	 1aHZXwaSaXkTDSBg5AGPTzTSMjGu9jsSNyM7sJAZwm1r2otL1JVJgFluswXPlMKAYfLwp
+	 RMnxuUeGMEkukN40ECj8FZvGdW7VjqQrFmO2xwYHEvGmW+OCtQ1+4EmnrJsjLzE0CLqtI
+	 xEDmi6YCfFgJDVcJg2mHYfIcIjynFAmxukNMWy9enoBGjkeLHz5E4gPcq6LaJvpj8Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797543338;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Subject:
-	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=mZ2B+SCPNndBPjr4HCzWxzQpriRtYN8udXZkdN/MHSg=;
-	b=elcBeLyMFuGhCndP4OPf2xOUBWj13SBZWVI+N11/84J6GcFopjeUmOWWQBGhI7SCDQHS
-	 ZEjAMj0MgDcUx+rk3rCI5xcEhtD2NhR6mG/tVzn0nw2zO6K2L6oRCowQoCWIOEE/1eqrn
-	 sQs6Ydk3mUypzcm86WSGvmEAixlvfQfB2TK7g8M6WXA6uBsipVzsia27eJkh451hPJiE5
-	 uLteFHXs2pWNvNndz8vT3jdosXp2Rcm1ApQWUTWWcxJ+rsxw0opOcD2RWrgpf8uiB5SwS
-	 aFavuvbWT6H3vssv9ZdGYms1Ld+IwWdk2OaLCzIYYwdyN9jfmZM12tYk95KfLaRVadg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797543336;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=PA9SzI1TootKBXIVGm8F72mQhfPrRpJxRwMRShmmWC4=;
+	b=DTLUCovZsMu+HyYF8CknpaAsRotdf+rhhc1t1ZtDH9ymqfK6L6PzVHgSr0Gi9NtQCPbt
+	 swSjeq2UhsEFUSi/7CvYUs6NZpCwNLjp6R9Dyq8qL02F41chkXMz7HE+kEqZW6OGjEyrt
+	 NvZjrODlWE4Tjr5rpGcOAa+KYGhwbNfqHMFbguqYPRduLxxksrbotlqMLSA+Ccj4uzu9Q
+	 U91/oU3XScjZMOncm+L8yMXEQFJgT1eF9FcZ0JH3gcfyENyJRyLtThLcA7ETQFs7FMM25
+	 zvNoswyogd8PTXgzxDdXPGKHo5y8Lxw7bbpN4JxJmc6rcc1rTMKCD5X9rq3Zpc1KwAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rbox.co;
 	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=OZuozTRL;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=JBRVfvJc;
 	arc=none smtp.remote-ip=185.226.149.37
 Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7776C606A337
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 21:35:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7776C606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF3E7606A32E;
+	Thu, 17 Dec 2026 21:35:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF3E7606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=OZuozTRL
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=JBRVfvJc
 Received: from mailtransmit02.runbox ([10.9.9.162] helo=aibo.runbox.com)
 	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
 	(Exim 4.93)
 	(envelope-from <mhal@rbox.co>)
-	id 1xeJ8I-00AbFK-Qc; Thu, 17 Dec 2026 22:35:26 +0100
+	id 1xeJ8N-00AbFx-6W; Thu, 17 Dec 2026 22:35:31 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector1; h=Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	Message-Id:Date:Subject:From; bh=mZ2B+SCPNndBPjr4HCzWxzQpriRtYN8udXZkdN/MHSg=
-	; b=OZuozTRLBuWaxIuk123z4ZhikMpUoTxNT+MmfN51PZ9RGLmlHiqghxuGXFYcVHLFINyVj7oSW
-	3HwT3zWRk1yWYXtNB76WLiQUHNru+qwnjl57BS0CBvktK+ksWm4/40/4kTxdgBkIst5lEQT5unme+
-	V3GeBcWEm8Tm6LCrsXYrg2531vvCn25EmDRtbMiVsaTkyLwqHEYJ/MCUqhuUZd9YNibQ0gz8LXb4h
-	pYJdZQzO2HZS6vBgBD5g8dHy2DO8+wy0QIUaknAkDqwCds2RRnCk3CRMU+gSlpsmKpPyySf79pAID
-	PYr2vLSoew93XVAzjCnJpl1WLh8oaPd4mdV4Bg==;
+	s=selector1; h=Cc:To:In-Reply-To:References:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From;
+	bh=PA9SzI1TootKBXIVGm8F72mQhfPrRpJxRwMRShmmWC4=; b=JBRVfvJcsbMpOueAxoddyI9mzu
+	MRE8jRHwfAJNYl7/gZq4AQLOyMcRWFAbGgFlE5a84NCqqbsq6vbeFHqh6ZaSz4sDWPptbhkeUWfBg
+	0YLcRYYJ7hFEebxweU7NoxCeUngRCQLXodJo1cSOqqQ39oqUiGeBXPqZyRI5uOGp0cNY5bp7semR0
+	5Ap+6sof2bevwYwK+7AsbpTzmXxBhQ3Lqmf0z4zgFgahm4LOQDt0mEv+RSpfY6c2PcCnjuMxKuIOZ
+	FkTGgmzTX5pK27kZnPsm2sND9m1avkWYyNzANjJ27qRvNpjSdd7CWjUChlWXXyqK4Ym5i272zVv+N
+	DV174q4w==;
 Received: from [10.9.9.74] (helo=submission03.runbox)
 	by mailtransmit02.runbox with esmtp (Exim 4.86_2)
 	(envelope-from <mhal@rbox.co>)
-	id 1xeJ8D-0001lo-CP; Thu, 17 Dec 2026 22:35:21 +0100
+	id 1xeJ8C-0001lI-QC; Thu, 17 Dec 2026 22:35:20 +0100
 Received: by submission03.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
 	(Exim 4.95)
-	id 1xeJ7w-00EENI-Aa;
-	Thu, 17 Dec 2026 22:35:04 +0100
+	id 1xeJ7z-00EENI-4v;
+	Thu, 17 Dec 2026 22:35:07 +0100
 From: Michal Luczaj <mhal@rbox.co>
-Subject: [PATCH net v2 0/5] vsock: fix loopback ns local-mode SEQPACKET
- permission
-Date: Thu, 17 Dec 2026 22:33:44 +0100
-Message-Id: <20261217-vsock-ns-loopback-seqpack-v2-0-27b740ab40e6@rbox.co>
+Date: Thu, 17 Dec 2026 22:33:48 +0100
+Subject: [PATCH net v2 4/5] selftests/vsock: simplify loopback tests
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,11 +69,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32OwRKCMAxEf4XJ2Tq0IIIn/8Ph0NYoVafBBjs4D
- P9uQc+ekt3Z7MsEjMEhwyGbIGB07MgnoTYZ2E77Kwp3ThpUriqppBSRyd6FZ/Eg6o1OO+OzX6b
- eo27qoq5MbiHd9wEvbly7T+BxgPZr8svc0A5L6xLrHA8U3usHUa7hH2z3BxalyIVtEhBLjaYoj
- 8HQuLUE7TzPHxT/tCDXAAAA
-X-Change-ID: 20261211-vsock-ns-loopback-seqpack-a7ea98386b0c
+Message-Id: <20261217-vsock-ns-loopback-seqpack-v2-4-27b740ab40e6@rbox.co>
+References: <20261217-vsock-ns-loopback-seqpack-v2-0-27b740ab40e6@rbox.co>
+In-Reply-To: <20261217-vsock-ns-loopback-seqpack-v2-0-27b740ab40e6@rbox.co>
 To: Stefano Garzarella <sgarzare@redhat.com>, 
  Bobby Eshleman <bobbyeshleman@meta.com>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
@@ -85,41 +82,100 @@ Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
  linux-kselftest@vger.kernel.org, Michal Luczaj <mhal@rbox.co>
 X-Mailer: b4 0.15.2
 
-Local-mode same-ns loopback SEQPACKET should be allowed.
+Let __test_loopback_two_netns() take the expected test result so the
+passing and failing cases can share the logic. Fold in init_namespaces().
 
-Extend vsock/vmtest.sh to check SEQPACKET connectivity as well.
-
-Stefano, Bobby, I wasn't sure if you'd be okay with the v2 approach in
-"selftests/vsock: parametrize __test_loopback_two_netns()", so I didn't
-carry some of your R-b. Please take a look.
-
-Issue found during review. See
-https://lore.kernel.org/netdev/170b397a-0ccb-43d0-9405-a496f873309d@rbox.co/
-
+Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
+Reviewed-by: Bobby Eshleman <bobbyeshleman@meta.com>
 Signed-off-by: Michal Luczaj <mhal@rbox.co>
 ---
-Changes in v2:
-- Make terminate_pids() wait for processes to exit (Sashiko)
-- Handle MIPS unusual SOCK_STREAM value (Sashiko)
-- Move `shift` after extracting args (Bobby)
-- Link to v1: https://patch.msgid.link/20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34@rbox.co
+ tools/testing/selftests/vsock/vmtest.sh | 48 +++++++++------------------------
+ 1 file changed, 13 insertions(+), 35 deletions(-)
 
----
-Michal Luczaj (5):
-      vsock: allow SEQPACKET for local-mode same-ns loopback
-      selftests/vsock: make terminate_pids() synchronous
-      selftests/vsock: parametrize __test_loopback_two_netns()
-      selftests/vsock: simplify loopback tests
-      selftests/vsock: extend loopback tests with SEQPACKET
+diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
+index 656cba242414..a7ddf0837986 100755
+--- a/tools/testing/selftests/vsock/vmtest.sh
++++ b/tools/testing/selftests/vsock/vmtest.sh
+@@ -1154,65 +1154,43 @@ __test_loopback_two_netns_sotype() {
+ }
+ 
+ __test_loopback_two_netns() {
++	local exp_rc=$1
++	shift
+ 	local rc0
+ 
++	init_namespaces
++
+ 	# SOCK_STREAM
+ 	# socat takes socktype as an integer, but its value for STREAM varies by
+ 	# arch (1 on most, 2 on MIPS). Omit it: that's socat's default anyway.
+ 	__test_loopback_two_netns_sotype "$@" ""
+ 	rc0=$?
+ 
+-	return "$rc0"
+-}
+-
+-test_ns_diff_global_to_local_loopback_local_fails() {
+-	init_namespaces
+-
+-	if ! __test_loopback_two_netns "global0" "local0"; then
++	if [[ "${rc0}" -eq "${exp_rc}" ]]; then
+ 		return "${KSFT_PASS}"
+ 	fi
+ 
+ 	return "${KSFT_FAIL}"
+ }
+ 
+-test_ns_diff_local_to_global_loopback_fails() {
+-	init_namespaces
+-
+-	if ! __test_loopback_two_netns "local0" "global0"; then
+-		return "${KSFT_PASS}"
+-	fi
++test_ns_diff_global_to_local_loopback_local_fails() {
++	__test_loopback_two_netns 1 "global0" "local0"
++}
+ 
+-	return "${KSFT_FAIL}"
++test_ns_diff_local_to_global_loopback_fails() {
++	__test_loopback_two_netns 1 "local0" "global0"
+ }
+ 
+ test_ns_diff_local_to_local_loopback_fails() {
+-	init_namespaces
+-
+-	if ! __test_loopback_two_netns "local0" "local1"; then
+-		return "${KSFT_PASS}"
+-	fi
+-
+-	return "${KSFT_FAIL}"
++	__test_loopback_two_netns 1 "local0" "local1"
+ }
+ 
+ test_ns_diff_global_to_global_loopback_ok() {
+-	init_namespaces
+-
+-	if __test_loopback_two_netns "global0" "global1"; then
+-		return "${KSFT_PASS}"
+-	fi
+-
+-	return "${KSFT_FAIL}"
++	__test_loopback_two_netns 0 "global0" "global1"
+ }
+ 
+ test_ns_same_local_loopback_ok() {
+-	init_namespaces
+-
+-	if __test_loopback_two_netns "local0" "local0"; then
+-		return "${KSFT_PASS}"
+-	fi
+-
+-	return "${KSFT_FAIL}"
++	__test_loopback_two_netns 0 "local0" "local0"
+ }
+ 
+ test_ns_same_local_host_connect_to_local_vm_ok() {
 
- net/vmw_vsock/vsock_loopback.c          |  2 +-
- tools/testing/selftests/vsock/vmtest.sh | 69 +++++++++++++++++----------------
- 2 files changed, 37 insertions(+), 34 deletions(-)
----
-base-commit: 201d2a039c74e51989e8d6ddf900068efe274621
-change-id: 20261211-vsock-ns-loopback-seqpack-a7ea98386b0c
-
-Best regards,
---  
-Michal Luczaj <mhal@rbox.co>
+-- 
+2.56.1
 
