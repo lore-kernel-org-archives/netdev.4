@@ -1,98 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.122
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538477;
-	b=zfri5Pk8XLYTeVe5QluFAnHNcTXsBl2MjLHXl9fK3w6D37qmJvtwIxKuQz9edBy4PwMa
-	 GTSfuDESMzNCQrQKYGWt0E0MnMTMd22e9sHe7INqIzvpiC5DD1VXtubqJK4jEt2aGh6Kq
-	 47XfzxMUWGcpNzFINgtT3vA9Io+tMEV+0FE8gwHODwi0EtObm4Q/UrewnQVg0Fq/AFoge
-	 E2qTsU4/hSaj101OrmWy657WxJNzJUC3rdBAXuHWMKZLUHiXiatgNSIzWoTpBbHmjOZnx
-	 r2pEeaBRrDpbOZR3CYuDDk/gHOPMEio/vRcEuzLqsXhD3ulkCkzPd8W3R8rXiHczR+w==
+	t=1797538796;
+	b=I5B3oSg7sgcVrUSqBZKiv0pmX2ogcmmAorKGiAnttRJDP9rc1vepOIDMxKzzlGhLt3jT
+	 BCNvtRzgtUMcxiD0RkAJ1WyhWKXlEQ1jt3RVl8uGF20R91w8ACc27NWaHGUuqatSlOmSp
+	 heD7ZNvyipm9NTuEkKJlaMZ+9HBKie+dQahyMblUAY3pxbQKFkgi4tBrm5sc9D6yLrM6v
+	 3ONZ9DJiuLV6carz/rHEMDuXrmIu2ECd9ZcOdGfaLaBQ93v7JhrGV22+1+vwynPQbk/iZ
+	 auSJQ79qPI/pTNawld2xhHgVP+aoXMj7VW09aFkCduq6xrLsfyBvoQGZcrW2kCqJNuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538477;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent;
-	bh=iGYnLrU74IqXcFFuzCQo6NN46ahC1uYKJ8mQuKL9f4M=;
-	b=Q4mOcf4Nq95ibJfzU2aQuS1ooN4vBf/KCXKL3HBeUh71JwlZMxu3aTu1voPztKxkF+pt
-	 KNb02wGjGG9VCH+DlOr/xsR6EH6QnvOuL/HI7G03zPol7shhphzQEB2/1hSblI/7X9LI8
-	 8GpTQN4L6Xo8vPjmlDWH+datS+9qpQKoRkOHnVzE3JPzqQKNADMjMb36onzymFyQ0u9q3
-	 YbHeUPJ1b4hLyJ/ytVg2cYeOmYCykFD5tu/t+9yWbjp5X15w6ClmjV5q57FGuBGq+0lXX
-	 YRrkQQeG1L9ymchZUroQDZH2uRxomwlalOZxYEruc68WYdWnmSdGhdXLNFH3V65iI6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538796;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=45cGFDamFsxYvOLSI3FmfyarOzAZDuOlqU3O4+xewP4=;
+	b=fBz8W5if2yL6RgeLIS+hEA2Svmtco7NpQrU6ONe3nGd0KmXKsznYKybD+5Qc8qCb1RNq
+	 ytHErIkDXRMD6SN5gURyRZTyNXV+9mfmGw7uq3wO8jRVBfz3xeVXkyg7UD0hQW6hPyuhR
+	 DKcGukBQeJxoIP4SdrjBevsLPyOKjV6Tla/9pOm5x+3JbGUzIPmnd75AoE7+XXK01G0um
+	 Q+dqODyNtHjSplCsdncpllhDqh9sRSyIraVp7xPGnJ9erRWJhsmf6Afbq+fTHTK0fKpP8
+	 2IN8w64U72RRP9WeTVOJP9BcGlUwQmzoNGqVD3rtGJx7e7yhctsd5aIV8MaP+l441Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=TcQ1Rcb2;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Qhe6sNfb;
+	arc=none smtp.remote-ip=109.224.244.122
+Received: from mail-244122.protonmail.ch (mail-244122.protonmail.ch [109.224.244.122])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9472F606A333
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 20:14:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9472F606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35AE1606A33E
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 20:19:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35AE1606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=TcQ1Rcb2
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc28257948so9404555e9.3
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 12:14:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797538475; x=1798143275; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=iGYnLrU74IqXcFFuzCQo6NN46ahC1uYKJ8mQuKL9f4M=;
-        b=TcQ1Rcb2WvNyODmeUPyHgKEv/Y5GXGpAj/qdOa656ByTG2cQOzHlwk+TzvOIRGpn+O
-         VkE7HKkcQ1HxJISOFdnBcf/12x2qgrIbSZ/6GOIJ+pPmSGs/oPyi7lzJ4ybc18+28RHA
-         MrTMmQum3mSMvS1VnuurrdWjSwsT14pJUk2xQ=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797538475; x=1798143275;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=iGYnLrU74IqXcFFuzCQo6NN46ahC1uYKJ8mQuKL9f4M=;
-        b=s4RE35WMmcc/eZqjKbC2cLEwCyVrltrdkw+2n3Db9WMzOwpZAwJNBGVecd5p3CYmiK
-         Xt5uK8gq/CZro1Ibw3KuGQjveOdrEXvt+YV9LqGbbVsNAiTSe9xznoPEt9OOOeArHrNl
-         yGU8Bn0BskMicz1GvgL5mrxpYutMY7aAyYumQBWCCtevkIZ4ssuwxP5tfuWUqRrg1MMD
-         38wO+efO5x+zkjM/tRxyxRKyvwX9MXzP6ZBwPwkw4Ac5ro6+WLmikdKE0GuJWSmqZXq6
-         pg4VHzhf9uPaLX7GFKK2k5i/wTJucaY+LA7RL472cusA7v7rHzsRgggr5YVj545R7vaQ
-         1XIw==
-X-Forwarded-Encrypted: i=1; AL+hErHiFFuEDGdla6za3QZ73cKbpMKLvEzEpYYVe4rT2w+R6mHG4i0oVWM5x5/tsVENpp0liUclx2c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNd+k1O2LdeXdzkj+I03sO7fDrZBXy2BiOvLRAD1pGkNRGwV5o
-	5JiLC4t5GY9ebHwZ5S84qY7SV2nXoGzhYnJvpYJi35O6qXDUm1oD2DjvLkw5pE8S+6k=
-X-Gm-Gg: AZFdTZeHPC4CNS8MCjVz/ijDrq3mLiwpC5Qw2P9S9SICX+Ygqskn9aIc3eJYXigdORs
-	OILoCc3ckCYgmfLhLiD3hJaMsdKe8EUKxAxsGf9bkF8SHMVKI9CYzbfZTw5nR233kwNv95nZkh0
-	M/hpkxgjWYuzW64khEB/ITp8PVAwdmqaIeotxDaIqph0k7bNqNC983FFzrme1sXPRIZoWFMx+Ju
-	w5N+uszEJO3H6YwIQ0/x5K9S+ts7pQeU0SkfYogIuMLG9Rio/av4Bwl2ddlNosn6vloPuaSD006
-	T9CWyAJq/eSMTiuSSEAQUA2gURjysJQUitHS4R/euoIkp0h4DqicS18HRmCbAtQWTkF/QvhTd87
-	x8BfkLYnoEFhV5ZMZGGNy7z41ewCRq42HtStxRTT6z1tvXaOgnoL1RzEh9+PCThqlLlj3Ql4BXE
-	25YiE/zpM4AKeGtvbrMaWNHlBSnlr9sjFX+ca2G7vmbR+G6Bpxr26ckKNa1PfM0StyfjdpLEwVx
-	1oYx3RoFJjGvcb6jIAbj+ar8ZcH7vwqRZKBtl8fUbg9IqpTBwcnElRT0o4JHFK4K563nz6+Al0A
-	IPFV/KyZC1tulUHEZnPwyUhRd98dfSp8fxvsWi+hC0x1Kq4vR9iIzxTa6Fqt+jNKE2IUOK/2exL
-	QTQXD1hwotkwWKq47tZaCFDJZmHTL+qQr61Czxs7fSoQofDFG2i9b3hjeCnFUbXPiVU9PwDPNVR
-	oUl4gfM/Wqow/M5F8OPXVVkHOXln12Fuhbcus2mXmGxBkeVE/Y/H07MkLSVAbTx3UJoILfiMTFU
-	luPBmxAoCj+WkLqaeVLyc9x3hOEiU49hKDePotoliKZsrKPdoO0yXjQoVtzXYGk1dVTr2g=
-X-Received: by 2002:a05:600c:350f:b0:4bd:971e:bdff with SMTP id 5b1f17b1804b1-4bd9e0dbe8amr55438345e9.20.1797538474743;
-        Thu, 17 Dec 2026 12:14:34 -0800 (PST)
-Received: from localhost (host-79-32-238-46.retail.telecomitalia.it. [79.32.238.46])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8968fc11sm225230385e9.0.2026.12.17.12.14.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 12:14:34 -0800 (PST)
-Date: Thu, 17 Dec 2026 20:14:32 +0000
-Message-ID: <80a1d42412778066627ab80928e6d89fe3f51321.1797538398.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH net-next] netconsole: enable context analysis
-To: Breno Leitao <leitao@debian.org>,
-    Andrew Lunn <andrew+netdev@lunn.ch>,
-    "David S. Miller" <davem@davemloft.net>,
-    Eric Dumazet <edumazet@kernel.org>,
-    Jakub Kicinski <kuba@kernel.org>,
-    Paolo Abeni <pabeni@redhat.com>
-Cc: Gustavo Luiz Duarte <gustavold@gmail.com>,
-    netdev@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    Andy Shevchenko <andriy.shevchenko@intel.com>,
-    kernel-team@meta.com
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Qhe6sNfb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797538791; x=1797797991;
+	bh=45cGFDamFsxYvOLSI3FmfyarOzAZDuOlqU3O4+xewP4=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Qhe6sNfbX54CWlerSgqb4nv2MDUSbhdAjHX+HWb9TnO2OEoJ61LkqkU1n7oHBvGvY
+	 qcuD/Cp7gI8365iJEvjXQdQnDapEsB/0FxWQi+5X1K9Zb8JjE5wq+1rnp8VaB7HH/G
+	 uMhh5OY9GGvm66oXqH2USZntfl3T80GLHgETzRf35Wdu3C1QtuJOwBTzPLy16ly6s6
+	 G02YRqZT9KlCIE93U7kWL5jVddlqG+cAiYVoRr9aOAxVo1vEqS6Xf8Os1XuFvA4zS8
+	 aJZxM882RwTdQBfdhjLlS3ZnyNliTcYvqUgAxV4aISChdBKwX9vnTpjGoAfw60LRKb
+	 kQzp22e5/a61w==
+Date: Thu, 17 Dec 2026 20:19:39 +0000
+To: "swing.chen" <swing.chen@ugreen.com>, Hanson Wang <hanson.wang@ugreen.com>
+From: Richard DeFrese <richard.defrese@proton.me>
+Cc: netdev@vger.kernel.org, Heiner Kallweit <hkallweit1@gmail.com>, nic_swsd@realtek.com, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Vlad Banea <montrealtango@gmail.com>, netdev-bot+sashiko@kernel.org
+Subject: Re: [PATCH net v2] r8169: order TX completion reads after observing cur_tx
+Message-ID: <20261217201841.807855-1-richard.defrese@proton.me>
+In-Reply-To: <179749697004.3147.7533372420061426373@kernel.org>
+References: <20261215054141.1102872-1-swing.chen@ugreen.com> <179749697004.3147.7533372420061426373@kernel.org>
+Feedback-ID: 216883557:user:proton
+X-Pm-Message-ID: c074d9c7610a94e25d3e8731f0ce7e7345883214
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,152 +64,139 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Andy asked in review whether __must_hold() would let the compiler catch
-locking mistakes in netconsole [0]. It only does that in files built
-with Clang's context analysis, so let's enable it for netconsole.
+Sorry for the length; this answers all three points. The last part,
+on the 6.1.84 BUG, is mainly for Swing and Hanson.
 
-With Clang 23 netconsole.o builds without warnings at W=1, with and
-without CONFIG_NETCONSOLE_DYNAMIC.
+On Thu, 17 Dec 2026 08:42:50 +0000, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: High]
+[ ... ]
+> Richard's 0 out of 200 result suggests this direction is rarer than the
+> cur_tx one.
+>
+> Would a matching smp_store_release(&tp->dirty_tx, dirty_tx), or an
+> smp_wmb() before the WRITE_ONCE(), be needed to close this direction as
+> well?
 
-Link: https://lore.kernel.org/r/axMmKtBfzEW00KSR@ashevche-desk.local [0]
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
- drivers/net/Makefile     |  2 ++
- drivers/net/netconsole.c | 43 +++++++++++++++++++++++-----------------
- 2 files changed, 27 insertions(+), 18 deletions(-)
+My 0 of 200 result says nothing about this direction; the reason is
+below. None of this is an objection to v2, and my Tested-by stands.
+What goes into the changelog or a v3 is Swing's call.
 
-diff --git a/drivers/net/Makefile b/drivers/net/Makefile
-index 18db7d4c9aab..69e48dd37c16 100644
---- a/drivers/net/Makefile
-+++ b/drivers/net/Makefile
-@@ -3,6 +3,8 @@
- # Makefile for the Linux network device drivers.
- #
- 
-+CONTEXT_ANALYSIS_netconsole.o := y
-+
- #
- # Networking Core Drivers
- #
-diff --git a/drivers/net/netconsole.c b/drivers/net/netconsole.c
-index 4b546194f717..1bbcd19e0e38 100644
---- a/drivers/net/netconsole.c
-+++ b/drivers/net/netconsole.c
-@@ -109,18 +109,19 @@ static bool netconsole_kernel_dying(void)
- 	return oops_in_progress || test_taint(TAINT_DIE);
- }
- 
-+static DEFINE_SPINLOCK(target_list_lock);
-+static DEFINE_MUTEX(target_cleanup_list_lock);
-+
- /* Linked list of all configured targets */
--static LIST_HEAD(target_list);
-+static struct list_head target_list __guarded_by(&target_list_lock) =
-+	LIST_HEAD_INIT(target_list);
- /* target_cleanup_list is used to track targets that need to be cleaned outside
-  * of target_list_lock. It should be cleaned in the same function it is
-  * populated.
-  */
--static LIST_HEAD(target_cleanup_list);
--
--/* This needs to be a spinlock because write_msg() cannot sleep */
--static DEFINE_SPINLOCK(target_list_lock);
--/* This needs to be a mutex because netpoll_cleanup might sleep */
--static DEFINE_MUTEX(target_cleanup_list_lock);
-+static struct list_head target_cleanup_list
-+	__guarded_by(&target_cleanup_list_lock) =
-+	LIST_HEAD_INIT(target_cleanup_list);
- 
- static struct workqueue_struct *netconsole_wq;
- 
-@@ -291,11 +292,13 @@ static void netconsole_target_put(struct netconsole_target *nt)
- }
- 
- static void dynamic_netconsole_mutex_lock(void)
-+	__acquires(&dynamic_netconsole_mutex)
- {
- 	mutex_lock(&dynamic_netconsole_mutex);
- }
- 
- static void dynamic_netconsole_mutex_unlock(void)
-+	__releases(&dynamic_netconsole_mutex)
- {
- 	mutex_unlock(&dynamic_netconsole_mutex);
- }
-@@ -1474,6 +1477,7 @@ static int calc_userdata_len(struct netconsole_target *nt)
- }
- 
- static int update_userdata(struct netconsole_target *nt)
-+	__must_hold(&dynamic_netconsole_mutex)
- {
- 	struct netcons_userdata *new = NULL;
- 	struct netcons_userdata *old;
-@@ -2798,6 +2802,17 @@ static void free_param_target(struct netconsole_target *nt)
- 	kfree(nt);
- }
- 
-+static void free_param_targets(void)
-+	__context_unsafe(/* callers ensure nothing else can reach target_list */)
-+{
-+	struct netconsole_target *nt, *tmp;
-+
-+	list_for_each_entry_safe(nt, tmp, &target_list, list) {
-+		list_del(&nt->list);
-+		free_param_target(nt);
-+	}
-+}
-+
- /* Register the console of an enabled @nt, @flags can request CON_PRINTBUFFER.
-  * If that fails, disable @nt, as it would not print anything.
-  */
-@@ -2849,7 +2864,7 @@ static void netconsole_unregister_console(struct netconsole_target *nt)
- static int __init init_netconsole(void)
- {
- 	int err;
--	struct netconsole_target *nt, *tmp;
-+	struct netconsole_target *nt;
- 	unsigned int count = 0;
- 	unsigned long flags;
- 	char *target_config;
-@@ -2905,10 +2920,7 @@ fail:
- 	 * from the boot/module option exist here). Skipping the list
- 	 * lock is safe here, and netpoll_cleanup() will sleep.
- 	 */
--	list_for_each_entry_safe(nt, tmp, &target_list, list) {
--		list_del(&nt->list);
--		free_param_target(nt);
--	}
-+	free_param_targets();
- 
- 	if (netconsole_wq)
- 		destroy_workqueue(netconsole_wq);
-@@ -2918,8 +2930,6 @@ fail:
- 
- static void __exit cleanup_netconsole(void)
- {
--	struct netconsole_target *nt, *tmp;
--
- 	dynamic_netconsole_exit();
- 	unregister_netdevice_notifier(&netconsole_netdev_notifier);
- 	flush_workqueue(netconsole_wq);
-@@ -2932,10 +2942,7 @@ static void __exit cleanup_netconsole(void)
- 	 * destroy them. Skipping the list lock is safe here, and
- 	 * netpoll_cleanup() will sleep.
- 	 */
--	list_for_each_entry_safe(nt, tmp, &target_list, list) {
--		list_del(&nt->list);
--		free_param_target(nt);
--	}
-+	free_param_targets();
- 
- 	destroy_workqueue(netconsole_wq);
- }
+As in my earlier mails, an AI coding agent (Claude Code) did the work
+below at my request: the code reading, a userspace model and the
+draft of this mail. I have read it and will answer for it. The runs
+marked "tested" are earlier ones; the only new checks on the board
+were "ethtool -k" and the IOMMU group.
 
-base-commit: e88a6476165f448f65b13e6a849fe1ff71779c40
--- 
-2.56.1
+Those 200 reads were on 6.1.y. There rtl_tx() calls
+netdev_completed_queue() before it stores dirty_tx, and
+netdev_tx_completed_queue() does smp_mb() whenever bytes !=3D 0 (with
+CONFIG_BQL). So the memset()s were ordered before the dirty_tx store.
+The exception would be a poll that reaps only descriptors that are
+not the last of their packet. That needs SG, which is off on the
+board (the 6.1.y default for this chip, not changed by my test
+scripts; confirmed with "ethtool -k" now, not during the runs).
+
+In net, since commit 1a31ae00482c ("r8169: use new macro
+netif_subqueue_completed_wake in the tx cleanup path"), v6.4,
+WRITE_ONCE(tp->dirty_tx, ...) comes first and that smp_mb() no longer
+sits between the memset()s and the store. From reading the code, a
+store barrier before publishing dirty_tx looks right to me there. I
+have not tested one, and my 6.1 setup would not show a difference.
+Whether it belongs in this patch or in a separate one is for Swing
+and Heiner.
+
+> The code change itself looks correct for this. Since the patch is tagged
+> for stable, could the changelog mention that DMA from a freed or unmapped
+> buffer was possible?
+
+Two runs bear on this (tested, same board and load as in my reply to
+the RFC). In the "unmodified + recorder" run from that reply, which
+prints nothing from rtl_tx(), each of the 162 recorded stale reads
+was followed by a Tx timeout, so each time the device evidently found
+the descriptor already cleared.
+
+An earlier detector, not reported before, did print. Like the
+recorder, it read opts1 again after a barrier (smp_mb() here); when
+that showed DescOwn it did a pr_warn() in rtl_tx(), before the unmap,
+and then went on with the stale opts1 as the unmodified driver does.
+Its barrier also ordered the later loads, so the unmap and the free
+used the new skb, address and length. In 200 reads it logged 36 stale
+reads and there was no Tx timeout. I take that to mean that with the
+clean-up delayed by the print, the device fetched the descriptor
+first each time, and rtl_tx() then unmapped and freed the buffer.
+Whether the device was still reading the buffer then I cannot tell.
+No IOMMU is in use for this device (the SoC's SMMU nodes for PCIe are
+disabled in the device tree, and it has no IOMMU group), so it would
+not have shown as a fault here.
+
+> Could the body describe the DQL panic and say this patch is not yet
+> confirmed to fix it? Alternatively, could the Reported-by and Link for
+> that report be dropped until the fix is verified?
+
+That is Swing's call. Hanson's report raised the missing barrier
+that v2 adds; if the tags stay, the body could say that the
+BUG he reported is not confirmed fixed.
+
+I should also narrow what I wrote in my reply to the RFC, that "the
+acquire load covers the BQL ordering Hanson asked about". It does,
+but reading 6.1.y again, that read was already ordered there for
+unshared skbs, which I had missed. So, although I called the stale
+read "the mechanism Hanson described", I do not see how the missing
+barrier alone produces the dql_completed() BUG on 6.1.84. This is
+from stable v6.1.84; I have not seen the vendor tree. Hanson wrote
+"I may be missing an ordering guarantee that already covers this",
+and for the BQL read I believe there is one:
+
+rtl8169_start_xmit() stores num_queued (__netdev_sent_queue()), then
+DescOwn, then smp_wmb(), then cur_tx. rtl_tx() adds to bytes_compl
+only for an entry that has an skb, and the next statement is
+napi_consume_skb(skb, budget). With a non-zero budget that calls
+skb_unref(), which does smp_rmb() for an unshared skb. (Budget 0 goes
+through dev_consume_skb_any(), which has the same smp_rmb() on both
+of its paths.) So the completion side has loaded cur_tx, passed a
+read barrier, and only then loads num_queued in dql_completed(). It
+must see that packet's charge, stale opts1 load or not. I may be
+missing a path here as well.
+
+That barrier is a side effect of skb_unref(), not something the
+driver asks for. In net an unshared skb allocated on another CPU no
+longer goes through skb_unref() there, since commit e20dfbad8aab
+("net: fix napi_consume_skb() with alien skbs"), v6.19. The acquire
+load in v2 orders the BQL read either way, so the changelog sentence
+about BQL state is right for net.
+
+For the 6.1.84 BUG there is another candidate. It is from code reading
+and a userspace model of the ring and BQL arithmetic, not reproduced on
+hardware, and it assumes how the chip treats the odd slot. Swing noted
+in the RFC that the vendor baseline lacks commit c71e3a5cffd5 ("r8169:
+Fix possible ring buffer corruption on fragmented Tx packets."); stable
+has it since v6.1.93. Without it and with SG on, a short one-frag skb
+that gets padded leaves its skb pointer P in a slot with len 0, after a
+first descriptor of len 60, with 60 bytes charged. A reset before
+rtl_tx() has reaped that first descriptor (a Tx timeout on a stalled
+ring, link down, or a "PCI error" reset, which v6.1.84 can take on any
+chip version as it predates commit 10ce0db78700 ("r8169: avoid
+unsolicited interrupts")) leaves P there, since rtl8169_tx_clear_range()
+skips entries with len 0, and netdev_reset_queue() zeroes the BQL
+counters. When that slot is later the first or a middle descriptor of a
+multi-descriptor packet, rtl_tx() completes P->len =3D 60 bytes whose
+charge the reset wiped, and dql_completed() hits the BUG_ON at the next
+poll that drains the queue. That would fit "delta =3D 0x3c" in Hanson's
+four oopses and "exactly 60" in the RFC. Against it: SG is not the 6.1
+default for this chip, and it needs a reset within one ring lap before
+each BUG.
+
+The acquire load removes the Tx timeouts behind some of those resets,
+so it would make such a BUG rarer without fixing it; a BUG-free
+acquire-only run would not clear this candidate. "ethtool -k eth0"
+on an affected unit and the r8169 lines in dmesg before each BUG
+("Link is Down", "PCI error", NETDEV WATCHDOG, the last printed only
+once per boot on 6.1.84) would tell the two apart, as would a run
+with only the 6.1.y backport of c71e3a5cffd5 (0c48185a9530) and
+without the acquire load. I can post the model if it is of use.
+
+Richard
 
