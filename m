@@ -1,97 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.70
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797504861;
-	b=tqybaCxibfbA8VsdP8xiIJiZkkKXH7sz807P1z8+nEKhcZbNwYfJdKTIv30WhR/qzlB/
-	 DR/DQOi23Xqt82bIVRgle/Dp/n6QWtV+mVknQAZ1M/y/RXFyXWoaXHRJbo3ov/mdONlIj
-	 BQvxKDfG+F89Ys/mqin1XwjtekrpC5meKoZ9hTue7eUbrVoLW2LrgFNIEnQzb6i+HBfQH
-	 4IXfejchsHnU8H1aqMqAwaiwsn7/dX5j5ll7pH4+o3sVaLsM14Ybelvt6qcuKDQn6sJ3q
-	 ycGruMgV6PXiN3rVX0TDPHBsEeTQ02aiDW8y5OqVzlvgDi01G0QAIV6xS1KwlX4CdPQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504861;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=MJ0j7oiCuDI0OlU8nSVkDSldjM2EhtGs420iGHT/o/c=;
-	b=CKl6huAnj1A1Xqd9Z5wCGcUWjLVEGyxusgnnYjiSkszP+egc8uqvlMNAw35fwv0I1wrL
-	 plQVIBCPVMCmqynGvVnzu9xukSKq++y3+KmQIGsH61WKGkMDxy8LmBGoTu7edqcdNV+Fn
-	 OGwjY0OFj2EJwObjoXXS27+BgdClS5zR8sFQl+IrUi6LCTdpyGb0SjlIERzZCq+4pl4NU
-	 2UIkWsrXTQOmZKtmvC6GuesuhAi3K1CdVX96W4KbW4MATW1XIRmPIUrkmPMrYLGGKr1e8
-	 xWt5dlhhr4PVcgdlwF906mvokNI0x76024B5iv2nRupyOZbA6P/g7AZT6B847K/SZGA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gW33N2CW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.70
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011070.outbound.protection.outlook.com [40.107.208.70])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797504895;
+	b=4HQSAtsSZLyBdT2HMAmND1cNmKSY9nMr2ClTOroNelfseMXgRT+/Z0NvyN1DiBx1jp3X
+	 AsQOOwVZewLZAoC89AhT+p4FGj28yj72l11ic0Xtli+bE0/GoPj6t0GmO//ECubxuZX1u
+	 xF+toMFvHmRHHcl1BVMzcGoj1QcbL6tNxKWq23wZpSiWnHQFfugVmFuyRJ7TkX7KV2F+I
+	 AXx3/TwRWppZId+rDmgJ34rN/A9ztZhXdQafzJbED1LytKJFFYP0Bh7i2g1bNBUf8/cH+
+	 udbnitzkPdVaSCXoksuCMMwnH798ymV7/5OSzBa4rVcx++MDdDIsO+aBM856OquWBUg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504895;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=A2DO0v00fPQvFus4JqScnoyQC4086GRvTFZEv83ObTA=;
+	b=F5fRLGJLoQWpjw55JSkAMsrdRbptN5LnOMZnC0NfnmjgZ8slKlJOJavFgNO+zdaZg6G+
+	 Tdae+pqxILJOoKBzlCnW10zWm1xW8LZ9c8zbbP6WTBTQB+UkonnDh4nzUrn+C0sJNgDAy
+	 jgt1gbgniev8rcyrO8vYTVT5zBgh0d/rDNc0OWAq7aqFxP+SQm6iJ3baFQuvdM/u2BjtJ
+	 i+4vLeOkxx/ENLE6q1et4W+XncWSkSDcYwCk3SbNAsNGHH0aEkXoko06VVeLEFBFJcUr7
+	 Ntsmc0iy/hWx6/jFYDwejPADNDbVh0TpskN0WBhs3tVSD14U6O14PD9OxrQIzex+AYA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nTH3NHUY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD50606A31D;
-	Thu, 17 Dec 2026 10:54:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BD50606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DF97606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:54:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gW33N2CW
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ENm07fu6MrNC36LjN/wyokcIgz5srNL/VnhgZqU47zPxxH06U6DaWxe85jdmSaNmPQoOXW4rIbeA0fMazc+XOXmkPwOOPv/TdBYJ2IirZbVpUSfsDdk3gH8tzxZvpOQ+Pxk7DNrTqB0JNQH1zAEKfw7Xwrc3HMTfLrpP4RultqLin1G2zFotpgEjeGEETBiJj67XSkyh9OQAHXrgoicdp+k+bYUeh1/0FjE3c65is0/2vANh6ut0BbtfmXDKtTADSLdJiH0wWvzGRu5ERIMUkAnLo6mseBoA5a8kOraMqT7xWCJSc0V6gW0SArefE42eUblmABCD4FIEPzxrQmh/CA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MJ0j7oiCuDI0OlU8nSVkDSldjM2EhtGs420iGHT/o/c=;
- b=FPmPtvm0uB7BosTFIMSi3Yh9R50o3CV5LRCiJhoGlkFqlPsGlJBaLr4+tXPu7bdQJNwxaudHpEC5epI7DtqyQRrb5Wee1+KwvABjFwU+bQ/YNUzKH32BfEUa3iR9G2fFl1rfKj5nsH7Z4TXwQLKH21OBmyZigy0mgIy2+AS0nXDPhp20qz0UWZCG8CpPSXCoAhRAMUm9ylBxdi6r0Nw2/jBMuNn1UzAM3dVY2LvA0GH8nXQBalvVQMV6NcRpHGDTHH67eW5mSpu7pD+SBMuZGEXq4K26mpXuhchQTQXfPuqex2dxcHj885GCEQljFhMVsX7JeY+VanxjixjQ9E3n9A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MJ0j7oiCuDI0OlU8nSVkDSldjM2EhtGs420iGHT/o/c=;
- b=gW33N2CWVOBKTYQC9aAKy8YUuAbizudNVOEWf8db2HNJYcaJlG98Ttrz6APy0leeKq8VYgif9vxeLvkr1ZU82msrX9QkbvD/Rso56bBrtuAFbAmObX6qBOmqcv0XDmt13MTPU/k5QggPMBToPyBo77II2/ZFjtlScGnS05DOOHqO6v1GM4cJ8KRNK92CcNLLu1RuQrcCS8FrNnlBnUtX7fnsyZ/65/zU4pcnfoumClTJ/bXzHyaHj2ggnXlB9P63QTXVEop1WSph8A3gXQDzPbyS5WDGlqC0XNXAc21yDAtFK0QZLmW3b2lb2TIE0/de0ET8Hc/gXkmEf/xPolbh6w==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL0PR12MB5505.namprd12.prod.outlook.com (2603:10b6:208:1ce::7)
- by IA1PR12MB8520.namprd12.prod.outlook.com (2603:10b6:208:44d::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
- 2026 10:54:17 +0000
-Received: from BL0PR12MB5505.namprd12.prod.outlook.com
- ([fe80::9329:96cf:507a:eb21]) by BL0PR12MB5505.namprd12.prod.outlook.com
- ([fe80::9329:96cf:507a:eb21%5]) with mapi id 15.21.0709.014; Thu, 17 Dec 2026
- 10:54:17 +0000
-Message-ID: <57814ccb-93d3-457d-993a-66f9d9838a94@nvidia.com>
-Date: Thu, 17 Dec 2026 12:54:12 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next V5 5/5] net/mlx5: nodnic: Add health monitoring
-To: netdev-bot+sashiko@kernel.org, tariqt@nvidia.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, cjubran@nvidia.com, gal@nvidia.com,
- linux-kernel@vger.kernel.org, horms@kernel.org, mbloch@nvidia.com,
- saeedm@nvidia.com, leon@kernel.org, dtatulea@nvidia.com
-References: <20261214094222.264902-6-tariqt@nvidia.com>
- <179741428574.3136.7245570161047477687@kernel.org>
-Content-Language: en-US
-From: Shahar Shitrit <shshitrit@nvidia.com>
-In-Reply-To: <179741428574.3136.7245570161047477687@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nTH3NHUY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69CCF1F00936;
+	Thu, 17 Dec 2026 10:54:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797504894;
+	bh=A2DO0v00fPQvFus4JqScnoyQC4086GRvTFZEv83ObTA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=nTH3NHUYaSY9aF3Hu3AQdbtxd9yVji1pGguIkX629JIte8rIdBF0y5GlCqFILV+h7
+	 VLJaxbXoeyEf8//Pv4nICySMw9eRSdiH5xHgXewkLUioTbQQwcbb1JGZujzwyWjSfp
+	 S2FU6A94Lhx5aP5hfYJiRDuvEyvzlEOZ2BzKXyJ9tw2XRwms1x/TIkllfOdwssq+zM
+	 M0jtGcdBLVVu+b+uqGh0pK/jZiU/DBXzJv4v+ziRORiLqIjpGGUkIQqfyX6YD4dNVX
+	 Ob9QH+raQhokhIGmiMIwhw3r90xOjtizVqwdYneJmm0t/q73GmylJ/V1dBtr8f18ON
+	 d/8ZGSwStjpsg==
+Subject: Re: [PATCH net v2] wireguard: device: wait for receive processing in
+ wg_stop()
+From: netdev-bot+sashiko@kernel.org
+To: theodorlarionov@gmail.com
+Cc: Jason@zx2c4.com, wireguard@lists.zx2c4.com, netdev@vger.kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com
+Date: Thu, 17 Dec 2026 10:54:53 +0000
+Message-ID: <179750489398.3147.3225768221679609280@kernel.org>
+In-Reply-To: <20261215075220.973519-1-theodorlarionov@gmail.com>
+References: <20261215075220.973519-1-theodorlarionov@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TLZP290CA0006.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:9::16) To BL0PR12MB5505.namprd12.prod.outlook.com
- (2603:10b6:208:1ce::7)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,270 +63,201 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL0PR12MB5505:EE_|IA1PR12MB8520:EE_
-X-MS-Office365-Filtering-Correlation-Id: f937902b-510e-4ad3-222a-08df5c2c1894
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|376014|366016|7416014|22082099003|18002099003|10067099003|261022105027099003|261021121427099003|261026140227099003|261021135927099003|261028144727099003|261022075727099003|261026121527099003|261102123227099003|261009223027099003|6133799003|11063799006|4143699003|5023799004|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	G4o1CX39aCt5ewVUl7EgAGDL4nSiN08+qQUgPxS0xSYk7mKGdOwGrDXH9fKvJbXpzidNH3Bcyuzqev6vafeGi5SV3giO7HJJy698771ERqV3WYHl3Q3ecOvzgum97aBGcMysKQ0z/TBbG6oFcfEp3vAZWpKZc3P1iGU/9d12Xf30IsoCDMRuhbLafOIaU0IpI0a858GNxsn+GMbbcF3gx3TUqjbE2k+uLh83NC/ygbwMXai2ORAQuiUr9MDj9hJa3Gf0QzNig2UGzQUBCaRkZA+1fPG1oHL4DNjJTVikHHvVzXfZGzyQyli2Z1ZLZ5Njdb2dy3VTD/Rk+r8Hb/8gYG6SDnXDRpcRvLz1KrfUiUAwhrUvH/gdO7lx33h4E4eIQAeKwveVjQPs5Qk9G+iAke1HP0REXHqR5beLWOGPvaUGd4HuNYkGJonEM7+MdcA6WU3mJX6LQI8cJlzzQAI3dofqE4IbebqrQ3nyc7LUhwJPO35xv/D522ruQ0V4lxkbgKLM2S8b2MCnpq5VlK8mBl58G+V4QRQmk7tbko/USwq+bJQJj+4ya36uk7F8Nf8oha63F738IvaFvoLwmrazNiLt7e0l675peckAPqYR6E8JCxbaJEDddJNHQGZRdTk128PK5VdgWA3Y/PGhtZOtrPBGIZPpDnEOouNJlt6SB4E=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL0PR12MB5505.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(7416014)(22082099003)(18002099003)(10067099003)(261022105027099003)(261021121427099003)(261026140227099003)(261021135927099003)(261028144727099003)(261022075727099003)(261026121527099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(4143699003)(5023799004)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?TlljQVptK25wUnhRcXQ4aWNWMGFSTWVqcExwSk1la1QzNWVEbGxYY2Q5anNm?=
- =?utf-8?B?d25aRW1RYXRDQmx6c1JpWVRyNkcydFF4VC8vZnNRSWg4SUovZVY4Q0VtNkYw?=
- =?utf-8?B?NGZ2WGhMWno2QlNyZ3VOTjJueTlXSlh5QkNIMExURjZtSXVPYUI3OWRxaEtE?=
- =?utf-8?B?OWFsVVI3WERsUy9NRStTWmlRM2Z6N0VnSFNpN3ltY3NDY2ZDOE5iVGlVMHk0?=
- =?utf-8?B?cDdXTVhHRHdCNXp4NExwUG0vMWVCRXFscU8yWW00ZW45WlBhbXRxTUlnUjVq?=
- =?utf-8?B?V1FpY2xmWFI0ODJVTG1IeFdXSmh4QjZhS0k1czY5SEd6dk5BM3RRTHZ5OWdP?=
- =?utf-8?B?a2lkdkJkcWcwTncvN1U0NGlrWVlTZUEyK1ZIRkZSMzhvR2VMYmFBd3NUSG1x?=
- =?utf-8?B?MmQ2QTdRR1U5bkR0Z3RCT0tDL0thM1FlRjdEQWkwUzNVWEVXNjZUVWlRb2p2?=
- =?utf-8?B?YlFlZDJyL2Qwc20yeWVVSWJaQXlzUFIyYkdBQlR1SVlialhWOXlFU09QNExl?=
- =?utf-8?B?dW12c2xiYzlDU1NRRGdJU0hRS2w3cFA1RkpxWENyajh2SUc4dVY4bzQ2K25v?=
- =?utf-8?B?ZHc2NjdORHNWbWx4NmEvWGpqN094NzVINi9KM1paMVcxdEVMRjloQlMxQ040?=
- =?utf-8?B?U25OTE10c1d2QmVoY1hBRWl5RXUyQnFibWhrREc0YXlKRytPK04vd2c0V05I?=
- =?utf-8?B?ZGJJemdsdDFMYUNUR3VJeWhxMTd2Z3NiV3FrY2N3dnpFWnVhV0V2cytXU2NQ?=
- =?utf-8?B?K216ZFBmV1lVeVZQRVRyUmFtZTFEdDJaSldvdFp1a1VHNW5CU0l5WFVoTW5v?=
- =?utf-8?B?c2xrdUhaeFBDYlAvc1VubFphSTJSaVZwK3BnSVZiZSt1QmkxejNhTzlSV1dI?=
- =?utf-8?B?NUdsOXlPODRHNEdpSmVZVklsU3ZsR1ZrMUNvTHI2eXhjVVhrRE5rWDJyS0Zm?=
- =?utf-8?B?V3NMM1UxdElFenc3S1hlSTZnbFo3akpabk5xem90Mi9USkF0VUFDbDhsSlpw?=
- =?utf-8?B?ei9IQ1VJZG9LdlVCS3NwUkFTN0FmaEprcG13NFlIeHhaeTBmZ1F2R1k3ZEhD?=
- =?utf-8?B?UmE5RDVEb043NGJtLzJxZjRBSDBuKzVaYmVrSVBTKzlBd3U4UEs0dDI4RWgy?=
- =?utf-8?B?N3hXRjJ6Y0RmZzZ3UnlwL3RuREZKWGxONUtUVjUxN1JlZjVCaEVuV1N4bmJM?=
- =?utf-8?B?UFhGTlFtZWpmV1BpRm0zbW5kb1FTWWw5bmpiblgxM2N3bnFvQm1NMGR0VDRD?=
- =?utf-8?B?RzZka2NqdzdHZ1A5MGhDSlJRSkIrNDBWVkxoV0ZLUTVxRmNYRThIc3JvOXFL?=
- =?utf-8?B?NmFWYm5yQWdPZytWekxvR0dnWmVtZm9sRGM3aDBJc3ZKcmJZNUJvNEs3V1d4?=
- =?utf-8?B?eU9HdjVucDlMZWZHZ1VGZXcrZ0xMNU5CUlpzYlc5dHFDanViblphdkl1MTU3?=
- =?utf-8?B?NVAydFpRQXp3NXRmN1hrSHk5R25XeTVPL1MvYU5Sd3hVenpZTFc0ZlhtV3N2?=
- =?utf-8?B?K3R5dW04OFNsdzF5QldOZ1ZUeXRaMDhrenY0eXU2dk5JRldjVmZxNC8wdmxD?=
- =?utf-8?B?d2ovZmV3cXlUWko2Kzc2QVhVaktialVobEpESmNWMUhKQUdIcnM0MFQrK0l1?=
- =?utf-8?B?RjUvVVV6ZzJLa3JsUlNIMWNiZWowN2lNQ3lsVkw0bmRMaE1GN2d1anRXOHBh?=
- =?utf-8?B?dFhMRmt6WThZS1BsRU1Vc1VHcHQ3eFlkWVNTTndvVG9OUlhUZ3hONjFCL3Nl?=
- =?utf-8?B?N05WaGlndzJiYTNiZi9rNnhPY253S2picDA1WndSV1JGaFN6Z2d5eGRFSytS?=
- =?utf-8?B?dVVLV3lVWTlVMEE4RGZabjk1b05LcXZjVUFYZy92eSsrNVlhUFVTY09PWHFC?=
- =?utf-8?B?NksyR1REM1QvWTlNdnN6UG4zTDlUMWkrckJpbm1OYzc0OE0xN3VzdjR6SzJs?=
- =?utf-8?B?Y0RSaDc2NjBhakJlbGwvOW9aOVVZVVFyZ2pBVzhyeHh6ckJzK2QyWEdPYWxw?=
- =?utf-8?B?eGpPek91dGVGWmVPbENvMktkWFNIY2cvN216L1VnazJmNmNZVS9vRUVWVDc4?=
- =?utf-8?B?MGRjMUs1Z0hRWVQ1dXQxYndJUTJMUEViK1VISzBoVExHUUszbC9JN3BqaWVj?=
- =?utf-8?B?a1lEbjNMS1NDYlhYK3h5dXhseUtsQTVJQ1VDS2FtRU9yQ2NnVnZGSlBqNlE0?=
- =?utf-8?B?SDNQdG5XclNROXJwWjNmdTNoam1sN2x6V2EvSkQ1c0JkVWFpZ0lmVUhqbS9q?=
- =?utf-8?B?U2hjdXkzMlJFYkN4ZGhWUU5iNnVQSnMyZWkvcjh4Y2UxRmdsV2pZVXNBOWlN?=
- =?utf-8?B?dXZMWGovbnpMcFo5WE9zOG1CaHMxZHFRUnRtcjNybFpQZEQxdGpjQT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f937902b-510e-4ad3-222a-08df5c2c1894
-X-MS-Exchange-CrossTenant-AuthSource: BL0PR12MB5505.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 10:54:17.2703
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: PCrzD7vVhBA3V32t41FYZMAsDoJHnxNkAfCIrpIXpT1RbsmmTnSR43Dt5zmtqnA38erkvXG+ssM0PhsKp8p0SQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8520
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
+Critical: 0 · High: 0 · Medium: 2 (1) · Low: 0
 
-On 16/12/2026 11:44, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 3
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] When the new health poller finds a fatal condition, it only
->   latches a software flag.
-> - [Low] The stall detector reads a register that the driver's own NODNIC
->   init-segment definition does not describe.
-> - [Low] mlx5_nodnic_print_health_info() in
->   drivers/net/ethernet/mellanox/mlx5/nodnic/health.c dumps six dwords…
-> - [Low] net/mlx5: nodnic: data race on dev->state in
->   mlx5_nodnic_probe_one()
-> 
-> --
-> 
-> net/mlx5: nodnic: Add health monitoring
-> 
-> This adds a timer that polls the firmware health buffer in the NODNIC
-> init segment every couple of seconds. It looks for fatal sensors, health
-> counter stalls and syndrome changes, and logs the health buffer when one
-> is found. On a fatal condition it marks the device as being in an
-> internal error state, and mlx5_nodnic_open_locked() then refuses to open.
-> 
->> diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/health.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/health.c
->> new file mode 100644
->> index 0000000000000..a2038eea9717f
->> --- /dev/null
->> +++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/health.c
->> @@ -0,0 +1,303 @@
-> 
-> [ ... ]
-> 
->> +static void mlx5_nodnic_print_health_info(struct mlx5_nodnic_core_dev *dev)
->> +{
-> 
-> [ ... ]
-> 
->> +	mlx5_nodnic_log(dev, severity,
->> +			"Health issue observed, %s, severity(%d) %s:\n",
->> +			mlx5_nodnic_hsynd_str(synd), severity,
->> +			mlx5_nodnic_loglevel_str(severity));
->> +
->> +	for (i = 0; i < ARRAY_SIZE(h->assert_var); i++)
->> +		mlx5_nodnic_log(dev, severity, "assert_var[%d] 0x%08x\n", i,
->> +				ioread32be(h->assert_var + i));
-> 
-> [Severity: Low]
-> This loop prints six dwords as assert_var[0..5], using the full mlx5
-> struct health_buffer layout. The driver's own NODNIC definition marks the
-> first 0x100 bits of the health buffer as reserved:
-> 
-> drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_ifc.h:
-> struct mlx5_ifc_nodnic_iseg_health_buffer_bits {
-> 	u8 reserved_at_0[0x100];
-> 	u8 assert_existptr[0x20];
-> 	...
-> 
-> Every other field in this dump is at the same offset in both layouts.
-> 
-> Do these bytes hold firmware assert state in NODNIC mode? If they do,
-> should nodnic_ifc.h describe them? If they don't, should the dump skip
-> them so that reserved bytes are not shown as assert_var[]?
-> 
-> [ ... ]
-> 
->> +static void mlx5_nodnic_poll_health(struct timer_list *t)
->> +{
-> 
-> [ ... ]
-> 
->> +	fatal_error = mlx5_nodnic_health_check_fatal_sensors(dev);
->> +
->> +	if (fatal_error && !health->fatal_error) {
->> +		mlx5_nodnic_core_err(dev, "fatal error detected: %s (%u)\n",
->> +				     mlx5_nodnic_fatal_error_str(fatal_error),
->> +				     fatal_error);
->> +		priv->health.fatal_error = fatal_error;
->> +		WRITE_ONCE(dev->state, NODNIC_DEVICE_STATE_INTERNAL_ERROR);
->> +		if (fatal_error != MLX5_NODNIC_SENSOR_PCI_COMM_ERR &&
->> +		    fatal_error != MLX5_NODNIC_SENSOR_PCI_ERR)
->> +			mlx5_nodnic_print_health_info(dev);
->> +		return;
->> +	}
-> 
-> [Severity: Medium]
-> When a fatal sensor trips, this branch sets dev->state to INTERNAL_ERROR
-> and returns without re-arming the timer. Is anything else meant to act on
-> that state?
-> 
-> The only place that reads it seems to be the new check in
-> mlx5_nodnic_open_locked():
-> 
-> 	if (READ_ONCE(dev->state) == NODNIC_DEVICE_STATE_INTERNAL_ERROR) {
-> 		netdev_err(netdev,
-> 			   "Cannot open: device is in a fatal error state\n");
-> 		return -EIO;
-> 	}
-> 
-> Polling starts after register_netdev(), so the interface is usually
-> already open when this fires. In that case:
-> 
-> - the carrier stays on;
-> - the TX queue is not stopped and NAPI stays enabled;
-> - dma_en/network_en and bus mastering stay set, and the ring addresses
->   are still programmed.
-> 
-> The driver has no ndo_tx_timeout. Would traffic just stall without any
-> report?
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-This series only reports fatal errors and does not recover from them.
-The one behavioral effect is that open fails with -EIO afterwards, so I
-described that in the commit message, including that an already-open
-interface is left as is and the state is permanent until unbind.
+- [Medium] The new NAPI quiesce in wg_stop()
+  (drivers/net/wireguard/device.c:139-144, napi_disable(&peer->napi);…
+- [Medium] wireguard: per-peer napi_disable()/enable() loop in wg_stop()
+  stalls RTNL
 
-> 
-> mlx5_nodnic_close_locked() and
-> mlx5_nodnic_remove_one()->mlx5_nodnic_dev_cleanup() do not check the
-> state either. They still do the VSC disable_port handshake, write
-> nic_interface=DISABLED, and call mlx5_nodnic_wait_fw_init(dev,
-> "teardown"). That call can poll for up to MLX5_NODNIC_FW_INIT_TIMEOUT_MS
-> (120 s). The wait was already there before this patch. Could the new
-> fatal state be used to skip it?
-> 
-> Nothing clears INTERNAL_ERROR once it is set. mlx5_nodnic_core_driver has
-> no .err_handler, there is no recovery work, and
-> mlx5_nodnic_start_health_poll() only runs at probe. After a fatal event,
-> ifdown/ifup keeps returning -EIO until the driver is unbound and rebound.
-> Is that intended?
-> 
-> The commit message only says "mark the device as unhealthy on fatal
-> conditions". Could it also say that ndo_open now fails with -EIO, that an
-> interface which is already open keeps running, and that the state is
-> permanent?
-> 
->> +
->> +	count = ioread32be(health->health_counter);
->> +	if (count == health->prev_counter)
->> +		++health->miss_counter;
->> +	else
->> +		health->miss_counter = 0;
->> +
->> +	health->prev_counter = count;
->> +	if (health->miss_counter == MLX5_NODNIC_MAX_MISSES) {
->> +		mlx5_nodnic_core_err(dev,
->> +				     "device's health compromised - reached miss count\n");
-> 
-> [Severity: Low]
-> This patch adds the first reader of dev->state, the READ_ONCE() check
-> in mlx5_nodnic_open_locked(). The store to dev->state in
-> mlx5_nodnic_probe_one() is still a plain assignment, though, and it
-> only runs after register_netdev() has already published the netdev.
-> 
-> Once register_netdev() returns, userspace or a NETDEV_REGISTER notifier
-> can bring the interface up. mlx5_nodnic_open_locked() then reads
-> dev->state under rtnl_lock, the netdev lock and priv->state_lock. Probe
-> holds none of those when it writes dev->state, so the two accesses are
-> unsynchronized and KCSAN will report a data race here.
-> 
-> In that window dev->state is also still 0 from kzalloc_obj(), which is
-> not a valid enum mlx5_nodnic_device_state value since
-> NODNIC_DEVICE_STATE_UP is 1. Open only compares against
-> NODNIC_DEVICE_STATE_INTERNAL_ERROR, so nothing breaks today. Any
-> later check for NODNIC_DEVICE_STATE_UP would see a registered netdev
-> in an undefined state.
-> 
-> Could the assignment be moved before register_netdev(), so the netdev
-> is never visible without a valid state? If it has to stay here, should
-> it at least be a WRITE_ONCE() to pair with the new READ_ONCE() readers?
-> 
-> [Severity: Low]
-> mlx5_nodnic_start_health_poll() takes this register from the full mlx5
-> init segment layout:
-> 
-> 	health->health_counter = &dev->iseg->health_counter;
-> 
-> In struct mlx5_init_seg (include/linux/mlx5/device.h) that field is at
-> byte offset 0x1010. The NODNIC init segment layout,
-> struct mlx5_ifc_nodnic_iseg_bits in nodnic_ifc.h, ends exactly at byte
-> 0x1010 and does not define a health counter:
-> 
-> 	struct mlx5_ifc_nodnic_iseg_health_buffer_bits health_buffer;
-> 	u8 no_dram_nic_offset[0x20];
-> 	u8 reserved_at_1220[0x6e60];
-> };
-> 
-> Does NODNIC firmware advance this dword? If it does not, miss_counter
-> reaches MLX5_NODNIC_MAX_MISSES about 6-9 seconds after probe on a healthy
-> device, and this error is logged. The counter stall detection described
-> in the commit message would also not work.
-> 
-> [ ... ]
-> 
+Pre-existing issues:
+- [Medium] In wg_stop(), the per-peer key/handshake clear and staged-
+  packet purge (device.c:122-130) run before receive processing is…
 
+--
+
+wireguard: device: wait for receive processing in wg_stop()
+
+This patch changes the order of operations in wg_stop(). It now closes the
+sockets first and then waits for receive processing that is still in
+flight: wg_receive() callers, the handshake receive workers, the crypt
+workqueue, and each peer's NAPI poll. The aim is to keep update_rx_stats()
+from writing to dev->tstats after netdev_run_todo() has freed it.
+
+> diff --git a/drivers/net/wireguard/device.c b/drivers/net/wireguard/device.c
+> index 67b07ee2d6600..69faedee80099 100644
+> --- a/drivers/net/wireguard/device.c
+> +++ b/drivers/net/wireguard/device.c
+
+[ ... ]
+
+> @@ -127,10 +128,20 @@ static int wg_stop(struct net_device *dev)
+>  		wg_noise_reset_last_sent_handshake(&peer->last_sent_handshake);
+>  	}
+>  	mutex_unlock(&wg->device_update_lock);
+> +	wg_socket_reinit(wg, NULL, NULL);
+> +	synchronize_net();
+>  	while ((skb = ptr_ring_consume(&wg->handshake_queue.ring)) != NULL)
+>  		kfree_skb(skb);
+> +	for_each_possible_cpu(cpu)
+> +		cancel_work_sync(&per_cpu_ptr(wg->handshake_queue.worker, cpu)->work);
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but the per-peer clear loop at
+the top of wg_stop() still runs before any of this quiescing:
+
+	list_for_each_entry(peer, &wg->peer_list, peer_list) {
+		wg_packet_purge_staged_packets(peer);
+		wg_timers_stop(peer);
+		wg_noise_handshake_clear(&peer->handshake);
+		wg_noise_keypairs_clear(&peer->keypairs);
+		...
+	}
+
+cancel_work_sync() lets a handshake worker that is already running finish.
+If that worker is handling a MESSAGE_HANDSHAKE_INITIATION, it can install a
+new keypair after the clear:
+
+wg_receive_handshake_packet()
+  wg_packet_send_handshake_response()
+    wg_noise_handshake_begin_session()
+      add_new_keypair()
+
+wg_noise_handshake_begin_session() only checks peer->is_dead, not
+netif_running(). A handshake response can also install a keypair and queue
+a keepalive into staged_packet_queue.
+
+__LINK_STATE_START is already cleared at this point, so mod_peer_timer()
+won't arm timer_zero_key_material for these keys.
+
+Can the device then stay down while holding live session keys, and reuse
+them on the next up? Would it make sense to move the clear loop after the
+sockets are closed and the workers are cancelled?
+
+The same window existed before this patch, and it was wider then, because
+the handshake workers weren't waited for at all.
+
+>  	atomic_set(&wg->handshake_queue_len, 0);
+> -	wg_socket_reinit(wg, NULL, NULL);
+> +	flush_workqueue(wg->packet_crypt_wq);
+> +	mutex_lock(&wg->device_update_lock);
+> +	list_for_each_entry(peer, &wg->peer_list, peer_list) {
+> +		napi_disable(&peer->napi);
+> +		napi_enable(&peer->napi);
+
+[Severity: Medium]
+This second walk over wg->peer_list calls napi_disable() and then
+napi_enable() on every peer, one peer at a time. It does this while
+holding rtnl_lock and wg->device_update_lock. How does that scale on
+a hub with many peers? MAX_PEERS_PER_DEVICE is 1U << 20, and VPN
+concentrators with thousands of peers are common.
+
+Each peer adds several costs:
+
+- napi_disable() and napi_enable() each take and drop
+  netdev_lock(dev) on their own, so there are 2P lock cycles.
+- napi_disable_locked() calls napi_hash_del(). That takes the
+  system-wide napi_hash_lock with spin_lock_irqsave(), even though
+  wg_peer_create() sets NAPI_STATE_NO_BUSY_POLL.
+- If a peer's poll is still scheduled, napi_disable_locked() sleeps
+  in usleep_range(20, 200) until the poll finishes. That is likely
+  here, because flush_workqueue(wg->packet_crypt_wq) has just let
+  the decrypt workers queue packets to the peers.
+
+The waits run serially, peer by peer. An ifdown or a netns teardown
+can therefore hold RTNL for a time that grows linearly with the
+peer count.
+
+On device deletion the work is repeated. wg_destruct() calls
+wg_peer_remove_all(), and peer_remove_after_dead() calls
+napi_disable() on every peer again, right after wg_stop() has
+re-enabled them.
+
+Could the netdev lock be taken once around the loop, using
+napi_disable_locked() and napi_enable_locked() inside it? Separately,
+would it help to disable all peers in one pass and re-enable them in
+a second pass? Then the polls drain in parallel, and the total wait
+is roughly the longest single poll instead of the sum of all of
+them.
+
+[Severity: Medium]
+Can this leave decrypted skbs stranded in peer->rx_queue?
+
+When flush_workqueue(wg->packet_crypt_wq) returns, the decrypt workers have
+pushed all their packets into peer->rx_queue. That queue can hold up to
+MAX_QUEUED_PACKETS (1024) entries, and the NAPI weight is 64.
+
+wg_packet_rx_poll() stops at budget and relies on the core to poll again:
+
+drivers/net/wireguard/receive.c:wg_packet_rx_poll() {
+    ...
+		if (++work_done >= budget)
+			break;
+	}
+
+	if (work_done < budget)
+		napi_complete_done(napi, work_done);
+    ...
+}
+
+Once napi_disable() has set NAPI_STATE_DISABLE, __napi_poll() completes the
+NAPI instead of polling it again:
+
+net/core/dev.c:__napi_poll() {
+    ...
+	if (unlikely(napi_disable_pending(n))) {
+		napi_complete(n);
+		return work;
+	}
+    ...
+}
+
+napi_schedule_prep() refuses new schedules while DISABLE is set. After
+napi_enable(), the sockets are already NULL, so
+wg_queue_enqueue_per_peer_rx() won't call napi_schedule() again. Nothing
+polls the remaining entries.
+
+Each queued skb holds a peer reference and a keypair reference. Only the
+wg_packet_rx_poll() loop drops them:
+
+next:
+		wg_noise_keypair_put(keypair, false);
+		wg_peer_put(peer);
+
+When the device is deleted, the path is
+wg_destruct()->wg_peer_remove_all()->peer_remove_after_dead(). There,
+napi_disable() returns at once because the NAPI is idle. Then
+netif_napi_del() and the final wg_peer_put() run, and nothing drains
+rx_queue.
+
+Does the peer kref then never reach zero? If so, the wg_peer, its
+noise_keypairs, and up to 1024 skbs per peer would leak. rcu_release()
+would never wipe the preshared key and session keys, and wg_destruct()'s
+rcu_barrier() can't free the peer. Removing a peer while the device is down
+looks like it would leak in the same way.
+
+If the device is brought up again instead, the stale packets are delivered
+once new traffic schedules the NAPI.
+
+Before this patch, the NAPI kept polling after ndo_stop until rx_queue was
+empty, so ifdown and destroy couldn't hit this.
+
+Could rx_queue be drained while the NAPI is disabled, dropping each skb's
+keypair and peer references, before napi_enable() is called? For live peer
+removal, peer_remove_after_dead() has the same pattern: it flushes the
+workqueues and calls napi_disable() without draining rx_queue.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215075220.973519-1-theodorlarionov%40gmail.com
