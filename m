@@ -1,98 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797529635;
-	b=q4Q5979fmNWPee6GHSZYp1gq6h489y5m68oOETm5rCA6iKtv8KniZYIwWJklwoFO5gUa
-	 zk7bCZcmYplhwptxunIlhowL5iCUDKACyfgNoTpW7hm6L0PMkSuCmEi0H/flNAVVQKPkq
-	 1wOsuKmgCAS4UjlXaEotbMcVXy9Xks8L8ZKE6L1W6J2b7fbfsSVm3a2XRWbsnQFLDldxW
-	 vlLoEAdSlwwlr6rv7c471D4rqPzZ3jm/dBxaBOSw+X5+BmbKyOyTqVFqeaHfLDGNiPopM
-	 vbDcqdrri0c8xsrIvyVlkJMhs5g4lY/GAAkYVQHIDtBM/pVxuERFCl4Y1O/hBCNrb0g==
+	t=1797529810;
+	b=H48YdM1Dl+NVBy1pjQUvRhHWzgXv9WB8N2wQzeBbdWKuDy/6mLuBFjYf7hEZ0+QmSjTt
+	 ymPylUlJbHyhavlp/bG8q5nOObb8BgtatrYE7XdY14vRqPtZLu4ebQ0Uu25HWWVKEGgit
+	 LqqFQclj+DGsLiGW6BgfntsePx0k2RBgjQudAplY6GJXS8msYXzi16GNY2Oob/t52ciTP
+	 3kCmogiZFjrm3BfUe25uGgNDXIlPtNdoSfEJhOdEa1xJHhB2jGbW+kEs1aL20i1GFt+ol
+	 9zZk10JNeEY20Az3xPSykjXDefqC4tl3st6qRSU89GRnoRgMdheJSjGoQ4U6JatBbPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529635;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Date:
-	 Subject:Message-ID:In-Reply-To:References:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529810;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Rc1kkjdFc+6CeMa7h+cLg+jdUkeXR/O9ZQE2gNfbkD4=;
-	b=s+n/RhP1ON2aOSBilkHj6oKEkR3wvklr/7QpyDsc/6L3fl1b4lvSofAOtQWlJBOxNZw0
-	 RPVYZPFNqrrT1mvpxk5Ofrn6pdVOV7ylSLpl9tFAqNOKRzl/DSjSMDVxnDEDeDx+gkTFu
-	 DAB9r6luk0jKxp56tzfAgvLXHxy3CGyOZnEIx7fGHC+jsVnGSME6LGFozx1X3YbPCYlDx
-	 /hfrrrnbxw7tGZm+4M+dhiGtRF+VlnLHqo4wNQWmA1UcyOEPGxkwFxqorpgysMg/guRAN
-	 MAfhF0Q7GpHagTQ5GE1AMB+X9xmzJgmTWXNXBHgDBh3KgsvNh7Zk1nhseK+ccxl5kyw==
+	bh=HpV0akZW7/CW+i3vwsjhV4ygtSu+NPQ+PulNXuhYhOA=;
+	b=ggRrMvYdTU5ZSEuR6WVGpoexzhp65ZGiF9RCHKER0AWS8TxqbcWVeRuJJYXCZMxLPQZR
+	 H92tDqWCnzRGDSAjkU5eOo8FP0tg27YIayYcqjR2IStIwxwCHBsQJBnFxXj2ZTSJ1rAtn
+	 zQWsE3bx+NcaoqsgzpnXt12AvPbMnGEj7LyasTO76VWnUlsESmH7uEgrIpXvqnks5AzV5
+	 z0trP3/52P25pQrO20CJdswPmLn71UKMfZV3fnUMVCDiVAK30M0sFPQC8xVSZm9t1lj0g
+	 eiCUEvZI9hT9t4KUlwGkTnt8wQBNjEWojFduVFXIyWuSHGzvPf1uXqnqaQVnowYRF7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XR6gM9sX;
-	arc=none smtp.remote-ip=74.125.227.133
-Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtsxoDJI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 077A2606A339
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:47:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 077A2606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D96B606A323;
+	Thu, 17 Dec 2026 17:50:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XR6gM9sX
-Received: by mail-pj2-f5.google.com with SMTP id d9443c01a7336-2f04158d3cbso3375865ad.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:47:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797529634; x=1798134434; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:subject:date:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Rc1kkjdFc+6CeMa7h+cLg+jdUkeXR/O9ZQE2gNfbkD4=;
-        b=XR6gM9sXGpo6eSFhAyMXuGBm+dxMI0gtfBZdRiyl+Lnfvl3PAFmHgXzIK/BCknpL+i
-         yy/f2ekL0ROX7qinu7PoGPXwOTZUtUW5jk5Gb/vRUNq/65dR13TS7+MmnAWT/Y0dla94
-         SHAWJVsKtdwBX4X5Kq0Nw1ndbu2gGzVPngKEwnGqz+O5rotLIYAImj+hLuMjwq+lDoFM
-         iJw42A2WaB39LGCREydpg2ODOINZkvfNbv8qEbDHAQn+MFNikphBMNDxxGXR/Mslqdrb
-         fQL5bH+NQvEWLqdt5XfGgh3HfHDB6SJCxbPgQ8liM2rqoDQZs3Cw0DXD54Y217MJ82PI
-         wkDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797529634; x=1798134434;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:subject:date:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Rc1kkjdFc+6CeMa7h+cLg+jdUkeXR/O9ZQE2gNfbkD4=;
-        b=UqT8OPHPPuvQr7sBSonYbekuURPUZv+vUKVK+QkMuE7ygp+MFAMz4mVK7BkOTmMd3f
-         kp3dKVXVn7/Xk3CiucIiagvStTdW/AIzrIaq+AqjKQDGXTT2coSovvz3+zUrAbctKrnD
-         ov984H6Aa7ip8w7pkEMkugf78PYhSD2E42uf+xDkdkBRTe+fmyOvrk9c5abbPmSV2mDg
-         THAy9z+PMQKt8GBFLQ9poJtRuW1Zp92H7xAbxICP9o/cFxgOwO3KmjYrrjRCXtkX3jUO
-         2Mk4vLK0sMQ+Ai8I3wRguFj0I6UJREdT/B+nf3mMjyZiJKTGlDuA0Fum8ydYq9eguDyy
-         6yhQ==
-X-Gm-Message-State: AB4q+uGSQrrWiGmFD9xbS5vpMMuEeeaKM8Rm5FqXRMfQQSVJQ1+mbpq4
-	hq4ofRwrRz1x/W65kCVtuAxgBYOv/fTUve/N5YlPtGTx94kNTbqse2z6/xE/WDc6mJ8=
-X-Gm-Gg: AZFdTZencBA+SUlPDPrXkwyubF6MeD3jEy+kh6EFFe3XEJ66C5vPxILiijGLvNuT8UP
-	CiLFtFBYUL161UFTD+8DYNLxgzFXPNccZSXdIddvjmMUniHYYj541N8hbGsWR+xVXtk2lrHKpMP
-	wqxqYLnalmyf8KWV9V1vagw3sRV8XkeA6ypBSjz4w85Fk5neK7xcJWYZf1hTgVrH66N5GBboQ3l
-	RgGZhdR+kWhpOolkwSjNkJ3tBr4lweOJ6Kx6oJ4eeGeKK+zAKktHZeYWi9myTtw61YnI7fzcKkX
-	n2Niv4BtbCoxMtVqlOYn2fvHFPE8lSmRrkoq3gvenCJ3a8c/RCN5zUn+TdqOt5KYOi2xQ44QZCF
-	nXJO1Sq143HXVzUdVWKlU+EDUTV4KelaG3IatYc/wTOjMbYR/K/s5VFO7is1wVthEnHTzejLc0M
-	y6NGZy5Cl5fZjMJ6rPjwDRp9akSD3j8lFa31ApK1si5XmRfg2HUJKz9YGus96i4rlAos/jn5BBw
-	nVA3SrVpZBhVCrNjkjU4KJgByRTOtulRpsyDY0h/lgBuDreMGCD3vUh+CxxiIShv6BTBqJFQ8yp
-	rlq91kqMwSbBGi+tYESexH5fLQVjTxbMK00xxb5+Spa+NANNC/0w/+X/zeFVIotzNqf0JZ9x+kX
-	I8fk=
-X-Received: by 2002:a17:903:26cb:b0:2f1:af0a:5b94 with SMTP id d9443c01a7336-2f548feee6bmr25899215ad.22.1797529634220;
-        Thu, 17 Dec 2026 09:47:14 -0800 (PST)
-Received: from [169.254.153.211] ([131.143.181.212])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cf900esm80507435ad.69.2026.12.17.09.47.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:47:14 -0800 (PST)
-From: Zhou Qiuyue <n0ps1edzz@gmail.com>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, dsahern@kernel.org,
- idosch@nvidia.com, weiwan@google.com, kafai@fb.com, kuniyu@google.com,
- hangbin.liu@linux.dev
-Date: Thu, 17 Dec 2026 14:09:33 +0000
-Subject:
- [PATCH net v4 4/4] ipv6: route: protect neighbour lookup device access
-Message-ID: <20261217174653.2155100-5-n0ps1edzz@gmail.com>
-In-Reply-To: <20261217174653.2155100-1-n0ps1edzz@gmail.com>
-References: <20261217174653.2155100-1-n0ps1edzz@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtsxoDJI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C39B1F000DA;
+	Thu, 17 Dec 2026 17:50:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797529810;
+	bh=HpV0akZW7/CW+i3vwsjhV4ygtSu+NPQ+PulNXuhYhOA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=HtsxoDJIx7zbueTVn5Xorq/162+Hq8iJfqRMy3GeW0IwcEJiGbuCG44KAMZMTaEIm
+	 QtMbWSpF2RGvL2GcSUXSxJN4oDHSBYCWzzaNomF4aoOanCAUjOsgOXZPRz4C0qPhSE
+	 Jl/SazhnQ7HmEHdEtc0bFT0p/hNqB3KBLIJElrC9Dxc2TX5NqnbgjIXpSPWRrQciXW
+	 0P0iSJc0egtX+gO6CjtCcI5WeQq2HWQh5DwM9u4UHTCLd5NwJcxO/y/P0qjCilal8g
+	 bPAiCRxveG5beIVDriATUv0ZRkM8jgTSuhft1rnDU+8Dj2A4CbkKPC0dBzxzgk8OhK
+	 fCYK9Q5l0p+vg==
+Subject: Re: [PATCH net-next v3] net: xilinx: axienet: Derive RX frame length
+ from residue in dmaengine path
+From: netdev-bot+sashiko@kernel.org
+To: srinivas.neeli@amd.com
+Cc: radhey.shyam.pandey@amd.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, michal.simek@amd.com,
+ horms@kernel.org, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ git@amd.com
+Date: Thu, 17 Dec 2026 17:50:08 +0000
+Message-ID: <179752980892.3147.10878915059531619930@kernel.org>
+In-Reply-To: <20261214144754.501532-1-srinivas.neeli@amd.com>
+References: <20261214144754.501532-1-srinivas.neeli@amd.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,108 +66,192 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-ip6_dst_neigh_lookup() can load and use dst->dev without RCU protection.
-Route teardown can replace the pointer, drop its reference, and free the
-device during the lookup.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Load the device with dst_dev_rcu() and hold RCU across the lookup.
+Critical: 0 · High: 0 · Medium: 1 (1) · Low: 2
 
-Sashiko identified the callback during review and Ido Schimmel requested
-a patch.  Source inspection confirmed a non-RCU caller,
-irdma_addr_resolve_neigh_ipv6().
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The tree with patches 1-3 was instrumented with this test-only diff:
+- [Medium] The patch has a Fixes: tag pointing at 6a91b846af85 (v6.7), so
+  it will be picked for stable.
+- [Low] rx_len = lp->max_frm_size - result->residue is computed in u32
+  with no bounds check.
+- [Low] net: xilinx: axienet: unused write-only skbuf_dma->desc field
 
-  --- a/net/ipv6/route.c
-  +++ b/net/ipv6/route.c
-  @@ -28,6 +28,7 @@
-   #include <linux/times.h>
-   #include <linux/socket.h>
-  +#include <linux/delay.h>
-   #include <linux/sockios.h>
-  @@ -249,9 +250,15 @@ static struct neighbour *ip6_dst_neigh_lookup(...)
-   {
-   	const struct rt6_info *rt =3D dst_rt6_info(dst);
-  +	struct net_device *dev =3D dst_dev(dst);
-  +
-  +	pr_info("NET_NEIGH_KASAN_WINDOW ipv6\n");
-  +	mdelay(2000);
+Pre-existing issues:
+- [Medium] The legacy (non-dmaengine) RX path, axienet_rx_poll(), still
+  takes the frame length from the APP4 status word (`length =…
 
-   	return __ip6_dst_neigh_lookup(rt6_nexthop(rt, &in6addr_any),
-  -				      dst_dev(dst), skb, daddr);
-  +				      dev, skb, daddr);
-   }
+--
 
-The fixed tree used the same include and placed the same delay directly
-after the protected load:
+net: xilinx: axienet: Derive RX frame length from residue in dmaengine path
 
-  	rcu_read_lock();
-  	dev =3D dst_dev_rcu(dst);
-  +	pr_info("NET_NEIGH_KASAN_WINDOW ipv6\n");
-  +	mdelay(2000);
+This patch changes axienet_dma_rx_cb() to compute the RX frame length as
+the posted buffer length minus the dmaengine residue. It no longer reads
+the APP4 metadata word. Failed transfers are now detected through
+result->result, and the unused LEN_APP macro is removed.
 
-Concurrent veth deletion with patches 1-3 reported:
+> diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
+> index 7e83c4b5f1931..5b4998e2ca148 100644
+> --- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
+> +++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
 
-  BUG: KASAN: slab-use-after-free in __ip6_dst_neigh_lookup+0xab3/0xac0
-  Read of size 8 by task insmod/102
-  Call Trace:
-   __ip6_dst_neigh_lookup+0xab3/0xac0
-   net_neigh_probe_init+0x173/0xff0 [net_neigh_probe]
-   do_one_initcall+0x94/0x390
-   do_init_module+0x27c/0x7a0
+[ ... ]
 
-  Allocated by task 98:
-   __kvmalloc_node_noprof+0x19a/0x570
-   alloc_netdev_mqs+0x78/0x11a0
-   rtnl_create_link+0xb07/0xf20
-   rtnl_newlink+0x127b/0x2230
+> @@ -1219,30 +1218,27 @@ axienet_start_xmit(struct sk_buff *skb, struct net_device *ndev)
+>  static void axienet_dma_rx_cb(void *data, const struct dmaengine_result *result)
+>  {
 
-  Freed by task 108:
-   kfree+0x162/0x410
-   device_release+0xca/0x250
-   kobject_put+0x152/0x2f0
-   netdev_run_todo+0x7c4/0x11a0
-   rtnl_dellink+0x352/0xab0
+[ ... ]
 
-After this patch, the same instrumentation did not report the
-use-after-free.  The instrumentation is not included in this patch.
+> -	/* TODO: Derive app word index programmatically */
+> -	rx_len = (app_metadata[LEN_APP] & 0xFFFF);
+> +	/* Actual length = posted buffer length - residue. */
+> +	rx_len = lp->max_frm_size - result->residue;
 
-Fixes: 9514528d92d4 ("ipv6: call dst_dev_put() properly")
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <netdev-bot+sashiko@kernel.org>
-Link: https://lore.kernel.org/netdev/179550368695.3135.12579094604954175182@k=
-ernel.org/
-Suggested-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://lore.kernel.org/netdev/20261125190113.GA421469@shredder/
-Signed-off-by: Zhou Qiuyue <n0ps1edzz@gmail.com>
----
- net/ipv6/route.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+[Severity: Medium]
+In direct (non-SG) mode, does this change rely on commit 5c9142a8063f71
+("dmaengine: xilinx_dma: Add support for residue on direct AXIDMA S2MM")
+to be correct?
 
-diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 8e1d155d78b..a691b00d1b4 100644
---- a/net/ipv6/route.c
-+++ b/net/ipv6/route.c
-@@ -249,9 +249,16 @@ static struct neighbour *ip6_dst_neigh_lookup(const stru=
-ct dst_entry *dst,
- 					      const void *daddr)
- {
- 	const struct rt6_info *rt =3D dst_rt6_info(dst);
-+	struct net_device *dev;
-+	struct neighbour *n;
-+
-+	rcu_read_lock();
-+	dev =3D dst_dev_rcu(dst);
-+	n =3D __ip6_dst_neigh_lookup(rt6_nexthop(rt, &in6addr_any),
-+				   dev, skb, daddr);
-+	rcu_read_unlock();
-=20
--	return __ip6_dst_neigh_lookup(rt6_nexthop(rt, &in6addr_any),
--				      dst_dev(dst), skb, daddr);
-+	return n;
- }
-=20
- static void ip6_confirm_neigh(const struct dst_entry *dst, const void *daddr)
---=20
-2.56.1
+The Fixes: tag points at 6a91b846af85, so this patch will probably be
+picked up for stable. 5c9142a8063f71 has no Fixes: or stable tag. Without
+that commit, xilinx_dma_complete_descriptor() takes the fallback branch
+for AXI DMA S2MM without SG:
 
+drivers/dma/xilinx/xilinx_dma.c:xilinx_dma_complete_descriptor() {
+    ...
+	else
+		desc->residue = 0;
+    ...
+}
+
+On such a tree, axienet_dma_rx_cb() would set rx_len to lp->max_frm_size
+for every frame. skb_put() would then pass up the bytes of the
+netdev_alloc_skb() buffer that the DMA never wrote, and rx_bytes would
+be too high.
+
+The commit message says:
+
+    The AXI DMA engine already reports how many bytes it wrote into the
+    buffer through the standard dmaengine residue mechanism.
+
+For direct mode, that is only true once 5c9142a8063f71 is applied.
+
+Could the dependency be noted, for example with a stable dependency line
+that names 5c9142a8063f71, or a sentence in the commit message?
+
+>  	skb_put(skb, rx_len);
+
+[Severity: Low]
+This isn't a bug, but the subtraction that feeds skb_put() has no bounds
+check. If result->residue were ever larger than lp->max_frm_size, the
+u32 subtraction would wrap and skb_put() would end in skb_over_panic().
+Runt or zero-length frames are also passed up without being dropped.
+
+xilinx_dma_get_residue() computes residue as the programmed length minus
+the bytes transferred. So this can only happen if the hardware
+misbehaves.
+
+Would it be worth checking residue and rx_len before calling skb_put()?
+
+>  	skb->protocol = eth_type_trans(skb, lp->ndev);
+>  	skb->ip_summed = CHECKSUM_NONE;
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch. Does
+the legacy (non-dmaengine) RX path depend on the status/control
+interface in the same way?
+
+axienet_rx_poll() still reads the frame length from APP4:
+
+drivers/net/ethernet/xilinx/xilinx_axienet_main.c:axienet_rx_poll() {
+    ...
+		if (likely(skb)) {
+			length = cur_p->app4 & 0x0000FFFF;
+    ...
+			skb_put(skb, length);
+    ...
+}
+
+The commit message says APP4 is only filled in when the optional
+AXI4-Stream status/control interface is present. On a legacy-mode design
+without that interface, would the RX length be wrong here as well?
+
+The legacy path also uses the APP words for RX checksum. So the status
+stream may already be required in practice for legacy mode.
+
+If not, could the transferred-length field of the BD status word
+(XAXIDMA_BD_STS_ACTUAL_LEN_MASK) be used here? It does not depend on the
+status stream.
+
+[ ... ]
+
+> @@ -1219,30 +1218,27 @@ axienet_start_xmit(struct sk_buff *skb, struct net_device *ndev)
+>  static void axienet_dma_rx_cb(void *data, const struct dmaengine_result *result)
+>  {
+>  	struct skbuf_dma_descriptor *skbuf_dma;
+> -	size_t meta_len, meta_max_len, rx_len;
+>  	struct axienet_local *lp = data;
+>  	struct sk_buff *skb;
+> -	u32 *app_metadata;
+> +	size_t rx_len;
+>  	int i;
+>  
+>  	skbuf_dma = axienet_get_rx_desc(lp, lp->rx_ring_tail++);
+>  	skb = skbuf_dma->skb;
+> -	app_metadata = dmaengine_desc_get_metadata_ptr(skbuf_dma->desc, &meta_len,
+> -						       &meta_max_len);
+>  	dma_unmap_single(lp->dev, skbuf_dma->dma_address, lp->max_frm_size,
+>  			 DMA_FROM_DEVICE);
+>  	skbuf_dma->skb = NULL;
+>  
+> -	if (IS_ERR(app_metadata)) {
+> +	if (result->result != DMA_TRANS_NOERROR) {
+>  		if (net_ratelimit())
+> -			netdev_err(lp->ndev, "Failed to get RX metadata pointer\n");
+> +			netdev_err(lp->ndev, "RX DMA transfer failed\n");
+>  		dev_kfree_skb_any(skb);
+>  		lp->ndev->stats.rx_dropped++;
+>  		goto rx_submit;
+>  	}
+>  
+> -	/* TODO: Derive app word index programmatically */
+> -	rx_len = (app_metadata[LEN_APP] & 0xFFFF);
+> +	/* Actual length = posted buffer length - residue. */
+> +	rx_len = lp->max_frm_size - result->residue;
+>  	skb_put(skb, rx_len);
+>  	skb->protocol = eth_type_trans(skb, lp->ndev);
+>  	skb->ip_summed = CHECKSUM_NONE;
+
+[Severity: Low]
+This isn't a bug, but now that the dmaengine_desc_get_metadata_ptr()
+call is gone, does anything still read skbuf_dma->desc?
+
+As far as I can tell, the only remaining reference to the field in the
+driver is the store in axienet_rx_submit_desc():
+
+	skbuf_dma->desc = dma_rx_desc;
+
+The dmaengine TX path in axienet_start_dmaengine_xmit() never sets it,
+and axienet_dma_rx_cb() no longer reads it. That leaves the desc member
+of struct skbuf_dma_descriptor in xilinx_axienet.h as a write-only
+field in every TX and RX ring entry.
+
+On RX, the field also keeps pointing at the dma_async_tx_descriptor
+after xilinx_dma_chan_desc_cleanup() has freed it via
+xilinx_dma_free_tx_descriptor(). Nothing dereferences it today, but a
+future reader would be looking at freed memory.
+
+The patch already drops LEN_APP because it is unused. Could the desc
+member, its @desc kernel-doc line, and the assignment in
+axienet_rx_submit_desc() be removed as well? Or does a follow-up in the
+MCDMA series expect to read it again?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214144754.501532-1-srinivas.neeli%40amd.com
