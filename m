@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797466374;
-	b=PZgmkdajxqQdAvC7GAEtw1o9o8ht9V2wzbp719TaTuDZl04zCA8SRz5R/DxbgS1ChOlS
-	 CJXxOM7gsKUvPN7LeEAEfDrOTld2dhsWUcdPXGsB6SvqgGhimbRMckfg+FjVZDX2BLlRE
-	 Bb/O4nIX8H1nR3VPOXSB9+6395Oa8HCj8WYAxXGtKsY/L9z6oDTf37SgR0fHVgxkmU6cA
-	 aamSDzxTYmlg9YwWZkjpoSaLNeLAOax57sRAMbuL0kq4P/hXDNd6brhX0L5UnANoaDx5u
-	 rS1Q168m9uWX4aJ8UhxKUS0qe09uE965yUBfMbbvnqlvYKE+PShDwhijZ1XKdq3Zafg==
+	t=1797466375;
+	b=bHLoDY7I7hsjDnUeMyvhE400aGHjAsCv/PyScBGtMFWwnR3HQSrbqjU+mxPdSRXgMrEJ
+	 mTHvw4BTvYR5W9BTJUzhwjgKOAiycKTQn2XDmszqUIlFZepHG+lK3aHfjqrxue5gRc9Iv
+	 yt+iivQddkvpUceFeP8D4fuJAw5MmrQLOp0gKXBDIj3tzcUWkSqoOPWDpeRLkP5uUBtkF
+	 CcIRCXdosj9jnUD243mc1100fx3Xh0mWV9/xVQe24eWaqg9hgMVWmGWkyidrsL0oFQDXh
+	 qz1AYfUT5jkqSZIh7vssE5UNpH0gdCRESiIG3H+1ZaEB7JTrNKrQmjlaCOQlQF+Z/pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797466374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466375;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=i2ddw6P7ajS+0dyaQ5UXLQiImkBMuneqAAP9L2AUbvg=;
-	b=gT2DhA6tmWP3xADNtEWnV2MZ79xisvpGYZSXtwYTgLVMlZ7FYXz6HAC8XrXrixBF/6uH
-	 V51B9L6dQeRRtrLgf5/gJxXMcEamx8lcjQhltPQL8pPdihhPpRPoCnmTFZgrGZ7OH5U7Q
-	 e/PQ6LalT5pP4yLKbIn1rdmOQl8IpZTUS/IHUKxILuVcCl7NKbEa2szt92bliJmMsd2hb
-	 /r38sfCXXgT7IWZdJ1M3wPd0BXemo8UGDBoQuAE4TCEqv6L2ZsEX8tNQryuH2HMSBQrC4
-	 e4FL9p/mhjCFVKt9l4Cuqltksntkom+f9TPznVowkix99Nn2tYJwXIHXTAWs2ctOEeA==
+	bh=hGhwNMpNznSCUlWIGXMiv26ryyZC8J8ybE5rMbtApPY=;
+	b=QoaLIho8246byNA6I/hCVqK6ebSXfLf3wN2qyGbKT72knJ+FsxgVg0Av1VFDU0pF04f5
+	 oQYJ3u9a/JK+a8FEfqng8DDubB4ngE/VWsepK15+QGrrDeQsf+H7VYZJnk+MwiYCwxUzq
+	 zuuFigb8VHZdXhUQSBa8NEGPDd9JgFOYe6dt6I9hRaEcW2Z05xZCLpmwfBlx5Hu61KOVL
+	 E7fKdyStHYYfasfmbxoKtq9VI9OmD1lAS8ioIg8aeCNyNsn7Y/qHtw7PgWwtD7Cer1d+K
+	 HZo0zifVTY/xPPnmWGZlkAB2Gjq8JQV+LqE4xxUJkedrzS4ftvuUR69U3NCO4EJStuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=riscstar.com;
 	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=HXnDGzGb;
-	arc=none smtp.remote-ip=209.85.160.54
-Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b="SYU/53J9";
+	arc=none smtp.remote-ip=209.85.160.44
+Received: from mail-oa1-f44.google.com (mail-oa1-f44.google.com [209.85.160.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0816C606A338
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 00:12:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0816C606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60912606A68B
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 00:12:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60912606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=HXnDGzGb
-Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-50bbcd8b12fso122844fac.1
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 16:12:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=SYU/53J9
+Received: by mail-oa1-f44.google.com with SMTP id 586e51a60fabf-4b8587b395aso152100fac.3
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 16:12:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1797466373; x=1798071173; darn=vger.kernel.org;
+        d=riscstar.com; s=google; t=1797466374; x=1798071174; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=i2ddw6P7ajS+0dyaQ5UXLQiImkBMuneqAAP9L2AUbvg=;
-        b=HXnDGzGbHhOefe1HYccC3udq/qI8DrTLrOjzuJWyxOVuLqpTzrI9kY7cc1w0NZt+qJ
-         Cu+UkLT7C2xniqsaYhEH0R4e+IHZkJzRVsGK1fB+2V2Gj7afrNzF5+gWJUyUqfTadhoj
-         sM9nkFuwRkSjgKZCNujeNRmE2WxekHw9E5HsKEeZDFluMJSwo1BgP/D+vmR1bcl2z/zl
-         Ed2vnE5zTWQy4SXFo7pfy02zXlmFtlpwoQAoThngRr/D+82wB/eC+QuuW7Hnfj1z5jgq
-         YiqdV/vHT9gLd0PnGsGoDyG6HG+LjmoVFQmnI2iZOc3bNnEkHB8DjfaPKXSuEnIKeMG7
-         jtGw==
+        bh=hGhwNMpNznSCUlWIGXMiv26ryyZC8J8ybE5rMbtApPY=;
+        b=SYU/53J9HxBhA/Tk910A8jZOpvYEhHFYGHybLphV3ckZa/8JViECtcmyhV+jzt0vjv
+         Vt/b3vmErtRWLA3TU6YZiS8CthZvjs+1/zXTz9Rszla2eOhJqv+Vsam1U9HveoGZiAPE
+         h3NEvoY+SLmh2gjVbTBm0HGJ1RDbZEJgRKtLu9vjlqWtlNr0YNJZ+8sIBpy1rvE8zSUG
+         EjwoOjNvXYWf0Al6IH51i8UJ7K26yl59FL6rA8jk+WMFYmz1dh+QPtbPuaKAt4xWNFLy
+         nJMsMMgH+VU5M0sFF0qmN1pTIT8kPs0p+1R5i+AVECQKLo/MobuJPUb5EHpNXLnuDWQJ
+         JTng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797466373; x=1798071173;
+        d=1e100.net; s=20260707; t=1797466374; x=1798071174;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=i2ddw6P7ajS+0dyaQ5UXLQiImkBMuneqAAP9L2AUbvg=;
-        b=T2Pc7vqrjDPD8vpbORv1pdXqldP3CR/sqLbycfT/3L+G/Xjj7CVYKg6ZYZkJ35+zCz
-         xBxV0VW4b9kNVVEQ5GMMk5BEA0RSa9bZUQpCwWYkgnznttfpDQmRXXaC8IUX7LO8zVxT
-         EJl7O3Bnci69ApDnD8ZwGo5sPG5Ey5/s+Nv4nrxa5OH4IowlW4IrheTt/dpUcs89cOzK
-         r3qWy/df46DLGXm/BuMSsJcnWv24kKktgXZ5g+W4v57BYK/dF6QS1GD3s/RSxeHp68pC
-         xQ5plWPpnaLnEOF+JWDrmb34aX5IeNhqCfKly7Tls9Dh/a7Y+DZ52t6FWIQzYRvNmtES
-         yFpQ==
-X-Forwarded-Encrypted: i=1; AL+hErFn13pP0RjgfkYHl930YcQtIvYPMb4qNCljfpFlucOuq/6JJU+ZFdWDASuvCy+CsLkmS4BroK4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHTc+gGCJpF8fsQLxx8lw3F16q5iJRkA10Sl/bQ5LAweUo48kL
-	eNgl+1CPUApW+z/0rWtskY6u9EAx2S8U6ZETtS6d6YYp04n0rg+8Sx8iphGYXyybi5E=
-X-Gm-Gg: AZFdTZcauQwBgBnEdBCZPuME8Dn5RbfSK9EVVbolJkJoCeZRSXpSU/hnEY1oQtTtDm3
-	KkJhno5aQRinp27ekgIabGCxibqL5QhP7eK8iUPyySi2qLGytQ/fCSSGp5dTE4YOTvuN2RbjHxy
-	hNkOpc/BzuXdLmxPq9CuZUcUUlXafLovFonPHy+r7INfGGlNAqn8jrz7TwI25beIHB/KMCnZHAo
-	dk9zCQUtdF8YMEUrH3+NMEu3h2loC+NumI/heH88LGNFL9KocshUZ4Glx6dtYtrpXJXRWs8HItx
-	2kBsdUqULDaVY7LhrYKMCS9bq5GPPoRNtL57ONBn4QjmJBXy+PfNH5zoG42J9877F+TMAvAuA9c
-	0tYCHpYcxssEV6bHNJLOjrGu0gcdEnNQy5J+tQLpyxcWvo7OcqVOqALAD4swgP/IBpFG7pZDqIJ
-	WjfoqE3jLSRiY8VFJWIhLNN3CtqZc/n59rrYd4vRGs3i0aXcDD0URMQotLdQk3XYwuEYRIxl+BV
-	O1qZqEZkfxVfYsClWnQiBG+ohhGdgGX7zSRX3JIgcp0X+t6DsKtyMqoDttZP3Ce3WyB+z1yh147
-	FzuZQ2pAcOSP7F0gKMrk7yz6861e3VJRWVUy3vSCEyoASnQVivPipLFrldJe5KLIwaW6zSNtzBW
-	McP8=
-X-Received: by 2002:a05:6870:3c8b:b0:4a6:f698:df8f with SMTP id 586e51a60fabf-50c8c7a566bmr33740fac.42.1797466372991;
-        Wed, 16 Dec 2026 16:12:52 -0800 (PST)
+        bh=hGhwNMpNznSCUlWIGXMiv26ryyZC8J8ybE5rMbtApPY=;
+        b=BVmakJ2+BeQUPOMmaMI0wibhB03vLGWFLzY/ftB09XOBzNp26YLrXgCg7k371ygC8F
+         WGfHArapKicFPp5HfAN1dbpSnyGMUS6cLcohNmTtG8/KV6JtkWib82Kme4gJgGn2/r5N
+         zBrZRylI5oaJWLWaQiC3wAntJtc1WDg/Ixw4GFPrXH3LPtyv8FvlLJKjR4GelWK33c/Z
+         M2LpfHewwZIeAAeSgWxMjRFUsvLiXDdCyZIvobKAoowrOHBRVgDX3lr5+jMz0ZdOd7G5
+         Y+iT2OKDPGnxKazBTc77Gps9P0ZeWkZAcen5mxQ67TceDKz1jsfVWp6g85DyChKkyWeP
+         3FDA==
+X-Forwarded-Encrypted: i=1; AL+hErHy8DwxhQCPfDiSgG6bHAMWD8+fCVJJumhSR0XPK9WJKCk0JutLAKDiGSOfpl7O+lJ+3SnFf+I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNSGyl3yFwOY6yjelhiROCFCBtsozdFVjm3l0PawS5LhevCCAX
+	FHE7ZR3G4l/eqLPA8hq2nITzFJ3cdGrRm1HAOY5K6bTQCs0i8hhkAKVYq7L3WZ/Q2kM=
+X-Gm-Gg: AZFdTZfS2ll/J0r1kjA0bJzpANLHooLToOixlOXguKnO5E9nc7ydoSkr/vbbpefffxq
+	QiCdLncEBhL+I7kntvwgI7hd2f+lW/xplzlPL8h7SydmQ5fbwoLDRK7cwdL6utqxbnhJ5bCBFAO
+	aRhGV3JbMt8RY5NlFFd19TtUwGU/V8gy9E2Wq6klom/Mv1Y77QjsXDqmxsMIREiK+KlrmiWiaIG
+	ZJz7YDDehmVDGplWO/df6UlmlkFiWpY7zSHt8Aczuk18/H1uK3YOe1vhBskF63eFDwKgikPdnJi
+	GfgCdL86VRTAVXZfFr3u2tjMakhTuDmu+gkNQB854zClscR0YmUxn/s4VJpXEdK7pX2ytrEfzFQ
+	tQklKNfnWS5b+XJLujAuor5VTiVk9INyNuPjcykkLcImITyyACiKoR95kUcq96JxP0RCDbLTliT
+	OZUdPKNPRCpv6cjfPKv+O3jdLkHNx+485pKy9OvrInAFA94VB98VmCmpOW4+AWzBiiBz2f/ARUZ
+	cfm25oNrGfywQ7kqqe2xzha/uTwhVwPfbAAXDOZjXAT5MuEE/yu1X++l1PCANodvuyJ5q1yqCbz
+	Z1oJmWx60PEWg4HJtGwn74QAjmRu3Nu977qSoGUpPKZhHpE0XgSc9b2gug==
+X-Received: by 2002:a05:6870:ab8a:b0:4f3:4881:9d1 with SMTP id 586e51a60fabf-50c8bcc2968mr29748fac.25.1797466374373;
+        Wed, 16 Dec 2026 16:12:54 -0800 (PST)
 Received: from zippy.localdomain ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506b5d06f1esm6077088fac.2.2026.12.16.16.12.51
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506b5d06f1esm6077088fac.2.2026.12.16.16.12.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 16:12:52 -0800 (PST)
+        Wed, 16 Dec 2026 16:12:54 -0800 (PST)
 From: Alex Elder <elder@riscstar.com>
 To: andrew+netdev@lunn.ch,
 	davem@davemloft.net,
@@ -99,10 +98,10 @@ Cc: Daniel Thompson <daniel@riscstar.com>,
 	netdev@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH net-next v3 1/2] dt-bindings: net: qca,qca808x: Add regulator properties
-Date: Wed, 16 Dec 2026 18:12:46 -0600
-Message-ID: <20261217001248.2558159-2-elder@riscstar.com>
+	Maxime Chevallier <maxime.chevallier@bootlin.com>
+Subject: [PATCH net-next v3 2/2] net: phy: qcom: qca808x: Add regulator management
+Date: Wed, 16 Dec 2026 18:12:47 -0600
+Message-ID: <20261217001248.2558159-3-elder@riscstar.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217001248.2558159-1-elder@riscstar.com>
 References: <20261217001248.2558159-1-elder@riscstar.com>
@@ -119,61 +118,81 @@ Content-Transfer-Encoding: 8bit
 
 From: Daniel Thompson <daniel@riscstar.com>
 
-QCA808x has four different power rails (although in many board designs
-the different rails share a regulator). Add each of these to the
-corresponding DT binding as optional supplies.
+QCA8081 appears in embedded board designs paired with GPIO controlled
+regulators for its power rails. Add logic to allow these regulators to
+be turned on during a probe.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+In order to avoid the complexity of tracking state for suspend with and
+without WoL we take a tremendously simple "always-on" approach to
+regulator management, essentially relying on BMCR_PDOWN to conserve
+power when the phy device exists.
+
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 Signed-off-by: Daniel Thompson <daniel@riscstar.com>
 Co-developed-by: Alex Elder <elder@riscstar.com>
 Signed-off-by: Alex Elder <elder@riscstar.com>
 ---
-v3: - Added Krzysztof's Acked-by tag
+v6: - Added Maxime's Reviewed-by tag
 
- .../devicetree/bindings/net/qca,qca808x.yaml     | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/net/phy/qcom/qca808x.c | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/net/qca,qca808x.yaml b/Documentation/devicetree/bindings/net/qca,qca808x.yaml
-index e2552655902a3..03daef1c7a4e6 100644
---- a/Documentation/devicetree/bindings/net/qca,qca808x.yaml
-+++ b/Documentation/devicetree/bindings/net/qca,qca808x.yaml
-@@ -17,6 +17,8 @@ description:
+diff --git a/drivers/net/phy/qcom/qca808x.c b/drivers/net/phy/qcom/qca808x.c
+index 59084c03e7a95..ec05b77b99542 100644
+--- a/drivers/net/phy/qcom/qca808x.c
++++ b/drivers/net/phy/qcom/qca808x.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0+
  
-   By default this special PIN is set to LED function.
+ #include <linux/phy.h>
++#include <linux/regulator/consumer.h>
+ #include <linux/module.h>
  
-+  Additionally, up to four power supplies may be separately specified.
-+
- allOf:
-   - $ref: ethernet-phy.yaml#
+ #include "qcom.h"
+@@ -181,15 +182,43 @@ static void qca808x_fill_possible_interfaces(struct phy_device *phydev)
+ 		__set_bit(PHY_INTERFACE_MODE_2500BASEX, possible);
+ }
  
-@@ -25,6 +27,18 @@ properties:
-     enum:
-       - ethernet-phy-id004d.d101
++static int qca808x_power_on(struct phy_device *phydev)
++{
++	static const char * const regulator_names[] = {
++		"avdd18", "vdd", "vdd18", "vdd125"
++	};
++	struct device *dev = &phydev->mdio.dev;
++	u32 count = 0;
++	int ret;
++
++	for (u32 i = 0; i < ARRAY_SIZE(regulator_names); i++) {
++		ret = devm_regulator_get_enable_optional(dev, regulator_names[i]);
++		if (!ret)
++			count++;
++		else if (ret != -ENODEV)
++			return ret;
++	}
++
++	if (count)
++		fsleep(phydev->mdio.reset_assert_delay);
++
++	return 0;
++}
++
+ static int qca808x_probe(struct phy_device *phydev)
+ {
+ 	struct device *dev = &phydev->mdio.dev;
+ 	struct qca808x_priv *priv;
++	int ret;
  
-+  avdd18-supply:
-+    description: 1.8v analog power supply.
-+
-+  vdd-supply:
-+    description: 1.05v power supply.
-+
-+  vdd18-supply:
-+    description: 1.8v power supply.
-+
-+  vdd125-supply:
-+    description: (1.25v to 1.98v) LDO regulator power supply.
-+
- unevaluatedProperties: false
+ 	priv = devm_kzalloc_obj(dev, *priv);
+ 	if (!priv)
+ 		return -ENOMEM;
  
- examples:
-@@ -39,6 +53,8 @@ examples:
-             compatible = "ethernet-phy-id004d.d101";
-             reg = <0>;
- 
-+            vdd18-supply = <&phy_vreg_1v8>;
++	ret = qca808x_power_on(phydev);
++	if (ret)
++		return ret;
 +
-             leds {
-                 #address-cells = <1>;
-                 #size-cells = <0>;
+ 	priv->led_polarity_mode = QCA808X_PHY_LED_UNSET;
+ 
+ 	phydev->priv = priv;
 -- 
 2.53.0
 
