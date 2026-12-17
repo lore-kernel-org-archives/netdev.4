@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530012;
-	b=hLC5RAWu5uM1UZ0dEzwwWvmo4P+tvhN/cskRAfebMDOxB7DAVmdfZkayri9qOhsSt1eb
-	 1L4mp+jBo8min2JAbCv7J/h8bN5RkuQLwatKS9e2WYtW3qIj11X9HXv2D/tcD5MWFXv7p
-	 wwthbDhNyIZjYNeGXcq+hS7c4DujsswJQRgXf1itO4GDa4EmrTggttCaOvA67jJz5bI1i
-	 1XiOwRj6mJeVH3cRpKDRBBwS9z9vycUSLCyjhhwQcvQUkvwKqEit3dis5KckwKZ082b6z
-	 rwSchIUP2FsgzvQy5ux4hxRee17UJLupkGtut5lbUNjacCv4m0QwfpVN4Kop1hzjLMQ==
+	t=1797530008;
+	b=09U8eKVtEGisOufIQDz/SRRMsDwTPVAdiB5R+2lOGxqE5RJ5mM7t+GvQlVIghvsplYMN
+	 kvSy6LD+MtlF5wFFsZ/Ot3PQzW7Vb2R9YzbWAgVJpcL8CkFMaTP4+72mBMa8G/NW/51P8
+	 EZTdJ4P9brnO8aIOWvxlstms+7ZPgUADAYVHDXedwLilPnlkxCNA21s9wWPxKjHhea2J/
+	 3YcXLYSUVgSlMBSufjNHSTIG7zcT7hHZ3Pu2ePeeavA6DNdr9zjk2eKz5EWvdAr3BqyEC
+	 JBHe35zhTtEosmAQuoqzxJOe0BCrQjiW7sLH5YXsMGmUYxr4wYvJSJrmjxLYXA/w3qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530008;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=mN+rovzQgjWiD4HSUXgaat2aHlUIZfyaUsxabq+4oEA=;
-	b=0SdMe2GAtCwpjYexsfpSnR3E8wi/gdM6Pw/WewefaeNzwF+NobxojlvX/LAc3gll5Spu
-	 k9kpyTfh//sqEg3be2oYMFqfRizih/efihKjKEj6HZW6FhUBT9xLzR+skIyaaw4RiYqo2
-	 2nyn6c5NARJ+ltyYPbasKCbZNFXdfmSWnsm59nVYrtSQynXYZaU+11VVyShu7ZQVH1IEO
-	 RB5hA1QxbfPiqbqIgmFyKsncnLuw8fBLpv6RE/pcvDF88TDwyzQ5ZOTOmzfW0Re9ec2ai
-	 1wpiopSbyb/T1RPNXsJYcN7SLZLh2XdRI/gNBcCCetgdR5+AcXKIqwYklE+QVwI3cMQ==
+	bh=10CJRQvRDuDhrQlVL90FLG2cDWDaKc/zuPcFDLhOmNE=;
+	b=F6g2pLDZ5/1n8/GFpO8ipfMlAPy5VQCuPcfIzyNQt7apt85ZMywXamqd5wYcVYp2g8Lo
+	 /bdTBCfv22Xb3UCH5Pj0DTedY6XTDSadrlme9mGMb2e5g00pBgkPs3xxlO9SOtaqMbpTq
+	 Vi4mrXZte0wpNbGyiY71QTJl+jXimrgxDOClUp1EtgKiTGbVh4Mv3cnDIdJZT77Xye9+M
+	 keGAf53gDFWG0S1T07f0wtHcVca4d7xYGX+deAq9W6gkJwG+QENv6I6FrrVvwUxkhHvYk
+	 8bwUFJUsd6FqaVskerbtBuNJ1iOlDaFMrKEIo6qK5UEnUKLBOED9rkuOqRNwFCzeN7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEtTVemh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQNT0qEk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B44B606A32D;
-	Thu, 17 Dec 2026 17:53:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D4C0606A33B;
+	Thu, 17 Dec 2026 17:53:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEtTVemh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7ECC1F00AE8;
-	Thu, 17 Dec 2026 17:53:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQNT0qEk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C53361F000D9;
+	Thu, 17 Dec 2026 17:53:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530012;
-	bh=mN+rovzQgjWiD4HSUXgaat2aHlUIZfyaUsxabq+4oEA=;
+	s=k20260515; t=1797530008;
+	bh=10CJRQvRDuDhrQlVL90FLG2cDWDaKc/zuPcFDLhOmNE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=iEtTVemha1wbTqyzIVPYOaJqSFHHTT4m0xFRmwtTG7oStQc/YTfw7i/R7Cq+Nlx65
-	 uxwQwKqTWVH+vt5J76nMgQ0COxPEg3B9VvG+nwtOY5D9NUt+nTyGktRspM8tzsxHmj
-	 0E267aa9H88WfDWmCrm+ziaGvxlo05vcScKjLUEcNoJSmjUS8MS2FUgw0IW0SNE8Rf
-	 saJ+w1QG+SFsEkwn1ysnsXnfm9QlnzQEccO8FXSQiExp1Yb2MjuewyuSuulfIzX0VT
-	 qBwxjJWWo5t4dBvkWE2L282D7AMu6HmrxgXfQtKitWk2Gd9fzwRRF8AoGi+rbG0PH1
-	 i8mDcakoEcLPA==
-Subject: Re: [PATCH net-next v5 10/10] net: stmmac: qcom-ethqos: add QCS615
- EMAC support
+	b=PQNT0qEks7Z+bYbzQHdBs6J4qErSYy841Yj6J0CEBkrtn7ZJN2ns0k2Bqd9vA+0zY
+	 gMw/Eu/sP/MGk+uJvq/Iw/hBCN0OKmu5DmUdJ859IcD/46P4ASBk0YiCoJDvyWZPkT
+	 TsuK9JoBE4sZvcz+gca9UB/8QReqJZDfRoK5AJJndJe+yLKfnY05LWVOIQd5U/Xdl9
+	 +K4f19HiZsKx6wq6lkCBjTuVpDbG0TcjPgbbEdlv5RQEs0kjndIu4QXzGDREGGIUM+
+	 JQ9VjKLWAkF/kTkPZZn04O9lGJ0SqA7fo6LUB0JO33FmyKMXwNop3vobTkhSWkvQsd
+	 8bdPxw7HMOy/A==
+Subject: Re: [PATCH net-next v5 08/10] net: stmmac: qcom-ethqos: add
+ per-platform NOC clock voting
 From: netdev-bot+sashiko@kernel.org
 To: mohd.anwar@oss.qualcomm.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -55,10 +55,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
  linux-stm32@st-md-mailman.stormreply.com,
  linux-arm-kernel@lists.infradead.org
-Date: Thu, 17 Dec 2026 17:53:30 +0000
-Message-ID: <179753001043.3147.16777378647282291897@kernel.org>
-In-Reply-To: <20261214-shikra_ethernet-v5-10-ea0221089a80@oss.qualcomm.com>
-References: <20261214-shikra_ethernet-v5-10-ea0221089a80@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 17:53:26 +0000
+Message-ID: <179753000635.3147.3852298589653309021@kernel.org>
+In-Reply-To: <20261214-shikra_ethernet-v5-8-ea0221089a80@oss.qualcomm.com>
+References: <20261214-shikra_ethernet-v5-8-ea0221089a80@oss.qualcomm.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -83,140 +83,119 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The new `qcs615_data` descriptor
-  (drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c, lines…
+- [Medium] net: stmmac: qcom-ethqos: stmmaceth clocked without VDD_CX OPP
+  vote
 
 --
 
-net: stmmac: qcom-ethqos: add QCS615 EMAC support
-
-This commit adds a dedicated qcom,qcs615-ethqos match entry and a
-qcs615_data descriptor with phy_managed_delays enabled. With it, rgmii-id
-on QCS615 uses the DLL-bypass configuration. The new descriptor does not
-carry the QCS404 POR table.
-
 > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> index 0201ba2e3158e..d6dd0d510f09c 100644
 > --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
 > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> @@ -251,6 +251,13 @@ static const struct ethqos_emac_driver_data emac_v2_3_0_data = {
->  	.setup = ethqos_hlos_setup,
->  };
+> @@ -726,18 +731,62 @@ static int ethqos_mac_finish_serdes(struct net_device *ndev, void *priv,
+>  	return ret;
+>  }
 >  
-> +static const struct ethqos_emac_driver_data qcs615_data = {
-> +	.rgmii_config_loopback_en = true,
-> +	.phy_managed_delays = true,
-> +	.has_emac_ge_3 = false,
-> +	.setup = ethqos_hlos_setup,
-> +};
+> +static int qcom_ethqos_set_opp(struct qcom_ethqos *ethqos,
+> +			       unsigned long requested_freq)
+> +{
+> +	struct device *dev = &ethqos->pdev->dev;
+> +	unsigned long freq = requested_freq;
+> +	struct dev_pm_opp *opp;
+> +	int ret;
+> +
+> +	opp = dev_pm_opp_find_freq_floor_indexed(dev, &freq, 0);
+> +	if (IS_ERR(opp)) {
+> +		ret = PTR_ERR(opp);
+> +		dev_err(dev, "Failed to find AXI NOC OPP: %d\n", ret);
+> +		return ret;
+> +	}
+> +
+> +	ret = dev_pm_opp_set_opp(dev, opp);
+> +	dev_pm_opp_put(opp);
+> +
+> +	return ret;
+> +}
+> +
+>  static int ethqos_clks_config(void *priv, bool enabled)
+>  {
+>  	struct qcom_ethqos *ethqos = priv;
+>  	int ret = 0;
+>  
+>  	if (enabled) {
+> +		if (ethqos->num_noc_clks) {
+> +			ret = qcom_ethqos_set_opp(ethqos, ULONG_MAX);
+> +			if (ret) {
+> +				dev_err(&ethqos->pdev->dev,
+> +					"NOC OPP set failed: %d\n", ret);
+> +				return ret;
+> +			}
+> +		}
+> +
+>  		ret = clk_prepare_enable(ethqos->link_clk);
+>  		if (ret) {
+>  			dev_err(&ethqos->pdev->dev, "link_clk enable failed\n");
+> +			if (ethqos->num_noc_clks)
+> +				dev_pm_opp_set_rate(&ethqos->pdev->dev, 0);
+>  			return ret;
+>  		}
+>  
+> +		if (ethqos->num_noc_clks) {
+> +			ret = clk_bulk_prepare_enable(ethqos->num_noc_clks,
+> +						      ethqos->noc_clks);
+> +			if (ret) {
+> +				dev_err(&ethqos->pdev->dev,
+> +					"NOC clocks enable failed: %d\n", ret);
+> +				clk_disable_unprepare(ethqos->link_clk);
+> +				dev_pm_opp_set_rate(&ethqos->pdev->dev, 0);
+> +				return ret;
+> +			}
+> +		}
+> +
+>  		/* Enable functional clock to prevent DMA reset to timeout due
+>  		 * to lacking PHY clock after the hardware block has been power
+>  		 * cycled. The actual configuration will be adjusted once
 
 [Severity: Medium]
+The VDD_CX vote here only covers the clocks that ethqos_clks_config()
+toggles itself. The Shikra follow-up puts "stmmaceth" in
+noc_clk_names. The stmmac core already owns that clock as
+plat_dat->stmmac_clk and enables and disables it on its own schedule.
+So gcc_emac0_axi_clk can run at the OPP rate with no voltage vote in
+place.
 
-Does leaving out .rgmii_por and .num_rgmii_por change behaviour for
-QCS615 boards that use rgmii, rgmii-rxid or rgmii-txid?
+The orderings I can see:
 
-The binding in qcom,ethqos.yaml requires QCS615 nodes to use
-"qcom,qcs615-ethqos", "qcom,qcs404-ethqos". It does not restrict
-phy-mode.
+- Runtime and noirq resume: stmmac_bus_clks_config(priv, true)
+  enables plat_dat->stmmac_clk before it calls
+  plat_dat->clks_config(). On the previous suspend,
+  ethqos_clks_config(false) dropped the vote with
+  dev_pm_opp_set_rate(dev, 0) inside __genpd_runtime_suspend(). That
+  means genpd saved rpm_pstate as 0 and restores 0 on resume.
+  gcc_emac0_axi_clk_src uses clk_rcg2_shared_ops, so enabling
+  stmmac_clk unparks the RCG straight back to the cached high rate in
+  parked_cfg. This happens before qcom_ethqos_set_opp() raises CX.
 
-Before this patch those nodes matched the qcs404 fallback and got
-emac_v2_3_0_data, which carries emac_v2_3_0_por. The new qcs615 entry
-in qcom_ethqos_match is more specific, so those nodes now get
-qcs615_data instead.
+- Remove: devm teardown runs ethqos_clks_disable() before
+  devm_stmmac_remove_config_dt(). The bulk disable only drops the
+  stmmaceth enable count to 1, and then the OPP vote goes to 0 while
+  the clock is still running.
 
-There don't seem to be any in-tree DTS users of qcs615-ethqos yet.
-DTBs built against the binding would still be affected.
+- Error unwind in this function: if clk_prepare_enable(link_clk) or
+  clk_bulk_prepare_enable() fails, dev_pm_opp_set_rate(dev, 0) runs
+  while the caller still has plat_dat->stmmac_clk enabled.
 
-For the non-ID RGMII modes, qcom_ethqos_probe() only warns:
+- Probe: devm_stmmac_probe_config_dt() enables plat->stmmac_clk
+  before ethqos_hlos_setup() has even created the OPP table.
 
-    if (data->phy_managed_delays &&
-        phy_interface_mode_is_rgmii(ethqos->phy_mode) &&
-        ethqos->phy_mode != PHY_INTERFACE_MODE_RGMII_ID)
-        dev_warn(dev, "Only rgmii-id is supported with PHY-managed delays; configured %s\n",
-                 phy_modes(ethqos->phy_mode));
+Whether this actually hangs the bus depends on some other consumer
+holding CX at SVS or above. After rpmpd sync_state that is not
+guaranteed.
 
-ethqos_fix_mac_speed_rgmii() then runs the full DLL and IO macro
-sequence for these modes. The POR reset loop now runs zero times:
-
-    /* Reset to POR values and enable clk */
-    for (i = 0; i < ethqos->data->num_rgmii_por; i++)
-        rgmii_writel(ethqos, ethqos->data->rgmii_por[i].value,
-                     ethqos->data->rgmii_por[i].offset);
-
-So none of these registers are reset to a known value:
-
-    RGMII_IO_MACRO_CONFIG
-    SDCC_HC_REG_DLL_CONFIG
-    SDCC_HC_REG_DDR_CONFIG
-    SDCC_HC_REG_DLL_CONFIG2
-    SDCC_USR_CTL
-    RGMII_IO_MACRO_CONFIG2
-
-Much of the rest of the sequence only sets bits and relies on that reset
-to clear them. In ethqos_rgmii_macro_init():
-
-    if (speed != SPEED_1000) {
-        ...
-        rgmii_setmask(ethqos, SDCC_DDR_CONFIG_EXT_PRG_RCLK_DLY_EN,
-                      SDCC_HC_REG_DDR_CONFIG);
-    } else {
-        ...
-        rgmii_setmask(ethqos, SDCC_DDR_CONFIG_PRG_DLY_EN,
-                      SDCC_HC_REG_DDR_CONFIG);
-    }
-
-Neither branch clears the enable that the other branch sets.
-
-Other bits behave the same way:
-
-- At 1G, ethqos_fix_mac_speed_rgmii() sets DLL_EN, CK_OUT_EN and
-  SDCC_USR_CTL[26:24]. Nothing clears them at 10/100.
-
-- The CDR_EN, CDR_EXT_EN and DDR_CAL_EN settings from
-  ethqos_dll_configure() are only undone by the POR write.
-
-- RGMII_CONFIG_MAX_SPD_PRG_2 and RGMII_CONFIG_MAX_SPD_PRG_9 are written
-  only at 100M and 10M.
-
-After a renegotiation between 1G and 10/100, could both RX delay
-mechanisms end up enabled at once, with the DLL still enabled at 10/100?
-The first link-up would also depend on whatever state the bootloader
-left.
-
-The commit message says:
-
-    The
-    existing compatible binding and qcom,qcs404-ethqos fallback remain
-    unchanged.
-
-The binding text is unchanged. At runtime, though, these modes used to
-get a POR-baselined setup through emac_v2_3_0_data, and now they run
-without that baseline.
-
-The RGMII_ID bypass in ethqos_fix_mac_speed_rgmii() returns before the
-POR loop. Would adding this to qcs615_data leave the tested rgmii-id
-path untouched and restore the previous behaviour for the other modes?
-
-    .rgmii_por = emac_v2_3_0_por,
-    .num_rgmii_por = ARRAY_SIZE(emac_v2_3_0_por),
-
-Failing probe for the unsupported modes would be another option.
-
-> +
->  static const struct ethqos_emac_por emac_v2_1_0_por[] = {
->  	{ .offset = RGMII_IO_MACRO_CONFIG,	.value = 0x40C01343 },
->  	{ .offset = SDCC_HC_REG_DLL_CONFIG,	.value = 0x2004642C },
-
-[ ... ]
-
-> @@ -1124,6 +1131,7 @@ static int qcom_ethqos_probe(struct platform_device *pdev)
->  
->  static const struct of_device_id qcom_ethqos_match[] = {
->  	{ .compatible = "qcom,qcs404-ethqos", .data = &emac_v2_3_0_data},
-> +	{ .compatible = "qcom,qcs615-ethqos", .data = &qcs615_data},
->  	{ .compatible = "qcom,sa8255p-ethqos", .data = &emac_v4_0_0_scmi_data},
->  	{ .compatible = "qcom,sa8775p-ethqos", .data = &emac_v4_0_0_data},
->  	{ .compatible = "qcom,sc8280xp-ethqos", .data = &emac_v3_0_0_data},
+How do you want to deal with the shared stmmaceth clock? One option is
+to keep it out of the NOC list. Another is to make sure the
+performance state is in place before the stmmac core touches
+stmmac_clk, and is only dropped after the core lets go of it. I am not
+sure which fits Shikra better, so I would like to hear your view.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-shikra_ethernet-v5-0-ea0221089a80%40oss.qualcomm.com
