@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518610;
-	b=M6/Xn5NHG85Y20rA15YnClbt6r8xy+7qza5dIHYVZxpmY9quaZShywVqJYzktnIREotm
-	 72AseGMsqd3KCBkkxA+3uVhJokY1nKf13j2fJScFaSwRUkf7VxgzJIH1WwOn9LeaQNido
-	 EmkAF/NU9EikGhzxoCYdSJ5y+1ytFG2whh1DEE2/JE+27kdTVnoRo8fyRDi9kz304Yp3Z
-	 4RuBJzdBItEpIIZAIhDQ/J3PnGJ8EBQxiObbfhDNKS62VmOcjwLatO/mTloBvG8zeWuFo
-	 /fpwIUe/SkRPENOO4W6+84VrEUrS+4bIoEDdfTUB0u8QdE1cykPEzWhgURlgcWCjt1w==
+	t=1797518608;
+	b=4WmlhU+97yjy/Bh+LVvclO7iphoNstZDKb7mmZXHjhK/TG3LME8narpWjeh+BPSdr3lR
+	 /A15Wn0M4v4KyYbo9Vhmnl+1R5JjkWqgf5MPSj/w1VSFpG2AismB0vHBf4fXKK4/InrjZ
+	 qRxsLcLe/3NSXhBbQOUR7ApwcWMah8/CGfsbtQCZALQzIbOvp1PY0Ax+OZm7NEspZO/OH
+	 a6cdDL7XETl5sHWpcJ14UWJMuecmvXVtPZ/MNTfVs0Jad8CkWgWcoNljdchaNgd7aEbO9
+	 IZ9hgzTrRTU5NUFOg2XJYWU9nLrMZyjTpWjuGgqGAJWrSxDFGgsvrHyi90iRh6LXJIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518608;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=pO5KUnbcR8aKdE1Suz86K9nUCC7ahsp3iY61rcaAeKY=;
-	b=1n/lz2yqPfiv5wk2/wJfQH7W05ugCFb1Q0Ss+vh0gvREbQ9wVb+sF3tndMCK2xe767sl
-	 uvFibgSMtHPfw4jgER+p/kkyLttsR7T15wy56lkoeXgASRwIUjxE9o0tIytNB1Kp8m1S9
-	 Tg7MEE4fl0+9W64GmL0ol+6J79ZsGXJCweUImXTQTC7WaDIvtBnCjapKie15GUrVVvtsy
-	 j0lQGCAc1LAm9hhOUMwofSRlx99qxMzGkWsdgSzNccl7OPRj7+m5PVhI1LUQQvbbAudIU
-	 uqRnlm9CIgLN8gOwgO2sYpWcihicQwDRhbzswYmPDXfoUNe52aJ7N1uA+wJSgws3A/A==
+	bh=LzqWSgQTQT3DVbFzo+RrwzCL45XCd8SiBUhuAS0EvHs=;
+	b=Yo/8ku4FC12KgAwQ5ITJ8Io+sgvbYRKg4yg7IL9R2KpG5OnZG0FMKcIXaKAJWKVg4MS0
+	 zINHi3uSHrB2xOZQpucsjIvWg6v1D0cqy0JMNEiIMgwQRyhEFCPd7bgg57EJbUR0YpnvZ
+	 YJann5ghEw182+o25GepneOEiRN0jQVWU72kBG/KylQ1GfIWhtBLveahfda62IyLyha+j
+	 Wz249kDnsqEFlVFC8aNop2eJU3tOzlRzQAJwkllhAYZu7bPrsgbljW8RndyLVP2ToQOwB
+	 Cf0BrLcoyBY3guSfrZcFpr+APMYP29E8Vj9gFT0JN4TsfvttDxBOJmFogaVVt4+11Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QzfgZ2Pd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdzFWKAL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED97606A33B;
-	Thu, 17 Dec 2026 14:43:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QzfgZ2Pd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 056A11F01564;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB7E8606A332;
 	Thu, 17 Dec 2026 14:43:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdzFWKAL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3F971F01567;
+	Thu, 17 Dec 2026 14:43:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797518609;
-	bh=pO5KUnbcR8aKdE1Suz86K9nUCC7ahsp3iY61rcaAeKY=;
+	s=k20260515; t=1797518608;
+	bh=LzqWSgQTQT3DVbFzo+RrwzCL45XCd8SiBUhuAS0EvHs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QzfgZ2PdiKxX8qvw0wz5oJqqp2PLogpKXuBGN4zkkRW61mxQmONR023x6JMoSHL2n
-	 MWFMrNl0KFUn2alXhOkCIiMeLY8tZYvyh0JJHPGpb7Sxys28tKuJspWab4HvTHQ4zU
-	 9DxmJMxrLtTx5zncklvMvZwxWvd8YAz6FFPSBOlvZPiYqk8l6XcwhgIoCX3d960Xr/
-	 QA49CAMtxArQgJQuWYafKbBKIMQs0f6FdYdWAa7nGbIHTu9Q/Dhjc2nfRtcfAdbtbw
-	 SWwJhzvPyz6UY/jHbxmF2HPJXMrGTETfJJgsxwVjzJCs7ki7Qs9BPdLMTGWILhhfkG
-	 JP6LZp3OigZ8Q==
-Subject: Re: [PATCH net-next v3 04/11] selftests: drv-net: tc_flower_police:
- Test the policed rate and its scope
+	b=GdzFWKAL5e0umtQ32oYddiRWysknuc+pLUETTYc1PtdUp+ULwR9YDVlliiSXGUKa7
+	 p0wPPSOsi7Ams0YHkSj3sk51OCremEzunfefe1RRFG2NlC+JlUgwjGSOTZ4wpa77Vu
+	 eM73VJ0h3CxYZGqkr5ChDI7DfidVWHvuOmPv7Q1tmX4VxARkzNO/VvfaOQtAMZXbSk
+	 Q3hk5c4lZ3yQSRFhuw8HeznANn3OXYsXqwsj4soP9i4Ol5vrqKPSReEbQzQveJ23d1
+	 8rgsiphUX342TyJ5eXq9U1PrZ7D2N65BhQI9/XIDkC1cJ4JskIhK4BRNA41WzI1Dyz
+	 mzd7Z92uAbGIA==
+Subject: Re: [PATCH net-next v3 03/11] selftests: drv-net: tc_flower_police:
+ Test that rules do not leak
 From: netdev-bot+sashiko@kernel.org
 To: mohsin.bashr@gmail.com
 Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
  juanlu@fastmail.com, bobbyeshleman@meta.com, dw@davidwei.uk,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 17 Dec 2026 14:43:28 +0000
-Message-ID: <179751860853.3147.3273120040919427816@kernel.org>
-In-Reply-To: <20261215234136.574254-5-mohsin.bashr@gmail.com>
-References: <20261215234136.574254-5-mohsin.bashr@gmail.com>
-X-sashiko-severity: Low
+Date: Thu, 17 Dec 2026 14:43:27 +0000
+Message-ID: <179751860732.3147.3052125380687529423@kernel.org>
+In-Reply-To: <20261215234136.574254-4-mohsin.bashr@gmail.com>
+References: <20261215234136.574254-4-mohsin.bashr@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,125 +65,96 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] selftests: drv-net: _iperf3() leaks server process and pipes on
-  timeout
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] police_no_leak() sends bulk hardware-offload work through the
+  shared cmd()/tc() helpers and never raises their fixed 20 s timeout.
 
 --
 
+selftests: drv-net: tc_flower_police: Test that rules do not leak
+
+This adds a police_no_leak test to tc_flower_police.py. The test fills the
+device with skip_sw flower+police rules using tc -batch, flushes them, and
+then fills the device again to check that it takes the same number of
+rules. It skips if the device takes all 1025 rules or if LOCAL_PREFIX_V6
+is too small.
+
 > diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+> index fb4fe2ec6901b..25839a7131701 100755
 > --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 > +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> @@ -79,6 +110,80 @@ def _ctrl_rule(cfg, i=0):
->      return f"protocol ipv6 flower dst_ip {net[i + 1]}"
->  
->  
-> +def _payload_mbit(mbit):
-> +    # iperf3 rates only count the UDP payload
-> +    return round(mbit * UDP_PAYLOAD / IP6_PKT_LEN, 3)
-> +
-> +
-> +def _iperf3(cfg, dst_addr, bw_mbit):
-> +    runner = Iperf3Runner(cfg, server_ip=dst_addr)
-> +    server = runner.start_server(json=True)
-> +    done = False
-> +    try:
-> +        runner.start_client(duration=MEASURE_SEC, omit=1,
-> +                            udp_mbit=_payload_mbit(bw_mbit),
-> +                            length=UDP_PAYLOAD)
-> +        done = True
-> +    except CmdExitFailure as ex:
-> +        out = f"{ex.cmd.stderr} {ex.cmd.stdout}"
-> +        raise KsftFailEx(f"iperf3 failed: {out}") from ex
-> +    finally:
-> +        server.process(terminate=not done, fail=False, timeout=5)
-> +    return _rx_mbit(server.stdout)
-> +
-> +
-> +def _rx_ivals(out):
-> +    try:
-> +        res = json.loads(out)
-> +        if "error" in res:
-> +            raise KsftFailEx(f"iperf3 server: {res['error']}")
-> +        return [(i["sum"]["seconds"],
-> +                 i["sum"]["bytes"] * IP6_PKT_LEN / UDP_PAYLOAD)
-> +                for i in res["intervals"]
-> +                if not i["sum"].get("omitted")]
-> +    except (ValueError, KeyError) as ex:
-> +        raise KsftFailEx(f"iperf3 server output: {out}") from ex
-> +
-> +
-> +def _rx_mbit(out):
-> +    ivals = _rx_ivals(out)
-> +    secs = sum(secs for secs, _ in ivals)
-> +    rx_bytes = sum(rx_bytes for _, rx_bytes in ivals)
-> +    return rx_bytes * 8 / secs / 1e6 if secs else 0
-> +
-> +
-> +def _check_rate(got, expect, what):
-> +    low, high = expect * (1 - TOLERANCE), expect * (1 + TOLERANCE)
-> +    ksft_ge(high, got, f"{what} above the expected {expect:.0f} Mbit/s")
-> +    ksft_ge(got, low, f"{what} below the expected {expect:.0f} Mbit/s")
-> +    return low <= got <= high
-> +
-> +
-> +def _check_unpoliced(got, rate_mbit, what):
-> +    ksft_ge(got, rate_mbit * (1 + TOLERANCE), f"{what} looks policed")
-> +
-> +
-> +def _get_baseline(cfg):
-> +    if cfg.baseline is None:
-> +        cfg.require_ipver("6")
-> +        cfg.baseline = _iperf3(cfg, cfg.addr_v["6"], OFFERED_MBIT)
-> +        ksft_pr(f"Unpoliced UDP rate {cfg.baseline:.0f} Mbit/s")
-> +    return cfg.baseline
-> +
-> +
-> +def _check_baseline_rate(cfg):
-> +    want = OFFERED_MBIT * (1 - TOLERANCE)
-> +    baseline = _get_baseline(cfg)
-> +    if baseline < want:
-> +        raise KsftSkipEx(f"Baseline rate {baseline:.0f} Mbit/s too low, "
-> +                         f"need {want:.0f} Mbit/s")
-> +
-> +
-> +def _dst_ip_rule(cfg):
-> +    dst = _add_secondary_addr(cfg)
-> +    return f"protocol ipv6 flower dst_ip {dst}", dst
-> +
-> +
->  def offload_flags(cfg):
->      """
->      Check that a skip_sw police rule is offloaded and reported in_hw, and
 
-[Severity: Low]
-If the iperf3 server has not exited within 5 seconds,
-server.process() raises subprocess.TimeoutExpired out of this finally
-block. Looking at cmd._process_terminate() in lib/py/utils.py, when
-communicate() times out the child is neither killed nor reaped, and
-proc.stdout and proc.stderr are never closed.
+[ ... ]
 
-Nothing registers a defer() for the server either. The iperf3 -s -1
-process can therefore outlive the test case. Since ksft_run() catches
-the exception and moves on, police_rate and police_isolation would run
-with a stray server and its pipes still around. The server could also
-still be bound to an address that the deferred cleanup has already
-removed.
+> @@ -92,10 +94,72 @@ def offload_flags(cfg):
 
-On the error path, where done is False, the TimeoutExpired from the
-finally block also replaces the KsftFailEx raised for the client
-failure. The iperf3 client error then only shows up as implicit
-exception context instead of being the reported failure.
+[ ... ]
 
-Could you catch TimeoutExpired here and kill and reap the server,
-similar to what kperf.py does? Or do you think this is better handled
-generically in cmd.process(), so that other background users get the
-same cleanup?
+> +def _scale_fill(cfg, count):
+> +    with tempfile.NamedTemporaryFile("w") as tmp:
+> +        for i in range(count):
+> +            tmp.write(f"filter add dev {cfg.ifname} ingress pref 100 "
+> +                      f"handle {i + 1} {_ctrl_rule(cfg, i)} skip_sw "
+> +                      f"{_police(100)}\n")
+> +        tmp.flush()
+> +        res = cmd(f"tc -batch {tmp.name}", fail=False)
+
+[Severity: Medium]
+Can this tc -batch run take longer than the default cmd() timeout?
+
+This call does not pass a timeout, so cmd() uses its default of 20 seconds:
+
+tools/testing/selftests/net/lib/py/utils.py:cmd.__init__() {
+    ...
+                 background=False, host=None, timeout=20, ksft_ready=None,
+    ...
+}
+
+The batch has 1025 skip_sw flower+police adds, and each one is a separate
+driver offload request. A device that averages more than about 20 ms per
+rule would go over the limit. That could happen if each policer install
+goes through firmware, or on a debug kernel.
+
+If the limit is hit, cmd()->process()->_process_terminate() calls:
+
+    stdout, stderr = self.proc.communicate(timeout=timeout)
+
+This raises subprocess.TimeoutExpired. cmd() does not catch it and does
+not kill the child. ksft_run() then reports a generic failure instead of
+a leak result, and the orphaned tc -batch keeps adding rules. Passing
+fail=False only changes the exit code check, not the timeout.
+
+The same 20 second limit applies to other calls in police_no_leak(). One
+is the flush:
+
+    tc(f"filter del dev {cfg.ifname} ingress")
+
+Another is the refill through _scale_fill(cfg, full + 1). The last is the
+deferred cleanup:
+
+    defer(cmd, f"tc filter del dev {cfg.ifname} ingress", fail=False)
+
+The deferred flush could run while the orphaned tc process is still
+installing rules. That would leave the device in a state that is not
+clean.
+
+Would it make sense to pass these calls an explicit timeout that scales
+with the rule count?
+
+> +    if res.ret and "Command failed" not in res.stderr:
+> +        raise KsftFailEx(f"tc -batch failed: {res.stderr.strip()}")
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215234136.574254-1-mohsin.bashr%40gmail.com
