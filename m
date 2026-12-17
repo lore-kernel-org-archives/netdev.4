@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535549;
-	b=rU9NzWFbA1tmwrEnQ3m/N5PBUlmNesTOMy6Z+6tARi7Nf9ObT3Yw/qJhH/lWcLrkgyhN
-	 bcI66isbP34Gr7VzmcZPlTN/rbHdFK3VlLzRGmU58neQkGUEyvNfE7qyI38khKiBwNdwN
-	 7ICNU005W3uz4d64DasklBpSend14yqmEwa9mC8/HlUhXQgzhBurkEEKfyUTqMFbPfFWF
-	 zuIHiHkWgOXB9XBYO8kDZH4yoDiHcuBasEx7/JzHGOuKDZF9uZqad0UeHzvywi6o+63iv
-	 dv/s1LE0sLZDcoEYas7pD5iKEO3GPD4YipWnsfuuQ6oPDQYHeDxp3DqxPC0U2raCmEQ==
+	t=1797535741;
+	b=LD5hCTvk3AXoSICQVoCkf80JUqMx3tcdKO0y+iyNTaxSjANHpXQLFlv8Jqvl0NitKqGv
+	 EeRHuL06l4UDpzX7qp75wTbKp/79OxzCyu7fCyqHunMJDVKCkm29RwcvLKi2Z74HV+Oy8
+	 fsAAhAtYe5hjzZt9N049dQhU+Pp4av5TMdrz2BUq74/xIZTD6t920LH9EpssAIQvZkYoz
+	 2nvQm+TW4XjgRVzlOYUvGXhGITRgW8olmFQa02/NFPDD6iv4MJeF/rq4aXfGaqlTBaOa5
+	 sPc3mlpZeMnbBp8mFSpCenQzkt6JDlJ0AeCgGIbHqL849OJdTXNxxo2O3DmxNHCW82Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535549;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797535741;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=hvmY6Q5iCR1ujk4U6jh20SRPOLQkE4Eb79Dn388TbfM=;
-	b=cJ0NgOjrVTptm/Ngrsqcpb7/dJjcDsh2Bji5V4HOQZISNY0ZQv45Oj6tDICYKcEGFIuB
-	 hMX2pRTBcaefi6WbaQrf3v8yNy/2W1IxJkevk8VDOpz8cRKXJsi5su9K8hN0sZc2frZ/1
-	 PzjgQzuSccc3Wyuak1isgyD2tH7ErUeDR+BNFygd9GPpz1AaaAMF1jvGFCpbf7qukAQaY
-	 iyKstX4o+kmwjGsJEiAXinypmeKzj8Gh4YTiWbrg4IGzetHx1UHpyTTf+DKb9rtrztKY7
-	 e3UsALAh+jc6SiakLf2NAEo5z//MPuMRk8mBCJ5BuDVHwL0RakxU52e5Ktidk/A7I8A==
+	bh=CXzyw1ROksd4lzVxFP4QOCCmW5ZJs115A23Wwhdjl+Y=;
+	b=0t8raoRt3vOWqUbY6ynqhJK+zpExLhGMquQVeX7duXXAuPKN8iOO42jlb5Wg58t5S7ix
+	 FB1LFRGAdOPXDDOAz9PvJyrlqTFoHiSD/bWnA8i6cOJvVcIOXP84hSaOaxlJ4syf0Wl8M
+	 F3VT9XgFuvQCXmA36RkrPMztUWAXAJlWRPinh6hjX/u0AlGWw7j2l6Ty4W3c88pr6eCpS
+	 2CUE1udGJDhm6lXG6wN8pm3I3C4c+PY9yTSw3owmiIkdeBOLyTEZ1+PSbQPf1AL4dblEZ
+	 +c79VTvG94HO7COZbb96y4KEKMZHEkTFfleYwfwHy5pPLbw+RwFzG4gDGyxF49Aj/fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2aUKcci;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAoLRMlY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C97360A263E;
-	Thu, 17 Dec 2026 19:25:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BA97606A691
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 19:29:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2aUKcci
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62D451F008B4;
-	Thu, 17 Dec 2026 19:25:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAoLRMlY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A5371F000D9;
+	Thu, 17 Dec 2026 19:29:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797535549;
-	bh=hvmY6Q5iCR1ujk4U6jh20SRPOLQkE4Eb79Dn388TbfM=;
+	s=k20260515; t=1797535741;
+	bh=CXzyw1ROksd4lzVxFP4QOCCmW5ZJs115A23Wwhdjl+Y=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=f2aUKcci/mYoSFbOJpu1mXzoZrlQXEJoxccIgeGEkqKWZh/D9gd0jwhGpxHE4kAuu
-	 nw39FZ/lEQHRXe4LQs478u3dgabPByGhoVLChx0XWIEx2Zmhlglpg1oRhX7qk0Cz1I
-	 hvn/RY3FAnpagjvtWH3VpOsHnPJfb4tClRXcRwGZMcce+Zku8jtCtVNbK9lpD3rXRf
-	 PynqNjkdMT2QTOoUy+f+qVPt6L9D0w/EdJ/5TzowS1s78iuDI0rRoI6Ii88y5PqTOY
-	 C2dcZACgVhJ9flVBfVV7eO+imPqU5GzEG/rQpSlF6qLc7KQLpkB5PogF8cdFp/PGCB
-	 d1xV1V7gnPnsQ==
-Subject: Re: [PATCH net-next v5] net: dsa: b53: mirror CPU-bound frames to
- port 5 when port 8 is unused
+	b=MAoLRMlYSQbWcz4LGDMPOjoJv+PAxsdcehjIuqvocE9v/R/a6tVXpk2uNxCmM0KIp
+	 sNPbiMYbqdMp8lC0+wBGCFNzUzP45L93WuGcGn8/PYtS/YIkWn9GQswwiLULqXxcaE
+	 /h5gv4eETTnaBjhwoZ5kT1W1bCwcinRAudihiMc+TSu/5CKdnmAg9I2cm3EXYR5Zvc
+	 F6571YAGcuAYJc2sy/cOEskIfqTDwbUnex5dliJYcYNpXl+ydfqFEtxxhanKarNMt4
+	 xblx3SjRqCX7DmkbQPDkuOnVYflrcRgp2SPotu1aRjT0uQLf0doH7t6T7dYNK3gbdm
+	 t4+ENylBWdrcA==
+Subject: Re: [PATCH net] net: dsa: lantiq_gswip: use the PVID of the port, not
+ of the bridge
 From: netdev-bot+sashiko@kernel.org
-To: joseph@telaak.dev
-Cc: florian.fainelli@broadcom.com, jonas.gorski@gmail.com, andrew@lunn.ch,
- olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, f.fainelli@gmail.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 17 Dec 2026 19:25:47 +0000
-Message-ID: <179753554792.3147.16648920143339976249@kernel.org>
-In-Reply-To: <20261216-b53-bpdu-mirror-v5-1-16f673c331fa@telaak.dev>
-References: <20261216-b53-bpdu-mirror-v5-1-16f673c331fa@telaak.dev>
+To: quan.nn24022000@gmail.com
+Cc: netdev@vger.kernel.org, hauke@hauke-m.de, andrew@lunn.ch,
+ olteanv@gmail.com, daniel@makrotopia.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Date: Thu, 17 Dec 2026 19:29:00 +0000
+Message-ID: <179753574016.3147.17891727111507691183@kernel.org>
+In-Reply-To: <20261215072830.974227-1-quan.nn24022000@gmail.com>
+References: <20261215072830.974227-1-quan.nn24022000@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,169 +75,156 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] Before this patch, b53_setup() disabled port 8 Tx/Rx through
-  b53_disable_port() whenever the DT left port 8 out.
-- [Low] The commit message describes a user-visible failure: on a 531x5
-  switch with port 5 as the CPU port and port 8 not connected, BPDUs and…
-- [Low] The CPU-mirror state has a lifecycle gap: it is not undone on
-  error or teardown, and a second setup reads a stale flag.
+- [Medium] This patch adds a per-port shadow copy of the PVID in
+  priv->port_pvid[], but that copy can drift from the bridge's state…
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the motorcomm
+  yt921x DSA driver has the same bug this patch fixes in lantiq_gswip.
 
 --
 
-net: dsa: b53: mirror CPU-bound frames to port 5 when port 8 is unused
+net: dsa: lantiq_gswip: use the PVID of the port, not of the bridge
 
-On 531x5 switches (except the BCM53101) where port 5 is the
-Broadcom-tagged CPU port and port 8 is left out of the device tree, this
-patch uses the switch's only mirror to copy frames trapped to port 8 in
-dual-IMP mode over to port 5. Port 8 gets Tx enabled with its link forced
-up, and b53_disable_port() leaves it alone. tc mirror offload is refused
-while the CPU mirror is in use.
+The commit stops passing the bridge device to br_vlan_get_pvid() in
+gswip_port_commit_pvid(). It keeps a per-port copy of the PVID in
+priv->port_pvid[], updated from the flags passed to port_vlan_add() and
+port_vlan_del(). It also skips the VID 0 lookup for VLAN-aware ports
+that have no PVID.
 
-> On an external switch whose port 8 is not connected these are
-> lost, so STP never sees its peers and a loop between two user ports
-> takes the host off the network.
+> diff --git a/drivers/net/dsa/lantiq/lantiq_gswip_common.c b/drivers/net/dsa/lantiq/lantiq_gswip_common.c
+> index 861d9df4ff80b..b055b25ce9d6f 100644
+> --- a/drivers/net/dsa/lantiq/lantiq_gswip_common.c
+> +++ b/drivers/net/dsa/lantiq/lantiq_gswip_common.c
+> @@ -524,10 +524,11 @@ static void gswip_port_commit_pvid(struct gswip_priv *priv, int port)
+>  		return;
+>  
+>  	if (br) {
+> +		bool vlan_aware = br_vlan_enabled(br);
+>  		u16 pvid = GSWIP_VLAN_UNAWARE_PVID;
+>  
+> -		if (br_vlan_enabled(br))
+> -			br_vlan_get_pvid(br, &pvid);
+> +		if (vlan_aware)
+> +			pvid = priv->port_pvid[port];
 
-[Severity: Low]
-Should the commit message still name where the standalone traffic loss
-comes from?
+[Severity: High]
+This isn't a bug introduced by this patch, but the motorcomm yt921x
+driver in drivers/net/dsa/motorcomm/chip.c seems to have the same
+problem. It passes the bridge device from dsa_port_bridge_dev_get() to
+br_vlan_get_pvid(), so it gets br0's PVID and not the port's.
 
-v3 and v4 carried a Fixes: tag for 4227ea91e265 ("net: dsa: b53: prevent
-standalone from trying to forward to other ports"). That commit added
-this to b53_setup_port() for user ports:
+yt921x_vlan_filtering():
+	else
+		br_vlan_get_pvid(bdev, &pvid);
+	res = yt921x_port_set_pvid(priv, port, pvid);
 
-    b53_set_eap_mode(dev, port, EAP_MODE_SIMPLIFIED);
+When filtering is enabled, this programs br0's PVID into every port. It
+also bases CVLAN_DROP_UNTAGGED on that value.
 
-That sends the port's ingress to the IMP. In the dual-IMP mode that
-b53_brcm_hdr_setup() selects, the IMP is port 8, and port 8 has Tx
-disabled.
+yt921x_dsa_port_vlan_del():
+		bdev = dsa_port_bridge_dev_get(dp);
+		if (bdev) {
+			br_vlan_get_pvid(bdev, &pvid);
+			if (pvid == vid)
+				res = yt921x_pvid_clear(priv, port);
+		}
 
-4227ea91e265 has its own Fixes: ff39c2d68679 tag, so it was picked up for
-stable. v5 drops the tags because this patch takes the only mirror and
-should not go to stable. That is a fair reason not to backport this
-implementation.
+Take this sequence on a VLAN-aware bridge:
 
-Could a Fixes: tag, or at least a mention of 4227ea91e265 in the body, be
-kept so that backporters and bisectors can see where the regression came
-from? The patch can still target net-next and say it should not be
-backported.
+  bridge vlan add dev lan1 vid 10 pvid untagged
+  bridge vlan del dev lan1 vid 1
 
-> diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-> index ee2d27732c0c8..a8ea832e446df 100644
-> --- a/drivers/net/dsa/b53/b53_common.c
-> +++ b/drivers/net/dsa/b53/b53_common.c
+Would the delete of VID 1 match br0's default PVID of 1 and call
+yt921x_pvid_clear()? That would set the lan1 PVID to 0 and turn on
+CVLAN_DROP_UNTAGGED, so lan1 drops all untagged traffic.
+
+In the other direction, deleting or demoting the port's real PVID when
+it differs from br0's PVID would not clear it in hardware. The non-PVID
+branch of yt921x_dsa_port_vlan_add() does the same bridge-device lookup:
+
+			} else {
+				br_vlan_get_pvid(bdev, &pvid);
+				if (pvid == vid)
+					res = yt921x_pvid_clear(priv, port);
+			}
+
+Would that driver need the same kind of fix, taking into account that
+the bridge notifies switchdev before it commits the port PVID?
 
 [ ... ]
 
-> @@ -1326,6 +1330,69 @@ int b53_setup_devlink_resources(struct dsa_switch *ds)
-
-[ ... ]
-
-> +static int b53_setup_cpu_mirror(struct dsa_switch *ds)
-> +{
-> +	struct b53_device *dev = ds->priv;
-> +	int ret;
-> +
-> +	dev->cpu_mirror = false;
-> +	/* 531x5 only: SoC switches wire port 8 to a MAC, 539x is untested.
-> +	 * Port 8 of the BCM53101 defaults to MII, so it can't send unattached.
+> @@ -1059,8 +1064,20 @@ static int gswip_port_vlan_add(struct dsa_switch *ds, int port,
+>  	if (dsa_is_cpu_port(ds, port))
+>  		return 0;
+>  
+> -	return gswip_vlan_add(priv, bridge, port, vlan->vid, untagged, pvid,
+> -			      true);
+> +	/* The bridge updates the PVID of the port only after this call
+> +	 * returns, so keep track of it here.
 > +	 */
-> +	if (!is531x5(dev) || dev->chip_id == BCM53101_DEVICE_ID ||
-> +	    dev->tag_protocol == DSA_TAG_PROTO_NONE ||
-> +	    ds->num_ports <= B53_CPU_PORT ||
-> +	    !dsa_is_cpu_port(ds, B53_CPU_PORT_25) ||
-> +	    !dsa_is_unused_port(ds, B53_CPU_PORT))
-> +		return 0;
+> +	if (pvid)
+> +		priv->port_pvid[port] = vlan->vid;
+> +	else if (old_pvid == vlan->vid)
+> +		priv->port_pvid[port] = 0;
 > +
-> +	/* Tx only, STP disabled, nothing flooded to it: only trapped frames */
-> +	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_CTRL(B53_CPU_PORT),
-> +			 PORT_CTRL_RX_DISABLE | PORT_CTRL_DIS_STATE);
-> +	if (ret)
-> +		return ret;
+> +	err = gswip_vlan_add(priv, bridge, port, vlan->vid, untagged, pvid,
+> +			     true);
+> +	if (err)
+> +		priv->port_pvid[port] = old_pvid;
 > +
-> +	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_OVERRIDE_CTRL,
-> +			 PORT_OVERRIDE_EN | PORT_OVERRIDE_SPEED_1000M |
-> +			 PORT_OVERRIDE_FULL_DUPLEX | PORT_OVERRIDE_LINK);
-> +	if (ret)
-> +		return ret;
+> +	return err;
+>  }
+>  
+>  static int gswip_port_vlan_del(struct dsa_switch *ds, int port,
+> @@ -1080,6 +1097,9 @@ static int gswip_port_vlan_del(struct dsa_switch *ds, int port,
+>  	if (dsa_is_cpu_port(ds, port))
+>  		return 0;
+>  
+> +	if (priv->port_pvid[port] == vlan->vid)
+> +		priv->port_pvid[port] = 0;
+> +
 
 [Severity: Medium]
-Before this patch, b53_disable_port() turned off both Tx and Rx on an
-unused port 8. Here PORT_CTRL_TX_DISABLE is cleared, the link is forced up
-at 1000/full, and from then on b53_disable_port() returns early for port
-8:
+Can priv->port_pvid[] get out of sync with the bridge when the bridge
+rolls back a VLAN add?
 
-	if (port == B53_CPU_PORT && dev->cpu_mirror)
-		return;
+In net/bridge/br_vlan.c, __vlan_add() calls __vlan_vid_add(), which
+reaches gswip_port_vlan_add(), before it commits the port flags with
+__vlan_flags_commit(). Several later steps can still fail: the master
+br_vlan_add(), br_vlan_get_master(), netdev_alloc_pcpu_stats(),
+br_fdb_add_local() and rhashtable_lookup_insert_fast(). They all end up
+here:
 
-In dual-IMP mode, port 8 gets BPDUs, the IGMP/MLD copies, and, because of
-EAP_MODE_SIMPLIFIED, most ingress traffic of standalone user ports. The
-only gate above is the chip ID and port 8 being absent from the device
-tree. Nothing checks that port 8 is actually unwired.
+out_filt:
+	if (p) {
+		__vlan_vid_del(dev, br, v);
 
-Suppose a board wires port 8 to a second host MAC or another device but
-leaves it out of the device tree. Would that peer now receive copies of
-host-bound traffic from the user ports? Before this patch it received
-nothing.
+That path goes through br_switchdev_port_vlan_del() into
+gswip_port_vlan_del().
 
-The commit message says this "relies on nothing being wired to port 8
-when the device tree leaves it out" and that no documented register
-reports the straps. If that assumption is wrong, the setup fails open,
-not closed.
+For example, lan1 has PVID 1 and "bridge vlan add dev lan1 vid 10 pvid"
+runs:
 
-The in-tree BCM53125 device trees (lamobo-r1, linksys-panamera) use port 8
-as the CPU port, so they are not affected. It is not known whether any
-board wires port 8 but leaves it out of the device tree.
+  gswip_port_vlan_add()
+    priv->port_pvid[port] = 10
+  __vlan_add() fails later, goes to out_filt
+  __vlan_vid_del()->...->gswip_port_vlan_del()
+    priv->port_pvid[port] == 10, so it is set to 0
+    gswip_vlan_remove()->gswip_port_commit_pvid()
+      vlan_aware && !pvid -> idx = 0, VINR_TAGGED
 
-> +
-> +	/* Select the destination before enabling the sources */
-> +	ret = b53_write16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL,
-> +			  MIRROR_EN | B53_CPU_PORT_25);
-> +	if (ret)
-> +		return ret;
+The bridge never committed the new flags, so it still reports PVID 1 on
+lan1. The switch, though, now drops all untagged ingress on that port
+until the PVID is set again.
 
-[Severity: Low]
-What happens to port 8 if this write fails, or any of the later writes to
-B53_IG_MIR_MAC, B53_IG_MIR_CTL or B53_EG_MIR_CTL?
+The previous code read the PVID from the bridge at commit time, so it
+did not have this desync. mv88e6xxx uses a similar track-on-add and
+invalidate-on-del model. Even so, would it make sense to restore the
+previous PVID here instead of clearing it to 0?
 
-By that point, the PORT_CTRL write has cleared the PORT_CTRL_TX_DISABLE
-that b53_disable_port() had just set, and the link override is on.
-Nothing on these error paths restores TX_DISABLE, clears PORT_OVERRIDE_EN
-or clears MIRROR_EN. Port 8 is left transmitting with its link forced up,
-while dev->cpu_mirror is false.
-
-On unbind, b53_teardown() only does:
-
-static void b53_teardown(struct dsa_switch *ds)
-{
-	dsa_devlink_resources_unregister(ds);
-}
-
-so the forced link, port 8 Tx and the mirror stay active afterwards, and
-dev->cpu_mirror stays true.
-
-There is also an ordering question in b53_setup():
-
-	for (port = 0; port < dev->num_ports; port++) {
-		if (dsa_is_cpu_port(ds, port))
-			b53_enable_cpu_port(dev, port);
-		else
-			b53_disable_port(ds, port);
-	}
-
-	ret = b53_setup_cpu_mirror(ds);
-
-b53_disable_port(ds, 8) reads dev->cpu_mirror before
-b53_setup_cpu_mirror() resets it. Setup can run again on the same
-b53_device. In a multi-switch tree, for example, removing another member
-calls dsa_tree_teardown(), and the tree is set up again when that member
-re-registers. Is the port 8 disable skipped in that case because of the
-flag left over from the previous setup?
-
-Would it make sense to clear dev->cpu_mirror before the port loop, undo
-the port 8 and mirror settings on these error paths, and undo them in
-b53_teardown() as well?
-
-[ ... ]
+>  	return gswip_vlan_remove(priv, bridge, port, vlan->vid);
+>  }
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216-b53-bpdu-mirror-v5-1-16f673c331fa%40telaak.dev
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215072830.974227-1-quan.nn24022000%40gmail.com
