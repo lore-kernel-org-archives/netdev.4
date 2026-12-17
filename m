@@ -1,96 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.38
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797539788;
-	b=39icPLu7k1FmBtGC3KlUAQCSwLNJineBJzAKMlGLJIe8qbDS/Q6q3T7yVXBFlM1qNbaa
-	 45IqBldZiJ8eNv1e+6eUc9fDPNvD96Ks3hFA8Cp72RFrnbX5sTeNUFeTLmgjjVGAg/Gxm
-	 ATemR0hCutvIcVWjpTAYa99TyI7GdxNlBFVj40N9pN9CnayISVzn2vRTkTmp3gGW1fIbK
-	 NNSKf7FHbv6q9jddzH2oup9QFmopsYbtksPWsqiJT9F4BG+FypYunb4NzlgNZK8T45sNO
-	 otRXnnSI6bicnOlxZW+Jd+yAT/hIRtFhYzHI4YE05KnpWhsvfzjMglAsRsS3kOI5rhQ==
+	t=1797540227;
+	b=WbH2U9t5jyrp3Tvbik4GIFPVTZZNk41aPt5MTZ3yzc4SDRgkSVo5w79KEsE1SPDlYgz4
+	 63AcJ2ngbXAfrInq7EFN2AzzwMmNKQlVqaAV/EVf3RZ9EM87uj9cwvXSbTCJEmLppo3/5
+	 Ubg7ZaG/RiIyLM0iIElUobKl3GOyx3NocwMqF14ejHwL5ezXAjh8PiEBeumO5sTW8y5fd
+	 BRh5gj60jB0sL0nIBlPfITmrOukLGmHlup7lKHUFHbfqbatFQp9Wr/v6TxwjaxQgG0oW9
+	 8jjUhlzTQwzRSjGh2QxRh/oz68xlzcW98FF7AfY9FwJC3vmEoYqcTeedDDq8aQKAisw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797539788;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=O69Jt1vRI00tZ9XlHbAlPc+cGN+xA1qGro2V64sncWk=;
-	b=x+/xcswnryy/EE8lw6VkpBK+sXPfzc4G0oaxYxpRqWsoCMOF849nXpLoL2f/du+t9EPS
-	 RXafuLiKRIAzzj9XqyrINymDatu7xZpIN+QoI8Q5GCD0s10y+e1h59733t2c3lcVWqmN9
-	 46lT4SdMQCO+tPWjy59Ng7W/6qG06rWn9R98MmVhJk2QC9Ty2jCyblRN56eEIqHPIJW8T
-	 olBZCsqQo+mWPCxjHwLJTIfsVPE7f/i7ydFxAhe85/6GA13gF4S4clk5fevyOCFfJCzTv
-	 iTFhe5jLobyVgXiIQgPC+pSBTB9sFmfKjts1YakZ2FFaZYfuid8n0JzpMwnGRvP5ghg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540227;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Content-Type;
+	bh=gt6TUduhZia9BQdMor42JP0EcwvvrOS94l0V6zZzC1o=;
+	b=UUz0e+eSpTtYHhLgfRF8eC8UJeBX11jiN0fZ6fGL4r+nL+WQUhR86xKCBTBnnovIOw57
+	 HSHaktsBGbv3oQxCyIr7gK5cPqy3NIXriVZ3tK1ML4RBssdlyOSdMmpUsFo3dQOdBImfX
+	 xkPGNWwn1QdcCaU/cqbn1ww9U6lLTYkClt75jZT1TVUYv820bqqayAZVN3e7zJYpu/L3y
+	 WhdvWjsu2FnBXB+IDW4rnquKAfHBuAxLPTuMn9LTFtBCkE9tB7Bz+3Mvcibf3L5Fcxy37
+	 8IgKIC9oZxSMvGCWScT6BwWXU9+pHbE65ROu0s7PfsyTQ6F2pjCEJkmgmWLcxxYEgew==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="Tj/9jPoT";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.38
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011038.outbound.protection.outlook.com [52.101.57.38])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M1mAajw+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C77E606A331;
-	Thu, 17 Dec 2026 20:36:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C77E606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 228F9606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 20:43:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 228F9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Tj/9jPoT
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IKktyONgg1a2mnz5QoNgXyEMNGJTl3h+Ao8MYkanQ8LuWq/0W+64R0KY33oT06NzZL5W3CinO1EemoZPSXknFyEhjD0f/PhT+2oSnXMYvK6CBYRxaRXajFQJRya/9bS+uM8MGW7Yd7FbTUvOad36+FJI+iYjTAO68RTR11A1LrGj1SX9YrL5jgNVxT1B/yFAmJo4vO2oCIJg9Jff1ulO/bc6PF6ItfgfTzss1kG2h0Jzgl+lgO1gKh3H0WekwHL/obr7ZAiVoN+cnc2ZWoUHps78L069dtW2/IEDyh8ud7r+Oltb8vT2XXssoLLNOBpPdKp3/OQ3MHeNOqLfPo5hIw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=O69Jt1vRI00tZ9XlHbAlPc+cGN+xA1qGro2V64sncWk=;
- b=EeUry5vIi06gEHPtAPM3QR1Ikpjy4Nz9k0cN4705b9SQp2CV82RGDPGip3opszbUkKT/1lk+lJjBlz80jFT3FpAs31dWU4buXAWMEgYergifWyl+xcgmkgfcjMzaMQC98j7GxKLNLCzCIebgMpVpQHZoKwQ5VthAOdslNZQD2kMWytXPNo5VKbA/OdTYUop0SEJRKv3pdXOnpbubnUMCca+OqQa9cEomiOruFP0mU+RnxE7Kgd9gS9B4lmCgJgKmMqK7M5ayRZuUk4FK3NbzZ6q0Kdtk3LpKwRteF5Qj8+N2WTao+0/oyCvqlZHtVy0HiHvDYlh0yzq2wkmCFwBvUg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=wunner.de smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=O69Jt1vRI00tZ9XlHbAlPc+cGN+xA1qGro2V64sncWk=;
- b=Tj/9jPoTeRXK7s01zhOpQLPo0FAjDkwVmJZs3420eMuBKs7PipHCoUhk3Kuvj5yX85AYVJ1+LjgUOPFG6dKFjq2vQDf9EdgMfhBKa3QC7ut1EvDw9SXetk3im11agvUvkdOaSpZR2/RWruaDPifdr5ZEAY5BDZ0m3X6p0MllQ18=
-Received: from MW4PR04CA0232.namprd04.prod.outlook.com (2603:10b6:303:87::27)
- by DM6PR12MB4089.namprd12.prod.outlook.com (2603:10b6:5:213::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 20:36:23 +0000
-Received: from CO1PEPF00018861.namprd02.prod.outlook.com
- (2603:10b6:303:87:cafe::7a) by MW4PR04CA0232.outlook.office365.com
- (2603:10b6:303:87::27) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 20:36:22 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- CO1PEPF00018861.mail.protection.outlook.com (10.167.249.250) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 20:36:22 +0000
-Received: from BELBCREELEY01.amd.com (10.180.168.240) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
- 2026 14:36:20 -0600
-From: Brett Creeley <brett.creeley@amd.com>
-Date: Thu, 17 Dec 2026 12:35:54 -0800
-Subject: [PATCH v2 3/3] PCI: Extend link-up delay for AMD Pensando Vulcano
- upstream port
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M1mAajw+
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6c930481f2cso1739822a12.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 12:43:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797540225; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kLnVM7vkOoKJgsggMSmFseS5HcMjNtK4J21sFPqhyQSIPxsBH6y11pLj9C16F90+7G
+         EzmlbDrnRcej/VG9zwmjUvTyh8jCD65oPycP6yYN7OdE3Y4afXBZR9yf73FuIpRFjcsf
+         0YHR//XwC6CaSr/MftrVL/KnBdJLbRKBDz1jIfeEeLBuLj7GlBm48eIlRVBd7MNtzv6E
+         z2iDIFiHonYT/U8b3mauz65tss4voGFCbmsKO7nxqTQEHLp4maTK6waULPP28SBrnG9g
+         3oYa/2/k/aJOVYUiO4+tCswpQyEo//eleatjzJ8wtpSGgZqWYGQgvVH21PtiZkyzBimP
+         nSSg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
+         :dkim-signature;
+        bh=gt6TUduhZia9BQdMor42JP0EcwvvrOS94l0V6zZzC1o=;
+        fh=rz1PVNKQzjWMMxI3TjITg7g4WSWB52SGPYuQLVXOiVw=;
+        b=sjc9OKyvfjae8C51+FRFDimPWYjqj7fhkWvNhoLYGr+YfpLA3IK1JgejRESvo7RyF0
+         fSyiIKxHkFVk+wi1EFwT7v0L/wspUxNzR9E850G1DNq3VAkyw1997BC7d5FuDN9aVGh/
+         BHf46WqmyMtRonLnQrCRFZ+50rYThoc2qNbmhGf4kZIgehksjb939MhbP4lPjGFvFn4K
+         v6Xzi/BBZudCyIjf8dP2LI7GUCV5o/hhR2F3mD8Mbhw5S45r+76ay9P7yNWi+1d0Mlp9
+         41c1g9qugtKL3FoF/wQbOZj1UWGgZ+6E7t0T6tKqrJiUfYX2i5YfBFcMJ5geP/35aJnY
+         fAtw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797540225; x=1798145025; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gt6TUduhZia9BQdMor42JP0EcwvvrOS94l0V6zZzC1o=;
+        b=M1mAajw+QiVvt7poJ3jhdP4w8bxySSBuyjulf2ax2UiG7nd64StZ/B7msaJ1GduE/c
+         lJPNjBx159wLu6dFeLnn0j/s7lfGV4jPvVBp3WeFRNmuw6MQLcjzqWRXSX8vQOLu4qyU
+         Ea0QX/eIS9G+GcBSNMSkAztFDI1ABaUleieSgLqLh6UhM8fSr2Pcm2JCcvpVsybHxTGS
+         gotWViK86VC48u7jD47H7DiMBQ8r96975H3CpHcTJg6KlCVuQdcjm/bznhXzDk1uR3av
+         YUJywh94lEgj1Go6qzBfxvBzgVMC+MwIMPJq3Xl3tfJobhcgpyt0QRCsW2sFXS7+2jZ3
+         vIZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797540225; x=1798145025;
+        h=content-type:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=gt6TUduhZia9BQdMor42JP0EcwvvrOS94l0V6zZzC1o=;
+        b=xRRh03AIc98ZvafRdYJFQe/7Q4c9RDGdJ6AQGE+hkKq69UHiN/5EqG8G68rcDlvddR
+         8WyUYux8Z6ZlrBfVxLahfwfaaOb5tJzf8vO/HG/3SnCRn/Mt3y4oVfTK6FCoAP5U36MI
+         AcViKgMkZiY47UoaJr4bjgQi3EtYLbb0SzjvNePUzejQR9OWtG300lyEJlzUGoAPjc2N
+         xqEHNK6YBUB+mj39DDy3bxidBrLTAdLfSIPt9AAUPjD5+7WfCHQmBdiRvMbCMHTSesRC
+         TaiR9lHH2hC3dgY6YLxhfn7kutQ4eMylVixU+A2e1mJp1GecBEgbx0yjrWZ1jv76QvEw
+         JPDA==
+X-Forwarded-Encrypted: i=1; AL+hErEFgTkIc6MR4AuXD76DGHmyueDGX1PxxBF6fPH5glI84PkelAoSIzGJ0/ptCmtENZzGGGPJbL0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGMOGHZ5SM/ir6l78tvx0Ywa7ovO5n7PqdY1Ni+40AqU7nbc7SN
+	dU1m34lsOmc4qCrP3eEVIDtPmUPQpwNWrlEOp1zJOmrjw1g+ltytXb3QZb+xHTiO5mjTizE69M1
+	Pwd9pNYw0Gjf7hyoiNLtoLAST8lTEhomj8VoeNMnNSuCD
+X-Gm-Gg: AZFdTZfkmkUrISiNHaxH4CztD6LFxyCIpeDzEadhUtGMVD+KmdAIIs/K3G8enyvExlH
+	FuntC3DPxHUzZQgBIF/fw5vHsc1d7eBb+uh/9CsW6ahMJANqJMaXegkByxzBmyd1LOvAGCS9T6c
+	68rvPKhqAeC8HzlrI6N6bPe8XUsPpEiGgj4Cw8hpK+pdhqK1CRgcA00gE0R6f9HYRZYe+UdS7Mg
+	x7BcVaaGU0adntFBha5SdRUOc4DCXWo8fHzSCfRKqALlCZSuyvgFtlnuPxWyyPV4yQJ3HB1nOP1
+	VrGSbrPO7Xx3+ycAKDhC5djKBZtKsQG8+vjZpIIKOaBf4FbCiHuTxowDMMidkPiLYWwRnIZbanI
+	Qd1fYYZKQe7cHS0Ls0EBs5LYocChMbLL0GkthZqaxQHHK/EUeGdyMUAFPAs01gN7eMwzwb07UT0
+	DUiYyioSv3OHwzcRk=
+X-Received: by 2002:a05:6402:4416:b0:6b1:ef16:1855 with SMTP id
+ 4fb4d7f45d1cf-6cb345d6971mr1831259a12.18.1797540225291; Thu, 17 Dec 2026
+ 12:43:45 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 17 Dec 2026 12:43:44 -0800
+In-Reply-To: <179753965868.3303.2660577048787623124@kernel.org>
+References: <20261217202748.8783-1-devnakx@gmail.com> <179753965868.3303.2660577048787623124@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,99 +108,64 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261217-b4-pci-link-up-timeout-v2-3-4a120cfcc83f@amd.com>
-References: <20261217-b4-pci-link-up-timeout-v2-0-4a120cfcc83f@amd.com>
-In-Reply-To: <20261217-b4-pci-link-up-timeout-v2-0-4a120cfcc83f@amd.com>
-To: Bjorn Helgaas <bhelgaas@google.com>, Brett Creeley
-	<brett.creeley@amd.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
- Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Jason Gunthorpe
-	<jgg@ziepe.ca>, Yishai Hadas <yishaih@nvidia.com>, Shameer Kolothum
-	<skolothumtho@nvidia.com>, Kevin Tian <kevin.tian@intel.com>, Alex Williamson
-	<alex@shazbot.org>
-CC: <linux-pci@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Lukas Wunner
-	<lukas@wunner.de>, =?utf-8?q?Ilpo_J=C3=A4rvinen?=
-	<ilpo.jarvinen@linux.intel.com>, Eric Joyner <eric.joyner@amd.com>, "Nikhil
- P. Rao" <nikhil.rao@amd.com>, <netdev@vger.kernel.org>, <kvm@vger.kernel.org>
-X-Mailer: b4 0.15.2
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
- (10.181.42.218)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PEPF00018861:EE_|DM6PR12MB4089:EE_
-X-MS-Office365-Filtering-Correlation-Id: 66312e36-206f-48a3-6487-08df5c7d69e2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|376014|7416014|36860700016|82310400026|1800799024|56012099006|11063799006|261009223027099003|6133799003|921020|18002099003|22082099003|261026121527099003|261021121427099003|261026140227099003|261028144727099003|261021135927099003|261102123227099003|261022105027099003|10067099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info:
-	ywHV/Ff48DOsnmpPpEAfumApn/pEqnqJON5UNtUk49F9+Wv0D4zHoxN6XE3BPESx5zPdI/E2+arjNMMi2Bu1TGr1VevEBVcAjfyTfzl5/ZfEgqzYgw0gp8EcSv6OPgGY7255uwYGnqbxADdowO91lGGWuntKCzAS4y3levWAG5TmFlBsiLZuAhV66vj2Oa1YwXoOaFdLZrz2tqtG7ZyV+Oc4dm/TbrQGL7s78khK4gC7nv9X8pvQTYmeNew4qxmBipE1wyNvNwuowXMKhuYs3MM5SBqcxw2V8RDm2tFp208V6XNIRyg5LDx7cl5Q09vDHAFo/1eJc58uz6QWimbV6kiOBIQAFvnrPBpT3aSmo0+zFzhT27VMQIB5K0UMQBfOin+Lor1QY8VU8m6IOpFCMSiTw6T0RWP4/4o13rEZgo6kCryDTIjxkqy4oWlJYLBnR4GHbbApDygORo1i3Lb3URd9dt++FJ4AeN+Ghz9KM1m35u+bxg1DFmgdfCnwRXsvVCA9xY5bHJWtUxW2aSP/PSH4ZoEFXDkueBIhJy5EUDrVbVMQsFBuM+E3psd8Hw8Rq+IZdP1PJLqf2S/9mV1uiKPQ9S6WEjbegWI0oHpj5FMUxBA62jqExiV2XKk29gSguekkI8txeyDSKJLo2URjlKZtEB4EreXTrvUHqDqeZCj43P612GC4WiYSqApi9oLJZH9EzNW4H6xVtJw0UW00R/rTaRULuvDprhZi8t7ykBc5+wD3R6Udomf2vFy3/o1z
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(376014)(7416014)(36860700016)(82310400026)(1800799024)(56012099006)(11063799006)(261009223027099003)(6133799003)(921020)(18002099003)(22082099003)(261026121527099003)(261021121427099003)(261026140227099003)(261028144727099003)(261021135927099003)(261102123227099003)(261022105027099003)(10067099003)(261021123027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	J2AB8pG10zvtjADC80ogzoWdxxu8v+ZR/ZcESXf621vEOni2IxK9eMmJnSCfvPS6SLHk9vc1BJjnSXC83WUM4bIhrXWANigBvfBkVlJIAnsuUcvV/QKUb256afEKJ4jTfvZunaKeNXsnCaoJIIRmd3criikeX20WoqFUjPVhENPKTYoqwD4t8fAx18eNBtknJLCFrDbgEeM1LL44ilrx5PMkFGqPfiLf/5VDcqJ0SMvLoU/XBcVmwpYA+2xWoWjoIeylIuheHhtBOJYUQPzV/PosevcckjN8waeQbqQiquAc2aEj1gL6/OCVZwHWOUQcHb+H30bx6SEjgbuTiwLtjwlwDow3GbjCrd/A/L3Y4lIP3nM394kAtmPLZwnTSdN0mp7CR3lRXSrhPQlDUuJUatxLzU+2T+lRSRRLl8K7UJE44LAKagY0IQeu275W0tSh
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 20:36:22.5689
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 66312e36-206f-48a3-6487-08df5c7d69e2
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CO1PEPF00018861.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4089
+From: Beyonme Devnak <devnakx@gmail.com>
+Date: Thu, 17 Dec 2026 12:43:44 -0800
+X-Gm-Features: Aa3M54rao0pxU7vZ5N9hxb8xR4F2Hgb4iac9V8RCw0OjVaTV-FR9JlMs5b5w6fc
+Message-ID: <CAAkBwc0p8TxQL48yZrDKBSc9XnTRPqkyBV9Bo60ZyLHqnpGa8Q@mail.gmail.com>
+Subject: Re: [PATCH net] net/sched: sch_cake: initialize cobalt rec_inv_sqrt
+ in cobalt_vars_init()
+To: netdev-bot+sinfo@kernel.org, Beyonme Devnak <devnakx@gmail.com>, 
+	=?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?= <toke@toke.dk>, 
+	Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
+	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-AMD Pensando cards present a PCIe switch upstream port directly below
-the host Downstream Port, with the card's endpoints behind it.
+Hi,
 
-When the SoC of an AMD Pensando Vulcano 800 AI NIC is reset, for
-example when the card's management controller power-cycles it after a
-fatal error, the link stays down for up to ~12 seconds.  The Root Port
-sees a Surprise Down and DPC contains the port, but after releasing DPC
-the kernel waits only 1 s for the link to return, so recovery fails and
-the card is disconnected even though it would have come back.
+Thanks for the reminder. Here are the details on how this issue was
+discovered and verified at runtime:
 
-Allow 20 seconds for the link to the Vulcano upstream port to come up,
-by setting link_up_delay on the Downstream Port above it.
+1. How it was discovered:
+Hit in a real home router setup running OpenWrt (Linux 6.12.122 x86_64)
+while troubleshooting poor single-stream TCP upload throughput from LAN
+clients to a remote VPS (~166 ms RTT) through an egress CAKE shaper.
+After reproducing the drop via simultaneous LAN/WAN packet captures and
+tc -s qdisc counters, I traced the behavior in net/sched/sch_cake.c
+with AI-assisted code inspection and identified the missing
+rec_inv_sqrt initialization in cobalt_vars_init().
 
-Reviewed-by: Eric Joyner <eric.joyner@amd.com>
-Reviewed-by: Nikhil P. Rao <nikhil.rao@amd.com>
-Signed-off-by: Brett Creeley <brett.creeley@amd.com>
----
- drivers/pci/quirks.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+2. Runtime reproduction and verification:
+The issue was triggered and reproduced reliably at runtime (not
+theoretical).
 
-diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 2fae23f65691..138211d6c85d 100644
---- a/drivers/pci/quirks.c
-+++ b/drivers/pci/quirks.c
-@@ -6626,6 +6626,21 @@ static void pci_fixup_d3cold_delay_1sec(struct pci_dev *pdev)
- }
- DECLARE_PCI_FIXUP_FINAL(0x5555, 0x0004, pci_fixup_d3cold_delay_1sec);
- 
-+/*
-+ * The link to an AMD Pensando Vulcano 800 AI NIC can stay down for up to
-+ * ~12 seconds after the card's SoC is reset.  The wait for it happens on the
-+ * Downstream Port above the card, so set the delay there.
-+ */
-+static void pci_fixup_pensando_link_up_delay(struct pci_dev *pdev)
-+{
-+	struct pci_dev *bridge = pci_upstream_bridge(pdev);
-+
-+	if (bridge)
-+		bridge->link_up_delay = 20000;
-+}
-+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_PENSANDO, 0x1478,
-+			pci_fixup_pensando_link_up_delay);
-+
- #ifdef CONFIG_PCIEAER
- static void pci_mask_replay_timer_timeout(struct pci_dev *pdev)
- {
+Setup:
+- Router: OpenWrt (Linux 6.12.122 x86_64), 2.5 Gbps LAN -> PPPoE WAN
+- Egress qdisc on pppoe-wan:
+  cake bandwidth 65Mbit diffserv4 dual-srchost nat nowash ack-filter
+  split-gso rtt 100ms noatm overhead 44 (non-ECN)
+- Clients: Windows 11 and WSL2 (Linux 6.6) running single-stream TCP
+  CUBIC iperf3 to a ~166 ms RTT remote host.
 
--- 
-2.43.0
+Observed symptoms before the fix:
+- On freshly initialized CAKE flow buckets (e.g. after SQM restart), a
+  LAN-to-WAN slow-start burst pushed queue sojourn past the 5 ms target
+  (5.01 ms measured between eth0 and pppoe-wan captures), and the very
+  next packet (0.18 ms later) was immediately dropped by CAKE without
+  waiting for the 100 ms interval (drops incremented by +1 in
+  tc -s qdisc). Increasing rtt to 150 ms still dropped on the first
+  burst because cobalt_control(now, interval, 0) evaluated to now.
+- That single premature drop cut CUBIC cwnd to ~131 KB in second 1,
+  holding 15s single-stream throughput down to ~8.4-9.6 Mbps (whereas
+  local router-originated CUBIC had 0 drops and reached ~59 Mbps).
 
+After applying this patch (sch_cake.ko rebuilt and hot-swapped on
+Linux 6.12.122, default rtt 100ms):
+- No premature drop in second 1 (Retr = 0 during initial slow start).
+- 15s single-stream CUBIC upload improved from 8.39 Mbps to 38.2 Mbps
+  on WSL2 (Linux 6.6, total Retr = 5, av_delay 527 us) and from
+  9.58 Mbps to 36.4 Mbps on Windows 11 (av_delay 400 us).
+
+Best regards,
+Beyonme Devnak
