@@ -1,72 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.83.148.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797511943;
-	b=TwY0ogk3HQUMYx5eTZv88Ss7vv6zTePJrKzfrguVL/zg4Cl2/h+DBAUVjwd0JLnSTtRz
-	 Af8dt5rGr7X8G0vAgaItp8Jha4HIZq+7H6K+2FrMhrnQ19hfoEL+DQTLEby+bt3yX25rg
-	 XDJmpuSgz7wsLQsSfXroGrLvjyrzQBzQPXYtRhqpTvnmWbY1zAsnqLODB9SQ7n8Cu+CIf
-	 1vuQTJn8daymmjrfvU9mrk6iTgC1mfynDDlI80QccBWFp/XiqUY7wPF7t5IOFaEb/vsD9
-	 iKS93m4InUD1/ZgCvwfeUaRcF2fz6+UiuWEmb7RyCDs/MTz+3vjEeqKOI1xKRxZtwaA==
+	t=1797512236;
+	b=df13H0dMBOsVe7e2Qtk3gfheqNoTC3zJVAYtwTPI9Sn+Yx3uxi8RPxOy5JjDG2BpTVC2
+	 sy+EYAJwDRusOrnCL15oGsbOHs+H4zTmYh0NU5Jxl/Z7/Naycg1tmbBMXEi9fmZJOsBle
+	 ePDAOtP64zxNUA9HRG/LoBnqhnqtkeZRy3zfT6AQaiOt1hQvpnyHnkkzfj3Wrfcr/J57S
+	 k6cocHZlGzR6KAWkqZ3mH3JbtFB6Y58QqcBLTd/s8/Zf/57q5W8z20gNaayPJw5t8ZSS8
+	 oJBxo/yXpAvmkX4OUBintxtWP1Ijo6bgB+EiRT2kupbX/jsqDDaaJLTnqZK2jbf60ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511943;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
-	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=kUBxOFgcRuAiqpv4CpQyDI1W8xVJ+K/S2W+xbsY687M=;
-	b=ICmuqm4TQKZZaY9SVeJ4r7avyWaR3Camq1oolTQu62O6Vg4uNOvD2wRyGgw5Js1Fncbx
-	 P1RFYT7/whWExSMALG7NWzUgtBQko2EOKhL/QPEH2IIwenhgr6YIu7AETNHlX+uxNkWQ3
-	 MJ6N5CQVvSs/MP6k/6VclRhIjUsQ+w0cyA+r7dqqKnMhx1ekY7a97vqaMMl6NR5zF60dw
-	 SP/9drs711pJIXbpaXSJIi1djKa4NPga8nDBBUcQBJtQ+iPGywSMHJpHJFp3Hbr2j87pL
-	 GTHurwmnlcJSUM/iq7w7i4JrrpQ36EXZ6WJdYMSJ/az4ux540CyF7cl1E+86iK7E2dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512236;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=8STrJtllUEWaGWqPp3/dcRlWIURgQjVHB+rTY8fix7M=;
+	b=RmvhZgZokR6Rn4JU1nEhbBWZZybj7fKyZ7l78A3Sp4K9ZxClnUqRKj5OYUjgClaONXtt
+	 RAiLP5SsMHLeGYuULXOrEO/0HPxD2wdlW++wff30UlafI5hPw1WIkwTL+2vhha7X+9fmJ
+	 5UVag+5cQQiSNCP5kdfB5Z/+cX06lqaGG+Y2I63ABDYwp4rcK/bs2qBrzWKUjJA7y5rwt
+	 EcxGr6MkHGIOHtv3FzFknweaZlgURGnqBg9c2TexlBmOkbebCjs1vj6Xqd9w6TU04B64+
+	 1B6885r4TKjqCFrUodBDqbD7rZ3FkPINZusvqNRMqUccgwjHSpatZaoiydgMSYyfR8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=birger-koblitz.de;
-	spf=pass smtp.mailfrom=birger-koblitz.de;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=pZGjOXL0;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Fm37Z3nd;
-	arc=none smtp.remote-ip=23.88.97.239
-Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Xtk6Gc65;
+	arc=none smtp.remote-ip=35.83.148.184
+Received: from pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.83.148.184])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10B3A606A31D;
-	Thu, 17 Dec 2026 12:52:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10B3A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6610A606A31D;
+	Thu, 17 Dec 2026 12:57:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6610A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=pZGjOXL0;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Fm37Z3nd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1797511933;
-	bh=iANoawxQfAVoY4LhzFCwcVDWQFXqURpfoqzdj3ItjMY=;
-	h=From:Subject:Date:To:Cc:From;
-	b=pZGjOXL0bWULWIOm+5DXW8awxS+GPsZc1iSYSN5vXYV1vhJdi2SXPyuzo/WVtLxvF
-	 lKT23CQACA62OEokJuT4dxjPQP389rJf8MCRNNOMpxUbgzDSY2cNFfGeqb6gAknqiq
-	 wGE//1JO5ExWbpIde1l5c2W8C7dNgUhy7Ka94A30RQeJPDWNmimpNa1MqjDSqdrJRt
-	 /umQDUKovljyXtbHv7x1FcKmmu4GlIIZdgCUIBzk2Sg3uTmz1zdhKYS3bS3fK4r3sV
-	 zhCzoKxk6W4xSSEx75NsrDrn8d9VkRTadzxH1U05fEGYJdAJAmj2ESNwgu5Gu3Ss6l
-	 ABgzEz6BxiwcQ==
-Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
-	id D5DDF4A1DF; Thu, 17 Dec 2026 12:52:13 +0000 (UTC)
-X-Spam-Level: 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1797511931;
-	bh=iANoawxQfAVoY4LhzFCwcVDWQFXqURpfoqzdj3ItjMY=;
-	h=From:Subject:Date:To:Cc:From;
-	b=Fm37Z3ndGiUn8KPL8dc+rXulLvvm19Wt4O51Szf++wugdh+DSjr3dnDzffA0mPX5z
-	 714WMDTxfU+sqUlT0zNmiNiIQZCId+iu5lGim1r5YAneGjztTg1/jp7H5lJvWQJHa0
-	 mGahIgg7+cK5PpjDxyM1bK2ErJ9VwUB4KBrUrEdMinKonCNoCDwsrqTgC9DdntxwyP
-	 rbUusVHaf9aT07guC46a2DRTgmmZEy1yhaP3fpaiBSyeB0s/LvtBOX4YX4/Kaec3MY
-	 nKpdysApQJzKnVzCwkahFvTFhtQS2tTupPqRn4Hf2jSZbpX3OXYzM24E1WBZb9YGSY
-	 mIXifbrsRTGrQ==
-Received: from AMDDesktop.lan (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
-	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id C26534A1D0;
-	Thu, 17 Dec 2026 12:52:10 +0000 (UTC)
-From: Birger Koblitz <mail@birger-koblitz.de>
-Subject: [PATCH net-next v8 0/2] net: usb: ax88179: Support NETIF_F_RXFCS
- and NETIF_F_RXALL on AX88179A
-Date: Thu, 17 Dec 2026 13:51:55 +0100
-Message-Id: <20261217-fcs-v8-0-ff94e9fd3421@birger-koblitz.de>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Xtk6Gc65
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797512236; x=1829048236;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=8STrJtllUEWaGWqPp3/dcRlWIURgQjVHB+rTY8fix7M=;
+  b=Xtk6Gc65kaYyHxrUGsoc1yO2g5ZFXbcP4uegPmJerlkTtYR1c874yCgO
+   w3vsycBktlYYlqX3y+Y+BDT6id4qTb8zRn9NHEU44Pvvl2et42sHcTt1x
+   1IXcbKLpJdz2dKHwIQwWW6qoyjgu5xnqHMncId6XN1lFgaEJHeguoMNF5
+   x2E5dGc64stgeYU+i57A+4yqcGjY7qCXbG8xEvx8hHwWirQpI6bPEMih3
+   cvx/TnG27jenCHpazBiR5p09OWTD5xKk8736YJkXOChh+GWBICkfCKsgl
+   vUdk1WTlpIxIxHtHikZneZJKGBfdWGpPrsQue8HfzMPrz698cPXBuYcQG
+   Q==;
+X-CSE-ConnectionGUID: faC9uOn2SVSo2DfbBpGP8Q==
+X-CSE-MsgGUID: Cjn1yY8USuWUiXZJyn+agg==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="37066850"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 12:57:14 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:6829]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.10.47:2525] with esmtp (Farcaster)
+ id dfe94678-342f-4ebc-be1d-f962f5a70674; Thu, 17 Dec 2026 12:57:13 +0000 (UTC)
+X-Farcaster-Flow-ID: dfe94678-342f-4ebc-be1d-f962f5a70674
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 12:57:13 +0000
+Received: from dev-dsk-evostrov-1a-14f749d5.eu-west-1.amazon.com
+ (10.253.90.84) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Thu, 17 Dec 2026
+ 12:57:11 +0000
+From: Evgeny Ostrovsky <evostrov@amazon.com>
+To: Guo Zihao <guozh23@xiaopeng.com>, Arthur Kiyanovski <akiyano@amazon.com>,
+	David Arinzon <darinzon@amazon.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+CC: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>, <ena-linux-upstream-maintainers@amazon.com>
+Subject: Re: [PATCH net] net: ena: reject RX buffer lengths that do not fit the RX buffer
+Date: Thu, 17 Dec 2026 12:56:55 +0000
+Message-ID: <20261217125656.23779-1-evostrov@amazon.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261217072119.2322363-1-guozh23@xiaopeng.com>
+References: <20261217072119.2322363-1-guozh23@xiaopeng.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,110 +88,59 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAOvaI2sC/3XRy27DIBAF0F+JWJeK4THgrvofVRc8hgS1siNsW
- Wkj/3upHale1MthOPdKcGcj1UIjezndWaW5jGXo2+CeTixefH8mXlKbmRQSASTyHEfuc4xBe4s
- pAWs3r5Vyua0pb6ynifd0m9h721zKOA31a42fYd0/kuyaNAMXXERNiQSYkM1rKPVMlX8M4bNM3
- 8+J1pxZ7m23WdlsRpEwgDAeDq36s1LAZlWzGJUxHdgAlo6s3lu9Wd2sktaq0A6jgyNr9nZ7udk
- 0G5x21nl0Ossji3vrNou/vVYJqbIEhYe9dmfh0Wub9eg1Kdu1b/T/2WVZfgAI3PK7EAIAAA==
-X-Change-ID: 20261126-fcs-afccb4a76dd1
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
- Benjamin Larsson <benjamin.larsson@genexis.eu>, 
- Birger Koblitz <mail@birger-koblitz.de>
-X-Mailer: b4 0.14.2
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-The AX88179A-Chip family supports reception of the FCS
-at the host. This is configured by enabling the AX_RX_CTL_DROPCRCERR
-flag in the USB-adapters RX-controls. For AX88279-based adapters,
-the flag has already been always set in order to receive
-complete frames, however, the FCS is not necessarily usable, as it
-is only part of the transferred up-to 8-byte padding area, and for
-some frame-lengths only 2 of the 4 bytes of the FCS are transferred
-to the host.
-    
-Note, that the AX_RX_CTL_DROPCRCERR flag has no influence on dropping
-of corrupt frames already by the USB adapter, even corrupt frames
-are always transferred to the host.
+Hi Guo,
 
-Add Add NETIF_F_RXFCS and NETIF_F_RXALL features for
-the AX88179A and take a trailing FCS into account for MTU
-verification when checking packet length in rx_fixup().
+Thanks for the patch.
 
-Also add code rx_fixup() in order to Count dropped packets and those
-with incorrect checksum.
-    
+The length the device reports in the RX completion descriptor is indeed
+not validated today. Only req_id is checked, in ena_com_rx_pkt().
 
-Suggested-by: Benjamin Larsson <benjamin.larsson@genexis.eu>
-Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
----
-Changes in v8:
-- Use mutext private to driver instead of RTNL for the synchronization
-  of USB writes to AX_RX_CTL and AX_MCAST_FLTSIZE to prevent deadlocks
-- Link to v7: https://lore.kernel.org/r/20261216-fcs-v7-0-a6a4e379126a@birger-koblitz.de
+This patch cannot be applied as it is. Details below.
 
-Changes in v7:
-- Prevent autosuspend in ax88179_deferred_multicast_write()
-- Add cancel-work in ax88179_stop()
-- Use RTNL to have consistency between rxctl-shadow writes
-  register writes
-- Comments updated to be more clear
-- Link to v6: https://lore.kernel.org/r/20261208-fcs-v6-0-373023f21361@birger-koblitz.de
+On Thu, 17 Dec 2026 15:21:19 +0800 Guo Zihao wrote:
+> Fixes: 1738cd3ed342 ("net: ena: Add a driver for Amazon Elastic Network Adapters (ENA)")
+> Cc: stable@vger.kernel.org
 
-Changes in v6:
-- Do not recalculate AX_RX_CTL_DROPCRCERR based on features in ax88179_set_multicast()
-- Correctly initialize set_multicast work and rx_ctl_lock on AX88179A
-- Cancel set_multicast work before stop()/suspend() stop RX
-- In ax88179_deferred_multicast_write() use locking to prevent buffer tearing
-- Use spin_lock_bh() instead of spin_lock() in ax88179_set_multicast
-- Also count packets without AX179A_RX_PD_RX_OK as errors when they are not dropped
-- Link to v5: https://lore.kernel.org/r/20261206-fcs-v5-0-b84878a684f2@birger-koblitz.de
+It is tagged as a fix and copied to stable. No ENA device is known to
+report a length larger than the RX buffer, and we have no report of this
+in the field. The AddressSanitizer run on a userspace copy of
+ena_rx_skb() does not show that a device produces such a descriptor.
+This is not a fix for an observed bug and does not belong in stable.
 
-Changes in v5:
-- Put all fixes regarding AX_RX_CTL_DROPCRCERR into first patch
-- Protect AX_RX_CTL writes via spinlock
-- Defer multicast register updates into ax88179_deferred_multicast_write()
-  work so that they can sleep
-- Link to v4: https://lore.kernel.org/r/20261204-fcs-v4-0-32773b612c81@birger-koblitz.de
+> +	for (i = 0; i < descs; i++) {
+> +		rx_info = &rx_ring->rx_buffer_info[ena_bufs[i].req_id];
+> +
+> +		if (likely(ena_bufs[i].len <= rx_info->ena_buf.len))
+> +			continue;
+> +
+> +		adapter = rx_ring->adapter;
+> +		netif_err(adapter, rx_err, rx_ring->netdev,
+> +			  "Invalid RX buffer length %u > %u. qid %u req_id %u\n",
+> +			  ena_bufs[i].len, rx_info->ena_buf.len,
+> +			  rx_ring->qid, ena_bufs[i].req_id);
+> +		ena_increase_stat(&rx_ring->rx_stats.bad_length, 1,
+> +				  &rx_ring->syncp);
+> +		ena_reset_device(adapter, ENA_REGS_RESET_RX_DESCRIPTOR_MALFORMED);
+> +		return NULL;
+> +	}
 
-Changes in v4:
-- Add locking for changes in rxctl
-- Include read-modify-write changes to rxctl in commit message
-- Add comment to explain AX_RX_CTL_DROPCRCERR behaviour
-- Link to v3: https://lore.kernel.org/r/20261201-fcs-v3-0-6c355917b17e@birger-koblitz.de
+The check is too late for the first descriptor. ena_clean_rx_irq() reads
+rx_ring->ena_bufs[0].len before it calls ena_rx_skb(): as the size of
+dma_sync_single_for_cpu(), and in ena_xdp_handle_buff(), where
+xdp_prepare_buff() turns it into xdp->data_end. Both still take an
+unchecked length.
 
-Changes in v3:
-- In ax88179_set_multicast() make sure the behaviour for the older
-  AX88179 devices is not changed
-- Improve error checking in set_features()
-- Improve lower packet length check to take FCS into account
-- Link to v2: https://lore.kernel.org/r/20261129-fcs-v2-0-f60d6b105a15@birger-koblitz.de
+It also checks a value the device did not report. After XDP_PASS,
+ena_xdp_handle_buff() sets ena_bufs[0].len to xdp->data_end - xdp->data.
+A program that prepends bytes with bpf_xdp_adjust_head() makes that
+larger than ena_buf.len, and this loop then resets the device. With a
+program attached ena_buf.len is 3520 and ENA_XDP_MAX_MTU allows a frame
+of about 3512 bytes, so a prepend of more than 8 bytes on a full size
+frame is enough, and such a frame is valid today.
 
-Changes in v2:
-- Do not clobber rxctl in ax88179_set_multicast(): read and update it
-- Use netdev_features_t for features in rx_fixup()
-- Do not include FCS trailer when NETIF_F_RXFCS not set
-- Count rx_errors together with crc_errors as per definition
-- Link to v1: https://lore.kernel.org/r/20261127-fcs-v1-0-0c4ede015bf5@birger-koblitz.de
-
----
-Birger Koblitz (2):
-      net: usb: ax88179: Make AX_RX_CTL_DROPCRCERR setting chip dependent
-      net: usb: ax88179: Support NETIF_F_RXFCS and NETIF_F_RXALL on AX88179A
-
- drivers/net/usb/ax88179_178a.c     |  9 +++++
- drivers/net/usb/ax88179_lib.c      | 66 ++++++++++++++++++++--------------
- drivers/net/usb/ax88179_lib.h      |  7 ++--
- drivers/net/usb/ax88179a_devices.c | 74 ++++++++++++++++++++++++++++++++++----
- 4 files changed, 120 insertions(+), 36 deletions(-)
----
-base-commit: eb6d6c80d35449c27471b1874f13066c09a8964d
-change-id: 20261126-fcs-afccb4a76dd1
-
-Best regards,
--- 
-Birger Koblitz <mail@birger-koblitz.de>
-
+Thanks
