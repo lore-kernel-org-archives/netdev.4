@@ -1,77 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797548257;
-	b=YOlutCPUWGeoeAT1sMP1pt0LDeAN3Q5rZzau1Kr+8OiGTTVJTUzHWx1EImYxNxwKpSLw
-	 3AN1IwrbArs2tZT9vcUX8EWY/DF89qaICXhVt/0Ypsnqv6IElRMAEs5a9CdYIyy2hRRx8
-	 Xxp12PfpSjHK9JjWliHuhP28uWJPirVs/e1Xfx9Q0cmnzpTPS7UQ9HOVOsyFNeDhDxEhh
-	 qPNuTdL2NedZPyBw9FSro6O8s0q9bf2Gh+r0jUxhoTfLaeD+CWM7yV4DWcdlK8ClGYB0x
-	 n3ASQlooDLHPL2La21Z0h8bbXPS7DlaVs5nbcx0qMIWVw2+y9O+UUUw6yfkAhHxuA+w==
+	t=1797548620;
+	b=oJZKSBInwdflRDq38bOEY1T+gKpz+JI1CYoVEcN18JfwahjoOb7GxGEDMDlHz6mZc5um
+	 veLqFPdB1HR6aINFoa833Cu5/ZlAsQ86hFiAQBxIetWWyp4Jn6Bi2Mg16BcTXGPki5tYx
+	 2R5E/8XZc+Bc4p2fxioXFTzMcPwKpQ4kWZ77Utvx57m3kK1j4saiPu0ykrXy2XUgzUxJU
+	 Hyiigs3/IyrdmRxVsmP11kccW8oGV+R7GqkasRtAv6F7Y3J2O3Y8XQa/gNH9hfqD22N6Z
+	 Zw8wosbQvGk8JoaN4Y61HXNIrm3E57HWvc/u7AjYBOJuGuXiMw128rmJjc/Rui2v8/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797548257;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7ZFnWA+dwNzpELVH82/mq20INTuiWYOn1n5CKdZE4zU=;
-	b=QIWTUpTit77aVzRkSp9AXT4Or4n6o2FaKXPBjF8bTVjkk/yiHjSggg1ZhckR9lEIvMn5
-	 bww57EnPobDzJjuIQqo8kF7/W/OkuIWrJoz6blwINvU2bTp9TO1kUQa/SXyDZ4DmIHC34
-	 7D+XnXhaYytfmNTUj7FMDpPT4B78Qe4uITKjdycSQyCNlrw2UcCPJrIdjtl+DM+jICutm
-	 hWQdY+NCCNfu6XAcJWcL6707od6sK0yJzpfgtHC40JNnqSI0VTE7d0UZxLtMJSa6Cy825
-	 XAm3fCIzh4RhFzqzJZgrV918J1QMw5PTH10M0SI7gYj2fZlrU7hWZZfwvOfkGthvV2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797548620;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=ZE7OXTocRQSPrbEjNwcEd0HXp7UGB9aRoGXSH1BrerI=;
+	b=aFwLEwkRJso86wLyPUpf/mSaAtbqCgyEqiMT6AbSLzCHl8cgY5iD1Xgu5ASK4jZ8+G/j
+	 pHmr5LkfPLwR2i1+STMWLbf59gs5h+7GfrIQPaqwPAd02zfxKlkj+NNptPh4B+Uk7CJLT
+	 ag8ehD76fXAizdPPyXm+lja/0p5U13eOhsdcFlGVqJbT8ncAOczZR71vJfBMN/PJ/v/zN
+	 TcfOpVZeFtjXot1r6AD1QlnNgU2/oveA4E1yaNIqH2A76RZIbSUg6JfMhl2vZD8BBqfUg
+	 YbNxOZCqWf2EWYEDvyYc1ROvtECKAsa0aJtjJmqn+nCu3DqZIWRvFLQEIwFiKuSWrgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7YPv+4B;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72F32606A31D;
-	Thu, 17 Dec 2026 22:57:37 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7YPv+4B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58241F000DA;
-	Thu, 17 Dec 2026 22:57:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797548257;
-	bh=7ZFnWA+dwNzpELVH82/mq20INTuiWYOn1n5CKdZE4zU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H7YPv+4BRPBVkFDoDiem9LGSS8fWEdMAVGLt+JAayOmca423ozhXBLe9skLFl6TMY
-	 mlFOvgoPRgaUGxDz9yHaztyu4qKq2zSVToce6HJV8FPt1R7IHysAmmPQmez9orM2LL
-	 9dFMAjHKAqTt1S2sjRk8a7tMJ0xKomsZH9Zn7xWetPgw7TK9JUzG6mPzlZoysiOclN
-	 BdjnZ6DIBWV57zjpj5sKlghTQpn1yX96PGaJLGmkaMmD0f9tjNt2cEZICMsVOLOZ3i
-	 H7UvSuThtXj0Ba1tcjq4RNJPowfR9OC/KWjhoKqSvM+OiJn6aeVP76035H6/VgxVeB
-	 IQWkzgeZvRc0Q==
-From: Jesper Dangaard Brouer <hawk@kernel.org>
-To: netdev@vger.kernel.org
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	tianyi.gao@linux.dev,
-	jhs@mojatatu.com,
-	jiri@resnulli.us,
-	willemb@google.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	bpf@vger.kernel.org,
-	hawk@kernel.org,
-	kernel-team@cloudflare.com,
-	simon.schippers@tu-dortmund.de,
-	j.koeppeler@tu-berlin.de,
-	toshiaki.makita1@gmail.com,
-	mkroemeke@cloudflare.com,
-	matt@readmodwrite.com,
-	alex.austin@amd.com,
-	andy.moreton@amd.com,
-	linux-net-drivers@amd.com
-Subject: [PATCH net-next 3/3] veth: enable dev_watchdog and recover stalled peer NAPI
-Date: Thu, 17 Dec 2026 23:57:12 +0100
-Message-ID: <20261217225712.4006907-4-hawk@kernel.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217225712.4006907-1-hawk@kernel.org>
-References: <20261217225712.4006907-1-hawk@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC58C606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 23:03:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC58C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4ab4f652f9bso1267140b6e.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 15:03:39 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797548619; x=1798153419;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZE7OXTocRQSPrbEjNwcEd0HXp7UGB9aRoGXSH1BrerI=;
+        b=tVvSiv1TCuDI+IKTumrAFHPfKoWw0+g7/XHuh3GZ3BE450veyc9qhaZyJc81nQUp3s
+         qw4a+sIyXF+0Xw8XjReeCo0eXLjFN6ZrdNoWIdXgBrhO4b7iUAOtVDCM8mQqm962AK5n
+         dhu9suwTex/af6n+hgyxb08ls3AAz0XWJDNQcmLI1bifkftj1V+2UEG85dHV6gO2Z/oc
+         jicqTZCj0Q2/yxz05TNKQ23lWaLOYKeBGbTh11snO7Mx9QDHjiykvfrE42VSuwuJGl4r
+         wkba/49TJ+1i3lJlpFukKTGiYtw7wepfOy0hwMGNS1QWpRGrvmrx2Kp1rUWx/ZggwjI+
+         Yhiw==
+X-Forwarded-Encrypted: i=1; AL+hErF1EzxMmEWh0Ui0wGhjNpL4ZYlZjqOC8JBiO70QlLg8iW+6Fzmm1JaUexojZTz2UuHm4dJtNrs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8olTsnV7ehWmoXExqKBqap58+xmz23mwzK320cnl/BzbyZWcp
+	215XWpgm2JEwbgRtsVLPvQ3qNSCc13cyT4Ghwa/0l0kyH1QG40LORKWf20RrfJRlTBC7WP0E9Kf
+	TmaMo1ZJjOvTrJqZ6T9o1YLbAMSK5xu39Bd8RIh59s5GqKA5fw+oQrFGVNUY=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,120 +58,192 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:6ecc:b0:4d6:90d4:6bb with SMTP id
+ 5614622812f47-582736dcc30mr3001205b6e.45.1797548618841; Thu, 17 Dec 2026
+ 15:03:38 -0800 (PST)
+Date: Thu, 17 Dec 2026 15:03:38 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b246a4a.9b13f5d0.1928f2.0001.GAE@google.com>
+Subject: [syzbot] [net?] BUG: workqueue lockup in devlink_release
+From: syzbot <syzbot+44c7cef8c6690ed380d8@syzkaller.appspotmail.com>
+To: linux-kernel@vger.kernel.org, luto@kernel.org, netdev@vger.kernel.org, 
+	peterz@infradead.org, syzkaller-bugs@googlegroups.com, tglx@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Since commit dc82a33297fc ("veth: apply qdisc backpressure on full
-ptr_ring to reduce TX drops"), veth stops the TXQ when the peer ptr_ring
-is full, and only the peer veth_poll() wakes it again. If a race loses
-the NAPI wakeup, the TXQ stays stopped and the qdisc cannot send. veth
-has no ndo_tx_timeout, so the stall is permanent and nothing is logged.
+Hello,
 
-Lost wakeups in this path keep showing up. Each of these commits fixed
-one that caused a permanent TXQ stall:
-commit 5442a9da6978 ("veth: more robust handing of race to avoid txq
-getting stuck"), commit 60db47f02bfa ("veth: fix queue index used to
-wake the peer txq in veth_poll"), commit 8a0b03058ff7 ("veth: wake a
-stopped peer txq beyond real_num_tx_queues") and commit b2f4c44d7d83
-("veth: wake the peer txq when deleting NAPI"). We found the first one
-with a watchdog like this one, which never went upstream.
+syzbot found the following issue on:
 
-The latest one is a missing barrier on ARM64 with threaded NAPI, fixed
-in net by "veth: order rx_notify_masked store before
-__napi_schedule()". The peer rq has rx_notify_masked set while NAPI is
-idle, so __veth_xdp_flush() never schedules NAPI and nothing drains the
-ring.
+HEAD commit:    9c9253b2eda8 Merge branch 'for-next/core' into for-kernelci
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=16ac6373580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=17a56a55036ef4ac
+dashboard link: https://syzkaller.appspot.com/bug?extid=44c7cef8c6690ed380d8
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+userspace arch: arm64
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=12848e83580000
 
-Add ndo_tx_timeout, which enables dev_watchdog with its default
-timeout of 5 seconds. On timeout, if the peer NAPI is not scheduled,
-clear rx_notify_masked on the peer rq and call __veth_xdp_flush() to
-schedule NAPI. Then wake the TXQ. A TXQ wake alone does not help,
-because veth_xmit() hits the full ring and stops the TXQ again. If the
-peer NAPI is already scheduled, rx_notify_masked is correct, and the
-handler only wakes the TXQ.
+AI-generated root cause summary:
+The workqueue lockup on per-CPU pool 6 (cpus=1, nice=0) occurs because worker
+kworker/1:0 (PID 25) dequeued devlink_release() 35s earlier and was preempted
+off CPU 1 in TASK_RUNNING state right after raw_local_irq_restore() in
+lockdep_unregister_key(), then starved of CPU time under heavy system load.
+Under CONFIG_LOCKDEP_BITS=20 and CONFIG_KASAN_INLINE=y, lockdep_unregister_key()
+scans large lockdep tables (1M entries and 64K chains) with IRQs disabled,
+triggering an immediate preemption via preempt_schedule_irq() upon re-enabling
+interrupts. Because kworker/1:0 remained TASK_RUNNING rather than sleeping via
+wq_worker_sleeping() and did not accumulate enough execution runtime for
+wq_worker_tick() to mark it WORKER_CPU_INTENSIVE, pool->nr_running stayed
+non-zero and none of the 7 idle workers in pool 6 were woken to process pending
+work. Additionally, show_cpu_pool_busy_workers() checks task_is_running()
+(TASK_RUNNING) rather than task_curr(), so it treated the preempted worker as
+actively running and skipped trigger_single_cpu_backtrace(1), obscuring the task
+hogging CPU 1.
 
-This covers the whole class on veths with a qdisc. If a race we do not
-know about yet loses a wakeup, the TXQ stalls for about 5 seconds
-instead of permanently, and the log shows the state needed to debug it.
-Without a qdisc the TXQ never stops, so the watchdog cannot help there.
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=44c7cef8c6690ed380d8
 
-The timer runs on every veth with carrier, like on any driver with
-ndo_tx_timeout. Since "net: sched: limit dev_watchdog() scan to
-real_num_tx_queues", each run checks only the real_num_tx_queues
-queues, 1 by default for veth, not the num_possible_cpus() allocated
-ones. dev_watchdog() handles one timed-out queue per run, so with
-several stalled queues, each one waits for its own run.
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+44c7cef8c6690ed380d8@syzkaller.appspotmail.com
 
-The log line prints the state from before the recovery, to show which
-lost wakeup happened. state is the raw napi_struct state word of the
-peer rq, for diagnostics only (hinic and hns3 print it the same way).
-It is 0 if the peer rq has no NAPI. xoff holds the XOFF bits of the
-TXQ: 0x1 is the driver stop (DRV_XOFF), 0x2 is the BQL stop
-(STACK_XOFF):
+BUG: workqueue lockup - pool cpus=1 node=0 flags=0x0 nice=0 stuck for 50s!
+BUG: workqueue lockup - pool cpus=1 node=0 flags=0x0 nice=-20 stuck for 49s!
+Showing busy workqueues and worker pools:
+workqueue events: flags=0x100
+  pwq 6: cpus=1 node=0 flags=0x0 nice=0 active=21 refcnt=24
+    in-flight: 5158:devlink_release for 50s ,25:nsim_fib_event_work for 50s ,27:request_firmware_work_func for 87s
+    pending: 3*nsim_dev_hwstats_traffic_work, free_obj_work, 7*nsim_dev_hwstats_traffic_work, refresh_vm_stats BAR(5149), nsim_dev_hwstats_traffic_work, sync_overcommit_as BAR(5150), 4*nsim_dev_hwstats_traffic_work
+workqueue mm_percpu_wq: flags=0x108
+  pwq 6: cpus=1 node=0 flags=0x0 nice=0 active=1 refcnt=2
+    pending: vmstat_update
+workqueue kblockd: flags=0x118
+  pwq 7: cpus=1 node=0 flags=0x0 nice=-20 active=1 refcnt=2
+    pending: blk_mq_timeout_work
+pool 6: cpus=1 node=0 flags=0x0 nice=0 hung=50s workers=13 idle: 5165 5182 5168 5160 4886 875 4802 4404 5202 5164
+Showing backtraces of busy workers in stalled worker pools:
+pool 6:
+task:kworker/1:6     state:R  running task     stack:0     pid:5158  tgid:5158  ppid:2      task_flags:0x4208060 flags:0x00000010
+Workqueue: events devlink_release
+Call trace:
+ __switch_to+0x2b4/0x6e4 arch/arm64/kernel/process.c:792 (T)
+ context_switch kernel/sched/core.c:5615 [inline]
+ __schedule+0x13a0/0x2bd4 kernel/sched/core.c:7437
+ preempt_schedule_irq+0x74/0x174 kernel/sched/core.c:7717
+ irqentry_exit_cond_resched+0x30/0x40 kernel/entry/common.c:145
+ irqentry_exit_to_kernel_mode_preempt+0x44/0x54 include/linux/irq-entry-common.h:453
+ arm64_exit_to_kernel_mode_preempt+0x1c/0x38 arch/arm64/kernel/entry-common.c:108
+ __el1_irq arch/arm64/kernel/entry-common.c:572 [inline]
+ el1_interrupt+0x4c/0x60 arch/arm64/kernel/entry-common.c:582
+ el1h_64_irq_handler+0x18/0x24 arch/arm64/kernel/entry-common.c:587
+ el1h_64_irq+0x78/0x7c arch/arm64/kernel/entry.S:602
+ __daif_local_irq_restore arch/arm64/include/asm/irqflags.h:175 [inline] (P)
+ arch_local_irq_restore arch/arm64/include/asm/irqflags.h:195 [inline] (P)
+ lockdep_unregister_key+0x160/0x238 kernel/locking/lockdep.c:6710 (P)
+ devlink_release+0x34/0xa4 net/devlink/core.c:353
+ process_one_work kernel/workqueue.c:3497 [inline]
+ process_scheduled_works+0x928/0x125c kernel/workqueue.c:3580
+ worker_thread+0x798/0xbd0 kernel/workqueue.c:3661
+ kthread+0x304/0x3d4 kernel/kthread.c:436
+ ret_from_fork+0x10/0x20 arch/arm64/kernel/entry.S:854
+pool 6:
+task:kworker/1:0     state:R  running task     stack:0     pid:25    tgid:25    ppid:2      task_flags:0x4208060 flags:0x00000010
+Workqueue: events nsim_fib_event_work
+Call trace:
+ __switch_to+0x2b4/0x6e4 arch/arm64/kernel/process.c:792 (T)
+ context_switch kernel/sched/core.c:5615 [inline]
+ __schedule+0x13a0/0x2bd4 kernel/sched/core.c:7437
+ __schedule_loop kernel/sched/core.c:7514 [inline]
+ schedule+0x13c/0x20c kernel/sched/core.c:7529
+ schedule_timeout+0x13c/0x28c kernel/time/sleep_timeout.c:99
+ schedule_timeout_uninterruptible+0x78/0xbc kernel/time/sleep_timeout.c:158
+ msleep+0x3c/0x68 kernel/time/sleep_timeout.c:318
+ nsim_fib6_rt_add drivers/net/netdevsim/fib.c:693 [inline]
+ nsim_fib6_rt_insert drivers/net/netdevsim/fib.c:759 [inline]
+ nsim_fib6_event drivers/net/netdevsim/fib.c:856 [inline]
+ nsim_fib_event+0x57a0/0x60c4 drivers/net/netdevsim/fib.c:889
+ nsim_fib_event_work+0x1d8/0x320 drivers/net/netdevsim/fib.c:1493
+ process_one_work kernel/workqueue.c:3497 [inline]
+ process_scheduled_works+0x928/0x125c kernel/workqueue.c:3580
+ worker_thread+0x798/0xbd0 kernel/workqueue.c:3661
+ kthread+0x304/0x3d4 kernel/kthread.c:436
+ ret_from_fork+0x10/0x20 arch/arm64/kernel/entry.S:854
+pool 6:
+task:kworker/1:1     state:R  running task     stack:0     pid:27    tgid:27    ppid:2      task_flags:0x4208060 flags:0x00000010
+Workqueue: events request_firmware_work_func
+Call trace:
+ __switch_to+0x2b4/0x6e4 arch/arm64/kernel/process.c:792 (T)
+ context_switch kernel/sched/core.c:5615 [inline]
+ __schedule+0x13a0/0x2bd4 kernel/sched/core.c:7437
+ __schedule_loop kernel/sched/core.c:7514 [inline]
+ schedule+0x13c/0x20c kernel/sched/core.c:7529
+ schedule_timeout+0x13c/0x28c kernel/time/sleep_timeout.c:99
+ do_wait_for_common kernel/sched/completion.c:100 [inline]
+ __wait_for_common kernel/sched/completion.c:121 [inline]
+ wait_for_common kernel/sched/completion.c:132 [inline]
+ wait_for_completion_killable_timeout+0x1f8/0x398 kernel/sched/completion.c:293
+ __fw_state_wait_common drivers/base/firmware_loader/firmware.h:104 [inline]
+ fw_sysfs_wait_timeout drivers/base/firmware_loader/fallback.c:44 [inline]
+ fw_load_sysfs_fallback drivers/base/firmware_loader/fallback.c:120 [inline]
+ fw_load_from_user_helper drivers/base/firmware_loader/fallback.c:172 [inline]
+ firmware_fallback_sysfs+0x4ec/0x930 drivers/base/firmware_loader/fallback.c:248
+ _request_firmware+0xb30/0xf58 drivers/base/firmware_loader/main.c:898
+ request_firmware_work_func+0xa4/0x24c drivers/base/firmware_loader/main.c:1162
+ process_one_work kernel/workqueue.c:3497 [inline]
+ process_scheduled_works+0x928/0x125c kernel/workqueue.c:3580
+ worker_thread+0x798/0xbd0 kernel/workqueue.c:3661
+ kthread+0x304/0x3d4 kernel/kthread.c:436
+ ret_from_fork+0x10/0x20 arch/arm64/kernel/entry.S:854
+pool 7: no worker in running state, cpu=1 is busy (nr_workers=2 nr_idle=2)
+The pool might have trouble waking an idle worker.
+Backtrace of last woken worker:
+task:kworker/1:0H    state:R  running task     stack:0     pid:26    tgid:26    ppid:2      task_flags:0x4208060 flags:0x00000010
+Workqueue:  0x0 (kblockd)
+Call trace:
+ __switch_to+0x2b4/0x6e4 arch/arm64/kernel/process.c:792 (T)
+ context_switch kernel/sched/core.c:5615 [inline]
+ __schedule+0x13a0/0x2bd4 kernel/sched/core.c:7437
+ __schedule_loop kernel/sched/core.c:7514 [inline]
+ schedule+0x13c/0x20c kernel/sched/core.c:7529
+ worker_thread+0x924/0xbd0 kernel/workqueue.c:3676
+ kthread+0x304/0x3d4 kernel/kthread.c:436
+ ret_from_fork+0x10/0x20 arch/arm64/kernel/entry.S:854
+Sending NMI from CPU 0 to CPUs 1:
+NMI backtrace for cpu 1
+CPU: 1 UID: 0 PID: 5153 Comm: syz-executor118 Not tainted syzkaller #0 PREEMPT 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
+pstate: 00001000 (nzcv daif -PAN -UAO -TCO -DIT +SSBS BTYPE=--)
+pc : 0000ffff885d9fd8
+lr : 0000ffff885d9ff0
+sp : 0000ffff8658dfd0
+x29: 0000ffff8658dfd0 x28: 0000000000000005 x27: 0000ffff88691000
+x26: 0000000000000009 x25: 000000000000049d x24: 0000ffff8658e450
+x23: 0000ffff8658e250 x22: 0000ffff88644038 x21: 0000ffff8658e080
+x20: 0000ffff88690000 x19: 00000022d1002284 x18: 0000000001503538
+x17: 000000166f7b1419 x16: 0000000000000017 x15: 0000000000800000
+x14: 000000166f8a65be x13: 000000000000456c x12: 000000007fffffff
+x11: 000000003b9ac9ff x10: 000000000000005a x9 : 000000000000005a
+x8 : 000000002a610f25 x7 : 0000ffff8658e57d x6 : 0000000000000000
+x5 : 0000ffff88691b4c x4 : 00000000252f885b x3 : 0000000000000064
+x2 : 000000000000005a x1 : 0000000000000028 x0 : 0000000000000032
 
- veth0: NETDEV WATCHDOG: CPU: 34: transmit queue 0 timed out 5393 ms (n:1)
- veth0: veth backpressure stalled(n:1) TXQ(0) masked:1 state:0x110 xoff:0x1
 
-Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
 ---
- drivers/net/veth.c | 38 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-index ecbfe6ca8f59..bb9fbca4eca1 100644
---- a/drivers/net/veth.c
-+++ b/drivers/net/veth.c
-@@ -1472,6 +1472,43 @@ static int veth_set_channels(struct net_device *dev,
- 	goto out;
- }
- 
-+static void veth_tx_timeout(struct net_device *dev, unsigned int txqueue)
-+{
-+	struct netdev_queue *txq = netdev_get_tx_queue(dev, txqueue);
-+	struct veth_priv *priv = netdev_priv(dev);
-+	unsigned long napi_state = 0;
-+	struct net_device *rcv;
-+	bool masked = false;
-+	unsigned long xoff;
-+
-+	xoff = READ_ONCE(txq->state) & QUEUE_STATE_ANY_XOFF;
-+
-+	rcu_read_lock();
-+	rcv = rcu_dereference(priv->peer);
-+	if (rcv && txqueue < rcv->real_num_rx_queues) {
-+		struct veth_priv *rcv_priv = netdev_priv(rcv);
-+		struct veth_rq *rq = &rcv_priv->rq[txqueue];
-+
-+		if (rcu_access_pointer(rq->napi)) {
-+			masked = READ_ONCE(rq->rx_notify_masked);
-+			napi_state = READ_ONCE(rq->xdp_napi.state);
-+			/* Recover lost NAPI wakeup if rx_notify_masked stuck */
-+			if (!(napi_state & NAPIF_STATE_SCHED)) {
-+				WRITE_ONCE(rq->rx_notify_masked, false);
-+				__veth_xdp_flush(rq);
-+			}
-+		}
-+	}
-+	rcu_read_unlock();
-+
-+	netdev_err(dev,
-+		   "veth backpressure stalled(n:%ld) TXQ(%u) masked:%d state:%#lx xoff:%#lx\n",
-+		   atomic_long_read(&txq->trans_timeout), txqueue,
-+		   masked, napi_state, xoff);
-+
-+	netif_tx_wake_queue(txq);
-+}
-+
- static int veth_open(struct net_device *dev)
- {
- 	struct veth_priv *priv = netdev_priv(dev);
-@@ -1810,6 +1847,7 @@ static const struct net_device_ops veth_netdev_ops = {
- 	.ndo_bpf		= veth_xdp,
- 	.ndo_xdp_xmit		= veth_ndo_xdp_xmit,
- 	.ndo_get_peer_dev	= veth_peer_dev,
-+	.ndo_tx_timeout		= veth_tx_timeout,
- };
- 
- static const struct xdp_metadata_ops veth_xdp_metadata_ops = {
--- 
-2.43.0
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
