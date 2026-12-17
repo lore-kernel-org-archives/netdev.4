@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797531449;
-	b=dzMEY3R+47hMVyKb41EA81MkHImaHFzWPdbZ0zXqDElUBF3dyS6kU5e1fSucEQz9mm2d
-	 nN9VLPGsh4UJ241wT/wyADrpGhDYLzy7ss1EGdBhdGxEbcwWx/Dp/wbziO0QVRWRyVr2b
-	 0u2PXNAMuYWpmiU5Dphzw/YE/dpyS2JCZyUajqvRU1oivS6KhVKREN+pAnsW0zRb0DweB
-	 DhptruJuxGxTmYsMxhtYhmCzz9UMOQEmcEjh1uLivZCcv7UQPpVzHX06CaR0TcC5ZqexF
-	 9AFyztLkYGNIxL35x66CM5ruE9iTVEYYt4fpWOZ8n9h4r7EUkG2i4OIa4TjECLsZcPQ==
+	b=yBel/p+5PC8WZ1md+mxHjQIWPnkJKDgmwkiAj60hDMEwuR9HUihShP4A4UDhVsPu6IeX
+	 Y9ey/KYuEPcDjgBEHJaC6WQkciojvNFJPv0uDx0lPSFD5F/QccibR35pNxQXg23K2yT3I
+	 GWjdtHpoZpR+/1T6U1GHfjQ/RXJKzF3airW9G4BBic6XNTEE0ODexJQPE/IPY80d4MkqM
+	 0nfonv4pS6R6Dz2ZlUmQP1lhGwqQlPJdZ1LKXn/p/2U3S4TO3ekqX3hyAj9wI1h8vUzmP
+	 rHTqnNsfdwTrG19pG7UwJ2tx878OmrfgEG2BUPhQF29OybJrebKTQRdtYfieIc+moSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797531449;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pbFdy4s10+Ty9b8uG2fFmldRflHfnWbNY2B2n0oJk/0=;
-	b=iNPbbnQEGl6mQJB769XvEdF5ybmrg2qu8BwhjRo9yAPqTrhMjJqaVFEA43ss/F1Xg6u2
-	 AOeoiVGgWY33I9V9cf8wuyhmghIJooc4EoZGLkqZWQDJIA2N//xwdQJMMW4F67a3ETaDz
-	 kMWp0jboLc19YOcMjiBRzseAYXmrK36qw+3VSf4Nqqyzv8Tq1dkjGMhMYAMrdjqeLJlDU
-	 1zJZZIdwpfMIC9AbRwfDwwOIPNwVD/dYZANaj9x74eDEP47QWPfHyIYpZpq3CeoKvuc0x
-	 WE/ejnz67R/OvDL8FUQSpcsvQNwcgMHmzhY/fqD5TucJjok34sxkat6IGrVHw3OAdbA==
+	bh=GMPeJ9AQcE7lpfmQWsr5q0ZTm5CaSR3tlxNgr5QqDN8=;
+	b=iPXc5uiaaxS6rzOSqO7rihQbMmTTwjm/IJlI89u4AtZyvJNaF8gYeLOJy+Ktk9/UcjJe
+	 ZilV2OjpO3GlwOuXzy0ExyLfp/fBLRmDNMZF2qrYKIwiJpm0J9wD/fI/ZVqKVDtkhg2MZ
+	 UWMuwxbDCRKxl9f38MyEB5aj+NwQMmlDaZUFk32uf7x/Ab+YfUJV3YhqMfxHrBhaHv/jz
+	 QZDtx1k9tExIaJlH4TbqdJm3wzgRzoG+Hos/Pt0wBQetp8wQ+7l6QJDvbGjzmECSRngVd
+	 5QLTBUGb0IjZ3QtBbo44Q0Y8hnHsJlejoZFH0HZAt+wNpqi/4RatTPCWBZ4S/T4qWyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=networkplumber.org;
 	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Opf0nc4s;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=EJDTqoU2;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 325B9606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A461606A33C
 	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:17:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 325B9606A338
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A461606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Opf0nc4s
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b931543721so672765a91.3
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=EJDTqoU2
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b8eab3b6b5so1040082a91.0
         for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:17:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797531448; x=1798136248; darn=vger.kernel.org;
+        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797531449; x=1798136249; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pbFdy4s10+Ty9b8uG2fFmldRflHfnWbNY2B2n0oJk/0=;
-        b=Opf0nc4sWrjnjX1EJIXOtOqu4wvDV3Lvce521upmeF4sk6/r3yGXyfyYwTd1wunzH+
-         FUn9sPMGdl1WJoUPer0PVcC4x7VTUflQaIldkydWIa69cY4ljO1ntl0SWZm3QIE4c0OV
-         dyqdTWdptSrc0ISPeuLnDoh4iYCrRJyFs2SAugODEKIJPwbQA4O6TXDd3GVFw7GP2roR
-         SUEtDbm0kaCtid5oIX2yuZCgNGHWuzDSepWgrHU6LEGlxJ9Jro+T468PxUsuq9ZZXMha
-         dgMywjspt3hZuNhvjcYlnPhrwQYmQvR9pT5f8lY9FuMFE8bsPlx6Q8UE536Va3C9efoj
-         E9cA==
+        bh=GMPeJ9AQcE7lpfmQWsr5q0ZTm5CaSR3tlxNgr5QqDN8=;
+        b=EJDTqoU2Cy+1pJ+h5Z/7hB5P91TdPBxx1zxHlkFW5MTRlAcmRjzWwcFIHrIjAjJps/
+         +UGLq+dRMprbpB+T5O95H4L8VrRiQsg9eXEUMDdgqlcT95CJuRT8Vq7g2JDsPMgloI7F
+         dPtuSihJ/4y6BuDhwbpsu3+Kb+2z3B/D2QoioKSDP4ftlCFcqLy67njD/yQAetXN5D0M
+         5oAgPyo73BHxNbEJMvJjXSRErRyyDkHSqK2XUU8BKhDteIltfHr93VvOBaTTFPQR+lOM
+         CxQCwg+VC0guVI8LyhQEsXYtGmuBkhIXPbM7tZBevlNef/sx2e9V9MKHJtW4Ky1P0WQg
+         OY2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797531448; x=1798136248;
+        d=1e100.net; s=20260707; t=1797531449; x=1798136249;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pbFdy4s10+Ty9b8uG2fFmldRflHfnWbNY2B2n0oJk/0=;
-        b=CnsppKw46lo+GyJqJPQbNlyyK+wFhCJvPbWQ2fDyWzitiTqvevm0ZrrV+rsqpk079U
-         Krrl8vsLWoh40s1b7Adtu2qUWcIS7zon1Feex8VEfi/Cunb764GRo0e45wTyjOJ4T62I
-         0VGVWUSSP8hyXISdASPDMEGE403hoaXLb7wdg+I7UQ3AZD7d8RVug18aqoVQAp93CaQo
-         ARUStH1FUXWT//HPLu1qaJ35j3YzpwOVPxj4uC21neUc/F5NqSp5fwakYNjKOqei8Dg1
-         vRMDbwR4vVpfzmWn03ozTN/QeJp8ZHpBc+9I6y0Et8pYchOTUSYeaB4g6+M0JyvBVhQP
-         4Vrg==
-X-Gm-Message-State: AB4q+uEhGH/g81LA5qiiYQ8V/gNm0mxcOqN42qLHuI9XZHU84+8w8etS
-	kgyG7gyCA+QC7jTupHQsPtv1+tpBZSWjn5O7VmL3L/P1+x9cEsFT5KTzrM+aOlrWbPpL3aivVMv
-	gDGU0ZAQ=
-X-Gm-Gg: AZFdTZemy0b4Jk+W5LQy8U9S9rYdqHlAVcPjtwC6PyfRr42/NLFti8wZAwwc9lZ5iZ1
-	n6RGMjv8qj6F6Trf+NgNFimJYM1tW+oaQEI96gnwlEaQF0DkRj0DTzRVgD2p0bP3jYtSmxx+LUW
-	TYtlT2T7xL2M+6O3BecmM4KL/KtouHJERRCG5b83GKsJC4p3hIUDpfJ1ULS2Bq/ZHh2q4/kG1Si
-	5lNUeQ37ObKcEz7apDsyRAy62RdKNf+b9auL1wrSlRaO21plAJ8E9ZJ8c9JXisaXru+2b4EHECa
-	gxg3km2X2C+kBOjXRX8YGLk+flrxNDjV5KTYTWZqOQ4JJwo41G5ASjk57VGGH6TIUFbpaDh4F8l
-	LZXFD4ug5XBf4Czw8Xkk9DQxt8Qm1G4hGKpjm5TQ1S46Ff6aOLwXWhyLJCKu6UdDwySsF+2mjUK
-	vZtN/TTOEKj3jSzaKyuszZzZJeU7We3/Rm/2Slk8RjYtCIZiR0CtXBifqG9ZlH/nRlNCdjF/lce
-	OGwMobjR2jn76Mrd324gWjTs+N2BJSQxhaZTpm4z/wymMYC+HakznwO4JPHAnbkK/7Ca9qUtH4R
-	mlct5OktHQmKKazQq8RxvMhIQWpHUYJj5kKUheIpQHrs1sRN3IgYvX5EJdQ7ZLzzZYgI4UefFnv
-	AvM9SV0RgYRj1Ng==
-X-Received: by 2002:a17:90a:e18d:b0:3b8:b825:eaa6 with SMTP id 98e67ed59e1d1-3b96fe688bdmr2076779a91.23.1797531448497;
-        Thu, 17 Dec 2026 10:17:28 -0800 (PST)
+        bh=GMPeJ9AQcE7lpfmQWsr5q0ZTm5CaSR3tlxNgr5QqDN8=;
+        b=U/WAEzik1N2ze/w2+moaeVQJlqfh/ozEBW5bG+yXcSm42W4nZqdT7j1lWqH4wJ8FuD
+         7KDluCm0nomdPlDzaWHjZ5CceKQdfMYP9vBX09M/OjaS1RYcJw7mPBoGXDxzaS4aAAZK
+         EN0fop7rvi53sxeCUVTNoK4AW8Lq7Dh5Noss8iW2iCmQecz8Jgr4D0ZyyMNYHedj4tMU
+         krHPm9Dx0xOZT/2O7kWp6r5ZyVzM95vp4S/L3DYHjCDUfoq9hcQc7pxmeWTT1R/Mhkan
+         CZY0izwLX68yLFgYQXCNIIabXlZ5PCGrVsCIFhS5HUsIBjtGLVG7KOuW+AZEwLopMQd9
+         BSmQ==
+X-Gm-Message-State: AB4q+uG+V9AP12+IprDRMsh+gQCeJbr9vyp/6ETUdQvSZS2q20CzI0jE
+	Y4tdWU7DELqHKgVNGZ8I1Ig5iQ6BaZYUWgv6YNT/AoZfh7sRUe4cGreQShw5USgO8/WQGcd3apV
+	BrLyo
+X-Gm-Gg: AZFdTZeM/X03uqmexVxOki/BUcRbGMHm0K3JUpaMVA/P5WJ4sSO6i9HRzy0Ku82K+tS
+	9VNbtRoVRa16NuL0H9O7imUErKXMWYfs/J9kBUIQF4Cm3iKmJCVB6mIULo4HXQNRpOwcnv3H7AB
+	K2CeNSoBRBQTD3tqGeWKYUujOMrzWwJ3cS6FNPLoYBBQwPsdKrGpItji7BHfyIOS7Ae4HgrSP5N
+	iLd72CDteWD922nqTK7oHO13xEScX8uKnMWA0mf6BFhwLXxL8SUdYV2T9VsWIYob2xZZPw48z1d
+	PkEOV2zmvZyHUd0k77O23jemBDX4I4AzW/QxohPFDsobGw/ZaN3gLx7dqjhy77syiGWoHtVtw/7
+	L1ztv6fN8JmFl1sve+JAGSb0ezOaU3lUTiC8b8W6BUirKdOdLygt9tVa4SLRpmEbqa5flK81oYC
+	hrfTt1YRg+1n5LRdWd3hb88PXYwe7/XCkB6FmavEF29u5Px+TNz4xqgS+ing28wHA54izxD/wAl
+	Sm68sXQo5F7hV6za86DklI733eJlA4fKbxEye2Sdz2rEliLzXUshS9tthAN59mBiXj0gEfmEdON
+	mRtt9H7A1X7Jia42Ptk298eNj1ydNztl7/HlHPFwj4kuxNmgIAWr8EM7MfSC/wL736faD4XQLBP
+	kJLxJfME18j7qpw==
+X-Received: by 2002:a17:90b:4d09:b0:3b3:c4dd:5437 with SMTP id 98e67ed59e1d1-3b96f55b2a7mr2228240a91.5.1797531444869;
+        Thu, 17 Dec 2026 10:17:24 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b958b0cc91sm9255114a91.12.2026.12.17.10.17.27
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b958b0cc91sm9255114a91.12.2026.12.17.10.17.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:17:28 -0800 (PST)
+        Thu, 17 Dec 2026 10:17:24 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: netdev@vger.kernel.org
 Cc: dsahern@kernel.org,
 	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2-next 07/10] ip xfrm: JSON and color output for state/policy wrappers
-Date: Thu, 17 Dec 2026 10:15:48 -0800
-Message-ID: <20261217181719.309782-8-stephen@networkplumber.org>
+Subject: [PATCH iproute2-next 04/10] ip xfrm: JSON and color output for xfrm_tmpl_print
+Date: Thu, 17 Dec 2026 10:15:45 -0800
+Message-ID: <20261217181719.309782-5-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217181719.309782-1-stephen@networkplumber.org>
 References: <20261217181719.309782-1-stephen@networkplumber.org>
@@ -100,267 +100,150 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Flags emit as JSON arrays via an updated XFRM_FLAG_PRINT macro.
-Policy socket scope becomes a "socket" boolean. Under show_stats
-the raw bitmap is exposed as "flag-mask". The XFRMA_POLICY_TYPE
-block no longer dereferences upt after a failed truncation check.
-Record-level new_json_obj/open_json_object wrapping is deferred
-to the xfrm_state.c / xfrm_policy.c callers in later patches.
+Convert the tmpl code to support JSON.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- ip/ipxfrm.c | 147 ++++++++++++++++++++++++++++++++--------------------
- ip/xfrm.h   |   7 ++-
- 2 files changed, 96 insertions(+), 58 deletions(-)
+ ip/ipxfrm.c | 86 +++++++++++++++++++++++++++++------------------------
+ 1 file changed, 47 insertions(+), 39 deletions(-)
 
 diff --git a/ip/ipxfrm.c b/ip/ipxfrm.c
-index cc3e8b1c..30f579fe 100644
+index 90dd20f4..9a1fb688 100644
 --- a/ip/ipxfrm.c
 +++ b/ip/ipxfrm.c
-@@ -1102,41 +1102,53 @@ void xfrm_state_info_print(struct xfrm_usersa_info *xsinfo,
- 		strlcat(buf, prefix, sizeof(buf));
- 	strlcat(buf, "\t", sizeof(buf));
+@@ -275,6 +275,20 @@ static const char *strxf_mode(__u8 mode)
+ 	return str;
+ }
  
--	fputs(buf, fp);
--	fprintf(fp, "replay-window %u ", xsinfo->replay_window);
-+	print_string(PRINT_FP, NULL, "%s", buf);
-+	print_uint(PRINT_ANY, "replay-window", "replay-window %u ", xsinfo->replay_window);
- 	if (show_stats > 0)
--		fprintf(fp, "seq 0x%08u ", xsinfo->seq);
-+		print_uint(PRINT_ANY, "seq", "seq 0x%08u ", xsinfo->seq);
- 	if (show_stats > 0 || xsinfo->flags) {
- 		__u8 flags = xsinfo->flags;
- 
--		fprintf(fp, "flag ");
--		XFRM_FLAG_PRINT(fp, flags, XFRM_STATE_NOECN, "noecn");
--		XFRM_FLAG_PRINT(fp, flags, XFRM_STATE_DECAP_DSCP, "decap-dscp");
--		XFRM_FLAG_PRINT(fp, flags, XFRM_STATE_NOPMTUDISC, "nopmtudisc");
--		XFRM_FLAG_PRINT(fp, flags, XFRM_STATE_WILDRECV, "wildrecv");
--		XFRM_FLAG_PRINT(fp, flags, XFRM_STATE_ICMP, "icmp");
--		XFRM_FLAG_PRINT(fp, flags, XFRM_STATE_AF_UNSPEC, "af-unspec");
--		XFRM_FLAG_PRINT(fp, flags, XFRM_STATE_ALIGN4, "align4");
--		XFRM_FLAG_PRINT(fp, flags, XFRM_STATE_ESN, "esn");
--		if (flags)
--			fprintf(fp, "%x", flags);
-+		print_string(PRINT_FP, NULL, "flag ", NULL);
-+		open_json_array(PRINT_JSON, "flag");
-+		XFRM_FLAG_PRINT(flags, XFRM_STATE_NOECN, "noecn");
-+		XFRM_FLAG_PRINT(flags, XFRM_STATE_DECAP_DSCP, "decap-dscp");
-+		XFRM_FLAG_PRINT(flags, XFRM_STATE_NOPMTUDISC, "nopmtudisc");
-+		XFRM_FLAG_PRINT(flags, XFRM_STATE_WILDRECV, "wildrecv");
-+		XFRM_FLAG_PRINT(flags, XFRM_STATE_ICMP, "icmp");
-+		XFRM_FLAG_PRINT(flags, XFRM_STATE_AF_UNSPEC, "af-unspec");
-+		XFRM_FLAG_PRINT(flags, XFRM_STATE_ALIGN4, "align4");
-+		XFRM_FLAG_PRINT(flags, XFRM_STATE_ESN, "esn");
-+		if (flags) {
-+			char hex[8];
++static const char *strxf_level(__u8 optional)
++{
++	static char str[16];
 +
-+			snprintf(hex, sizeof(hex), "%x", flags);
-+			print_string(PRINT_FP, NULL, "%s", hex);
-+		}
-+		close_json_array(PRINT_JSON, NULL);
- 	}
- 	if (show_stats > 0 && tb[XFRMA_SA_EXTRA_FLAGS]) {
- 		__u32 extra_flags = rta_getattr_u32(tb[XFRMA_SA_EXTRA_FLAGS]);
- 
--		fprintf(fp, "extra_flag ");
--		XFRM_FLAG_PRINT(fp, extra_flags,
--				XFRM_SA_XFLAG_DONT_ENCAP_DSCP,
-+		print_string(PRINT_FP, NULL, "extra_flag ", NULL);
-+		open_json_array(PRINT_JSON, "extra-flag");
-+		XFRM_FLAG_PRINT(extra_flags, XFRM_SA_XFLAG_DONT_ENCAP_DSCP,
- 				"dont-encap-dscp");
--		XFRM_FLAG_PRINT(fp, extra_flags,
--				XFRM_SA_XFLAG_OSEQ_MAY_WRAP,
-+		XFRM_FLAG_PRINT(extra_flags, XFRM_SA_XFLAG_OSEQ_MAY_WRAP,
- 				"oseq-may-wrap");
--		if (extra_flags)
--			fprintf(fp, "%x", extra_flags);
-+		if (extra_flags) {
-+			char hex[16];
-+
-+			snprintf(hex, sizeof(hex), "%x", extra_flags);
-+			print_string(PRINT_FP, NULL, "%s", hex);
-+		}
-+		close_json_array(PRINT_JSON, NULL);
- 	}
--	if (show_stats > 0)
--		fprintf(fp, " (0x%s)", strxf_mask8(xsinfo->flags));
--	fprintf(fp, "%s", _SL_);
-+	if (show_stats > 0) {
-+		print_string(PRINT_FP, NULL, " (0x%s)", strxf_mask8(xsinfo->flags));
-+		print_uint(PRINT_JSON, "flag-mask", NULL, xsinfo->flags);
++	switch (optional) {
++	case 0:
++		return "required";
++	case 1:
++		return "use";
 +	}
-+	print_nl();
++	snprintf(str, sizeof(str), "%u", optional);
++	return str;
++}
++
+ static void xfrm_id_info_print(xfrm_address_t *saddr, struct xfrm_id *id,
+ 			__u8 mode, __u32 reqid, __u16 family, int force_spi,
+ 			const char *prefix, const char *title)
+@@ -614,69 +628,64 @@ truncated:
+ 		strxf_algotype(XFRMA_ALG_AUTH_TRUNC));
+ }
  
- 	xfrm_xfrma_print(tb, xsinfo->family, buf, nokeys, true);
+-static void xfrm_tmpl_print(struct xfrm_user_tmpl *tmpls, int len,
+-			    FILE *fp, const char *prefix)
++static void xfrm_tmpl_print(struct xfrm_user_tmpl *tmpls, int len, const char *prefix)
+ {
+ 	int ntmpls = len / sizeof(struct xfrm_user_tmpl);
+ 	int i;
  
-@@ -1146,7 +1158,12 @@ void xfrm_state_info_print(struct xfrm_usersa_info *xsinfo,
- 		memcpy(sbuf, buf, sizeof(sbuf));
- 		strlcat(sbuf, "sel ", sizeof(sbuf));
+ 	if (ntmpls <= 0) {
+-		if (prefix)
+-			fputs(prefix, fp);
+-		fprintf(fp, "(ERROR \"tmpl\" truncated)");
+-		fprintf(fp, "%s", _SL_);
++		fprintf(stderr, "(ERROR \"tmpl\" truncated)\n");
+ 		return;
+ 	}
  
-+		/* Nest the selector: it has its own src/dst, which would
-+		 * otherwise collide with the SA addresses in the same object.
-+		 */
-+		open_json_object("sel");
- 		xfrm_selector_print(&xsinfo->sel, xsinfo->family, fp, sbuf);
++	open_json_array(PRINT_JSON, "tmpl");
+ 	for (i = 0; i < ntmpls; i++) {
+ 		struct xfrm_user_tmpl *tmpl = &tmpls[i];
+ 
+ 		if (prefix)
+-			fputs(prefix, fp);
++			print_string(PRINT_FP, NULL, "%s", prefix);
+ 
+-		xfrm_id_info_print(&tmpl->saddr, &tmpl->id, tmpl->mode,
+-				   tmpl->reqid, tmpl->family, 0, prefix, "tmpl ");
++		open_json_object(NULL);
++		xfrm_id_info_print(&tmpl->saddr, &tmpl->id, tmpl->mode, tmpl->reqid,
++				   tmpl->family, 0, prefix, "tmpl ");
+ 
+ 		if (show_stats > 0 || tmpl->optional) {
+ 			if (prefix)
+-				fputs(prefix, fp);
+-			fprintf(fp, "\t");
+-			switch (tmpl->optional) {
+-			case 0:
+-				if (show_stats > 0)
+-					fprintf(fp, "level required ");
+-				break;
+-			case 1:
+-				fprintf(fp, "level use ");
+-				break;
+-			default:
+-				fprintf(fp, "level %u ", tmpl->optional);
+-				break;
+-			}
++				print_string(PRINT_FP, NULL, "%s", prefix);
++			print_string(PRINT_FP, NULL, "\t", NULL);
++
++			print_string(PRINT_ANY, "level", "level %s ", strxf_level(tmpl->optional));
+ 
+ 			if (show_stats > 0)
+-				fprintf(fp, "share %s ", strxf_share(tmpl->share));
++				print_string(PRINT_ANY, "share", "share %s ", strxf_share(tmpl->share));
+ 
+-			fprintf(fp, "%s", _SL_);
++			print_nl();
+ 		}
+ 
+ 		if (show_stats > 0) {
++			char key[64];
++
+ 			if (prefix)
+-				fputs(prefix, fp);
+-			fprintf(fp, "\t");
+-			fprintf(fp, "%s-mask %s ",
+-				strxf_algotype(XFRMA_ALG_CRYPT),
+-				strxf_mask32(tmpl->ealgos));
+-			fprintf(fp, "%s-mask %s ",
+-				strxf_algotype(XFRMA_ALG_AUTH),
+-				strxf_mask32(tmpl->aalgos));
+-			fprintf(fp, "%s-mask %s",
+-				strxf_algotype(XFRMA_ALG_COMP),
+-				strxf_mask32(tmpl->calgos));
++				print_string(PRINT_FP, NULL, "%s", prefix);
++			print_string(PRINT_FP, NULL, "\t", NULL);
+ 
+-			fprintf(fp, "%s", _SL_);
++			snprintf(key, sizeof(key), "%s-mask", strxf_algotype(XFRMA_ALG_CRYPT));
++			print_string(PRINT_FP, NULL, "%s ", key);
++			print_string(PRINT_ANY, key, "%s ", strxf_mask32(tmpl->ealgos));
++
++			snprintf(key, sizeof(key), "%s-mask", strxf_algotype(XFRMA_ALG_AUTH));
++			print_string(PRINT_FP, NULL, "%s ", key);
++			print_string(PRINT_ANY, key, "%s ", strxf_mask32(tmpl->aalgos));
++
++			snprintf(key, sizeof(key), "%s-mask", strxf_algotype(XFRMA_ALG_COMP));
++			print_string(PRINT_FP, NULL, "%s ", key);
++			print_string(PRINT_ANY, key, "%s", strxf_mask32(tmpl->calgos));
++
++			print_nl();
+ 		}
 +		close_json_object();
  	}
++	close_json_array(PRINT_JSON, NULL);
+ }
  
- 	if (show_stats > 0) {
-@@ -1163,6 +1180,8 @@ void xfrm_policy_info_print(struct xfrm_userpolicy_info *xpinfo,
- 			    const char *title)
- {
- 	char buf[STRBUF_SIZE] = {};
-+	const char *dirstr;
-+	char dirbuf[16];
+ static void xfrm_output_mark_print(struct rtattr *tb[], FILE *fp)
+@@ -817,8 +826,7 @@ void xfrm_xfrma_print(struct rtattr *tb[], __u16 family, FILE *fp,
+ 	if (tb[XFRMA_TMPL]) {
+ 		struct rtattr *rta = tb[XFRMA_TMPL];
  
- 	xfrm_selector_print(&xpinfo->sel, preferred_family, fp, title);
- 
-@@ -1173,74 +1192,90 @@ void xfrm_policy_info_print(struct xfrm_userpolicy_info *xpinfo,
- 		strlcat(buf, prefix, sizeof(buf));
- 	strlcat(buf, "\t", sizeof(buf));
- 
--	fputs(buf, fp);
-+	print_string(PRINT_FP, NULL, "%s", buf);
- 	if (xpinfo->dir >= XFRM_POLICY_MAX) {
- 		xpinfo->dir -= XFRM_POLICY_MAX;
--		fprintf(fp, "socket ");
--	} else
--		fprintf(fp, "dir ");
-+		print_string(PRINT_FP, NULL, "socket ", NULL);
-+		print_bool(PRINT_JSON, "socket", NULL, true);
-+	} else {
-+		print_string(PRINT_FP, NULL, "dir ", NULL);
-+	}
- 
- 	switch (xpinfo->dir) {
- 	case XFRM_POLICY_IN:
--		fprintf(fp, "in");
-+		dirstr = "in";
- 		break;
- 	case XFRM_POLICY_OUT:
--		fprintf(fp, "out");
-+		dirstr = "out";
- 		break;
- 	case XFRM_POLICY_FWD:
--		fprintf(fp, "fwd");
-+		dirstr = "fwd";
- 		break;
- 	default:
--		fprintf(fp, "%u", xpinfo->dir);
-+		snprintf(dirbuf, sizeof(dirbuf), "%u", xpinfo->dir);
-+		dirstr = dirbuf;
- 		break;
- 	}
--	fprintf(fp, " ");
-+	print_string(PRINT_ANY, "dir", "%s ", dirstr);
- 
- 	switch (xpinfo->action) {
- 	case XFRM_POLICY_ALLOW:
- 		if (show_stats > 0)
--			fprintf(fp, "action allow ");
-+			print_string(PRINT_ANY, "action", "action %s ", "allow");
- 		break;
- 	case XFRM_POLICY_BLOCK:
--		fprintf(fp, "action block ");
-+		print_string(PRINT_ANY, "action", "action %s ", "block");
- 		break;
--	default:
--		fprintf(fp, "action %u ", xpinfo->action);
-+	default: {
-+		char actbuf[16];
-+
-+		snprintf(actbuf, sizeof(actbuf), "%u", xpinfo->action);
-+		print_string(PRINT_ANY, "action", "action %s ", actbuf);
- 		break;
- 	}
-+	}
- 
- 	if (show_stats)
--		fprintf(fp, "index %u ", xpinfo->index);
--	fprintf(fp, "priority %u ", xpinfo->priority);
-+		print_uint(PRINT_ANY, "index", "index %u ", xpinfo->index);
-+	print_uint(PRINT_ANY, "priority", "priority %u ", xpinfo->priority);
- 
- 	if (tb[XFRMA_POLICY_TYPE]) {
- 		struct xfrm_userpolicy_type *upt;
- 
--		fprintf(fp, "ptype ");
--
--		if (RTA_PAYLOAD(tb[XFRMA_POLICY_TYPE]) < sizeof(*upt))
--			fprintf(fp, "(ERROR truncated)");
--
--		upt = RTA_DATA(tb[XFRMA_POLICY_TYPE]);
--		fprintf(fp, "%s ", strxf_ptype(upt->type));
-+		if (RTA_PAYLOAD(tb[XFRMA_POLICY_TYPE]) < sizeof(*upt)) {
-+			fprintf(stderr, "(ERROR truncated)\n");
-+		} else {
-+			upt = RTA_DATA(tb[XFRMA_POLICY_TYPE]);
-+			print_string(PRINT_ANY, "ptype", "ptype %s ",
-+				     strxf_ptype(upt->type));
-+		}
+-		xfrm_tmpl_print(RTA_DATA(rta),
+-				RTA_PAYLOAD(rta), fp, prefix);
++		xfrm_tmpl_print(RTA_DATA(rta), RTA_PAYLOAD(rta), prefix);
  	}
  
- 	if (show_stats > 0)
--		fprintf(fp, "share %s ", strxf_share(xpinfo->share));
-+		print_string(PRINT_ANY, "share", "share %s ",
-+			     strxf_share(xpinfo->share));
- 
- 	if (show_stats > 0 || xpinfo->flags) {
- 		__u8 flags = xpinfo->flags;
- 
--		fprintf(fp, "flag ");
--		XFRM_FLAG_PRINT(fp, flags, XFRM_POLICY_LOCALOK, "localok");
--		XFRM_FLAG_PRINT(fp, flags, XFRM_POLICY_ICMP, "icmp");
--		XFRM_FLAG_PRINT(fp, flags, XFRM_POLICY_CPU_ACQUIRE, "cpu-acquire");
--		if (flags)
--			fprintf(fp, "%x", flags);
-+		print_string(PRINT_FP, NULL, "flag ", NULL);
-+		open_json_array(PRINT_JSON, "flag");
-+		XFRM_FLAG_PRINT(flags, XFRM_POLICY_LOCALOK, "localok");
-+		XFRM_FLAG_PRINT(flags, XFRM_POLICY_ICMP, "icmp");
-+		XFRM_FLAG_PRINT(flags, XFRM_POLICY_CPU_ACQUIRE, "cpu-acquire");
-+		if (flags) {
-+			char hex[8];
-+
-+			snprintf(hex, sizeof(hex), "%x", flags);
-+			print_string(PRINT_FP, NULL, "%s", hex);
-+		}
-+		close_json_array(PRINT_JSON, NULL);
- 	}
--	if (show_stats > 0)
--		fprintf(fp, " (0x%s)", strxf_mask8(xpinfo->flags));
--	fprintf(fp, "%s", _SL_);
-+	if (show_stats > 0) {
-+		print_string(PRINT_FP, NULL, " (0x%s)", strxf_mask8(xpinfo->flags));
-+		print_uint(PRINT_JSON, "flag-mask", NULL, xpinfo->flags);
-+	}
-+	print_nl();
- 
- 	if (show_stats > 0)
- 		xfrm_lifetime_print(&xpinfo->lft, &xpinfo->curlft, buf);
-diff --git a/ip/xfrm.h b/ip/xfrm.h
-index e6393a52..75d31f7c 100644
---- a/ip/xfrm.h
-+++ b/ip/xfrm.h
-@@ -38,11 +38,14 @@
- #define XFRMREP_RTA(x)	((struct rtattr*)(((char*)(x)) + NLMSG_ALIGN(sizeof(struct xfrm_user_report))))
- 
- #define XFRMSAPD_RTA(x)	((struct rtattr*)(((char*)(x)) + NLMSG_ALIGN(sizeof(__u32))))
--#define XFRM_FLAG_PRINT(fp, flags, f, s) \
-+
-+#define XFRM_FLAG_PRINT(flags, f, s) \
- 	do { \
- 		if (flags & f) { \
- 			flags &= ~f; \
--			fprintf(fp, s "%s", (flags ? " " : "")); \
-+			print_string(PRINT_ANY, NULL, "%s", s); \
-+			if (flags) \
-+				print_string(PRINT_FP, NULL, " ", NULL); \
- 		} \
- 	} while(0)
- 
+ 	if (tb[XFRMA_COADDR]) {
 -- 
 2.53.0
 
