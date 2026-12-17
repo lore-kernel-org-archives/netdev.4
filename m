@@ -1,73 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797476757;
-	b=ezN4rgYQGfjWwSqYGytrP7vZP1JqKwrd5lE3MFf/yn2G3owkGE9Yjg3kHIS+zrYb5kl+
-	 1Ssn5WqHiBAJe9guWNWTHUOBO9CDMm38w3uDHYWfJLzsRwJdtrzGQUnJKls7lw2ywvF1l
-	 lU4/9PWfei5lYtT5hWNBVPoRwtnDQSf7oTLIf3WxVRHxkT5bj2KQLu0NcBDh1zkbQ857F
-	 7yhv1Z9T6aosEK6MswOPt8AUGyWoyczZsfwnfExsYfaDXPQwm58T18kJS0xUhcC1kUZpl
-	 YUY0F76/geMEl5MeSW/XRzC/LGpGFmeyGSfmyQ6/HfbU7a5XiTP9LnqH6AXECOlKcsw==
+	t=1797476865;
+	b=PC8zVc2RcIat5y6tZMIezgPjeDz2DfmNWV7NjfKVEHrc6vey/WGnqOfqrFKHSe0dYz4b
+	 ZLhBzCkG74oeVgBOH0gpySrrp6VRgJXLjebOWRdvem1A0CHfp3cVHhftAilktuW7h4Q3C
+	 G1erDqjnon1nVtmUSXB+JdBgfhfTJM9yrCZHlzn0s1S4ZRulLJ3vMfwbet4l92EPqfJ9D
+	 c9ftRbdcJesYWzvliZu4zTnXy/GFjCYoZqj7XFIMxKeq2CYR0HmjyTae7QwDdlh4tRYXi
+	 NDhCL3tae0FXl4ZoKu/dn/sJO19cmkXJJUupkmNvn50Y5z8Vg5mSrxluHVYi+wR/W3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797476757;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=7WRKwjp5QIwmtVY1gElUFCVgkKukjHr73SDDvWONu7o=;
-	b=rYa8dm5etIlmuubsbATM7r7wAoy/fAY5XuOLpC6ZLME61xhnb6tvWlCJxsKlrn68isrd
-	 ntlVGwgYjtC4Lq89w2cPrnoU5H97W+DjFUiXapLOzkQizN8oHUqNwTUQ1RXbRdpwFYz6/
-	 J83/zFDVRSYUSqHPVxA0lw4/NzTlDQl9PvXlzW+3flcYxINMbfIcu7vvF0fWoACM1Ptfz
-	 OZzsNZrDXx+MG/fcxEUiXxaZDTM5Y+5Se+te+T+xLrEUWc/As5NZyBzvjO1EJa04rofaa
-	 DQxSRZhwK9A6qqeJ04IAL6Kqi20PGo0RBdXT1HddxVAPT4Pc3xkqiM0m5fkOEDs/aAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797476865;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:In-Reply-To:References:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Io/UZq6SJb1BXYO6dDniI29iyImbReo2p9I3gTQ0FbI=;
+	b=D11bCIdWwPagwiInL80XL75CvhtjAiPgixch0TIky73BmHT6bglk7WMUi0kgey6Y+Hny
+	 imOPr3aZ4n67hibxN/ynHxqhTtEHCk724RIw6ET1VAgvtpEsPv/VXch5SoWRbSgSZYFzU
+	 yO2nzT9Q1kYznP/ZjRgCaqz8cNhDKVSYvKdgJ4vklEwfgTSqGFLy5dVTWmkA0r14GgT6X
+	 rZaqoXvv0/3R2iQyXN1ioF9Up386riKP7N9Kv689X4NbkF3KUYzv4F7dho2Zjs5JPeCia
+	 MJuqCo9VC3HpdjSXDi+k8wAvMKjhvxk6OOB3pHQ12ITXRqqTNKnIAd0d5bVtzu/VkVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jKJl0V9G;
-	arc=none smtp.remote-ip=209.85.160.200
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8BC5606A322
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 03:05:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8BC5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=AxupWzYp;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0AF8A606A31D;
+	Thu, 17 Dec 2026 03:07:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AF8A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jKJl0V9G
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55d7544d113so7400521cf.1
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 19:05:56 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=AxupWzYp
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797476755; x=1798081555; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7WRKwjp5QIwmtVY1gElUFCVgkKukjHr73SDDvWONu7o=;
-        b=jKJl0V9GpQNrH54QSpMF7MclwF3ioqYbS+/xvuQAxZEfkNgRuO4wTi7027fZUhMhin
-         BlXO6mk+jOZHzNYUv2I0viK/pNKS/6Mc1JM6Z8Ynjor15KepfnO9CaULYtSxbaAzjTCL
-         XncTqgY0nlxY57wNO/GYG2yIyeHNnM2/GRRtcSi5e0CIyIfivSw/2gq3eBvfhW6hF8PP
-         982cPtatWy+Hyj1ZI2LkanlgfoaQmRjL9QOXZ/IuaHkDXLFBYfYNlezOdXrnhFK+zOOm
-         n/sWoMRMJ8hUJs0ZzkKPX7oYezyiRlN6ZK3StP5Ii0lAA5/encslPl5z0/WW5Bs+CMP+
-         SZzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797476755; x=1798081555;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7WRKwjp5QIwmtVY1gElUFCVgkKukjHr73SDDvWONu7o=;
-        b=v9KuCsFrMGc4+NwT027D52TYwBT86cBsree+t/FjuYMFwwzPdx3WW8EWmUYz1FRZkj
-         QzEr5XvlUl/dW/omI2qRz8FfokC2WgN9RTGGSSN9FPeiuW2bRfgUjn9THCZfTlHEylI8
-         A6WuGem2BU1oANIJQvXI7eoyCY3xilena99ReN6cdo9oYK7yna5uF+tI4rcdnhJC522W
-         xt8tg5CfpTVJoCWQ1Ix596+KnizQwrUdTpYlZI0t3sOqRVPSNLV/nmNBscn9AGzcshNB
-         UyJOD6+FgdBXHvOmwRburCEq4PVMXmkN4druxWH6Ui7pCwmMy3hOogAgbm8Wkm2NYzLU
-         GIzw==
-X-Gm-Message-State: AB4q+uEyY0J9HeAdaCwDLAjgXq5SZBCltdnDj7R3yK3QX4qRFYakStn9
-	B3QfuS/R9vPrD8mDtolWUcaFf78KKLdPrLSRAxgSkEHSKQlFJjzQrJrgKe8n8eNG7rdNzFQnltR
-	oXJ1yO5SHwg==
-X-Received: from qvc22.prod.google.com ([2002:a05:6214:8116:b0:91f:1004:2b9c])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:64f:b0:560:33d4:46fd
- with SMTP id d75a77b69052e-5605084cc02mr6283181cf.3.1797476755446; Wed, 16
- Dec 2026 19:05:55 -0800 (PST)
-Date: Wed, 16 Dec 2026 22:05:54 -0500
-In-Reply-To: <20261211-gro-tc-meta-v2-1-f658c62d6606@certik.com>
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=AxupWzYpGTnyRvCvBHofv4I+7HIXc+fFkiCA369WRiR5KWo3gKCNA9y4djwgYmFIYbXvf2hhkiWEi
+	 3lxZIiVXT8sf5wbUfLeYlVVswaWa2vnfuVqW6aarLdrH7xqbtmqmJ5uSOvR+LitWm3eUvPuY/Ixqur
+	 1AjOxcX3JC2T/rxc=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b2351fbade-b71b5;
+	Thu, 17 Dec 2026 11:07:39 +0800 (CST)
+X-RM-TRANSID:2ee46b2351fbade-b71b5
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from [198.18.0.44] (unknown[223.108.79.101])
+	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b2351f9512-a2fda;
+	Thu, 17 Dec 2026 11:07:39 +0800 (CST)
+X-RM-TRANSID:2ee56b2351f9512-a2fda
+From: Xia Yan <yanxia@cmss.chinamobile.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: andrew@lunn.ch, kuba@kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ willemb@google.com, pabeni@redhat.com, horms@kernel.org,
+ linux@armlinux.org.uk, skhan@linuxfoundation.org, tony.ambardar@gmail.com,
+ bjorn@kernel.org, tsbogend@alpha.franken.de, matttbe@kernel.org,
+ paul@crapouillou.net, thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ bpf@vger.kernel.org, linux-mips@vger.kernel.org, yana06070@163.com
+Subject: Re: [PATCH net-next] selftests: net: Add missing system defines for
+ mips to bpf.mk
+In-Reply-To: <20261216151102.623525-1-maxime.chevallier@bootlin.com>
+References: <20261216151102.623525-1-maxime.chevallier@bootlin.com>
+Date: Thu, 17 Dec 2026 11:07:37 +0800
+Message-ID: <20261217030737.3d51c87e48eeb809.reply@cmss.chinamobile.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,82 +75,24 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261211-gro-tc-meta-v2-1-f658c62d6606@certik.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217030554.760758-1-willemb@google.com>
-Subject: Re: [PATCH net v2] net: gro: preserve TC CT and MRU metadata
-From: Willem de Bruijn <willemb@google.com>
-To: dickson.wu@certik.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, jhs@mojatatu.com, 
-	jiri@resnulli.us
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
 
-On Fri, 11 Dec 2026 20:46:00 +0000, Dickson Wu wrote:
-> GRO and traffic control share skb->cb. The change that added
-> qdisc_skb_cb.pkt_segs placed tc_skb_cb.mru at bytes 38-39, where GRO
-> stores inner_network_offset. It also moved the post_ct bits into byte
-> 30, where GRO stores flow and checksum flags. The CT bits already
-> overlapped GRO state before that change; MRU also overlapped GRO's
-> checksum at bytes 34-35 on the older layout.
->
-> An encapsulated packet can leave GRO with a nonzero inner offset. If
-> it reaches a root qdisc without a TC miniq reset, a mirred redirect
-> can treat that offset as a fragment MRU while act_ct is registered.
-> This drops encapsulated traffic. A burst can emit skb_warn_bad_offload
-> and panic with panic_on_warn=1. A chain miss after an earlier CT NAT
-> pass can export inherited NAT bits even when its classifier runs no CT
-> action. TCP's tx.delivered byte can also appear as post_ct at a root
-> flower qdisc before a CT action.
->
-> Move GRO's network offsets into the old proto/pad space, its flags to
-> bytes 40-43, and proto to bytes 44-45. Reserve bytes 28-31 and 36-39
-> for TC metadata. Keep the leading GRO union 16 bytes on 32-bit builds
-> and assert the offsets and TC non-overlap at build time. GRO normal,
-> held and elided paths then leave valid TC status, zone and MRU
-> untouched, without adding stores at the stack handoff.
->
-> Preserving byte 30 also preserves NAT result bits across a redirect
-> through another device's GRO. A later non-NAT ct action must not
-> inherit NAT history from a previous classifier invocation. Clear the
-> SNAT and DNAT results at the start of each miniq pass, alongside
-> post_ct and MRU, and when ct clear discards conntrack state. Keep NAT
-> results set earlier in the same classifier invocation, including
-> across goto chains.
->
-> A RED mark qevent can return its skb to a child qdisc. Mark the start
-> of each classifier invocation without clearing incoming CT metadata,
-> so a qevent with no CT action preserves that status for its child.
-> The first CT action in the invocation clears inherited post_ct and
-> NAT results; later CT actions retain results from the same invocation.
-> Export CT fields on a chain miss only when that invocation executed CT,
-> while preserving the existing MRU export.
->
-> TCP-owned data may occupy post_ct's control-block byte even after GRO.
-> Record whether CT produced the control-block status in a separate skb
-> header bit. Flower and chain-miss exports require that bit before using
-> post_ct, NAT results or zone. New packets start with it clear, skb copies
-> retain it, and a new miniq pass or CT clear resets it.
->
-> Kernels with the pre-b2a38f6df9da layout, including 6.12.y, need a
-> separate fix for the MRU/checksum overlap introduced by 386f0cffae46.
-> This GRO relocation applies to the post-b2a38f6df9da layout only.
->
-> An unprivileged user with a user namespace can construct the veth and
-> qdisc chain that triggers the packet loss when act_ct is registered.
-> A reproducer is available on request.
->
-> Fixes: b2a38f6df9da ("net_sched: make room for (struct qdisc_skb_cb)->pkt_segs")
-> Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Hi Maxime,
 
-This patch introduces new kernel-doc warnings, which causes the NIPA
-kdoc gate check to fail and blocks the remaining CI tests from running.
-Please fix them (check locally with "./scripts/kernel-doc -Wall -none
-<files>" or see "New warnings added:" at the end of the log below) and
-resend as v3.
+> Trying to compile programs such as nk_forward.bpf.c for a MIPS platform
+> fails, as get_sys_includes is missing some MIPS definitions and fails
+> with:
 
-  https://netdev-ctrl.bots.linux.dev/logs/build/1240459/15081832/kdoc/summary
+Reproduced the asm/byteorder.h error building nk_forward.bpf.o
+with Clang 12.0.1 on x86_64. Your patch fixed it for mips and
+mipsel (o32) as well as mips64 and mips64el (n64).
 
--- 
-pw-bot: cr
+Also checked riscv64. The object was byte-for-byte identical before
+and after the patch. Build tests only.
+
+Reviewed-by: Xia Yan <yanxia@cmss.chinamobile.com>
+
+Thanks,
+Xia Yan
+
+
