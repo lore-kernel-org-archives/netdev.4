@@ -1,74 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797560491;
-	b=iM6k2f6EDj1PxA4nvYTYffYkfXlv+rN6gyF2Cvyf+7ahO+QLnWZ+3sXwGz0NV3IT9Y6u
-	 wEn5C9EgggHhH3pbteWW7I5EjQiUFeodHHu7bLHEEzI/vcOF04r8OeQMOhvthe4jf0uUY
-	 cjKx/CKqJkDvDOLr9aptD4Y8zqY/KiZ2STrPIA/Rb6Q72h8Hz3RDzk9+QGbQPjMhU+kl+
-	 dbJjSsZkuGklMP7pywi6nzB7ul42fETUzScTI7CLX0LWxQtluIF/HVixwVuweWLABZf7n
-	 HRS3bR1rdB6/5XnC50ZCNINhfpMqjwyEAnhZRbwb1Hn0mxoC97n490JrtyUKX9+75oA==
+	t=1797560561;
+	b=LMTiZ+IASCN2IV8BkuXJDmf8J6ELyBjniRTlAxLRBSWkFEWstDfBvuQotHCDsepm60iM
+	 njSfWG7nq8qshUPSU79Qo+ZUIYiONjJcb0AjSjTwNF7qmbvdL05+9nTdoD0tQAyZrvqH6
+	 zi/V2/MvXexFCJ+HF/xx/2kLMi32oqwUvPdKBimc8q0+Mzx9T8zUwHrzjBpfO+OuSlAmJ
+	 IpJGZQcqIOEyrvrmTl+ZAVf4B3Yf7mDZnuTxlp3+YnQmMClQn90tz7E6LFXUneGih3L7+
+	 bnaiqSgwIAzjQeV5pZ5NYTd8p4oRFf6UlMlJ/AcNnGHRjGNUKQ/QTNnDJCp/zSmi6UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797560491;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=eRgRZLyhZIu6V5kc4VHXd6nfAvQkcsP7PkznGqZjgeI=;
-	b=kN5Dr3g/BRqfrEj8n7U9c0Lx1N6ubQBZwFbUGFa/xyoeYo0SChYD85ar1yIcZlSsCHUH
-	 2v03pfrhLfNSBPH+jzDIxu+w6Jzld4ex1ZXOvcytnAgu8r3vngxdxhvfCQFrdPA90v+7u
-	 ipA8Jownd75ElxsSAYz3RXUCnvXXFLSouhWM8PguvQHtKcoEI2q9jEXsn5OWe55KzGh/S
-	 fpLwVFzMav0ET0Z3PFjoh/uEcnwxIto6paePw656qy/deMsu5A8QTx6s3jI2s28xYUZ7+
-	 tm3iTOdS8/Ge6i6LeLrZEZm2/HWCYlZjX2ZixsLKgLpgCxrziGN6eFYokdIaxgBYDwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797560561;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=C6NyDyOAYtz0HyXdhxdSm19VyeGYc1yRTGkxnob07gw=;
+	b=tAU9abQYT0Vzu+Ef+xeJhg9XQtJ1+FvMXSoCQ7Cme868UnqcAa8daimLjKEUffN3kemv
+	 37M6Np02hfSQKdBFH2rTXtdGHxjIsA39VrJ73vbsFdTATP5rnepSQ/PkvqUJflG0auxrr
+	 ZEmZWQs5duvaREX5Un80xylx7gr328C1wLFVgdtHXcB2Fap1BkNSmTQunOf3vnABFC4ba
+	 5agrW0E8nv8mr98k8dABVtGfg4xFy40PYIQlncqnnVnhx2kw59dy81rNSOvqZnvzNaeRV
+	 btt8OG2xxL3+45OpzpqGZZaxNwPx4/20Nt3v3MOE+Nhh6V3Xx4sD0M96J7RBscpbF1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Sw52I9G9;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD113606A31D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 02:21:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD113606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=G0p941ZK;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0FBB5606A333;
+	Fri, 18 Dec 2026 02:22:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FBB5606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Sw52I9G9
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=G0p941ZK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797560492; x=1829096492;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=eRgRZLyhZIu6V5kc4VHXd6nfAvQkcsP7PkznGqZjgeI=;
-  b=Sw52I9G9k+kKv4Ed/q3NQ/qscSFf4qfRoRw4looe6fNmiP7T1lnsnQiw
-   eV3d+SiLoYwbwucv/7Fe9lOeNKF6yAW+NVc+zKeOM+7RTDbfmqYbMwpRe
-   /XDnj1zJw5xv7cL2AWaAEWhHj/vWqJrF1yx2INQbC2wao0nyQ+xSzmHIi
-   35ETvavT7fKMZYZTbHtjacvTPJ/ASJZTp45kVoqkZcdNpk4pMgeJOCUH0
-   HPdBTXwlEkpqW4T3ocEIqXTonFnQjiT/vcaSNjiVyHD/mZDfNx4S5CVsG
-   jZ7Q0qwyqyQHhIlWGJmKJZZZvtsGTHKNS4nxHtKVGRIXbxHdmgrsvfUig
-   w==;
-X-CSE-ConnectionGUID: U4dTKKECTx62OIt7ONTYwg==
-X-CSE-MsgGUID: cTnTnBuoTCC4rV/Kye/ODA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6712724"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6712724"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 18:21:30 -0800
-X-CSE-ConnectionGUID: YslTT6xpSkGXxGO4zPqqCg==
-X-CSE-MsgGUID: C5F0KG8FSGONVeMKxPhOSQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17957775"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 18:21:27 -0800
-Date: Fri, 18 Dec 2026 10:21:23 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: Vlastimil Babka <vbabka@kernel.org>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, Harry Yoo <harry@kernel.org>,
-	kasan-dev@googlegroups.com, linux-mm@kvack.org, jmaloy@redhat.com,
-	tung.quang.nguyen@est.tech, netdev@vger.kernel.org,
-	david.laight.linux@gmail.com, yi1.lai@intel.com
-Subject: [linux-next:master] [mm, slab]  191d6b1051:
- BUG:KASAN:global-out-of-bounds_in_tipc_link_bc_create
-Message-ID: <20261218025554.18de83d6-lkp@intel.com>
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=G0p941ZK0Lk+MhRKdzwdJXYY/XBnTYj/SsTe+5FpYX7vhwCE9FQKYOMS47ZXqwaKxDeA9pBcRN0+x
+	 O/U3zGuEYv/GgyxfUFjqfP/Jp53Mn2p41/DMcXE9/e8+KenVx4iY5YRm+OqZUzASNubXV4Uo6JY9Ae
+	 Usxufu9GHfN+0ZEM=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b2498ecc3f-fdb03;
+	Fri, 18 Dec 2026 10:22:38 +0800 (CST)
+X-RM-TRANSID:2ee16b2498ecc3f-fdb03
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from  (unknown[223.108.79.102])
+	by rmsmtp-syy-appsvr06-12006 (RichMail) with SMTP id 2ee66b2498e0ec6-caf37;
+	Fri, 18 Dec 2026 10:22:38 +0800 (CST)
+X-RM-TRANSID:2ee66b2498e0ec6-caf37
+From: lvjunyu <lvjunyu@cmss.chinamobile.com>
+To: pablo@netfilter.org
+Cc: fw@strlen.de,
+	phil@nwl.cc,
+	netfilter-devel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	coreteam@netfilter.org,
+	lvjunyu <lvjunyu@cmss.chinamobile.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v6 1/2] netfilter: nf_nat: Fix stale outer UDP checksum on VXLAN encapsulated packets
+Date: Thu, 17 Dec 2026 19:29:30 +0800
+Message-ID: <20261217112931.303806-2-lvjunyu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217112931.303806-1-lvjunyu@cmss.chinamobile.com>
+References: <20261217112931.303806-1-lvjunyu@cmss.chinamobile.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,141 +74,117 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+
+When MASQUERADE --random-fully rewrites the outer UDP source port and
+address of a VXLAN-encapsulated packet whose inner header has
+CHECKSUM_PARTIAL, the outer UDP checksum is not updated correctly.
+
+udp_set_csum() takes the LCO (Local Checksum Offload) branch for
+encapsulated CHECKSUM_PARTIAL non-GSO packets, writing a complete
+(folded and complemented) checksum into uh->check while leaving
+csum_start pointing at the inner transport header.  In this state:
+
+  - inet_proto_csum_replace2() is a no-op (pseudohdr=false,
+    CHECKSUM_PARTIAL)
+  - nf_csum_update() -> inet_proto_csum_replace4(pseudohdr=true)
+    takes the pseudo-header branch which treats uh->check as an
+    uncomplemented seed, applying the address delta with the wrong
+    sign
+
+Whenever this check field is not the CHECKSUM_PARTIAL offload target
+it holds a complete checksum - this also happens for a UDP header
+embedded in an ICMP error, with ip_summed referring to the ICMP
+checksum.  Check if this check field is the offload target, and if it
+is not, temporarily flip ip_summed to CHECKSUM_NONE so that both the
+address and port updates use csum_replace*() (the complete-checksum
+path).
+
+Test results (10 connections, single netns vxlan + veth environment):
+  Before fix: ~1080ms avg first-connection latency, 10 SYN retransmits,
+              UdpInCsumErrors incremented per connection
+  After fix:  ~29ms avg first-connection latency, 0 SYN retransmits,
+              UdpInCsumErrors unchanged
+
+This fixes the conntrack NAT path.  The follow-up patch fixes the
+flowtable fastpath.  The CHECKSUM_PARTIAL seed assumption in the
+helpers themselves is the underlying root cause; a net/core fix
+covering all users is being pursued separately, this series keeps
+the fix local to the netfilter callers until that lands.  GSO skbs
+keep the current behaviour; the checksum handling of the UDP tunnel
+GSO segmentation path needs its own validation.
+
+Fixes: 179bc67f69b6 ("net: local checksum offload for encapsulation")
+Cc: stable@vger.kernel.org
+
+---
+
+Changes in v6:
+- Shorten the comment in __udp_manip_pkt(), as suggested by Ralf Lici
+- Mention the planned net/core helper fix in the commit message
+
+Changes in v5:
+- Point Fixes at 179bc67f69b6, the commit that introduced the LCO
+  state, instead of the commit that only moved __udp_manip_pkt()
+  between files, as suggested by Sashiko AI review
+- Generalize the comment and the commit message: the offload-target
+  test applies to any UDP header whose check field is not the
+  CHECKSUM_PARTIAL target, including headers embedded in ICMP errors
+- State the scope: this series fixes the conntrack NAT and flowtable
+  paths, other UDP rewriters need separate fixes; GSO skbs keep the
+  current behaviour
+
+Changes in v3:
+- Reword comment to distinguish port delta (no-op) from address
+  delta (wrong sign) as suggested by Sashiko AI review
+
+Changes in v2:
+- Fix both address and port delta (v1 only fixed port delta)
+- Use offload-target test instead of skb->encapsulation as the LCO
+  discriminator (addresses Sashiko AI review feedback)
+- Update comment to describe both CHECKSUM_PARTIAL states
+
+v5: https://lore.kernel.org/netfilter-devel/20261214110255.103097-1-lvjunyu@cmss.chinamobile.com/
+v4: https://lore.kernel.org/netfilter-devel/20261203090554.158077-1-lvjunyu@cmss.chinamobile.com/
+v2: https://lore.kernel.org/netdev/20260921130312.686493-1-lvjunyu@cmss.chinamobile.com/
+Signed-off-by: lvjunyu <lvjunyu@cmss.chinamobile.com>
+---
+ net/netfilter/nf_nat_proto.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/net/netfilter/nf_nat_proto.c b/net/netfilter/nf_nat_proto.c
+index 64b9bac228ea..eefa4ed8fbdf 100644
+--- a/net/netfilter/nf_nat_proto.c
++++ b/net/netfilter/nf_nat_proto.c
+@@ -54,9 +54,26 @@ __udp_manip_pkt(struct sk_buff *skb,
+ 		portptr = &hdr->dest;
+ 	}
+ 	if (do_csum) {
++		/* LCO skbs carry a complete checksum despite
++		 * CHECKSUM_PARTIAL, as does any check field that is not
++		 * the offload target; temporarily flip it to CHECKSUM_NONE
++		 * so the helpers update the complete checksum.
++		 */
++		bool lco = skb->ip_summed == CHECKSUM_PARTIAL &&
++			   !skb_is_gso(skb) &&
++			   skb_checksum_start(skb) + skb->csum_offset !=
++			   (unsigned char *)&hdr->check;
++
++		if (lco)
++			skb->ip_summed = CHECKSUM_NONE;
++
+ 		nf_csum_update(skb, iphdroff, &hdr->check, tuple, maniptype);
+ 		inet_proto_csum_replace2(&hdr->check, skb, *portptr, newport,
+ 					 false);
++
++		if (lco)
++			skb->ip_summed = CHECKSUM_PARTIAL;
++
+ 		if (!hdr->check)
+ 			hdr->check = CSUM_MANGLED_0;
+ 	}
+-- 
+2.43.0
 
 
-
-Hello,
-
-kernel test robot noticed "BUG:KASAN:global-out-of-bounds_in_tipc_link_bc_create" on:
-
-commit: 191d6b10514ac985fbb24fd62f588c091c58e121 ("mm, slab: deprecate CONFIG_SLUB_TINY and reduce its Kconfig effects") https://git.kernel.org/cgit/linux/kernel/git/next/linux-next.git master
-
-[test failed on linux-next/master 7689e5ba871e9f586cf016f475187f3a31f645bd]
-
-in testcase: boot
-
-config: x86_64-randconfig-2000-20261215
-compiler: clang-23
-test machine: qemu-system-x86_64 -enable-kvm -cpu Cascadelake-Server-noTSX,enforce -smp 4 -m 16G
-
-(please refer to attached dmesg/kmsg for entire log/backtrace)
-
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <yi1.lai@intel.com>
-| Closes: https://lore.kernel.org/oe-lkp/20261218025554.18de83d6-lkp@intel.com
-
-
-[   17.549238][    T1] BUG: KASAN: global-out-of-bounds in tipc_link_bc_create (linux/fortify-string.h:247 (discriminator 514))
-[   17.549238][    T1] Read of size 1 at addr ffffffff86c01d9f by task swapper/0/1
-[   17.549238][    T1]
-[   17.549238][    T1] CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Tainted: G                T   7.4.0-rc1-00010-g191d6b10514a #1 PREEMPT
-[   17.549238][    T1] Tainted: [T]=RANDSTRUCT
-[   17.549238][    T1] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-[   17.549238][    T1] Call Trace:
-[   17.549238][    T1]  <TASK>
-[   17.549238][    T1]  __dump_stack (dump_stack.c:94)
-[   17.549238][    T1]  dump_stack_lvl (dump_stack.c:120)
-[   17.549238][    T1]  print_address_description (kasan/report.c:378)
-[   17.549238][    T1]  print_report (kasan/report.c:482)
-[   17.549238][    T1]  kasan_report (kasan/report.c:595)
-[   17.549238][    T1]  ? tipc_link_bc_create (linux/fortify-string.h:247 (discriminator 514))
-[   17.549238][    T1]  __asan_report_load1_noabort (kasan/report_generic.c:378)
-[   17.549238][    T1]  tipc_link_bc_create (linux/fortify-string.h:247 (discriminator 514))
-[   17.549238][    T1]  tipc_bcast_init (tipc/bcast.c:707)
-[   17.549238][    T1]  tipc_init_net (tipc/core.c:85)
-[   17.549238][    T1]  ops_init (core/net_namespace.c:137)
-[   17.549238][    T1]  register_pernet_operations (core/net_namespace.c:1363)
-[   17.549238][    T1]  register_pernet_device (core/net_namespace.c:1489)
-[   17.549238][    T1]  tipc_init (tipc/core.c:160)
-[   17.549238][    T1]  __initstub__kmod_tipc__1365_229_tipc_init6 (tipc/core.c:229)
-[   17.549238][    T1]  do_one_initcall (main.c:1419)
-[   17.549238][    T1]  ? rds_tcp_init_net (tcp.c:?)
-[   17.549238][    T1]  ? irqentry_exit (linux/irq-entry-common.h:511)
-[   17.549238][    T1]  ? __this_cpu_preempt_check (smp_processor_id.c:64)
-[   17.549238][    T1]  ? lockdep_hardirqs_on (locking/lockdep.c:4516)
-[   17.549238][    T1]  ? irqentry_exit (linux/irq-entry-common.h:511)
-[   17.549238][    T1]  ? sysvec_apic_timer_interrupt (x86/kernel/apic/apic.c:1062 (discriminator 5))
-[   17.549238][    T1]  ? trace_hardirqs_on (trace/trace_preemptirq.c:79)
-[   17.549238][    T1]  ? irqentry_exit (linux/irq-entry-common.h:511)
-[   17.549238][    T1]  ? trace_hardirqs_off_finish (trace/events/preemptirq.h:36 (discriminator 3))
-[   17.549238][    T1]  ? sysvec_apic_timer_interrupt (x86/kernel/apic/apic.c:1062 (discriminator 5))
-[   17.549238][    T1]  ? do_initcall_level (linux/srcutree.h:332 (discriminator 4))
-[   17.549238][    T1]  ? next_arg (cmdline.c:294)
-[   17.549238][    T1]  ? parameq (linux/fortify-string.h:218 params.c:99)
-[   17.549238][    T1]  ? parse_args (params.c:153)
-[   17.549238][    T1]  ? kasan_save_alloc_info (kasan/generic.c:570)
-[   17.549238][    T1]  do_initcall_level (main.c:1481 (discriminator 1))
-[   17.549238][    T1]  do_initcalls (main.c:1497)
-[   17.549238][    T1]  do_basic_setup (main.c:1517)
-[   17.549238][    T1]  kernel_init_freeable (main.c:1732)
-[   17.549238][    T1]  ? rest_init (main.c:?)
-[   17.549238][    T1]  kernel_init (main.c:1622)
-[   17.549238][    T1]  ret_from_fork (x86/kernel/process.c:158)
-[   17.549238][    T1]  ? rest_init (main.c:?)
-[   17.549238][    T1]  ret_from_fork_asm (x86/entry/entry_64.S:245)
-[   17.549238][    T1]  </TASK>
-[   17.549238][    T1]
-[   17.549238][    T1] The buggy address belongs to the variable:
-[   17.549238][    T1]  tipc_bclink_name+0x1f/0x40
-[   17.549238][    T1]
-[   17.549238][    T1] The buggy address belongs to the physical page:
-[   17.549238][    T1] page: refcount:1 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x6c01
-[   17.549238][    T1] flags: 0x4000000000002000(reserved|zone=1)
-[   17.549238][    T1] raw: 4000000000002000 ffffea00001b0048 ffffea00001b0048 0000000000000000
-[   17.549238][    T1] raw: 0000000000000000 0000000000000000 00000001ffffffff 0000000000000000
-[   17.549238][    T1] page dumped because: kasan: bad access detected
-[   17.549238][    T1]
-[   17.549238][    T1] Memory state around the buggy address:
-[   17.549238][    T1]  ffffffff86c01c80: 00 00 00 00 00 00 00 f9 f9 f9 f9 f9 00 00 00 00
-[   17.549238][    T1]  ffffffff86c01d00: 00 00 00 00 00 00 00 00 00 f9 f9 f9 f9 f9 f9 f9
-[   17.549238][    T1] >ffffffff86c01d80: 00 07 f9 f9 00 00 00 00 00 00 00 f9 f9 f9 f9 f9
-[   17.549238][    T1]                             ^
-[   17.549238][    T1]  ffffffff86c01e00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 f9
-[   17.549238][    T1]  ffffffff86c01e80: f9 f9 f9 f9 00 00 00 00 00 00 01 f9 f9 f9 f9 f9
-[   17.549238][    T1] ==================================================================
-[   17.904091][    T1] Disabling lock debugging due to kernel taint
-[   17.908480][    T1] NET: Registered PF_TIPC protocol family
-[   17.912932][    T1] tipc: Started in single node mode
-[   17.916802][    T1] 9pnet: Installing 9P2000 support
-[   17.923003][    T1] NET: Registered PF_IEEE802154 protocol family
-[   17.927872][    T1] Key type dns_resolver registered
-[   17.931604][    T1] Key type ceph registered
-[   17.935106][    T1] libceph: loaded (mon/osd proto 15/24)
-[   17.939876][    T1] batman_adv: B.A.T.M.A.N. advanced 7.4.0-rc1-00010-g191d6b10514a (compatibility version 15) loaded
-[   17.947813][    T1] openvswitch: Open vSwitch switching datapath
-[   17.953091][    T1] NET: Registered PF_VSOCK protocol family
-[   17.957437][    T1] mpls_gso: MPLS GSO support
-[   17.962939][    T1] microcode: Current revision: 0x00000001
-[   17.967293][    T1] resctrl: No MBM correction factor available
-[   17.971838][    T1] ... APIC ID:      00000000 (0)
-[   17.972627][    T1] ... APIC VERSION: 00050014
-[   17.972627][    T1] 0000000000000000000000000000000000000000000000000000000000000000
-[   17.972627][    T1] 0000000000000000000000000000000000000000000000000000000000001000
-[   17.972627][    T1]
-[   17.996700][    T1] number of MP IRQ sources: 15.
-[   18.000160][    T1] number of IO-APIC #0 registers: 24.
-[   18.003518][    T1] testing the IO APIC.......................
-[   18.007856][    T1] IO APIC #0......
-[   18.010421][    T1] .... register #00: 00000000
-[   18.013753][    T1] .......    : physical APIC id: 00
-[   18.017426][    T1] .......    : Delivery Type: 0
-[   18.020869][    T1] .......    : LTS          : 0
-[   18.024227][    T1] .... register #01: 00170011
-[   18.027169][    T1] .......     : max redirection entries: 17
-[   18.031301][    T1] .......     : PRQ implemented: 0
-[   18.034624][    T1] .......     : IO APIC version: 11
-[   18.038697][    T1] .... register #02: 00000000
-[   18.041686][    T1] .......     : arbitration: 00
-
-
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261218/20261218025554.18de83d6-lkp@intel.com
-
-
---
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
 
