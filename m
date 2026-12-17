@@ -1,52 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500192;
-	b=e3lGXSGoQUTEs1VNG3xGCTLxwQRdmWwhg2aA/CWVtQtL46M8Bln1dZ2RqLgKxgbbX5Aw
-	 GRRoh5Pz1pocv+aXcnMtePM1f/PBXNQ3WHtL4ocftjwI194osK7eZS4iLaePjrW8Sh/XX
-	 I1MdN5PadvUo2zx/gn9c0a+ueya+b4T67c8A1dvt7g35phUGS8xveA4hlv1zG2fbljGSi
-	 5Z0lHKkirKd/uBqWQf8F49zfoIoAdd/5wYR9vwHkGT67V1ZFCh+gR+XQFA7Dn6ylzuNyt
-	 quucY0WkjEZG9MXCtWFZDyYKypVvF4qGinCjk6KYEMie9V5jsCpQL5SKiTWdY7JZl5Q==
+	t=1797500321;
+	b=H6VzltCS4d+9tYn/9QUrz8y7KVaCeR9mKljdUuHI+Z6TGCDkf9PefvFu4gJJkVxHKBsI
+	 9ck1zpBotKhCfUjxuAMBAFI2XMrGln2iJ3vswglN5Y/DzZBzW39ywSfHFCXhQOi8kNzXK
+	 n5+x53oCLxDjRZa0zj5xeQV4M1pkBK5v441I20vEsm8SKrJ+p01sflmDRSQ40s2kdenc8
+	 e4WN4LA84w3lfFB6rUEd75MFj5hFWfXCb+6E0DGoQY20RX7+TIwWRJFlnFI0NBFSf1C0A
+	 zYrRRPW2fJ4tHtCcLjCeV19tWUk4S+UyXp02L4DCA7HqzSMmvcxAZ7IBbz3mMdHF41w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500192;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=LtWLoqtZNtPhLj47hSqBacrJxXrKlcae3HJX9Isw3NY=;
-	b=rDyO0j4Ssuax7Y/NLQZd3a8doD+E8FDqYFpdgoYd7LWvnsMpu9yt4wLZI6tgneupYwsk
-	 mpYlcVDixM+e2JNpYKvERLrpXp7BKve8imoqfl8B7tz6smiSugemNZ7ChRAIbLieW6UFd
-	 OfxOqgw8cqbAtyy9t7DVnEJEh1iN2AeDkAAANQc0ue0xCv5+31m+wJQPcYaUcH2DO6EkG
-	 8CWz853juJFAs5Lz8UbwduZ0lJpZdDMyv0qMvmdCzdsrOijuGZKBbOX4YovOulzkywV5s
-	 HaJv9h7/ze54ZlWuQkchZVvLT4/2Z92moQpnlXl5XVD8LpsvqtgB6E3mP/iQKdXsICQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500321;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
+	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=d9ps1fL1GscoxyHgjNaqgAYxQIaDnGTOauPtcAqt/bU=;
+	b=q2oDvjlzqB0fJh+DtTMrn93FkTLtDJ7/oarvu+jvG0LGtr42blSaFRnK0xFCm1qaCcLp
+	 wP4KbQGcJ4RKvMGJyNyZBW02v4TQ7C8I+ZDnQO7HOUKZan1Zc6GrDr4+RfbrVIg6v1ozv
+	 JaJ2qVwigEQk//tDUU9MQnY10MnyUd8WW5BTnX2SmmvNaynZlAWyXgpvGwpeWlhNl5O2K
+	 If+ZgM6zKbVsvHKNmlWpYIz40j2yGaTLKr4x7mF2+FvUiFx1yiMyXOEjOLd/GhH3cWNA7
+	 L71JoTuzZSw18J6i+CMF93f60vlxtXf6oGVLza+OtjwMI3o6+sX/VuS91z7yQSLHRxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=cb5sQGLh;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B18B606A329;
-	Thu, 17 Dec 2026 09:36:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B18B606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=cb5sQGLh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797500190; bh=PwALUzoN2VFXa1YZA6ptYE6knrw0I/iIrJuws3pWwKA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=cb5sQGLhK+6nHabTGR3JX5N0ZB9SSB0tQP1TGe9tYfAhR1wCTuDvLgwhLOINKM6qq
-	 vCFdAildIRCYX3+Rku+BeeUMelnIse7i7j+WjCFF9DF+2lrfyqnwYNazUzwH4QsjHE
-	 N/AQ9VR60oPov9bq37FiiMITejDF46EqallmBSnEIQeFARkb5EkkEJs2mJ1cS0Pyjj
-	 BX0zqc9iLku5lzuG+1kkYFTjGyxn8mReWFFuaw5G03Aump2f25jRHUekd39ylKEdyq
-	 yRVTyDzXqdGVaQ7hbDw3jTmIJ8oY7PHIw6zdnr0CTFqkMjGIHCzcqeEInGti5UDZTC
-	 QAUMTmRb7Vx8g==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 779B144C5A1B;
-	Thu, 17 Dec 2026 10:36:28 +0100 (CET)
-Message-ID: <080e0eba-c63d-4fc7-bc0f-ada0247205d3@corp.free.fr>
-Date: Thu, 17 Dec 2026 10:36:27 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D540606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:38:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D540606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 9f790402f9fd11f19a56ed5b684f684d-20261217
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:049b4b89-37c6-4d0a-acaa-e957815903de,IP:10,
+	URL:0,TC:0,Content:-5,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
+	ON:release,TS:30
+X-CID-INFO: VERSION:1.3.19,REQID:049b4b89-37c6-4d0a-acaa-e957815903de,IP:10,UR
+	L:0,TC:0,Content:-5,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:30
+X-CID-META: VersionHash:7db8b62,CLOUDID:f41861993baeead11cdc654f222ce822,BulkI
+	D:261217173836K3D3C4O0,BulkQuantity:0,SF:17|19|66|78|101|102|127|153|850|8
+	65|898,TC:nil,Content:0|15|50|99,EDM:5,IP:-2,URL:99|1,File:nil,RT:nil,Bulk
+	:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,
+	BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_ULS,TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 9f790402f9fd11f19a56ed5b684f684d-20261217
+X-User: zhangminghui01@kylinos.cn
+Received: from localhost.localdomain [(114.244.3.119)] by mailgw.kylinos.cn
+	(envelope-from <zhangminghui01@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 245653954; Thu, 17 Dec 2026 17:38:32 +0800
+From: Minghui Zhang <zhangminghui01@kylinos.cn>
+To: netdev@vger.kernel.org
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	=?UTF-8?q?Tim=20F=C3=BCchsel?= <t.fuechsel@gmx.de>,
+	Lukas Prause <lukas.prause@ikt.uni-hannover.de>
+Subject: [PATCH net] tcp: roccet: do not grow cwnd when entering RTT probe
+Date: Thu, 17 Dec 2026 17:38:19 +0800
+Message-Id: <20261217093819.667451-1-zhangminghui01@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -56,63 +79,39 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 2/6] net: flow_dissector: add a GTP-U TEID key
-Content-Language: en-US
-To: netdev-bot+sashiko@kernel.org
-Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, willemb@google.com, jianbol@nvidia.com,
- donald.hunter@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
- shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261214180145.1290933-3-acassen@corp.free.fr>
- <179746571930.3147.11158875256040973287@kernel.org>
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <179746571930.3147.11158875256040973287@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+roccet_enter_min_rtt_probe() sets probe_cwnd to max(cwnd / 2,
+TCP_INIT_CWND) or max(cwnd / 3, TCP_INIT_CWND). cwnd can drop below
+TCP_INIT_CWND after loss or ECN. Then the probe raises cwnd to 10.
+For example, cwnd = 5 becomes 10, so the probe sends more than
+before. With the larger window, the new min RTT can be larger and
+srRTT smaller.
 
+Cap probe_cwnd at the current cwnd, so the probe never grows cwnd.
+The TCP_INIT_CWND floor still applies when cwnd >= TCP_INIT_CWND.
 
-On 12/17/26 1:01 AM, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Medium]
-> __skb_flow_dissect_gtpu() pulls 16 bytes, the UDP header plus the
-> mandatory part of the GTPv1 header, but never looks at hdr->udp.len.
-> Can a truncated datagram be classified here using bytes that are not
-> part of it?
-> 
-> On TC ingress, flower runs the dissector from sch_handle_ingress().
-> That happens before ip_rcv_core() trims the skb to iph->tot_len, and
-> before __udp4_lib_rcv() or __udp6_lib_rcv() trim it to the UDP
-> length. __skb_flow_dissect() does not clamp hlen to the IP length
-> either.
-> 
-> Take a UDP datagram to port 2152 with a length between 8 and 15, sent
-> in a minimum size 60 byte Ethernet frame. It still has enough bytes
-> after nhoff for __skb_header_pointer() to succeed. The GTP flags and
-> TEID are then read from the Ethernet padding, or from trailing bytes
-> past the datagram, and key_gtpu->teid is filled from them.
-> 
-> __skb_header_pointer() keeps the read inside the skb, so this is not a
-> memory safety problem. It does mean flower can match a TEID that the
-> GTP driver would never see, since gtp1u_udp_encap_recv() only gets the
-> trimmed datagram. __skb_flow_dissect_tcp() already refuses a header
-> whose doff is smaller than struct tcphdr.
-> 
-> Would checking ntohs(hdr->udp.len) >= sizeof(_hdr) be enough here?
+Fixes: 819d59638796 ("tcp: Add TCP ROCCET congestion control module.")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/all/179179785248.434549.16829837649351382748@kernel.org/
+Signed-off-by: Minghui Zhang <zhangminghui01@kylinos.cn>
+---
+ net/ipv4/tcp_roccet.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-yes it can, as with every other key... The flow dissector checks no IP 
-or UDP length. flower even matches dst_port on an IP packet without a 
-UDP header when the Ethernet padding holds the ports. I will not add a 
-length check for this key alone.
-
-The check would not protect anything. A sender can put any TEID in a 
-valid header. The GTP driver still drops the short datagram.
-
-v6 will make the GTP version part of the key. An empty datagram with 
-zero padding then no longer matches TEID 0. Only a datagram that starts 
-like a GTPv1 header still does.
+diff --git a/net/ipv4/tcp_roccet.c b/net/ipv4/tcp_roccet.c
+index 23230e315bbc..fea670908986 100644
+--- a/net/ipv4/tcp_roccet.c
++++ b/net/ipv4/tcp_roccet.c
+@@ -559,6 +559,8 @@ static void roccet_enter_min_rtt_probe(struct sock *sk, u32 now)
+ 	else
+ 		probe_cwnd = max(tcp_snd_cwnd(tp) / 2, TCP_INIT_CWND);
+ 
++	probe_cwnd = min(probe_cwnd, tcp_snd_cwnd(tp));
++
+ 	ca->probe_min_rtt_until = now + interval;
+ 	ca->cwnd_before_min_rtt_probe = tcp_snd_cwnd(tp);
+ 
+-- 
+2.25.1
 
