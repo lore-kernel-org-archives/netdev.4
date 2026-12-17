@@ -1,87 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533429;
-	b=sU45LmMv3CKKdROj+LZHuCSJ3UwqV0gGlwQqJPSXArjBcPvF/mD8CFmivFob8p/1DhA9
-	 rMppCh3L9AwRQb3XSb+QCvIvVktYjZx074+uPEZn82d6JLIupUDkOZplbsaU/wJulD1//
-	 5D2TpSiKefw+553HlN1ETTZVOPDPWGggiKx1z2qg811R5HQ1V111reISHp2qjTymtUcb5
-	 XT8go9s0Ra2qgXk0h5iHRjWBAOfqjgB0GuTM8vHJ6hfdpyWJHUko0977C+0SLxkS5Qh8C
-	 SPP59PdjuHKcyt406IGWiV3owxQKxpSd8S+Kfk/olZVA/VKlh5sM8WHWXlt5fCXsRJA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533429;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797533474;
+	b=evJGmHR+il3AWInF6uAEr0lxSTCqDbUw1frzdoIOaiGIUEiRGOmHi/I9wMVhBqc1b/8V
+	 r9gRb5h1aCfZ6qgvNwydspDt6cKFBI8VDC9/jmWXWpZJooliMiOt8XJATZ72b1bK+sCn8
+	 nNIgpS0Is4XJG4vS5GySklM3oOzXhvxibgT0f1xmjalw47b/nNR1gpVFASkGaqYuSWPBz
+	 BuHCzWC4CmeYJozMs+txOYQgkpctcH3g5baysFg+Gbj4JPaJJkCGEncVmSAM2XXgaMo5/
+	 3THuirQFweM3SczT9CmHO6DPoo8x+cRKLH2T6F793K6FXlfnxEuYhSxwknovuXY2HhQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533474;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=zmSYOYYoWzOH7auSDB/u/83NYB2GQM9ODnJ8NGaaD3k=;
-	b=rYyMNINdf3GaLw65EuEfdmAkIOoe6IJgD/ZnrJ4eA3W+Is96yv/cJk8qCc5jJrwxvz/D
-	 omC//IsT+V9mwKRsH/v/CdUqkGB09f/xktD1FL6Ju1QNq3VjMkX5Ey3P8IawTmR0lhQH5
-	 HVfGaScNkCxVWLt4fJF7HJV+rKLt0chkZaAOV8z4qNIIL+2brJkDT6J+BXib3SxVeDbVL
-	 nODKmLb4AE0tszwkdi3ulkUTtqAFIxqowI8l0Rk2bH73a5eHZe0oNMrNE08Ffg6wkCDDI
-	 cEX7LpggCNBVNRK1c+5ljCUtm0MEVoTfLlLP4HrN/OijG1LDnrsNfCG0dpQLTOoPWDA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YIXZapDX;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=f2CfNr7hb49mR3qC2fhvdhVW3F7YKNhEZxs41KwdZrg=;
+	b=MyKHLsp9lfT4l6GWNnetLIayw9GHtt/yhWHGE1VTPBi6bX18v2bppH0tK1h+2rxLe6oQ
+	 E8y2vLoSeT6meJR3qLAt/Ol+G8tJaWPSkS0crHVAaXXLXtYcteau9bDd6kJqnij6f0c5L
+	 2mt1aYfbVR+8laM/BSjXduUViYDgg8uCsc/krzn1UKAMWp6tat2jTG8l+NIZeYc7IjiBl
+	 Js8BF0WmtsxnhwOsavbc8JgWCoJZbBdqmz0Q2C+63PjrAr5eoVJIDLzYTWMYkuUHsw+8B
+	 bR3KmChgwzaUKL8cAcNvt6Tfyxc9gDuBTo6QV9XOHl5GkXR5FtlnQuI6/OjprD4sr7Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=o6WvDJuM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADE37606C993
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:50:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADE37606C993
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE206606E162
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:51:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE206606E162
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YIXZapDX
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5f9938cso1241694c88.1
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:50:28 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=o6WvDJuM
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so525430b3a.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:51:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797533473; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QG5ojXe06rcoUDzLGh1HTgxtgGGeYoXF1X51kH3tFs86l9EUoYQYq+nM1oJQ6GOcUG
+         tbEz8qWLXwC2RY6jNrcoWxNFqauh5xp8NtXS/NlceVoIkYvj7nS48jB/SoZD9f8r5NlU
+         GIRysnGcgG4Z5EzbZDrWmnA4U1UQaZgIJ0N7cmPBVqLAtDOogEZl9GsXgWaKpOfNZjah
+         JBtfxXotT8Nk/v1Pq3jIboh7/szrtpmB5L49FkE6a1bm2JXMOQke0hv6gjV76SSXd6DH
+         gig+MAoJQ8oQS2TjQRMbP6GUS6O74WXHbofYC3FRazS6XfpsXaWMgIA4B+CP7gta0di2
+         syDw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=f2CfNr7hb49mR3qC2fhvdhVW3F7YKNhEZxs41KwdZrg=;
+        fh=TtxFFWVOxX5bcfw7NWa8Y/aVpdDzjBvZ3nmuI9W4FUU=;
+        b=XixgEdiAFkYjGyux5ICdp3A2KxDpGXJkcbAJwA2dMfmbJ/HgfMnrfkKxWEVfDgAp4R
+         8XJKg2GW07rtQk7Wbvwy+SxZxXCs9gabt0Y4JoGh7G2KVcrN7W3k2KBzS+GJRZyJMr5m
+         ZRWWDiQF34nzrqhh2J3JIzdZyGjLSSMZX4U4ZZ7zpN2rHwMchtihPRka3WHJgItZKT1G
+         TO5Gkq0BGPDMzUgVeZ/yCdjYH/XHD2FZzp47Z+Q6agdliw9h6kJYnbqKDOnyag4k1/+G
+         tGqZbAktaEiaoadMJxUM4nKN+drv666zK/7JSA/uYZkXECoina9bGzdzCltdA4q4xeEL
+         lyyQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797533428; x=1798138228; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zmSYOYYoWzOH7auSDB/u/83NYB2GQM9ODnJ8NGaaD3k=;
-        b=YIXZapDXJkWsxOkwlB/jLkIXOYqihYNU43VKbS3nDT2nv1R3Im6zkrIbcGBB9mXCGf
-         n+WCWU/anMbRZNmLpXCtxtq2vmX67kB/ToYXxNOv9bApCNwyKUoqI6DhPoDaWV+pDLW+
-         2rz3vd7l7V592OhihBtfKmFvJLEjOVYUqZDajtQbUfAX/aZrbMBKaOmV5IRLCjmsZxyh
-         OiPFdL6q84Hmx/M/649dF2ZQOwA1sgOSDfh91pbIsRFLCXjFECb7SE4gS3OU539jXkbQ
-         Fc3MhgwBAL/RbZTQfnvKQW2zsX9ebL3nbyZwy87fUprMmhUUsi6VVq/dkpXHdMXFTi3r
-         WE7A==
+        d=mojatatu.com; s=google; t=1797533473; x=1798138273; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=f2CfNr7hb49mR3qC2fhvdhVW3F7YKNhEZxs41KwdZrg=;
+        b=o6WvDJuMrCUGPsyx8geAkMUbbl2k613HKi05l1EaIZ/SJTLl1XkAIpzO7ArVjUi6Uh
+         3nI2dCGMgyl0SX3iAy/p5pOxSVTYFgvMf90c5vRwqfc7c4FlsrVXhN6JlEKFwd0jjoMX
+         xKWLc+0WqCGXaqhSi0a18K1p6+K4X6UMtTm8c=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533428; x=1798138228;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zmSYOYYoWzOH7auSDB/u/83NYB2GQM9ODnJ8NGaaD3k=;
-        b=sPiJrckdr3lBDBeXzjtXR6iqQVII9QWPMxit6n4w5QAYcRxHL9if2Y0KDK/12iX6ob
-         zPHdBFIVk97cFOVY9VrCbQ1QMWdMiYYhEn3TzhLPQ3Tdx4B3vbHMwuCZJdRZ545sH+7u
-         3UTWDXhSM3vsy3bAMd25HarDH2DYH81gjyEMTZyG079xjMQm73jpMFroZuTAdnS589eJ
-         myCKAakogXZ2GMYaNcYhsZGQgjSfdZY3ObbI5fivpviv404Ky6sfn2HioGD4q9PESBbV
-         VfLC4X+mk2ODf5e8Z1R2WDWpnorwpnGxihx1Lgz3x7kUe+toOjxcYA+Ggh/4F/i6pGfo
-         hblA==
-X-Gm-Message-State: AB4q+uFVaIhsszF+bYz2sEnMnbzVaJlzHuz/wmHkHTkRDTQcWOcorIo2
-	GK8El5wc9KTovTmrdrckn7tC/3RgTiKuQqgUrkrR3eQJA1SXgqmbkSjN
-X-Gm-Gg: AZFdTZf9ah430qp0FQAFV0dm384QzjnX5H+ouwPhRd2KUB/OJhtAtjDodfqabNQXQdN
-	Wm2MIAMCf7CFws8PrBA5S2wlupC87Z2yxkDRrMxTzPBPRvTdP/3kRtjWmZ2dMI0+cXPWjoawi9b
-	QvGOY8R2A34z1+dYLRnaSQcJC6vD4zN/qYWmDF+YTjnj7V34MHgqQKmNTdtsyKAKYwpCRdBj3iC
-	apul8T2ybcPNAzkrHgapNfgmEtoD6B0mpw5R5MEqacPYPdYRtz7heq5CPICJiTtZ0YiJXtACXuc
-	FPk8gYYE8aIxDavMsl32/07Q1Xg5xnzgpBXgpfau0f1AoFHw5nm84Vj/NXKRwBJag3C8q1MVwi8
-	2VIC+IZVxw2PHb2sDJD0/g1/ubcExdQlEPxaeeLmiUaalcIadtBW1OXJVJsA3YucjbT/HJ8f14F
-	+oAUpxmPvY90JaMQrU8WCENJCk6+vgvpAohchDgFoB2Z1KoQmu0TsZtggB/CUGSfy4DKxngNDIA
-	EBOpPtJNwKFN3vAdPpHNSJ/MNB5gT2S72+7CULBLA1pukO2h106G3SZ03+aNbAiHbGWbYzf1Hwx
-	2cCboZzSKIVXfhQSI/z1CzPhFH9CuVTaC/JrXbmQfXuA496e7Yh/024eF13MprrrdH54lxhb+g6
-	awBIxLueisq0P8M1hmAb4cIYNHvVwN5YqbSXEydMXBcE=
-X-Received: by 2002:a05:7023:d209:10b0:1b7:7e58:263f with SMTP id a92af1059eb24-1bc0c20428amr2348852c88.31.1797533427682;
-        Thu, 17 Dec 2026 10:50:27 -0800 (PST)
-Received: from ?IPV6:2601:646:a101:439d:1083:41d5:7d94:8824? ([2601:646:a101:439d:1083:41d5:7d94:8824])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b93sm19310635c88.5.2026.12.17.10.50.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 10:50:27 -0800 (PST)
-Message-ID: <105cd079-efe2-4a60-ac67-12296245c27c@gmail.com>
-Date: Thu, 17 Dec 2026 10:50:26 -0800
+        d=1e100.net; s=20260707; t=1797533473; x=1798138273;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=f2CfNr7hb49mR3qC2fhvdhVW3F7YKNhEZxs41KwdZrg=;
+        b=c9TQvLJfHYzDJWxhxAPQrdsxgwWNfrpzmviUMfqb+FzUR9t6gAr9IoPiVsRP3XnQGH
+         F7iBDhSW2D4U3CQSnmAXroUhVRwc3VHWIrSnEijQa73AK0O2Du6fbZE2kDP/cxXQDg67
+         dy+z02G+ra1sfE0o+q/Dvt8joYtzLROFO7ZuZKNBkbohzz500SEKsrMDiIfPPi9mdEI/
+         LkLZpLbVM9bEGg8UMLxY1jerifjtoUJeQuN2b6z2ZvN023mMkmk6ekd4fqtMWvPRc35+
+         1jO7ZgrjdxoGWeJSgUiHgMWgcH6MKGU59FVtH4yxLKRlLMMwo9fuLE1vg1fpoWkP9P8c
+         PHYg==
+X-Forwarded-Encrypted: i=1; AL+hErGMXUrf5Wk5af5nSeU5i2C1HOdkteIHIJlVfbJfNi7TUhbWVA/9VtUHeMwPfF6uGOe5rlBWW5w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHLK5obm3FiN3BUEBql5WriprMDCYeLMgm2VWhjZHWonBhhPriS
+	G8F5n8xRgVOw9dcTd0RZXmE3WFO5BxD6BIXz29fWcPVWdaEBUOE04J6CdPiFVp7lP9zwv/Wb6dQ
+	n0UZnJI01k2OJ5+IVxoLCmDqY/YC6QxYv8dEvr/2x
+X-Gm-Gg: AZFdTZfNCeMR3zpxZ2ZFY59HymBrXSOgd7Lf2F2FQsL926CCu+wbjIOOkOzgO6kN8+F
+	U6Skw8QfUboqmw/DLS8M7bqRJxruVDNi0Jf3E8xYwtczrhBpxzAyZtrU+vJozmkHVszHmJntM6d
+	rlBKUVnawEW7eTUKdwp97j/830R+tgxneDYWU9pOEe5qphCb3lkZ4KmkzVuMzafRS9IPpZTupCq
+	vfmTVQsWFFt4pZK1NZOmhsH3I1vZoS4NOnypzbW0XT3t0Dng2zLHEl+07Iopml52QZs6TpHLREh
+	IiR995rcslOl9Ob0uMbf3H1Co9+YcE2FxDA76qBKAsVv6hx3v9aoWtOSBa61sT6KpDlUHnQRrNv
+	UsC1oIVGgR5FQXdmOvv4i+lzhmM8J2594cxPhB6GorkV5dHwtJeyULlKx6jIEGgPrf7w7oOv+L0
+	32gbCHWOsDT8CY4jaI3ORt6z2/rkA2hsczbem2wSYtCEqe/ujHhRqgs5RaQCVlEpSnZwsvFMALA
+	r+vIANigMkeh5OESE8Vpyy8rIFj
+X-Received: by 2002:a05:6a00:21cb:b0:8e9:296e:2a8 with SMTP id
+ d2e1a72fcca58-8f21131e375mr2195380b3a.55.1797533473028; Thu, 17 Dec 2026
+ 10:51:13 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,43 +103,81 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 03/11] selftests: drv-net: tc_flower_police:
- Test that rules do not leak
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- juanlu@fastmail.com, bobbyeshleman@meta.com, dw@davidwei.uk,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261215234136.574254-4-mohsin.bashr@gmail.com>
- <179751860732.3147.3052125380687529423@kernel.org>
-Content-Language: en-US
-From: Mohsin Bashir <mohsin.bashr@gmail.com>
-In-Reply-To: <179751860732.3147.3052125380687529423@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+References: <20261217160100.823430-1-edumazet@kernel.org>
+In-Reply-To: <20261217160100.823430-1-edumazet@kernel.org>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+Date: Thu, 17 Dec 2026 13:51:02 -0500
+X-Gm-Features: Aa3M54qKOzWBbFclD3RC_8jB4SofeJb5l6uBvRxu3ROBVlDUr3Rbd1A2Slch9cg
+Message-ID: <CAM0EoMkPej5Gube8sA0dNASrPxCGXeQL_tgAdAoP-C0NWCx63A@mail.gmail.com>
+Subject: Re: [PATCH net] net/sched: pie: do not let prob exceed MAX_PROB
+To: Eric Dumazet <edumazet@kernel.org>
+Cc: "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Thu, Dec 17, 2026 at 11:10=E2=80=AFAM Eric Dumazet <edumazet@kernel.org>=
+ wrote:
+>
+> Blamed commit changed MAX_PROB from U64_MAX to U64_MAX >> 8, but
+> pie_calculate_probability() still relies on a u64 wrap to detect that
+> vars->prob went over its maximum value.
+>
+> vars->prob can then grow up to 256 times MAX_PROB when the queue delay
+> stays above the target. This has two effects:
+>
+> - tc -s qdisc reports a wrong probability for pie, because
+>   pie_dump_stats() shifts vars->prob left by 8 bits.
+>
+> - Packets are dropped for a longer time after the congestion is over,
+>   because vars->prob has to decay from a much higher value.
+>
+> Compare vars->prob to MAX_PROB instead.
+>
+> Discovered by an AI code review agent (Sashiko).
+>
+> Reproduced on a kernel without debugging changes, with pie or fq_pie
+> under a 500kbit tbf on a dummy device: send 1 Mbit of traffic for 60
+> seconds, then change the tbf rate to 10mbit and send 3.6 Mbit of
+> traffic in 12 packet bursts.
+>
+> Before this patch, the probability reported for pie wrapped 5 times,
+> and fq_pie dropped 132 packets in 4 seconds after the rate change.
+> After this patch, there is no wrap, and fq_pie dropped 22 packets in
+> 1.5 seconds. tc-testing pie and fq_pie tests pass.
+>
+> Fixes: 105e808c1da2 ("pie: remove pie_vars->accu_prob_overflows")
+> Link: https://lore.kernel.org/netdev/179554612514.3135.481735752801004609=
+7@kernel.org/
+> Cc: Jamal Hadi Salim <jhs@mojatatu.com>
+> Signed-off-by: Eric Dumazet <edumazet@kernel.org>
 
+Reviewed-by: Jamal Hadi Salim <jhs@mojatatu.com>
 
-On 12/17/26 6:43 AM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] police_no_leak() sends bulk hardware-offload work through the
->    shared cmd()/tc() helpers and never raises their fixed 20 s timeout.
-> 
+cheers,
+jamal
+
+>  net/sched/sch_pie.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/net/sched/sch_pie.c b/net/sched/sch_pie.c
+> index 6b1ac5c543f8e5a42c07fb7106f55bb8ee6343c8..4da93eb500901f7cfe00b6520=
+61cf83f8794239a 100644
+> --- a/net/sched/sch_pie.c
+> +++ b/net/sched/sch_pie.c
+> @@ -378,7 +378,7 @@ void pie_calculate_probability(struct pie_params *par=
+ams, struct pie_vars *vars,
+>
+>         if (delta > 0) {
+>                 /* prevent overflow */
+> -               if (vars->prob < oldprob) {
+> +               if (vars->prob > MAX_PROB) {
+>                         WRITE_ONCE(vars->prob, MAX_PROB);
+>                         /* Prevent normalization error. If probability is=
+ at
+>                          * maximum value already, we normalize it here, a=
+nd
 > --
-> 
-
-As responded on v1, any value we select would be arbitrary and hard to 
-justify across the variety of devices. IMHO we should use the default 
-and circle back if a device needs more. So far I have tested the series 
-on two different devices, and both finish well within the 20 s limit.
+> 2.53.0
+>
