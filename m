@@ -1,91 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797529501;
-	b=GYIKdVp+aYrPbe1rtwBU4x/UtxGTUUDxZ+CYVDqgcivKnrcfWDkY65Y7BpFVc9gwPWYv
-	 J7kGGhHYrAkqFHhTDLQadEOE6fHYZzOojydzofzVyCzhTFJzEWtaMeFYRIfWNCJ6woQYn
-	 HOJauLjDMi+2yV0oUsqZA8ozgaPIjdlDw0IaZQ0BnnYX74Ld9PIslavsqjwh1rNWkJHFO
-	 6syU+fBWGglz8Y/CoUzb8uuF3U3iGR+YwYJNBti+H16XznsqmiK5iVm8gskXT9MdlgLOE
-	 ef+ovgFv/A0dT5zhAqjXdB+Lmekz8gMx2DT9j243QACqFg36dofJEilFiwxKMmxIPDw==
+	t=1797529547;
+	b=V29A221GbjUFx3fOKhblvu3pt7NPdCA8byUhxVeJqozygJiAaOgIDKUoLU/ShPmhC9uL
+	 Wxo6ZU0aKWRSdTdnE6N49Zu5O1A72aA4WKnxHagS0K8S0FPqTYOtYrr0qnSJB3UeRwvIy
+	 +J6S3wGjvNRpiRuiEe3blRYB68jLrCiE/LdlHCyRBf+0SDET/1kLLvc8ySoh+5YcCVg22
+	 cuTn7gi3QKbyvIPWNDGfibv2CxLehX7i2EM5cw+6qOSSrTz3a0hhAjoMpDCyz4bZCwhYd
+	 IxsB+Y46mlyG51mYS5d92h1C0CQD6OIYSBj047Z6u3lPqo4zEX8ARecrINHrWL27A4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529501;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=g/dXlkqf9k31lhTIRw1jahNIJ2Z0MfrbF7qUEm0tnII=;
-	b=eSGLyN4HJ9bMintVGcNjLo6WyDejjChWo6+V8owk2stnLXpN29Jc2EJ2zGiK7BcfFs5a
-	 n5YFDEKomVPlygmxw7YNQoKn3JE+iiTxgfyJo9ExLZ/8W5/BjlJmg359HKjvOXdFuQZrK
-	 vMg/Z69p827MJ32upyq9vivPCI/MZnffACzbjg04VaQBbm0dgxIKwOxq+kg9JOc1y55SA
-	 rysh6CqVH/prUmZpKDyWbBuuYidz0OJFSaSh4apC1ODTZYipQa+c+as7A/MfGVDAeE6hB
-	 ohZrnPEY0PSxbG5NmoIj+VwUFY2tY7J6NIW6QW/8QHte6F1v9grBYXo46789OhB22uA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529547;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
+	 DKIM-Signature:X-Received:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=+t53PFH96I8hXeyeNu0SnUj+BMVeHUpd88HadYrv3wc=;
+	b=B2LyKoCc+JC3QI9OKsUo6nY05TE7qpWjSbdJRiZUpzIYivr00ntOXSRtZhc8yHPgNbTa
+	 n4v4Bd4ogUGvpom60JHPHerlVA4WEEwwdTK/ZstdC96KPXHOfjF13+8euB9uWgjlR/bi9
+	 BjPC1cPRat06SWGAhUCxfc96nQHs9HxpxfLHb2cDCFIp4b60E9DEImWcSHFtBx8HgcSlN
+	 5SCOewYdbnbDw9PcuBiGOJAOJfFtbrjbyQ2aztIi63w4dIKPydplu+y2n5g+OEUXBeGF1
+	 irBt3uGBr2eT5xagVp9GxXV2CJDpTxuOnnpTH9b24oOFJTH6WrSedOG237Rwuf23gpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=networkplumber.org;
-	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TL2AYrIc;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=SK0QcYJq;
+	arc=none smtp.remote-ip=209.85.128.226
+Received: from mail-yw1-f226.google.com (mail-yw1-f226.google.com [209.85.128.226])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E86606A337
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:45:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40E86606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2961606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:45:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2961606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TL2AYrIc
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f066274caeso6011945ad.2
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:45:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797529500; x=1798134300; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=g/dXlkqf9k31lhTIRw1jahNIJ2Z0MfrbF7qUEm0tnII=;
-        b=TL2AYrIckasVuIH+qvqmHhM3t9aw3/Mtw0rmeJgPgraWA2PcNxWOJ4/HoTKizmj7KV
-         wFNnCpHeH7olFVMdKEmOjX1ddGy0dtC639CW9B+tRKoFE4d6CGSKZg8BHfKNScTnGbnc
-         tpooHtWzFVcCoWd8yhq3p2xNafWVdlqgf6fRc2Pujwmv7f2/CIERhdz8HZOZ1XS7t2DY
-         d6zYKWJS5ULlvGTTngxeDvxVQePrDGyv5atH6iDZtUpcuAy20RvuqDJianvHhfm4yiXB
-         O9qpcd5JLldANA2FuoJHJtif+2MY9Aj5Zj0kKxvEp3v0PQgY2OybLMDUpCAqw+vo0HrH
-         GAZQ==
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=SK0QcYJq
+Received: by mail-yw1-f226.google.com with SMTP id 00721157ae682-8b7c4178744so11927777b3.1
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:45:46 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797529500; x=1798134300;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=g/dXlkqf9k31lhTIRw1jahNIJ2Z0MfrbF7qUEm0tnII=;
-        b=HdfjX3vaFdn9XJCr+S8+1FInMZpADMJ+U8b2REHay3n78dC/PpGp/JKU/oYrsy/KRa
-         wAInvZVq12INeXPAKICGdl8rfhneG9+1UafPKifJtx2lbtziahi9eiSfcHtpyG/jziz2
-         V2T/9cKNwVjTMoJ551eKVwwYsNfNLv0m5I2n0+lmS0KdQv1ZKaIMgRX/LXsvlhIWS5na
-         i5Vk0ura8So9+jOJg59PRq5GmwWt15bP473pJTXtTfwkxpOx9y0WdwympHU0ULYdCw8m
-         WXh+S2UNvNb7CqEJKi8eVHMW7DtTahMmaeCw+QyKs0F7iT/aQicR+xn2UYoFnUC7Gvxm
-         DqeA==
-X-Gm-Message-State: AB4q+uFeYr9zJ1zsctB2tTjRP0y3AomSMEAGEWPQiKPRC0WBFZJgagQ6
-	FAOE65JOfwBR12lHUJf2ZX9Ws0x7goGBuZEseVfVvTsIQNwfxnmuukquZCCWWrXedKOzohnfpxE
-	5hMbETWQ=
-X-Gm-Gg: AZFdTZds68KaBRUpi6dicCauorMlMV/Aah5JJcbY61gWjueL+5I1mXLsWEtVjueTG9Q
-	Alvb5mwsC+l/jE7L/AwxtvC9a0OgU+0V1CKXegPqaGeSuuGMl3EsB2l5kTlI2udkiipISg241x/
-	nE6Jsnn+43SnfGcrP3HMVAtcDjQs2t/1NN7zThOdRTYTQ+pATGge0TxgyrN5BtMmzOxl5fcTCqE
-	ctarqfWwRqVtuUdS/feYhwILa4zGePztm0GGJO41JZjdzbNZa8+kzROVRHpsp6Po+btPXD1N9UI
-	M178NNQ5qc0FbnrpXeHe9nLax/5rw1A9t3UX8K2JuqidZTpGX3uv9kck8M1jou+Opo1Z6jiw00R
-	2GqEBbRWApTP/RKwtC4m0l7plKgjqYbIxH2EAZ2KUaQtttcRdRAMV8tqhzMzW7Wq7/Qbg/blxll
-	4MjkEMpOXMHBAlS7g4ECWwAxrjSs9bWm7N1m7Ki9pcDPD8QYuimqomV8vbmPB4+xDy60N17Qi4Z
-	GqdASzDrQz6eEGGvIahR/dtLxa53p2aRLuwQaJe/31sC83a8OC2mFn8+KngQls2sFYczufxvH/K
-	PEIhWBK5JduwU90h1iw6vLKfKK/yzKBQamFJ563oMphdEiM4kRPO018/AjzDMJqECL/qnR6jLU+
-	0EOsIGDbUJXPzDQ==
-X-Received: by 2002:a17:903:1b48:b0:2f4:2a5:ddb2 with SMTP id d9443c01a7336-2f548ff0762mr24340975ad.60.1797529499568;
-        Thu, 17 Dec 2026 09:44:59 -0800 (PST)
-Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cc8213sm80383325ad.66.2026.12.17.09.44.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:44:59 -0800 (PST)
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: netdev@vger.kernel.org
-Cc: dsahern@kernel.org,
-	herbert@gondor.apana.org.au,
-	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2] ip xfrm: check the attribute length before copying the key
-Date: Thu, 17 Dec 2026 09:44:31 -0800
-Message-ID: <20261217174456.166186-1-stephen@networkplumber.org>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1797529546; x=1798134346;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=+t53PFH96I8hXeyeNu0SnUj+BMVeHUpd88HadYrv3wc=;
+        b=kmVFOHM84NjtafzGpPvS1IVxGRo/DpCRXvUg3yL0eEBO6/x/zzUrBI1yGLcOOadSM6
+         nfri9RwZNrF/t5dqs4SXyQu2km7kidYFsE1PC+aeoWl/wKY0oJeR5457g7Jx8lR+8KG1
+         Qsl5jjjKW3z5jo1QBYlt96xMPFA9cYwJohvWVfcWSR8mbUdqbBtzkQxL8SaKhzFH0dly
+         0HgOBeCS9cp4QjWdlR9zNiL8PQlZ0ixIvs64ya9ytMnjWMVVMBFEUnuy7in7DoRXeLjR
+         6VfmLXXYwx0/pIQUUvRQfp1xwJJ0YE8vqyxXgrcHyMdKj8JE3mxJEOUBh7krhdLz39T4
+         NfNA==
+X-Gm-Message-State: AB4q+uHoF70AxK0THB4rwmHmKcZefEMoY7+1WWMgPBDcKB8ppCd6jgRm
+	FqiqAEXPjFBWFPwSPctcazgAxtoPxdLdeG/4cTYb2ALgTYc/chWKLTGmzRaww49YRRdd2e8ki3o
+	SXxO55IowXEKb/U0Wb52QdtzWoiVsxgsSLZiLnMMlll9XWETqKhFpeNb2ZMxlVF+FGzxbLqOAxP
+	2fUwdENWgV5qnKEICLO5xkdfo8byxcljUqK1noXGWRG9l3ltebB+o+hHlPdWLONFgdCYg9lJrdw
+	WqRGhR5nDPJyMLZ
+X-Gm-Gg: AZFdTZd5Xm3RaI9Tw/DK2RbDFW9lkzQrOBNOGdoCdP4+W4McwqN2iZX9czpPYGc0g2+
+	XzbBYpRNgcuDgOeEvHG6AXK/3cANDnXwDFfguLOLbJbnXECevKVpcnP1sXZjY11OhuymLlq0CRC
+	MapS5lbetH+1w2nWu0WqhJlsoU6VbigFNf/EakxqWxQr/ECGY/rAcPuhhITLUWn1g80lPABT5yf
+	YHzi6gPYajkITQYzhveFabz75vp6FiWYtd8BD1fPq1wUfqisQgEB8+q0sEdG3t1WUImmayY1rwJ
+	n8itW8KOvjMqXvORa7oWpd/N7pqq94roLlbO/zdqSbstnUGrcJ0dyjfHOStmsqHpU5+rb30y4ER
+	W/XhxM5gLxXugWhArb9ynMr1QTK4U/pYGejiqvA49oymN+6XFxYS8A9F0glVZtR4p2RkSvby5xg
+	YmP5BAe+totypnrAg/aaIWH5F7X9kcOjDecKolJ85vgcgtCY+l
+X-Received: by 2002:a05:690c:e298:20b0:8b7:dfc8:d2f7 with SMTP id 00721157ae682-8b7dfc8d76bmr6877337b3.81.1797529545759;
+        Thu, 17 Dec 2026 09:45:45 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
+        by smtp-relay.gmail.com with ESMTPS id 00721157ae682-8b7a8483ee5sm2073637b3.52.2026.12.17.09.45.45
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Thu, 17 Dec 2026 09:45:45 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b41b099809so808463a91.1
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:45:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797529544; x=1798134344; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+t53PFH96I8hXeyeNu0SnUj+BMVeHUpd88HadYrv3wc=;
+        b=SK0QcYJq5W+k1RQ41GRRAPR5rRnATy4Kb1PDE+Asp/6R/ZZjDah0jqRX6QJt7q4PE0
+         qOqRIFPDbxyGv/d7MtamrVYd/RmTBzhBbWwBvEX95LWrE+atGTn0k9w0f3jS2fZroxq7
+         wd5El0e2O8Ukz5jbI4i8S9+M7FSnc9PeXkw7s=
+X-Received: by 2002:a17:90b:53cb:b0:3b4:1621:ba5d with SMTP id 98e67ed59e1d1-3b96ffcbf9cmr2429776a91.38.1797529544472;
+        Thu, 17 Dec 2026 09:45:44 -0800 (PST)
+X-Received: by 2002:a17:90b:53cb:b0:3b4:1621:ba5d with SMTP id 98e67ed59e1d1-3b96ffcbf9cmr2429743a91.38.1797529543988;
+        Thu, 17 Dec 2026 09:45:43 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a1af8c0sm8946793b3a.37.2026.12.17.09.45.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 09:45:43 -0800 (PST)
+Message-ID: <94de6fc0-9565-44f9-a5c3-3d5faaaf3f99@broadcom.com>
+Date: Thu, 17 Dec 2026 09:45:42 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -95,105 +103,79 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 0/7] net: phy: broadcom: Add cable test
+ support for BCM54210E
+To: netdev-bot+sinfo@kernel.org
+Cc: netdev@vger.kernel.org,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Andrew Lunn <andrew@lunn.ch>,
+ Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Richard Cochran <richardcochran@gmail.com>,
+ Michael Walle <michael@walle.cc>, Jonathan Lemon <jonathan.lemon@gmail.com>
+References: <20261217173525.2300801-1-florian.fainelli@broadcom.com>
+ <179752921325.3303.668946694725543668@kernel.org>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
+ xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
+ M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
+ JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
+ PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
+ KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
+ AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
+ IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
+ ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
+ bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
+ Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
+ tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
+ TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
+ zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
+ WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
+ IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
+ U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
+ 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
+ pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
+ MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
+ IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
+ gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
+ obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
+ N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
+ CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
+ C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
+ wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
+ EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
+ fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
+ MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
+ 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
+ 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
+In-Reply-To: <179752921325.3303.668946694725543668@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-If an xfrm state is created with an excessively large key length it will
-crash "ip xfrm show" with a stack overflow.
+On 12/17/26 09:40, netdev-bot+sinfo@kernel.org wrote:
+> Hi!
+> 
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+> 
+>   - Whether the issue was actually triggered, or is only theoretical
+>     (e.g. found by LLM and not proven at runtime). If it was triggered
+>     please include the symptoms, like the stack trace or kernel messages.
+> 
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+> 
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
 
-xfrm_aead_print() and xfrm_auth_trunc_print() repack the algorithm into a
-struct xfrm_algo, sizing the copy from alg_key_len without looking at the
-attribute length. An alg_key_len of 0xffffffff asks alloca() for 512MB;
-a smaller overstatement reads past the attribute.
+I forgot to update the cover letter to provide the link to v4 which 
+provided the answer to that question:
 
-Check the advertised key against the attribute length before the copy and
-report "(ERROR truncated)" when it does not fit. Use malloc() rather than
-alloca() now that there is a bound worth allocating.
-
-Fixes: 1758a81fb6f0 ("ip: xfrm: Add AEAD support")
-Reported-by: Anthropic OSS scanner (ANT-2026-LNYYPAKK)
-Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
----
- ip/ipxfrm.c | 39 ++++++++++++++++++++++++++++++++++++---
- 1 file changed, 36 insertions(+), 3 deletions(-)
-
-diff --git a/ip/ipxfrm.c b/ip/ipxfrm.c
-index 5dd7d3e2..620c5161 100644
---- a/ip/ipxfrm.c
-+++ b/ip/ipxfrm.c
-@@ -8,7 +8,6 @@
-  *	Masahide NAKAMURA @USAGI
-  */
-
--#include <alloca.h>
- #include <stdio.h>
- #include <stdlib.h>
- #include <string.h>
-@@ -535,7 +534,23 @@ static inline void xfrm_algo_print(struct xfrm_algo *algo, int type, int len,
- static void xfrm_aead_print(struct xfrm_algo_aead *algo, int len,
- 			    FILE *fp, const char *prefix, bool nokeys)
- {
--	struct xfrm_algo *base_algo = alloca(sizeof(*base_algo) + algo->alg_key_len / 8);
-+	struct xfrm_algo *base_algo;
-+
-+	if (len < sizeof(*algo) ||
-+	    len - sizeof(*algo) < algo->alg_key_len / 8) {
-+		if (prefix)
-+			fputs(prefix, fp);
-+		fprintf(fp, "%s (ERROR truncated)",
-+			strxf_algotype(XFRMA_ALG_AEAD));
-+		fprintf(fp, "%s", _SL_);
-+		return;
-+	}
-+
-+	base_algo = malloc(sizeof(*base_algo) + algo->alg_key_len / 8);
-+	if (!base_algo) {
-+		fprintf(stderr, "Error: cannot allocate buffer for algorithm\n");
-+		return;
-+	}
-
- 	memcpy(base_algo->alg_name, algo->alg_name, sizeof(base_algo->alg_name));
- 	base_algo->alg_key_len = algo->alg_key_len;
-@@ -543,6 +558,7 @@ static void xfrm_aead_print(struct xfrm_algo_aead *algo, int len,
-
- 	__xfrm_algo_print(base_algo, XFRMA_ALG_AEAD, len, fp, prefix, 0,
- 			  nokeys);
-+	free(base_algo);
-
- 	fprintf(fp, " %d", algo->alg_icv_len);
-
-@@ -552,7 +568,23 @@ static void xfrm_aead_print(struct xfrm_algo_aead *algo, int len,
- static void xfrm_auth_trunc_print(struct xfrm_algo_auth *algo, int len,
- 				  FILE *fp, const char *prefix, bool nokeys)
- {
--	struct xfrm_algo *base_algo = alloca(sizeof(*base_algo) + algo->alg_key_len / 8);
-+	struct xfrm_algo *base_algo;
-+
-+	if (len < sizeof(*algo) ||
-+	    len - sizeof(*algo) < algo->alg_key_len / 8) {
-+		if (prefix)
-+			fputs(prefix, fp);
-+		fprintf(fp, "%s (ERROR truncated)",
-+			strxf_algotype(XFRMA_ALG_AUTH_TRUNC));
-+		fprintf(fp, "%s", _SL_);
-+		return;
-+	}
-+
-+	base_algo = malloc(sizeof(*base_algo) + algo->alg_key_len / 8);
-+	if (!base_algo) {
-+		fprintf(stderr, "Error: cannot allocate buffer for algorithm\n");
-+		return;
-+	}
-
- 	memcpy(base_algo->alg_name, algo->alg_name, sizeof(base_algo->alg_name));
- 	base_algo->alg_key_len = algo->alg_key_len;
-@@ -560,6 +592,7 @@ static void xfrm_auth_trunc_print(struct xfrm_algo_auth *algo, int len,
-
- 	__xfrm_algo_print(base_algo, XFRMA_ALG_AUTH_TRUNC, len, fp, prefix, 0,
- 			  nokeys);
-+	free(base_algo);
-
- 	fprintf(fp, " %d", algo->alg_trunc_len);
-
---
-2.53.0
-
+http://lore.kernel.org/r/747758a2-d766-49c0-8a48-fa91a96c2b04@broadcom.com
+-- 
+Florian
