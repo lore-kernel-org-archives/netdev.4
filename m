@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797543644;
-	b=y9WzL8z6BUUemS4rteSxgin1pDGwuvQsCHV/Zafl6mCSKI1qHoNuzY0pcQtkb3/DrxIj
-	 fBmWaDNeU8IIYvZ+ViOglLZs1nVguOtf0ERszcibC6XGfSf7qBFqMKPJhu6gt9h4Hq4h7
-	 doWLFfyz5FEnu7cCXTe/9MFpgNcksCxSI8Nna64jAm2yYduLBmpTnVkDs86rDkd0woCzp
-	 rbp+Q5j4JAZRsgNVHmC90wD+GgxaoVj4vo8t3tccAtkatnlI5vk3mQTNW9hT5eX0OLGJg
-	 D9uFqRjTXijSMiU/HY2jI4o1KwUsqCBJLeVr31d4lAoN77ZFYRLhcGMHqXwzin4ymmA==
+	t=1797543646;
+	b=jTl8RHMXeRCi3lZmU6f32EasQEbSt2RTLfA/gSfni5zJVDHPzGno0V/AqVwT+tnMAN9F
+	 6rdB9j5K2w6qvTu1KVfA+V4MkYINjx49X8GaA61S0BDxzlNcpEaxJpV+Cg0E72+e6dYZ4
+	 R9RQuu8SvdBOOO8jOivxc22eIpyVTLdUX0EZTx4B7AB+6iZ2hbjnjTI1EKKGg2XmGd3HW
+	 p2VGaA93zRmR0/8TUpED4twZirN0cXd92OXYllV/TfQ3Ms+gTmXUdgwxK2eo7qW6DzPEa
+	 pXEcPD/4WUKMyfKCBh0+EuSLnCkbiF8633BKeadwH7DUFqh5j+YIX81FijygqL157/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797543644;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797543646;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=vgwpg5N3QamJC2TZ6xHvO/8VbvzRnOQADQsiPNz0wdg=;
-	b=NFubyCWcsEUVEASLhENgCspNH6yw2OD91hjhySVlE/T1qyyS6wi55tCeVQsZDbv/5ypJ
-	 oL81GdWhlQUNOi+3LIXULCR2Ph82hqche+e9pNBpwwoXI+wQAiOCwQqjg/+gujAwfj26y
-	 Pv7JVZ+M7xLHN9015PpqLaKn1gzCBABv/0a/ZPcmzr5c/QodVYMzjxlgImZsaCJnixBNS
-	 sPsW0G6qWC7uu7WlBcOqZFfjxNG279JHjRPcQAOa3eqjtx9ga3dDmc9rNCDoy5rS7HIQU
-	 T2zHsLCW4K6DsRhw2UGDo+/ko/G4xuB8s35iuIEHe0YKvNPP+Uh+sdzTia0794D+bzg==
+	bh=FOJhzW89THVZaisAwTpDR61NQmwm+TT0vRDcaTBpa/E=;
+	b=TXXXc0vgHijhL61mUXVTdq666cSUVtygHy+njV5+GMABfpMdvMgCkhTUFhZCsG7NOd/9
+	 UTJLTBX/G9LNcbPgqu+V2LTKFw3x66Hbz+oDTZgITjFmsibZzJ509qi8TxD86/vkEQw68
+	 8Wg/KAwLs1vpPSTFiEEVaAJjxsOEMkMAB1z7p90Jo6zfZt5VanCtmslX658H9XAn9jgYq
+	 xVN/XyfcfQxUg/YNVx+hQUYwvpk/X9apENVToi0unphLs5ba5GMOuX+n8NmAYcfUwDVmL
+	 shUyu4qap8xgcZd/fovMvb2yW0q7Nrn3PPv2DoD40YS06AH+rjcZ8vgrUFv4Df80r5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ostpD6QR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cdua5npH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDCBA606A31D;
-	Thu, 17 Dec 2026 21:40:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E1A9606A31D;
+	Thu, 17 Dec 2026 21:40:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ostpD6QR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 991731F000D9;
-	Thu, 17 Dec 2026 21:40:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cdua5npH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44B731F000D9;
+	Thu, 17 Dec 2026 21:40:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797543644;
-	bh=vgwpg5N3QamJC2TZ6xHvO/8VbvzRnOQADQsiPNz0wdg=;
+	s=k20260515; t=1797543646;
+	bh=FOJhzW89THVZaisAwTpDR61NQmwm+TT0vRDcaTBpa/E=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ostpD6QRBBMWAp1C1s3JGiKl4bvhBwA6r+QWF/Msgd9rxZO+av8VEhNt33gnsV0BC
-	 E7qLB+3S1P/0H1IfWIUirUpcdz5j0ntIwoNuRLdj3azCb5FLVcW6+hjYwhabU8id4H
-	 4zgh4ZG5Ey0pw/PqjcaFuQTDoZiFPM9fPq/u0WhI6WRBOazA0gocqftuqKsZK1ZkWW
-	 OBgD0Q7EvR24rJToTV3GtMySmfzFA6IzpNT7HIhCfu4yquVXw8uxkTW2nABJGKFucx
-	 NMCz/D+FPU6ne0EZRpa5SK5LR3U+N17gJVo2cQDbCEYxJOmPJNZiVPE022GC+5jzgd
-	 Olbv5O90KG9FQ==
-Subject: Re: [PATCH net-next v3 1/2] net: kcm: account retained message memory
+	b=Cdua5npH6OFMOM6itnIVlc/4nRKBS1Y5hq6+57Yug6ww8/tw2QT+lQIL1oYBwF2oV
+	 7YVrLr1ZuwfFI9hKecC1s/hlObJ+i9q5HTEH8Ys5/INTS03qqzny+iuBJjJMzx8za8
+	 Qfcq9ZoSHU6FFu+fKruloxZNfurzI7PDsYl2QX+LFJ24sfWJA+lJtC1LzLvxMGHazh
+	 vdQTzxuUBBOmkw1LQc96PnL6pBVxYHbcp/jfKuXYnAcbbgNW20xnLANyAz6uVShUbd
+	 v88hKDFyUPtuP96cXFvzCN53Bho8bXCVh75P3vWBScK7fnrTW/+yqCyPXWVNekJAhD
+	 H6vEkCB/fOeYA==
+Subject: Re: [PATCH net-next v3 2/2] net: kcm: document transmit memory budget
 From: netdev-bot+sashiko@kernel.org
 To: zihanx@nebusec.ai
 Cc: netdev@vger.kernel.org, linux-doc@vger.kernel.org, davem@davemloft.net,
@@ -50,10 +50,10 @@ Cc: netdev@vger.kernel.org, linux-doc@vger.kernel.org, davem@davemloft.net,
  zirajs7@gmail.com, tom@herbertland.com, corbet@lwn.net,
  skhan@linuxfoundation.org, rdunlap@infradead.org, vega@nebusec.ai,
  kuba@kernel.org
-Date: Thu, 17 Dec 2026 21:40:43 +0000
-Message-ID: <179754364317.3147.17659239976190102817@kernel.org>
-In-Reply-To: <554bbafac5b3828dbff07e512a24fdb52f30a1c4.1796951967.git.zihanx@nebusec.ai>
-References: <554bbafac5b3828dbff07e512a24fdb52f30a1c4.1796951967.git.zihanx@nebusec.ai>
+Date: Thu, 17 Dec 2026 21:40:44 +0000
+Message-ID: <179754364485.3147.15443306378234957551@kernel.org>
+In-Reply-To: <83ffdfbca6430c6622045f78792339dd589e399b.1796951967.git.zihanx@nebusec.ai>
+References: <83ffdfbca6430c6622045f78792339dd589e399b.1796951967.git.zihanx@nebusec.ai>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,10 +67,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 9 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issue(s) to consider.
 
-Critical: 0 · High: 4 · Medium: 3 · Low: 2
+Critical: 0 · High: 1 · Medium: 4 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,141 +78,129 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] When a new message's head skb cannot be charged, kcm_sendmsg()
-  goes to sleep without calling kcm_push() first, so messages queued…
-- [High] In kcm_wait_memory() (net/kcm/kcmsock.c:975-980), `err =
-  -sock_error(sk);` negates a value that is already negative.
-- [High] kcm_skb_has_folio() (net/kcm/kcmsock.c:57-75) takes quadratic
-  time in the number of frag_list skbs.
-- [High] net: kcm: double-charging same-folio fragments in kcm_sendmsg()
-- [Medium] On the non-splice path, kcm_sendmsg() charges the whole pfrag
-  allocation for the first chunk on a page: padding + copy ==…
-- [Medium] Splicing data from a large folio into KCM (splice()/sendfile()
-  with MSG_SPLICE_PAGES) charges the whole folio for the first page…
-- [Medium] net: kcm: commit message omits user-visible EMSGSIZE and
-  sndbuf changes
-- [Low] The new charging helpers call sk_wmem_schedule(), sk_mem_charge()
-  and sk_mem_uncharge(), but kcm_proto (net/kcm/kcmsock.c:1993-1997)…
-- [Low] The commit message for "net: kcm: account retained message
-  memory" does not describe the bug or its impact, and it leaves out…
+- [High] net: kcm: missing kcm_push() before waiting in kcm_sendmsg()
+  head loop
+- [Medium] Neither commit in the series says that KCM transmit behaviour
+  visible to userspace has changed.
+- [Medium] The new kcm.rst text says that lowering the live SO_SNDBUF can
+  stop appends or discard an unfinished SOCK_DGRAM message, and that…
+- [Medium] The new kcm.rst text (lines 106-110) says the budget
+  conservatively charges 'backing memory retained by page fragments' and…
+- [Medium] net: kcm: double memory charge on coalescing and same-folio
+  fragments
+- [Low] The new paragraph (Documentation/networking/kcm.rst:105-111) does
+  not say which socket's buffer sets the budget.
 
 --
 
-net: kcm: account retained message memory
+net: kcm: document transmit memory budget
 
-This patch charges skb metadata and page backing for KCM messages under
-construction against sk_wmem_queued, bounded by the sndbuf captured when
-the message starts, and uncharges on send, error and release paths. It
-also replaces skb_splice_from_iter() with a page-at-a-time
-kcm_splice_from_iter(), and sk_stream_wait_memory() with a private
-kcm_wait_memory().
+This commit adds two paragraphs to Documentation/networking/kcm.rst. They
+describe the per-message SO_SNDBUF transmit budget added by the preceding
+commit "net: kcm: account retained message memory". The text covers what
+is charged to the budget, when EMSGSIZE is returned, and how a later
+SO_SNDBUF change affects a message that is already being built.
 
-Link: https://bugtracker.nebusec.ai/f/12034
-
-> Charge retained page backing and skb metadata while constructing KCM
-> messages, and release the charge on send and error paths.
-
-[Severity: Low]
-Could the commit message describe the bug being fixed and its impact?
-
-Before this patch, a continued seq_skb in kcm_sendmsg() jumped straight
-to start. The copy loop only checked sk_page_frag_refill() and
-sk_wmem_schedule(), and sk_wmem_schedule() is a no-op for KCM. An
-unprivileged user could therefore build an unbounded, unaccounted
-message.
-
-The patch also makes several changes that the message does not mention:
-
-  - skb_splice_from_iter() is replaced with kcm_splice_from_iter()
-  - splice now honours sysctl_max_skb_frags
-  - kcm_wait_memory() is added as a private variant of
-    sk_stream_wait_memory(), with new EMSGSIZE exits and different backoff
-  - uncharge handling changes in kcm_write_msgs() and kcm_release()
-
-The follow-up patch "net: kcm: document transmit memory budget" documents
-the new EMSGSIZE semantics. The DoS impact and the helper replacements are
-still undescribed, which makes it harder for stable backporters to judge
-the risk.
-
-> diff --git a/net/kcm/kcmsock.c b/net/kcm/kcmsock.c
-> index ca789812124e8..bbb5fdf4a15db 100644
-> --- a/net/kcm/kcmsock.c
-> +++ b/net/kcm/kcmsock.c
-
-[ ... ]
-
-> @@ -50,6 +53,195 @@ static inline struct kcm_tx_msg *kcm_tx_msg(struct sk_buff *skb)
->  	return (struct kcm_tx_msg *)skb->cb;
->  }
->  
-> +/* Return true when @head already retains a fragment from @folio. */
-> +static bool kcm_skb_has_folio(const struct sk_buff *head,
-> +			      const struct folio *folio)
-> +{
-> +	const struct sk_buff *skb, *frag;
-> +	int i;
-> +
-> +	for (skb = head; skb; skb = skb->next) {
-> +		for (i = 0; i < skb_shinfo(skb)->nr_frags; i++)
-> +			if (page_folio(skb_frag_page(&skb_shinfo(skb)->frags[i])) ==
-> +			    folio)
-> +				return true;
-> +
-> +		skb_walk_frags(skb, frag)
-> +			if (kcm_skb_has_folio(frag, folio))
-> +				return true;
-> +	}
-> +
-> +	return false;
-> +}
-
-[Severity: High]
-Is this walk quadratic in the number of frag_list skbs?
-
-kcm_alloc_frag_skb() chains frag skbs as head->frag_list -> F1 -> F2 ...
-through ->next. When this is called on head, skb_walk_frags(head) visits
-each Fj and recurses into kcm_skb_has_folio(Fj). The outer loop of that
-call then walks Fj, Fj+1, ... Fk again through skb->next.
-
-A miss therefore costs k(k+1)/2 skb visits. Each visit scans up to
-MAX_SKB_FRAGS (or sysctl_max_skb_frags) frags with page_folio().
-
-The walk runs on every non-coalescing append, from
-kcm_page_backing_charge() in the splice path and from
-kcm_pfrag_backing_charge() in the copy path. It holds lock_sock() and
-kcm->tx_mutex and never calls cond_resched().
-
-On the splice path userspace can make k large cheaply. 1-byte,
-non-adjacent segments from a folio already in the message cost 1 byte
-each, plus about one skb truesize per 17 frags. After that, each segment
-from a new folio forces a full miss walk.
-
-With the default wmem_max this is milliseconds per miss. With a tuned
-wmem_max of 16MB or more, k can reach tens of thousands. Can this cause
-soft lockups or RCU stalls on non-preemptible kernels? kcm_create() has no
-capability check, so an unprivileged user can trigger it.
-
-> +
-> +static size_t kcm_page_backing_charge(const struct sk_buff *head,
-> +				      struct page *page, size_t len)
-> +{
-> +	struct folio *folio = page_folio(page);
-> +
-> +	if (kcm_skb_has_folio(head, folio))
-> +		return 0;
-> +
-> +	/* A page reference pins the entire folio, regardless of @len. */
-> +	return folio_size(folio) - len;
-> +}
+> Document the per-message SO_SNDBUF budget used while KCM builds and
+> queues a message.
 
 [Severity: Medium]
-What happens when splice() or sendfile() gives KCM a subpage of a large
-folio? kcm_splice_from_iter() computes:
+Should this commit, or the preceding one, say that this budget is a new
+restriction that userspace can see?
 
-	charge = kcm_page_backing_charge(head, page, part);
-	charge += part;
+At baseline, kcm_sendmsg() only checked sk_stream_memory_free() when a
+send started. Otherwise it waited in sk_stream_wait_memory(). Nothing
+capped a KCM message at sk_sndbuf.
 
-That charge equals folio_size(folio). The function then fails hard:
+After the series, kcm_sendmsg() does this:
+
+	sndbuf = READ_ONCE(sk->sk_sndbuf);
+	if (msg_data_left(msg) > sndbuf) {
+		err = -EMSGSIZE;
+		goto out_error;
+	}
+
+It also fails when head->truesize > sk_sndbuf - msg_data_left(msg). With
+default buffers (sk_sndbuf around 208 KiB), a 256 KiB KCM datagram used
+to succeed and now fails with EMSGSIZE.
+
+kcm_pfrag_backing_charge() also charges each new message for the whole
+page frag:
+
+	/* The retained reference pins the whole page-frag allocation. */
+	return pfrag->size - len;
+
+For an order-3 frag that is 32 KiB. With SO_SNDBUF at about 16 KiB or
+less, every non-splice send fails this check in kcm_sendmsg(), even a
+1-byte send:
+
+	if (padding > msg_space || copy > msg_space - padding) {
+		err = -EMSGSIZE;
+		goto out_error;
+	}
+
+At default settings, only about sk_sndbuf / 32 KiB small messages can be
+queued at once.
+
+The preceding commit's message only talks about charging retained backing
+and exact truesize admission. It still carries "Fixes: ab7ac4eb9832", so
+it is a stable candidate. This commit has no Fixes: or stable linkage, and
+its message does not say the behaviour is new.
+
+Would a stable backport ship new EMSGSIZE failures, for workloads that
+used to succeed, without telling backporters or users?
+
+> diff --git a/Documentation/networking/kcm.rst b/Documentation/networking/kcm.rst
+> index 07778f29211c4..208b7303ddb76 100644
+> --- a/Documentation/networking/kcm.rst
+> +++ b/Documentation/networking/kcm.rst
+> @@ -102,6 +102,21 @@ greater than this limit a corresponding error (EMSGSIZE) is posted on the TCP
+>  socket. The BPF program may also enforce a maximum messages size and report an
+>  error when it is exceeded.
+>  
+> +On transmit, each KCM message has a memory budget derived from the socket's
+> +SO_SNDBUF when construction starts. The budget accounts for payload bytes,
+
+[Severity: Low]
+Which socket does "the socket's SO_SNDBUF" refer to here?
+
+This paragraph sits in the TCP socket management subsection. It comes
+right after text saying that the receive limit comes from the receive
+socket buffer on the attached TCP socket (SO_RCVBUF). In that context it
+reads as the attached TCP socket's SO_SNDBUF.
+
+The code only uses the KCM socket's own buffer. In kcm_sendmsg(), sk is
+sock->sk, which is the KCM socket:
+
+	sndbuf = READ_ONCE(sk->sk_sndbuf);
+
+That value is stored in kcm_tx_msg(head)->sndbuf. The TCP socket's
+SO_SNDBUF is never read.
+
+The budget is also compared against sk_sndbuf, which setsockopt() stores
+as twice the requested value. Relative to the value the user set, the
+limit can be almost twice what "SO_SNDBUF" suggests.
+
+Could the text name the KCM socket explicitly and mention the doubling?
+
+> +skb metadata, and conservatively charged backing memory retained by page
+> +fragments. Consequently, the payload limit can be smaller than SO_SNDBUF;
+> +small SO_SNDBUF values can reject a small payload when the required backing
+> +allocation does not fit.
+
+[Severity: Medium]
+This says the backing charge comes from page fragments and only matters
+for small SO_SNDBUF values. Is that also true for the MSG_SPLICE_PAGES
+path?
+
+For splice(), sendfile() or vmsplice() into a KCM socket,
+kcm_splice_from_iter() calls kcm_page_backing_charge(). For the first page
+of a folio that is not already in the message, it charges the whole folio:
+
+	/* A page reference pins the entire folio, regardless of @len. */
+	return folio_size(folio) - len;
+
+It then checks:
 
 	if (txm->wmem_charge > txm->sndbuf ||
 	    charge > txm->sndbuf - txm->wmem_charge) {
@@ -220,453 +208,181 @@ That charge equals folio_size(folio). The function then fails hard:
 		goto revert;
 	}
 
-filemap_splice_read() hands out subpages of page cache folios (XFS, ext4
-with large folios, tmpfs huge=always). vmsplice of anonymous THP behaves
-the same way.
+kcm_sendmsg() then sends that error to out_error.
 
-With a 2MB folio the charge is larger than any sndbuf an unprivileged
-user can set (2 * wmem_max, about 425984 by default). Every splice into
-AF_KCM from such data would then fail with EMSGSIZE:
+Large folios charge 2 MiB or more. Examples are 2 MiB page cache folios on
+large-folio filesystems and vmspliced THP anonymous memory. Without
+SO_SNDBUFFORCE, sk_sndbuf is capped at 2 * wmem_max, which is 425984 bytes
+by default.
 
-  sendfile(kcm_fd, file_fd)
-    splice_to_socket()
-      kcm_sendmsg(MSG_SPLICE_PAGES)
-        kcm_splice_from_iter()
+Would every such splice then fail with EMSGSIZE, for any payload length
+(even 1 byte) and any SO_SNDBUF setting? At baseline,
+skb_splice_from_iter() charged only the copied bytes, and these splices
+worked.
 
-Folios of 64KB to 512KB also sharply limit each message. The dedup only
-applies within one message, so every message pays for the whole folio
-again.
+Should the documentation cover this case, or should the folio-sized
+splice charge be revisited?
 
-The follow-up patch "net: kcm: document transmit memory budget" mentions
-conservative backing charges in general. It does not say that splice from
-large-folio files becomes impossible. Is that intended?
-
-[ ... ]
-
-> +static bool kcm_wmem_charge(struct sock *sk, struct kcm_tx_msg *txm,
-> +			    size_t charge)
-> +{
-> +	int space = sk_stream_wspace(sk);
+> +Backing shared by separate messages may be charged to each message.
 > +
-> +	if (txm->wmem_charge < 0 || charge > INT_MAX ||
-> +	    charge > INT_MAX - txm->wmem_charge ||
-> +	    space < 0 || charge > (size_t)space ||
-> +	    txm->wmem_charge > txm->sndbuf ||
-> +	    charge > txm->sndbuf - txm->wmem_charge ||
-> +	    !sk_wmem_schedule(sk, (int)charge))
-> +		return false;
-> +
-> +	sk_wmem_queued_add(sk, (int)charge);
-> +	sk_mem_charge(sk, (int)charge);
-
-[Severity: Low]
-Do sk_wmem_schedule() and sk_mem_charge() do anything for KCM? kcm_proto
-does not set memory_allocated:
-
-static struct proto kcm_proto = {
-	.name	= "KCM",
-	.owner	= THIS_MODULE,
-	.obj_size = sizeof(struct kcm_sock),
-};
-
-So sk_has_account() is false. sk_wmem_schedule() always returns true, and
-sk_mem_charge() and sk_mem_uncharge() do nothing.
-
-That makes the !sk_wmem_schedule() term here unreachable. The same goes
-for this new branch in the copy path of kcm_sendmsg():
-
-	if (!sk_wmem_schedule(sk, copy)) {
-		if (padding)
-			kcm_wmem_uncharge(sk, txm, padding);
-		goto wait_for_memory;
-	}
-
-The only real effect is the sk_wmem_queued adjustment, which is checked
-against sk_sndbuf. Nothing is charged to the protocol or to memcg.
-
-The new struct comment ("Payload, skb metadata and conservative page
-backing charge") and the subject ("account retained message memory")
-read as if real memory accounting happens. Could the wording be adjusted,
-or the dead branches dropped?
-
-[ ... ]
-
-> @@ -750,12 +942,119 @@ static void kcm_push(struct kcm_sock *kcm)
-
-[ ... ]
-
-> +/* Wait for space without sleeping forever if sndbuf shrinks below head. */
-> +static int kcm_wait_memory(struct sock *sk, long *timeo_p,
-> +			   struct sk_buff *head, size_t min_space,
-> +			   bool memory_failure)
-> +{
-
-[ ... ]
-
-> +	add_wait_queue(sk_sleep(sk), &wait);
-> +	while (1) {
-> +		int space = sk_stream_wspace(sk);
-> +		size_t sndbuf = READ_ONCE(sk->sk_sndbuf);
-> +
-> +		sk_set_bit(SOCKWQ_ASYNC_NOSPACE, sk);
-> +
-> +		if (READ_ONCE(sk->sk_err)) {
-> +			err = -sock_error(sk);
-> +			if (!err)
-> +				err = -EPIPE;
-> +			goto out;
-> +		}
+> +Increasing SO_SNDBUF does not enlarge an already-started message. Lowering
+> +the live SO_SNDBUF can prevent further appends; an unfinished SOCK_DGRAM
+> +message can be discarded, while SOCK_SEQPACKET preserves its partial-message
+> +semantics. An impossible message budget can return EMSGSIZE. Temporary
+> +socket-wide write-space exhaustion follows the normal blocking or EAGAIN
+> +semantics, and SOCK_SEQPACKET can return a partial byte count after progress.
 
 [Severity: High]
-Does this return a positive errno? sock_error() already returns a
-negative value:
+Does the blocking or EAGAIN behaviour described here hold when earlier
+messages were queued with MSG_BATCH?
 
-	err = xchg(&sk->sk_err, 0);
-	return -err;
-
-So -sock_error(sk) becomes, for example, +EPIPE (32), and the !err check
-does not catch it.
-
-kcm_sendmsg() then goes to out_error. On SOCK_DGRAM, or SOCK_SEQPACKET
-with copied == 0, it frees the message. sk_stream_error() only rewrites
--EPIPE, so sendmsg() returns 32 as if 32 bytes had been sent. The socket
-error has also been consumed by the xchg() and is never reported.
-
-kcm->sk.sk_err can be set by report_csk_error() from kcm_tx_work() while
-a sender sleeps here, because sk_wait_event() drops the socket lock. This
-is less likely in practice because kcm_write_msgs() only returns a
-negative value on its WARN paths.
-
-In-kernel callers trust the positive return. splice_to_socket() does
-"spliced += ret; len -= ret;" and then consumes ret bytes from the pipe
-ring. If the bvec held fewer bytes, can it walk past pipe->head and call
-pipe_buf_release() on a buffer whose ops are NULL?
-
-The old sk_stream_wait_memory() returned -EPIPE in this case.
-
-[ ... ]
-
-> @@ -767,35 +1066,80 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
-
-[ ... ]
-
->  	if (msg_data_left(msg)) {
-> -		/* New message, alloc head skb */
-> -		head = alloc_skb(0, sk->sk_allocation);
-> -		while (!head) {
-> -			kcm_push(kcm);
-> -			err = sk_stream_wait_memory(sk, &timeo);
-> +		for (;;) {
-> +			int space;
-> +
-> +			head = alloc_skb(0, sk->sk_allocation);
-> +			if (!head) {
-> +				err = kcm_wait_memory(sk, &timeo, NULL,
-> +						      SKB_TRUESIZE(0), true);
-> +				if (err)
-> +					goto out_error;
-> +				continue;
-> +			}
-> +
-
-[ ... ]
-
-> +			space = sk_stream_wspace(sk);
-> +			if (space >= 0 && (size_t)space >= skb_charge)
-> +				goto charge_head;
-> +
-> +			kfree_skb(head);
-> +			head = NULL;
-> +			err = kcm_wait_memory(sk, &timeo, NULL, skb_charge, false);
->  			if (err)
->  				goto out_error;
-> +			continue;
->  
-> -			head = alloc_skb(0, sk->sk_allocation);
-> +charge_head:
-> +			kcm_tx_msg(head)->sndbuf = sndbuf;
-> +			kcm_tx_msg(head)->wmem_charge = 0;
-> +			if (kcm_wmem_charge(sk, kcm_tx_msg(head), skb_charge))
-> +				break;
-> +
-> +			kfree_skb(head);
-> +			head = NULL;
-> +			err = sk_stream_wait_memory(sk, &timeo);
-> +			if (err)
-> +				goto out_error;
->  		}
-
-[Severity: High]
-Does this charge the same folio twice within one message?
-
-The commit message says "Avoid charging a folio repeatedly within
-one message". In practice, every fragment after the first one from a
-folio has its payload charged again, on top of a backing charge that
-already covered it.
-
-iov_iter_extract_pages() is called with maxpages = 1, so a splice of
-a multi-page folio arrives one subpage at a time. On the first
-subpage, kcm_page_backing_charge() returns folio_size(folio) - part,
-and adding part makes the charge the whole folio.
-
-On each later subpage of the same folio, skb_can_coalesce() is false
-because the struct page differs. kcm_skb_has_folio() now returns
-true, so the backing charge is 0, but charge += part still adds the
-payload a second time. Coalesced sub-page splices hit the same thing
-through charge = part.
-
-For a 128KB folio the message is charged 131072 + 31 * 4096 = 258048
-bytes for 128KB of retained memory. That is already more than the
-default sndbuf of 212992, so kcm_splice_from_iter() returns EMSGSIZE.
-
-The copy path in kcm_sendmsg() has the same shape. The first
-non-merging write into a pfrag charges padding = pfrag->size - copy
-through kcm_wmem_charge(). It also charges copy through
-skb_copy_to_page_nocache() and txm->wmem_charge += copy, which makes
-pfrag->size in total.
-
-Two kinds of later write charge copy again:
-
-  - a write that coalesces into the same pfrag (merge == true), for
-    example a MSG_MORE or non-EOR continuation
-  - a write that lands in the same folio after a frag_list rollover,
-    where kcm_pfrag_backing_charge() returns 0
-
-One 32KB pfrag can therefore be charged close to 64KB against
-txm->sndbuf and sk_wmem_queued.
-
-Everything is uncharged symmetrically, so nothing leaks. But messages
-that fit in sndbuf fail with EMSGSIZE, or wait for space they do not
-need.
-
-Was the intent that the backing charge reserves the unused remainder
-of the folio? In that case, bytes later placed into that remainder
-should consume the reservation instead of being added on top. If so,
-it looks like the padding charged per folio needs to be tracked, so
-that later fragments can be netted against it.
-
-[Severity: High]
-Can this sleep forever when earlier messages were queued with MSG_BATCH?
-
-The removed code always called kcm_push(kcm) before
-sk_stream_wait_memory(). The new loop calls kcm_wait_memory() directly.
-The fallback after a failed kcm_wmem_charge() also calls
-sk_stream_wait_memory() without a push.
-
-sendmmsg() sets MSG_BATCH on every message except the last. For those
-messages the eor path in kcm_sendmsg() only does this:
+When a message completes with MSG_BATCH set, kcm_sendmsg() leaves it on
+sk->sk_write_queue and only does:
 
 	if (msg->msg_flags & MSG_BATCH) {
 		kcm->tx_wait_more = true;
 
-No psock is reserved, so psock_write_space() never queues tx_work. The
-kcm is not on mux->kcm_tx_waiters either, so psock_now_avail() will not
-queue it. The space held by the batched messages is only released by
-kcm_wmem_uncharge_msg() inside kcm_write_msgs(), and nothing calls it.
+It does not call kcm_write_msgs(), reserve a psock or queue tx_work.
+sendmmsg() sets MSG_BATCH on every message but the last, so this is the
+normal batching path.
 
-Each batched message charges the head truesize plus a full 32KB pfrag
-page. If SO_SNDBUF is sized so that these leave less than one head
-truesize free, kcm_stream_has_space() can never become true. Variable-size
-traffic can reach the same state.
+At baseline, kcm_sendmsg() called kcm_push(kcm) before each wait, so
+batched messages were flushed before the sender slept. The rewritten
+head loop waits without it in three places:
 
-With the default sk_sndtimeo of MAX_SCHEDULE_TIMEOUT, the task sleeps
-until a signal arrives. It holds kcm->tx_mutex the whole time, so every
-other sender on the socket blocks in mutex_lock(). This is reachable by
-unprivileged users.
+- the alloc_skb() failure path (kcm_wait_memory(..., true))
+- the sk_stream_wspace() < skb_charge path
+  (kcm_wait_memory(..., false))
+- the kcm_wmem_charge() failure path (sk_stream_wait_memory())
 
-Should both waits here be preceded by kcm_push(kcm), as before?
+If the batched messages leave less than head->truesize of write space,
+the next message frees head and sleeps in kcm_wait_memory(). At that
+point:
 
-[ ... ]
+- no psock has been reserved for this KCM socket
+- the socket is not on mux->kcm_tx_waiters
+- tx_work is not queued
+- kcm->tx_mutex is held across kcm_sendmsg()
 
-> @@ -809,65 +1153,129 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
+Nothing will drain sk_write_queue or call sk_write_space().
 
-[ ... ]
+A blocking sendmsg() or sendmmsg() then sleeps until a signal or
+SO_SNDTIMEO, holding tx_mutex and blocking every other sender on the
+socket. With MSG_DONTWAIT the call returns -EAGAIN, even though
+flushing the batch would have freed the space.
 
->  		} else {
-> -			copy = min_t(int, msg_data_left(msg),
-> +			size_t padding = 0;
-> +
-> +			copy = min_t(size_t, msg_data_left(msg),
->  				     pfrag->size - pfrag->offset);
-> -			if (!sk_wmem_schedule(sk, copy))
-> +			if (!merge) {
-> +				padding = kcm_pfrag_backing_charge(head, pfrag, copy);
-> +				if (padding > msg_space || copy > msg_space - padding) {
-> +					err = -EMSGSIZE;
-> +					goto out_error;
-> +				}
+Should these wait paths call kcm_push(kcm) before sleeping, as the
+baseline code did?
 
 [Severity: Medium]
-Can one transient sk_page_frag_refill() failure make every later non-splice
-send on this socket fail with EMSGSIZE?
+Does this accounting charge the same bytes twice within one message?
 
-For the first chunk on a new pfrag page, padding + copy equals
-pfrag->size. That is 32KB, or PAGE_SIZE on the order-0 fallback, even for
-a 1-byte write.
+In kcm_sendmsg(), the first append from a fresh page frag (!merge)
+charges the unused tail of the frag up front:
 
-When sk_page_frag_refill() fails, it calls sk_stream_moderate_sndbuf():
+	padding = kcm_pfrag_backing_charge(head, pfrag, copy);
+	...
+	if (padding &&
+	    !kcm_wmem_charge(sk, txm, padding))
+		goto wait_for_memory;
+
+skb_copy_to_page_nocache() then charges copy through
+sk_wmem_queued_add() and sk_mem_charge(), and txm->wmem_charge += copy
+follows. padding + copy equals pfrag->size, so the whole frag is
+already charged to the message.
+
+The next append may coalesce into that frag (merge is true). Examples
+are a follow-up MSG_MORE send on SOCK_DGRAM, or a SOCK_SEQPACKET send
+without MSG_EOR. The same code then charges copy again through
+skb_copy_to_page_nocache() and txm->wmem_charge. Those bytes were
+already covered by padding. The same happens for a non-coalescing
+fragment where kcm_pfrag_backing_charge() returns 0. A 32 KiB frag can
+end up charged at close to 64 KiB.
+
+kcm_splice_from_iter() has the same pattern:
+
+	charge = part;
+	if (!skb_can_coalesce(skb, i, page, off)) {
+		...
+		charge = kcm_page_backing_charge(head, page, part);
+		charge += part;
+	}
+
+The first segment of a folio charges folio_size(folio). A later segment
+that coalesces into the same page still charges part. A segment from
+another subpage of the same folio gets 0 from kcm_page_backing_charge()
+but still adds part. In both cases the bytes are charged on top of a
+folio that is already fully charged.
+
+Nothing leaks, because kcm_wmem_uncharge_msg() returns
+txm->wmem_charge. But a message that fits well within the budget
+described here can fail with EMSGSIZE, or wait for write space it does
+not need. The text only says that backing shared by separate messages
+may be charged more than once. It does not mention double counting
+inside a single message.
+
+Should the merge and same-folio paths avoid charging bytes that the
+earlier backing charge already covered? Or, if this is intended, should
+the documentation say so?
+
+[Severity: Medium]
+Is this accurate when the kernel lowers the live sk_sndbuf, rather than
+the user?
+
+In kcm_sendmsg(), a failed page frag refill does this:
+
+	if (!sk_page_frag_refill(sk, pfrag))
+		goto wait_for_memory;
+
+On failure, sk_page_frag_refill() does:
+
+	if (!sk->sk_bypass_prot_mem)
+		sk_enter_memory_pressure(sk);
+
+	sk_stream_moderate_sndbuf(sk);
+
+	return false;
+
+For sockets that never set SO_SNDBUF (no SOCK_SNDBUF_LOCK),
+sk_stream_moderate_sndbuf() writes:
 
 	val = min(sk->sk_sndbuf, sk->sk_wmem_queued >> 1);
 	...
 	WRITE_ONCE(sk->sk_sndbuf, max_t(u32, val, SOCK_MIN_SNDBUF));
 
-On an idle socket this leaves sk_sndbuf at about 4608 bytes. Nothing in
-net/kcm writes sk_sndbuf again; it stays that way unless userspace sets
-SO_SNDBUF, and moderation is skipped only when SOCK_SNDBUF_LOCK is set.
+Then wait_for_memory in kcm_sendmsg() does:
 
-msg_space is then about 4608 minus the head truesize, which is below
-4096. Every later non-splice sendmsg, and any pending seq_skb
-continuation, then gets EMSGSIZE from one of three places. The first is
-this padding check. The second is the loop-top check:
+	/* sndbuf can shrink while page-frag allocation moderates it. */
+	if (!head ? min_space > READ_ONCE(sk->sk_sndbuf) :
+	    kcm_tx_msg(head)->wmem_charge > READ_ONCE(sk->sk_sndbuf) || ...) {
+		err = -EMSGSIZE;
+		goto out_error;
 
-		if (txm->wmem_charge >= txm->sndbuf ||
-		    txm->wmem_charge >= READ_ONCE(sk->sk_sndbuf)) {
-			err = -EMSGSIZE;
-			goto out_error;
-		}
+The check at the top of the send loop does the same. It fires whenever the
+message being built is more than half of sk_wmem_queued. That is the usual
+case when nothing else is queued, because the first fragment already
+charges about 32 KiB.
 
-The third is the set of checks under wait_for_memory.
+out_error then frees the SOCK_DGRAM message:
 
-Before this patch, moderation only made sk_stream_memory_free() block
-until the queue drained, and the socket then recovered.
+	} else {
+		if (head)
+			kcm_wmem_uncharge_msg(sk, head);
+		kfree_skb(head);
+		kcm->seq_skb = NULL;
+	}
 
-The follow-up patch "net: kcm: document transmit memory budget" covers
-small SO_SNDBUF values set by the user. It does not cover this
-kernel-internal moderation after a transient allocation failure. Should
-this case wait rather than fail permanently?
+Nothing in net/kcm writes sk_sndbuf back, so the lowered value stays
+until the user calls setsockopt(SO_SNDBUF). If it ends up below about
+33 KiB, every later non-splice send that needs a fresh 32 KiB frag fails
+with EMSGSIZE.
 
-[ ... ]
+Can a transient allocation failure, rather than a user SO_SNDBUF change,
+discard a message and leave the socket unable to send from then on?
 
-> @@ -767,35 +1066,80 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
->  	/* Per tcp_sendmsg this should be in poll */
->  	sk_clear_bit(SOCKWQ_ASYNC_NOSPACE, sk);
->  
-> -	if (sk->sk_err)
-> -		goto out_error;
-> -
->  	if (kcm->seq_skb) {
->  		/* Previously opened message */
->  		head = kcm->seq_skb;
->  		skb = kcm_tx_msg(head)->last_skb;
-> -		goto start;
-> +		sndbuf = kcm_tx_msg(head)->sndbuf;
->  	}
->  
-> -	/* Call the sk_stream functions to manage the sndbuf mem. */
-> -	if (!sk_stream_memory_free(sk)) {
-> -		kcm_push(kcm);
-> -		sk_set_nospace(sk);
-> -		err = sk_stream_wait_memory(sk, &timeo);
-> -		if (err)
-> +	if (sk->sk_err)
-> +		goto out_error;
-> +
-> +	if (head) {
-> +		struct kcm_tx_msg *txm = kcm_tx_msg(head);
-> +
-> +		/* Do not let a message grow beyond its original sndbuf limit. */
-> +		if (msg_data_left(msg) &&
-> +		    (txm->wmem_charge > sndbuf ||
-> +		     msg_data_left(msg) > sndbuf - txm->wmem_charge)) {
-> +			err = -EMSGSIZE;
->  			goto out_error;
-> +		}
-> +		goto start;
-> +	}
-> +
-> +	sndbuf = READ_ONCE(sk->sk_sndbuf);
-> +	if (msg_data_left(msg) > sndbuf) {
-> +		err = -EMSGSIZE;
-> +		goto out_error;
->  	}
->  
->  	if (msg_data_left(msg)) {
-> -		/* New message, alloc head skb */
-> -		head = alloc_skb(0, sk->sk_allocation);
-> -		while (!head) {
-> -			kcm_push(kcm);
-> -			err = sk_stream_wait_memory(sk, &timeo);
-> +		for (;;) {
-> +			int space;
-> +
-> +			head = alloc_skb(0, sk->sk_allocation);
-> +			if (!head) {
-> +				err = kcm_wait_memory(sk, &timeo, NULL,
-> +						      SKB_TRUESIZE(0), true);
-> +				if (err)
-> +					goto out_error;
-> +				continue;
-> +			}
-> +
-> +			sndbuf = READ_ONCE(sk->sk_sndbuf);
-> +			skb_charge = head->truesize;
-> +			if (msg_data_left(msg) > sndbuf ||
-> +			    skb_charge > sndbuf - msg_data_left(msg)) {
-> +				kfree_skb(head);
-> +				head = NULL;
-> +				err = -EMSGSIZE;
-> +				goto out_error;
-> +			}
-> +
-> +			space = sk_stream_wspace(sk);
-> +			if (space >= 0 && (size_t)space >= skb_charge)
-> +				goto charge_head;
-> +
-> +			kfree_skb(head);
-> +			head = NULL;
-> +			err = kcm_wait_memory(sk, &timeo, NULL, skb_charge, false);
->  			if (err)
->  				goto out_error;
-> +			continue;
->  
-> -			head = alloc_skb(0, sk->sk_allocation);
-> +charge_head:
-> +			kcm_tx_msg(head)->sndbuf = sndbuf;
-> +			kcm_tx_msg(head)->wmem_charge = 0;
-> +			if (kcm_wmem_charge(sk, kcm_tx_msg(head), skb_charge))
-> +				break;
-> +
-> +			kfree_skb(head);
-> +			head = NULL;
-> +			err = sk_stream_wait_memory(sk, &timeo);
-> +			if (err)
-> +				goto out_error;
->  		}
->  
->  		skb = head;
-
-[Severity: Medium]
-Could the commit message describe what changes for applications
-calling sendmsg() on AF_KCM?
-
-As far as I can tell, kcm_sendmsg() never returned EMSGSIZE to
-userspace before this patch. An EMSGSIZE from skb_splice_from_iter()
-was turned into a wait. After this patch:
-
-  - a new message larger than sk_sndbuf fails at once with EMSGSIZE
-  - the sndbuf seen at message start is saved in txm->sndbuf, and a
-    continuation (MSG_MORE on SOCK_DGRAM, no MSG_EOR on
-    SOCK_SEQPACKET) that would grow the message past it fails with
-    EMSGSIZE
-  - wait_for_space, wait_for_memory and kcm_wait_memory() return
-    EMSGSIZE instead of blocking when the live sk_sndbuf drops below
-    what the pending message still needs
-  - on SOCK_DGRAM such a failure discards the whole pending message,
-    while SOCK_SEQPACKET keeps it open and may return a partial count
-
-The changelog only describes the internal charging. The patch carries
-a Fixes: tag, so it is likely to be backported to stable on its own,
-without the follow-up "net: kcm: document transmit memory budget"
-patch. The changelog is therefore where backporters and users will
-learn that existing applications can start seeing EMSGSIZE.
-
-I believe the v2 review also asked for the following to be spelled
-out here:
-
-  - the new per-message limit
-  - the EMSGSIZE cases
-  - the blocking and EAGAIN behaviour
-  - the SOCK_DGRAM versus SOCK_SEQPACKET difference
+The text above says temporary write-space exhaustion leads to blocking or
+EAGAIN. At baseline, the same refill failure waited in
+sk_stream_wait_memory() and retried.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796951967.git.zihanx%40nebusec.ai
