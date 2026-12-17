@@ -1,55 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797525681;
-	b=tDLCwkcrN9mN1lm/faRz9+cBhxxHa+6WnUC0BJEINBTmVHubxZ/h6tT9Wb42guI6WtXq
-	 68YJO0oQkEaEm3qBSayjMJ4wGEyP2qQoNLsCoZbPa3ml1nlcSqEPYJdca2jMBanotbb92
-	 zZ45PCF4WYuLmRkbu+h32e8ac38eiPprhsMtMGDyob0OPqHpNco0r3GCYl7U/xnWpODUd
-	 yArTWSVtXrpsWZO1txECo/R6/3MOp33lbWQl9b/s63i4HXpr4KKy3zgK+WN79Y/lBn7f/
-	 dybN646hlsCS7NC71S5HeV32+QBr0PAgMXM3kEa6iRK/NXdM477l8i9XHNi+8etLowA==
+	t=1797525742;
+	b=ky9zNelFZfXfgEeIHqwcgBHXJC7+xRsHRTwmYh0vDqBOyJ6mWU7PwC2vQdwW5KNmxiEu
+	 UXpQeRHvvtT2G+hi9d+9XH+U//MyyQaP6QN2kIl7a+XaE5eC0yt8vYydtpEu6xdyuS8C/
+	 psV55UvJCig2LyZvYXbpRtgVWEzLC3ewBcKJA5xW0XpquqmBmqVkZu6Y2TQy94erE1X0O
+	 wYK6ksjFPbuV5W6VNd1TvJtUBx/7502oogTNWaivsNLRDapeIcN6FBwl8FT/d0dm0GTMn
+	 ZLuBmUTloM6kofC7aOYA03Q7KKy21mMIZBSTjIMBog22NE3hJGF7QAW3v5abOeCXoug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525681;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Q5LM5OhjtbWL0oeHKyN5amFpsIWz3ZMzsdVrdqfq7z8=;
-	b=rPp8+ivQQkMrUcDzUIyw/WtJbUucdv4bw/U7e2eFYbjErpjrNhj7zENNmDcPqIndkESK
-	 5f8YMIFMrqqs2hXoTLCr7b12EfxKXy45qW20xNJlTqnKdDPUC+KPTn0ittXwEkEzBzCq5
-	 nY9o4x3oATMVW9WncxWf2dESizu9Ak+RP7WAN5BJJ59wifKYsOViDK47iQYVe3j6fsP+L
-	 sXMX4awOTB1ppWnY5xDvAlh5ghLGd3kuL1V1o8/D9cbEIduB0NR7cjHjrhopUXM67x2XH
-	 xspb3JmLJUuGXnZkTI03unU7Rq2qIS51hfokFfROmaJKvKlyEjWJ25H1TQ6w3/7MxHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525742;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=9Swi5xHwMR/tx4kwdE+YdXAfraVbiTih5RqZivYlrJk=;
+	b=e1IFh+rdwP9RwlTrMMTXIbaAFyxTq+RFrJEo4NL/Oa0dMZSXJb9Tz6zyadLFDAhUtf4+
+	 Q6VR/i3uxYpWC094nAwaMreAmauUtkFYl4h0Y0JWfLaTWMPHpv2m03qePJ8z8lgGuJ6pY
+	 S5flbQR/PK1kUhAmScJL7dFxIhZElvRoo7EKGLA3PxDkbBGC30Bdy/5X4uGXMTxUeToAi
+	 iQT/3uAzH9pH+FUv7ti5W/AgrOucI0Rcf0MzaMLUrTH+vn7nmz2UJrCwPIHI2H8E/qjrP
+	 oqqP6t/NlFeOaMihUg8OvmQ/oSQuo9iEp5jomCiYZUpp476AsabbsDWGWur5oCAzJaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOYkQmjX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=verbum.org;
+	spf=pass smtp.mailfrom=verbum.org;
+	dkim=pass header.d=verbum.org header.i=@verbum.org header.a=rsa-sha256 header.s=fm1 header.b=aRyePEcF;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WKEDLRJO;
+	arc=none smtp.remote-ip=103.168.172.140
+Received: from flow-a5-smtp.messagingengine.com (flow-a5-smtp.messagingengine.com [103.168.172.140])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E4E5606A32E
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 16:41:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02C54606A338
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 16:42:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02C54606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=verbum.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=verbum.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOYkQmjX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C27B01F000E7
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 16:41:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797525680;
-	bh=Q5LM5OhjtbWL0oeHKyN5amFpsIWz3ZMzsdVrdqfq7z8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=cOYkQmjXwrgmog+BEesOYRgkiX9QzONhkaFh24wdUUxY/pEl464weoB5bxTiZwEk5
-	 HAItXTx6yfP5hUnkyKlevVtmWnAuQKMR6g5jox4gQBMCjtAuYJhzlvVJqdXMiYHq1l
-	 ZwzwnU9bBj4qvg2W9hwPxO2bgSFJWy/4fppdQ6UFEjzUBmXHjZyRH/FngcKFerP8Ct
-	 75FjjZe5kf9Fo3DBMB9b//nY99soOWmO4v/gZCKp3PIpB4jEYwNMbCvUn/sQCLiAlN
-	 RAOzMEENLFLYv4cQNY0f4+z8pQl1nRKRFYT42Sj5vjaW34HREPiQnOR712uzw62uub
-	 sKVKnOGDwoodQ==
-Received: by mail-oa1-f45.google.com with SMTP id 586e51a60fabf-499f20c7054so540703fac.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 08:41:20 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFnzlev8cmwqTZpqlfm++T2O6x7idyYgY96JErB3BmFK/cpTM3DxeREB4R7iXH9Kc0Pc/UxME8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJG8n+zPpIBFYrsG4l8OXKp3OIO44PCYURKH/OBOcholXX9YG5
-	WzIsCas8tERLJKbKgxbf/CDdodTMpbCluy0VZtSUzAydKvav2GEliDdaSVeGlV7Lo2WkVgnLjXm
-	VG396FXBjaCjCxclLee9MXfeuY9uLWXI=
-X-Received: by 2002:a05:6870:c2a5:b0:507:c7:6ef0 with SMTP id
- 586e51a60fabf-50c89278d4emr1667757fac.5.1797525679992; Thu, 17 Dec 2026
- 08:41:19 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=verbum.org header.i=@verbum.org header.a=rsa-sha256 header.s=fm1 header.b=aRyePEcF;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WKEDLRJO
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailflow.phl.internal (Postfix) with ESMTP id DDC511380A98
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 11:42:19 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-04.internal (MEProxy); Thu, 17 Dec 2026 11:42:19 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verbum.org; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797525737;
+	 x=1797532937; bh=9Swi5xHwMR/tx4kwdE+YdXAfraVbiTih5RqZivYlrJk=; b=
+	aRyePEcFXvGzlAzG4/gMUr34Q94mdGtvx5qslAVgIkgpjaNN8p6gaul5QHkBosZj
+	YWNiGXl5uRvHuBc9eLOHgYViGsmmhi2IIPnVOTSEiXzsRJjGFbjvqcW+nP7yaymd
+	jtFOPx5jn0uxdPhE5moQcGiP0gxfrDKSsKJWLrqEVIBzyAyA+/vyJelYYPc8yL7F
+	cibAQnDNTABpHp8xPyXs06bZxLIHnR89V3gy7qfjkmGqwoSwMQb4NDFOKAX6aQDQ
+	ygAwT17qJkNlMqb7Ddve52nyK1cj/X78dX6OhX36GMQTL4NlHsLzWJhHdTCINVVY
+	MTmkk2FRiw2Q4RiXQ4PYyA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797525737; x=
+	1797532937; bh=9Swi5xHwMR/tx4kwdE+YdXAfraVbiTih5RqZivYlrJk=; b=W
+	KEDLRJO8hdqNQxf4neb55UJqmObbcpMhxOmz4jlI/hjeCzQAEcVmIei5I+kshE2U
+	2zi/Eu9APKmZr6hjuyEXVxAHanp6qVU74zZZiBo8LEQ7r5w/4cCjR83MAEeo1HHj
+	/AGvTrOXzGFgGZOJ6qf8PEr3RQ14izET5ftyVxRRihJBmZejFoPzMNKVVnOTrQRq
+	BYXM4RoJCseGTh1Zqv3qnW64/wcI6XcxpJSIuqr4FyszQBA5/et/LX7TH7cl9wEo
+	+Mf3uWYEzn5q3iO/mqkKHVh3LxfYo3YeK1V3p2esa6u1LMZgg2hWCLGYcRsad73j
+	+ydtvVXfisuT2QLC8BthA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=verbum.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797525737; d=verbum.org;
+	mf=PHdhbHRlcnNAdmVyYnVtLm9yZz4=;
+	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:o0eW9MGXddTZJQvx8oiLtE3JqoNLkv6jOVR7K7yHVkjUb9z
+	k2hXy5BK4fXdzhaK9tpe84p7ePORJHYyUCpmvWX+vKJToxFKsTW5cdg26Dg3SYtI
+	Ht8glLN7cGrYm1zsOEZ46sQFGaSTVvTA6j+Y8FOC7PrBaeDpu+RDRZHh2+8e5Wgj
+	aq1dMte6a/neo/UB2l6OYy9cTfU/mLQ4uBqRa5MOC0ajSqQ8rNQ0QHoimb27iAOn
+	vpEaBfVkVN1hUN6wmDB9jSYQx+tHQCz0WfZlrk0GMbjwFCR0wFIV2dQqxGWv8FnE
+	OQa3xZ3VCnmVjqhkoCCYZABGknsKYz32hrhGimg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:x5aC4hfbBNhe+ugfRZqZuJNIzudEosa2TDBwP6vOWeE=:OdNpOxev1zOJ+8F2YolS0RDPqi3aNQxnxw827fcq53I=;
+X-ME-Sender: <xms:6BAka9q-h2IB53BDhJpNqyaGyNocrc0kkKQwKqeTd8NscOLLlCc-qA>
+    <xme:6BAka6fyysFKGYrCzkRKn3KcG0ErWYh-arzISHzFB5ZyIvdvhbIO72I4HroIa6d9C
+    J6wLkjWgaR9D6ws7hFbGzt0bob1alMWhTXAeYoMwtUJO06YwK1N>
+X-ME-Proxy-Cause: dmFkZTFncxdVCBCirX8+aPtUZJkq0P0N5omTNpnkF0LzU6r/WVnCsb55+BHXcUBxo/+/bC
+    mxzEQuayFZ4S2CzlU+A/sRKoaOM2fSXN1leKgGvuWiaRSNL3nbNdRMl7VBQkvpWP2nDJPi
+    x6dlzXEjTbo5bEqrK5cY+P8VMtib+lzsWyMTuJ8D38kEJoaUp/25Z5w64/8z6lh41fSk2N
+    ksWJMPaufKUzEwI1cZYuKNi589HEbodiwLxpjP80XFSxKaTD8Z/wwJqKBsVqZhtB6RW765
+    /ZjKX0vqrtbLu6sHbjwl0/yJvEVtmtYCZYKOI1wh78stOe6LleIYwi0LmAepnkINtRkMeb
+    gjLxV42/++ULBEWpmq97EXqGSv/SABU7ro7VDJyjWxV+CDAp10korUnMWlVaHyo5vqT0Ep
+    iiN2Z3nJEXQV+2D5tPJXIGYHompQqG36uiNkc0/IJ+u5skH3v2ORq+d4L8pBF7z4gew82H
+    eG6at+SN285hIjcRDGLcX0JSy1Pl4lW9eQLFbcFQ8F9k1wpAFBoqRxYJX8cQK2XDqx8o0a
+    UBol0RgLP6yzexl+8IEBGLsHUgrWbVf9fU721VbC5eyNdIoB2tB+QI8SQ4o8UraPodZDew
+    BEQwZv8K09V7+2hTEYsPSnVQop1KySSgs3wsshTvbazdSTPPR8VONxAtJBmg
+X-ME-Proxy: <xmx:6BAkax0fyec9Ht223OMVvCtcePspIuB8KsRYQFTpqlbHfWmtyJZCMw>
+    <xmx:6BAkazdskVUCm4UTcRuJvmGFdjnkexwuCrMIb4NtxYpHusU3dppu0w>
+    <xmx:6BAka7SDibexxBVyVHLp0dSJ8c-Lgd00UZHVom2uhHOj57ISszz1oA>
+    <xmx:6BAka2kTPKcPKImW3RyCuGHXELwCvW-sHfZMCuQ4dGh5q48rnLKnGA>
+    <xmx:6RAkaygF2FdA7F7o9isq6lVLRZrVPmceYeYBiaPZdlRPqj7XG39jhH4K>
+Feedback-ID: ibe7c40e9:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id CB229780075; Thu, 17 Dec 2026 11:42:16 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,160 +115,57 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216155002.361760-1-edumazet@kernel.org> <179752383812.3147.6699854147280056147@kernel.org>
-In-Reply-To: <179752383812.3147.6699854147280056147@kernel.org>
-From: Eric Dumazet <edumazet@kernel.org>
-Date: Thu, 17 Dec 2026 17:41:08 +0100
-X-Gmail-Original-Message-ID: <CAL4WiirD7fLTcE8t6caQ=5zJr-b5bJxRKu91A5T0cbaY5fhuGA@mail.gmail.com>
-X-Gm-Features: Aa3M54rDnke5PYfSLY2bI6NwXqzluX7r9UzV7BDtKh5X_HabvD4aPHmxnrWnbjk
-Message-ID: <CAL4WiirD7fLTcE8t6caQ=5zJr-b5bJxRKu91A5T0cbaY5fhuGA@mail.gmail.com>
-Subject: Re: [PATCH net] tcp: restore IPv6 operations when reconnecting a
- reused dual-stack socket
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, 
-	willemb@google.com, kuniyu@google.com, ncardwell@google.com, horms@kernel.org, 
-	netdev@vger.kernel.org, manas@hacktron.ai
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: AbFsQ7lifqes
+Date: Thu, 17 Dec 2026 11:41:56 -0500
+From: "Colin Walters" <walters@verbum.org>
+To: "Josef Bacik" <josef@bacik.io>, "Andy Lutomirski" <luto@kernel.org>
+Cc: "Christian Brauner" <brauner@kernel.org>,
+ "Al Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
+ "Jeff Layton" <jlayton@kernel.org>, "Chuck Lever" <cel@kernel.org>,
+ "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi" <miklos@szeredi.hu>,
+ "Aleksa Sarai" <aleksa@amutable.com>,
+ "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
+ "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
+ =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+ "Paul Moore" <paul@paul-moore.com>, "Serge Hallyn" <sergeh@kernel.org>,
+ "David Howells" <dhowells@redhat.com>, "Jarkko Sakkinen" <jarkko@kernel.org>,
+ "Jens Axboe" <axboe@kernel.dk>, "Eric Dumazet" <eric.dumazet@gmail.com>,
+ "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
+ "Willem de Bruijn" <willemb@google.com>,
+ "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Simon Horman" <horms@kernel.org>, "Greg KH" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby" <jirislaby@gmail.com>,
+ "linux-fsdevel@vger.kernel.org" <linux-fsdevel@vger.kernel.org>,
+ linux-api@vger.kernel.org,
+ "LSM List" <linux-security-module@vger.kernel.org>, keyrings@vger.kernel.org,
+ netdev@vger.kernel.org, io-uring@vger.kernel.org,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Message-Id: <ac4bf50f-f44a-49a6-b49e-2cfd74b1cef9@app.fastmail.com>
+In-Reply-To: <1797461358.2684fedb7c28@bacik.io>
+References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+ <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io>
+ <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
+ <1797454996.4f95cbce3746e521@bacik.io>
+ <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
+ <1797461358.2684fedb7c28@bacik.io>
+Subject: Re: [PATCH RFC v2 01/15] cred: add a cookie for the process
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Le jeu. 17 d=C3=A9c. 2026 =C3=A0 17:10, <netdev-bot+sashiko@kernel.org> a =
-=C3=A9crit :
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->
-> Critical: 1 =C2=B7 High: 0 (1) =C2=B7 Medium: 0 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Critical] The fix is incomplete.
->
-> Pre-existing issues:
-> - [High] This problem wasn't introduced by this patch, but the same bug
->   class (an IPv6 skb processed by tcp_v4_do_rcv()/tcp_v4_send_reset() on=
-=E2=80=A6
->
-> --
->
-> tcp: restore IPv6 operations when reconnecting a reused dual-stack socket
->
-> This patch makes the native IPv6 branch of tcp_v6_connect() restore
-> ipv6_specific, tcp_v6_do_rcv and tcp_sock_ipv6_specific. Before it, a
-> dual-stack socket could do a mapped connect, an AF_UNSPEC disconnect and
-> then a native IPv6 reconnect, and still keep the AF_INET receive path.
-> IPv6 segments then reached tcp_v4_send_reset(), and __ip_options_echo()
-> wrote past a stack buffer.
->
-> > diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
-> > index 4ffb91952f6cd..3d6bf5768d1af 100644
-> > --- a/net/ipv6/tcp_ipv6.c
-> > +++ b/net/ipv6/tcp_ipv6.c
-> > @@ -258,6 +258,23 @@ static int tcp_v6_connect(struct sock *sk, struct =
-sockaddr_unsized *uaddr,
-> >               return err;
-> >       }
-> >
-> > +     /* A socket that was connected to an IPv4-mapped address and then
-> > +      * disconnected keeps the mapped (AF_INET) operations: tcp_discon=
-nect()
-> > +      * does not restore them, and the mapped block above only reverts=
- them
-> > +      * on the tcp_v4_connect() error path.  Reconnecting to a native =
-IPv6
-> > +      * address must therefore restore the IPv6 operations, otherwise =
-an
-> > +      * IPv6 skb is processed by tcp_v4_do_rcv() / tcp_v4_send_reset()=
-,
-> > +      * confusing IPv6 header bytes for IPv4 options.
-> > +      * Paired with READ_ONCE() in tcp_(get|set)sockopt().
-> > +      */
-> > +     WRITE_ONCE(icsk->icsk_af_ops, &ipv6_specific);
->
-> [Severity: Critical]
->
-> Does this cover every way a reused socket can leave the mapped state? The
-> ops are only restored when the socket reconnects to a native IPv6 address=
-.
-> What happens if the socket goes through listen() instead?
->
-> socket(AF_INET6, SOCK_STREAM)    /* IPV6_V6ONLY off */
-> connect(::ffff:a.b.c.d)          /* ipv6_mapped, tcp_v4_do_rcv */
-> connect(AF_UNSPEC)               /* tcp_disconnect() keeps them */
-> listen()
->
+On Thu, Dec 17, 2026, at 10:31 AM, Josef Bacik wrote:
 
-Thanks for the review, but this Critical is a false positive: that
-listen() cannot succeed.
+> That fails randomly.  If another thread forks, or somebody looks at
+> /proc/<pid>/fd at the wrong time, it has another user.
 
-The analysis of the child-init path is correct in isolation -- the native
-branch of tcp_v6_syn_recv_sock() does not reset icsk_af_ops /
-sk_backlog_rcv / af_specific, unlike tcp_v6_mapped_child_init(). But it
-only matters if a listener can end up in the mapped state in the first
-place, and the
+Yes - this has strong echoes of https://github.com/composefs/composefs-rs/issues/106 which we hit with fsverity.
 
-connect() + connect(AF_UNSPEC) + listen()
+It was a pretty elaborate hack in userspace to deal with EBUSY...but I think that's saner than trying to add special case when a uid/process/thread created a fd.
 
-transition is already rejected, independently of this patch, by commit
-8cc3aef0cb19 ("tcp: Do not allow buggy transitions between ehash and
-lhash2.").
+In the other thread I suggested a model where actually the fd is "ownership transferred" to the kernel while the operation is ongoing. It doesn't help with the fork races; I think only O_CLOFORK or always running the operation from an io_uring fixed fd will do that. But it would at least mean accessing /proc/<pid>/<fd> would return ENOENT during the operation (or maybe is a symlink to -> unlinked?).
 
-Walking the proposed sequence with that guard in place:
+And yes, the complexity with both O_CLOFORK and io-uring fixed fds is it requires a more elaborate dance for the use case of passing it to another process (dup without O_CLOFORK or dup out of the ring) - but arguably, passing fds to other processes is actually the rare case, and should require more ceremony anyways - that could be papered over in higher level libraries.
 
-1) ipv6_mapped is only *kept* after a successful tcp_v4_connect(); the
-   mapped block of tcp_v6_connect() restores ipv6_specific on the
-   tcp_v4_connect() error path. A successful mapped connect() means the
-   socket was inserted into ehash by inet_hash_connect(). So "socket in
-   mapped ops" implies "socket was ehashed".
+But as long as we just document "you have to retry on EBUSY", it's not so bad I think.
 
-2) connect(AF_UNSPEC) -> tcp_disconnect() -> tcp_set_state(sk, TCP_CLOSE).
-   In tcp_set_state(), sk_prot->unhash(sk) runs *before*
-   inet_sk_state_store(), so inet_unhash() records
 
-inet_csk(sk)->unhashed_state =3D sk->sk_state;
-
-   while sk_state is still the old state, i.e. TCP_ESTABLISHED, not
-   TCP_CLOSE.
-
-3) listen() -> inet_csk_listen_start() -> sk->sk_prot->hash() ->
-   inet_hash(), which rejects
-
-if (unlikely(inet_csk(sk)->unhashed_state &&
-    inet_csk(sk)->unhashed_state !=3D TCP_LISTEN))
-return -EINVAL;
-
-   unhashed_state =3D=3D TCP_ESTABLISHED here, so inet_hash() returns -EINV=
-AL,
-   inet_csk_listen_start() moves the socket back to TCP_CLOSE and
-   propagates the error, and listen() fails.
-
-A mapped listener therefore cannot be created, so there is no parent for
-tcp_v6_syn_recv_sock() to clone ipv6_mapped / tcp_v4_do_rcv into a native
-child. The two states are mutually exclusive: you cannot hold the mapped
-ops and simultaneously have unhashed_state in {0, TCP_LISTEN}.
-
-This patch deliberately targets a different, still-reachable transition:
-
-connect(::ffff:...) + connect(AF_UNSPEC) + connect(<native v6>)
-
-That is ehash -> ehash, with no listen() involved, so 8cc3aef0cb19 does
-not apply (its __inet_hash_connect() guard only rejects
-unhashed_state =3D=3D TCP_LISTEN). That is the sequence in the original rep=
-ort
-and is what this change fixes.
-
-The [High] note about the lockless tcp_v6_rcv() lookup racing a concurrent
-disconnect()+mapped connect() is a separate, pre-existing issue that this
-patch does not claim to address; I'll follow up on that one independently
-(keeping sk_backlog_rcv =3D tcp_v6_do_rcv for AF_INET6 in both modes looks
-like the right direction, since it self-dispatches ETH_P_IP skbs).
-
-So no respin on account of the Critical.
-
-Thanks,
-Eric
