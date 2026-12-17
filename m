@@ -1,106 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527108;
-	b=axjuTYoDnCdr207jgny31zUM8NC6RDKpKNEGzM2t77uNMzWG3UfdGPx4V9dZq9YFYyBD
-	 5xBzrW/pdYrJVOEwcDXImdNiShsjkny9wiVs+wLbPbx+tWTLjPp+5gG02QuvB0YRLLpcE
-	 D+/xDtah7mQQ782HOceTOIFdNruJ7QHeNQC7moNT3hklVr76iolDDd8PPd9S63OobIKPq
-	 696E7Jj77qlYaFJuM+d02icgzzHqfjrhX6TnNFK/rOddLz/PWRDXMtiHGD4SrneCI7OL2
-	 HspGn4HSqno19786WL6aEzbCpqqvgJ1s1ob94CTEMkouL5lEtki098/vZBGkIwQfjZA==
+	t=1797527182;
+	b=RIdksgcNujlREm4gvjDVCOEZaeGtpVllp5zLzQk0XK1WFX3M+7bfPvP9jBYPufBSqBF1
+	 KTqvpZdUPVFniAF3SCFUIpYmQ2vfNAWNLHHqgeoudOjilWWKXbwmr1ZbzJa+f1ctAa2ed
+	 BQcCSK/4dt+T0YWZeuHdYPi/BpbvqASHEy8fUtOdhPhO5g8MEYGaOTeWPI/qYKgBj78MZ
+	 mDAPXQZ2SICVwwO7+8AJqTRau0Tl79+9Sglf9aGrJOVHELRxOvtr8oDk7kXFDRWCkfnIh
+	 T5IMxblW1HcJ8d6HkGaflOIhoSXCqTh4gFey1Nt4/pxYLRgX0ygiIKrDBiWH45tfhNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527108;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:
-	 X-Google-Original-Date:From:To:Cc:Message-ID:In-Reply-To:References:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=CMu6XMO3G26Vqxm60OoMI22Nb+5itr8FX3URRYdeSWw=;
-	b=grHs4td4UG3c5LJ+BHiiEhhJW6ICK6jStlskiLFIQjENnuH5Ws80MABx+U63SRjc51Co
-	 aZc5/jG/vv+HlKPojpi7xT0NCAmuBLlcOjCM9oQkPQninTFGDmVjy1gztDL1GtyUwtvO2
-	 Nrl53KESYKaCiB3ucQdIxq2xoiyBNXQnDNGREsBD8v+sElJSPjpwwuOmSelkM/NNehPsh
-	 POzYSXqJaidUEz+zH1RHir7Ktm7eECo3jp9mkZ0v3HqpGwFYr/5D3QwF4nQFw+th7nEJ8
-	 A/tBVIqiwfPLD/iRHZLjD0jGMDfLJk2+hX9me32PZHQoW+oxU4DEy0pN2STJ7KEhcyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527182;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=wMWZUwN5KSabE2Wj2TtbWtaq4xNHuu2XdCFOSu0j9TA=;
+	b=rw7BhRLFVCEgeZ/SO/riYcquODG7wlFTbDX0dPpPHt43ryhv34R2D7WE/jYRpzzdbyRZ
+	 6BX+C4PMOgrMFD0/33HtqODKZqJDd7ofZWkOYsoxfp1Ua/im7WChycJUs9c5P8QuZqpXx
+	 94kFd18P3jKvPlGqTpUHZ+SHxdcYKrThH5iVykHFaLa7AD/niUTGkLIo+h7PVJuCJFx6C
+	 tlRhZJmQIpDqdSXp9MWrV3hQew7TQpHbh0mV4ZFrCKhIWJa/9zEXuT+UtZ9quqLBAv0wN
+	 MQ9EpsSE3gUGuIdOOSntN6SXBrhuQO3Y0hWSqiJAmlIXDJHyAwhnv+VL2+h/lhkqt+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fDJsCggy;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bsD+Zilb;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GN3Ij+bc;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3FE8606A33A
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:05:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3FE8606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61059606A323
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:06:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61059606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fDJsCggy
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b3fb193c03so517143a91.2
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:05:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bsD+Zilb;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GN3Ij+bc
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHFcdEs4027849
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:06:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=wMWZUwN5KSabE2Wj2TtbWtaq
+	4xNHuu2XdCFOSu0j9TA=; b=bsD+ZilbNoGInsd4spTXGh1dgovK2Y+vzMmyt1j8
+	xudy7iA/G4IFddqJPkXPOKYLA1oxVsqOZ3xQ35+7qOsEH93Ed5ZEEbuUSEelmbWN
+	TKmFdDCuQ4wkG52RdwYESBroBSzGioDTS3FyawCGt+aJc/M2nqpzxC5qJ1S2R0Rq
+	T8IdHse12x0wR+UyjjpWyn8Ev+K0NTOzexNODnK+XK7kyEafE+ZlvPFvwzWuWp1a
+	H1h8yXqngbYP35YMSEJsDrkm+8aAw2NVVVmW1UUUX39/YlklBIrXS8kB6fm5z28b
+	OkUpCVK58tv9K4Sce61k84QPdu6osOFN2MLVIwnWVEnuCg==
+Received: from mail-ua1-f71.google.com (mail-ua1-f71.google.com [209.85.222.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm7hgk71j-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:06:20 +0000 (GMT)
+Received: by mail-ua1-f71.google.com with SMTP id a1e0cc1a2514c-99077a0be0bso126822241.2
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:06:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527107; x=1798131907; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:subject
-         :references:in-reply-to:message-id:cc:to:from:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=CMu6XMO3G26Vqxm60OoMI22Nb+5itr8FX3URRYdeSWw=;
-        b=fDJsCggybmzOcEHiz2dz8A20rI9bRDPt5AHF6aeGkVV9WqGWZXOhogNJ1v4sUCFs/6
-         McdP7UsYmkBdgQkCmU7NMNKT+BFUCotGScbQ96Mx+vCneiXBYICOdztRkJ8INTwlGrcj
-         UcX8Poo6BLrDivTZlp8bPEjXcWsuRuwW8ya/CqcDdGFkgpl65/Lbif3I5mr1CHuGm4/O
-         CZUeLc50g0F2fNtku44pBWG2igI5BsnhI/FF5EADQXDzwTAjPK1F/gNl5Avpo0Pc2rq4
-         EeMLhDQsSKB6Dfo47WZ9yztigkL9CBKi4r6HnL4aV9Tjgx86tLrLnzKRGZePC1YPyOWY
-         UQPw==
+        d=oss.qualcomm.com; s=google; t=1797527180; x=1798131980; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wMWZUwN5KSabE2Wj2TtbWtaq4xNHuu2XdCFOSu0j9TA=;
+        b=GN3Ij+bcfXiFZ9h9Pln4J6GFBgDhMQCDKJpzKbAeXwmc+LbDjTFJnrexv6eoegotay
+         vsYRaxkLL++UmyiA3x3IE4sVepzypbO2CT+IMe4J7p5TCCJPG6U/dxUfZfRhRMGqkhZu
+         JWbIsHCVQm6REi+xRXXbsVEsO91PvbTxsh/liAjrj4SBprvnSnSMlPtmkLer2AwH6p5E
+         mf7VFR669BCLGcJ4XnZyq3wQkMKKisHKYKfyphwgAISowDdBS7CxhVm3Sfb12mdWSHL4
+         72i2Wn3TPj+4rQW7cSIdV6qx0XjNLszFYLodmlXOlQvMQ7m2CX1S0mU6alju6PPVroc+
+         SC3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527107; x=1798131907;
-        h=content-transfer-encoding:content-type:mime-version:subject
-         :references:in-reply-to:message-id:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797527180; x=1798131980;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CMu6XMO3G26Vqxm60OoMI22Nb+5itr8FX3URRYdeSWw=;
-        b=tIErO/Xt6ooUftUEaKVcfYzHKS/482fkNnk8jDSz7gmwPT8H1auCGTIFtTZihMp+BE
-         1Le53qEt7Kgw+dFVr/UIKe9WG9bJ9lEH6ti+d/XvghADhpUbS3fp5R+/NnFjEYMX998F
-         T8paDL+DKxsw3B0vKGxV+CZp1x4O57CSSntYJEDlN3XL9v5fWGTuEHkYXmhKNOWQnrDy
-         UUO3GlVU63vONjIix6WV1O1gMuJqj3z7yoFNrIj1qjmV/6GPYKJjX7kmwpIx/lR0z5+I
-         yYVR2Lm1oEUWivQPZXLnykFBqgQ4FrjL3SHaFsN9Tadck3lo/Zhx/NRxPIZgN/DXfIRs
-         aUoQ==
-X-Gm-Message-State: AB4q+uGMl0AOXrADKDHngnB74lXti5EBxEbHJGLqojMetgv+wI+h/XZw
-	w6DjyD+xOLTGH0/dSCC1+OEtiS/4XSiLfNZk5Iy1QTqf+a63IZiglbzt1iFf+Q==
-X-Gm-Gg: AZFdTZfdsrVmOgKetsUgXro5Ayip9A6dxRVc84FItDkXWdv7h06g3ByuyUGUm6XT9pb
-	jQ/ksUGOHLLqNGfTFU4sCh9/AelYR8gCweM7gWR2ByNkooFGpJ9AdCwaOgoEQHSwYIybi7MCT/O
-	UOjvDxq0ScgXts2zlu4Xdx+/Ca31gF4New+IGPCBPcfw5qiDxvXbHyDcknB2fpys0a3e+9hLBe9
-	Mgx6rI/EiE492egKCBacB1ma17UvuBpFGWx0CgJ1sn9rF/+XJ0EjBzozxzbotUUqaaBKmZAqDWX
-	GgIEtbI0EoiB7EN59l+thJS2UzG0xsgPQKUZX86KuC1/Pgu3NlfwRZYGyOIsCE+4jpEwdTfRRxg
-	eiPKMjLZprUgfbUfSGQEX2BS/f2yzN6oOg1xZudeMuSmD3s0/AItWy/zLVUmIR0DQADGUrYZ51k
-	3f63XwMdgdAC9JHBENZIkjBav0/CQL2DXaROg9SEUTpzKWHpTtk/Lu2D4Fh9BqJzdIPUqQxMWQE
-	zOz0ckqqBYrlPXDumBtmqYZGmE4jTgXsIUHeJ9aYirYxAWDCCWxV6pfcYiOdRpUtm2XF7Dfcneh
-	42whOkp+PLVfvNLjTMx31XleAldIlGgCIEJ0XN8K2RqYFi8ynpplzyNos8ypn3rYKLtiiPvd9B3
-	dvXLXN9J/85+nyyXrPdfR4B/7KJVPWw==
-X-Received: by 2002:a17:90a:e18e:b0:3ac:7556:8eda with SMTP id 98e67ed59e1d1-3b96fe6fcc7mr1677451a91.26.1797527106549;
-        Thu, 17 Dec 2026 09:05:06 -0800 (PST)
-Received: from patch.eml (n058152022226.netvigator.com. [58.152.22.226])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f01bef44e6sm7131046b3a.9.2026.12.17.09.05.00
+        bh=wMWZUwN5KSabE2Wj2TtbWtaq4xNHuu2XdCFOSu0j9TA=;
+        b=ZnFcvxYkRmOkXdDYAgxyK2Bx8xgWi0j0RAY2mz52roB3UTYvtvAHxheK7zy8DZXt7D
+         ptkNuUpXW2/TkQ6MASR1NVY54fKOdzOwVEMDXBBT0GOSmqajuDKhChQXRfllLZunwdP1
+         QAsk+DVi6zS+SzlvpxXJWXiaOY+0858m8Z4P32DvA/qETUWQ3e+lxX5KKan5zYBoQfMq
+         GelxwDLYuu3y5C/gOt8coQPZ4JuhakOhavj5Hk0+CziHh3sdakZYjRf2/EUdK4+6Lp/9
+         aa7ZbXKrq/R6BP0z8wUuV3YdlPZ6z9QAJC6njQdsUUvIxS8h7I5bMiTbIN/HtjOOqmQk
+         kgpg==
+X-Forwarded-Encrypted: i=1; AL+hErFwaZlPzXbdzGQSrLshdftkNBlRhM2DRNWhPrErvUAH32MSUMRsqvFuljHE9BV51BUggwcuEp8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGIwi+scVJQQ3dWBmek++RlxNH4tWnhc6NNBs7Q9hb6xx0iGNh0
+	AakNBEyaP21etFITqbLt00uacE1n6Gr1Jn2Rax9qdv1pdm0C1Y9TbjLZ3waDKmHT+YkmSpx/545
+	Vks2Na17RU8K5xjDPQeUK6IX+plBd60Lj6p2gxoBwFLEyPn0VvoCqYHPg8wE=
+X-Gm-Gg: AZFdTZc80uEGwg2pb7wLw4xC8htapvYFcz/7utrkQhp8lEPOX+BoEXU4ivJ96nt7mYN
+	bcS+FPWm5lajKN4U1S2d13V491dprhS3SB6EQognhKpwOhYox2ZhWvjwZs0NzDP4Xywxd+njKzJ
+	FQ6pVRLjeqxWse4YnvXUjXAgENOw0bFDXI0U/qbV1xnYPYYQP60yA6KEAgF7oKtQve1GegwJDma
+	Ukwe3OKZQPfiying0zqKI727zKDKaTBevUrP0zUg2bNuBsYBiPSAvhdIEPOSVBu5nw6AfCzM9FP
+	M5UmY4b1z7mCCpL/am5uHKQlFy+JpTy0KJJYda8RbHXJ8Q9rGZhBa4OVQpAz3eBovN5iBV8PCi7
+	dlUBv4MwfV/VWWSyFIT5t4Zwg3hM6k2j1q4k5T2CM6lI99Yrl0A3ADJvBmQfdJWZER8gSKDmjso
+	M=
+X-Received: by 2002:a05:6122:1c84:b0:5f0:3c86:b786 with SMTP id 71dfb90a1353d-5f1bfbad099mr1312521e0c.20.1797527179936;
+        Thu, 17 Dec 2026 09:06:19 -0800 (PST)
+X-Received: by 2002:a05:6122:1c84:b0:5f0:3c86:b786 with SMTP id 71dfb90a1353d-5f1bfbad099mr1312432e0c.20.1797527179226;
+        Thu, 17 Dec 2026 09:06:19 -0800 (PST)
+Received: from localhost ([130.25.106.143])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7fdsm13952914f8f.30.2026.12.17.09.06.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:05:06 -0800 (PST)
-Date: Thu, 17 Dec 2026 09:05:06 -0800 (PST)
-X-Google-Original-Date: Mon, 5 Oct 2026 11:48:11 +0800
-From: Yuqi Xu <xuyuqiabc@gmail.com>
-To: netdev@vger.kernel.org,
-    oe-linux-nfc@lists.linux.dev
-Cc: David Heidelberg <david@ixit.cz>,
-    Mark Greer <mgreer@animalcreek.com>,
-    "David S. Miller" <davem@davemloft.net>,
-    Eric Dumazet <edumazet@kernel.org>,
-    Jakub Kicinski <kuba@kernel.org>,
-    Paolo Abeni <pabeni@redhat.com>,
-    Willem de Bruijn <willemb@google.com>,
-    Simon Horman <horms@kernel.org>,
-    linux-wireless@vger.kernel.org,
-    stable@vger.kernel.org,
-    Vega <vega@nebusec.ai>,
-    Ren Wei <weir@nebusec.ai>,
-    xuyq21@lenovo.com
-Message-ID: <a2dd16a8b8bcf0d4890d87b80334bdaa865181a6.1797522582.git.xuyuqiabc@gmail.com>
-In-Reply-To: <cover.1797522582.git.xuyuqiabc@gmail.com>
-References: <cover.1797522582.git.xuyuqiabc@gmail.com>
-Subject: [PATCH net v7 1/1] nfc: digital: fix use-after-free in unregister
+        Thu, 17 Dec 2026 09:06:18 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:06:17 +0100
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+To: James Clark <jjc@jclark.com>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Furong Xu <0x1207@gmail.com>, Serge Semin <fancer.lancer@gmail.com>,
+        Jacob Keller <jacob.e.keller@intel.com>,
+        Jose Abreu <Jose.Abreu@synopsys.com>, netdev@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH net v2 2/2] net: stmmac: xgmac: fix disabling flexible
+ PPS outputs 1-3 before core 3.20
+Message-ID: <ayQWiUW7je1ig_j6@lore-qca>
+References: <20261217120421.1533890-1-jjc@jclark.com>
+ <20261217120421.1533890-3-jjc@jclark.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,484 +131,142 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="LgUXQ6kSrin/sNC6"
+Content-Disposition: inline
+In-Reply-To: <20261217120421.1533890-3-jjc@jclark.com>
+X-Proofpoint-GUID: _L2pw_GzfMZGgRGC0oU3iRySSroXLSv9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2OCBTYWx0ZWRfXwV6YhZH9ReuP
+ Ld3f0Hetw7nT0kIdrkMNQHapveIAwyO0aSopdl6O+m7QlKzcHbXanwoXk3JizUYD5TauVBewdQB
+ 7G8ZEG8lO+yvZFXtKXky4z/45EhlLk38VB3KK2EtkdfZhqYrhDdNFBx9l3MaKcQptLzhWPsAH9l
+ 8EhoNKm8MD3rEFoZJjsONNzfTpbbm622K4wdUtzBZCQS1P4LBCx1TsRjEwP7WAilZhqHstBgzMp
+ V+T/As/sF7bCN6CFTu6/jrhsvaXWqxOSOc8mu1LB11QoDNlVkxlnFyJA0ySU/HM2s4S1SRf+UDZ
+ gKpo2Y5dAFN6TMrCDmgISQtVf3Js7YBpS9V4MKMd4/SeDllUfQvSpFe8wgD6CJTFCkDmuHBCJuT
+ YHpZJpuvZS3cxzbk1aAPz8Ht0aS5CBXO9LAXrj+I+6RTHmJJtRPdjRPxHHO9jikNQZ1MnbNhuaI
+ 6Px3bLp3BGzjHLC8wtg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2OCBTYWx0ZWRfXzGFJFbpcZ4J7
+ Z2IGhf0C18EaVliDBAL3x6F6k5H4aELOQzyrGJYo7iHUEeT4sFG4W45MAeU0SErg0lG2xEu4f33
+ 387tegI8BwTnWWvzhs+nzi6TyDJvNlE=
+X-Authority-Analysis: v=2.4 cv=LdmpeTfi c=1 sm=1 tr=0 ts=6b24168c cx=c_pps
+ a=KB4UBwrhAZV1kjiGHFQexw==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=idZxcIp9AAAA:8
+ a=EUspDBNiAAAA:8 a=G9iHWPJaKgzlnZ1UemQA:9 a=CjuIK1q_8ugA:10
+ a=XV03nZDeEsHoC14SaxwA:9 a=o1xkdb1NAhiiM49bd1HK:22 a=NzLqzEvlDKEySyxblcRP:22
+X-Proofpoint-ORIG-GUID: _L2pw_GzfMZGgRGC0oU3iRySSroXLSv9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 adultscore=0 priorityscore=1501 clxscore=1015 phishscore=0
+ spamscore=0 bulkscore=0 malwarescore=0 suspectscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170068
 
-nfc_digital_unregister_device() cancels its own workqueue items and
-then frees every queued digital_cmd. A command already submitted to
-the driver remains the argument of the async completion.
-digital_send_cmd_complete() can still assign cmd->resp after that
-object has been freed, which is a use-after-free.
+--LgUXQ6kSrin/sNC6
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Abort or quiesce the in-flight driver command before reclaiming the
-queue, and drain the completion work the driver may schedule from it. Once
-the nfc device is shutting down, do not queue or submit another
-command: finishing the aborted one would otherwise hand the next
-queued command to the driver while it is being freed.
+> On XGMAC cores before 3.20, disabling PPS outputs 1-3 with
+> PTP_PEROUT_REQUEST after a MAC reset returns success, but the output
+> keeps generating 1 PPS. This was found in the netdev Sashiko review of
+> the enable-path fix and reproduced on a Terasic DE25-Nano (Agilex 5,
+> XGMAC core 3.10), where PPS output 1 is the periodic output on JP1
+> pin 6.
+>=20
+> In MAC_PPS_CONTROL on XGMAC cores before 3.20, PPSEN0 switches all PPS
+> outputs between fixed and flexible mode, and PPSEN1-3 are read-only 0.
+> While PPSEN0 is clear, every output carries the fixed mode signal set
+> by PPSCTRL0 (1 PPS after reset). PPSEN0 remains clear after a MAC reset
+> until an output is started. Since commit 95eaf3cd0a90 ("net: stmmac:
+> dwxgmac: Add Flexible PPS support"), the disable path has written the
+> stop command without setting PPSEN0 for outputs 1-3, so those outputs
+> stay in fixed mode.
+>=20
+> Run the PPSEN0 check before the disable branch. On XGMAC cores before
+> 3.20, disabling outputs 1-3 while PPSEN0 is clear then clears output
+> 0's field and sets PPSEN0, stopping the fixed 1 PPS on all outputs.
+>=20
+> Tested on the DE25-Nano: disabling output 1 after a MAC reset now stops
+> the 1 PPS instead of leaving it running.
+>=20
+> Fixes: 95eaf3cd0a90 ("net: stmmac: dwxgmac: Add Flexible PPS support")
+> Signed-off-by: James Clark <jjc@jclark.com>
 
-Cancelling cmd_complete_work does not run it, so a response the driver
-already reported can be left without a consumer. Free cmd->resp in the
-cleanup loop, and free cmd->req for a command that is still queued and
-was never handed to the driver, which is the only case where the stack
-still owns it.
+Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
-Port100 and nfcsim invoke the digital completion from a private work
-item, so flush that work before abort returns. trf7970a completes from
-a delayed timeout work and from its IRQ thread. Suppress the timeout
-before invoking the callback, so a timeout handler that is already
-running cannot complete the same command again. The
-ignore_timeout store in trf7970a_send_upstream() is what protects the
-abort path; trf7970a_shutdown() sets the flag itself. It also completes
-a command that abort_cmd() left pending, including one abandoned in
-RF_OFF/PWR_OFF after abort plus dev_down, and clears cb_arg after each
-completion. That keeps the digital queue from staying blocked across
-suspend and stops remove from leaking the command's skbs. Clear the
-driver's command state when send_cmd() or tg_listen() submission fails,
-free the rx_skb allocated by that failed submission, so a stale
-cb_arg cannot be mistaken for an in-flight command at shutdown, and
-return from the success path instead of falling into that cleanup.
-RF_OFF/PWR_OFF do not take an extra runtime-PM put. Cancel the timeout
-work synchronously after shutdown and before unregister, so a running
-handler is drained while the command and device are still alive.
-trf7970a_issue_eof() must return after completing the command on an
-error: otherwise it issues the next command, re-arms the timeout, and
-can complete the same digital_cmd twice. trf7970a_shutdown() must also
-set ignore_timeout unconditionally, including when it is called in
-RF_OFF or PWR_OFF: a timeout handler that is already running would
-otherwise move the state back to IDLE and let a new command arm the
-timeout again after remove has synchronized it. st95hf's IRQ thread can
-observe that remove already ran and must not call back into the freed
-command.
+> ---
+> Changes in v2:
+> - New patch, fixing the disable path for outputs 1-3 (Sashiko)
+>=20
+>  .../ethernet/stmicro/stmmac/dwxgmac2_core.c   | 21 +++++++++----------
+>  1 file changed, 10 insertions(+), 11 deletions(-)
+>=20
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/driver=
+s/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> index 49c9cd44aaab..828abe001680 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> @@ -1170,16 +1170,6 @@ static int __dwxgmac2_flex_pps_config(void __iomem=
+ *ioaddr, int index,
+> =20
+>  	val &=3D ~XGMAC_PPSx_MASK(index);
+> =20
+> -	if (!enable) {
+> -		val |=3D XGMAC_PPSCMDx(index, XGMAC_PPSCMD_STOP);
+> -		val |=3D XGMAC_PPSENx(index);
+> -		writel(val, ioaddr + XGMAC_PPS_CONTROL);
+> -		return 0;
+> -	}
+> -
+> -	val |=3D XGMAC_PPSCMDx(index, XGMAC_PPSCMD_START);
+> -	val |=3D XGMAC_TRGTMODSELx(index, XGMAC_PPSCMD_START);
+> -
+>  	/* XGMAC Core has 4 PPS outputs at most.
+>  	 *
+>  	 * Prior XGMAC Core 3.20, only PPSEN0 is writable: PPSEN{1,2,3} are
+> @@ -1199,6 +1189,15 @@ static int __dwxgmac2_flex_pps_config(void __iomem=
+ *ioaddr, int index,
+>  		val |=3D XGMAC_PPSENx(0);
+>  	}
+> =20
+> +	if (!enable) {
+> +		val |=3D XGMAC_PPSCMDx(index, XGMAC_PPSCMD_STOP);
+> +		writel(val, ioaddr + XGMAC_PPS_CONTROL);
+> +		return 0;
+> +	}
+> +
+> +	val |=3D XGMAC_PPSCMDx(index, XGMAC_PPSCMD_START);
+> +	val |=3D XGMAC_TRGTMODSELx(index, XGMAC_PPSCMD_START);
+> +
+>  	writel(cfg->start.tv_sec, ioaddr + XGMAC_PPSx_TARGET_TIME_SEC(index));
+> =20
+>  	if (!(systime_flags & PTP_TCR_TSCTRLSSR))
+> @@ -1237,7 +1236,7 @@ static int dwxgmac2_flex_pps_config(struct stmmac_p=
+riv *priv,
+>  }
+> =20
+>  /* Whether PPSEN0 switches every PPS output on XLGMAC is not known, so l=
+eave
+> - * it unchanged when starting outputs 1-3.
+> + * it unchanged when starting or stopping outputs 1-3.
+>   */
+>  static int dwxlgmac2_flex_pps_config(struct stmmac_priv *priv,
+>  				     void __iomem *ioaddr, int index,
+> --=20
+> 2.56.1
+>=20
 
-An MD listen is completed by the cb_arg handling in shutdown(), which
-then switches the RF off before power_down(); otherwise power_down()
-sees a state other than RF_OFF and returns -EBUSY.  No MD special case
-is added to abort_cmd(): remove() calls shutdown() before unregister, so
-abort_cmd() only sees PWR_OFF there, and the LISTENING branch only drops
-the redundant cancel_delayed_work()/ignore_timeout store.  A stop-poll
-during an MD listen still waits for the command timeout.  Suspend
-behavior changes because shutdown() now completes the listen instead of
-leaving the chip powered.
+--LgUXQ6kSrin/sNC6
+Content-Type: application/pgp-signature; name=signature.asc
 
-shutting_down is read under cmd_lock but written under the device lock,
-so mark the accesses with READ_ONCE() and WRITE_ONCE(). Document that
-abort_cmd() must leave no completion callback running after the command
-is freed, either in abort_cmd() itself or through the driver's removal
-serialization.
+-----BEGIN PGP SIGNATURE-----
 
-Fixes: 59ee2361c924 ("NFC Digital: Implement driver commands mechanism")
-Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Signed-off-by: Yuqi Xu <xuyuqiabc@gmail.com>
-Reviewed-by: Ren Wei <weir@nebusec.ai>
----
- drivers/nfc/nfcsim.c      |   8 ++-
- drivers/nfc/port100.c     |   7 +++
- drivers/nfc/st95hf/core.c |  13 +++--
- drivers/nfc/trf7970a.c    | 104 +++++++++++++++++++++++++++++++-------
- include/net/nfc/digital.h |  10 +++-
- net/nfc/core.c            |   4 +-
- net/nfc/digital_core.c    |  34 ++++++++++++-
- 7 files changed, 153 insertions(+), 27 deletions(-)
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCayQWiQAKCRA6cBh0uS2t
+rAtMAQCv8lXA8211//I4H87QCuz8XZ3Do6fMHvpvmYGhy1RATQD/UxEPnAfzqaHt
+8EQzFFc+a7DLJgdkadtnqRoiuFQ3Zw0=
+=odmG
+-----END PGP SIGNATURE-----
 
-diff --git a/drivers/nfc/nfcsim.c b/drivers/nfc/nfcsim.c
-index f8e5c4da3b13d..52d1fbf8e5325 100644
---- a/drivers/nfc/nfcsim.c
-+++ b/drivers/nfc/nfcsim.c
-@@ -239,9 +239,15 @@ static int nfcsim_send(struct nfc_digital_dev *ddev, struct sk_buff *skb,
- 
- static void nfcsim_abort_cmd(struct nfc_digital_dev *ddev)
- {
--	const struct nfcsim *dev = nfc_digital_get_drvdata(ddev);
-+	struct nfcsim *dev = nfc_digital_get_drvdata(ddev);
- 
- 	nfcsim_link_recv_cancel(dev->link_in);
-+	/*
-+	 * recv_work blocks in the link wait and then calls the digital
-+	 * completion. Wake it and wait so the callback cannot run after
-+	 * abort_cmd() returns.
-+	 */
-+	flush_work(&dev->recv_work);
- }
- 
- static int nfcsim_switch_rf(struct nfc_digital_dev *ddev, bool on)
-diff --git a/drivers/nfc/port100.c b/drivers/nfc/port100.c
-index d1873d7af3a8e..30933a80dbb6b 100644
---- a/drivers/nfc/port100.c
-+++ b/drivers/nfc/port100.c
-@@ -968,6 +968,13 @@ static void port100_abort_cmd(struct nfc_digital_dev *ddev)
- 
- 	/* cancel the urb request */
- 	usb_kill_urb(dev->in_urb);
-+
-+	/*
-+	 * The URB completion handler only queues cmd_complete_work, which
-+	 * is what calls back into the digital stack. Run it before
-+	 * returning so that callback cannot outlive abort_cmd().
-+	 */
-+	flush_work(&dev->cmd_complete_work);
- }
- 
- static struct sk_buff *port100_alloc_skb(const struct port100 *dev, unsigned int size)
-diff --git a/drivers/nfc/st95hf/core.c b/drivers/nfc/st95hf/core.c
-index dcc9e53815cae..e9131d521d0c9 100644
---- a/drivers/nfc/st95hf/core.c
-+++ b/drivers/nfc/st95hf/core.c
-@@ -856,9 +856,16 @@ static irqreturn_t st95hf_irq_thread_handler(int irq, void  *st95hfcontext)
- 	kfree_skb(skb_resp);
- 	wtx = false;
- 	cb_arg->rats = false;
--	skb_resp = ERR_PTR(result);
--	/* call of callback with error */
--	cb_arg->complete_cb(stcontext->ddev, cb_arg->cb_usrarg, skb_resp);
-+	/*
-+	 * remove() frees the digital command before dropping rm_lock.
-+	 * The completion argument is then gone; do not write it.
-+	 */
-+	if (!stcontext->nfcdev_free) {
-+		skb_resp = ERR_PTR(result);
-+		/* call of callback with error */
-+		cb_arg->complete_cb(stcontext->ddev, cb_arg->cb_usrarg,
-+				    skb_resp);
-+	}
- 	/* up the semaphore before returning */
- 	up(&stcontext->exchange_lock);
- 	mutex_unlock(&stcontext->rm_lock);
-diff --git a/drivers/nfc/trf7970a.c b/drivers/nfc/trf7970a.c
-index 001748d91ec1c..5d6166284aac1 100644
---- a/drivers/nfc/trf7970a.c
-+++ b/drivers/nfc/trf7970a.c
-@@ -649,9 +649,18 @@ static int trf7970a_mode_detect(struct trf7970a *trf, u8 *rf_tech)
- 
- static void trf7970a_send_upstream(struct trf7970a *trf)
- {
-+	if (!trf->cb_arg)
-+		return;
-+
- 	dev_kfree_skb_any(trf->tx_skb);
- 	trf->tx_skb = NULL;
- 
-+	/*
-+	 * A timeout handler may already be running and waiting for trf->lock.
-+	 * It must not deliver another completion after this one.
-+	 */
-+	trf->ignore_timeout = true;
-+
- 	if (trf->rx_skb && !IS_ERR(trf->rx_skb) && !trf->aborting)
- 		print_hex_dump_debug("trf7970a rx data: ", DUMP_PREFIX_NONE,
- 				     16, 1, trf->rx_skb->data, trf->rx_skb->len,
-@@ -673,10 +682,14 @@ static void trf7970a_send_upstream(struct trf7970a *trf)
- 	trf->cb(trf->ddev, trf->cb_arg, trf->rx_skb);
- 
- 	trf->rx_skb = NULL;
-+	trf->cb_arg = NULL;
- }
- 
- static void trf7970a_send_err_upstream(struct trf7970a *trf, int errno)
- {
-+	if (!trf->cb_arg)
-+		return;
-+
- 	dev_dbg(trf->dev, "Error - state: %d, errno: %d\n", trf->state, errno);
- 
- 	cancel_delayed_work(&trf->timeout_work);
-@@ -687,6 +700,16 @@ static void trf7970a_send_err_upstream(struct trf7970a *trf, int errno)
- 	trf7970a_send_upstream(trf);
- }
- 
-+static void trf7970a_clear_pending_cmd(struct trf7970a *trf)
-+{
-+	kfree_skb(trf->rx_skb);
-+	trf->rx_skb = NULL;
-+	/* tx_skb is the core-owned req; the caller frees it on error. */
-+	trf->tx_skb = NULL;
-+	trf->cb = NULL;
-+	trf->cb_arg = NULL;
-+}
-+
- static int trf7970a_transmit(struct trf7970a *trf, struct sk_buff *skb,
- 			     unsigned int len, const u8 *prefix,
- 			     unsigned int prefix_len)
-@@ -1030,12 +1053,16 @@ static void trf7970a_issue_eof(struct trf7970a *trf)
- 	dev_dbg(trf->dev, "Issuing EOF\n");
- 
- 	ret = trf7970a_cmd(trf, TRF7970A_CMD_FIFO_RESET);
--	if (ret)
-+	if (ret) {
- 		trf7970a_send_err_upstream(trf, ret);
-+		return;
-+	}
- 
- 	ret = trf7970a_cmd(trf, TRF7970A_CMD_EOF);
--	if (ret)
-+	if (ret) {
- 		trf7970a_send_err_upstream(trf, ret);
-+		return;
-+	}
- 
- 	trf->state = TRF7970A_ST_WAIT_FOR_RX_DATA;
- 
-@@ -1510,6 +1537,8 @@ static int trf7970a_send_cmd(struct nfc_digital_dev *ddev,
- 			     nfc_digital_cmd_complete_t cb, void *arg)
- {
- 	struct trf7970a *trf = nfc_digital_get_drvdata(ddev);
-+	bool rx_allocated = false;
-+	bool cmd_started = false;
- 	u8 prefix[5];
- 	unsigned int len;
- 	int ret;
-@@ -1546,6 +1575,7 @@ static int trf7970a_send_cmd(struct nfc_digital_dev *ddev,
- 			ret = -ENOMEM;
- 			goto out_err;
- 		}
-+		rx_allocated = true;
- 	}
- 
- 	if (trf->state == TRF7970A_ST_IDLE_RX_BLOCKED) {
-@@ -1568,6 +1598,7 @@ static int trf7970a_send_cmd(struct nfc_digital_dev *ddev,
- 	trf->cb_arg = arg;
- 	trf->timeout = timeout;
- 	trf->ignore_timeout = false;
-+	cmd_started = true;
- 
- 	len = skb->len;
- 
-@@ -1599,12 +1630,19 @@ static int trf7970a_send_cmd(struct nfc_digital_dev *ddev,
- 		goto out_err;
- 
- 	ret = trf7970a_transmit(trf, skb, len, prefix, sizeof(prefix));
--	if (ret) {
-+	if (ret)
-+		goto out_err;
-+
-+	mutex_unlock(&trf->lock);
-+	return 0;
-+
-+out_err:
-+	if (cmd_started) {
-+		trf7970a_clear_pending_cmd(trf);
-+	} else if (rx_allocated) {
- 		kfree_skb(trf->rx_skb);
- 		trf->rx_skb = NULL;
- 	}
--
--out_err:
- 	mutex_unlock(&trf->lock);
- 	return ret;
- }
-@@ -1767,6 +1805,8 @@ static int _trf7970a_tg_listen(struct nfc_digital_dev *ddev, u16 timeout,
- 			       bool mode_detect)
- {
- 	struct trf7970a *trf = nfc_digital_get_drvdata(ddev);
-+	bool rx_allocated = false;
-+	bool cmd_started = false;
- 	int ret;
- 
- 	mutex_lock(&trf->lock);
-@@ -1793,6 +1833,7 @@ static int _trf7970a_tg_listen(struct nfc_digital_dev *ddev, u16 timeout,
- 		ret = -ENOMEM;
- 		goto out_err;
- 	}
-+	rx_allocated = true;
- 
- 	ret = trf7970a_write(trf, TRF7970A_RX_SPECIAL_SETTINGS,
- 			     TRF7970A_RX_SPECIAL_SETTINGS_HBT |
-@@ -1826,6 +1867,7 @@ static int _trf7970a_tg_listen(struct nfc_digital_dev *ddev, u16 timeout,
- 	trf->cb_arg = arg;
- 	trf->timeout = timeout;
- 	trf->ignore_timeout = false;
-+	cmd_started = true;
- 
- 	ret = trf7970a_cmd(trf, TRF7970A_CMD_ENABLE_RX);
- 	if (ret)
-@@ -1836,7 +1878,16 @@ static int _trf7970a_tg_listen(struct nfc_digital_dev *ddev, u16 timeout,
- 
- 	schedule_delayed_work(&trf->timeout_work, msecs_to_jiffies(timeout));
- 
-+	mutex_unlock(&trf->lock);
-+	return 0;
-+
- out_err:
-+	if (cmd_started) {
-+		trf7970a_clear_pending_cmd(trf);
-+	} else if (rx_allocated) {
-+		kfree_skb(trf->rx_skb);
-+		trf->rx_skb = NULL;
-+	}
- 	mutex_unlock(&trf->lock);
- 	return ret;
- }
-@@ -1903,7 +1954,6 @@ static void trf7970a_abort_cmd(struct nfc_digital_dev *ddev)
- 		trf->aborting = true;
- 		break;
- 	case TRF7970A_ST_LISTENING:
--		trf->ignore_timeout = !cancel_delayed_work(&trf->timeout_work);
- 		trf7970a_send_err_upstream(trf, -ECANCELED);
- 		dev_dbg(trf->dev, "Abort process complete\n");
- 		break;
-@@ -2011,21 +2061,30 @@ static int trf7970a_startup(struct trf7970a *trf)
- 
- static void trf7970a_shutdown(struct trf7970a *trf)
- {
--	switch (trf->state) {
--	case TRF7970A_ST_WAIT_FOR_TX_FIFO:
--	case TRF7970A_ST_WAIT_FOR_RX_DATA:
--	case TRF7970A_ST_WAIT_FOR_RX_DATA_CONT:
--	case TRF7970A_ST_WAIT_TO_ISSUE_EOF:
--	case TRF7970A_ST_LISTENING:
-+	enum trf7970a_state saved_state = trf->state;
-+
-+	/*
-+	 * A timeout handler may already be running and waiting for trf->lock.
-+	 * It must not resurrect the device after shutdown, for example by
-+	 * moving PWR_OFF back to IDLE and letting another command arm the
-+	 * timeout again.
-+	 */
-+	trf->ignore_timeout = true;
-+
-+	/*
-+	 * Complete a command that abort_cmd() left pending, including one
-+	 * abandoned in RF_OFF/PWR_OFF after abort plus dev_down.  Otherwise
-+	 * the digital queue stays blocked across suspend, and remove leaks
-+	 * the command's skbs.
-+	 */
-+	if (trf->cb_arg)
- 		trf7970a_send_err_upstream(trf, -ECANCELED);
--		fallthrough;
--	case TRF7970A_ST_IDLE:
--	case TRF7970A_ST_IDLE_RX_BLOCKED:
-+
-+	if (saved_state == TRF7970A_ST_RF_OFF ||
-+	    saved_state == TRF7970A_ST_PWR_OFF)
-+		trf->state = saved_state;
-+	else
- 		trf7970a_switch_rf_off(trf);
--		break;
--	default:
--		break;
--	}
- 
- 	pm_runtime_disable(trf->dev);
- 	pm_runtime_set_suspended(trf->dev);
-@@ -2229,6 +2288,13 @@ static void trf7970a_remove(struct spi_device *spi)
- 
- 	mutex_unlock(&trf->lock);
- 
-+	/*
-+	 * shutdown() leaves the chip powered off, so no IRQ or command path
-+	 * can arm the timeout again.  Wait for a handler that was already
-+	 * running before unregister frees the commands it may complete.
-+	 */
-+	cancel_delayed_work_sync(&trf->timeout_work);
-+
- 	nfc_digital_unregister_device(trf->ddev);
- 	nfc_digital_free_device(trf->ddev);
- 
-diff --git a/include/net/nfc/digital.h b/include/net/nfc/digital.h
-index bb3e8fdc06929..ca6b96571a514 100644
---- a/include/net/nfc/digital.h
-+++ b/include/net/nfc/digital.h
-@@ -131,7 +131,15 @@ typedef void (*nfc_digital_cmd_complete_t)(struct nfc_digital_dev *ddev,
-  * @switch_rf: Turns device radio on or off. The stack does not call explicitly
-  *	switch_rf to turn the radio on. A call to in|tg_configure_hw must turn
-  *	the device radio on.
-- * @abort_cmd: Discard the last sent command.
-+ * @abort_cmd: Discard the last sent command. When called from
-+ *	nfc_digital_unregister_device(), the command is freed after this
-+ *	returns, so the driver must ensure that no completion callback for
-+ *	that command can run afterwards. The driver may do this in
-+ *	abort_cmd() itself, or by serializing removal before calling
-+ *	nfc_digital_unregister_device() (for example, by shutting the
-+ *	device down and flushing its completion paths). Any completion
-+ *	path started before that point must have finished before the
-+ *	command is freed.
-  *
-  * Notes: Asynchronous functions have a timeout parameter. It is the driver
-  *	responsibility to call the digital stack back through the
-diff --git a/net/nfc/core.c b/net/nfc/core.c
-index f521669293f05..af2c9bd1fadb8 100644
---- a/net/nfc/core.c
-+++ b/net/nfc/core.c
-@@ -1133,7 +1133,7 @@ int nfc_register_device(struct nfc_dev *dev)
- 			dev->rfkill = NULL;
- 		}
- 	}
--	dev->shutting_down = false;
-+	WRITE_ONCE(dev->shutting_down, false);
- 	device_unlock(&dev->dev);
- 
- 	rc = nfc_genl_device_added(dev);
-@@ -1167,7 +1167,7 @@ void nfc_unregister_rfkill(struct nfc_dev *dev)
- 		rfk = dev->rfkill;
- 		dev->rfkill = NULL;
- 	}
--	dev->shutting_down = true;
-+	WRITE_ONCE(dev->shutting_down, true);
- 	device_unlock(&dev->dev);
- 
- 	if (rfk) {
-diff --git a/net/nfc/digital_core.c b/net/nfc/digital_core.c
-index 18236221d8988..619823807f878 100644
---- a/net/nfc/digital_core.c
-+++ b/net/nfc/digital_core.c
-@@ -162,7 +162,11 @@ static void digital_wq_cmd(struct work_struct *work)
- 
- 	cmd = list_first_entry_or_null(&ddev->cmd_queue, struct digital_cmd,
- 				       queue);
--	if (!cmd || cmd->pending) {
-+	/*
-+	 * Unregister has already handed an in-flight command to the driver
-+	 * and will free whatever is still queued. Do not submit another one.
-+	 */
-+	if (READ_ONCE(ddev->nfc_dev->shutting_down) || !cmd || cmd->pending) {
- 		mutex_unlock(&ddev->cmd_lock);
- 		return;
- 	}
-@@ -244,6 +248,11 @@ int digital_send_cmd(struct nfc_digital_dev *ddev, u8 cmd_type,
- 	INIT_LIST_HEAD(&cmd->queue);
- 
- 	mutex_lock(&ddev->cmd_lock);
-+	if (READ_ONCE(ddev->nfc_dev->shutting_down)) {
-+		mutex_unlock(&ddev->cmd_lock);
-+		kfree(cmd);
-+		return -ENODEV;
-+	}
- 	list_add_tail(&cmd->queue, &ddev->cmd_queue);
- 	mutex_unlock(&ddev->cmd_lock);
- 
-@@ -846,9 +855,32 @@ void nfc_digital_unregister_device(struct nfc_digital_dev *ddev)
- 	cancel_work_sync(&ddev->cmd_work);
- 	cancel_work_sync(&ddev->cmd_complete_work);
- 
-+	/*
-+	 * A command with pending set has been given to the driver as the
-+	 * completion argument, so freeing it here would let a late
-+	 * digital_send_cmd_complete() write cmd->resp into freed memory.
-+	 * abort_cmd() or the driver's removal serialization must stop that
-+	 * completion; the driver may schedule cmd_complete_work before it
-+	 * returns, so drain both works again.
-+	 */
-+	digital_abort_cmd(ddev);
-+	cancel_work_sync(&ddev->cmd_complete_work);
-+	cancel_work_sync(&ddev->cmd_work);
-+
- 	list_for_each_entry_safe(cmd, n, &ddev->cmd_queue, queue) {
- 		list_del(&cmd->queue);
- 
-+		/*
-+		 * A command that was never submitted still owns its request.
-+		 * A command whose completion work was cancelled above may
-+		 * have a response that nobody consumed.
-+		 */
-+		if (!cmd->pending)
-+			kfree_skb(cmd->req);
-+
-+		if (!IS_ERR_OR_NULL(cmd->resp))
-+			kfree_skb(cmd->resp);
-+
- 		/* Call the command callback if any and pass it a ENODEV error.
- 		 * This gives a chance to the command issuer to free any
- 		 * allocated buffer.
--- 
-2.56.1
-
+--LgUXQ6kSrin/sNC6--
