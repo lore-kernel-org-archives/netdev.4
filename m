@@ -1,68 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797505224;
-	b=MacD9B6CkWeVOHpt0PjGK83XQWIiTjpuki9zlk/xH4iAy178BnnCi0LMlanU+1Fojkgs
-	 NjPDcNZTJZeYU5SS6Ik16pwNSDIgFQGe7bsCQSq00sEkui1SyPsfqkbUSWrsmnAQK47eq
-	 q++QF2VCpgXpPYzp0jtmEr/bQJyjThd0DN9xu69ubE20B5sbg8/gqa/yT88GSJHcCd0Kl
-	 FpwT9XDbNaNwyDpjUHsWu3p+BCO+LY82sOGvU38NWwLqo4q0DL1Uu1niZfpgThP/aN65o
-	 1VWJf1ZIUAY9+53aWs6vbYzmq75fLmFEg3NnRPbKKK6bW9vN/G3ugBhRKZDrd2Nf8vA==
+	t=1797505839;
+	b=uEB4k6muGseev+B7lki15fDFRLP3dTd/ZlOaWmv5C7XpJrLTknl29weKzOD9KZC4K5h9
+	 y6qWTpN1QTK7A7dsnZD6u7ZByeIevEgCpyNj0Xp7ii47arAupHiPs8595xXdKGRGqkSWW
+	 EGmFES4IsSXKu1e+85Qtdq2901OXqVgWl98/WtD3FfwUx7WqcdJytjJyUkrfB1RyfY0su
+	 1Vr2lMFLK5F2XJB9wrR/0KoLxKEtuSPeaxkWu7WxoDcvnqOalvYiOij+CVEvGXESN6TfM
+	 pMPbxEwvuqWivR6HObOn87QPFuF5LET5vMC/K5qoo/sffkjNTfGAXrGtTlFXbczs67Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797505224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505839;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=Xd98mW6G1oKAKHHGzlyq/9YRFbu+SIVR/mi01imJDnY=;
-	b=DyeuySbKxqgyqklA/QpKuxV8JA6b8JVLZjcKI2kJLUpxvAo8UNw5p84+afAqsNKCkYQv
-	 JjRxnEUi4EcP5B9ghociA/9otIn/0VeJvhE7XcRVcVFgDgMEsAiMvhwBltHh6JQERZc9W
-	 lE5vT6RnGJISxuZD4G22b5G0gvsSwV7ukHV5h1rb1jIF+Uosn1rvlOwqUDSG8VJdAS6L/
-	 2p4f+L735r3n6xt03imbpA28p7v0pDtT83mUO72YjI2aRtOMFJC2GuneRh+RVJxNJIPEG
-	 eX8cyeHP3K1cehSMr5ToWf0jTWBsO/Bu8Zpyq0UP9fSNYBX1yfyE1/moSmTWaGxM/2Q==
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=a2i+aEUy1Nb2tO4IMH+3NcURyaJ7snyA/Y/xV2NPBDE=;
+	b=grV8WyGLhuI93uqWAXAnaL5M/Y04V0iU9cJYFxhEhIpTeqfHLtTNDj06V/9ewnx+4p0s
+	 WYnweVEymGKMLn0LUSS7zg6/5ahEDSYhFijmYZuJPVifGpr4Egdol6WFd+zEgzw7Rrffv
+	 ZtqY4JLaVWKyuc9eHfhNQIMMQ1yFn0VUmFSVKlGbIp6a49t/2/q3BR2BEjqqvHRvwY37J
+	 AMB4e1+X7IlCEYRpypz8stoS0s2dzRO59rYGU02ZUJxODtRz55Lo/YdRWXt/CIvrsigyH
+	 oRD4U/EF2QZWQucuvEev8s7S2/uMdIH+VqSIcwBxniyk5OtaUk4dE6VoWPml5iVO7QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=o44DpBlN;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p5ADEd+U;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5371D606A32E;
-	Thu, 17 Dec 2026 11:00:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5371D606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 739FC606A31D;
+	Thu, 17 Dec 2026 11:10:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 739FC606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=o44DpBlN
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p5ADEd+U
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Xd
-	98mW6G1oKAKHHGzlyq/9YRFbu+SIVR/mi01imJDnY=; b=o44DpBlNnlngmy4cr4
-	TJ8xHh8EEH0/zmTBv9m8K5F68nM5+MJ3IdGgC4uT2rliWuhUdpoi02u+Zs1lIUPr
-	rjU7+kLym4VCJMX0aqmht3Ess7Pp/KUsvvbFgb0c7Qq7AoCoh2cmAoRUOjgqkRQ9
-	J1Ik5W6Tl4rPCwp1UrF9Tllo8=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=a2
+	i+aEUy1Nb2tO4IMH+3NcURyaJ7snyA/Y/xV2NPBDE=; b=p5ADEd+UUvzFstw1NM
+	J4Ue4I4hApFgRnvt8sOroDmFMmv4zKEcZJwhU33/O4eoEQgYOsQM0DD+TtY4vqhL
+	29/iJyCrKkr72MGMmg7mqODuKlsJEZnnyeredyiILsx6Ux3stbf4/iRqE6HgqbEp
+	QUaYbIeYdmooSrXJ/aKy7e5Zw=
 Received: from asif-Lenovo-Legion-Y7000-1060.taile08325.ts.net (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3v5qYwCNrA1a0Pg--.14203S3;
-	Thu, 17 Dec 2026 18:59:40 +0800 (CST)
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD30w8JwyNr_fF6PQ--.43304S2;
+	Thu, 17 Dec 2026 19:10:02 +0800 (CST)
 From: Wanhui Fu <fuwh1120@163.com>
 To: saeedm@nvidia.com,
+	leon@kernel.org,
 	tariqt@nvidia.com,
 	mbloch@nvidia.com,
-	leon@kernel.org,
 	andrew+netdev@lunn.ch,
 	davem@davemloft.net,
 	edumazet@kernel.org,
 	kuba@kernel.org,
 	pabeni@redhat.com
-Cc: netdev@vger.kernel.org,
+Cc: shayd@nvidia.com,
+	netdev@vger.kernel.org,
 	linux-rdma@vger.kernel.org,
-	Wanhui Fu <fuwh1120@163.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v2 1/2] net/mlx5e: TC, Fix CT label mapping leak in NIC flows
-Date: Thu, 17 Dec 2026 18:59:31 +0800
-Message-Id: <20261217105932.3833168-2-fuwh1120@163.com>
+	Wanhui Fu <fuwh1120@163.com>
+Subject: [PATCH net-next v2] net/mlx5: Destroy the completion EQ if xa_store() fails
+Date: Thu, 17 Dec 2026 19:10:01 +0800
+Message-Id: <20261217111001.3839958-1-fuwh1120@163.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261217105932.3833168-1-fuwh1120@163.com>
-References: <20261217105932.3833168-1-fuwh1120@163.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,41 +70,58 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3v5qYwCNrA1a0Pg--.14203S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWrKFy8Zr48WFyDXr18uFyDKFg_yoW8JrWkpF
-	WxJFW7Kry8Za48ua1xJa9Yvw1ruws8KayY9a4Iy3yfurnrZFW7Cr1DKry7Cry5ArWDGrZx
-	tr4qyw1DZFZ8Ja7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UVVbPUUUUU=
-X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7hz6mmsjwJz5OgAA3F
+X-CM-TRANSID:_____wD30w8JwyNr_fF6PQ--.43304S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WryxXFykZF1fAr47tFW8JFb_yoW8Ar43pr
+	47Ga4UtFykX3yxWa1DXa18Z34rCa1ktayxWryftwn3Jr1kJa1UWFnYgF9I9a12yrW5tr9I
+	qr13Aa47Z398JrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0ziE4EtUUUUU=
+X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7gqWNmsjwwpYSQAA3U
 
-mlx5_tc_ct_match_add() takes a reference to the label mapping if the
-masked CT label is nonzero. mlx5e_tc_del_nic_flow() does not drop this
-reference when the flow is deleted or when flow setup fails.
+If xa_store() fails, the completion EQ is not added to table->comp_eqs.
+Therefore mlx5_eq_table_destroy() cannot find it, leaving the EQ in
+firmware and leaking its buffer.
 
-Call mlx5_tc_ct_match_del() in mlx5e_tc_del_nic_flow() as done in
-mlx5e_tc_del_fdb_flow().
+Call destroy_unmap_eq() under a common destroy_eq label if either
+mlx5_eq_enable() or xa_store() fails.
 
 Found it by a self-developed static analysis tool and compile-test passed.
 
-Fixes: aedd133d17bc ("net/mlx5e: Support CT offload for tc nic flows")
-Cc: stable@vger.kernel.org
+Fixes: e3e56775e913 ("net/mlx5: Implement single completion EQ create/destroy methods")
+Reviewed-by: Shay Drori <shayd@nvidia.com>
 Signed-off-by: Wanhui Fu <fuwh1120@163.com>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en_tc.c | 1 +
- 1 file changed, 1 insertion(+)
+Changes in v2:
+ - Use the Fixes tag suggested by Shay Drori. Thanks, Shay!
+---
+ drivers/net/ethernet/mellanox/mlx5/core/eq.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-index 142cccba907e..7810de566564 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-@@ -1456,6 +1456,7 @@ static void mlx5e_tc_del_nic_flow(struct mlx5e_priv *priv,
- 		mlx5e_hairpin_flow_del(priv, flow);
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eq.c b/drivers/net/ethernet/mellanox/mlx5/core/eq.c
+index d11ec263d53c..9a4cf27e3024 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/eq.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/eq.c
+@@ -1025,10 +1025,8 @@ static int create_comp_eq(struct mlx5_core_dev *dev, u16 vecidx)
+ 	if (err)
+ 		goto clean_eq;
+ 	err = mlx5_eq_enable(dev, &eq->core, &eq->irq_nb);
+-	if (err) {
+-		destroy_unmap_eq(dev, &eq->core);
+-		goto clean_eq;
+-	}
++	if (err)
++		goto destroy_eq;
  
- 	free_flow_post_acts(flow);
-+	mlx5_tc_ct_match_del(tc->ct, &attr->ct_attr);
- 	mlx5_tc_ct_delete_flow(get_ct_priv(flow->priv), attr);
+ 	mlx5_core_dbg(dev, "allocated completion EQN %d\n", eq->core.eqn);
+ 	err = xa_err(xa_store(&table->comp_eqs, vecidx, eq, GFP_KERNEL));
+@@ -1040,6 +1038,8 @@ static int create_comp_eq(struct mlx5_core_dev *dev, u16 vecidx)
  
- 	mlx5e_tc_free_parse_attr(attr);
+ disable_eq:
+ 	mlx5_eq_disable(dev, &eq->core, &eq->irq_nb);
++destroy_eq:
++	destroy_unmap_eq(dev, &eq->core);
+ clean_eq:
+ 	kfree(eq);
+ clean_irq:
 -- 
 2.25.1
 
