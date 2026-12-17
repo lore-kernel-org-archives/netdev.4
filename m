@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530610;
-	b=f3qCV9sHnMwTt1gdiMYNNijS1+mkxgTt+fXiCeOpvgTvbFhccnCNVgrGsVOyYBNW3gF7
-	 RUlCyNpzFSs/eRKg3ArqStf8YKlqNuNUZ5ZBMtaeNik7eJlmrlEjnk97B6WQLn6JV3yta
-	 1XMJ2GND8fbAfFz0KHuwRHU2xh807ZcId8tM+41YBZwgZLax3Akgpz8cjx/aMyuz8qJfM
-	 YxmnS7m915e3nKwduD+FE0d5EFN7tv8gkA8+tv1DPk5CNw1a18r7LnhpZkWRXzXjmz8yB
-	 yxVEPEl/UUN6KU3CKWg7cQfUCks9GhAHbf9fSVz4ohg2ZHyyB24EJJ6sLTrfkAXAxuw==
+	t=1797530636;
+	b=1YFsj2Y5ItsSZ8FSH2EfPJdZrSgc7XOyFPKUrcIY0tYZBIJzz9DUWj7kQ0TbEtjiwGZ2
+	 P/7krMIQVsTgserSgrosgJH1WwHRGVEffXw44JIiCGQg2YqwQ4NAClEP8/y35ZEgNGr5z
+	 ZixydjGCbYbREaQsHB1xnemvwZ0VvxQrzfZ4d0DdIR9FePCiEY1vKelzlJorkf1bceOar
+	 VnG38DbZMnZGUcd1uDxOHsG6WIY2uihS3RJael5aTrxK3DP7DMQf3sOCZ0infTS808dus
+	 p14XYwJTtGGRVencP4ydJ6G5AC7U/OLOQ+lQb5mM8/T7spAc9FK5qOF8R61kpJdgypQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530636;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
 	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
 	 Subject:From:To:Content-Type;
-	bh=PVTEAxVm0p2TCJn9bfarnX2DpggDhSS1pLi1OgMmIuc=;
-	b=FgXOYZikUSIK4pKjqo/zqM+qzb/9Xg6SxMGOLkXOCf/jtS3Cb5gAGGp7FUPk7Lw5arAf
-	 miJhji/Qd1CBlKhg8gbV/eQQmcKIKTxEELFdWPxhH0q2VPuZ5hCq7AzKHJGvOZ4xdunZR
-	 CoMnW+kBk//cf3p2xWk36gOsPRhBUv6URjY3+J2p607eFnjts477onGjtueREBisCRPbM
-	 oth/TAiYJKE3oLfMHjfZkHElbkWGXXolE5Fwdqnsqx4kpcAJrCG51OfOvM5NYUEwr+GxY
-	 C8dlmaV60MYv7mAKJVA8ivtY2IHNCJRSk4lkZJy8Bqzm2rt8jh9bTC8ZiC81BgqCSvA==
+	bh=TR+zWVquXmuU/FaaaZWFeRPDXYsmxolyzYIFqvbH2cI=;
+	b=cGWQPpKbNXw1Xf0bE3Ukq08Kjg7mMT+glCT63Oln4Pjq9W57hseYTpm/LKgbQUonNEUn
+	 2EzcetJH1uVts87kZc4885VsHefgYGdwjgNZuOAvKnODeLULaw/HftQ8OLpumg8AF8e1q
+	 SbHXxGn95EKDe3NsjOPNMOFTW7ivU28UYarQFvee1JokugRxnYamy0YGioJXrh+ediIs7
+	 VDlQ/P1FSA35V9izsQ7qGB+FscBfGrWcW5yW0vBp0zBLZlWs1k24IEiIby55mCxpFrDTI
+	 aDuRBFd354L7igSqDtZe2nE/VqPI8JKbWzWSfqaQff3xGD+Du9miqf8EEw+2vZ/h/xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=syzkaller.appspotmail.com;
 	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	arc=none smtp.remote-ip=74.125.231.200
+Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F8D5606A32F
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:03:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F8D5606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D2B606A6A5
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:03:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51D2B606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-57f046962e9so670014b6e.1
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:03:30 -0800 (PST)
+Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-568042aaf90so118446b6e.1
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:03:56 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797530609; x=1798135409;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PVTEAxVm0p2TCJn9bfarnX2DpggDhSS1pLi1OgMmIuc=;
-        b=16c0czmLCtSGhuhAJqaOYOoGMee4lAwM/VeIcHmvo53S4tIQA6M9NfLhvDkZQXe+/X
-         pzHf6FQJX/R5dQ4XnFlOgJnOWU8xTbE1whN3jr3yhVk5ykLFC8xSZ94vwMaCec/FkY7a
-         bodFBnhl/SU9xpnnPPLI6IfmGXQEPu6CIabK2jQPHM/u/K1SG1CPUApP17mY3iTq28m1
-         sBq2rrMkBk9L9h1X0QECTs6P2AY2S/m1aZRHaTtIDKCmH0DrS2pCJcDIIuUp+8XoP0X0
-         VrHOYakpfHFgZ9/Ph8XE19Go0nK9Uw7Z1R8PAc8GrBZZnni5259XmUo66DKFP0ZGPeBe
-         zSSQ==
-X-Forwarded-Encrypted: i=1; AL+hErGv4qXNFJ+tnMXPdRjddTTYGMZcem4d76AUpEapnsRejcD5UXlHCnrUcBcxSmKcmDr3ms3TaD4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFElsmaFvNztRuorffOxdhXZGXODpYzlgcF8Uo8exdQcQwhq6Hc
-	zC8XQoJbA9urODfbhrsY9seM+Mg3tk6aiaYdM9MMDJM+FhgUl6hrvlX4x3FgStv8fcbrux2RF6q
-	gjLwNrZ2W2Zkkzq9399z5J6kJoauaFLpArdur9rX07TPWSKJl1Idm7laOxqU=
+        d=1e100.net; s=20260707; t=1797530635; x=1798135435;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TR+zWVquXmuU/FaaaZWFeRPDXYsmxolyzYIFqvbH2cI=;
+        b=AlNT/ElA+THOIdAQ88OhaTHQC9ABQBhr2RIPG0h21wyfisrVK7PsDLvdevK3o9DD4Y
+         imL8szQccikgMHMrkUGVKb0h22COPLkWSAR0pWHWC26K/eebmtS4AvxRi+rQgZPZ9xoZ
+         KWLVqC1fC6OKSqcBIKfasGTlPf8tk5SQyIjyZY41h1V8wfI6ViFOrPL4UlxdnZqe4SV0
+         37tGUQcsQhEzqPf6py7RH7TYIkLythye+FWD9VBy7KSvjScMX6LLA5JKsdgNiQ7BAOGH
+         /gIA4z/LZ1A0UG2OoRdM1Ul4d8ytwN+35Ya1XBJFq9zyKeIfkLx0brAZaRQOyKuu1V+8
+         BceQ==
+X-Forwarded-Encrypted: i=1; AL+hErGCljv24/HZ+9pmGb631D18AZ9SAEeyN5mSrLKIwAZtfmYtC1GVs8GAi7PXDx9ycwYhrlfDrFA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH7Wf9eWuFXC5vY5a1sCU2YWbmqgjSAv5OO/+Bn8pEd6NY0zTUf
+	vxicDSEKmEqkNStNlBvpAscdlzqLWzp4ugk75lFVOGgvNRJdkFGPHtDfvGLf3iIq2t6NDYqwJzo
+	3+Y+cIzFiZmAvI7U7+pZRX3vj3NxEwy0rrKcpWfSmLNyEdxMAzRZ5p7lpBD0=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,23 +58,112 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:50a0:b0:580:3771:bd3e with SMTP id
- 5614622812f47-5826e98b69cmr2059004b6e.4.1797530609339; Thu, 17 Dec 2026
- 10:03:29 -0800 (PST)
-Date: Thu, 17 Dec 2026 10:03:29 -0800
-In-Reply-To: <6b21a498.de89c5d3.17db57.000f.GAE@google.com>
+X-Received: by 2002:a05:6808:c235:b0:580:36ec:ef68 with SMTP id
+ 5614622812f47-58271b1bc2emr1711133b6e.24.1797530635301; Thu, 17 Dec 2026
+ 10:03:55 -0800 (PST)
+Date: Thu, 17 Dec 2026 10:03:55 -0800
 X-Google-Appengine-App-Id: s~syzkaller
 X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2423f1.85da8077.280ac3.000c.GAE@google.com>
-Subject: Re: [moderation] KCSAN: data-race in dgram_bind / dgram_sendmsg
-From: syzbot <syzbot+ea5147c96f50d27d3f96@syzkaller.appspotmail.com>
+Message-ID: <6b24240b.85da8077.280ac3.000d.GAE@google.com>
+Subject: [syzbot] [wpan?] KCSAN: data-race in dgram_bind / dgram_sendmsg
+From: syzbot <syzbot+ae451ab6de0dfd4bd9cc@syzkaller.appspotmail.com>
 To: alex.aring@gmail.com, davem@davemloft.net, edumazet@kernel.org, 
-	horms@kernel.org, kaixuan.li@ntu.edu.sg, kuba@kernel.org, 
-	linux-kernel@vger.kernel.org, linux-wpan@vger.kernel.org, 
-	miquel.raynal@bootlin.com, netdev@vger.kernel.org, pabeni@redhat.com, 
-	stefan@datenfreihafen.org, syzkaller-bugs@googlegroups.com, 
-	syzkaller-upstream-moderation@googlegroups.com, willemb@google.com, 
-	zhangjiayi1014@gmail.com
+	horms@kernel.org, kuba@kernel.org, linux-kernel@vger.kernel.org, 
+	linux-wpan@vger.kernel.org, miquel.raynal@bootlin.com, netdev@vger.kernel.org, 
+	pabeni@redhat.com, stefan@datenfreihafen.org, syzkaller-bugs@googlegroups.com, 
+	willemb@google.com
 Content-Type: text/plain; charset="UTF-8"
 
-Sending this report to the next reporting stage.
+Hello,
+
+syzbot found the following issue on:
+
+HEAD commit:    9e74372f2d5d Merge tag 'fsverity-fix-for-linus' of git://g..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=1566e5bb580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=56904b035e217f5a
+dashboard link: https://syzkaller.appspot.com/bug?extid=ae451ab6de0dfd4bd9cc
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+
+Unfortunately, I don't have any reproducer for this issue yet.
+
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/b843f5f7a726/disk-9e74372f.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/8e5524edc47e/vmlinux-9e74372f.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/861f7409b83e/bzImage-9e74372f.xz
+
+AI-generated root cause summary:
+In net/ieee802154/socket.c, struct dgram_sock packs bound, connected, want_ack,
+want_lqi, secen, secen_override, seclevel, and seclevel_override into a shared
+bitfield word. While dgram_bind() modifies ro->bound and ro->src_addr under
+lock_sock(sk), dgram_sendmsg() reads these bitfields and address fields without
+acquiring lock_sock(sk). As a result, dgram_bind() performing a
+read-modify-write to set ro->bound = 0 races with dgram_sendmsg() reading
+ro->secen_override from the same 2-byte bitfield location, causing the reported
+KCSAN data race.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=ae451ab6de0dfd4bd9cc
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+ae451ab6de0dfd4bd9cc@syzkaller.appspotmail.com
+
+==================================================================
+BUG: KCSAN: data-race in dgram_bind / dgram_sendmsg
+
+read-write to 0xffff888100371bd8 of 2 bytes by task 18081 on cpu 1:
+ dgram_bind+0x50/0x2d0 net/ieee802154/socket.c:503
+ ieee802154_sock_bind+0x64/0x90 net/ieee802154/socket.c:105
+ __sys_bind_socket net/socket.c:1945 [inline]
+ __sys_bind+0x1e4/0x290 net/socket.c:1976
+ __do_sys_bind net/socket.c:1981 [inline]
+ __se_sys_bind net/socket.c:1979 [inline]
+ __x64_sys_bind+0x3f/0x50 net/socket.c:1979
+ x64_sys_call+0x1ac7/0x2550 arch/x86/include/generated/asm/syscalls_64.h:50
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+read to 0xffff888100371bd8 of 2 bytes by task 18073 on cpu 0:
+ dgram_sendmsg+0x3ae/0x780 net/ieee802154/socket.c:678
+ ieee802154_sock_sendmsg+0x51/0x60 net/ieee802154/socket.c:96
+ sock_sendmsg_nosec net/socket.c:798 [inline]
+ __sock_sendmsg net/socket.c:816 [inline]
+ ____sys_sendmsg+0x50f/0x550 net/socket.c:2711
+ ___sys_sendmsg+0x1c8/0x220 net/socket.c:2768
+ __sys_sendmmsg+0x1b6/0x310 net/socket.c:2857
+ __do_sys_sendmmsg net/socket.c:2884 [inline]
+ __se_sys_sendmmsg net/socket.c:2881 [inline]
+ __x64_sys_sendmmsg+0x57/0x70 net/socket.c:2881
+ x64_sys_call+0x1fb4/0x2550 arch/x86/include/generated/asm/syscalls_64.h:308
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+value changed: 0x0007 -> 0x0006
+
+Reported by Kernel Concurrency Sanitizer on:
+CPU: 0 UID: 0 PID: 18073 Comm: syz.2.5010 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
+==================================================================
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
