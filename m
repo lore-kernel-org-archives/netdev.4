@@ -1,16 +1,16 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.16
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.14
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797499045;
-	b=TjjBSlkLfhvmBafd+mNs8eMt3NkGgFencoUWwu18VaZi/8Jyyj1yRP7oMMPsksES9sLP
-	 AArTdzKD5oEt5s4xi8FJ4dxvlAbTwNzNUSuTbLK6MoM4ss4f89zdK/p6JxlKjFtkc97Mo
-	 wB5P1p66xT4ssMYGWD8vEb93D7cEL0b/EBulXZsbMlT4Vdlf5ebBrkO3tZeXgiXyRxOwS
-	 UTVcsEIuhqLqIVs8Kkv5lSGyAv+hKFYCTyDBXtYFFiCfLJX4lozDecJvpibKXU7G7mEsj
-	 10JhrvMmfBuKe/G7sfHXA8692weB5397M/SQXQ9ijufaJxJp5tBMmkfBA1VvwRmBS3w==
+	t=1797499186;
+	b=ob1qJ6F1ZGbr6tGNUBIpvgy87SwaF4o00mjpWZ0L7Z9J8q+XXVZvZYkFvgL1vW+sBuP+
+	 oJYmvqPQ4JlhK1NzxFTekF938ZIACEe2bTATX2FpwtmVX7iYTLPnDNglXALR6L97ojshZ
+	 Ir0XhgZzmKnE+RCIRATsVb+hFJMzTHOJ/vfzqDlllXKMtC7kjIdKbyo4IYeb6v0X3uibz
+	 w4RzX6YP8MdxkgpSFPb6rknd/vDsWaJPteGILc/vQ67dm7k8m/r8Mzuf03xcPN1Cq+OOc
+	 paUkGtdhs3gIqy5/LaFJRiDXi9qkE4cNBx4hYpGcS1uzWaHi+G6LHEbElDHDfrBDiJQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499045;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499186;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
@@ -24,107 +24,75 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=diZ9Mfv/fvXDA/s4dogaH898duEsESl3uZp+jw4gdQk=;
-	b=g4Ztl0Oas7y+3vPgjs/835eSges2XKglKEbP6n0AZPYsgRRkLVDIBNgatDyMS2Z55MyU
-	 z2nHOcgtoDC3zFhdh9cKdUGI9kYs8FL4scwbxKzLO8k3jbY8sdzAiMDtZNfwcb8pKavbu
-	 pAQbWIJaxOdatat/xXzzKjVIhPvWybAH31uUMy34VP+Cc1victaF/0xxz5BBXhWNDdOSC
-	 XZBWD1p8sIXjHyI+S3rcXcDhhwdAaU+ie9c7MaLF5QxeX3lmdnaAfMsrQo77pnl21PrQJ
-	 Bz0zTInlESCcbNo1YhFk1Ofqy8RSj/W+FFfatZlRPNr223A93hx3ihy6p6qSlP5yAEQ==
+	bh=1o4gppAzA0/N/0/fs+TkAeVia/TRC2TShCiXBF+Et/A=;
+	b=VRv+za3+t7l0CMePNX+WlwLOE6p1+zxFCAAkcG9nlc0cLE0zp1oRnnQxU08+ytCHxBCZ
+	 AZ4OywD7S0lq/Q8I2R0VEeY+gB4CReNN6wSad60iKsS6pXZb8GoV6g9E0M1r+iDpPyQrk
+	 0XOfFd9vjCMoY9VfCTkJTZ8DQYdbB5EDv9VryoBAD8ALmUOpCZQgpkCKDf6zx/asPFCF0
+	 H/GnBEtdQ3o/fJ/OK/2yqsFe8lziGngGNxAa/WmiTuM4/D8iC9yxHX2YBNpANiftqql0u
+	 ++xYBk0I6yxzxvb6JpWn8HyWYgwmHYy27hLyosaEwln8VjgNcDcU/z38wpLeMLNkUSQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="K/DeBsrs";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.16
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012016.outbound.protection.outlook.com [52.101.53.16])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GNeOdExT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.14
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013014.outbound.protection.outlook.com [40.93.196.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 936B760A2610;
-	Thu, 17 Dec 2026 09:17:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 936B760A2610
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9E70606A31D;
+	Thu, 17 Dec 2026 09:19:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9E70606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=K/DeBsrs
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GNeOdExT
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vJzuilQi30bdojmumOzTWdlP35TAE0nAjWDl2wNRTvn0CWxVbAymSxm+s28RJCy5mElQKEnllkUFjqmi5039t8ErV4lk9Rw2Esxv7kv5dcorXhtJTFREwQoEMqQjgsekEkHH9RfrveEAWd5Vu4cQvJD5MouetHSPSIR+a43qmWi/eq1neu4OtMRLJAuTToptu0eT/fyIz504VxJnqccxIJytYZXTQ+gIOw77PfJ83pUtzNwEwt/cPy2uFs02HWozUsWlQb8dxUziH1E3ExsYDDGDIMoWv8g2q1PvBlxCXd+k+j9XRgttBBP8cybBqT0YGsacJ9pCFlnuTxDeZd7iiQ==
+ b=wiGmB7oQiJZV92fOerzj6BEitc1NtbHqMLvydZfVmNBDb7mJfMHx6LikWGcV6cRNOa1h8mmf2/rQb27BuJJgi7x95k1TKeLH6LX6UjUQvYTnIjwa1BkUaUW4/ZtpVZcdmpJ3rSBuqH980IBzWXBaai5iMjVVFOAL422uqeS5ECn92+EX5Kbbr/5xaIyB52ZGAfCcq2XiN2wAzU+sov5glif6u/MPpxKmOBF4OY3+kwj/8TfUNGWJn4cHwWbp+qJx088f/lVewzDeUOJzlRbi9bImAZ2MMl8N1YPMll0t7NKf+afov2qLFp/CvvXpBwe0fi6OON65CV0Ch36hVT92cg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=diZ9Mfv/fvXDA/s4dogaH898duEsESl3uZp+jw4gdQk=;
- b=ho/bDQiQFuRw6NOpjKT6ewy5YQgR90pYfWofVFRLn/9B0WVygJwf52WcGRg+V5n0hskKKFr+6DymzuJoddUSpb985zJsAgnRtqiFIHtOrvoyiydeZMoUGpNBMBTNSD57Q+zYlWrIzc22JYVQBkFjBrVetqFu2RKTRt2Z3Hmq3ObpZYLRxTwiY2SBa45mF6DmOPP2BlaK/qHiWYCC4uhRsTinMVUq7nTnel4NVzQshyDjhalvliDBXApHicVjMFA1riiGAYqdAOo71j0OqEEiB4P359/eBEBaFoy+sJ4gtugmkTAb/ZAYq+R+UggBZPBP9+MZKQyfTnY6GQEzQcceUw==
+ bh=1o4gppAzA0/N/0/fs+TkAeVia/TRC2TShCiXBF+Et/A=;
+ b=vYV+X78vVt+ssZoVk3jpQLjX9FI/JTOu0cpEWzmiyjhaW6kzwwStbzIeWAkHkQoQxId0JU2OzkqdSYRoObQYufxpW13ouNb+leilfxKpJdrydbheQHADPMTCaqx6ZNsfVfXs/MR1scqC/mZ1AK2APUH6P4HyglKE1SZbRryVD4NdEoNVUAqCIv0QiN2/NB+/PAO/w1zDAfxI4dV6FlN03DJIlGbgCOn2raPIzFIr2E26R7oV166n3s0WsNOhDJkB60qXdVJU5aYbswzSPsj9yiXEvb1UdBeUcX0fUtSd0omz4FWPG2a4o/F+IP9wXb35wG2DEJX9X6iJ8HcVIeL+1A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=diZ9Mfv/fvXDA/s4dogaH898duEsESl3uZp+jw4gdQk=;
- b=K/DeBsrsEqeq5BzzhmLrir4LpA0/eGEQy/CNjAG9SXpu12CRl7lSovEgLBdoM9DlfA0czQr9OkKh1lAQu286d0m74HsGGGVnYRs3cOzmk9Oml/HL87YJUVVo8kdegCBiA8l7MiCLtMm86NGgXfDftxeFsygNHRRKeXdzQHF+ayQ1Fg9ZJ1JDVdmJiCs/0C+n6HGH2bzVuEbYeYdrkp7JOe8p9klxve6F+Zmn88SxG6TcR36VatYEDYmRf3j/K9Mwx+bOTyNGfInuL7Tzh/W0xPBIH0sPYJ9MXwYjEj61ZHfsYYGz9VrL5iga5SP73solCdzuLSkAWGCMS0d6qV06Zw==
+ bh=1o4gppAzA0/N/0/fs+TkAeVia/TRC2TShCiXBF+Et/A=;
+ b=GNeOdExT+bZTxZwNfc23LoJ5IBVhZhSzOJ+hWvYZDn/qKqE8j/uMT7gavwksHMCRHfJzbb2GdJNhFXU6ZsvNh6MaNZoWjyoonPl3UeXUkA0JWhkWZzBLOxuEhEXUIzP/zVGY9F8nHHojzRRE/Arbfu8oV4/pAcODfGyM6cY+Ggb6sRW31BnkXkVvDGeuxolENCDYofjxZR5yIdFIn5Wc5J3KudOwk9yXtMYRS5+LXw7/E4qwUdCm/j+reoJBRlBerNzdgjLmD/Nl7tdJajv4viiQ5//6ig+RDgMud222yADxhbelACY3xYkBaW8AkRGp0k8whXkGqH9TnkBoZaMGJw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV2PR12MB903269.namprd12.prod.outlook.com
- (2603:10b6:408:40f::22) by BY5PR12MB4099.namprd12.prod.outlook.com
- (2603:10b6:a03:20f::21) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 09:17:19 +0000
-Received: from LV2PR12MB903269.namprd12.prod.outlook.com
- ([fe80::29c8:652e:e2b0:4dd1]) by LV2PR12MB903269.namprd12.prod.outlook.com
- ([fe80::29c8:652e:e2b0:4dd1%5]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
- 09:17:19 +0000
-From: Richard Cheng <icheng@nvidia.com>
-To: bhelgaas@google.com,
-	dave@stgolabs.net,
-	jic23@kernel.org,
-	dave.jiang@intel.com,
-	alison.schofield@intel.com,
-	vishal.l.verma@intel.com,
-	djbw@kernel.org,
-	karol.wachowski@linux.intel.com,
-	andrzej.kacprowski@linux.intel.com,
-	ogabbay@kernel.org,
-	yangxingui@huawei.com,
-	James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org,
-	jeff.hugo@oss.qualcomm.com
-Cc: iweiny@kernel.org,
-	ming.li@zohomail.com,
-	carl.vanderlip@oss.qualcomm.com,
-	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-cxl@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-arm-msm@vger.kernel.org,
-	mhi@lists.linux.dev,
-	linux-crypto@vger.kernel.org,
-	qat-linux@intel.com,
-	dmaengine@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org,
-	linux-wireless@vger.kernel.org,
-	linux-nvme@lists.infradead.org,
-	linux-scsi@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	intel-xe@lists.freedesktop.org,
-	newtonl@nvidia.com,
-	kristinc@nvidia.com,
-	kaihengf@nvidia.com,
-	kobak@nvidia.com,
-	Richard Cheng <icheng@nvidia.com>
-Subject: [PATCH v4 7/7] accel/qaic: Skip MHI restart on PCI state restoration failure
-Date: Thu, 17 Dec 2026 17:16:17 +0800
-Message-ID: <20261217091617.24097-8-icheng@nvidia.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261217091617.24097-1-icheng@nvidia.com>
-References: <20261217091617.24097-1-icheng@nvidia.com>
+Received: from DS0PR12MB999287.namprd12.prod.outlook.com (2603:10b6:8:424::5)
+ by IA0PR12MB7676.namprd12.prod.outlook.com (2603:10b6:208:432::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
+ 2026 09:19:41 +0000
+Received: from DS0PR12MB999287.namprd12.prod.outlook.com
+ ([fe80::cc87:e071:ef47:66cc]) by DS0PR12MB999287.namprd12.prod.outlook.com
+ ([fe80::cc87:e071:ef47:66cc%3]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 09:19:40 +0000
+Message-ID: <0e57295b-4500-4fc9-9656-f8f0e1224913@nvidia.com>
+Date: Thu, 17 Dec 2026 11:19:33 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 4/4] net/mlx5: SD, allow cross-PF flow table
+ aliases for RX
+To: netdev-bot+sashiko@kernel.org, tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, gal@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, mbloch@nvidia.com, moshe@nvidia.com,
+ saeedm@nvidia.com, shayd@nvidia.com
+References: <20261215084011.817099-5-tariqt@nvidia.com>
+ <179746442547.3147.1900288956396368683@kernel.org>
+Content-Language: en-US
+From: Akiva Goldberger <agoldberger@nvidia.com>
+In-Reply-To: <179746442547.3147.1900288956396368683@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: KU2P306CA0044.MYSP306.PROD.OUTLOOK.COM
- (2603:1096:d10:3c::16) To LV2PR12MB903269.namprd12.prod.outlook.com
- (2603:10b6:408:40f::22)
+X-ClientProxiedBy: TLZP290CA0006.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:9::16) To DS0PR12MB999287.namprd12.prod.outlook.com
+ (2603:10b6:8:424::5)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -135,108 +103,347 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV2PR12MB903269:EE_|BY5PR12MB4099:EE_
-X-MS-Office365-Filtering-Correlation-Id: ce1f7643-e4d1-4d51-44f7-08df5c1e8cbd
+X-MS-TrafficTypeDiagnostic: DS0PR12MB999287:EE_|IA0PR12MB7676:EE_
+X-MS-Office365-Filtering-Correlation-Id: ddde158e-c297-405e-9b27-08df5c1ee143
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|22082099003|18002099003|921020|10067099003|56012099006|261102123227099003|261026140227099003|261028144727099003|261026121527099003|261022105027099003|261021123027099003|261021121427099003|261009223027099003|11063799006;
+	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|5023799004|56012099006|11063799006|4143699003|261009223027099003|3023799007|22082099003|18002099003|261102123227099003|261102130727099003|261026140227099003|261026121527099003|261022105027099003|261028144727099003|261021135927099003|261021121427099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	i+ozMT+f+WMTJliCeuc+fnTihluDkvsB+UJuPj+tDYkQD9XhkwwocYedBk2FMXPAcMQylxuzvbCyQuC5/cmIYZ2djn2HNzIhQTkOnOHl/kl85HE/pUOjrBAMXWZJRwyut3CsQKTLflhTrv8L4sMnaF1jKnkn6uoHio6SDbjZmusse0vVyn9k4Vx7u4gyTbyWdnOauXzVUVJaQsCAKCPhlG9KST/+9Bsgm5sEBnOaj2V9JCR2e+j7NC06YS0eCNOtJtj7yO1qjmPf2nVOojQ4mQDNAmRjacZampb69cARsXLVkChbRHsgHjQx1tbXngYy5ucOXnC3bFJBwD7D8rFznYtccdz8VIDL69U9xCwFUOwRXaTwV1D1KidbQDQTN9PU2qm0V8MBsTyFz9MFY+ZsyD7+MX6uEqi73vUCrAX9jz87MqvoYaAO2RoS5SKY20T0yEQLEsbBk+3Y7+26p8KSQfQ1LVD1mQx7ay6W7v4C6qAnMWMcpQ7+wOOnP6qqnfXt1Z0d8WC50eBANGhqZIbuh+GrIIr3LK+RHI0lZCer7Ptzm0d9qZXkKV8kfoCLsYbvx6PCm9oOlRJcQg3aunv1BifGh7Pd3BVOXl89CBH1eH6S4z3KNtNXHEl+11gHqdgbAh5pdqsOzLJ2UZdhZLM2NoRi52qIq/u99GFxbpW3atHt+y5DSQTNPqURv/srTAcVmfdySpI5BLG5S5Cz91Ch2Q==
+	ReahRBl01YqIf38xcL/o/0nCSe9lO2WLZMK+3tCyfcVeW6GgMMZOoukif8fbQF6Do5VbRaw/7YEkAMGPB0o/p+q+mtkdjvsseMEmr8pxNFjikgbAtK7kNv0GRYSFTtl8nLybCU71HZ7LraPmFvIqsqxdiUc4kNgulJRpQbCZ5mWNsl+zDh5Wu2g0W+KD7zfb/zDBSXx77oBbQdD5QLxcgH5+OAcfU8fnLfunZj8abmLfQQq6Aek2jE4h6pyTSWGNUYAtQRSH9DPs7Yp3xQ0shBxBUhveVGc8XyDr5E4z0ku5p70jY9I34aJYCJ1eLvVQ/59L0vCG8j8ZK93WE2ovAFDsnu82Yasjt75F1wLFtLycQ5VPPDLV4dVhxLOoLdzHAu6EZDe5z6H5+UuPw/aWC2j3DZ/DXZBs3HO0XFZ1A+y1NTRtXLgemHaGR2s7tYoIEF7lAlMuxBbkyNr7AfHtkWFXyLC1Z6V+l+SaRcfr1o/isJlDz2EDvDa0rJMD2OSP8un0EWt0MqrQMkVoyUXe3gVJOkCzwlgdMZEXD6KjTZYgLg6JQyB9K9I/qimM2UPmrR85xxBhepHLOOXGLITduFodSjokloaIJltTpujJtdtByfjW0L1f/+9k1zF/pNwhSOGFuMXABo3Q1vd4xDqzw1g2BSQ/ju2gZhhrrkAg5uM=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR12MB903269.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261021123027099003)(261021121427099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB999287.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(5023799004)(56012099006)(11063799006)(4143699003)(261009223027099003)(3023799007)(22082099003)(18002099003)(261102123227099003)(261102130727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261021135927099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?Eh1wHsy/rntjTVv8Q59/V5vcFSZSuA9CJ51sw5PzP0qBhwTjyk+vMpAPhL+s?=
- =?us-ascii?Q?SxVm3zqY9Xgxac2FJNprQ423x8Razgds/vM8hcpWolcxaQ2vJSkkJRgNJXZn?=
- =?us-ascii?Q?/XCLDvTBbUu+2lHsvBoiyY9qJDWP2Z/7RLk68mubsoKXSAJYY64FBbVM5Kms?=
- =?us-ascii?Q?WnxthH50flB3PJ5jwb/udNiBAibE5P8aGfSxW+cyvS3gMPGNNugd9Z6Q1FFA?=
- =?us-ascii?Q?35d/lQXDE1rlph2llwBIzvzj1nYTg096U23x/UMG4UNEfEtCJcef1Y+bOL8f?=
- =?us-ascii?Q?3Blbp3drh22AKUXPbfuGxu0ks04vWyR9FZWTTN6fPNEIB1XlSiAcUlHRW3ff?=
- =?us-ascii?Q?nlWyTSM2d2WoZxjEMICjfX1/pxJ20sH8n86QX+Apgk7CEzLFmvl6gHkwf8RZ?=
- =?us-ascii?Q?M0qjI8Ha1OV7Ak9r/o9W4dOF5Mwm/Ikr35NzWq10V8ad/MYAXI7rCFyx/axU?=
- =?us-ascii?Q?OxvJY5LHBC6RDFoQ3OILQ7QjNU2L0ktA4II/kjseWU2mr5M9+g3o4mBFhmEa?=
- =?us-ascii?Q?MIg8tcVdXoHkqGHReJHiqUfJTfmspWFMY/qKPQAN51ovBfSVAgZVI8zIgDCE?=
- =?us-ascii?Q?J9wNgk2zwVqupOAaPJ8rPjNEr1uvCPu03hks5xfkqIoCiQZAAWryspkO1PHv?=
- =?us-ascii?Q?u9tIMDjmYbqU2Lawn0J+gNTFhAKvlCap8F5jE0cZIExOGsfOnlHA8N8eVmv9?=
- =?us-ascii?Q?3UsdpNOS/x/v7qF//ayY07yb/EW632tDDopE4pQiCk5L6taJkYYRnHbGKJn5?=
- =?us-ascii?Q?sDJ5r3VqDJM8O6TBN32iFihWvEiFPa+jYgampxDB+m//H8BFEQxg/pO+d/SU?=
- =?us-ascii?Q?V3J62wQrsK+kXVUFcFU8ElbIDUosWPWRdrr0LQ86hl7tsTWajnjdDa6HT4rK?=
- =?us-ascii?Q?G9KMOwPbLfS5+ZcpdEzkA3oRF2sLVI6SkvM1kyvQVYS5PEmKrd6HbRD9dpCe?=
- =?us-ascii?Q?7sJ4dsDuoc0fQjyw/AM5FL84Rdcm+m41VYF0+5UNmw9VlIXiGz8zcLWHCQxd?=
- =?us-ascii?Q?KLnaygtzZcR2JMRyurUZNnsg2gzJDZOGyF6ujRnRWlgdQdXaIfkc7O5z4I9B?=
- =?us-ascii?Q?SMuYmrrth1wvN36g39CtCdo42sL4CcuBi5tgZ0Cqq9s/VmUp95cxtcbEjSk7?=
- =?us-ascii?Q?ASftg6C0WmoUDz9weiXbNVyO+GT9fH4UwrEU9XA2E2b5XF5Ujed3nT5JUhdQ?=
- =?us-ascii?Q?rQJ+jNpgjUz4iBwKjIR7O0aZgvP6YysabAMsnsshuVVJm+fmO27DNajIOFOQ?=
- =?us-ascii?Q?WQ9nQnUzcX58+p5xHtKuTKsukFFKZPzPquIa3/Xhq7zmYBCCwGXMlxNYuzyW?=
- =?us-ascii?Q?XnSa0D8tQkjSV20B/Kpu40a100gWuBitEQ/LguzImKq9dOnIlEMrImX3SPxz?=
- =?us-ascii?Q?K38tzeWL5ncRRRFs0Cjdrq5FjJjHCQGv4bIkIBLh6wSgPVA31kLrzcbXe0Ju?=
- =?us-ascii?Q?nOVWItMSRBx3JU8aBGY5H7aEpYHhLNGUa7fv1feACBCoO4hc0kN9ighd9PZF?=
- =?us-ascii?Q?Z/D+lW8GeLKIyDr+nQfKTB0WBFnx+57dKCWoJswxGDnZhNaxuVz88zdL0fDi?=
- =?us-ascii?Q?hSgmaKUSppZXtO0jDSnkTnk60uGW1XcbM4iTglO+PnfzwC1Fbok+w3bnbP46?=
- =?us-ascii?Q?AUsI6fvpc3OxhBP2rS4oQuqMgGQ0KtZ9V0ZQJFP/8qIh5kaWGd1h6hoPJaUb?=
- =?us-ascii?Q?eaxz/HM4YSCJaYnLgQnwMD6k5/AP/DaHVuCgy2qtlmC2O/e5?=
+	=?utf-8?B?aEVvR2hWUVlaaHV2WnlRcWN1MzdjYjIrSkNRVmpyamEva3Y2MFBJMkF6OXBS?=
+ =?utf-8?B?MjV2QWYwVkd4VGpqb0xKUHZVTCtZSDN5L1J2TS95UjA3WC9hdTRCUS8xSjFp?=
+ =?utf-8?B?LzBveWE3azk0bnhlQ2llUjRSbkliMzdnTlBBaXpuck44SmZ3T1RqUldsVkFZ?=
+ =?utf-8?B?MVcvRmtKWDU2cEhvNU40UUVURE9GVWVvRExyMHRyeUxYUkhtbEcvYmJPc3hZ?=
+ =?utf-8?B?czczTHB3WHFoYjNBMW5xMFNock1jS0NpYlZIaG1GYjRXTGIwZVQ4QnRrRlYz?=
+ =?utf-8?B?NG95NnArUWU3MzJ5MzBIQ0VwMzV1YTBQMUFSUUUrYXFsd3lVRklaWCtnWGpB?=
+ =?utf-8?B?OEtnTUFqV1JSamNHV2FldG8yeWh0NGdkMndNcVA2N0M1OGUvOFRZcnFzUUdW?=
+ =?utf-8?B?VFVUQW1xRUJrZS83ZE1wenZnMFVWUjlVMFJyVFRRb2VJUmJzQjRwMVpLQW0r?=
+ =?utf-8?B?RmV1bVA5YUhFUE1UV25mRmh4dzIvNzU1YjJ0UkI3QVNkQkpyd1FEbld4TWJF?=
+ =?utf-8?B?UXlTSCtOL3l6Mm80VURHRlU0cXJQYXJZV25LdzBUWjFaSnBEUG1uTjBHaHZ1?=
+ =?utf-8?B?RDdITG5wNVlsZ1dDU0d6bzR3Tk5qVVJjcGtKbllWK2ZTYzBwWE5GVjhEWGh2?=
+ =?utf-8?B?UEh2WjlGa3VjemUwSUdtdUFVcHJQMFdvSlBoOHJMejZyekIyKytNbG52RFpE?=
+ =?utf-8?B?OU4xU3c2Y3pJcVJBcEZSZTRXb2xUdlg0eVk0VHVDRXQydGttSGpWWmx4MGxx?=
+ =?utf-8?B?QXprcVl4TWdhTGJjb3BPbE43bVA2aDRZRkhUYVBxYTR3SzV2b2FxbEVGbk5a?=
+ =?utf-8?B?bE1TWFdVZ3JJK1kyVCtzclR0Sm5qWGEveVF0ZXNnVWtHcldFb0hkQ3RsS0ph?=
+ =?utf-8?B?RVB6SlFLV2FLMGpMREFKR2JVZ3lmT1dnaC9GRGlSRmZyZEdxQnJzV093am1r?=
+ =?utf-8?B?WE84YzlLcE1wb3NuNzNqejZlcGJoVmVGMC9FWldtdmpTOG1BK0lMcVA3SHpm?=
+ =?utf-8?B?bHdtTEtEbnF2UEtiN0h4bDEyMU5ZVmJFd0NSei9RY3lWZ3RlQzRlQ2t3QlNB?=
+ =?utf-8?B?ZkdYempTZlhDY2ozc3Y2THVhYTRZZ3hhN1pzaHRsRmJiQ200YUxFMVlKeXVU?=
+ =?utf-8?B?OWl4aXRQeWRXVnlmSDJpblNySWxzZzB2dHN0VWZOY2RwUWdlY1dtN2dIMm9Z?=
+ =?utf-8?B?c2daa05UalNiT2IzK3lhY2twR3lzUVRtKzVJME9zTUFIZ0F3ZzMweDlrUHMr?=
+ =?utf-8?B?TXVJcnhMTUZOOHdsZjNrVkNWUktISHRtbE00V3lYcERheXhxdUcwWjZ5Z2JY?=
+ =?utf-8?B?TStmZkhPMXhLNlFCZlF0U3QwcmI4MWdleFVnN3o4UWZlT01EcDg5UUhCTlUz?=
+ =?utf-8?B?VkJjUFcraVJKa0Y5NlZwem9FVlVOUDJIazZsb1RyQmJOQmVHUGxnSm9CTFZi?=
+ =?utf-8?B?WFN3c1llR1l2c1J0MEFGKzZDYnpEd2hmMXE0N3hSZXN6eXFIL2h3UXViWGl4?=
+ =?utf-8?B?R2Jrb2N4Qk9xTmlpTGlaN3V0b1lkNXhsekdRWlBhU3ErcUxLT2VxazRuRTFL?=
+ =?utf-8?B?SDdINk1pdXM1VDhYZThiSCtWMDM5MUlaSEpiVlNsNlJ0aStjNFRwTmIvOW1o?=
+ =?utf-8?B?ZXVyVTVaUFVzY2x1R0Ntc2M2SkxZZ0t4Nlh5Q3FDOFZKMzNZWjV0N3YxMkt6?=
+ =?utf-8?B?L3VvODVDckhTQnR6TlplbGpvelV0b3VtZnpUcU5TVDdVbFZXcUVzMkJlYnhH?=
+ =?utf-8?B?R0dYUGppUTFoWFdaUXNySGJvRHRHYUZVamlXajZNQVZaN3BqZEY1T2hBd1A1?=
+ =?utf-8?B?aHJnNFE4Vm8wVFl0cFFtRmFtUm9qSDV2empVSWRjVlN3T01QSDhRT3AyaW0x?=
+ =?utf-8?B?M1dQQloxd0ovSlBGRUF1T3kzeGwydGZHQ0RxV2MycUV4dldGUWI4cFVvN0tt?=
+ =?utf-8?B?ekllVisyS2dVQUVLMDloZmZQMmpTWGFFUEdTQ256Z0I2dFJMZWFJd2JlNlBR?=
+ =?utf-8?B?R2d0WjRMNWY4V1l4L3lTNmEyREo4N0VFRFVuQ3ljWXVhZWFUUHkweVg5UEIw?=
+ =?utf-8?B?eGs3ZU1KdE9RQjRuVEU4cTJ4WEljZGVMdjhPYWlXczZKb3NYMXJraUorbmZW?=
+ =?utf-8?B?YkhaMnNXS3AyVVJqdWl2cVlraWtPYjlSeUdzaGIrQWNpcTl2SE9nRTdRQ0Yy?=
+ =?utf-8?B?YndtNmhzNEhXZjcwbG9udXpnbHJZUHczREsvM0J0SXhHQzhJYzNlbi8yOWh0?=
+ =?utf-8?B?YWJxemJTSzl2VHJDODlaWHV1RVAySVZiNXFJUTYrVUlqY0pIMlA5MmZGNUtz?=
+ =?utf-8?B?NzN6Q2x1M0tmRHV5ZTNsbHFsNEh6U043VkdCWkM0blFWcTI2R1JiUT09?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ce1f7643-e4d1-4d51-44f7-08df5c1e8cbd
-X-MS-Exchange-CrossTenant-AuthSource: LV2PR12MB903269.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ddde158e-c297-405e-9b27-08df5c1ee143
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB999287.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 09:17:19.2757
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 09:19:40.8750
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: v6FC/xvmVcFaOys+Ss7HKXUYQaHXpd9tTsN7ErxWglxIGVfhyeae7svogtwPygNnYSNj9UeQGUZwInuySOAs6A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4099
+X-MS-Exchange-CrossTenant-UserPrincipalName: MWeCEUoCF2WrftTT3G5ydAO5jlpf9sSft7oF0iVbUy3AjySiy9LpIXseWJA2kGwPHubmf/6jrMbqOpQfJGoFpA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB7676
 
-qaic_pci_reset_done() attempts to power up the MHI controller even
-when PCI state restoration fails and the device may be inaccessible.
+On 17/12/2026 1:40, netdev-bot+sashiko@kernel.org wrote:
+> External email: Use caution opening links or attachments
+> 
+> 
+> Thank you for your contribution! Sashiko AI review found 5 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 1 · Low: 4
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] mlx5_create_dest_alias_ft() connects the alias by building a
+>    zeroed stack `struct mlx5_flow_table next_ft = {}` with only `.id =…
+> - [Low] mlx5_create_dest_alias_ft() and mlx5_destroy_dest_alias_ft() are
+>    exported with EXPORT_SYMBOL from…
+> - [Low] mlx5_create_dest_alias_ft() issues ALLOW_OTHER_VHCA_ACCESS on
+>    remote_ft with a random access key (sd.c:706-711).
+> - [Low] sd_create_alias_ft() (sd.c:642-664), now reached from the
+>    exported mlx5_create_dest_alias_ft(), always sets alias_attr.vhca_id =…
+> - [Low] mlx5_create_dest_alias_ft() dereferences remote_ft
+>    (find_root(&remote_ft->node)->dev, ->uid, ->type, ->id) and sends…
+> 
+> --
+> 
+> net/mlx5: SD, allow cross-PF flow table aliases for RX
+> 
+> This commit adds mlx5_create_dest_alias_ft() and
+> mlx5_destroy_dest_alias_ft(). They create a local unmanaged flow table
+> whose miss action points to a firmware alias of a flow table on another
+> PF. The existing SD TX alias helper is renamed to sd_create_alias_ft()
+> and generalized to any pair of PFs so it can be reused here.
+> 
+>> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c b/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c
+>> index f843efbca660c..0695bd0c5595f 100644
+>> --- a/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c
+>> +++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c
+>> @@ -639,13 +639,13 @@ static void sd_cmd_unset_primary(struct mlx5_core_dev *primary)
+>>        mlx5_destroy_flow_table(sd->tx_ft);
+>>   }
+>>
+>> -static int sd_secondary_create_alias_ft(struct mlx5_core_dev *secondary,
+>> -                                     struct mlx5_core_dev *primary,
+>> -                                     struct mlx5_flow_table *ft,
+>> -                                     u32 *obj_id, u8 *alias_key)
+>> +static int sd_create_alias_ft(struct mlx5_core_dev *dev,
+>> +                           struct mlx5_core_dev *owner,
+>> +                           struct mlx5_flow_table *ft,
+>> +                           u32 *obj_id, u8 *alias_key)
+>>   {
+>>        u32 aliased_object_id = (ft->type << FT_ID_FT_TYPE_OFFSET) | ft->id;
+>> -     u16 vhca_id_to_be_accessed = MLX5_CAP_GEN(primary, vhca_id);
+>> +     u16 vhca_id_to_be_accessed = MLX5_CAP_GEN(owner, vhca_id);
+> 
+> [Severity: Low]
+> This helper now also backs the exported RX alias API. It always uses the
+> owner's HW vhca_id and leaves alias_attr.vhca_id_type at its default.
+> 
+> The other in-tree user of the same FLOW_TABLE_ALIAS object,
+> ipsec_fs_create_aliased_ft() in lib/ipsec_fs_roce.c, picks the SW
+> vhca_id when firmware supports it:
+> 
+>          if (MLX5_CAP_GEN_2(ibv_owner, sw_vhca_id_valid) &&
+>              MLX5_CAP_GEN(ibv_allowed, ft_alias_sw_vhca_id)) {
+>                  vhca_id_to_be_accessed = MLX5_CAP_GEN_2(ibv_owner, sw_vhca_id);
+>                  alias_attr.vhca_id_type = VHCA_ID_TYPE_SW;
+>          } else {
+>                  ...
+>                  if (MLX5_CAP_GEN_2(ibv_owner, sw_vhca_id_valid))
+>                          mlx5_core_warn(ibv_owner, "IPsec with migration isn't supported, ...");
+>          }
+> 
+> This behaviour comes unchanged from the SD TX alias code, and
+> mlx5_sd_is_supported() limits SD to PFs, so it may not matter in
+> practice.
+> 
+> Should the generalized helper use the same SW/HW vhca_id selection? Or
+> is the HW vhca_id always correct for the cross-PF RX case?
+> 
+> [ ... ]
 
-Skip MHI restart on restoration failure. Also propagate restoration
-errors in qaic_pm_resume() before attempting to enable the device.
+This is unnecessary. The caller will be a legacy only PF in RoCE LAG, so 
+only HW vhca_id is needed.
 
-Signed-off-by: Richard Cheng <icheng@nvidia.com>
----
- drivers/accel/qaic/qaic_drv.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+> 
+>> @@ -671,6 +671,74 @@ static void sd_secondary_destroy_alias_ft(struct mlx5_core_dev *secondary)
+>>                                   MLX5_GENERAL_OBJECT_TYPES_FLOW_TABLE_ALIAS);
+>>   }
+>>
+> 
+> [ ... ]
+> 
+>> +/*
+>> + * Firmware lets a table be opened to another vHCA only once, so call this once
+>> + * per remote_ft. After a failure, remote_ft can't be aliased until recreated.
+>> + */
+>> +struct mlx5_flow_table *
+>> +mlx5_create_dest_alias_ft(struct mlx5_flow_namespace *ns,
+>> +                       struct mlx5_flow_table_attr *ft_attr,
+>> +                       struct mlx5_flow_table *remote_ft, u32 *alias_id)
+>> +{
+>> +     struct mlx5_core_dev *remote = find_root(&remote_ft->node)->dev;
+> 
+> [Severity: Low]
+> What keeps remote_ft and the remote mlx5_core_dev alive while this runs?
+> 
+> The function reads remote_ft->uid, ->type and ->id and sends two
+> sleeping firmware commands to the remote device. It takes no reference
+> or lock on the remote flow steering root (chain_lock or fs node
+> refcount), and none on the peer device (devcom).
+> 
+> The returned unmanaged table holds no reference on remote_ft either. A
+> concurrent mlx5_destroy_flow_table(remote_ft) or a remote unload would
+> leave a dangling alias.
+> 
+> This matches the usual mlx5 fs rule that callers manage table lifetimes.
+> ipsec_fs_roce handles it in its caller with
+> mlx5_devcom_for_each_peer_begin().
+> 
+> There is no in-tree caller yet. Could the serialization requirement for
+> remote_ft be documented for users of this exported API?
 
-diff --git a/drivers/accel/qaic/qaic_drv.c b/drivers/accel/qaic/qaic_drv.c
-index 52ac1b906171..383f2b1d2eb3 100644
---- a/drivers/accel/qaic/qaic_drv.c
-+++ b/drivers/accel/qaic/qaic_drv.c
-@@ -653,7 +653,8 @@ static void qaic_pci_reset_done(struct pci_dev *pdev, int restore_status)
- {
- 	struct qaic_device *qdev = pci_get_drvdata(pdev);
- 
--	qaic_mhi_reset_done(qdev->mhi_cntrl);
-+	if (!restore_status)
-+		qaic_mhi_reset_done(qdev->mhi_cntrl);
- }
- 
- static const struct mhi_device_id qaic_mhi_match_table[] = {
-@@ -754,18 +755,20 @@ static int qaic_pm_suspend(struct device *dev)
- static int qaic_pm_resume(struct device *dev)
- {
- 	struct qaic_device *qdev = pci_get_drvdata(to_pci_dev(dev));
--	int ret, restore_status;
-+	int ret;
- 
- 	dev_dbg(dev, "Resuming..\n");
- 	pci_set_power_state(qdev->pdev, PCI_D0);
--	restore_status = pci_restore_state(qdev->pdev);
-+	ret = pci_restore_state(qdev->pdev);
-+	if (ret)
-+		return ret;
- 	ret = pci_enable_device(qdev->pdev);
- 	if (ret) {
- 		dev_err(dev, "pci_enable_device failed on resume %d\n", ret);
- 		return ret;
- 	}
- 	pci_set_master(qdev->pdev);
--	qaic_pci_reset_done(qdev->pdev, restore_status);
-+	qaic_pci_reset_done(qdev->pdev, 0);
- 	return 0;
- }
- 
--- 
-2.43.0
+As every other part of the flow steering API, it is the callers 
+responsibility to manage the table lifetimes.
+
+> 
+>> +     struct mlx5_cmd_allow_other_vhca_access_attr allow_attr = {};
+>> +     struct mlx5_core_dev *dev = find_root(&ns->node)->dev;
+>> +     struct mlx5_flow_table_attr attr = *ft_attr;
+>> +     struct mlx5_flow_table next_ft = {};
+>> +     struct mlx5_flow_table *ft;
+>> +     int err;
+>> +
+>> +     if (!ft_miss_alias_supported(dev) || !ft_miss_alias_supported(remote))
+>> +             return ERR_PTR(-EOPNOTSUPP);
+>> +
+>> +     get_random_bytes(allow_attr.access_key, ACCESS_KEY_LEN);
+>> +     allow_attr.uid = remote_ft->uid;
+>> +     allow_attr.obj_type = MLX5_GENERAL_OBJECT_TYPES_FLOW_TABLE_ALIAS;
+>> +     allow_attr.obj_id = (remote_ft->type << FT_ID_FT_TYPE_OFFSET) |
+>> +                         remote_ft->id;
+>> +     err = mlx5_cmd_allow_other_vhca_access(remote, &allow_attr);
+>> +     if (err)
+>> +             return ERR_PTR(err);
+> 
+> [Severity: Low]
+> The access key exists only in the stack-local allow_attr and is lost
+> when the function returns. The comment above says firmware lets a table
+> be opened only once.
+> 
+> So after a failure here, or after mlx5_destroy_dest_alias_ft(),
+> remote_ft can't be aliased again until it is recreated.
+> mlx5_destroy_dest_alias_ft() can't undo the grant either, because there
+> is no revoke opcode alongside MLX5_CMD_OP_ALLOW_OTHER_VHCA_ACCESS.
+> 
+> Is this one-shot behaviour needed? Two existing paths keep the key:
+> 
+> - The SD TX path opens primary_sd->tx_ft once and lets each secondary
+>    create its own alias with the retained alias_key.
+> - ipsec_fs_create_aliased_ft() keeps alias_key so it can recreate the
+>    alias when from_event is set.
+> 
+> Keeping the key per remote_ft would seem to allow recreating the alias
+> here too.
+> 
+> If the restriction stays, could it be mentioned at the declarations in
+> include/linux/mlx5/fs.h and in the commit message? As exported, the
+> create/destroy pair looks symmetric to external callers.
+> 
+
+That's a firmware rule: ALLOW_OTHER_VHCA_ACCESS is accepted once per 
+object, as the comment above the function says. In the upcoming feature, 
+each new rule opens a new table and its alias, and anchor tables are 
+aliased once when they are created; if the alias fails, the table is 
+destroyed with it, so storing the key would add no value.
+
+Driver style is to document on the implementation, which is here.
+
+>> +
+>> +     err = sd_create_alias_ft(dev, remote, remote_ft, alias_id,
+>> +                              allow_attr.access_key);
+>> +     if (err)
+>> +             return ERR_PTR(err);
+>> +
+>> +     next_ft.id = *alias_id;
+>> +     attr.next_ft = &next_ft;
+>> +     attr.flags |= MLX5_FLOW_TABLE_UNMANAGED;
+>> +     ft = mlx5_create_flow_table(ns, &attr);
+> 
+> [Severity: Medium]
+> Does this work when ns belongs to a root that uses SW or HW steering
+> instead of firmware commands?
+> 
+> next_ft here is a zeroed placeholder with only id set. The FW command
+> backend uses next_ft->id as table_miss_id. The other backends read their
+> own table pointers instead.
+> 
+> In SMFS, mlx5_cmd_dr_create_flow_table()->set_miss_action():
+> 
+>          next_tbl = next_ft ? next_ft->fs_dr_table.dr_table : NULL;
+>          if (next_tbl) {
+>                  action = mlx5dr_action_create_dest_table(next_tbl);
+>                  ...
+>          }
+>          ...
+>          err = mlx5dr_table_set_miss_action(ft->fs_dr_table.dr_table, action);
+> 
+> In HMFS, mlx5_cmd_hws_create_flow_table()->mlx5_fs_set_ft_default_miss():
+> 
+>          next_tbl = next_ft ? next_ft->fs_hws_table.hws_table : NULL;
+>          err = mlx5hws_table_set_default_miss(ft->fs_hws_table.hws_table, next_tbl);
+> 
+> Both backends get a NULL table, program no miss to the alias, and return
+> success. Unmanaged tables are not termination tables, so
+> mlx5_fs_cmd_is_fw_term_table() doesn't send them to the FW commands.
+> 
+> In that case mlx5_create_dest_alias_ft() returns a valid table and
+> alias_id, but the miss never reaches the remote PF's table. By then
+> ALLOW_OTHER_VHCA_ACCESS has already been used on remote_ft.
+> 
+> SMFS and HMFS are only installed on FDB roots through
+> mlx5_flow_namespace_set_mode(). However, the commit message names
+> steering anchors as a user, and mlx5_ib can create anchors as unmanaged
+> tables on MLX5_FLOW_NAMESPACE_FDB_BYPASS.
+> 
+> The same placeholder pattern in ipsec_fs_roce.c is only used on NIC
+> namespaces, and those are always FW backed.
+> 
+> Should mlx5_create_dest_alias_ft() reject namespaces whose root doesn't
+> use the FW command backend?
+> 
+
+Not reachable. SMFS/HMFS are only set on the FDB root in switchdev mode. 
+This is for a legacy-only feature.
+
+>> +     if (IS_ERR(ft))
+>> +             mlx5_cmd_alias_obj_destroy(dev, *alias_id,
+>> +                                        MLX5_GENERAL_OBJECT_TYPES_FLOW_TABLE_ALIAS);
+>> +
+>> +     return ft;
+>> +}
+>> +EXPORT_SYMBOL(mlx5_create_dest_alias_ft);
+>> +
+>> +void mlx5_destroy_dest_alias_ft(struct mlx5_flow_table *ft, u32 alias_id)
+>> +{
+>> +     struct mlx5_core_dev *dev = find_root(&ft->node)->dev;
+>> +
+>> +     mlx5_destroy_flow_table(ft);
+>> +     mlx5_cmd_alias_obj_destroy(dev, alias_id,
+>> +                                MLX5_GENERAL_OBJECT_TYPES_FLOW_TABLE_ALIAS);
+>> +}
+>> +EXPORT_SYMBOL(mlx5_destroy_dest_alias_ft);
+> 
+> [Severity: Low]
+> This isn't a bug, but nothing in the tree calls mlx5_create_dest_alias_ft()
+> or mlx5_destroy_dest_alias_ft(), and the rest of the series doesn't add a
+> caller. The commit message describes the users in the present tense:
+> 
+>    With SD in RoCE LAG, the rules of a slave that are added on the master
+>    use it to reach a table of the slave, and the steering anchors of a
+>    slave use it to reach the anchor table on the master.
+> 
+> Could the callers be posted with this patch? If not, could the commit
+> message say where the users will come from, for example the mlx5-next or
+> RDMA tree?
+> 
+> Without the callers it is hard to check how they handle the
+> once-per-remote_ft rule, the cleanup ordering, and serialization against
+> the remote table.
+> 
+
+Expected. As noted in the cover letter, it is a prep series.
+
+> [ ... ]
+> 
+> --
+> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215084011.817099-1-tariqt%40nvidia.com
 
