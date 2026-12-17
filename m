@@ -1,76 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530835;
-	b=aMtQrOW0pmOgWicjsHGCTAnWyRC8hNOpaZTjTgGFz+J2/5Py8evdN/kRYrijCUlOEnDt
-	 S/7uGBBPH9utW9uP07rvhy48mddQ8IJjLUHNbT1/Zt2WY6ZE+zMc7QJiQp+Z45OLz+IzP
-	 nFsnB65onzmOjO9dJ6J2oyyn+U8h2DT+eXEKc4+SpZgKofDPU+cMIk4VoYDTDg1v+Ab7m
-	 U6UPxeJvjo2XCkq8VvQhTSntilht7GCL/nZffS5pjTV4XpBJtwiRxX81OAXlQKkbDm2s/
-	 a7/S0mS6fzPn5piM2g7lh4CPpOSdtBeYMn4nMBaWJQ/tqhYRC2OXqIJF9HfUilMykJQ==
+	t=1797530907;
+	b=hzI/yHNWTt3nli6/SMWPEcUTkMFrzT3XMV9txjpI/bZBn8LVlG43hOBZBID8KhS9xUrQ
+	 RKdwx8auu/e3JoRtMHO6mA+YbU9JaLLsjNsI46xtG92C5eeN0g/2c0PReJ8UhMZysZ7pv
+	 yI3O0Iyf+KC4+UaKFkPBdKa2XOaP26ROZSVEUNMPg0aGuCE7fkrRf3bz+wT6onONUckS1
+	 0T0WKyJEPb6iCatT+qmWmr13F+JTRosjjBEYufRZXZ1nmcGmcjsxdef14Tbr2TEOIVuf+
+	 zfjRaTFUtX24j+OgfCV/pvGc36t6b5c2R4iEIEkuVEUgn3p52HLPt0YjypoRQo2b6VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530835;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=7rzFOGQXKHMaqT/im/rAh5VxdHcNhpRUqZZTco7cjeo=;
-	b=ARYsvtcOgB2dJMooutpRoUeaYoJesSA/7dJpWiRqWdllH5EFv/LjqZa7Ipm2uKsBTUc3
-	 LUfM2SDUEKJrevctxqowfiLQfyH0NCUZgfbS8CWwKinPLaIX8kJiH2h10nfHYDlpFlOKB
-	 5o3VHWeGvPrgoqk2bJY8dKbJjZ8GlfwJk4wn5/SjZcewNOQ3QeniI7ISMSHK0Zlx82oHf
-	 uAfcIfEjEaa0taOMS+zTReLQwRc98+kkCwqqQ4xGKQ3osngBkqoJiCQxYljX40wWLKMmb
-	 pYJvelKXaRTTqIr0Qyrr3qkY1BaIvhc3wi8YSU04/saoNwB2cvU9Umvz/gCFNP80xVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530907;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=yMvWUSGZfNCxKjxOsTOIdYjQZhKsCrtL10t3w9DyUw4=;
+	b=UPoj0zXPo9sLvC6hm9rv3LbBtroRYSaF9yUAu7cGV+eZINc9NjOBFdVEzTfx20H8d6UW
+	 QFt06G4wEpub4tYt/RQ4RugWHlqY5k/RBBJqZGZlr7rW3XZTSiarM1IW+SHsjcUhXc8Wj
+	 1JMG8v7kQ/Z3bv+3SNTxCAGdgmwM5MZ4SWFcNfFY3WMt+flwK+eIc+Wa+fueh6nKzbPkd
+	 etujwK8Op6vLZ7+RZaAtUos3NOcu3qHJop4y6msmvvunhYdWkWBGJwQ1hCom59Sw3wCvR
+	 da7yNFAh3oUsb+F8fPXr5Kk+BmOlLvVkCaJcn1pDxw44qGjStipMqKSAMOtoVraeUkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=V76+ZdZK;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ5cq9vy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97707606A333
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:07:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97707606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9912606A31D;
+	Thu, 17 Dec 2026 18:08:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=V76+ZdZK
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 3EE081A1B08;
-	Thu, 17 Dec 2026 18:07:13 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0979E60439;
-	Thu, 17 Dec 2026 18:07:13 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 078E4103C1126;
-	Thu, 17 Dec 2026 19:07:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797530828; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=7rzFOGQXKHMaqT/im/rAh5VxdHcNhpRUqZZTco7cjeo=;
-	b=V76+ZdZKY1DptK3Iq/uLKle9wKQc9MbI/Q0hu6a46NLGD6sc5S+BqlOdAT83Yr0i9dFOKE
-	H3R2oSd093+JFq6SrvTpkpmq0fI8jcnUs+eEm5/Qx7xwipKV5tRbuh+SDnset89G/OXbyz
-	2AhxwPK2wfzz779oC8yUmzsIDHd+AWdhujVflloPiMuLDuA1e1yG7m2PGt3OfIbmkOIYjo
-	jHKkd0/3g39bmImxfaGCcwwWJoqSAYP5unX+UKNfQQYkezp+xXZ+qsJ18z/1OdcBfoVZLe
-	wW7+h/lz6XTBlcyAe/f8/2LafnkR5dokMOwVxxj+CCFLMGanCI9PR6bonn7nPA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Wong Steve <shyckless@gmail.com>
-Cc: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>,
-  alex.aring@gmail.com,  linux-wpan@vger.kernel.org,  pabeni@redhat.com,
-  edumazet@kernel.org,  andrew+netdev@lunn.ch,  davem@davemloft.net,
-  linux-kernel@vger.kernel.org,  michael.hennerich@analog.com,
-  horms@kernel.org,  netdev@vger.kernel.org,  kuba@kernel.org
-Subject: Re: [PATCH wpan v2 3/3] mac802154: Hold the RTNL while the scan
- worker restarts the device
-In-Reply-To: <CA+X8SdgWyTycCPU849SSQKJpWiboEQfDJZ5V+BJj--cD6=oEXA@mail.gmail.com>
-	(Wong Steve's message of "Fri, 18 Dec 2026 01:56:10 +0800")
-References: <20261214-wpan-v2-0-c4688fefa57a@gmail.com>
-	<20261214-wpan-v2-3-c4688fefa57a@gmail.com>
-	<87bj6l9tr1.fsf@bootlin.com>
-	<CA+X8SdiyX-zGXcr0CL3aq22jyZXbN-=1UZ1OQAA5JEPi=LcUow@mail.gmail.com>
-	<874iccdjbz.fsf@bootlin.com>
-	<CA+X8SdgWyTycCPU849SSQKJpWiboEQfDJZ5V+BJj--cD6=oEXA@mail.gmail.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 17 Dec 2026 19:07:01 +0100
-Message-ID: <8733rvdbne.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ5cq9vy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 430601F000D9;
+	Thu, 17 Dec 2026 18:08:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797530907;
+	bh=yMvWUSGZfNCxKjxOsTOIdYjQZhKsCrtL10t3w9DyUw4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MQ5cq9vyU+yopcI9Af70hUUgTdP4+FAu11crkxeMsIAUO97+3Sma/WlOmyDIQE9AX
+	 058eORbRRrno/ypL24INug3IYYw/PL5UOJzeibxpyExL8+NtRZcH54iPtbpYDTPfTb
+	 4C5w753Xwmw6t3mj+/s4gFGqVY4eSEc6EiVoZgMKtu3ECbEUlSDWQPFmKkqa+xsJEF
+	 c6u0hXI9yGziWr4GPXNpHF2kRuYRq5jCh2gkhLg6/Fd0troFyhrvCAJrAV0ziP9kQ7
+	 d53avA5ySF/nYPnsmguJC0OBC/gmPcFq5uW2EEaUCE7ipm59IJiPAwRFspu0g+1nmR
+	 jKJklk/sVQzZw==
+Date: Thu, 17 Dec 2026 12:08:25 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: kuba@kernel.org, netdev@vger.kernel.org, idosch@nvidia.com,
+	rafal@milecki.pl, conor+dt@kernel.org,
+	bcm-kernel-feedback-list@broadcom.com, davem@davemloft.net,
+	pablo@netfilter.org, phil@nwl.cc, linux-doc@vger.kernel.org,
+	jonas.gorski@gmail.com, linux-kernel@vger.kernel.org,
+	andrew+netdev@lunn.ch, bridge@lists.linux.dev,
+	skhan@linuxfoundation.org, krzk+dt@kernel.org, fw@strlen.de,
+	rdunlap@infradead.org, andrew@lunn.ch, corbet@lwn.net,
+	edumazet@kernel.org, coreteam@netfilter.org, olteanv@gmail.com,
+	horms@kernel.org, razor@blackwall.org,
+	netfilter-devel@vger.kernel.org, devicetree@vger.kernel.org,
+	pabeni@redhat.com
+Subject: Re: [PATCH net-next v3 1/8] dt-bindings: net: describe the Northstar
+ flow accelerator
+Message-ID: <179753090441.622476.8926834397978768592.robh@kernel.org>
+References: <20261209203411.1103378-1-florian.fainelli@broadcom.com>
+ <20261209203411.1103378-2-florian.fainelli@broadcom.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,23 +68,49 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209203411.1103378-2-florian.fainelli@broadcom.com>
 
-On 18/12/2026 at 01:56:10 +08, Wong Steve <shyckless@gmail.com> wrote:
 
->  Hi Miqu=C3=A8l,
->
->   Fair enough, I'll drop 3/3.
+On Wed, 09 Dec 2026 12:34:04 -0800, Florian Fainelli wrote:
+> Describe the BCM4708/BCM53011/BCM53012 accelerator register resource and
+> the GMAC2 consumer phandle. The accelerator is inline on switch CPU port
+> 8 (IMP0); GMAC0 and GMAC1 bypass it. Document the additional port 5
+> (IMP1)/GMAC0 CPU connection for exceptions that cannot safely traverse
+> the inline lookup. Keep existing boards unchanged unless their topology
+> explicitly opts in.
+> 
+> The accelerator registers belong to the AXI MAC + flow accelerator block
+> and sit in the 4 KiB BCMA window of the GMAC3 core, outside of the range
+> described for the GMAC3 node. BCMA GMAC nodes have no compatible string,
+> so select the controller schema when the FA phandle is present.
+> Describe the complete node using the common Ethernet schema, one
+> required register range and the optional MDIO child. Reject unknown
+> properties and inherit the common Ethernet node-name constraints;
+> document GMAC2 eligibility without encoding its unit address.
+> 
+> Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+> ---
+> Changes in v3:
+>   - Address Rob Herring's review by replacing the FA-only fragment with a
+>     complete BCMA GMAC controller schema. Reference the common Ethernet and
+>     MDIO schemas, require one register range, and reject unevaluated
+>     properties.
+>   - Remove the exact ethernet@26000 node-name constraint and use plain
+>     descriptions. Keep the GMAC2-only physical connection documented and
+>     add a complete GMAC example.
+>   - Validate both examples, 176 GMAC nodes from 44 existing Northstar board
+>     DTBs, standard MAC/NVMEM/PHY/MDIO properties and malformed cases,
+>     including the old unknown-property acceptance reproducer.
+> 
+>  .../bindings/net/brcm,bcm4708-fa.yaml         | 52 ++++++++++++++++++
+>  .../bindings/net/brcm,bcm5301x-gmac.yaml      | 55 +++++++++++++++++++
+>  MAINTAINERS                                   |  2 +
+>  3 files changed, 109 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
+>  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
+> 
 
-You can try another approach maybe, but this requires a wide human
-understanding of the problem.
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
->   1/3 and 2/3 don't depend on it. Can they be applied as they are, or
->   should I resend them as a v3 without 3/3?
-
-Please resend.
-
-Thanks,
-Miqu=C3=A8l
