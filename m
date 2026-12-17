@@ -1,87 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495960;
-	b=O6sZemAuITJPzDQoHhWbK2z3PAtnxSYuXxmIXrfS/ijonahkDmcL7U3e8UtgOIZHO0xM
-	 p3/ZPPg5WT8FAWEbqvDJwlKsGL8HwDnU45AnNDPm0KdPo9DwuJLoOE1BL5jRMBl+uCyvt
-	 cgsyvdF9qlAfLotPN+TX2B21FBSd2lH0sEgiJAGvMyUYN8kuWXHU3YDkZ365L9B1teg4j
-	 W8ZZ2sMCT8aRe5H38Xi51KkeRxNMALahroFO34Z1xgPehpWCXYCs6nNnKqjSdGtly9hn/
-	 Oe4o2tJPDmhww1xI6CplVH7eip3xyuUkl0Ch1wAyAm4lYCq7KNh2FReAk4MH/vTEcmQ==
+	t=1797496310;
+	b=wfnpr4qrp1prF4tV6fcuYrY75Al2x1fnz6QBmXwCenSOBRHXx3xPp9VP/LAj/Rd33CdE
+	 6+/A2DFAfTqNhFWlb/xo7Cqx5x5Hjdv3XIT7e6vCbD4prgtpVSYK7Ib5NATrnuknr2I2p
+	 2rG+e8m+tGuXCjUFWpmyHraMi2XvRr97rwnPBnM/4Uc+1jBZ5s9rJrjtetrrRHPUyXCTT
+	 qdmSKeF2tQc2HiWRx623yhpdzKGPexeBfaWtOg0grGM0GZAJPCtpNMmFdHnbpbdjVgQ3Q
+	 Aey8P+rQbhytmWbhwl9B1nWPhEMAovXDGlMVl7r2gy/STr3NRke+Zq6QFV3JpkRae1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495960;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=kikxLikw9LBHD27/G3sK0qqqBR+BILTtYkRSfaUIsyE=;
-	b=aaeKAi6gVsGoKVm6GLIrFZT9pmhr1f08+6Yw58ZIMhGHiFuRBHAe1yXbGBREa4/88Sai
-	 S+bym4Kl1OqzUGnJ5puG2yEaBC+MSWrcQ4jv8BXi3wn69hxKUOPi01B6748GQ5QGZGTAP
-	 zgsPE7gRcS1GWEP0Bccwe4OnP7SBB+h0jDbP6jDiZA02GMrmJQMalleDmbSlg6PqIfQxi
-	 Y5OCE3s90jfSgM2pSfHDsaf5IQrw8KF0Rlzz5VAgZKcujayxEPqqUxCYGBoCDb6NP1dW3
-	 sNjaCmhi5MpdSvbmWuv60Dz/0WBvRc8x7w1KiE5cI45Q10wI4cfdCvHvAkAfCmoUz1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496310;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Wo4ZtGYk6vUqzhkrGhnvxtPFbg+ZeY4XSV4ACvU+MCM=;
+	b=g5Rq9XoZKJZmDuIdRvm5PlvOGqMdL0SZ2MReyb3pAdqHa07MlymPeAylNjY+3OPFB0w+
+	 NOMYjr4xg3meQpRICH+qA6QP+AIfH7bqxm7ewiG6JkG57IzUpK6N4oAa2Fqkp31VjSgf7
+	 /3v1TEj8bkgZ+Y+91fyjyvFndarHgf0LICU/QU5iQ16kpKTuu3QClVASL6l6hFLlx1Qpo
+	 +gclZl2HheTOZbyWJ/jU3r6fQ0bZtb4fUQdQPOcB3uZJ9cHjPliUIoTK/YzcH6tW7JZNi
+	 B6Wedh7TEO5mIJ+7bn/gQ5xjcJIZsFWsKRLDiI7i9GX6KkwepUTr2TGOf2wL3FlkmYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eJVbU6zZ;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ciWtNlZW;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=kYDanO+X;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 628CD606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 08:26:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 628CD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D69B606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 08:31:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D69B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eJVbU6zZ
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so3515735e9.3
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 00:26:00 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ciWtNlZW;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=kYDanO+X
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797496308;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Wo4ZtGYk6vUqzhkrGhnvxtPFbg+ZeY4XSV4ACvU+MCM=;
+	b=ciWtNlZW4vU1r4C4mMOtjLvaZmi1PEv7wxzldxTYArUv0vJlH50DyY0+9DGayCfM3wMLVo
+	AKWQxubRiNxnwJXXg2tVxdUCcwCw2f8sjvAtLI/ykVsH1G13UZmuCyYCJxfBXi/QWsUVAe
+	WiQaj41fZOfiUHdhW7s2wGxBCkzs1uA=
+Received: from mail-ed1-f69.google.com (mail-ed1-f69.google.com
+ [209.85.208.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-386-lWwX5ZhYOmKrLM5tuS1GXg-1; Thu, 17 Dec 2026 08:31:46 +0000
+X-MC-Unique: lWwX5ZhYOmKrLM5tuS1GXg-1
+X-Mimecast-MFC-AGG-ID: lWwX5ZhYOmKrLM5tuS1GXg_1797496305
+Received: by mail-ed1-f69.google.com with SMTP id 4fb4d7f45d1cf-6c2bb63e89fso318796a12.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 00:31:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797495959; x=1798100759; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1797496305; x=1798101105; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kikxLikw9LBHD27/G3sK0qqqBR+BILTtYkRSfaUIsyE=;
-        b=eJVbU6zZQbnOOXpyMgVWKLTYlLVT3vsHwfrFkG7a2QvwoM2UEi9DJxetWE83CaxUtG
-         AgYzZImWIA/90uIRM9cmNxpsw32joe8IfdRR3Efpf+58TWMfGOLggpNkRQzqQYFPqvGd
-         lCWZuqoxwOhNEGqPcI7n0dxeUVr+fbuiTXn4tr8EAbJv7xH7t02cEs3D0SNRMWanVEFb
-         BH4bE0bphbL//KRnOSjwEd1FxRAJ1OqJaHl+eoL3tdGnRL/dsYrX0YAWWB7ZPaqtWnVA
-         /LKmFavE5/GWNE7YFpTsj/OPt2voPUExq4fePMrARMPsYjv//OKS+AjT3wfeh6KLxgoZ
-         AJXw==
+        bh=Wo4ZtGYk6vUqzhkrGhnvxtPFbg+ZeY4XSV4ACvU+MCM=;
+        b=kYDanO+XM9ftPzH+cWifK7f+hWCmlFn8I60H8kcBIfCHOHN1JQZmStPOAMU978Y6yp
+         NarqCtxMQHyoRkTrs01qMeBTjEQbpmF4JCrv123LphT8bHA75AdgPATIFRP58ikgV5F9
+         YX4t9v7WM5kebDql4RftVD8S3hInHkAaREGT0jnQKeGxIDEAF21DarcRqjhk8jZRZ2e5
+         d5Gitpdho2MTXLE6rm5M4YonQqWdCECie8uctjozb9K15WJPTQ2r2i2ZTmaEdcbq/0UJ
+         kYH1OmJPeaAL0YC2Huk22CON/cPIjIVqOqvrKhP6FRDvmjd2dl1L1aMme8fnhlWLchne
+         41Zw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797495959; x=1798100759;
+        d=1e100.net; s=20260707; t=1797496305; x=1798101105;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kikxLikw9LBHD27/G3sK0qqqBR+BILTtYkRSfaUIsyE=;
-        b=iklzonvPFAIn4HsRrE5bQzsidUoUVKaR9glo+5wcOvNIY9eDgnvMYJHmygnuuGUG8F
-         O1GW2wAoQbDUe6/60Mdqm4ZMDUZQ9ZJX5//LaEA6vAyUAHk2DYbeJJVfFWfxJHHApzCe
-         94iOaWpelI1mXIAAjJJD3wkMnet+N4oSlbiPseSa9mkoL5NIoxHJWprvB8cxzjAfUoRi
-         w98YhlSrC/KPr0cj3rGBs8XTdTz/amEuSmubN+D7Aknkd8j0WRDZw6oSs48T9Ahbw3Aw
-         mrdMejQkPsVYGdOFa5GGuSgrdr3GYP6NMakEl0J8XRzz5WrT53ViNVfb+OGw9mllVpla
-         2dng==
-X-Gm-Message-State: AB4q+uEoVC/mHV7MUnMf8oJAft/Tn45+2/RIMRopWa0WgMSfEly5bmcq
-	NMR9YoZAkknQ6QhyYapsnsWuZz15ND10FHR9zSASElGxIuHLD5j76MF/
-X-Gm-Gg: AZFdTZdlboYOKTWwMndX1KcHS94+KsC1LYP99KofQPTGMBfYTtcudlfmZFJDS2mXMFx
-	lzU4K3yYqwakkcn5SIrOGEuRPKogQrBre4ph7j511dVH4mVf3EUZ8sC/s9zm+68if9XinBGpE5n
-	0pm8hMdt5dxXddTUTw/HfdLcIbuSdSJnNfhK0PFKbRnt0oGXG1yM2aNFHmN3RVwRo0H6jibgd4H
-	kbN333uBieAsQnGuxw2TKzQ47VYqfAev+V2vNnSCcXdLlQdDM7Splz8kD6rbEkpPOEznfcAjNfi
-	BPl9x6ZZeTrCLX9KrFIlctywO8+K6HdAavuMwlJWntnjvBEgrqDXz4BmhL2HFYmNKTCfTqnfE9Y
-	ak/46Ov94ON4CGTlfF8g/+MYa4TOl8yvOHMgZykl2vfjqkhmNLS9iYD3zU40tO+41PS5Mi5xcrR
-	NacL3abqk+A63JfeaHeAj7rYqGTX5z+48sVJyYTSr/y6cYOFwW0+Vg7g1ZlilIW2xEXPF6ctjFM
-	fm26vIM7VXRWGYQ4uKu4PLAUEQfwwvPac9C9W+Yc1kPrhvA6V3vCpRLWVwvh4MRFkHHYPbHaiIh
-	n9dOhqtp+rwwUVEIMnuRpeVXOeSQaEwnWW1ti18BXE0LGEeFrT1nmqXZoh9cwg2DVj+c7dTwiu9
-	UuL8kFlhQvSUf/4u8MMpHWgLCw0DUX/arOwMXMA2wVA==
-X-Received: by 2002:a05:600c:8b27:b0:4bd:95c1:1454 with SMTP id 5b1f17b1804b1-4bd9e0b422dmr19059675e9.5.1797495958652;
-        Thu, 17 Dec 2026 00:25:58 -0800 (PST)
-Received: from [192.168.15.3] (83.8.136.88.ipv4.supernova.orange.pl. [83.8.136.88])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec0ebf1df6sm2623047f8f.56.2026.12.17.00.25.57
+        bh=Wo4ZtGYk6vUqzhkrGhnvxtPFbg+ZeY4XSV4ACvU+MCM=;
+        b=jbVlpOldvQGat2H1Q3G0+1kneW5u4ov2xbPdzdWfcCaX/1ECqbNF+7orPQMHp0ZJ56
+         UGpwvJKKdAE8QIAzV5BJlP8uCSu/O/ViX39VfafMkYp/oh1UISmUuOX4q5u8Y5Qkbo4P
+         7iIOaZWOJxLCxq5oVGStWfYQssQr9p3W2BCvg6IOjLR3+ARUtjuhJ2X0d1OS1pzfvhOJ
+         RUKV3O2tZTTTPRSVg6q6hddoilk1K6R0djAM6cbOPnuRFNx9enqZkfr1VyAxPzUu+5lz
+         h6FD+krqgpCcTSRGp2tdiW1MkCWTzOy3iNEonCXB7u+rv7vZMglSJmOwIavi0LglN7GN
+         eO8w==
+X-Forwarded-Encrypted: i=1; AL+hErHQMxvWe83CuCFnoAFQQjUZWuViTpYP6n0tOCjho0jzGp7PpCqGAUqGGDZH0HF+yThwRlQX9U8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHKgLcyOPtv6k5ejhfhNxPX6hnYTh5giKfHGMBoq5rMQ6OLHx5p
+	UMD6uvBhkShgOeEGG+3CpwP0xMHzoTR1A0VRKEOclQfkXTmGKDw8PNSTfYT1choFYCOoIpXi5+1
+	tSxwHuYHW+zcC/TfAgx3GAVjixylBQk3yNDIfmxyVNzGyT7kshIQo9Pc/nS1t1V/5qw==
+X-Gm-Gg: AZFdTZd8Zfn/z8gNRUYkYZ5w1IIN1eWGyg/vxzDkgJOn5W2ZLN3CZdbMCt/Vk0sYqp6
+	Va6H5OxALMLQ2AlOPeyXYy/rurW8zv3AtH60eMWT2CZ9sdcIvmZ9wn/MpLVgi+46YkB7eq8oRoE
+	MFLtyPQ4cDd8/jRwg8Q8VbLCFrVb8KJMELUR0SkYyaLFruJeBi30OPQFwCirAWGpjM37bFBHG32
+	q/7M/qG6idlw3BxxJhKZUryVktNBvNZuE18EEZvXMH+2BAzI9yZ12a7nXkUY5yQrMflduaksrsR
+	SutwHGYWpi6///MUXufcmGiovEemUmgYOVLveO0Bk2viU7LqrmFJ8sblhGZM3D+5Rgxd5STEal3
+	UqVPR+PtZMorfn905xjknoL4jXMPKkGLVkpcP38hVBf3F/OMdUTRnJW2SWxf5VxMaYvuVtNL+05
+	ALyC71uXpvTyxucjqSA6GD2DuSdueeD44PLR1VtbJt2zSwgQWJv1P31tk=
+X-Received: by 2002:a05:6402:2808:b0:6c8:78f7:3a38 with SMTP id 4fb4d7f45d1cf-6cb349b83efmr624443a12.15.1797496305229;
+        Thu, 17 Dec 2026 00:31:45 -0800 (PST)
+X-Received: by 2002:a05:6402:2808:b0:6c8:78f7:3a38 with SMTP id 4fb4d7f45d1cf-6cb349b83efmr624414a12.15.1797496304711;
+        Thu, 17 Dec 2026 00:31:44 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c6a1sm11200386f8f.23.2026.12.17.00.31.43
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 00:25:58 -0800 (PST)
-Message-ID: <823f9a0e-dd54-405f-9f62-26b9c7180593@gmail.com>
-Date: Thu, 17 Dec 2026 09:25:56 +0100
+        Thu, 17 Dec 2026 00:31:44 -0800 (PST)
+Message-ID: <fdb94c98-9975-423a-85a0-fb00f346237f@redhat.com>
+Date: Thu, 17 Dec 2026 09:31:42 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,38 +113,77 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next V6] net: dsa: b53: prefer CPU port 8 when
- available
-To: "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Andrew Lunn <andrew@lunn.ch>,
- Vladimir Oltean <olteanv@gmail.com>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Jonas Gorski <jonas.gorski@gmail.com>
-Cc: netdev@vger.kernel.org, Rosen Penev <rosenp@gmail.com>,
- =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>
-References: <20261216125615.11734-1-zajec5@gmail.com>
+Subject: Re: [PATCH net] udp: avoid creating duplicate reuseport groups
+To: Altan Hacigumus <ahacigu.linux@gmail.com>
+Cc: Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Simon Horman <horms@kernel.org>, Fred Chen <fred.cc@alibaba-inc.com>,
+ Cambda Zhu <cambda@linux.alibaba.com>, Philo Lu <lulie@linux.alibaba.com>,
+ Yubing Qiu <yubing.qiuyubing@alibaba-inc.com>, netdev@vger.kernel.org
+References: <20261207220307.67956-1-ahacigu.linux@gmail.com>
+ <da56a1c6-0f84-49b9-b2fd-6792a2be3c3a@redhat.com>
+ <CALjTKD=4WOWhTeb4h56YF8-im01xMsjMxoAJhJrgNtJJyCCo6A@mail.gmail.com>
 Content-Language: en-US
-From: =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>
-In-Reply-To: <20261216125615.11734-1-zajec5@gmail.com>
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <CALjTKD=4WOWhTeb4h56YF8-im01xMsjMxoAJhJrgNtJJyCCo6A@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-W dniu 16.12.2026 o 13:56, Rafał Miłecki pisze:
-> Port 8 allows using all switch features as in opposite to port 5 (& 7).
+On 12/15/26 12:13, Altan Hacigumus wrote:
+> On Tue, Dec 15, 2026 at 2:12 AM Paolo Abeni <pabeni@redhat.com> wrote:
+>>
+>> On 12/7/26 23:03, Altan Hacigumus wrote:
+>>> When a UDP socket bound to a specific address connects,
+>>> udp_lib_hash4() calls reuseport_detach_sock(), removing it from its
+>>> reuseport group. The socket remains in the port hash chain, though.
+>>>
+>>> When another socket binds to the same address and port,
+>>> udp_reuseport_add_sock() may find the detached socket first and create
+>>> a new group instead of joining the existing one. Depending on the hash
+>>> chain order, this can leave the new socket as the only receiver, while
+>>> the existing group receives no traffic.
+>>>
+>>> Prefer a matching socket that already belongs to a reuseport group. If
+>>> there is none, fall back to the first matching socket, as before. IPv6
+>>> sockets share this code and are fixed as well.
+>>>
+>>> The lookup during bind() may now continue past connected sockets to
+>>> find an existing group. The receive path is unchanged.
+>>>
+>>> Found in a KVM test bed without error injection. After four SO_REUSEPORT
+>>> sockets joined a group, a fifth socket was bound and connected, then a
+>>> sixth socket was bound. The sixth one received all 4000 datagrams, while
+>>> the original four received none. With the fix, traffic across the
+>>> original four sockets and the last (sixth) are balanced.
+>>>
+>>> Fixes: 78c91ae2c6de ("ipv4/udp: Add 4-tuple hash for connected socket")
+>>> Signed-off-by: Altan Hacigumus <ahacigu.linux@gmail.com>
+>> I'm not sure this patch is a good idea. mixing connected and unconnected
+>> UDP socket in the same reuseport group is inherently racy, and all such
+>> problems including the one fixed here are addressed with BPF_SK_LOOKUP.
+>>
 > 
-> This change may affect devices with multiple Ethernet interfaces &
-> multiple CPU ports enabled (like some Northstars). In general, network
-> setup refers to non-CPU switch ports (e.g. "wan", "lan1", "lan2").
-> Setup may need adjusting if it refers CPU-connected Ethernet interface
-> directly (e.g. switching from eth1 to eth0 may be needed).
+> The mix is a supported setup though. See acdcecc61285 ("udp: correct
+> reuseport selection with connected sockets") which says "UDP reuseport
+> groups can hold a mix unconnected and connected sockets". And the
+> 4-tuple hash was added for servers that connect() a socket per client
+> next to such a group.
+> 
+> The race in such a mix would be the window between bind() and
+> connect(), where a datagram can reach the wrong socket. This is not
+> that. The sockets that lose their traffic never call connect(), and it
+> stays that way until sockets get closed.
+> 
+> BPF_SK_LOOKUP does not address it. The picked socket still goes through
+> inet_lookup_reuseport(), so with two groups one gets nothing. Unless
+> the program sets BPF_SK_LOOKUP_F_NO_REUSEPORT and replaces the group.
 
-According to patchwork check [1] my PATCH fails to apply:
-Conflicts with pending/net patches (net-next-2026-12-16--15-00): error: patch failed: drivers/net/dsa/b53/b53_common.c:2903 error: drivers/net/dsa/b53/b53_common.c: patch does not apply
+To me the above sounds like another way of saying 'BPF_SK_LOOKUP already
+solves the problem'
 
-I cloned the latest net-next.git [2] (got da33363d4e38) and tried
-applying my PATCH – it worked cleanly. Am I missing something?
+>> You need to provide some good motivation here.
+Meaning you need to resubmit the patch with an update commit message,
+describing why this patch is needed (i.e. why BPF_SK_LOOKUP is not enough).
 
-
-[1] https://patchwork.kernel.org/project/netdevbpf/patch/20261216125615.11734-1-zajec5@gmail.com/
-[2] git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git
+/P
