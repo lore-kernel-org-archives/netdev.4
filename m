@@ -1,92 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531448;
-	b=1d/3OKyDgGugNqXuqPtXYMhFHaSPkw5J6DoK2ecuLxOyYI116Y0it0telaGKeUYu3ytP
-	 xkaT587C3CDVWtvyRtvaecxEL+3HN3Hb6BqOsxqfMA0dtTpIwgbzP3XrAbhDA3iILDnAJ
-	 hDhC0qg30rZPyfERQHFgQaax82bLKqmZXO56eahN3VmhU6T9y2xucdqQOW9SSpKLF6xy0
-	 ml6m5gexXu6/j/4Sy/YB31AFEh/n18bd5NfpzNNJwaZMDLM1XxQJhzKGHANHBoSxLQnKS
-	 Bc6pwCNxmqNl9/KjejNfZK3kDHQxiAHSVhQDT2gxlks9XOrCOhUtk0mtjxhqaQzIpwg==
+	t=1797531449;
+	b=GOqEDfXAxZ83mwLs78fA4ONIHWoTjD8HUESfaVIp+D4YgO+AiczpXNYCam/CH5MkXDtp
+	 RcztpMnHlTti/aW5p8SbxUNQJbkUGzai9Izbld0bXRsDdzD8r7QYzEYjSrQEe/xli12uz
+	 /QNL4qGGGEmvV8O4AwWfyMqQfATaMkA3QPHuXQJ+iKKxNW0U8GjgAgJ8eaGBwtUbacDbv
+	 i/s87SGGqZdy/K+95LIVkHVajjZ5r6cTL2XJu5pqaMkoPEVD/d8bqhweVkp4cxdUfQ5QJ
+	 pjvBmgBpHinn2OJgJmRSlqphxtFm34iuRA2Z7WhievbMafcVDrp0t7upA8iaGEw0ONQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531448;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531449;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=faZqxZN7tbAF9febcFur5jqCn/6hJX/rsj+BRweOHNs=;
-	b=JjzbNuYaF3SXEfn+jghNTorcMhubFfmdHcG3m4iu95pDVFbdA3plE6nPdp2k4hez8wsq
-	 zdVov25xMvJOXhV2ODtG12dz/zIyd07H2ljUxbBx1iaOrb5IaUlRL3m2aAHmXaEAUPAaD
-	 rZLvUG1crm/mbqHzH5uXgLuSdUbdySLuToSnQaCh+BkiYCbQTwuDh/4XjO4KcL7P7mYXz
-	 8c8MZxpALfU2/QBYgukEx1Qu5HINqEgAM5+lMHcto2cojeL0kkXqLDk0YwKHw5Ps0/PJG
-	 BowAREDQTBGQkGwNRuQH/TS5hkTCfbeCPG4pwyhNFczvkj6fFrCu1R75ZbPIlRO9XtQ==
+	 Content-Transfer-Encoding;
+	bh=eY+38T1CgelqAplQkYkfM6TfWkKUHgZYt/87L2Nrr7s=;
+	b=iyBz4QsWQBQ6C8Yg/p01t3JZQXmdfYu1cNJWYbOr3TBRleSufisaJ+UMBkXDR32HbK8k
+	 E4isvn2yGcwWuPZv0VzdGWalK3KgpwQPHZ4Ks6qxh7hjSzKhE/GbZbt6V0aZIjVINprLl
+	 8kQUP9+mxK8O7ahC0X6Ivp6a3wEHISRgIcnHL2OMmpQMkQB7FpEEd1/wlMGdhpZkkmTvX
+	 4AQkuvx3S4d0c2kYDGCkUR5bRqQJc5ekHiyznogzY4CoeHS1jpf2szYZX5Mh8gXLJSkXa
+	 JuNXg8rXbG60yA8IoH2XaHjZ8mLurdoKJ1iqhmAoeKVEmRWJbGR+5qWObX0jxLQgIEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=networkplumber.org;
 	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LkEUQ032;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Mrdz92bl;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED5C6606A323
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:17:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED5C6606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9892F606A32F
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:17:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9892F606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LkEUQ032
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e1e3569cf9so469070b3a.1
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:17:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Mrdz92bl
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso509436a91.2
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 10:17:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797531447; x=1798136247; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=faZqxZN7tbAF9febcFur5jqCn/6hJX/rsj+BRweOHNs=;
-        b=LkEUQ032T7GcjpWq4/CbEwxdu3Au37jsHK99wzG9WL9PcEsg4+f8Zwhb5iFEoomswS
-         fgkb0LdbUToEDHVeIYRGQ+ZhJv+UWEZkbPp+FOhQPIOgP6+29iXdecoF4nvi5Kj4Cf9y
-         t47rcpZ9antYh0QxdrtuDY05aCZ7GkVDfo+0x11hjm05uKZXoY9xpKCa0xUnS8XyC117
-         Jrj1tOEAXbrPAkziGAHKkDSk+dXKxlG10MnxE8xLE4qT/aI0fp/0dcMMTL6I0AT7wAbC
-         5seFHTe7u1rHcFPsMYguBl7b0dgknL57jYqbCIxtWcsMYSJHgHlhoME+/xR9VNUMcJfn
-         IdgQ==
+        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797531448; x=1798136248; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eY+38T1CgelqAplQkYkfM6TfWkKUHgZYt/87L2Nrr7s=;
+        b=Mrdz92blG7PhIBS0xc7yRL8IaDDAyQ2EWiczdcU7l0xuZ8ktg9ltIXmezE8VP8Gdl9
+         EPNvLi+R9+HzlA92wtwL9v6NNnbyPtjZ2cCeHTiInQsmV0I5yoxidq91+9jRbH1irECj
+         SF0+28r63tDn8BIR9llUYmoVb6eEr0PcPh3q6DXFPUJVJZfUrHWeD86wjd8kwQ+Lvtt6
+         vBMNMMn2Kn19BrGsfLSaxyPh+0NFhwtIFhlrncWiJUIvf4cKsVtNIcwgzmP13OnN40/U
+         EC8IzEctktyRLFUpK/vG5SGtfOHbEitLmYOk7OOcPpoxfsan7L5oReFFdJw8oFqZIfnS
+         gVMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797531447; x=1798136247;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=faZqxZN7tbAF9febcFur5jqCn/6hJX/rsj+BRweOHNs=;
-        b=rh3oHWq1s7rvXfnsUTc6+J6Cx/5RQmlciy4uCQ9nKGi/kwxQW9bro2c1Lh9e6hn46v
-         3Qpf+QScU4MX+QXpmftD5AqWd7izIp+vE2xywM9FIpqj4K0ZkNnfs+lpqOit7cfGdYzA
-         FhDgLdRMe2xQhHnM+On+72GRxiWCY8/o8Zf0RqcE/1PLAtgg1eL/z96iUOTS+CcFKNL3
-         G5T4hrYIQxdVc3LyPTkKwsb8VaBp7QYmPkmKzcIRZTfeizM5VaH1EkkNxDgpMw0WTOSQ
-         sfxsD7ksqcjWsD6AQbiPRcmI502/aMSLDHQPQlIu4krkag2L9XZF547e/63nvH2ZKlWq
-         6R9w==
-X-Gm-Message-State: AB4q+uFdJfOtMFfZ1EmddSq11D3u5on62iICzP7kZOuPVX59shNcN6YX
-	o5t0Loku+qGLjCoBAnZKSCy85lhwZNugMxF1fKeG6nBCg0BHoADcdfZ9oSj8YvhIcoI/2FAjAP+
-	WKaNDuv8=
-X-Gm-Gg: AZFdTZfSsmAMOlCejSZH5mzDybu3ERpTxX8CpGKJcS4fZSnW8RsBACBvxe7GcS52NLO
-	fUX6w/gmfVbwTTGAVEzeD71bdrg8DAcPPdMg4Ts18kO57n20lJtwGFZiSg2DvI7cIc+9JALC1f0
-	rDW0vo2VB8LCRfHwmsGP0UcIDhqHVpVjwn2PmO4zdN+j0W/CU4ZSJL03fbZrBMAduXVZ+OnNE7H
-	7/bVfxUqK0PGnKnzPBHG8oiD4AuO4ub+rHKp2d371pmwSDc9yToVl78EQSSO10Em2jYqlg95S/V
-	39N1FqRF6VmQJU5/hB0a0+eHgLJ+2Z7XNAhCZe/RtD7W7msnSidG4yeoYGm824ZGhzlAWhx2XUM
-	ksynD8T1lQrb5fckT61oEHNtGdDp4a+YtTYTqTOyld3Oq8GHKg7n7MBr8afafHbAp09j6IPPTjg
-	vr6YSXzSoGa1Dg9cH/ylYE1BhvfPeniGDDmx2X2G4IAQS8BlqNe8Hqj8Y0yqXcuhP5gv43sWDuf
-	II9YGS/8OrsMiWUjQiR6D5zfErnkrJj3baPzoSC/0wIt8zPtv5FaxRcY5dqc24CM+4E0Qmqz0hA
-	wOlwpELIwoCBsG+hp0mrIeJzBUzf2AjdPO7k4KZiluE/bCkEaRrcSGdSKzc/yv2LerbRayjg3wF
-	OCc9JR30ZiKfyag==
-X-Received: by 2002:a17:90b:4a49:b0:3b4:402:b3fa with SMTP id 98e67ed59e1d1-3b9701f98b4mr2204531a91.18.1797531447102;
+        d=1e100.net; s=20260707; t=1797531448; x=1798136248;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eY+38T1CgelqAplQkYkfM6TfWkKUHgZYt/87L2Nrr7s=;
+        b=LsOnQBNAZJpNUPTIksbBAMq5DyoiMkM/wqSO2bKtEdmIWVM3eXqQC7nXKQYd+BcYMT
+         b7pVR9twWGM5nOGhOIWpFCqEtqefCZxQlJV7kX9ZO6G36Fwj9YEFnkKQbDC8YWecus/y
+         Pry4vRLosH774gwBH/Fs8QExEb+Mip8zZFuscASLuqAKMu9edKf5+UzZ18j3UZ6La/xX
+         xIxzPXtkEWQOnVMVRGqpl20ARzehU/FSv9AoO4P5XLtn6RxjeC+8vh9HPCWHgh7HgHqV
+         Wj8LijB/iKXvc92yJLX9FFk92Z6PmRmM3lgTKGUf/oqTfTuUOR9JwbHSa1zeEI9xdJbR
+         RkVw==
+X-Gm-Message-State: AB4q+uEgkBsshBXiWmwRNRXOJldwGIWQ07jCJ5drIkHkB12eOBikZuL6
+	pPpx1zpsIZALLIU+HZ6MEN4tjl2BNiNFUaGPe+Ak2c1nc/+2ku2ZdTjr4zLMjQSy6ppZBrTEL/z
+	XhMLk
+X-Gm-Gg: AZFdTZdT0sZBjLPzOgAG7E/BeTeJnM5fvrqr7HY/rnhPXurnhyuIVhFVhuPA06LpsdV
+	/rVc2YcTptzoY6C3IzOVq9icuq6TyEpJS2X9Yqd/98es404m//+A7IFHWladgBa/oeRgeNsKTq0
+	jMvJmxXlASRxJF0JmnMJoE/wV3Sr9acY8A4mLID1u/suwXMj/O+2PB1GF1PFpFwtVlZQsDthkDp
+	BmLSc0Zw8DkQVHQXeiE4LKeB52yM/zE1yZy97ofTVcJ9CVI6ewmiV0e7e+krBAETDmpudJsi+4/
+	bzAkG+YbKaDJG4sTXyRjSx2BRhjuh9lztuzqbPOJPHMaa6z9unG2zIxuDbrSNjM8CO5/ayDI9gP
+	3ctMPq8jhH4M7WAG/r1KVKnvS9YCGlxr9PtC2wUynhFcpCTQYB0v2fQE5oJLToyxbov/XB1pCq7
+	90BqnB2hGUaaIE6WGaCgVmmN3DHfHSubrvRPIJWdNULL7m6QoPhyDR2tReps0jL6e3B/LKapeoj
+	NzauImNkJHF52rv6L1aS/Fe+jKqMY5G2hJyoiYSXAoUlE0ij5XAUsf/ySjKi9IJop/tM3dAJqBY
+	A+XkOzzd0ydKfODH/y52EN3gbc3meWx9CIXNIQQrLZHkVTtUkC3TCfzjloSrxW1QPIlXdAkwPCm
+	N14L0uGx+vaI83w==
+X-Received: by 2002:a17:90a:e18e:b0:3b3:c45e:c715 with SMTP id 98e67ed59e1d1-3b9701d50bemr1856501a91.50.1797531447804;
         Thu, 17 Dec 2026 10:17:27 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b958b0cc91sm9255114a91.12.2026.12.17.10.17.26
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b958b0cc91sm9255114a91.12.2026.12.17.10.17.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:17:26 -0800 (PST)
+        Thu, 17 Dec 2026 10:17:27 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: netdev@vger.kernel.org
 Cc: dsahern@kernel.org,
 	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2-next 05/10] ip xfrm: JSON and color output for remaining leaf helpers
-Date: Thu, 17 Dec 2026 10:15:46 -0800
-Message-ID: <20261217181719.309782-6-stephen@networkplumber.org>
+Subject: [PATCH iproute2-next 06/10] ip xfrm: JSON and color output for xfrm_xfrma_print
+Date: Thu, 17 Dec 2026 10:15:47 -0800
+Message-ID: <20261217181719.309782-7-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217181719.309782-1-stephen@networkplumber.org>
 References: <20261217181719.309782-1-stephen@networkplumber.org>
@@ -99,297 +98,424 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Convert xfrm_output_mark_print, xfrm_stats_print, xfrm_lifetime_print,
-and xfrm_sec_ctx_print.
+Convert the xfrma dispatcher (mark, encap, coa, lastused,
+replay-val, replay-esn, offload, if_id, tfcpad, sa_dir,
+pcpu-num).
 
-Stats and lifetime open their own JSON objects ("stats", "lifetime")
-with lifetime nested into "config" and "current" sub-objects, keyed
-by the CLI vocabulary (byte-soft, time-use-hard, etc.).
+Encap, crypto offload, anti-replay context, and anti-replay ESN
+context open nested JSON objects. The ESN bitmap becomes a JSON
+array of hex words (matching the reverse-word order already used
+by the text output). Mark splits into "mark" and "mark-mask" hex
+strings, matching the output-mark / output-mark-mask pattern from
+the previous patch.
 
-Byte and packet limits go through strxf_limit, so they render as
-strings in JSON — "(INF)" or decimal — preserving the kernel's
-XFRM_INF sentinel losslessly. Time expires and current byte/packet
-counters emit as plain u64 via print_u64.
+Truncation checks are hoisted before any header is emitted; this
+avoids leaving a dangling "coa " / "encap " / etc. on stdout when
+the error is routed to stderr, and avoids leaking a half-opened
+JSON object.
 
-xfrm_sec_ctx_print now returns early on truncation (the original
-printed an error then dereferenced the garbage sctx), and it
-strndup's the non-NUL-terminated context payload before emitting.
+The SA_DIR block renames its local from "dir" to "sadir" to avoid
+shadowing the "dir" parameter.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- ip/ipxfrm.c | 163 ++++++++++++++++++++++++++++++++++------------------
- 1 file changed, 106 insertions(+), 57 deletions(-)
+ ip/ipxfrm.c | 239 +++++++++++++++++++++++++++++-----------------------
+ ip/xfrm.h   |   2 +-
+ 2 files changed, 133 insertions(+), 108 deletions(-)
 
 diff --git a/ip/ipxfrm.c b/ip/ipxfrm.c
-index 9a1fb688..ec27c20a 100644
+index ec27c20a..cc3e8b1c 100644
 --- a/ip/ipxfrm.c
 +++ b/ip/ipxfrm.c
-@@ -343,17 +343,23 @@ static const char *strxf_limit(__u64 limit)
- 	return str;
+@@ -772,23 +772,25 @@ done:
+ 	return 0;
  }
  
--static void xfrm_stats_print(struct xfrm_stats *s, FILE *fp,
--			     const char *prefix)
-+static void xfrm_stats_print(struct xfrm_stats *s, const char *prefix)
+-void xfrm_xfrma_print(struct rtattr *tb[], __u16 family, FILE *fp,
++void xfrm_xfrma_print(struct rtattr *tb[], __u16 family,
+ 		      const char *prefix, bool nokeys, bool dir)
  {
- 	if (prefix)
--		fputs(prefix, fp);
--	fprintf(fp, "stats:%s", _SL_);
-+		print_string(PRINT_FP, NULL, "%s", prefix);
-+	print_string(PRINT_FP, NULL, "stats:", NULL);
-+	print_nl();
+ 	if (tb[XFRMA_MARK]) {
+ 		struct rtattr *rta = tb[XFRMA_MARK];
+ 		struct xfrm_mark *m = RTA_DATA(rta);
  
-+	open_json_object("stats");
- 	if (prefix)
--		fputs(prefix, fp);
--	fprintf(fp, "  replay-window %u replay %u failed %u%s",
--		s->replay_window, s->replay, s->integrity_failed, _SL_);
-+		print_string(PRINT_FP, NULL, "%s", prefix);
-+	print_string(PRINT_FP, NULL, "  ", NULL);
-+
-+	print_uint(PRINT_ANY, "replay-window", "replay-window %u ", s->replay_window);
-+	print_uint(PRINT_ANY, "replay", "replay %u ", s->replay);
-+	print_uint(PRINT_ANY, "failed", "failed %u", s->integrity_failed);
-+	close_json_object();
-+	print_nl();
- }
- 
- static const char *strxf_time(__u64 time)
-@@ -382,59 +388,92 @@ static const char *strxf_time(__u64 time)
- }
- 
- static void xfrm_lifetime_print(struct xfrm_lifetime_cfg *cfg,
--			 struct xfrm_lifetime_cur *cur,
--			 FILE *fp, const char *prefix)
-+				struct xfrm_lifetime_cur *cur, const char *prefix)
- {
-+	if (!cfg && !cur)
-+		return;
-+
-+	open_json_object("lifetime");
-+
- 	if (cfg) {
- 		if (prefix)
--			fputs(prefix, fp);
--		fprintf(fp, "lifetime config:%s", _SL_);
-+			print_string(PRINT_FP, NULL, "%s", prefix);
-+		print_string(PRINT_FP, NULL, "lifetime config:", NULL);
-+		print_nl();
-+
-+		open_json_object("config");
- 
- 		if (prefix)
--			fputs(prefix, fp);
--		fprintf(fp, "  limit: soft %s(bytes),",
--			strxf_limit(cfg->soft_byte_limit));
--		fprintf(fp, " hard %s(bytes)%s",
--			strxf_limit(cfg->hard_byte_limit), _SL_);
-+			print_string(PRINT_FP, NULL, "%s", prefix);
-+		print_string(PRINT_FP, NULL, "  limit: soft ", NULL);
-+		print_string(PRINT_ANY, "byte-soft", "%s", strxf_limit(cfg->soft_byte_limit));
-+		print_string(PRINT_FP, NULL, "(bytes), hard ", NULL);
-+		print_string(PRINT_ANY, "byte-hard", "%s", strxf_limit(cfg->hard_byte_limit));
-+		print_string(PRINT_FP, NULL, "(bytes)", NULL);
-+		print_nl();
- 
- 		if (prefix)
--			fputs(prefix, fp);
--		fprintf(fp, "  limit: soft %s(packets),",
--			strxf_limit(cfg->soft_packet_limit));
--		fprintf(fp, " hard %s(packets)%s",
--			strxf_limit(cfg->hard_packet_limit), _SL_);
-+			print_string(PRINT_FP, NULL, "%s", prefix);
-+		print_string(PRINT_FP, NULL, "  limit: soft ", NULL);
-+		print_string(PRINT_ANY, "packet-soft", "%s", strxf_limit(cfg->soft_packet_limit));
-+		print_string(PRINT_FP, NULL, "(packets), hard ", NULL);
-+		print_string(PRINT_ANY, "packet-hard", "%s", strxf_limit(cfg->hard_packet_limit));
-+		print_string(PRINT_FP, NULL, "(packets)", NULL);
-+		print_nl();
- 
- 		if (prefix)
--			fputs(prefix, fp);
--		fprintf(fp, "  expire add: soft %llu(sec), hard %llu(sec)%s",
--			(unsigned long long) cfg->soft_add_expires_seconds,
--			(unsigned long long) cfg->hard_add_expires_seconds,
--			_SL_);
-+			print_string(PRINT_FP, NULL, "%s", prefix);
-+		print_string(PRINT_FP, NULL, "  expire add: soft ", NULL);
-+		print_u64(PRINT_ANY, "time-soft", "%llu",
-+			  (unsigned long long)cfg->soft_add_expires_seconds);
-+		print_string(PRINT_FP, NULL, "(sec), hard ", NULL);
-+		print_u64(PRINT_ANY, "time-hard", "%llu",
-+			  (unsigned long long)cfg->hard_add_expires_seconds);
-+		print_string(PRINT_FP, NULL, "(sec)", NULL);
-+		print_nl();
- 
- 		if (prefix)
--			fputs(prefix, fp);
--		fprintf(fp, "  expire use: soft %llu(sec), hard %llu(sec)%s",
--			(unsigned long long) cfg->soft_use_expires_seconds,
--			(unsigned long long) cfg->hard_use_expires_seconds,
--			_SL_);
-+			print_string(PRINT_FP, NULL, "%s", prefix);
-+		print_string(PRINT_FP, NULL, "  expire use: soft ", NULL);
-+		print_u64(PRINT_ANY, "time-use-soft", "%llu",
-+			  (unsigned long long)cfg->soft_use_expires_seconds);
-+		print_string(PRINT_FP, NULL, "(sec), hard ", NULL);
-+		print_u64(PRINT_ANY, "time-use-hard", "%llu",
-+			  (unsigned long long)cfg->hard_use_expires_seconds);
-+		print_string(PRINT_FP, NULL, "(sec)", NULL);
-+		print_nl();
-+
-+		close_json_object();
- 	}
- 	if (cur) {
- 		if (prefix)
--			fputs(prefix, fp);
--		fprintf(fp, "lifetime current:%s", _SL_);
-+			print_string(PRINT_FP, NULL, "%s", prefix);
-+		print_string(PRINT_FP, NULL, "lifetime current:", NULL);
-+		print_nl();
-+
-+		open_json_object("current");
- 
- 		if (prefix)
--			fputs(prefix, fp);
--		fprintf(fp, "  %llu(bytes), %llu(packets)%s",
--			(unsigned long long) cur->bytes,
--			(unsigned long long) cur->packets,
--			 _SL_);
-+			print_string(PRINT_FP, NULL, "%s", prefix);
-+		print_string(PRINT_FP, NULL, "  ", NULL);
-+		print_u64(PRINT_ANY, "bytes", "%llu", (unsigned long long)cur->bytes);
-+		print_string(PRINT_FP, NULL, "(bytes), ", NULL);
-+		print_u64(PRINT_ANY, "packets", "%llu", (unsigned long long)cur->packets);
-+		print_string(PRINT_FP, NULL, "(packets)", NULL);
-+		print_nl();
- 
- 		if (prefix)
--			fputs(prefix, fp);
--		fprintf(fp, "  add %s ", strxf_time(cur->add_time));
--		fprintf(fp, "use %s%s", strxf_time(cur->use_time), _SL_);
-+			print_string(PRINT_FP, NULL, "%s", prefix);
-+		print_string(PRINT_FP, NULL, "  add ", NULL);
-+		print_string(PRINT_ANY, "add", "%s", strxf_time(cur->add_time));
-+		print_string(PRINT_FP, NULL, " use ", NULL);
-+		print_string(PRINT_ANY, "use", "%s", strxf_time(cur->use_time));
-+		print_nl();
-+
-+		close_json_object();
- 	}
-+
-+	close_json_object();
- }
- 
- void xfrm_selector_print(struct xfrm_selector *sel, __u16 family,
-@@ -688,14 +727,15 @@ static void xfrm_tmpl_print(struct xfrm_user_tmpl *tmpls, int len, const char *p
- 	close_json_array(PRINT_JSON, NULL);
- }
- 
--static void xfrm_output_mark_print(struct rtattr *tb[], FILE *fp)
-+static void xfrm_output_mark_print(struct rtattr *tb[])
- {
- 	__u32 output_mark = rta_getattr_u32(tb[XFRMA_OUTPUT_MARK]);
- 
--	fprintf(fp, "output-mark 0x%x", output_mark);
-+	print_0xhex(PRINT_ANY, "output-mark", "output-mark 0x%x", output_mark);
- 	if (tb[XFRMA_SET_MARK_MASK]) {
- 		__u32 mask = rta_getattr_u32(tb[XFRMA_SET_MARK_MASK]);
--		fprintf(fp, "/0x%x", mask);
-+
-+		print_0xhex(PRINT_ANY, "output-mark-mask", "/0x%x", mask);
- 	}
- }
- 
-@@ -742,12 +782,12 @@ void xfrm_xfrma_print(struct rtattr *tb[], __u16 family, FILE *fp,
- 		fprintf(fp, "\tmark %#x/%#x ", m->v, m->m);
+-		fprintf(fp, "\tmark %#x/%#x ", m->v, m->m);
++		print_string(PRINT_FP, NULL, "\t", NULL);
++		print_0xhex(PRINT_ANY, "mark", "mark %#x", m->v);
++		print_0xhex(PRINT_ANY, "mark-mask", "/%#x ", m->m);
  
  		if (tb[XFRMA_OUTPUT_MARK])
--			xfrm_output_mark_print(tb, fp);
-+			xfrm_output_mark_print(tb);
- 		fprintf(fp, "%s", _SL_);
- 	} else if (tb[XFRMA_OUTPUT_MARK]) {
- 		fprintf(fp, "\t");
- 
--		xfrm_output_mark_print(tb, fp);
-+		xfrm_output_mark_print(tb);
- 		fprintf(fp, "%s", _SL_);
- 	}
- 
-@@ -997,21 +1037,30 @@ static int xfrm_selector_iszero(struct xfrm_selector *s)
- 	return (memcmp(&s0, s, sizeof(s0)) == 0);
- }
- 
--static void xfrm_sec_ctx_print(FILE *fp, struct rtattr *attr)
-+static void xfrm_sec_ctx_print(struct rtattr *attr)
- {
- 	struct xfrm_user_sec_ctx *sctx;
--
--	fprintf(fp, "\tsecurity context ");
-+	char *ctx;
- 
- 	sctx = RTA_DATA(attr);
- 	if (RTA_PAYLOAD(attr) < sizeof(*sctx) ||
- 	    sctx->ctx_len > RTA_PAYLOAD(attr) - sizeof(*sctx)) {
--		fprintf(fp, "(ERROR truncated)");
+ 			xfrm_output_mark_print(tb);
 -		fprintf(fp, "%s", _SL_);
-+		fprintf(stderr, "security context (ERROR truncated)\n");
- 		return;
++		print_nl();
+ 	} else if (tb[XFRMA_OUTPUT_MARK]) {
+-		fprintf(fp, "\t");
++		print_string(PRINT_FP, NULL, "\t", NULL);
+ 
+ 		xfrm_output_mark_print(tb);
+-		fprintf(fp, "%s", _SL_);
++		print_nl();
  	}
  
--	fprintf(fp, "%.*s %s", sctx->ctx_len, (char *)(sctx + 1), _SL_);
-+	/* The sec context payload is not NUL-terminated; copy it to a temp string. */
-+	ctx = strndup((char *)(sctx + 1), sctx->ctx_len);
-+	if (!ctx) {
-+		fprintf(stderr, "xfrm_sec_ctx_print: out of memory\n");
-+		return;
-+	}
+ 	if (tb[XFRMA_ALG_AUTH] && !tb[XFRMA_ALG_AUTH_TRUNC]) {
+@@ -828,39 +830,44 @@ void xfrm_xfrma_print(struct rtattr *tb[], __u16 family, FILE *fp,
+ 
+ 	if (tb[XFRMA_ENCAP]) {
+ 		struct xfrm_encap_tmpl *e;
+-
+-		if (prefix)
+-			fputs(prefix, fp);
+-		fprintf(fp, "encap ");
++		const char *typestr;
++		char tbuf[16];
+ 
+ 		if (RTA_PAYLOAD(tb[XFRMA_ENCAP]) < sizeof(*e)) {
+-			fprintf(fp, "(ERROR truncated)");
+-			fprintf(fp, "%s", _SL_);
++			fprintf(stderr, "(ERROR truncated)\n");
+ 			return;
+ 		}
+ 		e = RTA_DATA(tb[XFRMA_ENCAP]);
+ 
+-		fprintf(fp, "type ");
+ 		switch (e->encap_type) {
+ 		case UDP_ENCAP_ESPINUDP_NON_IKE:
+-			fprintf(fp, "espinudp-nonike ");
++			typestr = "espinudp-nonike";
+ 			break;
+ 		case UDP_ENCAP_ESPINUDP:
+-			fprintf(fp, "espinudp ");
++			typestr = "espinudp";
+ 			break;
+ 		case TCP_ENCAP_ESPINTCP:
+-			fprintf(fp, "espintcp ");
++			typestr = "espintcp";
+ 			break;
+ 		default:
+-			fprintf(fp, "%u ", e->encap_type);
++			snprintf(tbuf, sizeof(tbuf), "%u", e->encap_type);
++			typestr = tbuf;
+ 			break;
+ 		}
+-		fprintf(fp, "sport %u ", ntohs(e->encap_sport));
+-		fprintf(fp, "dport %u ", ntohs(e->encap_dport));
+ 
+-		fprintf(fp, "addr %s",
+-			rt_addr_n2a(family, sizeof(e->encap_oa), &e->encap_oa));
+-		fprintf(fp, "%s", _SL_);
++		if (prefix)
++			print_string(PRINT_FP, NULL, "%s", prefix);
++		print_string(PRINT_FP, NULL, "encap ", NULL);
 +
-+	print_string(PRINT_FP, NULL, "\tsecurity context ", NULL);
-+	print_string(PRINT_ANY, "security-context", "%s", ctx);
-+	print_nl();
++		open_json_object("encap");
++		print_string(PRINT_ANY, "type", "type %s ", typestr);
++		print_uint(PRINT_ANY, "sport", "sport %u ", ntohs(e->encap_sport));
++		print_uint(PRINT_ANY, "dport", "dport %u ", ntohs(e->encap_dport));
++		print_string(PRINT_FP, NULL, "addr ", NULL);
++		print_color_string(PRINT_ANY, ifa_family_color(family), "addr", "%s",
++				   rt_addr_n2a(family, sizeof(e->encap_oa), &e->encap_oa));
++		close_json_object();
++		print_nl();
+ 	}
+ 
+ 	if (tb[XFRMA_TMPL]) {
+@@ -872,161 +879,179 @@ void xfrm_xfrma_print(struct rtattr *tb[], __u16 family, FILE *fp,
+ 	if (tb[XFRMA_COADDR]) {
+ 		const xfrm_address_t *coa;
+ 
+-		if (prefix)
+-			fputs(prefix, fp);
+-		fprintf(fp, "coa ");
+-
+-		coa = RTA_DATA(tb[XFRMA_COADDR]);
+ 		if (RTA_PAYLOAD(tb[XFRMA_COADDR]) < sizeof(*coa)) {
+-			fprintf(fp, "(ERROR truncated)");
+-			fprintf(fp, "%s", _SL_);
++			fprintf(stderr, "(ERROR truncated)\n");
+ 			return;
+ 		}
++		coa = RTA_DATA(tb[XFRMA_COADDR]);
+ 
+-		fprintf(fp, "%s",
+-			rt_addr_n2a(family, sizeof(*coa), coa));
+-		fprintf(fp, "%s", _SL_);
++		if (prefix)
++			print_string(PRINT_FP, NULL, "%s", prefix);
++		print_string(PRINT_FP, NULL, "coa ", NULL);
++		print_color_string(PRINT_ANY, ifa_family_color(family), "coa", "%s",
++				   rt_addr_n2a(family, sizeof(*coa), coa));
++		print_nl();
+ 	}
+ 
+ 	if (tb[XFRMA_LASTUSED]) {
+ 		__u64 lastused;
+ 
+-		if (prefix)
+-			fputs(prefix, fp);
+-		fprintf(fp, "lastused ");
+-
+ 		if (RTA_PAYLOAD(tb[XFRMA_LASTUSED]) < sizeof(lastused)) {
+-			fprintf(fp, "(ERROR truncated)");
+-			fprintf(fp, "%s", _SL_);
++			fprintf(stderr, "(ERROR truncated)\n");
+ 			return;
+ 		}
+-
+ 		lastused = rta_getattr_u64(tb[XFRMA_LASTUSED]);
+ 
+-		fprintf(fp, "%s", strxf_time(lastused));
+-		fprintf(fp, "%s", _SL_);
++		if (prefix)
++			print_string(PRINT_FP, NULL, "%s", prefix);
++		print_string(PRINT_FP, NULL, "lastused ", NULL);
++		print_string(PRINT_ANY, "lastused", "%s", strxf_time(lastused));
++		print_nl();
+ 	}
+ 
+ 	if (tb[XFRMA_REPLAY_VAL]) {
+ 		struct xfrm_replay_state *replay;
+ 
+-		if (prefix)
+-			fputs(prefix, fp);
+-		fprintf(fp, "anti-replay context: ");
+-
+ 		if (RTA_PAYLOAD(tb[XFRMA_REPLAY_VAL]) < sizeof(*replay)) {
+-			fprintf(fp, "(ERROR truncated)");
+-			fprintf(fp, "%s", _SL_);
++			fprintf(stderr, "(ERROR truncated)\n");
+ 			return;
+ 		}
+-
+ 		replay = RTA_DATA(tb[XFRMA_REPLAY_VAL]);
+-		fprintf(fp, "seq 0x%x, oseq 0x%x, bitmap 0x%08x",
+-			replay->seq, replay->oseq, replay->bitmap);
+-		fprintf(fp, "%s", _SL_);
 +
-+	free(ctx);
++		if (prefix)
++			print_string(PRINT_FP, NULL, "%s", prefix);
++		print_string(PRINT_FP, NULL, "anti-replay context: ", NULL);
++
++		open_json_object("anti-replay-context");
++		print_0xhex(PRINT_ANY, "seq", "seq 0x%x", replay->seq);
++		print_0xhex(PRINT_ANY, "oseq", ", oseq 0x%x", replay->oseq);
++		print_0xhex(PRINT_ANY, "bitmap", ", bitmap 0x%08x", replay->bitmap);
++		close_json_object();
++		print_nl();
+ 	}
+ 
+ 	if (tb[XFRMA_REPLAY_ESN_VAL]) {
+ 		struct xfrm_replay_state_esn *replay;
+ 		unsigned int i, j;
+ 
+-		if (prefix)
+-			fputs(prefix, fp);
+-		fprintf(fp, "anti-replay esn context:");
+-
+ 		if (RTA_PAYLOAD(tb[XFRMA_REPLAY_ESN_VAL]) < sizeof(*replay)) {
+-			fprintf(fp, "(ERROR truncated)");
+-			fprintf(fp, "%s", _SL_);
++			fprintf(stderr, "(ERROR truncated)\n");
+ 			return;
+ 		}
+-
+ 		replay = RTA_DATA(tb[XFRMA_REPLAY_ESN_VAL]);
+ 		if (replay->bmp_len >
+ 		    (RTA_PAYLOAD(tb[XFRMA_REPLAY_ESN_VAL]) -
+ 		     sizeof(*replay)) / 4) {
+-			fprintf(fp, "(ERROR truncated)");
+-			fprintf(fp, "%s", _SL_);
++			fprintf(stderr, "(ERROR truncated)\n");
+ 			return;
+ 		}
+-		fprintf(fp, "%s", _SL_);
++
++		if (prefix)
++			print_string(PRINT_FP, NULL, "%s", prefix);
++		print_string(PRINT_FP, NULL, "anti-replay esn context:", NULL);
++		print_nl();
++
++		open_json_object("anti-replay-esn-context");
++
+ 		if (prefix)
+-			fputs(prefix, fp);
+-		fprintf(fp, " seq-hi 0x%x, seq 0x%x, oseq-hi 0x%0x, oseq 0x%0x",
+-			replay->seq_hi, replay->seq, replay->oseq_hi,
+-			replay->oseq);
+-		fprintf(fp, "%s", _SL_);
++			print_string(PRINT_FP, NULL, "%s", prefix);
++		print_string(PRINT_FP, NULL, " ", NULL);
++		print_0xhex(PRINT_ANY, "seq-hi", "seq-hi 0x%x", replay->seq_hi);
++		print_0xhex(PRINT_ANY, "seq", ", seq 0x%x", replay->seq);
++		print_0xhex(PRINT_ANY, "oseq-hi", ", oseq-hi 0x%0x", replay->oseq_hi);
++		print_0xhex(PRINT_ANY, "oseq", ", oseq 0x%0x", replay->oseq);
++		print_nl();
++
+ 		if (prefix)
+-			fputs(prefix, fp);
+-		fprintf(fp, " replay_window %u, bitmap-length %u",
+-			replay->replay_window, replay->bmp_len);
++			print_string(PRINT_FP, NULL, "%s", prefix);
++		print_string(PRINT_FP, NULL, " ", NULL);
++		print_uint(PRINT_ANY, "replay-window", "replay_window %u", replay->replay_window);
++		print_uint(PRINT_ANY, "bitmap-length", ", bitmap-length %u", replay->bmp_len);
++
++		open_json_array(PRINT_JSON, "bitmap");
+ 		for (i = replay->bmp_len, j = 0; i; i--) {
+ 			if (j++ % 8 == 0) {
+-				fprintf(fp, "%s", _SL_);
++				print_nl();
+ 				if (prefix)
+-					fputs(prefix, fp);
+-				fprintf(fp, " ");
++					print_string(PRINT_FP, NULL, "%s", prefix);
++				print_string(PRINT_FP, NULL, " ", NULL);
+ 			}
+-			fprintf(fp, "%08x ", replay->bmp[i - 1]);
++			print_0xhex(PRINT_ANY, NULL, "%08x ", replay->bmp[i - 1]);
+ 		}
+-		fprintf(fp, "%s", _SL_);
++		close_json_array(PRINT_JSON, NULL);
++		print_nl();
++
++		close_json_object();
+ 	}
+ 	if (tb[XFRMA_OFFLOAD_DEV]) {
+ 		struct xfrm_user_offload *xuo;
+ 
+-		if (prefix)
+-			fputs(prefix, fp);
+-		fprintf(fp, "crypto offload parameters: ");
+-
+ 		if (RTA_PAYLOAD(tb[XFRMA_OFFLOAD_DEV]) < sizeof(*xuo)) {
+-			fprintf(fp, "(ERROR truncated)");
+-			fprintf(fp, "%s", _SL_);
++			fprintf(stderr, "(ERROR truncated)\n");
+ 			return;
+ 		}
++		xuo = RTA_DATA(tb[XFRMA_OFFLOAD_DEV]);
+ 
+-		xuo = (struct xfrm_user_offload *)
+-			RTA_DATA(tb[XFRMA_OFFLOAD_DEV]);
+-		fprintf(fp, "dev %s ",
+-			ll_index_to_name(xuo->ifindex));
++		if (prefix)
++			print_string(PRINT_FP, NULL, "%s", prefix);
++		print_string(PRINT_FP, NULL, "crypto offload parameters: ", NULL);
++
++		open_json_object("crypto-offload");
++		print_string(PRINT_FP, NULL, "dev ", NULL);
++		print_color_string(PRINT_ANY, COLOR_IFNAME, "dev", "%s ",
++				   ll_index_to_name(xuo->ifindex));
+ 		if (dir)
+-			fprintf(fp, "dir %s ",
+-			(xuo->flags & XFRM_OFFLOAD_INBOUND) ? "in" : "out");
+-		fprintf(fp, "mode %s",
+-			(xuo->flags & XFRM_OFFLOAD_PACKET) ? "packet" : "crypto");
+-		fprintf(fp, "%s", _SL_);
++			print_string(PRINT_ANY, "dir", "dir %s ",
++				     (xuo->flags & XFRM_OFFLOAD_INBOUND) ? "in" : "out");
++		print_string(PRINT_ANY, "mode", "mode %s",
++			     (xuo->flags & XFRM_OFFLOAD_PACKET) ? "packet" : "crypto");
++		close_json_object();
++		print_nl();
+ 	}
+ 	if (tb[XFRMA_IF_ID]) {
+ 		__u32 if_id = rta_getattr_u32(tb[XFRMA_IF_ID]);
+ 
+ 		if (prefix)
+-			fputs(prefix, fp);
+-		fprintf(fp, "if_id %#x", if_id);
+-		fprintf(fp, "%s", _SL_);
++			print_string(PRINT_FP, NULL, "%s", prefix);
++		print_0xhex(PRINT_ANY, "if_id", "if_id %#x", if_id);
++		print_nl();
+ 	}
+ 	if (tb[XFRMA_TFCPAD]) {
+ 		__u32 tfcpad = rta_getattr_u32(tb[XFRMA_TFCPAD]);
+ 
+ 		if (prefix)
+-			fputs(prefix, fp);
+-		fprintf(fp, "tfcpad %u", tfcpad);
+-		fprintf(fp, "%s", _SL_);
++			print_string(PRINT_FP, NULL, "%s", prefix);
++		print_uint(PRINT_ANY, "tfcpad", "tfcpad %u", tfcpad);
++		print_nl();
+ 	}
+ 	if (tb[XFRMA_SA_DIR]) {
+-		__u8 sa_dir = rta_getattr_u8(tb[XFRMA_SA_DIR]);
++		__u8 sadir = rta_getattr_u8(tb[XFRMA_SA_DIR]);
++		const char *s;
++		char buf[32];
+ 
+-		fprintf(fp, "\tdir ");
+-		if (sa_dir == XFRM_SA_DIR_IN)
+-			fprintf(fp, "in");
+-		else if (sa_dir == XFRM_SA_DIR_OUT)
+-			fprintf(fp, "out");
+-		else
+-			fprintf(fp, "other (%d)", sa_dir);
+-		fprintf(fp, "%s", _SL_);
++		switch (sadir) {
++		case XFRM_SA_DIR_IN:
++			s = "in";
++			break;
++		case XFRM_SA_DIR_OUT:
++			s = "out";
++			break;
++		default:
++			snprintf(buf, sizeof(buf), "other (%d)", sadir);
++			s = buf;
++			break;
++		}
++
++		print_string(PRINT_FP, NULL, "\t", NULL);
++		print_string(PRINT_ANY, "dir", "dir %s", s);
++		print_nl();
+ 	}
+ 	if (tb[XFRMA_SA_PCPU]) {
+ 		__u32 pcpu_num = rta_getattr_u32(tb[XFRMA_SA_PCPU]);
+ 
+-		fprintf(fp, "\tpcpu-num %u", pcpu_num);
+-		fprintf(fp, "%s", _SL_);
++		print_string(PRINT_FP, NULL, "\t", NULL);
++		print_uint(PRINT_ANY, "pcpu-num", "pcpu-num %u", pcpu_num);
++		print_nl();
+ 	}
  }
  
- void xfrm_state_info_print(struct xfrm_usersa_info *xsinfo,
-@@ -1076,12 +1125,12 @@ void xfrm_state_info_print(struct xfrm_usersa_info *xsinfo,
- 	}
- 
- 	if (show_stats > 0) {
--		xfrm_lifetime_print(&xsinfo->lft, &xsinfo->curlft, fp, buf);
--		xfrm_stats_print(&xsinfo->stats, fp, buf);
-+		xfrm_lifetime_print(&xsinfo->lft, &xsinfo->curlft, buf);
-+		xfrm_stats_print(&xsinfo->stats, buf);
- 	}
- 
- 	if (tb[XFRMA_SEC_CTX])
--		xfrm_sec_ctx_print(fp, tb[XFRMA_SEC_CTX]);
-+		xfrm_sec_ctx_print(tb[XFRMA_SEC_CTX]);
- }
- 
- void xfrm_policy_info_print(struct xfrm_userpolicy_info *xpinfo,
-@@ -1093,7 +1142,7 @@ void xfrm_policy_info_print(struct xfrm_userpolicy_info *xpinfo,
- 	xfrm_selector_print(&xpinfo->sel, preferred_family, fp, title);
- 
- 	if (tb[XFRMA_SEC_CTX])
--		xfrm_sec_ctx_print(fp, tb[XFRMA_SEC_CTX]);
-+		xfrm_sec_ctx_print(tb[XFRMA_SEC_CTX]);
- 
- 	if (prefix)
- 		strlcat(buf, prefix, sizeof(buf));
-@@ -1169,7 +1218,7 @@ void xfrm_policy_info_print(struct xfrm_userpolicy_info *xpinfo,
+@@ -1113,7 +1138,7 @@ void xfrm_state_info_print(struct xfrm_usersa_info *xsinfo,
+ 		fprintf(fp, " (0x%s)", strxf_mask8(xsinfo->flags));
  	fprintf(fp, "%s", _SL_);
  
- 	if (show_stats > 0)
--		xfrm_lifetime_print(&xpinfo->lft, &xpinfo->curlft, fp, buf);
-+		xfrm_lifetime_print(&xpinfo->lft, &xpinfo->curlft, buf);
+-	xfrm_xfrma_print(tb, xsinfo->family, fp, buf, nokeys, true);
++	xfrm_xfrma_print(tb, xsinfo->family, buf, nokeys, true);
  
- 	xfrm_xfrma_print(tb, xpinfo->sel.family, fp, buf, false, false);
+ 	if (!xfrm_selector_iszero(&xsinfo->sel)) {
+ 		char sbuf[STRBUF_SIZE];
+@@ -1220,7 +1245,7 @@ void xfrm_policy_info_print(struct xfrm_userpolicy_info *xpinfo,
+ 	if (show_stats > 0)
+ 		xfrm_lifetime_print(&xpinfo->lft, &xpinfo->curlft, buf);
+ 
+-	xfrm_xfrma_print(tb, xpinfo->sel.family, fp, buf, false, false);
++	xfrm_xfrma_print(tb, xpinfo->sel.family, buf, false, false);
  }
+ 
+ int xfrm_id_parse(xfrm_address_t *saddr, struct xfrm_id *id, __u16 *family,
+diff --git a/ip/xfrm.h b/ip/xfrm.h
+index 5238fc8b..e6393a52 100644
+--- a/ip/xfrm.h
++++ b/ip/xfrm.h
+@@ -108,7 +108,7 @@ const char *strxf_proto(__u8 proto);
+ const char *strxf_ptype(__u8 ptype);
+ void xfrm_selector_print(struct xfrm_selector *sel, __u16 family,
+ 			 FILE *fp, const char *prefix);
+-void xfrm_xfrma_print(struct rtattr *tb[], __u16 family, FILE *fp,
++void xfrm_xfrma_print(struct rtattr *tb[], __u16 family,
+ 		      const char *prefix, bool nokeys, bool dir);
+ void xfrm_state_info_print(struct xfrm_usersa_info *xsinfo,
+ 			    struct rtattr *tb[], FILE *fp, const char *prefix,
 -- 
 2.53.0
 
