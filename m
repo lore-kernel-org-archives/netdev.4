@@ -1,58 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506573;
-	b=oOozib3Cb+XQKCgtPAWIOD7uEWpr8oC4p/nxxFpMD86JlGtkQu4k2G8rrLlL2LXjM5OO
-	 lemsG3j9nim7MAfx6YgmwZ7hJx0tRL04FL0brPqend18qkJeDJXUvt9rU0cHRUuiqcQhI
-	 TZN8HX3L6aqG4ugwr+yXAC+d9PWa4aXhXV3kGkzXE2pbfcYd/2vJcYyP4CzWr3RoU9ggm
-	 yFTQQMm7KB2N1vMh5+MJXcKUdX8NFeracmiTCWgAcQNJXvAKlqQPMOWl+/2uIPjyKKz7c
-	 ixJcAiyJqYHiOVZ/DuOitcRljAzlkcnx9am5v82ukbFdlYnvb8EnJLMPsON2CbmGq0w==
+	t=1797506762;
+	b=UGFLkMfIe+0ciR/0IgxBpwF3fZQvKBfJT24rJ65CiM8Buqn880TfDahnAz0kmuO3k4c+
+	 uha+2KN758JGgYlBJ9bPkMKdh6R57Sfbe1kqzuHIFnVaRVVtENYESIX7pfTzgzogklPMH
+	 t84lY3MNpWCPVKnsy6fOj3EREMT7REh2K4GutwzLtbVzSM+yJcF18MdRT+6jdtzNCatE2
+	 /g0Ji7n06AyXhkSUMA21QFvQ7ihjRzja2ZK+PyPw76KGbkguITLY0C6KuYZuUDom7svc7
+	 +k0oXUBxASEyjgu2WzbaR64RfmC2IpbnbYrsqWNW37CnlT78OLW+KE8Y/K2zMBvdAgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506573;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506762;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=+4OWd5juPJV2MqaTNDQCwe9MxVFj0tmx+RV4WgCR5zk=;
-	b=Ok8xtwBmCE/UA0WqqXXhnnSYIDV1DvecvW0iW6CnSZPS7QAcsG4qLjRRXxV4PrBIO1O5
-	 SFSnvsnc9+LkAfe5EMCEHi/eMT0vXiRAxh3+d1ycoUp/ZRNo4k+zY5IQsDHHv/So88NDB
-	 dlyJtIS8ePjfnIQmDPSwL4hSnFhhG+qglmLjdEZc5C/MJgcl4CI0rRAkZkaWueR0V2GPA
-	 +A5YkvrRfgK8zj6nIWvTfATVaySTf2BnRhcGOIUSGDc+djSrCxl/lyvYUvLTaN0n34/d8
-	 z4WoTjwmrO99NptoC6uTq9fJOvKs5SpWR/qJsA1PnVzGx+Q+clUkn9Mb2ssqIbRPRfQ==
+	bh=VRSm3RBS8H40m5hO9FtvO+Wm6LAJVXjNT7Q/IItJtxE=;
+	b=Pi+i4nBXv+EhbEwdlW7Ibyof0UOxTSK8mwds/+cRKdRenDrNxUKCFEOCzU7rkgZLlK+D
+	 uZNC9HW26qGR63llqT37b01Ku4g5x+feIVh6gw1/z4Cq/wi7i8+9JVP2N9V/8rMJNGudE
+	 Ot+B9OI8JhEhJP15zhIbRK1lYCyYxAU9mNgYhtWPDrZyc4Q9FBjhS3c12IuqF+Rv75Tlv
+	 KcnWDoF5pbq87gK51NNBzRtwChZIF+zKfk+TPT4joKIUwC5hI6ytZveUFLxUTSy7PVuPR
+	 2gzd8t9Ce8oY2+I49BZ9O34DU28z01KhNycyYzE8EQM17Bqo5A1LnM559oQJV3JNM/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMhJSjJA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AG+xo7ua;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 672E3606A684
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 11:22:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9608E606A329;
+	Thu, 17 Dec 2026 11:26:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMhJSjJA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B599D1F00936;
-	Thu, 17 Dec 2026 11:22:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AG+xo7ua
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 996DF1F00936;
+	Thu, 17 Dec 2026 11:26:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797506573;
-	bh=+4OWd5juPJV2MqaTNDQCwe9MxVFj0tmx+RV4WgCR5zk=;
+	s=k20260515; t=1797506762;
+	bh=VRSm3RBS8H40m5hO9FtvO+Wm6LAJVXjNT7Q/IItJtxE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lMhJSjJAxBVbDQIHsmPfr9OmSO7ul4o9NK3PMIorxsWu1S5AynS18vAXV7/JkQ/n3
-	 06+sgj9tyIK5Mhkd2Wp+8EcbA9YHxDLelwVD0bgpWU1Yf4kVB4M1ENP2y/GmqIMLWu
-	 zHB3gGKuGQNWLJaGVai513YzM7BXj7RkHif3EuG6Y/lf0nMsKlG3Pd/NK1TE++EjOc
-	 ywo3sij4XkdFWM27c+4BzZYoZcgaRFVEA6KCpzaKA/QFg1cDBljLwzdu2OWIGY0zkz
-	 Hw+5jt5dmda8w2Uz1RIe96iwQnfbnjo6yMHz9K/6BS4rvRd+Ym23TuSD9NiZlkPI1x
-	 Bn/q2IV0xNL0A==
-Subject: Re: [PATCH net 5/5] dpaa2-switch: Stop the MAC before disconnecting
- it at runtime
+	b=AG+xo7uajCvVuj0Kezqeyj4mIJFu5i3det9vrNBcuYDg0NKvJMthabuvpvw3doSQv
+	 Ag/torXhFQ8Xly8hUghpEbtbat2UkhSlIo4yj+AGttEZpuvZjMgIkCWxVs/KgNVWrZ
+	 HsT/kskSgDL/a6C4ploNv+jI74m0rew6mBuKB+Db9kmNJ+Zn1ItuPAsvFZRKKOAd+Y
+	 i+nlKJ5eH5XOj9T5eUm6TKfc6SJtQ/0O2ydsMYocE0BkvcuR/DYy3LLjt8+4r5tYe9
+	 0cgy9rX6HSXa1vh68V9hAmDajrj3ELVntveVq/qnNxNBgbvhF8LaJ7+BssCI65adRT
+	 Y2FgHvBMNjAPA==
+Subject: Re: [PATCH net-next v9 3/4] net: bql: provide support for dql
+ coalescing for software interfaces
 From: netdev-bot+sashiko@kernel.org
-To: josua@solid-run.com
-Cc: ioana.ciornei@nxp.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux@armlinux.org.uk, ruxandra.radulescu@nxp.com, netdev@vger.kernel.org,
- andrew@lunn.ch
-Date: Thu, 17 Dec 2026 11:22:52 +0000
-Message-ID: <179750657232.3147.9479258148387695895@kernel.org>
-In-Reply-To: <20261214-dpaa2-crashes-v1-5-6e48e8b23bb4@solid-run.com>
-References: <20261214-dpaa2-crashes-v1-5-6e48e8b23bb4@solid-run.com>
-X-sashiko-severity: High
+To: simon.schippers@tu-dortmund.de
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, j.koeppeler@tu-berlin.de,
+ wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
+ david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, bpf@vger.kernel.org, carges@cloudflare.com,
+ mfreemon@cloudflare.com, toke@toke.dk, leitao@debian.org,
+ kernel-team@cloudflare.com
+Date: Thu, 17 Dec 2026 11:26:00 +0000
+Message-ID: <179750676013.3147.2859470604409895664@kernel.org>
+In-Reply-To: <20261213103051.48342-4-simon.schippers@tu-dortmund.de>
+References: <20261213103051.48342-4-simon.schippers@tu-dortmund.de>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,166 +72,125 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] dpaa2_switch_port_connect_mac() now calls dpaa2_mac_start() when
-  a PHY or BACKPLANE DPMAC is connected while the port netdev is running.
-- [Medium] dpaa2_switch_port_disconnect_mac() now calls dpaa2_mac_stop()
-  on a running port (lines 1715-1716).
+- [Low] The new ABI entry for byte_queue_limits/coal_usecs
+  (Documentation/ABI/testing/sysfs-class-net-queues) says the queue…
+- [Low] The ABI entry for byte_queue_limits/coal_usecs leaves out two
+  things the implementation does.
 
 --
 
-dpaa2-switch: Stop the MAC before disconnecting it at runtime
+net: bql: provide support for dql coalescing for software interfaces
 
-This patch changes the endpoint changed IRQ path in dpaa2-switch. If the
-port netdev is running, the MAC is now started after a runtime connect and
-stopped before a runtime disconnect. Both paths are wrapped in rtnl_lock()
-so the ASSERT_RTNL() checks in dpaa2_mac_start() and dpaa2_mac_stop() are
-satisfied.
+This commit exposes DQL completion coalescing to BQL. It adds
+netdev_tx_completed_queue_batched() for software interfaces that complete
+one packet at a time, plus netif_set_bql_coalesce_usecs() so a driver can
+opt in before registration. A per-queue byte_queue_limits/coal_usecs
+attribute is created for such devices, and byte_queue_limits/limit becomes
+read-only on them.
 
-> diff --git a/drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c b/drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c
-> index 8e76e59a54db7..759b49e6e8209 100644
-> --- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c
-> +++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c
-> @@ -1682,10 +1682,15 @@ static int dpaa2_switch_port_connect_mac(struct ethsw_port_priv *port_priv)
->  		}
->  	}
->
-> +	rtnl_lock();
->  	mutex_lock(&port_priv->mac_lock);
->  	port_priv->mac = mac;
->  	mutex_unlock(&port_priv->mac_lock);
->
-> +	if (dpaa2_mac_is_type_phy(mac) && netif_running(port_priv->netdev))
-> +		dpaa2_mac_start(mac);
+> diff --git a/Documentation/ABI/testing/sysfs-class-net-queues b/Documentation/ABI/testing/sysfs-class-net-queues
+> index 84aa25e0d14d1..de0732fd9102f 100644
+> --- a/Documentation/ABI/testing/sysfs-class-net-queues
+> +++ b/Documentation/ABI/testing/sysfs-class-net-queues
 
-[Severity: High]
-Should the TX queues be restarted here before dpaa2_mac_start()?
+[ ... ]
 
-In this driver the TX queues are stopped only by code that does not use
-phylink. On a firmware link down, dpaa2_switch_port_link_state_update()
-does this:
+> @@ -97,6 +99,24 @@ Description:
+>  		queued on this network device transmit queue. Default value is
+>  		0.
+>  
+> +What:		/sys/class/net/<iface>/queues/tx-<queue>/byte_queue_limits/coal_usecs
+> +Date:		December 2026
+> +KernelVersion:	7.5
+> +Contact:	netdev@vger.kernel.org
+> +Description:
+> +		Completion coalescing window for this transmit queue, in
+> +		microseconds. While it is non-zero, completions reported to BQL
+> +		are accumulated and the queue limit is only recalculated once
+> +		the window has elapsed or the accumulated count exceeds limit.
 
-    } else {
-        netif_carrier_off(netdev);
-        netif_tx_stop_all_queues(netdev);
-    }
+[Severity: Low]
+Is this description accurate? The window is only evaluated when a
+completion arrives. Nothing re-checks it if completions stop, because there
+is no timer.
 
-dpaa2_switch_port_stop() also calls netif_tx_stop_all_queues() in non-PHY
-mode. dpaa2_switch_port_open() never restarts the queues.
+The inline fast path in dql_completed_batched() holds a completion without
+reading the clock:
 
-phylink only calls netif_carrier_on() and netif_carrier_off(), and
-dpaa2-mac.c has no netif_tx_* calls. Once a PHY MAC is attached,
-dpaa2_switch_port_link_state_update() returns early:
+	if (likely((old >> shift) == (pending >> shift) &&
+		   pending <= dql->limit)) {
+		dql->coal_pending = pending;
+		return false;
+	}
 
-    if (dpaa2_mac_is_type_phy(port_priv->mac))
-        return 0;
+Only __dql_completed_batched() reads the clock. It runs only when a
+completion crosses a step boundary (limit/16 to limit/8) or pending exceeds
+limit. Even then it holds the batch if the window has not elapsed:
 
-So if the queues were stopped while the port's link was managed by the
-firmware, and a PHY or BACKPLANE DPMAC is then connected while the netdev
-is running, the port gets carrier on but its TX queues stay stopped. An
-ifdown/ifup does not recover it, because port_open and port_stop only call
-dpaa2_mac_start() and dpaa2_mac_stop() in PHY mode.
+	now = local_clock() >> DQL_COAL_NS_TO_USECS_SHIFT;
+	if (now - dql->coal_last_flush < usecs && pending <= dql->limit)
+		goto hold;
 
-The dpaa2-eth patch in this series, "dpaa2-eth: Stop the MAC before
-disconnecting it at runtime", covers this case in dpaa2_eth_connect_mac():
+Suppose traffic stops while less than one step is pending. Those
+completions then seem to stay in coal_pending for as long as the link is
+idle. Inflight stays non-zero, and the limit is not recalculated until new
+traffic crosses the next step.
 
-    if (dpaa2_mac_is_type_phy(mac) && netif_running(priv->net_dev)) {
-        netif_tx_start_all_queues(priv->net_dev);
-        dpaa2_mac_start(mac);
-    }
+A stopped queue is still woken through the pending > limit flush, so this
+does not hang. The stall_thrs case, where the shift is forced to 0, is
+already mentioned below.
 
-Its commit message says "Restart the TX queues before starting the MAC, as
-they may have been stopped while the link state was not managed by
-phylink."
+The header comment on dql_completed_batched(), added in "net: dql: add
+completion coalescing for software interfaces", makes the same claim that
+objects are passed on "once ->coal_usecs has elapsed".
 
-Does the switch port need the same netif_tx_start_all_queues() call? As it
-stands, the case "A MAC connected while the netdev is up is never started"
-still seems to leave a port that cannot transmit.
+Could the ABI text, and that comment, say that the window is only checked
+on later completions?
 
-> +	rtnl_unlock();
+> +		This is meant for software interfaces without a hardware
+> +		completion interrupt, whose completion routine therefore runs
+> +		once per packet. Writing 0 disables coalescing and restores a
+> +		limit recalculation on every completion. Only present if the
+> +		driver supports completion coalescing, which also sets the
+> +		default window. Held-back completions still count in inflight.
+> +		While stall_thrs is set, every completion checks the window,
+> +		which reads the clock and makes completions slower.
 > +
->  	return 0;
->
->  err_close_mac:
-> @@ -1701,11 +1706,16 @@ static void dpaa2_switch_port_disconnect_mac(struct ethsw_port_priv *port_priv)
->  {
->  	struct dpaa2_mac *mac;
->
-> +	rtnl_lock();
->  	mutex_lock(&port_priv->mac_lock);
->  	mac = port_priv->mac;
->  	port_priv->mac = NULL;
->  	mutex_unlock(&port_priv->mac_lock);
->
-> +	if (dpaa2_mac_is_type_phy(mac) && netif_running(port_priv->netdev))
-> +		dpaa2_mac_stop(mac);
 
-[Severity: Medium]
-Can the port end up stuck with no carrier after this?
+[Severity: Low]
+This entry leaves out two things the implementation does.
 
-dpaa2_mac_stop() calls phylink_stop(), which brings the link down and turns
-the carrier off. port_priv->link_state is not reset, and the firmware link
-state is not read again.
+First, it gives no valid range. bql_set_coal_usecs() rejects values above
+DQL_COAL_MAX_USECS (65535) with -EINVAL:
 
-Once port_priv->mac is NULL, only dpaa2_switch_port_link_state_update()
-drives the carrier, and it only acts when the cached state differs:
+	if (value > DQL_COAL_MAX_USECS)
+		return -EINVAL;
 
-    if (state.up != port_priv->link_state) {
-        if (state.up) {
-            netif_carrier_on(netdev);
-            ...
-        port_priv->link_state = state.up;
-    }
+The kernel-doc for netif_set_bql_coalesce_usecs() documents this bound for
+drivers, but the user-facing ABI text does not.
 
-link_state is not updated while the port is PHY-type (early return) or
-while the netdev is down. So it can still be 1 from before the PHY period.
+Second, the hold path in __dql_completed_batched() has a third flush
+trigger, beyond the two listed here (window elapsed, count exceeds limit):
 
-For example: the link is up in non-PHY mode, so link_state is 1. Then ifdown
-runs and link-down IRQs are ignored. A PHY DPMAC is connected and the port
-is opened. Then a runtime disconnect calls dpaa2_mac_stop() and the carrier
-goes off.
+	if (unlikely(stall_thrs) &&
+	    time_after_eq(now_j, dql->last_reap + stall_thrs)) {
+		dql->coal_last_flush = now;
+		goto flush;
+	}
 
-If the new non-PHY endpoint's link is up, the next LINK_CHANGED IRQ sees
-state.up == link_state and skips netif_carrier_on().
+Could the entry mention the maximum value, and the stall_thrs gap flush?
 
-Also, dpaa2_switch_irq0_handler_thread() handles LINK_CHANGED before
-ENDPOINT_CHANGED:
+>  What:		/sys/class/net/<iface>/queues/tx-<queue>/byte_queue_limits/stall_thrs
+>  Date:		Jan 2024
+>  KernelVersion:	6.9
 
-    if (status & DPSW_IRQ_EVENT_LINK_CHANGED)
-        dpaa2_switch_port_link_state_update(port_priv->netdev);
-
-    if (status & DPSW_IRQ_EVENT_ENDPOINT_CHANGED) {
-        ...
-        if (had_mac)
-            dpaa2_switch_port_disconnect_mac(port_priv);
-
-So nothing reads the link again after the disconnect.
-
-The stale link_state itself predates this patch. But before this change,
-phylink_destroy() ran without phylink_stop(), so this carrier off
-transition did not happen. Would it make sense to reset port_priv->link_state
-after dpaa2_mac_stop(), or call dpaa2_switch_port_link_state_update() after
-the disconnect, so the carrier matches the firmware link state?
-
-Whether link_state can go stale without the ifdown sequence depends on
-whether the MC firmware sends a LINK_CHANGED when the old endpoint
-disconnects. That could not be confirmed from the code.
-
-> +	rtnl_unlock();
-> +
->  	if (!mac)
->  		return;
->
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-dpaa2-crashes-v1-0-6e48e8b23bb4%40solid-run.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213103051.48342-1-simon.schippers%40tu-dortmund.de
