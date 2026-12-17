@@ -1,62 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506770;
-	b=DvVUF9JUZK4+NRv61DV6joGXL5EQA2cUlF5DQWr1rP2ov3kBWdtx2k0//vvhxUdRyNCW
-	 3mcc3FzWIYsJc2ADyQ6L9pwtt/b3/rOsQzB60p6DXRFexWrUUKo4VNLPzE7kPJT0NBDNH
-	 Z6pL7HNAsbVA2Fr4Z0bBh/OoR8B4WflwT2UcRQBm3Gcyr3FdD2xg8l+IvxJlESug24WgD
-	 5D3y3wBE0iTKg9ANEZ7Nrg65OxvSnPyIWHg1DDD1pFchNp98cD228XMxrexNR8BkJlc6M
-	 9VyiF5x/rYz1XpAsWNl5fiN0CEV9zWoKW57dnbxQkdX2sSWK+IWxRaKUOCCzyUNsvWQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506770;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=lsCWeps/OoEwAQnpfmx/i86TiG8QK41qyn7AiJ1mBH4=;
-	b=jtHwbAZ2GNx9DEq7fDd/KyIZBSrbLzb39igsEWURMjoStRyMVKV8bfElrvWSai7rF3e6
-	 bNQ+cO/3ohSIm52zpopUs4XRjWbKQrWfEf0awh7Meh1DQBoA4Dz2gu5fMpAY0EIx5NOqW
-	 MxLZs6MffWUTY/kmjta3i+/utNNh9IqamCgWdjHEvUukdfU/aP10acOIP509dM8PYwZJg
-	 KpDmz0jgc44UXMWGOW0kd8UUbbxDk/DnmncJy8Rqr4HQ9NzWWm28hNmTE+lDtD192fIEp
-	 s9KhpBMC+wkbdtpbK//iq4Pnf7eFxc47ddmpeyHEtkZFENZu3DhGm0xuDsopJVpkMVQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/+AWcA7";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.0
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797506896;
+	b=MvYkWcCsm1n2pT4h2PmMhMxxJQgCStczrL7L67zu1prIm/8uAjdQMNG8M910dRObg2Eq
+	 eG2gMwW3tM7Lmh9Qfq0zoC3wcg7PN/CpGPFM1DhSpFf6Hcswl5P03VJYIeSTNsXRd8mQh
+	 +qPq5JkRA1/xAmWmzcORX+5k1P0fqMFfNKyG1KdjQWeGIE+/e74UcwnN6Gcq/qRtmoAZC
+	 Vlq5Unx4AqvBh5l8so2hqXIcPqwfHaHrroGdA5M++4VsilF/x0KYzojJ8uXmE5z/JJ7Iw
+	 6VCrh8SZ10w6SchQfbV/Q7jGSZPjK4cNFxxfdk0fX/gRTRHcUc/Kdxmjk8EtrR+LQYg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506896;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=fNXWfltaTqIqm95z27xrYvypHd2lqVioxFqIVS3py9o=;
+	b=vZQadc0/9NT/yyoAWT4ZxACxYSi6RjsalEELcfI54LkGdJ402RdbY/7mfybR/345lnWr
+	 vuAfjv0wxhh5uL4GU2eS7kWASDWLvlI5bkvCh9iGmZVd/jEyAAqI914ZeuVbWN0y+uFRC
+	 6SxF6mIRfrAuIANok6CIHxq6Wg+Drd/3hCoElauwUs8ZxzC9dJ/WR1DDxp/JmcSxEit8N
+	 QVMM5+/9Y9PU7q8S+cXWz9A0JFRWRbNsLB1StB1FkiMlUsFQynYWpo64yjsWMuvFhBZ4F
+	 UltLXa3KgfyDlF3N5hxyq28HQMkEKF4hsr4/WK7baulCrE5QIUQNg0EY5uhFgMy+QWA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BvHETB4x;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.0
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010000.outbound.protection.outlook.com [52.101.201.0])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60491606A6B4;
-	Thu, 17 Dec 2026 11:26:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DFCA606A31D;
+	Thu, 17 Dec 2026 11:28:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DFCA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/+AWcA7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05A4E1F01566;
-	Thu, 17 Dec 2026 11:26:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797506770;
-	bh=lsCWeps/OoEwAQnpfmx/i86TiG8QK41qyn7AiJ1mBH4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=a/+AWcA7b8Yi90d/Shntn3SJFS19QIJkKww0UFpmvwY//9J8vDsOOESYXiUSqzJPy
-	 6B5GQ4+cZhAHGMNNdZ+kteSr50aKDW/8c8R7Wl8+PN4pHGQ6FlGhMp+dhZyPmI1YPC
-	 eug/21hO4PzSyQLIDFTGR4oj7VM3R9+2UxFCwoCqanuoZ4nVapli2U7b1kzHd68qxy
-	 Ok+N0Qjw5EJSw/s5RJrOSGDKgPF3y4kiGE780kjHnIeDrGnhVbkcfsaR+xved2RchF
-	 +v6P9W9QnjxnaYRKvdH8RugQuO9BCss4OqkpZePGPEsu287xNJbsav5qxEthAo0QcA
-	 HUX5bw3I2iqXQ==
-Subject:
- Re: [PATCH net v3 3/3] virtio_net: keep the XDP program across suspend
-From: netdev-bot+sashiko@kernel.org
-To: yanhaishuang@cmss.chinamobile.com
-Cc: netdev@vger.kernel.org, mst@redhat.com, jasowangio@gmail.com,
- eperezma@redhat.com, xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, virtualization@lists.linux.dev,
- bpf@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Thu, 17 Dec 2026 11:26:08 +0000
-Message-ID: <179750676860.3147.16196737272102296217@kernel.org>
-In-Reply-To: <20261214082314.15115-4-yanhaishuang@cmss.chinamobile.com>
-References: <20261214082314.15115-4-yanhaishuang@cmss.chinamobile.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BvHETB4x
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qT81/kUZ3RiGt1Ud+J40RdMNHFZvOFy/H3I6FLDSN3aQaD+mc4UYXGOvfuuIMolkRCyB0XOOHTpaVn0JQrxT4a5wQqIQ5TYWuiHJsSaGSXSEVowktqprQ+DGOdz7SgXv5OBcS+et1BZl/Nen8fe+yLbBNvlxgGef6r0TfKNxyQ6WHUIiLz+7r9PNdZIs1FFie3TGmssYAPoplXrsCqAPdv0GyTqzTMASXhG2kKZ8zajfaY8ZwRtyyxqbfMu3V0M2xlTYAq52ZhSyianG2YAdCfCrIdKy4yNBLRW1xNT5UdOKrmD0NFw/3cNbseJqYuauqLEQAnltjQHIVZ4J2ZzNbw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=fNXWfltaTqIqm95z27xrYvypHd2lqVioxFqIVS3py9o=;
+ b=E9pEbQWIIfwXtItc27OwuCfkM6ko8jG/67WciDARdCfH2TEL3KRAT89qxy+vZjnwfoPWPA+63F9EAX4aCfbjll6+AIYOJ5qZQHvomsXhsDvj01hcAY8fomcRsBE3/RihY0vq3xCm4J8vfsUPMLTKNWt0fzypap+9lgkm9xqKS3QKWTkfict1sRX8fXoLbRHEsVx3YfsK6bJ8n18yRyWf1rtjsx6LrlLl9D1m6ghibN+xY14w1dpZeR5nxloAD4IQk54TSk5mWV1dcha+jR773pnHGlSbyU0fDnP46SNWUUvqmrZIskdaCc8DeljdpxQUJth1pjRiAZKS4eFZF4oYLA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=fNXWfltaTqIqm95z27xrYvypHd2lqVioxFqIVS3py9o=;
+ b=BvHETB4xARsi1D0eAHtCedrBciq4utoXFzsuhkTAIrJLPFK3dskW8E2UBN69GXZ48hpAeKRHgd+kNGW4DDqzB3qN+Mdxk98sDtahHwxk8tOfAex6c2306MQT79H6KhAXRH7bcjuDcO+3kxuATZkh7uATCnvjDsu3zqAXL9laqZYO43uKRjIcQTmXnld9Kvuy5qkoAYKN20LW6L+hOWzR+yG2AdMD+E+e8G1AdWU2fhuKbdL18OxYcTKOmbd9ZEXl4zz5l5WxJl/f+JuoE9etb3ErZEXD39P21aQviYSPcVaDFQ2zyj5ZDg9DAw0sRqQtSPwebv7RVpFFvdLQbrBc6w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHAPR12MB999248.namprd12.prod.outlook.com
+ (2603:10b6:610:2ff::22) by SJ1PR12MB6099.namprd12.prod.outlook.com
+ (2603:10b6:a03:45e::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Thu, 17 Dec
+ 2026 11:28:12 +0000
+Received: from CHAPR12MB999248.namprd12.prod.outlook.com
+ ([fe80::4972:8062:d74e:b205]) by CHAPR12MB999248.namprd12.prod.outlook.com
+ ([fe80::4972:8062:d74e:b205%5]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 11:28:12 +0000
+Message-ID: <b9fdc5b4-1c7a-4ef4-9cfa-e14a12fcd05d@nvidia.com>
+Date: Thu, 17 Dec 2026 12:28:07 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net RESEND 2/3] net/mlx5e: IPoIB, compare real rx queues
+ when creating a PKEY child
+To: netdev-bot+sashiko@kernel.org, eaujames@ddn.com
+Cc: tariqt@nvidia.com, saeedm@nvidia.com, leon@kernel.org, mbloch@nvidia.com,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org, feliu@nvidia.com,
+ davem@davemloft.net, guillaume.courrier@cea.fr,
+ jean-francois.lassignardie@bull.com, kuba@kernel.org
+References: <50727c88c992dd1879d2e421b6084977915d44eb.1797345886.git.eaujames@ddn.com>
+ <179743595677.3136.5567375763989414108@kernel.org>
+Content-Language: en-US
+From: Dragos Tatulea <dtatulea@nvidia.com>
+In-Reply-To: <179743595677.3136.5567375763989414108@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: AM6P191CA0084.EURP191.PROD.OUTLOOK.COM
+ (2603:10a6:209:8a::16) To CHAPR12MB999248.namprd12.prod.outlook.com
+ (2603:10b6:610:2ff::22)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,314 +101,226 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHAPR12MB999248:EE_|SJ1PR12MB6099:EE_
+X-MS-Office365-Filtering-Correlation-Id: 789b1bd2-cda6-4805-deb0-08df5c30d578
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|22082099003|18002099003|261009223027099003|10067099003|261026140227099003|261028144727099003|261021121427099003|261021135927099003|261102123227099003|261026121527099003|261022105027099003|261022075727099003|6133799003|11063799006|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	+fp2aZWDVbUGFa1mhOZBX8/FkD1a+PFZz8zWqExXTCaWl7z81dGF/cuUs302nqWoipAEwA/otXDuA8XZpu4g4RH6P5cdZMUTlmevP0RJE2kVUfMS7wC5Wrhf1yZAYyWW3ovm8THvtG0jotUGNguFnI962+GEqvsEEwwugkbn3wHKVd3Wr0BPQRkRkrkYTzRpqKPghX8oKZUGxFSRC9+uCvESy3razVxVmSNtXYp6fS7DEeNL90jyJrcXruvI7rzz3HEfOjQ1qDXcuwR6lVI5Hz0KyTyKWaLkvPCRT/IH6ARM5h2lv5Ir/kNU9p3YKoocbZAOnDAEegkx3UVR0xhGkoDfdZcCFZSNfsC2hJFOklEgREcpy7nSfOwn/12duyWSmF1YFWcYPS/0RSQdM45/LNrR/+kx5yuCPyRz68z+k9P8HYTjeCxg5ni7g1oLtky26BBGpEzwcw4bFckTO4rVguPHTmMlhfKufauSIOhNpTEJhoNKTkOlTqoAS5sQmmQEkD72TzUX5DeaOhbPbOPRKdi3rTBFQY8pRYgBoIQ0PrjXZgvYV+jwuLl3vA9vcDAG2IZewH9HRDmZJcZwDpXy99WFfh50fNqPyAR5UIhIsSe3uyD6ZlIiGxJZ2247ICDAXzjphNtCRVsqwcHBGz4+e1xTPaF7BxOXhTr08IH7xMY=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHAPR12MB999248.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(22082099003)(18002099003)(261009223027099003)(10067099003)(261026140227099003)(261028144727099003)(261021121427099003)(261021135927099003)(261102123227099003)(261026121527099003)(261022105027099003)(261022075727099003)(6133799003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?enlVMlVaUVNqQXNLS2haaDhnaDRuR3U0ZzRTWWh2TldwMW9wbGYyUFdXS0F4?=
+ =?utf-8?B?K3o2c09oOWNlcnFsWDJlRTVKVlh3bzdiWmZYbWRVOGVRbEJVK3NTWFN4YjU5?=
+ =?utf-8?B?YWl1ckc5MVFqbTI3WUFsZjRrNzdhT0kzTnFERDI3UWNPeXF5TDdxb1R6K1Vp?=
+ =?utf-8?B?OVBlRkZXZzBVb0lCR0tEOFo5UktvbEdXSVplODdvNjBKbXU0WS8wdk5ncE92?=
+ =?utf-8?B?Tis1U29oREVCSUNKZTBNcytrVGo5RkRwN1lqY3NiN2NOZTQrd2pob1haSXA2?=
+ =?utf-8?B?TDY3UEo4VEhweC9Nd2hHS3BMdExsYkc0K052dTcyMktpSFRuMFRpcFFNaUxC?=
+ =?utf-8?B?ZU5tMXhEbE9mdGt0ZjhmYW5lelkyd3NRWlhVN2dQdkk1cUg1SGU0dzZabWNW?=
+ =?utf-8?B?d0NRQ2l6MHZYdXQxQkx2RUJKdzN3UEFLNjdGbDB2aEYxWmNxR1NHYW5NdnJp?=
+ =?utf-8?B?b2lvVzhaZUE2UnBmTitsdHJTSWQzL01JNm9ZS3BEdC9ycEZJVWVVRTZlZGdV?=
+ =?utf-8?B?ZS95RzBUOWJvayt1ZVRwZHZkdmZnYWZoKzd2NXc1YU82ejh2R1B4MzJJa1FT?=
+ =?utf-8?B?TTFYYmUyWXYvOTIwdkZwVGlhMnBkN29lQVVIV2diMXd2Q2tWbkdKS0FvNnRh?=
+ =?utf-8?B?WUE0WlFNYklIaFJwMmlkbUpJMm9xY0RoSUJtWkR1TXpRK0xJdFlBM3owVnNW?=
+ =?utf-8?B?ZkNkamNQRm40dldtQjRxcmVKVndwNlA0czZBUlcxVkJMV3hUTDYvdnNLbHMx?=
+ =?utf-8?B?b2Jxdk5wdXhWL0lEcjVGaWxpVi91NUo3aERIaFFaTEp2U00vS3IzdzFHcnJY?=
+ =?utf-8?B?Sk9zcXN2SGw2TklSM2M3N0U5N1RZN0hRRndKWHVVNnVFRDFaRkhDMlVTYnJL?=
+ =?utf-8?B?R28zM1BMWnArQjQ2Q1ZraGlZQjNkZmYvODVTOUVZWS9pQmJFaVlFQXNwR2lP?=
+ =?utf-8?B?WG04citkRWEwbndlWUFGUzZqN1RNdTk5N2lYSGgzd3VqcVRMQ1JqTHBoZHBp?=
+ =?utf-8?B?bEQwaEF3SzUzUmN0bUVLMXFzdE84dnBxTDNBMGdZZTBCQ2hQbjhaTHdidEVz?=
+ =?utf-8?B?SlB3MUE1VEF5MWpuNm0yUHRGQmRmdDlmMUw3MGlkQ3JUSzVXMkY5OUVhd3JL?=
+ =?utf-8?B?akEvcFp2aGczQ05qbkREVFVSSVpsOWpLNTlLbDU5WGMvK2ZVaWNCZk5Ec29Z?=
+ =?utf-8?B?VW1KbzZIVWcxVG1rZmlxdzZNUXBGN2lLUVdoOGdBVXBnTXg0dnlhcmYyRHdm?=
+ =?utf-8?B?ZVFFU1lBTlZtSTZWSnFwMldXMFlsRGtHMXRTRVl0cWZsK3pJYzIyQUEvRUth?=
+ =?utf-8?B?cjdEaWp5VnluM1NxR0ZtdDc4bGc0VEprd0crRWluYy9mMXZYUVJXKzZlUnNE?=
+ =?utf-8?B?QzVIL1V1T2l4MHd4b1VmSlVob2ZPd3dXbnFpNElsZDNDMVllWjlpcXZaajFO?=
+ =?utf-8?B?UHNVVCtjRmdpMjY4dmFTNTZhQkRIK1E1dVJKV1YrclU1WFNYd2s0UUJtNHRD?=
+ =?utf-8?B?T3dPbVVHVExKNU9PY2N0eGgxa0g5L0U2L2NWM0grSTBBSkJnNHZLR0R6VXE0?=
+ =?utf-8?B?NFMxL3hOR1dVbmNOa0FmTlFQUThRa0lmMkdXQWVWUUdDd1FGcGNBWmhZZlRw?=
+ =?utf-8?B?KzUrZGlQYk1FbVFDNkhaZ3R6bnorVDhqa3NhMmJ1bnRlcFFnY0d2SlFoVmVl?=
+ =?utf-8?B?Z29OTkdPemhkcDFkVnp0WFFGZ2hqMXpDdHZLMlpPYktnanJWWU1QZU45OXdn?=
+ =?utf-8?B?SXBvaStnZERpc0xwYW5HbmxYWDR3RXF2bC9BWW9QYjZSOHRuUk1Dc3RFRjla?=
+ =?utf-8?B?aFdiS0xjRlVYV2QyaHM5UEJHa0dhTnRucFB1NlhURmpqL3JnaGd2V2tZSERl?=
+ =?utf-8?B?eDZrZyszSXNlUDNUYXFTSFVFY1dMQ1E0V2tzSm5RbldHay9qR0o5c05ZeWtJ?=
+ =?utf-8?B?bkxSeTN3WnJkK05hTUM1M0ZpS01jNFZrbW10VHlKWWNlRlE5MjRrWWFnaDBO?=
+ =?utf-8?B?bXkvdXE2NmMwVG8xSXJtdEFHYXFvL3VVOEw2TWN1ekVOMmFwOHVHRElwazQw?=
+ =?utf-8?B?VXVOSTREdVJsVnVNc2RHV2lLSVRIT3VqdysxMmNjY08vMUZKcFg0eGJTSG5B?=
+ =?utf-8?B?Q09mamxjMHg4Z3lNLzZKdExJUzhIS2NyVFI3bFNNU2VuMktFeUVtczdHZkRF?=
+ =?utf-8?B?SC9GTUhLeGNrSXdVZnROM0FOSUJTSHFDVk9TTWExZzRGcHluaDUzSTdSZjRu?=
+ =?utf-8?B?czRMZmJJV2c4UC9VN0I2WW94RG9SMmErUmV1U3ZlOHRFMzRKR3ZkMGpTcFJX?=
+ =?utf-8?B?MlJFbXdqMDc5eVNXSjhET3lmTWNUOG55RHpuVzhGNVo2c2NEcndtUT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 789b1bd2-cda6-4805-deb0-08df5c30d578
+X-MS-Exchange-CrossTenant-AuthSource: CHAPR12MB999248.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 11:28:12.1409
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: JTOl5t1/55KG/yZPJdXoBjB9P81xN0CIfejF/khri7BuNGrVg35E/g5ayFybnfBnUqCLLViC2HbMAA+p8l+jnw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6099
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On 16.12.26 16:45, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 1 · Medium: 0 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [High] net/mlx5e: default netlink IPoIB PKEY child creation fails with
+>   -EINVAL
+> - [Low] The code change in mlx5i_pkey_dev_init() (ipoib_vlan.c) is
+>   correct: it now compares dev->real_num_rx_queues with…
+> 
+> --
+> 
+> net/mlx5e: IPoIB, compare real rx queues when creating a PKEY child
+> 
+> This commit changes the check in mlx5i_pkey_dev_init(). The child's
+> real_num_rx_queues is now compared against the parent's real_num_rx_queues,
+> in place of the child's num_rx_queues. The goal is to reject PKEY children
+> that open fewer channels than the parent has rx queues.
+> 
+>> mlx5i_pkey_dev_init() checks this against the child's num_rx_queues,
+>> which is only the number of queues allocated for the netdev. The
+>> channels the child opens are capped by max_nch, and mlx5e_calc_max_nch()
+>> also bounds max_nch by the TX queue count, so the child can open fewer
+>> channels than num_rx_queues. The check then passes, and the parent's
+>> rq->ix overflows the child's channel_stats[].
+> 
+> [Severity: Low]
+> 
+> The code change looks right. Does the commit message describe the trigger
+> and the failure accurately, though?
+> 
+> The TX queue bound in mlx5e_calc_max_nch() gives the same result for the
+> parent and the child. Both netdevs get their queue geometry from
+> mlx5_rdma_rn_get_params(). Both profiles use max_tc = MLX5I_MAX_NUM_TC, and
+> neither one sets max_nch_limit. So both end up with the same max_nch:
+> 
+> drivers/net/ethernet/mellanox/mlx5/core/en_main.c:mlx5e_calc_max_nch() {
+>     ...
+> 	tmp = netdev->num_tx_queues;
+> 	if (mlx5_qos_is_supported(mdev))
+> 		tmp -= mlx5e_qos_max_leaf_nodes(mdev);
+> 	if (MLX5_CAP_GEN(mdev, ts_cqe_to_dest_cqn))
+> 		tmp -= profile->max_tc;
+> 	tmp = tmp / profile->max_tc;
+> 	max_nch = min_t(unsigned int, max_nch, tmp);
+>     ...
+> }
+> 
+> The mismatch seems to come from the default set in
+> mlx5e_build_nic_params() instead:
+> 
+> 	params->num_channels = min_t(unsigned int, MLX5E_MAX_NUM_CHANNELS / 2,
+> 				     priv->max_nch);
+> 
+> By default the child opens at most 128 channels. The parent can be raised
+> past that with ethtool -L, through mlx5i_set_channels(), up to max_nch. The
+> mismatch only shows up when max_nch is larger than 128.
+> 
+> About "overflows the child's channel_stats[]": mlx5e_priv_init() sizes the
+> pointer array by max_nch. That value is the same for parent and child, so
+> the parent's rq->ix stays within the array:
+> 
+> 	priv->channel_stats =
+> 		kcalloc_node(nch, sizeof(*priv->channel_stats), GFP_KERNEL, node);
+> 
+> The entries themselves are allocated lazily by mlx5e_channel_stats_alloc(),
+> and only for the channels the child actually opens. Wouldn't the failure
+> then be a NULL pointer dereference in mlx5i_complete_rx_cqe(), rather than
+> an out-of-bounds access?
+> 
+> 	stats = &priv->channel_stats[rq->ix]->rq;
+> 
+> The message also doesn't mention that the old check could never fire. The
+> child's num_rx_queues is mlx5e_get_max_num_channels(mdev), and that is
+> never below the parent's real_num_rx_queues. The check added by
+> 31c70bfe58ef was effectively dead code.
+> 
+> A later patch in this series, "net/mlx5e: IPoIB, open PKEY child with
+> max_nch channels", does describe the case of more than 128 channels. This
+> patch carries its own Fixes: tag, though, and may be backported on its own.
+> 
+> Could the message describe the ethtool -L trigger and the NULL dereference,
+> instead of the TX queue limit and an array overflow?
+> 
+> [ ... ]
+> 
+>> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
+>> --- a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
+>> +++ b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
+>> @@ -172,10 +172,10 @@ static int mlx5i_pkey_dev_init(struct net_device *dev)
+>>  		return -EINVAL;
+>>  	}
+>>  
+>> -	if (dev->num_rx_queues < parent_dev->real_num_rx_queues) {
+>> +	if (dev->real_num_rx_queues < parent_dev->real_num_rx_queues) {
+>>  		mlx5_core_warn(priv->mdev,
+>>  			       "failed to create child device with rx queues [%d] less than parent's [%d]\n",
+>> -			       dev->num_rx_queues,
+>> +			       dev->real_num_rx_queues,
+>>  			       parent_dev->real_num_rx_queues);
+>>  		mlx5i_parent_put(dev);
+>>  		return -EINVAL;
+> 
+> [Severity: High]
+> Does this break the default netlink path for creating a PKEY child?
+> 
+> Take a plain "ip link add link ib0 name ib0.8001 type ipoib pkey
+> 0x8001". rtnl_create_link() sizes the new netdev through
+> ipoib_link_ops. Both get_num_tx_queues and get_num_rx_queues point at
+> ipoib_get_max_num_queues():
+> 
+> 	return min_t(unsigned int, num_possible_cpus(), 128);
+> 
+> The child therefore gets N rx queues and only N tx queues. The parent
+> is allocated through mlx5_rdma_rn_get_params() and gets
+> nch * MLX5_MAX_NUM_TC tx queues.
+> 
+> mlx5e_priv_init() then runs mlx5e_calc_max_nch() for the child. That
+> function takes the tx bound from netdev->num_tx_queues. It subtracts
+> mlx5e_qos_max_leaf_nodes() when mlx5_qos_is_supported() is true, and
+> it subtracts profile->max_tc when ts_cqe_to_dest_cqn is set.
+> 
+> Unlike mlx5e_get_max_num_txqs(), it does not check
+> mlx5e_profile_feature_cap() for QOS_HTB or PTP_TX. mlx5i_pkey_nic_profile
+> sets neither feature, so the deductions apply anyway. The parent has
+> enough spare tx queues to absorb them. The child has none.
+> 
+> On an HCA with ts_cqe_to_dest_cqn, the child's max_nch drops to N - 1,
+> or lower when QoS is supported and the leaf count is below N.
+> mlx5e_attach_netdev() then sets the child's real_num_rx_queues to
+> N - 1.
+> 
+> With all CPUs online and enough MSI-X vectors, the parent's
+> real_num_rx_queues is N. The old check compared the child's
+> num_rx_queues, which is N, so it passed. The new check compares N - 1
+> against N and returns -EINVAL.
+> 
+> The default ip link add then fails on such hardware. So does an
+> explicit request with equal numrxqueues and numtxqueues. Patch 3/3
+> sets num_channels to priv->max_nch, which is still N - 1, so the
+> series does not recover from this.
+> 
+> Should mlx5e_calc_max_nch() gate those deductions on the profile
+> feature caps, as mlx5e_get_max_num_txqs() does, before this check is
+> tightened? Or should the IPoIB netlink path give the child more tx
+> queues?
+> 
+This can't happen because on a IB port the firmware reports neither
+ts_cqe_to_dest_cqn nor.
 
-Critical: 0 · High: 0 (3) · Medium: 2 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The new 'suspended' guard in virtnet_xdp_set()
-  (drivers/net/virtio_net.c, around lines 6153-6166) tests…
-- [Medium] virtnet_freeze() takes its snapshot of the XDP program under
-  one rtnl critical section (`vi->frozen_xdp_prog =…
-
-Pre-existing issues:
-- [High] This problem was not introduced by this patch, but it is the
-  AF_XDP-pool counterpart of the bug the patch fixes.
-- [High] This problem was not introduced by this patch, but
-  remove_vq_common() (drivers/net/virtio_net.c ~7294-7315) tears down…
-- [High] This problem was not introduced by this patch, but after
-  remove_vq_common() completes (during freeze, or permanently after a…
-
---
-
-virtio_net: keep the XDP program across suspend
-
-This patch keeps a reference to the attached XDP program across
-virtnet_freeze() and virtnet_restore(). It reinstalls the program on all
-receive queues before the device is reopened. While suspended, a detach
-drops the kept program and an attach is refused, and the restore error
-paths release the program.
-
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index 2e854fd7f8b74..769b2a3c3c81f 100644
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-
-[ ... ]
-
-> @@ -5844,12 +5875,13 @@ static int virtnet_restore_up(struct virtio_device *vdev)
->  
->  	virtnet_send_mac_address(vi, vi->dev->dev_addr);
->  	virtnet_restore_vlans(vi);
-> +	virtnet_restore_xdp(vi);
-
-[Severity: High]
-This isn't a bug introduced by this patch. Since this now reinstalls the
-XDP program, though, what happens to an AF_XDP zero-copy pool bound to
-one of these queues?
-
-init_vqs()->virtnet_alloc_queues() reallocates vi->rq and vi->sq zeroed.
-That loses rq->xsk_pool, sq->xsk_pool, rq->xsk_buffs and the
-xsk_rxq_info registration.
-
-The pool's rxq pointer, set by
-xsk_pool_set_rxq_info(pool, &rq->xsk_rxq_info), still points into the
-old, freed vi->rq. Nothing on the restore path binds the pool again, but
-the core and the AF_XDP socket still treat it as bound.
-
-After resume, virtnet_poll_tx() no longer calls virtnet_xsk_xmit()
-because sq->xsk_pool is NULL. try_fill_recv() fills from the page pool,
-so AF_XDP traffic stops without any error.
-
-When the socket is later closed:
-
-xp_release_deferred()
-  xp_clear_dev()
-    xp_disable_drv_zc()
-      virtnet_xdp(XDP_SETUP_XSK_POOL, pool = NULL)
-        virtnet_xsk_pool_disable()
-          pool = rq->xsk_pool;      /* now NULL */
-          ...
-          xsk_pool_dma_unmap(pool, 0);
-            xp_dma_unmap()          /* reads pool->dma_pages */
-
-Can this oops in xp_dma_unmap()? Before that there is also a WARN in
-xdp_rxq_info_unreg_mem_model(). The real pool's DMA mapping and the old
-rq->xsk_buffs also look like they are leaked.
-
-In AF_XDP setups the program restored here usually redirects into an
-XSKMAP. Should the pool binding also be restored or invalidated? The
-commit message doesn't mention it.
-
->  
->  	if (netif_running(vi->dev))
->  		err = virtnet_open(vi->dev);
->  	rtnl_unlock();
->  	if (err)
-> -		goto err_destroy_pools;
-> +		goto err_free_bufs;
->  
->  	netif_tx_lock_bh(vi->dev);
->  	netif_device_attach(vi->dev);
-> @@ -5858,7 +5890,10 @@ static int virtnet_restore_up(struct virtio_device *vdev)
->  	enable_rx_mode_work(vi);
->  	return 0;
->  
-> -err_destroy_pools:
-> +err_free_bufs:
-> +	/* Drop the XDP program first, so ndo_xdp_xmit() stops using the queues */
-> +	free_receive_bufs(vi);
-> +	synchronize_net();
-
-[Severity: High]
-This is a pre-existing issue. Does dropping the program here still stop
-ndo_xdp_xmit() from using the queues once virtnet_del_vqs() has run?
-
-virtnet_free_queues() frees the arrays and leaves the pointers
-dangling:
-
-virtnet_free_queues() {
-	...
-	synchronize_net();
-
-	kfree(vi->rq);
-	kfree(vi->sq);
-	kfree(vi->ctrl);
-}
-
-Neither freeze nor these restore error paths call
-xdp_features_clear_redirect_target(). IFF_UP also stays set, because
-virtnet_freeze_down() calls virtnet_close() directly instead of
-dev_close().
-
-__xdp_enqueue() in kernel/bpf/devmap.c only checks
-NETDEV_XDP_ACT_NDO_XMIT and xdp_ok_fwd_dev(). So a devmap XDP_REDIRECT
-from another device still reaches:
-
-virtnet_xdp_xmit() {
-	struct receive_queue *rq = vi->rq;
-	...
-	xdp_prog = rcu_access_pointer(rq->xdp_prog);
-	if (!xdp_prog)
-		return -ENXIO;
-	...
-}
-
-Can this read freed memory through vi->rq? If the memory has been reused
-and is non-NULL at that offset, the code goes on to use freed send queue
-structures through virtnet_xdp_get_sq(), the txq lock,
-virtnet_free_old_xmit() and virtqueue_add_outbuf().
-
-This can happen during suspend, when a device that redirects into this
-one is frozen after it (dpm_suspend walks in reverse registration
-order). After any failed restore, the condition is permanent.
-
->  	virtio_reset_device(vdev);
->  	free_unused_bufs(vi);
->  	virtnet_destroy_page_pools(vi);
-
-[ ... ]
-
-> @@ -6111,6 +6150,21 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
->  	u16 xdp_qp = 0, curr_qp;
->  	int i, err;
->  
-> +	/* Suspended: the queues are gone, only forget the program */
-> +	if (vi->frozen_xdp_prog) {
-> +		if (prog) {
-> +			NL_SET_ERR_MSG_MOD(extack, "Device is suspended");
-> +			return -EBUSY;
-> +		}
-> +		virtnet_put_frozen_xdp(vi);
-
-[Severity: Medium]
-The comment says the queues are gone, and the commit message says attach
-is refused while suspended. The guard, however, tests
-vi->frozen_xdp_prog, not whether the queues exist. Are there states
-where the queues are freed but frozen_xdp_prog is NULL?
-
-There seem to be several:
-
-- virtnet_freeze() always calls remove_vq_common(), but only sets
-  frozen_xdp_prog when rq[0].xdp_prog was non-NULL.
-
-- This detach branch calls virtnet_put_frozen_xdp() while the device is
-  still frozen, which turns the guard off for any later call.
-
-- After a failed restore, err_put_xdp drops the program, and
-  err_free_bufs runs after virtnet_restore_xdp() has already consumed
-  it. The virtnet_cpu_notif_add() failure path in virtnet_restore() also
-  calls virtnet_freeze_down() and remove_vq_common() again.
-
-In each failed-restore case, vi->xdp_enabled, vi->xdp_queue_pairs, the
-redirect target xdp_features and dev->xdp_state[].prog all stay set.
-
-In those states, an XDP attach or detach takes the normal path. That
-includes dev_xdp_uninstall() from unregister_netdevice_many_notify() in
-virtnet_remove(). The normal path starts with:
-
-	old_prog = rtnl_dereference(vi->rq[0].xdp_prog);
-
-That line reads the freed vi->rq. It is followed by
-virtnet_rx_pause_all(), virtnet_set_queues() over the freed vi->ctrl and
-cvq, and rcu_assign_pointer(vi->rq[i].xdp_prog, ...).
-
-dev_xdp_install() and dev_xdp_attach() in net/core/dev.c don't check
-netif_device_present(), so nothing earlier blocks these calls.
-XDP_SETUP_XSK_POOL in virtnet_xdp() goes to virtnet_xsk_pool_setup()
-with no suspended check at all.
-
-The failed-restore use-after-free also existed before this patch, which
-had no guard at all. The new guard doesn't cover it, though. The
-frozen-window cases need userspace running during device freeze, which
-only seems possible with CONFIG_SUSPEND_FREEZER=n on powerpc.
-
-Would a separate "queues torn down" state work better? It would be set
-at freeze, cleared only after a successful restore, and checked for
-every ndo_bpf command. That would match what the comment and the commit
-message describe.
-
-> +		vi->curr_queue_pairs -= vi->xdp_queue_pairs;
-> +		vi->xdp_queue_pairs = 0;
-> +		netif_set_real_num_rx_queues(dev, vi->curr_queue_pairs);
-> +		xdp_features_clear_redirect_target(dev);
-> +		vi->xdp_enabled = false;
-> +		return 0;
-> +	}
-
-[ ... ]
-
-> @@ -7287,6 +7342,14 @@ static __maybe_unused int virtnet_freeze(struct virtio_device *vdev)
->  
->  	virtnet_cpu_notif_remove(vi);
->  	virtnet_freeze_down(vdev);
-> +
-> +	/* remove_vq_common() drops the XDP program, keep it for restore */
-> +	rtnl_lock();
-> +	vi->frozen_xdp_prog = rtnl_dereference(vi->rq[0].xdp_prog);
-> +	if (vi->frozen_xdp_prog)
-> +		bpf_prog_inc(vi->frozen_xdp_prog);
-> +	rtnl_unlock();
-
-[Severity: Medium]
-The snapshot is taken in one rtnl section, but the program is removed
-later in a separate one:
-
-remove_vq_common()
-  virtio_reset_device()          /* no rtnl */
-  free_unused_bufs()             /* no rtnl */
-  free_receive_bufs()
-    rtnl_lock()
-    _free_receive_bufs()
-      RCU_INIT_POINTER(vi->rq[i].xdp_prog, NULL);
-      bpf_prog_put(old_prog);
-
-Suppose an XDP_SETUP_PROG arrives between the rtnl_unlock() here and the
-rtnl_lock() in free_receive_bufs(), while frozen_xdp_prog is NULL. It
-skips the new suspended guard and runs the normal virtnet_xdp_set() path
-against a device that is being reset.
-
-That path installs the new program on every rq, sets xdp_enabled and
-updates xdp_queue_pairs. _free_receive_bufs() then drops the program
-without it ever being kept.
-
-Wouldn't that leave the program gone after resume, with xdp_enabled and
-xdp_queue_pairs still set? That is the symptom this commit sets out to
-fix. Could the snapshot and the removal be done in the same rtnl
-section?
-
-This needs userspace to run during device freeze, which only seems
-possible with CONFIG_SUSPEND_FREEZER=n. That option can only be chosen
-on powerpc, via ARCH_WANTS_FREEZER_CONTROL.
-
-> +
->  	remove_vq_common(vi);
-
-[Severity: High]
-This isn't a bug introduced by this patch. remove_vq_common() tears down
-the virtqueues while rq[].xdp_prog is still published, and that pointer
-is the only thing gating virtnet_xdp_xmit().
-
-netif_device_detach() doesn't block devmap redirects, and IFF_UP stays
-set. So frames redirected from another device can still enter
-virtnet_xdp_xmit() during freeze.
-
-Inside remove_vq_common():
-
-remove_vq_common()
-  virtio_reset_device()
-  free_unused_bufs()
-    virtqueue_detach_unused_buf()     /* sq vqs, no txq lock */
-  free_receive_bufs()
-    RCU_INIT_POINTER(rq->xdp_prog, NULL)  /* no grace period after */
-  virtnet_destroy_page_pools()
-  virtnet_del_vqs()
-    del_vqs()                         /* vrings freed */
-    virtnet_free_queues()
-      synchronize_net()               /* first grace period */
-
-A concurrent virtnet_xdp_xmit() can hold the txq lock while it runs
-virtqueue_add_outbuf() or virtqueue_kick_prepare(). Can that race with
-the unlocked virtqueue_detach_unused_buf() on the same vring? Can it
-also use the vq after del_vqs() has freed it?
-
-The err_free_bufs path added by this patch clears the program and calls
-synchronize_net() before the reset, as its comment describes. Should
-remove_vq_common() use the same ordering?
-
-This patch also adds a caller that runs with XDP live. Restore now
-reinstalls the program, so the virtnet_cpu_notif_add() failure path in
-virtnet_restore() calls remove_vq_common() with XDP installed.
-
->  
->  	return 0;
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214082314.15115-1-yanhaishuang%40cmss.chinamobile.com
+Thanks,
+Dragos
