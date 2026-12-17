@@ -1,98 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797512523;
-	b=dXwtY9hTZdVd8+PDOhSM48NOu9UfWa8Wnvd0djJSpD+l+QZEMon/7PZB1qJ1ewi6QKf0
-	 JHCE8T+0gLN7bcdVmN8KCmiXZY+t8GMj170bP74WwnLv9ZGkCBl9BzKOgB8J2hJ1OQLjA
-	 dcHmpPxTyibZlLQ70z9R0icucRR77KDwBlRLhwNqR4uqzU6LPFIZRjG0ZMbmdqM744k3E
-	 VDDdbAuJ5zyE1AlUJbiK7txSh4WDInZJrZvJoF0S6gm/omk02Zz2MKNHI5j75F6jVTwgb
-	 tvG5mzsfwB7O4+zRqv77em7yCnLhgTMgGCLJPwzHoXH/J4geIExjX1ofgZs+fJoh6GA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512523;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=nk9fNezPaeUUduMopzhLEoiZ/KUU9Et2pbcPZEI8Ht8=;
-	b=wjC6z/h4PgoLSMveRNqEVGMzmHVEYyti8wXKp4iQ0WSWecXMz6xRo+zEPz196rE86o/I
-	 DKn6HAqNWJrGSq4VjPmfoHWAsIYAXmwnBQ/jCVPxfEnkwTydjdj+MqVl9LiUP+THGPIC7
-	 DLLdg2OeTQ3UE8LViRIzvuQzm77GZZ+z1hkLZA+OjcbgPSAbC/bHO6oguqJVGEO6uS9lg
-	 Zgbu18QO4NmjpQGClqeo0Y8YOslltxNw1bhXqfDtUsnmfrHpMNSdVPJwrx2eS5Kzp+1Ja
-	 ohYizs0GQXNOcfyGcqIoRVFknKl+V50raXnxl4DcjBJDa1k1FGr5hqWScKsNTz9ztmg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=uejCs90+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797512533;
+	b=T01AcNGah5LK8SJns76INhCLkSz4k+YiAYHUQwQXz2tjejrD5WrpAKp1MRFaLOwB0zKU
+	 gQM30MgKlyCkfsfJF8SpXeJtkzWlXAqnbLi80VKLtfvP0fBzkT43Lcwiguh7Tz8cJEW5T
+	 dVjz3B0apbx0ZExUDhYbJ9u4lShtiaFFZd1R5/uJwelCfOumL0abhKjoF9iNMAnFBR3Sc
+	 /5u9Y91GHxo4Y+cA2E/6iLfChXRp/3zB7yBik0kftkadBoCFcjoQAdtXOu5hBk73IkToM
+	 N0vX7EEZEkhzQP896dx2d5NI2Tn/0DcaQGzBmt/25hMqSGqGY7o3fDqVOr9jLCUcrnw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512533;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=KRSwn1Q1PV72bx+dLMGl7YAEEb19ECUrGLwu6Xj18iE=;
+	b=o0NM7NaoUrd9+1WM60v6DbXD/Ud1evd4F0PWTOuBl/45f8jY1Xt0CSFeXyWVmR1PKHr9
+	 fLFMt/NahhpPLKhqh/ikUXbV80FiQ+Nh9MF0MD65U1vqQI1g9kJH70/kNP/DpK+C8talE
+	 tlWKPwxBg+pEf19eApkkAFp575ow19byQG9j1kBOrH0SfCF55QZdvsDOBR4sncwag/1AF
+	 0DQid8RL36GZXr54V+twmI7eDqAuuKlpqDayDDPtXCt/X2ObxwqCECBuMljxQfy9X0WHh
+	 zIMJCt8YkoDXpCjC1A6koc34Smp79KXcdMKAYX3XVJA/xF+OfjmZ/E8+KPZRHSDS7kg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JW/d4AsY";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35621606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 13:02:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35621606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62A79606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 13:02:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=uejCs90+
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8f0bb67c65eso584845b3a.3
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 05:02:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797512522; cv=none;
-        d=google.com; s=arc-20260327;
-        b=THvv+pyF6GsfRGlvfQ/Dsbrk6gYCV9kXl4Q7aqQmkTv0ghLX1s9mX68pZLVz0Ql/Un
-         06AOrYvAWVN2wOMfSUZc+DMuR2JjxrK36Nvls5OGo6Ew81pgqxUCWxiWN/Z4prhdYy5E
-         jOMAKauAtPo7sS7W2rd9YBz4Ayrw9w3UsZsuL9ljcGMU6tcfExzZXI1xO239DiF947DV
-         aRYHMNVIPLKqMqE/8vml3xLiMeo6YjexnBwm7Rl6QhRqx2+STa9R4/shiq2AepBNbayn
-         dJ3pPgtR1EoYhPo7c6wwA/MIx3ioBKVDnEIqppxoQLaBnkd5jNUCmHNOagO6ZCt8CamD
-         ejrg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=nk9fNezPaeUUduMopzhLEoiZ/KUU9Et2pbcPZEI8Ht8=;
-        fh=LdY33fGiy0FjHxoAC2xN/HyF3JFfXL2mxknct2IJtG4=;
-        b=dsL+VJIOUqjWk85MxxqGYZxmF6pZbV2dqyZw3sOESn0yrzWPmtLuQUrLknW6yuvktY
-         2M/O4202icux4I+h/jALIeY1xHrI4GJCNcO78Y05wzqJLffydc5wD79b2H2T/i9WDzvl
-         gC+/t+wBC6oo6Xwy8G4xcCDHg4NL3TEGLnMmlOqkcIX3qHijUFNueGL3qhpoQxyI1ylE
-         Z7vqwHy0NgXW3hfTq4QWnZu3yP+w6RKvYhPf2WgcJ+dnyOsu/0OBSB7d8zf2Gi0JCbIl
-         bqw00Tzj9M0fkmbPddqjnRun1XoXWoPBPtvUvATSPifJOF30PPEcD29FSE1ES7TxPCQb
-         G9zA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797512522; x=1798117322; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nk9fNezPaeUUduMopzhLEoiZ/KUU9Et2pbcPZEI8Ht8=;
-        b=uejCs90+0t+G55D+Psp/hNY1jfoO0scQOaVwjO/5JerBOt72eYYx1OzWgLi6P5THm7
-         slDJadb4r0wrlIUX4CZZzxfsMZwS/J5LlDwjxkP/ICT3OggYoflXyfSbg7W6Qe4LTmBs
-         2rBdSOxD+bvAC+fnX1lCpU14+hCojn1hpi2R4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797512522; x=1798117322;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=nk9fNezPaeUUduMopzhLEoiZ/KUU9Et2pbcPZEI8Ht8=;
-        b=cNIqbj4DPggYfcD1nwcHoVFOurPHUccUaHbecYv1m//7xayNj/MaDiuJdJ/RCI3Bm5
-         tktfbdnp+duzjaanF5PoWQSS/5QKSp6cQ8JUdInRwdTBwWvTwm4IX1wSrMLkXsf092L1
-         L/7pLbwGhaM+wdUQrCM6K67bqm5cB4YfrVRD3uSJzDtVLZvQ6yXeNXodU4OFHutBt26u
-         G8ag57jbOFuFmHKGuHWVu0tPqVpjp+iUcb7ceozLIINVO5JhqalgsMv+xm0gnEZIFIOg
-         i9u+9u4p6GWfiUCLJIjLDzQBUN8pxxh300DknUyVJT+PgHy1Aoj0RF42sccIxC7jRD8U
-         9FWQ==
-X-Forwarded-Encrypted: i=1; AL+hErG/XSSNPazki5jpqfaBcnk4tc1wz/XGvk8AsWAyDYBtXMhU5K1OmUrFhLIvPWkV27VZSpqtqtA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEw66V3FlWxg54L5QOkMQlphCiHsX0TaqG1ofzbpU5NffYyvzPP
-	s1iT6Y3E14ZhWnT2p0ngfP5DrFR/8aU4uOp+ZS5l/DoiiRjSWqra6WWxndgktSnnbcKhKKsTnW8
-	wVjTSuoKDH3ePsQFg6jfYt+2lFS4gBID2jLTHO3+O
-X-Gm-Gg: AZFdTZfZKf9Q/CBSzZGHpb7POxVdlgvbDMan53Pliamt84AL5oWjY49gcp1WTAcFdqI
-	bIt+yGk0WrvSU+lm7N39fLHMTI/RTDVH24XpmBX4Rm9e6gvay220Aqz8Ew0zxehJFyXYxehcoly
-	wlzbyLAjXo0GuRhz6inxfUIjnsSoIHMheZGRHFLjd4w+F7bzN5ZQOPxh07R9DJ1M+NNPgmDWIWW
-	Y7Fmf2RKn5qUgdDbKxiqifl2s2wTJiURYbxixIJYxuuK7GWXKSWqa0yeFQN0JnlAXwcz30c9RLE
-	63TcBhXsL8B9xfFlLbeUhQtrSH+B8ec7UtpvQ6Nf/+GM0A54b06yC60/lmFRNdkWZKpzgircLNu
-	uV+E5ssRshetgIhZGaJlSTN5x3f/a2QK1+zZ98avv+ghGX1kGUL9LxPNYhdaR721FNrbhl4jDrT
-	pRYhlflb5CgOBL0nv5YH8lLtMgfCsGTuabrrJ7zbJqmddnC8ZWkchU9SJhtUG3TCCpWU91mySoT
-	JLZ5m2oxx6C1Q0sAgfJYcF0wnn8
-X-Received: by 2002:a05:6a00:1746:b0:8e2:80ca:5333 with SMTP id
- d2e1a72fcca58-8f2127a3ccfmr1381398b3a.31.1797512522403; Thu, 17 Dec 2026
- 05:02:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JW/d4AsY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 647961F00936;
+	Thu, 17 Dec 2026 13:02:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797512532;
+	bh=KRSwn1Q1PV72bx+dLMGl7YAEEb19ECUrGLwu6Xj18iE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=JW/d4AsYfe/8ip6aHz4QVRwAmLgc0fJTsXQ9umV49YFBiWW1n/fOxQJMsQADbujEZ
+	 IE6XFmXAHrkp0UsN6G9CT/ncApwfeVVFjQjG/dFF+usqXzw7Hv4z8bvv0inpynpTSV
+	 /bYe8hOTYNXYuI0Fnbthpt03hdvAOolhSSSqzYCKtxMTBHM+4KEUpJvjDnI/LVruQ9
+	 sgJmVpaKxtf/MEDbgHLd7dU02hpxjUMjSWHUf+3nEaqzVQoKKp0ODHmBaFm6yBwB9d
+	 uJvxPPpI/gt4fWYuNMbqKdiZbVajClBev6UP8m8e+ukkmzxGpTPziNE+FPjzh0q51E
+	 Nh3r08fkuFJDA==
+Subject: Re: [PATCH net] tcp: limit tcp_min_snd_mss to 65495
+From: netdev-bot+sashiko@kernel.org
+To: edumazet@kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, kuniyu@google.com, ncardwell@google.com, horms@kernel.org,
+ netdev@vger.kernel.org, manas@hacktron.ai
+Date: Thu, 17 Dec 2026 13:02:11 +0000
+Message-ID: <179751253191.3147.13395703085176492669@kernel.org>
+In-Reply-To: <20261216095929.98273-1-edumazet@kernel.org>
+References: <20261216095929.98273-1-edumazet@kernel.org>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,123 +62,162 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216082959.90885-1-z2ad0nam@gmail.com> <CAM0EoMkso6=+3b_Eg3A9pFuyOaipvfhXMB8FrGvK+tgAYq6ecg@mail.gmail.com>
- <CAM0EoMmQwFL=JgGUYOfYmRm9JtVSuBkajhvhpD_6yUej4H=VLA@mail.gmail.com> <CAJ3pJaXcCf1H66_3LzVCYXNWndERwhKjEZDzY+O+UK6pWGrSzg@mail.gmail.com>
-In-Reply-To: <CAJ3pJaXcCf1H66_3LzVCYXNWndERwhKjEZDzY+O+UK6pWGrSzg@mail.gmail.com>
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-Date: Thu, 17 Dec 2026 08:01:50 -0500
-X-Gm-Features: Aa3M54qltqfyn83QLO1eppA3OHsn2XIpqCrfCDXebEen6A-dyiLzbwimQtzG0D0
-Message-ID: <CAM0EoMk56vKWNOSDHGC9hnmbEwpiBHDRS8u28tWCF7G5uUVeRA@mail.gmail.com>
-Subject: Re: [PATCH net] net/sched: act_ct: restore tc_at_ingress after defragmentation
-To: Sanghyun Park <z2ad0nam@gmail.com>
-Cc: Jiri Pirko <jiri@resnulli.us>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
-	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, Paul Blakey <paulb@mellanox.com>, 
-	Yossi Kuperman <yossiku@mellanox.com>, Ilya Maximets <i.maximets@ovn.org>, 
-	Zero Day Initiative <zdi-disclosures@trendmicro.com>, Aaron Conole <aconole@redhat.com>, 
-	Eelco Chaudron <echaudro@redhat.com>
-Content-Type: multipart/mixed; boundary="00000000000060d2780662d3ffd9"
 
---00000000000060d2780662d3ffd9
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Hi Sanghyun,
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
-On Thu, Dec 17, 2026 at 6:32=E2=80=AFAM Sanghyun Park <z2ad0nam@gmail.com> =
-wrote:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The new cap still lets TCP build IPv4 segments that are too long
+  for tot_len when the socket has IP options.
+- [Low] The patch lowers the shared upper bound tcp_min_snd_mss_max from
+  65535 to 65495.
+
+--
+
+tcp: limit tcp_min_snd_mss to 65495
+
+This commit lowers the upper bound of tcp_min_snd_mss from 65535 to
+IP_MAX_MTU - sizeof(struct iphdr) - sizeof(struct tcphdr) = 65495. The
+goal is to stop the MSS floor from producing gso_size == GSO_BY_FRAGS,
+which led to a NULL dereference in skb_segment(). tcp_mtu_probe_floor
+shares the same bound, and the new range is documented for
+tcp_min_snd_mss.
+
+> diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
+> index 0c48c29fbeeb7..8bd1ee7fa3e50 100644
+> --- a/Documentation/networking/ip-sysctl.rst
+> +++ b/Documentation/networking/ip-sysctl.rst
+> @@ -425,6 +425,8 @@ tcp_min_snd_mss - INTEGER
+>  	If this ADVMSS option is smaller than tcp_min_snd_mss,
+>  	it is silently capped to tcp_min_snd_mss.
 >
-> On Wed, Dec 16, 2026 at 4:33 AM Jamal Hadi Salim <jhs@mojatatu.com> wrote=
-:
-> > This issue was reported earlier by zdi-disclosures@trendmicro.com -
-> > can you work with them to get a proper fix.
+> +	Possible values: 48 - 65495
+> +
+
+[Severity: Low]
+
+This isn't a bug, but should tcp_mtu_probe_floor get the same "Possible
+values" line?
+
+Its ctl_table entry in ipv4_net_table uses the same bounds:
+
+	.extra1		= &tcp_min_snd_mss_min,
+	.extra2		= &tcp_min_snd_mss_max,
+
+Writes of 65496 to 65535 to net.ipv4.tcp_mtu_probe_floor now return
+-EINVAL. The commit message says so too. Its entry in ip-sysctl.rst still
+lists only the description and "Default : 48".
+
+>  	Default : 48 (at least 8 bytes of payload per segment)
 >
-> Hi Jamal,
->
-> Thanks, I wasn't aware of the earlier report. I'll leave the fix to that =
-thread. If my reproducer would help, I'm happy to send it privately.
->
+>  tcp_congestion_control - STRING
+> diff --git a/net/ipv4/sysctl_net_ipv4.c b/net/ipv4/sysctl_net_ipv4.c
+> index bf193e7ec5168..d3123d93bea19 100644
+> --- a/net/ipv4/sysctl_net_ipv4.c
+> +++ b/net/ipv4/sysctl_net_ipv4.c
+> @@ -28,7 +28,9 @@ static int tcp_adv_win_scale_max = 31;
+>  static int tcp_app_win_max = 31;
+>  static int tcp_tso_rtt_log_max = 31;
+>  static int tcp_min_snd_mss_min = TCP_MIN_SND_MSS;
+> -static int tcp_min_snd_mss_max = 65535;
+> +/* Largest MSS fitting in an IPv4 packet, and below GSO_BY_FRAGS. */
+> +static int tcp_min_snd_mss_max = IP_MAX_MTU - sizeof(struct iphdr) -
+> +				 sizeof(struct tcphdr);
 
-zdi is an exception - even in this AI age they still love to post
-under some smoke screen to the security mailing list. IOW, you couldnt
-have seen it.
-I am attaching two patches that I have tested; they appear ok. Feel
-free to conduct proper testing and fix them if needed and send the
-patches (I dont need credit).
-The OVS one is based on Ilya's analysis.
- Be prepared to resend multiple times because sashiko will find issues
-- if you are unable to deal with that let me know and i can take it.
+[Severity: High]
 
-cheers,
-jamal
+Does 65495 really keep every segment within the IPv4 tot_len field once
+the socket has IP options?
 
-> Thanks,
-> Sanghyun
+The bound assumes a bare 20 byte IPv4 header. However,
+__tcp_mtu_to_mss() applies the sysctl floor after it subtracts
+icsk_ext_hdr_len:
 
---00000000000060d2780662d3ffd9
-Content-Type: application/octet-stream; 
-	name="act_ct-recompute-network-offset-after-defr.patchlet"
-Content-Disposition: attachment; 
-	filename="act_ct-recompute-network-offset-after-defr.patchlet"
-Content-Transfer-Encoding: base64
-Content-ID: <f_mxrkinja0>
-X-Attachment-Id: f_mxrkinja0
+net/ipv4/tcp_output.c:__tcp_mtu_to_mss() {
+    ...
+	/* Now subtract optional transport overhead */
+	mss_now -= icsk->icsk_ext_hdr_len;
 
-LS0tCiBuZXQvc2NoZWQvYWN0X2N0LmMgfCAxNCArKysrKysrKysrKysrKwogMSBmaWxlIGNoYW5n
-ZWQsIDE0IGluc2VydGlvbnMoKykKCmRpZmYgLS1naXQgYS9uZXQvc2NoZWQvYWN0X2N0LmMgYi9u
-ZXQvc2NoZWQvYWN0X2N0LmMKaW5kZXggNzYwMjczM2Q3ZjZiLi5jZDlmZjcyMzRlNmQgMTAwNjQ0
-Ci0tLSBhL25ldC9zY2hlZC9hY3RfY3QuYworKysgYi9uZXQvc2NoZWQvYWN0X2N0LmMKQEAgLTk5
-MCw2ICs5OTAsNyBAQCBUQ19JTkRJUkVDVF9TQ09QRSBpbnQgdGNmX2N0X2FjdChzdHJ1Y3Qgc2tf
-YnVmZiAqc2tiLCBjb25zdCBzdHJ1Y3QgdGNfYWN0aW9uICphLAogCWJvb2wgc2tpcF9hZGQgPSBm
-YWxzZTsKIAlib29sIGRlZnJhZyA9IGZhbHNlOwogCXN0cnVjdCBuZl9jb25uICpjdDsKKwlib29s
-IGluZ3Jlc3M7CiAJdTggZmFtaWx5OwogCiAJcCA9IHJjdV9kZXJlZmVyZW5jZV9iaChjLT5wYXJh
-bXMpOwpAQCAtMTAyMyw2ICsxMDI0LDEyIEBAIFRDX0lORElSRUNUX1NDT1BFIGludCB0Y2ZfY3Rf
-YWN0KHN0cnVjdCBza19idWZmICpza2IsIGNvbnN0IHN0cnVjdCB0Y19hY3Rpb24gKmEsCiAJICov
-CiAJbmhfb2ZzID0gc2tiX25ldHdvcmtfb2Zmc2V0KHNrYik7CiAJc2tiX3B1bGxfcmNzdW0oc2ti
-LCBuaF9vZnMpOworCS8qIFJlYXNzZW1ibHkgbW9ycGhzIHRoZSBza2IgaW50byB0aGUgZmlyc3Qg
-ZnJhZ21lbnQncyBnZW9tZXRyeSBhbmQKKwkgKiBjb3BpZXMgaXRzIGZsYWdzLCBzbyByZW1lbWJl
-ciB0aGUgZGlyZWN0aW9uIGJlZm9yZSBkZWZyYWcuIE9uCisJICogZWdyZXNzIHRoZSBwdXNoLWJh
-Y2sgb2Zmc2V0IGlzIHRoZSBmaXJzdCBmcmFnbWVudCdzIEwyIGxlbmd0aDsKKwkgKiBpbmdyZXNz
-IHB1bGxlZCB6ZXJvIGFuZCBrZWVwcyB0aGUgTDMgZGF0YSBwb2ludGVyLgorCSAqLworCWluZ3Jl
-c3MgPSBza2JfYXRfdGNfaW5ncmVzcyhza2IpOwogCWVyciA9IHRjZl9jdF9oYW5kbGVfZnJhZ21l
-bnRzKG5ldCwgc2tiLCBmYW1pbHksIHAtPnpvbmUsICZkZWZyYWcsCiAJCQkJICAgICAgJnNrYl9p
-c19vdXJzKTsKIAlpZiAoZXJyKSB7CkBAIC0xMDM2LDYgKzEwNDMsMTMgQEAgVENfSU5ESVJFQ1Rf
-U0NPUEUgaW50IHRjZl9jdF9hY3Qoc3RydWN0IHNrX2J1ZmYgKnNrYiwgY29uc3Qgc3RydWN0IHRj
-X2FjdGlvbiAqYSwKIAkJZ290byBvdXRfZnJhZzsKIAl9CiAKKwlpZiAoZGVmcmFnICYmICFpbmdy
-ZXNzKSB7CisJCWlmIChza2JfbWFjX2hlYWRlcl93YXNfc2V0KHNrYikpCisJCQluaF9vZnMgPSBz
-a2ItPmRhdGEgLSBza2JfbWFjX2hlYWRlcihza2IpOworCQllbHNlCisJCQluaF9vZnMgPSAwOwor
-CX0KKwogCWVyciA9IG5mX2N0X3NrYl9uZXR3b3JrX3RyaW0oc2tiLCBmYW1pbHkpOwogCWlmIChl
-cnIpCiAJCWdvdG8gZHJvcDsKLS0gCjIuNDMuMAoK
---00000000000060d2780662d3ffd9
-Content-Type: application/octet-stream; 
-	name="openvswitch-conntrack-fix-skb-geometry-after-def.patchlet"
-Content-Disposition: attachment; 
-	filename="openvswitch-conntrack-fix-skb-geometry-after-def.patchlet"
-Content-Transfer-Encoding: base64
-Content-ID: <f_mxrkjbxx1>
-X-Attachment-Id: f_mxrkjbxx1
+	/* Then reserve room for full set of TCP options and 8 bytes of data */
+	mss_now = max(mss_now,
+		      READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_min_snd_mss));
+	return mss_now;
+}
 
-IG5ldC9vcGVudnN3aXRjaC9jb25udHJhY2suYyB8IDExICsrKysrKysrKysrCiBuZXQvb3BlbnZz
-d2l0Y2gvZHJvcC5oICAgICAgfCAgMSArCiAyIGZpbGVzIGNoYW5nZWQsIDEyIGluc2VydGlvbnMo
-KykKCmRpZmYgLS1naXQgYS9uZXQvb3BlbnZzd2l0Y2gvY29ubnRyYWNrLmMgYi9uZXQvb3BlbnZz
-d2l0Y2gvY29ubnRyYWNrLmMKaW5kZXggZDMzMjZlZGNhYmY3Li5hYjI1ZTQwNDlhYTcgMTAwNjQ0
-Ci0tLSBhL25ldC9vcGVudnN3aXRjaC9jb25udHJhY2suYworKysgYi9uZXQvb3BlbnZzd2l0Y2gv
-Y29ubnRyYWNrLmMKQEAgLTEwNzYsNiArMTA3NiwxNyBAQCBpbnQgb3ZzX2N0X2V4ZWN1dGUoc3Ry
-dWN0IG5ldCAqbmV0LCBzdHJ1Y3Qgc2tfYnVmZiAqc2tiLAogCQkJCQkgICAgICBpbmZvLT5mYW1p
-bHksIHNrYik7CiAJCWlmIChlcnIpCiAJCQlyZXR1cm4gZXJyOworCisJCS8qIFJlYXNzZW1ibHkg
-dG9vayB0aGUgZmlyc3QgZnJhZ21lbnQncyBnZW9tZXRyeTsgdGhlIGNhY2hlZAorCQkgKiBvZmZz
-ZXQgYW5kIHRoZSBrZXkncyBMMiBwcm90b2NvbCBtYXkgbm8gbG9uZ2VyIG1hdGNoLgorCQkgKi8K
-KwkJbmhfb2ZzID0gc2tiLT5kYXRhIC0gc2tiX21hY19oZWFkZXIoc2tiKTsKKwkJaWYgKCEhbmhf
-b2ZzICE9CisJCSAgICAob3ZzX2tleV9tYWNfcHJvdG8oa2V5KSA9PSBNQUNfUFJPVE9fRVRIRVJO
-RVQpKSB7CisJCQlvdnNfa2ZyZWVfc2tiX3JlYXNvbihza2IsCisJCQkJCSAgICAgT1ZTX0RST1Bf
-RlJBR19NQUNfUFJPVE9fTUlTTUFUQ0gpOworCQkJcmV0dXJuIC1FSU5WQUw7CisJCX0KIAl9CiAK
-IAlpZiAoaW5mby0+Y29tbWl0KQpkaWZmIC0tZ2l0IGEvbmV0L29wZW52c3dpdGNoL2Ryb3AuaCBi
-L25ldC9vcGVudnN3aXRjaC9kcm9wLmgKaW5kZXggY2VkZjliN2I1Nzk2Li5iM2NlYWNlODE3ZTkg
-MTAwNjQ0Ci0tLSBhL25ldC9vcGVudnN3aXRjaC9kcm9wLmgKKysrIGIvbmV0L29wZW52c3dpdGNo
-L2Ryb3AuaApAQCAtMjAsNiArMjAsNyBAQAogCVIoT1ZTX0RST1BfRlJBR19JTlZBTElEX1BST1RP
-KQkJXAogCVIoT1ZTX0RST1BfQ09OTlRSQUNLKQkJCVwKIAlSKE9WU19EUk9QX0lQX1RUTCkJCQlc
-CisJUihPVlNfRFJPUF9GUkFHX01BQ19QUk9UT19NSVNNQVRDSCkJXAogCS8qIGRlbGliZXJhdGUg
-Y29tbWVudCBmb3IgdHJhaWxpbmcgXCAqLwogCiBlbnVtIG92c19kcm9wX3JlYXNvbiB7Ci0tIAoy
-LjQzLjAKCg==
---00000000000060d2780662d3ffd9--
+So the floor becomes the final MSS, and the IP option bytes are added on
+top of it.
+
+A TCP socket can raise icsk_ext_hdr_len by up to 40 bytes through
+setsockopt(IP_OPTIONS):
+
+net/ipv4/ip_sockglue.c:do_ip_setsockopt() {
+    ...
+		if (optlen > 40)
+			goto e_inval;
+    ...
+				if (opt)
+					icsk->icsk_ext_hdr_len += opt->opt.optlen;
+				icsk->icsk_sync_mss(sk, icsk->icsk_pmtu_cookie);
+    ...
+}
+
+The same happens with inherited options in tcp_v4_connect() and
+tcp_v4_syn_recv_sock(). Record Route and Timestamp options need no
+CAP_NET_RAW, and the sysctl is per netns. An unprivileged user in a user
+namespace can therefore set tcp_min_snd_mss=65495, which this patch
+accepts, and add 40 bytes of IP options.
+
+Each datagram is then 20 + 40 + 20 + 65495 = 65575 bytes. Turning TCP
+timestamps on does not help, because tcp_current_mss() only moves the
+option bytes out of the payload.
+
+On the software GSO path, inet_gso_segment() does:
+
+		tot_len = skb->len - nhoff;
+	...
+		iph->tot_len = htons(tot_len);
+
+This truncates 65575 to 39, which is smaller than ihl * 4 = 60. On the
+non-GSO path, iph_set_totlen() writes 0 instead.
+
+Would these packets then be dropped locally by ip_fragment() with DF set,
+or go out on the wire as malformed IPv4 packets, so that the connection
+stalls?
+
+IPv6 behaves the same way. There icsk_ext_hdr_len is opt_flen +
+opt_nflen, so more than 20 bytes of extension headers pushes payload_len
+past 65535.
+
+Given that, the commit message claims look inaccurate once IP options or
+extension headers are present:
+
+  Values between 65496 and 65534 do not hit GSO_BY_FRAGS, but make TCP
+  build IPv4 segments that do not fit in the 16bit tot_len field.
+
+and:
+
+  the largest MSS an IPv4 packet can carry.
+
+The new comment has the same problem:
+
+  /* Largest MSS fitting in an IPv4 packet, and below GSO_BY_FRAGS. */
+
+The GSO_BY_FRAGS NULL dereference itself does look fixed, since the floor
+can no longer reach 0xFFFF. A constant sysctl bound cannot account for
+per-socket header overhead, though. Would it be better to also cap the
+floored MSS in __tcp_mtu_to_mss() using net_header_len and
+icsk_ext_hdr_len?
+
+>  static int tcp_rto_max_max = TCP_RTO_MAX_SEC * MSEC_PER_SEC;
+>  static int ip_privileged_port_min;
+>  static int ip_privileged_port_max = 65535;
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216095929.98273-1-edumazet%40kernel.org
