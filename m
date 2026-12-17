@@ -1,57 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497889;
-	b=ckzVt9m/ChohWqKfPB9RRfgxzVlr+2M/nRozTMl+VVXpjiksLyIZpxh46pHldgEC8ZP9
-	 QcHqwvQD/81qBYVu3+142EuS4QysMao8jPcDs9MKD0Tdo0Wi+VqlFIZhQwA5PBytKCdIb
-	 WJWTY9P2PRticzzoYemrOmq0Xfzu3pjB3ANiBIOnQiv1xH85hE7theMnFIyLzzbjeqekw
-	 Rc+H60B13NnYOAVsHNYUVRaVcKiGplJBzVgfKCoJRbl/o39DpTn6NhmoWTC5sDLxnqGYQ
-	 x661Sj1X8Wa7eulmDbzcWyoMS7v6YkK4s4aHo7+zyievZd49rGMLW4lHi2j5Ys78ljA==
+	t=1797498349;
+	b=y8QBpw211C4O4rwfI/ZCVei3sj21GlIhoV3n28V4VsUDsRKbLyHVUwsFUcF/PgUun14q
+	 6EYupnIZIL53vRG78msBM7lredyME0QWOsaCcgA1c2/wqHskTL7NN+1NibdODHqIMX/Hz
+	 caatJt5WoGtbcY5oRzwNXLkbtOIt9makPvhz1c8gz0k2XcpZoUy0BFGyMryxXmR45H0Po
+	 nAGJOR8qG0VBn1+Adg+m2rbnA/pmnedVtLUG1CvdlUdiI2a862Qq1PisS778CLI57h7VG
+	 Nh6AgOwEnGroQwKNGAovd0IqmY2ENsPBe7w8I6ERFgaaO8jwaCnWLRetSOZw6nzbAEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497889;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498349;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WhnuDaP0m9Njovo5ICwy4rLamndJZKVBTZiytGFd0p8=;
-	b=3A6iSWmA+yyrNfuOfo2vlTQP1GH9LQFhRYA7BgtSn3+PpPoX+7yvic6f80C7wqBGGRq2
-	 +HMqiqjXwqykPDuo0N2BlvyACAj8FxKRIlkh0zO/gARNmDso5KNasXrkPPZ9ZrPC1Bbtx
-	 VahhcdEgyqg8RXH7Ec/b9bO0uUga7x8iDkr05I3GkzMh7czreQ+9wJLENJvwuCaU3LTpC
-	 ZvgirhZY+Ei2MEKG8lmqmQUL6EdgazcDCvS1dMR9GWAAuyG5yJZaVqNBL1n/nhSh5br/u
-	 Ain0fPP7Nheam1TZPc9e8rxO9FBhqAszUzTYEn947efZPgSFKQ0eH5od2S2lbY9GFIQ==
+	bh=irzx0UIdvnHU2XPf3oH0znZuncs08koUo1p7FGoZBsw=;
+	b=UHm5zYqrkvMXv4B6Y+CFR4m+UMWi2xYr66aL4RtnsPGcBN51R5f6rItZLaT6lu8bukmv
+	 6Pju6PrMiWzzLLsIA5IokFSBjzwo0rdLgk6nzwPtWo8QqSQBDCkPWRO+MB+NIrxy+Dk7B
+	 UEZPId9FzrhkOIq/34xsdq+v+r1SwpJS6rnAIewPgl3Cm2mWyxeQEU2r73FIMgaaBZx//
+	 OCcOVtfh/xEx4x7NW4qIM83Cdhf/MtQuUny6A4NaOsu6Pja/GnAqUodUpVag1894pSYFU
+	 hYBPpPsYU74L6jQATb6LC7hxC5fCE1M6PZOsMgrKKHtBtqXTkmtpOaIdlJ3f6KrYCIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUfthC+Q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m3vhwh8j;
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFB6606A33C
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 08:58:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C778606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:05:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C778606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUfthC+Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17DB71F00936;
-	Thu, 17 Dec 2026 08:58:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797497889;
-	bh=WhnuDaP0m9Njovo5ICwy4rLamndJZKVBTZiytGFd0p8=;
-	h=From:To:Cc:Subject:Date;
-	b=kUfthC+QJhuICIjOZ4E2lkkMToGjEhrhLCPHwYVFsUz+3VX6yVfxbxgozNTA7DdK6
-	 SBzcQ6pqxSdH2WSB4Vmy+7wlG34wWyMfYU8yqEzRUgwuXfhy5W7oFkUI8V6vFTtxL2
-	 rEb1M8XmuMpN5kd84rvW7M6Hd40NKsN6+lkGn/gWw0D2DGDE4STVpju0nRpG8jOGVw
-	 sm0rBustjj4wC4x4mcGCGg5kLMJMM0T3kaFAXClTBvy93DfDmwbzCbbWT5LSTnrhlU
-	 r2luKOFlHbNhkCu/nLz6SPjVgchAwuyEaEFS7sfVpiPZUBpP6rXH4bZYwxAqFItEJ8
-	 19uMlHsDOcmcw==
-From: Eric Dumazet <edumazet@kernel.org>
-To: "David S . Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m3vhwh8j
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-386a9c93b4eso376000eec.1
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 01:05:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797498348; x=1798103148; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=irzx0UIdvnHU2XPf3oH0znZuncs08koUo1p7FGoZBsw=;
+        b=m3vhwh8jN0AD7NVplaG/9swMMCIlZHG7aM+qFJ9VJY76k9s35ixFJ23XWegwKtpLnX
+         r6OThmRKOoAdlzzOAUftTlOnd4Dhyh0A+ftgwVdXOJ9vdRQ+572JwgM8QqBZtihTLErq
+         qHh25HJKah61nrXlSkOX/ZMR+Q5L8SylPreZmhBqMQR/E4OyugbNUJYLHBS0h87G37Qn
+         f6QKpBYPL1qBnayMsCXf7xuZ/WwSrsqWq1k8YbjcFRkr+RIctYoE8xxmBTDqu7ulsFAH
+         3HDtJIvU8CwwtBK2V/Wcc3jMYBPSTlX7G3rGYnp/dWhqBRAYMUZUPcuOcWNiU7/tkWNg
+         1ETg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797498348; x=1798103148;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=irzx0UIdvnHU2XPf3oH0znZuncs08koUo1p7FGoZBsw=;
+        b=kgR4wd77v0+EIMhX8EEppLdJ9Z7pqqQwOk6J2mHx6DzvCpmCd/khAD3tPjizEk8vqG
+         U47qx9Yn/jFCAeCODA0DezrchFDnesVwtS8oAZwAAxJLWk2061dsH7ib0GLKaO78/qCs
+         qYRVpr1/fer0i9gPY8SED3P6o3yglps3di96kmuoeKg5rFfJj8mgY5vgW5OYY74TpPFC
+         MZ3UunQ1LQv16DsA0vwmtJTK8748wljBiUvIArU9UkV8DtBSvLHydqgs2xSrZO3aa98r
+         8yz/AEkIHfHHMr/zFKuL6QNtd2tu5AwFHGmTXTmMkPpPERFFnpCjlBjY20MU4tpy1BLt
+         YSnA==
+X-Forwarded-Encrypted: i=1; AL+hErF9QBxEUI7wB6RTwtftlPE13BRMt6aWHeboOecL3/HAOSP7r0sLtOmRTewgAwqXJ7VEIMcmD8g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE75xewBZIKarxya04Kd3gyIxFlNgN0xlxhE8PbOQ9IMh6Zf9ed
+	NFeyOHlFhZK3qkddmaoGoa/Vgj6yJ1amBbsi+i4uD0d9no/1IGVYEBj3
+X-Gm-Gg: AZFdTZfrA6QBSubzdS8Zpdt0n7o++s4z4VvwSEkU1QiCDL9HOsBUiD1XPVDFD0JBxht
+	gND7HRc7JW+iPJ/z5KFKlWGf+ESOLTAqyLPaorhvdUGv+tBfCBetzEodPsxnQBbiHRDdClyGkaq
+	iWR0vr3ritan3jOzclxT/sslEao9jwc3m0U87a13dVwL7YBA3qyj30qkmRIduQS3cdQThJ/NRHb
+	Z5fOLlyVWLXhkMDkB+lVx8SjBk+I3J7R6Zj4U7bVWKsHtkPUrmL0G1Oxq6hxdVrJsQick6ri0M5
+	sNHY0rIDniZo6HVvOJDDUwLaKSJ5K8dabFHEez1H0TNB4TurDk9XaOkxyC8Zl5enyCXygvpFkdY
+	H9mVR+neWqswGvB8PhZnTA2ABCshzI1wlw51nKQjOcUtIEVaepRXx4dmwkwAahO7og8eImS7v4b
+	zcYFNL07rRUGSAZgodUzCL4gY2LcLjfYprFhDK9HfzrZBOUx6k2RGmQqm05Htc1/RuwftIazgR2
+	BuKlWxwPGA0RN+omA9oOluSsixULkE8zxpwmGoJh8FZ0xOFzEvQp9IblGiWU1vfiEoeIg5QLQQG
+	xsUwfX7ydgWOqykwy+I/1dnEgRBypd77th7ht9avhPimNfabtVU06hfJcp+91KskH79mghH0IzM
+	axA==
+X-Received: by 2002:a05:7300:72c6:b0:377:678:2309 with SMTP id 5a478bee46e88-38a725c88b5mr1603464eec.15.1797498348421;
+        Thu, 17 Dec 2026 01:05:48 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a6622fc84sm6399718eec.23.2026.12.17.01.05.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 01:05:47 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Jamal Hadi Salim <jhs@mojatatu.com>
-Subject: [PATCH net] net/sched: pie: clear qdelay and prob in pie_reset() and fq_pie_reset()
-Date: Thu, 17 Dec 2026 09:58:04 +0100
-Message-ID: <20261217085804.800738-1-edumazet@kernel.org>
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Norbert Szetei <norbert@doyensec.com>,
+	Qingfang Deng <qingfang.deng@linux.dev>,
+	linux-ppp@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net 1/2] ppp: serialize SIOCGPPPCSTATS with compressor changes
+Date: Thu, 17 Dec 2026 09:05:27 +0000
+Message-ID: <20261217090528.3993062-2-zhangjiayi1014@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217090528.3993062-1-zhangjiayi1014@gmail.com>
+References: <20261217090528.3993062-1-zhangjiayi1014@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,97 +108,149 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pie_vars_init() does not clear vars->qdelay, vars->qdelay_old,
-vars->prob and vars->backlog_old.
+SIOCGPPPCSTATS reads the compressor statistics through ppp->xcomp and
+ppp->xc_state, and through ppp->rcomp and ppp->rc_state for the
+receive side. It holds only RTNL. PPPIOCSCOMPRESS and ppp_ccp_closed()
+change these pointers and free the old state without RTNL, so both can
+run at the same time.
 
-With the default dq_rate_estimator=0, vars->qdelay is only refreshed
-from pie_process_dequeue(), which is not called for packets purged by
-a qdisc reset.
+This has two results. The stats ioctl can read a state that has just
+been freed. It can also read the old ppp->xcomp before the change and
+the new ppp->xc_state after it, and then call the stats function of one
+compressor on the state of another. KASAN shows the second case, with
+the Deflate stats function reading a BSD-Compress state:
 
-If the queue was congested at reset time, pie_calculate_probability()
-keeps using the stale delay, and increases vars->prob at every tupdate
-for as long as the qdisc is idle. When traffic is back, packets are
-dropped until vars->prob decays, which can take several seconds.
+  BUG: KASAN: slab-out-of-bounds in z_comp_stats+0x26/0x30
+  Read of size 40 at addr ff11000026e292f8 by task racetest/4998
+  Call Trace:
+   z_comp_stats+0x26/0x30 drivers/net/ppp/ppp_deflate.c:269
+   ppp_net_siocdevprivate+0x1ca/0x870 drivers/net/ppp/ppp_generic.c:1513
+   dev_siocdevprivate net/core/dev_ioctl.c:505 [inline]
+   dev_ifsioc+0xb6b/0x1330 net/core/dev_ioctl.c:619
+   dev_ioctl+0x84c/0x1150 net/core/dev_ioctl.c:837
+   sock_ioctl+0x75f/0x7f0 net/socket.c:1374
+  Allocated by task 4997:
+   bsd_alloc+0x1e1/0x470 drivers/net/ppp/bsd_comp.c:398
+   ppp_set_compress+0x3d1/0x740 drivers/net/ppp/ppp_generic.c:3163
+   ppp_ioctl+0x161f/0x1c00 drivers/net/ppp/ppp_generic.c:849
 
-Add pie_vars_reset() and use it from pie_reset() and fq_pie_reset().
+Norbert Szetei reported the use-after-free in June, with a patch that
+takes ppp_lock() in the stats path [1]. Paolo Abeni did not want
+statistics to block the transmit and receive paths, and suggested RCU
+[2].
 
-pie_vars_init() is not changed, because pie_calculate_probability()
-also calls it for active queues, where vars->qdelay is valid.
+RCU does not fit this pair of pointers well. Both would have to move
+into a new structure, and comp_free() and module_put() would have to
+wait for a grace period.
 
-Note that vars->prob can also exceed MAX_PROB, because the overflow
-check in pie_calculate_probability() only triggers on a u64 wrap since
-commit 105e808c1da2 ("pie: remove pie_vars->accu_prob_overflows").
-This will be fixed in a separate patch.
+ppp_mutex cannot be used either. The stats ioctl already holds RTNL,
+and ppp_create_interface() takes ppp_mutex before RTNL.
 
-Discovered by an AI code review agent (Sashiko).
+Add a separate mutex. The stats ioctl takes it, and so do the two
+places that replace or free the compressor state. The transmit and
+receive paths do not take it.
 
-Reproduced on an unmodified kernel, with pie or fq_pie under a 10mbit
-tbf on a dummy device: build a backlog, set the link down for 20
-seconds, then up, and send 3.6 Mbit of traffic in 12 packet bursts.
-About 20% (pie) or 14% (fq_pie) of the packets were dropped for
-5 seconds. There are no drops with this patch. tc-testing pie and
-fq_pie tests pass.
-
-Fixes: cec2975f2b70 ("net: sched: pie: enable timestamp based delay calculation")
-Fixes: ec97ecf1ebe4 ("net: sched: add Flow Queue PIE packet scheduler")
-Link: https://lore.kernel.org/netdev/willemb.4900d4289b26@google.com/
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reported-by: Norbert Szetei <norbert@doyensec.com>
+Link: https://lore.kernel.org/all/CF6F0CC7-C448-406B-8E24-2025AD585D18@doyensec.com/ [1]
+Link: https://lore.kernel.org/all/f81d25c6-4b14-4e48-a230-2d41a036a065@redhat.com/ [2]
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
 ---
- include/net/pie.h      | 12 ++++++++++++
- net/sched/sch_fq_pie.c |  2 +-
- net/sched/sch_pie.c    |  2 +-
- 3 files changed, 14 insertions(+), 2 deletions(-)
+Tested in QEMU with syzbot's KASAN config, lockdep enabled, and a small
+program: one thread switches the transmit and receive compressors
+between Deflate and BSD-Compress with PPPIOCSCOMPRESS, another thread
+reads SIOCGPPPCSTATS. A second run also closes CCP through
+PPPIOCSFLAGS and keeps creating and closing a second unit.
+  without this patch: KASAN report within seconds
+  with this patch:    no KASAN or lockdep report in 300 s
+                      (196,000 compressor changes, 1.9 million stats
+                      reads, 24,000 CCP closes, 1,500 units closed)
 
-diff --git a/include/net/pie.h b/include/net/pie.h
-index 1f3db0c355149b41823a891c9156cac625122031..15cf6abf584b87d4b91ad45a39831932d4b58489 100644
---- a/include/net/pie.h
-+++ b/include/net/pie.h
-@@ -107,6 +107,18 @@ static inline void pie_vars_init(struct pie_vars *vars)
- 	WRITE_ONCE(vars->avg_dq_rate, 0);
- }
+The mutex is global, like ppp_mutex, under which PPPIOCSCOMPRESS
+already runs. Only SIOCGPPPCSTATS and compressor setup and teardown
+take it.
+
+AI tools assisted with the analysis, the code and the changelog.
+
+ drivers/net/ppp/ppp_generic.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
+index 29847dc4bb45..85115d9d3968 100644
+--- a/drivers/net/ppp/ppp_generic.c
++++ b/drivers/net/ppp/ppp_generic.c
+@@ -304,6 +304,8 @@ static const struct class ppp_class = {
+ 	.name = "ppp",
+ };
  
-+/* Used from qdisc reset: packets were purged without pie_process_dequeue()
-+ * being called, forget the delay and probability they contributed to.
-+ */
-+static inline void pie_vars_reset(struct pie_vars *vars)
-+{
-+	WRITE_ONCE(vars->qdelay, 0);
-+	vars->qdelay_old = 0;
-+	WRITE_ONCE(vars->prob, 0);
-+	vars->backlog_old = 0;
-+	pie_vars_init(vars);
-+}
++static DEFINE_MUTEX(ppp_comp_mutex);
 +
- static inline struct pie_skb_cb *get_pie_cb(const struct sk_buff *skb)
+ /* per net-namespace data */
+ static inline struct ppp_net *ppp_pernet(struct net *net)
  {
- 	qdisc_cb_private_validate(skb, sizeof(struct pie_skb_cb));
-diff --git a/net/sched/sch_fq_pie.c b/net/sched/sch_fq_pie.c
-index a5e2a83efb6798db52396c65bdf483a985de0dc4..186baabed79ba5f1144412a569fa1be761422732 100644
---- a/net/sched/sch_fq_pie.c
-+++ b/net/sched/sch_fq_pie.c
-@@ -550,7 +550,7 @@ static void fq_pie_reset(struct Qdisc *sch)
- 		flow->backlog = 0;
+@@ -1509,10 +1511,12 @@ ppp_net_siocdevprivate(struct net_device *dev, struct ifreq *ifr,
  
- 		INIT_LIST_HEAD(&flow->flowchain);
--		pie_vars_init(&flow->vars);
-+		pie_vars_reset(&flow->vars);
+ 	case SIOCGPPPCSTATS:
+ 		memset(&cstats, 0, sizeof(cstats));
++		mutex_lock(&ppp_comp_mutex);
+ 		if (ppp->xc_state)
+ 			ppp->xcomp->comp_stat(ppp->xc_state, &cstats.c);
+ 		if (ppp->rc_state)
+ 			ppp->rcomp->decomp_stat(ppp->rc_state, &cstats.d);
++		mutex_unlock(&ppp_comp_mutex);
+ 		if (copy_to_user(addr, &cstats, sizeof(cstats)))
+ 			break;
+ 		err = 0;
+@@ -3162,6 +3166,7 @@ ppp_set_compress(struct ppp *ppp, struct ppp_option_data *data)
+ 	if (data->transmit) {
+ 		state = cp->comp_alloc(ccp_option, data->length);
+ 		if (state) {
++			mutex_lock(&ppp_comp_mutex);
+ 			ppp_xmit_lock(ppp);
+ 			ppp->xstate &= ~SC_COMP_RUN;
+ 			ocomp = ppp->xcomp;
+@@ -3173,6 +3178,7 @@ ppp_set_compress(struct ppp *ppp, struct ppp_option_data *data)
+ 				ocomp->comp_free(ostate);
+ 				module_put(ocomp->owner);
+ 			}
++			mutex_unlock(&ppp_comp_mutex);
+ 			err = 0;
+ 		} else
+ 			module_put(cp->owner);
+@@ -3180,6 +3186,7 @@ ppp_set_compress(struct ppp *ppp, struct ppp_option_data *data)
+ 	} else {
+ 		state = cp->decomp_alloc(ccp_option, data->length);
+ 		if (state) {
++			mutex_lock(&ppp_comp_mutex);
+ 			ppp_recv_lock(ppp);
+ 			ppp->rstate &= ~SC_DECOMP_RUN;
+ 			ocomp = ppp->rcomp;
+@@ -3191,6 +3198,7 @@ ppp_set_compress(struct ppp *ppp, struct ppp_option_data *data)
+ 				ocomp->decomp_free(ostate);
+ 				module_put(ocomp->owner);
+ 			}
++			mutex_unlock(&ppp_comp_mutex);
+ 			err = 0;
+ 		} else
+ 			module_put(cp->owner);
+@@ -3298,6 +3306,7 @@ ppp_ccp_closed(struct ppp *ppp)
+ 	void *xstate, *rstate;
+ 	struct compressor *xcomp, *rcomp;
+ 
++	mutex_lock(&ppp_comp_mutex);
+ 	ppp_lock(ppp);
+ 	ppp->flags &= ~(SC_CCP_OPEN | SC_CCP_UP);
+ 	ppp->xstate = 0;
+@@ -3318,6 +3327,7 @@ ppp_ccp_closed(struct ppp *ppp)
+ 		rcomp->decomp_free(rstate);
+ 		module_put(rcomp->owner);
  	}
- 	q->memory_usage = 0;
- }
-diff --git a/net/sched/sch_pie.c b/net/sched/sch_pie.c
-index 3b7863ffd284c97d86d07c1d3475beb18552bbeb..6b1ac5c543f8e5a42c07fb7106f55bb8ee6343c8 100644
---- a/net/sched/sch_pie.c
-+++ b/net/sched/sch_pie.c
-@@ -537,7 +537,7 @@ static void pie_reset(struct Qdisc *sch)
- 	struct pie_sched_data *q = qdisc_priv(sch);
- 
- 	qdisc_reset_queue(sch);
--	pie_vars_init(&q->vars);
-+	pie_vars_reset(&q->vars);
++	mutex_unlock(&ppp_comp_mutex);
  }
  
- static void pie_destroy(struct Qdisc *sch)
+ /* List of compressors. */
 -- 
 2.53.0
 
