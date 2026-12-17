@@ -1,102 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797498364;
-	b=WiSxmnjtihs7TviCY6ALKqXDqVKIdm7UjpTdHlIfEE/b9m3SXIhPcjjKlN0KRZOeW1qT
-	 1OifyzdSJlGoDNhN2Sk5dbR0vvMJU/TpHL7qo4b9uzq+l4akNLra+372foGHDmp6zipuj
-	 uPauw/kUXsIuG+gg3eatuWDAUDB5OGu/XI56Jcuhn5fOvBKn/VpxBDAQKZCf1ceWWFxE/
-	 eQVaoFcHvIZ7HdgFvn0sGv8i4CrYyU9cJHzjNiss7NJofOVPqQuFiJ/PYj6a5T2J3tpi3
-	 /x03LltofDRvkqZjTIvOyJPf0TUjZ85p0fc/x2AkU5zLA3E3v3TUCmnjSMlYxvpeGiQ==
+	t=1797498447;
+	b=ecdgorsjMSjZhN+ORtTlw62Ujq5+GpOkyhrmCDBd2h0VKViWyhyMtDU6KqDEjOiVE3JK
+	 VngR2mZwunEL/zhmxPcnjRRV2tDbXu9cgU0YUaA7CzfbEp3tPlVdPXfJTmiAwD2oIvar+
+	 AHipdvXdJG0LYTn0zI70gP/IuFvoP1HgcbZCh6jzYXqgqwIUFYyw3FdWG1vcyDT5MPhVe
+	 lNVswP1FPDHIt6igSc25cPPVRAQP2Nnf8Q7/V67JoRkt7O2w6SgaePyS0Ax/Lp/odQvC8
+	 YrPltmQLprh8AjXU41LENp+becLisRlaf7hF+f2FZ/OADwVvYdfNXyVoGCKPgT98nPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498364;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Kitt4xDHGpSt0ZMCz+DBLVLvQGswxVBQttSOjbwrqso=;
-	b=bFGao6BgRGeBbWOmTeku2yn4r7smw3aIXVVHTQFT+kjoiUWPw0Znmy3QpJQ+npJew/v7
-	 dStQKZYjecwXnD+T5BnKBxCLNWK1h6iapOE6zbaxMHSRPXBnbObZw4vk5Y+Hxe8bWvcoL
-	 CmAnW18/35CrmVDvEoVyBvjsYmC7CX8rti5MGEfn+B1H3B8sLc95ly2fFcwykIag9c+2x
-	 Yv4h4VWhpFt2jZfrN0eAKFsAlHUft5D5Qjy0y4vFHx3H8pQ2A6y5KYk1KaQM2ok1OOfgQ
-	 BypOrQfRqddRqgX4XdjyW6P5LToZ5b8uCxlx83mCqBfrS6KN8t3lDUz9jPnPn67UaTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498447;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=LYWEEqtGm1LgDFvDMVTEwj/uEGvM4sGeBPIu3TNVuUY=;
+	b=ZlBX9MHyOh4gYhAtrb+zvOLSqnY/iXA12O82h7giVxQ2aDpwac4tn1IS7T6sOmz1hr+v
+	 JwbnQwpgNR14igDkcti+SvBe7etBlUZ7d69KiIdpPTTTN/fBxaJnIVvlAFxJdU6vzUouz
+	 +We6rU5eI66GbLFi+/wyJCSWR+vMhDniE55hmTXNlwYe1bLW4TcQ8HVlzn+tL9rByk0Yn
+	 FLH0HxEU7tXnRY/Fygtfeu+yMqaI1jgj9gym6e40HvM7aqmiHbHqgPHqNAOAG5DsKHQsd
+	 xrGYDm091GA5fWA7i906agYYXdrq9DF8ECk2MfczhSe2wxTwD/wA6E5879+UKfCOKbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zfChMY6/";
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cf13xm1T;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07E5B606A32C
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:06:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07E5B606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94ABA606A31D;
+	Thu, 17 Dec 2026 09:07:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zfChMY6/
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-38741546de9so134791eec.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 01:06:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797498362; x=1798103162; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Kitt4xDHGpSt0ZMCz+DBLVLvQGswxVBQttSOjbwrqso=;
-        b=zfChMY6/cvaab7kIr/auYmtEvddQSzeReExHgUIGP5FiG47QwR005H/oCJSofDKW6e
-         vU+Nki646PqLq3nlGoz9rB3m753fhx5VO0uZz3ge33gYcEE9thXa8jQEiMbcHnmmViwi
-         eKviH0FQRh2kpE2TjdKXm+vkbOJ+T7Wbq2XUE+Y0j5FVmlQANGbXcnRUyi3G4HGxVkMm
-         47aL36UtOjhll3sIK8iT3VFv6U7oF4JrXo3I55i7yOa/FqOkDVgDLvDFtBB8BKKFFf/f
-         ZXbGt/RdtoJDdh+RTH9nYVtO//xh3TGpJmXSAPTZIVfO8Re5Dd3jS+P2qOZRboqDurIz
-         RyBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797498362; x=1798103162;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Kitt4xDHGpSt0ZMCz+DBLVLvQGswxVBQttSOjbwrqso=;
-        b=rEbxBuCcaGRTmJruaxeeEz2OvQ0oSNOp9ORIep4l49QD9MRSaqtC3lXVVoZHAQSXrI
-         ksoYEn+Fe5WHGrwFGOi+Ur5yBQN2MnV5jGr7rBWZaihDU7CebpkvMywl9UB45bj+hm3W
-         N/YqB53OVHgUhi9/e9AqnYOZ8ZJ3uF0XvyO0uZRgjHdyVVKyvLgzHYDfy3FYOoZ+CIRC
-         jVdmFIl/pAS6AcR2f0GrRTzD3DcUQ71MkqfMlSE3YRW2ptOwmW7rxeZoPmEEWdM4Sgf7
-         zzGWZHd9UfNfTIkhdn5c5sswjsWijl6xSOdv10Z5FMAAwYsg9DhaEoiH4zTaYV/V9efS
-         pOkw==
-X-Forwarded-Encrypted: i=1; AL+hErHI3jr+hn72x5AStm7Q3mw12X03s2MnZhJBllsiJWa6igtmDe2PARTTIc65Rcw6BGz3GXl6Q+o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHw5/wpVqCo2i44MCvn1HhZ1BAvOC1bXU4LNeproO9C4HdwIfYH
-	0K5TmnEP0lzMthXBBYElPCLJwNv86lBlgPRQhthcFAbK/DK4jrLEkBkf
-X-Gm-Gg: AZFdTZe1MrPyoxfbhuMMwGjrwEuq7VXcw3xQn3hHO6teJZvmPh8dOJIcxi/pA3T31g0
-	52TlJh0VyANyczoz8RqSdQa/Akqw68a98WIJupJ/TgVFxQuE3MWGKNqKNOzWxj163KEg7CzSLcy
-	0Ca8Tv4/ureO6I4TrnCnTD6Lx2FyKBXcfp4C+gu1ChFLPBxl/ISDQOEjiPvyDj5Uj+e6X9cQs37
-	IqyAYSyUZRbgsGh5tOe7zVU6OYPgZlE1I6whQqx+14JieyCfMFHPSd0xjJDHTxVIW96kBFEvOZo
-	tP6+mPx2Uv5+4z7U6DJniTOZ7f01GK/ksJtBASOOLIxR7EeZjXeZ2iOtk3hcmx+ybkb3pn0dTD8
-	RJU/rS2t85YMeUO8okgZELM/Yw9KtSzTop+QimU7Gu/KEQnQ0LFX66517SjeUAq7HBDNeO3ClJJ
-	/x0vAy4UhRsxTycIfXRqs/TqOlb1nCza7pgcrZbkaOXCEzCEp0APWqA9Fzj1M1waDEgtkDEx/uA
-	WJoepZOpFQpiB5riCzCuFk290qIDCebNJKTGqB+VyWKPHArr/PiIC/pYBrUyI0jfTF7teQn2AOH
-	H8BgytaHbeGLjF25HFyvFFqQca+QJVIFQZIQLDy74x/eWDJhsTwCRAnS93KARkRV5/oQ69uJ32Z
-	yyA==
-X-Received: by 2002:a05:7300:80d0:b0:386:964d:45d2 with SMTP id 5a478bee46e88-38a725a4b6amr1564564eec.11.1797498361773;
-        Thu, 17 Dec 2026 01:06:01 -0800 (PST)
-Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a6622fc84sm6399718eec.23.2026.12.17.01.05.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:06:01 -0800 (PST)
-From: Jiayi Zhang <zhangjiayi1014@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	Norbert Szetei <norbert@doyensec.com>,
-	Qingfang Deng <qingfang.deng@linux.dev>,
-	linux-ppp@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net 2/2] ppp: free the old VJ state after an RCU grace period
-Date: Thu, 17 Dec 2026 09:05:29 +0000
-Message-ID: <20261217090528.3993062-4-zhangjiayi1014@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217090528.3993062-1-zhangjiayi1014@gmail.com>
-References: <20261217090528.3993062-1-zhangjiayi1014@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cf13xm1T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 718BB1F01566;
+	Thu, 17 Dec 2026 09:07:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797498447;
+	bh=LYWEEqtGm1LgDFvDMVTEwj/uEGvM4sGeBPIu3TNVuUY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=cf13xm1TRyb23D5uLxHSmCfIx35JjR8If0OCScN5dUxqloH5PNCWvkjUAe+LC6wSK
+	 78veZzuAToR+0fcCGSG+HE67gjrSbQUSthqYk+W5JAg+W3dnoc7i2Y+sTgAs7xZB7m
+	 +HHaGR31KtHviJZrzwEPYWm5DWI18obpgBFNnNDFc52W9uaMMkuZE/3uWVqcZWXf0Q
+	 4sCuVZnqS/NBQJ+zOiMeWifOJsgQpMz515c/Dz0aWVeqo5mPOduc6i03oqEiwTvWJH
+	 XIlH956WwUt7zXXg01sDLMWL4RhMI+HQQmSonEoxf+8ZKugnr4slpEnpGixe4VUM8m
+	 r3mxArdg7bC9w==
+Subject: Re: [PATCH net-next 1/3] bonding: use curr_active_slave for ignore
+ updelay if available
+From: netdev-bot+sashiko@kernel.org
+To: hangbin.liu@linux.dev
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, willemb@google.com, pabeni@redhat.com,
+ jon.toppins+linux@gmail.com, shuah@kernel.org, jay.vosburgh@canonical.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+Date: Thu, 17 Dec 2026 09:07:25 +0000
+Message-ID: <179749844599.3147.1342882143312184521@kernel.org>
+In-Reply-To: <20261215-bond_balance_rr-v1-1-9a19f8aedac3@kylinos.cn>
+References: <20261215-bond_balance_rr-v1-1-9a19f8aedac3@kylinos.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,152 +65,114 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-SIOCGPPPSTATS reads the VJ compression counters from ppp->vj with only
-RTNL held. PPPIOCSMAXCID does not take RTNL. It can replace ppp->vj and
-free the old state at the same time, so the stats ioctl reads freed
-memory:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-  BUG: KASAN: slab-use-after-free in ppp_net_siocdevprivate+0x785/0x870
-  Read of size 4 at addr ff110000479c5f24 by task racetest/4999
-  Call Trace:
-   ppp_get_stats drivers/net/ppp/ppp_generic.c:3429 [inline]
-   ppp_net_siocdevprivate+0x785/0x870 drivers/net/ppp/ppp_generic.c:1504
-   dev_siocdevprivate net/core/dev_ioctl.c:505 [inline]
-   dev_ifsioc+0xb6b/0x1330 net/core/dev_ioctl.c:619
-   dev_ioctl+0x84c/0x1150 net/core/dev_ioctl.c:837
-   sock_ioctl+0x75f/0x7f0 net/socket.c:1374
-  Allocated by task 4998:
-   slhc_init+0x76/0x700 drivers/net/slip/slhc.c:101
-   ppp_ioctl+0x1552/0x1c00 drivers/net/ppp/ppp_generic.c:895
-  Freed by task 4998:
-   kfree+0x1c7/0x650 mm/slub.c:6930
-   ppp_ioctl+0x1857/0x1c00 drivers/net/ppp/ppp_generic.c:902
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-The receive error path has the same problem. ppp_input() calls
-ppp_receive_error() under rcu_read_lock_bh() only, and slhc_toss()
-then writes to the state that PPPIOCSMAXCID may be freeing.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Norbert Szetei reported this race in June, together with the one fixed
-in the previous patch [1]. Paolo Abeni suggested RCU instead of taking
-the transmit and receive locks in the stats path [2].
+- [Medium] The fix leaves balance-tlb (mode 5) and balance-alb (mode 6)
+  with tlb_dynamic_lb=1 (the default) on the usable_slaves branch of…
 
-Use RCU. PPPIOCSMAXCID still swaps the pointer under ppp_lock(), so
-the transmit and receive paths see no change. The old state is freed
-after an RCU grace period, once ppp_mutex has been released. The grace
-period also covers the receive error path. The stats ioctl reads the
-pointer under rcu_read_lock().
+--
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Reported-by: Norbert Szetei <norbert@doyensec.com>
-Link: https://lore.kernel.org/all/CF6F0CC7-C448-406B-8E24-2025AD585D18@doyensec.com/ [1]
-Link: https://lore.kernel.org/all/f81d25c6-4b14-4e48-a230-2d41a036a065@redhat.com/ [2]
-Suggested-by: Paolo Abeni <pabeni@redhat.com>
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
----
-Tested in the same way as patch 1, with PPPIOCSMAXCID in one thread
-and SIOCGPPPSTATS in another.
-  without this patch: KASAN report within seconds
-  with this patch:    no KASAN or lockdep report in 300 s
-                      (1.4 million VJ state changes, 5.7 million
-                      stats reads)
+bonding: use curr_active_slave for ignore updelay if available
 
-ppp->vj is not converted to an __rcu pointer, and its other users are
-left as they are. The transmit and receive paths use it under the
-locks that PPPIOCSMAXCID holds for the swap. ppp_receive_error() runs
-under rcu_read_lock_bh(), which the grace period covers.
-ppp_release_interface() frees it when the unit has no users left. A
-full __rcu conversion would touch all of these users, so it is left
-out of this fix.
+This commit changes bond_miimon_inspect() so that balance-rr and broadcast
+use curr_active_slave, as active-backup already does, to decide whether
+updelay should be ignored. Previously those modes checked usable_slaves,
+which they never build. All other modes keep using the usable_slaves
+count.
 
-AI tools assisted with the analysis, the code and the changelog.
+> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+> index e6e7a58179d7e..d313126c96afb 100644
+> --- a/drivers/net/bonding/bond_main.c
+> +++ b/drivers/net/bonding/bond_main.c
+> @@ -2707,7 +2707,9 @@ static int bond_miimon_inspect(struct bonding *bond)
+>  	struct list_head *iter;
+>  	struct slave *slave;
+>  
+> -	if (BOND_MODE(bond) == BOND_MODE_ACTIVEBACKUP) {
+> +	if (BOND_MODE(bond) == BOND_MODE_ACTIVEBACKUP ||
+> +	    BOND_MODE(bond) == BOND_MODE_ROUNDROBIN ||
+> +	    BOND_MODE(bond) == BOND_MODE_BROADCAST) {
+>  		ignore_updelay = !rcu_dereference(bond->curr_active_slave);
+>  	} else {
+>  		struct bond_up_slave *usable_slaves;
 
- drivers/net/ppp/ppp_generic.c | 41 ++++++++++++++++++++++-------------
- 1 file changed, 26 insertions(+), 15 deletions(-)
+[Severity: Medium]
+Should balance-tlb and balance-alb with tlb_dynamic_lb=1 (the default)
+also be in this list?
 
-diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
-index 85115d9d3968..2b0ea26f1b04 100644
---- a/drivers/net/ppp/ppp_generic.c
-+++ b/drivers/net/ppp/ppp_generic.c
-@@ -721,7 +721,7 @@ static long ppp_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 	struct ppp_idle64 idle64;
- 	struct npioctl npi;
- 	int unit, cflags;
--	struct slcompress *vj;
-+	struct slcompress *vj, *old_vj = NULL;
- 	void __user *argp = (void __user *)arg;
- 	int __user *p = argp;
- 
-@@ -900,9 +900,12 @@ static long ppp_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 			break;
- 		}
- 		ppp_lock(ppp);
--		if (ppp->vj)
--			slhc_free(ppp->vj);
--		ppp->vj = vj;
-+		old_vj = ppp->vj;
-+		/* Ensure slhc_init() stores are visible before
-+		 * publishing ppp->vj to RCU readers.
-+		 */
-+		smp_wmb();
-+		WRITE_ONCE(ppp->vj, vj);
- 		ppp_unlock(ppp);
- 		err = 0;
- 		break;
-@@ -970,6 +973,10 @@ static long ppp_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 
- out:
- 	mutex_unlock(&ppp_mutex);
-+	if (old_vj) {
-+		synchronize_rcu();
-+		slhc_free(old_vj);
-+	}
- 
- 	return err;
- }
-@@ -3414,7 +3421,7 @@ static void
- ppp_get_stats(struct ppp *ppp, struct ppp_stats *st)
- {
- 	struct net_device *dev = netdev_from_priv(ppp);
--	struct slcompress *vj = ppp->vj;
-+	struct slcompress *vj;
- 	int cpu;
- 
- 	memset(st, 0, sizeof(*st));
-@@ -3434,16 +3441,20 @@ ppp_get_stats(struct ppp *ppp, struct ppp_stats *st)
- 	}
- 	st->p.ppp_ierrors = DEV_STATS_READ(dev, rx_errors);
- 	st->p.ppp_oerrors = DEV_STATS_READ(dev, tx_errors);
--	if (!vj)
--		return;
--	st->vj.vjs_packets = vj->sls_o_compressed + vj->sls_o_uncompressed;
--	st->vj.vjs_compressed = vj->sls_o_compressed;
--	st->vj.vjs_searches = vj->sls_o_searches;
--	st->vj.vjs_misses = vj->sls_o_misses;
--	st->vj.vjs_errorin = vj->sls_i_error;
--	st->vj.vjs_tossed = vj->sls_i_tossed;
--	st->vj.vjs_uncompressedin = vj->sls_i_uncompressed;
--	st->vj.vjs_compressedin = vj->sls_i_compressed;
-+	rcu_read_lock();
-+	vj = READ_ONCE(ppp->vj);
-+	if (vj) {
-+		st->vj.vjs_packets = vj->sls_o_compressed +
-+				     vj->sls_o_uncompressed;
-+		st->vj.vjs_compressed = vj->sls_o_compressed;
-+		st->vj.vjs_searches = vj->sls_o_searches;
-+		st->vj.vjs_misses = vj->sls_o_misses;
-+		st->vj.vjs_errorin = vj->sls_i_error;
-+		st->vj.vjs_tossed = vj->sls_i_tossed;
-+		st->vj.vjs_uncompressedin = vj->sls_i_uncompressed;
-+		st->vj.vjs_compressedin = vj->sls_i_compressed;
-+	}
-+	rcu_read_unlock();
- }
- 
- /*
+Commit f8a65ab2f3ff, which is in the Fixes tag, moved TLB and ALB off
+curr_active_slave along with RR and broadcast. In dynamic TLB/ALB,
+miimon does not seem to keep bond->usable_slaves up to date.
+
+When bond_miimon_commit() promotes a slave to BOND_LINK_UP, the path is
+bond_miimon_link_change()->bond_alb_handle_link_change(). That function
+only rebuilds the array for nondyn TLB:
+
+drivers/net/bonding/bond_alb.c:bond_alb_handle_link_change() {
+    ...
+	if (bond_is_nondyn_tlb(bond)) {
+		if (bond_update_slave_arr(bond, NULL))
+			pr_err("Failed to build slave-array for TLB mode.\n");
+	}
+}
+
+bond_slave_netdev_event() does rebuild the array on NETDEV_CHANGE.
+However, with updelay > 0 the slave is still BOND_LINK_DOWN or
+BOND_LINK_BACK when carrier returns. bond_slave_can_tx() requires
+BOND_LINK_UP, so the recovering slave is not added and the count can
+stay at 0.
+
+Here is an example. All ALB slaves are down, and slaves A and B get
+carrier back within the updelay window:
+
+  carrier events for A and B
+    bond_update_slave_arr() -> usable_slaves->count == 0
+
+  inspect pass 1
+    ignore_updelay = true
+    A -> BOND_LINK_UP, ignore_updelay = false
+    B keeps its updelay
+
+  commit
+    A becomes UP and curr_active_slave is set
+    usable_slaves is not rebuilt (dynamic ALB)
+
+  inspect pass 2
+    usable_slaves->count is still 0 -> ignore_updelay = true
+    B's delay is forced to 0 and B goes UP at once
+
+Can B skip updelay this way even though the bond already has an active
+link? bonding.rst section 13.1 only allows this for the first link that
+comes up when there are no active links.
+
+The commit message says:
+
+  The modes that relay on usable_slaves keep the same.
+
+Dynamic TLB/ALB do not use usable_slaves to transmit, though.
+bond_mode_uses_xmit_hash() excludes them, and the bond_update_slave_arr()
+kernel-doc lists only the nondyn TLB/ALB case:
+
+  * (c) (BOND_MODE_TLB || BOND_MODE_ALB) && tlb_dynamic_lb == 0
+
+bond_change_active_slave()->bond_alb_handle_active_change() keeps their
+curr_active_slave correct. Would a condition like
+bond_uses_primary(bond) || ROUNDROBIN || BROADCAST cover these modes as
+well?
+
+The later selftests in the series do not seem to hit this case. In their
+"honored updelay" cases, a later NETDEV_CHANGE always rebuilds the array
+after the first slave is UP.
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-bond_balance_rr-v1-0-9a19f8aedac3%40kylinos.cn
