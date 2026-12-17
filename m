@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797523846;
-	b=IX2IC+n9YkVqJPrlAMePgPlgsifAhB5ongSkPQtZspbmQAsNON7qC6P0O4OlrAGjyd58
-	 s8/eTR3sEs1zilUWAeTiWZ3SlXLuFUB/AiuzslH5S3T5YBPTOHeGTYtBQK/X0JVCoLSSw
-	 1gjAu3elslxIeYOx9lXJkg+17tIk7t6GkfQ9Szm5DYlyam5XzZjA+YQqYa61iDdoG0PWN
-	 9m4gXEOb4vpT+u91a/5+Q8Bl8eSzN+ZPF5L8uvsJa382Lu02FL226yeFF58P+WRIgBfrj
-	 YFemvu254g3L0diroK9okBncLYNuJmgZ8E0I43OUKlc1NzeEOciZcyvVREYVwVB2+1Q==
+	b=rZkGzf4I5oyZhi68rCQXdj4It1j/EFutq3CU3RJv5d9S/exIDA3yWZfXCui1pWge5itQ
+	 YhYaQ/uyJqMi6Qwd/qyRick05Mo3V8gS0omUQqkIwTT5zHExN3m96cxjDmvEo3eLfzkkQ
+	 27fFebMTckLqiG8C20pKCRrME8M2TGQ/znSBLzHjjjcllDtMyjLtT2qFxzYihlwUj79cu
+	 XWy5BTrmCXVMD0jGjp80FKC/mAhNJCELBS1lO6JDcv65wF3S/i1vWruL/Mm+ledAPbPus
+	 3NG8uN1jKUAu5RbhyMl3N2TLwJRzmTYxYpUvL1GYIwg8sJ3JtLmSmYY3ZcSaVfA3Ahg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797523846;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=L98CDI2Q0poOaNc0EhEPYx47knTqzklG8Q7PvS2Cg/A=;
-	b=PhcoEaSv1ul4ZK7NvBdjXBYPOOMi1FyEBMZjecfId4yQ/C04dMRTDdansrBSb1kqtMrD
-	 gPhxqsl3udN4YDmuWnqgXQnTjOxoD8Hq4eWSd33GFVNl+RKvT8j00ILOqGdMlwRuvn9ZI
-	 tgmHx7XQVK+vZ5RfMMrW5mOSG1zwyJol5zPjWJZXJVnm7pVjOtiKrjFkoiYMNUx3Q+xev
-	 ShpsDenH5CWT7xMr9AaruARfFRngA7ObeAPqh8zo3RssWnfzTCz22S1fIbxM8YtODdmGZ
-	 HK2NrdEofFmiQPMFXcEefDmNvSeC4oek7uHyG+aiMZg6Fquz1OrjR4bSFayV3pYzwOQ==
+	bh=i0pbfeWB4CO/T14Rt8MDYR3icEq72FydQZaeyGppMRg=;
+	b=Qv8og7IkC7FVFZACeGcBuX7EXEH21XMRw6hRABKDhFbSPWYy5300agyadjFwcERHVIbB
+	 GRHrwK+3/ht9UyysSZZ6q0RGCyvFAZwbz26aaQ+DxSV0NBsi/H2JkHwpeeAqKhYU5H5Z/
+	 A/QlEFHlSfzbUoxmswFoNrybI7xuS5STLJzrforaLxUm3vED25ZlSHiq5TO3YAQ9ZOCQv
+	 ISZuxU4Huaztyv8/norV6qBFEDdYVF53WalKBWde6EFmAy4QarA4JhCPu3GrUTjYC1/oi
+	 3mYyoyMrTCPVqY/jsTd3Uw9ZJibMEk9t58iOizhotUHRwCZQKbdvJZc3j4p9leIADKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MjLLO3AS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i0BDFJom;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F29606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 16:10:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DF98606A33F;
+	Thu, 17 Dec 2026 16:10:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MjLLO3AS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13E5F1F000E7;
-	Thu, 17 Dec 2026 16:01:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i0BDFJom
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 010011F031CE;
+	Thu, 17 Dec 2026 16:04:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797523270;
-	bh=L98CDI2Q0poOaNc0EhEPYx47knTqzklG8Q7PvS2Cg/A=;
+	s=k20260515; t=1797523464;
+	bh=i0pbfeWB4CO/T14Rt8MDYR3icEq72FydQZaeyGppMRg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MjLLO3ASWPA9K02Oe5IAYws7+eDE692BBSzKD9IYdZkDK/RYFM21fNE9VYcjcKHfM
-	 FqudUgxlZO0njNQ+W3Z3f6Fh6Cd9/sSz24EKAHhqpXrz3XCtPmfKT+Go72F86pZ5Fr
-	 ZWQhNj5nao5l+OHycYFfvGkC5d5xDmMh5j9/zRmz1PQOsI++GKU7FZIzxKqEM6enAw
-	 QDOgo3F69l5ZbTWwPVnjOsa6fEJw6mQTgoE381/OKbcVZxmNBjVP6PSZEJGoWJ7G7r
-	 ehLacJwFauB8RNYJqhD5T0p1J9tCpGvUA0o+Mv7ki66UruWQ8HDWALdoiTDV6kSFPi
-	 mfnyRdxBsbHoA==
-Subject: Re: [PATCH net-next v4 1/6] net/sched: fq: skip empty rounds in the
- deficit refill loop
+	b=i0BDFJomwvXfJPBuoLR6Jogno92RNf756u2HTR+d3MALhHLKq3nzJoFBJ+VskA6w7
+	 37u5xpMmyXwgYZExcwiDmUyNgNEhikAbR+x7e/zQ//04X+bc5k3L09kGouGlvK24vP
+	 MFdpE//rAMWS/OdMScDPYBt+QL4iTmDdHydfmmiFKX+4ewuH7Y9i5K6LXmTFPMxp3h
+	 /6YC07q9IsjOj+5nRbtjmLONeGIyCHix2FwRxo2HDlZnH7ZEeCEKaBT/pT8A/rbMho
+	 7yrKTOzV3E/PmHlhP1/nzLkdfALkAa0gCnbve6cGXzdJcf5VhXggajOjXbbADNVqwl
+	 h37wlBNcZRH2w==
+Subject: Re: [PATCH net v2 3/3] selftests: net: add VLAN over macsec MTU test
 From: netdev-bot+sashiko@kernel.org
-To: victor@mojatatu.com
-Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, willemb@google.com, pabeni@redhat.com,
- horms@kernel.org, jhs@mojatatu.com, sashiko-bot@kernel.org
-Date: Thu, 17 Dec 2026 16:01:09 +0000
-Message-ID: <179752326962.3147.2137905408830304758@kernel.org>
-In-Reply-To: <QDISC-TIAE.v4.r0.20261214094809-1@mojatatu.com>
-References: <QDISC-TIAE.v4.r0.20261214094809-1@mojatatu.com>
-X-sashiko-severity: High
+To: xiaolinkui@126.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, shuah@kernel.org, sd@queasysnail.net,
+ netdev@vger.kernel.org, horms@kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, xiaolinkui@kylinos.cn
+Date: Thu, 17 Dec 2026 16:04:23 +0000
+Message-ID: <179752346354.3147.17765526596889702774@kernel.org>
+In-Reply-To: <20261214100406.2291385-4-xiaolinkui@126.com>
+References: <20261214100406.2291385-4-xiaolinkui@126.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,217 +64,160 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] In fq_dequeue() (net/sched/sch_fq.c), the bulk pass does not
-  bound the refill loop when flows that become eligible are throttled…
-- [Medium] net/sched: fq_dequeue() triggers wasted O(N) scan after early
-  positive refill
-- [Low] The comment above FQ_SKIP_ROUNDS_THRESH in net/sched/sch_fq.c
-  says it is the 'Number of one-quantum refills in fq_dequeue() before…
+- [Low] The commit message says mtu_shrink_below_vlan_hlen "Fails without
+  the propagation fix".
+- [Low] mtu_shrink_below_vlan_hlen locks in an inconsistent kernel
+  behaviour.
+- [Low] The VLAN_WORK_MTU comment in net/8021q/vlan.h, "clamp mtu to
+  vlan_max_mtu(real_dev)", describes an unconditional clamp.
 
 --
 
-net/sched: fq: skip empty rounds in the deficit refill loop
+selftests: net: add VLAN over macsec MTU test
 
-The patch adds fq_skip_rounds(), which fq_dequeue() calls after a few
-one-quantum refills of the head flow. It computes how many rounds are still
-owed and adds that credit to every flow in old_flows in one pass. The cost
-of the scans is capped by the number of refills done since the last scan.
+This adds a selftest with four cases for the VLAN MTU limit and its
+propagation when a VLAN sits on top of a macsec device. A fourth case
+checks that a VLAN over a non-macsec lower device is still clamped to
+MTU 0. The deferred clamp work is synchronized with busywait instead
+of a fixed sleep.
 
-Link: https://lore.kernel.org/netdev/179182028153.434549.4854377793269282267@kernel.org/
-Link: https://lore.kernel.org/netdev/3ab59725-e34c-4243-bc72-d93f837bcad1@redhat.com/
-Link: https://lore.kernel.org/netdev/CAL4Wiir0Gev+Uh6+S9oMkKnb6Keq=84PZWj81zTEySbv0zqOvQ@mail.gmail.com/
-
-> diff --git a/net/sched/sch_fq.c b/net/sched/sch_fq.c
-> index a282812c192ee..27a2962e79df1 100644
-> --- a/net/sched/sch_fq.c
-> +++ b/net/sched/sch_fq.c
-> @@ -732,12 +732,84 @@ static struct fq_flow_head *fq_pband_head_select(struct fq_perband_flows *pband)
-
-[ ... ]
-
-> +static bool fq_skip_rounds(const struct fq_sched_data *q,
-> +			   const struct fq_perband_flows *pband,
-> +			   unsigned int *scanned)
-> +{
-
-[ ... ]
-
-> +	for (f = pband->old_flows.first; f; f = f->next) {
-> +		n++;
-> +		/* fq_flow_add_tail() would move f to another band. */
-> +		if (f->band != q->band_nr)
-> +			goto out;
-> +		if (!f->qlen)
-> +			continue;
-> +		if (f->credit > 0)
-> +			goto out;
-> +		max_credit = max(max_credit, f->credit);
-> +	}
-> +
-> +	/* All flows have the same quantum: the non-empty flow with the
-> +	 * highest credit is the first one to get credit.
-> +	 */
-> +	if (max_credit != INT_MIN)
-> +		add = DIV_ROUND_UP(1U - (u32)max_credit, quantum) * quantum;
-
-[ ... ]
-
-> +/* Number of one-quantum refills in fq_dequeue() before fq_skip_rounds()
-> + * is tried.
-> + */
-> +#define FQ_SKIP_ROUNDS_THRESH  8
+>  - mtu_shrink_below_vlan_hlen: when the macsec MTU drops below
+>    VLAN_HLEN there is no meaningful clamp target and the VLAN MTU must
+>    be left alone. Fails without the propagation fix.
 
 [Severity: Low]
-This isn't a bug, but this comment and the commit message don't quite match
-the code. The commit message says the bulk pass runs "once this dequeue call
-has refilled the head flow FQ_SKIP_ROUNDS_THRESH times".
+Is the attribution to the propagation fix correct? This case seems to
+follow the saturation fix ("vlan: saturate VLAN_HLEN subtraction in
+the MTU limit"), not "vlan: fix MTU propagation over macsec".
 
-next_skip starts at FQ_SKIP_ROUNDS_THRESH, and fq_dequeue() uses a
-pre-increment check:
+Suppose only the saturation patch is applied. The old
+vlan_device_event() check still schedules VLAN_WORK_MTU because
+1464 > 2. The old vlan_dev_work() then calls netif_set_mtu(vlan10, 2).
 
-    if (unlikely(++refills >= next_skip) &&
-        head == &pband->old_flows) {
+dev_validate_mtu() accepts 2 because the VLAN min_mtu is 0. But
+vlan_dev_change_mtu() returns -ERANGE because vlan_max_mtu(macsec0)
+is 0.
 
-So only 7 one-quantum refills run. On the 8th visit to a flow with no
-credit, fq_skip_rounds() is called instead of doing that refill.
+So vlan10 keeps 1464, and ((vlan_mtu == before)) passes even though
+the whole propagation patch is missing.
 
-Should the comment be reworded, or the check changed to match it?
+The case only fails when the saturation fix is missing. In that state
+the unsigned max_mtu -= VLAN_HLEN wraps to 0xfffffffe, 2 is accepted,
+and vlan10 drops to 2. The comment in mtu_shrink_below_vlan_hlen()
+already says this:
+
+    # clamp target, so the VLAN MTU must be left alone. Without the fix
+    # the limit subtraction underflows and the VLAN MTU is clamped to
+
+The case does catch removing only the zero-skip from vlan_dev_work():
+
+    (max_mtu || !netif_reduces_vlan_mtu(real_dev))
+
+Without it, vlan10 would be clamped to 0.
+
+Could the per-case description say which fix each case actually
+validates?
+
+There is a smaller inaccuracy in the same part of the commit message:
+
+  "The other cases busywait on their positive target value."
+
+mtu_shrink_to_zero() busywaits for vlan30 to reach 0, so this is not
+quite accurate either.
+
+> diff --git a/tools/testing/selftests/net/vlan_macsec_mtu.sh b/tools/testing/selftests/net/vlan_macsec_mtu.sh
+> new file mode 100755
+> index 0000000000000..37cd685a69b85
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/vlan_macsec_mtu.sh
+> @@ -0,0 +1,199 @@
 
 [ ... ]
 
-> @@ -782,6 +854,16 @@ static struct sk_buff *fq_dequeue(struct Qdisc *sch)
->  	f = head->first;
->  	retry = 0;
->  	if (f->credit <= 0) {
-> +		if (unlikely(++refills >= next_skip) &&
-> +		    head == &pband->old_flows) {
-> +			unsigned int scanned;
-> +			bool skipped = fq_skip_rounds(q, pband, &scanned);
+> +mtu_shrink_below_vlan_hlen()
+> +{
+> +	local overhead before vlan_mtu
 > +
-> +			/* Bound the cost of scans to the number of refills. */
-> +			next_skip = refills + scanned;
-> +			if (skipped)
-> +				goto begin;
-> +		}
+> +	RET=0
+> +	create_stack
+> +
+> +	# Shrink the lower device until the macsec MTU is below VLAN_HLEN:
+> +	# no room is left for the VLAN header and there is no meaningful
+> +	# clamp target, so the VLAN MTU must be left alone. Without the fix
+> +	# the limit subtraction underflows and the VLAN MTU is clamped to
+> +	# the macsec MTU instead.
 
-[Severity: Medium]
-Does this scan still run when it cannot succeed?
+[Severity: Low]
+Should an existing VLAN really be "left alone" here? Once the macsec
+MTU is 4 or less, vlan_max_mtu() is 0. vlan_dev_change_mtu() then
+rejects any value from 1 to 1463 with -ERANGE, yet vlan10 is expected
+to keep about 1464.
 
-fq_dequeue() does not remember what the earlier refills in the same
-call did. Take a band with N backlogged flows under default settings
-(quantum 3028, no size table). N - 1 of them are bulk flows sending
-64KB TSO packets, each needing about 21 rounds. The other is a flow
-with 1500 byte packets whose credit is between -quantum and 0 when it
-sits at the head of old_flows.
+Setting 1464 again only works because of the new_mtu == dev->mtu early
+return in netif_set_mtu_ext().
 
-Refill 1 makes the small flow's credit positive, and
-fq_flow_add_tail() moves it to the tail. Refills 2 to 7 rotate six
-bulk flows behind it.
+Other cases in this test expect a different result for the same
+condition:
 
-On refill 8, fq_skip_rounds() starts at the head and walks about
-N - 6 flows before it reaches the small flow. There it sees a
-non-empty flow with f->credit > 0 and bails out with changed ==
-false. fq_dequeue() then does the same N - 7 one-quantum refills it
-would have done without the scan.
+  - mtu_limit_no_wrap() expects a new vlan20 on a macsec0 with MTU 2
+    to get MTU 0.
+  - mtu_shrink_to_zero() expects a VLAN over dummy to be clamped to 0.
 
-So this call does roughly twice the work of the old loop and skips no
-rounds. Each scanned flow also costs more than a refill. The refill
-only touches the second cache line of struct fq_flow (credit, band,
-next). The first loop in fq_skip_rounds() also reads f->qlen, which
-sits at the end of the first cache line.
+So 0 is treated as a valid clamp target in those cases.
 
-refills and next_skip are local to fq_dequeue(), so every call that
-reaches 8 refills pays for the scan again. next_skip = refills +
-scanned only limits repeats within one call.
+The behavior also jumps between macsec MTU 5 and 4. In vlan_dev_work():
 
-This is an ordinary mixed workload and needs no special privileges.
-It adds time under the qdisc lock with BH disabled. With N in the
-thousands, that is hundreds of KB of extra cache lines per round.
+	if (vlandev->mtu > max_mtu &&
+	    (max_mtu || !netif_reduces_vlan_mtu(real_dev)))
+		netif_set_mtu(vlandev, max_mtu);
 
-Could fq_dequeue() remember that a refill in this call already gave a
-flow credit > 0, and hold off the scan until that flow is back at the
-head? An empty flow would also trigger that, but it is detached on its
-next visit anyway. Or is there a cheaper check you would prefer here?
+At macsec MTU 5, max_mtu is 1 and the VLAN is clamped to 1. At macsec
+MTU 4, max_mtu is 0, the zero-skip fires, and the VLAN stays at about
+1464. The "no meaningful clamp target" reasoning applies just as much
+to 1.
 
-[Severity: High]
-Can the long refill spin still happen when flows that become eligible get
-throttled instead of served?
+This case asserts the skip, so making the clamp consistent later
+(always clamping to vlan_max_mtu(), including 0) would need a test
+change.
 
-fq_skip_rounds() only adds enough credit to make the flows at the highest
-non-empty credit level positive:
+Could the commit message explain why existing and newly created VLANs
+should behave differently? Or should this case expect 0 instead?
 
-    add = DIV_ROUND_UP(1U - (u32)max_credit, quantum) * quantum;
+> +	before=$(mtu_get vlan10)
+> +	overhead=$((1500 - $(mtu_get macsec0)))
+> +	ip -n "$NS" link set dev lower0 mtu $((overhead + 2))
+> +	check_err $? "failed to shrink lower0"
+> +	busywait "$BUSYWAIT_TIMEOUT" mtu_is macsec0 2
+> +	check_err $? "macsec0 mtu $(mtu_get macsec0), expected 2"
 
-Its first loop also stops early (goto out) at the first non-empty flow that
-already has credit > 0. After a scan, next_skip = refills + scanned means
-about L more one-quantum refills must run before the next scan, where L is
-the length of old_flows.
+[ ... ]
 
-If the head packet of a newly eligible flow is rate-delayed, fq_dequeue()
-does not serve it. It throttles the flow and keeps looping in the same call:
+> +	vlan_mtu=$(mtu_get vlan10)
+> +	((vlan_mtu == before))
+> +	check_err $? "vlan10 mtu $vlan_mtu, expected unchanged $before"
 
-    if (now + offload_horizon < time_next_packet) {
-        head->first = f->next;
-        f->time_next_packet = time_next_packet;
-        fq_flow_set_throttled(q, f);
-        goto begin;
-    }
+[Severity: Low]
+This assertion relies on the zero-skip in vlan_dev_work(). However,
+the VLAN_WORK_MTU comment in net/8021q/vlan.h, from "vlan: fix MTU
+propagation over macsec", describes an unconditional clamp:
 
-Suppose the deficits of the non-empty flows are spread densely over many
-quantum levels. Then almost every round makes a few flows eligible, those
-flows are throttled, and the rest get one quantum each.
+	VLAN_WORK_MTU		= BIT(1), /* clamp mtu to vlan_max_mtu(real_dev) */
 
-In that case the bulk pass only skips the gaps between populated levels.
-Later scans mostly stop early at a flow that was refilled but not yet
-visited.
+Taken literally, that comment means vlan10 should be clamped to 0
+here, which is the result this test treats as a failure.
 
-Wouldn't one fq_dequeue() call then still cost about O(L * K) refills,
-where K is the number of deficit levels? That is about the same as before
-the patch, plus the cost of the scans.
+That commit says it updates the comment "to match the new behavior".
+The enum's header comment does point to vlan_dev_work() for details.
 
-One possible trigger needs the same privileges as the reproducer in the
-commit message:
-
-  - root tbf with a stab that maps packet sizes to lengths spread from
-    about 100 KiB to 1 MiB
-  - child fq with quantum 256, and either maxrate set or
-    SO_MAX_PACING_RATE on the sockets (above low_rate_threshold, so
-    f->credit is not zeroed)
-  - two packets in each of about 8192 flows, then release them
-
-Each flow's first packet is served from new_flows. That leaves f->credit at
-roughly -100K to -1M, and the rate block sets f->time_next_packet to
-now + len (up to 1 second). The flow then moves to old_flows.
-
-The next fq_dequeue() would then do about 8192 * 1850 (around 15M) refill
-iterations before every flow is throttled and NULL is returned.
-
-Could that hold the root qdisc lock with BH disabled for tens of
-milliseconds? That would match or exceed the 11.2 ms the commit message
-cites for the original problem.
-
-The commit message says "while no flow of the old list can be served, a
-round gives every flow one quantum ... so the rounds still owed can be
-computed from the current head". In this case no flow is served during the
-call, but the rounds still run one quantum at a time.
-
-The later patches in the series don't appear to change net/sched/sch_fq.c,
-so this case seems to stay open.
-
->  		f->credit += q->quantum;
->  		head->first = f->next;
->  		fq_flow_add_tail(q, f, OLD_FLOW);
+Should the VLAN_WORK_MTU comment mention that the clamp is skipped for
+netif_reduces_vlan_mtu() lower devices when vlan_max_mtu() saturates
+to 0?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-TIAE.v4.r0.20261214094809%40mojatatu.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214100406.2291385-1-xiaolinkui%40126.com
