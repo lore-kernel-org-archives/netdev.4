@@ -1,49 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.92.236
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519238;
-	b=J8y4y/6n9NoRHz1pfvJsca0rsD7ZM9i9USS04o7GL+FC3z+bPwbSF0NuCCMcn+PiHX5N
-	 mw2q0ZkxzAxZ4t/oaZZ95B2aioUJ9brCJOUQhspbf6mIJwjKwLJmOC036NssyhKHVcVTI
-	 DArNeta+qYqtE3iRLfLc6PSfk+IOFOY/1SW8tn/WbMSxflXxaMF9ObybykEPzUSRWIqik
-	 iOJxvdh1OCbBqpITZ5Y09vazcGgNKND/sj5BPoqdlYn8j1IJzqgLF0GTM0WHmVbZQ4mCJ
-	 58xjyRZTUkdBsiv7yro42deTVvBo/XBpajJ7k+RsoFCJ+JKLk2GwA4Q31xyFNrEwwCg==
+	t=1797519498;
+	b=0cBB1UYXfn0O2Dxzvg+0RZiLtR7cSrAaB64bVK2AzxLlqF6xqJX2eMxDVOEFu9gRppz2
+	 S4HwgW7IxPwmaEme2uMvx63kBJsTiWH51lkHlmCTwOfZDiPtRmMKZVGaHwlNU9WOTJEDN
+	 fmKqcZGzFMCspNfkEBR4Z4Twozy/8J904IC0bG2YLRVxhi61WlzS1jdfhBVs+nV0fDXh9
+	 /lnmXLPlrGxNu4GvpVnq+qVTAa0PL5OVl1dFFOFYxrNHD3ThXic27U+znaNIjZG8S6GZA
+	 lE5qwjeweEu/TsH1qkrRxZWyKfXdFm2lzDVdk69yG0u5lEHtUqhfKDGhwhtwdzi8gcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519238;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=9YTWlgayAQIGXYWlLnFKANUPUVEr+oXZBi4w4wqFg+g=;
-	b=zcKU7ANQNfFGnHw48E22njBfoZ4Dc8m3ClSMOhGqv1uAaEfATp6L6qflf4PltUSFvzEt
-	 g3hQmI+K+tjieWh/PHc4TKCm0deBdElL7dQTpVyt/D5r6cBtH4nxB8Q+bwoUJRIEbUZ4E
-	 OIHZajxrDJR6RUkTaJAUZHT4GaXWIe1tft4arYV3XAbZARsf3uOSqsIurH+qzjmQfydCu
-	 cThB5VXPDA8I5d92qZKCWOv3v+bkdttsIkya8qhRW+a7jOLedIV/3fzjC5nwjhdDsME/w
-	 pQPdsIj/x72U9R+LHIy16S8Lqrd0WUjyA7Vt7+W1NQpkVC8p9DcHQWnF/XLILz/XpSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519498;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=/ArDcPsHOMfn/+LMX1KGyeKWmoynXipGDTfqLaVeNew=;
+	b=pml5A5JQO3M6w3NIHWZ8fVdpwoTLYuHAcfZ3iuAoZHgMAZOIC6PVif6vSja73mQyC81r
+	 eRvbrzbPlXGGj+sqJLsrihwz3+MtODjds2fRVY50kMHwLG5Q9VQN73yCrj0upbcYeivfX
+	 mmOsRxyCg4NysUKpqthMv3p9lIp5ai3PS148nySCa03eLAuYXeL8BNVATPSaJ9qEE+Nro
+	 VsxhZaSOsrt5hgMRheGSvbbcNJM78iwSlSpyfszNtT+jRV0HZcNe/PGLd08DV450l8YEK
+	 C0CW4hqWD50AuisX13PPr4GQ2Qs9uLVTGbfIsAIDBzHGZUXsH+8y/S+L6n89wSiLg+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=distanz.ch;
-	spf=pass smtp.mailfrom=distanz.ch;
-	arc=none smtp.remote-ip=178.63.92.236
-Received: from sym2.noone.org (sym.noone.org [178.63.92.236])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Wds8g+sK;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C979606A31D
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 14:53:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C979606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=distanz.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=distanz.ch
-Received: by sym2.noone.org (Postfix, from userid 1002)
-	id 4jqv1c2jtSz2Ftjw; Thu, 17 Dec 2026 15:53:56 +0100 (CET)
-Date: Thu, 17 Dec 2026 15:53:56 +0100
-From: Tobias Klauser <tklauser@distanz.ch>
-To: netdev-bot+sinfo@kernel.org
-Cc: Boon Khai Ng <boon.khai.ng@altera.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net-next] net: altera: Don't leak priv->rx_ring in
- free_skbufs()
-Message-ID: <20261217145355.j5d2udx7in5rt37c@distanz.ch>
-References: <20261217144423.28133-1-tklauser@distanz.ch>
- <179751899758.3303.3701336049842604229@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D45606A32F
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 14:58:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1D45606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Wds8g+sK
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 062DC4E419FF;
+	Thu, 17 Dec 2026 14:58:16 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C8C99604ED;
+	Thu, 17 Dec 2026 14:58:15 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 520D8103C110D;
+	Thu, 17 Dec 2026 15:58:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797519495; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=/ArDcPsHOMfn/+LMX1KGyeKWmoynXipGDTfqLaVeNew=;
+	b=Wds8g+sK7In8xDoAJRPs/znv/TmeruF1N5UHcK19syuzutP7oWM2PCeRLNkwSNA7LMVaLJ
+	1W0AVFf6qPF2J5jmWjaBZHIvDSaDRkvQYn3nwOXMKx66p4LGlMr60MTrVqSYEe/s9Y4Fkg
+	YdO7y13N2tiMEaHd6rbL7v1uPWRFkwS8EUGviJHmTuKpo8CMnD5CdTts7S9IhxOQIaEszx
+	qOesjwuE7pMEqgzFn9EKsi2LEuQM/JHY8bFH19TTmg1iQYQrCve0RfpVUyBBENrow+2cps
+	DaHaN9uXtt62jH37FQwADtjyv0J7Jrwjd5VC1TwW4Zw8QICdMh1+kWm+5ludZw==
+Message-ID: <2d91c185-1b1d-4216-8e13-78fbbbc479be@bootlin.com>
+Date: Thu, 17 Dec 2026 15:58:08 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,29 +62,83 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179751899758.3303.3701336049842604229@kernel.org>
-User-Agent: NeoMutt/20170113 (1.7.2)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] net: dwc-xlgmac: clear skb after freeing on RX
+ error path
+To: Ziheng Wei <zihengw03@163.com>, Jose Abreu <Jose.Abreu@synopsys.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261214132953.228176-1-zihengw03@163.com>
+Content-Language: en-US
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <20261214132953.228176-1-zihengw03@163.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 2026-12-17 at 15:49:57 +0100, netdev-bot+sinfo@kernel.org <netdev-bot+sinfo@kernel.org> wrote:
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
+Hi,
+
+On 12/14/26 14:29, Ziheng Wei wrote:
+> In xlgmac_rx_poll(), when error or pkt_info->errors is set, the driver
+> frees skb with dev_kfree_skb(skb) and jumps to next_packet without
+> clearing skb.
 > 
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
+> If the same descriptor also has CONTEXT_NEXT set (CDA=1) and the NAPI
+> budget is exhausted on that iteration, the post-loop check
+> "if (received && (incomplete || context_next))" saves the freed skb
+> pointer into desc_data->state.skb of the next ring slot.  On the next
+> xlgmac_rx_poll() call, that dangling skb pointer is restored and freed a
+> second time.
+> 
+> Clear skb to NULL after dev_kfree_skb(skb) on the error path so any
+> saved state across poll boundaries holds NULL while still preserving
+> state.error and state.len for draining multi-descriptor frames.
+> 
+> Found by LLM-assisted static analysis. v1 was reproduced with KASAN in
+> QEMU; v2 drops the extra state-save guard (v2 compile-tested with clang on
+> x86_64; runtime verification pending).
+> 
+> Fixes: 65e0ace2c5cd ("net: dwc-xlgmac: Initial driver for DesignWare Enterprise Ethernet")
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
 
-The issue was discovered through manual code inspection.
+Is this driver even used ? It has no in-tree user, zero activity besides
+the LLM fixes and broad API conversion, and overlaps with stmmac (although
+the XLGMAC path in stmmac doesn't seem to be used too)
 
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
+from the few LLM generated commits that test it with Qemu [1], it seems that
+just bringing the interface down then up again is enough to crash it, so
+I guess no-one uses it ?
 
-The issue was not actually triggered.
+[1]: https://lore.kernel.org/r/20260523104740.295650-1-pchelkin@ispras.ru
 
->  - What hardware the change was tested on. For driver fixes please
->    mention the device (and if relevant firmware version) used for
->    testing, or say that the change was not tested on real hardware.
+Maybe folks from Synopsys can shed some light on this ?
 
-The change was not tested on real hardware.
+Maxime
+
+> ---
+> v1 -> v2:
+> - Drop the extra "skb &&" check in the post-loop state-save condition so
+>   multi-descriptor frames with skb == NULL and error == 1 still save
+>   their drain state across poll boundaries (caught by Sashiko AI review).
+> 
+> v1: https://lore.kernel.org/r/20261212040156.44321-1-zihengw03@163.com
+>  drivers/net/ethernet/synopsys/dwc-xlgmac-net.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/net/ethernet/synopsys/dwc-xlgmac-net.c b/drivers/net/ethernet/synopsys/dwc-xlgmac-net.c
+> index 37101dc50d04..1ac66ae89e8b 100644
+> --- a/drivers/net/ethernet/synopsys/dwc-xlgmac-net.c
+> +++ b/drivers/net/ethernet/synopsys/dwc-xlgmac-net.c
+> @@ -1180,6 +1180,7 @@ read_again:
+>  				netif_err(pdata, rx_err, netdev,
+>  					  "error in received packet\n");
+>  			dev_kfree_skb(skb);
+> +			skb = NULL;
+>  			goto next_packet;
+>  		}
+>  
+> 
+> base-commit: 45bacdddb52a72fa32f4e46eb00b5f4219c46d97
+
