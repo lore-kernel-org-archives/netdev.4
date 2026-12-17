@@ -1,121 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499505;
-	b=Z+dDNy4pIxQcz5rBEugU73vcGxuuFqCkLkzui8V2pFhQpwDRCEk/PVYHsJwbAR18EAln
-	 MU96EtYJi4WtBzIyFokY/BPqOnUoXDTK9ZAwq9qsTgjhnFYuzGY9rjwWMX5XyQlrgDZ5X
-	 XYwQbFzYnI9Steqp7ZF3clJmbtEEYcP7pqKDtGJWWha8QXu5nrm5WXrc+3NIGe6RP4Yy0
-	 4GwDh9LetblqHOv38+wSPQ+yfdUla1YMdeCk3nKqG5yeGFIVbw5rqXWAf5S35/8P1crGe
-	 elF/s+qka+RNbIdXlFv5zllyNNYiRBFM95kKERyHcArC2IN8Y1htV+QyQjHJCZfxEEA==
+	t=1797499632;
+	b=5eq2xTNHicJQR/V3nrkc0x5ZL1FT4s3Klnn7CyEpmqaHS0cINjZMr8v9nngJAo6eGHfB
+	 17YsdBHERl+xMn1y6Td9At9RvMrGakffVH2V3dLckc6Ky46LR/RzRKnk/ZoLi4O7oGuCe
+	 LS6KiI+/f/72vG9/dQ21f2OKysv16xh7CaJOfSdmwBsrxFpkrY1zarzayZ7XA1CGsDCiG
+	 zxL/sHvw+VFzJw0Hpx2gfYE8EO6rZbUT0Xbh6mz//NHbgIbZQv77oNzhTfaWEPeHJSZhH
+	 bx2X5H7scw6LtWokJLuzzpwW2Z4PTlChE0FxYYun7BrKRibbkUsL0Omm4k9ofLSOmyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499505;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=A6f0pDbB7V5IpY+PMo1yizA6oHDk/5J6I3VinZK3/xM=;
-	b=rSTsB2b4t/gqnxpdKabf5JA7XkddtCHeYTHorn9Yau/a/Be3nMUo0Vo43+KuzZt2m8B3
-	 G4xmuPx3yMlcRrtJV1icvHFVDR52sqVJRDzlxyD3GzIpv28wg2a+s8NldZSBlNs4593Wq
-	 bkWSI9ESvc0LJvBqgLTPvdGtaT2ov/qy1VOQMEK4+OGKdr/XzFOxBLkt5ZUjeRyROkLMz
-	 qnyWcQwgTyOsfQsvWxA7MjY5cIkNm3PkbrL6kcx9nYaTcjBsa6Z88En9ON+K/yEMfHth/
-	 /NaCDCjMTrGDjJ50x7iRgudvkr5KfTfmUgFC9OKfZ4WYgPJ0oTbt+Gmo3VDXtVWZVGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499632;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=9XFsl0BYMOQ8wlNxfVwNHisAyua+EigeI5FWHUGph1g=;
+	b=vpGVRM/Q1pSdHJDXJnlbRyWYRN86QhvAYrfkl0nR+5gI1lrVxd9oYr/hBErhIE6Mrcuy
+	 e9VlGhmCWLia+/Z7RwboWbniw1ENr6OLCbdnRKEz87dUmiioUHq7dLJcmBmgs3Yhj1r/G
+	 vFsumkqmoKdtSIV2xUEAV7PXF/N+yPhV+44KqkMJSm4W6emEz8W/OXf/ZVuT1AtpCJE3t
+	 7VtxJHlmTAfrar8BmxShWS8rLkCrBMnSi2ifcAzGX2QWk3fbTx4l8UteugnpMKbpTw7cZ
+	 72LjarMtNlwagNt61jA/J9ot2MKfj2cFa8ShpP5vVQyg5p9ZZRWuaij8NQK3Y6OBWFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=By0xZfyJ;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=GSjpJSPp;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=none header.from=jannau.net;
+	spf=pass smtp.mailfrom=jannau.net;
+	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm3 header.b=kqi8gQ96;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O+ruXuPt;
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22AD0606A338
-	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:25:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22AD0606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D644A606A31D
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 09:27:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D644A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=By0xZfyJ;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=GSjpJSPp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797499504;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=A6f0pDbB7V5IpY+PMo1yizA6oHDk/5J6I3VinZK3/xM=;
-	b=By0xZfyJUcRbleU2go5cpasGKZm8Q+ziwrEB7qVKfkxqe9TldtM2yidn0at/O5ecqhTwhr
-	Yjh550nIZmwcoXrUCJ1Qyc63u8E7n92hhc53Om+CB0cHJBmh4Fyzm5l/xwO6qOuLd8LRwd
-	JNXOYqdEcSNq4mMjlikWn6LxG5+SFWQ=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-647-Rc6BHpMPPYSAQN8-ASeh-g-1; Thu, 17 Dec 2026 09:25:01 +0000
-X-MC-Unique: Rc6BHpMPPYSAQN8-ASeh-g-1
-X-Mimecast-MFC-AGG-ID: Rc6BHpMPPYSAQN8-ASeh-g_1797499500
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4b764ffc014so4829025e9.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 01:25:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797499500; x=1798104300; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=A6f0pDbB7V5IpY+PMo1yizA6oHDk/5J6I3VinZK3/xM=;
-        b=GSjpJSPptQGNnskGsRhhJ/Cn0VTy9M0/8sB7M15/8UxeR/KKtK1nzHgNwMYj4j8pyo
-         hk6QL3FofOLLVEEdftGGmQ8HglJ7AgUdcGYZZ3lh2x0d92jrNN0xNYbVpkt9Tv84Fi5Q
-         eHa0cAug9gczaRdb45NPDzs2MsekvcAx265NwxkXHJOTHTsD39Qd11aZWSMNw4And4IX
-         wQybONvCdzsVjUECrRZ/DeTG9Oo/DFQ+nPdGAuLHzq2hqoBVtzVxISJ+uhC1Ww2+iXHt
-         n/BVe8zDQ5DLRiOHtWaajBLTj8TXkwUXQsw4jY2nVmeuD3x2XmDFZsQd3a89yyj7CkOS
-         5BmQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797499500; x=1798104300;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=A6f0pDbB7V5IpY+PMo1yizA6oHDk/5J6I3VinZK3/xM=;
-        b=fdVIfECGcrGXhq5N9Ca+ZXn6/uAyf2Flto06y0HiAC2a+0E6zOK/7CadayvX0/7eRC
-         Q9mzFzK3hKvd2DFdEdm2x2dfFGeRumf9B1/DWv73SQug6LWbRv2KT8wzbUhGhhi6N8Zf
-         IVyeTJFc+QNEbIaNTjw1a+M2n+5JyU4vE/sUSIt7mUp9TOzm22heefottSYLKK8ZbN9y
-         iDILVyP2UubgMTSyripGvIPi/F4gEDiXMoPA23bgRKNhQecYiJHIhGWO5ij/9f1L/l2b
-         pDG/toWGUmAyG03ASpgQ3Bm1njVmD56Cp4RRA6DZEMKQHu339oiKJNf5JMvdErVxJfxQ
-         gSJw==
-X-Forwarded-Encrypted: i=1; AL+hErG5nGprk7tBBmnxRM5PyNa8brbvX3vAnPgqmb6t7O1f3FQzJX4QPnXGqlTP5kDk29EQLNs5CnY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHgGvY5BbyZxRLZP5IjNb2yDsm9zHom0sE/aAz6oc27S8QefK9V
-	S/+xryNyGrkyEX9O1tqx9OetJbeHPVaw2kJfDp/WGLIPNCMEwzypLPLyaAzRWN0TvOKJlvuV233
-	T1Py3gdQ3B93KKJsolJIOSEmE56wjj0cXQGBZvg8MDfGgyg8+flUv4cI+DA==
-X-Gm-Gg: AZFdTZez6qlXWRhPYAXC8pCpJqDW+R+7IdMeVDLrYpaIu2A7cPjLd7O9HHT7Xhu0i4M
-	yzMvVN0sNneQhj/XFmL3yxhZ+dzTDc63bb+upQnqwKSl2FHGZGBWrnMMqsUV8Ul55/t84zpDKwg
-	WM8QWVfLuMCYiKs+ks8FMqNsmPHzzh+Li5nQCcQ1IvMBxnHXK2KOSVjBZ9DrpRWQhL0Np/Ux04m
-	HYT0aiuxiWtYaPULHAznN76G9zqMcXoCs0mVIUyQDCsMFxWNgNG1BIZZzRCO9i1XgdDyKjp1575
-	uHcLDWmx3tVqsYPrXnMOrmwesp+82M3gjrB1yICgIGlcTT68//pz2VLrT4M0S4Eb68nM+WW5vhB
-	teFWk3samIAjYD+WqkrEAUqb2uS1e+Hr2r6DIlCTnEoe9WCDAV1VC
-X-Received: by 2002:a05:600c:5247:b0:4bd:8377:c230 with SMTP id 5b1f17b1804b1-4bd9df451c4mr21313965e9.4.1797499499611;
-        Thu, 17 Dec 2026 01:24:59 -0800 (PST)
-X-Received: by 2002:a05:600c:5247:b0:4bd:8377:c230 with SMTP id 5b1f17b1804b1-4bd9df451c4mr21313285e9.4.1797499499028;
-        Thu, 17 Dec 2026 01:24:59 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9348a0basm87028295e9.2.2026.12.17.01.24.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:24:57 -0800 (PST)
-Date: Thu, 17 Dec 2026 04:24:54 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-Cc: Jason Wang <jasowangio@gmail.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm3 header.b=kqi8gQ96;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O+ruXuPt
+Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
+	by mailfout.phl.internal (Postfix) with ESMTP id 00FE6EC0235
+	for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 04:27:11 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-07.internal (MEProxy); Thu, 17 Dec 2026 04:27:11 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1797499630; x=1797586030; bh=9XFsl0BYMO
+	Q8wlNxfVwNHisAyua+EigeI5FWHUGph1g=; b=kqi8gQ96JO/jrXEeNamtD+mVdB
+	rTtwch2RTJ1AXufagVWgFWM7FFfhJRbrODT7nb79S6ueHt3yfTMtSn4OgYysJyAU
+	uwurD2/b9aGlDrv7Bw8NQ7xZtDM/8Xuk84rur5scVmC+SjwrOBsZ2ZinQzL7YW+7
+	gTLEzYhNNj/6TdPirmN2cJaq4l8/1dH7yOUmcQ+0ns6TGNm/69V8ZiNSotd/207A
+	qYNZ25oHY4dMbg5DC+j/+qRpfCkIKL08fwpSLqv9vPWD0qZC/LwA0h4gp8NUglrt
+	kKGu2p7aNyLEDWJTcXU3d8zf/VNfSleB1MKRt29ur0atNlxeQmwluc87PWkg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797499630; x=1797586030; bh=9XFsl0BYMOQ8wlNxfVwNHisAyua+EigeI5F
+	WHUGph1g=; b=O+ruXuPtd+/E/5TDqKYY/ole2D653DBDmaIbjZ1oTR1GaSTyc7g
+	NZAE7jhCkdaoX8P5k16Tf9XxaezXiG1Ej24wq86KhA14yE40f5cnSQXZxIQNcBGY
+	OrnlSXEoe6oNY3Tm9Ru372nvORC6081MDR6eQOFS+eOA+SeaGb0jke2b3TR9ogma
+	r3CA5xfC462pgqUXuWEElnbwyyntmXI6x+qpsPmvEnX8abuaxq2OOzXkFDh0mR8Q
+	Q091SaMb4+Zrpp88YRzS2stZZRLYmmertNbdw6JJcazQW0fBmxrPSJF1h8PCh806
+	kpiMWg7pXoK33MIXa5hovPxTvwwy6JKXxbA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=jannau.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797499630; d=jannau.net;
+	mf=PGpAamFubmF1Lm5ldD4=; rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:E2gkjp+qkmocbTdxhDROhBnyfmCuqLeNO3SD3DnEGtTEcHW
+	sLMPzX1hCIFP+ad4QRBdiQwrAWGES5RlreUd5lizlaOx1SapZGfExDjLPJ6j1KqG
+	8jCMuS6vmkkrbfWQi3Ong2h4DvpUcO1JlxtBbfgN9MH9JNpDX3c0PfUijDuuRgNz
+	mUalTOJbSzgohj034GdvcgPqjjYdV6JXDlGHV9vu93QsbyUa6+mOz9jIcPA1Q5Fh
+	rIDbqLp1tE+rw8FI5jWkp8yCuNaopI18y5gxTBoj8BT9dInPuYoWoT2DGFNV3FB/
+	xD8fHO2C/s7LeZQzXYPzeQ64pCNckpDEd5ce9lw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:A/PpszdVoDFzV0ijkxGSNtzKK020vj+neGqKY+Lq6wk=:RLZnUbdMZYdzS6kGC8e/qYG1NjcHPUURmPdbyvRCiTQ=;
+X-ME-Sender: <xms:7qoja-aENpf2X3bmwkinEHXS5CCNn_tbuMnGObyvDlw3Z2FKCYN9Zg>
+    <xme:7qoja-yiZek52C1tT_5wnr8RsGkZ9k4c3HITz36nabMn5j36bfPoa-2AWd895nBu5
+    E643RfK5Q5S_RCQZZZfOBity8thw-37bmJyXi7NnGxzF4eCcR8_R9Ge>
+X-ME-Received: <xmr:7qojayd3qEzu6sX5YFQ84wV-5rkN-sZZ2d7GlFn4FervrqpXhDZ7wOpvJFCDb6u2bjCsxcOpR7gOvBmYHW4YYXs-kTAeZqrPGQ>
+X-ME-Proxy-Cause: dmFkZTFjhLuxM+EMOC7Ah/rNXPg24VxiR4wNTkaAdIrSXtxg9itmsoCJJOB7NDYDAyPRup
+    cHZanKZJ883/BxrBJt8CQM6lztXlQBCufdOdeijoI4EH5ktEHanupwLNuHP049am8xfq+4
+    NZiQqDPFogcvf8b6pm+4/eN4sOPwK/48uYnq6/JnJiVapHcnkB+YB/bLM4fZBJt1cCnSzD
+    kOM5Cr2/YJXH9LLX6lZJprJvADi15I1cVv1WoX9xXMc0mQXwQzSQ9j217sXQx1vniCfyKA
+    fufn8f1sWLZiGvhLv4BgjZXJ4zKTltG2mdLgsvk8LzVbVFaOp0cCZVEdqvlEPF7yCl92fz
+    8Qr+9NpKenJUcj0yiyFIBFZAtgR8KL6LHFFTdq6G94XEEtw/gEsyvF5ZC5ATBtmuJ7gGwd
+    zn+trWlweBCNj9wXA9ouyn9qmeRIxK/ekYF0A2VWf/FRLwN7FE8VuESsz0yPXl8GcJ2xzS
+    eSCOPVAsxBmWMi8CjsB55h2SZn5/TfOycybzJECbY39jlxHoapWCnKflxlVgy4cPtCHh8s
+    efnfQlajo4M5jWRa3ziHJg0DpxVgTFPQl1hzkmHZ8N42ep76VskKNJ7yP0E1G6sCd5r4sA
+    qYAkscx60ZC/7/ZLQ2gGHL+v8eizHxbSXmbnsUjr33m1FcOHAeihlAS4D9+Q
+X-ME-Proxy: <xmx:7qoja76HNjIJEJG40SLHQNBSZwpUEVyB590LjzG0MILdwAESBrexZg>
+    <xmx:7qoja_IFzai7IyFqKHnByQ_QCzq69q-7a1pt99425ou3omsJfYOukQ>
+    <xmx:7qoja7w3CWG7xUdsIISIxkUY8C2sNekfDVZVs4esm4OqcCO34yC7ZQ>
+    <xmx:7qoja_J1NPlvIzujc_171_uNQvZwjjCNlHgp-wDBpCkMfFQMuxWO-w>
+    <xmx:7qojawiyMeUtdXNXXs3x5QbgDFtmMw9jSPVZrPK9IDzknY6SgzJWVKUU>
+Feedback-ID: i47b949f6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 17 Dec 2026 04:27:10 -0500 (EST)
+Date: Thu, 17 Dec 2026 10:27:08 +0100
+From: Janne Grunau <j@jannau.net>
+To: Willem de Bruijn <willemb@google.com>
+Cc: Sukhdeep Singh <sukhdeeps@marvell.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Jiaming Fan <fan.jiaming@hotmail.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Yunjian Wang <wangyunjian@huawei.com>,
-	Zhao Gongyi <zhaogongyi@bytedance.com>, kvm@vger.kernel.org,
-	virtualization@lists.linux.dev, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2] vhost_net: make the XDP batch path drop bad TX
- packets like sendmsg()
-Message-ID: <20261217040410-mutt-send-email-mst@kernel.org>
-References: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com>
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v5 2/3] net: atlantic: AQC113: Limit multicast filters to
+ available slots
+Message-ID: <20261217092708.GA1489325@robin.jannau.net>
+References: <20261208-net-atlantic-aq113-apple-l2-filter-slots-v5-0-0eba42c741ed@jannau.net>
+ <20261208-net-atlantic-aq113-apple-l2-filter-slots-v5-2-0eba42c741ed@jannau.net>
+ <willemb.1ba18a3e937e2@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -125,81 +128,71 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com>
+In-Reply-To: <willemb.1ba18a3e937e2@google.com>
 
-On Tue, Dec 08, 2026 at 11:58:38PM -0800, Haishuang Yan wrote:
-> With unlimited sndbuf, handle_tx_copy() batches packets as XDP buffers.
-> A packet that vhost_net_build_xdp() rejects with -EINVAL or -EFAULT,
-> e.g. one with a bad virtio-net header, is then retried forever and the
-> TX queue stalls, while on the sendmsg() path tun rejects the same packet
-> and vhost drops it.
+On Mon, Dec 14, 2026 at 09:30:30PM -0500, Willem de Bruijn wrote:
+> Janne Grunau wrote:
+> > Since commit 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART,
+> > L2 filter slot, MAC address") hw_atl2_hw_multicast_list_set() uses L2
+> > filter slots based on the firmware-assigned L2 filter base index.
+> > On Apple silicon systems with AQC113 the firmware returns
+> > `l2_filters_base_index = 9` and `l2_filter_count = 29` which is
+> > less than AQ_HW_MULTICAST_ADDRESS_MAX (32).
+> > Add a new `struct aq_hw_ops` function pointer
+> > hw_get_multicast_address_max to query the number of available L2 filter
+> > slots. hw_atl_a0 and hw_atl_b0 will return AQ_HW_MULTICAST_ADDRESS_MAX
+> > and hw_atl2 may return a smaller value based on l2_filter_count..
+> > aq_nic_set_multicast_list() uses the number of available L2 filter slots
+> > to configure the packet filter to IFF_PROMISC and/or IFF_ALLMULTI based
+> > on the number of unicast and multicast addresses.
+> > 
+> > Fixes: 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter slot, MAC address")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Janne Grunau <j@jannau.net>
+> > ---
+> >  drivers/net/ethernet/aquantia/atlantic/aq_hw.h            |  2 ++
+> >  drivers/net/ethernet/aquantia/atlantic/aq_nic.c           |  9 ++++++---
+> >  drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c |  7 +++++++
+> >  drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c |  7 +++++++
+> >  drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c  | 11 ++++++++++-
+> >  5 files changed, 32 insertions(+), 4 deletions(-)
+> > 
+> > diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_hw.h b/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
+> > index 338c956ad1f7..98b37d025e67 100644
+> > --- a/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
+> > +++ b/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
+> > @@ -374,6 +374,8 @@ struct aq_hw_ops {
+> >  
+> >  	int (*hw_read_module_eeprom)(struct aq_hw_s *self, u8 dev_addr,
+> >  				     u8 reg_start_addr, int len, u8 *data);
+> > +
+> > +	unsigned int (*hw_get_multicast_address_max)(struct aq_hw_s *self);
+> >  };
+> >  
+> >  struct aq_fw_ops {
+> > diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
+> > index 42e0fe9248f2..8ef54be36037 100644
+> > --- a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
+> > +++ b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
+> > @@ -976,11 +976,14 @@ int aq_nic_set_multicast_list(struct aq_nic_s *self, struct net_device *ndev)
+> >  	struct aq_nic_cfg_s *cfg = &self->aq_nic_cfg;
+> >  	unsigned int packet_filter = ndev->flags;
+> >  	struct netdev_hw_addr *ha = NULL;
+> > +	unsigned int mc_address_max;
+> >  	unsigned int i = 0U;
+> >  	int err = 0;
+> >  
+> > +	mc_address_max = hw_ops->hw_get_multicast_address_max(self->aq_hw);
+> > +
 > 
-> Drop it in the batch path too. -ENOMEM still falls back to the single
-> packet path.
-> 
-> Found by code review. Tested with a bad packet followed by a good one on
-> /dev/vhost-net: the queue stalled before, both packets complete after.
-> 
-> Fixes: 0a0be13b8fe2 ("vhost_net: batch submitting XDP buffers to underlayer sockets")
+> Does this have to be a callback, or can this just be a branch here for the
+> atl2 case?
 
+From the driver design it can't be a branch as the information is in
+struct hw_atl2_priv only used within hw_atl2 subdirectory. It would be
+possible add a field to struct aq_hw_s and set it in the hw_reset ops.
+I'll update to that for v6.
 
-More like dc9c9e72ff3b?
-
-> Reviewed-by: Jiaming Fan <fan.jiaming@hotmail.com>
-> Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-> ---
-> v2:
-> - Drop patch 1, the oversized frame is now rejected in tun [1].
-> - Reword (Michael, Jiaming), add the missing \n (Jiaming), remove the
->   vhost_tx_batch() call before the drop (Sashiko).
-> 
-> v1: https://lore.kernel.org/netdev/20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com/
-> [1] https://lore.kernel.org/netdev/20261208064041.21819-2-zhaogongyi@bytedance.com/
-> 
-> The issue was found with the help of an AI coding assistant.
-> 
->  drivers/vhost/net.c | 9 ++++-----
->  1 file changed, 4 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-> index 4b325e771645..438a0ef11a75 100644
-> --- a/drivers/vhost/net.c
-> +++ b/drivers/vhost/net.c
-> @@ -824,11 +824,10 @@ static void handle_tx_copy(struct vhost_net *net, struct socket *sock)
->  			err = vhost_net_build_xdp(nvq, &msg.msg_iter);
->  			if (!err) {
->  				goto done;
-> -			} else if (unlikely(err != -ENOSPC)) {
-> -				vhost_tx_batch(net, nvq, sock, &msg);
-> -				vhost_discard_vq_desc(vq, 1, ndesc);
-> -				vhost_net_enable_vq(net, vq);
-> -				break;
-> +			} else if (unlikely(err != -ENOSPC && err != -ENOMEM)) {
-> +				/* Bad packet: drop it, as sendmsg() would. */
-> +				pr_debug("Fail to build XDP buff: err %d\n", err);
-> +				goto done;
->  			}
->  
->  			if (nvq->batched_xdp) {
-
-The only issue is that we have an existing buglet:
-sendmsg failures are retried but they increment the
-dropped counter in tun.
-
-With this, it will happen more on -ENOMEM.
-
-
-How to fix that? Probably a sendmsg flag saying "do not increment
-on ENOMEM"?
-
-
-
-
-> base-commit: d7125270506fc835861b11c289d2202fea9fc777
-> -- 
-> 2.43.0
-> 
-> 
-> 
+Janne
