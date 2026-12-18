@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590836;
-	b=j/fS2s/3YLwh1IwwRoQJ3skUPgJxrfTpntzBZV7bf/hhgyo8vHtrTBvTLK0yXHy7/Xi6
-	 XJw6gDnQzVutYurCVun3/yRS/0Hq4VQFVtem/U5x55EAitdd89kUJHVX+bOh+TRh4GzBy
-	 h/cJBckJNgilafT8S2XBBeQsHyRbXaIoXwSzOL6wb5WcbWD+KTJoQBagQJRYNFsssQBS2
-	 UQ7fs/sKcRzLYJeDRcPAvtcjNrQUtYYPXWgVYZp5/ZHXx6oSVONnNriy/7J674vs33+xU
-	 BTg2I4cQr+Bvae2CjgrUeLLuGrb2I8kGNdOBeRbwb5FHaPEXomfPHKvU/uljptsIbmw==
+	t=1797590837;
+	b=o4FuNjeSFf7fNg0XfFq1rPgUE+eGgCNXw0QtLXlE+AByCyFEr956gVmxD3wPyf/r1ENi
+	 BczUNl7R/O/X2g3sEYP4nfgSODpFE4+2dMbY4R4gVmCVH4+JIlXD3o20LXomljjQZ3klV
+	 Vp8MaO9+llmdfT1S4rq+xcGipBXhFkI9XL2xg9GRRtkjjG4c40oJcKp6Mx7o7EGXA6wAA
+	 GP2Go8pLYVyrSFGxNnQ43o4BE4bCDW4kEJVuOXZIPeRx6Jjx43pQ+TQZe7P5OWtWjNJQC
+	 lmZ6oxLmGvFefDvqBDFB1TJ3jAE9mKJtOFRxRBoAFaenT5wsX4WIKzgCXGYrBRAGHQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797590837;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=G/n9if9JH/3uBHHu8f1nqGrp9iv+P53XbL9IMFWGHKQ=;
-	b=QYj9KrGNBPV0MCvTb8bos6FgHhP80OSv/5U6cLlXY5ZpGm35NlP3EUNdwohiLaRVFd14
-	 IdOlVmYy24jGCqbw/2EQ93ljSfDUYVViFLb5Kar5r+JtffDypQk9fpQxMJEHExPRo+qKg
-	 VYYiBhtCQUB8hlFTKJoq0avFNpCbbRz4IIRioSX0MQWQNl8FWi8jalsuHTvSni0mKjDxF
-	 nDxw/e14JQIo4/e2A/1D9x9oHULizrYlhJ4cCEC8KYrynjADQL8EXc0nR9hi1W2tQaScO
-	 ezrFXZYk8KwBbAeEavq17nmouosDVk5XCQqjm1HGGqesScNvwVdoqKAJBfRaLOsvLPg==
+	bh=Lm63ySo6w2QRCjwjWoYcL612fGtdwaIhEeLMqPpM8jE=;
+	b=vkHHYODnOVv1ickOVBVs/K3m+TMs6YqtayY7NTMAUtRuahHQiXqIsJh7vxBs8mZxjQrO
+	 sUzXSNFZapbgRLQC5DwTrEP885GVtGfG6mm7XiwcQb1P1MiKsmDgnbNLUb/vo04r4IW/s
+	 UvMb45yg9RaqtKwjIPuhg+q4dVVLymTA670Zhb/LukwOlOBYkppUlEX0m6Bp5/tOozaDk
+	 KDoGUX5ISlbvqN3m/QzWFhkYRJYk1J8uF+fpStzhOh83zCptVZISLsuoWImiN/ODUoloR
+	 lNvFALjrPBfo5QEpKZXujKLlR65SALVkVWY1U85vQ3r5BNF6gGb19fJb0xx9u4iBtrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=al+OmLb5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Lz/Oi8F1";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1A17606A33C
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:47:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C29606A337
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:47:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=al+OmLb5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E98531F000DD;
-	Fri, 18 Dec 2026 10:47:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lz/Oi8F1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 339A91F008B4;
+	Fri, 18 Dec 2026 10:47:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797590835;
-	bh=G/n9if9JH/3uBHHu8f1nqGrp9iv+P53XbL9IMFWGHKQ=;
+	s=k20260515; t=1797590836;
+	bh=Lm63ySo6w2QRCjwjWoYcL612fGtdwaIhEeLMqPpM8jE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=al+OmLb5x/kaGzEZFZkMEdaFGvQRXthlFJU85OtFcsyDZi09kutzbUM6Ki63wqLVf
-	 ROoWvJWulJD+mK5UOqG9aWD4bXOlVPck9UGqOgWz0NaN7/04GzykHm41lN9QWPPuzM
-	 pJXxdXbNC94+HA4dnMLZVPcHWqys9w4cGYrpb8R3qSo5+jopoR+Z8OsH0jsBwjW8dQ
-	 QUp48KaL015Z9wpOU3I5g0JtoGXCNY7ZCs8VMCTfEL3Xcv6PJu4JbPwvK/IkmwAnPq
-	 lmW0guhKq1VuIDco4TaT2ZinAE/O4bAcrsS2vIJnD6k0AMRQ50/qP5WjjKnHHtKhyO
-	 itfv+4i0fiOSg==
-Subject: Re: [PATCH net 1/2] nexthop: fix race between nexthop replace and
- IPv6 route add
+	b=Lz/Oi8F1qqdwd1ZBIT6ZAbCJxr5yN0b9pNHiCqMaR0rvTD/EmOomkmGMm8EfnI5AN
+	 t5NRhVQxJAzoHcRpZGVfONvMZyRZVT8hLgcM1I7trLa4bI/jaV++xw7TdqalxHUYWt
+	 LRoAllYtyAU77RSZn39vVjFmwByya7vyw0vByZr00la1gYjH9ywQQMo65UEHIpJpH3
+	 SBrspnTuB+8stqYUUy9XXSvKfdenGsejvwOoYdnxhpxrUyWzrFrMcDbRII9xXvwiyO
+	 JJ5AsgBUnSVQyUaOLI/qoMhZbtf2BtGJ6awkNahD6glxXEAO3mSlMtuXaU4j7qUADO
+	 UJFxEdtXDfmhw==
+Subject: Re: [PATCH net 2/2] ipv6: fix nexthop race in
+ ip6_route_info_create_nh() prefsrc check
 From: netdev-bot+sashiko@kernel.org
 To: edumazet@kernel.org
 Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
  willemb@google.com, dsahern@kernel.org, idosch@nvidia.com, horms@kernel.org,
  netdev@vger.kernel.org, kuniyu@google.com
-Date: Fri, 18 Dec 2026 10:47:14 +0000
-Message-ID: <179759083443.3147.6654530840482179250@kernel.org>
-In-Reply-To: <20261216194412.603152-2-edumazet@kernel.org>
-References: <20261216194412.603152-2-edumazet@kernel.org>
-X-sashiko-severity: High
+Date: Fri, 18 Dec 2026 10:47:15 +0000
+Message-ID: <179759083572.3147.12933387569820490085@kernel.org>
+In-Reply-To: <20261216194412.603152-3-edumazet@kernel.org>
+References: <20261216194412.603152-3-edumazet@kernel.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,157 +64,80 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] nexthop: IPv4-to-IPv6 replace rollback races with
-  fib6_add_rt2node_nh()
-- [Low] fib6_check_nh_list() in net/ipv4/nexthop.c sets old->v6_blocked =
-  true as soon as the new definition is unsuitable for IPv6 (v6_ok ==…
+- [Low] This patch adds a new failure path to ip6_route_info_create_nh()
+  (net/ipv6/route.c) and reports it with the wrong error message.
 
 --
 
-nexthop: fix race between nexthop replace and IPv6 route add
+ipv6: fix nexthop race in ip6_route_info_create_nh() prefsrc check
 
-This commit fixes a race where an IPv6 route added without RTNL could be
-linked to a nexthop while that nexthop is being replaced by one that IPv6
-cannot use. fib6_check_nh_list() now sets a new nh->v6_blocked flag under
-nh->lock when no IPv6 route uses the nexthop and the new definition is not
-usable by IPv6. fib6_add_rt2node_nh() refuses to link routes to blocked
-nexthops and checks the nexthop again under nh->lock.
+This patch moves the nexthop_fib6_nh() lookup and the ipv6_chk_addr()
+call for RTA_PREFSRC into a single rcu_read_lock() section in
+ip6_route_info_create_nh(). It also handles a NULL fib6_nh, which can
+show up when the nexthop is concurrently replaced by one that IPv6
+cannot use now that IPv6 route additions no longer hold RTNL.
 
-> diff --git a/net/ipv4/nexthop.c b/net/ipv4/nexthop.c
-> index 42e55b5a755ee..3297231dafe2c 100644
-> --- a/net/ipv4/nexthop.c
-> +++ b/net/ipv4/nexthop.c
-> @@ -1603,24 +1603,38 @@ EXPORT_SYMBOL_GPL(fib6_check_nexthop);
->  static int fib6_check_nh_list(struct nexthop *old, struct nexthop *new,
->  			      struct netlink_ext_ack *extack)
->  {
-> +	bool v6_ok = !fib6_check_nexthop(new, NULL, NULL);
->  	struct fib6_info *f6i;
->  	int err = 0;
->  
-> -	if (list_empty(&old->f6i_list))
-> -		return 0;
-> -
->  	spin_lock_bh(&old->lock);
-> +	if (list_empty(&old->f6i_list)) {
-> +		/* IPv6 routes are added without RTNL. If @new can not
-> +		 * be used by IPv6, prevent fib6_add() from linking a
-> +		 * route to @old until replace_nexthop() completes.
-> +		 */
-> +		old->v6_blocked = !v6_ok;
-> +		goto unlock;
-> +	}
-
-[Severity: High]
-This only blocks @old when @new cannot be used by IPv6. Is the
-opposite direction covered? That is, an IPv4 nexthop that is a group
-member is replaced by an IPv6 one, and the replace is then rolled
-back.
-
-Take old as an AF_INET nexthop with an empty f6i_list that is used by
-at least one group, and new as a plain AF_INET6 nexthop.
-replace_nexthop_single() allows the family change, because it only
-checks the FDB status. In this case v6_ok is true, so
-old->v6_blocked stays false. The same is true for the group parents.
-
-replace_nexthop_single() then publishes newi before it notifies the
-groups:
-
-	rcu_assign_pointer(old->nh_info, newi);
-	rcu_assign_pointer(new->nh_info, oldi);
-
-It then calls replace_nexthop_single_notify() for each entry of
-old->grp_list. When nexthop notifiers are registered, these calls can
-sleep and can fail. A failure can come from a driver veto (mlxsw,
-netdevsim) or from -ENOMEM in nh_notifier_info_init().
-
-Meanwhile, an RTNL-less RTM_NEWROUTE that uses old->id sees an
-AF_INET6 nh_info in ip6_route_info_create_nh(). In
-fib6_add_rt2node_nh() it finds dead and v6_blocked both false, and
-fib6_check_nexthop() succeeds. The route is inserted into the FIB and
-linked on old->f6i_list.
-
-If a notifier then fails, err_notify does:
-
-	rcu_assign_pointer(new->nh_info, newi);
-	rcu_assign_pointer(old->nh_info, oldi);
-
-old is now AF_INET again, but an IPv6 route is still attached to it.
-Neither the rollback path nor the out: label in replace_nexthop()
-looks at old->f6i_list again.
-
-This appears to be the same state the patch is meant to prevent.
-nexthop_fib6_nh() returns NULL for that route, so
-rt6_fill_node_nexthop() and fib6_info_nh_dev() would dereference
-NULL. nexthop_path_fib6_result() would also return the fib_nh as if
-it were a fib6_nh.
-
-Before 169fd62799e8, RTNL kept route adds out of this window.
-
-Would it be enough to also set v6_blocked when the current definition
-of @old cannot be used by IPv6? Then the flag would cover both the
-commit and the rollback. An IPv6 route add on such a nexthop already
-fails before the replace starts, so blocking it during the replace
-should not change what user space sees.
-
-The second patch in the series only changes net/ipv6/route.c, so the
-rest of the series does not seem to address this either.
-
-[Severity: Low]
-The flag is set here, before replace_nexthop() has finished validating
-the replace. If the replace is rejected later, can concurrent IPv6 route
-adds still fail?
-
-After fib6_check_nh_list(old, ...) returns, replace_nexthop() still runs
-several checks that can reject the request:
-
-  - the "Blackhole nexthop can not be a member of a group with more than
-    one path" check
-  - fib_check_nh_list() and fib6_check_nh_list() on the group parents
-  - the "Can not replace a nexthop with a nexthop group" and FDB status
-    checks in replace_nexthop_single()
-  - the type and bucket checks in replace_nexthop_grp()
-  - NEXTHOP_EVENT_REPLACE notifier vetoes, which can sleep
-
-Until the out: label calls fib6_unblock_nh(), a concurrent RTM_NEWROUTE
-that uses this nexthop, or a group containing it, would hit this check in
-fib6_add_rt2node_nh():
-
-	if (rt->nh->v6_blocked) {
-		NL_SET_ERR_MSG(extack, "Nexthop is being replaced by one IPv6 routes can not use");
-		err = -EINVAL;
-		goto unlock;
-	}
-
-The route add then fails with -EINVAL. This happens even though the
-replace is rejected and the nexthop stays valid for IPv6 the whole time.
-When RTNL serialized these operations, that route add would have
-succeeded.
-
-The error is transient, and the out: path always clears the flag, so no
-state is left inconsistent.
-
-Could the flag be set only after the checks that do not involve
-notifiers, to narrow the window? The notifier vetoes in
-replace_nexthop_single() and replace_nexthop_grp() would still fall
-inside it.
-
-The later patch in this series, "ipv6: fix nexthop race in
-ip6_route_info_create_nh() prefsrc check", only touches net/ipv6/route.c.
-So this behaviour seems unchanged at the end of the series.
+> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+> index 824f73ef45253..9e51424224a5a 100644
+> --- a/net/ipv6/route.c
+> +++ b/net/ipv6/route.c
 
 [ ... ]
+
+> @@ -3930,9 +3926,20 @@ static int ip6_route_info_create_nh(struct fib6_info *rt,
+>  	}
+>  
+>  	if (!ipv6_addr_any(&cfg->fc_prefsrc)) {
+> -		struct net_device *dev = fib6_nh->fib_nh_dev;
+> +		struct fib6_nh *fib6_nh;
+> +		bool ok;
+> +
+> +		/* Without RTNL, the nexthop can be replaced at any time:
+> +		 * nexthop_fib6_nh() may return NULL, and the old nh_info
+> +		 * is freed after an RCU grace period.
+> +		 */
+> +		rcu_read_lock();
+> +		fib6_nh = rt->nh ? nexthop_fib6_nh(rt->nh) : rt->fib6_nh;
+> +		ok = fib6_nh &&
+> +		     ipv6_chk_addr(net, &cfg->fc_prefsrc, fib6_nh->fib_nh_dev, 0);
+> +		rcu_read_unlock();
+>  
+> -		if (!ipv6_chk_addr(net, &cfg->fc_prefsrc, dev, 0)) {
+> +		if (!ok) {
+>  			NL_SET_ERR_MSG(extack, "Invalid source address");
+
+[Severity: Low]
+Should the NULL fib6_nh case get its own extack message here?
+
+With RTA_NH_ID set, nexthop_fib6_nh() returns NULL if the nexthop was
+replaced between fib6_check_nexthop() and this check by one IPv6 cannot
+use, for example an IPv4 nexthop or a group whose first member is not
+IPv6. That case is now folded into ok, so userspace sees "Invalid
+source address", even when RTA_PREFSRC is valid for the nexthop it
+configured.
+
+When the same race is caught by another check, the message names the
+actual cause. fib6_check_nexthop() in net/ipv4/nexthop.c reports:
+
+    "IPv6 routes can not use an IPv4 nexthop"
+
+and the v6_blocked check in fib6_add_rt2node_nh() in
+net/ipv6/ip6_fib.c reports:
+
+    NL_SET_ERR_MSG(extack, "Nexthop is being replaced by one IPv6 routes can not use");
+
+So the error text for one race depends on which check catches it.
+-EINVAL is still the right result. Could the !fib6_nh case set a
+nexthop-specific message instead?
+
+>  			err = -EINVAL;
+>  			goto out_release;
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216194412.603152-1-edumazet%40kernel.org
