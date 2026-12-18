@@ -1,73 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608322;
-	b=uxJ3TzydN6yb2ZCbYGgNAetGlfuy8COL04NKyvlbBd00n9bBGoIqeU6CR+Y4gFeHFzsz
-	 KG4uPi9W4jXNqmyTHy9M1VXxWaJyurZLWCOlHebpyLEPuPQSFQ2n55UskfA5frspgPXyT
-	 D2Uw9LVnohaa5hMhCrmgwaZ+KLcKX/Q7ALoLc7er70vqSTDB0PUIiib/ktCSEYMxAH6OY
-	 49vU4eKGiKHpga+jBVZSlXTAH2mpY4CuPSfY6upRn9hLX63Mx1WoAGHUuoaxZs0zT7WGg
-	 /ZbEzLCZAT2oE6IE4UMKysJS0wTi7KvLd7QELy4LWeyr44OBr/GdmHLcCr4XqcyYcKg==
+	t=1797608563;
+	b=BXS6ASIXAgSiGqMtXJA1e+9LbvJy5pvNW+aE9Cgs2yIsZpwbj9cu5gbrJxB9t6QaiO+C
+	 pHwRXq2Z9cAwbJqpMAw/KAGefmJ5c+Br5+BYaY5xiqbk/p5dNLRqYytt05lcDnwmMqGe+
+	 ZuYSAOrLRwUQGklBw2YAQ3nc9Z/DaW3nV5OdWJtjz5JUgcx75ckxYmBrUuT8F9124pJs6
+	 IaIG3+Shdv+FHrPGOKR83fFZL7hHYywoqQYdAhVjx7iSDQxSaOkmMAPUfDfEqVad2+XYX
+	 6FsxorRy03TR9GCxscgxEl40vdGfaz9MPDnhGpBXayPr5hQG/tGmPvtkykXVA8Cwxkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608322;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608563;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=dlTwF51x/LhN8z/T/dK84bm5jseipUI5oD2ZsGiewNY=;
-	b=YuCzadNwqbctiIN+RiaAyTQUQHfpBm36XDOVHwlxveCB5VNpoXU8dZnDmcZY5BJ4wQdi
-	 +kC5YbyvkjETU7DVMNGhIwWcfTqVLTgY7hOKhWS8rV4uz5YIS12B3pY0VFcxnAw8ToqAh
-	 2UhPkDSlcmBj80rRYYsAApBl9ylt23fBobd6f9dB5zRmeRGyiPpnEt9D8ukvQ4pCiq/W5
-	 YRbi9cz6VwZ5wpWQEJMBivHAH4sTlEE6hWJiOnA53u9xZ8TkP/Iek3q0X5iVgGSo5hIwk
-	 7TWuJ3+SNlkXJMPxOAf0p4KunzRpHyBVdMtF4/c4beCDND4ZAXkdyCVyFP1I6PF7GyA==
+	bh=km9q/L7oolYDgxXP3N3Dx0aa0f0Ku6auRj4PY/9E3kg=;
+	b=yZwCsvAKub/0pWojKEhAbUY/ShMuw25ooXI+LpNub1GCd7PgBYbXrJ4ijw2E5+u8sWFj
+	 VgT9vaxcM7FdqaTi54fkmJQERuuLb8imNRBQT8Q67zTVGT8oMyYIz5VOvFkxjFkKxnV6N
+	 SR+kH++69kuiyrZBdWj7JkBDQh2+aHr+pVxZNmHPbq5G3SHwAa7sxHi5pAdclakymmmmo
+	 7pvfgWFKdN14XJeKpiKS/5uyFvzbQB5UUTrnqJo+ILRqXPdb6zG+TsDXa9YarvZGedjBw
+	 D7KtK5qZOUnViqJSr/30+FNj8TT78TeuF18mu7nayvMQzzOpdbiPJ9gvFGKTRjljYjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NUOHZgn5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVWmGXU4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FA6C606A32D;
-	Fri, 18 Dec 2026 15:38:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F11606A32E;
+	Fri, 18 Dec 2026 15:42:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NUOHZgn5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38AA91F00AEA;
-	Fri, 18 Dec 2026 15:38:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVWmGXU4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 381C61F000DB;
+	Fri, 18 Dec 2026 15:42:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797608321;
-	bh=dlTwF51x/LhN8z/T/dK84bm5jseipUI5oD2ZsGiewNY=;
+	s=k20260515; t=1797608563;
+	bh=km9q/L7oolYDgxXP3N3Dx0aa0f0Ku6auRj4PY/9E3kg=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=NUOHZgn5krhDGgbaLGrwYHaDjTfzcf0FQ++NcSbXUQz24vJQWc0fieL9dwl3SYrA/
-	 N9F5zjxkCzLW4Ly5Srz3VGN/pQOKc3CZgigtAA7ymj85l0OgstHqgPMaNn74DlhL6a
-	 +JU8Y149XhQXa5kbdwmzio+QWti9SrPQOJ/jYtC4ZDqI5XWN2h14huveGoMQNmReQ2
-	 hNxHQJwCYJl/UwFv3H02UQ9YxSPDf1arVeGIKZ38TWTengrr902w8UEdi3IUbOatQA
-	 ABsqRpHxWrKBd60qi2ET0ybK4BrznBnzb/oihlYsxCMcX8ohnTBCifdr+ehSDi3m+T
-	 O3hRZfSO4TsJg==
-Date: Fri, 18 Dec 2026 07:38:40 -0800
+	b=eVWmGXU4124/XxULd8C3llSDkEt94q5vKKsb3DXvefQp/JMGQIkKKfsuFvo9pu6HT
+	 nr7973W8OQD2QLyNq4oR3BYXlpV3uLul+UIem0kJ6tVIQ1yM2vt7NQlkkEPmGb17lB
+	 WpbDbKhSyF4DaDbdDICFj8BHBy9zxEQh7mgseFGMUay86Dy5JydHYA7ASOms6nAj8a
+	 Kb3ML+wv76Xg3J0YRTyYda/RnvtGNWHRA9KJEeodV8t7bafEaHQxCd4V2oyEi4o24W
+	 m0UvYj5pkY2UiWMdCH9hxYzfOh5ahMjslLxoz2+gXmrf1sGn6F7Vp+scuDrnmvnFMt
+	 VeX8SonvvdU3Q==
+Date: Fri, 18 Dec 2026 07:42:42 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Petr Oros <poros@redhat.com>
-Cc: Paolo Abeni <pabeni@redhat.com>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Andrew Lunn
- <andrew+netdev@lunn.ch>, netdev@vger.kernel.org, Tony Nguyen
- <anthony.l.nguyen@intel.com>, Przemek Kitszel
- <przemyslaw.kitszel@intel.com>, Aleksandr Loktionov
- <aleksandr.loktionov@intel.com>, Simon Horman <horms@kernel.org>, Michal
- Swiatkowski <michal.swiatkowski@linux.intel.com>, Grzegorz Nitka
- <grzegorz.nitka@intel.com>, Paul Menzel <pmenzel@molgen.mpg.de>, Wojciech
- Drewek <wojciech.drewek@intel.com>, Marcin Szycik
- <marcin.szycik@linux.intel.com>, Martyna Szapar-Mudlaw
- <martyna.szapar-mudlaw@linux.intel.com>, Ivan Vecera <ivecera@redhat.com>,
- Alice Michael <alice.michael@intel.com>, Jacob Keller
- <jacob.e.keller@intel.com>, Jesse Brandeburg <jbrandeb@kernel.org>, Patryk
- Holda <patryk.holda@intel.com>, Rinitha S <sx.rinitha@intel.com>, Aaron Ma
- <aaron.ma@canonical.com>, intel-wired-lan@lists.osuosl.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v7 0/4] ice: fix DFLT Rx rule handling for promisc
- and switchdev
-Message-ID: <20261218073840.67374a32@kernel.org>
-In-Reply-To: <20261218073500.53b6d943@kernel.org>
-References: <20261202071642.2527605-1-poros@redhat.com>
-	<3891eada-4970-4494-a1c5-9097559e6f86@intel.com>
-	<4b925f1c-484c-434e-aaeb-dce328f3a21b@intel.com>
-	<20261218083524.94320-1-poros@redhat.com>
-	<20261218073500.53b6d943@kernel.org>
+To: Stefan Schmidt <stefan@datenfreihafen.org>
+Cc: davem@davemloft.net, pabeni@redhat.com, linux-wpan@vger.kernel.org,
+ alex.aring@gmail.com, miquel.raynal@bootlin.com, netdev@vger.kernel.org
+Subject: Re: pull-request: ieee802154 for net 2026-12-03
+Message-ID: <20261218074242.48f8328e@kernel.org>
+In-Reply-To: <20261203111447.305861-1-stefan@datenfreihafen.org>
+References: <20261203111447.305861-1-stefan@datenfreihafen.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,15 +61,19 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 18 Dec 2026 07:35:00 -0800 Jakub Kicinski wrote:
-> On Fri, 18 Dec 2026 09:35:21 +0100 Petr Oros wrote:
-> > Jacob and Tony acked this series on Dec 11 and it has been Under Review
-> > in patchwork since Dec 13. All four patches also have Reviewed-by from
-> > Ivan and Jacob, and the Sashiko findings are all answered in the thread.
-> > It still applies to net as of today. Is anything else blocking it?  
+On Thu,  3 Dec 2026 12:14:47 +0100 Stefan Schmidt wrote:
+> An update from ieee802154 for your *net* tree:
 > 
-> Please don't ping us if it's in patchwork.
-> Backlog is 1351 patches right now.
+> Hui Peng fixed problems in the ca8210, cc2520 and mcr20a drivers.
+> 
+> Joas Antonio dos Santos ensured that frame submissions are handled correctly in
+> corner cases for the atusb driver.
+> 
+> Wentao Liang fixes a pending urb in atusb and ensures references are relased in
+> fakelb and phy.
+> 
+> This will be my last pull request for ieee802154, I am stepping down as
+> maintainer. Miquel and Alex will review/ack patches on the list directly.
+> It has been an interesting decade. So long, and thanks for all the fish.
 
-That said this is so old IDK if the bot will reply.
-So in any case - applied, thanks!
+Pulled now, thanks for all the work Stefan! :(
