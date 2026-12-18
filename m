@@ -1,63 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.40
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797579913;
-	b=FSGQ+2AzBNIgsDkHFI0tiUEzDHQa81ZXLC3AC0RHFsR9vDI1IvCprZZ2a6+JLXxB/2s/
-	 TmoVCknfksPBQgiedI/8OKEtMshQISRHIfzjUWY4CQljO5gnQSHawLqmh3W07/LeObsAe
-	 2RWIP8+20YQEumSzN0/ei5ArhWXHcPwR0D3+tfEypDgjZMMjiOTOoZq/mPbIf+upr2+DT
-	 9kS1Ohd2UzOgQZOLQcz+LAEn2S55LIceyygAAB3FXXKGIqygWtf+UDFI1/CQ+y9ZWYOwQ
-	 wDWh4ZTMVg2YgEwZC07Uo2DSTD+r1J+V9JbjN8KqHHKx5sHsAQ/5O7QNT07YdmVU0EA==
+	t=1797580168;
+	b=MMyrJ9HQxFEYfxHLbppfahPqe6Jo7PhUH7/lLj+dLd9eEWRAaPMDx29BVT35dOxhpCx4
+	 yaZexRAZkBG1GFrieRNanceAn63dw8hT50jcwHzrNW8ghrqF3R8erZlcjANSDQbBtDz/L
+	 NSvpaPLLJDurUNhampns6FI9xaHVgr/NcAElZ9UJ/TSyKZLmuOC6kIaIr1qGsjk03riEQ
+	 4ce+1BivBe+GbHGthujOkuSe31W1bNmZu4UkEgKHuK+snaHdzXSWoOM14i64UTAXMxW6F
+	 ntcKQ0ic/zN1hFoZFRXKvCpPcnZRWVyuiCuFeSMRuSd71rv+2DOL/U1Qd/1Fh4Id/7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797579913;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NmnAfvzqh1M5+jVCmN4KGzel/YrQ4tJ2XSU4GRwhA2I=;
-	b=WYb3574OiJkWrs7PHOmca7BHWzNErYYLKVSrBn9osZ/nvlZQaqaAPAgBh8ccxg8YueCW
-	 QMtD//QZc7W0TFeYNc2GndSHmpmj+340Nwy28CSQ5PARJQMixSzVmnqQON7xk04N5a3DY
-	 QqjdeUTiSzQBeQLM01PVABzOWlaikS7J7Fi5cFDGp+3z4xbi8WdnmhdH0Ii3eO06LQRW7
-	 Sq5hM3AfajgXVPTjJyPoJoFFPHakbDHH7BDYwDon91sGAtr3GVEz00M2UoUyKFKivo66a
-	 9cXDevacM7Kf3LLAfY1bpSqN3C/GuPJzw7Vgr5+vXV/C7NT3Vc4eWjlhcLJeK4izDkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580168;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=yOTsvUi6rRmnii8R2oq8aqXM21DUNZZNOgHSF3zaFCQ=;
+	b=kkiW/VFMEhUk9MiTdvczUB672xuQA/zUFIb4wOR86vuhfO0GFp1iyX4v1tYUAH+uTSxm
+	 vDhtqiGbEsOW+4uQ5yV5mqgzeSilwQp7cI5ZiItyyvEk9ouSHDl1syQkkJHxuk1RUVKKO
+	 Nf8z1XjBW8EqBYUNVJ19pEXC8nl6CJrWrxVY55wr7eqSDuoycBsAHfpnnEIGoybc8Z7XR
+	 hdludl5HlS2W6npIKkxNGhd1RBcj3zub/dk3saDQXoR3Qdtsef95rSPxNqv8Yh9bSKKKZ
+	 6xKl3OMymgoy0uIO0/uRmR15lqXf0Qo4up6WuC9z5hMsoyLI2eW+/BPDoKVEoxrrFuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PPuk0e+w;
-	arc=none smtp.remote-ip=91.218.175.97
-Received: from mta0.migadu.com (out-97.mta0.migadu.com [91.218.175.97])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=V3r5DDIp;
+	arc=none smtp.remote-ip=195.10.208.40
+Received: from mout-b-210.mailbox.org (mout-b-210.mailbox.org [195.10.208.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D058606A338
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 07:45:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D058606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A89A7606A32D;
+	Fri, 18 Dec 2026 07:49:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A89A7606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PPuk0e+w
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=UwK4nm98pRxGCNoZrseth7WlL/gCw9D8jkxRKLwiYq8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797579910; v=1; x=1798184710;
- b=PPuk0e+wYaq75nxHimcDJIm+2cjVzBHOFd/sWrbS74Ug3iAP5H6RH5Zdc/lMwSOhBB707tu8
- EWjvCQCvQ7ytr2sKjfrrQJnWkxAT83koGWGL5uXHXNQBj8Xa4Un9AQiyVT3Sa76CagiUoPh2moG
- 5P+U0J1STE9IJTxmCyFREOzU=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 4f604abce8546cc0;
-	Fri, 18 Dec 2026 07:45:09 +0000
-X-Mizu-Trace-ID: 4f604abce8546cc0
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 18 Dec 2026 15:44:51 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Stella Stamou <sstamou@redhat.com>
-Cc: davem@davemloft.net, edumazet@kernel.org, horms@kernel.org,
-	kuba@kernel.org, linux-kselftest@vger.kernel.org,
-	liuhangbin@kylinos.cn, netdev@vger.kernel.org, pabeni@redhat.com,
-	shuah@kernel.org, willemb@google.com
-Subject: Re: [PATCH net-next v4] selftests: net: nat6to4.sh: clean up network
- namespace on exit
-Message-ID: <ayTkc0rfokDCkoYw@fedora>
-References: <20261215110149.39630-2-sstamou@redhat.com>
- <20261217172743.116394-1-sstamou@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=V3r5DDIp
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jrKYB2HkwzFqWc;
+	Fri, 18 Dec 2026 08:49:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1797580158;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yOTsvUi6rRmnii8R2oq8aqXM21DUNZZNOgHSF3zaFCQ=;
+	b=V3r5DDIp+VSYWitg9DGX9ehK43ZBvtYiIblsRqIj2saBiHfQ0c3DBaJ/FHA3Bf/teN1o5W
+	2+z8AsQwjXklRXeeswfZPi8yNqbgD0/Xzlr9IhtmJvc3mhSsW63vmp6vsslM3xQbkykrM8
+	rsBy1e/QiNUqPI/6xpmk9tj8tJt2WJBHr+rP/8CF5xQHuDtTKfuz/QNG3rnG5h8v2jVoIo
+	8XHCimg0kTnJqX1ZG89JvqkTwvToYfHtX506aDZbWNfiqCIBwRczPP15L06dz/e4srUNjx
+	M5aFCuYZ7HVDk9+sHN1CU1T91zw5VNy1BpYSjezpTky8YOCGV6g30AJfrGZXkA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: lvjunyu <lvjunyu@cmss.chinamobile.com>
+Cc: pablo@netfilter.org,
+	fw@strlen.de,
+	phil@nwl.cc,
+	netfilter-devel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	coreteam@netfilter.org
+Subject: Re: [PATCH v6 0/2] netfilter: Fix stale outer UDP checksum on VXLAN encapsulated packets
+Date: Fri, 18 Dec 2026 08:49:10 +0100
+Message-ID: <20261218074911.62758-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217112931.303806-1-lvjunyu@cmss.chinamobile.com>
+References: <20261217112931.303806-1-lvjunyu@cmss.chinamobile.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,70 +77,31 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217172743.116394-1-sstamou@redhat.com>
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jrKYB2HkwzFqWc
 
-Hi Stella,
-On Thu, Dec 17, 2026 at 06:27:43PM +0100, Stella Stamou wrote:
-> tools/testing/selftests/net/nat6to4.sh does not clean up the
-> created namespace on exit. This was verified by executing:
-> 
-> ip netns list
-> ./nat6to4.sh
-> ip netns list
-> 
-> Fix this by enabling set -e and an EXIT trap right after creating
-> the namespace, so the test's exit status is not overwritten.
-> 
-> Signed-off-by: Stella Stamou <sstamou@redhat.com>
-> ---
-> v4: Add set -e and exit if netns add fails
-> v3: Set the trap after "ip netns add" succeeds, so a failed
-> namespace creation doesn't try to delete a namespace that was
-> never created.
-> v2: Clean up the network namespace inside an EXIT trap instead of
-> directly after the main test body.
-> 
->  tools/testing/selftests/net/nat6to4.sh | 10 +++++++++-
->  1 file changed, 9 insertions(+), 1 deletion(-)
-> 
-> diff --git a/tools/testing/selftests/net/nat6to4.sh b/tools/testing/selftests/net/nat6to4.sh
-> index 0ee859b622a4..5ea954524110 100755
-> --- a/tools/testing/selftests/net/nat6to4.sh
-> +++ b/tools/testing/selftests/net/nat6to4.sh
-> @@ -1,9 +1,17 @@
->  #!/bin/bash
->  # SPDX-License-Identifier: GPL-2.0
->  
-> +set -e
-> +
-> +cleanup() {
-> +   ip netns delete "${NS}"
-> +}
-> +
->  NS="ns-peer-$(mktemp -u XXXXXX)"
->  
-> -ip netns add "${NS}"
-> +ip netns add "${NS}" || exit 1
+On Thu, 17 Dec 2026 19:29:29 +0800, lvjunyu <lvjunyu@cmss.chinamobile.com> wrote:
+> The CHECKSUM_PARTIAL seed assumption in inet_proto_csum_replace*()
+> itself is the underlying root cause shared by all the callers; a
+> net/core fix covering every user is being pursued separately, this
+> series keeps the fixes local to the netfilter callers until that
+> lands.
 
-Here is my bad. I just checked the iproute2 code: `netns add` always
-returns 1 on failure. So this `exit 1` is redundant with `set -e`.
+FWIW I think that is the right fix (please Cc me on that patch when you
+send it), unlike the current series: landing a temporary
+ip_summed-flipping workaround into netfilter + stable knowing that the
+proper fix is on the way creates unnecessary churn. The blamed commit is
+10 years old, so waiting for a few revisions on net/core shouldn't hurt.
 
-> +trap cleanup EXIT
-> +
->  ip -netns "${NS}" link set lo up
->  ip -netns "${NS}" route add default via 127.0.0.2 dev lo
->  
-> -- 
-> 2.56.1
-> 
+However, I'm not a maintainer so I won't block on this.
 
-BTW, please do not reply the previous thread when you post new version.
+A couple of points you might want to consider for v7:
+- __udp_manip_pkt and nf_flow_skb_lco can already use the ordering I
+  suggested in v5 to avoid loading skb_shinfo in the common case;
+- your SoB tag landed after --- in both patches, so git am will drop it.
 
-With that update, please feel free to add
+Regards,
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-
----
-pw-bot: cr
+-- 
+Ralf Lici
+Mandelbit Srl
