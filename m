@@ -1,95 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797559072;
-	b=TWXQ5sRn3AacpbfbSSEIwz47/0JYTcCdSvvAhiCpkmlY4vd1XNh9ZeisAaoLluWQ9HJ4
-	 1/cGqL8NjDNYQAQ2O/OsV4wpEuXgL7WZn6HlaOzbluPcPLc1yIyZ2NlIn9h3A6chNbnMT
-	 tu2Sjad0LT/uKxQkB9d0ULeHdAmUpSxc9YVsslWS/qq10FNcmj6goECDhlD1DSE3h4d6s
-	 P9Xtq+8Bg0ejvnYsLw0qsJC5aSGUNDH46X8AXTzp7M8FTm1+EBvm+7/8Bi3j0OuvxaqhT
-	 faCOF9bZLghqMKn58RWY11hEIe8LaJkXpgftKIo/cFRQVLEjIYQGoUwNXCIj/3k5UNw==
+	t=1797559088;
+	b=5S+9b1CFX7LNo12CIk+agpurc4Uv8KgF8aUxNgNHuQuBsJR69igm7EIjHx0fWbfltWSL
+	 j5Wa7Z9ppbECvB2w+aHrZdDqen2pm7Oc/3xGnnXvNkrmH7N6qXgda3aLZ3Kdc4U9bT6Td
+	 cuHS4MdVHsW+MF8iWG7ZSnbqjR8M0yH7EfnpdIiFW0B5vmh/o1hCA0Pld4YRPZAvsyuon
+	 f/UqPd8hATP3/ZJ6uf63IrnEixUVKPaxYUzXfxevlOpJs7ysC02/N6XLZOCpzOXISTpfF
+	 bd8upmNmF/Q5Ztuxc/cGUyRe8mPYEc4LdG1VlShBjSc0MkLbssBAWTHENZ8PJMq3Vow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797559072;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797559088;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=LKpabB4qvE1q9CSfU+GDLqHT2yw0Bw95OYW7IV9gBus=;
-	b=lQEwIJ2jB0KM97/Xl4KxdILv2AIt+QnLPhUDnBFqBJYqu5CcrC2udv1ixrVSmCJLr6K5
-	 SzKkoAJmRqVJVGH98wMu6ODlvl7P4P89p0KobAzy4nL/5l/1DOUbGZgQMHxO/Y0YwKa59
-	 6EgXxgJU355RwaQQlCKec8lP0+95gKb1+huLIHFJ0NaYcG34KeXCHa5E8Yw25y8fv5xNW
-	 /WGHO4LFHnx9MvB4hQiievbL7z9JHuj4+0vh9+UKPWylHi3l/Ew5o3WQF2sNThcoSzQSP
-	 lvA3D/hT8OZm4AHYiwGza+fFkfaHFdUu8JQ8++e0WKAvXqWOq9MGLIF3O+ZuwNOw/gQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=r5UsHj5DiNGIfYkPaKEF4YuJoDgX+xhZOZwc5aQq5D0=;
+	b=Wdfq38l88fs4jqrX5o/gCLz9tn7iykiquSUfXzTnli+SiA4GqOyEg5Ust904DBcA0lLy
+	 cd2xKCaqsbLCZtmIFioaojq4CU5X4GJL/9bmJ2HfRiTw35SPYbTbOOod4T+WULr9QFSOo
+	 /ZYPwkvKxk5sCZu5TYxqyXx5PjMcDLYhjuy2pyw7sMveVSPyjl0WVHuqB/QwBtasPqeIc
+	 dhvPYg7oY/3rVLV60aaNB/KunJDi4KhM8K3dZujk/O0RjKzDD5ldrssMyoeXw4m2YYdkI
+	 himSr+dHq2XRie7hUVw6KrWn1kEK1o6gsBqPryUHLTJGaPaejzOZeZ5y2TEbHXRCC3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hEHkVUIm;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VAenTiVj;
+	arc=none smtp.remote-ip=209.85.215.199
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B500606A33E
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 01:57:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B500606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B99606A33C
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 01:58:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05B99606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hEHkVUIm
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f0634667aaso767605ad.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:57:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VAenTiVj
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdd9fa2a558so1269279a12.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:58:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797559068; x=1798163868; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LKpabB4qvE1q9CSfU+GDLqHT2yw0Bw95OYW7IV9gBus=;
-        b=hEHkVUIm7v1qwJ3s7bUwKfXPCs6hchyBxL0F/gvUaiU+2e4vICA5oOhC8lay0SCDTc
-         kVR0zz2ri1tLAxkL035ImmkKp81l203H/v5MUPGOKCl4zZ1N6QIhhV4XpEk7XdpQmYI4
-         We+zbd3X+dcMsOrnR8JV1XVl0CL0xX38K8yZ+9pfbC3M21uZXht/KmrIeDb095csmEDA
-         QrLfwrPtqODQHBQnTqqnZ5V907dWu1zeZe4th+7gYYMgZv6ZOKXLcEu3dvpW4f4JTp76
-         RFy2Rg19MSA8yOcT0mj5Ol2SKlfchx+DQCznBoJu4KSvIrpsleJd4JleZ4iO8YWef3Fq
-         B9hw==
+        d=google.com; s=20260707; t=1797559083; x=1798163883; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=r5UsHj5DiNGIfYkPaKEF4YuJoDgX+xhZOZwc5aQq5D0=;
+        b=VAenTiVjTiuCkU4ncInnUfnbkDkGpiqyiYXaoope1+EMETME3ukaGufVF9vUyr3UUU
+         NU6q/G13Tt/Yh/sl3Wwh6whdn3TZG0Aw7SjAmEIwOm2AAq5OK1DOaHv5NrXEHFR9Y+Pa
+         6fvKhtiezQmHQDOhq01On6T2AdFTbrMEqMwE1Sr01MidvejITdxnmCplBFqAWQ1ctYii
+         kfRlEEjRkRUepkpulhe7W/N3+NmN6xis586bdVaDV3urcTzl8vE2bqB5QfJTTz2EDfdr
+         KnFROHN0wU8PSX1qqDTcJObM24t6t5t//K8el797XUvQXJUqaknKE0zWX8O5imrNytHz
+         tC1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797559068; x=1798163868;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LKpabB4qvE1q9CSfU+GDLqHT2yw0Bw95OYW7IV9gBus=;
-        b=fVdpo8gBcs809JeRJSu4XKXcbMNVg8gCTyKl9dbFgFjTQ70KweODdFeHFXt6pPphk+
-         1HzAKT14/hajjQG45WEuSYGEmgsl6o57SW8zJnwAP6K7/jXR4UlgHLjm02mUGk7RILsH
-         qhJv532EL9cMd54hvhv7woUDNrrucuGaDks59OGf81eF9Z2cnkRYOfBQdhOof05O35rG
-         czML1CCw61Hy/SvFgDwUH9IZlTrYUJ+W+rcEjj/VF+NB7ooPOOLqOEVM42/yUzbXXZkO
-         mWux7ZUjRHfqEYo3idBmvG1BGusdvYAi92NrxdMPRzYzqkm4BT+KcTrOaT/Gz1WsWcrJ
-         hR8Q==
-X-Gm-Message-State: AB4q+uFJXA2yiqpQAhg0+cz0dCigwjNBWI0TD9YIjZhhJMpfX8ja85hS
-	sytdj3Fiv3nAlW42a7Lg93QRQ2W7Tljji4febU3Pzq1BC9j2K/Aq3q5F
-X-Gm-Gg: AZFdTZdgNn4R+nNIaY+EgO5k9BB5Bs7gDIZ2VVs3+potrtLlEnlKsotR082VM8IoaOO
-	wsT5TqaV4MsWHaJB6BrSBnw0vsdaIUVFWrJ5zYfdjwpEvKNwQaHOwoVoP1hMuESGmGOFPLMtg0q
-	emNG1ribbBoQIx8hkQ5cx0ItkF/KZYKzRQWwTsDFvVhDMXGVtcajvDZ4nDRfhSw7DuNvfYZd9Uy
-	u8YI3dIHL7DZD04bzD45GGkUnwnHGkwHY9MIM3VEpqA0McXwTTlZvJGsOq2HKAUexSgW+/aywPX
-	7V3erzTmRNZ3IJEXzdvL62/NoWvFfnM7yBKPsmmZzwdlxN5bSApxkYZXsCr4M9yhQcOOgf1vBLX
-	uOus4qRvTvO36eF73dq8eqHDC+gDSGDo/LtXn+In44rR6l+cE3XeMqYzpYJp5EsvWsQrpbQ+DWM
-	oYn8o64sJkp0BZWj4O00UdY2zYUzQQZxXYM5RXIX3mnURDrhcVQamIUSJi7/GQJC3RwCbHjWsyP
-	ehqIe4G6IH91VyxMU/8f8X7YcgYU1R7S8imjKvUFF6qTp9x69Qcrg7g9y9CH3YJUfvp4uwDVzrz
-	MOc2LQVEVYSAnG0MMIh5HTP3AbzTWhXzjKSFA5Z0TiohE6g8khf1HkkfQlREtFrjCS0sDOOoAW7
-	BGKMhy4VNKmdMQYsghcfWzm5aezpAD6I4cJOkRDKXTNLFha8JXBNbuz9XHDJTszvWeFMn
-X-Received: by 2002:a17:902:fc8f:b0:2f0:a586:81da with SMTP id d9443c01a7336-2f53b163790mr37800275ad.0.1797559068162;
-        Thu, 17 Dec 2026 17:57:48 -0800 (PST)
-Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509ba4d97sm84465715ad.52.2026.12.17.17.57.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 17:57:47 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: Oliver Neukum <oneukum@suse.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] net: usb: usbnet: preserve EVENT_UNPLUG and close disconnect teardown races
-Date: Fri, 18 Dec 2026 09:57:42 +0800
-Message-Id: <20261218015742.2804569-1-shunsheng1218@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        d=1e100.net; s=20260707; t=1797559083; x=1798163883;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=r5UsHj5DiNGIfYkPaKEF4YuJoDgX+xhZOZwc5aQq5D0=;
+        b=uhnNztyVWxn/PFShXrWMBFB5L2a/KYxBrzJ9PwW5//w4akUphFfArxUEubA3d7Knm3
+         7dA5+0LGXfCBTgjDk5YEdaylEyplBptkeBJZG0O+IEPYZbI0srEXIvSsDkT7NCysRWXV
+         Vt2RzvXaUtll4o1oG+RKDvM6K2QVmSc4cFu3NEwK5dSr1XaiRAgSwN3czTGk594p1IrH
+         UlXcLFYkqqv1aCbqWi4m1WQP3lRut3PTb3ssbq7lgf1Ig8cytxjjBLA95fv1ztGnWiDe
+         MFCvPsnNiL0WOMLZxgKBPO+utlURkIjqOUJW4SOG2t67qZNeEbeBtzzj+PLOA1IowCgz
+         fyqA==
+X-Forwarded-Encrypted: i=1; AL+hErHT6BNffpG+3QYR5ye+CGtlbSZp5OJCLBceXCdJ4Jf4yqxSwVyd8D6ZchOvMbwyqQES8z0oZk0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFsqP+yYWxefnDMMuK6GeVxH1eusCewnwcrGJu9ld9xdAnFCHJf
+	C28/wFbao8R1aMnNGQ/C6Ao29zFcxD3JSWZ/PPiHSZ/RRby36kVnM5Bvcas0S9dfnbUkIwVaF8h
+	9FO4nVg==
+X-Received: from pgbfq25.prod.google.com ([2002:a05:6a02:2999:b0:ce1:696b:2d75])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a21:6104:b0:40d:7d3f:dc3
+ with SMTP id adf61e73a8af0-429e88a2e3emr3970841637.21.1797559083195; Thu, 17
+ Dec 2026 17:58:03 -0800 (PST)
+Date: Fri, 18 Dec 2026 10:58:02 +0900
+In-Reply-To: <CAL4Wiio1j6aUZzxbN_Yh-WDisFR2+NTMxg_BvTVxdgLbPx1QTw@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,199 +79,308 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261216072809.1914227-1-kuniyu@google.com> <20261216072809.1914227-6-kuniyu@google.com>
+ <CAL4Wiio1j6aUZzxbN_Yh-WDisFR2+NTMxg_BvTVxdgLbPx1QTw@mail.gmail.com>
+Message-ID: <aySTCIHU9MYobVod@google.com>
+Subject: Re: [PATCH v1 net-next 5/6] tcp: Sort reuseport groups in lhash2.
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: Eric Dumazet <edumazet@kernel.org>
+Cc: Neal Cardwell <ncardwell@google.com>, "David S . Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org, 
+	"Paul E. McKenney" <paulmck@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, 
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>, Joel Fernandes <joelagnelf@nvidia.com>, 
+	Josh Triplett <josh@joshtriplett.org>, Boqun Feng <boqun@kernel.org>, 
+	Uladzislau Rezki <urezki@gmail.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Lai Jiangshan <jiangshanlai@gmail.com>, 
+	Zqiang <qiang.zhang@linux.dev>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Commit 04e906839a05 ("usbnet: fix cyclical race on disconnect with work
-queue") introduced EVENT_UNPLUG (usbnet_going_away()) and a two-pass
-work/timer cancellation sequence in usbnet_stop(), but several disconnect
-gaps remain:
+On Wed, 16 Dec 2026 12:49:05 +0100, Eric Dumazet wrote:
+> Le mer. 16 d=C3=A9c. 2026 =C3=A0 08:28, Kuniyuki Iwashima <kuniyu@google.=
+com> a =C3=A9crit :
+> >
+> > inet_lhash2_lookup() and inet6_lhash2_lookup() immediately return
+> > a socket from a reuseport group once a matching SO_REUSEPORT listener
+> > beats hiscore, without scanning the rest of the lhash2 bucket.
+> >
+> > Currently, inet_hash() only appends AF_INET6 SO_REUSEPORT listeners
+> > to the tail of the bucket and prepends all other listeners to the
+> > head.
+> >
+> > As a result, listener selection depends on listen() order and does
+> > not always pick the highest-priority listener.
+> >
+> > For example, if sk1 and sk2 below both enable SO_REUSEPORT and sk1
+> > calls listen() before sk2, sk2 is placed ahead of sk1 in the same
+> > lhash2 bucket:
+> >
+> >         addr            sk->sk_bound_dev_if
+> >   sk1 : 192.168.0.1:80                 eth1
+> >   sk2 : 192.168.0.1:80                    0
+> >
+> > Then, packets to 192.168.0.1:80 arriving on eth1 match sk2 first
+> > and immediately return from inet_lookup_reuseport(), even though
+> > sk1 has a higher score.
+> >
+> > The same issue happens when a lower-score SO_REUSEPORT listener
+> > is prepended ahead of a higher-score non-reuseport listener.
+> >
+> > Let's store a group score in struct sock_reuseport and sort
+> > reuseport groups in lhash2.
+> >
+> > The order is non-reuseport to reuseport, and reuseport groups
+> > are sorted by the score in the descending order.
+> >
+> > Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+> > ---
+> > Cc: "Paul E. McKenney" <paulmck@kernel.org>
+> > Cc: Frederic Weisbecker <frederic@kernel.org>
+> > Cc: Neeraj Upadhyay <neeraj.upadhyay@kernel.org>
+> > Cc: Joel Fernandes <joelagnelf@nvidia.com>
+> > Cc: Josh Triplett <josh@joshtriplett.org>
+> > Cc: Boqun Feng <boqun@kernel.org>
+> > Cc: Uladzislau Rezki <urezki@gmail.com>
+> > Cc: Steven Rostedt <rostedt@goodmis.org>
+> > Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+> > Cc: Lai Jiangshan <jiangshanlai@gmail.com>
+> > Cc: Zqiang <qiang.zhang@linux.dev>
+> > ---
+> >  include/linux/rculist_nulls.h | 21 +++++++++++++++++++
+> >  include/net/sock.h            |  6 ++++++
+> >  include/net/sock_reuseport.h  |  5 +++--
+> >  net/core/sock_reuseport.c     | 18 ++++++++++++++++
+> >  net/ipv4/inet_hashtables.c    | 39 +++++++++++++++++++++++++++++------
+> >  5 files changed, 81 insertions(+), 8 deletions(-)
+> >
+> > diff --git a/include/linux/rculist_nulls.h b/include/linux/rculist_null=
+s.h
+> > index a97c3bcb1656..89373063442b 100644
+> > --- a/include/linux/rculist_nulls.h
+> > +++ b/include/linux/rculist_nulls.h
+> > @@ -152,6 +152,27 @@ static inline void hlist_nulls_add_tail_rcu(struct=
+ hlist_nulls_node *n,
+> >         }
+> >  }
+> >
+> > +/**
+> > + * hlist_nulls_add_before_rcu
+> > + * @n: the element to add to the hash list, which must be private.
+> > + * @next: hlist node to add it before, which must be non-NULL.
+> > + *
+> > + * Description:
+> > + * Adds the specified element @n before the specified hlist_nulls_node=
+ @next,
+> > + * while permitting racing traversals.
+> > + *
+> > + * Same rules with hlist_nulls_add_head_rcu() and hlist_nulls_add_tail=
+_rcu()
+> > + * are applied.
+> > + */
+> > +static inline void hlist_nulls_add_before_rcu(struct hlist_nulls_node =
+*n,
+> > +                                             struct hlist_nulls_node *=
+next)
+> > +{
+> > +       WRITE_ONCE(n->pprev, next->pprev);
+> > +       WRITE_ONCE(n->next, next);
+> > +       rcu_assign_pointer(hlist_nulls_pprev_rcu(n), n);
+> > +       WRITE_ONCE(next->pprev, &n->next);
+> > +}
+> > +
+> >  /* after that hlist_nulls_del will work */
+> >  static inline void hlist_nulls_add_fake(struct hlist_nulls_node *n)
+> >  {
+> > diff --git a/include/net/sock.h b/include/net/sock.h
+> > index cf1aa5750cb6..3ce20e517217 100644
+> > --- a/include/net/sock.h
+> > +++ b/include/net/sock.h
+> > @@ -933,6 +933,12 @@ static inline void __sk_nulls_add_node_tail_rcu(st=
+ruct sock *sk, struct hlist_nu
+> >         hlist_nulls_add_tail_rcu(&sk->sk_nulls_node, list);
+> >  }
+> >
+> > +static inline void __sk_nulls_add_node_before_rcu(struct sock *sk,
+> > +                                                 struct hlist_nulls_no=
+de *next)
+> > +{
+> > +       hlist_nulls_add_before_rcu(&sk->sk_nulls_node, next);
+> > +}
+> > +
+> >  static inline void sk_nulls_add_node_rcu(struct sock *sk, struct hlist=
+_nulls_head *list)
+> >  {
+> >         sock_hold(sk);
+> > diff --git a/include/net/sock_reuseport.h b/include/net/sock_reuseport.=
+h
+> > index 5fe60bb1c47a..edcb9bcafcc8 100644
+> > --- a/include/net/sock_reuseport.h
+> > +++ b/include/net/sock_reuseport.h
+> > @@ -23,8 +23,9 @@ struct sock_reuseport {
+> >         unsigned int            synq_overflow_ts;
+> >         /* ID stays the same even after the size of socks[] grows. */
+> >         unsigned int            reuseport_id;
+> > -       unsigned int            bind_inany:1;
+> > -       unsigned int            has_conns:1;
+> > +       unsigned short          bind_inany:1;
+> > +       unsigned short          has_conns:1;
+> > +       unsigned short          score;
+> >         struct bpf_prog __rcu   *prog;          /* optional BPF sock se=
+lector */
+> >         struct sock             *socks[] __counted_by(max_socks);
+> >  };
+> > diff --git a/net/core/sock_reuseport.c b/net/core/sock_reuseport.c
+> > index 7fe23859d871..382d465d534b 100644
+> > --- a/net/core/sock_reuseport.c
+> > +++ b/net/core/sock_reuseport.c
+> > @@ -187,6 +187,19 @@ static struct sock_reuseport *__reuseport_alloc(un=
+signed int max_socks)
+> >         return reuse;
+> >  }
+> >
+> > +static unsigned short reuseport_compute_score(struct sock *sk)
+> > +{
+> > +       unsigned short score =3D 0;
+> > +
+> > +       if (sk->sk_family =3D=3D AF_INET)
+> > +               score |=3D REUSEPORT_SCORE_IPV4;
+> > +
+> > +       if (sk->sk_bound_dev_if)
+> > +               score |=3D REUSEPORT_SCORE_IFINDEX;
+> > +
+> > +       return score;
+> > +}
+> > +
+> >  int reuseport_alloc(struct sock *sk, bool bind_inany)
+> >  {
+> >         struct sock_reuseport *reuse;
+> > @@ -215,6 +228,8 @@ int reuseport_alloc(struct sock *sk, bool bind_inan=
+y)
+> >                  */
+> >                 if (bind_inany)
+> >                         reuse->bind_inany =3D bind_inany;
+> > +
+> > +               reuse->score =3D reuseport_compute_score(sk);
+> >                 goto out;
+> >         }
+> >
+> > @@ -235,6 +250,7 @@ int reuseport_alloc(struct sock *sk, bool bind_inan=
+y)
+> >         reuse->bind_inany =3D bind_inany;
+> >         reuse->socks[0] =3D sk;
+> >         reuse->num_socks =3D 1;
+> > +       reuse->score =3D reuseport_compute_score(sk);
+> >         reuseport_get_incoming_cpu(sk, reuse);
+> >         rcu_assign_pointer(sk->sk_reuseport_cb, reuse);
+> >
+> > @@ -280,6 +296,7 @@ static struct sock_reuseport *reuseport_grow(struct=
+ sock_reuseport *reuse)
+> >         more_reuse->bind_inany =3D reuse->bind_inany;
+> >         more_reuse->has_conns =3D reuse->has_conns;
+> >         more_reuse->incoming_cpu =3D reuse->incoming_cpu;
+> > +       more_reuse->score =3D reuse->score;
+> >
+> >         memcpy(more_reuse->socks, reuse->socks,
+> >                reuse->num_socks * sizeof(struct sock *));
+> > @@ -400,6 +417,7 @@ static int reuseport_resurrect(struct sock *sk, str=
+uct sock_reuseport *old_reuse
+> >
+> >                 reuse->reuseport_id =3D id;
+> >                 reuse->bind_inany =3D bind_inany;
+> > +               reuse->score =3D reuseport_compute_score(sk);
+> >         } else {
+> >                 /* Move sk from the old group to the new one if
+> >                  * - all the other listeners in the old group were clos=
+e()d or
+> > diff --git a/net/ipv4/inet_hashtables.c b/net/ipv4/inet_hashtables.c
+> > index 95b577224c6e..bcfd4b51ad4f 100644
+> > --- a/net/ipv4/inet_hashtables.c
+> > +++ b/net/ipv4/inet_hashtables.c
+> > @@ -794,6 +794,32 @@ static int inet_reuseport_add_sock(struct sock *sk=
+,
+> >         return reuseport_alloc(sk, inet_rcv_saddr_any(sk));
+> >  }
+> >
+> > +static void inet_reuseport_hash_sock(struct sock *sk,
+> > +                                    struct inet_listen_hashbucket *ilb=
+2)
+> > +{
+> > +       const struct hlist_nulls_node *node;
+> > +       struct sock_reuseport *reuse;
+> > +       unsigned short score;
+> > +       struct sock *sk2;
+> > +
+> > +       reuse =3D rcu_dereference_protected(sk->sk_reuseport_cb, 1);
+> > +       score =3D reuse->score;
+> > +
+> > +       sk_nulls_for_each_rcu(sk2, node, &ilb2->nulls_head) {
+> > +               if (!sk2->sk_reuseport)
+> > +                       continue;
+> > +
+> > +               reuse =3D rcu_dereference_protected(sk2->sk_reuseport_c=
+b, 1);
+> > +               if (reuse->score > score)
+> > +                       continue;
+>=20
+> This relies on sk2->sk_reuseport implying a non NULL
+> sk2->sk_reuseport_cb for every hashed listener.
+>=20
+> I went through the writers of sk_reuseport (sk_setsockopt(),
+> sock_set_reuseport() from sunrpc, MPTCP, SMC) and this holds after
+> patch 2, but a single future direct writer would turn this into a
+> NULL deref under the bucket lock.
+>=20
+> Testing the pointer instead of the flag would be more robust, at no
+> cost:
+>=20
+>                reuse =3D rcu_dereference_protected(sk2->sk_reuseport_cb, =
+1);
+>                if (!reuse || reuse->score > score)
+>                        continue;
 
-usbnet_stop() still does dev->flags = 0 right before cancelling work and
-timers, which clears EVENT_UNPLUG set by usbnet_disconnect() and lets
-concurrent callbacks re-queue kevent or bh_work. In addition,
-usbnet_start_xmit() does not check usbnet_going_away() under
-dev->txq.lock, intr_complete() still runs ->status() and resubmits
-dev->interrupt after EVENT_UNPLUG is set, and rx_submit(), rx_complete(),
-and tx_complete() can schedule bh_work or arm dev->delay while the
-interface is closing or unplugging.
+Makes sense, will use that.
 
-Teardown also misses pending URBs and work for FLAG_AVOID_UNLINK_URBS
-drivers (which skip usbnet_terminate_urbs() in usbnet_stop(), or may
-already be down when unplugged), and usbnet_disconnect() kills
-dev->interrupt only after ->unbind(), leaving ->status() callbacks
-able to race with subdriver work cancellation and private data teardown
-whenever the status endpoint is not already flushed before disconnect
-(such as two-interface CDC drivers unbinding the data interface first or
-drivers using soft_unbind).
+Thanks !
 
-Preserve EVENT_UNPLUG atomically via set_mask_bits() in usbnet_stop(),
-reject new opens and drop TX submissions under dev->txq.lock once
-going away, bail out of intr_complete() before ->status() and before
-resubmitting when going away, and gate error retries/throttling on
-EVENT_DEV_OPEN and !usbnet_going_away(). On disconnect, terminate URBs in
-usbnet_stop() when unplugging (or under rtnl_lock() before
-unregister_netdevice() if already down), and kill dev->interrupt and
-drain delay, bh_work, and kevent before invoking ->unbind().
 
-Found by code inspection with AI assistance and verified in QEMU.
-
-Fixes: 04e906839a05 ("usbnet: fix cyclical race on disconnect with work queue")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
----
-Tested in QEMU over dummy_hcd with KASAN, lockdep, DEBUG_OBJECTS, and a
-full-disconnect-tail usb_submit_urb() kprobe across multi-threaded TX +
-unplug, TX error injection, reopen cycles, FLAG_AVOID_UNLINK_URBS
-down-state unplug, and a synthetic status/work/ep0-shutdown unbind test
-using USB_CDC_NOTIFY_RESPONSE_AVAILABLE under both soft_unbind=0 and
-soft_unbind=1 (upstream sierra_net does not set soft_unbind=1; no
-physical USB Ethernet or Sierra hardware tested).
-
- drivers/net/usb/usbnet.c | 48 ++++++++++++++++++++++++++++++++++------
- 1 file changed, 41 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/net/usb/usbnet.c b/drivers/net/usb/usbnet.c
-index 5f39e54cca87a..6036e7973fd8c 100644
---- a/drivers/net/usb/usbnet.c
-+++ b/drivers/net/usb/usbnet.c
-@@ -20,7 +20,9 @@
- #include <linux/module.h>
- #include <linux/hex.h>
- #include <linux/init.h>
-+#include <linux/bitops.h>
- #include <linux/netdevice.h>
-+#include <linux/rtnetlink.h>
- #include <linux/etherdevice.h>
- #include <linux/ctype.h>
- #include <linux/ethtool.h>
-@@ -193,6 +195,9 @@ static void intr_complete(struct urb *urb)
- 	struct usbnet	*dev = urb->context;
- 	int		status = urb->status;
- 
-+	if (usbnet_going_away(dev))
-+		return;
-+
- 	switch (status) {
- 	/* success */
- 	case 0:
-@@ -214,6 +219,9 @@ static void intr_complete(struct urb *urb)
- 		break;
- 	}
- 
-+	if (usbnet_going_away(dev))
-+		return;
-+
- 	status = usb_submit_urb(urb, GFP_ATOMIC);
- 	if (status != 0)
- 		netif_err(dev, timer, dev->net,
-@@ -553,7 +561,9 @@ static int rx_submit(struct usbnet *dev, struct urb *urb, gfp_t flags)
- 		default:
- 			netif_dbg(dev, rx_err, dev->net,
- 				  "rx submit, %d\n", retval);
--			queue_work(system_bh_wq, &dev->bh_work);
-+			if (test_bit(EVENT_DEV_OPEN, &dev->flags) &&
-+			    !usbnet_going_away(dev))
-+				queue_work(system_bh_wq, &dev->bh_work);
- 			break;
- 		case 0:
- 			__usbnet_queue_skb(&dev->rxq, skb, rx_start);
-@@ -643,7 +653,9 @@ static void rx_complete(struct urb *urb)
- 	case -ETIME:
- 	case -EILSEQ:
- 		dev->net->stats.rx_errors++;
--		if (!timer_pending(&dev->delay)) {
-+		if (test_bit(EVENT_DEV_OPEN, &dev->flags) &&
-+		    !usbnet_going_away(dev) &&
-+		    !timer_pending(&dev->delay)) {
- 			mod_timer(&dev->delay, jiffies + THROTTLE_JIFFIES);
- 			netif_dbg(dev, link, dev->net,
- 				  "rx throttle %d\n", urb_status);
-@@ -862,7 +874,7 @@ int usbnet_stop(struct net_device *net)
- 				   info->description);
- 	}
- 
--	if (!(info->flags & FLAG_AVOID_UNLINK_URBS))
-+	if (!(info->flags & FLAG_AVOID_UNLINK_URBS) || usbnet_going_away(dev))
- 		usbnet_terminate_urbs(dev);
- 
- 	usbnet_status_stop(dev);
-@@ -872,7 +884,7 @@ int usbnet_stop(struct net_device *net)
- 	mpn = !test_and_clear_bit(EVENT_NO_RUNTIME_PM, &dev->flags);
- 
- 	/* deferred work (timer, softirq, task) must also stop */
--	dev->flags = 0;
-+	set_mask_bits(&dev->flags, ~BIT(EVENT_UNPLUG), 0);
- 	timer_delete_sync(&dev->delay);
- 	cancel_work_sync(&dev->bh_work);
- 	cancel_work_sync(&dev->kevent);
-@@ -911,6 +923,9 @@ int usbnet_open(struct net_device *net)
- 	int			retval;
- 	const struct driver_info *info = dev->driver_info;
- 
-+	if (usbnet_going_away(dev))
-+		return -ENODEV;
-+
- 	if ((retval = usb_autopm_get_interface(dev->intf)) < 0) {
- 		netif_info(dev, ifup, dev->net,
- 			   "resumption fail (%d) usbnet usb-%s-%s, %s\n",
-@@ -1343,7 +1358,9 @@ static void tx_complete(struct urb *urb)
- 		case -ETIME:
- 		case -EILSEQ:
- 			usb_mark_last_busy(dev->udev);
--			if (!timer_pending(&dev->delay)) {
-+			if (test_bit(EVENT_DEV_OPEN, &dev->flags) &&
-+			    !usbnet_going_away(dev) &&
-+			    !timer_pending(&dev->delay)) {
- 				mod_timer(&dev->delay,
- 					  jiffies + THROTTLE_JIFFIES);
- 				netif_dbg(dev, link, dev->net,
-@@ -1493,6 +1510,10 @@ netdev_tx_t usbnet_start_xmit(struct sk_buff *skb, struct net_device *net)
- 	}
- 
- 	spin_lock_irqsave(&dev->txq.lock, flags);
-+	if (usbnet_going_away(dev)) {
-+		spin_unlock_irqrestore(&dev->txq.lock, flags);
-+		goto drop;
-+	}
- 	retval = usb_autopm_get_interface_async(dev->intf);
- 	if (retval < 0) {
- 		spin_unlock_irqrestore(&dev->txq.lock, flags);
-@@ -1696,8 +1717,18 @@ void usbnet_disconnect(struct usb_interface *intf)
- 		   dev->driver_info->description);
- 
- 	net = dev->net;
--	unregister_netdev(net);
- 
-+	rtnl_lock();
-+	netif_device_detach(net);
-+	if (!netif_running(net))
-+		usbnet_terminate_urbs(dev);
-+	unregister_netdevice(net);
-+	rtnl_unlock();
-+
-+	usb_kill_urb(dev->interrupt);
-+
-+	timer_delete_sync(&dev->delay);
-+	cancel_work_sync(&dev->bh_work);
- 	cancel_work_sync(&dev->kevent);
- 
- 	while ((urb = usb_get_from_anchor(&dev->deferred))) {
-@@ -1706,10 +1737,13 @@ void usbnet_disconnect(struct usb_interface *intf)
- 		usb_free_urb(urb);
- 	}
- 
-+	usbnet_purge_paused_rxq(dev);
-+
- 	if (dev->driver_info->unbind)
- 		dev->driver_info->unbind(dev, intf);
- 
--	usb_kill_urb(dev->interrupt);
-+	cancel_work_sync(&dev->kevent);
-+
- 	usb_free_urb(dev->interrupt);
- 	kfree(dev->padding_pkt);
- 
--- 
-2.34.1
-
+>=20
+>=20
+> > +
+> > +               __sk_nulls_add_node_before_rcu(sk, &sk2->sk_nulls_node)=
+;
+> > +               return;
+> > +       }
+> > +
+> > +       __sk_nulls_add_node_tail_rcu(sk, &ilb2->nulls_head);
+> > +}
+> > +
+> >  int inet_hash(struct sock *sk)
+> >  {
+> >         struct inet_hashinfo *hashinfo =3D tcp_get_hashinfo(sk);
+> > @@ -829,13 +855,14 @@ int inet_hash(struct sock *sk)
+> >                 err =3D inet_reuseport_add_sock(sk, ilb2);
+> >                 if (err)
+> >                         goto unlock;
+> > -       }
+> > -       sock_set_flag(sk, SOCK_RCU_FREE);
+> > -       if (IS_ENABLED(CONFIG_IPV6) && sk->sk_reuseport &&
+> > -               sk->sk_family =3D=3D AF_INET6)
+> > -               __sk_nulls_add_node_tail_rcu(sk, &ilb2->nulls_head);
+> > -       else
+> > +
+> > +               sock_set_flag(sk, SOCK_RCU_FREE);
+> > +               inet_reuseport_hash_sock(sk, ilb2);
+> > +       } else {
+> > +               sock_set_flag(sk, SOCK_RCU_FREE);
+> >                 __sk_nulls_add_node_rcu(sk, &ilb2->nulls_head);
+> > +       }
+> > +
+> >         sock_prot_inuse_add(sock_net(sk), sk->sk_prot, 1);
+> >  unlock:
+> >         spin_unlock(&ilb2->lock);
+> > --
+> > 2.98.0.rc1.278.g4ba0cf19fe-goog
+> >
