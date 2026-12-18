@@ -1,63 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797575028;
-	b=KbgUFeDZjyJkQGxnLr+eYHtvqnnz/Kwm3mxLWbcdL11ATHKMwyWCTpzXKTB1cb/AEn76
-	 V1CG+lEUuD5W1+N3pGEZAga67ffw7CHiZgzcVIsUdLL8Tfgs1bWHjNLglbUbOjYTNiXCh
-	 91BN0TAHJ2n/U61A/+inFkN8ubtOYHnNT1obIsufHin3Zz5OSgKT4dLzVgQA/WHbZgSU2
-	 EH288iDYEpxLeSKdrmPcDIWdSwKvchlyTZMBOxbXV4Hvo9omvhi40MenBRZuBdLeHNCMQ
-	 Es7qMPcGSmOqkVSnUCmf77QjhMvemKDX5qvNlyPGcxku9C6WoVzSAW0vz8YbmGpde6g==
+	t=1797575123;
+	b=Sf5/kSr0Zoqu0JW4/Cq029Xu4Q5UNsvfppw/BjZ7LizixG0X3N2j9ntOU6e0KTxRHpil
+	 8aOVAmjacZB+/aOjZlpuyOliQr5ChCUs49HhwaK5LhOJ8ALQuHTOGIJYqvxQRAxsqc17J
+	 /ES9sVHGZxm7GMeFEPLUBxTDbgACrhH/jz7XodSffgz++8qtfQEi2BPwGWqVx9Jc4DDtW
+	 jeM7wsy84PDoVVFOSBID/3Q+N3AYPpygtpPYxuTAySyzIb0H2766r+tj0dQ4bfSL4h5d6
+	 JasSFIzNNU2TKsyk8GFEb8q5rJruwQ5Pq3lR10hJZx7WxAYxbCsTMQmTqk6eDIkbJjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797575028;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797575123;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+zP0Ep0Pl1raf9k2302UtHHkg1SMNBAj1qSkBfSHM/U=;
-	b=uZyF9wn+VRYW87O9P20pHS8M9vEJMl4wLoErV4eX1MihS0irWC0KriUMrS7Gu7KDdzOP
-	 4cBM1FAbwXuxl5JlKg9jBIyU4tYq0ljoui2Uh8S0oeCeyJqrLGve9JLBBRqh7cfxcUHLJ
-	 0YM8f3yJIsrdd26+KCGYxm5yHCHEkge7iuRnwO4sOu2gVveEzBy5QseSaSt0Ow6PgWfz0
-	 zu+pp/RKEUHlKZoyTGN1gLe/QDVkGA/RWvTn92/tWn0J1lH4kgncXG3NF3Iy8uWC1hGEe
-	 9GLFD+KjwoJr82UTwN+v+TtWAgouRmpN+bNMbxmJzL0enmf9IxxQEfKPAQXChxdD1NA==
+	bh=J2i5Vu8heNB8btqPbxFwT3YTSS7nHt10O0+2qDLu3pk=;
+	b=OtbzPj9glW84JJUgvO4NdtiRCsz6656s9ZfauUX1d7lmwnCA2Fr39+mhDGSOMCmKZYa2
+	 Nb4xw+OFdhkvUUJW54ADIDbqJ6EsJqlIzSE5Or2cHBMnCtZvdPoG4nUJA8wxY7NQ7o7rF
+	 jbaUqEVQyFv3q2ng6fhJHjo5xoIjk+pAjMm2VzmB1u/1+yrFR+PJcfZMKo37CfDoAI0iA
+	 u9tJXK5l7EBMFXep0GmEjmqtsBkF/c5Jka2W/u134/vX1DMy8Wj2T5KRIlaFT49ErtZAP
+	 jZ9Ol99Zn45ne0vO7PoBGgZ/0pVHosri5RgHbSFaQskQ3+8mpHVyBTzXSW2XoMSACow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SdH9QfmW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VimMh3NE;
+	arc=none smtp.remote-ip=95.215.58.136
+Received: from mta1.migadu.com (out-136.mta1.migadu.com [95.215.58.136])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B10F5606A32C;
-	Fri, 18 Dec 2026 06:23:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30A21606A31D
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 06:25:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30A21606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SdH9QfmW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F58D1F000D9;
-	Fri, 18 Dec 2026 06:23:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797575028;
-	bh=+zP0Ep0Pl1raf9k2302UtHHkg1SMNBAj1qSkBfSHM/U=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SdH9QfmW5VI6mNjt4e3CrzYlax3S+QkKiPz69mDmcVtkmS+qhFgGoG0sSdu5St0Zk
-	 p9UPvd7UjH8xstPHiCIMCVzHJ4tiK+9lAVwdHy5jhXiyZ5VB6at5u19orVA9W2i9eJ
-	 MCdZ3BIkljblu5ZS7zbz4aR3wP/f0sc2zHA+4jg0Pu97dpx+ptlwxrBrtcvk3QHDXZ
-	 jgxJY/XX40yQQFAf7cnZ7GcqfH0hOUlFL1wR9cj37PO/eB4GeFsenA2dwdzuYsXob6
-	 7VEWv72l0OLHRGMO2c5xKgDisZw7hSmjA5rDaAI19+L0pfRnAUNcLGA8XNFMdpLG74
-	 t5HD0sM7lA1Tg==
-Date: Fri, 18 Dec 2026 07:23:44 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Nickolay Goppen <setotau@mainlining.org>
-Cc: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>, 
-	Frank Li <Frank.Li@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Andy Gross <agross@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, Sireesh Kodali <sireeshkodali1@gmail.com>
-Subject: Re: [PATCH v3 14/16] dt-bindings: net: qcom,ipa: add support for
- MSM8953, MSM8996 and SDM630
-Message-ID: <20261218-maroon-lyrebird-of-gaiety-cdcab9@quoll>
-References: <20261213-qcom-ipa2-support-v3-0-1f3397d83fa1@mainlining.org>
- <20261213-qcom-ipa2-support-v3-14-1f3397d83fa1@mainlining.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VimMh3NE
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=U9eKAUjK7x76dra5drYsK+ex0hmPKuADNCdumvLx9Zc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797575120; v=1; x=1798179920;
+ b=VimMh3NEeEYALzWiVyiHgFli9MeTczSBm2b7hjasFn5EA3LPQkwRcwmk9MWmfiLWyDL8IC0I
+ YsfznVYdAhwWj84d/b3OhO/XEf/hSEWGpIg6rDqEQJWS3e5ieXOooXDAs+3u0sDvELcXILKaBzN
+ a/4EdKhqzP/PsVgxhDTjyH5I=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 889119b0b520d357;
+	Fri, 18 Dec 2026 06:25:18 +0000
+X-Mizu-Trace-ID: 889119b0b520d357
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 18 Dec 2026 14:25:05 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Eric Dumazet <edumazet@kernel.org>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org
+Subject: Re: [PATCH net 0/2] ipv4: do not let RTM_GETROUTE replies carry a
+ stale skb->dev
+Message-ID: <ayTRwbkeP8Y32Rwt@fedora>
+References: <20261216182437.466120-1-edumazet@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,23 +67,40 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213-qcom-ipa2-support-v3-14-1f3397d83fa1@mainlining.org>
+In-Reply-To: <20261216182437.466120-1-edumazet@kernel.org>
 
-On Sun, Dec 13, 2026 at 10:14:25PM +0300, Nickolay Goppen wrote:
-> IPA v2.x (qcom,msm8953-ipa and qcom,sdm630-ipa are v2.6L,
-> qcom,msm8996-ipa is v2.5) differs from the GSI-based revisions: there
-> is no GSI, no SMP2P, and no GSI firmware to load.  The AP talks to the
-> BAM DMA controller (a separate qcom,bam-dma node) through
-> dmas/dma-names channels, and the IPA node has a single "ipa" interrupt
-> (the BAM DMA interrupt belongs to the bam-dma node).
+On Wed, Dec 16, 2026 at 07:24:34PM +0100, Eric Dumazet wrote:
+> RTM_GETROUTE requests with RTA_IIF store the input device in skb->dev,
+> without holding a reference on it. Two paths then hand an skb still
+> carrying this pointer to rtnl_unicast() after the RCU section has
+> ended. netlink_unicast() runs the socket filter of the receiver, which
+> can dereference skb->dev (SKF_AD_IFINDEX, SKF_AD_HATYPE,
+> __sk_buff->ifindex) after the device has been freed.
 > 
-> Update the schema accordingly:
+> Patch 1 fixes the reply sent by inet_rtm_getroute(), as reported by
+> Manas.
+> 
+> Patch 2 fixes the copy of the request that ipmr_get_route() queues on
+> an unresolved MFC entry, for up to ten seconds. This one was found by
+> an AI coding assistant during code review while looking at the first
+> report, and was not triggered.
+> 
+> The two patches are independent.
+> 
+> Eric Dumazet (2):
+>   ipv4: do not leak RCU protected skb->dev in inet_rtm_getroute()
+>   ipmr: do not keep skb->dev in queued netlink route queries
+> 
+>  net/ipv4/ipmr.c  | 8 +++++++-
+>  net/ipv4/route.c | 6 ++++++
+>  2 files changed, 13 insertions(+), 1 deletion(-)
+> 
+> 
+> base-commit: f998ab28f0c6bbb102422bdec090ed008ddc5103
+> -- 
+> 2.53.0
+> 
 
-Binding gets way too complicated. You should have dedicated file for
-these devices.
-
-Best regards,
-Krzysztof
-
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
