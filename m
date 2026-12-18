@@ -1,80 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610141;
-	b=zuyjSqPxQcOtWm3z24OBYhRSH641GK8ZxCZ7DbVIQgKr0OlLqMHNw9jQ11hms84eq/q1
-	 ahcIpwLrW/zUQ18epUGpngm+sPGz1g3qG8H3P5z9eqKD9Oy+kKA5dunCutk+rxUu3yCHr
-	 rNACnnA9UM34eL1zJ36LiZMhX21tT/KSZHPyiNjHlHxLkiqLzaZQzQqUGyJwUOPshgfRo
-	 2JYuB3OHWud8RxauZygRpzHLGzBHlivAb/vYlPsBf/lM2vVTDuL+d4fn5/3lTMOLRX0au
-	 bIzY40hh12a3KFxmiyflHIAx7KAOO1bAFKxN58gTHLOQl69oL3t26pCVaoJpMh6eqew==
+	t=1797610142;
+	b=OYaR0KmGv6UVKM9fu/PomSQrEe2wZFcw8mZc8EEnedO0HaNfIz8F0sCtCvBVEEEZOVYu
+	 UgawFSZCYlIm2+NOxtHj2PnwUrLd6BeDfuL9uicIRldxoVDh8diGdYZ9GmM5ApwFXuKhw
+	 Sht1cITcsrnXYYPQBxmBKdYEp5Bpmbv1uigji2RD+z+9D6u+RbrnvCIKFJpEFfNSErMFe
+	 hPjekR5eoZWSa+64es52G99TsGyeXKIDEfsmisG6fSlWqGpK42fVbj8nvInYKGMo7IjbW
+	 d/VXs24OWHHsy68FXKEtwc09MNQWU75xyP7uI1BgppEOVkB0rx0N0qt/jGxs3ZZPQGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610142;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=w+WNBCHWMuTw884p3WXle2OW+SQHMum5wb3r/vj/PMQ=;
-	b=rBkDuww8dHAxIUh/8epWvkgeZjolIpk69K3xGNOQtAAzMIUqpNXYgndiX5lKiSxyDD70
-	 NXRD/20iywNHt9vcFKmWbiHZusOt3fyLCkqFlFHtbC/rtqUAiXFruOlq5aDQnHW1m629s
-	 U4ewDrRuKAl+vBXUk6jjx7Ui3MiITB6nDVUnn6gAcvdFJmeUnVwDdmOsdO9MGywjsnJeT
-	 9pq+9dMvZsIepPvKgFzc7AZb9bCxJGu61Whr0TMaOwqiLsflaEeaZ8xNAoIjabc7hwD8L
-	 z7uo2YE1KIqvmWEqrGzt5gkpiuRsGZZhdED59nk7HX5L64hTJ6iPonye3Eq1HYHTxNw==
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kgbo1rDyC16RLHdqrFUFDfq5W6mqdEDiYCx/BeFofA0=;
+	b=q8tz/4NnHzQCDD25VloCeiKSX5Jhj9M8h1ym/DVoqt4eOIprU0oZe2d/rAtUJWOsz8JH
+	 yJLhlA7MbvUePP++y9Cvl6uBVdWPy/I436Olj3s0NZE6/hnzhZI4Uz/R6UtDg/to42dHx
+	 yhlldTLgsWTieuFPBqLXN2XKMQQ8ZHGTPGaPFpSMg0YYF3zzjOpbtN1tUyBoCpJgtpExE
+	 OrluYwrsk8bf5S/b1qDhiLc8uS+gIBhiFWrY6xWZgPqRJ+JpEcGYV0Ud/o4pN3UsrcupY
+	 7+7MUI5VpKTmgIzwUJ92uU199lM9u8iTzhqwrqIeP0z2ehdGQN5cZhSjGvMNwRWTmjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HNUoAeno;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U6pzOTk4;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD88606A32D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 16:09:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CD88606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25543606A32F
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 16:09:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25543606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HNUoAeno
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ec69f21c42so1363427f8f.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U6pzOTk4
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so12640805e9.0
         for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 08:09:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797610140; x=1798214940; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=w+WNBCHWMuTw884p3WXle2OW+SQHMum5wb3r/vj/PMQ=;
-        b=HNUoAenoR2dorSMMB4YgoBxp7q/vI80tCLU4eN54JeQvuoI+pnKw9t/PKFO5LrDFO2
-         fw2A1c9t1q/xQ5mWReNygTmzVhfoubmk218X6Eue7MgsYyd1omLiFOIbuJHh+NQ9ioOy
-         YYlja0nzz+M5DKL7ASapaXHY8sgOG8zbV/XC3b/qrhAYRba20NMgxjcalP4ztNW2ixDV
-         b82K+M1kjMWAIbZ2yXWhC/UfvWe99/lnivwyniBNTUUacVrZeJNCcnR4pXGZERuYbNE6
-         AoH/ktrsfy2phGM6ibPb3CXGp5fSqO2wgLHgToVDUGffIPTC2Edo40zhkLvdO00WfFSH
-         w9VQ==
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kgbo1rDyC16RLHdqrFUFDfq5W6mqdEDiYCx/BeFofA0=;
+        b=U6pzOTk4wri7mVDfQCIsbEx4U5THgaXucTEVYD1F4H5I2XUAW7f1JsAeiC+u6wbYBA
+         +bDU1kGw5cA9VirbnO63bULgw7Vqi33QajMsmRWNGRWbYc2kb3tEQB7gn8jMI9ngZu21
+         D0ILiGq3vdofrsgs0KNU1ruNrELSJRqiKDxKtt72uxO2OOGrsSoR9Lf8+eTRkriEmLau
+         3wrKFUoZR0yxAr7iLcVLE4f9y1cqRBwvpbonTxMzWYUmL+9+Tfq0g2ExU7qNUCbNKYzm
+         BVN1SLeMXuPBpVvKeLA/xr12LzVpRPPdOQG1eG6Xv13Ful3sQ44CoT658vA4Oug9FvDl
+         4Aag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797610140; x=1798214940;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=w+WNBCHWMuTw884p3WXle2OW+SQHMum5wb3r/vj/PMQ=;
-        b=shxpMlnjRm3JO5cRnLOlu3ehuYpBAEqlw83plDGvQkTsXsS4EuZcIjA+yKE3jV5Gns
-         5wyuQV2ufhyTp98m2zcz8ylmEXl35JzGuEi0pyzrGuuw/1DKXeQMVS6n3i2YfStQU/0b
-         YzW0YHqmkmgzGRKR3qjnKWzZ2y8CW/5zGzId2l6mnsTtA6LDPJIF+EPwmSKPsfwVx5jJ
-         Xrey6UspcnJ9vf7jayLJj5p7UYgef2Dg2m5Bkfnir66MmtdNQaWMUcE4garF2ZFhNQ9j
-         6+rCIf1dhPJQKGlzhJL+e/Kh/QsNCu3bPzv49CSDs/SIMEsaAzshh4mi5iPqGxWazRJm
-         Fb9w==
-X-Gm-Message-State: AB4q+uE5LJ6hewlSoswmJJ0eKEJpf8SMUS6bA9tpBCqqnMPf3SrQE6IE
-	itS5qleec5v2pIZUPUg5kZjDbbWHeVizk0VtSR7qmtnQXC1kizxu6BvjiOkLEQ==
-X-Gm-Gg: AZFdTZdWizNF8f1kj7xIW0Jo42oN+0iWlaTkOLBVr0taRoAdvgrDpSbkKBAsEKkjgsV
-	5Ua4m6Yx4PQ17Z+l+BrNh+TbrzZun9cNJkIVfoXSHsuX9jgJd5TXaqzKmSkjB+n6v3QjYEfag5n
-	vTXktCk9OMiqJW7sKFYMS+CkhmxhWHAG/up5R/2ObU/fewppj4zJWMySdFo+nbDbw3HYILIb0qh
-	5sTubwUBns1JgjVWP070qj2+um1XYx9bqM/i2iwUZfq2wrt9VL+mKMtah/1tzADIMV8ogqjvv9a
-	OAnvUbf4SGIKStmwqBqJzGp2Pn362o+LzJZ8KqwB2Hr6HkXH7ichzu1cMDJP4pm6F6CHLE7Pmq9
-	SsQm1dxBnIH1jQ9im+fQwO8847RvnlcF7vHQy5ei5EwFL/4pWJI6Ub+SRLrK1I4nvKCGtqZMbTN
-	v/60XfONbhBQC2/imI5eqjwfGJ9dPchBtuLdfcxPLky5Nq04crYqo6+Y4bGB9tboYgAe2F+ghLK
-	wlMaaFsrp3rzwu+H97yBj+owGeTB8/GWlAjnPdowrseQ/OVTlInyaO6Go3zhc3HtXOlKPNMscoS
-	FDs9Je+QiO9cWAdjSMUuEKohNtqwe/xLodV42ItTXhpZ+b2rNblKuPPNSw==
-X-Received: by 2002:a05:6000:455a:b0:4eb:ccc4:7f91 with SMTP id ffacd0b85a97d-4ec1f1aab94mr7567636f8f.40.1797610139548;
-        Fri, 18 Dec 2026 08:08:59 -0800 (PST)
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kgbo1rDyC16RLHdqrFUFDfq5W6mqdEDiYCx/BeFofA0=;
+        b=SsfsXGok9l9Zl3oebNvyPjQUJQu2//IQOnYhQWrNwHVQwwop2WxKB3c/e+DoUujLVP
+         tor9kXTk6bdEFv6Hd0cAKkrQJDPbxfUUV3E8EsKPYNngZoXYuYdrF5oeUHs5dIuQfw+d
+         Ma/KxRSlRB2i8Sgf/1L5okvSYn0o3MkZ7lgKna7KEnJYcdLFeZGibms3gCxUPYHQkRD5
+         L9Jf7ktNtKqy3A4ZBGp4jf74R3C0OlsbPctYOHf1GMpcYPOtl+JV79IiEa4vy2AwkHpm
+         cYPBhs9WEwm7R0q52SHccMm9RwzvwFBNudcRU5VV2Wz4NZbRhV1AXYPS0rlDPPMR9Xi/
+         PDrg==
+X-Gm-Message-State: AB4q+uGpFZAIuQFgC5VUYBE7hfbSN3t8boZNA4qmhLlGCa5CafqzYAL7
+	xclcuj0JtzbwZ0+WTDveZTyOHAcmKuEr7hzgfaLSSAxEsL1CZcsvDjRfB/2CPQ==
+X-Gm-Gg: AZFdTZdOdmuZ1nulxNB0pABECF9/M2VsDBCt0xy2/UtdDgJIgqA5q7z9Z9Sf3a63cdW
+	AkGL5lKLiVMiXpb9gmd4mOCo036Yb2BzKBX0OQ5dbAMbiGw9vh8iz4GDeQVtyx9nkGKY2Ax7Hw6
+	tu2d9qRW3ss+7HlAeA6PTu84i46IrsreI1p3dfbC5wNAlFcZ8mhIgXjAN4kleLDZs9Lrdr7MxgG
+	YPYejV/Y4R11gD7URAbbU+Q34tCziwLYhQwkcHGzZMfDYgHDjvXy/aqJ8p6hVVZ3dAS1PbqslGp
+	Tokb9TYuY4/vd2pC2e+Sur+brSyJ9VIJ70tKGD+sOZii2bTQwtKnFA8J7acsRrE+orhsF3Jv6ZI
+	z27fhOFV2E5FLfkHlLkMWgBzs3OAQMwhviuqaUwVv6c5n152Il3fekMst32K8BMVB/Rce9PjNX/
+	7AaXM6hIGHkR3EwIZdgiyOVa0wVjmIsgWucz6EsTgbV27i9XoFkMlg3yDSfTZmolLjh6ccnKLJj
+	H20A0mIFqsBoC0epRmVqSSpms0bkQpzOYcjxFVx251tmtkoxwdwRBXSCsqFA9w7R560NPgSBtVp
+	CoFPyCf6ARw2oAS7ntcQjhxfHQf6eGui7EhDZKpDOFr5yeB+dAcycsRR/NM/UsXk7g4hbo+teCV
+	W4sA=
+X-Received: by 2002:a05:600c:5252:b0:4bd:83e3:2db4 with SMTP id 5b1f17b1804b1-4bda5f5c76cmr47767595e9.18.1797610140532;
+        Fri, 18 Dec 2026 08:09:00 -0800 (PST)
 Received: from ubuntu.home ([2a02:a03f:a75e:9a00:857c:16e9:3771:5b9f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e6c73sm21885930f8f.53.2026.12.18.08.08.58
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e6c73sm21885930f8f.53.2026.12.18.08.08.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 08:08:59 -0800 (PST)
+        Fri, 18 Dec 2026 08:09:00 -0800 (PST)
 From: Justin Iurman <justin.iurman@gmail.com>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -86,10 +89,12 @@ Cc: davem@davemloft.net,
 	andrea.mayer@uniroma2.it,
 	justin.iurman@gmail.com,
 	liuhangbin@kylinos.cn
-Subject: [PATCH net v3 0/2] ipv6: drop encapsulated packets when no source address is available
-Date: Fri, 18 Dec 2026 17:08:48 +0100
-Message-Id: <20261218160850.12793-1-justin.iurman@gmail.com>
+Subject: [PATCH net v3 1/2] ioam6: drop the packet if no outer source address is available
+Date: Fri, 18 Dec 2026 17:08:49 +0100
+Message-Id: <20261218160850.12793-2-justin.iurman@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261218160850.12793-1-justin.iurman@gmail.com>
+References: <20261218160850.12793-1-justin.iurman@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,44 +106,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Both ioam6 and seg6 (encap modes) lwtunnels select the source address of
-the outer IPv6 header with ipv6_dev_get_saddr() when no tunnel source is
-configured, but ignore its return value. When no usable address is
-available (e.g. none configured yet in the L3 domain, or only tentative
-ones), the outer source address is left untouched:
- - ioam6: it keeps the source address copied from the inner header,
-   which may belong to another node for in-transit traffic;
- - seg6: the outer header has just been pushed, so it holds whatever
-   stale bytes were in the skb headroom.
+When no tunnel source is configured, ioam6_do_encap() ignores the
+return value of ipv6_dev_get_saddr(). On failure, the outer header
+keeps the source address copied from the inner header, so the packet
+is sent with an address that may not belong to this node.
 
-Both patches drop the packet in that case, like other encapsulation
-failures.
+Drop the packet instead. As a result, a local sender now gets
+-EADDRNOTAVAIL from sendmsg() in that case, where the send used to
+succeed.
 
-Found by manual code inspection. Reproduced with a router that has no
-usable IPv6 address (no address on its interfaces, loopback down)
-forwarding pings into a seg6 or ioam6 encap route with no tunnel source
-configured: ioam6 sends the encapsulated packets with the inner source
-address as their outer source address, while seg6 leaves it
-uninitialized, and in that test the router dropped the packets as
-invalid (Ip6InAddrErrors).
-
-v3:
- - patch 2/2, commit log: drop the claim that the skb is left untouched
-   for the BPF callers, since bpf_push_seg6_encap() already changes it
-   before calling seg6_do_srh_encap() (Sashiko, Andrea)
-
-v2: https://lore.kernel.org/netdev/20261212135354.6310-1-justin.iurman@gmail.com/
-
-v1: https://lore.kernel.org/netdev/20261115000047.14669-1-justin.iurman@gmail.com/
-
-Justin Iurman (2):
-  ioam6: drop the packet if no outer source address is available
-  seg6: drop the packet if no outer source address is available
-
+Fixes: 8cb3bf8bff3c ("ipv6: ioam: Add support for the ip6ip6 encapsulation")
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Signed-off-by: Justin Iurman <justin.iurman@gmail.com>
+---
  net/ipv6/ioam6_iptunnel.c | 11 +++++++----
- net/ipv6/seg6_iptunnel.c  | 31 ++++++++++++++++++++++---------
- 2 files changed, 29 insertions(+), 13 deletions(-)
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
+diff --git a/net/ipv6/ioam6_iptunnel.c b/net/ipv6/ioam6_iptunnel.c
+index 9363c3e86cb0..e8a9e86f91e8 100644
+--- a/net/ipv6/ioam6_iptunnel.c
++++ b/net/ipv6/ioam6_iptunnel.c
+@@ -328,11 +328,14 @@ static int ioam6_do_encap(struct net *net, struct sk_buff *skb,
+ 	hdr->payload_len = cpu_to_be16(skb->len - sizeof(*hdr));
+ 	hdr->daddr = *tundst;
+ 
+-	if (has_tunsrc)
++	if (has_tunsrc) {
+ 		memcpy(&hdr->saddr, tunsrc, sizeof(*tunsrc));
+-	else
+-		ipv6_dev_get_saddr(net, dst_dev(dst), &hdr->daddr,
+-				   IPV6_PREFER_SRC_PUBLIC, &hdr->saddr);
++	} else {
++		err = ipv6_dev_get_saddr(net, dst_dev(dst), &hdr->daddr,
++					 IPV6_PREFER_SRC_PUBLIC, &hdr->saddr);
++		if (unlikely(err))
++			return err;
++	}
+ 
+ 	skb_postpush_rcsum(skb, hdr, len);
+ 
 -- 
 2.34.1
 
