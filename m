@@ -1,75 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584932;
-	b=H0KCy7XmKFVYjbWBXZUrs8dFEoSk8tDEdai1McQi7bYi3L36Jk2aEkNOtpVN781OSPa2
-	 DyDr28QNWV5CIJ17b4EtzAxoaiqRfs5gL+xwDR5fCMjmNQcDrU2tyMCH5YXECUmWbC+yr
-	 vzu55GqhkVc8C5Pu35e88Ghizt5CnNF3G8WyriGVRI1L8TqpwtCxXoYye20Oyj89XLLpT
-	 p4oju+ZMwHkhi4nOfMcw6T+O4EILlXvkdO1Rp5g08JSQB+sko64yxier5rZpBZTs/6EWn
-	 VnY/xcDlNTr2gkgnSwTIrg3U0hT0r9M/id/JaMz4p7rQZ4pBxVSe740OhRDNPgKZs2A==
+	t=1797584942;
+	b=3rfAJtPAPqluW1rdw8zE8q6ToyqcboodjtbSz4rHKDs9/CjpOMuLGpPcta2ZLjMWe5hv
+	 Z50pWVbAhuXN70lrDskowFTh1IpQCKHOarYb8V2pUjRToBKKD50uS721NuCriGyb/RZIX
+	 9//9jhLq6Ds4bARv4fryKyuZHoZWDfXPvNd0J7VGl3OsdikR9Vt6Qy0fRmn8i1EVKqGXQ
+	 iGSDHlmj3tSfSZiJi4iGw7MO7lyTX3N2QiUbZJ3RPXnEvb2P54bqBPqoUt7XaB6wsTNap
+	 G+PJluu0uDMpiTsW3uoR/NoaVusRanip82dl/lHn6loLnCAnzbsdNU8DjUdktr7gNdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584932;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=EuNgFqISOOkzMw5uuWVLuOyZeBFwvFfNVNCBSEs60L0=;
-	b=UvjetWhhD72XyryR20LInYaA451lweadPPjk3SRlaACKQfRRFRjG8/+uEFDNuXWDs5S/
-	 D7yNeKUj+ghKtAVDnnSZjAu9zQxgFY9db1LzbtTGwh67k8Ux+ARJwBkiP+Krf916IF904
-	 ST+ko53L1MeLvaPipOhhfGPOQ7wApRE7PZi+w1S1qT9GuW+85Gb+EkuYX0pCmqqf4cUcE
-	 THTTDj8V/IvXVg3kW0R3BNYoP7NCDW0YqTFHgHvIoRrG4WQT0szS9nvAtncusaQ6rr+Sx
-	 gCtjdvTPr3TICDq16roVP8yPhG2NY5re/rt/iuDpjqxNRUCN3wwyxnBQTnvaB3kZBlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584942;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=3iE0VdLm4X0ep+eo+sgXdBpUd2F5YuBcAkPySnNpseg=;
+	b=d35C3CEvl0sV4LRxppRk0tmskFr9n+r2paaR9K/S2uQkktnP1qji4cMQGD7xC/jMZwR+
+	 /3GbcvmfiYjjMkdXyvpNk7goKm+KV8ZIrMIbjiGAuuHntdXSJl02BL+WRkCnzE3P1spmp
+	 9XBRXU36HtjiKMit1+ceZU5016fY/n3z7JZHiqgdCNr2TnA8WwTvJQol+hKUbaaR18aYe
+	 1HqFbDtxhSF8XPqgOJSjiw0T1ODXhHvcpYxvzMPBEe+20r3i1yUzkPuoMsvaI+J88SCsK
+	 XJ1Rwf3mz9Mo/+UEds7PZHTzUg4ty0WO8aeoStj38ELHSBAaUWyrez6a82006ON1GvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=jJDKVICA;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Wk/4CkR8";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01F2A606A32D;
-	Fri, 18 Dec 2026 09:08:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01F2A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E614606A332;
+	Fri, 18 Dec 2026 09:09:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=jJDKVICA
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=EuNgFqISOOkzMw5uuWVLuOyZeBFwvFfNVNCBSEs60L0=; b=jJDKVICAYO/rUAb0C+DDAJsCN4
-	mw+O9pxWWJXYbW2vSeM2wuif3VYP/ZOY1/9WpnzAKiIbWY/RyNiDJwa5yttFY6iPs+s4wCnEGUsc3
-	gBco0JGXijWcu6TE/49EI4sdh/finjWjXInscitjhNYGHmktEF9swkAnA9UPl7qPRuEw=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xeTww-005qmT-8V; Fri, 18 Dec 2026 10:08:26 +0100
-Date: Fri, 18 Dec 2026 10:08:26 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Kyle Stanfield <kylesonfon@gmail.com>
-Cc: FUJITA Tomonori <fujita.tomonori@gmail.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Miguel Ojeda <ojeda@kernel.org>, netdev@vger.kernel.org,
-	rust-for-linux@vger.kernel.org, Trevor Gross <tmgross@umich.edu>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v2] rust: net: phy: mark trivial C wrappers as
- inline
-Message-ID: <9315ed7b-a5eb-45b3-9c37-a0ce9a26b6e7@lunn.ch>
-References: <20261218003816.72696-1-kylesonfon@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wk/4CkR8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64E5A1F000DA;
+	Fri, 18 Dec 2026 09:09:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797584941;
+	bh=3iE0VdLm4X0ep+eo+sgXdBpUd2F5YuBcAkPySnNpseg=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Wk/4CkR85a7uI5Y14YSlSAmojUXrvEaATUDZuqvTmCXuTARLeTlwC7i/Pz2AcU8lO
+	 lMjEPDMCVeaxWxVnz1jtV2Zo8C2tsAA3JrabGEQWjjAV3Ai92sFvCX8vIqzdFrQh+Z
+	 0DTk+WLsL8Td+Fz63dhuMYg5M69131BBdnVBtsUVeABDWqzNV1LgtCHyUlTzqAUWpG
+	 74ZocZMZ+JeBqG9/bit+oqHUtx1w0Bt5/bW9qqxEFFiaK0WMFW9m+0aY7TrDc0BMBu
+	 wR3OcewhpTrpf0L2ot5T7PRFC2lHhliLXB0CXNONm0nvfpSSL4ivHejqUyO2R304wJ
+	 Az5P/FJ2vvzig==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ aleksander.lobakin@intel.com, netdev@vger.kernel.org, bpf@vger.kernel.org,
+ sdf@fomichev.me, horms@kernel.org
+Subject: Re: [PATCH net v2] xsk: use pinned UMEM pages for zero-copy Rx frags
+In-Reply-To: <179754629455.3147.9179560257079764002@kernel.org>
+References: <20261216102400.1409776-1-bjorn@kernel.org>
+ <179754629455.3147.9179560257079764002@kernel.org>
+Date: Fri, 18 Dec 2026 10:08:58 +0100
+Message-ID: <877bh7ot05.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,16 +62,78 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218003816.72696-1-kylesonfon@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-> After this change, none of these symbols are emitted when running
-> `nm vmlinux | grep ' _R' | rustfilt | grep 'net::phy'`.
+netdev-bot+sashiko@kernel.org writes:
 
-Thanks for updating the commit message. Things like this is a nice way
-to learn a little about Rust.
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 (1) =C2=B7 Medium: 2 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+>
+> - [Medium] The Fixes: tag understates which kernels have the bug.
+> - [Medium] With CONFIG_HIGHMEM, the new fill-time check rejects every
+>   fill-ring entry of a zero-copy multi-buffer pool whose UMEM page is=E2=
+=80=A6
+>
+> Pre-existing issues:
+> - [High] This problem wasn't introduced by this patch, but mlx5 has the
+>   same kind of virt_to_page()-on-UMEM-vmap crash, and this fix does not=
+=E2=80=A6
+>
+> --
+>
+> xsk: use pinned UMEM pages for zero-copy Rx frags
+>
+> xsk_buff_add_frag() now looks up the pinned UMEM page in umem->pgs[]
+> instead of passing a vmap() address to virt_to_netmem(). A new helper,
+> xsk_frag_mapped(), requires lowmem pages and adjacent linear addresses
+> for a frag that spans two pages. Multi-buffer zero-copy pools run this
+> check during fill ring validation, and other pools run it when each frag
+> is added.
+>
+>> Fixes: 51205f841a49 ("xsk: make xsk_buff_add_frag() really add the frag =
+via __xdp_buff_add_frag()")
+>
+> [Severity: Medium]
+> Does this Fixes: tag point at the commit that introduced the problem?
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+No, Olek pointed out the same. ice and i40e have called virt_to_page()
+on the vmap() address since v6.6. I'll have the next version point the
+Fixes: tags at 1bbc04de607b and 1c9ba9c14658, and say that trees before
+v6.14 need driver fixes.
 
-    Andrew
+[...]
+
+> [Severity: High]
+> This is a pre-existing issue and was not introduced by this patch. mlx5
+> also calls virt_to_page() on a UMEM vmap() address, and this patch does
+> not change that code:
+
+Right. The page is unused on the XSK path, but with CONFIG_DEBUG_VIRTUAL
+the translation alone BUGs on XDP_TX from a zero-copy queue. xsk.py has
+no XDP_TX case, so CI missed it. I'll send a separate mlx5 fix.
+
+[...]
+
+> [Severity: Medium]
+> With CONFIG_HIGHMEM, will this reject every fill entry whose UMEM page is
+> in highmem in a zero-copy multi-buffer pool?
+
+Hmm, yes ...and it breaks single-buffer Rx, which worked before. A lazy
+check is worse for these pools. A failing frag splits the frame, and the
+tail arrives as a bogus packet.
+
+I'll simply refuse multi-buffer zero-copy at bind if the UMEM has
+highmem pages. The socket then falls back to copy mode, or fails if
+XDP_ZEROCOPY is set. The fill check only has to handle page crossings,
+and the aligned path is left alone.
+
+pw-bot: cr
