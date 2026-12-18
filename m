@@ -1,89 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797559504;
-	b=Y2UiZKjrWF4V4Ucu15o33SESzpZZrxLYIqeDJRey44dGmwZwz7DggN/7vgbA0B0R7g51
-	 //ci/1z7P/1vX0j7C2o5BrrC77bwgUbQrFmLMOg7covValfdr/YifjzH1iAD6ihxXBG+/
-	 3sE7spgQYdECPtx9/DnIhfpNDSfcGGI3426LbfKpHRY4p5GVJj9/063pjHBicGrnjLwuq
-	 gOLgg0X/AjTw8Imxmen2QzXBRfl3vADccSwbqxSbrnWCL1ZozuqpfoM19btZyYC12LnhM
-	 cySpyIcloSYKLachb8Qha11eHDeqGKhDkvuFgmRGB43UBeJtOtKJLOkBuWoKvtWtCYg==
+	t=1797560216;
+	b=RDxCs4gp8VvUHTeu73o1cLMIY48Qw2HZUIQmuFCR7uMr9th/0mtGIPe0mly6PkBcGyPy
+	 Mh9hMvwiU2WaESpZ7dYXPWzg5wvOmxPSzDk2luioVDXVLd7GQ4QowTfkAvVCUrm1+/Z7q
+	 qI0yxXjENxBfic6LV+uAX1JqdOTSP6QSmvpQ6pfp5A1PkqgPgTszzUd7HHRDxcW3aiEg/
+	 ymsPB/ZJX/GUxBAfbkWvWSN0wFtSJcEmQ3TEyb6W03apFmHdQhl4yoNI8SMGcCTwqBFFz
+	 uBi9NNjiNqxL26SO1idpUr7X66NrE4XcnmlkBBlrcrgD2RCHDreNlUsaJglGi/JRo5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797559504;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=dEATVsZ00AEHcbmjZt6yZhsg36CUmSeCh1VKWuenxik=;
-	b=3qzSd/o6L3N3yU1EEVbi7hI2gDnGk+CA3IeBnDRCBxW9pvzWTLB8yg721NKCjWLjJCsx
-	 NsBspWfzbKTcx501psVOxwYPLU1jPR7qQ9ltJ3vfXu2a7XvFK7S1MgnVBQgjaaWsdhQ5S
-	 NG4sDBQ98K6GHAnzPYenoUHK3PW9+Xl0idxAX1zbTLJuyLum262KhLOycouBTcpaAKAwv
-	 3tBTkGAnY/sTfh4WDzc17DDRjtKN2dBXsx2j3TSd8hczCnm8Oh9vJKirIwswkTb36VyTF
-	 /bpeWlWSh1F1fAqVAlTx3pbbJLfi1EVSusSvS6mqi6xB4jfUwePCJDJ/eGK7s0ioVhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797560216;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0HSXqJDWF3NT2BY9VYNaoYz1f5HJx/2WIOl1YyYkrDo=;
+	b=RXTK2KB2AQ8XhiuzLkqyywS8BGqKT+tYHmpVNjR/Bwf9SWa2WgPPHY+bgG/dp8E7/nk4
+	 AFjxGSu/RQpr5XDr+/qCbPqrQPCegmWoMxhs27MDMnPpvh1GgfG6RTntnNqyKk2e/OVOe
+	 8+doDK81B9RB+6Fzlz81aqVbmfoqTKgJ5MrCU5WHOrtzcKcArPrvSBEqhnDxZbZtaQxdF
+	 GCX79CWtAXCDMX/CdG4a+BRY8ax9r1rdGzaz7MochsrTOshKk3D+sOz0cbg8qtJmXV/o2
+	 NBT+QTyx7CD5hml/gZ3JZXTchQSkvTNHFaxc2P9WeNCVKDrEVlD7O/Z+yzZ0C+JPhcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=(null) smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (unknown [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fuo74HLq;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 445E3606A685
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 02:04:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 445E3606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=kylinos.cn
-X-UUID: 66feb72cfa8711f19a56ed5b684f684d-20261218
-X-CTIC-Tags:
-	HR_CC_CHARSET, HR_CC_CHARSET_NUM, HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME
-	HR_CC_NO_NAME, HR_CHARSET, HR_CHARSET_NUM, HR_CTE_8B, HR_CTT_MISS
-	HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_DIGIT_LEN, HR_FROM_NAME
-	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
-	HR_SJ_PHRASE_LEN, HR_SJ_PRE_RE, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT
-	HR_TO_NO_NAME, IP_TRUSTED, SRC_TRUSTED, SA_EXISTED, SN_EXISTED
-	SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS, CIE_BAD, CIE_GOOD
-	CIE_GOOD_SPF, GTI_FG_BS, GTI_RG_INFO, GTI_C_BU, AMN_GOOD
-	ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:333bf7b3-a4d1-4814-9d9a-4a314e9cdbf0,IP:20,
-	URL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:45
-X-CID-INFO: VERSION:1.3.19,REQID:333bf7b3-a4d1-4814-9d9a-4a314e9cdbf0,IP:20,UR
-	L:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:45
-X-CID-META: VersionHash:7db8b62,CLOUDID:883bae8d44f2ea99150d56b408c663e1,BulkI
-	D:261218100453B47UZM44,BulkQuantity:0,SF:17|19|66|78|81|82|83|102|127|153|
-	850|865|898,TC:nil,Content:0|15|50|99,EDM:5,IP:-2,URL:0,File:nil,RT:nil,Bu
-	lk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:
-	0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 66feb72cfa8711f19a56ed5b684f684d-20261218
-X-User: zhangminghui01@kylinos.cn
-Received: from localhost.localdomain [(114.244.3.119)] by mailgw.kylinos.cn
-	(envelope-from <zhangminghui01@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 634776170; Fri, 18 Dec 2026 10:04:48 +0800
-From: Minghui Zhang <zhangminghui01@kylinos.cn>
-To: netdev-bot+sinfo@kernel.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFB3E606A32C
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 02:16:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFB3E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fuo74HLq
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b7839816d1so1954381c88.1
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:16:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797560215; x=1798165015; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0HSXqJDWF3NT2BY9VYNaoYz1f5HJx/2WIOl1YyYkrDo=;
+        b=fuo74HLqP+87nbC2ML057GzltS0UKNXQZSE46aLgQNkYOQSC4KzM8sQTeFnSV9j3H8
+         VYK/W7NdkojIzqzf/VbNxa+cEhlfIn+jlfSbhpOVJGJlLbxjYF0H4kJGsCKwGjn+oFB7
+         V03057NMA00PAFT9QlO83HmwXOsToVqjZFZfqGyBZgcTuNt0fgq2Q9w/rMDguV29+71K
+         C9yg0GFSJQSgFz1v86kCGUtj9y+zFNS7PNCsGF5f2FF70FDGUt9WyTI0mVwi+sCIYSvB
+         21vWjHGHbuG8ITBaAvaUIunaew7Pq36HKxdLYWt+Yn9BscuogbsOdqrdb1ob2LbkekN3
+         2lUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797560215; x=1798165015;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0HSXqJDWF3NT2BY9VYNaoYz1f5HJx/2WIOl1YyYkrDo=;
+        b=wgxifANJ3xFURHddCwIw3b8NiBMN+aSWxYUrZAOs33LmqLpIsR2evxPU2AJOnkHiAc
+         Wz/NRaoKwy55EzysZajgcT3ew15zXau/PJXwKCIxJM6nUSMcgeFw3sWMCrJMfAEfQ0Ca
+         6grRaJ4Q8kdoSPSEQcvNYZXxza8/Y9TB4RxWXF9bmn1ITNagqip/TbC5zqK2SqQs0d0K
+         wgtc6VFfiU8pAkGrK5Y3oSlIFCxe7eC1QbQqPByYVPZONYJ5uaiuNf9ysymXju6qPLqd
+         C0vkBzW+GP8WAddoGHuMz7TNCHz+AXMXrI4Iq8CipmMPL89c0M8T13gxHo19ifKQ9Hqs
+         oo6Q==
+X-Gm-Message-State: AB4q+uE6XZ8X1ISMyHDAtjo+Tyu8GTT4kf5rIY3ldbH9KBc0lVbkz8r6
+	7TOygcrHzNb7SrbY3lF4bjdkEOieV+9vvDNtoqL9myHsD+Shi1UbHQJJ
+X-Gm-Gg: AZFdTZftc7RDH7Pklssm74MjPHQaUeAD8EsYAiRDPoRwG1gubD5yDzNlYinrgBqwChB
+	zlRQX9Lzu2IZSHiEX6Jx+JYweD1aotfbmChrpfqls8t9mF51IpaBKYnAuO0ZNagV98axmgJXIhm
+	MJifdICb82XbvD/kkQrLROfe6JKk+1XUPVYmleQ/itlaPc7pQ6zxFO05sb4zAwPz7YMM8sytZNe
+	2+IePMiVTjN6BPE/ch2iH42TTkmG63lj+MKB36ixRZ1SzfbpTpp2Rb4Mja76UEy49so2rz9tZ/G
+	gDdpK+uiL94tevk71c+AWDVYGS9tutLvbDemN9Htt0ytPO5HedIQP1RF2+AkZlaRQNqOy9o7Oot
+	mhFpcuvyTsABbooGF1Y9aawjH1EBfqBAPgdbcTmp6YEYtjR0pZSOp1tnIgdXEVMzD/HHGPkXZ9v
+	pwqrKwK5oT2ibRYKiA9xsOMGJAp+MkBdpa0R40jfz6P23V5OLoY8UFqeIh45IMamDK4nutUT+4R
+	YwIp1T1Ro+YcQSSRgCr8Ablf5OPhzlwHz8fnQGHzrGNfStohCS5swQGoCzofIDGa3T9h8EY2+1C
+	iCHkKi7D0qpAj2r4SwqAZEaZIK4s82ESF8lGGARFtmt2+i4Jk35kmgT4+o+QNtZRq/jnOIxZkTh
+	0z4oyOu2NXQYcM7I4sYAR2xu9zRCo7r/Jqafxpc3AiHIvmMKQqadgLL7i00RYA11HewIa6wdWyP
+	qH9JwFYsu5sXUSWb2Yow==
+X-Received: by 2002:a05:701a:698c:10b0:1b7:7f4e:7fbd with SMTP id a92af1059eb24-1bc0b6773d6mr3766620c88.19.1797560214648;
+        Thu, 17 Dec 2026 18:16:54 -0800 (PST)
+Received: from localhost.localdomain ([38.114.108.154])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b86sm21298690c88.3.2026.12.17.18.16.51
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 17 Dec 2026 18:16:54 -0800 (PST)
+From: Jason Xing <kerneljasonxing@gmail.com>
+To: willemb@google.com,
+	magnus.karlsson@intel.com,
+	maciej.fijalkowski@intel.com,
+	sdf@fomichev.me,
+	bjorn@kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org
 Cc: netdev@vger.kernel.org,
-	Eric Dumazet <edumazet@kernel.org>,
-	Neal Cardwell <ncardwell@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	=?UTF-8?q?Tim=20F=C3=BCchsel?= <t.fuechsel@gmx.de>,
-	Lukas Prause <lukas.prause@ikt.uni-hannover.de>,
-	Minghui Zhang <zhangminghui01@kylinos.cn>
-Subject: Re: [PATCH net] tcp: roccet: do not grow cwnd when entering RTT probe
-Date: Fri, 18 Dec 2026 10:04:36 +0800
-Message-Id: <20261218020436.121993-1-zhangminghui01@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <179750059348.3303.11197821572807659898@kernel.org>
-References: <20261217093819.667451-1-zhangminghui01@kylinos.cn> <179750059348.3303.11197821572807659898@kernel.org>
+	bpf@vger.kernel.org,
+	Jason Xing <kerneljasonxing@gmail.com>
+Subject: [PATCH net-next v3 0/8] xsk: reorganize struct xsk_buff_pool
+Date: Fri, 18 Dec 2026 10:16:37 +0800
+Message-ID: <20261218021645.7963-1-kerneljasonxing@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,24 +106,101 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+struct xsk_buff_pool is shared by the application thread calling
+sendmsg()/recvmsg() and the NAPI thread doing the Tx completion and Rx
+processing, but its members are laid out in the order they were added.
+As a result, read-mostly geometry fields that every packet needs sit
+on the same cache line as fields that the other CPU writes.
 
-This was found by Sashiko code review of the ROCCET series, not by
-runtime testing. I have not seen any crash, warning, or kernel log, and
-I do not have a reproducer.
+The worst case is cq_prod_lock. In copy mode the skb destructor on the
+NAPI CPU takes it for every completed packet, while the sending CPU
+reads unaligned, tx_sw_csum, tx_metadata_len and addrs from the same
+64 bytes in xp_raw_get_data() and __xsk_generic_xmit().
 
-The path is reachable: roccet_congestion_event() and
-roccet_handle_recovery() can reduce cwnd to max(cwnd * beta / 1024, 2),
-so cwnd can be below TCP_INIT_CWND. If no new min RTT is found for
-5 seconds, the min RTT probe starts. probe_cwnd then becomes
-max(cwnd / 2, TCP_INIT_CWND) or max(cwnd / 3, TCP_INIT_CWND), which is
-10 for cwnd 2..9. curr_min_rtt is reset to U32_MAX at the same time, so
-the new min RTT is sampled with a larger window. This can make the new
-min RTT larger and srRTT smaller.
+perf c2c on net-next shows this line as the hottest shared line of
+the whole xdpsock txonly -S run:
 
-The fix caps probe_cwnd at the current cwnd. No other behavior changes.
+  cache line            : xsk_buff_pool bytes 256-319
+  local HITM            : 2476 (15.9% of all local HITM)
+  loads (sending CPU)   : +0x27 unaligned     69.2%
+                          +0x28 tx_sw_csum    28.0%
+                          +0x24 tx_metadata_len, +0x25 cached_need_wakeup,
+                          +0x30 addrs, +0x08 chunk_size   <3%
+  stores (NAPI CPU)     : +0x38 cq_prod_lock, _raw_spin_lock_irqsave 99.99%
 
-Thanks,
-Minghui
+With the application thread on the other NUMA node the same line shows
+1394 remote HITM at roughly 380 cycles each.
+
+After the series the pool no longer appears in the perf c2c HITM table
+in either mode: the cq_prod_lock line is only touched by the NAPI CPU
+and the read-mostly lines are only read.
+
+This series is derived from the previous work[1] that was discovered
+when implementing batch xmit. The whole idea was originally from tcp[2]
+which is beneficial for different workloads.
+
+[1]: https://lore.kernel.org/all/20260415082654.21026-13-kerneljasonxing@gmail.com/
+[2]: commit d5fed5addb2b ("tcp: reorganize tcp_sock fast path variables")
+
+Benchmark
+
+  Host      : 2 x Xeon Gold 6330 (Ice Lake), 2 NUMA nodes
+  NIC       : ConnectX-6 (mlx5), 100G, rx/tx ring 4096, queue 0
+  Workload  : xdpsock -i $IF -t {-S|-z} -s 64 -q 0, 5 s per round,
+              10 rounds, mean pps over the 10 rounds
+
+  copy mode (-S), application on cpu2 (remote NUMA node 0)
+    before : 1189320 pps
+    after  : 1265621 pps
+    delta  : +6.4%
+
+  copy mode (-S), application on cpu30 (same NUMA node as NAPI)
+    before : 2263538 pps
+    after  : 2289144 pps
+    delta  : +1.1%
+
+  zero-copy (-z), application on cpu2 (remote NUMA node 0)
+    before : 16.82 M pps
+    after  : 17.50 M pps
+    delta  : +4.0%
+
+  zero-copy (-z), application on cpu30 (same NUMA node as NAPI)
+    before : 19.99 M pps
+    after  : 20.38 M pps
+    delta  : +2.0%
+
+---
+V3
+Link: https://lore.kernel.org/all/20261210234743.71506-1-kerneljasonxing@gmail.com/
+1. rebase onto recent net changes (cached_{rx,tx}_need_wakeup split
+   and pool->sinfo addition)
+
+V2
+Link: https://lore.kernel.org/all/20261209090933.58563-1-kerneljasonxing@gmail.com/
+1. correct the minor description in patch 2
+2. add acked-by tag from Magnus and reviewed-by tag from Björn
+
+Jason Xing (8):
+  xsk: drop unused control buffer fill helpers
+  xsk: group control path only members of xsk_buff_pool together
+  xsk: group the read-mostly members shared by Tx and Rx in
+    xsk_buff_pool
+  xsk: group the Tx read-mostly members of xsk_buff_pool
+  xsk: group the Rx read-mostly members of xsk_buff_pool
+  xsk: group the members of xsk_buff_pool written by the zero-copy NAPI
+    threads
+  xsk: put cq_prod_lock of xsk_buff_pool on its own cacheline
+  xsk: group the Rx read-write members of xsk_buff_pool
+
+ include/net/xdp_sock_drv.h  | 17 ---------
+ include/net/xsk_buff_pool.h | 70 +++++++++++++++++++++++--------------
+ net/xdp/xsk.c               | 52 +++++++++++++++++++++++++++
+ net/xdp/xsk_buff_pool.c     | 12 -------
+ 4 files changed, 96 insertions(+), 55 deletions(-)
+
+-- 
+2.43.7
+
