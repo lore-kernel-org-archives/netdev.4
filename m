@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797555139;
-	b=ZKfjZbt6vwoh5NwCX4Vvf3BxQxj+Bk7rlR4VkeQ6Ql+1kMlY9h3dmGU02FdVzZQnvTGh
-	 RgiHjHqR8erMmK00cIWkIOBwyTXE2I9vJbe6tQLrqeee8Sb17x7EqcivtNf+hfCd45Ide
-	 hcDhhz5yrFhmCV5OTX87lxPcI0TT9U0iXL7kO1Syn3tySdEKjDCkW1W7lkf98DpLuubT4
-	 UUyWJ5MJOZlEGswEiWkLrKRRfyJbmE7vfiQS+5cvQwQnFJSNeGl5N7ZMbcq9gPyH8nwCk
-	 oFvHZ2I2xERjoQDaBXtuADf42RzP8gDdYsXaoHIcexnrLXTVBObvPlJbxISJrYJIDmA==
+	t=1797555221;
+	b=0pDT39C13zc/CEFoa0+FhxWj3tzSF8FlGZagqZQYUSS46jS0u9AL3UATwmSBc2zGaliE
+	 9NxE/ttqpQ6cRvYZMCHmlgw0KiQtrcrYC2MLCPxhLXy6R1AcQPk3+UccvkWtWFqlYwcSr
+	 ENKD+yY2DSvd5S7FljM1KVlTlcPrkMVbbqLgveLHsKMDsPp5btOp5wtIOD0e1SMfgx3On
+	 A2VOhwLtQBRerBBWwv3nQM2XWsIuLPhlH4+05xqgl1/p5Tq3T4eNqCPFCUFpUZOkIngWb
+	 5VTCIktfNR0SNMjvqupjkW3CbuJUNn73XMDaJkYyUA7STq7MJau5DKIKAmdegwh1+qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797555139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797555221;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=QLhbYh+qBt5dlmEvh9eY99c/+dewmLCAQUaDW07iq3Y=;
-	b=xk6U/xiceWYfViHS+0oT309t7QoQiqOkS4FGdz2Usj/aKC3YgfrrOUM99Zg461WrvSsR
-	 6bU4dJDJtVfj0QV6sBcWD0AGPwuhtFsEhCe0Zo6pd5kpdINtpCxzFZmDc8Du3kXWOmoCw
-	 FTqcQNBLnd3yzhWY6TAi3/B9d5DYDoLNsEvH7m5kdjzDOnPTsmLT/msYzw71kpcVHecMx
-	 N+fHqGxMLkMKIC+caDqZWo02vbQHn4d7PTqNvU3QNrcfYnluu8fpgS4oWX7Xb0iW26+eA
-	 AVBJr9EDFGAbGkzcuJrdXjgqVZYx4kbdaejC8pU2cHa8qqF6YLRe3kyQITmHiWA60GQ==
+	bh=BNmgnVBGF+lxDES39+7d4OKkFTlC+96no74mhGhDOG0=;
+	b=BOL/cahiveFyI9PADpm7ZrBxyk4RgucHsSMZcQrODei5TlmqN+XQKtJ4TvAGJxSw7073
+	 xROZ9vbmSaUUUY5AmtS6rRtaFCR2036OQILfj5FR8I7oqyXU8gs3ZGeX8pCjTwt+Rsnww
+	 vimf0GYxSs1Jnhbrn8PJmc3vZZCKjvPuVK89FvYmIWyi/SXa1rzEC56dYRSlC9g9RPeiC
+	 422rArq0tEhzre4nL6Tt9QPVMoPiXDx19uuqPWcL2snb99hVLtO8P0K5tWZaCRKWEyFel
+	 UjewmD4a/9Jz4mpUua5MROK8ap34ouq4VoGqH9ozQ7Ydy9itzuboZrpKmPHyP+G3hkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T93jRfmR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gjj9m3cB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D387606A31D;
-	Fri, 18 Dec 2026 00:52:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0599A606A31D;
+	Fri, 18 Dec 2026 00:53:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T93jRfmR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79B821F000D9;
-	Fri, 18 Dec 2026 00:52:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gjj9m3cB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 529D91F000D9;
+	Fri, 18 Dec 2026 00:53:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797555138;
-	bh=QLhbYh+qBt5dlmEvh9eY99c/+dewmLCAQUaDW07iq3Y=;
+	s=k20260515; t=1797555220;
+	bh=BNmgnVBGF+lxDES39+7d4OKkFTlC+96no74mhGhDOG0=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=T93jRfmRQkmoJ76Pd6AhLBeGb0vQuCreRxrapByVYoVGTqFT9GiIMJlI0GoVCbPQZ
-	 08IWgHVaca8eudXlULzbK+UY+EneHjWrg66H/XeB61l5T6+CShBKLkNeQVuSvuH4Wk
-	 AUK/sRiZVIwyuvVh7dgITfdQzFeNGud800Srxk/vk4jLV4b94Z8qf7IeoDdOxRAS4/
-	 Yes48VqDR4tx38Uzn5WLQrf1kA82kHspaWGfFWtaeh69QlbcQxykL2tXndcQ82UsqM
-	 dISQeFQrPZkFOPaa3D+lS717UCtiI64bYTB3lwrld6BK98jrZ9X9rpuQH2liF57meQ
-	 TlgdQ4VNeyMSQ==
-Date: Thu, 17 Dec 2026 16:52:17 -0800
+	b=Gjj9m3cBtPxCrmTlGOsTLe24D0dZgB9cD6woLNrJu3ZEa7ir41ZLIvP3P61LTvu2u
+	 z0pbS9pwwMqD20nsDo/17Q4eOueey6fQYQhD+Pcrs7N1CcANus6bL6JxT9uaS4dcCl
+	 Cj4lhczCmRmE3HRHK4Y++3sZkRRxOUYhKyV8+AvgRHmqhYppwPFDqW3rxTSXYl8jjD
+	 V1vsN8Wf+/itisw5MnoI+jxTEyNXWh5ilD8J9k7PfZ3DeQ2DTlRlIXnBWD+1o+D7pb
+	 5ECGJ3QiARG5IG7FtQik2X3CWM6WFhEyI99w1P3DOk2rGXKJSZubj2g2Vye7PDMvgj
+	 r1rDfCmp2oN0g==
+Date: Thu, 17 Dec 2026 16:53:39 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: netdev@vger.kernel.org, rosenp@gmail.com, =?UTF-8?B?UmFmYcWCIE1pxYJl?=
- =?UTF-8?B?Y2tp?= <rafal@milecki.pl>, Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- linux-kernel@vger.kernel.org (open list)
-Subject: Re: [PATCH net] net: bgmac: unregister the fixed PHY on probe
- failure and removal
-Message-ID: <20261217165217.2ae7b91b@kernel.org>
-In-Reply-To: <20261120003044.2366432-1-florian.fainelli@broadcom.com>
-References: <20261120003044.2366432-1-florian.fainelli@broadcom.com>
+To: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, linux-usb@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] net: hso: cap the MTU and drop oversized frames
+Message-ID: <20261217165339.398c6254@kernel.org>
+In-Reply-To: <20261120012309.19-1-chenaibing@cmss.chinamobile.com>
+References: <20261116014904.556-1-chenaibing@cmss.chinamobile.com>
+	<20261120012309.19-1-chenaibing@cmss.chinamobile.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,17 +64,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 19 Nov 2026 16:30:44 -0800 Florian Fainelli wrote:
-> bgmac registers a fixed PHY, either for a chip without a PHY with
-> bgmac_phy_connect_direct(), or through a fixed-link device tree node with
-> of_phy_get_and_connect(). The error path of bgmac_enet_probe() and
-> bgmac_enet_remove() only call phy_disconnect(), and
-> bgmac_phy_connect_direct() does not release the PHY when connecting to
-> it fails. The phy_device is leaked, along with one of the limited number of
-> fixed PHY ids, which can make a later probe fail after repeated rebinds.
+On Fri, 20 Nov 2026 09:23:09 +0800 Aibing Chen wrote:
+> hso_net_start_xmit() copies skb->len bytes into odev->mux_bulk_tx_buf,
+> which is a fixed MUX_BULK_TX_BUF_SIZE (2048) allocation made by
+> hso_create_net_device(), and passes the same length to
+> usb_fill_bulk_urb().  Nothing bounds skb->len today: the net device does
+> not set max_mtu, and even with max_mtu set the core does not clamp the
+> length of the frames handed to ndo_start_xmit(), so AF_PACKET with
+> PACKET_VNET_HDR, tpacket_snd() with a vnet header and an IPv4 route MTU
+> metric above the device MTU can all deliver larger skbs.
 > 
-> Unregister the fixed PHY after disconnecting from it, in the same way
-> as other drivers do, and when connecting to the PHY fails.
+> Cap the MTU at the buffer size and drop oversized frames in
+> hso_net_start_xmit() instead of copying them past the end of the buffer.
 
-Looks like this fell between the cracks.
-Applied now, sorry/thanks!
+Applied, thanks!
