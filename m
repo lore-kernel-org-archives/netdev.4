@@ -1,104 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797563118;
-	b=gioZ2GI2aQCWR0KKtmoc/zRwmqeK4KrwX5Dn4fiywLt9xcHSsPpTp0O8GwLUu89LCfK2
-	 c1G+xZ/BVqp3MRPOb1CCog1E5wc7wSjiblMVqsr4b9MwPmNfLuRMiGFvp82DD3Bns82II
-	 j0GxG2UNA3N2jXV7ryguRcACZl9Y3z7aVSnFNLbMtyPCf/sysVYgcHsHu9pB5W83jyLC0
-	 MiNMw/XJDGEeKdPsqUT5LQ++vjQN55XIIGoGkWtm7eLpxo1oddLzqfkf3z2bCHBsEOUK4
-	 4n3kMyn3LAcvX1rc2fe9BtzU5FAH9IBUpI9EbUVPx6zHQDzu4fiTpyksIPF7od5cO6A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797563118;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=JpOOtXYPHOF+3YMGJXNgO9/G1LM8T/KhXARtOhzMnRI=;
-	b=MKF1+0zIhMMYr+Ussts4r3btq6FD7gdautPORr7gLDp+cfX6CINgC9oFWxres2tF1MX3
-	 ElL42EXZBeoAVC6IThvQLybSwfu1y9ugT5UTGmGB7/JFREXhLy6ASAmbvKQmmyx4o1jHz
-	 E65/luRPgc1zcFMEPfuXyRYZJSFkzx13xu0N5A5TjSqVQdV0xpNb8b31NUIzPIOodkUAZ
-	 QBvsMgGYVJZiGNmwvAbK2ZyAVD45A3UDbekdvgqkprI+M/iiozb9ACx2VRtjOIjNzo+Dq
-	 FkQxoE8js3GHbxVsQ6Wf0PiuYuGsmRFUZWkQ6KUPXcNGOceJNNHKmtnRHBRdJg64FDg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=BSfPfsy0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.11
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011011.outbound.protection.outlook.com [40.107.130.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.138
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797564116;
+	b=Rkp2haQ6mqvvPtz/fu7N7h8D2RhUC1C9DWKP4sSqWf+8fVHhYceRbVHbNZR27vSdrV55
+	 gxeyR+4vXsUnD2K/9o1lDX15dCIq4M6XVZaM1cAAUBp8k3mX8aE6UV+DTb32pvVkLqwsI
+	 pM9MUXJ6VmN8I2TdhxotDEFiiXtk/tGN0fI5J1QwHIuvMowCg3PWCnzmpy7RlHmFSCYqg
+	 Bd3XXtEmWimCujD0Bwbu6KoRvODqRjL/qia49+AOGmzO34C/oDiRxyz906FrKn29+Jwbs
+	 UP+Vb3XleFgM1ddp0hYY+I8mqKBUzvPv8X5yDED8AxwEXixvpkfLPJm36QnYmsCIqeQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797564116;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=n4Xe7QRVi/3FFJkb/ogrYSsPPgBs+VMaIxjEIgrvKWk=;
+	b=5B2vWtTtxQROjwdgQstdAWNmUoG7+F5xWYuZdsJ6mbL0q4iDLlcdOslrJgCWCj+Mb3M0
+	 JTch27NuvSf9fk9pJMVJVnSFskwnA2fJjnGpD1NMiya8ZozoyXScWYwrEcIH5jGmSv5Be
+	 S1WeEwtBq2G5urMEoFYBbQdWHs7QYKBFKMQp6qe4mFRLJdy4Hoj1IS4N+3Ew3O6te5Z5w
+	 +VT9IkrbbvQ6nBY4gdLzPAC7vBUaHzZalzR8Gxnue1yAPfFIYjKowKoPifOUfOJ5f+558
+	 da1HKO/b243eHqUdkvFZSPUJgC2nZ3vaCW/Sdnq+tT8I2Sh/2kEuXoQW6NgHWBkCI0g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="dYE/D2RF";
+	arc=none smtp.remote-ip=95.215.58.138
+Received: from mta1.migadu.com (out-138.mta1.migadu.com [95.215.58.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51B6A606A331
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 03:05:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51B6A606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7398F606A32D
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 03:21:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7398F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=BSfPfsy0
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ld+VOIHxAt9hryam2CW0AbVaLQsI50p0ES+utVudz84lEdHltaC70g369imGNr6QC/jTL8YMzEq8Mr2LAYnJe/uwRaLrRggYnq0lRAn2FQtlpgVCfFzBZPQ3WpNsZLzHm8ZgVVWDHQYePBi5YpuZ1klCjjLniv+5XXIDXWnDfZSISnDsNkP/DMD/KiSQICL63GQgzzKSfRHuuvzgJ5mqXv6OJ0HGRflhOWxPFvnX6UfDoxhtKVuZBkQpBXruEooCPN8cJnmyjFC3t2K6MlDyjmIf22WQWheZlhPVs9ra9Eutr9NKUK7IjyW3bfGD3kHrQX+OIZ7H92Uwv474HOFjIA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JpOOtXYPHOF+3YMGJXNgO9/G1LM8T/KhXARtOhzMnRI=;
- b=HXCJXAsrNNjXpVitZflK+K0wIatCpyJ8t2Xd0ZnIjTy5MT55f7syotzM3jwqWcJqPVz0jF/EJsDHr8VRTj1rABv6+fRXX+1W16VRHMN8xTsXydrqTmwSPuvOS/qDxUN1VfnfOVQKxaGIGUaSJ4hkWOtPKUSz0chGzRvp3LSERL24PP4MZutDqr5Df26reOJTn+Mo9LZNPsS4nN201Ui7gatY7jGsNuRYaZlLxPP+tY0n2YEZQVp7TSiFmFhzcyiPhPPeB9s8i84KS9RWv2mR7PdDF53KyaGbsp8pEo2vYPwsAwIj/lZxSJtozGhtBJ3HNFou9WUFJxVEefjD7m+IRQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JpOOtXYPHOF+3YMGJXNgO9/G1LM8T/KhXARtOhzMnRI=;
- b=BSfPfsy0uFNGTLtncuLzjCkgg88q6TCYCxbAGeq9DovhII165c81/VRRKPaOZsSpZnrOvZ9oXr2Ke4t2U/TVgq2Jcb+tAI7mv6msDxZqbpRnsx6xokYGGQQTRF2Q6kE4QnOYqnlz9R+4agjy+KEtu3jYiybYcGGoIhUr7vLjTpzO5AA+Q7IzcW5eYWH6N7i14Dy2cL2GIOi4J8u/sguSmhRiIZLk3p8fSXUIibid8DWZt6ScPlvHkU/cK/AeEyA+e0l2/M8lXlH385uHpL57NpHNziiq0T8Gni4FB/dHhiAix8mJLpKFRRy0qc/qe4m6Y/rFN5V4IQL/XY+tQeXnEw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
- by DB9PR04MB11658.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 03:05:12 +0000
-Received: from VE1PR04MB7216.eurprd04.prod.outlook.com
- ([fe80::a9a5:cf83:dbe8:1f74]) by VE1PR04MB7216.eurprd04.prod.outlook.com
- ([fe80::a9a5:cf83:dbe8:1f74%6]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 03:05:12 +0000
-From: wei.fang@oss.nxp.com
-To: xiaoning.wang@nxp.com,
-	claudiu.manoil@nxp.com,
-	vladimir.oltean@nxp.com,
-	andrew@lunn.ch,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	chleroy@kernel.org,
-	richardcochran@gmail.com,
-	andrew+netdev@lunn.ch
-Cc: wei.fang@nxp.com,
-	imx@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v5 net-next 14/14] net: enetc: convert the RSST to the generic NTMP entry helpers
-Date: Fri, 18 Dec 2026 11:08:41 +0800
-Message-Id: <20261218030841.2664848-15-wei.fang@oss.nxp.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261218030841.2664848-1-wei.fang@oss.nxp.com>
-References: <20261218030841.2664848-1-wei.fang@oss.nxp.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SG2P153CA0008.APCP153.PROD.OUTLOOK.COM (2603:1096::18) To
- VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dYE/D2RF
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=gOIn15JGY5T9n8W3eVyNS8n78m+f9+QTyedJeDFZc48=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797564113; v=1; x=1798168913;
+ b=dYE/D2RFhH5ieibgXN7GrqKWyxoLqNIA5ZG3Lpju1R+HxdxRjxomO/4lm/b869c8ISkSxWfm
+ EeYAgHS4F7PDug0xrhgFJ3Gd3pkG8AU9dTKwG9ekMY7WdXIOmEkePynZJSlFJhEVHVqKdCg6ypP
+ e5AWVEjdW56Vrd4uswHYzl1s=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id bfa908096e678c1d;
+	Fri, 18 Dec 2026 03:21:53 +0000
+X-Mizu-Trace-ID: bfa908096e678c1d
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 18 Dec 2026 11:21:43 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: luob87709@gmail.com
+Cc: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Lin Jiapeng <ljp1205831794@gmail.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] bonding: fix 3ad UAF and resource leaks in
+ bond_enslave() error path
+Message-ID: <aySmx-SheYHkkE6o@fedora>
+References: <20261217084052.499-1-luob87709@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,242 +68,153 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|DB9PR04MB11658:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 3d9ab8fa-e1f3-4b14-a5be-6c02cef01804
-request-id: b6ea3046-b55a-4e5a-ecd5-08df5cb3bb50
-X-MS-Office365-Filtering-Correlation-Id: b6ea3046-b55a-4e5a-ecd5-08df5cb3bb50
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|19092799006|1800799024|7416014|376014|261028144727099003|22082099003|921020|18002099003|10067099003|261102130727099003|261009223027099003|261026140227099003|261021123027099003|261021121427099003|261026121527099003|261022075727099003|261102123227099003|261022105027099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	rN6hVb9Degy9ZAFtSp8MM8hy2U+WbfT8KWGQJ83/STj9I2G3xu6J208cEXVga9ak7C1e47I/lDi55pKPm5QKdwY/WjP6SE0MUbIrLsgfH9xFJElmIjViOErLx9MUS/8VH6o7HXcWz+nkRXYBjZTQ5LRtSeZtWhFQi5ywsitpFogD/vx7qMUf3BL07bRuh6j352LMHgIqxARgRltGdsTTS/fp4fHRO8S4gaYQy1nu1wpE8CLJf2vNvrA6yhjioSxuk9ANMWw1xk+RzQr8/f1dVrfNT7spcaW9vBLFmgMKvGvFz+krVkUZAZvJOFL6CRxS5M2MdmCmYBf/R2K+VBn/2pAicFAOozuYQtMg4tg/J0a9NyKQoADaljdqxdgnT3A+QjJd8yMciaH9pwTaseAUndr0/yNJrJCRiw8O3wIiQqOIZUDNa+c2PY8QXHlqRrhuigWuOtV9T4jM4YnJH5HJwtVmCm4eZUa3aWE4TzAV0hgkWC4uTu/UsME8wRjgsW3GogjxS9LbIFjH5lQVUzJQsDnqapy6hWck6YA7Npd89hMsas0mfXmCt0xgWzLNRACRZo9mTAbU4Ak8nQkJWQc/EfRZCllNF7Zkf5p1UvvbB9183GCgC3s2wUpa3FsZEi8i1dRUGFZ2dsKdiDDQctYCzxn9ONkMr//DmBtpfilKP2QyRWcPtfCWWs7UXjL6L1AgrpxChwH9Obc0/mg6RHQDsQ==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(19092799006)(1800799024)(7416014)(376014)(261028144727099003)(22082099003)(921020)(18002099003)(10067099003)(261102130727099003)(261009223027099003)(261026140227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261022075727099003)(261102123227099003)(261022105027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?u6d8RXRP+DfN2oK6gf1MAfNhgc/joDbvN/aSki4XLJiR95SB5/PfVN1JtMiW?=
- =?us-ascii?Q?Gecx9YNrxPoy4OVd4FaFf2s7rPelDcEoEv6LSj4pwuw984wWbE9xj5/nrCBK?=
- =?us-ascii?Q?ATzcD/G2Yhu+OStzFS2pFJM6K16BW2rjioLi1B/wzyqZ7YWqSZ23NnGJ+MBt?=
- =?us-ascii?Q?t08RJPiPPGfvekA5aJDPEt6qTHsNgfYIXax6z6Kt+KUeRdj+iRicq1k9/yZ/?=
- =?us-ascii?Q?GnBm3Ok338/orTQ0tUoftV8Ms/PCR1EVxZe74dD/Az2nFN8HLk06v8PyryTp?=
- =?us-ascii?Q?8++JMhP/1R0wGuhl76+yMpfGYpZHXvGa/0nQxhXri0KBJt/JSHUcyQRoHCR8?=
- =?us-ascii?Q?OnI0MWc6du1pSXt1CN4tQemumJhP/aYx2M/ShRTn51Z7wVdOqkwsM5KhRAzC?=
- =?us-ascii?Q?MPoiHLAzdIebqekdhR9KKchZxgfB5OGozZBJIF1FNjDfPoogJwBqqSCQmUn3?=
- =?us-ascii?Q?B+2Og7rlnJvIZDnuiw/g3zONrhuBqgmzAcfm5EbwnVLTzTZdKFPysXyNLq5h?=
- =?us-ascii?Q?4+2j7PaUy1k/XT0srk+G7yoacVtZA4VVjsSKhS16OUiHekT8iJpgQVYiO/JE?=
- =?us-ascii?Q?h2eu1HxuyDLsj1abmJ1cF3pZWWxtYQLEdO5z3kR2z/yyrzX4VTnlilnRuTBj?=
- =?us-ascii?Q?wfPrXTvlU/C+qZ4GMuvM1MDSSvbc+XQya3r0Lw9cLpZlcvJmRKmvPvuwT0Of?=
- =?us-ascii?Q?xm+1P8fCEENSGMVUsMqKn/ALF+eMrC+lzRgJKYiDIGhrN3iyxlidLpU8vTkZ?=
- =?us-ascii?Q?6N6wW47gdjutQq3lAOuNmHh5BzmisXKsTZWJzAz/KsZ0FxmWyo1aLs9QgqKq?=
- =?us-ascii?Q?LxAScZvY2YN043N7JqEqOCnWasmo/X20y025C+rzCe+v+jpRUzDIoh4HLeOk?=
- =?us-ascii?Q?Fx9yz+P0UMOmi9NBGUBWPAQDogC8FkgHFFVClFEIzKPeO4KaOf/I1M32evsK?=
- =?us-ascii?Q?Af7Ujtw9f4RdbEGgscsSG5avFPOY8a/M4fevH7CpPZiEHYAC3BMyrPp1/bbq?=
- =?us-ascii?Q?f+2ev++P9xp8bZ3xSuw/WJ6M4drs3zeXmh5U+zKpxJ4uwFXU5th1aDpxyq0Z?=
- =?us-ascii?Q?a2Ez7U2g8DQZwJ6G/JZlECEnBZ87+nTrCnJ8T4VntvLSe/uHaUxIE6hSKJAF?=
- =?us-ascii?Q?4/sOUxyARqlaZZ/aRLZU9OgdTBbsExfgwLeQHB1YAdMnTvf2FoN09qQbDnUp?=
- =?us-ascii?Q?NJC1oRVRTbb9QBs5Mj+f+Zo1xDHwdWw0dKxgMGcdeB6k2BNGsj76brw0gIiF?=
- =?us-ascii?Q?Vo+UfSvgEJv8zn1QNMXwLsXHcYDUQVo1bTFL7rjndeYLzkUgBBi0GEfkpCHC?=
- =?us-ascii?Q?ZCCFna+K9XwleQo2ha2ysp0S46ZxYDaV5Xja/FRaNN094mnc7SVegzT9nabO?=
- =?us-ascii?Q?hpCxKy/A3sR6pYwOeneMZmW/1fPv40P9MBxwVrRWuqqfnbljK0Y0IC8YHepF?=
- =?us-ascii?Q?jYAVu16Kp9V6m4t/sDs9hbF0f5Lp7XuYXJVxcrrqz1/+vLv3+T6QNnUSMUZr?=
- =?us-ascii?Q?LL0T8uh3TDr5x7o6VJBgN2qCGRT/ywiEqMQ2vQsi4VR9CGtVB10TjG0CDFyL?=
- =?us-ascii?Q?BjhBdbp1wDanGSdH/DZVmsEiczVn0y4wpCFuKbwLTugzAP6VvaRhBeBosIDV?=
- =?us-ascii?Q?nGayJ3Mn/kCczen1XCPG0draLlCELmjKWn0suV5E0WS5jsfmkVD2Z3/zIaab?=
- =?us-ascii?Q?5V/tF2SKc/30NUSLNi8kaVxukGGuY4R2vrShTOYOeDWYWdSJmMkKhYGzKtzf?=
- =?us-ascii?Q?wPecyG/sQQKxIpfX7t864sU0h4BpN4uy4K2fmNXCGEVMu9ygkD2I?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b6ea3046-b55a-4e5a-ecd5-08df5cb3bb50
-X-MS-Exchange-CrossTenant-AuthSource: VE1PR04MB7216.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 03:05:12.4327
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6ya7ng87bMykVxWGOYxga3b3du75sjecv0XZXuTXaG1NWnDqNbseYY0IJp7R2zT8pQOmtcnkiKv9mDAcAiXdds7JHs/7mMYRsk4UXuN2U74ApeSRytrK6ldZjaDbL9BM
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB11658
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217084052.499-1-luob87709@gmail.com>
 
-From: Wei Fang <wei.fang@nxp.com>
+Hi Luo Bin,
+On Thu, Dec 17, 2026 at 04:40:52PM +0800, Bin Luo via B4 Relay wrote:
+> From: Bin Luo <luob87709@gmail.com>
+> 
+> In bond_enslave(), after bond_3ad_bind_slave() and
+> bond_master_upper_dev_link() link new_slave into the bond's lower device
+> list, bond_3ad_state_machine_handler() (running asynchronously on
+> bond->wq under bond->mode_lock and rcu_read_lock()) can observe new_slave
+> and attach its embedded port onto another slave's aggregator->lag_ports
+> list in ad_port_selection_logic().
+> 
+> If a subsequent step in bond_enslave() fails (for example, XDP validation
+> or propagation jumping to err_dec_slave_cnt, or bond_sysfs_slave_add() /
+> dev_set_promiscuity() / dev_set_allmulti() failing), the error unwind path
+> unlinks and frees new_slave without calling bond_3ad_unbind_slave().  The
+> other slave's aggregator->lag_ports retains a dangling pointer into the
+> freed struct slave, triggering a slab-use-after-free on the next 3ad state
+> machine tick:
+> 
+>   BUG: KASAN: slab-use-after-free in ad_agg_selection_logic+0x177e/0x1ca0
+>   Read of size 1 at addr ffff88800ef6806e by task kworker/u16:4/75
+>   Workqueue: tbond0 bond_3ad_state_machine_handler
+>   Call Trace:
+>    ad_agg_selection_logic+0x177e/0x1ca0
+>    bond_3ad_state_machine_handler+0x2e11/0x5700
+>   Allocated by task 98:
+>    bond_enslave+0x1850/0x5390
+>   Freed by task 98:
+>    slave_kobj_release+0xaa/0xd0
+>    kobject_put+0x1f9/0x280
+>    bond_enslave+0x1d0c/0x5390
+> 
+> In addition, when bond_enslave() jumps to err_dec_slave_cnt:
+> - promiscuity, allmulti, synced unicast/multicast addresses, and the
+>   802.3ad LACPDU multicast address added for non-primary modes are never
+>   undone, leaking IFF_PROMISC, IFF_ALLMULTI, and multicast entries on
+>   slave_dev;
+> - bond_slave_ns_maddrs_add(), bond_alb_init_slave(), slave array, master
+>   upper features, and carrier state are not cleaned up on error.
 
-The RSS table (RSST) still open-codes its own CBDR sequences for the
-update and query operations, duplicating the logic that is now
-provided by the generic ntmp_update_entry_by_id() and
-ntmp_query_entry_by_id() helpers.
+Please use latest net-next code. Most of the issues has been fixed.
 
-Add a set of table ops for the RSST, moving the packing of the group
-values into the request buffer and the unpacking of the queried
-groups into ntmp_rsst_pack_v0() and ntmp_rsst_unpack_v0(), and
-register them in ntmp_table_ops(). With the ops in place, convert
-ntmp_rsst_update_entry() and ntmp_rsst_query_entry() into thin
-wrappers around the generic helpers.
+Jiapeng is fixing the 3ad issue[1].
 
-Signed-off-by: Wei Fang <wei.fang@nxp.com>
----
- drivers/net/ethernet/freescale/enetc/ntmp.c | 114 +++++++++-----------
- 1 file changed, 51 insertions(+), 63 deletions(-)
+[1] https://lore.kernel.org/netdev/20261202111120.99494-1-ljp1205831794@gmail.com/
 
-diff --git a/drivers/net/ethernet/freescale/enetc/ntmp.c b/drivers/net/ethernet/freescale/enetc/ntmp.c
-index 5d45de0f32550..6fc86c98eaf1d 100644
---- a/drivers/net/ethernet/freescale/enetc/ntmp.c
-+++ b/drivers/net/ethernet/freescale/enetc/ntmp.c
-@@ -347,6 +347,45 @@ static const struct ntmp_tbl_ops *ntmp_get_maft_ops(u8 version)
- 	}
- }
- 
-+static void ntmp_rsst_pack_v0(const void *entry, void *buf, int access_method)
-+{
-+	struct rsst_req_update *req = buf;
-+	const u32 *table = entry;
-+
-+	for (int i = 0; i < RSST_ENTRY_NUM; i++)
-+		req->groups[i] = (u8)(table[i]);
-+}
-+
-+static void ntmp_rsst_unpack_v0(const void *buf, void *entry, bool only_eid)
-+{
-+	const u8 *group = buf;
-+	u32 *table = entry;
-+
-+	group += NTMP_ENTRY_ID_SIZE + RSST_STSE_DATA_SIZE(RSST_ENTRY_NUM);
-+	for (int i = 0; i < RSST_ENTRY_NUM; i++)
-+		table[i] = group[i];
-+}
-+
-+static const struct ntmp_tbl_ops rsst_ops_v0 = {
-+	.req_ua_len = sizeof(struct ntmp_req_by_eid) +
-+		      RSST_CFGE_DATA_SIZE(RSST_ENTRY_NUM),
-+	.resp_query_len = NTMP_ENTRY_ID_SIZE +
-+			  RSST_CFGE_DATA_SIZE(RSST_ENTRY_NUM) +
-+			  RSST_STSE_DATA_SIZE(RSST_ENTRY_NUM),
-+	.pack = ntmp_rsst_pack_v0,
-+	.unpack = ntmp_rsst_unpack_v0,
-+};
-+
-+static const struct ntmp_tbl_ops *ntmp_get_rsst_ops(u8 version)
-+{
-+	switch (version) {
-+	case NTMP_TBL_V(0):
-+		return &rsst_ops_v0;
-+	default:
-+		return NULL;
-+	}
-+}
-+
- static void ntmp_ipft_pack_v0(const void *entry, void *buf, int access_method)
- {
- 	const struct ipft_entry_data *e = entry;
-@@ -670,6 +709,8 @@ static const struct ntmp_tbl_ops *ntmp_table_ops(int tbl_id, u8 version)
- 	switch (tbl_id) {
- 	case NTMP_MAFT_ID:
- 		return ntmp_get_maft_ops(version);
-+	case NTMP_RSST_ID:
-+		return ntmp_get_rsst_ops(version);
- 	case NTMP_IPFT_ID:
- 		return ntmp_get_ipft_ops(version);
- 	case NTMP_FDBT_ID:
-@@ -881,7 +922,8 @@ static int ntmp_query_entry_by_id(struct ntmp_user *user, int tbl_id,
- 	}
- 
- 	/* For a few tables, the first field of their response data is not
--	 * entry_id, so skip the entry ID check.
-+	 * entry_id or the table only has one entry, so skip the entry ID
-+	 * check.
- 	 */
- 	if (!compare_eid)
- 		goto unpack_resp_data;
-@@ -997,82 +1039,28 @@ EXPORT_SYMBOL_GPL(ntmp_maft_delete_entry);
- int ntmp_rsst_update_entry(struct ntmp_user *user, const u32 *table,
- 			   int count)
- {
--	struct rsst_req_update *req;
--	struct netc_swcbd swcbd;
--	struct netc_cbdr *cbdr;
--	union netc_cbd cbd;
--	int err, i;
-+	u16 ua = NTMP_GEN_UA_CFGEU | NTMP_GEN_UA_STSEU;
- 
- 	if (count != RSST_ENTRY_NUM)
- 		/* HW only takes in a full 64 entry table */
- 		return -EINVAL;
- 
--	swcbd.size = struct_size(req, groups, count);
--	err = ntmp_alloc_data_mem(user->dev, &swcbd, (void **)&req);
--	if (err)
--		return err;
--
--	/* Set the request data buffer */
--	ntmp_fill_crd_eid(&req->rbe, user->tbl_ver[NTMP_RSST_ID], 0,
--			  NTMP_GEN_UA_CFGEU | NTMP_GEN_UA_STSEU, 0);
--	for (i = 0; i < count; i++)
--		req->groups[i] = (u8)(table[i]);
--
--	ntmp_fill_request_hdr(&cbd, swcbd.dma, NTMP_LEN(swcbd.size, 0),
--			      NTMP_RSST_ID, NTMP_CMD_UPDATE, NTMP_AM_ENTRY_ID);
--
--	ntmp_select_and_lock_cbdr(user, &cbdr);
--	err = netc_xmit_ntmp_cmd(cbdr, &cbd, &swcbd);
--	if (err)
--		dev_err(user->dev, "Failed to update RSST entry, err: %pe\n",
--			ERR_PTR(err));
--	ntmp_unlock_cbdr(cbdr);
--
--	return err;
-+	return ntmp_update_entry_by_id(user, NTMP_RSST_ID, 0,
-+				       (const void *)table, ua, 0);
- }
- EXPORT_SYMBOL_GPL(ntmp_rsst_update_entry);
- 
- int ntmp_rsst_query_entry(struct ntmp_user *user, u32 *table, int count)
- {
--	struct ntmp_req_by_eid *req;
--	struct netc_swcbd swcbd;
--	struct netc_cbdr *cbdr;
--	union netc_cbd cbd;
--	int err, i;
--	u8 *group;
--
- 	if (count != RSST_ENTRY_NUM)
- 		/* HW only takes in a full 64 entry table */
- 		return -EINVAL;
- 
--	swcbd.size = NTMP_ENTRY_ID_SIZE + RSST_STSE_DATA_SIZE(count) +
--		     RSST_CFGE_DATA_SIZE(count);
--	err = ntmp_alloc_data_mem(user->dev, &swcbd, (void **)&req);
--	if (err)
--		return err;
--
--	/* Set the request data buffer */
--	ntmp_fill_crd_eid(req, user->tbl_ver[NTMP_RSST_ID], 0, 0, 0);
--	ntmp_fill_request_hdr(&cbd, swcbd.dma, NTMP_LEN(sizeof(*req), swcbd.size),
--			      NTMP_RSST_ID, NTMP_CMD_QUERY, NTMP_AM_ENTRY_ID);
--
--	ntmp_select_and_lock_cbdr(user, &cbdr);
--	err = netc_xmit_ntmp_cmd(cbdr, &cbd, &swcbd);
--	if (err) {
--		dev_err(user->dev, "Failed to query RSST entry, err: %pe\n",
--			ERR_PTR(err));
--		goto unlock_cbdr;
--	}
--
--	group = (u8 *)req;
--	group += NTMP_ENTRY_ID_SIZE + RSST_STSE_DATA_SIZE(count);
--	for (i = 0; i < count; i++)
--		table[i] = group[i];
--
--unlock_cbdr:
--	ntmp_unlock_cbdr(cbdr);
--
--	return err;
-+	/* RSS table only has one entry, so setting compare_eid to true is
-+	 * meaningless, so set it to false.
-+	 */
-+	return ntmp_query_entry_by_id(user, NTMP_RSST_ID, 0, (void *)table,
-+				      0, false);
- }
- EXPORT_SYMBOL_GPL(ntmp_rsst_query_entry);
- 
--- 
-2.34.1
+Thanks
+Hangbin
 
+> 
+> Mirror __bond_release_one() in bond_enslave()'s error path: undo
+> promiscuity, allmulti, and hardware addresses in err_dec_slave_cnt;
+> unregister rx_handler and call bond_3ad_unbind_slave() before
+> bond_upper_dev_unlink() (then refresh slave_arr and master features) in
+> err_upper_unlink; and clean up ns_maddrs, ALB state, and carrier in
+> err_detach (as well as ALB state if vlan_vids_add_by_dev() fails).
+> 
+> Fixes: 9e2ee5c7e7c3 ("net, bonding: Add XDP support to the bonding driver")
+> Signed-off-by: Bin Luo <luob87709@gmail.com>
+> ---
+>  drivers/net/bonding/bond_main.c | 30 ++++++++++++++++++++++++++++++
+>  1 file changed, 30 insertions(+)
+> 
+> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+> index 042d7c7..4f0e669 100644
+> --- a/drivers/net/bonding/bond_main.c
+> +++ b/drivers/net/bonding/bond_main.c
+> @@ -1892,6 +1892,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+>  	const struct net_device_ops *slave_ops = slave_dev->netdev_ops;
+>  	struct slave *new_slave = NULL, *prev_slave;
+>  	struct sockaddr_storage ss;
+> +	bool ns_maddrs_added = false;
+>  	int res = 0, i;
+>  
+>  	if (slave_dev->type == ARPHRD_CAN ||
+> @@ -2111,6 +2112,8 @@ skip_mac_set:
+>  	res = vlan_vids_add_by_dev(slave_dev, bond_dev);
+>  	if (res) {
+>  		slave_err(bond_dev, slave_dev, "Couldn't add bond vlan ids\n");
+> +		if (bond_is_lb(bond))
+> +			bond_alb_deinit_slave(bond, new_slave);
+>  		goto err_close;
+>  	}
+>  
+> @@ -2295,6 +2298,7 @@ skip_mac_set:
+>  	 * remove the maddrs if the slave is selected as active slave.
+>  	 */
+>  	bond_slave_ns_maddrs_add(bond, new_slave);
+> +	ns_maddrs_added = true;
+>  
+>  	if (bond_uses_primary(bond)) {
+>  		block_netpoll_tx();
+> @@ -2353,12 +2357,28 @@ skip_mac_set:
+>  /* Undo stages on error */
+>  err_dec_slave_cnt:
+>  	WRITE_ONCE(bond->slave_cnt, bond->slave_cnt - 1);
+> +	if (!bond_uses_primary(bond)) {
+> +		if (bond_dev->flags & IFF_PROMISC)
+> +			dev_set_promiscuity(slave_dev, -1);
+> +		if (bond_dev->flags & IFF_ALLMULTI)
+> +			dev_set_allmulti(slave_dev, -1);
+> +		if (bond_dev->flags & IFF_UP)
+> +			bond_hw_addr_flush(bond_dev, slave_dev);
+> +	}
+>  
+>  err_sysfs_del:
+>  	bond_sysfs_slave_del(new_slave);
+>  
+>  err_upper_unlink:
+> +	netdev_rx_handler_unregister(slave_dev);
+> +	if (BOND_MODE(bond) == BOND_MODE_8023AD)
+> +		bond_3ad_unbind_slave(new_slave);
+>  	bond_upper_dev_unlink(bond, new_slave);
+> +	if (bond_mode_can_use_xmit_hash(bond) ||
+> +	    BOND_MODE(bond) == BOND_MODE_BROADCAST)
+> +		bond_update_slave_arr(bond, NULL);
+> +	netdev_compute_master_upper_features(bond->dev, true);
+> +	goto err_detach;
+>  
+>  err_unregister:
+>  	netdev_rx_handler_unregister(slave_dev);
+> @@ -2370,9 +2390,19 @@ err_detach:
+>  	if (rcu_access_pointer(bond->curr_active_slave) == new_slave) {
+>  		block_netpoll_tx();
+>  		bond_change_active_slave(bond, NULL);
+> +		if (ns_maddrs_added)
+> +			bond_slave_ns_maddrs_del(bond, new_slave);
+> +		if (bond_is_lb(bond))
+> +			bond_alb_deinit_slave(bond, new_slave);
+>  		bond_select_active_slave(bond);
+>  		unblock_netpoll_tx();
+> +	} else {
+> +		if (ns_maddrs_added)
+> +			bond_slave_ns_maddrs_del(bond, new_slave);
+> +		if (bond_is_lb(bond))
+> +			bond_alb_deinit_slave(bond, new_slave);
+>  	}
+> +	bond_set_carrier(bond);
+>  	/* either primary_slave or curr_active_slave might've changed */
+>  	synchronize_rcu();
+>  	slave_disable_netpoll(new_slave);
+> -- 
+> 2.43.0
+> 
+> 
+> 
