@@ -1,63 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797632734;
-	b=FJv64DvJ8VL/iVk5as9UEKV5HwFZ/lliVlJTSp15mMKaAd2zDNb0lIxrOqT8BDziSzTB
-	 kCN2VFZ6wzc4jlu54TM3ikqRa8bz/WJIhJG1O0EEwH45dlt7ewRP97FOTb7wM9tQxvFKg
-	 TpnZN4WpHas4vz7kg2E36is3uI1/CyvRq6AquklRCcIDNI+wPToyuJkNWyZ1SIoFaAkdv
-	 bPF1aH+6ui0PcLNjtzM5jNTuIl8NMrFlqi+iUcBrvb6zBI6oIbCY8bsza9EuMzfxdruxC
-	 MqgPo7Ihxe2dfrZP3dkhpTfcB5n5onSB715naZAgDTr18nrVfB09HW6QqpaCQ40XCgg==
+	t=1797632735;
+	b=dRusp3xkZ3JUyxc07ZvvmlRZUrWSNT7griPFsvbvS0iBNiqZVYJ+eojE/3X/DQEUOd61
+	 n/E7KHBbhX6oHgxVlW2ox6HDr20McacCfTGe6ej5fT7zu1qtmS6O5tTsL5WUn2ECVeZsZ
+	 bJIV6XDkm/FdkoJ1RgSx5SJxpEbFEp14YOoia3JNq3qN/SYWm0Tq8LzNOeRF6AfXLyUHt
+	 F0xX6tTUoRr1UtHpErKLzWaJi11mqTW/eeQJZFF0rJSUVCEq6itZCHHHuYMr2imHMg+ll
+	 WDZBBzABYjMHNrAasbn2I1pdV+vNFKYgpyggoliMKriZd2QFnLdMafOHKAGpMyVpMDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797632734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797632735;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=2TdwxUBp8mGbRA1q8KrGpntiaQmx1FsoS/zwCE2CEh4=;
-	b=s7lc5G6eohI+xaADDZFfLnHDOYu29eBzUvp/5MFSC81tNfGxkHsUKimS9jIIgTpbf8Bn
-	 A6lp/kY1yD5mXorecmVKYITk3qGJxnY8Aw8JdLKo3P0turysV7/c0UC2pXgIsiXXrV+vm
-	 nIK/PXzXdOYjxLQzPHGz6u4SBPIzUkNjYCKhAjMiJQJf6V77FjQWrismol6nfMoTCggt8
-	 V7EM5pec3ZJbW6I23LOLfsI8gK6PEJC03pUppQ5NUdC5RAr5yitZmyYcKNTpAEKfcc9aT
-	 GCdqdq6sINCczSD/mdBz+8NFxcYp29LhIFhcSzRMf33xxOGM9YgDooJzc+pxnSGN7CQ==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VVR2I6u7YZrgHgKaMKFj05slvGnWaG5aDIqpUngDDxw=;
+	b=ftAy/3c80rRCTiQOtEVVG37bv/8NHvQfx6Se1+In+ZWuUsUpUydbYrwKQurSruigFrYW
+	 9QejbHeJYm0xiKKv/mHip8B2TexMkV3PxeeXeaQSs/S/3H8eJmQDqO4YS6UP/y/uFl2es
+	 44GDpFvU8IFD4JRk1xB9XMEzrLET7aKTdzzvrB4oldwTEPweGP/Tj3pxi+aViJ896EKcG
+	 L7Tznkxwnizytaby8DwyoiZYfu/mqwuP+ZBDXu+P8GpaYL98/5ZS76BZ1r0dIw78FZU23
+	 gnpJN1W81DdtUimLWVz05IciW+Ut9AtsHAZ+J/V7roSdrBG04+KjO7qAWiMad3Spl6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="QaKsjS/O";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kqkVcdmf;
 	arc=none smtp.remote-ip=198.175.65.14
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47C5F606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2EAC606A32F
 	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 22:25:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47C5F606A32D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2EAC606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QaKsjS/O
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kqkVcdmf
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797632734; x=1829168734;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=2TdwxUBp8mGbRA1q8KrGpntiaQmx1FsoS/zwCE2CEh4=;
-  b=QaKsjS/OfFRdLC5FKkqHLP6dmq9j8BoXJg6S63aA8kAaoxCdHxaflbJj
-   VMzYAmm0mZiSrWVI+bfy/WlDJ/ysWSORo61N1KvQl/KtQATGzFiNVxErJ
-   O2rtp1SKW26wOPDrpZ32FOUMsJMna05X2jc2CvKKX8QYUSYY3rpXPbtS+
-   FvGaWMQO4f/fRJUjkkR7qABLXQfFt0BRhKqEYwWsi90dN6iFe7RwgDIUw
-   v1JwCANjj1eKs/bCOt7JH/h+2pSqfKwspiALB6sBFTGScpabbzEWQwckD
-   vHwGfE/79yw0o7E4HU6o5QHGUqyjVJp+VJjbLEoklXUSqUIRIU203nAKT
+  t=1797632735; x=1829168735;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=VVR2I6u7YZrgHgKaMKFj05slvGnWaG5aDIqpUngDDxw=;
+  b=kqkVcdmfK6VuaW5Srfcvug6l1CnKbps6AUVFOpXA9IzFl68XCFuroZvR
+   K09iyG/0HBkVv6BfyVb51rBToh8sOqBq9/gnO69SDakJ8eVDjZqF7/Aku
+   FJgVapP7KC6wRNS7HZe6dmnxuLIw/bzR0hg4KQ79y0jqFjK4JJwTzRjbO
+   nSnmkRrnl8mGAz3kZAGSdZRJrQZ2zHCPdoWNQXkScfS66GcWtXRGKUUpT
+   v4E6yililK7itr8CYcUKBwi9gb2Q+ZKJqH4AJC24lqFv+hMytxs0TZ2p1
+   B3VVCuw8a4hJTu7XyxaRjQWwa4d/yuCwxUNHB4CmxQ8KQC/Wd5EyJm6rN
    A==;
-X-CSE-ConnectionGUID: Czyj/geZQ5+ekLwuSVdt8g==
-X-CSE-MsgGUID: SByrCjDvQfOOe3ISQkvW6w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6745089"
+X-CSE-ConnectionGUID: EXyqS0lwSuyTJ31OPEtu9Q==
+X-CSE-MsgGUID: b0ogqC6XTi+Nz7/Zgj56Gw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6745099"
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6745089"
+   d="scan'208";a="6745099"
 Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:25:33 -0800
-X-CSE-ConnectionGUID: ti3/ezzcSZWlwu2faIS5KQ==
-X-CSE-MsgGUID: ZTvSGNmcQQ6FXBoDQ3s3Jw==
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:25:34 -0800
+X-CSE-ConnectionGUID: UUGpiQr3SgKndPti7izkZw==
+X-CSE-MsgGUID: mJaUGtGXRm2oY2FLYku+Mg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18220104"
+   d="scan'208";a="18220111"
 Received: from anguy11-upstream.jf.intel.com ([10.166.9.133])
   by orviesa002.jf.intel.com with ESMTP; 18 Dec 2026 14:25:34 -0800
 From: Tony Nguyen <anthony.l.nguyen@intel.com>
@@ -68,17 +69,20 @@ To: davem@davemloft.net,
 	andrew+netdev@lunn.ch,
 	willemb@google.com,
 	netdev@vger.kernel.org
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	t.lamprecht@proxmox.com,
+Cc: Thomas Lamprecht <t.lamprecht@proxmox.com>,
+	anthony.l.nguyen@intel.com,
 	jedrzej.jagielski@intel.com,
 	przemyslaw.kitszel@intel.com,
 	horms@kernel.org,
 	s@tyryshkin.me,
-	melissa.romanus@proton.me
-Subject: [PATCH net 0/2][pull request] ixgbe: fix MDD handling without VFs
-Date: Fri, 18 Dec 2026 14:25:21 -0800
-Message-ID: <20261218222525.1015951-1-anthony.l.nguyen@intel.com>
+	melissa.romanus@proton.me,
+	Rafal Romanowski <rafal.romanowski@intel.com>
+Subject: [PATCH net 1/2] ixgbe: fix NULL pointer dereference on MDD event without VFs
+Date: Fri, 18 Dec 2026 14:25:22 -0800
+Message-ID: <20261218222525.1015951-2-anthony.l.nguyen@intel.com>
 X-Mailer: git-send-email 2.47.1
+In-Reply-To: <20261218222525.1015951-1-anthony.l.nguyen@intel.com>
+References: <20261218222525.1015951-1-anthony.l.nguyen@intel.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -90,48 +94,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Thomas Lamprecht says:
+From: Thomas Lamprecht <t.lamprecht@proxmox.com>
 
-Since v6.17, X550 adapters without VFs can crash the host on an MDD
-event, as reported by Melissa on netdev [0], by Viacheslav on
-intel-wired-lan [1], and by Proxmox VE users [2].
+ixgbe_check_mdd_event() treats every flagged pool as a VF: it clears
+adapter->vfinfo[pool].clear_to_send and pings the pool's mailbox. But
+PF queues can be flagged too, and ixgbe_msg_task() calls it on every
+mailbox interrupt, also with SR-IOV disabled, where vfinfo is NULL. An
+MDD event on a PF queue then crashes the host in interrupt context:
 
-Patch 1 fixes the NULL pointer dereference, and the out-of-bounds
-vfinfo write for events on PF pools with SR-IOV enabled too. Patch 2
-stops enabling MDD without VFs, which is how such setups get MDD events
-at all. Why the hardware flags PF queues is still unclear to me, all
-reports show tx:80000.
+  ixgbe 0000:01:00.0: Malicious event on VF 0 tx:80000 rx:1
+  BUG: kernel NULL pointer dereference, address: 000000000000004c
+  RIP: 0010:ixgbe_check_mdd_event+0x124/0x160 [ixgbe]
 
-For completeness sake, on E610, the tx hang path in
-ixgbe_handle_mdd_event() looks like it can still reach vfinfo for pools
-without a VF if VT mode is enabled without VFs, e.g. with macvlan
-offload, that's not fixed here.
+With SR-IOV enabled, the PF pools follow the VF pools, so an event on
+one of them writes past the end of vfinfo instead.
 
-Tested on a Supermicro H11DSi-NT with its onboard X550: without this
-series RDRXCTL.MDP_EN is set whenever the link is up, also without VFs
-or after removing them again. With it, MDD is only enabled while VFs
-exist.
-Patch 1 is not tested in-depth yet though, as I have no reproducer for
-the MDD events themselves, so any testing by the reporters would be more
-than welcome.
+Keep releasing the queues of every flagged pool, as PF queues would
+otherwise stay blocked, but only notify VFs. Check num_vfs under
+vfs_lock, like ixgbe_msg_task() does, as SR-IOV disable frees vfinfo
+after clearing num_vfs under that lock.
 
-[0] https://lore.kernel.org/netdev/bqzPMb-F5iRWe7S2DWkQDhsK8u9ZoIaK34sF2pHpAjP6WHFb70Weq3pc8ZIVUoIx2EbPHd6HLBzz1HHd3xb5rxRZ9F3w1L6TQAd87S18CPQ=@proton.me/
-[1] https://lore.kernel.org/all/abc23ed3-f194-4546-bf99-7152464b93e2@intel.com/
-[2] https://bugzilla.proxmox.com/show_bug.cgi?id=7874
-
-The following are changes since commit f35ff5412227ea4c0bd0a6f59a5d865ed55a4835:
-  mptcp: pm: keep port-specific endpoints from becoming ID 0
-and are available in the git repository at:
-  git://git.kernel.org/pub/scm/linux/kernel/git/tnguy/net-queue 10GbE
-
-Thomas Lamprecht (2):
-  ixgbe: fix NULL pointer dereference on MDD event without VFs
-  ixgbe: do not enable MDD without VFs
-
- drivers/net/ethernet/intel/ixgbe/ixgbe_main.c  |  2 +-
+Fixes: da3ab95f9b06 ("ixgbe: check for MDD events")
+Reported-by: Melissa Romanus <melissa.romanus@proton.me>
+Closes: https://lore.kernel.org/netdev/bqzPMb-F5iRWe7S2DWkQDhsK8u9ZoIaK34sF2pHpAjP6WHFb70Weq3pc8ZIVUoIx2EbPHd6HLBzz1HHd3xb5rxRZ9F3w1L6TQAd87S18CPQ=@proton.me/
+Reported-by: Viacheslav Tyryshkin <s@tyryshkin.me>
+Closes: https://lore.kernel.org/all/abc23ed3-f194-4546-bf99-7152464b93e2@intel.com/
+Link: https://bugzilla.proxmox.com/show_bug.cgi?id=7874
+Signed-off-by: Thomas Lamprecht <t.lamprecht@proxmox.com>
+Reviewed-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
+Tested-by: Rafal Romanowski <rafal.romanowski@intel.com>
+Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+---
  drivers/net/ethernet/intel/ixgbe/ixgbe_sriov.c | 16 +++++++++++-----
- 2 files changed, 12 insertions(+), 6 deletions(-)
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
+diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_sriov.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_sriov.c
+index 431d77da15a5..7edb84986a31 100644
+--- a/drivers/net/ethernet/intel/ixgbe/ixgbe_sriov.c
++++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_sriov.c
+@@ -1444,6 +1444,7 @@ bool ixgbe_check_mdd_event(struct ixgbe_adapter *adapter)
+ {
+ 	struct ixgbe_hw *hw = &adapter->hw;
+ 	DECLARE_BITMAP(vf_bitmap, 64);
++	unsigned long flags;
+ 	bool ret = false;
+ 	int i;
+ 
+@@ -1466,11 +1467,16 @@ bool ixgbe_check_mdd_event(struct ixgbe_adapter *adapter)
+ 
+ 			hw->mac.ops.restore_mdd_vf(hw, i);
+ 
+-			/* get the VF to rebuild its queues */
+-			adapter->vfinfo[i].clear_to_send = 0;
+-			ping = IXGBE_PF_CONTROL_MSG |
+-			       IXGBE_VT_MSGTYPE_CTS;
+-			ixgbe_write_mbx(hw, &ping, 1, i);
++			/* indexes >= num_vfs are PF queues, no VF to notify */
++			spin_lock_irqsave(&adapter->vfs_lock, flags);
++			if (i < adapter->num_vfs) {
++				/* get the VF to rebuild its queues */
++				adapter->vfinfo[i].clear_to_send = 0;
++				ping = IXGBE_PF_CONTROL_MSG |
++				       IXGBE_VT_MSGTYPE_CTS;
++				ixgbe_write_mbx(hw, &ping, 1, i);
++			}
++			spin_unlock_irqrestore(&adapter->vfs_lock, flags);
+ 		}
+ 
+ 		ret = true;
 -- 
 2.47.1
 
