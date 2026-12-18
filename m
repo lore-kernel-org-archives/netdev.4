@@ -1,64 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612859;
-	b=3UyKMkeKc2EF64F3WNphRHKIdQ4qnWR/9Ax1UJsI/RaQ3Jb/PCGiWY/Ql8tpnKP3SBHU
-	 6I5NkGcuRbjTS/rKgn5hqDfpYVeWlTGdc+k3ve7fFLT7O+Sw61EgbDTy0trlmAdCtOdAp
-	 okp4Agh+rs6LPbCQD+LyyXnYWGemyIV5PCIxkodbMQcDWs8M9cMFW5YM4u7lWAailhar9
-	 pWOzmIuCjpLU/EYWpuGN9c/sw3kU0jdRvr3M7PlzfHoOR6NNq4pti2QYHz8z1oQdbb1Ki
-	 nPzIk5TGYJQ2EU5EHSA0NlDEQk8DC7/4ltQHXX9GpWo90vtpnL+DscxPolsy3AV9sMQ==
+	t=1797613044;
+	b=bO16k/gk5n3Os+ipAhe/2yyr+Qhn8vuwmHRIdZT6mLU8vSfs9XMkgJjYNDV9Rzi7t/9X
+	 JInv7D25t8aeLpQGr4ZJ/487mz2HA0UFbUhi5986HW1x0V25yhYqlinxyQkOucBTjrVPa
+	 t/QZtOIxAeJkcxrBWLB1B3SrCI2SAXZ7nYOo8Jj674wfl4ICVUMF9tKNVvD4fmfp14IiN
+	 DXjYZRbrXkU6kVugIBYM7NpwK3n6K3Cnj+fGRJv2X22S0TKXq96PF8WI4lSCjOzOdJ0aG
+	 Z317PGJKsbSjhs/gRRrfPG/F8usbMbgeNwam4SsGnETVmHLrmH7kaGTBzkCDMPF9Tzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612859;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=ZncvQV1Ug0jft2A30OObWgbk38SenDI4i6Oochz/mJz40i1NrjFDO+hloCd0ZuFo801W
-	 8Pt45xQL4ghPxrfqkMYnR4Fz8otyvdqlH18hMlBo1jt2LLmoG0j/zCXpooiqQLsSnVloe
-	 ZOTHDzazrYImxqGUEve6hPPRGtOcICRBSkfzWwfY98UN5YyqFMr+jqJw/wBTWpUhWB9nk
-	 gOpfexkOwFXceorNZwPD3HXWukSE0n0hH4ipRZZ9S4JkLB6SADETT1cHvJIaZFJr6TXoL
-	 +orvyiJH/m3g932zaCdfHPMVaxhZcHitz0Mcj4xT1wED/NahRP+yJVJ5dAtJgro226g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613044;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=c1CftNlNuOXfgaehLk+zRrQrMoU63s2XmdS17ZPgMho=;
+	b=D+2uDX/qUqzw12WpDnCY1NKDSd4PNicDDqbmMKTfRpFaq3yldQRWtOPRdnikMoOgCzHJ
+	 myigU8LyNQMhuloULODO0FCHc3XMHHCXiS+YTRI55VGNlL5G7eheHRVDMTpm4ZflSHxS5
+	 8gKKsns8cLkkfByD7sKSMtmencc2A4gIIP1MKGLrjtkd6u3+uLu9doS97wIxn7GGKVmMf
+	 fvEsig28DNYiMb6CVmddFcyZGMMoMEgyXJhN+A/hPtcGUDIw031Xr2W57qywyeX0pU6Y4
+	 CVadNLmg6kPnzD4/yoXEZqUr060m6Z0Tgg/fiae5alUNM6FQVSXTVV0zMAELtUePONw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fWLs1BtT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=G+phM14P;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A79EC606A32D;
-	Fri, 18 Dec 2026 16:54:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1047606A32E;
+	Fri, 18 Dec 2026 16:57:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1047606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fWLs1BtT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D86941F000DB;
-	Fri, 18 Dec 2026 16:54:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797612859;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fWLs1BtTNCTnVNDxsub8Ro3hTF68bbslNoqD7dR+SuTjY1mKAFDL73wUZI9tf5c3o
-	 xUL1bhLUHsPzT3/oRyvjrpeXPBC8CjJD/zY0hqd83B7VctVWafUkvXme430keOnTTp
-	 WzLP44/lOaDmbAA8dELmXYEkYm2El/zXxpXFDQdfxsBBIbg1gRhlHAT9OwoI3tH7sZ
-	 vLksaZzhFyqpH+cTNQ7cmWmIQp/bvgUYfqZNXXRWHjuOQ1c/DW1OWa76RWqMGySHCj
-	 RAnVuhwTfU2Xz9J4W1MtBx1zI+mEt2/I2B71rdHuiSYk225HraAuYWOtqiEFb+QWnU
-	 yBPamzvJe0I5w==
-From: netdev-bot+sinfo@kernel.org
-To: Prabhakar Reddy K <k.prabhakarr84@gmail.com>
-Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
- Russell King <linux@armlinux.org.uk>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Divya Koppera <divya.koppera@microchip.com>,
- Richard Cochran <richardcochran@gmail.com>,
- Vadim Fedorenko <vadim.fedorenko@linux.dev>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: phy: microchip_rds_ptp: fix skb leak and
- unbalanced skb_push() on RX
-Date: Fri, 18 Dec 2026 16:54:18 +0000
-Message-ID: <179761285843.382735.10575495041375842234@kernel.org>
-In-Reply-To: <20261218164744.59977-1-K.Prabhakarr84@gmail.com>
-References: <20261218164744.59977-1-K.Prabhakarr84@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=G+phM14P
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=c1CftNlNuOXfgaehLk+zRrQrMoU63s2XmdS17ZPgMho=; b=G+phM14PXW3hs4vgQ24evn5ggy
+	9J68DpxWRINV06tnaqliuF/Fbf9EnXaU6aqas9yFCSvhX1DGCah6FZqKRfkBkpsUNyDSiDvTUO4Hn
+	6eYqmRToWfEBx9sLttC0qLWQ5UR2OSxujBqnH/JxVHBa/AQASQGMva5ZrXkpd7aksx7k=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xebGa-005vuu-2K; Fri, 18 Dec 2026 17:57:12 +0100
+Date: Fri, 18 Dec 2026 17:57:12 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Rustam Adilov <adilov@disroot.org>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Luiz Angelo Daros de Luca <luizluca@gmail.com>,
+	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Taiga Ogawa <zectaiga@gmail.com>
+Subject: Re: [RFC PATCH v2 net-next 1/6] net: dsa: tag_rtl8_4: add support
+ for RTL9607C tag variant
+Message-ID: <6846f55f-ead8-46e4-99cf-d929558dbcee@lunn.ch>
+References: <20261213174812.54542-1-adilov@disroot.org>
+ <20261213174812.54542-2-adilov@disroot.org>
+ <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
+ <18f875f55868396d0849392ec30c5b47@disroot.org>
+ <775b5c14-f21b-4cd2-ab52-17bad95bb8b7@lunn.ch>
+ <b1a1a009f688121ac4580c3a174bf3fd@disroot.org>
+ <dda39caf-e26e-429b-b682-95c7c4bb5f5d@lunn.ch>
+ <aa325943985e5969fb1654086e7b87e1@disroot.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,22 +83,36 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aa325943985e5969fb1654086e7b87e1@disroot.org>
 
-Hi!
+> I do know the basic gist is that i make a config and then run make to
+> compile it. But obviously the config is a challenging part. I was looking
+> through docs [1] [2] for more in depth but they are for compiling kernel
+> for my host machine... There is make defconfig but not for realtek machine.
+> And i can't seem to enable a specific config option like MACH_REALTEK_RTL
+> because any attempt at make menuconfig overrides with my host's x86_64
+> config file.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+To cross compile the kernel, you need to set two variables. This is a
+MIPS machine?
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+export ARCH=mips
+export CROSS_COMPILE=mips-linux-gnu-
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+and you need to install the mips compiler:
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+sudo apt install gcc-mips-linux-gnu
+
+for a Debian system.
+
+If you can find the openwrt configuration file, you can call it
+.config in the kernel sources and them do
+
+make oldconfig
+make -j <CPU cores>
+
+and it will cross build the kernel using that configuration.
+
+    Andrew
