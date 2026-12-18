@@ -1,49 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621596;
-	b=d5upjjcKfNhX+2PMTGs4aKE15nzhCmsJeQYEo/A0C3NnbK4G4WfQth27wFxOs5q5qk6T
-	 XA2jmtFiHwGmmlBdx73E3z12CJU2Ko1ib9BiR/fipFTKb4qedobbQaBMWlEcJj3MOEQ3n
-	 XwqMxcK4Citigt1FXtoeeVjd8ddgUE7WJY1+/6jZgDF73S5tWiOICGkn41q84Y7lHs62V
-	 JY79cRcZjpVO8Mlm5m6n438Snwc1d0nfHZjTnS2gQNZLOyiuOgO2Wdgl1bGnISFZtLYaE
-	 b8O4RAcsSUEYTXFT8H1J34M04mKMp27aBuvXF8QrUJ32W3vPVcyc6T0pGC4baZoQLfg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621596;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=jtISghKPy6dErKL5rKAK4PctBKiI1TiZUVHSNxtzc9s=;
-	b=FEhhmrh5yIh7XOnX2AEfqwdw9W1tMJ5W+tRaWLGxuzfwOv2Gcn5u5zZXd8HgpAG+MMWa
-	 GF3tuYbpUOTRtMDO9OXml6TFygEF4ODWPRSaMCsNeED99XLpfhCFCNUWADG+Sg39IOQh1
-	 tEC69eqw7PsANl9EGY694gpQ5VqMHw+O7EPgufnNR5pIyHU9mHCo4JrhitF9pnwY8dZdz
-	 +MDLJrG0vHt80JZcKFiBtHD7mO4N1JHlnq+8kkqThhuaOd7tq1odIURxzsc3996kvufWf
-	 XLSVMwtYcqKVCTNUym/4W0khYb9DbQJD7h3NrT0SqeOqIDzDAnbk9z0lNRG7Cuw1qUw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZHsRoiZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797621606;
+	b=k3V8XSwLW5j/NDzkxdjhu3dIFDLhjeKIkfsvtHOsqszkLh37Y4eoEE3keeXgpdS8/i3V
+	 s0HQuL/vWo0PeVZKcvS7Bs8GNvy5nHJQ3pifE1ZVXNuZRNM7zRyYVzSubbXxNjjBCaWFt
+	 fj1yz5vXTGwK6X4EL48cXz3pMl8zflXVW1oec0gHfKBeu5qkgPnexs4UroGCwqzdpKhf0
+	 EX1f4+cZBZaQzhz7Y7sfgNyqsnpT9EPDV70s0ZnDbYtEqrc6lXnCsndOIzHS5G2sbGYaf
+	 fJeNOFsn7YeEDGhcS/5Xi5tV5kaWuiIjjYGO3ggUo9eaf307mP0AixOmxq+UA1Bgr+w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621606;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=ha+UGRQ/jy87t9QqyYnx0IyEuRwILmW5Kj9OD3yyUr8=;
+	b=voqlKDz6P38D9GpfvDFR0iYUQcVZc2vodE6j3G6vRrSa62gVRyx4JgDF9GdCAFhJhLXB
+	 RioZneDpQoXVOrlUGyNBVjGMylsO2vSkg2zmYJDd2DFyHbDK/TOGCiT1AQiP9T1PCBVnC
+	 ucbnmTD4hf58aVRsfQWyPpjGfMtSdZIpzG8qE/KwomN7DTZSiogFNPgsDrjYbGHUe1nBh
+	 gHSk+pIEGQoYsVyjlwEYfkFbLDiMOcw6oKsgGzTnjRM25b7lh00XBS3AxVdzl4SXHDkdB
+	 PMAUCVXfSv3xC7si/o58NkdbTWLLPhtqGh6lde++lifQlz0BI4dlLv+bhUMXnGtbljA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="M/lBDU6i";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 231C8606A33A;
-	Fri, 18 Dec 2026 19:19:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FC1E606A6BF;
+	Fri, 18 Dec 2026 19:20:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FC1E606A6BF
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZHsRoiZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A9A21F000DB;
-	Fri, 18 Dec 2026 19:19:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621596;
-	bh=jtISghKPy6dErKL5rKAK4PctBKiI1TiZUVHSNxtzc9s=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=jZHsRoiZQg19otfAwaZweJkB/JofqhJa3Qal+07RlWXJ1IP0WEaiw0LLZA4hZVMR9
-	 59oDOXXSeZghvWJKmVvV0fXS06q/dIbvc4DTLcP+Mx8y9zvk/Q2/WYX21VSHZyW7YP
-	 r5YmwwqZFggc9bp0bkZvSSzjccTBdrFlMDqDN8wWBazItGKMHhpP+u8Pugk33Fubid
-	 t5JtHWC4UUsSczFE/yBFaxsersYynhkxURc6Htsl4YbTjJYXi+3gT0Md924HknN7+H
-	 o/kEtbKgBbcPskqKP+69YpfzgLNn9KD6BmBXzItYUGq1pUUIvRr/p9cmH+U2GkGJ6g
-	 pc0EW3YKpQHUw==
-From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:07 +0100
-Subject: [PATCH RFC 09/83] virtio_console: don't wait for the host with the
- pipe locked
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=M/lBDU6i
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D6751200100;
+	Fri, 18 Dec 2026 20:19:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797621599;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ha+UGRQ/jy87t9QqyYnx0IyEuRwILmW5Kj9OD3yyUr8=;
+	b=M/lBDU6iLwUAic7KCbDy/NLyNE1mt4YM6GZFIMkAOCfGVLpW7vP+Iai1M2aMMWVziZttzo
+	LZyW8AcncmrlMrf0VyYUadAOVWI632cGTQhzMTknc27cnW21bkXwuFY7mN49kT34teI7QT
+	HGhKEwBDQRB6h5ljkWKtMIlWPd2x+OG/RrJctN3uh0weHjDesrjfTwLTySKoKzXmS1+9Mq
+	bRbcCQKpZ2xIKI5L+peOd2VyvdE2RPxcVAQuNy52Gvr3eCw593iz3eISCWLaZ3hK2NnLQO
+	gAvlGLcgW8oMaiEluZwudVCkAQMcT6LP4o5ytxy0S75Q3rhMoHUF3DL0+/SG8w==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797621599; a=rsa-sha256;
+	cv=none;
+	b=UnCyf09Rjs1AkfXezLborH7EtE29hAP34AELdzgWjo/yICBqvt2SmnnOVKB260gRYZ62hL
+	71JVnH7eu76b8iNNn1CmV1ZcpI2blKaBz0wif3wt3LJVmfE7a9KqNfAloSv5APnEV+BPAt
+	CD0llfU4PPnJTMHKBC/raBhp7TzvXtgxFg5F+5iHN4zPGef/EErZ6pcKgPnzWeMeJTh1tn
+	CWeErBruosHq5Q0XjjXJrwk/BR9n/Mwri9d/0bUh3fJCCFMiwR1TGgaYl93IoyGB5bDe5r
+	9gxNWu3glEYIDICelzWTyqdzsmp/lrRG1oL8k7K5574aG8UyzdYAvcc1Zo4btQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797621599;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ha+UGRQ/jy87t9QqyYnx0IyEuRwILmW5Kj9OD3yyUr8=;
+	b=XaiC1abbtUodU3FVZkX/nYI9YUeO87/DYW+zNqIZcy+S/UaeNmHBw9Xd1Rm8syi0Wa41f0
+	t/Lf57tyMzdYoehMneiCThV8cUwBlg4Ff7PTOcAyoLPdy6Y96lGyk8UpNcksirhTBQ/G7a
+	KFJ3bwmPddhbr5QWPQ5o6Qwt3ViRqY/AFMEjN0qlnLK0XNGDvt4r+54ptFUuXYvGZnVfkv
+	lzXmVWbUvR/qBDa+05b6gOjfMqhE2YLU7Rnj78vRFhQXbLoayvD52hgWRqhVnqiSoYmIrq
+	8dZgPBeYLJKSHPnFkXZX1hN8c7emiEH5wBvC67t5tymHHT+L2RvAQzQWqoa7fA==
+Date: Fri, 18 Dec 2026 20:19:58 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: netdev-bot+sinfo@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
+	linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net, 
+	kernel@pengutronix.de, Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Subject: Re: [PATCH net-next 01/16] can: replace GPLv2 license headers with
+ SPDX-License-Identifier
+Message-ID: <20261218-spiritual-diligent-corgi-e1fd0d-mkl@pengutronix.de>
+References: <20261218102036.781628-1-mkl@pengutronix.de>
+ <20261218102036.781628-2-mkl@pengutronix.de>
+ <179761094493.382735.4107030127685068378@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,90 +90,67 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-9-363587629cf2@kernel.org>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, 
- Jeff Layton <jlayton@kernel.org>, Chris Mason <mason@kernel.org>, 
- Josef Bacik <josef@toxicpanda.com>, David Hildenbrand <david@kernel.org>, 
- linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
- netdev@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
- Jan Kara <jack@suse.cz>, fuse-devel@lists.linux.dev, 
- linux-kernel@vger.kernel.org, virtualization@lists.linux.dev, 
- linux-unionfs@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, bpf@vger.kernel.org, linux-mm@kvack.org, 
- Jens Axboe <axboe@kernel.dk>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
-X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1692; i=brauner@kernel.org;
- h=from:subject:message-id; bh=dOaHQeYxQmkXcQQ+T9TIYS6I1SQkNQBi0PHVQHqU2RE=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYasQilM6OpnnItlU1KgnIBOKEeSL3O7OiihU
- BNuM6HS2oGJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGrAAKCRCOsFbVPuyx
- LbHKD/kBWyEjMe/+qhOOA37DHi7m8hAFMN5c2TuXpLEIOh6PgGrY6VTf+H4DkKDtd5SPbejMDLZ
- eBw0dSlBsW/bjVd9cmGb1icQN42Z+SqDB2u9Nv+OdkTKpqbAsvJ97PqE0tdz16VM5BPCxncKKMe
- F/6HjMZgITPBir0eRTkIV4DoeD+/CZWBuniM2sGhvieYBTTVoDXtU+o+zIN79oFZ3cJ94mxhi0U
- 4TV1K1fMzN9bP4uOCP/nanuV+bADg9g2GMoTRts9fG5VlmcAk9jdSXXk0UGkaewpO7+07mJjoK9
- fzll5Qr9qePCauCf8E80r5F1dq8wBALTYc2R/w0ErkTU8kw0abUBwdpxBqqKqCOu6qbGmRmI5FN
- YJ997/zE2J3D4tr7f2EnPphOUmOSWmrP6u4HpztYMfdCkzYS0Vun5Xty/ZkCS4KmXS8GEOhJdEs
- Y7Pj4BWz+u1V0fWmwkIaaHjfHWI4cftlBR4q9p8VYfydvGlmBM2igoJnNsQ2oT2hQUq42xnSw43
- G2ufeHU6Joyee3W3I2ekkfJHRW+3KovW31QN11p6wrw6wXPi10FpfdLVqQMEa4u0gwmdua5ktNJ
- 37Hp9SbNdulcbwV0b9weMlOn8QghYipcr6O5H89Q6vRVk3/SQ6egQzXUBbHEE2LJav8EDL+xg+9
- on72hF61rq7mOMg==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ynxixtnofayzzkxc"
+Content-Disposition: inline
+In-Reply-To: <179761094493.382735.4107030127685068378@kernel.org>
 
-port_fops_splice_write() takes the pipe lock and then waits for the port
-to become writable. If the host doesn't read from the port that takes
-forever and so does everything else that wants the pipe. Reads, writes,
-opens of a fifo and even close() all sleep on the pipe lock and none of
-them can be killed.
 
-Wait for the port first and only then take the pipe lock. The pipe may
-have been emptied in the meantime so check again. Other writers could
-always fill the port between the wait and the write so nothing changes
-there.
+--ynxixtnofayzzkxc
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH net-next 01/16] can: replace GPLv2 license headers with
+ SPDX-License-Identifier
+MIME-Version: 1.0
 
-Fixes: eb5e89fc70bb ("virtio/console: Add splice_write support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- drivers/char/virtio_console.c | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+On 18.12.2026 16:22:24, netdev-bot+sinfo@kernel.org wrote:
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
+>
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
 
-diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
-index 69046ae583ba..36588f8cefd8 100644
---- a/drivers/char/virtio_console.c
-+++ b/drivers/char/virtio_console.c
-@@ -944,13 +944,21 @@ static ssize_t port_fops_splice_write(struct pipe_inode_info *pipe,
- 	if (is_rproc_serial(port->out_vq->vdev))
- 		return -EINVAL;
- 
--	pipe_lock(pipe);
--	ret = 0;
--	if (pipe_is_empty(pipe))
--		goto error_out;
-+	/* This is speculative and checked again with the pipe locked. */
-+	if (pipe_is_empty_lockless(pipe))
-+		return 0;
- 
-+	/*
-+	 * The host may never make space. Don't wait for it with the pipe
-+	 * locked.
-+	 */
- 	ret = wait_port_writable(port, filp->f_flags & O_NONBLOCK);
- 	if (ret < 0)
-+		return ret;
-+
-+	pipe_lock(pipe);
-+	ret = 0;
-+	if (pipe_is_empty(pipe))
- 		goto error_out;
- 
- 	occupancy = pipe_buf_usage(pipe);
+No fixes in:
+- patch #1: add SPDX-License-Identifier
+- patch #2: delete driver
+- patches #6...#9: add support for new SoC to existing driver
+- patch #14: code refactor
 
--- 
-2.53.0
+Fixes found by LLM, not reported by user:
+- patches #3/#4: enable NAPI before starting controller
+- patch #5: fix reference leak
+- patch #10: fix clock divider check
+- patches #11...#13: fix potential use-after-free
+- patch #15: validate URB data before parsing
+- patch #16: fix potential crash in probe
 
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--ynxixtnofayzzkxc
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCayWHWwAKCRDMOmT6rpmt
+0pdKAQDGsMQOYuz5Pa7WA76rBMBckhM8c5qqhO2d3eMxzS2OxQEAhRM7/g30oAZB
+JTky3Mmy0kikf2xRbYWoTNc/0wCNVAw=
+=SzCo
+-----END PGP SIGNATURE-----
+
+--ynxixtnofayzzkxc--
