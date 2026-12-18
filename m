@@ -1,107 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797589374;
-	b=VoWozddwp82FmlQVp2gfnTF6yIsDexBUUJgTyKktsU1OpSFZhwaPxDPpksyLf9wh5DQt
-	 wpsqayd/q24qaTQ2rKQ1xn5yx9uZYfsf2FR1JYvXtOVihWdrJc2WSs8n2EclRQyY5ooDK
-	 Nu546+JtFHR3LsKuS/do9W+/qZ+uzZAv2CGTSucvxG2NrZSN+exTCvAGCFmPTs+hByFnE
-	 TetsknYlpbNm930HNi7BvsTgX3XWBqH9HU9OVRPilVxOjLuIqbB4aocEU0g4SkPJZmhh5
-	 5kl0+NQtHBXW0t7E8uvAdva08lZHyNx9wgIJhX3hjkgXHmZOKJEFT13eNJZlMEDijCQ==
+	t=1797589376;
+	b=a9tZrf6EHTuPaVCdgXHFdDOCRYkaC0pLEB2QFs0mG7cuKnmrbiTROXXQOWtDzVKYt98Y
+	 dSCK38PSlHakogGX68SR1fCiWl9kiSTlQBg3USQcoHuRptPGZS6Ik9xy3nu1BC6whqdp4
+	 lj5ykOuS3LHDkH15JXzzLhVggdhK/VevlHAL1H5xeQI2oUIKezf6IdByr2TPcrGy962BC
+	 mw8bf9yyJulGP9lBWDDI6P7L6k268kTItK/hWNHrhfP+Ih4x//9D8beogn5aOKPGALn86
+	 f5BtzqWz97GCsl7cPtFWHhLRjCiOSPnJtY+XG2BcZe522Gj6ky8qJCmr4fCYyATyM+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589376;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=L7P4pPFAXLga6tOJPiYzYKLRKJniaP8CFcVBQk6qWwE=;
-	b=bNaTIVtLg1UNSOnXNzbLqkhhWc7Ri0j4k8MXDqERfqiOVovBIFzdYiUWd67W1rVckqsr
-	 fKCRaxR1ARvVKekvED+GkSicu/RzehxnQGa0wnY0Hdtxta6eZLeLV4C04FBNsY/1HWK6k
-	 5PmzpT9t9hR/xeIBxksTl5pQruMuUJtIY8YmgbCOsna79OdyzyzZxZwl7wsrPj6ofeKGa
-	 UDfyUvWwS0HHIijJemSGiGxmS1dw/ooGCQYL4vYK73/h9SKsHPk7T5NshHJ1W/USo9BKV
-	 ggWxbgX+RL1zreZFWcQaGfOkCSS6gcv8tUEUgWZ+4XeSilDVWMX48iGugYcqLvzNv5w==
+	bh=SG0ZtB4hf2x9xER8vyrMrB2J2t+OIS7eNEF2jjGZejo=;
+	b=uaNPnOWW8K/usQm2cF9caKHQSoT/IYsf/vWigv+gmuQqOT+F26K4t1nmID4vDaPf/Qwb
+	 GBvLU0pTVqcxemlKkDCPhuX3Jkf+9DPtH0SahwqjRxxi3qu/0TF95RRiuHC8fouIrtSYH
+	 IarTxV7XOHNux/6z9ezQmRIjU0j5qink6lMyBkc/MMgVjAYM6jYxRcxX8EAzpxELssqKq
+	 KhB/HVsI6NNz8NvqSTEPIj5ovABG9ljaH8I4RFNbBtIVPAUibLI8F69c+TL4KWBLIaSJc
+	 laPb20Cv/h/zEW7sFbqEhZgGpfQzYjGJyRVDBWOmfq0HZsYlFwFFVGzTbDERhs+7k+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=oK7ghoVr;
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lv2E5sVa;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61798606A332
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:22:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61798606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1C2D60A2613
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:22:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1C2D60A2613
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=oK7ghoVr
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6c507d540a1so2439337a12.3
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 02:22:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lv2E5sVa
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38a4f95370bso234012eec.3
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 02:22:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797589372; x=1798194172; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L7P4pPFAXLga6tOJPiYzYKLRKJniaP8CFcVBQk6qWwE=;
-        b=oK7ghoVrP/OxmTGde8Uc8pY56RbG5I45lQsSdXrEzjGy0e1gznZnhbQgUf1kt32Rwb
-         y9whTt8jzStWm/jfygzQusdohR8IU6P3YHH2C56jLEln95ejXFew0i9Ypc66PN4i6AAV
-         ZuxjQyYQHnZsKfpD9iDJ8ILRoGIFvEONTppQmsM9kQbP9DHlEZMrFTyFT9xyhpjgm4zL
-         jkNWguLO3GS7ypsTj12EOcrUypNAjkd1vz11l+W7zyL8CXNnk5U6JqW7dHeEPvpgQRoS
-         pnZq7CCy0bbAk3OoE5S+/zp9gsFYk7PJqqIn5XaYJ/Hqx2AR9LD3PgLKvk8RFKazVyXX
-         pRvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797589372; x=1798194172;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797589375; x=1798194175; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=L7P4pPFAXLga6tOJPiYzYKLRKJniaP8CFcVBQk6qWwE=;
-        b=tcXr23dO3OQH8Hd9aJ46eaw7mbr5E0rZN5+ZeZyLA77lWg8z5EOR3WdCYWAhyAfB4v
-         BCdynwE6g303Z8rSLchA+hr0JbeLFIN604BpxLzWeVrx1dbFHPvKvyLs9e0yanST1yHx
-         gm6aS4W3zLqkWx7yLLBbxYJ/9a+OJjdcgVPWxn4WaQSlXIEGWyNQWpOuTbJQJaHTpxRb
-         Eq4or/0OUVXt4gox3oIbKZOuJ1R8hizLb2BpXt+F3AsGm3mYwXr+q9x4hLkQIlwOoSPe
-         ChWq/0u342xieks7DkF9XLlKXx7FPdd5jVyObT7Yna2L9jcj7I2MkAfgoCi02p33bUzK
-         ddRQ==
-X-Forwarded-Encrypted: i=1; AL+hErFZ82syNalRA18Ol+T2r0ppcY0UVt7A6j60aYLc2h5VGwgnB1ZadLd5AQvukQssuXXHbsYSTlE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmWc0KtGelTSDE+x2+DNdP7niZg+LmEGmrxtH2ZqSMNsjIolak
-	7HZIDLEgzoMl5AP5cKcaLIjuPf+YxW3cl8Rambppn4tcMptpKJKzEu6xK+0PNU0nXA==
-X-Gm-Gg: AZFdTZc3NF/kaC4Z5EmnGOQsfjgfpsb9mQKY6K/hzR++2cSIKeDdmtCSTKk6VmSkJTO
-	+cjgWk3VM8RRzXdghIhYfvMHztsNfoCplFHA1gOJJMjEz0RCCAaIMJRNOSpNDBSHUnOAGqmA94P
-	UEiUTeNu5u1nRipgxr34rSIVjQkotOHSZdJ9rBrjptZDI7lxfWkMfHMKy4T5AoPUmSEL8/X6YCr
-	0ffnUIv0NquiOJgAzMC7T9YfYVoDOfrI4NqMLjWZg8bQC9MVkQPZ8YRa7D2ESFL3l9g1kiHGMFp
-	nSabIbYsVZAXBNdKSbUmLCIkhaipWeK+PXeH6ltkknumRWlBFJp97E6HrZb3/hhjCNIRzRfk+uk
-	ov5r6ITrBG2V5Ow38O467N8U9TXV0eUz+jhiVj/YP3Mjjrv/kuk17g3fT7scm1uQuZgcJ4fYtVp
-	g7qaFlweFwevC2AxVcutQmfsc0dkLkbuoHig/5giG01FVkbCH092AaIpcf7dx8Y8zdj00Yz0Swl
-	af1z6BB9kdx4g3JkWDR07RJAcVM937FcD6FxlZ6kTO184Is7z8FnG82A1WaiuHCOVUFg+gjWb+K
-	aghxhcUPbYkkYU65t5P6dkpgUy5yEyRMDbQud9bujWfm/RZe7bynqKg+Kzo2ECC9di2vtNcgWit
-	AWlEnsPLfV7ECom/I8I9VU7029dbmZt74kQHG6hvFSgLvVuTQhr/moZOBrQjKUMTngjkjQy9ETn
-	0STTimqFndB8PicVKRGbRu0gq+eHURf5U11EG0oG4YroSNmKNhP6Rm2PKDsNjPzjGp16ULNSkpf
-	PFlPud5Y9J8HTRgWcoV9aSmvSLaRm3zCDUY+FYY64TrA43ji4RJWzWf12PU5sQXNvGXkbZ1vm/2
-	1xCkTG1TLzli0M4sbbSWHXoa1mmNWnV18gc=
-X-Received: by 2002:a05:6402:4442:b0:6bb:ea98:5111 with SMTP id 4fb4d7f45d1cf-6cb36342934mr2718855a12.28.1797589371673;
-        Fri, 18 Dec 2026 02:22:51 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([185.152.144.124])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805c1d950sm3891592a12.21.2026.12.18.02.22.50
+        bh=SG0ZtB4hf2x9xER8vyrMrB2J2t+OIS7eNEF2jjGZejo=;
+        b=Lv2E5sVaBTlu/qF+fiTCbvVcfBB9qnNTVd/NHOVGSVzeNUXPnj8TqT+5zQ//qvZQzn
+         vW/gfHiBwvSQwY6hJk9ju3tmN4kyRnt6GvnuGnri+rXHzz0LkiLF2kQbfoH4naisBqZa
+         QqyItklwtDHRXAHiiLTCc+CKswsmoQRCmfD+G8qvcYusLgqd5TyeEp7RLF/702or7+W8
+         pNsK2QuCnH9cJtn6pUeuOFxA1rLIriRZsOy0a7TfsLuSz+97ICQQYnzkWPHMmdX6wY11
+         j9ILI+ZmnSaVHixnfFLc5ufaIouPf4XR2l+0mgHb1X+C27o34QN/3xmkakXX/FjxwByJ
+         orgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797589375; x=1798194175;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SG0ZtB4hf2x9xER8vyrMrB2J2t+OIS7eNEF2jjGZejo=;
+        b=W03IVLl3qHuqxaeAaAAhAxh9+ioMV77g3kMGja2jHPNexn7Yd+1Evl9U1SKAo+phQ7
+         SBE4t6eKPRAp1iPWjSMZCImW1jLIBRlbg7/MJOLoI7rBjAYSY8ZuTZIz5lGLdNw98E0Q
+         UQOM02BBimVhrAvVaJ1xkSserN38LPcL038800gNBRLRHmgZIOZXS6Ppa0s7HEMiefup
+         v15Pr2qoT49QAgLBiU+T9HqoK12AAZHYowBvhDDcYQ+GKqkGt5iCtXWoCxTEdHChuKLI
+         99RtuqRdVSlB/XtxDrx9/kJ77dfiR0XMNUlTyP2xm6ZyErtRmF+UcH0kUdpwrcwd+CTN
+         9utQ==
+X-Gm-Message-State: AB4q+uEco8Bll+JJjw22FuBhymGOBdKrgsJZCwxmHPq6KKmQo6v85qkB
+	DpO4cJJ+u9QbYey4G8JAi3F5NV6UMs1MfNe5rQZ3crHh6LL5RW3ySTrS
+X-Gm-Gg: AZFdTZfWZOA9UtEvZ1VpsKadwOMnBC1bQzjxe/3O5Lc2ia79B5lQoHDb9hE3NikK/J8
+	6ASoYtuOh/vUvNedzTYYwnv2toLOYsELACghMZRgjZ4xlcaoeAbY7JJau+wydsg8QB8Uz6i7tx/
+	2JA148HKmSHrz3qhmtsbp7TelPGNqY+icJzrtj5StS7V8s1cpblCZui1F9FrlNqOAgZi9uGgUIE
+	yaRXDBPwz20Atl3ZFziacK/dwkyqYhwWwPfPlPGqiz95xokKiM7AUqh9s1xpweZII1Sup+OPocg
+	uf3xR4pp2Ctdy6EkNRoqjdiivhZxiB0iL0NF0u1X7mfXXlhDzUKasIKT/bjZd0/5lHvN//0bTCJ
+	7E7oKWt5iSym730F0+10IuDgqqjqn77YgvTOhoQEjKdS6nw05tA/l7W6iVDBB16BlPKZRRm3FLL
+	dzA+ebQBUfyhR3IGpu7DqxJtxotgzzAM2THEis9Gq8XOBXXMqxEWOyJ1CRiB0IbnRQpNABFC+IK
+	j6RJFau6WiHMR/EiiL/82xi1OdeivyG8PMXZG5re2A2ofeGIS+0V27y4TB0clxK68zrMxFPUofc
+	ISSr/4rYxqBG53jt52tgLAACtDSS98SaZiXgoXPtRdZExWKx8qDbRLpZyyd65EdOn/iexjQR1OT
+	5NUlUTPp81Sn+ob/wiz4+iLZBm/nsUGNj78K0yXvxZNg4v5d9dh+mNgRKLg==
+X-Received: by 2002:a05:693c:41d7:10b0:38a:8823:f557 with SMTP id 5a478bee46e88-38a8823f712mr1265212eec.1.1797589374703;
+        Fri, 18 Dec 2026 02:22:54 -0800 (PST)
+Received: from localhost.localdomain ([114.205.61.184])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a619ea61esm25202610eec.2.2026.12.18.02.22.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:22:51 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>
-Cc: "David S . Miller" <davem@davemloft.net>,
+        Fri, 18 Dec 2026 02:22:54 -0800 (PST)
+From: Sanghyun Park <z2ad0nam@gmail.com>
+To: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
 	Willem de Bruijn <willemb@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Ilan Tayari <ilant@mellanox.com>,
-	Antony Antony <antony@phenome.org>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH ipsec-next v3 0/2] xfrm: set the inner transport header in BEET mode
-Date: Fri, 18 Dec 2026 11:22:50 +0100
-Message-ID: <cover.1797588978.git.julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
+	Simon Horman <horms@kernel.org>,
+	Aaron Conole <aconole@ovn.org>,
+	Eelco Chaudron <echaudron@ovn.org>,
+	Ilya Maximets <i.maximets@ovn.org>
+Cc: netdev@vger.kernel.org,
+	dev@openvswitch.org,
+	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	Paul Blakey <paulb@mellanox.com>,
+	Yossi Kuperman <yossiku@mellanox.com>,
+	Zero Day Initiative <zdi-disclosures@trendmicro.com>,
+	Aaron Conole <aconole@redhat.com>,
+	Eelco Chaudron <echaudro@redhat.com>
+Subject: [PATCH net v2 3/3] net: openvswitch: conntrack: fix skb geometry after defragmentation
+Date: Fri, 18 Dec 2026 19:22:25 +0900
+Message-ID: <20261218102225.148646-4-z2ad0nam@gmail.com>
+X-Mailer: git-send-email 2.52.0.windows.1
+In-Reply-To: <20261218102225.148646-1-z2ad0nam@gmail.com>
+References: <20261218102225.148646-1-z2ad0nam@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -113,61 +115,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A BEET SA drops every forwarded TCP GSO packet that takes the ESP GSO
-path, with an offload device and also in software once esp4_offload or
-esp6_offload is registered: the BEET encap functions leave
-inner_transport_header unset and qdisc_pkt_len_segs_init() drops the
-packet as SKB_DROP_REASON_SKB_BAD_GSO. Patch 1 saves the inner
-transport header in BEET mode as transport mode does. Patch 2 adds
-IPv4 and IPv6 cases for it to xfrm_state.sh, without an offload device.
+ovs_ct_execute() pulls skb_network_offset() bytes, lets
+ovs_ct_handle_fragments() reassemble the datagram and pushes the saved
+offset back. Reassembly turns the skb into the head of the queue, so it
+comes back with the head, headroom and link-layer header of the first
+fragment. The defragmentation queue is keyed by
+IP_DEFRAG_CONNTRACK_IN + zone, which netfilter and act_ct use as well,
+so the first fragment does not even have to have passed through the
+datapath. If it came in on a device without a link-layer header, the
+datagram leaves the output port with headroom bytes where the Ethernet
+header should be.
 
-Found while chasing GSO drops on forwarded tunnel traffic. In QEMU on
-ipsec-next 4d12fa4df5c1, with tools/testing/selftests/net/config, the
-two new cases fail without patch 1 in 3 of 3 runs (237 to 599 packets
-dropped on s1's egress) and pass with it in 3 of 3; the ten existing
-xfrm_state.sh cases pass with it. On a kernel without the ESP offload
-types the v2 cases passed without patch 1 (3 of 3 runs); they now skip.
+Recompute the offset from the reassembled skb. If the reassembled skb
+has no link-layer header while the flow key says Ethernet, or the other
+way round, the packet no longer matches the key it is being processed
+with; drop it with a new drop reason, OVS_DROP_FRAG_MAC_PROTO_MISMATCH.
 
-The inner transport header comes from skb_transport_offset(), as in
-transport and tunnel mode. For forwarded IPv6 with a Destination Options
-or Routing header that offset is the extension header, which plain IPv6
-forwarding hands to qdisc_pkt_len_segs_init() and
-skb_gso_validate_network_len() as well; that is for a core fix, outside
-this series. The segmentation of a BEET packet walks the inner headers
-itself and does not read this offset.
+The change is based on a patch from Jamal. The adjustments to it and
+this changelog were written with the help of an AI coding assistant.
+I tested it in QEMU on a KASAN kernel: a first fragment queued by
+act_ct on a tun device and a last fragment sent into an OVS port is now
+dropped with the new reason instead of going out with a zeroed MAC
+header, and a datagram whose fragments both go through OVS is still
+reassembled and forwarded.
 
-I used Claude (Anthropic) to help write these patches.
+Fixes: 7f8a436eaa2c ("openvswitch: Add conntrack action")
+Cc: stable@vger.kernel.org
+Co-developed-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Signed-off-by: Sanghyun Park <z2ad0nam@gmail.com>
+---
+ net/openvswitch/conntrack.c | 12 ++++++++++++
+ net/openvswitch/drop.h      |  1 +
+ 2 files changed, 13 insertions(+)
 
-Changes in v3:
-- Patch 1: Fixes: f1bd7d659ef0 back; forwarded BEET TCP GSO worked until
-  7fb4c1967011 (Sashiko)
-- Patch 2: load the ESP offload module of each case before its SAs are
-  added and skip with a reason when it is not available, since an SA
-  takes the offload type only when it is added; print a reason when
-  socat is missing; stop the listener when the sender failed; remove
-  the temporary file in cleanup() (Sashiko)
-v2: https://lore.kernel.org/all/cover.1797092914.git.julius@bairaktaris.de/
-
-Changes in v2:
-- target ipsec-next instead of ipsec: the bug was reproduced in QEMU
-  only, not on a real setup; the Fixes: tag is gone and the message
-  names f1bd7d659ef0 instead
-- add the xfrm_state.sh cases (Antony Antony)
-- name 7fb4c1967011 in the commit message as the commit since which
-  the packets are dropped (Sashiko)
-v1: https://lore.kernel.org/all/20261206230503.627379-1-julius@bairaktaris.de/
-
-Julius Bairaktaris (2):
-  xfrm: set the inner transport header in BEET mode
-  selftests: net: xfrm_state: test TCP GSO forwarded into a BEET SA
-
- net/xfrm/xfrm_output.c                    |  8 +++
- tools/testing/selftests/net/config        |  2 +
- tools/testing/selftests/net/xfrm_state.sh | 85 ++++++++++++++++++++++-
- 3 files changed, 94 insertions(+), 1 deletion(-)
-
-
-base-commit: 4d12fa4df5c15cebc587644e84b8f972874e66f1
+diff --git a/net/openvswitch/conntrack.c b/net/openvswitch/conntrack.c
+index d3326edcab..6c8188f0d4 100644
+--- a/net/openvswitch/conntrack.c
++++ b/net/openvswitch/conntrack.c
+@@ -1076,6 +1076,18 @@ int ovs_ct_execute(struct net *net, struct sk_buff *skb,
+ 					      info->family, skb);
+ 		if (err)
+ 			return err;
++
++		/* Reassembly took the first fragment's geometry; the cached
++		 * offset and the key's L2 protocol may no longer match.
++		 */
++		nh_ofs = skb_mac_header_was_set(skb) ?
++			 skb->data - skb_mac_header(skb) : 0;
++		if (!!nh_ofs !=
++		    (ovs_key_mac_proto(key) == MAC_PROTO_ETHERNET)) {
++			ovs_kfree_skb_reason(skb,
++					     OVS_DROP_FRAG_MAC_PROTO_MISMATCH);
++			return -EINVAL;
++		}
+ 	}
+ 
+ 	if (info->commit)
+diff --git a/net/openvswitch/drop.h b/net/openvswitch/drop.h
+index cedf9b7b57..b3ceace817 100644
+--- a/net/openvswitch/drop.h
++++ b/net/openvswitch/drop.h
+@@ -20,6 +20,7 @@
+ 	R(OVS_DROP_FRAG_INVALID_PROTO)		\
+ 	R(OVS_DROP_CONNTRACK)			\
+ 	R(OVS_DROP_IP_TTL)			\
++	R(OVS_DROP_FRAG_MAC_PROTO_MISMATCH)	\
+ 	/* deliberate comment for trailing \ */
+ 
+ enum ovs_drop_reason {
 -- 
-2.53.0
+2.47.3
 
