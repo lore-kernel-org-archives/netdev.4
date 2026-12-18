@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.239.133.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610404;
-	b=4G6sXgWFpHasD3Jt4wN5kt7k3wAcOIpYPJRDTjwq3ju0iHxufnNYd0zBDeajQeZ6vlmq
-	 XUQBkUNtq0mWiCTu1KbZQAxFnpAMoYHnyqZaM2MlTh5pJhxvClnxlsaVIiCWsCxKgz+zF
-	 qDjS0UCPDnoMbd/VaAFaFmgO+A5A4rsG16VTzWrhV80CUmjVKBo63sJEG1jK7lG1hzg1S
-	 HyNSyA5CFpAxTa2LULcOe5NDrHiMa7bF3LeeSJrdHJuYng8rcudlz2Q2A/8I/jlnkznxJ
-	 V96Pnel0P4x1NoAxETMLtHD7Oy7fDxrbVCR3r93IOXUfXDpqjwMfGYHoOzhvz0hpXXg==
+	t=1797610581;
+	b=q4BCbVm1/XUtNQKeF3iKUxsGUPfgGSz9D+khlpRh2DNMVIeFgwPFjaCBruSi7BXr9G6W
+	 qV9/nIs6W3LGESfpoNZ1Wi5dqeEBROT5e+AlkxWYgQfLMsRhRtlBjS4ZtmFaxIghLUnz+
+	 rv3ZeDQs0VxjYj5eWbvQwD6i6Xx8qHQmIPTH1WNkQMXbW30CyXtPi3UIiRFByynmz2y1i
+	 u5CCyD5Qv16VINSSSsRAsgmQbhX78SigY0oO1Q6xUX9EnSmmM/dE/t5fFCHeQAivOgEKK
+	 /hKJYQb4Lan3cpnmua6nEVquf14ILvc1tmBu6Lq/c4GodEfnUnDVBcnzrqE5mBhhB4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610404;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-Authenticated-Id;
-	bh=k/+6SUAIs8sayk7hESm6xeoBAyCn3NooV9Bfeim7UV8=;
-	b=M2cLjU+OU3ZsY3VRIsGyN4av0JjcGkb9fQTeNwOfQFHRnzJD6uaJu8hxxlJRFwBRvB+1
-	 kPvcRcTnBmnyA7rkxdh0rPfXipsL1OooytGJYqhemSUmSOnbvppBoEGJctiZJ6vC9Xn5Q
-	 45vhH7OJGw57wFmpobSfkGA25QXH2Wyu7IPie86YaouebJPxGVtVnZ3pDUu9ITPO+NWed
-	 u0NFgENJ9YoCk8h2SpnHFZ1Lh/o5qgG5EZlVuWh+BvGjpkDF8hdal4A7rqixuZ7+d75s9
-	 vnKQlgbTFU+5jjHsUP2Va3pcXJcigsE9t2Jrs7Ra81dzn+/iutBsVQgPtxOMgKYwCSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610581;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=5oh4juus39ECTHHSdzpcWs7LADl+Ywa+voRptEg50MYKFhct1dK6E1jNrO/AbyvUTg6r
+	 1KM0pS7bUvvudAek0p0wvgr6JjHa1ko9iN402D0J12kBLpVVlSxCZ7LZuSj0ca5sBu5jS
+	 7+jwt/MJk2c02SL2V0Dt22rDHnG8IFxHwrPzm+K/S06OWDPyVrqiX36WtKGn1NNr9F2vs
+	 /w/8g48GWT1O+FPEO4WoT7XXIodXvaEQ2uOXZb+gGn722bSlXasL1WPWTOuRtVAGEPjnR
+	 8btOmcM6HcDvQRrPjU7a9rTk4kQohs6f3xgc8D0XhOlsF2RweK+SCQLI//wNHrc9itw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kubik.pl;
-	spf=pass smtp.mailfrom=kubik.pl;
-	arc=none smtp.remote-ip=213.239.133.39
-Received: from mail-e618.seohost-mail.eu (mail-e618.seohost-mail.eu [213.239.133.39])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nn8Nh5KM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D1C9606A684
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 16:13:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D1C9606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kubik.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kubik.pl
-Received: from static-46-238-236-132.awacom.net ([46.238.236.132] helo=localhost)
-	by h84.seohost.pl with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <piotr@kubik.pl>)
-	id 1xeaa0-0000000DGDC-0gPK;
-	Fri, 18 Dec 2026 17:13:12 +0100
-From: Piotr Kubik <piotr@kubik.pl>
-To: netdev@vger.kernel.org
-Cc: o.rempel@pengutronix.de,
-	kory.maincent@bootlin.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	daniel@makrotopia.org,
-	piotr@kubik.pl
-Subject: [PATCH net-next] net: pse-pd: report searching for a PI that waits for a PD
-Date: Fri, 18 Dec 2026 17:12:29 +0100
-Message-ID: <20261218161229.3766387-1-piotr@kubik.pl>
-X-Mailer: git-send-email 2.55.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C02606A32D;
+	Fri, 18 Dec 2026 16:16:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nn8Nh5KM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 684B41F000DB;
+	Fri, 18 Dec 2026 16:16:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797610581;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Nn8Nh5KMJeoVsE2RJICBrzwixGX6Xe+avptkOEndDZn9fIGWrymWdn/eWiMRQYjl3
+	 YEk3Kpt5HWhP3v1/yI/7+DRA1A/u5XJsF4mIUEMBDStpV5iBv7BO5MAm79aVj0YFhd
+	 nuJyKSgQdX9KNNqygU1smgk2Ril8Tt0nN3E2/BR7jV+78vMEExyC+7irvQpMvRkVtR
+	 K4PRo+XyTfuC3xXy2gyQ/059T+mRv16ku1/yhu/21nqry7hAozYr/H3D3gA0pu2wsN
+	 Uno89irX3fCegPH+c3GaqVbkbOi0lyB+bDI3kprs6cuARKTf6gsynIDAEue8l1tyd0
+	 FvASERfgozTXg==
+From: netdev-bot+sinfo@kernel.org
+To: javen <javen_xu@realsil.com.cn>
+Cc: hkallweit1@gmail.com, nic_swsd@realtek.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v2] r8169: fix LTR latency values for RTL8127a
+Date: Fri, 18 Dec 2026 16:16:19 +0000
+Message-ID: <179761057996.382569.1170755351594772425@kernel.org>
+In-Reply-To: <20261218033908.574-1-javen_xu@realsil.com.cn>
+References: <20261218033908.574-1-javen_xu@realsil.com.cn>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,53 +62,22 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authenticated-Id: piotr@kubik.pl
 
-Under software power control, the PSE core powers an admin enabled PI
-only once its PD is classified. Until then the PI has no power, and the
-driver reports it as disabled, the same as a PI that is admin disabled.
-IEEE 802.3-2022 30.9.1.1.5 reports "disabled" only for a PI that is
-administratively disabled; an enabled PI that waits for a PD is
-"searching".
+Hi!
 
-The core keeps the admin state of such a PI, so the driver cannot tell
-the two cases apart. Report searching in the core when the PI is admin
-enabled and the driver reports disabled.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Signed-off-by: Piotr Kubik <piotr@kubik.pl>
----
-Tested on an SDG-9000 board (MediaTek MT7988A, two Si3474 with the
-interrupt support posted for net-next) with Linux 6.18: an enabled PI
-without a PD reports "searching", "disabled" after an admin disable and
-"searching" again after an admin enable;
-a PI with a PD reports "disabled" after an admin disable and
-"delivering power" after an admin enable.
-Not tested on other than si3474 drivers.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
- drivers/net/pse-pd/pse_core.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
-index ae31175921a0..d7cf4de5df8b 100644
---- a/drivers/net/pse-pd/pse_core.c
-+++ b/drivers/net/pse-pd/pse_core.c
-@@ -1745,6 +1745,15 @@ int pse_ethtool_get_status(struct pse_control *psec,
- 	status->podl_pw_status = pw_status.podl_pw_status;
- 	status->c33_pw_status = pw_status.c33_pw_status;
- 
-+	/* Under software power control, an admin enabled PI keeps its power
-+	 * off until a PD is classified, so the driver cannot tell it from a
-+	 * PI that is admin disabled.
-+	 */
-+	if (pi->pw_d && pse_pw_d_is_sw_pw_control(pcdev, pi->pw_d) &&
-+	    pi->admin_state_enabled &&
-+	    status->c33_pw_status == ETHTOOL_C33_PSE_PW_D_STATUS_DISABLED)
-+		status->c33_pw_status = ETHTOOL_C33_PSE_PW_D_STATUS_SEARCHING;
-+
- 	if (ops->pi_get_ext_state) {
- 		struct pse_ext_state_info ext_state_info = {0};
- 
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.55.0
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
