@@ -1,85 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797575893;
-	b=Pp7rVyiRzyjxAvndiQS3GzbOf45RmKJVxVqkXEA5Co8+B3dsdF6m+Bw4wvmv1sQMtmUU
-	 ZXNrWQ1JFkqArsSMaSavR6EV696q9gMrcmISlrv/8wtzwR4WubOPbXY8xPI92tNvsf6Ps
-	 nja+elGFBjzYM6ACvcceOSMb5+3CDsLXjm1o0e9tUZSnH6K6K1NBTn5cCVToDutezcM3A
-	 u5Q4Njm6fWLlu2DhpTroYjJxUCCFfYM/MoO2YqQN7W4cFqzYvxvGSwSOA3B3jDgLfctVv
-	 jDB86hUtN2Oo5F0kSOl5UPqv0N4eBBovCeK74vHMLD7Qavf2EXIkLUfL4yhNzKZCSlA==
+	t=1797576080;
+	b=VeLSI94c8cGtddsSloHkuZPVnstsVWj52kkTBvZUMu0k7nDK//8Fr5pg48vUCg0n9OYT
+	 +7MpCtXDDPQlrIbO7aOHNWyaf7mBk048VTewCfADHIJmDcE2dNqZFVvKLtwy4fu3yLyZI
+	 V0UE6gd1ljlmwzK6se+9X9jqNfJ4snz9z9KWAc8jj9Ai1OeD2kS+W/cTn6kAjdLXeiLrc
+	 J2WjUIHprmvTGCVDK/1g9hhVnAXwWHsFpsi4TAnZxzZ5hByMdkxlRBv9WUPT8e10dhLBR
+	 xu+W1UvgYm0278reKn4AtqvEticMIVc1eFn8ZqMpKmVjrmScfNo/U/NKuobCCzVIVYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797575893;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pgIZ/dUeR2vldyBTEePzlx2zjjISSAKbfhsPMBbfqXs=;
-	b=ME61oexrDJlD84t7FPqqnRY7+6PbmNoNyIJc3ylW8L53hkXmFkgs5RzWbkKko/zGH0qE
-	 mi9ONdcWMSMQKTsVIYagxKgXQ89DPFuywiJTp6syCG7Zpd17JDlG8ySz3OBmCxwyhcQWW
-	 AuIz31oT6+2x1I176gRYB5ShD7CwEnaEIvb8d17COXPhZuRIXnQ8Jau0PKmpY/THp9YfJ
-	 D3nHfPOQp7Ff/0mbvHV0krUIWsz+8yX+CWhWHVkTANpf0xLHdL+zfsYH5DF1IoB++l+Pz
-	 Wyq+c0tU0bQLh4ACIIlbSmUHT2uRN1t01pX3dozxId5fcHdIo3LG+BMTPyM6OuqBQnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576080;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=WDSx6KD3g327l9PoVXpXFZQ88qS/z0W1ocOIC1nV6XQ=;
+	b=g3iJM3kJvZo7yLiyVD5od63ANs9BEIGj0f4S5S3r1LFwk5wKGo5L1UJpX1rhhDjeQJwy
+	 hRpu79BxSV9BJ2rww2kHPwGx1az39kRND7/n92L2QkcjpnZnnwwRaIiYHIhuQpg7QJIng
+	 zSRmcp+7WqQOMjSExWPJ3jmSaOfPpLoV7k5uodgCpxd3qgK5a22ZpBnWe+d7UINJoKWjg
+	 yiT6suzWAFTHhyqTjtGak88SFSO7M28DM0NtZkGHNxO4wFMz9c4aU1ecJ1L7xb1L5dpIf
+	 S+9wmZQa3SQeL2p/0EvNzC6uVBiNSBVenBeYRXM1mOnrUSNOXY0p/d9QU+IJzKuUvFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vzxInf79;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDJTR7Z0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CB16606A31D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 06:38:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CB16606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67314606A32D;
+	Fri, 18 Dec 2026 06:41:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vzxInf79
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b8eab3b6b5so1564319a91.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 22:38:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797575893; x=1798180693; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=pgIZ/dUeR2vldyBTEePzlx2zjjISSAKbfhsPMBbfqXs=;
-        b=vzxInf79M3fOpPiDdhfJC41ymidzfq8z9yuuWLZHUomiZL+pYkZAMDDe6DnCI7ahpV
-         12/kqkQXn3GkSdWdiqr4cNe+NRB10Uivl96F1zCj6egewf1mDCYEg9eZPxjF+DtkTBaR
-         WHX8gLZCbhier7iekUALSwYAkAEaMkgu8YEuF5SvMCeZJpmqqwu36aaiBsPUxG09Vtu6
-         pM8/idzOLdE+7V3bc+4Rqwu4V+hB6FFkh1TKn+/rc28qsViWm29/Q/qzyqrvFa2rXRh9
-         bMmflN/cDCYVewnqgSSI7f4F9JMkIME0/W14hp3WkZRKEV0YeWmzJ/anSRhuo/SCNyKh
-         +i7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797575893; x=1798180693;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pgIZ/dUeR2vldyBTEePzlx2zjjISSAKbfhsPMBbfqXs=;
-        b=QJD8/zQAPLzs6wKMZ/Ylq+uXOxSiFHCPcv+y/rMptSm/2ubgL8dw7DZAA7vHEIjyPJ
-         PKejCvO4OmXpLdoFyWGRNQ37T5+hElwbDiAZx5/gS8yzAc6IGA3YnYmxnTo+6/ZfkGFL
-         USjuvdmhbabj2pR4Y0Kw+ajQKROpWqnY1WGCpK72C7GLWEBw+VQPe+5J0p6hW99dhSbn
-         3BVWBw7ojL6UZxk3yYLqYtcGKnre9e0XlO1KpQNf0QN3tK4wQHp87rSswWnVtBU6W8zT
-         OtcBPsG+XhzYv5qSdnDQyBBTax3mMhw3nrTDNRVKw53Yqc2a8M9CgPnLBQteFIUlmAun
-         D57w==
-X-Gm-Message-State: AB4q+uG+rFIPM1GQX0n/c8tEreDDTuOXVNiHFEq4L82ZxqS6y27cwTQV
-	I3jmG3Dn8jIl9xJNPmigsT6vukc2sIG/RA6ory7y3DKaxuB5Fh7vLhie
-X-Gm-Gg: AZFdTZebYTYF+ztS/OFFCnuMr31Se13alJ3cclpybjZJqsOH2xA4t2PvrF80rfJMGrN
-	/5TPvxbA+hYbFyMmrGWbHrjjcdQgjW1TKIbU2+siwP1ID1hoBX65yf2p82OuS1J8WCq2md+EtuD
-	krjtrj89zC9r7W/To5kwtmma7RhepDUh5q7Bh6Vl57F05APl9iDzPgVP6J5ddACwoar/oYiVYB6
-	lqgjMGJp1ksEIJ9zjDunCGK4IsgprdsyV4F4IoBGf8P81vdh+LNaX4O0zvYvY/gSiKjCeVny8AV
-	HzrbUSQwZFMk6xmLKngXn642duHEi9BKbFRw0M9lK/Q1FgBvG52A2j9vsWKGPjHQ/ZmZMSQ9E2k
-	+EevU1u5VZo2fw6tYUzccazrHqFvoqvitZtUR3XsAZmmjWm0QtgQPafMPsR5MqnNbNa/GLP665J
-	AAfofzNc6iZ5HjbrNeYY41gOqQP6pmxsXJHKeyMTAEOJ+pHqOqeTHba2ED6qiaHewFurMPO+9um
-	kjVuwX3sEnoEJQrxxOZBcQI572TXgj2gN6FVzJiAny4Msl0zYDFWb30fIr5d5miyI63vbKJegoL
-	fiOCEfmEB4V2yuQ9WYexU2nwY7ChJeBJ7agc/XmRhk6jSZFgtA==
-X-Received: by 2002:a17:90b:2710:b0:3ac:9e76:aa97 with SMTP id 98e67ed59e1d1-3b96f55b2d0mr3543521a91.6.1797575892464;
-        Thu, 17 Dec 2026 22:38:12 -0800 (PST)
-Received: from [198.18.0.1] ([2407:cdc0:8001:0:185:220:239:110])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98939a3casm1296070a91.0.2026.12.17.22.38.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 22:38:12 -0800 (PST)
-Message-ID: <fb3f77a6-a33e-4f75-a73b-e1dbad9d489a@gmail.com>
-Date: Fri, 18 Dec 2026 15:38:00 +0900
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDJTR7Z0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A97541F000D9;
+	Fri, 18 Dec 2026 06:41:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797576080;
+	bh=WDSx6KD3g327l9PoVXpXFZQ88qS/z0W1ocOIC1nV6XQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=gDJTR7Z0BegRat/4n5wlIcnWWMchXhZarvjehC6Ntp8jTGIgBBZEML0b47CnsyTOj
+	 kJ1DA7zF65x/D59MnWDHFt/Wz5KNSRZS31MbrK/7rg3olNkDiRQVQNJ8g4L5vcY2rd
+	 mFjkhYJ4UwN2z4tDpXRVJV8HdZF9tlBk4T3KIKLG+JzmPpYe2Di/1loqa2yT4ZXEcy
+	 IGFCSbY3K2zR7szQ+6OXBr3r7cPIXHkTjULoVusoqwbY2cDtOYFvwwiVVRYKYLssJF
+	 Ps0rZHcp/srjkULS+eve5hbSCNiaGBK1JVYQ6eTShmTEDSeEPCSNYHcQNMvXxBeaOw
+	 ++mU5G4+v13tA==
+Subject: Re: [PATCH net-next v19 1/6] net: dsa: motorcomm: initialize
+ dsa_switch based on chipid
+From: netdev-bot+sashiko@kernel.org
+To: kyle.switch@motor-comm.com
+Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, mmyangfl@gmail.com,
+ horms@kernel.org, linux@armlinux.org.uk, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, david.laight.linux@gmail.com, ming.xu@motor-comm.com,
+ xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com,
+ sijia.huang@gl-inet.com, robh@kernel.org, willemb@google.com, mail@tioan.org
+Date: Fri, 18 Dec 2026 06:41:18 +0000
+Message-ID: <179757607819.3147.14807482633590927221@kernel.org>
+In-Reply-To: <20261215064004.2133749-2-kyle.switch@motor-comm.com>
+References: <20261215064004.2133749-2-kyle.switch@motor-comm.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,208 +67,131 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] vxlan: fix NULL deref when joining a group without
- a socket
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, jbenc@redhat.com, fmancera@suse.de,
- guwen@linux.alibaba.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, kuniyu@google.com,
- antonio@openvpn.net, ecree.xilinx@gmail.com, stable@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <57fbe990-2291-4680-8434-0aa6900062da@gmail.com>
- <179755344417.3147.7617173234879041173@kernel.org>
-From: Wentao Luo <luowentao077@gmail.com>
-In-Reply-To: <179755344417.3147.7617173234879041173@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-On 2026/12/18 at 9:24 netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 2 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The patch makes vxlan_igmp_join() return -EAFNOSUPPORT for an
->   IPv6 group when vn6_sock is NULL (an external or vnifilter device…
-> - [Medium] The commit message says that when the first per-VNI join
->   fails, vxlan_multicast_join_vnigrp() runs its rollback loop with vgood…
-> 
-> --
-> 
-> vxlan: fix NULL deref when joining a group without a socket
-> 
-> This patch adds NULL checks for vn4_sock and vn6_sock in vxlan_igmp_join()
-> and vxlan_igmp_leave(). A join now returns -EAFNOSUPPORT when the socket
-> for that address family is missing, and a leave returns 0. This fixes a
-> NULL dereference under ipv6.disable=1 when an external or vnifilter device
-> uses an IPv6 multicast group.
-> 
->> diff --git a/drivers/net/vxlan/vxlan_multicast.c b/drivers/net/vxlan/vxlan_multicast.c
->> index a5ef6f66f00d4..6341cf3da44d7 100644
->> --- a/drivers/net/vxlan/vxlan_multicast.c
->> +++ b/drivers/net/vxlan/vxlan_multicast.c
-> 
-> [ ... ]
-> 
->> @@ -38,6 +41,9 @@ int vxlan_igmp_join(struct vxlan_dev *vxlan, const union vxlan_addr *rip,
->>  	} else {
->>  		struct vxlan_sock *sock6 = rtnl_dereference(vxlan->vn6_sock);
->>  
->> +		if (!sock6)
->> +			return -EAFNOSUPPORT;
->> +
-> 
-> [Severity: Medium]
-> 
-> This avoids the oops. Do the callers that now get -EAFNOSUPPORT leave
-> committed state behind?
-> 
-> vxlan_vni_update_group() changes the FDB entry, the stored group and the
-> old membership before it tries the join:
-> 
-> drivers/net/vxlan/vxlan_vnifilter.c:vxlan_vni_update_group() {
->     ...
-> 	ret = vxlan_update_default_fdb_entry(vxlan, vninode->vni,
-> 					     oldrip, newrip, ...);
-> 	...
-> 	if (group) {
-> 		memcpy(&vninode->remote_ip, group, sizeof(vninode->remote_ip));
-> 	...
-> 			ret = vxlan_igmp_leave(vxlan, &old_remote_ip,
-> 					       0);
-> 	...
-> 			ret = vxlan_igmp_join(vxlan, &vninode->remote_ip, 0);
-> 			...
-> 			if (ret)
-> 				goto out;
-> 	...
-> out:
-> 	return ret;
-> }
-> 
-> The out path does not restore any of this.
-> 
-> vxlan_vni_add() has already put the node into vg->vni_hash, vg->vni_list
-> and the socket VNI hash. It also sends the notification whatever err is:
-> 
-> 	err = vxlan_vni_update_group(vxlan, vninode, group, true, &changed,
-> 				     extack);
-> 
-> 	vxlan_vnifilter_notify(vxlan, vninode, RTM_NEWTUNNEL);
-> 
-> 	return err;
-> 
-> So under ipv6.disable=1, "bridge vni add vni N group ff05::1 dev vxlan0" on
-> an up device returns -EAFNOSUPPORT to the requester. Listeners still get
-> RTM_NEWTUNNEL, and later dumps still show the VNI.
-> 
-> vxlan_changelink() works the same way. It calls vxlan_config_apply() first,
-> then returns join_err from vxlan_multicast_join() without reverting the
-> config.
-> 
-> Once the IPv6 group is stored, every later "ip link set vxlan0 up" fails
-> with the same -EAFNOSUPPORT through
-> vxlan_open()->vxlan_multicast_join()->vxlan_multicast_join_vnigrp(). The
-> device stays down until someone removes or changes that VNI.
-> 
-> The commit message relies on this leftover state:
-> 
->   vxlan_vni_update_group() stores vninode->remote_ip before joining so a
->   subsequent stop, delete, or group update calls vxlan_igmp_leave().
-> 
-> Would it be better to reject an IPv6 group before anything is committed?
-> For example, vxlan_process_vni_filter() and vxlan_nl2conf() or
-> vxlan_config_validate() could check ipv6_mod_enabled() and point
-> NL_SET_BAD_ATTR at the group attribute.
-> 
-> The missing unwind predates this patch, and other join errors such as
-> -ENOBUFS can reach it too. With this patch, though, the error is
-> deterministic for this configuration.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Valid point. Rejecting an IPv6 multicast group upfront when IPv6 is
-disabled / vn6_sock is missing (before updating FDB/VNI/config state)
-avoids leaving stale state behind and avoids emitting RTM_NEWTUNNEL on
-failure. I will add upfront validation in v3 while keeping the NULL
-socket checks in vxlan_igmp_join()/vxlan_igmp_leave().
-> [Severity: Medium]
-> 
-> The commit message also says:
-> 
->   vxlan_multicast_join_vnigrp() runs its rollback loop when the first join
->   fails (vgood is NULL), ... Returning 0 lets those callers continue
-> 
-> Is that rollback safe to run? Before this patch this configuration oopsed.
-> Now it runs the rollback every time the device is brought up:
-> 
-> drivers/net/vxlan/vxlan_multicast.c:vxlan_multicast_join_vnigrp() {
->     ...
-> 		ret = vxlan_igmp_join(vxlan, &v->remote_ip, 0);
-> 		if (ret == -EADDRINUSE)
-> 			ret = 0;
-> 		if (ret)
-> 			goto out;
-> 		vgood = v;
-> 	}
-> out:
-> 	if (ret) {
-> 		list_for_each_entry_safe(v, tmp, &vg->vni_list, vlist) {
-> 			...
-> 			vxlan_igmp_leave(vxlan, &v->remote_ip, 0);
-> 			if (v == vgood)
-> 				break;
-> 		}
-> 	}
->     ...
-> }
-> 
-> If the first multicast VNI fails, vgood stays NULL and the loop never
-> breaks. vxlan_igmp_leave() is then called for every multicast group in
-> vni_list. That includes IPv4 groups after the failing entry, which were
-> never joined.
-> 
-> vni_list is sorted by VNI. So under ipv6.disable=1 this happens every time
-> the lowest-numbered multicast VNI has an IPv6 group.
-> 
-> The loop also counts a join that returned -EADDRINUSE as a success. The
-> rollback then leaves that group without the vxlan_group_used() check that
-> vxlan_multicast_leave_vnigrp() does.
-> 
-> Two vnifilter devices with the same dst_port and flags share one vxlan_sock
-> through vxlan_find_sock(). Can the rollback on device B call
-> ip_mc_leave_group() on that shared socket and drop an IPv4 membership that
-> a running device A joined? A would then silently stop receiving multicast
-> BUM traffic for that group.
-> 
-> vxlan_multicast_join() also joins cfg->remote_ip before it calls
-> vxlan_multicast_join_vnigrp(). It does not leave that group when the
-> per-VNI joins fail:
-> 
-> 	if (cfg->flags & VXLAN_F_VNIFILTER)
-> 		return vxlan_multicast_join_vnigrp(vxlan, cfg);
-> 
-> The error path in vxlan_open() only calls vxlan_sock_release(), and on a
-> shared socket that just drops a reference. Does the cfg->remote_ip
-> membership then stay until the shared socket is closed?
-> 
-> The rollback logic predates this patch. However, the commit message treats
-> it as a safe path, and this configuration now reaches it on every bring-up.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Agreed, the rollback path is broken:
-- When vgood is NULL, vxlan_multicast_join_vnigrp() never breaks and
-  calls vxlan_igmp_leave() on unjoined entries.
-- Rollback skips vxlan_group_used(), so it can drop active memberships
-  on a shared vxlan_sock (both when vgood is NULL and after -EADDRINUSE).
-- vxlan_multicast_join() does not leave cfg->remote_ip when
-  vxlan_multicast_join_vnigrp() fails.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-I will fix the rollback path in a separate patch in v3 and drop that
-claim from the commit message.
+- [Medium] This patch takes the SMI state-machine realign
+  (yt921x_reg_mdio_reset()) out of yt921x_chip_reset() and puts it in…
+- [Low] Chip identification is now done twice, against two independent
+  lists of supported chips.
 
-pw-bot: cr
+--
+
+net: dsa: motorcomm: initialize dsa_switch based on chipid
+
+This commit replaces the hardcoded dsa_switch setup in yt921x_mdio_probe()
+with values from a new yt92xx_series_table[]. The series is picked in
+yt92xx_register_switch(), which reads YT921X_CHIP_ID at probe time and maps
+the major through yt92xx_series_lookup().
+
+> diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
+> index 82f364986aebd..5a811b53ad0a1 100644
+> --- a/drivers/net/dsa/motorcomm/chip.c
+> +++ b/drivers/net/dsa/motorcomm/chip.c
+
+[ ... ]
+
+> @@ -2328,13 +2328,6 @@ static int yt921x_chip_reset(struct yt921x_priv *priv)
+>  	u32 val;
+>  	int res;
+>  
+> -	res = yt921x_reg_mdio_reset(priv->reg_ctx);
+> -	if (res) {
+> -		dev_err(dev, "Failed to realign SMI state machine: %i\n",
+> -			res);
+> -		return res;
+> -	}
+> -
+>  	res = yt921x_chip_detect(priv);
+>  	if (res)
+>  		return res;
+
+[Severity: Medium]
+Is it intended to drop the SMI realign from yt921x_chip_reset()? The commit
+message says "behaviour is unchanged". It does not mention that the realign
+moved from the reset path into the probe-only yt92xx_register_switch().
+
+Commit bc686737f555 ("net: dsa: motorcomm: Resync SMI slave before register
+access") put the realign in the reset path on purpose, before the first
+register access. The comment above yt921x_reg_mdio_reset() explains why:
+
+ * An SMI register access is 4 MDIO frames. An interrupted access leaves the
+ * machine in an unknown state, and every following access fails or acts on a
+ * stale address.
+ ...
+ * chicken-and-egg problem. Furthermore, the driver verifies the chip id before
+ * firing the reset, so the reset can never be triggered reliably.
+
+With this change, the .setup path reads YT921X_CHIP_ID without a realign
+first:
+
+yt921x_dsa_setup()
+  yt921x_chip_reset()
+    yt921x_chip_detect()
+      yt921x_reg_read(priv, YT921X_CHIP_ID, &chipid)
+
+DSA can call ds->ops->setup again without re-probing this driver. Take a
+multi-switch tree. When another switch is removed, dsa_switch_remove() calls
+dsa_tree_teardown(). When that switch probes again,
+dsa_switch_probe()->dsa_tree_setup() runs .setup for every switch in the
+tree, this one included.
+
+Suppose the SMI state machine wedged at runtime, for example after an MDIO
+error in the middle of an access. Wouldn't that re-setup now fail in
+yt921x_chip_detect() with -EIO or -ENODEV? Before this patch, the realign
+would have recovered it.
+
+This still looks the same at the end of the series. yt921x_chip_reset()
+still starts directly with yt921x_chip_detect(), and yt922x_dsa_setup() from
+"net: dsa: motorcomm: Add support for Motorcomm YT922x" goes through the
+same path.
+
+Could the realign also stay in yt921x_chip_reset()? If realigning only at
+probe is enough, could the commit message explain why?
+
+> @@ -2699,6 +2692,77 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
+>  	.setup			= yt921x_dsa_setup,
+>  };
+>  
+
+[ ... ]
+
+> +static const struct yt92xx_series *yt92xx_series_lookup(u32 major)
+> +{
+> +	if (major == YT9215_MAJOR || major == YT9218_MAJOR)
+> +		return &yt92xx_series_table[YT92XX_MODE_YT921X];
+> +	else
+> +		return NULL;
+> +}
+
+[Severity: Low]
+This isn't a bug, but the commit message calls this "a data-driven lookup
+from the chip info table". The supported majors are hardcoded here, though,
+and yt921x_infos[] is not used.
+
+yt921x_chip_detect() still reads YT921X_CHIP_ID again during .setup and
+matches the major against yt921x_infos[]. So there are two separate lists
+of supported chips. There are also two CHIP_ID reads: one in
+yt92xx_register_switch() at probe and one in yt921x_chip_detect() at setup.
+
+The two lists could drift apart when a new chip is added. Probe could then
+return -ENODEV for a chip listed in yt921x_infos[], or setup could reject a
+chip that probe accepted. Later in the series, the YT922x patch already has
+to add YT9224_MAJOR here separately from yt921x_infos[].
+
+Would it be simpler to reference the series from struct yt921x_info (for
+example with an info->series field), so the chip is looked up only once?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215064004.2133749-1-kyle.switch%40motor-comm.com
