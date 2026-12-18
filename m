@@ -1,151 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797565257;
-	b=Wt9gW9phDZFfcnDl4zKAlh2AGAzhgHolt3nq8fTOVqjl9o9HNTV9WgWOBnln2/CA8yYs
-	 dbazpIZX1kCduGoiZRE3PE7zPFkVZ0pYZ/AE/3wkQkUR8q87T3UaX3MoK/K/ZqV0NRxrm
-	 IIGV5tHDpJPjGTlplBQ/Bk9+M1RFfCmjnLEqaxtBC40dlPASap3/T3AwrVrX/RhEOtesp
-	 CM6WPbyeyPn9Mdlgi3rkCs8h1iwjP3N5CSXdJ0NXmoFRCmWY6atIeWS0KR4HCuebcnD13
-	 bFreahc8mQExeb6SYd80gLxK3bGdpPICd4NHRL3e8+F5zR6V3kE5yptvZ7IIUDmmq/A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797565257;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=VnLbRiIHWUjKYlbHV8n/D3jPY2ytXk2XWvAjCo68FDE=;
-	b=wAgxYG7d2Ba0FHLTw8aT8i83Z/RMmxw3+v96p/wbtLDUkEERiZ74yXtk4tE2Ac45g5nj
-	 O1S6N1PAZJj+snKeUEDxJ+pvQB9go4JxzBtWW+ZR3rr/VmHQUK9NOMqKv2YlDiLdayp/j
-	 M45kZa7L6/0KIoeDGD7FVrs/LXHg46fhXQw0ifYJVXDrZNv9og4bb9PvDPIp/fzFewa1B
-	 L3BaG9Rvx0cXBIVLDCngBJjZm0Gb+ywlcmmIQGTqcGb0VEM/Wd3h78BT2RHaUFSGcj9t9
-	 w8C86OgCx3FSiN6jsaAR1APwgPHEkI0pBDfFWIx7pQ4m9+LfPXpG5nJ+MGB5S9vVx+Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b="hfU/Xx17";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.50
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012050.outbound.protection.outlook.com [52.101.66.50])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797565647;
+	b=EPYSv8bdNgpFS1WbmYJ5ZYGYbyxU8ZyIhVjRennHxYP2KfMu17/ffOTPs3+59KRrQkkE
+	 FOX2xZbukd2F3tIywq7ZXMP28mVl7aplvajjwwyrxkjSH+CQAJVQZFHSI5q8V8tas/fK5
+	 c+1HcIDoTOddrtRM12FqT3cHdkec6rqwbJhZ1PMN83pO5gnP3bMYgycEZxjrBmTlwRehW
+	 9oVHwdFn3bA3Y9QtcsnDW1KCF3iNhn/uyl0DGNU0z0FQT6YjeaLCA6umTrX2Jv0GHTrul
+	 5sR7ibQy2/uS0HRCqrPRZLiRFw7i0FxXXV9Z4tBzKEioQZM6yZnfWyfQxi9ZCjbZM8g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797565647;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=7dPoToi7wqDqD/cLD6+V9OsYASUpbwH1+CIUPKKfxPM=;
+	b=PhH2y9nPwhVatNdc1Z3GpRVCS2VxnXmqBz3gP5nM8rbJv3Shn9CGEL4TrM/mlgfF0/Bt
+	 B6K1IBbJbQI/d/EdSxz6zURrsrMLdnQN25RA1wywJU9ozBmF6LX3OxKG9zagtapTBd+bX
+	 wvzyzsql6EqyDNVj+DxldOsDWzAjE/w7oVDAl3+Mc1R07/2OdR8iBhZ5vkPHpu1cP2Nhi
+	 KrcNJs+2KNkqBZ0l8h4tgqAgwIRUj+oPbDrckPd+EXlqt9GPdbA0BsjS1w5rFr/65Clwb
+	 BO2ui0zYjqd1vkUZ1hK+TS0KC4gytfVFeCN09GgKdYjv2pudbp1A0+Mh1tL4+4roJDQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kXClp9QP;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E017606A31D;
-	Fri, 18 Dec 2026 03:40:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E017606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBE00606A31D;
+	Fri, 18 Dec 2026 03:47:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBE00606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=hfU/Xx17
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dHpYDJhpdDchQd5IEZiq6HMf6zw2E092McDhhWqgW8fen68/lL9YtyanV3AVvB+CRc1ztV6uRGAUzCIiDT6lt1/+E3Es5cjiv5aYYi8Pguyhj0G8kE4Na5Hoxu0yQQEuXElIoqWiNSQ5HUk+6mY4kr01YfvK0PmHjFk2f3DHRL+XTF9TcD5hUBOvT0yxNEEJD6kx1NvVUh97Z+GyF96YVEcfKPm/i7T/acjBrlJHN6AeMzcHzsUBj6B8fnP2hK1ZEr21aNgdbMOQGCgL5bAIMSzSy56Yv9dRuj6Z9s7XoaTN92Ibx7KKpZ+Qin02rWX2nl9Dxg1RKDlS6twdJ/0hZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VnLbRiIHWUjKYlbHV8n/D3jPY2ytXk2XWvAjCo68FDE=;
- b=IARYIawnbBHTUzCCup/WhFcsl4xSAQK5KAhxTsi52YsoHELAILK+YA+HhcG9leQc++dASjuSPFN4xdX0FbM4rJxIdKasQX8uiDiLWWJfTtHoVwgD5eYu0mCupYYqDTOa4hGU70wGijNFUZ+3/MUJnSlMVmajnPIiBFBMH0k0eVzHJQxaFX6ltcT7FBN94GLuO0rwLIeZ90MhW+fVqrFLmHdfax2V6rvKQ0BSCQquSHqggPinoO/t5WxAppSafNgp3gahTGgDS7hCFaw0MsAxsSMMo8vuqh8bBWb5Oio05o3ilCFCWUZaWbLbunfIBpKsDhJcHamREuYXz+uN1DIVlA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VnLbRiIHWUjKYlbHV8n/D3jPY2ytXk2XWvAjCo68FDE=;
- b=hfU/Xx17kn+IjcUgRfmwmT8VkrP0d5mNV4EcTgO/Ko1Lbr6DHx2FkfGX3UDxN9AAPlbxuoXQ6YGSWsQUrXfQcWp2D46Ev8jLIzYiw1MkJBCtimM/WGbhJ+jHeuSguWsxA+Kob59v0XBKel5T3c0y5leqUpQdX1wUnEiWpbS4BJQFMHveAyqYy+537F+eBjZryUX75ZMiketE1Wp6daRBUiKFWiusOhSO1sEUs/1jiSDcg41n234tHWtQN8K4/8MS/UXQaT9w8e7wTl4u4KNos3zInzATADPQIl8SewUOhQBiBWEhxMBWIIjZAuYVKyqqcH2fmVKyLmjEuBNjdtS9SA==
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
- by VI6PPF1E8D3D852.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 03:40:53 +0000
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
- 03:40:53 +0000
-From: Wei Fang <wei.fang@nxp.com>
-To: Yaohan Li <shunsheng1218@gmail.com>, "sashiko-bot@kernel.org"
-	<sashiko-bot@kernel.org>
-CC: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Frank Li
-	<frank.li@nxp.com>, "Frank.Li@kernel.org" <Frank.Li@kernel.org>, Shenwei Wang
-	<shenwei.wang@nxp.com>, Richard Cochran <richardcochran@gmail.com>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH net v4 2/3] net: fec: ptp: guard PTP register accesses
- when PTP clock is disabled
-Thread-Topic: [PATCH net v4 2/3] net: fec: ptp: guard PTP register accesses
- when PTP clock is disabled
-Thread-Index: AQHdjFFFKlGt7PbA/0q2mGR9VSH4z7dfHEWAgAFdF4CAAajUYA==
-Date: Fri, 18 Dec 2026 03:40:53 +0000
-Message-ID:
- <AS4PR04MB93387593534DAA34F27A1FB0885C2@AS4PR04MB9338.eurprd04.prod.outlook.com>
-References: <20261215050030.1809001-1-shunsheng1218@gmail.com>
- <20261215050030.1809001-3-shunsheng1218@gmail.com>
- <sashiko-outbox-272125@kernel.org>
- <179747223111.1071602.5972796294387759059@gmail.com>
-In-Reply-To: <179747223111.1071602.5972796294387759059@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|VI6PPF1E8D3D852:EE_
-x-ms-publictraffictype: Email
-client-request-id: f77738f3-500b-4c0f-b42c-adb0d23aea61
-request-id: 532b3d50-0e75-4f71-c7de-08df5cb8b77c
-x-ms-office365-filtering-correlation-id: 532b3d50-0e75-4f71-c7de-08df5cb8b77c
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|19092799006|366016|261021123027099003|22082099003|18002099003|38070700021|10067099003|261026140227099003|261026121527099003|261022105027099003|261028144727099003|261022075727099003|11063799006|56012099006|4143699003;
-x-microsoft-antispam-message-info:
- oogpPdm8QnoqbUvNFxDzggTCFg/hNyYrYRS1XhYAC/lkYW4PQXB4OmFTDdf33i4RdmsKTNH7zaWugqTZFgkzunZn06xS0qOkBxoxKEzlYFkNsYEIYB2q1t5PDf3Wj1pzg5/NiUAD+9q+Kb+RT95oDLx+qFTiVf5x1/kiOtqi07n17Lqd8GFw97L2VrG8G1DYOqslHw6ZhpF/9+p5aFVvuo/XZLrX5+Q0654WswrsK9U4Y3dG83tmZHZjUaqeJvRF/fubsIWKYi/KjxVCYp/UjTIelJGntwUrGB3FQbABULUJXKuaedNERfQfAUjD+RyZQvQnIZP6voyZs7jT/H0mlIgKR7w9uhckwLcwq0Sg5cBVfiQpD03DM63u5UMr68r/MHc+Xt3oJ3NRipfF+5OLTsNkXAVubAXH7EDr/ZjERHplA8s9II4xB+nuOG2V3KUZL1deUlDrMtWVwKgipW7qIzqsbKRDpZ+9RgpwfzJPkbwDXtKTyqK41tyMl3xMjt6Nfhhw84uFLwzCj+33hDXpqHFLULq0Bd6PyynZjMFDV8URCdYcoZh8ToZkFk5v/Jdnww1XPYTqgAPpVtspc8sR/K4xjcpbymtViLKCmxMqM7VIIoGvYixk9h+KvDUv6sy7Bz6cnUXFdWkbFG4nzJBEP6UNcXpcyGhRVL5hBB8G5J4V5RDcRnYOEFXMEfRT5bC4ZARi4w9ij93pbmtSryb8ZkjdQDGyOIlzr+3Jr5hZwps=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(19092799006)(366016)(261021123027099003)(22082099003)(18002099003)(38070700021)(10067099003)(261026140227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261022075727099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?8XQHkVyW+efpbPkJ+bATDrPqhN7P1X4v/W0F11o5KvsWp7Y3y3rkv93gc8ph?=
- =?us-ascii?Q?v2ntXgGAK6kS2eoXoU5TZDqs/UwhQ7ih8dMuxbk2dT0g8aDWPsGKPq6ungm8?=
- =?us-ascii?Q?/5yyRKmYV3beKgAy3CfV8ASUMhF655d+yHK6MJWIwtVqM8/DA2pvtXe4StND?=
- =?us-ascii?Q?j7murnMzAoUP+ULNIT9/zHkorjMr+wOqpp4dl5T7x6cSPrpwBcEsrsjOmPtI?=
- =?us-ascii?Q?aTljeDKYG8/dsxxesFu6UxgLkaoLtNMepLMH5eJmcWtysgTUpqECwpoie2Jz?=
- =?us-ascii?Q?0ANLMy/4JxkBbB0Z1xT0uX2ihyQdyco0qB24LN76/yAK58qOOaMyZWU26uqt?=
- =?us-ascii?Q?qLUYi1TFxUNM8jbjKg9klKcx22HuTAGW7ovqLEqXXQzH3avdfOfnMXFgDqZH?=
- =?us-ascii?Q?LRkwwtAFmmbXIUr/ElJe+kxKNEnJgq8xv80tey+bIK0bg6+L16fzRVQFoOiT?=
- =?us-ascii?Q?4jyVqLX8TgviL0NgPhipBraT+Lf7wGOK0IgCACRbOJEjML+XwiVSLamC+WS+?=
- =?us-ascii?Q?6mNeyw+ExvgaAxliYxBKefGLVf3cK2OIeuxsSYS6Qict5suRq3rfhwPxzhfR?=
- =?us-ascii?Q?ASvxB17q5Aw/bTqJ32s1Ak05r46VK0T3MbmAl67UaYnyWRJLW+EF4IUWLcji?=
- =?us-ascii?Q?RGrCPNQMfBDZVsfXnZndsurktA1tsn8O/3jBR5IsBAJc5yKp0s6B6eJCuViJ?=
- =?us-ascii?Q?3C+e3BRl7p9r+bdOvV1K8G4nWjnLycSGOD93AX4VmSPi4b/owLFjSZLxjGmo?=
- =?us-ascii?Q?AbG7otpcD/AmKBoApuh2//KkmHWiSc8+3JsFqfm6m6AuBr9Hco35YS6vBJww?=
- =?us-ascii?Q?LKy9naIWuc0lgWMvUndOzp8E6T53Qddy7LThXbm/F/GzeNn9FhkuIRvQE3l2?=
- =?us-ascii?Q?FBZvF/v9PUlE/LlGNsEKrxzaetaHjGK9BVgLbtypaNfz3Kv2a5JfVxe9R1K5?=
- =?us-ascii?Q?xvA+yF0QtDsI/rMWwIppGHn4F2jHsvjBAeJ3GQrmEPA/DzxqbgyyNVuLfalc?=
- =?us-ascii?Q?25ZtKhHbG0v4s2ORBKxYdtY/FtRLfd5KVwSmm5piCINX1L6BwEp7Rf1X/faS?=
- =?us-ascii?Q?XClb6b5mjq12HUZYi5FTUSABzZtDTDGIW0dWvSTJfZp5UKyh2WxEKf00NZVW?=
- =?us-ascii?Q?i979M+2MKWwPHk+0eZ06a+PD3/Iur7v4Ky8Ts7EqbJGSGyJQxLZOTGb5/Nb4?=
- =?us-ascii?Q?4UtFgSNiw3I8UFYXIWt1Idf72m0+0Bjv/V3kG+t5AvrNa8jiRodHGp7BXOmw?=
- =?us-ascii?Q?l9QADlexwwuZKAv3ORgeJ8rYq/Xbqb2iFGDYyLw85d7ooXMXvi7ByJeGUu5q?=
- =?us-ascii?Q?u0BMIrP2UM4yY9jErD2SvwcJ8XSKcmg2SIMpSABcRMqhXaiDKeAsPyQY03dU?=
- =?us-ascii?Q?WT7FUAnEiRgor+L5n7BA0VYmcwNEtW51m5KfQm1muSoUAEBFHBPhJLx7bg6D?=
- =?us-ascii?Q?S8o2arH/2Iti/6DZfNA4g0jFvswYQCcudy7Zl+sjIHMd1OzCYir8Bm4+hh4A?=
- =?us-ascii?Q?5rb/N7nTksby4girVA38SJq9vSyjb45Peofyywm7KxoaDh57fa4beHqbDH+O?=
- =?us-ascii?Q?ge0w3pwc1NCNVV1HvRMpAiLu9npBXYZloLMYjemURZGtOth2xe/2QgbRxOiy?=
- =?us-ascii?Q?ZabxJIvJNga+eiC9B88gswJijGY7gpGffms2Xtt8dS88iCTiN0n58b2/nfxZ?=
- =?us-ascii?Q?sIVmHRKvuPxW0SuXmKh+Nvi5aK839NYoh6X7y8j/++acuqXL?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kXClp9QP
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI0vEt42378589;
+	Fri, 18 Dec 2026 03:47:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=7dPoTo
+	i7wqDqD/cLD6+V9OsYASUpbwH1+CIUPKKfxPM=; b=kXClp9QPE+q9mzWypvRCAS
+	wTeMSiCa47IOBYbM01tqFDlOh0ow3GfgYA/pDkkiAAYom9S5B7d2Vw2nQKkjilPY
+	Hv/1H3hiZvp6yEn5UB34mnjxOk7IIVsEag2FURYZ/z98qwW4ZTddOwN4hzGMjy8X
+	vkHJ048UoJkR5x9qtHhTV77+7Cad7KETgu5RyLUcberq1GSvTEZrXKqEJltf0LAN
+	Sm80BWG1UGtPedDA2PnMngsc+Wv2YFeuShMQPOjlnsqX9DjTD5ZaXc1VvVJ2Mxo8
+	mRXq2yCvsVkgnH/2dgdwMaoRM/OEiCMgdcQWQwiGa5ILRCOplvWKrwn5nWVLqXOg
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemx9me-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 03:47:20 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3hAKU1359772;
+	Fri, 18 Dec 2026 03:47:19 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jmw5x808s-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 03:47:19 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BI3lI9Q63832450
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 18 Dec 2026 03:47:18 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7E74D5805E;
+	Fri, 18 Dec 2026 03:47:18 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5464B5805A;
+	Fri, 18 Dec 2026 03:47:18 +0000 (GMT)
+Received: from [9.61.249.199] (unknown [9.61.249.199])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri, 18 Dec 2026 03:47:18 +0000 (GMT)
+Message-ID: <d5d18c61-c07b-4bf1-8e27-91fa9703c406@linux.ibm.com>
+Date: Thu, 17 Dec 2026 21:47:18 -0600
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -155,51 +86,81 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 532b3d50-0e75-4f71-c7de-08df5cb8b77c
-X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 03:40:53.1798
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: Ge5ONm4nFDaNoPqbPMp/9D9mIM3Ae1wQN4SoMEDdjQnykvAAe7uogr5phb1rBPPUIx1D+MA0G1dH8S5zk8HX1Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI6PPF1E8D3D852
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] vhost: properly report invalid HVA in dirty page logging
+To: Jiaming Fan <fan.jiaming@hotmail.com>
+Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
+        davem@davemloft.net, kvm@vger.kernel.org,
+        virtualization@lists.linux.dev, netdev@vger.kernel.org,
+        michael.christie@oracle.com, mjrosato@linux.ibm.com
+References: <20261216213207.455768-1-kshk@linux.ibm.com>
+ <OS3PR01MB10251785149A4554B5E416186E75D2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+Content-Language: en-US
+From: Konstantin Shkolnyy <kshk@linux.ibm.com>
+In-Reply-To: <OS3PR01MB10251785149A4554B5E416186E75D2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAxMyBTYWx0ZWRfX92F4ZUsv/XOV
+ FY5+41ZJuVoXx2FiqjDgyQdVqBy4dAOlMhz9jocS/xVpBYLnqUiXjNTKnmgdYIkf+FZWc0ELpgs
+ E3DpIKLE9JbyRcdMtvHoZF9hArj3RrE=
+X-Proofpoint-GUID: SD7CqBuSRYvrLRW4eNyxosw-fE7XlOeW
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b24acc9 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=JmNXbkE1y8DAgYOhQWEA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: WPsQ1ATDVdPBd7-XS5P7ukVCno1rkm0w
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAxMyBTYWx0ZWRfXxb/yNbs5QCHg
+ 1k6O+bJwoThagrSAfwkhUpiU8P2+OdGSOiLzBtGiyXaCYTWy1S1w/UTxEPcRQX9fXWccFteCRft
+ WbHMC8I2XVBq51T2FoQHDmYonhJofDtlsoYrjy2S+PHlQNfWuhYJWVHAfffWANjiNienDMbQPCE
+ UkxSwhj1+In6YBkmQA/Vown1KgH96/R2Z6GVHlqTEbIghkLgdZUviSwU93k+2or32AhOTsotcYC
+ 3es+1s0pwOhwuNdQp3BOALxvGuvxBNRZTKCmYVkOYjKXw6gnFwZHWFScjDiJSWOqVBf6GZ9+aAq
+ GGn5Z0PmjSGt85FmREy1wP3lrPIEgdqWmjafJfI0sFDuWulmG3H8gJ+/+3RfMkpIrJEzWYQMr+2
+ 3qLsEbdBBbR787pKqAi7J1/15dxkZtx0UKKdQOw4JvoWWmeQGTgZZcTOB6kpT8SxitWmCmZQTvE
+ 2hKE3YJM5jwOJi6bZcQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_07,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180013
 
-> On Wed, Dec 16, 2026 at 05:01:05AM +0000, sashiko-bot@kernel.org wrote:
-> > [Severity: Medium]
-> > Can acquiring fep->tmreg_lock in fec_pps_interrupt() introduce lock
-> > contention and hardirq latency when hardware timestamping is active
-> > alongside PPS or PEROUT?
-> >
-> > fec_pps_interrupt() now holds fep->tmreg_lock across the cross-clock-
-> domain
-> > FEC_TCSR write/readback polling loop. That same lock is taken on every
-> > received packet in fec_build_skb() -> fec_enet_hwtstamp() whenever RX
-> > hardware timestamping is enabled, and held across udelay(1) in
-> > fec_ptp_read() on FEC_QUIRK_BUG_CAPTURE SoCs.
->=20
-> Thanks for the review.
->=20
-> Some additional contention on tmreg_lock is possible.  The per-packet
-> timestamp conversion uses timecounter_cyc2time() without reading the
-> hardware counter, while the TCSR readback loop already exists in
-> fec_pps_interrupt().
->=20
-> The shared lock is intended to serialize PTP register accesses with
-> clock gating.  I don't have i.MX hardware to quantify the additional
-> contention.
->=20
-> Wei, do you think this warrants a separate channel lock, or is the
-> current locking scheme acceptable?
+On 261217 06:18, Jiaming Fan wrote:
+> I don't understand what this fix does.
+> 
+> is it simply fixing a return value that no one is receiving?
+> 
+> maybe this cannot be a bugfix and carry `Fixes` ?
+> 
+I agree, this patch is no good. After spending more time with 
+log_write_hva() I have more questions than answers.
 
-I think the impact is minor, usually, the perout period is not in the
-microsecond range; furthermore, the loop duration within
-fec_pps_interrupt() spans only a few cycles-on the order of
-nanoseconds.
+The function is passed a HVA range as hva and len and its job is to call 
+log_write() for corresponding GPA ranges.
 
-There is no need to add another lock and complicate the logic further,
-unless we actually run into issues down the line.
+The outer loop, at the end of each iteration, increments hva and 
+decrements len by the same amount.
+Then it does the next iteration on the resulting, now smaller, HVA range 
+- a "tail" of the previous range.
+This continues until len drops to 0.
 
+Inside each iteration, an inner loop walks a list of HVA ranges 
+umem->list and, for each, intersects it with the above (hva, len) range, 
+then translates the intersection to a GPA range and calls log_write() on 
+it. This part I understand.
+
+But I don't understand the purpose of the outer loop - why do we need to 
+iterate on an ever-shrinking HVA range?
+Wouldn't the very first iteration already call log_write() for every 
+existing intersection and completely finish the work already?
+
+Another question - what, if anything, needs to be done if intersections 
+with umem->list don't completely cover the HVA range passed to the 
+function? Right now it returns -EFAULT only when absolutely no 
+intersections exist, otherwise it just silently processes whatever 
+intersections exist.
 
