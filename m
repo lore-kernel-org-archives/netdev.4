@@ -1,47 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584624;
-	b=aEFjbQScVUCmWyfCu+ROFnwA8tI1dfgmfyohdovClInW+fy3CKMp0W+semNkm9qIEsS3
-	 cwu7nLDfp5sPHDIBKhKjDlrXJevq/Hc+mPYHK+mUGJkhG8yJJD0s5EYg6FvtVZzOYUL1S
-	 j7OEI6Q2OvtDXS9nSqwagX4bae4+rVAB8u1EzB08KSH9Z0yXA2O+PveM+z1zHkJu2ku+z
-	 6PU08hK5DMMDXSsp2deZzzDKS6af/dLUKRitg6GJ6h1XZOiNE7dnuJ2TzA8Piecwl8u/K
-	 HGON5dCV7z+aFkKAwOlX9Xe3cwFRlVX1ihfMtbTtZZBS0TOIMpo6fh27QH8HFqLCfhA==
+	t=1797584843;
+	b=rWNdurzG+f+g7auPukG6gcd2C3MGrMX+DkYvsJxa9pGue06Dyguf5Gbl/fYfmc3qri87
+	 Pv0yY9jr7E9bp2RKkH8njG1055NUFxcakx9imArCNz7gNFCyMsZLEKJs+5ziXNcTfZaRI
+	 yVR7sML21VgujMksZOQW7MMLWJO66iYm9jXMtteEKTDXfWwEY06/ZSYHvTvq0Toqlgy0l
+	 hE8KbGwUaYjFb+F8eYvHYlua+3heRRIqS8iOr494jFxM/86ruBIui172AKj6gQ3+iIsPm
+	 aVUavFHUd9Vaw89FKrA+b+qQTum7dtPXNozpASEfcJOE4clmoyLNFGXWhTkTQ9z1KhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584624;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ARCb2h1QBSfDP8EEgHGfsyD9QnT9kkoN5TZEQig3eZA=;
-	b=ldtWXTpd4QtWGCAa/5aAt52gXror8pwWRUjHPUIpqk2lWdtGk6TAAjjW7VXbe4ilJQv6
-	 /jSyAvzVdRzdf+s9/20YoiPkBWP/00Q0KSScpYj1UcnF9Rs0Ia/DRiXfHyn+6O2ORAb2+
-	 vNYvD9JK/LO5xym2yZSszbSpJ/WDBtfLPr0jxOlG5f+1CgS08mn9eWEf6yvYqgSFMKbhS
-	 90lcsyNL0jCAH08fW6npWfnoRvHHgIQTLwlMoDXV/kqaIdr+kR9jcwV0/BWUZ1WsJHYsg
-	 k+m6jZ1XyU15QKbm+o8qTHamkWsRpUWos2KXKNUT0wZZqr/9Z5YA8smwzAysfX6c78A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584843;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=3aBTved8mxlLRfJcus4/q0/6giqpg8nc1zBAqHlo87I=;
+	b=ZboZ3Ic58TwaZXqvPfdQ/zx04XAF5z/aA5fGX6RNJCTjNXoUsD3TW4VqAqj8AK0es6I3
+	 m+a0F5k0r+d527YCytCmski5kq1ZwUUxZ0hTp4eWY8lkILmYHApzVfgJ/GVsUkEk2Yzs8
+	 PxZlgesB5tZln3k5ssmxsATBOmtx6KEda+Zk+PUeZ58WQU62W+cA+WeWxF8+XJ2xwZTTR
+	 HEAvCB9To7fU2+9lRWkMQrqI+AH9mNaYGxKGTyca8l0ZqMZMscrON4MgqujNP+33dgVz2
+	 vUfat4vXmS8dPKNJVCHFRWsHQD/wXWdU3fxc/xXsKZhR3HltIYGjQ3leZ4P3XNay0lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZvCq8KY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 800CF606A32D;
-	Fri, 18 Dec 2026 09:03:44 +0000 (UTC)
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=IfW7bPEj;
+	arc=none smtp.remote-ip=206.189.79.184
+Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 383F8606A32D;
+	Fri, 18 Dec 2026 09:07:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 383F8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZvCq8KY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B08D1F000D9;
-	Fri, 18 Dec 2026 09:03:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797584624;
-	bh=ARCb2h1QBSfDP8EEgHGfsyD9QnT9kkoN5TZEQig3eZA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=PZvCq8KY/nSeNc4yu9iZTL0EcXDVBcZvMGziewMpHkg/ZFq+lhAj+UVUOiOMzQrBz
-	 ZtGhxG0QLGp8YtGZpg76PmzH5c1fqoooCnlG2jGrkaxNRG3YQ5UcdaoeWwBT+BZgy6
-	 SxaZyoLHA35s/u1ZZX9x2X4rXmLr7DMmNOa+Stf3BU7lu5qwpe4jWQSCno/C46aBV+
-	 cyv8xCiqO4QgrafOL1pY/70AyCd0mfyURg+414IACoVkBCctLY1tWw7vrn0zpOZBl1
-	 7ipdRX+rANCcZuNCeOUoLpZ1KSG0Dq9/BZaEQACVjgR+s5Q1qiuMHou9ZlKHISlUOO
-	 /qGEAbFnlaQ5Q==
-Message-ID: <3005c1c3-b7f4-4ff8-a065-f7ed8a314ef1@kernel.org>
-Date: Fri, 18 Dec 2026 10:03:37 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=IfW7bPEj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=3aBTved8mxlLRfJcus4/q0/6giqpg8nc1z
+	BAqHlo87I=; b=IfW7bPEjhAx43cfXGPPj6g2xVyx9X/isalDIm3TUboe9jhbrTA
+	BZ1zH7uacDRWNqrH28/87MKjhVI2s+a7gzqNiVVJT2TXN916oqA2uJIxSWjsuKOX
+	nd+DpLhmgQW0LQrbfr69wsVZ1mRAotj2GAoV7e9M0L4wzlGRKj7pQLMiY=
+Received: from jbt.. (unknown [59.66.217.140])
+	by web2 (Coremail) with SMTP id yQQGZQA3Zmqe9yRrx5e+AQ--.59122S2;
+	Fri, 18 Dec 2026 17:06:53 +0800 (CST)
+From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	Andreas Larsson <andreas@gaisler.com>,
+	sparclinux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+Subject: Re: [PATCH net-next v2] net: sunqe: fix TX_BUFFS_AVAIL() wraparound causing DMA buffer overwrite
+Date: Fri, 18 Dec 2026 17:06:33 +0800
+Message-ID: <20261218090633.205751-1-jbt24@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261215003634.725555-1-jbt24@mails.tsinghua.edu.cn>
+References: <20261215003634.725555-1-jbt24@mails.tsinghua.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,143 +67,41 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net] mptcp: fix 32-bit jiffies wraparound in
- mptcp_reset_tout_timer()
-Content-Language: fr
-To: Ian Rogers <irogers@google.com>
-Cc: Mat Martineau <martineau@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Geliang Tang <geliang@kernel.org>, Simon Horman <horms@kernel.org>,
- Nathan Chancellor <nathan@kernel.org>, llvm@lists.linux.dev,
- netdev@vger.kernel.org, mptcp@lists.linux.dev, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261214181332.532193-1-irogers@google.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261214181332.532193-1-irogers@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yQQGZQA3Zmqe9yRrx5e+AQ--.59122S2
+X-Coremail-Antispam: 1UD129KBjvdXoWrtryrZF1fCr47GryfGr43trb_yoW3WrcE9r
+	Z3tr42k3ZrXw4rKw1Ikan3Zw4qq3yDAr95Gw4rtF1fKFy8Jr93Grn3uwnIyFWS93y8ua1D
+	Jw13Zrs8ZryqvjkaLaAFLSUrUUUUbb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbDxFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k26cxKx2IYs7xG
+	6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8w
+	A2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j
+	6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oV
+	Cq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr0_Gr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IE
+	rcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14
+	v_GFWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AK
+	xVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrx
+	kI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v2
+	6r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8Jw
+	CI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUYPEfUUUU
+	U
+X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAgEFDGskY1L63AAAsS
 
-Hi Ian,
+Sorry for the noise, please ignore and drop this patch.
 
-On 14/12/2026 19:13, Ian Rogers wrote:
-> In mptcp_reset_tout_timer(), `icsk_mtup.probe_timestamp` stores a 32-bit
-> `tcp_jiffies32` timestamp (often in the past, e.g. set via
-> `tcp_jiffies32 - (mptcp_close_timeout(sk) + 1)`). Commit b169e76ebad2
-> ("mptcp: fix possible integer overflow in mptcp_reset_tout_timer") added
-> an `(unsigned long)` cast to fix the non-wrapping case on 64-bit kernels:
-> 
->   close_timeout = (unsigned long)inet_csk(sk)->icsk_mtup.probe_timestamp -
->                   tcp_jiffies32;
->   close_timeout += jiffies + mptcp_close_timeout(sk);
-> 
-> However, promoting `probe_timestamp` to `unsigned long` before
-> subtracting `tcp_jiffies32` still breaks whenever `probe_timestamp` and
-> `tcp_jiffies32` straddle a 32-bit jiffies wraparound (which first
-> happens 5 minutes after boot due to `INITIAL_JIFFIES`, and every ~49.7
-> days thereafter at HZ=1000). When `probe_timestamp` is just below 2^32
-> and `tcp_jiffies32` has wrapped past 0,
-> `(unsigned long)probe_timestamp - tcp_jiffies32` evaluates to a positive
-> value near 2^32 instead of a small negative delta, arming
-> `mptcp_tout_timer` ~49.7 days in the future.
-> 
-> Read `jiffies` once into `now` inside the `probe_ts` branch, compute the
-> signed 32-bit difference `(s32)(probe_ts - (u32)now)`, and sign-extend
-> it to `long` before adding to `now + mptcp_close_timeout(sk)`. This also
-> avoids two separate volatile reads of `jiffies` and skips reading
-> `jiffies` and calling mptcp_close_timeout() when `probe_timestamp` is 0.
+As the netdev Sashiko review on v1 [1] pointed out, qe_set_multicast()
+also wakes the TX queue unconditionally without checking
+TX_BUFFS_AVAIL(), so live tx_buf[] slots can still be overwritten even
+with the macro fix alone. More importantly, echoing Andrew's point on
+v1 [2], there are no real-world reports for this legacy 1990s SPARC
+driver, and I should not be churning such an old driver without real
+hardware for runtime testing or an actual user hitting the issue.
 
-Thank you for fixing this! It looks good to me, just a small note.
+I am withdrawing this patch.
 
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+[1] https://lore.kernel.org/r/179744013201.3136.5890978672062863039@kernel.org
+[2] https://lore.kernel.org/r/1aac3007-b399-410e-b9be-5c95685dc31a@lunn.ch
 
-(...)
-
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index cef861ea026e..12ef18ac4734 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-> @@ -3123,19 +3123,23 @@ clear_scheduled:
->  void mptcp_reset_tout_timer(struct mptcp_sock *msk, unsigned long fail_tout)
->  {
->  	struct sock *sk = (struct sock *)msk;
-> -	unsigned long timeout, close_timeout;
-> +	u32 probe_ts = READ_ONCE(inet_csk(sk)->icsk_mtup.probe_timestamp);
-> +	unsigned long timeout;
-
-Sorry for this picky note, but in net, variables are declared by
-following the reversed Xmas tree order:
-
-  https://docs.kernel.org/process/maintainer-netdev.html
-
-So it should be:
-
-  struct sock *sk = (struct sock *)msk;
-  unsigned long timeout;
-  u32 probe_ts;
-
-  probe_ts = READ_ONCE(inet_csk(sk)->icsk_mtup.probe_timestamp);
-
-  if (!fail_tout && !probe_ts)
-          return;
-
-TBH, I would be fine to let this pass, but on the other hand, I guess we
-will get annoying patches trying to fix this later...
-
-Do you mind fixing this in a v2, please?
-
-If you send a v2, Clashiko has a small note about the commit message not
-mentioning why probe_timestamp is now read with READ_ONCE():
-
-https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214181332.532193-1-irogers%40google.com
-
-Cheers,
-Matt
--- 
-Sponsored by the NGI0 Core fund.
+pw-bot: rejected
 
