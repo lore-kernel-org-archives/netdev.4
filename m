@@ -1,79 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590559;
-	b=HcajnOvSJ+ZYu8MELUeKh2Bc2qf8V0dZb1omynuLtNgMWgT6WAjHcukcrI6SO8/05NqH
-	 7gpMNuKdAwimQhR3kFEhw7h9iIJ3Yyp5K6GN2hrfNP95QgjYTUZFR8PNIQzwtJf3n3WXz
-	 dMKNuoOo2I7qWVk7CIBEYPNp0lSLj3No71/04ZiROT5iL2vnUASXjWXbFE56u4BOx2/l/
-	 1WaukSHNbyH9ET/NAUXhQ+nrLF6IkDioia11p2NqNoMPbAsAfperp9gE4972Wp9Raiypm
-	 Msvp/hVXngHyfdhd3WBbywKZsjI/7013DO+u33IxX6/CEIZviRNN47jb51EjRk+kn6Q==
+	t=1797590592;
+	b=uSu/CjYmw7FZYfc5c27UqBk/KHsk+DkLCRK81XGyPVroW76TrdbQhCKm7z/Emlz5x5X3
+	 hnFytU+DX8V64LIALMMn01/MetO6gqHdZlFu6CWKP8D2dADgYYOwEV+Q+CDXNQMJGyAxx
+	 j0kZeeDgSbYFSAXXJ5xN0PTCfyBCATRh75ma43VqUUb4ZhHGQzVLjTKs/hs9v06g52WK5
+	 c6Md1wVrLNmfg/PXIU1I5oUjMeVV/1+wb1nYU6eo2hypNW6zdeytZjXd0QAsE/cgqdvGN
+	 Cgar7Q2YKYJvTrw9lumPLpOSnWuESh8PMKQv3ElsQr04gGTJ0FDaxV20oZre0aCMARQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590559;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=18c3qhDc5J7t3mQz8gXUK/837LBGUxKaDxO6gYJCbYg=;
-	b=naVMMM5pyp9ItrwEV0uKSNVki/UnnRPwkLiS/nviFtQWUTeHO7IXL8NVgzBgDGt8ihQ5
-	 dJjBakNqyQBSJTJ99qcn/ktu4DjMU69Tz2kqAenR6ffyCmAxGmYfLD/AQ0HQDBmjPiFEA
-	 9hJ7YDkUNCuGaqP5ESfiiFJ2x7RKYm2Nqr9I4QgE8v8vWonHJwrLvN4gD4+joj9bAqPK2
-	 uMbdBXOcwmkHAnfk4WSJi0OBi65IyC7/wWls3s8yrbrqzl8GNpt7XDZA/DHOcke28E6Ly
-	 9+le9NOSidtT8VawC+u3cMcAZYKWnbLLQ2lizNCmhOSF8uF77pru94KAYvqa3vWGNjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797590592;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=96M6dlPrTGpm5Y3MDzpwYqxwWJfJHghTZPauXjmXcUc=;
+	b=ia/AntaPzxvlq9+v7av5qLMxqaJrUNNtfhMUQaD3RgjjLNJ+Z6TNdNwMLydRPYp9hKIG
+	 SpuI8udnWBbsZMe7/+cSXHdZVvzTT2aUPTIM8+KwIuwjH8NLmBMCG6bLjSNK4IuDn091S
+	 qdjVvTiMmMUpL3guzxKic/CHu+79vpOu5EWXhp6GnIIhEA+1+iDzlrDYCRWHZC6gQfhEF
+	 QJmWlC22YfXQvjONxYuUrLB++eZYmn5xlfo13sjNCNTdrYnD5Z7BfmLUIO/Mm4Iyjhwxj
+	 9n/RS85LrMdMRIrhbSJI6ITmo5XiHwlqsAIa+fzEBGoC7Z2dK6pplfq++sl7snVa6Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CDveEXtt;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="G/6fHkBK";
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC3C606A32E
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:42:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BC3C606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6738E606A32D;
+	Fri, 18 Dec 2026 10:43:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6738E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CDveEXtt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797590557;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=18c3qhDc5J7t3mQz8gXUK/837LBGUxKaDxO6gYJCbYg=;
-	b=CDveEXttpDYAh5RekDimO6blTefT3Kkg6nu3UXMnyObkoUf4J9CYaJulJkoty0gHicD9rP
-	baMlsd1vaGlapEQvGT8ziznRH5VAQPOXALTpJV3x56+0BRA1hSS9ZS4+NNcQQTf/nOVcEp
-	BptliG0KAppQoTv925K57rlLYLgVUmc=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-602-d5svH7mTOHuANnbhbxvtZA-1; Fri,
- 18 Dec 2026 10:42:35 +0000
-X-MC-Unique: d5svH7mTOHuANnbhbxvtZA-1
-X-Mimecast-MFC-AGG-ID: d5svH7mTOHuANnbhbxvtZA_1797590553
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 3FBD81800542;
-	Fri, 18 Dec 2026 10:42:33 +0000 (UTC)
-Received: from sstamou-thinkpadp1gen8.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id DDB7E180034D;
-	Fri, 18 Dec 2026 10:42:29 +0000 (UTC)
-From: Stella Stamou <sstamou@redhat.com>
-To: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	shuah@kernel.org,
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=G/6fHkBK
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=96M6dlPrTGpm5Y3MDzpwYqxwWJfJHghTZPauXjmXcUc=; b=G/6fHkBKjLY/ZVmqyyyjKinz2L
+	7oWkLf+VaPRJVJ8/dYucAEvx/pVambSuV0xbAlgiHS4zFVL6Pv5C0trwP5i1AxLXisdsQs45DztbW
+	ob+Zf5swP6vy4AvdW8qhYGTXdtpPOSDpuPVuofQ5lOKQDmbF8kygLuj8U+gGdDiB29Yc=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xeVQQ-005sHc-Va; Fri, 18 Dec 2026 11:42:58 +0100
+Date: Fri, 18 Dec 2026 11:42:58 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: mail@thms.de
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Hayes Wang <hayeswang@realtek.com>,
+	Chih Kai Hsu <hsu.chih.kai@realtek.com>,
+	Birger Koblitz <mail@birger-koblitz.de>, linux-usb@vger.kernel.org,
 	netdev@vger.kernel.org
-Cc: linux-kselftest@vger.kernel.org,
-	hangbin.liu@linux.dev,
-	liuhangbin@kylinos.cn,
-	sstamou@redhat.com
-Subject: [PATCH net-next v5] selftests: net: nat6to4.sh: clean up network namespace on exit
-Date: Fri, 18 Dec 2026 11:41:56 +0100
-Message-ID: <20261218104154.38557-3-sstamou@redhat.com>
+Subject: Re: [PATCH net-next] r8152: Add MAC passthrough support for RTL8156
+ behind Lenovo hubs
+Message-ID: <0997d455-d138-4ead-b221-2799f6bb7bf7@lunn.ch>
+References: <20261217-r8152-rtl8156-macpassthru-v1-1-91a888678c7e@thms.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,55 +68,23 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217-r8152-rtl8156-macpassthru-v1-1-91a888678c7e@thms.de>
 
-tools/testing/selftests/net/nat6to4.sh does not clean up the
-created namespace on exit. This was verified by executing:
+> Add product ID 0x8156 to rtl8152_supports_lenovo_macpassthru() to
+> extend the existing Lenovo MAC passthrough check to RTL8156 devices.
+> As with 0x8153, this also affects standalone RTL8156 USB adapters
+> plugged into a Lenovo hub: they then use the laptop's MAC address
+> instead of their own.
 
-ip netns list
-./nat6to4.sh
-ip netns list
+Which is a problem. MAC passthrough nearly always causes
+regressions. All it needs is for somebody to report that their network
+has stopped working because of this, and the patch will get reverted
+because it broken somebodies system.
 
-Fix this by enabling set -e and an EXIT trap right after creating
-the namespace, so the test's exit status is not overwritten.
+The only true way you can avoid regressions is have mac pasthrought
+enabled when support for the device is first added. If it never worked
+before, you cannot break anybodies systems.
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Signed-off-by: Stella Stamou <sstamou@redhat.com>
----
-v5: Remove unnecessary `|| exit 1` from `netns add`.
-v4: Add set -e and exit if netns add fails
-v3: Set the trap after "ip netns add" succeeds, so a failed
-namespace creation doesn't try to delete a namespace that was
-never created.
-v2: Clean up the network namespace inside an EXIT trap instead of
-directly after the main test body.
-
- tools/testing/selftests/net/nat6to4.sh | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/tools/testing/selftests/net/nat6to4.sh b/tools/testing/selftests/net/nat6to4.sh
-index 0ee859b622a4..dd3849e550eb 100755
---- a/tools/testing/selftests/net/nat6to4.sh
-+++ b/tools/testing/selftests/net/nat6to4.sh
-@@ -1,9 +1,17 @@
- #!/bin/bash
- # SPDX-License-Identifier: GPL-2.0
- 
-+set -e
-+
-+cleanup() {
-+   ip netns delete "${NS}"
-+}
-+
- NS="ns-peer-$(mktemp -u XXXXXX)"
- 
- ip netns add "${NS}"
-+trap cleanup EXIT
-+
- ip -netns "${NS}" link set lo up
- ip -netns "${NS}" route add default via 127.0.0.2 dev lo
- 
--- 
-2.56.1
-
+	Andrew
