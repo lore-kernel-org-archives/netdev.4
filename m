@@ -1,133 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797629841;
-	b=r3dnc6P2NV2khYS9UW3DzJ31lVyuoEE1NNYP/hyln5MVO277GmZAxC+X9HNwltiw9U+R
-	 ZB4+716dZGqf0t+9kUpMD+/ewUQpl6b8opmgqgvLnAX6B+nRzzXCxi6yv9ciYbv9FvJTz
-	 CIe3A17TILsj4nCzYV9elDgVb8f2H21jt8X7lyWRdelk05S1KZRf/EO3tR0Q8DZkJ+2BW
-	 vttKGcrLruH3Upk7RUHc86grjFDBANblkfjidxQ7vV7ZSEtpuLJ1vpMVE8zRrfInqKnhy
-	 1LL1Ty4gy7jcnv2JjTqVYia1mjHtlQmmi1+Y0wmp01Xo7JXAymSs6HvTwMbXYvGSjng==
+	t=1797630008;
+	b=UMTQL0lu/JF07kGxZUq8WtiJBivvDVV6jsbjGa0axcCjO2kDQEzWuJqAHTviiwRMx9jh
+	 qa6g3ekf1SHYXYjZwoEAj5hbEAADPMuwlE+ZC6J2GLrTumuBj7fjkZUdbA0jAM91fpDnW
+	 nFSn1jMzbUooKDLOaAS/bLZOP7BwD4DIBgvQftJic+CmkfvTJpbUkeLltKvJwNhJZMqA4
+	 qKoGFIelmXcEqvsodjI61PaUtdrTJeGFMD3a537ToCioPvFmW0pZvwH6j+K133ncfvQBJ
+	 j1fjt67tT+O/hcY3AFRigXTF+8noL81tlAv7Y4lefOSXlZ25FGTuHqWrqg+vimpk/SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797629841;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=h2rfpdmQZLL07Pp6a2zE5yT63U6Np5RI6PMwQRK6ILg=;
-	b=LW+IbHmKN6rA0MHuizpxwFrgrHY5UkMl59oo4CLTDWIbcLiNHBxbRRCUp6DGGVULLQCk
-	 7Aaqln+woeEHczK5UAOlzKyRSOAq7ebQvkLiBAtYn+n+xlCL0bKXwySj2X66QF7uBK6Zr
-	 i9wU5NNzP18KVZ4qBEJaev5WKxZK2sQhv4EAVDccQUOS/+ONKD+2tilHAK16i/bBm+m1E
-	 NtSJBTnzczH0+PhPW9B6Hg5k8XqNCKiJ56dRcw9p0XripEHmgKLpFocge4/Ep9FXhNSTQ
-	 nD8/YwPismGsBCNptH4Z091Z/LGZh4Md+W+m/bJMQOv3iy9TNxWlP+0T1/lNBL+xdYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797630008;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=muThJ7AP1tLpDD2fukR5gnhfj61vy+J0Kx/EenDXkc0=;
+	b=XATmsnW6sxSyLFpNRkNtP6/mPqtRnAr0iZLUjdS/3Xul98sA84Odkawcs1idHamzrDbG
+	 z/Del+OOnis+Xm3jDJqaIRJWnqIUPLMIhJe5YTxqI9CT0Ve8e729mSbtrjKSfUmTnQyXd
+	 /K3nQ3+SmEpFA5TyVZtWcKNEj8p2bquO9cycGcEd1sWre9gv791kJZv3X+nVN5V3iuhu8
+	 E4vylT+W3jh1DkPrMoj/roz2n7bjlPiPuHcUozkKO297FQkWv8bTsZGpo1VH3DDZG++NU
+	 zv7EeizbLsmWmBn5ZsfIp9Irug4p70eV6vjlfLf6a5Dvrhr+QOQb12dUTWf1FoDDS+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=Btb7bYEB;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SzX8p4gv;
-	arc=none smtp.remote-ip=103.168.172.141
-Received: from flow-a6-smtp.messagingengine.com (flow-a6-smtp.messagingengine.com [103.168.172.141])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8UBRNUP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67199606A32D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 21:37:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67199606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AE24606A333
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 21:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=Btb7bYEB;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SzX8p4gv
-Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
-	by mailflow.phl.internal (Postfix) with ESMTP id BACB21380630
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 16:37:20 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-07.internal (MEProxy); Fri, 18 Dec 2026 16:37:20 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797629839; x=1797633439; bh=h2rfpdmQZL
-	L07Pp6a2zE5yT63U6Np5RI6PMwQRK6ILg=; b=Btb7bYEBbrjV5i3BhtcQLm4Abe
-	lZVWU2q0by1qC9Vx/Q9UERrePoaZ8/qERg+noe1+O74BsOzx/HNX5q/mCxAcYgqU
-	+GOqd+hCslNawyRBo+wbJYITRpdM76A3sZRo4BjT6xvZWhbdw3JAwKpIN98PEhbq
-	SLoAZrfN7AvmTm6+njYs8l2+c6L8VUhFKvvACb89WDm2z2qHQmZ2eCvqUNquaF+X
-	qx8TdOpZ3LtpKBfGPZC5e5ET8yFc609vHk3B/zgF2+Iu/ClQ6CjYRtvvBm4CEkFo
-	e/SU2eXi0LSTHgMeUsx41aWQxW/CF15R7IYBjv84duVQGcKc+Tf3eN5rcz9A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797629839; x=1797633439; bh=h2rfpdmQZLL07Pp6a2zE5yT63U6Np5RI6PM
-	wQRK6ILg=; b=SzX8p4gv+OH1Y92+as5ArcT5eCytU3GCpRRj4ACjErdcOkIkO6B
-	EYDJYvJT2U6dbI7gztp/Wwm7abe0ZPrkFKWaW1n1qwUY71dJbIf5ps6g46YLI5YF
-	px0hxVQsv2Pr/6owj8H6img0m8GbKEl2Xi+JhppVHZs5B+v9aKCfbEsUjOEMHxh5
-	wR6c/E/4h0rxNM2RLO6367sifpPfqtNaAfHAC09j9ANQXvHG+4ZO0rZ9PokXTlbq
-	Cz+q1SdpbUlExj17f96FB6CItaeJyqRi6f2r+nhANAzW6RVMUQ+QRuzjC6rNGuT5
-	HSszY9AVMo3Goo1zDkL/4YhLFGkeqUahIfQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797629839; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:keCsb8rkPVH2bNL58fUVjd5w1au4C2Gv90zEW4EkYTs/hg3
-	cJPc8DRJmb1FS9fs7JdHC6J1YLI9aDUPpyk/AnGcB5HyRQhoIrKyVQC4e8+AtK0H
-	6azay62ZjCeyfziDbfh9Wk5Dlg4gNtorwtf0eGEwfgMbr7jaqd8kqQTBiFXJWzw1
-	3Ph0nQiti0O5QMEFznVbS8/mRcTaUEfXe2jQccjWr5Q+zb4A59mp7kedkWjciLO+
-	Szr++hXQYXBhp56vKjDew7AY4T5YQ+/v8wPMoK6QwNwrhym13BWS87oCss8242Tj
-	nEBn7yVdataWZby2sWkICt3nbZ5FE0zQ5S4Ttiw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:xXPcRKiLUfVQwY4pHWwSQJsF3LwUr9SMAZjSIvZ4K/Q=:8szDlNBQ9UpfwBF2Nbqpx6NkmmJ41a4KUh1gEzcIQpo=;
-X-ME-Sender: <xms:jacla4oGNvtF7r8pk4S6IaP0i34EAgRqZljNr3mfl1-cY4ysW64XrQ>
-    <xme:jaclawgtB5b8QVKZmhqsyYBLvL5N1rIrHccT_PBuzzHkRNBCFskWWAjbqnGeYPnH8
-    _aK_snQ5GTDF8NQRh-RHShKKMcTMEIIxRHupXI__M1sYMWJVxgRUwv7>
-X-ME-Received: <xmr:jaclax2Zo9FtI8FNeMMBt5Ty8EyF2VbGrSsTHApmvr19mh93llrw0JQCHYvG5rlX6PXodRuU>
-X-ME-Proxy-Cause: dmFkZTEcJ8y9bOm1Vw5dz5wpuABwgKUcP2EV0T6jB204bOXzZDR+yiKrJfLLz7Ug/TsIW9
-    lnyvCUOEEusWBqFGShvsG42EN1m5UIRMtoXQTVBBHG4hefoP3tdawgeladGue/PHfqVR2m
-    0nN64x1Z1W1KSH9X0902kKFpS4ldYMlKdNCi+uPRloKloeRWgXzzs5tHYAocaD7Ch3BQYs
-    UX8gIniJZ0kxXH/Qtqde9bc462Im7XElU5ZYIelEVnK/20sYi8OIllU/Qj8RKKRNUvZuDN
-    pa+trPYWn/KYG6HWKaYQ31gpW3LpQ4po6a5MRgG26IZRgzZOgyOGbIKDGwYiGVKyeqPPSH
-    PoFtVTErr1M0VWhZUwEm0MVaS8MAOKgvYueCrOOaVPLZUzxGakZOzaMJHqsOpz+duNfGLh
-    3VnF1464fgJ4StVoKbTLP0mfFwCU+UlnyUOX60avEBUY0CN8HLpAtDeKx/0iNSxKe0PqfV
-    oDhx9NTT3vAScfoGxYeBcLnyYNC4i/i6lz2YL0CDYVIUQguAgeB43YSSSQIB2dLJWGZZHL
-    xgcRNrxK9B5oSVUXYTqhIUX3+XjitqCvgUHLrlT1VV38PbtDxtrSYB49KLFS8iSBqjK0w3
-    9Wg8UUbtbxE7+rt1JpHLZEqJKDQQS/JhXd90gVJNU5qPipPZD7Ae/qZop4Cg
-X-ME-Proxy: <xmx:jacla-aHXR7q_XlfFF4PJztSANlJyPVgPGKpnvUytm6P3QCB5PbQqg>
-    <xmx:jqcla372f6O7INI23S9ni5cO97v9X28QW1HKSF97FqGF_hGKv2MtFQ>
-    <xmx:jqcla8LIFXQavLUnPztYuLwl8BSeiIa42zrAotRtwkfGDXb_olWE1A>
-    <xmx:jqcla6pb3YwHNlWZFNyoLKKGWGv0XM3Pf20pOrx4bQUNStUxAXZVCA>
-    <xmx:j6cla-zcbC5OMMQ6I2hpeZTLpDH5t2xzReOgLR6J7_ONrdqFNxXYuQp1>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 18 Dec 2026 16:37:16 -0500 (EST)
-Date: Fri, 18 Dec 2026 16:37:15 -0500
-From: Josef Bacik <josef@bacik.io>
-To: Andy Lutomirski <luto@kernel.org>
-Cc: Christian Brauner <brauner@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>, 
-	Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
-	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
-	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, 
-	Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Simon Horman <horms@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, linux-security-module@vger.kernel.org, 
-	keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC v3 02/15] fs: add F_OFD_ADD_SEALS and F_OFD_GET_SEALS
-Message-ID: <1797610187.fa46ae7cf9fdc326@bacik.io>
-References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
- <20261218-b4-ofd-seals-v3-2-93593b025d9b@bacik.io>
- <CALCETrWv6Pt4EODJnO8PRSwidDxEMKshE03svYTd0J-_CftRrA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8UBRNUP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B79C71F000DA;
+	Fri, 18 Dec 2026 21:40:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797630007;
+	bh=muThJ7AP1tLpDD2fukR5gnhfj61vy+J0Kx/EenDXkc0=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=g8UBRNUP0ibjjVRLd8ph3VdU31QDIykOxvTwRSMuBukFCGhYV8+ASckiaEmK92Wo3
+	 RWl/ZZmFoz8sb39uuASf+QdMkoJLFi4GkF4XCZRlwm3j3Y4mGjkNWvlmGl/5rRMDXv
+	 4dV8AbK7KBrCdLfrGg7XFEtSuok+LRBTambw6j9twpJZtU3VHzZnaylRGcxJu2tpCN
+	 81H0z82DHPE7tuYfeFyXCX2INfsf8QqdwTMirDb1JvEbyADZGIlKmVICepYKKxik4G
+	 d7HEtDWgulsbIAOXnnJndnSYR5Bw8Vb5+QgxmO6xBsExLi0uJdYjvnOdxAUoJb8pUS
+	 uQZH4rBHsBXKQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACBEB392ED58;
+	Fri, 18 Dec 2026 21:40:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -137,26 +53,46 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CALCETrWv6Pt4EODJnO8PRSwidDxEMKshE03svYTd0J-_CftRrA@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next 0/2] sfc: drop siena support and remove falcon
+ driver
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179763000650.1970512.9911744601892131464.git-patchwork-notify@kernel.org>
+Date: Fri, 18 Dec 2026 21:40:06 +0000
+References: <20261209-drop-falcon-siena-v1-0-a3b0aeaa04e0@amd.com>
+In-Reply-To: <20261209-drop-falcon-siena-v1-0-a3b0aeaa04e0@amd.com>
+To: Andy Moreton <andy.moreton@amd.com>
+Cc: alex.austin@amd.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-net-drivers@amd.com
 
-On Fri, Dec 18, 2026 at 08:02:31AM -0800, Andy Lutomirski wrote:
-> > So fcntl() is only for those: sockets, character devices, and anonymous
-> > files like an eventfd, which you can't open at all.  For all others it
-> > fails with EOPNOTSUPP.
->
-> Why are chardevs on this list?
+Hello:
 
-Because of /dev/net/tun.  You have to do TUNSETIFF before you can seal
-it, and if you open it again you get a different device.
+This series was applied to netdev/net-next.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-> 1. Instead of the capability / cred check, require that there be only
-> one reference to the file.
+On Wed, 9 Dec 2026 11:05:04 +0000 you wrote:
+> Vendor support for SFN4000 series adapters ended in 2014, and for
+> SFN5000/SFN6000 series adapters in 2021.
+> 
+> We do not have these boards in our lab, and do not build or test
+> these drivers. Drop support for them.
+> 
+> The second patch removes the sfc/falcon driver. It appears that
+> there are few or no users.
+> 
+> [...]
 
-I didn't want that because it fails randomly, if somebody looks at
-/proc/<pid>/fd or another thread forks.  However my bots told me that
-memfd has the same issue and has this janky 150ms retry loop, so fuck
-it, I'll do that too. Thanks,
+Here is the summary with links:
+  - [net-next,1/2] MAINTAINERS: drop support for sfc/falcon and sfc/siena
+    https://git.kernel.org/netdev/net-next/c/cca6a501dbbe
+  - [net-next,2/2] sfc: delete sfc/falcon driver
+    https://git.kernel.org/netdev/net-next/c/2a4321497305
 
-Josef
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
