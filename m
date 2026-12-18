@@ -1,49 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.38.221.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797562205;
-	b=5k2ZhOmXsixoUMG6WFIrIpVy45dv/G4J7i6uFim2q7wGAd8z/55qwtjg9Otthpp4y+vE
-	 6wyLSLKXQiqJ0bthRn/lvR/7P2kqOpiKQ6s8iQnDybTR8Itttfj1OvjkH4DzLK/3kHzF1
-	 0QYgMjJyB1pkH5tIEcXbF/a/oZwmlWNtJjjhKJSNnm/HcmF6c14Py8sVHrI6yEat/SUMd
-	 wpX2UQ2w83rOn/0w2NWHVgCm0rY6Hd1+S8hRWn+j1vhBUDUKPyzok+oRKXPktP9UNnIz/
-	 dKGSjbdEzy9AWTeuF1VWiL5zX7cqkiXHRijN6LbeODWfm40Fu/2D27YWvbDB4QytNxA==
+	t=1797562360;
+	b=nT9N+OtCC3Ugy4Yk/Le1yAyPgdCFT3icSdkscVzxmB/JCSR+aVAazn+HDA74yASknriP
+	 FZzJ3Od/0GJ26Np/CVDvGJJK+B8no/Loq+ApnZuj53KFCCgFLFg2u5Zk4xN0Z8AXjYMqH
+	 WS+qEgfOYH2QSOEEgvsQWItGyo5IgUdr0xVZoQ9IACZ1qzbZduo+XMhwmLAKQGcbnVeOY
+	 7tQXIKUwtIyHw2EH0+OcF8ROgfHqqmg6M1JBGl6bSIniFjfnoMO3Cg+D9Fz/R5kSXxZR8
+	 cf5NUn4NjJrhm4SA7VjaMfWj4Ll61295RuUoSVh4DoHmfayTAG6Ouaq19Qe3HUK3YZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797562205;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=GfvZQt29JRGI8/NhuTA+DxyADUNbDMB1RzIJY8oH3Yo=;
-	b=L2pm8nUh75ivJ2Kuk1nGSdMv0d/+WH+LVverDvFPl93c4gXV1Z4/c9v2MCaADqteISC3
-	 YVAkFwSZeiGToVmnGAI4+joDz035VR/s9ICxtMEAXftAh+5WYUOAOxIZD08g7Mrq0/hzU
-	 0kuAL0/Ahd2f3S2uP9Anc+GsLrSwE/8GRf/mUSqB5o7EN1NMIqljw2JWZbJsh1x4k8DxH
-	 nW50PnV/scPT9cjLb0tJFMpEZD52V4143zKAg+RC3mgAEdN3RjIMZ6OUo4PK2TxkxMXhl
-	 tJ3s4gcp+XR7t6L/ajx3921Fglmf/OeHwWq1JDssIAbbyetpDknqqhYY8Urfs/JWyWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797562360;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OJchDeTjKsy1KF9+3pOeplIYVZaoJn+HKAoQwYzGieI=;
+	b=cR2wn3U9eVAwTOCQIa317RfNh3JM5UkU2RdyEEAVz89QDSFbn0I1xD9TrksE3i0pSyrM
+	 2awlnHquuDG06ZIcnGxMiYnLxFzCLXfe20huScqSjQGnAoiEajJEwnpPJ4HBtn39Jathz
+	 iGRvz6LFQmv0j3G7YEVXOe9tdfWBdQIjfe3zVst3F7r10WBLo58ghmCR8kc23pvHgrXbB
+	 xPFHvKqcmcvoG+bjbIBDFMLQeHLyhHuHGrpGBpeyCvbVF5n1MZJM4iiXNDF7NMYxRPwSs
+	 c0i/RPl+KO1VJkauZtwWrH7RGTp11VpCIN6yh2CSuxjwQmbtrpQg8IpviVK8xwlih+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMsXk4iv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=loljews.com;
+	spf=pass smtp.mailfrom=loljews.com;
+	dkim=pass header.d=loljews.com header.i=@loljews.com header.a=rsa-sha256 header.s=mail header.b=m8QFQq0a;
+	arc=none smtp.remote-ip=54.38.221.178
+Received: from mnc015mcc432.ss7-reroute.local (hss.epc.mnc015.mcc432.3gppnetwork.pp.ua [54.38.221.178])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC755606A31D;
-	Fri, 18 Dec 2026 02:50:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DE25606A32C;
+	Fri, 18 Dec 2026 02:52:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DE25606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=loljews.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loljews.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMsXk4iv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A74B1F000DA;
-	Fri, 18 Dec 2026 02:50:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797562205;
-	bh=GfvZQt29JRGI8/NhuTA+DxyADUNbDMB1RzIJY8oH3Yo=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=eMsXk4iv72l2oCUedAiIsMx8jqX7lcj96HfoDYxG+W98SijPzeFd2YkUU794gw2sq
-	 8AX1JIgE9MfjPK5fSP1ZT9wZFqkU5HTRmIxwUPIk5Y/jbr1WLrHvMwVBjftPis6n6N
-	 d7DY0Vrj4n19rO7zRZF4qn8qw5EKzDpqOwFC9p91lGpbwSXlVRDRVMghX5DVNU41XH
-	 3SAffc20UXt6uHVtrrKpRqnpsaN8LXytdRgOjmK8pm2ic6hm+4Mt5z2PMpjtDN5pbo
-	 JetxJwTYaHts5CeO3dYQks4HUN6oEIBU+ivq5SL/8I2Ut0UZgy+00IXQvOLj/cOHd1
-	 qsqKtCmXtu+Vw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB83380823D;
-	Fri, 18 Dec 2026 02:50:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=loljews.com header.i=@loljews.com header.a=rsa-sha256 header.s=mail header.b=m8QFQq0a
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=loljews.com; s=mail;
+	t=1797562348; bh=OJchDeTjKsy1KF9+3pOeplIYVZaoJn+HKAoQwYzGieI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=m8QFQq0aIQsgkKeYpIm9DmmooRjVTvTOAehWNDziTwGm39BMJxJR+0JttPOqu/tqV
+	 nWqNxUpB301Vi9AQWy/BTICAFjmRIHndcj32F9E2mInbqjDhX1yviO5h95Vst0mKJ+
+	 T2t97W0f1syJQ1JOCsEpgpBtauoGhg0J5FXYu8CkO5FRhJ9A1G6hv06YxwE7cXMUkl
+	 UvdLQe+42Q2qcrfhwHo9XuYUWKYWbAJIr9tDoeyNbGUMOWRYnvgqXX/Qh9DBzs5OkK
+	 Si0AVlDKIvzAjaLhV7P874r2JuLRBbkVrkSJWASeqgsV0JXddX0BZ1SMWZ8SblVnhG
+	 1W6cu9Xg9ya1A==
+Received: from loljews.com (localhost [127.0.0.1])
+	by postfix (Postfix) with ESMTP id D67B327A6C38;
+	Fri, 18 Dec 2026 04:52:28 +0200 (EET)
+From: Sandeep Haemoon <sandeeph@loljews.com>
+To: netdev@vger.kernel.org
+Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, David S. Miller <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Russell King <linux@armlinux.org.uk>, Daniel Golle <daniel@makrotopia.org>, Mason Chang <mason-cw.chang@mediatek.com>, Frank Wunderlich <frank-w@public-files.de>, linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v10 1/2] net: ethernet: mtk_eth_soc: skip page_pool
+Date: Fri, 18 Dec 2026 04:52:24 +0200
+Message-Id: <patch-9b7210778ac5499368ba933c257d0f9d@loljews.com>
+In-Reply-To: <patch-c389a2c7359fa031d97b153db89af4c8@loljews.com>
+References: <patch-c389a2c7359fa031d97b153db89af4c8@loljews.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,46 +62,49 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net: mpls: clear stale inner state on pop
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179756220424.861084.4814631574134789770.git-patchwork-notify@kernel.org>
-Date: Fri, 18 Dec 2026 02:50:04 +0000
-References: <20261204070712.82311-1-ljp1205831794@gmail.com>
-In-Reply-To: <20261204070712.82311-1-ljp1205831794@gmail.com>
-To: Lin Jiapeng <ljp1205831794@gmail.com>
-Cc: aconole@redhat.com, almasrymina@google.com, davem@davemloft.net,
- dev@openvswitch.org, echaudro@redhat.com, edumazet@kernel.org,
- horms@kernel.org, i.maximets@ovn.org, jbenc@redhat.com,
- jiayuan.chen@linux.dev, josef@toxicpanda.com, kuba@kernel.org,
- littleddfu@gmail.com, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, jiapenglin@tencent.com, stable@vger.kernel.org,
- corvus@tencent.com
 
-Hello:
+The page_pool is created with order-0 pages and MTK_PP_MAX_BUF_SIZE as
+the maximum DMA length, so it can only back a ring whose descriptor
+length fits in that.
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+Gate the pool on ring->buf_size <= MTK_PP_MAX_BUF_SIZE and let larger
+rings use the netdev_alloc_frag()/mtk_max_lro_buf_alloc() path that already
+exists.  ring->frag_size cannot serve as the limit: it follows the
+netdev_alloc_frag() layout, whose headroom and skb_shared_info footprint
+differ from the pool's, so a ring can have frag_size <= PAGE_SIZE while
+its descriptor length is already larger than the pool can map.
 
-On Fri,  4 Dec 2026 15:06:12 +0800 you wrote:
-> From: Lin Jiapeng <jiapenglin@tencent.com>
-> 
-> Commit 78a86d75a70e ("net: mpls: clear inner_protocol when the last
-> label is popped") made skb_mpls_pop() clear the saved inner protocol when
-> the next protocol is not MPLS, so a later push records fresh inner state.
-> TencentOS Corvus AI audited the remaining Open vSwitch MPLS fragmentation
-> paths and got a KASAN slab-out-of-bounds report in prepare_frag().
-> 
-> [...]
+With the current MTU limits every ring fits and the gate always passes;
+it becomes active with the 9K jumbo support that follows, when the
+shared rings grow past the limit.
 
-Here is the summary with links:
-  - [net,v2] net: mpls: clear stale inner state on pop
-    https://git.kernel.org/netdev/net/c/210f0db78707
+Link: https://github.com/mediatek/mtk-openwrt-feeds
+Signed-off-by: Sandeep Haemoon <sandeeph@loljews.com>
+---
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-You are awesome, thank you!
+diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+index 2acadebb036e..878e08742028 100644
+--- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
++++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+@@ -2843,7 +2843,13 @@ static int mtk_rx_alloc(struct mtk_eth *eth, int ring_no, int rx_flag)
+ 	if (!ring->data)
+ 		return -ENOMEM;
+ 
+-	if (mtk_page_pool_enabled(eth)) {
++	/* A page_pool hands out order-0 pages and is created with
++	 * MTK_PP_MAX_BUF_SIZE, so it can only back a ring whose descriptor
++	 * length fits.  Larger rings use the netdev_alloc_frag()/
++	 * mtk_max_lro_buf_alloc() path below instead.
++	 */
++	if (mtk_page_pool_enabled(eth) &&
++	    ring->buf_size <= MTK_PP_MAX_BUF_SIZE) {
+ 		struct page_pool *pp;
+ 
+ 		pp = mtk_create_page_pool(eth, &ring->xdp_q, ring_no,
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.53.0
 
