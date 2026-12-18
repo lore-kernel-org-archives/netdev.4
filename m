@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797589243;
-	b=Y252w3IzmgJ0r99jT+0DOSGI10nvyhA/fnc4/wknaCM7S0r0mBsvwqMuJ5U9N6MTF1vv
-	 Fh427Z2yAT1nuhYd26NIfLTMd7uozTBzdMTZHxS+ZgzmXLJUMFbIKVxDqi7q66j7HKuCv
-	 CDnP9LQNUM4XT7/eOwKnM3dNkH0K3c1H0L+i9oj25AM3TfNjB/gCpZpZpGG0tvsSCZZ4U
-	 lEJxQ8FPAR7k+ttotZn3Pwv0ktauhCKqes9vXFMp1cNbCH12rYKO1vhGG+YGPTMMKdvnQ
-	 eUs9v8WZzawtMih8eIx0jwVUv3U7qhVVNB6JcMvJsFkKTbJk23dGPgIAtaQVi0O17RQ==
+	t=1797589245;
+	b=l0QlzoBH/o4FwZVXc7h8z8AIE9z/b5kxOXeytaQV9PaNkVV3xBsga4yzFqAYc71FLHeo
+	 BKBpI++Y6RMsQivWFrA321iWLcGSg1fLF6bUlAsxguqQLYKGwQWdZQOJFsHfxQp7YhBYc
+	 CVjBe5bZxxSDepTQufr4Q5YdJGVhiG24dVCe54DvBK8Y0VKb8KpaQPN93CMsgB+Z5NZMk
+	 XVBb7UdGFPFQXFRDyG5IFeOSHMVCE8TRe6UH/bWQt/MzgiS6IaSCbwmjdwGBkZ5B1kbZg
+	 MjTHRcJVmwuM5JZNn0el3YecYtbDT57CsR3mmpy2Qmm2+El1zaTQjWi9DJmFp5zvwUQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589245;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=jXHYN/KeUXmOXCM1yhjWn9Vfb7nv/+Vr/oOG4yqNCTE=;
-	b=WbJki34Zwr6YuK9yTY2kTa3h1PUEm2F2as0dWLnKN8CaDBq/vRxm1UZWdlhVHtWzT9IY
-	 lH+hc1dcrxaTHaqEg1gaQowTXOfZhA3xZJj8rlVkNbwFyQiPc20qVJvIROajc+z53exgq
-	 qeZepDfm7TNX5PPsd0u9sPEecak38Xn4bGG+nQcmaFicTBl3ZK3InWKoHoj5lLDvOxTie
-	 y0qJLZahr+Z0/m2fIQJpozT1xrxPrCFmCPKwgN54Gp+B/rd0Vc01elcHheJbJcN9w+vNT
-	 l5NbctmFJyzjOMXhINwI/8+rfc9tr4YwHfkdx+yq+zV/6BnzCaFdzcD948j0xCrv2og==
+	bh=0KwcBpgbkFN1O08T0p20mGvm4bq9PnwO5t5sEPDYySs=;
+	b=YIz8u3tASl85jcFYsH+KvSq/5GqRLdFdTPo7q0AbhAel6X4Mwrp0OfLVyHfEizy3Qg51
+	 skcwImcZ/glElPu9r7z8ctKo9q/Rog2Lze1JYQorxYhlIX3LHnRUEGnrvg4xqvwgAcSgf
+	 KHXKJ7kcASYsUgmI21uWhqrzZwv8OmotkZIdtWd2B55rS1StbZE0v0OSLKf4I9tW9wMn9
+	 sItPvuVahqK/hiMBKCGp5/GoTwmMM+NvlLEV6ANMgyy55lcNiYhmcLTmfiv8yqHYXP6Yj
+	 sgbdZRzsUzLV+jp1OD+ti4sLGfAKK4c4/LC90O9qcOXkco8bkTrumQ+yVzd8JjB7nQQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Wo4+18Mr;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=N+jqPUNc;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2085606A332;
-	Fri, 18 Dec 2026 10:20:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2085606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48A6B606A690;
+	Fri, 18 Dec 2026 10:20:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48A6B606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Wo4+18Mr
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=N+jqPUNc
 Received: from pengutronix.de (p20030102af17cb00ce3a85e7338f6e9b.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:ce3a:85e7:338f:6e9b])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 80705201B44;
-	Fri, 18 Dec 2026 11:20:38 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 68036205BD2;
+	Fri, 18 Dec 2026 11:20:40 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797589238;
+	s=20260414; t=1797589240;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=jXHYN/KeUXmOXCM1yhjWn9Vfb7nv/+Vr/oOG4yqNCTE=;
-	b=Wo4+18MrBWB4ib4ylCzuQsoq1XypyM0PvzHZ782aF/ttRiIqbBbJJUY/D4q4UjKDIuZJK4
-	ZOH8qGyP1x8AOr8WbVMjyT5ECDjwICdIo+7jD0qFomtSS7v0VjRqnvOMq5mZnuTkUwMYjn
-	KU1/QeBtmfktvLIoPUgH1Au7/GG/eknFGDKvJvYC16Zp81+tAhcCupFZDz2xU5nf+FbTkl
-	p/6G+xPmKTQ31cuaQg4loYp+DcStIAyu+tYoNywgdDn6W2zBIVyWHwZcHEvsinuwKvV/2l
-	Qkf+W4QRvrEixSlHv59nuYzZ0PonZUJCSnwLRZODf9am5gVAM/+yV8tmUZDKkg==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797589238; a=rsa-sha256;
+	bh=0KwcBpgbkFN1O08T0p20mGvm4bq9PnwO5t5sEPDYySs=;
+	b=N+jqPUNcW+QfKykxpYVykN1VgTmpFMe6axSztalFdeQ3f062jets9nu77F34kqN7fOeyo6
+	FCPDTSip7Qn5P4PVQBPPDQ5F2JzJjjzLrDw9+d7X8aTTBqjH8H3TnVNrFjdXtig9S0ePbA
+	wFdY3z9WkuJM06/e6JqbmJZJx/wTQ1WpJREP6PcRmtrnPamBf1Dufc8Xl+r8jnorRyKaRL
+	Cwb01m7e5Qx+YXlS1hGXh7fVJGckjz16pjS68MVQwjzywJLXIC7MgEvlTn8qxi+fEHo4bh
+	tmZT0W+bz740wYIefXVxqF1o6b+Qfndhxg/emgSbCXYmEA6vSvrI5hxYfC/F7A==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797589240; a=rsa-sha256;
 	cv=none;
-	b=YZ8YLN2N9zBlxCkunS3NxNj65rq1Wq2r3M7p0Hi0Rgou4D70xcTLBgR4ISQIcpPA9xX2Wt
-	Gt/8nZTgqfxZweEAbB188aeJm4efkuZoABD+v1/WjU40k0By1YfPtjundDsV0Z5v50Oysy
-	GuY8lbsMRu3y3IVtsJjMatre2/CNcKghm+RO65V2caJ+GTvOGuYidg4P0ztdl8/7y0VqeA
-	XHGVl6ozSkCUPKnQWi6zczuj/kdZC3ETjiyTGX3crr8qH8cSJ5a2Qr1RzAHs1lBs0Uqfom
-	9/dHwiYMxqSG79+nAxGwYB9b22uWPLyHtUpTIpS37gx3/qM5S21jsng/C0ppag==
+	b=AzG8A5ttSjITHHgK3jZtlZL2JRvZA4KnKbDVx+2Vg3MCpbRwYRpSk4oi6fq+/itxJRtp59
+	VJfceLopKfngcf+LQVXogzYgNhBIjL0wQwhN0ZcIlSkfWmKV4GdKyz2Fi8q6EyOqqOhS6L
+	BnaNA/6vW9GP8x6H4JrNDFDV3mikeJ+MV8+5hIzLAyHkgJkVwXbSB1S3Uhh3bjvYg8xGH2
+	YyREAH15t6yDBDl/eFrHUTHC5/1nIK8NnlIjFv1gMCPxozEp3dyqYCH+vcLw9X30elN6h1
+	x/o2sKeiQGyDBvDqsrGb8N/4aYj8K2Nn/9rSzve1wXg8Y5fani9i3QzUrWFtDg==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797589238;
+	s=20260414; t=1797589240;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=jXHYN/KeUXmOXCM1yhjWn9Vfb7nv/+Vr/oOG4yqNCTE=;
-	b=I0SfOR1ojEloCFKxIMtDPI8+NWEFw051Bpm+Y4yFsyqAZM5Nx1VSZgOyb4h4lAyuvvmNwS
-	OEaZCcprddspatat1g3qREs87o+JKX4fqzZxe4sryoHLPlKdQa5zgbQqfC2pR5bFb71v3U
-	PcKREY7M2sziyTRnIC1BGdZxWHPE6snRv2zbPFM0FpwRaTodmB3xHztw3m9QjKUEpYJiM5
-	vDKPdEHx6dXNWldxrj/jpc4qiodFTizG3edw7GPxzHtduCqt57EIkwwITQzrHq1xloSezZ
-	FGlIifz4BCRgSoDBZAk/d06M8Wlb04QTPMApojRloOMAv1ilM1IVsl+50SW/vg==
+	bh=0KwcBpgbkFN1O08T0p20mGvm4bq9PnwO5t5sEPDYySs=;
+	b=G1UeLqpX+vbZFfXBzf6CHuvpcz8kb1wnReMWCmSLMYlNsun2jYNiQKMvqk/w8U6FnLFHNj
+	yDZUv7f8C69lXI01XLL5padaiVjLa1UvXvwLb83j/1zSxgCdUNfvPbfIA9M05HTc4XXzB8
+	TieKDBSG8ykO1giFzYOVXY+GYf2yHEj/hKB1vqYTnyKIgZ8N8MMx/7AH3scWCoHfHM0kYH
+	DjrI661B3yxia+gO3DDwNnvvMT9HcU4pkEyFB0CaSlAfPkpHzCi0GKJELdxf+AKtb1NK5m
+	G6vbOZanX7rI2MPzp55WQA/ZOGwn1/kKo910R2i8kuKjJpFIZq7//lXJnE58CA==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -79,11 +79,11 @@ Cc: davem@davemloft.net,
 	mailhol@kernel.org,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
-	Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+	Liu Changjie <liucj1228@outlook.com>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 01/16] can: replace GPLv2 license headers with SPDX-License-Identifier
-Date: Fri, 18 Dec 2026 11:02:13 +0100
-Message-ID: <20261218102036.781628-2-mkl@pengutronix.de>
+Subject: [PATCH net-next 08/16] can: flexcan: add support for SpacemiT K1 CAN0
+Date: Fri, 18 Dec 2026 11:02:20 +0100
+Message-ID: <20261218102036.781628-9-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218102036.781628-1-mkl@pengutronix.de>
 References: <20261218102036.781628-1-mkl@pengutronix.de>
@@ -98,126 +98,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+From: Liu Changjie <liucj1228@outlook.com>
 
-Several files in drivers/net/can contain GPLv2 boilerplate text in their
-header comments. Replace this text with SPDX-License-Identifier
-comments.
+On K1, the RST bit in APBC_CAN_CLK_RST holds both the register interface
+and the CAN protocol engine in reset at power-on. Enabling the two clocks
+alone leaves the controller in reset.
 
-These changes were largely scripted.
+Match the K1 controller and deassert the reset before register access.
+Request the line as optional so existing platforms without a reset line
+can continue to probe. The K1 binding requires a reset specifier.
 
-Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-Link: https://patch.msgid.link/20261207031506.12262-1-enelsonmoore@gmail.com
+Signed-off-by: Liu Changjie <liucj1228@outlook.com>
+Link: https://patch.msgid.link/CH5PR19MB997156B56002BD8BFD3AA70031AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- drivers/net/can/c_can/c_can.h          | 5 +----
- drivers/net/can/c_can/c_can_main.c     | 5 +----
- drivers/net/can/c_can/c_can_pci.c      | 5 +----
- drivers/net/can/c_can/c_can_platform.c | 5 +----
- drivers/net/can/ifi_canfd/ifi_canfd.c  | 5 +----
- 5 files changed, 5 insertions(+), 20 deletions(-)
+ drivers/net/can/flexcan/flexcan-core.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/drivers/net/can/c_can/c_can.h b/drivers/net/can/c_can/c_can.h
-index 029cd8194ed5..cc251629ff34 100644
---- a/drivers/net/can/c_can/c_can.h
-+++ b/drivers/net/can/c_can/c_can.h
-@@ -1,3 +1,4 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
- /*
-  * CAN bus driver for Bosch C_CAN controller
-  *
-@@ -13,10 +14,6 @@
-  * Bosch C_CAN user manual can be obtained from:
-  * http://www.semiconductors.bosch.de/media/en/pdf/ipmodules_1/c_can/
-  * users_manual_c_can.pdf
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
+diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/flexcan/flexcan-core.c
+index a7db17543b34..ee737d8bf5c6 100644
+--- a/drivers/net/can/flexcan/flexcan-core.c
++++ b/drivers/net/can/flexcan/flexcan-core.c
+@@ -31,6 +31,7 @@
+ #include <linux/property.h>
+ #include <linux/regmap.h>
+ #include <linux/regulator/consumer.h>
++#include <linux/reset.h>
  
- #ifndef C_CAN_H
-diff --git a/drivers/net/can/c_can/c_can_main.c b/drivers/net/can/c_can/c_can_main.c
-index b3b321d9ce68..129b45a8c92f 100644
---- a/drivers/net/can/c_can/c_can_main.c
-+++ b/drivers/net/can/c_can/c_can_main.c
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * CAN bus driver for Bosch C_CAN controller
-  *
-@@ -19,10 +20,6 @@
-  * Bosch C_CAN user manual can be obtained from:
-  * http://www.semiconductors.bosch.de/media/en/pdf/ipmodules_1/c_can/
-  * users_manual_c_can.pdf
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
+ #include "flexcan.h"
  
- #include <linux/kernel.h>
-diff --git a/drivers/net/can/c_can/c_can_pci.c b/drivers/net/can/c_can/c_can_pci.c
-index 093bea597f4e..91934af733f8 100644
---- a/drivers/net/can/c_can/c_can_pci.c
-+++ b/drivers/net/can/c_can/c_can_pci.c
-@@ -1,13 +1,10 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * PCI bus driver for Bosch C_CAN/D_CAN controller
-  *
-  * Copyright (C) 2012 Federico Vaga <federico.vaga@gmail.com>
-  *
-  * Borrowed from c_can_platform.c
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
+@@ -399,6 +400,14 @@ static const struct flexcan_devtype_data nxp_s32g2_devtype_data = {
+ 		FLEXCAN_QUIRK_SECONDARY_MB_IRQ,
+ };
  
- #include <linux/kernel.h>
-diff --git a/drivers/net/can/c_can/c_can_platform.c b/drivers/net/can/c_can/c_can_platform.c
-index 75607b1afd2e..04559a0ba003 100644
---- a/drivers/net/can/c_can/c_can_platform.c
-+++ b/drivers/net/can/c_can/c_can_platform.c
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Platform CAN bus driver for Bosch C_CAN controller
-  *
-@@ -13,10 +14,6 @@
-  * Bosch C_CAN user manual can be obtained from:
-  * http://www.semiconductors.bosch.de/media/en/pdf/ipmodules_1/c_can/
-  * users_manual_c_can.pdf
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
++static const struct flexcan_devtype_data spacemit_k1_devtype_data = {
++	.quirks = FLEXCAN_QUIRK_DISABLE_RXFG | FLEXCAN_QUIRK_ENABLE_EACEN_RRS |
++		FLEXCAN_QUIRK_DISABLE_MECR | FLEXCAN_QUIRK_BROKEN_PERR_STATE |
++		FLEXCAN_QUIRK_USE_RX_MAILBOX | FLEXCAN_QUIRK_SUPPORT_FD |
++		FLEXCAN_QUIRK_SUPPORT_ECC | FLEXCAN_QUIRK_SUPPORT_RX_MAILBOX |
++		FLEXCAN_QUIRK_SUPPORT_RX_MAILBOX_RTR,
++};
++
+ static const struct can_bittiming_const flexcan_bittiming_const = {
+ 	.name = DRV_NAME,
+ 	.tseg1_min = 4,
+@@ -2080,6 +2089,7 @@ static const struct of_device_id flexcan_of_match[] = {
+ 	{ .compatible = "fsl,ls1021ar2-flexcan", .data = &fsl_ls1021a_r2_devtype_data, },
+ 	{ .compatible = "fsl,lx2160ar1-flexcan", .data = &fsl_lx2160a_r1_devtype_data, },
+ 	{ .compatible = "nxp,s32g2-flexcan", .data = &nxp_s32g2_devtype_data, },
++	{ .compatible = "spacemit,k1-flexcan", .data = &spacemit_k1_devtype_data, },
+ 	{ /* sentinel */ }
+ };
+ MODULE_DEVICE_TABLE(of, flexcan_of_match);
+@@ -2099,6 +2109,7 @@ static int flexcan_probe(struct platform_device *pdev)
+ 	struct net_device *dev;
+ 	struct flexcan_priv *priv;
+ 	struct regulator *reg_xceiver;
++	struct reset_control *rst;
+ 	struct phy *transceiver;
+ 	struct clk *clk_ipg = NULL, *clk_per = NULL;
+ 	struct flexcan_regs __iomem *regs;
+@@ -2156,6 +2167,10 @@ static int flexcan_probe(struct platform_device *pdev)
+ 	if (IS_ERR(regs))
+ 		return PTR_ERR(regs);
  
- #include <linux/kernel.h>
-diff --git a/drivers/net/can/ifi_canfd/ifi_canfd.c b/drivers/net/can/ifi_canfd/ifi_canfd.c
-index e0f5abd934fa..8da341f6719b 100644
---- a/drivers/net/can/ifi_canfd/ifi_canfd.c
-+++ b/drivers/net/can/ifi_canfd/ifi_canfd.c
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * CAN bus driver for IFI CANFD controller
-  *
-@@ -5,10 +6,6 @@
-  *
-  * Details about this controller can be found at
-  * http://www.ifi-pld.de/IP/CANFD/canfd.html
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/clk.h>
-
-base-commit: d3b2e59b37b1d0ac7523f8af27388cd013f86b6a
++	rst = devm_reset_control_get_optional_exclusive_deasserted(&pdev->dev, NULL);
++	if (IS_ERR(rst))
++		return dev_err_probe(&pdev->dev, PTR_ERR(rst), "failed to deassert reset\n");
++
+ 	devtype_data = device_get_match_data(&pdev->dev);
+ 	if (!devtype_data)
+ 		/*
 -- 
 2.53.0
 
