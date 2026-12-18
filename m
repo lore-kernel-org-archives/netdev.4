@@ -1,75 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797625185;
-	b=TofD38C9bvJVL6rU1lbkBsQySfmVyCzvpHqWTJDC+baeQNY8ymzjpyqxkoVnmN9ZX2ti
-	 E1d6+2/sbgtX3Pajyw6n/a6RjNLSeM6Ta/oPljt6FwGdyd0obRL8TmQN7oJzZxvVM70MC
-	 gcLogwEN3kzfOMZZ2Kje/cYf2GyBYGxrLYcQUm1t2ZDW0g5nERH8CkyYzNs1g5qeLVKVK
-	 fTe0MgaT4r87Az12ibF/vcsAAyy8Zts6qOzNRqeKRBfBmQvh5lZ42ADq+9eT6CHSeXUaq
-	 7ax3Zmj3O29iH7pofxqYqUv2jlj8lhm92leLfJBt79iJT8RWw5IiLe8XR8O50rZ6t5g==
+	t=1797625189;
+	b=Y86OVQ3iot1VfvMB/5rQtoo1ma2oHB1OC6Nzl1Ixz1CRyU6q6wcda+QV2M95M7S9vmOn
+	 NyrfLZtKZiLbT0PnjOU27Ui9LwVeFdaatbsO0rheVLsL/by7Lqx4leEe3ggZAWVQBhgVl
+	 Srdt1r9IsO8SXovfa4rynG/l/QqerhHriCGFYFH61VuoshEYebGgurJJstzopnVrjw2QK
+	 OTlhcaZA+uP3rc4heoFhRH4BwixzBpMloGrlzEa59lRm7YL61t2mrKi5UCpehMZjhDP6G
+	 NzzE590hpli9gr82gZGwrd2S2WqOgCTNp5TLkKvNV06yH3H3h4sPqu8PdhiBHtuudog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797625185;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797625189;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=jDSucPfWLkT+I61MgFcKCUovXt0vEAG0cVBTZKFzGtk=;
-	b=KP+fg6INFl4sOrOhJdscnGk0Jq2Q3ogKjK/64Pi11eDRN9U58AQMKL8jaIYNIxvixNbQ
-	 q49NSL1YI5ths3tw79ShPm9/R5VKsyABxiwsMGRmhxWWIWsZcrdkz8Sr8O2v6dgwil7jn
-	 0NbX7KSTzrN2UbjW1R6w53nARroqhsOQPV/ycDEQXtxHr9yQBTbBJIhdLL1nP8dh6uzNU
-	 2dtChHHZ1jaRabmm5BN5F6MItTqsgh+iuH5zMhElDYwDkpbGh4d3WQzTqSeDoN1LADANJ
-	 MeLUvfc/ahArf0V94FUvuh6HD0+IxfY8ft5MiknG4naSS334aWHsw1jMUN33UHTqLAw==
+	bh=nVyRsMHeb9b6lqsWdw5fvcVJOQlbARs7brTA2JLnHIo=;
+	b=OWXUD4wlAakSzIzmrlho+4fLkQXmFChsKj4sko4k8K63e1W8VFDSZRJzLRioR96pu3de
+	 NJle+9E5ixuBRI0dd7IKF+HUN+TYPXZLYhbIUfzo/HuEhD1kqht5KkSHePWa2Q1ob+/2g
+	 E/oXQUxJRsb9z+q1Q2UZHH1GLb8NBgr/+d869KELDRpJWkH00ACQDrbW6MJMW31PFUfS0
+	 LDpUbKe//18cHpIdREw0G15kpNEf6iVh9eXqVsAMh57hriNwWEHqeH7eWKf4nGCimdVTQ
+	 l6HRZ5pCw0s3Ap6P5DJEnNh9ZVuZWY0xLfZkCpYC6mOBLNo/7Ad/Xl2bMKDJKbblD+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="f4IZ9P/m";
-	arc=none smtp.remote-ip=209.85.219.70
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YrBOIP2y;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27161606A33B
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 20:19:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27161606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C66BE606A32E
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 20:19:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C66BE606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f4IZ9P/m
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-9243262d34fso20540546d6.0
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 12:19:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YrBOIP2y
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so17973335e9.1
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 12:19:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797625184; x=1798229984; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=jDSucPfWLkT+I61MgFcKCUovXt0vEAG0cVBTZKFzGtk=;
-        b=f4IZ9P/mMn7TWEA1c31F/dMo6cMCwffl8HrADhM8yOI1Ds8hqLKu3q70rI148Qb7Kd
-         pjxUkXaHdPEIs9tSsYBmqMWuaq/sU7DVYRpdFCZtJoC17S6SFbK9fqT8XWHMFU7c8c3a
-         mM+ZK1dqWSnbYn4D/NFpBGlIAx6exOWCDveQRZOmC+L3XcGwSTKfc1uGcSutmlgCNK1q
-         TzbJBkk7r6Dd+jLOeYAt1O9h9p54XOMoiaqiCg0V3als5/yUWkwbMNZUmKmReyPnNryh
-         krayTi1ulTnaQ757pobAc9G7SXFqE4y2EUgaHQ7xL89r4SXu5yR2CSRZKHNl7+H4MVng
-         zjQw==
+        d=gmail.com; s=20260707; t=1797625187; x=1798229987; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nVyRsMHeb9b6lqsWdw5fvcVJOQlbARs7brTA2JLnHIo=;
+        b=YrBOIP2y5pxZ4Ag56N+Db3WP82wL4Vc1p0yh1UBPqRRsMTDyJO2v96tiudJ+jzIpEU
+         el2IRpvtzeWM+zSp2kCcsG/WRYxqE8DWBmN8VuK8j5K3gdtYaPinqqxyDIaf0mjDtbOd
+         lA524/Ev3aZ/U61qiNprpRv3fNjrTcUQGwUUoBsgF+L0J8drv2Sdk3xz2GFhsP+kO1Un
+         P3wgDpvlbn8sZ+Sn4cVnLYFAbrKGZEntGplKnoijdPHxKnQK+/sQXirqKtS4no0lkVjm
+         PctBg7ZdpQhfd/CzY6uof7Tokhfv6OPbORKkSjJ5FjSSSGe0ecbnolPrzVniCL+7ysHQ
+         qbsQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797625184; x=1798229984;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jDSucPfWLkT+I61MgFcKCUovXt0vEAG0cVBTZKFzGtk=;
-        b=ub8d60IyvClYA7coFGgGRegLMa8BU5kKgHQZLeQtCyqtqSMyZj4Du2usbUux9nPh1Z
-         Ln7OAlQ0MpZptMvtq2mrOOpKe/kzrpMOskQl+hsZmGExIGXIuXbHL4NuQ6aXyC5AAm19
-         iMc2xHWs5XNYht7wXx1459QO91kFL8LiIoREdCzhFghKbpVKqNI7MLdK3wRbSAb/qHSf
-         apgq6CjKZod66HSMJoUBLZPFjE1XpxbXHmpHqCeOLeAd1+16Dr0Kf1HSN8sPfWiruO0T
-         HbBkMisFxsvV2WYeWFsgLXilCDcLgz+0poss0pN+M911WYATdrgM63YpP+96vYRdU30l
-         k3/w==
-X-Gm-Message-State: AB4q+uHRUe6DrzmZecKEBLHyOvJcBvwKfj0w87aU2/7h2uu+qL7mHrw6
-	u05ybY4zRSipiM87Z/3R/QJZZZ37izsUN79fG8t1qcoAlPL7iCGvsNLvaN8RJARsiAUdLd4A06S
-	omWKP4RK6YQ==
-X-Received: from qvbqn14.prod.google.com ([2002:a05:6214:570e:b0:921:d5e6:6e19])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:62d1:10b0:921:21ee:1643
- with SMTP id 6a1803df08f44-92469839b06mr15906126d6.0.1797625183997; Fri, 18
- Dec 2026 12:19:43 -0800 (PST)
-Date: Fri, 18 Dec 2026 15:19:42 -0500
-In-Reply-To: <20261212165936.4080290-1-julius@bairaktaris.de>
+        d=1e100.net; s=20260707; t=1797625187; x=1798229987;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nVyRsMHeb9b6lqsWdw5fvcVJOQlbARs7brTA2JLnHIo=;
+        b=lsWI+MLRgn5mibR6jU3t9/1VYtKRcApzD6V8Qnn8VNBVjbxIN9pGqJ4ZIQ0BdbziAR
+         cgEij2czdZGvNR1+L6YIi3EKg8L1LLVhN6QitPrUvl0S1TLfRucd6q3BiJggWcGllYAl
+         NoZ/gANx4EmhjhcXzBNhxKNqdHeghkBWih+PLRbpjhGZ5B759a7IiGLiRxkhH5eYApUw
+         DxtRibFAFQ8SpHAHl0SvTiagiuzlzdgymxFrEtsoPumNTJjxlOfsdjp7crIUBhN3IAIR
+         QC15tj/gmvqJVgE6a94X05q3n/6erqJXAK5IfF8wDYWgWmwGdrADfvkkBHpdYWJyPxRe
+         Sekg==
+X-Gm-Message-State: AB4q+uFgWQxsHOZGlKsaBNMC0avt69NOKHX5t/7q6VcZEXSIlS43NhGv
+	Sw8ODe6Vr/k6Y/a/iQggvOoh2k8ZWlSYWylgXtPxJqQHIkLnKHX7NkZ4oL8+O/MU
+X-Gm-Gg: AZFdTZdS5ShrB/a99kYjAXk9vq6Sv+pBDdoGnFva10vR9BvNig1bYHwEDzVrwPqbNHV
+	bntReI0jt+bnH0fH1WL2OlorwgzcwnC9GGWCZGaWbTigVJE379QivBdQrVKEL6Ni1gkSf2UQ+sn
+	b5QdKAlg92mGszvR2vSOHx3GB2Xo3sYHO3/Z7bI/pAcU//8MWiD8AysdGpDnO07b4dvelkkEZMK
+	lK8DYItQARpYL/EfbvLC11G1BVnm35v9hxjKNdQCknQAAvjQTjrzjtg4wRm0vOYW6rDqnrK4clI
+	gbS3vdomRkqWDlcXNkby2mARsAiNI7ZnsinSOaBhl1WB+sv7cwzya4ns03COpe0W9LrmmuFy2q4
+	TPBm6Vcru2PNkhkFmA3VoHskhJQXZP+G4BSsv2jqVZXzp39WjUL6mwX4kmRZCxfiLN2PHXPlusU
+	/m89iVoOXHxpoBHwznrxk7T4mvJzvtBjsnL7DLWmgewkhBFkhwXFpHmF7pHeY9MMn6rGb6I5PA8
+	Q+1Rq8GKfwiCCrk5FZjl8M8/nHtyUGvjbo/M37Tep2ZCSei6wItKCi4uaKLgkECeQZcGKPf5j3H
+	0CPbI8I27sXGg15h091qPGpUBaSM77wxZqlfyTFHo7zbnESursSjPINMQz8l5LNQeAUjBNa4LPs
+	Jh6jI3DUJCQ0SGoSfJwNr+w6IAE95YR/GAppuBQ==
+X-Received: by 2002:a05:600c:a09:b0:4bd:90cb:d5b6 with SMTP id 5b1f17b1804b1-4bd9e0db92bmr122518595e9.26.1797625186625;
+        Fri, 18 Dec 2026 12:19:46 -0800 (PST)
+Received: from sagge.tailf1e5a2.ts.net ([2a01:4f8:1c19:6102::1])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb639015a1sm16844001f8f.25.2026.12.18.12.19.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 12:19:46 -0800 (PST)
+From: Christian Sagstetter <christian.sagstetter@gmail.com>
+To: netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	David Heidelberg <david@ixit.cz>,
+	oe-linux-nfc@lists.linux.dev,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	linux-bluetooth@vger.kernel.org,
+	Kees Cook <kees@kernel.org>,
+	linux-hardening@vger.kernel.org
+Subject: [RFC net-next v2 1/5] net: skbuff: Check the linear length in skb_pull_data()
+Date: Fri, 18 Dec 2026 20:19:23 +0000
+Message-ID: <20261218201927.1956829-2-christian.sagstetter@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261218201927.1956829-1-christian.sagstetter@gmail.com>
+References: <20261218201927.1956829-1-christian.sagstetter@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,98 +107,60 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261212165936.4080290-1-julius@bairaktaris.de>
-Message-ID: <willemb.24ae6bfccca21@google.com>
-Subject: Re: [PATCH net-next v3 0/3] net/sched: sch_cake: per-packet cost of a
- shaping CAKE
-From: Willem de Bruijn <willemb@google.com>
-To: Julius Bairaktaris <julius@bairaktaris.de>, 
-	"=?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?=" <toke@toke.dk>
-Cc: netdev@vger.kernel.org, cake@lists.bufferbloat.net, 
-	"=?UTF-8?B?Sm9uYXMgS8O2cHBlbGVy?=" <j.koeppeler@tu-berlin.de>, Jamal Hadi Salim <jhs@mojatatu.com>, 
-	Jiri Pirko <jiri@resnulli.us>, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Victor Nogueira <victor@mojatatu.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Julius Bairaktaris wrote:
-> These patches cut the work a shaping CAKE does per packet.
->=20
-> Patch 1 lets the shaper's watchdog fire up to four packet times late,
-> bounded by an eighth of the smallest tin target and by 100 us, and keeps
-> it exact where one packet time, as the shaper charges it, is longer than
-> that bound. Patch 2 draws the dither of the flow quantum from a per-tin
-> prandom state instead of get_random_u16(). Patch 3 skips the flow
-> dissection and the host hashes for a packet whose flow already holds an
-> active queue.
->=20
-> On a Xeon Gold 6209U forwarding TCP through an i40e NIC into one CAKE at
-> the default settings, Jonas K=C3=B6ppeler measured [2] that v2's patch 1 =
-took
-> 10-18 % fewer busy cycles per packet with 1 or 4 NIC queues and 5-8 %
-> with 32 (v2 with and without patch 1, 3 runs each), and that with 128
-> flows on 32 queues get_random_u16(), which patch 2 replaces, took
-> 12-13 % of the busy cycles without the series. At the default target
-> and without an overhead setting, the slack of patch 1 is the same in v3.
->=20
-> On a Xiaomi AX3600 (IPQ807x, 4x Cortex-A53) shaping PPPoE at
-> 320/168 Mbit/s with cake_mq on four queues (diffserv4, nat, 8 TCP
-> streams to a server, the series against the same kernel without it,
-> 3 runs each), throughput is unchanged (297.4 vs 295.7 Mbit/s down,
-> 157.4 vs 157.6 Mbit/s up), and the CPU used by the whole box (21.5 vs
-> 20.6 % down, 14.3 vs 13.0 % up), by the busiest core (29.0 vs 26.5 %,
-> 19.6 vs 17.1 %) and the latency under load differ by less than the
-> spread between runs. cake_mq divides the rate among the active queues,
-> so each of the four shapes at 80 or 42 Mbit/s, where one packet time
-> is longer than the bound of patch 1 and the timer stays exact: the
-> watchdog fired about 28000 times a second with and without the series.
->=20
-> The series applies to net-next on its own. Jamal's "net/sched: cap the
-> accounted backlog before it can wrap" [1] rewrites cake_hash(), which
-> patch 3 changes, so whichever lands second is rebased onto the other.
->=20
-> Tested under QEMU (KVM) on net-next: the cake and cake_mq tc-testing
-> cases give 45 of 46 with and without the series (4365 "Show CAKE class"
-> fails on both, 1 run). The runs for patches 1 and 3 are in their
-> messages and notes.
->=20
-> Changes in v3:
-> - Dropped "keep short GSO aggregates whole" (Toke).
-> - Patch 1: the slack is bounded by an eighth of the smallest tin target,
->   after Jonas K=C3=B6ppeler's report of a regression with the lan preset =
-[2]
->   and Sashiko's review; the packet time is that of the charged frame
->   length (Sashiko).
-> - Patch 3 (was 4): message gives a measurement after the change and the
->   nat case (Sashiko).
-> - Rebased onto net-next 82560a7ce5dd.
-> - v2: https://lore.kernel.org/all/20261205151156.2702805-1-julius@bairakt=
-aris.de/
->=20
-> I used Claude (Anthropic) to help write these patches.
->=20
-> [1] https://lore.kernel.org/all/QDISC-BA27.v13.r0.20261127065026@mojatatu=
-.com/
-> [2] https://lore.kernel.org/all/4b9f8cc5-e30e-4392-a8fe-ab45924e7a2c@tu-b=
-erlin.de/
->=20
-> Julius Bairaktaris (3):
->   net/sched: sch_cake: give the shaper timer slack
->   net/sched: sch_cake: dither the flow quantum from a per-tin generator
->   net/sched: sch_cake: skip the dissection for a packet of an active
->     flow
->=20
->  net/sched/sch_cake.c | 148 ++++++++++++++++++++++++++++++++++---------
->  1 file changed, 119 insertions(+), 29 deletions(-)
->=20
->=20
-> base-commit: 82560a7ce5dd73a01856b11124e81fd868e7bf54
-> --=20
-> 2.53.0
->=20
+skb_pull_data() returns a pointer to the bytes it removes. The check
+against skb->len counts bytes in fragments, but skb_pull() can only
+advance the data pointer within the linear head.
 
-Could use a CAKE maintainer opinion
+Check skb_headlen() before pulling so a request that spans fragments
+returns NULL and leaves the skb intact. With that check in place,
+use __skb_pull() directly. The linear length is bounded by skb->len,
+so there is no need to test the total length again.
+
+This gives the typed pull in the next patch the same linear bound as
+the typed peek. No failure in an existing driver has been observed.
+
+OpenAI Codex drafted the length check, kernel-doc and changelog while
+working on typed skb access for KSPP #140.
+
+Fixes: 13244cccc2b6 ("skbuff: introduce skb_pull_data")
+Signed-off-by: Christian Sagstetter <christian.sagstetter@gmail.com>
+---
+ net/core/skbuff.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 074058636..2a7576b05 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -2790,19 +2790,19 @@ EXPORT_SYMBOL(skb_pull);
+  *	@skb: buffer to use
+  *	@len: amount of data to remove
+  *
+- *	This function removes data from the start of a buffer, returning
+- *	the memory to the headroom. A pointer to the original data in the buffer
+- *	is returned after checking if there is enough data to pull. Once the
+- *	data has been pulled future pushes will overwrite the old data.
++ *	Return a pointer to the original data and move @len bytes into the
++ *	headroom. A subsequent push may overwrite the returned data.
++ *	If @len exceeds the linear data length, return %NULL without
++ *	modifying @skb.
+  */
+ void *skb_pull_data(struct sk_buff *skb, size_t len)
+ {
+ 	void *data = skb->data;
+ 
+-	if (skb->len < len)
++	if (skb_headlen(skb) < len)
+ 		return NULL;
+ 
+-	skb_pull(skb, len);
++	__skb_pull(skb, len);
+ 
+ 	return data;
+ }
+-- 
+2.53.0
 
