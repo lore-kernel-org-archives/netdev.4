@@ -1,54 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797627078;
-	b=sLoez+H4K8Kxi2TgadXNKCNPMXe357wVBBXnb0N0Z2l2bButBEBgK90ByDiHPZSWue4q
-	 tQIj5tYBbAwM89zZEL9jrAO/EnaXaShiQhF/xnNv9kvvUas0w1ACqjLW7Ueuc2M5BnluZ
-	 oZ3EX0JV/Lbc3Zho7dFSkdGzYjyG1IoZIOAj3HIS47JtlU6jAs2uK+JGChKBZ1pe/3RGg
-	 b2/Ehi+jRZd8WackKGVZ9N5GRrGcebI8aPkyiqxGTsYZD+CjAhX4tZOIKns20vPLyiEti
-	 wtsDMlXG1Yq6E0pML15RjVz5uS7l6JItxHBBH+gk91A4kqTrVkQzfKgkHLJ9DI+7IbA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797627078;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=5vBgR2I4MLFSAujgLzTrbzn3YD0xav5Kk6Eu/nPIHaM=;
-	b=kH9w+gSJ4B4eZz6YtL2e7xZM4aztsFcSEx/SieIyBH3h15U68xIFB6umgANVvVVSa9Xw
-	 6mHtNQ5JKjAx6h5urRU+bMpoYrU2el4Q9fSlf6/tOt/gOsEDyRbilZcXxUOdLxNBB+QJV
-	 uIeS/twwvcCMQ3XyYWEzcbU/rqN16uKTrB0G+I3UDs4Gybev7HA8cLVnzX8H2pJMAcxzM
-	 ja2CiDUCTwcCS/zPwfVCTlCo/X0f3vzcN8TvpAPtIqZrsmDgWrFhiugRPU31Rm+8rG9WR
-	 j0H5Bkj5eu2GY62os1BEswJxtTSHjJz94aH5xSbKY4fB6iYQxl2vWz9qerlbHDoFBmw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797627421;
+	b=CWptfFyAqRY9x5i/r3bQQBo4CiLa4x5hLpFZbI9X852mJ4Eun3ReADTQ4gWUbGNw8BQj
+	 WyN2ySW4GRkw2lHgneDYC5Q1fLVeEFabSD2Cv4a/H/NuRdgvthYLCT3ZxyIkUjWgdoNje
+	 QAZzlcwUy+quZkVVqPLyJlWabzezwORCB6Wh7EFvlqeo7H3W79hjGr0Ldevg36k4bFxRg
+	 WJQvXiio8bNAR84lP/Mh49Q6FW0Pr+iF3bfuZJ/xU3knjjbNCyuM2Ubto64HngYw1WuzV
+	 Y0iTp9uwtHlwdmd0ncIPjxGwcf0d4JOIn+PGhB1dLn4QOgQkoBMBY/lEPvCLDL/Pw6Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797627421;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=IMTfN8/Gz6BQQ9Hqb3acwl8r3kyGaIgGmhlT/Y2S+SA=;
+	b=W8uoKkpyp25eo33WJ0qe43CiI5HEM2gUZWHRnrmMx+dN6AgPky8uqNaOxExrHOJti/H2
+	 dEN2UsiluQL27jyREF4QCCWzE4EUM6iw8LrXqWt1ckUCuD0lsL8IMHStqXpa0o0E/S5S9
+	 a+7w40TB2FQDkmtmTO6Zk+x2G/QRiEhxDjcfgnfNs+Qm3S7VjQoeYGPOH0aXayU/8dP6u
+	 OYclBTOXs3AqjaabthEoUr5hbOApsp6S8AqNObzo/A3+H1DsrpNAhj14XmSWm7pNClpql
+	 OJ6Cv+CYjBSNUSvOHo5zDT3j7t1CxwfpqmszYqPKIOgJEfJnfhdEfbuu/qNzt/QWfKA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gaUWpDeZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F739606A32E
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 20:51:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F739606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-5804fb82ddeso3109731b6e.2
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 12:51:18 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18720606A32D
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 20:57:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18720606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gaUWpDeZ
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-680c3a138dcso1731585d50.3
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 12:57:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797627420; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EUHWnm4RIPmaixD8HaArvlKLSRlxjf8ZbBofW35TEl9U8+FnILUJgI2nMbx2r6q7Q+
+         TQcG3obLIR7RA84mYVw9Ynl811pHzs4JwJxvQqTK42/Pv+ONNQnI8eBgTqpJlG+RRp4s
+         ueD47DG7tDPXWyCniz3+CIbTZ+vFwQ5LdL/0A5W+urYk+Q2tWSjXNkkhLN+7VjMn+76V
+         p4hrVYZCBJVDuBqlEHVwfVpYPO+GE4kMpjER+hdI4Qj2i+r97gXs7yVH4sWTqEGZEsrv
+         KpqLh/06FHtUJ/H2EZqXBLvl7ywm5hJh/EFcPahhzOTrAxNutIhJbNiaVXNnRYLVFrqU
+         gnRA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=IMTfN8/Gz6BQQ9Hqb3acwl8r3kyGaIgGmhlT/Y2S+SA=;
+        fh=oTAcgh0Xw6f4WPnLkvTGNTSSgRXB+ypnm88eOu95ll4=;
+        b=c9+AtOTgCFkKhWtYRPH7zG1xhy0zVS7bVYErGNLMaLEaTcFo+gOtnnJx/SDUc/sxzL
+         GgWBlLaH0BApBUClt7ttFsWiqlCfJc4Gq4iRSBxmRY2xoDHUAsILU4v/vX5HbW/06YlN
+         oHeMHR1ECeujXHaH4TLhHF1r9a01FWtNbCFbjkZ2SGrmYTKZs+mfcephtkRyNDGEddkT
+         pCHRmTbzH2LnI3TRcWYyGh48Zj+aBiw6HX2/DMzbY600JzIAzni8hbEEBcjJVw2wDZpS
+         Gz19lQ5//ZS3PaKE8sxXA6I3UOgLJMHbAKfXxflZGKdObVSVBw4XSjaqNxFF1cuMRt4l
+         wxhA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797627420; x=1798232220; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IMTfN8/Gz6BQQ9Hqb3acwl8r3kyGaIgGmhlT/Y2S+SA=;
+        b=gaUWpDeZ7BRXd/GWMrennS+SellpMZxurQtdNESKPn8mzlwhI+eIabtHtzCCUVO1Wa
+         Ra434KtbRnucdFYoCAPO5PgkpNByoNy8zE5+hFYrrhEkWvOpSWt+7OERcaQyJXo9Hb7V
+         QLpF3b3dGt5xMU88f1lnVDwZB64N5ASmRlZtxzqJlM4nMR+eS1lI4mA8XnJn51JT2N1j
+         xOetDNZyF/ETsutx7J7t3tGoNLaxMIqksM5HOUwy6IC8YBy0oj2ks3+K+BE0Y/JWk0S2
+         VSBmvWq/apuSiftj7ucYB5fJacmQnmowXrp6fkIEj3+satKL5O4caqkd7KWTmrq3VTA1
+         ZcLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797627077; x=1798231877;
-        h=content-type:to:from:subject:message-id:date:mime-version
+        d=1e100.net; s=20260707; t=1797627420; x=1798232220;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5vBgR2I4MLFSAujgLzTrbzn3YD0xav5Kk6Eu/nPIHaM=;
-        b=ONFCGsMJwrse/SbJvXyT3DP64gat2lPGft+w0M8VOA8vT0hq0C89WPGd+2izuMKJci
-         ZxdvWepx1fdSSXq1lEKwTkKXIU24MZjO/Kwt2voXurEQJXW41gyTrDKjc8vm0gjn/dJN
-         8Vb7NA9sL82fxAi8g/NmWSwDSaQsrQReemPk3rIj0TSzV12n+vAXlWOGNRtMHdJwqppD
-         qOIpR9DX4DwTwNCRMogfO7Sq9KqD9oTdIUe7mPlKml0ztOgIQ2dbDXytH1bu3Kah5gHx
-         rDmmwIxmS1KdEj5Hc5KVZMhHhh4Ul6hR91vCF2Q86HXrvANlW1Irz4iBLjc5VSv/1Rzc
-         o3ww==
-X-Forwarded-Encrypted: i=1; AL+hErFl2aqci11kmZFIYo/3YOiWqlE/KxUucL/O+YYpqpZtbrkmqW/O3GDvZ4E2yyN2RXJVpYNuzqo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHEj9v5J/306sSyb3G/V/r1Ae064PiajG5yXULDrqhUbMOIY4H6
-	t0Zblm5A0aQGy4XUMExznEhPn7dtQFH4R0xUQaUi7Hd0zzD1q8G8aykls1vrYvsunNjAAdzrv19
-	0az2onmGnYzWPaEPyRjJnh9JYtBn3rbxaj9sjCL8a+uCTxCYRAEB5Q7Vujzo=
+        bh=IMTfN8/Gz6BQQ9Hqb3acwl8r3kyGaIgGmhlT/Y2S+SA=;
+        b=BuwO03zd1YoLDsR3XoVUKV0SghOB9iG70pgEJE+d4WqtFOC2xrLWuzWCUZCxi47pOs
+         K0cDcUiNF93a8S8HqDIGJgl9YExW+9wT885/eDbAPHEoD2n5t4P/OHe5cI65oQbJT/Dv
+         ipIkcsdQfgHz+iUnov5zJgLrITppx8Oa9Qf5nwacI6/mragtOeikA0Z9tHBNPHc9VWrT
+         DyChhhI28Z44DCcQ3gOVW2/MVXW58DbXyws/JrMH8WukxZ3JVCL6v/RMszI2pz+Os+RJ
+         zCcEIEmhV6PzQS9nflk+CZoZutmtu9VgGygCrZNmv+ZVnnsXnpmBPamr1t+nyQ8J4OGD
+         zuxw==
+X-Gm-Message-State: AB4q+uE9Zv5FOSBhBD6ykozAG/AhHMugWTf0D1XvAeOwCmSK+6PgAKoT
+	sfHAY7iXgZPN1D7doC/g3kUA0PGCANOs994JxyieIAMY/uTLAIPO+DTOq1OSpK/njLiZ/vHwdzw
+	ZeYkFACNdg6h0wnwhEBLnQyEkLAmMNI4=
+X-Gm-Gg: AZFdTZeW4Yr1CtRqfLTkdxD5JhwrXnozWGhQ+LTOAQUNHJjduw7SUTmasGp0awSfhez
+	FGoaewXcH3Hmf/34j+wCaNHIf+wxWQr/upO58Hv/ChN78hPT5+ArcgX8B3G9cKMnj33zaMQwL9V
+	9P3iFLngvJMBrhRHLWVoLdjLu/sis/iJMLA99C7cE4avWysSccyO50vo2Nwww7Zu+aMt/zvH337
+	kc6vdcpndiSR+CY88XMpzpEep6Lv2/pwu4FUjsJXgHwdgc7cnQv3H9Or6mQ1U4vfPHzyDowkz3D
+	ScbDzBQwBpXDtnPJR0uu1GUukpKMqyOSqVn4qc89+R0YPfTrSYQY9oj7iGlnrqAFVvSzJWT6ajX
+	I2APqAox9Ccs/LkjKP8nq1hFJ38wLuEE6RsTv4SyNMC1x6h4sJ7NjOD8TLxcxoSlXIW5e7t5Rls
+	qE40wr7yDwC1NzgiihP1eVvZxBd0JMgIqIJhaLAewCaYNT+fLgDra3abCLrUQRfKooUeGCE7clS
+	GQdlA==
+X-Received: by 2002:a05:690e:1189:b0:680:b867:8068 with SMTP id
+ 956f58d0204a3-680cfac53e7mr1941787d50.108.1797627419957; Fri, 18 Dec 2026
+ 12:56:59 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,224 +105,105 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:199f:b0:4e9:3412:14ac with SMTP id
- 5614622812f47-58272b9c843mr5451535b6e.33.1797627077264; Fri, 18 Dec 2026
- 12:51:17 -0800 (PST)
-Date: Fri, 18 Dec 2026 12:51:17 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b259cc5.630be696.1b3e02.005b.GAE@google.com>
-Subject: [syzbot] [net?] possible deadlock in tasklet_action_common (3)
-From: syzbot <syzbot+96b008441cedac4f8fb4@syzkaller.appspotmail.com>
-To: dmitry.torokhov@gmail.com, edumazet@google.com, kerneljasonxing@gmail.com, 
-	kuba@kernel.org, kuniyu@google.com, linux-input@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
-	syzkaller-bugs@googlegroups.com
+References: <20261218201927.1956829-1-christian.sagstetter@gmail.com>
+In-Reply-To: <20261218201927.1956829-1-christian.sagstetter@gmail.com>
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Date: Fri, 18 Dec 2026 15:56:48 -0500
+X-Gm-Features: Aa3M54rFxAz766GvZ-RbYlEb590jrftBMBrcfC8Nt6OR2sWs7p9f2DSSuOHxemo
+Message-ID: <CABBYNZKz5Y12O2TCSz0EfSTGV9qA0YixbpF+KGxNvL73GMvKeg@mail.gmail.com>
+Subject: Re: [RFC net-next v2 0/5] net: Typed peek and pull of linear skb headers
+To: Christian Sagstetter <christian.sagstetter@gmail.com>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, David Heidelberg <david@ixit.cz>, 
+	oe-linux-nfc@lists.linux.dev, Marcel Holtmann <marcel@holtmann.org>, 
+	linux-bluetooth@vger.kernel.org, Kees Cook <kees@kernel.org>, 
+	linux-hardening@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello,
+Hi,
 
-syzbot found the following issue on:
+On Fri, Dec 18, 2026 at 3:19=E2=80=AFPM Christian Sagstetter
+<christian.sagstetter@gmail.com> wrote:
+>
+> Kees suggested adding a typed pull alongside the peek, with Bluetooth
+> as the first user [1]. Both helpers derive the size and pointer type
+> from one expression, as proposed in KSPP #140 [2].
+>
+> The NCI receive path can inspect a notification header with
+>
+>         ntf =3D skb_peek_linear_obj(skb, *ntf);
+>
+> and the Bluetooth HCI receive path can consume a data header with
+>
+>         hdr =3D skb_pull_linear_obj(skb, *hdr);
+>
+> Both return NULL and leave the skb unchanged if the complete object
+> is unavailable in the linear head. A successful pull returns the
+> original address and advances skb->data by sizeof(*hdr).
+>
+> The existing skb_pull_data() takes a byte count and checks skb->len.
+> Patch 1 checks skb_headlen() there so that both the byte-count and
+> typed interfaces enforce the same bound. Is that the right place for
+> the check, and should that change go through net separately?
+>
+> Changes since v1 [4]
+>
+> - Add skb_pull_linear_obj() and use it for Bluetooth ACL, SCO and ISO
+>   headers, as suggested by Kees.
+> - Rename skb_peek_data() to skb_peek_linear_obj() to make the linear
+>   restriction explicit after feedback from Sashiko [3]. Document how
+>   callers can handle split headers.
+> - Check the linear length in skb_pull_data() and extend the KUnit case
+>   to cover the return value and skb state after a pull.
+> - Rebase on net-next db491aea7cb9.
+>
+> All 32 net_core KUnit tests and all eight virtual NCI selftests passed
+> on x86-64 User-Mode Linux. A virtual HCI controller exercised each
+> receive handler with a one-byte-short and an exact-size header. Each
+> handler rejected the short packet and decoded the expected handle
+> from the complete header.
+>
+> With GCC 16.2 on UML, the .text of hci_core.o matched the explicit
+> skb_pull_data(skb, sizeof(*hdr)) calls byte for byte. The same held
+> for ntf.o compared with explicit skb_pointer_if_linear() calls. The
+> comparison covers only the wrappers.
+>
+> The four affected objects built with W=3D1 on x86-64 under both
+> allmodconfig and allyesconfig.
+>
+> I asked OpenAI Codex to extend the KSPP #140 RFC following Kees's
+> review. It drafted the code, tests, documentation, changelogs and
+> cover letter and ran the checks above.
+>
+> [1] https://lore.kernel.org/netdev/1797527797.ba561d51f620b906@kernel.org=
+/
+> [2] https://github.com/KSPP/linux/issues/140
+> [3] https://sashiko.dev/#/patchset/20261217171114.1457818-1-christian.sag=
+stetter%40gmail.com
+> [4] https://lore.kernel.org/netdev/20261217171114.1457818-1-christian.sag=
+stetter@gmail.com/
+>
+> Christian Sagstetter (5):
+>   net: skbuff: Check the linear length in skb_pull_data()
+>   net: skbuff: Add typed helpers to peek and pull linear objects
+>   net: test: Check typed skb access at the linear data boundary
+>   NFC: nci: Use skb_peek_linear_obj() for notification headers
+>   Bluetooth: hci_core: Use skb_pull_linear_obj() for data headers
+>
+>  include/linux/skbuff.h   | 30 +++++++++++++++++++++++++
+>  net/bluetooth/hci_core.c |  6 ++---
+>  net/core/net_test.c      | 47 ++++++++++++++++++++++++++++++++++++++++
+>  net/core/skbuff.c        | 12 +++++-----
+>  net/nfc/nci/ntf.c        | 20 +++++++----------
+>  5 files changed, 94 insertions(+), 21 deletions(-)
+>
+> base-commit: db491aea7cb921dce7a66e8442d50840eca041c9
+> --
+> 2.53.0
 
-HEAD commit:    d74658b96e25 Merge tag 'drm-fixes-2026-12-16' of https://g..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=10b317d9580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=60a43c1395495820
-dashboard link: https://syzkaller.appspot.com/bug?extid=96b008441cedac4f8fb4
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15644b6d580000
+Looks like there is already something similar sent as an RFC.
 
-The issue was bisected by AI to:
-
-commit 21664814b89e1268bc48e9f641b813746a7dbaae
-Author: Eric Dumazet <edumazet@google.com>
-Date:   Sun Nov 16 20:27:17 2025 +0000
-
-    net: use napi_skb_cache even in process context
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=3161a2bb-5612-4462-8ef4-b5ea819da3a6
-
-AI-generated root cause summary:
-On CONFIG_PREEMPT_RT kernels, spin_lock_irqsave() maps to an rt_spin_lock that
-does not disable hardware interrupts, preemption, or bottom halves. When
-input_inject_event() holds &dev->event_lock via spin_lock_irqsave() and calls
-hidp_input_event() -> hidp_send_message() -> alloc_skb(..., GFP_ATOMIC),
-__alloc_skb() checks `if (!in_hardirq() && !irqs_disabled())`
-(net/core/skbuff.c:697), which unexpectedly evaluates to true on PREEMPT_RT and
-invokes local_bh_disable() / local_bh_enable() around napi_skb_cache_get(false).
-Because preemption and BH were not disabled by &dev->event_lock,
-local_bh_enable() (__local_bh_enable_ip) runs __do_softirq() inline while
-&dev->event_lock is held, acquiring tasklet_sync_callback.cb_lock in
-tasklet_action_common() and creating a circular locking dependency (and real
-deadlock) with kbd_bh -> input_inject_event(), which acquires those locks in the
-opposite order.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=96b008441cedac4f8fb4
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+96b008441cedac4f8fb4@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 21664814b89e ("net: use napi_skb_cache even in process context")
-
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Not tainted
-------------------------------------------------------
-syz-executor289/6035 is trying to acquire lock:
-ffff8880b8424460 (tasklet_sync_callback.cb_lock){+...}-{3:3}, at: spin_lock include/linux/spinlock_rt.h:45 [inline]
-ffff8880b8424460 (tasklet_sync_callback.cb_lock){+...}-{3:3}, at: tasklet_lock_callback kernel/softirq.c:934 [inline]
-ffff8880b8424460 (tasklet_sync_callback.cb_lock){+...}-{3:3}, at: tasklet_action_common+0xc5/0x600 kernel/softirq.c:984
-
-but task is already holding lock:
-ffff8880336b0270 (&dev->event_lock){+.+.}-{3:3}, at: spin_lock include/linux/spinlock_rt.h:45 [inline]
-ffff8880336b0270 (&dev->event_lock){+.+.}-{3:3}, at: class_spinlock_irqsave_constructor include/linux/spinlock.h:643 [inline]
-ffff8880336b0270 (&dev->event_lock){+.+.}-{3:3}, at: input_inject_event+0xcb/0x320 drivers/input/input.c:419
-
-which lock already depends on the new lock.
-
-
-the existing dependency chain (in reverse order) is:
-
--> #1 (&dev->event_lock){+.+.}-{3:3}:
-       rt_spin_lock+0x83/0x400 kernel/locking/spinlock_rt.c:56
-       spin_lock include/linux/spinlock_rt.h:45 [inline]
-       class_spinlock_irqsave_constructor include/linux/spinlock.h:643 [inline]
-       input_inject_event+0xcb/0x320 drivers/input/input.c:419
-       led_trigger_event+0x13b/0x220 drivers/leds/led-triggers.c:577
-       kbd_propagate_led_state drivers/tty/vt/keyboard.c:1130 [inline]
-       kbd_bh+0x1b4/0x2c0 drivers/tty/vt/keyboard.c:1309
-       tasklet_action_common+0x31c/0x600 kernel/softirq.c:995
-       handle_softirqs+0x1d4/0x6c0 kernel/softirq.c:669
-       __do_softirq kernel/softirq.c:703 [inline]
-       __local_bh_enable_ip+0x16f/0x2b0 kernel/softirq.c:325
-       local_bh_enable include/linux/bottom_half.h:33 [inline]
-       irq_forced_thread_fn+0xe9/0x120 kernel/irq/manage.c:1170
-       irq_thread+0x460/0x6d0 kernel/irq/manage.c:1278
-       kthread+0x38b/0x470 kernel/kthread.c:436
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
--> #0 (tasklet_sync_callback.cb_lock){+...}-{3:3}:
-       check_prev_add kernel/locking/lockdep.c:3209 [inline]
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
-       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
-       rt_spin_lock+0x83/0x400 kernel/locking/spinlock_rt.c:56
-       spin_lock include/linux/spinlock_rt.h:45 [inline]
-       tasklet_lock_callback kernel/softirq.c:934 [inline]
-       tasklet_action_common+0xc5/0x600 kernel/softirq.c:984
-       handle_softirqs+0x1d4/0x6c0 kernel/softirq.c:669
-       __do_softirq kernel/softirq.c:703 [inline]
-       __local_bh_enable_ip+0x16f/0x2b0 kernel/softirq.c:325
-       local_bh_enable include/linux/bottom_half.h:33 [inline]
-       __alloc_skb+0x1b1/0x7a0 net/core/skbuff.c:700
-       alloc_skb include/linux/skbuff.h:1391 [inline]
-       hidp_send_message+0xb5/0x230 net/bluetooth/hidp/core.c:108
-       hidp_send_intr_message net/bluetooth/hidp/core.c:140 [inline]
-       hidp_input_event+0x2a4/0x380 net/bluetooth/hidp/core.c:172
-       input_event_dispose+0xad/0x700 drivers/input/input.c:322
-       input_inject_event+0x216/0x320 drivers/input/input.c:424
-       evdev_write+0x328/0x4c0 drivers/input/evdev.c:533
-       vfs_write+0x29f/0xbb0 fs/read_write.c:665
-       ksys_write+0x156/0x270 fs/read_write.c:719
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-other info that might help us debug this:
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  lock(&dev->event_lock);
-                               lock(tasklet_sync_callback.cb_lock);
-                               lock(&dev->event_lock);
-  lock(tasklet_sync_callback.cb_lock);
-
- *** DEADLOCK ***
-
-locks held by syz-executor289/6035: 5, on CPU#0:
- #0: ffff8880293a4148 (&evdev->mutex){+.+.}-{4:4}, at: evdev_write+0x1b1/0x4c0 drivers/input/evdev.c:516
- #1: ffff8880336b0270 (&dev->event_lock){+.+.}-{3:3}, at: spin_lock include/linux/spinlock_rt.h:45 [inline]
- #1: ffff8880336b0270 (&dev->event_lock){+.+.}-{3:3}, at: class_spinlock_irqsave_constructor include/linux/spinlock.h:643 [inline]
- #1: ffff8880336b0270 (&dev->event_lock){+.+.}-{3:3}, at: input_inject_event+0xcb/0x320 drivers/input/input.c:419
- #2: ffffffff8f5c1740 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #2: ffffffff8f5c1740 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #2: ffffffff8f5c1740 (rcu_read_lock){....}-{1:3}, at: __rt_spin_lock kernel/locking/spinlock_rt.c:50 [inline]
- #2: ffffffff8f5c1740 (rcu_read_lock){....}-{1:3}, at: rt_spin_lock+0x1e2/0x400 kernel/locking/spinlock_rt.c:57
- #3: ffffffff8f5c1740 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #3: ffffffff8f5c1740 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #3: ffffffff8f5c1740 (rcu_read_lock){....}-{1:3}, at: class_rcu_constructor include/linux/rcupdate.h:1216 [inline]
- #3: ffffffff8f5c1740 (rcu_read_lock){....}-{1:3}, at: input_inject_event+0xd7/0x320 drivers/input/input.c:420
- #4: ffffffff8f5c1740 (rcu_read_lock){....}-{1:3}, at: __local_bh_disable_ip+0x3d/0x420 kernel/softirq.c:186
-
-stack backtrace:
-CPU: 0 UID: 0 PID: 6035 Comm: syz-executor289 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
- check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
- check_prev_add kernel/locking/lockdep.c:3209 [inline]
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
- rt_spin_lock+0x83/0x400 kernel/locking/spinlock_rt.c:56
- spin_lock include/linux/spinlock_rt.h:45 [inline]
- tasklet_lock_callback kernel/softirq.c:934 [inline]
- tasklet_action_common+0xc5/0x600 kernel/softirq.c:984
- handle_softirqs+0x1d4/0x6c0 kernel/softirq.c:669
- __do_softirq kernel/softirq.c:703 [inline]
- __local_bh_enable_ip+0x16f/0x2b0 kernel/softirq.c:325
- local_bh_enable include/linux/bottom_half.h:33 [inline]
- __alloc_skb+0x1b1/0x7a0 net/core/skbuff.c:700
- alloc_skb include/linux/skbuff.h:1391 [inline]
- hidp_send_message+0xb5/0x230 net/bluetooth/hidp/core.c:108
- hidp_send_intr_message net/bluetooth/hidp/core.c:140 [inline]
- hidp_input_event+0x2a4/0x380 net/bluetooth/hidp/core.c:172
- input_event_dispose+0xad/0x700 drivers/input/input.c:322
- input_inject_event+0x216/0x320 drivers/input/input.c:424
- evdev_write+0x328/0x4c0 drivers/input/evdev.c:533
- vfs_write+0x29f/0xbb0 fs/read_write.c:665
- ksys_write+0x156/0x270 fs/read_write.c:719
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f1c365c504e
-Code: 08 0f 85 05 e3 ff ff 49 89 fb 48 89 f0 48 89 d7 48 89 ce 4c 89 c2 4d 89 ca 4c 8b 44 24 08 4c 8b 4c 24 10 4c 89 5c 24 08 0f 05 <c3> 90 41 57 41 56 4d 89 c6 41 55 4d 89 cd 41 54 55 53 48 83 ec 08
-RSP: 002b:00007ffcccd350f8 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557e2ab400 RCX: 00007f1c365c504e
-RDX: 0000000000000030 RSI: 00007ffcccd351e0 RDI: 0000000000000009
-RBP: 00000000fffffffe R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffcccd351e0
-R13: 00007ffcccd35188 R14: 00007f1c366148e6 R15: 0000000080804506
- </TASK>
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+--=20
+Luiz Augusto von Dentz
