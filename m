@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.249
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797625812;
-	b=TdqbsGnCGAsSwqMsRg5mEWFpiYiAoozryGfQRNpp2rqM97+ZRu+YpmW8cJq8CpiVUJ9c
-	 FyzLjMsNxWSAc2TLtbs3lvXnoMJDO2PKdJ+/5t/aGa4xIXcc65NQEyXF52/6m/jlbqZqY
-	 MIZy+o3WYnwfmBWand1vA75T4Z1mLe/4PeWzKBvIZT581YOAX2aT9Q6u30uSn8cIHXRDh
-	 Xmvn50xfAnqQrYdwrtnzw84KvH2CgLQV3r7ErmWoq0RLQUfum4myvNLX2biTbrrNawYE3
-	 mMywiS+4t5UHFTNZKGZffG2XBIoFbY8TFP9cvyL1gt/GMTdyqiC/ApKi+1P9NQkh2+g==
+	t=1797626084;
+	b=kuQmeh8UTfF5Oouav9IRAtHM58mV6d/TUG+rmHf122GQSZtRM41eye303coNdjcv+ZPp
+	 H/i/bxCCdimSKHt7sev8cNOaJ98CsvoN063aJBflSaybytAwCXow6FvuWPohSr8bnxV/f
+	 1NDHspQp/aTSkGV67VBT7PBQubrwLHoeK97dHdiPYH/nhZHn89GJfnjVgZ3r8QQR2cT77
+	 24gdxm6fQYf+IW8eSrsD6AxMhOTks4IT95ubb5sXhu+1XujOcYB26mZjpU0oTWk1dK0tk
+	 uFYgEcd3xwM7a0xXLDlN+/cpc6980GE4tyWFJZ2gQ5xTN05AwSqHujzu1XnG2kBs8NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797625812;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=V5GihsEemIEYDlDlJMDlyblfliuGhx7hwYVeqh0i1O0=;
-	b=twuLbE0FOiPWMoBUFqIBCm+hssRQXW9T2i4JCUbnaXOZM6AXpJmZU+v6G8tDj9yJenkN
-	 LPd/nXzfY9sbbWcVgQH3Z7mnLf2ANcLpEmkRn3E6StX045OHEAhoMWncoOU2IhFrGqj+T
-	 YWV6jxcJ0p9ydqzUjBx6ArMKr7EgMA4Y7gS4vCQ5yPgALOMc+SEtKbeN7/uPGzBIsTZKL
-	 dWgnq92TVNXgzggBaZODACtanHOqZ44m9oviS6zJHqSuhK3VMhE8r4tq/dixAkrTq959O
-	 pkibdVSBWd4u+XLC+cXuYCzjRfRseGoHsDEYXgLOgV2DUmLg8rH80Xu3DaZpHdNw5aA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626084;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mFSyErj35PztGcq5qWpSArQWJvE7vwrYPBKSVnyI5bw=;
+	b=u4qTckVkqUajegEi9D/0/p6jvZ/exKefXGbXCtnOhzJ0m7mpWy9zHVPux22oysuHSsZZ
+	 BFGGyQLUry/UeTHa9ideiLsa7yfRcd+vvMkUF46+zE3/iPnu+AqOcxGyV4qUu8NzVSXNX
+	 C0tlllxYh+0MjJUExbjsBZBVbPIXNKVO0MOrEeiZ7IAripaS7sZ4DvrJ6Lb16xyJERc53
+	 WkkS3xOiV0g/wrVsFBK9PkZ3Pmf+7gOlODcQ6V2gMggErEInvD5rkhIbrfpE2pGacneSK
+	 xWMKCJJTj47+XFe+JFyYbZz2TjjE8snH7Rt9+gkvtwupoMVhlkSr04Op6P54uAyG2lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzhBgeXH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DwqbSQtt;
+	arc=none smtp.remote-ip=95.215.58.249
+Received: from mta1.migadu.com (out-249.mta1.migadu.com [95.215.58.249])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7328606A6BF;
-	Fri, 18 Dec 2026 20:30:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0933B606A32D
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 20:34:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0933B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzhBgeXH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CCDC1F01D43;
-	Fri, 18 Dec 2026 20:30:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797625811;
-	bh=V5GihsEemIEYDlDlJMDlyblfliuGhx7hwYVeqh0i1O0=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=AzhBgeXH6T9Bna04k8xnNCmx9Ol9cU2oGoJ7Zn559gt7ZlzVvod7uC2EAjTad22S5
-	 qSArGmVozejXLmZoYXCfH0rkGonyuFq1F4ZBUjC/XQtPcDhfagYYfW4q0TyvJOUIbj
-	 24QLKTx5sWeUmL2CncidS9W3yanNQI7LIre/x5Yvo0SBNoC3n980HPN17AYe7GKY4U
-	 OgGJCUWd0R3VKYT9eVZpXAOfAPIZN+FpL4cB5seobA8aM8Tlkly9UUU4BwJ82N8nUv
-	 cmSrSMxI7uCN4V+bKo230plbwWxa3X/kDa/Ke8i3EKbKvPzXbXrlwcx9SpY5Ps+CRN
-	 FcmLvRBkM5YmA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB4F392ED58;
-	Fri, 18 Dec 2026 20:30:11 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DwqbSQtt
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=M+komsd7LJB86wX+yijAZ3OppvvDI+zhHkqpUCSrrqs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797626081; v=1; x=1798230881;
+ b=DwqbSQttLEBrW41RCF12SMrePfVtlqs7+n5H9I1cFbcrq6svR8Kbx+t2EhwGktPqp6O9NS5L
+ l7s8yYI+R8VM0xgaFFeyFp+R+lppQvsd6RUHMv5Svt8TaHFgMAxbXSia4jFYTlRKQbB3Z1Hpe1C
+ SkB1DUcE02+f428zL6Q/7ojw=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f21d159a43b12123;
+	Fri, 18 Dec 2026 20:34:40 +0000
+X-Mizu-Trace-ID: f21d159a43b12123
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <ab18ea09-cb30-4dcd-9bdc-a457711523eb@linux.dev>
+Date: Fri, 18 Dec 2026 20:34:38 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,48 +58,76 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: dsa: qca8k: hide multicast addresses from
- "bridge
- fdb show"
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179762581002.1942103.8431435406133466346.git-patchwork-notify@kernel.org>
-Date: Fri, 18 Dec 2026 20:30:10 +0000
-References: <179707898833.2592380.187092426537116975@gmail.com>
-In-Reply-To: <179707898833.2592380.187092426537116975@gmail.com>
-To: Alex Guo <alexguo1023@gmail.com>
-Cc: ansuelsmth@gmail.com, andrew@lunn.ch, olteanv@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 1/3] dpaa2-eth: release the one-step timestamp lock on
+ Tx error paths
+To: Sasha Levin <sashal@kernel.org>, Ioana Ciornei <ioana.ciornei@nxp.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Richard Cochran <richardcochran@gmail.com>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ netdev@vger.kernel.org, linux-rt-devel@lists.linux.dev
+References: <20261218164739.3543969-1-sashal@kernel.org>
+ <20261218164739.3543969-2-sashal@kernel.org>
+Content-Language: en-US
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+In-Reply-To: <20261218164739.3543969-2-sashal@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hello:
-
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Sat, 12 Dec 2026 12:36:28 +0000 you wrote:
-> qca8k_port_mdb_add() loads multicast groups into the same ATU table that
-> holds the unicast FDB entries, with the port set in the entry's port
-> mask. qca8k_port_fdb_dump() walks the ATU with a NEXT search filtered
-> only by port and reports every entry it finds through the FDB dump
-> callback, without looking at the address type.
+On 18/12/2026 16:47, Sasha Levin wrote:
+> dpaa2_eth_tx_onestep_tstamp() takes onestep_tstamp_lock before it sends
+> a one-step PTP Sync frame, and only dpaa2_eth_free_tx_fd() releases it.
+> When skb_unclone_full() or building the frame descriptor fails,
+> __dpaa2_eth_tx() drops the frame without releasing the lock, and the
+> next Sync frame blocks the dpaa2_ptp_wq worker forever.
 > 
-> As a result, every MDB group on a qca8k user port, added with "bridge
-> mdb add" or by IGMP/MLD snooping, shows up in "bridge fdb show" as a
-> static FDB entry of that port. Running "bridge fdb del" on such an
-> address goes to qca8k_port_fdb_del() and can remove the MDB entry from
-> the hardware.
+> Release the lock on those two exits for one-step Sync frames.
 > 
-> [...]
+> Found with slockdep, a static lock-order checker. The hang was
+> reproduced in an x86_64 VM with a test module that runs the driver's Tx
+> and Tx confirmation code without DPAA2 hardware, using failslab. The
+> fix was tested only with that module, not on DPAA2 hardware or with
+> selftests.
+> 
+> Fixes: c55211892f46 ("dpaa2-eth: support PTP Sync packet one-step timestamping")
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> ---
+>   drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c | 6 +++++-
+>   1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
+> index bb3c55d84d89e..bada62a994a83 100644
+> --- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
+> +++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
+> @@ -1394,6 +1394,7 @@ static int dpaa2_eth_build_gso_fd(struct dpaa2_eth_priv *priv,
+>   static netdev_tx_t __dpaa2_eth_tx(struct sk_buff *skb,
+>   				  struct net_device *net_dev)
+>   {
+> +	bool onestep = skb->cb[0] == TX_TSTAMP_ONESTEP_SYNC;
+>   	struct dpaa2_eth_priv *priv = netdev_priv(net_dev);
+>   	int total_enqueued = 0, retries = 0, enqueued;
+>   	struct dpaa2_eth_drv_stats *percpu_extras;
+> @@ -1422,7 +1423,7 @@ static netdev_tx_t __dpaa2_eth_tx(struct sk_buff *skb,
+>   	if (unlikely(!skb)) {
+>   		/* skb_unclone_full() has already freed the skb */
+>   		percpu_stats->tx_dropped++;
+> -		return NETDEV_TX_OK;
+> +		goto err_unclone;
+>   	}
+>   
+>   	/* Setup the FD fields */
+> @@ -1515,6 +1516,9 @@ static netdev_tx_t __dpaa2_eth_tx(struct sk_buff *skb,
+>   
+>   err_build_fd:
+>   	dev_kfree_skb(skb);
+> +err_unclone:
+> +	if (onestep)
+> +		mutex_unlock(&priv->onestep_tstamp_lock);
+>   
+>   	return NETDEV_TX_OK;
+>   }
 
-Here is the summary with links:
-  - [net] net: dsa: qca8k: hide multicast addresses from "bridge fdb show"
-    https://git.kernel.org/netdev/net-next/c/88d6fba86ab5
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
