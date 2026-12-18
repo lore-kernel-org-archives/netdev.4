@@ -1,117 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797573202;
-	b=ljlx5CqlDOCvaI75g1PtO7NxOdjE7uxlXlrLIiwMiKUV7h6fThl95ad2O/gu/+zfDApg
-	 Zl41np9pU1xxFPCGxqUkF3W7ed7JDdrHlkiLnuhdbB74DkvYtNBLX4L3MElMphujZF3OG
-	 Dk5NpsdQnzD9M+qMxb8YKE1WCBO2w+Z9IAr903RTdlRMh4vEYCW+Y98LK+wJQqk2cBJRt
-	 OTmUgBGnLGh1h7a0S89DjDzzeEDJb5ndPv/WHtI5RGiHrXkpGwKhyecRcpeXTjaxNJtzs
-	 DYUurIxlXp2jF3nK5HqA78TDtA6pUfajGwjmAPy9qLWmjgjYmBGKkuNGmD6fJo8l1cQ==
+	t=1797573637;
+	b=fHS871vU05IcipCnxwe821T4zQMGzNGsC2cViFW3kdSwY+HObMUKXOeStpMOuJaaqIrs
+	 rDdYS9E4b8MtAf7Xrx3KENwcBuCuxXms/0iVXrdj4uGpUYeg+o8fflFQtUZ0HOtTF0jJc
+	 h5eKm1manJ4+teaXiLnTDKyQB4qfxFkTzyALIRu1fPXDFafOF24TET1JQw3Dvuzlz+1LU
+	 exp5wfrhJi/zs81sEhHuclysYP1eL1HlopmE8RcK2Prs0Jw5/RKI9+iz6P0J2KvldZATh
+	 AK7A6epye7ZmzR2UQ50nnzLUuLiUGBCOqAgj9P1ZEOsS3ZmxJQEyWjJC9MKwSKxcHJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797573202;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
-	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=moTUWXJ/aMoitMB5wH6VlVnu1QFjryz7Yuc/OTxd8iQ=;
-	b=S90UOS3b7FQ2GVI3Syp1YvCWRP+8MYmZnDVF5mAG1ad5ZGm7sOPfaC6blsQKB2jSTeZZ
-	 ULYuJ36pdwtpoFjULCD2urZx4CgrXCjWRZi9tz7cywRuFyDefvMTzg95GkFEi/295S07Z
-	 +9YOVeQLL2MCrHLtuFAe5/LoKRYh50eyY9LLlgXtteqhs94RT3GXWeusZFKgCQ1oMwCjb
-	 qdhVLaMhuttrUzLqixqW+hXb9A9/BRwUeCRsFr7WWMpd0qiKQB9helXXLG9H2DY7Bj8OL
-	 qfQ9+6M4IpeZTO1GtfYFUGORXWnU0MuPBJ4UHly6TPZP1a0/gNJtqi0SkeuJLrmsXpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797573637;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ZEh8v92HguP51B26qwfOJBvhrQcUU1a7zOg6jayyjvY=;
+	b=lDDdNiwA+N36OTfK/zMx7OJ+JM52Qix9wT+1Kh367Xs5G0HdJIgBpuA61QqnJtfREv6g
+	 vNVi7HeJGErOE4X7lS+i7wm0z2lgHe9fgsVDGLC9nxzmGHhpFkJg/v7O1d+MVQUR07Jr3
+	 Q4lB8Yh0TFVGlmP6EBxqcYL2mK2+691+s8JYtYCvR3IYMr4Gr1e4iv8PpkoCb/e5Gfwo7
+	 956MamvBjwzPSxJHWTAo9tFFCgtBknSoRjMJXxFi4wk9pVlvkfaS3I4b9V8jWq/YOf+bm
+	 CUxCpTytPiWbMUqpRwHs6djnOekqsq9ZMvQPN2hahxC782oKur/lXmlJggTYzWveWnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=coN5U7hA;
-	arc=none smtp.remote-ip=209.85.161.98
-Received: from mail-oo1-f98.google.com (mail-oo1-f98.google.com [209.85.161.98])
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=YCUCKoK2;
+	arc=none smtp.remote-ip=74.125.82.226
+Received: from mail-dy1-f226.google.com (mail-dy1-f226.google.com [74.125.82.226])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C7B2606A31D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 05:53:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C7B2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0853F606A32E
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 06:00:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0853F606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=coN5U7hA
-Received: by mail-oo1-f98.google.com with SMTP id 006d021491bc7-7255d0d41ccso881863eaf.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 21:53:21 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797573200; x=1798178000;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=moTUWXJ/aMoitMB5wH6VlVnu1QFjryz7Yuc/OTxd8iQ=;
-        b=jhOcXzdcH5L96uMLQLG52NW9Aj8xVQtQ230kWjCBbQA165RWcPVkp4QdsLswG7J/u2
-         bxiNVlwda/s53AEgOFyqfUQzqsWwptvexG4kxX8ieQ1vKJKGejmkFHSYtfiT+Ouhvcdc
-         I3JsvbNf7WaqVZmG0Hu6LQJNNjckCT2F06l6hOdv4doH3utvd9XD1mFejZLVprdxdx3/
-         DCGymjgYYozKpegQwcSTGgK689DgoAynpyl27mnLO0p2awWgYXWp8vkVO9B2F0Kkh89Y
-         q64y1QSpuOUmYu8NNxIgTtTp7sB4ucTkiY58I0STrFJrV9zMGSsPrR0m1xXFc9u8QW6q
-         i7Kw==
-X-Gm-Message-State: AB4q+uHSSyg4QQtrGC9aBiPBiyEN5sOp2tSIY3der2204oF2hBUjsddY
-	ndPkQqxYfdhjTLPlrKcAi5lO05aVoR4D9/KKtHaKOktkSg/hnv/uDEQKlKumWLKTr7oJlbyr5bl
-	5ONjHACgmaryFVGkQSlca4VM4QvhP9PanNY7rZ9kRq6kcEi5dHXvPo5Tod+38umJ0oszHL2plMc
-	Ohq8Ggw7l+BXaLf6IPXKPLH0fxc3iBkxdFsaNhsCGWfSZVadKjuxg+q4f1SRb3ozvRpNoQJpw04
-	hiA3EtvvQ==
-X-Gm-Gg: AZFdTZeYpR5o1nc1lvArPQQowG7GDS0WOJGB779go+g3AB4fy0n0js6nXmA1KZsETHD
-	kZPSYZzFCieCXBPZ7o+n5mDDBDPVKCfEYujhzPkxRrH9lt5SGnmpl7YXg3FSf7Ar1KVvFJK2eai
-	udFVkSU6hqxjkUsiQywIwRKB/iPiuaVl4yb0a5TrU3L+Yib3kuVvdhV5uQ4iq8pTHSupPehuHiG
-	CmN9CURebahMkdtJ1qAGBxPFOSUSCqBHnSo1lxnHtWDYPLhPpsGsD1u6m+NCqB0E1HHCHD7LccC
-	mc/pGTzDZEUrnFoILxSGPGM+Wg9Qx/Fb09TJp3ZBa6bQafCy+KGE5VTeSgLgt4WBGDiXNJqE+qW
-	uCVUDGbXUNC80oa0h9JoauErrJqIEbMnNIvYGDKzSnecTj7wqzF1W9xPfLUmW+RTzM8k41oGHhB
-	8wc2YoDLU5y/lINij2Vm3ZaPoDq4KiFOrtnJ63C5W2XC0x
-X-Received: by 2002:a05:6820:1f08:b0:724:ade3:960d with SMTP id 006d021491bc7-725df34a196mr3201192eaf.46.1797573200068;
-        Thu, 17 Dec 2026 21:53:20 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
-        by smtp-relay.gmail.com with ESMTPS id 46e09a7af769-865961506acsm385259a34.4.2026.12.17.21.53.19
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 17 Dec 2026 21:53:20 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f51aeea895so22246465ad.3
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 21:53:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=YCUCKoK2
+Received: by mail-dy1-f226.google.com with SMTP id 5a478bee46e88-3869f03af6aso381991eec.1
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 22:00:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797573198; x=1798177998; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+        d=andrii.net; s=gmail-2025; t=1797573635; x=1798178435; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZEh8v92HguP51B26qwfOJBvhrQcUU1a7zOg6jayyjvY=;
+        b=YCUCKoK28PT+xUGcw5bRW6Fau/Fia8MlNA2N3l9dy+X3VmCtslva7XjDv6gzHh1MaA
+         Ax0Gyx7RhH1QjW2CXRXGT3nS22I3ERziN9zrAd7Ak0vFAYPFCmZ2bHt0SmpguMsoVHxY
+         23i7f/PUigmixiPNSMmxhVbvWM+IFkXVLyHFh1sdMBLfuNS6x/bqvBAjNlQ81qoEkFm3
+         Q/WKDybw5gaoxWQGK19Yw+ha5E57jWPrD/orb4IF+ZTmGz0PHZSPHWfhfoE16x/udWPz
+         zweDBX7qpw743FwUBsJ1eLLxKdUC4ovjCz19jFKoCYDV9zATxfjopBDEI9kVFBJDsW3S
+         uBBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797573635; x=1798178435;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=moTUWXJ/aMoitMB5wH6VlVnu1QFjryz7Yuc/OTxd8iQ=;
-        b=coN5U7hAUepCTERT/0q86yiV4+DhwIszuF4Z6PmzOxN1nCDU+3IhIU0AQLC5BS+d+j
-         5rmrpnFWKe9qLECkfBB4gGrK9evwtAO+quByJtq6cNn7eP+la/3LRm2Fb3YHsxZDGAGC
-         SOgUd+FVh1MredUZrqyQ9QmzFC5eSrltevQqs=
-X-Received: by 2002:a17:903:22ce:b0:2ed:8bce:aa38 with SMTP id d9443c01a7336-2f548899459mr39816855ad.3.1797573197947;
-        Thu, 17 Dec 2026 21:53:17 -0800 (PST)
-X-Received: by 2002:a17:903:22ce:b0:2ed:8bce:aa38 with SMTP id d9443c01a7336-2f548899459mr39816585ad.3.1797573197298;
-        Thu, 17 Dec 2026 21:53:17 -0800 (PST)
-Received: from H5-S1 ([192.19.203.250])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cc439bsm90780925ad.57.2026.12.17.21.53.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 21:53:16 -0800 (PST)
-From: Vikas Gupta <vikas.gupta@broadcom.com>
-To: davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	andrew+netdev@lunn.ch,
-	horms@kernel.org
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bhargava.marreddy@broadcom.com,
-	rahul-rg.gupta@broadcom.com,
-	vsrama-krishna.nemani@broadcom.com,
-	rajashekar.hudumula@broadcom.com,
-	dharmender.garg@broadcom.com,
-	ajit.khaparde@broadcom.com,
-	Vikas Gupta <vikas.gupta@broadcom.com>
-Subject: [PATCH net-next v2 8/8] bnge: add ethtool set_channels/get_channels support
-Date: Fri, 18 Dec 2026 11:22:25 +0530
-Message-ID: <20261218055227.1230321-9-vikas.gupta@broadcom.com>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261218055227.1230321-1-vikas.gupta@broadcom.com>
-References: <20261218055227.1230321-1-vikas.gupta@broadcom.com>
+        bh=ZEh8v92HguP51B26qwfOJBvhrQcUU1a7zOg6jayyjvY=;
+        b=EcHqnDYH5EyTM5OXsVhCDOFD4bzqrqVgBGrWTGCV7m8kx4fANMSCTfSTwKP1kpSaCS
+         EF47EsWLI01zbzr22GgEHMY+eNUKxCO9n+o4nF6HD47imNAhwckykvOuWt5gvC7Y/3bK
+         44OaXr+NM3yxYuj3c6s9Ooh/OIFWX8Wu3+ZjfViHvtwGiNRcF+Ag9fi9j5uc8AO0Ih6d
+         PFiQgNAR4lKHOhfEo53/o7Jdt2CWS/GJhKlUdJE2BzHdx2xXgfwk6gMi47R51y3J7ZAO
+         S0zXFelHjB0jiWMaeGdDdoUrP1fVAa+ieBtgoDnoM+gwxBbUhj72txja33ikcfztKsKb
+         apmg==
+X-Forwarded-Encrypted: i=1; AL+hErF+SzzW4NIiKkKkxmI0KUnfhVHPZmobqFDfoiH1O4rUU08+xZVVrZyl2vQhfC+VY0HW/SN5PLQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7BxZCHRyPa4876IxxO1bclTlCAb78pbVAgh3g9JY9FxDsdx1p
+	3Vw5d7bfjmNUMsXwck6Mc3n+VhGISD3EbRT6SSMe2e1E3q7vlbSZVwy1n3qbyXhFzghH4OFbE+e
+	5o0+fMHk6o5UQL+XLJy2cCHmI4K8RXErASA7JGdR1xhM4MC8OR8Yt
+X-Gm-Gg: AZFdTZcBdHn9bruhvZkcDnr2wFWlrYW19aDYBgSsP+JETJedIUIxETGI62tLob0HLC+
+	dyf8Vl/wPXPuYs+0TyB/ueK0gUNHZMTtybeSga6EPUzqxPPi10YK4f0r5Buqr8+Pr4NFtdpa35/
+	nX4RkcIShOBsZ07BTV/04XCdlk18zb3+1X7kSBbTbTPufcebM1ITCNbsr7zYcXHPTM8dvfzSwJW
+	ZB831CgdZB42uFsw6sd6Vr9gRvhK+JvwmzbsehEIngoyLB6/cjcGROYNjLy6Hlj84v7wjXVuVJa
+	4giW50utnGw3AQU8A22hpUey2/skRSN1SFNlczCNpkdoT15SOjR+XU3p+3edomv0tfT6czmDka8
+	OFy3rMa0BC5kv+UkCi069wNEI/so7eYI3ZmIAjg==
+X-Received: by 2002:a05:7300:1485:b0:38a:2582:f241 with SMTP id 5a478bee46e88-38a658dff0emr8452531eec.8.1797573634812;
+        Thu, 17 Dec 2026 22:00:34 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-38a418b5f0asm1016750eec.6.2026.12.17.22.00.34
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 17 Dec 2026 22:00:34 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Christian Hopps <chopps@labn.net>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH ipsec v2] xfrm: iptfs: report too-big packets after releasing x->lock
+Date: Thu, 17 Dec 2026 22:00:33 -0800
+Message-ID: <730af152-1c74-4eea-a3bb-110b3260f681@mid.andrii.net>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -121,790 +102,113 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Transfer-Encoding: 7bit
 
-Add the get_channels and set_channels ethtool ops so that the number of
-RX, TX and combined channels can be queried and changed.
+iptfs_output_collect() drops segments that do not fit a dont-frag SA
+while holding x->lock, and the error it reports can be an ICMP error
+routed back into an IP-TFS SA. When that is the same SA, the CPU spins
+on the lock it holds:
 
-The NQ structures, NQ0, the IRQ table and the IRQ slots never change
-with the channel count. A new count only changes how many NQs are in
-use, the memory of the layout and which data IRQs the open requests.
+  watchdog: BUG: soft lockup - CPU#0 stuck for 45s! [swapper/0:0]
+   iptfs_output_collect+0x275/0x5b0
+   __icmp_send+0x59d/0xa90
+   iptfs_output_collect+0x424/0x5b0
 
-While the interface is up, a change first builds all memory of the new
-layout with bnge_dev_mem_build(), next to the running one: the ring
-map, the descriptor rings, the page pools and the RX buffers.
-bnge_calc_ring_layout() gives the ring counts of the new layout without
-committing them. If the build fails, nothing has changed: the layout,
-the RSS table, the RSS contexts and the user rules stay as they were,
-and traffic keeps flowing. Only then is the old datapath closed, the
-new counts committed with bnge_set_channel_count() and the prebuilt
-memory brought up. Both layouts are held in memory for that moment.
-While the interface is down, a change only commits the counts, and the
-next open builds the memory.
+When a hub forwards between two spokes in both directions, two CPUs
+each wait for the other's lock.
 
-The limits come from the resource pool and from what RoCE holds at that
-moment. bnge_check_channels() checks a request against the pool rings
-and against bnge_l2_nq_limit(), so a request that does not fit is
-refused and nothing changes. The VNICs of the user's RSS contexts count
-against the pool's RSS contexts, as when a context is created. Whoever
-takes the netdev instance lock first keeps the free vectors: RoCE
-registration claims the slots below the lowest slot L2 uses, and a
-channel change cannot grow into slots RoCE holds until it unregisters.
+Keep the size check where it is, but move the too-big segments to a
+local list and report them once x->lock is released.
 
-Combined channels and separate RX and TX channels are both supported.
-The size of the RSS tables follows the RX count in blocks of 64 entries.
-The ethtool core checks the existing indirection tables before calling
-set_channels. This includes default tables of additional RSS contexts
-and the main table when it has been configured by the user. If an entry
-references an RX queue that would be removed, the user must first update
-or remove the context or reset the main table as appropriate. BNGE also
-refuses a table size change while any user-configured indirection table
-exists. For an accepted layout, rebuild the default tables to match the
-new RX count and preserve user-configured tables.
-
-In separate mode, ethtool -l reports an RX/TX pair that fits the shared
-NQ budget. Growing the two limits together avoids advertising independent
-maxima whose combination would overcommit the budget. RoCE registration
-can lower the reported limits while keeping the current L2 layout. The
-ethtool core carries omitted counts forward and checks them against the
-new maxima before calling the driver. If the current RX count exceeds
-the reported maximum, a TX-only update fails until RX is also supplied
-within the reported limit. For example, if the active layout is RX 5
-and TX 3 and the reported limits fall to RX 4 and TX 4, use
-'ethtool -L eth0 rx 4 tx 2' to lower TX. The same rule applies to TX if
-its current count exceeds the reported maximum.
-
-The RX rings a channel needs follow the aggregation ring requirement.
-bnge_max_channels() and bnge_check_channels() count one RX ring per
-channel while jumbo frames and TPA are off, and two otherwise.
-
-With separate channels the TX statistics of ethtool -S are named txq0,
-txq1 and so on by TX queue, not by the number of the NQ that serves
-them.
-
-If bringing up the new layout fails after the old one is closed, for
-example on a firmware error or a failed allocation, restore the old
-counts and reopen with newly built memory. If that fails too, close the
-interface. bnge_close() skips the datapath teardown when the datapath
-is already down. Nothing the user set is dropped, so the restore only
-has to bring the tables back to the old size.
-
-Split the firmware handshake out of bnge_open_core(), so that a channel
-change can reopen the datapath without sending FUNC_DRV_IF_CHANGE.
-__bnge_open_core() takes the memory the caller built, or builds it
-itself when given none.
-
-The ethtool core must hold RTNL for the op, because the reopen calls
-netif_set_real_num_queues().
-
-Signed-off-by: Vikas Gupta <vikas.gupta@broadcom.com>
-Reviewed-by: Dharmender Garg <dharmender.garg@broadcom.com>
+Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress) handling")
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
 ---
- .../net/ethernet/broadcom/bnge/bnge_ethtool.c |  79 ++++++-
- .../net/ethernet/broadcom/bnge/bnge_netdev.c  | 135 +++++++++--
- .../net/ethernet/broadcom/bnge/bnge_netdev.h  |   2 +
- .../net/ethernet/broadcom/bnge/bnge_resc.c    | 219 +++++++++++++++---
- .../net/ethernet/broadcom/bnge/bnge_resc.h    |  10 +
- .../net/ethernet/broadcom/bnge/bnge_vnic.c    |  52 +----
- .../net/ethernet/broadcom/bnge/bnge_vnic.h    |   1 -
- 7 files changed, 396 insertions(+), 102 deletions(-)
+v2: rebased onto ipsec master, where "xfrm: iptfs: report the too big
+error to the frame's own socket" dropped the sk argument of
+iptfs_is_too_big(); the report helper loses it as well. No other
+change.
+v1: https://lore.kernel.org/netdev/4eee16d5-40d6-4808-98f4-3e011e7a4c3f@mid.andrii.net/
 
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c b/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
-index a3067488b878..e4c23b8d193f 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
-@@ -334,12 +334,17 @@ static bool is_rx_ring(struct bnge_dev *bd, u16 ring_num)
- 	return ring_num < bd->rx_nr_rings;
+Found by an AI code review agent. Reproduced on ipsec master without
+kernel changes or fault injection. Tested with a kselftest, available
+to the maintainers on request: without this patch it locks up the
+machine; with it the test passes. Under KCSAN no race was reported
+near the change, and a bounded model check (CBMC) of the function
+finds no lock nesting and, for every segment, the same outcome as
+before.
+The patch was written with an AI coding assistant and reviewed by the
+submitter.
+
+ net/xfrm/xfrm_iptfs.c | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+index b5957d013ebd..36bdd62854ae 100644
+--- a/net/xfrm/xfrm_iptfs.c
++++ b/net/xfrm/xfrm_iptfs.c
+@@ -1836,11 +1836,8 @@ static int iptfs_get_cur_pmtu(struct xfrm_state *x, struct xfrm_iptfs_data *xtfs
+ 	return pmtu;
  }
  
--static bool is_tx_ring(struct bnge_dev *bd, u16 ring_num)
-+/* First NQ that serves a TX ring: the TX rings follow the RX rings when the
-+ * channels are separate.
-+ */
-+static u16 bnge_tx_nq_base(struct bnge_dev *bd)
+-static int iptfs_is_too_big(struct sk_buff *skb, u32 pmtu)
++static void iptfs_report_too_big(struct sk_buff *skb, u32 pmtu)
  {
--	u16 tx_base = 0;
-+	return (bd->flags & BNGE_EN_SHARED_CHNL) ? 0 : bd->rx_nr_rings;
-+}
- 
--	if (!(bd->flags & BNGE_EN_SHARED_CHNL))
--		tx_base = bd->rx_nr_rings;
-+static bool is_tx_ring(struct bnge_dev *bd, u16 ring_num)
-+{
-+	u16 tx_base = bnge_tx_nq_base(bd);
- 
- 	return ring_num >= tx_base && ring_num < (tx_base + bd->tx_nr_rings_per_tc);
- }
-@@ -451,9 +456,11 @@ static void bnge_get_strings(struct net_device *dev, u32 stringset, u8 *buf)
- 	struct bnge_dev *bd = bn->bd;
- 	u32 i, j, num_str;
- 	const char *str;
-+	u16 tx_base;
- 
- 	switch (stringset) {
- 	case ETH_SS_STATS:
-+		tx_base = bnge_tx_nq_base(bd);
- 		for (i = 0; i < bd->nq_nr_rings; i++) {
- 			if (is_rx_ring(bd, i))
- 				for (j = 0; j < NUM_RING_Q_HW_STATS; j++) {
-@@ -464,8 +471,8 @@ static void bnge_get_strings(struct net_device *dev, u32 stringset, u8 *buf)
- 			if (is_tx_ring(bd, i))
- 				for (j = 0; j < NUM_RING_Q_HW_STATS; j++) {
- 					str = bnge_ring_q_stats_str[j];
--					ethtool_sprintf(&buf, "txq%d_%s", i,
--							str);
-+					ethtool_sprintf(&buf, "txq%d_%s",
-+							i - tx_base, str);
- 				}
- 			num_str = bnge_get_num_tpa_ring_stats(bd);
- 			if (!num_str || !is_rx_ring(bd, i))
-@@ -2041,8 +2048,66 @@ static void bnge_get_regs(struct net_device *dev, struct ethtool_regs *regs,
- 	}
- }
- 
-+static void bnge_get_channels(struct net_device *dev,
-+			      struct ethtool_channels *channel)
-+{
-+	struct bnge_net *bn = netdev_priv(dev);
-+	struct bnge_dev *bd = bn->bd;
-+	u16 max_rx, max_tx;
-+
-+	channel->max_combined = bnge_max_channels(bd, true);
-+
-+	/* RX and TX channels share the NQs, so report a pair that can be set
-+	 * together, not two values that each need the other side at 1.
-+	 */
-+	bnge_max_separate_channels(bd, &max_rx, &max_tx);
-+	channel->max_rx = max_rx;
-+	channel->max_tx = max_tx;
-+	channel->max_other = 0;
-+
-+	if (bd->flags & BNGE_EN_SHARED_CHNL) {
-+		channel->combined_count = bd->rx_nr_rings;
-+	} else {
-+		channel->rx_count = bd->rx_nr_rings;
-+		channel->tx_count = bd->tx_nr_rings_per_tc;
-+	}
-+}
-+
-+static int bnge_set_channels(struct net_device *dev,
-+			     struct ethtool_channels *channel)
-+{
-+	struct bnge_net *bn = netdev_priv(dev);
-+	bool sh = !!channel->combined_count;
-+	u32 rx, tx;
-+	int rc;
-+
-+	if (channel->other_count)
-+		return -EINVAL;
-+
-+	if (sh && (channel->rx_count || channel->tx_count))
-+		return -EINVAL;
-+
-+	if (!sh && (!channel->rx_count || !channel->tx_count))
-+		return -EINVAL;
-+
-+	rx = sh ? channel->combined_count : channel->rx_count;
-+	tx = sh ? channel->combined_count : channel->tx_count;
-+	if (rx > U16_MAX || tx > U16_MAX)
-+		return -EINVAL;
-+
-+	rc = bnge_change_channels(bn, rx, tx, sh);
-+	if (rc == -ENOSPC)
-+		netdev_warn(dev, "Not enough resources for the channels\n");
-+
-+	return rc;
-+}
-+
- static const struct ethtool_ops bnge_ethtool_ops = {
- 	.cap_link_lanes_supported	= 1,
-+	/* A channel change calls netif_set_real_num_queues() when it reopens
-+	 * the device, which needs RTNL; the instance lock alone is not enough.
-+	 */
-+	.op_needs_rtnl		= ETHTOOL_OP_NEEDS_RTNL_SCHANNELS,
- 	.get_link_ksettings	= bnge_get_link_ksettings,
- 	.set_link_ksettings	= bnge_set_link_ksettings,
- 	.get_drvinfo		= bnge_get_drvinfo,
-@@ -2077,6 +2142,8 @@ static const struct ethtool_ops bnge_ethtool_ops = {
- 	.set_rxnfc		= bnge_set_rxnfc,
- 	.get_regs_len		= bnge_get_regs_len,
- 	.get_regs		= bnge_get_regs,
-+	.get_channels		= bnge_get_channels,
-+	.set_channels		= bnge_set_channels,
- };
- 
- void bnge_set_ethtool_ops(struct net_device *dev)
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-index d7ffa31b9457..56ca8c0f06d6 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-@@ -3269,10 +3269,42 @@ static int bnge_open_hw(struct bnge_net *bn)
- 	return rc;
- }
- 
-+/* Bring up the datapath of the committed layout. @dm is memory that the
-+ * caller already built for that layout, or NULL to build it here. Either way
-+ * @dm is consumed. The firmware handshake is done by the caller.
-+ */
-+static int __bnge_open_core(struct bnge_net *bn, struct bnge_dev_mem *dm)
-+{
-+	struct bnge_dev_mem local = {};
-+	int rc;
-+
-+	if (!dm) {
-+		dm = &local;
-+		bnge_get_ring_layout(bn->bd, &dm->lay);
-+		rc = bnge_dev_mem_build(bn, dm);
-+		if (rc) {
-+			netdev_err(bn->netdev, "bnge_dev_mem_build err: %d\n",
-+				   rc);
-+			return rc;
-+		}
-+	}
-+
-+	bnge_nq0_suspend(bn);
-+	bnge_dev_mem_publish(bn, dm);
-+
-+	rc = bnge_open_hw(bn);
-+	if (!rc)
-+		return 0;
-+
-+	bnge_dev_mem_unpublish(bn, &local);
-+	bnge_dev_mem_free(bn, &local);
-+	bnge_nq0_resume(bn);
-+	return rc;
-+}
-+
- static int bnge_open_core(struct bnge_net *bn)
- {
- 	struct bnge_dev *bd = bn->bd;
--	struct bnge_dev_mem dm = {};
- 	int rc;
- 
- 	netif_carrier_off(bn->netdev);
-@@ -3283,25 +3315,10 @@ static int bnge_open_core(struct bnge_net *bn)
- 		return rc;
- 	}
- 
--	bnge_get_ring_layout(bd, &dm.lay);
--	rc = bnge_dev_mem_build(bn, &dm);
--	if (rc) {
--		netdev_err(bn->netdev, "bnge_dev_mem_build err: %d\n", rc);
--		goto err_if_change;
--	}
--
--	bnge_nq0_suspend(bn);
--	bnge_dev_mem_publish(bn, &dm);
--
--	rc = bnge_open_hw(bn);
--	if (!rc)
+-	if (skb->len <= pmtu)
 -		return 0;
-+	rc = __bnge_open_core(bn, NULL);
-+	if (rc)
-+		bnge_hwrm_if_change(bd, false);
- 
--	bnge_dev_mem_unpublish(bn, &dm);
--	bnge_dev_mem_free(bn, &dm);
--	bnge_nq0_resume(bn);
--err_if_change:
--	bnge_hwrm_if_change(bd, false);
- 	return rc;
- }
- 
-@@ -3573,7 +3590,11 @@ static int bnge_close(struct net_device *dev)
- {
- 	struct bnge_net *bn = netdev_priv(dev);
- 
--	bnge_close_core(bn);
-+	/* A channel change that could not restore its old layout leaves the
-+	 * datapath down while the device is still up for the stack.
-+	 */
-+	if (test_bit(BNGE_STATE_OPEN, &bn->bd->state))
-+		bnge_close_core(bn);
- 	bnge_hwrm_shutdown_link(bn->bd);
- 	bnge_hwrm_if_change(bn->bd, false);
- 
-@@ -3585,6 +3606,80 @@ static int bnge_close(struct net_device *dev)
- 	return 0;
- }
- 
-+/* Move to a new channel layout. The NQ structures, NQ0, the IRQ table and the
-+ * slots stay as they are. While the interface is up, all memory of the new
-+ * layout is built first, while the old layout keeps carrying traffic, so that
-+ * an allocation failure leaves the device as it was: same layout, same RSS
-+ * table and contexts, same rules. Only then is the old datapath closed and the
-+ * new one brought up. If that fails, the old counts come back and the RSS
-+ * tables follow them again. A request whose RSS tables cannot follow the new
-+ * size is refused first, with nothing changed. Called with the netdev instance
-+ * lock and RTNL held.
-+ */
-+int bnge_change_channels(struct bnge_net *bn, u16 rx, u16 tx_per_tc,
-+			 bool shared)
-+{
-+	bool old_shared = !!(bn->bd->flags & BNGE_EN_SHARED_CHNL);
-+	bool running = netif_running(bn->netdev);
-+	u16 old_tx = bn->bd->tx_nr_rings_per_tc;
-+	u16 old_rx = bn->bd->rx_nr_rings;
-+	struct bnge_dev *bd = bn->bd;
-+	struct bnge_dev_mem *dm;
-+	int rc;
-+
-+	rc = bnge_check_channels(bd, rx, tx_per_tc, shared);
-+	if (rc)
-+		return rc;
-+
-+	if (rx == old_rx && tx_per_tc == old_tx && shared == old_shared)
-+		return 0;
-+
-+	rc = bnge_check_rss_resize(bd, rx);
-+	if (rc)
-+		return rc;
-+
-+	if (!running) {
-+		/* No layout memory exists while the interface is down. */
-+		bnge_set_channel_count(bd, rx, tx_per_tc, shared);
-+		return 0;
-+	}
-+
-+	dm = kzalloc_obj(*dm);
-+	if (!dm)
-+		return -ENOMEM;
-+
-+	bnge_calc_ring_layout(bd, rx, tx_per_tc, shared, &dm->lay);
-+	rc = bnge_dev_mem_build(bn, dm);
-+	if (rc) {
-+		kfree(dm);
-+		netdev_warn(bn->netdev,
-+			    "Cannot build %u channels, rc: %d, layout unchanged\n",
-+			    rx, rc);
-+		return rc;
-+	}
-+
-+	bnge_close_core(bn);
-+	bnge_set_channel_count(bd, rx, tx_per_tc, shared);
-+	rc = __bnge_open_core(bn, dm);
-+	kfree(dm);
-+	if (!rc)
-+		return 0;
-+
-+	/* Bringing up the new layout failed after the old one was closed, for
-+	 * example on a firmware error or a failed allocation. Bring the old
-+	 * layout back.
-+	 */
-+	netdev_err(bn->netdev, "Channel change failed rc: %d, restoring %u\n",
-+		   rc, old_rx);
-+	bnge_set_channel_count(bd, old_rx, old_tx, old_shared);
-+	if (__bnge_open_core(bn, NULL)) {
-+		netdev_err(bn->netdev, "Old layout not restored, closing\n");
-+		netif_close(bn->netdev);
-+	}
-+
-+	return rc;
-+}
-+
- static void bnge_get_queue_stats_rx(struct net_device *dev, int i,
- 				    struct netdev_queue_stats_rx *stats)
- {
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h
-index 470502502ed6..52112437a422 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h
-@@ -464,6 +464,8 @@ struct bnge_net {
- int bnge_netdev_alloc(struct bnge_dev *bd, int max_irqs);
- void bnge_netdev_free(struct bnge_dev *bd);
- void bnge_set_ring_params(struct bnge_dev *bd);
-+int bnge_change_channels(struct bnge_net *bn, u16 rx, u16 tx_per_tc,
-+			 bool shared);
- 
- #if (BNGE_PAGE_SHIFT == 16)
- #define MAX_RX_PAGES_AGG_ENA	1
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-index d2e866863123..974148ab030d 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-@@ -304,6 +304,20 @@ void bnge_disable_roce(struct bnge_dev *bd)
- 	bnge_release_roce_share(bd);
- }
- 
-+/* VNICs in use: the default and the NTUPLE VNIC, plus one per RSS context. */
-+static u16 bnge_total_vnics(struct bnge_dev *bd)
-+{
-+	u16 vnics = BNGE_BASE_VNICS;
-+
-+	if (bd->netdev) {
-+		struct bnge_net *bn = netdev_priv(bd->netdev);
-+
-+		vnics += bn->num_rss_ctx;
-+	}
-+
-+	return vnics;
-+}
-+
- static u16 bnge_pool_channels(struct bnge_dev *bd, bool shared, bool agg)
- {
- 	const struct bnge_hw_rings *pool = &bd->l2_res_pool;
-@@ -325,15 +339,108 @@ static u16 bnge_pool_channels(struct bnge_dev *bd, bool shared, bool agg)
- 	ch = min_t(u16, ch, pool->cmpl / (tcs + 1 + xdp));
- 	ch = min_t(u16, ch, pool->stat / nq_per);
- 	ch = min_t(u16, ch, BNGE_MAX_RSS_TABLE_ENTRIES);
--	/* Each RSS context addresses one block of the indirection table, and the
--	 * default and the NTUPLE VNIC each need a full set of them.
-+	/* Each RSS context addresses one block of the indirection table, and
-+	 * every VNIC needs a full set of them: the default, the NTUPLE and
-+	 * those of the user's RSS contexts.
+-
+ 	/* We only send ICMP too big if the user has configured us as
+ 	 * dont-fragment.
  	 */
--	while (ch && bnge_cal_nr_rss_ctxs(ch) * BNGE_BASE_VNICS > pool->rss_ctx)
-+	while (ch && bnge_cal_nr_rss_ctxs(ch) * bnge_total_vnics(bd) >
-+	       pool->rss_ctx)
- 		ch--;
- 
- 	return ch;
+@@ -1853,8 +1850,6 @@ static int iptfs_is_too_big(struct sk_buff *skb, u32 pmtu)
+ 		icmp_send(skb, ICMP_DEST_UNREACH, ICMP_FRAG_NEEDED, htonl(pmtu));
+ 	else
+ 		icmpv6_send(skb, ICMPV6_PKT_TOOBIG, 0, pmtu);
+-
+-	return 1;
  }
  
-+/* Largest combined or separate channel count the pool and RoCE's current
-+ * hold allow. A channel needs an aggregation ring behind its RX ring only
-+ * while the device runs with jumbo frames or TPA, so the RX ring count per
-+ * channel follows that state, like in bnge_check_channels().
-+ */
-+u16 bnge_max_channels(struct bnge_dev *bd, bool shared)
-+{
-+	return bnge_pool_channels(bd, shared, bnge_is_agg_reqd(bd));
-+}
-+
-+/* Check @rx RX rings and @tx_per_tc TX rings per TC against the pool and the
-+ * vectors RoCE leaves to L2. Shared channels run one RX and one TX ring on
-+ * each NQ.
-+ */
-+int bnge_check_channels(struct bnge_dev *bd, u16 rx, u16 tx_per_tc,
-+			bool shared)
-+{
-+	u16 rx_per = bnge_is_agg_reqd(bd) ? BNGE_POOL_RX_PER_CHAN : 1;
-+	const struct bnge_hw_rings *pool = &bd->l2_res_pool;
-+	u16 tcs = max_t(u8, bd->num_tc, 1);
-+	unsigned int xdp_tx, tx, cmpl, nq;
-+
-+	if (!rx || !tx_per_tc || rx > BNGE_MAX_RSS_TABLE_ENTRIES ||
-+	    (shared && rx != tx_per_tc))
-+		return -EINVAL;
-+
-+	xdp_tx = shared && rcu_access_pointer(bd->xdp_prog) ?
-+		 rx * BNGE_XDP_TX_PER_NAPI : 0;
-+	tx = tx_per_tc * tcs + xdp_tx;
-+	cmpl = rx + tx;
-+	nq = shared ? rx * (1 + !!xdp_tx) : rx + tx_per_tc;
-+
-+	if (rx * rx_per > pool->rx || tx > pool->tx ||
-+	    cmpl > pool->cmpl || nq > pool->stat ||
-+	    nq > bnge_l2_nq_limit(bd) ||
-+	    bnge_cal_nr_rss_ctxs(rx) * bnge_total_vnics(bd) > pool->rss_ctx)
-+		return -ENOSPC;
-+
-+	return 0;
-+}
-+
-+/* Find a pair of separate RX and TX limits that fit the shared pool
-+ * together. Start with one of each and grow RX, then TX, while the
-+ * pool has room. RoCE can take spare vectors and lower these limits
-+ * below one of the current counts without changing the active layout.
-+ */
-+void bnge_max_separate_channels(struct bnge_dev *bd, u16 *max_rx, u16 *max_tx)
-+{
-+	u16 rx = 1, tx = 1;
-+	bool grew;
-+
-+	*max_rx = 0;
-+	*max_tx = 0;
-+	if (bnge_check_channels(bd, rx, tx, false))
-+		return;
-+
-+	do {
-+		grew = false;
-+		if (!bnge_check_channels(bd, rx + 1, tx, false)) {
-+			rx++;
-+			grew = true;
-+		}
-+		if (!bnge_check_channels(bd, rx, tx + 1, false)) {
-+			tx++;
-+			grew = true;
-+		}
-+	} while (grew);
-+
-+	*max_rx = rx;
-+	*max_tx = tx;
-+}
-+
-+/* Ring counts of a layout with @rx RX rings and @tx_per_tc TX rings per TC,
-+ * without committing them. XDP needs shared channels. Each of them takes a
-+ * second NQ for its XDP TX rings.
-+ */
-+void bnge_calc_ring_layout(struct bnge_dev *bd, u16 rx, u16 tx_per_tc,
-+			   bool shared, struct bnge_ring_layout *lay)
-+{
-+	u16 tcs = max_t(u8, bd->num_tc, 1);
-+
-+	lay->rx_nr_rings = rx;
-+	lay->tx_nr_rings_per_tc = tx_per_tc;
-+	lay->tx_nr_rings_xdp = shared && rcu_access_pointer(bd->xdp_prog) ?
-+			       rx * BNGE_XDP_TX_PER_NAPI : 0;
-+	lay->tx_nr_rings = tx_per_tc * tcs + lay->tx_nr_rings_xdp;
-+	lay->nq_nr_rings = shared ? rx * (1 + !!lay->tx_nr_rings_xdp) :
-+				    rx + tx_per_tc;
-+	lay->shared = shared;
-+}
-+
- /* The counts of the layout in use. */
- void bnge_get_ring_layout(struct bnge_dev *bd, struct bnge_ring_layout *lay)
- {
-@@ -345,6 +452,82 @@ void bnge_get_ring_layout(struct bnge_dev *bd, struct bnge_ring_layout *lay)
- 	lay->shared = !!(bd->flags & BNGE_EN_SHARED_CHNL);
- }
+ /* IPv4/IPv6 packet ingress to IPTFS tunnel, arrange to send in IPTFS payload
+@@ -1866,6 +1861,7 @@ static int iptfs_output_collect(struct net *net, struct sock *sk, struct sk_buff
+ 	struct dst_entry *dst = skb_dst(skb);
+ 	struct xfrm_state *x = dst->xfrm;
+ 	struct xfrm_iptfs_data *xtfs = x->mode_data;
++	struct sk_buff *too_big = NULL, **too_big_tail = &too_big;
+ 	struct sk_buff *segs, *nskb;
+ 	u32 pmtu = 0;
+ 	bool ok = true;
+@@ -1929,11 +1925,13 @@ static int iptfs_output_collect(struct net *net, struct sock *sk, struct sk_buff
+ 		}
  
-+/* Check that the RSS tables can follow a change to @rx RX rings. Their size
-+ * changes in blocks of BNGE_RSS_TABLE_ENTRIES entries. A table that the user
-+ * set, the default one or that of an RSS context, is not changed behind the
-+ * user's back: the user resets it first. Nothing is changed here, so a
-+ * refused request leaves the device as it was.
-+ */
-+int bnge_check_rss_resize(struct bnge_dev *bd, u16 rx)
-+{
-+	u32 new_size = bnge_cal_nr_rss_ctxs(rx) * BNGE_RSS_TABLE_ENTRIES;
-+	u32 old_size = bnge_get_rxfh_indir_size(bd);
-+	struct ethtool_rxfh_context *ctx;
-+	unsigned long context;
-+	bool user_ctx = false;
-+
-+	if (!bd->netdev || old_size == new_size)
-+		return 0;
-+
-+	if (netif_is_rxfh_configured(bd->netdev)) {
-+		netdev_warn(bd->netdev,
-+			    "RSS table size change required, RSS table entries must be default to proceed\n");
-+		return -EINVAL;
-+	}
-+
-+	mutex_lock(&bd->netdev->ethtool->rss_lock);
-+	xa_for_each(&bd->netdev->ethtool->rss_ctx, context, ctx) {
-+		if (ctx->indir_user_size) {
-+			user_ctx = true;
-+			break;
-+		}
-+	}
-+	mutex_unlock(&bd->netdev->ethtool->rss_lock);
-+
-+	if (user_ctx) {
-+		netdev_warn(bd->netdev,
-+			    "RSS table size change required, entries of RSS context %lu must be default to proceed\n",
-+			    context);
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
-+/* Commit a checked channel layout with the datapath down. For ethtool
-+ * changes, the core first checks that existing RSS tables fit the new RX
-+ * count, including default tables of additional contexts. Rebuild the
-+ * default tables after committing the layout. User tables keep their
-+ * size as enforced by bnge_check_rss_resize().
-+ */
-+void bnge_set_channel_count(struct bnge_dev *bd, u16 rx, u16 tx_per_tc,
-+			    bool shared)
-+{
-+	u32 old_size = bnge_get_rxfh_indir_size(bd);
-+	bool rx_changed = rx != bd->rx_nr_rings;
-+	struct bnge_ring_layout lay;
-+	u32 new_size;
-+
-+	if (shared)
-+		bd->flags |= BNGE_EN_SHARED_CHNL;
-+	else
-+		bd->flags &= ~BNGE_EN_SHARED_CHNL;
-+
-+	bnge_calc_ring_layout(bd, rx, tx_per_tc, shared, &lay);
-+	bd->rx_nr_rings = lay.rx_nr_rings;
-+	bd->tx_nr_rings_per_tc = lay.tx_nr_rings_per_tc;
-+	bd->tx_nr_rings_xdp = lay.tx_nr_rings_xdp;
-+	bd->tx_nr_rings = lay.tx_nr_rings;
-+	bd->nq_nr_rings = lay.nq_nr_rings;
-+	new_size = bnge_get_rxfh_indir_size(bd);
-+
-+	if (rx_changed || old_size != new_size) {
-+		if (!bd->netdev || !netif_is_rxfh_configured(bd->netdev))
-+			bnge_set_dflt_rss_indir_tbl(bd, NULL);
-+		bnge_refill_dflt_rss_ctxs(bd);
-+	}
-+}
-+
- /* Fewest usable vectors (K) that let L2 load, plus RoCE when it is enabled.
-  * With fewer than that RoCE cannot load, and with none the probe fails.
-  */
-@@ -421,21 +604,14 @@ static int bnge_net_init_dflt_rings(struct bnge_dev *bd)
- 	bool shared = bd->flags & BNGE_EN_SHARED_CHNL;
- 	u16 channels;
- 
-+	/* The default layout is picked before the ring parameters are known, so
-+	 * assume the aggregation rings are needed.
-+	 */
- 	channels = min_t(u16, netif_get_num_default_rss_queues(),
- 			 bnge_pool_channels(bd, shared, true));
- 	if (!channels)
- 		return -ENOMEM;
--	bd->rx_nr_rings = channels;
--	bd->tx_nr_rings_per_tc = channels;
--	/* XDP TX rings run on the channels' own NQs, so XDP needs shared
--	 * channels.
--	 */
--	bd->tx_nr_rings_xdp = shared && rcu_access_pointer(bd->xdp_prog) ?
--			      channels * BNGE_XDP_TX_PER_NAPI : 0;
--	bd->tx_nr_rings = channels * max_t(u8, bd->num_tc, 1) +
--			  bd->tx_nr_rings_xdp;
--	bd->nq_nr_rings = shared ? channels * (1 + !!bd->tx_nr_rings_xdp) :
--				   channels * 2;
-+	bnge_set_channel_count(bd, channels, channels, shared);
- 
- 	return 0;
- }
-@@ -455,20 +631,6 @@ static int bnge_alloc_rss_indir_tbl(struct bnge_dev *bd)
- 	return 0;
- }
- 
--/* VNICs in use: the default and the NTUPLE VNIC, plus one per RSS context. */
--static u16 bnge_total_vnics(struct bnge_dev *bd)
--{
--	u16 vnics = BNGE_BASE_VNICS;
--
--	if (bd->netdev) {
--		struct bnge_net *bn = netdev_priv(bd->netdev);
--
--		vnics += bn->num_rss_ctx;
--	}
--
--	return vnics;
--}
--
- /* Check that the pool can hold one more RSS context. Every VNIC needs a full
-  * set of RSS contexts for the ring groups. The pool was reserved at probe, so
-  * nothing is reserved from the firmware here.
-@@ -501,7 +663,6 @@ int bnge_net_init_dflt_config(struct bnge_dev *bd)
- 	if (rc)
- 		goto err_free_tbl;
- 
--	bnge_set_dflt_rss_indir_tbl(bd, NULL);
- 	bd->max_fltr = BNGE_MAX_NTUPLE_FLTRS;
- 
- 	return 0;
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.h b/drivers/net/ethernet/broadcom/bnge/bnge_resc.h
-index ec529a664c72..929414e0b4fd 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.h
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.h
-@@ -83,7 +83,17 @@ int bnge_reserve_nq(struct bnge_dev *bd);
- int bnge_reserve_resources(struct bnge_dev *bd);
- void bnge_disable_roce(struct bnge_dev *bd);
- u16 bnge_max_nqs(struct bnge_dev *bd);
-+u16 bnge_max_channels(struct bnge_dev *bd, bool shared);
-+int bnge_check_channels(struct bnge_dev *bd, u16 rx, u16 tx_per_tc,
-+			bool shared);
-+void bnge_max_separate_channels(struct bnge_dev *bd, u16 *max_rx,
-+				u16 *max_tx);
-+void bnge_calc_ring_layout(struct bnge_dev *bd, u16 rx, u16 tx_per_tc,
-+			   bool shared, struct bnge_ring_layout *lay);
- void bnge_get_ring_layout(struct bnge_dev *bd, struct bnge_ring_layout *lay);
-+int bnge_check_rss_resize(struct bnge_dev *bd, u16 rx);
-+void bnge_set_channel_count(struct bnge_dev *bd, u16 rx, u16 tx_per_tc,
-+			    bool shared);
- void bnge_irq_set_nq_name(struct bnge_dev *bd, struct bnge_irq *irq, int nq_id);
- int bnge_aux_alloc_msix(struct bnge_dev *bd);
- 
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
-index e10eed09a582..19e19be0b585 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
-@@ -54,9 +54,9 @@ void bnge_fill_hw_rss_tbl(struct bnge_net *bn, struct bnge_vnic_info *vnic)
- 		else
- 			j = bd->rss_indir_tbl[i];
- 
--		/* Defensive fallback: custom contexts with stale indices are
--		 * invalidated via ethtool_rxfh_context_lost() during ring
--		 * reduction. Clamp here to prevent out-of-bounds array reads.
-+		/* Defensive fallback: the ethtool core refuses a channel count
-+		 * at or below the highest ring that a table uses, so this does
-+		 * not trigger. Clamp it to prevent out-of-bounds array reads.
+ 		/* If the user indicated no iptfs fragmenting check before
+-		 * enqueue.
++		 * enqueue. The error is reported after x->lock is released,
++		 * as it can lead back into this or another IP-TFS SA.
  		 */
- 		if (j >= bd->rx_nr_rings)
- 			j = ethtool_rxfh_indir_default(i, bd->rx_nr_rings);
-@@ -246,46 +246,6 @@ void bnge_hwrm_realloc_rss_ctx_vnic(struct bnge_net *bn)
- 	mutex_unlock(&bn->netdev->ethtool->rss_lock);
+-		if (xtfs->cfg.dont_frag && iptfs_is_too_big(skb, pmtu)) {
++		if (xtfs->cfg.dont_frag && skb->len > pmtu) {
+ 			trace_iptfs_too_big(skb, xtfs, pmtu, was_gso);
+-			kfree_skb_reason(skb, SKB_DROP_REASON_PKT_TOO_BIG);
++			*too_big_tail = skb;
++			too_big_tail = &skb->next;
+ 			continue;
+ 		}
+ 
+@@ -1960,6 +1958,12 @@ static int iptfs_output_collect(struct net *net, struct sock *sk, struct sk_buff
+ 	}
+ 
+ 	spin_unlock_bh(&x->lock);
++
++	skb_list_walk_safe(too_big, skb, nskb) {
++		skb_mark_not_on_list(skb);
++		iptfs_report_too_big(skb, pmtu);
++		kfree_skb_reason(skb, SKB_DROP_REASON_PKT_TOO_BIG);
++	}
+ 	return 0;
  }
  
--void bnge_check_rss_ctxs_lost(struct bnge_dev *bd, u16 new_rx_rings)
--{
--	struct ethtool_rxfh_context *ctx;
--	unsigned long context;
--	struct bnge_net *bn;
--
--	if (!bd->netdev)
--		return;
--
--	bn = netdev_priv(bd->netdev);
--	mutex_lock(&bd->netdev->ethtool->rss_lock);
--	xa_for_each(&bd->netdev->ethtool->rss_ctx, context, ctx) {
--		struct bnge_rss_ctx *rss_ctx = ethtool_rxfh_context_priv(ctx);
--		u32 *indir = ethtool_rxfh_context_indir(ctx);
--		bool lost = false;
--		u32 i;
--
--		if (!ctx->indir_user_size)
--			continue;
--
--		if (bnge_cal_nr_rss_ctxs(bd->rx_nr_rings) !=
--		    bnge_cal_nr_rss_ctxs(new_rx_rings)) {
--			lost = true;
--		} else {
--			for (i = 0; i < ctx->indir_size; i++) {
--				if (indir[i] >= new_rx_rings) {
--					lost = true;
--					break;
--				}
--			}
--		}
--
--		if (lost) {
--			bnge_del_one_rss_ctx(bn, rss_ctx, true);
--			ethtool_rxfh_context_lost(bd->netdev, rss_ctx->index);
--		}
--	}
--	mutex_unlock(&bd->netdev->ethtool->rss_lock);
--}
--
- void bnge_refill_dflt_rss_ctxs(struct bnge_dev *bd)
- {
- 	struct ethtool_rxfh_context *ctx;
-@@ -306,9 +266,9 @@ void bnge_refill_dflt_rss_ctxs(struct bnge_dev *bd)
- 	}
- 	mutex_unlock(&bd->netdev->ethtool->rss_lock);
- 
--	/* bnge_check_rss_ctxs_lost() already dropped every context with a
--	 * user table when the table size changed, even if the table could
--	 * have been folded. Only the default contexts are resized here.
-+	/* The ethtool core checks the existing contexts before set_channels,
-+	 * even when their tables are default. Refill default tables for an
-+	 * accepted layout. bnge_check_rss_resize() guards user table sizes.
- 	 */
- 	if (resize) {
- 		if (ethtool_rxfh_ctxs_can_resize(bd->netdev, tbl_size)) {
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.h b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.h
-index e615690e6b93..8aed2d56d542 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.h
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.h
-@@ -88,7 +88,6 @@ void bnge_modify_rss(struct bnge_net *bn, struct ethtool_rxfh_context *ctx,
- 		     const struct ethtool_rxfh_param *rxfh);
- void bnge_del_one_rss_ctx(struct bnge_net *bn, struct bnge_rss_ctx *rss_ctx,
- 			  bool all);
--void bnge_check_rss_ctxs_lost(struct bnge_dev *bd, u16 new_rx_rings);
- void bnge_refill_dflt_rss_ctxs(struct bnge_dev *bd);
- void bnge_hwrm_realloc_rss_ctx_vnic(struct bnge_net *bn);
- void bnge_clear_rss_ctxs(struct bnge_net *bn);
+
+base-commit: bc86677763374a47d1722270f7bc5d37d586708a
 -- 
-2.52.0
+2.53.0
 
