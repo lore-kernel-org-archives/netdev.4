@@ -1,73 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.247.224.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581676;
-	b=gwFbA5/Nisnbepxx2H6F6Qt44ScmAjejE9aYCT+65eTUJfhO4YMOu/NUN3/nPaNeFkPt
-	 vrMtPc4+X2NIKgmgOfyefrQezll0J9QN05jXVeXd0Ai34qEiLXHwVf4C4hDexryYc09Qc
-	 eWPD5mh7okDPjTKCQ+6Mh0Mj8zdfJO6Q0WBcdhQAeP4Jy4Ruof877citY78SuAqUi3Z/D
-	 UeKOgw+NFeHIlWvGZWYTbmYaMxVyrCMjGEy6sWjjKVmtuQAdQ3UUs/NTMwxy1xLlZ9Wpa
-	 LHZMpuf1GXQYDfZ1EbYYIfQq5BNM9kAAmekhQJJFuXycdGVZ4v0nxNuOXZIFzuuo5MQ==
+	t=1797581892;
+	b=m/upoxcdiummtpGR/f67/mhVTR48YPAr/IX4jDjL1gFYDC4Epj5DSimffsOF0iH564Ke
+	 ECIuSMy7ciU3SI8rBTf92y79i2ETZbcs+QfPpJQgD03bIgr6hZLs2Dpc7+eCpEqKU4jov
+	 PEm6JfB36/BLI74OY6KAsZx8K1RXjf0B/xhyL6rPJDfBLojLEegqS8smPLyHsJa62Y9vU
+	 v3IAVANBFkMBRb2fcE/+O1ifX5Afl3WfBqYF9TOS0vHqUM1qALZ0Via15r0MJrIGXRzNt
+	 U6gcdVrIiPz3Wmp3uFf9b/XaJf+Ds8LBY8MYiPL58Apr5X9cuiWtpoI8Iamll87X19Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581676;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=zv2Nlfepk0PUjA9DRvI+0tHAWNh0Y/iaxgo/qNo07ZQ=;
-	b=WOhyULvA/S3Wwh+nn4onJWiuz0VSL+oYqCMutOuldNDyTPu55n7vpjbUNgc2spaemCDK
-	 3I5dAGLw9wBDnZ4elHzA9S2pqm3aCDsWNEbZIc+CEl/MGIz0r/+IeN8vMzQzhrLw9wPcC
-	 DHDyePi/f672B0do9TAECg5HkXmcrVpcnI8JuSc8D67Ij55yzEVyPi/7MohnPxnXSDmEs
-	 qEBLGSR0+ChhsfvzU5DG9qWF8vHXP8bv9DJtlFd5QDJ3yDOYfe9zrSRbUHZpTd0rEfHdo
-	 rL6reeZ6HVGkyuWkN+NO5Q0dq70juBhQE4dwx6SLGV6Jlym+89OrkdlllDH6U5+5N9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797581892;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Scanner:X-Spam-Scan-Time:
+	 X-Spam-Action:X-Spam-Score:X-Spam-Level:X-Spam-Symbols:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Content-Language:Subject:
+	 To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=7y0Jw05/jClF7ONVUq9T77+XWPqG1BIdL0ZLwSsn3aE=;
+	b=Dn8T+BQHaEthk4nZM+OAgfrDL4R+0qtDJXOi2iV3D4gL4AqCJrabyGew+rSRPDd11hEF
+	 vdAPOPxqCmlRV552MOkrpSeWdoUXiisgKxMrS7tPXbfkbz+bGBV60iYt2A+lJGywKCRAv
+	 WyqlwOhAsdQwEorF2hcKBtyygi3HFiwBCCfuManD07lF9Nq+YTNulQ2lQv21omn/9cJDB
+	 g1quN6VtNEMcGbIEvu90xbepC7+s4SL5qhedsEdvEsjhK6X79HeJQH4b2Fb/PLIErL3X2
+	 mSBmZoSxt2ldYvgXLKcXyWzUzkTa67liMzJMXQLQe0nGczQ59KfdzM9Svw6k0cooWXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPX3OVN2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=petrzalka.net;
+	spf=pass smtp.mailfrom=petrzalka.net;
+	dkim=pass header.d=petrzalka.net header.i=ico@petrzalka.net header.a=rsa-sha256 header.s=20230917 header.b=ck77lNoo;
+	arc=none smtp.remote-ip=77.247.224.7
+Received: from mx3.isper.sk (mx3.isper.sk [77.247.224.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1015F606A32E
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 08:14:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E602F606A32D
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 08:18:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E602F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=petrzalka.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=petrzalka.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPX3OVN2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B08C1F000D9;
-	Fri, 18 Dec 2026 08:14:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797581675;
-	bh=zv2Nlfepk0PUjA9DRvI+0tHAWNh0Y/iaxgo/qNo07ZQ=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=kPX3OVN2ZQNSvvv4TjvalDuzTa3Q2kgqCKzRAoF1MNnff5vyDIgrwTG4g+nqXK+hd
-	 2cr05cx7lK18n0d7zQRGAbYHfsipqF+GxSCj/5eIcVjr+vRIJMvE51kRlcJLIeRiBl
-	 DUufsZ1v0s5mDC9mCndfoegjfQ/1ae/Q9T0fLq3pTtHEdEQEHBkzQILYM6jqDcRwm9
-	 qejSMJh18Lm9FuGYHSF1Xhp/PyN91cYm19I40l7LR06YDVtyJp/poFPx9U5DkPzmo3
-	 cbyfyWhC9Y42vBuIyhJMhrHRI/+LmrC+HrcU9vXe5Vd0PLBT+ZKM19yFD8vGZlQ42Q
-	 I66c7xEi6kRfQ==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 6DB4C198003A;
-	Fri, 18 Dec 2026 03:14:33 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-01.internal (MEProxy); Fri, 18 Dec 2026 03:14:33 -0500
-X-ME-Sender: <xms:Z-skayXMB9R4tgzb1PxbuVS4nX41VFAF3CKr-SCJw-L3tIW4tqB3cA>
-    <xme:Z-ska5b9ZWyuSfYcIubYYHmmNyu7Ia7BDrRxWXIbLgEikqdZwFb-tdjwq8vq7LGav
-    nvB5JY1RSYUUDqcBy5InjhX6ZEXxnzhfk2HMvrDuM4zBc3CSfa6NaHE>
-X-ME-Proxy-Cause: dmFkZTGZ6AuVyRa2vDO/ha9qjkmgsq6jz8ckFIS5EYqfjuKsjV3t/U1pQjezpj3EukZ+Ir
-    O7Sa7/2tQ8NMwTTemUT2VkagQubhZrmm6ihEgRqfjUmNcaGBwrITGpwSxOthSER+TIaXXX
-    2ZJ2USAODuUz+KstYXBmgDFG46w/rq7G8GUsPHhMHhHtq0FTeHEchZsW4km5pmZQSKoTTJ
-    rKR1XsJOIacDIR72hka4+4HiU1BqKRzanEDNvAaecB3cjUJHOdyvIosSCO+aOcFP3r1OHW
-    e9aMJi5lDvqd1iTEJVV7MDSngneUTaemkFVxglPXmo6Ff4/X62EJs50vl/rc7dod7AbnZB
-    /mvNQt2iniq4xhyfgupv7HxbrZ5gqdvMKlrSmLRsSbSpdQjNXFxELi53hCA2Dycbj62tYH
-    oOZ7Lt8dmkCzbMBYhJK7iSGAKFn049aUeojVbpyLt0ELILflC/i4EES/eSDf3ZaNFUOeFN
-    9Us/avmyA3pas2W/RdfUYHB10LImubk2thWqCrawuyphLrdShLzuVFpSkBLfTdkPFPyWmi
-    kvjiFCTswK57pgDxmGaPP8oB1z/sRwwCxnZTSHkim7UUfT2+qjrh1bDBDsh8C1MGl3iSpZ
-    UljVg/SbZE69ljj8rHv/COXXHklTxkm6SKvvyUGqKfRnoRm5yvpZr8kD8r+w
-X-ME-Proxy: <xmx:aeskazHGwCBUbleTLVZmuuruV6N1B_X18bnpoyW1I_lf4Z0ADd9ueg>
-    <xmx:aeskay5JBIoBA4IfvCo310JMaynSDaHY8XZRwOvWvm0SSKOwTHBJzw>
-    <xmx:aeska4xRGH-6LpGp4H81hNN0lGbbkWSPEC0KmbE1A8e7ThX6R1cY6w>
-    <xmx:aeskaxM2O5lmHsQD-uxsm9-XH2Hl-7Xeeb4DYHKMjZ9UgUuBRzsdZw>
-    <xmx:aeska-lHz0X52zZRtXdZmT4OA3MpgtAiOFxWCvh6dPFLdwv4kxS08D5L>
-Feedback-ID: ia3204a8f:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id CF3112F8005B; Fri, 18 Dec 2026 03:14:31 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=petrzalka.net header.i=ico@petrzalka.net header.a=rsa-sha256 header.s=20230917 header.b=ck77lNoo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=petrzalka.net; s=20230917; x=1798186696; i=ico@petrzalka.net;
+  q=dns/txt; h=Received:Received:Message-ID:Date:MIME-Version:
+  User-Agent:From:Content-Language:Subject:To:Cc:Content-Type:
+  Content-Transfer-Encoding; bh=7y0Jw05/jClF7ONVUq9T77+XWPqG1BIdL
+  0ZLwSsn3aE=; b=ck77lNooPFwHQlkWrb66EdYySwDuAbXnfIuracilxCCXVZNnl
+  O7Mgsml5BismnBfEWxLnyVxXNd5f5E+5lTkSk/JqB94U1bscHPQgRVi7ff88uNuy
+  gZsQlSKlPejOjcR7/GRMDBBiLmCH8Fj66n5AqEKgV7IH5Nvcd/hopf3qg/7Lh0rV
+  /ix8T+EaxaUhss1AU8lMoxxMM/KB7BzZ2lMv63rvs6pW+CXm8eXqQCjR48FhPs3j
+  isUG49EU1sbhRxwS/EEOeRaOD60pJObU65DQ6NPxMJe1MSQ8gJrNQMdPXVctVHPT
+  pWxBauGC5iCa1IiJ8qWrU20UjRbQxP04u1/7g==
+Received: (qmail 23988 invoked from network); 18 Dec 2026 08:18:15 -0000
+X-Spam-Scanner: rspamc
+X-Spam-Scan-Time: 0.7792
+X-Spam-Action: no action
+X-Spam-Score: -0.10 / 15.00
+X-Spam-Level: 
+X-Spam-Symbols: ARC_NA,
+    ASN,
+    FROM_EQ_ENVFROM,
+    FROM_HAS_DN,
+    LOCAL_OUTBOUND,
+    MID_RHS_MATCH_FROM,
+    MIME_GOOD,
+    MIME_TRACE,
+    RCPT_COUNT_THREE,
+    RCVD_COUNT_ONE,
+    RCVD_TLS_ALL,
+    RCVD_VIA_SMTP_AUTH,
+    TO_DN_NONE,
+    TO_MATCH_ENVRCPT_ALL
+Received: from 33-224-rev.isper.sk (HELO ?192.168.0.91?) (ico@petrzalka.net@77.247.224.33)
+  de/crypted with TLSv1.3: TLS_AES_128_GCM_SHA256 [128/128] 
+  DN=none
+  by mx3.isper.sk with ESMTPSA; 18 Dec 2026 08:18:14 -0000
+Message-ID: <956cc558-74fe-4c8a-a2f6-40ce46fe6c5f@petrzalka.net>
+Date: Fri, 18 Dec 2026 09:17:51 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,56 +80,38 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AExYj62Vu537
-Date: Fri, 18 Dec 2026 09:14:09 +0100
-From: "Imre Kaloz" <kaloz@kernel.org>
-To: "Jakub Kicinski" <kuba@kernel.org>
-Cc: "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- "Andrew Lunn" <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>,
- "Eric Dumazet" <edumazet@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>,
- linux-mips@vger.kernel.org
-Message-Id: <ac7a249c-1f87-4fc0-8c9c-ed8d878511c4@app.fastmail.com>
-In-Reply-To: <20261217175600.19db62af@kernel.org>
-References: <20261128155146.2836-1-kaloz@kernel.org>
- <20261217175600.19db62af@kernel.org>
-Subject: Re: [PATCH net-next v3 0/2] net: sgi: ioc3-eth: two changes for the IOC3 on
- SGI IP35 machines
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+From: ico <ico@petrzalka.net>
+Content-Language: en-US
+Subject: netfilter: nf_hooks_lwtunnel can be enabled host-wide from an
+ unprivileged user namespace
+To: pablo@netfilter.org, fw@strlen.de
+Cc: netfilter-devel@vger.kernel.org, netdev@vger.kernel.org
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hi Jakub,
+Hi,
 
-On Fri, Dec 18, 2026, at 02:56, Jakub Kicinski wrote:
-> On Sat, 28 Nov 2026 16:51:44 +0100 Imre Kaloz wrote:
->> These two changes prepare ioc3-eth for the IOC3 of the SGI Fuel,
->> which sits behind an XBridge and has no MAC PROM. They were part of
->> the IP35 support series, which hands the IOC3 window addresses; its
->> next version attaches the MAC property. Neither side has a build
->> dependency on the other.
->> 
->> v2 was tested on an SGI Fuel with the IP35 support, where the address
->> comes only from the property, so the new order in patch 2 is not
->> exercised there.
->
-> Sorry for the silence, various vacations led to overflow of the netdev
-> patch review queue. Could you please repost these? Looks like AI
-> reviewer was buggy when this was posted and at a glance x86 builds
-> don't cover this code so my confidence in applying a 3 week old series
-> is too low..
+net.netfilter.nf_hooks_lwtunnel is one global switch, but the sysctl is 
+writable in every network namespace. An unprivileged user can enable it 
+for the whole host from their own user namespace, and it can't be turned 
+off until reboot:
 
-No problem, thanks for getting back to it. Resent unchanged on
-current net-next:
+     $ f=/proc/sys/net/netfilter/nf_hooks_lwtunnel
+     $ cat $f
+     0
+     $ echo 1 > $f
+     -bash: /proc/sys/net/netfilter/nf_hooks_lwtunnel: Permission denied
+     $ unshare --user --map-root-user --net sh -c "echo 1 > $f"
+     $ cat $f
+     1
 
-https://lore.kernel.org/r/20261218081059.25332-1-kaloz@kernel.org
+Seen on 6.18.51 and 7.3.9.
 
-You are right that x86 never builds this code. The driver depends on
-the SGI IOC3 MFD, which is MIPS && 64BIT only, and it includes the
-MIPS SN headers, so even COMPILE_TEST would not get it built there.
-I built both patches with W=1 for ip27 and ip30 on top of net-next,
-and they were tested on an SGI Fuel.
-
+After this, lwtunnel traffic (SRv6, MPLS) on the host passes through 
+netfilter, so an unprivileged user can change how the host's firewall 
+and NAT handle it. I'd expect the write to affect only that namespace.
 
 Thanks,
-Imre
+
+ico
