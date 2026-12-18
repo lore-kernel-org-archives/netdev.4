@@ -1,103 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797589381;
-	b=yROgGr3Nr9vXwIAGyblxVePQvoglAV781AQNB8c9ZohKrJsZsUs5LlV5BIYo936Do8mB
-	 qPqLy6E9JrvDo1QGNmT5/0s6n4NuI66+avfY27Zb2E4UvOt4C24AjmuA/b1Gu3ihERjvw
-	 zgCNlpdDyK457JITNm/cvlHgYzIqY/9/RQC8DcYRF/ZNyZmJ/UxuJONmxrLi8kAC5k+88
-	 5BrXbdoHvESUJ4s1EvBz6NA50K4kLJ47aekifzalU5StHZoHwcrUeyZ/GC9kvLRXFG6ug
-	 XU2YWC3OvlIMW73AnpuBZzmpcCu3bjOTv46fETTdSbJwDZDgzcSy7qrs64eIUpObqyg==
+	t=1797589376;
+	b=l2XsZXXHXzmo83uPyZXCEcUnddafWbS1SVhhkjUxJXLfFfr7TbC6YXh3UN/docUmKhv5
+	 g0jJBdtHMjHyZkL6xoh/fsCZQKVLTnbPD75CO/aDiJrbah78Sh/J1cqFKo2jg19aGnMCX
+	 gdGw5hbU3w5AeEd7RGeYqHq+rxRojpIjfnXvajHq5KntmhHxG0dgo/Do+8SlW8CoLAX66
+	 g8aR06y0SVBTxv9vR+4HwccromV+gmnocixE/6/E90Xftde+5vA+iNaxsxY2vcUFkE3Ah
+	 cxAwQT6ijVvm2Z0BkZpHsF8EykbHydafR7PoW4Q7yRPPlIItyHztZLKvUN+td9xxBeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589376;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pTgu8uUbZkXeADKEE9OBq4don55Vwn9/Snm++gz0ymc=;
-	b=ImwLBotv0XzqhNU+Gkj9WICJjU64jwaGABb7uW6/D62OIkuc0q4UhnFe1D5G/eLduAki
-	 znkqxmD3RPXA2Oxx4cc+X33XVSgl0Pl23U1/t3/TyxqLmZk2uYCSEcvuk8UIEYiSs9L3I
-	 qHtJUibD980YzS3513ja1JdVZ/5UoZE3pnnRNokY9Varytss9h4TvOkZkaH0k21yEw3He
-	 D4vhjakUcfgnw/KjKfAjSabjHBa6kJl6QAjVh03gVQcpRVpMjZk0qsxClJEIfwZyEb18j
-	 adkUzrxI3Co4IBlCPMsk/HDtTVMlLQtjwgziME97Zb8tIFj/4LBXNntd7fWwN4lq/zw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=H5hp0ajXeblIsqwQdYKVLxvNAX0J3tkevHU984uCa+0=;
+	b=C/xr5EY1F1FFIv65dAxpCBfLNLrsAvuPXRIYyWCjNNlxpP4W9lU9r33ShBjqvs7ix5Kd
+	 FkgtHLLMCDRu9poB2rJY0rfZ+wyPgc/71Vx8BZr7f/PqhPEZOXd9RrdlowfKQAi0mstc9
+	 9tghDCRdJ/7P9dRjCxhz52EAYmUCadKxXJagw90FAZw9wMnUDvxreNwfEIrBRWqtmmjTl
+	 c2LRZm4D6OrX6LG5Cft6rfUZACp3tVpOJb/x3nxUVSCEiRbS8EdN+Tl/VZQpTJm0/820l
+	 wbSHjmmo6cufypRflxmRyvKNOYTIty943jN12LH30r98csNu+NZzWqV2fjrA4h5uISA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Cgymmx51;
-	arc=none smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=RzCtUxvW;
+	arc=none smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F23606A337
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:23:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4F23606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7ED460A2616
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:22:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7ED460A2616
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Cgymmx51
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6c7f70dd51aso2523292a12.3
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 02:23:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=RzCtUxvW
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1e8so2426880a12.3
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 02:22:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797589379; x=1798194179; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pTgu8uUbZkXeADKEE9OBq4don55Vwn9/Snm++gz0ymc=;
-        b=Cgymmx51Z7mq/rouhrrS4cwaLFtr17G4C53IuE7ueknTQPNSiPRsoM+FPOpyWycXTp
-         +gpEwr1pYqU4B7JybLEH911SpNijrYn8BvgqetDby6iytmChzAXmlYtNGM/GUkoAPk9h
-         O5Mo/ZZOtsVf9AAEdXwboW6kcegAF7X9aBUr7A8bdKFDhwZ2tebC+LEHEuL3a1QJVxKv
-         3yxWBZQx7vTfAciW5f2BXwqw3amGGy4esIWbxa2pMZuZLnTX9I4PdtH7bA2RTWgkSlAm
-         GP/23GWSKAIpHgWhrTaNsAnAXNBgM7Yfa9uAnezbukeOtYZXOVhzWWembuanJy9BjSjS
-         5HyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797589379; x=1798194179;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=bairaktaris.de; s=google; t=1797589374; x=1798194174; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pTgu8uUbZkXeADKEE9OBq4don55Vwn9/Snm++gz0ymc=;
-        b=j3jX0+uH18DwBCdfBpGkPf3UDvfrICRLvNgiHF/5eCuTnFJoA99TtvOPqF7U0gOAt3
-         ULas0ZQbkw3kLiomWI8uN5g1BZhMPGC96mLQzB7Ub6ttpvI8QYD2etRXoWB+cyTR6epD
-         YjrtGXZNbwbmWrCSrMtCdPIE9NztRDKe3Kb6kO1iIV6gKWGvh0gDHWqsXfb2eCL6o6Mx
-         8Z1mSo0Jw7qj058cAft8s2neCC9mT5E0YuDyjfLc4MAriGIKjoi5z+yDzU3h+RiGVbxO
-         aomha80+Fwb8WhpQcI3JLdaqHOMR6N2zZgYW/yxMOgWhWOLuqDCJzi5fD37AXdcYNjzk
-         vwMA==
-X-Forwarded-Encrypted: i=1; AL+hErG1EmeZevtJZ+Ftk4+0U60Qolvn0eMcaZj8G7OpL5n+FvY2F+O6Zqts2el3+uNj5V2vCdz9chs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF+1ykEHuQlenjcVEz/4c5ufsdM5zMpiZpSEn/3tDH3ueLxZZB0
-	VNdlT6Ar356znzXHuFnQAJHZ8JZODbG+g9Kk7Vs775wY/2qmEdKoGBXUDazaAqOFrA==
-X-Gm-Gg: AZFdTZdmCSOoZBy4zGoehEJBIkaJODcl+EdPiWjK1gKA8nI3X+WeEauYsmLyZkAP8gY
-	azxTyVr6noKJFkiWi/+WMPZ76jyOSgE2nC0TsuAnzVKPpU9u9A6pnIKlGvfAHuVqSf1eI2BC8if
-	KBAXbuns1WVOo+Y71YMjqVbgolVSTVlNK8ogPOkorADkTt/zbXNIDDt7SH8mzNN39KkyzQ48xLw
-	AGPlgJxicLCWVnkUKOguVJWxfNoIpLkmySTZDgQnVWoFZhY6VrYr4YYSAJA2u++qYvOcQWBIDyf
-	rSV/McceJV4QpZOKWDzOMilDNmCh+qT/uNjs7PkMMz/c9+CEch2UMLJioA2qg5oAf9pcFzMvqph
-	B0Cudznk09XPSezvTWtv8JUGkEUgpGB4HLmS4TzO8BxxiaAvEq6jt+v+p8j0srFlvQbrjttff/1
-	xIXoWtBlgmC6zX4D6VErDlvkqsy0mB6S+hm5PpY8QlcOIj0U3znqsoU/VIzZs82Q1TIlCNk1keP
-	1oxuwsMXcIggLQY6OlRyc8p0pTuPKdJBSL4iscbO+K+P1W2TgHn5Mt321hDq4j9d/37yPU47ZYg
-	40j6ZIAdY+eQn2rOm7/9mvCRJHsLAHVYkbLy3+r1wyAxGGJfb7Qd8utuprES/9LBWYb3c9qvVTr
-	oz9dQeifE/M2ZItmXWOOHe3BIc/0JHHRojbWMZ/bZvieGZBKda45V32Ra953Fc/gKbkwj0rChV7
-	7OyDc0pxQDYRdfjnLglvKsQIL4a+tBB73/WkGHfvTizGzGJcFmiVdRZEoUZoENhSN/HE6XCZVYO
-	C3CCEZ+dnVtumvONW5g0nFpoC6285WkUuB4BLtGqe32qB4hhfflSc7VBiYduWW45fsk8VzB9A3H
-	rVabdOc4b3ZL/seBuN9emndHMXfRLvcs0pHCJFMC2Gr5RURdWP0CwxAGtw==
-X-Received: by 2002:a05:6402:3514:b0:6ba:3738:aa76 with SMTP id 4fb4d7f45d1cf-6cb3576d1a2mr2942346a12.28.1797589379106;
-        Fri, 18 Dec 2026 02:22:59 -0800 (PST)
+        bh=H5hp0ajXeblIsqwQdYKVLxvNAX0J3tkevHU984uCa+0=;
+        b=RzCtUxvWRoJIrGaM1ZIdpZCcCqtoxkQgVytCzcz0U+LbCsUXl5eqlLTdkjoF82WQG/
+         Htibikpret2HgVPrrTH7oZcyEOlF6iUiMSPcY9nMe3bLshI4XBqqEAgVpZRx1/tIINq3
+         YrYCQHST5X8c6IaFixWcvdF8ZPnGLpbzrGf1QYeVh6CnbuSY11/V05dxE7eZC+1fhtwt
+         BO1wgIXYIC/XtKbcHqq11ii9ZPsgYuhSYB3X/MDWULdF6M14XCrUWvZiPpmzlWTY8fiO
+         63KVlOXMFkfdWHiaQtXTLfklqCwUtPlVR1R8tJBP+7B7lzRVGhAElk86ASW0bqo7KTMz
+         HBBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797589374; x=1798194174;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=H5hp0ajXeblIsqwQdYKVLxvNAX0J3tkevHU984uCa+0=;
+        b=imo4KiNZdvMbC1ZBaKy54qCVRbD6EsSQZLNNdFcYpMPtT1YBzBOG/bPY3Qk9bVc7E4
+         Mdf8jjejNXn0TGV6v2kO7QAQs+mL8zNA3Mb1MCYA6j7X/8sNrAghmVK/ir9daONfo5mE
+         ugKnZ6W3AOzv1zXjuyQvUsKNs2/EpDbXcZ6ShHPitIpzH0KSQUf5KkoGfg9mERD/A4BG
+         aIgJz2oVeORIAHdUyn7G1sy6PyF3zuhsLpCgKc24sIYsAs0T5xhu3WGixw/Tpnkhrla3
+         vVXbx3jnxCF9dWe2jWWaBRJ+42hRhXtb1/+9OEhaucRKrpu8c3qQ6cFKOynlIf78OTaZ
+         8xqw==
+X-Forwarded-Encrypted: i=1; AL+hErGGV7W39QAZF5GhAONHj/raItqYL9nfmPRTMZYHO/8JnjkLofJ2aZaP1qBrzEpGqKyjGYoVzEY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFqx/kZEWdQ4q798pRFT89E5VeD4+5Z840eYCa00vA5I/8yPj4I
+	zCdjun7gweqHdd+HG4B/s5hEhA60W2h7SVDLgb3HzSnP16ec3c/v7olbF6QenHCVSw==
+X-Gm-Gg: AZFdTZdruulJZ8ecQIFGdj5NqGpWUrMTYxksOc3QH6CB5QJEOK2v9mI8+2Z09xEl3SH
+	dcfFeI4E5BHPnrw65/+ejdj7GlW+tQohn0oWxNO39c/GxOFiKDhIZz8cJ6vEgmaMhRA2sOY/Q+R
+	p5z8E1uzWezNYM73h6QVzmRDffPGahzZRRi70/LFHBV7KZYPOxq2yuLT2EQtTIe4S+8n6umBagC
+	eDjd8ymHop0/ViiSmRS84tStUBIDTxb38kF5gAbSSGul0cv52nCgzk2WIwSY92X8AvQkDDq+lc2
+	zXjsZalF1XTFMsKni+JNnU/IBydKBuY7LATnxm2cxVkqgLwQ0OzuE+A3OiZDFUkTvLvlEfOxXyK
+	bERaTu40gusaQsQ3CcToDBPrm/75ez8F7nhZKzENkCWb344soVRoogf/SvCxpvO0kbbtyYGOiYV
+	+u2MrU4WepJ9t/VPXwXYLtfLQbJr4DXqetYrTUAAs3k0OpdAGCe4ry6XoUGw+wrJDJiDPKpcDPN
+	s6vl38c/QbKLUBvlrGXjvkWwsqV1BeMRNh8Kxo37whJkYOepm1vJDp/udEdrx7+VacVmqyxp2II
+	O5DX+BSSYo7s/b+juBGuwemelNrfbf+RUwT/d4fAXKthjD+EM0ULho94r906uzsbaAyCz+8SWGO
+	v0QXmUisMQdPMVTmfvW4E8byYJmbjVvmuCraHmmtGoljqTivUo28gMXuo7eaYa68y1r1GWBXJBK
+	wsPt2pV8DDkMffOpRIAhOYREwT5AstlB2wEOuvTGk5ol6ccq56k06/SA599UkKNS81+rDCJlKio
+	dyDpDYa3bCy6lUDvF0CE64OmzdZQ7BC872ZZuFabcIi4XSYJmZ70PYS8uAjk2hUGBva6UmHy9Xy
+	TM7snMiuwgWSiG1xRk+RQSEVGSeR5Ae2RrNfVE97wxBsh51gXBwg3DWN
+X-Received: by 2002:a05:6402:1e92:b0:6c8:4b60:c848 with SMTP id 4fb4d7f45d1cf-6cb348bdfaamr2611748a12.9.1797589374004;
+        Fri, 18 Dec 2026 02:22:54 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([185.152.144.124])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6cb28ec5868sm1587666a12.11.2026.12.18.02.22.56
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805c1d950sm3891592a12.21.2026.12.18.02.22.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:22:57 -0800 (PST)
+        Fri, 18 Dec 2026 02:22:52 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	netdev@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>
+Cc: "David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
-	Pawel Dembicki <paweldembicki@gmail.com>,
-	Joris Vaisvila <joey@tinyisr.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Ilan Tayari <ilant@mellanox.com>,
+	Antony Antony <antony@phenome.org>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v4 0/2] net: dsa: tag_8021q: undo failed VLAN adds and a failed register
-Date: Fri, 18 Dec 2026 11:22:56 +0100
-Message-ID: <20261218102258.3270851-1-julius@bairaktaris.de>
+Subject: [PATCH ipsec-next v3 1/2] xfrm: set the inner transport header in BEET mode
+Date: Fri, 18 Dec 2026 11:22:51 +0100
+Message-ID: <b0cc9172db1d419494c8d6e0577af085ef3aa6c8.1797588978.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1797588978.git.julius@bairaktaris.de>
+References: <cover.1797588978.git.julius@bairaktaris.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,69 +116,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-dsa_tag_8021q_register() leaves ds->tag_8021q_ctx pointing at a freed
-context when setting up a port fails, and keeps the VLANs of the ports
-set up before that one. Patch 2 fixes this.
+xfrm_output() marks a GSO skb as encapsulated whenever
+xfrm_dev_offload_ok() accepts the state. That covers a state bound to
+an offload device and also every ESP state without one once the ESP
+offload type for its family is registered (esp4_offload/esp6_offload
+built in or loaded): xfrm_set_type_offload() sets x->type_offload for
+every new state, and xfrm_dev_offload_ok() returns true when no device
+is set, so the packet takes the ESP GSO path in software.
 
-dsa_switch_tag_8021q_vlan_add() returns on the first error without
-undoing the ports of the switch it already programmed, also when a
-bridge join fails. Patch 1 adds the VLAN to the CPU and DSA ports
-before the user port and undoes them on an error, for every caller;
-patch 2 relies on it.
+Transport and tunnel mode save the inner transport header for it since
+commit f1bd7d659ef0 ("xfrm: Add encapsulation header offsets while SKB
+is not encrypted"). The BEET encap functions do not, so
+inner_transport_header keeps whatever the skb had. For a forwarded TCP
+packet that was never encapsulated it is unset, and
+qdisc_pkt_len_segs_init() gets a negative inner transport offset. Since
+commit 7fb4c1967011 ("net: pull headers in qdisc_pkt_len_segs_init()")
+that drops every such GSO packet as SKB_DROP_REASON_SKB_BAD_GSO, with or
+without crypto offload; before, the header lookup failed and only
+qdisc_pkt_len() was wrong.
 
-The register bug was found by an LLM review (Claude), the rest by the
-reviews of v1 and v2. They were reproduced in QEMU (x86_64, KASAN) with
-dsa_loop given the tag_8021q ops and test-only error injection. v4
-changes comments and the message of patch 1 only, the code is v3's.
-With v3 on net-next 82560a7ce5dd, 3 runs per case, all pass:
+Save the inner transport header in xfrm4_beet_encap_add() and
+xfrm6_beet_encap_add() as transport mode does, unless a tunnel layer
+already saved it.
 
-- setup of port 2 fails: the write to dsa/tagging fails and rmmod is
-  clean (without the series, on net 6902a2bb708, an oops in
-  dsa_switch_tag_8021q_vlan_del());
-- register fails at the CPU-port add for user port 1: every VLAN the
-  driver added is deleted again;
-- a bridge join fails at the CPU-port add of the bridge VLAN: no VLAN
-  is left behind, and the user port is not touched, so its PVID stays
-  its standalone VLAN.
+Fixes: f1bd7d659ef0 ("xfrm: Add encapsulation header offsets while SKB is not encrypted")
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+v3: Fixes: f1bd7d659ef0 back: forwarded BEET TCP GSO worked until
+7fb4c1967011 (Sashiko).
+v2: ipsec-next instead of ipsec, Fixes: tag dropped; name 7fb4c1967011
+as the commit since which the packets are dropped (Sashiko).
+v2: https://lore.kernel.org/all/7408c42aa63ab4a777222cc3126034ef815b3a45.1797092914.git.julius@bairaktaris.de/
 
-Changes in v4:
-- Patch 1: the comments in dsa_switch_tag_8021q_vlan_add() and
-  dsa_switch_tag_8021q_vlan_del() and the message say what the order
-  covers: the ports of one switch; switches notified before the failing
-  one keep the VLAN, which dsa_tree_notify() and dsa_broadcast() do not
-  undo. The delete comment no longer calls the CPU and DSA port walk
-  reversed (Sashiko).
-- Rebased onto net-next d3b2e59b37b1.
-- v3: https://lore.kernel.org/netdev/20261212155523.2509590-1-julius@bairaktaris.de/
+ net/xfrm/xfrm_output.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Changes in v3:
-- Patch 1: CPU and DSA ports first, user port last, so that a failure
-  never deletes the VLAN from the user port, whose earlier PVID sja1105
-  and vsc73xx do not restore (Sashiko).
-- Patch 2: message says the failing port leaves nothing behind on its
-  own switch.
-- net-next instead of net, without Fixes tags.
-- v2: https://lore.kernel.org/netdev/20261206083139.1730290-1-julius@bairaktaris.de/
-
-Changes in v2:
-- New patch 1: undo the partial add in dsa_switch_tag_8021q_vlan_add()
-  (Sashiko, Willem de Bruijn).
-- Patch 2: err_free comment corrected, mt7628 named (Sashiko).
-- v1: https://lore.kernel.org/netdev/20261128185520.852955-1-julius@bairaktaris.de/
-
-I used Claude (Anthropic) to help write these patches.
-
-
-Julius Bairaktaris (2):
-  net: dsa: tag_8021q: undo a partial VLAN add on the ports of a switch
-  net: dsa: tag_8021q: clear the context when dsa_tag_8021q_register()
-    fails
-
- net/dsa/tag_8021q.c | 67 ++++++++++++++++++++++++++++++++-------------
- 1 file changed, 48 insertions(+), 19 deletions(-)
-
-
-base-commit: d3b2e59b37b1d0ac7523f8af27388cd013f86b6a
+diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
+index f1f612cd7b438..b77c2dbf30e02 100644
+--- a/net/xfrm/xfrm_output.c
++++ b/net/xfrm/xfrm_output.c
+@@ -230,6 +230,10 @@ static int xfrm4_beet_encap_add(struct xfrm_state *x, struct sk_buff *skb)
+ 	struct iphdr *top_iph;
+ 	int hdrlen, optlen;
+ 
++	if (!skb->inner_protocol)
++		skb_set_inner_transport_header(skb,
++					       skb_transport_offset(skb));
++
+ 	hdrlen = 0;
+ 	optlen = XFRM_MODE_SKB_CB(skb)->optlen;
+ 	if (unlikely(optlen))
+@@ -364,6 +368,10 @@ static int xfrm6_beet_encap_add(struct xfrm_state *x, struct sk_buff *skb)
+ 	struct ip_beet_phdr *ph;
+ 	int optlen, hdr_len;
+ 
++	if (!skb->inner_protocol)
++		skb_set_inner_transport_header(skb,
++					       skb_transport_offset(skb));
++
+ 	hdr_len = 0;
+ 	optlen = XFRM_MODE_SKB_CB(skb)->optlen;
+ 	if (unlikely(optlen))
 -- 
 2.53.0
 
