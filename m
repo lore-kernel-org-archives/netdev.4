@@ -1,95 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797559057;
-	b=Ayl4x+/0AXtUdvc4rxf4jw0KQH5Tcd916hCsyj888LZy/uYrL1aBkOIpH5CVLMlAiHvE
-	 lD/PHtJBx5GLVpDG8I4JvtUrVM9RpWTc92SoEr5i5bGHHoIyVa0v84A5xdLrOIDDGjkZj
-	 uq88vJlhIK5ikvEWw49Hah8hs1NSN+EGNrXOG5ZHF5lry0GNc8VMIRULYdoYes4qXj6Ko
-	 pQ5urJ8v274qTc8nN1JRHOTJVkQxa2h0RaqItoQxB4laqWB/q9dFIF7jN1kN0kvvORPYs
-	 QvdxdeWJQvn7BsCr/gX6ISSavQ3yOFLL2mwb4G0Jxgu8enS0wCHLuwn/8Eezpnpnu7g==
+	t=1797559066;
+	b=xqp1sg+kXC12vsk8iq+mv9Fcw/iC9Zow22eGs6uCwQN7yvJnVwn+iEl1qDvHK7G5VGOn
+	 lrAYaokxJNtTe97Y/v/h+mCyQXWM8iu8kZ6vxuidxM4vLo/nt2w2D1TX0TEeIDiu9Yh0A
+	 t693XNyuQ1pJ0NR1QIHawJFPGT1EtjZkDCFsmmGzVc+NPZK3T8suQlm6LrV5pyx1qXWQ+
+	 ccnJ7Hw4SimJjnt+H/zo7i1fXCCFhgahiY4btSbaP5udUnqYBK8Ath1sQIuMlJ/rLpRBJ
+	 +irNWtwaPvug/CXDC8ppULYZhB+6FBBCleyQUUX15sat2Um8Lgc7cRJ7hXOg60WdfCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797559057;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=WMNk9l/yg9M3T1H7iS2aECQihukhEIIrR2c3SU0M2mY=;
-	b=Caxc6wQgNj6ymBRo+64RCnj/FMmJZPl5FJ+a8GoTCi23fTS35XVokU+7zwRSJD71kVbF
-	 fToEAOC9eXwRR3cLnVmEfNjoGTl9neKN02bEtmVDkxGDZGKaC+Gi6ovy3pXp1hwDr3osg
-	 BWyDTYiHxrCUtQBdjthPK1adpUDC0nTLYm1UFVUmINUpKWFMvuLf0muVbsFy/OnuWeEXI
-	 yXQSglFENF5m4rjb35cjeiiGbtFi5zq2xS4ntXm5eUuXRbU1pwh8zxfsYbMgM0/RLDCu6
-	 5Y4vy10HIz6TqYaCI8CAknvD8qVYmNer2Wzv2hG9n5faozz6yDV2tEEzdynLt9aWOgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797559066;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ZB+SMIvy2CiYBHPb1HI0YpEtPgdxcfxWZPgrKG7aoyk=;
+	b=nEEvidKPhqLxp6BhoEf44yrbfRAypun1bkD3EX4KUdgAofMBqR9sE7/LWzHmcJs+pNYh
+	 a4R5JtCLwkvIlSfD04RJImwkeYN34mVgAtI1dXC8fthhXX2NotmdD3wmM17rzC2IAgZB3
+	 7i7RXYFuMzwOe8zIt+AiLtXX2gQx9YjYBs2HmAUfaHLnEVWQf0aFkMmTmAhGItGrLTBtB
+	 ZsDTzpu5K7uoc/UMkRf3WbOs2SiWEDb+4z95LBQb3LvVJn2SyzSU7JgELAAG1uOJ6i1ON
+	 Slb4tBC30Q6bwnVfbQphtYuI3NNYkUpXczGkaoyP+0AieNecnoSBa7uO50pyAOnXeCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q04Tz+wU;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fNQ1I4HW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE422606A6BD
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 01:57:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE422606A6BD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DDD3606A6B1;
+	Fri, 18 Dec 2026 01:57:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q04Tz+wU
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f045b921caso7934285ad.3
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:57:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797559055; x=1798163855; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WMNk9l/yg9M3T1H7iS2aECQihukhEIIrR2c3SU0M2mY=;
-        b=q04Tz+wUE8yfzVVr/ObMce6j6PKaLmwfLVhg/p/NFzFjPamX/bh8xbpswdtnVVrCBo
-         cyFElUBmMEwnJfbkxocLLh1Atcwt7WMXfzanadffKimCy78mUOwhmAzkPQ9mmBJxjH+R
-         Pmje+BtLvw7uV9N6qg5myzti0u8rbMv1gJ1ydivfpX6Z0ksg8GqKSAhglMU2WL1trD/n
-         9uuM7l5vjxbnyHxsSP/HWQr1DQHRdQmKF6jGCqxQbf8QqyBRQEybjWpWIqLRKA8/xg7+
-         SHqyF/7LrhJU3MuT7/QWq7bXlW21Y7nOJwz0Ik33D+yFJSS+hsNA0Owldydil9S0/YWx
-         flTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797559055; x=1798163855;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WMNk9l/yg9M3T1H7iS2aECQihukhEIIrR2c3SU0M2mY=;
-        b=CWfcxP8mYxWNmoT8O17ltbf+KltFTC6lDooh0zrrcRi+kPwsWP64qkxGABMRMKeMFo
-         DvnC9vppoCRczM3Uy0G2xzuUPaIRjaK5rJou5ZxnaF1n48cA2joEC5DlK2mqHeN4LkdU
-         3kn9TLxf6YvlK+1Fev1kaH2BxXESmOuN3tqBFb/1dK5RZ7vivam85fhIS8x6PSYg0IfS
-         0lHiMnKCme7DhuTBtlyiw6Cld7pWgwFxDBq4QS3wkAOuI6dRDDaL78i4Cdz5SFySk6EP
-         CEfsMXG8WZXF8WGe/xSDCeQckYhs8b6fFO1IHiK/uYJtEOVHPAdbDO+pGCsfiVilIKtd
-         41sg==
-X-Forwarded-Encrypted: i=1; AL+hErHop1x8gd4zmI+oA17ZEugoAtXlJK8lwRS+HcxOjGXsj7CP9HR5xsxD3VykzVeXvrOtCu2dp3c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHa2n597DcBIacEbKfgsZutxDTs/QqqIRE5fI1x8/xAgJf0fQJI
-	bTMg930t5u6eDGfI3wqPLmyRgEqvNxFHleJqBojJ44pwrPQ4LvuKMgKE
-X-Gm-Gg: AZFdTZfNWBD1RVLNgPybvFPd0u7uWXv4a8OXvjzbqvPdtq02TE/sIlijTVO1S+wgqpr
-	7fiimbxuEjG1vnNVm9GCzRQFltEK1S5544YYaNARto8a2+EDJZZ1Ts0XVmzk3VfHfUqREaaWleq
-	ImCL7NMMSyVRmHBrAPXhWo/XzIEUpakpTClnRPORyINWehRwpq5sWtO2NPtPSDebp5Qv/XcCsml
-	yoSgxguf73yBOae1g0gxCaPoq0mYFfP1Zw+34xwK3BzUm7kVc8BUPcKV3r1LvUFBlAGxePR5AOJ
-	Mc6Lh+hXVSYOgwDgzo++QcSWiM+EbiemXFtx4uCgtrzZrE8trz2+fn0tIYsvlmbHxnjMOT6dgkq
-	AD2z3uORpBIth7eEl1ck4oPG2nQgxusoHUKB/1mUZioLuKaK59K2Syk671dT+2ctZtTxV3v3IDU
-	egf8G517cc7dxpDUsBeLwK94Oxf+9d8DnL98ftawYR5BUAsJJJ4QeWWPRXd960Dt9G7K5IywNWl
-	mkBlgJh2e4UkpY5FIlRyOfn8DzO67ag6k2koGSFjGJv2/obtVdsDlxFKqx/akhSJ1PfTPtFlkAU
-	pJUbKb7zdmg2QH98IZ9wDdEUzPimQE+iFk+MzdN105QXO0ksvxeqkjGKblSR+StYzOUibD/5cQj
-	jqEtmPOhnZmYxDH1qkK8BB1bCkh5hWikM6WH5+8r2rN/peAas6EfeHfGbqIFInTQZ1TQ=
-X-Received: by 2002:a17:90b:4fc3:b0:3b9:5155:eafa with SMTP id 98e67ed59e1d1-3b96ff8d5e9mr3158019a91.36.1797559054928;
-        Thu, 17 Dec 2026 17:57:34 -0800 (PST)
-Received: from [127.0.1.1] ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b970a5a0dcsm6076548a91.3.2026.12.17.17.57.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 17:57:34 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Wei Fang <wei.fang@nxp.com>, Frank Li <frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, Richard Cochran <richardcochran@gmail.com>, imx@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v4 2/3] net: fec: ptp: guard PTP register accesses when PTP clock is disabled
-Date: Fri, 18 Dec 2026 09:57:30 +0800
-Message-ID: <179755905046.2804281.3946823514800413233.2804281@gmail.com>
-In-Reply-To: <179752697810.3147.10758551860168725975@kernel.org>
-References: <20261215050030.1809001-1-shunsheng1218@gmail.com> <20261215050030.1809001-3-shunsheng1218@gmail.com> <179752697810.3147.10758551860168725975@kernel.org>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fNQ1I4HW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE0301F000D9;
+	Fri, 18 Dec 2026 01:57:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797559066;
+	bh=ZB+SMIvy2CiYBHPb1HI0YpEtPgdxcfxWZPgrKG7aoyk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fNQ1I4HWPkC+xb5spGKKEKw3y9CjrXkFgQ7pKhO0v9ujR0Zm6qt5reaAdR1t9a6E+
+	 RGZsOJ4ams43NzJ0wHv8nxdiIB+qMtklrtJGLI9ErdspSfOUUY1NSyqnT9jM5JelS4
+	 iYjZPgYfeNK7Sqpx+7cCAsvbTKldUUPGM8BQ9lZ7v/lQojEckAMPjLDNKBB58TTi7v
+	 13V/dZyJ48uWrWG24sSx0jf04+J9XXK2e939uu1h2rDI9wK9VXVhsf1HC+vil3+xTd
+	 z3Y1pJzi5e9B5enarF4FevMJ0nnFCQPge8m8hIJmE3q78FkOJEC0PbK4Ynv6w8LMTX
+	 nJpIMM9O790iQ==
+Subject: Re: [PATCH] nfc: nci: stop queuing cmd_work when unregistering device
+From: netdev-bot+sashiko@kernel.org
+To: naveh.me123@gmail.com
+Cc: krzk@kernel.org, kuba@kernel.org, davem@davemloft.net, edumazet@google.com,
+ pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ syzbot+c2d417f06523d8133c6a@syzkaller.appspotmail.com
+Date: Fri, 18 Dec 2026 01:57:45 +0000
+Message-ID: <179755906540.3147.11806346620541473108@kernel.org>
+In-Reply-To: <20261214195737.105090-1-naveh.me123@gmail.com>
+References: <20261214195737.105090-1-naveh.me123@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,46 +64,182 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Thu, Dec 17, 2026 at 05:02:58PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Medium]
-> Can this loop spin forever with interrupts disabled?
-> fec_ptp_disarm_tcsr() has no iteration limit or timeout.
-> fec_ptp_clock_off() runs it with tmreg_lock held through
-> spin_lock_irqsave().
->
-> [...]
->
-> What happens if the 1588 timer block does not handle the TCSR write
-> while the stop request is asserted? The same question applies if the
-> 1588 timer clock is not running when the poll executes. In either
-> case, TIE and TMODE would keep reading back as set.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Thanks for the review.
+Critical: 0 · High: 1 · Medium: 2 · Low: 0
 
-You are right that fec_ptp_disarm_tcsr() has no software iteration bound
-and executes with tmreg_lock held and local interrupts disabled. The
-readback sequence follows the existing FEC_TCSR loops in
-fec_ptp_enable_pps() and fec_pps_interrupt().
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-During the v3 review, Wei explained that WoL stop mode does not itself
-prevent ENET register accesses, and that TMODE readback is synchronized
-to the 1588 clock domain and normally settles within a few cycles.
+- [High] The patch breaks nfcmrvl firmware download.
+- [Medium] The new NCI_UNREG check in nci_send_cmd() drops the
+  CORE_RESET_CMD that nci_close_device() sends during device…
+- [Medium] nfc: nci: nci_unregister_device() leaks queued cmd_q sk_buffs
 
-In v4, fec_ptp_clock_off() runs before clk_disable_unprepare(fep->clk_ptp),
-so the driver has not yet gated the PTP clock when the readback occurs.
-The fec_suspend() ordering remains unchanged.
+--
 
-Our QEMU MMIO tests cannot establish progress on physical hardware if
-the 1588 clock domain unexpectedly stops responding. I would not add a
-timeout-and-continue path without defining how a failed disarm should be
-handled, since gating clk_ptp with TIE or TMODE still active could
-introduce another problem.
+nfc: nci: stop queuing cmd_work when unregistering device
 
-If there is evidence of a supported i.MX clock-off or WoL path where
-this readback cannot make progress, I will revisit the disarm ordering
-and bounded polling together with error propagation. Otherwise, I
-propose retaining v4 rather than adding speculative timeout recovery
-code.
+This commit adds NCI_UNREG and NCI_UP/NCI_INIT state checks to
+nci_send_cmd(), nci_cmd_timer() and the cmd_timer re-arm in
+nci_cmd_work(), so that cmd_work is not queued during teardown. It also
+cancels cmd_timer and cmd_work in nci_unregister_device() before it
+destroys cmd_wq.
 
-Thanks,
-Yaohan
+Closes: https://syzkaller.appspot.com/bug?extid=c2d417f06523d8133c6a
+
+> diff --git a/net/nfc/nci/core.c b/net/nfc/nci/core.c
+> index 73e3a96470ace..a0a404e341e38 100644
+> --- a/net/nfc/nci/core.c
+> +++ b/net/nfc/nci/core.c
+
+[ ... ]
+
+> @@ -1392,6 +1399,10 @@ int nci_send_cmd(struct nci_dev *ndev, __u16 opcode, __u8 plen, const void *payl
+>  	struct nci_ctrl_hdr *hdr;
+>  	struct sk_buff *skb;
+>  
+> +	if (test_bit(NCI_UNREG, &ndev->flags) ||
+> +	    (!test_bit(NCI_UP, &ndev->flags) && !test_bit(NCI_INIT, &ndev->flags)))
+> +		return -ENODEV;
+> +
+
+[Severity: High]
+Does this break firmware download on nfcmrvl devices?
+
+nfc_fw_download() only runs when the device is down:
+
+net/nfc/core.c:nfc_fw_download() {
+    ...
+	if (dev->dev_up) {
+		rc = -EBUSY;
+		goto error;
+	}
+    ...
+}
+
+nfcmrvl_fw_dnld_start() does not set NCI_UP or NCI_INIT. The nfcmrvl
+firmware download state machine then sends every step through
+nci_send_cmd():
+
+drivers/nfc/nfcmrvl/fw_dnld.c:process_state_reset() {
+    ...
+	priv->fw_dnld.state = STATE_INIT;
+	nci_send_cmd(priv->ndev, NCI_OP_CORE_INIT_CMD, 0, NULL);
+    ...
+}
+
+The call chain is:
+
+nfc_fw_download()->nci_fw_download()->nfcmrvl_nci_fw_download()->
+nfcmrvl_fw_dnld_start()
+
+Then, when CORE_RESET_NTF arrives:
+
+fw_dnld_rx_work()->process_state_reset()->nci_send_cmd()
+
+With the new check, this CORE_INIT_CMD returns -ENODEV. The caller ignores
+the return value, so the state machine stays in STATE_INIT until
+fw_dnld_timeout() calls fw_dnld_over(priv, -ETIMEDOUT). The SET_CONFIG,
+CONN_CREATE, CONN_CLOSE and PROPRIETARY_BOOT commands sent later from
+process_state_init(), create_lc(), process_state_set_ref_clock(),
+process_state_fw_dnld() and process_state_close_lc() would be rejected
+the same way.
+
+The driver seems to expect NCI exchanges outside UP/INIT here. While
+fw_download_in_progress is set, it routes RX frames around the state
+check in nci_recv_frame():
+
+drivers/nfc/nfcmrvl/main.c:nfcmrvl_nci_recv_frame() {
+    ...
+	if (priv->ndev->nfc_dev->fw_download_in_progress) {
+		nfcmrvl_fw_dnld_recv_frame(priv, skb);
+		return 0;
+	}
+    ...
+}
+
+Would it be better to close the teardown race somewhere other than the
+exported nci_send_cmd() helper?
+
+[Severity: Medium]
+Can this also drop the CORE_RESET_CMD that nci_close_device() sends
+during unregister?
+
+nci_unregister_device() sets NCI_UNREG before it closes the device:
+
+	set_bit(NCI_UNREG, &ndev->flags);
+
+	nci_close_device(ndev);
+
+If the device is up, nci_close_device() then does:
+
+	set_bit(NCI_INIT, &ndev->flags);
+	__nci_request(ndev, nci_reset_req, (void *)0,
+		      msecs_to_jiffies(NCI_RESET_TIMEOUT));
+
+nci_reset_req() calls nci_send_cmd(ndev, NCI_OP_CORE_RESET_CMD, 1, &cmd)
+and ignores the result. NCI_UNREG is already set, so the new check
+returns -ENODEV and the reset is never queued.
+
+__nci_request() has already called reinit_completion(). It therefore
+waits in wait_for_completion_interruptible_timeout() for the full
+NCI_RESET_TIMEOUT (5 seconds) while holding req_lock, and then discards
+the -ETIMEDOUT. This happens on every unregister of a device that is up.
+
+After that, ndev->ops->close() runs on a controller that was never reset.
+Some drivers have a no-op close op, such as fdp_nci_close() and
+nfcmrvl_i2c_nci_close(). On those, could the NFCC keep its last RF or
+discovery configuration after the host side has torn down its NCI state?
+
+Before this patch, nci_cmd_work() sent the queued reset, and
+nci_recv_frame() accepted the response because NCI_INIT was set.
+
+[ ... ]
+
+> @@ -1329,6 +1333,9 @@ void nci_unregister_device(struct nci_dev *ndev)
+>  
+>  	nci_close_device(ndev);
+>  
+> +	timer_delete_sync(&ndev->cmd_timer);
+> +	cancel_work_sync(&ndev->cmd_work);
+> +
+>  	destroy_workqueue(ndev->cmd_wq);
+>  	destroy_workqueue(ndev->rx_wq);
+>  	destroy_workqueue(ndev->tx_wq);
+
+[Severity: Medium]
+Does this leave command skbs behind in ndev->cmd_q?
+
+nci_send_cmd() allocates the skb, appends it to ndev->cmd_q and then
+queues cmd_work on cmd_wq. Before this patch, destroy_workqueue()
+drained cmd_wq. A pending cmd_work would therefore still run
+nci_cmd_work(), and with cmd_cnt at 1 it would dequeue the skb and
+hand it to nci_send_frame().
+
+With cancel_work_sync() here, a pending cmd_work is dropped without
+ever running. That can happen in two ways:
+
+- A caller of nci_send_cmd() tested the flags before NCI_UNREG was
+  set, then slept in nci_skb_alloc() with GFP_KERNEL. The new flag
+  test is not serialized against set_bit(NCI_UNREG).
+
+- The device was not up, so nci_close_device() took the !NCI_UP
+  early return. That path flushes cmd_wq and deletes the timers, but
+  it never purges cmd_q.
+
+Nothing frees those skbs afterwards. nci_unregister_device() does not
+call skb_queue_purge(&ndev->cmd_q). nci_free_device() only drops
+rx_data_reassembly before kfree(ndev). Anything still on cmd_q at
+that point is leaked.
+
+Should nci_unregister_device() purge cmd_q once cmd_timer and
+cmd_work are known to be quiesced? Or is there a reason the queue is
+guaranteed to be empty here that I am missing?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214195737.105090-1-naveh.me123%40gmail.com
