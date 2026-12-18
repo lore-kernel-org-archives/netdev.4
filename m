@@ -1,64 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.239.133.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610852;
-	b=dOzvWzAFQZHjJtCHeoo/IYYmKv2CJiBtHx2R6p4YVSzPaD5kFaBWosNx+c0i73nvtjy6
-	 ABleQTAESEZ65rFUn/DiZNy5aUG4HME5HHkehjbvXkg95Rqe9ILFpy47dLLGa3Kw5zJzF
-	 6+Uc/8MRXGVdydzVQ4eBEizssGZLsDScWi2DYavw4/SKfJ6B1yB4Uu2l8bB6k9l/k3smE
-	 x+C/+xM46IsPxrZ5Kt1kEY0WgbLBLQ977ONA0PkXpMFWonfkCyVV4DjZ5tqx+0qa3ozcL
-	 a74Jy1Y4KeGQvAvxqhfxOT1StoPfA2527AY6oNnlggyThDxJ1hDqmn7wnNLphNMaGug==
+	t=1797610894;
+	b=I2ufvK1R+StxCM4fxQ2BYPfYUIytibJPINXfYRDZY4sjC76ho1ZiahJW/5APH6N9Vt9C
+	 6cDyk60fxf8T3YxodzpYpsAnVku23lDV7LmS96R/4X/PtRzJXlQucQQ+GYfmOXV8pZxYb
+	 tkp2PnJcunnZnETNfWXbki+c/eocpZlRaPOYHXmU0bL8tFG0Yg3b9XnzzfTLwc3JokbIm
+	 9z+ActzqlhstJuv/3JCW3hF4HIxnaABlkB/46vzlDw7cLwebMJLrPR/Dz42zEuTDcCbNw
+	 bTgb+fEVUB6MXaoq5CSM/i5vO5gKMl1+Jqjme88rXD2k+SgaxYpZycg8hCTVvcKaVjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610852;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Authenticated-Id;
-	bh=IeMizPnNiT+48EG0FBf/17Wz17E1XHD3cx2hwuRB3/I=;
-	b=O5UaIMAnOnshTBS3UnPQwUBxH61DSepn92N/pA0RjcvEp4ttzGAnQOTgDmRJZ8FDjEgR
-	 Pu6SL9115jQ/wmz6QqDlwdWbbZmW9FW5IqIPH3+QOLcXPbLjxvRILrJGS0StFqJ9yol6q
-	 ABby3l4yz3sa2lCNlGNiD6eQmcym7qRdgoh2FsmVvDESMgKKRm4D0S5kwTHUkjM7lQAW6
-	 7Wu6CzTTjmHS3NoODIC9hvr9baY4PyfHuhruUXWZoMrNJD9NwO8TWg+lsUk/eCh1HG24F
-	 4VS6Sj8yoFXKTP3YaJMAJ5kwClYrVlunknIukRJWtMuAgxXsd8nflxQfskawjrgo4oQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610894;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=95k2Iy13yoDS+kywNlvIjNWyQBsXVtjAHDEMSkqvDoU=;
+	b=obmwuPZ0XYn9Pro2S+ZAPTE/A0Hj86TGhh3sKesxuqtWzqQrtrA7VK04/hjsndksNQJf
+	 Imb7Iig8cQJJ6OCI50mupsh1EKPG9Dgk6zDdfNnqBxeWp13khXnIH6+pvK6yCZlADD79t
+	 snWnO8zUgIi6ITDSqKOrC8HvFVFQbzr0bL1IBo8FSUy3QNGwOlDfmTHatFCZ7nAUuRUZf
+	 ZIUK1VlZDKcgo9IQAfyPTBvZ1KMwEMo/6p2WPL6y7EJNNkxMwrjEzCjnFmc6iV6C+tYmG
+	 krEgoumisSq63FFBfiud+we68y+fxwxWEUJ3QkdBhgW3nopAB1xeEY91gUgBZr6HTiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kubik.pl;
-	spf=pass smtp.mailfrom=kubik.pl;
-	arc=none smtp.remote-ip=213.239.133.39
-Received: from mail-e618.seohost-mail.eu (mail-e618.seohost-mail.eu [213.239.133.39])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eT4SBRrE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10879606A696;
-	Fri, 18 Dec 2026 16:20:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10879606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kubik.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kubik.pl
-Received: from static-46-238-236-132.awacom.net ([46.238.236.132] helo=localhost)
-	by h84.seohost.pl with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <piotr@kubik.pl>)
-	id 1xeahN-0000000DzcH-3nbz;
-	Fri, 18 Dec 2026 17:20:49 +0100
-From: Piotr Kubik <piotr@kubik.pl>
-To: daniel@makrotopia.org
-Cc: Piotr Kubik <piotr@kubik.pl>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chad Monroe <chad.monroe@adtran.com>,
-	John Crispin <john@phrozen.org>,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH net-next 2/4] net: pse-pd: si3474: add interrupt support
-Date: Fri, 18 Dec 2026 17:20:38 +0100
-Message-ID: <20261218162038.3775678-1-piotr@kubik.pl>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <10f29f3c198598ff918d687eccd07093872b7485.1797515533.git.daniel@makrotopia.org>
-References: <cover.1797515533.git.daniel@makrotopia.org> <10f29f3c198598ff918d687eccd07093872b7485.1797515533.git.daniel@makrotopia.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25BAE606A691;
+	Fri, 18 Dec 2026 16:21:33 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eT4SBRrE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB5681F000DB;
+	Fri, 18 Dec 2026 16:21:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797610893;
+	bh=95k2Iy13yoDS+kywNlvIjNWyQBsXVtjAHDEMSkqvDoU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=eT4SBRrEE4ZgaKaYa+ndtIZF/wAgBBXi1m99sErpLbZuQ73WGBtmlupa55zEezcU+
+	 p8svdnnAI4yZVMT85Q52CHntCLSiPCiheBPFIS8ctTKqrE8BryT/YI+a8wBu9cmvVJ
+	 LAWlPmzPycG+y65g4omw6g1tXa5ax8/5fU2Uq74kTChbutL3wlnPKQOL+6+0deaOcg
+	 tWA0ryNbuKWx5oGTCQ/zTPX8DnYUjtsktxuMIEtAjunAN4w4sAB/WTqVVih3eEfcKf
+	 aV6S9BuPVk0+gFK16hsY2+/iK38ajtmUOV6M/RzFWtTriiQwSkrE0nJRHUjkK4gBx6
+	 hqClTE+K2eDNg==
+From: netdev-bot+sinfo@kernel.org
+To: =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@kernel.org>
+Cc: Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
+ Mark Bloch <mbloch@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ netdev@vger.kernel.org, bpf@vger.kernel.org,
+ Stanislav Fomichev <sdf@fomichev.me>, Dragos Tatulea <dtatulea@nvidia.com>,
+ linux-rdma@vger.kernel.org
+Subject: Re: [PATCH net] net/mlx5e: xsk: Don't call virt_to_page() on UMEM
+Date: Fri, 18 Dec 2026 16:21:32 +0000
+Message-ID: <179761089226.382735.13391550113298085916@kernel.org>
+In-Reply-To: <20261218094821.965419-1-bjorn@kernel.org>
+References: <20261218094821.965419-1-bjorn@kernel.org>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,7 +70,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authenticated-Id: piotr@kubik.pl
 
-Tested-by: Piotr Kubik <piotr@kubik.pl>
+Hi!
+
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
+
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
+
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
