@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582007;
-	b=ztKcjIkcxxySQLkSZSJgHpy7aKsqvLY0bx3MQ0br3ufDC67N6XkxjIDqmwPDr2t2jXjU
-	 eIhGdyedj9a/RC/cVo2mHnwUxu5sOPgeAEdpqxqdvRM6uJU3+5oWkW+xAWuAxBQK25BvF
-	 rIMvYdMs6ShPAk1xiDCAjKswd8OSjsTfVbCP6L6/nIaLW3NdfysMLUS94I65ypCYR6bBg
-	 mLNIA3KPosWWxFgpfeYS72F5el0cF2sK4n9X9zatLVs7Nxb04xgSlNme3Em+V5EQq2P66
-	 jYNJJ+gB/OUnPDGoSoVsV5a/dWMc2AuWuz1aNNIHHaRnXZ193pPU4pvCCB1ptW4jC7Q==
+	t=1797582009;
+	b=asrrwEYdyGtz8RCpT6BmA36NLcHCO0vPk4WBj/O1i7SbLnk5bMkeGArMvomqPkTUvyH4
+	 lGtgrtCqvhnRmGd2oHK4d7WaA8Gnho+JIblP0ne1QJHEU+xcUpKnOVxVYxauHHFBx4KW8
+	 CeDFEHq7v1aHh/jq3sTjjgqc/kVjJidg0eG9r+PYfF5KHEZj5gqbh/l6PZlWc5LfKPLrS
+	 NfH1SyrYx2BsDkjXAXqs5jkCCEskmcSm5G5SBcC/hjw85Vm6Jzgzb/5ndpBpyrIuPDXbx
+	 blH2Yrd0pQtoQWTG2I7MGDyt8S2XkeANpmNedDnW51lrs48j8YxPYGB7cz81Shv3itw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582009;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=UOYwqtetrZy/CW5Sv354fqigFCTzhSvlYTfXS88Kl58=;
-	b=IpNNk0OdtIfcvRSTczG94z/WYAVdGgVjGvKK0Z2gHDCCFMAOMBib9qPDgUesbavP7jQj
-	 aII1UHIyVLvrlqBB5TAGQdFoZHYo2X1RyQLHkw9F5u4YclTQRLujurPFp8Z1XttH110HQ
-	 Q2Dw5ITHkPdV68MWrv4uMmlW70rYcYheiXs4k5ADYkBUNX4qw0fwoOPNabiZ6cWZSVxza
-	 ffGTOobQbzFUOcShMiG1UYTkLzckDjvuWbgmZ6R5L+0jIuU9iMRpmzWXPhamoqyHMcD2A
-	 0X8WvppIJLuA4+D4XXJR4VltvaGCJkodawq7Wobjh714N6m91ZSyWRmY2qZHIxQ5ulQ==
+	bh=093kWle10Tx3Vn+QnU/jU8tuCQ3t46OKEE22NYpzRjk=;
+	b=OOqH83EuTg/2+FLK1uLuCxd6+jSTlj0hDPV7T1Q8B9oaB231/lLeKlNEACawiKAMgquL
+	 Vpa6gVxyn8wgNZVHLwuxX4f5DzF+nnd2Yiu6Xhr96KcczhN5co88J63nYPzRPJ711Z4CH
+	 3x/btc/nOhHyQ5D+pTTitlkqTGr+AAxijNn7WiiopwjCxPqTg8zsLhnUNlnw78JeRuW0c
+	 0p0y7ooP76jVbQROxHYE1Gq8P975DLhjJ6urEyqwBCDRC+OoyDUSnmUv79DO60PewPYm5
+	 QjjO/L0SWV7oVrdGTNpPdwhMu82rB558dZtGZ+rvTgLwitIl5s4BuDmekgbIXkAMbgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZxmYw99;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8xSjoDz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9676606A699;
-	Fri, 18 Dec 2026 08:20:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 268AA606A33F;
+	Fri, 18 Dec 2026 08:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZxmYw99
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E2721F000DA;
-	Fri, 18 Dec 2026 08:20:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8xSjoDz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B86D61F000DA;
+	Fri, 18 Dec 2026 08:20:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797582007;
-	bh=UOYwqtetrZy/CW5Sv354fqigFCTzhSvlYTfXS88Kl58=;
+	s=k20260515; t=1797582008;
+	bh=093kWle10Tx3Vn+QnU/jU8tuCQ3t46OKEE22NYpzRjk=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=MZxmYw99w4zfx8D2+wlcLCojpnquLzSV6quXDK0aiDwy1pJVB58z+gDh635Zs03+B
-	 2fKJRBW03rBC+WuemFmN5CutYqUdRjgPWL9o0/SDBn6eafNkld8N39R6hllq189aQI
-	 suLr2gzbUZgpAHgA0sIhIf52WjdSR8ZnZ/Nl3Sq6BP3NK0DgRbJeD/XU0RzUfNf8kv
-	 u71FV/TcjnsEyqoFFy3X9G0EsWFoz38qqkk66D4TPWSMmCrwEWztFwL09HZL57J+9A
-	 HgicNffLMQivio2RHK0KQBn62eCfCJVX9oQmb6oylyrywTwOsbmWOP5JhxoQgSwqQx
-	 DLAn8mvzKc03w==
+	b=K8xSjoDzX8vIyzeqgORMJ/iQWBOjYuwdxNJZKP0E4f71jfL8e/pIDAiHqt23FfSGX
+	 f4bDp6XScEH/F6+qNmGWtZprrUOveJOSAcR09s5V0GhkMeRIQ4tWspUlLfbsszUTLb
+	 O5wf+D0iRl5V5xso7CsFVCFHokU2l7VDIj0YtpGEt5oGrUKJDFgsxCjIgOcrwbLAWI
+	 /JHnr02s8uo6464prsXZAs/A/kAceokU/yZT5suWVjzCC4oglP3BHriItjLQs/CpB5
+	 nVDCRopGQEagGiI4edurA4A62caQ+brCvBTda7Zf3nEsufv0/1WK8OEuVaPWLwf/cf
+	 R9VZtcFx+yqCQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32B52380823D;
-	Fri, 18 Dec 2026 08:20:07 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACDB2380823D;
+	Fri, 18 Dec 2026 08:20:08 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,42 +54,42 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH ipsec 0/2] xfrm: fix BEET mode output writing past
- skb->tail
+Subject: Re: [PATCH ipsec v2] xfrm: iptfs: restart the seq read at 0 in
+ __input_process_payload()
 From: patchwork-bot+ipsec@kernel.org
 Message-Id: 
- <179758200575.993820.6909624016005281029.git-patchwork-notify@kernel.org>
-Date: Fri, 18 Dec 2026 08:20:05 +0000
-References: <20261210001648.1707-1-z2ad0nam@gmail.com>
-In-Reply-To: <20261210001648.1707-1-z2ad0nam@gmail.com>
-To: Sanghyun Park <z2ad0nam@gmail.com>
+ <179758200724.993820.7482242444033549873.git-patchwork-notify@kernel.org>
+Date: Fri, 18 Dec 2026 08:20:07 +0000
+References: <20261211131737.729870-1-da@citrus-it.co.uk>
+In-Reply-To: <20261211131737.729870-1-da@citrus-it.co.uk>
+To: Duncan Austin <da@citrus-it.co.uk>
 Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
- ipsec@lists.linux.dev, kaber@trash.net, jookos@gmail.com
+ davem@davemloft.net, chopps@labn.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev
 
 Hello:
 
-This series was applied to klassert/ipsec.git (master)
+This patch was applied to klassert/ipsec.git (master)
 by Steffen Klassert <steffen.klassert@secunet.com>:
 
-On Thu, 10 Dec 2026 09:16:46 +0900 you wrote:
-> Hi,
-> 
-> These two patches fix two ways in which BEET mode output places the
-> AH or ESP header too far forward, so that ah_output(), ah6_output()
-> or esp6_output() can write past skb->tail. Patch 1 makes AH reserve
-> the same BEET header room that ESP reserves. Patch 2 drops IPv4
-> packets that reach a BEET state with an IPv6 selector, which reserved
-> no room for them.
+On Fri, 11 Dec 2026 13:17:37 +0000 you wrote:
+> When __input_process_payload() finds that the seq read has stepped
+> past the start of its data (skbseq->stepped_offset), it restarts it
+> with skb_prepare_seq_read(save, data, tail, skbseq). skb_seq_read()
+> adds that start offset to every offset it is given, but the code that
+> follows keeps passing absolute offsets (data). The next reads therefore
+> go to about twice the intended offset. Past the end of the packet,
+> iptfs_pskb_extract_seq() or iptfs_pskb_add_frags() fails
+> (XfrmInError), the next header read fails (XfrmInBufferError), and the
+> rest of the outer packet is dropped; still inside it, the wrong bytes
+> would be copied into the inner packet.
 > 
 > [...]
 
 Here is the summary with links:
-  - [1/2] xfrm: ah: reserve room for the BEET mode headers
-    https://git.kernel.org/klassert/ipsec/c/9ea43dfdf7da
-  - [2/2] xfrm: beet: refuse IPv4 packets on states with an IPv6 selector
-    https://git.kernel.org/klassert/ipsec/c/8436a3db9a9f
+  - [v2] xfrm: iptfs: restart the seq read at 0 in __input_process_payload()
+    https://git.kernel.org/klassert/ipsec/c/5d300bc352bc
 
 You are awesome, thank you!
 -- 
