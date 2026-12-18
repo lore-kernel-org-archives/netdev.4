@@ -1,75 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.244.194.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797575493;
-	b=XkhQOEjb7BrvXWCDfN8tBv4yD4Mf5A2TDkUvh3A2dSM5HDHnYaOS4AZwLwgVwDhlv8NT
-	 OErrhwuWLu4vWbN/WqdeIzxm8OK2uZFj6LYpr8ctAcLuJLrZSV9d2bMuk6ZcvoBFJJ59u
-	 J9xULglYadtE5/h9Kd78M1iGC0RmLccDiXASujMAqO77NE/iZBCTsxNO8GOILWyYbFgha
-	 YCXQPPxDDW97XEvox9Y966pPS9iDj2o0z7ME8zDdY+VbHjD9teB2yBM6TXxb3tMkChkK6
-	 CWzsFoCZ1BpCe52IWI0oCX96yvZ+Uyo1Ol4taRccmUP0YodwQLQxqMq8axFoHUEtb3w==
+	t=1797575749;
+	b=2XYgt3Eo7oMFN0JMgGpuy/zSR2VqPW3YPu5wtcxceUh6Rugpu0iqOPfL+0sAM1nHjgZf
+	 YSKJNPTlyAB4H2vPNT4etJ/PP6QddoJ6bIu82QxFT8uK5Mj2RCc21wLqO9EWUphkKJ9j3
+	 TL1eiE3ERIAdn3L0JXNn9Y7a5DiG+NY7ZeARXIkThxY4M0WLpXTEOtX73n/YB27Mrt2wE
+	 tEdVPpjNeQ/91W678EysEp2EM7KGVUK5UgcV90hRYeCXZYQ29orXENIabanhw9oRbEiJp
+	 68JFJaf9YPewjsqi7g3ZQ+OZQaf16Z1ZZCEBalHBzQpudpnLH4c/BC1hyLWgL85pvHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797575493;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=jSIEUKuc3CMnennciPhJr7tbdFmN1AMR11h0yRELags=;
-	b=gxC0JIIINHZJWRk0eUSBr7end1gl0kKBHzpZTnrfPPKCir1GGd8kSm46aPMsm/Ywgka6
-	 0tDPFCz2JWEXwhn5+AP6hrA9jw4bc/fzCYR9qWLOqkp91xDG079BDsbWMu6uSpgX607rY
-	 w6XNP78g/KrQC73+zB2v4enoChxvNz6JcGztaq9RWsHgp6+aj4iRxznFoNt53ojqft/WL
-	 DCqXJ/bl/zKvaPgD1D1g52Lc6iJ4ucmUcFceBuHu+Wtg1063VwOLnR/VO+Dhb1iGvS4J7
-	 kvTcNTwct5KXgRRyK/nAd8OYrNfYvsFHF1IFwim2w6NwgyXnx5bwRd6P6SsTHDKk1dA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797575749;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0HFkwzlaeToHHqXm7XvAqtKSSwwqtekokW3hm/elQ5o=;
+	b=yc4oiiXvRbNQYgKsGf6P4s+XhkLmUWyyT6fnuA1LFFc1+6orMJQ6C+dx5CdWOLlDn14M
+	 FROh/ZPALnEfmYlREsmerRLp1vkd5ywSkoygLCZn2Z8x42FQW524ZVlAoBxEwLAnooUTe
+	 7f45a2WlWNsrO+f8XyOysq+Zuael2+BhRFPha5Zg8KEWb9jkjiEbMBWbCTeThtZ4hG+zH
+	 nccNdGefGg2gZdw3SrYchWApqmnVoTXZl9JSs33cFCpX+zQIB+3L8yj9mMT245wxRIZIr
+	 ap//tSxb6S6je2fI5/kgINeZ49sOlFI+bjMDBwynKos0ptZgXFzHZizhNb3MiS5TM/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=NDFtE+zh;
-	arc=none smtp.remote-ip=185.244.194.184
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [185.244.194.184])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CFPxqExt;
+	arc=none smtp.remote-ip=91.218.175.52
+Received: from mta0.migadu.com (out-52.mta0.migadu.com [91.218.175.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FF87606A31D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 06:31:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FF87606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D51606A31D
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 06:35:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50D51606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=NDFtE+zh
-Received: from relay01-mors.netcup.net (localhost [127.0.0.1])
-	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jrHpN08NGz9FDZ;
-	Fri, 18 Dec 2026 07:30:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1797575436;
-	bh=BQkvJaXJQg97p0VjSHSWriSa8dDc2PPHYYtt67UI3BQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=NDFtE+zh0ADctb7VedyJ9oOodLNSAw/LILTvVuuDiilDQxlID3uKmyxREL8ZeiTUM
-	 iVehsiklN9iAUuHnRI23VmP6/+8/4LjzYnvy1UAOob4UPtm8r/tLYprC+eCBoECQkZ
-	 X2fzM/2ABnxXv4XqTd0S/rSdvOjz6vxrgagyMsWx03/hjhjOibj4kv+ckyudH24Pnt
-	 ECRDhTiZTvda8vfrWeP+IGRnNT71fd66g8+odFYrG23WJE30kLKBvTPwChDkR9lj+C
-	 0PThLbWoqyJ3jzVqo/P708uFXYvGYcdjInOScv4aibY7w5FwRKJdPfEtVqX4vvvNan
-	 7s8bMqj+3fmMA==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jrHpM6RgZz7wWM;
-	Fri, 18 Dec 2026 07:30:35 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.898
-X-Spam-Level: 
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jrHpK3Ddlz8vJd;
-	Fri, 18 Dec 2026 07:30:32 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 24EB15F94C;
-	Fri, 18 Dec 2026 07:30:22 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <678d13a2-3e70-4e50-a7c7-c0dd4dab469b@leemhuis.info>
-Date: Fri, 18 Dec 2026 07:30:21 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CFPxqExt
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=DfNuFm0Y9YtWeswGFZJh5Ipn2uD9B6u3KdhMWse9GDw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797575746; v=1; x=1798180546;
+ b=CFPxqExtO7Z/udpQOdezuZCb4cB2AYetsSB8Ht1AYwvM2BL9BpGTCiu5aeLvv8h6X+ccJGF2
+ FNFAKRxaO/h+KYcpNdY58jEH2Ke4ea/l2s7Q+Ti7e/KqGGeoUmL5o/VelFutLTcAHlHazjOOGw1
+ ZqMYO/OE7mcxt8MDcGlgGyUI=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 7315d39ac8b62c83;
+	Fri, 18 Dec 2026 06:35:34 +0000
+X-Mizu-Trace-ID: 7315d39ac8b62c83
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 18 Dec 2026 14:35:22 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Qian Hu <qian.hu@mediatek.com>
+Cc: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, srv_heupstream@mediatek.com,
+	chuanbing.xiang@mediatek.com
+Subject: Re: [PATCH net v2] ipv4: protect skb->dev access in ip_mc_output()
+Message-ID: <ayTUKrDjh1DE8kzY@fedora>
+References: <179747892670.67561.5549392180937640002@mediatek.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,150 +69,108 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] r8169: suspend and resume phylink during system sleep
-To: Ian Fyffe <kernel@fyffe.ca>, netdev@vger.kernel.org,
- regressions@lists.linux.dev
-Cc: Heiner Kallweit <hkallweit1@gmail.com>, nic_swsd@realtek.com,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Russell King <linux@armlinux.org.uk>, Javen Xu <javen_xu@realsil.com.cn>,
- Brian Norris <briannorris@chromium.org>
-References: <20261218010636.260827-1-kernel@fyffe.ca>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <20261218010636.260827-1-kernel@fyffe.ca>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179757542416.515187.12522815641260053226@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 24EB15F94C
-X-NC-CID: C4Ct21khMgQF64QHTDMspdSROxwLR0kA7ZlB9V6vMBLozSQgWkg=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179747892670.67561.5549392180937640002@mediatek.com>
 
-On 18.12.26 02:06, Ian Fyffe wrote:
-> I noticed SMB transfers topping out at about 12 MB/s after resume on
-> an RTL8125B. With Wake-on-LAN disabled, a link that was up at 2.5Gbps
-> before suspend to RAM comes back at 100Mbps, even though both ends
-> still advertise 2.5Gbps. No link change is logged across the resume.
-> Bringing the interface down and up restores the original speed. I
-> reproduced this on v7.4-rc7 and net, and on net also with a 1Gbps
-> link, which drops to 100Mbps the same way.
+On Thu, Dec 17, 2026 at 11:42:06AM +0800, Qian Hu wrote:
+> In ip_mc_output(), skb->dev is assigned directly from rt->dst.dev without
+> holding an RCU read lock. During concurrent device unregistration, the
+> route's device pointer can be replaced with blackhole_netdev and its
+> reference to the old net_device dropped while ip_mc_output() is still
+> using skb->dev.
 > 
-> Before commit 8a3c76523e44 ("r8169: add support for phylink"),
-> rtl8169_down() stopped the PHY and rtl8169_up() started it again.
-> These functions also run during system suspend and resume. The
-> conversion moved link management to the close and open paths, leaving
-> phylink running across system sleep.
-
-A fix for that culprit that sounds related was posted by Brian and
-merged for net-next; does it solve your problem as well, or is your
-problem a completely or partially different one?
-
-r8169: convert to runtime PM autosuspend and drop runtime_idle
-https://lore.kernel.org/all/20261201115920.net-next.2.I545ce58606cd838e64ebecc272cf6fe982729d69@changeid/
-
-Ciao, Thorsten
-
-> Since r8169 sets mac_managed_pm, phylib does not stop the PHY on its
-> own. On resume rtl8169_init_phy() resets the PHY while phylink still
-> has its pre-suspend link state. Why the link ends up at 100Mbps in
-> particular is unclear.
+> In the multicast and broadcast loopback paths, ip_mc_finish_output()
+> replaces the cloned skb's dst with a loopback route while keeping the
+> original skb->dev, and passes the skb to dev_loopback_xmit() -> netif_rx().
+> With RPS enabled, get_rps_cpu() then accesses dev->_rx on the stale or
+> freed net_device, leading to a kernel panic.
 > 
-> Suspend phylink before shutting down the device and resume it after
-> bringing the device back up, provided the interface is running. Pass
-> false for mac_wol since r8169 handles WoL in rtl_prepare_power_down()
-> and stopping link management did not prevent WoL before the
-> conversion. Runtime PM is not changed.
+> The following NULL pointer dereference at offset 0x48 was observed on a
+> 6.1 kernel during concurrent UDP broadcast transmission and AP interface
+> unregistration:
 > 
-> With the fix, the RTL8125B came back at its original link speed after
-> suspend to RAM at both 2.5Gbps and 1Gbps with WoL disabled, and each
-> resume logged the link going down and coming back up. I also verified
-> wakeup by magic packet and bringing the interface up after suspending
-> with it down. I did not run kernel selftests.
+>   Call trace:
+>    get_rps_cpu+0x48/0x244
+>    netif_rx_internal+0x13c/0x174
+>    netif_rx+0x4c/0x14c
+>    dev_loopback_xmit+0x110/0x128
+>    ip_mc_finish_output+0x80/0x138
+>    ip_mc_output+0x170/0x308
+>    ip_send_skb+0x68/0x100
+>    udp_send_skb+0x1c4/0x384
+>    udp_sendmsg+0x7c0/0x8a8
+>    udpv6_sendmsg+0x1e8/0xb74
+>    inet6_sendmsg+0x5c/0x7c
+>    __sys_sendto+0x178/0x1e8
+>    __arm64_sys_sendto+0x28/0x3c
 > 
-> Claude Code analyzed the source, wrote the patch and ran
-> the build checks. Codex reviewed the patch, and both tools
-> drafted versions of this description. I reproduced the bug, ran the
-> hardware tests, reviewed the change and edited the description.
+> Use skb_dst_dev_rcu() under an RCU read lock covering the synchronous
+> loopback and output paths (including the ttl == 0 early return), matching
+> the read-side protection added to ip_output() in commit 1dbf1d590d10
+> ("net: Add locking to protect skb->dev access in ip_output"), and already
+> present for IPv6 multicast loopback via ip6_output().
 > 
-> Fixes: 8a3c76523e44 ("r8169: add support for phylink")
-> Signed-off-by: Ian Fyffe <kernel@fyffe.ca>
+> Fixes: 4a6ce2b6f2ec ("net: introduce a new function dst_dev_put()")
+> Signed-off-by: Qian Hu <qian.hu@mediatek.com>
 > ---
-> The offending commit was identified by comparing the v7.3 and v7.4
-> sources, not by bisecting. The kernel logs on my machine agree:
-> about 20 resumes on v7.3 logged "Link is Up - 2.5Gbps/Full",
-> while 13 resumes on v7.4-rc5 logged no link change at all.
+> v2:
+>  - Add Fixes: tag (Willem de Bruijn).
 > 
-> On the unpatched kernel the interface stays operationally up across
-> suspend, only the speed is affected. Restarting autonegotiation with
-> "ethtool -r" does not restore the speed, and phylib then reports a
-> downshift from 2.5Gbps to 100Mbps. If WoL is enabled, the link comes
-> back at 2.5Gbps without the patch, but without any link change being
-> logged.
+> v1: https://lore.kernel.org/r/179739371847.2042252.6746823699297904987@mediatek.com
 > 
-> All tests used the same RTL8125B (XID 641) and suspend to RAM (deep).
-> The kernels were built from net at v7.4-rc6-298-gc4d02c5edb, and the
-> patch also applies cleanly to current net.
+>  net/ipv4/ip_output.c | 19 ++++++++++++-------
+>  1 file changed, 12 insertions(+), 7 deletions(-)
 > 
->                               Unpatched net       Patched net
->   WoL off, 2.5Gbps            100Mbps (2/2)       2.5Gbps (3/3)
->   WoL off, 1Gbps              100Mbps (1/1)       1Gbps (1/1)
->   WoL on, 2.5Gbps             2.5Gbps (2/2)       2.5Gbps (2/2)
-> 
-> Unpatched v7.4-rc7 also came back at 100Mbps (2/2).
-> 
-> With the patch, every resume with the interface up logged link down
-> on suspend and link up at the original speed after resume. A magic
-> packet woke the machine with WoL enabled and did not wake it with WoL
-> disabled. dmesg showed no warnings, though the kernel was built
-> without lockdep.
-> 
-> W=1 builds of r8169_main.o with allmodconfig and allyesconfig and
-> checkpatch --strict were clean. I did not run sparse or test s2idle,
-> hibernation, other chips or unplugging the cable during suspend.
-> 
->  drivers/net/ethernet/realtek/r8169_main.c | 13 ++++++++++++-
->  1 file changed, 12 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
-> index 1da64c6e39..2fddd0ffd0 100644
-> --- a/drivers/net/ethernet/realtek/r8169_main.c
-> +++ b/drivers/net/ethernet/realtek/r8169_main.c
-> @@ -5951,6 +5951,9 @@ static int rtl8169_suspend(struct device *device)
->  	struct rtl8169_private *tp = dev_get_drvdata(device);
->  
->  	rtnl_lock();
-> +	/* mac_managed_pm is set, so phylib won't stop the PHY for us */
-> +	if (netif_running(tp->dev))
-> +		phylink_suspend(tp->phylink, false);
->  	rtl8169_net_suspend(tp);
->  	if (!device_may_wakeup(tp_to_dev(tp)))
->  		clk_disable_unprepare(tp->clk);
-> @@ -5962,6 +5965,7 @@ static int rtl8169_suspend(struct device *device)
->  static int rtl8169_resume(struct device *device)
+> diff --git a/net/ipv4/ip_output.c b/net/ipv4/ip_output.c
+> index 94a40e7ed..5c60c1b49 100644
+> --- a/net/ipv4/ip_output.c
+> +++ b/net/ipv4/ip_output.c
+> @@ -367,12 +367,13 @@ static int ip_mc_finish_output(struct net *net, struct sock *sk,
+>  int ip_mc_output(struct net *net, struct sock *sk, struct sk_buff *skb)
 >  {
->  	struct rtl8169_private *tp = dev_get_drvdata(device);
+>  	struct rtable *rt = skb_rtable(skb);
+> -	struct net_device *dev = rt->dst.dev;
 > +	int ret;
 >  
->  	if (!device_may_wakeup(tp_to_dev(tp)))
->  		clk_prepare_enable(tp->clk);
-> @@ -5972,7 +5976,14 @@ static int rtl8169_resume(struct device *device)
->  	if (rtl_is_8116af(tp))
->  		rtl_lowpower_hidden_functions(tp->pci_dev);
+>  	/*
+>  	 *	If the indicated interface is up and running, send the packet.
+>  	 */
+> -	skb->dev = dev;
+> +	rcu_read_lock();
+> +	skb->dev = skb_dst_dev_rcu(skb);
+>  	skb->protocol = htons(ETH_P_IP);
 >  
-> -	return rtl8169_runtime_resume(device);
-> +	ret = rtl8169_runtime_resume(device);
-> +
-> +	rtnl_lock();
-> +	if (netif_running(tp->dev))
-> +		phylink_resume(tp->phylink);
-> +	rtnl_unlock();
-> +
+>  	/*
+> @@ -406,7 +407,8 @@ int ip_mc_output(struct net *net, struct sock *sk, struct sk_buff *skb)
+>  
+>  		if (ip_hdr(skb)->ttl == 0) {
+>  			kfree_skb(skb);
+> -			return 0;
+> +			ret = 0;
+> +			goto out_unlock;
+>  		}
+>  	}
+>  
+> @@ -418,10 +420,13 @@ int ip_mc_output(struct net *net, struct sock *sk, struct sk_buff *skb)
+>  				ip_mc_finish_output);
+>  	}
+>  
+> -	return NF_HOOK_COND(NFPROTO_IPV4, NF_INET_POST_ROUTING,
+> -			    net, sk, skb, NULL, skb->dev,
+> -			    ip_finish_output,
+> -			    !(IPCB(skb)->flags & IPSKB_REROUTED));
+> +	ret = NF_HOOK_COND(NFPROTO_IPV4, NF_INET_POST_ROUTING,
+> +			   net, sk, skb, NULL, skb->dev,
+> +			   ip_finish_output,
+> +			   !(IPCB(skb)->flags & IPSKB_REROUTED));
+> +out_unlock:
+> +	rcu_read_unlock();
 > +	return ret;
 >  }
 >  
->  static int rtl8169_runtime_suspend(struct device *device)
+>  int ip_output(struct net *net, struct sock *sk, struct sk_buff *skb)
 > 
-> base-commit: c4d02c5edb1218ccb97c886b0ba2034689c677dc
+> base-commit: 11c49aab69561fecbf7640c5e0bd6c5d74f5fa84
 
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
