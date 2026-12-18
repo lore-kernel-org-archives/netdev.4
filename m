@@ -1,59 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797594763;
-	b=Q+oEFqQLqaIzovqQXJ/tggVgLAH8yPU1uYrmPzfyMiYZ+rdcbV/5gsKect6hEoFqDwZQ
-	 Oc+QpF3N5n9Yn8tw94sesyvW8nuY+eSPv2trFwLm2ZnjNtWTWfgSUjlp8bZFF/Bx1VaYw
-	 oiuvYQVto+z2I+seA7gJEYG1yYX9xF/sRWNp7qgNG6DThF8sqfPNLdloRRgjE/jXuxTrb
-	 iC01trcUjl/WpkbdX/0gkSxLkxlce4G5P9GHjOvs/2GFN9AAd4vBeBwfvXhq6gTy+DNTI
-	 lTTyJcojPTZbg3v10AUYcOSrIeu8oOnR2ea5cWuYnd86EqdUIBMm4d3j4BsmisWKZsw==
+	t=1797595132;
+	b=V7g2xnf7kKYTNOCIOS+VEXvBhRF8zI8M1t2xVLHRHsG3R33XGGE/xVjjk03WTNrM66JG
+	 LGCrINzxAseMVw5vw7Z/kIE13nmcOSGATKqnOuq8AfFD+BKscahazmQpZfBmkoQ/mF9ok
+	 b92wgmX73kKvR/2HoFkj8JsJt9kL0fEvLZOY81aK1qd4WIYo1RNrVBok1bKlumr61e6Ql
+	 hbh+DAytqiJTlraDihUkGIWCLIgYSCLi2xTG2grgvA6Dh9zoIdlCvoFsQdwdFJxlLyKRa
+	 D3kma7K3eHVdh4apSMinqWSPPPEdOxDybkiz+UWheG/Dde4xOy7bu+uUSjeFi+jEjKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594763;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NmJlfJyGFOf2T8CvCWbJooYClMoP6tP7w8xMDTvOMaI=;
-	b=I7QxitpcZoJKopUC5pZ6Tj3j2s+BFyq40S7pig7bwbLkOzihmAIu2OmDdRwEt6mOy04a
-	 hFFxFPhMc6nTTQGij6aLA/fDWo5RlVAZ5cl1Xbi5cF5q1dZC+FuVGFPqzTYR64rXlBkZ8
-	 nX65SYld8idtzPqv9xb9mlbFw+1v/HiMxN3Zrf+Idg8G/Ya3qbP6J7KM0UFwtKpXAAv91
-	 yCKIbIZIfb2cK5Vi+ha44DfqlXBITzlJu43jNkPfwLdPWjg8idsdL9hFDchxOjaO0h/HV
-	 LQ5qVC3johy2YWgVGqi1XN0rK5FxK5MCL6tI6szXIx9uaiW0his9gtuwpdmDhp1XI1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595132;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=PS1L7ggr67DreBEtVylfdrzG4E7dmjoYBo4zKpPNQiA=;
+	b=cd6slTt4CzVY1nriL+tXEbcCp2uRjVp1vsadFOPgqeh5aBudTY/ewu3HuAKX7/NLB39E
+	 YI7TU/1CetbAp5q3QKqIEdRIJJXhrZ3biQ9shnPylPiFW7d3kKJij5smsNybXVcpAxWn4
+	 iip2nnPLjYE8m6/OkcO4+YKrFzItiz9uzZhpsjomuOuQc20Sfs0cIgT/7BznH/WXjDcok
+	 Zg6bzbg3hj36RbdOYO+DqSrFXtyYLHIWmGM9F0eSAh7EJl/cndS5u0Z0g7PYHXFJFxirc
+	 iCmV3jgbJTVwYv3zofjgLU4dbwYQyA0LH5SMtaRc1HzrKtJJNTZBaRygIhqv8WRumhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oPD4xTBM;
-	arc=none smtp.remote-ip=115.124.30.133
-Received: from out30-133.freemail.mail.aliyun.com (out30-133.freemail.mail.aliyun.com [115.124.30.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=R49Fk8ae;
+	arc=none smtp.remote-ip=209.85.215.200
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 425A6606A32D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 11:52:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 425A6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4907D606A32E
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 11:58:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4907D606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oPD4xTBM
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797594758; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=NmJlfJyGFOf2T8CvCWbJooYClMoP6tP7w8xMDTvOMaI=;
-	b=oPD4xTBM19exYGtLT0ZE/IxcnxhRM+UAD4bJWyEaI1EkHVM+NmVSyK6wNdrVaAELNhxtotkILKjJ5LwmcFNekUJCLo9rko+rOX72B0uliUF+utaT96rhqDuMAtz2c59CEwNMfFuU5BNY0cEavUeVab8F6uCbqdYF4dPDb4bXX1Q=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=dust.li@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XHeUKUc_1797594757;
-Received: from localhost(mailfrom:dust.li@linux.alibaba.com fp:SMTPD_---0XHeUKUc_1797594757 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 18 Dec 2026 19:52:38 +0800
-From: Dust Li <dust.li@linux.alibaba.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Dust Li <dust.li@linux.alibaba.com>,
-	netdev@vger.kernel.org
-Subject: [PATCH net] vxlan: fix NULL vn6_sock dereference in igmp join/leave
-Date: Fri, 18 Dec 2026 19:52:25 +0800
-Message-ID: <20261218115225.320275-1-dust.li@linux.alibaba.com>
-X-Mailer: git-send-email 2.53.0.apsara
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=R49Fk8ae
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce138f05715so2044177a12.0
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 03:58:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797595131; x=1798199931; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PS1L7ggr67DreBEtVylfdrzG4E7dmjoYBo4zKpPNQiA=;
+        b=R49Fk8ae58YRhm5q3AVJZU1SEE7JKtc+BzW+5ChGMF4lNvol3McCikJJi+AuqA2rwS
+         AmbM7AG3xzSzAsoosNWqfRxVzDoBNU2RzlwkKflTOSqcg9yDYs9iINNja2sy18k4iObM
+         AIbfWyu/J/FHhiSC4GdkDtbo1wxOv42TcRld/021SgRf6yj1cfQq3Ie/sNbHv2me0nQP
+         ai1442pvNGqoWbmNxZCw230HNhGTPs4xqv94JZCklzPSd0Gyg3I65ua2WAVIoDGKPQVc
+         uYsbOVSa58+HoivNgoWXcD3j5aVZ6LevQFeszaV5qaC3fGqmuysNVInr1YX0v9FFOPJP
+         naAg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797595131; x=1798199931;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PS1L7ggr67DreBEtVylfdrzG4E7dmjoYBo4zKpPNQiA=;
+        b=c1nlb2DeN0km3tWSyxYKmmSx2op4iVnGGmfZL4W7qu3hM0QD7FgN/YV26exK/xO9m7
+         CJ4UJt/IdtMswpfFt2n6+rzRz6tvHYX3nUOTpYN9rds6LahaJABppsbsSmuMfjpJzVVU
+         BIYddEjw2OQXTP+A+V0JM3JJ2hYdpOC6YLd+bCAafiiR94Viq9UTmt+/IKIle1cycF/8
+         Vv++GFvTcVoq/FX/Q4sQuNIcjjxpp/xU2LhlXR3aETIWrhAU1AENOr51DXS9d3jY52Ii
+         TMDvw1k7ScBYwM+V44BTM6m9jTUrNR4S9adXcZaO9T70wop5Etp5MgehIk1j9EYAasLH
+         MiiQ==
+X-Forwarded-Encrypted: i=1; AL+hErFR46A6StIpktOumV5R8yewdxBR5KDRo/HSOTABwhN7ZaTmgdKHtQ6XGjnRfpuhhFf6NZm08P4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEVV8xglO4WjxOVC5YWDh/b9bf1DZ83B93JjeDqu37DRET4Oh2j
+	7SNGWzd8GAK+6tAiXziCYXyjWgnjF/e07Cim0XFrSCvvc9k+tjZE+hwVo0+MwKUeUD6zPrRETvn
+	OxID9aw==
+X-Received: from pjto19.prod.google.com ([2002:a17:90a:c713:b0:3b4:1a46:d2f4])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4c82:b0:3b4:1934:721a
+ with SMTP id 98e67ed59e1d1-3b98f6cc27bmr1757977a91.60.1797595131377; Fri, 18
+ Dec 2026 03:58:51 -0800 (PST)
+Date: Fri, 18 Dec 2026 20:58:50 +0900
+In-Reply-To: <20261216120404.199298-2-edumazet@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,78 +77,62 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261216120404.199298-1-edumazet@kernel.org> <20261216120404.199298-2-edumazet@kernel.org>
+Message-ID: <ayUf3KNTdwuklbs7@google.com>
+Subject: Re: [PATCH net 1/2] tcp: do not let tcp_data_queue_ofo() drive
+ sk_forward_alloc negative
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: Eric Dumazet <edumazet@kernel.org>
+Cc: "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+	Neal Cardwell <ncardwell@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+	stable@vger.kernel.org, Manas <manas@hacktron.ai>
+Content-Type: text/plain; charset="us-ascii"
 
-When the kernel is booted with ipv6.disable=1, AF_INET6 socket creation
-fails with -EAFNOSUPPORT. Since commit d074bf960044 ("vxlan: correctly
-handle ipv6.disable module parameter"), vxlan_sock_add() tolerates this
-error for collect-metadata devices and falls back to an IPv4-only
-socket, leaving vxlan->vn6_sock NULL.
+On Wed, 16 Dec 2026 13:04:03 +0100, Eric Dumazet wrote:
+> tcp_data_queue_ofo() reserves memory for the incoming skb with
+> tcp_try_rmem_schedule(), but only charges it with skb_set_owner_r()
+> at the end of the function.
+> 
+> In between, skbs from the out of order queue that are covered by
+> the new skb are freed. Since sk_mem_uncharge() reclaims eagerly,
+> sock_rfree() can give back to the protocol the pages that were
+> reserved for the new skb, leaving less than one page
+> in sk->sk_forward_alloc.
+> 
+> Charging the new skb then makes sk->sk_forward_alloc negative.
+> 
+> A negative sk_forward_alloc then confuses tcp_wmem_schedule(), which
+> can return a negative length to tcp_sendmsg_locked(), triggering
+> a WARN_ON_ONCE(bytes > INT_MAX) in check_copy_size():
+> 
+> WARNING: ./include/linux/ucopysize.h:57 at tcp_sendmsg_locked+0x1150/0x13a0
+> Call Trace:
+>  <TASK>
+>  tcp_sendmsg+0x2f/0x50
+>  __sys_sendto+0x20f/0x230
+>  __x64_sys_sendto+0x24/0x30
+>  do_syscall_64+0x91/0x550
+>  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+> 
+> Call sk_forced_mem_schedule() before charging the skb, as done
+> in tcp_collapse() in commit 031c403d13e5 ("tcp: do not let
+> tcp_collapse() drive sk_forward_alloc negative").
+> 
+> The report does not state how the issue was discovered. It came with
+> a C reproducer using socket filters to drop selected segments, so that
+> a retransmit replaces a smaller skb in the out of order queue while
+> the host is close to the tcp_mem limit. Running it in a virtme-ng
+> guest, on an unmodified kernel and without error injection, showed
+> sk_forward_alloc at -17235 in SO_MEMINFO, followed by the warning above.
+> 
+> With this patch, three runs of the same reproducer showed a positive
+> sk_forward_alloc and no warning.
+> 
+> Fixes: 4890b686f408 ("net: keep sk->sk_forward_alloc as small as possible")
+> Cc: stable@vger.kernel.org
+> Reported-by: Manas <manas@hacktron.ai>
+> Signed-off-by: Eric Dumazet <edumazet@kernel.org>
 
-Such a device can still be configured with an IPv6 multicast group, and
-vni-filtering devices can have IPv6 remotes per VNI. Bringing the device
-up then dereferences the NULL vn6_sock in vxlan_igmp_join():
-
-  # ip link add veth0 type veth peer name veth1
-  # ip link set veth0 up
-  # ip link add vxlan0 type vxlan external local 2002:fee1::1 \
-	group ff07::1 dev veth0 dstport 4789
-  # ip link set vxlan0 up
-
-  BUG: kernel NULL pointer dereference, address: 0000000000000010
-  RIP: 0010:vxlan_igmp_join+0x41/0xe0
-  Call Trace:
-   <TASK>
-   vxlan_multicast_join+0x72/0x200
-   vxlan_open+0x9d/0x100
-   __dev_open+0x117/0x220
-   __dev_change_flags+0x182/0x1d0
-   netif_change_flags+0x20/0x60
-   do_setlink.constprop.0+0x314/0x1280
-   rtnl_newlink+0x89c/0xc90
-   ...
-
-vxlan_igmp_leave() has the same problem. The transmit path already
-handles a NULL vn6_sock gracefully; make the multicast join/leave paths
-do the same: fail the join with -EAFNOSUPPORT so that bringing the
-device up (or adding a VNI with an IPv6 remote to a running device)
-fails cleanly, and treat leave as a no-op since no group could have
-been joined without an IPv6 socket.
-
-This is triggered by the test_vxlan_vnifiltering.sh selftest when run on
-a kernel booted with ipv6.disable=1.
-
-Fixes: d074bf960044 ("vxlan: correctly handle ipv6.disable module parameter")
-Signed-off-by: Dust Li <dust.li@linux.alibaba.com>
----
- drivers/net/vxlan/vxlan_multicast.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/drivers/net/vxlan/vxlan_multicast.c b/drivers/net/vxlan/vxlan_multicast.c
-index a5ef6f66f00d..79f8431a1aeb 100644
---- a/drivers/net/vxlan/vxlan_multicast.c
-+++ b/drivers/net/vxlan/vxlan_multicast.c
-@@ -38,6 +38,9 @@ int vxlan_igmp_join(struct vxlan_dev *vxlan, const union vxlan_addr *rip,
- 	} else {
- 		struct vxlan_sock *sock6 = rtnl_dereference(vxlan->vn6_sock);
- 
-+		if (!sock6)
-+			return -EAFNOSUPPORT;
-+
- 		sk = sock6->sk;
- 		lock_sock(sk);
- 		ret = ipv6_sock_mc_join(sk, ifindex, &ip->sin6.sin6_addr);
-@@ -72,6 +75,9 @@ int vxlan_igmp_leave(struct vxlan_dev *vxlan, const union vxlan_addr *rip,
- 	} else {
- 		struct vxlan_sock *sock6 = rtnl_dereference(vxlan->vn6_sock);
- 
-+		if (!sock6)
-+			return 0;
-+
- 		sk = sock6->sk;
- 		lock_sock(sk);
- 		ret = ipv6_sock_mc_drop(sk, ifindex, &ip->sin6.sin6_addr);
--- 
-2.53.0.apsara
-
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
