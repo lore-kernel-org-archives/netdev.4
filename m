@@ -1,54 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617333;
-	b=QunP4+HTHMuG+Yrdue82HuexCvVFr39Dkk0MLP+ygxks9WRQm7Ai4KXU4uS/jcOFHy4X
-	 93R3fbsOBM4JsEQM0hOBPv2Ivq+MFV32eMHmdJkYZ+lxvAWugjEHOPKahg3Jf1d5EW8R1
-	 UJPt2L9/YpVThbhFuHzwnY7bm8p1dEvGsH2MJKIOE6KwJgI+homSJpPkGVC9rSgKgkqwr
-	 rbHonXopa4VaR7/QUhdXycQypIsBKySWWvMJ3DL4crBqJekJtx2Ryctp/D9FJHWuakGuW
-	 iU5Bdtu0gvO7pY561KnPZ78lVepb1ZioJ69iy15vNyCU7sPefHLmHMj3NZXUy5y0aug==
+	t=1797617364;
+	b=TAGaGcpUEifjdD+wN1IA7aXIB4ErwPvdoUaYPFeJ7qe9YVOaAKbpOLE1oRc1RyZhtXx7
+	 +Cx4WrFTdPm5nGC3shbQ3YbeX5TDrufJUo9qEfYUux8DVuJQeMxZLahVTbIfvvAnyiPC0
+	 PMdwij8KNl0pbKvGj9W+R4wrgZb9xfumzI2nhAbUQswCyUvYdNoriB1T4zoAVM4QgbIry
+	 3ydb397L52d5/fDiMa6s3PkQK7ZKcHTR6lNlG1NOiapm5DephpYoni7regqrKr/C/0Ikw
+	 EoLG+OsHtQZklGBv8FWkUoGOUW6AFZ0Z73mTDyfTTi0fcTTjzBQFVxMGwdOaisRbO/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617333;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=v6/cezVzKU9VjkDGKOay602n+2ePlrQPx65LNmkKGSw=;
-	b=k3IgZHkNjyD2sRbGlkPXhrQf/D5jZvVwjf1pfT+s+9RGmDtIg/Xf8G514jrRtEAzdOJF
-	 BA6e0yz8sQw8SrNHoEWsz7V6f4YU5oeyLYKpkcxjvDkG5oJp85VrDElJGboWOchn5c0Ro
-	 yAvpBHqwXFbdmtsvhKWYdZTnDQBP+GPBanEGaPz2ZGgHgkJ1fszk269NvICtBAdz/LTEC
-	 Ngyeo4KcTKDos3SFk1oL9hamflyol3XBn4GA69ep+EqGQSM+3N09S82MuCBf5qL7xOSHg
-	 HI0vjSvIo3nRRSn/4HkfjLasc9tPJ4Bp0WWDPt7dmiJLVpHWYxOEwd5sBdg+tgI+TBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617364;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=LA1zekCb38+2GOu1YLSVvMjCwLOk6yGPSo+rRZ7Z6Bo=;
+	b=rrG00lsW9nU3VnD+IiIuGlEiIodYk6ulm8ThjM+uH2MPrie0Ab7uyt8u6G/f7CZ9OCzb
+	 TLyKXtjsNEY1JxRi8j3aBT+fItTJYZoOeH/rBgXSNr+Fbgt7e1NyBX2jeK1VCLZ/NhX7K
+	 f7iRcLH6I6KpnqbpC5BgnmYOLwkMk/IUHiZk7p7I3EsLj6/ykda3awWRNFCf0jbQP2dK7
+	 vqSYufhRJfW0fptSTJ6qyfR5oa3j4HVRK3GvPNGwscjnZE1uR0Glv4pndZrD28VJjp2El
+	 cTTUypbuJwzagmX0NPYpyk5Y6eW6n9CeO00Nm9qmEWMcgWC34iOYshLgPMgomJ8GeyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xbW3qz61;
-	arc=none smtp.remote-ip=91.218.175.175
-Received: from mta0.migadu.com (out-175.mta0.migadu.com [91.218.175.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gqlNAjK+;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B781606A32D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 18:08:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B781606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991FC606A32D;
+	Fri, 18 Dec 2026 18:09:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 991FC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xbW3qz61
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=o9eoAwMrVco4RU5ACOCuDoilm/fGPdDprvLia1t0cZ8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797617330; v=1; x=1798222130;
- b=xbW3qz61rR414F8im1Z7cDvMpkgtTatxRVhi9rzhwWJkzPIZ3tBwYKAPp/2reJuTvrruencQ
- bn00/W2L/UAElGSSsE+gDkF+QsnCBMlKwCN8b9yY4tI8pkL1vpRLEP/DAeWWuALsO5QKn78Fr+P
- YvZYbICCmVvMpIFJjTQKo0Fo=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d7643a3775a7157a;
-	Fri, 18 Dec 2026 18:08:50 +0000
-X-Mizu-Trace-ID: d7643a3775a7157a
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <d19c1cf5-1c84-4b11-9080-d98ca5312542@linux.dev>
-Date: Fri, 18 Dec 2026 18:08:45 +0000
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gqlNAjK+
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIG0778082135;
+	Fri, 18 Dec 2026 18:09:04 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=LA1zek
+	Cb38+2GOu1YLSVvMjCwLOk6yGPSo+rRZ7Z6Bo=; b=gqlNAjK+oNgIBtE13tlxnf
+	J28yN55zdGGmzm8dGb6G3StfRWyE7ObFR7BFwnPPRiEAWMwVYEKFPrWe2XIoRrgX
+	zt4Kz1CEYmZ/3DmK/cEzryPu52OPJy+xSbgsJd9WR//+3rPlajSGlaoXwmtBhNKR
+	U4DnKL3/zJYMy4EhZEYCGroQ4Kp6tIboscTw/GfG5FQ3XNxk54O+n9xtZ2hgsGuO
+	+c5U1jUIl/vyLaJuWPjxqddxNT56yPwWq8gz2g0QVY6vUFsno26Hjv1fdOSBNVzM
+	lxAmmHouroHB3nEJGu6xNDctSRhXrw/j+TJU8wWpZkZozPEOf9QAOA++/jpJnazg
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyen26rb-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 18:09:03 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIG4Mh13284621;
+	Fri, 18 Dec 2026 18:09:02 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jmhp95b6u-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 18:09:02 +0000 (GMT)
+Received: from smtpav06.dal12v.mail.ibm.com (smtpav06.dal12v.mail.ibm.com [10.241.53.105])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BII87wa12518042
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 18 Dec 2026 18:08:07 GMT
+Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7318E58055;
+	Fri, 18 Dec 2026 18:09:01 +0000 (GMT)
+Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 3B17D58061;
+	Fri, 18 Dec 2026 18:09:01 +0000 (GMT)
+Received: from [9.61.240.249] (unknown [9.61.240.249])
+	by smtpav06.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri, 18 Dec 2026 18:09:01 +0000 (GMT)
+Message-ID: <42686e91-9b9d-4605-b59d-125490578e98@linux.ibm.com>
+Date: Fri, 18 Dec 2026 12:09:01 -0600
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,126 +87,124 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 5/8] sfc: remove handling for PTP_FAULT events
-To: Alex Austin <alex.austin@amd.com>, Andy Moreton <andy.moreton@amd.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Richard Cochran <richardcochran@gmail.com>
-Cc: netdev@vger.kernel.org, linux-net-drivers@amd.com
-References: <20261217-sfc_extts_upstream-v1-0-ea14ecbedc61@amd.com>
- <20261217-sfc_extts_upstream-v1-5-ea14ecbedc61@amd.com>
+Subject: Re: [PATCH] vhost: properly report invalid HVA in dirty page logging
 Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261217-sfc_extts_upstream-v1-5-ea14ecbedc61@amd.com>
+To: Jiaming Fan <fan.jiaming@hotmail.com>
+Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
+        davem@davemloft.net, kvm@vger.kernel.org,
+        virtualization@lists.linux.dev, netdev@vger.kernel.org,
+        michael.christie@oracle.com, mjrosato@linux.ibm.com
+References: <20261216213207.455768-1-kshk@linux.ibm.com>
+ <OS3PR01MB10251785149A4554B5E416186E75D2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+ <d5d18c61-c07b-4bf1-8e27-91fa9703c406@linux.ibm.com>
+ <OS3PR01MB10251378CA8584C9ABB87BCD2E75C2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+From: Konstantin Shkolnyy <kshk@linux.ibm.com>
+In-Reply-To: <OS3PR01MB10251378CA8584C9ABB87BCD2E75C2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA3MSBTYWx0ZWRfXyizV1OSGOk6W
+ tQAxFKr5+C6QbYJ9aZVqwXUw84uu8b4/tXpgu05HR7BtBKUgqsYqhvS8KzGHw3OAU7/wq6hcNo5
+ PV15aKzQV9PP9wbKcWBJ643FETP1v0M=
+X-Proofpoint-GUID: 4EMP86t5vJCutfrjTvbxe5JGwgSGy8_M
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b2576c0 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=20KFwNOVAAAA:8 a=S0uuDp5ZTJSeLfBImG4A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: KNLT63rthJL9zF80jvQ-VSvBc9uCULGl
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA3MSBTYWx0ZWRfX1dw6BFV5AZ4j
+ YV5e6ckw2fsdBsvh6Q6g1LDjR6qozJEf8r+qmJdKA0ifXSjdMSwtmK0xvhm/Z0nHpJFypLeZuHA
+ wp8vgdY/D5C5b6KPiMDfeWmVhQyW0zVR+eSHxN4KDDtDmHbpvBxIN8z9qLKOpftLMWQwTO859Ql
+ Y6vikxvlv8+He5IUM1EdXcV4LO12y5d2oBHPiWULutMe07KO+jfcm50LweDuy+D2F01CG1xAqtH
+ 0LQF7bNrcDYYZ6I2PjoLcgexTJU/+ZWnwJeLYKfOoF8E34l2htJ4d5oZisgjJGC+p63JNrDPF5p
+ t8Sepod5wLr4MUF3eUfGU3mUy6/JX41Qh0l6ywNlGdbaBjUx76nSh2AObKslA0hV2Ch/Tdw/O9a
+ 3VSnZ/pZ203PMH0f0/RpV2g/172OPuN/ZaSq5v5hVHXpGDOAvrKgpm3rNjAaxN5EDURZTq9pr7/
+ jhcsL4KeSKD38wewxYw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_04,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180071
 
-On 17/12/2026 21:52, Alex Austin wrote:
-> EF10 firmware does not send MCDI_EVENT_CODE_PTP_FAULT, so the handling
-> for it is dead code and is safe to remove.
+On 261218 04:02, Jiaming Fan wrote:
+>> On 261217 06:18, Jiaming Fan wrote:
+>>> I don't understand what this fix does.
+>>>
+>>> is it simply fixing a return value that no one is receiving?
+>>>
+>>> maybe this cannot be a bugfix and carry `Fixes` ?
+>>>
+>> I agree, this patch is no good. After spending more time with
+>> log_write_hva() I have more questions than answers.
+>>
+>> The function is passed a HVA range as hva and len and its job is to call
+>> log_write() for corresponding GPA ranges.
+>>
+>> The outer loop, at the end of each iteration, increments hva and
+>> decrements len by the same amount.
+>> Then it does the next iteration on the resulting, now smaller, HVA range
+>> - a "tail" of the previous range.
+>> This continues until len drops to 0.
+>>
+>> Inside each iteration, an inner loop walks a list of HVA ranges
+>> umem->list and, for each, intersects it with the above (hva, len) range,
+>> then translates the intersection to a GPA range and calls log_write() on
+>> it. This part I understand.
+>>
+>> But I don't understand the purpose of the outer loop - why do we need to
+>> iterate on an ever-shrinking HVA range?
+> There ?
 > 
-> Signed-off-by: Alex Austin <alex.austin@amd.com>
-> Reviewed-by: Andy Moreton <andy.moreton@amd.com>
-> ---
->   drivers/net/ethernet/sfc/mcdi.c |  1 -
->   drivers/net/ethernet/sfc/ptp.c  | 36 ------------------------------------
->   2 files changed, 37 deletions(-)
+> MST requested that, and v4 added the loop:
 > 
-> diff --git a/drivers/net/ethernet/sfc/mcdi.c b/drivers/net/ethernet/sfc/mcdi.c
-> index b806d3d90c42..a8ddacd6b8d4 100644
-> --- a/drivers/net/ethernet/sfc/mcdi.c
-> +++ b/drivers/net/ethernet/sfc/mcdi.c
-> @@ -1336,7 +1336,6 @@ void efx_mcdi_process_event(struct efx_channel *channel,
->   	case MCDI_EVENT_CODE_MAC_STATS_DMA:
->   		/* MAC stats are gather lazily.  We can ignore this. */
->   		break;
-> -	case MCDI_EVENT_CODE_PTP_FAULT:
->   	case MCDI_EVENT_CODE_PTP_PPS:
->   		efx_ptp_event(efx, event);
->   		break;
-> diff --git a/drivers/net/ethernet/sfc/ptp.c b/drivers/net/ethernet/sfc/ptp.c
-> index 14b8a6b34379..361dc6d923ae 100644
-> --- a/drivers/net/ethernet/sfc/ptp.c
-> +++ b/drivers/net/ethernet/sfc/ptp.c
-> @@ -231,8 +231,6 @@ struct efx_ptp_rxfilter {
->    * @workwq: Work queue for processing pending PTP operations
->    * @work: Work task
->    * @cleanup_work: Work task for periodic cleanup
-> - * @reset_required: A serious error has occurred and the PTP task needs to be
-> - *                  reset (disable, enable).
->    * @rxfilters_mcast: Receive filters for multicast PTP packets
->    * @rxfilters_ucast: Receive filters for unicast PTP packets
->    * @config: Current timestamp configuration
-> @@ -299,7 +297,6 @@ struct efx_ptp_data {
->   	struct workqueue_struct *workwq;
->   	struct work_struct work;
->   	struct delayed_work cleanup_work;
-> -	bool reset_required;
->   	struct list_head rxfilters_mcast;
->   	struct list_head rxfilters_ucast;
->   	struct kernel_hwtstamp_config config;
-> @@ -1451,8 +1448,6 @@ static int efx_ptp_start(struct efx_nic *efx)
->   	struct efx_ptp_data *ptp = efx->ptp_data;
->   	int rc;
->   
-> -	ptp->reset_required = false;
-> -
->   	rc = efx_ptp_insert_multicast_filters(efx);
->   	if (rc)
->   		return rc;
-> @@ -1521,12 +1516,6 @@ static void efx_ptp_worker(struct work_struct *work)
->   	struct sk_buff *skb;
->   	struct sk_buff_head tempq;
->   
-> -	if (ptp_data->reset_required) {
-> -		efx_ptp_stop(efx);
-> -		efx_ptp_start(efx);
-> -		return;
-> -	}
-> -
->   	__skb_queue_head_init(&tempq);
->   	efx_ptp_process_events(efx, &tempq);
->   
-> @@ -1951,28 +1940,6 @@ int efx_ptp_get_ts_config(struct efx_nic *efx,
->   	return 0;
->   }
->   
-> -static void ptp_event_failure(struct efx_nic *efx, int expected_frag_len)
-> -{
-> -	struct efx_ptp_data *ptp = efx->ptp_data;
-> -
-> -	netif_err(efx, hw, efx->net_dev,
-> -		"PTP unexpected event length: got %d expected %d\n",
-> -		ptp->evt_frag_idx, expected_frag_len);
-> -	ptp->reset_required = true;
-> -	queue_work(ptp->workwq, &ptp->work);
-> -}
-> -
-> -static void ptp_event_fault(struct efx_nic *efx, struct efx_ptp_data *ptp)
-> -{
-> -	int code = EFX_QWORD_FIELD(ptp->evt_frags[0], MCDI_EVENT_DATA);
-> -	if (ptp->evt_frag_idx != 1) {
-> -		ptp_event_failure(efx, 1);
-> -		return;
-> -	}
-> -
-> -	netif_err(efx, hw, efx->net_dev, "PTP error %d\n", code);
-> -}
-> -
->   static void ptp_event_pps(struct efx_nic *efx, struct efx_ptp_data *ptp)
->   {
->   	if (READ_ONCE(ptp->nic_ts_enabled))
-> @@ -2008,9 +1975,6 @@ void efx_ptp_event(struct efx_nic *efx, efx_qword_t *ev)
->   	if (!MCDI_EVENT_FIELD(*ev, CONT)) {
->   		/* Process resulting event */
->   		switch (code) {
-> -		case MCDI_EVENT_CODE_PTP_FAULT:
-> -			ptp_event_fault(efx, ptp);
-> -			break;
->   		case MCDI_EVENT_CODE_PTP_PPS:
->   			ptp_event_pps(efx, ptp);
->   			break;
-> 
+> https://lore.kernel.org/all/20190114125357-mutt-send-email-mst@kernel.org/
+> https://lore.kernel.org/all/20190116085442.3836-1-jasowang@redhat.com/
+>> Wouldn't the very first iteration already call log_write() for every
+>> existing intersection and completely finish the work already?
+>>
+>> Another question - what, if anything, needs to be done if intersections
+>> with umem->list don't completely cover the HVA range passed to the
+>> function? Right now it returns -EFAULT only when absolutely no
+>> intersections exist, otherwise it just silently processes whatever
+>> intersections exist.
+>>
+>>
 
-Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+OK, according to your links, the initial implementation (v2) of 
+log_write_hva() didn't have the outer loop.
+
+Michael S. Tsirkin commented on it:
+   "But there's one point left here: if len crosses a region boundary,
+   but doesn't all fall within a region, we don't consistently report 
+-EFAULT.
+
+   So I suspect we need to start by finding a region that contains hva.
+   If there are many of these - move right to the end of the
+   leftmost one and then repeat until we run out of len
+   or fail to find a region and exit with -EFAULT."
+
+(It sounds like he wants -EFAULT whenever the HVA range passed to 
+log_write_hva() has any area not covered by ranges in umem->list.)
+
+In response, v3 added the outer loop, with a "check and log the case of 
+range overlap" comment. But, it looks like this new v3 (still the 
+current implementation) is identical to v2 in when it returns -EFAULT. 
+-EFAULT is still only returned when there is no coverage at all, and v3 
+still forgives partial coverage.
+
+It looks like trying to combine log_write()'s with coverage checking in 
+the same pass results in complicated code.
+
+Maybe it would be easier to do all log_write()'s as a first step 
+(exactly as v2 does), and then follow with coverage checking as a 
+separate step?
+
+But introducing an exhaustive check now might break something...
+A minimal cleanup could be to just return it to v2 - it'd be simpler and 
+produce the same effects faster.
+
