@@ -1,69 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.133.104.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605339;
-	b=l62nkpZwqPi6JzhpSs6UOT41uCzlyBTkUyNBHr2aAZbx2dVDdZQCcOn9/5jzirSs7ZbX
-	 LdQa2bgDzesn3XSD9Sqw3pr6jP43mKqWQxLWwkfcnkz0VUr8MR9MsK0307mamaJ6GRjPd
-	 6b7DksA4dNDc6dv2XsfxK8VyrZt0xkWi+/e+wnld9gRKHCGkuFYQNhECOElVSPJ3at5r1
-	 SJViJj34VCfYIL6FllAvQp+l52PntA1fj3il9T1R+8dNNMAdlZcTzdaP61Tc37UV3p+pO
-	 gPGW0Zf1nFWNsFzffDWrGndZ/RBsLOnULxV+290K8lJy5moDptLZvGWGXAtnQ1iY2jA==
+	t=1797605449;
+	b=FDmgpFtr/Yn/TTzb+NtWzm/3E1l8YJREk/MkCrx8Enh5dsQBwOYR7z/a8O8RPmS37R+u
+	 jIXQf2xW0aHiIEAoLOmokCnIcjvMlPcXa4yXgO47wigoauJlz6mxrWdIrQkpMZu28c5K6
+	 H25uZnvERf0+nCi84ZNGs2gM208zel2jnjRHGCB8ceBuQbzRbtQFpRX4/ZfshVlr7NHrS
+	 ZAVYF5LMwiKQgw90iTwp9B0JJpqVBvzl0fEHUMSLXIA4NoikdxKc4CnRLShhZZ8rGmfOj
+	 waXBdP3fQ8p2QYDxaGKYLh3EHcVxk6DqzPbTPxv339GWRkyqhlV+VmLHGta2zniIW0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605339;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=9C5g1/heO1u68RLqTok/d2zEQQfgknuDA+bTl4UFAyM=;
-	b=HJS4PWQKwCLyzBPm6c1M3SDUHd7GYkU3/cWtGfaEsvinFNgspJ9qHVZJQ/hPqdmZlgqx
-	 3t7oFTGDolLcHRCgwJmP6fv0q/Hsg5OlMVQJ6tP2teF+czDgRhssIeuwQQCIsxomIXvni
-	 QS8KSuw67RIpuzDIoDDIdOZrr7zprdiJZ5+M/GJ84a/zc7DY1YBx8noGvTB1OsqtlZ0Z+
-	 SqJu7UT8A/uoxZPCW+40MWsP4NSUN6yXjd11LATXZ/XvaXxD4AWYfTNK+nkrhwPSXZgo2
-	 muG1uuvMDTJMRA4DuXqernRv6Wz9x59W+zq01a0QLd7kMsZ249SgT2U74iEtJc/UeWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605449;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Virus-Scanned;
+	bh=XI6BMzKTLE93bJuhfGlUFyHAeFwHaSwBOsyS7Zcny9E=;
+	b=DQcm/Avz1cB+FEXjXUBAsHqlrFZ+XWxbV4KUjoknJ8fW3WLZ7oAFUGhfaVqLixDxIwtJ
+	 JtEdYMsnrJLWsU9hB31HzQDfLYGZZ/w3slYCFWlP197ubEkOtkzkZZOagomxDJtz+1V0r
+	 lXlImIScobTDn3k9hNI1MVInip7iJRlRiStV1fYmySw6zP7YbEz89eMVvuBTFinVglM2N
+	 OqAn/JXWvXwp9eESCg//wmRC53xlzZtQFAWs0qwOhVCGH8Eu7qwwo/yz0P6UVvdWfKVoY
+	 GowNp6WQrcNBmOoMaBhgHdBoVjpSjoeglmDxGo71vOWGR1aW3G+3fUWGo1xubk7LBQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZaqtOAL6;
-	arc=none smtp.remote-ip=91.218.175.145
-Received: from mta0.migadu.com (out-145.mta0.migadu.com [91.218.175.145])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=iogearbox.net;
+	spf=pass smtp.mailfrom=iogearbox.net;
+	dkim=pass header.d=iogearbox.net header.i=@iogearbox.net header.a=rsa-sha256 header.s=default2302 header.b=bx2JfwNl;
+	arc=none smtp.remote-ip=213.133.104.62
+Received: from www62.your-server.de (www62.your-server.de [213.133.104.62])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X448 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEA81606A32E
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 14:48:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEA81606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF62606A332;
+	Fri, 18 Dec 2026 14:50:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DF62606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=iogearbox.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iogearbox.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZaqtOAL6
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=aFD9FFTAaUVX94SHQe8Kjxx9PIeaihyg7UeC6I2N7D8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797605336; v=1; x=1798210136;
- b=ZaqtOAL6fT27+DkRn00KijrOM/u12IM+D3S/Wg/6yvNFLIYkA3Gl34xGthNctpeX8r8O3PHu
- RjlwYoioZd9mt7oqJ0P0CN4Iwf4QgAKseLHZoLHG8bdndwma0kyBnsde6oFNVj3yYXE3WaVB1VN
- lpX1NP2c4xw2d7THIunRJx4E=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 752be919877b1e14;
-	Fri, 18 Dec 2026 14:48:56 +0000
-X-Mizu-Trace-ID: 752be919877b1e14
-X-Migadu-Flow: FLOW_OUT
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Jacob Keller <jacob.e.keller@intel.com>,
-	Jakub Kicinski <kuba@kernel.org>
-Cc: Jiri Pirko <jiri@resnulli.us>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org,
-	Vadim Fedorenko <vadim.fedorenko@linux.dev>
-Subject: [PATCH net-next v2] ice: make devlink param to configure misc ITR
-Date: Fri, 18 Dec 2026 14:48:46 +0000
-Message-ID: <20261218144846.3040308-1-vadim.fedorenko@linux.dev>
-X-Mailer: git-send-email 2.52.0
+	dkim=pass (2048-bit key, unprotected) header.d=iogearbox.net header.i=@iogearbox.net header.a=rsa-sha256 header.s=default2302 header.b=bx2JfwNl
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=iogearbox.net; s=default2302; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description;
+	bh=XI6BMzKTLE93bJuhfGlUFyHAeFwHaSwBOsyS7Zcny9E=; b=bx2JfwNlitoDGPF1O5L8TbcUBn
+	+7I0R+myvxtQHPcjQ/C1FSokaqpA/MIJ388+RAf8uChJQT0cFtKfXW26bGInp1x0qm5JY3P05mHbS
+	TB81bvjtIiX6bB8OU6SWOxEQcvBfwSe/dHbvNwfnkjvrgzRLsAAHlUu8anvzNDDojmV8fno5fXwo3
+	Io+aN7qzNid/Vw/x+XsxC4ShSmK3plWAzNuQBCciafpCCIvLy7xdTV9wpHD3t3cvk5Ml4jQJgvOiA
+	TnshH1P2Tn3NTxKjR9rOhFDf2ZVtVmBANtbxaKuPs5WvV0ETq0NOtFF7tdAxM2AGkLUCqDlfQuia+
+	DarSpntA==;
+Received: from sslproxy02.your-server.de ([78.47.166.47])
+	by www62.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <daniel@iogearbox.net>)
+	id 1xeZI5-000000008I5-332f;
+	Fri, 18 Dec 2026 15:50:37 +0100
+Received: from localhost ([127.0.0.1])
+	by sslproxy02.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <daniel@iogearbox.net>)
+	id 1xeZI5-000Cvp-1l;
+	Fri, 18 Dec 2026 15:50:37 +0100
+Message-ID: <773ff81d-5181-4c3b-8e2b-a0ef81d5b603@iogearbox.net>
+Date: Fri, 18 Dec 2026 15:50:37 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,192 +67,179 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v3 00/12] bpf, xdp: multi-program XDP attachment
+To: Nikolay Aleksandrov <razor@blackwall.org>,
+ =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@kernel.org>,
+ bpf@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ Stanislav Fomichev <sdf@fomichev.me>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Mykola Lysenko
+ <mykolal@meta.com>, Willem de Bruijn <willemb@google.com>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ netdev@vger.kernel.org
+References: <20261217134102.1002987-1-razor@blackwall.org>
+ <87h5gb948d.fsf@toke.dk> <d3d161f5-7c89-4fc7-a3ef-13cfae7777ef@blackwall.org>
+Content-Language: en-US
+From: Daniel Borkmann <daniel@iogearbox.net>
+In-Reply-To: <d3d161f5-7c89-4fc7-a3ef-13cfae7777ef@blackwall.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Virus-Scanned: Clear (ClamAV 1.4.7/28215/Fri Dec 18 07:28:18 2026)
 
-ICE driver processes Tx hardware timestamps in the misc hardirq.
-Even at 50us the hardware holds ready timestamps long enough to cap
-the Tx timestamp rate on high pps rates. Make the rate configurable
-through devlink param with the range of 24 to 124 us keeping 50 us
-as default. The low limit of 24 us was figured during extensive tests
-and lower values showed no improvements.
+On 12/18/26 2:05 PM, Nikolay Aleksandrov wrote:
+> On 17/12/2026 20:00, Toke Høiland-Jørgensen wrote:
+>> Nikolay Aleksandrov <razor@blackwall.org> writes:
+>>
+>>> Hi,
+>>> This series lets several BPF programs share the XDP hook of a network
+>>> device.
+>>
+>> Nice to see this - thank you for taking it up!
+>>
+>> I have some comments on the design, though:
+> 
+> Hi Toke,
+> 
+> Thanks for the review!
+> 
+>>> 1. Links only, one attach type, the mode in link_create.
+>>>     Links give each application ownership of its attachment and detach
+>>>     automatically when the owner goes away, as with tcx and netkit. A
+>>>     single BPF_XDP_INGRESS attach type is used because attach types are
+>>>     scarce (BPF tokens track them in a 64-bit mask), and XDP already
+>>>     names its modes with XDP_FLAGS_SKB_MODE and XDP_FLAGS_DRV_MODE.
+>>
+>> I think link-only attachment for multiprog with the automatic detach on
+>> close is fine, but we already have an XDP link type, so why do we need a
+>> new one for this? We could just introduce the before/after options for
+>> the existing link type, and default to attaching at the end of the chain
+>> if they are not specified? That also gets rid of the artificial split
+>> between these multi-attach progs and the "legacy" progs. See also below.
+> 
+> Today a BPF_XDP link is exclusive and its verdict is final, and apps rely
+> on nobody being able to attach next to them. If existing link silently becomes
+> a chain member, anybody can insert before/after it. A separate attach type is also
+> cleaner: link_create.flags carries the bpf_mprog placement bits exactly as for
+> tcx and netkit, so the same libbpf and bpftool code handles all three.
+> The attach type alone tells which semantics a link has. With BPF_XDP link_create.flags
+> already holds the xdp mode flags and both BPF_F_BEFORE/BPF_F_REPLACE
+> overlap XDP_FLAGS_HW_MODE/XDP_FLAGS_DRV_MODE. So the placement bits would have to
+> move into the sub struct, and a new XDP flag would have to mark chain links, e.g.:
+> 
+>    /* this series */
+>    attr.link_create.attach_type     = BPF_XDP_INGRESS;
+>    attr.link_create.flags           = BPF_F_BEFORE;
+>    attr.link_create.xdp.relative_fd = x_fd;
+>    attr.link_create.xdp.mode        = XDP_FLAGS_DRV_MODE;
+> 
+>    /* reusing BPF_XDP */
+>    attr.link_create.attach_type     = BPF_XDP;
+>    attr.link_create.flags           = XDP_FLAGS_MULTI | XDP_FLAGS_DRV_MODE;
+>    attr.link_create.xdp.relative_fd = x_fd;
+>    attr.link_create.xdp.flags       = BPF_F_BEFORE;
+> 
+> So IMO it is cleaner and more consistent to use a new link type, and it helps
+> us to clearly state for new programs that are loaded that they are for multi-prog
+> XDP specifically (more below).
+> 
+>>> 2. bpf_mprog for ordering, revisions and queries.
+>>>     BPF_F_BEFORE/BPF_F_AFTER placement, expected_revision and
+>>>     BPF_PROG_QUERY behave exactly as for tcx and netkit, and libbpf and
+>>>     bpftool reuse their mprog support. Reusing bpf_mprog keeps the XDP
+>>>     specific part small: the wrapper, the legacy slot and XDP_NEXT
+>>>     (items 3-5).
+>>>
+>>> 3. A wrapper program installed through XDP_SETUP_PROG.
+>>>     Drivers see one ordinary XDP program, so no driver changes are
+>>>     needed, stacked devices such as bonds propagate it unchanged, and
+>>>     driver reference counting stays the same. The chain state is
+>>>     allocated together with the wrapper because a driver may hold the
+>>>     wrapper after the device is unregistered.
+>>
+>> This bit is very neat! :)
+> 
+> Thanks! :)
+> 
+>>> 4. The legacy program keeps a dedicated slot and runs last.
+>>>     Netlink and BPF_XDP link users need no opt-in and keep their verdict
+>>>     semantics. A device with only a legacy program does not use the
+>>>     wrapper, so its fast path is untouched, unless its driver refused
+>>>     to reinstall the legacy program when the last link went away.
+>>>
+>>> 5. A new XDP_NEXT verdict.
+>>>     Every existing verdict, XDP_PASS included, is terminal, so passing a
+>>>     packet on needs its own verdict, mirroring TCX_NEXT. XDP_NEXT from
+>>>     the last link runs the legacy program, or means XDP_PASS without one,
+>>>     and bpf_redirect_map() accepts XDP_NEXT as its lookup failure action,
+>>>     so an AF_XDP program can leave packets without a socket to the next
+>>>     program.
+>>
+>> I don't like this. The established convention in libxdp is that XDP_PASS
+>> continues on to the next program (libxdp technically makes it
+>> configurable, but in practice what we've seen is the XDP_PASS==next
+>> program semantics). I can see the need for a program to be able to
+>> specify that it wants to short-circuit the multi-prog logic in some rare
+>> cases, but then let's make that the new code, and keep "XDP_PASS as
+>> chain" the default.
+>>
+>> This also helps with the incremental deployment issue: with the new
+>> attach and return codes, all users need to update before they can be
+>> part of the chain in arbitrary places.
+> 
+> This follows tcx and netkit, where TCX/NETKIT_NEXT continue and TCX/NETKIT_PASS
+> are terminal, and classic tc programs run after the tcx chain. Making XDP_PASS
+> continue also overloads it: it would mean "deliver to the stack" or
+> "run the next program" depending on what others attach after a program
+> which the program cannot know. A program that wants the packet to reach
+> the stack would need a new code for what XDP_PASS means today. It also changes
+> the meaning of every existing program's XDP_PASS without its consent - a packet
+> it handed to the stack could then be redirected or dropped by a program attached after it.
+> 
+> libxdp can make that choice because every component goes through it,
+> and even there it is configurable per program (chain_call_actions) so
+> a fixed rule in the kernel would be less flexible than libxdp itself.
+> libxdp keeps working unchanged on top of this - its dispatcher is
+> attached through netlink, takes the legacy slot and coexists with multi
+> links.
+> 
+> Since this is a new API, programs attached as multi links are explicitly
+> written to share the hook and explicitly return XDP_NEXT where they want
+> the packet to continue so that decision stays with the program's
+> author. That keeps tcx, netkit and xdp consistent - one set of semantics
+> for all bpf_mprog users, with the same libbpf and bpftool support.
+> This was an intentional design choice.
+> 
+>> As an example, say I install a DDOS protection application from a vendor
+>> that uses XDP, and then I want to run my own program *after* that. With
+>> the "legacy program always at the end" semantics of this series that is
+>> not possible unless the vendor updates and explicitly supports is. But
+>> if the existing program just becomes part of the chain, that is no
+>> longer an issue, and all existing programs can seamlessly take advantage
+>> of the mprog support. It also makes it quite straight-forward to make
+>> libxdp just wrap this functionality when it is available (which was
+>> always my plan :)).
+> 
+> Yep, that is a fair limitation of the current version - a new program can run
+> before the vendor's, but not after it unless the vendor moves to multi
+> link and I think that is the right default. Existing users keep the guarantee
+> they have today, their verdict is final and nothing runs after them. Moving
+> to a multi link is a small change for the vendor, the attach call and XDP_NEXT
+> where it wants to pass packets on, and BPF_F_BEFORE/AFTER then let anybody
+> run after it.
+> 
+> Alexei, Daniel: any preference between keeping the tcx model and Toke's defaults?
 
-Acked-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Signed-off-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
----
- Documentation/networking/devlink/ice.rst      |  3 +
- .../net/ethernet/intel/ice/devlink/devlink.c  | 96 ++++++++++++++++++-
- drivers/net/ethernet/intel/ice/ice_txrx.h     |  1 +
- 3 files changed, 99 insertions(+), 1 deletion(-)
+strong preference on keeping the XDP model consistent with tcx, it would
+be very awkward and confusing when mapping programs from XDP <-> tcx if
+from uapi PoV on one side the _PASS semantics mean _NEXT. That libxdp has
+chosen to establish such convention internally should not dictate the uapi
+side given as mentioned this inconsistency will bite everyone consuming the
+two attach flavors outside of libxdp, and I'd rather prefer if this can be
+resolved in user space on libxdp side internally; you mentioned this can
+be made configurable inside libxdp so I'd go that route or alternatively
+if you make libxdp expose new APIs for multi-attach case.
 
-diff --git a/Documentation/networking/devlink/ice.rst b/Documentation/networking/devlink/ice.rst
-index 792e9f8c846a..e2294a6740fe 100644
---- a/Documentation/networking/devlink/ice.rst
-+++ b/Documentation/networking/devlink/ice.rst
-@@ -104,6 +104,9 @@ Parameters
-         one port capacity at cost of the another. User needs to disable
-         local forwarding on one of the ports in order have increased capacity
-         on the ``prioritized`` port.
-+   * - ``misc_interrupt_rate``
-+     - runtime
-+     - Set the misc interrupt rate.  The range is from 24 to 124 us
- 
- Info versions
- =============
-diff --git a/drivers/net/ethernet/intel/ice/devlink/devlink.c b/drivers/net/ethernet/intel/ice/devlink/devlink.c
-index 5a69f0f8a7bc..c556c474fbb1 100644
---- a/drivers/net/ethernet/intel/ice/devlink/devlink.c
-+++ b/drivers/net/ethernet/intel/ice/devlink/devlink.c
-@@ -1639,10 +1639,84 @@ static int ice_devlink_enable_rdma_validate(struct devlink *devlink, u32 id,
- 	return 0;
- }
- 
-+static int ice_devlink_misc_irq_rate_get(struct devlink *devlink, u32 id,
-+					 struct devlink_param_gset_ctx *ctx,
-+					 struct netlink_ext_ack *extack)
-+{
-+	struct ice_pf *pf = devlink_priv(devlink);
-+	struct ice_hw *hw = &pf->hw;
-+	u32 val;
-+
-+	if (!ice_pf_state_is_nominal(pf)) {
-+		NL_SET_ERR_MSG_MOD(extack, "The device is not ready");
-+		return -EPERM;
-+	}
-+	
-+	val = rd32(hw, GLINT_ITR(ICE_RX_ITR, pf->oicr_irq.index));
-+	if (val == U32_MAX) {
-+		NL_SET_ERR_MSG_MOD(extack, "The bus is not ready");
-+		return -ENXIO;
-+	}
-+	val <<= ICE_ITR_GRAN_S;
-+	if (val > U8_MAX) {
-+		NL_SET_ERR_MSG_MOD(extack, "Wrong value read");
-+		return -E2BIG;
-+	}
-+	ctx->val.vu8 = val;
-+
-+	return 0;
-+}
-+
-+static int ice_devlink_misc_irq_rate_set(struct devlink *devlink, u32 id,
-+					 struct devlink_param_gset_ctx *ctx,
-+					 struct netlink_ext_ack *extack)
-+{
-+	struct ice_pf *pf = devlink_priv(devlink);
-+	struct ice_hw *hw = &pf->hw;
-+
-+	if (!ice_pf_state_is_nominal(pf)) {
-+		NL_SET_ERR_MSG_MOD(extack, "The device is not ready");
-+		return -EPERM;
-+	}
-+
-+	wr32(hw, GLINT_ITR(ICE_RX_ITR, pf->oicr_irq.index),
-+	     ITR_REG_ALIGN(ctx->val.vu8) >> ICE_ITR_GRAN_S);
-+	ice_flush(hw);
-+
-+	return 0;
-+}
-+
-+static int
-+ice_devlink_misc_irq_rate_validate(struct devlink *devlink, u32 id,
-+				   union devlink_param_value *val,
-+				   struct netlink_ext_ack *extack)
-+{
-+	struct ice_pf *pf = devlink_priv(devlink);
-+
-+	if (ice_is_safe_mode(pf)) {
-+		NL_SET_ERR_MSG_MOD(extack, "The device is in safe mode");
-+		return -EPERM;
-+	}
-+	if (!IS_ALIGNED(val->vu8, ICE_ITR_GRAN_US)) {
-+		NL_SET_ERR_MSG_FMT_MOD(extack,
-+				       "ITR granularity is always %ld us",
-+				       ICE_ITR_GRAN_US);
-+		return -EINVAL;
-+	}
-+	if (val->vu8 < ICE_ITR_40K || val->vu8 > ICE_ITR_8K) {
-+		NL_SET_ERR_MSG_FMT_MOD(extack,
-+				       "ITR is between %d and %d us",
-+				       ICE_ITR_40K, ICE_ITR_8K);
-+		return -EINVAL;
-+	}
-+	return 0;
-+}
-+
- enum ice_param_id {
- 	ICE_DEVLINK_PARAM_ID_BASE = DEVLINK_PARAM_GENERIC_ID_MAX,
- 	ICE_DEVLINK_PARAM_ID_TX_SCHED_LAYERS,
- 	ICE_DEVLINK_PARAM_ID_LOCAL_FWD,
-+	ICE_DEVLINK_PARAM_ID_MISC_IRQ_RATE,
- };
- 
- static const struct devlink_param ice_dvl_rdma_params[] = {
-@@ -1683,6 +1757,16 @@ static const struct devlink_param ice_dvl_sched_params[] = {
- 			     ice_devlink_local_fwd_validate),
- };
- 
-+static const struct devlink_param ice_dvl_misc_irq_rate_params[] = {
-+	DEVLINK_PARAM_DRIVER(ICE_DEVLINK_PARAM_ID_MISC_IRQ_RATE,
-+			     "misc_interrupt_rate",
-+			     DEVLINK_PARAM_TYPE_U8,
-+			     BIT(DEVLINK_PARAM_CMODE_RUNTIME),
-+			     ice_devlink_misc_irq_rate_get,
-+			     ice_devlink_misc_irq_rate_set,
-+			     ice_devlink_misc_irq_rate_validate),
-+};
-+
- static void ice_devlink_free(void *devlink_ptr)
- {
- 	devlink_free((struct devlink *)devlink_ptr);
-@@ -1791,11 +1875,16 @@ int ice_devlink_register_params(struct ice_pf *pf)
- 	if (status)
- 		goto unregister_rdma_params;
- 
-+	status = devl_params_register(devlink, ice_dvl_misc_irq_rate_params,
-+				      ARRAY_SIZE(ice_dvl_misc_irq_rate_params));
-+	if (status)
-+		goto unregister_msix_params;
-+
- 	if (hw->func_caps.common_cap.tx_sched_topo_comp_mode_en)
- 		status = devl_params_register(devlink, ice_dvl_sched_params,
- 					      ARRAY_SIZE(ice_dvl_sched_params));
- 	if (status)
--		goto unregister_msix_params;
-+		goto unregister_misc_irq_params;
- 
- 	value.vu32 = pf->msix.max;
- 	devl_param_driverinit_value_set(devlink,
-@@ -1813,6 +1902,9 @@ int ice_devlink_register_params(struct ice_pf *pf)
- 
- 	return 0;
- 
-+unregister_misc_irq_params:
-+	devl_params_unregister(devlink, ice_dvl_misc_irq_rate_params,
-+			       ARRAY_SIZE(ice_dvl_misc_irq_rate_params));
- unregister_msix_params:
- 	devl_params_unregister(devlink, ice_dvl_msix_params,
- 			       ARRAY_SIZE(ice_dvl_msix_params));
-@@ -1831,6 +1923,8 @@ void ice_devlink_unregister_params(struct ice_pf *pf)
- 			       ARRAY_SIZE(ice_dvl_rdma_params));
- 	devl_params_unregister(devlink, ice_dvl_msix_params,
- 			       ARRAY_SIZE(ice_dvl_msix_params));
-+	devl_params_unregister(devlink, ice_dvl_misc_irq_rate_params,
-+			       ARRAY_SIZE(ice_dvl_misc_irq_rate_params));
- 
- 	if (hw->func_caps.common_cap.tx_sched_topo_comp_mode_en)
- 		devl_params_unregister(devlink, ice_dvl_sched_params,
-diff --git a/drivers/net/ethernet/intel/ice/ice_txrx.h b/drivers/net/ethernet/intel/ice/ice_txrx.h
-index 5e517f219379..9d54b69d76d7 100644
---- a/drivers/net/ethernet/intel/ice/ice_txrx.h
-+++ b/drivers/net/ethernet/intel/ice/ice_txrx.h
-@@ -230,6 +230,7 @@ struct ice_pkt_ctx {
- #define ICE_TX_ITR	ICE_IDX_ITR1
- #define ICE_ITR_8K	124
- #define ICE_ITR_20K	50
-+#define ICE_ITR_40K	24
- #define ICE_ITR_MAX	8160 /* 0x1FE0 */
- #define ICE_DFLT_TX_ITR	ICE_ITR_20K
- #define ICE_DFLT_RX_ITR	ICE_ITR_20K
--- 
-2.52.0
-
+Thanks,
+Daniel
