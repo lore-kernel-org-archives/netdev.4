@@ -1,88 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599147;
-	b=DGMsMkgPWeakR7MU2moadIDSfuKKnPkpdqELxyL23TAcF4zFs+BsTDJqQNOsMcPkinDL
-	 LffDQx48xx7dIO5n+SarBB/ZWP7LDcn5GlrAMNo0AS5tr7vbyKmunuMGbZHfPP9xmUZb5
-	 s4RhS444z5Pn+p/vjJg7iujEJOchs3hE5zg6mUXcqLA9+YJWr/7v9Pi8gLn1YSOXev70J
-	 lwkxgTldAP0rv7NlgXqQSWGikxTdeclPFGQIQq0Y2KEDQkrZwA8zKDMFqPe1akMCVU8uO
-	 37QgmmVMqkgWPpQCZGl1q5GbvvAkhhRQ4Fcg3yNld8iqhsX0AEg8kzR7Tve8n74KOHQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599147;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Au5Wianyfovk3hu2YhsM/bBSiQ18RMqURLH3if1nEXk=;
-	b=JcjbJLV3+Gzq+4pU4LJUEYflq90xURBWGx5JfPTWL+exwhwL7wioio1MmOv+IrCdcvgj
-	 HKSTO3+sM3WZHdlyjnHcWJ/N7cv5ZQ3Swc8CtS/yMQe7LeHAxDxZIpe+gkKgLQ92o0pGd
-	 CYnxMSbQLHQyWupFZa65nXvY5Cik1yp30+Emw+eovZlMLudF4ejr8V4ANCvuQ/HtqKAJo
-	 zmU43NbhWtGJKckC2n62xtkvSTpeU1FBxk1GghgmBqYeoUEfgQJXm75EEBSOZMNiCVU4N
-	 /aoqFlhvmm6+pYSFzs9h2RteKURwBI49V9LQ+qRAKnNzSvftNHiXztyAjrToK32MfpQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=mi9yi4mL;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.3
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797599167;
+	b=jRal20OvwQCSTSQNM8mS86o5aDsUGGOU3sxg+2m/GyCQjdG0FoJFTuw4NjUQLEJZ0NqS
+	 mml+P4HPlw8oR0UDhp8dCcjM3oQEyTd76fdZygsunM75rNDwPtY1BULQqELaUz4JYrkS7
+	 ll3x5JpvkWclF0W74u28xqR8f2ikEpJisrBGf2ZnHRGPcCwXQkwVXo66w1zT3PWoV9/8v
+	 xxvD1EbSuANEI4RfzPHFvya5oJ/rOIp8gptHEi8DHXRrf93dWkopHNVFJMHE7MFfA7Cqd
+	 HM+8sylfAK32DGDJyIKl5Rovs2x+aPvs0Y82PEdf6IMt/KA0mfwwlWsfF8ZCbrBGIiQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599167;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=d6/n31/kvCs1wsHwFFGtq3mGkWbQ81nIVclYdN6HvvY=;
+	b=xZ2nPTQ8GIEN18CXSFyUhtw0XFZ7W2f7GKc+3+XM6yyil10vb/ogn7uYDzH17IzqAz7g
+	 ZnCq+O97tDoAkUrFIEVlz5XqnUeElZDpockWQ1WTGwNB5Z5Th769oDVAl4ZHjiQgyR9Cx
+	 FQHnsn79uq4imtkiR/TGJqq8/t65PMKhuq0f8Kk1qB38N7oUaJkrpHm0HlaZxPUNIJQSO
+	 3lJ+2/lnD0Jc8bhz+HlosbJp+KQvXCkvEn0TbJNjp6FfpSE/NJRI5CfyhOLCodN1tIju6
+	 b6R2xrpcsmDlI6gG16vFtezO6t9dEfb7f+WYphkcyDI1x3prU9/OSRwQr97eRXckWmQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=vQ6dXzBS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.3
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012003.outbound.protection.outlook.com [40.93.195.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B21606A6AD
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 13:05:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22B21606A6AD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4937F606A6A0;
+	Fri, 18 Dec 2026 13:06:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4937F606A6A0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=mi9yi4mL
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ec2361c706so1159133f8f.3
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 05:05:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1797599145; x=1798203945; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Au5Wianyfovk3hu2YhsM/bBSiQ18RMqURLH3if1nEXk=;
-        b=mi9yi4mLGaz7ULxCQYhMHk3rDwj2yDwey72UEJEveUScAINhajfmTK+todt52ApmR6
-         pbdHAJwWJ/2UlvB/3WW8wQw/vRU/Ucz+7xvK/vNbJPMlpg4zpWPiVNSmE3Y+QPToJcal
-         CSa1hEjaSgWKuxFot7zKsPWalE0I2/zyp4rORn7wCOA4LF5QQqvo34/ukRlQS7E0Tg4r
-         TwNSqQDtS3OGt14ZeG8aFvPF7hlwK47nY6/TJuljjWVgVE/5qXp1uC9ZlOlCUEQlMqap
-         9OxXfxve9VKNikyX3pN73qYd9ZToaQJWRQCaJ6ofehHU8N+PMLbvpmMacL+iswhABnLz
-         AJMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797599145; x=1798203945;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Au5Wianyfovk3hu2YhsM/bBSiQ18RMqURLH3if1nEXk=;
-        b=n3cT2W2HAe1BylJXauPgKl3d2QEkECUvc7ZouEUhkmp2wfVIA8vaKZl2YqtohG4R//
-         BpmE6q2El/ldzEEQvZBvT2txlgvP4TiJqyAucfOGmOrlAb/VYe6yyrHl/b4xgK96lG8l
-         +OkIol8KMwED8cpxB+TksDH/CZBD9QZz1QetO1gSg5LW1yP5EnygXhTdAVTI/dh9dN0W
-         TiAs5SO8jWurXYYCZoDKpqUdf11uQhAGoeBLfuFajOynrdvC+ecBiDy2aVZhlxoG994p
-         nQmu3daL/esZ1Y1q5GJD+7JWLDNuw4w5EcmKvmf7Eopm+H6AS9fJFT5HpL7HOlky4XBV
-         UTcA==
-X-Forwarded-Encrypted: i=1; AL+hErHNa5k+GyfPD9pv+QR4nJ344JHWWnLEK+GFcIxhiILFwNPGIVGaoreSVvJ2EaIDxhxInJnIx4c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZf//BE80WsGdbS8rP6qia0eUAPRUMQR+E73NdIon4GIqMoEoD
-	PVYW+yPfQA/MgnXuiGicBBVlXNvNLCJpQcSw718+cG20ZeNAuW/DsKFDnPb1PQCzjaY=
-X-Gm-Gg: AZFdTZdYeIHe4D2Wd0/n6vRLr2hBnW/l3mtuMQIsK8sIyfwiIvfNRhFsqqA4Y3Bdq9G
-	ew32tUdnPmqJl/IJj+M75I5vT48dsVJBOVx06y5cQiuPL0g+te7DktXxiM2UWfr6zCKVSnKLlig
-	60pvC90ZXDGAR43nMyMLJVprkvmnKqbncBpy7Pgnb6EjPgehvYZGqxcMO5e+WDc4yro3Il/+TNA
-	z69Bmd5SuVmK6MX5F+bQV8VgxWocJ+29sFeY9LY1AOe49JU5fsSX0tUpDZh6mE5M0dg5GWGsgZ0
-	zF5FVdbmPN8dIPlpK5U5YOFLKDay2jrjtwke/DkbykFZoqXeZEODbepmahoQho4R0yoclynyesy
-	TIsLf1FWcc2XgpY/+neuLBf1bdVVPJNP9fhY2cEAU7Vooo4E9phjI9ouSvmtbJ4nprgXXHq1jnB
-	y95sTC75hXFBUyaS3OqDgMOk7vvRK0a4oq1rIu4Hz7s1q0iBoum5j1/8QTfUBRJ3V8hXTbpy0NV
-	vEQCSWxt66fwrMuJ/gBXbJ1mRp6eYFc6g4mmdTq5+XCfE8Bk2Lv7QSz+JvoU0nzLXAskM4g5KP4
-	ZoE1TRya7AfIc7Lh27keFUh/J7JhG4jAP3oGLV1I20ZJsH2zCPb6/T1k8wpjt4nRMIDtTbwCoHq
-	yNDnS
-X-Received: by 2002:a05:6000:2002:b0:4eb:1151:b332 with SMTP id ffacd0b85a97d-4ec1d6a6215mr10014294f8f.37.1797599145194;
-        Fri, 18 Dec 2026 05:05:45 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ed325d63a4sm5353713f8f.29.2026.12.18.05.05.44
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 05:05:44 -0800 (PST)
-Message-ID: <d3d161f5-7c89-4fc7-a3ef-13cfae7777ef@blackwall.org>
-Date: Fri, 18 Dec 2026 15:05:43 +0200
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=vQ6dXzBS
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MgqdUqxL5UtO2Bu4qPx45Su3kNGfZwIvPAhujB2vxA0u8kzaT1trR/onUR6r4TyGmbctqcFDk0Q2PUWFS78KYEQDp3dh6jNvF6DLNkSxH96wwMlkFcSFsg/BJzL3RzDjAb12/ElQqquW+X/JLX/zUPSSvysRH56OaYSbqCLf0fKyxg6n3obXYQ9L7HkQ57RC9I9+/tfMvOZ+nMr9PTVfNY359gLTwG4H/bE67kUcEiJHOw3+9In3HRxh4Qt1PHBb31A6dm3AXjFZW53cBWtCz5HKxJawoSJHJOJB30rn2CkDVpTgvqS7VWeujRUp7g+DsTk31co8UU2W4vB++xF34g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=d6/n31/kvCs1wsHwFFGtq3mGkWbQ81nIVclYdN6HvvY=;
+ b=yAQqdFp9VSzrP5a8Q2iqIWciLVBWirhLw7cPolzISsRutuhrfF2y4isfDIRiJO7OZgvLQ6xW6N1/7gaOnkpnghhnp4dfg4gULP1HOnGv4n1qXansOl1muE1e4MxHx3vA1QXyhLIVvqHgQgeGzEzhjdMvwpjYHHBz4h+UiQGvBlR2BQuYOhj4NjpsdIklaUQEtAoWvz12Kg0bDTPzwAPdScbDlNJk2zV7E0rTT+K9sskrvcIduKIghuxQbzFajMpPo+StMs3xfR4WGkhUZ3BpXtn0rTjxFu+OItKGCe3n1hPe4tZuhUEBP0ZfTjbouCsChnzP49KYdcfxSg1vg6VRwg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=d6/n31/kvCs1wsHwFFGtq3mGkWbQ81nIVclYdN6HvvY=;
+ b=vQ6dXzBSw9yynGw8zjoi9609rU1PdvOHKbuf5aGmdLtBYDNA9UWDiFqMTrOToCHZNMkSO9QKm+N7jrqseltkotIm5YJqjwMsSD9k8jEgazef7hxXua5clwpi1azdHNRo8JdZ5JWpaE8eU0lGnx3xwOYkH+gr6hHE9dFbaN/XCLs=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB6798.namprd12.prod.outlook.com (2603:10b6:806:25a::22)
+ by IA1PR12MB6210.namprd12.prod.outlook.com (2603:10b6:208:3e6::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
+ 2026 13:06:00 +0000
+Received: from SA1PR12MB6798.namprd12.prod.outlook.com
+ ([fe80::e317:e4a3:6ae9:8c54]) by SA1PR12MB6798.namprd12.prod.outlook.com
+ ([fe80::e317:e4a3:6ae9:8c54%6]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
+ 13:05:59 +0000
+Message-ID: <5535c83c-6db1-4b2f-bc2d-cafa2dd13ff7@amd.com>
+Date: Fri, 18 Dec 2026 18:35:51 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 3/3] net: xilinx: axienet: Unwind reset state on
+ ndo_open failure
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>,
+ Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+ Michal Simek <michal.simek@amd.com>, Russell King <linux@armlinux.org.uk>,
+ Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
+ Daniel Borkmann <daniel@iogearbox.net>, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, git@amd.com, stable@vger.kernel.org
+References: <20261217122704.3807004-1-suraj.gupta2@amd.com>
+ <20261217122704.3807004-4-suraj.gupta2@amd.com>
+ <ac8e4627-fe0b-4976-b999-6c12f8d96252@lunn.ch>
+Content-Language: en-US
+From: "Gupta, Suraj" <suraj.gupta2@amd.com>
+In-Reply-To: <ac8e4627-fe0b-4976-b999-6c12f8d96252@lunn.ch>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA5PR01CA0290.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:21b::15) To SA1PR12MB6798.namprd12.prod.outlook.com
+ (2603:10b6:806:25a::22)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,176 +107,111 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v3 00/12] bpf, xdp: multi-program XDP attachment
-Content-Language: en-US, bg
-To: =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@kernel.org>,
- bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Jakub Kicinski <kuba@kernel.org>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Mykola Lysenko
- <mykolal@meta.com>, Willem de Bruijn <willemb@google.com>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- netdev@vger.kernel.org
-References: <20261217134102.1002987-1-razor@blackwall.org>
- <87h5gb948d.fsf@toke.dk>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <87h5gb948d.fsf@toke.dk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB6798:EE_|IA1PR12MB6210:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2165c819-dc95-47ef-f1b6-08df5d07a930
+X-LD-Processed: 3dd8961f-e488-4e60-8e11-a82d994e183d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|7416014|23010399003|376014|56012099006|11063799006|4143699003|18002099003|22082099003|261026140227099003|261022105027099003|261028144727099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	92PO6piZVaFo1i/h4FI/1yW3YCs9jtQ25Bd+4wUwrzsOJuMHuSs/Qsvkb7vILQE/G16u8ELE2aj/GSwOx31SQhZNDR+lZNVpUPLe9P51UrxVbUOJ6kCs24/prFLWB03nxRDT7Dy8yszPAtjJz8UPnz3bLy6g1+FYpZUFVzf0TaVGAIcUVeSxpSV+Uc+/dGpLbLP0rwz0qvq0Rgx/Os+gNi1s9ATydhRUHNZBF8ynfxjn8swt7UNf2piubIGaJ/Z1GAXfUQPXrgOMHaEnKo5e/JRE+3zgwZtUHO5ZjLAWAJT6UWN7B/+VLlVc3iEALy1VFO9YqmVS5KYxJst5FLbUjQGberMYRRVZ3tAWR0Xxoa4XTOIsm8JyY5L5jhFip2H51LZhr1zxeALF3QrM7mRQSAEQKx6k+/2j6BIUGimjxcwn0vq6LDTkUoPiqbRlFW/C7XlxW9gYbb/j/3NAJ5FICkESCihRgbWQzZJuyaJd1RbyWdUhLgUGdgsjTRd8jGxewYk1O4e1nTIjx4FZLbZY0EKtkis4jSTUGSKefg/enQeBGto42w5W42zh+j8kEgxdK/gTLMKnDwvv1V1FZprNgSdZTXYTGX1ag7Ol7hE70X5Zn/R2p6GBOqCdk828qTtctYfqJgzkPuOZsEpxAQkd2h3Js1LxZxzEATUCsGcwzyo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB6798.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(7416014)(23010399003)(376014)(56012099006)(11063799006)(4143699003)(18002099003)(22082099003)(261026140227099003)(261022105027099003)(261028144727099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TS9veWhjV3Vkd1dsekJsZ2plMzRrTDAzS04vYWhVTzR4TWpVZHAvSjlqMUhT?=
+ =?utf-8?B?ZDNwQy8xdmsxWmlJSW5Zb3FZZlFUdUh3amYxWmswbjNjTVk4Q2ZzOE8vYkw1?=
+ =?utf-8?B?cHlVdEM1aVpEUWVUL0dVUDdkRTdXOXFIa1NEUm9CYllIREliclVUd0pZSUQ4?=
+ =?utf-8?B?enU3aDVXUEhTS016U1hzYS9oR1haa2xSNlAvT2s4VUpWdVhmL0pPb1B2bUd6?=
+ =?utf-8?B?T203VXBobnN5QWttTUJFd3ZlTXVadTZJN0VQaGtNTkdCaHVRNnhlVU53ZU1h?=
+ =?utf-8?B?WXh0NmlpV2pjS2REYXcrUEtZRnlSMHlEQ253ZSs3TlJPM3UwaXpubGhzejUy?=
+ =?utf-8?B?a2FxTjNKcERVS0lEMjU5c3RvNEd2QlpxdkVVc2lTdkdxdlhkeVNIWmxwczlJ?=
+ =?utf-8?B?a29ncnBUMzBYWlZPUWEyb1N0OWxoZGNER0g2SnBWM2I1WlRIZ3JRSFNscG0w?=
+ =?utf-8?B?TFFvblh1TVhhNEhMQ1BKVXI1VXdyYUZudEtZdE5PNFdFcE85VXBoanpYcmp0?=
+ =?utf-8?B?eTN1SkdOTjA2amVQazRxZ1lmdGVTcEEyRjVuNXE1RW0wbmNWb2ZjU05ickpo?=
+ =?utf-8?B?UW4rN1ppSFpsa2UyV1NoZ3h1QTVHeGdBcTVCbGVVL2oxOGV4Y0dIcmtJV3lo?=
+ =?utf-8?B?Nm5wUVRka05OQWpybFphMkhSU3I1bmoxRXZ6eFlWWEVCU1RZczNMcHgzRlhM?=
+ =?utf-8?B?eHFCTGt0K1dtYnl0QXpnVFN0MEM4a3VvdDFSZU8rYlpVSlZxUk8yVWRCOC9s?=
+ =?utf-8?B?RE5IK3E5VnRrc0Z5dDFjTU40VExNS2Mxb29DV2xTazgwMFlrZGZLZWZqRE9w?=
+ =?utf-8?B?VXhZQU5sZ0F2VWp0dVduMy94TUw3L0tQRXB2N2ppS0szbWRQdEZQR1doTzVC?=
+ =?utf-8?B?cGhQWlFIMlhncHpleFp1S0dTcC8yUXlxVy9EbGUyaUV2OUxoNFVPYXQ0MS9Q?=
+ =?utf-8?B?WkxWSlBaVzBnMzUycC8rcTRiL1hXUVc4VHhNK3NCdGYrSFRCMEZXZlJUT2w0?=
+ =?utf-8?B?UVdRbHBuVHdhY1c0czI1RmZnT0VpWkFqZ3RuUmJaSVpBSWl2RHdySERTVFV2?=
+ =?utf-8?B?ZmVFZ3A0ZTJqZVJRMEdYaExjZjAxU1BNYlNBL2NPYWUzMElNV2EycVVHY2Va?=
+ =?utf-8?B?MXZXdFpURXE3MW1DN2ZxZTBoSHZWZFUwNndoU3B3aGFmM2g0bm11eHU3V1R1?=
+ =?utf-8?B?L2ZUZitXUFZwVzkzeSt2Sm15UFh4eHV3U0puRXBYd0hBNDNyRkJZM05RSUFV?=
+ =?utf-8?B?aGVSUzMzT2xoTVk4QUhFbkprdnFacVh4Yy82MEE1ZDAwQkEyamtLUlJ5c2pJ?=
+ =?utf-8?B?UDRPMG5ZMFNJTllTOTM1M2ZtV1d2WTROZHVpcVg2VmxraEU5R2pFck8ycDhG?=
+ =?utf-8?B?WFgrWnF0Qy9LdXc1N2Q1ZVJ6K3g3VkZoeEcvRkpOTkZzc0NEUXZPaU1UZThi?=
+ =?utf-8?B?Rnl2RlpLQ2NKelhFQjZXc0pid0M0ekZCeUxZYjk0S0lzVnR1TkMyUERYYStF?=
+ =?utf-8?B?cmlJRG9kNWcyNlFaQ1RDVjRYNnViTVdKUVFNVCtETGJkTlFuS1BJaHZnYm1l?=
+ =?utf-8?B?YU1OWE9YV2FELzNocDVJWlhmZUF3TlFxSVhtTTJnanc0N2pJNGV3N2ZKdmIw?=
+ =?utf-8?B?eXR4bEtEdmNvT0c2cDJtM2l6OXRRL3o2OG1sbHpNV3YxUFNua0VjMWd1N2kr?=
+ =?utf-8?B?ek83bndpTW1iNll0ZjhHMlJpcUIxUGRLc3R1MWNwbUtaTVpSeEE5RlZzZ09l?=
+ =?utf-8?B?Z2NPeFBKZklKKytORXh0NkxLU2lBbXJ6VU9RSC9rdnFFck91YkxFZ3NkTitW?=
+ =?utf-8?B?UGFEaXVycHRWOHM5a2Izb0FVWWxkSk5IWnA4TGVlSDJJVEtkR1BlMVFjWk1k?=
+ =?utf-8?B?cnAxN1VJSTM5TDJ4bGdmTFh4TW15TVJlN1dTcGZuejAwZlBmUVBXTkRVM0RK?=
+ =?utf-8?B?QnJCS3BjcTR4am5YYlE4bitGTCtWbjYrUGRZaWx4dlNxZDgwbS93RjdmblYy?=
+ =?utf-8?B?b3pPWkZuQ01KdTBhRkozOU9UemZHanBITDZkU3NjcFcvTG8xdk1nM09CZUpy?=
+ =?utf-8?B?OHdaUmtGL2ZoNmlmano4aW9yZS9DMVU2RUhTeGZxUUNKT1FaOWVjQ0hEQVVk?=
+ =?utf-8?B?UXhGeDV3MVg1aGtmQTdwSUVHUWtCQm5aVVRsYUd0OWUzZFoxYUR5TkpBWlVr?=
+ =?utf-8?B?ZVBpeHdENGtGQXRNRkM1WFFsK3lKamsvTENjZkNMdTVyb2JoZTlDUG51ZUR4?=
+ =?utf-8?B?S0RlOVB5VTJ3MDl3ZWJETlZ2eVNHTzNFcGc5TnNmRW5HQ2NvVng2b09ieTdV?=
+ =?utf-8?Q?99YvMFtgFaaRkCvnnl?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2165c819-dc95-47ef-f1b6-08df5d07a930
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB6798.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 13:05:59.8041
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: jxKh2kqyKGx7TnJ0uhfivlyG8l66Ayl+MFXAAuj3W0BpnSEMbUdNeXzyzFLCCTlqpgkuv198VtXme/G7x2qFIg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6210
 
-On 17/12/2026 20:00, Toke Høiland-Jørgensen wrote:
-> Nikolay Aleksandrov <razor@blackwall.org> writes:
+
+
+On 12/18/2026 1:31 AM, Andrew Lunn wrote:
+>> +err_reset:
+>> +	/* The core reset in axienet_dma_stop() re-enables the MAC TX and RX */
+>> +	if (!lp->use_dmaengine) {
+>> +		axienet_dma_stop(lp);
+>> +		axienet_dma_bd_release(ndev);
+>> +	}
+>> +	axienet_setoptions(ndev, lp->options &
+>> +			   ~(XAE_OPTION_TXEN | XAE_OPTION_RXEN));
+>> +	axienet_iow(lp, XAE_IE_OFFSET, 0);
+>>   	return ret;
 > 
->> Hi,
->> This series lets several BPF programs share the XDP hook of a network
->> device.
+> I compared this to axienet_stop():
 > 
-> Nice to see this - thank you for taking it up!
+> 	axienet_setoptions(ndev, lp->options &
+> 			   ~(XAE_OPTION_TXEN | XAE_OPTION_RXEN));
 > 
-> I have some comments on the design, though:
+> 	if (!lp->use_dmaengine) {
+> 		axienet_dma_stop(lp);
+> 		cancel_work_sync(&lp->dma_err_task);
+> 		free_irq(lp->tx_irq, ndev);
+> 		free_irq(lp->rx_irq, ndev);
+> 		axienet_dma_bd_release(ndev);
 > 
-
-Hi Toke,
-
-Thanks for the review!
-
->> 1. Links only, one attach type, the mode in link_create.
->>     Links give each application ownership of its attachment and detach
->>     automatically when the owner goes away, as with tcx and netkit. A
->>     single BPF_XDP_INGRESS attach type is used because attach types are
->>     scarce (BPF tokens track them in a 64-bit mask), and XDP already
->>     names its modes with XDP_FLAGS_SKB_MODE and XDP_FLAGS_DRV_MODE.
+> The ordering is different. Does this matter? Cleanup on error and stop
+> should be similar.
 > 
-> I think link-only attachment for multiprog with the automatic detach on
-> close is fine, but we already have an XDP link type, so why do we need a
-> new one for this? We could just introduce the before/after options for
-> the existing link type, and default to attaching at the end of the chain
-> if they are not specified? That also gets rid of the artificial split
-> between these multi-attach progs and the "legacy" progs. See also below.
-> 
+>      Andrew
 
-Today a BPF_XDP link is exclusive and its verdict is final, and apps rely
-on nobody being able to attach next to them. If existing link silently becomes
-a chain member, anybody can insert before/after it. A separate attach type is also
-cleaner: link_create.flags carries the bpf_mprog placement bits exactly as for
-tcx and netkit, so the same libbpf and bpftool code handles all three.
-The attach type alone tells which semantics a link has. With BPF_XDP link_create.flags
-already holds the xdp mode flags and both BPF_F_BEFORE/BPF_F_REPLACE
-overlap XDP_FLAGS_HW_MODE/XDP_FLAGS_DRV_MODE. So the placement bits would have to
-move into the sub struct, and a new XDP flag would have to mark chain links, e.g.:
+It matters on the non-dmaengine path. axienet_dma_stop() ends with
+__axienet_device_reset(), which resets the MAC as well, and PG138 gives
+the transmitter and receiver enable bits a reset value of 1. v1 used the
+axienet_stop() order, so the reset turned them back on; the AI review of
+v1 pointed that out, and v2 disables them after the DMA stop instead.
 
-   /* this series */
-   attr.link_create.attach_type     = BPF_XDP_INGRESS;
-   attr.link_create.flags           = BPF_F_BEFORE;
-   attr.link_create.xdp.relative_fd = x_fd;
-   attr.link_create.xdp.mode        = XDP_FLAGS_DRV_MODE;
+axienet_stop() has the same issue: on the non-dmaengine path the MAC is
+left with TX and RX enabled after close. It is harmless there because
+the DMA is halted, so I had kept this series to the open path.
 
-   /* reusing BPF_XDP */
-   attr.link_create.attach_type     = BPF_XDP;
-   attr.link_create.flags           = XDP_FLAGS_MULTI | XDP_FLAGS_DRV_MODE;
-   attr.link_create.xdp.relative_fd = x_fd;
-   attr.link_create.xdp.flags       = BPF_F_BEFORE;
-
-So IMO it is cleaner and more consistent to use a new link type, and it helps
-us to clearly state for new programs that are loaded that they are for multi-prog
-XDP specifically (more below).
-
->> 2. bpf_mprog for ordering, revisions and queries.
->>     BPF_F_BEFORE/BPF_F_AFTER placement, expected_revision and
->>     BPF_PROG_QUERY behave exactly as for tcx and netkit, and libbpf and
->>     bpftool reuse their mprog support. Reusing bpf_mprog keeps the XDP
->>     specific part small: the wrapper, the legacy slot and XDP_NEXT
->>     (items 3-5).
->>
->> 3. A wrapper program installed through XDP_SETUP_PROG.
->>     Drivers see one ordinary XDP program, so no driver changes are
->>     needed, stacked devices such as bonds propagate it unchanged, and
->>     driver reference counting stays the same. The chain state is
->>     allocated together with the wrapper because a driver may hold the
->>     wrapper after the device is unregistered.
-> 
-> This bit is very neat! :)
-> 
-
-Thanks! :)
-
->> 4. The legacy program keeps a dedicated slot and runs last.
->>     Netlink and BPF_XDP link users need no opt-in and keep their verdict
->>     semantics. A device with only a legacy program does not use the
->>     wrapper, so its fast path is untouched, unless its driver refused
->>     to reinstall the legacy program when the last link went away.
->>
->> 5. A new XDP_NEXT verdict.
->>     Every existing verdict, XDP_PASS included, is terminal, so passing a
->>     packet on needs its own verdict, mirroring TCX_NEXT. XDP_NEXT from
->>     the last link runs the legacy program, or means XDP_PASS without one,
->>     and bpf_redirect_map() accepts XDP_NEXT as its lookup failure action,
->>     so an AF_XDP program can leave packets without a socket to the next
->>     program.
-> 
-> I don't like this. The established convention in libxdp is that XDP_PASS
-> continues on to the next program (libxdp technically makes it
-> configurable, but in practice what we've seen is the XDP_PASS==next
-> program semantics). I can see the need for a program to be able to
-> specify that it wants to short-circuit the multi-prog logic in some rare
-> cases, but then let's make that the new code, and keep "XDP_PASS as
-> chain" the default.
-> 
-> This also helps with the incremental deployment issue: with the new
-> attach and return codes, all users need to update before they can be
-> part of the chain in arbitrary places.
-> 
-
-This follows tcx and netkit, where TCX/NETKIT_NEXT continue and TCX/NETKIT_PASS
-are terminal, and classic tc programs run after the tcx chain. Making XDP_PASS
-continue also overloads it: it would mean "deliver to the stack" or
-"run the next program" depending on what others attach after a program
-which the program cannot know. A program that wants the packet to reach
-the stack would need a new code for what XDP_PASS means today. It also changes
-the meaning of every existing program's XDP_PASS without its consent - a packet
-it handed to the stack could then be redirected or dropped by a program attached after it.
-
-libxdp can make that choice because every component goes through it,
-and even there it is configurable per program (chain_call_actions) so
-a fixed rule in the kernel would be less flexible than libxdp itself.
-libxdp keeps working unchanged on top of this - its dispatcher is
-attached through netlink, takes the legacy slot and coexists with multi
-links.
-
-Since this is a new API, programs attached as multi links are explicitly
-written to share the hook and explicitly return XDP_NEXT where they want
-the packet to continue so that decision stays with the program's
-author. That keeps tcx, netkit and xdp consistent - one set of semantics
-for all bpf_mprog users, with the same libbpf and bpftool support.
-This was an intentional design choice.
-
-> As an example, say I install a DDOS protection application from a vendor
-> that uses XDP, and then I want to run my own program *after* that. With
-> the "legacy program always at the end" semantics of this series that is
-> not possible unless the vendor updates and explicitly supports is. But
-> if the existing program just becomes part of the chain, that is no
-> longer an issue, and all existing programs can seamlessly take advantage
-> of the mprog support. It also makes it quite straight-forward to make
-> libxdp just wrap this functionality when it is available (which was
-> always my plan :)).
-> 
-
-Yep, that is a fair limitation of the current version - a new program can run
-before the vendor's, but not after it unless the vendor moves to multi
-link and I think that is the right default. Existing users keep the guarantee
-they have today, their verdict is final and nothing runs after them. Moving
-to a multi link is a small change for the vendor, the attach call and XDP_NEXT
-where it wants to pass packets on, and BPF_F_BEFORE/AFTER then let anybody
-run after it.
-
-Alexei, Daniel: any preference between keeping the tcx model and Toke's defaults?
-
-Cheers,
-  Nik
-
-> -Toke
-
-
+Thanks,
+Suraj
