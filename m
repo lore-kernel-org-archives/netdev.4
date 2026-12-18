@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797567463;
-	b=q5fihy1cYFF/2raOZ7SsKmMGZSKDkaltcsfll7c7ue7wcWOZda0LaBCilWT8JnR5NPq8
-	 gdNgo5A4b/C/1JbWsLRiHpx/RqlSrktWWwJzTijSRwX/EyyrJLUyOqA2S8nrBAtyu1sR+
-	 YeMTz8Y1/Cc2HCG1MxEIB1gqQ0nMdxyUs+8TwdCT4ZomBz05lvHpidRBAtH7rn8krVw4+
-	 zfZghVRT3JDuV3tn1ewfSwcByiuR4a8//PZBN5XjkLdkGAFSSNdCyfSccMFi3O6jUOtkT
-	 RLeqThGe42BpYc8GGZKdKGCbQnbGv3fAamyFuz7zSTuO0cEBBNeV7jOODE4pyTytVag==
+	t=1797567465;
+	b=GvRvvVHLeu+wqSMQxOoIqlYVhIvRZqjTxr24Tfxm19Ce8zTiAWpuZS1rdWXQVhFzeRqO
+	 rSP5CUigDX1wXcMcn3ZsP1vXbXzy0Q+sXm1Eehl4xdpOgdrZuUKwaDqM2mkPorxE9ZzvN
+	 IiRoF08q1ngv7DQFGropNOgOD5NsCtP8PBeOwbrRhA9t7Az/jwf/2jP7jI64LSFnaWEwL
+	 iJjqrk0UaKyOyASCfTvMiWxfyr4pKTz1/zKCKRuaZqi4mc1zmVCQ2RNrXtvfUT/9IRVBx
+	 JgqkBnllf2Ue3ozP3RV9tO1QL/f6PmMjEOUj5XyzeA7fBIVTEUkbq5cPq+2E57oPkdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797567463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797567465;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
 	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=M0tw71LEYWSCsyMavSI57+CZxV9CWN0oWnfICVPeIV0=;
-	b=kCEFZTukOCv3TzN6EB6R7Jg8//Rt7yPR+hgaGIHRabhl0dompWya5R42GhLjTBJyUI/5
-	 EliaiFxNIOEh6rF2PrtsAmlewIETmEY/BXeAB144L7CkGRKALstEyvpI2xBh0NrGvgh9T
-	 oqY3s4tqM7Fzn0bYu508M9MczKuHk3bZTeoUOSBrk95jVBI2wLVLoDqPmoMZ4sFOMB/y8
-	 gvvTgXq7gwRSKLXLy8GPwH2FUFs0oePgZ/Oo8Qf2NmM67a89l1ho1wBWkmg7lEG+EXdwi
-	 5FUSEUZqoIBhDp+q6u43/L/2DEWATlmUV2+lq5r8eqUknJXnq38RNzqj4LUkGMyCJrg==
+	bh=Wj7cdQu5Him8Yx3gvfave5vcMX8eR2VOuU7qb8k6HcE=;
+	b=qBBX3rjWTgMFS+hjCjQaff6YCVDDagzXAGctLRf02hOrVuCfH2ZTF8rtTp60b6KpcTZ8
+	 0iqKJ+QwiD2mOZz55n3pQriBXGf3J+WV4JveY0pGMNp47vWLsNUaUCzbvlqHrSbEbv6kY
+	 Xxj+HSsUdaySWJcgbjnryXa2d+rrEsjAqyBS/OI8yeqk9nlmyB+LKrbzS5XiUS9snBxZ1
+	 OtAICIggQ/6d0iqN9ZOAv6vOMScbix5UBwo2tIr7M4jKAFrKIGQlhhReMQYctlAUl2fnK
+	 3jjytax0ZdW/Hku0xkbWvXdXpV1bXPlXucH3kj3siWGuVLOdmZhrOc+pq6grsOz9qJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b="JRfe/tw5";
-	arc=none smtp.remote-ip=209.85.216.98
-Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b="NiupKlI/";
+	arc=none smtp.remote-ip=74.125.82.225
+Received: from mail-dy1-f225.google.com (mail-dy1-f225.google.com [74.125.82.225])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B0F1606A32F
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 04:17:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B0F1606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4445606A334
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 04:17:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4445606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=JRfe/tw5
-Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b405d8f1cfso674991a91.3
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 20:17:42 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=NiupKlI/
+Received: by mail-dy1-f225.google.com with SMTP id 5a478bee46e88-387486ad5abso2597977eec.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 20:17:44 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797567462; x=1798172262;
+        d=1e100.net; s=20260707; t=1797567464; x=1798172264;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=M0tw71LEYWSCsyMavSI57+CZxV9CWN0oWnfICVPeIV0=;
-        b=s26X1ZHrcFa176PqvDIOfRoop8S7kkObHI6Io9DYMJBobk01DKW5FLOT7kPCpdib4R
-         bL20+dDJTVhNZUiliijKB4MvqY1VHP6tB4OlGMywsD7Wu9q0j2GTmh/usYeNd+OYG+IM
-         mgznqnVdraf9j09BQ+T9kc8qK9OMMjdao0ilg0U6ZIS0nkY3tUkrrgbqT/LDBf8DEygZ
-         oZirnFZAI3OpVzaJWlVxB+zo2OyqVpOgyV5kSmNN5fpPIb+FEucZCrl6N8UjG39EVIGp
-         03Yh9I+jwHlCzmsevTek+QMl0ua9+y91rDsWy+u2V4giabf1Jc6p7Aj51PnFYkJVmBxJ
-         uKPQ==
-X-Gm-Message-State: AB4q+uE/48qdgeKz9A9LmFHwom68sK+7df9rGUnsPnoRMPC5Ncr7sxZy
-	xrlJ5nla0PhSk6ZeECDfq04stbTcHRVmo9EvRmbDvXQuNJcPmhQ6m9roYgNF6qukwTOrnj7qMBR
-	PBgahpp2rViDfRlUMEDF6QuLWr3IggnIFJ/Aljx2IgIi6W6lyx/14jDwr1LxdZJ6aIAXrUpEdJG
-	W9GHIPjStfEHkQHBzM8nPq9LLgpusuZ2pgVPK9vHGlJOG6GajSpiiy3c32HJvOFC14t+aoh2siG
-	ge2ZYpzaSE=
-X-Gm-Gg: AZFdTZdIN5QiOgPa1w5f880AvGKEr3ruc1Hik+ragwvwwwE+wplxiB1Sluoyt2tW/+j
-	asU/LrJmVWy5O3yH1muGFiU3c3B3s3wsegZ9RiEGHiXyO1wCA4Z8VWlY8EioDfBRnuGYQuKCpoB
-	mn2GePSvK3GGQFkCMO8CAI4fg6l2/m7g/2A8X6lQs/mbqQw/rIWztKby+nEWawEfVpPpiMuaW2Y
-	Ds5/MIoi9CxkV2LqyXw6zLYwgT+W6FEjRw5NeyMq7nZRQZ5AitrqzglqlNd2nbHARj7g4+ezbfi
-	ewgRms0SSUx4vcUv6T/ZvdUDgV++ZZ4ovG6hhcESGjyc+Nckvc1VXRlumG5SlroRnGDy28K+yAl
-	Yi5vzlP57/s3qMShF6lUNlv9A20j9k/ZV1gOtxOBZ03fpmToeD0rwsXU3OxmxFExT6/FiVu231m
-	P2UGm7/y/kNp1AJ/j/uF8DYHcVeVZbbe5e6hHAj1Q1H1XDnw==
-X-Received: by 2002:a17:90b:4f42:b0:3b9:53f8:d4d1 with SMTP id 98e67ed59e1d1-3b9701a344bmr3410011a91.40.1797567462424;
-        Thu, 17 Dec 2026 20:17:42 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9898faa26sm299771a91.1.2026.12.17.20.17.41
+        bh=Wj7cdQu5Him8Yx3gvfave5vcMX8eR2VOuU7qb8k6HcE=;
+        b=rBLZCThhz96qlYRWX8NCW5ZtEmX7FOSHr8j2iRlB5sH/FrO0biPUXJX8+XB3jOoqVY
+         RPK+XgTP6ko5ogBgeitE5vgm7GXknpMaUQj23Os6A3kFWNHTJaI2MZ1+wenQKLBb6eab
+         KFLvDEysJn+vY2kfMp8YidbN8Q+XD67Zi+MHDxVcRB67tdNXq4a0Db0CTs/c86gfUoWE
+         XHPfPPgiS4Lc4T0jN1F/weoYOzZJMOOD4j4ws9TcZNOemyktAfkdEfQs6+dXV1I9QfUJ
+         erIgjgm63EHABAFlwEJcflf7qYffcnEHwUfe1A42ubkcuj4B/bCAy2YTchObQ2xiWPQh
+         Efyw==
+X-Gm-Message-State: AB4q+uFuZ/f2EQq2s3O2vwsmVbQ9HcKAE4kdDnhHhEaKhWkHe7LEjSU5
+	boTrwqmUwdeIQ3QwT+AwRJE5/i7qScCOrddfZhx1VnpmF0A7keHMw6xrSrmNMUTPsAMuqFCpUnj
+	2Wcg5OXcXiLFeErbYsnp4Ewj4RDnfRQjm6b9mL6hnVhA4uBeUfKXmxkWAkE8jUPB9kzgYHazvEz
+	DkO+I36AaFXRuWrT/pTmIuNHeqYG1ip9oJUNOEizZLmiKRydqudX/ssfJE//CszSwxoaxcW3Euw
+	0LDoHamX7Q=
+X-Gm-Gg: AZFdTZemCgwN6b+4BtbTCYp4hW3td6apI2gSxv4PfFutlxZRbyqcQc6LyT98hC0wQYM
+	YT3yPvyR23YZu+4Kd98AOaaxIPIirV0JjYHzBoKGni9aKUapAyHyBN+Hvf8Bsf0fAaVWUlL6VQe
+	Z4SOqGP186lz22bYqn3dcAzHqU/TCyMXlJCGUcmu0NavfeJWIBi1nALexrmvi4qFVWyGA74GUWo
+	Tm7RN8wZ6z7Tdag7K6v+HrB8Jk0UbBxQl+OUfa86cRG0MvU1ahX4FG/S0erFNBOfwxHRt2AwLFJ
+	SVjycyuypUnp5rsJUFndlKSUSVd5Uz5A33hVqJn0GUVjfvTYnhpiIKwkI+x4H1C8q400fbXtYGD
+	hJjgEuKEFJkqiFvNVEShCEkAeHWBrxnZvrGDYpvKpz8lamR2qh2vPzVNBxY6UV6SWK64E8gG1dL
+	APV2xgKJJj0gOOLXVa9e1adSyMAJ1X046r9S/nVGtJcrYMCw==
+X-Received: by 2002:a05:7300:cb82:b0:36c:a42d:9bc9 with SMTP id 5a478bee46e88-38a84d94131mr1000883eec.25.1797567463625;
+        Thu, 17 Dec 2026 20:17:43 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-38a419e1626sm1082013eec.28.2026.12.17.20.17.42
         for <netdev@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 17 Dec 2026 20:17:42 -0800 (PST)
+        Thu, 17 Dec 2026 20:17:43 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386c3309469so2079162eec.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 20:17:41 -0800 (PST)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso1769471eec.1
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 20:17:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797567460; x=1798172260; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1797567462; x=1798172262; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=M0tw71LEYWSCsyMavSI57+CZxV9CWN0oWnfICVPeIV0=;
-        b=JRfe/tw5jjDkXL3rEWigr/3YY68w+PoukBBRe7iOP3yh+ZPuncx2aav7pBnoLny1QL
-         7BggtGP7y7fa060EoLXjHmWYxl20aSzcDKpkEAN5uwkpj4xlSmgDA8edhSTnbF//dDUI
-         0MkpbhEceuxEan3QRGP+IdtGvgpiIc47quxA4=
-X-Received: by 2002:a05:7023:d210:20b0:1bb:163b:d71a with SMTP id a92af1059eb24-1bc07b70c0fmr3811914c88.6.1797567460169;
-        Thu, 17 Dec 2026 20:17:40 -0800 (PST)
-X-Received: by 2002:a05:7023:d210:20b0:1bb:163b:d71a with SMTP id a92af1059eb24-1bc07b70c0fmr3811859c88.6.1797567459394;
-        Thu, 17 Dec 2026 20:17:39 -0800 (PST)
+        bh=Wj7cdQu5Him8Yx3gvfave5vcMX8eR2VOuU7qb8k6HcE=;
+        b=NiupKlI/BMw5lyXC0zIZNeet932EXxkggoKQrP/lhLu8nKfgaEtvbctxsqybdThw5+
+         ihgbi+1Qm4u8W0L7qlCGmZMFLNEuoiQ0v6DLNKxngUTy5qVM6e/OYs/NJWq+95DMVJPY
+         Y3GgVdeCdSUf7Sz923C+WDcwsS7XkwVH4jlx4=
+X-Received: by 2002:a05:701b:465f:20b0:1b5:5915:bb34 with SMTP id a92af1059eb24-1be93aa597fmr798595c88.4.1797567461730;
+        Thu, 17 Dec 2026 20:17:41 -0800 (PST)
+X-Received: by 2002:a05:701b:465f:20b0:1b5:5915:bb34 with SMTP id a92af1059eb24-1be93aa597fmr798576c88.4.1797567461118;
+        Thu, 17 Dec 2026 20:17:41 -0800 (PST)
 Received: from lvnvda3289.lvn.broadcom.net ([192.19.161.250])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm22716571c88.1.2026.12.17.20.17.38
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm22716571c88.1.2026.12.17.20.17.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 20:17:38 -0800 (PST)
+        Thu, 17 Dec 2026 20:17:40 -0800 (PST)
 From: Michael Chan <michael.chan@broadcom.com>
 To: davem@davemloft.net
 Cc: netdev@vger.kernel.org,
@@ -99,9 +99,9 @@ Cc: netdev@vger.kernel.org,
 	andrew+netdev@lunn.ch,
 	pavan.chebbi@broadcom.com,
 	andrew.gospodarek@broadcom.com
-Subject: [PATCH net-next v8 09/13] bnxt_en: Rebuild the default RSS table in the reservation path
-Date: Thu, 17 Dec 2026 20:16:41 -0800
-Message-ID: <20261218041645.3889945-10-michael.chan@broadcom.com>
+Subject: [PATCH net-next v8 10/13] bnxt_en: Refactor bnxt_num_cp_to_tx()/bnxt_num_tx_to_cp() helpers
+Date: Thu, 17 Dec 2026 20:16:42 -0800
+Message-ID: <20261218041645.3889945-11-michael.chan@broadcom.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261218041645.3889945-1-michael.chan@broadcom.com>
 References: <20261218041645.3889945-1-michael.chan@broadcom.com>
@@ -117,169 +117,121 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-In the current reservation path, whether the equal-weight (default)
-indirection table of the default RSS context is still valid is
-inferred from the reserved RX rings changing.  bnxt_trim_rings() can
-clamp the RX rings below the reserved value when CP rings run short.
-The RSS table is then built for the trimmed count while the reserved
-value is unchanged.  Later, when bp->rx_nr_rings grows back, the RSS
-table is not rebuilt when the driver sees that the reserved value is
-unchanged.  On older FW (!BNXT_NEW_RM()), bnxt_check_rss_tbl_no_rmgr()
-records the RX rings before they are trimmed, so it has the same
-problem.
+Add 2 parameters tx_xdp and rx to these 2 helpers.  tx_xdp will be
+passed in by the caller instead of always using bp->tx_nr_rings_xdp.
+All current callers will pass in bp->tx_nr_rings_xdp so there is no
+change in behavior.  The rx parameter is unused until a later patch
+in this series uses it to clamp the XDP rings.  The callers now pass
+in the correct rx value for this purpose.
 
-Fix it by always rebuilding the default RSS table in the reservation
-path if it is not user configured.  The ethtool core marks the table
-as user configured only after .set_rxfh() returns, so bnxt_set_rxfh()
-sets a new state flag during its reopen to keep the new user table,
-unless it no longer fits the RX rings.  Updating hw_resc->resv_rx_rings
-for !BNXT_NEW_RM() is not needed because it is only read when
-BNXT_NEW_RM() is true.
+To be consistent in bnxt_num_cp_to_tx(), tcs is now correctly set to 1
+when bp->num_tc is 0.  This fix is for correctness and is unreachable
+today.
 
-The issue was found by Sashiko while reviewing patch 12 of this series.
-
-Link: https://lore.kernel.org/netdev/179695143117.3148.10354525482046178138@kernel.org/#t
-Fixes: b43b9f53fbb0 ("bnxt_en: Setup default RSS map in all scenarios.")
+Reviewed-by: Andy Gospodarek <andrew.gospodarek@broadcom.com>
 Signed-off-by: Michael Chan <michael.chan@broadcom.com>
 ---
 v8:
-Keep the user RSS table during the reopen in bnxt_set_rxfh().
+Fix the commit message wording about the rx parameter.
 
 v7:
-https://lore.kernel.org/netdev/20261214113203.3711275-10-michael.chan@broadcom.com/
+https://lore.kernel.org/netdev/20261214113203.3711275-11-michael.chan@broadcom.com/
 ---
- drivers/net/ethernet/broadcom/bnxt/bnxt.c     | 43 ++++++++-----------
- drivers/net/ethernet/broadcom/bnxt/bnxt.h     |  1 +
- .../net/ethernet/broadcom/bnxt/bnxt_ethtool.c |  6 +++
- 3 files changed, 24 insertions(+), 26 deletions(-)
+ drivers/net/ethernet/broadcom/bnxt/bnxt.c | 28 +++++++++++------------
+ drivers/net/ethernet/broadcom/bnxt/bnxt.h |  2 +-
+ 2 files changed, 15 insertions(+), 15 deletions(-)
 
 diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index 86a416584b69..553f91158a6a 100644
+index 553f91158a6a..b6f314624813 100644
 --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -8120,19 +8120,18 @@ static int bnxt_get_total_rss_ctxs(struct bnxt *bp, struct bnxt_hw_rings *hwr)
- 	return 1;
+@@ -8304,7 +8304,7 @@ static int __bnxt_reserve_rings(struct bnxt *bp, bool irq_re_init)
+ 	rc = bnxt_trim_rings(bp, &rx_rings, &hwr.tx, hwr.cp, sh);
+ 	if (bp->flags & BNXT_FLAG_AGG_RINGS)
+ 		hwr.rx = rx_rings << 1;
+-	tx_cp = bnxt_num_tx_to_cp(bp, hwr.tx);
++	tx_cp = bnxt_num_tx_to_cp(bp, hwr.tx, bp->tx_nr_rings_xdp, rx_rings);
+ 	hwr.cp = sh ? max_t(int, tx_cp, rx_rings) : tx_cp + rx_rings;
+ 	if (hwr.tx != bp->tx_nr_rings) {
+ 		netdev_warn(bp->dev,
+@@ -11477,27 +11477,24 @@ static int __bnxt_num_tx_to_cp(struct bnxt *bp, int tx, int tx_sets, int tx_xdp)
+ 	return (tx - tx_xdp) / tx_sets + tx_xdp;
  }
  
--/* Check if a default RSS map needs to be setup.  This function is only
-- * used on older firmware that does not require reserving RX rings.
-+/* Rebuild the default RSS indirection table if it is not user configured.
-+ * Keep a new user table that bnxt_set_rxfh() is applying unless it no
-+ * longer fits the RX rings.
-  */
--static void bnxt_check_rss_tbl_no_rmgr(struct bnxt *bp)
-+static void bnxt_reset_dflt_rss_tbl(struct bnxt *bp)
+-int bnxt_num_tx_to_cp(struct bnxt *bp, int tx)
++int bnxt_num_tx_to_cp(struct bnxt *bp, int tx, int tx_xdp, int rx)
  {
--	struct bnxt_hw_resc *hw_resc = &bp->hw_resc;
--
--	/* The RSS map is valid for RX rings set to resv_rx_rings */
--	if (hw_resc->resv_rx_rings != bp->rx_nr_rings) {
--		hw_resc->resv_rx_rings = bp->rx_nr_rings;
--		if (!netif_is_rxfh_configured(bp->dev))
--			bnxt_set_dflt_rss_indir_tbl(bp, NULL);
--	}
-+	if (netif_is_rxfh_configured(bp->dev))
-+		return;
-+	if (test_bit(BNXT_STATE_RSS_TBL_PENDING, &bp->state) &&
-+	    bnxt_get_max_rss_ring(bp) < bp->rx_nr_rings)
-+		return;
-+	bnxt_set_dflt_rss_indir_tbl(bp, NULL);
+-	int tcs = bp->num_tc;
++	int tcs = bp->num_tc ? bp->num_tc : 1;
+ 
+-	if (!tcs)
+-		tcs = 1;
+-	return __bnxt_num_tx_to_cp(bp, tx, tcs, bp->tx_nr_rings_xdp);
++	return __bnxt_num_tx_to_cp(bp, tx, tcs, tx_xdp);
  }
  
- static int bnxt_get_total_vnics(struct bnxt *bp, int rx_rings)
-@@ -8169,14 +8168,6 @@ static bool bnxt_need_reserve_rings(struct bnxt *bp)
- 
- 	bnxt_get_total_resources(bp, &hwr);
- 
--	/* Old firmware does not need RX ring reservations but we still
--	 * need to setup a default RSS map when needed.  With new firmware
--	 * we go through RX ring reservations first and then set up the
--	 * RSS map for the successfully reserved RX rings when needed.
--	 */
--	if (!BNXT_NEW_RM(bp))
--		bnxt_check_rss_tbl_no_rmgr(bp);
--
- 	if (hw_resc->resv_tx_rings != hwr.tx && bp->hwrm_spec_code >= 0x10601)
- 		return true;
- 
-@@ -8245,14 +8236,15 @@ static int __bnxt_reserve_rings(struct bnxt *bp, bool irq_re_init)
+-static int bnxt_num_cp_to_tx(struct bnxt *bp, int tx_cp)
++static int bnxt_num_cp_to_tx(struct bnxt *bp, int tx_cp, int tx_xdp, int rx)
  {
- 	struct bnxt_en_dev *edev = bp->edev[BNXT_AUXDEV_RDMA];
- 	struct bnxt_hw_rings hwr = {0};
--	int rx_rings, old_rx_rings, rc;
- 	int cp = bp->cp_nr_rings;
-+	int rx_rings, tx_cp, rc;
- 	int ulp_msix = 0;
- 	bool sh = false;
--	int tx_cp;
+-	int tcs = bp->num_tc;
++	int tcs = bp->num_tc ? bp->num_tc : 1;
  
--	if (!bnxt_need_reserve_rings(bp))
-+	if (!bnxt_need_reserve_rings(bp)) {
-+		bnxt_reset_dflt_rss_tbl(bp);
+-	return (tx_cp - bp->tx_nr_rings_xdp) * tcs +
+-	       bp->tx_nr_rings_xdp;
++	return (tx_cp - tx_xdp) * tcs + tx_xdp;
+ }
+ 
+ static int bnxt_trim_rings(struct bnxt *bp, int *rx, int *tx, int max,
+ 			   bool sh)
+ {
+-	int tx_cp = bnxt_num_tx_to_cp(bp, *tx);
++	int tx_cp = bnxt_num_tx_to_cp(bp, *tx, bp->tx_nr_rings_xdp, *rx);
+ 
+ 	if (tx_cp != *tx) {
+ 		int tx_saved = tx_cp, rc;
+@@ -11506,7 +11503,8 @@ static int bnxt_trim_rings(struct bnxt *bp, int *rx, int *tx, int max,
+ 		if (rc)
+ 			return rc;
+ 		if (tx_cp != tx_saved)
+-			*tx = bnxt_num_cp_to_tx(bp, tx_cp);
++			*tx = bnxt_num_cp_to_tx(bp, tx_cp, bp->tx_nr_rings_xdp,
++						*rx);
  		return 0;
-+	}
- 
- 	if (BNXT_NEW_RM(bp) && !bnxt_ulp_registered(edev) && irq_re_init) {
- 		ulp_msix = bnxt_get_avail_msix(bp, bp->ulp_num_msix_want);
-@@ -8282,7 +8274,6 @@ static int __bnxt_reserve_rings(struct bnxt *bp, bool irq_re_init)
- 	hwr.grp = bp->rx_nr_rings;
- 	hwr.rss_ctx = bnxt_get_total_rss_ctxs(bp, &hwr);
- 	hwr.stat = bnxt_get_func_stat_ctxs(bp);
--	old_rx_rings = bp->hw_resc.resv_rx_rings;
- 
- 	rc = bnxt_hwrm_reserve_rings(bp, &hwr);
+ 	}
+ 	return __bnxt_trim_rings(bp, rx, tx, max, sh);
+@@ -11731,7 +11729,8 @@ static int bnxt_init_int_mode(struct bnxt *bp)
  	if (rc)
-@@ -8341,9 +8332,7 @@ static int __bnxt_reserve_rings(struct bnxt *bp, bool irq_re_init)
- 	if (!bnxt_rings_ok(bp, &hwr))
- 		return -ENOMEM;
+ 		goto msix_setup_exit;
  
--	if (old_rx_rings != bp->hw_resc.resv_rx_rings &&
--	    !netif_is_rxfh_configured(bp->dev))
--		bnxt_set_dflt_rss_indir_tbl(bp, NULL);
-+	bnxt_reset_dflt_rss_tbl(bp);
+-	tx_cp = bnxt_num_tx_to_cp(bp, bp->tx_nr_rings);
++	tx_cp = bnxt_num_tx_to_cp(bp, bp->tx_nr_rings, bp->tx_nr_rings_xdp,
++				  bp->rx_nr_rings);
+ 	bp->cp_nr_rings = (min == 1) ?
+ 			  max_t(int, tx_cp, bp->rx_nr_rings) :
+ 			  tx_cp + bp->rx_nr_rings;
+@@ -15936,7 +15935,8 @@ static int bnxt_change_mtu(struct net_device *dev, int new_mtu)
  
- 	if (!bnxt_ulp_registered(edev) && BNXT_NEW_RM(bp)) {
- 		int resv_msix, resv_ctx, ulp_ctxs;
-@@ -11799,6 +11788,8 @@ int bnxt_reserve_rings(struct bnxt *bp, bool irq_re_init)
- 	int rc;
+ void bnxt_set_cp_rings(struct bnxt *bp, bool sh)
+ {
+-	int tx_cp = bnxt_num_tx_to_cp(bp, bp->tx_nr_rings);
++	int tx_cp = bnxt_num_tx_to_cp(bp, bp->tx_nr_rings, bp->tx_nr_rings_xdp,
++				      bp->rx_nr_rings);
  
- 	if (!bnxt_need_reserve_rings(bp)) {
-+		bnxt_reset_dflt_rss_tbl(bp);
-+
- 		/* FW may already hold the reservation from an earlier
- 		 * reservation that was not followed by growing the dynamic
- 		 * MSI-X vectors, e.g. because the allocation failed.
+ 	bp->cp_nr_rings = sh ? max_t(int, tx_cp, bp->rx_nr_rings) :
+ 			       tx_cp + bp->rx_nr_rings;
 diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.h b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-index 77314f53fc7f..dd747dec5c46 100644
+index dd747dec5c46..d686a516e592 100644
 --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.h
 +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-@@ -2489,6 +2489,7 @@ struct bnxt {
- #define BNXT_STATE_FW_ACTIVATE_RESET	14
- #define BNXT_STATE_HALF_OPEN		15	/* For offline ethtool tests */
- #define BNXT_STATE_DMA_STOPPED		16
-+#define BNXT_STATE_RSS_TBL_PENDING	17	/* bnxt_set_rxfh() in progress */
- 
- #define BNXT_NO_FW_ACCESS(bp)					\
- 	(test_bit(BNXT_STATE_FW_FATAL_COND, &(bp)->state) ||	\
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt_ethtool.c b/drivers/net/ethernet/broadcom/bnxt/bnxt_ethtool.c
-index ac9361e4448c..97f8ea7416e5 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt_ethtool.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt_ethtool.c
-@@ -2078,8 +2078,14 @@ static int bnxt_set_rxfh(struct net_device *dev,
- 	bnxt_modify_rss(bp, NULL, NULL, rxfh);
- 
- 	if (netif_running(bp->dev)) {
-+		/* The ethtool core marks the table as user configured only
-+		 * after we return, so don't let the reopen rebuild it.
-+		 */
-+		if (rxfh->indir)
-+			set_bit(BNXT_STATE_RSS_TBL_PENDING, &bp->state);
- 		bnxt_close_nic(bp, false, false);
- 		rc = bnxt_open_nic(bp, false, false);
-+		clear_bit(BNXT_STATE_RSS_TBL_PENDING, &bp->state);
- 	}
- 	return rc;
- }
+@@ -3031,7 +3031,7 @@ int bnxt_hwrm_set_coal(struct bnxt *);
+ size_t bnxt_copy_ctx_mem(struct bnxt *bp, struct bnxt_ctx_mem_type *ctxm,
+ 			 void *buf, size_t offset);
+ void bnxt_free_ctx_mem(struct bnxt *bp, bool force);
+-int bnxt_num_tx_to_cp(struct bnxt *bp, int tx);
++int bnxt_num_tx_to_cp(struct bnxt *bp, int tx, int tx_xdp, int rx);
+ unsigned int bnxt_get_max_func_stat_ctxs(struct bnxt *bp);
+ unsigned int bnxt_get_avail_stat_ctxs_for_en(struct bnxt *bp);
+ unsigned int bnxt_get_max_func_cp_rings(struct bnxt *bp);
 -- 
 2.51.0
 
