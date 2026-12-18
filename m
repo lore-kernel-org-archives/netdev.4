@@ -1,106 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797600138;
-	b=M6rZy9pNV5f9naw2k8/Gl+5O8+DvQUT9Vkbjn50sa5jWjNapAEgR4n1qai/Z1WuexGs7
-	 wKyLpDkUi6ZqEsU+1LYzD4icTOj+fhTLe+9DmL4JQsYl1flX7+55zBT4zFyGnl0Aa0+hZ
-	 Rq43e8zGdtn1LrRtPWD86PCMZzKShqtwwGc1Jd8BDUBcCuTeFt4QXeyZEm4JTGUaP0B0O
-	 wqECWP4eRavXVsFmS8aazo7maMs6n4JPbz8baylaLaVDctiv02pS+yIMlSP2e+FI9DlCU
-	 AxDVkkFHK8L4RDpGztrkkcgBQThJYDfC69aSbkClVB8vXGprYVCxnfGIKNWYnmLz7qA==
+	t=1797600310;
+	b=O303yfYYQArEhPsV8UmbXqgugkCKEg6+SaU5Xxoo8maLJwxBXIhWljjeaoiJ/Eh0JRmo
+	 3rJ42u9udciR+6ulGVatrNsPJJdu62LIWQX6CkpBZMbq6vCTEw9ma2fTGZU0yNETxPgFl
+	 rz0J5l7pmps10Qu7us/KKdDEHAaP/zyFj4qrqH3AmW5DmKGbnGOxVokksjQUSBvIKbC+5
+	 z64FVGSsoMwtx0fh0OBdEeNpJqbyjluEHCPWv8VOxXPp2r+7NVdDgPv8vTNQmGzaZWlNk
+	 6r5Bwf4qdrWTfqLs8qsJjj35MgVTTbOIFG5mtHsIt+5hlSm+JOnejzbMcnX9EHzCEcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600138;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=JFK+GhMpJ41ZjKwcjL1X22Wg838AXiRfl73fbTIZnzQ=;
-	b=4VY5vJXqYnjXj+gYHtWvi316YgwqZCJVY9WT9zsH7utODChPcDE01QffzCg3FakpdK2K
-	 /lk4NHuQrG7l4fr7ZLAfmLmvlcVNixzWH0vmNRVCppyUCad7qQnbP152qsVBeo36TeVe8
-	 lEFM8cm1v+LpcSotqRWfcla18IcnlsEBxhDAovLmCq0oHkdsmFstQIA6dchCn9+oxWH9O
-	 GhQQ/v4C++m7z5RVh+y6hiA+5amPqsN6YF0dgs7TupWDF1qDNVaR4Gs0Ov+muF32rNEXr
-	 G2nJN0DK26Lk8erfELhpCOmoqKR/5Rhmhwax7EzedicnpokRwhE4ex/L5GJAu9WHBNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797600310;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=zLKruGfSCkrILoZNxTzei2NMO9RrcTiEL19v7DGkWO4=;
+	b=HTXaLxem2sOPmXgQ7gtIPjosrGPReM7uLAME/BnqBz8Zd9DHQhfaXPLQpvg7ALSG/UJ8
+	 TnY7oRW4qsSx5zRvvNBXULM2kQJnD0PDGJQeAoENdUUQtTgGU8dpQ8p38aumfBEvolxv+
+	 7vO2pNewuR0hNJv6xA70moX30LDYTHEaRlBmokTBiioSjHxF2r1YPEFJekE6mdRQbgikX
+	 D3sMbVCKislgYVJGR+nevM9XxlnBPktTQZb6FcUK3pPSkMJL0mlBVhd/nSWxkEk0slaqf
+	 yG4wTxkTkRLPdsuuawzKkyhAxaxkm84hQQO3f4qHN6Xw/MAex2uJTOr4N0pWEpw6Hdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=R5r+nLxb;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AVUvFPUu;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TPPjKe6R;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E97606A32D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 13:22:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96E97606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5F5E606A332
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 13:25:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5F5E606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=R5r+nLxb
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c567956a12fso349556366b.2
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 05:22:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AVUvFPUu;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TPPjKe6R
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BICS6031633747
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 13:25:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	zLKruGfSCkrILoZNxTzei2NMO9RrcTiEL19v7DGkWO4=; b=AVUvFPUuGUA4ZFU7
+	M49xngMcD4A0XbqKnpPDfq+Fj2i6zuYOKHfBbUrdNQd308LJz7oL/zuWahYQG54V
+	nMjMs/K7bN0TF1wChCdvZDjMh/2CRPR3fGsgS7ygBGxkm5hTNT41on3QBuB5V1PA
+	6Okb6hIpX+sxi/STrnI2/WtntuH9aKc/svJtKWH9NtF87w/GS3YSVaKmJXsq5Whz
+	T5KBJsdJ8OthYKXSUef0smysblkZFNryi1Ji7H/rh4pPzqhAtDfO06Jp3KPsqkP1
+	z886luKz4poIr3XGMNg4Qiai03WO8ypZ+DrCZgzLJwzqaej0Y+qvClB2lov/beci
+	D9ZSpw==
+Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn4v3r734-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 13:25:08 +0000 (GMT)
+Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7cc2c798d76so39087137.0
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 05:25:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797600136; x=1798204936; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JFK+GhMpJ41ZjKwcjL1X22Wg838AXiRfl73fbTIZnzQ=;
-        b=R5r+nLxbSewXKB+lz/MEBkF8LJYMk/JnHgT4SDAjhCB3VZhya27DHhyG3VzpjVyw8w
-         cY+00H0ChyEKPcfvJmAqguut1M5/c65N+gQBYVzvikg7enJEwqM69s+d5KzV04EDP+BQ
-         pCacVqNAGzKkywQ4m86NTBH8fyJjLmsGuusbRUxk/tofrGz+2k1NYioNABV/YXRLOMee
-         /PJGfk9WtEzf1xjtDctz0FVklRQ9sMYMfwxVf7loGPu+hchrJWwZIc9G9r6N+UnXaYIQ
-         gPLC0RSsqo5SCVvms3Jx6FmUUKpQPSQn2mGLaus6J81Z+oSEICULHZGXyZ7P9RramRqp
-         RllQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797600136; x=1798204936;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797600308; x=1798205108; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=JFK+GhMpJ41ZjKwcjL1X22Wg838AXiRfl73fbTIZnzQ=;
-        b=XCBhuVnumr/RzqYqiSdG5Gtv/bOBaaKhNIdTesoy2BlKLyH59AkyAZ/Euhqw3YetaL
-         ph6L7BPt1V5llHohRmklZtkFlc631NX5y2TgtcqT8sXV8DvN0trihS4CxOPdccWCAkbm
-         OjCtnPuSv94Kgg4ZFOF4Fuoeey96WOytCcWRtE1pIfG/rLEKUCYfzGU+BK4/Ymfo1f6V
-         51uVNrKQG0V3j/LHXHzSPZAjei2XI5b1GuoClkbNn38SuAM85Q0iAGopTkvhW/3QSANZ
-         OG/H2hD6ZUGdWAhtdGd9hHO7TUesxX+4TOEOpvqJ0rTTh5HiKg5q0NA46wFxAWhqmLIf
-         J8pw==
-X-Gm-Message-State: AB4q+uHNdXtpwlEp/TNPy3eN1Krl5HO7A0lhUW1gUSTv/zsQNjGrLPUe
-	TnMKlLFoN7krLSRW+BihhVeCNpON1BliAhk+nq7XKk0OP7HR7DYD/Voil6UTZoEMXA==
-X-Gm-Gg: AZFdTZe42vYa7EDvvbVUPdip1ZBN4ZkWAqScNVuQZ1iQa2tqlBwJFY3TE9wlPNcTd58
-	xyEGCprDoL3hNrou6yNNXiQzif3Z9Bkb4YJGKrQo2BwCQypJTEx6JgJ14ahl4IDei9Qj0L4iEnp
-	6432THiraYOobvVkA6cWDzgOzoYbNC8K6UfccVm6w4HQX7tnXiDCaWD3TAoClZ8UiuD0fW0dszy
-	ZFtogTj4HkJVUU9x5zzXZmUl5bFApiwxAyVS10y3Io1yezKhPaYGl0PmBcB9aZbCT85EJfcESzQ
-	8IIRoa9S+sFUNSV4Rdw2uf7loTuEXTGxG1DhyFEuqRNaKF2gfvgCe0yVDU2fNeUGaGGG047XIKZ
-	ef6O1sb21OLMUdmpSg+Lb+iTmcnwjFvnpq+EGOEttKEkX3lLUpCNwgow0Pstnk0tnzl2z8fjPCm
-	zJ9Zk5hwH/ZNOeinKPaEVCu2yFu/tVRfG8uG/69j/DEmdbxhVSdWVca7bIrYxFTWt/C/L8oQy9f
-	14uTvirMd/cS5uiHhsz4KnoYjNLtp+Z2HRpK6hBHqBu5/L5v+2dvpVN5as5mqtmDwZC3pXCqZ0F
-	JJo9fQgfAqm4SgbDZ6EtmF7D1nmEGwa0Hs8g/gdQDLFJ4Z4K0UJNhz411B1f4YOPbLSTuTJpKie
-	jDo8Xo89gvTXYv1JZHUAIF//MAJiH4qxGn6XTBLC87zsepICimQq2yznxgt772mPQbb1e9BkVFI
-	zaVAhPIy3O1+b7AcMvslsB+MUSkG2DSeO9dqoxQJJ2vby/QkT/PWOiIxo5bTcUgdTxT3l5ulIG1
-	JhL4JuudqlH9TGOd3M8/pAkpLZfZ2Bz8Ee45phgEhWvEGLQnhGUUb5tPim783rXzHxqAVUoYIB3
-	uAQ3zCllbP/0jXRvSNecKWqUuOKWX/e7Ea+Il8MJPMMMUDZMHCLULLo9gUc28kw=
-X-Received: by 2002:a17:907:c60f:10b0:c56:beaf:13d7 with SMTP id a640c23a62f3a-c56beaf15b1mr122641666b.29.1797600135802;
-        Fri, 18 Dec 2026 05:22:15 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (pd9513d69.dip0.t-ipconnect.de. [217.81.61.105])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670eb121bsm261835666b.35.2026.12.18.05.22.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:22:15 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: edumazet@kernel.org
-Cc: netdev@vger.kernel.org,
-	davem@davemloft.net,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	willemb@google.com,
-	willemdebruijn.kernel@gmail.com,
-	kuniyu@google.com,
-	sdf.kernel@gmail.com
-Subject: Re: [PATCH net-next v8] ipmr: do not drop GSO packets that fit the MTU after segmentation
-Date: Fri, 18 Dec 2026 14:22:15 +0100
-Message-ID: <20261218132215.1733326-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAL4Wiiq+z9rcCXUWyscc1=EJPaDwvHBNbXRbFunSurVy2wiuew@mail.gmail.com>
-References: <705ffcbcce062ca2ec3bdcdd5f12d2ddcaeaf137.1797582746.git.julius@bairaktaris.de> <CAL4Wiiq+z9rcCXUWyscc1=EJPaDwvHBNbXRbFunSurVy2wiuew@mail.gmail.com>
+        bh=zLKruGfSCkrILoZNxTzei2NMO9RrcTiEL19v7DGkWO4=;
+        b=TPPjKe6Rg4tuX8G+B+lXtaOsdYcoTU1eVzT1yWR+AhOndNSPZOuv/VrVZq1g6dYsRj
+         u67p78vdSyxPVXt+gtEEg/m3Wt3D9OCmiZWbjWNl2XM6km38hjPRMq1xSpi2XURHZsAe
+         3PqDBiHNMw1Eko+kbjQo7LkAp+f3qXIMSSchsd7mYefNo4MEruen/nbh3nxaw/flthb5
+         ciGJQJ6BnBe+sl7VE2I784+eLOav1nV5ldBABizk5OoBgbZonSdLITxQl8FdwHP5LJNM
+         sFTApQi+bJRzm9AZS6AFktndSHv9KZgWZIia/gUiDp5uLg5aRpy/EX3AUPeqgto84bN7
+         loFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797600308; x=1798205108;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zLKruGfSCkrILoZNxTzei2NMO9RrcTiEL19v7DGkWO4=;
+        b=gJVW5xlvEw0qyKMsWg3NCB8LBWz3SSKDSUaCghqLSN4zLQ3WOQPdESf3J9LzcvpRH0
+         L4WOJRzjgu2MYkyOTtolbzb8GM3VnWEL9A7HjLiCbRfbomF51G3raBSPzoYtum9jZJWc
+         0ZwvkhQhlB2ypQm4OHl2fciNbTpojZz68hS88vZja22CBu6R3WEM3kssZHdiCoMGjG8t
+         39xH76VxxwH/fB6NknTva4knekPr56hoeCuSYFmPcv93++YTAZuTamoaDTSQEE6Bg8rU
+         TkC/RParj6XFyWXuFJdQPnlUcAXetC8qJ8AQTYS1dMkpounA8S9yB2LodkEeqCbI0naB
+         INpw==
+X-Forwarded-Encrypted: i=1; AL+hErGpNaxHwZSQ86R/dlyIyz+FuPpOKEEf7CEjnxuOIGPxPrX6chNFcYZMBRgcbX/w+E5UAp/jOnI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEhFw5zDsvqOAWztpDAvkF91Xkbm4u5g5m0zlLNPeNVEvgUUabw
+	jJwbQhX/ofz69oKvJKO6LyAN3BzY/7ngdqvI84oA+TPBvcm9N+r/R8nlVqfHDaIeZRpSUOStid4
+	Afdvc/I8PX7p7cA8IIcqUxxdmvSS9hj64y7baBssTpY3t3RLin7ksBccvs0I=
+X-Gm-Gg: AZFdTZc6ycFGJCxkDvogvDzR+bFtYMZ9qfKC1vCIqLnZjkYtyY3/ibTetdN2ybsztmS
+	iGdDI1vz4JmIuW55OgfkbiMilUBosD4MiIouPlTNp4DwBY7bwKrHpxDDXK0Jfh57pqVVVOHs0wP
+	D5kLhX86zS1GLaGZo11uOr0tZz4spwR6dRS9e1tdVyA+xl4DDwSHHgpyNPr6XfZAUH7Tn/cgN2P
+	TKR+gLx4bP8xMIHR76C2n51vl9/sYtTxPk8HvnqjOgLxxFZpyzNyw+9wX1b1xktZt/jQ8fvd+++
+	2Kn4rqMfCSWFDTDtVe2ESk/Jd+Ohg7jJT+2V2a1Z3nvZhwDuVER9iJcEEcliXlRa4Ug/07r2CNN
+	zgfxwSYPYNNRDfjbkNTQHLaaJQsuxlpVQYRSUCWKPh1rpQMPx3n5QovtVZPtjNmrgmAFPjAJYxj
+	P9RWY8Ug==
+X-Received: by 2002:a67:eb5a:0:b0:7db:1a6d:5b2a with SMTP id ada2fe7eead31-7dd6bd400e7mr2809707137.0.1797600307743;
+        Fri, 18 Dec 2026 05:25:07 -0800 (PST)
+X-Received: by 2002:a67:eb5a:0:b0:7db:1a6d:5b2a with SMTP id ada2fe7eead31-7dd6bd400e7mr2809683137.0.1797600307334;
+        Fri, 18 Dec 2026 05:25:07 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6cb55f0f2adsm1620486a12.32.2026.12.18.05.25.02
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 05:25:05 -0800 (PST)
+Message-ID: <cc9e601e-8574-49b5-bd00-385dc5a77402@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 14:25:01 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,32 +116,74 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 4/4] arm64: dts: qcom: ipq5210: Add NSS clock
+ controller node
+To: Luo Jie <jie.luo@oss.qualcomm.com>,
+        Bjorn Andersson
+ <andersson@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, Georgi Djakov <djakov@kernel.org>,
+        Philipp Zabel <p.zabel@pengutronix.de>,
+        Richard Cochran <richardcochran@gmail.com>,
+        Konrad Dybcio <konradybcio@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-pm@vger.kernel.org, netdev@vger.kernel.org,
+        quic_kkumarcs@quicinc.com, quic_linchen@quicinc.com,
+        quic_leiwei@quicinc.com
+References: <20261116-qcom_ipq5210_nsscc-v3-0-1eaf92698379@oss.qualcomm.com>
+ <20261116-qcom_ipq5210_nsscc-v3-4-1eaf92698379@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261116-qcom_ipq5210_nsscc-v3-4-1eaf92698379@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: 5XoEzJUk4lqv8e4kuhEmejHTcoTy9HAL
+X-Proofpoint-GUID: 5XoEzJUk4lqv8e4kuhEmejHTcoTy9HAL
+X-Authority-Analysis: v=2.4 cv=dZYVTnXe c=1 sm=1 tr=0 ts=6b253434 cx=c_pps
+ a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=ZWAtO4WHPcvey9G0lJUA:9 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
+ a=-aSRE8QhW-JAV6biHavz:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MyBTYWx0ZWRfX3F2BdbtzdTB8
+ rOVeT916mgWdqasBioGGn8ojeqbJKrizpB4FRtv2quOVj8VTv0Z7SUFhl390JTTaeBBmpYOJdOt
+ mEcSyIcQwQGEnAGGHJLIaJbZeE1CozCP/c7kjRSvct2Ds7Ovxi1TfMh0N5OhCw2g8btlVJCsWRp
+ mhi7m6vdT93Sa6PT+7ICw8dS+/vVymk/67o86/ua84s/DWiqVqVmPvg4ZlFj0a5oMN437hHtS6n
+ aNRiM3BICQpX7DMxUUTqaBFT3/Czel9I3q63HC3GCEnXDAKN/mLg6DyQoFydPPe+8hwvmhRNfzI
+ k4x7IUiZ0f7dyaDMkosIezv+xPLokaamNAvBJ0x/nS4Lunt9w6uBVI8m5dDDcHnqm174EzMMcN0
+ 9ZB5eGP3iE4ND0E62HWroeFkUCwz8oC4JkBXUwPbM6Gi71mqU3avNkDXd8V4qgsUFBZcbgy40eI
+ 92cw5cq+wM91SKZQHCQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MyBTYWx0ZWRfX/qkwF0YTgZb6
+ o4AjLlHtqWmIy73FymOybalCqfJ2JBAedHb8nHU/4tiDBF0P6QUa9nc9H8u5qdz9wuxpbW+xODD
+ RNkjFa3Y/6Aq/buJHebxFrlVQzMoHa8=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 malwarescore=0 spamscore=0 bulkscore=0 suspectscore=0
+ lowpriorityscore=0 impostorscore=0 clxscore=1015 phishscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180053
 
-On Fri, Dec 18, 2026, Eric Dumazet wrote:
-> Could you check the TTL of non-head segments on the wire in your
-> IPQ8074 / fraglist GRO setup? If confirmed, this should be fixed
-> in the fraglist segmentation path in a separate patch.
+On 11/16/26 11:19 AM, Luo Jie wrote:
+> NSS clock controller provides the clocks and resets to the networking
+> hardware blocks on the IPQ5210, such as PPE (Packet Process Engine) and
+> the integrated EPHY.
+> 
+> Note that the CMN PLL output clock names are reversed with respect to the
+> hardware block they actually feed: IPQ5210_PPE_CLK is wired to the NSS
+> hardware block, and IPQ5210_NSS_CLK is wired to the PPE hardware block.
+> Documentation is added in the DTS file to call this out and avoid
+> confusion.
 
-Confirmed. On the IPQ8074 router (OpenWrt, kernel 7.3, rx-gro-list on
-the LAN port), a UDP_SEGMENT stream of 4000 datagrams sent with TTL 8
-and routed between two LAN hosts arrived with 37 to 78 datagrams still
-at TTL 8 per run, IPv4 and IPv6, 3 runs each; none with rx-gro-list off.
-In QEMU with veth, 3900 of 4000 UDP datagrams kept TTL 8, unicast and
-through ipmr/ip6mr, and most TCP segments too, on net and net-next.
+But is that a SoC-level confusion, i.e. are the internal connections
+mislabeled, or is that just a mistake in the Linux driver?
 
-The fix copies TTL, TOS and DF, or hop limit and the flow word, from
-the head to the other segments in inet_gso_segment() and
-ipv6_gso_segment():
-https://lore.kernel.org/netdev/cover.1797599766.git.julius@bairaktaris.de/
-
-> A fraglist GRO case in tools/testing/selftests/net/forwarding/
-> would also be nice as a follow-up, and could cover the TTL check.
-
-Patch 2 of that series adds forwarding/router_fraglist_gro.sh: UDP and
-TCP, IPv4 and IPv6, unicast and through a multicast route, checking the
-TTL or hop limit of every segment. It fails all 6 cases on net and
-passes them with the fix.
-
-Julius
+Konrad
