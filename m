@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797589246;
-	b=g5uzjYlYtdI8+LV47simU5AHxuzYdimxW+A4vYuzdh5e2byamv12O9lDl/p7PoymEtNa
-	 uHWZYIWk9xhzvZY/NGK9BUW9iewUdQJGc1+rT2uVhTnARSV2yJX3jvJx4cTGMdkv9t7pk
-	 wA1SK1wY7TgoE9R+cf+E+BrsbqpeGNu5pdPKjrLOtG4P+14dta4CBXxIKJeCGfdW2ZEsT
-	 BN273l2q8NxKDALXnSooYMe1ZbwUQPUa+d5m1CSaq+yeMo2FBLYcjznBxtE29skIyH5y2
-	 CO5Dhyvi4Ig92LYVTCfGQMDaAuCPXYUT9WnO+tB3vM0Cv/FTwSpl91V/Yq7ngQ8UAww==
+	b=HG9r9ylQLJOoOfXNwVsHNgFek7s2hgf7k6v57kRD/0Y9ETSp9weJvk+rny2FmLJ05I3r
+	 qWZiDdqfjtqRro7DQ6hRS29WQdayvUm6olgovR+fAe1iOFdSggIf0Ky3UKdqqQeeseBVs
+	 52grDe1BHlDyEe3iYVYsFAyGgxCOxKsaC4v2OoVqUdkjjHmhJeLnrwnBamohI8ahhDPgZ
+	 bcxN52DmeYH4gHeiPdGbGWsccYi5GZ1Uxn7u4TnRi44jv7hklPTW/iegZKSEdyiB4MQsm
+	 reELOj5688rbKIrjvoAv/xTTvdeFuBss0K3pSPI0LGxnXcUWM9NM4Hp0zIxN8dgOXOw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797589246;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XVfaiHfN1z0sLsRST89F+gSzK1DVg/e0PZJQCFq2CAk=;
-	b=M1SLILCaHybggehe1w280hzl1yjrpXPqhkeFTakiieJsmsgq8VYql8e/UXhgSxHyYedA
-	 inYAPChlVZhon95Yy28+NK66odYWfvofTfiDrK50GUOQ2UZ1d/njFyrtZvV+fDK6GjhHM
-	 sQGjFUmWe226FwE0/Ge3Dcg6bPGscJY+rhAkPU5BorZr3CpbvgC5xAdCPnzmGH0b1yoCh
-	 1tUx3g3XDPrzZXNDizXHc0LdARBQZKWd65yfAsdqTrxqHu/t0EM2brYw5UaG19FfpF9wC
-	 tNH5cQ/byYjFW9d/LjIdGv2XdcC2STWISV1nJfNQ03KJzgwx0kYvMQpbfcNOHi0cc9g==
+	bh=e+u7aG9DjHUT5Ui0nlSVYaRxj4abs/7xdcOdBOFOGKw=;
+	b=BBxoWD2Wi2GzkqqDuhUaMk0taLULcahltBKu7XAPZrGYDBx/qkQrvcG8mVkrxlXM61Fh
+	 VuU9Vt2k6KgGPfRMIgS8uAAVMZvyUaKMpR99eK82PlLKx2Y1jukwSYJ3NMhNzgWnGlBWF
+	 tSyjBAt5nmeX93TZl2QpKgKSLykCihy6ldtJjzSgH5dgTOkDT7vMHMIIph9YABaMzBLnl
+	 n5Kc5no6ZmCrrNhRaC4R0mHxZuo2QSY6LTZfTuuAlV63SyUoAK7v/JudBkhOxSm/PaxwU
+	 +RrDSZyoeX4vSn9ll2zUAGZtKaihFdx56j/f2rcZXjZA2AWiXmJ179nHvg9QdMu5q3g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ebLCaqQW;
-	arc=fail smtp.remote-ip=185.203.200.13
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=aWxdvkJj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFDD6606A339;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 489EC606A32E;
 	Fri, 18 Dec 2026 10:20:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFDD6606A339
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 489EC606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ebLCaqQW
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=aWxdvkJj
 Received: from pengutronix.de (p20030102af17cb00ce3a85e7338f6e9b.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:ce3a:85e7:338f:6e9b])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 55AA0205C52;
-	Fri, 18 Dec 2026 11:20:41 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id B8963205AD5;
+	Fri, 18 Dec 2026 11:20:39 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797589241;
+	s=20260414; t=1797589239;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=XVfaiHfN1z0sLsRST89F+gSzK1DVg/e0PZJQCFq2CAk=;
-	b=ebLCaqQWRPpy9B4iEUMbewJ1pJg7SU1grg+w8PxteA+chJ9dFe6zwroH7LTcvBOs6MSBjN
-	+7NlPY3Zkoy51vIfV++pnwMsMbSd/RFauTefRPKmM1EsesD1a5fxSstiaPOitBtEmm0skN
-	luyDruBOUOWdRIewxIB3QJTsaLM7BmyTafQXP3hdCngIkgXzXEGNND69NV20/+1CpypZMQ
-	BF1/yot7i8Exni8mM88tdliPjG/hJ2FZtshktjH53Z4F78tT2KOJGOV3d7xYezOwuPI5po
-	WcH1ldgq+JDEpuVkIHGw9aP3Z6h3FSKPiIceRczv3n6LiveqzX6XudLVLBtqxg==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797589241; a=rsa-sha256;
+	bh=e+u7aG9DjHUT5Ui0nlSVYaRxj4abs/7xdcOdBOFOGKw=;
+	b=aWxdvkJjyLeXKAt0qwuVHRqcBg0hlwuEVisntiMQpGZCm8FTNrMAczMeR7hblwUfMTO9DJ
+	iWN6nB4TM6nipKtJMwPZJl5qRH91ejLZp7Mp89FsYuLzz32/+9F1vpAKNyXMpdVU6eVj/v
+	wUCu8ff4ZMXR/Pt8OtC9+6RBNI2nXLiLz7vZjNmU+ztabJ2utqG3Godadf+Ms/du6prrnC
+	0ttqnis3MVgn3ZVa6vcpZTWIlE9fgchNOYCTmEC012FXXEhlpB0IQDOujHec5WGBp/oJtA
+	67sXPNAWULik7fO5K9XKa2unNIyoHeUliXS+G3FGapriImd6N6zVsFdFIx8baA==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797589239; a=rsa-sha256;
 	cv=none;
-	b=V3bx9dbqGSZ4xyfhbeVOrLvv8pZx3O1oqhxSBQufQIkNy600qDiVP9GApIDx3Mco6dSz1S
-	bVmRLTE2ilaRkPDyW9AH/WG/QR8zUwbmqJTnYVo/o9lGLp9/gzm8jugHJ/cgIb/gX55HCP
-	s4waC80c5e3+sRtzxJO0CIHfBuquyQPJYX/fqO2vsCSDJRhI2jEpdKDg0UYgl/YGsBCggN
-	F1BfhbVqrFab5LbSmxxY9+snEkxkMonLVEFaDqG2aaQJOmL6vmDj0S3xF4Lxucn42/57/v
-	RJPzejQJDoPYq4YXnImudu773X7RJBtvgIfx/qdtZ2XDvQwEc2pkdkgDoiNMEA==
+	b=fwKWAFCTkEiGOkoIjdS6rJKuYPZjIXQuZCs/grEYhn8uk7VXitehBJjepIMiXkcXBpgz3+
+	iPVcgfoQvc4y58/HhVF0FqLGoGu01zftZMFhaYbCWdKk3dbsdiNaZhOTI2T6FFd7PAa86r
+	nblHmqpDwmphjjuO+JQ08nr9lqPeyJg0zdz8UQrqfm0AxcELeRkd32JhALOPuP65H/vFCD
+	bGFSeJwDeXxx7wxHcSgd2KDjikrzX4boEuUaZMWIUy9sSKg4pq882HOuk/+I6rczRsLB5y
+	Xl4ggvo0y9VfXbAWIrvkC6rp2HXmRsig3LgqWSamMxkUJg6I3hJ2g3H0G7PFRg==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797589241;
+	s=20260414; t=1797589239;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=XVfaiHfN1z0sLsRST89F+gSzK1DVg/e0PZJQCFq2CAk=;
-	b=Pau6znwJyM3rWkM8DsBmOoeofz+hrP6pHsHNJr81SzvRxj9SG39wk4XVmuPTwDZ0/WREpU
-	g89IWb/r7PzX426giAuKinOjVX4FVBWyoJyo6b+jz5RgV7jk4nnmgIdcxNYIFduB0Xhdfm
-	di1hlirIBJh9S7NlndcZc4aqJU+bNIdLBg8L52HYgXS/o8KpgY8xhO86zCugyOMx8JutF+
-	ZvDNLZMMx5H2yqwjw41/chPaxXH30ra72qkV/+1W6vLtlzruzLeDJ55FJpOJ6dkaXRfruM
-	ukBp/a9CJJFTDHviZXEWPKvYT2dRIW+3gC/Z5WoWTsdtxDJv+8phL3nE/ls55Q==
+	bh=e+u7aG9DjHUT5Ui0nlSVYaRxj4abs/7xdcOdBOFOGKw=;
+	b=VBrL9u5K5Xm8o9CPDGwwi1jyBvnoMTkspDurrlr0HjQtnoDo0S0uhMasvmLi0lKDuE8kpR
+	TT4wX+7V/lJwdcsSjNMZ/UkJGQW0c9mGmqTBuijuZ9AJY1m7DI2LVzh8VaZ3E3ADebTYZG
+	Jdto4cEFymczllYM/WAsLZlS5TSxyZ0gptieBhv8lIyRGXyJLrEdhaz3gGZkPa9LbC0rXu
+	zbYJPu0xX//+AFyIZ6yQXETmjNLZddJgC7P4HdHMz1ceLaHP1TYjwq9LVPqcGdZW60bFvu
+	MjxADHwIXQKeh6Arj20nmce99AceGJ1BUIH6iUzbqIHiy1IEkwb1JqriS5WIKw==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -79,13 +79,12 @@ Cc: davem@davemloft.net,
 	mailhol@kernel.org,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
-	Fan Wu <fanwu01@zju.edu.cn>,
+	Wentao Liang <vulab@iscas.ac.cn>,
 	stable@vger.kernel.org,
-	Song Li <songl@zju.edu.cn>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 12/16] can: ems_usb: use usb_kill_urb() to stop the intr URB
-Date: Fri, 18 Dec 2026 11:02:24 +0100
-Message-ID: <20261218102036.781628-13-mkl@pengutronix.de>
+Subject: [PATCH net-next 05/16] can: flexcan: flexcan_setup_stop_mode_gpr: fix OF node reference leak
+Date: Fri, 18 Dec 2026 11:02:17 +0100
+Message-ID: <20261218102036.781628-6-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218102036.781628-1-mkl@pengutronix.de>
 References: <20261218102036.781628-1-mkl@pengutronix.de>
@@ -100,53 +99,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Fan Wu <fanwu01@zju.edu.cn>
+From: Wentao Liang <vulab@iscas.ac.cn>
 
-The intr URB submitted in ems_usb_start() is not anchored, and its
-completion handler ems_usb_read_interrupt_callback() resubmits it, so
-it stays in flight as long as the interface is up. But unlink_all_urbs()
-stops this URB with usb_unlink_urb(), which only initiates an
-asynchronous unlink and returns without waiting for the handler.
+of_find_node_by_phandle() takes a reference on the GPR node and the error
+path releases it through out_put_nodeq. The success path returns before
+reaching that label, so the reference is leaked every time the stop mode is
+set up successfully, and the node can never be freed.
 
-The handler can therefore still be running while ems_usb_disconnect()
-frees its data: it reads the transfer buffer dev->intr_in_buffer, which
-is kfree()d there, and dereferences the private context, which is
-released via free_candev() together with the network device.
+Release the node reference before returning.
 
-Fix this by stopping the intr URB with usb_kill_urb(), which waits
-until the handler has returned, so the frees in ems_usb_disconnect()
-happen strictly after the last callback.
-
-The handler treats the -ENOENT completion of a killed URB as terminal and
-does not take RTNL or any sleeping lock, so the resubmit loop is cut and
-no RTNL deadlock occurs.
-
-This issue was found by an in-house static analysis tool.
-
-Fixes: 702171adeed3 ("ems_usb: Added support for EMS CPC-USB/ARM7 CAN/USB interface")
+Fixes: e9f2a856e102 ("can: flexcan: fix an use-after-free in flexcan_setup_stop_mode()")
 Cc: stable@vger.kernel.org
-Co-developed-by: Song Li <songl@zju.edu.cn>
-Signed-off-by: Song Li <songl@zju.edu.cn>
-Signed-off-by: Fan Wu <fanwu01@zju.edu.cn>
-Link: https://patch.msgid.link/20260923030522.409344-1-fanwu01@zju.edu.cn
+Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
+Link: https://patch.msgid.link/20260917095302.2145506-1-vulab@iscas.ac.cn
+[mkl: update Fixes: tag]
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- drivers/net/can/usb/ems_usb.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/can/flexcan/flexcan-core.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/can/usb/ems_usb.c b/drivers/net/can/usb/ems_usb.c
-index 24cf8f651f8f..2d31f0b86859 100644
---- a/drivers/net/can/usb/ems_usb.c
-+++ b/drivers/net/can/usb/ems_usb.c
-@@ -748,7 +748,7 @@ static void unlink_all_urbs(struct ems_usb *dev)
- {
- 	int i;
+diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/flexcan/flexcan-core.c
+index e9b822678213..1411343d941d 100644
+--- a/drivers/net/can/flexcan/flexcan-core.c
++++ b/drivers/net/can/flexcan/flexcan-core.c
+@@ -1986,6 +1986,7 @@ static int flexcan_setup_stop_mode_gpr(struct platform_device *pdev)
+ 		"gpr %s req_gpr=0x02%x req_bit=%u\n",
+ 		gpr_np->full_name, priv->stm.req_gpr, priv->stm.req_bit);
  
--	usb_unlink_urb(dev->intr_urb);
-+	usb_kill_urb(dev->intr_urb);
++	of_node_put(gpr_np);
+ 	return 0;
  
- 	usb_kill_anchored_urbs(&dev->rx_submitted);
- 
+ out_put_node:
 -- 
 2.53.0
 
