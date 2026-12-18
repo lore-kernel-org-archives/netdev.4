@@ -1,79 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613044;
-	b=bO16k/gk5n3Os+ipAhe/2yyr+Qhn8vuwmHRIdZT6mLU8vSfs9XMkgJjYNDV9Rzi7t/9X
-	 JInv7D25t8aeLpQGr4ZJ/487mz2HA0UFbUhi5986HW1x0V25yhYqlinxyQkOucBTjrVPa
-	 t/QZtOIxAeJkcxrBWLB1B3SrCI2SAXZ7nYOo8Jj674wfl4ICVUMF9tKNVvD4fmfp14IiN
-	 DXjYZRbrXkU6kVugIBYM7NpwK3n6K3Cnj+fGRJv2X22S0TKXq96PF8WI4lSCjOzOdJ0aG
-	 Z317PGJKsbSjhs/gRRrfPG/F8usbMbgeNwam4SsGnETVmHLrmH7kaGTBzkCDMPF9Tzw==
+	t=1797613184;
+	b=Y1n5VECzkSNraa0otSaP6g6ruEGe2ttgD7oAbk4SgWV+AGEWH18hUtDpZWW0xFIwPMRO
+	 9DNk7a55967fIVKnjlf0yzrriNENAf+fhROwdkmizQ+V8YLU7zeSlDPAzsgwoCODUF2as
+	 zG45onZiUskglZRKZHhVvSYPkDED6l7o+O7ZNPkLEHBygV5MevZVPpfO36FTD5Dd6L6+7
+	 38rSbmrgv7C0n7dhzKvmFbu45aLzxJxV8fkOg3PVmE1xmKxDX2fkgOJUDS/q8YsFUQywK
+	 Lq+rlHdeuAIiWYfENR7M6Idw0tojNxCoQmTrDmWKK6sHZ8MpwzUeAFHs6FbNbIneKLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613044;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=c1CftNlNuOXfgaehLk+zRrQrMoU63s2XmdS17ZPgMho=;
-	b=D+2uDX/qUqzw12WpDnCY1NKDSd4PNicDDqbmMKTfRpFaq3yldQRWtOPRdnikMoOgCzHJ
-	 myigU8LyNQMhuloULODO0FCHc3XMHHCXiS+YTRI55VGNlL5G7eheHRVDMTpm4ZflSHxS5
-	 8gKKsns8cLkkfByD7sKSMtmencc2A4gIIP1MKGLrjtkd6u3+uLu9doS97wIxn7GGKVmMf
-	 fvEsig28DNYiMb6CVmddFcyZGMMoMEgyXJhN+A/hPtcGUDIw031Xr2W57qywyeX0pU6Y4
-	 CVadNLmg6kPnzD4/yoXEZqUr060m6Z0Tgg/fiae5alUNM6FQVSXTVV0zMAELtUePONw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613184;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=tzKN3ysSksSdNpk6bED7odu2lFqoS2AfBntjr41b4qU=;
+	b=wgIjPe1svU6fp1SFBF9ifCsdakzvFOfj08L8/dmyhSnMOb6aKRQK9l0/k5+YSTubnnrG
+	 c/AwhXt/4K+lI4Gvj49MyV2bfueG7jLIro0IUSJUr9j/pRyZXMWuBA5PNtoy8hgMmXQ4W
+	 zGKiWDsQ97xKzjZtzfVNsrm7jwKEDZPRPvbDx53arJMt+MgSMwpOkhe5tt+U+0stwrjGq
+	 n8eCGRV/XHNqKeL+OwtGN1pWbUZ6xmGPD63WHvyDmQewoliBKo9BRjtDUTR38LLWsx7sE
+	 a/Pgq+F35R8uB4x/SvnLlB4Ki49A2RlSNTbIdRqwUyjObN2ZbmIsieEXzg3gEd4Dfdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=G+phM14P;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KBsgxoJw;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1047606A32E;
-	Fri, 18 Dec 2026 16:57:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1047606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49B71606A32D;
+	Fri, 18 Dec 2026 16:59:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49B71606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=G+phM14P
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=c1CftNlNuOXfgaehLk+zRrQrMoU63s2XmdS17ZPgMho=; b=G+phM14PXW3hs4vgQ24evn5ggy
-	9J68DpxWRINV06tnaqliuF/Fbf9EnXaU6aqas9yFCSvhX1DGCah6FZqKRfkBkpsUNyDSiDvTUO4Hn
-	6eYqmRToWfEBx9sLttC0qLWQ5UR2OSxujBqnH/JxVHBa/AQASQGMva5ZrXkpd7aksx7k=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xebGa-005vuu-2K; Fri, 18 Dec 2026 17:57:12 +0100
-Date: Fri, 18 Dec 2026 17:57:12 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Rustam Adilov <adilov@disroot.org>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Luiz Angelo Daros de Luca <luizluca@gmail.com>,
-	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>,
-	Vladimir Oltean <olteanv@gmail.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KBsgxoJw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797613184; x=1829149184;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=tzKN3ysSksSdNpk6bED7odu2lFqoS2AfBntjr41b4qU=;
+  b=KBsgxoJwzUfBtd5vWfG+Bpi5/6lnXqz7GSq5UkdEBW5J5aj55R+qZYAJ
+   0HH90AAIv2G2zWO6jV3w/tN408hNhzIB6lREJttk0GK3/jW6bx6xmnxCV
+   QAVX4imX4QGoaO73gXNyQn8B0fIubvr2ixTYYGUWNU7FVC+t2yfTN/W3J
+   IT1leIikXOYxAYqrNV37DZMblUtR1HJ+9Wd1rNKqpBlKBWqCPYfrvYaiG
+   km4MPs9LtXMZacvoF4eamk3tSBEROQaOdNPd1tQ5hoM9xGaHH0s996ung
+   eHkErAB0czM7ZoXc6RVtBnx4Q6oUAlj2rRM+FzakmbWcvwiuIwDPdSgQe
+   w==;
+X-CSE-ConnectionGUID: 3WnoyYYSTkO2lIgxjaM2ZA==
+X-CSE-MsgGUID: 4M7Z7fxtQl2BqOKleMgGIQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6784784"
+X-IronPort-AV: E=Sophos;i="6.29,113,1794902400"; 
+   d="scan'208";a="6784784"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 08:59:43 -0800
+X-CSE-ConnectionGUID: 8N+Vr3plTC+8xc+nhnUUIw==
+X-CSE-MsgGUID: HcBbNdUVT9K9ZK2UrqvMYQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,113,1794902400"; 
+   d="scan'208";a="17950561"
+Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 08:59:41 -0800
+Date: Fri, 18 Dec 2026 18:59:37 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Taiga Ogawa <zectaiga@gmail.com>
-Subject: Re: [RFC PATCH v2 net-next 1/6] net: dsa: tag_rtl8_4: add support
- for RTL9607C tag variant
-Message-ID: <6846f55f-ead8-46e4-99cf-d929558dbcee@lunn.ch>
-References: <20261213174812.54542-1-adilov@disroot.org>
- <20261213174812.54542-2-adilov@disroot.org>
- <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
- <18f875f55868396d0849392ec30c5b47@disroot.org>
- <775b5c14-f21b-4cd2-ab52-17bad95bb8b7@lunn.ch>
- <b1a1a009f688121ac4580c3a174bf3fd@disroot.org>
- <dda39caf-e26e-429b-b682-95c7c4bb5f5d@lunn.ch>
- <aa325943985e5969fb1654086e7b87e1@disroot.org>
+	Gustavo Luiz Duarte <gustavold@gmail.com>, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH net-next] netconsole: enable context analysis
+Message-ID: <ayVmec_h6on43eQo@ashevche-desk.local>
+References: <80a1d42412778066627ab80928e6d89fe3f51321.1797538398.git.chris@chrisdown.name>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,34 +84,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aa325943985e5969fb1654086e7b87e1@disroot.org>
+In-Reply-To: <80a1d42412778066627ab80928e6d89fe3f51321.1797538398.git.chris@chrisdown.name>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-> I do know the basic gist is that i make a config and then run make to
-> compile it. But obviously the config is a challenging part. I was looking
-> through docs [1] [2] for more in depth but they are for compiling kernel
-> for my host machine... There is make defconfig but not for realtek machine.
-> And i can't seem to enable a specific config option like MACH_REALTEK_RTL
-> because any attempt at make menuconfig overrides with my host's x86_64
-> config file.
+On Thu, Dec 17, 2026 at 08:14:32PM +0000, Chris Down wrote:
+> Andy asked in review whether __must_hold() would let the compiler catch
+> locking mistakes in netconsole [0]. It only does that in files built
+> with Clang's context analysis, so let's enable it for netconsole.
+> 
+> With Clang 23 netconsole.o builds without warnings at W=1, with and
+> without CONFIG_NETCONSOLE_DYNAMIC.
 
-To cross compile the kernel, you need to set two variables. This is a
-MIPS machine?
+Nice!
 
-export ARCH=mips
-export CROSS_COMPILE=mips-linux-gnu-
+...
 
-and you need to install the mips compiler:
+> +static struct list_head target_cleanup_list
+> +	__guarded_by(&target_cleanup_list_lock) =
 
-sudo apt install gcc-mips-linux-gnu
+It's fine to have slightly longer line in this case. It will also be consistent
+with the other lock you updated in this patch with __guarded_by().
 
-for a Debian system.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-If you can find the openwrt configuration file, you can call it
-.config in the kernel sources and them do
 
-make oldconfig
-make -j <CPU cores>
-
-and it will cross build the kernel using that configuration.
-
-    Andrew
