@@ -1,63 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797575123;
-	b=Sf5/kSr0Zoqu0JW4/Cq029Xu4Q5UNsvfppw/BjZ7LizixG0X3N2j9ntOU6e0KTxRHpil
-	 8aOVAmjacZB+/aOjZlpuyOliQr5ChCUs49HhwaK5LhOJ8ALQuHTOGIJYqvxQRAxsqc17J
-	 /ES9sVHGZxm7GMeFEPLUBxTDbgACrhH/jz7XodSffgz++8qtfQEi2BPwGWqVx9Jc4DDtW
-	 jeM7wsy84PDoVVFOSBID/3Q+N3AYPpygtpPYxuTAySyzIb0H2766r+tj0dQ4bfSL4h5d6
-	 JasSFIzNNU2TKsyk8GFEb8q5rJruwQ5Pq3lR10hJZx7WxAYxbCsTMQmTqk6eDIkbJjQ==
+	t=1797575246;
+	b=tf5uIeOztEMUyryE6gq/hARVM/ievy0wQx+fhWIoJx2zG7pXP2C9VbGfUNkPC2Jgf825
+	 p0LcvesBWmI2QLdz454F+iL4w2GeSFk99D9JH52VomOwhNPZciGOf6I4v/8vym1c0DhM1
+	 VufLlvXYsXOoMghb6b3/Pre9ZWz9ISH7S90wiD7WVkDGcXzRU2xQDV6+G8Nq3OSBMln84
+	 OUVIyx81tKZfO45e4+fwixHicESYbHAz4zQ8id0hIoFHGkEUYt+EFJxEl/oEKBwNt74Ia
+	 mlipQfDEly13QkwM8phOysGRb4V1uRF2xYBJQrTotXrpAZZ2MeFytZ4BMlajEMTO+zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797575123;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=J2i5Vu8heNB8btqPbxFwT3YTSS7nHt10O0+2qDLu3pk=;
-	b=OtbzPj9glW84JJUgvO4NdtiRCsz6656s9ZfauUX1d7lmwnCA2Fr39+mhDGSOMCmKZYa2
-	 Nb4xw+OFdhkvUUJW54ADIDbqJ6EsJqlIzSE5Or2cHBMnCtZvdPoG4nUJA8wxY7NQ7o7rF
-	 jbaUqEVQyFv3q2ng6fhJHjo5xoIjk+pAjMm2VzmB1u/1+yrFR+PJcfZMKo37CfDoAI0iA
-	 u9tJXK5l7EBMFXep0GmEjmqtsBkF/c5Jka2W/u134/vX1DMy8Wj2T5KRIlaFT49ErtZAP
-	 jZ9Ol99Zn45ne0vO7PoBGgZ/0pVHosri5RgHbSFaQskQ3+8mpHVyBTzXSW2XoMSACow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797575246;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:In-Reply-To:
+	 References:Message-ID:Date:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=zNDxhIJqq9h/226SSOaC2hQv6V825H53M9MhcuDcr/o=;
+	b=4BbX2fMYtBHpx0DELgugl9PePAFWzI2EIDU12mOiMju8Cfw0FXHJaIVP/+xmObaKWscj
+	 +T32oFhaZ2gxkjlho6x5WJGAgUyDAVPdLt/5VvpdWpKdwXHyccpJG7eKM2WOF8i77uPkA
+	 hY4KOxgZNJt6zAPZLdiZjMvzRBwnRgM1hTHgkfDwU59gWp7vfM+ALYE3o6mXbset4ZC8p
+	 7uTMOz9P0NJEw/4vamWFxp1Zf0cTbb8Kqhc2LCX0UjaXuImuQEoKIct4R6KvAI1WYPJrW
+	 rENp8SKHj3p42OAXp9vcPyNgX8gCUx7BYkhK0hJ0251/NFxsmU2anEHiLLvFspVIWtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VimMh3NE;
-	arc=none smtp.remote-ip=95.215.58.136
-Received: from mta1.migadu.com (out-136.mta1.migadu.com [95.215.58.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30A21606A31D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 06:25:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30A21606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VimMh3NE
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=U9eKAUjK7x76dra5drYsK+ex0hmPKuADNCdumvLx9Zc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797575120; v=1; x=1798179920;
- b=VimMh3NEeEYALzWiVyiHgFli9MeTczSBm2b7hjasFn5EA3LPQkwRcwmk9MWmfiLWyDL8IC0I
- YsfznVYdAhwWj84d/b3OhO/XEf/hSEWGpIg6rDqEQJWS3e5ieXOooXDAs+3u0sDvELcXILKaBzN
- a/4EdKhqzP/PsVgxhDTjyH5I=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 889119b0b520d357;
-	Fri, 18 Dec 2026 06:25:18 +0000
-X-Mizu-Trace-ID: 889119b0b520d357
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 18 Dec 2026 14:25:05 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Eric Dumazet <edumazet@kernel.org>
-Cc: "David S . Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
-	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org
-Subject: Re: [PATCH net 0/2] ipv4: do not let RTM_GETROUTE replies carry a
- stale skb->dev
-Message-ID: <ayTRwbkeP8Y32Rwt@fedora>
-References: <20261216182437.466120-1-edumazet@kernel.org>
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 25059606A31D;
+	Fri, 18 Dec 2026 06:27:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25059606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	In-Reply-To:References:Message-ID:Date; bh=zNDxhIJqq9h/226SSOaC2
+	hQv6V825H53M9MhcuDcr/o=; b=u+kATp19Prpe7hnRXGc+/PwCZ8nh/tdUSKrpT
+	wF2wFS/E6wnxlvf7ArqVnshwbGU3VHGNtCksVWb5lqNTNboUALZSatZ9s0VH+W9g
+	CB2NoSbIDg3DrtWEI0qCBC3FIv4G8i5mx4soDhodJQfr6ynGyBlhhs0NYX1FVDXW
+	+jxPSI=
+Received: from [127.0.0.1] (unknown [113.200.174.23])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkDWfaA50iRrd5EIAA--.16605S2;
+	Fri, 18 Dec 2026 14:27:07 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: netdev-bot+sinfo@kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+    "David S. Miller" <davem@davemloft.net>,
+    Eric Dumazet <edumazet@kernel.org>,
+    Jakub Kicinski <kuba@kernel.org>,
+    Paolo Abeni <pabeni@redhat.com>,
+    XinCheng Wang <26031212453@stu.xidian.edu.cn>,
+    netdev@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    stable@vger.kernel.org,
+    Bin Yu <byu@xidian.edu.cn>
+Subject: Re: [PATCH net] net: fddi: skfp: unmap RX buffers only once on
+ queue teardown
+In-Reply-To: <179756128028.3303.13128497819415981468@kernel.org>
+References: <179756096374.20816.10042392164559759538@stu.xidian.edu.cn>
+ <179756128028.3303.13128497819415981468@kernel.org>
+Message-ID: <179757516591.20816.7120107469616740880@stu.xidian.edu.cn>
+Date: Fri, 18 Dec 2026 14:26:05 +0800
+X-CM-TRANSID:BrQMCkDWfaA50iRrd5EIAA--.16605S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYK7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
+	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
+	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8I
+	cVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87
+	Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28I
+	cVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx
+	0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACjI8F
+	5VA0II8E6IAqYI8I648v4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1l42xK82IYc2Ij64vIr4
+	1l4c8EcI0Ec7CjxVAaw2AFwI0_Jw0_GFyl4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAq
+	x4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r
+	43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF
+	7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxV
+	WUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfU
+	etCzUUUUU
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQULCWsj9gF0SQAAsE
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,41 +81,20 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216182437.466120-1-edumazet@kernel.org>
 
-On Wed, Dec 16, 2026 at 07:24:34PM +0100, Eric Dumazet wrote:
-> RTM_GETROUTE requests with RTA_IIF store the input device in skb->dev,
-> without holding a reference on it. Two paths then hand an skb still
-> carrying this pointer to rtnl_unicast() after the RCU section has
-> ended. netlink_unicast() runs the socket filter of the receiver, which
-> can dereference skb->dev (SKF_AD_IFINDEX, SKF_AD_HATYPE,
-> __sk_buff->ifindex) after the device has been freed.
-> 
-> Patch 1 fixes the reply sent by inet_rtm_getroute(), as reported by
-> Manas.
-> 
-> Patch 2 fixes the copy of the request that ipmr_get_route() queues on
-> an unresolved MFC entry, for up to ten seconds. This one was found by
-> an AI coding assistant during code review while looking at the first
-> report, and was not triggered.
-> 
-> The two patches are independent.
-> 
-> Eric Dumazet (2):
->   ipv4: do not leak RCU protected skb->dev in inet_rtm_getroute()
->   ipmr: do not keep skb->dev in queued netlink route queries
-> 
->  net/ipv4/ipmr.c  | 8 +++++++-
->  net/ipv4/route.c | 6 ++++++
->  2 files changed, 13 insertions(+), 1 deletion(-)
-> 
-> 
-> base-commit: f998ab28f0c6bbb102422bdec090ed008ddc5103
-> -- 
-> 2.53.0
-> 
+> - How the issue was discovered
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Fuzzing produced a kmemleak report in mac_drv_fill_rxd(). Automated
+code review during the investigation flagged the extra unmap. I
+haven't established a causal link between the two.
+
+> - Whether the issue was actually triggered, or is only theoretical
+
+I reproduced the extra call only in a user-space test with a mocked
+DMA API, not on a running kernel. For a single skb, the mock recorded
+two calls to dma_unmap_single() before the fix (0x1000, then 0) and
+one after the fix (0x1000).
+
+Thanks,
+Shuo
+
