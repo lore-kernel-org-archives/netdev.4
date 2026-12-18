@@ -1,54 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.240
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797592511;
-	b=WZoo/YMOvDTYs1uGRDO0aUcWgBpOJlhS++g7mZDsoOFulMOridZtrrfE1nBKZN0jfoFn
-	 G3mN6ZavPOn4IDouqiGINHOZglVCoiYUnwQwNZv8ggmkaZNfQyZ4ocsC37lBpvPobDDVS
-	 sCz5NJqNun7UWIJoNrUqdklscdv/WoBbGbSoAUQ9KFrfLXuVZkgKNhsnQL2M+AJxz4hfp
-	 M2Z6a9/3yeUu15aGY6FfbMdCtZoWa3rgrsX2GYR8TjixWZkOYvROkp4qRyrwtsia9Jx+s
-	 c3wTvFY5ebX+rjsJls+N0X3yfjjLrc78BP4Qrxr57BrIEopM7IBsM+A3vouJQVRMmyQ==
+	t=1797593932;
+	b=GBFUJ639BxsuSsF1TtrPYJbmltQW8Qzd+971UjirvnvbaHUwi12wY7S4N3LhH8DOkVkZ
+	 D0Cchor9bE2H50B+leJg9P1asFYcTm/SVZLmzhNqtcIuKW4lpZsL5Xrl4iIlu9NJGdBoQ
+	 ubTTTPv8BwHDNInl3K0i+2PQUuSlxeuUpaOSNnOJvxEFg6zGrUj8rrX9yrxZ4+e3HWSYQ
+	 ac2RKqpx1FlC17ulB7Yl3reiNfjA+OyXejHk59OkUnKX0TUlHtjPoZkwEED1wMX5w1Smr
+	 lAaWyxWCcxXXhmPASV5AbtX80Q/5Nm/CjAi3KZSxiXpkyJVMfEt9bu8016PrS3/xMsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797592511;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+/tEl7nONsu/c3T1PuFXHB6mSf+jOLwz5Epv80fQPLg=;
-	b=PZhlz0E4Ak1LUZL5l7xIiSHxUqEkhf+3WjFcfGF2r/DdTwokJJHpV18DJzWbItSUdBlh
-	 +tTvobO6Fo0z70wY+rlX5Oc1OvYjLLuu9eEaatvX86vSVcUcna423g+3C0X3nMKkaEDDF
-	 EEYfriKfUy+nLhIMmVZAxrvTduYLLZ6lFRQVQsaGeQTyxUHdK280m2tM3JpSJTQw/Xuyt
-	 AWt6E497RNo3DtXhWyJKqPDQvRVP5WmVWQf9jYYbPg72h7frs2mn31E5Pv3Rrm3QqVmHX
-	 pwNOGmyYd/K4E+9F3tO4iHvhnK7m/zKZ5TDfvDWTpQdzhEb92+qd9zgCsBOh+lHUDFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593932;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=OXbBNqr3MjcooBB+f9ldGv14kmtATkxU0a1S4jXbvqs=;
+	b=2nKiHbBtVyZIKyJL09a/WjS5XoSzdGbfyow9EuTHYZsJ54tOT8FwUFY8/vq0NJyBmj0o
+	 PrFv5yjE4mxkX+ynHzZ/TkGo4EgbkX5QZfWMbNrsgpp+HQQgwpXP0fzekYi9d+Zeg2uQ3
+	 Mfr8wG70IoB3O+q/FazQxcZ0LRNffeIsusswAHdcC/d5jEqq0XLqmdP30iBpl3K+ZKLBG
+	 6ApH+bagWYpLgDhKEfOCEjzF7wPFYFb65jYP8twe++Mf76vvu3qt2k/7T6XiDCiupVNAT
+	 7nKJ56bJvw+o1gec0CYcMpbYqfdBD2hIk5iov4KUDhVoEcCmsEBjbagim0Egth6bGSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="FxEy/88l";
-	arc=none smtp.remote-ip=95.215.58.240
-Received: from mta1.migadu.com (out-240.mta1.migadu.com [95.215.58.240])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAKfgPfe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEFE8606A32E
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 11:15:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEFE8606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E9D606A32D;
+	Fri, 18 Dec 2026 11:38:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FxEy/88l
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=yfmtTJ59DhEiAd2J6/7q6VWx1MesN+CDhHYg8PzFnJA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797592508; v=1; x=1798197308;
- b=FxEy/88lcVcqHNQJKWMOU13GMxGlh5s4ARsTwIe5AD9rq+uCjVz1MNvXrClq4K3deYyPlOZU
- D7xTEAkBDGnSWtRF+/LRQ8rzSSPxPefQOS9HEx3MHzMkdprFojw2nv5XfYrtCZxASw0TpO2huzM
- 3FGAI1nfRP/61yjCt5Ae6j3w=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ca1c6df9cc4c95fe;
-	Fri, 18 Dec 2026 11:15:07 +0000
-X-Mizu-Trace-ID: ca1c6df9cc4c95fe
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <27d13cdd-191d-4832-95fb-1e02b14d5f53@linux.dev>
-Date: Fri, 18 Dec 2026 20:14:57 +0900
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAKfgPfe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E8101F000D9;
+	Fri, 18 Dec 2026 11:38:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797593932;
+	bh=OXbBNqr3MjcooBB+f9ldGv14kmtATkxU0a1S4jXbvqs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=kAKfgPfenrpW5+NPKPItuNffqCsgXefTaup92+ikjkRmRWFLaDvYkbhM7QYLbITr9
+	 1GJH8LEdZ3x68W5JMl0RfnX8oVQICdSU5601+Z/eK7QzQfW5sMHVhxD6q6oPpiCmkI
+	 RqucMkjMYpANt14i1CL/l7dWnAGWmv35UDPIn2u9WfdVGSRDZndHyOSTAn/411QrbP
+	 1v8ivvGVaikFajnqhwYHgIPdXpRVqe/f0gBZlFMskCwDLAw/dH1KAFkIBQyBQTTTVI
+	 rX7htyqCgY/rkzlshLGgblW3j0apNOqoCEE2unMvrrNdAyZntaiSbKCbFyNSGhgxwE
+	 Qe1zvQX+F+5sw==
+Subject: Re: [PATCH net-next v14 02/15] Documentation: networking: Add
+ timestamp related APIs to OA TC6 framework
+From: netdev-bot+sashiko@kernel.org
+To: Selvamani.Rajagopal@onsemi.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
+ pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ parthiban.veerasooran@microchip.com, horms@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, richardcochran@gmail.com,
+ andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ edumazet@kernel.org, piergiorgio.beruto@gmail.com, willemb@google.com,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ jerry.ray@microchip.com, ciprian.regus@analog.com
+Date: Fri, 18 Dec 2026 11:38:49 +0000
+Message-ID: <179759392999.3147.17284785564974662200@kernel.org>
+In-Reply-To: <20261214-s2500-mac-phy-support-v14-2-75475944266b@onsemi.com>
+References: <20261214-s2500-mac-phy-support-v14-2-75475944266b@onsemi.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,102 +69,86 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: bound IPv6 extension-header parsing in checksum
- setup
-To: Shawn Shao <shawnq1@163.com>, netdev@vger.kernel.org
-Cc: wei.liu@kernel.org, paul@xen.org, xen-devel@lists.xenproject.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org
-References: <20261218074242.141103-1-shawnq1@163.com>
-From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-In-Reply-To: <20261218074242.141103-1-shawnq1@163.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 2026/12/18 at 16:42 Shawn Shao wrote:
-> Code review found that Xen netback calls skb_checksum_setup() for a guest
-> TX request marked XEN_NETTXF_csum_blank before passing it to
-> netif_receive_skb(). The IPv6 helper walks the complete extension-header
-> chain, unlike the receive-side IPv6 parser, which stops after
-> IP6_MAX_EXT_HDRS_CNT headers.
-> This lets a guest force unnecessary parsing work in netback for each packet.
-> 
-> A guest can submit a 65,514-byte Ethernet frame containing 8,184 eight-byte
-> Destination Options headers. A KUnit test confirmed that the unmodified
-> helper reaches the UDP header after scanning the whole chain.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-14 + 40 + 8184 * 8 + 8 = 65534 bytes, not 65514.
-On nonlinear skbs from xen-netback (XEN_NETBACK_TX_COPY_LEN = 128), this
-also triggers thousands of __pskb_pull_tail() calls.
+Low priority / nit picks for your consideration:
 
-> Bound the walk to IP6_MAX_EXT_HDRS_CNT and return -EPROTO before processing
-> an over-limit header. The 12-header control and long-chain KUnit tests pass
-> with the fix. The KUnit test calls the helper directly; no live Xen
-> guest/backend test or separate networking selftest was run.
-> 
-> KUnit reproducer, kernel config, and baseline/fixed logs:
-> https://gist.github.com/shaos26/1515a6843dc587c0e96d9ce00574e3c5
+- [Low] At this commit, Documentation/networking/oa-tc6-framework.rst
+  documents six OA TC6 exports that do not yet exist:…
 
-Since you already have a KUnit test, please consider adding it to
-net/core/net_test.c as a second patch in the series.
+--
 
-> Fixes: 3744b0964d52 ("ipv6: Implement limits on extension header parsing")
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
-> 
-> ---
-> 
->  net/core/skbuff.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
-> 
-> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-> index 8ac7ad1378a12..f01c4b31daaea 100644
-> --- a/net/core/skbuff.c
-> +++ b/net/core/skbuff.c
-> @@ -75,6 +75,7 @@
->  #include <net/gso.h>
->  #include <net/hotdata.h>
->  #include <net/ip6_checksum.h>
-> +#include <net/ipv6.h>
->  #include <net/xfrm.h>
->  #include <net/mpls.h>
->  #include <net/mptcp.h>
-> @@ -6085,6 +6086,7 @@ static int skb_checksum_setup_ipv6(struct sk_buff *skb, bool recalculate)
->  	u8 nexthdr;
->  	unsigned int off;
->  	unsigned int len;
-> +	int exthdr_cnt = 0;
->  	bool fragment;
->  	bool done;
->  	__sum16 *csum;
-> @@ -6102,6 +6104,12 @@ static int skb_checksum_setup_ipv6(struct sk_buff *skb, bool recalculate)
+Documentation: networking: Add timestamp related APIs to OA TC6 framework
+
+This commit documents new OA TC6 framework APIs for the hardware
+timestamp feature from the OPEN Alliance 10BASE-T1x MAC-PHY serial
+interface specification. It also documents the existing
+oa_tc6_read_register_mms() and oa_tc6_write_register_mms() helpers.
+
+> diff --git a/Documentation/networking/oa-tc6-framework.rst b/Documentation/networking/oa-tc6-framework.rst
+> index 2545ef694016f..12d87cfc285bd 100644
+> --- a/Documentation/networking/oa-tc6-framework.rst
+> +++ b/Documentation/networking/oa-tc6-framework.rst
+> @@ -153,6 +153,13 @@ OPEN Alliance TC6 Framework
+>  - Forwards the received Ethernet frame from 10Base-T1x MAC-PHY to n/w
+>    subsystem.
 >  
->  	len = sizeof(struct ipv6hdr) + ntohs(ipv6_hdr(skb)->payload_len);
->  	while (off <= len && !done) {
-> +		if (nexthdr != NEXTHDR_NONE && ipv6_ext_hdr(nexthdr) &&
-> +		    unlikely(exthdr_cnt++ >= IP6_MAX_EXT_HDRS_CNT)) {
-> +			err = -EPROTO;
-> +			goto out;
-> +		}
+> +- If supported and enabled, timestamps are stored in the skb. Transmit
+> +  timestamps are requested via the TSC header field and read from
+> +  timestamp capture register A, B or C. If the next capture register is busy,
+> +  the frame is transmitted without requesting a timestamp and the TX
+> +  timestamp error counter is incremented. Receive timestamps are
+> +  prepended to the frame when the RTSA footer bit is set.
 > +
->  		switch (nexthdr) {
 
-ipv6_ext_hdr() is out-of-line, so this adds a function call on the fast path
-for every normal IPv6 packet, even though the switch right below already
-matches those exact five headers (and NEXTHDR_NONE is rejected later anyway).
+[ ... ]
 
-Check the limit after the switch instead, like ip6_protocol_deliver_rcu()
-does, reusing the existing !done -> -EPROTO path:
+> @@ -496,3 +503,74 @@ the MAC-PHY.
+>  Zero align receive frame feature can be enabled to align all receive ethernet
+>  frames data to start at the beginning of any receive data chunk payload with a
+>  start word offset (SWO) of zero.
+> +
+> +.. c:function:: int oa_tc6_ptp_register(struct oa_tc6 *tc6, \
+> +                                        struct ptp_clock_info *info)
 
-    while (off <= len) {
-        switch (nexthdr) {
-        ...
-        default:
-            done = true;
-            break;
-        }
-        if (done || unlikely(exthdr_cnt++ >= IP6_MAX_EXT_HDRS_CNT))
-            break;
-    }
+[Severity: Low]
+This isn't a bug, but should this patch come after the implementation in
+the series rather than before it?
 
-Thanks.
+At this commit, none of these documented functions exist yet:
+
+  oa_tc6_ptp_register()
+  oa_tc6_ptp_unregister()
+  oa_tc6_get_ts_info()
+  oa_tc6_hwtstamp_get()
+  oa_tc6_get_ts_stats()
+  oa_tc6_hwtstamp_set()
+
+include/linux/oa_tc6.h has no prototypes for them, and oa_tc6.c has no
+TX/RX timestamp path. That path would be the TSC header request, capture
+registers A/B/C, RTSA footer handling and the TX timestamp error counter
+described in the hunk above.
+
+They are added later in the series by "net: ethernet: oa_tc6: Support
+for hardware timestamp", and the final code matches what is documented
+here. For example, oa_tc6_hwtstamp_set() returns -EOPNOTSUPP when there
+is no PTP clock and -EIO when the interface is down.
+
+The documentation build doesn't need the symbols to exist, so nothing
+breaks. The docs and the code are only out of sync between this patch
+and the one that adds the implementation.
+
+Would it make sense to move this patch after the implementation patch,
+or to fold it into that patch?
+
+> +
+> +Registers the PTP hardware clock (PHC) with the kernel. Returns 0 immediately
+> +when the MAC-PHY does not support hardware timestamp. Otherwise it sets the
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-s2500-mac-phy-support-v14-0-75475944266b%40onsemi.com
