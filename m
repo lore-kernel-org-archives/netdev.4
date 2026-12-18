@@ -1,83 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596362;
-	b=LAjbN7g4HU6qick647B8d86zIYt94HSxYBkyJz2XCL7ZE2CIEXjEkY4msXcxWPw5x5u5
-	 VGIxLEi6z+04GU6c1L2KsM3h1kcaq2cb1idzZyYUaNbtGIW/nTw8/fv2QRg2VRoUGiods
-	 drN/z9lypTI1qXGwAGa6FTBrOypmj77kg2vpAZK50FlY05DUE1GOZRFGtE80tMRmY2KW+
-	 uMlnMi5BcaL0gpAy/BCpAhYDiRbKpXgxiuW9K55yxUlVTFaMS9AESPShrWosExOe4qA6O
-	 FK6QjdXxhhkJzLjq8Ug3fnb6lVneV25LNNpGk0U4n2l1hPbVOmiW1c+wKlp/OQNaw7Q==
+	t=1797596611;
+	b=4mkidlC/00REAEYrhF3Ki0MzRpeBVufdpfWAkG90QfsJcRA8ybHp46FeLCAWFn16xbc+
+	 05SEhhaFfhKAKQjdFVhJfYKOiXqCy/ijNgAdHTmartLTlhkXvDlNK9O2BK5Kr95gmoN0s
+	 GKyoalF6YIHEN4lFY90Yn+X9f8n+17qPG25HoTPCvnyxjFuxYUL8SZItybpUvZcMmu2TE
+	 AK5EINMp5dLS9IdpkSaN2L7McUw3uu7+7XYrJC2ziXdyQp8zSopYDkbSE2rodbMHX0qjG
+	 WU8ldSQvI77aBTKH+RSp6g3ffNT3o2KTcrV+NrkUKkDnJa914HjxoBvzhMRxpIDhtNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596362;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=08sd9RP0NP3OxZQpe27epsJQ+hwekFU3zOLcN5LP93w=;
-	b=mqqHDJdymVlwlkYakAO2v4SZwlsvwIDNtUhZRfN88RpcWHYTBD0eFFg3SNny2MXrWPdw
-	 /3E5Ruo+IDaRz96/7Eeu5hbaieb9XY7cJMbbkvpTSfeBFLJ6qD6+yk+w3oMf875Iz6Hiv
-	 zRDLmErmD9wUjM+KiCe4eZStP+IMY1Vv8t5SPmKRW4evU4Bn9HYZwqerqTQIoN+ht82Fr
-	 /6DhLNCAkxCUDpM19rMFLiAC75pyIXua4K+CNdh0OSszQPO2WiSoQIMTtfeRqaxC2IekX
-	 iCfY7zXxQUrTQI7InpIHqp6LNz5N1/OIQU7L45sLCA1Iv0Ha2KgTMKbI2bNStWFYzrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596611;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/Qg4FkUxTCnNd3rmjtO7k8kTkPnBa7Dolpcc6oxssf8=;
+	b=hcttv8KNcVVM6rA8rLQbIK8X0ia3zMRg9KVMaN4JkHz59tpj5mKrudMVgJHLa4INxQOt
+	 paDN2vmDH9slGfKJvtwvlGkqeDMU5HMcq4BohiRfreMC8QnR2818nw89+FRHTQHJI0u1n
+	 E7hmpVRZMOLm8biOsa8LLtrooN3RDo7L/GGnXVkbgmNZyoVWfwtWxnrDGn9jOJexQqBSp
+	 pnh0Q6yAGU3jxaHyAr3RxZEn5Otu55+j3c2hn/sZGn7kedI1uFB1sCNhwJxZWqcMBcZPb
+	 Tp1PqiHDIt4T4YUB7tMqUY8M3crikfcYiYORyQgjekbMKGcOAvhTMrUzqR+gpkIBEqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="W/9vUoyv";
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=au7Wa4GI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C5A606A32D;
-	Fri, 18 Dec 2026 12:19:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3C5A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1F654606A32D;
+	Fri, 18 Dec 2026 12:23:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W/9vUoyv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797596362; x=1829132362;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=08sd9RP0NP3OxZQpe27epsJQ+hwekFU3zOLcN5LP93w=;
-  b=W/9vUoyvDzu8UWBtC+YiUWs9D6Ba3x3ONx606WxfJo0BU7ygHjYe+kCX
-   65OwFOvi3wPzXavw/25ZsU+aDbUcOPBtbqbqLxcVDjYGU+CKQKMkeqoyO
-   0NFLp/jYCQEWaN0P5bJ3lrfk/dSXY9SYmaML68mmBzpAthQ7MhCsldi3v
-   7qfwdtK4GWYcovWps5TM8cBGaX1yATUnACc5bWDAU/PJG6hwVtX4gqv1K
-   QDJcqd3tR4QIRgvfOZ4/+N+QkSUc9f10+n6EkmVeMq0ApTyHAF0ubpSwb
-   sqF3rdW3E/kwBzHPlvUmtdB3SdtmcgOVjZsGLewYpcckVCrYNXs+Kz7yu
-   w==;
-X-CSE-ConnectionGUID: SMVdhEf2QYSX2+DfvtWJmw==
-X-CSE-MsgGUID: f/TpHrA7RvG3RlAJVdvS6g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6637262"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6637262"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 04:19:04 -0800
-X-CSE-ConnectionGUID: Nq9NlBYMRHSPcrV3htTc8g==
-X-CSE-MsgGUID: YT+nLVw0RQevlGP59G5RQQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18012727"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 18 Dec 2026 04:18:59 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xeWvJ-000000004bT-1oA3;
-	Fri, 18 Dec 2026 12:18:57 +0000
-Date: Fri, 18 Dec 2026 13:18:43 +0100
-From: kernel test robot <lkp@intel.com>
-To: Vikas Gupta <vikas.gupta@broadcom.com>, davem@davemloft.net,
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
-	andrew+netdev@lunn.ch, horms@kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, bhargava.marreddy@broadcom.com,
-	rahul-rg.gupta@broadcom.com, vsrama-krishna.nemani@broadcom.com,
-	rajashekar.hudumula@broadcom.com, dharmender.garg@broadcom.com,
-	ajit.khaparde@broadcom.com, Vikas Gupta <vikas.gupta@broadcom.com>
-Subject: Re: [PATCH net-next v2 5/8] bnge: keep NQs across open and close
-Message-ID: <20261218131653.OUs5yXHf-lkp@intel.com>
-References: <20261218055227.1230321-6-vikas.gupta@broadcom.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=au7Wa4GI
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 161431F000D9;
+	Fri, 18 Dec 2026 12:23:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797596610;
+	bh=/Qg4FkUxTCnNd3rmjtO7k8kTkPnBa7Dolpcc6oxssf8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=au7Wa4GIgLu39GEEBeW/GeAshzmU0ss1Kf4f0LHNyz85O32UIBeU9cSmMfeZ5WZwo
+	 Xpt/4PaSPwoFhHiZwkIZ9tFKkbDcapIcg4MrDO43xc5BV03svHwROjxVrDlK91ucUa
+	 ryUl9cD81FmziAJqhR7ZovY9Ow8u1yEQbNofJpaw6+0eKWFr31ns3OvAiTYqeS7l2u
+	 d3CfUkds/WlUutwmpPuoRqXfWH8NgNtsXR6B3pjphbBUyPJvx9O9hpKh3Sf2DucxT+
+	 TLV+pfhKqg1cNGaQj5rKA1jG+3ebbZQgozdoUbtg1Zg6qeLV9U1KQeL1oi9G3XZRSM
+	 rwYzQGImsGU5Q==
+Date: Fri, 18 Dec 2026 14:23:27 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Sumit Garg <sumit.garg@kernel.org>
+Cc: keyrings@vger.kernel.org, linux-afs@lists.infradead.org,
+	linux-cifs@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-nfs@vger.kernel.org, linux-s390@vger.kernel.org,
+	linux-security-module@vger.kernel.org, netdev@vger.kernel.org,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Simon Horman <horms@kernel.org>,
+	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: Re: [PATCH v8 12/14] KEYS: trusted: Unregister key type on module
+ exit in TEE backend
+Message-ID: <ayUlv1_uthZAr9yI@kernel.org>
+References: <20261212225653.4053928-1-jarkko@kernel.org>
+ <20261212225653.4053928-13-jarkko@kernel.org>
+ <179759039768.13118.2126938916442317488.b4-review@b4>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,51 +94,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261218055227.1230321-6-vikas.gupta@broadcom.com>
+In-Reply-To: <179759039768.13118.2126938916442317488.b4-review@b4>
 
-Hi Vikas,
+On Fri, Dec 18, 2026 at 04:09:57PM +0530, Sumit Garg wrote:
+> > trusted_key_remove() is a TEE client bus .remove() callback that runs
+> > when the underlying TEE device unbinds, whereas key_type_trusted is
+> > owned by trusted.ko.
+> > 
+> > Once keys pin trusted.ko and unregister_key_type() no longer reaps
+> > extant keys via key_type_dead, unregistering key_type_trusted from
+> > trusted_key_remove() can run while trusted keys still exist.
+> > 
+> > Keep key_type_trusted registered until trusted_tee_exit(), matching the
+> > other trusted-key backends, while trusted_key_remove() tears down the
+> > TEE session so subsequent TEE operations return -ENODEV.
+> > 
+> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> 
+> Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
 
-kernel test robot noticed the following build errors:
+Thank you for the reviews.
 
-[auto build test ERROR on net-next/main]
+> 
+> -Sumit
+> 
+> -- 
+> Sumit Garg <sumit.garg@kernel.org>
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Vikas-Gupta/bnge-rename-bnge_napi-to-bnge_nq_info-and-bnapi-to-bnq/20261218-112218
-base:   net-next/main
-patch link:    https://lore.kernel.org/r/20261218055227.1230321-6-vikas.gupta%40broadcom.com
-patch subject: [PATCH net-next v2 5/8] bnge: keep NQs across open and close
-config: i386-randconfig-2200-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218131653.OUs5yXHf-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218131653.OUs5yXHf-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218131653.OUs5yXHf-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   drivers/net/ethernet/broadcom/bnge/bnge_netdev.c: In function 'bnge_nq0_wq_to_napi':
->> drivers/net/ethernet/broadcom/bnge/bnge_netdev.c:3138:20: error: implicit declaration of function 'bnge_nq0_vector'; did you mean 'bnge_nq_vector'? [-Wimplicit-function-declaration]
-    3138 |         enable_irq(bnge_nq0_vector(bn));
-         |                    ^~~~~~~~~~~~~~~
-         |                    bnge_nq_vector
-
-
-vim +3138 drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-
-  3130	
-  3131	/* Hand NQ0 from nq0_work to NAPI. NQ0's NAPI was already enabled by
-  3132	 * bnge_enable_napi(). The caller keeps NQ0's IRQ disabled; it is re-enabled
-  3133	 * here.
-  3134	 */
-  3135	static void bnge_nq0_wq_to_napi(struct bnge_net *bn)
-  3136	{
-  3137		set_bit(BNGE_STATE_NQ0_NAPI, &bn->state);
-> 3138		enable_irq(bnge_nq0_vector(bn));
-  3139	}
-  3140	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Br, Jarkko
