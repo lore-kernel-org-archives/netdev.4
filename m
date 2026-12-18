@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610659;
-	b=n7FVfhIhNGT7DDNodLZBMmy3q7jrYp5qSgfjyHXDbOkQcMC3iSbpo2V1/SiFrYAETaRF
-	 1vILjbhgKHKCtD7IwOwPKHRFRidJt/4jgHkwvy/7fi0WcbKO4tIlFe+/MGCcfDx7LlxMy
-	 OfXJza+/7alSmtAvJdPfJAh/IunaA+Vf5QCzve1JLyv6T6lQS0dftpU8DJUxbMCBcRUDq
-	 1wAGBwnDSEDLNWyXGp91z3GDXgG2gOHGS+M60rR7ZGUt/7HBgZMjj/BKyEyXMPluKBHuu
-	 ObuLgKs7npCbozuT/TOUwS5AWEajbR/aeUmUcdwpXh3k0MsyZt5nAcp+pj8SRG+mv6A==
+	t=1797610682;
+	b=BLcOdkNdrAi8NxBW08lzq1G1141CnXK1q6By3WBzMnb4u6tUJuCip2A3N6/ItinNdfss
+	 ATr0587VLtuECmpYBt/1byXZ2SIOeOkogIbJHoYf0/2VWK16ygKZOPmcEgg4VDtRPfVeb
+	 iNGjaLFDWTj3HfL2dWGq7SzR8AKFwWtLQCa0xBN1e+XuUNWkrlBQX0EPeJU0dQ+tVYgIc
+	 ItFKsQF75QHDg7VYpKS1RyGlzBWHO7PEdSLN0xdwjIRJdU4iOPx8mlGjiw+c/MCEjrjC/
+	 8hb6hc4q2nxBFMS+aTPZx1rC4MTYmF154Q7e44uA+SDzCLCyo7b1Tq20PW+0m+0eL/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610659;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610682;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=dYx3qJ8EWkmRO1pCUc/9qNSG+Rjpjqn7FmQKp0bmgbOexPBACMIyF3HAN9bUL5DwkpFj
-	 WBG3UCT0pYb3adF98j/mVvuuUjKubHTBAO2WCgRMkY6uEh/4IGAW+xjMFMEWVUeaRtSUV
-	 hwDNXb+U14Px4HkzGx/gotB1YWRAnpTHrHe0bhW1aXL86xSHZ1RdiM+8SKMth80XcMfHa
-	 ToOYDVcXmJhRWeg6eeT3xGIu3gppMKpDv8XVwaMu7hy7KpNY6GntYkEYb0rbhcZetUVVz
-	 zk2Uk1HSHb71T+t+HBjop24mJ1KOfwvr5sGyJAVwI1AW/mdnd7y7+g2QXHHyBppvk6A==
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=eMBw3c7FZvxn6bRKHmy0ktCepHHix22XFlUilpfLckgNsVNJmj3yxWLVTmowjKyg0HTh
+	 YpVW5QZ5OUKc1L1DbYDcx+el9WsEKQLro6i0SiZwCUAmf0HgxUtkN4FIme1Ul9UB/3A0H
+	 TLgiWTMpOrIN/LP9udUKjQ9AqYkraH6eJtcUxmfCADkDw6Ijbpl1dQC7wihznFKI69AVj
+	 3zwBvnwBSeveroKC77C7xcWE/FavoRoR0Mf624JaOuxUcdw4AO4WpLsUZkNNP72BPS/f/
+	 Ye6zyTILvOxOiQ2z/GjuFu0aWzR5hpYuMMBSmVJzljO9aPGSNkBhB3Z6k5aljnVx9bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RY48zdfX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WsXi1UGB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C06B606A32D;
-	Fri, 18 Dec 2026 16:17:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64016606A32D;
+	Fri, 18 Dec 2026 16:18:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RY48zdfX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FE4E1F000DB;
-	Fri, 18 Dec 2026 16:17:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WsXi1UGB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD1FD1F000DB;
+	Fri, 18 Dec 2026 16:18:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797610659;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	s=k20260515; t=1797610682;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RY48zdfX82WJ4q0CQu4poaM80V/vKwK2TTL6nFjNJlIUZXQllsaKnzjEckKDi3PEA
-	 WXMEv8Qe0i69ZB1woxv+cEPBkODkZFIelrun6NI4scYvLudDr3cVXlWUADHlfod+F/
-	 WBVJT2If8T9I2is/Y1u12aLUBPJSFRCp7+qIVVXdBOWY+ydt+bf3QBL1ygQvAFLGjn
-	 ehWpYFRKyRyTKmXbiuK6HHKQXnbGbcdmVv55y2eamOr+vs5v9rl1jy3PP0NkWE32kt
-	 5JP+/HVnCibABoGEw5CNqEnlL9Ub5v1LfJWo2WeKUm8Ui3dZEqoEzQaYt/vuN/bc/f
-	 a247Hd/Tey61w==
+	b=WsXi1UGBscuynAtllO1YJmtUcdvzR08rggRXIH05tqUQIbgOCmmFHnZ5n39fhzkBO
+	 gIfzd45MKOxpoB1JJxdjigE/U//Z1HkYGoCPUF/ifhtHh+domN4BIBYdkEwcSMKeSL
+	 RVMI3Z5TRjYDabI8OmMhWBYXadjnK7TU4C8bproFjw+ictdQFVJ/YVv0TbSnzZ0t9/
+	 ViPVw2qWT6gZqdYjtO4lWNh7PvEiCUA1KB1/B3C0z8PLnk0ZU18J2pUUmI7+3owUMr
+	 1/L/8rrtSG18gwejcXT/GHVLM3VcZVNljTSIpAWpeCr1/tnO/Y9Pu7k5OKe8sfkz/i
+	 Miu++WX2oqVrw==
 From: netdev-bot+sinfo@kernel.org
-To: Yangxi Xiang <xyangxi5@gmail.com>
-Cc: Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@google.com>, Paolo Abeni <pabeni@redhat.com>,
- oss-drivers@corigine.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net] nfp: flower: fix qos_stats_work deadlock
-Date: Fri, 18 Dec 2026 16:17:38 +0000
-Message-ID: <179761065819.382569.7071826839439388289@kernel.org>
-In-Reply-To: <20261218060909.55086-1-xyangxi5@gmail.com>
-References: <20261218060909.55086-1-xyangxi5@gmail.com>
+To: Tariq Toukan <tariqt@nvidia.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Carolina Jubran <cjubran@nvidia.com>, Cosmin Ratiu <cratiu@nvidia.com>,
+ Dragos Tatulea <dtatulea@nvidia.com>, Gal Pressman <gal@nvidia.com>,
+ Jiri Pirko <jiri@nvidia.com>, Jiri Pirko <jiri@resnulli.us>,
+ Jonathan Corbet <corbet@lwn.net>, Leon Romanovsky <leon@kernel.org>,
+ linux-doc@vger.kernel.org, linux-rdma@vger.kernel.org,
+ Mark Bloch <mbloch@nvidia.com>, Randy Dunlap <rdunlap@infradead.org>,
+ Saeed Mahameed <saeedm@nvidia.com>, Shuah Khan <skhan@linuxfoundation.org>,
+ Simon Horman <horms@kernel.org>
+Subject: Re: [PATCH net V2 0/3] devlink: Shared devlink locking fixes
+Date: Fri, 18 Dec 2026 16:18:00 +0000
+Message-ID: <179761068030.382569.15409815368642713058@kernel.org>
+In-Reply-To: <20261218061616.2263829-1-tariqt@nvidia.com>
+References: <20261218061616.2263829-1-tariqt@nvidia.com>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
@@ -73,14 +80,6 @@ commit messages seem to be missing some information:
  - How the issue was discovered, e.g. hit in production, hit during
    development, syzbot report, manual code inspection, LLM or static
    analysis tool scan.
-
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
-
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
 
 Please do not repost the series just to address the above. Instead,
 reply to this email with the missing information, so that reviewers
