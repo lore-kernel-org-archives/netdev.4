@@ -1,38 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797556094;
-	b=zEhETb0V7nU/OVCAx2f9EPqKXKayOscVkGWX8+apDgLceSExE+Y7jy52tf6bZ45O9Ao7
-	 cpBAJH3X1Rkw/ix6W8u6K8aQ5sYpX9MfFiirXVpjMHVihdo6ARtiZuosLihrtRb9YlKVD
-	 byHRmYUBIZnnCqD1UGrX3mV++5TvSnQu/K/7DR8g3n+qYhlgH9DHcwqwo+IJXnYFLMOsU
-	 vwMCT18xlpAVWrBoWKabS9g2aKToMtuNwLT6LrRPwGt348VBj1jI0SWwzjyiJ0kuGP3+x
-	 Lwf7kUgvwojiIWkNQJfloYrDJ6bFsKM/OBP6aEpeozKY2pumYVIPsyQqGNvdU4sb3tg==
+	t=1797556109;
+	b=WRgtvaQn8E92wljE7cXad/SpGbp0tdjAuuo/FwEPnjXdysV3i2AMw8gmAuKP1ziAShzR
+	 0Hn8q/FjXu6rMIHWEwMzR97DxB8BI3W35cGQWECJgWchJidNeY7BXYWo2Mu1I50sh5Mai
+	 mwzzavxXcTZKRz7Q+USJGMClFZ6uNiwnAPA9lnYOMrKwhnIM4V2CZEKaGQjIHQsdrFfGL
+	 tEiP9fkUlKmQxXN/LUX0cgbd8i567EnN+JDuLq8X7/SDpJmbaVa4xru6PjoPxGRCbzvjT
+	 G3wz/k4yrNs3AFl1uRZmi9kzy6Z8OP6p/HHEnWXN460IdUl/jEiYtMg2tHpskQV+WcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797556094;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797556109;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=S+E9K2E54rnrhuf/40sEIFtvCL1yta1sOjU9K6qpoOI=;
-	b=tT5vWUMSMlikQ3MyMTgECWA5jek0RejcMbQbteaN3cioEbqC9eNoN7Af4ww0wk6avyc3
-	 BFjtskBERi6c9PpfrVB1S/FVaXa7sCSnIq5emOl8uAVkuLhz7L7VE6pO+DTRYWNcEJIrB
-	 9ZATuGqQc0xpWWzrG6YysiPLZ2g76w2dmu/+VBXUQsdNSU3zXY/YWvArxHY98encqb/qg
-	 l3lTzQ1r2Onlwx2bUjff9Dy7Vgg7CgaJFvJDlr4XAoUQr+kEkOA9Rt7aHntXEVyiCYHom
-	 ImulqlBJlxtWbILtl5xOCyYPgad1jcrwsmYLzjxSZOXzZ0YA+evCnmE8orTrUr6H9VA==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wRMYv25wQfoLkd1WO1DvtnRGtLVF4RGrWpHYn8E4bxA=;
+	b=w2RR2kAPVF/67aLNroy5WucDWRwsVXA/WIfCLKHfB8Mjyz95m1g8Ta6FnaNHc76eyPHh
+	 9tvp9TSrW0diVFoZaUcRMz8NibIwptiSN4n208IdgBogUHB7zXZwoGRhPldSd7MwHj6nA
+	 VYdudg6mZ2Qmu8h9mUlxcOHyFdUb5MC11AnIEOMCfQuFTvdk7/nS+VLfCAKMhuKd6bVkk
+	 Ly2itkZ35r4iGSEdDrbJzkSaYBJXr1teEsmUWriVeb5rGidW45fmw39duo94sOI8juq29
+	 KUUzMWkZuuMfF+j1nzn7vDDXOfbQ7XHoIqBbaUimXRvrY9mOGY6Wn38Zbrqe07kPsew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=nebula-matrix.com;
 	spf=pass smtp.mailfrom=nebula-matrix.com;
-	arc=none smtp.remote-ip=115.124.28.74
-Received: from out28-74.mail.aliyun.com (out28-74.mail.aliyun.com [115.124.28.74])
+	arc=none smtp.remote-ip=115.124.28.51
+Received: from out28-51.mail.aliyun.com (out28-51.mail.aliyun.com [115.124.28.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0FF1606A31D;
-	Fri, 18 Dec 2026 01:08:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0FF1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F00AC606A682;
+	Fri, 18 Dec 2026 01:08:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F00AC606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=nebula-matrix.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nebula-matrix.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.09266284|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.086017-0.0110657-0.902917;FP=16605280204283740048|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=illusion.wang@nebula-matrix.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kQaVb12_1797556087;
-Received: from localhost.localdomain(mailfrom:illusion.wang@nebula-matrix.com fp:SMTPD_---.kQaVb12_1797556087 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06712908|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_social|0.0628202-0.00136269-0.935817;FP=15443930888353236370|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=illusion.wang@nebula-matrix.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kQaVbKP_1797556104;
+Received: from localhost.localdomain(mailfrom:illusion.wang@nebula-matrix.com fp:SMTPD_---.kQaVbKP_1797556104 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Fri, 18 Dec 2026 09:08:08 +0800
+          Fri, 18 Dec 2026 09:08:25 +0800
 From: "illusion.wang" <illusion.wang@nebula-matrix.com>
 To: dimon.zhao@nebula-matrix.com,
 	illusion.wang@nebula-matrix.com,
@@ -52,10 +53,12 @@ Cc: andrew+netdev@lunn.ch,
 	skhan@linuxfoundation.org,
 	hkallweit1@gmail.com,
 	linux-kernel@vger.kernel.org (open list)
-Subject: [PATCH v36 net-next 0/8] nbl driver for Nebulamatrix NICs
-Date: Fri, 18 Dec 2026 09:07:55 +0800
-Message-ID: <20261218010807.4605-1-illusion.wang@nebula-matrix.com>
+Subject: [PATCH v36 net-next 6/8] net/nebula-matrix: dispatch: add mailbox RPCs for msix map, mailbox irq and vsi/eth id
+Date: Fri, 18 Dec 2026 09:08:01 +0800
+Message-ID: <20261218010807.4605-7-illusion.wang@nebula-matrix.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261218010807.4605-1-illusion.wang@nebula-matrix.com>
+References: <20261218010807.4605-1-illusion.wang@nebula-matrix.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,123 +70,730 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series continues and refines the previous v28 NBL NIC driver patch
-set for Nebula-matrix m18110/m18000 (SNIC s1000) Ethernet adapters.
+From: illusion wang <illusion.wang@nebula-matrix.com>
 
-The first two foundational patches of v28 have been merged into net-next
-main branch:
-- net/nebula-matrix: add minimum nbl build framework (cffde9e49e86)
-- net/nebula-matrix: add core driver architecture and HW layer
-  initialization (825e6d230163)
+Add request and response handlers for five dispatch operations:
+cfg_msix_map, destroy_msix_map, set_mailbox_irq, get_vsi_id and
+get_eth_id.  Each op is resolved by capability level: a function with
+has_ctrl calls the resource op locally, a function with has_net forwards
+it to the management PF over the channel, and a function with neither
+leaves the op pointer NULL, so the caller must not invoke it.  The
+channel framework itself - send_msg, the ACK plumbing and handler
+registration - is already in place from the channel layer patch; this one
+adds the five message handlers on top of it.
 
-Following maintainer feedback to shorten the patch series, this
-iteration drops the two merged commits, reorganizes and polishes the
-remaining functionality into a standalone 8-patch sequence. No new
-features are added; this series only completes the pending core
-infrastructure.
+A request builds the payload, sends it synchronously and checks the ACK
+length before parsing; a short ACK returns -EBADMSG.  A responder rejects
+VFs and out-of-range source PF ids with -EPERM, checks the payload length
+before parsing, and forwards the resource layer's errno verbatim so the
+requester can tell a protocol error from a failed operation.  If the
+resource op is not installed the responder answers -EOPNOTSUPP.  A peer
+PF is treated as trusted: hardware and firmware forbid PF passthrough to
+guests, so every peer runs this host driver, and the resource layer
+bounds the requested vector counts by the global pool.
 
-The overall driver development plan remains consistent with the v28
-two-phase roadmap:
-1) Complete hardware initialization, mailbox/channel communication and
-   control-plane infrastructure (this series)
-2) Implement netdev registration and TX/RX data-path functionality
-   (follow-up series)
+The cfg_msix_map, destroy_msix_map and set_mailbox_irq requests carry a
+caller precondition: clear the mailbox IRQ_RDY flag and use the polling
+send path, because the responder changes mailbox MSI-X routing and an
+interrupt-driven ACK wakeup cannot be relied on while routing is in
+flux.  The precondition is documented on struct nbl_dispatch_ops, which
+is what callers program against, not only next to the static helpers.
 
-This patch set supplements the merged foundational code, covering
-channel layer abstraction, resource management, interrupt handling,
-chip-level initialization, control dispatch routing, channel RPC
-framework, and device lifecycle init/remove/start/stop logic.
+No serialization is added here.  The resource layer serializes
+concurrent callers itself through intr_mgt->lock, and the dispatch layer
+has no mutable state of its own to protect; the read-only
+get_vsi_id/get_eth_id paths only touch static init metadata.
 
-changes v35->v36
-Link to v35:https://lore.kernel.org/netdev/20261119113530.32107-1-illusion.wang@nebula-matrix.com/
-1.AI review issues
-2.Issue found by Jakub
-changes v34->v35
-Link to v34:https://lore.kernel.org/netdev/20261112094925.6098-1-illusion.wang@nebula-matrix.com/
-1.AI review issues
-2.Issue found by Leitao
-changes v33->v34
-Link to v33:https://lore.kernel.org/netdev/20261106045631.2224-1-illusion.wang@nebula-matrix.com/
-AI review issues
-changes v32->v33
-Link to v32:https://lore.kernel.org/netdev/20261021062113.2158-1-illusion.wang@nebula-matrix.com/
-AI review issues
-changes v31->v32
-Link to v31:https://lore.kernel.org/netdev/20261010095939.2230-1-illusion.wang@nebula-matrix.com/
-AI review issues
-changes v30->v31
-Link to v30:https://lore.kernel.org/netdev/20260928123237.88994-1-illusion.wang@nebula-matrix.com/
-1.AI review issues
-changes v29->v30
-Link to v29:https://lore.kernel.org/netdev/20260922120311.86593-1-illusion.wang@nebula-matrix.com/
-1.AI review issues
-changes v28->v29
-Link to v28:https://lore.kernel.org/netdev/20260914123429.56596-1-illusion.wang@nebula-matrix.com/
-1.AI review issues
-2.remove the hash table implementation 
-illusion wang (8):
-  net/nebula-matrix: add channel layer
-  net/nebula-matrix: add common resource implementation
-  net/nebula-matrix: add intr resource implementation
-  net/nebula-matrix: add chip-wide hardware init/deinit implementation
-  net/nebula-matrix: dispatch: add control-level routing core
-    infrastructure
-  net/nebula-matrix: dispatch: add mailbox RPCs for msix map, mailbox
-    irq and vsi/eth id
-  net/nebula-matrix: add common/ctrl dev init/remove operation
-  net/nebula-matrix: add common dev start/stop operation
+This is also the first path that lets a sibling PF tear its MSI-X map
+down on the control PF at runtime.  That teardown runs while the control
+PF is still bus master, which is why the interrupt layer keeps each
+coherent map table for the function's lifetime and releases it only in
+nbl_intr_mgt_stop(), instead of relying on the per-destroy quiesce
+window.
 
- .../net/ethernet/nebula-matrix/nbl/Makefile   |   10 +-
- .../nbl/nbl_channel/nbl_channel.c             | 1541 +++++++++++++++++
- .../nbl/nbl_channel/nbl_channel.h             |  203 +++
- .../nebula-matrix/nbl/nbl_common/nbl_common.c |   51 +
- .../nebula-matrix/nbl/nbl_common/nbl_common.h |   14 +
- .../net/ethernet/nebula-matrix/nbl/nbl_core.h |   22 +
- .../nebula-matrix/nbl/nbl_core/nbl_dev.c      |  709 ++++++++
- .../nebula-matrix/nbl/nbl_core/nbl_dev.h      |   55 +
- .../nebula-matrix/nbl/nbl_core/nbl_dispatch.c |  620 +++++++
- .../nebula-matrix/nbl/nbl_core/nbl_dispatch.h |   23 +
- .../nebula-matrix/nbl/nbl_hw/nbl_chip.c       |   27 +
- .../nebula-matrix/nbl/nbl_hw/nbl_chip.h       |   12 +
- .../nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c  | 1434 ++++++++++++++-
- .../nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.h  |  357 ++++
- .../nbl_hw_leonis/nbl_resource_leonis.c       |  411 +++++
- .../nbl_hw_leonis/nbl_resource_leonis.h       |   12 +
- .../nebula-matrix/nbl/nbl_hw/nbl_hw_reg.h     |   33 +
- .../nebula-matrix/nbl/nbl_hw/nbl_interrupt.c  |  860 +++++++++
- .../nebula-matrix/nbl/nbl_hw/nbl_interrupt.h  |   21 +
- .../nebula-matrix/nbl/nbl_hw/nbl_resource.c   |  157 ++
- .../nebula-matrix/nbl/nbl_hw/nbl_resource.h   |  158 ++
- .../nbl/nbl_include/nbl_def_channel.h         |  168 ++
- .../nbl/nbl_include/nbl_def_common.h          |   30 +
- .../nbl/nbl_include/nbl_def_dev.h             |   16 +
- .../nbl/nbl_include/nbl_def_dispatch.h        |   94 +
- .../nbl/nbl_include/nbl_def_hw.h              |   59 +
- .../nbl/nbl_include/nbl_def_resource.h        |   16 +
- .../nbl/nbl_include/nbl_include.h             |   32 +
- .../net/ethernet/nebula-matrix/nbl/nbl_main.c |  355 +++-
- 29 files changed, 7469 insertions(+), 31 deletions(-)
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_channel/nbl_channel.c
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_channel/nbl_channel.h
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_common/nbl_common.c
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_common/nbl_common.h
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dev.c
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dev.h
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dispatch.c
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dispatch.h
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_chip.c
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_chip.h
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_resource_leonis.c
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_resource_leonis.h
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_interrupt.c
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_interrupt.h
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_resource.c
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_resource.h
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_channel.h
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_dev.h
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_dispatch.h
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_resource.h
+The five responders are registered with the channel layer and owned by
+it: they live in the channel's handler xarray and are freed with it, so
+nbl_disp_remove() has nothing to undo.  Nothing can enter them in this
+patch because no mailbox queue is running yet.  Once a queue is brought
+up, the invariant they rely on is that it must be torn down before
+nbl_res_remove_leonis() runs, so no responder can outlive the resource
+layer it forwards into.
 
+Signed-off-by: illusion wang <illusion.wang@nebula-matrix.com>
+---
+ .../nebula-matrix/nbl/nbl_core/nbl_dispatch.c | 485 ++++++++++++++++++
+ .../nbl/nbl_include/nbl_def_channel.h         |  40 ++
+ .../nbl/nbl_include/nbl_def_dispatch.h        |  49 +-
+ 3 files changed, 570 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dispatch.c b/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dispatch.c
+index bb51b33d6..410f24927 100644
+--- a/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dispatch.c
++++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dispatch.c
+@@ -6,6 +6,159 @@
+ #include <linux/pci.h>
+ #include "nbl_dispatch.h"
+ #include "../nbl_hw/nbl_chip.h"
++#include "../nbl_hw/nbl_interrupt.h"
++
++static int nbl_disp_chan_get_vsi_id_req(struct nbl_dispatch_mgt *disp_mgt,
++					u16 type, u16 *vsi_id)
++{
++	struct nbl_common_info *common = disp_mgt->common;
++	struct nbl_chan_param_get_vsi_id result = { 0 };
++	struct nbl_chan_param_get_vsi_id param = { 0 };
++	struct nbl_chan_send_info chan_send = {0};
++	int ret;
++
++	param.type = cpu_to_le16(type);
++
++	nbl_chan_fill_send_info(&chan_send, common->mgt_pf,
++				NBL_CHAN_MSG_GET_VSI_ID,
++				&param, sizeof(param), &result,
++				sizeof(result), 1);
++	ret = nbl_chan_send_msg(disp_mgt->chan_mgt, &chan_send);
++	if (ret)
++		return ret;
++	if (chan_send.ack_len != sizeof(result)) {
++		dev_err(disp_mgt->common->dev,
++			"get_vsi_id: short ACK, ack_len=%u expected %zu\n",
++			chan_send.ack_len, sizeof(result));
++		return -EBADMSG;
++	}
++	*vsi_id = le16_to_cpu(result.vsi_id);
++	return 0;
++}
++
++static void nbl_disp_chan_get_vsi_id_resp(void *priv, u16 src_id, u16 msg_id,
++					  void *data, u32 data_len)
++{
++	struct nbl_dispatch_mgt *disp_mgt = (struct nbl_dispatch_mgt *)priv;
++	struct device *dev = disp_mgt->common->dev;
++	struct nbl_chan_param_get_vsi_id result = { 0 };
++	struct nbl_chan_param_get_vsi_id param = { 0 };
++	struct nbl_chan_ack_info chan_ack;
++	int err = 0;
++	u16 vsi_id = 0;
++	u32 rel_pf_id;
++	int ret;
++
++	ret = nbl_common_func_id_to_rel_pf_id(disp_mgt->common, src_id,
++					      &rel_pf_id);
++	if (ret) {
++		err = -EPERM;
++		goto ack_out;
++	}
++	if (rel_pf_id >= disp_mgt->common->max_pf) {
++		err = -EPERM;
++		goto ack_out;
++	}
++	if (data_len < sizeof(param)) {
++		err = -EBADMSG;
++		goto ack_out;
++	}
++	memcpy(&param, data, sizeof(param));
++
++	ret = nbl_res_func_id_to_vsi_id(disp_mgt->res_mgt, src_id,
++					le16_to_cpu(param.type), &vsi_id);
++	/* Forward the resource errno verbatim to the requester */
++	if (ret)
++		err = ret;
++
++	result.vsi_id = cpu_to_le16(vsi_id);
++ack_out:
++	nbl_chan_fill_ack_info(&chan_ack, src_id,
++			       NBL_CHAN_MSG_GET_VSI_ID, msg_id, err,
++			       &result, sizeof(result));
++	ret = nbl_chan_send_ack(disp_mgt->chan_mgt, &chan_ack);
++	if (ret)
++		dev_err(dev,
++			"channel send ack failed with ret: %d, msg_type: %d\n",
++			ret, NBL_CHAN_MSG_GET_VSI_ID);
++}
++
++static int nbl_disp_chan_get_eth_id_req(struct nbl_dispatch_mgt *disp_mgt,
++					u16 vsi_id, u8 *eth_num, u8 *eth_id,
++					u8 *logic_eth_id)
++{
++	struct nbl_common_info *common = disp_mgt->common;
++	struct nbl_chan_param_get_eth_id result = { 0 };
++	struct nbl_chan_param_get_eth_id param = { 0 };
++	struct nbl_chan_send_info chan_send = {0};
++	int ret;
++
++	param.vsi_id = cpu_to_le16(vsi_id);
++
++	nbl_chan_fill_send_info(&chan_send, common->mgt_pf,
++				NBL_CHAN_MSG_GET_ETH_ID,
++				&param, sizeof(param), &result,
++				sizeof(result), 1);
++	ret = nbl_chan_send_msg(disp_mgt->chan_mgt, &chan_send);
++	if (ret)
++		return ret;
++	if (chan_send.ack_len != sizeof(result)) {
++		dev_err(disp_mgt->common->dev,
++			"get_eth_id: short ACK, ack_len=%u expected %zu\n",
++			chan_send.ack_len, sizeof(result));
++		return -EBADMSG;
++	}
++	*eth_num = result.eth_num;
++	*eth_id = result.eth_id;
++	*logic_eth_id = result.logic_eth_id;
++
++	return 0;
++}
++
++static void nbl_disp_chan_get_eth_id_resp(void *priv, u16 src_id, u16 msg_id,
++					  void *data, u32 data_len)
++{
++	struct nbl_dispatch_mgt *disp_mgt = (struct nbl_dispatch_mgt *)priv;
++	struct nbl_chan_param_get_eth_id result = { 0 };
++	struct nbl_chan_param_get_eth_id param = { 0 };
++	struct device *dev = disp_mgt->common->dev;
++	struct nbl_chan_ack_info chan_ack;
++	int err = 0;
++	u32 rel_pf_id;
++	int ret;
++
++	ret = nbl_common_func_id_to_rel_pf_id(disp_mgt->common, src_id,
++					      &rel_pf_id);
++	if (ret) {
++		err = -EPERM;
++		goto ack_out;
++	}
++	if (rel_pf_id >= disp_mgt->common->max_pf) {
++		err = -EPERM;
++		goto ack_out;
++	}
++	if (data_len < sizeof(param)) {
++		err = -EBADMSG;
++		goto ack_out;
++	}
++	memcpy(&param, data, sizeof(param));
++
++	ret = nbl_res_get_eth_id(disp_mgt->res_mgt, src_id,
++				 le16_to_cpu(param.vsi_id), &result.eth_num,
++				 &result.eth_id, &result.logic_eth_id);
++	/* Forward the resource errno verbatim to the requester */
++	if (ret)
++		err = ret;
++ack_out:
++	nbl_chan_fill_ack_info(&chan_ack, src_id,
++			       NBL_CHAN_MSG_GET_ETH_ID, msg_id, err,
++			       &result, sizeof(result));
++	ret = nbl_chan_send_ack(disp_mgt->chan_mgt, &chan_ack);
++	if (ret)
++		dev_err(dev,
++			"channel send ack failed with ret: %d, msg_type: %d\n",
++			ret, NBL_CHAN_MSG_GET_ETH_ID);
++}
+ 
+ static void nbl_disp_deinit_module(struct nbl_dispatch_mgt *disp_mgt)
+ {
+@@ -17,6 +170,319 @@ static int nbl_disp_init_module(struct nbl_dispatch_mgt *disp_mgt)
+ 	return nbl_res_chip_init_module(disp_mgt->res_mgt);
+ }
+ 
++static int nbl_disp_cfg_msix_map(struct nbl_dispatch_mgt *disp_mgt,
++				 u16 num_net_msix, u16 num_others_msix,
++				 bool net_msix_mask_en)
++{
++	struct nbl_common_info *common = disp_mgt->common;
++
++	/*
++	 * No core-layer lock is taken here: the resource layer serializes
++	 * concurrent callers itself (intr_mgt->lock), and the dispatch
++	 * layer has no mutable state of its own for this op to protect.
++	 */
++	return nbl_res_intr_cfg_msix_map(disp_mgt->res_mgt, common->mgt_pf,
++					 num_net_msix, num_others_msix,
++					 net_msix_mask_en);
++}
++
++/*
++ * Precondition: caller must disable mailbox IRQ_RDY and switch send_msg
++ * to the polling path before issuing this RPC. The responder rewrites
++ * the requester's mailbox MSI-X routing during the resource op, so the
++ * ACK cannot rely on interrupt wakeup while routing is in flux.
++ */
++static int
++nbl_disp_chan_cfg_msix_map_req(struct nbl_dispatch_mgt *disp_mgt,
++			       u16 num_net_msix, u16 num_others_msix,
++			       bool net_msix_mask_en)
++{
++	struct nbl_common_info *common = disp_mgt->common;
++	struct nbl_chan_param_cfg_msix_map param = { 0 };
++	struct nbl_chan_send_info chan_send = {0};
++	int ret;
++
++	param.num_net_msix = cpu_to_le16(num_net_msix);
++	param.num_others_msix = cpu_to_le16(num_others_msix);
++	param.msix_mask_en = cpu_to_le16(!!net_msix_mask_en);
++
++	nbl_chan_fill_send_info(&chan_send, common->mgt_pf,
++				NBL_CHAN_MSG_CONFIGURE_MSIX_MAP,
++				&param, sizeof(param),
++				NULL, 0, 1);
++	ret = nbl_chan_send_msg(disp_mgt->chan_mgt, &chan_send);
++	if (ret)
++		return ret;
++	return 0;
++}
++
++static void nbl_disp_chan_cfg_msix_map_resp(void *priv, u16 src_id, u16 msg_id,
++					    void *data, u32 data_len)
++{
++	struct nbl_dispatch_mgt *disp_mgt = (struct nbl_dispatch_mgt *)priv;
++	struct device *dev = disp_mgt->common->dev;
++	struct nbl_chan_param_cfg_msix_map param = { 0 };
++	struct nbl_chan_ack_info chan_ack;
++	int err = 0;
++	u32 rel_pf_id;
++	int ret;
++
++	ret = nbl_common_func_id_to_rel_pf_id(disp_mgt->common, src_id,
++					      &rel_pf_id);
++	if (ret) {
++		err = -EPERM;
++		goto ack_out;
++	}
++	if (rel_pf_id >= disp_mgt->common->max_pf) {
++		err = -EPERM;
++		goto ack_out;
++	}
++	if (data_len < sizeof(param)) {
++		err = -EBADMSG;
++		goto ack_out;
++	}
++	memcpy(&param, data, sizeof(param));
++
++	/*
++	 * The vector counts come from the peer PF.  A peer is
++	 * trusted: hardware and firmware forbid PF passthrough to
++	 * guests (see nbl_get_func_param()), so every peer runs this
++	 * same host driver, and the resource layer bounds each count
++	 * and their sum by the per-function map table size.
++	 *
++	 * No per-function quota is enforced: the mailbox is an
++	 * internal interface between instances of this same driver,
++	 * not a boundary against untrusted code.  The only outcome of
++	 * an oversized request within those bounds is -EAGAIN for the
++	 * functions that configure afterwards; it cannot corrupt
++	 * state.  The request's slow path (an allocation plus a
++	 * quiesce wait under intr_mgt->lock) is bounded per request
++	 * and sits inside the same trust boundary.
++	 */
++	ret = nbl_res_intr_cfg_msix_map(disp_mgt->res_mgt, src_id,
++					le16_to_cpu(param.num_net_msix),
++					le16_to_cpu(param.num_others_msix),
++					!!le16_to_cpu(param.msix_mask_en));
++	/* Forward the resource errno verbatim to the requester */
++	if (ret)
++		err = ret;
++ack_out:
++	nbl_chan_fill_ack_info(&chan_ack, src_id,
++			       NBL_CHAN_MSG_CONFIGURE_MSIX_MAP, msg_id,
++			       err, NULL, 0);
++	ret = nbl_chan_send_ack(disp_mgt->chan_mgt, &chan_ack);
++	if (ret)
++		dev_err(dev,
++			"channel send ack failed with ret: %d, msg_type: %d\n",
++			ret, NBL_CHAN_MSG_CONFIGURE_MSIX_MAP);
++}
++
++/*
++ * Precondition: caller must disable mailbox IRQ_RDY and switch send_msg
++ * to the polling path before issuing this RPC. The responder retargets
++ * the requester's mailbox MSI-X routing during the resource op, so the
++ * ACK cannot rely on interrupt wakeup while routing is in flux.
++ */
++static int nbl_disp_chan_destroy_msix_map_req(struct nbl_dispatch_mgt *disp_mgt)
++{
++	struct nbl_common_info *common = disp_mgt->common;
++	struct nbl_chan_send_info chan_send = {0};
++	int ret;
++
++	nbl_chan_fill_send_info(&chan_send, common->mgt_pf,
++				NBL_CHAN_MSG_DESTROY_MSIX_MAP,
++				NULL, 0, NULL, 0, 1);
++	ret = nbl_chan_send_msg(disp_mgt->chan_mgt, &chan_send);
++	if (ret)
++		return ret;
++	return 0;
++}
++
++static void nbl_disp_chan_destroy_msix_map_resp(void *priv, u16 src_id,
++						u16 msg_id, void *data,
++						u32 data_len)
++{
++	struct nbl_dispatch_mgt *disp_mgt = (struct nbl_dispatch_mgt *)priv;
++	struct device *dev = disp_mgt->common->dev;
++	struct nbl_chan_ack_info chan_ack;
++	int err = 0;
++	u32 rel_pf_id;
++	int ret;
++
++	ret = nbl_common_func_id_to_rel_pf_id(disp_mgt->common, src_id,
++					      &rel_pf_id);
++	if (ret) {
++		err = -EPERM;
++		goto ack_out;
++	}
++	if (rel_pf_id >= disp_mgt->common->max_pf) {
++		err = -EPERM;
++		goto ack_out;
++	}
++	ret = nbl_res_intr_destroy_msix_map(disp_mgt->res_mgt, src_id);
++	/* Forward the resource errno verbatim to the requester */
++	if (ret)
++		err = ret;
++ack_out:
++	nbl_chan_fill_ack_info(&chan_ack, src_id,
++			       NBL_CHAN_MSG_DESTROY_MSIX_MAP, msg_id,
++			       err, NULL, 0);
++	ret = nbl_chan_send_ack(disp_mgt->chan_mgt, &chan_ack);
++	if (ret)
++		dev_err(dev,
++			"channel send ack failed with ret: %d, msg_type: %d\n",
++			ret, NBL_CHAN_MSG_DESTROY_MSIX_MAP);
++}
++
++/*
++ * Precondition: caller must disable mailbox IRQ_RDY and switch send_msg
++ * to the polling path before issuing this RPC. The responder rewrites
++ * the requester's own mailbox MSI-X routing (MSIX_IDX / MSIX_IDX_VALID)
++ * before the ACK is sent, so the ACK cannot rely on interrupt wakeup
++ * while routing is in flux.
++ */
++static int nbl_disp_chan_set_mailbox_irq_req(struct nbl_dispatch_mgt *disp_mgt,
++					     u16 vector_id, bool en_msix)
++{
++	struct nbl_chan_param_set_mailbox_irq param = { 0 };
++	struct nbl_common_info *common = disp_mgt->common;
++	struct nbl_chan_send_info chan_send = {0};
++	int ret;
++
++	param.vector_id = cpu_to_le16(vector_id);
++	param.en_msix = !!en_msix;
++
++	nbl_chan_fill_send_info(&chan_send, common->mgt_pf,
++				NBL_CHAN_MSG_MAILBOX_SET_IRQ,
++				&param, sizeof(param), NULL, 0, 1);
++	ret = nbl_chan_send_msg(disp_mgt->chan_mgt, &chan_send);
++	if (ret)
++		return ret;
++	return 0;
++}
++
++static void nbl_disp_chan_set_mailbox_irq_resp(void *priv, u16 src_id,
++					       u16 msg_id, void *data,
++					       u32 data_len)
++{
++	struct nbl_dispatch_mgt *disp_mgt = (struct nbl_dispatch_mgt *)priv;
++	struct nbl_chan_param_set_mailbox_irq param = { 0 };
++	struct device *dev = disp_mgt->common->dev;
++	struct nbl_chan_ack_info chan_ack;
++	int err = 0;
++	u16 vector_id;
++	u32 rel_pf_id;
++	bool en_msix;
++	int ret;
++
++	ret = nbl_common_func_id_to_rel_pf_id(disp_mgt->common, src_id,
++					      &rel_pf_id);
++	if (ret) {
++		err = -EPERM;
++		goto ack_out;
++	}
++	if (rel_pf_id >= disp_mgt->common->max_pf) {
++		err = -EPERM;
++		goto ack_out;
++	}
++	if (data_len < sizeof(param)) {
++		err = -EBADMSG;
++		goto ack_out;
++	}
++	memcpy(&param, data, sizeof(param));
++	vector_id = le16_to_cpu(param.vector_id);
++	en_msix = !!param.en_msix;
++
++	ret = nbl_res_intr_set_mailbox_irq(disp_mgt->res_mgt, src_id, vector_id,
++					   en_msix);
++	/* Forward the resource errno verbatim to the requester */
++	if (ret)
++		err = ret;
++
++ack_out:
++	nbl_chan_fill_ack_info(&chan_ack, src_id,
++			       NBL_CHAN_MSG_MAILBOX_SET_IRQ, msg_id,
++			       err, NULL, 0);
++	ret = nbl_chan_send_ack(disp_mgt->chan_mgt, &chan_ack);
++	if (ret)
++		dev_err(dev,
++			"channel send ack failed with ret: %d, msg_type: %d\n",
++			ret, NBL_CHAN_MSG_MAILBOX_SET_IRQ);
++}
++
++static int nbl_disp_destroy_msix_map(struct nbl_dispatch_mgt *disp_mgt)
++{
++	struct nbl_common_info *common = disp_mgt->common;
++
++	return nbl_res_intr_destroy_msix_map(disp_mgt->res_mgt, common->mgt_pf);
++}
++
++static int nbl_disp_set_mailbox_irq(struct nbl_dispatch_mgt *disp_mgt,
++				    u16 vector_id, bool en_msix)
++{
++	struct nbl_common_info *common = disp_mgt->common;
++
++	return nbl_res_intr_set_mailbox_irq(disp_mgt->res_mgt, common->mgt_pf,
++					    vector_id, en_msix);
++}
++
++static int nbl_disp_get_vsi_id(struct nbl_dispatch_mgt *disp_mgt, u16 type,
++			       u16 *vsi_id)
++{
++	struct nbl_common_info *common = disp_mgt->common;
++
++	return nbl_res_func_id_to_vsi_id(disp_mgt->res_mgt, common->mgt_pf,
++					 type, vsi_id);
++}
++
++static int nbl_disp_get_eth_id(struct nbl_dispatch_mgt *disp_mgt, u16 vsi_id,
++			       u8 *eth_num, u8 *eth_id, u8 *logic_eth_id)
++{
++	struct nbl_common_info *common = disp_mgt->common;
++
++	return nbl_res_get_eth_id(disp_mgt->res_mgt, common->mgt_pf, vsi_id,
++				  eth_num, eth_id, logic_eth_id);
++}
++
++static int nbl_disp_setup_msg(struct nbl_dispatch_mgt *disp_mgt)
++{
++	struct nbl_channel_mgt *p = disp_mgt->chan_mgt;
++	int ret = 0;
++	int _ret;
++
++	_ret = nbl_chan_register_msg(p, NBL_CHAN_MSG_CONFIGURE_MSIX_MAP,
++				     nbl_disp_chan_cfg_msix_map_resp,
++				     disp_mgt);
++	if (_ret < 0 && !ret)
++		ret = _ret;
++
++	_ret = nbl_chan_register_msg(p, NBL_CHAN_MSG_DESTROY_MSIX_MAP,
++				     nbl_disp_chan_destroy_msix_map_resp,
++				     disp_mgt);
++	if (_ret < 0 && !ret)
++		ret = _ret;
++
++	_ret = nbl_chan_register_msg(p, NBL_CHAN_MSG_MAILBOX_SET_IRQ,
++				     nbl_disp_chan_set_mailbox_irq_resp,
++				     disp_mgt);
++	if (_ret < 0 && !ret)
++		ret = _ret;
++
++	_ret = nbl_chan_register_msg(p, NBL_CHAN_MSG_GET_VSI_ID,
++				     nbl_disp_chan_get_vsi_id_resp,
++				     disp_mgt);
++	if (_ret < 0 && !ret)
++		ret = _ret;
++
++	_ret = nbl_chan_register_msg(p, NBL_CHAN_MSG_GET_ETH_ID,
++				     nbl_disp_chan_get_eth_id_resp,
++				     disp_mgt);
++	if (_ret < 0 && !ret)
++		ret = _ret;
++
++	return ret;
++}
++
+ static void nbl_disp_set_ctrl_bit(struct nbl_dispatch_mgt *disp_mgt, u32 lvl)
+ {
+ 	set_bit(lvl, disp_mgt->ctrl_lvl);
+@@ -26,9 +492,22 @@ static void nbl_disp_refresh_ctrl_ops(struct nbl_dispatch_mgt *disp_mgt)
+ {
+ 	struct nbl_dispatch_ops *disp_ops = disp_mgt->disp_ops_tbl->ops;
+ 
++	memset(disp_ops, 0, sizeof(*disp_ops));
+ 	if (test_bit(NBL_DISP_CTRL_LVL_MGT, disp_mgt->ctrl_lvl)) {
+ 		disp_ops->init_module = nbl_disp_init_module;
+ 		disp_ops->deinit_module = nbl_disp_deinit_module;
++		disp_ops->cfg_msix_map = nbl_disp_cfg_msix_map;
++		disp_ops->destroy_msix_map = nbl_disp_destroy_msix_map;
++		disp_ops->set_mailbox_irq = nbl_disp_set_mailbox_irq;
++		disp_ops->get_vsi_id = nbl_disp_get_vsi_id;
++		disp_ops->get_eth_id = nbl_disp_get_eth_id;
++	} else if (test_bit(NBL_DISP_CTRL_LVL_NET, disp_mgt->ctrl_lvl)) {
++		disp_ops->cfg_msix_map =
++			nbl_disp_chan_cfg_msix_map_req;
++		disp_ops->destroy_msix_map = nbl_disp_chan_destroy_msix_map_req;
++		disp_ops->set_mailbox_irq = nbl_disp_chan_set_mailbox_irq_req;
++		disp_ops->get_vsi_id = nbl_disp_chan_get_vsi_id_req;
++		disp_ops->get_eth_id = nbl_disp_chan_get_eth_id_req;
+ 	}
+ }
+ 
+@@ -92,9 +571,15 @@ int nbl_disp_init(struct nbl_adapter *adapter)
+ 	adapter->core.disp_mgt = disp_mgt;
+ 	adapter->intf.dispatch_ops_tbl = disp_ops_tbl;
+ 
++	ret = nbl_disp_setup_msg(disp_mgt);
++	if (ret)
++		return ret;
++
+ 	if (common->has_ctrl)
+ 		nbl_disp_set_ctrl_bit(disp_mgt, NBL_DISP_CTRL_LVL_MGT);
+ 
++	if (common->has_net)
++		nbl_disp_set_ctrl_bit(disp_mgt, NBL_DISP_CTRL_LVL_NET);
+ 	nbl_disp_refresh_ctrl_ops(disp_mgt);
+ 	return 0;
+ }
+diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_channel.h b/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_channel.h
+index 062cc3d56..2ec189889 100644
+--- a/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_channel.h
++++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_channel.h
+@@ -7,6 +7,7 @@
+ #define _NBL_DEF_CHANNEL_H_
+ 
+ #include <linux/types.h>
++#include <linux/build_bug.h>
+ 
+ struct nbl_channel_mgt;
+ struct nbl_adapter;
+@@ -30,6 +31,11 @@ typedef void (*nbl_chan_resp)(void *, u16, u16, void *, u32);
+  */
+ enum nbl_chan_msg_type {
+ 	NBL_CHAN_MSG_ACK = 0,
++	NBL_CHAN_MSG_CONFIGURE_MSIX_MAP = 17,
++	NBL_CHAN_MSG_DESTROY_MSIX_MAP = 18,
++	NBL_CHAN_MSG_MAILBOX_SET_IRQ = 19,
++	NBL_CHAN_MSG_GET_VSI_ID = 21,
++	NBL_CHAN_MSG_GET_ETH_ID = 67,
+ 	/* mailbox msg end */
+ 	NBL_CHAN_MSG_MAILBOX_MAX,
+ };
+@@ -39,6 +45,32 @@ enum nbl_chan_state {
+ 	NBL_CHAN_STATE_NBITS
+ };
+ 
++struct nbl_chan_param_cfg_msix_map {
++	__le16 num_net_msix;
++	__le16 num_others_msix;
++	__le16 msix_mask_en;
++	__le16 rsvd;
++};
++
++struct nbl_chan_param_set_mailbox_irq {
++	__le16 vector_id;
++	u8 en_msix;
++	u8 rsvd;
++};
++
++struct nbl_chan_param_get_vsi_id {
++	__le16 vsi_id;
++	__le16 type;
++};
++
++struct nbl_chan_param_get_eth_id {
++	__le16 vsi_id;
++	u8 eth_num;
++	u8 eth_id;
++	u8 logic_eth_id;
++	u8 rsvd[3];
++};
++
+ struct nbl_board_port_info {
+ 	u8 eth_num;
+ 	u8 eth_speed;
+@@ -46,6 +78,14 @@ struct nbl_board_port_info {
+ 	u8 rsv[5];
+ };
+ 
++static_assert(sizeof(struct nbl_chan_param_cfg_msix_map) == 8,
++	      "nbl_chan_param_cfg_msix_map size must be 8 bytes");
++static_assert(sizeof(struct nbl_chan_param_set_mailbox_irq) == 4,
++	      "nbl_chan_param_set_mailbox_irq size must be 4 bytes");
++static_assert(sizeof(struct nbl_chan_param_get_vsi_id) == 4,
++	      "nbl_chan_param_get_vsi_id size must be 4 bytes");
++static_assert(sizeof(struct nbl_chan_param_get_eth_id) == 8,
++	      "nbl_chan_param_get_eth_id size must be 8 bytes");
+ static_assert(sizeof(struct nbl_board_port_info) == 8,
+ 	      "nbl_board_port_info size must be 8 bytes");
+ 
+diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_dispatch.h b/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_dispatch.h
+index d24b8a1a8..aa02d51e4 100644
+--- a/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_dispatch.h
++++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_dispatch.h
+@@ -12,6 +12,7 @@ struct nbl_dispatch_mgt;
+ struct nbl_adapter;
+ enum {
+ 	NBL_DISP_CTRL_LVL_MGT,
++	NBL_DISP_CTRL_LVL_NET,
+ 	NBL_DISP_CTRL_LVL_MAX,
+ };
+ 
+@@ -31,16 +32,56 @@ enum {
+  *               mailbox DMA before calling it.
+  *               Returns void.  Control-PF exclusive, same NULL rule as
+  *               @init_module.
++ * @cfg_msix_map: configure function msix mapping table.  Whether the call
++ *               runs locally on the control PF or as an RPC to it, the
++ *               caller must have cleared NBL_CHAN_IRQ_RDY and switched the
++ *               channel to its polling send path first: the operation
++ *               rewrites this function's mailbox MSI-X routing and leaves
++ *               it disarmed, so nothing it waits for can depend on that
++ *               interrupt.  set_mailbox_irq() re-arms the routing
++ *               afterwards.
++ * @destroy_msix_map: tear down msix mapping resource.  Same caller
++ *               precondition as @cfg_msix_map.
++ * @set_mailbox_irq: bind mailbox interrupt to specified msix vector.
++ *               Same caller precondition as @cfg_msix_map.
++ * @get_vsi_id: resolve VSI ID by type
++ * @get_eth_id: resolve eth port info from VSI ID
+  *
+  * These callbacks are not dispatch-layer setup/teardown: the dispatch
+- * structures are devm-allocated in nbl_disp_init(), and nbl_disp_remove()
+- * only documents why no explicit teardown is needed. They forward
+- * chip/firmware control down to the layers below instead: a control-PF
+- * function calls the resource helpers directly.
++ * structures are devm-allocated in nbl_disp_init(), so nbl_disp_remove()
++ * has nothing to undo. The five responders registered by
++ * nbl_disp_setup_msg() live in the channel layer's handler xarray and go
++ * away with it, so they need no explicit unregistration either. Nothing
++ * can enter them until a mailbox queue is running, and what keeps them
++ * from being entered while the resource layer goes away is the queue
++ * teardown, not the xarray: that teardown has already drained the worker
++ * responders run in by the time nbl_res_remove_leonis() runs, while the
++ * handler nodes themselves are freed later, by nbl_chan_remove_common().
++ * They forward chip/firmware control down to the layers below instead: a
++ * control-PF function calls the resource helpers directly, a non-control
++ * function sends a mailbox request over the channel layer.
++ *
++ * Warning: init_module/deinit_module are control-PF exclusive. The five
++ * resource operations (cfg_msix_map, destroy_msix_map, set_mailbox_irq,
++ * get_vsi_id, get_eth_id) are PF-only and resolve to either a local
++ * resource call (control PF) or a mailbox RPC (non-control PF with
++ * has_net). A function with neither has_ctrl nor has_net leaves these
++ * pointers NULL; callers must not invoke them on such functions. VFs are
++ * rejected by the responders with -EPERM.
+  */
+ struct nbl_dispatch_ops {
+ 	int (*init_module)(struct nbl_dispatch_mgt *disp_mgt);
+ 	void (*deinit_module)(struct nbl_dispatch_mgt *disp_mgt);
++	int (*cfg_msix_map)(struct nbl_dispatch_mgt *disp_mgt,
++			    u16 num_net_msix, u16 num_others_msix,
++			    bool net_msix_mask_en);
++	int (*destroy_msix_map)(struct nbl_dispatch_mgt *disp_mgt);
++	int (*set_mailbox_irq)(struct nbl_dispatch_mgt *disp_mgt,
++			       u16 vector_id, bool en_msix);
++	int (*get_vsi_id)(struct nbl_dispatch_mgt *disp_mgt, u16 type,
++			  u16 *vsi_id);
++	int (*get_eth_id)(struct nbl_dispatch_mgt *disp_mgt, u16 vsi_id,
++			  u8 *eth_num, u8 *eth_id, u8 *logic_eth_id);
+ };
+ 
+ struct nbl_dispatch_ops_tbl {
 -- 
 2.51.0.windows.1
 
