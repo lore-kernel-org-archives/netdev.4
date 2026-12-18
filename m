@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.19.166.231
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797558963;
-	b=SO1vYAxz9hT6XtxCgNqsbfj4Q22c8esjUxDp8OAGGFsZxkt8/zBLsSLbGohAPINcl2XY
-	 36AXZ6GFPH+9AxX1u01I9mTqKh9CQYgywjEQ01RDrkwbW3C2Sp1wx/QJC/wHjLxtYaD3T
-	 ME9V/ddjikzUBer80FKWNnu09VsXLB7qdeNjvp7d6LxVgUEozDbw35wKhVRoIBQEnhe13
-	 AJUnQqQqb/NiLrf/EDobyB7olj6j1NmYIhYlcmmhKJBjDVGgHXPwA1o6wbsZo0XXWtNVo
-	 TFtEZlOWTWG+HyZHr4Q9xna0ec7UB5QaHpwwIfPJ1VcTY7fDZfTqz9aJwiFOyob+Ruw==
+	t=1797558974;
+	b=K9B8Exy9DvCN3TFSdctj6IJWkMnObsTsbtI9zqGZ/soQigfYnJ4PCISITp92vW1NwRFa
+	 tfev4+E9mGDYnthj8/OiX6k9O1Da+vMgWxQynmKqZcqhJyQOmdS7iyjcHzCJ9DFXq/ul/
+	 4g9jKnFjZaeHtzXKAIP0uV4d1ylBs9ACqsjAstqqlwNhlJ9oszEwHH9jjCG/A1CKHyGYX
+	 hib8LueLOvI9Se1is/YnvNnxqZloUlZsFPqiY3o0XLmgMWJMY1/rSciST03ET7ZgYy8rh
+	 0pTAW6kJO5hmZMfjcIU2fRKq4xLpyh7YBNkUnKqBxfmqvHO5fwddbMg8aXOuxUoc1Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797558963;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797558974;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XtF0M4F6c27VeczrqwbKMS6AqtrohKlag1kex8Uv0Uw=;
-	b=Gz0UpEUN1D/e3WcDe8oX9pT8yfeuJDVJy0XcrIo9MGyQvaSF07u4fKUhUPCiAl/apjIp
-	 sT8mdIWT3ehe+TDLLfvrgEQDtFqd/RX6bReEXqZw7VnP3z9Vch5FgK1Q4y7gBHYZHzEeD
-	 L91xnjpsGUWMYFlswkPG3b9U3lA2lPLj5G4aPJ5yfQ0nNSyYBW1KzcZyorlytjzhXpJaE
-	 /P2O4TNKwJgOYCz1uU8Aah8cSYu95Wpkldb7kkbbrptSpKoi0Gg6+FYYTpdm3IgGeDBE3
-	 gCERlCoMvkYBvHOPw+xoIWpKb4uxX2VIKbB1MJig9lbIvRVwKSYFl1ospx8Uhzlyzwg==
+	bh=N2oWNT5ntD9c90TqEoNA/lJKOT7UIoay5igulITbKa0=;
+	b=lIVfF/qLBtd6JFyM/Gm+mPSUr8buLYLezVA/ELS4tG7hfU/kvvtrOEY06uxDiAJuXw9E
+	 /uqHn6q+f1/iy33fiV+JvLsFONzU7prbuscFbOUKJqg8M0+UmKxW4T+bClFgGCyCXVLPe
+	 2jBQX2i5X9Ft5PBW/LKvi8i1K35BLu8dUKFU7CMSE/aA0OhelYJpscG5UItG/wO9BhvfD
+	 f6IP9UyMrSaKo47VnAMoNJpgebhvFMPdMxad4YHEYM7TbxnieM1aRPMUcdPvRoQZ8El1j
+	 iQmYLPTX7krX9WH5KcqrBqbj8wrwIA+GEfGzhgvfV6Qnl85OaN96qyr6gNqic48t+Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k56vALim;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=dkimrelay header.b=LkFny0+I;
+	arc=none smtp.remote-ip=192.19.166.231
+Received: from relay.smtp-ext.broadcom.com (relay.smtp-ext.broadcom.com [192.19.166.231])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81E1F606A33C;
-	Fri, 18 Dec 2026 01:56:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EC01606A692;
+	Fri, 18 Dec 2026 01:56:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EC01606A692
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k56vALim
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD46E1F000DA;
-	Fri, 18 Dec 2026 01:56:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797558963;
-	bh=XtF0M4F6c27VeczrqwbKMS6AqtrohKlag1kex8Uv0Uw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=k56vALim3+HlcT604CjuFBFtBxSuT9Ei6jJa6cj+fgJafYzMlUoWgDuC999gNv3Vy
-	 u9Zu9wAxzvE4KM87B2O0R9cOBF6iAvZ1tTWmp8vudpv+OBYNZoEfoD/IFSvTdCc7Fo
-	 MYgHZOSqusG5ZUlBivA3xEsSiX5vLXjsNWk2e021eKGlJhEB/xZ8hKJbOi37LxJhO0
-	 TgeX0Kimlxl/cqBUiMKQISwt5OJbVGpv6tlq761YBb2LayEJaUgTfHNNOWqoF/pXr1
-	 Tw5sbdOEkyYAh6LFvJuTj1g+iBOtXsoKfOmQHd0sXfCnzjgcVkzen6fGemReYSqjIL
-	 GrKEMNC0H+X7A==
+	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=dkimrelay header.b=LkFny0+I
+Received: from mail-lvn-it-01.broadcom.com (mail-lvn-it-01.lvn.broadcom.net [10.36.132.253])
+	by relay.smtp-ext.broadcom.com (Postfix) with ESMTP id 1BB77C0027C0;
+	Thu, 17 Dec 2026 17:56:06 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 relay.smtp-ext.broadcom.com 1BB77C0027C0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=broadcom.com;
+	s=dkimrelay; t=1797558966;
+	bh=fS2LCd63hkgHMM87KMFEgfXnp0QnVOcNtbJPYLFfJf4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=LkFny0+IrrFhkZekBXorU78wL4icy514vCoYgbWakimoKrwcV4VlTytYcfoMfhUWu
+	 1Ow1QmCeyITg6XOjffeg+mQE1na1NmBgEwfwBlfTDipWuMW0vAThhdKI0GIngtZsCt
+	 oh6SuqOET8fO/0ZfrHspy5gCGHitxe63JQtjcpTU=
+Received: from lvnvdb8054.lvn.broadcom.net (lvnvdb8054.lvn.broadcom.net [10.17.214.29])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail-lvn-it-01.broadcom.com (Postfix) with ESMTPSA id 0CE93AA2;
+	Thu, 17 Dec 2026 17:56:06 -0800 (PST)
+From: "Jitendra Vegiraju" <jitendra.vegiraju@broadcom.com>
+To: netdev@vger.kernel.org
+Cc: maxime.chevallier@bootlin.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com,
+	jitendra.vegiraju@broadcom.com,
+	richardcochran@gmail.com,
+	linux@armlinux.org.uk,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	linux-kernel@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	bcm-kernel-feedback-list@broadcom.com,
+	bpf@vger.kernel.org,
+	horms@kernel.org,
+	florian.fainelli@broadcom.com,
+	quic_abchauha@quicinc.com,
+	mohd.anwar@oss.qualcomm.com,
+	lorenzo.bianconi@oss.qualcomm.com
+Subject: [PATCH net-next v10 4/4] net: stmmac: Add BCM8958x driver to build system
 Date: Thu, 17 Dec 2026 17:56:00 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Imre Kaloz <kaloz@kernel.org>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, netdev@vger.kernel.org,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, linux-mips@vger.kernel.org
-Subject: Re: [PATCH net-next v3 0/2] net: sgi: ioc3-eth: two changes for the
- IOC3 on SGI IP35 machines
-Message-ID: <20261217175600.19db62af@kernel.org>
-In-Reply-To: <20261128155146.2836-1-kaloz@kernel.org>
-References: <20261128155146.2836-1-kaloz@kernel.org>
+Message-ID: <20261218015600.162555-5-jitendra.vegiraju@broadcom.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261218015600.162555-1-jitendra.vegiraju@broadcom.com>
+References: <20261218015600.162555-1-jitendra.vegiraju@broadcom.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,22 +93,71 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Sat, 28 Nov 2026 16:51:44 +0100 Imre Kaloz wrote:
-> These two changes prepare ioc3-eth for the IOC3 of the SGI Fuel,
-> which sits behind an XBridge and has no MAC PROM. They were part of
-> the IP35 support series, which hands the IOC3 window addresses; its
-> next version attaches the MAC property. Neither side has a build
-> dependency on the other.
-> 
-> v2 was tested on an SGI Fuel with the IP35 support, where the address
-> comes only from the property, so the new order in patch 2 is not
-> exercised there.
+From: Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>
 
-Sorry for the silence, various vacations led to overflow of the netdev
-patch review queue. Could you please repost these? Looks like AI
-reviewer was buggy when this was posted and at a glance x86 builds
-don't cover this code so my confidence in applying a 3 week old series
-is too low..
+Add PCI driver for BCM8958x to the linux build system and
+update MAINTAINERS file.
+
+Signed-off-by: Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>
+---
+ MAINTAINERS                                  |  8 ++++++++
+ drivers/net/ethernet/stmicro/stmmac/Kconfig  | 11 +++++++++++
+ drivers/net/ethernet/stmicro/stmmac/Makefile |  1 +
+ 3 files changed, 20 insertions(+)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0675dbf094ac..7b63c42d10fa 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -5432,6 +5432,14 @@ N:	brcmstb
+ N:	bcm7038
+ N:	bcm7120
+ 
++BROADCOM BCM8958X ETHERNET DRIVER
++M:	Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>
++L:	bcm-kernel-feedback-list@broadcom.com
++L:	netdev@vger.kernel.org
++S:	Maintained
++F:	drivers/net/ethernet/stmicro/stmmac/dw25gmac.*
++F:	drivers/net/ethernet/stmicro/stmmac/dwmac-brcm.c
++
+ BROADCOM BCMBCA ARM ARCHITECTURE
+ M:	William Zhang <william.zhang@broadcom.com>
+ M:	Anand Gore <anand.gore@broadcom.com>
+diff --git a/drivers/net/ethernet/stmicro/stmmac/Kconfig b/drivers/net/ethernet/stmicro/stmmac/Kconfig
+index c6559e749c0c..844339e1e7be 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/Kconfig
++++ b/drivers/net/ethernet/stmicro/stmmac/Kconfig
+@@ -407,6 +407,17 @@ config DWMAC_LOONGSON
+ 	  This selects the LOONGSON PCI bus support for the stmmac driver,
+ 	  Support for ethernet controller on Loongson-2K1000 SoC and LS7A1000 bridge.
+ 
++config DWMAC_BRCM
++	tristate "Broadcom XGMAC support"
++	depends on PCI
++	depends on COMMON_CLK
++	select STMMAC_LIBPCI
++	help
++	  Support for ethernet controllers on Broadcom BCM8958x SoCs.
++	  This selects Broadcom XGMAC specific PCI bus support for the
++	  stmmac driver. This driver provides the glue layer on top of the
++	  stmmac driver required for the Broadcom BCM8958x SoC devices.
++
+ config DWMAC_MOTORCOMM
+ 	tristate "Motorcomm PCI DWMAC support"
+ 	depends on PCI
+diff --git a/drivers/net/ethernet/stmicro/stmmac/Makefile b/drivers/net/ethernet/stmicro/stmmac/Makefile
+index e0a41307dd0a..c6c1b4704e90 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/Makefile
++++ b/drivers/net/ethernet/stmicro/stmmac/Makefile
+@@ -52,4 +52,5 @@ obj-$(CONFIG_STMMAC_PCI)	+= stmmac-pci.o
+ obj-$(CONFIG_DWMAC_INTEL)	+= dwmac-intel.o
+ obj-$(CONFIG_DWMAC_LOONGSON)	+= dwmac-loongson.o
+ obj-$(CONFIG_DWMAC_MOTORCOMM)	+= dwmac-motorcomm.o
++obj-$(CONFIG_DWMAC_BRCM)	+= dwmac-brcm.o
+ stmmac-pci-objs:= stmmac_pci.o
+-- 
+2.43.0
+
