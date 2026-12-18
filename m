@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617312;
-	b=PB5Rtxd6lpqf/hcSCQ8l+GCN/C68PubBLGSyDomGAbEEqsJeWE7WO6NXC7NzmSqdxexC
-	 Uors6lTBRL7mEepHLLuemiWpt9YsYFMIft42C89mQHeF9AlESqlu1vpLabe1lqiZP6M7U
-	 MJIHTnPyStA15PLpZn0ipa1VVj/ZJGIcMcr2M6Uu9/MgWsj+ITzOsCj71TuUXmJOdQ6zP
-	 0wWt7WwicP2zrGmKW2v7sixGJ3Tl/FsIsBBCNUt3W/X9K31KLa099IiMCqD5eBB2c7S9V
-	 7ArJ3I75yatOt+BaeWO9A4NwkMggrcb69ZyddDkqGasNtBPXqPd6XGgSbR96r0/MGkw==
+	t=1797617317;
+	b=Higc/8VDrvRppPrHsOQL6QBrUtGwve4jait9L3DosR+TDQevnsVKUYCJ1AuQlDfAGnDx
+	 riBblS/lzS9a00OSJ0yn7Be+lfirxaud9jMw8DBEBl1pTDg8q2gDKzpQbGnPBc7Boe7hY
+	 UQDdiF/rTrVHUoRlsCljTtQDKRwerzI8qqvE/lCFqM2EYKfozKG/nRCc7KKsCpbMdGuQC
+	 JkhkQZry8hMFUuu4EPA9IMNjL0BhRg3GL4BZPjIDAXRBLRbmKOAGclEy/cDxrfkStHKpa
+	 PIzOpeIsj3buPcxXK8oDHhv9D9sqD3kD4EcPcWaiy4HSQZbn0zXIGEY18ChrBcJ+xhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617317;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=svRZkCk5pWtsqH+xs999UXfa09OuOsmdE8oNxtVrtZA=;
-	b=i2SmJyWElyktCNJ1Ei4cdAkw87tgDPHF5r/cFelXNfosFMKmFI21GERqh06VgUAhaDpz
-	 yqEnZswUkHUrQNaBCCEQUYKl0IviK5NdeCbJQPl26bjE/Fl6HFF3eFEKNxc6ojvxQMTPQ
-	 BQCEir9jZCv18aFrQQiJMgaLm96NQeItW/N1tMMt/oDP83B4gBwoJsppNwQVDx4scDMwm
-	 D3FlOkdfl8OjOc1VNbaaFSBLVGnZ7ZsN3rqJyE9CfvfY0jYcrI8U+/Q9IfPLcegwL82f8
-	 jY5wmg+gi3Zj3E3BlZNu0KVqWgCIMAwYctCdVFdOCKddnzqnX4RjKtt0HmiKGhnQX0w==
+	bh=PLwf/Sw1S7y7whmRMazK5BjG+EA4jGNU4jkfETWZzoo=;
+	b=MeQWuj2ghAN1ZMZ+WOqBvuzfBphT8eVoilfsauVKBON2qVLk3IqsKgJAXypOcUx3eLfH
+	 RgsfPYy9ZHJYdwZwQPXBBUqTYu+41jDTHFgpk2UzKrgCZf/pMiIiPMbZ0Hah+T2U3ScZB
+	 Xe3H6aoMClvOOl6IqhsTbCBojvfB6gFrSXioQrrDILNdI+cGDtdVfSrtpxMxZlmDv3zPQ
+	 Wc8PSCAOLGgMQD5hGn6EUMKfsizRnFzuGI8TROoKIpzjqRw7ydfb/VdOLPn3KDq/wGyxB
+	 vPRzuVkPuUdANx06L4zceC4Q4j99dvR/sshflCwfRKmBtJR6Ub6jwe+UxfCJAchITdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QgorWylk;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KzKiyqYT;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 085AC606A32E
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 18:08:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 085AC606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 077CB606A32F
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 18:08:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 077CB606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QgorWylk
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5ffcf160dso2030835c88.1
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:08:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KzKiyqYT
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1aefd1bf74aso710847c88.1
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:08:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797617311; x=1798222111; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797617316; x=1798222116; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=svRZkCk5pWtsqH+xs999UXfa09OuOsmdE8oNxtVrtZA=;
-        b=QgorWylkPV/dEEJZdt42VKX81DmTgnhJl90Nadx/1Gkd2k9yiEAZGvf3zUSZGX65pq
-         /dNz+S3Wd1Z83hvCEjYKLt2g9RHNitP06HSoEBWIS6jsy7CXM1hqT60Igu6hoYmcX/0h
-         TDQ+5HUfD656hNdFsNdMJyeLL4JN8TaTqIdhiJKeC/qxyedMmvXzSJcVavozCyyGkZw/
-         d1ZigNeyrbGpWXO7DaGl0AOG5JT7obb+zXaFmuWJvr0E9RECVw1tlonlHtXyjIcxuAUa
-         PhkDKgPtV1dzWUgWPXOOZ9bPQhhvHwogUbMTEZ9//jo0XH9LYf1L8eEyE0bXb+Luy6Mt
-         yEwA==
+        bh=PLwf/Sw1S7y7whmRMazK5BjG+EA4jGNU4jkfETWZzoo=;
+        b=KzKiyqYTMWihwC4cK+9u/E6XNNag3sTN6l0fgiE33uJDdfMcqvPqJzjjS/ILA7Nk0S
+         5Dj7orKcZnBal0geyAq9sFX6yfCU/qJbylfrTMM/iSy+asIATSHuaUXCAwUOmO24n0IO
+         jNlwB6IO81NbOAsQfLu0NNgB1VUyFMKKth53fkVFpx0lbk8UyQj5jVpGWsPNdcAHmaDa
+         tCta11VgLUN7w4SFD+NEPcmboVwV2EY0rpkFn7btVIah4VhVMrug+dZjmbLLEFMnb1NF
+         +3+DlYg4NHdhd21qZn7VbziBFjondcVArVUCBsKkiN2OFnJryNylL8HbaCdo364/TlnA
+         3vfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797617311; x=1798222111;
+        d=1e100.net; s=20260707; t=1797617316; x=1798222116;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=svRZkCk5pWtsqH+xs999UXfa09OuOsmdE8oNxtVrtZA=;
-        b=G6NMeOR71/EnJnf95wTtvkAT681MtFA1KgwtVcuP695PGjce/uCEUtFCmqERcxcG7P
-         QxqDo5YxsDRCpTVqxF5b+W2zEZERH1aeCQcxUahHluCm9A7u/VPZpW6v//9bKhW99LhO
-         JJL31W2XCo52C4K/TwaBDQc0znPEymTZDU530Gg8fkU/5lavBDHqVcqgvuZ0kN0UdmzU
-         KTZW7irpBqd0xXPxp6Hn51N2tYvm2jlTGJx4IUJD7qstXeohp7mu4npneW2dvPNLL1jA
-         4Wl4t97gte0p8nqWeoHSpqLSngJypJsKdZhV1Cs7PEpIyWP5yDeQ3fRY7hdsV1pSIwR6
-         pIlQ==
-X-Gm-Message-State: AB4q+uFo489eMyjQlcbWdrqVAB52LRpj5yl7H+GgxH9EzkahgySqtknU
-	nLDpppSSZaPVs7boM2PCWf5w1m/B4NMiyzHkuSoMsgvp6iRKDGKPWBwPw6mZ9Q2XHHw=
-X-Gm-Gg: AZFdTZfpQDWB+LyXkoywYQzd2kvKEsNWq5aZcVCn5c8nUYWh2iD/BpO9qMeoC0KYJx3
-	SRCLEH82MY1HQplnxFaEOjYNYhBw5OrnS1kzYtsIarJLvKUYMlC8lJ/5PCsFdURTrvshd1TX2Im
-	kcruOpx3+D6jhmJvwuYNSa/RmpEyZVcC7p5CyUXqe/p8pFRE//c9PCDFEz3hwCUSXocH29bTQ4o
-	ep/zokaFoYAXZ5K3hbOIEITlxZlNcaeUkHIlaHnr56NEqeLD+I3q31be12H8CsVm+MxCOaWWSDt
-	5xpKOKxx/Hj9RhKdC/L/G8AtRbZcHynWVkFztkSU1mJrHXgCUvOTPKDGM8nwkOfd9SNkMxEjZZP
-	Fh2hEwuyQku242qWnh4pMXn+GBdL5wZeyeBwB9kE3cgwv/EMEyM9T2FVjhLYmlyu3hTu0Ft47Jk
-	f7eDv6LJ/WN+y/8/BtHqImwF4uub03ykA1y3P5ULZfmcgIDxUioOJcEPIatGIrhn29EVnCgz87o
-	WEzGYtS2lDfAljSi34nkrN5p9W4TMJBf9Jorsci+l7bO2a3aERhPRVpZuCZJli8rRE9hiufJFXA
-	inEfAIhTm4X96Yy8Kr7zBtLevkTpIP5bjWXtKdoT6p1zQc6X6k9teR5v1igYWpOoSu44K70xSML
-	Qqj68QHcjbeeSPkvBkvprTVE19cgA
-X-Received: by 2002:a05:701a:cb96:10b0:1b7:86d3:3c0d with SMTP id a92af1059eb24-1bc09e42467mr5412373c88.9.1797617310946;
-        Fri, 18 Dec 2026 10:08:30 -0800 (PST)
+        bh=PLwf/Sw1S7y7whmRMazK5BjG+EA4jGNU4jkfETWZzoo=;
+        b=C6vyKFIMNEDyoPgcSKifwx36shIs056cHqu21ph0q5BKQk/+OXZUYUgZr7ueedIFIV
+         lGd1dwnyvRl5pTLbScrfzGfj3dqMgNpL3DrH1uZUpp/grc+XKkSlxZ2Qb/j2ZwE2pxM5
+         9CjQIZMv4y0MTmvqEt87GIH/eQybLDMDh2oz/6KeCB6o5yQ1g+AL4Z7+mp7pbog1PxT1
+         hElG6afJ5X3UsgxwgQGJjoSCaTnVih89RWjI2OKYoZ/uWuxcP4QbxFAUzbjNbeccxToF
+         OGNnCJHcQ4KXfCmbHdZtB7JsXTmvZcMTh0k1GKeyZMmnt0bdagI1qsbj9rGVjqJOyIz1
+         gZdw==
+X-Gm-Message-State: AB4q+uGEut4W73Ledr/BBjLUbiAStvWmzWaxr9UOd8NUwwG8PQaw1eLw
+	YG7JDVnaCdM2Yn+uOWrY5c4Juvq4XS5SL6Q9HGwtsxZ8XvynlNSfq1jXe3y5MWANAxo=
+X-Gm-Gg: AZFdTZf8+uIk2VlRd2LAUiUhHtaXJgYDfnP8iD4qCQHdxRwtQyx+B3Xmm5rhCY19d+m
+	Kv87PYuaV0d18YE46kNn310eAi2OUFJjpncM4aBW11IRt0F1DpRUcKBkg4bt7G92gXr/jJYVElN
+	5MRa+DH6ScXyO0rpwmJvcFxVQXgXnmL26xCPGUd80/bAlu7l+eEQH99B/r/SgJ2SHZ1iq52/3me
+	JburNoXHqtLAZ3V0wWzVlMXO5vSDTa+4IFxFaCUZJB6gt0ZMJ730rTgyesEld8bnEtXkNUQbulZ
+	FGfuWYUokckvM7Oeh/tfMfXqQ9wGcrKhb7SJGf+Veo2CsYCeWM1DdIv8XCia3Ek7kPdtutGLhsW
+	Lb+zlkjtT7e/Sf7bK/xKQHmdB1FwF2F+kBW3QyZw/RMbUV+aGoUsM8fVdKUO7+0FVuKUPtHoeF1
+	p47ZwbPCuFhQbrABcCXt4P3b8KJygUjwd108LX5M/ojzF3+EY+hRWU9xZaMqsufQYgDaAqry9k2
+	zCslPtI0bNCajEvYDncHug9yE+hdDGKrfSHTPZIAdDCsAEvkAOe9DkEbDdygGFGpqCXGTls6G3m
+	qnkWPwHyk18H5mF9sWvHSTu0c27uNZWjk4q+f2TXCRJunfT36II3AWvIxANNp2fscwSbNdgv44C
+	zteakIM9aIqktVRz2HIJQ3r8PhU3I
+X-Received: by 2002:a05:7022:2527:b0:1b2:459d:331f with SMTP id a92af1059eb24-1c074711873mr967634c88.16.1797617315971;
+        Fri, 18 Dec 2026 10:08:35 -0800 (PST)
 Received: from LAPTOP-U20H80Q8.localdomain ([61.1.151.101])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b86sm27377785c88.3.2026.12.18.10.08.26
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b86sm27377785c88.3.2026.12.18.10.08.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 10:08:30 -0800 (PST)
+        Fri, 18 Dec 2026 10:08:35 -0800 (PST)
 From: Jishnav Somisetty <deepspace185@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Marcel Holtmann <marcel@holtmann.org>,
@@ -93,9 +93,9 @@ Cc: Marcel Holtmann <marcel@holtmann.org>,
 	Simon Horman <horms@kernel.org>,
 	linux-bluetooth@vger.kernel.org,
 	osmocom-net-gprs@lists.osmocom.org
-Subject: [RFC net-next 5/7] Bluetooth: use typed skb accessors for HCI and ISO headers
-Date: Fri, 18 Dec 2026 10:06:07 -0800
-Message-ID: <20261218180609.52-6-deepspace185@gmail.com>
+Subject: [RFC net-next 6/7] Bluetooth: RFCOMM: couple frame and control reads to their types
+Date: Fri, 18 Dec 2026 10:06:08 -0800
+Message-ID: <20261218180609.52-7-deepspace185@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218180609.52-1-deepspace185@gmail.com>
 References: <20261218180609.52-1-deepspace185@gmail.com>
@@ -110,147 +110,192 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Read the event header before cloning the event. Keep the pull after
-the clones so completion handlers retain the original header.
+Peek at the fixed header and use one computed header length for both
+the trailing FCS check and the pull. Keep the existing linearization
+in the receive loop and the checksum check before advancing the skb.
 
-Use the declared header types for ACL, SCO, ISO and driver command
-pulls. Do the same for the two ISO data header formats, retaining the
-timestamp choice and existing error paths.
+Use typed reads for the control records. For a one-byte remote port
+negotiation query, read only the address byte. Use the full RPN type
+for the longer form. Keep received records read-only.
 
 OpenAI Codex (GPT-6) drafted this patch and commit message as part
 of a request to implement and test a cross-subsystem hardening change.
 
 Signed-off-by: Jishnav Somisetty <deepspace185@gmail.com>
 ---
- net/bluetooth/hci_core.c  | 12 ++++++------
- net/bluetooth/hci_drv.c   |  4 ++--
- net/bluetooth/hci_event.c |  7 ++++---
- net/bluetooth/iso.c       |  8 ++++----
- 4 files changed, 16 insertions(+), 15 deletions(-)
+ net/bluetooth/rfcomm/core.c | 65 +++++++++++++++++++------------------
+ 1 file changed, 33 insertions(+), 32 deletions(-)
 
-diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
-index 024960e9a..a59bf98f8 100644
---- a/net/bluetooth/hci_core.c
-+++ b/net/bluetooth/hci_core.c
-@@ -4082,11 +4082,11 @@ static void hci_tx_work(struct work_struct *work)
- /* ACL data packet */
- static void hci_acldata_packet(struct hci_dev *hdev, struct sk_buff *skb)
+diff --git a/net/bluetooth/rfcomm/core.c b/net/bluetooth/rfcomm/core.c
+index 66c88390c..49af48eb8 100644
+--- a/net/bluetooth/rfcomm/core.c
++++ b/net/bluetooth/rfcomm/core.c
+@@ -1512,7 +1512,8 @@ static int rfcomm_recv_sabm(struct rfcomm_session *s, u8 dlci)
+ 	return 0;
+ }
+ 
+-static int rfcomm_apply_pn(struct rfcomm_dlc *d, int cr, struct rfcomm_pn *pn)
++static int rfcomm_apply_pn(struct rfcomm_dlc *d, int cr,
++			   const struct rfcomm_pn *pn)
  {
--	struct hci_acl_hdr *hdr;
-+	const struct hci_acl_hdr *hdr;
- 	__u16 handle, flags;
- 	int err;
+ 	struct rfcomm_session *s = d->session;
  
--	hdr = skb_pull_data(skb, sizeof(*hdr));
-+	hdr = skb_pull_data_as(skb, struct hci_acl_hdr);
- 	if (!hdr) {
- 		bt_dev_err(hdev, "ACL packet too small");
- 		kfree_skb(skb);
-@@ -4114,11 +4114,11 @@ static void hci_acldata_packet(struct hci_dev *hdev, struct sk_buff *skb)
- /* SCO data packet */
- static void hci_scodata_packet(struct hci_dev *hdev, struct sk_buff *skb)
+@@ -1547,11 +1548,11 @@ static int rfcomm_apply_pn(struct rfcomm_dlc *d, int cr, struct rfcomm_pn *pn)
+ 
+ static int rfcomm_recv_pn(struct rfcomm_session *s, int cr, struct sk_buff *skb)
  {
--	struct hci_sco_hdr *hdr;
-+	const struct hci_sco_hdr *hdr;
- 	__u16 handle, flags;
- 	int err;
+-	struct rfcomm_pn *pn;
++	const struct rfcomm_pn *pn;
+ 	struct rfcomm_dlc *d;
+ 	u8 dlci;
  
--	hdr = skb_pull_data(skb, sizeof(*hdr));
-+	hdr = skb_pull_data_as(skb, struct hci_sco_hdr);
- 	if (!hdr) {
- 		bt_dev_err(hdev, "SCO packet too small");
- 		kfree_skb(skb);
-@@ -4147,11 +4147,11 @@ static void hci_scodata_packet(struct hci_dev *hdev, struct sk_buff *skb)
- 
- static void hci_isodata_packet(struct hci_dev *hdev, struct sk_buff *skb)
- {
--	struct hci_iso_hdr *hdr;
-+	const struct hci_iso_hdr *hdr;
- 	__u16 handle, flags;
- 	int err;
- 
--	hdr = skb_pull_data(skb, sizeof(*hdr));
-+	hdr = skb_pull_data_as(skb, struct hci_iso_hdr);
- 	if (!hdr) {
- 		bt_dev_err(hdev, "ISO packet too small");
- 		kfree_skb(skb);
-diff --git a/net/bluetooth/hci_drv.c b/net/bluetooth/hci_drv.c
-index 3dd2d8a00..30905dbda 100644
---- a/net/bluetooth/hci_drv.c
-+++ b/net/bluetooth/hci_drv.c
-@@ -64,11 +64,11 @@ EXPORT_SYMBOL(hci_drv_cmd_complete);
- 
- int hci_drv_process_cmd(struct hci_dev *hdev, struct sk_buff *skb)
- {
--	struct hci_drv_cmd_hdr *hdr;
-+	const struct hci_drv_cmd_hdr *hdr;
- 	const struct hci_drv_handler *handler = NULL;
- 	u16 opcode, len, ogf, ocf;
- 
--	hdr = skb_pull_data(skb, sizeof(*hdr));
-+	hdr = skb_pull_data_as(skb, struct hci_drv_cmd_hdr);
- 	if (!hdr)
+-	pn = skb_pull_data(skb, sizeof(*pn));
++	pn = skb_pull_data_as(skb, struct rfcomm_pn);
+ 	if (!pn)
  		return -EILSEQ;
  
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 98070f5e8..0a5034d0e 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -8837,14 +8837,15 @@ static void hci_event_func(struct hci_dev *hdev, u8 event, struct sk_buff *skb,
+@@ -1604,7 +1605,7 @@ static int rfcomm_recv_pn(struct rfcomm_session *s, int cr, struct sk_buff *skb)
  
- void hci_event_packet(struct hci_dev *hdev, struct sk_buff *skb)
+ static int rfcomm_recv_rpn(struct rfcomm_session *s, int cr, int len, struct sk_buff *skb)
  {
--	struct hci_event_hdr *hdr = (void *) skb->data;
- 	hci_req_complete_t req_complete = NULL;
- 	hci_req_complete_skb_t req_complete_skb = NULL;
-+	const struct hci_event_hdr *hdr;
- 	struct sk_buff *orig_skb = NULL;
- 	u8 status = 0, event, req_evt = 0;
- 	u16 opcode = HCI_OP_NOP;
+-	struct rfcomm_rpn *rpn;
++	const struct rfcomm_rpn *rpn;
+ 	u8 dlci;
  
--	if (skb->len < sizeof(*hdr)) {
-+	hdr = skb_peek_data_as(skb, struct hci_event_hdr);
-+	if (!hdr) {
- 		bt_dev_err(hdev, "Malformed HCI Event");
- 		goto done;
+ 	u8 bit_rate  = 0;
+@@ -1617,11 +1618,12 @@ static int rfcomm_recv_rpn(struct rfcomm_session *s, int cr, int len, struct sk_
+ 	u16 rpn_mask = RFCOMM_RPN_PM_ALL;
+ 
+ 	if (len == 1) {
+-		rpn = skb_pull_data(skb, 1);
+-		if (!rpn)
++		const u8 *addr = skb_pull_data_as(skb, u8);
++
++		if (!addr)
+ 			return -EILSEQ;
+ 
+-		dlci = __get_dlci(rpn->dlci);
++		dlci = __get_dlci(*addr);
+ 
+ 		if (!cr)
+ 			return 0;
+@@ -1636,7 +1638,7 @@ static int rfcomm_recv_rpn(struct rfcomm_session *s, int cr, int len, struct sk_
+ 		goto rpn_out;
  	}
-@@ -8879,7 +8880,7 @@ void hci_event_packet(struct hci_dev *hdev, struct sk_buff *skb)
- 	    event == HCI_EV_CMD_COMPLETE)
- 		orig_skb = skb_clone(skb, GFP_KERNEL);
  
--	skb_pull(skb, HCI_EVENT_HDR_SIZE);
-+	skb_pull(skb, sizeof(*hdr));
+-	rpn = skb_pull_data(skb, sizeof(*rpn));
++	rpn = skb_pull_data_as(skb, struct rfcomm_rpn);
+ 	if (!rpn)
+ 		return -EILSEQ;
  
- 	bt_dev_dbg(hdev, "event 0x%2.2x", event);
+@@ -1724,10 +1726,10 @@ static int rfcomm_recv_rpn(struct rfcomm_session *s, int cr, int len, struct sk_
  
-diff --git a/net/bluetooth/iso.c b/net/bluetooth/iso.c
-index e945bd2b3..ff2cd7b18 100644
---- a/net/bluetooth/iso.c
-+++ b/net/bluetooth/iso.c
-@@ -2975,9 +2975,9 @@ int iso_recv(struct hci_dev *hdev, u16 handle, struct sk_buff *skb, u16 flags)
- 		}
+ static int rfcomm_recv_rls(struct rfcomm_session *s, int cr, struct sk_buff *skb)
+ {
+-	struct rfcomm_rls *rls;
++	const struct rfcomm_rls *rls;
+ 	u8 dlci;
  
- 		if (ts) {
--			struct hci_iso_ts_data_hdr *hdr;
-+			const struct hci_iso_ts_data_hdr *hdr;
+-	rls = skb_pull_data(skb, sizeof(*rls));
++	rls = skb_pull_data_as(skb, struct rfcomm_rls);
+ 	if (!rls)
+ 		return -EILSEQ;
  
--			hdr = skb_pull_data(skb, HCI_ISO_TS_DATA_HDR_SIZE);
-+			hdr = skb_pull_data_as(skb, struct hci_iso_ts_data_hdr);
- 			if (!hdr) {
- 				BT_ERR("Frame is too short (len %d)", skb->len);
- 				goto drop;
-@@ -2990,9 +2990,9 @@ int iso_recv(struct hci_dev *hdev, u16 handle, struct sk_buff *skb, u16 flags)
- 			sn = __le16_to_cpu(hdr->sn);
- 			len = __le16_to_cpu(hdr->slen);
- 		} else {
--			struct hci_iso_data_hdr *hdr;
-+			const struct hci_iso_data_hdr *hdr;
+@@ -1748,11 +1750,11 @@ static int rfcomm_recv_rls(struct rfcomm_session *s, int cr, struct sk_buff *skb
  
--			hdr = skb_pull_data(skb, HCI_ISO_DATA_HDR_SIZE);
-+			hdr = skb_pull_data_as(skb, struct hci_iso_data_hdr);
- 			if (!hdr) {
- 				BT_ERR("Frame is too short (len %d)", skb->len);
- 				goto drop;
+ static int rfcomm_recv_msc(struct rfcomm_session *s, int cr, struct sk_buff *skb)
+ {
+-	struct rfcomm_msc *msc;
++	const struct rfcomm_msc *msc;
+ 	struct rfcomm_dlc *d;
+ 	u8 dlci;
+ 
+-	msc = skb_pull_data(skb, sizeof(*msc));
++	msc = skb_pull_data_as(skb, struct rfcomm_msc);
+ 	if (!msc)
+ 		return -EILSEQ;
+ 
+@@ -1787,10 +1789,10 @@ static int rfcomm_recv_msc(struct rfcomm_session *s, int cr, struct sk_buff *skb
+ 
+ static int rfcomm_recv_mcc(struct rfcomm_session *s, struct sk_buff *skb)
+ {
+-	struct rfcomm_mcc *mcc;
++	const struct rfcomm_mcc *mcc;
+ 	u8 type, cr, len;
+ 
+-	mcc = skb_pull_data(skb, sizeof(*mcc));
++	mcc = skb_pull_data_as(skb, struct rfcomm_mcc);
+ 	if (!mcc)
+ 		return -EILSEQ;
+ 
+@@ -1860,7 +1862,7 @@ static int rfcomm_recv_data(struct rfcomm_session *s, u8 dlci, int pf, struct sk
+ 	}
+ 
+ 	if (pf && d->cfc) {
+-		u8 *credits = skb_pull_data(skb, 1);
++		const u8 *credits = skb_pull_data_as(skb, u8);
+ 
+ 		if (!credits)
+ 			goto drop;
+@@ -1886,20 +1888,21 @@ static int rfcomm_recv_data(struct rfcomm_session *s, u8 dlci, int pf, struct sk
+ static struct rfcomm_session *rfcomm_recv_frame(struct rfcomm_session *s,
+ 						struct sk_buff *skb)
+ {
+-	struct rfcomm_hdr *hdr = (void *) skb->data;
++	const struct rfcomm_hdr *hdr;
++	unsigned int hdr_len;
+ 	u8 type, dlci, fcs;
+ 
+-	if (!s) {
+-		/* no session, so free socket data */
+-		kfree_skb(skb);
+-		return s;
+-	}
++	if (!s)
++		goto drop;
+ 
+-	if (skb->len < sizeof(*hdr) + 1 ||
+-	    (!__test_ea(hdr->len) && skb->len < sizeof(*hdr) + 2)) {
+-		kfree_skb(skb);
+-		return s;
+-	}
++	hdr = skb_peek_data_as(skb, struct rfcomm_hdr);
++	if (!hdr)
++		goto drop;
++
++	/* Allow for the optional second length octet and the trailing FCS. */
++	hdr_len = sizeof(*hdr) + !__test_ea(hdr->len);
++	if (skb->len <= hdr_len)
++		goto drop;
+ 
+ 	dlci = __get_dlci(hdr->addr);
+ 	type = __get_type(hdr->ctrl);
+@@ -1910,14 +1913,10 @@ static struct rfcomm_session *rfcomm_recv_frame(struct rfcomm_session *s,
+ 
+ 	if (__check_fcs(skb->data, type, fcs)) {
+ 		BT_ERR("bad checksum in packet");
+-		kfree_skb(skb);
+-		return s;
++		goto drop;
+ 	}
+ 
+-	if (__test_ea(hdr->len))
+-		skb_pull(skb, 3);
+-	else
+-		skb_pull(skb, 4);
++	skb_pull(skb, hdr_len);
+ 
+ 	switch (type) {
+ 	case RFCOMM_SABM:
+@@ -1951,6 +1950,8 @@ static struct rfcomm_session *rfcomm_recv_frame(struct rfcomm_session *s,
+ 		BT_ERR("Unknown packet type 0x%02x", type);
+ 		break;
+ 	}
++
++drop:
+ 	kfree_skb(skb);
+ 	return s;
+ }
 -- 
 2.43.0
 
