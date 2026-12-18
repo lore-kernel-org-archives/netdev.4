@@ -1,87 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797620668;
-	b=iXIr8qBt1NV6VHzokvGqUjHugU6nYJ1mIG3Gt/PIq8n38ywytHYr53OjoPDBktIBit2p
-	 B7xKR0jbrdyW12ThnPQq/Y+czbfUSoVrNkTMl3U+DEVpfmwUBxXZCpGDureU0N0XwZZiv
-	 UL1bRsG2jrGJAI6Ws60XnJww34YLmaswJfVhD4jTv/r9w44weKvOUUGEreC64AN0X4FLM
-	 7BLXtJIqx0lVbshCvYhqYlnwh/dRJRRYCfNirJdoF9LxYukEbqtWz/DzowalgJqVUW0sh
-	 QFhLG45P1oqijTud7QE2OtD5MtDFwiHpVokUOw/kA8AUT9OY2orfJrMj9rHVOIcoCvA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620668;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=xsEsitKp9Qm+p1T8E/A+coHgMKb20xsiDBVz9DXXTKU=;
-	b=U/N0lbscZiLt71kD6TRY2OplS98TEYbwK+NqVTQp1+Is96H+NYToOSjfkAjRYwbpwO5b
-	 CbJXu56qJsmSD2VQcp+HTM3JX3H87EtYZkqpOF51P8D01NMt1UHXhih6qmHC2zm+mfitK
-	 W5a1IoKHKbeAFLezLA+KFW6shULuCBFPte+y1QwtMo7TYhRH6eGHUp3OxHQgnf+iiQSOC
-	 PFv7ooAvSMx8q62hmhE76Rf1PEOQNNVjd/1GHcpW/L/jsOQgBS3GKf5txSgOM3Kpf9rLY
-	 4IEEjl/27dF3Qrapb+1ZlETA6RvJb19x9pWELhFZgt7dCIkBnzHnyeIN4z31vpojuRQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZsxpBG+Q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797620786;
+	b=HfC7rbAcbRvsomgU42ixnD/SayEa/I3SMurYA4yl/tgGUselkkZ8x0zZR0ax7q6bXTee
+	 zpzNCVLluxTtGlIUON33QQE8c8NLcsCYl46KfSglqIK0QjbC03nrzepu17wZXAbylqrAh
+	 lc8G092tYVMKVqH2h6VxM+DRFtqOobpAWhW9gwmOPzPsIoi+pd1/++ceZGa/iqI9PE0EK
+	 FNLlh40at1dI7zaIJ1azw/I3UqV/JCUpv+q9m1AhbWR2cSUKs69C2uT2Lva3gN2rHznTF
+	 MFH2FKiay0f2rjO5ahm0W5iebmh37xonWzLGRkEAaY+VBi+CWWuxB9r56OUAhbSpuHg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797620786;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9KNajXaLql/gmBspV3MgzPyvZbr5CRcKA9Cf+j7p/Fs=;
+	b=bK28vfF+1o6h1Vxu9eYJJs3woqc43ks13qjXHZHw2UQsSZSbUxaIg0qz/aQAzH0e48JH
+	 l7z40K8ZEx/Qd8N9srQVHMoAlSQxbuRGmMlrO5gXFdKXrsYQV81dYIzB1FGZIK2rsdXUa
+	 bA8cFvr2KlQPsG0PekwIkgVeDtJlJXKDjCdjJnFN6lqh8vqGkKRbcQWrot011A28gg+XV
+	 qHH5awwslCjwJuG25m4s4RrVTcnrcbo6gQiV3ExSu7aNU/C68sezpluPH0AcP2ekruckf
+	 9MbJQcCyrMNNGFBH0WrflD9P8B32IXNTHCVMv5NgA8yrR9NOVnjE92lqtU46Wvfx0fA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=t0.technology;
+	spf=pass smtp.mailfrom=t0.technology;
+	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=eE69ggKL;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5015606A6A2;
-	Fri, 18 Dec 2026 19:04:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5015606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A06606A32E
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 19:06:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1A06606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=t0.technology
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t0.technology
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZsxpBG+Q
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 5353820127E;
-	Fri, 18 Dec 2026 20:04:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797620665;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xsEsitKp9Qm+p1T8E/A+coHgMKb20xsiDBVz9DXXTKU=;
-	b=ZsxpBG+QdaXHcWjObLOMOp3QdXQwtd17/23BZ87WSrjiQfp2z2DXVI4/K0hNXUfFvxatw0
-	QXAvGuLaYczD81VRd6QZESkfKO45u+lrOPREcgSvYQnc3E07DXjzS75Bvhc7KwYZT9cvYS
-	dvSVML3uPvtK18Twrjwe7iHwkNNctUkm+X3U/vNk/LDRvXRw988xkCOSeudTkaSLqTvmL0
-	cHUYCA57PqObnmmZ0Jk48CHEPLN5RhQoe0/Hi/phfH9TJDr0Uas+k+SEZYB/5en0igc0SW
-	j6KwVBfAMhghtxBFSXTDXW8UMzfe37Fl25cGt0wC8qQILvRHm74DEP9BWtpQnw==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797620665; a=rsa-sha256;
-	cv=none;
-	b=fXSDPR3Ds5y6n7mHzg9PXRLhagi21IiopSgFMhib7cxS0HLXgU5pUjfRKVn9N8ueWCixE9
-	G2oWF3oxdKNJ7MGF4OltFu2XjZXThyqzBB7Kld6mdOtGy5OvDePBrTQ9HvAbN0vymUFQok
-	QptkIGgIjjD5lxnN9o/DJMy1RjMKdni23hXImlKe7XtyL+4Y9kIl4fP98EOnlOKLVy6WJW
-	Vch7vMwtdAxF/FzDz5YPeUTgJc+T9u3NX9YsbYr4ZXhYzQ//tWSXb9bA/xL8g/+CSd7LP2
-	UllNAv3ROgJaSa1OmcQ+Ly4OwxR+8Ce9dEakWW7aWV16iZUcL1qH/r+62x4NQw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797620665;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xsEsitKp9Qm+p1T8E/A+coHgMKb20xsiDBVz9DXXTKU=;
-	b=KRDdstztu+Ux8yYPU5JlqgkRk9RNU3trssEHE+LbiwMU3tWB9DUPzXYXATFcQVmHxzVInq
-	WNoL0aakUb6Ccky0HIPCJqZ4qvKRGnnSJdaZswOARfqjST7ppGR/JtO+0LTQnlmcZ2zxol
-	3IC7NuKZAEGnmtB6gh6OtLQXhXZa/r5OA5IrofzLt/Dnu/8W7I0WZR6NsqBdn4HIOasjHE
-	9uuGd3LtJCcJqNpPhDdOIoEBnXMIjWSQabJzOBAcdXbr8lQN507Q+1xFTqGXyC/+gpCr5b
-	bQSe6FlexAELfe5ZmPpYPMxXFI6o9yGCgdSiSsubFbEDEm18vuN5MKqILfQ9DQ==
-Date: Fri, 18 Dec 2026 20:04:25 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev-bot+sinfo@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
-	linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net, 
-	kernel@pengutronix.de, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, 
-	stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>, Cheng Wen <wencheng@xidian.edu.cn>
-Subject: Re: [PATCH net-next 1/8] can: bittiming: register_candev(): reject
- unusable bit-timing constants
-Message-ID: <20261218-hippo-of-imminent-snow-c45bea-mkl@pengutronix.de>
-References: <20261218111320.787409-1-mkl@pengutronix.de>
- <20261218111320.787409-2-mkl@pengutronix.de>
- <179761102637.382735.18258776849428041243@kernel.org>
+	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=eE69ggKL
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f01f296937so19867575ad.3
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 11:06:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=t0.technology; s=google; t=1797620785; x=1798225585; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9KNajXaLql/gmBspV3MgzPyvZbr5CRcKA9Cf+j7p/Fs=;
+        b=eE69ggKLZTAWxofcQTt/1Qb4j/rkcyWzPPOljhsbbwIg62o3QTVz+Ktvt7+Isxz35S
+         48ZIw4UG1+O1B8994wCUIvDZjmso3xYdAwNVbuCtWZXjCz4gfF3DvYD2Gi8q+UeC7ZlU
+         lAchaQ8Vklm/bUuwP1HhU8x59CH2vg7r/U4xwxXXJGij4eJ3sX6duaWmo/6Zwi6biRjP
+         X5DUWGCGhqW6t3jj9ojz5P9Ku0CXw+bOMCdeA7nte6ibmNzqnUWgSBSBot/9Z3VZNoRR
+         7JBgxDxt+RTL40Hx4xr8rsoPCVnx7YVRitZtn26UQ0rylOTZGdip3JiwmIUtwRkFPf2v
+         Iq4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797620785; x=1798225585;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9KNajXaLql/gmBspV3MgzPyvZbr5CRcKA9Cf+j7p/Fs=;
+        b=njlxe7xtB6J75rzsbihKpG4VVxtKgEAzF9E5hlaWOPy6kq6pJVOvFUt2ZdIa/YsS8+
+         gVyRm0Jwv5dJYEf6UbJ/Pz5zpndgAfv/5RMQ+ZXLHcyuLUz6N/u37+PCIwGNyZDTiiyo
+         B7YHFWiKFlLhtCyY3tWJXcaIWGIAzrI42Pg863y9b4FZMzeE1uVtGq1/kqTLHvvejims
+         TYf9i0CJedfq4/aliBncU/jtiVEPNAB2fhSCWweWKtrl6MykjLkgUxjCLBSzmzRhcIW7
+         Yfbox6yCxUcZ3EyDH6O2lbHOoStkRO2S7rwrzVXcjpymx6claltMqSE9LP640xfro2ob
+         YTmQ==
+X-Forwarded-Encrypted: i=1; AL+hErFuOa+KtiFCIPrrHvIqXg+3W6d1BfObgeadA7rzqgtsqBtkI1MhC96SXGmM2XZXwVn+gT78NQw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0+mmaVkMlF7isQXDX1mjYJ1mcOVQ8vkpmTk9AFKvUmPF8NTpT
+	LdXADwKR9hCsxzSfqAL+qytujo9QOaMrGqI6j2DZFWRpYlzl++Hywyeeh37js2JAgKE=
+X-Gm-Gg: AZFdTZdUEChtBcadFGeTHcI+w+3TsCTsbYXbdHochaf8zR0IoLyxdaDvW2AjEkRAAHy
+	NRn7rIuKRApik8JKcERGSYxJ5Xx+ay9S+xO83iTDZaBrGLWIJtTYDtsttZQ65VBd6vQoxoXbQQI
+	ncoM4r84J9ui0sjY/EE2E6DgAv+8Wwp30CmxfW/Ntwhi+V2qShIjADn7kUm0BW8YgKbgil0Kr4n
+	i01ZHFPv2Lf4owq3hfACyzfZOIi3OmQmTzExUIMQT4fNDf1y+lgk3FlB/SafLNqjc0B+LUbwqnL
+	xWWiDe8rsLe/v9hXOsfIHVSZv05wChxcm452oijSBly+bD4vECcM35xwN9eNjDFoO0LU8S84EP0
+	V9vz2JugLgAvHgZqXXbQMM/uvFs+1JtDn9Ou0vcMrXISjVGitD3u0kD20Tpceax5OPAl/5IcyY0
+	YYQaD9wsQURB6VQdAyXaww0vUG48pNrINvlj+0eb9YyHRUKSjH44xossjrIM/k2frYWb6Qh6TmU
+	IM9J4PgAiofb9PBeCb5m92hvgdUGR+7/gjoM0rCn+3B8Z6YgI067lK42LKXEfD/RS658Vvuh4Sf
+	VRmX+Nt2bHcoknQ5rrs+490dzWVsxrvoQ/GlvUMQH7joDA3dS2TDoSqTymM849HnB1sCOyXYE6n
+	vVT2Qyay22A6Kqw==
+X-Received: by 2002:a17:903:1848:b0:2f0:340d:ddb1 with SMTP id d9443c01a7336-2f56b51cdaemr27702945ad.13.1797620785026;
+        Fri, 18 Dec 2026 11:06:25 -0800 (PST)
+Received: from spillway.. (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f56332eeedsm28061565ad.22.2026.12.18.11.06.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 11:06:24 -0800 (PST)
+From: Graeme Smecher <gsmecher@t0.technology>
+To: fourier.thomas@gmail.com
+Cc: aleksander.lobakin@intel.com,
+	andrew+netdev@lunn.ch,
+	anthony.l.nguyen@intel.com,
+	ast@kernel.org,
+	bpf@vger.kernel.org,
+	daniel@iogearbox.net,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	hawk@kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	jacob.e.keller@intel.com,
+	john.fastabend@gmail.com,
+	kuba@kernel.org,
+	maciej.fijalkowski@intel.com,
+	michal.kubiak@intel.com,
+	netdev@vger.kernel.org,
+	pabeni@redhat.com,
+	przemyslaw.kitszel@intel.com,
+	sdf@fomichev.me
+Subject: Re: [PATCH net] ice: unmap the fragments of redirected XDP frames
+Date: Fri, 18 Dec 2026 12:06:17 -0700
+Message-ID: <20261218190616.53408-2-gsmecher@t0.technology>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261218102918.88855-1-fourier.thomas@gmail.com>
+References: <20261218102918.88855-1-fourier.thomas@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,62 +115,15 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="vo2hb4nksutsybid"
-Content-Disposition: inline
-In-Reply-To: <179761102637.382735.18258776849428041243@kernel.org>
+Content-Transfer-Encoding: 8bit
 
+On Fri, 18 Dec 2026 11:29:16 +0100, Thomas Fourier wrote:
+> The fragments of the frames sent by ice_xdp_xmit() are mapped with
+> dma_map_single() and marked ICE_TX_BUF_FRAG, but ice_clean_xdp_tx_buf()
+> only unmaps the ICE_TX_BUF_XDP_XMIT buffers, i.e. the head. Possible DMA
+> mapping leak in ice_clean_xdp_tx_buf().
 
---vo2hb4nksutsybid
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH net-next 1/8] can: bittiming: register_candev(): reject
- unusable bit-timing constants
-MIME-Version: 1.0
+Confirmed: fixes mapping leaks on an E810 with 9014-byte frames through a
+devmap.
 
-On 18.12.2026 16:23:46, netdev-bot+sinfo@kernel.org wrote:
-> Hi!
->
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
->
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
->
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-
-This PR is obsolete:
-
-pw-bot: cr
-
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---vo2hb4nksutsybid
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCayWDtgAKCRDMOmT6rpmt
-0j8ZAQCfbPmf3zRI70DFhP4WuKXKRaWACauNrD8WsvZYSZYvzAEA2v40WDgHLy46
-DX3N1AeqMTXM1+3DfKgJO43+PPK26g0=
-=LNPe
------END PGP SIGNATURE-----
-
---vo2hb4nksutsybid--
+Tested-by: Graeme Smecher <gsmecher@t0.technology>
