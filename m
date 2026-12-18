@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617686;
-	b=h1yfEfU5fjYSGYJHMEeuEzjATEitLLofnoItBpQdotHAt8lNzbA4PqQ09h47DUk3dMfZ
-	 Ssv5TlzxKTOFPMfn0JQMvCW8D7DRJFepkak1DcYvxTqwSCwzPw4f4Q76AkREL0P4MagML
-	 Xg25cfAC2Z+xI2O2TVmcNhNbioJvOnOKdo9zQsqh94YC7txUh7weC6IruVCHgj/UXZV+K
-	 znIkoFczmyFHUhg83IIs5UUrfQJiemPooKU77icxoyxQ7eB+wTt+rTu4MtD3x5TYGuSeR
-	 yf76qCDUE/ImVnJzKLkbPbYO4w74JaUdl5IDsro30aDf9JuFy1G+FaOUsSQSEb5Jswg==
+	t=1797617852;
+	b=Ckyb7wyXWMRT27uBtx6+BmZnKOT/Ik54jevWP+ZXfafQAbVXcgiLsXNn2zD2AvTM4FYP
+	 7UlXEpgtb78F0U85voft7RQO7zqWFA28dtC6u/attsNnU08EhynkUdJ7gKa9TSK10Zjq9
+	 tHxjk7J2HzhQ7RGOrfKTiB4bE80YZWpR1sMifNPChYNoBFhtIb6DiDjLxpXhpV+pZVX1J
+	 mPdm6lGCEgsUJJfnaEGWClW+nXpcTLtupiSMgnIef+pyo/b78e25cm77TsCnAT4jYybGY
+	 SqW+7d+TbLiNEd8Ivx0HgmuVXX8JTqslnBru862ziYKD7wl9SDk0OKKoiFfEhDyKT3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617686;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=lihvp68dZs5Tm/826eW4skT3deeHXIXVoEfs9iDDVgs=;
-	b=GU43KesyfR8RX3EzXXYAGz+eXI0dqidnUxLvJDx6PiekqMvfjBNXLEs4iTVkGg8IvopO
-	 MQEnaENaVdDf7hTunOW7PsJYM2Bp7M04mvpk11Vttd0Lm6U2A4DoXl5bL+7uRGDpQPXxu
-	 nwf4UWowHZ6FAzDWoJw1vV03uPPtLBBWe/bHZedofLVG1ZmcVWsqmRiLgLC9fQC259qmF
-	 pjJGSXT9Rex3D5Z7NovGMp0wrI2GO/aEkY14uYwtW+UpqE9lMSSImul/9yZ8NKInxc995
-	 kEGk/05fJW8N7+4va7Et7nlkC4sVUDrvdB0hmjm65LGeSXx6rgAU6u/EgfrsQB4wAmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617852;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=jfg6nuRFz39/pAG8OqPTIDJ8tsj3j+VEa+TqaswAgDE=;
+	b=NmDrIVugwgOcCeLc8E44AeY5a4XWeYlHxzhdtA5qbk2OQYexPz0BgROxG8Zr7mgC2ncO
+	 l7S5wfWn3xoQND+PWNcub59gesD2z7K88gfnbZVwiXIx0FXhJvOcgxT8bLIwG5T2W46Y5
+	 +gHtCTC8CL2WoaXV+vNtU9bAiwu0WgQiG9A9yAMsZ9dH2j/qm4Yd0fwoc1EYE89Deu31x
+	 m3E9BPBTNXaxgVneBENm3/2MfK94ZEVsj852d/KDz+r3AatJocb1LZt5Pw8u+3EXTp7Pt
+	 0AbqfqtXwT3RbsVcoMu/S2PwoUH4naUZJxypqQU1lyuku+uaFp3cZu69nekraGLGO/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PMnb5hXj;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FqYWgNd8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9F81606A336
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 18:14:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9F81606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10D21606A32D;
+	Fri, 18 Dec 2026 18:17:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PMnb5hXj
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 822144E41A25;
-	Fri, 18 Dec 2026 18:14:44 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 567A96044E;
-	Fri, 18 Dec 2026 18:14:44 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 22E7B103C1455;
-	Fri, 18 Dec 2026 19:14:38 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797617683; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=lihvp68dZs5Tm/826eW4skT3deeHXIXVoEfs9iDDVgs=;
-	b=PMnb5hXjrSzbxE5BnpryVifX5/0Dn4g12n7ZAjt7+CW2H4IN8QNxv4QWarvEpyrGqOycNv
-	mSk1sWMaWs0g/byllhMgGQATKfEq6pFzLxPKMGpuc61XWLECTRcLH9FfQsLVTSGs6gdny9
-	/zNwBYOfRGEFzfLC2RxzgpyIDON08O15ZPqwuEPBo0/VcY4L0kMRM7tFnvYqAIxiciR2vD
-	sDw2+Noi6baZvmX7y2hUHJfz1AkulTnuEYeMs22RGmnNIy5WZq/93p1lNjalz39HaS+kjr
-	xrBXfcIkeD8WDpT3w61biDTfGP9CKqJhTqYBCDhTFeXLOKTCjs/W9MUXg2lSFw==
-Message-ID: <b34cdc08-9ea6-49d5-b7ab-5ce779e0d7da@bootlin.com>
-Date: Fri, 18 Dec 2026 19:14:38 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FqYWgNd8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6C6F1F000DB;
+	Fri, 18 Dec 2026 18:17:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797617851;
+	bh=jfg6nuRFz39/pAG8OqPTIDJ8tsj3j+VEa+TqaswAgDE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=FqYWgNd8R7O7v5Qkjs+kBj8qL/n5WWfRn2rcWRG+Kwr/CF0WVohDkQ6xv66wkGppI
+	 OnEuY9u/NI5yzTbpqek9t6uHjBooQTW46hUzX/MXE/RECXSHtbeOxs63kGQwXXOeVi
+	 lnWmh2GICZlstRMA5cZQPw9dQ3kcq5P8xlVp2mOiidcRlv24f/W2a3rbCvPU5DC4SE
+	 UsRqsRmT75eBWQqeI7W89a7WygqfIa5Tn9numlw380SgOKFjJWKAmWsA+0UcQ+LNBi
+	 XDSDURo/Cj5MxhvolTCL4NPVPp1vxBFXaB06tJifIkFxADuxhcAQCu5vWkdYAEOEfM
+	 RdGgpKJ05HF5A==
+From: Imre Kaloz <kaloz@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	netdev@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	linux-mips@vger.kernel.org
+Subject: Re: [PATCH net-next v3 01/13] net: sgi: ioc3-eth: stop handling events after an error reset
+Date: Fri, 18 Dec 2026 19:17:17 +0100
+Message-ID: <20261218181726.27496-1-kaloz@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <179690360152.3148.11476494728374563548@kernel.org>
+References: <20261207115005.32526-2-kaloz@kernel.org> <179690360152.3148.11476494728374563548@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,79 +65,21 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net-next] net: pse-pd: report searching for a PI that
- waits for a PD
-To: Piotr Kubik <piotr@kubik.pl>, netdev@vger.kernel.org
-Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- daniel@makrotopia.org
-References: <20261218161229.3766387-1-piotr@kubik.pl>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261218161229.3766387-1-piotr@kubik.pl>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+
+> This covers the call that ran ioc3_error(). Is the next call to
+> ioc3_interrupt() also covered?
+
+Yes. EMCR_RST clears EISR. ioc3_error() and ioc3_timeout() reset the
+chip in ioc3_init(), after ioc3_stop() and before the RX allocation,
+so after a failed reset EISR reads 0 with EMCR and EIER off, and a
+later call of the handler finds no event to dispatch. Any event that
+latched in the window between the acknowledge and ioc3_stop() is
+cleared by the same reset. On an SGI Fuel, an RX event latched before
+a failed reset reads EISR 1 before the reset and 0 after it.
+
+v4 notes this at the reset in ioc3_init().
 
 
-
-On 12/18/26 17:12, Piotr Kubik wrote:
-> Under software power control, the PSE core powers an admin enabled PI
-> only once its PD is classified. Until then the PI has no power, and the
-> driver reports it as disabled, the same as a PI that is admin disabled.
-> IEEE 802.3-2022 30.9.1.1.5 reports "disabled" only for a PI that is
-> administratively disabled; an enabled PI that waits for a PD is
-> "searching".
-> 
-> The core keeps the admin state of such a PI, so the driver cannot tell
-> the two cases apart. Report searching in the core when the PI is admin
-> enabled and the driver reports disabled.
-> 
-> Signed-off-by: Piotr Kubik <piotr@kubik.pl>
-> ---
-> Tested on an SDG-9000 board (MediaTek MT7988A, two Si3474 with the
-> interrupt support posted for net-next) with Linux 6.18: an enabled PI
-> without a PD reports "searching", "disabled" after an admin disable and
-> "searching" again after an admin enable;
-> a PI with a PD reports "disabled" after an admin disable and
-> "delivering power" after an admin enable.
-
-What?
-
-> Not tested on other than si3474 drivers.
-> 
->   drivers/net/pse-pd/pse_core.c | 9 +++++++++
->   1 file changed, 9 insertions(+)
-> 
-> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
-> index ae31175921a0..d7cf4de5df8b 100644
-> --- a/drivers/net/pse-pd/pse_core.c
-> +++ b/drivers/net/pse-pd/pse_core.c
-> @@ -1745,6 +1745,15 @@ int pse_ethtool_get_status(struct pse_control *psec,
->   	status->podl_pw_status = pw_status.podl_pw_status;
->   	status->c33_pw_status = pw_status.c33_pw_status;
->   
-> +	/* Under software power control, an admin enabled PI keeps its power
-> +	 * off until a PD is classified, so the driver cannot tell it from a
-> +	 * PI that is admin disabled.
-> +	 */
-
-The comment is hard to read, or maybe it's because its Friday.
-I think you can drop it, the code is enough to understand it.
-With this you can add my R-by.
-
-> +	if (pi->pw_d && pse_pw_d_is_sw_pw_control(pcdev, pi->pw_d) &&
-> +	    pi->admin_state_enabled &&
-> +	    status->c33_pw_status == ETHTOOL_C33_PSE_PW_D_STATUS_DISABLED)
-> +		status->c33_pw_status = ETHTOOL_C33_PSE_PW_D_STATUS_SEARCHING;
-> +
->   	if (ops->pi_get_ext_state) {
->   		struct pse_ext_state_info ext_state_info = {0};
->   
-
--- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
-
+Thanks,
+Imre
