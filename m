@@ -1,58 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584942;
-	b=3rfAJtPAPqluW1rdw8zE8q6ToyqcboodjtbSz4rHKDs9/CjpOMuLGpPcta2ZLjMWe5hv
-	 Z50pWVbAhuXN70lrDskowFTh1IpQCKHOarYb8V2pUjRToBKKD50uS721NuCriGyb/RZIX
-	 9//9jhLq6Ds4bARv4fryKyuZHoZWDfXPvNd0J7VGl3OsdikR9Vt6Qy0fRmn8i1EVKqGXQ
-	 iGSDHlmj3tSfSZiJi4iGw7MO7lyTX3N2QiUbZJ3RPXnEvb2P54bqBPqoUt7XaB6wsTNap
-	 G+PJluu0uDMpiTsW3uoR/NoaVusRanip82dl/lHn6loLnCAnzbsdNU8DjUdktr7gNdQ==
+	t=1797585141;
+	b=L7/8W9YMwp/UNhMZe3qCE4DFDhrgJGiX5PL+MDtyhFn/isEwpsEV0ZQmqYpWU3mW6qTL
+	 enj80/urAW5iLvvHGrnBCPfsKm+5ziynXDcGa5izIK1dUnVsl5CYF2xk19qWvoESWjUHk
+	 M6g3bR/kCY+y4QMA0qTPe5pqcsQPDyyl+uIlQPRL3J5pNGg0HcKBNJtnNYjgWTYQLjfjm
+	 SgTjuF6DKZmCBFs0w0D+CO0K4ofnstSAirtvKLHm9bAsKXIMoMqTzITPpQ7JrkXjpJZhT
+	 JcIvez/tP0S77iw6YgU7XM+FncFlYSGAPl9rSHtLsYj5GAROnIXz0KOvBOdmKSZ0y1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584942;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3iE0VdLm4X0ep+eo+sgXdBpUd2F5YuBcAkPySnNpseg=;
-	b=d35C3CEvl0sV4LRxppRk0tmskFr9n+r2paaR9K/S2uQkktnP1qji4cMQGD7xC/jMZwR+
-	 /3GbcvmfiYjjMkdXyvpNk7goKm+KV8ZIrMIbjiGAuuHntdXSJl02BL+WRkCnzE3P1spmp
-	 9XBRXU36HtjiKMit1+ceZU5016fY/n3z7JZHiqgdCNr2TnA8WwTvJQol+hKUbaaR18aYe
-	 1HqFbDtxhSF8XPqgOJSjiw0T1ODXhHvcpYxvzMPBEe+20r3i1yUzkPuoMsvaI+J88SCsK
-	 XJ1Rwf3mz9Mo/+UEds7PZHTzUg4ty0WO8aeoStj38ELHSBAaUWyrez6a82006ON1GvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585141;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Kgze+7r/u/F+oF3yrtIymvsaEZnotd+9GlAIcDfT4lQ=;
+	b=wPL9erQCSjzx0FMRUasT0QsKbzjIeXLBFBMRIk5pugohv7px8PpC0hlAkwxB/KBXyuFi
+	 WccRX0FWj7mQICs1rdlMUrspZ/UxB1pjulp/EV6c1PR/LUfdPVZRxQqgxLQfPnDg+nTz9
+	 7L+hSMn4aTYZ2wBlpQZtjQCcSOqbAbtTuAle2d/XaqkxHdEapud2M95E5pduxat6iNVBH
+	 dtwXoJP7X1dmJYuVPofeD/ZkEZPZnBv8GkQ0LuZ809cZiL4CqRvL03FxowlspOouVnHBw
+	 ggfdToaxLFNTygohyUFnZizut/saHctGzJZfLnMh7Yl6N/MIzN0mKEuq9IhaZSKB+Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Wk/4CkR8";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=sLHJ6ND3;
+	arc=none smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E614606A332;
-	Fri, 18 Dec 2026 09:09:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 825BC606A32D
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 09:12:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 825BC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wk/4CkR8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64E5A1F000DA;
-	Fri, 18 Dec 2026 09:09:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797584941;
-	bh=3iE0VdLm4X0ep+eo+sgXdBpUd2F5YuBcAkPySnNpseg=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Wk/4CkR85a7uI5Y14YSlSAmojUXrvEaATUDZuqvTmCXuTARLeTlwC7i/Pz2AcU8lO
-	 lMjEPDMCVeaxWxVnz1jtV2Zo8C2tsAA3JrabGEQWjjAV3Ai92sFvCX8vIqzdFrQh+Z
-	 0DTk+WLsL8Td+Fz63dhuMYg5M69131BBdnVBtsUVeABDWqzNV1LgtCHyUlTzqAUWpG
-	 74ZocZMZ+JeBqG9/bit+oqHUtx1w0Bt5/bW9qqxEFFiaK0WMFW9m+0aY7TrDc0BMBu
-	 wR3OcewhpTrpf0L2ot5T7PRFC2lHhliLXB0CXNONm0nvfpSSL4ivHejqUyO2R304wJ
-	 Az5P/FJ2vvzig==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- aleksander.lobakin@intel.com, netdev@vger.kernel.org, bpf@vger.kernel.org,
- sdf@fomichev.me, horms@kernel.org
-Subject: Re: [PATCH net v2] xsk: use pinned UMEM pages for zero-copy Rx frags
-In-Reply-To: <179754629455.3147.9179560257079764002@kernel.org>
-References: <20261216102400.1409776-1-bjorn@kernel.org>
- <179754629455.3147.9179560257079764002@kernel.org>
-Date: Fri, 18 Dec 2026 10:08:58 +0100
-Message-ID: <877bh7ot05.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=sLHJ6ND3
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so2202001a12.1
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 01:12:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1797585139; x=1798189939; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Kgze+7r/u/F+oF3yrtIymvsaEZnotd+9GlAIcDfT4lQ=;
+        b=sLHJ6ND3Afk1JuoA53xjGSTrqIMjfPaDMs7LtLxdm39iTUBDATCWGtV2jtubmnPWt+
+         4/ujAsvPr3J5v5Q3VRSsViNnp4HSxFrYCkWFt5sz9ctYCZtqcLIv2zBgLHCYgXLnzGBV
+         FsrbzzHOcDcvWfkdnROoddKNeW0bsqDKgARlZ3gaMEQwdyL/A8Y+ppLSmKOA57RSEaz0
+         xh4x62M4MQAdmWTUO6Q9i3NHO/Yr0iRiJ65smj6sH+5wil70qFvSHijtGK+VfvF2Qe1H
+         i0F3o6aTE3u/G168UIJFGFnPDQM9r3q7ueRMJfqsxJm9rsKIxyFTfov3tKVvivcuRlsJ
+         G+gQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797585139; x=1798189939;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Kgze+7r/u/F+oF3yrtIymvsaEZnotd+9GlAIcDfT4lQ=;
+        b=ip57Q1VQFXSLmtjidEOOGYwTCpafAEq/48uJhh+w49qEj9kRjcVzTrdGDCUtIubjgw
+         sj6zFgewaPG5bRjFUYRE508Ox8sUbFn8rit9g0oXRMxnnVfEJp0BOpZxEnkjwftU4EQp
+         CtgavQ+PFlsjgPs87QgTKUxoV02utxYmaA0dNgqfru6ZWN9ZZgfhf+o4z7s1ofrpEm+1
+         /q4SmEEPxEysebp0JmKnpNXizIPnGp5t3Gz+5XErAwXiysaBv6UrMO9/4S0h09n/+eZw
+         PCdDm5jLOa89ZSel4Q3wU85O9pRAULWlS4EGZZoliaVuMWi1DcgkUqhTcDYrgKeWJ8oS
+         kshw==
+X-Gm-Message-State: AB4q+uF+5mWY/dn5/eYzgC7lg4EDJuDEikPXXXLZYkAUUF1bamrWT0jS
+	Zxj5bXqribgM+Fex6JEeYJR42nTbyUxKPD6bvjpUKUZ2wY5tFoOslPbaGSJWowzKvAi/AKqWZx0
+	JOJUqvZn0
+X-Gm-Gg: AZFdTZdG1w36kTL2Fi7ot+zVULU3lae8w7GVXippM+YZyWXGyrfH5Q4a6Djl2YwDtTj
+	VBO4QzjlJ8z+oGtIml9ymDJqYG2SHO8DfRYDXGJ74XNzCns3QBuJmYNZf1X0H89NgAYrrt1kggI
+	OM13FX58wuhytP0DEAXCzo9U59iKRH43a9r1UXQcgNbKSboAYH9gdsKW3GhwPDgzRa/eDqdoWZ8
+	s/0nergabxJE1E7eoLU4Lmi0sKM8sf07R981j+1u3oM2ypO5+YYDfyXO2GPsHTxOl/YeHTTGRcP
+	3IfnVQcbdidJcmUVg6DOwoZ/CG/U8VgdkpbAryQARAGsWUnBcqU58vldkzjsg5z5u19LPrnPDQl
+	b6oWgooB9bR6YYDoHZLqQTdVkFwE+pHyq+g5pNAK7COV/ztHHOcrhjVA+3bjgst44vWET/+x+zv
+	q7j6oHjL5mQ96+F8n/0r+Cl4rCiJUY4oYgnMABmLfH1CxLK44OAoVF16ldbadCaRtcXIjeU3zGN
+	TMMRFV9Z8lUmZ3yJqHi51Hvn7XIRUaCQ0kgqrvnx8LzvmEx+MIfdKRR1t8eL3l18NhEidGTdxJy
+	hw7k7RnX3yctRNlmJ9WqVnzFTVLkCE57iXlBXbLIi6qiBj/QNhSpJapHA3ayjQxG937CFi/sOnF
+	iF/v6fBN3hA9Jnm7agaQlBbwMuuJ76tqNJFd8Zpi7yqZ94Chov05DYpdpKTnoFhKUiVnr+3wTTa
+	QjzkLGmVCkS3rIA6F4tmte4iAJcUsqgYp3dVdaqkja9NBqGyM1XhTpb8OZ2mLfrvZGlm5eoJvNA
+	czCKbrYbVUitU5zGervTbCoV/o45d3Cz9w7M2itXoYGG0o4880ZG7VFaxVBfXD03OYmtcdPypQJ
+	MijFIx2jAmReb3iHsMpNDDuNmCTYfO+WYjQMuQEHOz9cq5Ck+/KA53XaOsw6To23
+X-Received: by 2002:a05:6402:4007:b0:6b5:4baf:ad96 with SMTP id 4fb4d7f45d1cf-6cb349b8511mr2818699a12.17.1797585138724;
+        Fri, 18 Dec 2026 01:12:18 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (p54aff2fe.dip0.t-ipconnect.de. [84.175.242.254])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8064d7f8bsm3757851a12.31.2026.12.18.01.12.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 01:12:18 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>
+Cc: netdev@vger.kernel.org,
+	bridge@lists.linux.dev,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	=?UTF-8?q?Alvin=20=C5=A0ipraga?= <alvin.sipraga@analog.com>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Tobias Waldekranz <tobias@waldekranz.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Pawel Dembicki <paweldembicki@gmail.com>
+Subject: [PATCH net-next v5 0/4] net: dsa: FDB events and tagging after a port left its bridge
+Date: Fri, 18 Dec 2026 10:12:15 +0100
+Message-ID: <20261218091219.1546567-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,78 +112,125 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-netdev-bot+sashiko@kernel.org writes:
+Patch 1 drops the FDB events still queued when a port has left its
+bridge, and frees the bridge only after its lockless readers are done.
+Patch 2 holds the device that a queued FDB event reports to. Patch 3
+grants TX forwarding offload only for a bridge that has a number, as
+DSA did until the grant moved into .port_bridge_join(). Patch 4 makes
+the taggers forward a marked frame on behalf of the bridge only while
+the port is in a bridge that has a number; it relies on the grace
+period that patch 1 adds before the bridge is freed, and on patch 3 for
+the frames the bridge marks. Patches 1 and 2 change the same exit of
+dsa_user_switchdev_event_work(), so they go together.
 
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 (1) =C2=B7 Medium: 2 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
->
-> - [Medium] The Fixes: tag understates which kernels have the bug.
-> - [Medium] With CONFIG_HIGHMEM, the new fill-time check rejects every
->   fill-ring entry of a zero-copy multi-buffer pool whose UMEM page is=E2=
-=80=A6
->
-> Pre-existing issues:
-> - [High] This problem wasn't introduced by this patch, but mlx5 has the
->   same kind of virt_to_page()-on-UMEM-vmap crash, and this fix does not=
-=E2=80=A6
->
-> --
->
-> xsk: use pinned UMEM pages for zero-copy Rx frags
->
-> xsk_buff_add_frag() now looks up the pinned UMEM page in umem->pgs[]
-> instead of passing a vmap() address to virt_to_netmem(). A new helper,
-> xsk_frag_mapped(), requires lowmem pages and adjacent linear addresses
-> for a frag that spans two pages. Multi-buffer zero-copy pools run this
-> check during fill ring validation, and other pools run it when each frag
-> is added.
->
->> Fixes: 51205f841a49 ("xsk: make xsk_buff_add_frag() really add the frag =
-via __xdp_buff_add_frag()")
->
-> [Severity: Medium]
-> Does this Fixes: tag point at the commit that introduced the problem?
+The rollback oops of patch 1 was pointed out by the hosted Sashiko
+review of a DSA host FDB series, patch 2 comes from an LLM review
+(Claude) of a DSA FDB change of mine, patch 3 from the hosted Sashiko
+review of v4, and patch 4 from the hosted Sashiko reviews of v1 and v2
+and an LLM review of v2. None of them was hit on hardware, so this
+version goes to net-next, with the commits the bugs go back to named
+in the messages instead of Fixes tags. Each patch was run in QEMU with
+KASAN and dsa_loop given test-only FDB operations, TX forwarding
+offload and the vsc73xx-8021q or dsa tagger; the numbers are in the
+patches.
 
-No, Olek pointed out the same. ice and i40e have called virt_to_page()
-on the vmap() address since v6.6. I'll have the next version point the
-Fixes: tags at 1bbc04de607b and 1c9ba9c14658, and say that trees before
-v6.14 need driver fixes.
+I used Claude (Anthropic) to help write these patches.
 
-[...]
+Changes in v5:
+- Target net-next, rebased on d3b2e59b37b1. Patch 4 now sits beside
+  dsa_link_local_offload_fwd_mark() in tag.h.
+- Patch 3, new: dsa_port_bridge_join() grants TX forwarding offload
+  only for a bridge that has a number. mv88e6xxx granted it for bridge
+  number 0 when the last switch of the tree has index 31, and in a tree
+  that mixes chips with and without a cross-chip port VLAN table; with
+  v4 the bridge's one marked flood then reached only one port (hosted
+  Sashiko review of v4, Medium, forwarded by Willem de Bruijn).
+- Patch 4 (patch 3 up to v4): the message and the comment of
+  dsa_xmit_fwd_offload() say again that the bridge marks frames only
+  for a port whose bridge has a number.
+- Not changed, and older than this series: an FDB event that the
+  notifier queues while dsa_port_pre_bridge_leave() replays the
+  deletions, or after it until the port is unlinked from the bridge,
+  still runs while the port is in the bridge, and a deletion the replay
+  misses is dropped if its work runs after the port left. With assisted
+  learning an address learned on a foreign port in that window stays on
+  the CPU port after the port left (in QEMU, 45 of 40000 addresses
+  learned while a dsa_loop port leaves, in one boot on net-next). The
+  fix is to keep the host addresses per user port and release them
+  when the port leaves, which the host FDB series for net-next does.
 
-> [Severity: High]
-> This is a pre-existing issue and was not introduced by this patch. mlx5
-> also calls virt_to_page() on a UMEM vmap() address, and this patch does
-> not change that code:
+Changes in v4:
+- Patch 2: store and hold the device only for an added entry; a held
+  deleted entry made unregistering a foreign bridge port wait for the
+  FDB events queued ahead of it (hosted Sashiko review of v3, Medium).
+- Patch 3: the message and the comment of dsa_xmit_fwd_offload() say
+  what happens to frames the bridge marks when a driver grants TX
+  forwarding offload for a bridge without a number, as mv88e6xxx does in
+  a tree that mixes chips with and without a cross-chip port VLAN table
+  (hosted Sashiko review of v3, Medium). Code unchanged.
+- Not changed, and older than this series: an FDB event that the
+  notifier queues while dsa_port_pre_bridge_leave() replays the
+  deletions, or after it until the port is unlinked from the bridge,
+  still runs while the port is in the bridge, and a deletion the replay
+  misses is dropped if its work runs after the port left. With assisted
+  learning an address learned on a foreign port in that window stays on
+  the CPU port after the port left (in QEMU, 43 to 217 of 40000
+  addresses learned while a dsa_loop port leaves, in 3 boots). DSA
+  counts these events per CPU port address, and the replay is not
+  ordered against them; the fix is to keep the host addresses per user
+  port and release them when the port leaves, which the host FDB series
+  for net-next does.
+- Rebased on net 6902a2bb708c.
 
-Right. The page is unused on the XSK path, but with CONFIG_DEBUG_VIRTUAL
-the translation alone BUGs on XDP_TX from a zero-copy queue. xsk.py has
-no XDP_TX case, so CI missed it. I'll send a separate mlx5 fix.
+Changes in v3:
+- Patch 1: the message says why no in-flight path can take a reference
+  to the bridge, and what the grace period costs, after Paolo Abeni's
+  question on v1:
+  https://lore.kernel.org/all/dfe749f5-83de-4802-bcff-7517ea6b7283@redhat.com/
+  Code unchanged.
+- Patch 3: forward on behalf of the bridge only when it has a number;
+  dsa_xmit_ll() sent a FORWARD tag for bridge 0 from a bridged port of a
+  mv88e6xxx switch without a cross-chip port VLAN table (hosted Sashiko
+  review of v2, High). The message names a redirect into a port of a
+  bridge that has a number as a case that remains (same review,
+  Medium), and an mv88e6xxx tree that mixes chips with and without that
+  table, where such a marked frame now goes to one port.
+- How each patch was found and the QEMU runs moved below the --- line.
+- Rebased on net e9d78fc6741a.
 
-[...]
+Changes in v2:
+- Patch 1: the remaining lockless readers of dp->bridge use READ_ONCE()
+  (hosted Sashiko review of v1).
+- Patch 2: rebased on patch 1; v1 did not apply after it in NIPA.
+- Patch 3: new.
 
-> [Severity: Medium]
-> With CONFIG_HIGHMEM, will this reject every fill entry whose UMEM page is
-> in highmem in a zero-copy multi-buffer pool?
+v4: https://lore.kernel.org/all/20261206092438.95580-1-julius@bairaktaris.de/
+v3: https://lore.kernel.org/all/20261204222045.214014-1-julius@bairaktaris.de/
+v2: https://lore.kernel.org/all/20261128133503.3887987-1-julius@bairaktaris.de/
+v1 of patch 1: https://lore.kernel.org/all/20261121185821.1471559-1-julius@bairaktaris.de/
+v1 of patch 2: https://lore.kernel.org/all/20261122173347.791590-1-julius@bairaktaris.de/
 
-Hmm, yes ...and it breaks single-buffer Rx, which worked before. A lazy
-check is worse for these pools. A failing frag splits the frame, and the
-tail arrives as a bogus packet.
+Julius Bairaktaris (4):
+  net: dsa: do not run queued FDB events after the port left the bridge
+  net: dsa: hold the device a queued FDB event is reported to
+  net: dsa: grant TX forwarding offload only for a bridge with a number
+  net: dsa: forward a marked frame only while its port is in a bridge
 
-I'll simply refuse multi-buffer zero-copy at bind if the UMEM has
-highmem pages. The socket then falls back to copy mode, or fails if
-XDP_ZEROCOPY is set. The fill check only has to handle page crossings,
-and the aligned path is left alone.
+ include/net/dsa.h           | 10 +++++--
+ net/dsa/port.c              | 57 ++++++++++++++++++++++++-------------
+ net/dsa/port.h              | 26 +++++++++--------
+ net/dsa/tag.h               | 18 ++++++++++--
+ net/dsa/tag_8021q.c         |  2 +-
+ net/dsa/tag_dsa.c           | 11 +++----
+ net/dsa/tag_sja1105.c       | 19 +++++++------
+ net/dsa/tag_vsc73xx_8021q.c | 10 +++----
+ net/dsa/user.c              | 36 +++++++++++++++++------
+ 9 files changed, 124 insertions(+), 65 deletions(-)
 
-pw-bot: cr
+
+base-commit: d3b2e59b37b1d0ac7523f8af27388cd013f86b6a
+-- 
+2.53.0
+
