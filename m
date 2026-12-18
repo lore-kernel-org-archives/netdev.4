@@ -1,62 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797629412;
-	b=z/mYjVtGAJ/hNPcZh4osJj8uviyiyOeXeGOj7r+uOmZNvEHeB9KWb+4HpeoHgFxOwBG9
-	 CqdwXtUiNyvuDwwB8yRLCmxggaR/Ds+MFGcT9HF7w9YWho2Megu9tQd2F7iqrOoYHNvCP
-	 XVv6e9S6Vx9EUglM4aypk+lCKvIo2KxvNF2o1J/H9wjnpxyhyXDlPNP49CTcCU5yLu8Qf
-	 y/EjbdEmYEeRufpsm34A1cWHrT5p+VqckLccQ2H1+Qj1N+B7sRY+7Ac0OXjT1Qf+UIgUZ
-	 C5Tn9e4zqrBglorvXOEjYXj7pO/08OYH445iZvAIbeZn9ReMCAjDjjmzBx3uDSfC9Iw==
+	t=1797629533;
+	b=LDzvRLFxofnmqyM1+7NEAJyxWev2/qyxAZqPRm4bNXNWyFMcks5wULw3wZXtpyxp5xkA
+	 xVY9URPbyjnS4a8j9o/hb80EA2FaDm6AWy9Slb3dhnLYgnC39qtTaE0E8QPEdRxSYsQKx
+	 Bb/FJAA8rw8VJGh8y8WJrtTPLhPgJW0BdB/Jr+M9s/w3cvuxuYvrE2S9mHlcn3tqwNApA
+	 STlRFPahJRKQt+LP20J2Fk5SxBGG5byjHpC6lZHta/I/kTJ0xoRRzFB7k324meUneAOCK
+	 EgpBkeNzY8Slhrlibce6MuJKwTRV6pTLXILQAnTpgQ0Tmv4WRg+JOYfq+luva4lsVPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797629412;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=OqEujiHEr6UOn2wd36Wpd69WK/KmWwqvQvoF556umco=;
-	b=jlLrwN/wdiMDuNZimkgTa6b64/qVejAbnudVSGqu3MeoAkscf/1wn4ie0ilnggWTu12x
-	 EJfr9gHUfEhyTScFfpCzaZVyvPdQKWY0nfiC3cuOp1TBohMAWf2ApjcEUKepIjH+NCkWZ
-	 LjncxpE9/hmOkF3FfmTd+KL80hTDaQQIffyEF6qefs1iWiN7M7QQfoctjR0aU5ukcNtyG
-	 pSFAt/L5NfEpk3tCTHbbgOJhzWKVnEHKbPS7Zj3vmCSbiJJPv5K0agEJN+Clo5Sc6x1DB
-	 xd2FAuZhXTjj1mKzKgcxazB106GGdLonlH9Ea1ZP7TU0uuj3eoR+oLFEM52lxb2V+nA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797629533;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=oMPZKQr085NZuqmvbr6uf7yz9rfdvKeS8VfaPP+EJnk=;
+	b=mvRJDu6BX1PhMH5ZUm7tnCLAoIbry8YgKK5HyMTqY67X64zwKPS7lJi3op3XLdtzaQtP
+	 C7wbrgL94f9iY5X77N07YAnW7mSBcyfU3CNMcziP6B8w9q5yWKxVgZlxkw0m9QBqS0llp
+	 WZqWYw4YJoXXWpKdCNWEq4O+3k9Qi2X3mIkW5u0NuScRE19IC0ZJTpE7s1H0HHGw53eiY
+	 VluJ/uZ0zomQ5i+TO3gPZVGJyzE6oDi3+XVSzcKT4Jxrb7Gj8gqv5BoYU8YbFNul5xvIm
+	 UuxxIG2lVt/G4XiY2v3DLitCd/zuCbQxYbk9QG9UEd1+0RiG1DtiWh+HT45yJ7HF3pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZoZldpZk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=D4YnXP4c;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0960606A32F
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 21:30:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6272606A32D;
+	Fri, 18 Dec 2026 21:32:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6272606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZoZldpZk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02B821F000D9;
-	Fri, 18 Dec 2026 21:30:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797629412;
-	bh=OqEujiHEr6UOn2wd36Wpd69WK/KmWwqvQvoF556umco=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ZoZldpZkkNHw9JCfpnyA8lnx6FJdXqjloPvWlc2ZCARMTKN/3vQm1tdPuwYhDe/v3
-	 urVdIPyQIKhyDRCQ9dMK0a/f4BX1uagDg8EkECqwDDWwNXBbHMg1MaGSG+0Z6tfadh
-	 kLnO1JcEY1jOtokV9U1hOWkiOSmqFAbGPGU6mMtJtvYkh1EAO0BRSBkGIOOSTltHNo
-	 nNVbRZb1xKVjS0i0QSuAhrrJ/rVxHRhXMAnqHhgD9T/tA9owLFjYfj6sCbxaxFd6qw
-	 CYw+14mxCUHvp+AdW1DrxNgXDx5yX6O4VnBtioaCfGUUJFkrvi5/zWXb/kOrBmMXgv
-	 Hoeqvb1YWYbZw==
-Date: Fri, 18 Dec 2026 13:30:11 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Andy Moreton <andy.moreton@amd.com>, Simon Horman <horms@kernel.org>,
- Alex Austin <alex.austin@amd.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- netdev@vger.kernel.org, linux-net-drivers@amd.com
-Subject: Re: [PATCH net-next 0/2] sfc: drop siena support and remove falcon
- driver
-Message-ID: <20261218133011.6ffc963e@kernel.org>
-In-Reply-To: <f1845bc9-3a0a-49cf-a3ed-601e4bbd2a28@lunn.ch>
-References: <20261209-drop-falcon-siena-v1-0-a3b0aeaa04e0@amd.com>
-	<20261216142404.GF192805@horms.kernel.org>
-	<7fbfe01c-d534-4b95-bd3e-f02b072a6213@lunn.ch>
-	<065594ac-8c0d-4c6b-8922-fe1bd7b694a5@amd.com>
-	<f1845bc9-3a0a-49cf-a3ed-601e4bbd2a28@lunn.ch>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=D4YnXP4c
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJU8sK2319987;
+	Fri, 18 Dec 2026 21:32:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=oMPZKQr085NZuqmvb
+	r6uf7yz9rfdvKeS8VfaPP+EJnk=; b=D4YnXP4cbgAPFp7qixTi54hpr8C4PVLld
+	X+K7TX7EnNBGK6DI5E5IFPOH82T0rMxBX/VJUnzJb8Eims9SK+OQZnGPtkcu9Gmf
+	sR+KkmWsOVl2iVOXncjwlUFuk8XprBHZTXyfIOFOUbLnLzutruFlsOuNXgrZDxNJ
+	YLyVPMkE889Zt8DylQyZI6QW+W8PN8nbVVcjIxndBt306Wo4KZ3F2Yiq9cPr1i2D
+	G399pH5dXkVA/MMQKqoDO0RFDmWvrD99x6CKOnqym8iAp6N964bzcUGmPPBNr31H
+	UW9t0cm7FWRgzMpmw1x+p+1Cke9FL7yVz0ZcnPhLaljWVEfe+BWHg==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jmy6ubesv-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 21:32:07 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJYTCY459602;
+	Fri, 18 Dec 2026 21:32:06 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jmbh0797r-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 21:32:06 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BILW6iJ8651718
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 18 Dec 2026 21:32:06 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1338A5805A;
+	Fri, 18 Dec 2026 21:32:06 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D0B0F58051;
+	Fri, 18 Dec 2026 21:32:05 +0000 (GMT)
+Received: from WIN-DU0DFC9G5VV.ibm.com (unknown [9.61.240.249])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri, 18 Dec 2026 21:32:05 +0000 (GMT)
+From: Konstantin Shkolnyy <kshk@linux.ibm.com>
+To: bugs@stellman-greene.com
+Cc: eperezma@redhat.com, jasowangio@gmail.com, kvm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, mst@redhat.com, netdev@vger.kernel.org,
+        virtualization@lists.linux.dev,
+        Konstantin Shkolnyy <kshk@linux.ibm.com>
+Subject: Re: [PATCH] vhost: log all IOTLB segments of used-ring writes
+Date: Fri, 18 Dec 2026 15:31:35 -0600
+Message-Id: <20261218213135.67301-1-kshk@linux.ibm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261211142519.94248-1-bugs@stellman-greene.com>
+References: <20261211142519.94248-1-bugs@stellman-greene.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,26 +94,33 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA4NSBTYWx0ZWRfX9O4dzmymgGWH
+ Brd87IvX+DUaEB6IHqRxkivgWrfbsw6btyMcf1d1tjUGFFNRgaO5TiA09hXCfEy5nDDvM9mxRU8
+ YohFPRDoDKtC9VyQPIpLN1BNQS87huqMpdqvKk/yffqREV8baNMoVHq3yPXW67Yu0Sz7E1Mw0fY
+ MsTU/yMTzU8zUrtxQBrvEvBjozuzAeiRFWvJSI0VZEWfGZmjEBKjkS21Nv0VtL63ioeU/HAySwU
+ FGjs4gTWuY55Cz3tdSENxl5cSkMbToxJ7BRAt/JnJrSWCxtk2+eofds+IyYiO8/tqESzNAUAlVM
+ j1Hrq2PVZLC4fPHOQtpDdlU//ib4ESC3uM2ORzj1HDUwYJqX0XBiDXfi8hVZsMo9td63GDmVn48
+ QDICGRegYenGC+dJh6UE9adRx2+QGaRsVZXtiRz+eKQmV7TF4+OpNIoeywPzr83UEDD68nQOOA5
+ IjwL8AnP9ry0w7y3P0g==
+X-Proofpoint-ORIG-GUID: Dyn82s84AWUVobMJihwrzc7vBlB1C0S2
+X-Authority-Analysis: v=2.4 cv=WsG+otfv c=1 sm=1 tr=0 ts=6b25a658 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8 a=_OV2BtxRv48CTC1h8C4A:9
+X-Proofpoint-GUID: JVWuUNxl-28b1igKD-I0M7Fu-6u8HgHi
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA4NSBTYWx0ZWRfX2JTytWwZe94W
+ AA9QuVvLoweD1NYsxvHWHV7B8BBb1PEXNYSksCaL94gtRb1OMDCcfWtLilQXKZ8dW4gNBJ6UY6C
+ fDHj5V36gJpuwkZ7+NnN8MFamzdTxH8=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_05,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 adultscore=0 spamscore=0 priorityscore=1501 suspectscore=0
+ bulkscore=0 impostorscore=0 clxscore=1011 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180085
 
-On Wed, 16 Dec 2026 17:16:16 +0100 Andrew Lunn wrote:
-> > > These devices do seem to be available on ebay. It is a cheap way to
-> > > add a 10G port to a computer, cheaper than a new card. So i would not
-> > > be too surprised if they are still used in the secondary market.  
-> > 
-> > 5000 series (sfc/siena) boards, yes, but have you found 4000 series
-> > (sfc/falcon) cards anywhere ? We only have them as museum pieces.  
-> 
-> I don't know these cards. Is this one:
-> 
-> https://www.ebay.com/itm/153031137550
-> 
-> SFN4112F SinglePort 10GB PCIe Server Adapter SF329-4000-R02
-> 
-> US $29.99 is not bad for a 10G port.
-
-Interesting. There are Netronome cards on eBay which I think
-nobody every deployed. Probably from some warehouse sale.
-I'd like to apply this series and test the eBay data point.
-Drivers are easy to revert back in.
+Reviewed-by: Konstantin Shkolnyy <kshk@linux.ibm.com>
