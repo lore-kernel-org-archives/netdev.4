@@ -1,127 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583222;
-	b=f5rNeN8SbEg/gSk/3T3skgR4E+IHY0CizHC0kYpVSNf5y/e2g96lheKfKCfccfy8l2R7
-	 GJkI21Uiv6NfjRpRyrwSc7CHzm9/vhmkSnJt+LRaUuWNOA3N28AitmKRfPfJ1Xl0Z5H5s
-	 QrVCajDePkXZszpX/22hyQ1mWiA0fDejl+ZScEvPDEn8XmrgvjYqn0F2FdhmpyE+eio3w
-	 yohmQt1Fk7lPYFqRID0Xbqm2i5NohDNMez3xl8YFqrDlLUF1Ajr2veQ+ndTnGoPz0tIL5
-	 9Esc9JMCnNe/nwyKhuPTlNbl3/pn07N82IJmqBEyYtypDvtD1xlCwpHwd+xexcKWQsg==
+	t=1797583344;
+	b=cXYdxWQMeqgRaRPa64D6+LODztbp46awGZmz2tf/sG5aZ5XFcUlChM+IbpMDUm98uX28
+	 JkPDXIG6YQQKzI8UJYmZpFRvXp+tApcwqU17D3XkMswksM3dP+Cp3kESaJgn0dCJKj7C5
+	 Zz0fNrwo/LBqXEqdoZkxsToFS0Sc5Owf/lQ7ig8QbeJSNn08F/sIo3f5M2NBrJZ8bppVp
+	 9zHZO0fZRapadzw4U/I7mJNOYDItvQgFgPYDcAoKsK876Tnsl9tnbEdG71operp6UT9/e
+	 aKxwHAzkrAf2y2pCBdINC1xZYTEj3ximZ3+KZaEXe7Ih9LaNMHrf+0wZIX4uXdyZP6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583222;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=cA067+foT3nkR3qXghLwVZnRywMN4yOtMp9bpHqg04w=;
-	b=OxHmXHm0ZbN3qTAU0tN36525bu06OudhK3mRFX83bjNU2uqY1/y62SkWJ8Zi2M11sSyp
-	 LKn6bj20eaWc1h3ro6Zwbn4H7GLwbYDsYZNQ010QsMIO1CpQy27tgiCCmPVbg6vXQz8c6
-	 KJyggJh2bERmp1cBJn8xr5kCRwLk//Fgtc2L3gG7z5AJ/zgPONAjegCYaTyLrUSGiaNNs
-	 wxdBuAL440PS+fQDN1bMxCZSwa6CRIqaCePfKlTpm8BnthTN+pY5jLolhXFhkOzuNcHbr
-	 wP9Vj/PN16EdNjxU4dRoJrVKyuyRm9HnwhmpVIRhOQe++O66ifWuZNu8Wke8BKk9UTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797583344;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=500BgMpV8NXDmFRbi0mrAUq5f7fsNvmjmFomivtlQQc=;
+	b=juIb830uqrYtLzxhaMzV3cIYj3Z+fVil9n98960fx+O2r2GkLJW8ED/eRU3F5Lw5qk9o
+	 1Ct7AztHmj953xLUajYAplFry0BratLkfdTRE+qlqfYt1g6qrkvdyUORK/w9EKr9D7gJr
+	 +xLQj2/iKrzpFhWXn7v09pgZFsEGlHE7zZhB//kxAKUNAEhrn9L2qHICndcr+W+Tcymp2
+	 IfRopRHeY2R5c3+baKynPsGj+yE61Etx2nDtmLI/UkW/3nySf2WqM+kyihvwCKTTd6Pv1
+	 otBnoSdfHtTBDarVSQVWtT/jguPPYquXgrxUL0grDjumyfPiQvWkH5cW+DLg6REN5FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=H0aAJa9m;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZMLRHcHl;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPF9Plvm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34D52606A683
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 08:40:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34D52606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A69D606A32D;
+	Fri, 18 Dec 2026 08:42:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=H0aAJa9m;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZMLRHcHl
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7QCLt480264
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 08:40:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=cA067+foT3nkR3qXghLwVZnR
-	ywMN4yOtMp9bpHqg04w=; b=H0aAJa9mh7t+a5s9IShAv3+3f8AZuIboMnVSFsN4
-	wJTVQMrRP5du8gXYAF81RfQD8VnL4ag0ghoHAaTTWnszfiHn3e975p5XzNw1j8JK
-	VXcp3NYKkOu2Em/JlYkWzNNPzS9modDZhWv2iKOhKp/BSsZ9h38LhNGOEfGt+o/L
-	LWMtc3YSEuWe9Z9mmVkuBZLwezxFpp3g7S48T7KdLCGtMH86Xu+qzQQGdZMuqsm+
-	y1IfbmQXYx7LnCvn9zWQZJgDvd5i16oBDzHe4qlYaYi1W7ou4lt/Kfv2YheA+/wa
-	dijZ0hUlsb4I8mzRHwBu2py3lHc0FyzV/JNp+3+dEjHJYw==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7hasa7-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 08:40:16 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9308eafb465so466143285a.2
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 00:40:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797583215; x=1798188015; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cA067+foT3nkR3qXghLwVZnRywMN4yOtMp9bpHqg04w=;
-        b=ZMLRHcHlAomeyieyB1/RDkwisYeqNQs5QwFDOpjNP6dO6UNUomJ8TX0MsOw9qBgGKJ
-         RskG4OHR9drqZ2HAgccCiY+hq1heuDbfccMf/r7elRh6hcDii3cXih0vlWiC+HfYtaKH
-         VM6v6Hy1pksu+Jm+8oIw+cHb4cz0toF9ImCR7qQ9h+scoa4CGH/l5s9b851SWHrDMU+V
-         NYEd22w1Ltu3Nqpf9relsdE8NyfamdVmDlEEB5dfw+LaIULCXAFI7Rp63vOLbYuvOFaQ
-         roK4OJX3KMp/p/Wrvo9Lz2JsrQtJ3fb9ZCuRkU23bRRRZ+8+F27GWczvgMfwtppMWXOw
-         78lA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797583215; x=1798188015;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cA067+foT3nkR3qXghLwVZnRywMN4yOtMp9bpHqg04w=;
-        b=XE7YYiE95asgSryVVz/Tv30BHfCWRWAKxHhUUOgK+tAJMjtbX8aXGMjl93CxDJL8Gn
-         3TmpwNfxK9S+I3IN3mnecfU2XUw8IY0mFZQ/sqA+vqsBbAl1NLazXYRH4iALrsKN7sNs
-         aeH+eZgl7AHkAlJj1lFL5kblK9hX8WNKtFPXBOEguP2Hc3qfA5GhMVvBK1PHxoi1ZfV1
-         ljhNrrtch70IzJ1YLJgHSCnAL5Eq/Bkqcqr8AI5JKFpqTTNot1oxeXz3YRhi/n/AW3p2
-         u7i2kC/XKw4zEU4SyHxFxavTklT0dXmGYQHiyV0tQ2ycN+vf1s7xmvyO2xYGEP/w79A3
-         B/PQ==
-X-Forwarded-Encrypted: i=1; AL+hErH8s1vcaNuAGKOLYeQE8P2Yqtd3oj9uzwpblxqTWKteSdKcWp17UBjxRA6ZnQfAzgAhjT/Rang=@vger.kernel.org
-X-Gm-Message-State: AB4q+uENEYcKD/FlUAsqO80F7U7HOCPdRM4IRcvG8jKolbi7TBrrOicy
-	xAoSoqVf4tKYonjciUgZPJpdkC2qwsIM6QB6OAR8QDCSJyVtePdtsy8XNHK1qoCNDzCInJs1lB9
-	UhhW1k5cSPh20qNPgN/oSgA6QMV0SI0zbE1hQqR6hlO3WANI5VV1cZbhJNME=
-X-Gm-Gg: AZFdTZe4XZRj6cV4zQ33lyNcseds8J/3mIlTMSHEQXKUmlh8xz3kBHaeNyg8ibYgVci
-	A9z0VxHexuKn2o0Dff4DVA3/KZLQnNZ2R5dNtzelFWM0/gxtuW0BICAECllCspfPWTwDkCY2a56
-	qdiRJBtco8+Lk8tjrcXcbRSjhWY1XsRPIVQ2ObWZv3RebSGPSthgTuxBMKjD/krDPCnaEvA7qEv
-	gXbHRKk/lDOPGKOZNHFctd4Ap7r2Kl7AmtCQLWrau0vzc1Xocg3eqggHgd9FW6Ofj+JUBOEp4kk
-	RULHZU0rnOCVi6CwAybBsxwJdLp/lNUl5yhpI7an7ehmFQBmA7HO39lbiak22JlUGlqM1poXGve
-	gFL+AOqEJOnyFK/VD3BYZLRQqkqT/lCDVHBIMkB6LQj1ULYIsAlLh9N0KdHk+RYAySHa3Xrf/Mk
-	I=
-X-Received: by 2002:a05:620a:a493:b0:949:744e:12f2 with SMTP id af79cd13be357-94f11ff6e04mr701593185a.22.1797583215308;
-        Fri, 18 Dec 2026 00:40:15 -0800 (PST)
-X-Received: by 2002:a05:620a:a493:b0:949:744e:12f2 with SMTP id af79cd13be357-94f11ff6e04mr701589985a.22.1797583214598;
-        Fri, 18 Dec 2026 00:40:14 -0800 (PST)
-Received: from oss.qualcomm.com ([188.27.161.160])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfcacd4sm225047205e9.9.2026.12.18.00.40.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 00:40:13 -0800 (PST)
-Date: Fri, 18 Dec 2026 10:40:12 +0200
-From: Abel Vesa <abel.vesa@oss.qualcomm.com>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Richard Cochran <richardcochran@gmail.com>,
-        Taniya Das <taniya.das@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        netdev@vger.kernel.org
-Subject: Re: [PATCH v2 5/5] clk: qcom: add the South-East Global Clock
- Controller driver for Seca
-Message-ID: <nn7xkl5q7eaxj7tk4q522cihnvnmiwjj3ow2ibtdjzvpc5xlmz@joqrodbmx5kp>
-References: <20261217-seca-gcc-segcc-v2-0-09f0e80870ed@oss.qualcomm.com>
- <20261217-seca-gcc-segcc-v2-5-09f0e80870ed@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPF9Plvm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AEDB1F000DE;
+	Fri, 18 Dec 2026 08:42:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797583343;
+	bh=500BgMpV8NXDmFRbi0mrAUq5f7fsNvmjmFomivtlQQc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=PPF9PlvmnXiWU25VaojofcvslEYInVtecK3BEYsupuo7Gxr3XguLoqG2Xtuce7nkb
+	 nuhR6kYI3JnUyFt+O4455TKnC1XH5y4qRPW+0Ik6c432phq/+v0UBuID0dIqsHoMov
+	 GCwU9VLf1AXMJwBXCKSzpImvdk85vlYBhaXKDAseZb/ueylPtXNi32+kWGNFy9CLRA
+	 hTcmqtr0Q0vQ9CLmZz7jJ7owBwNaIXpdQ2bHC8AWtWGkWfM80//iWJvvL4bbOIWTj4
+	 qsaKtBZeooCzEtDwk4IxgEXed2iNeWtnV0ddNhOZ4wIRdYWFz/J9K9utEbO2nsh48u
+	 hKivDtFOlA52Q==
+Subject: Re: [PATCH net 1/2] net: nixge: clear ring pointers in
+ nixge_hw_dma_bd_release()
+From: netdev-bot+sashiko@kernel.org
+To: jbt24@mails.tsinghua.edu.cn
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org, mdf@kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Fri, 18 Dec 2026 08:42:22 +0000
+Message-ID: <179758334292.3147.8301751232729765327@kernel.org>
+In-Reply-To: <20261214174123.3822696-2-jbt24@mails.tsinghua.edu.cn>
+References: <20261214174123.3822696-2-jbt24@mails.tsinghua.edu.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -131,43 +63,210 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-seca-gcc-segcc-v2-5-09f0e80870ed@oss.qualcomm.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzNCBTYWx0ZWRfX9xKQOROu9xYq
- B1/h2k7tOJ1+1xbvtUaSeh7x75iza3YdBi7ctqCT7Sxf764r5s9DextOqDKoZKLMD2LSTkyO7HD
- e9hOx1cvAdCJcrl0qjCaTDHrBHHOGBkyqAZnZQEQsQre3x14p1eCXGKK2bN3eqUzd6UPy9pFEyH
- ec6ZxgsAkNU0K+R7VssV8RINb25KFGvNNYH9IOgE8bPOl2zH7vqN3+ShgdLvX9DTaq1CS139XJ3
- dTx4ZisPZPY5i8teER6tR8/vEj5NZdHdE3trZ75HfFAObAM5tCFeVd+3FoCBw98Qwneaio2rBxX
- j8w0h3sp2wIFk5cLLxC/MkB1rJ+PDGm3agLOG2WUvQcXuLBk+TKDoOBOoVn6sx4clQl7cIxxKCb
- kH3DhBymNdqQsPk36WV7pFKiF+55jvrkaMnhUYCHG15vEpMwX/DC3AE24iBNH7Va1/IY4heURMQ
- /N/+n116bKSrDbyjRcw==
-X-Proofpoint-ORIG-GUID: YTNZH9l-JGebPVRpSV07ES6VgpKO5BSJ
-X-Authority-Analysis: v=2.4 cv=VOVIDNPX c=1 sm=1 tr=0 ts=6b24f170 cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=bAt6GvX9gEzK4Qdt/lkjMw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=kOp5AsfOnlXlPjYRC6MA:9 a=CjuIK1q_8ugA:10
- a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzNCBTYWx0ZWRfX1tDkuxJQWCgs
- z/BKOMWhVxRPImjFJrveIdXbPbnDqULoHN0FiYHl+XZ1WUr02+47wYL1eCpapPxsf/hPG2klU3l
- XPW8j/1ynjC0dOL2f8vUOTFKZkdo6nw=
-X-Proofpoint-GUID: YTNZH9l-JGebPVRpSV07ES6VgpKO5BSJ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- malwarescore=0 lowpriorityscore=0 clxscore=1015 phishscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180034
 
-On 26-12-17 16:52:45, Bartosz Golaszewski wrote:
-> Add the driver for the South-East module of the Global Clock Controller
-> on the Qualcomm Seca SoC. It is similar to the Nord one, but it has no
-> QUPv3 wrappers and no I2C slave clocks and its PLL vote register is at a
-> different offset.
-> 
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Critical: 0 (1) · High: 1 (2) · Medium: 1 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The patch does not remove the crash in its own scenario
+  (nixge_stop() followed by a reopen where nixge_hw_dma_bd_init() fails).
+- [Medium] The commit message says nixge_hw_dma_bd_release() is now 'safe
+  to call on partial initialization ... failures', but the partial RX-…
+
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but it is the
+  same double-free class the commit addresses, on a path the patch does…
+- [High] This problem wasn't introduced by this patch, but this patch
+  changes how it fails.
+- [High] This problem wasn't introduced by this patch, but it undermines
+  the stop -> release -> reopen sequence the patch is hardening.
+
+--
+
+net: nixge: clear ring pointers in nixge_hw_dma_bd_release()
+
+This patch sets priv->rx_bd_v, priv->tx_skb and priv->tx_bd_v to NULL
+after they are freed in nixge_hw_dma_bd_release(). The goal is to avoid a
+use-after-free and double free when nixge_hw_dma_bd_init() fails during a
+reopen after nixge_stop().
+
+> diff --git a/drivers/net/ethernet/ni/nixge.c b/drivers/net/ethernet/ni/nixge.c
+> index d59a5ab7efcd6..255f649de214e 100644
+> --- a/drivers/net/ethernet/ni/nixge.c
+> +++ b/drivers/net/ethernet/ni/nixge.c
+> @@ -267,16 +267,21 @@ static void nixge_hw_dma_bd_release(struct net_device *ndev)
+>  				  sizeof(*priv->rx_bd_v) * RX_BD_NUM,
+>  				  priv->rx_bd_v,
+>  				  priv->rx_bd_p);
+> +		priv->rx_bd_v = NULL;
+>  	}
+
+[Severity: Medium]
+The commit message says this makes nixge_hw_dma_bd_release() "safe to call
+on partial initialization or re-initialization failures". Does that cover
+a partially filled RX ring?
+
+In nixge_hw_dma_bd_init(), the RX fill loop jumps to out before the
+descriptor is filled in:
+
+	skb = __netdev_alloc_skb_ip_align(ndev,
+					  NIXGE_MAX_JUMBO_FRAME_SIZE,
+					  GFP_KERNEL);
+	if (!skb)
+		goto out;
+
+	nixge_hw_dma_bd_set_offset(&priv->rx_bd_v[i], (uintptr_t)skb);
+	phys = dma_map_single(ndev->dev.parent, skb->data, ...);
+
+	nixge_hw_dma_bd_set_phys(&priv->rx_bd_v[i], phys);
+
+rx_bd_v comes from dma_alloc_coherent() and is zeroed, so the remaining
+descriptors still have phys == 0. The release loop unmaps every entry
+without checking:
+
+	dma_unmap_single(ndev->dev.parent, phys_addr,
+			 NIXGE_MAX_JUMBO_FRAME_SIZE,
+			 DMA_FROM_DEVICE);
+
+Can this call dma_unmap_single() on DMA address 0 for up to RX_BD_NUM
+descriptors that were never mapped?
+
+The dma_map_single() result is also never checked with dma_mapping_error().
+A failed mapping would be stored and then unmapped on the same path.
+
+> -	if (priv->tx_skb)
+> +	if (priv->tx_skb) {
+>  		devm_kfree(ndev->dev.parent, priv->tx_skb);
+> +		priv->tx_skb = NULL;
+> +	}
+>  
+> -	if (priv->tx_bd_v)
+> +	if (priv->tx_bd_v) {
+>  		dma_free_coherent(ndev->dev.parent,
+>  				  sizeof(*priv->tx_bd_v) * TX_BD_NUM,
+>  				  priv->tx_bd_v,
+>  				  priv->tx_bd_p);
+> +		priv->tx_bd_v = NULL;
+> +	}
+>  }
+
+[Severity: High]
+Does this fully fix the stop followed by failed reopen case described in
+the commit message?
+
+nixge_device_reset() returns void and only logs the error from
+nixge_hw_dma_bd_init():
+
+	if (nixge_hw_dma_bd_init(ndev))
+		netdev_err(ndev, "%s: descriptor allocation failed\n",
+			   __func__);
+
+nixge_open() calls nixge_device_reset() without checking for an error.
+It then connects the PHY, enables NAPI, requests both IRQs, calls
+netif_start_queue() and returns 0.
+
+With this patch the interface is up while priv->tx_bd_v, priv->tx_skb and
+priv->rx_bd_v are all NULL. The first transmit goes through
+nixge_start_xmit()->nixge_check_tx_bd_space():
+
+	cur_p = &priv->tx_bd_v[(priv->tx_bd_tail + num_frag) % TX_BD_NUM];
+	if (cur_p->status & XAXIDMA_BD_STS_ALL_MASK)
+
+Wouldn't that just replace the old use-after-free with a NULL pointer
+dereference? nixge_start_xmit_done(), nixge_recv() and
+nixge_dma_err_handler() also index these rings without a NULL check.
+
+Should nixge_device_reset() return the error so that nixge_open() fails
+when the ring allocation fails?
+
+[Severity: High]
+This isn't a bug introduced by this patch, but the teardown order in
+nixge_stop() looks unsafe with respect to the DMA error tasklet:
+
+	tasklet_kill(&priv->dma_err_tasklet);
+
+	free_irq(priv->tx_irq, ndev);
+	free_irq(priv->rx_irq, ndev);
+
+	nixge_hw_dma_bd_release(ndev);
+
+nixge_stop() only clears XAXIDMA_CR_RUNSTOP_MASK and leaves
+XAXIDMA_IRQ_ALL_MASK enabled. The IRQs can therefore still fire between
+tasklet_kill() and free_irq().
+
+On an error interrupt, both nixge_tx_irq() and nixge_rx_irq() call
+tasklet_schedule(&priv->dma_err_tasklet). free_irq() does not wait for
+the tasklet.
+
+Can nixge_dma_err_handler() then run during or after
+nixge_hw_dma_bd_release()? It does:
+
+	cur_p = &lp->tx_bd_v[i];
+	tx_skb = &lp->tx_skb[i];
+	nixge_tx_skb_unmap(lp, tx_skb);
+
+It then sets RUNSTOP with CDESC pointing at the freed rx_bd_p/tx_bd_p.
+With this patch that becomes a NULL dereference in softirq context. If
+the handler runs concurrently with the release, it is a use-after-free.
+
+The error path in nixge_open() already calls free_irq() before
+tasklet_kill(). Would the same order work in nixge_stop()?
+
+[Severity: Critical]
+This is a pre-existing issue, but it is the same kind of double free this
+patch is fixing. In nixge_recv(), the skb is passed to the stack before
+the replacement skb is allocated:
+
+	napi_gro_receive(&priv->napi, skb);
+	...
+	new_skb = netdev_alloc_skb_ip_align(ndev,
+					    NIXGE_MAX_JUMBO_FRAME_SIZE);
+	if (!new_skb)
+		return packets;
+
+After this early return, the descriptor is left as it was:
+
+- cur_p->status still has XAXIDMA_BD_STS_COMPLETE_MASK set
+- sw_id_offset still points at the skb already passed to the stack
+- phys still holds the address that was just unmapped
+- rx_bd_ci is not advanced
+
+Will the next NAPI poll handle the same descriptor again? It would unmap
+phys a second time and call skb_put(), eth_type_trans() and
+napi_gro_receive() on an skb the stack may already have freed.
+
+If no further poll happens, nixge_stop()->nixge_hw_dma_bd_release() would
+also unmap the stale phys and call dev_kfree_skb() on the stale skb
+pointer.
+
+[Severity: High]
+This isn't a bug introduced by this patch, but nixge_stop() frees the
+rings without waiting for the DMA engine to halt:
+
+	cr = nixge_dma_read_reg(priv, XAXIDMA_RX_CR_OFFSET);
+	nixge_dma_write_reg(priv, XAXIDMA_RX_CR_OFFSET,
+			    cr & (~XAXIDMA_CR_RUNSTOP_MASK));
+	...
+	nixge_hw_dma_bd_release(ndev);
+
+axienet_dma_stop() in drivers/net/ethernet/xilinx/xilinx_axienet_main.c
+drives the same AXI DMA IP. After clearing RS it polls
+XAXIDMA_SR_HALT_MASK ("Give DMAs a chance to halt gracefully") and then
+resets the engine.
+
+Can the S2MM channel still write a frame into an RX skb that
+nixge_hw_dma_bd_release() has just unmapped and freed? Can it write
+descriptor status into rx_bd_v after dma_free_coherent()?
+
+CDESC and TDESC also keep pointing at the freed rx_bd_p/tx_bd_p until the
+next open resets the engine.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214174123.3822696-1-jbt24%40mails.tsinghua.edu.cn
