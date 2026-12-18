@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797552114;
-	b=n8ReP2gL3y/pxigKjm+duyRh0u/00mRNY6cPGiq913miSrPeaKbDO0VuT/1uxO8JdJP+
-	 w9yCDJge/l1yuwzXKKnYR2kgV9y03rgi1zh8pK2Udw5IkE30L0X339Je0FD8OTLGyD/bX
-	 JA/OPVQBHY14CePndpJOSCVGNBZzjgqAQd/KFaoNR1HBZ/WFzio/yc9ku05nAKUxqCAx1
-	 atw3/UUgJmQWCqTHm5lgz69I78VNGw3jT5JgcWcFeMTxR3zh47R9sGKfP5wXcwfMYYYpE
-	 7nfq5tgAPLltXWHikLtSPRBrjb0gYr9kyOML6nPBSZeP+Om+ppRmUjZf9AsNMso4deA==
+	t=1797552116;
+	b=EhNh2ArTr6cMKUyTJqVMuQ2qio/mQXZns8osj1Lecs9j4El4zhuk+x3LznemfWh9rulQ
+	 gMrSZiiqGrTK27Mpy66jMVmrEPpR3IOBAQrEemo1D4vwe3Vj28Axbp96g0p0Dq3tlS1L3
+	 2ZI2KHYV1m4LZgFlPUvvMeU6fqUuNsI2U61nPy0VZePSmOsG1dJ0/eqDjaS4Ehjsyct+/
+	 KQwXUW3AQur2fs2guhOogj5c5VB3pB0BgrnguWQE8fH/CSAuo3+oluF5h5VkXm3k8/drc
+	 uViwphWW0ILCzDfDv67Gd4CNyaGOs98M4Ln32wTq8N6UPqn3fUgbgYxLsctIAkXp4kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797552114;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797552116;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=5HystP4RYyuYHsSMulRoCrAdgX8aiUTRV8nwp+Msulg=;
-	b=Ay2WqliwlWmj9xKaqfrGJ6GH/Jetl0gxHfzMTVCicPJX98tpaIwOTGRgQXr+Cz7Jnr8T
-	 yJ1rFzP+I3CLo4lhYf07JV9ExLD9ZoVBxlVAHm61PRqaVKTwx/fQFtJ2dIcIE/PouCUc/
-	 Rg4w/yICAGEAkWoz6T76HPxBmC95C4q3hCnZ28ur4AqYDNGJN0Tno/k29XYLkMTJ4eS/X
-	 WtI07V5GXj/lokPMWA0pILXiZVyvsB14nFtuo3JCgh+80HChIr+PzkYrf0D3fj/A9UAJ3
-	 z60nhd8J75Mmm7vbYon/K8CovZPeLhRzZiwtmdD2aCoBftlbc7Wb7yZp2uAU+GLbmNg==
+	bh=RvjrJ5pEGB5P+KMHGmHNw+7xYJmRgvwKIGGdwRyc9ZQ=;
+	b=l5APNDXMFPsZiBbMB3uDc5M//LRi7QrLEqkbsTcUzIfx0LEocR00IBAoGqsjqUDWmfRg
+	 mXbNYXepcNyXj1MSzWM/0wMO11IIB1lCXbXag43yjzjihUBUj8G49+DbIZjoJEFxDYaxa
+	 XmrYxoRUyOPjwv+lM8MOfImhfUzf9TLVWgC3x8JnGYVhmcZwx//X5UGsdQGYBeGCEKejT
+	 T2MG4uOLAnj2cnlMd3iUqZluXI9bIwdJ0p1XMAywbnpDEOIMBDgvGUDstWCbBIoIw+E4U
+	 wabXeAH13SxVRX6VZzosS3s+h2WR3FGp+CTisYIACWRlkwpMNm9XVu/J+zJk1d6kH4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKZn0BUp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n7IiPquh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CF4A606A32D;
-	Fri, 18 Dec 2026 00:01:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9440F606A6AA;
+	Fri, 18 Dec 2026 00:01:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKZn0BUp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09A231F000E7;
-	Fri, 18 Dec 2026 00:01:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n7IiPquh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1B241F000D9;
+	Fri, 18 Dec 2026 00:01:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797552113;
-	bh=5HystP4RYyuYHsSMulRoCrAdgX8aiUTRV8nwp+Msulg=;
+	s=k20260515; t=1797552116;
+	bh=RvjrJ5pEGB5P+KMHGmHNw+7xYJmRgvwKIGGdwRyc9ZQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HKZn0BUpqUi9MVRYUbseOG5BCoX+Wc5CPjMPuHXlyYr2I0mUEa6QNiG6Cs7BXUtJB
-	 PA2dbQYDbzSTdJl7RNSMkpiwOdcwUG3n9wtkfFdrIvEXYm7ogUA3jJybmk80/nm+7K
-	 NRV/xaNU2jx1qEbPfQf+iEnuGiEIkb2tpUP27/TIcDrXhrKq6EKlSHRsOhgUWp5+CW
-	 I1NYjlkik/BV1lGKQSIP56iCCvUQb9YgY8H9uFgOegSgd5Z15oZgl92DEABepo3ROk
-	 gCvRsdT+v21NdHLRCjK2hcsiQo1IcqiCuDid6RtfEW+EZQZlEXugwa66caVB4qu3UY
-	 RDi0jSgX6v+pA==
-Subject: Re: [PATCH net-next 3/6] netxen_nic: inline P3 MMIO doorbell and
- status register accesses
+	b=n7IiPquhu5f6nP+z0Qal6LuwnDtsrmwW/g8dM7O2jSA3eWy/8LfaohVv6DAruzNb5
+	 9zz8P6G1spbwxGOJgLxUfB25ZNPgz2SrV4XA6xndmJTjNU1ZTPpKkLjJGPm/x3SrtS
+	 clnaQ5NuH5F4+t9u/JsYIfnP9tMOQV7dTHssiMFleu1/2Zs2fpobHEQP7wngy4kh4y
+	 v8icc+X3K1zhQqc07dFNanpwlpRRNSSuiobf5m1Wm4cExC82NhlsArr3eWwwH68/7N
+	 MORlW1gVvShXHpwx8vnphL+RRY21NTADcBidM6f85EqxYuSjLxRffdGL3JFY1tYbDy
+	 TFQYWvB88OmlA==
+Subject: Re: [PATCH net-next 5/6] netxen_nic: fuse TX DMA mapping and
+ descriptor fill into a single pass
 From: netdev-bot+sashiko@kernel.org
 To: germanaizek0@gmail.com
 Cc: netdev@vger.kernel.org, manishc@marvell.com, rahulv@marvell.com,
  GR-Linux-NIC-Dev@marvell.com, willemb@google.com, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
  linux-kernel@vger.kernel.org, GermanAizek@yandex.ru
-Date: Fri, 18 Dec 2026 00:01:52 +0000
-Message-ID: <179755211257.3147.1035773782904340697@kernel.org>
-In-Reply-To: <20261215085913.21936-4-GermanAizek@yandex.ru>
-References: <20261215085913.21936-4-GermanAizek@yandex.ru>
+Date: Fri, 18 Dec 2026 00:01:55 +0000
+Message-ID: <179755211524.3147.7307753763545896724@kernel.org>
+In-Reply-To: <20261215085913.21936-6-GermanAizek@yandex.ru>
+References: <20261215085913.21936-6-GermanAizek@yandex.ru>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,101 +71,148 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message's performance data does not show what this
-  patch does on its own.
-- [Low] The commit message says NXRDIO()/NXWRIO() go through the indirect
-  pointers "on every TX doorbell, RX buffer post, status consumer…
-- [Low] The commit author is "Herman Semenoff <germanaizek0@gmail.com>",
-  but the only sign-off is "Signed-off-by: Herman Semenoff…
+- [Low] The benchmark table in the commit message credits this TX-only
+  patch with throughput and latency gains that are within the run-to-run…
+- [Low] The commit message describes 'cmd_buf->skb alone tracks live TX
+  buffers' as if it were already true.
+- [Low] The commit author is 'Herman Semenoff <germanaizek0@gmail.com>',
+  but the only Signed-off-by is 'Herman Semenoff…
+- [Low] The commit message states its baseline and results only in terms
+  of unnamed series positions ('back-to-back A/B vs P1-P4', 'Before…
 
 --
 
-netxen_nic: inline P3 MMIO doorbell and status register accesses
+netxen_nic: fuse TX DMA mapping and descriptor fill into a single pass
 
-This commit turns the NXRDIO() and NXWRIO() macros into static inline
-helpers. On P3 adapters the helpers call readl()/writel() directly. P2
-adapters still use the adapter->io_read/io_write function pointers.
+This commit folds netxen_map_tx_skb() into netxen_nic_xmit_frame(). The
+linear head and paged fragments are now DMA mapped and written into the TX
+descriptors in one loop. It also gates netxen_release_tx_buffers() on
+cmd_buf->skb and drops the frag->dma zeroing from netxen_process_cmd_ring().
 
-> On P3 adapters (such as NX3031), netxen_nic_io_read_2M() and
-> netxen_nic_io_write_2M() are trivial wrappers around readl()/writel(),
-> yet NXRDIO()/NXWRIO() dispatched through adapter->io_read/io_write
-> indirect function pointers on every TX doorbell, RX buffer post, status
-> consumer update, and IRQ rearm.
+> Previously netxen_nic_xmit_frame() mapped all SKB fragments into
+> pbuf->frag_array[] via netxen_map_tx_skb(), then performed a second loop
+> over pbuf->frag_array[] with i % 4 and a switch(k) to populate TX
+> hardware descriptors. Meanwhile netxen_process_cmd_ring() zeroed every
+> frag->dma field on TX completion even though cmd_buf->skb alone tracks
+> live TX buffers.
 
 [Severity: Low]
-Is this description accurate for NXRDIO()?
 
-The TX doorbell, RX buffer post, status consumer update and IRQ rearm
-sites in netxen_nic_main.c and netxen_nic_init.c all use NXWRIO(). None
-of them uses NXRDIO().
+Was "cmd_buf->skb alone tracks live TX buffers" true before this patch?
 
-NXRDIO() is only called from netxen_nic_get_regs() in
-netxen_nic_ethtool.c, which is the ethtool register dump:
+In drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c, the old
+netxen_release_tx_buffers() decided whether to unmap by checking the dma
+field, not the skb:
 
-netxen_nic_get_regs() {
-    ...
-    regs_buff[i++] = NXRDIO(adapter, adapter->crb_int_state_reg);
-    ...
-    regs_buff[i++] = NXRDIO(adapter, adapter->tx_ring->crb_cmd_producer);
-    ...
-}
+		buffrag = cmd_buf->frag_array;
+		if (buffrag->dma) {
+			dma_unmap_single(&adapter->pdev->dev, buffrag->dma,
+					 buffrag->length, DMA_TO_DEVICE);
+			buffrag->dma = 0ULL;
+		}
 
-Could the message describe the NXRDIO() change as a consistency cleanup,
-rather than as part of the hot path change?
+The rule that a non-NULL cmd_buf->skb means frag_array[0..frag_count-1]
+holds live mappings seems to come from this patch. It rests on three
+changes that depend on each other:
+
+  - netxen_nic_xmit_frame() now assigns pbuf->skb and pbuf->frag_count
+    only after the fused mapping loop succeeds:
+
+	pbuf->skb = skb;
+	pbuf->frag_count = frag_count;
+	tx_ring->producer = get_next_index(producer, num_txd);
+
+    This means the new unwind -> drop_packet path never leaves a stale
+    skb that netxen_release_tx_buffers() would unmap and free again.
+
+  - netxen_release_tx_buffers() no longer checks dma != 0.
+
+  - netxen_process_cmd_ring() no longer does the frag->dma = 0ULL stores.
+
+The message covers the second change. It does not mention moving the
+pbuf->skb assignment, or that these hunks have to go together. A backport
+that takes only the netxen_process_cmd_ring() hunk would cause double
+unmaps on teardown.
+
+The code itself looks correct. The other writers of cmd_buf_arr[].skb all
+set it to NULL: the continuation descriptors in netxen_nic_xmit_frame(),
+the header descriptors in netxen_tso_check(), and netxen_send_cmd_descs().
+
+Could the commit message, or a short comment near the pbuf->skb
+assignment, describe this rule?
+
+[ ... ]
 
 > Tested on HP NC375T (NetXen NX3031, PCIe 81:00.0, eth2, 1000Mb/s Full)
 > against an OpenWrt 24.10.5 MIR3G (MT7621 MIPS, Linux 6.6.119) at
-> 192.168.5.1 (10s runs + 40-packet ping):
+> 192.168.5.1 (8s iperf3 + 40-packet ping, back-to-back A/B vs P1-P4):
 >
->   Test (eth2 -> 192.168.5.1)    Stock                After (Patches 1-4)
+>   Test (eth2 -> 192.168.5.1)    Before (P1-P4)       After (P1-P5)
 >   ------------------------------ -------------------- --------------------
->   ping -c 40 -i 0.1 min          0.461 ms             0.434 ms
->   iperf3 TX 4 streams -P 4 (10s) 905 Mbps (recv)      922 Mbps (recv)
->   iperf3 RX 4 streams -R -P 4    649 Mbps (recv)      674 Mbps (recv)
->
-> Back-to-back 6s step measurements in the same test run:
->   Stock:   PING avg 0.658 ms, TX1 638, RX1 464, TX4 934, RX4 558 Mbps
->   Patch 1: TX1 714 (+11.9%), RX1 621 (+33.8%), TX4 954 (1 retr), RX4 626
->   Patch 2: PING avg 0.426 ms (-35.3%), RX1 620, RX4 613 Mbps
->   Patch 3: PING avg 0.411 ms (max 0.740 ms), TX4 935 Mbps
->   Patch 4: TX1 642, RX1 393, RX4 635 Mbps
+>   ping -c 40 -i 0.1 min/avg      0.334/0.553 ms       0.277/0.396 ms
+>   iperf3 TX 1 stream (8s recv)   628 Mbps             722 Mbps (+15.0%)
+>   iperf3 RX 1 stream (8s -R)     389 Mbps             615 Mbps
+>   iperf3 TX 4 streams (8s recv)  896 Mbps             906 Mbps
+>   iperf3 RX 4 streams (8s -R)    639 Mbps             647 Mbps
 
 [Severity: Low]
-Do these numbers show what this patch does on its own?
 
-netxen_nic_io_read_2M() and netxen_nic_io_write_2M() already just call
-readl() and writel(). That makes the P3 path functionally the same as
-before, so performance is the only reason for the change.
+Are these gains within the run-to-run noise of this setup?
 
-The table compares Stock with "After (Patches 1-4)", but this is patch 3
-of the series. The benchmark text is the same as in the next patch,
-"netxen_nic: coalesce RDS ring locking and skip idle ring cleanups".
-Earlier patches in the series label the same table "Patches 1-5".
+This patch only touches netxen_nic_xmit_frame(),
+netxen_release_tx_buffers() and two frag->dma stores in
+netxen_process_cmd_ring(). Yet the table shows RX 1 stream going from 389
+to 615 Mbps, about +58%.
 
-In the step block, the Patch 3 row moves ping avg from 0.426 ms to
-0.411 ms. Its TX4 of 935 Mbps is lower than the 954 Mbps reported after
-Patch 1.
+With iperf3 -R the ACKs do go through netxen_nic_xmit_frame(). For linear
+ACK skbs, though, the only change is skipping an empty fragment loop and
+one store.
 
-The data also looks noisy:
+Other messages in the same series show large swings on the same code:
 
-- The two Stock baselines disagree: ping 0.461 vs 0.658 ms, and RX4 649
-  vs 558 Mbps.
-- RX1 drops from 620 to 393 Mbps in the Patch 4 step.
-- TX4 is already near line rate on the 1 GbE link to the MT7621 router.
+  - "netxen_nic: batch RX free-list removal under rds_ring lock" measures
+    the same P1-P5 code twice. RX1 is 607 vs 423 Mbps, and TX1 is 661 vs
+    725 Mbps.
 
-Could the message include numbers that isolate this patch, or drop the
-performance claim for it?
+  - "netxen_nic: coalesce RDS ring locking and skip idle ring cleanups"
+    reports that patch 4 dropped TX1 from 714 to 642 and RX1 from 621
+    to 393.
 
+The 722/615 "After" numbers here are close to the patch 1 numbers. That
+looks more like the patch 4 swing reversing than an effect of this change.
+The stock RX1 baseline also differs between messages (464 vs 389).
+
+Could this be presented as a cleanup or micro-optimization? Repeated
+per-patch runs with variance would also work.
+
+>
+> Full series (10s): Stock TX4 904 Mbps (391 retr) -> P1-P6 934 Mbps
+> (2 retr), RX4 655 (P1-P4) -> 673 Mbps.
+
+[Severity: Low]
+
+This isn't a bug, but the labels in this message ("back-to-back A/B vs
+P1-P4", "Before (P1-P4)", "After (P1-P5)", "P1-P6") are positions in the
+posted series. Once this commit is merged they won't point to anything.
+The full-series line also describes the whole series, not this commit.
+
+Could these labels and the full-series summary move to the cover letter,
+or be replaced with references to specific commits?
+
+>
 > Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
 
 [Severity: Low]
-This isn't a bug, but the author address (germanaizek0@gmail.com) does
-not match the Signed-off-by address (GermanAizek@yandex.ru). checkpatch
-reports this as a From:/Signed-off-by: email address mismatch. The other
-patches in the series have the same mismatch.
 
-Could the series be resent with matching addresses, or with an in-body
-From: line?
+The author is recorded as Herman Semenoff <germanaizek0@gmail.com>, but
+the only Signed-off-by uses GermanAizek@yandex.ru. There is no in-body
+From: line to reconcile them, and checkpatch.pl reports this as
+FROM_SIGN_OFF_MISMATCH.
+
+Could the author and Signed-off-by addresses be made to match? Other
+patches in the series have the same mismatch, for example "netxen_nic: use
+RX-only NAPI poll for secondary MSI-X rings" and "netxen_nic: batch RX
+free-list removal under rds_ring lock".
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215085913.21936-1-GermanAizek%40yandex.ru
