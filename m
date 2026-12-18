@@ -1,54 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590897;
-	b=l4rXhCO/PbUc4pb4gA7ZkVtxj632+JBJpTZav9xcE/bNJoq8V1Esat4Tbs6JAHvvaKNZ
-	 e+sZ+w6PYb6+jZ40oRzKvaFw4LOAXl8g/1G0OTcPWPoE65k8X5dsxGPhQF9eifbw2XVLu
-	 MPMDXqocfBShb86C6cACahhEMtaVtAosb4IRLgH7YoWd6gsrgdLCwlvXFYKlTNkRM9UgS
-	 LFpeNL38PcX8HoBCNQ+K8TnNG57Q0EJB/eADKFRCzEfz1birTX9Soh1T/PiQiIyorkglF
-	 SoHzh3AwdQ4cyJHAqD7ObYJWtCwG/6d7PYvlS35KnfGiGr8K/SXxrc7iFPIO4+NgnmQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590897;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=kxQgGL31mad4Rw5sJMddky5NG7TVgeAt6AUFIfoDX3U=;
-	b=rxIfrl146+im9H6+lsm7Y2PCtUapy18PJKupXJCAAL/1zByPTz4Ef+IJAsbl1YqfwACh
-	 alghmRx9JVuTNSyi9U+9YCjn8ifD/+ONM5RSy7tuehAoPfkAXFcP6hoQkr1EtLabKe6tA
-	 E0XYnVC3/HHEimA6ZDOWYjMRF0L4kYPsiE1M8WtOoLcwdZn7MYvZrcIq5zoF1vtoKE/vo
-	 GPM3LmYqGBoyir47rhZQpTIvB0GLONbFrzQGjCTZONRkkS87Mw9p9QI8gvovLTrePSMb6
-	 zY/7JhfWtKOkN6kQWDwv0Lkk5suH3sQNBGi96bz8hQyl747dSS419FxCZX2wajZs/sQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FEM5+lGG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797590932;
+	b=o2jYgbM/E5XN7RP9xAQSd9CDTW3iM7P87Ey1lteGnh0cHr8z+KgzzLtvLqypFt6onHcd
+	 sOElXKFhIveibxCEp6gGW3oJ2mxmcSGvMeVMlrd35sCc74ETFD9B9twnYk2a3CRct407w
+	 I1BwnB0pPaqUA7mo/fEtEQ8ghOsOT96p0kSKbpDw1B3w/cpOLkj4avWw4Q8QkWmFt77ZS
+	 XO9mmzsmjopIfWFP33a0AA2j75Ew4ahple7zQu3qV0uCDxFVL/W0L2f4rPIwgZU2nOoxm
+	 H9CzmMDW43A9AmwpU3pQePM2LrYfzQcE/Sw/E5OTM8xqtagLkNsUv+ylT7Dpn3nqNuA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797590932;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=AXCzvLRyuN9GCdDj/PboEPQyG1Qu59GmwFl5Wu7jw40=;
+	b=BY8WjUGV+jItW5t1TY+LPJdEUgJ2njSZwOHOeP/iPkuEgk2GZSxX3eI6wMCB77oFlr1n
+	 lArLW3rELZygLLQGUlOJvesPlFJPuLMWTQ3jW0oc8bunMYHGL7YgLYWGqxGpVsgPCAwHH
+	 KwueOo3ItVd80TWtQ8RI9OnvPenDbiSwLvn0aKMclDoDhF0WlctgPytan5y4f4WZl6HKa
+	 kfVmDywdTq33lKDTW2X4mMoh0c//Vn9RJVHGlETU0KXHdsyezznBHaUwOdSBOpYfAWgB/
+	 NvaSGCUEScUGXoXJcFxj9EOknui0iGV9dMeZCIpx5OjARSKhr8h9G4WWbpHBeYOYQLQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EzCM9yRK;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=QQVYLJop;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E108606A32D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:48:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F733606A32D
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:48:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F733606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FEM5+lGG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29DE71F000DE
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:48:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797590897;
-	bh=kxQgGL31mad4Rw5sJMddky5NG7TVgeAt6AUFIfoDX3U=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=FEM5+lGGgmNCM4NMjFccvidQ4QICZ+6uks90B3vMxMzl9/OkxGwLvsMPQvQV+JjY3
-	 hW6y1QvtNRDpr9bQNcQHSQ90OlhdLtbFJgo8ldEDjlZPXHAXaGEPJBAV2tCKncOnC/
-	 WANvGRfhs7M9hzdSNp5uMhqgV3xTf34lB9Yjcmdq1QrO4LpsVcmHW14DCBWZL2G/wI
-	 HmXaVsFdhBfUQ0I/zpvSeYHezO6lWiHNrIRqHuO4BQvwoLoLQV3fvhGoMsTQ7776eQ
-	 4mFKUzh+f1HJI5KmawMmQ40ueGhfxbM5uhV+s9O+Kv/+mUhl2HBrOTPYwK6uquXXFZ
-	 kC5ICX2yiUT+w==
-Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-502576c8b06so729197fac.3
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 02:48:17 -0800 (PST)
-X-Gm-Message-State: AB4q+uHbnB2DNTKrDiNOhvsbxHCBNcX/BdysqOhE6J4gD6+f7GLDwU8L
-	9dm3YAlnLJXqGwjsfVXAsy6mtJRigOlO4r/BcVKcrxeLkrfQ+sryycgcyt2phsLjQcXgQ0oOg9E
-	yHHSX+AWfwssx6J1RsPgCsVfFSsTteuo=
-X-Received: by 2002:a05:6870:80c7:b0:50a:e93f:94f5 with SMTP id
- 586e51a60fabf-50c8d07bedamr3822557fac.52.1797590896332; Fri, 18 Dec 2026
- 02:48:16 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EzCM9yRK;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=QQVYLJop
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797590930;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=AXCzvLRyuN9GCdDj/PboEPQyG1Qu59GmwFl5Wu7jw40=;
+	b=EzCM9yRKQaoXqUgRP0FvRRuXrbdVs2XbVUo7DKvW8kT8qCy7CrCEhRryh3LjE62ZRm85uW
+	QYfHTB5UOIAedBJsIrh1sBWY6MGPpQyiHGBiqP+zUjcsmnfwr6QJGbEPT06irZia0lJM8A
+	bC31DTmjtCH4Bua4TXcIpSHHXmKxCAg=
+Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com
+ [209.85.128.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-441-l4lCVxgMMeSU0WuBqZ-q4g-1; Fri, 18 Dec 2026 10:48:49 +0000
+X-MC-Unique: l4lCVxgMMeSU0WuBqZ-q4g-1
+X-Mimecast-MFC-AGG-ID: l4lCVxgMMeSU0WuBqZ-q4g_1797590928
+Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b0d978e4faso31495927b3.0
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 02:48:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797590928; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LK2QEWobCnaZcwCkQx6pBpyQYnObAnIV8xXrAoPDrR6jeOXi9BCEmeqzqtKAVuyBbM
+         k6uucxJAGKgtVDNGcpPtVAV6IgWWL8TZtSgz7iQYHy2MrEzL5vyC/j87O996QXaTS3vT
+         s/voCE1reDGvj8q2px0Vhk87WMUTInvZMc2TwKcu2hAfiVmSDJnUlvYw//Wis8iSfVSr
+         N826pgyiWLHL+q7+FpL5plkqBtfL9wttzUs0iMgMzx4xkwfFWFgqqrba6Xz9kezPS2vf
+         7lliFh3s57iOJiOBfVQhdIsJRqiyU5bBCrA4+OPBKZFXY84kgmRKw5BNo1IryXIZ/jWz
+         NHtQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=AXCzvLRyuN9GCdDj/PboEPQyG1Qu59GmwFl5Wu7jw40=;
+        fh=PXzeMpgBBBzUE1IQuh/fGBi8qVJFRyPKOYkfB1qbjpg=;
+        b=GH1eqGn8QPFu1HPlMnijuyVCjx2EdXM6Xt2FA/WCdihRO40UbC67YeewMt0wj/JJhc
+         +ZxRsVM/+4F0/ak5nPEfeuWHfPEGrZ5tQ76viR9Y+BsOr3JWx5JrMl/iUD0N0vdqy97K
+         4+VOl6sBBiInrKMCpwp/ipCUAH0wzLOPcye+k+4cpCekzDG+VCZuZLfsZ/XOc/dDuAeE
+         bVpE86YQAahPR7GHLW1RVC1YFpk6Ql6f/gt8EUpeomzP5a1489dIsgw/KAgYHM4OOS6N
+         xjpE1msjkt4Dmtbr+w8gd11/uSbJA/kC9+4yjqNAIM91FCpExrZszDm7x8Wjw53AQpM4
+         Nh7w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797590928; x=1798195728; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AXCzvLRyuN9GCdDj/PboEPQyG1Qu59GmwFl5Wu7jw40=;
+        b=QQVYLJopVYX224b4JEO3VHFa7w2Oji0TME5npMrc/sYASnI28CWf7mrpJyDvzSMG87
+         z8kP188Eqf12u4ji6Nb08xehVAVOIF5VdVEXW3CIfDDsTfZFD7bPIvXv+rtA9S9UI7AD
+         ydUrhBazxnIvtRhRgNQwQ5jt8YUVWpCAU44ndi4lKN5EX9cPyZ9s9xZLMNDfSd4Qe0aD
+         C/Vshz9jL0iL+k2Kn91OyJIIvBF4mTsoBXqCWQldbPDeAG6usrG5rXUIVWiBHExvoDeo
+         50PI5PytA+4k4N4V5z0CpFBv3MPuoozXOoj15pc4WQo4DuEHfPz75B/y1dC5rnjWwvXT
+         HKZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797590928; x=1798195728;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AXCzvLRyuN9GCdDj/PboEPQyG1Qu59GmwFl5Wu7jw40=;
+        b=hG2RaQOHHBktQvsaXPleWohjnZAYGU+hhlN9FokbXgNzDDZruL5KHUlC9PWgNfwtGo
+         Nu/nvReBcK9EpcRjGIum2eIYubdL2aDRrrJWg0VVqFoBjIr+RDnfzKEy7obimuCJcMv1
+         D0th92kO+kFtXY+yoya6i/YrTOOGWLubbVS39l6ryTcz/Ts20MJ3g5VxhxvQLAxokL2O
+         nsUT7M7ihu/kYaQyOaewQNfg/X9EKS/0gaGII/qce/bF1fsrM6WtfhbYzmk761lbGxpF
+         Vx3hMYcGWJzs+6XxZ4DxnJFRdhW0E5CAELkVU4B6BQQAWpZ7K0Q5MVvnO4GSj3v/lubk
+         aD2Q==
+X-Forwarded-Encrypted: i=1; AL+hErFhs+3nvjkhBHmoVl7zoAi8A7HTFxaiHYgtsDXlmCpRRjM7VyWVI2ajpja+jSmYwiYyRhElygw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHhv79SEIF1hOELgflJqepl5b6kqk7zJ8BJYeVKK8QB1xIybB/+
+	DsxXFGFFf4uIrKhI279VE0uUESZPEEdV5dq+A60zBvEH26T9NYox3JrqbnTNSYqlK9RZG6Nt+4q
+	57DjF77W3M+8JUryVKO3p4rfccE1MwVNWXES7MTij6TCuXbIZa1FhVarmgiOS9fruE3EcDoHaLm
+	FNM3PMkwKpTwhign3llyNZmS9ZvFrsv46L
+X-Gm-Gg: AZFdTZfVS+NA6Idedr/BBSbwoKjzR6PDvhwtdtlNp4ncbNeIvv1HDGe3is57rnoY3Yy
+	QcYbVPRVC5Pwzli2+GCEtSpD7wDrR4+/NCqlAPRGlDf0GReuO+/5TsTaD3snBkou672bjCDLc2v
+	/F0a1bdl/XfpQ8PJJi992+BI6UkH4FfaHhTye5bvoizqXjtXDySJTbLlfj88YiSYsR0bZIfK9HA
+	HZa2SAOTKLydHSus6YMDIT5PPa5so4puFe2dygM791yStgqrJE8grvraJn0rlmpOYd7iQ==
+X-Received: by 2002:a05:690e:1441:b0:680:168a:99dc with SMTP id 956f58d0204a3-680bd47bf95mr2360906d50.23.1797590928202;
+        Fri, 18 Dec 2026 02:48:48 -0800 (PST)
+X-Received: by 2002:a05:690e:1441:b0:680:168a:99dc with SMTP id
+ 956f58d0204a3-680bd47bf95mr2360884d50.23.1797590927572; Fri, 18 Dec 2026
+ 02:48:47 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,136 +125,165 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <705ffcbcce062ca2ec3bdcdd5f12d2ddcaeaf137.1797582746.git.julius@bairaktaris.de>
-In-Reply-To: <705ffcbcce062ca2ec3bdcdd5f12d2ddcaeaf137.1797582746.git.julius@bairaktaris.de>
-From: Eric Dumazet <edumazet@kernel.org>
-Date: Fri, 18 Dec 2026 11:48:03 +0100
-X-Gmail-Original-Message-ID: <CAL4Wiiq+z9rcCXUWyscc1=EJPaDwvHBNbXRbFunSurVy2wiuew@mail.gmail.com>
-X-Gm-Features: Aa3M54pJ4xz2tqFO_wOUW_UN2ynRwZgMROvJxGTfC1m9YqqnIh-eBCx5KE6vTkI
-Message-ID: <CAL4Wiiq+z9rcCXUWyscc1=EJPaDwvHBNbXRbFunSurVy2wiuew@mail.gmail.com>
-Subject: Re: [PATCH net-next v8] ipmr: do not drop GSO packets that fit the
- MTU after segmentation
-To: Julius Bairaktaris <julius@bairaktaris.de>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
-	pabeni@redhat.com, horms@kernel.org, dsahern@kernel.org, idosch@nvidia.com, 
-	willemb@google.com, willemdebruijn.kernel@gmail.com, kuniyu@google.com, 
-	sdf.kernel@gmail.com
+References: <20261214082314.15115-3-yanhaishuang@cmss.chinamobile.com> <179750676688.3147.18135254320365580969@kernel.org>
+In-Reply-To: <179750676688.3147.18135254320365580969@kernel.org>
+From: Eugenio Perez Martin <eperezma@redhat.com>
+Date: Fri, 18 Dec 2026 11:48:11 +0100
+X-Gm-Features: Aa3M54pta_176hnVXz5YtAMK4JyJgsQZgdfgz3e2hVZsT743AKhW_bCDQkCvc6A
+Message-ID: <CAJaqyWdHE_eeu997Xz-t0mV9tj2Lwo-MkrDW7RJCdRiLtjBkLg@mail.gmail.com>
+Subject: Re: [PATCH net v3 2/3] virtio_net: restore the VLAN filter table on resume
+To: netdev-bot+sashiko@kernel.org
+Cc: yanhaishuang@cmss.chinamobile.com, netdev@vger.kernel.org, mst@redhat.com, 
+	jasowangio@gmail.com, xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org, 
+	john.fastabend@gmail.com, sdf@fomichev.me, virtualization@lists.linux.dev, 
+	bpf@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Le ven. 18 d=C3=A9c. 2026 =C3=A0 10:52, Julius Bairaktaris
-<julius@bairaktaris.de> a =C3=A9crit :
+On Thu, Dec 17, 2026 at 12:26=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wr=
+ote:
 >
-> ipmr_prepare_xmit() drops a packet with DF set when skb->len exceeds the
-> route MTU, without checking whether it is a GSO packet. A UDP multicast
-> stream received with fraglist GRO or UDP GRO forwarding enabled is
-> aggregated into GSO packets, and every aggregate is dropped with
-> FragFails, while ip_forward() lets the same packets pass by checking
-> skb_gso_validate_network_len(). Do the same for multicast routing. ip6mr
-> has no such check and leaves GSO packets to ip6_output().
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in ca=
+se
+> you want to address the nit picks below when you respin.
 >
-> Leave tunnel vifs (VIFF_TUNNEL) as they are: ip_encap() pushes the outer
-> IPv4 header without setting up GSO state for it, so a GSO packet would no=
-t
-> be segmented correctly after encapsulation. DF GSO packets larger than
-> the MTU keep being dropped on them, as before.
+> Low priority / nit picks for your consideration:
 >
-> On an IPQ8074 router with fraglist GRO on, a 10 Mbit/s stream of
-> 1316-byte DF datagrams routed by igmpproxy loses 14.5 to 15.5% (n=3D3)
-> and 0% with this change.
+> - [Low] The restore loop's error handling does not match what
+>   virtnet_vlan_rx_add_vid() returns, and the new field comment says=E2=80=
+=A6
+> - [Low] A VLAN ID removed while the virtio-net device is detached for
+>   suspend stays set in vi->active_vlans and is written back into the=E2=
+=80=A6
 >
-> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-> ---
-> Changes in v8:
-> - Target net-next and drop the Fixes: tag (Ido Schimmel).
-> - Drop v7 patch 1 ("ipmr: set up GSO state for tunnel vifs") and do not
->   apply the GSO exception to tunnel vifs, which keep today's behaviour
->   (Ido Schimmel). The hosted Sashiko finding on v7 patch 1 (segmenting a
->   cloned skb before skb_cow()) goes with it.
-> - Drop the Reviewed-by tags of Simon Horman and Eric Dumazet: the check
->   changed.
-> - Rebase onto net-next, which now has "net: gso: segment length of
->   encapsulated GSO packets" (merge 0c1ccbf272cd).
-> - Review: https://lore.kernel.org/netdev/20261201200302.GA2365323@shredde=
-r/
-> - v7: https://lore.kernel.org/netdev/cover.1795882892.git.julius@bairakta=
-ris.de/
+> --
 >
-> For encapsulated GSO packets, such as a VXLAN multicast stream
-> aggregated by GRO, this relies on skb_gso_validate_network_len()
-> returning the real segment length, which that series made true; without
-> it, the check passes such aggregates whose segments exceed the MTU.
+> virtio_net: restore the VLAN filter table on resume
 >
-> Tested in QEMU (KVM) on net-next (d3b2e59b37b1), 3 runs each: an MFC
-> entry to a plain and a tunnel vif, 4000 1316-byte datagrams per arm from
-> UDP_SEGMENT, fraglist GRO and UDP GRO forwarding, DF set and clear,
-> software and device segmentation. net-next delivers none of the 6 DF
-> arms on the plain vif; with this patch all 12 arms deliver all 4000
-> there, and the tunnel vif receives the same as on net-next in every
-> arm. VXLAN aggregates of TCP and UDP flows, forwarded unicast and
-> through an MFC entry over a 1400-byte route: net-next passes 24 of 34
-> cases and drops the 10 multicast cases whose segments fit; all 34 pass
-> with this patch. The forwarding/ipmr selftest passes the same 20 of 22
-> cases as on net-next.
+> This adds an active_vlans bitmap to struct virtnet_info. The bitmap is
+> updated from virtnet_vlan_rx_add_vid() and virtnet_vlan_rx_kill_vid().
+> The reset during suspend empties the device VLAN filter table, so on
+> resume virtnet_restore_up() writes the bitmap back to the device through
+> the new virtnet_restore_vlans().
 >
-> I used Claude (Anthropic) to help write these patches.
+> > diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> > index cb336f9cc5b39..2e854fd7f8b74 100644
+> > --- a/drivers/net/virtio_net.c
+> > +++ b/drivers/net/virtio_net.c
 >
->  net/ipv4/ipmr.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
+> [ ... ]
 >
-> diff --git a/net/ipv4/ipmr.c b/net/ipv4/ipmr.c
-> index 9acbf922c4b51..4a4419a472b71 100644
-> --- a/net/ipv4/ipmr.c
-> +++ b/net/ipv4/ipmr.c
-> @@ -1940,6 +1940,7 @@ static int ipmr_prepare_xmit(struct net *net, struc=
-t mr_table *mrt,
->         struct rtable *rt;
->         struct flowi4 fl4;
->         int    encap =3D 0;
-> +       unsigned int mtu;
+> > @@ -4006,6 +4010,8 @@ static int virtnet_vlan_rx_kill_vid(struct net_de=
+vice *dev,
+> >       __virtio16 *_vid __free(kfree) =3D NULL;
+> >       struct scatterlist sg;
+> >
+> > +     clear_bit(vid, vi->active_vlans);
+> > +
 >
->         vif_dev =3D vif_dev_read(vif);
->         if (!vif_dev)
-> @@ -1972,7 +1973,10 @@ static int ipmr_prepare_xmit(struct net *net, stru=
-ct mr_table *mrt,
->                         return -1;
->         }
+> [Severity: Low]
+> Can a VLAN ID that is removed while the device is detached for suspend
+> stay set in active_vlans?
 >
-> -       if (skb->len+encap > dst4_mtu(&rt->dst) && (ntohs(iph->frag_off) =
-& IP_DF)) {
-> +       mtu =3D dst4_mtu(&rt->dst);
-> +       if (skb->len + encap > mtu && (ntohs(iph->frag_off) & IP_DF) &&
-> +           (encap || !skb_is_gso(skb) ||
-> +            !skb_gso_validate_network_len(skb, mtu))) {
->                 /* Do not fragment multicasts. Alas, IPv4 does not
->                  * allow to send ICMP, so that packets will disappear
->                  * to blackhole.
+> virtnet_freeze_down() calls netif_device_detach(). The device is only
+> attached again at the end of virtnet_restore_up(). During that window the
+> core never calls this callback:
+>
+> net/8021q/vlan_core.c:vlan_kill_rx_filter_info() {
+>     ...
+>         if (netif_device_present(dev))
+>                 return dev->netdev_ops->ndo_vlan_rx_kill_vid(dev, proto, =
+vid);
+>         else
+>                 return -ENODEV;
+> }
+>
+> __vlan_vid_del() still drops the VID from its list:
+>
+> net/8021q/vlan_core.c:__vlan_vid_del() {
+>     ...
+>         err =3D vlan_kill_rx_filter_info(dev, proto, vid);
+>         if (err && dev->reg_state !=3D NETREG_UNREGISTERING)
+>                 netdev_warn(dev, "failed to kill vid %04x/%d\n", proto, v=
+id);
+>
+>         list_del(&vid_info->list);
+>         kfree(vid_info);
+>     ...
+> }
+>
+> A context that is not frozen could reach vlan_vid_del() during that
+> window. One example is cleanup_net() on netns_wq unregistering a VLAN
+> upper of the virtio NIC.
+>
+> If that happens, the clear_bit() in virtnet_vlan_rx_kill_vid() never
+> runs. Would virtnet_restore_vlans() then send VIRTIO_NET_CTRL_VLAN_ADD fo=
+r
+> a VID that the stack no longer has configured? The bit would also stay
+> set through later freeze/restore cycles until that VID is added and
+> removed again.
+>
+> >       _vid =3D kzalloc_obj(*_vid);
+> >       if (!_vid)
+> >               return -ENOMEM;
+> > @@ -5807,6 +5813,18 @@ static void virtnet_freeze_down(struct virtio_de=
+vice *vdev)
+> >
+> >  static int init_vqs(struct virtnet_info *vi);
+> >
+> > +static void virtnet_restore_vlans(struct virtnet_info *vi)
+> > +{
+> > +     unsigned int vid;
+> > +
+> > +     for_each_set_bit(vid, vi->active_vlans, VLAN_N_VID) {
+> > +             if (virtnet_vlan_rx_add_vid(vi->dev, htons(ETH_P_8021Q), =
+vid)) {
+> > +                     netdev_warn(vi->dev, "Failed to restore VLAN filt=
+ers\n");
+> > +                     return;
+> > +             }
+> > +     }
+> > +}
+>
+> [Severity: Low]
+> Does the error check in virtnet_restore_vlans() match what
+> virtnet_vlan_rx_add_vid() returns?
+>
+> virtnet_vlan_rx_add_vid() only returns non-zero when kzalloc_obj() fails.
+> virtnet_send_command() can fail because of a device NAK, a
+> virtqueue_add_sgs() failure or a broken cvq. In those cases the function
+> only warns, then sets the bit and returns 0:
+>
+>         if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
+>                                   VIRTIO_NET_CTRL_VLAN_ADD, &sg))
+>                 dev_warn(&dev->dev, "Failed to add VLAN ID %d.\n", vid);
+>         set_bit(vid, vi->active_vlans);
+>         return 0;
+>
+> So "Failed to restore VLAN filters" is never printed for a device error.
+>
+> The new field comment also says "VLAN IDs in the device filter table".
+> In practice the bitmap holds every VID the core asked for, including
+> VIDs the device rejected.
+>
+> On -ENOMEM, the loop returns at the first failure. Would every VID after
+> that one be left out of the table the reset just emptied, with nothing
+> to retry it? Tagged frames for those VIDs would still be dropped after
+> resume, which is the symptom this patch fixes.
+>
+> Should the loop continue past a failed VID? Or should the comment and
+> the warning be changed to match what the code does?
+>
 
-This matches what ip_exceeds_mtu() does for unicast, and
-ip_finish_output_gso() validates the segment length again on the
-way out, so the patch looks good to me.
+I think the cacheline issue and printing a warning in this case worth
+a new version. It would be great not needing to save the vlan in a
+private virtio-net array but I think that's the best we can do.
 
-Reviewed-by: Eric Dumazet <edumazet@google.com>
+With that,
 
-One question, not a blocker for this patch:
+Acked-by: Eugenio P=C3=A9rez <eperezma@redhat.com>
 
-A few lines below, ip_decrease_ttl() only touches the head skb.
-
-For SKB_GSO_FRAGLIST packets, skb_segment_list() only copies the
-mac header (and tunnel header) from the head to the other
-segments, and __udpv4_gso_segment_list_csum() only fixes
-addresses and ports. Unless I am missing something, all segments
-but the first one leave the router with their original TTL.
-
-This is not new: unicast forwarding and non-DF multicast have the
-same behavior today. But TTL matters more for multicast (vif
-thresholds, and it is the only thing stopping a forwarding loop),
-and this patch makes fraglist aggregates the common case for DF
-senders.
-
-Could you check the TTL of non-head segments on the wire in your
-IPQ8074 / fraglist GRO setup? If confirmed, this should be fixed
-in the fraglist segmentation path in a separate patch.
-
-A fraglist GRO case in tools/testing/selftests/net/forwarding/
-would also be nice as a follow-up, and could cover the TTL check.
+Thanks!
