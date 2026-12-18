@@ -1,49 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797637812;
-	b=NVV8ACq6x1phasvj6G443JtbkltECx68qT8/ghMzvbX/UEalD04nWZu5dHDQJs0KJLO/
-	 egZPJmrp+FDcQSzmVBuyOoQsey75Bo4y78mnBzZCaK2CtaWC3ZIhYgL48Y633fKO0Z1x+
-	 dkY79XsbegA0k8H9QIISJK1APeH0cX01kXFQ+wFBUGa7KMJdwo5oZv5EgsHKLc9EiiAZo
-	 8wKGPUVSRgpx2fqIwgy+t/Rz9tOXABUoe9EUTNooCDx42j+JZ5m+iqFnuGttaNqT5352Q
-	 NnM8OIdBu7Li71hMSvRVjXRNImuksHbkclbQi8CqWpu89+QR3pP9Qaro5JnkRffDzZw==
+	t=1797637915;
+	b=T3mdKblDo8uXBTziKIBe7oyd6mWdP8ELc6WFLQsbHZyqZ8gDXlZplcLdI/wVxlXj0iPB
+	 eE68Qapn8dFbSEU/BimZzZVoXRR9++5Ahz90w/zfBk5xE+GaAPXwvqG+GYuWoYJZro3Az
+	 v9Iv9vIqh9LMEZNQoXsb62X0bPVPC84TEeb2ceL5neC9kuv2I5+BRXirBPwYWtaIyVpic
+	 pDbUkzOeKnPLwHKiNEex/iSN82e+jzEI0+pADz2tM70mRXCHjUa/zlVWexcPSt0j8cd2g
+	 oE0gKf2d3wgZTxpTLT/Pzls4PMB1/WHiqve2sSbop99xwPoMrTUtRwWVV/DzBbse6tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797637812;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=XIZIREpaNqxWFSGxEyX5J1fn2jY6Geo4p0l6sWh4M24=;
-	b=e9JKBX/Y2ipqhP23LrO/MHyn5drUyMX0eA0owQwrzXeBbi1zr8dgvHmgnAVHDmqC/Jox
-	 rnPyIDrXdmRxr5NHYEl61cco0YeHb7xtadSQeA0PS3QE4FgdM5MSm233GQ0DU2T2rDdPY
-	 Jkesgn9+3SpXKg/jQyoXHMd7OQcEMbRR14dS60C+rYrFdxRduUM6P9ahjjPqym7Pu0OW7
-	 +4yPGDfpvoXGOicYkBH/IpvrNHUQxSTalPG2fQLvmQU8nONa/puWGlKzypg+mzeQ15FR3
-	 j/RsHXjlnaxXrDphA4rMBULR/wVihQkBECYGWrxKnyDAmsgLiBjJLseE47SmYvdEt/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797637915;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=iqD9n+kawuwm7/SPYDs7DKwmz+fUxIMbiZ5pnOBZL5k=;
+	b=IQ1oJuxCLG4Soxg115RlOQNgNvuNI5gqiXES4VJxaLpqNwBs2/fonelrzSAA/yChJvus
+	 0MBE97zPt/PBLI9HVDzvsTcZNBe5KbIvHZJqKfKG0J5eeTCjD5Ng87t7WftCaDluFydRq
+	 /QrHVaKJIuWYgHK7/MY0cPzyMFpiiEMO9B+xj7IFAn89HtvcFVQVD9dJsuZ/6OkRiIEka
+	 gXAOAjSYSv9ycBa32BEQkT/+k9LtshDeg+UW99I8PoaG4lvCOq/7Jlf5qvkliNMiuMQEK
+	 WFxbt/GrPhc86Lsla4WZkrjGtUlAa4OAVQ/1ceUEmjFANOqDttDQXdpACy/lL5VDwYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzQ4HYYE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhGnNgjg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1A91606A32D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 23:50:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EDE4606A32D;
+	Fri, 18 Dec 2026 23:51:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzQ4HYYE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B94E1F000DC;
-	Fri, 18 Dec 2026 23:50:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhGnNgjg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E72A1F008B0;
+	Fri, 18 Dec 2026 23:51:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797637812;
-	bh=XIZIREpaNqxWFSGxEyX5J1fn2jY6Geo4p0l6sWh4M24=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ZzQ4HYYEE4u28qR3pQ0pC2j0SjmUQvEqAlp0K6mClI8oQfpM+LRN/jW8HX0Hu88JU
-	 cWL9h6rcJRvZ5YAzXCGO/n8a53O5yakzyDt/JKRSzzFcvUAfLC+Y9OGn21LXMUWK+c
-	 g1rzXFMNlnyRMgWkhVVe7nYjfom/xJpJY7yd91rCA0FsBWJOs0PR79ETveGiF51bQk
-	 ReUxXQNN3+lqwraIKVuBtf1Axv6XdS4QM+Hyw4DWdX1YP4C+2UjIDRYYCtMvvtKB5G
-	 6wNvEPtgs/TfXahL15HR08LpQmFeLyEw2ofEn1t0VLPtEg7i8yL7vjObcRfTCMpjLc
-	 HhbzgOycG5CzA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FC0839301A8;
-	Fri, 18 Dec 2026 23:50:12 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797637914;
+	bh=iqD9n+kawuwm7/SPYDs7DKwmz+fUxIMbiZ5pnOBZL5k=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=hhGnNgjgxca19FijAXxA2PtITPkkeLm38lLXlQn5ve7oOqXRhOh/dG2ERZMde5C5O
+	 TcN5bK/c7iMTCqYAEGjfnmI+c2gTixteMLJdRYe2B+TIvF3vLoV5OUmDtXS/E8arKD
+	 tBecWxmaCN/E30ktLclf3rdgNYVneTDg8oeQu5yXUEco+o4QIVv6nmeCHlLz5XwnwD
+	 PDsRLF68X6rS3oDzUoTYsjr5IHyH1fhfcK+E0OMV261okzAAluInyRoGXsMAVK/jsE
+	 H6cpDPeKXi2eVBRXwMf9gn1pcu5eGPUrcBHBSMpkNilBnHF9XmfH603pI0mmV9rBan
+	 nZ+O2eAT2wgaw==
+Date: Fri, 18 Dec 2026 15:51:53 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Hamza Mahfooz <hamza@kernel.org>
+Cc: Willem de Bruijn <willemb@google.com>, netdev-bot+sashiko@kernel.org,
+ hamzamahfooz@linux.microsoft.com, netdev@vger.kernel.org,
+ haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, weh@microsoft.com, kotaranov@microsoft.com,
+ horms@kernel.org, linux-hyperv@vger.kernel.org, linux-rdma@vger.kernel.org
+Subject: Re: [PATCH net-next] net: mana: add UDP segmentation offload
+ support
+Message-ID: <20261218155153.7ffb7eec@kernel.org>
+In-Reply-To: <5a5c8ab8-a2d2-46dc-90d4-7609b2526e25-hamza@kernel.org>
+References: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
+	<179633972649.3146.6197822221634880833@kernel.org>
+	<axLEffyjtC1WK3H3@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+	<willemb.26f7b5c35a3c1@google.com>
+	<5a5c8ab8-a2d2-46dc-90d4-7609b2526e25-hamza@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,42 +67,20 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: pktgen: fix overflow of pps and IMIX bps in
- show_results()
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179763781099.2040960.9235829470623197437.git-patchwork-notify@kernel.org>
-Date: Fri, 18 Dec 2026 23:50:10 +0000
-References: <20261212-kbug-l1941-v1-1-95ef3442ce5e@gmail.com>
-In-Reply-To: <20261212-kbug-l1941-v1-1-95ef3442ce5e@gmail.com>
-To: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- stephen@networkplumber.org, richardsonnick@google.com, netdev@vger.kernel.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello:
-
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Sat, 12 Dec 2026 11:18:58 +0700 you wrote:
-> From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+On Fri, 18 Dec 2026 17:49:47 -0500 Hamza Mahfooz wrote:
+> The prerequisite fix is in the net tree now (i.e. commit 288e79bb9b33
+> ("net: mana: use software GSO for skbs that the hardware can't segment")).
 > 
-> show_results() multiplies by NSEC_PER_SEC in 64 bits before dividing by
-> the elapsed time. The IMIX bps product wraps after about 2.3 GB, so
-> nearly every IMIX run prints a wrong Mb/sec and bps. The pps product
-> wraps after about 1.8e10 packets.
+> Hamza
 > 
-> [...]
+> pw-bot: new
 
-Here is the summary with links:
-  - [net] net: pktgen: fix overflow of pps and IMIX bps in show_results()
-    https://git.kernel.org/netdev/net-next/c/c5a2634b149b
+Not how it works. You need to repost, and in this case after new year
+once net-next is open again.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Prrety sure you don't have pw-bot: new permissions so if you revived
+this patch in patchwork manually please be advised that if you ever
+do that again you'll get a ban. Please read the docs. 
