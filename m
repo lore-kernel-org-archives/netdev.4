@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593932;
-	b=GBFUJ639BxsuSsF1TtrPYJbmltQW8Qzd+971UjirvnvbaHUwi12wY7S4N3LhH8DOkVkZ
-	 D0Cchor9bE2H50B+leJg9P1asFYcTm/SVZLmzhNqtcIuKW4lpZsL5Xrl4iIlu9NJGdBoQ
-	 ubTTTPv8BwHDNInl3K0i+2PQUuSlxeuUpaOSNnOJvxEFg6zGrUj8rrX9yrxZ4+e3HWSYQ
-	 ac2RKqpx1FlC17ulB7Yl3reiNfjA+OyXejHk59OkUnKX0TUlHtjPoZkwEED1wMX5w1Smr
-	 lAaWyxWCcxXXhmPASV5AbtX80Q/5Nm/CjAi3KZSxiXpkyJVMfEt9bu8016PrS3/xMsw==
+	t=1797593936;
+	b=M7bbgj0EHregZLZWeo6NXS3KaBXDqQDN6CCx4O1YvNt96S+PZWnBkrXkG+CqalePfuhg
+	 ZuFRVSfoKL67vO7R8lNHjOpw6/3FC+xyjS57lVGVedOsE3AGDdI1QIuVsI1gkMYKVcpR8
+	 sRF9kU/iCqBa+6hpGY1Re5qRcAe7/sc3bhOUNnfGpUMiHwg6huEjfPIrLCYteJUrjLl+n
+	 U/5T9/GJkzKIW2x5RKGjnuZYSSU3RImwU2CZXwXC1kiDl9JmYaJMP0XyvHf9rh0O1z7VZ
+	 S6DvsxP5KZMgWm37INJ4MF7bnvDgRG5e5u9hl6Ukldgp05c/FJpUxua7STy8UnFd+gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593936;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=OXbBNqr3MjcooBB+f9ldGv14kmtATkxU0a1S4jXbvqs=;
-	b=2nKiHbBtVyZIKyJL09a/WjS5XoSzdGbfyow9EuTHYZsJ54tOT8FwUFY8/vq0NJyBmj0o
-	 PrFv5yjE4mxkX+ynHzZ/TkGo4EgbkX5QZfWMbNrsgpp+HQQgwpXP0fzekYi9d+Zeg2uQ3
-	 Mfr8wG70IoB3O+q/FazQxcZ0LRNffeIsusswAHdcC/d5jEqq0XLqmdP30iBpl3K+ZKLBG
-	 6ApH+bagWYpLgDhKEfOCEjzF7wPFYFb65jYP8twe++Mf76vvu3qt2k/7T6XiDCiupVNAT
-	 7nKJ56bJvw+o1gec0CYcMpbYqfdBD2hIk5iov4KUDhVoEcCmsEBjbagim0Egth6bGSg==
+	bh=mxBnMjBuubzQ9g6ARZgHP3YSpZ2hM3nGHIz8chtVE70=;
+	b=15j67aRdps5OFPMyamXJXcugQqhAoCrJN3WArVgUVp4wVtm8ACL/uD1I1gN0yycRTBhK
+	 YqesqmFI/pT1dYMgn5cjXJgr8rvhAlq5npGASlL/zxygff/Gab9ErCTVOclu1OGTtbHxk
+	 XbdaopAnmHR9R94FHAd3pQ5B43vJsP23WJ61/u+uNfJVmbP6biGh8HFarjzfzMaYyhegx
+	 UcN5GOAstz5eYMqbtCBHQ6OxKZifZxHKBTH5Emq2GYe0ETPW3uOwyBDGPGFDM1c4vAZA8
+	 fe/dN7sfMRwflyS+KwLO6ff/VNcrHO4LdCl8y/FhoVDCnzfxKSiUE6R/viws4d9N6SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAKfgPfe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ki+I7fhr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E9D606A32D;
-	Fri, 18 Dec 2026 11:38:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E237E606A32E;
+	Fri, 18 Dec 2026 11:38:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAKfgPfe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E8101F000D9;
-	Fri, 18 Dec 2026 11:38:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ki+I7fhr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D5E11F000D9;
+	Fri, 18 Dec 2026 11:38:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797593932;
-	bh=OXbBNqr3MjcooBB+f9ldGv14kmtATkxU0a1S4jXbvqs=;
+	s=k20260515; t=1797593935;
+	bh=mxBnMjBuubzQ9g6ARZgHP3YSpZ2hM3nGHIz8chtVE70=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kAKfgPfenrpW5+NPKPItuNffqCsgXefTaup92+ikjkRmRWFLaDvYkbhM7QYLbITr9
-	 1GJH8LEdZ3x68W5JMl0RfnX8oVQICdSU5601+Z/eK7QzQfW5sMHVhxD6q6oPpiCmkI
-	 RqucMkjMYpANt14i1CL/l7dWnAGWmv35UDPIn2u9WfdVGSRDZndHyOSTAn/411QrbP
-	 1v8ivvGVaikFajnqhwYHgIPdXpRVqe/f0gBZlFMskCwDLAw/dH1KAFkIBQyBQTTTVI
-	 rX7htyqCgY/rkzlshLGgblW3j0apNOqoCEE2unMvrrNdAyZntaiSbKCbFyNSGhgxwE
-	 Qe1zvQX+F+5sw==
-Subject: Re: [PATCH net-next v14 02/15] Documentation: networking: Add
- timestamp related APIs to OA TC6 framework
+	b=Ki+I7fhrMlQi7XLNIJWH0OR6EL2hm6dRkwaAJJ3icHC8HwP7hWlE3HdYVrKbap3RR
+	 EsC4gNuj8oEEQQ/Xoa3Q7R9HTqS+Gvt2cAEEJo/2kva/2RIsW4JMrclSMcrhkSPglU
+	 1EOeKVNoXuG8i2Yv2ZMgQ7anOGeVuwWArv9KpmXU+HGdO4m9LSKyo101w2ABCbT6Iy
+	 jsiLix4a3FaVn1+R/GrNHuvBBSvGsTRTH6cswm+eXb7Saf0KTZal5oTF3NL7nIoBok
+	 NjTuUCePGo/oR143/W3GmNHMyxMcGtj6xTEvvm8V6wVoFziCvbnBUsE1OhYrFUIEEN
+	 cIW01V/YvVONg==
+Subject: Re: [PATCH net-next v14 08/15] net: ethernet: oa_tc6: Drop frames if
+ footer has FD bit set
 From: netdev-bot+sashiko@kernel.org
 To: Selvamani.Rajagopal@onsemi.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
@@ -53,11 +53,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
  netdev@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
  jerry.ray@microchip.com, ciprian.regus@analog.com
-Date: Fri, 18 Dec 2026 11:38:49 +0000
-Message-ID: <179759392999.3147.17284785564974662200@kernel.org>
-In-Reply-To: <20261214-s2500-mac-phy-support-v14-2-75475944266b@onsemi.com>
-References: <20261214-s2500-mac-phy-support-v14-2-75475944266b@onsemi.com>
-X-sashiko-severity: Low
+Date: Fri, 18 Dec 2026 11:38:54 +0000
+Message-ID: <179759393409.3147.11746380940386364201@kernel.org>
+In-Reply-To: <20261214-s2500-mac-phy-support-v14-8-75475944266b@onsemi.com>
+References: <20261214-s2500-mac-phy-support-v14-8-75475944266b@onsemi.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -70,85 +70,82 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] At this commit, Documentation/networking/oa-tc6-framework.rst
-  documents six OA TC6 exports that do not yet exist:…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] net: oa_tc6: oa_tc6_prcs_rx_chunk_payload() mishandles 1-byte
+  FD frames
 
 --
 
-Documentation: networking: Add timestamp related APIs to OA TC6 framework
-
-This commit documents new OA TC6 framework APIs for the hardware
-timestamp feature from the OPEN Alliance 10BASE-T1x MAC-PHY serial
-interface specification. It also documents the existing
-oa_tc6_read_register_mms() and oa_tc6_write_register_mms() helpers.
-
-> diff --git a/Documentation/networking/oa-tc6-framework.rst b/Documentation/networking/oa-tc6-framework.rst
-> index 2545ef694016f..12d87cfc285bd 100644
-> --- a/Documentation/networking/oa-tc6-framework.rst
-> +++ b/Documentation/networking/oa-tc6-framework.rst
-> @@ -153,6 +153,13 @@ OPEN Alliance TC6 Framework
->  - Forwards the received Ethernet frame from 10Base-T1x MAC-PHY to n/w
->    subsystem.
+> diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
+> --- a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
+> +++ b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
+> @@ -1194,6 +1195,28 @@ static int oa_tc6_prcs_rx_chunk_payload(struct oa_tc6 *tc6, u8 *data,
+>  	if (tc6->wait_until_start_valid)
+>  		return 0;
 >  
-> +- If supported and enabled, timestamps are stored in the skb. Transmit
-> +  timestamps are requested via the TSC header field and read from
-> +  timestamp capture register A, B or C. If the next capture register is busy,
-> +  the frame is transmitted without requesting a timestamp and the TX
-> +  timestamp error counter is incremented. Receive timestamps are
-> +  prepended to the frame when the RTSA footer bit is set.
+> +	/* Drop the frame, if footer sets FD bit. Checking FD bit
+> +	 * becomes important, when cut-through operation is enabled.
+> +	 */
+> +	if (end_valid && frame_drop) {
+> +		/* Any buffered frame precedes this complete frame. */
+> +		if (start_valid && start_byte_offset < end_byte_offset) {
+> +			tc6->netdev->stats.rx_errors++;
+> +			oa_tc6_cleanup_ongoing_rx_skb(tc6);
+> +			return 0;
+> +		}
 > +
-
-[ ... ]
-
-> @@ -496,3 +503,74 @@ the MAC-PHY.
->  Zero align receive frame feature can be enabled to align all receive ethernet
->  frames data to start at the beginning of any receive data chunk payload with a
->  start word offset (SWO) of zero.
+> +		/* Recovery may have already discarded the buffered frame. */
+> +		if (tc6->rx_skb) {
+> +			tc6->netdev->stats.rx_errors++;
+> +			oa_tc6_free_rx_skb(tc6);
+> +		}
 > +
-> +.. c:function:: int oa_tc6_ptp_register(struct oa_tc6 *tc6, \
-> +                                        struct ptp_clock_info *info)
-
-[Severity: Low]
-This isn't a bug, but should this patch come after the implementation in
-the series rather than before it?
-
-At this commit, none of these documented functions exist yet:
-
-  oa_tc6_ptp_register()
-  oa_tc6_ptp_unregister()
-  oa_tc6_get_ts_info()
-  oa_tc6_hwtstamp_get()
-  oa_tc6_get_ts_stats()
-  oa_tc6_hwtstamp_set()
-
-include/linux/oa_tc6.h has no prototypes for them, and oa_tc6.c has no
-TX/RX timestamp path. That path would be the TSC header request, capture
-registers A/B/C, RTSA footer handling and the TX timestamp error counter
-described in the hunk above.
-
-They are added later in the series by "net: ethernet: oa_tc6: Support
-for hardware timestamp", and the final code matches what is documented
-here. For example, oa_tc6_hwtstamp_set() returns -EOPNOTSUPP when there
-is no PTP clock and -EIO when the interface is down.
-
-The documentation build doesn't need the symbols to exist, so nothing
-breaks. The docs and the code are only out of sync between this patch
-and the one that adds the implementation.
-
-Would it make sense to move this patch after the implementation patch,
-or to fold it into that patch?
-
+> +		/* The chunk carries only the end of the dropped frame. */
+> +		if (!start_valid)
+> +			return 0;
+> +	}
 > +
-> +Registers the PTP hardware clock (PHC) with the kernel. Returns 0 immediately
-> +when the MAC-PHY does not support hardware timestamp. Otherwise it sets the
+>  	/* Process the chunk with complete rx frame */
+>  	if (start_valid && end_valid && start_byte_offset < end_byte_offset) {
+>  		size = end_byte_offset + 1 - start_byte_offset;
 
-[ ... ]
+[Severity: Medium]
+Both offsets in the footer are inclusive, so a frame that fits in a
+single chunk satisfies start_byte_offset <= end_byte_offset. A one byte
+frame, for example a runt that the MAC-PHY aborts in cut-through mode
+with SWO=0 and EBO=0, has the two offsets equal and does not match
+this check.
+
+When that happens, the dropped frame itself is not counted in
+rx_errors. If a stale partial frame is sitting in tc6->rx_skb, it is
+freed with oa_tc6_free_rx_skb() and counted as rx_errors, rather than
+going through oa_tc6_cleanup_ongoing_rx_skb().
+
+The worse part comes next. Since start_valid is set, we leave the FD
+block without returning, and none of the later start/end checks match
+either. We end up in oa_tc6_prcs_ongoing_rx_frame() with tc6->rx_skb
+equal to NULL.
+
+oa_tc6_update_rx_skb() then calls oa_tc6_look_for_new_frame() and
+returns -EAGAIN. oa_tc6_process_spi_data_rx_buf() sets retry and calls
+oa_tc6_look_for_new_frame() again after the chunk loop. That throws
+away any frame started in a later chunk of the same SPI transfer and
+leaves wait_until_start_valid set going into the next one.
+
+Should this be start_byte_offset <= end_byte_offset? The existing
+complete frame check further down uses the same strict comparison, so
+it may need the same change. Or is there something in the spec that
+rules out SWO * 4 == EBO with SV, EV and FD all set?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-s2500-mac-phy-support-v14-0-75475944266b%40onsemi.com
