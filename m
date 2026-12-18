@@ -1,113 +1,34 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797554415;
-	b=A++PvqOAnr3qrFbaZcHxiHe2/5xylGn6nXAa++ieKqk59p0SSxs9krFkclqP4AHR1gks
-	 WrVapNjqZ2rKDjaJPsyPnTbpAboqVNMMhYXAL7GA+hFT9W14uCqYhxB/QdiQjexpn3wQj
-	 Ek9RWOA3ZV1KM/kz806rBtx3C4ZlY5cm0h399qnOkz4CgxG/TKqoum+dctKVKPQ/R2Pqo
-	 8IG5yAVZdGrpwYKTxE2sntNjP7jYmc50QKz2/a7zxVO/Ba+TeCWz7cVXwwElqgExTA/XX
-	 HquCPHyIJBwAsib/rgG/TEnn8gbKUAf0ApylGEwS94j+Tr40CaxepTJWj1c2UE3LHdg==
+	t=1797554448;
+	b=e2i/vvE6bhUsN3jlMvi7mmgrQj1y/SA6akcdnw4KkvZzdRh8eFFWOfs4AXtfv1WiyaB9
+	 Lfw5Qv1k5niJydoyOT+dv/77FtGK17Vx70Fjd1pUNqUrYMXBVDLH04M6y4EJhw7KlZCDC
+	 WAphCWKVLQ5v/Y2sJUU7ZPycAAStsios9YWScLSF9+aB3txVI/acY+MvyBtLOyxc2YFDj
+	 DB0YeTt/PVkgIkqUiMSdBhRX2MHxcGQvWMMb169+RQchG79qv3lOZq1kRh+lPHAx5mzRW
+	 mHkBlMkpgZl+/ppO6huGnxCctrfGljRSUp1icy7sfT4vDzRViPTfti7rTBuHfcHxqsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797554415;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797554448;
+	h=Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=xDcQfO+CSziT+/BFh8DxHKElvmYeQJF1DH0J3x7lYTA=;
-	b=efcZ5PyAIToH/zj4njyEDvkR//PBGRV3sGzfmAgMoSoeYZ5mCzScKzXn5J2/Jiiebezk
-	 Ywt19FWnHVmiWKOge3GZvWFkZC5yP4Q0SbysXSCC19HGZS1XY/5+jlr5+YgmbOrxIc4nN
-	 u3H5ZgyiNLrClKf8nDAIHIhVOFnADDiRPE5avAsTYh4fnxUN70z+aYXYQaRNW8c776hoB
-	 Xd/m/Ow4T3A2Oe6txBXLLAhahFtpd/RITIp6DUcBa27aMh9qToTrCRNXIazdlKr3urBa8
-	 9gLr6oDxjcyDSq17/79NxnqBWN4iv/FCyPOUyWsPNNATUd7oiTlM8wD/s9F/E/NQZ7Q==
+	bh=XctNZ3N6FqeXll5m8kr2ILmEUV7TYJwJp+kduXiLkls=;
+	b=TJJBpAd0B3x5NK1X8lt0om/tQDPNU5MLPFFciZo9jmP5hWBOu+PC6tCA7mgucTXYRLMb
+	 nYRbOCvNpf7WaocH81a8mwsArH+EZq9KsPzknYGT0k/+4FD6yI7RYBZ1CYGeoqT/lmHSP
+	 9OpFHy+ARfWJsLfPsYCaisYzdVXjESL5JROfsH1cq/N5sBre8i8wg087IjYV8h1orXMG/
+	 yjHRvWP276m6VfPmF/yeTrpXRlYobAlM9R7freVOenHhfiXTZwny8PbOEHs5eGnCUzN4E
+	 z2HIn6jAisTtjZaObxpuUGRTsxgJ4lShJFyXfhNZS2vsxqtUZkaaV6wQpPmPJNAVDvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wFPL4JGR;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51146606A31D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 00:40:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51146606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wFPL4JGR
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5ffcf1681so1829625c88.1
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 16:40:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797554412; x=1798159212; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xDcQfO+CSziT+/BFh8DxHKElvmYeQJF1DH0J3x7lYTA=;
-        b=wFPL4JGRV//kSGtN0Ef5PqTvUNwkB6CgeP6a9m48Wg5X4Rq+AXpTXiFCMcqpgGF4uL
-         oRg8BRLd4Z7dhnBNH14d/a08RCRR2gOh1rc2nSrIZZ/UMCE7qr/4JjniIb64qkuwiY6a
-         MbWkl0GulQgPrY6Ef9gkMhAbUeR6NnQlr2ig/yqbd5MDj8N+KoPnXMPn6vPuOk7SwgCM
-         HwRJHOMbTT3bqTQMKOldxpp/kqVsVbH83Afp2yqX3JmBUy/yw8ZjkOwdiXApmv1OwiE4
-         4awjBgW7zuTe8b5VakCUerOLlb8FIZPO2tRNE6kac3kzhKMUft+A3p3mGZaY/22XUdp0
-         f9dQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797554412; x=1798159212;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xDcQfO+CSziT+/BFh8DxHKElvmYeQJF1DH0J3x7lYTA=;
-        b=EXWykzUak5VuYUuH86fAFy87qzTt0etWdmjq5myVyUKW3hnB/oPTJrFKdeka7rHthk
-         ILXwC5is3+B8Et9JEaxk/N4mRrfHk/yTwsrKgVXR3LkdU4mjZp4sDgbFjCPEWhhS79J2
-         oUoixy4oMWZxuTAevWHpt9R0CslX0GuVbRcmh4aMa8Vj4wzxIuHnXCQtpQpIjaLijqIu
-         rIipJvKCXYzOEx0q9Wh6gfCdCoSg8ypABSzzCG+YWIpm5eAkcPH7N/zximu1vhqXYEs5
-         8OYytLcKYhAKkYBxuVwkHa9ZI+3Qjo3RSG+yvkSflWuG4UF2pZUZlcq2XY6t51DVERCI
-         jtzQ==
-X-Forwarded-Encrypted: i=1; AL+hErH3qc0FwryZonSc1SrpWa84igdFbTtQO7LOXLntc7Ncni/TTGtJ4mq1CX5ZfvkoD2PBIJRyqsY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHK5MRWeJuOcOyhZXifg9FYLYFOZJ0BpryCoJmF9+FIMNg5qO+4
-	df7TAB+14Eo58BDiGGZf31HJEsDJGMfNLQs0X6Nak1NxpX++EivxnGdu
-X-Gm-Gg: AZFdTZfHyav9LHi9I+Ye/VANgvTc2wwFtuLRp9fjk8+ZW1xdHNYOyiZdh7qSLtsOD1d
-	DNNmAhNFLviHm/TAPdzfW1mRgotI8Z6aGnZUPk/aSFNnqZMVdLIZznvMfvEAsApr13lMnaEnS9/
-	/cARNTt50VSOcrTiMyRoxjY1NC/UODdI8TH42PZ8XJ/vCo20elR6uB2jTNwchDCKMl268TXf/+k
-	fsPX91m+nBuFcyZuRT+p6+lKzgXqk2OfqiZP8X/s6jgIYdk6EcfSY6xcN8b+Va8CRxCnkgWE7Gy
-	/SkwnPeYC1HyZYI/kxDscJisDLqHQYJ8+mcSHacdHhRdO5yPNLLby/c90/Emr6scfwACe7NjQFR
-	fp+RDf72eHlO0gb29WFUZU7ojq6ssIXRM8F1SBhAe/1qdVTlNN7KdHSEja6eglDgqY3yKtD8b9f
-	tASwQUMyIca7u5+MCaqFMZWbuVE4jvfo/f2pBK4iLe+2WBUyK81uOS8u2wWRgSyiaqL8dLDYcwo
-	NoNFT29p4owBPxHSireeiNsHCCBjeiBf8eUKx0S/q+umJLLtfnSsnKsJPSjVnxCl3UMdtNRwOIA
-	B2hLnUM/RgA2Z+ZBNJX1Q8KQqWo0w7nLzAPh4Khl4sOAZWhtp4y9qRD4nQTg/t8bpryo/mL7EcH
-	BpTnPxpcTHFs7
-X-Received: by 2002:a05:701a:cbc5:20b0:1b7:721e:ebd0 with SMTP id a92af1059eb24-1be982da6d3mr350964c88.16.1797554412099;
-        Thu, 17 Dec 2026 16:40:12 -0800 (PST)
-Received: from localhost.localdomain ([2001:5a8:68e:7200:d0a3:fed2:3d8c:ad82])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1bc19604856sm7058506c88.15.2026.12.17.16.40.10
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 16:40:11 -0800 (PST)
-From: Kyle Stanfield <kylesonfon@gmail.com>
-To: FUJITA Tomonori <fujita.tomonori@gmail.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	netdev@vger.kernel.org,
-	rust-for-linux@vger.kernel.org
-Cc: Andrew Lunn <andrew@lunn.ch>,
-	Trevor Gross <tmgross@umich.edu>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	linux-kernel@vger.kernel.org,
-	Kyle Stanfield <kylesonfon@gmail.com>
-Subject: [PATCH net-next v2] rust: net: phy: mark trivial C wrappers as inline
-Date: Thu, 17 Dec 2026 16:38:16 -0800
-Message-ID: <20261218003816.72696-1-kylesonfon@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B3F606A31D
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 00:40:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D1681F000DB;
+	Fri, 18 Dec 2026 00:40:44 +0000 (UTC)
+Message-ID: <f6e60823-79c0-4a5a-9d95-0b946dc86808@linux-m68k.org>
+Date: Fri, 18 Dec 2026 10:40:41 +1000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -117,210 +38,153 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] net: ethernet: mcf8390: remove driver that cannot compile
+ for supported HW since 6.13
+To: Arnd Bergmann <arnd@arndb.de>, Ethan Nelson-Moore
+ <enelsonmoore@gmail.com>, Finn Thain <fthain@linux-m68k.org>
+Cc: Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
+ Dominik Brodowski <linux@dominikbrodowski.net>,
+ Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@lists.linux-m68k.org,
+ Netdev <netdev@vger.kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>
+References: <20261207212759.14162-1-enelsonmoore@gmail.com>
+ <ddde1e2e-7954-6bab-9a83-747105eca321@linux-m68k.org>
+ <a77799c6-49bb-485e-b66f-0382848f5261@gmail.com>
+ <4872f19a-6465-427e-97c3-d8e28a819a73@app.fastmail.com>
+Content-Language: en-US
+From: Greg Ungerer <gerg@linux-m68k.org>
+In-Reply-To: <4872f19a-6465-427e-97c3-d8e28a819a73@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-When building with CONFIG_RUST_PHYLIB_ABSTRACTIONS=y, the following
-trivial C wrapper functions in phy.rs and phy/reg.rs are emitted in
-vmlinux:
+Hi Arnd, Ethan,
 
-  T <kernel::net::phy::Device>::read_paged
-  T <kernel::net::phy::Device>::resolve_aneg_linkmode
-  T <kernel::net::phy::Device>::genphy_soft_reset
-  T <kernel::net::phy::Device>::init_hw
-  T <kernel::net::phy::Device>::start_aneg
-  T <kernel::net::phy::Device>::genphy_resume
-  T <kernel::net::phy::Device>::genphy_suspend
-  T <kernel::net::phy::Device>::genphy_update_link
-  T <kernel::net::phy::Device>::genphy_read_lpa
-  T <kernel::net::phy::Device>::genphy_read_abilities
-  T <kernel::net::phy::Registration as core::ops::drop::Drop>::drop
-  T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::read
-  T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::write
-  T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::read_status
-  T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::read
-  T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::write
-  T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::read_status
+Sorry for the slow response. I have been traveling over the last couple
+of weeks and am totally buried in email at the moment.
 
-These methods are simple wrappers around C phylib / mdiobus functions.
-Mark them #[inline] so callers invoke the C function directly.
 
-In Rust, each crate is a separate compilation unit. When compiling
-a crate, rustc generates metadata (`.rmeta` files) describing
-the crate's public interface for downstream crates.
+On 9/12/26 19:24, Arnd Bergmann wrote:
+> On Wed, Dec 9, 2026, at 05:04, Ethan Nelson-Moore wrote:
+>> On 12/7/26 15:37, Finn Thain wrote:
+>>>
+>>> On Mon, 7 Dec 2026, Ethan Nelson-Moore wrote:
+>>>
+>>>> The fact that no one has fixed this indicates that this hardware is not
+>>>> being used anymore.
+>>>
+>>> Apparently you can't build it, but that means little -- absent A LOT of
+>>> flawed assumptions:
+>>>
+>>> 1) All users build mainline within 2 years.
+>>
+>> There only has to be one person doing so for this to be noticed.
+>>
+>> Don't you think that the fact that no user of any of the nine board/CPU 
+>> combinations this driver supports has reported this in the past two 
+>> years suggests no one is using it?
+> 
+> It's definitely a reason to take a closer look at the platforms
+> and document better what machines exist or don't.
+> 
+> I don't see removing the driver but leaving the board support
+> unchanged as helpful though, as that just leaves those boards
+> more broken than they are today.
+> 
+>> When embedded hardware of this age stops working with newer kernels, it 
+>> is often just replaced or left alone on an older kernel.
+>>
+>> I understand that arch/m68k is to some extent a retrocomputing 
+>> playground (an idea I empathize with). However, I think shedding some 
+>> dead weight can help it survive in an increasingly fast-paced kernel 
+>> development process. I'm not proposing that support for machines with 
+>> historical and sentimental value, like the Atari or Amiga, be removed. 
+>> The less unused code sticks around, the less code there is to adapt to 
+>> kernel changes (e.g. a potential future requirement that all drivers 
+>> support Device Tree).
+> 
+> This is really all up to Greg, since he is the one that introduced
+> the driver in 2012 as a cleanup from the shared isa driver, he did
+> the bringup work in the 1990s on the boards using this and is still
+> maintaining the coldfire platform.
+> 
+> What I'd love to see here would be to move to a more formal way
+> of describing the supported boards, even board files would be
+> an improvement over the combination of board specific #ifdef
+> blocks and defconfig files that define what platform devices are
+> present. That way, there would at least be a chance to determine
+> whether a driver is used or not.
 
-Without `#[inline]`, non-generic functions are compiled into
-standalone symbols in vmlinux in case a downstream crate
-calls them without inlining. Marking them `#[inline]` places
-their function bodies in the crate metadata, so callers in
-other crates can inline them directly during compilation,
-without involving the linker or emitting wrapper symbols in
-vmlinux.
+Yeah, it is all a bit messy ATM. I am slowly working in the background
+on moving to devicetree for all ColdFire based platforms. That is my
+long term goal. That should make it a lot easier to see what platforms
+use what hardware devices at least.
 
-For C readers, Rust's `#[inline]` here is analogous to
-defining a `static inline` wrapper in a header file instead
-of a `.c` file with a forward declaration.
 
-After this change, none of these symbols are emitted when running
-`nm vmlinux | grep ' _R' | rustfilt | grep 'net::phy'`.
+> A few things I found looking at the possible users of this
+> driver:
+> 
+> - M5307C3, ARN5307 and NETtel/M5307 are listed in their defconfig
+>   as having 8MiB of RAM, but a current kernel/toolchain produces
+>   a 4.5MB vmlinux and does not leave a lot of room for runtime
+>   data, file system and userland. The older 5206(e) based boards
+>   likely have even less RAM, and none of them even have a defconfig.
 
-Suggested-by: Alice Ryhl <aliceryhl@google.com>
-Link: https://github.com/Rust-for-Linux/linux/issues/1145
-Signed-off-by: Kyle Stanfield <kylesonfon@gmail.com>
----
-Changes in v2:
-- Clarify in the commit message how Rust's `#[inline]` compares to a
-  C `static inline` header definition, as suggested by Andrew Lunn.
-  Thanks to Andrew, Alice, and Miguel for the review and explanation.
-- Link to v1: https://lore.kernel.org/netdev/20261213001621.353-1-kylesonfon@gmail.com/
+That is right. Though some of those boards did have SIM slot memory -
+I have some with larger memory than the default sizing. But, yes, those
+oldest boards are very squeezed for memory these days.
 
- rust/kernel/net/phy.rs     | 11 +++++++++++
- rust/kernel/net/phy/reg.rs |  6 ++++++
- 2 files changed, 17 insertions(+)
 
-diff --git a/rust/kernel/net/phy.rs b/rust/kernel/net/phy.rs
-index c4e7b1d6c..fd795a0b0 100644
---- a/rust/kernel/net/phy.rs
-+++ b/rust/kernel/net/phy.rs
-@@ -189,6 +189,7 @@ pub fn write<R: reg::Register>(&mut self, reg: R, val: u16) -> Result {
-     }
- 
-     /// Reads a paged register.
-+    #[inline]
-     pub fn read_paged(&mut self, page: u16, regnum: u16) -> Result<u16> {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -199,6 +200,7 @@ pub fn read_paged(&mut self, page: u16, regnum: u16) -> Result<u16> {
-     }
- 
-     /// Resolves the advertisements into PHY settings.
-+    #[inline]
-     pub fn resolve_aneg_linkmode(&mut self) {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -207,6 +209,7 @@ pub fn resolve_aneg_linkmode(&mut self) {
-     }
- 
-     /// Executes software reset the PHY via `BMCR_RESET` bit.
-+    #[inline]
-     pub fn genphy_soft_reset(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -215,6 +218,7 @@ pub fn genphy_soft_reset(&mut self) -> Result {
-     }
- 
-     /// Initializes the PHY.
-+    #[inline]
-     pub fn init_hw(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -223,6 +227,7 @@ pub fn init_hw(&mut self) -> Result {
-     }
- 
-     /// Starts auto-negotiation.
-+    #[inline]
-     pub fn start_aneg(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -231,6 +236,7 @@ pub fn start_aneg(&mut self) -> Result {
-     }
- 
-     /// Resumes the PHY via `BMCR_PDOWN` bit.
-+    #[inline]
-     pub fn genphy_resume(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -239,6 +245,7 @@ pub fn genphy_resume(&mut self) -> Result {
-     }
- 
-     /// Suspends the PHY via `BMCR_PDOWN` bit.
-+    #[inline]
-     pub fn genphy_suspend(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -252,6 +259,7 @@ pub fn genphy_read_status<R: reg::Register>(&mut self) -> Result<u16> {
-     }
- 
-     /// Updates the link status.
-+    #[inline]
-     pub fn genphy_update_link(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -260,6 +268,7 @@ pub fn genphy_update_link(&mut self) -> Result {
-     }
- 
-     /// Reads link partner ability.
-+    #[inline]
-     pub fn genphy_read_lpa(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -268,6 +277,7 @@ pub fn genphy_read_lpa(&mut self) -> Result {
-     }
- 
-     /// Reads PHY abilities.
-+    #[inline]
-     pub fn genphy_read_abilities(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -669,6 +679,7 @@ pub fn register(
- }
- 
- impl Drop for Registration {
-+    #[inline]
-     fn drop(&mut self) {
-         // SAFETY: The type invariants guarantee that `self.drivers` is valid.
-         // So it's just an FFI call.
-diff --git a/rust/kernel/net/phy/reg.rs b/rust/kernel/net/phy/reg.rs
-index 80e22c264..2469e05a8 100644
---- a/rust/kernel/net/phy/reg.rs
-+++ b/rust/kernel/net/phy/reg.rs
-@@ -104,6 +104,7 @@ pub const fn vendor_specific<const N: u8>() -> Self {
- impl private::Sealed for C22 {}
- 
- impl Register for C22 {
-+    #[inline]
-     fn read(&self, dev: &mut Device) -> Result<u16> {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
-@@ -116,6 +117,7 @@ fn read(&self, dev: &mut Device) -> Result<u16> {
-         Ok(ret as u16)
-     }
- 
-+    #[inline]
-     fn write(&self, dev: &mut Device, val: u16) -> Result {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
-@@ -126,6 +128,7 @@ fn write(&self, dev: &mut Device, val: u16) -> Result {
-         })
-     }
- 
-+    #[inline]
-     fn read_status(dev: &mut Device) -> Result<u16> {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -196,6 +199,7 @@ pub fn new(devad: Mmd, regnum: u16) -> Self {
- impl private::Sealed for C45 {}
- 
- impl Register for C45 {
-+    #[inline]
-     fn read(&self, dev: &mut Device) -> Result<u16> {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
-@@ -206,6 +210,7 @@ fn read(&self, dev: &mut Device) -> Result<u16> {
-         Ok(ret as u16)
-     }
- 
-+    #[inline]
-     fn write(&self, dev: &mut Device, val: u16) -> Result {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
-@@ -215,6 +220,7 @@ fn write(&self, dev: &mut Device, val: u16) -> Result {
-         })
-     }
- 
-+    #[inline]
-     fn read_status(dev: &mut Device) -> Result<u16> {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
--- 
-2.54.0 (Apple Git-157)
+
+> - NETtel also hardcodes the an SMSC fast ethernet chip at the
+>   same address as the header file lists for the 8390. This
+>   was apparently used in models from 2001 onwards, presumably
+>   as the network appliances were already running into performance
+>   limits of the ne2k.
+
+Confusingly the NETtel name is really a family of products. They use
+a range of different ColdFire SoC models (5206e, 5307 and 5272) on different
+variants. From memory the 5206e and 5272 used an ne2k network device for
+at least one port of ethernet connectivity. I would need to check the
+hardware (which I don't have in front of me right now).
+
+
+> - arn5206 is supported by qemu, which in theory makes it an
+>   interesting target to keep, but neither the qemu model nor the
+>   board actually include an 8390 compatible chip. There
+>   is an 16-bit ISA slot that could take an ne2k card.
+
+That is right, and I recall that Freescale (then Motorola) actually
+shipped the Arnewsh boards with an ISA NE200 board in the kit. That is
+certainly how I always used it.
+
+
+> - M5407C3 has 32MiB of RAM (upgradable), which makes it the most
+>   likely hardware to actually be useful with this driver. This
+>   was clearly a nice piece of hardware back in 2001 and comparable
+>   to the contemporary Arm boards we still support, OTOH the
+>   board support is incomplete (PCI is missing!).
+> 
+> Greg, do you still plan to keep maintaining support for those
+> 5206/5306/5307 boards in the future, or has coldfire in
+> practice moved on to the newer models that come with more
+> RAM and modern I/O?
+
+Probably not many people using those older models. But I have been
+keeping them working. Certainly the newer MMU variants are mostly what
+I see people using actively still.
+
+Not noticing this broken is probably mostly my fault. None of the
+kernel defconfigs that cover some of these boards have the MCF8390 driver
+enabled, and they probably should. So my test builds have not picked
+this up.
+
+The fix looks easy enough, and I will generate one for review.
+I will update the defconfigs to better cover this too.
+
+Regards
+Greg
+
 
