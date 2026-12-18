@@ -1,73 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.40
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.194
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797580168;
-	b=MMyrJ9HQxFEYfxHLbppfahPqe6Jo7PhUH7/lLj+dLd9eEWRAaPMDx29BVT35dOxhpCx4
-	 yaZexRAZkBG1GFrieRNanceAn63dw8hT50jcwHzrNW8ghrqF3R8erZlcjANSDQbBtDz/L
-	 NSvpaPLLJDurUNhampns6FI9xaHVgr/NcAElZ9UJ/TSyKZLmuOC6kIaIr1qGsjk03riEQ
-	 4ce+1BivBe+GbHGthujOkuSe31W1bNmZu4UkEgKHuK+snaHdzXSWoOM14i64UTAXMxW6F
-	 ntcKQ0ic/zN1hFoZFRXKvCpPcnZRWVyuiCuFeSMRuSd71rv+2DOL/U1Qd/1Fh4Id/7A==
+	t=1797581186;
+	b=jB9M4xsBBpcNIEQVrl22KNarY+Hz4UzVfZvAk+Nv1OhbDmRUa0TTCWi5DUtBfoXXmUeI
+	 BR/ZWHiqV1NqyHm99Q+Ehn3Y482baftwSZto+hr2J6CIKarT8N34o5Dj7LKh5Rs9wVoDm
+	 HGqfX7nV3mvyUGEZl78mVeKAL5nPDIlQStcBIsHZ9rIsn4ly2Qtt4qT4xBfP29s6UDR4e
+	 AWcqaa5f5/UDfgjyCZpnHQmjorhbrmPZh+yNsTLVEyKCBYZTny+4+Pb4RHxLFqvCaHS5Z
+	 lnZomoBQy07LQCUP3qMS2oQy59Ny/ihtFb+mS1kloRfg8muno+zx/sYXUBZGsxyeAyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797580168;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=yOTsvUi6rRmnii8R2oq8aqXM21DUNZZNOgHSF3zaFCQ=;
-	b=kkiW/VFMEhUk9MiTdvczUB672xuQA/zUFIb4wOR86vuhfO0GFp1iyX4v1tYUAH+uTSxm
-	 vDhtqiGbEsOW+4uQ5yV5mqgzeSilwQp7cI5ZiItyyvEk9ouSHDl1syQkkJHxuk1RUVKKO
-	 Nf8z1XjBW8EqBYUNVJ19pEXC8nl6CJrWrxVY55wr7eqSDuoycBsAHfpnnEIGoybc8Z7XR
-	 hdludl5HlS2W6npIKkxNGhd1RBcj3zub/dk3saDQXoR3Qdtsef95rSPxNqv8Yh9bSKKKZ
-	 6xKl3OMymgoy0uIO0/uRmR15lqXf0Qo4up6WuC9z5hMsoyLI2eW+/BPDoKVEoxrrFuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797581186;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=HQpNE707dJDFnrvP0dGMvRGWDwxh/ib9totEDTZqUK0=;
+	b=BdsOXeMh41F2kIX8GVTKGMqoT3oa2QSeC31jRkpbIX2jdq6EIhud9ufYXWtWQAP8S+vY
+	 F8SDKfjxk+JH7S7yW0mkA3xy6TNdTDJj7vDfh8JqnBvCF4d4pbO2Pxj3YAKozd7osa6pL
+	 yM5s3PilhsLhgv7eXWiWWp820+2DRG5GTpTxjQBqAs3RmsihizymA2tJKKW366cxwQ4OM
+	 TnRKjGXB1zu0ufNdnhbLG++bok3cLIlJf0sl76RcG803/ZFkYRdsr/r/hrjGifO8/r6R1
+	 2aSgDnvrWVuxSp78CwHMBi29+s42CeO91cPqAoZPlegifruPsWeytMcnXECaqJ43AxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=V3r5DDIp;
-	arc=none smtp.remote-ip=195.10.208.40
-Received: from mout-b-210.mailbox.org (mout-b-210.mailbox.org [195.10.208.40])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JjM2Jj48;
+	arc=none smtp.remote-ip=91.218.175.194
+Received: from mta0.migadu.com (out-194.mta0.migadu.com [91.218.175.194])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A89A7606A32D;
-	Fri, 18 Dec 2026 07:49:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A89A7606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45933606A32E
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 08:06:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45933606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=V3r5DDIp
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jrKYB2HkwzFqWc;
-	Fri, 18 Dec 2026 08:49:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797580158;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yOTsvUi6rRmnii8R2oq8aqXM21DUNZZNOgHSF3zaFCQ=;
-	b=V3r5DDIp+VSYWitg9DGX9ehK43ZBvtYiIblsRqIj2saBiHfQ0c3DBaJ/FHA3Bf/teN1o5W
-	2+z8AsQwjXklRXeeswfZPi8yNqbgD0/Xzlr9IhtmJvc3mhSsW63vmp6vsslM3xQbkykrM8
-	rsBy1e/QiNUqPI/6xpmk9tj8tJt2WJBHr+rP/8CF5xQHuDtTKfuz/QNG3rnG5h8v2jVoIo
-	8XHCimg0kTnJqX1ZG89JvqkTwvToYfHtX506aDZbWNfiqCIBwRczPP15L06dz/e4srUNjx
-	M5aFCuYZ7HVDk9+sHN1CU1T91zw5VNy1BpYSjezpTky8YOCGV6g30AJfrGZXkA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: lvjunyu <lvjunyu@cmss.chinamobile.com>
-Cc: pablo@netfilter.org,
-	fw@strlen.de,
-	phil@nwl.cc,
-	netfilter-devel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	coreteam@netfilter.org
-Subject: Re: [PATCH v6 0/2] netfilter: Fix stale outer UDP checksum on VXLAN encapsulated packets
-Date: Fri, 18 Dec 2026 08:49:10 +0100
-Message-ID: <20261218074911.62758-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217112931.303806-1-lvjunyu@cmss.chinamobile.com>
-References: <20261217112931.303806-1-lvjunyu@cmss.chinamobile.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JjM2Jj48
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=CeuDC7XBghLKSHEkBGvE5/2ARDaZH5viPEoTvThVJcg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797581182; v=1; x=1798185982;
+ b=JjM2Jj4850H/iM/mFB9CkPframIdjABBDcSUCMxdh/wRA2Q0sZPfqC9zVfh8OGtxRu4z3hy1
+ nJQKrP8uHdzRl4T6XyBrE3uzqWVmodiyz3j9RCuUFZzqspl519D6PeCfBntK+VesQJGK5FlYurr
+ +9iNXx1W5S1aoIVKG3X/ruPE=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id aa566b79a34dd555;
+	Fri, 18 Dec 2026 08:06:22 +0000
+X-Mizu-Trace-ID: aa566b79a34dd555
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 18 Dec 2026 16:05:59 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Lee Keon-Hyeong <leegun25@proton.me>
+Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, andrea.mayer@uniroma2.it,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+	eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
+	john.fastabend@gmail.com, sdf@fomichev.me
+Subject: Re: [PATCH net] seg6: reset IP6CB after BPF End.DT6 decapsulation
+Message-ID: <ayTpZzh_lzAckVaA@fedora>
+References: <179755031766.264047.2738421551197204319@proton.me>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,31 +67,131 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jrKYB2HkwzFqWc
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179755031766.264047.2738421551197204319@proton.me>
 
-On Thu, 17 Dec 2026 19:29:29 +0800, lvjunyu <lvjunyu@cmss.chinamobile.com> wrote:
-> The CHECKSUM_PARTIAL seed assumption in inet_proto_csum_replace*()
-> itself is the underlying root cause shared by all the callers; a
-> net/core fix covering every user is being pursued separately, this
-> series keeps the fixes local to the netfilter callers until that
-> lands.
+On Thu, Dec 17, 2026 at 11:32:09PM +0000, Lee Keon-Hyeong wrote:
+> The End.DT6 action in bpf_lwt_seg6_action() removes the outer IPv6
+> headers but leaves IP6CB(skb) containing offsets and flags from the
+> outer packet.
+> 
+> When the inner packet is delivered locally, ip6_protocol_deliver_rcu()
+> can use the stale nhoff to access data beyond the skb head, resulting
+> in a KASAN slab-out-of-bounds report.
+> 
+> Commit f967455fb2a5 ("seg6: reset IP6CB after IPv6 decapsulation")
+> fixed this issue in decap_and_validate(), but does not cover the
+> End.BPF path.
+> 
+> Record the decapsulation in the per-CPU SEG6 BPF state and reset
+> IP6CB after the BPF program returns, since bpf_prog_run_save_cb()
+> can restore stale control block fields. Reuse the initialization
+> logic from decap_and_validate() to preserve iif and IP6SKB_L3SLAVE.
+> 
+> Found during an LLM-assisted code review. Reproduced with a
+> standalone userspace program on v7.4-rc7 and net/main
+> (f6d1bb828be5), both built with KASAN and BPF enabled.
+> 
+> On patched net/main, the inner packet was delivered without a KASAN
+> report. The existing lwt_seg6local BPF selftest also passed.
+> 
+> No kernel source modifications or fault injection were required
+> to reproduce the issue.
+> 
+> Fixes: 486cdf21583e ("bpf: add End.DT6 action to bpf_lwt_seg6_action helper")
+> Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
+> ---
+>  include/net/seg6_local.h |  1 +
+>  net/core/filter.c        |  1 +
+>  net/ipv6/seg6_local.c    | 24 ++++++++++++++++--------
+>  3 files changed, 18 insertions(+), 8 deletions(-)
+> 
+> diff --git a/include/net/seg6_local.h b/include/net/seg6_local.h
+> index 888c1ce6f..0431b2797 100644
+> --- a/include/net/seg6_local.h
+> +++ b/include/net/seg6_local.h
+> @@ -23,6 +23,7 @@ struct seg6_bpf_srh_state {
+>  	struct ipv6_sr_hdr *srh;
+>  	u16 hdrlen;
+>  	bool valid;
+> +	bool reset_ip6cb;
+>  };
+>  
+>  DECLARE_PER_CPU(struct seg6_bpf_srh_state, seg6_bpf_srh_states);
+> diff --git a/net/core/filter.c b/net/core/filter.c
+> index 4e1e1b710..79952830f 100644
+> --- a/net/core/filter.c
+> +++ b/net/core/filter.c
+> @@ -7178,6 +7178,7 @@ BPF_CALL_4(bpf_lwt_seg6_action, struct sk_buff *, skb,
+>  		skb_reset_network_header(skb);
+>  		skb_reset_transport_header(skb);
+>  		skb->encapsulation = 0;
+> +		srh_state->reset_ip6cb = true;
+>  
+>  		bpf_compute_data_pointers(skb);
+>  		bpf_update_srh_state(skb);
+> diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
+> index 27157a445..306a5a1d9 100644
+> --- a/net/ipv6/seg6_local.c
+> +++ b/net/ipv6/seg6_local.c
+> @@ -250,6 +250,18 @@ static struct ipv6_sr_hdr *get_and_validate_srh(struct sk_buff *skb)
+>  	return srh;
+>  }
+>  
+> +static void seg6_reset_ip6cb(struct sk_buff *skb)
+> +{
+> +	bool l3slave = ipv6_l3mdev_skb(IP6CB(skb)->flags);
+> +	int iif = IP6CB(skb)->iif;
+> +
+> +	memset(IP6CB(skb), 0, sizeof(*IP6CB(skb)));
+> +	IP6CB(skb)->iif = iif;
+> +	IP6CB(skb)->nhoff = offsetof(struct ipv6hdr, nexthdr);
+> +	if (l3slave)
+> +		IP6CB(skb)->flags |= IP6SKB_L3SLAVE;
+> +}
+> +
+>  static bool decap_and_validate(struct sk_buff *skb, int proto)
+>  {
+>  	struct ipv6_sr_hdr *srh;
+> @@ -286,14 +298,7 @@ static bool decap_and_validate(struct sk_buff *skb, int proto)
+>  		if (l3slave)
+>  			IPCB(skb)->flags |= IPSKB_L3SLAVE;
+>  	} else if (proto == IPPROTO_IPV6) {
+> -		bool l3slave = ipv6_l3mdev_skb(IP6CB(skb)->flags);
+> -		int iif = IP6CB(skb)->iif;
+> -
+> -		memset(IP6CB(skb), 0, sizeof(*IP6CB(skb)));
+> -		IP6CB(skb)->iif = iif;
+> -		IP6CB(skb)->nhoff = offsetof(struct ipv6hdr, nexthdr);
+> -		if (l3slave)
+> -			IP6CB(skb)->flags |= IP6SKB_L3SLAVE;
+> +		seg6_reset_ip6cb(skb);
+>  	}
+>  
+>  	return true;
+> @@ -1631,6 +1636,7 @@ static int input_action_end_bpf(struct sk_buff *skb,
+>  	srh_state->srh = srh;
+>  	srh_state->hdrlen = srh->hdrlen << 3;
+>  	srh_state->valid = true;
+> +	srh_state->reset_ip6cb = false;
+>  
+>  	rcu_read_lock();
+>  	bpf_compute_data_pointers(skb);
+> @@ -1650,6 +1656,8 @@ static int input_action_end_bpf(struct sk_buff *skb,
+>  
+>  	if (srh_state->srh && !seg6_bpf_has_valid_srh(skb))
+>  		goto drop;
+> +	if (srh_state->reset_ip6cb)
+> +		seg6_reset_ip6cb(skb);
+>  	local_unlock_nested_bh(&seg6_bpf_srh_states.bh_lock);
+>  
+>  	if (ret != BPF_REDIRECT)
+> 
+> base-commit: f6d1bb828be5f391126146200bc99f4b4ad0fee3
+> -- 
+> 2.55.0
+> 
+> 
 
-FWIW I think that is the right fix (please Cc me on that patch when you
-send it), unlike the current series: landing a temporary
-ip_summed-flipping workaround into netfilter + stable knowing that the
-proper fix is on the way creates unnecessary churn. The blamed commit is
-10 years old, so waiting for a few revisions on net/core shouldn't hurt.
-
-However, I'm not a maintainer so I won't block on this.
-
-A couple of points you might want to consider for v7:
-- __udp_manip_pkt and nf_flow_skb_lco can already use the ordering I
-  suggested in v5 to avoid loading skb_shinfo in the common case;
-- your SoB tag landed after --- in both patches, so git am will drop it.
-
-Regards,
-
--- 
-Ralf Lici
-Mandelbit Srl
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
