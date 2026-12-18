@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797589246;
-	b=HG9r9ylQLJOoOfXNwVsHNgFek7s2hgf7k6v57kRD/0Y9ETSp9weJvk+rny2FmLJ05I3r
-	 qWZiDdqfjtqRro7DQ6hRS29WQdayvUm6olgovR+fAe1iOFdSggIf0Ky3UKdqqQeeseBVs
-	 52grDe1BHlDyEe3iYVYsFAyGgxCOxKsaC4v2OoVqUdkjjHmhJeLnrwnBamohI8ahhDPgZ
-	 bcxN52DmeYH4gHeiPdGbGWsccYi5GZ1Uxn7u4TnRi44jv7hklPTW/iegZKSEdyiB4MQsm
-	 reELOj5688rbKIrjvoAv/xTTvdeFuBss0K3pSPI0LGxnXcUWM9NM4Hp0zIxN8dgOXOw==
+	t=1797589247;
+	b=V7sYXnp+SNeepGRuZbxoprZ+ZUHVKJI2C/aAauZqDUElWSjM16LRwXXWNFSdqaC/1HHv
+	 rO+Jw2nhaHsGoTDHtTr9ffMoNTip9JGiM1tVS0TWN3bFn1er+hvkM3irceMkp6vb8DrDg
+	 TeYTQkWlsxLuxoI3c6RKf3qsql01XTi+E5nAwmusXAo/7fLclt4z9l+LYySl8UYenMIC9
+	 8OygZK7dpzjawG++qhivYu2jSIsriCS3942ke0MNX0LczbgOv9lUSTo3T0KFNJ/aSYBYG
+	 UmXr112ywEdKOT/yQbt/5mTy3jS4Hlfbzjus3PUenSC7OvmobhoueXRtrjuVZ84nlLA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589247;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=e+u7aG9DjHUT5Ui0nlSVYaRxj4abs/7xdcOdBOFOGKw=;
-	b=BBxoWD2Wi2GzkqqDuhUaMk0taLULcahltBKu7XAPZrGYDBx/qkQrvcG8mVkrxlXM61Fh
-	 VuU9Vt2k6KgGPfRMIgS8uAAVMZvyUaKMpR99eK82PlLKx2Y1jukwSYJ3NMhNzgWnGlBWF
-	 tSyjBAt5nmeX93TZl2QpKgKSLykCihy6ldtJjzSgH5dgTOkDT7vMHMIIph9YABaMzBLnl
-	 n5Kc5no6ZmCrrNhRaC4R0mHxZuo2QSY6LTZfTuuAlV63SyUoAK7v/JudBkhOxSm/PaxwU
-	 +RrDSZyoeX4vSn9ll2zUAGZtKaihFdx56j/f2rcZXjZA2AWiXmJ179nHvg9QdMu5q3g==
+	bh=coqr5ZAjyPToUQXvBv9EeL6gXOwiapBAls6fJVTPKZg=;
+	b=n5up/1hktkx3BoEOYfHsJEWra6SPH3ljEVij127NzUZsYTVZvPrYwfOh2UXv2zEs/5MH
+	 JzITkVi/ykZUXAj1kdHsU057HjI6qRU5uh0X02P8jDk6QKQ8t/dXbGYX2yDEM2FlazCEZ
+	 kutToiiNzL5t+bH+VlY/IImXQKxo3MhMEn/JeYe8HNtjeIzN6VrBhaF6jRwcCidYXXnAg
+	 53a8piyou9kc2LYVokHYZBzlZG0rS/INslNMgfn9owzCydjmSS2beRiNEMmY8ksV/w7yl
+	 14DmBvMmqUr9idjpA2rYdI8opB0AqSFr0d/yn20EDECVw6jqVqLp9xxWd5p7Hrl7mGA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=aWxdvkJj;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FsEelE1u;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 489EC606A32E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48A2C606A33F;
 	Fri, 18 Dec 2026 10:20:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 489EC606A32E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48A2C606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=aWxdvkJj
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FsEelE1u
 Received: from pengutronix.de (p20030102af17cb00ce3a85e7338f6e9b.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:ce3a:85e7:338f:6e9b])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id B8963205AD5;
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id EFBB8205BCF;
 	Fri, 18 Dec 2026 11:20:39 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797589239;
+	s=20260414; t=1797589240;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=e+u7aG9DjHUT5Ui0nlSVYaRxj4abs/7xdcOdBOFOGKw=;
-	b=aWxdvkJjyLeXKAt0qwuVHRqcBg0hlwuEVisntiMQpGZCm8FTNrMAczMeR7hblwUfMTO9DJ
-	iWN6nB4TM6nipKtJMwPZJl5qRH91ejLZp7Mp89FsYuLzz32/+9F1vpAKNyXMpdVU6eVj/v
-	wUCu8ff4ZMXR/Pt8OtC9+6RBNI2nXLiLz7vZjNmU+ztabJ2utqG3Godadf+Ms/du6prrnC
-	0ttqnis3MVgn3ZVa6vcpZTWIlE9fgchNOYCTmEC012FXXEhlpB0IQDOujHec5WGBp/oJtA
-	67sXPNAWULik7fO5K9XKa2unNIyoHeUliXS+G3FGapriImd6N6zVsFdFIx8baA==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797589239; a=rsa-sha256;
+	bh=coqr5ZAjyPToUQXvBv9EeL6gXOwiapBAls6fJVTPKZg=;
+	b=FsEelE1u+RCmryNsRt4U2eUU/AgAaqmfvarV/Bgyt5AVPsWEhAkn80tw1wcBhnRvvar5Je
+	+Qx8nKF2LR8Ydsj7gsl4s578lzJHdX0MPpHDBb8V7oGl+7Z7q7Vd0SRvlbeXE0DwXEFvIk
+	crYxTbVz7j9+lpxEoaf3JKnHggrCtJj9HjwZl2zkbYuuzZLus24IjM+DidyXatwQ7gKOhX
+	8oobdmMY1pG6C6EuwLZehtEeTnpETRV/0Z3ArTqig1OcAznP7l6mloGl4LdQt5L0VK9v9x
+	bB7MXprqOqgKyRXCtcnQzlbi/jjfVgLfRBGVy2swUNlYDld73lQPk1JdsV/j7Q==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797589240; a=rsa-sha256;
 	cv=none;
-	b=fwKWAFCTkEiGOkoIjdS6rJKuYPZjIXQuZCs/grEYhn8uk7VXitehBJjepIMiXkcXBpgz3+
-	iPVcgfoQvc4y58/HhVF0FqLGoGu01zftZMFhaYbCWdKk3dbsdiNaZhOTI2T6FFd7PAa86r
-	nblHmqpDwmphjjuO+JQ08nr9lqPeyJg0zdz8UQrqfm0AxcELeRkd32JhALOPuP65H/vFCD
-	bGFSeJwDeXxx7wxHcSgd2KDjikrzX4boEuUaZMWIUy9sSKg4pq882HOuk/+I6rczRsLB5y
-	Xl4ggvo0y9VfXbAWIrvkC6rp2HXmRsig3LgqWSamMxkUJg6I3hJ2g3H0G7PFRg==
+	b=BhZZJRpHLjWnCJ1RWLgr+6EYuLFi2PeBBJ715FNk99w4Yj2m2R0yPn7U0lDfQazl1uyzt9
+	d1vGze9UQH3pZ2LJN3+7hNCGKg/rfDyOAbvEeeVDbSSLQYKYBJBFVQ/LP9YvSdYbV2ITKF
+	RRaqMQAJrmhOQ7PF4jNbMyziglbsTz1mn6YGlIqGFVt4nRLunVvRIdnX2TBxhauyqFemO4
+	J9MZW8Qgjc1e6cbcq4DkNaL0iJeINJmyF+ndXV7AlM5LhJM4JUuxZbedBxnvRMLHPISxx9
+	10bb3psMbMSkF4mjMjjKdPVWlIJrsb6JiRmVAKlZSU8vcJNgH2nC/7h/xtnDcA==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797589239;
+	s=20260414; t=1797589240;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=e+u7aG9DjHUT5Ui0nlSVYaRxj4abs/7xdcOdBOFOGKw=;
-	b=VBrL9u5K5Xm8o9CPDGwwi1jyBvnoMTkspDurrlr0HjQtnoDo0S0uhMasvmLi0lKDuE8kpR
-	TT4wX+7V/lJwdcsSjNMZ/UkJGQW0c9mGmqTBuijuZ9AJY1m7DI2LVzh8VaZ3E3ADebTYZG
-	Jdto4cEFymczllYM/WAsLZlS5TSxyZ0gptieBhv8lIyRGXyJLrEdhaz3gGZkPa9LbC0rXu
-	zbYJPu0xX//+AFyIZ6yQXETmjNLZddJgC7P4HdHMz1ceLaHP1TYjwq9LVPqcGdZW60bFvu
-	MjxADHwIXQKeh6Arj20nmce99AceGJ1BUIH6iUzbqIHiy1IEkwb1JqriS5WIKw==
+	bh=coqr5ZAjyPToUQXvBv9EeL6gXOwiapBAls6fJVTPKZg=;
+	b=gp8FWRvdPNTbIMz5di9rkgSxF+8l32awkQyck5Vj55O+dD8kltulYW7Z00yjNZwejHbJS7
+	tWu96wRmz2RLenHmsEji8JItlHQCDeuaXUoJUljc1/guViFjbakDsYzd0rpij0pW3SkSH8
+	a76LdLMHoqKgfdULUv0VYLuqw7N9f/wBFKell6O9De12tbU9pzeXB7z76uahmnfpek9awS
+	Hq9qWHj/GWDo1GWzkZjsvRicsQL1kVo3wTxkBjgccqAHjtT2kl+NgELyVpG84BQBq/0CNv
+	ZWjbW8BEW4F0w2f0QKH8HFzhD1kMEXOc8GlaRsS5xaypz+yjNU/0PowZryl2Rg==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -79,12 +79,12 @@ Cc: davem@davemloft.net,
 	mailhol@kernel.org,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
-	Wentao Liang <vulab@iscas.ac.cn>,
-	stable@vger.kernel.org,
+	Liu Changjie <liucj1228@outlook.com>,
+	"Rob Herring (Arm)" <robh@kernel.org>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 05/16] can: flexcan: flexcan_setup_stop_mode_gpr: fix OF node reference leak
-Date: Fri, 18 Dec 2026 11:02:17 +0100
-Message-ID: <20261218102036.781628-6-mkl@pengutronix.de>
+Subject: [PATCH net-next 06/16] dt-bindings: can: flexcan: document the SpacemiT K1 controller
+Date: Fri, 18 Dec 2026 11:02:18 +0100
+Message-ID: <20261218102036.781628-7-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218102036.781628-1-mkl@pengutronix.de>
 References: <20261218102036.781628-1-mkl@pengutronix.de>
@@ -99,37 +99,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Wentao Liang <vulab@iscas.ac.cn>
+From: Liu Changjie <liucj1228@outlook.com>
 
-of_find_node_by_phandle() takes a reference on the GPR node and the error
-path releases it through out_put_nodeq. The success path returns before
-reaching that label, so the reference is leaked every time the stop mode is
-set up successfully, and the node can never be freed.
+The APB clock controller on K1 gates the CAN0 register and protocol clocks
+independently. A nonzero clock-frequency makes flexcan_probe() skip both
+clock lookups, leaving the driver unable to enable either clock.
 
-Release the node reference before returning.
+Require both clocks and the reset line for the K1 controller.
 
-Fixes: e9f2a856e102 ("can: flexcan: fix an use-after-free in flexcan_setup_stop_mode()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
-Link: https://patch.msgid.link/20260917095302.2145506-1-vulab@iscas.ac.cn
-[mkl: update Fixes: tag]
+Signed-off-by: Liu Changjie <liucj1228@outlook.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Link: https://patch.msgid.link/CH5PR19MB9971564E2459E076181DE69D95AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- drivers/net/can/flexcan/flexcan-core.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../bindings/net/can/fsl,flexcan.yaml         | 21 ++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/flexcan/flexcan-core.c
-index e9b822678213..1411343d941d 100644
---- a/drivers/net/can/flexcan/flexcan-core.c
-+++ b/drivers/net/can/flexcan/flexcan-core.c
-@@ -1986,6 +1986,7 @@ static int flexcan_setup_stop_mode_gpr(struct platform_device *pdev)
- 		"gpr %s req_gpr=0x02%x req_bit=%u\n",
- 		gpr_np->full_name, priv->stm.req_gpr, priv->stm.req_bit);
+diff --git a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml b/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
+index f81d56f7c12a..eeb5272b4000 100644
+--- a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
++++ b/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
+@@ -5,7 +5,7 @@ $id: http://devicetree.org/schemas/net/can/fsl,flexcan.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
  
-+	of_node_put(gpr_np);
- 	return 0;
+ title:
+-  Flexcan CAN controller on Freescale's ARM and PowerPC system-on-a-chip (SOC).
++  FlexCAN CAN controller
  
- out_put_node:
+ maintainers:
+   - Marc Kleine-Budde <mkl@pengutronix.de>
+@@ -26,6 +26,7 @@ properties:
+           - fsl,ls1021ar2-flexcan
+           - fsl,lx2160ar1-flexcan
+           - nxp,s32g2-flexcan
++          - spacemit,k1-flexcan
+       - items:
+           - enum:
+               - fsl,imx53-flexcan
+@@ -75,6 +76,9 @@ properties:
+       boot loader. This property should only be used the used operating system
+       doesn't support the clocks and clock-names property.
+ 
++  resets:
++    maxItems: 1
++
+   power-domains:
+     maxItems: 1
+ 
+@@ -152,6 +156,21 @@ required:
+ 
+ allOf:
+   - $ref: can-controller.yaml#
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: spacemit,k1-flexcan
++    then:
++      properties:
++        clock-frequency: false
++      required:
++        - clocks
++        - clock-names
++        - resets
++    else:
++      properties:
++        resets: false
+   - if:
+       properties:
+         compatible:
 -- 
 2.53.0
 
