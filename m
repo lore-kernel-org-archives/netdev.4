@@ -1,89 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.160.73.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619754;
-	b=ufy58qoNTSSpKd5ZNNlrb74J6lX4G9HxhMEz/RDqgxwj0lrjtJnFlu5gZsMJxqoAHoEC
-	 otSpMSalKG7k58Dd1bgUGFSNrjUuVyrI/dyqHHtVHnoUnLWG/ck6qUj5PauW2Yj6lX4mk
-	 C2dzfTUY/2CGRj2NyBkKBmJI4+jK5M9hH5sZbxnvcdDKDwVQwCuw37Zbuuf4KXoYf+dfI
-	 pZ4BLKkFonOZ/f3Caj3d3us2SgzwYGhNNi/rzOfk6bG/Nez4NlS4qEB2Z+VFKXYbSfyAJ
-	 AvLUwjF3q29rsd/hEm4ksEKNacJ4yE93ShiPTFMVdGTpy+0rL4AwJ1souH+PdRKA9xQ==
+	t=1797620278;
+	b=2wciOI8s9Hg9+ZH+5laRQkXBq+7PZau2ynBMp0F56Dwj9b4V0efoOCjLBoBRL8XY6Ipu
+	 7wlHzf3/vByHL7KuWgJNfJ3X8c5ZDe0TirNz5HvL4l9nUc6/12gaGo2KBm3Vgak+7wN80
+	 jV09hsE4kfQLjJO3bj6wCbYNd5FhUsVXZxXlgSGNEOmny7LwfPfCDDVpyiVTCiEnJFvwD
+	 nuBlJZLPjYo5kTRq2r9vVes9EDdXZ7zkcj41Zx5qYHXFLehIaH2KiVKmCJDi/b517RP3c
+	 Y+fPJSytG91F1o0+8vej2GTCNHIa54IVZjSzkC5VBxw0Ik00IPn/WYvtlxGYv04Y6DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619754;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=nqssLI3/q3wWCBHNd6CMW+gLk7W79BRjtsPp099MLHk=;
-	b=5SW6BlW4tkiZKQUien1am4WuFoYEoPm3MdRyA11Is0Dq6558U+/5xIbprcLF5gBLSpQ8
-	 F3DQEhAskvLuK2ZT4J5rfqvhW3wS8b2WGiQ4EF32An1NzeEWp8S63UZaccDnGKGpAIKkj
-	 EiiTwyVWOwfikjAiPrm1Dh892c9rYLsOpCzj+oUZ32m8XIOPI2vxQ9vpr38mQf/HxVHnN
-	 FMAQT90MEfurXbX23Mh6sY/S267ROwFCpyYn11F6kav35mK5MAmF86yhxg5kbtn1WY0oB
-	 6ghoNDWOpnQGIQtJx3I+IN9cNLbOGayz8WHBNcSwSebE4MrmeyBWsQFrCbyLfQBpLGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797620278;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type;
+	bh=NehBYEb4b/zf3tlp3ehVN8G2RC+qJUztncV6vkV+1r0=;
+	b=eqeUo4rpEOeH+9Tw65uj23x9tQ6cuZfDVyocXrF3a+c4wSClnHnymVpgcLDDnjMWAFio
+	 PtOvT7y6GsQHtWWnQPFEcQuR2SmBxMshNA++jN/0TPWq3fBONy9dubKpPiWpcnPH9YVrm
+	 ZqpFlBqz3AtWEiv5xIrDuMT7BVyYKF2D5/SEB8o9w891vhUuwcYFzqtsOh8eGLt3EiJjz
+	 C+lzJwUxZrUqbmmMIDXsjMzqiSXMhyyfTF043npt5PQT2o3txB+d35I3Rvsz6opqqNQDY
+	 r+qXJZBSCBvk2ikX0ClWx/DFgO4Zg0SQKN3ANghge5y7uGKAfYXZKf5H2s8Juh60Dow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UgDdKL0F;
-	arc=none smtp.remote-ip=209.85.210.47
-Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=narfation.org;
+	spf=pass smtp.mailfrom=narfation.org;
+	dkim=pass header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=RXHRquV7;
+	arc=none smtp.remote-ip=213.160.73.56
+Received: from dvalin.narfation.org (dvalin.narfation.org [213.160.73.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4902606A69B
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 18:49:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4902606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC266606A32E;
+	Fri, 18 Dec 2026 18:57:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC266606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=narfation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=narfation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UgDdKL0F
-Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-86588998470so1445414a34.3
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:49:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797619752; x=1798224552; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nqssLI3/q3wWCBHNd6CMW+gLk7W79BRjtsPp099MLHk=;
-        b=UgDdKL0FFn3duJPKryNteIKBfvTS6e+zMIrm1uj3jmSmwywhT5MN0coMqlDl9IXOlQ
-         LOXuhO4G/QAI29WQwFuHZwHx6aEBw46FuxnKp8u5mUC9rcsoO+CQRMXNSLCq7HJ1qFXh
-         sa9dnCwFbG9NewR9pjuatlLT7Ho2X3jeHTXBvwvQDSDM2x701YgQuy3alPYkPOvdpbLT
-         gu8MY7FS7KeUFTvyGwRD6EiO9MA0SqCWisvsqMDTem/Re9s0jcZybJQGjBgVTrlobm9s
-         NUKf5zESJDXOWgApD1c88VsC05egOQ6B2Z2mpC6sJvHO/zn7qmHJSsk0891XZ6Mr0A1W
-         lI/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797619752; x=1798224552;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nqssLI3/q3wWCBHNd6CMW+gLk7W79BRjtsPp099MLHk=;
-        b=Fn3Mc9YSjvjKFD4GIfXF28A9jBWc8iWVA+TGTjKq3LNZxtbsWdIfaBc8mIWF4kx7dp
-         hEhObh7Dlsapuh8j5930rk+Q6pFaKa7bAsogbKvKkiExOJYmIptte/XphXwe27HQzW8P
-         QJp+jt1iF7miM2NILqjo3SjuZBbG18offHn2AUxsP0mjHmpjpi3stZ6UcgSSIpkxCfFM
-         XZHoqlh6WEPcQEHSJwXKEjsEO11GuRfshZc4z92AzmiT/c/sntr3e32Qr8r7bFG/kfqG
-         EU0GtC7Tr83mRFeWof5Lu2FGgzA3603XjlOcAK+NN0ksPu8zMB3L2Y2SeG2L+JnFUAky
-         ST/A==
-X-Forwarded-Encrypted: i=1; AL+hErGRTvQcN4LZMCY74PBC7uclE9Q3prM4ZINguQ8QJDTsfQfMnXYcqibADy8O1i9Oi6jeq1iR7fs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFnnE7yNr7fJ0RZ9BL9JP0XoDa/dr1z1qJ/8syvaqB+imOlnP15
-	52wdHF34qsfFEhKehJWIYuTObLZCyRGJk5yvV7gqJ3WOQy3617GqMEUQdJiZwnRZQO8=
-X-Gm-Gg: AZFdTZceMzj8xAvJBQkdIKQ/mG9ytiXOr2b/NNXmCTyBdf9PVLKtuqqoN4CWEAH/EWO
-	5RkfrCKAm6qaTFHzSwnLhjizPWsJpr9N2qjyQxfzypB46LMjx+yoszkqeuqaLfbvmESUsfQnhJ4
-	pHEqJZgZSTjJhNcSCE5PayOXUoEIraOQsi9WTBWqjkMRBUG84qIKE2ZeAsfSWmzheFndyI/eakn
-	+jw8BH6GuBk+QoY+dszcR8kjKnnfajt101+v3oPiYbdhtS3fQe+MeDVZuANwAXkK4sU6dc+yS6N
-	Fic9exGL0+uPxbgeo5jD7HcOiVp9eVZSbtRLYlJEgn9iG9a930ocGO26RNb8vmrH4v4seg3PHip
-	yFyR9HtD2ML8ryFnlIZ0XL1lzUobJ6nnlIXJ05YNrNl+G7RH1SsWW9FeJRilSSV1bOyYl/UAIzA
-	o5xQE9VtU7ALBRH+O6RwfYPW5TGf9F+BsBc8gEaS1aOhrZiHcqHf4PythfwI/3v7vT/GKCAx7hs
-	z9CwJsLXmsWmd+UEVP0w0lVTbV/t21CZKMnlUbt/6RgCKpixOXBf/BwcjXnvYeeo1QY3K7bSRVF
-	tpMWg4xwXemxj6FWfvpZ+PmmmIqqYYAtbWlg3MAc/LojW8nJBdyjJnMvWJD5oy3i8OFwPyCQFsI
-	hB/UFcHGBEBx/9wUpEoJz/7dLtSCYd6q5H58PqUAzoWdm5pnetjKRWzepfuTwO2fAqvc7
-X-Received: by 2002:a05:6830:a1cc:10b0:862:af88:e9bc with SMTP id 46e09a7af769-8663ebd422fmr1620300a34.7.1797619752537;
-        Fri, 18 Dec 2026 10:49:12 -0800 (PST)
-Received: from [192.168.0.102] ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961a3932sm12013481a34.15.2026.12.18.10.49.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 10:49:11 -0800 (PST)
-Message-ID: <2a3d026e-6c64-4195-a746-119306107040@kernel.dk>
-Date: Fri, 18 Dec 2026 11:49:11 -0700
+	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=RXHRquV7
+Received: by dvalin.narfation.org (Postfix) id 234AB200C5;
+	Fri, 18 Dec 2026 18:57:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=narfation.org;
+	s=20121; t=1797620268;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=NehBYEb4b/zf3tlp3ehVN8G2RC+qJUztncV6vkV+1r0=;
+	b=RXHRquV7bhR+GQ7GUao4UdXSvapJsKDvBQwy56oGnB/lA5Sg9eRITSDucGNWXyuW5bunMm
+	sE5IzGSFSa8BQuk4ZZjcj3TsD5hZVvbFQYZh10JCmA+fuzV0z0K6/+XeD2MAKoQ1HyfubA
+	YnI6vaJqcG+3kkyQMbxe6OOh2nXuJeM=
+From: Sven Eckelmann <sven@narfation.org>
+To: netdev@vger.kernel.org, Fernando Fernandez Mancera <fmancera@suse.de>
+Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
+ pabeni@redhat.com, horms@kernel.org,
+ Fernando Fernandez Mancera <fmancera@suse.de>, Chuck Lever <cel@kernel.org>,
+ Allison Henderson <achender@kernel.org>, Andy Moreton <andy.moreton@amd.com>,
+ "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+ Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Elad Nachman <eladv6@gmail.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+ Ido Schimmel <idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>,
+ Steen Hegelund <Steen.Hegelund@microchip.com>,
+ Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
+ Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Arend van Spriel <arend.vanspriel@broadcom.com>,
+ Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>,
+ Alexandra Winter <wintera@linux.ibm.com>,
+ Aswin Karuvally <aswin@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
+ "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
+ Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
+ Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
+ Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
+ Marek Lindner <marek.lindner@mailbox.org>,
+ Simon Wunderlich <sw@simonwunderlich.de>,
+ Antonio Quartulli <antonio@mandelbit.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
+ Geliang Tang <geliang@kernel.org>, Julian Anastasov <ja@ssi.bg>,
+ Jamal Hadi Salim <jhs@mojatatu.com>,
+ Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+ Xin Long <lucien.xin@gmail.com>, "D. Wythe" <alibuda@linux.alibaba.com>,
+ Dust Li <dust.li@linux.alibaba.com>,
+ Sidraya Jayagond <sidraya@linux.ibm.com>,
+ Mahanta Jambigi <mjambigi@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>,
+ Wen Gu <guwen@linux.alibaba.com>, Jon Maloy <jmaloy@redhat.com>,
+ Tung Quang Nguyen <tung.quang.nguyen@est.tech>,
+ Steffen Klassert <steffen.klassert@secunet.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Qingfang Deng <qingfang.deng@linux.dev>,
+ Julian Braha <julianbraha@gmail.com>,
+ Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ David Disseldorp <ddiss@suse.de>, Eric Biggers <ebiggers@kernel.org>,
+ Ard Biesheuvel <ardb@kernel.org>, Tim Fuechsel <t.fuechsel@gmx.de>,
+ Martin KaFai Lau <martin.lau@kernel.org>,
+ Kuniyuki Iwashima <kuniyu@google.com>, Amery Hung <ameryhung@gmail.com>,
+ Alyssa Ross <hi@alyssa.is>, linux-rdma@vger.kernel.org,
+ intel-wired-lan@lists.osuosl.org, linux-arm-kernel@lists.infradead.org,
+ linux-net-drivers@amd.com, linux-stm32@st-md-mailman.stormreply.com,
+ linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev,
+ brcm80211-dev-list.pdl@broadcom.com, linux-nvme@lists.infradead.org,
+ linux-s390@vger.kernel.org, linux-scsi@vger.kernel.org,
+ target-devel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-afs@lists.infradead.org, linux-nfs@vger.kernel.org,
+ b.a.t.m.a.n@lists.open-mesh.org, bridge@lists.linux.dev,
+ netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+ mptcp@lists.linux.dev, lvs-devel@vger.kernel.org, rds-devel@oss.oracle.com,
+ linux-sctp@vger.kernel.org, tipc-discussion@lists.sourceforge.net,
+ ipsec@lists.linux.dev, linux-security-module@vger.kernel.org
+Subject:
+ Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple the
+ IPv4 stack
+Date: Fri, 18 Dec 2026 19:57:34 +0100
+Message-ID: <3633795.mvXUDI8C0e@sven-desktop>
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
+References:
+ <20261213142444.4623-1-fmancera@suse.de>
+ <20261213142444.4623-2-fmancera@suse.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,101 +143,89 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] io_uring: fix mmap offset collisions for large zcrx
- and pbuf ids
-To: Nikolai Dokutovich <ndokutovich@gmail.com>,
- Pavel Begunkov <asml.silence@gmail.com>
-Cc: io-uring@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261218181023.118-1-ndokutovich@gmail.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261218181023.118-1-ndokutovich@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; boundary="nextPart13802127.O9o76ZdvQC";
+ micalg="pgp-sha512"; protocol="application/pgp-signature"
 
-On 12/18/26 11:10 AM, Nikolai Dokutovich wrote:
-> The two patches fix mmap offset encoding and decoding for large zcrx ifq
-> IDs and provided-buffer bgids.  Both ID fields start at bit 16 and
-> overlap the region-type bits in IORING_OFF_MMAP_MASK: mmap() of the zcrx
-> offset returned by the kernel fails with -EINVAL (and some larger IDs
-> decode as another region type), while for pbuf some bgids fail mmap()
-> and others alias a lower ring.
+--nextPart13802127.O9o76ZdvQC
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
+From: Sven Eckelmann <sven@narfation.org>
+Date: Fri, 18 Dec 2026 19:57:34 +0100
+Message-ID: <3633795.mvXUDI8C0e@sven-desktop>
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
+MIME-Version: 1.0
+
+On Sunday, 13 December 2026 15:24:06 CET Fernando Fernandez Mancera wrote:
+> Historically the IPv4 protocol has been linked to the core INET
+> subsystem. Because shared infrastructure like the TCP/UDP engine,
+> routing or INET hashtables live inside net/ipv4/, it has been impossible
+> to compile a kernel with only IPv6 support.
 > 
-> Patch 1 preserves the existing zcrx offsets for IDs 0..2047 and moves
-> the upper bits above bit 31, leaving bit 31 free for PBUF_RING.  For
-> kernel-allocated refill regions on native 32-bit kernels, IDs are capped
-> to the legacy range because the mmap_offset handoff is unsigned long on
-> 32-bit; compat rings on 64-bit kernels are capped at 0x7fffff, the
-> largest ID whose encoded byte offset fits a 32-bit page offset in
-> mmap2(); user regions and imports keep the full ID range.  Patch 2
-> depends on patch 1 and decodes PBUF_RING directly from bit 31 plus 15
-> bgid bits, rejecting IOU_PBUF_RING_MMAP bgids that cannot be represented.
+> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
+> 'def_bool y' for now. This does not allow to completely disable the
+> IPv4 stack yet but it lays the necessary build-system work for that
+> goal.
 > 
-> Compatibility:
-> - zcrx IDs 0..2047 keep their existing mmap offsets.
-> - pbuf bgids 2048..32767 now map instead of failing or aliasing a lower
->   ring; IOU_PBUF_RING_MMAP registrations with bgid > 32767 now fail with
->   -EINVAL instead of aliasing, while userspace-backed rings are not
->   restricted.
-> - On native 32-bit kernels, kernel-allocated zcrx refill-region IDs stop
->   at 2047; on compat rings on 64-bit kernels they stop at 0x7fffff.
->   Registration beyond those limits fails cleanly instead of handing out
->   a truncated offset.  User regions and imports keep the full ID range.
-> 
-> Tested on x86-64 under KASAN on the final series build with raw io_uring
-> probes; native 32-bit and compat ID caps were not runtime-tested and
-> follow from the unsigned long mmap_offset handoff and the 32-bit mmap2
-> page-offset bound:
-> - zcrx IDs 2048/2049 failed mmap() before the fix and map at
->   0x130000000/0x130010000 after it.
-> - pbuf bgid 2048/32767 failed mmap() and bgid 32768 aliased bgid 0
->   before the fix; after it 2048/32767 map and bgid 32768 registration is
->   rejected.
-> 
-> The series applies cleanly on the stated base and checkpatch --strict is
-> clean on both patches.
+> In addition, multiple subsystems Kconfig symbols across networking
+> features like tunnels, drivers and filesystems have been adjusted to
+> depend on IPv4. Keep on mind that follow-up work is required to convert
+> the Kconfig symbol to bool and remove the dependency on IPv4 where it
+> makes sense.
+[...]
+> diff --git a/net/batman-adv/Kconfig b/net/batman-adv/Kconfig
+> index 58c408b7a7d9..5c66122c137c 100644
+> --- a/net/batman-adv/Kconfig
+> +++ b/net/batman-adv/Kconfig
+> @@ -33,7 +33,7 @@ config BATMAN_ADV_BATMAN_V
+>  
+>  config BATMAN_ADV_BLA
+>         bool "Bridge Loop Avoidance"
+> -       depends on BATMAN_ADV && INET
+> +       depends on BATMAN_ADV && INET && IPV4
+>         select CRC16
+>         select NET_CRC32C
+>         default y
+> @@ -46,7 +46,7 @@ config BATMAN_ADV_BLA
+>  
+>  config BATMAN_ADV_DAT
+>         bool "Distributed ARP Table"
+> -       depends on BATMAN_ADV && INET
+> +       depends on BATMAN_ADV && INET && IPV4
+>         default y
+>         help
+>           This option enables DAT (Distributed ARP Table), a DHT based
+> @@ -56,7 +56,7 @@ config BATMAN_ADV_DAT
+>  
+>  config BATMAN_ADV_MCAST
+>         bool "Multicast optimisation"
+> -       depends on BATMAN_ADV && INET && !(BRIDGE=m && BATMAN_ADV=y)
+> +       depends on BATMAN_ADV && INET && !(BRIDGE=m && BATMAN_ADV=y) && IPV4
+>         default y
+>         help
+>           This option enables the multicast optimisation which aims to
 
-This to me seems like some LLM finding, because who on earth has > 2048
-queues? IOW, why not just do something ala the below rather than try and
-"architect" around it?
+
+For the batman-adv part:
+
+Acked-by: Sven Eckelmann <sven@narfation.org>
+
+---
+Regards,
+	Sven
+--nextPart13802127.O9o76ZdvQC
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part.
+Content-Transfer-Encoding: 7Bit
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQS81G/PswftH/OW8cVND3cr0xT1ywUCayWCHgAKCRBND3cr0xT1
+y0bZAQDwNmZzQ0qYDyqd+BnfX4S2BopY2ueX81qkQ78+6PiCRAEAkyw3deU2nIeR
+EgnXtpflhFaps1ck+zvx+PxaBeIiBwI=
+=vfnj
+-----END PGP SIGNATURE-----
+
+--nextPart13802127.O9o76ZdvQC--
 
 
-diff --git a/io_uring/memmap.h b/io_uring/memmap.h
-index 0714bb5a9616..afa3dd8f8e68 100644
---- a/io_uring/memmap.h
-+++ b/io_uring/memmap.h
-@@ -6,6 +6,9 @@
- #define IORING_MAP_OFF_ZCRX_REGION		0x30000000ULL
- 
- #define IORING_OFF_ZCRX_SHIFT		16
-+/* the id sits between IORING_OFF_ZCRX_SHIFT and IORING_OFF_MMAP_MASK */
-+#define IORING_ZCRX_MMAP_MAX_ID		\
-+	((~IORING_OFF_MMAP_MASK & U32_MAX) >> IORING_OFF_ZCRX_SHIFT)
- 
- struct page **io_pin_pages(unsigned long uaddr, unsigned long len, int *npages);
- 
-diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
-index 6b83a0c5e1a8..f539a0d1af70 100644
---- a/io_uring/zcrx.c
-+++ b/io_uring/zcrx.c
-@@ -1041,8 +1041,14 @@ int io_register_zcrx(struct io_ring_ctx *ctx,
- 	ifq->rq.nr_entries = reg.rq_entries;
- 
- 	scoped_guard(mutex, &ctx->mmap_lock) {
-+		struct xa_limit limit = xa_limit_31b;
-+
-+		/* the id of a kernel allocated region must fit the mmap offset */
-+		if (!(rd.flags & IORING_MEM_REGION_TYPE_USER))
-+			limit.max = IORING_ZCRX_MMAP_MAX_ID;
-+
- 		/* preallocate id */
--		ret = xa_alloc(&ctx->zcrx_ctxs, &id, NULL, xa_limit_31b, GFP_KERNEL);
-+		ret = xa_alloc(&ctx->zcrx_ctxs, &id, NULL, limit, GFP_KERNEL);
- 		if (ret)
- 			goto ifq_free;
- 	}
 
--- 
-Jens Axboe
