@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797591875;
-	b=i8iEsSwTvD/3S/UYJqBpk0Ks/uWCf99n6mz7pTfD5X5siI0LLF95ZGh+hGl7WFHFjNaT
-	 DRMCCkWhyyw+ctYYJ2BfqlR0a3kN4H/J+kdiSA9JPsel6VZHHnrgo+wDcEPKwndaKTKGz
-	 k0AYKRqNlXsFOhvkivWoF8XyP78DtXPeviFB7mKVVPUw7Jc5LoSnMF4u3Ca/J+rGEp8B3
-	 k/YsZBnW72q65GuzBdXx1ieV/jZ7CTrhKrHOlB7o0J9Jb4Ua7GprtR3ltMjs5/vLwqM8o
-	 6qIrD98BoaOIzLn1UsbYXj28ROt+/GZuq8emlUaV1P3O3m5/eKgDhbTEbwiDc5b9oUw==
+	t=1797591882;
+	b=GP96N81SgjkaakNmHIJqwp3huh0Z06Y7olBTAi9eZd1IPuDhT1S8Ev4jlFZrAO5LDJLa
+	 jHOq3lcwHyoy8WDCzJa61csriMjotjW2xybNuK7TulIbBjYcJJccC2MeAEPh6//OGKxFu
+	 XF+JfOBLgNop/zA5jxF1lqWbt9J68LXwTjkrouOMbi6cfavHh7Y7WifQHgKtW6hf0zj7Q
+	 3VRSv3m2nMP7V7GJw6n3OX+FYBIyN2FxHt/szv+UtyWewsn8PYwIxY41k+m99bq3P3ote
+	 fp1o87X+bvwLiv65PF0osSzB3YpzPqZ/jXyagQllLTVAbfbXhgjfKyw4/GOCXqnzTqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797591875;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591882;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=tkkGsAgbstc5BJGeu6yCxx6aDNQ/g+gTgV79HALTitA=;
-	b=x8DRtQK1ktOekTadWSHGVyvjuxkiXGmXg5988H99du67Pvnxmk28D4sYMxv8UZ4ZvKGS
-	 6p5a2/80pE2F7xmaasrMOwKYHmW/+QNSZCxIQHEtSmWQ7lMu8tFG++k5TMLtCtKj7bgfO
-	 CO75Gunkrx6zOPVek+doNiSDHmSibEriU83hvoUlCaAlGLhpSFiChd3Jv0V6G4MQ0c9It
-	 xVPrEde26eHT/Bead0VzVwy89rzFbeXwXH0vL0gvzgG9i+UiLheRClTrrf1dYtMuzpT0M
-	 vtzFuPF+LOLcdrxIxMLYwg9NIRds6OQWOKbomx5qCPIDnu9A680SqEFcVFDWjVI+Brw==
+	bh=CQHbRJ7/HaXGwsvoIKRCahHnkB9oJWGqiPuD46LMl+0=;
+	b=c2AYt1LsMRS9d1TSi+JMwXNycO3VqFBaebhU85sx7baOGToiuC9Zrl4HcVUgKbyRo0zF
+	 dRa73dnSDDNNfKEfYaD1r2Re8ca7nnKlRwjJQqYr47+E4u6rRV/aiaqXoDoulL6AAOnKf
+	 AEQVd6QYG/zDDN8f2NuOzzHbXZGETyasWrbg4M3ksQcpieH9GnOvKy+G5ZpyBdJzMkTNo
+	 SLkbynRInfMCwbeWyH7XNAdGqIfRWA4ULliBfRtGrGMMbSyM1Flm5S1JSAGFxL3jnoReS
+	 qK5aUX6qTCHW33WCmPiH1f2NEVeVnx8eFID48TEfV9hQoLeJ2z0j3VgsoKmLn0N7FzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=oMM+tqa9;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=C+BGgH6J;
 	arc=none smtp.remote-ip=185.246.84.56
 Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BAA8606A333
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 11:04:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BAA8606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6960606A32E
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 11:04:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6960606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=oMM+tqa9
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=C+BGgH6J
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id C748E1A1B21;
-	Fri, 18 Dec 2026 11:04:33 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id A1FED1A1B21;
+	Fri, 18 Dec 2026 11:04:40 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 9CA956054E;
-	Fri, 18 Dec 2026 11:04:33 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E9683103C14BA;
-	Fri, 18 Dec 2026 12:04:26 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 70A5D6054E;
+	Fri, 18 Dec 2026 11:04:40 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3E8F1103C1FA9;
+	Fri, 18 Dec 2026 12:04:32 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797591871; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797591875; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=tkkGsAgbstc5BJGeu6yCxx6aDNQ/g+gTgV79HALTitA=;
-	b=oMM+tqa9xUGC12vpZe33SxJAMbMT4+etyNzJU2mwdypeILXdqznSfYtJZ0gSGgC3g+M27L
-	hyNmY1bOEqGia7aXDo4rYDtTRUy5OFYPzNopGu24ILvisVhYk1OnccAh2Vq75TH2XpGedz
-	BcZJ5Bdspy4dplzGVfWPXwYccUF/m5RuNzqmQoAGAUUPnb3g6GYrFSWYD9UQsh4T9SMVLi
-	nU7FSB586IByy56obzD13XPuX/0RqR+2EI8oLpyVomkMhZPFi01f74nnclcONRbKZeWHAD
-	7e3hvi1aFPlI/m7gI7zcEH4SiR8GIoTWGo0HrN8rFIp35gHQ9uNAQZdY1ahB4g==
+	bh=CQHbRJ7/HaXGwsvoIKRCahHnkB9oJWGqiPuD46LMl+0=;
+	b=C+BGgH6JCySxihxVYsdjYKZyhsibsSBcI626TZBYML1Q7HoQ7SUYQmCazo1czQDK2VGhYC
+	7zQjZmSqGnpRH1soEc9FidWAcftITRC+fQJWUEZwZU6XhQAo5H4YmL8EGOuGUQxDOiw5hs
+	AcickORCEoEQsqg1tikPMXKfzrHRho53zkEcZOrYNTOLyrDSIIFdQUW9FyfxatsKec/QxP
+	3498AqSTWlbXJCM98dDOZM+C7tJIZ9+b19uZka3NAS1QQquIjPDZf8trSnbk/49BK1TMbx
+	FWlIHJY95To1bB5mvgIJGJE+HEvyzqeXxz8qfdp+ZDLqihr6Y2DxpnWpyWWN5A==
 From: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-Date: Fri, 18 Dec 2026 12:04:06 +0100
-Subject: [PATCH net-next v4 3/9] net: pse-pd: si3474: Use new mW/uA
+Date: Fri, 18 Dec 2026 12:04:07 +0100
+Subject: [PATCH net-next v4 4/9] net: pse-pd: tps23881: Use new mW/uA
  conversion helpers
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-feat_tps23861-v4-3-932bd38b723d@bootlin.com>
+Message-Id: <20261218-feat_tps23861-v4-4-932bd38b723d@bootlin.com>
 References: <20261218-feat_tps23861-v4-0-932bd38b723d@bootlin.com>
 In-Reply-To: <20261218-feat_tps23861-v4-0-932bd38b723d@bootlin.com>
 To: Oleksij Rempel <o.rempel@pengutronix.de>, 
@@ -84,29 +84,29 @@ X-Mailer: b4 0.16.1-dev-17221
 X-Last-TLS-Session-Version: TLSv1.3
 
 Now that we have helpers for the mW/uA conversion, use them in the
-si3474 driver to avoid duplicating the code.
+tps23881 driver to avoid duplicating the code.
 
 Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
 Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
 ---
- drivers/net/pse-pd/si3474.c | 6 +-----
+ drivers/net/pse-pd/tps23881.c | 6 +-----
  1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/drivers/net/pse-pd/si3474.c b/drivers/net/pse-pd/si3474.c
-index c18df3c2ceb6e..c9b07914e4386 100644
---- a/drivers/net/pse-pd/si3474.c
-+++ b/drivers/net/pse-pd/si3474.c
-@@ -440,7 +440,6 @@ static int si3474_pi_get_actual_pw(struct pse_controller_dev *pcdev, int id)
- 	struct si3474_priv *priv = to_si3474_priv(pcdev);
- 	u8 chan0, chan1;
- 	u32 uV, uA;
+diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
+index f5d5ebef901ea..2daad7bbce623 100644
+--- a/drivers/net/pse-pd/tps23881.c
++++ b/drivers/net/pse-pd/tps23881.c
+@@ -444,7 +444,6 @@ tps23881_pi_get_actual_pw(struct pse_controller_dev *pcdev, int id)
+ {
+ 	struct tps23881_priv *priv = to_tps23881_priv(pcdev);
+ 	int ret, uV, uA;
 -	u64 tmp_64;
- 	s32 ret;
+ 	u8 chan;
  
- 	ret = si3474_pi_get_voltage(&priv->pcdev, id);
-@@ -462,10 +461,7 @@ static int si3474_pi_get_actual_pw(struct pse_controller_dev *pcdev, int id)
- 		return ret;
- 	uA += ret;
+ 	ret = tps23881_pi_get_voltage(&priv->pcdev, id);
+@@ -466,10 +465,7 @@ tps23881_pi_get_actual_pw(struct pse_controller_dev *pcdev, int id)
+ 		uA += ret;
+ 	}
  
 -	tmp_64 = uV;
 -	tmp_64 *= uA;
@@ -115,7 +115,7 @@ index c18df3c2ceb6e..c9b07914e4386 100644
 +	return pse_uA_to_mW(uA, uV);
  }
  
- static const struct pse_controller_ops si3474_ops = {
+ static int
 
 -- 
 2.43.0
