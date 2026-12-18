@@ -1,42 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.239.133.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618967;
-	b=Y1ZkXwQ5KIemjqd/Ac+8cI1/UmYMvC3TxSLOBxfD3oheyCs+AAUuDf6azmvrseSsLWVp
-	 +w9aAK2pwcd8zU7tQDCAGw30LZS08h+6THjBKYU5y3jmDSSOc4uH4+6LvnjLBRJVvsP58
-	 r6Z2ur+hKlraM+5ujsblYbkTgSZYOVVUQDmUkzfo7w/0fVEwX2RytOb5iHOMD2exPYviE
-	 er/pv2pp+D7xXtittKhD5bMut8kcJ3XXdZpePq0p2rOn+gVNL0LovgZkgkZTR3TJjj/3+
-	 diOR0ckrfSbcPcV7U4dyLlP0prlL2irbuKD1QAQB4xxYJSiK38GyWHRo2GkiUd17zHA==
+	t=1797619276;
+	b=Eyc5FZNYZzwkQoLNqXgyO+icep27F/bqwbB96kMtlCHDrK5yRFlGzwcQDV4j/RBZPBW9
+	 uMcg8N+i/jkt3uS2vMBOkBpExQbNk+xA4gLFpFQoomedyUbIrIaZVGQUoR817Ibllyhm/
+	 qjOBIbak+37bdg2wuJ0RwcGhVELcjmwUb5I94cHB6+P4mA6RqZnadQnRiKiXLNkV79cCr
+	 Ol3PFi/02MoulXEogvI5nTm79L7TfBNaqh5WE96ptUSDDNhlLdaWSlw3XoCIDG0/KfvQZ
+	 J+Pqzg3D++cJU8H4+Mt025reGq9U62aNbN61OFPjpAIMztPGw3tA35T1UNHliWYcJ5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618967;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:From:
-	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authenticated-Id;
-	bh=Wig127D1bs8OHd5I+dyznFbTfeqbQc7r8DAavyrxBIY=;
-	b=krGcxosTnmNG3hOyAo9vGAaryYjf7bF3cx3Yno3vivbJGj4fTQv+KeaRDX7cuKGeGrvB
-	 PMEf0WUA3eWTee/bTJJOFyXcz6DbRg+XeY9b5qx89FvqTv9CDe7HmGDcAvelki7jm0GLw
-	 rAwLJtOVmg4pfbVWh53tSrqiGZQFQ9Atgz14s7NOTiTfukz9+ehI6ET/JoAtJnDisiTdH
-	 ZEMwb3+CrEgbxwERmSG/2IJYzN0FrJ6D3jK/1+2s7FFqnrlNYQs+/0TSDGC5UwqwsVIM5
-	 VDpBQzxczenb2m58AItRns6v0oXQ7B/YilSSv4X3fpwAOPG13xgBXhk1cOIxaNpf9gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619276;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=a4BNodHAxnxBYsnTTGenMnAZ3MJ9I2tTaCIbTw8OBXA=;
+	b=4ky+ieC4S2kw6H32StsyYTwKdYMlZSi7OyZR3P+xfvrvDz+PnaoUzUpYoPPI5VmXkCH+
+	 bFxU6ypB6jEQ2WmEJtOvrgtmd6Mt/Yreegpjx3e6/lgFKI63ynCeslcAfrRPxRHX98OTh
+	 9nB/Klv2BbwEqvUX2TO4ip3uwvIrIPXZPsLQJZmasR/CqzN3dBBFXOkPT35+NsPKcyi6+
+	 qLhDp8iDmje87KE/iNgYcBf821UXU23apiGAy4FKBxG1PK7fnszcpE7lycnd+EQHDueGx
+	 u+xBvIFO84D/5DNWPl11wtuGTbFLNbQEYz/Ndigbp2INU0mCH/7iy7RG9D1XrzGOxMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kubik.pl;
-	spf=pass smtp.mailfrom=kubik.pl;
-	arc=none smtp.remote-ip=213.239.133.35
-Received: from mail-e702.seohost-mail.eu (mail-e702.seohost-mail.eu [213.239.133.35])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=i8EtMV3m;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CE39606A32D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 18:36:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CE39606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kubik.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kubik.pl
-Received: from static-46-238-236-132.awacom.net ([46.238.236.132] helo=[192.168.8.166])
-	by h84.seohost.pl with esmtpa (Exim 4.99.5)
-	(envelope-from <piotr@kubik.pl>)
-	id 1xecoA-000000059p6-1krJ;
-	Fri, 18 Dec 2026 19:35:58 +0100
-Message-ID: <37f0ea0b-9ff7-4683-8f73-2a4635fc7918@kubik.pl>
-Date: Fri, 18 Dec 2026 19:35:55 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F7CD606A32D
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 18:41:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F7CD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=i8EtMV3m
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id A53A01A1B3C;
+	Fri, 18 Dec 2026 18:41:14 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6E08B6044E;
+	Fri, 18 Dec 2026 18:41:14 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D78E2103C1AD8;
+	Fri, 18 Dec 2026 19:41:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797619269; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=a4BNodHAxnxBYsnTTGenMnAZ3MJ9I2tTaCIbTw8OBXA=;
+	b=i8EtMV3mQSgIWaYXeTZetvNPMGMO14B+6CrQplwi6hShSkaqd/I8sYKzlUCncVr7cx7S/C
+	x5EGsxM+o/7TGjWipvMJ6NvwCIr+QwNt4Nc/Ik9XitZB9ZZ36MU55CNaxOz0vhrGBV7An8
+	NVV4+ZbPT1LO/7G+fsoMjEOqGTUY80JA2wF+cdRQS96jKCczlS07uNIFXwCeQ+X1AVBIOd
+	33VihhONGQ+IiipaLMf+SMCOZ4O9N+8iulbrF8624bS6CPfcMbmd1RoELLZuRn1a5uuNmH
+	Ckrm+czGG4aaZrrTe9s04gG9q15Q7Cxv44mGlXHxVzw53nNb8iUw6XSWMrUbEA==
+Message-ID: <3273f86f-eaa3-4fbb-a843-0d3a240a1227@bootlin.com>
+Date: Fri, 18 Dec 2026 19:41:03 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -46,40 +62,52 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Piotr Kubik <piotr@kubik.pl>
+User-Agent: Betterbird (Linux)
 Subject: Re: [PATCH net-next] net: pse-pd: report searching for a PI that
  waits for a PD
-To: Kory Maincent <kory.maincent@bootlin.com>, netdev@vger.kernel.org
+To: Piotr Kubik <piotr@kubik.pl>, netdev@vger.kernel.org
 Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  daniel@makrotopia.org
 References: <20261218161229.3766387-1-piotr@kubik.pl>
  <b34cdc08-9ea6-49d5-b7ab-5ce779e0d7da@bootlin.com>
+ <37f0ea0b-9ff7-4683-8f73-2a4635fc7918@kubik.pl>
+From: Kory Maincent <kory.maincent@bootlin.com>
 Content-Language: en-US
-In-Reply-To: <b34cdc08-9ea6-49d5-b7ab-5ce779e0d7da@bootlin.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authenticated-Id: piotr@kubik.pl
+In-Reply-To: <37f0ea0b-9ff7-4683-8f73-2a4635fc7918@kubik.pl>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/18/26 19:14, Kory Maincent wrote:
->> a PI with a PD reports "disabled" after an admin disable and
->> "delivering power" after an admin enable.
+
+
+On 12/18/26 19:35, Piotr Kubik wrote:
+> On 12/18/26 19:14, Kory Maincent wrote:
+>>> a PI with a PD reports "disabled" after an admin disable and
+>>> "delivering power" after an admin enable.
+>>
+>> What?
 > 
-> What?
+> I suspect "what" is about testing part(?)
+> I agree it is hard to follow. I will rewrite it to show only what
+> the patch changes:
+> an admin enabled PI without a PD reported "disabled" before the patch
+> and reports "searching" with it.
 
-I suspect "what" is about testing part(?) 
-I agree it is hard to follow. I will rewrite it to show only what 
-the patch changes: 
-an admin enabled PI without a PD reported "disabled" before the patch 
-and reports "searching" with it.
+Yes, that's more understandable. Thanks you!
 
-> The comment is hard to read, or maybe it's because its Friday.
-> I think you can drop it, the code is enough to understand it.
-> With this you can add my R-by.
+>> The comment is hard to read, or maybe it's because its Friday.
+>> I think you can drop it, the code is enough to understand it.
+>> With this you can add my R-by.
+> 
+> Thanks, I was debating whether or not to add it.
+> I will drop in v2 and add your Reviewed-by.
+> 
+> Thanks
+> /Piotr
 
-Thanks, I was debating whether or not to add it. 
-I will drop in v2 and add your Reviewed-by.
+-- 
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
 
-Thanks 
-/Piotr
