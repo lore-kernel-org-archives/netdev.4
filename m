@@ -1,95 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797561519;
-	b=3l+NzQK/R3bVzWmPy7ib2Yr5aYD8NJA1OnX7XIJef4jGAKQxgTut5PruFXtZP5Fo/JsA
-	 N2OlQk5eiCntM1vDZaNEKbUpkhCUvJNmaUh3q8dGBrVWWgSsLveXY0keJY6y4L8l0Culs
-	 ZsYp/Dz8b7wTlYtP3PwSWUwRgybo0uHvWpOpxWxPFkJ629kSYurvMLaXk0c9INBuykt1z
-	 zD8q4qvt+FlynE3I5kUM4E5Q5d1Oi+aaKxShaYjL+oRwcp0H9qeUx9SrFihx/LBixpu66
-	 nvd/bueltP6pYzswFqALc3mDUKSBWlJHrECNW2Lu9VE1QMbP5t7H+AIkFu5aRhi4mpA==
+	t=1797561520;
+	b=30C+OuuGiG/p43yXnin13sSjMcJkliA7sTRJ7RN+7Jsnin9S7BStIWn3olsLx1KAg5Pw
+	 3vuAosNnAW3QnKZK+/IUHiBmcCDD66EYJEsHHpUBYvIffRY+bHB/TZvze4rR8EqyDk7tC
+	 JwVhaF6x/7pucmQWRyilKDDckiGWwPllnzL520/76qMxUYRflb3wm2UaOVRp3ad87kUac
+	 u5yEHtzpt9WN072pP4CES9/W+aOFBFvQRbbyn99q74PYNuYM5ajyBTWavBPry1bQLSIkI
+	 Uj7UeN0/9iS296Wmxz3n6/tTrgFD4w7a6DEljULj7MG/Tjc3wu0PiPnIzl3SQdoxXLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797561519;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=IsEmaSVDVQ7d3PcTYuFIeYXrKMkLD38L8Bq7HnbbG/E=;
-	b=mdl9jRIR09ImrG0cpEzJkeRjnV2Oro8a9JKR0hMNjk0OknhtKhAKdlYsXiJi4swMzj3P
-	 Q+onZXO1vMgV1Z9wzTJzM6JkfTBp43+AesnerqnOxAT8VYpniGo2D7Echxn3GSG8sy3w3
-	 m8HP/rWMt+u+/rFhSCWyOa643060PSl6au68/wRq/SRmN7VXqIs5esAXvC9y/csN/p1+s
-	 Mk0Jf3QtOV/CW2OXaReLHJvq14C5OlojKR177oIeHTpodKA7sR8FVuyIT8/ntsITQSmKC
-	 4kYyMf2pOwSMI4z89Zxc1X4RWFolFjlJXNgw9ATdgnOuGbFIdRLckXwKlHaDAJsKx6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797561520;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=BYOGmiqzC1y+Q7V5DSatqMNGnR0IGhiI+dDPEASfwnw=;
+	b=yuw+Z72HM4nRwkyhbqROBkzP+MgVmSzf41etxH/Ki9qOmV7Ef5aiOSO8PEplvhUWIJXE
+	 Sl7JyCFHDrgi4tJvnlA9L8Hut1y51iYPt9duYJPyg8ObgUJ7ywch9primdq7Wx4W1o7Dn
+	 fakD1s1d5yksmjorWVIgxz8K5JJiE5nty5yzXwRDFQ9fMuQSexj7xE5NPZE3DNKoKXfjF
+	 cOVrSYYUO8SE60eGT3ELssYfvGhb3kDLJa9qZPzDWgp2Z0o8CKI4TfcmSKtoTQV3uedU4
+	 tI2gANWPURlUSci/awvQztFiDeuRtHCVWnZXFgjUFEEw3P7AHC6Tx/bHLx+v1Zfrsdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0K6L6yfL;
-	arc=none smtp.remote-ip=209.85.219.46
-Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJ8Amuxd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EEBE606A334
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 02:38:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EEBE606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08DB3606A696;
+	Fri, 18 Dec 2026 02:38:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0K6L6yfL
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-9215934a14cso15404506d6.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:38:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797561518; x=1798166318; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IsEmaSVDVQ7d3PcTYuFIeYXrKMkLD38L8Bq7HnbbG/E=;
-        b=0K6L6yfLPwHUT0oUwFy9fmSpo7IEsL0XL1usrIeQlWiAiVVBnPMy7VE3D0/bUuc5UJ
-         20W5wLyRVitY4Cb2xGoGglKY3E6F4BK7aYq22nFBasHg9hBc/e9W2gJO0gteBuVnm3J8
-         sPtBz6zv9Rg8tIgRFULAppLU02V0tEhJOgIG3SmiiicwDFcNgwl2Wl8Ae8UagC+Wx+nu
-         6bkzUSoPnOmv+ZICioZuUHUfY3bTwGIgr6P+M+yWQb9q6aTCvVOG8W5mV1HRsU6iLBI1
-         9YUaml1uM/rbd5ZGuh0y0mzLnStjZf7Rh9A0Yrbej0yCOvEXAUwy9M/FMyJkQZVtPHQF
-         Asrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797561518; x=1798166318;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IsEmaSVDVQ7d3PcTYuFIeYXrKMkLD38L8Bq7HnbbG/E=;
-        b=LQhh18F8A8dBD+oyIdiheIoZbKhP/Dg0VmwHlomZijPDu3ZrelSW677zTVIwT2l2H/
-         THJd0mol5pU5S5AC7upkFakGRu9tVNtbJAUqCVuaztCW20oCtJ8eXAsoZbRqwDZdo4H7
-         m1T8nMNlQaGnvA7MwTDsKm8MX3GUJniWhaJ15z+p8k0d6WPSwrksUTsQ6c7FxaBxeDgy
-         7caYpHvxHbEh/dPS4GOPvRu+TzQTyg/uYsSACNdFbSDx8nmlb9hvcIrMR+42OF6DEMbv
-         LUAGeKmHPtgJfAub3ENwPTnSV0obwuWDi/THevgF3xUFpCmgSprJvfOLykuIXYxBlUnd
-         WemA==
-X-Forwarded-Encrypted: i=1; AL+hErH1ictyKEdwO5ZttwSBe5j1JR1NcCPU0VV9ExBk2uX53pPBEBPLqxulpw2OkWXMupwfE5LpbaA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqSi7y6qGRe25miy302mjgz9Tle4KchGaOPJz7wv11KMmkW8oX
-	Xpd8xWAZclfmdH2LD2+TagLN5wWWL5YZfeT9bWwhHr8Og6ituDrDnulm
-X-Gm-Gg: AZFdTZfE3HCEdse901MuuBScDbG8+dRp5sucMoe+qC4e7n7FcELtLQjcxK79YhE5V3z
-	jUvriY0DcJwfLIQLnx9nb37RjSC02frDi1cAmmvXe03/a/XsIc4oZjS4EJkqph7fVcdMO4Yx4W+
-	KR8GlHn8gQY4ahEH6IxXGNuH+3UV9XRqbI2xg5K14BOafPRjYopGBcYFYh6ralulj/wKAAs02ec
-	JVlq9sQVPdLWxz4ErgEkqC97VL8Fj5L2O4tjJzBxXEd7Oqu/8BB8csdc+jqzwCgtsd2CjJT+5bT
-	NpQ/aW9J7/rF7pmj6tfuy1VMjx2ex5ISEJ4NuQZgYVGX79QQH4DDehkO4MJpoVtTSF+3HA3s3ys
-	obnU/cLxNNMIMKY3LcB/TMgYb8eo0NNsl8VJekME27p+13AScIk4G5PFlwfQvrlxWZ7sRNZmVi+
-	LuA56HQgcLTmN1ZL/Yotp6cXgOFqiscGuLJ5CUUDMOMd0ewVRukEv6oBLyxKigaEoF0HDY1Py0z
-	+bAZ+buEveO8STrtGH7F4f7Q0K7v7e3HC40yvCSw0D94LuTlZuvNV2BbzFJ0M4UH4PaqmYmyy9J
-	g76caFKS3jOrzoh3m7gG6E4o5rD15FIj5mYcFf92BT01fuXbGgKyNlEJXzNsvqJZwhXbbe6kxsy
-	Qt9FjgiYZJ8cMjZcVykuyTTePRRg=
-X-Received: by 2002:a05:6214:5183:b0:91c:6d30:7c2c with SMTP id 6a1803df08f44-924533a5a08mr81983896d6.52.1797561517911;
-        Thu, 17 Dec 2026 18:38:37 -0800 (PST)
-Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357fa368sm60176526d6.17.2026.12.17.18.38.34
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 18:38:37 -0800 (PST)
-From: Jingbo Fan <fanjingbo1@gmail.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	Thomas Graf <tgraf@suug.ch>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	linux-crypto@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] rhashtable: Serialize table publication with walker registration
-Date: Fri, 18 Dec 2026 10:38:26 +0800
-Message-Id: <20261218023826.81764-1-fanjingbo1@gmail.com>
-X-Mailer: git-send-email 2.40.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJ8Amuxd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED45A1F000D9;
+	Fri, 18 Dec 2026 02:38:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797561519;
+	bh=BYOGmiqzC1y+Q7V5DSatqMNGnR0IGhiI+dDPEASfwnw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=GJ8AmuxdP7Gkfp0PudxsQ5LVCcDdNjhtYlVMQeUkxlayL3ZQ0Lrjmx5NTpIw9W0It
+	 V9ZYZ9vcuEuzYzkGoAzU9x3svPfSp0Qt4KLyljAUZKUBPbh5rXXQqGN4VLRSLTqqBv
+	 8itPM8hEkXLXTCEFWqI9z79K9Oi6tZ3RY1S+JseX5at/fcA7tec0YlWhrJcwuNoMCF
+	 B5RD0rYMxEGLiTSH3hcvbLC4g0N1hCElsHbZSxViUs8A9y7vX3TPSjR7j2f3+ewIeG
+	 GIWKJEvq+gfVwh4R2VrKtsMpUrN8ypUyp9JyNbYtngRaeB3AdXJPIHF/pJsEJ1cBOo
+	 gfKaj7ELNGF8g==
+Subject:
+ Re: [PATCH net 3/5] octeontx2-pf: do not free consumed XSK buffers twice
+From: netdev-bot+sashiko@kernel.org
+To: nshettyj@marvell.com
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, sgoutham@marvell.com,
+ gakula@marvell.com, rkannoth@marvell.com, sbhatta@marvell.com,
+ bbhushan2@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, sumang@marvell.com
+Date: Fri, 18 Dec 2026 02:38:38 +0000
+Message-ID: <179756151855.3147.18426988990656778053@kernel.org>
+In-Reply-To: <20261214233809.55946-4-nshettyj@marvell.com>
+References: <20261214233809.55946-4-nshettyj@marvell.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,70 +66,286 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-KCSAN reported a data race between rhashtable_walk_enter() and
-rht_deferred_worker() while dumping an nf_tables set during a resize:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-  BUG: KCSAN: data-race in rhashtable_walk_enter / rht_deferred_worker
-  write (marked) to 0xffff888006df14f0 of 8 bytes by task 11 on cpu 0:
-   rht_deferred_worker+0x1289/0x1860
-  read to 0xffff888006df14f0 of 8 bytes by task 64 on cpu 3:
-   rhashtable_walk_enter+0xa7/0x1b0
-   nft_rhash_walk+0x152/0x630
-   nf_tables_dump_set+0x7fe/0xbe0
+Critical: 0 (2) · High: 1 (3) · Medium: 0 · Low: 0
 
-rhashtable_walk_enter() reads ht->tbl using rcu_dereference_protected()
-under ht->lock and adds the walker to the selected table's walker list.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-However, rhashtable_rehash_table() publishes the new table before
-acquiring ht->lock. This allows the pointer load in
-rhashtable_walk_enter() to race with publication of the new table.
+- [High] The new teardown loop in otx2_free_aura_ptr() runs to
+  pool->xdp_top and writes pool->xdp[idx] = NULL…
 
-Move the publication into the existing ht->lock critical section that
-invalidates walkers on the old table and queues its RCU callback. This
-keeps ht->tbl stable while rhashtable_walk_enter() registers a walker,
-while preserving RCU publication for lockless readers.
+Pre-existing issues:
+- [Critical] If the XSK pool is disabled while the interface is up, the
+  driver keeps pointers into the freed pool, and the patched teardown…
+- [Critical] In zero-copy mode, otx2_xdp_rcv_pkt_handler() pops xsk_buff,
+  runs the XDP program on it, and jumps to handle_xdp_verdict…
+- [High] On a zero-copy RQ, otx2_xdp_rcv_pkt_handler() picks the receive
+  buffer by its position on the software stack…
+- [High] NULL pointer dereference in otx2_free_aura_ptr() on the
+  otx2_init_hw_resources() error path.
+- [High] Nothing stops NAPI while otx2_free_aura_ptr() reads and resets
+  pool->xdp_top and pool->xdp[].
 
-Tested in a 4-vCPU QEMU/KVM guest with KCSAN enabled:
-CONFIG_TEST_RHASHTABLE (4 concurrent threads) passed, and 3/3 isolated
-runs of 1,200 nf_tables set resize cycles with concurrent dumps (~173k
-dumps total) triggered 0 rhashtable KCSAN reports (vs. 4/4 baseline
-runs reproducing the race).
+--
 
-Fixes: c6ff5268293e ("rhashtable: Fix walker list corruption")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
----
-Note for net-next: netdev/net-next additionally sets old_tbl->dying = true
-under ht->lock. When merging, keep that assignment immediately after the
-new table publication inside the critical section.
+octeontx2-pf: do not free consumed XSK buffers twice
 
-The new rhashtable_flush_and_free() helper in net-next (4a8e2951642b) has
-two similar publications outside ht->lock that will be addressed in a
-separate net-next follow-up patch.
+This commit changes the XSK buffer teardown loop in otx2_free_aura_ptr().
+It now frees only the pool->xdp[] slots below xdp_top instead of all
+xdp_cnt slots, clears each freed slot, and resets xdp_top afterwards. The
+goal is to avoid freeing buffers the RX handler already consumed.
 
- lib/rhashtable.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> The RX buffers of a zero-copy RQ are tracked in pool->xdp[], used as a
+> stack. The RX handler pops a slot with --xdp_top without clearing it and
+> then frees the buffer or hands it to the socket.
 
-diff --git a/lib/rhashtable.c b/lib/rhashtable.c
-index 500c45cd1..0713c6c67 100644
---- a/lib/rhashtable.c
-+++ b/lib/rhashtable.c
-@@ -346,10 +346,10 @@ static int rhashtable_rehash_table(struct rhashtable *ht)
- 		cond_resched();
- 	}
- 
--	/* Publish the new table pointer. */
--	rcu_assign_pointer(ht->tbl, new_tbl);
--
- 	spin_lock(&ht->lock);
-+
-+	/* Serialize publication with rhashtable_walk_enter(). */
-+	rcu_assign_pointer(ht->tbl, new_tbl);
- 	list_for_each_entry(walker, &old_tbl->walkers, list)
- 		walker->tbl = NULL;
- 
+[Severity: Critical]
+This is a pre-existing issue, but is this description accurate for every
+verdict in otx2_xdp_rcv_pkt_handler()?
+
+In zero-copy mode the handler pops xsk_buff and jumps straight to the
+verdict switch. That skips xdp_init_buff() and xdp_prepare_buff() on the
+local struct xdp_buff xdp:
+
+	if (pool->xsk_pool) {
+		xsk_buff = pool->xdp[--cq->rbpool->xdp_top];
+		...
+		act = bpf_prog_run_xdp(prog, xsk_buff);
+		goto handle_xdp_verdict;
+	}
+
+The verdict code then uses the uninitialized local:
+
+	case XDP_PASS:
+		*metasize = xdp.data - xdp.data_meta;
+		break;
+	case XDP_TX:
+		...
+		xdpf = xdp_convert_buff_to_frame(&xdp);
+
+For XDP_TX, xdp_convert_buff_to_frame() reads xdp->rxq and writes a
+struct xdp_frame at xdp->data_hard_start. Both are uninitialized stack
+values, and this happens in NAPI context.
+
+For XDP_PASS, a garbage metasize is later passed to skb_metadata_set().
+The UMEM frame is attached to an skb, and xsk_buff is never freed or
+delivered.
+
+For a failed XDP_REDIRECT, the handler returns false without calling
+xsk_buff_free().
+
+Before this patch, the xdp_cnt teardown loop at least reclaimed these
+popped but dropped buffers. With the new idx < xdp_top bound, are they now
+leaked for good? This doesn't look to be addressed later in the series
+either.
+
+[Severity: High]
+This isn't a bug introduced by this patch, but does the stack order match
+the buffers the hardware actually used?
+
+otx2_xdp_rcv_pkt_handler() picks the buffer by its position on the stack
+and never looks at cqe->sg.seg_addr:
+
+	xsk_buff = pool->xdp[--cq->rbpool->xdp_top];
+
+At the end of each NAPI poll, otx2_napi_handler() refills by pushing onto
+the same stack top:
+
+	if (rx_cq && rx_cq->pool_ptrs)
+		filled_cnt = pfvf->hw_ops->refill_pool_ptrs(pfvf, rx_cq);
+
+Meanwhile otx2_rx_napi_handler() can stop at the budget or at the
+pend_cqe snapshot, with CQEs still pending for older buffers.
+
+For example, CQE1 for b9 pops xdp[9] = b9. Refill pushes c0 into xdp[9]
+and frees c0 to the aura. In the next poll, CQE2 pops xdp[9] = c0, even
+though the NIX wrote its packet into b8 before c0 was in the aura.
+
+c0 holds no packet data, but it is given to the BPF program and the socket
+(or freed) while it is still posted in the NPA aura. b8 stays on the stack
+as if the hardware still owned it.
+
+Can the NIX then DMA into c0 while user space owns it? If so,
+xdp[0..xdp_top) does not reflect which frames the hardware owns, and the
+new teardown loop relies on exactly that. This dates back to the original
+zero-copy RX support and doesn't look to be fixed later in the series.
+
+> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
+> index fa0413b08f695..a8d4848595369 100644
+> --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
+> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
+> @@ -1332,12 +1332,14 @@ void otx2_free_aura_ptr(struct otx2_nic *pfvf, int type)
+>  			iova = otx2_aura_allocptr(pfvf, pool_id);
+>  		}
+>  
+> -		for (idx = 0 ; idx < pool->xdp_cnt; idx++) {
+> +		for (idx = 0; idx < pool->xdp_top; idx++) {
+
+[Severity: High]
+Can xdp_top end up larger than xdp_cnt here?
+
+otx2_pool_aq_init() allocates pool->xdp[] with exactly xdp_cnt entries.
+The push in otx2_xsk_pool_alloc_buf() has no bound check:
+
+	pool->xdp[pool->xdp_top++] = xdp;
+
+After the initial fill, xdp_top already equals xdp_cnt, so any extra push
+moves it past the end of the array.
+
+The RX path seems to allow extra pushes in at least two ways.
+
+First, when a zero-copy redirect fails in otx2_xdp_rcv_pkt_handler() (for
+example with -ENOBUFS because the AF_XDP RX ring is full), one slot is
+popped but cq->pool_ptrs is incremented twice:
+
+	case XDP_REDIRECT:
+		cq->pool_ptrs++;
+		if (xsk_buff) {
+			err = xdp_do_redirect(pfvf->netdev, xsk_buff, prog);
+			...
+			return false;
+		}
+
+otx2_rcv_pkt_handler() then falls through to the skb path:
+
+			if (otx2_skb_add_frag(pfvf, skb, *seg_addr,
+					      seg_size[seg], parse, cq->cq_idx))
+				cq->pool_ptrs++;
+
+Second, when the RQ has an xsk_pool but pfvf->xdp_prog is NULL (for
+example after the XDP program is detached while the socket stays bound),
+otx2_xdp_rcv_pkt_handler() is skipped entirely. Nothing is popped, but
+every refill still pushes.
+
+The old loop was bounded by the array size. With the new bound, wouldn't
+this loop read past the end of the devm-allocated pool->xdp[], pass those
+values to xsk_buff_free(), and then write NULL into adjacent heap memory
+through the new assignment below?
+
+Would it make sense to clamp the bound to min(pool->xdp_top,
+pool->xdp_cnt), and also fix the push accounting in the RX path?
+
+[Severity: High]
+This is a pre-existing issue, but can pfvf->qset.pool be NULL when this
+loop runs from the otx2_init_hw_resources() error path?
+
+If otx2_sq_aura_pool_init() fails at its fail label, it calls
+otx2_aura_pool_free():
+
+fail:
+	otx2_mbox_reset(&pfvf->mbox.mbox, 0);
+	otx2_aura_pool_free(pfvf);
+	return err;
+
+which ends with:
+
+	devm_kfree(pfvf->dev, pfvf->qset.pool);
+	pfvf->qset.pool = NULL;
+
+otx2_init_hw_resources() then jumps to:
+
+err_free_rq_ptrs:
+	otx2_free_aura_ptr(pf, AURA_NIX_RQ);
+
+otx2_free_aura_ptr() computes pool = &pfvf->qset.pool[pool_id] from the
+NULL base without a check.
+
+The RQ auras are still filled at that point, so otx2_free_bufs()
+dereferences pool->page_pool. Even with an empty aura, this loop reads
+pool->xdp_top through the NULL pointer.
+
+The fail label is reached during otx2_open() when otx2_aura_init(),
+otx2_pool_init() or otx2_sync_mbox_msg() fails.
+
+>  			if (!pool->xdp[idx])
+>  				continue;
+>  
+>  			xsk_buff_free(pool->xdp[idx]);
+
+[Severity: Critical]
+This is a pre-existing issue, but can pool->xdp[] still point into a freed
+xsk_buff_pool here if the socket was closed while the interface was up?
+
+On socket release the XSK core runs
+xp_release_deferred()->xp_clear_dev()->ndo_bpf(XDP_SETUP_XSK_POOL, NULL).
+That reaches otx2_xsk_pool_disable()->otx2_clean_up_rq().
+
+otx2_clean_up_rq() drains the CQEs and the aura through otx2_free_bufs(),
+which does nothing for XSK pools:
+
+	} else if (pool->xsk_pool) {
+		/* Note: No way of identifying xdp_buff */
+
+It never calls xsk_buff_free() on pool->xdp[0..xdp_top). It also leaves
+pool->xdp[], pool->xdp_top and pool->xsk_pool unchanged.
+
+The core then calls xp_destroy(), which frees the memory the xdp_buff
+pointers live in:
+
+	kvfree(pool->tx_descs);
+	kvfree(pool->heads);
+	kvfree(pool);
+
+The next otx2_stop() (an ifdown, or an XDP attach or detach through
+otx2_xdp_setup()) goes through
+otx2_free_hw_resources()->otx2_free_aura_ptr() and reaches this loop.
+Wouldn't xsk_buff_free() then do list_add() and free_list_cnt++ on the
+freed heads array and pool?
+
+NAPI could also use the stale pool->xsk_pool between the disable and the
+stop, through xsk_buff_alloc() in refill or through
+xsk_set_rx_need_wakeup().
+
+The later patches in this series (RQ buffer sizing, xdp_rxq_info
+unregister) don't appear to change this path.
+
+> +			pool->xdp[idx] = NULL;
+>  		}
+> +		pool->xdp_top = 0;
+
+[Severity: High]
+This is a pre-existing issue, but what keeps NAPI from touching xdp[] and
+xdp_top while this loop and this reset run?
+
+otx2_stop() only synchronizes NAPI before it cancels the refill work.
+napi_disable() comes after the resources are freed:
+
+		napi_synchronize(&cq_poll->napi);
+	...
+	for (wrk = 0; wrk < pf->qset.cq_cnt; wrk++)
+		cancel_delayed_work_sync(&pf->refill_wrk[wrk].pool_refill_work);
+	...
+	otx2_free_hw_resources(pf);
+	otx2_free_cints(pf, pf->hw.cint_cnt);
+	otx2_disable_napi(pf);
+
+otx2_napi_handler() arms the refill work when a refill fails, which is
+common in zero-copy mode when the fill ring is empty. If it was armed
+before OTX2_FLAG_INTF_DOWN was set, it can fire between napi_synchronize()
+and the cancel. otx2_pool_refill_task() then schedules NAPI
+unconditionally:
+
+	local_bh_disable();
+	napi_schedule(wrk->napi);
+	local_bh_enable();
+
+cancel_delayed_work_sync() waits only for the work function, not for the
+poll it scheduled.
+
+With threaded NAPI, couldn't that poll pop pool->xdp[--xdp_top] or push
+pool->xdp[xdp_top++] while this loop and the plain pool->xdp_top = 0 store
+run? A buffer could then be handed to the socket and also freed here.
+
+>  	}
+>  }
+>
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214233809.55946-1-nshettyj%40marvell.com
