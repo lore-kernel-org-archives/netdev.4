@@ -1,137 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797631392;
-	b=qJ1+8YMH8io7BW6fhrBmQctAl2SCPsYQINjbSfnDJfFoFZ3e7/X24s7YIsIrRdDkEsSU
-	 YjxjVYV+FEEkRrz6F1ObQkE1Dj4BlqjdRV7MLFKNZGf/r9m3R5hjLlb8sEFJ7afSRp7fa
-	 mZfvCBbJ0TLIGMHGlZDkxD5yZ2LIf0KxyAVJGu5ZzrMjZTKU3/TuEFVTAiTNIz/nfw7HG
-	 3YraUG0oZkYHrV6NK4hNS/bBdSscLX2xVxT6ddj31Ek43animHqIJBo3khKrzW88ZlTwJ
-	 GGLhmcWiVUaebMRfQYe944+tsadG6yGGnj37UH0X0yN6uEGkanagzPoewkDMFCON5Ew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797631392;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=yZMXZwnRWb1jYuiZY3Av071fVEy1eJNB+i+GRPQDuaU=;
-	b=dkiUw+7+dQGORvrCEbewy+pzJwrrOZZApxVwiZvfIjCD4rurNfxsFkz5SRukCg9ko+zI
-	 yuQXFSsnuerrQ1PtS91mCQJSjlWRRUXuKsN3q6Vk2IU3aWdXCmOcyECIfPRjKyzd4XOUI
-	 8m2TEpvZBvdpOnTR/t6AOUOUAo6yt3eB6bGgE/KRwF6WlBrCKIl4TIUNkk2YX7qPh+pjG
-	 WHpArQcw+0/6DIQIOi16nYldKacvIFSiQxXivCNp53KRX0iVvvNqGGCw3ke40XDhGGudY
-	 ssxPawfMhUqx6kbyQAM+51Ihsk6eH3DnFVDp1Rq74lSVNNbOzmu7qkAPTzYhFnKDAPQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IigRpEcV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797631431;
+	b=X+L3wCX3D1aDyvTwHyEKMLYHbuZmK2Izul9e8z4vTj+nAN3T0aag9NQtf5E3Q09Z81gf
+	 OvjR99kwIyJx4K5bcXfmN3ApBrqIrJfHOSNji2Au26BgBAsYiy/1JkzWXjar5A8MlAuZ+
+	 HQxAZoPh5Pbz9+pqT9qMXU1CkscGxGfMpd/Z8xWJilLjJJ0zwWpbNBsoeuFzOpGi7IUea
+	 7HQQdAoD98wg2C8t3XxDAFGNlXb4sPaDurZWqVHuOK5FYBejD+PJmw6GdzoytT13EK8PD
+	 Dvm+QvZEC/enhXdci9X4qeSSe8qEiC3xU+nLAEckim55xcCEF4dSU86mOFmQX/JL0pQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797631431;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Tq25rin/dghD1u0wS/x/cDkcUvpVEyDyPee8mRnueM8=;
+	b=EJWGV2P1nBXi60LvpX+gEpocskKReDb74e5B1dBzPyfjDW7OT/BmDb9aDuI2j1t3gH45
+	 I44ngoH7O7B2LKKwOmw8J0bZwVOpPLjiV5FhIutqUbcCR1c4EP9WpoPX9D008ND0/kFeq
+	 pvZOyLZXI65dflqvXnCCqycGsqzjopClDAXcxBvIhv+bLRV+abCKMQeXmYTsPuQ5VxWaj
+	 Q3z7+v5pr+6mDP386mPnjkS3l6j5W+qftpbUateRRNx8cgLcD9yPMvogASFgJsAfhGxsb
+	 FKV9Erv2uMrqjATgTtK5rF7wCzazEOYACD3uXpxdHHVa7CwsC85fRpj9AKHH0BzCyzQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=purestorage.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=ac0DclfO;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE49D606A32D;
-	Fri, 18 Dec 2026 22:03:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE49D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE37606A333
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 22:03:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABE37606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IigRpEcV
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=ac0DclfO
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso5932230eec.0
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 14:03:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797631391; x=1829167391;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=yZMXZwnRWb1jYuiZY3Av071fVEy1eJNB+i+GRPQDuaU=;
-  b=IigRpEcVgbsOQKj5RJOHho3C9X4/PlI71P4Fr/IrcEHoOvoEyZtlRJ5X
-   zn11DWTYc2PoqGq1C39OL6RbdCx7QJo/6iM2X0ph/x8cBd+EO/OBqz9pJ
-   qYVh1sNlJpy095A+B0TR1jWUWTHvvx/v4BO7XRklnaw9bX8RmuJILTX6p
-   5wTKmmbva6SU9XBmllKJoLpf5wN07qnafj/s+IazEUEuOytEYiGi/hl/g
-   JT8kZkiZyUaCB72lzkDUGqxe7ZRRW3/ElSVqDavcsS1BZN9FAuggV+4+L
-   jeOf5gaFP9vneqrOkwFvs6tRaKJVfmn9VSk48QtcrwH5Y5VMAWc6jHDwZ
-   A==;
-X-CSE-ConnectionGUID: o4OXqY+gTLKRvBnHs6TBgA==
-X-CSE-MsgGUID: Gr0Ymr4fSsqPlMdvABFYzQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6810556"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6810556"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:03:10 -0800
-X-CSE-ConnectionGUID: 8GVNHpsiSmGHPi7hrU7D6w==
-X-CSE-MsgGUID: ihVhZ6RhR4+Dz0EaUlag3Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="19840028"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:03:10 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 14:03:09 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 14:03:09 -0800
-Received: from DM5PR21CU001.outbound.protection.outlook.com (52.101.62.42) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 14:03:09 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qFTQvlQobGAemOHcPjp8pvirNl0PeXlUt5qxVp7Jzu2p/m8gj9W7Ems5vHm75RyVqAYs4kWNUdkDVuCd3y5oOF7P1zuUk2xkHzmEOdqlP3dSpEtFtgBW148gvPU2QY9VUtDd14rGCN+mhU/JdtoP8oPRLZrYt9AI+7jtDqUi3jBYo2Jk8oU3ABEytmTKMv0yIWdRpgYKMfv3TbTPadLOpIfvktQwl8OEHh4RKGvNPUUoZ2ggEbuUPhCq4K8MqtJLbq9LPcnnlSsO9ctUUkc5VcpzYo5Kqd/Rz5+gnujNskKT66psN1WYtWFWzhgGZKvKB9iNzdystX49yF6yNSm0gw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yZMXZwnRWb1jYuiZY3Av071fVEy1eJNB+i+GRPQDuaU=;
- b=DYgELYlcwhMZLObL5AclwvykMWeHB/lO5Avc3uPxXI6PUt79KiwJBZ94avcKP2EUhAePJu9zwoOSTPBVLMba+M/AyR2B80bP3BdLxYkxEEJkVJpKx3uZyOYNDiT1q8sjgbn8lDm8rVVTXnu55pWFuUHYyCyrvTMpSthuMJldA9rRDEMiiLXv5Y5Nz1amRkZNwWO2/egzSdosOMetQDde3FI4Vsvy/SOTL/5ozj2XQ4f34TIuhpOUXtTR0tex04djcE9BwlbCUVJUpjPM09KjsXajJHFJdymtOFYz2pOT7EsQP+JoSrVIJQm+y0C/XKwcdQ3bxqxugf5FV0vbS3R97g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from PH0PR11MB7710.namprd11.prod.outlook.com (2603:10b6:510:298::9)
- by CH9PR11MB9903.namprd11.prod.outlook.com (2603:10b6:610:341::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 22:03:01 +0000
-Received: from PH0PR11MB7710.namprd11.prod.outlook.com
- ([fe80::dc6:ac78:d884:137b]) by PH0PR11MB7710.namprd11.prod.outlook.com
- ([fe80::dc6:ac78:d884:137b%3]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 22:03:01 +0000
-Message-ID: <8d066969-599b-4ede-b195-0615b833691d@intel.com>
-Date: Fri, 18 Dec 2026 14:02:58 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-net v2] ice: handle 200G PHY types in media type and
- PHY type dump
-To: Jakub Kicinski <kuba@kernel.org>
-CC: Alex Guo <alexguo1023@gmail.com>, Przemek Kitszel
-	<przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
- S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Paolo
- Abeni" <pabeni@redhat.com>, <intel-wired-lan@lists.osuosl.org>,
-	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-References: <179670319189.1332326.8872307673988752534@gmail.com>
- <fb49e96c-1d94-4bc4-a57d-5c1a7ca35cdc@intel.com>
- <20261218114849.7e7887f8@kernel.org>
- <98d324fd-9c8e-438b-9ccb-e3c4598e4b6e@intel.com>
- <20261218131717.198a0fe3@kernel.org>
-Content-Language: en-US
-From: Tony Nguyen <anthony.l.nguyen@intel.com>
-In-Reply-To: <20261218131717.198a0fe3@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MW4PR04CA0372.namprd04.prod.outlook.com
- (2603:10b6:303:81::17) To PH0PR11MB7710.namprd11.prod.outlook.com
- (2603:10b6:510:298::9)
+        d=purestorage.com; s=google2022; t=1797631429; x=1798236229; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Tq25rin/dghD1u0wS/x/cDkcUvpVEyDyPee8mRnueM8=;
+        b=ac0DclfO+hk/BfGyqQQG1v9B/KxQ/vDDlbLYWgaveBdMQeGBcskOJPPzpW1XkNyV0D
+         XVavXLHpQ1v4CxY8gJprkc9BxiZpUPuCU8tfyFyEtk2QrzYxsUhoUm0WAv+DhYy1SWUM
+         HO/nDqkfqeQExgizcg+Qcq1GcarQHUNKFmYLqpzAVOZEUxJEAuBSlEq33jFU/Dv2Eu9D
+         iLR5WMg6U3RhpWI3ppbMva1TuqmGH8ZNspyzR0GS6M8UC6dftB7ixB5dLc42tz1NvwKg
+         wUk1MSvGYr8GogHqED4Z0MzphqxJSyaYAYzeRubzHUViN9/EmmNrthPj/whAXlwE8VZP
+         0aXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797631429; x=1798236229;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Tq25rin/dghD1u0wS/x/cDkcUvpVEyDyPee8mRnueM8=;
+        b=dv+v0zhIGljgp9rTuBrfkWCcMltQKaYzxQsTD/rCoBruA8oPbzCPRSLySLUCx0xVF0
+         oncf7yfUBaepD4OLnWafzIstKXaGsF4u4zd9KJQo68MNfgaZc13FIbFmnBX8MJ/3TQw/
+         cbZaTHfepEAeUEBoVtkMh1fxtHdFRB0MTMAIgmnMVjjN6qyDh8r3yG8HLBHGrSrK8zcd
+         XuTzs7L2q8kGhLlnPZkA5PmIoOVCkfFyuPzgSsCItjhZoDHs+sVdCZFo5JUqAp+pAt6o
+         jnIy88e/XtC44edaz5wDyJiQhubnULpca2xX0Igfe0GiwxnBSvT6wR0XeagwX8boC653
+         9hnA==
+X-Forwarded-Encrypted: i=1; AL+hErFpMUl3Tn5DnKvM/DeC6dhJlJgXsFbTDeb5PuXkD9JogiapT26p79m694AaE3qPtxC3V9W/59o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEdDaEgooF7lt5xtCHvAH5ApjNRoVjv5aIHv+Vj48ZzWcQUtlzW
+	tGOib48Y3td79bjJE0q1rFtxCRf6AN/yl3HAbW1Y3VUm9adzxkz1B73uITRkQQYY5wE=
+X-Gm-Gg: AZFdTZc6ibpidktlD1K2eX9xyNY2tD+IZ3vNf3FGyETlm1TVX56Z26hIM7BTDfieosQ
+	QRDG+NA7vS/7u2i8KeziEefO1dMFfgp+Yiviqj/OpGmbbhhgxZ26lXFolWZNiQIUzy22iTQ+Nhm
+	YymDl+RxbcwFIWjf6RkoT3R61U8fo1Zcx/OSy8W+51kvjcykYs34dDDkaMBoMmHmHwnVQ6/o8pr
+	VkRfFvk1BsndWjtusZkfTgVpbf0TY9IsBg6T5y9dt9k7LpQhDMj5HBQqwM7HiXFJhorN7X8dnSf
+	2olfVnepf/JHii4872JjdHlbNrKASxL5mrlxHjAJ5ldma1y78FWVUsin0+enIzHX/4oFydcLutj
+	eVpEuTjY3g4hAsi9mjEAVmWC8giFRroePN0GyItUDlZ3nEZtPA+et9kYQa/6xh6eiJxv3GHBC2r
+	B8o1cdRAYVKDbLqm9jvHe4DQDzPqaTAcKJnej4zG3bmKpop453j883K/rLHC5SHQLRwXTHgDw2I
+	dLUiqRFVMyOuFTWaYQ35UZs3yvQa4D1XBlbN8p4dAXfgqbuD8+p+yy8w7t6qminjKWdXxU38h80
+	Fr9+SV45x2Myof0YLSZDKWDfLIMy89UNg+iofvWdzLBg3E4Oi0pNU21h+rEM1waoiJ3QO1ym9AP
+	pTBE=
+X-Received: by 2002:a05:7300:8182:b0:38a:3dcd:159e with SMTP id 5a478bee46e88-38a7265a58cmr8914027eec.31.1797631428982;
+        Fri, 18 Dec 2026 14:03:48 -0800 (PST)
+Received: from dev-mkhalfella.dev.purestorage.com ([2620:125:9007:640:ffff::b3f5])
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38a619ea61esm32367593eec.2.2026.12.18.14.03.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 14:03:48 -0800 (PST)
+From: Mohamed Khalfella <mkhalfella@purestorage.com>
+To: Saeed Mahameed <saeedm@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Mark Bloch <mbloch@nvidia.com>
+Cc: Yael Chemla <ychemla@nvidia.com>,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Mohamed Khalfella <mkhalfella@purestorage.com>
+Subject: [PATCH net-next v2] net/mlx5e: Hash aRFS-steered packets like RSS
+Date: Fri, 18 Dec 2026 15:03:14 -0700
+Message-ID: <20261218220314.1472481-1-mkhalfella@purestorage.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -141,83 +105,490 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH0PR11MB7710:EE_|CH9PR11MB9903:EE_
-X-MS-Office365-Filtering-Correlation-Id: 650df769-4040-475d-28c4-08df5d52aec2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|376014|366016|1800799024|18002099003|22082099003|10067099003|261026121527099003|11063799006|56012099006|4143699003;
-X-Microsoft-Antispam-Message-Info: M7tzG8Jakdn5nP6xPO1/uarn+x/1lY7n/IuH93zanOstZIdPre/rF1l5/BgekVPURzztJZg7M1GDe5TRRx73DZco4+30VZ7hsrKNO5QfytKJ0kUnksQ7cLzPbvQEZ0tcCn5v51MVBZkOna3p9qUHVPO598cFfIG2LsrOHwNi6PnaRi8JBJRNka49E4RsGPUBat2qjJ5G4lM3i/HvsOsu2xTS7PJ/epmy3jz0Gl0zITNCBhiggTHo2FAGidLKC3n4igJcR2YU/pqUfxyxzqURPDteMGqS72sBK+oUX4WfbFISdrsKa4ncJTGX++iGSO/rLZvSTCpS4qAzJQfUiPk7wVBW6DGrR4G6EPnPTHtLVCj7MgDXzUSIM5g0TVH6KAwNhTvd4jIleuoQwCPJx2guKMJcF7Y5ep7iJ6rdKjw0ZDJmfFmampbfif3cjWCalBoNWnqYcBryn+mpRyyoDcO85ST0RHfvp9mw5TZpoOJaDdJJeStn9TZ9TcJ8CBU2CnrwVZF3mcih96NLEgj3fKm09ek64dgPIQP02V73y+wb/pXlXNDQypNEla0jQssvF7HQ1giumqvA3prZ9CdKxIgxqE2mpK2Mh6+G+AyX3YS5jVs2eZuYC39O/Lym7h9woV/R2Y9AltQK9Ujz8pOaY8ubif4Dog8r/U4Zwrc9zRxdOQU=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0PR11MB7710.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(18002099003)(22082099003)(10067099003)(261026121527099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?VllybDliWVhQMjhlc0d6OE9DM1E5a0RrRHpjSkdEd1B4eDhwaGdMUytWNnF2?=
- =?utf-8?B?dkhGcGpYMm4zZHppank1cXJCRC9WL01oRHN0eGd5b0hHOW9GTjJOVlI2bVFq?=
- =?utf-8?B?TXF0aEtQMlZ4emxaMXo0MHdrVTBycC9RNURMa2d2QjlLSVkzcnM4aVc3blpP?=
- =?utf-8?B?eGp0RitBSTdKYWgzSVgwcmVrWGRhSjl2RWFFMlk3YTEvRnhzNlgyTGVWQTNO?=
- =?utf-8?B?MXB4aTk4aHFMS2E0NExNY0xXK0IreUpQWlQ4cTRNWjNCeFdSQlFRekJ2OU5Q?=
- =?utf-8?B?VHRGcGQ5NlVINjU5YXo0Y2c3aDJxQ3dyTlMxbWdwWGMrQ0wrN0xoSmhvVjBa?=
- =?utf-8?B?ejVoRXhubDNPdkI2ZmFaZi9aTnNsVVE5WDltcjVTVjUvWGQycHdVaWFKYmdO?=
- =?utf-8?B?QjFmMmtTUW44QjhvSWpMSndWbzl6a0FXVE1HMXJEZUUyVFEyS20zcjVPZEky?=
- =?utf-8?B?NmhMaXl3c3VUNEhMRkpvbFRYZVdndERsbHgzaWZneWM1NEVwYXJFUkt6VG81?=
- =?utf-8?B?d0ltaGc2R3N0VEFZSmUrdVZocFlURkpQU2Y0NnRoSitxWkttTktBcStMWEsv?=
- =?utf-8?B?TUJSNm1NRUgyTlR3VldUKzNYcGFYN3Z2YWNBUmlrdmtJNjJGOXM3N1hjYnNK?=
- =?utf-8?B?NnJnYWtwR0ZQYlA2dExHK0lvVW4rV1l0WGNxQ1Z2SnRRdG5xV2lmbmpQVXQv?=
- =?utf-8?B?UTNnS3NneTRMMjNiRjJvbE9GSlUzbDd4a0g5NitoVVkxTmhGSjZPaWFOaXBl?=
- =?utf-8?B?SVVCMG91UHp1VEpXalE3T2VjUGx2ZHZ5Qm5Id3ZsYVdQcm9SZURFTlppV3Z2?=
- =?utf-8?B?Qnd3QzNuYVlTZDZUelVSRUhYQ2thWGlybG5md0ZoN3RjM0RHOE43N2xycXRB?=
- =?utf-8?B?YnhHYmc3MFE0LzdSb0tNeWdXOTNQdkd6UmVRMWlvck1WeXBlYjhUc3d6ZmNq?=
- =?utf-8?B?OHNoWm9zaFJidWVGQkFWYUNhUm91cHUyajNXZG5DNFZtSWwrOXBHeHBrcFNn?=
- =?utf-8?B?ZTdGM2dvWDQxeHFsMkRQZW1oVDJlWlhQK3l2enJQajBCL1Frc2ZaODZ4endz?=
- =?utf-8?B?YUs2RUdSMmhXZUlLWFJRWmFaVUY2YXd6aVZLWUxoWlhENzJ6R3QvanNGSnRD?=
- =?utf-8?B?SGsrNGNvWGROZ2N6Zng4ZWdHdjBPSWZJV1FhQzNJemFvcVpOVEFpdXd0QUJh?=
- =?utf-8?B?SXhqUitUTnpiWFlmZjIzcTNmY2g3VTA0OHZCa3h3R1FYQjRBbTlZYlUyR3FZ?=
- =?utf-8?B?eU5NMTBDZEV1OEVaaUVTNTV3bDBRbkFLN01OZDN3bFZFK2M4ZHB5cjJaTGFq?=
- =?utf-8?B?TmhKemlkZWF6NlBNcDJKamRCV1JONXNaRlV5dm1aazJTQzE1WCs3T2xEUTNy?=
- =?utf-8?B?aWtmMlI0LzZCTkxFZXRzVUpFVkpqbWRoZnkxODJwaW1JWUhnZ29vbkRRRERX?=
- =?utf-8?B?Ly95MlBnTFBwVzFRbTZKdk1IMVp1TmxjL2JxLzN1QjZpMldET1crZ1FwMWVC?=
- =?utf-8?B?NS9IRVBRSWRtQlhTMmV2S0Zmb0pHMHMyTm92YVZKMTVWOVNxSXNiNEx2RXRP?=
- =?utf-8?B?Q0t2b05TSDRUMWR4d1J1KzcrT3k1Tk50RS9CRmYwbE1UK1lXblRXZ2FGdTY3?=
- =?utf-8?B?MDJEOFo3QmxUYVFidTJscG95S3EydUFqREZaVmdJVmdacDMzaFlhSmtlQ0h1?=
- =?utf-8?B?MUNEaVVzSzl4ckxXVHRUcFllT1Y5K2VrTGxSdmVkMm43QlRxang1VVdzWXNV?=
- =?utf-8?B?YWc1WTRrZ0R2RWlXTTBSWGYwT1JWb0lzSi9zNFlVZGdKa3gyd04vcG5xRG1P?=
- =?utf-8?B?SGlES0pwcmVTZFRmYmlOYitrVTVyTlFWNm1mb2V1dWhER0hRazhrUHlkQ2FU?=
- =?utf-8?B?RXV0b0tSV1drekVJSmVKb2NJanBxUWRuMzBjcmN4UDh5NEtES3lvUHdmZDIz?=
- =?utf-8?B?bktGYk5PMzlFcWcyeGFYSHlsb2l4R3djT0FQcjlzdzdkQis0dzliN3BSbHJm?=
- =?utf-8?B?RWgrTnVjOGRnYlpXbVJVRjlvSXJTeGF4dWVIOFJYVUJFcCs1YlJVM2I4SCsz?=
- =?utf-8?B?ZTlCaTN2ODZKQ1JPa3ZZRi83eW9RbzczZ2pIM3NGQTFCMXB3U0ZuUHZGR2dz?=
- =?utf-8?B?TFZNL2RwV2xTcDFlVE1nY1BrTWlaOUxsK0pCc3I4ZXlHNUJFN3JGR2phOVVo?=
- =?utf-8?B?eUpKQWxwTHZUZHNZdm40S2l3VHJLUzArUURSakM2T2hGdXBHZ0FXQXZDMnIy?=
- =?utf-8?B?Uk9ObzlyNTBBcXZ4T1A2NzBYQnU4ZDB1WmkxY2U2aTNFUXJJWS9RTFI2b3BQ?=
- =?utf-8?B?WXorM1UvZHo0VDFaSjRzQkJXaGs1b3pZK1Y1VFQ4Q2xHdTZob2NLZz09?=
-X-Exchange-RoutingPolicyChecked: hxQJTIc4pxwBsJvjnj4yFHOFz9tJvACtw6AyJmVqZ+JimH/Vm13cGNhYx7yCAYTMLinUTBjT01bAOTyefcvnRsC/J/IADaiOBTjLnNqMRxGdBvYFOh4xuLFeRouZoRkE3SC8fD+ASpOpBVIeJmDv6GhhriYisgwWF+t6yEJhMha3CaqEmG2g86fGyudRv6Afc05zO0prIu+HKzoGRXuRD0yH9T9g54JFIcO4H5HDBMi6W21pHH7MVy622WEaWc0VGSDdRy5DpllC4P2+fwqpQuV5fsngqKDMRGhYD5ApMrcsMcOnxcPNFRnXiw3bFElCPlePFIibbd7hyRYsm1dqhA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 650df769-4040-475d-28c4-08df5d52aec2
-X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB7710.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 22:03:01.2988
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: /wZbVgGj0OTBLaANldbgDka6Hw3X1xityO57XojxBBzv9X+cTmwURjn1KNMCoDMY5Uvy3QZ46+Paj2vZYzB8FuLprVCIBXpArBDmrFGmJI0=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH9PR11MB9903
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 
+aRFS rules forward matching packets to the channel's direct TIR. Direct
+TIRs are created with rx_hash_fn = INVERTED_XOR8 and no hash fields, so
+the CQE of a steered packet carries no RSS hash. mlx5e then leaves
+skb->hash unset and the stack computes a software flow hash, which
+differs from the Toeplitz hash the same flow had on its RSS queue.
 
+RFS indexes its per-queue flow table by skb->hash. The aRFS rule is
+created for the slot of the RSS hash (set_rps_cpu() runs for a packet
+that arrived on the RSS queue), but once the rule is active the flow's
+packets look up the slot of the software hash. The slot the rule was
+created for is never refreshed by the flow it steers, so
+rps_may_expire_flow() reports the flow idle after 10 * table size
+packets on its CPU, mlx5 removes the rule, the flow falls back to RSS
+and is steered again.
 
-On 12/18/2026 1:17 PM, Jakub Kicinski wrote:
-> On Fri, 18 Dec 2026 13:08:55 -0800 Tony Nguyen wrote:
->>> To be clear - I don't think we will directly take patches tagged
->>> with iwl-* Please take this one to your queue
->>
->> Would you be okay with us asking the submitters to resend acked patches
->> targeting net?
-> 
-> Yes, that should be fine.
+On a 6.18-based kernel with 64 busy nvme-tcp connections this was about
+28 rule add/expire cycles per second, every connection re-steered every
+few seconds; the skb->hash of each connection differed between its RSS
+queue (NIC hash) and its aRFS queue (sw_hash = 1). The churn grows with
+the number of steered flows, since every busy flow keeps losing and
+re-adding its rule. With thousands of nvme-tcp connections the driver
+spends its time adding and removing flow rules, and flows spend part of
+their time on the wrong CPU, so aRFS does not scale to that many
+connections. Disabling rxhash hides the problem, since both paths then
+use a software hash.
 
-Ok, thanks.
+Add, per channel and per aRFS traffic type (IPv4/IPv6 x TCP/UDP), a TIR
+that points to the channel's direct RQT, like the direct TIR, but uses
+the hash function, Toeplitz key, symmetric setting and hash fields of
+the default RSS context. Point aRFS rules at these TIRs. Steered packets
+then carry the same hash as on the RSS path, so RFS keeps refreshing the
+slot the rule was created for.
 
-Alex, could you resend the iwl-net fixes that have received acks, 
-targeting net instead?
+The new TIRs share the direct RQT, so they follow the channel's RQ,
+XSK and the drop RQ like the direct TIR does, and use the same packet
+merge and self loopback settings. They are updated along with the
+default RSS context when its key, function, symmetric setting or hash
+fields are set, and on LRO changes. They are only created for the NIC
+profile when the device supports aRFS, at a cost of four TIRs per
+possible channel. If they cannot be created, aRFS rules use the direct
+TIRs as before. Direct TIRs are unchanged for their other users.
 
-Thanks,
-Tony
+Tested on a ConnectX-6 Lx (MCX631102AS-ADAT, firmware 26.42.1000).
+
+Signed-off-by: Mohamed Khalfella <mkhalfella@purestorage.com>
+---
+v2:
+- Only create the aRFS TIRs when the device supports aRFS
+  (mlx5e_fs_has_arfs()), and fall back to the direct TIRs instead of
+  failing mlx5e_rx_res_create() when they cannot be created.
+- Drop the mlx5e_get_pf_num_tirs() change: no aRFS TIRs exist in
+  switchdev mode, the only mode where that budget is used.
+- Return errors from the aRFS TIR hash update to the ethtool callers,
+  and warn when the TIR builder cannot be allocated.
+- Add the tested hardware to the commit message.
+- Target net-next.
+
+v1: https://lore.kernel.org/all/20261215195256.4123856-1-mkhalfella@purestorage.com/
+---
+ .../ethernet/mellanox/mlx5/core/en/rx_res.c   | 206 +++++++++++++++++-
+ .../ethernet/mellanox/mlx5/core/en/rx_res.h   |   7 +
+ .../net/ethernet/mellanox/mlx5/core/en_arfs.c |  28 ++-
+ .../net/ethernet/mellanox/mlx5/core/en_main.c |   2 +
+ 4 files changed, 232 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
+index 852039470544..9c9c53f05ffa 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
+@@ -23,6 +23,7 @@ struct mlx5e_rx_res {
+ 	struct {
+ 		struct mlx5e_rqt direct_rqt;
+ 		struct mlx5e_tir direct_tir;
++		struct mlx5e_tir arfs_tir[MLX5E_RX_RES_NUM_ARFS_TT];
+ 	} *channels;
+ 
+ 	struct {
+@@ -31,6 +32,74 @@ struct mlx5e_rx_res {
+ 	} ptp;
+ };
+ 
++/* arfs_tir[] is indexed by traffic type: the aRFS traffic types must be the
++ * first entries of enum mlx5_traffic_types.
++ */
++static_assert(MLX5_TT_IPV4_TCP == 0 && MLX5_TT_IPV6_TCP == 1 &&
++	      MLX5_TT_IPV4_UDP == 2 && MLX5_TT_IPV6_UDP == 3);
++
++static bool mlx5e_rx_res_is_arfs_tt(enum mlx5_traffic_types tt)
++{
++	return (unsigned int)tt < MLX5E_RX_RES_NUM_ARFS_TT;
++}
++
++static bool mlx5e_rx_res_has_arfs_tirs(struct mlx5e_rx_res *res)
++{
++	return res->features & MLX5E_RX_RES_FEATURE_ARFS;
++}
++
++static void mlx5e_rx_res_arfs_build_rss(struct mlx5e_rx_res *res,
++					struct mlx5e_tir_builder *builder,
++					enum mlx5_traffic_types tt)
++{
++	struct mlx5e_rss_params_traffic_type rss_tt;
++	struct mlx5e_rss_params_hash rss_hash;
++
++	rss_hash = mlx5e_rss_get_hash(res->rss[0]);
++	rss_tt = mlx5e_rss_get_default_tt_config(tt);
++	rss_tt.rx_hash_fields = mlx5e_rss_get_hash_fields(res->rss[0], tt);
++	mlx5e_tir_builder_build_rss(builder, &rss_hash, &rss_tt, false);
++}
++
++/* Re-apply rss[0]'s hash function, key and fields for traffic type @tt to
++ * that type's aRFS TIR on all channels. No-op if @tt has no aRFS TIRs.
++ */
++static int mlx5e_rx_res_arfs_tirs_update_hash(struct mlx5e_rx_res *res,
++					      enum mlx5_traffic_types tt)
++{
++	struct mlx5e_tir_builder *builder;
++	int err, final_err = 0;
++	unsigned int ix;
++
++	if (!mlx5e_rx_res_has_arfs_tirs(res) || !mlx5e_rx_res_is_arfs_tt(tt))
++		return 0;
++
++	builder = mlx5e_tir_builder_alloc(true);
++	if (!builder) {
++		mlx5_core_warn(res->mdev,
++			       "Failed to update hash of aRFS TIRs, tt %d: err = %d\n",
++			       tt, -ENOMEM);
++		return -ENOMEM;
++	}
++
++	mlx5e_rx_res_arfs_build_rss(res, builder, tt);
++
++	for (ix = 0; ix < res->max_nch; ix++) {
++		struct mlx5e_tir *tir = &res->channels[ix].arfs_tir[tt];
++
++		err = mlx5e_tir_modify(tir, builder);
++		if (err) {
++			mlx5_core_warn(res->mdev,
++				       "Failed to update hash of aRFS TIR %#x for channel %u, tt %d: err = %d\n",
++				       mlx5e_tir_get_tirn(tir), ix, tt, err);
++			final_err = final_err ? : err;
++		}
++	}
++
++	mlx5e_tir_builder_free(builder);
++	return final_err;
++}
++
+ /* API for rx_res_rss_* */
+ 
+ static u32 *get_vhca_ids(struct mlx5e_rx_res *res, int offset)
+@@ -252,7 +321,9 @@ int mlx5e_rx_res_rss_set_rxfh(struct mlx5e_rx_res *res, u32 rss_idx,
+ 			      const bool *symmetric)
+ {
+ 	u32 *vhca_ids = get_vhca_ids(res, 0);
++	enum mlx5_traffic_types tt;
+ 	struct mlx5e_rss *rss;
++	int err, final_err = 0;
+ 
+ 	if (rss_idx >= MLX5E_MAX_NUM_RSS)
+ 		return -EINVAL;
+@@ -261,8 +332,17 @@ int mlx5e_rx_res_rss_set_rxfh(struct mlx5e_rx_res *res, u32 rss_idx,
+ 	if (!rss)
+ 		return -ENOENT;
+ 
+-	return mlx5e_rss_set_rxfh(rss, indir, key, hfunc, symmetric,
+-				  res->rss_rqns, vhca_ids, res->rss_nch);
++	err = mlx5e_rss_set_rxfh(rss, indir, key, hfunc, symmetric,
++				 res->rss_rqns, vhca_ids, res->rss_nch);
++	if (err || rss_idx != 0 || !(key || hfunc || symmetric))
++		return err;
++
++	/* aRFS TIRs hash like rss[0]; keep them in sync. */
++	for (tt = 0; tt < MLX5E_RX_RES_NUM_ARFS_TT; tt++) {
++		err = mlx5e_rx_res_arfs_tirs_update_hash(res, tt);
++		final_err = final_err ? : err;
++	}
++	return final_err;
+ }
+ 
+ int mlx5e_rx_res_rss_get_hash_fields(struct mlx5e_rx_res *res, u32 rss_idx,
+@@ -284,6 +364,7 @@ int mlx5e_rx_res_rss_set_hash_fields(struct mlx5e_rx_res *res, u32 rss_idx,
+ 				     enum mlx5_traffic_types tt, u8 rx_hash_fields)
+ {
+ 	struct mlx5e_rss *rss;
++	int err;
+ 
+ 	if (rss_idx >= MLX5E_MAX_NUM_RSS)
+ 		return -EINVAL;
+@@ -292,7 +373,12 @@ int mlx5e_rx_res_rss_set_hash_fields(struct mlx5e_rx_res *res, u32 rss_idx,
+ 	if (!rss)
+ 		return -ENOENT;
+ 
+-	return mlx5e_rss_set_hash_fields(rss, tt, rx_hash_fields);
++	err = mlx5e_rss_set_hash_fields(rss, tt, rx_hash_fields);
++	if (err || rss_idx != 0)
++		return err;
++
++	/* aRFS TIRs hash like rss[0]; keep them in sync. */
++	return mlx5e_rx_res_arfs_tirs_update_hash(res, tt);
+ }
+ 
+ int mlx5e_rx_res_rss_cnt(struct mlx5e_rx_res *res)
+@@ -480,6 +566,75 @@ static void mlx5e_rx_res_channels_destroy(struct mlx5e_rx_res *res)
+ 	kvfree(res->channels);
+ }
+ 
++static void mlx5e_rx_res_arfs_tirs_destroy(struct mlx5e_rx_res *res,
++					   unsigned int nch)
++{
++	unsigned int ix;
++	int tt;
++
++	if (!mlx5e_rx_res_has_arfs_tirs(res))
++		return;
++
++	for (ix = 0; ix < nch; ix++)
++		for (tt = 0; tt < MLX5E_RX_RES_NUM_ARFS_TT; tt++)
++			mlx5e_tir_destroy(&res->channels[ix].arfs_tir[tt]);
++}
++
++/* Per channel and per aRFS traffic type, create a TIR that points to the
++ * channel's direct RQT and hashes with rss[0]'s parameters. Packets steered
++ * by aRFS then carry the same skb->hash as on the RSS path.
++ */
++static int mlx5e_rx_res_arfs_tirs_init(struct mlx5e_rx_res *res)
++{
++	bool inner_ft_support = res->features & MLX5E_RX_RES_FEATURE_INNER_FT;
++	bool self_lb_blk = res->features & MLX5E_RX_RES_FEATURE_SELF_LB_BLOCK;
++	const struct mlx5e_packet_merge_param *merge = &res->pkt_merge_param;
++	u32 tdn = res->mdev->mlx5e_res.hw_objs.td.tdn;
++	struct mlx5e_tir_builder *builder;
++	unsigned int ix;
++	int err = 0;
++	int tt;
++
++	if (!mlx5e_rx_res_has_arfs_tirs(res))
++		return 0;
++
++	builder = mlx5e_tir_builder_alloc(false);
++	if (!builder)
++		return -ENOMEM;
++
++	for (ix = 0; ix < res->max_nch; ix++) {
++		u32 rqtn = mlx5e_rqt_get_rqtn(&res->channels[ix].direct_rqt);
++		struct mlx5e_tir *tirs = res->channels[ix].arfs_tir;
++
++		for (tt = 0; tt < MLX5E_RX_RES_NUM_ARFS_TT; tt++) {
++			mlx5e_tir_builder_build_rqt(builder, tdn, rqtn,
++						    inner_ft_support);
++			mlx5e_tir_builder_build_packet_merge(builder, merge);
++			mlx5e_tir_builder_build_self_lb_block(builder,
++							      self_lb_blk,
++							      self_lb_blk);
++			mlx5e_rx_res_arfs_build_rss(res, builder, tt);
++
++			err = mlx5e_tir_init(&tirs[tt], builder, res->mdev,
++					     true);
++			mlx5e_tir_builder_clear(builder);
++			if (err) {
++				mlx5_core_warn(res->mdev,
++					       "Failed to create an aRFS TIR: err = %d, ix = %u, tt = %d\n",
++					       err, ix, tt);
++				while (--tt >= 0)
++					mlx5e_tir_destroy(&tirs[tt]);
++				mlx5e_rx_res_arfs_tirs_destroy(res, ix);
++				goto out;
++			}
++		}
++	}
++
++out:
++	mlx5e_tir_builder_free(builder);
++	return err;
++}
++
+ static void mlx5e_rx_res_ptp_destroy(struct mlx5e_rx_res *res)
+ {
+ 	mlx5e_tir_destroy(&res->ptp.tir);
+@@ -516,13 +671,25 @@ mlx5e_rx_res_create(struct mlx5_core_dev *mdev, enum mlx5e_rx_res_features featu
+ 	if (err)
+ 		goto err_rss_destroy;
+ 
++	/* aRFS TIRs are optional: without them aRFS rules use the direct
++	 * TIRs, as before.
++	 */
++	err = mlx5e_rx_res_arfs_tirs_init(res);
++	if (err) {
++		mlx5_core_warn(mdev,
++			       "Failed to create aRFS TIRs, err = %d; aRFS will use direct TIRs\n",
++			       err);
++		res->features &= ~MLX5E_RX_RES_FEATURE_ARFS;
++	}
++
+ 	err = mlx5e_rx_res_ptp_init(res);
+ 	if (err)
+-		goto err_channels_destroy;
++		goto err_arfs_tirs_destroy;
+ 
+ 	return res;
+ 
+-err_channels_destroy:
++err_arfs_tirs_destroy:
++	mlx5e_rx_res_arfs_tirs_destroy(res, res->max_nch);
+ 	mlx5e_rx_res_channels_destroy(res);
+ err_rss_destroy:
+ 	__mlx5e_rx_res_rss_destroy(res, 0);
+@@ -534,6 +701,7 @@ mlx5e_rx_res_create(struct mlx5_core_dev *mdev, enum mlx5e_rx_res_features featu
+ void mlx5e_rx_res_destroy(struct mlx5e_rx_res *res)
+ {
+ 	mlx5e_rx_res_ptp_destroy(res);
++	mlx5e_rx_res_arfs_tirs_destroy(res, res->max_nch);
+ 	mlx5e_rx_res_channels_destroy(res);
+ 	mlx5e_rx_res_rss_destroy_all(res);
+ 	mlx5e_rx_res_free(res);
+@@ -549,6 +717,15 @@ u32 mlx5e_rx_res_get_tirn_direct(struct mlx5e_rx_res *res, unsigned int ix)
+ 	return mlx5e_tir_get_tirn(&res->channels[ix].direct_tir);
+ }
+ 
++u32 mlx5e_rx_res_get_tirn_arfs(struct mlx5e_rx_res *res, unsigned int ix,
++			       enum mlx5_traffic_types tt)
++{
++	if (!mlx5e_rx_res_has_arfs_tirs(res) || !mlx5e_rx_res_is_arfs_tt(tt))
++		return mlx5e_rx_res_get_tirn_direct(res, ix);
++
++	return mlx5e_tir_get_tirn(&res->channels[ix].arfs_tir[tt]);
++}
++
+ u32 mlx5e_rx_res_get_tirn_rss(struct mlx5e_rx_res *res, enum mlx5_traffic_types tt)
+ {
+ 	struct mlx5e_rss *rss = res->rss[0];
+@@ -675,7 +852,7 @@ int mlx5e_rx_res_packet_merge_set_param(struct mlx5e_rx_res *res,
+ 					struct mlx5e_packet_merge_param *pkt_merge_param)
+ {
+ 	struct mlx5e_tir_builder *builder;
+-	int err, final_err;
++	int tt, err, final_err;
+ 	unsigned int ix;
+ 
+ 	builder = mlx5e_tir_builder_alloc(true);
+@@ -708,6 +885,23 @@ int mlx5e_rx_res_packet_merge_set_param(struct mlx5e_rx_res *res,
+ 			if (!final_err)
+ 				final_err = err;
+ 		}
++
++		if (!mlx5e_rx_res_has_arfs_tirs(res))
++			continue;
++
++		for (tt = 0; tt < MLX5E_RX_RES_NUM_ARFS_TT; tt++) {
++			struct mlx5e_tir *tir = &res->channels[ix].arfs_tir[tt];
++
++			err = mlx5e_tir_modify(tir, builder);
++			if (err) {
++				mlx5_core_warn(res->mdev,
++					       "Failed to update packet merge state of aRFS TIR %#x for channel %u: err = %d\n",
++					       mlx5e_tir_get_tirn(tir),
++					       ix, err);
++				if (!final_err)
++					final_err = err;
++			}
++		}
+ 	}
+ 
+ 	up_write(&res->pkt_merge_param_sem);
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.h b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.h
+index 8fff18d64978..4a13daf215c8 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.h
+@@ -11,6 +11,10 @@
+ #include "rss.h"
+ 
+ #define MLX5E_MAX_NUM_RSS 16
++/* aRFS traffic types: IPv4/IPv6 x TCP/UDP, the first entries of
++ * enum mlx5_traffic_types
++ */
++#define MLX5E_RX_RES_NUM_ARFS_TT (MLX5_TT_IPV6_UDP + 1)
+ 
+ struct mlx5e_rx_res;
+ 
+@@ -22,6 +26,7 @@ enum mlx5e_rx_res_features {
+ 	MLX5E_RX_RES_FEATURE_PTP = BIT(1),
+ 	MLX5E_RX_RES_FEATURE_MULTI_VHCA = BIT(2),
+ 	MLX5E_RX_RES_FEATURE_SELF_LB_BLOCK = BIT(3),
++	MLX5E_RX_RES_FEATURE_ARFS = BIT(4),
+ };
+ 
+ /* Setup */
+@@ -34,6 +39,8 @@ void mlx5e_rx_res_destroy(struct mlx5e_rx_res *res);
+ 
+ /* TIRN getters for flow steering */
+ u32 mlx5e_rx_res_get_tirn_direct(struct mlx5e_rx_res *res, unsigned int ix);
++u32 mlx5e_rx_res_get_tirn_arfs(struct mlx5e_rx_res *res, unsigned int ix,
++			       enum mlx5_traffic_types tt);
+ u32 mlx5e_rx_res_get_tirn_rss(struct mlx5e_rx_res *res, enum mlx5_traffic_types tt);
+ u32 mlx5e_rx_res_get_tirn_rss_inner(struct mlx5e_rx_res *res, enum mlx5_traffic_types tt);
+ u32 mlx5e_rx_res_get_tirn_ptp(struct mlx5e_rx_res *res);
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c
+index 6baffc76de3a..f66419411a57 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c
+@@ -504,6 +504,17 @@ static struct arfs_table *arfs_get_table(struct mlx5e_arfs_tables *arfs,
+ 	return NULL;
+ }
+ 
++static enum mlx5_traffic_types arfs_rule_get_tt(struct mlx5e_arfs_tables *arfs,
++						const struct arfs_tuple *tuple)
++{
++	struct arfs_table *arfs_table;
++
++	arfs_table = arfs_get_table(arfs, tuple->ip_proto, tuple->etype);
++	if (!arfs_table)
++		return MLX5_NUM_TT;
++	return arfs_get_tt(arfs_table - arfs->arfs_tables);
++}
++
+ static struct mlx5_flow_handle *arfs_add_rule(struct mlx5e_priv *priv,
+ 					      struct arfs_rule *arfs_rule)
+ {
+@@ -515,6 +526,7 @@ static struct mlx5_flow_handle *arfs_add_rule(struct mlx5e_priv *priv,
+ 	struct arfs_table *arfs_table;
+ 	struct mlx5_flow_spec *spec;
+ 	struct mlx5_flow_table *ft;
++	enum mlx5_traffic_types tt;
+ 	int err = 0;
+ 
+ 	spec = kvzalloc_obj(*spec);
+@@ -588,7 +600,9 @@ static struct mlx5_flow_handle *arfs_add_rule(struct mlx5e_priv *priv,
+ 		       16);
+ 	}
+ 	dest.type = MLX5_FLOW_DESTINATION_TYPE_TIR;
+-	dest.tir_num = mlx5e_rx_res_get_tirn_direct(priv->rx_res, arfs_rule->rxq);
++	tt = arfs_get_tt(arfs_table - arfs->arfs_tables);
++	dest.tir_num = mlx5e_rx_res_get_tirn_arfs(priv->rx_res,
++						  arfs_rule->rxq, tt);
+ 	rule = mlx5_add_flow_rules(ft, spec, &flow_act, &dest, 1);
+ 	if (IS_ERR(rule)) {
+ 		err = PTR_ERR(rule);
+@@ -605,13 +619,18 @@ static struct mlx5_flow_handle *arfs_add_rule(struct mlx5e_priv *priv,
+ }
+ 
+ static void arfs_modify_rule_rq(struct mlx5e_priv *priv,
+-				struct mlx5_flow_handle *rule, u16 rxq)
++				struct arfs_rule *arfs_rule)
+ {
++	struct mlx5e_arfs_tables *arfs = mlx5e_fs_get_arfs(priv->fs);
++	struct mlx5_flow_handle *rule = arfs_rule->rule;
+ 	struct mlx5_flow_destination dst = {};
++	enum mlx5_traffic_types tt;
++	u16 rxq = arfs_rule->rxq;
+ 	int err = 0;
+ 
+ 	dst.type = MLX5_FLOW_DESTINATION_TYPE_TIR;
+-	dst.tir_num = mlx5e_rx_res_get_tirn_direct(priv->rx_res, rxq);
++	tt = arfs_rule_get_tt(arfs, &arfs_rule->tuple);
++	dst.tir_num = mlx5e_rx_res_get_tirn_arfs(priv->rx_res, rxq, tt);
+ 	err =  mlx5_modify_rule_destination(rule, &dst, NULL);
+ 	if (err) {
+ 		priv->channel_stats[rxq]->rq.arfs_err++;
+@@ -640,8 +659,7 @@ static void arfs_handle_work(struct work_struct *work)
+ 		arfs_rule->rule = rule;
+ 		priv->channel_stats[arfs_rule->rxq]->rq.arfs_add++;
+ 	} else {
+-		arfs_modify_rule_rq(priv, arfs_rule->rule,
+-				    arfs_rule->rxq);
++		arfs_modify_rule_rq(priv, arfs_rule);
+ 	}
+ out:
+ 	arfs_may_expire_flow(priv);
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+index fdfa7c5f7f51..27f390cd940a 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+@@ -6318,6 +6318,8 @@ static int mlx5e_init_nic_rx(struct mlx5e_priv *priv)
+ 		features |= MLX5E_RX_RES_FEATURE_INNER_FT;
+ 	if (mlx5_get_sd(priv->mdev))
+ 		features |= MLX5E_RX_RES_FEATURE_MULTI_VHCA;
++	if (mlx5e_fs_has_arfs(priv->netdev))
++		features |= MLX5E_RX_RES_FEATURE_ARFS;
+ 
+ 	priv->rx_res = mlx5e_rx_res_create(priv->mdev, features, priv->max_nch, priv->drop_rq.rqn,
+ 					   &priv->channels.params.packet_merge,
+-- 
+2.56.1
+
