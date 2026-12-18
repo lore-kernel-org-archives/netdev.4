@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797561521;
-	b=VB2LWkD1Ew0T+qdUe7Ah6Cryk1io3EiEWOjf/jxe2U2NJ/pz1+DxBy/9FWBVUQ9iPFyS
-	 TyfhGeEfGXhguJrUsTGsVnRr2ISZOjOq0uivD5wHT7Q4oXKS7ozmZM44huRZVXWU/WOHp
-	 u10QLgD50kfXL/objSS3NYz46SOjUUZ617m5eaLHp2iraqNNF9u1OXa9vHtEhiRJjtRQt
-	 U9ydXt6o959gt+Oa7X+6dwjb+vsLFMyKEpnvQtKpE/dxqN0Sqpzx4gT60Pcx6wUAYL/FW
-	 U8IQlcDejW01H0A+6W21Ux9SyqCR5dwdTHF3Y66RX18uesCLoRwPwx7Hmheyr3dgsPw==
+	t=1797561518;
+	b=T+b7hUi79jWBIGNQ5HBOhXN06YvoIeyzZ7YJX8D8GjmmHzNsDYru4jC0B+ugm6kcqHWO
+	 pKQ94OaJ9yEJffDiHhR+h8QbV7ENczSAZRqqTcSt+AuLitsJOwbyAEHADXy8OVjYWQAh1
+	 +nc3SX0jmHMO62bmfPPlnJAcEzliaAva6V+ZvhfjZa5lAvhDf0Cex81GgGTmYZYC+woyi
+	 HBFCCobbKuazg008YQJ7cMZ05437HPUQB8xisbzOfm8+V6Vcd2Lyw5TNNFwo4GqcvhC7Z
+	 NAuVnfhYzEaHoW8OvTFGnx3xR6FhZcoOU/K5GExE8jK8nQXRj6VGgvQ01/Ef1fQCDdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797561521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797561518;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Y1Ofui+3TAYDyCz6jew6Nu3C+uThoK0nkLgg7uCtP20=;
-	b=e65ArXCMeQdCPgJVXdMNgM4uwcN2aMlpSogiiWi8WCVkgHmaNgzYUYrZjg+JuoP3tgcT
-	 Sj78rH3lY16Cmto198orDjmz1hKLuzLwDtldglgjnFQqpDg4VWRC0rWlqOQsF1WnTN6a9
-	 mzws2hGrdOxMo3remaGO8QtUJ1jLsYSyKSS+ZF2CUMVfBZ8fZigd3Y+en4CXz7IU57MKm
-	 NAQ4ZdnEoxKTQtyawICoJNblWFxWsg9dG7IsNqgfnNThTCpFK8jB2EVwKPc1eeIDUxg8P
-	 qRA6ACPhAENj9fwXJobG+Lq+/oNf8FfH30RyIqPC5sREUqkIME/VsVX4M9j5OlbT3Og==
+	bh=xLmDKGtcZezan/ef6dKFxDEhfkg+n9/SsUHOTu1qE+8=;
+	b=szDflT7hveuVkH81aiO1FjqtouZCexgPgnsjFomuyCW3/1PotIjc/ONqZ/1LAG310/vH
+	 meyc4h20nx/7msxwahoR1hSq6sGd6DDWZt4S2a6No+Qyj+mzxTXV1kfjFkoA4mWNA8h6f
+	 c4tWhVbGMEDLhH/zax1JQ9OE/5jrj8ySwbU/rZVimV/PCNE4SKuRowWu6SjRVRGKLuYS+
+	 Up0jMINf0gF7blLY+ZBzDKOfZBDIowkZCyebD3NA5aWdzZ4lADfR37J0GiRE/dr6oXOTv
+	 7ch1GyIb2Y9D6fXz2/Rbaarmn6ze1wTIdOeqqB5FdkUkY0IooKXlx43RifIJcHkTG3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FvEyI8/G";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpWRneDU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1308606A68C;
-	Fri, 18 Dec 2026 02:38:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6BB2606A682;
+	Fri, 18 Dec 2026 02:38:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvEyI8/G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 735D31F00AC4;
-	Fri, 18 Dec 2026 02:38:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpWRneDU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7318A1F000D9;
+	Fri, 18 Dec 2026 02:38:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797561521;
-	bh=Y1Ofui+3TAYDyCz6jew6Nu3C+uThoK0nkLgg7uCtP20=;
+	s=k20260515; t=1797561518;
+	bh=xLmDKGtcZezan/ef6dKFxDEhfkg+n9/SsUHOTu1qE+8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FvEyI8/Gi2m7F5ZZpkXPhW/QcXAM3Z9LUDwrE+dZ6RvlEE8YiCLjjqmrUdKIrHaRx
-	 zMOl2Mk4MYJ8/rJNoVzBdiNBufxULgieKRcqCMfeO3amdwhrYewGPoExTOxTaDPaxg
-	 pn8yk5He5Qvs88LIoZhJb4TcK0bD59HvVNiNqypgCsUFYfWVLZdJgChJfsnfmr076P
-	 y/wZQCXXCvjYhYM6b70dPKTy3XTE2fjtWfP8cvt0O4LXeDSHoCNu551m7B7UnLs8oX
-	 nSBKNtilFj4uTeA292OHaPZ4I+mK7PRsbOOwEaN94AsRYZkK2Ql93pzTYeRhB7EfrP
-	 RY2w5sepc72bQ==
-Subject: Re: [PATCH net 4/5] octeontx2-pf: size the RQ buffers to the XSK
- frame for zero-copy queues
+	b=OpWRneDUI7uOYUFBEdvhejVQNsdkR7cevmIclgMNhhC0vLVPS/nq54Vt46VgpivaR
+	 +5iT3nW0cA/P75n6O6kE/1Fg5ny+HGJJ7hA8WKP9E7rN95+cSNJ5eQhZ9E+KyQNxnD
+	 P4KHMmd0oi3nz2HqG3Wycembsb/VptrGBs4FKzjTlx+fu2hdXSB5YCajK600Y0MggL
+	 SmkU1HJwdWMRot0NIjsTQJatiYk/uwQ/6nj82i7Fv/JhjLqhPozW0le9KwCdYF4fhf
+	 6VrI+mXpbV7fhbjtuXwagob6WTtS6NKCdSjSx3m14sI4k5xDPOuLjsVJ4t90EH3QlD
+	 FbMVi9nkKfeaA==
+Subject:
+ Re: [PATCH net 2/5] octeontx2-pf: fix teardown of pending XDP TX completions
 From: netdev-bot+sashiko@kernel.org
 To: nshettyj@marvell.com
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, sgoutham@marvell.com,
@@ -50,10 +50,10 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, sgoutham@marvell.com,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
  daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
  sdf@fomichev.me, sumang@marvell.com
-Date: Fri, 18 Dec 2026 02:38:40 +0000
-Message-ID: <179756152005.3147.10363784904370496010@kernel.org>
-In-Reply-To: <20261214233809.55946-5-nshettyj@marvell.com>
-References: <20261214233809.55946-5-nshettyj@marvell.com>
+Date: Fri, 18 Dec 2026 02:38:37 +0000
+Message-ID: <179756151704.3147.6299953777922124834@kernel.org>
+In-Reply-To: <20261214233809.55946-3-nshettyj@marvell.com>
+References: <20261214233809.55946-3-nshettyj@marvell.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -70,7 +70,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 2 · Medium: 1 · Low: 0
+Critical: 0 · High: 1 (1) · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,185 +78,212 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The fix is incomplete for unaligned UMEM pools, and correct
-  aligned-mode behaviour depends on a recent helper change that the…
-- [High] On OcteonTX2 (CN9K) silicon, otx2_init_hw_ops() picks
-  otx2_hw_ops because CN10K_LMTST is not set.
-- [Medium] Before this patch the LPB size for XSK RQs was
-  DMA_BUFFER_LEN(rbsize), normally 1920 bytes.
+- [High] This patch adds an xsk_tx_completed(sq->xsk_pool, xsk_frames)
+  call to otx2_cleanup_tx_cqes()…
+- [Medium] The patch fixes XDP send queue cleanup only for completions
+  that are already in the CQ when otx2_nix_cq_op_status() samples it.
+- [Low] The commit message misstates what the old code did and leaves out
+  the most serious secondary effects.
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the patch now
+  relies on it.
 
 --
 
-octeontx2-pf: size the RQ buffers to the XSK frame for zero-copy queues
+octeontx2-pf: fix teardown of pending XDP TX completions
 
-For RQs that have an XSK pool, this patch takes the RQ lpb_sizem1 from
-xsk_pool_get_rx_frame_size() instead of the page pool buffer size. It
-also clamps the value to the maximum of the 12 bit field. The intent is
-to stop the NIX from writing a received frame past the end of a UMEM
-chunk.
+This patch makes otx2_cleanup_tx_cqes() handle CQ_XDP completion queues
+with otx2_xdp_snd_pkt_handler(), the same per-completion handler that
+NAPI uses, instead of treating sg->skb as an sk_buff. AF_XDP completions
+are reported to the pool with xsk_tx_completed(). XDP_TX and
+XDP_REDIRECT frames are returned with xdp_return_frame().
 
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-> index a8d4848595369..b476c86792658 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-> @@ -887,9 +887,18 @@ void otx2_sqb_flush(struct otx2_nic *pfvf)
->  
->  int otx2_rq_init(struct otx2_nic *pfvf, u16 qidx, u16 lpb_aura)
->  {
-> +	u32 lpb_sizem1 = (DMA_BUFFER_LEN(pfvf->rbsize) / 8) - 1;
-> +	struct otx2_pool *pool = &pfvf->qset.pool[lpb_aura];
->  	struct otx2_qset *qset = &pfvf->qset;
->  	struct nix_aq_enq_req *aq;
->  
-> +	if (pool->xsk_pool) {
-> +		u32 frame_sizem1 = xsk_pool_get_rx_frame_size(pool->xsk_pool) / 8 - 1;
+> A completion still pending at stop time therefore frees an xdp_frame
+> with dev_kfree_skb_any(), and AF_XDP frames and the DMA mapping of
+> redirected frames are not released.
 
-[Severity: High]
+[Severity: Low]
 
-Can this size still overrun the chunk for a UMEM registered with
-XDP_UMEM_UNALIGNED_CHUNK_FLAG?
+Is the part about the DMA mapping accurate? otx2_xdp_sqe_add_sg() sets
+up a single segment for both XDP_TX and XDP_REDIRECT:
 
-xsk_pool_get_rx_frame_size() measures the frame from the XSK data
-start. The address given to the NIX is rounded up first:
-
-otx2_xsk.c:otx2_xsk_pool_alloc_buf() {
+drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c:otx2_xdp_sqe_add_sg() {
     ...
-	*dma = OTX2_DATA_ALIGN(xsk_buff_xdp_get_dma(xdp));
-	/* Adjust xdp->data for unaligned addresses */
-	delta = *dma - xsk_buff_xdp_get_dma(xdp);
-	xdp->data += delta;
+	sq->sg[sq->head].num_segs = 1;
+	sq->sg[sq->head].flags = flags;
+	sq->sg[sq->head].skb = (u64)xdpf;
     ...
 }
 
-otx2_aura_init_ptrs() posts XSK buffers without OTX2_HEAD_ROOM, and the
-RQ has first_skip of 0. So the NIX starts writing at the rounded address,
-and only frame_size - delta bytes are left in the chunk. lpb_sizem1 does
-not subtract delta.
+That means the old skb path in otx2_cleanup_tx_cqes() did call
+otx2_dma_unmap_skb_frags() on dma_addr[0], so redirected frames were
+unmapped. The direction came from xfrm_offload() run on an xdp_frame
+cast to an sk_buff.
 
-In aligned mode, xsk_pool_get_rx_frame_size() returns
-ALIGN_DOWN(frame_size, 128), which comes out equal to frame_size - delta.
-In unaligned mode, xp_init_xskb_dma() does:
+The DMA problem in the old code looks like the reverse. For XDP_TX,
+dma_addr[0] is the IOVA of an RX buffer owned by the RX pool, and the
+old path unmapped it.
 
-	xskb->dma = xskb->frame_dma + pool->headroom + XDP_PACKET_HEADROOM;
+The old path also passed the bogus skb->len and packet count to
+netdev_tx_completed_queue() on a regular TX queue (qidx - xdp_queues)
+that never queued those bytes. That can corrupt BQL state and hit the
+BUG_ON() in dql_completed().
 
-Here frame_dma comes from an arbitrary fill address, so delta (0..127)
-has nothing to do with the frame size.
+The code change fixes these problems. Could the commit message describe
+them in place of the redirect DMA leak?
 
-Take 2048 byte chunks, UMEM headroom 256, and (addr + 512) % 128 == 1.
-lpb is programmed as 1536 bytes, but only 1409 bytes are left after the
-rounded pointer. A 1514 byte frame would then be written 105 bytes past
-the end of the chunk. It would land in the next UMEM chunk, or past the
-end of the UMEM for the last chunk.
+> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
+> index 90af9b9044aa0..144b7022937dd 100644
+> --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
+> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
 
-Nothing in otx2_xsk_pool_enable() rejects unaligned pools. Could the
-worst case shift (OTX2_ALIGN - 1) be subtracted for unaligned pools? The
-pointer rounding could also be dropped, or unaligned pools rejected.
+[ ... ]
 
-Aligned mode is only correct because of the ALIGN_DOWN(frame_size, 128)
-in xsk_pool_get_rx_frame_size(). That was added by commit 1ee1605138fc
-("xsk: respect tailroom for ZC setups"), which came after efabce290151
-in the Fixes tag. Without 1ee1605138fc, the helper returns
-chunk - 256 - headroom.
-
-Take a stable tree without that commit, aligned mode and headroom 300.
-lpb would be 1488 bytes, the pointer would move from chunk+556 to
-chunk+640, and only 1408 bytes would be left. The NIX could then write
-80 bytes into the next chunk.
-
-Should this dependency be noted for stable, or handled in the driver?
-
+> @@ -1348,6 +1349,14 @@ void otx2_cleanup_tx_cqes(struct otx2_nic *pfvf, struct otx2_cq_queue *cq)
+>  
+>  		if (!cqe)
+>  			continue;
 > +
-> +		/* lpb_sizem1 is a 12 bit field */
-> +		lpb_sizem1 = min_t(u32, frame_sizem1, GENMASK(11, 0));
-> +	}
-
-[Severity: High]
-
-On CN9K silicon, is the NIX still told about more space than the chunk
-holds once XSK buffers are refilled?
-
-otx2_init_hw_ops() picks otx2_hw_ops when CN10K_LMTST is not set. Its
-refill callback always adds OTX2_HEAD_ROOM, including for buffers that
-come from otx2_xsk_pool_alloc_buf():
-
-otx2_txrx.c:otx2_refill_pool_ptrs() {
-    ...
-	while (cq->pool_ptrs) {
-		if (otx2_alloc_buffer(pfvf, cq, &bufptr))
-			break;
-		otx2_aura_freeptr(pfvf, cq->cq_idx, bufptr + OTX2_HEAD_ROOM);
-		cq->pool_ptrs--;
-	}
-    ...
-}
-
-cn10k_refill_pool_ptrs() and otx2_aura_init_ptrs() both skip the
-headroom for XSK pools:
-
-	ptrs[num_ptrs] = pool->xsk_pool ?
-			 (u64)bufptr : (u64)bufptr + OTX2_HEAD_ROOM;
-
-The new lpb_sizem1 assumes the NIX writes from the aligned frame start.
-Take 2048 byte aligned chunks with UMEM headroom 256. lpb is 1536 bytes,
-but a refilled pointer sits at chunk+640, which leaves 1408 bytes. A
-frame of up to 1538 bytes could then be written up to 128 bytes into
-the next UMEM chunk.
-
-The XSK RX path also reads from xsk_buff->data and not from
-cqe->sg.seg_addr. On CN9K, these refilled buffers would therefore
-deliver data at the wrong offset.
-
-The mismatch in otx2_refill_pool_ptrs() is older than this patch. Since
-this patch aims to close the chunk overrun, should
-otx2_refill_pool_ptrs() be changed to match cn10k_refill_pool_ptrs() as
-part of the fix?
+> +		if (cq->cq_type == CQ_XDP) {
+> +			otx2_xdp_snd_pkt_handler(pfvf, sq, cqe, &xsk_frames);
+> +			sq->cons_head++;
+> +			sq->cons_head &= (sq->sqe_cnt - 1);
+> +			continue;
+> +		}
+> +
 
 [Severity: Medium]
 
-The LPB size can now be smaller than the NIX maximum receive length.
-Does that make the hardware split packets across buffers on XSK RQs?
+This handles XDP completions that are already in the CQ when
+otx2_nix_cq_op_status() samples it. What happens to XDP SQEs that never
+get a CQE?
 
-Before, the XSK RQ LPB size was DMA_BUFFER_LEN(rbsize), normally 1920
-bytes. That is always above maxlen while XDP is attached:
+Commit 3423ca23e08b ("octeontx2-pf: Free pending and dropped SQEs")
+notes that on interface down, pending SQEs can be dropped or drained
+during the SMQ flush, and no CQE is posted for them. otx2_sqb_flush()
+sleeps once with usleep_range(50, 60) and does not wait for the queue
+to empty.
 
-otx2_common.c:otx2_hw_set_mtu() {
+The fallback for that case only walks the regular send queues:
+
+drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c:otx2_free_pending_sqe() {
     ...
-	req->maxlen = mtu + OTX2_ETH_HLEN + OTX2_HW_TIMESTAMP_LEN;
+	for (sq_idx = 0; sq_idx < pfvf->hw.tx_queues; sq_idx++) {
     ...
 }
 
-With MAX_XDP_MTU, maxlen is at most 1538. With 2048 byte chunks and a
-UMEM headroom of 512, the new LPB size is 1280 bytes. A standard 1514
-byte frame would then be split over more than one LPB buffer from the
-same aura.
+The XDP SQs at tx_queues .. tx_queues + xdp_queues - 1 are never
+visited. Suppose XDP_TX, XDP_REDIRECT or AF_XDP TX traffic is in flight
+at ifdown. Before otx2_free_sq_res() frees sq->sg:
 
-The XSK branch of otx2_xdp_rcv_pkt_handler() assumes one buffer per
-packet:
+- the xdp_frame in sg->skb is never returned
+- the DMA mapping of a redirected frame is never unmapped
+- AF_XDP descriptors are never completed
 
-	if (pool->xsk_pool) {
-		xsk_buff = pool->xdp[--cq->rbpool->xdp_top];
-		if (!xsk_buff)
-			return false;
+The commit message says the patch fixes exactly these outcomes. Should
+otx2_free_pending_sqe() also cover the XDP send queues?
 
-		xsk_buff->data_end = xsk_buff->data + cqe->sg.seg_size;
-		act = bpf_prog_run_xdp(prog, xsk_buff);
-		goto handle_xdp_verdict;
+[Severity: High]
+
+This issue predates this patch, but the new code depends on it. Can
+NAPI run on this CQ while otx2_cleanup_tx_cqes() is draining it?
+
+otx2_stop() only synchronizes NAPI before it frees the hardware
+resources, and it disables NAPI afterwards:
+
+drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c:otx2_stop() {
+    ...
+		cq_poll = &qset->napi[qidx];
+		napi_synchronize(&cq_poll->napi);
+    ...
+	otx2_free_hw_resources(pf);
+	otx2_free_cints(pf, pf->hw.cint_cnt);
+	otx2_disable_napi(pf);
+    ...
+}
+
+otx2_xsk_wakeup() checks OTX2_FLAG_INTF_DOWN with a lockless read and
+then re-arms the interrupt:
+
+drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c:otx2_xsk_wakeup() {
+	if (pf->flags & OTX2_FLAG_INTF_DOWN)
+		return -ENETDOWN;
+    ...
+	if (!napi_if_scheduled_mark_missed(&cq_poll->napi)) {
+		otx2_write64(pf, NIX_LF_CINTX_ENA_W1S(cq_poll->cint_idx), BIT_ULL(0));
+		otx2_write64(pf, NIX_LF_CINTX_INT_W1S(cq_poll->cint_idx), BIT_ULL(0));
+	}
+    ...
+}
+
+The flag check can pass before otx2_stop() sets INTF_DOWN. If the
+register writes then land after otx2_stop() has done CINTX_ENA_W1C,
+synchronize_irq() and napi_synchronize(), the interrupt fires again.
+otx2_cq_intr_handler() has no INTF_DOWN check, so it calls
+napi_schedule_irqoff() on a NAPI instance that is still enabled.
+
+Busy polling has a similar window. __xsk_sendmsg() and sock_poll() call
+sk_busy_loop(), and __napi_busy_loop() only refuses a NAPI instance that
+is disabled or already scheduled. IFF_UP stays set until ndo_stop
+returns.
+
+In both cases otx2_tx_napi_handler() and otx2_cleanup_tx_cqes() update
+cq->cq_head, cq->pend_cqe, sq->cons_head and sq->sg[] without any lock.
+
+With this patch, could both sides call xdp_return_frame() on the same
+sg->skb? Could one side call xdp_return_frame(NULL) after the other has
+cleared it? Both sides could also submit to pool->cq, which expects a
+single producer.
+
+Before this patch the cleanup side ran dev_kfree_skb_any() on the same
+object. The regular TX and RX CQs have the same race.
+
+>  		sg = &sq->sg[cqe->comp.sqe_id];
+>  		skb = (struct sk_buff *)sg->skb;
+>  		if (skb) {
+> @@ -1365,6 +1374,10 @@ void otx2_cleanup_tx_cqes(struct otx2_nic *pfvf, struct otx2_cq_queue *cq)
+>  		txq = netdev_get_tx_queue(pfvf->netdev, qidx);
+>  		netdev_tx_completed_queue(txq, tx_pkts, tx_bytes);
+>  	}
+> +
+> +	if (xsk_frames)
+> +		xsk_tx_completed(sq->xsk_pool, xsk_frames);
+
+[Severity: High]
+
+Can sq->xsk_pool be NULL here? otx2_xdp_snd_pkt_handler() counts AF_XDP
+completions based on sg->flags alone:
+
+	if (sg->flags & OTX2_AF_XDP_FRAME) {
+		(*xsk_frames)++;
+		return;
 	}
 
-When a packet is split, this code would:
+otx2_xsk_pool_disable() clears the pool while the interface stays up. It
+does not drain the XDP SQ/CQ and does not clear sg->flags:
 
-- deliver only the first segment to the AF_XDP application.
+	sq = &pf->qset.sq[qidx + pf->hw.tx_queues];
+	sq->xsk_pool = NULL;
 
-- pop one xdp[] entry and increment cq->pool_ptrs once. The aura would
-  lose a buffer for each extra segment, and RX would eventually stall.
+Here is the sequence:
 
-- let the pool->xdp[] LIFO drift away from the buffers the NPA aura
-  hands out. Later CQEs would then map to the wrong xdp_buff.
+1. An AF_XDP zero-copy socket is unbound while some of its TX
+   completions have not been polled yet.
+2. The interface goes down.
+3. otx2_free_hw_resources()->otx2_cleanup_tx_cqes() calls
+   xsk_tx_completed(NULL, n).
+4. xsk_tx_completed() dereferences the pool and oopses.
 
-otx2_xsk_pool_enable() never compares xsk_pool_get_rx_frame_size() with
-the programmed maxlen. Should pools whose RX frame size is below maxlen
-be rejected there? The other option is for the XSK RX path to handle
-multi-segment CQEs.
+The NAPI path in otx2_tx_napi_handler() guards the equivalent call:
+
+	if (sq->xsk_pool)
+		otx2_zc_submit_pkts(pfvf, sq->xsk_pool, &xsk_frames, qidx, budget);
+
+Should this check be if (xsk_frames && sq->xsk_pool)?
+
+> +
+>  	/* Free CQEs to HW */
 
 [ ... ]
 
