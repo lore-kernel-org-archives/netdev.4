@@ -1,101 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596326;
-	b=cvYZGeEP4EXTqtB8txVDLW0PeqWiuTUgErS7buJo5vMRK9TQ+TgBVLfCC/FTQGIEFu0q
-	 6IEiKJEagvHQS6UJMJhZXcM0rpCTXNG/Ij7pjwlW9S699T1THwiCJeGIqKvBq+wGc1SHE
-	 RS4vmd2ICVTuonL2KOych8D7XcRm7e2vyS3KoI7KpLl6zQx1dWuriiwEqyWKlbLrVFWVd
-	 89UnZS8UhZti6raj+u6DJxg+inxB3hsmFBVW/GCTrcTvdWdGb+CjMF9VDcFWoCJunvxOi
-	 K4FCI+5i0w9cAx91g1BoRxTv/jzWgqxMQgVO3LC0LMOh03aHVW+LbHyq2ULIzvp4NBA==
+	t=1797596362;
+	b=LAjbN7g4HU6qick647B8d86zIYt94HSxYBkyJz2XCL7ZE2CIEXjEkY4msXcxWPw5x5u5
+	 VGIxLEi6z+04GU6c1L2KsM3h1kcaq2cb1idzZyYUaNbtGIW/nTw8/fv2QRg2VRoUGiods
+	 drN/z9lypTI1qXGwAGa6FTBrOypmj77kg2vpAZK50FlY05DUE1GOZRFGtE80tMRmY2KW+
+	 uMlnMi5BcaL0gpAy/BCpAhYDiRbKpXgxiuW9K55yxUlVTFaMS9AESPShrWosExOe4qA6O
+	 FK6QjdXxhhkJzLjq8Ug3fnb6lVneV25LNNpGk0U4n2l1hPbVOmiW1c+wKlp/OQNaw7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596326;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=U6+EYPmTVUyDluwDyDWb2iyHeZ/J8A+4/5aimZaWRA8=;
-	b=aBxL1y2qWKuTaMkt1H9qT83ucdZDc+u7xkDHNGfQqVHHLEsiW1UXZL4umCq9lP9OpRNN
-	 /LKLj7DuBk0L6CUW0PiwqZ9fs2DI46yOtJzEJLp7LhCx1P/dr3xCS08M4X9rW+iOBsoWo
-	 YrbWfKZtwkjUGLHA7WTuaqdGFrZY0S5BwyLL4LwOPpNzwWoTERIzIXceOxRXWLHlVdswL
-	 w9lee8uLbEx144j3YtqKDWVlBjgj/S+cNdweCZAnGrwd08EPfVMrIGjv1Z/RvDU1WmH6Z
-	 pMzLsN0HfC0BpOlpcXv9eyT0wNHTZDJpD8BuDixtvzOk9OUMb8TfgfpCRqBvKhxIl7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596362;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=08sd9RP0NP3OxZQpe27epsJQ+hwekFU3zOLcN5LP93w=;
+	b=mqqHDJdymVlwlkYakAO2v4SZwlsvwIDNtUhZRfN88RpcWHYTBD0eFFg3SNny2MXrWPdw
+	 /3E5Ruo+IDaRz96/7Eeu5hbaieb9XY7cJMbbkvpTSfeBFLJ6qD6+yk+w3oMf875Iz6Hiv
+	 zRDLmErmD9wUjM+KiCe4eZStP+IMY1Vv8t5SPmKRW4evU4Bn9HYZwqerqTQIoN+ht82Fr
+	 /6DhLNCAkxCUDpM19rMFLiAC75pyIXua4K+CNdh0OSszQPO2WiSoQIMTtfeRqaxC2IekX
+	 iCfY7zXxQUrTQI7InpIHqp6LNz5N1/OIQU7L45sLCA1Iv0Ha2KgTMKbI2bNStWFYzrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jT3EfLq8;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="W/9vUoyv";
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68D6F606A332
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 12:18:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68D6F606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C5A606A32D;
+	Fri, 18 Dec 2026 12:19:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3C5A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jT3EfLq8
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ed5ab3b0bfso591760f8f.2
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 04:18:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W/9vUoyv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797596325; x=1798201125; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=U6+EYPmTVUyDluwDyDWb2iyHeZ/J8A+4/5aimZaWRA8=;
-        b=jT3EfLq81/F6BkqReSrfQ516w1Fwn/bWOthsvrhscEyMcW3H0sWZg/CVOkjT2aKtW/
-         wlsPLu2qpKiwpVvvLYDPIXSXt8KzdfQ571TMI8jwKMAogMMfHReqJDGeWobr5JckFltx
-         VJRvQT8zKYGTIWUjZZ+ez5aJmHPEwUkLrkcHgasDKcQk4Pg/IddQYeniT/JnDA8mbaMD
-         mZw3O9cwoD5PIMwVnp3AVu9qu3ICPLMXir309mP10reTC8wRuBjElfOppj53GAXEa9Np
-         AcqCIf5gUUshLzwjwTBIC42CTNWiDKIXLnvIwHbfcx/d3qV2/I4vqxutjYu8jrgQ372b
-         M4KA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797596325; x=1798201125;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=U6+EYPmTVUyDluwDyDWb2iyHeZ/J8A+4/5aimZaWRA8=;
-        b=klBRubZsRYUp8oqYPkDJMWTfNGXcrzTd+WCtZ7ONVWE8HOclsBvEYOpjG23EdVQoKE
-         zc4n3rrF4cw2PumfQpjykLvyaXnVBPq/vt/QEGtXwPAkVmX+VxiLXUzijU7fCgXPgyCR
-         NCTryU8RG2qkUOV040uKDarWYGvpBQ8d2IS3WXj8ll5Zw5sx+CDZk8PDp5dfrnz5qEy9
-         zG4BXAryX/aOYA1AR+mrNiWFS/GjI/CRN38bcIt0df66x8zLwyLQTxOzvx+y7oAIyFw0
-         oHCZbh8Kzb978k7eYgdkwkgYggIa8CKbKNnA8TBH4fqD9uBBLdxxSIumAT9XmvJhBD5t
-         HS/Q==
-X-Forwarded-Encrypted: i=1; AL+hErERcH5wTmlDNYkhNR3Busbc+WeVvCgjWB4axujY+XtqzV6O+vWsOovHu8h8l3npVFjaKA0Gfsc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGs3qhwUMcgQj1XOmYkHWlFp6w02KpBAnZ0y4blFj2n+OzAcSac
-	ydMed94GO/OFyDI8PNjt04aJQI5Q0eWWGlhUiezfSasYp8IzK3PVGuNM
-X-Gm-Gg: AZFdTZfRciSyvXyYEbbWXUM7tCDDNH+ig59qRpAFJC5PD0FwJs2iNu57u+tpiTVowOm
-	A5wujYauiiq/8wIlcu4mG7T7S3F/v0gHgnDiux/0f3awV2TMtw4vD5+OmPj8ZvfijCbIBivhwVU
-	dn4idSlHRk9XQHh0ciX0cJJairB8Ap5n/BShpTn/XBX3/Jl8ytTpjnxKdXxu3i6LFLeYdba9W5u
-	1U6atv329eK7jzB0caXgaIdGBnJzA2Agy8vH4avQgTE1+9hrT72xXhQKZGtmZ0+Qjo4T2cUwnJu
-	E/YHCtooAMAMgYzgN/jKXTXrnq29RwpG0762MywdHeqKUfAlS3NfclWPZ3n+fiWeURtCYpOJOmq
-	6+IFpaamDwSAWDWFIzui7eYzhYiFjpQPCJr0dNkdwTiTUFiI8S/NKMTfI/L3tXMicPl/8tw5eUX
-	wS2R0xqf0Oq1Vpv+pMk3Vap8ZGnYX4cwURddb5aiPI+3fykJXsKy0nqQWPVUFFZV5SrLoY4FgZ7
-	tVQF2QRzVeSc7oAnAxVnaQMgnHpNfFD1WqupMUTSehlpetYdJrQ5yWvSNwBIOMWbXpWsHxLWHTE
-	zZz9+atlMQDBsvf/WHBUWh7hbOAMgYh/hS50QHTh6qdwwqeaPYDLYYgoBqbtkaw=
-X-Received: by 2002:a5d:5f88:0:b0:4e4:93e9:6bbe with SMTP id ffacd0b85a97d-4ec2001aa02mr10115353f8f.33.1797596324635;
-        Fri, 18 Dec 2026 04:18:44 -0800 (PST)
-Received: from fedora ([5.131.7.59])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm19502399f8f.58.2026.12.18.04.18.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 04:18:44 -0800 (PST)
-From: Petr Vaganov <petrvaganoff@gmail.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	ipsec@lists.linux.dev,
-	netdev@vger.kernel.org
-Cc: Petr Vaganov <petrvaganoff@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Christian Hopps <chopps@labn.net>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net] xfrm: reject IPTFS SA creation when xfrm_iptfs module is unavailable
-Date: Fri, 18 Dec 2026 19:18:33 +0700
-Message-ID: <20261218121834.157491-1-petrvaganoff@gmail.com>
-X-Mailer: git-send-email 2.56.1
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797596362; x=1829132362;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=08sd9RP0NP3OxZQpe27epsJQ+hwekFU3zOLcN5LP93w=;
+  b=W/9vUoyvDzu8UWBtC+YiUWs9D6Ba3x3ONx606WxfJo0BU7ygHjYe+kCX
+   65OwFOvi3wPzXavw/25ZsU+aDbUcOPBtbqbqLxcVDjYGU+CKQKMkeqoyO
+   0NFLp/jYCQEWaN0P5bJ3lrfk/dSXY9SYmaML68mmBzpAthQ7MhCsldi3v
+   7qfwdtK4GWYcovWps5TM8cBGaX1yATUnACc5bWDAU/PJG6hwVtX4gqv1K
+   QDJcqd3tR4QIRgvfOZ4/+N+QkSUc9f10+n6EkmVeMq0ApTyHAF0ubpSwb
+   sqF3rdW3E/kwBzHPlvUmtdB3SdtmcgOVjZsGLewYpcckVCrYNXs+Kz7yu
+   w==;
+X-CSE-ConnectionGUID: SMVdhEf2QYSX2+DfvtWJmw==
+X-CSE-MsgGUID: f/TpHrA7RvG3RlAJVdvS6g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6637262"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6637262"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 04:19:04 -0800
+X-CSE-ConnectionGUID: Nq9NlBYMRHSPcrV3htTc8g==
+X-CSE-MsgGUID: YT+nLVw0RQevlGP59G5RQQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="18012727"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa004.fm.intel.com with ESMTP; 18 Dec 2026 04:18:59 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xeWvJ-000000004bT-1oA3;
+	Fri, 18 Dec 2026 12:18:57 +0000
+Date: Fri, 18 Dec 2026 13:18:43 +0100
+From: kernel test robot <lkp@intel.com>
+To: Vikas Gupta <vikas.gupta@broadcom.com>, davem@davemloft.net,
+	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+	andrew+netdev@lunn.ch, horms@kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, bhargava.marreddy@broadcom.com,
+	rahul-rg.gupta@broadcom.com, vsrama-krishna.nemani@broadcom.com,
+	rajashekar.hudumula@broadcom.com, dharmender.garg@broadcom.com,
+	ajit.khaparde@broadcom.com, Vikas Gupta <vikas.gupta@broadcom.com>
+Subject: Re: [PATCH net-next v2 5/8] bnge: keep NQs across open and close
+Message-ID: <20261218131653.OUs5yXHf-lkp@intel.com>
+References: <20261218055227.1230321-6-vikas.gupta@broadcom.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,51 +87,53 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218055227.1230321-6-vikas.gupta@broadcom.com>
 
-__xfrm_init_state() silently succeeds when XFRM_MODE_IPTFS is requested
-but the xfrm_iptfs module cannot be loaded, leaving x->mode_cbs as NULL.
-Subsequently, xfrm_state_mtu() triggers WARN_ON_ONCE(1) in its default
-branch when processing an IPTFS SA during bundle creation:
+Hi Vikas,
 
-  WARNING: CPU: 0 PID: 61268 at net/xfrm/xfrm_state.c:3362 xfrm_state_mtu+0x513/0x6d0
-  Call Trace:
-   xfrm_init_pmtu net/xfrm/xfrm_policy.c:4018 [inline]
-   xfrm_bundle_create net/xfrm/xfrm_policy.c:2785 [inline]
-   xfrm_resolve_and_create_bundle+0x4e59/0x5e20
-   xfrm_bundle_lookup net/xfrm/xfrm_policy.c:3114 [inline]
-   xfrm_lookup_with_ifid+0xe78/0x4820
-   xfrm_lookup net/xfrm/xfrm_policy.c:3344 [inline]
-   xfrm_lookup_route+0x63/0x350
-   ip_route_output_flow+0x239/0x2e0
-   udp_sendmsg+0x2557/0x30a0
+kernel test robot noticed the following build errors:
 
-Return -EPROTONOSUPPORT early in __xfrm_init_state() to prevent creating
-an SA in an inconsistent state.
+[auto build test ERROR on net-next/main]
 
-Found by fuzzing with Syzkaller.
+url:    https://github.com/intel-lab-lkp/linux/commits/Vikas-Gupta/bnge-rename-bnge_napi-to-bnge_nq_info-and-bnapi-to-bnq/20261218-112218
+base:   net-next/main
+patch link:    https://lore.kernel.org/r/20261218055227.1230321-6-vikas.gupta%40broadcom.com
+patch subject: [PATCH net-next v2 5/8] bnge: keep NQs across open and close
+config: i386-randconfig-2200-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218131653.OUs5yXHf-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218131653.OUs5yXHf-lkp@intel.com/reproduce)
 
-Fixes: 7ac64f4598b4 ("xfrm: add mode_cbs module functionality")
-Cc: stable@vger.kernel.org
-Signed-off-by: Petr Vaganov <petrvaganoff@gmail.com>
----
- net/xfrm/xfrm_state.c | 3 +++
- 1 file changed, 3 insertions(+)
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218131653.OUs5yXHf-lkp@intel.com/
 
-diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-index d7b00be32203..4f015d413417 100644
---- a/net/xfrm/xfrm_state.c
-+++ b/net/xfrm/xfrm_state.c
-@@ -3467,6 +3467,9 @@ int __xfrm_init_state(struct xfrm_state *x, struct netlink_ext_ack *extack)
- 		module_put(x->mode_cbs->owner);
- 		if (err && !x->mode_data)
- 			x->mode_cbs = NULL;
-+	} else if (x->props.mode == XFRM_MODE_IPTFS) {
-+		NL_SET_ERR_MSG(extack, "IPTFS mode requires xfrm_iptfs module");
-+		err = -EPROTONOSUPPORT;
- 	}
- error:
- 	return err;
+All errors (new ones prefixed by >>):
+
+   drivers/net/ethernet/broadcom/bnge/bnge_netdev.c: In function 'bnge_nq0_wq_to_napi':
+>> drivers/net/ethernet/broadcom/bnge/bnge_netdev.c:3138:20: error: implicit declaration of function 'bnge_nq0_vector'; did you mean 'bnge_nq_vector'? [-Wimplicit-function-declaration]
+    3138 |         enable_irq(bnge_nq0_vector(bn));
+         |                    ^~~~~~~~~~~~~~~
+         |                    bnge_nq_vector
+
+
+vim +3138 drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
+
+  3130	
+  3131	/* Hand NQ0 from nq0_work to NAPI. NQ0's NAPI was already enabled by
+  3132	 * bnge_enable_napi(). The caller keeps NQ0's IRQ disabled; it is re-enabled
+  3133	 * here.
+  3134	 */
+  3135	static void bnge_nq0_wq_to_napi(struct bnge_net *bn)
+  3136	{
+  3137		set_bit(BNGE_STATE_NQ0_NAPI, &bn->state);
+> 3138		enable_irq(bnge_nq0_vector(bn));
+  3139	}
+  3140	
+
 -- 
-2.56.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
