@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797558853;
-	b=hDKia4EoycCE6PjWOzEMd5u1G6o3k6uO1pT1jlqE+4qvZKAQVRtg84t47wOWe0pb0Y81
-	 TPCOW6UWtBBh7DWSlpIzsX/qpgH4ki53u5gwNkPyHuONDNKr2LFRbTDDWS8ePEnXNAG9z
-	 tK3kszEsDsmoFiXGl6q/KEJHaLMElssnUZHj3rJpoZlGQUCb+8IFvfKw6UNFxQw5GP2VN
-	 28qqjku7f+yHOXrKCnAGLJEq7ZxDlnXy4AKyuQtOpr+E+VCS7C0wFHo02NEUrgqqjP2ia
-	 Vf/xW/1jM3/qzxdD4Wp617HvnHk5G2ELGhG3+BU4vsG9oAtjyfgp5gesE66cMhm8p5w==
+	t=1797558924;
+	b=jWD1MMbQpBvxcDL+s9vuvXiirjQx3jEQATOyXM/qtLVLESDoMLWtcXyTpqJ8Hg3G3ah/
+	 8Iifg6T+nWVsh7pU1bXi8DOqPTJ4HdyrZJPsiqkUYL5VgOtwjaskMiDQ1ew/cOx5yzVj+
+	 Qy7biizJiIMm8vm7J72selwrBDIvSuvaZUimLP3q7mfB0AlrCBHynwro2ZI2JCsL6mZZW
+	 s3JnLXhiXeaSChslN8wR9I4CJgGOHQpXmkshkbg0jDVs1BnMpRbKMOoxvFhFTu8wqIkBH
+	 z3P5Kidvw6kjrqi8xiDch3favboihRqj/f0ZS9Q5SdN2bV2bBHQWDKaAFyDfWvN+JUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797558853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797558924;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=J1Q2bcxx+b19gASTvqS77IcoPRDYdrb+GCHiv1F2cpA=;
-	b=5bdaCvGq7CD3xwOjc0kpVF3GgETapccrBiKiWoALQdp8ILeLJK2kSN2FBGMAuXd/T37P
-	 nuAbY71Sfv8yTBb166Me1siQWnlYR3TimvYY7r0Termz243Woaw4JrO8BgtvTgV4oA5/m
-	 5UHNjCY0oOdquDTONCzb0oxqz/n+lI4MVvcmCEAzPr0xgoWlRxjei9+DSiYuEpqJdgbJn
-	 +FkRxHWCTWiSKgW0uLhw8EX3HiS/nohBsNu3C/u1ApWd8B01hQHQuGCn772BOUQELTtwL
-	 X+xR5P9qq8jgDqEnkP5nhh2kDd9n7vE+oEvciGPlkV3bWxElNuc8tBdvdeWAkKUW5PA==
+	bh=toroseFEhkMKbtKyDLqzi1Q8l87YiPLem2+eH25QmCA=;
+	b=KiI3r2FrxalrIjE0u6diu6Vs8WUkoD7sJVwxkWQx3AxgxYJ/J3w7KfqvuhSn3KUyggqV
+	 pUW+MFkrpC7Gue30z1a8YB+/+UKEhoMuYBorTH8pEaqzL/XqmjK4BLjwEX8OtH1U1B0cb
+	 2a5pLGt3Kb8QnaWL1I/zDcL7yNDyeaQLXMEDQKrzCwG6TgmdWBj6fIvqs95Kf/Rj25R8a
+	 +CN2b69G++/lkrBnUwrWN2S5MO5ko8HfRDo3HQADlCjumRRbOmzx3nVnOwJrKn6/51RM+
+	 W5chsQBvZDCwlLAyKO07cKFh6ePi/8qiKjCCJIkRkPLVC9chIPSKNxnI/SlpofiF4Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YdXQdFoo;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Y7QUgNmL;
 	arc=none smtp.remote-ip=209.85.215.199
 Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC5D4606A31D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 01:54:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC5D4606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE340606A31D
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 01:55:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE340606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YdXQdFoo
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce1a8a7930cso943662a12.2
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:54:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Y7QUgNmL
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce1dd962a3eso1378601a12.1
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:55:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797558852; x=1798163652; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797558923; x=1798163723; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=J1Q2bcxx+b19gASTvqS77IcoPRDYdrb+GCHiv1F2cpA=;
-        b=YdXQdFooTrmitI4r6rA+rc+MF+iQo5GzVesL0k7TDV2mVcG4qvwMoXR8bFsvw34UVK
-         gnt9SzN3CzIlJTvglPie7my6VEveZawfXA4ThhojnXSai8Q8h6iZwVo8C2SW+E218674
-         g/MXoiesbZFmO/LY06TBNvleHisZoarpUomQ4//DHU+ZNWaVtqfrZ8ePNvXw+58ptKGc
-         NfzZLhtGTq6hFjuusHnPvwNefjWYHNEY751r+WJVscbsAOoyCzEYpIiM1esQeEjn5Cz7
-         sjdV7XFn0EifakHXoyjO5oFPUCcNlS2wvE32VjO15IMvqGKWGany3xgTlLtGBlRmCa1u
-         GYvg==
+        bh=toroseFEhkMKbtKyDLqzi1Q8l87YiPLem2+eH25QmCA=;
+        b=Y7QUgNmLNwSpKz1eF9NSE0LrKCr1KNrNsBN5PzyGnUDhciL90EAjWUd471rANZtJhS
+         PzKNuDOj6qiaTcV7VyZYMJvgDP/QCiIkW2E7I+0Z394ObpHfPWW3j4U1CnEUkP9EJegP
+         iYmhBYMrdJxtvMS78kxw84RkawqJpN+LjJZy30UKZH0J2KGqNeCJ2AxvB5ohrlZ5D/Ib
+         SbFmK5b6WuYGOcFHAmJ1KxS2D81y1ybdJKeR2iltDgrSMzx2fQDgxmsdO1oTdlRMlQER
+         g0wAseMTL2k7qAkJETa1XviS3AjM1C0hLHrvMZVyzoiZbHvAbeIlbLBuAwQjj5vu+29S
+         7k5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797558852; x=1798163652;
+        d=1e100.net; s=20260707; t=1797558923; x=1798163723;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=J1Q2bcxx+b19gASTvqS77IcoPRDYdrb+GCHiv1F2cpA=;
-        b=z7TvBH3xuWRbBpXDuWVv7E67Uo3xinvaT0RixKVgkMnbjBdUNndurQ+XXxDbILXywg
-         BCZjZbJVehQqSYHReikZkyKNgkcxVnVcFxpom/SUrqHeQBCzhAczCvRp7Sd3bGnjjOXp
-         5oriAtP6p1osQQWklgC2C6KVW+o4uNj0qaLBGIGx6y0ENKyvlDPd+4IVGp4BdXpUu5Oh
-         s6FIHBL3LPEiNghX7gvfExgOfVUWdEfte06/zftXwZZYYzJnhZ3nS3Cd0zwUhrDdH1LN
-         CB5YYYDcVGtLyYUO7xG9T7y9/pZQIyyrhPt5rmGdy94gRQmFcV9d/edw4sAbo+UgFjxO
-         PHcg==
-X-Forwarded-Encrypted: i=1; AL+hErF2KkjEM0WG8Y82qC0NtDhdQCz5+B71avLk/Jtf3J+7x4IVDV9Jp/JwphwV+GvMwq+205w+ThI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG4b3Vt4iiCiVgWAK5mOYgBxYUCZZAA8REUYtuJKobAgLn9S+lh
-	nvj4QnG6/Dr+eaOE5yEoomPuPi5RBNWwq0sh1YrAr3HT3dx07R246raF6XCMP1MiRNHt7wlliUy
-	Eic+E1Q==
-X-Received: from pgam21.prod.google.com ([2002:a05:6a02:2b55:b0:ce1:ca72:eb9c])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:10c1:b0:423:9742:e3e1
- with SMTP id adf61e73a8af0-429e63c685amr4219715637.6.1797558851996; Thu, 17
- Dec 2026 17:54:11 -0800 (PST)
-Date: Fri, 18 Dec 2026 10:54:11 +0900
-In-Reply-To: <CAL4WiipJ8s4vSxzjOg9LbN8wjVWH1g=vPHv3YwkgjXJkOChGyw@mail.gmail.com>
+        bh=toroseFEhkMKbtKyDLqzi1Q8l87YiPLem2+eH25QmCA=;
+        b=pdIbtPf2woaNSWgxmqleMXjtyCP1HftNIKPxYCLQLOPfudLmHogHH4t8C5eJp20u5x
+         jlMcd6siz0qjfxQOxoMCTaED+wBd8K96KTntsVZ1X2gcJzkU4Se+dK7s8kQla5YQH0gV
+         xm7wfnsGx5Dyve2zZ9+dIAoEEIn6mcGTutQWL6eEG8AFAultaR1TNlmoKSwqaSXMxx4z
+         EpPhCGYriFkwZ6xmkkRpQxQMoc/U5QipJS03fM6lPYo1vkTeQQfOuWDaj0guRM+wAzW1
+         p74NVhLZX5Z23z0vIFr/HgRP3Rj6gU3SCE+QItuMc0zQSEdl+s3ujiK32ZRnnRHPfgR8
+         jWNg==
+X-Forwarded-Encrypted: i=1; AL+hErEDHax/cXzE0CVnxYpDSTIuyNXqyp2h3xwxe+YFBNvvpx5AVoeGgR6ugzrJW6G8cDO2KsXNdek=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEaivTTYNfwehB4uPoihfmjyfr64FjtU80aHaj7lYlGPmyNiPqh
+	8iGYdNsczHOxTX2NWNQUMhDptOoy5qjKeOlciHQ0GV1jZIKv9UADr0iL5fVN4+kaccXbMF/O6Iv
+	NDD+ANg==
+X-Received: from pgzz9.prod.google.com ([2002:a05:6a02:6829:b0:ce3:cbb8:ae46])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a21:820d:b0:41c:d3a2:4d9f
+ with SMTP id adf61e73a8af0-429e8d99753mr4079907637.32.1797558922938; Thu, 17
+ Dec 2026 17:55:22 -0800 (PST)
+Date: Fri, 18 Dec 2026 10:55:22 +0900
+In-Reply-To: <CAL4Wiio_NcbqgkUPL9bjkMwOhTjJ7RfXfrbXNvq4ffkdhB8yug@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,11 +80,11 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261216072809.1914227-1-kuniyu@google.com> <20261216072809.1914227-3-kuniyu@google.com>
- <CAL4WiipJ8s4vSxzjOg9LbN8wjVWH1g=vPHv3YwkgjXJkOChGyw@mail.gmail.com>
-Message-ID: <aySRX1KTdHAB5C_z@google.com>
-Subject: Re: [PATCH v1 net-next 2/6] tcp: Forbid SO_REUSEPORT after bind() or
- with reuseport group.
+References: <20261216072809.1914227-1-kuniyu@google.com> <20261216072809.1914227-4-kuniyu@google.com>
+ <CAL4Wiio_NcbqgkUPL9bjkMwOhTjJ7RfXfrbXNvq4ffkdhB8yug@mail.gmail.com>
+Message-ID: <aySSSpq_f3BqKVwl@google.com>
+Subject: Re: [PATCH v1 net-next 3/6] tcp: Forbid SO_BINDTODEVICE and
+ SO_BINDTOIFINDEX for SO_REUSEPORT listener.
 From: Kuniyuki Iwashima <kuniyu@google.com>
 To: Eric Dumazet <edumazet@kernel.org>
 Cc: Neal Cardwell <ncardwell@google.com>, "David S . Miller" <davem@davemloft.net>, 
@@ -94,107 +94,76 @@ Cc: Neal Cardwell <ncardwell@google.com>, "David S . Miller" <davem@davemloft.ne
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, 16 Dec 2026 12:07:47 +0100, Eric Dumazet wrote:
+On Wed, 16 Dec 2026 12:11:15 +0100, Eric Dumazet wrote:
 > Le mer. 16 d=C3=A9c. 2026 =C3=A0 08:28, Kuniyuki Iwashima <kuniyu@google.=
 com> a =C3=A9crit :
 > >
-> > SO_REUSEPORT can be toggled at any time even after bind() or
-> > listen(), which causes various inconsistencies in TCP:
+> > SO_BINDTODEVICE and SO_BINDTOIFINDEX can change sk->sk_bound_dev_if
+> > even on a SO_REUSEPORT listener.
 > >
-> >   1. After bind(), inet_csk_get_port() caches sk->sk_reuseport
-> >      in tb->fastreuseport and tb2->fastreuseport, and
-> >      inet_bind_conflict() reads sk->sk_reuseport without lock_sock().
+> > inet_reuseport_add_sock() groups listeners that have the same
+> > sk->sk_bound_dev_if, and reuseport_select_sock() distributes
+> > incoming packets across all listeners in the group.
 > >
-> >      Flipping SO_REUSEPORT after bind() leaves the cache stale and
-> >      races with concurrent bind() conflict checks.
+> > Since TCP does not implement sk->sk_prot->rehash(), changing
+> > sk->sk_bound_dev_if after listen() leaves the socket in the old
+> > group with a mismatched device.
 > >
-> >   2. After listen() or attaching a reuseport group, sk->sk_reuseport
-> >      and sk->sk_reuseport_cb can diverge.
+> > In addition, the following patches will assign a score to each
+> > reuseport group based on sk->sk_bound_dev_if and sort the groups
+> > in lhash2, which requires sk->sk_bound_dev_if to remain immutable
+> > while listening.
 > >
-> >      While inet_hash() and inet6?_lookup_reuseport() check
-> >      sk->sk_reuseport, inet_unhash() checks sk->sk_reuseport_cb.
+> > Let's forbid changing sk->sk_bound_dev_if for SO_REUSEPORT
+> > listeners.
 > >
-> > In addition, the following patches will sort reuseport listeners
-> > in lhash2 using sk->sk_reuseport_cb whenever sk->sk_reuseport is
-> > set, which relies on the two staying in sync.
-> >
-> > Let's forbid flipping SO_REUSEPORT for TCP when sk->sk_num or
-> > sk->sk_reuseport_cb is non-zero.
-> >
-> > In the following case, a socket can have sk->sk_reuseport_cb
-> > even when it is not in bhash2:
-> >
-> >  * setsockopt(SO_REUSEPORT) -> bind() with port =3D=3D 0 -> listen()
-> >    -> shutdown() with net.ipv4.tcp_mirate_req=3D1
+> > As done for SO_REUSEPORT, we still allows setting the same ifindex.
 >=20
-> tcp_migrate_req
+> Nit: s/we still allows/we still allow/
 
-Oops, will fix it.
+will fix it.
 
 >=20
-> >
-> >  * setsockopt(SO_ATTACH_REUSEPORT_EBPF or _CBPF) before bind()
-> >
-> > Note that UDP/SCTP/SMC have the same problem and will need
-> > similar fixes.
 > >
 > > Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
 > > ---
-> > not intended for stable fix since this is uAPI change.
-> > ---
-> >  net/core/sock.c | 3 +++
-> >  1 file changed, 3 insertions(+)
+> >  net/core/sock.c | 7 +++++++
+> >  1 file changed, 7 insertions(+)
 > >
 > > diff --git a/net/core/sock.c b/net/core/sock.c
-> > index 3dbb240db536..1d5dfdb911a2 100644
+> > index 1d5dfdb911a2..26d69057886a 100644
 > > --- a/net/core/sock.c
 > > +++ b/net/core/sock.c
-> > @@ -1299,6 +1299,9 @@ int sk_setsockopt(struct sock *sk, int level, int=
- optname,
-> >         case SO_REUSEPORT:
-> >                 if (valbool && !sk_is_inet(sk))
-> >                         ret =3D -EOPNOTSUPP;
-> > +               else if (sk_is_tcp(sk) && valbool ^ sk->sk_reuseport &&
-> > +                        (sk->sk_num || rcu_access_pointer(sk->sk_reuse=
-port_cb)))
-> > +                       ret =3D -EBUSY;
-> >                 else
-> >                         sk->sk_reuseport =3D valbool;
-> >                 break;
-> > --
-> > 2.98.0.rc1.278.g4ba0cf19fe-goog
+> > @@ -645,6 +645,13 @@ static int sock_bindtoindex_locked(struct sock *sk=
+, int ifindex)
+> >         if (ifindex < 0)
+> >                 return -EINVAL;
+> >
+> > +       if (ifindex =3D=3D sk->sk_bound_dev_if)
+> > +               return 0;
 >=20
-> This is much wider than listeners: sk->sk_num is set for every bound,
-> connected or accepted TCP socket.
+> This early return applies to all protocols, and skips the
+> sk_dst_reset() we used to do when the same ifindex was set again.
 >=20
-> Two things that work today and would start failing:
->=20
-> 1) bind(); setsockopt(SO_REUSEPORT, 1); listen();
->=20
->    inet_hash() creates the reuseport group at listen() time, so this
->    sequence currently gives a working reuseport listener.
->=20
-> 2) BPF sockops programs flipping SO_REUSEPORT on established sockets.
->    Patch 1 has to work around exactly this in setget_sockopt.c, which
->    suggests real programs could be doing the same.
->=20
-> Applications usually treat a setsockopt() failure as fatal, so I am
-> worried about regressions here.
->=20
-> Can we narrow the condition, or at least spell out in the changelog
-> why each of these cases must be rejected rather than tolerated ?
+> Probably harmless, but this is a side effect outside of TCP that the
+> changelog does not mention. Either say so, or keep the early return
+> local to the TCP reuseport listener case.
 
-I think we can change the condition to
-
-  sk->sk_state =3D=3D TCP_LISTEN || rcu_access_pointer(sk->sk_reuseport_cb)
-
-then, fastreuse is still confused but it's only when turning
-off SO_REUSEPORT, and
-
-  (!valbool && sk->sk_num)
-
-can fix it, but sk->sk_bound_dev_if also has the same problem for
-fastreuse, so I'll defer it to another series and use the first
-one in v2.
+Exactly, I'll mention that in changelog.
 
 Thanks !
+
+>=20
+>=20
+>=20
+> > +
+> > +       if (sk_is_tcp(sk) && sk->sk_state =3D=3D TCP_LISTEN &&
+> > +           rcu_access_pointer(sk->sk_reuseport_cb))
+> > +               return -EBUSY;
+> > +
+> >         /* Paired with all READ_ONCE() done locklessly. */
+> >         WRITE_ONCE(sk->sk_bound_dev_if, ifindex);
+> >
+> > --
+> > 2.98.0.rc1.278.g4ba0cf19fe-goog
+> >
