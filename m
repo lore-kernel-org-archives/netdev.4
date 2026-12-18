@@ -1,107 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797606368;
-	b=tZgzsG9vMfMN/oWaju7AJJgycB1YTOee0zWEcq6+9y8c0iwzj1+7VeDAyZny6a4pL++D
-	 CP7u0tpQAExK2b+TagzoW4McQ0rZy8mzkyGh+Ap5fIkm6UjmBhnX/z8YhtmtmOAfM2mfl
-	 QCQp8YySlnaBQHEEUHjy2wbirSD3phdiBPNzSJjaIO5yqteurPg03gxis8LNnrLM0WjoQ
-	 jkLwyIg/J60XJo/Dip3pyVFDC2BAbaFPuZO7WJy8fuDhF+G65m6cNfMG++UlWVDkynhmT
-	 3n57yaaWWCZF5PZ3i9JF4KiF35PchnLOlm/yIkSzdfseck7TU/zZt+Cl5lpQXgbwmhw==
+	t=1797606400;
+	b=1f3jCf9l8v9E41FyKMl79kmvQ2K9vomidE9LDxcHionDk1HeXBj1YHaGXKHdOpFwcbkp
+	 DsqGCrKIzpp14glkzCyrXfG5EssMCmMl3Tay0s5LfOnQfUj6sgVopONkaurkuFBzn57KK
+	 mDpIaVGg2tSSQol5bIHPzwOvloF6ZZ/yyCApB78Xl6OT6Zibzos1MhL3w9Xa5cijsEwHQ
+	 B7Ommt9hmtI1YBNRTK/08+0I52N6lvJ61egOluuMEg+ILR5G7rrCGc6KZtipCFnW/0iUK
+	 s9C8UNgsNTLFwet0G0YisESGk1blYnhZSXV/vHLxT56ls7YqJ6qwdMIa8rWzCfzGTNw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606368;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Gq2BTtL8GD6us8iX0hiB8SFayTWSkEoF3G+iDN5sp7E=;
-	b=VVF/3rIlE9SbOTXUV6zEFwr4/PmWiEMQKdq5N5ea2vEcaeuKLsol7H8nbiQDiFBnwsUr
-	 QxrwC0Ers4LrQ31P2PrvDQPBlpTMzC49VUI0RlBruLkgW8M2oPRW8y2zzRRsvjTCYT5Sq
-	 87PLFKF0NadjNENcrWC7oD0TuBfcrpA5mhicTZXDq+/m2wI850ZPPeTzS2JbSPX7ueU5T
-	 P0N9aum0Ggx6jOjHrjYZC6xrSx1aBt1dojVGMGlL9qhussxH8Myoshy+4PaKzUSpLtEva
-	 mbHuZzy1D3mDX5YH9titI/y3+Bq4goROsrDXg/DVy45FLEUeRcltdc3g5H2odykLtoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606400;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:CC:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=mgB5OX8r3cIUqNICnhWJqe2iHBAnV9vXfr0Y/GqEAfw=;
+	b=0f8o+QC53hkLKp5sv+BQ5UwCbEQ652pishaZD1IbY2UZSdXwb1jkXbBB/7waH7BmqohP
+	 LvSjX/kxjhkdy3qzYjG661RJG0PCb7XhFD7iE2T5oiwcZjA1pqxHxFmJUvN8cr7mu0vOA
+	 IoXHdAEJZJkrWriIoo6iozSWVJ48sSwcQAb/UVV108VbM1LJBjjJnKbRIdH92uqIvDX9n
+	 BM6LBLtu3mfplI7v38fKB54PH0Z6VSCEqMgRehXBUxeiyS8Rs+sv7it9nK4bfn04OE9Vp
+	 7lUqpLEbm5APNqICY7n4vjKsWM28MrZOeReP/gKrW8IUf9XCRUUBnyNKP3O9XvRfw9w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="O878J8/x";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ti.com;
+	spf=pass smtp.mailfrom=ti.com;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=DkaPKrAG;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=AYZe1gUu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C9E4606A32E
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 15:06:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C9E4606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C4C6606A32E;
+	Fri, 18 Dec 2026 15:06:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C4C6606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O878J8/x
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-9215934a14cso21797706d6.0
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 07:06:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797606367; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XPggXkVZmq1o+CYJmr3stGpq7mq/4ZbY9PcVcbIGjD5Y33XMigfrzN0sByJF1f5Xhq
-         SjWq8/w72R3x5qaiYlP+25dF6cJ2mtSbdNb61yGu+yGSMaXEILal8E9HTYu3FJ6j/pvH
-         J8B/DhYyWQfXitIW9R5q+pNSC9bEhYuvcfataXwP9uzLfk9UN0YCaC3Fq3afWL15w3fB
-         YdtSQivZgV6xhkDmnyhQR7Wsf5ugod9FxJnLXZG7FsOoYpYE0w4UqE9c0+v+bLVscG06
-         1r2YvvkGurMVp5REnl4LTACg9fIKH4xtOlQWPBB6jAG66iig3epc576rkePvImt8h+7H
-         0Ftg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=Gq2BTtL8GD6us8iX0hiB8SFayTWSkEoF3G+iDN5sp7E=;
-        fh=bDHsBnq/mXWdRoxseuFXHWQtf0BbBBmZE8z8veBIEB4=;
-        b=Drf2qB06c1b32wMvDhT+7Zhdc/5jvCqP27TL3IcCjuGha3pLSwbxKh2Ubp0TZg3FWk
-         ynn+pp3QaTPSN6jyKZoic5pfjMWYv8q+6Ph1qTbv77BRjWkkYR9d320hmVwBRilITKFa
-         JOsMQBV6PMpE6RnIKIzc5MGTHSkHzjeluvlqifAdt0eLtBi3k5eccjFl+WqJ0tdYR6LO
-         2usTGYZhtUFYKlna/VrutT2DY/2GK9YwUPNVvSQ1jKng85gPEA+e4KfYR5lhQbVe80Ry
-         WkDDr9kfNObSgejE04F9WVKmTvoNbllkaW1gbPEwJBbdYAdQnSYgHyL23htrSEeLdxpT
-         b4Xw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=DkaPKrAG;
+	dkim=pass (1024-bit key, unprotected) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=AYZe1gUu
+Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIEeVsS1035837;
+	Fri, 18 Dec 2026 09:06:24 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=mgB5OX8r3cIUqNICnhWJqe2iHBAnV9vXfr0Y/GqEA
+	fw=; b=DkaPKrAGQZYj58w+cvhR0ej6ljtv/ol1Quvj6qXUMb0a82hQHLqPrcHbR
+	jnGJRO2HbwIOCIwqm63oKofOXSWJQrDklQPWTaX1FnyPlyOslZQb1BlBaGUridyF
+	DHOTqfa700Aw2BxEHLYYQ42V57T71aQsQm7sbDZoPv1SEC0Iy9BZAYaMZLpTlolY
+	HQHaAxa/QrgeEjBtP6bOr87RLAtn8VFKs358UtHXsiTEFteE5MOYGV3LZNn/uMHi
+	adlBHoFgnT93I73Ji0gCRTfMNazYcbGxNZmHKCpLzemIoRMYxGdFm3W5BWc6KT1H
+	aMYLwR5Aed+QbhR9PvKlx6M0IiyqA==
+Received: from ph7pr06cu001.outbound.protection.outlook.com (mail-westus3azon11010015.outbound.protection.outlook.com [52.101.201.15])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jmtrpkrax-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 09:06:23 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=QUnScgvlsmwG0Y1Ts44uGRu0KNS5oQlDzeogK/DV8LUvZ8HbZQ7mRaCOaYqq4h0yZ0aSJwam9E38uHtjF6zQ/MqmcHgI38pP9yGql6YArfxOuEkgYsJiX9BPpZkuIvKQMGAIAIIN//Hrw1pr+Ri9NAIQWhPtRQ8fstpKMByhi99/vgpnJUtDsmPF95Pax4JAxCfXp+JNo8XK0MZYxJhz65arxXKCh8l11wrzfVPXudUXotzUghugRfJzX+JKdbg402lCaXjbcWbFdTPYZxcHGz2+TXkrCnZo4eWKN8qL4IxyzUk46MwFWVbf/chOANxBR80oC/aCsYlpisUAmPm20w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=mgB5OX8r3cIUqNICnhWJqe2iHBAnV9vXfr0Y/GqEAfw=;
+ b=tzP71/u7mgF3IMA9/kOYw+5qeTZUjSuAKMQmc2u9sBk+/ZhFyHux0tB5laKUCKBuqAbOKnqWrVIle5KR1RzDZOCyKC1Ffru2hWqedwO+RHzNH7FNeTRStFlf02FyLzASRK/Zkc0+b/qMa4IWpto5a7PZA6xFV7xjDy+XVk56/W3R2b2PKPJchJrikAqU0Z8eXgroBTUNv38gAZXKKUNtO42isHtQV0LCx6wBB18mGxa/NTrO9ymRvZHuFZAcaVnWfJhm2usbYOGLVY3dmwQIHeYBFhXhUf5stU2Wv/9p8BRn4uR3bcW5mYuaLYyC521ZvzYryM0KO2RK9w84dY6HaQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.23.195) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=ti.com;
+ dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
+ dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797606367; x=1798211167; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gq2BTtL8GD6us8iX0hiB8SFayTWSkEoF3G+iDN5sp7E=;
-        b=O878J8/xPjZjOTD5ijqi8L/7nZtYW4fpn5Rj2j5JeEgnL2UtenAAMqFS7qQXTpKayq
-         arez+2EatbxNfsd5IcvQb4bDbpx0saOfLT7LEhXoZcgwZ4l0k8tnnsbTh1HiwDmbJxXE
-         A2Cs96rW4/S11JUGmTofAcUIVQNL4cCOgm2EMiYC80QuWM+LGm09YdAjWbeu+y23u/iz
-         d45TcaPF68x3Mj6fuxzVFnekCTa2vNAWAfPP5v7WU2+sNRMlbcSDwoxkL+KjlViwKK/Y
-         8I1DkTDlB549VQ1RYnelSyT5ScbDyeMh4H9G7IetvPew/vLCNBPYaJgE1VPIk3+VFlJ9
-         +fOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797606367; x=1798211167;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Gq2BTtL8GD6us8iX0hiB8SFayTWSkEoF3G+iDN5sp7E=;
-        b=ulDObW1YhxtzGaLEskfQT2XxuZbiuPUisjY5wnols7chXHbIjtAm+Ob4SOkmse/mDC
-         GR+vpeIjZJibiDCU7mIIxEDvZ5vaxq6JOzzSZdyLaNwXfwIY7AsMlD8d2oOXsOy1JjNi
-         /USaHve1pfvtQwxJu3bt3lqG/QUHC89aNxAw5iodAYQ2vWnWAOBm9KFyDWkRRc8OATdl
-         EXHkv08+i+6wYpwvH+WXuKFBl5GTLdBmn/wS6P6lFgqyvpahfYW5KXawu3gH/bvRfnqa
-         7Hzh61XRREBqzXol4u2CcA1vyxYeufzODX1ikcACG693+RhuOQaQeYQ9gJTN3LG4zIXM
-         1bCQ==
-X-Forwarded-Encrypted: i=1; AL+hErHevN3b0B2ETbPTUET+dUr/IlEHeYJhuF4+3GYTA9RqGJJT2kQhIq4rWweK74XYcRnIXIFcDJw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGh4mshEbAm5sfBGTkH30Rg9G44fhvC4AW8SAA9KcgSUWs8LVmF
-	ps/jaHtK67ZVTIaDuhJzll9AZaTnbJA7tzfLIFtos+5U4PLmy18Wh4gvaVqvEeCHpqLI1Uzne/e
-	Mxgo+N7OYlbeebBN55iEt9Dw4pojp6Qsa9q8i5Zk2
-X-Gm-Gg: AZFdTZeTArC9hPm3PApbkuew+H5IemW6eW8ExBpiHuv7qRtnCrZ6oP/KloDnHQS924R
-	XHN1GdRNk2ozmNeMyu0N9JkldysZHKp4hp3tP9QZkal4MXNa87JuWokzbFb0Ey18NrL8vvEIGr4
-	J74NMLbNYqgmL6TGVaC97yar9e6qEEdVVMXK3RkOG0ig9zUYMMropicIyZhKDi+CKGBkPXnuQE0
-	Vu82hw6KbJm2T9XGDPrsvlTtG/EJUvbr4YF86ilWYmatH+yQe4hwQNCU9OdBe+nq/9ToHLz//vC
-	WiHE0orzhtLiBFam/R/nl7fzv1kzgt5JvBS/K7PdrHawsFsQtWpc30IOh9ZDHXrNbxPnnBEfwEd
-	Txpwt4Va0oJ8uLtqWTgeRZMWT/x9WI4QxuFZKaW+IkEgU2nbd602F4k+SlkhdHNOrFffNH+jYrz
-	JU31l0GOxT438=
-X-Received: by 2002:a05:6214:1c44:b0:923:e6e0:dbf9 with SMTP id
- 6a1803df08f44-924532cf18amr110273886d6.7.1797606366454; Fri, 18 Dec 2026
- 07:06:06 -0800 (PST)
-Received: from 176938342045 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 18 Dec 2026 07:06:05 -0800
-From: Ackerley Tng <ackerleytng@google.com>
-In-Reply-To: <DNN90HLXOUJU.1EI44Y736A3EH@google.com>
-References: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
- <DNI6212UBFNK.1BMAD5VGSF2GP@google.com> <CAEvNRgGmgcn7FLbMQ++eCr7YJvWLMGNTVuPLuPD2ZyMu8K=KyA@mail.gmail.com>
- <DNN90HLXOUJU.1EI44Y736A3EH@google.com>
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=mgB5OX8r3cIUqNICnhWJqe2iHBAnV9vXfr0Y/GqEAfw=;
+ b=AYZe1gUuwp5gGZnD5aUADG7ClzyweuoMaUQO0JtpYuMv+N/RXfeG56/yIRHrRr9f8SIYs1LX7c5nBLnHuOza6sNVz1iE38hrkid66SHepMBJBHKV72RzyemOyri9lQf5av+KECRKzVCi8HyUSs/RJEX6RMf4EQXRyO6PcdfjjCE=
+Received: from PH7P220CA0094.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:32d::30)
+ by CH3PR10MB7210.namprd10.prod.outlook.com (2603:10b6:610:129::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
+ 2026 15:06:21 +0000
+Received: from CY6PEPF0000004D.namprd03.prod.outlook.com
+ (2603:10b6:510:32d::4) by PH7P220CA0094.outlook.office365.com
+ (2603:10b6:510:32d::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 18 Dec 2026 15:06:20 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.23.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.23.195 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.23.195; helo=lewvzet201.ext.ti.com; pr=C
+Received: from lewvzet201.ext.ti.com (198.47.23.195) by
+ CY6PEPF0000004D.mail.protection.outlook.com (10.167.247.138) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 15:06:20 +0000
+Received: from DLEE203.ent.ti.com (157.170.170.78) by lewvzet201.ext.ti.com
+ (10.4.14.104) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Fri, 18 Dec
+ 2026 09:05:42 -0600
+Received: from DLEE210.ent.ti.com (157.170.170.112) by DLEE203.ent.ti.com
+ (157.170.170.78) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Fri, 18 Dec
+ 2026 09:05:41 -0600
+Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE210.ent.ti.com
+ (157.170.170.112) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Fri, 18 Dec 2026 09:05:41 -0600
+Received: from [10.24.68.238] (uhda0492258.dhcp.ti.com [10.24.68.238])
+	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BIF5avQ3740187;
+	Fri, 18 Dec 2026 09:05:37 -0600
+Message-ID: <61acaf4a-1156-486d-a49b-cf97f4003b86@ti.com>
+Date: Fri, 18 Dec 2026 20:35:36 +0530
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,178 +133,145 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 07:06:05 -0800
-X-Gm-Features: Aa3M54q4bkkdhvaGXxuY15AF7S7Zhqy1ZzwY9A2qJTxQbJ1vl0oSQde8AcUPx7A
-Message-ID: <CAEvNRgH4FcHb8sj5_or3mSQencf0vmZ_6Y7yhdUCavnDSPfLhg@mail.gmail.com>
-Subject: Re: [PATCH v2 0/9] selftests: harness: Provide global metadata
- pointer to allow clean teardown from selftest libraries
-To: David Matlack <dmatlack@google.com>, Shuah Khan <shuah@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Andy Lutomirski <luto@amacapital.net>, Will Drewry <wad@chromium.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Darren Hart <dvhart@infradead.org>, 
-	Davidlohr Bueso <dave@stgolabs.net>, =?UTF-8?Q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>, 
-	Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>, 
-	Alex Williamson <alex@shazbot.org>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Chuck Lever <cel@kernel.org>, 
-	Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>, 
-	Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>
-Cc: linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	kvm@vger.kernel.org, netdev@vger.kernel.org, linux-nfs@vger.kernel.org, 
-	=?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>, 
-	=?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 1/3] net: ethernet: ti: cpsw_new: bypass ALE in
+ promiscuous mode
+To: "Sverdlin, Alexander" <alexander.sverdlin@siemens.com>
+CC: "Stockmann, Lukas" <lukas.stockmann@siemens.com>,
+        "andrew+netdev@lunn.ch"
+	<andrew+netdev@lunn.ch>,
+        "lgs201920130244@gmail.com"
+	<lgs201920130244@gmail.com>,
+        "davem@davemloft.net" <davem@davemloft.net>,
+        "edumazet@kernel.org" <edumazet@kernel.org>,
+        "pabeni@redhat.com"
+	<pabeni@redhat.com>,
+        "kmehltretter@gmail.com" <kmehltretter@gmail.com>,
+        "haokexin@gmail.com" <haokexin@gmail.com>,
+        "kuba@kernel.org"
+	<kuba@kernel.org>,
+        "ilias.apalodimas@linaro.org"
+	<ilias.apalodimas@linaro.org>,
+        "m-karicheri2@ti.com" <m-karicheri2@ti.com>,
+        "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+        "aleksandr.loktionov@intel.com" <aleksandr.loktionov@intel.com>,
+        "mugunthanvnm@ti.com" <mugunthanvnm@ti.com>,
+        "grygorii.strashko@ti.com"
+	<grygorii.strashko@ti.com>,
+        "rogerq@kernel.org" <rogerq@kernel.org>,
+        "linux-omap@vger.kernel.org" <linux-omap@vger.kernel.org>,
+        <s-vadapalli@ti.com>
+References: <20261203080514.577407-1-alexander.sverdlin@siemens.com>
+ <20261203080514.577407-2-alexander.sverdlin@siemens.com>
+ <64474f41-6ac5-4286-91eb-9dd6557dd5e5@ti.com>
+ <44ef746546e738eaeca26e7b1cfb3860d25261d0.camel@siemens.com>
+Content-Language: en-US
+From: Siddharth Vadapalli <s-vadapalli@ti.com>
+In-Reply-To: <44ef746546e738eaeca26e7b1cfb3860d25261d0.camel@siemens.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY6PEPF0000004D:EE_|CH3PR10MB7210:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8680975c-a366-42bf-cade-08df5d187933
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|82310400026|7416014|22082099003|18002099003|10067099003|261022105027099003|261026121527099003|261028144727099003|261026140227099003|261022075727099003|261021135927099003|261021123027099003|261009223027099003|56012099006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	XP8CycWv6u6lj7CjF+Km0kIG/xXQqdsY689EAd7Th/v1ttWeUP253ru/jJ74b2KSARnV8/AHeH+IKyum2xPZf4KNiQ04tfvBygXJqKkyeu94agAtWqoU/GVyyy5dxRF3I6jsGnmllcOfFzmoVPF41QJt2LdVs2nugfopx+aJm8zx1yOD9/p3vYjj7D81CDEhaIosmFYnmyB5/vweHczU5WTYxhFg854nzlDkGNVmFjVEA/AHz5ec+GnLj7ClHmxzDGUy9bViyRoabghGY9alR8rkzf5IX4S0p5lQYm5G6CwhiUEZutmn/2OpkX7JGE1jNhvuJUCtFyebsNCbo2RPhTZcZwSUqajsxdfYJm4olEMAQw55GUNsj5Ahp/5xAc1MbMwNuVWUQ1Av7oqLXCtmi/jkOs+IwCyDtnsru7dLzEJXS3SDOFkwho3XkKbNR7xZgJk9hXQSUzTMgLBiCGhRnXHUNFElxPsWRpvdsHkJJtZ+Me9tUDNE5qqvBNSTmQyKHjGaQYo03BvVFdJBiqznTjSy9994dG5pQ5D1tisztZxq+fqeGB7frExGbFUQ7wsXBWnNvb9XAmYQekH/dUiUqbc/TQq13410MCNccQrTFgIlXBXkQm3Gzk3n5+a8ZjVVEoYNclHy5FZEKq0X3wM5nBdvX1R4UP2goWb3mpt7KmrVJehb7dbzPSO35LBL1IPkENa27wRhPw7Oa5s9xZ0KxQ==
+X-Forefront-Antispam-Report:
+	CIP:198.47.23.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet201.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(82310400026)(7416014)(22082099003)(18002099003)(10067099003)(261022105027099003)(261026121527099003)(261028144727099003)(261026140227099003)(261022075727099003)(261021135927099003)(261021123027099003)(261009223027099003)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	9Nwt0WaFvkrhurJFbSFHrQfVn8k5+fFyoyve+RF/nGxhbeOebInmmnAB3U5//mXhM0QFZKrUmFEz5dYjnxg3VDITzvqm4i6+FjOsO+YiMmLEsZhgO4c1Knl/DepPcN5oLlv/Sr4V8Hxl7rUpAcADZ1ujQswgwE8WAZElwYOEsh8QsmkuvvShs08t4hWV8wn+tf/KSheRer5XBYu7d1dfEZYPLhnSxbrQVaRr7PB+nYsRp4SNmzV+mQya+Fh3CCDwtRmpaArnwREFDqqZNcZTPNg5FI67Y9BdkeaokEB6MY3FJh4W6lMpjbeOS/Svv/63QJmhLk5NAbwqgh9IFYbwI4mmQMwXc+lj0GAO2VtDb/WM3vaVZcVra99Wx5yS2k2aK0SH+WZdwLGaNuV/leXecd4dyb1/Cq5GccazaQC3N5dSR5NeDMokRqWW70e4gUI+
+X-Exchange-RoutingPolicyChecked:
+	Zo3Wksy9TylywQ0eMKwWfZn5vOCoSqkAgUzAzyLYWl6UXXotuul2LrdmnPzVlWhjh2k51iyaEz9L4B61PRCKtirTbSEZu+RTTpNOfipA6n5OZ140S1pNgC1LxXx3XAycVbuirXu6roIxKlnL9P4tV1NKkmpwKVZpKR1oWM8yKycKEQjWgYvjhLbWBcuS7Rs+ZHpn37agMymf6DCpFiWMVR3bpe3swLyqYZ2pDW+UgFH9YWr2lRyEnOGnebIpqnFwi3y9dovHVf7Ge/lztYWDnw417zEYOw7yI0JcmWL7vonRIWrLypK/xz7XuuGy48YxiQVCof2RMhxu9gHY88ULEA==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 15:06:20.3115
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8680975c-a366-42bf-cade-08df5d187933
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.195];Helo=[lewvzet201.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CY6PEPF0000004D.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR10MB7210
+X-Authority-Analysis: v=2.4 cv=JNuuIMKb c=1 sm=1 tr=0 ts=6b254bef cx=c_pps
+ a=as7enBq54CXVX8P5rkIU3g==:117 a=f+v6EHfkeJbVwR46tk4DMg==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=Z8NIEmU8O1QQgoT56wFK:22 a=jwouBfj2j3NM8CExmVVE:22 a=a_U1oVfrAAAA:8
+ a=PXKlXFbatZ5zGpLkesAA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfX0fMYm95zqdPE
+ ZJkGUOlVXV5Hg+yOX4dqosehJyBtK3Jsn44Pi5nsDcO4KjMxI7cHYyJTorU5pFxIwmRnmLYw2x/
+ bidaXLZZIr4xT4t00CWouUWJdb9R1m4=
+X-Proofpoint-ORIG-GUID: iEbWFwiW1a3ItAXoOxiYforajpWjTThL
+X-Proofpoint-GUID: iEbWFwiW1a3ItAXoOxiYforajpWjTThL
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfX1Y8gIlmzg42Z
+ LZXfCEYl3d8NM+SOpwCIWfwhYnO2POBoDLQtbWagG3RLIjCglcT1ewiGzzXZ2bGnOhRhq94sYmK
+ dslnDf+RKOEjEjRFvkm+Jg6y08uH2AQMxbIBQXxMSx0Kvh3V5JdaTeQPYImH0TyndM7STqEj3E3
+ TqhY5xwpxHm6rUI7WTIwVwTWrJjV2p+4dEjGNm+SRnyola9pNk0n48AHaPECXuFpguoTCJdFztE
+ XFTx5zh06m7qiFS+5XCfxH85xFhugyxBPgAGtu+CMU4Ag9t4PQRm7Q9ZqiW9qVp1J+7px9yar/7
+ sgiaGWgq7KG89r2dXCnYgU2fB4Jhnv5mS1OSYSdxEkOalEOUZFMsbRc/IVZfIU9vyc3cUDDPrS7
+ 0mQPiVBseodt6RbaWHhhBxCB5NNUZogg+OB2gaekm4wV2NdRzKpGkm5/CFuhIsN8ytLQ6aEPLy8
+ Hf2WTMepueRGNPzl29g==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 spamscore=0 clxscore=1015 malwarescore=0 adultscore=0
+ phishscore=0 lowpriorityscore=0 bulkscore=0 impostorscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180060
 
-"David Matlack" <dmatlack@google.com> writes:
-
-> On Fri Dec 11, 2026 at 2:26 PM PST, Ackerley Tng wrote:
->> "David Matlack" <dmatlack@google.com> writes:
->>
->>> On Wed Dec 9, 2026 at 8:38 AM PST, Ackerley Tng via B4 Relay wrote:
->>>> Hi,
->>>>
->>>> In an earlier RFC [1], I proposed having the kselftest harness expose a
->>>> global pointer to the current test's _metadata so KVM selftests could run
->>>> fixture teardown when an assertion fails inside shared library code.
->>>>
->>>> In that discussion, Kees welcomed tracking _metadata globally to avoid
->>>> having to pass it down into deep helper functions [2].
->>>>
->>>> Since the kselftest harness runs each test sequentially in its own forked
->>>> process, there is at most one active _metadata per process. Tracking it in
->>>> a weak process-global pointer allows ASSERT_*(), EXPECT_*(), TH_LOG(), and
->>>> SKIP() to work from any helper function or thread without needing _metadata
->>>> in scope.
->>>>
->>>> To allow clean fixture teardown on early exits from anywhere, this series
->>>> also adds test_harness_exit() in kselftest.h, backed by a weak hook
->>>> registered by kselftest_harness.h while a test is running. Tests that do
->>>> not use the harness leave the hook unset and fall back directly to exit().
->>>> Because forked children should not tear down the parent test's fixture, the
->>>> harness also records the owning PID after fixture setup completes.
+On 12/18/26 3:55 AM, Sverdlin, Alexander wrote:
+> Hi Siddharth!
+>
+> Sorry for the delayed reply...
+>
+> On Thu, 2026-12-03 at 14:43 +0530, Siddharth Vadapalli wrote:
+>> On 12/3/26 1:35 PM, A. Sverdlin wrote:
+>>> From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 >>>
->>> Could you clarify the motivating use-case for test_harness_exit()?
->>>
->>> Since each TEST_F() runs in its own forked child process:
->>>
->>>  - Process-local resources (memory, mmaps, fds, including KVM VMs and
->>>    VFIO devices) are already cleaned up by the kernel on exit().
->>>
->>>  - For host-wide / persistent state that survives child exit (like
->>>    temporary files, netns/daemons, sysfs state, etc.),
->>>    FIXTURE_TEARDOWN_PARENT() exists and handles exit(), signals, and
->>>    timeouts.
+>>> In dual-MAC mode the ALE is VLAN-aware and the Unknown VLAN register is
+>>> left at its reset value, so frames tagged with a VID the ALE doesn't know
+>>> are dropped even if the interface is promiscuous. ALE_P0_UNI_FLOOD only
+>>> helps with unknown unicast in known VLANs.
+>> Would just the following diff also work? (given that the issue seems to be
+>> with dropping packets of unknown VLANs)
+> unfortunately no, with the below patch a ping is not possible and this
+> is the whole list of additionally failed tests from
+> kernel-selftest/drivers/net/dsa/local_termination.sh comparing to my patch:
 >
-> Correction: I was wrong about timeouts. On timeout the harness SIGKILLs
-> the test's whole process group, which includes the process that runs
-> FIXTURE_TEARDOWN_PARENT(), so the parent teardown never runs.
-
-Skipping FIXTURE_TEARDOWN_PARENT() on timeout sounds like a bug to me.
-
-> It is also
-> skipped if FIXTURE_SETUP() fails partway through (no_teardown is only
-> cleared once setup completes).
+> TEST: vlan_filtering=0 bridge: Unicast IPv4 to primary MAC address   [FAIL]
+>          reception failed
+> TEST: vlan_filtering=0 bridge: Multicast IPv4 to joined group       [FAIL]
+>          reception failed
+> TEST: vlan_filtering=0 bridge: Multicast IPv6 to joined group       [FAIL]
+>          reception failed
+> TEST: vlan_filtering=1 bridge: Unicast IPv4 to primary MAC address   [FAIL]
+>          reception failed
+> TEST: VLAN over vlan_filtering=0 bridged port: Unicast IPv4 to primary MAC address   [FAIL]
+>          reception failed
+> TEST: VLAN over vlan_filtering=1 bridged port: Unicast IPv4 to primary MAC address   [FAIL]
+>          reception failed
+> TEST: VLAN over vlan_filtering=0 bridge: Unicast IPv4 to primary MAC address   [FAIL]
+>          reception failed
+> TEST: VLAN over vlan_filtering=0 bridge: Multicast IPv4 to joined group   [FAIL]
+>          reception failed
+> TEST: VLAN over vlan_filtering=0 bridge: Multicast IPv6 to joined group   [FAIL]
+>          reception failed
+> TEST: VLAN over vlan_filtering=1 bridge: Unicast IPv4 to primary MAC address   [FAIL]
+>          reception failed
 >
+> Test setup is LAN9303 connected with its CPU port to one of the cpsw_new ports,
+> while the other cpsw_new port is disabled.
 
-Is the protocol that FIXTURE_SETUP() should try to cleanup after itself?
+Thank you for the details. The usage of ALE Bypass in this patch seems to 
+be the right fix.
 
->>
->> TIL about FIXTURE_TEARDOWN_PARENT!
->>
->> The motivation for this entire series was [1]. The test injects memory
->> failures to test the memory failure path, and we need to teardown so
->> that the test host doesn't keep thinking that there's a memory failure.
->>
->> For that test,
->>
->>   * FIXTURE_SETUP creates KVM and guest_memfd
->>   * Test injects memory failure
->>   * FIXTURE_TEARDOWN cleans up KVM and guest_memfd and removes injected
->>     memory failure
->>
->> FIXTURE_TEARDOWN_PARENT() would work, mostly, for [1].
->
-> I think FIXTURE_TEARDOWN_PARENT() is actually a better fit for [1] than
-> in-child teardown. With FIXTURE_TEARDOWN_PARENT(), self is MAP_SHARED,
-> so the child can record poisoned_pfn and the parent can unpoison it
-> after the child has exited (and the VM and guest_memfd are already
-> gone). It also handles the child getting killed unexpectedly, e.g.
-> SIGBUS, which test_harness_exit() can't help with and seems like a
-> real possibility for a memory failure test.
->
+Regards,
+Siddharth.
 
-Makes sense, I agree with you.
-
->> Perhaps the second half of this series should have a different focus
->> then. At least for now FIXTURE_TEARDOWN and FIXTURE_TEARDOWN_PARENT are
->> mutually exclusive, so we have to compensate FIXTURE_TEARDOWN_PARENT by
->> manually closing those at the end of every test in the child, or just
->> always rely on process exit to clean it up for us.
->>
->> What do you think of always calling FIXTURE_TEARDOWN in the child and
->> then FIXTURE_TEARDOWN_PARENT in the parent (both instead of mutually
->> exclusive)?
->
-> Relying on process exit seems fine to me. The close() and kvm_vm_free()
-> in that teardown are not necessary since the kernel does that when the
-> child exits.
->
-
-This feels a little dirty to me :P.
-
-I think if people were running the test within some kind of
-valgrind-like memory checker we would have false failures, though you
-could say the test failure itself is the root cause.
-
-Also see [NFSD_TESTS] below where the cleanup can't be done in the
-parent.
-
-I personally don't have either use case so I'm okay to just focus on
-making _metadata global if others don't have an opinion.
-
-> So running both teardowns doesn't seem necessary right now. But what
-> about making FIXTURE_TEARDOWN_PARENT() run unconditionally, i.e.  also
-> on FIXTURE_SETUP() failure and on timeout? Then the rule would be
-> simple: host-wide state gets cleaned up in FIXTURE_TEARDOWN_PARENT(),
-> and it always runs, no matter how the child died. The parent is
-> single-threaded and the child is dead by then, so there are no threading
-> hazards, and library asserts can keep calling exit().
->
-
-Calling FIXTURE_TEARDOWN_PARENT() on timeout makes sense.
-
-> Since self starts out zeroed, parent teardown can check how far setup
-> got (e.g. if (self->poisoned_pfn)). Existing FIXTURE_TEARDOWN_PARENT()
-> users (landlock, exec, mm) would need to be audited for assumptions that
-> setup completed though.
-
-Yes, and yes it's kind of a change in SETUP/TEARDOWN protocol so we'd
-need to audit existing users.
-
-> And for timeouts the harness would need to kill
-> only the grandchild's process group and then let the middle process run
-> the teardown (probably with its own timeout).
->
->>
->> We can't always do FIXTURE_SETUP in the parent since stuff like KVM
->> tests would break, the kvm created in the parent can't be used from the
->> child.
->>
-
-[NFSD_TESTS]
->> nfsd tests starts some listeners in FIXTURE_SETUP, which won't be
->> terminated on test failure. Chuck requested a cleanup on Jeff's patch in
->> [2]. We would want some kind of cleanup from the child (which started
->> the listener) on test failure. Or we could have a new
->> FIXTURE_SETUP_PARENT that starts the listener and
->> FIXTURE_TEARDOWN_PARENT has access to that fd to stop the listener?
->>
->> Let me know if you still see value in patches 0-3 independently of the
->> later 5 patches. Thanks!
->
-> I don't have a strong opinion on making _metadata global.
->
->>
->> [1] https://lore.kernel.org/all/20260602-memory-failure-mf-delayed-fix-v4-6-a5bc7db5a9b2@google.com/
->> [2] https://lore.kernel.org/all/59d69859-6a41-40e6-957c-23159313956f@app.fastmail.com/
