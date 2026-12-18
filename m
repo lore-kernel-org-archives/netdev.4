@@ -1,63 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612465;
-	b=xbj3yv3jCB3lgaZKruK940XZsnAZkQ5TWzMECXQtJncUPiz6LWxQs52qA+3XIXMCln49
-	 MGztyO8a2jDwC692oE2TJiPx1rEkMzOhNiBLDMdvZHpKnDvB6IMKRhVe81TtTQyclPnx+
-	 4YjN/yEMm6b+G6N2YMb+FxaCifUS7+/uIeAaJ79ZzFp/lKQ8wzl+4gQiWxViPYP2CE6ud
-	 JU3nUaUu8n+r5rEo2SAuXXZeMWPONtGv6+gZz3G5fwg9BSFHJTjKt1JdzdLCCkhBTbCKE
-	 FsvoSGtFnO+CzyVPMSe3S/+NLaExD/MW9/PLLqdr47avqQyjROuTNmIrqKLh8BlTgrg==
+	t=1797612480;
+	b=T9l2ZqHbormRu14uFh8yfamZrxSfZbV+W62CnTcCXEKql0vWanizhZesE6v5cmR0cv2V
+	 bVO40wccMzinVZTF1JjdFBypeDw22ehk1b/12pZMpJmrLaPzEdoI4bZ5OpacyiTeBkMhU
+	 QJZCkQxFyddWsHjLjXGRj2M3AfEpyscyy6eR1C/JTIDtO6powbG6jhvAhlPo9Xbmiy7j3
+	 neSk4y3DTdeYBTBA1INHF9tYVD79Ix4dMZfpxFEqetSGPA04EvVJ+X9szzqwEjOfdy3Jz
+	 qkBtR1BVoQyN9/gvh4fkXyR2QTJOoFyjkhJc5jZ96dZ8N3nZlw/GNex9jX2pys2dfpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612465;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612480;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=qZL1LDwGyGx/sI+SLY/tyMKMyrO4tQIQAo3FYAqDk98=;
-	b=SwZqaFrgvSSpaWxTttSJAGrC2AkjCEHGfyiMS9jiqwYYIWxfCqAr/zGgCUcDFRh1D3WG
-	 O6IPDwOM++J+BWfjyO30tex+HeJzP34aYeqvh3L4RnhKGrMeho6vDmYknGOu1Lb4Wz4R1
-	 HVRXgLSQZSgwoE6QBfS7fzoZXTiRThLek+LkOuX1L9o8fmFFCuvgaj/2AIoJGk5hjJhOe
-	 IzJbQwiQJ0Utycp5eiiNm12+d+kLR4RNcZkkjaDru5+I27u9QsNqAqRw4hCwUNyUzSRyc
-	 b+58FGuO1CbDePnKPmFbRZQH2RzvHY8BWs/rtaAXISJKZ2eUfV9srYYim7L3qg0+kvg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SI+w9E0h8sARKkim6PzHzFC8gYa/nj/MABTQ7XMjzIU=;
+	b=fwzHblPJbpZSQbfo57U132WjRAXM9jxA3Qae3WsHOOXLYlW8/NHl9tIsCt+e3x80LBkv
+	 q71B9MM/rYR3o0RfvIk3/hQ/i2vB9aqwQRoN6TiLGMkPVnbCDlPQWZM1bjp2U5cB46qko
+	 W8sshRwsCnLUUG4SaUwXLqB5MxwcNDdxrxIIVjnOlfKRr0xl5XY3SrgyBAqUgfFoj35ds
+	 XZY4Iagk/CImclkLOBn573czn+3/A5o91/a1cryAD5MPNKgWRYyhkDgWEQeOfMdoYH5al
+	 USgAYDdhZZyVISEVaOR5C/p2jqVk3P4EGN7NH38+cj4asZhBx7dEKZ5ph2fvxSyAvcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kp0ZjSqU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfU+vrcb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D69E960A260F;
-	Fri, 18 Dec 2026 16:47:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 339A4606A698
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 16:47:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kp0ZjSqU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 778011F000E4;
-	Fri, 18 Dec 2026 16:47:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfU+vrcb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFBF51F000DD;
+	Fri, 18 Dec 2026 16:47:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797612465;
-	bh=qZL1LDwGyGx/sI+SLY/tyMKMyrO4tQIQAo3FYAqDk98=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Kp0ZjSqURN+KWOa7GWuIP2Ko7GPoO/xIO8tFZZ5imTSqUtPIFGTtM9TzW8xFffgHr
-	 Mo2WyifYuhEeaCLUY6vfT0NDN6avBqZc6yaCp0E2JS49Ct7nHOahNNPkqpgZtE1StN
-	 zdOwnC9f4SsrM6KVmT/ZNnNra03kYxjuyuyZMLdkbAxa0deqohKqPD9Erf1eu6Ypi2
-	 fKPcG8jT6xw09Oa1etUTVjLQgG4ORYvWZGeXN1HwpmlFVDzq43cLuxk4jMjnKPS7ul
-	 4JXNUgg6SmZLKNNb2pP0Mq37N+Vq0Olf9Uoy0jHWMXJjMYYwlP+IslQbHL1gUJSvNA
-	 cDzvnNxmPP+WA==
+	s=k20260515; t=1797612479;
+	bh=SI+w9E0h8sARKkim6PzHzFC8gYa/nj/MABTQ7XMjzIU=;
+	h=From:To:Cc:Subject:Date;
+	b=CfU+vrcbYeUr0LiGD1iuSRoIH5pOP+UiXQoC3eobAmKa1inFKQEGw2aPWTACe3yQG
+	 rwVCgV2TWfk94PtOvbhcz7ByOlv6SgFtBaxe8GAVKDllr8asVI87efWh5ZQ8w/M6Xk
+	 viYEuusHTRlYGoZmvwBvicqm67yT+8dCO399EyeEEQb7h79g93Hecmgjir/e99TgSj
+	 ddrnrVneKcd2eS9Fp0tSrGLJuEnZEN3IwU+3yiGEminYyre/H+zbp2EAD6TIrESP6+
+	 7hW0jaYaR1vTYUgGMCHFGsyGcF8/Ok4YU2z3sq4tINKkYScD4Zsg8DbpeBDX2Zf/vs
+	 9l8VJ20aYfNrg==
 From: Sasha Levin <sashal@kernel.org>
-To: Ioana Ciornei <ioana.ciornei@nxp.com>,
+To: Shahed Shaikh <shshaikh@marvell.com>,
+	Manish Chopra <manishc@marvell.com>,
+	GR-Linux-NIC-Dev@marvell.com,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>
-Cc: Richard Cochran <richardcochran@gmail.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	netdev@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev
-Subject: [PATCH net 3/3] dpaa2-eth: disable BH around the one-step Sync frame Tx
-Date: Fri, 18 Dec 2026 11:47:38 -0500
-Message-ID: <20261218164739.3543969-4-sashal@kernel.org>
+Cc: netdev@vger.kernel.org
+Subject: [PATCH net] qlcnic: don't sleep under RCU in qlcnic_restore_indev_addr()
+Date: Fri, 18 Dec 2026 11:47:57 -0500
+Message-ID: <20261218164757.3544212-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218164739.3543969-1-sashal@kernel.org>
-References: <20261218164739.3543969-1-sashal@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,42 +64,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-dpaa2_eth_tx_onestep_tstamp() calls __dpaa2_eth_tx() from a workqueue
-worker with BH enabled, while ndo_start_xmit() runs with BH disabled. A
-Tx from softirq on the same CPU can interrupt it, overwrite the per-CPU
-frame descriptor array and SGT cache, or deadlock on the software
-portal's spinlock with QMan before 5.0. The worker also calls
-napi_alloc_frag_align() outside softirq and ptp_classify_raw() with
-migration enabled, which lockdep and cant_migrate() report.
+qlcnic_restore_indev_addr() holds rcu_read_lock() while it configures
+the IPv4 addresses of the VLAN devices. On an SR-IOV VF this ends up in
+qlcnic_sriov_send_bc_cmd(), which takes a mutex and waits for the PF to
+reply, so the task sleeps inside an RCU read-side critical section, for
+example on "ip link set <vf> down" with an addressed VLAN on top.
 
-Disable BH around the call, after the lock is taken.
+Only hold the RCU read lock for the VLAN device lookup, and keep a
+reference on the device while its addresses are configured.
 
-Found with slockdep, a static lock-order checker, while analysing its
-report on this function. The lockdep and cant_migrate() reports came
-from a test module that runs the driver's Tx code in an x86_64 VM
-without DPAA2 hardware. The fix was tested only with that module, not
-on DPAA2 hardware or with selftests.
+Found with slockdep, a static lock-order checker. The might_sleep()
+and lockdep reports were reproduced in an x86_64 VM on a modified
+kernel: a test harness added to the driver registers a stand-in SR-IOV
+VF without QLogic hardware, and the "ip link set" case above triggers
+them. The fix was tested only with that harness, not on QLogic
+hardware or with selftests.
 
-Fixes: c55211892f46 ("dpaa2-eth: support PTP Sync packet one-step timestamping")
+Fixes: 91b7282b613d ("qlcnic: Support VLAN id config.")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
-index 6c773ee1b9f39..1e06969b9df2b 100644
---- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
-+++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
-@@ -1540,7 +1540,9 @@ static void dpaa2_eth_tx_onestep_tstamp(struct work_struct *work)
- 		 * when clean up during transmit failure.
- 		 */
- 		down(&priv->onestep_tstamp_lock);
-+		local_bh_disable();
- 		__dpaa2_eth_tx(skb, priv->net_dev);
-+		local_bh_enable();
+diff --git a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
+index 23ae76ca81dbe..b455459226d08 100644
+--- a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
++++ b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
+@@ -4082,19 +4082,22 @@ qlcnic_config_indev_addr(struct qlcnic_adapter *adapter,
+ void qlcnic_restore_indev_addr(struct net_device *netdev, unsigned long event)
+ {
+ 	struct qlcnic_adapter *adapter = netdev_priv(netdev);
++	netdevice_tracker tracker;
+ 	struct net_device *dev;
+ 	u16 vid;
+ 
+ 	qlcnic_config_indev_addr(adapter, netdev, event);
+ 
+-	rcu_read_lock();
+ 	for_each_set_bit(vid, adapter->vlans, VLAN_N_VID) {
++		rcu_read_lock();
+ 		dev = __vlan_find_dev_deep_rcu(netdev, htons(ETH_P_8021Q), vid);
++		netdev_hold(dev, &tracker, GFP_ATOMIC);
++		rcu_read_unlock();
+ 		if (!dev)
+ 			continue;
+ 		qlcnic_config_indev_addr(adapter, dev, event);
++		netdev_put(dev, &tracker);
  	}
+-	rcu_read_unlock();
  }
  
+ static int qlcnic_netdev_event(struct notifier_block *this,
 -- 
 2.53.0
 
