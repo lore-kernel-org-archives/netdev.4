@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797559066;
-	b=xqp1sg+kXC12vsk8iq+mv9Fcw/iC9Zow22eGs6uCwQN7yvJnVwn+iEl1qDvHK7G5VGOn
-	 lrAYaokxJNtTe97Y/v/h+mCyQXWM8iu8kZ6vxuidxM4vLo/nt2w2D1TX0TEeIDiu9Yh0A
-	 t693XNyuQ1pJ0NR1QIHawJFPGT1EtjZkDCFsmmGzVc+NPZK3T8suQlm6LrV5pyx1qXWQ+
-	 ccnJ7Hw4SimJjnt+H/zo7i1fXCCFhgahiY4btSbaP5udUnqYBK8Ath1sQIuMlJ/rLpRBJ
-	 +irNWtwaPvug/CXDC8ppULYZhB+6FBBCleyQUUX15sat2Um8Lgc7cRJ7hXOg60WdfCQ==
+	t=1797559068;
+	b=dcUb++/d83q24Uqt3ghOnc6PBYNObPQT4Rodw60t/JvPYW2DC7QWqLEyfAhbNkumtscd
+	 6Z04eHLTLBqRLhGrICXbq/V0nI4iTl5CBh9/n0sH6CGk+djUZ2/V6tp5d7JwdlIL8PBdn
+	 4kmdsVAlgmbsqVvZf/9G7R+ifpBEnYCLWjSccwfjUqV6Op+nD40FhUnidm11r+Nd/V72W
+	 DFWCP9HhO8sX+Wvmofe/wEKQBfl+PfKXwc5/rSWBYgCi2u+voJRLHG1B4ZvmXWDhDhKfU
+	 5PqEQEd5ol6Y8xVtyVQJb28limtLyrPlRnK1p2W+sLm7bN8shCiaB9ZGKnG3iIMDM5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797559066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797559068;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=ZB+SMIvy2CiYBHPb1HI0YpEtPgdxcfxWZPgrKG7aoyk=;
-	b=nEEvidKPhqLxp6BhoEf44yrbfRAypun1bkD3EX4KUdgAofMBqR9sE7/LWzHmcJs+pNYh
-	 a4R5JtCLwkvIlSfD04RJImwkeYN34mVgAtI1dXC8fthhXX2NotmdD3wmM17rzC2IAgZB3
-	 7i7RXYFuMzwOe8zIt+AiLtXX2gQx9YjYBs2HmAUfaHLnEVWQf0aFkMmTmAhGItGrLTBtB
-	 ZsDTzpu5K7uoc/UMkRf3WbOs2SiWEDb+4z95LBQb3LvVJn2SyzSU7JgELAAG1uOJ6i1ON
-	 Slb4tBC30Q6bwnVfbQphtYuI3NNYkUpXczGkaoyP+0AieNecnoSBa7uO50pyAOnXeCA==
+	bh=iFJ2mofVVrmB7octurvacAUjJYmK2xrbE/5rcaSlFwg=;
+	b=avAzxExS4f7k2fnBzOB2ihCUkVd52tEMnsdCr2mEgzwiiFXn/hbVMhVw2zqwBdGdpYB6
+	 LosmIXgb9IzQ1h6ihAjucOZFT1RX4+3O2BVdu/42rjdmrGGQDJo7bG3TBfMfFpsIPhWSR
+	 kO4vEeoVhIGj2CB2u2DvvK96CKo1lZ03nyTHBsAqmwsSBDrlOwBF8+RRw2cW99USlv0cr
+	 8YDY195Uju6X8+e7o2huPmbDPvuuNaYxxfOnjDEYvjmGbNxXLcGnfyHMD3YetSj+Gr2Me
+	 di3lZNxmWixzu2przrLgVyPoRoot3EQdXl6VkYLA4S1i+7pW1bo20bD43LiNdTjuL2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fNQ1I4HW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXJQyX97;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DDD3606A6B1;
-	Fri, 18 Dec 2026 01:57:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2317F606A681
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 01:57:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fNQ1I4HW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE0301F000D9;
-	Fri, 18 Dec 2026 01:57:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXJQyX97
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 650BA1F000D9;
+	Fri, 18 Dec 2026 01:57:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797559066;
-	bh=ZB+SMIvy2CiYBHPb1HI0YpEtPgdxcfxWZPgrKG7aoyk=;
+	s=k20260515; t=1797559067;
+	bh=iFJ2mofVVrmB7octurvacAUjJYmK2xrbE/5rcaSlFwg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fNQ1I4HWPkC+xb5spGKKEKw3y9CjrXkFgQ7pKhO0v9ujR0Zm6qt5reaAdR1t9a6E+
-	 RGZsOJ4ams43NzJ0wHv8nxdiIB+qMtklrtJGLI9ErdspSfOUUY1NSyqnT9jM5JelS4
-	 iYjZPgYfeNK7Sqpx+7cCAsvbTKldUUPGM8BQ9lZ7v/lQojEckAMPjLDNKBB58TTi7v
-	 13V/dZyJ48uWrWG24sSx0jf04+J9XXK2e939uu1h2rDI9wK9VXVhsf1HC+vil3+xTd
-	 z3Y1pJzi5e9B5enarF4FevMJ0nnFCQPge8m8hIJmE3q78FkOJEC0PbK4Ynv6w8LMTX
-	 nJpIMM9O790iQ==
-Subject: Re: [PATCH] nfc: nci: stop queuing cmd_work when unregistering device
+	b=mXJQyX97zIktbeEzEQHnWuaNJlrMDwPzP8QHscg3q+lL/6FucodEfIRtgiEPg0PEU
+	 4lc8lC2Wf8BeSZ2Aw6ff11IYIBqhJjZc1e8F8R3rG3I2JyRa+S2ddxi6SL77+k0xPA
+	 zOhVY0YJl/1uJiMXrFgutjhyjuTLtifHitbykvKPF8s2dTDqJb8z97kmVdk+OCgGyj
+	 8DxAi2xq+7pk+rk7+PdSQZ/febK0MPiLFNXTNzo5se1e58+WYlZtXdNVvl04zrAgyz
+	 dgn1KS8P/cYj82mCnsie5VpEFa9U42VzMAF5RmbBCjkYPhwID6ofFi98HkCx4G9Y/b
+	 q2mPLhDwj5R8g==
+Subject:
+ Re: [PATCH net] tcp: do not WARN on MSG_PEEK with a huge SO_PEEK_OFF value
 From: netdev-bot+sashiko@kernel.org
-To: naveh.me123@gmail.com
-Cc: krzk@kernel.org, kuba@kernel.org, davem@davemloft.net, edumazet@google.com,
- pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- syzbot+c2d417f06523d8133c6a@syzkaller.appspotmail.com
-Date: Fri, 18 Dec 2026 01:57:45 +0000
-Message-ID: <179755906540.3147.11806346620541473108@kernel.org>
-In-Reply-To: <20261214195737.105090-1-naveh.me123@gmail.com>
-References: <20261214195737.105090-1-naveh.me123@gmail.com>
+To: edumazet@kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, kuniyu@google.com, ncardwell@google.com, horms@kernel.org,
+ netdev@vger.kernel.org, manas@hacktron.ai
+Date: Fri, 18 Dec 2026 01:57:46 +0000
+Message-ID: <179755906699.3147.887600713031160111@kernel.org>
+In-Reply-To: <20261216135517.262000-1-edumazet@kernel.org>
+References: <20261216135517.262000-1-edumazet@kernel.org>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 0
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,171 +75,108 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The patch breaks nfcmrvl firmware download.
-- [Medium] The new NCI_UNREG check in nci_send_cmd() drops the
-  CORE_RESET_CMD that nci_close_device() sends during device…
-- [Medium] nfc: nci: nci_unregister_device() leaks queued cmd_q sk_buffs
+- [High] In tcp_recvmsg_locked() (net/ipv4/tcp.c), a blocking MSG_PEEK
+  recv() with a huge SO_PEEK_OFF can spin forever in the kernel without…
 
 --
 
-nfc: nci: stop queuing cmd_work when unregistering device
+tcp: do not WARN on MSG_PEEK with a huge SO_PEEK_OFF value
 
-This commit adds NCI_UNREG and NCI_UP/NCI_INIT state checks to
-nci_send_cmd(), nci_cmd_timer() and the cmd_timer re-arm in
-nci_cmd_work(), so that cmd_work is not queued during teardown. It also
-cancels cmd_timer and cmd_work in nci_unregister_device() before it
-destroys cmd_wq.
+This commit stops tcp_recvmsg_locked() from triggering the "TCP recvmsg
+seq # bug" WARN when MSG_PEEK is used with a huge sk_peek_off. In that
+case peek_seq ends up 2^31 or more ahead of the head skb's seq. The WARN
+now only fires for !MSG_PEEK, and the code still breaks out of the queue
+walk.
 
-Closes: https://syzkaller.appspot.com/bug?extid=c2d417f06523d8133c6a
-
-> diff --git a/net/nfc/nci/core.c b/net/nfc/nci/core.c
-> index 73e3a96470ace..a0a404e341e38 100644
-> --- a/net/nfc/nci/core.c
-> +++ b/net/nfc/nci/core.c
-
-[ ... ]
-
-> @@ -1392,6 +1399,10 @@ int nci_send_cmd(struct nci_dev *ndev, __u16 opcode, __u8 plen, const void *payl
->  	struct nci_ctrl_hdr *hdr;
->  	struct sk_buff *skb;
->  
-> +	if (test_bit(NCI_UNREG, &ndev->flags) ||
-> +	    (!test_bit(NCI_UP, &ndev->flags) && !test_bit(NCI_INIT, &ndev->flags)))
-> +		return -ENODEV;
-> +
+> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+> index 80de376a9d2ef..d1a564884c728 100644
+> --- a/net/ipv4/tcp.c
+> +++ b/net/ipv4/tcp.c
+> @@ -2738,13 +2738,16 @@ static int tcp_recvmsg_locked(struct sock *sk, struct msghdr *msg, size_t len,
+>  		skb_queue_walk(&sk->sk_receive_queue, skb) {
+>  			last = skb;
+>  			/* Now that we have two receive queues this
+> -			 * shouldn't happen.
+> +			 * shouldn't happen, unless MSG_PEEK is used
+> +			 * with a huge sk_peek_off.
+>  			 */
+> -			if (WARN(before(*seq, TCP_SKB_CB(skb)->seq),
+> -				 "TCP recvmsg seq # bug: copied %X, seq %X, rcvnxt %X, fl %X\n",
+> -				 *seq, TCP_SKB_CB(skb)->seq, tp->rcv_nxt,
+> -				 flags))
+> +			if (before(*seq, TCP_SKB_CB(skb)->seq)) {
+> +				WARN(!(flags & MSG_PEEK),
+> +				     "TCP recvmsg seq # bug: copied %X, seq %X, rcvnxt %X, fl %X\n",
+> +				     *seq, TCP_SKB_CB(skb)->seq, tp->rcv_nxt,
+> +				     flags);
+>  				break;
+> +			}
 
 [Severity: High]
-Does this break firmware download on nfcmrvl devices?
+Can a blocking MSG_PEEK recv() with a huge SO_PEEK_OFF spin in the kernel
+here without ever sleeping?
 
-nfc_fw_download() only runs when the device is down:
+The commit message says the peek "behaves like any other peek past the
+available data" and that "There is no other consequence". That holds for
+the MSG_DONTWAIT reproducer. It is less clear for a blocking socket.
 
-net/nfc/core.c:nfc_fw_download() {
+With a partly read head skb and sk_peek_off at INT_MAX, this branch is
+taken on the first skb of the walk. The loop breaks with last pointing at
+the head skb.
+
+A normal peek past the data takes a different exit. It falls through to
+the "seq # bug 2" WARN and keeps walking, so last ends up as the queue
+tail.
+
+With copied == 0, timeo > 0, no error, no shutdown and no pending signal,
+the code then reaches:
+
+tcp_recvmsg_locked() {
     ...
-	if (dev->dev_up) {
-		rc = -EBUSY;
-		goto error;
-	}
-    ...
-}
-
-nfcmrvl_fw_dnld_start() does not set NCI_UP or NCI_INIT. The nfcmrvl
-firmware download state machine then sends every step through
-nci_send_cmd():
-
-drivers/nfc/nfcmrvl/fw_dnld.c:process_state_reset() {
-    ...
-	priv->fw_dnld.state = STATE_INIT;
-	nci_send_cmd(priv->ndev, NCI_OP_CORE_INIT_CMD, 0, NULL);
-    ...
-}
-
-The call chain is:
-
-nfc_fw_download()->nci_fw_download()->nfcmrvl_nci_fw_download()->
-nfcmrvl_fw_dnld_start()
-
-Then, when CORE_RESET_NTF arrives:
-
-fw_dnld_rx_work()->process_state_reset()->nci_send_cmd()
-
-With the new check, this CORE_INIT_CMD returns -ENODEV. The caller ignores
-the return value, so the state machine stays in STATE_INIT until
-fw_dnld_timeout() calls fw_dnld_over(priv, -ETIMEDOUT). The SET_CONFIG,
-CONN_CREATE, CONN_CLOSE and PROPRIETARY_BOOT commands sent later from
-process_state_init(), create_lc(), process_state_set_ref_clock(),
-process_state_fw_dnld() and process_state_close_lc() would be rejected
-the same way.
-
-The driver seems to expect NCI exchanges outside UP/INIT here. While
-fw_download_in_progress is set, it routes RX frames around the state
-check in nci_recv_frame():
-
-drivers/nfc/nfcmrvl/main.c:nfcmrvl_nci_recv_frame() {
-    ...
-	if (priv->ndev->nfc_dev->fw_download_in_progress) {
-		nfcmrvl_fw_dnld_recv_frame(priv, skb);
-		return 0;
-	}
+			tcp_cleanup_rbuf(sk, copied);
+			err = sk_wait_data(sk, &timeo, last);
     ...
 }
 
-Would it be better to close the teardown race somewhere other than the
-exported nci_send_cmd() helper?
+and sk_wait_data() waits on:
 
-[Severity: Medium]
-Can this also drop the CORE_RESET_CMD that nci_close_device() sends
-during unregister?
+	rc = sk_wait_event(sk, timeo, skb_peek_tail(&sk->sk_receive_queue) != skb, &wait);
 
-nci_unregister_device() sets NCI_UNREG before it closes the device:
+If the receive queue holds two or more skbs, tail != head is already
+true. sk_wait_event() evaluates the condition before calling
+wait_woken(). The task does not sleep, timeo is not reduced, and the
+call returns 1.
 
-	set_bit(NCI_UNREG, &ndev->flags);
+The MSG_PEEK race check that follows is false, because nothing changed:
 
-	nci_close_device(ndev);
+		if ((flags & MSG_PEEK) &&
+		    (peek_seq - peek_offset - copied - urg_hole != tp->copied_seq)) {
 
-If the device is up, nci_close_device() then does:
+So the code hits continue and repeats the same pass with the same state.
 
-	set_bit(NCI_INIT, &ndev->flags);
-	__nci_request(ndev, nci_reset_req, (void *)0,
-		      msecs_to_jiffies(NCI_RESET_TIMEOUT));
+The loop seems to end only on a signal, a socket error, a shutdown, or
+another reader consuming the head skb. SO_RCVTIMEO never expires because
+timeo is not reduced.
 
-nci_reset_req() calls nci_send_cmd(ndev, NCI_OP_CORE_RESET_CMD, 1, &cmd)
-and ignores the result. NCI_UNREG is already set, so the new check
-returns -ENODEV and the reset is never queued.
+On preempt=none kernels, nothing in this loop appears to call
+cond_resched(). Could this lead to soft lockup or RCU stall reports? An
+unprivileged local user could reach it like this:
 
-__nci_request() has already called reinit_completion(). It therefore
-waits in wait_for_completion_interruptible_timeout() for the full
-NCI_RESET_TIMEOUT (5 seconds) while holding req_lock, and then discards
-the -ETIMEDOUT. This happens on every unregister of a device that is up.
+    queue at least two skbs on a loopback TCP pair
+    recv(s, buf, 1, 0);
+    setsockopt(s, SOL_SOCKET, SO_PEEK_OFF, &off /* INT_MAX */, ...);
+    recv(s, buf, 1, MSG_PEEK);   /* blocking */
 
-After that, ndev->ops->close() runs on a controller that was never reset.
-Some drivers have a no-op close op, such as fdp_nci_close() and
-nfcmrvl_i2c_nci_close(). On those, could the NFCC keep its last RF or
-discovery configuration after the host side has torn down its NCI state?
+The spin already existed before this patch, but it printed a WARN on
+every pass. With the WARN removed for MSG_PEEK, the spin becomes silent.
 
-Before this patch, nci_cmd_work() sent the queued reset, and
-nci_recv_frame() accepted the response because NCI_INIT was set.
+Would it be better to keep walking the queue in the MSG_PEEK case, so
+that last ends at the tail as on the normal past-data path? Another
+option is to clamp the peek offset, instead of breaking at the head skb.
 
-[ ... ]
-
-> @@ -1329,6 +1333,9 @@ void nci_unregister_device(struct nci_dev *ndev)
 >  
->  	nci_close_device(ndev);
->  
-> +	timer_delete_sync(&ndev->cmd_timer);
-> +	cancel_work_sync(&ndev->cmd_work);
-> +
->  	destroy_workqueue(ndev->cmd_wq);
->  	destroy_workqueue(ndev->rx_wq);
->  	destroy_workqueue(ndev->tx_wq);
-
-[Severity: Medium]
-Does this leave command skbs behind in ndev->cmd_q?
-
-nci_send_cmd() allocates the skb, appends it to ndev->cmd_q and then
-queues cmd_work on cmd_wq. Before this patch, destroy_workqueue()
-drained cmd_wq. A pending cmd_work would therefore still run
-nci_cmd_work(), and with cmd_cnt at 1 it would dequeue the skb and
-hand it to nci_send_frame().
-
-With cancel_work_sync() here, a pending cmd_work is dropped without
-ever running. That can happen in two ways:
-
-- A caller of nci_send_cmd() tested the flags before NCI_UNREG was
-  set, then slept in nci_skb_alloc() with GFP_KERNEL. The new flag
-  test is not serialized against set_bit(NCI_UNREG).
-
-- The device was not up, so nci_close_device() took the !NCI_UP
-  early return. That path flushes cmd_wq and deletes the timers, but
-  it never purges cmd_q.
-
-Nothing frees those skbs afterwards. nci_unregister_device() does not
-call skb_queue_purge(&ndev->cmd_q). nci_free_device() only drops
-rx_data_reassembly before kfree(ndev). Anything still on cmd_q at
-that point is leaked.
-
-Should nci_unregister_device() purge cmd_q once cmd_timer and
-cmd_work are known to be quiesced? Or is there a reason the queue is
-guaranteed to be empty here that I am missing?
+>  			offset = *seq - TCP_SKB_CB(skb)->seq;
+>  			if (unlikely(TCP_SKB_CB(skb)->tcp_flags & TCPHDR_SYN)) {
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214195737.105090-1-naveh.me123%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216135517.262000-1-edumazet%40kernel.org
