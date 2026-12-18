@@ -1,81 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584219;
-	b=MQGbQv/5M5vZtFDEJQuXf3m4naRhdpk9b0PL9bQXMmFiMG2wLyS3prutAY3ch1zbemyx
-	 FSrjDlgegjF7wz0wrjXzjiyWuA2Rr+L1jGwvVz/TT3dgBSrlSz/4XIPyIRp7B2MXlhhh7
-	 HQgciHnMShGROPuxARexw0Zwwz9xLfM5x/piPiZT2wHM609BjcQ9e2CMyre13Lr7pUSu/
-	 7EfNzCPKWw4s8T5dtghQ/w55z2CqWB/TD50e9DvP3pQeeOzNp4cks4iHwQebwKDReoshk
-	 UOQYheixj009AqYgnertIr18pQFGeALrpguGAufwpat6Vi3t+amqgY8xCwlV9aUBXCA==
+	t=1797584220;
+	b=BCqUy0iGnaaTt6es+NvSvaokt5tTOj95fAaIUKj/jMg8/xR4B6zTZAqYYtmL4Dr4UP8A
+	 HEVgB1POMTa3g2CfdmNkji/uDkUE63mXYsKY/Wz2V5Dm+IxIcAglcW6c1GIq8Tz8fYikc
+	 0A0fX2v6tpf5cPD3WX9p+Fnhm3xX5jnDh7U4o1dj8kXXb7omJBP6J9cHF/VLsWoTz6Qnb
+	 JYL03ASiFvBuYDamD8UWDF/6QYochAe5pb2MtPzuY+N9lRkzful0fDDwTmMg6sAC9az90
+	 21882DPPzyxvFPik5vnhoIIrGhG0OH2pzng5qf6WtON3tkp50H4mEZlxcqwK+fjKY7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584219;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584220;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=D7tQHRDche+mbYadlONpo0TqnhxYszh8v2j5KHUrb6o=;
-	b=iC7wpvPXmSo9uPTXbgXtbvbnukmwhZNeNfxVAvTnKEegS1zWICQnPahfCZfVEUVfT4uz
-	 ye0+BrpJacqQwJ2Ov0QpJMZGzsqfKcGSsbHG5VRcm6Al0qaRuQcImESW1d3j8Qe52ZpZz
-	 9LLx4WNKOdrV5Wk0c5V6QwWS653EMHcqptUDMC4UDupniwieIhk0azsN+zotCy2pTIA9k
-	 XRxsskIYCLufIqbxhW+t4uCrhBOO9YHkDFG8HzFDVqPjVeN5+/qY0ClzHcdaBXmDimou+
-	 +sPUwVQZ2wx2I1Uhczr1CAHznnhLcBCE+y5BFO7Sk/qDwG6zGADBE308narCVM+jRIw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5nQMNgYQmXprgSoTScPae+tv2+7NVzA0mWamcEkRLDw=;
+	b=4mv1525seHv5gjx2Itfbzpe5quSQWqWPIFrj45x8C4emrOFHawykI6SjGUhvQjunEtcv
+	 n5nUr3oVSmG7ImgdwmNa3tnx0H+waA7+ljD/TOVdR5vHgROiJ3GX9HBRppRwDPvQv/v92
+	 JLMXspkYMC/oNJAktp1Gj/t6kBwU8PWYqCl6Zs0biXcg5hS63ykey5j+dhbPNj8ZTgKVN
+	 yMq9Zv+wSpMIUbcOGCHCUNIuHAcGlkZV4Dzv2+l/zexJz8Fq5V6G8LKcCFETTFQKBn4RL
+	 ow9orw2+VHy3USZJXSoOAMHAoeN9bn7EcGijbD4FcgSGHdnjSov/ITSSQ3UOCfR7zWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wkennington.com;
 	spf=pass smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=rGmaI1GN;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=Xf3HlAoy;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A70606A32E
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 08:56:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69A70606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93E9C606A680
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 08:57:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93E9C606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=rGmaI1GN
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce1bc747a59so1524170a12.3
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 00:56:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=Xf3HlAoy
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce3ea79807fso1466728a12.2
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 00:57:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797584219; x=1798189019; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D7tQHRDche+mbYadlONpo0TqnhxYszh8v2j5KHUrb6o=;
-        b=rGmaI1GNq3v3WNrze8c544bS5pxK9n1YhuzvlxVXYY/pd0Oqn0amQtrVnMyUozGbFP
-         wU40k7G0lWNfnhfrNZL+c3xBV7ibgkGqi/UCA7xCcn7tXpuypO7P5zd/sJx/c0muE1PB
-         Gf2iAjAWMDRlANDvHnYB7dU+OvQBUb7Zfzehe0Scohmftu+nzi5gxEYsl5laNvamyNg9
-         My1VkzdUj8ByOeRONVy4V6nTr4wcNgj2ovEoCTppmwHnfdIuOSY8LBvDy2b4iunyNl1r
-         p7VCmcXvSn0uq4niQz1vItwM5Y/TUhNA9kmtCF7+RtFO6afFGy4Vw/4bZtxfkkGY/mPq
-         yvYg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797584219; x=1798189019;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=wkennington.com; s=google; t=1797584220; x=1798189020; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=D7tQHRDche+mbYadlONpo0TqnhxYszh8v2j5KHUrb6o=;
-        b=e7gw+uUNVLIX4zw3ObuyfQLDEQqHluVwQOi8v7Tq9McQM3lXBmpgkw4J9Hnv1WsYFA
-         Pj8uB71EhfufUYNk2JgC7pCtvubM3tYniIwGC0OTB/C+Fjjzsbr4KBBoxBAs5A+vFuBe
-         247HAwA06w8jpxOyUQ4l6TCNIwCuLpoMIUa8/5u/lv0N+U6oSkSYb3AxRh43isW/n9XC
-         aQJze/0G5+DnAN2omAnxPZsxTP3WRHCwrXtzlsexBugn0QcO5jwmedAYyNgZ5RJ8MN7e
-         f0siXfUqwfmS2t06bYlfxgAGWI/qFSaun6tgwV7tKXD0cZL0GZGTpEwZfNttS1prVnFR
-         o0Kw==
-X-Gm-Message-State: AB4q+uFJb3zHfWps+zP06dYwXoK5g3gLyNio4IUThCF/qfhlxRkXQwyw
-	4fzLiYaqCODxDsoSZQONYVLRl01QBHANCEC6D0FFi6zL0xySIXrh/gOozzqEHfpULeE=
-X-Gm-Gg: AZFdTZe5HKts/VYuNANTl95DAasPBwtStyLV2XCzBW0JMpX6iDXbqhWvR4D0YnjLsCz
-	fS24+eL+J6/k4e05fMj6D00aYyUZlgs+I+JmexJKaXe6G9UgRP9dYuDlCYlvq1/TD+icV3ZZBHR
-	FhxY6froTLBkpAFktVG3AbASZGq3sW+mfvodCw4AoVD6doNLD1lsLVdvLJim98fXj2US+6Pt1aJ
-	wz0qgrq0CJEHZ4KdOhdes1swzqqmQeMvDEwL3g1vUavHBATdYx7A20kxbZMdP8k8N4aDisdwXsH
-	vMVtD99LUM3WOFK6y3N8zlO8dh3c/qZJhce/dDYugPPtOl20JeJXrRMz4/WQQmi52IeyxpAPfst
-	mdxw87XRZcL3fz4+kA8FQKbf8PaCQEguk5x4sds/hSVffrcHT4kWlqkTlql6k99raq+KUaRSGdy
-	MbqHdXuYdNyuW+GDx/REQbaD9UNJ1LPW31qS35AoJQQw9WDcS6Itm6ImvvvvcslpF2lwiw8X/n+
-	sOSoMRQtkrDFF5OKAd6BY/p2sbynWoqWYL8UU3gIG8ExM9m4GQ9LZxtV024bnaNiLfPNYx1IktZ
-	T6IksNo8qReiU5UWbr6h5ZCmgiDdZ0kqUiaFk1lyomd0+IBuR9i4j/5Fy0rpxsGWCtH34ngqgf7
-	WWNEQ+aPqC1mYBJgFeoXdShuaH6J9dRDtCppwfd02iq6vpmUqrOjQ/GgL
-X-Received: by 2002:a05:6a20:c902:b0:41e:b126:1260 with SMTP id adf61e73a8af0-429ea783353mr4829854637.60.1797584218686;
-        Fri, 18 Dec 2026 00:56:58 -0800 (PST)
+        bh=5nQMNgYQmXprgSoTScPae+tv2+7NVzA0mWamcEkRLDw=;
+        b=Xf3HlAoydzbHtJxCDUbTofzcxPomeP164+DogZXx9d5pI2h6HT9QPbRbGpdkEfLcWU
+         +mD1c9PR20zNrdLtP8QiVn50Q4mLV0C75nc+sNnSIdndtl3kmAVa8qNzQC4SZ4YDxl/i
+         0c0BzN24030iEvz6huTrAzh4jKV8NB0W32Eyhm99Wp1zXqnArU+rZcmvhPIH/uy6NRGG
+         3ThU65OlYTv2z8ejxo9ElzDb3SqgkL1IxmX3yDd6mLb8ktUrfR3uUTTJOoRobGdCBGef
+         kU7LktjAXj2ZsA7b+WHYeerJYm8/6aAUHt0N0uRdOPqXDe/sYiBQAPMbnZvHaSyppDxz
+         CWjw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797584220; x=1798189020;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5nQMNgYQmXprgSoTScPae+tv2+7NVzA0mWamcEkRLDw=;
+        b=Odm+gIEHT9/OjPVzegb7QWY9C9ZdGoV/VzD8cSFkMy4rk3tOuHcZ2N6FiJXIXqYD2p
+         VsTkwS1cC3TlcjzKgsiAMw9zDrBhN5OR1IWBC3BLptPXwclQegQvsVfZ69P9U1uJCHdU
+         9MdMI7MeyqPJI1JrVhWf5BSNO1em4M9a9sfDmXwVUKtBNGIMkNYc3iCK6nm8NLjbR0p9
+         cdH69k3eNpdH+DcoCY6ysrrj/f1mjkctIg/XqZoo0q2AQWrgRJR1w4zufO5y0zx8iJPm
+         +rjbqWJ4x5GZ5egjkg3upO7crlPmhOh9/LW9KIg0paZj9mqieI1UTamCuDKZtDfblOSl
+         ksqw==
+X-Gm-Message-State: AB4q+uGbShKTZHm5qAX+WT3b6u3D+b5V1D3vjuTDIlpNsU+y6LXgctcB
+	EDjhnOHpe2MDubit2GrmLB32mEWIZZqpztYEB/ldwVh7QocX616fm/ALOBYp7dWCn0I=
+X-Gm-Gg: AZFdTZdV+7zG1nTVi29egBiZ603WISiDoogB0GhvyQj/5BFXxloiX/GEpxditPCudad
+	FSBOpYZjl9vkqTtChVN8QXddjOqHXCQeU3czBU0ts7oXgBsHJjfY4a2XEqGJ804J4wKhN9lNHbS
+	y7fwSmgzKgSxQg+h+j9rFy4s2rZulGvWa7W6zu5NSYADY/ox0Ye7JBY48mqywKOOCmJApn7X5Jo
+	oxv6B9uwn1AKBcm7e281t6vnupXNKz1UP5qAfGFW6Quj80HICAsT3fo18FhPs+Z9LLgzqvjl1bY
+	aUCZygFng59mFLd3u/7zhSPZILK6JONl91+LoMXqJ8sl77QbUMDhIDRwHbVfkt1nI+XU81udMLu
+	VxQ5YV7zgqRX9wRMPHjukCDzkQsIALaeXTS0I5UcBNfJz2aVnZ+36gZSfFo5AHTtT3t4OBEmEgv
+	gC5O8VlG/d9hFoUk4lvAob7S/4HxhsUcNDLDXKRpC6BTLgdm4HKn7GykEXaKSPPxqhb1nkXWEQ+
+	XZUuq8eThfWteKEbArYeRwV+q0BpHtK6cXmuDP4mcozUG0GNKpAp889pHptJ6BOiO5LWVzfekJw
+	eorELrLzX2/Aj+TC5rLKQZJZF17wAufG/UBpXVpswH6nlIkFOWdSKjUIAIxFXfcci7v/6WZYLWM
+	o8VCV9XKf2Sz+xpy9FBs9FZpJG4TObAVCc7df
+X-Received: by 2002:a05:6a21:6116:b0:426:6a79:e674 with SMTP id adf61e73a8af0-42b453d80f9mr1374396637.39.1797584219841;
+        Fri, 18 Dec 2026 00:56:59 -0800 (PST)
 Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8fdd5sm8023304a12.26.2026.12.18.00.56.58
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8fdd5sm8023304a12.26.2026.12.18.00.56.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 00:56:58 -0800 (PST)
+        Fri, 18 Dec 2026 00:56:59 -0800 (PST)
 From: "William A. Kennington III" <william@wkennington.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -91,10 +93,12 @@ Cc: netdev@vger.kernel.org,
 	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
 	linux-aspeed@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net 00/13] net: ftgmac100: Fix TX SG, reset/locking races, and Aspeed RMII SCU reset
-Date: Fri, 18 Dec 2026 08:56:43 +0000
-Message-ID: <20261218085656.3904602-1-william@wkennington.com>
+Subject: [PATCH net 02/13] net: ftgmac100: Honor gfp argument in ftgmac100_alloc_rx_buf()
+Date: Fri, 18 Dec 2026 08:56:45 +0000
+Message-ID: <20261218085656.3904602-3-william@wkennington.com>
 X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
+In-Reply-To: <20261218085656.3904602-1-william@wkennington.com>
+References: <20261218085656.3904602-1-william@wkennington.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,71 +110,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-We have been carrying earlier versions of several of these ftgmac100
-fixes in production on Aspeed BMC fleets for years as we hit TX hangs,
-reset/locking races, and RMII SCU reset regressions on real hardware.
-Those downstream fixes went through multiple internal review and
-refactoring cycles (cross-checked against the Faraday FTGMAC100 and
-Aspeed AST2400/AST2500/AST2600/AST2700 datasheets) and evolved into
-this upstream series, which also eliminates the need for downstream
-workarounds such as disabling NETIF_F_SG or enlarging default ring
-sizes.
+ftgmac100_alloc_rx_buf() takes a gfp_t parameter so callers in process
+context (ftgmac100_alloc_rx_buffers() during open and reset) can pass
+GFP_KERNEL while NAPI RX replenishment passes GFP_ATOMIC. However, it
+calls netdev_alloc_skb_ip_align(), which hardcodes GFP_ATOMIC and
+ignores gfp.
 
-Summary of fixes:
-- Hardware register & allocation fixes (patches 1-2): restore AST2600 MAC58
-  (TM) in ftgmac100_init_hw() across SCU resets, and honor the gfp argument
-  in ftgmac100_alloc_rx_buf().
-- Scatter-gather TX & ring fixes (patches 3-7): free TX descriptors in ring
-  order to avoid wrapped SG skb UAF and reset ring pointers cleanly, reload
-  nr_frags after ftgmac100_prep_tx_csum(), validate the IPv4 header before
-  reading protocol (with eth_skb_pad() after csum prep), count TX stats once
-  per multi-fragment packet, and reject TX rings smaller than TX_THRESHOLD.
-- Reset, locking, and NC-SI fixes (patches 8-13): remove obsolete
-  ndo_poll_controller, serialize resets against interrupts/NAPI/reset paths
-  without rtnl_lock deadlocks or MACCR/MAHT races, preserve pause frames on
-  NC-SI fixed PHY, guard optional SCU resets (skipping when embedded MDIO
-  shares the reset domain and handling reset failures safely), and restore
-  MAC_MADR/MAC_LADR after probe clock enable.
+Use __netdev_alloc_skb_ip_align() so process-context callers can
+reclaim memory instead of failing under memory pressure.
 
-Hardware verification:
-- Four AST2600 platforms (5.15 backport, including dual-MAC NC-SI and 1Gbps
-  fixed-link) and one AST2700A2 platform (6.18 backport): verified 128/128
-  rings, NETIF_F_SG enabled, TM=0x18000000, IER=0x0000019D, 15k real
-  multi-fragment zero-copy SG TX packets (64B-1440B) + 16 MiB TCP SG streams,
-  concurrent multicast/ring-reset/TX stress races, unbind/rebind MAC
-  preservation, link flaps, and warm reboots with zero errors or dmesg
-  warnings.
-- Compiled against mainline (W=1 KCFLAGS=-Werror, CONFIG_NETPOLL=y/n,
-  CONFIG_NET_NCSI=y/n, arm and arm64).
+Fixes: 7b49cd1c9eca ("ftgmac100: Directly receive into sk_buffs")
+Signed-off-by: William A. Kennington III <william@wkennington.com>
+---
+ drivers/net/ethernet/faraday/ftgmac100.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Related patches sent separately to their respective trees:
-- clk: "clk: aspeed: Add dummy read after reset deassert" (independent,
-  https://lore.kernel.org/r/20261218084215.3874832-1-william@wkennington.com)
-- net-next: "net: ftgmac100: Segment SoC quirks via match_data flags"
-  (cleanup refactor on top of this series)
-- aspeed/dt: "ARM: dts: aspeed: g6: Add resets to MAC nodes" (depends at
-  runtime on this series landing first)
-
-William A. Kennington III (13):
-  net: ftgmac100: Program AST2600 TM register in ftgmac100_init_hw()
-  net: ftgmac100: Honor gfp argument in ftgmac100_alloc_rx_buf()
-  net: ftgmac100: Free TX buffers in ring order and reset pointers on
-    ring init
-  net: ftgmac100: Reload nr_frags after TX checksum preparation
-  net: ftgmac100: Validate IP header before reading protocol in TX csum
-  net: ftgmac100: Count TX stats once per multi-fragment packet
-  net: ftgmac100: Reject TX ring sizes too small for TX_THRESHOLD
-  net: ftgmac100: Remove obsolete ndo_poll_controller
-  net: ftgmac100: Serialize reset against interrupts and NAPI
-  net: ftgmac100: Fix rtnl_lock deadlock and serialize reset paths
-  net: ftgmac100: Preserve pause frames on NC-SI fixed PHY
-  net: ftgmac100: Guard optional SCU reset and handle reset failure
-    safely
-  net: ftgmac100: Restore MAC address after probe clock enable
-
- drivers/net/ethernet/faraday/ftgmac100.c | 484 +++++++++++++++--------
- 1 file changed, 322 insertions(+), 162 deletions(-)
-
+diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
+index 3bda9eac81530..b1e850abab660 100644
+--- a/drivers/net/ethernet/faraday/ftgmac100.c
++++ b/drivers/net/ethernet/faraday/ftgmac100.c
+@@ -440,7 +440,7 @@ static int ftgmac100_alloc_rx_buf(struct ftgmac100 *priv, unsigned int entry,
+ 	dma_addr_t map;
+ 	int err = 0;
+ 
+-	skb = netdev_alloc_skb_ip_align(netdev, RX_BUF_SIZE);
++	skb = __netdev_alloc_skb_ip_align(netdev, RX_BUF_SIZE, gfp);
+ 	if (unlikely(!skb)) {
+ 		if (net_ratelimit())
+ 			netdev_warn(netdev, "failed to allocate rx skb\n");
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
