@@ -1,84 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605106;
-	b=VktMbicaZjVZ7iMkbGPSMHsAhQZzLXX7vwVS4LLz+F3UzCF8E6MqwrfT0jrD6SYEEztv
-	 /u/U5j8jLN79VPeerxJBDQNU+chc5pw0xrXLuVlBaZyAHl+cNVU+l1u4HZkK1ECAF8sGn
-	 Exe4ceRS/jtEl9TlnIFasAESqxeatVqAXckeR5I/LfWMsHT++jlLaCRjMYy+v3n3jTu3d
-	 gxszID8If535N4Xa7lzXCSr/JMe2evswnIQLJHJsKGpiEPLBqIqXTdSM/R23liCjCrY+x
-	 nsM7KYlT2eUxV7KKP4PalLl72VJKVJs6zt8pgcdku+89hBC/XDS7U1906nDMPrZtppA==
+	t=1797605339;
+	b=l62nkpZwqPi6JzhpSs6UOT41uCzlyBTkUyNBHr2aAZbx2dVDdZQCcOn9/5jzirSs7ZbX
+	 LdQa2bgDzesn3XSD9Sqw3pr6jP43mKqWQxLWwkfcnkz0VUr8MR9MsK0307mamaJ6GRjPd
+	 6b7DksA4dNDc6dv2XsfxK8VyrZt0xkWi+/e+wnld9gRKHCGkuFYQNhECOElVSPJ3at5r1
+	 SJViJj34VCfYIL6FllAvQp+l52PntA1fj3il9T1R+8dNNMAdlZcTzdaP61Tc37UV3p+pO
+	 gPGW0Zf1nFWNsFzffDWrGndZ/RBsLOnULxV+290K8lJy5moDptLZvGWGXAtnQ1iY2jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605106;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=C/RwcJk4LlK8I9mDKQ+u6Rs8nZMIpywkMETKvwEg6E0=;
-	b=5d1sIquuvkWN/KtleqBTzhNAnP4oKHlNHW1zxMvk6ZNCFoyUVB3k6ldbsLb8MBSRvUw3
-	 RgGBbFeYD46nT0qK3yQSN3vkK0+Ow6F0GVsowg/1MTrTAbWyy4wf6CC0H9l+D+Vj57XwD
-	 OzugbSAl6xik/Vk4JTo6QNnIybAmoE0uR1qi6UdRjMZILa+SDoFPAkYm6RcAc5phXM5PF
-	 kdL3yxVARatG1QrjchAzPI3IJYQDtU4P0BYlyGG4c9oxGxjwNuOT9lxPfMkt/4OWU+pfN
-	 5pJInQMuh3xfTlG4mywu1q146iFVv2jJN/GeCvnWkycHBfZ8yRVwjbgsRypEYuD9dfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605339;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=9C5g1/heO1u68RLqTok/d2zEQQfgknuDA+bTl4UFAyM=;
+	b=HJS4PWQKwCLyzBPm6c1M3SDUHd7GYkU3/cWtGfaEsvinFNgspJ9qHVZJQ/hPqdmZlgqx
+	 3t7oFTGDolLcHRCgwJmP6fv0q/Hsg5OlMVQJ6tP2teF+czDgRhssIeuwQQCIsxomIXvni
+	 QS8KSuw67RIpuzDIoDDIdOZrr7zprdiJZ5+M/GJ84a/zc7DY1YBx8noGvTB1OsqtlZ0Z+
+	 SqJu7UT8A/uoxZPCW+40MWsP4NSUN6yXjd11LATXZ/XvaXxD4AWYfTNK+nkrhwPSXZgo2
+	 muG1uuvMDTJMRA4DuXqernRv6Wz9x59W+zq01a0QLd7kMsZ249SgT2U74iEtJc/UeWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BpGgUGsq;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZaqtOAL6;
+	arc=none smtp.remote-ip=91.218.175.145
+Received: from mta0.migadu.com (out-145.mta0.migadu.com [91.218.175.145])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D2B606A333;
-	Fri, 18 Dec 2026 14:45:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4D2B606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEA81606A32E
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 14:48:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEA81606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BpGgUGsq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797605106; x=1829141106;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=C/RwcJk4LlK8I9mDKQ+u6Rs8nZMIpywkMETKvwEg6E0=;
-  b=BpGgUGsqM+Th1AktiUewaHs6KchSo2TtHnRv0lKoJlmKf3sysVMr509S
-   Pv0r2uEnySuK7nsMCVIoiZDafghvoRlXFvwBTP0emRYHsgonq2xCxsf9A
-   Dyd5XQANikabtcmNvUJerjNDMR2WxhzbuCuq6LSdILHVpcy5WihgVSTX3
-   dkyra6ch0SWhxgqOmRkBhAdAcfByAjIw6ngGPZB0ZwWvn1MEMHhDJj+H2
-   ixR92d7Xz89/PDWi5V86WWOnljqpOBwoc7MAdLVFpnS8SOC0j/9y4Yo/5
-   q0o5qjFv724jh1eVVpNpfzxsJe292ATtg1B1jo2UYBe2SDcxNI+YhqLL4
-   g==;
-X-CSE-ConnectionGUID: O+47kw7iQxuIsTL55v/Hlw==
-X-CSE-MsgGUID: 720+8kz1T/WKPSEfy6kBbg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6645003"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6645003"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 06:45:06 -0800
-X-CSE-ConnectionGUID: OCi53W/jQ4KMBr030y8pXg==
-X-CSE-MsgGUID: aA0JaWnnTpmfI/1tqtr1qw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17943686"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 18 Dec 2026 06:45:02 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xeZCd-000000004dJ-1ubH;
-	Fri, 18 Dec 2026 14:44:59 +0000
-Date: Fri, 18 Dec 2026 15:44:04 +0100
-From: kernel test robot <lkp@intel.com>
-To: Vikas Gupta <vikas.gupta@broadcom.com>, davem@davemloft.net,
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
-	andrew+netdev@lunn.ch, horms@kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com,
-	vsrama-krishna.nemani@broadcom.com,
-	rajashekar.hudumula@broadcom.com, dharmender.garg@broadcom.com,
-	ajit.khaparde@broadcom.com, Vikas Gupta <vikas.gupta@broadcom.com>
-Subject: Re: [PATCH net-next v2 5/8] bnge: keep NQs across open and close
-Message-ID: <20261218154113.xT2x6EJb-lkp@intel.com>
-References: <20261218055227.1230321-6-vikas.gupta@broadcom.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZaqtOAL6
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=aFD9FFTAaUVX94SHQe8Kjxx9PIeaihyg7UeC6I2N7D8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797605336; v=1; x=1798210136;
+ b=ZaqtOAL6fT27+DkRn00KijrOM/u12IM+D3S/Wg/6yvNFLIYkA3Gl34xGthNctpeX8r8O3PHu
+ RjlwYoioZd9mt7oqJ0P0CN4Iwf4QgAKseLHZoLHG8bdndwma0kyBnsde6oFNVj3yYXE3WaVB1VN
+ lpX1NP2c4xw2d7THIunRJx4E=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 752be919877b1e14;
+	Fri, 18 Dec 2026 14:48:56 +0000
+X-Mizu-Trace-ID: 752be919877b1e14
+X-Migadu-Flow: FLOW_OUT
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Cc: Jiri Pirko <jiri@resnulli.us>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	Vadim Fedorenko <vadim.fedorenko@linux.dev>
+Subject: [PATCH net-next v2] ice: make devlink param to configure misc ITR
+Date: Fri, 18 Dec 2026 14:48:46 +0000
+Message-ID: <20261218144846.3040308-1-vadim.fedorenko@linux.dev>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -88,58 +73,192 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218055227.1230321-6-vikas.gupta@broadcom.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Vikas,
+ICE driver processes Tx hardware timestamps in the misc hardirq.
+Even at 50us the hardware holds ready timestamps long enough to cap
+the Tx timestamp rate on high pps rates. Make the rate configurable
+through devlink param with the range of 24 to 124 us keeping 50 us
+as default. The low limit of 24 us was figured during extensive tests
+and lower values showed no improvements.
 
-kernel test robot noticed the following build errors:
+Acked-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Signed-off-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+---
+ Documentation/networking/devlink/ice.rst      |  3 +
+ .../net/ethernet/intel/ice/devlink/devlink.c  | 96 ++++++++++++++++++-
+ drivers/net/ethernet/intel/ice/ice_txrx.h     |  1 +
+ 3 files changed, 99 insertions(+), 1 deletion(-)
 
-[auto build test ERROR on net-next/main]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Vikas-Gupta/bnge-rename-bnge_napi-to-bnge_nq_info-and-bnapi-to-bnq/20261218-112218
-base:   net-next/main
-patch link:    https://lore.kernel.org/r/20261218055227.1230321-6-vikas.gupta%40broadcom.com
-patch subject: [PATCH net-next v2 5/8] bnge: keep NQs across open and close
-config: riscv-randconfig-2003-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218154113.xT2x6EJb-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218154113.xT2x6EJb-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218154113.xT2x6EJb-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> drivers/net/ethernet/broadcom/bnge/bnge_netdev.c:3138:13: error: call to undeclared function 'bnge_nq0_vector'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-    3138 |         enable_irq(bnge_nq0_vector(bn));
-         |                    ^
-   drivers/net/ethernet/broadcom/bnge/bnge_netdev.c:3138:13: note: did you mean 'bnge_nq_vector'?
-   drivers/net/ethernet/broadcom/bnge/bnge_netdev.c:1461:21: note: 'bnge_nq_vector' declared here
-    1461 | static unsigned int bnge_nq_vector(struct bnge_net *bn,
-         |                     ^
-   drivers/net/ethernet/broadcom/bnge/bnge_netdev.c:3432:24: error: call to undeclared function 'bnge_nq0_vector'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-    3432 |         unsigned int vector = bnge_nq0_vector(bn);
-         |                               ^
-   2 errors generated.
-
-
-vim +/bnge_nq0_vector +3138 drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-
-  3130	
-  3131	/* Hand NQ0 from nq0_work to NAPI. NQ0's NAPI was already enabled by
-  3132	 * bnge_enable_napi(). The caller keeps NQ0's IRQ disabled; it is re-enabled
-  3133	 * here.
-  3134	 */
-  3135	static void bnge_nq0_wq_to_napi(struct bnge_net *bn)
-  3136	{
-  3137		set_bit(BNGE_STATE_NQ0_NAPI, &bn->state);
-> 3138		enable_irq(bnge_nq0_vector(bn));
-  3139	}
-  3140	
-
+diff --git a/Documentation/networking/devlink/ice.rst b/Documentation/networking/devlink/ice.rst
+index 792e9f8c846a..e2294a6740fe 100644
+--- a/Documentation/networking/devlink/ice.rst
++++ b/Documentation/networking/devlink/ice.rst
+@@ -104,6 +104,9 @@ Parameters
+         one port capacity at cost of the another. User needs to disable
+         local forwarding on one of the ports in order have increased capacity
+         on the ``prioritized`` port.
++   * - ``misc_interrupt_rate``
++     - runtime
++     - Set the misc interrupt rate.  The range is from 24 to 124 us
+ 
+ Info versions
+ =============
+diff --git a/drivers/net/ethernet/intel/ice/devlink/devlink.c b/drivers/net/ethernet/intel/ice/devlink/devlink.c
+index 5a69f0f8a7bc..c556c474fbb1 100644
+--- a/drivers/net/ethernet/intel/ice/devlink/devlink.c
++++ b/drivers/net/ethernet/intel/ice/devlink/devlink.c
+@@ -1639,10 +1639,84 @@ static int ice_devlink_enable_rdma_validate(struct devlink *devlink, u32 id,
+ 	return 0;
+ }
+ 
++static int ice_devlink_misc_irq_rate_get(struct devlink *devlink, u32 id,
++					 struct devlink_param_gset_ctx *ctx,
++					 struct netlink_ext_ack *extack)
++{
++	struct ice_pf *pf = devlink_priv(devlink);
++	struct ice_hw *hw = &pf->hw;
++	u32 val;
++
++	if (!ice_pf_state_is_nominal(pf)) {
++		NL_SET_ERR_MSG_MOD(extack, "The device is not ready");
++		return -EPERM;
++	}
++	
++	val = rd32(hw, GLINT_ITR(ICE_RX_ITR, pf->oicr_irq.index));
++	if (val == U32_MAX) {
++		NL_SET_ERR_MSG_MOD(extack, "The bus is not ready");
++		return -ENXIO;
++	}
++	val <<= ICE_ITR_GRAN_S;
++	if (val > U8_MAX) {
++		NL_SET_ERR_MSG_MOD(extack, "Wrong value read");
++		return -E2BIG;
++	}
++	ctx->val.vu8 = val;
++
++	return 0;
++}
++
++static int ice_devlink_misc_irq_rate_set(struct devlink *devlink, u32 id,
++					 struct devlink_param_gset_ctx *ctx,
++					 struct netlink_ext_ack *extack)
++{
++	struct ice_pf *pf = devlink_priv(devlink);
++	struct ice_hw *hw = &pf->hw;
++
++	if (!ice_pf_state_is_nominal(pf)) {
++		NL_SET_ERR_MSG_MOD(extack, "The device is not ready");
++		return -EPERM;
++	}
++
++	wr32(hw, GLINT_ITR(ICE_RX_ITR, pf->oicr_irq.index),
++	     ITR_REG_ALIGN(ctx->val.vu8) >> ICE_ITR_GRAN_S);
++	ice_flush(hw);
++
++	return 0;
++}
++
++static int
++ice_devlink_misc_irq_rate_validate(struct devlink *devlink, u32 id,
++				   union devlink_param_value *val,
++				   struct netlink_ext_ack *extack)
++{
++	struct ice_pf *pf = devlink_priv(devlink);
++
++	if (ice_is_safe_mode(pf)) {
++		NL_SET_ERR_MSG_MOD(extack, "The device is in safe mode");
++		return -EPERM;
++	}
++	if (!IS_ALIGNED(val->vu8, ICE_ITR_GRAN_US)) {
++		NL_SET_ERR_MSG_FMT_MOD(extack,
++				       "ITR granularity is always %ld us",
++				       ICE_ITR_GRAN_US);
++		return -EINVAL;
++	}
++	if (val->vu8 < ICE_ITR_40K || val->vu8 > ICE_ITR_8K) {
++		NL_SET_ERR_MSG_FMT_MOD(extack,
++				       "ITR is between %d and %d us",
++				       ICE_ITR_40K, ICE_ITR_8K);
++		return -EINVAL;
++	}
++	return 0;
++}
++
+ enum ice_param_id {
+ 	ICE_DEVLINK_PARAM_ID_BASE = DEVLINK_PARAM_GENERIC_ID_MAX,
+ 	ICE_DEVLINK_PARAM_ID_TX_SCHED_LAYERS,
+ 	ICE_DEVLINK_PARAM_ID_LOCAL_FWD,
++	ICE_DEVLINK_PARAM_ID_MISC_IRQ_RATE,
+ };
+ 
+ static const struct devlink_param ice_dvl_rdma_params[] = {
+@@ -1683,6 +1757,16 @@ static const struct devlink_param ice_dvl_sched_params[] = {
+ 			     ice_devlink_local_fwd_validate),
+ };
+ 
++static const struct devlink_param ice_dvl_misc_irq_rate_params[] = {
++	DEVLINK_PARAM_DRIVER(ICE_DEVLINK_PARAM_ID_MISC_IRQ_RATE,
++			     "misc_interrupt_rate",
++			     DEVLINK_PARAM_TYPE_U8,
++			     BIT(DEVLINK_PARAM_CMODE_RUNTIME),
++			     ice_devlink_misc_irq_rate_get,
++			     ice_devlink_misc_irq_rate_set,
++			     ice_devlink_misc_irq_rate_validate),
++};
++
+ static void ice_devlink_free(void *devlink_ptr)
+ {
+ 	devlink_free((struct devlink *)devlink_ptr);
+@@ -1791,11 +1875,16 @@ int ice_devlink_register_params(struct ice_pf *pf)
+ 	if (status)
+ 		goto unregister_rdma_params;
+ 
++	status = devl_params_register(devlink, ice_dvl_misc_irq_rate_params,
++				      ARRAY_SIZE(ice_dvl_misc_irq_rate_params));
++	if (status)
++		goto unregister_msix_params;
++
+ 	if (hw->func_caps.common_cap.tx_sched_topo_comp_mode_en)
+ 		status = devl_params_register(devlink, ice_dvl_sched_params,
+ 					      ARRAY_SIZE(ice_dvl_sched_params));
+ 	if (status)
+-		goto unregister_msix_params;
++		goto unregister_misc_irq_params;
+ 
+ 	value.vu32 = pf->msix.max;
+ 	devl_param_driverinit_value_set(devlink,
+@@ -1813,6 +1902,9 @@ int ice_devlink_register_params(struct ice_pf *pf)
+ 
+ 	return 0;
+ 
++unregister_misc_irq_params:
++	devl_params_unregister(devlink, ice_dvl_misc_irq_rate_params,
++			       ARRAY_SIZE(ice_dvl_misc_irq_rate_params));
+ unregister_msix_params:
+ 	devl_params_unregister(devlink, ice_dvl_msix_params,
+ 			       ARRAY_SIZE(ice_dvl_msix_params));
+@@ -1831,6 +1923,8 @@ void ice_devlink_unregister_params(struct ice_pf *pf)
+ 			       ARRAY_SIZE(ice_dvl_rdma_params));
+ 	devl_params_unregister(devlink, ice_dvl_msix_params,
+ 			       ARRAY_SIZE(ice_dvl_msix_params));
++	devl_params_unregister(devlink, ice_dvl_misc_irq_rate_params,
++			       ARRAY_SIZE(ice_dvl_misc_irq_rate_params));
+ 
+ 	if (hw->func_caps.common_cap.tx_sched_topo_comp_mode_en)
+ 		devl_params_unregister(devlink, ice_dvl_sched_params,
+diff --git a/drivers/net/ethernet/intel/ice/ice_txrx.h b/drivers/net/ethernet/intel/ice/ice_txrx.h
+index 5e517f219379..9d54b69d76d7 100644
+--- a/drivers/net/ethernet/intel/ice/ice_txrx.h
++++ b/drivers/net/ethernet/intel/ice/ice_txrx.h
+@@ -230,6 +230,7 @@ struct ice_pkt_ctx {
+ #define ICE_TX_ITR	ICE_IDX_ITR1
+ #define ICE_ITR_8K	124
+ #define ICE_ITR_20K	50
++#define ICE_ITR_40K	24
+ #define ICE_ITR_MAX	8160 /* 0x1FE0 */
+ #define ICE_DFLT_TX_ITR	ICE_ITR_20K
+ #define ICE_DFLT_RX_ITR	ICE_ITR_20K
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.52.0
+
