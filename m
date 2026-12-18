@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797579221;
-	b=r7SjOCoReijJdRAPOcxYHyHch2ebVxSn6W6kY+eDZ31F5WPtwaQ+HH7PYRVVPR6FKqE8
-	 pF6Md+VTinSVMifqV7Fz80XzIipZ1JUoZkzbdba6oE4eBISovhTxf8mEjFF6/gm3S/4ar
-	 +Ev4Hr1WNsL7cUCGSHdBe4WpgnllG1IgjNmDsjUQcHCAXAd5H0PqSAgkmfn5rIUlGLUPj
-	 XnnIS6jIOHMDEPQK+1DhU2KRzHMbE+wEUAOUK82+gxixM5sBdm73h3vMfvG/JZKfa/94z
-	 yGOJzax4o0NHnwMaoZQNrk5uAYNG8NtXnnj8Ei0gG4q+RYIz/MgPAJ3AjEvlzDddUbQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797579221;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=UyGhiMV/kaDhX72JLQ5m0mDoHP1JVSXWPRE9D/8eTmI=;
-	b=0OK54SZ8H3pNIk2AumzuS3J+W6BXVcYz4lwHoi2QHDEFxrsPeGSdwq6+38SwDCYDU46y
-	 k8nASFE3oAyM0pi1n0GpyMcG+oJdKr6JFRSs1cwXOoAVjlahkvYWTPu+Q82uIE3B2TVDi
-	 CcZ5bSOJv5S5i9XR7OdndCltEcVKxAdKXAb7ISo5Qr0RhCsp7y55lkFjuztalvXs6TbPp
-	 qlzn/EhMQFM+J9YENfXaMLYLi+7uKgTWc9nYydVkkEMdgdJ+cJEb696Jw8eZ8s4Rl5+Vp
-	 jejkk+ct/qliqvCYpRjpWJV+3unyYJY5b8Kuwxd8d/N91dXAiqHHiX2RZ3vXfmdTYKg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SuTjpF2p;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF74E606A32E;
-	Fri, 18 Dec 2026 07:33:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SuTjpF2p
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797579221;
-	b=IBDZrUBSDLScT54ec3O8QKcCL72PCeyJxejDz1W+ijZID+nfvT1DjLS3qvy1KSRg5L17
-	 q3SheeNFHPM8uvX942dKcKL6mdmWsTHt3fGvR+axEIG+sXhakAFk1wije0DyTfVforjHP
-	 c/MPf8ldO8GmQGzxMWTIQxBESLHb5aN4OcvLGaCIVvSIEbtHx+ansxX3awv0qpFHREddL
-	 BXlcc+Ygblx1ZlbYjKu9DByvrIcgMLFam824pi6N6wIS+bpXGw5REVVoFm4GlcmI50nYy
-	 /aN74MIBKSyv7xpAvQJidPCUgGghPjW9lnLBSpD89Be1jgqKQHZ0szpX9dUPLeAGM7A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797579221;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=UyGhiMV/kaDhX72JLQ5m0mDoHP1JVSXWPRE9D/8eTmI=;
-	b=BZQhbcdrS2AM5EQ6Y2GzgvBbLkapB6GXEXLl/wWdaLaRIeQni3vuIRJyQo6X5H+ES+mD
-	 3ikPWJLPj/rO9wKd4ZDbm85gQoe/HaSR28BpHS3byi+tC2U6nmBct+zs1TLC4hI6ATNKG
-	 ozUEe7QJRWs7twbCYNXR8JV8rESutAsOc+W9ldfoQnWOzf4TyN1RtIfa5KEosENaYYvTF
-	 CwaV5NDudd/PVPhtPFfK+rU3E1Xvme1JvnwRLmThPwUjl8rgkfQv56WE0LNM82ZLa5Nes
-	 xydBZKq+00o2oYDt0tOT1osEPP2P2oNi/fuaiTI+SOqM2iFw2YPqdirfhPjf+OizBXQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797579798;
+	b=QD1H37/2BNvkUEeBDqwhqwLAKprnu6aBG6/4V511RzVIHPVVEBV4iYFxctWKepfrNq5D
+	 MUK68I9nIJtl7QyMVyGbVz4NqljanBN3OXTnVA/IhwK2qOY7YWzMAbhF+TUQ0mGiUFrvt
+	 z7k8KHSKFkSt9PuPoBqN0Dk8o+ALmUW5Kg6s9PKhFYRzDtL2IXhsmleU3rwl/WhypnMTc
+	 Syjw2KNTozTtI77t3DeNCOFB9PxMtnzksIPtdT7+34M7vKvsvLyn5k0xQcH1wmoQOlFn2
+	 URQ6UXmzCQ28uNn4CjHgYMC8077R66GNCuO/HHbtahu5GzhYzmLMT9p05XTr5YfI9kw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797579798;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=CakRLORMUDM1v0Frjey6BbvkNyARi20j0A3/xJHJv1w=;
+	b=oMXzj/ajnTPLqqui3vjAuSfq9DnrH0yL+uw+/gG9s73Zdl1VirAHVOECstnPEbt0NdBk
+	 fpSsprjYbeyGwdXr2NXzSLAtcg3JUTHuKSS6S9q3/KBD6vv9pTAWGnUQnSoNOAmYWcnz2
+	 0VszsvXgT8CbBMq/ybsnxtEuTiKcj3BtiDqY7PsrKWB5EhDVDmmuZCTOixRHbUdQpkZme
+	 3q01Y/fCyeKkuJPjw//ncWMhHxjoJPMRP8h6+f/CjUb+lAFPtoxTOPLtSLp9yR97zA+vv
+	 9+/WWTMFQ1STRIphwD2ylLOfc4BtI5YWGFqIVzDXIRhxAt3Ksj248DWtw2ZgZLqaowA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LB5SxaCL;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D75AA1F000D9;
-	Fri, 18 Dec 2026 07:33:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797579221;
-	bh=UyGhiMV/kaDhX72JLQ5m0mDoHP1JVSXWPRE9D/8eTmI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=SuTjpF2pOfklyHGHx6p2vqJKAsaiMC2fGWNxHtGMfYmvGakW97tVY1+0tWjTNvSXE
-	 SfSuLm6y5fsir4pgEjdv2krEUCOGBtHthLG/XJF3h1pfcfHtkaOtRaEH5ORc7oV01W
-	 Eo2SIuEqJItEazVeQnolBgHQOo1gPplxARBuLw09nb0OCkFSTEMEygTFf1js+s2HBl
-	 FUDi/YyHqY2uzyoOu88i36RiQgfOcmkA6b1YWYogsOT3Tg3E4vH259rMq4pHL709Jl
-	 sjHnyr8JzGZGCe3+GM+otiVV+08Qu5tO3iKCGtY5P9e5uDcKAWDD0CNi91MvvggOfl
-	 7DQXHsko5UFGA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6963249667;
-	Fri, 18 Dec 2026 07:33:40 +0000 (UTC)
-From: huanglicheng via B4 Relay <devnull+a2071264258.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 15:33:32 +0800
-Subject: [PATCH net-next v2] bridge: match the leaving host when shortening
- the group timer
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D8DE606A32D
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 07:43:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D8DE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LB5SxaCL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Ca
+	kRLORMUDM1v0Frjey6BbvkNyARi20j0A3/xJHJv1w=; b=LB5SxaCL0JOZ2FKKGW
+	1VEmBJFZqnWW4RELVCbzlk7RIUJFPxiSGZNV47qg0snCXJP9ATvxzGXq3d5sGV8s
+	MIRr4lwwg4OsGxUkS9BDaobT07gh5SUORCwRSYyUTgLKNCEQlPWJCujMGhZS2VQb
+	Xlben3JR3EZ92aS12TveUh0Qk=
+Received: from shaos.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgBXcX7z4yRrJ6g1Mg--.18224S2;
+	Fri, 18 Dec 2026 15:42:43 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: netdev@vger.kernel.org
+Cc: wei.liu@kernel.org,
+	paul@xen.org,
+	xen-devel@lists.xenproject.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org
+Subject: [PATCH net] net: bound IPv6 extension-header parsing in checksum setup
+Date: Fri, 18 Dec 2026 07:42:42 +0000
+Message-Id: <20261218074242.141103-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,126 +66,72 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-bridge-m2u-leave-v2-1-2e00a0a3a84f@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAMvhJGsC/3WNSw6CMBCGr0JmbQ1teMWV9zAs2mGEMVBMWxoM4
- e4WXLv8n98GnhyTh1u2gaPInmebhLpkgIO2PQnukgaVq0oqWQvjuEvupBYxko4kjEFtcmyoqEt
- Is7ejJ6/n5QMsBWFpDdD+Er+YF2E4Ho/uwD7M7nPSozwX/0FRCimKstFVUWlENPd+0jxecZ6g3
- ff9Cx+QEjjMAAAA
-X-Change-ID: 20261217-bridge-m2u-leave-bbcab0c8e475
-To: Nikolay Aleksandrov <razor@blackwall.org>, 
- Ido Schimmel <idosch@nvidia.com>, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>
-Cc: bridge@lists.linux.dev, netdev@vger.kernel.org, 
- huanglicheng <a2071264258@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797579219; l=4290;
- i=a2071264258@gmail.com; s=kernel-bridge-20261217;
- h=from:subject:message-id;
- bh=yPf1TuZskRs1GsmshQ+BRxW3czCtBu49dHDSf59nH28=;
- b=jJ68erIKemZHj5woldxSe9IQSmvGx36hpvlQePt0POnXWMS3+7rvA5yuNNBCaomhF8kHQZbgw
- haiH1iMfpEJDM5H79FucDrJuYtpF2AN8O8SDWysBq3xz/9EiI6R+yLh
-X-Developer-Key: i=a2071264258@gmail.com; a=ed25519;
- pk=YCxLjS8qhsEAkciqhlYJqmehUp9V13HXprjDzOgjgjE=
-X-Endpoint-Received: by B4 Relay for
- a2071264258@gmail.com/kernel-bridge-20261217 with auth_id=1903
-X-Original-From: huanglicheng <a2071264258@gmail.com>
-Reply-To: a2071264258@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgBXcX7z4yRrJ6g1Mg--.18224S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Zw1DKFWxZFy8Zr4xuF43trb_yoW8tF18pa
+	yDAFWfKr4DCF1ayF1kKr1v9F93Kws3GasxWF4xKa4Fyr98Kr15KFWfKr4UAa1xKrWku345
+	Wr43Jr1Y9FWDZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jrVyxUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzxQaKGsk4-T7vQAA33
 
-From: huanglicheng <a2071264258@gmail.com>
+Code review found that Xen netback calls skb_checksum_setup() for a guest
+TX request marked XEN_NETTXF_csum_blank before passing it to
+netif_receive_skb(). The IPv6 helper walks the complete extension-header
+chain, unlike the receive-side IPv6 parser, which stops after
+IP6_MAX_EXT_HDRS_CNT headers.
+This lets a guest force unnecessary parsing work in netback for each packet.
 
-With multicast-to-unicast enabled, a bridge can maintain multiple port
-groups for the same multicast group and port, distinguished by source
-MAC address.
+A guest can submit a 65,514-byte Ethernet frame containing 8,184 eight-byte
+Destination Options headers. A KUnit test confirmed that the unmodified
+helper reaches the UDP header after scanning the whole chain.
 
-The final loop in br_multicast_leave_group() only compares the port before
-shortening a port group's timer. Unlike the preceding loop, it does not
-use br_port_group_equal(). A Leave from one host can therefore shorten
-an unrelated host's timer to the last-member interval. Without another
-report, that unrelated host loses its membership prematurely.
+Bound the walk to IP6_MAX_EXT_HDRS_CNT and return -EPROTO before processing
+an over-limit header. The 12-header control and long-chain KUnit tests pass
+with the fix. The KUnit test calls the helper directly; no live Xen
+guest/backend test or separate networking selftest was run.
 
-Use br_port_group_equal() in the final loop as well. This matches the
-leaving host when multicast-to-unicast is enabled and preserves the
-port-only match when it is disabled.
+KUnit reproducer, kernel config, and baseline/fixed logs:
+https://gist.github.com/shaos26/1515a6843dc587c0e96d9ce00574e3c5
 
-This was investigated after multicast discovery failures were observed
-on a deployed access point. Packet-capture analysis and code inspection
-were assisted by a coding agent. A standalone network-namespace/veth
-reproducer on Ubuntu kernel 7.0.0-42-generic confirmed that two IGMPv2
-members with roughly 600 seconds remaining both fall to roughly two
-seconds after only the second member sends a Leave. Both records then
-expire. Fast leave was disabled; the bridge was its own querier.
+Fixes: 3744b0964d52 ("ipv6: Implement limits on extension header parsing")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
 
-The same reproducer was run in an isolated QEMU VM on net-next with
-this fix and without it, using identical kernel configurations. Before
-the fix both entries expired. After the fix only A expired, while B's
-timer retained its original lifetime (596.38 seconds at the final check).
-No kernel modifications or error injection were needed to reproduce the
-bug before applying the fix. Kernel selftests were not run. The standalone
-reproducer is included in the original report linked below.
-
-The original multicast-to-unicast commit converted the earlier matching
-loops to br_port_group_equal(), but left this final loop port-only.
-
-Link: https://lore.kernel.org/netdev/20261217-bridge-m2u-leave-v1-1-458a646acccb@gmail.com/
-Fixes: 6db6f0eae605 ("bridge: multicast to unicast")
-Signed-off-by: huanglicheng <a2071264258@gmail.com>
 ---
-Changes in v2:
-- Target net-next and drop RFC, as suggested by Nikolay Aleksandrov.
-- Rebase onto net-next d3b2e59b37b1; no functional code changes from v1.
-- Repeat the before/after QEMU reproducer on this net-next base and
-  update the testing description.
-- Link to v1:
-  https://lore.kernel.org/netdev/20261217-bridge-m2u-leave-v1-1-458a646acccb@gmail.com/
 
-Thanks to Nikolay for reviewing v1 and suggesting net-next.
+ net/core/skbuff.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-The standalone reproducer is included in v1. Two synthetic IGMPv2 hosts
-join the same group through one bridge port with multicast-to-unicast
-on and fast leave off. Only A leaves; B does not answer queries.
-
-QEMU results on net-next d3b2e59b37b1, identical kernel configurations:
-                            unpatched         patched
-  Before A leaves:          599.59, 599.79 s   599.59, 599.79 s
-  0.2 s after A leaves:        1.79,   1.79 s   599.38,   1.79 s
-  3.2 s after A leaves:      no entries        596.38 s (B remains)
-
-The x86_64 test kernels built with W=1. Kernel selftests were not run.
-Both x86_64 allmodconfig and allyesconfig full builds were attempted
-with W=1 and GCC 13.3.0, but hit an unrelated -Werror=format-truncation
-in the unchanged kernel/locking/lockdep_proc.c:499. The complete
-net/bridge/ subtree was separately built with W=1 under both configs.
-
-Codex assisted source inspection, the reproducer, the one-line fix,
-validation, and preparation of the commit message and submission.
----
- net/bridge/br_multicast.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/net/bridge/br_multicast.c b/net/bridge/br_multicast.c
-index 907918b31..016ec1dfc 100644
---- a/net/bridge/br_multicast.c
-+++ b/net/bridge/br_multicast.c
-@@ -3862,7 +3862,7 @@ br_multicast_leave_group(struct net_bridge_mcast *brmctx,
- 	for (p = mlock_dereference(mp->ports, brmctx->br);
- 	     p != NULL;
- 	     p = mlock_dereference(p->next, brmctx->br)) {
--		if (p->key.port != pmctx->port)
-+		if (!br_port_group_equal(p, pmctx->port, src))
- 			continue;
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 8ac7ad1378a12..f01c4b31daaea 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -75,6 +75,7 @@
+ #include <net/gso.h>
+ #include <net/hotdata.h>
+ #include <net/ip6_checksum.h>
++#include <net/ipv6.h>
+ #include <net/xfrm.h>
+ #include <net/mpls.h>
+ #include <net/mptcp.h>
+@@ -6085,6 +6086,7 @@ static int skb_checksum_setup_ipv6(struct sk_buff *skb, bool recalculate)
+ 	u8 nexthdr;
+ 	unsigned int off;
+ 	unsigned int len;
++	int exthdr_cnt = 0;
+ 	bool fragment;
+ 	bool done;
+ 	__sum16 *csum;
+@@ -6102,6 +6104,12 @@ static int skb_checksum_setup_ipv6(struct sk_buff *skb, bool recalculate)
  
- 		if (!hlist_unhashed(&p->mglist) &&
-
----
-base-commit: d3b2e59b37b1d0ac7523f8af27388cd013f86b6a
-change-id: 20261217-bridge-m2u-leave-bbcab0c8e475
-
-Best regards,
---  
-huanglicheng <a2071264258@gmail.com>
-
+ 	len = sizeof(struct ipv6hdr) + ntohs(ipv6_hdr(skb)->payload_len);
+ 	while (off <= len && !done) {
++		if (nexthdr != NEXTHDR_NONE && ipv6_ext_hdr(nexthdr) &&
++		    unlikely(exthdr_cnt++ >= IP6_MAX_EXT_HDRS_CNT)) {
++			err = -EPROTO;
++			goto out;
++		}
++
+ 		switch (nexthdr) {
+ 		case IPPROTO_DSTOPTS:
+ 		case IPPROTO_HOPOPTS:
 
