@@ -1,87 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797632736;
-	b=A43IyOsRn4q6iyJa3ndYgSZOC8RArZEOPNsLUiDS8pSIsuy9ALMdICZpJWo3IFQLbH+X
-	 IuMYMJPbjiBBdom4pQJ3c+xR7m6eCJ8OHnI2Ec5ZOQAPTOgBZJeDBWlFKBIRPXiu+rPb5
-	 F6hwWMylz8X9Rh51/i76SuGtffpYc49JAsDYOR4/pWhhrZwi7YSOLefHTfcQY4/CyQWuz
-	 QFwKRAJdR5JsShLADuSHeBsx/pBUA1R03jU+UjFSTCAql4N2pLFJ76EiycwRmj4OO7pZB
-	 mP9QqXLK8W2KwQslQfW6t5viSSeVp5TPgPMSFwkm5qIJXLIr4kiqEHnjK3GJ9f7KQpg==
+	t=1797633007;
+	b=swTvc6fumRaCCITD4IOvuWzydEe6YucMhRqohopGYnzI93Kjvo5Ng8HSFBZ/Ih/dtjbZ
+	 DtzbBzQB6Ht+JUfqxHRK4sBOCJkca231YlEi++YZ+UYO3VervM9PP499adPY6dzf4zc8Z
+	 dHcrfheb2XyT9WdOgZYGcq+6MwbkambfRSzuN/52Plzk/URLahp5i99hcMDjc2EOkF+Lj
+	 ztBDTo/DQ2AkUbNsc5msftv474PDZqoVZAoXSADurC2TMW7rt/OSebvYoqp8zOr1NtURO
+	 B/NxRrydRFHfO/sAlh1R1bX+HnV4t4Rpkwm1BybbcdN/r6TEbUIBzWo6e9HWsN31Ztg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797632736;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=YYbvOfTzAEGDDggy6LHMgILqfgS6GmIyTsShdqW+KT8=;
-	b=huY20RB/MxIjFWvG7kDF6qw6J6YBYqlvZIYQsrGjdYi7Nf10wCYwmi4XS9z2SEn98hFO
-	 NyBTTIGXWB+Kn9XAXDPh/DCSGOn4encC/becFFu/HaEb0ALiU1YTD8OCf1tAYXEqvDyQV
-	 /bTAvsMtbH09LC/PsahyObEKdVPvb/KeRxW/J1IRYY56AE+z8x7u+sxuj31rsqRv+1hMO
-	 ueDagWQTDKn5cdzRWjKHbysMRYVeLDkHIlgyQq4qU6wDaGPpryZfTjP5e6UbcvtbUs0Ff
-	 bKDokwXHZP1/ymISOfFdUjU5ofSqoCPNLEwTiX0UzuKzpDZQCCToEHIWKLICPEk52ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797633007;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=ZvCUIZo5y35+yJkQA3yQgaNXozsYi9GKil/4kpK0OGU=;
+	b=onsICWTNYvLjBl+5p34gTSqGybAStpYL4BDXYqz6Gbh+leMnYp0IgF5MEdyJprpHR4Z9
+	 is8p/cI2J+84UqupHKFLTCNOW8ApjTkV1fCpzEUozQcp7pErVwGzsZwtu4TTaDVIyruUS
+	 q2r3TgZ+qX/qKdZUSTgljHZKNiAfbXsuk7+bbhKDj70GeOUq18mwiuRCGKWW6dCE4WJ1x
+	 Yixth/KZq3Jpc1kP6FJTFCOF5X0naZ55iGGvSYXydD7Y22bHf77LTWZQkDshtJNjya1qW
+	 qQgixsXh1sbnt8PItw/6ntySIgOrQvaadbOTgMpMYa0Q4DW7q5kiPk/9cuDsk/O6/8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jn0AIDQv;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTfrdLn4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB9A8606A339
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 22:25:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB9A8606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52B3E606A32D;
+	Fri, 18 Dec 2026 22:30:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jn0AIDQv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797632735; x=1829168735;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=YYbvOfTzAEGDDggy6LHMgILqfgS6GmIyTsShdqW+KT8=;
-  b=jn0AIDQvs1uDL0LGlt74tjE+qu2IECnx2Va4eVBeQPrNC1oFChRMiuO3
-   bp8n2wN+1slKp4dPmf1vhRILSAl2QVa3g10CRkKTejzRoCxkfEitujrLq
-   KszI8pPbPa//xSJ7gY33EOrPM7n070QMt1+gLFBPQjSNPOXICNVEFVH6V
-   +zB7zqRXDeS/qdFtgET3tseidRreo2LYIxaS4AuWVkUhHy4wcI1t9fwSN
-   rkX7iCXpyYX5WXMjg0C/vT3AKn3qQyRL8lC+b2ncHrXqNNnn0otLpwFQE
-   RIHrGwOGsN5yQnDtqddQG/JrS+s3WH/fZ9/TeXElwZkjSh8yWu7q4xkyK
-   A==;
-X-CSE-ConnectionGUID: IGnMBXliRiaGkYWgL+V+9w==
-X-CSE-MsgGUID: 2nTIOlDsTrKb0tFmxUpfOQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6745108"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6745108"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:25:34 -0800
-X-CSE-ConnectionGUID: fPqMzpmvQZWchEGld0s0Ow==
-X-CSE-MsgGUID: Bai2YEX4T9+SlOo1Ln3LoA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18220115"
-Received: from anguy11-upstream.jf.intel.com ([10.166.9.133])
-  by orviesa002.jf.intel.com with ESMTP; 18 Dec 2026 14:25:34 -0800
-From: Tony Nguyen <anthony.l.nguyen@intel.com>
-To: davem@davemloft.net,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	edumazet@kernel.org,
-	andrew+netdev@lunn.ch,
-	willemb@google.com,
-	netdev@vger.kernel.org
-Cc: Thomas Lamprecht <t.lamprecht@proxmox.com>,
-	anthony.l.nguyen@intel.com,
-	jedrzej.jagielski@intel.com,
-	przemyslaw.kitszel@intel.com,
-	horms@kernel.org,
-	s@tyryshkin.me,
-	melissa.romanus@proton.me
-Subject: [PATCH net 2/2] ixgbe: do not enable MDD without VFs
-Date: Fri, 18 Dec 2026 14:25:23 -0800
-Message-ID: <20261218222525.1015951-3-anthony.l.nguyen@intel.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <20261218222525.1015951-1-anthony.l.nguyen@intel.com>
-References: <20261218222525.1015951-1-anthony.l.nguyen@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTfrdLn4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03E7A1F000D9;
+	Fri, 18 Dec 2026 22:30:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797633007;
+	bh=ZvCUIZo5y35+yJkQA3yQgaNXozsYi9GKil/4kpK0OGU=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=PTfrdLn4vcz+2BteBVV/3fjSkMaLNbg9bTdxOyT7JHmtyIbVRpOXP1w+ujnytCVa+
+	 Pa/sZbr6qCsyaVQweCcMCfzQmdTUhXR1YE76IVUnU/KKY/+M0Q2O2biIIi8s0J8IDo
+	 sN2vZx5wG8WWvzKD3ilV3gaweVyvAMCMc98Zt5wvQRHSiAaAZBOA9SKflqAptx/h+X
+	 //1Y0XO2/8s8/0BDpwtFFtK3RDrMfajSN4d5triZaUAW/2jCzWS2Au+0GIkPtvAmGr
+	 BbX8oUoD2YKDUgNA9shmf6U1NsiPT1v8htB9GF9cIG6T6cXRGK0+xkFgP/BqL9wZ87
+	 kmVOS5+o+T0hA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9D32392ED71;
+	Fri, 18 Dec 2026 22:30:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,45 +54,43 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net: atlantic: unregister hwmon before freeing netdev
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179763300575.1990498.11141044071842292054.git-patchwork-notify@kernel.org>
+Date: Fri, 18 Dec 2026 22:30:05 +0000
+References: <tencent_18F034C5E1FCA843BE81B5E944881A60AF0A@qq.com>
+In-Reply-To: <tencent_18F034C5E1FCA843BE81B5E944881A60AF0A@qq.com>
+To: Lingfei Cheng <chenglingfei@foxmail.com>
+Cc: sukhdeeps@marvell.com, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux@roeck-us.net, linux-hwmon@vger.kernel.org, yuanfuxie@stu.pku.edu.cn
 
-From: Thomas Lamprecht <t.lamprecht@proxmox.com>
+Hello:
 
-MDD is meant to be enabled only while VFs exist, see commit
-d5e3152037f3 ("ixgbe: add MDD support"), and ixgbe_watchdog_link_is_up()
-accordingly only enables it if there are VFs. But ixgbe_set_rx_drop_en(),
-which disables MDD while rewriting SRRCTL, re-enables it
-unconditionally. It runs on link up unless DCB with PFC is enabled, and
-on DCB PFC changes, so MDD ends up enabled on X550 and E610 adapters
-without VFs, where it can block PF queues and raise events for VFs that
-do not exist.
+This patch was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-Only re-enable MDD if there are VFs.
+On Sat, 12 Dec 2026 12:20:14 +0000 you wrote:
+> aq_pci_remove() frees aq_hw and the netdev containing aq_nic. However,
+> devres unregisters the hwmon device only after aq_pci_remove() returns.
+> A concurrent read of a temperature attribute in sysfs can therefore
+> access freed memory.
+> 
+> Static analysis identified this lifetime mismatch. The QEMU test on
+> Linux 7.4-rc6 (292ac9b693fa) used a hardware stub and a kretprobe that
+> delayed devres cleanup by three seconds. KASAN reported the same
+> use-after-free in all three runs with the unmodified Atlantic driver.
+> 
+> [...]
 
-Fixes: 1a3ebc59f717 ("ixgbe: turn off MDD while modifying SRRCTL")
-Reported-by: Melissa Romanus <melissa.romanus@proton.me>
-Closes: https://lore.kernel.org/netdev/bqzPMb-F5iRWe7S2DWkQDhsK8u9ZoIaK34sF2pHpAjP6WHFb70Weq3pc8ZIVUoIx2EbPHd6HLBzz1HHd3xb5rxRZ9F3w1L6TQAd87S18CPQ=@proton.me/
-Reported-by: Viacheslav Tyryshkin <s@tyryshkin.me>
-Closes: https://lore.kernel.org/all/abc23ed3-f194-4546-bf99-7152464b93e2@intel.com/
-Signed-off-by: Thomas Lamprecht <t.lamprecht@proxmox.com>
-Reviewed-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
-Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
----
- drivers/net/ethernet/intel/ixgbe/ixgbe_main.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Here is the summary with links:
+  - [net] net: atlantic: unregister hwmon before freeing netdev
+    https://git.kernel.org/netdev/net-next/c/437253800149
 
-diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
-index b9496f0bee13..2dc45ae8607e 100644
---- a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
-+++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
-@@ -4132,7 +4132,7 @@ static void ixgbe_set_rx_drop_en(struct ixgbe_adapter *adapter)
- 			ixgbe_disable_rx_drop(adapter, adapter->rx_ring[i]);
- 	}
- 
--	if (hw->mac.ops.enable_mdd)
-+	if (adapter->num_vfs && hw->mac.ops.enable_mdd)
- 		hw->mac.ops.enable_mdd(hw);
- }
- 
+You are awesome, thank you!
 -- 
-2.47.1
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
