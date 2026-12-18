@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613810;
-	b=cZzF9nXeIyKhmiGxNIGKdYSUxIgiMiT7m9LLF6JIWmpV0sfQRekj+q9pfrrtrzSlkLwa
-	 ybXFbmBQAkdgs7wtDxJRDu9gsMpE+PrGouRPmZ5cRvupa1BB3QQw1DsQQikujxI3EzQKF
-	 EA2WJVGxDdlUQkeBXVn5p0XGKOdwHJize5bvQlZa349UFjGnaclkA+5lO+QtRd9YEAkYi
-	 PP720VBctLvSmbwnQLQDtaIa8q+J1FU4oUgT48Pb/fuv+eOv3VITnqhP8mofuyAOdFSb7
-	 jhZ9RzqAVr/B8PGF7sRzr9Ikcc9tMYrso67a9Tp5nxrwJ5H6L03/fpp2cGZrD/jgXFQ==
+	t=1797613815;
+	b=cBekzm99ncb6VRxfq5/lJKkCeeyt6Ianl9JDJ8lWC+r87uwhUG2zFP4nrOgtHncE8GAv
+	 KQpQoGH+T0DpfKH/A3b9vcpPfVMpBG4NwwDJDmCN0kKskX1bBbXUZIrRMdKtIeSvoQjrB
+	 q+z1oRgbx9TmYb+UF08y5wKoMWE1Itxi1z16a2qp+ZqGc3H1E4Sh01pN7GlMAM8w1/Nkd
+	 qVZGZJ2ydaTNCF0CCusR7+YbCxN8bcKECHARdqIdlyAVLBrmT/yPvBkbhHR1MbFoevtf5
+	 4n2XJdxDB3MfEqAv0CFH+xVcZ3fuqoisdoh/3biwIJM6rQ0T9cgncIS6Qim1amJd3fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613815;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:
-	 X-Flowmailer-Platform:Feedback-ID;
-	bh=qjm61ZBd4KAX3nQfwOMHfbEpt+zji73PXkKdhYW0yts=;
-	b=nCCEN+zq9AEpo1/3YQFQ9g5GDnztB6ThmkY5jflOJ2wsL+uJzQ7Bj5GZVmgjykYER32r
-	 KSP/hyCVMtaAj5OwYeKUQQqV4k4RanDYgs2nVAHsdZWwRRFH78gd142eKzwglYPWrpYrn
-	 1I9C/DKWYU1XA4qmzrBx6uORkQWAefv95P+46dpk2EEIgViiONyQ0VAJqMLi7KmNVuKeQ
-	 qguwg4TQQmoz+wNp7l/QjgQVNck//EnveZSG9SlcRk1cUEVQT2NS4vHz8iOJzR68CMU55
-	 M09hEkDCrcjWqq3t29O53ZulmK+Y4A9q8RLdmeKPSfAk90YPXZQqV9c/AdWvrV6uCjw==
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Flowmailer-Platform:Feedback-ID;
+	bh=L97PmqpkmERr9vzzbWBtEX8192j8564hQtgqmKKJp8M=;
+	b=hshckm5J7beTKgYJ/UPTQBiM42hu6NruLQ21vzmfMmpr03FGMn5DfGAdn3TIdauS10pU
+	 oGer11Poz4bbfXhovFZepGVS5tXsqaekx9qjuSqkFO5n2WbRDNJzhSRwUdOguj8JaLXg7
+	 G7IwfMIbySEvMvA1xU6AF0xLOKvH+B7cvqLXGSkNVEbuGMqSduO08P0kurFYA7JkL0NgR
+	 99w945H5Lc+Mm9v+B/k5eGNodamvbcAzppc7UIx6DRnQid4mSW2ynqjcYoBWAi71Tx3PN
+	 0QttezxF5e4dKURwbBXYLVgRR5GlmtPSlNAOyJ2VR+87XZEeFdHlcxq6jR6/2JxZHJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=siemens.com;
 	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b="HLmCS/lK";
-	arc=none smtp.remote-ip=185.136.64.228
-Received: from mta-64-228.siemens.flowmailer.net (mta-64-228.siemens.flowmailer.net [185.136.64.228])
+	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=J0rj8rZ8;
+	arc=none smtp.remote-ip=185.136.64.226
+Received: from mta-64-226.siemens.flowmailer.net (mta-64-226.siemens.flowmailer.net [185.136.64.226])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC5D606A32D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 17:10:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFC5D606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B572606A32D
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 17:10:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B572606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=HLmCS/lK
-Received: by mta-64-228.siemens.flowmailer.net with ESMTPSA id 2026121817100554fe6104c300020778
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=J0rj8rZ8
+Received: by mta-64-226.siemens.flowmailer.net with ESMTPSA id 20261218171006fc6e231f5c00020787
         for <netdev@vger.kernel.org>;
-        Fri, 18 Dec 2026 18:10:05 +0100
+        Fri, 18 Dec 2026 18:10:06 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
  d=siemens.com; i=alexander.sverdlin@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
- bh=qjm61ZBd4KAX3nQfwOMHfbEpt+zji73PXkKdhYW0yts=;
- b=HLmCS/lKe6PInItK0DdHbgoflbuuUp5hYYj3+DcEK5Os7/FUxFDYXYErEIH8b6Vjz24UFb
- loMRW7pMcC27LQI5zdP+7UGVXXt4Qh1L0uqDcKqE7wjvj6rMJMWC4Pt1O90FaKPP4fA7GpUA
- jVrzmV3pBCNEPfuwpbr6TxqU84hCDSKR+jAxVhQAddcu+pjUeat0f3YSdMqboMUX0rc7KDj7
- agZbwk54Hlr8HkUfJJygCnKhRS7tJ/wocXwcR5CYh/cLRQg5e2y5cgn0XNULJaLmrLG0HsZU
- 1Hgh2N3IZnTGUtc8k1nfxZ0/x3mgVx+xILNrqvz1ZOwO/sa96n7QlBxQ==;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
+ bh=L97PmqpkmERr9vzzbWBtEX8192j8564hQtgqmKKJp8M=;
+ b=J0rj8rZ82qyhkLVSvg5ZQaIOTpF3LqTo7HhM+pduUFGVfNFKrocie4OLK0OZs7d8FOf/g1
+ UOa1GdoB3BKUukgsOFtZArgYGkK9q7h6efIk7nhOQdA+WKGjm5GWb7MPrjfP33ZTuoDjDN8K
+ HWwISEq1WLUlUp//Iym+HPozNh3MC93jSCPoIjjB5eQFMLoe0P/FlU2Mi+4okfoN2H+WJciZ
+ rbrL+U4z+OkCkq+8ErDqM+/RpokP/9CYI98ejyAhaMCWDnZHPoCgvpgiw5pwYbnHbk/vOxx9
+ A3pksh1a5bQFOR0DAuJ7Bfi2M4218H/z7VzTlYSaNAyAjaEfRcJ7ak+w==;
 From: "A. Sverdlin" <alexander.sverdlin@siemens.com>
 To: netdev@vger.kernel.org
 Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
@@ -65,9 +65,11 @@ Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
 	Mugunthan V N <mugunthanvnm@ti.com>,
 	linux-omap@vger.kernel.org,
 	linux-doc@vger.kernel.org
-Subject: [PATCH net-next v2 0/2] net: ethernet: ti: cpsw: Support cascaded switches
-Date: Fri, 18 Dec 2026 18:09:57 +0100
-Message-ID: <20261218171001.2678600-1-alexander.sverdlin@siemens.com>
+Subject: [PATCH net-next v2 2/2] net: ethernet: ti: cpsw: forward unknown VLANs in promiscuous switch mode
+Date: Fri, 18 Dec 2026 18:09:59 +0100
+Message-ID: <20261218171001.2678600-3-alexander.sverdlin@siemens.com>
+In-Reply-To: <20261218171001.2678600-1-alexander.sverdlin@siemens.com>
+References: <20261218171001.2678600-1-alexander.sverdlin@siemens.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,62 +85,72 @@ Feedback-ID: 519:519-456497:519-21489:flowmailer
 
 From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
-A DSA switch with a VLAN-based tagging protocol, like LAN9303, doesn't work
-behind CPSW: the tagger encodes the source port in the VID, but the
-VLAN-aware ALE drops frames with VIDs it doesn't know, even on a
-promiscuous interface.
+In switch mode the ALE is VLAN-aware. According to the ALE ingress process
+in the AM335x TRM (SPRUH73Q, 14.3.2.7.2.1), a VLAN-aware ALE which doesn't
+find the VID of a received frame uses the Unknown VLAN register
+(ALE_UNKNOWNVLAN) in place of the VLAN entry: its member list,
+(un)registered multicast flood and force untagged egress masks. The
+register is left at its reset value 0, so the member list is empty and such
+frames are dropped even if the interface is promiscuous. This is where the
+"drop packet if VLAN not found" behaviour of ALE_VLAN_AWARE comes from;
+a VLAN-unaware ALE uses all-ports masks instead.
 
-Let promiscuous ports receive frames of unknown VLANs in the cpsw_new
-driver in dual-MAC mode (patch 1) and in the legacy cpsw driver in switch
-mode (patch 2). The legacy driver already bypasses the ALE in promiscuous
-dual_emac mode.
+This breaks DSA switches with VLAN-based tagging protocols, like LAN9303,
+which encodes the source port in the VID: DSA puts the conduit into
+promiscuous mode, but the ALE drops the frames coming from the switch.
 
-Tested on AM3352 with one CPSW port connected to the CPU port of a LAN9303;
-the other CPSW port is disabled:
+dual_emac mode already bypasses the ALE in promiscuous mode. In switch mode
+program the unknown VLAN member list and flood masks to all ports while
+promiscuous. ALE_VLAN_AWARE stays set, so known VLANs keep their own masks,
+and the unknown VLAN force untagged egress mask stays 0, so the tags are
+preserved.
 
-- cpsw_new in dual-MAC mode, with ti,dual-emac-pvid set to a VID not used
-  by the LAN9303 tagger;
-- legacy cpsw in switch mode with a single slave.
+While promiscuous, frames of unknown VLANs are also forwarded between the
+slave ports. In switch mode every VLAN the host knows is already a member
+of all ports (cpsw_add_default_vlan(), cpsw_add_vlan_ale_entry()) and
+promiscuous mode already floods unknown unicast, so this extends the
+existing behaviour to VIDs the ALE doesn't know.
 
-In both setups net/dsa/local_termination.sh on the LAN9303 user ports
-passes, except for two tests which already failed with v1:
+Tested on AM3352 in switch mode with a LAN9303 behind the only enabled
+slave port: the frames tagged by the switch now reach the host.
 
-  VLAN over vlan_filtering=1 bridged port: Unicast IPv4 to unknown MAC address
-  VLAN over vlan_filtering=1 bridged port: Unicast IPv4 to unknown MAC address, allmulti
+Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+---
+ drivers/net/ethernet/ti/cpsw.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-My understanding is that the above failures cannot be solved in this series
-and are rooted somewhere in net core.
-
-Changes in v2:
-- Dropped v1 patch 3
-  ("net: ethernet: ti: cpsw: don't untag frames on DSA conduit"): the
-  LAN9303 needs a ti,dual-emac-pvid which doesn't collide with the VIDs of
-  its tagger anyway, and then the patch isn't needed.
-- Patch 1: replaced ALE_BYPASS with an Unknown VLAN member list following
-  the promiscuous ports, keeping VID_INGRESS_CHECK, so the port separation,
-  the VLAN filtering of non-promiscuous ports and the devlink ale_bypass
-  parameter stay untouched (Sashiko). Only clearing
-  ALE_PORT_DROP_UNKNOWN_VLAN on the promiscuous port, as suggested by
-  Siddharth, doesn't pass any traffic, as the member list stays empty.
-  Documented the behaviour in cpsw_switchdev.rst.
-- Patch 2: reworded the commit message to explain from the TRM why the
-  Unknown VLAN register applies with ALE_VLAN_AWARE set, and documented the
-  forwarding of unknown VLANs between slave ports (Sashiko).
-- Dropped the Fixes: tags (Andrew).
-
-v1: https://lore.kernel.org/netdev/20261203080514.577407-1-alexander.sverdlin@siemens.com/
-
-Alexander Sverdlin (2):
-  net: ethernet: ti: cpsw_new: pass unknown VLANs to host in promiscuous
-    mode
-  net: ethernet: ti: cpsw: forward unknown VLANs in promiscuous switch
-    mode
-
- .../ethernet/ti/cpsw_switchdev.rst            |  6 +++-
- drivers/net/ethernet/ti/cpsw.c                | 16 +++++++++
- drivers/net/ethernet/ti/cpsw_new.c            | 36 ++++++++++++++++++-
- 3 files changed, 56 insertions(+), 2 deletions(-)
-
+diff --git a/drivers/net/ethernet/ti/cpsw.c b/drivers/net/ethernet/ti/cpsw.c
+index 898f2b747739d..3c800de791a99 100644
+--- a/drivers/net/ethernet/ti/cpsw.c
++++ b/drivers/net/ethernet/ti/cpsw.c
+@@ -150,11 +150,27 @@ static void cpsw_set_promiscious(struct net_device *ndev, bool enable)
+ 
+ 			/* Flood All Unicast Packets to Host port */
+ 			cpsw_ale_control_set(ale, 0, ALE_P0_UNI_FLOOD, 1);
++
++			/* Forward packets of VLANs unknown to the ALE */
++			cpsw_ale_control_set(ale, 0, ALE_PORT_UNKNOWN_VLAN_MEMBER,
++					     ALE_ALL_PORTS);
++			cpsw_ale_control_set(ale, 0, ALE_PORT_UNKNOWN_MCAST_FLOOD,
++					     ALE_ALL_PORTS);
++			cpsw_ale_control_set(ale, 0,
++					     ALE_PORT_UNKNOWN_REG_MCAST_FLOOD,
++					     ALE_ALL_PORTS);
+ 			dev_dbg(&ndev->dev, "promiscuity enabled\n");
+ 		} else {
+ 			/* Don't Flood All Unicast Packets to Host port */
+ 			cpsw_ale_control_set(ale, 0, ALE_P0_UNI_FLOOD, 0);
+ 
++			cpsw_ale_control_set(ale, 0, ALE_PORT_UNKNOWN_VLAN_MEMBER,
++					     0);
++			cpsw_ale_control_set(ale, 0, ALE_PORT_UNKNOWN_MCAST_FLOOD,
++					     0);
++			cpsw_ale_control_set(ale, 0,
++					     ALE_PORT_UNKNOWN_REG_MCAST_FLOOD, 0);
++
+ 			/* Enable Learn for all ports (host is port 0 and slaves are port 1 and up */
+ 			for (i = 0; i <= cpsw->data.slaves; i++) {
+ 				cpsw_ale_control_set(ale, i,
 -- 
 2.56.1
 
