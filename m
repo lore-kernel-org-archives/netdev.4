@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617284;
-	b=qWrbBdwj40qD8gjOgs1zgCRwu9NYeLezBx1NMu76mke24hs+Ds2ElSsSFG3sMZFNxN8q
-	 hCQKneVxzsHdiyOCLMVJ4tXC62ujezgpiPWAchgYnmq5tKlyItc9qpJsFeBLaruYS2S3Q
-	 QZ3Hpd4udofCg6BTf1MQQWlIyGe1aKhpV3cQQMHhyyfPgvbHLN89ZmgSL+NdQzJt8r79F
-	 emrwOEOp8Utm4FfRQ5nXZS6p9LhNDV2Dfkgwg+1rOW1wi4I8EW2JIJ6hVtdYSfynzTP/q
-	 YY5HACe6qKNOWvdAR4ivYWYl6yTf/6W+lkcRFplME4gNeehMde1FOGRthUAw14E/CAw==
+	t=1797617292;
+	b=SQEKJTJ1RhnjyWnk5OWCBM3gf/QI10DuHc9G7iQanb5vYfm3propgA5gd8QkGrTF0s6v
+	 qH3px8NuFBaebFDqPwL3it8jpCWN49gwOIeXu3NdMmeHamWymVB2LPsDGcfRy/lr16Dz/
+	 bTy1M2dXY8ijMX8o9Q6TEqBvpFIlMtFkLr/12by8I8SuvqelAxQw8N+SpSwgZFycSO70r
+	 OCtr9eKK0u7IM5H4CLuxjHdyEmXVieJepSaTypsERGc9w8Lzqvuz/vkOEWAPnGQodMoRz
+	 7US4zlC2uGZgtz6++veBTE1WcTEo80+oyc5ipXES7BViZUybmrWWiMArHRX/I4LGnrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617292;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=2yNEUh+BkzrnF6w+W1jUTju4/UIQOhlRWNwkBkZV13I=;
-	b=0dKQEPlFmtvEqvsWLsm4Zz5DCF3Icwhg8GDbijEibwHeE4NGMMF8pjRtIIZ3pAgwOcqk
-	 1F6FyD1x8bInFi4Iskmp956xPOtVP1Qx58HoImO4J1na2Ut26ARQxAUIRJQH2Yl5uCEM0
-	 i5bqm15/a0DSLo6Pg5A+GIvXOwX67vVnhV7nqOzGWQkAdNOeznLmIQVu2ThCZQxMcUkNp
-	 RUivoxtFbxzNgVXAPbyPwzebk/IDh3sC7d6pXo5ar2fH4rg8nNuWejx5z7252wslUCETj
-	 EYJUplG/7Hcl4atybuwIKXNDb6brGtiFqnbLT12vo4q76mHlTt3d813kpj1GvFm0DpA==
+	bh=PML+pzsmH++fIaggeSbSp7Ai2fsacai5RRySBPVtaVY=;
+	b=K4a2s2DZn72tyyz2qoqkTo3bY9oUS7qEnP2XbZhmTH/9+sL9L+99+EaCkU0d95gOttbM
+	 Ra8pxg784UMS3isRSuoRKr7IUkqx0YRrFF5Zm8Pz+owigj2/TB23gMbSXwlpsnN5oE6b5
+	 DcoyTMmL6VpSnwIrSwrIFelDOPKtZPaFrla61MsQgJA8Pm5K+wOdgqRYb1qVX31/BTJ2q
+	 mO5dx2BmB8Q71ol3XpuDKjZUe2K8OkqA4d7gjV7n0IkPDqbFKox3HBoIpf+GyDBvll0+3
+	 aDALlxQg03IzsQLIwt0nyoKk01vrucYpgwLi3KPozSOX5S0e8O56msl5Mu704ROHwCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MG0SyOsF;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NN0X0h6F;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28054606A333
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 18:08:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28054606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DFED606A32D
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 18:08:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DFED606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MG0SyOsF
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5ffcf1681so2971743c88.1
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:08:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NN0X0h6F
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1a2761c69fbso4878173c88.0
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:08:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797617283; x=1798222083; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797617291; x=1798222091; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2yNEUh+BkzrnF6w+W1jUTju4/UIQOhlRWNwkBkZV13I=;
-        b=MG0SyOsFgug0E8xc8DeF0BGVOhfnSNpoUit3XHW1pHjWOUHCfcKzS24KyJtdG/RCJ4
-         BH87z90UJuE8tvzdtT4IkIBFFdiRoOuP6riOwm9IG0nKddSOTqejmPzepunpJTXOMVk3
-         bju31Cwvm06iUrZrq7Hq+F2jL8pjX6EhHvfu23EeTegVsqQV5ceVLxB4LuYzmbauBm+u
-         vDrdaoKwetPTNL+1uUtLDHcS/LaVaeRxw4lZ6X03gqN+/ECGzPalFfwSF8wouw1nG1Ls
-         A+rS/+ujnj1mGVVbV/T9V9+JVgKazG7XO5XTKgFHia4f4l6wmXYABD0HjLUzhOUk6vby
-         np6g==
+        bh=PML+pzsmH++fIaggeSbSp7Ai2fsacai5RRySBPVtaVY=;
+        b=NN0X0h6F2js9Nt4iSFP69tE0Nvb8R91cbCggnIeOUOjzBy4XyHRcmIVNZ3ajJuZ72w
+         27C66iu1frclyQv5WT/j0MkuCrewD/emzDrk3nd/W8d42ARPElXUpusAdBcjWO+PFOBz
+         VSlkmQ488dQ0oLTLg7XytKMg25+v4YHF8DrGll3+WLDd+xdxI7KK0wjipFOYCWcPOwpr
+         ZNnh4JIFZtYghBmybhevmxifnWELS56VfYLn9BsrTn1S4P+j7y8JyGGbGjTIUiSuUboe
+         Uyzy7MuKXToRjp6a0hK6q3h2eYIvychsOXQUQsLAr/inrrtjJCWdk3rjQZX23ysF8Z38
+         tiRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797617283; x=1798222083;
+        d=1e100.net; s=20260707; t=1797617291; x=1798222091;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2yNEUh+BkzrnF6w+W1jUTju4/UIQOhlRWNwkBkZV13I=;
-        b=Te9rFbunDip9oI/FTn5cmnUF2nNguSninaPBGUUX/889HL21Ihna2A+Hdl3OHNfl0g
-         4SdFLb9QSFLKfIS1y/C0ugaGge/NWdJAtLviyVuDvhPXweYnZjtL+GxeSKpSGI0M2WUp
-         pmXR9ySgGqyM35Zx7a4ZtTnVJlmrFeA+6QtWEoshQiVj0dFBz+t/BG8OSNRm09lAvmbV
-         2paR2aIQHqGVJaV93fazXDlw0wlEOJ1UnP1Z2/bluSRPeSLM7uNjz1RPFARkSrJ0hYH5
-         WFmg1onmPWG2iLJukk6UlsnnYwazcu6S1VWB3yWMxtYEqWqSoX+ruBKxiVSBrPRuJ2TX
-         7jMw==
-X-Gm-Message-State: AB4q+uG4Bh7tdjLHdQ9iIizIE9qetaAkEpDR9B6CxNawNCxIco+0cNgj
-	99E1GYchgQbWHgBZTAfMC35TOMtBVqWgC/SA6o+RTzeh315m3TsJVDstxKHPKjMMICE=
-X-Gm-Gg: AZFdTZczu8jda9yvIZMMolFNNrEJ8H3XMQBG3kxYuogPlPdA73Z2b02Z+D6VracaKy/
-	vBhvMiP3L2OoDXjxhh2s7afsYZJNnvQV/Hk7LxbeEypuEXRQ6BSTAaYJWlHGrR7K/U2dYC35lO7
-	SBgL4719Fvgr5Mp3zqf1/oFf/S13cQU8POUQeWvMWpHXEIY1/M3AdqvC/gpuOWGYFls2u9pbGw9
-	2IkShWea2ecsKVEU6n7Sk72ZmM3J+wqdb8M8C67OG8jmLzGzrIcsVfa5gNyvrKQ8rKNCGEN4ymB
-	5Ny1Nm1UHDxM5cthBGJA8Gc6tseddFAP6ETKLa3xFUs0LQBX93e3p/WfY4ZSmlXF8zGixPargs5
-	40w38PWPZp/nuG3myDJkFSxtyuC9Y2jXvh6SQrX+3ZDJwi0xcJDVPca4t+IoI42A/s/Fjwroc8d
-	Aeaap4YXSxWkUaYAbG2LbwIcSno3Molq2q7ysenJfM5iH/dI+Fd1ZmTik4cDZ9ClnPWbwMLoJF3
-	ipWlkhCA0xdUQg+cYA8dcL7LkL2WXAZ3ndB8LSUYQ6R4U6cXm2+l8sybl/11cehHgqwJVmD7u0E
-	Tbb+ZSLK+2JrcYQ19FdmbF8gV8eG2/BUtqZP53xIpreW2XR0Z1lH7CqJGYrADO8SEn3h0SJgph/
-	9pGunztMu03mxOiQmTd7qnCLbB8Kz
-X-Received: by 2002:a05:7022:b054:10b0:1bc:fe0f:9699 with SMTP id a92af1059eb24-1be98e66087mr2750099c88.23.1797617283078;
-        Fri, 18 Dec 2026 10:08:03 -0800 (PST)
+        bh=PML+pzsmH++fIaggeSbSp7Ai2fsacai5RRySBPVtaVY=;
+        b=XtgnATfYCO9D2e3GuYoBXRv1McsHOkwKuwGSz/Wborqh8BfEht2BC/4JSdzoJrDAxb
+         gPmztaJZH4Zx2fuco+oVRF6Shl8oB1wg1T765WHH4TK1zbvEYab6PlaVncHFh66nrtBt
+         WuAOT4bp/gpxxqsYuVojHwFK8b6IEA+seyoq3uTpmBk3x61VCsS1YSJn1Ffs7AVgFXhz
+         s4WiNyrP/LOgV24/CddbjkOHn0/K+ZklFmP4eozOUsE4SHNLuuRRPtzDoRjtCEjoJeWp
+         jA5SmsR/lCrZzjwC6lnPqFC9KhGOlZbltCwHgCj/eLc4OM1+imceCA+lszbdbqsZ29KX
+         yy6w==
+X-Gm-Message-State: AB4q+uEOU8qg2VTn40QVI+qJR3+Ib4ymPqrrg9wvWiX8gJyBhKj8Dp2W
+	SrTB2uEtFTb08hPc2BZWS2fDRztjaE4uFjNdjLr14MpWQKnGlo8A6GuH30B1NGySDUQ=
+X-Gm-Gg: AZFdTZdLcjrrocBk7B8mLPULaiIFzUTCFjCUXyWCx5BZVGk+OxmJ8M8XdbE6ghImAie
+	T6+KAdoTpSuBT5YpjCt56L+wuJO6gsDeW/ncHwMiYXwS9yiuPDYvUe176IEiohrNpTWR5qka5Pn
+	nTDkwMxomLxg4ZKU6iVsprLD6O0ZbhJV201DoEcX3z4woer8VlCxQbG9bfEQxlEPBQorvCQKbst
+	IG8apthY4Aw0OH94bn0AAwDQ+DCtdGmQRzXLNLEIckk07mIQh7vDkrl8WP1GdfOSgXK8bG6wGP2
+	R+UPPyTSI799U96MqX1s3Z95lGJrt2mLmxfMU+I9QNGRty530rSEB7C64iR2gZlad89J28ANjzw
+	fhwwEDU78fzlYLtubm/rCTCJQn60YDZvAfQcmmm4f9JxWUrHYA8uRVpNg7DSuYbQ5M/gJNdyXbZ
+	49Zx5JG8D9PvNkGmZnKB74muFjuJ640aloFufpDbkOFVLMYlSgKSespkFdQWWAMH/t0eFKectpS
+	1H5FDng6xY7ZMwVMEz7pE8AL0Z+2iliejljh3x2x2jVBmW/6xvcZG2OGingCeWsLZuv/BejQJSw
+	k1Nkuyx+oaNYBtinrqHvfkekYkycPOIonXT9GuZCXMNEMVO3GDyyHkHp/7XA95woiN0sVuwZ76V
+	QXScsBte5sqbQHdSnjFoabvEHGpCk
+X-Received: by 2002:a05:701b:45:10b0:1ba:bafc:89a2 with SMTP id a92af1059eb24-1bc0501f7c0mr7353651c88.3.1797617290520;
+        Fri, 18 Dec 2026 10:08:10 -0800 (PST)
 Received: from LAPTOP-U20H80Q8.localdomain ([61.1.151.101])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b86sm27377785c88.3.2026.12.18.10.07.58
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b86sm27377785c88.3.2026.12.18.10.08.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 10:08:02 -0800 (PST)
+        Fri, 18 Dec 2026 10:08:10 -0800 (PST)
 From: Jishnav Somisetty <deepspace185@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Marcel Holtmann <marcel@holtmann.org>,
@@ -93,9 +93,9 @@ Cc: Marcel Holtmann <marcel@holtmann.org>,
 	Simon Horman <horms@kernel.org>,
 	linux-bluetooth@vger.kernel.org,
 	osmocom-net-gprs@lists.osmocom.org
-Subject: [RFC net-next 1/7] net: skbuff: bound typed reads and pulls to the linear head
-Date: Fri, 18 Dec 2026 10:06:03 -0800
-Message-ID: <20261218180609.52-2-deepspace185@gmail.com>
+Subject: [RFC net-next 2/7] Bluetooth: btintel: parse FSEQ information as typed records
+Date: Fri, 18 Dec 2026 10:06:04 -0800
+Message-ID: <20261218180609.52-3-deepspace185@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218180609.52-1-deepspace185@gmail.com>
 References: <20261218180609.52-1-deepspace185@gmail.com>
@@ -110,231 +110,227 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The total length of an skb includes fragments. A direct pointer at
-skb->data can only cover bytes in the linear head. Check that length
-before calling __skb_pull(), so a failed request leaves the skb alone.
-Check the full size_t rather than truncating it to the width used to
-advance the data pointer.
+Describe the FSEQ status and versions as a packed reply instead of
+advancing a cursor for each field. Keep the two byte-array versions
+in wire order and decode the little-endian words from packed members.
 
-Add skb_peek_data_as() and skb_pull_data_as() for fixed-size objects.
-Both use the requested type for the size and the read-only result.
-The former reuses skb_pointer_if_linear(), taking a size_t length to
-avoid narrowing sizeof(). Neither operation implicitly copies data
-or makes fragments linear.
-
-Exercise both operations in net_core KUnit tests. Split an Ethernet
-header at every byte boundary while keeping the same total length.
-Check the data pointer, tail and fragment accounting. Also exercise
-offsets, exact fits, zero length, oversized requests and result types.
+Consume the common record once. Inspect the two trailing OTP versions
+as a second record, so reporting the status and other versions does
+not depend on having the OTP data. Keep the existing command and log
+formats and release the response in one place.
 
 OpenAI Codex (GPT-6) drafted this patch and commit message as part
 of a request to implement and test a cross-subsystem hardening change.
 
-Link: https://github.com/KSPP/linux/issues/140
 Signed-off-by: Jishnav Somisetty <deepspace185@gmail.com>
 ---
- include/linux/skbuff.h | 35 +++++++++++++++-
- net/core/net_test.c    | 94 ++++++++++++++++++++++++++++++++++++++++++
- net/core/skbuff.c      | 12 +++---
- 3 files changed, 132 insertions(+), 9 deletions(-)
+ drivers/bluetooth/btintel.c | 129 +++++++++++++++---------------------
+ drivers/bluetooth/btintel.h |  27 ++++++++
+ 2 files changed, 80 insertions(+), 76 deletions(-)
 
-diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-index c609cafc7..76acaad53 100644
---- a/include/linux/skbuff.h
-+++ b/include/linux/skbuff.h
-@@ -4380,16 +4380,47 @@ skb_header_pointer_careful(const struct sk_buff *skb, int offset,
- }
+diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
+index ca98bd106..a9005fd49 100644
+--- a/drivers/bluetooth/btintel.c
++++ b/drivers/bluetooth/btintel.c
+@@ -4122,34 +4122,33 @@ EXPORT_SYMBOL_GPL(btintel_set_msft_opcode);
  
- static inline void * __must_check
--skb_pointer_if_linear(const struct sk_buff *skb, int offset, int len)
-+skb_pointer_if_linear(const struct sk_buff *skb, int offset, size_t len)
+ void btintel_print_fseq_info(struct hci_dev *hdev)
  {
- 	unsigned int uoffset = (unsigned int)offset;
++	const struct btintel_rp_read_fseq_info *rp;
++	const struct btintel_fseq_otp *otp;
+ 	struct sk_buff *skb;
+-	u8 *p;
+-	u32 val;
+ 	const char *str;
  
- 	if (likely(uoffset <= skb_headlen(skb) &&
--		   (unsigned int)len <= skb_headlen(skb) - uoffset))
-+		   len <= skb_headlen(skb) - uoffset))
- 		return skb->data + offset;
- 	return NULL;
- }
+-	skb = __hci_cmd_sync(hdev, 0xfcb3, 0, NULL, HCI_CMD_TIMEOUT);
++	skb = __hci_cmd_sync(hdev, BTINTEL_READ_FSEQ_INFO, 0, NULL,
++			     HCI_CMD_TIMEOUT);
+ 	if (IS_ERR(skb)) {
+ 		bt_dev_dbg(hdev, "Reading fseq status command failed (%ld)",
+ 			   PTR_ERR(skb));
+ 		return;
+ 	}
  
-+/**
-+ * skb_peek_data_as - read a fixed-size object at the start of an skb
-+ * @skb: buffer to inspect
-+ * @type: type of the object, e.g. struct ethhdr
-+ *
-+ * Return: A read-only pointer to the object if it is entirely in the linear
-+ * head, or %NULL. The skb is not modified. Use skb_header_pointer() if a
-+ * copy from fragments is acceptable.
-+ *
-+ * The caller is responsible for alignment and for checking any variable
-+ * length data following the object. Reload the pointer after operations
-+ * that can move the data.
-+ */
-+#define skb_peek_data_as(skb, type) \
-+	((const type *)skb_pointer_if_linear((skb), 0, sizeof(type)))
+-	if (skb->len < (sizeof(u32) * 16 + 2)) {
++	rp = skb_pull_data_as(skb, struct btintel_rp_read_fseq_info);
++	if (!rp) {
+ 		bt_dev_dbg(hdev, "Malformed packet of length %u received",
+ 			   skb->len);
+-		kfree_skb(skb);
+-		return;
++		goto out;
+ 	}
+ 
+-	p = skb_pull_data(skb, 1);
+-	if (*p) {
+-		bt_dev_dbg(hdev, "Failed to get fseq status (0x%2.2x)", *p);
+-		kfree_skb(skb);
+-		return;
++	if (rp->status) {
++		bt_dev_dbg(hdev, "Failed to get fseq status (0x%2.2x)",
++			   rp->status);
++		goto out;
+ 	}
+ 
+-	p = skb_pull_data(skb, 1);
+-	switch (*p) {
++	switch (rp->fseq_status) {
+ 	case 0:
+ 		str = "Success";
+ 		break;
+@@ -4164,72 +4163,50 @@ void btintel_print_fseq_info(struct hci_dev *hdev)
+ 		break;
+ 	}
+ 
+-	if (*p) {
+-		bt_dev_err(hdev, "Fseq status: %s (0x%2.2x)", str, *p);
+-		kfree_skb(skb);
+-		return;
++	if (rp->fseq_status) {
++		bt_dev_err(hdev, "Fseq status: %s (0x%2.2x)", str, rp->fseq_status);
++		goto out;
+ 	}
+ 
+-	bt_dev_info(hdev, "Fseq status: %s (0x%2.2x)", str, *p);
+-
+-	val = get_unaligned_le32(skb_pull_data(skb, 4));
+-	bt_dev_dbg(hdev, "Reason: 0x%8.8x", val);
+-
+-	val = get_unaligned_le32(skb_pull_data(skb, 4));
+-	bt_dev_dbg(hdev, "Global version: 0x%8.8x", val);
+-
+-	val = get_unaligned_le32(skb_pull_data(skb, 4));
+-	bt_dev_dbg(hdev, "Installed version: 0x%8.8x", val);
+-
+-	p = skb->data;
+-	skb_pull_data(skb, 4);
+-	bt_dev_info(hdev, "Fseq executed: %2.2u.%2.2u.%2.2u.%2.2u", p[0], p[1],
+-		    p[2], p[3]);
+-
+-	p = skb->data;
+-	skb_pull_data(skb, 4);
+-	bt_dev_info(hdev, "Fseq BT Top: %2.2u.%2.2u.%2.2u.%2.2u", p[0], p[1],
+-		    p[2], p[3]);
+-
+-	val = get_unaligned_le32(skb_pull_data(skb, 4));
+-	bt_dev_dbg(hdev, "Fseq Top init version: 0x%8.8x", val);
+-
+-	val = get_unaligned_le32(skb_pull_data(skb, 4));
+-	bt_dev_dbg(hdev, "Fseq Cnvio init version: 0x%8.8x", val);
+-
+-	val = get_unaligned_le32(skb_pull_data(skb, 4));
+-	bt_dev_dbg(hdev, "Fseq MBX Wifi file version: 0x%8.8x", val);
+-
+-	val = get_unaligned_le32(skb_pull_data(skb, 4));
+-	bt_dev_dbg(hdev, "Fseq BT version: 0x%8.8x", val);
+-
+-	val = get_unaligned_le32(skb_pull_data(skb, 4));
+-	bt_dev_dbg(hdev, "Fseq Top reset address: 0x%8.8x", val);
+-
+-	val = get_unaligned_le32(skb_pull_data(skb, 4));
+-	bt_dev_dbg(hdev, "Fseq MBX timeout: 0x%8.8x", val);
+-
+-	val = get_unaligned_le32(skb_pull_data(skb, 4));
+-	bt_dev_dbg(hdev, "Fseq MBX ack: 0x%8.8x", val);
+-
+-	val = get_unaligned_le32(skb_pull_data(skb, 4));
+-	bt_dev_dbg(hdev, "Fseq CNVi id: 0x%8.8x", val);
+-
+-	val = get_unaligned_le32(skb_pull_data(skb, 4));
+-	bt_dev_dbg(hdev, "Fseq CNVr id: 0x%8.8x", val);
+-
+-	val = get_unaligned_le32(skb_pull_data(skb, 4));
+-	bt_dev_dbg(hdev, "Fseq Error handle: 0x%8.8x", val);
+-
+-	val = get_unaligned_le32(skb_pull_data(skb, 4));
+-	bt_dev_dbg(hdev, "Fseq Magic noalive indication: 0x%8.8x", val);
+-
+-	val = get_unaligned_le32(skb_pull_data(skb, 4));
+-	bt_dev_dbg(hdev, "Fseq OTP version: 0x%8.8x", val);
+-
+-	val = get_unaligned_le32(skb_pull_data(skb, 4));
+-	bt_dev_dbg(hdev, "Fseq MBX otp version: 0x%8.8x", val);
++	bt_dev_info(hdev, "Fseq status: %s (0x%2.2x)", str, rp->fseq_status);
++	bt_dev_dbg(hdev, "Reason: 0x%8.8x", le32_to_cpu(rp->reason));
++	bt_dev_dbg(hdev, "Global version: 0x%8.8x",
++		   le32_to_cpu(rp->global_version));
++	bt_dev_dbg(hdev, "Installed version: 0x%8.8x",
++		   le32_to_cpu(rp->installed_version));
++	bt_dev_info(hdev, "Fseq executed: %2.2u.%2.2u.%2.2u.%2.2u",
++		    rp->executed[0], rp->executed[1], rp->executed[2],
++		    rp->executed[3]);
++	bt_dev_info(hdev, "Fseq BT Top: %2.2u.%2.2u.%2.2u.%2.2u",
++		    rp->bt_top[0], rp->bt_top[1], rp->bt_top[2], rp->bt_top[3]);
++	bt_dev_dbg(hdev, "Fseq Top init version: 0x%8.8x",
++		   le32_to_cpu(rp->top_init_version));
++	bt_dev_dbg(hdev, "Fseq Cnvio init version: 0x%8.8x",
++		   le32_to_cpu(rp->cnvio_init_version));
++	bt_dev_dbg(hdev, "Fseq MBX Wifi file version: 0x%8.8x",
++		   le32_to_cpu(rp->mbx_wifi_file_version));
++	bt_dev_dbg(hdev, "Fseq BT version: 0x%8.8x", le32_to_cpu(rp->bt_version));
++	bt_dev_dbg(hdev, "Fseq Top reset address: 0x%8.8x",
++		   le32_to_cpu(rp->top_reset_address));
++	bt_dev_dbg(hdev, "Fseq MBX timeout: 0x%8.8x", le32_to_cpu(rp->mbx_timeout));
++	bt_dev_dbg(hdev, "Fseq MBX ack: 0x%8.8x", le32_to_cpu(rp->mbx_ack));
++	bt_dev_dbg(hdev, "Fseq CNVi id: 0x%8.8x", le32_to_cpu(rp->cnvi_id));
++	bt_dev_dbg(hdev, "Fseq CNVr id: 0x%8.8x", le32_to_cpu(rp->cnvr_id));
++	bt_dev_dbg(hdev, "Fseq Error handle: 0x%8.8x",
++		   le32_to_cpu(rp->error_handle));
++	bt_dev_dbg(hdev, "Fseq Magic noalive indication: 0x%8.8x",
++		   le32_to_cpu(rp->magic_noalive));
 +
-+/**
-+ * skb_pull_data_as - consume a fixed-size object at the start of an skb
-+ * @skb: buffer to consume from
-+ * @type: type of the object, e.g. struct ethhdr
-+ *
-+ * As for skb_peek_data_as(), the entire object must be in the linear head.
-+ * The same alignment and variable length constraints apply.
-+ *
-+ * Return: A read-only pointer to the original object, now in the headroom,
-+ * or %NULL without changing the skb. A subsequent push can overwrite the
-+ * object.
-+ */
-+#define skb_pull_data_as(skb, type) \
-+	((const type *)skb_pull_data((skb), sizeof(type)))
-+
- /**
-  *	skb_needs_linearize - check if we need to linearize a given skb
-  *			      depending on the given device features.
-diff --git a/net/core/net_test.c b/net/core/net_test.c
-index 80b41a2b6..0108168b7 100644
---- a/net/core/net_test.c
-+++ b/net/core/net_test.c
-@@ -4,6 +4,7 @@
++	/* Keep the status and version information even without the OTP data. */
++	otp = skb_peek_data_as(skb, struct btintel_fseq_otp);
++	if (otp) {
++		bt_dev_dbg(hdev, "Fseq OTP version: 0x%8.8x",
++			   le32_to_cpu(otp->version));
++		bt_dev_dbg(hdev, "Fseq MBX otp version: 0x%8.8x",
++			   le32_to_cpu(otp->mbx_version));
++	}
  
- /* GSO */
- 
-+#include <linux/if_ether.h>
- #include <linux/skbuff.h>
- #include <net/gso.h>
- 
-@@ -1928,7 +1929,100 @@ static void alloc_skb_with_frags_test_tail(struct kunit *test)
++out:
  	kfree_skb(skb);
  }
+ EXPORT_SYMBOL_GPL(btintel_print_fseq_info);
+diff --git a/drivers/bluetooth/btintel.h b/drivers/bluetooth/btintel.h
+index 71d91e2e3..c48205c49 100644
+--- a/drivers/bluetooth/btintel.h
++++ b/drivers/bluetooth/btintel.h
+@@ -193,6 +193,33 @@ struct hci_ppag_enable_cmd {
+ 	__le32	ppag_enable_flags;
+ } __packed;
  
-+static void skb_data_as_test_linear(struct kunit *test)
-+{
-+	const struct ethhdr *peek, *pull;
-+	struct sk_buff *skb;
-+	u8 *data;
++#define BTINTEL_READ_FSEQ_INFO		0xfcb3
++struct btintel_rp_read_fseq_info {
++	u8	status;
++	u8	fseq_status;
++	__le32	reason;
++	__le32	global_version;
++	__le32	installed_version;
++	u8	executed[4];
++	u8	bt_top[4];
++	__le32	top_init_version;
++	__le32	cnvio_init_version;
++	__le32	mbx_wifi_file_version;
++	__le32	bt_version;
++	__le32	top_reset_address;
++	__le32	mbx_timeout;
++	__le32	mbx_ack;
++	__le32	cnvi_id;
++	__le32	cnvr_id;
++	__le32	error_handle;
++	__le32	magic_noalive;
++} __packed;
 +
-+	static_assert(__same_type(skb_peek_data_as(skb, struct ethhdr),
-+				  const struct ethhdr *));
-+	static_assert(__same_type(skb_pull_data_as(skb, struct ethhdr),
-+				  const struct ethhdr *));
++struct btintel_fseq_otp {
++	__le32	version;
++	__le32	mbx_version;
++} __packed;
 +
-+	skb = alloc_skb(ETH_HLEN + 1, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, skb);
-+	skb_reserve(skb, 1);
-+	data = skb_put_zero(skb, ETH_HLEN - 1);
-+
-+	KUNIT_EXPECT_PTR_EQ(test, skb_peek_data_as(skb, struct ethhdr), NULL);
-+	KUNIT_EXPECT_PTR_EQ(test, skb_pull_data_as(skb, struct ethhdr), NULL);
-+	KUNIT_EXPECT_PTR_EQ(test, skb_pull_data(skb, 0), data);
-+	KUNIT_EXPECT_PTR_EQ(test, skb_pull_data(skb, SIZE_MAX), NULL);
-+	if (sizeof(size_t) > sizeof(unsigned int)) {
-+		size_t len = (size_t)UINT_MAX + 1;
-+
-+		KUNIT_EXPECT_PTR_EQ(test, skb_pointer_if_linear(skb, 0, len), NULL);
-+		KUNIT_EXPECT_PTR_EQ(test, skb_pull_data(skb, len), NULL);
-+	}
-+	KUNIT_EXPECT_PTR_EQ(test, skb->data, data);
-+	KUNIT_EXPECT_EQ(test, skb->len, ETH_HLEN - 1);
-+
-+	skb_put_u8(skb, 0);
-+	KUNIT_EXPECT_PTR_EQ(test, skb_pointer_if_linear(skb, 1, ETH_HLEN - 1),
-+			    data + 1);
-+	KUNIT_EXPECT_PTR_EQ(test, skb_pointer_if_linear(skb, 1, ETH_HLEN), NULL);
-+
-+	peek = skb_peek_data_as(skb, struct ethhdr);
-+	KUNIT_EXPECT_PTR_EQ(test, peek, (const struct ethhdr *)data);
-+	KUNIT_EXPECT_PTR_EQ(test, skb->data, data);
-+	KUNIT_EXPECT_EQ(test, skb->len, ETH_HLEN);
-+	pull = skb_pull_data_as(skb, struct ethhdr);
-+	KUNIT_EXPECT_PTR_EQ(test, pull, peek);
-+	KUNIT_EXPECT_PTR_EQ(test, skb->data, data + ETH_HLEN);
-+	KUNIT_EXPECT_EQ(test, skb->len, 0);
-+	KUNIT_EXPECT_PTR_EQ(test, skb_pull_data_as(skb, u8), NULL);
-+
-+	kfree_skb(skb);
-+}
-+
-+static void skb_data_as_test_frags(struct kunit *test)
-+{
-+	unsigned int i;
-+
-+	/* The total length always covers an Ethernet header plus one byte.
-+	 * Only the last split puts the complete header in the linear head.
-+	 */
-+	for (i = 0; i <= ETH_HLEN; i++) {
-+		unsigned int pulled = i == ETH_HLEN ? ETH_HLEN : 0;
-+		unsigned int frag_len = ETH_HLEN + 1 - i;
-+		const struct ethhdr *expected;
-+		struct sk_buff *skb;
-+		struct page *page;
-+		u8 *data, *tail;
-+
-+		skb = alloc_skb(ETH_HLEN, GFP_KERNEL);
-+		KUNIT_ASSERT_NOT_NULL(test, skb);
-+		page = alloc_page(GFP_KERNEL | __GFP_ZERO);
-+		if (!page) {
-+			kfree_skb(skb);
-+			KUNIT_FAIL(test, "Failed to allocate fragment");
-+			return;
-+		}
-+
-+		data = skb_put_zero(skb, i);
-+		tail = skb_tail_pointer(skb);
-+		skb_add_rx_frag(skb, 0, page, 0, frag_len, PAGE_SIZE);
-+		expected = pulled ? (const struct ethhdr *)data : NULL;
-+
-+		KUNIT_EXPECT_PTR_EQ(test, skb_peek_data_as(skb, struct ethhdr),
-+				    expected);
-+		KUNIT_EXPECT_PTR_EQ(test, skb->data, data);
-+		KUNIT_EXPECT_EQ(test, skb->len, ETH_HLEN + 1);
-+		KUNIT_EXPECT_PTR_EQ(test, skb_pull_data_as(skb, struct ethhdr),
-+				    expected);
-+		KUNIT_EXPECT_PTR_EQ(test, skb->data, data + pulled);
-+		KUNIT_EXPECT_EQ(test, skb->len, ETH_HLEN + 1 - pulled);
-+		KUNIT_EXPECT_EQ(test, skb->data_len, frag_len);
-+		KUNIT_EXPECT_PTR_EQ(test, skb_tail_pointer(skb), tail);
-+		KUNIT_EXPECT_EQ(test, skb_shinfo(skb)->nr_frags, 1);
-+		kfree_skb(skb);
-+	}
-+}
-+
- static struct kunit_case net_test_cases[] = {
-+	KUNIT_CASE(skb_data_as_test_linear),
-+	KUNIT_CASE(skb_data_as_test_frags),
- 	KUNIT_CASE(alloc_skb_with_frags_test_tail),
- 	KUNIT_CASE_PARAM(gso_test_func, gso_test_gen_params),
- 	KUNIT_CASE_PARAM(ip_tunnel_flags_test_run,
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 074058636..dddbdfdef 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -2790,20 +2790,18 @@ EXPORT_SYMBOL(skb_pull);
-  *	@skb: buffer to use
-  *	@len: amount of data to remove
-  *
-- *	This function removes data from the start of a buffer, returning
-- *	the memory to the headroom. A pointer to the original data in the buffer
-- *	is returned after checking if there is enough data to pull. Once the
-- *	data has been pulled future pushes will overwrite the old data.
-+ *	Return: A pointer to the original data, or %NULL without changing
-+ *	the buffer if @len exceeds the linear head length. The data is
-+ *	returned to the headroom and may be overwritten by future pushes.
-  */
- void *skb_pull_data(struct sk_buff *skb, size_t len)
- {
- 	void *data = skb->data;
- 
--	if (skb->len < len)
-+	if (unlikely(len > skb_headlen(skb)))
- 		return NULL;
- 
--	skb_pull(skb, len);
--
-+	__skb_pull(skb, len);
- 	return data;
- }
- EXPORT_SYMBOL(skb_pull_data);
+ #define BTINTEL_GET_ROM_DEBUG_INFO	0xfcde
+ struct btintel_rp_get_rom_debug_info {
+ 	__u8	status;
 -- 
 2.43.0
 
