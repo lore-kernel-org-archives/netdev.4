@@ -1,61 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606356;
-	b=qZKPVrePrHcRoAebSZ4vMXPigIn9w2HOj3V4thQNFeLJhmnquQdxUhzWoeKA62+p8t8p
-	 5sWGbXzIltjh2eS2p+pO2quKdvjZFF7eQ5nmmcmhZqvmkfQb1qjxuyhoYz3cEriA+tnBT
-	 l8yRDvRuN+uteXKvIi+xG+SWRQe1dlDWpNAnCnWMob8YNXMyZf3ns1ydrBoRpUk5VCxuq
-	 fUNEcMOKNibFaY71MYq3GMJfOH7cdiRS64ydr60ZFWnILRNE03zrG1/0gJE4hgn2tueCI
-	 /mHDILMMqYDnzkyRiOeuXsaDQj0HwsDFtM3+hrP06F7luDsoS8xAOZxJrhnuUnMAUJA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606356;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=uyHXETNqBAD++QhnVp87v6F+oZKCTI1RpLvcmmp/3kU=;
-	b=SYoM/7kkaKb0xVLn+Ek5MnBTv1lwcfZoRUA9UIrwl9QdzB7/cIA4yDg5mqADySvOWAQf
-	 ieX0xijOfX4Euq7oQ6HXC2RpSuZ+B50Ly8aKPwNpq1p9NVgcR43Rp4O80nt+/710lWX3/
-	 etttie7AB6oq+pC/2Ib7Wh5zzVHnbwDGUCXKpotuKq/y/MZqNLsF3BibI7h5q3ty1JLxM
-	 hQrWEp1KCK4zjdbia5U7rCuv15+HoNunemBUtBq45YqtcwwckVqwXlqxH3kSijECSuXT3
-	 OVSEEMbZcz6dKLQZzYOKqZZHn1dia4e6xbNCuTn5dVGUKqT/wR/SO7MS4bWKHCYTZcg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ISNm5jYa;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797606368;
+	b=tZgzsG9vMfMN/oWaju7AJJgycB1YTOee0zWEcq6+9y8c0iwzj1+7VeDAyZny6a4pL++D
+	 CP7u0tpQAExK2b+TagzoW4McQ0rZy8mzkyGh+Ap5fIkm6UjmBhnX/z8YhtmtmOAfM2mfl
+	 QCQp8YySlnaBQHEEUHjy2wbirSD3phdiBPNzSJjaIO5yqteurPg03gxis8LNnrLM0WjoQ
+	 jkLwyIg/J60XJo/Dip3pyVFDC2BAbaFPuZO7WJy8fuDhF+G65m6cNfMG++UlWVDkynhmT
+	 3n57yaaWWCZF5PZ3i9JF4KiF35PchnLOlm/yIkSzdfseck7TU/zZt+Cl5lpQXgbwmhw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606368;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Gq2BTtL8GD6us8iX0hiB8SFayTWSkEoF3G+iDN5sp7E=;
+	b=VVF/3rIlE9SbOTXUV6zEFwr4/PmWiEMQKdq5N5ea2vEcaeuKLsol7H8nbiQDiFBnwsUr
+	 QxrwC0Ers4LrQ31P2PrvDQPBlpTMzC49VUI0RlBruLkgW8M2oPRW8y2zzRRsvjTCYT5Sq
+	 87PLFKF0NadjNENcrWC7oD0TuBfcrpA5mhicTZXDq+/m2wI850ZPPeTzS2JbSPX7ueU5T
+	 P0N9aum0Ggx6jOjHrjYZC6xrSx1aBt1dojVGMGlL9qhussxH8Myoshy+4PaKzUSpLtEva
+	 mbHuZzy1D3mDX5YH9titI/y3+Bq4goROsrDXg/DVy45FLEUeRcltdc3g5H2odykLtoA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="O878J8/x";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F6A606A32D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 15:05:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08F6A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C9E4606A32E
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 15:06:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C9E4606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ISNm5jYa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=uy
-	HXETNqBAD++QhnVp87v6F+oZKCTI1RpLvcmmp/3kU=; b=ISNm5jYaoRCKBeipxU
-	NOMX4u3tttyfAkTlfItKpRLKYUzC6/ZgvrpH4ls8pII960DU2ixErODVVQ6v50yR
-	T/rUB12EqIwFOf1Lob9GixpTlUE1UyslWouGaNyLDAxozYah3L9Z4bRM8+9etq0V
-	xPbgZkd6VGmkHR/m3evaYItmw=
-Received: from user-ThinkStation-P920.. (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDXn9+XSyVrIAJuPA--.20206S2;
-	Fri, 18 Dec 2026 23:04:56 +0800 (CST)
-From: Forest Huang <foresthhys@163.com>
-To: "David S. Miller" <davem@davemloft.net>
-Cc: Forest Huang <foresthhys@163.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Tim Bird <tim.bird@sony.com>,
-	Michael Bommarito <michael.bommarito@gmail.com>,
-	netdev@vger.kernel.org
-Subject: [PATCH] ila: copy skbs before input locator translation
-Date: Fri, 18 Dec 2026 23:04:55 +0800
-Message-ID: <20261218150455.250657-1-foresthhys@163.com>
-X-Mailer: git-send-email 2.45.2
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O878J8/x
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-9215934a14cso21797706d6.0
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 07:06:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797606367; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XPggXkVZmq1o+CYJmr3stGpq7mq/4ZbY9PcVcbIGjD5Y33XMigfrzN0sByJF1f5Xhq
+         SjWq8/w72R3x5qaiYlP+25dF6cJ2mtSbdNb61yGu+yGSMaXEILal8E9HTYu3FJ6j/pvH
+         J8B/DhYyWQfXitIW9R5q+pNSC9bEhYuvcfataXwP9uzLfk9UN0YCaC3Fq3afWL15w3fB
+         YdtSQivZgV6xhkDmnyhQR7Wsf5ugod9FxJnLXZG7FsOoYpYE0w4UqE9c0+v+bLVscG06
+         1r2YvvkGurMVp5REnl4LTACg9fIKH4xtOlQWPBB6jAG66iig3epc576rkePvImt8h+7H
+         0Ftg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+         :from:dkim-signature;
+        bh=Gq2BTtL8GD6us8iX0hiB8SFayTWSkEoF3G+iDN5sp7E=;
+        fh=bDHsBnq/mXWdRoxseuFXHWQtf0BbBBmZE8z8veBIEB4=;
+        b=Drf2qB06c1b32wMvDhT+7Zhdc/5jvCqP27TL3IcCjuGha3pLSwbxKh2Ubp0TZg3FWk
+         ynn+pp3QaTPSN6jyKZoic5pfjMWYv8q+6Ph1qTbv77BRjWkkYR9d320hmVwBRilITKFa
+         JOsMQBV6PMpE6RnIKIzc5MGTHSkHzjeluvlqifAdt0eLtBi3k5eccjFl+WqJ0tdYR6LO
+         2usTGYZhtUFYKlna/VrutT2DY/2GK9YwUPNVvSQ1jKng85gPEA+e4KfYR5lhQbVe80Ry
+         WkDDr9kfNObSgejE04F9WVKmTvoNbllkaW1gbPEwJBbdYAdQnSYgHyL23htrSEeLdxpT
+         b4Xw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797606367; x=1798211167; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gq2BTtL8GD6us8iX0hiB8SFayTWSkEoF3G+iDN5sp7E=;
+        b=O878J8/xPjZjOTD5ijqi8L/7nZtYW4fpn5Rj2j5JeEgnL2UtenAAMqFS7qQXTpKayq
+         arez+2EatbxNfsd5IcvQb4bDbpx0saOfLT7LEhXoZcgwZ4l0k8tnnsbTh1HiwDmbJxXE
+         A2Cs96rW4/S11JUGmTofAcUIVQNL4cCOgm2EMiYC80QuWM+LGm09YdAjWbeu+y23u/iz
+         d45TcaPF68x3Mj6fuxzVFnekCTa2vNAWAfPP5v7WU2+sNRMlbcSDwoxkL+KjlViwKK/Y
+         8I1DkTDlB549VQ1RYnelSyT5ScbDyeMh4H9G7IetvPew/vLCNBPYaJgE1VPIk3+VFlJ9
+         +fOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797606367; x=1798211167;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Gq2BTtL8GD6us8iX0hiB8SFayTWSkEoF3G+iDN5sp7E=;
+        b=ulDObW1YhxtzGaLEskfQT2XxuZbiuPUisjY5wnols7chXHbIjtAm+Ob4SOkmse/mDC
+         GR+vpeIjZJibiDCU7mIIxEDvZ5vaxq6JOzzSZdyLaNwXfwIY7AsMlD8d2oOXsOy1JjNi
+         /USaHve1pfvtQwxJu3bt3lqG/QUHC89aNxAw5iodAYQ2vWnWAOBm9KFyDWkRRc8OATdl
+         EXHkv08+i+6wYpwvH+WXuKFBl5GTLdBmn/wS6P6lFgqyvpahfYW5KXawu3gH/bvRfnqa
+         7Hzh61XRREBqzXol4u2CcA1vyxYeufzODX1ikcACG693+RhuOQaQeYQ9gJTN3LG4zIXM
+         1bCQ==
+X-Forwarded-Encrypted: i=1; AL+hErHevN3b0B2ETbPTUET+dUr/IlEHeYJhuF4+3GYTA9RqGJJT2kQhIq4rWweK74XYcRnIXIFcDJw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGh4mshEbAm5sfBGTkH30Rg9G44fhvC4AW8SAA9KcgSUWs8LVmF
+	ps/jaHtK67ZVTIaDuhJzll9AZaTnbJA7tzfLIFtos+5U4PLmy18Wh4gvaVqvEeCHpqLI1Uzne/e
+	Mxgo+N7OYlbeebBN55iEt9Dw4pojp6Qsa9q8i5Zk2
+X-Gm-Gg: AZFdTZeTArC9hPm3PApbkuew+H5IemW6eW8ExBpiHuv7qRtnCrZ6oP/KloDnHQS924R
+	XHN1GdRNk2ozmNeMyu0N9JkldysZHKp4hp3tP9QZkal4MXNa87JuWokzbFb0Ey18NrL8vvEIGr4
+	J74NMLbNYqgmL6TGVaC97yar9e6qEEdVVMXK3RkOG0ig9zUYMMropicIyZhKDi+CKGBkPXnuQE0
+	Vu82hw6KbJm2T9XGDPrsvlTtG/EJUvbr4YF86ilWYmatH+yQe4hwQNCU9OdBe+nq/9ToHLz//vC
+	WiHE0orzhtLiBFam/R/nl7fzv1kzgt5JvBS/K7PdrHawsFsQtWpc30IOh9ZDHXrNbxPnnBEfwEd
+	Txpwt4Va0oJ8uLtqWTgeRZMWT/x9WI4QxuFZKaW+IkEgU2nbd602F4k+SlkhdHNOrFffNH+jYrz
+	JU31l0GOxT438=
+X-Received: by 2002:a05:6214:1c44:b0:923:e6e0:dbf9 with SMTP id
+ 6a1803df08f44-924532cf18amr110273886d6.7.1797606366454; Fri, 18 Dec 2026
+ 07:06:06 -0800 (PST)
+Received: from 176938342045 named unknown by gmailapi.google.com with
+ HTTPREST; Fri, 18 Dec 2026 07:06:05 -0800
+From: Ackerley Tng <ackerleytng@google.com>
+In-Reply-To: <DNN90HLXOUJU.1EI44Y736A3EH@google.com>
+References: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
+ <DNI6212UBFNK.1BMAD5VGSF2GP@google.com> <CAEvNRgGmgcn7FLbMQ++eCr7YJvWLMGNTVuPLuPD2ZyMu8K=KyA@mail.gmail.com>
+ <DNN90HLXOUJU.1EI44Y736A3EH@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,286 +111,178 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDXn9+XSyVrIAJuPA--.20206S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Xr4ftFy7CFWUtFyktF1kZrb_yoWfGFW3p3
-	W5Wwn5GFZ2gr4jgrykJr4xZF1akw1kKay5GrW3KwnakrZ8tw4Fqa40gFyavayrtFs5Cay3
-	ArWjyr4rCr47Z3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UbmiiUUUUU=
-X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC8hkdJGslS5n0FgAA3s
+Date: Fri, 18 Dec 2026 07:06:05 -0800
+X-Gm-Features: Aa3M54q4bkkdhvaGXxuY15AF7S7Zhqy1ZzwY9A2qJTxQbJ1vl0oSQde8AcUPx7A
+Message-ID: <CAEvNRgH4FcHb8sj5_or3mSQencf0vmZ_6Y7yhdUCavnDSPfLhg@mail.gmail.com>
+Subject: Re: [PATCH v2 0/9] selftests: harness: Provide global metadata
+ pointer to allow clean teardown from selftest libraries
+To: David Matlack <dmatlack@google.com>, Shuah Khan <shuah@kernel.org>, Kees Cook <kees@kernel.org>, 
+	Andy Lutomirski <luto@amacapital.net>, Will Drewry <wad@chromium.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Darren Hart <dvhart@infradead.org>, 
+	Davidlohr Bueso <dave@stgolabs.net>, =?UTF-8?Q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>, 
+	Alex Williamson <alex@shazbot.org>, Kuniyuki Iwashima <kuniyu@google.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Chuck Lever <cel@kernel.org>, 
+	Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>, 
+	Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>
+Cc: linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	kvm@vger.kernel.org, netdev@vger.kernel.org, linux-nfs@vger.kernel.org, 
+	=?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>, 
+	=?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+Content-Type: text/plain; charset="UTF-8"
 
-ila: copy skbs before input locator translation
+"David Matlack" <dmatlack@google.com> writes:
 
-ILA input translation changes the IPv6 destination locator and may
-also adjust transport checksum or identifier fields.  A receive
-skb may already have a queued AF_PACKET clone sharing those bytes,
-so translation can change the captured on-wire destination.
+> On Fri Dec 11, 2026 at 2:26 PM PST, Ackerley Tng wrote:
+>> "David Matlack" <dmatlack@google.com> writes:
+>>
+>>> On Wed Dec 9, 2026 at 8:38 AM PST, Ackerley Tng via B4 Relay wrote:
+>>>> Hi,
+>>>>
+>>>> In an earlier RFC [1], I proposed having the kselftest harness expose a
+>>>> global pointer to the current test's _metadata so KVM selftests could run
+>>>> fixture teardown when an assertion fails inside shared library code.
+>>>>
+>>>> In that discussion, Kees welcomed tracking _metadata globally to avoid
+>>>> having to pass it down into deep helper functions [2].
+>>>>
+>>>> Since the kselftest harness runs each test sequentially in its own forked
+>>>> process, there is at most one active _metadata per process. Tracking it in
+>>>> a weak process-global pointer allows ASSERT_*(), EXPECT_*(), TH_LOG(), and
+>>>> SKIP() to work from any helper function or thread without needing _metadata
+>>>> in scope.
+>>>>
+>>>> To allow clean fixture teardown on early exits from anywhere, this series
+>>>> also adds test_harness_exit() in kselftest.h, backed by a weak hook
+>>>> registered by kselftest_harness.h while a test is running. Tests that do
+>>>> not use the harness leave the hook unset and fall back directly to exit().
+>>>> Because forked children should not tear down the parent test's fixture, the
+>>>> harness also records the owning PID after fixture setup completes.
+>>>
+>>> Could you clarify the motivating use-case for test_harness_exit()?
+>>>
+>>> Since each TEST_F() runs in its own forked child process:
+>>>
+>>>  - Process-local resources (memory, mmaps, fds, including KVM VMs and
+>>>    VFIO devices) are already cleaned up by the kernel on exit().
+>>>
+>>>  - For host-wide / persistent state that survives child exit (like
+>>>    temporary files, netns/daemons, sysfs state, etc.),
+>>>    FIXTURE_TEARDOWN_PARENT() exists and handles exit(), signals, and
+>>>    timeouts.
+>
+> Correction: I was wrong about timeouts. On timeout the harness SIGKILLs
+> the test's whole process group, which includes the process that runs
+> FIXTURE_TEARDOWN_PARENT(), so the parent teardown never runs.
 
-Make the data writable before input translation and propagate a
-copy failure.  Keep the packet tap, route-input, and netfilter
-front ends on the same private-copy contract.
+Skipping FIXTURE_TEARDOWN_PARENT() on timeout sounds like a bug to me.
 
-Fixes: 65d7ab8de582 ("net: Identifier Locator Addressing module")
-Signed-off-by: Forest Huang <foresthhys@163.com>
+> It is also
+> skipped if FIXTURE_SETUP() fails partway through (no_teardown is only
+> cleared once setup completes).
+>
 
----
-Environment:
-- Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-- Kernel: Linux 7.4.0-rc7, x86-64, built out of tree.
-- Compiler: GCC 14.2.0.
+Is the protocol that FIXTURE_SETUP() should try to cleanup after itself?
 
-Testing (ILA_HOOK_ROUTE_INPUT with AF_PACKET capture, ILA_CSUM_NO_ACTION):
-- Sent a 62-byte IPv6 frame whose destination was fd00:1024:0:1::1.
-- Unpatched: the queued AF_PACKET capture changed that destination to
-  the translated 2001:db8:0:2::1, proving that ILA input translation
-  wrote through to the shared capture buffer.
-- Patched: the same capture retained the original on-wire destination
-  fd00:1024:0:1::1.
+>>
+>> TIL about FIXTURE_TEARDOWN_PARENT!
+>>
+>> The motivation for this entire series was [1]. The test injects memory
+>> failures to test the memory failure path, and we need to teardown so
+>> that the test host doesn't keep thinking that there's a memory failure.
+>>
+>> For that test,
+>>
+>>   * FIXTURE_SETUP creates KVM and guest_memfd
+>>   * Test injects memory failure
+>>   * FIXTURE_TEARDOWN cleans up KVM and guest_memfd and removes injected
+>>     memory failure
+>>
+>> FIXTURE_TEARDOWN_PARENT() would work, mostly, for [1].
+>
+> I think FIXTURE_TEARDOWN_PARENT() is actually a better fit for [1] than
+> in-child teardown. With FIXTURE_TEARDOWN_PARENT(), self is MAP_SHARED,
+> so the child can record poisoned_pfn and the parent can unpoison it
+> after the child has exited (and the VM and guest_memfd are already
+> gone). It also handles the child getting killed unexpectedly, e.g.
+> SIGBUS, which test_harness_exit() can't help with and seems like a
+> real possibility for a memory failure test.
+>
 
-Reproducer and logs:
-https://gist.github.com/ForestHYS/0976900e9d80eb65e8f24ddf6e0d37c8
+Makes sense, I agree with you.
 
-The patch was prepared with assistance from DeepSeek.
+>> Perhaps the second half of this series should have a different focus
+>> then. At least for now FIXTURE_TEARDOWN and FIXTURE_TEARDOWN_PARENT are
+>> mutually exclusive, so we have to compensate FIXTURE_TEARDOWN_PARENT by
+>> manually closing those at the end of every test in the child, or just
+>> always rely on process exit to clean it up for us.
+>>
+>> What do you think of always calling FIXTURE_TEARDOWN in the child and
+>> then FIXTURE_TEARDOWN_PARENT in the parent (both instead of mutually
+>> exclusive)?
+>
+> Relying on process exit seems fine to me. The close() and kvm_vm_free()
+> in that teardown are not necessary since the kernel does that when the
+> child exits.
+>
 
-diff --git a/net/ipv6/ila/ila.h b/net/ipv6/ila/ila.h
-index 85b929178..e0b722688 100644
---- a/net/ipv6/ila/ila.h
-+++ b/net/ipv6/ila/ila.h
-@@ -90,8 +90,8 @@ static inline bool ila_csum_neutral_set(struct ila_identifier ident)
- 	return !!(ident.csum_neutral);
- }
- 
--void ila_update_ipv6_locator(struct sk_buff *skb, struct ila_params *p,
--			     bool set_csum_neutral);
-+int ila_update_ipv6_locator(struct sk_buff *skb, struct ila_params *p,
-+			    bool sir2ila);
- 
- void ila_init_saved_csum(struct ila_params *p);
- 
-diff --git a/net/ipv6/ila/ila_common.c b/net/ipv6/ila/ila_common.c
-index b78179bfc..4668c191e 100644
---- a/net/ipv6/ila/ila_common.c
-+++ b/net/ipv6/ila/ila_common.c
-@@ -72,19 +72,27 @@ static void ila_csum_do_neutral_nofmt(struct ila_addr *iaddr,
- 	*adjust = ~csum_fold(csum_add(diff, csum_unfold(*adjust)));
- }
- 
--static void ila_csum_adjust_transport(struct sk_buff *skb,
--				      struct ila_params *p)
-+static int ila_csum_adjust_transport(struct sk_buff *skb,
-+				     struct ila_params *p)
- {
- 	size_t nhoff = sizeof(struct ipv6hdr);
- 	struct ipv6hdr *ip6h = ipv6_hdr(skb);
-+	unsigned int len;
- 	__wsum diff;
-+	int err;
- 
- 	switch (ip6h->nexthdr) {
- 	case NEXTHDR_TCP:
--		if (likely(pskb_may_pull(skb, nhoff + sizeof(struct tcphdr)))) {
--			struct tcphdr *th = (struct tcphdr *)
--					(skb_network_header(skb) + nhoff);
-+		len = skb_network_offset(skb) + nhoff + sizeof(struct tcphdr);
-+		if (likely(pskb_may_pull(skb, len))) {
-+			struct tcphdr *th;
- 
-+			err = skb_ensure_writable(skb, len);
-+			if (unlikely(err))
-+				return err;
-+
-+			th = (struct tcphdr *)
-+				(skb_network_header(skb) + nhoff);
- 			ip6h = ipv6_hdr(skb);
- 			diff = get_csum_diff(ip6h, p);
- 			inet_proto_csum_replace_by_diff(&th->check, skb,
-@@ -92,11 +100,18 @@ static void ila_csum_adjust_transport(struct sk_buff *skb,
- 		}
- 		break;
- 	case NEXTHDR_UDP:
--		if (likely(pskb_may_pull(skb, nhoff + sizeof(struct udphdr)))) {
-+		len = skb_network_offset(skb) + nhoff + sizeof(struct udphdr);
-+		if (likely(pskb_may_pull(skb, len))) {
- 			struct udphdr *uh = (struct udphdr *)
- 					(skb_network_header(skb) + nhoff);
- 
- 			if (uh->check || skb->ip_summed == CHECKSUM_PARTIAL) {
-+				err = skb_ensure_writable(skb, len);
-+				if (unlikely(err))
-+					return err;
-+
-+				uh = (struct udphdr *)
-+					(skb_network_header(skb) + nhoff);
- 				ip6h = ipv6_hdr(skb);
- 				diff = get_csum_diff(ip6h, p);
- 				inet_proto_csum_replace_by_diff(&uh->check, skb,
-@@ -107,11 +122,16 @@ static void ila_csum_adjust_transport(struct sk_buff *skb,
- 		}
- 		break;
- 	case NEXTHDR_ICMP:
--		if (likely(pskb_may_pull(skb,
--					 nhoff + sizeof(struct icmp6hdr)))) {
--			struct icmp6hdr *ih = (struct icmp6hdr *)
--					(skb_network_header(skb) + nhoff);
-+		len = skb_network_offset(skb) + nhoff + sizeof(struct icmp6hdr);
-+		if (likely(pskb_may_pull(skb, len))) {
-+			struct icmp6hdr *ih;
-+
-+			err = skb_ensure_writable(skb, len);
-+			if (unlikely(err))
-+				return err;
- 
-+			ih = (struct icmp6hdr *)
-+				(skb_network_header(skb) + nhoff);
- 			ip6h = ipv6_hdr(skb);
- 			diff = get_csum_diff(ip6h, p);
- 			inet_proto_csum_replace_by_diff(&ih->icmp6_cksum, skb,
-@@ -119,23 +139,38 @@ static void ila_csum_adjust_transport(struct sk_buff *skb,
- 		}
- 		break;
- 	}
-+
-+	return 0;
- }
- 
--void ila_update_ipv6_locator(struct sk_buff *skb, struct ila_params *p,
--			     bool sir2ila)
-+int ila_update_ipv6_locator(struct sk_buff *skb, struct ila_params *p,
-+			    bool sir2ila)
- {
--	struct ipv6hdr *ip6h = ipv6_hdr(skb);
--	struct ila_addr *iaddr = ila_a2i(&ip6h->daddr);
-+	struct ipv6hdr *ip6h;
-+	struct ila_addr *iaddr;
-+	int offset = skb_network_offset(skb);
-+	int err;
-+
-+	if (unlikely(offset < 0))
-+		return -EINVAL;
-+
-+	err = skb_ensure_writable(skb,
-+				  (unsigned int)offset + sizeof(struct ipv6hdr));
-+	if (unlikely(err))
-+		return err;
-+
-+	ip6h = ipv6_hdr(skb);
-+	iaddr = ila_a2i(&ip6h->daddr);
- 
- 	switch (p->csum_mode) {
- 	case ILA_CSUM_ADJUST_TRANSPORT:
--		ila_csum_adjust_transport(skb, p);
-+		err = ila_csum_adjust_transport(skb, p);
-+		if (unlikely(err))
-+			return err;
- 		/*
--		 * ila_csum_adjust_transport() calls pskb_may_pull(), which can
--		 * reallocate the skb head and leave ip6h (and the iaddr derived
--		 * from it) dangling; reload both before the write below.  The
--		 * other csum modes do not pull, so their cached pointers stay
--		 * valid.
-+		 * ila_csum_adjust_transport() can reallocate the skb head and
-+		 * leave ip6h (and the iaddr derived from it) dangling; reload
-+		 * both before the write below.
- 		 */
- 		ip6h = ipv6_hdr(skb);
- 		iaddr = ila_a2i(&ip6h->daddr);
-@@ -165,4 +200,6 @@ void ila_update_ipv6_locator(struct sk_buff *skb, struct ila_params *p,
- 
- 	/* Now change destination address */
- 	iaddr->loc = p->locator;
-+
-+	return 0;
- }
-diff --git a/net/ipv6/ila/ila_lwt.c b/net/ipv6/ila/ila_lwt.c
-index 7bb9edc5c..9aacfa9d3 100644
---- a/net/ipv6/ila/ila_lwt.c
-+++ b/net/ipv6/ila/ila_lwt.c
-@@ -46,10 +46,13 @@ static int ila_output(struct net *net, struct sock *sk, struct sk_buff *skb)
- 	if (skb->protocol != htons(ETH_P_IPV6))
- 		goto drop;
- 
--	if (ilwt->lwt_output)
--		ila_update_ipv6_locator(skb,
--					ila_params_lwtunnel(orig_dst->lwtstate),
--					true);
-+	if (ilwt->lwt_output) {
-+		err = ila_update_ipv6_locator(skb,
-+					      ila_params_lwtunnel(orig_dst->lwtstate),
-+					      true);
-+		if (unlikely(err))
-+			goto drop;
-+	}
- 
- 	if (rt->rt6i_flags & (RTF_GATEWAY | RTF_CACHE)) {
- 		/* Already have a next hop address in route, no need for
-@@ -109,20 +112,24 @@ static int ila_input(struct sk_buff *skb)
- {
- 	struct dst_entry *dst = skb_dst(skb);
- 	struct ila_lwt *ilwt = ila_lwt_lwtunnel(dst->lwtstate);
-+	int err = -EINVAL;
- 
- 	if (skb->protocol != htons(ETH_P_IPV6))
- 		goto drop;
- 
--	if (!ilwt->lwt_output)
--		ila_update_ipv6_locator(skb,
--					ila_params_lwtunnel(dst->lwtstate),
--					false);
-+	if (!ilwt->lwt_output) {
-+		err = ila_update_ipv6_locator(skb,
-+					      ila_params_lwtunnel(dst->lwtstate),
-+					      false);
-+		if (unlikely(err))
-+			goto drop;
-+	}
- 
- 	return dst->lwtstate->orig_input(skb);
- 
- drop:
- 	kfree_skb(skb);
--	return -EINVAL;
-+	return err;
- }
- 
- static const struct nla_policy ila_nl_policy[ILA_ATTR_MAX + 1] = {
-diff --git a/net/ipv6/ila/ila_xlat.c b/net/ipv6/ila/ila_xlat.c
-index 8991805fc..0cd6d45db 100644
---- a/net/ipv6/ila/ila_xlat.c
-+++ b/net/ipv6/ila/ila_xlat.c
-@@ -182,7 +182,14 @@ ila_nf_input(void *priv,
- 	     struct sk_buff *skb,
- 	     const struct nf_hook_state *state)
- {
--	ila_xlat_addr(skb, false);
-+	int err;
-+
-+	err = ila_xlat_addr(skb, false);
-+	if (err == -ENOMEM)
-+		return NF_DROP_REASON(skb, SKB_DROP_REASON_NOMEM, ENOMEM);
-+	if (unlikely(err))
-+		return NF_DROP_REASON(skb, SKB_DROP_REASON_NOT_SPECIFIED,
-+				      EINVAL);
- 	return NF_ACCEPT;
- }
- 
-@@ -645,6 +652,7 @@ static int ila_xlat_addr(struct sk_buff *skb, bool sir2ila)
- 	struct net *net = dev_net(skb->dev);
- 	struct ila_net *ilan = net_generic(net, ila_net_id);
- 	struct ila_addr *iaddr = ila_a2i(&ip6h->daddr);
-+	int err = 0;
- 
- 	/* Assumes skb contains a valid IPv6 header that is pulled */
- 
-@@ -657,9 +665,9 @@ static int ila_xlat_addr(struct sk_buff *skb, bool sir2ila)
- 
- 	ila = ila_lookup_wildcards(iaddr, skb->dev->ifindex, ilan);
- 	if (ila)
--		ila_update_ipv6_locator(skb, &ila->xp.ip, sir2ila);
-+		err = ila_update_ipv6_locator(skb, &ila->xp.ip, sir2ila);
- 
- 	rcu_read_unlock();
- 
--	return 0;
-+	return err;
- }
+This feels a little dirty to me :P.
 
+I think if people were running the test within some kind of
+valgrind-like memory checker we would have false failures, though you
+could say the test failure itself is the root cause.
+
+Also see [NFSD_TESTS] below where the cleanup can't be done in the
+parent.
+
+I personally don't have either use case so I'm okay to just focus on
+making _metadata global if others don't have an opinion.
+
+> So running both teardowns doesn't seem necessary right now. But what
+> about making FIXTURE_TEARDOWN_PARENT() run unconditionally, i.e.  also
+> on FIXTURE_SETUP() failure and on timeout? Then the rule would be
+> simple: host-wide state gets cleaned up in FIXTURE_TEARDOWN_PARENT(),
+> and it always runs, no matter how the child died. The parent is
+> single-threaded and the child is dead by then, so there are no threading
+> hazards, and library asserts can keep calling exit().
+>
+
+Calling FIXTURE_TEARDOWN_PARENT() on timeout makes sense.
+
+> Since self starts out zeroed, parent teardown can check how far setup
+> got (e.g. if (self->poisoned_pfn)). Existing FIXTURE_TEARDOWN_PARENT()
+> users (landlock, exec, mm) would need to be audited for assumptions that
+> setup completed though.
+
+Yes, and yes it's kind of a change in SETUP/TEARDOWN protocol so we'd
+need to audit existing users.
+
+> And for timeouts the harness would need to kill
+> only the grandchild's process group and then let the middle process run
+> the teardown (probably with its own timeout).
+>
+>>
+>> We can't always do FIXTURE_SETUP in the parent since stuff like KVM
+>> tests would break, the kvm created in the parent can't be used from the
+>> child.
+>>
+
+[NFSD_TESTS]
+>> nfsd tests starts some listeners in FIXTURE_SETUP, which won't be
+>> terminated on test failure. Chuck requested a cleanup on Jeff's patch in
+>> [2]. We would want some kind of cleanup from the child (which started
+>> the listener) on test failure. Or we could have a new
+>> FIXTURE_SETUP_PARENT that starts the listener and
+>> FIXTURE_TEARDOWN_PARENT has access to that fd to stop the listener?
+>>
+>> Let me know if you still see value in patches 0-3 independently of the
+>> later 5 patches. Thanks!
+>
+> I don't have a strong opinion on making _metadata global.
+>
+>>
+>> [1] https://lore.kernel.org/all/20260602-memory-failure-mf-delayed-fix-v4-6-a5bc7db5a9b2@google.com/
+>> [2] https://lore.kernel.org/all/59d69859-6a41-40e6-957c-23159313956f@app.fastmail.com/
