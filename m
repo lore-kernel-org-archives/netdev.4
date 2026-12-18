@@ -1,109 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797589376;
-	b=a9tZrf6EHTuPaVCdgXHFdDOCRYkaC0pLEB2QFs0mG7cuKnmrbiTROXXQOWtDzVKYt98Y
-	 dSCK38PSlHakogGX68SR1fCiWl9kiSTlQBg3USQcoHuRptPGZS6Ik9xy3nu1BC6whqdp4
-	 lj5ykOuS3LHDkH15JXzzLhVggdhK/VevlHAL1H5xeQI2oUIKezf6IdByr2TPcrGy962BC
-	 mw8bf9yyJulGP9lBWDDI6P7L6k268kTItK/hWNHrhfP+Ih4x//9D8beogn5aOKPGALn86
-	 f5BtzqWz97GCsl7cPtFWHhLRjCiOSPnJtY+XG2BcZe522Gj6ky8qJCmr4fCYyATyM+Q==
+	t=1797589379;
+	b=Rbx2NtKkPLmuSlYgICZ2Hy70Ce1nk2rYqGf69PQbQ5SRo41CbGQJqqwI9xMdyJzX0Msj
+	 u//BHTIwWYjKOsz5q/oekAmdSsttEc3o3s6vRs5L/Be+MYVbFsjhI6xRT1ZGfbXr/a0j9
+	 wP/MWlw3v9XCw42s20lsI5pODqBdBfajY1qaWMp40ycOSA5aM7D+Id9KjvUJmZtBe1VlZ
+	 /umPRMLiFGoKZ/aQC9N7LdHh5qXMCjJCbh6Vqj2hTdnzLICm/MFw3ua8mzqP/CVsWNeBR
+	 EBJu7zG4htcU3BAdiplKGo23KaiKQmd1zda8MlYF6ZkXr1ZLiOF90/hzUkVAgm1n8IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589379;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SG0ZtB4hf2x9xER8vyrMrB2J2t+OIS7eNEF2jjGZejo=;
-	b=uaNPnOWW8K/usQm2cF9caKHQSoT/IYsf/vWigv+gmuQqOT+F26K4t1nmID4vDaPf/Qwb
-	 GBvLU0pTVqcxemlKkDCPhuX3Jkf+9DPtH0SahwqjRxxi3qu/0TF95RRiuHC8fouIrtSYH
-	 IarTxV7XOHNux/6z9ezQmRIjU0j5qink6lMyBkc/MMgVjAYM6jYxRcxX8EAzpxELssqKq
-	 KhB/HVsI6NNz8NvqSTEPIj5ovABG9ljaH8I4RFNbBtIVPAUibLI8F69c+TL4KWBLIaSJc
-	 laPb20Cv/h/zEW7sFbqEhZgGpfQzYjGJyRVDBWOmfq0HZsYlFwFFVGzTbDERhs+7k+A==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0Kcb4OPjjjmH/2p0o40m2wqC5hlGlv+TxCLl7Ik1k4Y=;
+	b=uikVMmrg+8m3wpJnuJh+zRey9h1BXbWNI2nOmSUtjbPv+ztpYi666FVS5lLhLlFXiNRA
+	 x2gUWH7F59lFPKL7YeuBtJKRoyqC0F3wgrvK2BaaMMHin0H45VRHK6mDY5u/bmHQ9FSpO
+	 skLDccxGlVrsA6x4DLiBUSlDAj/zDbovVf6UaDWXSaVClx6uur2xkENklNrHlSGHPvY3s
+	 n3wuTBkwUHwFQthZ+0uXH8IpvFNUB8hxLsLJdrRX8o5ljcU7hXXEVtns0QaQ9CIAQ7ci6
+	 6GjSArpJwPAh2vCyYvts8+UsBDbj1NF803jdd2PkCGnt4kpLJ1huZTHyZDYPD12mKkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lv2E5sVa;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Be4cUHWk;
+	arc=none smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1C2D60A2613
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:22:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1C2D60A2613
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEAF560A2629
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:22:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEAF560A2629
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lv2E5sVa
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38a4f95370bso234012eec.3
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 02:22:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Be4cUHWk
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6c7f70dd51aso2523214a12.3
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 02:22:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797589375; x=1798194175; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1797589376; x=1798194176; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SG0ZtB4hf2x9xER8vyrMrB2J2t+OIS7eNEF2jjGZejo=;
-        b=Lv2E5sVaBTlu/qF+fiTCbvVcfBB9qnNTVd/NHOVGSVzeNUXPnj8TqT+5zQ//qvZQzn
-         vW/gfHiBwvSQwY6hJk9ju3tmN4kyRnt6GvnuGnri+rXHzz0LkiLF2kQbfoH4naisBqZa
-         QqyItklwtDHRXAHiiLTCc+CKswsmoQRCmfD+G8qvcYusLgqd5TyeEp7RLF/702or7+W8
-         pNsK2QuCnH9cJtn6pUeuOFxA1rLIriRZsOy0a7TfsLuSz+97ICQQYnzkWPHMmdX6wY11
-         j9ILI+ZmnSaVHixnfFLc5ufaIouPf4XR2l+0mgHb1X+C27o34QN/3xmkakXX/FjxwByJ
-         orgA==
+        bh=0Kcb4OPjjjmH/2p0o40m2wqC5hlGlv+TxCLl7Ik1k4Y=;
+        b=Be4cUHWk1s/HLbx/u94G/k+qfDWT8xArni3BHigWCtB/v0umhxhoPNrKauKTMjFcwI
+         prHVLOHcSA3fSL5Ym4BrmRjZv5BIefked6IotHbYMUkxi1N3uI/RcsBc9yfGON51zznR
+         MJxrE/VVQHenr/TgpXxHPfQDjl0UuZO+w1U7hte0RuizbWESrAu6+XwBTjVwpw1r32Oc
+         /i3zIoHGYSycYDB7tjDuzp6R2TikYQFWEDDYkZJ8zsolhXTPrtcrffp0/5cruIZMhCXy
+         e22ilIPMQhS45mVn6Ea06aQaZoaMCJ1sxgvhw+MThlIgpDCsqoL6453Jy0C7swYuDjsT
+         sOzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797589375; x=1798194175;
+        d=1e100.net; s=20260707; t=1797589376; x=1798194176;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SG0ZtB4hf2x9xER8vyrMrB2J2t+OIS7eNEF2jjGZejo=;
-        b=W03IVLl3qHuqxaeAaAAhAxh9+ioMV77g3kMGja2jHPNexn7Yd+1Evl9U1SKAo+phQ7
-         SBE4t6eKPRAp1iPWjSMZCImW1jLIBRlbg7/MJOLoI7rBjAYSY8ZuTZIz5lGLdNw98E0Q
-         UQOM02BBimVhrAvVaJ1xkSserN38LPcL038800gNBRLRHmgZIOZXS6Ppa0s7HEMiefup
-         v15Pr2qoT49QAgLBiU+T9HqoK12AAZHYowBvhDDcYQ+GKqkGt5iCtXWoCxTEdHChuKLI
-         99RtuqRdVSlB/XtxDrx9/kJ77dfiR0XMNUlTyP2xm6ZyErtRmF+UcH0kUdpwrcwd+CTN
-         9utQ==
-X-Gm-Message-State: AB4q+uEco8Bll+JJjw22FuBhymGOBdKrgsJZCwxmHPq6KKmQo6v85qkB
-	DpO4cJJ+u9QbYey4G8JAi3F5NV6UMs1MfNe5rQZ3crHh6LL5RW3ySTrS
-X-Gm-Gg: AZFdTZfWZOA9UtEvZ1VpsKadwOMnBC1bQzjxe/3O5Lc2ia79B5lQoHDb9hE3NikK/J8
-	6ASoYtuOh/vUvNedzTYYwnv2toLOYsELACghMZRgjZ4xlcaoeAbY7JJau+wydsg8QB8Uz6i7tx/
-	2JA148HKmSHrz3qhmtsbp7TelPGNqY+icJzrtj5StS7V8s1cpblCZui1F9FrlNqOAgZi9uGgUIE
-	yaRXDBPwz20Atl3ZFziacK/dwkyqYhwWwPfPlPGqiz95xokKiM7AUqh9s1xpweZII1Sup+OPocg
-	uf3xR4pp2Ctdy6EkNRoqjdiivhZxiB0iL0NF0u1X7mfXXlhDzUKasIKT/bjZd0/5lHvN//0bTCJ
-	7E7oKWt5iSym730F0+10IuDgqqjqn77YgvTOhoQEjKdS6nw05tA/l7W6iVDBB16BlPKZRRm3FLL
-	dzA+ebQBUfyhR3IGpu7DqxJtxotgzzAM2THEis9Gq8XOBXXMqxEWOyJ1CRiB0IbnRQpNABFC+IK
-	j6RJFau6WiHMR/EiiL/82xi1OdeivyG8PMXZG5re2A2ofeGIS+0V27y4TB0clxK68zrMxFPUofc
-	ISSr/4rYxqBG53jt52tgLAACtDSS98SaZiXgoXPtRdZExWKx8qDbRLpZyyd65EdOn/iexjQR1OT
-	5NUlUTPp81Sn+ob/wiz4+iLZBm/nsUGNj78K0yXvxZNg4v5d9dh+mNgRKLg==
-X-Received: by 2002:a05:693c:41d7:10b0:38a:8823:f557 with SMTP id 5a478bee46e88-38a8823f712mr1265212eec.1.1797589374703;
-        Fri, 18 Dec 2026 02:22:54 -0800 (PST)
-Received: from localhost.localdomain ([114.205.61.184])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a619ea61esm25202610eec.2.2026.12.18.02.22.50
+        bh=0Kcb4OPjjjmH/2p0o40m2wqC5hlGlv+TxCLl7Ik1k4Y=;
+        b=L7wsDU9KpvVvdrKGK5rqkHVUSbcWDryBe9ZBCtklnsMVZIfvLcOGXCQ1xtcCOfcSBu
+         WrMtChfL6aiAgvr5F/bmkl7NRxnSCmjkwxgDVseJNU1oe++G/oNGD/U6iG6YIJw3TXkN
+         yia2asX0C/CQWXQNZlMH8vh+yCntRiuAJ4jSzzjf7vNZTcWOY9fDp4OiKxW8KFJl8t0u
+         b5n7NIhceIilTC4SpJ6iWkccfIlBO9zunVz+N02lphYanwHO9S7odMwqMtHafrtTfb4z
+         jOaWAjSokCAvJYSCWgmJdCJ+6h4N6mK8XmHpWw4MQjlXS1XTf3Lix5Sg6GyAncOGBNR2
+         pRFQ==
+X-Forwarded-Encrypted: i=1; AL+hErEiiB83tHjaZ6kMA4w9gVuEyjx70l103FE2dzp5DV+wT50cjvOOGa/EwfYzzp76OJt4IOeTb+c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG8EdSHU1aEt7kSGCsT5tBO9EbUr8QkdJBdU8Zy8W4vhLb1LMiJ
+	adawj/9uBUKECUzKigZkUT7HFDyQIP8Y8wn0dZY43aTDZd0za371pxgNDTgV5keK/A==
+X-Gm-Gg: AZFdTZdIqT+ue173/SuYPPeYS+qboSxYwbp4oUZDZ/QTfxnUg6zo7uU04hh5JplMjs8
+	7/PXa9EenvE7mxN4Ka+xNlVkP0qfl82CBgHVDtQUKpGCsgrNIreISOC4vOnc5oq+afKHM7wC4A1
+	eOPKnFQD34AwoWG1ithMTI7Jd7vhT7JrS733itMZX9jSuYREkPGS4QsMKUB+zSARBO6Q5FhTeqG
+	hpT1tmg9/+uUbawUkZo31B1YzASxSWMIUhaGPOkXbAtt2glGLtzXTZAP7Aj3V9UPu8J2LFXn7qd
+	Z4ZRX2HOdT3511768GXLq1txaYD/V78PKu/yhZnolo52ddnt+eBunls+1dXlp3wbVlgcMpTKhL7
+	BPLu3OSsRecg6fuJwxAhtHKoIFEFuTOJ/2Qu8OuizjqLJPuUyaJsJLlJmGEDrZqcrb2z0LrKjje
+	96HNZwTAKmDba4wct6ZGftE4IiYPqX24lPk98bNxnzn/XUcs45lEOXwM+tzwMdQ+P3bjBupzIwF
+	QoNCU8HfHvWv07eLDh7j587qpI5vhCP+afWeaXr9yDGA4wlLb3CeIbvDpYL2m6DyQ4tub6N20oo
+	f7AyVTMmuW4D1kwdOD0j8XWN+bb8yyS2vjl7PmUMPlwTwCcxFUzK+vY+Ci0hiqvpQc0fnfGit6g
+	/7CpgCHDBtOQvidfEgwm4a/KyH/8M3VimxjHf9ckWMu1gFnIQFIIwBXpKC7KC7US4XkgX3u6wzp
+	r5uBkNc6kCUxWCMSpzfqOCS3nv9dgySH4jReSKEHIYdg1nZD0zGd2AJeJOiomesls5WnPVmF0lr
+	rpn6GyDBYu7ylU3tEzzW3m7WCJY6HjHOa9mhC8JpfojCyqE+dtJGmhpV61xErPd1+E3Hpxyz0yj
+	venLet4GlOitRaFIzAiLx3PY+kOL+ckUjl2A32e9sgA5RKKafWlp6+yJ
+X-Received: by 2002:a05:6402:1e90:b0:6c3:ad9d:f3d5 with SMTP id 4fb4d7f45d1cf-6cb34d8fcc5mr2939001a12.9.1797589376276;
+        Fri, 18 Dec 2026 02:22:56 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([185.152.144.124])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805c1d950sm3891592a12.21.2026.12.18.02.22.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:22:54 -0800 (PST)
-From: Sanghyun Park <z2ad0nam@gmail.com>
-To: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S. Miller" <davem@davemloft.net>,
+        Fri, 18 Dec 2026 02:22:55 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>
+Cc: "David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
-	Aaron Conole <aconole@ovn.org>,
-	Eelco Chaudron <echaudron@ovn.org>,
-	Ilya Maximets <i.maximets@ovn.org>
-Cc: netdev@vger.kernel.org,
-	dev@openvswitch.org,
-	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
-	Paul Blakey <paulb@mellanox.com>,
-	Yossi Kuperman <yossiku@mellanox.com>,
-	Zero Day Initiative <zdi-disclosures@trendmicro.com>,
-	Aaron Conole <aconole@redhat.com>,
-	Eelco Chaudron <echaudro@redhat.com>
-Subject: [PATCH net v2 3/3] net: openvswitch: conntrack: fix skb geometry after defragmentation
-Date: Fri, 18 Dec 2026 19:22:25 +0900
-Message-ID: <20261218102225.148646-4-z2ad0nam@gmail.com>
-X-Mailer: git-send-email 2.52.0.windows.1
-In-Reply-To: <20261218102225.148646-1-z2ad0nam@gmail.com>
-References: <20261218102225.148646-1-z2ad0nam@gmail.com>
+	Willem de Bruijn <willemb@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Ilan Tayari <ilant@mellanox.com>,
+	Antony Antony <antony@phenome.org>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH ipsec-next v3 2/2] selftests: net: xfrm_state: test TCP GSO forwarded into a BEET SA
+Date: Fri, 18 Dec 2026 11:22:52 +0100
+Message-ID: <b7350686c6608c8bea8b2fa9afec7f67c4b7c98d.1797588978.git.julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1797588978.git.julius@bairaktaris.de>
+References: <cover.1797588978.git.julius@bairaktaris.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -115,75 +116,193 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ovs_ct_execute() pulls skb_network_offset() bytes, lets
-ovs_ct_handle_fragments() reassemble the datagram and pushes the saved
-offset back. Reassembly turns the skb into the head of the queue, so it
-comes back with the head, headroom and link-layer header of the first
-fragment. The defragmentation queue is keyed by
-IP_DEFRAG_CONNTRACK_IN + zone, which netfilter and act_ct use as well,
-so the first fragment does not even have to have passed through the
-datapath. If it came in on a device without a link-layer header, the
-datagram leaves the output port with headroom bytes where the Ethernet
-header should be.
+Add beet_gso_ipv4 and beet_gso_ipv6: gateway s1 forwards a TCP stream
+from host a into a BEET SA with no offload device. veth passes the
+sender's GSO packets on whole, so with the ESP offload type registered
+they take the ESP GSO path in software. An SA takes the offload type
+when it is added, so each case loads the module of its family before the
+SAs are set up and skips when it is not available. A case passes when b
+receives all data, the SA on s1 carried it and s1 dropped nothing on its
+egress device. Without the fix TCP still completes through
+retransmissions, so the drop counter is what catches it.
 
-Recompute the offset from the reassembled skb. If the reassembled skb
-has no link-layer header while the flow key says Ethernet, or the other
-way round, the packet no longer matches the key it is being processed
-with; drop it with a new drop reason, OVS_DROP_FRAG_MAC_PROTO_MISMATCH.
+BEET carries no inner addresses: the receiving gateway takes them from
+the selector, so these cases use host selectors for a and b.
 
-The change is based on a patch from Jamal. The adjustments to it and
-this changelog were written with the help of an AI coding assistant.
-I tested it in QEMU on a KASAN kernel: a first fragment queued by
-act_ct on a tun device and a last fragment sent into an OVS port is now
-dropped with the new reason instead of going out with a zeroed MAC
-header, and a datagram whose fragments both go through OVS is still
-reassembled and forwarded.
+Add CONFIG_INET6_ESP and CONFIG_INET6_ESP_OFFLOAD to the config for
+the IPv6 case.
 
-Fixes: 7f8a436eaa2c ("openvswitch: Add conntrack action")
-Cc: stable@vger.kernel.org
-Co-developed-by: Jamal Hadi Salim <jhs@mojatatu.com>
-Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
-Signed-off-by: Sanghyun Park <z2ad0nam@gmail.com>
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- net/openvswitch/conntrack.c | 12 ++++++++++++
- net/openvswitch/drop.h      |  1 +
- 2 files changed, 13 insertions(+)
+v3: load the offload module before the SAs are added and skip with a
+reason when it is not available; reason for a missing socat; stop the
+listener when the sender failed; remove the temporary file in
+cleanup() (Sashiko).
+v2: new (Antony Antony).
+v2: https://lore.kernel.org/all/604817b15aa767c433938b75f058de99426bf006.1797092914.git.julius@bairaktaris.de/
 
-diff --git a/net/openvswitch/conntrack.c b/net/openvswitch/conntrack.c
-index d3326edcab..6c8188f0d4 100644
---- a/net/openvswitch/conntrack.c
-+++ b/net/openvswitch/conntrack.c
-@@ -1076,6 +1076,18 @@ int ovs_ct_execute(struct net *net, struct sk_buff *skb,
- 					      info->family, skb);
- 		if (err)
- 			return err;
+ tools/testing/selftests/net/config        |  2 +
+ tools/testing/selftests/net/xfrm_state.sh | 85 ++++++++++++++++++++++-
+ 2 files changed, 86 insertions(+), 1 deletion(-)
+
+diff --git a/tools/testing/selftests/net/config b/tools/testing/selftests/net/config
+index dab62cdfa27ba..88fe78da843ad 100644
+--- a/tools/testing/selftests/net/config
++++ b/tools/testing/selftests/net/config
+@@ -19,6 +19,8 @@ CONFIG_DUMMY=y
+ CONFIG_GENEVE=m
+ CONFIG_GTP=m
+ CONFIG_IFB=y
++CONFIG_INET6_ESP=y
++CONFIG_INET6_ESP_OFFLOAD=y
+ CONFIG_INET_DIAG=y
+ CONFIG_INET_ESP=y
+ CONFIG_INET_ESP_OFFLOAD=y
+diff --git a/tools/testing/selftests/net/xfrm_state.sh b/tools/testing/selftests/net/xfrm_state.sh
+index f6c54a6496d71..b76e5e31d6447 100755
+--- a/tools/testing/selftests/net/xfrm_state.sh
++++ b/tools/testing/selftests/net/xfrm_state.sh
+@@ -5,6 +5,7 @@
+ # Currently implemented:
+ # - ICMP error source address verification (IETF RFC 4301 section 6)
+ # - ICMP MTU exceeded handling over IPsec tunnels.
++# - TCP GSO packets forwarded into a BEET SA (software ESP GSO).
+ #
+ # Addresses and topology:
+ # IPv4 prefix 10.1.c.d IPv6 prefix fc00:c::d/64 where c is the segment number
+@@ -42,7 +43,9 @@ tests="
+ 	mtu_ipv4_r2			IPv4 MTU exceeded from ESP router r2
+ 	mtu_ipv6_r2			IPv6 MTU exceeded from ESP router r2
+ 	mtu_ipv4_r3			IPv4 MTU exceeded from router r3
+-	mtu_ipv6_r3			IPv6 MTU exceeded from router r3"
++	mtu_ipv6_r3			IPv6 MTU exceeded from router r3
++	beet_gso_ipv4			IPv4 TCP GSO forwarded into a BEET SA on s1
++	beet_gso_ipv6			IPv6 TCP GSO forwarded into a BEET SA on s1"
+ 
+ prefix4="10.1"
+ prefix6="fc00"
+@@ -101,6 +104,8 @@ run_test() {
+ 		mtu_ipv6_r2)         test_mtu_ipv6_r2 ;;
+ 		mtu_ipv4_r3)         test_mtu_ipv4_r3 ;;
+ 		mtu_ipv6_r3)         test_mtu_ipv6_r3 ;;
++		beet_gso_ipv4)       test_beet_gso_ipv4 ;;
++		beet_gso_ipv6)       test_beet_gso_ipv6 ;;
+ 		esac
+ 		ret=$?
+ 
+@@ -394,6 +399,18 @@ setup_xfrm() {
+ 	setup_xfrm_mode tunnel
+ }
+ 
++setup_xfrm_beet() {
++	local hlen=32
 +
-+		/* Reassembly took the first fragment's geometry; the cached
-+		 * offset and the key's L2 protocol may no longer match.
-+		 */
-+		nh_ofs = skb_mac_header_was_set(skb) ?
-+			 skb->data - skb_mac_header(skb) : 0;
-+		if (!!nh_ofs !=
-+		    (ovs_key_mac_proto(key) == MAC_PROTO_ETHERNET)) {
-+			ovs_kfree_skb_reason(skb,
-+					     OVS_DROP_FRAG_MAC_PROTO_MISMATCH);
-+			return -EINVAL;
-+		}
- 	}
++	# BEET carries no inner addresses: the receiving gateway takes them
++	# from the selector, so the selector names hosts a and b.
++	[ "${s}" = ":" ] && hlen=128
++	s1_src_net="${prefix}${s}1${S}1/${hlen}"
++	s1_dst_net="${prefix}${s}$((imax - 1))${S}2/${hlen}"
++
++	setup_xfrm_mode beet
++}
++
+ setup() {
+ 	[ "$(id -u)" -ne 0 ] && echo "  need to run as root" && return "$ksft_skip"
  
- 	if (info->commit)
-diff --git a/net/openvswitch/drop.h b/net/openvswitch/drop.h
-index cedf9b7b57..b3ceace817 100644
---- a/net/openvswitch/drop.h
-+++ b/net/openvswitch/drop.h
-@@ -20,6 +20,7 @@
- 	R(OVS_DROP_FRAG_INVALID_PROTO)		\
- 	R(OVS_DROP_CONNTRACK)			\
- 	R(OVS_DROP_IP_TTL)			\
-+	R(OVS_DROP_FRAG_MAC_PROTO_MISMATCH)	\
- 	/* deliberate comment for trailing \ */
+@@ -406,6 +423,7 @@ setup() {
+ 		namespaces)    setup_namespaces ;;
+ 		network)       setup_network ;;
+ 		xfrm)          setup_xfrm ;;
++		xfrm_beet)     setup_xfrm_beet ;;
+ 		icmp_filter)   setup_icmp_filter ;;
+ 		icmpv6_filter) setup_icmpv6_filter ;;
+ 		*) echo "  ${arg} not supported"; return 1 ;;
+@@ -438,6 +456,7 @@ cleanup() {
+ 	# shellcheck disable=SC2031 # fail is set in subshell, read via trap
+ 	[[ "$PAUSE" = "always" || ( "$PAUSE" = "fail" && "$fail" = "yes" ) ]] && pause
+ 	cleanup_all_ns
++	[ -n "${beet_tmp}" ] && rm -f "${beet_tmp}"
+ 	# shellcheck disable=SC2031 # fail is set in subshell, read via trap
+ 	[ "${EXIT_ON_TEST_FAIL}" = "yes" ] && [ "${fail}" = "yes" ] && exit 1
+ }
+@@ -548,6 +567,69 @@ test_mtu_ipv6_r3() {
+ 	return "${rc}"
+ }
  
- enum ovs_drop_reason {
++# An SA takes the ESP offload type of its family when it is added, without
++# loading the module, so the type must be registered before the SAs are.
++beet_gso_check() {
++	local mod=$1
++
++	if ! command -v socat > /dev/null; then
++		echo "  socat not found"
++		return "$ksft_skip"
++	fi
++	if ! modprobe -q "${mod}"; then
++		echo "  ${mod} not available"
++		return "$ksft_skip"
++	fi
++}
++
++# a sends TCP as GSO packets and veth passes them on whole, so s1 forwards
++# GSO packets into the BEET SA. With the ESP offload type registered, they
++# take the ESP GSO path in software, without an offload device. All data must
++# reach b through the SA, and s1 must not drop packets on its egress.
++beet_gso() {
++	local listen=$1
++	local connect=$2
++	local len=4000000
++	local dropped
++	local recv
++	local sa
++	local pid
++
++	beet_tmp=$(mktemp)
++	ip netns exec "${NS_B}" timeout 60 socat -u "${listen}:8000,reuseaddr" \
++		"OPEN:${beet_tmp},creat,trunc" &
++	pid=$!
++	wait_local_port_listen "${NS_B}" 8000 tcp
++
++	run_cmd_err "${ns_a[@]}" timeout 30 socat -u \
++		"OPEN:/dev/zero,readbytes=${len}" "${connect}:8000"
++	[ "${rc}" -ne 0 ] && kill "${pid}" 2> /dev/null
++	wait "${pid}"
++	recv=$(stat -c %s "${beet_tmp}")
++	rm -f "${beet_tmp}"
++	sa=$(ip netns exec "${NS_S1}" ip -s xfrm state list spi 1 | \
++		sed -n 's/^[[:space:]]*\([0-9]*\)(bytes).*/\1/p')
++	dropped=$(ip netns exec "${NS_S1}" \
++		cat /sys/class/net/eth0/statistics/tx_dropped)
++
++	out="${out:+${out}; }socat exit ${rc}, b got ${recv} of ${len} bytes,"
++	out="${out} SA on s1 ${sa:-0} bytes, s1 eth0 tx_dropped ${dropped}"
++	[ "${rc}" -eq 0 ] && [ "${recv}" -eq "${len}" ] && \
++		[ "${sa:-0}" -gt 0 ] && [ "${dropped}" -eq 0 ]
++}
++
++test_beet_gso_ipv4() {
++	beet_gso_check esp4_offload || return "$ksft_skip"
++	setup ns_set_v4 namespaces network xfrm_beet || return "$ksft_skip"
++	beet_gso TCP4-LISTEN TCP4:10.1.6.2
++}
++
++test_beet_gso_ipv6() {
++	beet_gso_check esp6_offload || return "$ksft_skip"
++	setup ns_set_v6 namespaces network xfrm_beet || return "$ksft_skip"
++	beet_gso TCP6-LISTEN "TCP6:[fc00:6::2]"
++}
++
+ ################################################################################
+ #
+ usage() {
+@@ -568,6 +650,7 @@ exitcode=0
+ all_skipped=true
+ out=
+ cmd=
++beet_tmp=
+ 
+ while getopts :epPv o; do
+ 	case $o in
 -- 
-2.47.3
+2.53.0
 
