@@ -1,34 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797554448;
-	b=e2i/vvE6bhUsN3jlMvi7mmgrQj1y/SA6akcdnw4KkvZzdRh8eFFWOfs4AXtfv1WiyaB9
-	 Lfw5Qv1k5niJydoyOT+dv/77FtGK17Vx70Fjd1pUNqUrYMXBVDLH04M6y4EJhw7KlZCDC
-	 WAphCWKVLQ5v/Y2sJUU7ZPycAAStsios9YWScLSF9+aB3txVI/acY+MvyBtLOyxc2YFDj
-	 DB0YeTt/PVkgIkqUiMSdBhRX2MHxcGQvWMMb169+RQchG79qv3lOZq1kRh+lPHAx5mzRW
-	 mHkBlMkpgZl+/ppO6huGnxCctrfGljRSUp1icy7sfT4vDzRViPTfti7rTBuHfcHxqsA==
+	t=1797554944;
+	b=Rw/tQMpPRz60z2yJq4zfGDtBQsCCzznm35E7REZb8gasYtxZEoklPCDKwW3y7buNcgy3
+	 mJhSc7Ye6uUxsy0L12YbM1/VwC3l+Olqg32M1snRbxS4rYxWYwoE5Q1GcrrcETPAJzGxP
+	 yvLKG/2yoA54tSdJuZ5FevQp3UgyTyoLlM8WBkkBCN7UrPAivtumd8IYpCn/B9YTs7yRe
+	 +AwpJHvCGjtIlJEsNAxh0LhwgvgNCGi9KAReMAZO9h4AT/TKuboV8i0szt3cfTVvFD7+k
+	 n8IMlnVNU2uRrxL238C6AKPDOniD0AAqwGMNS0KgVI6s3wKozckb4E0yMH/74IPa9MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797554448;
-	h=Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XctNZ3N6FqeXll5m8kr2ILmEUV7TYJwJp+kduXiLkls=;
-	b=TJJBpAd0B3x5NK1X8lt0om/tQDPNU5MLPFFciZo9jmP5hWBOu+PC6tCA7mgucTXYRLMb
-	 nYRbOCvNpf7WaocH81a8mwsArH+EZq9KsPzknYGT0k/+4FD6yI7RYBZ1CYGeoqT/lmHSP
-	 9OpFHy+ARfWJsLfPsYCaisYzdVXjESL5JROfsH1cq/N5sBre8i8wg087IjYV8h1orXMG/
-	 yjHRvWP276m6VfPmF/yeTrpXRlYobAlM9R7freVOenHhfiXTZwny8PbOEHs5eGnCUzN4E
-	 z2HIn6jAisTtjZaObxpuUGRTsxgJ4lShJFyXfhNZS2vsxqtUZkaaV6wQpPmPJNAVDvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797554944;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=VwBpZdPDtPqp2cPYiITyaRflrR8sIzcmUId0mNL4s6U=;
+	b=nglWizaIS1c4z2k8hCkRct8Yf+5/cslKaOZ+YIjh2WjX5OaN3+uBj8l0s4KxHYSUu2la
+	 60M/PJxWILZJn+QdL83rHvTiunqB1UbeT7+sFZ/cHMRcwJQn+k1OgPDBkriLVVnC3tBLq
+	 tnBg4aaFUqVB22Tyj/d8yTJ3XBhvllpIG/Xl76O8RiFrrwdRb/yF69rnnJhdkOG2l3zvx
+	 YIjoOGRgkNI6j3HOx5zv/c/Z5/EUt10bywaQFYlNIYBYY/qKaOA9R0sReQHdxxfB8awje
+	 gLuNb6tT8TAkHgC+0kTRS3M5Q6mKHa8z5zVc8RjADk9+wo1evl6pvqqGTwNn6RsuZMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQBbLAHR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B3F606A31D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 00:40:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D1681F000DB;
-	Fri, 18 Dec 2026 00:40:44 +0000 (UTC)
-Message-ID: <f6e60823-79c0-4a5a-9d95-0b946dc86808@linux-m68k.org>
-Date: Fri, 18 Dec 2026 10:40:41 +1000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C02606A323;
+	Fri, 18 Dec 2026 00:49:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQBbLAHR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CBE71F000D9;
+	Fri, 18 Dec 2026 00:49:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797554944;
+	bh=VwBpZdPDtPqp2cPYiITyaRflrR8sIzcmUId0mNL4s6U=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=OQBbLAHR7r5FrfMEGQXEWKB5yJBZ4xtAEDd7s3+7vsOa3hrR+gduBzUQ//AAcwhFf
+	 DYBBS0eNCodlLutDmmW13TKUDFVr5n9YUWKdg6kO5zY7a2587MSUuiQWzcklNfH+XE
+	 1Y23gYVOkWwA5JU0vLLnsVwg/X21wVBpAplmklytB0nc17pZ9RJHKDbnbJ9EqMIIDL
+	 dk/GbFkHNBmDud9dVIxP/mYk73TRvN2Uqw7XXzVB+PMlJli0XYhCifPYm1G177emN/
+	 sqt6vaKe0dZMzU++m0JUImaAGk2XAsAy9mYkHlu5iSiELZMIVWZP6S/fvLNoGwxaUH
+	 82GH+iI9+u24Q==
+Subject:
+ Re: [PATCH net-next v3 2/2] net: phy: qcom: qca808x: Add regulator management
+From: netdev-bot+sashiko@kernel.org
+To: elder@riscstar.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ daniel@riscstar.com, ansuelsmth@gmail.com, donggeunyoo.kernel@gmail.com,
+ mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+ devicetree@vger.kernel.org, netdev@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ maxime.chevallier@bootlin.com
+Date: Fri, 18 Dec 2026 00:49:02 +0000
+Message-ID: <179755494298.3147.9098095213155782489@kernel.org>
+In-Reply-To: <20261217001248.2558159-3-elder@riscstar.com>
+References: <20261217001248.2558159-3-elder@riscstar.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -38,153 +68,176 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] net: ethernet: mcf8390: remove driver that cannot compile
- for supported HW since 6.13
-To: Arnd Bergmann <arnd@arndb.de>, Ethan Nelson-Moore
- <enelsonmoore@gmail.com>, Finn Thain <fthain@linux-m68k.org>
-Cc: Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
- Dominik Brodowski <linux@dominikbrodowski.net>,
- Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@lists.linux-m68k.org,
- Netdev <netdev@vger.kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>
-References: <20261207212759.14162-1-enelsonmoore@gmail.com>
- <ddde1e2e-7954-6bab-9a83-747105eca321@linux-m68k.org>
- <a77799c6-49bb-485e-b66f-0382848f5261@gmail.com>
- <4872f19a-6465-427e-97c3-d8e28a819a73@app.fastmail.com>
-Content-Language: en-US
-From: Greg Ungerer <gerg@linux-m68k.org>
-In-Reply-To: <4872f19a-6465-427e-97c3-d8e28a819a73@app.fastmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-Hi Arnd, Ethan,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Sorry for the slow response. I have been traveling over the last couple
-of weeks and am totally buried in email at the moment.
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-On 9/12/26 19:24, Arnd Bergmann wrote:
-> On Wed, Dec 9, 2026, at 05:04, Ethan Nelson-Moore wrote:
->> On 12/7/26 15:37, Finn Thain wrote:
->>>
->>> On Mon, 7 Dec 2026, Ethan Nelson-Moore wrote:
->>>
->>>> The fact that no one has fixed this indicates that this hardware is not
->>>> being used anymore.
->>>
->>> Apparently you can't build it, but that means little -- absent A LOT of
->>> flawed assumptions:
->>>
->>> 1) All users build mainline within 2 years.
->>
->> There only has to be one person doing so for this to be noticed.
->>
->> Don't you think that the fact that no user of any of the nine board/CPU 
->> combinations this driver supports has reported this in the past two 
->> years suggests no one is using it?
-> 
-> It's definitely a reason to take a closer look at the platforms
-> and document better what machines exist or don't.
-> 
-> I don't see removing the driver but leaving the board support
-> unchanged as helpful though, as that just leaves those boards
-> more broken than they are today.
-> 
->> When embedded hardware of this age stops working with newer kernels, it 
->> is often just replaced or left alone on an older kernel.
->>
->> I understand that arch/m68k is to some extent a retrocomputing 
->> playground (an idea I empathize with). However, I think shedding some 
->> dead weight can help it survive in an increasingly fast-paced kernel 
->> development process. I'm not proposing that support for machines with 
->> historical and sentimental value, like the Atari or Amiga, be removed. 
->> The less unused code sticks around, the less code there is to adapt to 
->> kernel changes (e.g. a potential future requirement that all drivers 
->> support Device Tree).
-> 
-> This is really all up to Greg, since he is the one that introduced
-> the driver in 2012 as a cleanup from the shared isa driver, he did
-> the bringup work in the 1990s on the boards using this and is still
-> maintaining the coldfire platform.
-> 
-> What I'd love to see here would be to move to a more formal way
-> of describing the supported boards, even board files would be
-> an improvement over the combination of board specific #ifdef
-> blocks and defconfig files that define what platform devices are
-> present. That way, there would at least be a chance to determine
-> whether a driver is used or not.
+- [Medium] In drivers/net/phy/qcom/qca808x.c, qca808x_power_on() turns on
+  the avdd18/vdd/vdd18/vdd125 supplies.
+- [Medium] The QCA8081 rails come up only after phylib has released the
+  PHY reset, and no reset pulse is ever issued once power is valid.
+- [Low] net: phy: qca808x: unconditional fsleep() in qca808x_power_on()
+  if !REGULATOR
 
-Yeah, it is all a bit messy ATM. I am slowly working in the background
-on moving to devicetree for all ColdFire based platforms. That is my
-long term goal. That should make it a lot easier to see what platforms
-use what hardware devices at least.
+--
 
+net: phy: qcom: qca808x: Add regulator management
 
-> A few things I found looking at the possible users of this
-> driver:
-> 
-> - M5307C3, ARN5307 and NETtel/M5307 are listed in their defconfig
->   as having 8MiB of RAM, but a current kernel/toolchain produces
->   a 4.5MB vmlinux and does not leave a lot of room for runtime
->   data, file system and userland. The older 5206(e) based boards
->   likely have even less RAM, and none of them even have a defconfig.
+This patch makes qca808x_probe() turn on the optional avdd18, vdd, vdd18
+and vdd125 supplies for QCA8081, using devm_regulator_get_enable_optional().
+The regulators stay on for as long as the device is bound. If any supply
+was found, the driver waits for the reset-assert-us delay before
+returning.
 
-That is right. Though some of those boards did have SIM slot memory -
-I have some with larger memory than the default sizing. But, yes, those
-oldest boards are very squeezed for memory these days.
+> diff --git a/drivers/net/phy/qcom/qca808x.c b/drivers/net/phy/qcom/qca808x.c
+> index 59084c03e7a95..ec05b77b99542 100644
+> --- a/drivers/net/phy/qcom/qca808x.c
+> +++ b/drivers/net/phy/qcom/qca808x.c
 
+[ ... ]
 
+> @@ -181,15 +182,43 @@ static void qca808x_fill_possible_interfaces(struct phy_device *phydev)
+>  		__set_bit(PHY_INTERFACE_MODE_2500BASEX, possible);
+>  }
+>  
+> +static int qca808x_power_on(struct phy_device *phydev)
+> +{
+> +	static const char * const regulator_names[] = {
+> +		"avdd18", "vdd", "vdd18", "vdd125"
+> +	};
+> +	struct device *dev = &phydev->mdio.dev;
+> +	u32 count = 0;
+> +	int ret;
+> +
+> +	for (u32 i = 0; i < ARRAY_SIZE(regulator_names); i++) {
+> +		ret = devm_regulator_get_enable_optional(dev, regulator_names[i]);
+> +		if (!ret)
+> +			count++;
+> +		else if (ret != -ENODEV)
+> +			return ret;
+> +	}
 
-> - NETtel also hardcodes the an SMSC fast ethernet chip at the
->   same address as the header file lists for the 8390. This
->   was apparently used in models from 2001 onwards, presumably
->   as the network appliances were already running into performance
->   limits of the ne2k.
+[Severity: Low]
+Does count still tell us anything when CONFIG_REGULATOR is disabled?
 
-Confusingly the NETtel name is really a family of products. They use
-a range of different ColdFire SoC models (5206e, 5307 and 5272) on different
-variants. From memory the 5206e and 5272 used an ne2k network device for
-at least one port of ethernet connectivity. I would need to check the
-hardware (which I don't have in front of me right now).
+QCA808X_PHY only selects QCOM_NET_PHYLIB and does not depend on
+REGULATOR, so this file can be built with CONFIG_REGULATOR=n. In that
+configuration the inline stub of devm_regulator_get_enable_optional()
+in include/linux/regulator/consumer.h always returns 0. It never
+returns -ENODEV.
 
+Every pass through the loop then increments count. count ends up as 4
+and the if (count) guard is always true. A kernel built that way calls
+fsleep(phydev->mdio.reset_assert_delay) on every probe, even though no
+supply was enabled. On a board that sets reset-assert-us for its reset
+line, each bind of the PHY waits that long for no reason.
 
-> - arn5206 is supported by qemu, which in theory makes it an
->   interesting target to keep, but neither the qemu model nor the
->   board actually include an 8390 compatible chip. There
->   is an 16-bit ISA slot that could take an ne2k card.
+The impact is only a delay at probe time. Still, the count logic relies
+on a return value that the stub does not provide. The other optional
+stubs, such as devm_regulator_get_optional(), return ERR_PTR(-ENODEV).
 
-That is right, and I recall that Freescale (then Motorola) actually
-shipped the Arnewsh boards with an ISA NE200 board in the kit. That is
-certainly how I always used it.
+Should qca808x_power_on() return early when
+!IS_ENABLED(CONFIG_REGULATOR), or is there a better way to tell that a
+supply was really found and enabled?
 
+[Severity: Medium]
+Does this power the chip up with its reset line already released?
 
-> - M5407C3 has 32MiB of RAM (upgradable), which makes it the most
->   likely hardware to actually be useful with this driver. This
->   was clearly a nice piece of hardware back in 2001 and comparable
->   to the contemporary Arm boards we still support, OTOH the
->   board support is incomplete (PCI is missing!).
-> 
-> Greg, do you still plan to keep maintaining support for those
-> 5206/5306/5307 boards in the future, or has coldfire in
-> practice moved on to the newer models that come with more
-> RAM and modern I/O?
+By the time qca808x_probe() runs, phylib has already deasserted reset,
+and these regulators are still off at that point:
 
-Probably not many people using those older models. But I have been
-keeping them working. Certainly the newer MMU variants are mostly what
-I see people using actively still.
+mdio_device_register_reset()
+    gpiod_get_optional(&mdiodev->dev, "reset", GPIOD_OUT_LOW)
+phy_device_register()
+    phy_device_reset(phydev, 0)
+phy_probe()
+    phy_device_reset(phydev, 0)
+    phydev->drv->probe()
+        qca808x_probe()
+            qca808x_power_on()   <-- supplies enabled here
 
-Not noticing this broken is probably mostly my fault. None of the
-kernel defconfigs that cover some of these boards have the MCF8390 driver
-enabled, and they probably should. So my test builds have not picked
-this up.
+Later deassert calls, such as the one in phy_init_hw(), do not toggle the
+line, because mdio_device_reset() returns early:
 
-The fix looks easy enough, and I will generate one for review.
-I will update the defconfigs to better cover this too.
+drivers/net/phy/mdio_device.c:mdio_device_reset() {
+    ...
+	if (mdiodev->reset_state == value)
+		return;
+    ...
+}
 
-Regards
-Greg
+On boards with a reset GPIO, the PHY therefore never gets a reset pulse
+after its supplies are stable. The reset-deassert-us delay is used up
+before the chip has power.
 
+The reset pin is also held at its deasserted level while the chip has no
+power. The same sequence happens again on every unbind and rebind:
+phy_remove() asserts reset, devres turns the rails off, and the next
+phy_probe() deasserts reset before the rails come back.
 
+Could reset be asserted with phy_device_reset(phydev, 1) before the
+regulators are enabled, and released with phy_device_reset(phydev, 0) once
+they have settled? at803x.c in the same directory already calls
+phy_device_reset() from driver code.
+
+> +
+> +	if (count)
+> +		fsleep(phydev->mdio.reset_assert_delay);
+
+[Severity: Medium]
+Is reset_assert_delay the right value to wait on here?
+
+That field comes from the reset-assert-us property. ethernet-phy.yaml
+describes it only as:
+
+  Delay after the reset was asserted in microseconds. If this
+  property is missing the delay will be skipped.
+
+Its existing user, mdio_device_reset(), uses it only for that:
+
+	d = value ? mdiodev->reset_assert_delay : mdiodev->reset_deassert_delay;
+
+This gives the property a second meaning, the power-up settle time. That
+meaning isn't mentioned in the commit message, in the qca,qca808x.yaml
+binding or in a code comment.
+
+A board with supplies but no reset line, like the binding example
+(vdd18-supply without reset-assert-us), ends up with fsleep(0). A board
+that sets reset-assert-us for its reset pulse width gets that pulse width
+as its power-up delay.
+
+As soon as qca808x_probe() returns, phy_probe() starts MDIO accesses:
+first phy_disable_interrupts(), then qca808x_get_features(). The latter
+calls qca808x_is_1g_only(), which treats any read error as 1G-only:
+
+drivers/net/phy/qcom/qca808x.c:qca808x_is_1g_only() {
+    ...
+	ret = phy_read_mmd(phydev, MDIO_MMD_AN, QCA808X_PHY_MMD7_CHIP_TYPE);
+	if (ret < 0)
+		return true;
+    ...
+}
+
+Could this drop 2500baseT_Full on a PHY that has not finished powering up
+yet?
+
+Would a dedicated, documented power-up delay, or a fixed value taken from
+the datasheet, work better here, before device trees start relying on
+this meaning of reset-assert-us?
+
+> +
+> +	return 0;
+> +}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217001248.2558159-1-elder%40riscstar.com
