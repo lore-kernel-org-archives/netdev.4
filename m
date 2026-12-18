@@ -1,64 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.138
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797564116;
-	b=Rkp2haQ6mqvvPtz/fu7N7h8D2RhUC1C9DWKP4sSqWf+8fVHhYceRbVHbNZR27vSdrV55
-	 gxeyR+4vXsUnD2K/9o1lDX15dCIq4M6XVZaM1cAAUBp8k3mX8aE6UV+DTb32pvVkLqwsI
-	 pM9MUXJ6VmN8I2TdhxotDEFiiXtk/tGN0fI5J1QwHIuvMowCg3PWCnzmpy7RlHmFSCYqg
-	 Bd3XXtEmWimCujD0Bwbu6KoRvODqRjL/qia49+AOGmzO34C/oDiRxyz906FrKn29+Jwbs
-	 UP+Vb3XleFgM1ddp0hYY+I8mqKBUzvPv8X5yDED8AxwEXixvpkfLPJm36QnYmsCIqeQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797564116;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=n4Xe7QRVi/3FFJkb/ogrYSsPPgBs+VMaIxjEIgrvKWk=;
-	b=5B2vWtTtxQROjwdgQstdAWNmUoG7+F5xWYuZdsJ6mbL0q4iDLlcdOslrJgCWCj+Mb3M0
-	 JTch27NuvSf9fk9pJMVJVnSFskwnA2fJjnGpD1NMiya8ZozoyXScWYwrEcIH5jGmSv5Be
-	 S1WeEwtBq2G5urMEoFYBbQdWHs7QYKBFKMQp6qe4mFRLJdy4Hoj1IS4N+3Ew3O6te5Z5w
-	 +VT9IkrbbvQ6nBY4gdLzPAC7vBUaHzZalzR8Gxnue1yAPfFIYjKowKoPifOUfOJ5f+558
-	 da1HKO/b243eHqUdkvFZSPUJgC2nZ3vaCW/Sdnq+tT8I2Sh/2kEuXoQW6NgHWBkCI0g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="dYE/D2RF";
-	arc=none smtp.remote-ip=95.215.58.138
-Received: from mta1.migadu.com (out-138.mta1.migadu.com [95.215.58.138])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797564151;
+	b=i2euEUZWMJSBci5fbyIUFndm3CnpiV5TLRaZzgpOOFdSos+ro07F44tLCb9L9Qxjvi7S
+	 yUn/z9/ayaLNN1a7/fTAJQtbdE0W4yJUo/XbPelymPYOWg0YfPTUUDg3/u2QdP9cNADWM
+	 IA5pAzeInlXF7Vu4UPLRpAOmRVqTTlzm6v7RVOKGv7yAB1+eaHdOnZhQsCwPHW7eyVhLm
+	 GMoioRkqpYQEY5Zb54+CmYFmpFhj+Vjd6gWNBrhfW+/8jjxaCQ31sBEv+hTISTWRLfE31
+	 Wb330B1eKUrAzWxDT9axD+hWXo0ToCfK9wMNUwnwkTIwZ1rKRoEv95Jg45a6Xk/DnNQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797564151;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=VsOB5KNXsg1FkWMkhD1KKB9eqQ5T/8tOnjByws9dyUo=;
+	b=NKbwzwNt08z4eQm4DkkRIIigRjxnxVEDlxNRE5a/jTlAHZl/WgVUChae8TIhLC2b+XDn
+	 d+amy/o41IDBHZorDx12dty9Vlrbf8fteOtzFqmkkIAl0bOulh+AQriNVqW2GUOf/q38P
+	 fRAlREfZ0b4blJMrJCmb/AdNrBejVQNoajoZ7JbDvcWYY+z44bXH+alrTcnGFZUqvR3vl
+	 P+ovu2AEpYDBNPYVu6gAL0FAsdKuceAE3FdwlpUGfGD7ygmuNRmYT3Ve5E9a/S7SgOnWt
+	 6XS1wLc6TjEJRAujyNOWPdoFgLvHg/JUdNsCAH3fzZn9NmnkJqHPiEcg+WzGSS1ljbg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UA3gvo9K;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7398F606A32D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 03:21:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7398F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC48606A686
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 03:22:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DC48606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dYE/D2RF
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=gOIn15JGY5T9n8W3eVyNS8n78m+f9+QTyedJeDFZc48=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797564113; v=1; x=1798168913;
- b=dYE/D2RFhH5ieibgXN7GrqKWyxoLqNIA5ZG3Lpju1R+HxdxRjxomO/4lm/b869c8ISkSxWfm
- EeYAgHS4F7PDug0xrhgFJ3Gd3pkG8AU9dTKwG9ekMY7WdXIOmEkePynZJSlFJhEVHVqKdCg6ypP
- e5AWVEjdW56Vrd4uswHYzl1s=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id bfa908096e678c1d;
-	Fri, 18 Dec 2026 03:21:53 +0000
-X-Mizu-Trace-ID: bfa908096e678c1d
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 18 Dec 2026 11:21:43 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: luob87709@gmail.com
-Cc: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Lin Jiapeng <ljp1205831794@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] bonding: fix 3ad UAF and resource leaks in
- bond_enslave() error path
-Message-ID: <aySmx-SheYHkkE6o@fedora>
-References: <20261217084052.499-1-luob87709@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UA3gvo9K
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5ffcf1681so1973513c88.1
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 19:22:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797564150; cv=none;
+        d=google.com; s=arc-20260327;
+        b=sfldRlO7KKlPkUiWComNarw6zYPZ0pVFb68UNSuXh6cNFPcW9JvrrHz8vvsLUjZ0qr
+         uxjGfxMGbcmSDJijPXkTsNZ+lB/lRoacIFwpIHS4DrL4IozH5M6+SlhNceNjgCfOdTFZ
+         +nSudZ1/ZNXDUyOyVUUt/K21mULR1l2pGAWt1H1Byhpf88i7PltSAm1grcB2c1J/E3dx
+         UZrFcKHW5AN3FqtqhfUsqzFBKPeZKXplGCtusLkjOdgwvtnfBoEAdn4noJ8sGb1IVmFQ
+         NCgnwrQs+Ivf6QEjCKyTVlB8skcxX51QCKwK6AfResfWyTAfl51ojkynbLo586NjFAQ4
+         YWJg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=VsOB5KNXsg1FkWMkhD1KKB9eqQ5T/8tOnjByws9dyUo=;
+        fh=9URCCjZ7cb1qsYFnuB3w5PaoywkaNSOWZbqBFqV+H2o=;
+        b=ayLl9U7rMqTb/hFAI6XshnwMMwwm1UFGyRbKlbjVYc4sTsyKoHmE2lGVt535yCfGPu
+         YK5R5LBINlguj7I9V7x4/58AGrEa8Jp2hOLv+Ad81I65IMojB1GOP0WJiUMk4WthgCIf
+         9mALkBTZoDf37UfyKiA35VG9IexKSLTb3tpg7OA6srvwBQl6gE2APA3/eejbIVVxD1j0
+         aWyD1Amqs9qfR6jgqVswGj2Gmdq0wJiY1JhvpnHssxBb6q0zl2TTKhmeauw4DeXPFqQM
+         w0VrI07zTlbdUmo75Z4GiLB3Hq3ErxasRpntqBmgWPcRQwcQxyaC0RiJMAFXZiGuSrbW
+         GWhA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797564150; x=1798168950; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VsOB5KNXsg1FkWMkhD1KKB9eqQ5T/8tOnjByws9dyUo=;
+        b=UA3gvo9K4xU5azzE2N/YtBj3gygXbCg7J7BYS4iuRsU0GuRZ4BAlpFjEn4uNSMNOST
+         0ptXPW9ZYdkvlAWtXjwr+yDyQrqzTIXNyhew7sVHFRrtNzt8Np/WDTV+QfPiSqXZEJiY
+         dcIN1hTBn+zojqwILto8tqQSC4RTd9QP5HLsgik7oQnro+DFbOhfJYqv+T25IbLjHQQS
+         uef/1w5FrOTLmCQZrfQNVKqgh9DG4upbGfU130NwuAIY/lJ440WkAUlUJ4fRHlnDUZP9
+         8or3AO7PqtMY8O9kgfeWD0a0omSqDXbjW2eftehaTIuQTHBDyY3fJTyUspiG2h8+FUnD
+         JvHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797564150; x=1798168950;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VsOB5KNXsg1FkWMkhD1KKB9eqQ5T/8tOnjByws9dyUo=;
+        b=e0uTN4vebodvWQKMdn25VJ8EuKJA0weXsdXXqWwrjc7gdoCvV265Ge/NNBFC4uM2ca
+         0Tb7vUsxilLmgpa/+u5R3B3Qp4LcualkZE8KuIl3J78p597A0qIe9IJkC03yomrDfITs
+         g+3mrx+OvLf+iUR1ArOFZnzOM7Ceq2xYCnoEXpN0y5jONMhuldb+hMKMQ5chRJ8Q50sL
+         NtR4zO0HleD8UPI6pJBRqrRzSaYodWuYoyWgJIAotAl7SCAAzlPm10Fa3eVGPb5eQn58
+         K9LLWdzJ/2K4f09SSEx+yU4/bmU1GDzQVKHX7ShnKFncAvToqmAkekA+vwep28SqFsNt
+         5Pfw==
+X-Gm-Message-State: AB4q+uFrf8OoRBwEY4c/8hSDeen7sNOBfPH6+0oQR6JknZ+MkeAAnRhg
+	hiXJ4gyOIMbnjtI5FG2SjuVkYFI95Hr/2+Ic0NaYNVHXUbK+LS4o+g899FTyrYv4E+TsjPbQjpO
+	HHY4WZAdMRuIfIcIPLgCmFtLp2AJjtH4=
+X-Gm-Gg: AZFdTZcCm04Ie2OjHU0D7QNY52/SLvE9YDy/7iYexoDMjTy4ZorA9E/AUYZ3BmwYlOF
+	dp8K7Fs48SoGpcOKYREnwgbdwdOrmozwecZuRbZXG1DUj0n2eV5zkb1v4GLMc5K6a1Gvr8GKJsv
+	64wPU8dKuPMdB6UlZNvTPPMi5OyNH6FBaQji8oRPA4D2RbHmC3qfIVfyUjM1gqcnrLMOhs88w0J
+	pcKmcMwM0nx+Dyra4H1kYPl9hu9/Lzoh6B78JNIKVFNBtFFsWwHwBd5PKFRgGah50QsG+L39Dvz
+	3Xki0a8px6tFDrC/A5U4CMWQ0WCYv7xjxMsilGVQpXo+CvioQWIOlQVOgprNsmllKXnyu8mXhB4
+	mfeSeuGETjWXoUPIVfMGnt3AktXDEpR1Gg/F2RTUl0qGpPPu5guTkPoMjP6JgsNJpbKar6htaNp
+	3LrAvYrJiVfSpzdEhnkJ5mjD0ThxPdKxJoTVkA5A==
+X-Received: by 2002:a05:701a:cc84:10b0:1b8:aa8f:b066 with SMTP id
+ a92af1059eb24-1be999f152amr669827c88.30.1797564150347; Thu, 17 Dec 2026
+ 19:22:30 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,153 +104,218 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217084052.499-1-luob87709@gmail.com>
+References: <20261215072830.974227-1-quan.nn24022000@gmail.com> <179753574016.3147.17891727111507691183@kernel.org>
+In-Reply-To: <179753574016.3147.17891727111507691183@kernel.org>
+From: =?UTF-8?B?Tmd1eeG7hW4gTmjhuq10IFF1w6Ju?= <quan.nn24022000@gmail.com>
+Date: Fri, 18 Dec 2026 10:22:17 +0700
+X-Gm-Features: Aa3M54rmfdLGtL6uCe0yNeGUy_TR66czUcUxR_az3kj5E-2Xd4u8Qvd1ZrqwbFk
+Message-ID: <CAPdv2ct+yE4brg7E1-SsSH=tm5v4vRLmroPtHjzAbsGG2JG7Yw@mail.gmail.com>
+Subject: Re: [PATCH net] net: dsa: lantiq_gswip: use the PVID of the port, not
+ of the bridge
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, hauke@hauke-m.de, andrew@lunn.ch, 
+	olteanv@gmail.com, daniel@makrotopia.org, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Luo Bin,
-On Thu, Dec 17, 2026 at 04:40:52PM +0800, Bin Luo via B4 Relay wrote:
-> From: Bin Luo <luob87709@gmail.com>
-> 
-> In bond_enslave(), after bond_3ad_bind_slave() and
-> bond_master_upper_dev_link() link new_slave into the bond's lower device
-> list, bond_3ad_state_machine_handler() (running asynchronously on
-> bond->wq under bond->mode_lock and rcu_read_lock()) can observe new_slave
-> and attach its embedded port onto another slave's aggregator->lag_ports
-> list in ad_port_selection_logic().
-> 
-> If a subsequent step in bond_enslave() fails (for example, XDP validation
-> or propagation jumping to err_dec_slave_cnt, or bond_sysfs_slave_add() /
-> dev_set_promiscuity() / dev_set_allmulti() failing), the error unwind path
-> unlinks and frees new_slave without calling bond_3ad_unbind_slave().  The
-> other slave's aggregator->lag_ports retains a dangling pointer into the
-> freed struct slave, triggering a slab-use-after-free on the next 3ad state
-> machine tick:
-> 
->   BUG: KASAN: slab-use-after-free in ad_agg_selection_logic+0x177e/0x1ca0
->   Read of size 1 at addr ffff88800ef6806e by task kworker/u16:4/75
->   Workqueue: tbond0 bond_3ad_state_machine_handler
->   Call Trace:
->    ad_agg_selection_logic+0x177e/0x1ca0
->    bond_3ad_state_machine_handler+0x2e11/0x5700
->   Allocated by task 98:
->    bond_enslave+0x1850/0x5390
->   Freed by task 98:
->    slave_kobj_release+0xaa/0xd0
->    kobject_put+0x1f9/0x280
->    bond_enslave+0x1d0c/0x5390
-> 
-> In addition, when bond_enslave() jumps to err_dec_slave_cnt:
-> - promiscuity, allmulti, synced unicast/multicast addresses, and the
->   802.3ad LACPDU multicast address added for non-primary modes are never
->   undone, leaking IFF_PROMISC, IFF_ALLMULTI, and multicast entries on
->   slave_dev;
-> - bond_slave_ns_maddrs_add(), bond_alb_init_slave(), slave array, master
->   upper features, and carrier state are not cleaned up on error.
+> [Severity: Medium]
+> Can priv->port_pvid[] get out of sync with the bridge when the bridge
+> rolls back a VLAN add?
 
-Please use latest net-next code. Most of the issues has been fixed.
+Yes, this is a valid problem. When the bridge rolls back a new PVID VLAN,
+port_vlan_del() clears the PVID of the port, although the bridge keeps
+the previous one, and the port then drops untagged traffic.
 
-Jiapeng is fixing the 3ad issue[1].
+v2 takes the PVID from the bridge port in port_vlan_del() instead of
+clearing it. When the bridge rolls back, the bridge port still has the
+previous PVID. On a normal delete it is still the deleted VID, so the PVID
+is cleared as before.
 
-[1] https://lore.kernel.org/netdev/20261202111120.99494-1-ljp1205831794@gmail.com/
+> [Severity: High]
+> This isn't a bug introduced by this patch, but the motorcomm yt921x
+> driver in drivers/net/dsa/motorcomm/chip.c seems to have the same
+> problem.
 
-Thanks
-Hangbin
+This is a separate driver, so I will leave it out of this patch.
 
-> 
-> Mirror __bond_release_one() in bond_enslave()'s error path: undo
-> promiscuity, allmulti, and hardware addresses in err_dec_slave_cnt;
-> unregister rx_handler and call bond_3ad_unbind_slave() before
-> bond_upper_dev_unlink() (then refresh slave_arr and master features) in
-> err_upper_unlink; and clean up ns_maddrs, ALB state, and carrier in
-> err_detach (as well as ALB state if vlan_vids_add_by_dev() fails).
-> 
-> Fixes: 9e2ee5c7e7c3 ("net, bonding: Add XDP support to the bonding driver")
-> Signed-off-by: Bin Luo <luob87709@gmail.com>
-> ---
->  drivers/net/bonding/bond_main.c | 30 ++++++++++++++++++++++++++++++
->  1 file changed, 30 insertions(+)
-> 
-> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-> index 042d7c7..4f0e669 100644
-> --- a/drivers/net/bonding/bond_main.c
-> +++ b/drivers/net/bonding/bond_main.c
-> @@ -1892,6 +1892,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
->  	const struct net_device_ops *slave_ops = slave_dev->netdev_ops;
->  	struct slave *new_slave = NULL, *prev_slave;
->  	struct sockaddr_storage ss;
-> +	bool ns_maddrs_added = false;
->  	int res = 0, i;
->  
->  	if (slave_dev->type == ARPHRD_CAN ||
-> @@ -2111,6 +2112,8 @@ skip_mac_set:
->  	res = vlan_vids_add_by_dev(slave_dev, bond_dev);
->  	if (res) {
->  		slave_err(bond_dev, slave_dev, "Couldn't add bond vlan ids\n");
-> +		if (bond_is_lb(bond))
-> +			bond_alb_deinit_slave(bond, new_slave);
->  		goto err_close;
->  	}
->  
-> @@ -2295,6 +2298,7 @@ skip_mac_set:
->  	 * remove the maddrs if the slave is selected as active slave.
->  	 */
->  	bond_slave_ns_maddrs_add(bond, new_slave);
-> +	ns_maddrs_added = true;
->  
->  	if (bond_uses_primary(bond)) {
->  		block_netpoll_tx();
-> @@ -2353,12 +2357,28 @@ skip_mac_set:
->  /* Undo stages on error */
->  err_dec_slave_cnt:
->  	WRITE_ONCE(bond->slave_cnt, bond->slave_cnt - 1);
-> +	if (!bond_uses_primary(bond)) {
-> +		if (bond_dev->flags & IFF_PROMISC)
-> +			dev_set_promiscuity(slave_dev, -1);
-> +		if (bond_dev->flags & IFF_ALLMULTI)
-> +			dev_set_allmulti(slave_dev, -1);
-> +		if (bond_dev->flags & IFF_UP)
-> +			bond_hw_addr_flush(bond_dev, slave_dev);
-> +	}
->  
->  err_sysfs_del:
->  	bond_sysfs_slave_del(new_slave);
->  
->  err_upper_unlink:
-> +	netdev_rx_handler_unregister(slave_dev);
-> +	if (BOND_MODE(bond) == BOND_MODE_8023AD)
-> +		bond_3ad_unbind_slave(new_slave);
->  	bond_upper_dev_unlink(bond, new_slave);
-> +	if (bond_mode_can_use_xmit_hash(bond) ||
-> +	    BOND_MODE(bond) == BOND_MODE_BROADCAST)
-> +		bond_update_slave_arr(bond, NULL);
-> +	netdev_compute_master_upper_features(bond->dev, true);
-> +	goto err_detach;
->  
->  err_unregister:
->  	netdev_rx_handler_unregister(slave_dev);
-> @@ -2370,9 +2390,19 @@ err_detach:
->  	if (rcu_access_pointer(bond->curr_active_slave) == new_slave) {
->  		block_netpoll_tx();
->  		bond_change_active_slave(bond, NULL);
-> +		if (ns_maddrs_added)
-> +			bond_slave_ns_maddrs_del(bond, new_slave);
-> +		if (bond_is_lb(bond))
-> +			bond_alb_deinit_slave(bond, new_slave);
->  		bond_select_active_slave(bond);
->  		unblock_netpoll_tx();
-> +	} else {
-> +		if (ns_maddrs_added)
-> +			bond_slave_ns_maddrs_del(bond, new_slave);
-> +		if (bond_is_lb(bond))
-> +			bond_alb_deinit_slave(bond, new_slave);
->  	}
-> +	bond_set_carrier(bond);
->  	/* either primary_slave or curr_active_slave might've changed */
->  	synchronize_rcu();
->  	slave_disable_netpoll(new_slave);
-> -- 
-> 2.43.0
-> 
-> 
-> 
+pw-bot: cr
+
+On Fri, Dec 18, 2026 at 2:29=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wro=
+te:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 (1) =C2=B7 Medium: 1 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] This patch adds a per-port shadow copy of the PVID in
+>   priv->port_pvid[], but that copy can drift from the bridge's state=E2=
+=80=A6
+>
+> Pre-existing issues:
+> - [High] This problem wasn't introduced by this patch, but the motorcomm
+>   yt921x DSA driver has the same bug this patch fixes in lantiq_gswip.
+>
+> --
+>
+> net: dsa: lantiq_gswip: use the PVID of the port, not of the bridge
+>
+> The commit stops passing the bridge device to br_vlan_get_pvid() in
+> gswip_port_commit_pvid(). It keeps a per-port copy of the PVID in
+> priv->port_pvid[], updated from the flags passed to port_vlan_add() and
+> port_vlan_del(). It also skips the VID 0 lookup for VLAN-aware ports
+> that have no PVID.
+>
+> > diff --git a/drivers/net/dsa/lantiq/lantiq_gswip_common.c b/drivers/net=
+/dsa/lantiq/lantiq_gswip_common.c
+> > index 861d9df4ff80b..b055b25ce9d6f 100644
+> > --- a/drivers/net/dsa/lantiq/lantiq_gswip_common.c
+> > +++ b/drivers/net/dsa/lantiq/lantiq_gswip_common.c
+> > @@ -524,10 +524,11 @@ static void gswip_port_commit_pvid(struct gswip_p=
+riv *priv, int port)
+> >               return;
+> >
+> >       if (br) {
+> > +             bool vlan_aware =3D br_vlan_enabled(br);
+> >               u16 pvid =3D GSWIP_VLAN_UNAWARE_PVID;
+> >
+> > -             if (br_vlan_enabled(br))
+> > -                     br_vlan_get_pvid(br, &pvid);
+> > +             if (vlan_aware)
+> > +                     pvid =3D priv->port_pvid[port];
+>
+> [Severity: High]
+> This isn't a bug introduced by this patch, but the motorcomm yt921x
+> driver in drivers/net/dsa/motorcomm/chip.c seems to have the same
+> problem. It passes the bridge device from dsa_port_bridge_dev_get() to
+> br_vlan_get_pvid(), so it gets br0's PVID and not the port's.
+>
+> yt921x_vlan_filtering():
+>         else
+>                 br_vlan_get_pvid(bdev, &pvid);
+>         res =3D yt921x_port_set_pvid(priv, port, pvid);
+>
+> When filtering is enabled, this programs br0's PVID into every port. It
+> also bases CVLAN_DROP_UNTAGGED on that value.
+>
+> yt921x_dsa_port_vlan_del():
+>                 bdev =3D dsa_port_bridge_dev_get(dp);
+>                 if (bdev) {
+>                         br_vlan_get_pvid(bdev, &pvid);
+>                         if (pvid =3D=3D vid)
+>                                 res =3D yt921x_pvid_clear(priv, port);
+>                 }
+>
+> Take this sequence on a VLAN-aware bridge:
+>
+>   bridge vlan add dev lan1 vid 10 pvid untagged
+>   bridge vlan del dev lan1 vid 1
+>
+> Would the delete of VID 1 match br0's default PVID of 1 and call
+> yt921x_pvid_clear()? That would set the lan1 PVID to 0 and turn on
+> CVLAN_DROP_UNTAGGED, so lan1 drops all untagged traffic.
+>
+> In the other direction, deleting or demoting the port's real PVID when
+> it differs from br0's PVID would not clear it in hardware. The non-PVID
+> branch of yt921x_dsa_port_vlan_add() does the same bridge-device lookup:
+>
+>                         } else {
+>                                 br_vlan_get_pvid(bdev, &pvid);
+>                                 if (pvid =3D=3D vid)
+>                                         res =3D yt921x_pvid_clear(priv, p=
+ort);
+>                         }
+>
+> Would that driver need the same kind of fix, taking into account that
+> the bridge notifies switchdev before it commits the port PVID?
+>
+> [ ... ]
+>
+> > @@ -1059,8 +1064,20 @@ static int gswip_port_vlan_add(struct dsa_switch=
+ *ds, int port,
+> >       if (dsa_is_cpu_port(ds, port))
+> >               return 0;
+> >
+> > -     return gswip_vlan_add(priv, bridge, port, vlan->vid, untagged, pv=
+id,
+> > -                           true);
+> > +     /* The bridge updates the PVID of the port only after this call
+> > +      * returns, so keep track of it here.
+> > +      */
+> > +     if (pvid)
+> > +             priv->port_pvid[port] =3D vlan->vid;
+> > +     else if (old_pvid =3D=3D vlan->vid)
+> > +             priv->port_pvid[port] =3D 0;
+> > +
+> > +     err =3D gswip_vlan_add(priv, bridge, port, vlan->vid, untagged, p=
+vid,
+> > +                          true);
+> > +     if (err)
+> > +             priv->port_pvid[port] =3D old_pvid;
+> > +
+> > +     return err;
+> >  }
+> >
+> >  static int gswip_port_vlan_del(struct dsa_switch *ds, int port,
+> > @@ -1080,6 +1097,9 @@ static int gswip_port_vlan_del(struct dsa_switch =
+*ds, int port,
+> >       if (dsa_is_cpu_port(ds, port))
+> >               return 0;
+> >
+> > +     if (priv->port_pvid[port] =3D=3D vlan->vid)
+> > +             priv->port_pvid[port] =3D 0;
+> > +
+>
+> [Severity: Medium]
+> Can priv->port_pvid[] get out of sync with the bridge when the bridge
+> rolls back a VLAN add?
+>
+> In net/bridge/br_vlan.c, __vlan_add() calls __vlan_vid_add(), which
+> reaches gswip_port_vlan_add(), before it commits the port flags with
+> __vlan_flags_commit(). Several later steps can still fail: the master
+> br_vlan_add(), br_vlan_get_master(), netdev_alloc_pcpu_stats(),
+> br_fdb_add_local() and rhashtable_lookup_insert_fast(). They all end up
+> here:
+>
+> out_filt:
+>         if (p) {
+>                 __vlan_vid_del(dev, br, v);
+>
+> That path goes through br_switchdev_port_vlan_del() into
+> gswip_port_vlan_del().
+>
+> For example, lan1 has PVID 1 and "bridge vlan add dev lan1 vid 10 pvid"
+> runs:
+>
+>   gswip_port_vlan_add()
+>     priv->port_pvid[port] =3D 10
+>   __vlan_add() fails later, goes to out_filt
+>   __vlan_vid_del()->...->gswip_port_vlan_del()
+>     priv->port_pvid[port] =3D=3D 10, so it is set to 0
+>     gswip_vlan_remove()->gswip_port_commit_pvid()
+>       vlan_aware && !pvid -> idx =3D 0, VINR_TAGGED
+>
+> The bridge never committed the new flags, so it still reports PVID 1 on
+> lan1. The switch, though, now drops all untagged ingress on that port
+> until the PVID is set again.
+>
+> The previous code read the PVID from the bridge at commit time, so it
+> did not have this desync. mv88e6xxx uses a similar track-on-add and
+> invalidate-on-del model. Even so, would it make sense to restore the
+> previous PVID here instead of clearing it to 0?
+>
+> >       return gswip_vlan_remove(priv, bridge, port, vlan->vid);
+> >  }
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261215072830.974227-1-quan.nn24022000%40gmail.com
