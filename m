@@ -1,58 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797553670;
-	b=PMgDl3qgAJ9f9ktm1rwxm3c4sSnpxN1nZjyiDNKqhEhFDtAtn+MsVGzESFr0DknDJKV0
-	 Aekk8yJlnjwtAKh0IgrSsFTDXtU7Dq9elAkCRfA1Mi/NZnOAyz+zWtJhOTKdmjG20xSfV
-	 vKPX5PgbRXhVO7ykuILRDJMWO4l7bR2Qv6WCmb/MLqfcQl2s4J8u6hSD1PU7jMm0g1a/0
-	 QU82lEmWxn0WxNwC6waFNbK4zTlD980eIAkMczALanmrVTimqv4umWi415qV+AtfriLDm
-	 yp3JarNO8wfH7F5KUZQjcECcus43FbLjklsSQR6XXcJQjydpCVwDNDaoOjrjBaLxaPA==
+	t=1797554093;
+	b=EuRa6EzlShrhFlUlpXE0VznC45pZUMHk7nkFj3NLfaAyzvbDKdCbU2oE53/QI+vHDl8e
+	 S8b0w1RqShN2G9teNimzYJpPwMPDFKIHbhzwqRNvZ9OUAF9NMlPtEtSo0jyF0JyWZ/AVT
+	 RtYp8IXvP+Ot+f+TsHoo+9xeeX/hZq+peGFGJu0WVQz43qp5UC6EXXle1xnn/QwUCyjjL
+	 +g5x6tjWgBFz2SFnUt1YRJJIcdcfyMUQAe1JBDz3UMgRBqa2h9oMuK+eoekuJb4Rblp6G
+	 KMmVTtaPXpBsoUxVUoKJvC8afbudCST+a/nYM/RyViIHX+EKtXVx5FytZD6yWmFX5Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797553670;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TLTv0d8gTf6kclub4Rzq8XZIywLH2WBBpTSaMWJ/sp8=;
-	b=JcL8LNppzbfTEIDJhQ7JaGxyJB6oA6IWyfsTQcoLmJ+jOZAlc3j7xmjACoahcB/q2PvB
-	 Fb2LbkxDsnlCEXSlWp2GicP0HTG8C7sIdqwauqN/EnUe2oktsWMs91aW0m+u+JXuDIUgk
-	 XfEhkqu+ep3fgx9dNmQm4NhPEM6k+5YEb1TtVXlghsSXWHarVR4gsqn5Wudz+4nG8vpoI
-	 2WC3DIj5zxwJThANeZEyIiqWxPKfigsQMjy6WesMmsabWEOXMMHCo4ymPxTqBRT0g7SgZ
-	 tQ2zYeri1aGCN0sVsV8yHJovS3gma+daKFrXyUjFP5nD5a4e9eOVLweviQMjsqAQEcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797554093;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=O1HSo4kz374vftAjO3AVLyYt1A//YfluIIAhhGiSvgE=;
+	b=qmws1U+mLYCk02EE/hKvlOSKQfg8tLdzxTBFBhl76yF2j6RZgV/l/vYakv6nIPOFaT6n
+	 bTTqu8nxnMFMytTZfvMUgO7i5t8UhKD+U6Fx6ocBeZlVYGvG6Si2D2z43jpsOiVwDK9oc
+	 SghIikQFlA4uXvVDYnlu1MQCz4rB95dDhbc4xcLChqTk+XP2j5SeNo9C4FbjtsGcVo+Ps
+	 HtHQJDh/JrGfyAcjEkDZ+FW0ZNPqKhbFo4nuPMgu7ZHffwKKHZmvHUTonAnG65viQN0lC
+	 bsFnAt0TZQzBGBw5CGuzUZWxaHyhnPl8JUZBE/7G95t4ChNOhWCIpirr3F7kvgottVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q/I9oM82";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W7g5QU3L;
+	arc=none smtp.remote-ip=209.85.219.44
+Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92AA4606A323;
-	Fri, 18 Dec 2026 00:27:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D917A606A31D
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 00:34:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D917A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q/I9oM82
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A3571F00ACA;
-	Fri, 18 Dec 2026 00:27:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797553670;
-	bh=TLTv0d8gTf6kclub4Rzq8XZIywLH2WBBpTSaMWJ/sp8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Q/I9oM82Cfpix6LHGV7uZ1g2mzUGdHBW/FzB3gAKbdrtfEJlYstWIIr2unqGAoFiN
-	 EPpsSG9iKwfeKnupigpq9eYhkDKjQGhlLAbX1kJak5E43PQUZmXDGuOb1A2FdXnAJp
-	 7emthHwfiGvOLOTFtvQ0TIpcZg6jP8vfvPKbPm8elOzMhszjkYyz8q+wQRUjS8b1BT
-	 tzrunGRIdD+RijQ7aswMn2AguPrdvcFbiZJlUW6gwbbvP/qR5BQaGrYYvm+ioMRXqJ
-	 4nw+rG6lbUhnm52g351KuZnA7JnPlS1IEtidVsmrMROBbET60zbuFxYzqq2k/rRDKm
-	 n//Md2Awv5F8w==
-Date: Thu, 17 Dec 2026 16:27:49 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Cc: <dri-devel@lists.freedesktop.org>, <netdev@vger.kernel.org>,
- <intel-xe@lists.freedesktop.org>, <linux-doc@vger.kernel.org>, "Donald
- Hunter" <donald.hunter@gmail.com>, "Riana Tauro" <riana.tauro@intel.com>,
- Simona Vetter <simona@ffwll.ch>, Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?=
- <thomas.hellstrom@linux.intel.com>
-Subject: Re: [PATCH 1/3] tools: ynl: apply display-hint to uint and sint
-Message-ID: <20261217162749.3aaa221b@kernel.org>
-In-Reply-To: <20261211195431.3860301-6-rodrigo.vivi@intel.com>
-References: <20261211195431.3860301-5-rodrigo.vivi@intel.com>
-	<20261211195431.3860301-6-rodrigo.vivi@intel.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W7g5QU3L
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-92446832f5cso11281156d6.3
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 16:34:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797554092; x=1798158892; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=O1HSo4kz374vftAjO3AVLyYt1A//YfluIIAhhGiSvgE=;
+        b=W7g5QU3LTThvBBb0JU1VOWpVcOOsqO6jQvQ7narAJF1W1UvkY2JdyHNRuBkNIfv2Lh
+         ddFsK9wTfAgOPqn1l0dUyFv6Vv7oZ9Rh25z2uxBcJoVOi6s834kII1cf1hcpSeeBKynq
+         ls+MaFWhNKChxOU6/+y3ltb1EnWpMOOVfWdFFC+OTRPQOCBctSuyzVwJZrQNEHySp9fD
+         nU0p2o44zvDPwlcRhfhE7ERoygtVSu9JyulI4Ugaqar4RWF9mGMQnGLJbn5SrNzd+OzV
+         ZnNGzdqnSByPzdRuPPm/Jqh+KNJPWSrnQykgTMLZP5KhZz61w6x/148+aHifNqUTCCVA
+         QEGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797554092; x=1798158892;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=O1HSo4kz374vftAjO3AVLyYt1A//YfluIIAhhGiSvgE=;
+        b=OT9lTP9Vxkk8QE8h3WcJ6ZKLJux3trHgSqlOxV34Y/aclebasBpXWCteugKdp5z9OM
+         vjUNw5pfg3Z+bcD8at745WQIi6jWIfyRCybDYP+eEXt5bNFeRLlkz5sUvjnm5FwSHtfY
+         NeK5I2ruVUhRkxSpYhvkD15CFltYsX/uzP5/k0HWJbQNw0v9uze6vgMWWL5fAJQd+NP0
+         4TFW5SxpFiSvZmM68O06sreR8fPDFaEzsrRpkYPsP3sMMgQsNXG2f7uCPe94bAdhpOmk
+         AfFQ0qUqdhpd+MQiGXmEShCc8YsUG/oYMOcitLVQeU/u4h+wFGbWnFWt98RdGpp9JPFS
+         ya+g==
+X-Forwarded-Encrypted: i=1; AL+hErFrUkdIL+M6wUxZ5zsq7/xZqC9pFUskSVcohYkGQ8DuwI9vfPtiQ9qwAFYtV9L0vmWNxf8fb7g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYr85aJB706J36n38cVA/CZ9YSilfrpCZW+EbYyXppBQuW/Idw
+	4VNLkItBGBGI2qNsIOqNtVu2Ra7KDwdK8vBlWJ/I2atGgMsWraOuQybw
+X-Gm-Gg: AZFdTZec6EWdi+CC/sPbtjm51wRLqQVDh0gjk766KSo0Imh6y/ipBXn1jJ3fREkwX6Y
+	4Y48oLM61qIZc87W7gznlBfIooxN6M94wGVB1TIDTE/vNhnfN5pvPPhv3ZkU3M+5vIZTplpZa/m
+	Vc7qd9XDNcnu+8RUW11fkO8lQIdqiasZN8uUDI8waDLTfuv1+1SGinOhh43bD++3cgpO6YHAI7A
+	BgV/gB3x70DbUj9oPP+AtX8J2a6DRwiKDpo9/iXC66OUD1nOHVPUa7LG2d5EcKM2TYp5SWmmYtE
+	MykRkFXWbSt2DcM68LTdYYYE8xYB/Zr7vq2JDl4C5bZHeftM43OiLTdcxgVdNrrjHBpnROuJtr9
+	vvYefYtJSDGbIeeQcnWPHuUvpXkfByitTZ4s0xiSh/OPvoY9bfSLH7XlztwU35TXx2ZO3EfPA0X
+	Ztt/BiyPX+ALx+PzVSBuc6qMxS0Z/iqAfMxKjJVxsT+CSQLF64Bc569Z2YODYzRyXzwOUOy/zSR
+	HclM8VtNQQPl3Tt70e84FmIQgoJ/idYzwoZwtCbfUqXri+rBIS0gG/Ockgu+StBIXAd/n8kps3e
+	EoxTWb17V44wzcWYlVWKysmaKoU6oV9swXqpDszPCup3nbvVF3pF10UtiuOh5RRCQgFpf5wZkfi
+	ZfDJXM4UL3JjrjjWsf7AfEVKRv+iHpGPBQv0VcjUSp6StFpo=
+X-Received: by 2002:a05:6214:5f05:b0:923:decb:89b3 with SMTP id 6a1803df08f44-9245336f4b3mr72980596d6.22.1797554091755;
+        Thu, 17 Dec 2026 16:34:51 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92435824798sm56914146d6.32.2026.12.17.16.34.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 16:34:51 -0800 (PST)
+Date: Fri, 18 Dec 2026 03:34:49 +0300
+Message-ID: <68dd59dfd04fb43c61d2d1ddfbaf9984.ndokutovich@gmail.com>
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Jason Wang <jasowangio@gmail.com>,
+	Eugenio =?utf-8?Q?P=C3=A9rez?= <eperezma@redhat.com>,
+	kvm@vger.kernel.org, virtualization@lists.linux.dev,
+	netdev@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] vhost-vdpa: fix 32-bit truncation in vhost_vdpa_va_map()
+In-Reply-To: <20261217164132-mutt-send-email-mst@kernel.org>
+References: <20261217191106.18-1-ndokutovich@gmail.com>
+ <20261217164132-mutt-send-email-mst@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,24 +101,48 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, 11 Dec 2026 14:54:33 -0500 Rodrigo Vivi wrote:
-> The display-hint of an attribute is applied to the fixed width scalars
-> when decoding, but not to the variable width uint and sint ones, which
-> are still printed as plain integers. Encoding already accepts the
-> formatted string for them.
-> 
-> Apply the display-hint to uint and sint too, so for instance an address
-> with display-hint: hex is shown in hex.
-> 
-> Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-> ---
->  tools/net/ynl/pyynl/lib/ynl.py | 2 ++
+On Thu, 17 Dec 2026 16:41:52 -0500, "Michael S. Tsirkin" <mst@redhat.com> wrote:
+> And? What happens then?
 
-patches to YNL itself need to go via networking trees, please
+Hi Michael,
 
-Could you split this out and post separately to netdev?
-The series doesn't apply for us as is due to conflicts on the DRM
-side so our CI couldn't gobble patch 1 up.
+The wrong offset reaches the VDUSE backend through VDUSE_IOTLB_GET_FD /
+VDUSE_IOTLB_GET_FD2 and makes the backend access the wrong part of the same
+backing file.
+
+I reproduced this on an i386 kernel (7.4.0-rc7-00213-gf6d1bb828be5, same
+tree with and without the fix) with a VDUSE block device and vhost-vdpa in
+VA mode.  A tmpfs file contains 0xaa on page 0 and 0xbb at file offset
+4 GiB; one 4 KiB page at file offset 4 GiB is mapped MAP_SHARED in the
+vhost-vdpa owner (pgoff 0x100000) and registered with VHOST_IOTLB_UPDATE.
+VDUSE_IOTLB_GET_FD then reports:
+
+  before: offset 0x0, and mmap2() of the returned fd at that offset reads
+          0xaa (page 0) instead of 0xbb (page at 4 GiB)
+  after:  offset 0x100000000, and the same mmap2() reads 0xbb
+
+I also mapped the returned fd MAP_SHARED with PROT_WRITE and wrote 0xcc at
+the returned offset: before the fix the page at file offset 0 changed
+(file low=0xcc, high=0xbb), while after the fix the page at file offset
+4 GiB changed (file low=0xaa, high=0xcc).
+
+vduse_domain_set_map() copies map_file->offset into the device IOTLB and
+vduse_dev_iotlb_entry() returns it to userspace; this is the same mapping
+documented for VDUSE backends in Documentation/userspace-api/vduse.rst
+(iova_to_va()), where the returned fd is mapped at entry.offset.  A VDUSE
+backend using the returned fd and offset therefore reads and writes the
+wrong part of the backing file (4 GiB earlier in the backing file in this
+test).  Both VHOST_IOTLB_UPDATE and VDUSE_IOTLB_GET_FD succeeded in both
+runs.  Device reads from guest buffers can therefore silently fetch the
+wrong data, and device writes can corrupt unrelated data in the file.
+Eligible shared file-backed mappings whose VMA starts at a file offset of
+4 GiB or more hit this in the 32-bit vhost-vdpa VA path (e.g. an owner
+mapping a window into a larger shared RAM file).  Only 32-bit
+kernels are affected.  I can send the small freestanding i386 reproducer
+if useful.
+
+Thanks,
+Nikolai
