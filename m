@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797561520;
-	b=30C+OuuGiG/p43yXnin13sSjMcJkliA7sTRJ7RN+7Jsnin9S7BStIWn3olsLx1KAg5Pw
-	 3vuAosNnAW3QnKZK+/IUHiBmcCDD66EYJEsHHpUBYvIffRY+bHB/TZvze4rR8EqyDk7tC
-	 JwVhaF6x/7pucmQWRyilKDDckiGWwPllnzL520/76qMxUYRflb3wm2UaOVRp3ad87kUac
-	 u5yEHtzpt9WN072pP4CES9/W+aOFBFvQRbbyn99q74PYNuYM5ajyBTWavBPry1bQLSIkI
-	 Uj7UeN0/9iS296Wmxz3n6/tTrgFD4w7a6DEljULj7MG/Tjc3wu0PiPnIzl3SQdoxXLw==
+	t=1797561517;
+	b=rOTwkERgSqOLR92LlMNTpa9Dy7BrWjgZpfBWTFsGWdYuQdQdLjNbDAw/VdgmjEegc4gP
+	 aN/QcckOiujaET0G1mHTij+UUIEaAfveYen3Mvo7fYhjHHAjaLgo80+vhoA+yCIGHjmNd
+	 7QmroMI3WrFV9+dL0aOelu05lMYTqQmSdaQbt2zh28btWQ4NWYQ7BWhx3NdtZzpd4kQB3
+	 SuotI1phVnPIrQ+W9IUA6SuqHMt4mT23e7oInuRW3EtW+KeoMm17o0EOb6mpocLMT5JFv
+	 wRLvtozp6T8A4FfLmU++gwCI+qP3NT+IZOmvVIfEaFlfgHKXELxFG3tcOLAKt8mYf9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797561520;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797561517;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=BYOGmiqzC1y+Q7V5DSatqMNGnR0IGhiI+dDPEASfwnw=;
-	b=yuw+Z72HM4nRwkyhbqROBkzP+MgVmSzf41etxH/Ki9qOmV7Ef5aiOSO8PEplvhUWIJXE
-	 Sl7JyCFHDrgi4tJvnlA9L8Hut1y51iYPt9duYJPyg8ObgUJ7ywch9primdq7Wx4W1o7Dn
-	 fakD1s1d5yksmjorWVIgxz8K5JJiE5nty5yzXwRDFQ9fMuQSexj7xE5NPZE3DNKoKXfjF
-	 cOVrSYYUO8SE60eGT3ELssYfvGhb3kDLJa9qZPzDWgp2Z0o8CKI4TfcmSKtoTQV3uedU4
-	 tI2gANWPURlUSci/awvQztFiDeuRtHCVWnZXFgjUFEEw3P7AHC6Tx/bHLx+v1Zfrsdg==
+	bh=UWBGBKi3jpPsuQwDXDsPm2+oca5Qod1rgBEDUX1EBZc=;
+	b=jAv/AvbllIn1REdU0KQtQpDPps5RIAWmXdq7J+eTQ/QOla//pWlOit/ECeVB+Xaq5zXn
+	 nRd8xNQijUM5TjfhoZfmzPdyzRnwuFv33iifcrDGtqtOHT54bHNTf2PkgSdfj5nFXp6vC
+	 l4WxeWJf4a7kq19MFhu8MBbIduqWWrn9oc1RcDmlvSdO2u/p8XvLCmGbN1afRdUDMRWxh
+	 CBc7Z1ods6/ZYeDL4nLaTHxG6z+tqH8/hftGAG2AqRhUUK5t91zamVQ8sCt+jiJdW4Reo
+	 J9Vt5iibd//Wdb/3uRVg6gElvDWYdNSSta/gOkZ0+3wCfntgLYZ67nfSi4jGXnYgx/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJ8Amuxd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PNpU/HN8";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08DB3606A696;
-	Fri, 18 Dec 2026 02:38:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4576D606A32E;
+	Fri, 18 Dec 2026 02:38:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJ8Amuxd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED45A1F000D9;
-	Fri, 18 Dec 2026 02:38:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PNpU/HN8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8F4C1F000D9;
+	Fri, 18 Dec 2026 02:38:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797561519;
-	bh=BYOGmiqzC1y+Q7V5DSatqMNGnR0IGhiI+dDPEASfwnw=;
+	s=k20260515; t=1797561516;
+	bh=UWBGBKi3jpPsuQwDXDsPm2+oca5Qod1rgBEDUX1EBZc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=GJ8AmuxdP7Gkfp0PudxsQ5LVCcDdNjhtYlVMQeUkxlayL3ZQ0Lrjmx5NTpIw9W0It
-	 V9ZYZ9vcuEuzYzkGoAzU9x3svPfSp0Qt4KLyljAUZKUBPbh5rXXQqGN4VLRSLTqqBv
-	 8itPM8hEkXLXTCEFWqI9z79K9Oi6tZ3RY1S+JseX5at/fcA7tec0YlWhrJcwuNoMCF
-	 B5RD0rYMxEGLiTSH3hcvbLC4g0N1hCElsHbZSxViUs8A9y7vX3TPSjR7j2f3+ewIeG
-	 GIWKJEvq+gfVwh4R2VrKtsMpUrN8ypUyp9JyNbYtngRaeB3AdXJPIHF/pJsEJ1cBOo
-	 gfKaj7ELNGF8g==
-Subject:
- Re: [PATCH net 3/5] octeontx2-pf: do not free consumed XSK buffers twice
+	b=PNpU/HN8tDb2m+XBXVTzoLPlsLFaU54Cz8lyRmXlleAwrggufetA1hnPmIiMxeTiQ
+	 BRU9Ao/x6UDUHPQZEN3p2z/3DnkRdAFASzLK0rL9LkAGY23Z33u1QqgrApQVaKZkir
+	 pDVoU5wGKHAJ6KDlEITnH3pjp7WGFoNpHcUCko73VFBlGR1JqFwaUUWyP2kqKbCzDm
+	 bHM3BzV+PwY+d6B97JPMi9ZllZ2pmoRBhLxYDC5d8dzyso+36GaHOuq+SOTeXsrTsa
+	 6bHPcgNSni/eG1UAr6r/jwrKt2Ako0g3GYtJvIJ6fj3JIPKb9SVCVqZX+wKNMkTXxv
+	 iVFPNRbKuPUiA==
+Subject: Re: [PATCH net 1/5] octeontx2-pf: fix XSK buffer pool attach for XDP
+ send queues
 From: netdev-bot+sashiko@kernel.org
 To: nshettyj@marvell.com
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, sgoutham@marvell.com,
@@ -50,11 +50,11 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, sgoutham@marvell.com,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
  daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
  sdf@fomichev.me, sumang@marvell.com
-Date: Fri, 18 Dec 2026 02:38:38 +0000
-Message-ID: <179756151855.3147.18426988990656778053@kernel.org>
-In-Reply-To: <20261214233809.55946-4-nshettyj@marvell.com>
-References: <20261214233809.55946-4-nshettyj@marvell.com>
-X-sashiko-severity: High
+Date: Fri, 18 Dec 2026 02:38:35 +0000
+Message-ID: <179756151551.3147.3709258438365789406@kernel.org>
+In-Reply-To: <20261214233809.55946-2-nshettyj@marvell.com>
+References: <20261214233809.55946-2-nshettyj@marvell.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -67,285 +67,181 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 (2) · High: 1 (3) · Medium: 0 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The new teardown loop in otx2_free_aura_ptr() runs to
-  pool->xdp_top and writes pool->xdp[idx] = NULL…
+- [Low] The commit message does not describe the fix's main user-visible
+  effect, and it understates the impact of the bug being fixed.
 
 Pre-existing issues:
-- [Critical] If the XSK pool is disabled while the interface is up, the
-  driver keeps pointers into the freed pool, and the patched teardown…
-- [Critical] In zero-copy mode, otx2_xdp_rcv_pkt_handler() pops xsk_buff,
-  runs the XDP program on it, and jumps to handle_xdp_verdict…
-- [High] On a zero-copy RQ, otx2_xdp_rcv_pkt_handler() picks the receive
-  buffer by its position on the software stack…
-- [High] NULL pointer dereference in otx2_free_aura_ptr() on the
-  otx2_init_hw_resources() error path.
-- [High] Nothing stops NAPI while otx2_free_aura_ptr() reads and resets
-  pool->xdp_top and pool->xdp[].
+- [High] This problem wasn't introduced by this patch, but
+  otx2_xsk_pool_disable()…
+- [High] This problem wasn't introduced by this patch, but
+  otx2_xsk_pool_disable() clears the XDP SQ's pool pointer with a plain…
 
 --
 
-octeontx2-pf: do not free consumed XSK buffers twice
+octeontx2-pf: fix XSK buffer pool attach for XDP send queues
 
-This commit changes the XSK buffer teardown loop in otx2_free_aura_ptr().
-It now frees only the pool->xdp[] slots below xdp_top instead of all
-xdp_cnt slots, clears each freed slot, and resets xdp_top afterwards. The
-goal is to avoid freeing buffers the RX handler already consumed.
+This patch changes otx2_sq_init() so the AF_XDP buffer pool is attached
+only to send queues in the XDP range, [tx_queues, tx_queues + xdp_queues).
+The zero-copy bitmap is now indexed relative to the first XDP send queue,
+instead of using qidx - xdp_queues for any qidx > xdp_queues.
 
-> The RX buffers of a zero-copy RQ are tracked in pool->xdp[], used as a
-> stack. The RX handler pops a slot with --xdp_top without clearing it and
-> then frees the buffer or hands it to the socket.
+> otx2_sq_init() attaches the AF_XDP buffer pool to every send queue with
+> qidx > xdp_queues, and uses qidx - xdp_queues as the zero-copy bitmap
+> index. Send queues are laid out as the regular TX queues, then the XDP
+> queues, then the QoS queues, so regular TX and QoS send queues match as
+> well. They look up the bitmap with an index that is not theirs and can
+> pick up the pool of an unrelated RX queue.
 
-[Severity: Critical]
-This is a pre-existing issue, but is this description accurate for every
-verdict in otx2_xdp_rcv_pkt_handler()?
+[Severity: Low]
+Does this description leave out the main user-visible effect of the fix?
 
-In zero-copy mode the handler pops xsk_buff and jumps straight to the
-verdict switch. That skips xdp_init_buff() and xdp_prepare_buff() on the
-local struct xdp_buff xdp:
+In the default setup rx_queues == tx_queues == N, and otx2_xdp_setup()
+sets xdp_queues = rx_queues = N. The XDP send queue for RX queue 0 is
+SQ N, and the old check is false for qidx == N:
 
-	if (pool->xsk_pool) {
-		xsk_buff = pool->xdp[--cq->rbpool->xdp_top];
-		...
-		act = bpf_prog_run_xdp(prog, xsk_buff);
-		goto handle_xdp_verdict;
-	}
+    if (qidx > pfvf->hw.xdp_queues)
 
-The verdict code then uses the uninitialized local:
+So SQ N never got its XSK pool. If that is right, AF_XDP zero-copy TX on
+queue 0 never worked: otx2_xsk_wakeup(0) schedules napi[0],
+otx2_tx_napi_handler() runs on sq[N], and sq->xsk_pool is NULL there.
 
-	case XDP_PASS:
-		*metasize = xdp.data - xdp.data_meta;
-		break;
-	case XDP_TX:
-		...
-		xdpf = xdp_convert_buff_to_frame(&xdp);
+In the same default setup, regular TX SQs never match qidx > N. QoS SQs
+do match, but they get bitmap index N+k. Bits in af_xdp_zc_qidx are only
+set below min(rx, tx), so no pool is attached to them. The mismatch the
+message describes only shows up when tx_queues != rx_queues, or when
+xdp_queues == 0 with a ZC socket bound.
 
-For XDP_TX, xdp_convert_buff_to_frame() reads xdp->rxq and writes a
-struct xdp_frame at xdp->data_hard_start. Both are uninitialized stack
-values, and this happens in NAPI context.
+The message also doesn't mention that a wrongly attached SQ is never
+cleared. Take rx=2 and tx=4. SQ 3 is a regular TX queue and got pool 1,
+but otx2_xsk_pool_disable() only clears sq[1 + 4]. SQ 3 keeps a dangling
+sq->xsk_pool after the pool is freed. otx2_tx_napi_handler() then passes
+that pointer to otx2_zc_submit_pkts() for CQ_TX queues.
 
-For XDP_PASS, a garbage metasize is later passed to skb_metadata_set().
-The UMEM frame is attached to an skb, and xsk_buff is never freed or
-delivered.
-
-For a failed XDP_REDIRECT, the handler returns false without calling
-xsk_buff_free().
-
-Before this patch, the xdp_cnt teardown loop at least reclaimed these
-popped but dropped buffers. With the new idx < xdp_top bound, are they now
-leaked for good? This doesn't look to be addressed later in the series
-either.
-
-[Severity: High]
-This isn't a bug introduced by this patch, but does the stack order match
-the buffers the hardware actually used?
-
-otx2_xdp_rcv_pkt_handler() picks the buffer by its position on the stack
-and never looks at cqe->sg.seg_addr:
-
-	xsk_buff = pool->xdp[--cq->rbpool->xdp_top];
-
-At the end of each NAPI poll, otx2_napi_handler() refills by pushing onto
-the same stack top:
-
-	if (rx_cq && rx_cq->pool_ptrs)
-		filled_cnt = pfvf->hw_ops->refill_pool_ptrs(pfvf, rx_cq);
-
-Meanwhile otx2_rx_napi_handler() can stop at the budget or at the
-pend_cqe snapshot, with CQEs still pending for older buffers.
-
-For example, CQE1 for b9 pops xdp[9] = b9. Refill pushes c0 into xdp[9]
-and frees c0 to the aura. In the next poll, CQE2 pops xdp[9] = c0, even
-though the NIX wrote its packet into b8 before c0 was in the aura.
-
-c0 holds no packet data, but it is given to the BPF program and the socket
-(or freed) while it is still posted in the NPA aura. b8 stays on the stack
-as if the hardware still owned it.
-
-Can the NIX then DMA into c0 while user space owns it? If so,
-xdp[0..xdp_top) does not reflect which frames the hardware owns, and the
-new teardown loop relies on exactly that. This dates back to the original
-zero-copy RX support and doesn't look to be fixed later in the series.
+Could the commit message describe the > vs >= off-by-one and its effect
+on queue 0? Could it also mention the stale sq->xsk_pool use-after-free
+that this patch closes?
 
 > diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-> index fa0413b08f695..a8d4848595369 100644
+> index 6bc42e7a35472..fa0413b08f695 100644
 > --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
 > +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-> @@ -1332,12 +1332,14 @@ void otx2_free_aura_ptr(struct otx2_nic *pfvf, int type)
->  			iova = otx2_aura_allocptr(pfvf, pool_id);
->  		}
+> @@ -1029,9 +1029,9 @@ int otx2_sq_init(struct otx2_nic *pfvf, u16 qidx, u16 sqb_aura)
 >  
-> -		for (idx = 0 ; idx < pool->xdp_cnt; idx++) {
-> +		for (idx = 0; idx < pool->xdp_top; idx++) {
+>  	sq->stats.bytes = 0;
+>  	sq->stats.pkts = 0;
+> -	/* Attach XSK_BUFF_POOL to XDP queue */
+> -	if (qidx > pfvf->hw.xdp_queues)
+> -		otx2_attach_xsk_buff(pfvf, sq, (qidx - pfvf->hw.xdp_queues));
+> +	if (qidx >= pfvf->hw.tx_queues &&
+> +	    qidx < pfvf->hw.tx_queues + pfvf->hw.xdp_queues)
+> +		otx2_attach_xsk_buff(pfvf, sq, (qidx - pfvf->hw.tx_queues));
 
 [Severity: High]
-Can xdp_top end up larger than xdp_cnt here?
+This isn't a bug introduced by this patch, but the attach side now has a
+range check and the detach side still doesn't. In
+drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c:
 
-otx2_pool_aq_init() allocates pool->xdp[] with exactly xdp_cnt entries.
-The push in otx2_xsk_pool_alloc_buf() has no bound check:
+otx2_xsk_pool_disable() {
+    ...
+	pool = xsk_get_pool_from_qid(netdev, qidx);
+	if (!pool)
+		return -EINVAL;
 
-	pool->xdp[pool->xdp_top++] = xdp;
+	sq = &pf->qset.sq[qidx + pf->hw.tx_queues];
+	sq->xsk_pool = NULL;
+    ...
+}
 
-After the initial fill, xdp_top already equals xdp_cnt, so any extra push
-moves it past the end of the array.
+There is no OTX2_FLAG_INTF_DOWN check and no qidx < xdp_queues check.
 
-The RX path seems to allow extra pushes in at least two ways.
+Can this oops when the interface is down? otx2_stop() calls
+otx2_free_queue_mem(), which does:
 
-First, when a zero-copy redirect fails in otx2_xdp_rcv_pkt_handler() (for
-example with -ENOBUFS because the AF_XDP RX ring is full), one slot is
-popped but cq->pool_ptrs is incremented twice:
+	kfree(qset->sq);
+	qset->sq = NULL;
 
-	case XDP_REDIRECT:
-		cq->pool_ptrs++;
-		if (xsk_buff) {
-			err = xdp_do_redirect(pfvf->netdev, xsk_buff, prog);
-			...
-			return false;
-		}
+When the socket is closed later, the xsk core still calls into the
+driver:
 
-otx2_rcv_pkt_handler() then falls through to the skb path:
+xp_release_deferred()
+  xp_clear_dev()
+    __xp_clear_dev()
+      xp_disable_drv_zc()
+        ndo_bpf(XDP_SETUP_XSK_POOL, pool = NULL)
+          otx2_xsk_pool_setup()
+            otx2_xsk_pool_disable()
 
-			if (otx2_skb_add_frag(pfvf, skb, *seg_addr,
-					      seg_size[seg], parse, cq->cq_idx))
-				cq->pool_ptrs++;
+xp_disable_drv_zc() runs before xsk_clear_pool_at_qid(), so
+xsk_get_pool_from_qid() still returns the pool and the !pool check
+passes. The store then goes through a pointer computed from NULL.
 
-Second, when the RQ has an xsk_pool but pfvf->xdp_prog is NULL (for
-example after the XDP program is detached while the socket stays bound),
-otx2_xdp_rcv_pkt_handler() is skipped entirely. Nothing is popped, but
-every refill still pushes.
+Driver unbind with a bound XSK looks like it takes the same path. The
+xsk_notifier NETDEV_UNREGISTER handler calls xp_clear_dev() after the
+device is closed. Unlike otx2_clean_up_rq() and otx2_xsk_wakeup(), this
+function never checks OTX2_FLAG_INTF_DOWN.
 
-The old loop was bounded by the array size. With the new bound, wouldn't
-this loop read past the end of the devm-allocated pool->xdp[], pass those
-values to xsk_buff_free(), and then write NULL into adjacent heap memory
-through the new assignment below?
+What about xdp_queues == 0? That happens if the XDP program is removed
+before the socket is closed, or if the ZC socket is bound without a
+program. The sq array then has tx_queues + tc_tx_queues entries, and
+tc_tx_queues is capped at OTX2_QOS_MAX_LEAF_NODES (16). Take a system
+with more than 16 CPUs, so tx_queues > 16, and qidx >= 16. Wouldn't
+sq[qidx + tx_queues] be past the end of the kzalloc'd array, making the
+NULL store an out-of-bounds heap write?
 
-Would it make sense to clamp the bound to min(pool->xdp_top,
-pool->xdp_cnt), and also fix the push accounting in the RX path?
+Should otx2_xsk_pool_disable() apply the same XDP SQ range check that
+otx2_sq_init() now uses? Should it also skip the sq access when the
+interface is down?
+
+This code is still unchanged at the end of the series, in "octeontx2-pf:
+unregister the RX queue XDP info only if it is registered".
 
 [Severity: High]
-This is a pre-existing issue, but can pfvf->qset.pool be NULL when this
-loop runs from the otx2_init_hw_resources() error path?
+This is also a pre-existing issue, but now that the attach index matches
+the detach index, this XDP SQ is the one that actually gets the pool. It
+is also the queue exposed to this race.
 
-If otx2_sq_aura_pool_init() fails at its fail label, it calls
-otx2_aura_pool_free():
+While the interface is up, otx2_xsk_pool_disable() clears the pointer
+with a plain store and then releases the pool's DMA mappings:
 
-fail:
-	otx2_mbox_reset(&pfvf->mbox.mbox, 0);
-	otx2_aura_pool_free(pfvf);
-	return err;
+	sq->xsk_pool = NULL;
+	otx2_clean_up_rq(pf, qidx);
+	clear_bit(qidx, pf->af_xdp_zc_qidx);
+	xsk_pool_dma_unmap(pool, DMA_ATTR_SKIP_CPU_SYNC | DMA_ATTR_WEAK_ORDERING);
 
-which ends with:
+There is no napi_disable(), napi_synchronize() or synchronize_net(). The
+SQ is not drained either. Once ndo_bpf returns, xp_release_deferred()
+destroys fq/cq, drops the umem and frees the pool right away.
 
-	devm_kfree(pfvf->dev, pfvf->qset.pool);
-	pfvf->qset.pool = NULL;
+Meanwhile otx2_tx_napi_handler() can run on another CPU. It reads the
+pointer without READ_ONCE:
 
-otx2_init_hw_resources() then jumps to:
+	if (sq->xsk_pool)
+		otx2_zc_submit_pkts(pfvf, sq->xsk_pool, &xsk_frames, qidx, budget);
 
-err_free_rq_ptrs:
-	otx2_free_aura_ptr(pf, AURA_NIX_RQ);
+Suppose a NAPI poll loaded the pointer before the store. Can it still be
+inside otx2_zc_submit_pkts()->otx2_zc_napi_handler() when the pool is
+unmapped and freed? In that window it can touch pool->tx_descs and call
+xsk_tx_peek_release_desc_batch() or xsk_buff_raw_get_dma(). It could
+also push DMA addresses from an unmapped pool to the hardware.
 
-otx2_free_aura_ptr() computes pool = &pfvf->qset.pool[pool_id] from the
-NULL base without a check.
+ZC TX SQEs already queued in the hardware SQ point at UMEM DMA addresses.
+These don't appear to be drained before xsk_pool_dma_unmap() either.
 
-The RQ auras are still filled at that point, so otx2_free_bufs()
-dereferences pool->page_pool. Even with an empty aura, this loop reads
-pool->xdp_top through the NULL pointer.
+Other XSK drivers, such as ice and i40e, quiesce NAPI and the rings in
+their queue-pair disable path before the pool goes away. Would a similar
+quiesce step be needed here?
 
-The fail label is reached during otx2_open() when otx2_aura_init(),
-otx2_pool_init() or otx2_sync_mbox_msg() fails.
+This code is still unchanged at the end of the series.
 
->  			if (!pool->xdp[idx])
->  				continue;
 >  
->  			xsk_buff_free(pool->xdp[idx]);
-
-[Severity: Critical]
-This is a pre-existing issue, but can pool->xdp[] still point into a freed
-xsk_buff_pool here if the socket was closed while the interface was up?
-
-On socket release the XSK core runs
-xp_release_deferred()->xp_clear_dev()->ndo_bpf(XDP_SETUP_XSK_POOL, NULL).
-That reaches otx2_xsk_pool_disable()->otx2_clean_up_rq().
-
-otx2_clean_up_rq() drains the CQEs and the aura through otx2_free_bufs(),
-which does nothing for XSK pools:
-
-	} else if (pool->xsk_pool) {
-		/* Note: No way of identifying xdp_buff */
-
-It never calls xsk_buff_free() on pool->xdp[0..xdp_top). It also leaves
-pool->xdp[], pool->xdp_top and pool->xsk_pool unchanged.
-
-The core then calls xp_destroy(), which frees the memory the xdp_buff
-pointers live in:
-
-	kvfree(pool->tx_descs);
-	kvfree(pool->heads);
-	kvfree(pool);
-
-The next otx2_stop() (an ifdown, or an XDP attach or detach through
-otx2_xdp_setup()) goes through
-otx2_free_hw_resources()->otx2_free_aura_ptr() and reaches this loop.
-Wouldn't xsk_buff_free() then do list_add() and free_list_cnt++ on the
-freed heads array and pool?
-
-NAPI could also use the stale pool->xsk_pool between the disable and the
-stop, through xsk_buff_alloc() in refill or through
-xsk_set_rx_need_wakeup().
-
-The later patches in this series (RQ buffer sizing, xdp_rxq_info
-unregister) don't appear to change this path.
-
-> +			pool->xdp[idx] = NULL;
->  		}
-> +		pool->xdp_top = 0;
-
-[Severity: High]
-This is a pre-existing issue, but what keeps NAPI from touching xdp[] and
-xdp_top while this loop and this reset run?
-
-otx2_stop() only synchronizes NAPI before it cancels the refill work.
-napi_disable() comes after the resources are freed:
-
-		napi_synchronize(&cq_poll->napi);
-	...
-	for (wrk = 0; wrk < pf->qset.cq_cnt; wrk++)
-		cancel_delayed_work_sync(&pf->refill_wrk[wrk].pool_refill_work);
-	...
-	otx2_free_hw_resources(pf);
-	otx2_free_cints(pf, pf->hw.cint_cnt);
-	otx2_disable_napi(pf);
-
-otx2_napi_handler() arms the refill work when a refill fails, which is
-common in zero-copy mode when the fill ring is empty. If it was armed
-before OTX2_FLAG_INTF_DOWN was set, it can fire between napi_synchronize()
-and the cancel. otx2_pool_refill_task() then schedules NAPI
-unconditionally:
-
-	local_bh_disable();
-	napi_schedule(wrk->napi);
-	local_bh_enable();
-
-cancel_delayed_work_sync() waits only for the work function, not for the
-poll it scheduled.
-
-With threaded NAPI, couldn't that poll pop pool->xdp[--xdp_top] or push
-pool->xdp[xdp_top++] while this loop and the plain pool->xdp_top = 0 store
-run? A buffer could then be handed to the socket and also freed here.
-
->  	}
->  }
->
+>  	chan_offset = qidx % pfvf->hw.tx_chan_cnt;
+>  	err = pfvf->hw_ops->sq_aq_init(pfvf, qidx, chan_offset, sqb_aura);
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214233809.55946-1-nshettyj%40marvell.com
