@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797604345;
-	b=K/79jQJXCGD9jcimr2awUPo1XyWF+/QzLPqSv5tL+MvWfNlzb07PmOl4lPgr3w/+DNri
-	 Eq8ujKOIB+Q1Ptitx003XMs+IN9Hegpnq7JAGASwY/IAHbZgotZEycx1DECAwGtS9MwRs
-	 E7W3Ir/9IxIY7xcbHxIkL2Q5qo4msXnDYTmtCxkDxxFnQH74daag+UPOmOaUmvRQdRUdr
-	 lz3TbSNlaIIcQYuOQp+d+n16rHCJZhslTFSNC2IoRGaLJyypB+df8MxfPKIe7clAcziO6
-	 YkshROIkd41/L9Cp4NvQrN//qfchOeDVfw705yU8azWnEeMOkjiatPICQjwzuVlEdZQ==
+	t=1797604340;
+	b=Go1pF8SbB2+6CgjMIV2a1pffqLaaIesF3kPuB3437yXV2U8VzqBJVntTyB+lkO24/6wL
+	 EKwVJS3KX/iccY54hD0aWh0vtG8ESm+SQ+M+Qq/1Ty59gAK4t9kWQcYirXMs3TXuTJz+P
+	 V2YPNMBngbMxmwKTklLwChBIfC+Pvq24motTr6hp9M4boT9K+uq+3KF+BfP8cLgbX+ERl
+	 aTDMTdDSWCptOVnaYmrt+mRtcSoxZhPeCAdwyeB6wztY0IFYPi1IhuYORRDcsvxgd73Ub
+	 tGZJRHt2REEWcdaRceqWG+02HSNqjeSaiu8Meh9+5jNRQXOlDHJ6nXd6G7hNpGlEy/g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797604345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797604340;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=EG/5CbAkbO7PkB+46rjcZJX3+ottrFw4plJMKws+W7s=;
-	b=Ir9Geyf2JAcvSPWaRQ8z3nX5z3yviiat+hJCDKjQFmfpol9OSodhniuGM5BTYwvUof46
-	 zLuud/a/DAFBAhwYsGZHQGLq8kvLhxVNdadlXnqW8JFnh44N+1vPx7L++maj7MMnskNcd
-	 oLcUQbmLJMBLCueQZpW1CUnHrTqrJVk1rYQRpM2e9bR+HSHOQuhjXjlUJYg4wqK3HRiJj
-	 JUQ2StUU08Ln4FgdumZ7HmpJXfyeqS66O3BC7y3HMflQJbs2QjrbJ4a4FdeTaupKg/+fn
-	 6fMm2pflmr+EBd89TzI6w5ewHkGTgUkiHf88LNTGe/VSB9T1DhQISKKboaXA6ynsTaA==
+	bh=N9wkUkMYkf+WCYbXr/czpBGOmGk/dCLA1el724Qc5LY=;
+	b=R/E+sVG/vJv99yeG7W1xJsSJ9hXd4rxPrhOax+e2+NtPeI31LakFz/fC4GC+eA9phBYv
+	 PW+KVWpxC4iJSvDZGLIsK7cObzmhSBGU6oGf9JRSI4yXLgtXrfwr+iyYtbIfOAOcqChDd
+	 a3vIBx6k6YVVv2pqCGzgpVxeBaW0LBZ8jCnOrWt7aLlB4/5RXpDNY0/ku8uZH+VI3F+R0
+	 U+/ZD7UCyKZSeW1AUu21nY0wBtMSBZrYxR6ZY6t8wRz5CjjfY+u1DPl7F0QrrzopnTCtq
+	 OlkX9JUr8ZuARQSv3jMWrXwjloewuw/peb5PUTMD7HR8eWg0Bbu9PMq3K+FKmmy9Abg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=aqHRRsiY;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="dc/b70vJ";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5CA4606A689;
-	Fri, 18 Dec 2026 14:32:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5CA4606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E74F606A32F;
+	Fri, 18 Dec 2026 14:32:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E74F606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=aqHRRsiY
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dc/b70vJ
 Received: from pengutronix.de (p20030102af17cb00ce3a85e7338f6e9b.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:ce3a:85e7:338f:6e9b])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id CC557201223;
-	Fri, 18 Dec 2026 15:32:18 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 718E3205C85;
+	Fri, 18 Dec 2026 15:32:14 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797604338;
+	s=20260414; t=1797604334;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=EG/5CbAkbO7PkB+46rjcZJX3+ottrFw4plJMKws+W7s=;
-	b=aqHRRsiYCfpO9Yo6v0AydpGqV/enc8wrmlp7V4xIOX51AoJYsk4SDgwWKjzjjbS3IAsXdL
-	yzOry6CsddnbRFTeknUXTmL3MUBrR0qNqGSpCn5Ry0oobyjkq9sV+D+Vt231zvWjWkM0Fn
-	MMbR9eL5uU3Az+9SuiD7h8EzootDDfbgiGh7tLBkqxNgJUqU2yqqcLAThVW5MtOtonUmsp
-	rD4CMahYZicTPoKTuvNQl1ldNhnHd3cpAX2f1U2zQcSCGcRZd53BmTb9JHaJVZKOsJYQHY
-	99yUoCZtzLMXPekvc/4dG1Y1CYtdprZs6wsswHyJhYRIsGpDceGiuvdNrJZ/vA==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797604338; a=rsa-sha256;
+	bh=N9wkUkMYkf+WCYbXr/czpBGOmGk/dCLA1el724Qc5LY=;
+	b=dc/b70vJkAk9gMtQ4M1NwcmSakpbt53ou8LeCVSXOKfXhfpjlkoJQvnBkjyGSHmXIgoin2
+	Mjn7sKkdvq2ucrCNBQ8zPiSl6yRJ7P76jbQmRrtbP6ZYR38oPbCnJzzjzDiD/u/Tq8dA8O
+	RlHfJpMIsubTPMKRkqySiLJ9f6g09Wv5w9K05ih2XocZ6uUwMsA454GHS2o3UqEPMhggz6
+	5AwmlgDbO9BvaHQuoG5JcnGwsJl9WBSGboS5gfbTRTYNkYwlAjmjhtUiVeK9iSHj/829rC
+	hFVl1llG5QqyxrTaPUMjlBTMvRnuEJv1jY8pChgKcyHbrDl1cpUb3lGlk87qJg==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797604334; a=rsa-sha256;
 	cv=none;
-	b=Qr/qBpk0T3XcXZJ1ci0/pR4a+I9oXTdTtUcmzfHBCfptF7yyxML8bgOJFAB9nPTHW3aPLl
-	uRXf2GanIDG8IfO8erVERtXIfei1skex0lhQ1x8zZBTVdNoblrgYtMTaliZSW2d9ZkwUMk
-	yw9/TiJVcZ/ORh60qc6NrdMschSPD1kzSoI0jhkR2ac9eQrykFERAaOfaXhbU7GwPpdyuA
-	hgdf4Pb5i4bTjWIvgw/U88h3HmURY+stJyJnpHH22hipzai9fhNps8dWfLyTUlypkEIdHQ
-	TmEMgl3YWj1SoY7dDbki/wAzYHTG8VLIxSq9f8wA3jvJyxy6/+75DRHwqsNoeA==
+	b=SvqMjzExjO5YIiHA8SbYCNwCvSuLQ6BQWRNIF7kh6K371inn9hC/zoZul3mQr8hdf+FFSr
+	N4dyZUIng3UzkqDHRCt/mKkWa3G//1xp+smBXYRnQS4rP8jR8n/fEs8ya0IevQhXCIfcyl
+	SiGbI3WBXHKzW7ONki4Ri43bKRrA8T3C/QHl1vDydOKxe6oAEPIrUK6Pi48y7pB+6uFs2t
+	p883agBbDqhz/2APSQ1xhoPaQxAsyTOT7bnMOGLNrw/sDfxzeoQNLj6R12Eg+Ud43AVn0P
+	uFkkkkLDBrKT6oaI9S2PR9uFDfPdEOoRivvh3iWV4YL2TrjsQ3ZL3vIu24lC8A==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797604338;
+	s=20260414; t=1797604334;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=EG/5CbAkbO7PkB+46rjcZJX3+ottrFw4plJMKws+W7s=;
-	b=FAz8wgTzqKwfKpRUaxZCFpcYEilGKfxARYbamA64e0qVyIp+mOKBcGBM1iG7BcY5+DDe0O
-	CCCWQ1M4qkGnkQaQur5/UHFUzvdcWQ6WyN14RN6C2w7wZ4URXfdpsoDBzuM0I2niowECBr
-	T69P1oU9tHj9Mi9vEWIsejiB300yWlovEUVKmqwHcGLXdN2An/7B0m/abEESH1cDSAsvHQ
-	snuHIOIy8HzBdFNEn5pINMyCIYh8xBoGs3k9MRp8P1e60T0ScEGoMrE45uTirsXTB5Ee8v
-	SJV/h5Gkr+vIWUTLN3gB/6LOnT3AQhbV4HdyGbnR0/pw7sZed5CJfh6+wfHYMg==
+	bh=N9wkUkMYkf+WCYbXr/czpBGOmGk/dCLA1el724Qc5LY=;
+	b=TBBKRJP3KFHi75ZNPIDMVr5iMTE/gs7yNmuitHsmSTrE+oC5tap7P+mOF9zlI/fjGPDi86
+	FViJQ9XG63RyL1rauMQuxmdG83HoQQMIi6YCHgT2J0CgF7Cpa3qfbktZ55VjgNbftKO233
+	+yZzHxF3snbwF10uJYcu8JmASbbcazuAGw+UiSZTNhuzhsCa8D9COeAKIhvFEo1LOJFBjb
+	WfPbWzhHFweYOIQGWgeyDtegZYb0V8HB8dEwSAzN0bmWNGjvxfziFWCpmLcEE01RFlx7zz
+	CbwmSfdd8jtTSxqSYXaGr9AIw9WN4OTbuRn/w7vHQZkgOJeGLBBluFxietfb/Q==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -79,11 +79,11 @@ Cc: davem@davemloft.net,
 	mailhol@kernel.org,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
-	Xu Rao <raoxu@uniontech.com>,
+	Breno Leitao <leitao@debian.org>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 6/8] can: bcm: Document cyclic transmission failures
-Date: Fri, 18 Dec 2026 15:19:11 +0100
-Message-ID: <20261218143146.824403-7-mkl@pengutronix.de>
+Subject: [PATCH net-next 5/8] can: isotp: convert to getsockopt_iter
+Date: Fri, 18 Dec 2026 15:19:10 +0100
+Message-ID: <20261218143146.824403-6-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218143146.824403-1-mkl@pengutronix.de>
 References: <20261218143146.824403-1-mkl@pengutronix.de>
@@ -98,52 +98,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Xu Rao <raoxu@uniontech.com>
+From: Breno Leitao <leitao@debian.org>
 
-The CAN broadcast manager continues its configured cyclic transmission
-schedule even when a CAN frame cannot be passed to the configured
-network interface.
+Convert CAN ISO-TP socket's getsockopt implementation to use the new
+getsockopt_iter callback with sockopt_t.
 
-Such failures are not reported to user space. The failed transmission
-is not retried by the broadcast manager, the timing remains unchanged,
-and a non-zero count is decremented.
+Key changes:
+- Replace (char __user *optval, int __user *optlen) with sockopt_t *opt
+- Use opt->optlen for buffer length (input) and returned size (output)
+- Use copy_to_iter() instead of put_user()/copy_to_user()
 
-As a result, a TX_EXPIRED notification requested with TX_COUNTEVT
-indicates that the configured transmissions at ival1 have been
-processed, not that they were successfully sent.
-
-Document this behavior to prevent applications from treating TX_EXPIRED
-as confirmation of successful transmission.
-
-Suggested-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Signed-off-by: Xu Rao <raoxu@uniontech.com>
 Acked-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Link: https://patch.msgid.link/75785AF83A9D9B09+20261118091938.3365557-1-raoxu@uniontech.com
+Signed-off-by: Breno Leitao <leitao@debian.org>
+Link: https://patch.msgid.link/20261109-getsock_two_can-v2-2-763f87fb49b2@debian.org
+[mkl: forward port]
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- Documentation/networking/can.rst | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ net/can/isotp.c | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/Documentation/networking/can.rst b/Documentation/networking/can.rst
-index 51bc70748f75..d6289851fc4a 100644
---- a/Documentation/networking/can.rst
-+++ b/Documentation/networking/can.rst
-@@ -892,6 +892,15 @@ only one timer is needed 'count' is set to zero and only 'ival2' is used.
- When SET_TIMER and START_TIMER flag were set the timers are activated.
- The timer values can be altered at runtime when only SET_TIMER is set.
+diff --git a/net/can/isotp.c b/net/can/isotp.c
+index 4032f83bf36a..182e5dd8b558 100644
+--- a/net/can/isotp.c
++++ b/net/can/isotp.c
+@@ -1925,7 +1925,7 @@ static int isotp_setsockopt(struct socket *sock, int level, int optname,
+ }
  
-+If a CAN frame cannot be passed to the configured CAN network interface
-+(e.g. due to a full transmit queue or the interface being down), this
-+failure is not reported to user space. The transmission sequence
-+continues as configured: the frame is not retried by the broadcast
-+manager, the timing remains unchanged, and a non-zero ``count`` is
-+decremented anyway. Therefore, a ``TX_EXPIRED`` notification (requested
-+with ``TX_COUNTEVT``) only indicates that the ``count`` transmissions
-+at ``ival1`` have been processed, not that they were successfully sent.
-+
+ static int isotp_getsockopt(struct socket *sock, int level, int optname,
+-			    char __user *optval, int __user *optlen)
++			    sockopt_t *opt)
+ {
+ 	struct sock *sk = sock->sk;
+ 	struct isotp_sock *so = isotp_sk(sk);
+@@ -1940,8 +1940,7 @@ static int isotp_getsockopt(struct socket *sock, int level, int optname,
  
- Broadcast Manager message sequence transmission
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 	if (level != SOL_CAN_ISOTP)
+ 		return -EINVAL;
+-	if (get_user(len, optlen))
+-		return -EFAULT;
++	len = opt->optlen;
+ 	if (len < 0)
+ 		return -EINVAL;
+ 
+@@ -1988,9 +1987,8 @@ static int isotp_getsockopt(struct socket *sock, int level, int optname,
+ 	if (err)
+ 		return err;
+ 
+-	if (put_user(len, optlen))
+-		return -EFAULT;
+-	if (copy_to_user(optval, &val, len))
++	opt->optlen = len;
++	if (copy_to_iter(&val, len, &opt->iter_out) != len)
+ 		return -EFAULT;
+ 	return 0;
+ }
+@@ -2182,7 +2180,7 @@ static const struct proto_ops isotp_ops = {
+ 	.listen = sock_no_listen,
+ 	.shutdown = sock_no_shutdown,
+ 	.setsockopt = isotp_setsockopt,
+-	.getsockopt = isotp_getsockopt,
++	.getsockopt_iter = isotp_getsockopt,
+ 	.sendmsg = isotp_sendmsg,
+ 	.recvmsg = isotp_recvmsg,
+ 	.mmap = sock_no_mmap,
 -- 
 2.53.0
 
