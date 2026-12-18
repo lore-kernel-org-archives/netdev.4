@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576082;
-	b=VaObn5Ny349aTUiKAW/K2DRJcQvHVh4WRkVXT1NBEZyDw9FBKXaX5i9PUrqEA6Brzjs3
-	 7TtBVoak7JJFIOC0Goldvh0RuUzFllWNc2T/8/OHFpLG/B2XOA9RW4TfJDntFiVf3L5wI
-	 9VpdpwEzjkAtWdktPyayjgXs/mje04A4BKNCiOdgHsEKNa4HaLSBuGGxjLicIgJ+YPyy8
-	 3n8HN9j3z2hhX7mZBB4lTIPjxXVmFPqS235Zc0XBtLwuyqm1idjl9p8fUg2MopRRMv2F0
-	 2UC3Qb+H+kb7mbjtjjLnE1MGqKaap1wNSax5HlE8OPy7akLFKCzFXaFGdlssUG9hmEw==
+	t=1797576086;
+	b=TIuEHrcJCWMt+ZIuxKea6EahOLH4FpX85NxQwuUhpMt/jvqMAnxeyMRrc5tpBmHckxxX
+	 jNumJOBwyHAbXgqqZnisDuVSMTGfeThmKvRErAp+ttJshxhKh7kd1bKb0zV/FLRYYnLHU
+	 gl8p1C69nBgg5whmaRsfllOQPVU7epn5DKxxw1r/3jnEaq62qQmmXZD3dkrwK39wyTk9l
+	 SPNrwT42ZCC6N/0gEGF4j/XFw9DCxR8HPW+08CKLMBV8Sh/VStC3U7dM3mvxO1rBotApy
+	 Pg9XB3ybAlPKbTOCi8XqAD6/fTQvVwJzd7kz5/RQAwOpdLiTiKkFrqS71cw53bh1UpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576086;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=5hgrjmJ9Ixzg2NMrrPyHwCgfLyMJaV8Mtih/aql14Rw=;
-	b=1/tceUxKCZgq1xCU8uoQ00Zmwb5RRugXLVqQED5CDdchTxddgVrbwSOcaXaCaz0jSLqf
-	 Nh5uz0yc+749U2lMxVA3vW6n4CIwCiplmP+mO2NL4Ma4Bn4/PvL2abBkAP84VaslGj3BM
-	 NDPiy1zvoVk0pEi/w7N+yz+xEkgahpYVqzmeUfR1YWFGJmA2JIkp/TyuSilMz/nNH8CyL
-	 vkmr66C6NR0BMWS343d4KZtVek4W1JWq7WJbtctJnNNeRcucK678K+XFzUlNogudX01/v
-	 sAogrLnX0EdeTEkFNQAW1VmP4PsyaEzAkJi/Y8/96PhcSbjLiuwau3U/2oEJoBuUlUw==
+	bh=lcpoxSDXm/5jVlyOVqX852EnyC4JdJySiz5m86OvdcA=;
+	b=fc60+J3ueIrWJ/nXqWDATF7qNS711QfjMDKAFeR8Xl9d8ATYNc+Bwo3i3Z/RJLiAn//f
+	 k2IcTATMbmweF6vf/glLoFOYbTjsgIMN7dou1FqYjhyDJvGQ3fpJV3S7NTj984jmvhLVB
+	 7pQJ4pS7mLDlPQiBmcuUXgo4Fee/4x5gAhqwS8Gk/KlIFiU5/Bqqz4iM25W/XFtHeHyuS
+	 WS4vv0ZjgTUmjQOA847d81xYoWyUTvb9MNefQ13ubgk1vQsfLMZQvm+hgUNuLL3SPU+sh
+	 WuJUQJW3kEkPio7XvOexDmVoANHCdT5aUUiRWvXJ5/XSgHpBB+ZCjyy8/f+DTkry1Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayoqSGnw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHxRqZP2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14BDB606A33F;
-	Fri, 18 Dec 2026 06:41:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3056606A33A;
+	Fri, 18 Dec 2026 06:41:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayoqSGnw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C8DD1F000D9;
-	Fri, 18 Dec 2026 06:41:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHxRqZP2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43DA31F000D9;
+	Fri, 18 Dec 2026 06:41:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797576081;
-	bh=5hgrjmJ9Ixzg2NMrrPyHwCgfLyMJaV8Mtih/aql14Rw=;
+	s=k20260515; t=1797576085;
+	bh=lcpoxSDXm/5jVlyOVqX852EnyC4JdJySiz5m86OvdcA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ayoqSGnw3F+n6e/dc3/4QIlN4mt1g0SRUh3DYTxg6PWI/sv5pIORghOc1khC3Hs2u
-	 dUD3BrUqwj23l/1iUjCyoBwniXXmDQIVoABVjHzVfDwfRCZV27AdS68Rw3zY8q+gTf
-	 iyyaGFKSjwPhnXA+NVBfY2uLz0Dnr30OBs1K/yt2qyOGMSNaoKrtEoFFGuHvCiwRUO
-	 VCZeD3mofSq7f6yy1if/kOg+IzqSLC47MgU3X3e4yTbhrdUm2VbQAu/a8oFf0QCy5C
-	 O/NM2F+nx1bOyjsBgrFFbXT81dAZLWt3wzeiRJw+wBq1i5xJzS1r7p+akWb3WhGk4z
-	 LgjxOq5Pb7xng==
-Subject: Re: [PATCH net-next v19 2/6] net: dsa: motorcomm: use max_ports in
- series for port bounds checking
+	b=gHxRqZP2UUU/5FfTP2p4ud9AwgNXSqFpG++BUn3fZFaHAi0+4Eai4lpAIVqbz7Ut5
+	 /nuLUA92nR4Ol9o5rShilO91Kdr7o8NJ9L5+nvjfyWasXetUQNOzMfDfFuhxehfN2B
+	 v+XfY4SrAyXAFToGZl8/ZDfkJWjKDIXK9QuPOMKYY47hbt2PvMCwmP6ZcfhIMKCXW8
+	 7BUjJRjPIDebdDdHwzhGjYNOrQuahh5ho+EZGA113dfR4RH0dLvqC/cnAfFC4WiwKe
+	 dqvwuGx+ZVMqpxmWpgerqq/8L6ZXhQQ78EacGaWauzBlsPMGm+kuCdA6XwUUKnwOXb
+	 Ie+4p0hDpLN/Q==
+Subject:
+ Re: [PATCH net-next v19 4/6] dt-bindings: net: dsa: add Motorcomm YT9224
 From: netdev-bot+sashiko@kernel.org
 To: kyle.switch@motor-comm.com
 Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
@@ -51,11 +51,11 @@ Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
  conor+dt@kernel.org, david.laight.linux@gmail.com, ming.xu@motor-comm.com,
  xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com,
  sijia.huang@gl-inet.com, robh@kernel.org, willemb@google.com, mail@tioan.org
-Date: Fri, 18 Dec 2026 06:41:20 +0000
-Message-ID: <179757608014.3147.15601420810228314685@kernel.org>
-In-Reply-To: <20261215064004.2133749-3-kyle.switch@motor-comm.com>
-References: <20261215064004.2133749-3-kyle.switch@motor-comm.com>
-X-sashiko-severity: Medium
+Date: Fri, 18 Dec 2026 06:41:23 +0000
+Message-ID: <179757608379.3147.16722402046033837997@kernel.org>
+In-Reply-To: <20261215064004.2133749-5-kyle.switch@motor-comm.com>
+References: <20261215064004.2133749-5-kyle.switch@motor-comm.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -68,103 +68,110 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The commit message says "Validate max_ports against the size
-  of priv->ports (and the u32 width of phy_mask) before using it in…
+- [Low] The commit message for "dt-bindings: net: dsa: add Motorcomm
+  YT9224" gives two reasons for a separate binding file, and neither…
+- [Low] The new binding motorcomm,yt9224.yaml has no `reset-gpios`
+  property and sets `unevaluatedProperties: false` at the top level.
 
 --
 
-net: dsa: motorcomm: use max_ports in series for port bounds checking
+dt-bindings: net: dsa: add Motorcomm YT9224
 
-This commit replaces the hardcoded YT921X_PORT_NUM with the per-series
-max_ports field in the internal MDIO bus read/write port checks and in
-the phy_mask setup. It also adds a validation of max_ports in
-yt921x_mbus_int_init() before max_ports is used in GENMASK().
+This adds a new DT binding, motorcomm,yt9224.yaml, for the Motorcomm
+YT9224 switch, which has 4 internal 2.5GbE PHYs on ports 4-7 and SerDes on
+ports 0 and 8. The commit adds a separate file rather than extending
+motorcomm,yt921x.yaml, and lists it in the existing YT921x MAINTAINERS
+entry.
 
-> diff --git a/drivers/net/dsa/motorcomm/mdio_bus.c b/drivers/net/dsa/motorcomm/mdio_bus.c
-> index a4062e6b0f000..e4f1f0cb3853a 100644
-> --- a/drivers/net/dsa/motorcomm/mdio_bus.c
-> +++ b/drivers/net/dsa/motorcomm/mdio_bus.c
+> The YT9224 port layout differs from the YT921x family described by
+> motorcomm,yt921x.yaml (internal PHYs on ports 0-7, SerDes on 8-9), so
+> give it its own binding instead of extending the existing one. This
+> also avoids the dt_binding_check failure caused by yt921x.yaml
+> declaring compatible as a const for motorcomm,yt9215.
+
+[Severity: Low]
+Is this rationale accurate?
+
+motorcomm,yt921x.yaml doesn't seem to encode a port layout. Its only
+port-related constraint is:
+
+allOf:
+  - $ref: dsa.yaml#/$defs/ethernet-ports
+
+It already covers parts with different layouts under the single
+motorcomm,yt9215 compatible:
+
+    - YT9213NB: 2 GbE PHYs (Port 1/3) + 1 GMAC (Port 9)
+    - YT9218N: 8 GbE PHYs (Port 0-7)
+
+The tree also doesn't seem to have a dt_binding_check failure today. One
+would only appear if motorcomm,yt9224 were added to yt921x.yaml without
+changing the compatible const to an enum. That is a one-line change.
+
+The new file is nearly a copy of yt921x.yaml. It has the same reg enum,
+the same mdio and mdio-external definitions, and the same allOf and
+unevaluatedProperties. It also repeats the single const compatible
+pattern, even though it describes a "YT922x family" that the later driver
+patch says also includes YT9228.
+
+At the end of the series, the same yt921x_of_match[] in
+drivers/net/dsa/motorcomm/chip.c matches both compatibles:
+
+	{ .compatible = "motorcomm,yt9215" },
+	{ .compatible = "motorcomm,yt9224" },
+
+Could the commit message be corrected? Alternatively, could
+motorcomm,yt921x.yaml be extended with a compatible enum? With two files,
+any later fix to the shared mdio and mdio-external definitions has to be
+made twice.
+
+> diff --git a/Documentation/devicetree/bindings/net/dsa/motorcomm,yt9224.yaml b/Documentation/devicetree/bindings/net/dsa/motorcomm,yt9224.yaml
+> new file mode 100644
+> index 0000000000000..3438627aa9f25
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/dsa/motorcomm,yt9224.yaml
+> @@ -0,0 +1,140 @@
 
 [ ... ]
 
-> @@ -167,7 +168,13 @@ int yt921x_mbus_int_init(struct yt921x_priv *priv, struct device_node *mnp)
->  	mbus->read = yt921x_mbus_int_read;
->  	mbus->write = yt921x_mbus_int_write;
->  	mbus->parent = dev;
-> -	mbus->phy_mask = (u32)~GENMASK(YT921X_PORT_NUM - 1, 0);
-> +	max_ports = priv->series->max_ports;
-> +	if (max_ports == 0 || max_ports > BITS_PER_TYPE(mbus->phy_mask)) {
+> +properties:
+> +  compatible:
+> +    const: motorcomm,yt9224
+> +
+> +  reg:
+> +    enum: [0x0, 0x1d]
+> +
+> +  mdio:
 
-[Severity: Medium]
-The commit message says:
+[Severity: Low]
+Should reset-gpios be listed here too?
 
-  Validate max_ports against the size of priv->ports (and the u32
-  width of phy_mask) before using it in GENMASK().
+The sibling motorcomm,yt921x.yaml documents:
 
-Is the priv->ports part of this check missing? This condition only
-limits max_ports to BITS_PER_TYPE(mbus->phy_mask), so it accepts any
-value up to 32. priv->ports has YT921X_PORT_NUM (11) entries:
+  reset-gpios:
+    maxItems: 1
 
-drivers/net/dsa/motorcomm/chip.h:
-struct yt921x_priv {
-    ...
-	struct yt921x_port ports[YT921X_PORT_NUM];
-    ...
-};
+Its example connects the switch reset to a SoC GPIO:
 
-This check also runs only from yt921x_dsa_setup(), and only when the
-DT has an "mdio" child node:
+            reset-gpios = <&tlmm 39 GPIO_ACTIVE_LOW>;
 
-yt921x_dsa_setup() {
-    ...
-	child = of_get_child_by_name(np, "mdio");
-	if (child) {
-		res = yt921x_mbus_int_init(priv, child);
-    ...
-}
+dsa.yaml#/$defs/ethernet-ports doesn't provide reset-gpios. This binding
+also sets unevaluatedProperties: false at the top level. A board that
+wires the YT9224 reset pin to a GPIO and describes it with reset-gpios
+would therefore fail dt_binding_check.
 
-Before that, yt92xx_register_switch() has already used the value
-without a check:
+There's no YT9224 datasheet in the tree, so this assumes the chip has a
+GPIO-controllable reset pin like the rest of the family. The driver
+currently resets the chip in software over SMI, so there is no runtime
+effect.
 
-	ds->num_ports = priv->series->max_ports;
-
-At the end of the series the YT922x setup path also calls this only
-when the node exists, and yt92xx_register_switch() still has no bound.
-
-Suppose a future series entry sets max_ports between 12 and 32. Would
-the DSA per-port callbacks then index &priv->ports[port] past the end
-of the array, into eee_ports_mask, meters_map, acl_masks and acl_blks?
-
-The u16 cpu_ports_mask and eee_ports_mask also can't hold more than 16
-ports.
-
-The in-tree values, YT921X_PORT_NUM and later in the series
-YT922X_PORT_NUM, both fit, so nothing can trigger this today.
-
-Would a static_assert or a runtime check that max_ports is no larger
-than ARRAY_SIZE(priv->ports) in yt92xx_register_switch(), before
-ds->num_ports is set, match what the commit message describes? If not,
-could the commit message be corrected?
-
-> +		dev_err(dev, "Invalid max_ports: %u\n", max_ports);
-> +		mdiobus_free(mbus);
-> +		return -EINVAL;
-> +	}
-> +	mbus->phy_mask = (u32)~GENMASK(max_ports - 1, 0);
->  
->  	res = of_mdiobus_register(mbus, mnp);
->  	if (res) {
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215064004.2133749-1-kyle.switch%40motor-comm.com
