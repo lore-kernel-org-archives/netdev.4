@@ -1,75 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618472;
-	b=xPIh0DIZf/XC7f6hXFJLRiJ19GMYwMSADNHZ8kg3Q2UpTR5UmGR9KqeLMJDg+vxxvHn2
-	 3XGr1bTaIfJzARg11JRIXQfvqUiSkLVnZX71tgh6S17PSPgwmJc+PGK2hccVONd0sHsXR
-	 zBGQGBL7Kh/XzLn8V5UJ5cwHmIMC13Dzmpf1XxLXCn0EESSbkLqNvbabwFcOsXwyKr/P+
-	 kexZ2mvr70NdvsPp6gg9leqzXj9sz0EjI+Elec1eUeAZ4k0AoGQ65hOapionk/6ELTlDi
-	 x3aHH1a6zlCnGIR1UgnlvOqPWdbSNYyiOWQwTd8dxApJKZAJx+o9C4/bj2+x5+OxGFQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618472;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797618672;
+	b=Qpaa5Kcl2jSrPKroRtfZKVGSVVKrvuFk/uUnMW4qnpXCbC19JBnfTeK2pBZM+jjz1kNK
+	 g1xBdm7S2ossskkGtwj2/HYhCfzOvoujzlaMOPfU/U/wM95m+K0akrta2zQt4ovWTk+n8
+	 NrmUk603flVhoIGT/veGJ+g7fRSsz9CG+AeDpJtP5DR3LBLyByleczHB6B6gEgdt9MH5+
+	 hKcfZzbxvT8MtO+Cc4nawisoylRwFhdc7jrpcgGeQXiu5PpCGQbsbf5pDnV1tcjHEG6Eq
+	 NCEFcM+v41yv/Ff5EZl9bxwgjDMmw0aGHXHDeMqsSXp4kBKH/35KhXeRuCTX3FfbZZw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618672;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=RgLHmCdRtBmXsow5YznTtUEJrAaRnfHl3s32noJiHug=;
-	b=cGjg8+Cn2h0uikuUG+877Xye8gSm7hdoULTPeQalEJnO7g++A419FlKQf92SAEnvVxKf
-	 LNdXlrxdqeR7+axJeGxdpOROfmx0cLscUtC7DKAXnp60OaPW7n0JSUw4/F+s5xPTkJK/H
-	 l6w2e2teym5QTau5+S6/+Moz8ejKJ53x9tfymMGSwFxQAd8Mz/pmLSMPYfIy8SoQ/R2K3
-	 xv4KB7+jmJeh0eC4yTecHPwXxo7OX+csi5ZjRUh7l2sqM3ZiySMzUwI+DQGGgC1knF9ij
-	 teDAcUPULpcz5GyIAtpPB3g57gBdhc9pp7dAVnAWzeoYBHHtOBVJEsxHVc53TK5TATQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ExImu2OC;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=V/aeNOG74fTayOdLXl+2aMZPFt7n2z4I+adXPmbrytM=;
+	b=Z4ew16w4A19EAzWQZvrkIlVymxocuagmiNC5TC+tboyl6HCrMlA5x1rS/ZqCkvhn2aSk
+	 WIqwl5iPe61jVK/VqwBL0FnSfVfXqErDcyE8ErWS++xPJGPM1czBL4lGdj9Nk2lyzn0Sy
+	 BJsmQVOj3svYxCYgmePSbUuGQDixRlpLinQX2KggYgOSGdkv4YUVX8R0xaSdvAK0yOlcO
+	 l+w8cBtMQxhJ52CxRIisDqVgqwB02UAN9xRlhiRf7PZtaneSW3BXrQC0/DCCydugbZx8X
+	 2sIB+GvANiUdd5lYJq+JVzhIqsQPM8f2ydIHktkQaZeiKR2FoG8jZD9tNrpG7/S+CkA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Agho7Fgm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.48
+Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 060BC606A6A2
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 18:27:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 060BC606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88EDB606A333
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 18:31:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88EDB606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ExImu2OC
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4e778acdbc6so3256164b6e.3
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:27:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Agho7Fgm
+Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-50bbcd8b12fso1405451fac.1
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:31:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797618671; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RiiK1lR+BkBJPu7NqohmxUGll/+i1nMURVJRSbykoU9psmm1DskFEqZ1B+ZFQW6iuK
+         ZWcCXDD8su9L3OnM1gNu2XUhRe/3kGoticunoi5hZXkbCWe7w5+3a53ok5fwsqmMPtKW
+         6f1KrTPp4pLuV7rsWcVJByQj5WRL8eJTXI6yVgXkf/BOJO5LY7pUjVZUVZsYVBgIqwKD
+         ByRNfvAHhuv47Nlr15da4c1W5gANFgI+nAKGg+v0nWRuGrvm3KhM7zuQzhc02WGGdoOu
+         XoBXEMtSThfn3mZsVMs01NNWAFhSD+EpNVkjWaxBfAhcwKO9urDVNXy89PnTM6ENbhgc
+         dWFQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=V/aeNOG74fTayOdLXl+2aMZPFt7n2z4I+adXPmbrytM=;
+        fh=QGEMDBCbhWaixZAeuS6+/mKnHthtyDaPY/IY6DWQ/UY=;
+        b=Z7qNDGcI7U4sNabn9yqNJsnxIERVcjjRyDwKokKw5gyj75+8mY3pn4LwWJpmAvSSRQ
+         1nAiavl9CPSiBU8VO4JGzyLGZqHauqhqWYFkEkpFRHrQkBcnmce3MuDvtlOS/s9ar2yS
+         39FspvwVsssaMLKvDCZNA6KAQEmvgzoemawLh08MtnIZx3Cz6YL55/Ns8+rn6T9ppdHn
+         tcIOpj1bIsMOhYfTEzDTKmilXwgRy38+nhAjwZwTPvaAGDSz8J0qlHH+EKWn5GuNkkoT
+         D3sfziOT6TP3tyEJ+Kh/81ww/eHDrebd2d1MOa2icZQFNQvoZczpgANt6ttXuraV1MgH
+         /vew==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797618471; x=1798223271; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RgLHmCdRtBmXsow5YznTtUEJrAaRnfHl3s32noJiHug=;
-        b=ExImu2OC1FPZZ2qOqMh+YRFQVENzwysvjj2oW7S9hE/qSK8QDBlskf0CO7BKG5vzlJ
-         M/314hYA8dHKzbzg3ikauMCitrwuWgCDHvPjknjEpxyKLuBNaThCnignZ79q05giUBaK
-         39YWeciVHjQQ4Z05LNkru1bkpmwOgDHooP64DchMGhpJWkfLotETqPLzwek1DJsfPaZ3
-         eAXs8ngohVoPG37m05zUc6bPaHnzNXRuLm3mRnPdF8k7NGw5i76kjgZdZhZ2pd1GHNqR
-         IQA6xU7GINVWxwj4xVgkOrZPF0jzvh1YNUZTatE23EPSSFvtAPBxsPqUJgNEnwxLLH0P
-         Om3w==
+        d=gmail.com; s=20260707; t=1797618671; x=1798223471; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=V/aeNOG74fTayOdLXl+2aMZPFt7n2z4I+adXPmbrytM=;
+        b=Agho7FgmvCeWDMBFEJrVYFuRxF6vfnOfki87hRho3j2zOqMU8DarmLHIianrq061Gw
+         FCR8/7KWcSh/0rVa/jxjnpjbwurg+BP5eFpII+k+//9d1C1dO0ETHRezfyX8bKOq2HIN
+         27XK97QsclgH+eea7QCNj66WNu+XGjAv4zFYw/WaacN9+uQZjvKjQmjgkdk8LxLK0nec
+         Zdw275ouJ7DPL/nj/LYs8yWgAsmdPSQ/wm2kG33vTQAW4nA63XvQTu3vcxA6zYR3RFQq
+         nJDVo/Jp33HZKEY2SbUbS8aoxrdj0z49cArKvAfhhDX+l88VyAJ96YrhiY4gF9UuMfkC
+         cJ+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797618471; x=1798223271;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RgLHmCdRtBmXsow5YznTtUEJrAaRnfHl3s32noJiHug=;
-        b=JYwp9yJ20BNsBjuTlS5+fOj5xCRprqwmk2GivmkRmUV3o9AVvI/QGJdWG0Y5y+fgWp
-         yBxISSnMc+okpRZOJsFCyv+X7S5IIog/Ep0Coda/2hNufpdtnJWQACUmqN3WQ4Paufzf
-         WdSTGPbudD8al5nUTQsW6pEYrD9mgCspgZ8RHMz9TB1JTGHHHOVQG6uhq4RuwY1Qpbm8
-         zyxZiDGRWdp2PoQgopOqoNpLX6unGrKSbWK3Iz91JBwE+Of1Jbn7k0XzIQadFDiiTBF9
-         zakh3rIZspjh+Z0SljAL64rfDAwQoGGSjvKhd3BmCZr3Gd9qoURDsAxQEWOEthd+gY+Y
-         rPeQ==
-X-Forwarded-Encrypted: i=1; AL+hErGR/uENQWQUTQzfMNGnTkuIUp/0QdVN4wqUL1AKH8g7Nq5KuAXeF1dGbfdUqDuao+22oSN5ffU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHAUvHWn2vhjQceRPz2x9YtoGku1zKyWcKSgOkvR3DimOISxZ0I
-	xrZGACuETmoiXojlgV+RF94b+g2zRY60+DrsgdGN4KgtJT9PFPzvKrq8zh8GeRNJbxDKMjQvZM/
-	2BXhWumUFFJGh/8rq7p4YOBIwTgWmhihPEA==
-X-Received: from iohp25.prod.google.com ([2002:a05:6602:24b9:b0:9e9:e318:2af9])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:2389:b0:572:75e6:1d0e with SMTP id 5614622812f47-583bcc414b1mr2496502b6e.5.1797618470789;
- Fri, 18 Dec 2026 10:27:50 -0800 (PST)
-Date: Fri, 18 Dec 2026 18:27:49 +0000
-In-Reply-To: <20261217-b4-pci-link-up-timeout-v2-3-4a120cfcc83f@amd.com>
+        d=1e100.net; s=20260707; t=1797618671; x=1798223471;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=V/aeNOG74fTayOdLXl+2aMZPFt7n2z4I+adXPmbrytM=;
+        b=fpBMylnHNUVGgjiLj+gbpidu0pL9xjk62ykXKZR6/jLiWVr2Q6q8hN96nO4O9t47kP
+         MNdR9kkYb+EzdhFfTZy/2b9Iigp0HB/KiipbVkx6d8pRpbGLy8mX/dzRexjeCnkHp/8i
+         4JwWE7StCfgr5qkvXiJtiF8ycL83Dqflo2lQxQg/5ZoqwTswHDTXh7lwsta84E66wELT
+         l7SPSp0fh1eXMAxHisxHapEtnAhisLxerrS10NzY6ByybD1+BhemTBjgHfrellr+mnNA
+         GilxzwUfl6G95xdH8cDyOo/igQFj9nwDeY+zu4gXyD8RKlWyMLCIrDzw8B3QCNlFncc5
+         WqhA==
+X-Forwarded-Encrypted: i=1; AL+hErF7DSd5JC6ysiKy41UGmJJB/cfEBxci8I4gXUY8sOQWGZQezmDbGgSoGBLvCd8BrX2S6DbLsUc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGKxTQ/7GCkgFuEz/b5ilFQ+ZSmfHVp9HEM1/QfZ0dy+UywTLts
+	cLhgp+LaG5ae3O7bKInDbvKsQ8Zjulv4hmALI7SPi+9Yu1EL8W5g6NU88nrlOy02z8zFtzMVcQe
+	YZBFHXqdDhmSsC3gt8JT8DaTcw9EUwUQ=
+X-Gm-Gg: AZFdTZc1F+j5s8tuhNe2vROu9tIZ5LmHCUhBAkH2aR15fjA9lPoabQJT/OslLXLYRRQ
+	75BAxRkR5rvKR2YKRUUqiDTD4Pg5yJy0r8W5jeb+IOtU8CljZh6NgrRMZGe2sMktOmE+DxrnUW3
+	HFu0A0QErLGxSCtPL/Z3SrXE78KbMe3B6938xB4tkTrPe+zR+1lqxW6xlk9U5GQzdRZp3pKe3kI
+	BSKD575ESDexfucVJ5p13Su4K+l9EKFCqDc+Lur4ZPBWtAG63tXSYAJGqd/TY67Er+dnlMyPGmC
+	Fpx65EYeoDHxrvPqxGr4smyYiFLWFmH1pwnlXI/HQ2xCx61bBMkoJEmNktuLcJ+QvE8ROuLcebk
+	pkpE6/fGps7oWPLyr+gyY67iYl/4R6dz9d/N+b8ihPgzkmTM3RSC2Qs2scO/ZUGbJY/1qSe7TGH
+	vzbu/vOrorhkrhPzWnuAqF/y2lNXkhI8E6yuVMjb+3UCEmQ7KJ
+X-Received: by 2002:a05:6808:670c:b0:539:e1c7:c04b with SMTP id
+ 5614622812f47-583c07c055fmr2413087b6e.51.1797618671221; Fri, 18 Dec 2026
+ 10:31:11 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,33 +104,53 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217-b4-pci-link-up-timeout-v2-0-4a120cfcc83f@amd.com> <20261217-b4-pci-link-up-timeout-v2-3-4a120cfcc83f@amd.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218182749.2253560-1-rathodpriyank@google.com>
-Subject: Re: [PATCH v2 3/3] PCI: Extend link-up delay for AMD Pensando Vulcano
- upstream port
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Brett Creeley <brett.creeley@amd.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	Yishai Hadas <yishaih@nvidia.com>, Shameer Kolothum <skolothumtho@nvidia.com>, 
-	Kevin Tian <kevin.tian@intel.com>, Alex Williamson <alex@shazbot.org>, linux-pci@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Lukas Wunner <lukas@wunner.de>, 
-	"=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, Eric Joyner <eric.joyner@amd.com>, 
-	"Nikhil P. Rao" <nikhil.rao@amd.com>, netdev@vger.kernel.org, kvm@vger.kernel.org
+MIME-Version: 1.0
+References: <20261215064004.2133749-1-kyle.switch@motor-comm.com> <20261215064004.2133749-2-kyle.switch@motor-comm.com>
+In-Reply-To: <20261215064004.2133749-2-kyle.switch@motor-comm.com>
+From: David Yang <mmyangfl@gmail.com>
+Date: Sat, 19 Dec 2026 02:30:33 +0800
+X-Gm-Features: Aa3M54pKitRzdJTHmCfEJjFgqDNHcgigWNuvujPDkXNwf78GeF6qlt1GIeKbncI
+Message-ID: <CAAXyoMMfu+z21JwE4UNW4NXfjgerjxfhpnhP5yRa1+cD37q4dQ@mail.gmail.com>
+Subject: Re: [PATCH net-next v19 1/6] net: dsa: motorcomm: initialize
+ dsa_switch based on chipid
+To: Kyle Switch <kyle.switch@motor-comm.com>
+Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net, 
+	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	linux@armlinux.org.uk, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	david.laight.linux@gmail.com, ming.xu@motor-comm.com, 
+	xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com, 
+	sijia.huang@gl-inet.com, robh@kernel.org, willemb@google.com, mail@tioan.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hey Brett,
+On Tue, Dec 15, 2026 at 2:40=E2=80=AFPM Kyle Switch <kyle.switch@motor-comm=
+.com> wrote:
+> +static const struct yt92xx_series *yt92xx_series_lookup(u32 major)
+> +{
+> +       if (major =3D=3D YT9215_MAJOR || major =3D=3D YT9218_MAJOR)
+> +               return &yt92xx_series_table[YT92XX_MODE_YT921X];
+> +       else
+> +               return NULL;
+> +}
 
-One minor note on setting this on the parent bridge in
-DECLARE_PCI_FIXUP_FINAL: on hotplug slots, board_added() runs
-pciehp_check_link_status() before pciehp_configure_device(), so the
-fixup won't have run yet on initial hot-add (only on subsequent
-DPC/SBR). Also, clearing `bridge->link_up_delay` when the child is
-removed would avoid keeping the 20s timeout on the port if another
-card is hot-added into that slot later.
+I'd rather do
 
-Thanks,
-Priyank
+struct yt921x_info {
+...
+    u8 extmode;
+    u8 series;
+...
+};
+
+so you don't need to embed the lookup table in the code and eliminate
+series_lookup().
+
+> @@ -18,6 +18,7 @@
+>  #define  YT921X_SMI_READ                       YT921X_SMI_RW
+>
+>  #define YT921X_SWITCHID_NUM            4
+> +#define YT921X_AGEING_TIME_UNIT        5000U
+
+Is AGEING_TIME_UNIT related to SWITCHID_NUM? Better to group it with
+other constant macros.
