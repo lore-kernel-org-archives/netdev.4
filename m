@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797636009;
-	b=NnaFVhwMPKlENjpMLPLXCn0B+6U8JgXpl6S7KvpKEc/3A4sSjgRG8nnaTpcoUAFvdGJ3
-	 UEmDqe89t8/ksky7xuoPa93oDvz62JUgMFvk1Rl3y3f07UkPDX/qKBYGSHMvVqXQ9KpYZ
-	 sFGF8ipVTJbk43QRoj7OEYO1ys6GeefkOjpk1QelcaYSbYFZOo4uoYv3g6jzv+qqNtrIt
-	 cXEgYDUSk8mPGu7nI4M6fXCIlvvSFZ/bYA2Nl62cprQ3d4CCk9sNm1w8cD6B9aP5qJdu6
-	 7o2+KfyA06HRJYDaZs0Hik/3/ny4mt8ipksmkvTBWHy+A2lCGPjM0JVSVEsm5sTyjxw==
+	t=1797636015;
+	b=Zfu1PMDo9XrEXFcWVxtPagz3Qt7Eafxzr3SEyV81wqRC2YPQAQEdCP1fihZer084LTXj
+	 rdEi6bNWxa3nMIN7lOfLVq/3WuCOxezb6kXffczpdEtt67dp3DkiWhM8xks4pqhKA9Jmw
+	 wJCtjo2OCnt4OYG30AqvHSP3ZnryF164xiz/W/i2lLx4dudLg8vBAxALqq9D7HPRHRa8u
+	 QbCOqAPbvfPO1qVtywnUsw1GohCUc+Ayxj33BBdbg+DjbYG28m9+0MYgkqwlYkKTgHdRi
+	 AxtJ7VjvmbP45/QBoasvsqXatxa27qe3W33txaOWYjKRyUBdbWE0uP3OwTZoOPm0yVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797636009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797636015;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=DiSyzjpkS/W9dgJZIQqlJXVVk27H0dKcONclJRWOY5M=;
-	b=ZqzzRa6+pOVanHuYTlMtWlTHrA0UL7vkGzhMf6hYG8J2UIzlwKpeSlJKL1v9Yb1pZ5x7
-	 l+XKL3WdW4H/yc+KaLOs6Lo7A9mi3c/Ul1IVUZdE5rDV+ykSYWfDf2nuvc4Jjf/lJilEm
-	 qNXBrDUqbkc8tblD4x2dNXR578MKRcRxCqpz3kKDlc86Bsnf8fg11S/mSsXs59or0Cv2d
-	 on3VgxkQkypmhdbJN5QPDegF8O8hzhPffC9wrdrd2/sG6dAXAEYyVhwErSPtM6Yo/6JVP
-	 fTZsqZFftH0a9jUdnB+Jn/zIk4j4ryGi3GRrkDF26t+e1a/Bdll0uvQSdYXKL+3yFHw==
+	bh=BooiSO+L0sG6UzQgL5LK2Ir+B3slv7YZMUNyHYDLCCs=;
+	b=ob69QfTE8Alh5r4p3tXUYR3U9rUVWplEeW0qKf1KM2nrktIZwpkiZsiXNXAah01DbLHl
+	 p69uEGG857vIoh+HQ+NwBJgPAP7RN8m7jUu0JVpDYn/s6jONLi+rE+xZqrCxGvsIxQFoi
+	 Q6oziV8xX80I0h+FuoxE3axOpfUQmyejvlDRsd49a/X3J1HMcyAyyALMjexNzkduxcYOF
+	 R9msU4K6B4M1gdh2QOeDpFjEe906hGF0SGdVTNsDInWh7aB6b99n7BV2OhCUar0g6wNl7
+	 q5CUgE3oNiboa/55MBlWePrFwnd8MewWNqkx8cetMBGKnFw9kK22f+UKyCiUHk2ttsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q1kgUEsu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PEkG8QEA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCC35606A331;
-	Fri, 18 Dec 2026 23:20:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2895606A6B5;
+	Fri, 18 Dec 2026 23:20:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q1kgUEsu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4C281F000D9;
-	Fri, 18 Dec 2026 23:20:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PEkG8QEA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ACEF1F000DA;
+	Fri, 18 Dec 2026 23:20:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797636009;
-	bh=DiSyzjpkS/W9dgJZIQqlJXVVk27H0dKcONclJRWOY5M=;
+	s=k20260515; t=1797636015;
+	bh=BooiSO+L0sG6UzQgL5LK2Ir+B3slv7YZMUNyHYDLCCs=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Q1kgUEsuOF6AtBvcezso9oWhG741EzfuAzc9Uwwccy7NoKf+V2hnYpi0Y45RNZBKp
-	 fHr1hPmHSMIHKGhAeJEqiHCq4BMQsI5Rhnt78G+LSsul9rRKlRFy3jqv2nCHnInQfL
-	 BuTAWBZfbaN6mwpzMOwjXq5nKGPZL7oEey0eXWdEctKKzfzQsrF40Du7ft6Sg4WX8Q
-	 mJaKdy2ZBq2U0M0hsxXqdhngR9oKd78cstvp95V9sDof2QYi4B+QTao4ZuGCIMCd8P
-	 zAwTmtCtE80jSODwHBhco+EtXYQFF4rIkijALPSjEYcCpzGQaXJBLZMmOBkl8ngMQN
-	 4aGiTSZoWZ5yw==
+	b=PEkG8QEAerVU4hQ6wwFSPDs/ymwTxJP9vuqDycFVijQbO0iYU/4LQI2IK5XqkvYWo
+	 DvCowPbVnfgaLEgCAZH9Gmzi2idkDIuiTXDWqXxZuuZwz0vsi+2JSlMg8ug/Zp0wyU
+	 4Ko9Q53pEevoXV0DPlkNdagB+MFSLgKsrjL/tn7tNijtVHFqbv+6YqGLXLzzKUOAZi
+	 YiloujelQ4nQQ2r2u7URQ8gVmWKdfjMj5zW0x/Ll+ujMJjyxO7fF95F7Pqm7c6cVI0
+	 3g51Tg/4Ciwza5ZRZ8b1fehq2V5eHpMGsxh0qBQxVmwH1Rv7+q/N8Zu82SV7RaT2Gr
+	 Ea8aN1QM7Vx3w==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACC77392ED76;
-	Fri, 18 Dec 2026 23:20:09 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB1F392ED76;
+	Fri, 18 Dec 2026 23:20:15 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,41 +54,53 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: dsa: lan9303: do not dump multicast ALR entries
- as
- FDB entries
+Subject: Re: [PATCH net-next v2 0/4] eth: mpnic: default RSS context
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179763600825.2024598.4536775999275272565.git-patchwork-notify@kernel.org>
-Date: Fri, 18 Dec 2026 23:20:08 +0000
-References: <179707918233.2593909.11728866358269906155@gmail.com>
-In-Reply-To: <179707918233.2593909.11728866358269906155@gmail.com>
-To: Alex Guo <alexguo1023@gmail.com>
-Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- privat@egil-hjelmeland.no, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
+ <179763601399.2024598.14453913456382207068.git-patchwork-notify@kernel.org>
+Date: Fri, 18 Dec 2026 23:20:13 +0000
+References: <20261215-mpnic-rss-v2-0-3cf8fa0481f4@gmail.com>
+In-Reply-To: <20261215-mpnic-rss-v2-0-3cf8fa0481f4@gmail.com>
+To: Daniel Zahka <daniel.zahka@gmail.com>
+Cc: alexanderduyck@fb.com, kuba@kernel.org, kernel-team@meta.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, pabeni@redhat.com,
+ ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, dimitri.daskalakis1@gmail.com,
+ mohsin.bashr@gmail.com, edumazet@kernel.org, linux-kernel@vger.kernel.org,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, daskald@meta.com,
+ hmohsin@meta.com
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Sat, 12 Dec 2026 12:39:42 +0000 you wrote:
-> alr_loop_cb_fdb_port_dump() backs lan9303_port_fdb_dump() and reports
-> every ALR entry whose port map contains the port. The ALR table is shared
-> with static multicast entries written by lan9303_port_mdb_add() and with
-> the STP address 01:80:c2:00:00:00 added by lan9303_bridge_ports(), so
-> those are passed to the FDB callback as well.
+On Tue, 15 Dec 2026 03:20:59 -0800 you wrote:
+> This series hashes received frames over the active Rx queues with a
+> default RSS context. Until now the device delivered everything to Rx
+> queue 0.
 > 
-> Users then see multicast group and STP addresses in 'bridge fdb show', and
-> may try to delete them as FDB entries.
+> The RSS parameters for a received frame are computed by the device's Rx
+> action metadata pipeline. A baseline set of actions is applied to all
+> frames, and then select actions can be overwritten as a result of TCAM
+> or table lookups with configurable priority. The device can store 64
+> 426b RSS keys, and a flat 2^14 entry indirection table. The action setup
+> used to implement default RSS is to have key id 0, and indir offset 0
+> and current size be applied to the default action set. Then the mask of
+> hash fields is selected by a higher priority table lookup keyed by the
+> packet type.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: dsa: lan9303: do not dump multicast ALR entries as FDB entries
-    https://git.kernel.org/netdev/net-next/c/154411043877
+  - [net-next,v2,1/4] eth: mpnic: hash received frames over the Rx queues
+    https://git.kernel.org/netdev/net-next/c/7dc53a3b610c
+  - [net-next,v2,2/4] eth: mpnic: report per-skb Rx hashes
+    https://git.kernel.org/netdev/net-next/c/a2cee0c2ff71
+  - [net-next,v2,3/4] eth: mpnic: support configuring the RSS key and indirection table
+    https://git.kernel.org/netdev/net-next/c/70ce12a7edca
+  - [net-next,v2,4/4] eth: mpnic: support configuring the RSS hash fields
+    https://git.kernel.org/netdev/net-next/c/516f93048885
 
 You are awesome, thank you!
 -- 
