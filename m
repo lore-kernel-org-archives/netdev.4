@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612537;
-	b=uWLfbvnRH0O1dL9BFMQcoUDEkfp1ViWdcSM18YLqSqKlUU9YbKA37Zzv7jBKea4adGOs
-	 NFxWOCks6JHwbxvgdOafw/DF89VKKH5lUYmqsxPYkVrD8HjTs5FnWg1yzbFvtAsnH08ir
-	 0LqQKdJZExW7ucKyApNf49WiDAlrrSBzz6L2LktGI9Wq4W+pCSmwxu+yFPh0SqOfpPJCv
-	 N2ZLkqbwLGw06iDil4s1PlrV/4WudFkJHFCiYOulQo832Grmm1aHlrxP9Owy9HFxi2tPT
-	 qCB5r2MCVZZ1FjXfM7q1VI4UN4Q7X77yVMJhmPkr0IDT8ker4lVDbXs2WtZHYs40ePw==
+	t=1797612692;
+	b=bOUp/MrTYjHDV+PuhF/coF8FfWNqBS3f6pO9SWsK/APwNHoPBdXMSCGb+gFImHkFQNrs
+	 gdEWGJtZF+FtDgU9GI5RLYK6pQGe31W8AD5ww3XFEOU5xOCFhzf5B6wFIKtJc/XWXAe9j
+	 1y/wedMrkeHVZMvOzdf6cr+UKBHp3BdPtdR53r3ltCaZb2JRiiE9JycP7cubG9Op08AGo
+	 JYDWehaF2v+QgitH8rcCVpO2RTk69txI4i3TBX/Wn/Bgq2PE0N6NQ9USwo5A5Xd43Xvbj
+	 nbOjlX4dqJlaYGYjM8qeINoUKpPhoNw2exhTgt9sVm0oSIUGWrQIuWcAaiPWa928jKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612692;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7Es0rbY0Gjj59pkeAujvXf4Lp7HoHBSxl2XNU8kYKZI=;
-	b=z2BwSxPv6MdbXuBuzkv88IVg+3NSwiIM/Kdeh2AVd+LI+NzOV4YdTstH/r3rKakTOewx
-	 58K2zihM0ssafe0fhyJvzUrJGRSZ9rgvfrq1oCHCmaImksLEvdj2Mi0OuFSm2wCb7yuYf
-	 n24WT7K/H9IFu98EqlL7JjAiMuf4i6+YQyjHeVMAUBNwjvy4HmzQfvhv9HyBXyek3jRMq
-	 cFr4sJJZZBiRyXl2DFN6o5oNLdD7VZjviT5y+ajhu87wjw3diwC/IWZ1mN47a11wMRJ+A
-	 cWXSiMzzXCQtUjcNcWBF6Rz9mgph5+s3iI8/w63+Z7hKEa5fsHyY2p0dgwVAf/D9vng==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DrkDBk7V+Rn+8PV7nYODk1bvf7oWiVydSvzhVKh9/FI=;
+	b=4sbGVyZbd3NnPcQZgPY2+jnflj02sVLtKEShEUzRL2Va/stbuv+0oGN38qoAgGGB+fI+
+	 +51amdkSLZSbUADQ7rb9SoqLjzwuWwT9Khfraq+ZG1zwXsh/xj9gagJ3s+rKH6K+vnU5m
+	 ql0f9RsnGUkpotWpsMgVGCFXkjsRl74eRVgP3sUAB+k7h24cK9r5lGTwbh+6QYJj+Gx+j
+	 nVIpJvFxQ9VHdamS6G67aqe8gyiC2hc8jl2g/ZisGGcL3DDkgzM/CdyXvGB8eH1vqd/vd
+	 aJpdCaKd+K/x8x7aABRphaEpw393zynYOoVVXzs6vLkjV8gSgBO9Vw5kBwNdsrSRWsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GXkHI7Ud;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	dmarc=pass header.from=presceralabs.ai;
+	spf=pass smtp.mailfrom=presceralabs.ai;
+	dkim=pass header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=GPzXV3oP;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B227A606A695
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 16:48:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B227A606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3863D606A33C
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 16:51:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3863D606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=presceralabs.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=presceralabs.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GXkHI7Ud
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b6202bd026so493951c88.0
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 08:48:56 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=GPzXV3oP
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b542b4d7bcso987832a91.0
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 08:51:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797612536; x=1798217336; darn=vger.kernel.org;
+        d=presceralabs.ai; s=google; t=1797612691; x=1798217491; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7Es0rbY0Gjj59pkeAujvXf4Lp7HoHBSxl2XNU8kYKZI=;
-        b=GXkHI7UdFrVzPTEg6uPfSdUGWhIHek2jArWsFPgq343x/XF6CdsUeSasKyBz/KWvF1
-         26LlEZmNDNUuGDXSprAL+2ecI8DA/SNjg9jqgl2fUsGpR7VnSv1ijkyn4Tnx4ZF3BjyP
-         9E4iySJQ/3t9sGMbokS2gG8aRVGDTzhyWzRCSGF363Lx1sqS3kpPsKGhYWT4Y1Zl8qxb
-         CVDOrXmKq1w7+2uvN3hVrXH2sOBtujHwxQUEDWjIVUoEgrmbRfpNiDFq18mWm9+EChXl
-         xxWoEVfI+qU2TRHTrE/9j5pm4G39ooJQDqht1rMuM2RqeqL8rbr9Dz5Rmqkj4t6sYZGQ
-         jKFQ==
+        bh=DrkDBk7V+Rn+8PV7nYODk1bvf7oWiVydSvzhVKh9/FI=;
+        b=GPzXV3oPbo7uuVgbQrEeon9I2VdcF2o29z2mFSBnG4j1yq8c5kTIK4SMbJ+GcCc/k5
+         3HruPUoT/7iAMqc79TJsRhqC5SkPds3hkv+BeKUO25T5Kn7e/LoGBkSQF00UGXcQ3UcV
+         bXqbOUsg6+s/7mvyMt4ZVhBFFOwBDiaWkHr+fTuNj5ayLy2TSSz/7FcKDRxq+bzzv0N2
+         VejnEhI+MvPkyqGaQwTNkuP2RcqUsYLWH7Xsd8vISldvq+QFS2XXUGeS0Bz8jIEp6TM8
+         9XCWSTclSRSXS2v7sb0aGbwoNLBTz4r3AooRbQl+KwZ+6jTwUFnA9n3cLn+ok/MeZDn2
+         1NSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797612536; x=1798217336;
+        d=1e100.net; s=20260707; t=1797612691; x=1798217491;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7Es0rbY0Gjj59pkeAujvXf4Lp7HoHBSxl2XNU8kYKZI=;
-        b=bKsXIKgQ3sqwCTlfZGf1VCWM2OQOnp+jk2H4rADSd7Hdk1iIaFKBe1/vaYqn3jw94w
-         EeeHDyBf2lAql1jQjgVC8WOwdK6eeGjzcNlNNeSgdnGEprLm34LqL0Pq3n9xzU74OWzE
-         wA/bI64dviPpUUqmZYU9lQWuafqK4A80ltn4SdIlVFJB6hwTTtZxKDaDa7dvpelanDGw
-         17yLS/vnJzRzPoD+Wx8dwJ8BwIhSZLueHhiowPqu3MAfLXjgollEEH6+VFI85INFA0i+
-         Hf0zjrblA7xS049Moj63DoAz2fA+86EGaO3hcm1aZuEZC5E5u3XhMG1maK2GFgElgVQr
-         40vg==
-X-Forwarded-Encrypted: i=1; AL+hErHSsxx+QYhgZ9kVOrJ9nNsk9w2Ik4Gs3dWUVUopxaxKaj2ZGIxFyFD8HTSfs5CExop0EbJZcNI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFW9nRk3mvi55cQhawMRkaVEAS37TW78FN4KD9fTbLUdevzzH5z
-	34D/vDCug1Y6UUBQOuJSHIN76zOvA062eaNsw0h//XvZwxMA4WudQ+YlSwpLcg==
-X-Gm-Gg: AZFdTZcItzHjXRuYpJPWRS8VO0s8RKczQkZ2LgrhroB5quuvxbKh0yOIWaf9/lsm0wr
-	rK5wtuieAH5shakRZvlKlLnmrUe+1AVnxPusIimFZc0HgZLTl6t4q3JBzrzUkNV1Y0p4pGgtGJ6
-	UUCf82HtjVebdpaIRFX9P+djHjGXeY2WoWLAUw1szUpcyapMAU8UkdUjTJRV+v+iXiCZq2Fn2Nx
-	dPO1iTUCcIBOdJHjUYb/QCv1hChr5A5wvsIJU/9tgFV+s0Xu5xjebA+MyOqnryxyBgZV3mYnpB+
-	VLCySJ7EFLud9WYzZ+6p/LJpIKZtS87nKcd+Pm+erF4DLXkMT0o9O3zrdBuGMehtgh0j8RKs8fl
-	i5paduH5u3mhmqwxnHgpvmMSWh+P+TRV47RwLGZbMBXac1jzScGxlvDpkIL2HMoP1SzP0RkO0lH
-	58ceUEV8PshgAdAwTAzD8EucC0/5ti0AJNM6iyiwcElRdaMx7JwH6C01g5FOLA4+M4lLesS6zEP
-	GtauXIWmyolQSb3e6Pc5YwijF3I7zGTSaFTx2zwbbQtAMF84/3eGdWfodP3LSuPbaUxYZ5xTKxX
-	4taf6ogEdhiF9EBgti+6sIXX53ggxM89MS8hvN83uCHCHgctCdSgCbj48lP/8oUreAAbwA==
-X-Received: by 2002:a05:701a:cb9c:10b0:13c:f65c:d5b5 with SMTP id a92af1059eb24-1c071b88908mr371793c88.3.1797612535778;
-        Fri, 18 Dec 2026 08:48:55 -0800 (PST)
-Received: from fedora ([2401:4900:978e:b7c:76:a7a7:63c:3020])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1bee8bfe156sm6025218c88.10.2026.12.18.08.48.44
+        bh=DrkDBk7V+Rn+8PV7nYODk1bvf7oWiVydSvzhVKh9/FI=;
+        b=MJ+1zAn+BepDdSEfYmtBF7CyMr6tYTxghy2sl2eC9JM8qQ2V/xxj/6pqSggL7jhYqR
+         eFzury/gMotec+RY7Nj2R0n3bJXDnlHm1SsYJUN0S+XV/4XVLZQVnnyvTDjgHYOd0vLU
+         E+MIrQ9N/Tlz+WBttCqxlPeCC6Qd8GNRdgSD+ayyC2m8kha7HJGxY4WUt28uy1U3Hihn
+         TdalYWVCyZchBL6NqfHdqQpuH8ZHGEBOJz1toWrjpn9B7Ig803QqKi0iKfRT1gAmM2W1
+         hgUHz20l6z4XUo5EopeLDRaSBTWLPS+L8i3U59Y5EG+0eQ8rDI1s/tZvQ9N9ZJhCyYZC
+         vwFQ==
+X-Forwarded-Encrypted: i=1; AL+hErF3jhX7d9YdmLPLLV+oFKnUEQft6vFXpglDSE0acDqYCx+fiIwbZyK3JITMPaQlhl1n/Kn2gbg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwLOUkm70ui+JKHX6UydTdvKmHY4eupHoF8x9p59lQPSvddAjC
+	7C9vyjPm6L4IfgWfPRTkLDk+Ljb09tYhrQGQ1Ne2AGotJe7nTqsI5xkmUHEblz1cYe+g
+X-Gm-Gg: AZFdTZcJSUR6oJcHII/d2i2RRELW8VElGhk91SYerVOQrlQG1LV10xLWkpVSPYkcpb/
+	ySKYq0xtkBlLTXRxYKh4gjwD/EDqqKK1z4qCDQWK9CKvPn1e6xsi6FhiFx9FIszMpOxelzgaibw
+	zBfEA+uVq3f/wVvIAVE2nCEpY8uu0pLdGhSBYbxraKEobyxwk9aiz3cFkbcgfbgJDRJr7pvpi0G
+	vr8iTO3S9RZ3j5Z16fTd70j3N9qfRBC0bciogkpmzdY9UsXEOGKZzpOJLBUEYc6lK93yGKbRyMt
+	FAgzYLwTjfinlokGFq0QtfljI4bEP0qQNWqQ+R+movjd3G/tJ2NjJ2kFtELQ79IwJT7ruo+IJXO
+	eT0abTtF08O4Hw48YGOteKIKLHI9GwSyE0kjl+r1qcF901UHQEVkBWy3pr7DkKcUA03YWUMKyb+
+	ArTBnVSMGJazi2qbWaY7i3rBe30XD6K7c0FubJETPtgk9E4ECRRnqc59AycwoETFVBCAQ6Tcm/I
+	gPi40/PMDPpyRvnBZ9U3dqtc4g90xEmwuNgtN35DJYpCdaRMYOj7zLku6c2N/D1GKujIBiy2R03
+	DanG7EVAWboWGzdzJA4VzirCd6CMveR57u4MFkfda+5qJg==
+X-Received: by 2002:a17:90b:2552:b0:3b3:b858:cc92 with SMTP id 98e67ed59e1d1-3b9701fa4bemr5230653a91.63.1797612691494;
+        Fri, 18 Dec 2026 08:51:31 -0800 (PST)
+Received: from sparc01 ([106.51.126.61])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b229c3sm299523a91.7.2026.12.18.08.51.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 08:48:55 -0800 (PST)
-From: Prabhakar Reddy K <k.prabhakarr84@gmail.com>
-X-Google-Original-From: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S . Miller" <davem@davemloft.net>,
+        Fri, 18 Dec 2026 08:51:31 -0800 (PST)
+From: Piyus Kedia <piyus@presceralabs.ai>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Divya Koppera <divya.koppera@microchip.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
 	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev
+Cc: Simon Horman <horms@kernel.org>,
 	linux-kernel@vger.kernel.org,
-	Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
-Subject: [PATCH net] net: phy: microchip_rds_ptp: fix skb leak and unbalanced skb_push() on RX
-Date: Fri, 18 Dec 2026 22:17:44 +0530
-Message-ID: <20261218164744.59977-1-K.Prabhakarr84@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	Kapil Vaswani <kapil@presceralabs.ai>,
+	Christian Hopps <chopps@labn.net>
+Subject: [PATCH ipsec] xfrm: iptfs: fix KASAN slab-use-after-free of a saved skb's route
+Date: Fri, 18 Dec 2026 16:51:25 +0000
+Message-ID: <20261218165125.3027985-1-piyus@presceralabs.ai>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,111 +106,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In mchp_rds_ptp_rxtstamp(), skb_defer_rx_timestamp() may pass a packet
-that ptp_classify_raw() classified as PTP, but for which
-ptp_parse_header() returns NULL (for example, a valid short Ethernet
-frame whose PTP header is truncated, as ptp_classify_raw() only inspects
-the initial PTP header bytes without checking sizeof(struct ptp_header)).
+IP-TFS keeps received packets until the drop timer fires: an
+out-of-order packet in the reorder window (xtfs->w_saved), and the
+first part of an inner packet that spans outer packets
+(xtfs->ra_newskb).  These skbs keep the route of the outer packet: the
+outer skb itself, or a copy made by iptfs_alloc_skb().  Each also holds
+the state through its secpath, so deleting the SA does not free them.
 
-This triggers two coupled bugs on the RX error path:
+If the network namespace is torn down first, the timer frees them after
+struct net is gone.  An IPv6 route's dst_ops is net->ipv6.ip6_dst_ops,
+so dst_destroy() reads ops->destroy and ops->kmem_cachep from the freed
+struct net:
 
-1. mchp_rds_ptp_get_sig_rx() pushes ETH_HLEN before calling
-   ptp_classify_raw(), but returns false without calling
-   skb_pull_inline(skb, ETH_HLEN) if ptp_classify_raw() returns
-   PTP_CLASS_NONE or ptp_parse_header() returns NULL, leaving skb->data
-   shifted by ETH_HLEN.
+  BUG: KASAN: slab-use-after-free in dst_destroy+0x76/0x180 net/core/dst.c:113
+  Read of size 8 at addr ff110000254b3530 by task swapper/0/0
+   dst_destroy net/core/dst.c:113
+   dst_destroy_rcu net/core/dst.c:133
+   rcu_do_batch kernel/rcu/tree.c:2650
+  Freed by task 13:
+   kmem_cache_free mm/slub.c:6770
+   net_complete_free net/core/net_namespace.c:530
+   cleanup_net net/core/net_namespace.c:722
+  The buggy address is located 3376 bytes inside of
+   freed 9984-byte region [ff110000254b2800, ff110000254b4f00)
 
-2. mchp_rds_ptp_match_rx_skb() returns early when
-   mchp_rds_ptp_get_sig_rx() fails without freeing, queuing, or
-   delivering the skb, while mchp_rds_ptp_rxtstamp() unconditionally
-   returns true to skb_defer_rx_timestamp(). As a result, the skb is
-   leaked.
+A user in a user namespace can trigger this with an IP-TFS SA on
+loopback in a network namespace of their own.
 
-Fix both issues by pulling ETH_HLEN immediately after ptp_classify_raw()
-in mchp_rds_ptp_get_sig_rx() (ptp_parse_header() operates relative to
-skb_mac_header(skb) and skb->data + skb->len), and calling
-mchp_rds_ptp_get_sig_rx() in mchp_rds_ptp_rxtstamp() so it returns false
-with skb->data intact on parse failure before passing the parsed
-sequence ID to mchp_rds_ptp_match_rx_skb().
+IP-TFS input does not use the route, and xfrm_input() drops it from the
+inner packets before gro_cells_receive().  Drop it when the packet
+enters iptfs_input(), with the same skb_valid_dst() test, so no saved
+skb holds a route.
 
-Fixes: fa51199c5f34 ("net: phy: microchip_rds_ptp : Add rds ptp library for Microchip phys")
-Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+This was found with syzkaller driven by an AI agent; the fix and this
+changelog were drafted with Claude Code and reviewed and tested by us.
+
+Fixes: 075694765446 ("xfrm: iptfs: handle received fragmented inner packets")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@presceralabs.ai>
 ---
-Testing note:
-- Compile-tested on x86_64 with W=1 and sparse (C=2) across
-  CONFIG_MICROCHIP_PHY_RDS_PTP={y,m,n}.
-- Runtime-tested in virtme-ng using a mock MDIO/PHY harness calling
-  mchp_rds_ptp_probe(), skb_defer_rx_timestamp(), and
-  mchp_rds_ptp_handle_interrupt() with truncated and valid L2/VLAN/
-  IPv4/IPv6 PTP skbs (verified A/B before and after the fix).
-- Not tested on physical Microchip RDS PTP PHY hardware.
- drivers/net/phy/microchip_rds_ptp.c | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+Tested on ipsec/master 481815c2a56c with KASAN: our fuzzer's program, and
+a variant that leaves a partial inner packet, reported every time before
+the fix (also as an unprivileged user) and never in 12 runs after it;
+inner packets are still delivered.  Mainline and net-next report too.
+Separate from "xfrm: iptfs: fix KASAN use-after-free read of a saved
+skb's device" (2026-12-17), which misses the partial inner packet; the
+two touch neighbouring lines and git am -3 merges them cleanly.
 
-diff --git a/drivers/net/phy/microchip_rds_ptp.c b/drivers/net/phy/microchip_rds_ptp.c
-index e1bd879c4..8828b0dec 100644
---- a/drivers/net/phy/microchip_rds_ptp.c
-+++ b/drivers/net/phy/microchip_rds_ptp.c
-@@ -351,6 +351,7 @@ static bool mchp_rds_ptp_get_sig_rx(struct sk_buff *skb, u16 *sig)
+ net/xfrm/xfrm_iptfs.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+index a0df08490fb3..9c1fcdcb420a 100644
+--- a/net/xfrm/xfrm_iptfs.c
++++ b/net/xfrm/xfrm_iptfs.c
+@@ -10,6 +10,7 @@
+ #include <linux/kernel.h>
+ #include <linux/icmpv6.h>
+ #include <linux/skbuff_ref.h>
++#include <net/dst_metadata.h>
+ #include <net/gro.h>
+ #include <net/icmp.h>
+ #include <net/ip6_route.h>
+@@ -1753,6 +1754,14 @@ static int iptfs_input(struct xfrm_state *x, struct sk_buff *skb)
+ 	struct xfrm_iptfs_data *xtfs = x->mode_data;
+ 	struct sk_buff *next;
  
- 	skb_push(skb, ETH_HLEN);
- 	type = ptp_classify_raw(skb);
-+	skb_pull_inline(skb, ETH_HLEN);
- 	if (type == PTP_CLASS_NONE)
- 		return false;
- 
-@@ -358,8 +359,6 @@ static bool mchp_rds_ptp_get_sig_rx(struct sk_buff *skb, u16 *sig)
- 	if (!ptp_header)
- 		return false;
- 
--	skb_pull_inline(skb, ETH_HLEN);
--
- 	*sig = (__force u16)(ntohs(ptp_header->sequence_id));
- 
- 	return true;
-@@ -416,15 +415,11 @@ static void mchp_rds_ptp_match_rx_ts(struct mchp_rds_ptp_clock *clock,
- }
- 
- static void mchp_rds_ptp_match_rx_skb(struct mchp_rds_ptp_clock *clock,
--				      struct sk_buff *skb)
-+				      struct sk_buff *skb, u16 skb_sig)
- {
- 	struct mchp_rds_ptp_rx_ts *rx_ts, *tmp, *rx_ts_var = NULL;
- 	struct skb_shared_hwtstamps *shhwtstamps;
- 	unsigned long flags;
--	u16 skb_sig;
--
--	if (!mchp_rds_ptp_get_sig_rx(skb, &skb_sig))
--		return;
- 
- 	/* Iterate over all RX timestamps and match it with the received skbs */
- 	spin_lock_irqsave(&clock->rx_ts_lock, flags);
-@@ -457,6 +452,7 @@ static bool mchp_rds_ptp_rxtstamp(struct mii_timestamper *mii_ts,
- 	struct mchp_rds_ptp_clock *clock = container_of(mii_ts,
- 						      struct mchp_rds_ptp_clock,
- 						      mii_ts);
-+	u16 skb_sig;
- 
- 	if (clock->rx_filter == HWTSTAMP_FILTER_NONE ||
- 	    type == PTP_CLASS_NONE)
-@@ -465,13 +461,16 @@ static bool mchp_rds_ptp_rxtstamp(struct mii_timestamper *mii_ts,
- 	if ((type & clock->version) == 0 || (type & clock->layer) == 0)
- 		return false;
- 
-+	if (!mchp_rds_ptp_get_sig_rx(skb, &skb_sig))
-+		return false;
++	/* This packet, or a partial inner packet copied from it, can wait for
++	 * the drop timer until after its network namespace is freed, and its
++	 * route points into that namespace.  IP-TFS does not use the route,
++	 * and xfrm_input() drops it from the inner packets anyway: drop it now.
++	 */
++	if (skb_valid_dst(skb))
++		skb_dst_drop(skb);
 +
- 	/* Here if match occurs skb is sent to application, If not skb is added
- 	 * to queue and sending skb to application will get handled when
- 	 * interrupt occurs i.e., it get handles in interrupt handler. By
- 	 * any means skb will reach the application so we should not return
- 	 * false here if skb doesn't matches.
- 	 */
--	mchp_rds_ptp_match_rx_skb(clock, skb);
-+	mchp_rds_ptp_match_rx_skb(clock, skb, skb_sig);
- 
- 	return true;
- }
+ 	/* Fast path for no reorder window. */
+ 	if (xtfs->cfg.reorder_win_size == 0) {
+ 		iptfs_input_ordered(x, skb);
 -- 
-2.56.1
+2.53.0
 
