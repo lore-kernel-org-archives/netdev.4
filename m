@@ -1,70 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797604225;
-	b=yHbjaMinHid/YwDoUsIG/WQkPDpMSb4YYCSUuSj6Il37v4Tl+nmrexR4PjJ9axVB60j3
-	 eVx12zx1kAyhgoHChqolxi05gWkw7MMsARcu7toMeckOWggL1+w8QVjS3evCk2jQwfFMq
-	 APP8I4rFovaBC03DNmNHm5cD0vUC3647fArxZqOXQE5TqGTSkgvwIqo9RjKxx1GrHIvjF
-	 SAn+2HK36m8Pp+eiu53XkFRbVPBSyddwTnW2f0289zFUbMoQdcsnTu7Nt5a8vuNhPu3ek
-	 jG+qBdPZ7jwy4CwTaaC2IhazpRfleDXjpgZB49ZaO7A1vWIUkEX1RQxjcQ9f4IArvhg==
+	t=1797604254;
+	b=IhyuDiCk/CitHsy8O0HMfpkczNhhHbdmVVAl6rjFcDRIFXeyoVP4fksbcfDMOmIY/n4N
+	 624wR85uB7fZAxwfrMRs3wtppcCv5B7KVT1O6+p1B3Fr1IdK+kUkEl0ircM2ek5ObitpP
+	 BCSCIzZZa0RUThDVrkwmCBPaaYrTzQOsy6rf6pW8oYVvKrwxRZYk9C2KE1UFbt3KcfGNx
+	 Src8s2XZ7iLR/N9Vf19Ua92iEmyrU0ZlDalLO5vT2+SlPuXVWUlZ4HZiUJ8EHO/GVxHKt
+	 Gakrr8KLJuwGDOj0QDb8/KB0ZMO04yhPvMSiIss8oQA2IAIV6IkfX+3F0ZKYQB92QDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797604225;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:Date:Message-ID:User-Agent:
-	 MIME-Version:Content-Type:X-CMS-MailID:X-Msg-Generator:X-RootMTR:
-	 X-EPHeader:X-CMS-RootMailID:References;
-	bh=tTSfnc7TwP0P0ojgNQai9OzamduYbWp+iuiLDm5cPq0=;
-	b=Dax7JqWUndQJGuQLhoQ6kGBMfGbwpdvzbul2unj1ieTDOporplXbsWqYsrNZ9vtB0fiJ
-	 U69UEWZ9W8oYVfOxW1ogrpjEe/yc/AnM/PuT/r384eVJoGbADTzP0oQNoxmjIHc9JyqnL
-	 a1iwi+GYHt3XbRqjDOXKZhUOF6klh3e9Cg+CqaWabi0MnHYbQ8OokJH+44ygO5kX2iquv
-	 Nz+N74N5uNeP4fw9flOQaR+FcpC8EbAIHQqrwGFwSGgnfpl+hurqVL6Q2D/YghBXyTS+c
-	 qKGz4ag6UgyYBR+kfiRCUenh8ybO4hecjIiV9XJPORuIP7w3S2EmmfjQEz3QX/m6n9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797604254;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=s1SsOFzrNOWx/tdS90+pffqyt/HZtQjRjcxBl6cvG4A=;
+	b=ov3hp2CnGWifty+sKwC+aAx8BDMgy6uvwHd4BPbcX7D4XYQGdXzYL1WSrfuZfYq52wOd
+	 wxjlFm0dsopzaE8jmrWPHF8CFnMAXzt3BGyAErxZWuDArdNXjM2vxg4cAs3rjauBSXQTN
+	 VcZYzoG1G2n3rJNzCaTcuoBNjnshAlrH8D3qMHqg5slfi78nMaplRM9QJrZ5p6UK8PMtI
+	 GmrqIGrRl31pYKK2z0s62P3VJOlDLETfOB4FEmm9G8TQvlo4BYlM50hI64xGkk1HdLDkj
+	 Y3eM8h3H+yciXMgdepW+OKGmzbK7naI/B7YDvVJNmnlXSObYFUTNWS+o+io0L5lBDzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=rALe1ir0;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mEL5tWtl;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81B00606A333;
-	Fri, 18 Dec 2026 14:30:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81B00606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4193606A32D
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 14:30:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4193606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=rALe1ir0
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261218143022euoutp0116248b598b75a33e23b8fdb73d6d7e28~yX4Q2k6QC0403504035euoutp01X;
-	Fri, 18 Dec 2026 14:30:22 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261218143022euoutp0116248b598b75a33e23b8fdb73d6d7e28~yX4Q2k6QC0403504035euoutp01X
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797604222;
-	bh=tTSfnc7TwP0P0ojgNQai9OzamduYbWp+iuiLDm5cPq0=;
-	h=From:To:Cc:Subject:In-Reply-To:Date:References:From;
-	b=rALe1ir0BALy2gcpF+oPw/mOSgLo3V4KIxlmyDLMeo8IbFZZUeq/CpbKV8SfoV8YI
-	 +YEpc6smvEs+/zGeYFVZIv5nXnqs4FEP69/GONitqnlPaolRLtle3c2WhF+OwesKK0
-	 rJwARMA2qXODuMZOUqAPGePVqE4n0TB3RBS01Y34=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261218143022eucas1p14f1bbc944547c63578a0bec4cb2bc92b~yX4QjRUs32640726407eucas1p1T;
-	Fri, 18 Dec 2026 14:30:22 +0000 (GMT)
-Received: from localhost (unknown [106.120.51.111]) by eusmtip1.samsung.com
-	(KnoxPortal) with ESMTPA id
-	20261218143022eusmtip171bf060b5f13e5fb7f57ec1b16c8864d~yX4QfVM372891828918eusmtip14;
-	Fri, 18 Dec 2026 14:30:22 +0000 (GMT)
-From: Lukasz Stelmach <l.stelmach@samsung.com>
-To: Guo Zihao <guozh23@xiaopeng.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,  "David S. Miller"
-	<davem@davemloft.net>,  Eric Dumazet <edumazet@kernel.org>,  Jakub Kicinski
-	<kuba@kernel.org>,  Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net] net: ax88796c: validate the packet length from the
- RX header
-In-Reply-To: <oypijd1p7e8za2.fsf%l.stelmach@samsung.com> (Lukasz Stelmach's
-	message of "Fri, 18 Dec 2026 15:00:05 +0100")
-Date: Fri, 18 Dec 2026 15:30:18 +0100
-Message-ID: <oypijdwlp67jb9.fsf%l.stelmach@samsung.com>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mEL5tWtl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=s1
+	SsOFzrNOWx/tdS90+pffqyt/HZtQjRjcxBl6cvG4A=; b=mEL5tWtlGf3WLdBtM9
+	Okh/5lA1UBqsCqjI2Y/wecRnWgGqIKxHY0WfzVAZIcvTVWBrbOdv/lDNo/lxNKDp
+	e8nd6jc0Q9yUg8T5u+bM8rV6mmWYsmypBWELG1G2k+tp52VwmxBJCA/3f1+lXP44
+	EaZlxWKcXGpWuxLtReZadhO7c=
+Received: from user-ThinkStation-P920.. (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDnz6tYQyVrFrDMPw--.58054S2;
+	Fri, 18 Dec 2026 22:29:45 +0800 (CST)
+From: Forest Huang <foresthhys@163.com>
+To: Pablo Neira Ayuso <pablo@netfilter.org>
+Cc: Forest Huang <foresthhys@163.com>,
+	Harald Welte <laforge@gnumonks.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	osmocom-net-gprs@lists.osmocom.org,
+	netdev@vger.kernel.org
+Subject: [PATCH] gtp: unclone received skbs before building echo responses
+Date: Fri, 18 Dec 2026 22:29:44 +0800
+Message-ID: <20261218142944.157934-1-foresthhys@163.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,113 +65,89 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-="; micalg="pgp-sha256";
-	protocol="application/pgp-signature"
-X-CMS-MailID: 20261218143022eucas1p14f1bbc944547c63578a0bec4cb2bc92b
-X-Msg-Generator: CA
-X-RootMTR: 20261218143022eucas1p14f1bbc944547c63578a0bec4cb2bc92b
-X-EPHeader: CA
-X-CMS-RootMailID: 20261218143022eucas1p14f1bbc944547c63578a0bec4cb2bc92b
-References: <20261218022406.136649-1-guozh23@xiaopeng.com>
-	<oypijd1p7e8za2.fsf%l.stelmach@samsung.com>
-	<CGME20261218143022eucas1p14f1bbc944547c63578a0bec4cb2bc92b@eucas1p1.samsung.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnz6tYQyVrFrDMPw--.58054S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJFyruF4DWF4Duw17Ar47urg_yoW5XFyxpF
+	Z5C3WrJrWqvr4jgrWqqa18Za1Yyrn3Xay7JFykK3yY9FnYgr1rXFWvyFyF9F9IqF47CF1a
+	qa1vqw4DZr4DX3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U7GYJUUUUU=
+X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC0BoLEmslQ1oZzAAA3R
 
---=-=-=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+gtp: unclone received skbs before building echo responses
 
-It was 2026-12-18 pi=C4=85 15:00, when Lukasz Stelmach wrote:
-> It was 2026-12-18 pi=C4=85 10:24, when Guo Zihao wrote:
->> ax88796c_rx_fixup() takes the packet length from the RX header and trusts
->> it: the only check is that it is the complement of the value in the next
->> header word, so a frame whose two fields agree with each other passes no
->> matter how large the length is.  The buffer, on the other hand, is sized
->> from the word count the bridge reported in P0_RCPHR, and may be much
->> shorter than RX_HDR1_PKT_LEN allows.
->>
->> With netif_msg_pktdata() enabled, the length is then passed straight to
->> print_hex_dump(), which reads that many bytes out of the skb -- past the
->> end of the allocation when the two lengths disagree.  A malformed frame
->> is enough to read roughly 2 KiB of adjacent heap into the kernel log.
->>
->> Reject the frame when the header length does not fit into what was
->> received.  Such a frame is corrupt in any case, and this also keeps the
->> length used by skb_pull() and pskb_trim() inside the buffer.
->>
->> A userspace copy of ax88796c_rx_fixup(), given a 64-byte buffer from
->> P0_RCPHR and a header whose length and complement say 2047 bytes, is
->> reported by AddressSanitizer:
->>
->>   ERROR: AddressSanitizer: heap-buffer-overflow
->>   READ of size 1
->>   0 bytes to the right of 64-byte region
->>
->> Fixes: a97c69ba4f30 ("net: ax88796c: ASIX AX88796C SPI Ethernet Adapter =
-Driver")
->> Cc: stable@vger.kernel.org
->> Reviewed-by: Liu Chao <liuc63@xiaopeng.com>
->> Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
->> ---
->>  drivers/net/ethernet/asix/ax88796c_main.c | 8 ++++++++
->>  1 file changed, 8 insertions(+)
->>
->> diff --git a/drivers/net/ethernet/asix/ax88796c_main.c b/drivers/net/eth=
-ernet/asix/ax88796c_main.c
->> index 11e8996b33d7..5f7c1902152a 100644
->> --- a/drivers/net/ethernet/asix/ax88796c_main.c
->> +++ b/drivers/net/ethernet/asix/ax88796c_main.c
->> @@ -469,6 +469,14 @@ ax88796c_rx_fixup(struct ax88796c_device *ax_local,=
- struct sk_buff *rx_skb)
->>  	}
->>=20=20
->>  	len =3D rxhdr->flags_len & RX_HDR1_PKT_LEN;
->> +	if (unlikely(len + sizeof(*rxhdr) > rx_skb->len)) {
->
-> This is never going to happen because the rx_skb->len as calculated on
-> line 514[1] is large enough to accomodate struct rx_header.
->
-> 512        pkt_len =3D AX_READ(&ax_local->ax_spi, P0_RCPHR) & 0x7FF;
-> 513=20
-> 514        w_count =3D round_up(pkt_len + 6, 4) >> 1; // <--- 6 is the si=
-ze of struct rx_header
-> 515=20
-> 516        skb =3D netdev_alloc_skb(ndev, w_count * 2);
+GTP0 and GTP1-U echo handlers transform an incoming Echo Request
+into an Echo Response in place.  If an AF_PACKET tap cloned and
+queued the receive skb first, the same data buffer still belongs
+to that capture and its queued packet is changed into the response
+headers.
 
-The values in struct rx_header are generated by the hardweare (not by
-a remote station) and are assumed to be equal to those accessible via
-P0_RCPHR.
+Obtain a private skb head before the echo-response paths pull,
+rewrite, and transmit received data.  Drop the request if the copy
+cannot be allocated.
 
->
->> +		netif_err(ax_local, rx_err, ndev,
->> +			  "Invalid packet length %d\n", len);
->> +		this_cpu_inc(ax_local->stats->rx_frame_errors);
->> +		kfree_skb(rx_skb);
->> +		return;
->> +	}
->> +
->>  	if (netif_msg_pktdata(ax_local)) {
->>  		char pfx[IFNAMSIZ + 7];
->
-> [1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tr=
-ee/drivers/net/ethernet/asix/ax88796c_main.c?h=3Dv7.3#n512
+Fixes: 9af41cc33471 ("gtp: Implement GTP echo response")
 
-=2D-=20
-=C5=81ukasz Stelmach
-Samsung R&D Institute Poland
-Samsung Electronics
+Signed-off-by: Forest Huang <foresthhys@163.com>
 
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
+---
+Environment:
+- Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+- Kernel: Linux 7.4.0-rc7, x86-64.
+- Compiler: GCC 14.2.0.
 
------BEGIN PGP SIGNATURE-----
+Testing:
+- Unpatched: queued GTP0 and GTP1-U captures changed into response headers.
+- Patched: both queued captures retained the original requests.
 
-iQEzBAEBCAAdFiEEXpuyqjq9kGEVr9UQsK4enJilgBAFAmslQ3oACgkQsK4enJil
-gBDHpAf+MnmMPeftvv3bzXPOrJKU1EbcSJEe+lUwdohphfToBKTLTkycoFMsKdtJ
-onOE5Jmv2qYzGxjjHxKZXJ3GLn70c/+T9yAi8tYMPT1fBRa+QQKqSYm/hVKRDTfc
-sUqJUWC/dMVj89V8aLTf40jt+EJ51DdKCxQY7W1Q5k0K3r8e0bfnsk+f+JEqABjR
-bYXApvUM/C4GKGudJkVMZZyaxVApK+1nbcMooTUPBZ0Td5GcFLbTbIvUBJrwb0TU
-aEz+ADE/fNJRBfjXeicXiEa0U+akDG/HQwIO4gju8WmQMt0NFMZilzdUKC5xacHD
-0cm4/ShA5CF07+FbhuAqG8sNlNpYxg==
-=0LuY
------END PGP SIGNATURE-----
---=-=-=--
+Reproducer and logs:
+https://gist.github.com/ForestHYS/b76733cd99956d769ececde73c4dac3d
+
+The patch was prepared with assistance from DeepSeek.
+
+diff --git a/drivers/net/gtp.c b/drivers/net/gtp.c
+index f84a4f3..c576a6c 100644
+--- a/drivers/net/gtp.c
++++ b/drivers/net/gtp.c
+@@ -479,8 +479,16 @@ static int gtp0_send_echo_resp(struct gtp_dev *gtp, struct sk_buff *skb)
+ 
+ 	seq = gtp0->seq;
+ 
++	/* Make sure we have a private writable head and enough headroom for
++	 * the new IPv4 and UDP headers as well as the larger echo response.
++	 */
++	if (skb_cow(skb, sizeof(struct iphdr) + sizeof(struct gtp_ie)))
++		return -1;
++
+ 	/* pull GTP and UDP headers */
+-	skb_pull_data(skb, sizeof(struct gtp0_header) + sizeof(struct udphdr));
++	if (!skb_pull_data(skb, sizeof(struct gtp0_header) +
++				sizeof(struct udphdr)))
++		return -1;
+ 
+ 	gtp_pkt = skb_push(skb, sizeof(struct gtp0_packet));
+ 	memset(gtp_pkt, 0, sizeof(struct gtp0_packet));
+@@ -675,6 +683,10 @@ static int gtp1u_send_echo_resp(struct gtp_dev *gtp, struct sk_buff *skb)
+ 	struct flowi4 fl4;
+ 	struct iphdr *iph;
+ 
++	if (!pskb_may_pull(skb, sizeof(struct udphdr) +
++				sizeof(struct gtp1_header_long)))
++		return -1;
++
+ 	gtp1u = (struct gtp1_header_long *)(skb->data + sizeof(struct udphdr));
+ 
+ 	/* 3GPP TS 29.281 5.1 - For the Echo Request, Echo Response,
+@@ -684,6 +696,12 @@ static int gtp1u_send_echo_resp(struct gtp_dev *gtp, struct sk_buff *skb)
+ 	if (!(gtp1u->flags & GTP1_F_SEQ) || gtp1u->tid)
+ 		return -1;
+ 
++	/* Make sure we have a private writable head and enough headroom for
++	 * the new IPv4 and UDP headers as well as the larger echo response.
++	 */
++	if (skb_cow(skb, sizeof(struct iphdr) + sizeof(struct gtp_ie)))
++		return -1;
++
+ 	/* pull GTP and UDP headers */
+ 	if (!skb_pull_data(skb, sizeof(struct gtp1_header_long) +
+ 				sizeof(struct udphdr)))
+
