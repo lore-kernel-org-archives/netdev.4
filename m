@@ -1,89 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797622925;
-	b=oUGyQSF9BRG6y86T4hkUw7+GoUZIsEa7osBLe5h4VenvjE6oOHBPRgki738Vb8mmyV8A
-	 K9qSFp2foKC2XsxqTTTk1HbzzZasWgNN39a4MxF2C3DvYQ8C15TKnrQ1wNw/ndrtVvXEx
-	 MmeTYIjpAUffUYNJ7w4MYavlAWeZzBEb8wYsbHSCoZ9MW60FZKl/MxVPk0Qb6zBHkHCnh
-	 WOUGShzss3wkJj8XgP/mpEC2vcXhB1jeBUDvtUq5yuuuE0JtguvapVx9yOGZp0/CzHs9u
-	 BvPgCVNs1XHA/9b+U9Rr61mMGBi3HWe13bkAMDzU50EGLdFn6QJFSQ8InMly+9uPDog==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797622925;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=33LTJTRjP93wW/wE8edtK6LH7G1plRPheROeruHu9yk=;
-	b=aMdmrpoXsuS7kn2sRk/yMtyhGo+OCpMQMe+6p3f3UpoezG5W6IN2kM7yzBYlJfbI2vY3
-	 R7s6VrW2kbf5DwEK0oZaBqoZ2ooFnAH3IMpA2QZcuXk0ZP7Cb/pDJzcRqzmqlQ26mYGj5
-	 Kybi4AvqzhSFb3EidnCgUzVSWnfDsrEH1wsMtvrJP8aHzm3vc1eW00AtomGiFqFfTf6xH
-	 rBRUGjS8ZZqdv8L0piUp8kpky6PyYzqzXpGyT7O483cctOLYIapcbIwI1wXfp7V5oMBgE
-	 ug73s2P6B/m+x/pTsxkZ9LLb+hdoi2+y8s7Atf+HNIK5xhANaRV9lfp/KC5z0SRkdAA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nRV6TKYA;
-	arc=none smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797623004;
+	b=t5xScFljOIAZJnMrVIZ40UX3Czo0uyNpzobU2ntI97dvTAn21t1NcBTqY9KnQNaT4led
+	 xqjk8ibWkWQGPFyC4CfFl6u9rFskGdRd6oD7C8tpXFV/nr3UOhRSdshcjO2nWjMqAGpiD
+	 haX3vH/VQTEuGvX5agsAIYLYCy0rIMx2huRu4M1Noh1te2lrguhla3ZNOtU7JZDV8o+4F
+	 i86jQuEHWxGjv7iT79aNsnNG5Z9yxjRveQXB0dyp3DTphPrixOySb/lemlh8r2ZvJCch7
+	 /xxxBajGRVvGpNts4EhK7wiDKPbvgqWGhaE004XiacAACuZS5cQ7QhdqNJb9TDp61kw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623004;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=16+8LCeIYhepXOxrnPEAUwZe93KzIEgInoViAO/4tSI=;
+	b=YxwvZIyf1c4PUzL1HMdKgZUi098RqumnVKYcUn7/ZgB4KIruBWgT1YMIlsdiXTdJTJO/
+	 l6CBOpciD2n7I3kCq6xxunrDN/9eX64S1o/gbAknKzZ7bFUIe1qgCSZtA0UJjcIDbUYGX
+	 N+8y4U/UshXTnkri8nmNDZ+icDeFv/TkjwZcp7XSQSQp/Qf856asMFCd1gc9dCsrRJl1w
+	 2BWG6wqivsl6m46Be0U4og+VT3021bfYsv5IaGaFdJISLeVbdMVyVFYJVfxaAikdJKxXA
+	 N2UvV+ykFr1n+QWHikB8XaFR3soT3CH2TzW+aiAVUpAU33V5U9l4h0EYJrcJ+zKCeeA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Dlq2pNgp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05906606A32D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 19:42:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05906606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3BF6606A32D;
+	Fri, 18 Dec 2026 19:43:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3BF6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nRV6TKYA
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-923f5ac8741so23264066d6.0
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 11:42:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797622924; x=1798227724; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=33LTJTRjP93wW/wE8edtK6LH7G1plRPheROeruHu9yk=;
-        b=nRV6TKYACbxZfK1Ap4BUYfdVrMN7+gaeCY+KRSncAj8LxYZ8YZRn154BdcQ6cYL3LS
-         yYHoRSgK6mmARWU0+J6KH66DGEQ1CnFjDjtSHxPBw/1vkqKQOGcWnnOGCQfaZBK1gZ+J
-         jMmeqn1zEHOQ6f7+idKzW4sFLfi+2g5fZOmbnSSVwkxEyZbvMZwL70aYFVRzRAlqkqZD
-         AJMvs1dtET2uHvhUne/R+kWpqfcDBBgVmFXbn9JYOubekSZCgasBfUOBsKBnddJTClmd
-         q9+FKPVrt5oGmKWX0KmZM2Wrzox9yKrglt7sCxGpbzeIPtMk50FjWbld/mkD2C2eQCvL
-         BL6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797622924; x=1798227724;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=33LTJTRjP93wW/wE8edtK6LH7G1plRPheROeruHu9yk=;
-        b=E2x44ItuGhf2YMJrFv8dYt5kXkbGgOV54H7o7AUHyOEx7qhal1WyU6HOz9sH6WuQHk
-         ytwlBe9JipEUGbKH7rQWckYSuJEdsF6wS+JwT/c961BSOavWvDeMmKAfhC+e3uKQEnGd
-         W5gAmKkm15vQCrQn7iQXO3dA7y5L7aQR4Np/rI4mZaHWySnI2+rgCpYnZyl+5RuXscsE
-         QINve9rmPjMnbBw46p4aE8f01O2Dwf//KtNWdpFOC0hby7w1LUHK2lrksePyn7OrFjld
-         PO7wdWOS+EsCIHx7H3SJkygIeu6UOvvNWw+jWEPU8lIrHrBU8TBPeA9MfuAzx56NkzZy
-         Yfmw==
-X-Gm-Message-State: AB4q+uHFD0M5zwv0kfXHdtVzUzI5U1zzVSVQCNPSWXYEGfsT7DvqwSVw
-	ERAKLVGZobzNBsTCqKedwMt3xS2JxZ8+TUCynF+2PKk+JQUftn6oCkOEqzL+SHaONx6dQg==
-X-Gm-Gg: AZFdTZe8EdK4LEfddWMZRFwfLpdrQfmZYkz2cOkyQqXyrY5ljG5N0R3O5DTimaR1I+N
-	SlEpzk/L6e1o88QgNTsvYUFVjqgoW7OxA5riS+I/b9QZLzC9mivCG1VyOfupjlU5h+/pZ3lYfIW
-	cfOS7tGVGxal0uxN0aY2s0+QAACI0fM63lyTdMkdwnmHJ3BCP348vzXRYdwg0tabM2o0Bteq+mq
-	ny5rfY/2C8I3AlhMlRDXrfBunw5kogQ9xu3R7zoRwKXburQS+szxn75NHDyh1e9DQiEBYSoYMyj
-	HhXs6p6W3/bu17+VsV9g0TOQsVCjzlV82lFirARNz0pwMN5+9YVM+FIXjGbosvtIwASRN9TDiIc
-	UDP/nFvu4IwQWE68rmkmIuIy29cbzhyqz7OoJHHj6bbrXfnpRSS9GV3vXrSGE6BM827QFq0sSrg
-	0ryWvqz6eR0G8FVBI+IUTCuVuj9lLpr5Nw3QgMJj2qZTZ4CJBaxERbQ7KRdSP11s6bIDVP3BeKG
-	t2VG4e5YuQwIJtDTu4NBvoBhyiiohLl79NrRQEDX6LYHkbhNtE/k1yqP1t2q6EmpzST7JNrbh6A
-	IkbqWknC38hmoxKfdGixewQDufEMaR+aA5QFcMe+u+E6IVgDlA7tEmFECvpl32cg1/xHdw2mQtS
-	QCxzzri/OeXjuev70cJF6xN1/Xw==
-X-Received: by 2002:a05:6214:19ee:b0:921:db6f:6983 with SMTP id 6a1803df08f44-924534e401fmr126631266d6.38.1797622923688;
-        Fri, 18 Dec 2026 11:42:03 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d3d17sm78248626d6.11.2026.12.18.11.42.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 11:42:03 -0800 (PST)
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: Jeremy Kerr <jk@codeconstruct.com.au>,
-	Matt Johnston <matt@codeconstruct.com.au>
-Cc: netdev@vger.kernel.org
-Subject: [PATCH net] net: mctp: unshare shared skbs in packet type handler
-Date: Fri, 18 Dec 2026 22:41:59 +0300
-Message-ID: <20261218194159.45-1-ndokutovich@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Dlq2pNgp
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 30E67205BCF;
+	Fri, 18 Dec 2026 20:43:16 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797622996;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=16+8LCeIYhepXOxrnPEAUwZe93KzIEgInoViAO/4tSI=;
+	b=Dlq2pNgpun8uFf7YkT0R9kH3myrcSn01Fsew35tmxv0YMG7PcS4f5NbOy7fwyXTBcwlQsJ
+	aGYnjA9Q528SeduhGs17isTzNRGNqUibR48+2pSfWHNEwdcqnBE+Rs99T7qrUYqkT94MOE
+	VmhxITjaU9zBl6/l023AA4PI/SbL4r2mVAh9j0oyBR3BqkSOPGKuTvON91oRE6KfwHiEdQ
+	H0jVC+WA6nmXLZ9HKDr3rWIkghUQSPiI/xrODFAg1MEkTqRjwLtZOJPUTZYwzM4xqCIGvA
+	2wzAZqyRX1n30lM4IrWPAHaN2cCVDI/y5qHL5gzfyAcOcTz77w9WJ1EJiQojRQ==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797622996; a=rsa-sha256;
+	cv=none;
+	b=LQunFUzCTzrCxXl0DAL52RZ3PNBDqL1YOG1PlQIrvmXsldTboba53Lz/Kx9YbxDSUu5NOT
+	5jgniMjyy0EZzLc4DRYRWsDw4NyP6njYMEh98hfxWFJuycG0zY+qlmoN+YB9qZWA42XLly
+	NO6QJRbh4p/xZuULYvRJuTLs+jz4E3eWRUJc0BEK8yd7tz1XC/YgkzDuH41VLUX5svjTo0
+	WrG93dfXEt7SG2QiEbvyIuqQLE9Abi4etFVV9N49aDyV9jEfZIWDsr4IU30W57Sh2oUTQo
+	Votzz5PxrAydcrUpT9M9F5XwugT5KdwMxp4hh8nhC23A9DFIo5nTTUXFsiv5gg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797622996;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=16+8LCeIYhepXOxrnPEAUwZe93KzIEgInoViAO/4tSI=;
+	b=GEzcv8t/LwIDdg2OF5CrWi488y0m7gJ0M0hCIP67EEgJwb6RcF1n0kRPWjpNBQynnDvOQq
+	CReo4hD0pN8kUNlkY0bfobms+wlyb66FzF9U4kRTyrrDXeTAfYb87vZT5C8HWgb1I3kjKy
+	W10CeE7GI4VTZudBFjkilrnvmm6hOy0w9x69fNBCz/UVyKBLDjID+t2nJl3/wHJdNVuK0H
+	pSsPyqZdESYQfTXnjiBaAxY3BEbuIFKvfoxwVLFqHeXE0OoA+Lz44AHsqyIWDtNYQz9WFN
+	6sPZyJ85a9/2+wg1CDpfTBHpO9eJHhjWxywA91Bg0ngtr5vRkB8cYv0SkIDtMQ==
+Date: Fri, 18 Dec 2026 20:43:15 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: netdev-bot+sinfo@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
+	linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net, 
+	kernel@pengutronix.de, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, 
+	stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>, Cheng Wen <wencheng@xidian.edu.cn>
+Subject: Re: [PATCH net-next 1/8] can: bittiming: register_candev(): reject
+ unusable bit-timing constants
+Message-ID: <20261218-married-alligator-of-kindness-05341c-mkl@pengutronix.de>
+References: <20261218143146.824403-1-mkl@pengutronix.de>
+ <20261218143146.824403-2-mkl@pengutronix.de>
+ <179761110537.382735.413853240680488253@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,59 +91,65 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="xbxaqsj6me4se2ix"
+Content-Disposition: inline
+In-Reply-To: <179761110537.382735.413853240680488253@kernel.org>
 
-mctp_pkttype_receive() walks the skb and passes it to mctp_dst_input(),
-which pulls the MCTP header and may queue the skb to an AF_MCTP socket.
-When another packet type handler is registered for the same frame, for
-example an AF_PACKET socket bound to the device for ETH_P_MCTP,
-__netif_receive_skb_core() calls the MCTP handler with a shared skb.
 
-mctp_dst_input() then queues that skb and __sock_queue_rcv_skb() sets
-skb->dev = NULL. When control returns to __netif_receive_skb_core(), the
-skb->dev != orig_dev branch dereferences skb->dev->ptype_specific and
-crashes:
+--xbxaqsj6me4se2ix
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH net-next 1/8] can: bittiming: register_candev(): reject
+ unusable bit-timing constants
+MIME-Version: 1.0
 
-  Oops: general protection fault, probably for non-canonical address
-  KASAN: null-ptr-deref in range [0x00000000000000d0-0x00000000000000d7]
-  RIP: __netif_receive_skb_core
-  Call Trace:
-   netif_receive_skb
-   tun_get_user
+On 18.12.2026 16:25:05, netdev-bot+sinfo@kernel.org wrote:
+> Hi!
+>
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
+>
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
 
-Even without an AF_MCTP receiver, the MCTP handler's skb_pull() mutates
-the shared skb, so the packet socket receives the frame without its MCTP
-header (3 bytes instead of 7 in the reproducer).
+No fixes in:
+- patch #4/#5: convert getsockopt_iter
+- patch #6: documentation clarification
+- patch #7: add new feature to CAN_BCM
 
-Call skb_share_check() at the entry of mctp_pkttype_receive() so the
-handler only mutates and queues its own clone.
+Fixes found by LLM, not reported by user:
+- patches #1...#3: prevent 32 bit math overflow
+- patch #8: fix statistics update in CAN_GW
 
-Discovered by an AI code review agent inspecting mctp_pkttype_receive().
-Reproduced the Oops with an AF_PACKET raw socket bound to ETH_P_MCTP on
-a TUN device alongside an AF_MCTP receiver. With the fix, AF_MCTP
-receives the message and AF_PACKET receives the full 7-byte MCTP frame.
+regards,
+Marc
 
-Fixes: 889b7da23abf ("mctp: Add initial routing framework")
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
----
- net/mctp/route.c | 4 ++++
- 1 file changed, 4 insertions(+)
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
 
-diff --git a/net/mctp/route.c b/net/mctp/route.c
-index 96fd75ea791b..743481d8890b 100644
---- a/net/mctp/route.c
-+++ b/net/mctp/route.c
-@@ -1344,6 +1344,10 @@ static int mctp_pkttype_receive(struct sk_buff *skb, struct net_device *dev,
- 	int rc;
- 	u8 ver;
- 
-+	skb = skb_share_check(skb, GFP_ATOMIC);
-+	if (!skb)
-+		return NET_RX_DROP;
-+
- 	rcu_read_lock();
- 	mdev = __mctp_dev_get(dev);
- 	rcu_read_unlock();
--- 
-2.43.0
+--xbxaqsj6me4se2ix
+Content-Type: application/pgp-signature; name="signature.asc"
 
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCayWM0QAKCRDMOmT6rpmt
+0j+AAQDPirEdy9U18btrWt6opl6ZhMSEeQG7bpQy1euCyWbZOgD/T7mwH6h/MjXN
+owdd1l8mVnbrMeo3OyQ+lafAAS2PUw0=
+=nv3c
+-----END PGP SIGNATURE-----
+
+--xbxaqsj6me4se2ix--
