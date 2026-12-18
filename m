@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797627609;
-	b=QPcNWjILTRLAAz8VQiBCQ9UcLMTfw79TdMjY7CIO9mF+dWU+KaeRfVplxQOUqsP8Wok3
-	 XI04ls9OO3hkwx4tE5VdgJLx7rqjjoNS55hOkCOZsz4p2zLT4I4naSGlcR0jAGA1FX7Aq
-	 9FF8k1vHzECum8jmB2z7CGdXUOzBANAgwClueQI0Mms0OCs9iur0fQ0Yx5cRaO2nMGYiw
-	 eMJoTRYgu3AjDFJzkOW5ZLcXIN20CL4AQ8oM/wBmCrEVmH/e11uNP43TTElimU6OdA3oh
-	 qJrj+JOMSUz3Jp6Fxg5va2lBFA5DrwiFW2EguKgJxK53b4L9RHYtL5QtGgGKfj9Nedw==
+	t=1797627608;
+	b=TMOgeR626e7Se/p6ebJrzUKFCBkoAUb626EnzfX4uIVu02V3XHqdGRciOzPy9txVCnJW
+	 sMliGjpEF6cUdjjVUxfGxfEhoZrYoybAh3asc98YMNGwSZViCbzbSgLWlBdyaeQNMrhHd
+	 hxMzuWbJiPrIxfL3qA171DTqjUQvkBs27hUiiXMxb5sF6fsap+CBmuia7Fr4d8hefRDug
+	 J3Ucb8Z2uuuA2hItXfAbRnzw7uYxFjWysYzj4Mof9usyicf0RCiGC+4zsRaf/ghoNFDAT
+	 hCePzVoLbDKJdPsTmzgiaHXTjP3+7yDA+HdhIUjuU6FZTSWRxAgBlcqlNupmV0/vTFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797627609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797627608;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=mRo/GXxpmze2m3cy3XGksf2ZiBmGuhBcMGeZyLmsv3I=;
-	b=Q3+YfhWAlm1lomdMXy5OAHxgsWEu0Ojpg2hDf/KCUd8UaArIjjHOve7jG2A8xdsNbJP6
-	 pyG+fqfM5G+aReV1e7aknfPDu1dGl6csN6UesLJ2rF/hyz+c4hSm+jS5c7TN0f/wREC4T
-	 CCj0/+BenFYv+u1J+bgC7zNoaeCU/phOAwv7h9EZODzWVHIIdIhqTyocFEIkQwjamIdLL
-	 Vc04tAYzOxKmDIsfq0Ul6FP2XzkPqBBiI896bPtz6traec9sHOgpN+S2nz0DzRRI/GP/T
-	 zZhsYCE9dyYMS+Pbf01O8q1RTg3N+EiX5X55N1mtVSRgyQfQ3PdXpHtPBJ8a7i37FNA==
+	bh=XRuMcMoXq4H8Db8HocR8Xq8n0YCAoWYTmJpF3dbSyHY=;
+	b=dnX7MF9n3QqbzExsIGR8y3z4B73ArJbZgiHX5uaJxIe83y2wlrA35BeOz6dQhyFOuB8y
+	 nBnodgq12A2n+p80uDC89HueHAZwNcSU5w8m75CzyC5HJp5S9tsUPwSZ4gCmuHSgQ8nH3
+	 6oKtMAiumhTVF3aaKUpUgpUpAcR/QEZp8pArBvETrdtw85VZazIPHXPMimFmPbKlNy5bQ
+	 Epgwz9MXkwloNc2z2+d1+j49ET3cH4JX0z4rlJ2PvIDv9F6QjF778lvLRXHwJ6gpXkalY
+	 uKzXs0dxktKbPoy7g7MJtvHZtUUn4/vZfK5Y/Y7xIpKygyrbIrbM7Cva65oksmMfzyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEaLX7zz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bcy532Jw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2997606A336;
-	Fri, 18 Dec 2026 21:00:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3593606A695;
+	Fri, 18 Dec 2026 21:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEaLX7zz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4005D1F000DE;
-	Fri, 18 Dec 2026 21:00:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bcy532Jw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC8711F000DC;
+	Fri, 18 Dec 2026 21:00:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797627609;
-	bh=mRo/GXxpmze2m3cy3XGksf2ZiBmGuhBcMGeZyLmsv3I=;
+	s=k20260515; t=1797627607;
+	bh=XRuMcMoXq4H8Db8HocR8Xq8n0YCAoWYTmJpF3dbSyHY=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=eEaLX7zzO81/FFH7hJhXC5GLI2DWCSwsZTcDc2i8MauUScis8m0O3naguqMNhuYFA
-	 gtip/Q7RRtuo0e6KLqK1X00zf2BDPnn2OmSqh0JZ/kouyhXL6tvkswEbkD6csC3KLv
-	 FOx/5NOSZvEYWtZa/bRknYYc80RaBM/meWsy7G5l3HDHgq7usbZ8q++ZmHrzMM6BxG
-	 ct9dLHxa65MLLj3ON7/37vASsyxmvwoeOtOs+NIA5zK0ZJy4z6V2DyVV+lu65Msms4
-	 Wk0V22g1sdaDxQH8alxShMoLGlgZancPVULNDKTcD5V0x+bVNyh6Y5mVqQrQ00PSUb
-	 4CJErSm/c02Fw==
+	b=bcy532JwoDITRMFTJdaHgSjU9awy/sLa0qgmC6Nlcnen6XMpnbaNWRLA7Ur1uFf9r
+	 AhqBozpPmc5g300bZ8Tp2r9VgzQ70HaQXKSBc9OVT4jUwAIe35Su9IOSJ4+8Okrdxu
+	 RziKZKJPY3081Ow+ZFPbgOKPXd+gaeQ5MzLbbJrxt7gki3ldwrIe8splONtjtWMv3d
+	 zfJcrFyOoreg63RV6kH+D6pawOXUDSuxOa7Rm8Iq2a0dd7brXhmIJ+0NPkQpi5SpBY
+	 AgYnHLRTuM3pvuneFsJMXyK0ifi5RNSVW6svNIK5s9bLKddCfWV7O0h3+9lkUNhBLe
+	 KnKCa70mP90SQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32A04392ED58;
-	Fri, 18 Dec 2026 21:00:09 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACD43392ED58;
+	Fri, 18 Dec 2026 21:00:07 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,38 +54,43 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: pull request (net-next): ipsec-next 2026-12-16
+Subject: Re: [PATCH net] bna: Keep debugfs accesses within the device resource
+ lifetime
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179762760774.1954768.13110875737604668791.git-patchwork-notify@kernel.org>
-Date: Fri, 18 Dec 2026 21:00:07 +0000
-References: <20261216082134.3557581-1-steffen.klassert@secunet.com>
-In-Reply-To: <20261216082134.3557581-1-steffen.klassert@secunet.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>
-Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- herbert@gondor.apana.org.au, netdev@vger.kernel.org, ipsec@lists.linux.dev
+ <179762760626.1954768.10213914494732414640.git-patchwork-notify@kernel.org>
+Date: Fri, 18 Dec 2026 21:00:06 +0000
+References: <20261212071241.166589-1-23159100078@stu.xidian.edu.cn>
+In-Reply-To: <20261212071241.166589-1-23159100078@stu.xidian.edu.cn>
+To: Shuo Qin <23159100078@stu.xidian.edu.cn>
+Cc: rmody@marvell.com, skalluru@marvell.com, GR-Linux-NIC-Dev@marvell.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ stable@vger.kernel.org, linux-kernel@vger.kernel.org, byu@xidian.edu.cn,
+ wencheng@xidian.edu.cn, 26031212453@stu.xidian.edu.cn
 
 Hello:
 
-This pull request was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed, 16 Dec 2026 09:21:22 +0100 you wrote:
-> 1) docs: xfrm: Fix the two aevent sysctl paths
->    Fix the sysctl names in the async event documentation, so the
->    documented paths match the ones the kernel registers.
->    From Karl Mehltretter.
+On Sat, 12 Dec 2026 15:12:41 +0800 you wrote:
+> KASAN reported a use-after-free in bfa_nw_ioc_debug_fwsave() while
+> bnad_pci_remove() was tearing down the device. The debugfs callbacks
+> can still access IOC buffers and registers after the driver releases
+> them. The same ordering occurs on probe failure.
 > 
-> 2) xfrm: check state validity under lock in xfrm_state_find()
->    Move the state validity check under the lock in the state lookup,
->    so an invalid state can't slip into the output cache.
->    From Tristan Madani.
+> Publish debugfs only on paths that return success, including the
+> diagnostic path taken when bnad_ioceth_enable() fails. Remove the
+> entries before releasing any resources in bnad_pci_remove(). Keep
+> conf_mutex unlocked while waiting for active callbacks to finish,
+> since the driver information callback takes it.
 > 
 > [...]
 
 Here is the summary with links:
-  - pull request (net-next): ipsec-next 2026-12-16
-    https://git.kernel.org/netdev/net-next/c/a9a61c11ba4c
+  - [net] bna: Keep debugfs accesses within the device resource lifetime
+    https://git.kernel.org/netdev/net-next/c/d1f0612dcc29
 
 You are awesome, thank you!
 -- 
