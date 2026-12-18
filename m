@@ -1,68 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797597455;
-	b=qoSUPWhHGD1sRt/lmHvVIO2OaXADrjI6b2Vd//vFtLR84L1IGi9lH0WHyqPU4ywgzDme
-	 PsDmuT5GKWM4DShaKEgAHXepR601Cv+uCcQomW/8zBA3+VDGT5JmUn3BKhd+MOGCVABhX
-	 9j/wPU5pZJ9eWJ9SrakgtkaZdyQZiqcg8CKe4apdU3yb/jVtMr6oVPRLPlJcvoY4cm9wG
-	 2fszE5dolic/coB8QvrOvG+/BU1HJS1Zy1injD2DvW8FFn2mc6RTfOBCmO5j93EiOzMCW
-	 5gZbJQHy08czm43kVY/+i4i2lFto6KGmjD+Pvo9JfMxdTVPeWv4NTwZtjlp+CD189PQ==
+	t=1797597848;
+	b=FLuBzbsvmXLRBdicqsll1gGoYdADFBfLSMdOwlw1IvoAZ5zt+iCLjVfq69AcpgEp0aCo
+	 J4MjHhRf7ciskEGLqI+37Wd6kh3BIA9wAYx+s7RsH8i7dFFYSQFBRZ7ctjRul141ACJN8
+	 Cv7WLDe0VpU3W684nC3K3eaaQIqCjP3gYVhp4n7hZKypTxfjrmY90ms0MM1iFS5OTbveN
+	 5Bqa4CTdjZ9fLnV/Sf+UePL0wAMHlKqrS22cxghMHx4PBdrf4kYbEVehakwaoZTSXOhNf
+	 XVix4aDJJkCFGG1lWB8ocxSx4AkvEC80lRTXhtUbAjShS4dFyp+zYUC/MDKZ29Ox4XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597455;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=kePrHxSu3rHs2lnr6d/UW3tnw4U4/emBI36RtqNeMi4=;
-	b=0Q6vyd3Otz0GAWlJ7A7/+ciFLWKwzxFQA8BxBYwFbQO0F0/UyOFqwTy18ZUvvhcQIIVn
-	 v87+OlZO5ge+o672r1GiIVBN8P7mJ5a5ndyhZGh9X/mO7OZXvaHH8/uWLvBdDzDoI8aUG
-	 vI5DWtw4iTy4STOa+X5tT7C4aVOCoMh+HZfM4rwHSIzyST6DiJ83JPF1M0DWm6w3qvcrY
-	 P7CKLoQ53dx3usVrEVSvdCNqh4rRMwmYdOfhY+ZrsdAPlKz6m5vMdwd+y9EMUNJVZZGVo
-	 0lYsm9FQpHJ/f7+Z+YNJqHwfQO/94T/qihccwzRqRnWo4xF2KBYJMjM0KEEgczvFmKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797597848;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=/9VszhCV+6/F3m6TCiNPtQJ3Mu0loRDo/0mtkwb7bFU=;
+	b=qT4bAqv3teITVurl4R2GhwFispwn+vGhx1I8sJP+u2nh6+de+nvwl1dc84/IHPBhR7Zt
+	 SkXPtCKjHKusfI4UH62jVT6UkNNykslxhd8J4dO3+VM4pRsm4Q9v/Ed8FKB1DretKF7xW
+	 ljNH3a0hZILU8YJQf4N5DUR/CJ713EzJ17zX7Is9zlCafdxKiWqg+Oa6GzLaP6nh1Bxdv
+	 I8KaJ/R+uC22zPb/NFqjqdTVytIffgoN9sOvembFuFfIrRJ97BcB9XhD5SmxysxU4YUcJ
+	 hLprbuEpX0GYbKIO3lC732DTDA4iyXj2GG91kbLM8VlNILJUe+cGcNgj3U8EfCb/9Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hXpoUsez;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Y02YmqDc;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 857FC606A68E;
-	Fri, 18 Dec 2026 12:37:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 857FC606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AD21606A6A0;
+	Fri, 18 Dec 2026 12:44:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AD21606A6A0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hXpoUsez
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ke
-	PrHxSu3rHs2lnr6d/UW3tnw4U4/emBI36RtqNeMi4=; b=hXpoUsezpQNe7y5Mw8
-	86xIYLqt9289KF9xewZZst1705z/HddZAIHhahUyV6gPMK5ksyCy/trNG4Q9sikK
-	sVNzqQJEka+giv63djMsCYbrxQJeuJ45IMWU19VaIZ9FVpayO5oNKgUzCLPVsskX
-	JKv8EesyrW98cjS/t4ck67DJE=
-Received: from DESKTOP-0ABENPP.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgDHD7S_KCVrHZ8SMg--.6186S3;
-	Fri, 18 Dec 2026 20:36:26 +0800 (CST)
-From: cheng-zhongliang <codelogic@163.com>
-To: netdev@vger.kernel.org
-Cc: bridge@lists.linux.dev,
-	cheng-zhongliang <codelogic@163.com>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	"David S. Miller" <davem@davemloft.net>,
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Y02YmqDc
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=/9VszhCV+6/F3m6TCiNPtQJ3Mu0loRDo/0mtkwb7bFU=; b=Y02YmqDcQkrCxn4lkr5yWH6pZC
+	cgVzsDJUv/vhE1ISPZ7Y94om4W5nRQ4tYRqD4hzOXcTjIOEqGVusgHDmWUL/DMyNSXXlnblUyUPom
+	5XnUD9GCFfq5yCiCfAtexYD/DxNgX10pPkxJESDvm7mebm9MtzX1xbaCbj2nm79wI800=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xeXJR-005tJp-Qk; Fri, 18 Dec 2026 13:43:53 +0100
+Date: Fri, 18 Dec 2026 13:43:53 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Xiang Mei <xmei5@asu.edu>
+Cc: Thangaraj Samynathan <Thangaraj.S@microchip.com>,
+	UNGLinuxDriver@microchip.com, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net 2/2] selftests: forwarding: test FDB sharing for an existing VLAN
-Date: Fri, 18 Dec 2026 20:36:12 +0800
-Message-ID: <20261218123613.12752-2-codelogic@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218123613.12752-1-codelogic@163.com>
-References: <20261218123613.12752-1-codelogic@163.com>
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, co+aeef9ea503bbb0ee@bugs.sh,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net] net: usb: lan78xx: reject RX frames shorter than an
+ ethernet header
+Message-ID: <9652d2cd-43b9-418d-b443-092c9796fccd@lunn.ch>
+References: <20261218071613.496639-1-xmei5@asu.edu>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,67 +68,12 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgDHD7S_KCVrHZ8SMg--.6186S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW7uw1DWw45GFWUCFykAFy7Wrg_yoW8ArWkpF
-	WIg3Z8JrW8X3W7Xan3Jrsavr4rZw4kJa1FvrnrX34vyr45XFn2vw4DKF12yrnruFZaqFWS
-	vr9293WkGF15Aa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zNiifUUUUUU=
-X-CM-SenderInfo: pfrgvzprjluqqrwthudrp/xtbDAQpgQGslKMp-WQAA3h
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218071613.496639-1-xmei5@asu.edu>
 
-Enable fdb_local_vlan_0 on a VLAN-aware bridge with an explicit MAC
-address. Add a VLAN to a port before adding it to the bridge itself.
-Check that the local FDB entry for the bridge MAC is present on VLAN 0
-and absent on the configured VLAN.
+> Fixes: 55d7de9de6c3 ("Microchip's LAN7800 family USB 2/3 to 10/100/1000 Ethernet device driver")
 
-The test failed on the original kernel due to an extra VLAN 2 entry
-and passed with the fix.
+How did you decide on this commit?
 
-Signed-off-by: cheng-zhongliang <codelogic@163.com>
----
- .../net/forwarding/bridge_fdb_local_vlan_0.sh | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
-
-diff --git a/tools/testing/selftests/net/forwarding/bridge_fdb_local_vlan_0.sh b/tools/testing/selftests/net/forwarding/bridge_fdb_local_vlan_0.sh
-index 694de8ba9..151cdcbbc 100755
---- a/tools/testing/selftests/net/forwarding/bridge_fdb_local_vlan_0.sh
-+++ b/tools/testing/selftests/net/forwarding/bridge_fdb_local_vlan_0.sh
-@@ -27,6 +27,7 @@ ALL_TESTS="
- 	test_d_sharing
- 	test_q_no_sharing
- 	test_q_sharing
-+	test_q_sharing_existing_vlan
- 	test_addr_set
- "
- 
-@@ -366,6 +367,27 @@ test_q_sharing()
- 	do_test_sharing 1
- }
- 
-+test_q_sharing_existing_vlan()
-+{
-+	in_defer_scope check_fdb_local_vlan_0_support || return
-+
-+	RET=0
-+
-+	adf_ip_link_add br address "$bMAC" type bridge vlan_filtering 1 \
-+		vlan_default_pvid 0 fdb_local_vlan_0 1 &&
-+		adf_ip_link_set_master "$swp1" br &&
-+		adf_bridge_vlan_add dev "$swp1" vid 2 &&
-+		adf_bridge_vlan_add dev br vid 2 self
-+	check_err $? "Failed to configure bridge and VLAN 2"
-+
-+	if ((RET == 0)); then
-+		check_mac_presence 0 br 0
-+		check_mac_presence 1 br 2
-+	fi
-+
-+	log_test "802.1q, FDB sharing when adding an existing VLAN"
-+}
-+
- adf_addr_set_bridge_create()
- {
- 	adf_ip_link_add br up type bridge vlan_filtering 0
--- 
-2.43.0
-
+	Andrew
