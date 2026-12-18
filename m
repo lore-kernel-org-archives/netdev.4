@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612480;
-	b=T9l2ZqHbormRu14uFh8yfamZrxSfZbV+W62CnTcCXEKql0vWanizhZesE6v5cmR0cv2V
-	 bVO40wccMzinVZTF1JjdFBypeDw22ehk1b/12pZMpJmrLaPzEdoI4bZ5OpacyiTeBkMhU
-	 QJZCkQxFyddWsHjLjXGRj2M3AfEpyscyy6eR1C/JTIDtO6powbG6jhvAhlPo9Xbmiy7j3
-	 neSk4y3DTdeYBTBA1INHF9tYVD79Ix4dMZfpxFEqetSGPA04EvVJ+X9szzqwEjOfdy3Jz
-	 qkBtR1BVoQyN9/gvh4fkXyR2QTJOoFyjkhJc5jZ96dZ8N3nZlw/GNex9jX2pys2dfpQ==
+	t=1797612505;
+	b=YrXzPUGOFmeft7KSs1fL3PH441bfA+PLjw8pMsLGhdKbou9xP6BqucT5PGO40iIFgOG5
+	 qOBh9sm+HxbgROTpJevPmHY0BEUSittz2QHpL+3lneZrbO+d6b+NMH1OYEzkv6VgMCRau
+	 YmT33pNIFbQCjbTkADejNL3vcO8XW3kB9Yjw/MPG33yhaj6VZfcDBFS2r+lXBPiNUPD8J
+	 s55ptxuO0dL/S5+bB/3UwZN6Gps6YWgb0hyJlivqQfVfv8b1hXOeT+iveL55ikqzJWVCz
+	 iTehSgERHsLYVmLLiZMDOv516+7HQj5+/3weqvYWEUFy4UZPPeYWMO1f1P1ZvHthjxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612480;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612505;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SI+w9E0h8sARKkim6PzHzFC8gYa/nj/MABTQ7XMjzIU=;
-	b=fwzHblPJbpZSQbfo57U132WjRAXM9jxA3Qae3WsHOOXLYlW8/NHl9tIsCt+e3x80LBkv
-	 q71B9MM/rYR3o0RfvIk3/hQ/i2vB9aqwQRoN6TiLGMkPVnbCDlPQWZM1bjp2U5cB46qko
-	 W8sshRwsCnLUUG4SaUwXLqB5MxwcNDdxrxIIVjnOlfKRr0xl5XY3SrgyBAqUgfFoj35ds
-	 XZY4Iagk/CImclkLOBn573czn+3/A5o91/a1cryAD5MPNKgWRYyhkDgWEQeOfMdoYH5al
-	 USgAYDdhZZyVISEVaOR5C/p2jqVk3P4EGN7NH38+cj4asZhBx7dEKZ5ph2fvxSyAvcw==
+	bh=9d+bigYXsqOqd8KCYzQ5E7XiLjT1hi0aoCzlR6b5JXU=;
+	b=LF0KYdL4HkEC85nUBY1fvFD+Uw6zUWG05pf+5ehFr2sL9TsjFiPl/qVjWA5RUvcNATS+
+	 mZRJcBW8jCyp0WL2JA1fs5avBqpMCMyDLjAnkp2obyHvQj+v545rxssNx5xpfQ7ySBVx2
+	 AHlwHbj6F4p9Yz1Uv31hc9oRcjfVJyzXwpIiOwf4Tepkx6n58zv/xJq0MAahI3DjkU2QO
+	 EAQj9pM74wnkDmGUkyMWW5RhrgZag2k43hXDh4SiiJzCjHFaqIBvGEVXGOYZCXtho9N2t
+	 fNYn7VTKmyE5LC+EbA7hi3jEQCkO/6Ggb+mGBMzX/zO3UZjCzXeOIDPAnxRx5XgD3LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfU+vrcb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VJzNh3xf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 339A4606A698
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 16:47:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1BA7606A685
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 16:48:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfU+vrcb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFBF51F000DD;
-	Fri, 18 Dec 2026 16:47:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VJzNh3xf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 628C81F000DB;
+	Fri, 18 Dec 2026 16:48:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797612479;
-	bh=SI+w9E0h8sARKkim6PzHzFC8gYa/nj/MABTQ7XMjzIU=;
+	s=k20260515; t=1797612505;
+	bh=9d+bigYXsqOqd8KCYzQ5E7XiLjT1hi0aoCzlR6b5JXU=;
 	h=From:To:Cc:Subject:Date;
-	b=CfU+vrcbYeUr0LiGD1iuSRoIH5pOP+UiXQoC3eobAmKa1inFKQEGw2aPWTACe3yQG
-	 rwVCgV2TWfk94PtOvbhcz7ByOlv6SgFtBaxe8GAVKDllr8asVI87efWh5ZQ8w/M6Xk
-	 viYEuusHTRlYGoZmvwBvicqm67yT+8dCO399EyeEEQb7h79g93Hecmgjir/e99TgSj
-	 ddrnrVneKcd2eS9Fp0tSrGLJuEnZEN3IwU+3yiGEminYyre/H+zbp2EAD6TIrESP6+
-	 7hW0jaYaR1vTYUgGMCHFGsyGcF8/Ok4YU2z3sq4tINKkYScD4Zsg8DbpeBDX2Zf/vs
-	 9l8VJ20aYfNrg==
+	b=VJzNh3xfgpaj/8EaLelwM4kejnEj1LR5n8Z3ztV4uFEJ8HKkW45Echj5O1cu+3zij
+	 r27MaC94BNF80PFb5qjDsKatE3LCby5SZN+VB4SnpFhYuclL/4jbskoPJ0aaZv30/X
+	 P1b56h1GKDqtxXYNrdeEH/Ds8QwExwAHfsVCa5wXPMzUdaUdczj6mGS7bq7LcU8qC5
+	 knmwc6joXH6uGnlDzzLodD9WqwIL0Iv/T332Lr5SnUWaMK2ylhgiCq/5FkobW/9Qcz
+	 yHoZfrtSvoYEicM26yewKP2dxofi+eCYSOeYE0kykIz7t/UF1BDgwm77rWjZI+76bS
+	 /v7bxgaBItclA==
 From: Sasha Levin <sashal@kernel.org>
-To: Shahed Shaikh <shshaikh@marvell.com>,
-	Manish Chopra <manishc@marvell.com>,
-	GR-Linux-NIC-Dev@marvell.com,
+To: Sunil Goutham <sgoutham@marvell.com>,
+	Ratheesh Kannoth <rkannoth@marvell.com>,
+	Geetha sowjanya <gakula@marvell.com>,
+	Subbaraya Sundeep <sbhatta@marvell.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org
-Subject: [PATCH net] qlcnic: don't sleep under RCU in qlcnic_restore_indev_addr()
-Date: Fri, 18 Dec 2026 11:47:57 -0500
-Message-ID: <20261218164757.3544212-1-sashal@kernel.org>
+Cc: Hariprasad Kelam <hkelam@marvell.com>,
+	netdev@vger.kernel.org
+Subject: [PATCH net] octeontx2-af: npc: Fix lock order in the read base steer rule handlers
+Date: Fri, 18 Dec 2026 11:48:23 -0500
+Message-ID: <20261218164823.3544575-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -64,57 +66,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-qlcnic_restore_indev_addr() holds rcu_read_lock() while it configures
-the IPv4 addresses of the VLAN devices. On an SR-IOV VF this ends up in
-qlcnic_sriov_send_bc_cmd(), which takes a mutex and waits for the PF to
-reply, so the task sleeps inside an RCU read-side critical section, for
-example on "ip link set <vf> down" with an addressed VLAN on top.
+rvu_mbox_handler_npc_read_base_steer_rule() and its cn20k twin call
+nix_get_nixlf() with mcam->lock held, and that takes rvu->rsrc_lock.
+rvu_detach_rsrcs() holds rsrc_lock while rvu_npc_clear_ucast_entry() or
+npc_cn20k_dft_rules_free() takes mcam->lock. A VF reading its base
+steering rule while another function is detached or reset can deadlock
+the AF.
 
-Only hold the RCU read lock for the VLAN device lookup, and keep a
-reference on the device while its addresses are configured.
+Look up the NIX LF before taking mcam->lock, as
+rvu_mbox_handler_npc_read_default_rule() does, and fail on a lookup
+error only when no steering rule targets the VF.
 
-Found with slockdep, a static lock-order checker. The might_sleep()
-and lockdep reports were reproduced in an x86_64 VM on a modified
-kernel: a test harness added to the driver registers a stand-in SR-IOV
-VF without QLogic hardware, and the "ip link set" case above triggers
-them. The fix was tested only with that harness, not on QLogic
-hardware or with selftests.
+Found with slockdep, a static lock-order checker. Lockdep confirmed the
+inversion in an x86_64 VM, with test-only code in rvu_af that runs the
+non-cn20k handler and rvu_npc_clear_ucast_entry() on a stand-in AF
+without RVU hardware. The fix was tested only with that code, not on
+RVU hardware or with selftests. The cn20k hunk was only built.
 
-Fixes: 91b7282b613d ("qlcnic: Support VLAN id config.")
+Fixes: bb91f7547f79 ("octeontx2-af: NPC: Clear Unicast rule on nixlf detach")
+Fixes: 4e527f1e5c15 ("octeontx2-af: npc: cn20k: Add new mailboxes for CN20K silicon")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c | 9 ++++++---
+ drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c   | 8 ++++++--
+ 2 files changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
-index 23ae76ca81dbe..b455459226d08 100644
---- a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
-+++ b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
-@@ -4082,19 +4082,22 @@ qlcnic_config_indev_addr(struct qlcnic_adapter *adapter,
- void qlcnic_restore_indev_addr(struct net_device *netdev, unsigned long event)
- {
- 	struct qlcnic_adapter *adapter = netdev_priv(netdev);
-+	netdevice_tracker tracker;
- 	struct net_device *dev;
- 	u16 vid;
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c b/drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c
+index 7a2a2e7335e0e..f25efe398c64d 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c
+@@ -1513,7 +1513,7 @@ int rvu_mbox_handler_npc_cn20k_read_base_steer_rule(struct rvu *rvu,
+ 	u16 pcifunc = req->hdr.pcifunc;
+ 	u8 intf, enable, hw_prio;
+ 	struct rvu_pfvf *pfvf;
+-	int rl_type;
++	int rl_type, lf_rc;
  
- 	qlcnic_config_indev_addr(adapter, netdev, event);
- 
--	rcu_read_lock();
- 	for_each_set_bit(vid, adapter->vlans, VLAN_N_VID) {
-+		rcu_read_lock();
- 		dev = __vlan_find_dev_deep_rcu(netdev, htons(ETH_P_8021Q), vid);
-+		netdev_hold(dev, &tracker, GFP_ATOMIC);
-+		rcu_read_unlock();
- 		if (!dev)
- 			continue;
- 		qlcnic_config_indev_addr(adapter, dev, event);
-+		netdev_put(dev, &tracker);
+ 	blkaddr = rvu_get_blkaddr(rvu, BLKTYPE_NPC, 0);
+ 	if (blkaddr < 0)
+@@ -1527,6 +1527,9 @@ int rvu_mbox_handler_npc_cn20k_read_base_steer_rule(struct rvu *rvu,
+ 		goto out;
  	}
--	rcu_read_unlock();
- }
  
- static int qlcnic_netdev_event(struct notifier_block *this,
++	/* nix_get_nixlf() takes rsrc_lock, which nests outside mcam->lock */
++	lf_rc = nix_get_nixlf(rvu, pcifunc, &nixlf, NULL);
++
+ 	/* Find the pkt steering rule installed by PF to this VF */
+ 	mutex_lock(&mcam->lock);
+ 	for (index = 0; index < mcam->bmap_entries; index++) {
+@@ -1534,9 +1537,9 @@ int rvu_mbox_handler_npc_cn20k_read_base_steer_rule(struct rvu *rvu,
+ 			goto read_entry;
+ 	}
+ 
+-	rc = nix_get_nixlf(rvu, pcifunc, &nixlf, NULL);
+-	if (rc < 0) {
++	if (lf_rc < 0) {
+ 		mutex_unlock(&mcam->lock);
++		rc = lf_rc;
+ 		goto out;
+ 	}
+ 
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+index 7fadd0e1329cb..1285928ec96e4 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+@@ -4339,6 +4339,7 @@ int rvu_mbox_handler_npc_read_base_steer_rule(struct rvu *rvu,
+ 	u16 pcifunc = req->hdr.pcifunc;
+ 	struct rvu_pfvf *pfvf;
+ 	u8 intf, enable;
++	int lf_rc;
+ 
+ 	blkaddr = rvu_get_blkaddr(rvu, BLKTYPE_NPC, 0);
+ 	if (blkaddr < 0)
+@@ -4352,6 +4353,9 @@ int rvu_mbox_handler_npc_read_base_steer_rule(struct rvu *rvu,
+ 		goto out;
+ 	}
+ 
++	/* nix_get_nixlf() takes rsrc_lock, which nests outside mcam->lock */
++	lf_rc = nix_get_nixlf(rvu, pcifunc, &nixlf, NULL);
++
+ 	/* Find the pkt steering rule installed by PF to this VF */
+ 	mutex_lock(&mcam->lock);
+ 	for (index = 0; index < mcam->bmap_entries; index++) {
+@@ -4359,9 +4363,9 @@ int rvu_mbox_handler_npc_read_base_steer_rule(struct rvu *rvu,
+ 			goto read_entry;
+ 	}
+ 
+-	rc = nix_get_nixlf(rvu, pcifunc, &nixlf, NULL);
+-	if (rc < 0) {
++	if (lf_rc < 0) {
+ 		mutex_unlock(&mcam->lock);
++		rc = lf_rc;
+ 		goto out;
+ 	}
+ 	/* Read the default ucast entry if there is no pkt steering rule */
 -- 
 2.53.0
 
