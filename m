@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797589247;
-	b=V7sYXnp+SNeepGRuZbxoprZ+ZUHVKJI2C/aAauZqDUElWSjM16LRwXXWNFSdqaC/1HHv
-	 rO+Jw2nhaHsGoTDHtTr9ffMoNTip9JGiM1tVS0TWN3bFn1er+hvkM3irceMkp6vb8DrDg
-	 TeYTQkWlsxLuxoI3c6RKf3qsql01XTi+E5nAwmusXAo/7fLclt4z9l+LYySl8UYenMIC9
-	 8OygZK7dpzjawG++qhivYu2jSIsriCS3942ke0MNX0LczbgOv9lUSTo3T0KFNJ/aSYBYG
-	 UmXr112ywEdKOT/yQbt/5mTy3jS4Hlfbzjus3PUenSC7OvmobhoueXRtrjuVZ84nlLA==
+	t=1797589248;
+	b=BlDcWT22DcAJNo/o6XAlfS0hwgbhXlWwmYPSMKYe7OK1rkjFfMkV+1ulb+eHjUL6KcwE
+	 Dbqk0cJuyfO14lILePq7XdA3sx4xTVOyzsstjnRIbkwqb3aREk1kR+zGTfYhQLjC7Z+LU
+	 SpJZWobrST4Ow7EwRx4x3ggn5I159MxHiAu5HzYOakoyxRGnzDbaIIzLNwuvKb1ytifKc
+	 9ns4FBWixwjEA8wUHAy7euw51H+KokWDk20pwdhJ4bLBr/XE8bkPlpIEmtXiN3aJ7aKoV
+	 Bm1piNAIVZleMaceIGnRl8v+Y6g6FgYhnQEFBu03m9XBU6qoyru/lyTizvi2FwBn79g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589248;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=coqr5ZAjyPToUQXvBv9EeL6gXOwiapBAls6fJVTPKZg=;
-	b=n5up/1hktkx3BoEOYfHsJEWra6SPH3ljEVij127NzUZsYTVZvPrYwfOh2UXv2zEs/5MH
-	 JzITkVi/ykZUXAj1kdHsU057HjI6qRU5uh0X02P8jDk6QKQ8t/dXbGYX2yDEM2FlazCEZ
-	 kutToiiNzL5t+bH+VlY/IImXQKxo3MhMEn/JeYe8HNtjeIzN6VrBhaF6jRwcCidYXXnAg
-	 53a8piyou9kc2LYVokHYZBzlZG0rS/INslNMgfn9owzCydjmSS2beRiNEMmY8ksV/w7yl
-	 14DmBvMmqUr9idjpA2rYdI8opB0AqSFr0d/yn20EDECVw6jqVqLp9xxWd5p7Hrl7mGA==
+	bh=6G+/AuoMi7sn+vQXqcaOUcrwvr1jRSmQH82PqRnpUv0=;
+	b=ppKKrG1rwckdmOj16Ilt27qd3s6Qpogrg5EgsN6wQrw5ty4O/uQZ0og4jQgz7LgyLM27
+	 /R0+VJnEc/OWQimuabWuK4WqSIcl6aIEO+UYaFOGTHXjd3MCwRDu38fUz7t+utnb1wAVI
+	 IbU4LIlydzNHBgOtkjR2Fv4Azpsi9mA97YUrzslPhpAjMZgvKxJ8S1BtlTKcAD6MzFp4p
+	 KCdfn8s+bwt7Vlf8Bzs+0XgPxUN66zaJNFZRFFu3YOhyaVv5yj169FkCPgTNeAkKkgITI
+	 YvaFfPObtUxGZTbpAqTPZR628k1BwM3TWWfZ2Jm6lt9eEAGOoeA9ZbXF5XKyXUwzxag==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FsEelE1u;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=MwCTNnB+;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48A2C606A33F;
-	Fri, 18 Dec 2026 10:20:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48A2C606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CBAA606A6B9;
+	Fri, 18 Dec 2026 10:20:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CBAA606A6B9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FsEelE1u
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=MwCTNnB+
 Received: from pengutronix.de (p20030102af17cb00ce3a85e7338f6e9b.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:ce3a:85e7:338f:6e9b])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id EFBB8205BCF;
-	Fri, 18 Dec 2026 11:20:39 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 91D50205C5C;
+	Fri, 18 Dec 2026 11:20:41 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797589240;
+	s=20260414; t=1797589241;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=coqr5ZAjyPToUQXvBv9EeL6gXOwiapBAls6fJVTPKZg=;
-	b=FsEelE1u+RCmryNsRt4U2eUU/AgAaqmfvarV/Bgyt5AVPsWEhAkn80tw1wcBhnRvvar5Je
-	+Qx8nKF2LR8Ydsj7gsl4s578lzJHdX0MPpHDBb8V7oGl+7Z7q7Vd0SRvlbeXE0DwXEFvIk
-	crYxTbVz7j9+lpxEoaf3JKnHggrCtJj9HjwZl2zkbYuuzZLus24IjM+DidyXatwQ7gKOhX
-	8oobdmMY1pG6C6EuwLZehtEeTnpETRV/0Z3ArTqig1OcAznP7l6mloGl4LdQt5L0VK9v9x
-	bB7MXprqOqgKyRXCtcnQzlbi/jjfVgLfRBGVy2swUNlYDld73lQPk1JdsV/j7Q==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797589240; a=rsa-sha256;
+	bh=6G+/AuoMi7sn+vQXqcaOUcrwvr1jRSmQH82PqRnpUv0=;
+	b=MwCTNnB+x4aNubkVd6cBsFjm0FCUMmm51zrbiMm0qnU2In8aFg6vHbvYDkzxS3iwMN4sfL
+	Xbjsi1S73y80yffdfd1yLfyOYynXw0x+XM78+8IIAIQLQcEnqeNpkQ/YmhsFtjnuk8npnZ
+	XNcqodv57xDxk1Iz3XrtD9xLh+P3vUN6YIkCB1Nwfm4hLkWPd7bU44tZXZtREVYDrxHiD9
+	qjkVrMG0+D7/Ug2zSdN8xxs5Kb7+7z54Du8H+8LCM9bEZCy/wqfTb3UHqRw/hoobU5Vrp4
+	VxKN0AmuthjtmnQyIbr5MuJGWgZmVOF9Wv/brkTlmITQ7fV2R9Pm5UsRXKbZpA==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797589241; a=rsa-sha256;
 	cv=none;
-	b=BhZZJRpHLjWnCJ1RWLgr+6EYuLFi2PeBBJ715FNk99w4Yj2m2R0yPn7U0lDfQazl1uyzt9
-	d1vGze9UQH3pZ2LJN3+7hNCGKg/rfDyOAbvEeeVDbSSLQYKYBJBFVQ/LP9YvSdYbV2ITKF
-	RRaqMQAJrmhOQ7PF4jNbMyziglbsTz1mn6YGlIqGFVt4nRLunVvRIdnX2TBxhauyqFemO4
-	J9MZW8Qgjc1e6cbcq4DkNaL0iJeINJmyF+ndXV7AlM5LhJM4JUuxZbedBxnvRMLHPISxx9
-	10bb3psMbMSkF4mjMjjKdPVWlIJrsb6JiRmVAKlZSU8vcJNgH2nC/7h/xtnDcA==
+	b=UYqPSjDfiZj7uDCPOCUib7MKeg1ZPmEzitvYQSoFuI/sZJfUeOHkpHz7dVKfQU65RuKmyv
+	OzkdansJiJ60c+ltsCL5ikFQiM0o9CcB5yKVKtOGqsfgSiXqmt1N9yUJYaraYQmarfT6Zc
+	ZxoVlngfMxz+ar5heg4UwhQ7626rLolHh72rd82vupdL9RtQIiQCg27I2FIOICRN6E73PK
+	MHlxlykQgJERt69isqsA/0vj+zMns/zNFbQWpVY5UrFReXzGEavbbvfxPbcvfXmm9XUNFn
+	D+LUFYBMRU3x3zioO6jxHCNtT7t9iZXmWcsBzCm1gx9T7qw/2WZ184Q5DwlIfg==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797589240;
+	s=20260414; t=1797589241;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=coqr5ZAjyPToUQXvBv9EeL6gXOwiapBAls6fJVTPKZg=;
-	b=gp8FWRvdPNTbIMz5di9rkgSxF+8l32awkQyck5Vj55O+dD8kltulYW7Z00yjNZwejHbJS7
-	tWu96wRmz2RLenHmsEji8JItlHQCDeuaXUoJUljc1/guViFjbakDsYzd0rpij0pW3SkSH8
-	a76LdLMHoqKgfdULUv0VYLuqw7N9f/wBFKell6O9De12tbU9pzeXB7z76uahmnfpek9awS
-	Hq9qWHj/GWDo1GWzkZjsvRicsQL1kVo3wTxkBjgccqAHjtT2kl+NgELyVpG84BQBq/0CNv
-	ZWjbW8BEW4F0w2f0QKH8HFzhD1kMEXOc8GlaRsS5xaypz+yjNU/0PowZryl2Rg==
+	bh=6G+/AuoMi7sn+vQXqcaOUcrwvr1jRSmQH82PqRnpUv0=;
+	b=FV5GDgaMbeQHkZLfjSUXIHionQY30Jf+Dmioxn5/jDGpd2VHli2032nt4kS1gveHeNyDss
+	x1igCFUQTVR3e/KPpBh3o//j+FUcA84J8+jWnQf5irvq7GBboKoyg7vA/itFlvh+hbJ5fm
+	aEs92Pn7yQTT9fgWM6gvZp2fXIgcMvg82EprKQFmarO0IxGBFXbu85C4vF16oqVx4fPmeh
+	BDqwgnDH9+KXuuHNXvbJoydxjMc+BzLCaDvnDGi74ESLK+06zsfEcJ9GbxQpRWK2TFNNf/
+	QzAYthkL4kLFjMCLpdJlyBMAMAq3i1WiXTk/honegcOGTXBbjIGEQHHGnR+TvA==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -79,12 +79,11 @@ Cc: davem@davemloft.net,
 	mailhol@kernel.org,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
-	Liu Changjie <liucj1228@outlook.com>,
-	"Rob Herring (Arm)" <robh@kernel.org>,
-	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 06/16] dt-bindings: can: flexcan: document the SpacemiT K1 controller
-Date: Fri, 18 Dec 2026 11:02:18 +0100
-Message-ID: <20261218102036.781628-7-mkl@pengutronix.de>
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	stable@vger.kernel.org
+Subject: [PATCH net-next 13/16] can: esd: acc_start_xmit(): avoid use-after-free of skb after can_put_echo_skb()
+Date: Fri, 18 Dec 2026 11:02:25 +0100
+Message-ID: <20261218102036.781628-14-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218102036.781628-1-mkl@pengutronix.de>
 References: <20261218102036.781628-1-mkl@pengutronix.de>
@@ -99,75 +98,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Liu Changjie <liucj1228@outlook.com>
+After the call to can_put_echo_skb() in acc_start_xmit() the skb is invalid
+and not accessed anymore, but acc_txq_put() will access the skb's data.
 
-The APB clock controller on K1 gates the CAN0 register and protocol clocks
-independently. A nonzero clock-frequency makes flexcan_probe() skip both
-clock lookups, leaving the driver unable to enable either clock.
+So far acc_txq_put() first loads the CAN data into the controller then
+starts the TX. Move the start-TX functionality into the acc_txq_start()
+function.
 
-Require both clocks and the reset line for the K1 controller.
+In acc_start_xmit(), first load the data into the controller using
+acc_txq_put(), then can_put_echo_skb() and finally start the TX with
+acc_txq_start().
 
-Signed-off-by: Liu Changjie <liucj1228@outlook.com>
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-Link: https://patch.msgid.link/CH5PR19MB9971564E2459E076181DE69D95AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com
+Link: https://patch.msgid.link/20260929-esd-fix-skb-deref-v2-1-542e3e19fb25@pengutronix.de
+Fixes: 9721866f07e1 ("can: esd: add support for esd GmbH PCIe/402 CAN interface family")
+Cc: stable@vger.kernel.org
+[mkl: update subject + commit message]
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- .../bindings/net/can/fsl,flexcan.yaml         | 21 ++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ drivers/net/can/esd/esdacc.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml b/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
-index f81d56f7c12a..eeb5272b4000 100644
---- a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
-+++ b/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
-@@ -5,7 +5,7 @@ $id: http://devicetree.org/schemas/net/can/fsl,flexcan.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/net/can/esd/esdacc.c b/drivers/net/can/esd/esdacc.c
+index 73e66f9a3781..05d41ed34a02 100644
+--- a/drivers/net/can/esd/esdacc.c
++++ b/drivers/net/can/esd/esdacc.c
+@@ -62,14 +62,17 @@ static void acc_resetmode_leave(struct acc_core *core)
+ 	acc_resetmode_entered(core);
+ }
  
- title:
--  Flexcan CAN controller on Freescale's ARM and PowerPC system-on-a-chip (SOC).
-+  FlexCAN CAN controller
- 
- maintainers:
-   - Marc Kleine-Budde <mkl@pengutronix.de>
-@@ -26,6 +26,7 @@ properties:
-           - fsl,ls1021ar2-flexcan
-           - fsl,lx2160ar1-flexcan
-           - nxp,s32g2-flexcan
-+          - spacemit,k1-flexcan
-       - items:
-           - enum:
-               - fsl,imx53-flexcan
-@@ -75,6 +76,9 @@ properties:
-       boot loader. This property should only be used the used operating system
-       doesn't support the clocks and clock-names property.
- 
-+  resets:
-+    maxItems: 1
+-static void acc_txq_put(struct acc_core *core, u32 acc_id, u32 acc_dlc,
+-			const void *data)
++static void acc_txq_put(struct acc_core *core, u32 acc_dlc, const void *data)
+ {
+ 	acc_write32_noswap(core, ACC_CORE_OF_TXFIFO_DATA_1,
+ 			   *((const u32 *)(data + 4)));
+ 	acc_write32_noswap(core, ACC_CORE_OF_TXFIFO_DATA_0,
+ 			   *((const u32 *)data));
+ 	acc_write32(core, ACC_CORE_OF_TXFIFO_DLC, acc_dlc);
++}
 +
-   power-domains:
-     maxItems: 1
++static void acc_txq_start(struct acc_core *core, u32 acc_id)
++{
+ 	/* CAN id must be written at last. This write starts TX. */
+ 	acc_write32(core, ACC_CORE_OF_TXFIFO_ID, acc_id);
+ }
+@@ -287,11 +290,12 @@ netdev_tx_t acc_start_xmit(struct sk_buff *skb, struct net_device *netdev)
+ 		acc_id = cf->can_id & CAN_SFF_MASK;
+ 	}
  
-@@ -152,6 +156,21 @@ required:
+-	can_put_echo_skb(skb, netdev, core->tx_fifo_head, 0);
++	acc_txq_put(core, acc_dlc, cf->data);
  
- allOf:
-   - $ref: can-controller.yaml#
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: spacemit,k1-flexcan
-+    then:
-+      properties:
-+        clock-frequency: false
-+      required:
-+        - clocks
-+        - clock-names
-+        - resets
-+    else:
-+      properties:
-+        resets: false
-   - if:
-       properties:
-         compatible:
++	can_put_echo_skb(skb, netdev, core->tx_fifo_head, 0);
+ 	core->tx_fifo_head = acc_tx_fifo_next(core, tx_fifo_head);
+ 
+-	acc_txq_put(core, acc_id, acc_dlc, cf->data);
++	acc_txq_start(core, acc_id);
+ 
+ 	return NETDEV_TX_OK;
+ }
 -- 
 2.53.0
 
