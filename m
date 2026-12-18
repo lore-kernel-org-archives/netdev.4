@@ -1,89 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797562435;
-	b=ShaQ1vwKh9lpYMagRlfm8XS+iuQnh+rzNT6gzjNhAkPvJs4nxDu6GqrxmCKz94HUZMlG
-	 Bf5yzl0EMuOIaaMpO/CNVhblSo2s5Dq4nNrcf6tauHrYzIxSWjtaTECQrWssyl39HSEQD
-	 l5SNosMUmmUwLsriusHUa2LjlKY8vVPY76Zg6IZyJGY/RFGskWSgPAfH2YqudNaL7LKAS
-	 HyFoixW2oSaf25V2DuP7yC1ebHAJeVM5Xw1CchtxM1/30/doXGO+kmcyeq+PZbGGzPQQR
-	 GQHK3eNMiJi29LiZ6+lzuakvt9jKcNyjobP9NEVcB/D4GeHjhJ5lD9/dO/plhlAcamA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797562435;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jkSFcOcPeHzc26HjoWEcPBn+078YgCmZdXzsn3XiU+g=;
-	b=Vct5K/vBEfZIZt7eOMhFNGScHbBuDd9BBpiy4+pPr7fMcunJV4dnuDp2sIj3UQCQJsTX
-	 6Zbwpqgnzscs9BVaprV5JYjM/vUrW/WEEPrui6N6Kbwnp+VrV2Mg5QXaD812iiKWmoiN+
-	 Xk3fIUgs/LOq+dEOCEwLZVqAX+0yJvzNgU/QV0SI/1F1M+5xzGuJgqQd8dVFeIpyTcIS4
-	 K/AaGM9UPFhg0zGidtorX0PqMILCdEf8Q1PWae0ETMEc1i9Yq0kT4RdXiNhTtxgJZP8Vv
-	 cNiOU0ZgjNdtM3UTTUW+kRx40XKGBfMxwhzjjefQFJTpEt33Vz1WcDtfFhespLXmnQg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=HsgTrfqK;
-	arc=none smtp.remote-ip=209.85.210.45
-Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.6
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797563024;
+	b=pxjg/H1EUuSi3iAW5K2sGVI11NK1vemb/DulmVdy2Pvo8peCpKaFjCCIhsg1CrBpsQr0
+	 gT4eiKGXPWVwRElgCKvgjWnoBf74JH6uQgnOyw8E6bu6J8wm/tOV9QZgGtPJHfUI+zQT7
+	 WBMzllPhdbOwZq0HVe1AkE8gQLVQcHAJs8F2l1SXY6eHSgLDaYVxPWS2M9NdjiiOTcdd8
+	 VY7TblMMJiPXpGBI1dKBqgBx0b5Quho7//+OxklkpNXzT/I7pLLz3OFa8YFwC7xQ/inoc
+	 N0ym5NA8kSzCENBQjGwE5LXXlVlpylPUXiY/t1lzt3w2FD1aDYCVLpcAfGcmbHPcsBg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797563024;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ALWglF1iDsagnRISn03rbIsfAN8TjF0BPu3rtjqzDHU=;
+	b=bfAPDQR6AJO/Dz2gB3yONvnXGXpVU2W9VmhSRfykwlNgixKTLIqEGkmTSEphRyHi0wH1
+	 vVOt7C3ee2uu1yhzi1rdxwoYJiVFUj0DaJMkCT+moozflj9YVPwUo2pr96ZlJPVMSG6lV
+	 e5zROuYVHaK/Ksq0cU3xC7LYScazI3lwSkNK1zO+2kLHV5HPW+5j8Qk/FM0zCj1eYpHz5
+	 XSdAaH8x0NyKngGjKAg7gkPhhXv5pMTIOI5yx03O0O8VGWzZnTWW7PjaxhNR4QzPaN+61
+	 3Ur9zNghZoSL7tg/ZIEEFRRsoLrcVFzgSHHEScNS1AaVqZbhUmitt7h/0Gk9wrx9P2A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=xNNr8ovL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.6
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011006.outbound.protection.outlook.com [52.101.70.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F82F606A31D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 02:53:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F82F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62334606A31D
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 03:03:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62334606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=HsgTrfqK
-Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-86588998470so919529a34.3
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 18:53:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1797562433; x=1798167233; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jkSFcOcPeHzc26HjoWEcPBn+078YgCmZdXzsn3XiU+g=;
-        b=HsgTrfqKPGZyOKQpOj3HCm5YvfS13WhOigC3NDlc9aay+whm9k+9UJ26do+EMI8E9H
-         EQ/aajrBTvT6MHNl/NWR/HsQzGIy4BcAmTODY2gI9qyJorEzhPilk5oYqLqHbe4jruJf
-         ogszX38uL57Ro50xoj+QoZ51UhINTEmObLM6kflxHgxNZzGcET5VkYjyU608eXLzN1aM
-         ygracdJkSzSNFJpJsAWVELxGDmGfIrLsiUWVSI4jBTT69y8ioqJfFnC0yxjDL1M8fwim
-         mIdYxJU2dN4sdd6G9XfbUOAUBErP72A9eYwfa9KbUssmpduC7zuOzulYInGQf2H8v2Iz
-         VZHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797562433; x=1798167233;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jkSFcOcPeHzc26HjoWEcPBn+078YgCmZdXzsn3XiU+g=;
-        b=aAhuZK7lJHXm4vlqL6KVUZhmqPDLuxvHvz7Xk/WuzpUlE0YSmV6FZN1x5XwD4A7MKm
-         /bVP/puXH0fozPrCmi4SNs2toxWCGQHeLYH4+OPrS3hY/bODvtFG0uAo3lieCQ0h20+U
-         PMwwuj0Epl2I4KntUDsHvsaZE5miMydRr2TNAbfUu/ySIMHHf2oryZy+Z35/rMz5xrT6
-         nya91tVrURlK0FvPbnL5cvgGEIWOOi00YdNatfxP2txEH+6aZ5GUQIj9SIwoh4CHDStf
-         Y8doY3U+NQTT3lV95tbkj4P5Fc1dSagjlP47WVcEZze22ZUeRzxBMuUSS3ri+HyOQCEk
-         C77A==
-X-Forwarded-Encrypted: i=1; AL+hErEcG3NtRmIFPcZRhCWT1dlrrSgDxdvApUkGCyF8pRBANlWN6V9OGyhMYOW+UqVFeHNHEFWUBv4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGyCIqdUQm6mWgRMMyo23mOuKKl2+No+9FEj4ah4PRiVhIJwaP/
-	IFnpU9QRNKbj9G/bb1J5ICCVNE9i+7jIWML07H1oewKF2C+koX+VRJQEL6HOVGdRu1Udgn3vXjR
-	9LYowtuo=
-X-Gm-Gg: AZFdTZcq6+u6u3nPWSAOLlCn4Vb+n5jMAJF9Q1b1Xj9pyLhHqTE5bxdDvacahKrt3T6
-	vn/qn4NX6b/uxNAbjIQztB4i4biG/NFjgoFVrnI4TNmrmg/rpnQKgS9nfiKRFJEVGJOvWcUw6+T
-	ru7gHDfddOus6/V11Z3lIbONGEdAmhrf9fgD9ItnpnKpaoJbn3Aqh2tMfU8VP3YrI3WR4azEPTp
-	w773eQaCx8DF2rkVvXbYH8dZGGLPu3U8954FZZU8ZRtxFB6Gow1z6yQQtxm6XckfAJdn0yse3lh
-	AejAX0luoDseLzqdJm99JLsz/36c0MvAei3r5/sGQRoOSuACWf7bMUL8FBk9iQImz+j4qT5JMpM
-	W8Fk1/LgmLt+FNX2PznSMgDMsT4CBja0cjD9cztPBiFU+Z1yDV2sPKYzeWLU1YnWeYuLlgVWTxo
-	qtXn4nlyZ1jyfS728OJhr4e7rYK0IGtsWG4L0Fcc6FIJPWU4W1SXSPU0KEqvn1m1DDiBTt7zU7t
-	esJPOzceZwU8GsgLxSXX+8w4jtvvWGvYi26IjPG9jJZLyNjD/Fjxq8suu9xgwRFcJJvB9rrzoYq
-	3Ad1Z6GImglkau3x2mq4mUH+0dkkqJTMTS2ZHX1vp1y8spu96WQ3aA==
-X-Received: by 2002:a05:6830:4c0c:b0:864:3d56:9f4c with SMTP id 46e09a7af769-8663e9cb188mr522790a34.1.1797562433322;
-        Thu, 17 Dec 2026 18:53:53 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961e0fadsm10772354a34.22.2026.12.17.18.53.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 18:53:52 -0800 (PST)
-Message-ID: <d6c2a362-6a43-4936-99d0-cda284d89157@riscstar.com>
-Date: Thu, 17 Dec 2026 20:53:51 -0600
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=xNNr8ovL
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qXr+LqKq3BKYAdB3wOaEnwdUvN810MaLVRtji1OIJEdS+hQufZIgywRJayUlBzonKuLWdo91ertdz62D5DE+lM8qoI7AKZnL/+oeVceN36Bsx0p7aIlC07XasaPabtC7qXArxBFi6N51PttTn73wDXVTx+2U5iASSXvJQyXLihm5ln3Uh4dU397XA/AaX5cZWlctvaKOZDR0flTnTik5dJZqz28qdQn5wve6kavs/P/uLN2aICdUTj/KYD/zuvx7dnBDc0LCu31Gua1OIju/2DiNhJ6BXgqH2sKZg0j8Z1K2xSl0ReeJtmjjhbj1tXuDYUK0CPyfUs86VQDzBmoBwQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ALWglF1iDsagnRISn03rbIsfAN8TjF0BPu3rtjqzDHU=;
+ b=ApJlgbGhTOUhG1OBnFQvMC1P/dryy6Wjt2tAoDLDTGQil1uPeYDHxpDdZe82KTLGHnGLMBSVHtK2+vNXm9TOosCWTnbZrYgDZA75qYJ32HbbfW9wGRZ1UYTrkjHIuEfC7qPSTKm/I09GeWYAAAR4oTQZDTzkAyZQ6Le/tNOcjri2oivbGB9EmrsxRGAQtVeT2AiUAsXPniILmpCSWi44IuqZJCdlXGq/mK2RHAUC/RQkPU5wGftvTuJrN13+54eBviVec4KGqCPQ/mCrwyS3gGUd1d9mnyJ6NXvOfzQx2XQ3IrQ0dHMf/QmOh3A1hFRodXFMwCpyplBl2Yvl/OuPwA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ALWglF1iDsagnRISn03rbIsfAN8TjF0BPu3rtjqzDHU=;
+ b=xNNr8ovLlcD6+/nZIVCE++YAxiBEzEHW7cAGgyIfqerL+6XpD1j2lfkdGIYgbiFyXAeCvwrjhlzdMTGQZLiv//bA5maAQrgScA9E6twBRjcBqXa8NL8/gldw1vfcjE7d2GR19CGr34+NYaT52PKUVaN9qxHeMNKWYJkTWPPCMErnv37pDzqiJYxywHiobso/12jARGnGXloL6wItaMvgFF5ymdPYCDb3y5X2YZoxyJ9538EGBCKXRPWyS0/Rr/TybrneUtMgLR+Qy3fpl0iVJ13+FxEQKc3kAv66dBAAIDvr4otor+vW/c808QwXsevbwk3rXJjKTRQB8IdDcfZlUQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
+ by BR0PR04MB494131.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
+ 2026 03:03:40 +0000
+Received: from VE1PR04MB7216.eurprd04.prod.outlook.com
+ ([fe80::a9a5:cf83:dbe8:1f74]) by VE1PR04MB7216.eurprd04.prod.outlook.com
+ ([fe80::a9a5:cf83:dbe8:1f74%6]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 03:03:40 +0000
+From: wei.fang@oss.nxp.com
+To: xiaoning.wang@nxp.com,
+	claudiu.manoil@nxp.com,
+	vladimir.oltean@nxp.com,
+	andrew@lunn.ch,
+	olteanv@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	chleroy@kernel.org,
+	richardcochran@gmail.com,
+	andrew+netdev@lunn.ch
+Cc: wei.fang@nxp.com,
+	imx@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v5 net-next 00/14] net: enetc: refactor NTMP table handling and add generic helpers
+Date: Fri, 18 Dec 2026 11:08:27 +0800
+Message-Id: <20261218030841.2664848-1-wei.fang@oss.nxp.com>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SG2P153CA0024.APCP153.PROD.OUTLOOK.COM (2603:1096:4:c7::11)
+ To VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,212 +105,130 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 5/5] net: stmmac: support the TC9564 SoC
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: Daniel Thompson <daniel@riscstar.com>, mcoquelin.stm32@gmail.com,
- alexandre.torgue@foss.st.com, hkallweit1@gmail.com, linux@armlinux.org.uk,
- richardcochran@gmail.com, p.zabel@pengutronix.de, peppe.cavallaro@st.com,
- joabreu@synopsys.com, mohd.anwar@oss.qualcomm.com,
- lorenzo.bianconi@oss.qualcomm.com, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261019030129.1470307-1-elder@riscstar.com>
- <20261019030129.1470307-6-elder@riscstar.com>
- <3d0b17c6-3b94-4e36-b7bc-700211c83273@bootlin.com>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <3d0b17c6-3b94-4e36-b7bc-700211c83273@bootlin.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|BR0PR04MB494131:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 4626d4c7-115f-48d5-8e06-6f4f2a0fdc51
+request-id: 6705b93b-6362-4dd2-7c3e-08df5cb3841a
+X-MS-Office365-Filtering-Correlation-Id: 6705b93b-6362-4dd2-7c3e-08df5cb3841a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|19092799006|376014|7416014|23010399003|1800799024|921020|10067099003|6133799003|11063799006|18002099003|56012099006|261028144727099003|261009223027099003|261026140227099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|261026121527099003|261102123227099003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	XmA5O8059JywTTVYa7YJHMTnJxTY5OLtxZB7wZrOyQ/2wtudj5rum72uecSHSJ2jYlDval8rv5Kmmf1AcWyVJpNsKoKGwPNzkeZ619KkJsAD9WP7Jzb1rz0pUgu4C34i1YcdLlQkEIrBuMDUN4UsYOWptVu0y9ffqGH3sDguPc6bkF7Mvxv6IdIYHDlhuVlsjF/Vs/YcZqrIqp3Y4FkrXQeREAeIl8bAlzknK3kz6hr5Lp4iNv1+TkSMhbBZfgJIyRZoNgYwg9/fz1+yfym6yH2pIB0wUNb+84+PctbhCYeRFkNG//VhWbbQOvG/h0y/0bQ9oWO7NqyGJv2AUgh3F2F06y+054R44Zv/jBp0x/ymQAfCfXv1FqY69ZXsyvjazR8jY8DYwVFRBTyNkK1fN1nxmM9tnKR0I/o7A+mo1dmofQrU9trE3lCizquJ54+nSjkvVkot+YwcRe7+Tip1D31QgvDm/gRBL8Dq3nOAwm2NPMMntigOQUxiF14PLnhYC6P0yDa1yWl3MQ6j5ggKQCgjJ0ppwyBBAjjBId3l39SZo2Xy9fChTihPikLK4JEqreh+fhKnRpUcTQ9UIBcEz1fZ4f1sHOS1oPic9oGY7rpmpPNxnqw//Wb/lqnyKy0U4m5sD+k5huKHk/9vWYoZmfd0sANNNB6jDLGbZ10/kis=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(19092799006)(376014)(7416014)(23010399003)(1800799024)(921020)(10067099003)(6133799003)(11063799006)(18002099003)(56012099006)(261028144727099003)(261009223027099003)(261026140227099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261026121527099003)(261102123227099003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?S3XJYb5XGAyDmoUUwB4nhcNMaSVflrjlEAE4mUH9GkuNBqynP7/O0IZEZz9P?=
+ =?us-ascii?Q?SO4Uw5s3rM7tgkd5RMUT60n3XVp0qOqOedKjM42XtBfAQGHEntE/xgCqvWkI?=
+ =?us-ascii?Q?r0BUN5i5K+1WHamVz9Mk/eOM6mxLacBk52ofMV76iPKLtENZxotKArnuruah?=
+ =?us-ascii?Q?VIIiUGt5N/yesB+OCmMmipcITMPuYBxJqcQobUXOrh2/q8zVWg4v3Z8qkiBm?=
+ =?us-ascii?Q?XN1a2ehN56Bx8z6htfGKWsiUcjnVV3J/mdOC6VOAuNwp9TSbuYgR4EFSBFyO?=
+ =?us-ascii?Q?94/PeVYNFQzDDEtOWU+Fu9mzUZ+jC8p1mnBReUh/ZCrFVGDu0hxlibvL8KY7?=
+ =?us-ascii?Q?pVijbBIDQqRJ6QHEsFt3hulCmLCw8cfidWdY/TiG9o4uehozedQpisFG1GEm?=
+ =?us-ascii?Q?gMoESjig3R5JJmR6oPG1iLVDVcbiU9ypgIry198xHqzZu3w0LT30gnk/wxo+?=
+ =?us-ascii?Q?u3VGiKtwgL9nSq3yjH8KISdF5KNKPEJWdmwuEY9ADf0gc3VP7ppaR9h+Tw0V?=
+ =?us-ascii?Q?1y4nSEPRf+bf5qsb8WACS5RJquahsh5Pw0K4dypXyWzEFd5zWQmyng+r5CKI?=
+ =?us-ascii?Q?F7q/5fFxrEP6LwdZ8wgg1c9Q9oZ7QD6nQ6rF23033AejQkYXbfmz6F7Zi//u?=
+ =?us-ascii?Q?z6YLlsI+k58xncFfIM0aBCJRcNp1wwGviZYc5ToHR1iVx+ih+VKYMcm4g0gL?=
+ =?us-ascii?Q?wklaUWg3tAnN2ZvDD7Y7qGagqsngYc+pdAtKYeYkZ1LzReYZe1VSOHaJ8Olt?=
+ =?us-ascii?Q?0OMtuCo4B41bXoxGjtWERLv8ughUQCrJ5lv/sbPzIgga1dAXwi90VdrAtNTT?=
+ =?us-ascii?Q?TEApXAXVkjwNaAWTkFqHbzVdspqX/2NuAbgCxse70nPk62QlWHwAv6SzVlX+?=
+ =?us-ascii?Q?yrkRr7qf3AD3BrZXLj8t7+M7O5G7d7HtBwDn7Anxao35W52FenuRd3jglYfI?=
+ =?us-ascii?Q?GBVDtuI2lpbden+oiOJzCbWWIIKtyvCsrz0A6oOzQFYzt6OP33dSMcmA4PkF?=
+ =?us-ascii?Q?wOQS6tIVlxt1KJOJ4e/rhjgoGjW0Beflbl9HBJIoA4uWPXCQwRd6Tj6r+qmX?=
+ =?us-ascii?Q?R6QpPJf8TvG/bcc6tLee1uNH1Iq6Els3QocPTz0LCZfCTpT7CXwOT3k47fpk?=
+ =?us-ascii?Q?dGlMbcOI9FoFqEPxDYCqHlALcG1V0orcBWeSEap0D8Th5xRRlsy6q+EnpiqY?=
+ =?us-ascii?Q?gZ3ejxjicvmreIqYJDAQHskNNfWq+NNQs0TekWSnogBuobxLqkBxX6Nx9dkF?=
+ =?us-ascii?Q?miewASPxbydytaj3kZxB1rB3EoaiFuF4EXiLUHfvkHTiQxuK4+OcOKQ6k7ON?=
+ =?us-ascii?Q?5XtpDSurbAX+6vk242bolRFOSwaNW56xQnwryE00lPxC6uXbsnIb9EiPQBEM?=
+ =?us-ascii?Q?0HKAeREBh+3F0rSJWn7T6wHJJxO6/i3iIf8LwnbND/j9iFe+q8m88WkCcEnQ?=
+ =?us-ascii?Q?5r1QWAFx3zj3SMK8dL3PXPHhlxS953RTf0PrFA192wJlYzMoKldQVpaUrWav?=
+ =?us-ascii?Q?h5i9f+8HRkdeKl5F9SqcD6NEHTtxKDa96W2x4acTGtTmopvBkzGi8Hbb3FQu?=
+ =?us-ascii?Q?JSmMcCZLKzANcxR2CKP8DVCA2uJb6lysD4ILe7G4Vy0u5ZU11Ob4onNR5Uu3?=
+ =?us-ascii?Q?mtd+YsnCT44ojxpWQtdAQR1kCovVCflbyk59ny8YeODJDaGB7ufavdPYW77n?=
+ =?us-ascii?Q?VUEDQAff5J03Qp+jjuIlqo1SIO/22A1zfr6PZ0uVsmcyZvbbW3SBoLWb46tn?=
+ =?us-ascii?Q?e90crA5zDqdaKOYMy4LOGsaaXLBH6WwkBtPkhFYLwwTVORh5rRnE?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6705b93b-6362-4dd2-7c3e-08df5cb3841a
+X-MS-Exchange-CrossTenant-AuthSource: VE1PR04MB7216.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 03:03:39.9241
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 2csEIXE90NyDlB/g2NvA26YMU94Z5za3ttXehELjvSwTFWyYXWWXV4nPpF/nUxYQbT7ayvY8Naf0ZdBcE+ego91ezS1So9f68Zp44DK79ulFD5FpuQ6MwJDnmwNJtcg2
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BR0PR04MB494131
 
-On 10/19/26 2:52 AM, Maxime Chevallier wrote:
-> Hi Alex,
-> 
-> On 10/19/26 05:01, Alex Elder wrote:
->> From: Daniel Thompson <daniel@riscstar.com>
->>
->> Add support for the Ethernet XGMAC functionality present in the
->> Toshiba TC9564 SoC.
->>
->> The TC9564 is a fairly complex chip that attaches to a host via
->> the upstream port of a PCIe switch it implements.  That switch
->> has three downstream ports, and one of those has an embedded PCI
->> endpoint.  The PCI endpoint implements two PCI functions, and a
->> 10 Gbps-capable XGMAC interface is attached to each.
->>
->> The TC9564 implements additional peripherals, and access to them
->> is provided by a PCI endpoint bus associated with BAR 4 of the
->> first PCI function.  A PCI driver sets up the PCI function for
->> use, and peripherals using the bus use platform drivers, matched
->> by compatible string.
->>
->> We use the pci-ep-bus approach for the stmmac driver as well, with
->> each PCI function exposing access to its BAR 4 via an endpoint bus.
->> The XGMAC device is defined within a pci-ep-bus node, and is bound
->> to the platform driver based on its compatible string.
->>
->> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
->> Co-developed-by: Alex Elder <elder@riscstar.com>
->> Signed-off-by: Alex Elder <elder@riscstar.com>
->> ---
->>   MAINTAINERS                                   |   1 +
->>   drivers/net/ethernet/stmicro/stmmac/Kconfig   |  11 +
->>   drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
->>   .../ethernet/stmicro/stmmac/dwmac-tc9564.c    | 590 ++++++++++++++++++
->>   4 files changed, 603 insertions(+)
->>   create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-tc9564.c
+From: Wei Fang <wei.fang@nxp.com>
 
-. . .
+This series refactors the NTMP infrastructure to improve maintainability
+and future-proof the driver.
 
->> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-tc9564.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-tc9564.c
->> new file mode 100644
->> index 0000000000000..21098f91e3bbf
->> --- /dev/null
->> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-tc9564.c
+1. Introduce a public enum ntmp_tbl_id and an indexed tbl_ver array,
+   removing per-table version fields and redundant arguments.
+2. Add generic ntmp_add_entry_by_id() and ntmp_update_entry_by_id()
+   helpers that encapsulate common add/update boilerplate.
+3. Provide ntmp_add_entry_by_key() for tables that allocate IDs in
+   hardware, reducing duplicated logic across IPFT, FDBT and VFT.
+4. Implement ntmp_query_entry_by_id() as a unified query path,
+   eliminating per-table query duplication.
+5. Convert specific table update functions (ECT, FDBT, ETT, BPT) to use
+   the generic update helper.
+6. Decouple logical configuration structs from hardware wire format for
+   MAFT, IPFT, FDBT, VFT, ETT and BPT tables. New version-agnostic
+   *_entry_data structs use native CPU types; wire structures are moved
+   to ntmp_private.h and accessed via ntmp_tbl_ops callbacks.
+7. Add kernel-doc for ntmp_delete_entry_by_id() to keep documentation
+   consistent.
+8. Register table specific ops in ntmp_table_ops() and expose helper
+   getters (ntmp_get_*_ops()).
+9. Update callers throughout the driver to work with the logical config
+   structs and generic helpers, simplifying code paths and reducing
+   boilerplate.
 
-. . .
+These changes make NTMP table code easier to extend for future hardware
+revisions, improve code reuse, and provide clearer documentation.
 
->> +/**
->> + * tc9564_pma_init() - Initialize PMA
->> + * @td:	bsp_priv pointer
->> + *
->> + * Initialize (or re-initialize) the PMA, configure the clocks and wait for the
->> + * eMAC to be ready.
->> + */
->> +static void tc9564_pma_init(struct tc9564_data *td)
->> +{
->> +	struct reset_control *rstc = td->resets[RESET_ID_PMA].rstc;
->> +	struct regmap *regmap = td->config_regmap;
->> +	void __iomem *pmatop;
->> +	u32 val;
->> +	int ret;
->> +	u32 i;
->> +
->> +	/*
->> +	 * When we re-initialize the PMA then the reset will already have
->> +	 * been deasserted. We must make sure the PMA reset is asserted
->> +	 * before we change the clock settings.
->> +	 */
->> +	WARN_ON(reset_control_assert(rstc));
->> +
->> +	pmatop = td->res.addr + DWMAC_PMATOP_OFFSET;
->> +
->> +	/* Power on CML buffer (0 = normal mode, 1 = power down) */
->> +	writel(0, pmatop + PMA_CML_GL_PM_CFG0);
->> +
->> +	/* This value switches clock from C0_REFCK to CLK_REF_I */
->> +	val = u32_encode_bits(WRITE_MASK_VALUE, COMM_CFG_WRITE_MASK_MASK);
->> +	val |= COMM_CFG_ENABLE;
->> +	val |= u32_encode_bits(WRITE_DATA_VALUE, COMM_CFG_WRITE_DATA_MASK);
->> +
->> +	for (i = 0; i < PMA_REG_COUNT; i++) {
->> +		u32 offset =  i * PMA_HWT_REFCK_STRIDE;
->> +
->> +		/* Disable C0_REFCK and 100 ohm termination */
->> +		writel(0, pmatop + PMA_HWT_REFCK_R_EN + offset);
->> +		writel(0, pmatop + PMA_HWT_REFCK_TERM_EN + offset);
->> +
->> +		/* Switch clock from C0_REFCK to CLK_REF_I */
->> +		offset =  i * PMA_COMM_CFG_0_1_STRIDE;
->> +		writel(val, pmatop + PMA_COMM_CFG_0_1 + offset);
->> +	}
->> +
->> +	WARN_ON(reset_control_deassert(rstc));
->> +
->> +	ret = regmap_read_poll_timeout(regmap, td->emac_ctl_offset,
->> +				       val, val & EMAC_INIT_DONE, 50, 1000000);
->> +	WARN(ret, "timeout waiting for MAC init done\n");
-> 
-> This is too many WARN_ON / WARN, there's 3 just in this function. At least use
-> WARN_ON_ONCE, or maybe better 	print a log with pr_warn / dev_warn ?
+---
+v5 changes:
+1. Rename NTMP_TBL_MAX_ID to NTMP_TBL_ID_NUM and improve its kernel-doc
+2. Rebase patch 4 due to merge conflict
+v4 link: https://lore.kernel.org/imx/20261215091831.3522881-1-wei.fang@oss.nxp.com/
+v3 link: https://lore.kernel.org/imx/20261211061817.597311-1-wei.fang@oss.nxp.com/
+v2 link: https://lore.kernel.org/imx/20261207075107.1711731-1-wei.fang@oss.nxp.com/
+vl link: https://lore.kernel.org/imx/20261204071410.692071-1-wei.fang@oss.nxp.com/
+---
 
-OK.  I'll evaluate each of these again and if any seem "very
-bad" I'll use some form of WARN(), but will use dev_warn()
-otherwise.  We could actually have this function return
-an error too, but either way, I'll review and update this.
+Wei Fang (14):
+  net: enetc: use an ID-indexed array to track NTMP table versions
+  net: enetc: decouple MAFT logical config from hardware wire format
+  net: enetc: decouple IPFT logical config from hardware wire format
+  net: enetc: decouple FDBT logical config from hardware wire format
+  net: enetc: decouple VFT logical config from hardware wire format
+  net: enetc: decouple ETT logical config from hardware wire format
+  net: enetc: decouple BPT logical config from hardware wire format
+  net: enetc: add generic ntmp_add_entry_by_id() helper
+  net: enetc: simplify callers of ntmp_query_entry_by_id()
+  net: enetc: add kernel-doc for ntmp_delete_entry_by_id()
+  net: enetc: share NTMP add and update handling by entry ID
+  net: enetc: convert ntmp_ect_update_entry() to the generic update
+    helper
+  net: enetc: add a generic helper to add an NTMP entry by key
+  net: enetc: convert the RSST to the generic NTMP entry helpers
 
-> 
->> +}
->> +
->> +static int tc9564_mac_speed_select(struct tc9564_data *td,
->> +				   phy_interface_t interface, int speed)
->> +{
->> +	int i;
->> +
->> +	for (i = 0; i < ARRAY_SIZE(mac_speed); i++) {
->> +		if (mac_speed[i].phy_interface != interface)
->> +			continue;
->> +
->> +		if (speed == mac_speed[i].speed || speed == SPEED_UNKNOWN)
->> +			return mac_speed[i].sp_sel;
->> +	}
->> +	dev_err(td->dev, "%s/%d unsupported\n", phy_modes(interface), speed);
-> 
-> Is that "mac_speed" lookup table actually needed ? maybe a simpler switch/case
-> based on the speed alone would be enough, or do we really need to validate
-> the phy_interface_t each time ?
+ drivers/net/dsa/netc/netc_main.c              |  233 ++-
+ drivers/net/dsa/netc/netc_ptp.c               |   28 +-
+ drivers/net/dsa/netc/netc_switch.h            |    9 +-
+ .../ethernet/freescale/enetc/enetc4_debugfs.c |   10 +-
+ .../net/ethernet/freescale/enetc/enetc4_pf.c  |   19 +-
+ drivers/net/ethernet/freescale/enetc/ntmp.c   | 1256 ++++++++++-------
+ .../ethernet/freescale/enetc/ntmp_private.h   |  149 +-
+ include/linux/fsl/ntmp.h                      |  215 ++-
+ 8 files changed, 1137 insertions(+), 782 deletions(-)
 
-There are only four entries in that table, and I agree that
-a switch statement would do the trick pretty cleanly, so I'll
-rework this.  When we add 10 Gbps support (soon) we can
-reconsider whether the table works better, but I suspect not.
-
-> 
->> +
->> +	return -EOPNOTSUPP;
->> +}
->> +
->> +static void tc9564_mac_configure(struct tc9564_data *td,
->> +				 phy_interface_t interface, int speed)
->> +{
->> +	struct regmap *regmap = td->config_regmap;
->> +	u32 offset = td->emac_ctl_offset;
->> +	int sp_sel;
->> +	u32 val;
->> +
->> +	sp_sel = tc9564_mac_speed_select(td, interface, speed);
->> +	if (sp_sel < 0)
->> +		return;
->> +
->> +	/* No error checking needed for MMIO regmap */
->> +	regmap_read(regmap, offset, &val);
->> +	val |= EMAC_LPIHWCLKEN;
->> +	val &= ~EMAC_INV_SGM_SIG_DET;
->> +	val = u32_replace_bits(val, PCS_CLK_PHY, EMAC_PHY_INF_SEL_MASK);
->> +	val = u32_replace_bits(val, sp_sel, EMAC_SP_SEL_MASK);
->> +	regmap_write(regmap, offset, val);
->> +}
->> +
->> +static void tc9564_mac_enable(struct tc9564_data *td)
->> +{
->> +	WARN_ON(clk_bulk_prepare_enable(td->clock_count, td->clocks));
->> +
->> +	WARN_ON(reset_control_deassert(td->resets[RESET_ID_MAC].rstc));
->> +
->> +	tc9564_mac_configure(td, td->plat->phy_interface, SPEED_UNKNOWN);
->> +	tc9564_pma_init(td);
->> +
->> +	WARN_ON(reset_control_deassert(td->resets[RESET_ID_XPCS].rstc));
-> 
-> Too many warns :)
-
-I'll address this throughout the file.
-
->> +}
->> +
->> +static void tc9564_mac_disable(struct tc9564_data *td)
->> +{
->> +	WARN_ON(reset_control_bulk_assert(ARRAY_SIZE(td->resets), td->resets));
-> 
-> same
-
-Thank you for the review.  I'll update these things for version 2,
-which I'll begin preparing tomorrow.
-
-					-Alex
-> 
-> Maxime
+-- 
+2.34.1
 
