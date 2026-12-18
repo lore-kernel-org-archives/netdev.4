@@ -1,83 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797561638;
-	b=iWOR2hueaZlxXV2y33de+JU5kA+u8zxrHP38rAc9V0iwYEstT073fxgS4QUsQCDjz8EU
-	 ylPnm52gyaL810GHqSMlU0aLoLwEvc8eW2GYjHHGTB3twrrB3Hk6XK/ETCSn6Lz0L3GXu
-	 jza6GaQs/bCcx1yHPEHeN2yI8gUzFfPgGxN5/puTzqEmlq7rO4y+wOQ6KyMbXNrdO2qn4
-	 zbO061ciYk9Epl6mHD6wReIHIYdAtuYYrV6Y2n69ysSM9iOVsz9LG0EQHMK38jsAfuJlg
-	 V42etnvzOgAxL+FeTcH6LLfHfwAu6mVpScckFAKk0P9RRl44AI/SiMMaZ1u8G0Z2LYQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797561638;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=f8eFHUic9iencaceFGZQP+HqrRCm6rm2xZlMzOqRmXc=;
-	b=oh3YLReAhQMFbEgT1l9lTMj2Y1WRX1sE9+AA/ZEpeP5xETfet9w/M+SHEBUIXI4VFnOZ
-	 gQpoTLauQjPtaLEDV4s7/nfZk3NcesAB2BY4f3q0PeN4sKP7t7Mf1WU2oKXjrMw4b8T53
-	 YDwfz0NrWig8DTrM49oGl71QggWX7RfO7qe2pyCpOJBDIxD0daN8xUkpQFHkHsHFNWnw5
-	 ngy0KIpm3arJpLaNs12k6PbNKz8mqLdlK7OUzuaMPUB9cgy3n8xulZeN1LHY3VJ3JR6Mb
-	 TQ85C7f8NZ8Iji/UYc910Z7vUlsXBVezIBK5MFQReEuo5bgUHly463ptT3JnO/1rKhA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=LTcezGHU;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BCB8E606A31D;
-	Fri, 18 Dec 2026 02:40:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCB8E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797561710;
+	b=QI7t5sqqqXJ3bil/QH6HUdiEoWM1hmK9skm6yEvKl+NfOS6PBnT0zTypOD5rfkb/+FhB
+	 yrCcvt/k2luzMjaFIruSSr8uSxh3QYvDBCMj/LJ7zxhF3Xh20xA0redmlkuFWx6gO0bGT
+	 nSfdL0DCjRRJh6CFuInRoe54zW1QJPfNQtcwxZrss37XCVxJD7S8gyfGSRxParoNICbQm
+	 22dHp8La1dgUAVJRj45GkhiZnx5MQPfgrqAYiYJ75nbZjARAIPTf/GrUsZnogSygmezbM
+	 emGhiCy7VuDDSEhtQQdsKx7MH5iI1QuLK4FWLAfrQA2WCbN7zAKSL6wIGI32MBirt/g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797561710;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=3P4tUrDKwYIhKmJlafoWZlLzipYgPqcqI5eMPEdYV5Y=;
+	b=Jzbzz/Gb1KiNeHeXpuIeO10WKv5v2FqJ4Ye6EhR/o1p0fRqUQUlFiZRraEKZMun7In3T
+	 460mzUXJvmQxScA2iCjZIgIi6l9I1GDzDlinHYoYAO7Uf54e1L468ZNOL+7HTmprSjyWF
+	 ktICbGQlIx9Jtgie+B8ZlsI7+ktunPqkkOk9tZXdZHBoczzmx0M+FbR5NrN7gW4MLZSod
+	 ph5yDTWL8AaIItE8Qk+j0uO0hnvlnSw1Er6oxOonFMHGd4j/glnGjorUNTB+d+aNtBU86
+	 RwMvb0biJFpvLUtzyg9hemPZVuaEhXOvnqpy/MuyEvTPi7pba4B6AP0MdnlapdLByCw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGEoS2zV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 983F6606A31D;
+	Fri, 18 Dec 2026 02:41:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=LTcezGHU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=LTcezGHUQQt8gABMyCrhTOIxuOx2PmU0FsQMsgehEAHG4gSzcca6rX42PjojOZOVOMOGSnhCJoa+T
-	 ADLt8ArWt3xUreujE/ejPmzGPpciBcdr+NM6jYzqyE8QiunOzEMWI2nJDvpcPfRnqdzw79/zCuVnur
-	 g0aPjTeNuL7/FiOM=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b249d0b325-c1cc8;
-	Fri, 18 Dec 2026 10:40:12 +0800 (CST)
-X-RM-TRANSID:2ee86b249d0b325-c1cc8
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr03-12003 (RichMail) with SMTP id 2ee36b249cf823b-cb957;
-	Fri, 18 Dec 2026 10:40:12 +0800 (CST)
-X-RM-TRANSID:2ee36b249cf823b-cb957
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: "Michael S . Tsirkin" <mst@redhat.com>
-Cc: Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	Jiaming Fan <fan.jiaming@hotmail.com>,
-	Yunjian Wang <wangyunjian@huawei.com>,
-	Zhao Gongyi <zhaogongyi@bytedance.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	bpf@vger.kernel.org,
-	kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v3] vhost_net: make the XDP batch path drop bad TX packets like sendmsg()
-Date: Thu, 17 Dec 2026 18:39:52 -0800
-Message-ID: <20261218023952.23072-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGEoS2zV
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797561710;
+	b=sXBSEon5XuWT0alVEz7Pvx7CqmfAxLMEszhST8Ax8/pO7C6a5SAt+ojOwoWWG9vKDqnB
+	 023A7WmzOsMZhVmkRB5dRbLr4WWEVh/izAm7ZsfrUINvTKm2gqH4DxoFhMcpxFFXMHcE6
+	 5r1QpjuuyQDPQgO/xlhjkzsV4OBP0AvfWBKDYl80Wf01ajkNmCaPheZY1H/YXr8/PS3x8
+	 iJSyzlD2sCJKdoT8kpI3y/tDyzEYf7GQnbjQ5PSsGS5udW35zCjX0uf44M0OyY3NbgKvh
+	 ajdLH/SsDouIHhSpkZt3U2hjrde/CHtox29J94NC8J3GocsiOFCt/bQ1c7GDk+oNeiw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797561710;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=3P4tUrDKwYIhKmJlafoWZlLzipYgPqcqI5eMPEdYV5Y=;
+	b=JaWRUOjbXsdhmmx7/z4S2apJU+aLF8FrYD1yGa3HVbiuCL33SF1mmI556H0W03WRqtek
+	 1ei5XYT3kUJLpIAdePIP4iNkSdIAHADKmYL1hN25kFqJkbRkP8aGaqGeP2tbIFHUN05do
+	 eUPbsFQm3VYDRdthhLTETtZoCIX5bIqyc83/bAFz4n175Wd3sAr6ia2zA1RUWEuFBjt/k
+	 lJNhw9TGTu70bqwQ2snNu/e9BaM18WbS/ST2Lo8vur0D4avNrAP2eUtQeVV5ps94837we
+	 VkgEgLzrUYxh8aNjhQGuSFObWgbOqAKmYU3WPG4w7vEGYBKQBH+UplIxF9k1TY0jMRg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 297601F000DA;
+	Fri, 18 Dec 2026 02:41:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797561710;
+	bh=3P4tUrDKwYIhKmJlafoWZlLzipYgPqcqI5eMPEdYV5Y=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=bGEoS2zVeoYk6YCabxnX1xkQDAKFvAByjp8db5X3WJB0I39IYazCuV/Y0nkC9ElnR
+	 qEVhWGSy3HQtnBkUlNNk1H8tCWnuwJ+kPzm2Pvza9Aa9S+pOpOTCc3eNx24CDvLe1X
+	 8Y3vFiLzZgYiaAZL726ChJ7XpsHG8k/0fcP9GGDy5KXZVMq/pxoL0zgB/N1Qc3NYnC
+	 JbMpc3Gw0EiF7BCPTvosLz0h/j9mej4H06txlF0dMxmqNmGFw7Qu1TrQzEz6bXP5uF
+	 v23YMjr8SJXYPjc8SJkkd5PYto74e1wVmepqmDQw5RHJ8ViWUzLuXZJ/GWkXszEtCG
+	 YQZ/WYEd/KOPA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7BC414229E;
+	Fri, 18 Dec 2026 02:41:48 +0000 (UTC)
+From: Jeff Chang via B4 Relay <devnull+jeff_chang.compal.com@kernel.org>
+Date: Fri, 18 Dec 2026 10:41:48 +0800
+Subject: [PATCH net] net: wwan: t7xx: fix FSM command leak in
+ t7xx_fsm_append_cmd()
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,64 +83,128 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-t7xx-fsm-cmd-leak-v1-1-5e95454fe62b@compal.com>
+X-B4-Tracking: v=1; b=H4sIAGudJGsC/yWMwQrCMBAFf6Xs2QU3YCv+inhI01ddtVGyUQKl/
+ 25qjzMwM5MhKYxOzUwJXzV9xQqyayjcfLyCdahMbu9acdJx7krh0SYO08BP+AdLkNb5XuSAI9X
+ unTBq+T/PFJHpskn79HeEvN5oWX6083JyegAAAA==
+X-Change-ID: 20261217-t7xx-fsm-cmd-leak-1c162ab115e8
+To: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>, 
+ Liu Haijun <haijun.liu@mediatek.com>, 
+ Ricardo Martinez <ricardo.martinez@linux.intel.com>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Sergey Ryazanov <ryazanov.s.a@gmail.com>, 
+ Johannes Berg <johannes@sipsolutions.net>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Jinjian Song <jinjian.song@fibocom.com>, netdev@vger.kernel.org, 
+ YJ Lee <yj_lee@compal.com>, Robert Yu <robert_yu@compal.com>, 
+ Jack Wu <JackBB_Wu@compal.com>, stable@vger.kernel.org, 
+ Jeff Chang <jeff_chang@compal.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797561707; l=3559;
+ i=jeff_chang@compal.com; s=20260722; h=from:subject:message-id;
+ bh=O0XUYVUA8hy1n21mH8fVZRedi3pUmrhOFcmXe5zu5qo=;
+ b=elxoqrx0Ta2gDNNcAPvbiZstv9wjfypB0FoTM9e5BXZZPDE0jfWKgVd4AvbPNDr0IvFW5gfgZ
+ rKaxYESXXb4CB9UfRuRRmzCQvpZrFuQ3rR0YRKTV9CC7kgSQyPwXS7d
+X-Developer-Key: i=jeff_chang@compal.com; a=ed25519;
+ pk=KJqCINNgf3lbF415rhmyR89p2pRX5Br8eM+cM60pjWY=
+X-Endpoint-Received: by B4 Relay for jeff_chang@compal.com/20260722 with
+ auth_id=890
+X-Original-From: Jeff Chang <jeff_chang@compal.com>
+Reply-To: jeff_chang@compal.com
 
-Commit dc9c9e72ff3b ("vhost_net: avoid tx queue stuck when sendmsg
-fails") made handle_tx_copy() drop a packet that tun rejects instead of
-retrying it forever, but not on the XDP batch path used with unlimited
-sndbuf. A packet that vhost_net_build_xdp() rejects with -EINVAL or
--EFAULT, e.g. one with a bad virtio-net header, is still retried forever
-there and the TX queue stalls.
+From: YJ Lee <yj_lee@compal.com>
 
-Drop it there too. -ENOMEM is still retried later and -ENOSPC still
-takes the single packet path, as before.
+Commit 4f619d518db9 ("net: wwan: t7xx: Fix FSM command timeout issue")
+added a kref to struct t7xx_fsm_command, but t7xx_fsm_append_cmd() takes
+one reference too many:
 
-Found by code review. Tested with a bad packet followed by a good one on
-/dev/vhost-net: the queue stalled before, both packets complete after.
+	kref_init(&cmd->refcnt);		/* 1 */
+	if (flag & FSM_CMD_FLAG_WAIT_FOR_COMPLETION) {
+		init_completion(&cmd->done);
+		kref_get(&cmd->refcnt);		/* waiter's reference */
+	}
+	kref_get(&cmd->refcnt);			/* FSM thread's reference */
 
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+Only two references are ever dropped: the FSM thread drops one in
+fsm_finish_command(), and a waiting caller drops its own after
+wait_for_completion_timeout(). The initial reference from kref_init()
+has no owner, so every command ends with a refcount of 1 and is never
+freed. Each probe, remove, modem interrupt and PM resume leaks one or
+more 128-byte objects.
+
+kmemleak reports, for example:
+
+  unreferenced object 0xffff88810b2c7100 (size 128):
+    comm "insmod", pid 803, jiffies 4294698509
+    backtrace (crc 2974a5ea):
+      __kmalloc_cache_noprof+0x534/0x630
+      t7xx_fsm_append_cmd+0x60/0x4f0 [mtk_t7xx]
+      t7xx_md_init+0x4cb/0x7b0 [mtk_t7xx]
+      t7xx_pci_probe+0x48b/0xb50 [mtk_t7xx]
+      local_pci_probe+0xce/0x180
+      ...
+  unreferenced object 0xffff88810e5c1d00 (size 128):
+    comm "irq/45-mtk_t7xx", pid 847, jiffies 4294698529
+    backtrace (crc 86bdab88):
+      __kmalloc_cache_noprof+0x534/0x630
+      t7xx_fsm_append_cmd+0x60/0x4f0 [mtk_t7xx]
+      t7xx_pci_mhccif_isr+0x168/0x320 [mtk_t7xx]
+      t7xx_mhccif_isr_thread+0x190/0x2b0 [mtk_t7xx]
+      ...
+
+The leaked objects have poisoned list pointers, so they were dequeued
+and completed by the FSM thread but never freed.
+
+Let the initial reference belong to the FSM thread and take an extra
+one only for a waiting caller. This keeps the use-after-free protection
+from the timeout fix: if the caller times out and drops its reference
+first, the object stays alive until fsm_finish_command() drops the last
+one.
+
+Reproduced with kmemleak by unbinding and rebinding the driver 20 times
+(ModemManager stopped) on an emulated T700 device (QEMU), v7.1-rc6:
+35 objects leaked from t7xx_fsm_append_cmd() (12 from t7xx_md_init,
+12 from t7xx_pci_mhccif_isr, 11 from t7xx_md_exit) without this patch,
+none with it, and no new KASAN or lockdep reports.
+
+Also tested on a Dell laptop with a T7xx modem (14c0:4d75), with the
+driver from Ubuntu 6.8.0-147: 6 of 6 commands leaked without this
+patch, none with it.
+
+Fixes: 4f619d518db9 ("net: wwan: t7xx: Fix FSM command timeout issue")
+Cc: stable@vger.kernel.org
+Signed-off-by: YJ Lee <yj_lee@compal.com>
+Signed-off-by: Jeff Chang <jeff_chang@compal.com>
 ---
-v3:
-- Target net-next and drop the Fixes tag (Paolo), refer to dc9c9e72ff3b
-  in the changelog instead (Michael).
-- Keep the -ENOMEM retry as before, so memory pressure no longer sends
-  more packets through sendmsg() (Michael, Paolo).
-- Drop unlikely() (David).
-- Drop Jiaming's Reviewed-by, as the -ENOMEM handling changed.
+The kmemleak rebind loop and the bpftrace script used for the laptop
+test are available on request.
+---
+ drivers/net/wwan/t7xx/t7xx_state_monitor.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-v2: https://lore.kernel.org/netdev/20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com/
-v1: https://lore.kernel.org/netdev/20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com/
-
-The issue was found with the help of an AI coding assistant.
-
- drivers/vhost/net.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-index 2adfe3678f76..2701f6c325b0 100644
---- a/drivers/vhost/net.c
-+++ b/drivers/vhost/net.c
-@@ -820,11 +820,15 @@ static void handle_tx_copy(struct vhost_net *net, struct socket *sock)
- 			err = vhost_net_build_xdp(nvq, &msg.msg_iter);
- 			if (!err) {
- 				goto done;
--			} else if (unlikely(err != -ENOSPC)) {
-+			} else if (err == -ENOMEM) {
- 				vhost_tx_batch(net, nvq, sock, &msg);
- 				vhost_discard_vq_desc(vq, 1, ndesc);
- 				vhost_net_enable_vq(net, vq);
- 				break;
-+			} else if (err != -ENOSPC) {
-+				/* Bad packet: drop it, as sendmsg() would. */
-+				pr_debug("Fail to build XDP buff: err %d\n", err);
-+				goto done;
- 			}
+diff --git a/drivers/net/wwan/t7xx/t7xx_state_monitor.c b/drivers/net/wwan/t7xx/t7xx_state_monitor.c
+index 52c8f337aa8a..4043d0ff8ef6 100644
+--- a/drivers/net/wwan/t7xx/t7xx_state_monitor.c
++++ b/drivers/net/wwan/t7xx/t7xx_state_monitor.c
+@@ -500,7 +500,6 @@ int t7xx_fsm_append_cmd(struct t7xx_fsm_ctl *ctl, enum t7xx_fsm_cmd_state cmd_id
+ 		kref_get(&cmd->refcnt);
+ 	}
  
- 			if (nvq->batched_xdp) {
+-	kref_get(&cmd->refcnt);
+ 	spin_lock_irqsave(&ctl->command_lock, flags);
+ 	list_add_tail(&cmd->entry, &ctl->command_queue);
+ 	spin_unlock_irqrestore(&ctl->command_lock, flags);
 
-base-commit: 69a014e502b42d2fcc3e5d2e2340b06bbf0f7ebc
--- 
-2.43.0
+---
+base-commit: c4d02c5edb1218ccb97c886b0ba2034689c677dc
+change-id: 20261217-t7xx-fsm-cmd-leak-1c162ab115e8
 
+Best regards,
+--  
+Jeff Chang <jeff_chang@compal.com>
 
 
