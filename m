@@ -1,111 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797620786;
-	b=HfC7rbAcbRvsomgU42ixnD/SayEa/I3SMurYA4yl/tgGUselkkZ8x0zZR0ax7q6bXTee
-	 zpzNCVLluxTtGlIUON33QQE8c8NLcsCYl46KfSglqIK0QjbC03nrzepu17wZXAbylqrAh
-	 lc8G092tYVMKVqH2h6VxM+DRFtqOobpAWhW9gwmOPzPsIoi+pd1/++ceZGa/iqI9PE0EK
-	 FNLlh40at1dI7zaIJ1azw/I3UqV/JCUpv+q9m1AhbWR2cSUKs69C2uT2Lva3gN2rHznTF
-	 MFH2FKiay0f2rjO5ahm0W5iebmh37xonWzLGRkEAaY+VBi+CWWuxB9r56OUAhbSpuHg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620786;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797621321;
+	b=iuoBlZ0nqUeQIt5xmLNIHJm8JkaQpslogidJP6He888xlUn/nzsqBju+nRbjNEsLVSp+
+	 nYBxARJWtO3ogYZyQ+r/tjyxLPeE9rNS5vmgsg0amxL9G6sZYRtwYaj/KMeMonEvJBhAr
+	 9CzQQ7kUc6JVBX8uwSDv8JArzYAaesADiXOidb6jBqrdZ0HmnHl0ZoX+Cw/JOnrAZ7ka0
+	 uOFfPc4/kVc2/y9u0s9VnydMuzoCPdIxxuiqh6ZJvauzR0DQIh+dl3K54OneQPqpiI2kK
+	 MuMzrIN2+MnodfgIufKdtbS5W4crKB7Kl4AF+kQzB6lbp+g5ejWnUEGHK0VWkUDx3Og==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621321;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9KNajXaLql/gmBspV3MgzPyvZbr5CRcKA9Cf+j7p/Fs=;
-	b=bK28vfF+1o6h1Vxu9eYJJs3woqc43ks13qjXHZHw2UQsSZSbUxaIg0qz/aQAzH0e48JH
-	 l7z40K8ZEx/Qd8N9srQVHMoAlSQxbuRGmMlrO5gXFdKXrsYQV81dYIzB1FGZIK2rsdXUa
-	 bA8cFvr2KlQPsG0PekwIkgVeDtJlJXKDjCdjJnFN6lqh8vqGkKRbcQWrot011A28gg+XV
-	 qHH5awwslCjwJuG25m4s4RrVTcnrcbo6gQiV3ExSu7aNU/C68sezpluPH0AcP2ekruckf
-	 9MbJQcCyrMNNGFBH0WrflD9P8B32IXNTHCVMv5NgA8yrR9NOVnjE92lqtU46Wvfx0fA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=t0.technology;
-	spf=pass smtp.mailfrom=t0.technology;
-	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=eE69ggKL;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=cllTYZrW/r1n4T/VrUiPdCXJdKQaJLfipHhT+3Kh2DM=;
+	b=cb9BhvTN5EDHdDWHJYaSPoE0KuB2pWDQjkedQMCRg6LDpfdFmjGUWgvuHKwiamVTt2Q+
+	 iGtUEuK2SaG4zziFcAkm0Wbb1BC2tBXSvmInkW5wliJ78Y6CHY3MBqF6lLyUBjCck5enx
+	 x5R030FCpDvHXHxc6u1pcXig6ZllxV8HPqiVkTCR+kVPuL6n25uGW7tWZbF9/gkZ3/G+G
+	 QaRx4tEyFiaglQkBMGxVzHEldznSt6UFCWylgke0sC7RolPyd8K3uY0oul6uew9mQUNW0
+	 TJjZYgX2kqnZK+gGZ6p1q2oTQvxumzhIcILLWNbDFKMeScq0p/N7OjUL8gicNVkwcBQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LYOvBxIN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.51
+Received: from mail-oa1-f51.google.com (mail-oa1-f51.google.com [209.85.160.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A06606A32E
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 19:06:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1A06606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=t0.technology
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t0.technology
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43742606A33E
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 19:15:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43742606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=eE69ggKL
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f01f296937so19867575ad.3
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 11:06:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LYOvBxIN
+Received: by mail-oa1-f51.google.com with SMTP id 586e51a60fabf-483a66818edso1301533fac.0
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 11:15:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797621319; cv=none;
+        d=google.com; s=arc-20260327;
+        b=O/IHnoVj6HtoN6KwWKmmOg16QiHo6sreJYBmwdX/TszpuQiFqdqnmxStmygO+TlVZC
+         TEGuFOcXuuNHPS3Py3ULK+QkVE5Ot4rpGVJ+h+eOqb2GEu/52BuvdfASBDUM7HfUr9Lw
+         /o6Vhv+MozZ/5TdEeVsAj9Il812rf9t+/LUvgHnTSH3yhNtTLbNfW9U3fVCCk73h5vJl
+         NULw9mC4c2YVFke3MQ2a6w+kiyCwS+9oZxeN9vXd3VL3EMp9y84RftoObZtgt14Ghk6f
+         75R9SQtxiwOx71fyvhwV2qTa+G6mFxZ4IKxT6jKcJM1LBjN2n1JoP+omnD542h5hEN0n
+         XCdw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=cllTYZrW/r1n4T/VrUiPdCXJdKQaJLfipHhT+3Kh2DM=;
+        fh=HEDfOBRRouBblYjh1mZSr9oj5/zUbhHUGqKiUMmWDe8=;
+        b=bAqhkM1m1JckeytnQ4y8Fit8eptdi/sa7RRyoTKG1AOrp1xMJDYAjckSp4d/qrcU1y
+         qrmNrx3j1bKlAcpXLfmnsCd3dx4JOVToo96U7xRfLOrbm9hzeHXlx2g4GVDSOq0w8o6g
+         xblgGgIKm+TA2tRwOO1ritqKaK5cyr2axStQIkyzKCKetFr8Ga1mOklsIE700ptrTTJV
+         pGy3ZPgLyLVmBCn/d1JW7uy49zAkeECb7cP/vk1UgOz7Cw7MVfqj3VxKKUDthxPwR1+X
+         vQP02rT5ieeJWopnGZXCvwycOT/hbvpkNvTPq8odDO8MoH/oGKDumYCT4iK+N41JBUdD
+         udkw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=t0.technology; s=google; t=1797620785; x=1798225585; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9KNajXaLql/gmBspV3MgzPyvZbr5CRcKA9Cf+j7p/Fs=;
-        b=eE69ggKLZTAWxofcQTt/1Qb4j/rkcyWzPPOljhsbbwIg62o3QTVz+Ktvt7+Isxz35S
-         48ZIw4UG1+O1B8994wCUIvDZjmso3xYdAwNVbuCtWZXjCz4gfF3DvYD2Gi8q+UeC7ZlU
-         lAchaQ8Vklm/bUuwP1HhU8x59CH2vg7r/U4xwxXXJGij4eJ3sX6duaWmo/6Zwi6biRjP
-         X5DUWGCGhqW6t3jj9ojz5P9Ku0CXw+bOMCdeA7nte6ibmNzqnUWgSBSBot/9Z3VZNoRR
-         7JBgxDxt+RTL40Hx4xr8rsoPCVnx7YVRitZtn26UQ0rylOTZGdip3JiwmIUtwRkFPf2v
-         Iq4Q==
+        d=gmail.com; s=20260707; t=1797621319; x=1798226119; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cllTYZrW/r1n4T/VrUiPdCXJdKQaJLfipHhT+3Kh2DM=;
+        b=LYOvBxINPiJVVx7U2vTO0roeS/qv/RqIa4wdzx9pNrnxpRTIpPwlFhAjDNn5nMQdiv
+         SX2NvWH/wUTUlbZ5EMXgW3DCGNvnuBd+vbPlP4eQa2FwCtnBXCWiGUZRhrkIRBOHUyOk
+         4lmetwNyBH5QGW577TGlue+GD2hZiVCvF5mdq3+Fye2M9JMjqG9gHACT1Y79rTbCQDB8
+         u4/PiWWw7rWxgP+XuNnxuGF3Y6g3fSQ4c2uoLBCcedRTDjvhwBVclvEr5BItupVshMnH
+         q1k3iJbkSCsXW7wnHRP1EOtrCShP2c56AZ/LINkGKdEx4xoqd1zLwU6/g43VKjPnAe0K
+         4kdQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797620785; x=1798225585;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9KNajXaLql/gmBspV3MgzPyvZbr5CRcKA9Cf+j7p/Fs=;
-        b=njlxe7xtB6J75rzsbihKpG4VVxtKgEAzF9E5hlaWOPy6kq6pJVOvFUt2ZdIa/YsS8+
-         gVyRm0Jwv5dJYEf6UbJ/Pz5zpndgAfv/5RMQ+ZXLHcyuLUz6N/u37+PCIwGNyZDTiiyo
-         B7YHFWiKFlLhtCyY3tWJXcaIWGIAzrI42Pg863y9b4FZMzeE1uVtGq1/kqTLHvvejims
-         TYf9i0CJedfq4/aliBncU/jtiVEPNAB2fhSCWweWKtrl6MykjLkgUxjCLBSzmzRhcIW7
-         Yfbox6yCxUcZ3EyDH6O2lbHOoStkRO2S7rwrzVXcjpymx6claltMqSE9LP640xfro2ob
-         YTmQ==
-X-Forwarded-Encrypted: i=1; AL+hErFuOa+KtiFCIPrrHvIqXg+3W6d1BfObgeadA7rzqgtsqBtkI1MhC96SXGmM2XZXwVn+gT78NQw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0+mmaVkMlF7isQXDX1mjYJ1mcOVQ8vkpmTk9AFKvUmPF8NTpT
-	LdXADwKR9hCsxzSfqAL+qytujo9QOaMrGqI6j2DZFWRpYlzl++Hywyeeh37js2JAgKE=
-X-Gm-Gg: AZFdTZdUEChtBcadFGeTHcI+w+3TsCTsbYXbdHochaf8zR0IoLyxdaDvW2AjEkRAAHy
-	NRn7rIuKRApik8JKcERGSYxJ5Xx+ay9S+xO83iTDZaBrGLWIJtTYDtsttZQ65VBd6vQoxoXbQQI
-	ncoM4r84J9ui0sjY/EE2E6DgAv+8Wwp30CmxfW/Ntwhi+V2qShIjADn7kUm0BW8YgKbgil0Kr4n
-	i01ZHFPv2Lf4owq3hfACyzfZOIi3OmQmTzExUIMQT4fNDf1y+lgk3FlB/SafLNqjc0B+LUbwqnL
-	xWWiDe8rsLe/v9hXOsfIHVSZv05wChxcm452oijSBly+bD4vECcM35xwN9eNjDFoO0LU8S84EP0
-	V9vz2JugLgAvHgZqXXbQMM/uvFs+1JtDn9Ou0vcMrXISjVGitD3u0kD20Tpceax5OPAl/5IcyY0
-	YYQaD9wsQURB6VQdAyXaww0vUG48pNrINvlj+0eb9YyHRUKSjH44xossjrIM/k2frYWb6Qh6TmU
-	IM9J4PgAiofb9PBeCb5m92hvgdUGR+7/gjoM0rCn+3B8Z6YgI067lK42LKXEfD/RS658Vvuh4Sf
-	VRmX+Nt2bHcoknQ5rrs+490dzWVsxrvoQ/GlvUMQH7joDA3dS2TDoSqTymM849HnB1sCOyXYE6n
-	vVT2Qyay22A6Kqw==
-X-Received: by 2002:a17:903:1848:b0:2f0:340d:ddb1 with SMTP id d9443c01a7336-2f56b51cdaemr27702945ad.13.1797620785026;
-        Fri, 18 Dec 2026 11:06:25 -0800 (PST)
-Received: from spillway.. (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f56332eeedsm28061565ad.22.2026.12.18.11.06.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 11:06:24 -0800 (PST)
-From: Graeme Smecher <gsmecher@t0.technology>
-To: fourier.thomas@gmail.com
-Cc: aleksander.lobakin@intel.com,
-	andrew+netdev@lunn.ch,
-	anthony.l.nguyen@intel.com,
-	ast@kernel.org,
-	bpf@vger.kernel.org,
-	daniel@iogearbox.net,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	hawk@kernel.org,
-	intel-wired-lan@lists.osuosl.org,
-	jacob.e.keller@intel.com,
-	john.fastabend@gmail.com,
-	kuba@kernel.org,
-	maciej.fijalkowski@intel.com,
-	michal.kubiak@intel.com,
-	netdev@vger.kernel.org,
-	pabeni@redhat.com,
-	przemyslaw.kitszel@intel.com,
-	sdf@fomichev.me
-Subject: Re: [PATCH net] ice: unmap the fragments of redirected XDP frames
-Date: Fri, 18 Dec 2026 12:06:17 -0700
-Message-ID: <20261218190616.53408-2-gsmecher@t0.technology>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261218102918.88855-1-fourier.thomas@gmail.com>
-References: <20261218102918.88855-1-fourier.thomas@gmail.com>
+        d=1e100.net; s=20260707; t=1797621319; x=1798226119;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cllTYZrW/r1n4T/VrUiPdCXJdKQaJLfipHhT+3Kh2DM=;
+        b=vLgChrkXLDT3eFS693YUj6Z90W5XSXW8QbxWg2CW1jSFwgJunLsb8eH6DReyQ9YIIx
+         yAw4tsnUm1o1p8kUKeSQAUUy4kNRxOPDGqLlFVJs9wORBqlBVvRC4jhGZX/xijjbzNmk
+         7UVVHN8VmCddpJGfjAIZFUFhWdhzzcBPnPDb295BHtEXY62TSUfCe15IRZnG21BcdOPF
+         e0lGOHO7rah4bSQCgUvfIkAEOjbAcmmUaRj1kk975c0NSpm3HJMEF9iBdF0BChcS+qv+
+         M4+RS5DOsEkeqxpejIbpPDtOOflKYqD/yVnbTCIynKZxx6C72qehLA2YDKVVLyMU3MpL
+         Xzkw==
+X-Forwarded-Encrypted: i=1; AL+hErHzcm03zAFgJD/C7eDcjqyveiGzBFTKBCfmc3CWx1kHG2xFf8NOnRzcKDAw8fYU3vjyg3g9XX4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEdUg/EVOL1daMvfrvk7gs+f4ut7fOvw/Sh8u9J/4pzM1CGe0yh
+	rU2Ix9NCl626lIq9yMIHos4jhxJBzsNdUW68m14mX9pCFaXpa+DV0JqPLc7fBaZ+cMMP7rlcoVy
+	7Izq+hVROEQtulzdyTS/pfywZpwW+hjg=
+X-Gm-Gg: AZFdTZdWFXYKarhDd/niZFJbhw/A7YhQUNyt1w5oUbjoZiQzt2b+CaIhrnKGgFlpPWr
+	ygdk2vnrCQdECuHK0XLn+ygtL6/O3lLdwVFKsAxXMZ+IXm+0dphiu/GtIfWmaHkScAynhRq9Mya
+	GJD0vRwgqIZyvTQJxLZFP5SspUqqoL41/F4DA9JtDeYPn8Xro5zVxQmQedhpnb4oTBO47Ggaehb
+	b3EV0iEMrNggBd5TtrZCX2ueEfKdAyNR+ArLW5PMG7noy1iVJokmrUDmZBAWMmdCS2CpSEdWOhu
+	/LELIlaiUsOw5WeYoPt9gPazSQNo3RSc2epnfcmvP8uFTnGjXfGa529ahtvdhkZdFDYgzkpIRUt
+	nXEFTDgrg7Nqrb2JwHGDdSUdrJ2U0CA1ntm1tzMchnvShya12oxY94ih5EJVDtn9cc+a5YIPer/
+	xtzlsiAAdRfO23RFJaDoQgmhO/BeyAXsYOy44tXZfmzV9eJ0Y=
+X-Received: by 2002:a05:6808:f13:b0:572:e0b1:18dc with SMTP id
+ 5614622812f47-58272c9df03mr4662199b6e.22.1797621318962; Fri, 18 Dec 2026
+ 11:15:18 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -115,15 +105,134 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261215064004.2133749-1-kyle.switch@motor-comm.com> <20261215064004.2133749-7-kyle.switch@motor-comm.com>
+In-Reply-To: <20261215064004.2133749-7-kyle.switch@motor-comm.com>
+From: David Yang <mmyangfl@gmail.com>
+Date: Sat, 19 Dec 2026 03:14:42 +0800
+X-Gm-Features: Aa3M54qo6IiiQzeVUUmPXNIaFhWKFblE5c_bRNDiY--vYWSrIkDuAj9Fx_Ggm90
+Message-ID: <CAAXyoMMfKRzMz51xUNWRCPBmhGKzsPm+Vk36mue6sJJYA8Zbeg@mail.gmail.com>
+Subject: Re: [PATCH net-next v19 6/6] net: dsa: motorcomm: Add support for
+ Motorcomm YT922x
+To: Kyle Switch <kyle.switch@motor-comm.com>
+Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net, 
+	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	linux@armlinux.org.uk, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	david.laight.linux@gmail.com, ming.xu@motor-comm.com, 
+	xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com, 
+	sijia.huang@gl-inet.com, robh@kernel.org, willemb@google.com, mail@tioan.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 18 Dec 2026 11:29:16 +0100, Thomas Fourier wrote:
-> The fragments of the frames sent by ice_xdp_xmit() are mapped with
-> dma_map_single() and marked ICE_TX_BUF_FRAG, but ice_clean_xdp_tx_buf()
-> only unmaps the ICE_TX_BUF_XDP_XMIT buffers, i.e. the head. Possible DMA
-> mapping leak in ice_clean_xdp_tx_buf().
+On Tue, Dec 15, 2026 at 2:40=E2=80=AFPM Kyle Switch <kyle.switch@motor-comm=
+.com> wrote:
+> +static bool yt921x_needs_extmode_check(u32 major)
+> +{
+> +       return (major =3D=3D YT9224_MAJOR) ? false : true;
+> +}
+> +
 
-Confirmed: fixes mapping leaks on an E810 with 9014-byte frames through a
-devmap.
+[...]
 
-Tested-by: Graeme Smecher <gsmecher@t0.technology>
+>  static int yt921x_chip_detect(struct yt921x_priv *priv)
+>  {
+>         struct device *dev =3D yt921x_priv_to_device(priv);
+> @@ -2279,6 +2290,14 @@ static int yt921x_chip_detect(struct yt921x_priv *=
+priv)
+>                 return -ENODEV;
+>         }
+>
+> +       if (!yt921x_needs_extmode_check(major)) {
+> +               dev_info(dev,
+> +                        "Motorcomm %s ethernet switch, chipid: 0x%x\n",
+> +                        info->name, chipid);
+> +               priv->info =3D info;
+> +               return 0;
+> +       }
+> +
+
+Is this helper useful in other places? Better to inline it if not.
+
+> +       /*
+> +        * The final frame_size only supports multiples of 1024,
+> +        * and larger than 2048.
+> +        */
+> +       if ((frame_size % 1024) !=3D 0 || frame_size < 2048)
+> +               return -EINVAL;
+
+[...]
+
+> +
+> +       mutex_lock(&priv->reg_lock);
+> +       res =3D yt921x_reg_update_bits(priv,
+> +                                    YT922X_JUMBO_CTRL_REG,
+> +                                    YT922X_JUMBO_SIZE_M,
+> +                                    YT922X_JUMBO_SIZE(frame_size));
+> +       if (res)
+> +               goto out;
+> +
+> +       if (port =3D=3D YT922X_SDS0 || port =3D=3D YT922X_SDS1) {
+> +               if (port =3D=3D YT922X_SDS1)
+> +                       index =3D 1;
+> +
+> +               /* bit4: means the configuration has taken effect */
+> +               data =3D ((frame_size / 1024) - 2) | (1 << 4);
+> +               res =3D yt921x_reg_update_bits(priv,
+> +                                            YT922X_XGMAC_WATCHDOG_REG(in=
+dex),
+> +                                            YT922X_XGMAC_WDOG_M,
+> +                                            YT922X_XGMAC_WDOG(data));
+> +       } else {
+> +               res =3D yt921x_reg_update_bits(priv,
+> +                                            YT922X_GAC_GLOBAL_REG,
+> +                                            YT922X_GMAC_GLOBAL_M,
+> +                                            YT922X_GMAC_GLOBAL(frame_siz=
+e));
+> +       }
+> +
+
+Could this check be left for non-SDS ports?
+
+> +/* yt922x register lists */
+> +#define YT92XX_PAGE_SELECT     0x1e
+> +#define YT92XX_PAGE            0x1f
+> +/* CTRL: force op to make soft configuration effective */
+> +#define YT922X_PORTn_CTRL(port)                (0x80080 + 4 * (port))
+> +#define  YT922X_PORT_FORCE_OP                  BIT(14)
+> +#define  YT922X_PORT_CFG_TX_EN                 BIT(13)
+> +#define  YT922X_PORT_CFG_RX_EN                 BIT(12)
+> +#define  YT922X_PORT_FC_AN                     BIT(11)
+> +#define  YT922X_PORT_LINK_AN                   BIT(10)  /* CTRL: auto ne=
+gotiation */
+> +#define  YT922X_PORT_LINK                      BIT(9)  /* CTRL: link sta=
+tus */
+> +#define  YT922X_PORT_HALF_PAUSE                        BIT(8)  /* Half-d=
+uplex back pressure mode */
+> +#define  YT922X_PORT_DUPLEX_FULL               BIT(7)
+> +#define  YT922X_PORT_RX_PAUSE                  BIT(6)
+> +#define  YT922X_PORT_TX_PAUSE                  BIT(5)
+> +#define  YT922X_PORT_RX_MAC_EN                 BIT(4)
+> +#define  YT922X_PORT_TX_MAC_EN                 BIT(3)
+> +#define  YT922X_PORT_SPEED_M                   GENMASK(2, 0)
+> +#define YT922X_PORT_SDSn               0x400
+
+Where's the offset parameter for the `n` wildcard?
+
+> +#define  YT922X_SERDES_MODE_M                  GENMASK(6, 4)
+> +#define   YT922X_SERDES_MODE(x)                                FIELD_PRE=
+P(YT922X_SERDES_MODE_M, (x))
+> +#define YT922X_SERDES_MODE_SGMII       YT922X_SERDES_MODE(0)
+> +#define YT922X_SERDES_MODE_REVSGMII    YT922X_SERDES_MODE(1)
+> +#define YT922X_SERDES_MODE_1000BASEX   YT922X_SERDES_MODE(2)
+> +#define YT922X_SERDES_MODE_100BASEX    YT922X_SERDES_MODE(3)
+> +#define YT922X_SERDES_MODE_2500BASEX   YT922X_SERDES_MODE(4)
+> +#define YT922X_SERDES_MODE_USXGMII     YT922X_SERDES_MODE(6)
+> +#define YT922X_PORT_NUM                        9
+> +#define YT922X_PCS_LINK_CTRL           0x11
+> +#define YT922X_PCS_LINK_STATUS         BIT(10)
+> +#define YT922X_PCS_AN_COMPLETE         BIT(11)
+> +#define YT922X_PCS_WRITE_PROTECT    0x4be
+> +
+> +#define YT922X_LAG_NUM                 4
+
+Still mixing EXT registers and constants within the SMI register list.
