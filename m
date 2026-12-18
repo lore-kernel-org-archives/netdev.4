@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797564531;
-	b=LPlfDS5TorTw/9AFQ8tXMwOD3VG14h0h/BW8J34Kko61EhsCCdke9LTGaxVsTipKfuXl
-	 xP35agvr1qpJ7e4iDGNL6jrtkMpRdRZmNJkiwEAI6IwOMp4dcPZD7ONR9gTB79VWQ5HOR
-	 exCvGEBB5iPkXn70sdH85sG107cslUsA9znCyU8lzY3mUE+i/6GNk1F6yMGQTrvPDsVpu
-	 OAlOcC2x9k7adep0zKuaGaVjq0B4TGCH37Inq9AE7MQUcMgAbYwUiZbB5i5InGpq2u/5t
-	 fI5/KD5gjwoUjweVODaPdCpMf+aF1Vd3CUcaqPP13sN3FE17nkMHEm+Mg1cjHxpncHA==
+	t=1797564532;
+	b=DYKYJwJDY3hI4HR3+aP7EVJzlnXcciltF5MJqEEd7HOrTzCxh3Hp64sF4fLNpVKbfwWq
+	 B7T6XnMLQu0ll9dvz64qxj2dBvE9Ls0LpNKtpXFduFvhJHlrTC9mHqwHtLgyatVbWWJar
+	 vF1EhbeQBJEmIGnSDjPBvBND1m4k76vH+jRUP98ex5DRGwvlBmo+2yBV10hkU6HFw2UME
+	 uj/qHFgERWtZswCmMFgEF38PQwlgyD7KjqscS6obUUd9XxDBzz7RTjN1zsp2pflOty+PY
+	 edwqATnOqJ+9+Z/kAn52ce/Z2IZYxp/7BkcCNeRR0yLebwGTCDIA6+ztHMWWTGqUKsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797564531;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797564532;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
 	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=S36CQhistSH8OFiCygIPBUbryYm6q91xgmpO/4IyXTg=;
-	b=0X4VUaoSNnoC10B/doj3u1Ng1344PYOK2+koeG8GFWxPkK2YlrFdG8Ke9yzmgg5vB+s6
-	 UuSBd8ClwVxSCy2jPBKBv0G6ZUio2gBzRC91nYm++MtB/BUn7cRTtPMyzQ/eJ0kXH75BP
-	 EuDZtc28cD11nWJR7yYtCXxos1AZszgjY/VUcnte2DbkIEsl3XiWTOvnKf99BVNUIbHpb
-	 INZmveNyk9upOr7brJs6ASC/8JoKYhfPjxAloULNfmDhBvNuWaoatj5zabkm5ku1UdADY
-	 UTsZhNw0u4vameeWxUhXhC+O5qNLlbLrle6jme5VSj/BQY00yKKHu2P+0g6n2qD1TUg==
+	bh=4+rQn+ney4Z6APB/7qKOpIOLEZWn2di421rNKoZNT3w=;
+	b=4mh2O9UrugyKl4kDNlF7v2+gF71vQxCLL/BiA2CGNUPkNa9q7san0D2yY6A1cDeL8vVr
+	 GU6IqcbpWA9eMkesSpsBM0E+SLArbdjPz/B09QHMHJ33Vl/5QqvyIjGWhUa8Jl5rYv7HT
+	 8iZBdrkGzZjgk08DVoXIHX3aAN7hxWpq3EYgQC7kMXOXJwTmvj35BRxYsKkF/NlyZ5SLx
+	 +t9H12cKp5IJO1k125+jYCMt499CVaHZs9EPPwfGJyNR3IhIWAi8kdTqMAR2UUlgnZDIL
+	 x+BvNMImFHVO9V2T25DrVxRJRzwVzSAxx04rx/8jp2dH2723MrEjsJwnsBp3xn5i+3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gkkzU1Jq;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="EfJ/XUHy";
+	arc=none smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346D160A2611
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D54D60A261B
 	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 03:28:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 346D160A2611
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D54D60A261B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gkkzU1Jq
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c566cf8359cso239907266b.0
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 19:28:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EfJ/XUHy
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6c92a83cbb1so2207833a12.1
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 19:28:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797564529; x=1798169329; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797564530; x=1798169330; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=S36CQhistSH8OFiCygIPBUbryYm6q91xgmpO/4IyXTg=;
-        b=gkkzU1JqWyUblRQWp/odPvay103V+0vejgGYzFxe+FRZTBM2LpJvOVgBg9K8FsdXWc
-         ARLJk+AgYrute05a16SaMvPSLNWYhghkENxWOhsqczbDOutvIKvitYqn+W5uJJflSkm6
-         79cnMPLzHQbZEniAPGPWLh6o6SiqkzjTf/6cs2wVJW91L2NWMLM2sI2Rgp/lSi/O4rqy
-         MMy2njF1lPKXiWHwaBnXxt1M2d5i5K5YmOsuooYD4+Y7tqf1s/cH31YamwJwhYhyojXO
-         wili4hsDo2hmFByNQG6Q70J3p8G+vDQu7MD807h8m1md+qnH+OwZBwUaOj8u+BiFCFKw
-         mezQ==
+        bh=4+rQn+ney4Z6APB/7qKOpIOLEZWn2di421rNKoZNT3w=;
+        b=EfJ/XUHyD2wOdE2OeMg4AVU9exTSPkuoiSotKNTHWrmC3J8G3kTVBLKgGJGbpmAgVq
+         7OtR3W2K+GGiQLPBbR4pBGo2vWIJgfsAdyzFDyOnjVSHn4r3cix4wv6jw556hm0yZHQY
+         MG9lhsSoD8xKrD9iI7voulMVk3xrepE6xzPm2A3rSh9It2iVp4N8Y/FZjkFaqgp91U30
+         1kkOCaAxFKgLYB80KN96evgrO81OO7/+7d4qBQefB78wwua+FNEGhejO+UxSExh6YIfx
+         fkmQ7+4SpU9g0xWOw9f4KBCWGy0RqHReWL0EZD6gVi7ydKxqKr8Uz7HbUCml06o6ESsW
+         J9Gw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797564529; x=1798169329;
+        d=1e100.net; s=20260707; t=1797564530; x=1798169330;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=S36CQhistSH8OFiCygIPBUbryYm6q91xgmpO/4IyXTg=;
-        b=NbV87toT0UdL2BjCo6GmSzDE/+eqd68r9Z3VovsA/w32iohttFU8chosS/fqT12dZB
-         6MOSgrehhTzrrnymZiVF7winuI2X+2l2R6JsdMLlRFdzTMIdg+pFTxD5TIKTrFQOQ54A
-         KiGEUU3C4qKqzgSOgHYEjkcrolZpTM2V7M3e7725+1PkBFoAA+YdvyK8V6q9bhKt9WQI
-         z+e+JNXYZewJKoRxrHOVTmy46wxtJj0ungd39Ldip4la1srI7v5s+XqNKNLQbaHNRbFn
-         5yyrRAivd5/Zy0VeBqTPyrPgbWa8bB7ZZhx3FP1NUwiWAc0JChzIXe6fsunuuCXNb20q
-         Ysxg==
-X-Gm-Message-State: AB4q+uG9ckoBNQ9IEnxAXmgUzXfH5lqtjtXhvTPlQBGw3BWC2zyy8ERl
-	jNY1YcIObTVITltG/Z3CCONP1aNxRK2nP+6UjV+X4PL5gQK6MARDhYlOYw2DZgsQHgk=
-X-Gm-Gg: AZFdTZcLHTkB3vWrylKVXxHUK/wKRAp2EZPqu9zrqZA7H6+SpNm5VsjXboTHO3YZA18
-	6dCncfMMcfwePdfT0xTtRc0O/7FH+k9lJLmQqmk1Ks1/dZjeUEEgM/GfKl7OZC1MsGezu/PoroB
-	tIGpYtvPGQh/o8aCCa8qaoJIAbMNBJqdmccTwDbxBCL9s41HegWyVnWD2LKJV2Qu5O7ATNm5nl3
-	UP30GsWGL1eZp0xdeW6c2PVhZWagHbP55i0nUlC3YCV5LVT9XUvGsEkkB6Y3jE+g2WLDDfoRcaQ
-	IxtTSB9RZfdk7Q1PrVz6eKctDGI9+B7bXN5W62bN09lJUqV/yy89mWqZ/FsekN/ubgfaijRlYb/
-	QMxBY6zK20iTrh+NdFQKJg4B/qv0ACI8u1v43LustrXWwbfEelmeJZoct1g1rnOEb5dP+yY3Uqq
-	KvRl/RYI8qwYgc6g8Z+LQGIv6263bGxcgLkV1vKm3tQyEuSWZtjf/9eQhmy7StE7PKCkzsNsCge
-	3v/+y4Ab9DqHhJc+12RPfQYwzrDdx6QyTVSD62c+7V09LnOOZwp8eDcG82nnhs9nJ13/CJMSk/4
-	yV4ogYM5F1KdmKhpcCtQO2ExvMIVbsTPprIk5OquMegZw+vMFAJnfJNjRJUwmtLMJe1hap1DrMJ
-	rDqI8Tnyq1NPbaojWW1JNaoiD2OXXeLlZ71RjgxhOXVQPMt1FcA0wI2H+K41ulQ==
-X-Received: by 2002:a17:907:d716:b0:c55:dc4a:c2c8 with SMTP id a640c23a62f3a-c56bfc86c2fmr43379566b.38.1797564529584;
-        Thu, 17 Dec 2026 19:28:49 -0800 (PST)
+        bh=4+rQn+ney4Z6APB/7qKOpIOLEZWn2di421rNKoZNT3w=;
+        b=l3LksDzMyvDCgEMshsOA4nJ7F1E8gwJPyin2W0+tdEOMHGdcogH0A7qiGsOJS8K2VO
+         aDuuPqBh82E2895OO3q2s2MdMRfF9Pi2AT+LbLSfuVh+PMGAzHxtGEFLty/atRjQJdIk
+         AkWSRpTU3qmMPy7QE6GSIPTtnBcLUKoIrW2zXWQ8IzVGm1xRUNYjGpNQl0g/Yp7s2c0c
+         vKt/oG4ix3YWICofn+8jaJlvX6IqDXB1gbCudepeZaMQuQ7ZETOWWttf3LHGGvWJzVhK
+         Ko//YSNR+Xuf2u4vpFpb62CiVRDHDTycBbju4SwldHKbn3nemSxfXyAnvK3Fik3HRviG
+         ikNw==
+X-Gm-Message-State: AB4q+uGUFet5+kVlr0a8sdFKW7wAST/l/yfVCzP8xFjTIeAkqO9uienr
+	4O4+YQF03AIxvgLlWabUwa8ZGDdR1LH0xT51Fh49ooNkSHvdtaNU+Ihz+nmZ6U7ldq8=
+X-Gm-Gg: AZFdTZeQo5hHKHQJeqlwJBzIdmBCOzIVWwiAiUoY3nimSZFRkIAK1ln10Nt5y7ZQHde
+	wO7lB57dvLLMJP+5i/njXEjtEOMpE6MxKmpntgcTC3pm65q8WP7LIiTthGg4JJB6hwxiO4aRQnn
+	HpFuI911Eua/h0Nwy7X79/Ve8UkVNl4jHW5LfKtYb2JA+6XVPUoBnzFbzT3FqPO9ahvbWCm1Oxg
+	jR4SFuQC9qsyO3OJdscNliRqzB5mqcOM4Eb02/f3tf2ttGB4B+njVGJoMcmtjVzcyX/iwk0moxr
+	o5ZnpuKKwLeygt8a+CeHnlqsg0OOW02YkIIqJzqNQrAXMgLHMQg7d36AUG6n1gGyJxtKJangJUP
+	h16dJWJMpkXgW2hUcpdDRRDSiPcZkCsKMRC4F08U8AYqNHnI9lYeRNH1oEiWT/xkSes16D/Szc6
+	uhAhPmr0acaCEGCYV9l7k1eRSJvmu/lmZbXBN3cULxlx1w9sclSwSVil/jD11tZe0fuqzgKsAUJ
+	L+oShRTkJnbEubeAPxOFpdgKPFVy7rtOFcJbAQBIYgEWaKq1GUfjKLSaZpM79tjVOd4cCW8lgJp
+	zuhIh190/eeoN2HY5QIvbaOCbT3zua2HiOHETyXVK0Lrlq1x7296WbYcMK7o3m8zZBkC5/cmrbZ
+	aoBYU3+Odha1P5bk68yaxaT2Yd0UeM6zMtqK8BWOTIwY2H2LxKsz/iqKwQQqwjlC92D1mo+8VBR
+	wLkYs3jxU=
+X-Received: by 2002:a05:6402:42d2:b0:6c8:7d56:a0e3 with SMTP id 4fb4d7f45d1cf-6ccaf498d2fmr296479a12.10.1797564530453;
+        Thu, 17 Dec 2026 19:28:50 -0800 (PST)
 Received: from devuan.lan ([46.8.7.52])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c9b89630bcsm2281186a12.23.2026.12.17.19.28.48
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c9b89630bcsm2281186a12.23.2026.12.17.19.28.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 19:28:49 -0800 (PST)
+        Thu, 17 Dec 2026 19:28:50 -0800 (PST)
 From: Herman Semenoff <germanaizek0@gmail.com>
 X-Google-Original-From: Herman Semenoff <GermanAizek@yandex.ru>
 To: netdev@vger.kernel.org,
@@ -92,9 +93,9 @@ Cc: willemb@google.com,
 	pabeni@redhat.com,
 	linux-kernel@vger.kernel.org,
 	Herman Semenoff <GermanAizek@yandex.ru>
-Subject: [PATCH net-next v2 5/6] netxen_nic: fuse TX DMA mapping and descriptor fill into a single pass
-Date: Fri, 18 Dec 2026 06:29:15 +0300
-Message-ID: <20261218032916.44339-6-GermanAizek@yandex.ru>
+Subject: [PATCH net-next v2 6/6] netxen_nic: batch RX free-list removal under rds_ring lock
+Date: Fri, 18 Dec 2026 06:29:16 +0300
+Message-ID: <20261218032916.44339-7-GermanAizek@yandex.ru>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261218032916.44339-1-GermanAizek@yandex.ru>
 References: <20261218032916.44339-1-GermanAizek@yandex.ru>
@@ -109,263 +110,227 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Previously netxen_nic_xmit_frame() mapped all SKB fragments into
-pbuf->frag_array[] via netxen_map_tx_skb(), then performed a second loop
-over pbuf->frag_array[] with i % 4 and a switch(k) to populate TX
-hardware descriptors. Meanwhile netxen_process_cmd_ring() zeroed every
-frag->dma field on TX completion, and netxen_release_tx_buffers() relied
-on frag_array[0].dma != 0.
+While holding rds_ring->lock, netxen_post_rx_buffers_locked() previously
+looped over rds_ring->free_list removing buffers one by one with
+list_del(), dirtying prev/next pointers for every descriptor replenished.
 
-Map the linear head directly into first_desc and populate paged fragment
-descriptors in the same pass (skipping the fragment loop altogether for
-linear packets). Establish the invariant that cmd_buf->skb != NULL
-exclusively tracks live DMA mappings:
-- netxen_nic_xmit_frame() assigns pbuf->skb only after all fragments map
-  successfully (all other writers already set skb = NULL).
-- netxen_release_tx_buffers() gates unmapping on cmd_buf->skb != NULL.
-- netxen_process_cmd_ring() skips zeroing frag->dma on completion.
-
-These three changes are interdependent and must stay together.
+Clean up and streamline RX buffer posting:
+- Rename netxen_post_rx_buffers_locked() to __netxen_post_rx_buffers()
+  so the lockless attach caller netxen_post_rx_buffers() can share it
+  without a misleading _locked suffix.
+- Iterate with list_for_each_entry(), hoist cpu_to_le32(dma_size) out of
+  the loop, and detach all posted entries at once via INIT_LIST_HEAD()
+  (or WRITE_ONCE(head->next, &buffer->list) on partial fill, avoiding
+  stale pointers to a stack-local list head).
+- Replace list_for_each() + list_entry() with list_for_each_entry() in
+  netxen_process_rcv_ring().
 
 Tested on HP NC375T (NetXen NX3031, PCIe 81:00.0, eth2, 1000Mb/s Full)
 against an OpenWrt 24.10.5 MIR3G (MT7621 MIPS) at 192.168.5.1 (8s):
-  Before: ping min/avg 0.334/0.553 ms, TX4 896 Mbps, RX4 639 Mbps
-  After:  ping min/avg 0.277/0.396 ms, TX4 906 Mbps, RX4 647 Mbps
+  Before: ping min/avg 0.408/0.513 ms, TX4 909 Mbps, RX4 664 Mbps
+  After:  ping min/avg 0.380/0.507 ms, TX4 914 Mbps, RX4 667 Mbps
 
 Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
 ---
- .../ethernet/qlogic/netxen/netxen_nic_init.c  |  28 ++---
- .../ethernet/qlogic/netxen/netxen_nic_main.c  | 108 +++++++-----------
- 2 files changed, 53 insertions(+), 83 deletions(-)
+ .../ethernet/qlogic/netxen/netxen_nic_init.c  | 123 +++++++-----------
+ 1 file changed, 47 insertions(+), 76 deletions(-)
 
 diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-index b94871cd3ae5..ffda9703612d 100644
+index ffda9703612d..e1b26297cc08 100644
 --- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
 +++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-@@ -123,25 +123,21 @@ void netxen_release_tx_buffers(struct netxen_adapter *adapter)
- 	spin_lock_bh(&adapter->tx_clean_lock);
- 	cmd_buf = tx_ring->cmd_buf_arr;
- 	for (i = 0; i < tx_ring->num_desc; i++) {
--		buffrag = cmd_buf->frag_array;
--		if (buffrag->dma) {
--			dma_unmap_single(&adapter->pdev->dev, buffrag->dma,
--					 buffrag->length, DMA_TO_DEVICE);
--			buffrag->dma = 0ULL;
-+		if (!cmd_buf->skb) {
-+			cmd_buf++;
-+			continue;
- 		}
-+		buffrag = cmd_buf->frag_array;
-+		dma_unmap_single(&adapter->pdev->dev, buffrag->dma,
-+				 buffrag->length, DMA_TO_DEVICE);
- 		for (j = 1; j < cmd_buf->frag_count; j++) {
- 			buffrag++;
--			if (buffrag->dma) {
--				dma_unmap_page(&adapter->pdev->dev,
--					       buffrag->dma, buffrag->length,
--					       DMA_TO_DEVICE);
--				buffrag->dma = 0ULL;
--			}
--		}
--		if (cmd_buf->skb) {
--			dev_kfree_skb_any(cmd_buf->skb);
--			cmd_buf->skb = NULL;
-+			dma_unmap_page(&adapter->pdev->dev,
-+				       buffrag->dma, buffrag->length,
-+				       DMA_TO_DEVICE);
- 		}
-+		dev_kfree_skb_any(cmd_buf->skb);
-+		cmd_buf->skb = NULL;
- 		cmd_buf++;
- 	}
- 	spin_unlock_bh(&adapter->tx_clean_lock);
-@@ -1764,12 +1760,10 @@ int netxen_process_cmd_ring(struct netxen_adapter *adapter)
- 			frag = &buffer->frag_array[0];
- 			dma_unmap_single(&pdev->dev, frag->dma, frag->length,
- 					 DMA_TO_DEVICE);
--			frag->dma = 0ULL;
- 			for (i = 1; i < buffer->frag_count; i++) {
- 				frag++;	/* Get the next frag */
- 				dma_unmap_page(&pdev->dev, frag->dma,
- 					       frag->length, DMA_TO_DEVICE);
--				frag->dma = 0ULL;
- 			}
+@@ -28,9 +28,9 @@ static unsigned int crb_addr_xform[NETXEN_MAX_CRB_XFORM];
  
- 			adapter->stats.xmitfinished++;
-diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c b/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
-index c41f48e9625d..91f06ec2938b 100644
---- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
-+++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
-@@ -1966,56 +1966,6 @@ netxen_tso_check(struct net_device *netdev,
- 	barrier();
+ #define NETXEN_NIC_XDMA_RESET 0x8000ff
+ 
+-static void
+-netxen_post_rx_buffers_locked(struct netxen_adapter *adapter,
+-			      struct nx_host_rds_ring *rds_ring);
++static int
++__netxen_post_rx_buffers(struct netxen_adapter *adapter,
++			 struct nx_host_rds_ring *rds_ring);
+ static void
+ netxen_post_rx_buffers_nodb(struct netxen_adapter *adapter,
+ 			    struct nx_host_rds_ring *rds_ring);
+@@ -1647,8 +1647,6 @@ netxen_process_rcv_ring(struct nx_host_sds_ring *sds_ring, int max)
+ {
+ 	struct netxen_adapter *adapter = sds_ring->adapter;
+ 
+-	struct list_head *cur;
+-
+ 	struct status_desc *desc;
+ 	struct netxen_rx_buffer *rxbuf;
+ 
+@@ -1710,15 +1708,13 @@ netxen_process_rcv_ring(struct nx_host_sds_ring *sds_ring, int max)
+ 			&adapter->recv_ctx.rds_rings[ring];
+ 
+ 		if (!list_empty(&sds_ring->free_list[ring])) {
+-			list_for_each(cur, &sds_ring->free_list[ring]) {
+-				rxbuf = list_entry(cur,
+-						struct netxen_rx_buffer, list);
++			list_for_each_entry(rxbuf, &sds_ring->free_list[ring],
++					    list)
+ 				netxen_alloc_rx_skb(adapter, rds_ring, rxbuf);
+-			}
+ 			spin_lock(&rds_ring->lock);
+ 			netxen_merge_rx_buffers(&sds_ring->free_list[ring],
+ 						&rds_ring->free_list);
+-			netxen_post_rx_buffers_locked(adapter, rds_ring);
++			__netxen_post_rx_buffers(adapter, rds_ring);
+ 			spin_unlock(&rds_ring->lock);
+ 		} else {
+ 			netxen_post_rx_buffers_nodb(adapter, rds_ring);
+@@ -1806,101 +1802,76 @@ int netxen_process_cmd_ring(struct netxen_adapter *adapter)
+ 	return done;
  }
  
--static int
--netxen_map_tx_skb(struct pci_dev *pdev,
--		struct sk_buff *skb, struct netxen_cmd_buffer *pbuf)
--{
--	struct netxen_skb_frag *nf;
--	skb_frag_t *frag;
--	int i, nr_frags;
--	dma_addr_t map;
--
--	nr_frags = skb_shinfo(skb)->nr_frags;
--	nf = &pbuf->frag_array[0];
--
--	map = dma_map_single(&pdev->dev, skb->data, skb_headlen(skb),
--			     DMA_TO_DEVICE);
--	if (dma_mapping_error(&pdev->dev, map))
--		goto out_err;
--
--	nf->dma = map;
--	nf->length = skb_headlen(skb);
--
--	for (i = 0; i < nr_frags; i++) {
--		frag = &skb_shinfo(skb)->frags[i];
--		nf = &pbuf->frag_array[i+1];
--
--		map = skb_frag_dma_map(&pdev->dev, frag, 0, skb_frag_size(frag),
--				       DMA_TO_DEVICE);
--		if (dma_mapping_error(&pdev->dev, map))
--			goto unwind;
--
--		nf->dma = map;
--		nf->length = skb_frag_size(frag);
--	}
--
--	return 0;
--
--unwind:
--	while (--i >= 0) {
--		nf = &pbuf->frag_array[i+1];
--		dma_unmap_page(&pdev->dev, nf->dma, nf->length, DMA_TO_DEVICE);
--		nf->dma = 0ULL;
--	}
--
--	nf = &pbuf->frag_array[0];
--	dma_unmap_single(&pdev->dev, nf->dma, skb_headlen(skb), DMA_TO_DEVICE);
--	nf->dma = 0ULL;
--
--out_err:
--	return -ENOMEM;
--}
--
- static inline void
- netxen_clear_cmddesc(u64 *desc)
+-void
+-netxen_post_rx_buffers(struct netxen_adapter *adapter, u32 ringid,
+-	struct nx_host_rds_ring *rds_ring)
++static int
++__netxen_post_rx_buffers(struct netxen_adapter *adapter,
++			 struct nx_host_rds_ring *rds_ring)
  {
-@@ -2029,12 +1979,14 @@ netxen_nic_xmit_frame(struct sk_buff *skb, struct net_device *netdev)
- 	struct netxen_adapter *adapter = netdev_priv(netdev);
- 	struct nx_host_tx_ring *tx_ring = adapter->tx_ring;
- 	struct netxen_cmd_buffer *pbuf;
--	struct netxen_skb_frag *buffrag;
-+	struct netxen_skb_frag *nf;
- 	struct cmd_desc_type0 *hwdesc, *first_desc;
- 	struct pci_dev *pdev;
--	int i, k;
-+	int i, k, nr_frags;
- 	int delta = 0;
- 	skb_frag_t *frag;
-+	dma_addr_t map;
-+	unsigned int headlen, len;
+ 	struct rcv_desc *pdesc;
+ 	struct netxen_rx_buffer *buffer;
+ 	int producer, count = 0;
+-	netxen_ctx_msg msg = 0;
+ 	struct list_head *head;
++	__le32 dma_size;
++	u32 mask;
  
- 	u32 producer;
- 	int frag_count;
-@@ -2071,24 +2023,37 @@ netxen_nic_xmit_frame(struct sk_buff *skb, struct net_device *netdev)
- 	pbuf = &tx_ring->cmd_buf_arr[producer];
- 
- 	pdev = adapter->pdev;
-+	nr_frags = frag_count - 1;
-+	headlen = skb_headlen(skb);
- 
--	if (netxen_map_tx_skb(pdev, skb, pbuf))
-+	map = dma_map_single(&pdev->dev, skb->data, headlen, DMA_TO_DEVICE);
-+	if (dma_mapping_error(&pdev->dev, map))
- 		goto drop_packet;
- 
--	pbuf->skb = skb;
--	pbuf->frag_count = frag_count;
-+	pbuf->frag_array[0].dma = map;
-+	pbuf->frag_array[0].length = headlen;
- 
- 	first_desc = hwdesc = &tx_ring->desc_head[producer];
--	netxen_clear_cmddesc((u64 *)hwdesc);
-+	netxen_clear_cmddesc((u64 *)first_desc);
- 
- 	netxen_set_tx_frags_len(first_desc, frag_count, skb->len);
- 	netxen_set_tx_port(first_desc, adapter->portnum);
-+	first_desc->buffer_length[0] = cpu_to_le16(headlen);
-+	first_desc->addr_buffer1 = cpu_to_le64(map);
- 
--	for (i = 0; i < frag_count; i++) {
-+	for (i = 0; i < nr_frags; i++) {
-+		frag = &skb_shinfo(skb)->frags[i];
-+		len = skb_frag_size(frag);
-+		map = skb_frag_dma_map(&pdev->dev, frag, 0, len, DMA_TO_DEVICE);
-+		if (dma_mapping_error(&pdev->dev, map))
-+			goto unwind;
- 
--		k = i % 4;
-+		nf = &pbuf->frag_array[i + 1];
-+		nf->dma = map;
-+		nf->length = len;
- 
--		if ((k == 0) && (i > 0)) {
-+		k = (i + 1) & 3;
-+		if (k == 0) {
- 			/* move to next desc.*/
- 			producer = get_next_index(producer, num_txd);
- 			hwdesc = &tx_ring->desc_head[producer];
-@@ -2096,25 +2061,28 @@ netxen_nic_xmit_frame(struct sk_buff *skb, struct net_device *netdev)
- 			tx_ring->cmd_buf_arr[producer].skb = NULL;
- 		}
- 
--		buffrag = &pbuf->frag_array[i];
+ 	producer = rds_ring->producer;
 -
--		hwdesc->buffer_length[k] = cpu_to_le16(buffrag->length);
-+		hwdesc->buffer_length[k] = cpu_to_le16(len);
- 		switch (k) {
- 		case 0:
--			hwdesc->addr_buffer1 = cpu_to_le64(buffrag->dma);
-+			hwdesc->addr_buffer1 = cpu_to_le64(map);
- 			break;
- 		case 1:
--			hwdesc->addr_buffer2 = cpu_to_le64(buffrag->dma);
-+			hwdesc->addr_buffer2 = cpu_to_le64(map);
- 			break;
- 		case 2:
--			hwdesc->addr_buffer3 = cpu_to_le64(buffrag->dma);
-+			hwdesc->addr_buffer3 = cpu_to_le64(map);
- 			break;
- 		case 3:
--			hwdesc->addr_buffer4 = cpu_to_le64(buffrag->dma);
-+			hwdesc->addr_buffer4 = cpu_to_le64(map);
- 			break;
+ 	head = &rds_ring->free_list;
+-	while (!list_empty(head)) {
+-
+-		buffer = list_entry(head->next, struct netxen_rx_buffer, list);
++	dma_size = cpu_to_le32(rds_ring->dma_size);
++	mask = rds_ring->num_desc - 1;
+ 
++	list_for_each_entry(buffer, head, list) {
+ 		if (!buffer->skb) {
+ 			if (netxen_alloc_rx_skb(adapter, rds_ring, buffer))
+ 				break;
  		}
+ 
+ 		count++;
+-		list_del(&buffer->list);
+ 
+ 		/* make a rcv descriptor  */
+ 		pdesc = &rds_ring->desc_head[producer];
+-		pdesc->addr_buffer = cpu_to_le64(buffer->dma);
+ 		pdesc->reference_handle = cpu_to_le16(buffer->ref_handle);
+-		pdesc->buffer_length = cpu_to_le32(rds_ring->dma_size);
++		pdesc->buffer_length = dma_size;
++		pdesc->addr_buffer = cpu_to_le64(buffer->dma);
+ 
+-		producer = get_next_index(producer, rds_ring->num_desc);
++		producer = (producer + 1) & mask;
  	}
  
-+	/* Only commit skb after all DMA mappings succeed; skb != NULL
-+	 * tracks live mappings for netxen_release_tx_buffers().
-+	 */
-+	pbuf->skb = skb;
-+	pbuf->frag_count = frag_count;
- 	tx_ring->producer = get_next_index(producer, num_txd);
- 
- 	netxen_tso_check(netdev, tx_ring, first_desc, skb);
-@@ -2126,6 +2094,14 @@ netxen_nic_xmit_frame(struct sk_buff *skb, struct net_device *netdev)
- 
- 	return NETDEV_TX_OK;
- 
-+unwind:
-+	while (--i >= 0) {
-+		nf = &pbuf->frag_array[i + 1];
-+		dma_unmap_page(&pdev->dev, nf->dma, nf->length, DMA_TO_DEVICE);
-+	}
-+	dma_unmap_single(&pdev->dev, pbuf->frag_array[0].dma,
-+			 headlen, DMA_TO_DEVICE);
+ 	if (count) {
++		if (list_entry_is_head(buffer, head, list)) {
++			INIT_LIST_HEAD(head);
++		} else {
++			WRITE_ONCE(head->next, &buffer->list);
++			buffer->list.prev = head;
++		}
+ 		rds_ring->producer = producer;
+ 		NXWRIO(adapter, rds_ring->crb_rcv_producer,
+-				(producer-1) & (rds_ring->num_desc-1));
+-
+-		if (NX_IS_REVISION_P2(adapter->ahw.revision_id)) {
+-			/*
+-			 * Write a doorbell msg to tell phanmon of change in
+-			 * receive ring producer
+-			 * Only for firmware version < 4.0.0
+-			 */
+-			netxen_set_msg_peg_id(msg, NETXEN_RCV_PEG_DB_ID);
+-			netxen_set_msg_privid(msg);
+-			netxen_set_msg_count(msg,
+-					     ((producer - 1) &
+-					      (rds_ring->num_desc - 1)));
+-			netxen_set_msg_ctxid(msg, adapter->portnum);
+-			netxen_set_msg_opcode(msg, NETXEN_RCV_PRODUCER(ringid));
+-			NXWRIO(adapter, DB_NORMALIZE(adapter,
+-					NETXEN_RCV_PRODUCER_OFFSET), msg);
+-		}
++		       (producer - 1) & mask);
+ 	}
 +
- drop_packet:
- 	adapter->stats.txdropped++;
- 	dev_kfree_skb_any(skb);
++	return count;
+ }
+ 
+-static void
+-netxen_post_rx_buffers_locked(struct netxen_adapter *adapter,
+-			      struct nx_host_rds_ring *rds_ring)
++void
++netxen_post_rx_buffers(struct netxen_adapter *adapter, u32 ringid,
++		       struct nx_host_rds_ring *rds_ring)
+ {
+-	struct rcv_desc *pdesc;
+-	struct netxen_rx_buffer *buffer;
+-	int producer, count = 0;
+-	struct list_head *head;
+-
+-	producer = rds_ring->producer;
+-
+-	head = &rds_ring->free_list;
+-	while (!list_empty(head)) {
+-
+-		buffer = list_entry(head->next, struct netxen_rx_buffer, list);
+-
+-		if (!buffer->skb) {
+-			if (netxen_alloc_rx_skb(adapter, rds_ring, buffer))
+-				break;
+-		}
+-
+-		count++;
+-		list_del(&buffer->list);
+-
+-		/* make a rcv descriptor  */
+-		pdesc = &rds_ring->desc_head[producer];
+-		pdesc->reference_handle = cpu_to_le16(buffer->ref_handle);
+-		pdesc->buffer_length = cpu_to_le32(rds_ring->dma_size);
+-		pdesc->addr_buffer = cpu_to_le64(buffer->dma);
+-
+-		producer = get_next_index(producer, rds_ring->num_desc);
+-	}
++	netxen_ctx_msg msg = 0;
+ 
+-	if (count) {
+-		rds_ring->producer = producer;
+-		NXWRIO(adapter, rds_ring->crb_rcv_producer,
+-				(producer - 1) & (rds_ring->num_desc - 1));
++	if (__netxen_post_rx_buffers(adapter, rds_ring) &&
++	    NX_IS_REVISION_P2(adapter->ahw.revision_id)) {
++		u32 last_prod = (rds_ring->producer - 1) &
++				(rds_ring->num_desc - 1);
++		/*
++		 * Write a doorbell msg to tell phanmon of change in
++		 * receive ring producer
++		 * Only for firmware version < 4.0.0
++		 */
++		netxen_set_msg_peg_id(msg, NETXEN_RCV_PEG_DB_ID);
++		netxen_set_msg_privid(msg);
++		netxen_set_msg_count(msg, last_prod);
++		netxen_set_msg_ctxid(msg, adapter->portnum);
++		netxen_set_msg_opcode(msg, NETXEN_RCV_PRODUCER(ringid));
++		NXWRIO(adapter,
++		       DB_NORMALIZE(adapter, NETXEN_RCV_PRODUCER_OFFSET), msg);
+ 	}
+ }
+ 
+@@ -1914,7 +1885,7 @@ netxen_post_rx_buffers_nodb(struct netxen_adapter *adapter,
+ 	if (!spin_trylock(&rds_ring->lock))
+ 		return;
+ 
+-	netxen_post_rx_buffers_locked(adapter, rds_ring);
++	__netxen_post_rx_buffers(adapter, rds_ring);
+ 	spin_unlock(&rds_ring->lock);
+ }
+ 
 -- 
 2.55.0
 
