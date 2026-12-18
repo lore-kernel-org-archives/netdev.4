@@ -1,106 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587593;
-	b=J7h1miQTSNakVOgxAx3VNdicpluZFGR9ILIohIf3D/RIR+iPJD2cgBAD1DusQwXx88T9
-	 ZEIdBDgZiHvtM6vlhcIpVeNZfwW4EjRvTi1U9wF+q0hwjTKVCb65onPr5D5LT5uume05M
-	 OeaNXG4UuOzGa06xo5kIe4IS7rBHiypD5Lg5dKQ1RFzNrzTFqr9MDe+njFPU7DiLWS2Nq
-	 BsVV0VwoPG1FSiWqSmdOehYDFZXn1hOIQntWrZ4tmjZhRlkYDTtV2JRLQymlMflLwqcym
-	 ITaAD5j5BdJKi+GAieQaMSVTVKD0m3WP3IgTAqOA+qVfiFiz6mlP9Jl2JOw1UDkpwCQ==
+	t=1797587622;
+	b=O951rscVc5rfWKL1fRqmES5UYGMvVI/gtx3Ts/PPesgH9WNhU4H7DjUk61dN8qgc5jsX
+	 5eLNxa5Pk6e3Tt8of6Jt9PKW9m9vtL3odFwv9tJAY1JSTn4rLkC/8G/Ij3XrY4iSwMOtj
+	 HDTcKTg78IweIQ1PjajlsEgoxKdlc7Kefmn9YdLEixu/gLpgmXTmxhAJn7o9rxVw6t+5N
+	 xxL5UE+kpa8/ZALkDFisSCCi4N1AQhKlo3YI7yDoLwjUO5k4SHP+ctKGxEmmDCcKMm/AJ
+	 eE/yMMWldHYnanJG8uNE3zyLmZtugl/wW0WMXyAU7IPEQK1K5wvP1zsTsGkC6TEifDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587593;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=osgz2urU2kWGzaG1hUSJgLzBRo1IYshWcEhvmJK2y1M=;
-	b=eZMJQvfoigyvyZ3XjrPquSKBhrREAbvsu8cCjeEAg4ZVMlYNng8CVfTqDwDw/YhqnNo0
-	 HvyGw/odX+4haLac1tXR+48DDOF45knbseVUpDWIGM9oRU6n6MCsDQvPf4nNHVf6wMVFJ
-	 z+rhhisGXjXBXf8on6NqUn+/nUj38/X9dB0RG75NKW5mMVoaJ+bacac2YAoQ6WZJCNr56
-	 tgdO3GvaTZ+f4PtU4iRe3fVe7LVl/zxv6qec+KSCyJARdgKunmhfNB5dcQbi4Sxuf1dig
-	 D8JDVN+oB268QNZDnIBsC3k9G8yXWXoxJ6Lhrd1wbqhOTousJE/5j9TilsjcTqho7uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587622;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=OKhWVbqqqByrHfgEh99L23pFWj4GP63T5x1lNpD0OwQ=;
+	b=yDyOxv08a3QqHjFzsKnRNOKYSJ53IKMMBfURjL1E0wvo78EJ+6fY+CSjb2OxlVCisxF5
+	 VOKPptN8IJtyrGEWBPR0JFboTFicxU4qelpViTTmt+is4twdI2tofJwCxjEDjvnqsk2dr
+	 Q1aJNWj49+mzbFWcpa+7lanx88ESVag472n7FlMxgdS+uQPwNuJlmiFIjybyeR2gTULFa
+	 UM1xIDHpmUYFCG0MC9S6zMfEIsGAtr1D+FpIyMpcxFhrqJXEdX6CSVdPGRch/0kHLDCpN
+	 na09yTsfIzuTHRWIiMY/0cel3hJSgq0PS0qiwBIt/jZf8yf357l1iZ/BAbbmS80nJRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=O1LOvYAc;
-	arc=none smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.195
+Received: from out28-195.mail.aliyun.com (out28-195.mail.aliyun.com [115.124.28.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16897606A333
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 09:53:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16897606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=O1LOvYAc
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so648078a12.1
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 01:53:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797587591; x=1798192391; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=osgz2urU2kWGzaG1hUSJgLzBRo1IYshWcEhvmJK2y1M=;
-        b=O1LOvYAccXF1WBMkf7ehxgxGLeuW57vMD9AKa3OtvPwjrby9QSBlzLMv4DWjW4FCbO
-         G3FyBYQ7JuDwgq8S08FeePCH0xQzwBYUlY8imrCJzTCNjh8ohRGoULuGdcItRgJYMjPV
-         BTvSFTR4qd5ne6xi+FCBXewLDm+zE1iyu9D0ufSumgl95g+bzOmMWX6d/xd+gGyHtS1o
-         Ei8RGRO5su6IRdCpX4s0Jk6VpfdoMhfvXWbMbr9cUDmfZXvWUT9y9/xynklpzqKlezNC
-         uKqu0le+Ag0ir0B8RHfWXBvMpkdIzlQGHe8+xmtMRSvM2+y75XU0Wfieon5rtE4c+qfm
-         GhJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797587591; x=1798192391;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=osgz2urU2kWGzaG1hUSJgLzBRo1IYshWcEhvmJK2y1M=;
-        b=kB9YCzsJwPnuHHsHP8s41odCtcIqiDLSR3QJWr60kAieADCaiDFY6s00NnXXRVYhHQ
-         wUbPTH/Ke4lboWmRf1gH05jzN1M4uO5XuCG2AuQEXyZGKsC4GBVhmcP8dqMpWoameXuS
-         yRVA0ynwAtlsdNuXrnIeU8BBWSnc1rFpnbzHiF0VcP2t679BYEiwFvkrb30Fp+Jjc6zO
-         sDJgoxivGi/QfOVziU7ksdcjFXZhqIj/SBkZFg8y9na0Tl55zQlffDEWTovURuclB0s0
-         /GvIYElQ0PQyiG8By8OBGTPcVZHMSI5XmRcPUyoXW08RUZfbfxY7FkuItrt6bm1C4DXQ
-         JY9w==
-X-Gm-Message-State: AB4q+uEoM9SZRLzcQWptsXywlLRom4XVjzl2c9jaQ7izwXTrN7MRZqcS
-	NXHaS9Bonb7prJw6bginqo9MAGo/bYHzsWySuhzczf3V9I5/zZx9AH7cRyM6XuEn1A==
-X-Gm-Gg: AZFdTZdQTgTsum7MS2txnqBAoLrGis80xXPJuX1QYWIW2n1makULnVFQyys7W3rjlWr
-	3GP/T93nHeSqdUc4O0X6H51s1uPPSNDy4j94hWcjrf3ElQNYtFRuO17j3rdzYOEt+4Gzt/ccULP
-	MT8lPNVoc7qv4+Ary30F9blFOUcXk5SB1Kzl7iKRypZIS7FV+Cplzhv5Td7LCya6/BYCCWKEekc
-	HQ5n4vSa0Z20MHmFQiwvCkSg6cirl6HodIBtSNJSqBPu4xtCXXnni+PncQXrLnLf3OQBxK8dm9Y
-	qOZBUyvdiVy5r8M/ie9YRASNhFzDMPN7+4FSe9DqE8KJddLqMPAD+k/Lt0rVMJkg1yCtC6V6fzj
-	Xn8RCNgQIbPd2l2l2NP8+5b3/+DNvfUf7UBtZd8MBgGT2d/SY83w3lLNXAFgQYfBFlkka0+T1wV
-	5WeCFE5xnAdOT5b1t3Xf0vX1Qya5byGg4NM6+G9APD9TyU9ii2mjS/x7rMyzlOwpE9tPmbA82B0
-	q19BJumxZZeuhDgbg5HoeMZrrzOchn402HeUKDT5QBxghdarYLKkyIrLRdX6BClWWcsOm2dw4ie
-	qI8jdoLSgHBbbDxoXv+TICqAbDwPvYP9QZfUJUFL+H0AFYXWca4ijOgVpv/69IhcsnwyohF+k2V
-	uGEIicmXe6Y+Wem3Xw4BoUnoDUUFlP+Mf3MrhLqq552y9VQGY5fjBIqaWl6aFQ8xhoX86tO3gJD
-	mG2wvy5kq9hYmPdepXwKsN2s2FXpGHN0UJ+ehNqZDyNer81Ynl61wIvj6TeF9S6OOm7UtlQiINg
-	0AakR3L9aakQqVanI3W1gw3JEFLUxeApTE8hwjwrNDFgq08NKN0hVgnJMbbhrKzZhMaXhvgV/V5
-	dXru/Lr1SjJHGcROejf2KMfyejY9qo4IIskRSVouJWKVDg6NSBQ5goPSVbChzDD4
-X-Received: by 2002:a05:6402:4616:b0:6b8:968e:a07b with SMTP id 4fb4d7f45d1cf-6ca93ed75dcmr3234692a12.10.1797587590876;
-        Fri, 18 Dec 2026 01:53:10 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (p54aff2fe.dip0.t-ipconnect.de. [84.175.242.254])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805650edbsm3736476a12.9.2026.12.18.01.53.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 01:53:09 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: idosch@nvidia.com
-Cc: netdev@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	dsahern@kernel.org,
-	willemb@google.com,
-	willemdebruijn.kernel@gmail.com,
-	kuniyu@google.com,
-	steffen.klassert@secunet.com
-Subject: Re: [PATCH net v7 0/2] ipmr: forward GSO multicast packets
-Date: Fri, 18 Dec 2026 10:53:10 +0100
-Message-ID: <20261218095310.2181741-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201200302.GA2365323@shredder>
-References: <cover.1795882892.git.julius@bairaktaris.de> <20261201200302.GA2365323@shredder>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE6E0606A32D;
+	Fri, 18 Dec 2026 09:53:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE6E0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1049071|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00550949-0.0014171-0.993073;FP=14007191364111672345|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kR155UP_1797587605;
+Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kR155UP_1797587605 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 18 Dec 2026 17:53:29 +0800
+Message-ID: <0b17e0b0-343a-4027-95b0-15e9c5d9747d@motor-comm.com>
+Date: Fri, 18 Dec 2026 17:53:24 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,28 +45,73 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v19 6/6] net: dsa: motorcomm: Add support for
+ Motorcomm YT922x
+To: Mattheus Happe <mail@tioan.org>
+Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, mmyangfl@gmail.com,
+ horms@kernel.org, linux@armlinux.org.uk, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, david.laight.linux@gmail.com,
+ ming.xu@motor-comm.com, xiaolin.xu@motor-comm.com,
+ jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com, sijia.huang@gl-inet.com,
+ robh@kernel.org, willemb@google.com
+References: <20261215064004.2133749-7-kyle.switch@motor-comm.com>
+ <6dfca8b263e042cf85f444bbbe3c0a13@tioan.org>
+Content-Language: en-US
+From: Kyle Switch <kyle.switch@motor-comm.com>
+In-Reply-To: <6dfca8b263e042cf85f444bbbe3c0a13@tioan.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 10:03:02PM +0200, Ido Schimmel wrote:
-> 1. This doesn't look like net material. The patches don't fix a
-> regression: ipmr never handled DF GSO packets larger than the MTU, or
-> GSO packets sent to tunnel vifs. [...] Please
-> target net-next and remove the Fixes: tag.
 
-v8 is for net-next, without the Fixes: tag:
-https://lore.kernel.org/netdev/705ffcbcce062ca2ec3bdcdd5f12d2ddcaeaf137.1797582746.git.julius@bairaktaris.de/
+On 12/18/26 11:23, Mattheus Happe wrote:
+> Hi Kyle,
+>
+> thank you for adding the MTU ops in v19. I tried them on a GL.iNet
+> GL-BE14000 (YT9224): the MTU part of this patch (.port_max_mtu,
+> yt922x_dsa_port_change_mtu and the register defines), applied verbatim
+> on top of the older YT922x driver that OpenWrt carries (Linux 6.18.64).
+> I did not test the rest of v19.
+>
+> .port_max_mtu works: lan2 to lan5 and sfp report maxmtu 9190.
+>
+> yt922x_dsa_port_change_mtu() rejects almost every value, though:
+> - It returns -EINVAL unless frame_size is a multiple of 1024 and at
+>    least 2048. For a user port frame_size is mtu + 18, so 1500 (1518) and
+>    1508 (1526) are both refused. Only 2030, 3054, ... would pass; the CPU
+>    port (+8) would need 2022, 3046, ..., so the two never agree.
+> - dsa_user_create() calls change_mtu(ETH_DATA_LEN) for every port, so
+>    each boot logs "nonfatal error -22 setting MTU to 1500 on port N" for
+>    all ports, the CPU port included.
+> - "ip link set lan2 mtu 1508" fails with "Invalid argument". That rules
+>    out PPPoE with an MTU of 1500 (RFC 4638), which needs 1508 on the
+>    port.
+>
+> The limit is also shared (JUMBO_CTRL, the GMAC global field), so writing
+> it from one port changes it for all GMAC ports.
+>
+> Could change_mtu behave like yt921x, where the limit stays at the reset
+> default (9216 here, which is what I read back after boot) and the
+> callback only validates the value? If the 1024 granularity is real
+> hardware behaviour, rounding frame_size up and never lowering the shared
+> limit would also work.
 
-> 2. AFAIU, VIFF_TUNNEL vifs are only used by DVMRP (mrouted), which is
-> obsolete, and I'm not aware of anyone using them. Therefore, patch 1 is
-> most likely going to be dead code and not worth the complexity. Better
-> to just adjust patch 2 to keep the current behavior for tunnel vifs by
-> not applying the GSO exception to them, and explain why in the commit
-> message to suppress comments from the review bot:
+Thanks for your review.
 
-v8 drops patch 1 and is your diff, with a paragraph in the message on
-why tunnel vifs keep the drop. It waited for "net: gso: segment length
-of encapsulated GSO packets" to reach net-next; without that series the
-check passes VXLAN aggregates whose segments exceed the MTU.
+1. you are right, locally, we have already modified the configuration
 
-Julius
+to support non-1024-integer-multiple values, rounding up as you suggested.
+
+2. Yes, it is global. Even though the two SDS can be configured
+
+separately, the MAC corresponding to the built-in UTP is global,
+
+so making it unified would be better.
+
+
+In my next commit, if there are any issues, we can continue the discussion.
+
+> Thanks,
+> Mattheus
