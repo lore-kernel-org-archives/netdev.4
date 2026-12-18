@@ -1,63 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.194
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581186;
-	b=jB9M4xsBBpcNIEQVrl22KNarY+Hz4UzVfZvAk+Nv1OhbDmRUa0TTCWi5DUtBfoXXmUeI
-	 BR/ZWHiqV1NqyHm99Q+Ehn3Y482baftwSZto+hr2J6CIKarT8N34o5Dj7LKh5Rs9wVoDm
-	 HGqfX7nV3mvyUGEZl78mVeKAL5nPDIlQStcBIsHZ9rIsn4ly2Qtt4qT4xBfP29s6UDR4e
-	 AWcqaa5f5/UDfgjyCZpnHQmjorhbrmPZh+yNsTLVEyKCBYZTny+4+Pb4RHxLFqvCaHS5Z
-	 lnZomoBQy07LQCUP3qMS2oQy59Ny/ihtFb+mS1kloRfg8muno+zx/sYXUBZGsxyeAyA==
+	t=1797581466;
+	b=HKSZAMi3QEik816HGowQd4bHZ+mhdqxT8liGrMaWTS/SPK3Le/4fNkmx3OQKP3b/tkiF
+	 mEUH3PA7GcPiJ0uZWLzQH3bXbt8Rm2RBFvY57+gBzI1CIjnQUfN+YJjgcGPrmciE3nkJw
+	 KvuWrt0G7GNn1LVKXFq4QzlDcaqZP22qGUHKaosFMBkXtG0imPOEfL/8/BT6eNm+k4jtA
+	 XarqRFvfFkOC0xtIpee7sw1rH5RC4Ytzm/ZfIbTAPij4NpbhI+OJOujT3oGk8xc32yH3p
+	 E9bjTj6VIBzl1xiGiRsrlQdZAkm/47dsbcsq5X8qgfi0UMq4KAzpwDI2C2yX/ofWDfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581186;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HQpNE707dJDFnrvP0dGMvRGWDwxh/ib9totEDTZqUK0=;
-	b=BdsOXeMh41F2kIX8GVTKGMqoT3oa2QSeC31jRkpbIX2jdq6EIhud9ufYXWtWQAP8S+vY
-	 F8SDKfjxk+JH7S7yW0mkA3xy6TNdTDJj7vDfh8JqnBvCF4d4pbO2Pxj3YAKozd7osa6pL
-	 yM5s3PilhsLhgv7eXWiWWp820+2DRG5GTpTxjQBqAs3RmsihizymA2tJKKW366cxwQ4OM
-	 TnRKjGXB1zu0ufNdnhbLG++bok3cLIlJf0sl76RcG803/ZFkYRdsr/r/hrjGifO8/r6R1
-	 2aSgDnvrWVuxSp78CwHMBi29+s42CeO91cPqAoZPlegifruPsWeytMcnXECaqJ43AxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797581466;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6c1fDvQBxPTjRaLjsWocsXGEmUtIG/R/P+MMWVNIE7I=;
+	b=vbVOpKz2G1BguNuxXPuUyTVgM6hOO7fejjBsemZpBm76ascIYpItuEy2G8siDbk93LNt
+	 navXubjOVeGZ5FYe6rC8Ntg4gWhienj40eDUzNMKSrRgKJ7sf/6sZf9K7m5TSbK/x3RMb
+	 SnbSeJ90vRHJSk0IYPQYD0q1tud5CU++m55xnuBJ0ojRm8n8J4FqeE9eyu0oqppKrSKr1
+	 pmIUZlGREJAdH+IWoC7jP73lLrI/prJY7Gzo+XAXfS43s/a2tjeaNNza0ZNmSpQVXgJ6w
+	 vpKe42FMOtVcyluThePHFD32Cu71ak7RZn9czBTgu55+6REWoARVz96HQ+ao+PnGVxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JjM2Jj48;
-	arc=none smtp.remote-ip=91.218.175.194
-Received: from mta0.migadu.com (out-194.mta0.migadu.com [91.218.175.194])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i1ufRSVz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45933606A32E
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 08:06:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45933606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0498606A331;
+	Fri, 18 Dec 2026 08:11:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JjM2Jj48
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=CeuDC7XBghLKSHEkBGvE5/2ARDaZH5viPEoTvThVJcg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797581182; v=1; x=1798185982;
- b=JjM2Jj4850H/iM/mFB9CkPframIdjABBDcSUCMxdh/wRA2Q0sZPfqC9zVfh8OGtxRu4z3hy1
- nJQKrP8uHdzRl4T6XyBrE3uzqWVmodiyz3j9RCuUFZzqspl519D6PeCfBntK+VesQJGK5FlYurr
- +9iNXx1W5S1aoIVKG3X/ruPE=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id aa566b79a34dd555;
-	Fri, 18 Dec 2026 08:06:22 +0000
-X-Mizu-Trace-ID: aa566b79a34dd555
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 18 Dec 2026 16:05:59 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Lee Keon-Hyeong <leegun25@proton.me>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, andrea.mayer@uniroma2.it,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
-	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
-	eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
-	john.fastabend@gmail.com, sdf@fomichev.me
-Subject: Re: [PATCH net] seg6: reset IP6CB after BPF End.DT6 decapsulation
-Message-ID: <ayTpZzh_lzAckVaA@fedora>
-References: <179755031766.264047.2738421551197204319@proton.me>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i1ufRSVz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D68421F000D9;
+	Fri, 18 Dec 2026 08:11:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797581465;
+	bh=6c1fDvQBxPTjRaLjsWocsXGEmUtIG/R/P+MMWVNIE7I=;
+	h=From:To:Cc:Subject:Date;
+	b=i1ufRSVzuD/GeuIFBHM1SwXEl7i3jiqKYAjbaOmMFH1aQVfScbBaTn8GwUjNf+T4o
+	 ZREhhKKp5UCulawJXvmFxMjUP4jBHwS3vbA1DFo3cgzwU7iTclNNNfkz6XCyPTfP97
+	 atL6hGiDlAb5vFoPgdilMoN5P2bbhjLgwDZ203oD6JPrfyJj8BXnDqudeFqPDv/xCU
+	 qZAGB1FBHbk8xIJiyG94JtYt/w06BbIAqQtz/BPi+JYfs1Fdu6TENRFWsc9yAwJ5uR
+	 Pz2S/44+W4B2B8/PtcA3QMk3t12iW1LXmX9DbpunQv2yhspv/S+5BolR8cAFiPGt1g
+	 y29VkY/o2eW8Q==
+From: Imre Kaloz <kaloz@kernel.org>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	netdev@vger.kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	linux-mips@vger.kernel.org
+Subject: [PATCH net-next v3 RESEND 0/2] net: sgi: ioc3-eth: two changes for the IOC3 on SGI IP35 machines
+Date: Fri, 18 Dec 2026 09:10:57 +0100
+Message-ID: <20261218081059.25332-1-kaloz@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,131 +61,41 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179755031766.264047.2738421551197204319@proton.me>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 11:32:09PM +0000, Lee Keon-Hyeong wrote:
-> The End.DT6 action in bpf_lwt_seg6_action() removes the outer IPv6
-> headers but leaves IP6CB(skb) containing offsets and flags from the
-> outer packet.
-> 
-> When the inner packet is delivered locally, ip6_protocol_deliver_rcu()
-> can use the stale nhoff to access data beyond the skb head, resulting
-> in a KASAN slab-out-of-bounds report.
-> 
-> Commit f967455fb2a5 ("seg6: reset IP6CB after IPv6 decapsulation")
-> fixed this issue in decap_and_validate(), but does not cover the
-> End.BPF path.
-> 
-> Record the decapsulation in the per-CPU SEG6 BPF state and reset
-> IP6CB after the BPF program returns, since bpf_prog_run_save_cb()
-> can restore stale control block fields. Reuse the initialization
-> logic from decap_and_validate() to preserve iif and IP6SKB_L3SLAVE.
-> 
-> Found during an LLM-assisted code review. Reproduced with a
-> standalone userspace program on v7.4-rc7 and net/main
-> (f6d1bb828be5), both built with KASAN and BPF enabled.
-> 
-> On patched net/main, the inner packet was delivered without a KASAN
-> report. The existing lwt_seg6local BPF selftest also passed.
-> 
-> No kernel source modifications or fault injection were required
-> to reproduce the issue.
-> 
-> Fixes: 486cdf21583e ("bpf: add End.DT6 action to bpf_lwt_seg6_action helper")
-> Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
-> ---
->  include/net/seg6_local.h |  1 +
->  net/core/filter.c        |  1 +
->  net/ipv6/seg6_local.c    | 24 ++++++++++++++++--------
->  3 files changed, 18 insertions(+), 8 deletions(-)
-> 
-> diff --git a/include/net/seg6_local.h b/include/net/seg6_local.h
-> index 888c1ce6f..0431b2797 100644
-> --- a/include/net/seg6_local.h
-> +++ b/include/net/seg6_local.h
-> @@ -23,6 +23,7 @@ struct seg6_bpf_srh_state {
->  	struct ipv6_sr_hdr *srh;
->  	u16 hdrlen;
->  	bool valid;
-> +	bool reset_ip6cb;
->  };
->  
->  DECLARE_PER_CPU(struct seg6_bpf_srh_state, seg6_bpf_srh_states);
-> diff --git a/net/core/filter.c b/net/core/filter.c
-> index 4e1e1b710..79952830f 100644
-> --- a/net/core/filter.c
-> +++ b/net/core/filter.c
-> @@ -7178,6 +7178,7 @@ BPF_CALL_4(bpf_lwt_seg6_action, struct sk_buff *, skb,
->  		skb_reset_network_header(skb);
->  		skb_reset_transport_header(skb);
->  		skb->encapsulation = 0;
-> +		srh_state->reset_ip6cb = true;
->  
->  		bpf_compute_data_pointers(skb);
->  		bpf_update_srh_state(skb);
-> diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-> index 27157a445..306a5a1d9 100644
-> --- a/net/ipv6/seg6_local.c
-> +++ b/net/ipv6/seg6_local.c
-> @@ -250,6 +250,18 @@ static struct ipv6_sr_hdr *get_and_validate_srh(struct sk_buff *skb)
->  	return srh;
->  }
->  
-> +static void seg6_reset_ip6cb(struct sk_buff *skb)
-> +{
-> +	bool l3slave = ipv6_l3mdev_skb(IP6CB(skb)->flags);
-> +	int iif = IP6CB(skb)->iif;
-> +
-> +	memset(IP6CB(skb), 0, sizeof(*IP6CB(skb)));
-> +	IP6CB(skb)->iif = iif;
-> +	IP6CB(skb)->nhoff = offsetof(struct ipv6hdr, nexthdr);
-> +	if (l3slave)
-> +		IP6CB(skb)->flags |= IP6SKB_L3SLAVE;
-> +}
-> +
->  static bool decap_and_validate(struct sk_buff *skb, int proto)
->  {
->  	struct ipv6_sr_hdr *srh;
-> @@ -286,14 +298,7 @@ static bool decap_and_validate(struct sk_buff *skb, int proto)
->  		if (l3slave)
->  			IPCB(skb)->flags |= IPSKB_L3SLAVE;
->  	} else if (proto == IPPROTO_IPV6) {
-> -		bool l3slave = ipv6_l3mdev_skb(IP6CB(skb)->flags);
-> -		int iif = IP6CB(skb)->iif;
-> -
-> -		memset(IP6CB(skb), 0, sizeof(*IP6CB(skb)));
-> -		IP6CB(skb)->iif = iif;
-> -		IP6CB(skb)->nhoff = offsetof(struct ipv6hdr, nexthdr);
-> -		if (l3slave)
-> -			IP6CB(skb)->flags |= IP6SKB_L3SLAVE;
-> +		seg6_reset_ip6cb(skb);
->  	}
->  
->  	return true;
-> @@ -1631,6 +1636,7 @@ static int input_action_end_bpf(struct sk_buff *skb,
->  	srh_state->srh = srh;
->  	srh_state->hdrlen = srh->hdrlen << 3;
->  	srh_state->valid = true;
-> +	srh_state->reset_ip6cb = false;
->  
->  	rcu_read_lock();
->  	bpf_compute_data_pointers(skb);
-> @@ -1650,6 +1656,8 @@ static int input_action_end_bpf(struct sk_buff *skb,
->  
->  	if (srh_state->srh && !seg6_bpf_has_valid_srh(skb))
->  		goto drop;
-> +	if (srh_state->reset_ip6cb)
-> +		seg6_reset_ip6cb(skb);
->  	local_unlock_nested_bh(&seg6_bpf_srh_states.bh_lock);
->  
->  	if (ret != BPF_REDIRECT)
-> 
-> base-commit: f6d1bb828be5f391126146200bc99f4b4ad0fee3
-> -- 
-> 2.55.0
-> 
-> 
+These two changes prepare ioc3-eth for the IOC3 of the SGI Fuel,
+which sits behind an XBridge and has no MAC PROM. They were part of
+the IP35 support series, which hands the IOC3 window addresses; its
+next version attaches the MAC property. Neither side has a build
+dependency on the other.
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+v2 was tested on an SGI Fuel with the IP35 support, where the address
+comes only from the property, so the new order in patch 2 is not
+exercised there.
+
+---
+Resend of v3 on current net-next, no changes.
+
+v3: https://lore.kernel.org/netdev/20261128155146.2836-1-kaloz@kernel.org/
+
+Changes in v3:
+- Patch 1: message only; it now says that window DMA takes its
+  attributes and RX barrier from Device(x), where no in-tree code sets
+  them, and why ERBAR stays 0.
+- Patch 2 reads the device property before the 1-wire PROM, and its
+  message names the board.
+
+v2: https://lore.kernel.org/r/20261116102115.27574-1-kaloz@kernel.org
+
+Imre Kaloz (2):
+  net: sgi: ioc3-eth: apply the DMA attributes only to 64-bit addresses
+  net: sgi: ioc3-eth: take the MAC address from a device property
+
+ drivers/net/ethernet/sgi/ioc3-eth.c | 29 ++++++++++++++++++++++++-----
+ 1 file changed, 24 insertions(+), 5 deletions(-)
+
+
+base-commit: d3b2e59b37b1d0ac7523f8af27388cd013f86b6a
+-- 
+2.47.3
+
