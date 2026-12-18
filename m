@@ -1,43 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576446;
-	b=0CEwLWDi9JAJhldG4SusLi8trZLoUhWEhHkvBJN10hzNlqFjkfy+TWmpAU9kmdujh309
-	 L1DTROHDB/34uJp63iloS41dORgwvWeY/594C26Ec0+iVnKIG/P4PtonqZf780f0OUtP/
-	 mSMUhkSXdbIQZpnGlRjGbxadmCS5m+VZ9jpBs9tPNZMsd9rWbcJUlXarB/ra77qNiNz1w
-	 KRZ3ocYps8SUMTa9Sf4npQPVrzxtETKZh42wWoG7pie9BsaWggSEWzh0V9mp5V+btR3nK
-	 qbvFkJgRlli6D5bBNmlxE+pWFeEpK0RX4hSpg2Xux4ZcUruEFO5c6Ey+SMrx9uxd8kg==
+	t=1797576444;
+	b=YWgmwyq6ICfRzFmqQzgVWMDn9Tv/YUgKpG33KDhTxAUUVpH+hwaCFfxUPMFsfSUUcqqa
+	 BzpfFxvyE0dkw47/LSz7aJ9qvQvPuc+/jgcr5YLkZR6N+Ev0QwG4X0+fX1Hj77ATLJdJS
+	 GQppkzysEgtn0OBbwep9QXFGaj5aMqbN9x5QmGtHBB+udTaAjn3+e3wiOfN1HkM35GZrH
+	 8RyvftICDG/cvBDSl8PpCZTP0TneiG7eyp2HtJFzfeYKSsPyQoeDLEf1cs5fXDxnCG644
+	 f9y0x5cWZ+jr9CWg1y25YyOm/SD69GZ9hHN/9Nn8zrTyxqryB49wYtsZrrFjjltSIGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576444;
 	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
 	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=O3VnNMR9IruX9ARc5vYMRGL8tWyqUxWFzl+Lh3qdUu0=;
-	b=hNPLSUH7aMT34r05BIVbZRr7nh8td0zVTkwqJQkrHtVhLss8KHQNlxx/BSPeXWIc6Xp9
-	 +eFdDpJjA/tV9mKf0medeEadM0ehl77YCQ+WIlPYpIHbYsHtzuPR8phkigepUAXO+ByxX
-	 N2nXYQhruci4Cb6Xq7DUPEMmLSdQg2nfu/l8CfBjRLXLQhvIAx7udPGfPl8leGe70Gx+D
-	 M6LSPJ3Ff6nATO28O4R5GEG4n3xrigFdhjCKTI2KoHUWrtUCr4cWD5GN1NtkUte8V7KSm
-	 +qZyItk1iPJfJITFIfnaUmXIEtK7EvOj76CvDOafpI01B+w03GdV+7V30Pn4xtV0gbQ==
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=bY6YT34eooBORRY12AznFISQpKaYVai9ziQiGhtOGX4=;
+	b=sa6wJPR7Ri5GhW2Syu7Fr2GD9Jsd69NcDh3nrqkt5xNw5u5qqsBdFlZW4Sjkpwv06+oe
+	 65bjfCPzRFeGCcqHmV0t1LYarWVTOqTYDhkij8R9EUy+9QnNl0cPdygd2OLVlIQ9p8Vz2
+	 BWz5dNUymwbvy11+dj7y2wttECd5OWLa4ZKAt6+WHGoBqlSQk/ObwKgBcUz39poG+K1vR
+	 yf2yB6hLLlKE6IRwuqClXqctsBH51TXCwR+AJQocv7I/aaW1fDJlvVq21izX3PdQ2pt3k
+	 IxdirR0hceB1uCro89vV8+qAsRZZSRHt2as8++N6pJ6/rSqN7s9eBoU9Y5pNK0Fs01w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=net-swift.com;
 	spf=pass smtp.mailfrom=net-swift.com;
-	arc=none smtp.remote-ip=54.204.34.130
-Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
+	arc=none smtp.remote-ip=54.254.200.92
+Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43C5D606A32D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 06:47:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43C5D606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D482606A32E
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 06:47:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D482606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=net-swift.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=net-swift.com
-X-QQ-mid: esmtpsz10t1797576391tf628fa29
-X-QQ-Originating-IP: ycqhEIv7idULHnqZysmaunv/h8lGxUrBPZk4n0RDcmg=
+X-QQ-mid: esmtpsz10t1797576400tf51a38b0
+X-QQ-Originating-IP: oOYCEsDn1O6n0CqvUwTroO8IFEwLPWoCkii7Q/ywo2U=
 Received: from localhost.localdomain ( [115.194.178.82])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Fri, 18 Dec 2026 14:46:29 +0800 (CST)
+	id ; Fri, 18 Dec 2026 14:46:38 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 3310264717402171703
+X-BIZMAIL-ID: 17172364781794107505
 EX-QQ-RecipientCnt: 11
 From: Mengyuan Lou <mengyuanlou@net-swift.com>
 To: netdev@vger.kernel.org
@@ -51,10 +52,12 @@ Cc: Jiawen Wu <jiawenwu@trustnetic.com>,
 	Simon Horman <horms@kernel.org>,
 	duanqiangwen@net-swift.com,
 	linglingzhang@net-swift.com
-Subject: [PATCH net-next v4 0/3] net: wangxun: improve statistics support
-Date: Fri, 18 Dec 2026 14:46:20 +0800
-Message-Id: <20261218064623.7307-1-mengyuanlou@net-swift.com>
+Subject: [PATCH net-next v4 3/3] net: wangxun: expose VF stats through ndo_get_stats64
+Date: Fri, 18 Dec 2026 14:46:23 +0800
+Message-Id: <20261218064623.7307-4-mengyuanlou@net-swift.com>
 X-Mailer: git-send-email 2.30.1
+In-Reply-To: <20261218064623.7307-1-mengyuanlou@net-swift.com>
+References: <20261218064623.7307-1-mengyuanlou@net-swift.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,134 +70,81 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-QQ-SENDSIZE: 520
 Feedback-ID: esmtpsz:net-swift.com:qybglogicsvrgz:qybglogicsvrgz5b-1
-X-QQ-XMAILINFO: MCg5+ArSTX6cBQQTsKAo4a9kPEkLTJXfRYmgymQjdXikfqmswytnJV6K
-	mBqVtaVt0C+HRLZqTXC+7BXGYCiylGd4rfrUAFG+0uz1pOssIesRu/ylTiafIhh1QB52JZp
-	LDs32JrNrGvFfB3/BycrlB21A3OBRbooLnkv/IVmB8RGcJnhBYj2aUfZcDINxLtq5o6yMoj
-	w0h9LYubxsB16LSbs2XKJl7HgmHFXbgzomPeKpVCGkbfn/l4xFEVFITlraUDsHzVvWMMPb6
-	4n5Q3mLgDuzEydfXTZrjH6JDz1rIy1Hpoea1e+cLmihbCqeXaTEiv6pUV2okNhfBZ+8Ed0y
-	dCkWxeLyxmsgblQcKruV+xWAkcydyK/WykM8k/i2ESIIOec3191r7hjrh6nrYi1q1JbLrL3
-	8dS6h1/F29UyDOhtG0ST1RKiFA1e4ywlIR0VbQas2O6TL9HVqdK+PcVH5tYKBhFdOQ25Ra2
-	XNJOlb3NL7OBWWdCPInJzmBJahA9Bvz6jO7YAOM+PIJTcdj1DITgcVS/9x0mGSUoooh41mb
-	H2HaqY4lcuKxYwvmPQE1KsLORcFU0IVupUXSkl/lJWh9EdFm1Q9MDj9zDfGSk0HWzGpFxWK
-	FnkjNMB9EIWHLz+o4MbHZdru7zgpPAsr6CsooGWX8qbNWg2AhR62mukvxj3eR5lSh7ftqKs
-	RHP+IrOAy9qL2AdmVFORpvGnrYzudFUeCteaAWeXXF1uG2fKvuXkeugpBSQ5LzNfRGkLnMm
-	nkCAYLfs1MsGT4/5S24av0EK5ygLx8rSKM5U70SftQZNcqniJ1E0MWVmDgXhqZh3n6KvGw6
-	C40YyiRMtcU2Vh8coNo6IdEHMySsV6GF2UyidIRa5Gpr2bKO36172V6N94ez2B6bnzUeJRf
-	nR5kXcJCOpVLggeXDa4RdlI6WHWciMaGTnzGkSEygfp9qYzebu2FgeBKYYeOHAo9QgybJln
-	MUQgmJr5ZkroqI5RG7xkWoZf9sx+zLuo1XCCng9ihSfGJkdjTeZe4mHmASCPAF7YqRGLIBd
-	/TjKqjqf+CW7OZCAWpDC4GqvuU/SdqoFDBQZE5AzFr0fDs957Olj+xWcrn29VgsfisGcaJR
-	g==
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-XMAILINFO: NwZEY09ZZGEZhvZUkaNfdIk9KLbLTtKdM9ukSjeH5gQNxPvHLRuo7/F3
+	wBvo6vJe92q7T/vZygHjgUfrIV/7WpxNOO4hA0syYxozITYazlUMX7EgyczD2iURekraAF7
+	mUi3ma0B0nXYv6RZFqihn8pJF8pocWbwL3nWZGIju6wxSIVz9ss+lmQ2t8j0YGxYBo5WPmE
+	NcryICICTGRMm1JQPMi/YKDbB6QvXPB+zGW5LXk4lv++YrCpSXY772A57s9viiFxnVPK5Mw
+	44Mvp2LPwQXyKGz60bglNfrQfAwN8or6CQb1G06jn8o2UTVYKr6/uwRWzhDby0N88GzaUYl
+	xQlNtUZRK9HyzaYSIgYzyakPgpDVZ0pX8RTv08uJyGRZbgNOSc8plDl2UW892JDAR+LIUbm
+	hhmaOdPFGefLA1esWcU+TDIy2U92EOv6vla2KIH/KTtpoKwSi3stbTAd4il+PDaIzYsu5LW
+	ODYyeWCNX/XI7mwbWh1rfz+Zapz7mbsPXAghJj5MWBtKzzd5T4om03LFPaZP9GqGuBwsq8M
+	f199pehPA53LpkC/P91bOWm0CfejWq8xgRkjTsbPWJ+gSqWxQQXLd/XmMbthvw4HFRbCJGH
+	6vtX6WWBcIw8rbsnoXU+KbaDfDBlcOkKf8VU772D+1ANrwE18kAajQ56kQQjgnxYN+Js3Zo
+	GDs9a7GDgrOY/9lTz+9ipi7T69rWIw/lFpLJiEQvegZ4SI6XjRFIQyjTMob4rrAX5VMuzZS
+	yXZAF177xSv9HzOCzMeb8wGUlg2Yy0cHvFxBxc5O3CgK2KJhyjWWixjbpVz+mLMkGBQuZuz
+	HX4JJLW1hxjOaVJXKZmLrVkZMwyeOrT16tCUW4gbabNVG0c+vUwZaGQJkvuE/wdgJTwRonQ
+	mkGLBuj/2Y40Z7jdlssJh73aZcPx+bc6B0Kfj2eOrc2+xzAhp6LRTW8a4n6mWjNjvXQZ4jE
+	ANlVTL6YrqhiNawEAOdH5a9YnnxsGAUr8CyKNEGtS4wVpg1QC1T0t+DWLXvTHN1gOtXIBEJ
+	O9UhmOAt7RhAAWIEYZLwAjYNzr8PgMTCwmsvf7lbia6ywdpLfetnSYEd9gy8A6BqmaJeMCn
+	Q==
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
 X-QQ-RECHKSPAM: 0
 
-This series improves statistics support for the Wangxun drivers.
+Register wx_get_stats64() as ndo_get_stats64 for ngbevf and txgbevf, so
+their standard network statistics include aggregate RX/TX packet and
+byte totals summed from the queue rings, including values retained
+across queue-vector reconfiguration.
 
-The legacy counters are aggregated from the queue rings, so they lose
-their history whenever a queue vector is freed: an ethtool -L channel
-change, enabling or disabling SR-IOV VFs, or a suspend/resume cycle on
-ngbe and on the VF drivers, all of which tear down and rebuild the
-queue vectors. The VF drivers neither expose per-queue statistics
-through netdev-genl nor provide ndo_get_stats64(), so ip -s link
-reports zero counters for them.
+wx_update_stats() must not touch the PF-only statistics registers when it
+runs on a VF: they sit in the PF register block where an access from a VF
+hangs the system, as commit 694de316f607 ("net: libwx: fix VF illegal
+register access") records for WX_CFG_PORT_ST. The role comes from the
+wx::is_vf field that commit cfb957f31984 ("net: libwx: determine the
+device role without pci_dev::is_virtfn") added; on a VF,
+wx_update_stats() leaves the hardware counters alone and only refreshes
+the software aggregates.
 
-Patch 1 keeps the per-ring counters in qstats_base_* accumulators when a
-queue vector is torn down. Folding a ring and clearing its pointer happen
-under hw_stats_lock, and every read that pairs the rings with the base
-values takes the same lock: wx_get_stats64() and wx_update_stats() hold it
-across their ring walk and their queue count samples, and
-wx_get_base_stats() takes it for the base reads. A snapshot therefore
-cannot mix a ring with its retained value, count a ring twice, or pair an
-old queue count with base values from a later reconfiguration. The
-software aggregates are refreshed on every update, but the hardware
-register reads are skipped while the device is down or resetting, so
-retained values stay visible through ethtool -S after queue teardown.
+Signed-off-by: Mengyuan Lou <mengyuanlou@net-swift.com>
+---
+ drivers/net/ethernet/wangxun/libwx/wx_hw.c          | 2 +-
+ drivers/net/ethernet/wangxun/ngbevf/ngbevf_main.c   | 1 +
+ drivers/net/ethernet/wangxun/txgbevf/txgbevf_main.c | 1 +
+ 3 files changed, 3 insertions(+), 1 deletion(-)
 
-Patch 2 implements netdev_stat_ops in libwx and registers them for ngbe,
-ngbevf, txgbe and txgbevf. The per-queue callbacks report the live rings;
-get_base_stats() reports the counters retained by patch 1, so netdev-genl
-totals keep including the traffic of queues that no longer exist, and a
-plain sum over the current queues no longer adds up to them.
-
-Patch 3 registers ndo_get_stats64() for ngbevf and txgbevf. A VF must not
-read the PF-only statistics registers: they sit in the PF register block
-where an access from a VF hangs the system, as commit 694de316f607
-("net: libwx: fix VF illegal register access") records for WX_CFG_PORT_ST,
-so wx_update_stats() skips them for a VF. The drivers record the role in
-wx->is_vf, which the VF drivers set before the hardware is touched; that
-field is upstream as commit cfb957f31984 ("net: libwx: determine the
-device role without pci_dev::is_virtfn").
-
-Testing:
-
-tools/testing/selftests/drivers/net/stats.py, run with NETIF set to the
-interface under test. All four interfaces are on the same host, with the
-VFs enabled through SR-IOV on it:
-
-  enp6s0f0   (ngbe)     pass: 6, fail: 1, skip: 2
-  enp4s0f0   (txgbe)    pass: 6, fail: 1, skip: 2
-  enp6s0f0v0 (ngbevf)   pass: 4, fail: 1, skip: 4
-  enp4s0f0v2 (txgbevf)  pass: 4, fail: 1, skip: 4
-
-The skipped subtests are pause (VFs only), the two FEC subtests (all
-four) and check_down_ts_stats (VFs only), features the devices do not
-support.
-
-Both failures are unrelated to this series:
-
- - On the PFs, check_down_ts_stats fails with KeyError: 'tx-pkts'.
-   wx_get_ptp_stats() fills the timestamping statistics only while
-   wx->ptp_clock is set, and ndo_stop() clears it through wx_ptp_stop(),
-   so the statistics disappear while the interface is down. This is a
-   separate driver bug, not a regression from this series.
-
- - On the VFs, procfs_downup_hammer fails when it queries the channel
-   counts: the VF ethtool ops do not implement get_channels/set_channels,
-   since ethtool -L is not supported on a VF, so the subtest cannot run
-   there.
-
-Every other subtest, including qstat_by_ifindex, pkt_byte_sum,
-check_down and procfs_hammer, passes on all four interfaces.
-
-Changes in v4:
-- Convert the per-ring counters to u64_stats_t and update them with
-  u64_stats_add() and u64_stats_inc(). The snapshot helpers copy the
-  counter blocks with u64_stats_copy() and read the fields with
-  u64_stats_read(), so the 64-bit snapshot no longer depends on how the
-  compiler lowers a struct assignment.
-- Fold a ring into the qstats_base_* accumulators through a new
-  wx_qstats_base_add() helper that does the add in u64, instead of
-  u64_stats_add(), whose argument is an unsigned long. On 32-bit that
-  truncated the 64-bit ring counts to 32 bits.
-- Read the aggregate counters in wx_get_ethtool_stats() under
-  hw_stats_lock, since every wx_update_stats() caller rewrites them
-  under the same lock and the u64 stores are not atomic on 32-bit.
-- Reword the No Fixes: note in the queue stats patch: the seqcount
-  initialization could be split out as a fix for 3c47e8ae113a, and the
-  patch now says that, instead of claiming it cannot be separated.
-
-Link to v3:
-https://lore.kernel.org/netdev/20261211081129.31638-1-mengyuanlou@net-swift.com/
-
-Link to v2:
-https://lore.kernel.org/netdev/20261130083407.78429-1-mengyuanlou@net-swift.com/
-
-Link to v1:
-https://lore.kernel.org/netdev/20260731074958.19333-1-mengyuanlou@net-swift.com/
-
-Mengyuan Lou (3):
-  net: libwx: preserve queue stats across reconfiguration
-  net: wangxun: expose queue stats via netdev-genl
-  net: wangxun: expose VF stats through ndo_get_stats64
-
- .../net/ethernet/wangxun/libwx/wx_ethtool.c   |  25 +-
- drivers/net/ethernet/wangxun/libwx/wx_hw.c    |  82 ++---
- drivers/net/ethernet/wangxun/libwx/wx_lib.c   | 289 ++++++++++++++----
- drivers/net/ethernet/wangxun/libwx/wx_lib.h   |   1 +
- drivers/net/ethernet/wangxun/libwx/wx_type.h  | 121 +++++++-
- drivers/net/ethernet/wangxun/ngbe/ngbe_main.c |   1 +
- .../net/ethernet/wangxun/ngbevf/ngbevf_main.c |   2 +
- .../net/ethernet/wangxun/txgbe/txgbe_main.c   |   1 +
- .../ethernet/wangxun/txgbevf/txgbevf_main.c   |   2 +
- 9 files changed, 410 insertions(+), 114 deletions(-)
-
-
+diff --git a/drivers/net/ethernet/wangxun/libwx/wx_hw.c b/drivers/net/ethernet/wangxun/libwx/wx_hw.c
+index 9618ea3f8a4a..dd36fbd0f28e 100644
+--- a/drivers/net/ethernet/wangxun/libwx/wx_hw.c
++++ b/drivers/net/ethernet/wangxun/libwx/wx_hw.c
+@@ -2987,7 +2987,7 @@ void wx_update_stats(struct wx *wx)
+ 	wx->restart_queue = wx->qstats_base_tx_stats.wake + restart_queue;
+ 	wx->tx_busy = wx->qstats_base_tx_stats.tx_busy + tx_busy;
+ 
+-	if (!update_hw_stats)
++	if (!update_hw_stats || wx->is_vf)
+ 		goto skip_hw_stats;
+ 
+ 	wx_update_xoff_rx_lfc(wx);
+diff --git a/drivers/net/ethernet/wangxun/ngbevf/ngbevf_main.c b/drivers/net/ethernet/wangxun/ngbevf/ngbevf_main.c
+index 6ef1a51683b6..131d2f042dc9 100644
+--- a/drivers/net/ethernet/wangxun/ngbevf/ngbevf_main.c
++++ b/drivers/net/ethernet/wangxun/ngbevf/ngbevf_main.c
+@@ -48,6 +48,7 @@ static const struct net_device_ops ngbevf_netdev_ops = {
+ 	.ndo_start_xmit         = wx_xmit_frame,
+ 	.ndo_validate_addr      = eth_validate_addr,
+ 	.ndo_set_mac_address    = wx_set_mac_vf,
++	.ndo_get_stats64        = wx_get_stats64,
+ };
+ 
+ static void ngbevf_set_num_queues(struct wx *wx)
+diff --git a/drivers/net/ethernet/wangxun/txgbevf/txgbevf_main.c b/drivers/net/ethernet/wangxun/txgbevf/txgbevf_main.c
+index 600ada5d07e3..b6eb37f5d1bf 100644
+--- a/drivers/net/ethernet/wangxun/txgbevf/txgbevf_main.c
++++ b/drivers/net/ethernet/wangxun/txgbevf/txgbevf_main.c
+@@ -44,6 +44,7 @@ static const struct net_device_ops txgbevf_netdev_ops = {
+ 	.ndo_start_xmit         = wx_xmit_frame,
+ 	.ndo_validate_addr      = eth_validate_addr,
+ 	.ndo_set_mac_address    = wx_set_mac_vf,
++	.ndo_get_stats64        = wx_get_stats64,
+ };
+ 
+ static void txgbevf_set_num_queues(struct wx *wx)
