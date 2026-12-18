@@ -1,99 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797622519;
-	b=5smrG59kmzwpQruW/rUpsqrlO6eiq3DYMXwJ8L33YCYFUqCCEC2qR6B8G+M8KNKlmLkk
-	 NKUDfCL3jIvNWftWLF3WX9ggGlBZucszPGIC/8v/U3KqBAZN2Dj2wGbm3yATz56DgVF8P
-	 eiTrUuHkpcwObWyYtJEgjunbKqcgurJo7FvZuzhVUztHkuw7LwZXMTp7bvtEPUMU3LtfL
-	 DYdRaZRmU4sBXY495H1I8ogtXhA83qDcWwnRhn23cRe07uEQnCVSByfikSnEX2NOp21uq
-	 MAydx+y4Rn7wEmpLNYRkzpT1gzyQ2TyXNkHEpJWnqIYUo7AAYg0aHRsiTumkD+mdprA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797622519;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.214.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797622632;
+	b=RKjFa5CIkvFgUBDwf0/iZnnGMTQIaRE93Y2D9hrpusJD+pHHqy8ZnjEtufoal31xyCDj
+	 As0qKXeXhGJqAYpGkADhe8M/XesnC1iMYG5rcA9tG/jGh380bYePnz8oa5Z2oOCEVRco4
+	 l37nfHL0cdmsicBppX7115fYnNQRIE/+aPETGAJFQJLb+kToIWDNYllluATL/DX3tagcj
+	 j+gqQm3yGgYssDWpxdLoR4FP1+FbnuCp1jKzIPB1jyGnrVsh5bTlqtMdHn1VLiM1EmJGi
+	 vMPx1nMrLmuZx0bO0AqviCSKT6jgBTE0LpL4kFXjPfdKWCFmHH7nMrtAFCbz/edmltA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797622632;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=jSMpC4nT1771QLd5jQ2XYCb+g1HACFOCHu1jVbAOGRQ=;
-	b=hsnpdJxSbQhpa3XstnQdUbh8feRURqhXOJEpTJjJA8ovDSasNrj05MTuMYUqJYdoDT9b
-	 WiBIXiK8rvi72wcFjMTOYJyAhuANqVHRxPFMgexRvTDA9s1tuQwv0GXTnQHCHI08V/8Ut
-	 1qenwt4JAcy1L39cy4ymIiWCPkiMBo8EWT81ZfvBK4YQ37cj7ABOyyu/7TwXddINEhnn8
-	 p/kpYXB56qgOFC7hl36Sh+Gz+2iyUPkAqfqGYIv7iPC33xsqxcY+59rmKDew8lJe19y94
-	 y62dVk/4V3O4SQrcCGZpRScy2nuVsrewn/OtPuGhCxV96vKj9fD/6tKtprMToYYjkSA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=cTKu1KdDhGnbYebbXVc7TeJuv2SoU2tvcWkJajUMKFY=;
+	b=gD3HVrNguztc9WMGM6qJbac6PH1IdYELwIaaLubuFuvQMT3R6QsvjjbdxLThK1PNyey7
+	 EBD85zpWTreijpGmoqIQ/dkl4FAa5vA8FpFm5ksd5pvmiArpzHF5N2FBMGdBdhMwxdvLK
+	 8drky9Urr9ewgKDEWpCn5KlqvqRzaRyLFPrUOR4YpRh2AJeJa1dB1pYpQ4AH6tvPFC5/4
+	 HgEp4kZ+VKJ/srAtg83toVHuhIOCs5qqpP4yiM6ZOlb4gHke+hcw6JeGr0Wv2EzSIx7dK
+	 ZFmtjRfKhFJtwvKmZ0VmaDO+JnfYlympN/e/kjjsE63J+d+cMrwVfqtMGj7EOOZRuoA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=asu.edu;
 	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=eF5VB7nl;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=Vb1HqdzB;
+	arc=fail smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E296606A331
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 19:35:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E296606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46107606A332
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 19:37:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46107606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=eF5VB7nl
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38a2dca7d39so3760362eec.0
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 11:35:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=Vb1HqdzB
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f5298ef30cso20641505ad.1
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 11:37:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797622632; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kCxt33kyAibihRUvKOrF/vr56hvK/nLeiBP9V1ojc6zDh900ZjAkOssh/RrMsclj6Z
+         nrQ68fxnHIPCy2NNAJlHJ4BIMYCjSIJ7Xvd9yUy6wAWfb4Z42BGDwNdzfOHMHwPtJcIZ
+         8awY1XKe7FAUitDbFhBKtQiTKuHTno5ziUcsoOzY30ulRxlQPONygBBX5zD1WTUVLLY5
+         DPFmECU0beGq9ZyhF+RQEsN6Qib7UT1CBeWL45GpW12VkQhjvn/J9yXCgTZlVgRC5/Ab
+         vkwekQHSvf5n0gZ1oNWVGvCwl1gYmSTJEaxnD9e2okmWvrd5wJTfILmds8+Tqn77v9Zx
+         t6kw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=cTKu1KdDhGnbYebbXVc7TeJuv2SoU2tvcWkJajUMKFY=;
+        fh=OUJiWaRU9zuiz9s2W9LPpCaXjxq3sUcqeWQWfQq+qHI=;
+        b=rDfvLmzwuOnGUzS38ZkIw6ZYLvgZr/lBmVbC9RLv0Y8pCKXvZ9e1Htgorz14MeIUDb
+         yMXh2PZsHAqqj1kd7SvU3cenfDCSDHPdhg2BRfTvHhk87QEMfEmje7bHKJZZeRp1WRDe
+         +fTO4TKWYKABSL36sQvNd1Q5JE7Eg6tZ4F19yRsOMZVzNLjQSOCerGcP+oR2wB2Zqz/X
+         ka5vexGrC8CZ7Akbfu27a3dBBp4BEPLdaxOzRRDxxesW+fM4DIPC2/TOBumgIJuyMWVA
+         BV3tV5RdwEbI2pTcZsSLr9O93gLZ1Ny4PWUW83Grf9vu6c1h69X6RyvQDV/dn+HYpxI6
+         QUkA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1797622518; x=1798227318; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jSMpC4nT1771QLd5jQ2XYCb+g1HACFOCHu1jVbAOGRQ=;
-        b=eF5VB7nlqNMFctRg4+Kj95EFRWuPZnS5GHl8OK9DaU0ALrcpkWtQ91CaUKGVjJw/4U
-         Nx+6vg9z4BpSW2lG3B6Rop9FK1VISz+VluSNV9w7ZXqdPBd0E/7spcRcEhvahqqEmB7+
-         Q+rrtabVFso7Vzl1Fq2QI9YYTlxtSt9Hm9MNbf8VfWkUdJgXARbzG+/c/tvEo5ZSkZCE
-         h4OSeKMl4WhwApAloAQdHsuGGjuF+YM9M0wIy0tU5eQ6rS+6XESUdZnHyLrazeMFuTLj
-         dq7SJ86YiT3cCGdgtRJwWQHGHnM7bR8OvnvX21fF93xWaVL3FxfE573L1rcbDZeGcs3e
-         0Uug==
+        d=asu.edu; s=google; t=1797622632; x=1798227432; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cTKu1KdDhGnbYebbXVc7TeJuv2SoU2tvcWkJajUMKFY=;
+        b=Vb1HqdzBj/vDc1hL5G/sBy0Mw1mF/T5Chbcy6PKizBh7DaikavFzJxyvbNbyxMeoRI
+         txhxWYDViIU8lAJpjf5jS9ValZoGv8GfOaCeO4A+H2kfxP+fZIfHbadstbf0N3UaEQhZ
+         Q6wPIEiHbzYD2iWStLGab8KquqgEx8o3DiLQ37tNEu/crGv+H4UP40MW9TAd7Lm9vGDm
+         vS8QKKR5alkeKThgKcAbjpVool/1grecB4Vnu5S/EtHbOo/Tzjf7ql7YoVmMnFtauXNn
+         TzsLTShgJIzcWkLz76gUkwT1KG4Z8EImUWmTXDSMoZ4RluchPsbTW4jpfiXQAbo65xx7
+         l5Bg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797622518; x=1798227318;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jSMpC4nT1771QLd5jQ2XYCb+g1HACFOCHu1jVbAOGRQ=;
-        b=pjV5D9tX3Tl60FthQxw72a/LS3Rqxu/v/NJl90T9E5ilUsn62lgPGCOkpkDtyPhiJn
-         LPIvf1sa0ErqN/FZlIkbDHuasuPfgDoCYDn+oZUh4BiMJ5VkSFoLHsU9HBOVRsrXPdOL
-         45lx+ICn5sQLao9LKXrQcN4O0VHUENmx0Ke3cvW/61cF1u7cqvnvXFJdwRmjK5BQkPWa
-         ABGsJbP4utgQjb3grylytvYwYS9wXw5f06NIp54sYho3JDol7/hGkyQWbegGfNsgAkS2
-         0iqRoAPqv7bGq8iN34esr7SdyGffVeueHs33Tmq6NWzeuessAJnlugq7e6fmBczupM8e
-         b5MQ==
-X-Gm-Message-State: AB4q+uE0QyWOBdMLHBbqGb1OC9n8MJ+SdeNXfc4CXsPBq8fy+cCgwqfD
-	2OUwP0vrt18z9tW2N968rl54LOKIBKCQjGIx+/K4KVKZfWv5TP6yMw2/29dEab49nw==
-X-Gm-Gg: AZFdTZeWIHzUx4gKdUDvsKoO8BaT6SlzGPgyT1uIVlHwfofPMHlziHIl0WpxOE4kUiV
-	cZXM4YaqLMS4lFKSZKRIB8l4fUZIarXV/ecMoe8XnbYAblhJIcMtuuDuYcrooDvtW+uXO6xTV0e
-	XOmOiQbyxjDAnHzwe0rEFxL/bMkXlnE4rDMc8sPQ82ZQaXsuNaQeucxCssRdg0pAyFP8J7WSwcB
-	3dSAJLyJN7nJmXdQgLoZ57b/RX1J/ltFk7gQ/Bt11BBgUgbiqmEDZ/vHqJ+ncna4tCJjs0T4+lA
-	cOD664mzTJwMWdFHakkP30gf7e5MDQsN04x1odvtbBNXYvz8OQOPYUj2BiEbAsaYcljCHwQWksV
-	jOVCbWDBa4+c1JrtD0HGrDAIhSAspIIY0s8Fg6aV8Lw7Mur/1kehjuSpeSZQ0Ehay/P+JraAeuK
-	4yvu8pshHrNpWd9fFL4A4YG5VcYMzmJS9WK2njkSOuBHVt4KjlSMguvFlZbwQpR7J2fP2oNdquz
-	dse6fVJkvXHrspl07VZLrmP638BYknHKNrt3E1TZdOGhtcBQo7zxEXtB7u4XkMZ0uAVrKZmjFEd
-	/b+xfckHn5lQg4W8d5h9QrI5wbkuXRGCCImA8VZVfTlN9uo/G0FvUGL1z5XYVDrUcNgs0cY4elb
-	+iGB71DtS1OY=
-X-Received: by 2002:a05:693c:2d97:b0:386:a8a1:9855 with SMTP id 5a478bee46e88-38a7221518emr8253068eec.1.1797622518010;
-        Fri, 18 Dec 2026 11:35:18 -0800 (PST)
-Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm28542986c88.1.2026.12.18.11.35.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 11:35:17 -0800 (PST)
-From: Xiang Mei <xmei5@asu.edu>
-To: Thangaraj Samynathan <Thangaraj.S@microchip.com>,
-	UNGLinuxDriver@microchip.com,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	co+aeef9ea503bbb0ee@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] net: usb: lan78xx: reject RX frames shorter than an ethernet header
-Date: Fri, 18 Dec 2026 12:35:14 -0700
-Message-ID: <20261218193514.1371508-1-xmei5@asu.edu>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1797622632; x=1798227432;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cTKu1KdDhGnbYebbXVc7TeJuv2SoU2tvcWkJajUMKFY=;
+        b=AfU+kQMfQUWGV54iTBUlBD1w+ViKU+LzdOtIgQXkP/58ygjBHE008Pb54oTNvbk56x
+         GAUovdv4Nxvwpn+m6E9xjDsQdkvHCII/634ylj+s2XBIGzxctNYKEp8ojfNS1R6m+cf2
+         0EFZHuCNuExpuUKG75E1mpAVl1YimI83pcZV2KuIxxIYaA9sLZdH2wS5aB2fheJbEVIV
+         NvH5fMj+pRdSXl9fXuGggKQ83oNcDezF6RIFLbTWLTXkv5BtkkvIv0e/Am7+v4N6W/jN
+         OMglCFMTZchR5F/+ODldfTVK+arv4lml7RkZ9qTwCvVMJF6rE04to9vp2qjgOVw7DQMv
+         OCZw==
+X-Forwarded-Encrypted: i=1; AL+hErGup/6sUBjt2ltZAnHbPgGXMqaDUHtjBmwdQnbEyF09BwB+EGXSUZiMvzh52i1pXhdw95imaTE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBZr5/MG/EmDu8wU1Im8PsievJ5Ym5/3/reCx23zeAi0bWFyre
+	iEJvApLAKO+zS7aoIH5L8QCtMKy9MEvFFr3Ymm0/WpGEeYGtPcMSf1e1xeESIF6u5rAobQBS0ET
+	3/CrtQtRsYhiIciw3ImQo7PYPggnM12ruVrQwSkd0
+X-Gm-Gg: AZFdTZcdIHPoO1x7TtZyU8BmsJ6COfycERWItvOVpSyJNn3xDg1casq75QcmNat62g+
+	d5gL21mBB4bn6Ao+U+4huzXLemcAvmwRsBgabtl0Rdj3T3OnN6keb21E2fQ2N6B7U8+s/WdfWLq
+	XeXoFTCdhiB0GL1witdUBpCluEhlIw1aGfHULbwo2tDmvFpJjHAC+VLpIj5Ob09tDGxDxC3JgKl
+	sHuNXCTo7jH4VAMxkAU/1OlUcxVR3ekb8M5M/NfDKa2b+PlANuLWWHj6qyEwhDa8mSr+pwnrDIi
+	4SaorWI/HGJmO/9iagEtmntz5WNRdsBsiX/jWihQpdPRm2HmRpjqWkWLjPaYR9FwaVSRyZDaeDk
+	133SBXNv7wpIw++TaJmHJXmStJfasTQvuufrRu4ItYStDvZt3OAaop1atUpp2jgFxCWrZhOmyY+
+	UmKjjGN8K6aFxR
+X-Received: by 2002:a17:903:3245:b0:2ef:cf8a:622f with SMTP id
+ d9443c01a7336-2f548b6ea15mr61250205ad.17.1797622631697; Fri, 18 Dec 2026
+ 11:37:11 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,56 +105,48 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261218071613.496639-1-xmei5@asu.edu> <9652d2cd-43b9-418d-b443-092c9796fccd@lunn.ch>
+In-Reply-To: <9652d2cd-43b9-418d-b443-092c9796fccd@lunn.ch>
+From: Xiang Mei <xmei5@asu.edu>
+Date: Fri, 18 Dec 2026 12:36:59 -0700
+X-Gm-Features: Aa3M54p8LvGvwefeFlNf-ThNmuyBz8q06VMrXokvwySvXFn24K7qLK5EHClMuAw
+Message-ID: <CAPpSM+SdY5BQTN+08PDN_6_YgpCo5KcnAeU9eVD477asa4tZNg@mail.gmail.com>
+Subject: Re: [PATCH net] net: usb: lan78xx: reject RX frames shorter than an
+ ethernet header
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Thangaraj Samynathan <Thangaraj.S@microchip.com>, UNGLinuxDriver@microchip.com, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, co+aeef9ea503bbb0ee@bugs.sh, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-lan78xx_rx() splits one URB into frames and rejects a frame shorter than
-the FCS, but never checks that it can also hold an ethernet header.  A
-device reporting ETH_FCS_LEN <= size < ETH_HLEN + ETH_FCS_LEN yields
-frame_len = 0..13, and eth_type_trans() then reads a full 14-byte header
-out of that skb: eth_skb_pull_mac() takes its ethhdr pointer before the
-pull, which skb_pull_inline() refuses.  The head comes from
-net_hotdata.skb_small_head_cache, so the bytes past the frame are
-uninitialised slab memory inside the object - an in-bounds read KASAN
-cannot see.  They reach userspace as sockaddr_ll.sll_addr and
-sll_protocol, eight bytes per frame to any AF_PACKET listener, and the USB
-core probes VID 0x0424/PID 0x7801 with no capability check.
+On Fri, Dec 18, 2026 at 5:44=E2=80=AFAM Andrew Lunn <andrew@lunn.ch> wrote:
+>
+> > Fixes: 55d7de9de6c3 ("Microchip's LAN7800 family USB 2/3 to 10/100/1000=
+ Ethernet device driver")
+>
+> How did you decide on this commit?
+>
+>         Andrew
 
-Reject the frame, as usbnet's own rx_process() does for the drivers that
-use it; no conforming device emits one this short.
+Thanks so much for your review.
 
-A 420 s run with a crafted gadget leaked 66266 distinct kernel addresses,
-including kallsyms-resolvable pointers:
+Sorry for the wrong fixes tag.  I blamed the touched line, got
+7f247f5a2c18, discarded it as only a partial check, and fell back to the
+initial commit.
 
-  [!] KERNEL ADDRESS LEAKED to userspace: 0xffffffff8bf0c340
-  [!] KERNEL ADDRESS LEAKED to userspace: 0xffff888020b63200
-        kallsyms: shmem_file_operations+0
-        kallsyms: ext4_file_vm_ops+0
+At 55d7de9de6c3 the frame is skb_clone'd into the URB buffer, so the
+over-read hits device bytes so no uninitialised slab.  The leak needs the
+fresh allocation from ec4c7e12396b.
 
-With the patch the same reproducer leaks nothing.
+v2 was sent at:
 
-Cc: stable@vger.kernel.org
-Fixes: ec4c7e12396b ("lan78xx: Introduce NAPI polling support")
-Reported-by: co+aeef9ea503bbb0ee@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
----
-v2: Correct the Fixes tag; no code change 
+https://lore.kernel.org/netdev/20261218193514.1371508-1-xmei5@asu.edu/T/#u
 
- drivers/net/usb/lan78xx.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+with only the fix tag change.
 
-diff --git a/drivers/net/usb/lan78xx.c b/drivers/net/usb/lan78xx.c
-index f7126d802b4b..18284d487006 100644
---- a/drivers/net/usb/lan78xx.c
-+++ b/drivers/net/usb/lan78xx.c
-@@ -3962,7 +3962,7 @@ static int lan78xx_rx(struct lan78xx_net *dev, struct sk_buff *skb,
- 			u32 frame_len;
- 			struct sk_buff *skb2;
- 
--			if (unlikely(size < ETH_FCS_LEN)) {
-+			if (unlikely(size < ETH_HLEN + ETH_FCS_LEN)) {
- 				netif_dbg(dev, rx_err, dev->net,
- 					  "size err rx_cmd_a=0x%08x\n",
- 					  rx_cmd_a);
--- 
-2.43.0
-
+Thanks again,
+Xiang
