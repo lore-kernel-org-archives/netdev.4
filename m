@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797636014;
-	b=Bcv+cazDZmopXDO5adJNzY7jMLLokfUym5HGIlKFVfyF1BaBORY5qzKGSviq3rAgjnLD
-	 wQYCvkKehhdIs7x1oTwqyaMeI5cOggBySPmxy1lD7/H/HibJ6e1LTeTZX6CE+GDBNMAhf
-	 j34KBJJEURo3NAW1vVSqNLLgB6nP4T3Je72NEePpugBobUWQGTj5nO++owJFYnM6HbYCo
-	 6pHYNpTAZ/M+Rl7MIVAiS0JG9F1jcdOF0Rs+nMV5KBslM0UKEZrs0qMg5DLC+sv22Zi0Z
-	 nvx9LYOWS23whjOZRC1yCwfsZBKlk2WCXqFOn24d0AWIGt6hQYk8AQ1FJCWEb5Ei7oA==
+	t=1797636009;
+	b=NnaFVhwMPKlENjpMLPLXCn0B+6U8JgXpl6S7KvpKEc/3A4sSjgRG8nnaTpcoUAFvdGJ3
+	 UEmDqe89t8/ksky7xuoPa93oDvz62JUgMFvk1Rl3y3f07UkPDX/qKBYGSHMvVqXQ9KpYZ
+	 sFGF8ipVTJbk43QRoj7OEYO1ys6GeefkOjpk1QelcaYSbYFZOo4uoYv3g6jzv+qqNtrIt
+	 cXEgYDUSk8mPGu7nI4M6fXCIlvvSFZ/bYA2Nl62cprQ3d4CCk9sNm1w8cD6B9aP5qJdu6
+	 7o2+KfyA06HRJYDaZs0Hik/3/ny4mt8ipksmkvTBWHy+A2lCGPjM0JVSVEsm5sTyjxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797636014;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797636009;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=wkRCTRQOHO8hDKqYtCCNvF3e6sINQCA/ieInpdRo/W4=;
-	b=Y+wI87Zg4QAIqoB3AdZJ6k3AXumJyDmLvbHpitZ/rZP/qSIrNqjftBdlYgbBr0B5htPN
-	 3RJzZ/H23yNZkpU7KfP3PqqCwmLXtTUx1oWEV1IlcP+BMH7IQGV/nlYZ1qlXEIT1caEx2
-	 kVL6M0KlJJkpED8H8PJ0NKH2oAMFmDYht73knNYjQm01qSWLLPmiFi03pbjUDAr65+EHx
-	 O1L54NWDdRYvH/QdC/9eRc0nCTJOeXUyZzXlX9huccyqTQFCWT4qF+a3OylA8Rem2m//W
-	 8rD54MFapg141BBQvkCvxwCxIlXWpUq2BhqCB6HHwdzELCnviOUO3dRzKdqvEMnj8xw==
+	bh=DiSyzjpkS/W9dgJZIQqlJXVVk27H0dKcONclJRWOY5M=;
+	b=ZqzzRa6+pOVanHuYTlMtWlTHrA0UL7vkGzhMf6hYG8J2UIzlwKpeSlJKL1v9Yb1pZ5x7
+	 l+XKL3WdW4H/yc+KaLOs6Lo7A9mi3c/Ul1IVUZdE5rDV+ykSYWfDf2nuvc4Jjf/lJilEm
+	 qNXBrDUqbkc8tblD4x2dNXR578MKRcRxCqpz3kKDlc86Bsnf8fg11S/mSsXs59or0Cv2d
+	 on3VgxkQkypmhdbJN5QPDegF8O8hzhPffC9wrdrd2/sG6dAXAEYyVhwErSPtM6Yo/6JVP
+	 fTZsqZFftH0a9jUdnB+Jn/zIk4j4ryGi3GRrkDF26t+e1a/Bdll0uvQSdYXKL+3yFHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvQUAkQV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q1kgUEsu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2843E606A6A1;
-	Fri, 18 Dec 2026 23:20:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCC35606A331;
+	Fri, 18 Dec 2026 23:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvQUAkQV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00DDF1F000DC;
-	Fri, 18 Dec 2026 23:20:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q1kgUEsu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4C281F000D9;
+	Fri, 18 Dec 2026 23:20:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797636014;
-	bh=wkRCTRQOHO8hDKqYtCCNvF3e6sINQCA/ieInpdRo/W4=;
+	s=k20260515; t=1797636009;
+	bh=DiSyzjpkS/W9dgJZIQqlJXVVk27H0dKcONclJRWOY5M=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=EvQUAkQV4dT1TmoVdzOTrIDbmYUYxrn84Fj3JpPQmAGaT6Lg1UTwQ/naBcZV3oRcR
-	 V7NlUcME+aMQ2bpnzW1eyakfxOtTNlHWwgiNqMAV5e8NPlRwxB8m/5y9BufzRU1Dk5
-	 FLgl8wQVxOHJa2jU3HBCp3TYdmLYq4SjIkhZx3sAR1gqNS5z2pYNQJtmIyZ3vD58QG
-	 +CyNC6ymiLstzDki6QGUHtwLYfreROHB5rB2GH8dEDEXNxncYQ4qYDwnW//ji+pjEA
-	 PasE08cJTZ5NK4vwyAKFbUjPxl4pW9Wz1c0iRgy6atnQB/zKQZz6N+Zo69XQMfXxZI
-	 Z/pbzHOEAb4wA==
+	b=Q1kgUEsuOF6AtBvcezso9oWhG741EzfuAzc9Uwwccy7NoKf+V2hnYpi0Y45RNZBKp
+	 fHr1hPmHSMIHKGhAeJEqiHCq4BMQsI5Rhnt78G+LSsul9rRKlRFy3jqv2nCHnInQfL
+	 BuTAWBZfbaN6mwpzMOwjXq5nKGPZL7oEey0eXWdEctKKzfzQsrF40Du7ft6Sg4WX8Q
+	 mJaKdy2ZBq2U0M0hsxXqdhngR9oKd78cstvp95V9sDof2QYi4B+QTao4ZuGCIMCd8P
+	 zAwTmtCtE80jSODwHBhco+EtXYQFF4rIkijALPSjEYcCpzGQaXJBLZMmOBkl8ngMQN
+	 4aGiTSZoWZ5yw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9CC6392ED76;
-	Fri, 18 Dec 2026 23:20:13 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACC77392ED76;
+	Fri, 18 Dec 2026 23:20:09 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,43 +54,41 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net/smc: kill the SMC-D receive tasklet when
- terminating a link group
+Subject: Re: [PATCH net] net: dsa: lan9303: do not dump multicast ALR entries
+ as
+ FDB entries
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179763601249.2024598.14267376934479586464.git-patchwork-notify@kernel.org>
-Date: Fri, 18 Dec 2026 23:20:12 +0000
-References: <20261214075303.39352-2-mjambigi@linux.ibm.com>
-In-Reply-To: <20261214075303.39352-2-mjambigi@linux.ibm.com>
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>
-Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
- sidraya@linux.ibm.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- tonylu@linux.alibaba.com, guwen@linux.alibaba.com, horms@kernel.org,
- ubraun@linux.ibm.com, kgraul@linux.ibm.com, linux-rdma@vger.kernel.org,
- linux-s390@vger.kernel.org, netdev@vger.kernel.org, hidayath@linux.ibm.com,
- pasic@linux.ibm.com, stable@vger.kernel.org
+ <179763600825.2024598.4536775999275272565.git-patchwork-notify@kernel.org>
+Date: Fri, 18 Dec 2026 23:20:08 +0000
+References: <179707918233.2593909.11728866358269906155@gmail.com>
+In-Reply-To: <179707918233.2593909.11728866358269906155@gmail.com>
+To: Alex Guo <alexguo1023@gmail.com>
+Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ privat@egil-hjelmeland.no, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 14 Dec 2026 13:23:04 +0530 you wrote:
-> smc_conn_kill() waits for the SMC-D receive tasklet with
-> tasklet_unlock_wait() when a link group is terminated immediately, for
-> example when an ISM device is removed. That only waits for a running
-> tasklet and leaves a scheduled one pending. The connection is then
-> unregistered, which clears alert_token_local, so the later
-> smc_conn_free() on socket release skips tasklet_kill(). If the pending
-> tasklet runs after the socket has been released, it reads conn->killed
-> from freed memory.
+On Sat, 12 Dec 2026 12:39:42 +0000 you wrote:
+> alr_loop_cb_fdb_port_dump() backs lan9303_port_fdb_dump() and reports
+> every ALR entry whose port map contains the port. The ALR table is shared
+> with static multicast entries written by lan9303_port_mdb_add() and with
+> the STP address 01:80:c2:00:00:00 added by lan9303_bridge_ports(), so
+> those are passed to the FDB callback as well.
+> 
+> Users then see multicast group and STP addresses in 'bridge fdb show', and
+> may try to delete them as FDB entries.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] net/smc: kill the SMC-D receive tasklet when terminating a link group
-    https://git.kernel.org/netdev/net-next/c/5ddb3125d457
+  - [net] net: dsa: lan9303: do not dump multicast ALR entries as FDB entries
+    https://git.kernel.org/netdev/net-next/c/154411043877
 
 You are awesome, thank you!
 -- 
