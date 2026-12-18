@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797611106;
-	b=24DJDSZahsijEzGYntFN7d60JiNjYPEWG1bAVK8OqBrYq1gUNUrZTZMWE7BvlLzY/IQF
-	 KWKZBfy5dfU01tv2hGjfRn79UBpICRWqFodax3yTWRyOuzXS3FzO7CcxWxzyOBuKGqDBt
-	 y5YaY++cNAJg73wRZ584Van7lRV/QOK+hGbkMsy5HgbEKreeZlO0p78nmk1uN9dqf32i0
-	 OYr/hqIoCz193YCfxri5/TI53uZfdWsa36bBQZNn7AFeZYDIaan5/4ITnSG+SrcfpzfA4
-	 XTRZ7TFs6f5L5jPDaK568RCIdsGd1vmurItWWkoMHMp2dYtIsj9x4xOX0FdgBqHE+NA==
+	t=1797611119;
+	b=XsdjlQFBt23W5w/5MvAkL2aWQb/3W+AVVIrbV+1nS5tAv3HuoZB/4iBSDgFwW1j+kdYj
+	 8Tm2ebuKo28XzhELSV7LW5lhwrNGNi+d++neQH91000aGcebK2GuoW3N7nuHZlAKlVixa
+	 USxXC6e6yrVbv3KcZXThcLH9zj7CNN7EE4xhg4f40rycXobwMxC1q3oPMO4mQ0EiiKOJ9
+	 qgXGITpsesNAV0kgZ5gCuMUcO2VFwaeC+ddDcJgPhYeRSvQks4q1eELmVCRM7WY0ivQR4
+	 G2R5eChZF71yhBM56vZPH6/HXukEaWWNGOLmO4/zU6KhH8sgsjqTDFieL0HTW1Behdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797611106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611119;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=o4C1CJLdEZfAhdRYQIj4sABckEgCrePngjFwNKq4cFK+Xw3xHfyPIaTk0QiPgJupXsko
-	 9GSMDEw6KmO6Q6E/g/lHDVMcelC+gsG0PORaYwkTKh08DlnaXpXVA27HG1Xk3Bhw9xobL
-	 kIH64edZ9l/5RmBA9PJWSN3Fu3m1cJIj7ur6KztoR64CqKrqil3MaaBw9NAoeW2+dJj9T
-	 A1jb00mQGXHG8X+e0JxsXrO+cwMaj+hADXnPNS+M3/APyWLBVnn9N4x71a4OrLEu86vw1
-	 v9Ney2x2A1QRSCcVampvTjMMxs05SoI47QCUHPJ7p8E2owPAbPiobrQt5LpTB22JnOw==
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=GKUufHxs9z70dsH3iv/d8iwsCM0YeK1xTfPJ9TcjBUdnOMdkRg79qgR+qXErx/XW83lP
+	 yZHcpIfPYTLzIKJf1lDrmjrOu+ZRl6ByMFUNv2NrsVbtKBpGGuAD33f0G1ox60LqdzK8i
+	 nOxbBaIwCRGkMuNs4xnAh26/O85qkJ0Vaznzg4ZxPbs+qzzUSQfnHu1QVwTrwXthUuWGe
+	 DeQnHUfYe0vjU2iVHDafkSACU8nLLuu9W5PwGycMO2qxGvM2AcjHR9v641CXRPgb1hRaj
+	 OAc9VlhYhtBOYu3+5/HL4gWi9Yhu54nhRqMLaFUoudCEgPMkWVEa8bzRNh42rq99+PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J7KMRphT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HR/FeNf+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8025606A33C;
-	Fri, 18 Dec 2026 16:25:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01FF1606A689
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 16:25:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J7KMRphT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBEE71F000DD;
-	Fri, 18 Dec 2026 16:25:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HR/FeNf+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A9361F000DB;
+	Fri, 18 Dec 2026 16:25:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797611106;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	s=k20260515; t=1797611118;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J7KMRphTyixQcA4gM91OWF+CWlGa1xogWEHAiTeKjfKROaDJQKdPpc5aCqMETj3XF
-	 hEInavbcsiIBa+av2E7kxnkCr1KEpDKWw+E6wnNLodT4OH4fERSdWPgYEaQEUptTai
-	 JcRh9WVFgDlpiSSjUAYIr9HTqHE5QyLmKG/ZcQ3+ktB+PLFsYY+UhAywJ8yQKUN/aJ
-	 3RvvY8FnF081bpH0ImvD1n1UA556gkbX+xQ3Aclp6QOlYozeQqM5yh4MOXgS/BnKbD
-	 3QpN0VRKJwgBl89Wf5MDDcfMpyM3rt0szjishiduC+FQ3OrLsbi4jDdyW/G+PidZ9G
-	 zz92bIz9BDwNw==
+	b=HR/FeNf+kZ/rCfGNwPmF9h/AXWbSonEw2LhNc2YNEoJgHG7rFcNdfTOrISjfxGdFk
+	 fsh6LyTQrkqR0qy8cx4nLoZobpXO82GYfMefN6Oh6pU2EdTqVS+M91cWukCmpTVNjI
+	 CtAZuWXzZ+lwJamOezg7c9VrkFRH9k3u7w6ePRV6ZgyX48CJX9Sq/7S5cNJRCaqWtm
+	 2LMbtP0TUI54Y2gqOS0Lb64Rb2awZAFBmhvlXyO9Y4hZwObInmS6ZJlHR5dfVdTWeN
+	 vwEXL886H0AkLbLJjjAKn7meTtTuKI4uorwc32SpTrf9UtLQWf7w63wzNKdBQvdBHm
+	 675Hr1d4nhdWA==
 From: netdev-bot+sinfo@kernel.org
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net,
- kernel@pengutronix.de, YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
- stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>,
- Cheng Wen <wencheng@xidian.edu.cn>
-Subject: Re: [PATCH net-next 1/8] can: bittiming: register_candev(): reject
- unusable bit-timing constants
-Date: Fri, 18 Dec 2026 16:25:05 +0000
-Message-ID: <179761110537.382735.413853240680488253@kernel.org>
-In-Reply-To: <20261218143146.824403-2-mkl@pengutronix.de>
-References: <20261218143146.824403-1-mkl@pengutronix.de>
- <20261218143146.824403-2-mkl@pengutronix.de>
+To: Forest Huang <foresthhys@163.com>
+Cc: "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Tim Bird <tim.bird@sony.com>, Michael Bommarito <michael.bommarito@gmail.com>,
+ netdev@vger.kernel.org
+Subject: Re: [PATCH] ila: copy skbs before input locator translation
+Date: Fri, 18 Dec 2026 16:25:17 +0000
+Message-ID: <179761111762.382735.18211203637959278379@kernel.org>
+In-Reply-To: <20261218150455.250657-1-foresthhys@163.com>
+References: <20261218150455.250657-1-foresthhys@163.com>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
@@ -75,10 +73,6 @@ commit messages seem to be missing some information:
  - How the issue was discovered, e.g. hit in production, hit during
    development, syzbot report, manual code inspection, LLM or static
    analysis tool scan.
-
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
 
 Please do not repost the series just to address the above. Instead,
 reply to this email with the missing information, so that reviewers
