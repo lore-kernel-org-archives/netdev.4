@@ -1,87 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797559116;
-	b=zZ791Pc/oNwssrRksOBiEOzavCPiBBW9Qz8GfQUNl4AJQMRWVLSLvER7BnVnij1bf5RP
-	 70xyQAWUMxOYApVtmGNDz7mXN1cvOkyKa6jZuxmg6+uS8ep4Hk6A+lwihEL5q440PXhHc
-	 2d9b6TY88Ik5gcKQXzMI/BBpL3iF7+FAkX6zcSrYnhWCBiEm7gB02SRVgG9T20A1Y+GhD
-	 /vJDy9Ic10Fvb4akFjGU9hMhC2O8Vr3f79bFQum8aDBvwtin+f6BIQ360wKJIs27YZLSn
-	 vdZiibiM/F7QRITa6zAKvfCoD2V++qqGrJu5+9CT2HEn6mqH1M0nANhMM9Za5rQOeJw==
+	t=1797559171;
+	b=nlLNljSlIvW4u7gYDK/6lseVZt37aS8STFwby6A4ijyZVEsEfHOVoK1Jr0JlNZLQNDJO
+	 XC42TkrcaAthk1N/E84yYPiBbcXmbv13ZlPS+6g1SCfW73k/I99LZFUcuDukLoz3EiWpd
+	 ft7xRefq7f4+foKLvrSydazSYuOMp1/dho4Ff6CAlMS2wjalGtOYSqra2XO0CRnzc+6zn
+	 cRiZCmiEaOE9MoWQ9yCea6xTodo+DkV0HcHryZMDco2UdwxG1rgG0NASnDYVYK++nuoSw
+	 dbtRM9vI0jeNPHWWXzK9M7bebmTWNe0nsATgIPmTvB0mO+6BndwUxXe9VK3V0y8OrQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797559116;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797559171;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=8Gjsy+Qx3xqEptBskqdb+VZChvDk2wtQ1AInrmXv/6w=;
-	b=XM/cPQew25Nu39B6yX7T/Ba2WPPcKF0MaMGTOfKZyOaYTx6rzWfqKmICFjKbRed1geUn
-	 5/irMwVG3ic9SgXR2vNrl3B+atbyx0N0m5iGwlLz6u/fmEPe0PTYeaa9dbC1Xy7ye1tgC
-	 eeJvG9svXf4ET1rQnsEEyllySp1sRQ3qcSUGWWAU8MkW/LHP9DuJ7rA+xvrMwPZzwoXkE
-	 fUyr/eVzCnwuDJmkUCGKA+1px4Gx5E8it3p/3Dt5+iYqAF9j/kS6k9uahI7/Dl3Pr7LDV
-	 Pk5OddE9zdmIYGHGRU9SBZkxWTatSmg+v+goz1p3yrHg47beRSKrJ76plcDYkx6q1Tg==
+	bh=FK/m2LPXihyMz9/0+J9vIkhXFEVzMTOA7t1CtlJjVzI=;
+	b=zczrohMOl+Yy8V81TA3Xa/bCw3/DHCWgoZjL/43wGQp35b1JUDyKnrbX+NNVCZIxoo/N
+	 t6mQ9HymZPEE4QnJJUJNoGXppOy50dqVBybbuwbaNi0uz0Nyx9YN6/AV12NxFAnOFD7/N
+	 YMMH84AuDg6QDoszIEQdDwlbKdeHkULl76a8liLyzv4sROcQr3ctW7SKM3PrGEclA1nkV
+	 QIE25PRfDLeApjPGB67KHFxmBG3rR4BnWo+EvnqshBfxlRnwJeVg3zDv5IGDKMBdKxNMN
+	 sKQNgF0FN+0++jOfl4mX0pGZsSaIDPOv4zqJ9EoXd9DZjlqQWXZ4eVgebu85Eb20dVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ClojJVOM;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=expDyxsX;
+	arc=none smtp.remote-ip=74.125.82.69
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47565606A6AF;
-	Fri, 18 Dec 2026 01:58:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47565606A6AF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D1C9606A6A5
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 01:59:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D1C9606A6A5
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ClojJVOM
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=expDyxsX
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b56c696405so3899095c88.1
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 17:59:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797559116; x=1829095116;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=8Gjsy+Qx3xqEptBskqdb+VZChvDk2wtQ1AInrmXv/6w=;
-  b=ClojJVOM9EPHmGRtrnaWepQDaR86xAwzZ+SWGCO93UYaXb8HG8qnhZug
-   3lrP4tGE1ecepOONRzpiMObqV9bKx27VAwQ7jbHrzNnG0HgH8kUE4msa9
-   GYMyDE6y46mc06ukwx8KUPZaMfsiBZxibuE1wDwVczBIQKbokfERSWi8n
-   4tBPAd+sLsJO8sfvLzbHIDwT3dqgeN7bD6fIHdsj7cVYTpELQPu0afIG/
-   Kj+b8PSfYXJWFJResrNiU7V4RmCCUJaOVZRROJZ6866l3a7Ys9txMLydM
-   1SEFuSDCHRbCIkoop9TyurW0BSJ28Uy86quvjcBQy629x1E+dVmWfoho3
-   w==;
-X-CSE-ConnectionGUID: Cvpp1B4SRhm6cBV5T8T5BA==
-X-CSE-MsgGUID: 8DT+ZSb0RfyPjv1EBfx7WQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6723778"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6723778"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 17:58:36 -0800
-X-CSE-ConnectionGUID: ERQRYKG+SuWp2TZFQjurcg==
-X-CSE-MsgGUID: oRiA+JE/SIuRer4fRd5lzQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17768168"
-Received: from emr-371.sh.intel.com ([10.112.106.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 17:58:32 -0800
-From: Baoli Zhang <baoli.zhang@linux.intel.com>
-To: Jay Vosburgh <jv@jvosburgh.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jamie Iles <jamie.iles@oss.qualcomm.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Simon Horman <horms@kernel.org>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	baoli.zhang@linux.intel.com
-Subject: [PATCH net v4 2/2] bonding: cancel the slave notify work before putting the slave
-Date: Fri, 18 Dec 2026 09:58:17 +0800
-Message-ID: <20261218015817.2859365-3-baoli.zhang@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218015817.2859365-1-baoli.zhang@linux.intel.com>
-References: <20261218015817.2859365-1-baoli.zhang@linux.intel.com>
+        d=google.com; s=20260707; t=1797559169; x=1798163969; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=FK/m2LPXihyMz9/0+J9vIkhXFEVzMTOA7t1CtlJjVzI=;
+        b=expDyxsX0V/1b28yX/pcOI43kxHMljM/bALRPmI+trhc9orxPPhE2E60KaWhyaZmjs
+         VkwVtSZCHDjNMUfRyDfj3TRJq8Bfhgk8a7bZzlqZI7sI/x4OzkV0t7K7Hg/bfV+BoC1Y
+         pV3468VhnMGiIYu66UhRjMGRNJvGOwxk+P95rOXXevOxAoPhcc+aoIl4QMM0RDvJKnmf
+         kjawYO03J1Muvvpc52Fu4+Dq2oPqBtLziQCzHV2g5nvKJ6y/nIT1mmUggRog0zFVCPAQ
+         +7qiY4L66DSD3TPLcl3pO5SEaQsl9pSa+PDn1ow8ZLM3UxduZDlGyeCZL+ThnZoyU8jr
+         d4zg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797559169; x=1798163969;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FK/m2LPXihyMz9/0+J9vIkhXFEVzMTOA7t1CtlJjVzI=;
+        b=TNHnaxmqdjkaxCeDxfW2vZ6wj2Tq/BpKYWr04farVLegN/zJXvpq7MxEVvuImUf6Fq
+         iJeFPpktPw9u49ion+CKPx9Vi9kdUSeVEonpdClJc3QdSLERxVVuNQyQ/WnlI4r3kR7D
+         SbiD+dFp90hTFp1T7E6usbpuFelYtKdpmgN+3HX5uQvwFytPLYV3CAnrATVAGhF5e8VS
+         eOS6XWHJOl7Jy61usFTY+rBHfz6Oh6/41nD53kowHjOikx3Wh/r6vINcK/Mtx0844A7U
+         jWys71e6mq+vT3DYGA6CKrsONpfN4+59J1jJqsMCExpD/Gnv8GZG6My2gQoi4nZbTU5U
+         G0dw==
+X-Forwarded-Encrypted: i=1; AL+hErGz7BjqrGtK8DgJRj5cZLzHttjac6sNXlUt0qt/OsBmggiySuXKmod5rL/szjfgdf+cWdA70hw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHcQ2hrNtESjTd33+X0gQHgeiiK1eQ4k5oz3uSqgoS+tgz/kpx/
+	L8ftCsfxXLLuaTbI8MeG10A9QLN0lq4TUWlXnZj8/hRaoPFx15lVQNtBd+5ZTE+2fu3DBXBR1jk
+	59/YWlA==
+X-Received: from dled7-n2.prod.google.com ([2002:a05:701b:42c7:20b0:1b7:770a:fdf7])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7023:d204:10b0:1b7:721e:ebeb
+ with SMTP id a92af1059eb24-1bc0a40cd3amr3789587c88.10.1797559168967; Thu, 17
+ Dec 2026 17:59:28 -0800 (PST)
+Date: Fri, 18 Dec 2026 10:59:28 +0900
+In-Reply-To: <CAL4WiiqdA5qwGxDM8bGe1trfBBUK4Qjcsr1-S0fhig-jtPxToA@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -90,52 +79,73 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261216072809.1914227-1-kuniyu@google.com> <20261216072809.1914227-7-kuniyu@google.com>
+ <CAL4WiiqdA5qwGxDM8bGe1trfBBUK4Qjcsr1-S0fhig-jtPxToA@mail.gmail.com>
+Message-ID: <aySTMBk9CZDxr5kj@google.com>
+Subject: Re: [PATCH v1 net-next 6/6] selftest: tcp: Add test for reuseport score.
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: Eric Dumazet <edumazet@kernel.org>
+Cc: Neal Cardwell <ncardwell@google.com>, "David S . Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Commit b9ad3e9f5a7a ("bonding: wait for sysfs kobject destruction before
-freeing struct slave") moved the cancel of slave->notify_work into
-slave_kobj_release(). With CONFIG_DEBUG_KOBJECT_RELEASE that release is
-delayed, and by the time it runs the bond may have destroyed bond->wq.
+On Wed, 16 Dec 2026 12:50:04 +0100, Eric Dumazet wrote:
+> Le mer. 16 d=C3=A9c. 2026 =C3=A0 08:28, Kuniyuki Iwashima <kuniyu@google.=
+com> a =C3=A9crit :
+> >
+> > This test creates multiple listeners in 3 orders and checks if the
+> > highest-priority socket processes the connection requests by closing
+> > one by one.
+> >
+> > Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+> > ---
+> >  tools/testing/selftests/net/.gitignore        |   1 +
+> >  tools/testing/selftests/net/Makefile          |   1 +
+> >  .../selftests/net/reuseport_priority.c        | 404 ++++++++++++++++++
+> >  3 files changed, 406 insertions(+)
+> >  create mode 100644 tools/testing/selftests/net/reuseport_priority.c
+> >
+> > diff --git a/tools/testing/selftests/net/.gitignore b/tools/testing/sel=
+ftests/net/.gitignore
+> > index dfba4e133210..d43c137be290 100644
+> > --- a/tools/testing/selftests/net/.gitignore
+> > +++ b/tools/testing/selftests/net/.gitignore
+> > @@ -33,6 +33,7 @@ reuseport_bpf
+> >  reuseport_bpf_cpu
+> >  reuseport_bpf_numa
+> >  reuseport_dualstack
+> > +reuseport_priority
+> >  rxtimestamp
+> >  sctp_hello
+> >  sctp_ifwdtsn
+> > diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selft=
+ests/net/Makefile
+> > index 5c9bec88f8cd..bd4bd32d1af4 100644
+> > --- a/tools/testing/selftests/net/Makefile
+> > +++ b/tools/testing/selftests/net/Makefile
+> > @@ -201,6 +201,7 @@ TEST_GEN_PROGS :=3D \
+> >         reuseport_bpf_cpu \
+> >         reuseport_bpf_numa \
+> >         reuseport_dualstack \
+> > +       reuseport_priority \
+> >         sk_bind_sendto_listen \
+> >         sk_connect_zero_addr \
+> >         sk_so_peek_off \
+> > diff --git a/tools/testing/selftests/net/reuseport_priority.c b/tools/t=
+esting/selftests/net/reuseport_priority.c
+> > new file mode 100644
+> > index 000000000000..5b13ba1bd0f3
+> > --- /dev/null
+> > +++ b/tools/testing/selftests/net/reuseport_priority.c
+> > @@ -0,0 +1,404 @@
+> > +// SPDX-License-Identifier: GPL-2.0
+> > +/* Copyright 2025 Google LLC */
+>=20
+> 2026 ?
 
-__bond_release_one() queues the notify work while holding RTNL, so the
-work fails rtnl_trylock() and re-arms itself with a one jiffy delay.
-destroy_workqueue() in bond_destructor() does not wait for a delayed
-work whose timer is still pending, so the timer can fire later and try
-to queue the work on the destroyed workqueue, which triggers the
-"cannot queue" warning in __queue_work().
-
-bond_enslave() has the same problem on its error path.
-
-Cancel the work before putting the slave in both places. The work only
-trylocks RTNL, so cancelling it synchronously under RTNL is fine.
-
-Fixes: b9ad3e9f5a7a ("bonding: wait for sysfs kobject destruction before freeing struct slave")
-Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
----
- drivers/net/bonding/bond_main.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index a02d9c8218c22..f3a2a5d1a12dc 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -2398,6 +2398,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 	dev_set_mtu(slave_dev, new_slave->original_mtu);
- 
- err_free:
-+	cancel_delayed_work_sync(&new_slave->notify_work);
- 	kobject_put(&new_slave->kobj);
- 
- err_undo_flags:
-@@ -2599,6 +2600,7 @@ static int __bond_release_one(struct net_device *bond_dev,
- 		slave_dev->priv_flags &= ~IFF_BONDING;
- 
- 	bond_xdp_set_features(bond_dev);
-+	cancel_delayed_work_sync(&slave->notify_work);
- 	kobject_put(&slave->kobj);
- 
- 	return 0;
--- 
-2.43.0
-
+Ah, I actually wrote this series last year and forgot
+to update... will udpate it :)
