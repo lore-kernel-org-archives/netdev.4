@@ -1,102 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797629163;
-	b=1N2IuzTnYmr8tc5Ax6Uct7em6qtQ36modBPfTUpR7gipevgNfXDkIc7XUq5ps+7HV2lu
-	 VRzbHkOypccGlsf0SgpuO898P6nvIq+RqlFvFwI0kgqhe4d+TajsMcaEfJN3PX+8py35E
-	 hRcqnLgZj7oVdh6lbvIHVGZoOjpSA5Pbu/7656u/33XLjfGK4bLXt1e3I4ovuwmswvvbP
-	 WGY3jaO1K6RbgoFC+6vNygrnNoccpwZM0YO4w0Bn4++mBfthW77ZUFr9U4jTIofdQl37q
-	 kYpE4JkZy73drGUwVaMLUfVNVwjH9SLo4XRvM1T7sNh7jKkwGR44nR0AX3KSrF0J7lg==
+	t=1797629412;
+	b=z/mYjVtGAJ/hNPcZh4osJj8uviyiyOeXeGOj7r+uOmZNvEHeB9KWb+4HpeoHgFxOwBG9
+	 CqdwXtUiNyvuDwwB8yRLCmxggaR/Ds+MFGcT9HF7w9YWho2Megu9tQd2F7iqrOoYHNvCP
+	 XVv6e9S6Vx9EUglM4aypk+lCKvIo2KxvNF2o1J/H9wjnpxyhyXDlPNP49CTcCU5yLu8Qf
+	 y/EjbdEmYEeRufpsm34A1cWHrT5p+VqckLccQ2H1+Qj1N+B7sRY+7Ac0OXjT1Qf+UIgUZ
+	 C5Tn9e4zqrBglorvXOEjYXj7pO/08OYH445iZvAIbeZn9ReMCAjDjjmzBx3uDSfC9Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797629163;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Z56T1D9kP2JLMfvNxEr4V+ibcqW0jS7urOD+VJDmFW8=;
-	b=oLQpGiqpI+KbPdVoJLKsYLECyWetS6CrgGZvyPJSk/uspXIhYtYjVii7K7D+EAv9jpuT
-	 5Ft4Hnl5TZGN1QScpi//9Ep5OTgGZlBqqVWfxWcqF6C4FF4jsumuaxqdYFMdNF9oae50j
-	 +nKpbyrSiDnioVFhCrNFYClZB54/G/wkTcj1O3C6/3C5C+fwSPISNTV3ReEQiz50pYPw8
-	 VrgGeElUg9x5IDZZz4F/y7E1qx8QLKSAQ7t+zOrVTKGpU+JqV94ZN5zNNJSVwBFdApkzW
-	 Etw3gwud5v3ggLHecezg2kKuC5QiaJlDn6nHIVDCJetjJfPWPjLnoAF41tPN42eqUzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797629412;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OqEujiHEr6UOn2wd36Wpd69WK/KmWwqvQvoF556umco=;
+	b=jlLrwN/wdiMDuNZimkgTa6b64/qVejAbnudVSGqu3MeoAkscf/1wn4ie0ilnggWTu12x
+	 EJfr9gHUfEhyTScFfpCzaZVyvPdQKWY0nfiC3cuOp1TBohMAWf2ApjcEUKepIjH+NCkWZ
+	 LjncxpE9/hmOkF3FfmTd+KL80hTDaQQIffyEF6qefs1iWiN7M7QQfoctjR0aU5ukcNtyG
+	 pSFAt/L5NfEpk3tCTHbbgOJhzWKVnEHKbPS7Zj3vmCSbiJJPv5K0agEJN+Clo5Sc6x1DB
+	 xd2FAuZhXTjj1mKzKgcxazB106GGdLonlH9Ea1ZP7TU0uuj3eoR+oLFEM52lxb2V+nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b3ZgXPR7;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZoZldpZk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC412606A32D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 21:26:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC412606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0960606A32F
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 21:30:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b3ZgXPR7
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a9be758734so1444125f8f.1
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 13:26:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797629161; x=1798233961; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Z56T1D9kP2JLMfvNxEr4V+ibcqW0jS7urOD+VJDmFW8=;
-        b=b3ZgXPR7FIRQvOIciyHKdP3U4HHL+3HWFmCkW9pOyu3miafp4Dt3UxPfozMkV0mk5D
-         CZU8cY1yZXS9Nd5/5/WnL/QiEdnj0fL6yw9uv7DgwotPrvS0fjjOztOYbTm7qEKvl7sy
-         QO10285An8V3Ii4O68Oo0offTe27DNBOc91sfQg7wOwFkb0ItQ/kOeJqKiV4OaetY6lj
-         w9ZqWHsnNcz4F6S/sJ0FfDG+vRl4toCpw3f7jzZw5U5P3jJplLbDbiYVemjlJOW0h6Zy
-         T5Z+D61fgYskRDK3TEUmlWYP3xvOHsya9VTZWPtM4tJuKCjySyZ/7FjJm1fDUTgAuLqN
-         W3sg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797629161; x=1798233961;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Z56T1D9kP2JLMfvNxEr4V+ibcqW0jS7urOD+VJDmFW8=;
-        b=ps5D2LJKtPeU7KhxsCgHWFOYLO2Uh9SRHS9tZB9EnkrScifYPOjZigkBnAfbckerwF
-         BM/W5QuazRfn4MMAwoSaYXm/0+J/uRSn+1S7ueiQjieS9oi4XINXME0rEr7lYyYbO5RH
-         W28LkRNfclArvohgelCCgkfcbDv2Usdvs2SdNjbGucwkvH9rx3N1ZSKCmcqpd9yjRMM+
-         XpW+mTFqQOua3rKOy4vGwrAcvL42sHbMxTsaySihKfuTctheFh3K/MEuYO2qTNt6kXTv
-         n08YYK8rXdvQzPdKJ8iwoMz9rbUsnfP8YCqPmfxCN0o2n1ZLdVXTVYtAoMASRARJ40cX
-         dpFw==
-X-Forwarded-Encrypted: i=1; AL+hErGgWPZKbYMylxLCu5cvEyn5VWRMlmFqziaZKDVaJsJMbTCRbRlGxPo4wezRK+serNuQRfBFVXU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwV8yJva6eeNff9Q28yRpCrycV6dstNz9ydRuBsBkwiyASBogK
-	E/Zo4sI2nLq0wV+a2VxUQiHOtPlv6bZu1JoI58Py9BK+cDYPsCYX8i4=
-X-Gm-Gg: AZFdTZfLvwfyfYUMOD5WvuqAjfQ+JF302+wRxVdTTBAqtwrA8/a6tA+mJ4c4wJRaLwy
-	jAEcVFHt+cGd1Oh2rH4oVqZoPQumZimsIg0+f4EsHBCSZbD1b7K8LwX+9DEvfiTfX1T6LJpvZZX
-	r10FqdidvL9PMd7/hiLnFYigvdqlKO26j6OT1KQBK1yk3XecF9mDbLssCRF9tHxQafaA1UoeDrl
-	nS4i9Q7XXFT70DYCAb/giMNq0o7mbqvEJSS+si1Y/Yry3VOYx/C2wuucve8B/j6ShYVCuvWD4Ut
-	4o9zMpQ+MSOZFHQTHMr4K9Faw3wEqbh+4cjvf2k3eUFoQUHX8q1m9k/4jCMTT7SN0RQ1TCCuETs
-	I2X6S14ki9JtC1/sU+G0HQ/4mnPXCcEWhSTfz4h8H182nj85MWfFsO0hw6ehaVt+FAhPM70d465
-	MRZRkucBCIStl8L4e6c2N2kv9vgXs7IFHhhLduGL/pn8PHIsUrzSQ3hfTP6UsmNThndAauVFtzk
-	W08gaPMpWB5guNZn/GllB7M8iJIN8QoOtWtp1wVBLHgkqCbdyzJe9plWj15EUYj5DnotYSL6mRd
-	8XDjDpUcaKQ6cxvFSJHm2c8SrGTlH2Y9idFL
-X-Received: by 2002:a05:6000:4911:b0:4ec:39f6:ade3 with SMTP id ffacd0b85a97d-4ec39f6aedbmr12452904f8f.37.1797629161127;
-        Fri, 18 Dec 2026 13:26:01 -0800 (PST)
-Received: from localhost.localdomain ([2001:41d0:303:db6b::])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3280b0sm24142292f8f.39.2026.12.18.13.26.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 13:26:00 -0800 (PST)
-From: Tristan Madani <tristmd@gmail.com>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	andrew+netdev@lunn.ch,
-	maheshb@google.com,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	tristan@talencesecurity.com
-Subject: Re: [PATCH] net: fix xmit recursion stack overflow on 32-bit
-Date: Fri, 18 Dec 2026 21:25:52 +0000
-Message-ID: <20261218212552.2933964-1-tristmd@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261218101649.6c67eb23@pumpkin>
-References: <20261217152434.3619277-1-tristmd@gmail.com> <20261218101649.6c67eb23@pumpkin>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZoZldpZk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02B821F000D9;
+	Fri, 18 Dec 2026 21:30:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797629412;
+	bh=OqEujiHEr6UOn2wd36Wpd69WK/KmWwqvQvoF556umco=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ZoZldpZkkNHw9JCfpnyA8lnx6FJdXqjloPvWlc2ZCARMTKN/3vQm1tdPuwYhDe/v3
+	 urVdIPyQIKhyDRCQ9dMK0a/f4BX1uagDg8EkECqwDDWwNXBbHMg1MaGSG+0Z6tfadh
+	 kLnO1JcEY1jOtokV9U1hOWkiOSmqFAbGPGU6mMtJtvYkh1EAO0BRSBkGIOOSTltHNo
+	 nNVbRZb1xKVjS0i0QSuAhrrJ/rVxHRhXMAnqHhgD9T/tA9owLFjYfj6sCbxaxFd6qw
+	 CYw+14mxCUHvp+AdW1DrxNgXDx5yX6O4VnBtioaCfGUUJFkrvi5/zWXb/kOrBmMXgv
+	 Hoeqvb1YWYbZw==
+Date: Fri, 18 Dec 2026 13:30:11 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Andy Moreton <andy.moreton@amd.com>, Simon Horman <horms@kernel.org>,
+ Alex Austin <alex.austin@amd.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ netdev@vger.kernel.org, linux-net-drivers@amd.com
+Subject: Re: [PATCH net-next 0/2] sfc: drop siena support and remove falcon
+ driver
+Message-ID: <20261218133011.6ffc963e@kernel.org>
+In-Reply-To: <f1845bc9-3a0a-49cf-a3ed-601e4bbd2a28@lunn.ch>
+References: <20261209-drop-falcon-siena-v1-0-a3b0aeaa04e0@amd.com>
+	<20261216142404.GF192805@horms.kernel.org>
+	<7fbfe01c-d534-4b95-bd3e-f02b072a6213@lunn.ch>
+	<065594ac-8c0d-4c6b-8922-fe1bd7b694a5@amd.com>
+	<f1845bc9-3a0a-49cf-a3ed-601e4bbd2a28@lunn.ch>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,23 +66,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi David,
+On Wed, 16 Dec 2026 17:16:16 +0100 Andrew Lunn wrote:
+> > > These devices do seem to be available on ebay. It is a cheap way to
+> > > add a 10G port to a computer, cheaper than a new card. So i would not
+> > > be too surprised if they are still used in the secondary market.  
+> > 
+> > 5000 series (sfc/siena) boards, yes, but have you found 4000 series
+> > (sfc/falcon) cards anywhere ? We only have them as museum pieces.  
+> 
+> I don't know these cards. Is this one:
+> 
+> https://www.ebay.com/itm/153031137550
+> 
+> SFN4112F SinglePort 10GB PCIe Server Adapter SF329-4000-R02
+> 
+> US $29.99 is not bad for a 10G port.
 
-Agreed, stack-remaining would be better. The recursion count
-does not catch cases where you enter xmit already deep in the
-stack.
-
-The ~1.4K/level in the commit message is from call chain
-analysis, not instrumented ESP measurements. But the overflow
-itself is real: on i386 QEMU (Debian 12.15, 8K stacks, no
-VMAP_STACK) the kernel panics with "corrupted stack end
-detected inside scheduler".
-
-I think lowering the limit for 8K stacks is the right minimal
-fix for stable. A stack_not_used() approach could replace the
-whole XMIT_RECURSION_LIMIT mechanism but that is a bigger
-change.
-
-Tristan
+Interesting. There are Netronome cards on eBay which I think
+nobody every deployed. Probably from some warehouse sale.
+I'd like to apply this series and test the eBay data point.
+Drivers are easy to revert back in.
