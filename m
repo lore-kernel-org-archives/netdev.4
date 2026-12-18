@@ -1,102 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797616840;
-	b=JdOWRaN2K/7qfdOjwvCJ1K7FkEPsizlrfMeNqj9ObJTiVlMp6DdjPJLVQUmVwnPYoX+K
-	 MRvEbtUh50bzvWup/x4zgqgKcijP913hpSrzoSgJ1Dh8p+c2kvaWoZ3/2sNIGlVu81RFr
-	 0EFRreRHiOdI1D39CIAUS054cbC5fENAHrhajFO/UurH+IVUi+A3pS+RGoT3DU3jJCvXa
-	 3qNMRJFVjpum65gki3B191XbQ7MgTU+XtMiVPXzn0C14oCJ0X0FVNFpHfEuJOqNsvzV7+
-	 f2aV0bGFRWcPje9xTNIdu8XlKQobwKNMP51uGKapfKH/IppD6jG6Ni6PtiUZoNq313A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616840;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
-	 Received:In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=FZVZDn4YB1Pxfjx5ccgr8zyJ2xiDyToUjAB5XAnLN+s=;
-	b=Weq+2adhClDVrRykbkK85d7itJXPtbVWNYirYwLba/t8s7Kr4HwGK3qTsknDVq8iUx7K
-	 FyHw5JtqRN1kUZSRYpnD6xjjpT2JRUxDIXn733/DPkPJ7/lwRwNPPJifU8wDCqNZZyF1x
-	 P0bRqL6uI3X4hYMYFoYVIiXtv2CzN9r8CnnX4pG8pqZj839PHSbMnfhSdfvnVMYU1WVyH
-	 W8OxxxCDQTm5+NjF6Z7cK/wlofuZW12djNbfzQe0Abqhqcwn0GQJgpVyNp57Dgw6YnIf+
-	 qPW9daBbvMG6vfaEuZZ6QDniAsY9nR0pd/+uyaslPg0qvlTvQugyPnDGRvayDoAVy9Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=certik.com;
-	spf=pass smtp.mailfrom=certik.com;
-	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=FXqmzIZC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
-Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797616913;
+	b=jWQIdDn1tN9g2rBYWvp1wHxf0uCf9W+ciswoUHAHVHfvSkyzMA0RVFr/DBbL2Ed0jfnu
+	 DICwb9Ph1ZiND5qkhMLxyyZt3dsLdVii9hiD6NKj2HEYuk6Wj7IFokjTkJ/KW8rNU03fb
+	 m7qFq2iXLpx8gthfmuVYeVPjFetIfIrJo6/cBk4LDFjxzQNz6GKxysn7oFksKAPQLJ6Nv
+	 FhTzMgeBHb+k+Uzrh8rRiWnhimw8k2skyzGb5JeG5BJ34rrnBYtbIWz0If98caGncfgJn
+	 Udc/TmUewKl2RG9H0jGaR1pv2wFAUcG2I5nMbxkDfhpH43ZRqZ0PImsABc8M4rXii2w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616913;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IU1UJaCoT+F2YuWldAQgceh9PeEIeqWBzEKnciPIk1I=;
+	b=0xl0TtF4rKH+md+svGNSrgFE3oRj9UVbAILsb9w2P5t4Vc/IXP9C5QA59d7IivHdNIP4
+	 eVFCfImcjx4xisbHHZmf36/cpnHdoRB/P7cyJCo9p29GPZKB5g4Ez6NcrxXALgOVTdXKo
+	 gh9p2XJj0mq1afMsItTACoH5wWWTsH0WyT2SD3AGCBFIazml05Jq/4YWQ0CPBQFgry1sV
+	 yqsZ+/JqUulXLFIjn+LdUqMZXD36JOrhn1JzgNXThl6V4kMzWVmTyWOLoq4DiHv8Cz6yb
+	 xuXklZPl4Z4M5eFw/c3h8UviMoCfrlJoWC18s82z+W6Uwczj+qe1U7/MVAXJEiv6t7A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M/OBYKqu";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB5F606A32D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 18:00:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FB5F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C720606A32D;
+	Fri, 18 Dec 2026 18:01:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=FXqmzIZC
-Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-680c0245f7eso1605657d50.0
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:00:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797616839; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XsCVUh/9M89bx4OCscsBErPOHzDs0NSlKBIH/5yEAu92sPXkDB7jsXw+JhCt0jAcIz
-         qe8IFf4E5JYPEg5xounDM2km5nKHX6265l2B32UFQYJ6WMzWOC7+XGPlu5F7ofWiNp7K
-         7BHQ8QuK0okqgvUtfLZYSjZuSihpDBwKpek2zogYxkD6cVxDIFUx88xtwdAvQio8V8qO
-         PflmiwiX/M5ulEx9u8+8igcfCWk0ZAk3m1AVkZVMCAYZwWZZMt5IZK2Lnm461L8Rh//O
-         +B9vGn29yHzrz8QkjZE/ZdmY6YD4PAIj2ISHndemlf2yTg6VvQowBPZiYWStzI4CHuVS
-         Bz2g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=FZVZDn4YB1Pxfjx5ccgr8zyJ2xiDyToUjAB5XAnLN+s=;
-        fh=jAYb5m/PXa71aR9s1DF2jR7z+C5qOF3N5kw4g61SeLY=;
-        b=QJbNVBiRZaLUiVtH1815gdrJLKSchF874DciSeIgng+CQMsEyIyIWS691bg6Rde/h6
-         Ll+81NVS9Y6rBigTDbvFIzm6BfM+Ync0xU7rG3O8GX0/UKeDjV71pJwXvASbdv29xs3i
-         WQ9X+cdvhdDICQ8G7jcqFIHgrNF9HdW5SojgFdLCkcPEOm2giUzD+A/RpqaTv8VVhsWI
-         UtnizHFDqic1R4OwsIdbfIS+hQbSYYwWK/AwAxDbufXxzYYyWKwKvD2U81MOFh/vPDfB
-         JghtL39aQLJ+cC4eEsoG9wO3fxGekZFz1/SwOrs2D8kb7Dree+ImEME/vJEIUUEpj6nf
-         aTuA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=certik.com; s=google; t=1797616839; x=1798221639; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=FZVZDn4YB1Pxfjx5ccgr8zyJ2xiDyToUjAB5XAnLN+s=;
-        b=FXqmzIZCYZ+mUYlTAhzrvyIj+C+9yyb1i22usv3yQXVdKQ9uCMUtvjzA6WWNksIv5y
-         wcZDwl1GGvuTChx+h6TqVYjcukSWVNzIjME+uEUFsgtvDRMLrzOPnLlN1jpW/Q8+NeYL
-         JDlhNuzPrpbjOErVIip06G1qdx6dWnvj+RjwI=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797616839; x=1798221639;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=FZVZDn4YB1Pxfjx5ccgr8zyJ2xiDyToUjAB5XAnLN+s=;
-        b=R1HMQrFoNf4+Qn/8stZoh7CeE/QTfEnTYJHhIb9RW6vo5In+n6nat2gBL2U4s5cYA4
-         YLNyOtUdxXktys+pHQYXNW3oJ8nfTfAeoEBJ4afrCxUeWRuUbYiG+bzUQMRVbjqWO1hX
-         +XWI/f0kVc3OrXIWg/YUVsP8NvIxolToKDlJ0fAymghPi1ih0DsXS0rCnFHiabHylknT
-         9SsULSgeeeKXgioA0yns91Hs8pDS1jwfE3VzAiOIjcteIRc43ZzMmAhUOSpLAGjLdmQB
-         K39pyIed5lH8DV5juOkKSqWjh5TalbljiBq14eD+voNzALpLmI6uu86MbdFYlvw5rkoh
-         0gcw==
-X-Gm-Message-State: AB4q+uF/jPWcJrahuaksJsrfKpEXI3fZt7mt9nIUEzgtr8LkL9SEs9Zk
-	qLP9nW29D8/18NGUteikr81dmLAZh4QrEV7bI/OZCdoVh4RHeOqIu+UBfuI7CDeFFfYYKTrp0pu
-	FbADrLfMZo4k4/ZWzWOpSxUjzQZyJCbVnnchHcoEFhQ==
-X-Gm-Gg: AZFdTZf7UYq5L7lxm+gdj1L/bUqfM1SiZie05sF9lTl5lz32sIglZqpStf1xgzHwN5g
-	6LBZ5GqQgI0Pk1+jqwGdP3LDGIG4763csAB0n4xZ/SJwxr4OUEwQsvhLGk+9+7I3Fyi7Qqd+REk
-	D86ndYIqHIUfGULCK6PsCqPlz44yGYzH2OE3QC705hZckIO0thWITNtU85x7ctAY63N6LhE3fZx
-	Tt77C2K5Qjhwb1aIhebP/xzIrJuHRmXRtD73zH+eoFETTkSR8JUPDLkX3TgcaOPSfLjt2AniGdJ
-	8GABqEXcphgMMfdeveYkpiS5ItnUTEse4vboIHJfA3cus9+S6n5DDI+G/M8ALCVGYiGLag6vFHv
-	tXoPsWJcSGIlTZjFBSO7NN8AaJHM1THyPzJDWjlibQYoo0AyiCAiNm3lXCZkQS1gwX20YvtYXTS
-	hy8SMv8EmlO3Px+GbfU+S3Z/4xLvup92B3hxW6gpYwLdHTe/lijdSDhhwTnOZTYCLGdTSb3G5UA
-	XaW/+rgEcD9MaQPD4upgm07zgw5LDlx4+6KW/iwU20U0lY7L4bwRh5BcWKO0SF5UdjcWxni8u2+
-	Ejw=
-X-Received: by 2002:a05:690e:169a:b0:677:c671:56f2 with SMTP id
- 956f58d0204a3-680bd5c504dmr2089053d50.65.1797616839131; Fri, 18 Dec 2026
- 10:00:39 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 18 Dec 2026 13:00:38 -0500
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 18 Dec 2026 12:00:27 -0600
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M/OBYKqu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 775FF1F000DA;
+	Fri, 18 Dec 2026 18:01:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797616912;
+	bh=IU1UJaCoT+F2YuWldAQgceh9PeEIeqWBzEKnciPIk1I=;
+	h=From:To:Cc:Subject:Date;
+	b=M/OBYKquZme01W5fOqmmsHjlCesaie8/RII1D5MzHLfPykUajSUbs+kRM5kNgYznN
+	 8hi+BCki4k3uQhmQy7dq/gkYE6wTLJdv0HBtQkbJ+RkNzNBnYR4zBKBblWHyYBDG0u
+	 NMdPB7LX9iumYchk2FtZb1wQ+ytk/QnVVGr0OrRSE0En80gtsgayWWX+QKo+6fY1Wu
+	 VvsQNGSJKENiECLe00k7auaJBIVs6nQILTTQ4+AkI2VKK2+HxwdZ55ZZ7Dw3ExQmfE
+	 4nRjCgVWIegSfikg7haMdYJqigNbNJSyfTGSE2uJZvJjHlDZVVMeu243tzjqlUQwTC
+	 7A1//hmtJ+vxg==
+From: Imre Kaloz <kaloz@kernel.org>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	netdev@vger.kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	linux-mips@vger.kernel.org
+Subject: [PATCH net-next v4 00/14] net: sgi: ioc3-eth: error reset, locking and DMA fixes
+Date: Fri, 18 Dec 2026 19:01:33 +0100
+Message-ID: <20261218180147.6721-1-kaloz@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,36 +62,110 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Fri, 18 Dec 2026 13:00:05 -0500
-In-Reply-To: <179722109831.3136.2747485702843712928@kernel.org>
-References: <20261210-sched-taprio-v2c-v2-1-7042eb1abe72@certik.com> <179722109831.3136.2747485702843712928@kernel.org>
-From: Dickson Wu <dickson.wu@certik.com>
-Date: Fri, 18 Dec 2026 13:00:38 -0500
-X-Gm-Features: Aa3M54oibboZuDdINm1syCU0z0Gb2OsTOetWCZNlMoMmy9jM3m-GrSCf0iZ3-q0
-Message-ID: <CAFaZ9eq=mMMzCaE3Buv9jDjD1DrVQgZ3N3YpKnOnAHz-rGxmvw@mail.gmail.com>
-Subject: Re: [PATCH net v2] net/sched: taprio: check the usable txtime window
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, vinicius.gomes@intel.com, jhs@mojatatu.com, 
-	jiri@resnulli.us, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
-	vedang.patel@intel.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026 04:04:58 +0000, Sashiko wrote:
-> - [Medium] The new remainder normalisation in get_cycle_time_elapsed()
->   (net/sched/sch_taprio.c:238-239) changes SO_TXTIME validation in every...
-> - [Medium] In txtime-assist mode, when a future admin schedule is pending
->   (installed via rcu_replace_pointer(q->admin_sched, new_admin) in...
-> - [Medium] net/sched: taprio: get_packet_txtime() retries expired oper
->   past admin base
+Fourteen fixes for ioc3-eth.
 
-All three were right. v3 rejects SO_TXTIME timestamps before the oper
-base, falls back to a pending admin schedule when the oper search finds
-nothing, and moves to admin before a retry past its base:
-https://lore.kernel.org/r/20261218-sched-taprio-txtime-v3-1-ab3d6f3adc4d@certik.com
+When the reset in the error interrupt fails to allocate RX buffers, the
+handler goes on to process TX completions on the emptied ring (1), the
+old RX buffers are freed again at close (2), and the queue keeps
+feeding the dead TX ring (9).
 
-Thanks,
-Dickson
+The shared IRQ is requested in probe before the state its handler uses
+exists and outlives free_netdev() (3). The handler always returns
+IRQ_HANDLED (14). Probe arms the link timer before its last PHY reads
+and sets up the link after register_netdev() (5).
 
-pw-bot: cr
+The link timer reads the PHY without ioc3_lock (4), ioc3_init() waits
+for it in hardirq context and an error reset stops it (6), and only the
+timer writes ETCSR, which EMCR_RST resets (13).
+
+ioc3_close() stops the chip without the lock that ndo_set_rx_mode
+takes (7), and ioc3_rx() runs unlocked while ioc3_timeout() may free
+its ring (10).
+
+A failed RX refill recycles an skb with skb->data moved (8), completed
+TX buffers are never unmapped (11), and the reset paths rescan for the
+PHY with unbounded MDIO waits (12).
+
+The series targets net-next, where v1's patch 1 was applied as commit
+944841b8af49 ("net: sgi: ioc3-eth: set platform drvdata in probe").
+It stays on net-next, where v3 was reviewed.
+
+Tested on an SGI Fuel.
+
+---
+Changes in v4:
+- Rebased on current net-next.
+- Patch 3 stops the chip before free_irq() in ioc3_close(), and
+  ioc3_error() leaves it stopped while the interface goes down, so a
+  shared interrupt line is not left asserted with no handler.
+- Patch 9 also wakes the queue under ioc3_lock in ioc3_timeout(), so
+  the wake cannot undo the queue stop of an error reset that fails in
+  between.
+- Patch 5 turns the carrier off in ioc3_open() instead of probe, so the
+  link timer also sets up the duplex when the interface is reopened.
+  A reopen that kept a stale duplex was reproduced on an SGI Fuel with
+  a kernel modification that set the PHY to half duplex while the
+  interface was down. The MAC stayed in full duplex before the change
+  and followed the PHY after it. The message also says why
+  ioc3eth_remove() drops timer_delete_sync().
+- Patch 14 is new. ioc3_interrupt() returns IRQ_NONE when no event
+  enabled in EIER is pending. No reproducer exists, as nothing else
+  shares the line on the Fuel.
+- Patch 1 comments that EMCR_RST clears EISR.
+- Patch 5 prints the SSRAM size with %u.
+- Patch 8 counts the dropped bad-length frames in rx_length_errors.
+- Patch 10 is rebased on the change to patch 3.
+- Patch 11 no longer marks ioc3_tx_unmap() inline, and the Cc: stable
+  tags are dropped, as asked in the review of v3.
+- Patches 2, 8, 9, 11, 12 and 13 say how the fixes were tested.
+- The whole series was regression-tested on an SGI Fuel with link
+  down/up, driver unbind/rebind and ifdown under ping load. Kernel
+  selftests were not run.
+- The other review comments on v3 are answered in its thread.
+
+Changes in v3:
+- Patch 6 (v2 patch 2) also clears the RX and TX enables in ip->emcr
+  in ioc3_stop(), so the link timer cannot turn DMA back on after a
+  reset whose RX buffer allocation failed, as reported in the review of
+  v2 patch 2 [1].
+- Patch 4 is new, for the MII race reported in the same review.
+- Patches 1 and 2 are new and fix the same allocation failure path: an
+  oops in ioc3_tx() and a double free at close.
+- Patch 5 is new. Probe finishes the PHY setup before registering the
+  netdev, and the link timer is armed only in ndo_open, its first run
+  setting up the link.
+- Patches 7 to 13 are new, for further bugs found reviewing the
+  driver.
+- Patch 3 is v2 patch 1.
+
+v3: https://lore.kernel.org/r/20261207115005.32526-1-kaloz@kernel.org
+v2: https://lore.kernel.org/r/20261128154953.2664-1-kaloz@kernel.org
+v1: https://lore.kernel.org/r/20261116101934.25910-1-kaloz@kernel.org
+[1] https://lore.kernel.org/r/willemb.1d854c02a7876@google.com
+
+Imre Kaloz (14):
+  net: sgi: ioc3-eth: stop handling events after an error reset
+  net: sgi: ioc3-eth: free a partial RX ring when allocation fails
+  net: sgi: ioc3-eth: request the IRQ in open, not probe
+  net: sgi: ioc3-eth: hold ioc3_lock for the link timer's MII reads
+  net: sgi: ioc3-eth: finish PHY setup before registering the netdev
+  net: sgi: ioc3-eth: do not wait for the link timer in ioc3_init
+  net: sgi: ioc3-eth: stop the chip under ioc3_lock in ioc3_close
+  net: sgi: ioc3-eth: allocate the RX refill before consuming the skb
+  net: sgi: ioc3-eth: stop the queue when an error reset fails
+  net: sgi: ioc3-eth: take ioc3_lock in the interrupt handler
+  net: sgi: ioc3-eth: unmap completed TX buffers
+  net: sgi: ioc3-eth: bound MDIO waits, scan for the PHY only in probe
+  net: sgi: ioc3-eth: set ETCSR in ioc3_start
+  net: sgi: ioc3-eth: return IRQ_NONE when no event is pending
+
+ drivers/net/ethernet/sgi/ioc3-eth.c | 149 +++++++++++++++++-----------
+ 1 file changed, 89 insertions(+), 60 deletions(-)
+
+
+base-commit: d3b2e59b37b1d0ac7523f8af27388cd013f86b6a
+-- 
+2.47.3
+
