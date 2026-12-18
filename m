@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797607409;
-	b=BBIKEON1CgIi36i1dI/zqtw7QiU4VbZIZm9Un0UtFETPyBtav6+PNVSaZsED8AY0eS8J
-	 W1E2G6wq2dWlZsL2Bb61kZloZscb8hB/T48vZuR85NxnzpAM+AnaG/YCbmsEZyPIrhi/B
-	 GAF6r/8CtrXRCkqUPeb4d0HOkPSkZDOwZ2xV6l9bVuQiq85F/vc5zd/BezICyPNedYkA5
-	 eHtqqd1ZLbP/UgzKPQdY/++wMS+5AVwS3ROen+SzNsuzWdICl9uFmBtfuHYpPz2sDjFOO
-	 bYPb5QSmnVE3JAUnadTteHypUe6dj3pBjvtLypbBHd3FupttFbViawuKECOkl/5au2g==
+	t=1797607438;
+	b=zW23rVFmuZGHUNYXPDEuUtzxDA8i9vwNTsquZpHOyxEJVDqJGGiZGpGN+44iuoCCMVMV
+	 zcKIG0oJyxOfD00i4/I1BMlaYk0+H6Xj5rmn17BwYCHFqI/iLjHgbQ80WpYHuV9zVAk97
+	 xze6ceduX/vSNuwVflPiDwHHmupcCQ6bHueMwkeZ9QI4Z5K8as+IyENHjCDEygrZPcnv2
+	 LwzMnZ1ouQbZLuhZJbla/sBhffJLObbGipPo7eoTnRptSmwxQqf2jJ1z3Uzc2KxuS7apn
+	 NtEffJS3sqtVqtqKrTh5+8/TYSqFMqHl47FXJpZLtVFslIoAQtw5tCn2/RzxwkuryYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607409;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4r0H8dskSOKlAS3yLD0nb05lwPRfgdTtlIcLWSEjTzw=;
-	b=dzVQ0AfJ4TlvBvSis1V3/FB6MnuSuxp09m+VyT9I5RXFNA4oO/VfxlEY60IeFZva7tVz
-	 S2CpBkSyS1Ol5NErDzicKa4HFxD+aoC0yT0TUX0dJEa+jMA1asqa7Qq+FbmP619ssKgKq
-	 teXislFOsF2pN7Xc947I4vYa2vdSE0YPO19qDYfBkT7VdjuLiAGzpN3Sbv9zhdk3ifLdJ
-	 BVzgY72MxE/ocQJ5OyTq/phbfWRnrWbMjpe4RRbrzt8ybS5Cca/ut6xfo8pk2Eu746ThW
-	 wpwCjQhv7PIu6L2JvOhdWWTvhZ66/UDaBX5E0IEWPyKVpPXu2e7o/XeutVBmqeRtnMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607438;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
+	 Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding;
+	bh=aV0mQ9OhjjkU2336IV3mf0WQf0gkxZyHFzgjNuGQ+OE=;
+	b=dwmb1v0bLtkxg358qigRjBDXS58SSDwyCOvI+C/q9MmTXM0/tjI0mnUv2o1XcvY080+v
+	 976GHAjWCLRZAL3b9c0HsRcnhhF9+T8SUZYl+3u2abk5kruPOOX5LSpYKbqLbGtno02Bu
+	 dfebwVj0ABVBW2MkzWQ8Coqt4OpNWw3k0DNyp5OTbFupxEHKv+sDPlgGB2r60hvPjfSsy
+	 5VGQ5JDqmvX0qp7oYxwcO5ZxLSAG5wNhO7Y3RFFTuTbEWJRhI6416jc0kr+1CEyIw3ney
+	 PFD8u5bDp7HI1waQvVvZ7Q6xdqNciNwssOeek0QBS8M8j4LlfkOjX8zFHQVGjPtwUEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQlHQEY+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=disroot.org;
+	spf=pass smtp.mailfrom=disroot.org;
+	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b="Ne/ewGj+";
+	arc=none smtp.remote-ip=178.21.23.139
+Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B76606A33B
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 15:23:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B7FA606A695;
+	Fri, 18 Dec 2026 15:23:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B7FA606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQlHQEY+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 867001F000DB;
-	Fri, 18 Dec 2026 15:23:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797607408;
-	bh=4r0H8dskSOKlAS3yLD0nb05lwPRfgdTtlIcLWSEjTzw=;
+	dkim=pass (2048-bit key, unprotected) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=Ne/ewGj+
+Received: from mail01.layka.lan (localhost [127.0.0.1])
+	by disroot.org (Postfix) with ESMTP id 3AD07806EC;
+	Fri, 18 Dec 2026 16:23:48 +0100 (CET)
+X-Virus-Scanned: SPAM Filter at disroot.org
+Received: from layka.disroot.org ([127.0.0.1])
+ by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id OB2K4VXM6ewV; Fri, 18 Dec 2026 16:23:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
+	t=1797607427; bh=mn6OTP52tvkxoiwg1he6cnYsX5pmRBcVLu073m3lb54=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=QQlHQEY+8Cg56hXyJoKX4cUpQb0minNxeTGzU6ZqMfvRYO9+xDfZTYynvIzhQt7zO
-	 1KEjERw7pfzdaaPqvzwm8uus3I7uTkdHcsZDHFXWUHZ5aVJPaIdJSFwieA9EqYuLXH
-	 W6T359GQm9WgVpMynQX+YAQ9QP8hFq1H+pNlqLU6l48xauJQQxTF2jILWJjsaZwrUa
-	 nSf+CcDhBaGCuT6965+BFSBAUPHjWPxinHj/vT/cg0rl//0ScFFNOvaXrfTWfrIB2o
-	 3bl9poh4qpHxVw+msoOBk6WgLbW+qPShw5FpKoJDEWJNGSybXJnGYTjigoPQZVJtX6
-	 eUxcKhzVVvEjQ==
-Date: Fri, 18 Dec 2026 07:23:27 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Rishikesh Jethwani <rjethwani@purestorage.com>
-Cc: netdev@vger.kernel.org
-Subject: Re: [PATCH net v7 0/3] tls: fix device-down socket lifetime and
- offload state
-Message-ID: <20261218072327.5d2406b3@kernel.org>
-In-Reply-To: <20261126014327.1638133-1-rjethwani@purestorage.com>
-References: <20261126014327.1638133-1-rjethwani@purestorage.com>
+	b=Ne/ewGj+ugbpVTM6ZkxdZcc8E2q7L9pZ3i55z5p6yac5mDYehnrM+uVzLkYfwM7xj
+	 WZpILjm99EFv0Ky+alcFv2DTgeMolZdY+VzPES3oY3/+7zcp2tM2vJz0FHHqA3l+0j
+	 mGvl/8d8g2sQL7iC7Sihapmf3xlwe/JeJcUNovt1yDuY+mr0l+3OvG2S9pt3KMsUA5
+	 B3qoBnQ1lRO+4qF7Lh8Ow394suvbNIXRi5soe/HHcb2BFTtIDqFbI6AKDdTgyHzb+0
+	 wOCAw+iy1w3jcm73MTm3dwA+hOIUXcYMz8o6zPMlAKSTVZB/+i7z+SDEk9G6HGr60N
+	 KsjI3nX5V+RVg==
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,14 +58,57 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 15:23:47 +0000
+From: Rustam Adilov <adilov@disroot.org>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Luiz Angelo Daros de Luca <luizluca@gmail.com>, =?UTF-8?Q?Alvin_?=
+ =?UTF-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>, Andrew Lunn
+ <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+ <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>, Simon Horman
+ <horms@kernel.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v2 net-next 2/6] net: dsa: realtek: add new mmio
+ interface for drivers
+In-Reply-To: <CAD++jLm0ce9NRVY1DnaA4BhsoKZJSV_xNUsBFQiMKjJiQJE8Lg@mail.gmail.com>
+References: <20261213174812.54542-1-adilov@disroot.org>
+ <20261213174812.54542-3-adilov@disroot.org>
+ <CAD++jLnOAKZ4mk+RDXfDjDbZNvhVeOufY53vt48adRA7Q779DA@mail.gmail.com>
+ <db2a003998b317a5cf13a330cd13899f@disroot.org>
+ <CAD++jLm0ce9NRVY1DnaA4BhsoKZJSV_xNUsBFQiMKjJiQJE8Lg@mail.gmail.com>
+Message-ID: <5a7decf6d032342af3dbf15336cf6aff@disroot.org>
+X-Sender: adilov@disroot.org
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, 25 Nov 2026 18:42:41 -0700 Rishikesh Jethwani wrote:
-> This series fixes a socket use-after-free and incorrect TX/RX driver-state
-> handling in tls_device_down().
+On 2026-12-17 09:46, Linus Walleij wrote:
+> On Wed, Dec 16, 2026 at 3:36 PM Rustam Adilov <adilov@disroot.org> wrote:
+> 
+>> >> Add a new interface driver for MMIO connected realtek switches.
+>> >> That is platform driver just like realtek-smi but uses the syscon
+>> >> to get its regmap.
+>> >>
+>> >> Signed-off-by: Rustam Adilov <adilov@disroot.org>
+>> >
+>> > It's really a syscon connection in Linux terms.
+>> >
+>> > The fact that the syscon is actually MMIO-mapped is an
+>> > implementation detail so keep it out of these files.
+>>
+>> Oh i see. I was under the assumption that since syscon is MMIO-mapped
+>> under the hood, the mmio would be more correct and also kind of matching
+>> with mt7530-mmio. Though really syscon is there just for convenient regmap
+>> initialization and we could just as well use the regmap_config rc (with
+>> some modifications obviously). But i am fine with renaming.
+> 
+> I'm fine with renaming all *mmio* to *regmap* as well if you prefer
+> that, the point is that the abstraction is all the driver sees, regmap
+> can be pretty much any kind of bus apart from MMIO.
 
-Looks like patchwork archived this series because it wasn't processed
-in time. Could you please repost if still relevant? some of the
-maintainers were on a vacation so the patch review queue grew to 
-a crazy length :(
+Yeah.. i still prefer syscon prefix as its more descriptive than regmap.
+
+Best,
+Rustam
