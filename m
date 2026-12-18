@@ -1,97 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578329;
-	b=xmFal24tSoxrQWk9hRrqVBGEbAQdTGWwviYV5mR+AVplWqZOIZvM5Y3efoVPlf7t45M5
-	 OWi099X7yd0zWDQtL8sQ4AnUoGk6IOkrdsCAZiwxQJANZ1sMQkQ0T6oJyPIOqL7UzNdn9
-	 hBcMGxeQzNXEh5vTVge11fMbRXxLBIGVD2kuG89NwvcxAysMpFg6LNXZs0CR4Pax5kcwu
-	 zqTahOFc7UUoU0XEsncHaAkXwT6/SfxelmbYokwPg4GT8ik5Szo5Dgii7IKNJF0yQTNWU
-	 6iN7vOSCLoAZYMBEwu0ChbUfxzwSUIqQ1gqnmxTcKwFLXLgK6twfiF4Wo4se6ThqbgQ==
+	t=1797578771;
+	b=RMODiHNDccJCVWd5fGRinaEm3l1s/BEpuV2IQymYXQfhierEJhINcmpnU+cVrreiVJOq
+	 Nfalkpu2XcdcweYs8Bs0B+6/BdzzhHkzFKAOdHNCa2faq840utpdSip9T1vHYg2G58jOg
+	 90uVzNZ3pcoXULBbKHr7FVdbKJpwEv5xu7OEYQtA7ARWk9AbB2mnN77thNoYliMmPzz6+
+	 gci2VY6zYvIze7Eq4fVXJKxNvNk8jOOy8WaLpgHXyy7rnLEzps21xE9DItFu8oSUMI+G5
+	 NyX9xwxDdhrtBCBNTJjSnjd/l+vX8a7d/a+YdPiNm6bOgRfeLu++sTTn3a5Cn275Tew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578329;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578771;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=VbGTgZHxhLdkFdCgmmArBMD3Y3fvQZzxZvYobfi+TaQ=;
-	b=Tup+XJjS/xodDyTk5iKFsYpgr72eRNaOU+4x8+xMww5aMyVmkVIbuBEBgt6f6QfPK/wK
-	 bqu1jwItK8Z9KUXvxQo5IU/yq6s2CUexL2SiEXov/MoSn5yb/mlziP/8uPX4TQ/Iu3RMF
-	 joxkyMkss9Irc0pFJZIdJk8CFwV7zD7ipl19VH/3E5TF7G4cyYq8P4WjmKi2MwQpl9sRe
-	 qpiMNPbsXXQa6xaO1Ud6FdPr0vqbzbXJIA965lbugqwK95j5ifbXn8Qu80zYZkmcE5xuM
-	 y+I03lD5UwEoBtoe+bIkddIMNt2XltHaoGcpmZXXmXrQAX0w+UpKq1IrbitdeNFjyjg==
+	bh=zcRJiu8HZeKluI5a8zQPUbcxdP5I4vUsQ85tn0Og6XI=;
+	b=yCXzSORlMmDpzamRcVAlfre8+9dIEaRQRe3CA1MW7ukzebFW9uovhdE/ZawTQzdi9t6V
+	 JjRYJWxwqZQ9Ua3RmEbm5Nt/Bp2Xf8M0+CyzPddIBAG7ZHyM0Mo2Ra7Cvn+SKUhb0FipN
+	 /+h6i5AkD1BvM0OeakqRJYzxYCE9lQtWmkXfqexmtZMe/dBgcXczSYoI7xG6EvuNV+yrF
+	 C1NK26jSMs3T0oTPfqY0946uv01ma1H5yPodOTfd4feK2J2leeHyZdg0oQSbb+Lle29nW
+	 k8Yr5j+ZyarsVwhVmUPOoI98bSiOpKCT8taHql8Xv1OEa+MrnElWrNFcf8BQ3++vUUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=MEf3Ohbp;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LSSNhky+;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F18606A331
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 07:18:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78F18606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3168606A332
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 07:26:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3168606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=MEf3Ohbp
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38a2a394335so2084625eec.1
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 23:18:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LSSNhky+
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so11865065e9.1
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 23:26:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1797578329; x=1798183129; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797578769; x=1798183569; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VbGTgZHxhLdkFdCgmmArBMD3Y3fvQZzxZvYobfi+TaQ=;
-        b=MEf3OhbpmA53EHfBq/Lui3qQwNVGgrI+H59kX0VHjjBRJ4SNwJu8OA2SwyIwOozAx1
-         ozGQ1Vjy7dhNZzAbL+fkMl1fcGTrr41Uvabshq2VN8gsbJvIEMqjKn4GokBRv2xD/Bl4
-         eUj8NDVN4+IoAGSIYvqASWoYJd4DAa09Y7XAV4g6CRcRrkNUOBSEtf5g6ax1CxJjnWPS
-         O2go0D2DbSQTeTmLsCYdMWxARd86i7sxUJH9gs8fvyhF3LIALvofd2V70/0t0yOBtlEL
-         x/YI+k0kDq9U0icdj3UXrX0wGKmiyCBfMe66JpyHENp5Qgno2Qb4eC3Tw1uACVYWyOlW
-         M/2Q==
+        bh=zcRJiu8HZeKluI5a8zQPUbcxdP5I4vUsQ85tn0Og6XI=;
+        b=LSSNhky++Zulgzo59LGRDJgIo2T2rPfU4C3+xRrlxIjYkZqpuhEyQ/Cp0yI7UjGCp8
+         TLX2AseJmz84w7ZHMZv9dU+jEhmPEGvKKhRF2UI6h0Crm+YWmYTlVoqwPZHveTvyBi3b
+         UUlAd6nESkB812wVABJrJ+uT/oEA+7nQb7jtjauafc+iXVBKFqvPyrf/05qtwpVvQeC/
+         J9SmZrEIhatLqEbgVRIEeLHE2kG5cwN6DqhJsuL/uxClRTs3P6FHbFqN9eqMTE3P2Zi6
+         Wrm96pWmhxA090fG8PRWiWnVOij1RDjAYak1hW4ILaXOVr3+Tk9LMxKCKMh+SWjFKWIy
+         kM7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797578329; x=1798183129;
+        d=1e100.net; s=20260707; t=1797578769; x=1798183569;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VbGTgZHxhLdkFdCgmmArBMD3Y3fvQZzxZvYobfi+TaQ=;
-        b=VsJqtT9hKJbpZU+Mw6kjp6bTxgGG1PwXjzc9N3gb4KDy0RREY+KKd7JaJ/SQR2N1F+
-         bnxXIa6ikadcqp4D/8TW3WkbtwcZSTlMx39psl5ok9ZdaXBDxJfLgFTisCjQyAX5YpWZ
-         s9Uapqgwk7zChZ399L4HxuR+Qo3O5DtaNSX+bxIDa8AFHXs1S+P/X3/5B0y00Yevr7qy
-         XMeEoz+IkCU6xFu5AazJCsxu/6N2TWFAxByuoQBIsVDIb3uMbS8hzWxClZ/TbzbfIxsG
-         1boia7pmnZtvUtPA9JSvD65GiPJoNV4Jvif7qNfuaaQPA3syWyD77GVoy2eRKc/yUsZE
-         +oGA==
-X-Gm-Message-State: AB4q+uGP1Ggdc1H6SyheqltaBkgkrsbK97MpEX9dazrV4AY9INttO+WX
-	3Vn4JxayUTGqGbntry3I5XQralWW6ON66sFs2vQGNpc9CBwgc0csJgSUWYn3mxvAHQ==
-X-Gm-Gg: AZFdTZep25LOz1uH3qkOinMn2MoaI+JjbNh8VIXvMYwueuORyTyuDWP6jY9ab68Jh6o
-	XN97E63nA8jjaaipCWm/JpPGYTp/Q5dgSkp+A0Mj2mDIYhTfgX2UYTwKeCk417cNgMWGO2PYVx6
-	jPUpHt1KQDDvhZ7G9u/cO05YDTRmWYirMm8GkBTjWw/8TcLEqg+Qsztq9wlWNa4NAYfvjMwh0G9
-	DfT+/R+gAhUEEZczCCWw0a0grGs6jdlkYTp0KA1i5nvUyprW9YJd9DZVnspxIpU+JvJzMamQRuQ
-	/rheqR2qP8xKYMFul+/02sOKlyxhPBRmi43XmUiz0ItRRAWwsxTLw3WbBkIpYJcVFPttbo/Ry5j
-	jO6Kekzb6IhqTCitqddxXP4HHNRHFMPieweSCdwjiCe4uKfmg4MuRNhWzKEH7stXTf6yf3nSjVA
-	mkQ+M8FavBpqn0cG7rkSpWUWO2QUw3yZXydLz4NuoSSF0k6nHn8Hlv3UdQZZRs0SSResshPiGBH
-	2iRaMjGBO9h961Se06VK6oxz2t2BR35Q+249SwMcNWfMAaSGJMP/4YyhcyYix5t2nhYoj9LAUc9
-	obCO4Qv7g/1VeBI2hq0OXhTkiQ+7yPzKUjbedaj5BZu3qqpKgq3zkgBlkW0eiDipmMDIPTkYkTi
-	LX0RUdm7RItc=
-X-Received: by 2002:a05:7300:1484:b0:385:3595:5e87 with SMTP id 5a478bee46e88-38a725b834emr5554239eec.16.1797578328383;
-        Thu, 17 Dec 2026 23:18:48 -0800 (PST)
-Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a619ea61esm22438602eec.2.2026.12.17.23.18.47
+        bh=zcRJiu8HZeKluI5a8zQPUbcxdP5I4vUsQ85tn0Og6XI=;
+        b=OfHrx0u0ibNYeR9Px/PZ7x515IgEDZkfPvsJioioPfFQWQxhLgC/rPliZwOta0TAK7
+         7G3goVh2f/il2OJ0zAek2GRJC2Vvkia4wXNRvdlRLBzGbCfZuEF/Y6vMiEYn52sRm66A
+         NVKHcProNUUiWOmoCmzsv5WOARj/7DqWqdzUbLRAK4idfrl5y4hc4pXNiba07chINKiQ
+         +BR0EBNgWrMKpPg+uNcBh3dz6HNEPrsRy/xWLK40os5Nr4Z2UnLBVoOYh0/7ZBuqnq3X
+         Wwlzn42VojrFIYOtQi1vCfD//0/F7Bg9z6sP8A7BrC3jc5AgJkVf4WwtpOA7m0trWgJY
+         HR1A==
+X-Gm-Message-State: AB4q+uEw62cnX4VIEgQZI4vKYm53PIvc8F+bKYj8Dsu5CKn5Jn4KKzke
+	0i4G9/RndqXIzu1LwYHiF6fLGKRtTvcXgnplsU7gELDM9WiutiL9jSe69IYtuw==
+X-Gm-Gg: AZFdTZcrb1mfO1UQ/LwV6HXrkr/qZFy2vPIz9oQ+h7PCdHdTcEs1l5FJ2IptHCKH2Mw
+	b2ozjPhFTx+pPXa61Mz0ioZqTZibo5zo5uqStFpNFoYT6cCrG7lqkyQ5mt0UaOnCr4TIZRc1naQ
+	FexJZ8FciXsbvV1KVfCgpXIQ+VLu3npQ/5rakYw64zIbvzDwd8EmAgn/jBF+pumc4pG1Kdwgfnp
+	Llpgcw+01Afm+3lhPTdIEy18vLUOAT1owvmtzkGw/F2P8QEixySjomiIJabdVzPeKS57EXxDcrR
+	+Nq1viUw120Nw5u/Om3hnpS5ggkOkUKH+08mE94StqhONGi8+Fs0XhrsIEaQDiPllsUi3PnRSgE
+	GiTw8ArhAUkeZnOeI1xbDpjgX+Eh8ZrYwAmRy21JZh3DYCJRz9J4QVaWYVUDr1Cx2fpSXaPBYA4
+	+i1Sa7lANxcRaJqlE1vCIhesSr97Jw06MlR/Tn4hufoJWXcxEYoAuf4HQniJHoehMmOHjh7NDc0
+	3vniSqTj8/k36R7pPodmkhmYWvj7MmuCm34WStyQCYdTE0iOCajahCwum154r/IjZgtmOQc82ac
+	jfM+fy5BbghwCWGWuMsSX0CdgNoDH8FSH4isUZ+cTAa15PtGOsLDWbXdHYg7ngCnD2uyjc1Rirj
+	pY5ImCviUVXqW1CAVnWgcApXZw0iR9oiBCEiTHSUBp+aWs0Tfrjk0GDso
+X-Received: by 2002:a05:600c:828a:b0:4bd:8156:d080 with SMTP id 5b1f17b1804b1-4bd9e0b122cmr66250915e9.7.1797578768775;
+        Thu, 17 Dec 2026 23:26:08 -0800 (PST)
+Received: from dohko.chello.ie (188-141-5-72.dynamic.upc.ie. [188.141.5.72])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd7ec72sm340067595e9.2.2026.12.17.23.26.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 23:18:48 -0800 (PST)
-From: Xiang Mei <xmei5@asu.edu>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	co+0c01f3aae4ccc28c@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
+        Thu, 17 Dec 2026 23:26:08 -0800 (PST)
+From: David Carlier <devnexen@gmail.com>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	steffen.klassert@secunet.com,
+	herbert@gondor.apana.org.au,
+	ipsec@lists.linux.dev,
+	David Carlier <devnexen@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH net] net: core: reject out-of-range mac_len in skb_mpls_push()
-Date: Fri, 18 Dec 2026 00:18:46 -0700
-Message-ID: <20261218071846.497170-1-xmei5@asu.edu>
-X-Mailer: git-send-email 2.43.0
+Subject: [PATCH net] net: dst: release the child of an xfrm queueing bundle
+Date: Fri, 18 Dec 2026 07:26:05 +0000
+Message-ID: <20261218072605.64955-1-devnexen@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,74 +104,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-skb_mpls_push() memmove()s mac_len bytes without checking it.  mac_len is
-an int and memmove() takes a size_t, so a negative value becomes a huge
-length.
+xfrm_create_dummy_bundle() holds the original route twice, as
+xdst->route and as the bundle child. dst_destroy() only releases the
+child when dst->xfrm is set, but a queueing bundle has no xfrm state
+and is marked with DST_XFRM_QUEUE instead, so that reference is leaked
+for every queueing bundle.
 
-On the TC egress path tcf_mpls_act() passes skb_network_offset(skb), which
-is negative when the 16-bit skb->network_header has wrapped.  An
-unprivileged user namespace can arrange that with a netkit device whose
-headroom pushes skb->data more than 64 KiB past skb->head, then send a
-frame through an act_mpls PUSH filter:
+Use xfrm_dst_child(), which already handles both cases.
 
-  BUG: KASAN: out-of-bounds in skb_mpls_push (net/core/skbuff.c:6809)
-  Read of size 18446744073709486094 at addr ffff888021960002 by task exploit/201
-  CPU: 1 UID: 1000 PID: 201 Comm: exploit Not tainted 7.4.0-rc6+ #32
-  Call Trace:
-   kasan_check_range (mm/kasan/generic.c:186 mm/kasan/generic.c:200)
-   __asan_memmove (mm/kasan/shadow.c:94)
-   skb_mpls_push (net/core/skbuff.c:6809)
-   tcf_mpls_act (net/sched/act_mpls.c:85)
-   tcf_action_exec (net/sched/act_api.c:1175)
-   mall_classify (net/sched/cls_matchall.c:42)
-   __tcf_classify.constprop.0 (net/sched/cls_api.c:1779)
-   tcf_classify (net/sched/cls_api.c:1828)
-   tc_run (net/core/dev.c:4637)
-   __dev_queue_xmit (net/core/dev.c:5036)
-   packet_xmit (net/packet/af_packet.c:277)
-   packet_sendmsg (net/packet/af_packet.c:3211)
-   __sock_sendmsg (net/socket.c:816)
-   __sys_sendto (net/socket.c:2281)
-   __x64_sys_sendto (net/socket.c:2288)
-   do_syscall_64 (arch/x86/entry/syscall_64.c:89)
-   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-  Kernel panic - not syncing: Fatal exception in interrupt
+Reproduced in a VM with net.core.xfrm_larval_drop=0 and an output
+policy without states, sending 20000 UDP datagrams to a multicast
+address so that each lookup gets its own route. Objects left in the
+rtable slab cache afterwards:
 
-Require mac_len to describe a MAC header inside the linear data area, as
-the kerneldoc already says it does.  Both callers drop the packet when
-skb_mpls_push() fails.
+  before the patch: 20000, still there after the netns is gone
+  after the patch:    101 (the packets held in the policy queue),
+                        0 once the queue is purged
 
+Fixes: b6ca8bd5a919 ("xfrm: Move child route linkage into xfrm_dst.")
 Cc: stable@vger.kernel.org
-Fixes: fa4e0f8855fc ("net/sched: fix corrupted L2 header with MPLS 'push' and 'pop' actions")
-Reported-by: co+0c01f3aae4ccc28c@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
+Signed-off-by: David Carlier <devnexen@gmail.com>
 ---
-Kyle Zeng's "net: preserve skb header offsets during headroom changes" [1]
-fixes the same offset wrap, but only where an existing skb head is grown;
-skb_mpls_push() is untouched.  Here the headroom is reserved when the skb
-is first allocated, so those checks never run: with [1] applied and this
-patch absent, the reproducer still hits the same out-of-bounds.  The two
-are independent.
+ net/core/dst.c | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
-[1] https://lore.kernel.org/netdev/20261120192330.48965-1-kylebot@openai.com/
-
- net/core/skbuff.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 8ac7ad1378a1..fbc515f8ee50 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -6792,6 +6792,9 @@ int skb_mpls_push(struct sk_buff *skb, __be32 mpls_lse, __be16 mpls_proto,
- 	if (unlikely(!eth_p_mpls(mpls_proto)))
- 		return -EINVAL;
+diff --git a/net/core/dst.c b/net/core/dst.c
+index a1b58850d56f..6f0fd7f4ce2f 100644
+--- a/net/core/dst.c
++++ b/net/core/dst.c
+@@ -99,17 +99,10 @@ EXPORT_SYMBOL(dst_alloc);
  
-+	if (unlikely((unsigned int)mac_len > skb_headlen(skb)))
-+		return -EINVAL;
-+
- 	/* Networking stack does not allow simultaneous Tunnel and MPLS GSO. */
- 	if (skb->encapsulation)
- 		return -EINVAL;
+ static void dst_destroy(struct dst_entry *dst)
+ {
+-	struct dst_entry *child = NULL;
++	struct dst_entry *child = xfrm_dst_child(dst);
+ 
+ 	smp_rmb();
+ 
+-#ifdef CONFIG_XFRM
+-	if (dst->xfrm) {
+-		struct xfrm_dst *xdst = (struct xfrm_dst *) dst;
+-
+-		child = xdst->child;
+-	}
+-#endif
+ 	if (dst->ops->destroy)
+ 		dst->ops->destroy(dst);
+ 	netdev_put(dst->dev, &dst->dev_tracker);
 -- 
-2.43.0
+2.55.0
 
