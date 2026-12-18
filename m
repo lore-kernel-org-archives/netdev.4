@@ -1,71 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797625112;
-	b=ojihkTZOPaRRVAd7jPbvOerXoQ66WyQyAarz8pwP1mC3Ti63dorp7pfircqadE3xWy1l
-	 P/mdyBHyiwIGVCmi1bSwfs23WnkXeEqYWISSl+3EtzJyI2wpyJGsR1EZfvGFqngNtBB4X
-	 PvWVOMFWxn17g83s8RyhxzoDxD+aR+yjSvR+Hdnv1GF/4+wnd1+ixVMR6CYXxAnyDWZR0
-	 i5tCJ57wMfgjjnUQs11LyxCLC7WjH+GVEce1Mlyw4tCBzlyzmBsHa8/mfDOpPh3IdhZgs
-	 8y2vo4b8WsaofHOhvGGeY23tcHtw1y/B4MjebqqjLq8Wg6yp6aFpRwIHpvf6wz3cQyg==
+	t=1797625158;
+	b=4Pz/lZpGSiRxFKgFs2/D81CkKwli7cE4Bl9zC9gAEFjLUYW/OwDKyJFYkEl0QMLcXslS
+	 xHUijHpn/BFWjlTUH+eoKQw/2CH58G69IC9BdhHCdRoHcunhvNiQRsZREirzfMCQeq7hZ
+	 UaecVY4Vo4T/8KZMoeGgXdNGm0UbHND5bDyZuXSeWRWhMr8WoLg3rsHLblVyoLae4FmUe
+	 B/b4VBose15G+oktG8BKdTK0+TWCSmJS7VKVH35HyRdqZ0md7+r2/nE3ld3L5cjhvcXu/
+	 WiaAfxlQnb/wudPwGoaOKxj1K6bLNdZq49iSWgk2UZ8bzhDtWr7iQTLjpVmEyI3dXDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797625112;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=QkasVhMzHq3vMwWVgOZ6CDJNEQhgLRJm+AZQsUfvMdI=;
-	b=GnNn/KlZjQnSgZkuPmeiYlFMhQd55U+1wsUVUVkI6/nIOY8bYltYc4LsJYyUncsTMjJc
-	 KQwVoAb5xLVl/6HkcY7RQ1ob8TBMx+6q5S8XeW9A0E1xbpUQjotGqrhsbZfpWmtqIG56r
-	 3a4+L72ICenRI6DW0zPghjJMXZr0ObHXQKsjNde1okER2xEoCnKrzR+t+OndHQcBoHwTN
-	 ZLPEW5xqmWRXpqlDxMa7WNWK6VMLbBIwQ+tiEqMU+TDgjff83RAAN15lSfCnEK9R6JqSP
-	 v2wZURLYfjPiiJ/+6ssC7JJPEtOzy+7jlf37IQMPaj5Bl2qqAn5UKxrahPG1+yg10TA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797625158;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=TFWf9KAPw8OJBRED69pIYNAcozzCV4hRFjjIewFanwU=;
+	b=5AQkKfM3L5UPh8VnOHUAIKKutjtXT4rSkcFrakBkugnmhYWGXuwsYN3qPMt9FwhoIZy3
+	 unZWfcCqYzEM99yAKdiL8Epjjiob8dp0FNnbvfxys5JR8cX0+mzn0Huw2fsSuCipshaI7
+	 unpZuzuzfndQaPqlzDcyZLQIS6ziNH6bsi8/5S1f72absO4A3Ptylc2XNcLdLbVKeRpPY
+	 MerFYXBM3Qluu9tF73ebDp6eqNWk3iszcockxObmw7kXetGEnB++nTkYepzWbLfanpVeQ
+	 8mSPZgbmb382fq0sH0oMO+ibM+lUsB1wpx5Nkqc4PnwQoTSxzZkUwWgMovekx9qYiqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ovn.org;
-	spf=pass smtp.mailfrom=fe-bounces.ovn.org;
-	dkim=pass header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b="dvM+O5/v";
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b="Ei0o34B/";
-	arc=none smtp.remote-ip=149.28.215.223
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xmWzE8zE;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D25C3606A32D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 20:18:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D25C3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ovn.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.ovn.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93C97606A32D
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 20:19:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93C97606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=dvM+O5/v;
-	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=Ei0o34B/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ovn.org;
- h=Content-Transfer-Encoding: Content-Type: In-Reply-To: Autocrypt: From:
- Content-Language: References: Cc: To: Subject: MIME-Version: Date:
- Message-ID: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-13eddc7e57;
- t=1797625110; bh=QkasVhMzHq3vMwWVgOZ6CDJNEQhgLRJm+AZQsUfvMdI=;
- b=dvM+O5/v7XM5tPmPat3vdba/ysdkqxK83IejJ3funZ03ajx0hzwxbpFHK365ZxaV2J+xe+yg5
- ZxzhjB/mjurdN3wjBNkgBmQk9DvYiZv378RnMJ/l/4r85y4NISLIdzqn/uNVlsNARNdwD1R+R3/
- WUqH4l50PYzPI9NYGwuEIwM=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Transfer-Encoding: Content-Type: In-Reply-To: Autocrypt: From:
- Content-Language: References: Cc: To: Subject: MIME-Version: Date:
- Message-ID: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default;
- t=1797625110; bh=QkasVhMzHq3vMwWVgOZ6CDJNEQhgLRJm+AZQsUfvMdI=;
- b=Ei0o34B/PIW+9uQTUt04e1Xi8ZmmlK+bicHhH3TjyFSOr0cqYjTDvUUaZTLki5DbYfpH0dMF7
- 3Rm5SHFpx7HLTbeyxTtfqW5k04c9kFk/BfQK3MqlP2DlmPveaCnPuNq07pwxwz+nZt9sSHhSDXr
- rWSojHrvUk0v8s+6sx/zvyU=
-CFBL-Feedback-ID: 6b25950f19ad0ce117c688b6:36e3db9dc5b4658134af29141e178046
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b25950f19ad0ce117c688b6
-X-Forward-Email-Sender: rfc822; i.maximets@ovn.org, smtp.forwardemail.net,
- 149.28.215.223
-X-Forward-Email-Version: 2.19.56
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-Message-ID: <80ec6460-95e4-4d7d-8e85-c955089383c5@ovn.org>
-Date: Fri, 18 Dec 2026 21:18:14 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xmWzE8zE
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so19413255e9.3
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 12:19:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797625156; x=1798229956; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TFWf9KAPw8OJBRED69pIYNAcozzCV4hRFjjIewFanwU=;
+        b=xmWzE8zERMgUkWhvNhEJmBHFQ1ZBuKrU5vtjMURjW/dQax4XZ/B1jGPlnpL/xXgJLC
+         JdKBtAT1mOi7Fl2CXP+im15892qvv6b1LL+gozymLWzonBlNR9myiAVah73NiLf5gu2Y
+         F8KZBd5uwA6pxJdvnoi2xzX2tY0KbMmdIarNdf6uDxfnH+QhpdS8mgi5I2ZV8+67n10Q
+         MG7lghmEW6I277NeHqY+J9wYEh+F6mbmiljpATpf5Mg0WxAn9lVWts54NXcBaPMAI+LB
+         FmLIr+fipXM7Inw0nBJBYeIDhwmky7pEazWQkFJQ+/EJNN/xinOwhzzR/k649k+iYl0C
+         Acog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797625156; x=1798229956;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TFWf9KAPw8OJBRED69pIYNAcozzCV4hRFjjIewFanwU=;
+        b=GlS+hrAxzWQP4Og/qr6lFEqfVxNIUlxOg79lxVemQ0grufsXQb53iUG8ocDbQbxEm1
+         2tY5SqQjA/MsLaqUDVuUZKOCOJpS34Ff4tn1W68Cdhx3QJ1kc1FZwGMBky+onLpeCdzx
+         vB0M8niO1rlfTP2OkwRMnNqpEQeA4UJQzn88u3dbv6KoITToBotxbWEjRqje8gAHoRnb
+         sqN7d5Kj2mmO8VHhe55FeU4+IbnaU67qK7U0mmVDGQdSNDdeU/jj+jYF3ivayk9dGZpA
+         4oJbATYN1naR7v8KfoiyOxoiTZHjEWVlSk20ID5sxDJ8PjR4GB259uQSQkqHOwRspWX8
+         xPgg==
+X-Gm-Message-State: AB4q+uFDNQCqD4C8sharntQy1wm6Qx2rHPw6UOya94AHuMXoYmVHIo/2
+	wYTkZhVyZedUJWpJFx0MEapqK/9/S1evAniTGvL7hHpISMEfPo7hQ0lj
+X-Gm-Gg: AZFdTZclou5tAUW0COoPW9N+EeH7DWTBEU8T+q+lnq35N87GY139uQUjqAzzCJQJcr/
+	FMRPDRTVRyowHW0iLEVZyjK8NtmzPOpAzavUmCtYNO4Df2WqqaoLuOFc/YMF9oYY5LRP1ylRnNV
+	5oF8ZfMfEH5fjchFeYp+g5cR2E2wy5kfywcF31BO777MsvhR8NZjgXIM3NTMfZzT9JJVzrrm/uz
+	immcNhsOHWop4je3D/zfJdbgMvuxj2ieJy5NzP2WGyu5fhxZNXwuS5Uq3fss1zqb8Z6mkOm9JU7
+	qYF61jH1clCiFEEbmA0aKkOOoW37l+OajTrnDjPTA9cGpL/bSug+D+d2trLjBFbpkX9/xbvCX5T
+	DXk0l2lYyrVLOYuFce63Usm79Aj7GC4qy2v9SMuR1Pf3H6YKMyqYGxzEXQhQCzSVLdEMOkt/++e
+	ej8hpx8HkABxB300ripMH63ZOyk+CBc69leIJrMpEkhlei6ZBGJgbLBlxSwDdI+cwjsvetqNTzh
+	DZsVooGQ/Os1FtB49aiyP5fYNoWn7kPuUF/8MwMyvLHFPBFkC/n5LZUQc9u/Mjw+s9q7iEYSvcA
+	IBVQSXfNpKIjwAM/ndG2JVl8F4NErMDRKc8zn0A4kKL66Ag8AN76/Pnc0GUMyI8LFA/fYU5tHYc
+	CE23IlwuG6MfDT3sg
+X-Received: by 2002:a05:600c:4689:b0:4bb:7757:fe6d with SMTP id 5b1f17b1804b1-4bd9e0aeddemr119600745e9.11.1797625155740;
+        Fri, 18 Dec 2026 12:19:15 -0800 (PST)
+Received: from sagge.tailf1e5a2.ts.net ([2a01:4f8:1c19:6102::1])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ebb679bb54sm15391044f8f.49.2026.12.18.12.19.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 12:19:14 -0800 (PST)
+From: Christian Sagstetter <christian.sagstetter@gmail.com>
+To: kees@kernel.org
+Cc: netdev@vger.kernel.org,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	David Heidelberg <david@ixit.cz>,
+	oe-linux-nfc@lists.linux.dev,
+	linux-hardening@vger.kernel.org
+Subject: Re: [RFC net-next 0/3] net: Typed access to linear skb data
+Date: Fri, 18 Dec 2026 20:18:41 +0000
+Message-ID: <20261218201841.1956792-1-christian.sagstetter@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <1797527797.ba561d51f620b906@kernel.org>
+References: <20261217171114.1457818-1-christian.sagstetter@gmail.com> <1797527797.ba561d51f620b906@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,144 +106,25 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 3/3] net: openvswitch: conntrack: fix skb geometry
- after defragmentation
-To: Sanghyun Park <z2ad0nam@gmail.com>, Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Aaron Conole <aconole@ovn.org>,
- Eelco Chaudron <echaudron@ovn.org>, Ilya Maximets <i.maximets@ovn.org>
-Cc: netdev@vger.kernel.org, dev@openvswitch.org,
- Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
- Paul Blakey <paulb@mellanox.com>, Yossi Kuperman <yossiku@mellanox.com>,
- Zero Day Initiative <zdi-disclosures@trendmicro.com>,
- Aaron Conole <aconole@redhat.com>, Eelco Chaudron <echaudro@redhat.com>
-References: <20261218102225.148646-1-z2ad0nam@gmail.com>
- <20261218102225.148646-4-z2ad0nam@gmail.com>
-Content-Language: en-US
-From: Ilya Maximets <i.maximets@ovn.org>
-Autocrypt: addr=i.maximets@ovn.org; keydata=
- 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
-In-Reply-To: <20261218102225.148646-4-z2ad0nam@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/18/26 11:22 AM, Sanghyun Park wrote:
-> ovs_ct_execute() pulls skb_network_offset() bytes, lets
-> ovs_ct_handle_fragments() reassemble the datagram and pushes the saved
-> offset back. Reassembly turns the skb into the head of the queue, so it
-> comes back with the head, headroom and link-layer header of the first
-> fragment. The defragmentation queue is keyed by
-> IP_DEFRAG_CONNTRACK_IN + zone, which netfilter and act_ct use as well,
-> so the first fragment does not even have to have passed through the
-> datapath. If it came in on a device without a link-layer header, the
-> datagram leaves the output port with headroom bytes where the Ethernet
-> header should be.
-> 
-> Recompute the offset from the reassembled skb. If the reassembled skb
-> has no link-layer header while the flow key says Ethernet, or the other
-> way round, the packet no longer matches the key it is being processed
-> with; drop it with a new drop reason, OVS_DROP_FRAG_MAC_PROTO_MISMATCH.
-> 
-> The change is based on a patch from Jamal. The adjustments to it and
-> this changelog were written with the help of an AI coding assistant.
-> I tested it in QEMU on a KASAN kernel: a first fragment queued by
-> act_ct on a tun device and a last fragment sent into an OVS port is now
-> dropped with the new reason instead of going out with a zeroed MAC
-> header, and a datagram whose fragments both go through OVS is still
-> reassembled and forwarded.
-> 
-> Fixes: 7f8a436eaa2c ("openvswitch: Add conntrack action")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Jamal Hadi Salim <jhs@mojatatu.com>
-> Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
-> Signed-off-by: Sanghyun Park <z2ad0nam@gmail.com>
-> ---
->  net/openvswitch/conntrack.c | 12 ++++++++++++
->  net/openvswitch/drop.h      |  1 +
->  2 files changed, 13 insertions(+)
-> 
-> diff --git a/net/openvswitch/conntrack.c b/net/openvswitch/conntrack.c
-> index d3326edcab..6c8188f0d4 100644
-> --- a/net/openvswitch/conntrack.c
-> +++ b/net/openvswitch/conntrack.c
-> @@ -1076,6 +1076,18 @@ int ovs_ct_execute(struct net *net, struct sk_buff *skb,
->  					      info->family, skb);
->  		if (err)
->  			return err;
-> +
-> +		/* Reassembly took the first fragment's geometry; the cached
-> +		 * offset and the key's L2 protocol may no longer match.
-> +		 */
-> +		nh_ofs = skb_mac_header_was_set(skb) ?
+> Some 20 of them also pull the header, so could you add a typed
+> skb_pull_data() as well? Bluetooth would be a good first user of that.
 
-This check should not be needed.  What is the path where it is not set?
-skb_reset_mac_header() is the first thing key_extract() does and every
-packet should be going through it.
+Thanks, Kees. I added skb_pull_linear_obj() in v2 and used it for the
+ACL, SCO and ISO receive headers in net/bluetooth/hci_core.c.
 
-> +			 skb->data - skb_mac_header(skb) : 0;
-> +		if (!!nh_ofs !=
-> +		    (ovs_key_mac_proto(key) == MAC_PROTO_ETHERNET)) {
-> +			ovs_kfree_skb_reason(skb,
-> +					     OVS_DROP_FRAG_MAC_PROTO_MISMATCH);
-> +			return -EINVAL;
-> +		}
->  	}
->  
->  	if (info->commit)
-> diff --git a/net/openvswitch/drop.h b/net/openvswitch/drop.h
-> index cedf9b7b57..b3ceace817 100644
-> --- a/net/openvswitch/drop.h
-> +++ b/net/openvswitch/drop.h
-> @@ -20,6 +20,7 @@
->  	R(OVS_DROP_FRAG_INVALID_PROTO)		\
->  	R(OVS_DROP_CONNTRACK)			\
->  	R(OVS_DROP_IP_TTL)			\
-> +	R(OVS_DROP_FRAG_MAC_PROTO_MISMATCH)	\
->  	/* deliberate comment for trailing \ */
->  
->  enum ovs_drop_reason {
+The existing skb_pull_data() takes a byte count and checks skb->len.
+Since the pointer it returns only covers linear data, v2 checks
+skb_headlen() there before advancing the pointer. The typed wrapper
+then only needs to supply sizeof(*hdr) and the return type.
 
+Sashiko also pointed out that skb_peek_data() didn't make the linear
+restriction obvious [1]. I renamed it to skb_peek_linear_obj() and
+documented when to use skb_header_pointer() or pskb_may_pull() for
+headers that can span fragments.
+
+[1] https://sashiko.dev/#/patchset/20261217171114.1457818-1-christian.sagstetter%40gmail.com
+
+OpenAI Codex drafted the changes, tests and this reply.
