@@ -1,122 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797564519;
-	b=nZ88/Bf1Y3a78poSCNO0vP1vXrLHeWYS2L4Y8CSSXUgpX2iQ5qGymTH9JJ1/9DzC+wgx
-	 C1es7o/nyEuKKexF3J/q/HJkOKw+jzBcEPR5zDv6E9naSmPjNUlm05787ZEkY5adsM67l
-	 9CgJhxcq8mk+9HxwdUKnCTX+fTCwdpQYXJ5O+repPSC4PEoOGQ0mdePkbhBFIDHnZljgD
-	 2dOFEi4DkpQ1m8FsCFVsEbykledJhCNFLv1VeadmRLUG1zZHJbLM92hvobrObsAyR6Ozl
-	 JHkuzMzsf38Asw7v0iqc6ua6UzPT5Y8898QyFn9hVhWOt/p9V939d8kK6u5I+MRrNZw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797564519;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=GvDBw1Hhn/Mini/GPO319NOKd9NKW5JJhxLBKmOcYfc=;
-	b=GMe3VV+krv0BQ9LDxN77uo/x5DaSl6CFW9v1SU3FzgSjqufT+8AKjreTFYV4DSMy2e0c
-	 ZPh2+EPoRE6D6q9NR5auTpTcF4UTIaxwPryR3dXn8s+fxw5Je5CBKb+soFBJ59mXqVEdj
-	 kHrV38gUquzdhANBOgm+11utI6jgT7GSLC5mRvjnz7hB/x2/m+bbOkGYxhHFO8ZvpTHK5
-	 Th1FFZW4XDV+qGZx8UEKL7igxOe/lf7p9fxnbhr2Wl16izOKBCDJLmWNjHWYBPMLTPH5V
-	 1yt5zIvru2PM8in0Hx6Hp964AY16/yVpfVc8avQfMeZdxt2bM6NuNA2SSUd7dMn+C0A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nhozkfoP;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TED2BCj+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797564522;
+	b=vjdUyJnL/l1ZABXlcDE35doELrXaYew8+h0Im27Jg4YSJHtCVN7FY5aGFDFa1ZIjUIRB
+	 Xdm/xD+6oq/lNbCUuO6vWm9F1XgUFhACPzc/JUhwsYXAcLYm6rk+nccQ/4YZtrxtm78gE
+	 6knpbusSVsFzAAdtPbG3BSo5g7aJvkbrIfD8kR6a7ekX+Is1Yk9vg3dO0lMqtxdphh4HM
+	 DOs9bOZe/ZaldeZ4t6dKSW30fnQqobjVWlHxrhp56jDk4psLSUvfWHo+MtECaRh+BEQfa
+	 4TSvkQJFg4O+Gy6U6RUQ4Al8uJyBTZKw3mokIU3A4027vrtu0SCgEoCxKpKCvUW9qyw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797564522;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Gi9iANhV3OLklfOCzuH4XRFZnIVBUmw4+uvABxb55V4=;
+	b=UqBKSJnyxfCS82UYK2AQExdSMfDrNdrgWCm7qqKfDSwrWxFKeWgHf0NLXw1o5hgeelM7
+	 vWmfPW81Td10ubHNdbOBOmoLpi3AUaNYsElB6c10W/AjkAb66ZcrSOrd6s5bodpj+VWbk
+	 4n+wewtYHYFYBg3f5J0+z3/sIMmKBp9+enNrXxBTsK5AmLBpsoApvNSuEGIDSPlQ8GaQk
+	 zHayFA18jvAtYL1M9iOeD149vvKT8JeS4OY3JKK4K8UyjkHfjqtf30fl1FlLNZsCSdpKm
+	 mu+QS+kdJNuNqY6u91tIDrEgMhHVmiCrmfkSweRB9Hcn/l7DFF40EZRIAaItp6zmJiw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JGuGvey4;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E5E4606A32C
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 03:28:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E5E4606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E762606A32C
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 03:28:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E762606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nhozkfoP;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TED2BCj+
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHNu5XG3644297
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 03:28:38 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	GvDBw1Hhn/Mini/GPO319NOKd9NKW5JJhxLBKmOcYfc=; b=nhozkfoPYrhjO2R+
-	J8jMUnuYzP+5OtRXutRJvFagRnK5h7ly6wYxljutilk1LZb89aLwqdqv/UUXTPXf
-	GbFZ10+dmzUPivYZHQ3WN1lXBec82MFq0GbihWcYpOUpqKfeqHSxvk2cwZXOXZjC
-	TXSYD1ccotdnAcDLZRE97kB95NVwnn82MFoMIpK1MRxr4lTlXg6woEfRdMxO3CkD
-	mQh++1cpOWUBdRZ/VptKJ686LlUaAYgMh3ivKCIHGBbpW2r6eBQ8aerTivP1gmD4
-	xH0EdDUrO0CIgp9nB3j/mCcA/00W70/R59zVJ2uoGhOFrX3aMOPiFAeYI7+30oH6
-	1HbTtg==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7h9k10-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 03:28:37 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f17334f36fso13967275ad.3
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 19:28:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797564517; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IQDwxlsohP6BLe32pdHF3dtLSDnVoAwHOdVNz0gSbsx4wLPmAOdPSIiZgXR8Kmospb
-         DY4OvjV0eLpDHWrtTdBjvfvVtjDLrBgj3xb09AWFJ7lbWsK/wcm9L/Q/IXwB3I6jU9Jr
-         eVnN56fEwAGzgMwrrmSBaUYX+smJEHFyyDNYu4gLMBeJkRkivdeEgw14/oMi7vLKPnov
-         Gs3TfmeR544sTLPMRxXbVyYJANHfshVRzESQ6nPr9QLWFmtB8FoAIlAZlzZAj2hOCbIo
-         T0tN72rEfKSs1rPl2gJGbY3QrLSDAQvXYWTQYKSR8LztzvexmmGaeuzbqbHVURKLsnm2
-         TSJg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=GvDBw1Hhn/Mini/GPO319NOKd9NKW5JJhxLBKmOcYfc=;
-        fh=s3NOH9DZHJwjGLDnkOy+4KEa8ejofDtT1dmnu1mgkTI=;
-        b=KVCXoiC3JG/JpB6H7H1JtVZ8+NqIONo8U1karlKQzqqHZwaUNmS8t/LNKRKCGn7vQE
-         v7/KkLlYznZUH9f3EIkXSKkZXyau+y+TDGLhnyL1kWUAc/yRt2byMDMmFyH10YL9Evbs
-         m0A4UjqvBJ4PbCUPZzYDTN+xIwoZmbpQ5LQnM9T9k/dXOOc0nmFuwXv9ix0DecShfyDN
-         2yCbYM/onfMEyOL4Il/uMsFWoQb0Jp6+4Ab/H/RzZ11Sz1xFbVdwICmPTwSSTkSw36UQ
-         ftPB2JiFNmGsnOlxrtjnJ4Bz5hECQ0Uh8T493lCYr7KCSJGsJcs3dWNKb1h+dKuJPHFn
-         6Drg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JGuGvey4
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b7839816d1so2016104c88.1
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 19:28:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797564517; x=1798169317; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GvDBw1Hhn/Mini/GPO319NOKd9NKW5JJhxLBKmOcYfc=;
-        b=TED2BCj++xPoHhSDhEoRLS9W5bKgYuajyoCka0hDjRvOOS4zN2kGuSgopXNmxWD05z
-         rcnNAldVD6VKKA24PjPOw+Fn/7TY3oIw6WKpOLHZowK85clSO4x9MvEeVBN/sfU5Wl0R
-         i9Ir8iPehDUwh7RF9HtD3c2McZELhO6JCyDJo7/5RPYnLYeHoSM/pX0n8ivkibzvGsLw
-         v48FgCZtpTE59MFMTctGvxXR/vMaLxkB1TU5v4au2Ct3arylp8o2IJigTbr/No108kyl
-         25aNJQqU93JvoS3ULceqfjX8OKhlzjUXQVR8L/cVxYDv2X4fY8/yK/wlWLobHSXbw/zE
-         p5Bw==
+        d=gmail.com; s=20260707; t=1797564521; x=1798169321; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Gi9iANhV3OLklfOCzuH4XRFZnIVBUmw4+uvABxb55V4=;
+        b=JGuGvey4mDog3RuKChYbxoyJPMpTciNJ/hqBQaFeqYI3fRYmCVNlzyPDMni/rCw2Dz
+         3MvJsbnNes9lQ/yT46xOU3wLDNv4WHgEgTUxpGs01UqiN1Pv0uggTuZHcvvqd/fo8QHA
+         r/8Ap9ivOzRmzKiJWivj3F4StCxCaJQNIV2XyZRuyKCWht7YmVxFF+IVqaoEm2j5S5Ii
+         I3NKpw2BeNEGSAw3lIETVKZlOcfujpwU8kl12sjQl231AF7d1pzqdehJHstYvCrm8DDC
+         xn1bU6D/kvdauLcugOuFaS5k1eao/Pwo/Um76tZjsiWBln/z0gyw6zzAlW89iWkY20KU
+         bdUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797564517; x=1798169317;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GvDBw1Hhn/Mini/GPO319NOKd9NKW5JJhxLBKmOcYfc=;
-        b=0UclYk8a82CZ4jkEcy4wQVHto7pXq4rytLJbGM1VkvrT7lsZPeFkOrt8Q+6MeVGq0P
-         Xb1VBN26frBrekpagdkF8pPScOrjKSnX6nJ6G3y/lzkeC/UTeVaNK48xQWLG2f3RQ7zK
-         KAbNpazgX3FJ8jGtVTNgb/ca3jVVWbZGU7TzHWOS5ogVOYeGdJePiQWTG+t2JCCxX1CC
-         FrPTGuN+dclHdGAf52CzY5d7yRZGSkYVw3BkEOjYit87KHXeco0CcTVvvS1wWsCGy0mi
-         7/EOSHjRalJdm+gcZWQ2G7mi39/gzCAWL7VFXagQh8FUHBpdoMSigYNDc/6xuphzdCE3
-         DAiA==
-X-Gm-Message-State: AB4q+uHWbu0RRP7QGpZcCxkMo4xLwLHZW3ALOUO/ELiNP/+1P5BkA267
-	9E04dpXtSlsM9GG+EUmPx8Ot7ovjYqwb+nlmPPtXTiHlcwwr0AlMB7ILtpVgiVZHK6DTEIMRwIr
-	yz2AzKdHLi10nuqbSj4dQvjgtlpS6HaZdfLcXMjaWvCOfaiFXuGX8I89zw1HeQASsrsLLqjtNwO
-	GVKAwbtUuZlelSlWFKiNoOShoBdOwScAYp5Q==
-X-Gm-Gg: AZFdTZdTUOZ7RZMFtdjK12Xq9pVTFx919t7TdmDQP+EAr6SXWcN+nGun48SEY0HbkDf
-	EI4Dc89Gku7M5qKgKrvGSmyFHCbjSlhNeoLH+N/1U9HautnsQNFpEZ5+A287v4YSmifijIfUP/a
-	Ow4m0hctvUXzlVxuMpIiz5JB9aE9YxIQJd3hJf9azJG5hyfbS3qn2pv/QQVp5dGmjd1LgK
-X-Received: by 2002:a17:902:cec3:b0:2f5:63ca:fd98 with SMTP id d9443c01a7336-2f56b6c1163mr7039245ad.65.1797564516987;
-        Thu, 17 Dec 2026 19:28:36 -0800 (PST)
-X-Received: by 2002:a17:902:cec3:b0:2f5:63ca:fd98 with SMTP id
- d9443c01a7336-2f56b6c1163mr7038945ad.65.1797564516483; Thu, 17 Dec 2026
- 19:28:36 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797564521; x=1798169321;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Gi9iANhV3OLklfOCzuH4XRFZnIVBUmw4+uvABxb55V4=;
+        b=s/Q+T3ZnFaybyL8O09pT2veqQSUVIwgySPMSuP9+iZ3KsHnttRkmQsDMUuSjV+TgMw
+         liNLSpbi2tVX1sfvVaczY7sInd+/WTVyUM/mx5wVsM7JVeqdXrZKBp6RQPxCjGhFzLoo
+         2mL1lGDqXekeCoLsHggThiJciBQhprZeNkCXK45AR5dnC22wPbs0mU98AIc3ZgG/uHLg
+         z/27dob8iTR2RZ3JGkPMief/xtvOvuQzG8cRIhtv200+v2K3JsWK0kTP+Dthdc+0I6p9
+         ZQbdJ2PeOF3ZqMyipkRMfSid7wQb4fxhmaPsFWsgvAvVIODdXhwYhqP06o827V3N8+KI
+         TF6Q==
+X-Gm-Message-State: AB4q+uHBqI3FCzG9PP7beI2BGlJAkyKaNlLwk5hyHc6uJjk64g+VK74X
+	LsmktlwT1FV3cMrPQiNZhr++qr4F0WgkYJVap3NX9m9KUy1NVwjyRUfWa/OfhDIQyYceHGuH
+X-Gm-Gg: AZFdTZfq603hbFNR9kHc12WNx4QubW67KWz9xPttTTeB/W5dbEIQha0Ok1ukrMR7Re3
+	pLeKqEVGJG+KwP4FQXknJjcJBFnIxgrDSfrU65Y/EerpWgoTkNWF7687/084xynm3aDW0hL4k9D
+	CW8lR2VRBM24O9JR6yKma8TNkvMQcNtQr6g+xGgC0dxZoMfAoXQecr7Uo+94pVpHgZEqdlJw8hC
+	BBoiHfH8THEclxT21uU/TGJL92eZBUpZnSWBPq+VGTm5zIP0azweO/0+I94jK+HPQAj5Q4bVycW
+	L4dXpFFSa0o7lRO7JgfNI/JNMREksewfwkCSzymxRJRYF2RRe5QrKKRGOIeMivEOWd1/J7lNjRL
+	G/PirH7Hpmb7mrIwVRJeZp51lFF0hdjfeeTsfIBHnD6EoKf3Ncwkim8dJT00cXo24awMHODt8R5
+	fwE6JvlDQkAjxXQak3RT5SFv55dG+2bP0fPk5DFmYWJ2J3Zo/qgwoZQUoB8YouKVcm7OWTHVH4L
+	aIL1tx3pT8XaNzEMQFu3RbZp85qA2QlXSQoU+VeTglo6WCojuSLPbSF+0oAwO1W9U2zcnp8j7eE
+	3A+ZItSIbeIOnOPgx1z5r2GXeKcRJ313dUmxio39dNVO+Ii+gHWSkqFzDsvI8rtVw/AtvZGCS8/
+	r0FqLfExbziP5+phm8KgZddDQR1+9Bn3wWbFlCMNMkA==
+X-Received: by 2002:a05:701a:6950:20b0:18c:e014:6f1d with SMTP id a92af1059eb24-1bc05ab9044mr3922065c88.1.1797564521235;
+        Thu, 17 Dec 2026 19:28:41 -0800 (PST)
+Received: from cmgs-mbp14.turtle-clownfish.ts.net ([116.88.205.165])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1be1836f8a2sm3321203c88.2.2026.12.17.19.28.36
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 17 Dec 2026 19:28:40 -0800 (PST)
+From: Zhefu Peng <ilskdw@gmail.com>
+To: netdev@vger.kernel.org
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	kuniyu@google.com,
+	mschiffer@universe-factory.net,
+	nicolas.dichtel@6wind.com,
+	willemb@google.com,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH net v8 0/2] vxlan: reset the remote's dst cache when snooping moves a MAC
+Date: Fri, 18 Dec 2026 11:28:30 +0800
+Message-ID: <20261218032832.26394-1-ilskdw@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -126,78 +103,73 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214044029.39567-1-zhangfei.gao@oss.qualcomm.com> <04d2e8f2-abc5-49c2-a4ce-47c4fb9b4970@bootlin.com>
-In-Reply-To: <04d2e8f2-abc5-49c2-a4ce-47c4fb9b4970@bootlin.com>
-From: Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 11:28:24 +0800
-X-Gm-Features: Aa3M54qRdl12eNgXOxL5J1Z7ejgUl9lzxIAsdwks4idzmqnx-ym3D2xxhwUsiRo
-Message-ID: <CAFkd8hu-UBsd_+rF06eTKhr3R9uiGrvW4LLdBf1kOnSqzARNVA@mail.gmail.com>
-Subject: Re: [PATCH] net: pcs: xpcs: wait for USXGMII rate adapter reset
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: netdev@vger.kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
-        linux@armlinux.org.uk, davem@davemloft.net, edumazet@google.com,
-        kuba@kernel.org, pabeni@redhat.com, Jose.Abreu@synopsys.com,
-        shengchao.guo@oss.qualcomm.com, bartosz.golaszewski@oss.qualcomm.com,
-        linux-arm-msm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAxMyBTYWx0ZWRfX0tEyvUE/E0vK
- igxXYh2y56daoOti0BYWd2rExk+VFZuWboGVY3kEanvHSy3FRq4wScLgkDIDrXLOZPoYdN2QKu8
- 4V64Txga1ek0NEEal88Xp4skp6QyKEm/yI0psVjoj9EmQeR87ulvFs2YHi/1HvyfUaEi1sVs+Rg
- 5wBv8yUHIdoCcnnRmNdDeVpOB74DrVc32D5lUODvqrUnXZCkAHWvtBj5Hl89JaO/OsdHoZnEqdT
- XEFTOekLFY9Z/AGtBoVOmP+sJLFzptlnN4zfwjC1GRETDIyTjrAFKfEnzzum4z4JRgXvroO4T7A
- 5rShQLXlXvPHd0lR6HMyL2k0UlFSKPoXtYf9vJqvlLgiOtZgRegztwhwyblbVXCgdl06iWuT0IK
- AFoeUJlnHAQqolQMZX+Ki3CG+scy/yTGBL/2f1B4c6NE9dfmRaS+LROcjCPUFMPukS80REDDE80
- 3Oxg/LExIuFs5hFGX4Q==
-X-Proofpoint-ORIG-GUID: AVAcmrxFBFnnOYpaKiBisqg7XyGXGx5J
-X-Authority-Analysis: v=2.4 cv=VOVIDNPX c=1 sm=1 tr=0 ts=6b24a866 cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=yx91gb_oNiZeI1HMLzn7:22 a=P-IC7800AAAA:8 a=EUspDBNiAAAA:8
- a=8z1sRYE4LW9QL9Y7wfMA:9 a=QEXdDO2ut3YA:10 a=324X-CrmTo6CU4MGRt3R:22
- a=d3PnA9EDa4IxuAV0gXij:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAxMyBTYWx0ZWRfX+nItOD3a1W/c
- gWAV4wvmkrNIr7VsbUYQSlnIgrTpXo7vqZe5iW85ymjNQiJnjNvCwEPZPfBCaUXaq4tMoO5/NCE
- 7QQ1jc6KP5I1Yvnzwxma3335WcIinP0=
-X-Proofpoint-GUID: AVAcmrxFBFnnOYpaKiBisqg7XyGXGx5J
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_07,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- malwarescore=0 lowpriorityscore=0 clxscore=1015 phishscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180013
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 10:39=E2=80=AFPM Maxime Chevallier
-<maxime.chevallier@bootlin.com> wrote:
->
-> Hi,
->
-> On 12/14/26 05:40, Zhangfei Gao wrote:
-> > xpcs_link_up_usxgmii() sets USRA_RST and returns immediately.  The DWC
-> > XPCS databook 3.41a, section 7.6, step 18, requires software to wait fo=
-r
-> > this bit to self-clear before continuing the USXGMII link-up sequence.
-> >
-> > Without the wait, the PHY and PCS can report a valid link while the rat=
-e
-> > adapter data path is not ready.  This was observed with an AQR113C on
-> > Qualcomm Nord: the link came up at 100Mbps/full duplex, but the receive
-> > counter remained at zero and traffic failed.
-> >
-> > Poll USRA_RST after setting it and use the existing error path for read
-> > errors and timeouts.  Waiting for reset completion restores receive
-> > traffic on the affected system.
-> >
-> > Fixes: fcb26bd2b6cab ("net: phy: Add Synopsys DesignWare XPCS MDIO modu=
-le")
-> > Signed-off-by: Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
->
-> This looks legit, however you're missing the target tree (net vs net-next=
-)
->
-> Can you resend accordingly ?
->
+When a learning VXLAN device snoops a known MAC from another VTEP, it
+rewrites the remote's IP address in place but keeps the remote's
+dst_cache and remote_ifindex. Traffic to the moved MAC can then use the
+route cached for the previous remote and be blackholed. Patch 1 updates
+the remote the way vxlan_fdb_replace() does, under vxlan->hash_lock,
+and compares remote_ifindex in the early return only for link-local
+sources, so a "via" device set on a dynamic entry is kept. Patch 2 adds
+a selftest.
 
-Thanks Maxime, have updated in v2.
+Results on net with 1, 2 and 4 CPUs, per selftest case (move behind a
+router, move to link-local, via kept):
+- without patch 1: 0/7, 0/7, 7/7
+- with this version: 14/14, 14/14, 14/14
+- with this version and CONFIG_PROVE_LOCKING: 7/7 for each case, no
+  lockdep splats
+
+v8:
+- print the migration message after dropping vxlan->hash_lock, as the
+  code before this series did (Sashiko)
+- selftest: read the allowed CPU from /proc/self/status instead of
+  parsing taskset output, and skip the cached-route case if it is not a
+  number (Sashiko)
+
+v7 RESEND: https://lore.kernel.org/netdev/20261213152746.1354-1-ilskdw@gmail.com/
+v7: https://lore.kernel.org/netdev/20261126182329.91058-1-ilskdw@gmail.com/
+- share all checks between the lockless path and the locked recheck in
+  one helper, which also makes their order the same, and drop the
+  redundant lockdep assertion (Paolo Abeni)
+
+v6: https://lore.kernel.org/netdev/20261119095256.42005-1-ilskdw@gmail.com/
+- update the remote under vxlan->hash_lock and check the entry again
+  once the lock is held, so concurrent snoops cannot mix remote_ip and
+  remote_ifindex (Sashiko)
+- selftest: pin pings to an allowed CPU instead of CPU 0, skip when
+  setup_ns fails, and drop the CPU pinning from the IPv6 case, which
+  does not test the route cache (Sashiko)
+
+v5: https://lore.kernel.org/netdev/20261115040609.61134-1-ilskdw@gmail.com/
+- compare remote_ifindex in the early return only for link-local
+  sources, so traffic from the same remote no longer resets a "via"
+  device to 0 (Sashiko)
+- selftest: add a case for the above and keep lines within 80 columns
+
+v4: https://lore.kernel.org/netdev/20261113155133.75090-1-ilskdw@gmail.com/
+- add the selftest (Nicolas Dichtel)
+
+v3: https://lore.kernel.org/netdev/20261111180001.2475-1-ilskdw@gmail.com/
+- use my real name in From: and Signed-off-by:
+
+v2: https://lore.kernel.org/netdev/20261110153020.9635-1-ilskdw@gmail.com/
+- also update remote_ifindex and clear offloaded, as vxlan_fdb_replace() does
+- add the IPv6 link-local case to the changelog and a second Fixes tag
+
+v1: https://lore.kernel.org/netdev/20261106144406.66035-1-ilskdw@gmail.com/
+
+Zhefu Peng (2):
+  vxlan: reset the remote's dst cache when snooping moves a MAC
+  selftests: net: add a test for vxlan snooping moving a MAC
+
+ drivers/net/vxlan/vxlan_core.c                |  86 +++++--
+ tools/testing/selftests/net/Makefile          |   1 +
+ .../selftests/net/test_vxlan_snoop_move.sh    | 228 ++++++++++++++++++
+ 3 files changed, 298 insertions(+), 17 deletions(-)
+ create mode 100755 tools/testing/selftests/net/test_vxlan_snoop_move.sh
+
+-- 
+2.54.0
+
