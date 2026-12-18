@@ -1,61 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587758;
-	b=NgeZfSZQFAfehnimh3kYbvNQZfT/XZTJNxi4tJg23KXXwB5rnWJYtwfBNz++N8xVm+ao
-	 pdOAAU9H70UYdtsHr88C8sAweEY+Ri6RqXTP+VYjp/i7SuOomzvY+0wB+51cJv6cdZww4
-	 9Xe+6VPr/xhNrq3ZGcDqCOVPTGN2KGKyjqHWYdDQ9i/wjtHEU5D9Jwx3FIoF9YMK3vhzb
-	 w1PIOQR/DcOy/HfD/kHAOtZ/GzNp/Q9LkMVrUpzFqsLoFClYLJrV9N4m9wKvDbtZDvrPu
-	 htLV5Tdlyrbh5plC7LyznZoYZ1v+y11epRWQUZvaqsJwl/IyfjlWIzQ6CUJor0IRK0g==
+	t=1797587763;
+	b=vnjoY3J0dbVvXiIjpj8UHTvTPGUeCIb2m8cSi83H+a4agVeih0DlxxknnDc0Rh9HpkgM
+	 3/B32DHPX3uSj16/wxNfm5tfAj7TKR3jcRkrD5fn8gjiNZOxPis+0X7Syi5LVZw3pQycl
+	 6ghqZqpxsEExBvMyaVESkp3vfHEPQmzK+TZGJHIgbVt6WP6Cwh0IkjyzEAhA6HEKaMMMd
+	 0+oOmtlf0QVWJIFXnCx3ClpqH2Hq+T2T1JTFJ6a942FO7kZZketS0xgEpOrOMR5rSz5kW
+	 vtEoYTTmBvFwbyoQciKCExDG7edL89U7j/qWAHxVdlT28XlkAEWZaxqaMjuXmf5QdMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587758;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=HN0RuKSzuJZZDZ+/Wr15Tk8frF5m/YaL8vTuZQlmEo4=;
-	b=tBv0AK/mfXDsIyqH7uF8ipvZ+UdRvGriCCcHApEmQkQBlsVRJePI4BhqGrm9R2cJH2gw
-	 ry1qPG0iJf847wXRraT/SrEAee7PiGD3yhn/iODw096uGAxjWIAuAAk/fwcdckzG6AAyy
-	 RaPVul6yzvlmgrGsZTWylgdJ3BGQWg8B+DarcvR8E1UPQMHPOi5UUYdCw5jUvjluMMTK5
-	 sCzzt1HkCsd+W1ha18mKox1FpJSPOaeJGm8hf8B8JiLJyAaaUsF6dBdVMgdX31hhcGHeM
-	 06j7S4WYglHyu6/9PQT+lE8mkRwdP3CTl0gZqeXXGgD1Sl9+0DzOJuSEP+A0VzLfB6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587763;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=RFtg8VL9+FVAcNWTR8bxGgrjY3KQ6QfoBnVzjOvGKFA=;
+	b=1puaL+KkKd5Qqip6qJNv+szBmeZMLl30v/YVscVM70vvf6/RqdTJS8JmYGn/g2WvzsGb
+	 h0Ev5N5UnrB7j2x4fl0sm3JOM5l31EPeSdwOIBuGAo7ktI90gwonej955QBeejqY9zPRp
+	 QO5RcJ/mGb5kQpBEUgtdTcNkI1cLX4jRR34nPSm5uV1THbqMWrIlRpAijw/cWkIFdPFVC
+	 ipe5QHk4es3oRU8B++WYz9hCJLcf35eg7Ffiw8uL5rnwALyFgy4/w9Pqag99XlhGXU2hf
+	 H4LW+7p4AdCiIwU+tdgSzH3+LnO++HonBbibwHrYM5gbfi3uix84GjajNLh00qy3PKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="IrfWI/h5";
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2740B606A32D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 09:55:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2740B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=rkngM4tw;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B7A8606A32D;
+	Fri, 18 Dec 2026 09:55:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B7A8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=IrfWI/h5
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=HN0RuKSzuJZZDZ+/Wr15Tk8frF5m/YaL8vTuZQlmEo4=; b=IrfWI/h5uWUBOirDKGh9xeMst3
-	UeboTHFW1BLxmUc0YR+yrb+MDGTzaT6jrZTRRv9Uv4sJ0ZkDISSx/WlAnOXMfYg/bkcY0gRdsUvjw
-	gmqwLOTS/kKP9k6FXV2O2PqabqAjmy3xnsqPvFkt1/z4SCtTScEqIqg5NAqxNHZTqe/E=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xeUgm-005rXl-3s; Fri, 18 Dec 2026 10:55:48 +0100
-Date: Fri, 18 Dec 2026 10:55:48 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Tobias Klauser <tklauser@distanz.ch>
-Cc: Boon Khai Ng <boon.khai.ng@altera.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=rkngM4tw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=rkngM4twA1ExzOYGRmTEYtaopP80OHJfx4huAzH7EQarNYud5DHDg/NWMAqula0laBYfGlD/k3LXi
+	 FL8MKqHCw1S82cX8o0GSxTsGfjL5ocnVAG5ZzU7n3n0uxVIEZbz+CyobVW28RpQ4kHvguaTL2T0+T4
+	 qdD+hzv++NWJQx4o=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app06-12006 (RichMail) with SMTP id 2ee66b25032cec4-f3470;
+	Fri, 18 Dec 2026 17:55:57 +0800 (CST)
+X-RM-TRANSID:2ee66b25032cec4-f3470
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr03-12003 (RichMail) with SMTP id 2ee36b250319938-d92e8;
+	Fri, 18 Dec 2026 17:55:57 +0800 (CST)
+X-RM-TRANSID:2ee36b250319938-d92e8
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: Tung Quang Nguyen <tung.quang.nguyen@est.tech>
+Cc: Jon Maloy <jmaloy@redhat.com>,
+	Ying Xue <ying.xue@windriver.com>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, maxime.chevallier@bootlin.com
-Subject: Re: [PATCH net-next] net: altera: Remove unused link state fields
-Message-ID: <62186fd9-dc91-4b51-8d3f-4aabd5b0eed7@lunn.ch>
-References: <20261217143643.19287-1-tklauser@distanz.ch>
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	tipc-discussion@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] tipc: validate header and payload length in tipc_disc_rcv()
+Date: Fri, 18 Dec 2026 01:55:37 -0800
+Message-ID: <20261218095538.3687-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <DU0P189MB23696650CCBABB148DC4C375C65D2@DU0P189MB2369.EURP189.PROD.OUTLOOK.COM>
+References: <20261216145615.10485-1-yanhaishuang@cmss.chinamobile.com> <DU0P189MB23696650CCBABB148DC4C375C65D2@DU0P189MB2369.EURP189.PROD.OUTLOOK.COM>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,17 +77,71 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217143643.19287-1-tklauser@distanz.ch>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 03:36:43PM +0100, Tobias Klauser wrote:
-> Remove oldspeed, oldduplex and oldlink from altera_tse_private. These
-> fields are no longer read or written since commit fef2998203e1 ("net:
-> altera: tse: convert to phylink").
-> 
-> Signed-off-by: Tobias Klauser <tklauser@distanz.ch>
+On Wed, Dec 17, 2026, Tung Quang Nguyen wrote:
+> On  the sender:
+> tipc_disc_create()
+> {
+> ...
+> d->skb = tipc_buf_acquire(MAX_H_SIZE + NODE_ID_LEN, GFP_ATOMIC);
+> tipc_disc_init_msg()
+>  tipc_msg_init(tn->trial_addr, hdr, LINK_CONFIG, mtyp,
+>  msg_set_size(hdr, MAX_H_SIZE + NODE_ID_LEN);
+>  msg_set_node_id(hdr, tipc_own_id(net));
+> ...
+> }
+>
+> Can you explain how the receiver could receive "messages with header size
+> smaller than MAX_H_SIZE or missing the 16-byte node ID when TIPC_NODE_ID128 is set." ?
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+You're right that a current Linux sender always builds a 60-byte
+header with the 16-byte node ID, so this never happens between peers
+on this code. Two cases still reach tipc_disc_rcv() with less:
 
-    Andrew
+- A peer running v4.0 or earlier sends a 40-byte (INT_H_SIZE) LINK_CONFIG
+  header. tipc_disc_init_msg() only switched to MAX_H_SIZE in v4.1
+  (25b0b9c4e835). These peers are legitimate.
+
+- A hand-crafted frame. On receive, tipc_msg_validate() only checks
+  msg_hdr_sz() >= MIN_H_SIZE and skb->len >= msg_size(), so anyone able
+  to send on an enabled bearer (same L2 segment, or the UDP bearer port;
+  no neighbor relationship is needed for discovery) can send a 60-byte
+  header with TIPC_NODE_ID128 set and no payload. tipc_disc_rcv() then
+  reads 16 bytes of node ID past msg_size().
+
+So you're right that v1 was too strict: dropping everything below
+MAX_H_SIZE would break the legacy 40-byte peers. For v2 I'd instead
+drop only messages shorter than INT_H_SIZE or, when TIPC_NODE_ID128 is
+set, those without the 16-byte node ID, and read the net-hash/
+suggested-address words (13-14) only when the header is actually 60
+bytes. Does that direction look right to you?
+
+> Do you observe it via any reproduction ?
+
+Yes. In a QEMU VM I enabled an Ethernet bearer on one end of a veth
+pair and sent raw ETH_P_TIPC discovery frames from the other end:
+
+  A) forged: 60-byte header, TIPC_NODE_ID128, 0-byte payload
+  B) legacy: 40-byte header, caps 0
+  C) normal: 60-byte header, TIPC_NODE_ID128, 16-byte node ID
+
+Before the fix, "tipc node list" shows all three, including A with an
+all-garbage identity read from beyond the message:
+
+  Node Identity                    Hash     State
+                                   01001002 down   <- A, OOB
+  1001003                          01001003 down   <- B
+  goodnode-id-0004                 01001004 down   <- C
+
+With the fix, A is dropped while B and C still form links:
+
+  Node Identity                    Hash     State
+  1001003                          01001003 down   <- B
+  goodnode-id-0004                 01001004 down   <- C
+
+Thanks,
+Haishuang
+
+
