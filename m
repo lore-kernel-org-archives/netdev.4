@@ -1,82 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617364;
-	b=TAGaGcpUEifjdD+wN1IA7aXIB4ErwPvdoUaYPFeJ7qe9YVOaAKbpOLE1oRc1RyZhtXx7
-	 +Cx4WrFTdPm5nGC3shbQ3YbeX5TDrufJUo9qEfYUux8DVuJQeMxZLahVTbIfvvAnyiPC0
-	 PMdwij8KNl0pbKvGj9W+R4wrgZb9xfumzI2nhAbUQswCyUvYdNoriB1T4zoAVM4QgbIry
-	 3ydb397L52d5/fDiMa6s3PkQK7ZKcHTR6lNlG1NOiapm5DephpYoni7regqrKr/C/0Ikw
-	 EoLG+OsHtQZklGBv8FWkUoGOUW6AFZ0Z73mTDyfTTi0fcTTjzBQFVxMGwdOaisRbO/A==
+	t=1797617427;
+	b=2ysyQk1xvBPDwZqs7EedfAwNYEXM0HDYCz4Ftyszqd21JY5eihd4bibNpDOY17oFRbLz
+	 QEM8qvLvP7QWbOGYEqXys8L8Bfvxp41AMFcyRr8vtpog16F7Ro6dguGlBewIk7mC0rOsz
+	 qeXYuwzHelrkYneuzIqZsJS675O0s9/KwlbcntDQeEkzvQilI3KFo1sgLEKTBWskfEfaK
+	 6SqnVvowUERxxZ06AToXraFj7BHI+c3PNTu9h/7yPLFFFntNMTxoMp0UTyaF4z8iV8/xd
+	 1JUm4SAlz65Tsje+bKGADnz5hFo98ZvLRQdxACqOcGrsWaZXI1COiAu1Md+d7Z26Rpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617364;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=LA1zekCb38+2GOu1YLSVvMjCwLOk6yGPSo+rRZ7Z6Bo=;
-	b=rrG00lsW9nU3VnD+IiIuGlEiIodYk6ulm8ThjM+uH2MPrie0Ab7uyt8u6G/f7CZ9OCzb
-	 TLyKXtjsNEY1JxRi8j3aBT+fItTJYZoOeH/rBgXSNr+Fbgt7e1NyBX2jeK1VCLZ/NhX7K
-	 f7iRcLH6I6KpnqbpC5BgnmYOLwkMk/IUHiZk7p7I3EsLj6/ykda3awWRNFCf0jbQP2dK7
-	 vqSYufhRJfW0fptSTJ6qyfR5oa3j4HVRK3GvPNGwscjnZE1uR0Glv4pndZrD28VJjp2El
-	 cTTUypbuJwzagmX0NPYpyk5Y6eW6n9CeO00Nm9qmEWMcgWC34iOYshLgPMgomJ8GeyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617427;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jzrBBojmxcV8uTvhKMI8CXDyUJLe9t+cWiN154CrGxk=;
+	b=qit33IWvHXONA6ms51nc2ddqHr97pXY4jbXeU/EhGtBcZw0oCQ1YGN4EfrKlZUXxymqG
+	 S3Oxg19JYVAByMb5tMPuk8w0BLuZLMo+FvccAPg9c2Sw6MFvoykYhaHkrTdgWQtkySTyB
+	 3SFdt5n3q36HREMJ+Qr68t78sht4UPgbFIdqjBkhfztTlfrNkGlMrFtuGtvHyk+kKmi4J
+	 ipuU4rlCS7NmwqvSnhOdVruNYzaBi/ISQak7+Y2fIXbGnGNTQIWEYASUebEThMCme6i3Y
+	 RrXBdAKscgIOPcRcJCPAkD2+FODuBexSYXb5SKcVkUV7D9EEIr4lo3OsHvhUxl481Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gqlNAjK+;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IzQ2cLk8;
+	arc=none smtp.remote-ip=209.85.219.52
+Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991FC606A32D;
-	Fri, 18 Dec 2026 18:09:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 991FC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F595606A686
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 18:10:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F595606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gqlNAjK+
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIG0778082135;
-	Fri, 18 Dec 2026 18:09:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=LA1zek
-	Cb38+2GOu1YLSVvMjCwLOk6yGPSo+rRZ7Z6Bo=; b=gqlNAjK+oNgIBtE13tlxnf
-	J28yN55zdGGmzm8dGb6G3StfRWyE7ObFR7BFwnPPRiEAWMwVYEKFPrWe2XIoRrgX
-	zt4Kz1CEYmZ/3DmK/cEzryPu52OPJy+xSbgsJd9WR//+3rPlajSGlaoXwmtBhNKR
-	U4DnKL3/zJYMy4EhZEYCGroQ4Kp6tIboscTw/GfG5FQ3XNxk54O+n9xtZ2hgsGuO
-	+c5U1jUIl/vyLaJuWPjxqddxNT56yPwWq8gz2g0QVY6vUFsno26Hjv1fdOSBNVzM
-	lxAmmHouroHB3nEJGu6xNDctSRhXrw/j+TJU8wWpZkZozPEOf9QAOA++/jpJnazg
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyen26rb-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 18:09:03 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIG4Mh13284621;
-	Fri, 18 Dec 2026 18:09:02 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jmhp95b6u-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 18:09:02 +0000 (GMT)
-Received: from smtpav06.dal12v.mail.ibm.com (smtpav06.dal12v.mail.ibm.com [10.241.53.105])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BII87wa12518042
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 18 Dec 2026 18:08:07 GMT
-Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7318E58055;
-	Fri, 18 Dec 2026 18:09:01 +0000 (GMT)
-Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3B17D58061;
-	Fri, 18 Dec 2026 18:09:01 +0000 (GMT)
-Received: from [9.61.240.249] (unknown [9.61.240.249])
-	by smtpav06.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 18 Dec 2026 18:09:01 +0000 (GMT)
-Message-ID: <42686e91-9b9d-4605-b59d-125490578e98@linux.ibm.com>
-Date: Fri, 18 Dec 2026 12:09:01 -0600
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IzQ2cLk8
+Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-921d253bb28so20092656d6.1
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:10:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797617426; x=1798222226; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jzrBBojmxcV8uTvhKMI8CXDyUJLe9t+cWiN154CrGxk=;
+        b=IzQ2cLk8rhwuSNy9aimMxEKpF+2VTIqfz3s5zNvjrcRzJCSrCJrroA5yJeEjlEQGtB
+         ET2DvSz4VIBFmSu0iqfUEKtfyNLF7JbeI7hyYLgCT3jRCo0fdVPoOKmEeSq3dHz5a19S
+         Au8WHudBN0mtAwhS9EwnrbVZPjVYHYDneh0yOOCNH94rR7Laf1OUGKi8LTCpdE3Narqt
+         FVUW9+2CZEdEfPgraDYDUFao0pFFU/gVnZSkkVyd1I+RdRNPgwHg6dbqFtkpsBKGS/lR
+         wBQx53VZQ5qwq9tokHkgkbutbW2iJ1FxG/GJAVlaAcmJUTksKpVsJBu8BuMjMEyWzp2U
+         KRTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797617426; x=1798222226;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jzrBBojmxcV8uTvhKMI8CXDyUJLe9t+cWiN154CrGxk=;
+        b=EKE+mJB6I/usI6T9unMiqtVIpHzUfuWcV037Ifs9X4D6mnNs23WfYMdq5bIRpbfvJK
+         mAQ3XecpCf5uoqXWoU/N/DIy5jbuqGOESWdSU3lzbxY+0GmHdW1gOKmk44htSvmDVw4S
+         TzLxwCqitBtnzsGpj5fH7Flanh05DLMpY4kq2/rkOcssLKVMYKcYRCKx85nIuhnKe5gU
+         UnM1vYcSfjZsxeNKkco6SJqXd3hH2AcFkGGUr/MDk9GwErX4IVzDXL1O/8sXAyVKq34D
+         eKr0r6ZlWEeXkgiQnccEq43UUUIsOQEfRXT8+Xzn+UFbQLa8nXBKTxdCBcztktLbcwAz
+         MNTA==
+X-Forwarded-Encrypted: i=1; AL+hErFEHSagJTKdxx0Z1eLAXWROvaQ+qBG/Zmh2EIDnpPaARUSE+AZNfwZZw3b6iLpr2ADqh72F65o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHHL+rV4K4PF3Ln4CNBkt3N4BN1YVBTZYfZ7e6BQl1IpXaYeog
+	7ciY6JR7904DDn2vnb+l/cVIBb0dEMbJJCGA+dubRnOFKVhQWYjO5uI6
+X-Gm-Gg: AZFdTZda2NtZxtD5Ts5LSUhYqwGbVWCI0Y0NJJW9C3O0ksYswmWLuvmWepUVQRXqfpD
+	bfhevh+NcFk8/3iRroGstgFcRyivpqZ18F6SB5LvtN/ksqG5//i79AtmyZ3TKiYJYsMbE9d/WTm
+	f893PzWRnb33Da1f1R65gf197oMrrgXcfz4icBA2gMKKdBOGc8YlzlUuqUZFI2yZZsbu76Zt9KM
+	MNwKFl96Tok7TvTNFzBjdV3mbrazjOYEE01WodrlMpHQu4g2+RKrzdQ/mw23fqVC5L6yUazkuIY
+	r26rowjauJ2eMnJS/tRGYXuUxZKnEdN4gKR3mqnjENcdesaX8Z4RZtN3AES6ruhkPdKKLliGGj2
+	MBZs7NpOF1WKpKNRZ3crGYKGTuI/ot6G3t+NEQt36z31VhWve+p53c39FYvlKI1IxYg0FX/rpeP
+	BBBDDR3jw4/Upyu1TxbbJZ+dFZhN6DpgmLgHsT8bACQSFcGv76c4ue8F4Bto3taDQNNeYkvtggz
+	AON0Lo9sCsjOwPMWH3+Url579CHXLb0G7ZDVr8svV+h+ohShbylGP0V32t+czvAd+ub0+C1dYGE
+	cDw3i7YzgDDpzArqapX8uJnktTz9SD7c0v9CejTuDLdns91OcbDbSB8ywnO/tMgwoTUCaPnc4Nt
+	UrmC0ywZDNp8wGzFnsBaVrVwZQgg=
+X-Received: by 2002:a05:6214:5683:b0:924:5b4e:7124 with SMTP id 6a1803df08f44-9245b4e74cbmr85512356d6.39.1797617426289;
+        Fri, 18 Dec 2026 10:10:26 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357fd3c9sm74762716d6.22.2026.12.18.10.10.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 10:10:25 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: Pavel Begunkov <asml.silence@gmail.com>
+Cc: Jens Axboe <axboe@kernel.dk>,
+	io-uring@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] io_uring: fix mmap offset collisions for large zcrx and pbuf ids
+Date: Fri, 18 Dec 2026 21:10:21 +0300
+Message-ID: <20261218181023.118-1-ndokutovich@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,125 +97,62 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] vhost: properly report invalid HVA in dirty page logging
-Content-Language: en-US
-To: Jiaming Fan <fan.jiaming@hotmail.com>
-Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
-        davem@davemloft.net, kvm@vger.kernel.org,
-        virtualization@lists.linux.dev, netdev@vger.kernel.org,
-        michael.christie@oracle.com, mjrosato@linux.ibm.com
-References: <20261216213207.455768-1-kshk@linux.ibm.com>
- <OS3PR01MB10251785149A4554B5E416186E75D2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
- <d5d18c61-c07b-4bf1-8e27-91fa9703c406@linux.ibm.com>
- <OS3PR01MB10251378CA8584C9ABB87BCD2E75C2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-From: Konstantin Shkolnyy <kshk@linux.ibm.com>
-In-Reply-To: <OS3PR01MB10251378CA8584C9ABB87BCD2E75C2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA3MSBTYWx0ZWRfXyizV1OSGOk6W
- tQAxFKr5+C6QbYJ9aZVqwXUw84uu8b4/tXpgu05HR7BtBKUgqsYqhvS8KzGHw3OAU7/wq6hcNo5
- PV15aKzQV9PP9wbKcWBJ643FETP1v0M=
-X-Proofpoint-GUID: 4EMP86t5vJCutfrjTvbxe5JGwgSGy8_M
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b2576c0 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=20KFwNOVAAAA:8 a=S0uuDp5ZTJSeLfBImG4A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: KNLT63rthJL9zF80jvQ-VSvBc9uCULGl
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA3MSBTYWx0ZWRfX1dw6BFV5AZ4j
- YV5e6ckw2fsdBsvh6Q6g1LDjR6qozJEf8r+qmJdKA0ifXSjdMSwtmK0xvhm/Z0nHpJFypLeZuHA
- wp8vgdY/D5C5b6KPiMDfeWmVhQyW0zVR+eSHxN4KDDtDmHbpvBxIN8z9qLKOpftLMWQwTO859Ql
- Y6vikxvlv8+He5IUM1EdXcV4LO12y5d2oBHPiWULutMe07KO+jfcm50LweDuy+D2F01CG1xAqtH
- 0LQF7bNrcDYYZ6I2PjoLcgexTJU/+ZWnwJeLYKfOoF8E34l2htJ4d5oZisgjJGC+p63JNrDPF5p
- t8Sepod5wLr4MUF3eUfGU3mUy6/JX41Qh0l6ywNlGdbaBjUx76nSh2AObKslA0hV2Ch/Tdw/O9a
- 3VSnZ/pZ203PMH0f0/RpV2g/172OPuN/ZaSq5v5hVHXpGDOAvrKgpm3rNjAaxN5EDURZTq9pr7/
- jhcsL4KeSKD38wewxYw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180071
+Content-Transfer-Encoding: 8bit
 
-On 261218 04:02, Jiaming Fan wrote:
->> On 261217 06:18, Jiaming Fan wrote:
->>> I don't understand what this fix does.
->>>
->>> is it simply fixing a return value that no one is receiving?
->>>
->>> maybe this cannot be a bugfix and carry `Fixes` ?
->>>
->> I agree, this patch is no good. After spending more time with
->> log_write_hva() I have more questions than answers.
->>
->> The function is passed a HVA range as hva and len and its job is to call
->> log_write() for corresponding GPA ranges.
->>
->> The outer loop, at the end of each iteration, increments hva and
->> decrements len by the same amount.
->> Then it does the next iteration on the resulting, now smaller, HVA range
->> - a "tail" of the previous range.
->> This continues until len drops to 0.
->>
->> Inside each iteration, an inner loop walks a list of HVA ranges
->> umem->list and, for each, intersects it with the above (hva, len) range,
->> then translates the intersection to a GPA range and calls log_write() on
->> it. This part I understand.
->>
->> But I don't understand the purpose of the outer loop - why do we need to
->> iterate on an ever-shrinking HVA range?
-> There ?
-> 
-> MST requested that, and v4 added the loop:
-> 
-> https://lore.kernel.org/all/20190114125357-mutt-send-email-mst@kernel.org/
-> https://lore.kernel.org/all/20190116085442.3836-1-jasowang@redhat.com/
->> Wouldn't the very first iteration already call log_write() for every
->> existing intersection and completely finish the work already?
->>
->> Another question - what, if anything, needs to be done if intersections
->> with umem->list don't completely cover the HVA range passed to the
->> function? Right now it returns -EFAULT only when absolutely no
->> intersections exist, otherwise it just silently processes whatever
->> intersections exist.
->>
->>
+The two patches fix mmap offset encoding and decoding for large zcrx ifq
+IDs and provided-buffer bgids.  Both ID fields start at bit 16 and
+overlap the region-type bits in IORING_OFF_MMAP_MASK: mmap() of the zcrx
+offset returned by the kernel fails with -EINVAL (and some larger IDs
+decode as another region type), while for pbuf some bgids fail mmap()
+and others alias a lower ring.
 
-OK, according to your links, the initial implementation (v2) of 
-log_write_hva() didn't have the outer loop.
+Patch 1 preserves the existing zcrx offsets for IDs 0..2047 and moves
+the upper bits above bit 31, leaving bit 31 free for PBUF_RING.  For
+kernel-allocated refill regions on native 32-bit kernels, IDs are capped
+to the legacy range because the mmap_offset handoff is unsigned long on
+32-bit; compat rings on 64-bit kernels are capped at 0x7fffff, the
+largest ID whose encoded byte offset fits a 32-bit page offset in
+mmap2(); user regions and imports keep the full ID range.  Patch 2
+depends on patch 1 and decodes PBUF_RING directly from bit 31 plus 15
+bgid bits, rejecting IOU_PBUF_RING_MMAP bgids that cannot be represented.
 
-Michael S. Tsirkin commented on it:
-   "But there's one point left here: if len crosses a region boundary,
-   but doesn't all fall within a region, we don't consistently report 
--EFAULT.
+Compatibility:
+- zcrx IDs 0..2047 keep their existing mmap offsets.
+- pbuf bgids 2048..32767 now map instead of failing or aliasing a lower
+  ring; IOU_PBUF_RING_MMAP registrations with bgid > 32767 now fail with
+  -EINVAL instead of aliasing, while userspace-backed rings are not
+  restricted.
+- On native 32-bit kernels, kernel-allocated zcrx refill-region IDs stop
+  at 2047; on compat rings on 64-bit kernels they stop at 0x7fffff.
+  Registration beyond those limits fails cleanly instead of handing out
+  a truncated offset.  User regions and imports keep the full ID range.
 
-   So I suspect we need to start by finding a region that contains hva.
-   If there are many of these - move right to the end of the
-   leftmost one and then repeat until we run out of len
-   or fail to find a region and exit with -EFAULT."
+Tested on x86-64 under KASAN on the final series build with raw io_uring
+probes; native 32-bit and compat ID caps were not runtime-tested and
+follow from the unsigned long mmap_offset handoff and the 32-bit mmap2
+page-offset bound:
+- zcrx IDs 2048/2049 failed mmap() before the fix and map at
+  0x130000000/0x130010000 after it.
+- pbuf bgid 2048/32767 failed mmap() and bgid 32768 aliased bgid 0
+  before the fix; after it 2048/32767 map and bgid 32768 registration is
+  rejected.
 
-(It sounds like he wants -EFAULT whenever the HVA range passed to 
-log_write_hva() has any area not covered by ranges in umem->list.)
+The series applies cleanly on the stated base and checkpatch --strict is
+clean on both patches.
 
-In response, v3 added the outer loop, with a "check and log the case of 
-range overlap" comment. But, it looks like this new v3 (still the 
-current implementation) is identical to v2 in when it returns -EFAULT. 
--EFAULT is still only returned when there is no coverage at all, and v3 
-still forgives partial coverage.
+Nikolai Dokutovich (2):
+  io_uring/zcrx: fix mmap offset collision for large ifq ids
+  io_uring/kbuf: fix mmap offset decoding for large pbuf bgids
 
-It looks like trying to combine log_write()'s with coverage checking in 
-the same pass results in complicated code.
+ include/uapi/linux/io_uring.h |  3 ++-
+ io_uring/kbuf.c               |  3 +++
+ io_uring/memmap.c             | 31 +++++++++++++++++++++++++------
+ io_uring/memmap.h             | 10 ++++++++++
+ io_uring/zcrx.c               | 22 ++++++++++++++++++++--
+ 5 files changed, 60 insertions(+), 9 deletions(-)
 
-Maybe it would be easier to do all log_write()'s as a first step 
-(exactly as v2 does), and then follow with coverage checking as a 
-separate step?
 
-But introducing an exhaustive check now might break something...
-A minimal cleanup could be to just return it to v2 - it'd be simpler and 
-produce the same effects faster.
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+--
+2.43.0
 
