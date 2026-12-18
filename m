@@ -1,54 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610769;
-	b=0lP0EhJKaGbpNzzl+BHkj8chRY15y7+NnVHwC5T/2Y1gVNmT7NWDQPZKZ3CnJXW7HBwX
-	 tw4QHAnpFW4ZDB3RpAIzEiwBddkxaO9NlvAN7hT49dTr7sVabkWjGmW6AOnO6LIgJb7fJ
-	 8zQMjYXy4ocLcUSXmbBEtJ+XkA0FONbROcVEzZqGk/oofbSUvLcvvgfnhNurx2PQeP9y4
-	 RVQPJzcJRaEiEpH/3h/CcowS7P5gOjypC20jhoU1q6+NF+Tyw40qJFhhYTdJF2/64+unN
-	 S5blIiLqpjJKlb1lvUMRRCbXoHIGhFOzllsVEgJW6WMZVKoiafvenbuRX8R2s+QQMmA==
+	t=1797610807;
+	b=10ijAkCTHys5i6tkcYtb5XWHcm8hqaNA+ZU0eA623oppylgCc3zTFZNM3sOug53TL7a0
+	 IDu9FJ66xcpZqd9Rrj1VJ43o1g39OwEtyh+uVoLyiCymQ4MTW/JQNAqweNZfkHwbri6S+
+	 J9+7IP9N4OHutBLVlTHFBUfWdeXA1iUnTp4fvJrlK6Gmozq2uDz+HM0frZ5flb61a1FCk
+	 lLcL4Xw3Ro6qRYtWpZqUR06TIRN56jmxPdcuZzkO/oprBX0s8WLhtdqxpV/xLAlWWmEu/
+	 nQBCsh8OBOiW81tU3EGKtvv4tPvgLIeADWxC/sVkyN18VQgH0mESFY3ahDVnFjyfSxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610769;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
-	 Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding;
-	bh=j6Lu90xgpNkRNzbYuNcXcEaHl0r7pXvQ/pMfzu3+dvs=;
-	b=YjN9LVolQ/G2wA4ZBPDUo/mUXre8OLI6SX8XvHUELflE4TuEslHKiAbwiLkVZf5QU2ak
-	 fCxCCAw0xIvyGiRIRQ5jKv/lfQ18GZAbKBk6Qn8CjrlucytW7++dJXAdYVWK6jgYHfOqb
-	 PnzYBmar1pP6Qdxwa7AFtlboYgjWZ49rnfKlW3bHuKQbEABv+eJbxYyTAE7idWenSNIA7
-	 DmaE18cYbWsh6priYHH5MO+cyzrsimqm+fvmGHr242pSkes6oj8zHYxnYCWTF589rLDtR
-	 61UH7ciiVY6e+E+LeAjlLthvkwMszOmpD9YEOTWbgbbRcZhGfrbOm2mTrzM1TwlNJAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610807;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=1ZzEYczs5bqgjQyVo69aBM9zVjDFerqSyX62RXmIu/Q=;
+	b=mpyxBArLWkf3W0o/oThD6X4m/NBNCdr5sjR/Viz+9uen5sMiA37to9PGo2DDkRxVF4VG
+	 2fozsEw3iBShBNHChhgT++GzXkol8PV5CsNov34lmziC6qGbrGEa35Tz4ixs63BaqcoxE
+	 Kg+nrLRKXjdv5VMHb7wZkb12nL4yWmmLIu3ttTk0b2I2PlpoxJ0TptTcjJ30UOSZNiEw0
+	 2seonMK6znFxDIDT0UtaeYuIZUaEtZYnw921Y9B+znoLRT4+uV3C/ZgfPYBW7PY+LItPb
+	 gHgjtPPhSRX604kty0EWkiFq4MPjdHD9+ECMtu8DOjGkv5oW88TihqCdCc7pljH5vUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=disroot.org;
-	spf=pass smtp.mailfrom=disroot.org;
-	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b="R/lqlMBK";
-	arc=none smtp.remote-ip=178.21.23.139
-Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=aXf3WuF1;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D77BC606A331;
-	Fri, 18 Dec 2026 16:19:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D77BC606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3095606A32E;
+	Fri, 18 Dec 2026 16:20:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3095606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=R/lqlMBK
-Received: from mail01.layka.lan (localhost [127.0.0.1])
-	by disroot.org (Postfix) with ESMTP id B8821805D7;
-	Fri, 18 Dec 2026 17:19:26 +0100 (CET)
-X-Virus-Scanned: SPAM Filter at disroot.org
-Received: from layka.disroot.org ([127.0.0.1])
- by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id GJXy5_Il0mWj; Fri, 18 Dec 2026 17:19:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
-	t=1797610765; bh=xuTuZngEoaBSMUYg8iTOm1ogxuQ/EtKUPRAfdFJGvVE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=R/lqlMBKnwlighCwH1UPUg97IQyv+rB0jPqHlx3dc57Rga75XoiLytxCtIgBEnYgT
-	 0xBY1BoF1xFOBIDUa4b0yhMGr9FhI9HncfzOL9LUcrtyPB4a9wgF0mji4q4AXbBqo2
-	 Kfnj/xlQ4CV/MeU6WYEbwiYt1kh2fsbw3bPQCOVkGRzDK3Sswt5EgN1BTlUdgwptAL
-	 pcSA0uDE6OCC1yfKtE+l22LxD8IO6jaqqGjtF0+CWXKZqFjTey3M4vrr3pu+oeTRHa
-	 wvwAGD7LkLCzdz52n7i5m1MjuObbLvNTsEiaLmIKnbL8z9IoucNOKueNstiouksnzo
-	 a53Ek8Q5h/JMQ==
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=aXf3WuF1
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=1ZzEYczs5bqgjQyVo69aBM9zVjDFerqSyX62RXmIu/Q=; b=aXf3WuF1rINSup4Z82fPNk4u+i
+	OqwarSOQUOW2aSxZsUu7Qr84riApbBR/HINUeI0EKZfl+aAx2SMD7KfoeOH9NhlIcxRzChecjix19
+	1tvD3lSBLJV/okJEVtLhXJ6t/XfZl5XOrp5Le369UZ2KMRe87y1z6nvmdhc0weZSEvfU=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xeagU-005vaz-V7; Fri, 18 Dec 2026 17:19:54 +0100
+Date: Fri, 18 Dec 2026 17:19:54 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Ian Fyffe <kernel@fyffe.ca>
+Cc: netdev@vger.kernel.org, regressions@lists.linux.dev,
+	Heiner Kallweit <hkallweit1@gmail.com>, nic_swsd@realtek.com,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Javen Xu <javen_xu@realsil.com.cn>,
+	Brian Norris <briannorris@chromium.org>,
+	Thorsten Leemhuis <linux@leemhuis.info>
+Subject: Re: [PATCH net] r8169: suspend and resume phylink during system sleep
+Message-ID: <369eebcb-ec1c-40df-9be7-d9dcde7b941c@lunn.ch>
+References: <20261218010636.260827-1-kernel@fyffe.ca>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,76 +69,25 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 16:19:25 +0000
-From: Rustam Adilov <adilov@disroot.org>
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Linus Walleij <linusw@kernel.org>, Luiz Angelo Daros de Luca
- <luizluca@gmail.com>, =?UTF-8?Q?Alvin_=C5=A0ipraga?=
- <alvin.sipraga@analog.com>, Vladimir Oltean <olteanv@gmail.com>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King
- <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>, Simon Horman
- <horms@kernel.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Taiga Ogawa <zectaiga@gmail.com>
-Subject: Re: [RFC PATCH v2 net-next 1/6] net: dsa: tag_rtl8_4: add support for
- RTL9607C tag variant
-In-Reply-To: <dda39caf-e26e-429b-b682-95c7c4bb5f5d@lunn.ch>
-References: <20261213174812.54542-1-adilov@disroot.org>
- <20261213174812.54542-2-adilov@disroot.org>
- <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
- <18f875f55868396d0849392ec30c5b47@disroot.org>
- <775b5c14-f21b-4cd2-ab52-17bad95bb8b7@lunn.ch>
- <b1a1a009f688121ac4580c3a174bf3fd@disroot.org>
- <dda39caf-e26e-429b-b682-95c7c4bb5f5d@lunn.ch>
-Message-ID: <aa325943985e5969fb1654086e7b87e1@disroot.org>
-X-Sender: adilov@disroot.org
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218010636.260827-1-kernel@fyffe.ca>
 
-On 2026-12-16 18:51, Andrew Lunn wrote:
-> On Wed, Dec 16, 2026 at 06:21:10PM +0000, Rustam Adilov wrote:
->> On 2026-12-15 23:07, Andrew Lunn wrote:
->> >> Oh yes... i found about this soon after from sashiko review. Clearly i
->> >> shouldn't have blindly trusted myself to spot all build issues without
->> >> compile testing it first. I spent some time yesterday trying to make
->> >> backporting this patch series work on OpenWrt so i can actually build
->> >> instead going back and forth with local files like it was originally.
->> > 
->> > Ideally, you should be testing net-next. 
->> 
->> The upstream kernel doesn't support rtl9607c platform (yet) if that is an
->> acceptable answer. And also i have only ever compiled kernel from the OpenWrt
->> environment and no nothing about compiling kernel by itself if that is what
->> you mean.
-> 
-> Compiling the kernel on its own it not very difficult. It is a skill
-> worth learning.
+> Since r8169 sets mac_managed_pm, phylib does not stop the PHY on its
+> own. On resume rtl8169_init_phy() resets the PHY while phylink still
+> has its pre-suspend link state. Why the link ends up at 100Mbps in
+> particular is unclear.
 
-I do know the basic gist is that i make a config and then run make to
-compile it. But obviously the config is a challenging part. I was looking
-through docs [1] [2] for more in depth but they are for compiling kernel
-for my host machine... There is make defconfig but not for realtek machine.
-And i can't seem to enable a specific config option like MACH_REALTEK_RTL
-because any attempt at make menuconfig overrides with my host's x86_64
-config file.
+If WoL is enabled phylink/phylib will try to reduce the link speed to
+the lowest common speed of the two devices. Normally that would be
+10Mbps, but it could be one of your systems does not support that, so
+it ends up at 100Mbps.
 
-Maybe i am very close to getting it and just missing one small detail.
-But maybe it is irrelevant since rtl9607c SoC is not officially supported.
+10Mbps vs 1G can save around 1 watt, which is why we do this.
 
-> Newer kernels generally work with older user space. So what i normally
-> do is build the net-next kernel, with all the needed modules
-> builtin. I use uboot to tftpboot the kernel, and use the existing root
-> filesystem in the flash. Maybe not everything will work, but if all
-> you are interested in is testing the switch, do you care if the wifi
-> does not work?
+On resume, phylib/phylink it should restore the link to its fastest
+speed. If this is what is going on, something is broken somewhere.
 
-Well yeah, that is also i test things on my board using the kernel
-image generated by make menuconfig & make from OpenWrt source code.
+phy_speed_down() and phy_speed_up() are what you should be looking at.
 
-[1] https://kernelnewbies.org/FAQ/KernelCompilation
-[2] https://kernel.org/doc/html/latest/admin-guide/quickly-build-trimmed-linux.html
-
-Best,
-Rustam
+	Andrew
