@@ -1,56 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.187
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797627539;
-	b=4B4bLAgOxB2ycvM/PzVyYGhGZRfj9KCiuX8oYQLLGl27Ik0jFTmlYUi1Aicgnx8iEfZO
-	 ZHrZA9fnOqC3NPJUHo3rd21ybWiAs/DlBAbB0XNsh0SEFun3IMttJSK1jFzhWM4LKaZtl
-	 NtBa+04Qxs2ap9ow2BKQ76blB5mptuadjzKq7Ali8QQQVp55LjDXk+OmBuqQA4xbeU69E
-	 gvSrn2KfO6xSvx9NmF/D2Joz0ciGf5HmP9LadbyKgSUPtmrsYydirXnCNIeHrCjtiLqQt
-	 FJqeiNzszqkwioVEB0DgWyYYL1kHn7POt1XfRg9Bdi4//VBOWRpb9w2OTOTXGAqMPtA==
+	t=1797627609;
+	b=QPcNWjILTRLAAz8VQiBCQ9UcLMTfw79TdMjY7CIO9mF+dWU+KaeRfVplxQOUqsP8Wok3
+	 XI04ls9OO3hkwx4tE5VdgJLx7rqjjoNS55hOkCOZsz4p2zLT4I4naSGlcR0jAGA1FX7Aq
+	 9FF8k1vHzECum8jmB2z7CGdXUOzBANAgwClueQI0Mms0OCs9iur0fQ0Yx5cRaO2nMGYiw
+	 eMJoTRYgu3AjDFJzkOW5ZLcXIN20CL4AQ8oM/wBmCrEVmH/e11uNP43TTElimU6OdA3oh
+	 qJrj+JOMSUz3Jp6Fxg5va2lBFA5DrwiFW2EguKgJxK53b4L9RHYtL5QtGgGKfj9Nedw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797627539;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Content-Language:From:To:Cc:Subject:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8aVmyps7lFKImpRMgy1JpJzch5heTvYBis9o6OiA72A=;
-	b=CqFKDQYyKe/IKca7jm5S1A5LcxDk5StztjelTaNhnuJ4pBo0CzBEcSnZS7DemZ5idR1H
-	 M6v5aZloR69cQ1C7CMPMScg6z5iWH6RQl8jQ3/sBCOwtkLYOGdqVg/JOzSwHxobtjb34Y
-	 cEKC15wUeJEMlOXi6zyzNlM1pFU3LRdt0GxZ0fRtSTecKIM20vFR3zLnJ1QWzy2ed5el+
-	 2ovbM/gZpjtBX9Bmvpe5pyZmJeSoC2wE0nULfYmdrExE/HnPY+nLUgiObtJZln6MKBI42
-	 OOGM3TphW4Pi5QEMADJnRUfb0OpDosFGq2790w1G0GeAwfopxaPfY1PNJV8PbHB3a5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797627609;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=mRo/GXxpmze2m3cy3XGksf2ZiBmGuhBcMGeZyLmsv3I=;
+	b=Q3+YfhWAlm1lomdMXy5OAHxgsWEu0Ojpg2hDf/KCUd8UaArIjjHOve7jG2A8xdsNbJP6
+	 pyG+fqfM5G+aReV1e7aknfPDu1dGl6csN6UesLJ2rF/hyz+c4hSm+jS5c7TN0f/wREC4T
+	 CCj0/+BenFYv+u1J+bgC7zNoaeCU/phOAwv7h9EZODzWVHIIdIhqTyocFEIkQwjamIdLL
+	 Vc04tAYzOxKmDIsfq0Ul6FP2XzkPqBBiI896bPtz6traec9sHOgpN+S2nz0DzRRI/GP/T
+	 zZhsYCE9dyYMS+Pbf01O8q1RTg3N+EiX5X55N1mtVSRgyQfQ3PdXpHtPBJ8a7i37FNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vtimofeenko.com;
-	spf=pass smtp.mailfrom=vtimofeenko.com;
-	dkim=pass header.d=vtimofeenko.com header.i=@vtimofeenko.com header.a=rsa-sha256 header.s=key1 header.b=Jytdx3eT;
-	arc=none smtp.remote-ip=95.215.58.187
-Received: from mta1.migadu.com (out-187.mta1.migadu.com [95.215.58.187])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEaLX7zz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECF53606A32F
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 20:58:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECF53606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vtimofeenko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vtimofeenko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2997606A336;
+	Fri, 18 Dec 2026 21:00:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vtimofeenko.com header.i=@vtimofeenko.com header.a=rsa-sha256 header.s=key1 header.b=Jytdx3eT
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=3ihBa+4Ihy+oyfyFue1t95f4YwaxaGmA9ex/E+f8Wb4=;
- c=simple/simple; d=vtimofeenko.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797627530; v=1; x=1798232330;
- b=Jytdx3eTTfzkOZBxC2Gjv8AIMUCRKOlBQPn5sHKh7fO/s4LCDCVN6bi0Y+9dOZ7xLTd3flXS
- jrkA+iX7akHqnfWvNakQhSzllOTum6X7ghyMCtLJWua8/kcg/WR0XjT/aj2Lw8kw8wZ5W8/nLss
- GmL9D9+KBSqwa8NwHE0YnJjA6oNFQtC16PgeLcqNNhaGz3UdbsiplePMNczDqWwnLXTP69nmPjU
- FEG8V0FERJcoldQDLAuPCu2oAeKYgi7l9YUk/KHjdbudRIKquOIMZ2keTl9QUlj2aYg3MxkzkuY
- BJ2yadgf1Et4tWzgbHy+kI8v2ny1LV/vwAuTsUkE92Omw==
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e8c7dd1dd5def179;
-	Fri, 18 Dec 2026 20:58:50 +0000
-X-Mizu-Trace-ID: e8c7dd1dd5def179
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <7069e172-9bbb-4043-9474-fabb27681101@vtimofeenko.com>
-Date: Fri, 18 Dec 2026 12:58:44 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEaLX7zz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4005D1F000DE;
+	Fri, 18 Dec 2026 21:00:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797627609;
+	bh=mRo/GXxpmze2m3cy3XGksf2ZiBmGuhBcMGeZyLmsv3I=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=eEaLX7zzO81/FFH7hJhXC5GLI2DWCSwsZTcDc2i8MauUScis8m0O3naguqMNhuYFA
+	 gtip/Q7RRtuo0e6KLqK1X00zf2BDPnn2OmSqh0JZ/kouyhXL6tvkswEbkD6csC3KLv
+	 FOx/5NOSZvEYWtZa/bRknYYc80RaBM/meWsy7G5l3HDHgq7usbZ8q++ZmHrzMM6BxG
+	 ct9dLHxa65MLLj3ON7/37vASsyxmvwoeOtOs+NIA5zK0ZJy4z6V2DyVV+lu65Msms4
+	 Wk0V22g1sdaDxQH8alxShMoLGlgZancPVULNDKTcD5V0x+bVNyh6Y5mVqQrQ00PSUb
+	 4CJErSm/c02Fw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32A04392ED58;
+	Fri, 18 Dec 2026 21:00:09 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,91 +53,43 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-From: Vladimir Timofeenko <vladimir@vtimofeenko.com>
-To: Linmao Li <lilinmao@kylinos.cn>, Hayes Wang <hayeswang@realtek.com>
-Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org,
- Paolo Abeni <pabeni@redhat.com>, nic_swsd@realtek.com,
- stable@vger.kernel.org, regressions@lists.linux.dev
-Subject: [REGRESSION] r8152: RTL8156B never gets carrier after "r8152: Use
- BMSR to detect the link state"
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: pull request (net-next): ipsec-next 2026-12-16
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179762760774.1954768.13110875737604668791.git-patchwork-notify@kernel.org>
+Date: Fri, 18 Dec 2026 21:00:07 +0000
+References: <20261216082134.3557581-1-steffen.klassert@secunet.com>
+In-Reply-To: <20261216082134.3557581-1-steffen.klassert@secunet.com>
+To: Steffen Klassert <steffen.klassert@secunet.com>
+Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+ herbert@gondor.apana.org.au, netdev@vger.kernel.org, ipsec@lists.linux.dev
 
-Hi,
+Hello:
 
-After the stable backport of commit 85b4bc79dde7 (6.18.y: f8cd83f7b7ea,
-"r8152: Use BMSR to detect the link state"), an RTL8156B 2.5G USB-C
-adapter never reports carrier. The link partner sees the link (port LED
-on the switch is lit), but the interface stays NO-CARRIER and DHCP never
-completes.
+This pull request was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-Hardware: Framework Laptop 13 (11th gen Intel) with Framework Ethernet
-Expansion Card (2.5G, RTL8156B)
+On Wed, 16 Dec 2026 09:21:22 +0100 you wrote:
+> 1) docs: xfrm: Fix the two aevent sysctl paths
+>    Fix the sysctl names in the async event documentation, so the
+>    documented paths match the ones the kernel registers.
+>    From Karl Mehltretter.
+> 
+> 2) xfrm: check state validity under lock in xfrm_state_find()
+>    Move the state validity check under the lock in the state lookup,
+>    so an invalid state can't slip into the output cache.
+>    From Tristan Madani.
+> 
+> [...]
 
-   usb 2-1: New USB device found, idVendor=0bda, idProduct=8156, bcdDevice=31.04
-   usb 2-1: Product: USB 10/100/1G/2.5G LAN
-   on a 2.5G-capable switch port
+Here is the summary with links:
+  - pull request (net-next): ipsec-next 2026-12-16
+    https://git.kernel.org/netdev/net-next/c/a9a61c11ba4c
 
-Good: 6.18.60
-Bad:  6.18.68 (backport landed in 6.18.63; also present in 7.3.4+, not
-tested there)
-
-Reverting only 85b4bc79dde7 on top of 6.18.68 (built as an out-of-tree
-r8152.ko, everything else stock) brings the link back: carrier ~4s after
-link up, 2.5Gbps, DHCP works.
-
-Boot log, bad kernel (same on 5 consecutive boots of 6.18.68, "carrier
-on" never appears):
-
-   r8152-cfgselector 2-1: reset SuperSpeed USB device number 2 using xhci_hcd
-   r8152 2-1:1.0: Direct firmware load for rtl_nic/rtl8156b-2.fw failed with error -2
-   r8152 2-1:1.0: unable to load firmware patch rtl_nic/rtl8156b-2.fw (-2)
-   r8152 2-1:1.0 eth0: v1.12.13
-   r8152 2-1:1.0 phy-lan: renamed from eth0
-   phy-lan: Link UP                                  (systemd-networkd)
-
-Boot log, good kernel (6.18.60, same hardware/cable/port, right after):
-
-   r8152 2-1:1.0: Direct firmware load for rtl_nic/rtl8156b-2.fw failed with error -2
-   r8152 2-1:1.0: unable to load firmware patch rtl_nic/rtl8156b-2.fw (-2)
-   r8152 2-1:1.0 eth0: v1.12.13
-   r8152 2-1:1.0 phy-lan: renamed from eth0
-   phy-lan: Link UP
-   r8152 2-1:1.0 phy-lan: carrier on                 (+3.6s)
-
-On the bad kernel:
-
-   $ ip -br link show phy-lan
-   phy-lan  DOWN  9c:bf:0d:00:51:03 <NO-CARRIER,BROADCAST,MULTICAST,UP>
-
-   $ ethtool phy-lan
-   Speed: 2500Mb/s
-   Auto-negotiation: off
-   Link detected: no
-
-   $ ethtool -i phy-lan
-   driver: r8152
-   version: v1.12.13
-   bus-info: usb-0000:00:0d.0-1
-
-Changing the cable and the switch port didn't help. "ethtool -s phy-lan
-speed 1000 duplex full autoneg on" had no effect, and --set-eee returned
-EINVAL.
-
-On the good kernel, ethtool reports the same Speed: 2500Mb/s, Duplex:
-Half, Auto-negotiation: off, but Link detected: yes.
-
-Note: rtl8156b-2.fw is not installed on this system with either kernel.
-I haven't tested whether the firmware patch changes the BMSR behaviour.
-
-The commit message says it was tested on an RTL8153B only.
-
-#regzbot introduced: 85b4bc79dde7
-
+You are awesome, thank you!
 -- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-With best regards,
-Vladimir Timofeenko
 
