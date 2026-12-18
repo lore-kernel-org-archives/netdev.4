@@ -1,103 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797564530;
-	b=aoyJBxBwlsxMi2xdd8SJjHS6ltCJa4VTeJCnnj8gr1IE3PJgjkxcSF645veYX9dwKA+9
-	 ScTILQq6NhLOx2tmH7MFoEHf/XSSEY0bvDItcAImHaPRwN+HwuTxCAhgRr0EwEMkaDSJa
-	 W6lZKgvkzoscHZiK7R1uQTGhtFIWxEAnDENdjkdWOX/HhCqXy0jLXkhem7HtdF9QQ6JNy
-	 tkcRclduZmGrBo1dDsyi/TfSQx7XlxUDp8+zkZgCyj8wSWjLDYw6jl128eWEnH3d0vBZf
-	 7ZhHK7/uWUwsEddMyxvxChjndlpazwFjJprkFHNk+0tMSwY5aiNxPF5Gzj2MCFNcy2w==
+	t=1797564580;
+	b=PnuhYhQ5kqfhy8ptkhinsITI2B6j2MuvKQm0OCOxIODHnB7JUFKQmTmnUFyYKiRhxRKa
+	 tRyqdQDx1BKjlc1fUI1BVI5hin6GHDwnobT0SdXc6c21WAwynUpZEC5H6rUfLqK9I5/YP
+	 l5JovZpMhBWQYtLqIKloVduw3oJpxcy0PgYV6woz/rD+3HjrF1NuGLV3outYZNVutlQm2
+	 4Vc3YSBGygxrNqHKv5W4NVANA5jhvKMrFGkaxhbfW/Spz/6JIk0teVvqCCcjALXfZNYTd
+	 7jkWKjVvYU0f8nO2YhVpbWDqW1OVy2ghLZbYZL6kgbr0Ptrvjv4GlTg27NFBYg6BJfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797564530;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=/LIkK05Zc+GvajRB+uERUgko3web6VdhCFW+si5QLmU=;
-	b=rkJoVHngl0H1d0NEfnqeuJXRlkPpeHtX1InkVZfD4bKAaQwUTk8/w13AEPwEy+u9HoYv
-	 U1+hWrD4Iv/oKydQ1yzSOqBKpl9e0tt0Fr5nmzjaY0N3OFL255LzHCP+yZb5/jMO2GP/h
-	 f/d/0plrXEO9Mfg8BH0uv7tLof8vsC0z9xGbf3943zsqX6Flk7BkwDO0P1JXBUGy8N5ky
-	 u03IR8QAOsQPet9osa4/oEwieNWUqpwSr2+HFXaYT+pj2rml6RAsohmXBdQh4pDxCt/Kl
-	 rodnUSm81+eHjARLw92ohitLfV6whc1rSbihOfHrLR69X98ue2C3Okz4uQ9xThVZeyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797564580;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=yfJsC7rJZ2U/sDxNpLYTkRLv3qM071K6ICvO0QAFscU=;
+	b=PuppS17rDpMNKnPme46QQPEVNbz9C3pTfmJ1JBTVd6Ii3dbrzO0KkEcQMsUlvnrrNpDV
+	 55gC3l/poABbk8eSwUz8NUEpoRR0okdZ8D3k9rrAjqtFcJ0Zd1aqY7guzkA0BBWqg3Onn
+	 LbkYyA6ldZKzJOKnc1cnGMuHwe0eEuv9tqcLhsE2ynede9U6BxvTwe+5ls3IXvfUcdrjm
+	 pl5XVzZDCxt8dZ0GIQqRAOx04iU12vcmd0+G1M59DrrJ9uIVJR8GyA1lcs9hocoMnmIWK
+	 n2JQl6g5DYFSgqwq4FInMQm0NmIZ4J/ZgJQquLoQoiX01JwgjKt3REkaB6vo3DrtWmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="z8ZA/m3b";
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DJp+VpXM;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79116606A682
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 03:28:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79116606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF29606A31D;
+	Fri, 18 Dec 2026 03:29:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FF29606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z8ZA/m3b
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c567aacc198so252984866b.3
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 19:28:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797564529; x=1798169329; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/LIkK05Zc+GvajRB+uERUgko3web6VdhCFW+si5QLmU=;
-        b=z8ZA/m3b6sbnw3dvfvPY5iwdXOz26PYNJJNbdoLHqvAON6Oeh4jfRVmhLaPcV+N2tu
-         GG6EKtY6GEOqAQn7p0BTlCZXtfX6f6oKuwv91HyJTEJQGyjWumcDRjjdp2qDQzIwYhLD
-         4S8fWAQIaj9KIR5+mYNCxxY5ccYi6kdr/R3wfgCrdzBeFuG2hFFqZOawezD4NkXKqmOS
-         9DSxh69W7rk80EpI6GnANumMef5uAmkfWNomJywbpgJijxdFNoXG4TsVBYBEJ6h9WCWj
-         wTHlJdp+7RjNKvzeDQCcxa7tbtnRNzxtEW8Wb+0JlQXLjAOBxRnCpd0UyGc/l3aFbhZf
-         0j0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797564529; x=1798169329;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/LIkK05Zc+GvajRB+uERUgko3web6VdhCFW+si5QLmU=;
-        b=TtZ4g9oNNBEZO0Au1XFkgponZu7QjspN0tWVYOXErClQ0xG9BzV+ZjwhB5s1SrHwLG
-         TYmmnWnRE9AML3h8fxSBq504ZTJFBQH8RIEpyfP62FmTR2hs4k9oVD3AUh4YT/Hfnk5c
-         1mKxET117Jf7WU3r3EmKZn5i5sfl+NxWXxt5TknMxq0AEUBO3Ft4FVbC4dl89dhJQ5Sr
-         KOt/Q9P08PgT6jls0hFUY7YvlzoIu6vjUbJ/3EdBT9asKzsaOiEkz0jeEMUz+ChWZNLP
-         bpQnmvh5I8MIfI5hQIqwFF5ZIah5dBjDO623KFrUDXAU6M7GzRkBWByGbcRHTA+fmfHx
-         mMfw==
-X-Gm-Message-State: AB4q+uGivPWHk1At2LjUeqLTeFFpSOBqaf490teQuOQnnVuIMQ7SqMG3
-	btiRXqVwXByayWnd6uhlsfwvAgUqJhKuo+s52NKjL0NpHk2rduul3EY3ivVohnLXzrU=
-X-Gm-Gg: AZFdTZcsrC3C9EBegl9wQOEzSuOUvYRqcwvn45wIRHEhAB1azQ551oQhK5fG0xgV73B
-	9EQRyDIe1aBEzkw3hd0qCZYzlgEUYzVJ6+kMiGrxflOJqTsyh232M+iXDNlxTMJZ7ffbLAwmXhP
-	9FpFg+Dl0LvtSZadOY856GtvYmeM0jjQ9/MbQK1GU7X80KlJ13JJ7/wtebplPeY+rcZhZPj4mks
-	MNgGskxMkEECaiwl8v6nUzYRnZ2dtLzX/yWt90OoDfIE5Ii5fj52ZZttRQnv31+CdEFAliTGwxh
-	kznNfVVkVkR5xbIJSGZoPOKMDI6rnpxP6mC9FklheA4Y/Yre2pcstZ8UH7ex92CG+vVG+rsx7jG
-	SsQ6xpKy19yMK8iLD7KbC0Fo93VJw8MN/VaiVVYTMbLUQGQbgyqp9nxOe7Nc032q/qMP6fZ9UR0
-	F+6nYEErnT6dtk4rVuLTRD38ZLtOxesfY2cyahSJxMcvFdcWomuIMT/gIUYutNzXep0e2wNPPF9
-	Np/C4bsvPm6zCBLjWGSuOjrNsUsuD+RmQUO0kyzKx67qFgrhG7twCFfW/TWDkBOYWM6+FkD2N+G
-	vz2cQSNWh1k6zKKthPEWrNiwGEohvAygqSfih8tcbqDEP5Q+KiHOYFGEnCm9jxdeQcuE5MAvY52
-	A66gVychG7rUoUOd2HpA96r+ixOIAWaVYcNfLiGA2UUXJXJQyFFCshIDqBCB+1A==
-X-Received: by 2002:a05:6402:f22:b0:6c8:7d56:a0dd with SMTP id 4fb4d7f45d1cf-6cb35295375mr1568959a12.19.1797564528659;
-        Thu, 17 Dec 2026 19:28:48 -0800 (PST)
-Received: from devuan.lan ([46.8.7.52])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c9b89630bcsm2281186a12.23.2026.12.17.19.28.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 19:28:48 -0800 (PST)
-From: Herman Semenoff <germanaizek0@gmail.com>
-X-Google-Original-From: Herman Semenoff <GermanAizek@yandex.ru>
-To: netdev@vger.kernel.org,
-	manishc@marvell.com,
-	rahulv@marvell.com,
-	GR-Linux-NIC-Dev@marvell.com
-Cc: willemb@google.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-kernel@vger.kernel.org,
-	Herman Semenoff <GermanAizek@yandex.ru>
-Subject: [PATCH net-next v2 4/6] netxen_nic: coalesce RDS ring locking and skip idle ring cleanups
-Date: Fri, 18 Dec 2026 06:29:14 +0300
-Message-ID: <20261218032916.44339-5-GermanAizek@yandex.ru>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261218032916.44339-1-GermanAizek@yandex.ru>
-References: <20261218032916.44339-1-GermanAizek@yandex.ru>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DJp+VpXM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=yf
+	JsC7rJZ2U/sDxNpLYTkRLv3qM071K6ICvO0QAFscU=; b=DJp+VpXMDrOj3SbS6+
+	Y5nO9GtHvBDIcBeC5c6YQy++rs3KbF4emGzigf1+8RLqYzKsywvqshcqOvYvnTXS
+	4eGrn6d6hYg8hmWRp9b1ctbVFSIl/rYGGRKV/dRWnJ8eXQmhIoJy/Zzi1DZacHS2
+	H/2tuVwZZICuebHcHZCpW7YlI=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgCX13CXqCRr6IG8LA--.31398S2;
+	Fri, 18 Dec 2026 11:29:28 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Zhu Yanjun <zyjzyj2000@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH rdma-rc 0/1] RDMA/rxe: fix per-netns UDP socket lifetime races
+Date: Fri, 18 Dec 2026 11:29:26 +0800
+Message-ID: <20261218032927.18-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,111 +63,68 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PCgvCgCX13CXqCRr6IG8LA--.31398S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAr43Kr4DAF1xJrWxKrWfXwb_yoW5Arykpr
+	Z3tF9Iyrn8JF4IvFsxZr4UAryrAFZ7Ja43KF97K34fuan8uF4aqF97KF1UuFyDCrWkWayI
+	vFWUur1qkF15ZrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pR2hFnUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7hg0cmskqJi+-gAA3P
 
-Eliminate redundant spinlock acquire/release cycles on RX and TX rings:
-- Factor out netxen_post_rx_buffers_locked() and call it directly under
-  rds_ring->lock when splicing sds_ring->free_list[ring] in
-  netxen_process_rcv_ring(), avoiding an unlock followed immediately by
-  a spin_trylock().
-- Skip locking idle RDS rings (such as the jumbo ring under normal MTU)
-  via a lockless list_empty(&rds_ring->free_list) hint inside
-  netxen_post_rx_buffers_nodb().
-- Return early from netxen_process_cmd_ring() before taking
-  tx_clean_lock when sw_consumer == le32_to_cpu(*tx_ring->hw_consumer).
+Hi,
 
-Tested on HP NC375T (NetXen NX3031, PCIe 81:00.0, eth2, 1000Mb/s Full)
-against an OpenWrt 24.10.5 MIR3G (MT7621 MIPS) at 192.168.5.1:
-  10s 4-stream: Stock RX4 649 Mbps -> After 674 Mbps (TX4 905 -> 922)
-  6s 1-stream:  TX1 642, RX1 393, RX4 635 Mbps (single-stream swing on
-  the 2-core MT7621 peer is within run-to-run noise).
+The per-network-namespace RoCEv2 UDP socket shared by all rxe devices in
+a namespace can be freed while another "rdma link add" is taking a
+reference to it.  KASAN reports a slab-use-after-free in rxe_net_init()
+when "rdma link delete" races with "rdma link add"; the socket is freed
+by the RCU callback queued from inet_release() in rxe_net_del().
 
-Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
----
- .../ethernet/qlogic/netxen/netxen_nic_init.c  | 33 ++++++++++++++-----
- 1 file changed, 25 insertions(+), 8 deletions(-)
+The code used sk->sk_refcnt as a device counter: rxe_ns_pernet_sk4/6()
+dropped rcu_read_lock() before returning the socket, rxe_net_ipv{4,6}_init()
+then called sock_hold() outside RCU, and rxe_sock_put() decided whether to
+release the socket from an unsynchronized refcount_read(&sk->sk_refcnt)
+check.  Besides the KASAN UAF, the same race can leak an unhashed socket
+or leave the new device without a receive socket.  Transient sk_refcnt
+holders (sock_diag, BPF UDP iterators) and dellink racing
+NETDEV_UNREGISTER for the same device also unbalance the count.
 
-diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-index a1e4472161d5..b94871cd3ae5 100644
---- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-+++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-@@ -28,9 +28,12 @@ static unsigned int crb_addr_xform[NETXEN_MAX_CRB_XFORM];
- 
- #define NETXEN_NIC_XDMA_RESET 0x8000ff
- 
-+static void
-+netxen_post_rx_buffers_locked(struct netxen_adapter *adapter,
-+			      struct nx_host_rds_ring *rds_ring);
- static void
- netxen_post_rx_buffers_nodb(struct netxen_adapter *adapter,
--		struct nx_host_rds_ring *rds_ring);
-+			    struct nx_host_rds_ring *rds_ring);
- static int netxen_p3_has_mn(struct netxen_adapter *adapter);
- 
- static void crb_addr_transform_setup(void)
-@@ -1719,10 +1722,11 @@ netxen_process_rcv_ring(struct nx_host_sds_ring *sds_ring, int max)
- 			spin_lock(&rds_ring->lock);
- 			netxen_merge_rx_buffers(&sds_ring->free_list[ring],
- 						&rds_ring->free_list);
-+			netxen_post_rx_buffers_locked(adapter, rds_ring);
- 			spin_unlock(&rds_ring->lock);
-+		} else {
-+			netxen_post_rx_buffers_nodb(adapter, rds_ring);
- 		}
--
--		netxen_post_rx_buffers_nodb(adapter, rds_ring);
- 	}
- 
- 	if (count) {
-@@ -1745,6 +1749,9 @@ int netxen_process_cmd_ring(struct netxen_adapter *adapter)
- 	int done = 0;
- 	struct nx_host_tx_ring *tx_ring = adapter->tx_ring;
- 
-+	if (tx_ring->sw_consumer == le32_to_cpu(*tx_ring->hw_consumer))
-+		return 1;
-+
- 	if (!spin_trylock_bh(&adapter->tx_clean_lock))
- 		return 1;
- 
-@@ -1864,17 +1871,14 @@ netxen_post_rx_buffers(struct netxen_adapter *adapter, u32 ringid,
- }
- 
- static void
--netxen_post_rx_buffers_nodb(struct netxen_adapter *adapter,
--		struct nx_host_rds_ring *rds_ring)
-+netxen_post_rx_buffers_locked(struct netxen_adapter *adapter,
-+			      struct nx_host_rds_ring *rds_ring)
- {
- 	struct rcv_desc *pdesc;
- 	struct netxen_rx_buffer *buffer;
- 	int producer, count = 0;
- 	struct list_head *head;
- 
--	if (!spin_trylock(&rds_ring->lock))
--		return;
--
- 	producer = rds_ring->producer;
- 
- 	head = &rds_ring->free_list;
-@@ -1904,6 +1908,19 @@ netxen_post_rx_buffers_nodb(struct netxen_adapter *adapter,
- 		NXWRIO(adapter, rds_ring->crb_rcv_producer,
- 				(producer - 1) & (rds_ring->num_desc - 1));
- 	}
-+}
-+
-+static void
-+netxen_post_rx_buffers_nodb(struct netxen_adapter *adapter,
-+			    struct nx_host_rds_ring *rds_ring)
-+{
-+	if (list_empty(&rds_ring->free_list))
-+		return;
-+
-+	if (!spin_trylock(&rds_ring->lock))
-+		return;
-+
-+	netxen_post_rx_buffers_locked(adapter, rds_ring);
- 	spin_unlock(&rds_ring->lock);
- }
- 
--- 
-2.55.0
+This patch tracks the attached rxe devices explicitly instead of using
+sk_refcnt as a device counter.  The first device attached to a namespace
+creates the UDP sockets; the last detach removes them after
+synchronize_rcu().  Detach is idempotent and is also called from
+rxe_dealloc() and the namespace exit path.  rxe_find_route6() uses the
+IPv6 socket only inside an RCU read-side section.
+
+The bug was introduced by 13f2a53c2a71 ("RDMA/rxe: Add net namespace
+support for IPv4/IPv6 sockets").  An earlier follow-up addressed route
+lookup versus dellink ordering; this patch addresses the remaining
+socket reference/lifetime handling.
+
+Testing (v7.4-rc4, QEMU, KASAN_INLINE + RDMA_RXE + DUMMY + IPv6):
+- Unpatched baseline with the original test-only msleep in
+  rxe_net_ipv4_init(): KASAN slab-use-after-free in rxe_net_init() during
+  concurrent rdma link add/delete; the error-path test t04 C also fails
+  its teardown invariant.
+- Patched kernel with PROVE_LOCKING, PROVE_RCU, DEBUG_ATOMIC_SLEEP,
+  DEBUG_LIST and DEBUG_KMEMLEAK enabled: t01, t02 and t04 pass without
+  lockdep/RCU/KASAN/refcount reports and with kmemleak clean.
+- t03 netns teardown with rping traffic passes on the KASAN build; under
+  the full lockdep config the shared mode completed with 0 failures.
+- ipv6.disable=1: t01 and t03 pass; t01 also passed 20 iterations without
+  any debug delay.
+- CONFIG_RDMA_RXE=m: module build, insmod, device create/delete and rmmod
+  completed without warnings.
+
+Thanks,
+Shirong Zhao
+
+Shirong Zhao (1):
+  RDMA/rxe: fix per-netns UDP socket lifetime races
+
+ drivers/infiniband/sw/rxe/rxe.c       |   7 +-
+ drivers/infiniband/sw/rxe/rxe_net.c   | 146 +++++-----------------
+ drivers/infiniband/sw/rxe/rxe_net.h   |   2 +-
+ drivers/infiniband/sw/rxe/rxe_ns.c    | 174 +++++++++++++++++++-------
+ drivers/infiniband/sw/rxe/rxe_ns.h    |  15 +--
+ drivers/infiniband/sw/rxe/rxe_verbs.h |   4 +
+ 6 files changed, 162 insertions(+), 186 deletions(-)
 
