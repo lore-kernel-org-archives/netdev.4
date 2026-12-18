@@ -1,104 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797564432;
-	b=Z6+GWKYSO3AgDyBeQT3li1AdOjaUo7Rsl+jzq6u1XWaRhtHp3ZXqDBDFPEh+xlWlVyQT
-	 0a/N/psMgBP6AhEVJ1SMkeCsqJmzmaVxBU3xKd1MUvJ/2mMGlZFDUvaJvYmBZaiQ5xNHk
-	 v45HgC0KeVmmMifbPmrb5lbihQ2bfQ1Tti516X5sR1S3pp7xcDickVAnhg8VQ7FrHiCsV
-	 OKfBmsgvUUo2x37OpsLMRZnnskzA1hkaat+JRQaa7HYpr3DjN7UlItGXuLkxlJUOeZEUv
-	 khTJ5Rijiuql13iRjtFIKEUBeQAZFfmE0efz+rOnwVdVOoalsdcoJfT8Gn/r0U4DQlw==
+	t=1797564444;
+	b=Nlcz1OGAzV6hht9AI5S3lmw/e4oIvMYPFPBy/be8QGglwS+OLpTWi5BfO/Uzuiu8FpTw
+	 XUxqYAZDCM4YDWqsGZ09ba8Ac4NuDhp3LbUe0Eu0LgGrXf8ASlaOBgNUdW1OZqp7E1r7D
+	 xRm6iq4rDIu5/Gb7XrmEy31d5ZYrXOJx1ZhHiS99xQAfRsCRqYnX2T8eVno4qdcGv9Eiw
+	 LADoC/hSGCvw0kdghIU7gqdVf6PJHzpovYMdbGLM4MTHhCkv1KMsevOw6pxfs6KYthcWR
+	 JMhi4mSB8+nJhn4PuGf08K/9yKdt1Tc5Ckzyei9rPlb7192W5/vfnX39GuZxNO1OXPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797564432;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=b6FPhGXd+4ne8LPh0UKZhI8BuORBJAnTWd2fY7Vvscw=;
-	b=P3GVvEisCpexHs/Yfpp2/bqWDqAElFehgGbNmfGKNJ7rNfMjzTGEAHREb6S7HqnXWhGa
-	 lNVLmSi/PEKnTdoRaVwFUGURc0jcqmJm1NysoTF6gbF9vYosTZFPF8MTahOFVXQEvR5of
-	 sgumnBobQ4XMThknMfHHqDEj3KohPwjkus537fsRiTDGyk5B0uQRbWGcyWsLCc2ottG+A
-	 9jA99KfRX3Rc88KJC4SPR5vDIRozyQFwL32Ahp2OEqj/wJGiRVO1AFe49OsKfQ8AqtTcn
-	 8f6v3NZTk9XnKRznsWWmzTbNrO/v/njsRnHSQ3QH+1zRde4/P2kVbb1nuttzanmu4OQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797564444;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
+	 X-QCInternal:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=qC+S+8G6TRjT8chfxyVqZCq23aVHHjijSOAJ7GKat6s=;
+	b=v0YlAz+zJXXkD8QXUV5BwZA1pvA99TLFH6XLxhdLfG0ZhNMyaV3Ct0qBwyi37ETF7LIW
+	 sbUBGmi4dw4sUwB4jvvDhD0yH/tkE9ZoYcdl7b4+HG/tv62uPEj+eRdXCBdayXGAXtnVq
+	 hUvLyk1JnObtfnoUA1lenLhSawX/25jlwfqYgj9Uf+/AGVacTEcIfQFvNwURJVrr1/6g+
+	 YT1aaFkyunnkoqj5s2Ec1V+wqBXtpYx4D8E/oGuZg7PcYtDdOpLmVElSyhEw17drKf/9Y
+	 HiWeqaZluFp0qguZhtbDll4U1dMUYVqvyni0s9Z2DFJMPxB0yHhlwVR3yQsRZEwZn3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="f/Q5STLH";
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MaNRhC7M;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E77AF606A32C
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 03:27:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E77AF606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BDC1606A31D;
+	Fri, 18 Dec 2026 03:27:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BDC1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f/Q5STLH
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-386ab9ab619so2479908eec.1
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 19:27:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797564431; x=1798169231; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b6FPhGXd+4ne8LPh0UKZhI8BuORBJAnTWd2fY7Vvscw=;
-        b=f/Q5STLHwqSv2oP//biGxjOuJNl1K6CRroMDnKt/DwzxGHLDNPCy0LTDhxsLnoNNbq
-         ynP5bw7otSfNPItc/Mf7flJ51qmO1oCsoBNc6VjcBwDmqD9WbA4VIK6sN8r9W4PACXQv
-         2a6Le9a8n8bGwIKinMiSwk7Zxk2l/d9dQruaaQthAXG7Vs1FK098FTrkw10oJ8XmtJoT
-         p5FGWFREw8KEt2SvBien23PYFtl+L0OCtsFcdnjHqMTRFPPqYneqarupn90Kf5CuU9zF
-         8BnJB2sDpYhD9uvmvOsqJ1H5aYrpBVQQoPSINtLgF9astX2bAD1lThPuDfEcEqC9UBh1
-         MYMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797564431; x=1798169231;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b6FPhGXd+4ne8LPh0UKZhI8BuORBJAnTWd2fY7Vvscw=;
-        b=zy4VGBQYrq+Fg4toefG0wiQoRveF92QOST36jl1BAA/ujtWNUEVo94g+qhm4XX4eTk
-         iZ07oi2gi8uys2KwGqme2eWwLETxgQjADfmBhVfqDYZyxSL8L6g1dHwuk8987ngyFE1l
-         1AhI56KpFAiHwJxy11lbrJQTdQs09EELQ2XqtPq6/UJ+qtSWprJxkA4548M0d88ixLqO
-         iK8CahkYYhEFPue0umgAvSpc/H0K0xZh1+YUy7sN4bvvfryZVDmIG2/d7LSg5iR4AQop
-         ET7x6h53xtngUZ6SCgnpEcxRhTTGFGLEA/LioPRJc9EI98aShEotDgR57MR9qn52UliA
-         ZUNw==
-X-Gm-Message-State: AB4q+uHj9uH9NoLjAATq/H7PZ9ffpMwDBn6Dk/sYkYuTfY+/Zxbjs2o0
-	topFdz5+fJnQpfhdDFkxrnSX4UhU7HIJgzYMYfJz8jrmmL7Bv5Td7ruD
-X-Gm-Gg: AZFdTZf6FRFIa+je2tYanW9RjnZtuh6CuTFV0QZB5zgtD/tQqyNeXfnKYimlbU6THNt
-	3PB73xwC7y7SlNa0y7Zj4WSyYttE4MKQjBHFDhVzQ7LBNJsV/U9rxJ9rWOdWSDPj1uqrzFofXS3
-	B0C0VEv0DoToMEW3b+onLOjYQ35W3PEKBWkWFxxPYYrhJHIl6Ck7xEeNg7ClAHltyLjMlxk/uKv
-	bznphpvTxyVra8LASItXmpjkh8HCBRzmODvexTaBm8nJVpNbvZKGfjjNyGNncn3BOyIw5qq1PuU
-	uBRI1vG4kan5LnlSSuEIin15NyJ4OnZHhhzmaFj0+UjsU+OTW1vqGJa2j3mTz532i0zv4c2CrZh
-	Cr3RvutT9QVXuuM2R1Zuxbp6tk7G5ymf+H/tUK2ng/hzzQ46Qtqp5S1V90tdibtdfWtqRdH0r9H
-	xSCeP76aSJcQqaTTZLO3fjZveIgZoQfXf5YL5FlhdbllBCSLCdUkhEcLz88suG01CElojpjIy3i
-	CRBYjNeKl4ebTSIWY0lsBKk1xffN8ytTYynXPE044gkREmkqxyLQ0XEtGDj6luX64RbcgwjT9a7
-	e8siX4tk0/dwS8PXKo/f+brVeGq6CH0mbVATOykJno7PwL/aBsDtqCGoxrvxb0N/MeTFafRAr3Y
-	zZxhu1A+GM5jhHCkdOqzwbSAbPisb6JX+bPjmqPyGzw==
-X-Received: by 2002:a05:7301:e22:b0:386:b070:6f1c with SMTP id 5a478bee46e88-38a72670a66mr5311509eec.21.1797564430810;
-        Thu, 17 Dec 2026 19:27:10 -0800 (PST)
-Received: from cmgs-mbp14.turtle-clownfish.ts.net ([116.88.205.165])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a003basm23536505eec.14.2026.12.17.19.27.05
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 19:27:10 -0800 (PST)
-From: Zhefu Peng <ilskdw@gmail.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	kuniyu@google.com,
-	mschiffer@universe-factory.net,
-	nicolas.dichtel@6wind.com,
-	willemb@google.com,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net v7 RESEND 2/2] selftests: net: add a test for vxlan snooping moving a MAC
-Date: Fri, 18 Dec 2026 11:27:02 +0800
-Message-ID: <20261218032702.21626-1-ilskdw@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <179746740266.3147.2475547361357345179@kernel.org>
-References: <20261213152746.1354-3-ilskdw@gmail.com> <179746740266.3147.2475547361357345179@kernel.org>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MaNRhC7M
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHNu5ME981606;
+	Fri, 18 Dec 2026 03:27:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=qC+S+8G6TRjT8chfxyVqZCq23aVHHjijSOA
+	J7GKat6s=; b=MaNRhC7M6VMqVkHYeZHKAtYAFfwNi00O58qBBt/OQpdJbZDM4GH
+	LpHYb+RK9/uTPIOvpuRh2+nVUr+oYa2o+fogZTl5H+lhIvX+eYK1GXnqPqygBIE4
+	c/ctl6Uun+5icU6Du+TzjqHZMW5UI82cki0+IK3nBD8APsxs2/5IOAJ5Fs48a7nq
+	Kn+OvAiVttgBpVe3j2gIiw21PhnnujCtHT0Svi65Wc4gy7nYR9/aREXIkrXWNWrE
+	zuslJewgzuppAgzcjtytumIdrTPwFpTzBbdFTl/K4xZK7IVQUFQcdKKxr8TD4cHF
+	WzsEijKWvdxTJysxKcCm0ntlQplb8Anm6Mg==
+Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7a9jrb-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 03:27:08 +0000 (GMT)
+Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
+	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3R5XM2494444;
+	Fri, 18 Dec 2026 03:27:05 GMT
+Received: from ap-kernel-sh03-lnx.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
+	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BI3R58f2494311
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 03:27:05 +0000 (GMT)
+Received: from ap-kernel-sh03-lnx.qualcomm.com (localhost [127.0.0.1])
+	by ap-kernel-sh03-lnx.qualcomm.com (Postfix) with ESMTP id 357014055A;
+	Fri, 18 Dec 2026 11:27:05 +0800 (CST)
+From: Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
+To: netdev@vger.kernel.org
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+        davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+        pabeni@redhat.com, Jose.Abreu@synopsys.com,
+        maxime.chevallier@bootlin.com, shengchao.guo@oss.qualcomm.com,
+        bartosz.golaszewski@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
+        Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
+Subject: [PATCH net v2] net: pcs: xpcs: wait for USXGMII rate adapter reset
+Date: Fri, 18 Dec 2026 11:27:00 +0800
+Message-ID: <20261218032700.1024695-1-zhangfei.gao@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,9 +85,88 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Authority-Analysis: v=2.4 cv=feo4WEQF c=1 sm=1 tr=0 ts=6b24a80c cx=c_pps
+ a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8 a=H0TN49Mb7dIJbRlyj1MA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAxMyBTYWx0ZWRfX4vPAdkwbrIAH
+ NvEb1mqvdpjOvCFQ11gB6MaXhjS4hLkOKVdhmVkJs9MpIWo7yZqvgqVqf3TUO/8aq5i1sw4LdTl
+ nHkxE5ZmJsfj54AMd6esmxAavdjpp70=
+X-Proofpoint-GUID: CGbvT5hbAyupS9DfaXy8VVi7pjMv5XmI
+X-Proofpoint-ORIG-GUID: CGbvT5hbAyupS9DfaXy8VVi7pjMv5XmI
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAxMyBTYWx0ZWRfX8slQtC75FgwV
+ zTKeQjtaD/18eajCiPCO4+UugX5MUJLJwuUTJTLpANgkL21d9ddxPeeyjgyhr8ycMDerRmKclao
+ T2xTMa9M+FrBUwOH1Yh/JwkUq7Kw1Q8UNBqE8TDgWHOfHv3g10n8W9ecw5Ei3V4lvx1ytbqgpxs
+ fccY49mX8n7Zobox92BfLxeK+yUdeSveJAXUFD6diAtYbnjZv0dSMh0GJB02PXfENrhuy7nyzcU
+ hqRviEuHNRwlixyyIptiJc7/2zS44nJakHSTjc80t2BHW//I6auqoIGj5ttxiy74TFjE276CcM/
+ gsxJR/DZM6qyxtALlPsxVpAGk2E+PXKyv+lRbx0l7tLP6U2cby/VQmAh3bdd05N/ytWXL5lK6Xl
+ WHdNQ3jhHmpvJJrI2hkx3JwXgjgVyWZjffeczYoQFQXaAPZIuqZSwlTyRfGb8IlRGG6+sRoLB1s
+ j4Q3g47khjBYIkV4a9Q==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_07,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 spamscore=0 bulkscore=0 adultscore=0
+ lowpriorityscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180013
 
-> [Severity: Medium]
-> Can CPU end up empty or set to text that is not a CPU id here?
+xpcs_link_up_usxgmii() sets USRA_RST and returns immediately.  The DWC
+XPCS databook 3.41a, section 7.6, step 18, requires software to wait for
+this bit to self-clear before continuing the USXGMII link-up sequence.
 
-Yes. v8 reads Cpus_allowed_list from /proc/self/status and skips the
-cached-route case unless the first entry is a number.
+Without the wait, the PHY and PCS can report a valid link while the rate
+adapter data path is not ready.  This was observed with an AQR113C on
+Qualcomm Nord: the link came up at 100Mbps/full duplex, but the receive
+counter remained at zero and traffic failed.
+
+Poll USRA_RST after setting it and use the existing error path for read
+errors and timeouts.  Waiting for reset completion restores receive
+traffic on the affected system.
+
+Fixes: fcb26bd2b6cab ("net: phy: Add Synopsys DesignWare XPCS MDIO module")
+Signed-off-by: Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
+---
+
+v2: add target tree (net) to the subject prefix (Maxime)
+
+ drivers/net/pcs/pcs-xpcs.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/pcs/pcs-xpcs.c b/drivers/net/pcs/pcs-xpcs.c
+index 6466e0ff2a98..2a46ed5226a1 100644
+--- a/drivers/net/pcs/pcs-xpcs.c
++++ b/drivers/net/pcs/pcs-xpcs.c
+@@ -357,7 +357,7 @@ static int xpcs_read_fault_c73(struct dw_xpcs *xpcs,
+ 
+ static void xpcs_link_up_usxgmii(struct dw_xpcs *xpcs, int speed)
+ {
+-	int ret, speed_sel;
++	int ret, speed_sel, val;
+ 
+ 	switch (speed) {
+ 	case SPEED_10:
+@@ -397,6 +397,16 @@ static void xpcs_link_up_usxgmii(struct dw_xpcs *xpcs, int speed)
+ 	if (ret < 0)
+ 		goto out;
+ 
++	ret = read_poll_timeout(xpcs_read_vpcs, val,
++				val < 0 || !(val & DW_USXGMII_RST),
++				1000, 100000, true, xpcs, MDIO_CTRL1);
++	if (val < 0) {
++		ret = val;
++		goto out;
++	}
++	if (ret < 0)
++		goto out;
++
+ 	return;
+ 
+ out:
+-- 
+2.43.0
+
