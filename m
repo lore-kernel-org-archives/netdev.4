@@ -1,54 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618043;
-	b=b4ZCW/GykjkM+au5IRg3KnKeSHn8pI4wB0XF0p4xJq+XJUOMhEzErPuGHXHyV3+qm30z
-	 qBVULm2NHxbPVVYAAMZcxArOZtszpzZVwkExkD9NZAOI8QBNWNuzJKKaBf98X/LTXIKvI
-	 Wts6Sd4ZV40apcxr7UCJmnmsOUXKwtgdhFzechihDemXKgbK0sWrIbsoLmI5GQdZ1J+Vr
-	 tHAC0FEW9AGeGnDlB1dntcANvzj45fXBVO32zLi7ga7OdYn3woAHkqiSFcOMvPCzrBzKC
-	 tuYSUUfq/t2P1QQk/4Pl4P3ROYUg1ndZtvjYBy1SyF1fxUkC79uqvggRilQ0XSHeh7Q==
+	t=1797618154;
+	b=uetFcsRAFFzdFDjtkyvSFmhScujNtYEyHOr+iFsIPKR7FlHEl4mJjdDnzkAHxLtyjsny
+	 Hn3irT3u6W2T3WoSk25NUNhYUZ3yq/mBZeZsL30a/qzQLSuqDobwl0AJ7d019lvpH1oHI
+	 0MSX0/MBgLdBMZm1NdULxHpIVQPcDO6Zjxm1itPZ5QXyRdPS9r6QP63n+RiD+0yxUPt+I
+	 92s/lvQebfhHGRZuypBZMKXwQLy4ki4HxLi8J2c9ruecjiZ2c2acjUh6tnXWeAyE039HG
+	 R2TPmvgMkX8bTKHJE9neWL6oxoPJEbOqcWDKiz7TaG905Bb1o5TzUotRs+RR4qY39YQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618043;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vCnT41KexIRHg/UK127xazuGEHeehmLK6aGI3JoUbcQ=;
-	b=Qor9t/cgp8QIM9IyZDzyWWkyq17bWLnTeEtvWNEX7scFrlfn/PGsKY9y1v7zfmh+dO8u
-	 aAwgjHshqKGXwWTMQGQGJ+ckTuW+uEdfTIvPwFjxzC+Z8lp8N9YBl9YOnnS6vPV2+HgqV
-	 uImv3OtDiW6ANx0AEZCXYFvi6fyqKuaWOuo9v/6qoBftCQ2HsdXDwl1NZW/OXyU235bBK
-	 yL77NibkZEpS3YRIrbdfd2krF0NKBctcUQ2MIxy+7CZMiR1iphArYlebKSQpxmjMpJlaW
-	 edMkruXvS71faTQ+cAISkMW/lXboZ+FFb64i4cbNJ2nSKWr4l8SkOO1oklXaDj4MvvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618154;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=m5D4EZz2fAg5zrjKQ/p8lXuyTddMcJgashmjNhS1VZk=;
+	b=gZ3058yrRacdrTx5kM31eMmtFjl1fCqMNmL3AMVDTuHqlINYX7QL0rtzlMFdIZrVSvGL
+	 8Ypg6H0G9fYpf5G5d89KTAkSXejacHw+FWzrlT0JbNxgQOSDLy+a6FKtY55akY7m3LjUZ
+	 daTwRApMF3nLqXjyP8MtUuj1tQU+SPzUK/r4UeH8FHtbsH0OfjJRcN9WnsZgpA/j4DHeY
+	 8v4BsXK/dF5FoA6KDc2lvgpFxUB8qT33z1ytqWO5LQY6CZfxbCIs+ZwtnomeUyuQLWWcG
+	 hLkDo2WbhIe50p+15G1UjkSjYqma3sO2uuTq7V06KiHeeuno+Hx18seMsjZdnvjoeAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rxqQi3Km;
-	arc=none smtp.remote-ip=95.215.58.118
-Received: from mta1.migadu.com (out-118.mta1.migadu.com [95.215.58.118])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N19Pk9am;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57AAD606A32D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 18:20:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57AAD606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF770606A32D;
+	Fri, 18 Dec 2026 18:22:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rxqQi3Km
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=DqGKUsH7JlqwH8QdKl3nGRfXLusRq0iThV5/k4WI3Lo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797618040; v=1; x=1798222840;
- b=rxqQi3Km7kaJkka/zt1W5h9Z0wrmT9RgKru4AmqmTT8aHuK7lVsDOvDSTFem8/a9IE+fxNwN
- M+2kqmL4HwxcGLs87VHf0JtL/mhWizumeqjL5Gjn1zw6t++pLCRh9sNP1vazJ4YR1Vl6TVgOtj/
- gZ5w4xrekfSPy4kMmaie7B8Y=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 487b6b39c75b3ee2;
-	Fri, 18 Dec 2026 18:20:35 +0000
-X-Mizu-Trace-ID: 487b6b39c75b3ee2
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <bdfe9cb7-cc38-4d52-a8a1-c185ba6dad3e@linux.dev>
-Date: Fri, 18 Dec 2026 18:20:30 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N19Pk9am
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 166631F000DB;
+	Fri, 18 Dec 2026 18:22:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797618154;
+	bh=m5D4EZz2fAg5zrjKQ/p8lXuyTddMcJgashmjNhS1VZk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=N19Pk9amuCFb9C8do/6ZuTQ1BkCpuEzwTt93kL1WKVM1CEaNkmxSGCfwg4mb2pJNe
+	 jVbG1c83vNvEO5zjnrFfySUDPpD+pi72+kbktC8lnhCHDPAiSA8T9DxSqpkwKLhPbJ
+	 /Mb9KLG1x0GRZuk8dly2GsYwNliCGt1WQnMGYfQeeZovPDy1HG2GdaaFg3Pq7lUfen
+	 Z7ab0/coVEImBKYO5QgqdBRKK9gF/hril506oeFn/8IDjGnaigJCtTqwmVHt3lAFOR
+	 Tn3n5b3D8xhZG8lR7nsD4ftEedKMuZQ6fzo0YxrtTO5bIk3FjYPi0pocyxEDwDbodp
+	 CSQgr44+HMG9A==
+Subject: Re: [PATCH net-next v10 1/4] net: dql: add completion coalescing for
+ software interfaces
+From: netdev-bot+sashiko@kernel.org
+To: simon.schippers@tu-dortmund.de
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, j.koeppeler@tu-berlin.de,
+ wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
+ david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, bpf@vger.kernel.org, carges@cloudflare.com,
+ mfreemon@cloudflare.com, toke@toke.dk, leitao@debian.org,
+ kernel-team@cloudflare.com
+Date: Fri, 18 Dec 2026 18:22:32 +0000
+Message-ID: <179761815264.3147.4673715442335717704@kernel.org>
+In-Reply-To: <20261214164113.34508-2-simon.schippers@tu-dortmund.de>
+References: <20261214164113.34508-2-simon.schippers@tu-dortmund.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,278 +71,188 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 7/8] sfc: support external timestamping
-To: Alex Austin <alex.austin@amd.com>, Andy Moreton <andy.moreton@amd.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Richard Cochran <richardcochran@gmail.com>
-Cc: netdev@vger.kernel.org, linux-net-drivers@amd.com
-References: <20261217-sfc_extts_upstream-v1-0-ea14ecbedc61@amd.com>
- <20261217-sfc_extts_upstream-v1-7-ea14ecbedc61@amd.com>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261217-sfc_extts_upstream-v1-7-ea14ecbedc61@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 17/12/2026 21:52, Alex Austin wrote:
-> Add support for the external timestamping pin. Support EXTTS enablement
-> and pass HW_PPS MCDI events to the PTP core.
-> 
-> Signed-off-by: Alex Austin <alex.austin@amd.com>
-> Reviewed-by: Andy Moreton <andy.moreton@amd.com>
-> ---
->   drivers/net/ethernet/sfc/mcdi.c |   1 +
->   drivers/net/ethernet/sfc/ptp.c  | 147 +++++++++++++++++++++++++++++++++++-----
->   2 files changed, 131 insertions(+), 17 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/sfc/mcdi.c b/drivers/net/ethernet/sfc/mcdi.c
-> index a8ddacd6b8d4..afb0b225ea62 100644
-> --- a/drivers/net/ethernet/sfc/mcdi.c
-> +++ b/drivers/net/ethernet/sfc/mcdi.c
-> @@ -1337,6 +1337,7 @@ void efx_mcdi_process_event(struct efx_channel *channel,
->   		/* MAC stats are gather lazily.  We can ignore this. */
->   		break;
->   	case MCDI_EVENT_CODE_PTP_PPS:
-> +	case MCDI_EVENT_CODE_HW_PPS:
->   		efx_ptp_event(efx, event);
->   		break;
->   	case MCDI_EVENT_CODE_PTP_TIME:
-> diff --git a/drivers/net/ethernet/sfc/ptp.c b/drivers/net/ethernet/sfc/ptp.c
-> index 692a6b14ba9c..9c33df719aff 100644
-> --- a/drivers/net/ethernet/sfc/ptp.c
-> +++ b/drivers/net/ethernet/sfc/ptp.c
-> @@ -272,9 +272,11 @@ struct efx_ptp_rxfilter {
->    * @phc_lock: Serializes PHC commands and synchronization, and protects
->    *	      @current_adjfreq
->    * @phc_clock_info: Registration structure for phc device
-> + * @pin_config: Description of the pin exposed through @phc_clock_info
->    * @pps_work: pps work task for handling pps events
->    * @pps_workwq: pps work queue
->    * @nic_ts_enabled: Flag indicating if NIC generated TS events are handled
-> + * @hw_pps_requested: Set when EXTTS has been requested through the PHC.
->    * @txbuf: Buffer for use when transmitting (PTP) packets to MC (avoids
->    *         allocations in main data path).
->    * @good_syncs: Number of successful synchronisations.
-> @@ -330,9 +332,11 @@ struct efx_ptp_data {
->   	struct ptp_clock *phc_clock;
->   	struct mutex phc_lock;
->   	struct ptp_clock_info phc_clock_info;
-> +	struct ptp_pin_desc pin_config;
->   	struct work_struct pps_work;
->   	struct workqueue_struct *pps_workwq;
->   	bool nic_ts_enabled;
-> +	bool hw_pps_requested;
->   	efx_dword_t txbuf[MCDI_TX_BUF_LEN(MC_CMD_PTP_IN_TRANSMIT_LENMAX)];
->   
->   	unsigned int good_syncs;
-> @@ -356,6 +360,8 @@ static int efx_phc_settime(struct ptp_clock_info *ptp,
->   			   const struct timespec64 *e_ts);
->   static int efx_phc_enable(struct ptp_clock_info *ptp,
->   			  struct ptp_clock_request *request, int on);
-> +static int efx_phc_verify(struct ptp_clock_info *ptp, unsigned int pin,
-> +			  enum ptp_pin_function func, unsigned int chan);
->   static int efx_ptp_insert_unicast_filter(struct efx_nic *efx,
->   					 struct sk_buff *skb);
->   
-> @@ -814,6 +820,34 @@ static int efx_ptp_disable(struct efx_nic *efx)
->   	return rc;
->   }
->   
-> +static int efx_ptp_hw_pps_enable(struct efx_nic *efx, bool enable)
-> +{
-> +	MCDI_DECLARE_BUF(inbuf, MC_CMD_PTP_IN_PPS_ENABLE_LEN);
-> +	struct efx_ptp_data *ptp_data = efx->ptp_data;
-> +	MCDI_DECLARE_BUF_ERR(outbuf);
-> +	int rc;
-> +
-> +	lockdep_assert_held(&ptp_data->phc_lock);
-> +
-> +	/* The function that registered the PTP clock owns PPS input */
-> +	if (!ptp_data->phc_clock)
-> +		return -EPERM;
-> +
-> +	MCDI_SET_DWORD(inbuf, PTP_IN_OP, MC_CMD_PTP_OP_PPS_ENABLE);
-> +	MCDI_SET_DWORD(inbuf, PTP_IN_PPS_ENABLE_OP,
-> +		       enable ? MC_CMD_PTP_ENABLE_PPS : MC_CMD_PTP_DISABLE_PPS);
-> +
-> +	rc = efx_mcdi_rpc_quiet(efx, MC_CMD_PTP, inbuf, sizeof(inbuf),
-> +				outbuf, sizeof(outbuf), NULL);
-> +	rc = (rc == -EALREADY) ? 0 : rc;
-> +	if (rc)
-> +		efx_mcdi_display_error(efx, MC_CMD_PTP,
-> +				       MC_CMD_PTP_IN_PPS_ENABLE_LEN,
-> +				       outbuf, sizeof(outbuf), rc);
-> +
-> +	return rc;
-> +}
-> +
->   static void efx_ptp_deliver_rx_queue(struct sk_buff_head *q)
->   {
->   	struct sk_buff *skb;
-> @@ -1544,19 +1578,21 @@ static void efx_ptp_cleanup_worker(struct work_struct *work)
->   }
->   
->   static const struct ptp_clock_info efx_phc_clock_info = {
-> -	.owner		= THIS_MODULE,
-> -	.name		= "sfc",
-> -	.max_adj	= MAX_PPB,
-> -	.n_alarm	= 0,
-> -	.n_ext_ts	= 0,
-> -	.n_per_out	= 0,
-> -	.n_pins		= 0,
-> -	.pps		= 1,
-> -	.adjfine	= efx_phc_adjfine,
-> -	.adjtime	= efx_phc_adjtime,
-> -	.gettime64	= efx_phc_gettime,
-> -	.settime64	= efx_phc_settime,
-> -	.enable		= efx_phc_enable,
-> +	.owner			= THIS_MODULE,
-> +	.name			= "sfc",
-> +	.max_adj		= MAX_PPB,
-> +	.n_alarm		= 0,
-> +	.n_ext_ts		= 1,
-> +	.n_per_out		= 0,
-> +	.n_pins			= 1,
-> +	.pps			= 1,
-> +	.supported_extts_flags	= PTP_RISING_EDGE | PTP_STRICT_FLAGS,
-> +	.adjfine		= efx_phc_adjfine,
-> +	.adjtime		= efx_phc_adjtime,
-> +	.gettime64		= efx_phc_gettime,
-> +	.settime64		= efx_phc_settime,
-> +	.enable			= efx_phc_enable,
-> +	.verify			= efx_phc_verify,
->   };
->   
->   /* Register a PHC, if this is the function that owns the clock */
-> @@ -1575,6 +1611,13 @@ static int efx_phc_init(struct efx_nic *efx)
->   		return -ENOMEM;
->   
->   	ptp->phc_clock_info = efx_phc_clock_info;
-> +
-> +	strscpy(ptp->pin_config.name, "pps_in");
-> +	ptp->pin_config.index = 0;
-> +	ptp->pin_config.func = PTP_PF_EXTTS;
-> +	ptp->pin_config.chan = 0;
-> +	ptp->phc_clock_info.pin_config = &ptp->pin_config;
-> +
->   	phc_clock = ptp_clock_register(&ptp->phc_clock_info,
->   				       &efx->pci_dev->dev);
->   	if (IS_ERR_OR_NULL(phc_clock)) {
-> @@ -1946,6 +1989,35 @@ static void ptp_event_pps(struct efx_nic *efx, struct efx_ptp_data *ptp)
->   		queue_work(ptp->pps_workwq, &ptp->pps_work);
->   }
->   
-> +static void ptp_event_hw_pps(struct efx_nic *efx, struct efx_ptp_data *ptp)
-> +{
-> +	struct ptp_clock_event ptp_evt = {};
-> +	u32 nic_major, nic_minor;
-> +	ktime_t kt;
-> +
-> +	if (!READ_ONCE(ptp->hw_pps_requested))
-> +		return;
-> +
-> +	/* HW PPS timestamp needs to be reconstructed from two fragments */
-> +	if (ptp->evt_frag_idx != 2) {
-> +		if (net_ratelimit())
-> +			netif_err(efx, hw, efx->net_dev,
-> +				  "PTP unexpected HW PPS event length: got %d expected 2\n",
-> +				  ptp->evt_frag_idx);
-> +		return;
-> +	}
-> +
-> +	nic_major = EFX_QWORD_FIELD(ptp->evt_frags[0], MCDI_EVENT_DATA);
-> +	nic_minor = EFX_QWORD_FIELD(ptp->evt_frags[1], MCDI_EVENT_DATA);
-> +
-> +	kt = ptp->nic_to_kernel_time(nic_major, nic_minor,
-> +				     ptp->ts_corrections.pps_in);
-> +	ptp_evt.type = PTP_CLOCK_EXTTS;
-> +	ptp_evt.index = 0;
-> +	ptp_evt.timestamp = ktime_to_ns(kt);
-> +	ptp_clock_event(ptp->phc_clock, &ptp_evt);
-> +}
-> +
->   void efx_ptp_event(struct efx_nic *efx, efx_qword_t *ev)
->   {
->   	struct efx_ptp_data *ptp = efx->ptp_data;
-> @@ -1975,6 +2047,9 @@ void efx_ptp_event(struct efx_nic *efx, efx_qword_t *ev)
->   		case MCDI_EVENT_CODE_PTP_PPS:
->   			ptp_event_pps(efx, ptp);
->   			break;
-> +		case MCDI_EVENT_CODE_HW_PPS:
-> +			ptp_event_hw_pps(efx, ptp);
-> +			break;
->   		default:
->   			netif_err(efx, hw, efx->net_dev,
->   				  "PTP unknown event %d\n", code);
-> @@ -2203,11 +2278,37 @@ static int efx_phc_enable(struct ptp_clock_info *ptp,
->   	struct efx_ptp_data *ptp_data = container_of(ptp,
->   						     struct efx_ptp_data,
->   						     phc_clock_info);
-> -	if (request->type != PTP_CLK_REQ_PPS)
-> -		return -EOPNOTSUPP;
-> +	int rc = 0;
->   
-> -	WRITE_ONCE(ptp_data->nic_ts_enabled, !!enable);
-> -	return 0;
-> +	switch (request->type) {
-> +	case PTP_CLK_REQ_PPS:
-> +		WRITE_ONCE(ptp_data->nic_ts_enabled, !!enable);
-> +		break;
-> +	case PTP_CLK_REQ_EXTTS:
-> +		mutex_lock(&ptp_data->phc_lock);
-> +		rc = efx_ptp_hw_pps_enable(ptp_data->efx, !!enable);
-> +		if (!rc)
-> +			WRITE_ONCE(ptp_data->hw_pps_requested, !!enable);
-> +		mutex_unlock(&ptp_data->phc_lock);
-> +		break;
-> +	default:
-> +		rc = -EOPNOTSUPP;
-> +		break;
-> +	}
-> +
-> +	return rc;
-> +}
-> +
-> +static int efx_phc_verify(struct ptp_clock_info *ptp, unsigned int pin,
-> +			  enum ptp_pin_function func, unsigned int chan)
-> +{
-> +	switch (func) {
-> +	case PTP_PF_NONE:
-> +	case PTP_PF_EXTTS:
-> +		return 0;
-> +	default:
-> +		return -EOPNOTSUPP;
-> +	}
->   }
->   
->   static const struct efx_channel_type efx_ptp_channel_type = {
-> @@ -2233,11 +2334,23 @@ void efx_ptp_defer_probe_with_channel(struct efx_nic *efx)
->   
->   void efx_ptp_start_datapath(struct efx_nic *efx)
->   {
-> +	struct efx_ptp_data *ptp = efx->ptp_data;
-> +
->   	if (efx_ptp_restart(efx))
->   		netif_err(efx, drv, efx->net_dev, "Failed to restart PTP.\n");
->   	/* re-enable timestamping if it was previously enabled */
->   	if (efx->type->ptp_set_ts_sync_events)
->   		efx->type->ptp_set_ts_sync_events(efx, true, true);
-> +
-> +	if (!ptp)
-> +		return;
-> +
-> +	/* MC PPS state is lost across a reset, so re-arm it here */
-> +	mutex_lock(&ptp->phc_lock);
-> +	if (ptp->hw_pps_requested && efx_ptp_hw_pps_enable(efx, true))
-> +		netif_err(efx, drv, efx->net_dev,
-> +			  "Failed to restore HW PPS events\n");
-> +	mutex_unlock(&ptp->phc_lock);
->   }
->   
->   void efx_ptp_stop_datapath(struct efx_nic *efx)
-> 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] net: dql: __dql_completed_batched() hold path bounces
+  stall_thrs cacheline
+- [Low] net: dql: __dql_completed_batched() last_reap store races with
+  sysfs
+
+--
+
+> diff --git a/lib/dynamic_queue_limits.c b/lib/dynamic_queue_limits.c
+> --- a/lib/dynamic_queue_limits.c
+> +++ b/lib/dynamic_queue_limits.c
+> @@ -187,6 +188,110 @@ void dql_completed(struct dql *dql, unsigned int count)
+>  }
+>  EXPORT_SYMBOL(dql_completed);
+>  
+> +/* local_clock() is in ns.  Shifting by 10 (dividing by 1024) instead of
+> + * dividing by NSEC_PER_USEC (1000) is close enough for a coalescing window and
+> + * avoids a division, at the cost of a window ~2.4% longer than configured.
+> + */
+> +#define DQL_COAL_NS_TO_USECS_SHIFT	10
+> +
+> +/* Slow path of dql_completed_batched(), for a batch of @pending objects that
+> + * crossed a step of limit/16 to limit/8 objects or holds more than ->limit
+> + * objects
+> + */
+> +bool __dql_completed_batched(struct dql *dql, unsigned int pending)
+> +{
+> +	unsigned int usecs = READ_ONCE(dql->coal_usecs);
+> +	unsigned long now_j, last_reap;
+> +	unsigned short stall_thrs;
+> +	unsigned int now, shift;
+> +
+> +	if (!usecs)
+> +		goto flush;
+> +
+> +	/* Always flush more than ->limit, as the queue may be stopped */
+> +	now = local_clock() >> DQL_COAL_NS_TO_USECS_SHIFT;
+> +	if (now - dql->coal_last_flush < usecs && pending <= dql->limit)
+> +		goto hold;
+> +
+> +	dql->coal_last_flush = now;
+> +flush:
+> +	dql->coal_pending = 0;
+> +
+> +	/* dql_completed() reads ->num_queued, which is not reached through the
+> +	 * completed objects. Pairs with the write barrier with which the
+> +	 * producer publishes an object after dql_queued().
+> +	 */
+> +	smp_rmb();
+> +	dql_completed(dql, pending);
+> +
+> +	/* Check the window once per step of limit/16 to limit/8 objects,
+> +	 * which is often enough relative to the limit. Without a window the
+> +	 * step is 1, so that every object is flushed. With stall detection it
+> +	 * is 1 as well, so that every object takes this slow path and keeps
+> +	 * ->last_reap current. Each then reads the clock, so stall detection
+> +	 * makes completions slower. Setting stall_thrs, or coal_usecs to 0,
+> +	 * in sysfs also sets the shift to 0.
+> +	 */
+> +	if (!usecs || READ_ONCE(dql->stall_thrs))
+> +		shift = 0;
+> +	else
+> +		shift = fls(dql->limit >> 4);
+> +
+> +	/* An unchanged shift needs no store, and only storing a non-zero one
+> +	 * can undo a reset from sysfs.
+> +	 */
+> +	if (shift == READ_ONCE(dql->coal_step_shift))
+> +		return true;
+> +	WRITE_ONCE(dql->coal_step_shift, shift);
+> +	if (!shift)
+> +		return true;
+> +
+> +	/* sysfs may have changed a setting and reset the shift since the
+> +	 * settings were read, so read them again. Pairs with the smp_mb() in
+> +	 * the sysfs setters: either their reset comes after the store above,
+> +	 * or the new setting is seen here.
+> +	 */
+> +	smp_mb();
+> +	if (!READ_ONCE(dql->coal_usecs) || READ_ONCE(dql->stall_thrs))
+> +		WRITE_ONCE(dql->coal_step_shift, 0);
+> +
+> +	return true;
+> +
+> +hold:
+> +	/* With stall detection, which sets the shift to 0, keep last_reap
+> +	 * current for dql_check_stall(), once per jiffy. After a gap that
+> +	 * counts as a stall, flush instead so that it is detected. Without
+> +	 * stall detection, leave last_reap to bql_set_stall_thrs(), which
+> +	 * sets it when it enables stall detection.
+> +	 */
+> +	if (!READ_ONCE(dql->coal_step_shift)) {
+> +		now_j = jiffies;
+> +		stall_thrs = READ_ONCE(dql->last_reap) != now_j ?
+> +			     READ_ONCE(dql->stall_thrs) : 0;
+> +		if (unlikely(stall_thrs)) {
+> +			/* Read last_reap again after stall_thrs. Pairs with the
+> +			 * smp_wmb() in bql_set_stall_thrs().
+> +			 */
+> +			smp_rmb();
+> +			last_reap = READ_ONCE(dql->last_reap);
+> +			if (time_after_eq(now_j, last_reap + stall_thrs)) {
+> +				dql->coal_last_flush = now;
+> +				goto flush;
+> +			}
+> +			/* Enabling stall detection after jiffies was read
+> +			 * sets a later last_reap
+> +			 */
+> +			if (time_after(now_j, last_reap))
+> +				dql->last_reap = now_j;
+> +		}
+> +	}
+> +
+> +	dql->coal_pending = pending;
+> +
+> +	return false;
+> +}
+> +EXPORT_SYMBOL(__dql_completed_batched);
+> +
+>  void dql_reset(struct dql *dql)
+>  {
+>  	/* Reset all dynamic values */
+
+[Severity: Low]
+The store to dql->last_reap here is a plain unlocked write, while
+bql_set_stall_thrs() writes the same field from sysfs without any
+lock. The reads above use READ_ONCE(), so should this be WRITE_ONCE()
+too? KCSAN will report it otherwise.
+
+There is also a check-then-write window between the second
+READ_ONCE(dql->last_reap) and this store. Suppose stall_thrs is already
+set, and this CPU reads now_j = T0 and is delayed before the store.
+Meanwhile sysfs clears stall_thrs and sets it again at T1 > T0, so
+bql_set_stall_thrs() writes last_reap = T1. This store then moves it
+back to T0. With stale bits left in dql->history, the next
+dql_check_stall() can then count a spurious stall in stall_cnt and
+stall_max.
+
+This needs root, or the owning userns, toggling stall_thrs inside that
+window, and dql_check_stall() already has a similar plain store on the
+flush path, so it is minor. But the commit message says held-back
+completions only move last_reap forward, which this does not quite
+guarantee. Is that acceptable, or should this path and the setter be
+ordered against each other?
+
+[Severity: Medium]
+When coal_usecs is set and stall_thrs is 0, does this hold path really
+stay off the enqueue cache line as the commit message says?
+
+With stall detection off, nothing updates dql->last_reap: this branch
+only writes it when stall_thrs is non-zero, and dql_check_stall()
+returns early on !stall_thrs. So once a jiffy has passed,
+READ_ONCE(dql->last_reap) != now_j is always true and every held-back
+completion goes on to READ_ONCE(dql->stall_thrs), which sits in the
+first cache line next to num_queued and is dirtied by dql_queued() on
+the producer CPU.
+
+The branch is taken whenever coal_step_shift is 0. Besides stall
+detection, that is also the case whenever dql->limit < 16, since
+fls(dql->limit >> 4) is then 0. It also happens for up to one window
+after coal_usecs is enabled or stall_thrs is cleared, before the next
+flush recomputes the shift. For veth, which charges one unit per
+packet, a limit below 16 is common at low to moderate rates. In that
+case every completion takes the slow path and bounces that line between
+the producer and consumer CPUs.
+
+Nothing breaks, but it works against the cache line split this patch
+argues for. Would it make sense to keep the stall detection state in
+the completion cache line, or otherwise tell a zero shift caused by
+stall_thrs apart from one caused by a small limit? Then the hold path
+would not have to look at stall_thrs in the common case.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214164113.34508-1-simon.schippers%40tu-dortmund.de
