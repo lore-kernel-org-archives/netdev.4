@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.129.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.129.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797634420;
-	b=owFkmhIYR5ZIFpPMGzREUfojmD1msyunM3xitivoaC7db8/Q8rrleMuJqc+WRcNXeMpD
-	 /O5Y325M5+Fas2lC7eqDj5TK0dmDWYX4InyFlZjIRDSYpSfoXgflObruqKCgtI9L/ExrN
-	 6HJJLSyNJ9roCg67q2LHY6zHZxNXBojyCIm8zGFRlTSVRMN6/59KaZ0t56nBk7cIFdhsr
-	 2mvtN3y36g7C/OVrFiJjEl6YL3PJmGMX7b15qZvFtVgAA8e01ZT5En7dArDQuJuSqd+AY
-	 otz7VfH4jC7lOcBh7wxwhMNrfPW6IQFmTjnkwrFfDF+WggH7wTuGzkoQI7fNUqNKL9Q==
+	t=1797634423;
+	b=Ly3so9qjLN6fSwV6CGFxwaEaWCSprcP2yz/Hhdx/f6GW+ogLvqSVTvCUcTflTkgCv7qs
+	 GUE2C9MYOVCxlGkJMzG90Ys6eNGzYJ1/E0owIywgFYSYh5ublpo+55XfvY06e5Ss1n0WW
+	 cZydJr0mgk73ouBK/bB/Hoz5kftgrja2B7b7jg9+osq/lNyTrRqmXQMshjl8+wAgP1jEU
+	 /a2rVMIoNXa4SoSez/FMKuybxB6j3bVx88bL6Ok2GH9FS53G5McPCpkpvVeYtFr4pjcpM
+	 RyAqT2N6Pto1YgmsBvR0sIj/Sm2l5N/8j5G/Nasz+O8lBxI8Bk5OkQPP8/W9mosVD4A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797634420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797634423;
 	h=DMARC-Filter:DKIM-Signature:X-Virus-Scanned:Received:DKIM-Signature:
 	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
 	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
@@ -28,65 +28,65 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MDID:X-PPE-STACK:
 	 X-MDID-O:X-PPE-TRUSTED;
-	bh=EmTBMhznIZ/LyYXpGCni3fcYirdUWI2qMBEqPOLRBPc=;
-	b=JykHK+hcHDIHf1p1tLppK8JwbDEJbsnxZH6pRav8dRSGehTohSsk9JViPCqYF8LFzExm
-	 mie83yLkWcXh29XNSpvOxgT7OUyFLQlNHm5CSwym+rwPKJBMj9UrA2OrFqAv8Y9ogMUyQ
-	 RBzS6tL0TjpevmEyIEolJMSMMxn5t7TTzQsX3qoF+VNPjYEutp6sIteOyqbx1/ndjg4RA
-	 eA4Cors7OXSMt7YIJv57vwStjoxQhzpY9a24A4rXFOrWzltDHhDIPXd47sqv41czpNcvB
-	 wi5+BIVypDTEjimzS6LId67ORZ9a2yRqzfiehA2FWEA10JtNNceLflWJDa/Ly5h57Fg==
+	bh=kZcGQ5rpFDawGmEvI5RdmW15py4pKpbiYEyFCSkKlXU=;
+	b=rt97ZkKSKR/jc7EhQzJbkElsBtZbSKOrdLSOtbqfJKrVrHFQHTN3ytm3FSvSDTvwTuRe
+	 uGLNbmzpqHKuHtNzaZcBWwszuvFo6/6W9K9IC46MlAm3pfXfqLgpJwonsrzKzpRObUvNE
+	 CsrebqYyspVNWDXklpqQIOfkG6w6/0GpjqYHL5KbEk2BilN1mUNYrUiBR7rW6scx0+XQR
+	 JBUSQoGWKPhqbPijmXpGEldikt0z3i/Zr9XpExzlv8/DGI73603/iI3yScvGghuL2yZ++
+	 L4r6jj4A2gYNGP54xT0FaCcEo5HGPNxYnZT9KBDCLQA3lPZRSgscpPQWdiqcZ/g5yKQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sitime.com;
 	spf=pass smtp.mailfrom=sitime.com;
-	dkim=pass header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=LRdijD2Q;
-	dkim=pass header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=dg7mDf70;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.129.48
-Received: from dispatch1-us1.ppe-hosted.com (dispatch1-us1.ppe-hosted.com [148.163.129.48])
+	dkim=pass header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=RXuCEPwr;
+	dkim=pass header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=hD5Rx+cL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.129.49
+Received: from dispatch1-us1.ppe-hosted.com (dispatch1-us1.ppe-hosted.com [148.163.129.49])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A729606A690;
-	Fri, 18 Dec 2026 22:53:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A729606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8DF606A32F;
+	Fri, 18 Dec 2026 22:53:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B8DF606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sitime.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sitime.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=LRdijD2Q;
-	dkim=pass (2048-bit key) header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=dg7mDf70
+	dkim=pass (2048-bit key) header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=RXuCEPwr;
+	dkim=pass (2048-bit key) header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=hD5Rx+cL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sitime.com;
  h=cc:cc:content-transfer-encoding:content-transfer-encoding:content-type:content-type:date:date:from:from:in-reply-to:in-reply-to:message-id:message-id:mime-version:mime-version:references:references:subject:subject:to:to;
- s=mail; bh=EmTBMhznIZ/LyYXpGCni3fcYirdUWI2qMBEqPOLRBPc=;
- b=LRdijD2Qn1/6jWJZinpR4EUd1YFC0gsuBwhiLNIpe+kMM1bgvfZEZWXLISbdhrWzSdleLXQeBkeMn1DjQfkeOQbZnE18vVboxNCdRifleCj1J5DZDUCjeSkwscRPyvfrqIdTcCgYRtgTC/enFP5HbBdacDi0xt2gVF91veNawR4W/+GcbQREcG6YeXaeQmqZWX1lJYYQHwtAhd78LuOvM2kHeCK19+cOYcv68CfwLgRkWdxMyiK343MmyZnGLPgXhO7HOeZ5xqm3m85KKo4IAOQB2wKxTKcex2+qt1uEHV4uN8/mSrQ7FE/65fbyaBkiCTgRrhuvwwZGZ6f+7JBu0A==
+ s=mail; bh=kZcGQ5rpFDawGmEvI5RdmW15py4pKpbiYEyFCSkKlXU=;
+ b=RXuCEPwrqvFU8lbEwP2FpT7WGmKH+Ap2TCqZUJx5jXvFj9+049dIMZooXmDHVZ0CZWHYmscVCi0wxr5ug6qPXrrlH6e2e9XYMAiIsZWUM/OiguYdDplzjlFdg2Yq4I5DReLfaY1heBANv6bHu67X0suzeCYZck7ccknc0BkSEP7C+btgfUG3LK+/uvDiqaJ6kFbYl3fakqyOfn1XZgPsWmdJOOUAVtvDgjPRs43xTa3jwCO3RyO+YZeq9Sq0d9ubWkvBudRxRHiOAwbVXo+fj6wxIAf+T2g+l7xyOnUbkQKXlAHVkWz1zrnCXAsAgP/tV79j3unCQ/pQmzGIfxaBvA==
 X-Virus-Scanned: Proofpoint Essentials engine
 Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11022120.outbound.protection.outlook.com [52.101.43.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-384) server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id 92195700066;
-	Fri, 18 Dec 2026 22:53:38 +0000 (UTC)
+	by mx1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id B042A70006C;
+	Fri, 18 Dec 2026 22:53:40 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EpjrdM07EGTPNdaEyniIT/3z6NMZDPw0DVxEq8HZ9UT1/FDFJeb9mNynz6V0gdxiJq9L75ZfzzxxJzl6Fqi5kBJMchHiYpEjnWydpslOZgNZw18C+QLcDYME58DIxF1aJ2ylYjOJ5bhZOxjVuBZJ1JgmPX3yXeKr4YmqIkFKZkAWXVEXYRzgoajrl/YNXUZdEq3HKw1+YeA37zhFi0GHpe5kxyP5xoRLCCRp19qKmxW2X7h9Ixd9ANZw2RThC5vMT3FPnY/MUp/bIqkpDWC9EmmzXwFM1TJZteFeafe9u8rmpytDhlcffuBbEZnJ70kCthXKORI7yBFRHUS1gkcS+A==
+ b=zF5phqw9dPimXllrGMtJfAmyQwWALrZ2vHX09wOd53Q8AqHsTqkthnJPzLwER8NaV+1EZXv5oRWefPKiUz0GtREuXuw1QdDXb1OQI2/eopuly86jm3PwlFcejl3ug7wuA8YiDiJdG/J6yoJgL+oU3b5ET2nNgV4fODjfc2PwY/qhnH2ZXA6wQyP1wLz2H1OatzAucUNn+B2QsjCiCvFE7RDO8Ncl9JbfdkzLH+Gz2XgRJ/ZVjzism/4KHibhLNZ4tphPnJrLAR0QkDFc1PjxqaShTNE2y3OuynXpGZXZMlq7BInm5ChQ2xlUEJEDUGmz4HgPnV9/w5Yq+kojMg60FQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=EmTBMhznIZ/LyYXpGCni3fcYirdUWI2qMBEqPOLRBPc=;
- b=qhtCb/dGH1mQ7/avN9FgrNKyYj6KY/Y6unsnTCvuXGEAmqDaej9Qyl7foVsJ5jl/eGkPYAiEdhHAKGqUvaK80M1xU+Xfj5HyhTSTZEMGSYBNEkQw4oyd2yev+689b0ZwocFZE7ox9cSRx2tC6QyprJoTLjgFPzNoe7P79WimQy2mkvopZEjTXPomtLuc2Bb5QH9NHPpDJSklcyvW3C8mWhyf021OfDeqUh+3RPTOJp8kLZ6u1muws/NTZPmX9JGE5Oo/d7xb2OyZLTHdJXmXmiQTwkHxiE/vesSiseij8hMcgCcw+UCIZrl+gUq+OWNHMdWk6gGX2w25roEdZTdvhw==
+ bh=kZcGQ5rpFDawGmEvI5RdmW15py4pKpbiYEyFCSkKlXU=;
+ b=Ws3IDtccSXWB3FeRyG+EnE7FH2RJGXJUteJualkaS9u6a9AryR+aWxvMTU356LnjGEKN9LVoLkcOsQVOporrlmJRzHUxjMSKeo0g7Ho6UWLKDMH4F8wxny0il/nQU6t0UASEoZWen+2F2ucJBP3FYOIyf8dbEH3F3L9P3PaUXqTgw+803A9ItO+6J+YNgGYvFabe0Yd/q2wA8UZ7++FD7/ZRb1PCIG+ti7/nSg3Zn6e64KKZDSFT3g2Fo3CAjnZAn2t6RfHZmkxeYazZsKP8pIk1r8Xw+nKPbjWwYFUBlDwJusJ9opjIhtBr7YQD3kVIMb8uy7oWozWE2ZK3ONDEkg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=sitime.com; dmarc=pass action=none header.from=sitime.com;
  dkim=pass header.d=sitime.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=Sitime.onmicrosoft.com; s=selector1-Sitime-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=EmTBMhznIZ/LyYXpGCni3fcYirdUWI2qMBEqPOLRBPc=;
- b=dg7mDf70i1UE4XUO+J6nJCMfAmeh/cfzBEkpW5GbyxQo00DdNz3wTFGJdzXAhdEJhvWnGcBWPbbZNguxSBlnceKdOLiPPzwE1meAKQTwAY9O41ws77ll+4dnMJNc4eqwmsVHS/E/K04OVXj+IMHZtqWLu6FrI4BTAKonDYCcV657CMzv8QaSzEtnBS+2jXBOqzJKMcZ8m4dQlxtJQXKSPktTA0wrlvAZThuUVm9+hy6c8uUzDfoWLtemk7WgCRku4180xV+BTuE7YNwi2+cWCi5s87K00+DSJZMFXSZq4cRcLrMXBU4OHDRHeJTemo2xCV34wxKB3fNwpgMokP/pAQ==
+ bh=kZcGQ5rpFDawGmEvI5RdmW15py4pKpbiYEyFCSkKlXU=;
+ b=hD5Rx+cLmwqShi5dW3fBsok26QS5wovIlY0dgt5B6+3S9o6iJpmfcxxzNPx2YOxxWa7Kd44fQQuTnlT3wSRfa/2I6z5dupHvYqW/pssGFfNlTR3VYC2sVfcb/+FwFAq/4zqJd5KhBm6aYD1quDzxL3n6DKp0Rqo0pj7MywLyuKoRUwnXC2GOcM8NGSCeNNCGpJyc4WFWaRIfkZgau9tfvy6uLD04yi0ZvQo94m3zKMasH0I/a831lxMnGEbChOgYUJKU4tOLmpPmqW00sbkPj0te4rGtvhyh0wQZXnG/rYYg7+UhELoGqsZFubjooa+kyb+/Zz0bH9EPEObTKGSoog==
 Received: from LVWPR20MB994915.namprd20.prod.outlook.com
  (2603:10b6:408:3bf::16) by DS7PR20MB4901.namprd20.prod.outlook.com
  (2603:10b6:8:97::21) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.9; Fri, 18 Dec
- 2026 22:53:34 +0000
+ 2026 22:53:37 +0000
 Received: from LVWPR20MB994915.namprd20.prod.outlook.com
  ([fe80::9551:3864:128b:8c01]) by LVWPR20MB994915.namprd20.prod.outlook.com
  ([fe80::9551:3864:128b:8c01%3]) with mapi id 15.21.0709.009; Fri, 18 Dec 2026
- 22:53:34 +0000
+ 22:53:37 +0000
 From: Ali Rouhi <arouhi@sitime.com>
 To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
 CC: "jiri@resnulli.us" <jiri@resnulli.us>, "ivecera@redhat.com"
@@ -102,17 +102,17 @@ CC: "jiri@resnulli.us" <jiri@resnulli.us>, "ivecera@redhat.com"
 	<netdev@vger.kernel.org>, "devicetree@vger.kernel.org"
 	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
 	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net-next v18 10/13] dpll: sit9531x: implement output pin
- state on a DPLL
-Thread-Topic: [PATCH net-next v18 10/13] dpll: sit9531x: implement output pin
- state on a DPLL
-Thread-Index: AQHdicHIlfcpyLLHmUezEP0t/ALle7daKhWAgAlHlgA=
-Date: Fri, 18 Dec 2026 22:53:34 +0000
-Message-ID: <20261218225328.60623-7-arouhi@sitime.com>
+Subject: Re: [PATCH net-next v18 13/13] dpll: sit9531x: model the inter-PLL
+ sync line as a pair of pins
+Thread-Topic: [PATCH net-next v18 13/13] dpll: sit9531x: model the inter-PLL
+ sync line as a pair of pins
+Thread-Index: AQHdicHKptRocA8NaEGfYDIXyMwua7daKhyAgAlHkQA=
+Date: Fri, 18 Dec 2026 22:53:35 +0000
+Message-ID: <20261218225328.60623-9-arouhi@sitime.com>
 References: <20261211224841.8862-1-arouhi@sitime.com>
- <20261211224841.8862-11-arouhi@sitime.com>
- <179712425330.3136.1769778048941599796@kernel.org>
-In-Reply-To: <179712425330.3136.1769778048941599796@kernel.org>
+ <20261211224841.8862-14-arouhi@sitime.com>
+ <179712425979.3136.11423013831937105027@kernel.org>
+In-Reply-To: <179712425979.3136.11423013831937105027@kernel.org>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach:
@@ -121,47 +121,47 @@ authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=sitime.com;
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: LVWPR20MB994915:EE_|DS7PR20MB4901:EE_
-x-ms-office365-filtering-correlation-id: 7d3cc204-0507-4eb5-d8a2-08df5d59bee3
+x-ms-office365-filtering-correlation-id: 1b1a01aa-d03d-40e1-f8bf-08df5d59c0d5
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|56012099006|5023799004|4143699003|6133799003|261013131602099003|261009223027099003|3023799007|38070700021|18002099003|22082099003|261026121527099003|261022075727099003|261026140227099003|261022105027099003|261028144727099003|261021121427099003|261102123227099003|10067099003;
+ BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|56012099006|5023799004|4143699003|6133799003|261009223027099003|3023799007|38070700021|18002099003|22082099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|261021121427099003|261102123227099003|10067099003;
 x-microsoft-antispam-message-info:
- s1i5EcogTLNMM7nQllbtF8CNfnb/HdnM2ydzzCRdHeGIYGdFTS+ke7k116DhpVmk84eT+1a3zHGY2L8rOEq0U/2YgLAu3rtOUAlgLHceOlPD4pYHyWRZ+qwO2mLy3Lwc5smolHsfvT8fFrzF4WbeOlZXla2AgVUqQpXTiGKpiiOfp/lLbmOcb7RmySCHoYBvrWpGJcGEg9G4JIUYY7i3BPK1R4idCq9ohh+IbNXwNG9UI5/Y0CiEha2HuitSdy86ZnNR/Egss37gpjb7o60nUwFc5I1WXhPbEzFstgNYDVDhTqzUXOdDHvGtFRYQ+Z7paMXquEQMBh+/UOyFWRcVKiaipY8MEwRrCc0nNtaHc2um5WWcNapFTa5W1AwNNw8iz2kXyvBD6l4YVHdlyYRCqirST8thdWMgEPEpTlQc+Lqasqi6LBTqaH3IRM2+ZMr3AwEwSXH/qELqtkiD4q2PqSa/qnoYfN90C19esco9ToH0vaAm2DFvv17Qnnd22tO8Ycoj7ISSgDgoTpdBV631QM7hN9NJ2CmgbBaKTkMb8WLS2oHVVswtYXkVnuqvsyRQf6v6iPchlY5KrvL9EPc7WHS2d0529Z6Dtyq5gHtTsRLbgXtHhJZkPPZLCp/SC+upZSkDsG9Y7ySB3kIVHts+yJVc1JF/NRjeg6609N4aKGIaU/O4fPTzWgb/rpQEAijxPSnJR6yBxKM/orKHUf3PUhmGYZqFfF3fKk8JwZxcT00=
+ EviN0upDFEe0mm00aTcdEje98OSmyxvwS8Gc49gzyJv+XsDRXeuqNDwVPZInjTP0rY94j0+0HNTOiuaK1m4QFcFK0fEXEgjJpulEkGB/TqqNxXCxw+we5ZFoAitmjLzmgcDcoET8kyV33YEOxnET3TE5xk5n7ElBb8KY09b9yPwEensH1ksfhkZ4LQqOl8gneR7uvcbQ0CL41KFmKwf2vmfq03fkizVozUu/tLqT4UPiKTrhkCRsnXuJrCQtKGeUGFwBpYDZ2SJ8+amoL1RfiCV168llnh0kg5UhaeYF1UKjqY+51+hkNArV0imjx5ybGDyj3fWwwQF5ox6Ne7OxhP5H2KybHuSITXOcxcOFe8haAwlwy6K2LFMcAe7b8Qd3Hh5iH6K82WoJEkeG5H5fYEUFGuHYbrvJeC9iwWdf9dejmWajwpTpToUutdf9uJmvgzcOK3q6qEDoJtUozoRhjrGIoe3DvmqfnnvGzrh29uYkgmkbqxIYPscIgoyWZyArV/JpKZ8ykdd2/AaSRz+25EXRk+f2E7u/vFf3Olo7YtVYXgbhaUZnN8adpwQgkwDEiSw7+oKAahLAGq2FIciBn6poNS7l8prbwH6Syj95RCHi884kA8VJ/gx1qgLpt2nr/nr9p4Lei1/PZ/V3eIb8i8VZFzEzBofla0EWZak+kyuC2pKvpRrbdzeaZ8N6OMohgz31HIuKW28blLd32fZnPlAY6nb9ahI/N9QqKP7E2Hs=
 x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVWPR20MB994915.namprd20.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(56012099006)(5023799004)(4143699003)(6133799003)(261013131602099003)(261009223027099003)(3023799007)(38070700021)(18002099003)(22082099003)(261026121527099003)(261022075727099003)(261026140227099003)(261022105027099003)(261028144727099003)(261021121427099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1102;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVWPR20MB994915.namprd20.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(56012099006)(5023799004)(4143699003)(6133799003)(261009223027099003)(3023799007)(38070700021)(18002099003)(22082099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(261021121427099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1102;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?LAVGA1k13EAhuEVVhoa0eH8+TxrjdB6/rGZ6gM6YDoDgTWahnHBNhcMQQD?=
- =?iso-8859-1?Q?eSnY0vvDxPnSVPH+4YkMZMSemZ8UT0PiHpcR3ZxxCa+5byqg3JiH25OVFc?=
- =?iso-8859-1?Q?oTa1pXcPPIlT4UC2lgFwv6S7DZCtqf03cyBhp51+3/7zmBloDuxCZSDl5+?=
- =?iso-8859-1?Q?scnL2oACSLfm1SruBqTxgl3lq1CSZt3V4XmixEjJ7sQeDuEEuIvhoSNH3x?=
- =?iso-8859-1?Q?8xiMNP2V/boqnzJ8TlGNfRsvdkvoTFCMTHr2P7DGXMZUnQJkgwy+58jEDa?=
- =?iso-8859-1?Q?UbvCtG2A7AQFRBGThqaUSxI7J7o0NKSaryy29It7Dyb5ySwtdj3/IwpBpU?=
- =?iso-8859-1?Q?2rL065rABHP6YHz66a65/T9sALmZYK3kVMLqGkKmqIRNKMTci/5XLzZVma?=
- =?iso-8859-1?Q?5tHzKQTjzy60ISC+qZOqSiWZXWMTc525G1Ra96npZnEIem35O0EP692sfx?=
- =?iso-8859-1?Q?vYp3dkZhuRY5o3Yawf+7lBp9NDXJUqThrg8KIntivVQ+xU6WfUAivq5GTj?=
- =?iso-8859-1?Q?AY9tGoQXRbfXzEoWZwbBb5v1GbvY0183HFu6MuB8COE4HHYk7SM6avJ0Ba?=
- =?iso-8859-1?Q?zZRjrtZRTgVJRODniO0ZgcZSy2hzE3eFIE7X7n86Qs1YV/DB0oc6+3LAAl?=
- =?iso-8859-1?Q?vvlDpieAp46VZsAXgfTQjQCVjw7PHD0jksD54rFeDuMHNN2E6BP0CkGwr3?=
- =?iso-8859-1?Q?4Zbc6Sp0sMsv3MVDl6zjz8ZPnVBfo2qRrBfIGXHWSwvHqVlwhF5JtmCaw5?=
- =?iso-8859-1?Q?u53VcTWPcIWct2RHqOX2yanZ8IeXzG603Wz7NXmqdz67tHmZT6nEuor2//?=
- =?iso-8859-1?Q?q5TRfaxnAgOg4+HRGt76oWkgns/Q6b/oq17gTDwUsMuQ0e3p1Y1x8SXzw7?=
- =?iso-8859-1?Q?KPj8g5hFuPLCLKppFVm79SJW1jGXTCpfzzGHtS89k3Ypoq3zmGW08LovxF?=
- =?iso-8859-1?Q?HcIcyeWqLlkUtN/gUxfyDHqunuQZDpfFX6l2aZPAXxAqOYDgJLvW2ycyr2?=
- =?iso-8859-1?Q?Ht1ay7ds2EDFMizP3Jp7u+L4RyxGNVXXDQ+zGX/DsdGueZq4Fh334TRWVY?=
- =?iso-8859-1?Q?x9MSB1VCKHdH8kWxfhyjSQJWHvqjX3/4X6nAzISPySmuhsdpAjUukNntaW?=
- =?iso-8859-1?Q?2x3EdnOJjav/rqKgXxRIpQ6eg1cGehuH4Gsv1/dVGHNy0quJzNvMscNzhW?=
- =?iso-8859-1?Q?lcAagbGxCz4OSJ7lWuihHAzBOHHCOr7cs3ASx4pKlzr9vAqT7xizen50Pd?=
- =?iso-8859-1?Q?WKQfeztSCa+rt2Q5sg3aXEXKpv/Z3S6adBwUDu36+vQOI+N63HUmMUJS2u?=
- =?iso-8859-1?Q?1wxNcjM+zJYRa1PZdX3b+G/0xaNTSMbR5OS/Kf6ydqy9blQSExd5mHQq7m?=
- =?iso-8859-1?Q?1SwSSQaSnCqC/Ldbgw2CO5YfPzr+rlKHAic8s3/i2dAAnGXFyiWRDcV9ok?=
- =?iso-8859-1?Q?pKhkQKZVX76A/PcnO7kXUZMk67mkcujdEpalwio+GkMaD/7rAXMyXy+F9j?=
- =?iso-8859-1?Q?zYfcSg4FiZGjJFJev+UcfdWr3E0vn0ItQOvr0fsNnKIlarsjANyerwxUzL?=
- =?iso-8859-1?Q?gk6iMBnNx59WQhNTQ7H1yfXMsPSi7zdMK9k+7PymJ+/k8FmVZqqNIjjxHz?=
- =?iso-8859-1?Q?Gv01K2kzEKYBkX30I2cxLMMOLf/qo025noxLJUib54SflFxWhcIklPSKvt?=
- =?iso-8859-1?Q?VeGAfsWMseiLqxbeLokGbRKvHYtQNxvFGsE4HQkzRyntjyZCLGXzEOqTFb?=
- =?iso-8859-1?Q?8C9cdHYTj5sfKtnYgr6y+Rv+B0EIQMwG9zHh33J1+cjSHG?=
+ =?iso-8859-1?Q?h8VChlH9B/i20K4kChUHFo+W1AAzwf4Y2R1geWorysPU3ANVJH+C7dbkTe?=
+ =?iso-8859-1?Q?xzkhiYuiPwiWqo/lyPio6G9dvJfFveenra0E+ILtkRy30dOW9IWarn2Zvg?=
+ =?iso-8859-1?Q?7nnx3MiJpQypFuAu7UnIMk2pI4xnhF5CHHl4uFaz7QioEKtHqGECbEb1Ud?=
+ =?iso-8859-1?Q?JskYZSDVXNcoB1D62mBEAJdu5xALvdnmbS4atBq05zKI3bBeHWHlY1NeyG?=
+ =?iso-8859-1?Q?2+nxmFxK5/b8zChgUujZh4fPBznZZBpTKGnXRy75Alv4VZ/RjpCI9wuGIc?=
+ =?iso-8859-1?Q?TqWiKCKBLcGbIz27rxd+Le9LE6lsFOvgs/uF0+lLqgy7vM4nAgipbJnoyZ?=
+ =?iso-8859-1?Q?G6hf2ti0/Nz/ao58pKguSBy112EhJoVVnt2SWnvun/akGlk9fm5cLRdClp?=
+ =?iso-8859-1?Q?Lt3SAc0p7Mmp8i+ZjQRAzoVb8mXFVb/naMX3o/QvfM67D5nXrf+UNiur7L?=
+ =?iso-8859-1?Q?A+511/mDjlBkBRUdyf7U0XI6h5dR4WHAYGru5uhbRpYfj4D4jAHJScx+1R?=
+ =?iso-8859-1?Q?H5Sf5i8Xq/VBQr7saHrwnQLbpN6xmVCdvt84CKByCskQcLBbF4RnmZBnKZ?=
+ =?iso-8859-1?Q?c+5HgFLwpV3RTPmXZ5ppXJ9CnWe54EQHqC7iI+Id57/BAvuh8LzTqt3Xhq?=
+ =?iso-8859-1?Q?oF+zzGW+t1fwMAUgFp6g4ZBfnTMg+Yf5B0DXtA1zeyS3UYcoa68shfHLRv?=
+ =?iso-8859-1?Q?5nZfFGj1t+XV6+Xi7s52MxG6HvM/ChZwAyBtZHj4Z/Y4KQe2KUQ49rlsi8?=
+ =?iso-8859-1?Q?8ylv3jgC9eTkngj//GEwgGsUCE86YUMOHfKLgHKD0dZpIQKDGDnlWRKy++?=
+ =?iso-8859-1?Q?4Tg8fkVQHRgU6rWWqFyUerVEM01KpGyn4eosKqndP5gHXVlwvrfgM+L+MO?=
+ =?iso-8859-1?Q?v9S/ZE76Zr8aQHelP2FU3uU70Ezb1d25/Gh11XDCOLtQKwzKMgNlZQ7k6v?=
+ =?iso-8859-1?Q?30nUvMiB2DxqsW/sc6DbKy9vWi5iP/jarMj4j6yAhAYe6hvBuRbl1+p6LU?=
+ =?iso-8859-1?Q?tHyHICk/Nxc89jwJA5RyhrKKjCGFu5dsQ+4JrCOtHFj+mJKw9Nz8BM4e2p?=
+ =?iso-8859-1?Q?LfQyEWINJv1hnJxMo8cN+AWL6tS3gYWUdrSrX777jtxDaN2vhy6+07CKRd?=
+ =?iso-8859-1?Q?di5wq+hISpMQPBUMxZjGvnXzIZm2MH9DPAB6wBr+Ao3D48U5lb3oFz9F9G?=
+ =?iso-8859-1?Q?9WvmXbnvOArPKVjWwHwJmTjJxT/h6tiQRv7UW++8kyETPAZnlVjyQq32rz?=
+ =?iso-8859-1?Q?RvX+5jBSFSQsqz1Iza0qmtb2oKdI3yjrcK/oiM+T7ywa5n+01vex+DQyTN?=
+ =?iso-8859-1?Q?ZGDvmE4xcg2U3R2TnfWjMfN7RAUYKqnbFLJWsRECyoiv9aYHPMVgz+tAq0?=
+ =?iso-8859-1?Q?xtVMXd5nAlsC6k20P8Osm1PivVWGFm1fpliwZPEHAWHhwdZpndeoLtbSUr?=
+ =?iso-8859-1?Q?L/kZ2N0K58au2RqdIVYDWdr121SjaIuQKJgusFMv5/zRNFBC8pZ6ovqcdN?=
+ =?iso-8859-1?Q?risRBkdo1R6haKP0+2ZfZVA76Spe8Ns8/wg96Wo8GjAdKBwkxcZRm5FkEc?=
+ =?iso-8859-1?Q?dnpRI5edYow/DIy8t9Tvi93oiZ4W4nuU+0/uLIvE8uphBXa+DlVYIavF+4?=
+ =?iso-8859-1?Q?1AiJCBmAwwUs8ZQyKj3mW2dHsuSPEJ6EBeS+/2fD/sCpQYNBxTBd5TKLTj?=
+ =?iso-8859-1?Q?jyAez7yKxwNy/Mj2QE091+Zr7BqJCzF/gp5wv+zXk8tV+R24jazbR7qYU7?=
+ =?iso-8859-1?Q?AWQ1VDPnVxVUfrwI687XSGR3FoXRJyD2wyd04myj7mxTie?=
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
@@ -174,162 +174,172 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Exchange-RoutingPolicyChecked:
-	oKTR5I1MUzLo/wCdWCszljoj2NTw/gyyLWbhCt9DI4JGtrUVkMuwIG/32Ofz1XB9p16650jvvXYg9hRFqI1pD59qrlsu5Id4vhpNmSY/RQABT4yyBy18PmQxx2HV2pGUDG6datSwx1KlzU/06URGvmvQwd8eWSXLJddoeHOz0/nwvJc8zSTzpZLzCpCB3896Tzs+wLIwgbw+wOTkxwEnf//2iOKp1V0VF32dKr1/FjQJxm4vEu/2lMXY8ZSLB+j2kZjXE6TEJm6WKwiWEIi9Q+X+NZ0oxV+wwGSRNHTVa4Ki9YQtT/TJ3Ezo0/jqRsqDPazRJN2R+ZluVZy+Mb9F0Q==
+	bqe5fHFt6Gr004loEPCqvSQexLS7gpZPXBEahIfyotLlQtdT7Qx3xEE4YUa/30btkKPh4KLa1loscBH7y3c31M2UUzJ5p2WyisdvjA5+xE4Ih187fvGXqBMR4E3jBv1xTbmo7MFGeO0QMEt+GIxoYNNdvKxcesdvJsO2i7TGCz7hfzerEFRE9GKjAd6EsXFzWZ63z7q350Hm3/STg+45vvDUWPWtm/0qXHXjXn9w/n1wXxGwCNmSYSLXPMek5gAslQXWm0Q7IsjS9CkyxgbgNptKKNXRZa7J+Gm52PEh0+zBtDJ2xEBDv5VN40lH8XC1A9ZJUnL2/XiUukXHOFaNpg==
 X-OriginatorOrg: sitime.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: LVWPR20MB994915.namprd20.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7d3cc204-0507-4eb5-d8a2-08df5d59bee3
-X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 22:53:34.5361
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1b1a01aa-d03d-40e1-f8bf-08df5d59c0d5
+X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 22:53:35.6910
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 8fb55916-cf10-4b0d-96f4-cf3952657263
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: HN0ZBuXU9Is5ZrBk7/XbM/JHf/sdaj/HDCUComrQzYzghzYlhX3sR3dDQO2ClAccfLcTvMMa9Uz7fbQ2up4Yfw==
+X-MS-Exchange-CrossTenant-userprincipalname: sg6BYl/VPlPozzJK4eV+qcnPOJQTBEXDEIyRKRFrU3rNllo6Csv7c7ktLLEwPkUSMLXdOpGjZ+WKJHRQ/KXcJg==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR20MB4901
-X-MDID: 1797634419-PZ1u31UkpNE5
+X-MDID: 1797634421-m4zkc1gjRM7E
 X-PPE-STACK: {"stack":"us1"}
 X-MDID-O:
- us1;ut7;1797634419;PZ1u31UkpNE5;<arouhi@sitime.com>;5de2396b9b83917d02f0372d9ae54394
+ us1;ut7;1797634421;m4zkc1gjRM7E;<arouhi@sitime.com>;5de2396b9b83917d02f0372d9ae54394
 X-PPE-TRUSTED: V=1;DIR=OUT;
 
-On Sun, 13 Dec 2026 01:10:53 +0000, netdev-bot+sashiko@kernel.org wrote:=0A=
+On Sun, 13 Dec 2026 01:10:59 +0000, netdev-bot+sashiko@kernel.org wrote:=0A=
 =0A=
-> > +		if (moved && dpll_pin && __dpll_pin_change_ntf(dpll_pin)) {=0A=
-> > +			mutex_lock(&sitdev->multiop_lock);=0A=
-> > +			sitdev->out[dpin->id].ntf_pending =3D true;=0A=
-> > +			mutex_unlock(&sitdev->multiop_lock);=0A=
+> > +	sitdev->intsync_src =3D pll;=0A=
+> > +	sitdev->intsync_partial =3D !enabled || !on;=0A=
+>=0A=
+> [Severity: Medium]=0A=
+> Suppose a pre-probe blob or another I2C host programs INTSYNC from PLLB=
+=0A=
+> with a valid divider other than the script bytes. The part drives the lin=
+e,=0A=
+> but this code records it as partial. Does that affect only reporting?=0A=
+>=0A=
+> For a partial record, sit9531x_intsync_driven() returns false unless a PL=
+L=0A=
+> is already locked to INTSYNC. sit9531x_prio_src_live() uses that result:=
+=0A=
+>=0A=
+>     if (index =3D=3D SIT9531X_INTSYNC_PIN_ID)=0A=
+>         return sit9531x_intsync_driven(sitdev);=0A=
+>=0A=
+> That result feeds sit9531x_prio_top_live(), sit9531x_prio_activesel_pick(=
+)=0A=
+> and sit9531x_reselect(). Consider a destination PLL that lists INTSYNC at=
+=0A=
+> top priority but is not yet locked to it. When its table is committed or=
+=0A=
+> reselected, could a lower-priority live source be latched as its active=
+=0A=
+> selection? The part only switches on loss of signal, so the PLL would the=
+n=0A=
+> stay off INTSYNC.=0A=
+>=0A=
+> The PLLB source pin would also read DISCONNECTED, and every destination p=
+in=0A=
+> would report NO_SIGNAL. The only recovery is a DISCONNECTED request on th=
+e=0A=
+> source pin, which overwrites the profile's divider with the disable patte=
+rn.=0A=
+>=0A=
+> The commit message documents the partial classification. It does not=0A=
+> mention the effect on the active selection written to the part.=0A=
+=0A=
+The driver counts the line as driven only with the documented enable=0A=
+bytes. A partial source is taken as driven once a PLL locks to it, also=0A=
+for the active pick, as the comment above sit9531x_intsync_src_detect()=0A=
+says.=0A=
+=0A=
+> > +			rc =3D sit9531x_pll_small_update(sitdev, src_pll_idx);=0A=
+> > +			if (rc && owner_kept)=0A=
+> > +				*owner_kept =3D true;=0A=
+> > +			goto relock;=0A=
 > > +		}=0A=
 > > +	}=0A=
 >=0A=
 > [Severity: Medium]=0A=
-> Does this notify a change for a rejected request that wrote nothing?=0A=
->=0A=
-> sit9531x_output_freq_get() returns -ENODATA in three cases: the output=0A=
-> is unrouted, its PLL VCO cannot be resolved, or DIVO reads zero.=0A=
-> sit9531x_dpll_output_pin_frequency_get() reports that as 0 Hz, and=0A=
-> sit9531x_pin_props_get() still registers such pins at probe.=0A=
->=0A=
-> When userspace asks for a rate on one of these pins,=0A=
-> sit9531x_output_divo_calc() rejects it before any register is written.=0A=
-> The read-back in this error path then gets -ENODATA again and sets=0A=
-> moved =3D true. __dpll_pin_change_ntf() then sends=0A=
-> DPLL_CMD_PIN_CHANGE_NTF, although the rate userspace sees is still=0A=
-> 0 Hz.=0A=
->=0A=
-> Should -ENODATA be taken as 0 Hz here, as frequency_get does, and=0A=
-> compared against was? Then only a real read failure would count as a=0A=
-> move.=0A=
+> Can this return 0 when the page-0 small update failed? Take PLLB in the=
 =0A=
-Fixed in v19: an unreadable rate counts as 0 Hz, as the getter reports=0A=
-it.=0A=
+> partial state "global enable set over the whole disable pattern", and a=
 =0A=
-> > +	if (!sit9531x_output_state_refresh(sitdev, dpin->id) &&=0A=
-> > +	    sitdev->out[dpin->id].enabled =3D=3D enable &&=0A=
-> > +	    !sitdev->out[dpin->id].part_muted) {=0A=
-> > +		mutex_unlock(&sitdev->multiop_lock);=0A=
-> > +		return 0;=0A=
-> > +	}=0A=
+> DISCONNECTED request on its source pin:=0A=
+>=0A=
+>   write SIT9531X_REG_INTSYNC_GLOBAL with the enable cleared  -> ok=0A=
+>   write SIT9531X_REG_GLOBAL_UPDATE                           -> fails=0A=
+>   goto restore_global (in_window is false)=0A=
+>   reopen the debug window, sit9531x_intsync_page_state()     -> off=0A=
+>   if (off): rc =3D sit9531x_pll_small_update()                 -> 0=0A=
+>=0A=
+> The original GLOBAL_UPDATE error is overwritten here. The page-0 small=0A=
+> update, which the code's own comment says "applies the global enable", is=
+=0A=
+> not reissued in this branch. The restore && was_enabled branch does reiss=
+ue=0A=
+> it.=0A=
+>=0A=
+> sit9531x_dpll_intsync_src_state_on_dpll_set() then takes this path:=0A=
+>=0A=
+>     if (changed && !rc) {=0A=
+>         sitdev->intsync_src =3D state =3D=3D DPLL_PIN_STATE_CONNECTED ?=
+=0A=
+>                               sitdpll->id : -1;=0A=
+>         sitdev->intsync_partial =3D false;=0A=
+>     }=0A=
+>=0A=
+> sit9531x_intsync_readback() reads SIT9531X_REG_INTSYNC_GLOBAL, which hold=
+s=0A=
+> the written but unapplied clear, and so confirms there is no source.=0A=
+> Userspace sees a successful disconnect, but the old enable stays applied=
+=0A=
+> until some unrelated page-0 small update. With the partial record gone,=
+=0A=
+> PLLB's destination pin can also be made SELECTABLE.=0A=
+>=0A=
+> Overwriting rc seems right only when GLOBAL_UPDATE succeeded and a later=
+=0A=
+> step failed. Should the off branch reissue GLOBAL_UPDATE, or keep the=0A=
+> original error when GLOBAL_UPDATE was the step that failed?=0A=
+=0A=
+Fixed in v19: the page-0 update is issued again before the PLL update,=0A=
+and if it fails again, the disable returns its error.=0A=
+=0A=
+> > @@ -4417,13 +4971,13 @@ static bool sit9531x_dpll_pin_is_registrable(st=
+ruct sit9531x_dpll *sitdpll,=0A=
+> >  		if (index =3D=3D SIT9531X_MAX_INPUTS)=0A=
+> >  			return true;=0A=
+> >  		if (index =3D=3D SIT9531X_INTSYNC_PIN_ID)=0A=
+> > -			return false;=0A=
+> > +			return true;=0A=
 >=0A=
 > [Severity: Medium]=0A=
->=0A=
-> Can this skip path report an unrouted output as CONNECTED?=0A=
->=0A=
-> In sit9531x_out_state_fetch(), enabled depends on routing:=0A=
->=0A=
-> drivers/dpll/sit9531x/core.c:sit9531x_out_state_fetch() {=0A=
->     ...=0A=
-> 	if (!claimed) {=0A=
-> 		out->pll_idx =3D 0;=0A=
-> 		out->routed =3D false;=0A=
-> 		out->enabled =3D false;=0A=
-> 		return 0;=0A=
-> 	}=0A=
->     ...=0A=
-> }=0A=
->=0A=
-> sit9531x_output_state_refresh() sets it from the Hi-Z bits only and never=
+> Both INTSYNC pins are now registered on all four DPLLs, with no check of=
 =0A=
-> checks out->routed. The read-back in sit9531x_output_enable() and=0A=
-> sit9531x_output_disable() does the same:=0A=
+> sitdpll->id. Is that intended for the destination pin?=0A=
 >=0A=
-> 	sitdev->out[out_idx].enabled =3D !muted;=0A=
+> The commit message says the input pin goes "on each destination". The=0A=
+> comment above SIT9531X_INTSYNC_PIN_ID in core.h says:=0A=
 >=0A=
-> This patch also keeps the pin registered when routing changes over=0A=
-> suspend:=0A=
+>  * INTSYNC, the inter-PLL sync line, is two pins: an input pin on the PLL=
+ that=0A=
+>  * locks to it, numbered after the inputs and the xtal, and an output pin=
+ on the=0A=
+>  * PLL that drives it, numbered after the outputs.=0A=
 >=0A=
->     "out%u: routing changed over suspend; its pin stays on the DPLL it wa=
-s registered on\n"=0A=
->=0A=
-> So suppose an output loses its routing over suspend:=0A=
->=0A=
-> sit9531x_resume()=0A=
->   sit9531x_out_state_fetch()=0A=
->     enabled =3D false, state_stale =3D false=0A=
->     -> sit9531x_dpll_output_pin_state_on_dpll_get() reports DISCONNECTED=
+> Only PLLB can generate the line (SIT9531X_INTSYNC_SRC_PLL), so PLLB's=0A=
+> destination pin never has a usable signal. It is DISCONNECTED while PLLB=
 =0A=
+> drives the line, and when PLLB isn't driving it nothing is.=0A=
 >=0A=
-> Then a CONNECTED request arrives:=0A=
+> sit9531x_dpll_intsync_dst_state_on_dpll_set() still accepts SELECTABLE on=
+=0A=
+> PLLB when no source is recorded. That puts a never-driven source into=0A=
+> PLLB's priority table. A later CONNECTED request on PLLB's source pin the=
+n=0A=
+> fails with -EBUSY.=0A=
 >=0A=
-> sit9531x_dpll_output_pin_state_on_dpll_set()=0A=
->   sit9531x_output_state_refresh()=0A=
->     enabled =3D !muted =3D true    (pads not forced to Hi-Z)=0A=
->   enabled =3D=3D enable -> return 0=0A=
+> The shared source pin advertises DPLL_PIN_CAPABILITIES_STATE_CAN_CHANGE i=
+n=0A=
+> sit9531x_pin_props_get(). Yet sit9531x_dpll_intsync_src_state_on_dpll_set=
+()=0A=
+> always returns -EOPNOTSUPP for CONNECTED on PLLA, PLLC and PLLD.=0A=
 >=0A=
-> The request succeeds without touching hardware. Every later GET then=0A=
-> reports CONNECTED for an output that no PLL drives.=0A=
->=0A=
-> The same flip can also happen whenever sit9531x_output_state_refresh()=0A=
-> runs after state_stale is set. frequency_set rejects this same output wit=
+> Registered pins become uAPI, so removing them later would make them vanis=
 h=0A=
-> -ENODEV because it is unrouted.=0A=
->=0A=
-> Should sit9531x_output_state_refresh() and the enable/disable read-back=
+> for userspace. Would it be better to skip the destination pin on PLLB, an=
+d=0A=
+> possibly to register the source pin only on PLLB?=0A=
 =0A=
-> take out->routed into account, so both paths agree on what enabled means?=
+Fixed in v19: the source pin is registered on PLLB only, as zl3073x=0A=
+registers an output pin only on the DPLL that drives it, and the=0A=
+destination pin on the other PLLs.=0A=
 =0A=
-=0A=
-Fixed in v19: an output routed to no PLL reads DISCONNECTED in every=0A=
-path, a connect on it is refused, and one helper mutes and unmutes.=0A=
-=0A=
-> > -	return sit9531x_input_pin_is_registrable(sitdev, index);=0A=
-> > +	return sitdev->out[index].pll_idx =3D=3D sitdpll->id &&=0A=
-> > +	       sitdev->out[index].routed;=0A=
-> >  }=0A=
-> >  =0A=
-> >  static int sit9531x_dpll_pins_register(struct sit9531x_dpll *sitdpll)=
-=0A=
->=0A=
-> [Severity: Medium]=0A=
-> This patch is the first to register output pins. From here on,=0A=
-> sit9531x_dpll_output_pin_frequency_get() runs for every routed output=0A=
-> pin in a DPLL_CMD_PIN_GET dump and in every pin change notification.=0A=
->=0A=
-> dpll_nl_pin_get_dumpit() holds the global dpll_lock across the whole=0A=
-> dump. For each pin, sit9531x_output_freq_get() reads:=0A=
->=0A=
-> - the DIVN bytes from the PLL page=0A=
-> - the XO doubler bit from page 0=0A=
-> - the DIVO bytes from page 3 or 4=0A=
->=0A=
-> The regmap has no cache, and every pin walks those pages again. That=0A=
-> makes about 18 I2C transfers per output pin, including the page=0A=
-> selects.=0A=
->=0A=
-> A SiT95316 has up to 12 routed outputs, so one dump costs a couple of=0A=
-> hundred transfers per chip. All of them run under dpll_lock and=0A=
-> multiop_lock. That stalls netlink requests and notifications for every=0A=
-> other DPLL device in the system, not only this one. It also holds=0A=
-> multiop_lock against this driver's own poll work.=0A=
->=0A=
-> zl3073x had the same problem with dpll_lock and moved its getters to=0A=
-> cached state.=0A=
->=0A=
-> struct sit9531x_out already caches freq, and sit9531x_output_freq_set()=
-=0A=
-> updates it. Could frequency_get return out->freq and only read the=0A=
-> hardware when a stale flag is set? state_on_dpll_get already does this=0A=
-> with state_stale. The flag would be set on resume and after a failed=0A=
-> rate change.=0A=
-=0A=
-Fixed in v19: the rate is served from a cache, read again after resume=0A=
-or a failed read.=0A=
+pw-bot: cr=0A=
