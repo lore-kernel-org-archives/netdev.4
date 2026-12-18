@@ -1,58 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612508;
-	b=s5vunQ+jOF/L3UEXpYcQcb7X1SC+eK3hDtS772ZMfQfTaVftwJjSlzPz1TgTWd9h9PaT
-	 /cwY/VHA1NaVtRpWsEDXso1q96TErUtGTkDVfPBMylXn64bq0cyazHhs/bGyg3RlpOrK7
-	 1fuUM3dk9lCB4QOqf1sQSlQgI5WDvO/n7T1FpdeTf2/p6gxuKHhb+5ELJKqXDTlhytDVr
-	 FnXyOmtE5IgGRpESb5IzpAjKOA6A2dVhALMVbFz4ks83YD0YoCM4EKHDB+U06msxnEphz
-	 krGPvbcBz7d/K6LLS4f3wVu3xqfW3sVRImTVE96yGmmITRX/4BC8pQoyg4ydGDsr/CA==
+	t=1797612537;
+	b=uWLfbvnRH0O1dL9BFMQcoUDEkfp1ViWdcSM18YLqSqKlUU9YbKA37Zzv7jBKea4adGOs
+	 NFxWOCks6JHwbxvgdOafw/DF89VKKH5lUYmqsxPYkVrD8HjTs5FnWg1yzbFvtAsnH08ir
+	 0LqQKdJZExW7ucKyApNf49WiDAlrrSBzz6L2LktGI9Wq4W+pCSmwxu+yFPh0SqOfpPJCv
+	 N2ZLkqbwLGw06iDil4s1PlrV/4WudFkJHFCiYOulQo832Grmm1aHlrxP9Owy9HFxi2tPT
+	 qCB5r2MCVZZ1FjXfM7q1VI4UN4Q7X77yVMJhmPkr0IDT8ker4lVDbXs2WtZHYs40ePw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612508;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612537;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GB6ewKzWRm93kXmzoM3DxA7jZsvfCpgfc38B3T+AYbU=;
-	b=Vay27n+5t1uD84LfBzhX4wc4v1Fezs26fou5R/7ypMVnTVOYP4fThhL3Ty42FgJ2daaE
-	 MhWgcMXsAK27jj4ooYhjExs7G/mIUtgCPTxDjt//FOPqxyUMUxkH+P7L8iKsU+cjFy3Kf
-	 D4h3rr1BHGPAQm5Dns2THfgA0rRSCawld/hvrBCARSmF+WMyc4zSaBWQHzBeE71GthN8w
-	 oz+hdH1N0Lsa5O0GvrOOfm7cdu4t+WLWlXnsN2Eaa0g6Lsim1cv1DIDTUqHO3N5wI5U1h
-	 zWr6+xhlvS5itQDJEfH5vS6dKh5+QU4cYHNmUy+nr7krl3c8MYb2UJHa+qPxaJVtjug==
+	bh=7Es0rbY0Gjj59pkeAujvXf4Lp7HoHBSxl2XNU8kYKZI=;
+	b=z2BwSxPv6MdbXuBuzkv88IVg+3NSwiIM/Kdeh2AVd+LI+NzOV4YdTstH/r3rKakTOewx
+	 58K2zihM0ssafe0fhyJvzUrJGRSZ9rgvfrq1oCHCmaImksLEvdj2Mi0OuFSm2wCb7yuYf
+	 n24WT7K/H9IFu98EqlL7JjAiMuf4i6+YQyjHeVMAUBNwjvy4HmzQfvhv9HyBXyek3jRMq
+	 cFr4sJJZZBiRyXl2DFN6o5oNLdD7VZjviT5y+ajhu87wjw3diwC/IWZ1mN47a11wMRJ+A
+	 cWXSiMzzXCQtUjcNcWBF6Rz9mgph5+s3iI8/w63+Z7hKEa5fsHyY2p0dgwVAf/D9vng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTNtSrLD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GXkHI7Ud;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48EF6606A680
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 16:48:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B227A606A695
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 16:48:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B227A606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTNtSrLD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB9871F000DB;
-	Fri, 18 Dec 2026 16:48:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797612507;
-	bh=GB6ewKzWRm93kXmzoM3DxA7jZsvfCpgfc38B3T+AYbU=;
-	h=From:To:Cc:Subject:Date;
-	b=kTNtSrLDGORPam9IE2CLGMKvrwO0H6tqpd3tOU38U6fK03LPv18JhcrtO13G7FH0f
-	 ANABWlnMWcMflyDbBY/KrnDhz+raSoOvRyTXAd9g40pDdJ4MKsypQ5mimhWRdnn8mU
-	 9nxUaa7udPMZsfGxPzgua53rzPdkLjgsd+e9HHuB30QwcTfyvDtGCP+RTmoW22Ft/s
-	 49iMLbmrJpTFm6ZsC7cf7KIjeNQK9Rocs1sh92qQOnhtADfpjalhcZCJqZ2Nodfu5X
-	 Re0pgWiku2Nk9rxA9Z+cXpuoEZlkWhmEtyOzpxfCseR5ttEb2tNWD6yhmW/NoDGqZ/
-	 84D1ksDwjl6Ug==
-From: Sasha Levin <sashal@kernel.org>
-To: Ido Schimmel <idosch@nvidia.com>,
-	Petr Machata <petrm@nvidia.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GXkHI7Ud
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b6202bd026so493951c88.0
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 08:48:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797612536; x=1798217336; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7Es0rbY0Gjj59pkeAujvXf4Lp7HoHBSxl2XNU8kYKZI=;
+        b=GXkHI7UdFrVzPTEg6uPfSdUGWhIHek2jArWsFPgq343x/XF6CdsUeSasKyBz/KWvF1
+         26LlEZmNDNUuGDXSprAL+2ecI8DA/SNjg9jqgl2fUsGpR7VnSv1ijkyn4Tnx4ZF3BjyP
+         9E4iySJQ/3t9sGMbokS2gG8aRVGDTzhyWzRCSGF363Lx1sqS3kpPsKGhYWT4Y1Zl8qxb
+         CVDOrXmKq1w7+2uvN3hVrXH2sOBtujHwxQUEDWjIVUoEgrmbRfpNiDFq18mWm9+EChXl
+         xxWoEVfI+qU2TRHTrE/9j5pm4G39ooJQDqht1rMuM2RqeqL8rbr9Dz5Rmqkj4t6sYZGQ
+         jKFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797612536; x=1798217336;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7Es0rbY0Gjj59pkeAujvXf4Lp7HoHBSxl2XNU8kYKZI=;
+        b=bKsXIKgQ3sqwCTlfZGf1VCWM2OQOnp+jk2H4rADSd7Hdk1iIaFKBe1/vaYqn3jw94w
+         EeeHDyBf2lAql1jQjgVC8WOwdK6eeGjzcNlNNeSgdnGEprLm34LqL0Pq3n9xzU74OWzE
+         wA/bI64dviPpUUqmZYU9lQWuafqK4A80ltn4SdIlVFJB6hwTTtZxKDaDa7dvpelanDGw
+         17yLS/vnJzRzPoD+Wx8dwJ8BwIhSZLueHhiowPqu3MAfLXjgollEEH6+VFI85INFA0i+
+         Hf0zjrblA7xS049Moj63DoAz2fA+86EGaO3hcm1aZuEZC5E5u3XhMG1maK2GFgElgVQr
+         40vg==
+X-Forwarded-Encrypted: i=1; AL+hErHSsxx+QYhgZ9kVOrJ9nNsk9w2Ik4Gs3dWUVUopxaxKaj2ZGIxFyFD8HTSfs5CExop0EbJZcNI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFW9nRk3mvi55cQhawMRkaVEAS37TW78FN4KD9fTbLUdevzzH5z
+	34D/vDCug1Y6UUBQOuJSHIN76zOvA062eaNsw0h//XvZwxMA4WudQ+YlSwpLcg==
+X-Gm-Gg: AZFdTZcItzHjXRuYpJPWRS8VO0s8RKczQkZ2LgrhroB5quuvxbKh0yOIWaf9/lsm0wr
+	rK5wtuieAH5shakRZvlKlLnmrUe+1AVnxPusIimFZc0HgZLTl6t4q3JBzrzUkNV1Y0p4pGgtGJ6
+	UUCf82HtjVebdpaIRFX9P+djHjGXeY2WoWLAUw1szUpcyapMAU8UkdUjTJRV+v+iXiCZq2Fn2Nx
+	dPO1iTUCcIBOdJHjUYb/QCv1hChr5A5wvsIJU/9tgFV+s0Xu5xjebA+MyOqnryxyBgZV3mYnpB+
+	VLCySJ7EFLud9WYzZ+6p/LJpIKZtS87nKcd+Pm+erF4DLXkMT0o9O3zrdBuGMehtgh0j8RKs8fl
+	i5paduH5u3mhmqwxnHgpvmMSWh+P+TRV47RwLGZbMBXac1jzScGxlvDpkIL2HMoP1SzP0RkO0lH
+	58ceUEV8PshgAdAwTAzD8EucC0/5ti0AJNM6iyiwcElRdaMx7JwH6C01g5FOLA4+M4lLesS6zEP
+	GtauXIWmyolQSb3e6Pc5YwijF3I7zGTSaFTx2zwbbQtAMF84/3eGdWfodP3LSuPbaUxYZ5xTKxX
+	4taf6ogEdhiF9EBgti+6sIXX53ggxM89MS8hvN83uCHCHgctCdSgCbj48lP/8oUreAAbwA==
+X-Received: by 2002:a05:701a:cb9c:10b0:13c:f65c:d5b5 with SMTP id a92af1059eb24-1c071b88908mr371793c88.3.1797612535778;
+        Fri, 18 Dec 2026 08:48:55 -0800 (PST)
+Received: from fedora ([2401:4900:978e:b7c:76:a7a7:63c:3020])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1bee8bfe156sm6025218c88.10.2026.12.18.08.48.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 08:48:55 -0800 (PST)
+From: Prabhakar Reddy K <k.prabhakarr84@gmail.com>
+X-Google-Original-From: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>
-Cc: Vadim Pasternak <vadimp@nvidia.com>,
-	netdev@vger.kernel.org
-Subject: [PATCH net] mlxsw: core_env: Fix recursive locking when a line card becomes active
-Date: Fri, 18 Dec 2026 11:48:25 -0500
-Message-ID: <20261218164825.3544605-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+Cc: Divya Koppera <divya.koppera@microchip.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+Subject: [PATCH net] net: phy: microchip_rds_ptp: fix skb leak and unbalanced skb_push() on RX
+Date: Fri, 18 Dec 2026 22:17:44 +0530
+Message-ID: <20261218164744.59977-1-K.Prabhakarr84@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,199 +107,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mlxsw_env_got_active() holds line_cards_lock while it calls
-mlxsw_env_module_event_enable(). If the MTMP register reports a nonzero
-module temperature but a zero max_operational_temperature, the MCIA
-fallback in mlxsw_env_module_temp_thresholds_get() calls
-mlxsw_env_validate_cable_ident(), which takes line_cards_lock again in
-mlxsw_env_validate_module_type(). The line card activation then
-deadlocks on its own mutex.
+In mchp_rds_ptp_rxtstamp(), skb_defer_rx_timestamp() may pass a packet
+that ptp_classify_raw() classified as PTP, but for which
+ptp_parse_header() returns NULL (for example, a valid short Ethernet
+frame whose PTP header is truncated, as ptp_classify_raw() only inspects
+the initial PTP header bytes without checking sizeof(struct ptp_header)).
 
-Pass down that the lock is held, so this path calls
-__mlxsw_env_validate_module_type(). Other callers still take the lock.
+This triggers two coupled bugs on the RX error path:
 
-Found with slockdep, a static lock-order checker. The deadlock was
-reproduced in an x86_64 VM on an unmodified kernel, using a loadable
-test module that stands in for the mlxsw bus and returns those MTMP
-values. It has not been seen on hardware. The fix was tested only with
-that module, not on Spectrum hardware or with selftests.
+1. mchp_rds_ptp_get_sig_rx() pushes ETH_HLEN before calling
+   ptp_classify_raw(), but returns false without calling
+   skb_pull_inline(skb, ETH_HLEN) if ptp_classify_raw() returns
+   PTP_CLASS_NONE or ptp_parse_header() returns NULL, leaving skb->data
+   shifted by ETH_HLEN.
 
-Fixes: 06a0fc43bb10 ("mlxsw: core_env: Add interfaces for line card initialization and de-initialization")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+2. mchp_rds_ptp_match_rx_skb() returns early when
+   mchp_rds_ptp_get_sig_rx() fails without freeing, queuing, or
+   delivering the skb, while mchp_rds_ptp_rxtstamp() unconditionally
+   returns true to skb_defer_rx_timestamp(). As a result, the skb is
+   leaked.
+
+Fix both issues by pulling ETH_HLEN immediately after ptp_classify_raw()
+in mchp_rds_ptp_get_sig_rx() (ptp_parse_header() operates relative to
+skb_mac_header(skb) and skb->data + skb->len), and calling
+mchp_rds_ptp_get_sig_rx() in mchp_rds_ptp_rxtstamp() so it returns false
+with skb->data intact on parse failure before passing the parsed
+sequence ID to mchp_rds_ptp_match_rx_skb().
+
+Fixes: fa51199c5f34 ("net: phy: microchip_rds_ptp : Add rds ptp library for Microchip phys")
+Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
 ---
-I do not know whether firmware with line card support ever reports a
-zero max_operational_temperature with a nonzero module temperature.
-befc2048088a ("mlxsw: core_env: Read module temperature thresholds
-using MTMP register") treats zero as no MTMP threshold support.
+Testing note:
+- Compile-tested on x86_64 with W=1 and sparse (C=2) across
+  CONFIG_MICROCHIP_PHY_RDS_PTP={y,m,n}.
+- Runtime-tested in virtme-ng using a mock MDIO/PHY harness calling
+  mchp_rds_ptp_probe(), skb_defer_rx_timestamp(), and
+  mchp_rds_ptp_handle_interrupt() with truncated and valid L2/VLAN/
+  IPv4/IPv6 PTP skbs (verified A/B before and after the fix).
+- Not tested on physical Microchip RDS PTP PHY hardware.
+ drivers/net/phy/microchip_rds_ptp.c | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
- .../net/ethernet/mellanox/mlxsw/core_env.c    | 57 ++++++++++++-------
- 1 file changed, 36 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/net/ethernet/mellanox/mlxsw/core_env.c b/drivers/net/ethernet/mellanox/mlxsw/core_env.c
-index ffef5310f8b05..c27b22de05b69 100644
---- a/drivers/net/ethernet/mellanox/mlxsw/core_env.c
-+++ b/drivers/net/ethernet/mellanox/mlxsw/core_env.c
-@@ -101,14 +101,17 @@ static int mlxsw_env_validate_module_type(struct mlxsw_core *core,
+diff --git a/drivers/net/phy/microchip_rds_ptp.c b/drivers/net/phy/microchip_rds_ptp.c
+index e1bd879c4..8828b0dec 100644
+--- a/drivers/net/phy/microchip_rds_ptp.c
++++ b/drivers/net/phy/microchip_rds_ptp.c
+@@ -351,6 +351,7 @@ static bool mchp_rds_ptp_get_sig_rx(struct sk_buff *skb, u16 *sig)
  
- static int
- mlxsw_env_validate_cable_ident(struct mlxsw_core *core, u8 slot_index, int id,
--			       bool *qsfp, bool *cmis)
-+			       bool *qsfp, bool *cmis, bool locked)
- {
- 	char mcia_pl[MLXSW_REG_MCIA_LEN];
- 	char *eeprom_tmp;
- 	u8 ident;
- 	int err;
+ 	skb_push(skb, ETH_HLEN);
+ 	type = ptp_classify_raw(skb);
++	skb_pull_inline(skb, ETH_HLEN);
+ 	if (type == PTP_CLASS_NONE)
+ 		return false;
  
--	err = mlxsw_env_validate_module_type(core, slot_index, id);
-+	if (locked)
-+		err = __mlxsw_env_validate_module_type(core, slot_index, id);
-+	else
-+		err = mlxsw_env_validate_module_type(core, slot_index, id);
- 	if (err)
- 		return err;
+@@ -358,8 +359,6 @@ static bool mchp_rds_ptp_get_sig_rx(struct sk_buff *skb, u16 *sig)
+ 	if (!ptp_header)
+ 		return false;
  
-@@ -204,9 +207,10 @@ mlxsw_env_query_module_eeprom(struct mlxsw_core *mlxsw_core, u8 slot_index,
- 	return 0;
+-	skb_pull_inline(skb, ETH_HLEN);
+-
+ 	*sig = (__force u16)(ntohs(ptp_header->sequence_id));
+ 
+ 	return true;
+@@ -416,15 +415,11 @@ static void mchp_rds_ptp_match_rx_ts(struct mchp_rds_ptp_clock *clock,
  }
  
--int
--mlxsw_env_module_temp_thresholds_get(struct mlxsw_core *core, u8 slot_index,
--				     int module, int off, int *temp)
-+static int
-+__mlxsw_env_module_temp_thresholds_get(struct mlxsw_core *core, u8 slot_index,
-+				       int module, int off, int *temp,
-+				       bool locked)
+ static void mchp_rds_ptp_match_rx_skb(struct mchp_rds_ptp_clock *clock,
+-				      struct sk_buff *skb)
++				      struct sk_buff *skb, u16 skb_sig)
  {
- 	unsigned int module_temp, module_crit, module_emerg;
- 	union {
-@@ -252,7 +256,7 @@ mlxsw_env_module_temp_thresholds_get(struct mlxsw_core *core, u8 slot_index,
+ 	struct mchp_rds_ptp_rx_ts *rx_ts, *tmp, *rx_ts_var = NULL;
+ 	struct skb_shared_hwtstamps *shhwtstamps;
+ 	unsigned long flags;
+-	u16 skb_sig;
+-
+-	if (!mchp_rds_ptp_get_sig_rx(skb, &skb_sig))
+-		return;
  
- 	/* Validate module identifier value. */
- 	err = mlxsw_env_validate_cable_ident(core, slot_index, module, &qsfp,
--					     &cmis);
-+					     &cmis, locked);
- 	if (err)
- 		return err;
+ 	/* Iterate over all RX timestamps and match it with the received skbs */
+ 	spin_lock_irqsave(&clock->rx_ts_lock, flags);
+@@ -457,6 +452,7 @@ static bool mchp_rds_ptp_rxtstamp(struct mii_timestamper *mii_ts,
+ 	struct mchp_rds_ptp_clock *clock = container_of(mii_ts,
+ 						      struct mchp_rds_ptp_clock,
+ 						      mii_ts);
++	u16 skb_sig;
  
-@@ -286,6 +290,14 @@ mlxsw_env_module_temp_thresholds_get(struct mlxsw_core *core, u8 slot_index,
- 	return 0;
- }
+ 	if (clock->rx_filter == HWTSTAMP_FILTER_NONE ||
+ 	    type == PTP_CLASS_NONE)
+@@ -465,13 +461,16 @@ static bool mchp_rds_ptp_rxtstamp(struct mii_timestamper *mii_ts,
+ 	if ((type & clock->version) == 0 || (type & clock->layer) == 0)
+ 		return false;
  
-+int
-+mlxsw_env_module_temp_thresholds_get(struct mlxsw_core *core, u8 slot_index,
-+				     int module, int off, int *temp)
-+{
-+	return __mlxsw_env_module_temp_thresholds_get(core, slot_index, module,
-+						      off, temp, false);
-+}
++	if (!mchp_rds_ptp_get_sig_rx(skb, &skb_sig))
++		return false;
 +
- int mlxsw_env_get_module_info(struct net_device *netdev,
- 			      struct mlxsw_core *mlxsw_core, u8 slot_index,
- 			      int module, struct ethtool_modinfo *modinfo)
-@@ -404,7 +416,7 @@ int mlxsw_env_get_module_eeprom(struct net_device *netdev,
- 	memset(data, 0, ee->len);
- 	/* Validate module identifier value. */
- 	err = mlxsw_env_validate_cable_ident(mlxsw_core, slot_index, module,
--					     &qsfp, &cmis);
-+					     &qsfp, &cmis, false);
- 	if (err)
- 		return err;
- 
-@@ -854,7 +866,7 @@ static int mlxsw_env_module_has_temp_sensor(struct mlxsw_core *mlxsw_core,
- 
- static int
- mlxsw_env_temp_event_set(struct mlxsw_core *mlxsw_core, u8 slot_index,
--			 u16 sensor_index, bool enable)
-+			 u16 sensor_index, bool enable, bool locked)
- {
- 	char mtmp_pl[MLXSW_REG_MTMP_LEN] = {0};
- 	enum mlxsw_reg_mtmp_tee tee;
-@@ -867,12 +879,13 @@ mlxsw_env_temp_event_set(struct mlxsw_core *mlxsw_core, u8 slot_index,
- 		return err;
- 
- 	if (enable) {
--		err = mlxsw_env_module_temp_thresholds_get(mlxsw_core,
--							   slot_index,
--							   sensor_index -
--							   MLXSW_REG_MTMP_MODULE_INDEX_MIN,
--							   SFP_TEMP_HIGH_WARN,
--							   &threshold_hi);
-+		err = __mlxsw_env_module_temp_thresholds_get(mlxsw_core,
-+							     slot_index,
-+							     sensor_index -
-+							     MLXSW_REG_MTMP_MODULE_INDEX_MIN,
-+							     SFP_TEMP_HIGH_WARN,
-+							     &threshold_hi,
-+							     locked);
- 		/* In case it is not possible to query the module's threshold,
- 		 * use the default value.
- 		 */
-@@ -896,7 +909,7 @@ mlxsw_env_temp_event_set(struct mlxsw_core *mlxsw_core, u8 slot_index,
- }
- 
- static int mlxsw_env_module_temp_event_enable(struct mlxsw_core *mlxsw_core,
--					      u8 slot_index)
-+					      u8 slot_index, bool locked)
- {
- 	struct mlxsw_env *mlxsw_env = mlxsw_core_env(mlxsw_core);
- 	int i, err, sensor_index;
-@@ -913,7 +926,7 @@ static int mlxsw_env_module_temp_event_enable(struct mlxsw_core *mlxsw_core,
- 
- 		sensor_index = i + MLXSW_REG_MTMP_MODULE_INDEX_MIN;
- 		err = mlxsw_env_temp_event_set(mlxsw_core, slot_index,
--					       sensor_index, true);
-+					       sensor_index, true, locked);
- 		if (err)
- 			return err;
- 	}
-@@ -1056,7 +1069,7 @@ static void mlxsw_env_pmpe_event_work(struct work_struct *work)
- 
- 	sensor_index = event->module + MLXSW_REG_MTMP_MODULE_INDEX_MIN;
- 	mlxsw_env_temp_event_set(mlxsw_env->core, event->slot_index,
--				 sensor_index, true);
-+				 sensor_index, true, false);
- 
- out:
- 	kfree(event);
-@@ -1276,7 +1289,8 @@ static void mlxsw_env_line_cards_free(struct mlxsw_env *env)
- }
- 
- static int
--mlxsw_env_module_event_enable(struct mlxsw_env *mlxsw_env, u8 slot_index)
-+mlxsw_env_module_event_enable(struct mlxsw_env *mlxsw_env, u8 slot_index,
-+			      bool locked)
- {
- 	int err;
- 
-@@ -1285,7 +1299,8 @@ mlxsw_env_module_event_enable(struct mlxsw_env *mlxsw_env, u8 slot_index)
- 	if (err)
- 		return err;
- 
--	err = mlxsw_env_module_temp_event_enable(mlxsw_env->core, slot_index);
-+	err = mlxsw_env_module_temp_event_enable(mlxsw_env->core, slot_index,
-+						 locked);
- 	if (err)
- 		return err;
- 
-@@ -1364,7 +1379,7 @@ mlxsw_env_got_active(struct mlxsw_core *mlxsw_core, u8 slot_index, void *priv)
- 			       &mlxsw_env->line_cards[slot_index]->module_count,
- 			       NULL);
- 
--	err = mlxsw_env_module_event_enable(mlxsw_env, slot_index);
-+	err = mlxsw_env_module_event_enable(mlxsw_env, slot_index, true);
- 	if (err) {
- 		dev_err(mlxsw_env->bus_info->dev, "Failed to enable port module events for line card in slot %d\n",
- 			slot_index);
-@@ -1488,7 +1503,7 @@ int mlxsw_env_init(struct mlxsw_core *mlxsw_core,
- 	 * configured only after line card is activated. Before that, access to
- 	 * modules on line cards is not allowed.
+ 	/* Here if match occurs skb is sent to application, If not skb is added
+ 	 * to queue and sending skb to application will get handled when
+ 	 * interrupt occurs i.e., it get handles in interrupt handler. By
+ 	 * any means skb will reach the application so we should not return
+ 	 * false here if skb doesn't matches.
  	 */
--	err = mlxsw_env_module_event_enable(env, 0);
-+	err = mlxsw_env_module_event_enable(env, 0, false);
- 	if (err)
- 		goto err_mlxsw_env_module_event_enable;
+-	mchp_rds_ptp_match_rx_skb(clock, skb);
++	mchp_rds_ptp_match_rx_skb(clock, skb, skb_sig);
  
+ 	return true;
+ }
 -- 
-2.53.0
+2.56.1
 
