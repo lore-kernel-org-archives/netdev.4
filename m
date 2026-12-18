@@ -1,98 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797594236;
-	b=Sf7l9Sa4J4BYftaXJLiJo8CFsnsplbiBTvZNLi2jw3YhKJIVP5HYu+owkf2XlYOMZCI7
-	 wKPXQw6BcsKI5g6DcBKHyYOQEsAOXmWsqX0S6lGohrU7lqrwDZxDrUuAw6QoKxxcS9WA3
-	 7LnXNIDFSq6jEeIPuJJiPivy2OP2mI80PhoRRg+b0TT5X/rEOKR9D1kWHo6q5VNmaZLYK
-	 zJLKpFlj7Uzy791qTv/UVNnFThQ52xMQ1SoLZEZhFsiLufilpAs5l4DyEvhPiYNv/9qYH
-	 fGLey9hmsJk7QejkU+gwMuYdki+b475Zzn+5DigU1tPp59Rp45Pj/vQYDHZeqLN76KA==
+	t=1797594763;
+	b=Q+oEFqQLqaIzovqQXJ/tggVgLAH8yPU1uYrmPzfyMiYZ+rdcbV/5gsKect6hEoFqDwZQ
+	 Oc+QpF3N5n9Yn8tw94sesyvW8nuY+eSPv2trFwLm2ZnjNtWTWfgSUjlp8bZFF/Bx1VaYw
+	 oiuvYQVto+z2I+seA7gJEYG1yYX9xF/sRWNp7qgNG6DThF8sqfPNLdloRRgjE/jXuxTrb
+	 iC01trcUjl/WpkbdX/0gkSxLkxlce4G5P9GHjOvs/2GFN9AAd4vBeBwfvXhq6gTy+DNTI
+	 lTTyJcojPTZbg3v10AUYcOSrIeu8oOnR2ea5cWuYnd86EqdUIBMm4d3j4BsmisWKZsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594236;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=9g5Vr+RUKwgy3kL9bqRbICUveraCdWlR8ipZzw2CnuE=;
-	b=NmL+8zAEQtUoR1aU2seWjcI0WGj6fyLsVu/PBlq+mTqxfyC42/AlQ0DQKzxMHRBvwyw0
-	 WofJPoRjieZjlglJqO7uMBgVEdFrZW51HAAjLJescGDK8POqcezaX7ud7a9W92vQRBiTv
-	 02A+mV6UFuYaJtuxxKTzuXd/qFnPE1CJMUBvJkCosKf3troDEagSthFS5s/Vez3Gd2woB
-	 KZ0Iqc/FzoJSPJCFT6jYCp/BPx9n4j5K1Sl57v22PrGwB2tD2SZKwsqy3IraNSV4JxMIh
-	 tY/b5GbXdkO1AORJSrKcZ1qggBXiIpxPsLWhivF54HCMo9Nf+gOqjObZPoBEGYNzNXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797594763;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NmJlfJyGFOf2T8CvCWbJooYClMoP6tP7w8xMDTvOMaI=;
+	b=I7QxitpcZoJKopUC5pZ6Tj3j2s+BFyq40S7pig7bwbLkOzihmAIu2OmDdRwEt6mOy04a
+	 hFFxFPhMc6nTTQGij6aLA/fDWo5RlVAZ5cl1Xbi5cF5q1dZC+FuVGFPqzTYR64rXlBkZ8
+	 nX65SYld8idtzPqv9xb9mlbFw+1v/HiMxN3Zrf+Idg8G/Ya3qbP6J7KM0UFwtKpXAAv91
+	 yCKIbIZIfb2cK5Vi+ha44DfqlXBITzlJu43jNkPfwLdPWjg8idsdL9hFDchxOjaO0h/HV
+	 LQ5qVC3johy2YWgVGqi1XN0rK5FxK5MCL6tI6szXIx9uaiW0his9gtuwpdmDhp1XI1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=QQEyqusH;
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oPD4xTBM;
+	arc=none smtp.remote-ip=115.124.30.133
+Received: from out30-133.freemail.mail.aliyun.com (out30-133.freemail.mail.aliyun.com [115.124.30.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89696606A32D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 11:43:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89696606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 425A6606A32D
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 11:52:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 425A6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=QQEyqusH
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6c92a83cbb1so2741640a12.1
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 03:43:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797594235; x=1798199035; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9g5Vr+RUKwgy3kL9bqRbICUveraCdWlR8ipZzw2CnuE=;
-        b=QQEyqusHBs1Pqw2z6Tmz5KfPGKypxkE8/eurTiBe+GbVc2tE68AGIclJ+xOK+i2gFD
-         KBARoaHlpUV8ap2iS3TgJUvin96HiWgHfYv5Rjmm4xBs7pc2JV6WHwbEZ5YNSZnHL3Iz
-         ay1CdoUYLKD0okxuQTylqCK/ildkwLRDfeNHwbHykMEmFvWWW2NCCOo5xJyifHxxI4O6
-         /jWdAgSXYkXkd7bpEULCLyC0lbNHmABTeW7P15UPfkHGWbXWTEMkASLhHYva0cviobvq
-         eD9tACPfXxBINOvQFUMth9c53bl4L7yCK82F3ivSHktu1LaQhH7gxIGX+HsAAU2Acbr1
-         YIQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797594235; x=1798199035;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9g5Vr+RUKwgy3kL9bqRbICUveraCdWlR8ipZzw2CnuE=;
-        b=Hxt8IW+R3viDEBRk45vmgieVRtrJjhxjS5+hER7B/VLEWretSc4UQxWfENyXXJblaU
-         yfYpLilpke9gNCt+pDj+a6XaToYVXS7CgdGeTbLKWQuFjdF9o3YMPyXM1IBldoENRsxr
-         iDvxy8nkCJgX0zZLBiCyvsO3Vhr0gJYxfAF5AjhOMJ3ZwCH6gxnGOcIpk8XwLGtqs7wr
-         NS0jELD5GZJV+8cibZCfWqAxNWXB9I/p5FtcAOioD4cLD2vUAvukiecdl3KrtLm+JaxU
-         UNMDuYtdyBkC5nkCdttvNHONKfwuRlt2Hvxob580dzAozlQGpm1br5mgELW9djgdGk0W
-         34JQ==
-X-Gm-Message-State: AB4q+uH1MKnWV6JugdOQ4eSctmjH37JMZ8iwLrTc1BvrcitinLTrF/hV
-	L8p+45gQ8rhaZcW92VBveCDG01q22xcfCKnXFMaDq1GtKbI2V3JLn28NCPX7nHgHmA==
-X-Gm-Gg: AZFdTZcFfGY4ushbiedC2ESCT0xr09K61HyOsaL6UJOteYI9WjGXglU7NwE/JWgze/S
-	+6SJu8kLjpLGKzJeL6zGgKzplZaL1OL7grCM/6BctiznfvbEjiXSDoftL3/H1i/4bHNKzoUBQYw
-	QS5+gWZ4wzbujpGWb0eMkJEDI+NipSkbKYFaYbXPWcmzycUE3T3BXjjHGrD30rXqaZrnz7F7SgE
-	aJodkc6OmUeTMVa9UvKlTlxBbtEw0MqIuzkNecdHHWh541V859Dv4XvVCsYK7G1CidHakuPbfBQ
-	a9sgf9v7ul00oS+XRLk9NJQuUYHI4EJ5fvfcoAJRE+J+6rsI+2GdmW2ylorxovL/oSO7B/OcIDd
-	Td8mLFm2OXQgv3IcM0RllKu38UsKI4M2T2BnRraiB/B+CTuLgg3fzlHOTgLrTjl2FnXwnN6b0Xj
-	GhM0xvvbKSRX0vXgOSAJAQySScDm36CkOJptDe8jrbDj3K8W/4EOoHH+QeGMzY8bOlq5bewgFMD
-	T1cNrfLH0IECTgPLtl+zV5F7M24ShYiMey/R8WTncvNQU2AKtXP1lm5uCTiNO0SiBAdZRM4N+QG
-	f/XV97ARE66Fl8ejRnvMlgjTEno0na6N5SK+s8rO/93UX6eueUUaAwn4lysMCnQf5IXN52jN86C
-	Zjr/F53AKGuva81fY8CeRAK/2tCLJmzdi5CrJrar7yUahveA/I4hahaJiOfoWYA7NXIOV/XC3NK
-	4jPbdlVv+Qh0aBa7NrM1pS2pf+r8feeUTB5eEpS9CWROuJknKKryv8mhANef5bgQ/GjQAl1AaAJ
-	nawu+H4qLlHaqkVW42DJiDIf34I9nTeVOBN8nHL0kuSBoLG2VW4VWHCqCAf+IiRwWnv0qhzOJ4a
-	Abf4rT6t+waHjUCTODLQh1MedXyThN33BiY=
-X-Received: by 2002:a05:6402:2113:b0:6c1:e2d9:c7ab with SMTP id 4fb4d7f45d1cf-6ccb013b79fmr1056318a12.30.1797594235057;
-        Fri, 18 Dec 2026 03:43:55 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([185.152.144.124])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c971a5955fsm2809935a12.27.2026.12.18.03.43.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:43:54 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: olteanv@gmail.com,
-	andrew@lunn.ch,
-	razor@blackwall.org,
-	idosch@nvidia.com
-Cc: netdev@vger.kernel.org,
-	bridge@lists.linux.dev,
-	willemb@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com
-Subject: net: bridge, dsa: a TX-only signal for TX forwarding offload, a proposal
-Date: Fri, 18 Dec 2026 12:43:54 +0100
-Message-ID: <20261218114355.1184710-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oPD4xTBM
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797594758; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=NmJlfJyGFOf2T8CvCWbJooYClMoP6tP7w8xMDTvOMaI=;
+	b=oPD4xTBM19exYGtLT0ZE/IxcnxhRM+UAD4bJWyEaI1EkHVM+NmVSyK6wNdrVaAELNhxtotkILKjJ5LwmcFNekUJCLo9rko+rOX72B0uliUF+utaT96rhqDuMAtz2c59CEwNMfFuU5BNY0cEavUeVab8F6uCbqdYF4dPDb4bXX1Q=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=dust.li@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XHeUKUc_1797594757;
+Received: from localhost(mailfrom:dust.li@linux.alibaba.com fp:SMTPD_---0XHeUKUc_1797594757 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Fri, 18 Dec 2026 19:52:38 +0800
+From: Dust Li <dust.li@linux.alibaba.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Dust Li <dust.li@linux.alibaba.com>,
+	netdev@vger.kernel.org
+Subject: [PATCH net] vxlan: fix NULL vn6_sock dereference in igmp join/leave
+Date: Fri, 18 Dec 2026 19:52:25 +0800
+Message-ID: <20261218115225.320275-1-dust.li@linux.alibaba.com>
+X-Mailer: git-send-email 2.53.0.apsara
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,40 +65,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+When the kernel is booted with ipv6.disable=1, AF_INET6 socket creation
+fails with -EAFNOSUPPORT. Since commit d074bf960044 ("vxlan: correctly
+handle ipv6.disable module parameter"), vxlan_sock_add() tolerates this
+error for collect-metadata devices and falls back to an IPv4-only
+socket, leaving vxlan->vn6_sock NULL.
 
-skb->offload_fwd_mark has two meanings. On receive a tagger sets it for
-a frame the switch already forwarded (dsa_default_offload_fwd_mark()).
-On transmit the bridge sets it to ask the switch to forward the frame
-(br_switchdev_frame_set_offload_fwd_mark()), and tag_dsa, tag_sja1105
-and tag_vsc73xx_8021q read it that way. A received frame that reaches a
-DSA user port without going through the bridge's forwarding keeps the
-receive value and is read as a forwarding request: tc mirred redirect,
-an ifb hop, the netfilter flowtable, nf_dup, OVS. So does a frame the
-bridge marked that waits in the port's qdisc while the port moves to
-another bridge; it is then forwarded in the new bridge's domain. In
-QEMU with dsa_loop and the dsa tagger, the 28 frames held that way in
-one run all went out as FORWARD frames for the second bridge.
+Such a device can still be configured with an IPv6 multicast group, and
+vni-filtering devices can have IPv6 remotes per VNI. Bringing the device
+up then dereferences the NULL vn6_sock in vxlan_igmp_join():
 
-Clearing the mark at each of those sites does not close it: I found
-more paths each time, and clearing it in the bridge for ports without a
-hardware domain makes the bridge send duplicate floods on drivers that
-set the mark without switchdev_bridge_port_offload() (adin1110 and
-icssm-prueth).
+  # ip link add veth0 type veth peer name veth1
+  # ip link set veth0 up
+  # ip link add vxlan0 type vxlan external local 2002:fee1::1 \
+	group ff07::1 dev veth0 dstport 4789
+  # ip link set vxlan0 up
 
-Proposal: a separate skb bit that only the bridge sets, in
-br_switchdev_frame_set_offload_fwd_mark(), next to offload_fwd_mark,
-and that is reset whenever a frame is received or scrubbed. The DSA
-taggers read only that bit for TX forwarding offload; offload_fwd_mark
-keeps its receive meaning for the bridge and switchdev drivers. For the
-frames already marked when a port leaves the bridge, DSA would send
-them as standalone frames when the port's bridge number no longer
-matches, which needs the bridge number in the skb or a reset of the
-port's qdiscs on unoffload.
+  BUG: kernel NULL pointer dereference, address: 0000000000000010
+  RIP: 0010:vxlan_igmp_join+0x41/0xe0
+  Call Trace:
+   <TASK>
+   vxlan_multicast_join+0x72/0x200
+   vxlan_open+0x9d/0x100
+   __dev_open+0x117/0x220
+   __dev_change_flags+0x182/0x1d0
+   netif_change_flags+0x20/0x60
+   do_setlink.constprop.0+0x314/0x1280
+   rtnl_newlink+0x89c/0xc90
+   ...
 
-Is a new skb bit acceptable for this, or would you rather see the
-bridge record the request elsewhere (for example in skb->cb, which the
-qdisc layer reuses, so the qdisc case would stay open)?
+vxlan_igmp_leave() has the same problem. The transmit path already
+handles a NULL vn6_sock gracefully; make the multicast join/leave paths
+do the same: fail the join with -EAFNOSUPPORT so that bringing the
+device up (or adding a VNI with an IPv6 remote to a running device)
+fails cleanly, and treat leave as a no-op since no group could have
+been joined without an IPv6 socket.
 
-Thanks,
-Julius
+This is triggered by the test_vxlan_vnifiltering.sh selftest when run on
+a kernel booted with ipv6.disable=1.
+
+Fixes: d074bf960044 ("vxlan: correctly handle ipv6.disable module parameter")
+Signed-off-by: Dust Li <dust.li@linux.alibaba.com>
+---
+ drivers/net/vxlan/vxlan_multicast.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/net/vxlan/vxlan_multicast.c b/drivers/net/vxlan/vxlan_multicast.c
+index a5ef6f66f00d..79f8431a1aeb 100644
+--- a/drivers/net/vxlan/vxlan_multicast.c
++++ b/drivers/net/vxlan/vxlan_multicast.c
+@@ -38,6 +38,9 @@ int vxlan_igmp_join(struct vxlan_dev *vxlan, const union vxlan_addr *rip,
+ 	} else {
+ 		struct vxlan_sock *sock6 = rtnl_dereference(vxlan->vn6_sock);
+ 
++		if (!sock6)
++			return -EAFNOSUPPORT;
++
+ 		sk = sock6->sk;
+ 		lock_sock(sk);
+ 		ret = ipv6_sock_mc_join(sk, ifindex, &ip->sin6.sin6_addr);
+@@ -72,6 +75,9 @@ int vxlan_igmp_leave(struct vxlan_dev *vxlan, const union vxlan_addr *rip,
+ 	} else {
+ 		struct vxlan_sock *sock6 = rtnl_dereference(vxlan->vn6_sock);
+ 
++		if (!sock6)
++			return 0;
++
+ 		sk = sock6->sk;
+ 		lock_sock(sk);
+ 		ret = ipv6_sock_mc_drop(sk, ifindex, &ip->sin6.sin6_addr);
+-- 
+2.53.0.apsara
+
