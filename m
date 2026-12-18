@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593937;
-	b=Qz5a3entnJzGEkB93R1kG9QlxY9U3R05pLHyrsLUQSJh9ymYsnWYAu+j/4FLfCHlKF40
-	 2fQWHxrlrE7pEy4LuzV+GCFZSbRLqIaYDVjHjCsrd8K69tdxVYv4wtxkjzhUgcWuAA8rM
-	 PIhCLjn+u09xYruaI4CeC9MzUhK6+qW+Kzs+yO8rmDWr6Z6RSf39VqARSJfBXzHmiEy5x
-	 3CU6J1rgjNXSjG3mmw/3C1eLwPURGrm5haBsG+GRfbvzYf07XuPnVqQoxUkBL8Cyd3JQC
-	 KeUG6sfYUFmwVN9T+W7sK5qY/vjPhhcYXQaFtCdKJ3H3yy8lzoNaMz1wrmNb2axvMBQ==
+	t=1797593934;
+	b=HrH2RXrS35richTNY9Jg5vGMoNlx4HgV40/wEuDSy1Qwa8AMc90rPgWUr4lGkt8sZzqs
+	 eitSML7xVFRCIJN7ckBWhoj1SNHMGI1a4RHVsQoxVdMyNQS2zPRnk9tI1AVbTiYzf7vBt
+	 eiMQNUfIazmsQzIirCgIBVA56ImOPRknTw8Xu3w5N02W9EIYjFefWWTmCo18PeRfmm0t0
+	 DWAro1O5IX11DzZu3OESHTYsEIlfqgFlmI+axXIhkAD+e5NVWa4t0b1g0UgEQDQzo+lXM
+	 vJm6skjrdPriMIrp9HSV8qWObLdYPCw9oIMBVL2t6hpoOnQbNuQ7PDcj9e7JG10n3Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593937;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593934;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=vY1fkd1NBqzHfrpLwgIWRhN2OJIJT8BMxV9ujfwx8c8=;
-	b=BoDfeSx44eAJgSdDSYYF3DD7Rd+w4L0yl1kEHqhUJGsTkSD02NKP2uF1O8qcFiLlL3eV
-	 yrGYWWIfwK3kqo12F+G4e7vqbpHmr4jYL65pH5KZsEbaDuysbX3hli96qm9mXdQ8gBqxs
-	 OC860vNlD/rsS9MLwMl60d8lNC4lHWVkmEqRHqboq8r84fejK5l/QT+LisSyjd8g9cZsl
-	 tdIkR5FOg752x9b7Aq6hCQD3xDwQTNtStjfL/WQjsOZIjGowTscK3DboIg5C7jjnoxhBA
-	 O1UeRZwYU/nhDyp8gCUzlUUokOVK8a4fl5bJwVQZNt7B9nTSKosuA6pq1f59WCXNj3A==
+	bh=OUuueZq/r3Z8sEykOimCdAzoolsbVJ4Br9Ms4zW6WF8=;
+	b=wnc77qqLD3up/aeBCoUgW0wNiDkQ53OqQ8srIQoeOYay3Xkyyaox8mbbK7zJIzRYHPDN
+	 iLIKKgYKCKLp/lvWpTy+L8owatTeSBwLNwN/HWGiTSsncNMu5uovZ6PbsSK8m0/zWpxbD
+	 0K0EC7g8kgIr/oTgI1RDkb1TfPv7uXe3+WIbU+kXLLRa1MSTBs8g7Z0auTgksDXJWqitG
+	 G06RCeQibCktt1UKG3LuwatMOnAWQB1E5ywMlQocz4ARFKefmOsiWcGkdmaD5rL8XjamF
+	 wAd5Zd2RCw6VTVLwdG0D9WtNHuabul4c/Q4qXd+6jt97Ph1oNsT0jBRLAReB50kqpjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTRO32DQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpYGs3aL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF824606A683;
-	Fri, 18 Dec 2026 11:38:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44A61606A682;
+	Fri, 18 Dec 2026 11:38:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTRO32DQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B2781F000D9;
-	Fri, 18 Dec 2026 11:38:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpYGs3aL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A04D1F000D9;
+	Fri, 18 Dec 2026 11:38:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797593937;
-	bh=vY1fkd1NBqzHfrpLwgIWRhN2OJIJT8BMxV9ujfwx8c8=;
+	s=k20260515; t=1797593933;
+	bh=OUuueZq/r3Z8sEykOimCdAzoolsbVJ4Br9Ms4zW6WF8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CTRO32DQ+b9fkJ2qt+2DByKIRj5L+kAJ5EosTTU2O6rOTILFzAqJDCujHWQr1cCLi
-	 M7DAnc+1IXPgm3fC2slQmjkF3nlpzZCQ0KuOr61PHVcwlhAM1gM/eeLRiKGSwMUc7J
-	 Du3Mm8xsYHjueNnIYLx+FxFg/lJYHj0P/4whxDq5IbiY3l0VAjk7PlCTc2tPHlH8Jt
-	 0LWXM0mNqbBgPUjgoeX6OI8YOS7kNZFAczaQPbRwvFZdbXkDg34bBPoo8szoh02vKv
-	 Ah6fn38cy7nz3gN4sKOtQHVlf+baJ3HOUGCkv6aMMO2LCXS2Pxa1hvz8zwyHKTQv7x
-	 6rY7b9UjjhvtA==
-Subject: Re: [PATCH net-next v14 09/15] net: ethernet: oa_tc6: Support for
- vendor specific MMS
+	b=OpYGs3aLy7Fga8LjeZ0cckloTatFkIckzDw3CFa9nIqlRQswRTUxbXyKaBfdslYNh
+	 WRcSjF0inoC6aa2qXXW46HMpP52ITkSb1ZcZyLpqcc7yOCXK5N2hYSveBYIhw+k7xr
+	 PzRb/tk0dHDa/ikFl+gnFDvWbE6o6fz9oMal3Jlvi8A6TYWNjr+F/2oeTDYcUTvfPJ
+	 Y2mRrnHJXnaqtoSDLYDrSuvpdUb/qptNwG4I9XpFqclZpACXzpvZTti3VXALxLzGBo
+	 k4nNx36sBlfLOWNhDGoQ5KjS17D2jlRublqFoUgSH3HcZoqn1961jzUVFc2SF9xGhE
+	 22KbJtTwbCeNA==
+Subject: Re: [PATCH net-next v14 07/15] net: ethernet: oa_tc6: Support for
+ hardware timestamp
 From: netdev-bot+sashiko@kernel.org
 To: Selvamani.Rajagopal@onsemi.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
@@ -53,10 +53,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
  netdev@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
  jerry.ray@microchip.com, ciprian.regus@analog.com
-Date: Fri, 18 Dec 2026 11:38:55 +0000
-Message-ID: <179759393594.3147.598818995818681089@kernel.org>
-In-Reply-To: <20261214-s2500-mac-phy-support-v14-9-75475944266b@onsemi.com>
-References: <20261214-s2500-mac-phy-support-v14-9-75475944266b@onsemi.com>
+Date: Fri, 18 Dec 2026 11:38:52 +0000
+Message-ID: <179759393221.3147.16142344910210251831@kernel.org>
+In-Reply-To: <20261214-s2500-mac-phy-support-v14-7-75475944266b@onsemi.com>
+References: <20261214-s2500-mac-phy-support-v14-7-75475944266b@onsemi.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -70,10 +70,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 3 · Low: 4
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -81,140 +81,685 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] oa_tc6: unmasked 32-bit vendor MMS read in
-  oa_tc6_mdiobus_read_c45()
-- [Low] This patch adds a public field, `int vend1_mms`, to `struct
-  oa_tc6_quirks` in include/linux/oa_tc6.h.
+- [Medium] Once one TX timestamp capture is lost, TX hardware
+  timestamping stays broken until the driver is reloaded, and it can…
+- [Medium] net: oa_tc6: race and dangling ptp_clock in
+  oa_tc6_ptp_unregister()
+- [Medium] net: oa_tc6: unsynchronized ERR_PTR publication in
+  oa_tc6_ptp_register()
+- [Low] The NETDEV_DOWN notifier oa_tc6_netdev_event() is registered
+  unconditionally in oa_tc6_init() for every OA TC6 device, including…
+- [Low] Two comments in drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c say
+  'the ioctl' waits for and cancels the timestamp config request.
+- [Low] In oa_tc6_set_hwtstamp_settings()
+  (drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c), INT_MASK0 is written…
+- [Low] net: oa_tc6: plain writes to ts_cfg_req race with READ_ONCE()
 
 --
 
-net: ethernet: oa_tc6: Support for vendor specific MMS
+net: ethernet: oa_tc6: Support for hardware timestamp
 
-This commit adds a vend1_mms field to struct oa_tc6_quirks. A vendor
-driver can use it to map MDIO_MMD_VEND1 to one of the vendor specific
-MMS values 10 to 15 from table 6 of the OPEN Alliance specification.
-A zero value keeps the current behavior, and any other value outside
-10 to 15 makes oa_tc6_init() fail with -EINVAL.
+This adds hardware timestamping support to the OA TC6 framework, with PTP
+clock registration and ndo_hwtstamp/ethtool helpers exported for vendor
+drivers. TX timestamps use the three TTSC capture registers and are
+delivered through skb_tstamp_tx() when the MAC-PHY signals a capture, while
+RX timestamps are parsed from the 8-byte prefix. A NETDEV_DOWN notifier
+releases skbs waiting for TX timestamps, and the timestamp configuration is
+applied by the threaded IRQ handler.
 
-> diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h b/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h
-> index ec9a9bb03c0dc..cbc4fd661113f 100644
-> --- a/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h
-> +++ b/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h
-> @@ -32,6 +32,10 @@
->  #define OA_TC6_CTRL_HEADER_LENGTH		GENMASK(7, 1)
->  #define OA_TC6_CTRL_HEADER_PARITY		BIT(0)
->  
-> +/* Vendor-specific MMS range from Table 6 of OA TC6 specification. */
-> +#define OA_TC6_VENDOR_MMS_MIN			10
-> +#define OA_TC6_VENDOR_MMS_MAX			15
+> diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
+> index 341d13c97f91f..3bb274d0f647d 100644
+> --- a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
+> +++ b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
+
+[ ... ]
+
+> +static void oa_tc6_cleanup_tx_tstamp_skbs(struct oa_tc6 *tc6, bool hold)
+> +{
+> +	struct sk_buff *skb, *tmp;
 > +
 
 [ ... ]
 
-> diff --git a/include/linux/oa_tc6.h b/include/linux/oa_tc6.h
-> index 32c25b5e2aa37..f34ed8218a7c4 100644
-> --- a/include/linux/oa_tc6.h
-> +++ b/include/linux/oa_tc6.h
-> @@ -86,6 +86,7 @@ enum oa_tc6_quirk_flag {
->  
->  struct oa_tc6_quirks {
->  	enum oa_tc6_quirk_flag quirk_flags;
-> +	int vend1_mms;
->  };
+> +	/* A frame still being sent can also produce a capture after close. */
+> +	if (hold)
+> +		tc6->ttsc_held |= tc6->ttsc_pending;
+> +	tc6->ttsc_pending = 0;
+> +	spin_unlock_bh(&tc6->tx_skb_lock);
+> +}
 
-[Severity: Low]
-This isn't a bug, but should the valid range for vend1_mms be visible
-in include/linux/oa_tc6.h?
+[Severity: Medium]
+What frees a capture register claim if the MAC-PHY never raises the TTSC
+event for it?
 
-Only vendor drivers set this public field. oa_tc6_init() treats 0 as
-"no mapping", accepts 10..15, and rejects anything else with -EINVAL.
-The check uses OA_TC6_VENDOR_MMS_MIN and OA_TC6_VENDOR_MMS_MAX, which
-are defined only in the framework-private oa_tc6_std_def.h:
+As far as I can tell, the only place a bit in ttsc_held gets cleared is in
+oa_tc6_events_handle():
 
-drivers/net/ethernet/oa_tc6/oa_tc6_main.c:oa_tc6_init() {
-    ...
-	if (!tc6->quirks.vend1_mms)
-		tc6->quirks.vend1_mms = -EOPNOTSUPP;
-	else if (tc6->quirks.vend1_mms < OA_TC6_VENDOR_MMS_MIN ||
-		 tc6->quirks.vend1_mms > OA_TC6_VENDOR_MMS_MAX)
-		return ERR_PTR(dev_err_probe(&spi->dev, -EINVAL, ...
-    ...
-}
+	tc6->ttsc_held &= ~ttsc_held;
 
-The public header already has a block for the table 6 values, and it
-stops at MMS 6:
+That needs a TTSC status bit for that register. There is no timeout, reset
+or other fallback. The same is true for ttsc_pending while the link is up.
 
-include/linux/oa_tc6.h:
-/* Memory map selector (MMS) values as per table 6 in the
- * OPEN Alliance specification.
- */
-#define OA_TC6_MAC_MMS1				1
-...
-#define OA_TC6_PHY_C45_POWER_UNIT_MMS6		6	/* MMD 13 */
+The comment here assumes the capture will still arrive after close. With
+the S2500 driver later in this series, s2500_stop()->s2500_shutdown()
+clears MAC TXEN. A timestamped frame that is still ongoing or buffered in
+the MAC-PHY might then never reach the wire. The MAC-PHY could also drop
+such a frame while the link is up.
 
-The first user in this series, the onsemi S2500 driver, defines its
-own S2500_VS_MMS12 in s2500_hw_def.h with the comment "MMS 10..15 are
-vendor defined", and passes .vend1_mms = S2500_VS_MMS12 in
-s2500_main.c. No later patch in the series moves the range into the
-public header.
+If that happens, oa_tc6_req_tx_hwtstamp() returns early on the stuck
+register and does not advance ttsc_current_id:
 
-Would it make sense to move OA_TC6_VENDOR_MMS_MIN/MAX into the MMS
-block in include/linux/oa_tc6.h, and add a short comment on
-vend1_mms that describes the 0 and 10..15 rule?
+	tsc = tc6->ttsc_current_id;
+	if ((tc6->ttsc_pending | tc6->ttsc_held) &
+	    BIT(tsc - OA_TC6_TTSCA_REG_ID)) {
+		tc6->tx_hwtstamp_err++;
+		return;
+	}
+
+So every later TX timestamp request lands on the same register and goes
+out without a timestamp.
+
+Also, oa_tc6_hwtstamp_req_process() only claims a TX_OFF request when
+nothing is pending or held:
+
+	if (tc6->ts_cfg_new.tx_type == HWTSTAMP_TX_ON ||
+	    !(tc6->ttsc_pending | tc6->ttsc_held)) {
+
+Would every hwtstamp_set() with HWTSTAMP_TX_OFF then wait 100 ms under
+RTNL and return -ETIMEDOUT, leaving FTSE and the TTSC interrupts enabled?
+
+An ifdown/ifup cycle doesn't seem to help either, because NETDEV_DOWN
+moves the stuck pending bit into ttsc_held. Is a driver reload the only
+way to recover here?
 
 [ ... ]
 
-> diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
-> --- a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
-> +++ b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
-> @@ -618,6 +618,8 @@ static int oa_tc6_get_phy_c45_mms(int devnum)
->  		return OA_TC6_PHY_C45_AUTO_NEG_MMS5;
->  	case MDIO_MMD_POWER_UNIT:
->  		return OA_TC6_PHY_C45_POWER_UNIT_MMS6;
-> +	case MDIO_MMD_VEND1:
-> +		return tc6->quirks.vend1_mms;
->  	default:
->  		return -EOPNOTSUPP;
->  	}
+> @@ -649,6 +893,26 @@ static void oa_tc6_free_pending_skbs(struct oa_tc6 *tc6)
+>  {
+>  	oa_tc6_free_ongoing_skbs(tc6);
+>  	oa_tc6_cleanup_waiting_tx_skb(tc6);
+> +	oa_tc6_cleanup_tx_tstamp_skbs(tc6, false);
+> +}
+> +
+> +/* Drop the queued frame and release timestamp skbs on down, but keep the
+> + * capture registers unavailable until the corresponding TTSC events are
+> + * acknowledged. Dropping the queued frame first ensures no new capture
+> + * register is claimed after the cleanup.
+> + */
+> +static int oa_tc6_netdev_event(struct notifier_block *nb, unsigned long event,
+> +			       void *ptr)
+> +{
+> +	struct oa_tc6 *tc6 = container_of(nb, struct oa_tc6, netdev_nb);
+> +
+> +	if (event == NETDEV_DOWN &&
+> +	    netdev_notifier_info_to_dev(ptr) == tc6->netdev) {
+> +		oa_tc6_cleanup_waiting_tx_skb(tc6);
+> +		oa_tc6_cleanup_tx_tstamp_skbs(tc6, true);
+> +	}
+
+[Severity: Low]
+oa_tc6_init() registers this notifier for every device, with no check of
+ftsc_capable or ptp_clock. That means it also runs for lan865x and
+adin1140, which don't use timestamping.
+
+Besides releasing the timestamp skbs, oa_tc6_cleanup_waiting_tx_skb()
+drops the queued but unsent waiting_tx_skb and increments tx_dropped on
+every ifdown. Before this patch, the IRQ thread could still send that
+frame.
+
+The commit message only says:
+
+    A netdevice notifier registered in oa_tc6_init() releases the skbs
+    waiting for a TX timestamp when the interface goes down.
+
+The change to the plain TX path is described only in the v13 changelog
+below the "---" line, which git history won't keep. Could the commit
+message say that the queued TX frame is now dropped on NETDEV_DOWN for all
+OA TC6 devices?
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c b/drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c
+> new file mode 100644
+> index 0000000000000..8ad9767df87e1
+> --- /dev/null
+> +++ b/drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c
+> @@ -0,0 +1,320 @@
+
+[ ... ]
+
+> +/* Duration in milliseconds the ioctl waits for the IRQ thread to claim
+> + * a config request before it times out.
+> + */
+> +#define OA_TC6_TS_CFG_WAIT_MS	100
+
+[Severity: Low]
+This isn't a bug, but the framework no longer has an ioctl. The wait and
+the cancel happen in oa_tc6_hwtstamp_post(), which oa_tc6_hwtstamp_set()
+(the ndo_hwtstamp_set helper) calls.
+
+The comment above oa_tc6_hwtstamp_req_process() uses the same wording:
+
+    applying the config. The ioctl cancels an unclaimed request if the
+    wait expires.
+
+Should both comments refer to oa_tc6_hwtstamp_set() instead?
+
+[ ... ]
+
+> +	ret = oa_tc6_write_register(tc6, OA_TC6_REG_INT_MASK0, irqm);
+> +	if (!ret) {
+> +		ret = oa_tc6_write_register(tc6, OA_TC6_REG_CONFIG0, cfg0);
+> +		if (!ret) {
+
+[ ... ]
+
+> +		dev_err(&tc6->spi->dev, "Failed to write CONFIG0\n");
+> +
+> +		cfg0 = regs[OA_TC6_CFG0_VAL_OFFSET];
+> +		restore_ret = oa_tc6_write_register(tc6, OA_TC6_REG_CONFIG0,
+> +						    cfg0);
+> +		if (restore_ret) {
+> +			dev_err(&tc6->spi->dev,
+> +				"Failed to restore CONFIG0: %d\n",
+> +				restore_ret);
+> +			return ret;
+> +		}
+> +	} else {
+> +		dev_err(&tc6->spi->dev, "Failed to write INT_MASK0\n");
+> +	}
+> +
+> +	irqm = regs[OA_TC6_IRQM_VAL_OFFSET];
+> +	restore_ret = oa_tc6_write_register(tc6, OA_TC6_REG_INT_MASK0,
+> +					    irqm);
+
+[Severity: Low]
+In oa_tc6_set_hwtstamp_settings(), if the CONFIG0 write and the CONFIG0
+restore both fail, the early return skips the INT_MASK0 restore below. By
+then INT_MASK0 already holds the new TTSC mask, but tc6->ts_cfg still
+holds the old config.
+
+When TX timestamping is being turned off, the TTSC interrupts end up
+masked while ts_cfg.tx_type is still HWTSTAMP_TX_ON. oa_tc6_req_tx_hwtstamp()
+would then keep claiming capture registers whose events may no longer
+raise an interrupt. When it is being turned on, TTSC stays unmasked while
+TX timestamping is off.
+
+Should this path still fall through to the INT_MASK0 restore, the way the
+INT_MASK0 write failure branch does?
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_ptp.c b/drivers/net/ethernet/oa_tc6/oa_tc6_ptp.c
+> --- /dev/null
+> +++ b/drivers/net/ethernet/oa_tc6/oa_tc6_ptp.c
+> @@ -0,0 +1,67 @@
+> +// SPDX-License-Identifier: GPL-2.0+
+> +/*
+> + * Support for hardware timestamping feature for OPEN Alliance
+> + * 10BASE-T1x MAC-PHY Serial Interface framework
+> + *
+> + * Author: Selvamani Rajagopal <selvamani.rajagopal@onsemi.com>
+> + */
+> +
+> +#include <linux/kernel.h>
+> +#include <linux/spi/spi.h>
+> +#include <linux/ptp_clock_kernel.h>
+> +#include <linux/ethtool.h>
+> +#include <linux/phy.h>
+> +
+> +#include "oa_tc6_std_def.h"
+> +
+> +/**
+> + * oa_tc6_ptp_register - Registers the PTP clock
+> + * @tc6: oa_tc6 struct.
+> + * @info: Describes a PTP hardware clock
+> + *
+> + * Description: Vendors are expected to set the PTP clock operations
+> + * in @info before calling this function. This function returns
+> + * immediately if the MAC-PHY does not support hardware timestamp.
+> + * Otherwise it sets @info->name and registers the clock.
+> + *
+> + * Return: 0 on success or when hardware timestamp is not supported,
+> + * otherwise a negative error code.
+> + */
+> +int oa_tc6_ptp_register(struct oa_tc6 *tc6, struct ptp_clock_info *info)
+> +{
+> +	int ret;
+> +
+> +	/* Not supporting hardware timestamp isn't an error */
+> +	if (!tc6->ftsc_capable)
+> +		return 0;
+> +
+> +	snprintf(info->name, sizeof(info->name), "OA TC6 PTP %s",
+> +		 dev_name(&tc6->spi->dev));
+> +	tc6->ptp_clock = ptp_clock_register(info, &tc6->spi->dev);
+> +	if (IS_ERR(tc6->ptp_clock)) {
+> +		ret = PTR_ERR(tc6->ptp_clock);
+> +		tc6->ptp_clock = NULL;
+> +		dev_err(&tc6->spi->dev, "Registration of %s failed\n",
+> +			info->name);
+> +		return ret;
+> +	}
+> +
+> +	if (tc6->ptp_clock)
+> +		dev_info(&tc6->spi->dev, "%s registered. index %d\n",
+> +			 info->name, ptp_clock_index(tc6->ptp_clock));
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(oa_tc6_ptp_register);
+> +
+> +/**
+> + * oa_tc6_ptp_unregister - Unregisters the PTP clock
+> + * @tc6: oa_tc6 struct.
+> + */
+> +void oa_tc6_ptp_unregister(struct oa_tc6 *tc6)
+> +{
+> +	if (tc6->ptp_clock) {
+> +		ptp_clock_unregister(tc6->ptp_clock);
+> +		tc6->ptp_clock = NULL;
+> +	}
+> +}
+> +EXPORT_SYMBOL_GPL(oa_tc6_ptp_unregister);
 
 [Severity: Medium]
-With MDIO_MMD_VEND1 now mapped to a vendor MMS, C45 reads of that
-MMD go through oa_tc6_mdiobus_read_c45(). That function returns the
-raw 32-bit register value as its int result:
+oa_tc6_ptp_register() stores the return value of ptp_clock_register()
+straight into tc6->ptp_clock and checks IS_ERR() only afterwards. By
+the time a vendor driver calls this helper, oa_tc6_init() has already
+requested the threaded IRQ and woken it with irq_wake_thread(). The
+S2500 probe later in this series calls it after oa_tc6_init().
 
-drivers/net/ethernet/oa_tc6/oa_tc6_main.c:oa_tc6_mdiobus_read_c45() {
-    ...
-	ret = oa_tc6_read_register_mms(tc6, mms, regnum, &regval);
-	if (ret)
-		return ret;
+If registration fails, tc6->ptp_clock briefly holds an ERR_PTR.
+oa_tc6_process_extended_status() treats any non-NULL value as a
+registered clock. In that window it would read the whole block from
+STATUS0 to TTSCC_LOW instead of STATUS0 alone. It could also call
+oa_tc6_events_handle() even though no PHC exists. On success, the plain
+store also races with the plain load in the IRQ thread.
 
-	return regval;
-}
+The worse case is a caller that registers the netdev before calling
+this helper. oa_tc6_get_ts_info() and oa_tc6_hwtstamp_set() only check
+for NULL. An ethtool -T in that window would therefore pass the ERR_PTR
+to ptp_clock_index(). The in-tree caller registers the netdev
+afterwards, but the kernel-doc doesn't say that this order is
+required.
 
-phylib expects read_c45 to return either a 16-bit value or a negative
-errno. Registers in the vendor MMS 10..15 space can use all 32 bits,
-so a register with bit 31 set comes back as a negative int. This has
-several effects:
+Would it work to keep the result in a local variable, return on
+IS_ERR() without touching tc6->ptp_clock, and publish the clock with
+WRITE_ONCE() only once it is valid, with READ_ONCE() on the IRQ side?
+Could the kernel-doc also say this must be called before
+register_netdev()?
 
-- __mdiobus_c45_read() counts it as a bus error.
-- phy_read_mmd() and phy_modify_mmd() callers see a failure.
-- phy_mii_ioctl() returns the bogus negative value from SIOCGMIIREG
-  to userspace as if it were an errno.
+[Severity: Medium]
+oa_tc6_ptp_unregister() calls ptp_clock_unregister() first and only
+then clears tc6->ptp_clock with a plain store. The threaded IRQ handler
+is still live at this point. Later in this series, s2500_remove() and
+the register_netdev() error path in s2500_probe() call this helper
+before oa_tc6_exit(). Only oa_tc6_exit() calls disable_irq().
 
-If any of bits 30..16 are set, the result is also outside the
-0..0xffff range that callers assume.
+That means oa_tc6_process_extended_status() can run at the same time
+and read tc6->ptp_clock with a plain load while the clock is being
+freed. Until the store, the pointer stays non-NULL, so ts_valid remains
+true. The IRQ thread then keeps reading the TTSC registers and handling
+capture events for a PHC that is already gone. The IRQ path never
+dereferences the clock, so there this is a data race that KCSAN will
+report, not a use-after-free.
 
-This is reachable within the series. s2500_probe() sets
-.vend1_mms = S2500_VS_MMS12 and uses phy_do_ioctl_running. MMS 12
-holds 32-bit PTP registers such as S2500_REG_VS_PTP_SEC,
-S2500_REG_VS_PTPNSEC, S2500_REG_VS_SETNSEC and S2500_REG_VS_PTP_ADJ,
-and the last two of these use BIT(31).
+A use-after-free is possible through oa_tc6_get_ts_info(), which passes
+tc6->ptp_clock to ptp_clock_index(). The in-tree caller runs
+unregister_netdev() first, so ethtool can't reach it. However, the
+kernel-doc of this exported helper doesn't say how it must be ordered
+against unregister_netdev() or oa_tc6_exit().
 
-Should oa_tc6_mdiobus_read_c45() mask the value to 16 bits (for
-example regval & GENMASK(15, 0))? Or is the expectation that only
-16-bit registers in the vendor MMS are ever accessed through the C45
-bus callbacks? If it is the latter, how is that enforced for the
-ioctl path?
+Would it be better to detach the pointer into a local, clear
+tc6->ptp_clock with WRITE_ONCE() before calling
+ptp_clock_unregister(), and use READ_ONCE() in
+oa_tc6_process_extended_status()? Or should the PHC only be torn down
+after oa_tc6_exit() has disabled the IRQ? Either way, could the
+required ordering against unregister_netdev() and oa_tc6_exit() be
+documented here?
+
+[ ... ]
+
+> @@ -0,0 +1,320 @@
+> +// SPDX-License-Identifier: GPL-2.0+
+> +/*
+> + * OPEN Alliance 10BASE-T1x MAC-PHY Serial Interface framework
+> + *
+> + * Author: Selvamani Rajagopal <selvamani.rajagopal@onsemi.com>
+> + */
+> +
+> +#include <linux/interrupt.h>
+> +
+> +#include "oa_tc6_std_def.h"
+> +
+> +/* Duration in milliseconds the ioctl waits for the IRQ thread to claim
+> + * a config request before it times out.
+> + */
+> +#define OA_TC6_TS_CFG_WAIT_MS	100
+> +
+> +static int oa_tc6_set_hwtstamp_settings(struct oa_tc6 *tc6,
+> +					const struct hwtstamp_config *ts_cfg)
+> +{
+> +	u32 regs[OA_TC6_CFG0_TO_IMASK0_REG_COUNT];
+> +	u32 cfg0, irqm, status0;
+> +	int ret, restore_ret;
+> +
+> +	/* CONFIG0, STATUS0 and INT_MASK0 span one register block, so a
+> +	 * single control transaction covers all three.
+> +	 */
+> +	ret = oa_tc6_read_registers(tc6, OA_TC6_REG_CONFIG0, regs,
+> +				    ARRAY_SIZE(regs));
+> +	if (ret) {
+> +		dev_err(&tc6->spi->dev, "Failed to read CFG0 block\n");
+> +		return ret;
+> +	}
+> +
+> +	cfg0 = regs[OA_TC6_CFG0_VAL_OFFSET];
+> +	status0 = regs[OA_TC6_STATUS0_VAL_OFFSET];
+> +	irqm = regs[OA_TC6_IRQM_VAL_OFFSET];
+> +
+> +	/* Hardware timestamp feature supports 64-bit timestamp only */
+> +	if (ts_cfg->tx_type == HWTSTAMP_TX_ON ||
+> +	    ts_cfg->rx_filter == HWTSTAMP_FILTER_ALL)
+> +		cfg0 |= (OA_TC6_CONFIG0_FTSE_ENABLE |
+> +			 OA_TC6_CONFIG0_FTSS_64BIT_TSTAMP);
+> +	else
+> +		cfg0 &= ~OA_TC6_CONFIG0_FTSE_ENABLE;
+> +
+> +	if (ts_cfg->tx_type == HWTSTAMP_TX_ON)
+> +		irqm &= ~OA_TC6_INT_MASK0_TTSCA_MASK;
+> +	else
+> +		irqm |= OA_TC6_INT_MASK0_TTSCA_MASK;
+> +
+> +	/* STATUS0 is write-one-to-clear, so this acknowledges a capture
+> +	 * without delivering its timestamp. Skip it while TX timestamping
+> +	 * stays enabled, where a capture may still be outstanding.
+> +	 */
+> +	status0 &= OA_TC6_STATUS0_TTSCA_MASK;
+> +	if (status0 && (tc6->ts_cfg.tx_type != HWTSTAMP_TX_ON ||
+> +			ts_cfg->tx_type != HWTSTAMP_TX_ON)) {
+> +		ret = oa_tc6_write_register(tc6, OA_TC6_REG_STATUS0,
+> +					    status0);
+> +		if (ret) {
+> +			dev_err(&tc6->spi->dev,
+> +				"failed to write STATUS0 register\n");
+> +			return ret;
+> +		}
+> +	}
+> +
+> +	ret = oa_tc6_write_register(tc6, OA_TC6_REG_INT_MASK0, irqm);
+> +	if (!ret) {
+> +		ret = oa_tc6_write_register(tc6, OA_TC6_REG_CONFIG0, cfg0);
+> +		if (!ret) {
+> +			spin_lock_bh(&tc6->tx_skb_lock);
+> +			tc6->ts_cfg = *ts_cfg;
+> +			spin_unlock_bh(&tc6->tx_skb_lock);
+> +
+> +			return 0;
+> +		}
+> +
+> +		dev_err(&tc6->spi->dev, "Failed to write CONFIG0\n");
+> +
+> +		cfg0 = regs[OA_TC6_CFG0_VAL_OFFSET];
+> +		restore_ret = oa_tc6_write_register(tc6, OA_TC6_REG_CONFIG0,
+> +						    cfg0);
+> +		if (restore_ret) {
+> +			dev_err(&tc6->spi->dev,
+> +				"Failed to restore CONFIG0: %d\n",
+> +				restore_ret);
+> +			return ret;
+> +		}
+> +	} else {
+> +		dev_err(&tc6->spi->dev, "Failed to write INT_MASK0\n");
+> +	}
+> +
+> +	irqm = regs[OA_TC6_IRQM_VAL_OFFSET];
+> +	restore_ret = oa_tc6_write_register(tc6, OA_TC6_REG_INT_MASK0,
+> +					    irqm);
+> +	if (restore_ret)
+> +		dev_err(&tc6->spi->dev, "Failed to restore INT_MASK0: %d\n",
+> +			restore_ret);
+> +
+> +	return ret;
+> +}
+> +
+> +/* Called by the threaded IRQ handler. New TX timestamp requests are
+> + * suppressed while TX timestamping is being turned off. Wait for TTSC
+> + * events for pending and abandoned requests to be acknowledged before
+> + * applying the config. The ioctl cancels an unclaimed request if the
+> + * wait expires.
+> + */
+> +void oa_tc6_hwtstamp_req_process(struct oa_tc6 *tc6)
+> +{
+> +	struct hwtstamp_config cfg;
+> +	bool ready = false;
+> +
+> +	if (!READ_ONCE(tc6->ts_cfg_req))
+> +		return;
+> +
+> +	spin_lock_bh(&tc6->tx_skb_lock);
+> +	if (tc6->ts_cfg_req) {
+> +		if (tc6->ts_cfg_new.tx_type == HWTSTAMP_TX_ON ||
+> +		    !(tc6->ttsc_pending | tc6->ttsc_held)) {
+> +			cfg = tc6->ts_cfg_new;
+> +			tc6->ts_cfg_req = false;
+> +			ready = true;
+> +		}
+> +	}
+> +	spin_unlock_bh(&tc6->tx_skb_lock);
+> +
+> +	if (ready) {
+> +		tc6->ts_cfg_ret = oa_tc6_set_hwtstamp_settings(tc6, &cfg);
+> +		complete(&tc6->ts_cfg_done);
+> +	}
+> +}
+> +
+> +/* Called with tx_skb_lock held, right after disable_traffic is set, when the
+> + * threaded IRQ handler stops handling requests.
+> + */
+> +void oa_tc6_hwtstamp_req_abort(struct oa_tc6 *tc6)
+> +{
+> +	lockdep_assert_held(&tc6->tx_skb_lock);
+> +
+> +	if (!tc6->ts_cfg_req)
+> +		return;
+> +
+> +	tc6->ts_cfg_req = false;
+> +	tc6->ts_cfg_ret = -EIO;
+> +	complete(&tc6->ts_cfg_done);
+> +}
+> +
+> +/* Post the config to the threaded IRQ handler and wait for the result.
+> + * The caller holds RTNL, so there is one request at a time.
+> + */
+> +static int oa_tc6_hwtstamp_post(struct oa_tc6 *tc6,
+> +				const struct hwtstamp_config *ts_cfg)
+> +{
+> +	unsigned long wait = msecs_to_jiffies(OA_TC6_TS_CFG_WAIT_MS);
+> +
+> +	spin_lock_bh(&tc6->tx_skb_lock);
+> +	if (tc6->disable_traffic) {
+> +		spin_unlock_bh(&tc6->tx_skb_lock);
+> +		return -EIO;
+> +	}
+> +
+> +	tc6->ts_cfg_new = *ts_cfg;
+> +	tc6->ts_cfg_req = true;
+> +	spin_unlock_bh(&tc6->tx_skb_lock);
+> +	irq_wake_thread(tc6->spi->irq, tc6);
+> +
+> +	if (!wait_for_completion_timeout(&tc6->ts_cfg_done, wait)) {
+> +		spin_lock_bh(&tc6->tx_skb_lock);
+> +		if (tc6->ts_cfg_req) {
+> +			tc6->ts_cfg_req = false;
+> +			spin_unlock_bh(&tc6->tx_skb_lock);
+> +			return -ETIMEDOUT;
+> +		}
+> +		spin_unlock_bh(&tc6->tx_skb_lock);
+> +
+> +		/* Already claimed or request aborted. */
+> +		wait_for_completion(&tc6->ts_cfg_done);
+> +	}
+> +
+> +	return tc6->ts_cfg_ret;
+> +}
+> +
+> +/**
+> + * oa_tc6_hwtstamp_get - gets hardware timestamp config
+> + * @tc6: oa_tc6 struct.
+> + * @cfg: kernel copy of hardware timestamp config
+> + *
+> + * Returns the last successfully applied configuration, or the initial
+> + * default.
+> + */
+> +void oa_tc6_hwtstamp_get(struct oa_tc6 *tc6,
+> +			 struct kernel_hwtstamp_config *cfg)
+> +{
+> +	hwtstamp_config_to_kernel(cfg, &tc6->ts_cfg);
+> +}
+> +EXPORT_SYMBOL_GPL(oa_tc6_hwtstamp_get);
+> +
+> +/**
+> + * oa_tc6_hwtstamp_set - sets hardware timestamp config
+> + * @tc6: oa_tc6 struct.
+> + * @cfg: kernel copy of hardware timestamp config. Its rx_filter is updated
+> + *	with the filter that was programmed.
+> + *
+> + * All received frames are timestamped, so any @cfg->rx_filter other than
+> + * HWTSTAMP_FILTER_NONE, or @cfg->tx_type HWTSTAMP_TX_ON, results in
+> + * HWTSTAMP_FILTER_ALL. Setting TX timestamping to off may wait for
+> + * outstanding TX timestamps.
+> + *
+> + * Return: 0 on success, -EOPNOTSUPP if no PTP clock is registered, -EIO if
+> + * the interface is down or traffic handling has stopped, -ERANGE if
+> + * @cfg->tx_type or @cfg->rx_filter is not supported, -ETIMEDOUT if the
+> + * request is not picked up within 100 ms, otherwise a negative error code
+> + * from the register access.
+> + */
+> +int oa_tc6_hwtstamp_set(struct oa_tc6 *tc6,
+> +			struct kernel_hwtstamp_config *cfg)
+> +{
+> +	struct hwtstamp_config ts_cfg;
+> +	int ret;
+> +
+> +	/* Set only when STDCAP advertised the capability and the PHC
+> +	 * registered, which is what ethtool -T reports.
+> +	 */
+> +	if (!tc6->ptp_clock)
+> +		return -EOPNOTSUPP;
+> +
+> +	if (!netif_running(tc6->netdev))
+> +		return -EIO;
+> +
+> +	switch (cfg->tx_type) {
+> +	case HWTSTAMP_TX_OFF:
+> +	case HWTSTAMP_TX_ON:
+> +		break;
+> +	default:
+> +		return -ERANGE;
+> +	}
+> +
+> +	switch (cfg->rx_filter) {
+> +	case HWTSTAMP_FILTER_NONE:
+> +	case HWTSTAMP_FILTER_ALL:
+> +	case HWTSTAMP_FILTER_SOME:
+> +	case HWTSTAMP_FILTER_PTP_V1_L4_EVENT:
+> +	case HWTSTAMP_FILTER_PTP_V1_L4_SYNC:
+> +	case HWTSTAMP_FILTER_PTP_V1_L4_DELAY_REQ:
+> +	case HWTSTAMP_FILTER_PTP_V2_L4_EVENT:
+> +	case HWTSTAMP_FILTER_PTP_V2_L4_SYNC:
+> +	case HWTSTAMP_FILTER_PTP_V2_L4_DELAY_REQ:
+> +	case HWTSTAMP_FILTER_PTP_V2_L2_EVENT:
+> +	case HWTSTAMP_FILTER_PTP_V2_L2_SYNC:
+> +	case HWTSTAMP_FILTER_PTP_V2_L2_DELAY_REQ:
+> +	case HWTSTAMP_FILTER_PTP_V2_EVENT:
+> +	case HWTSTAMP_FILTER_PTP_V2_SYNC:
+> +	case HWTSTAMP_FILTER_PTP_V2_DELAY_REQ:
+> +	case HWTSTAMP_FILTER_NTP_ALL:
+> +		break;
+> +	default:
+> +		return -ERANGE;
+> +	}
+> +
+> +	hwtstamp_config_from_kernel(&ts_cfg, cfg);
+> +
+> +	/* Supports timestamping all traffic */
+> +	if (cfg->rx_filter != HWTSTAMP_FILTER_NONE ||
+> +	    cfg->tx_type == HWTSTAMP_TX_ON)
+> +		ts_cfg.rx_filter = HWTSTAMP_FILTER_ALL;
+> +
+> +	ret = oa_tc6_hwtstamp_post(tc6, &ts_cfg);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Report what was programmed, not what was requested */
+> +	cfg->rx_filter = ts_cfg.rx_filter;
+> +
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(oa_tc6_hwtstamp_set);
+> +
+> +/**
+> + * oa_tc6_get_ts_stats - Provides timestamping stats
+> + * @tc6: oa_tc6 struct.
+> + * @stats: ethtool data structure to fill in
+> + */
+> +void oa_tc6_get_ts_stats(struct oa_tc6 *tc6,
+> +			 struct ethtool_ts_stats *stats)
+> +{
+> +	spin_lock_bh(&tc6->tx_skb_lock);
+> +	stats->pkts = tc6->tx_hwtstamp_pkts;
+> +	stats->err = tc6->tx_hwtstamp_err;
+> +	stats->lost = tc6->tx_hwtstamp_lost;
+> +	spin_unlock_bh(&tc6->tx_skb_lock);
+> +}
+> +EXPORT_SYMBOL_GPL(oa_tc6_get_ts_stats);
+> +
+> +/**
+> + * oa_tc6_get_ts_info - Provides timestamp info for ethtool
+> + * @tc6: oa_tc6 struct.
+> + * @info: ethtool timestamping info structure
+> + *
+> + * Reports the timestamping capabilities and PHC index to ethtool when the
+> + * PTP clock is registered. Otherwise, leaves @info unchanged.
+> + *
+> + * Return: 0 (success).
+> + */
+> +int oa_tc6_get_ts_info(struct oa_tc6 *tc6,
+> +		       struct kernel_ethtool_ts_info *info)
+> +{
+> +	if (!tc6->ptp_clock)
+> +		return 0;
+> +
+> +	info->so_timestamping = SOF_TIMESTAMPING_RAW_HARDWARE |
+> +				SOF_TIMESTAMPING_TX_HARDWARE |
+> +				SOF_TIMESTAMPING_RX_HARDWARE;
+> +	info->phc_index = ptp_clock_index(tc6->ptp_clock);
+> +	info->tx_types = BIT(HWTSTAMP_TX_OFF) | BIT(HWTSTAMP_TX_ON);
+> +	info->rx_filters = BIT(HWTSTAMP_FILTER_NONE) |
+> +			   BIT(HWTSTAMP_FILTER_ALL);
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(oa_tc6_get_ts_info);
+
+[Severity: Low]
+oa_tc6_hwtstamp_req_process() checks tc6->ts_cfg_req locklessly with
+READ_ONCE() before it takes tx_skb_lock. Every writer, though, uses a
+plain store:
+
+- oa_tc6_hwtstamp_post(), when it posts the request
+- oa_tc6_hwtstamp_post(), when it cancels the request on timeout
+- oa_tc6_hwtstamp_req_process(), when it claims the request
+- oa_tc6_hwtstamp_req_abort()
+
+The writers hold tx_skb_lock, but the reader doesn't take it, so the
+lock orders nothing against that read. This is still a data race, and
+KCSAN will flag it when the config changes while traffic is running.
+The re-check under the lock and the irq_wake_thread() after posting
+mean no request is actually missed, so the practical impact is small.
+
+Could the stores to ts_cfg_req use WRITE_ONCE() to pair with the
+READ_ONCE()?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-s2500-mac-phy-support-v14-0-75475944266b%40onsemi.com
