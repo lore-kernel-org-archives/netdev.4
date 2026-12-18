@@ -1,103 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797568171;
-	b=mRCMuCWcPqhITLvEo53Yiosdci/HBL2fX/8mEJ07s+VvVPRALbWwfRbvUkHDH+0fxhKD
-	 hqOn6xDSenC41nBvkjsR81PFAfFCZNUMfjFbX6VGrLY9XTFrvzRoXd9CEzpwZuqGM69Bd
-	 aIVJs+yY4Czr+Q5RtizjpS6rkT7eivyYqZY/xY2WQSlRvOu3z2uwoNToCQIO0kP53We4m
-	 TJkiYCUFitTtsNFy3pndHYhSb9tkEkWG0b2oRon9yBh/tEFR4ufplusfThVMe38pe5FpO
-	 LvHTgQmMVZAZxT0L363BYDZJLeVrpDRPSCh/3/mZ5imdaYcdnEeJh6YRBFnu4prYgJQ==
+	t=1797568545;
+	b=FlMHcbauJjc4SF/3CjXipdyyrRBiYDkzAuv9nYqRJ0pDY2vxathaq+Omi8YESEznaqnL
+	 hhrouW/lo3N6qpRmFFZ56Vrpn2YyATTXytrA4njLLX7pp/QSLTvtuhCiMaKpypNaBGn10
+	 eTgqjUlqnt6BiTn/Lu3mBoz+vKNCCuS9jYf8mhM6OHvPBQyYPAcOW5IVUyjHgT5eZqEvN
+	 U1Uby602EKtFbifwr4UF0F8Pcq7BrLbiBN3yKNjAMqt/HrIG5NimsrrRdgNwG2IGdu5Yu
+	 wpHd/ec2GQ7NVR4JZLGDE74N6y0PHDGiO2mWiWTeEfvSmyDG26WlXxjcm4W/jlancJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797568171;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=gVhpXvLUarAOSqalunvaC5axcvrrwNb5n2x408WUj4o=;
-	b=yuekinCjuwhwzFG1UM5zzjYbXG/M4ggcePSkuP+GAtg8N85D7+cyaLmLVnVtDUkqLgkk
-	 mU8pfbdKiprEk0H+KGWK69/zhhoOn8AUElxdRsKgq8n0oksF5Il3YGANu9aexCVJS7px6
-	 TGWp5azCPYK/usZ183rPWEK4ImAj2EqN599LXOgjjQ34jPY9Op83ToodeIf+gdxtzW2D5
-	 uArgFwJzvwLSGEZhntRhyVxkLfWq+Ry+Qt9c/32uHUohXA7ykN+JdnfPbLOI6OD461IqS
-	 2p0uKWEREureIZm1WzNVd6bsH3vzE00KhDYHXPMJ7L2DK42F2lTFLdJU9NuMEvAAVWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797568545;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=EQSCwwlX9BDZIWdqu2Fkjld7IwL9p90QbT6k1xML8HA=;
+	b=i2MaKmRCrj3wX+qP8r8Mt0oGVeJJI4aYGwZurAviaYdSmQzoOpZ0TaK0Zn9xI/neVTdv
+	 HeaFLqHUNiI7U+YtzyYDCpbBTOWDXNdWuzdiM7Vy5aWV6smpKqnz9PLlHoYOsXAheJbMI
+	 ep/mHD3N5oIo8y07w63lxxQ6Rs4eY+T3LlY6Qy+HZ0PlnaxrWwf6y2C4bbkcERwt+oCRM
+	 d4/fsL0rji/s6WziniDFRfg4JthdLyIRFPUFUWaT82l/O4XWsZAkJzrVBwUiSh+4AVCL2
+	 UUI5x3qkzL8t0L7RotQVwsmm6k2gq3cCf6bKwEvolYNjby6WRg7xEvFnh4LMOzUfe8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=blockcast.net;
-	spf=pass smtp.mailfrom=blockcast.net;
-	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=pkTGvezb;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JTc/cYWB";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE47606A31D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 04:29:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DE47606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72673606A31D;
+	Fri, 18 Dec 2026 04:35:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=pkTGvezb
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a1c3c51bfso2094499eec.1
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 20:29:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blockcast.net; s=google; t=1797568170; x=1798172970; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gVhpXvLUarAOSqalunvaC5axcvrrwNb5n2x408WUj4o=;
-        b=pkTGvezbQLa5zy7G7NSa+R0T02E8bVjJCQzJs5+6lox/ADUMZy44mUVzAyQlp15JFP
-         jVyKpKhYqy9kn5pnMZ3xKSy1lTKvFokyOQOFz7qVp4RCKTrKbzNhd1oe+ODRUl5yCCBn
-         9DN8mKRERhF4usbqO1C3BM+nFVJkGCJHovfv5yQES6KmfEjvFLzn5Ew6H73WrsMI3XgB
-         T5K9+SyxoS8PyXLQAQQCA6zdNxhX2wSdr6rX3jg5iuRvqjvuc5+VIshCr9dAC1TIHvh6
-         sXQnVSl7qn4P3IrosqTROkHUT+c++2bTpXa1JuGh5XczAvdh/CF5UFAdRqZxAL8dmxHr
-         LDOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797568170; x=1798172970;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gVhpXvLUarAOSqalunvaC5axcvrrwNb5n2x408WUj4o=;
-        b=Y9C/jfAlZI8F/c6d33XFPM63gF2eITULBMjyO+IttUbTGbeQCMCrpAlh6pMP0atlKK
-         ynl2Jeekqj8oHDwZcNelY3bp/9acYTc8o/8yxL+Sw4J2w8VNgRD2UdxFFEWovOv9JGdY
-         Nivou91pXAl+Z9y33j5BMQlYSfYy3OrG+ryfi6a1Fwrhu+13ZLb6QjJG6c82/+hM194k
-         iYZYuB1E+1v37Q9UZXOrhVXC3twnrD3opYFKsZlPyh1/8nHLfx0wkXamJu1YyEmwU/4R
-         2MtSUtaiDFpczD9T0dTN9FLRBQcYePKl4MTdNoXLfXxmkdD100Xzwwx5JqyVM9Qyk10N
-         NZdg==
-X-Forwarded-Encrypted: i=1; AL+hErG6KRQedmTww82S24ZMjcVf7C6nJecBYwciiNXhCek6urq9MTBihWcOsLU58EgKd6ooUbj+h7U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEEV4BUxHZEHySEgeoZ3l24tyRI74iEQ7Xoqyy0+f1sci3UfVK4
-	i4hPCoXN0qE5rpPZf380OLgbo7HbYHPaNB1VnXer1LmQ3QgpqfALtDe0Wzq0Nlq04Mk=
-X-Gm-Gg: AZFdTZcVA8JdyI5l09iBZp5SPYTdeHMWC3hvXl5iADbkvSdaNUMCzBEY+UKgcnYrC9+
-	BvjxuySdzDpoqC9NSkZI8GN3arq1o9UDLpe1p9wgwL/USEnqNkE2KjIDicuOWihj9X0rS+87Sek
-	Rh67+F/XmHvVIP9+w2qooBg3sE2Lo/ISdfNMeAE8o4+BXxYUiFtgT8WDwjsvcny6tiCxjYy7dpb
-	mhgXDtW6WYX2UYTND9lakWSYphcYRWAOgA3D4LXq3e1itEiDtbyvPl4ogzeNrgTPvRtk78w9j4I
-	eKui6KbBVfWvO2yqzdKbQmXP5ETGdp7T1r+tnrvRJolvb0pMPvY3JwRrMHjuEuB1Xo0U+vwyRVw
-	EoUKaA2wEx1mO0571x1ZWL9SJWxDOmOphZckgPbhWuaSU2iuircxNro24zHirj+ptIa2jfcB4VS
-	Cfd2pz8+mE1XsmFRcFfnyW0qDQggLB1gQb1kdygAnfzVGkn0PMd53hOxNtdqSZTw4d5oke3QpO3
-	ZSkbnzDfGiMjRnX595xM9FK58L8P3xyz7VTAjA9qSrVd0MFa9zvqQL16e/Bm4iqSKXAK3FFnKp1
-	e05cdxQlqiCDHJ4YluQE9wt1OANFLMssyHjeF3bhGws1rS3LwAJVzQ+aprJ8kDGPZV65O2l1vLw
-	z8/XZMsVgQBCffE6p7oLLbJr2QVxz/hHVYrEzwxgUBMpf0rzz
-X-Received: by 2002:a05:7300:cb85:b0:375:ed63:5f12 with SMTP id 5a478bee46e88-38a725f1210mr5648229eec.22.1797568170209;
-        Thu, 17 Dec 2026 20:29:30 -0800 (PST)
-Received: from devbox.ts.blockcast.net ([2602:f74d:1::32])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a414b0710sm24223962eec.0.2026.12.17.20.29.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 20:29:29 -0800 (PST)
-From: Omar Ramadan <omar@blockcast.net>
-To: netdev-bot+sashiko@kernel.org
-Cc: ap420073@gmail.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	horms@kernel.org,
-	willemb@google.com
-Subject: Re: [PATCH net-next v6 3/3] amt: make the per-tunnel group and source limits configurable
-Date: Fri, 18 Dec 2026 04:29:26 +0000
-Message-ID: <20261218042927.3354693-1-omar@blockcast.net>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <CAEx2XGza7T77MoPMO6W7zyYjJ9MBiPVUcqvOs2ZCiuZjkK_L2Q@mail.gmail.com>
-References: <20261210091732.4091243-4-omar@blockcast.net> <179724231455.3136.4045464550964859399@kernel.org> <CAEx2XGza7T77MoPMO6W7zyYjJ9MBiPVUcqvOs2ZCiuZjkK_L2Q@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTc/cYWB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4A9C1F000DA;
+	Fri, 18 Dec 2026 04:35:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797568545;
+	bh=EQSCwwlX9BDZIWdqu2Fkjld7IwL9p90QbT6k1xML8HA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=JTc/cYWBgn9pViU+sykOgQ5xdGsAgOMx5yO/XknDL4hH3K6SBuv1ST6zfVaSBmiun
+	 iImQFI8kE8ZxgJM531fVkmJQtuXpPh60kQj9RM+57JYHgVnM2FLjxhvWu7jP4AkmMJ
+	 x9J5SdZ8sbft8eAk0CERVguQS7bqiJuZ69tUnCYm74s87lua+j9rH9CtICLHu4/aXO
+	 BpHBHF3GQkjybh40ZI47R0fweIo12q5uOBh+yajHfvlz6lFr1Q3Kjact9l+xTwHCyW
+	 9UF7CCp//EK5YEUawiE5Ld6mbwP9p5wj5WcYbe2WNuebrGci4vrvkUJ3nTdRRISAyR
+	 o76nQsb28MBSA==
+Subject: Re: [RFC net 1/4] net: rtnetlink: Pass the request skb to
+ rtnl_link_ops::changelink()
+From: netdev-bot+sashiko@kernel.org
+To: samsun1006219@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, andrew+netdev@lunn.ch,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org, linux-can@vger.kernel.org,
+ bpf@vger.kernel.org, bridge@lists.linux.dev, ipsec@lists.linux.dev,
+ jgg@ziepe.ca, leon@kernel.org, jv@jvosburgh.net, mkl@pengutronix.de,
+ mailhol@kernel.org, subash.a.kasiviswanathan@oss.qualcomm.com,
+ sean.tranchetti@oss.qualcomm.com, sd@queasysnail.net, daniel@iogearbox.net,
+ razor@blackwall.org, idosch@nvidia.com, olteanv@gmail.com, dsahern@kernel.org,
+ steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ maoyixie.tju@gmail.com, xmei5@asu.edu
+Date: Fri, 18 Dec 2026 04:35:43 +0000
+Message-ID: <179756854321.3144.7071581838975162212@kernel.org>
+In-Reply-To: <20261216151816.29692-2-samsun1006219@gmail.com>
+References: <20261216151816.29692-2-samsun1006219@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,27 +70,82 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-Two corrections to my reply below, after re-reading the code on net
-(57f37cc793dc).
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-I said I would send a [PATCH net] for AMT_ACT_GT. I will not. The arm
-is unreachable: its only callers go through AMT_OPS_SUB_REV, which never
-acts, because its second lookup, with a narrower filter, searches the
-same bucket that the AMT_FILTER_ALL lookup has just missed. The delay
-passed to mod_delayed_work() is wrong, but nothing can observe it, and
-fixing it alone would change nothing.
+Low priority / nit picks for your consideration:
 
-I also said that a silent gateway's source and group timers remove its
-state one GMI after its last report. That holds after IS_IN, IS_EX,
-TO_IN and TO_EX, but not after ALLOW or BLOCK in INCLUDE mode for a
-source the relay does not hold: that source stays NONE with no timer,
-and its group stays until the tunnel expires, 3 * GMI after the last
-Update. So the expiry walk can find the full group and source ceiling,
-not only the small state of a gateway that went quiet. This series does
-not change that behaviour, and I have not measured the walk.
+- [Low] Two kernel-doc entries in include/net/rtnetlink.h now disagree
+  about whether the new changelink skb can be NULL.
 
 --
-Omar
+
+net: rtnetlink: Pass the request skb to rtnl_link_ops::changelink()
+
+This patch adds a const skb argument to rtnl_link_ops::changelink() and an
+skb field to struct rtnl_newlink_params. rtnl_changelink() passes the
+request skb, and newlink implementations that call their changelink
+directly forward params->skb. The params field is left NULL for in-kernel
+creation without a netlink request.
+
+> diff --git a/include/net/rtnetlink.h b/include/net/rtnetlink.h
+> index 2bff41aacc987..58fc8f60ed7e5 100644
+> --- a/include/net/rtnetlink.h
+> +++ b/include/net/rtnetlink.h
+> @@ -72,6 +72,7 @@ static inline int rtnl_msg_family(const struct nlmsghdr *nlh)
+>  /**
+>   * struct rtnl_newlink_params - parameters of rtnl_link_ops::newlink()
+>   *
+> + * @skb: Netlink skb of the request, NULL for in-kernel creation
+>   * @src_net: Source netns of rtnetlink socket
+>   * @link_net: Link netns by IFLA_LINK_NETNSID, NULL if not specified
+>   * @peer_net: Peer netns
+
+[ ... ]
+
+> @@ -162,7 +164,8 @@ struct rtnl_link_ops {
+>  	int			(*newlink)(struct net_device *dev,
+>  					   struct rtnl_newlink_params *params,
+>  					   struct netlink_ext_ack *extack);
+> -	int			(*changelink)(struct net_device *dev,
+> +	int			(*changelink)(const struct sk_buff *skb,
+> +					      struct net_device *dev,
+>  					      struct nlattr *tb[],
+>  					      struct nlattr *data[],
+>  					      struct netlink_ext_ack *extack);
+
+[Severity: Low]
+This isn't a bug, but should the @changelink kernel-doc in struct
+rtnl_link_ops also be updated? It still says only:
+
+ *	@changelink: Function for changing parameters of an existing device
+
+and doesn't mention the new skb argument.
+
+The new @skb field in struct rtnl_newlink_params is documented as "NULL
+for in-kernel creation". ipoib_new_child_link(), bond_newlink(),
+vlan_newlink() and br_dev_newlink() pass params->skb straight into their
+changelink implementations, for example:
+
+	err = br_changelink(params->skb, dev, tb, data, extack);
+
+rtnl_changelink() always passes the real request skb, so skb can only be
+NULL when the call comes through one of these newlink paths.
+wwan_create_default_link() in drivers/net/wwan/wwan_core.c is an existing
+in-kernel initializer that leaves .skb unset. Its newlink doesn't call a
+changelink, though.
+
+None of the current changelink implementations dereference skb when it is
+NULL, so nothing breaks today. However, a changelink that called
+netlink_ns_capable(skb, ...) directly, rather than a NULL-tolerant helper,
+would dereference NULL if it were reached this way.
+
+Could the @changelink kernel-doc say that skb may be NULL when the
+callback is called from ->newlink()?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216151816.29692-1-samsun1006219%40gmail.com
