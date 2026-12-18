@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797616671;
-	b=sRh++p9hiaUvLqyyl+52kkF8dSUYeisHW8UziJbQyHgMtz+GiWaElP4av85p5mZFp9J/
-	 LO+s1/mHJJi0AphgIXjR3aErFjlWaoO9KZFHQtAjC1R1rH7UqJYkJDeVpxBAA1Xtly97e
-	 b2Q5mXGoroNwtoRSa5mc8t+iN3UvabFmyq5LKEc98Fr06zN+knTEwUT9JIV/fCs76NxEI
-	 gS4ScHtg3cqiYFRYvzZlnLric3mTOtOWd87rarIgpre5fRFNyPwEvGuc2GjIVBn6r0pSx
-	 77Rh0+3RfN+DhvkjWlhjXnHCmhk7tIHASqDGzYRpsV3RyE1P/32G9D8WtthkMXYILLQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616671;
-	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3/t+QHnjuEVUygwiMn6EYnwo61HqTAjxu1cUa/epy0E=;
-	b=EId2M9wUoPdKF/WitQkoqhnps3uMWRyOpnq9SPLBHCAN8kznd7CTP1gfPiUg4voILFEm
-	 KNyY7cBVWe655uFhMOiXHnJW34DS/WV1ZbcMjMuj82Y6uMu/9mFq7QRIY56K2wWdZFE4w
-	 bWZCHSGDwnc7XDHk6Top88ZdbFtta9mtSN5lRP0kKJEZUJkRfl0L4G2Rb2aCVNeTibqpY
-	 Mfk2LIJR+bhRChwIhHprAs56Hf7UfQG6P6rOUSmhRN441zSkLhr/AyTCf1gufifR6efXs
-	 RCj5PkrJwDUx7ZClwSijZ0jSiORxcW41ooK6RBjxkSv0Zme8y0Ll1Nv8ivQ22l2xUZA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRLKZn2I;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D2C4606A32D
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 17:57:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRLKZn2I
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797616671;
-	b=154r+JtxhaUrBG+sBAYOF+Z6WFQ7tCVQ/BbEWiU5QL5VmV3IUFcOp5HMdlzhi988UV4i
-	 JOyFi4p/aeRFnCcubdhLiqCQtMBnEALC7sEDv4iZ1HXx5ocQpZsJqeyl3FiJGBYmW3af2
-	 O7BG/AuzZ2tQfikMhzeLZQqtey6VxaJSoow8k1o+kbua0bZ1+NOZuLdfyMDQGRQrU9Xs4
-	 ljvRncS4V2WIBIehW4pKiWbfN3gTB0N1hvds6f7RlslbkkVf1uXdeBF74KsX+J4336DT4
-	 RuhPH304ZxYyi5WQfczMxzT/R8nNGz/Jyach6q41iJV5gPk2p/iqvE/s91CpMuWlydw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797616671;
-	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
-	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3/t+QHnjuEVUygwiMn6EYnwo61HqTAjxu1cUa/epy0E=;
-	b=rFE5AJTnoahYimvOcnrTJ/xv+pAiKMu4d7lJ46qxt0cVmToBnmvhfsClcsEx4Yd6z5a8
-	 U0TYcGbRZ9VRI+EoTTpfruFyehaXDhrjI8voS+HpMg2TCcwFGCc33GRZy2JLZ8WgJj2ym
-	 ZuSqCpNg2LNEaLk2i+yjFAzMNCRDz67ko9PG4l77ipR0f4bJxTNW2q75TdytQRgkYnKeg
-	 +EQ/wNcDP/JM4i63Xc56CDDC+FDVIasTEEY+qfNMuhK3fopeKDcP6iC+MAL7k35CkFAPN
-	 1Sl7vIMuyxftM8px1Ny5W5ye0LiTovAgHcUNde8tpSYqM4IYcEqxfzpxCxsn2Y4CT8A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797616805;
+	b=z9iCqjZdXhjebPrw9aGJ2hSPq4vzMIhKZ2qsp9GXWUlICTezBof6b5FzafAMMnf20coH
+	 juHU6obb35kwWpG9t/dc9xUekKUS/PYQVtDxAEgMP8SN/W0LgOWL37yfPyjpJOf9qXKSJ
+	 0k5J1oIyp4U4fx2unl/hnbNy1gBNADMtG/JU4hotFKRWIo16aGSHyiM+oJeyqC4eNofqn
+	 hWfQj1E6HIa3X+Vv2z4Qh5MNoV87JZu4gU8VJTmfWTyeeazS7cfM1M9tS/z+43Yxep+yP
+	 rWwQ1XoER3B2fqX7ZsdlU3TotBgxut5yLfA7rpvAbKQPB+5nFg67RZCDbNORUVTrJWg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616805;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Fm300ry14CT9d7qQNT+UB49n64FaaSrX+r0t7x2kr5o=;
+	b=zLhT32qdboY6Z8S9Kh5GmnJ0o0o+rWTTCkxCWxfDjsRcpQfxcOl42L9K8TbmHYuejW5a
+	 mltmMAESeUYVDQNpOORXjUQqoDOAdK2HQv+0Gbwg5CiLkLpoQG+zQ8fTMfFb/dTtblZi0
+	 rQcyfjb7C4/m7LaIQVC4TmJIwA5sgw1opt5zPhnpGxfBWhcm88LKFD+zMILXTXDsW+hJo
+	 UZG4x9KzECwCL1t0eMi27h5zHgnIOFXGLbx0qZxIB8mWZg11/y3SNV17LqKH+l9QzDMSh
+	 9B4rMdDkEaete/1MyTNewbwBPpNLnjZ42uJ/MIEX3bVlXs4FJHH/UJE3JntUhz2JLsw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=purestorage.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=CmdzR6T4;
+	arc=none smtp.remote-ip=209.85.216.97
+Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4C7091F000D9;
-	Fri, 18 Dec 2026 17:57:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797616671;
-	bh=3/t+QHnjuEVUygwiMn6EYnwo61HqTAjxu1cUa/epy0E=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=dRLKZn2ImmQMygZ8OtJwzduOYEloRoylh2jus8k2JcdFA3tmpLU+ykf2OiQKLMI/x
-	 5MYhmJitK9AQgugubR1bku1OwSCvT2WXoTR/wJmdzfYKnVk4j5yGcxU8Fnawk5lgjd
-	 Zo6wXTndp7s2wTleukEI7+Kw32UcNHv0W77dbxx4w+6bZyF9Ylx551xLTDR24jXZXy
-	 RQn45otnQJy7/RJn5OOmOtc7T1jJ6as6VPQoaVl4rNQi4XWQDuui2LzMxz3B7UbJYQ
-	 c1KBOnRRz5xVo5f/hPW9OeIoGTtH8d66cix4mVqSwztwd+64pTbAbquAHMNj46fAco
-	 DTMW1L0x2raYg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CD7875542C;
-	Fri, 18 Dec 2026 17:57:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF827606A331
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 18:00:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF827606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=CmdzR6T4
+Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3b413997581so1174186a91.2
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 10:00:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=purestorage.com; s=google2022; t=1797616804; x=1798221604; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Fm300ry14CT9d7qQNT+UB49n64FaaSrX+r0t7x2kr5o=;
+        b=CmdzR6T4v4zO67x916FqPwD3uINNKVuWsNawbBbPqFi4ouyQJ9tIjyWohatp0yE4vW
+         CPeYpc+9h2wwg35pXkdqq3d1N/SI+VRFKMwU9UlYBB6xgJ4mCQicyjAbbEgKwctKrt9W
+         Z621qIf+S7dRgZxduvj41m6955IBnZ1UsiggNhKHNa9zJhhMB6Qxhryu2/DJkJ9gZ/KF
+         7tWeBG/jSgRs0EmdttYL/FI3j/8NK+f4L+IbAmqOZiTMt7Wpmymw17Ie+SjpOh393u6a
+         R7feiH8ufXL3h7S7wPugbttoTg2TuHzjcnYwU2qqcELCDVb+T0CPfUU98YGQXiNzoEXH
+         PE8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797616804; x=1798221604;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Fm300ry14CT9d7qQNT+UB49n64FaaSrX+r0t7x2kr5o=;
+        b=1sSSsrrVfphtoceAQbglIXXxUqfsrYQHwTN2RQXCTcpoPN2CtVETkUSUDc6c5KATdr
+         Vjq6ewVa4txjb4TCMS6IGi1sJd+IPXwjDzUcrpErNUGY7cJ0Hu4A46pP/UfW3wImEwRb
+         Lc6zK2mSpNmCAm26/XbrlWbaj/R8EveHPQExgvyuLu+frVTCrkN+PlSzWyqgXgTfDFb7
+         HAIWxGfhCVDxTuSKB3DgQVX+PWmWyGS8etP3Oe70wH2TTKHTGCEXRfEJSIjpXxfRMob6
+         U9zOx3kdFV3XX4ZlcT11W435WtGAdza6im21jcJ0xAawXZQ1cqRrCItP4TDTsjIvVBj3
+         /kYQ==
+X-Gm-Message-State: AB4q+uErVHw3vogAd6OV41GElgz4iYMoUClB2PSSeq70ylTxIbxGqMpq
+	91+os01MsXeMUcqCTD/0waODc3Y51Mk0zEF7sQ+pnD5dnYMVdh8IVzMbkbJSeHGfvp9o17mTPuE
+	P+/NtFp8rOkgGOEGRK7vYPnCIt7UcgS6Rrs14
+X-Gm-Gg: AZFdTZcXYnnb0qfSqZy8MZVa1ZJ8sO4IvNYNF+aKRRMiKkSBtoVNZOyWSWHZgKzWyUV
+	wMPFQaBaAtS/l8At6s/SQDU4iGa1VILblExz1tVguOIjgnqPWRxp9D/q2dFOReu73S0Wp0TleGg
+	QcA7jeSXnU7EWVfuNgbBrTwC+WkKVLnfHlceqNh627r06TJmnDm9hCh7hzf+U7s9o5Ugg+8qmiP
+	6XOvSeA4URQJw6W2U5Y3Qu6g0EniNsJph3W3OJMtR+RGpX4zpRdEtMEzj11rslqOfwsJnrMvcC3
+	F47/rdVw/NfgD96gHb8ZoTmPj51IzqQ4BDOOfkw7yZn6AK/97+fPCbjhGmjDnGOYb3yuqnlFXXs
+	n3Y7DVSl19/1rSVwgdC8IaBJphJwtYbuXcJZGUOXoY3JNNw==
+X-Received: by 2002:a17:90b:180c:b0:3b9:6a50:d4c9 with SMTP id 98e67ed59e1d1-3b9702a216emr4477061a91.47.1797616803939;
+        Fri, 18 Dec 2026 10:00:03 -0800 (PST)
+Received: from c7-smtp-2026.dev.purestorage.com ([208.88.159.128])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9a69fc47dsm191591a91.1.2026.12.18.10.00.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 10:00:03 -0800 (PST)
+X-Relaying-Domain: purestorage.com
+Received: from dev-rjethwani.dev.purestorage.com (dev-rjethwani.dev.purestorage.com [IPv6:2620:125:9025:23::2ea])
+	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id 4029440A11;
+	Fri, 18 Dec 2026 11:00:03 -0700 (MST)
+Received: by dev-rjethwani.dev.purestorage.com (Postfix, from userid 1557719937)
+	id 38F53DCE155; Fri, 18 Dec 2026 11:00:03 -0700 (MST)
+From: Rishikesh Jethwani <rjethwani@purestorage.com>
+To: netdev@vger.kernel.org
+Cc: kuba@kernel.org,
+	sd@queasysnail.net,
+	john.fastabend@gmail.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	tariqt@nvidia.com,
+	Rishikesh Jethwani <rjethwani@purestorage.com>
+Subject: [PATCH net v8 0/3] tls: fix device-down socket lifetime and offload state
+Date: Fri, 18 Dec 2026 10:59:58 -0700
+Message-ID: <20261218180001.50146-1-rjethwani@purestorage.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,335 +104,61 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-sched-taprio-txtime-v3-1-ab3d6f3adc4d@certik.com>
-X-B4-Tracking: v=1; b=H4sIAKJyJWsC/yWMywrCMBBFf6XM2oGmLWL9FXGRx2hGNCmZUQql/
- 26iy3u452wgVJgEzt0GhT4snFMd46EDH226E3KoG4Z+OJrBnFB8pIBql8IZdVV+EbreuNFN5Od
- 5gmouhW68/qoXSKRw/UN5uwd5bb12c1aqW2zysSGhFDTnJzYO+/4FJMMHEZwAAAA=
-X-Change-ID: 20261218-sched-taprio-txtime-b01b3b4ec994
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Fri, 18 Dec 2026 17:56:28 +0000
-Subject: [PATCH net v3] net/sched: taprio: check the usable txtime window
-To: netdev@vger.kernel.org
-Cc: vinicius.gomes@intel.com, jhs@mojatatu.com, jiri@resnulli.us, 
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
- vedang.patel@intel.com
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797616290; l=12588;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=KR1L0Yq2/g5721LhjkG60NlGOF4etapSOoFrVE0fa/8=;
- b=m9Sj34Rv9p4ade2L2zrgvxQ/cNR/d3lH54KSkfIdaubBtqWLAt5A4DAMJUBDhNsoomGOnsv5U
- Kgfy53WKbeIBzauokm7hgtI1yx6wR2V7t46BXd8gqJYhpJef9MlQU4h
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Dickson Wu <dickson.wu@certik.com>
+This series fixes a socket use-after-free and incorrect TX/RX driver-state
+handling in tls_device_down().
 
-In txtime-assist mode, find_entry_to_transmit() compares a packet's
-transmission time with the configured entry interval. A cycle can end
-an entry earlier, leaving a window shorter than the packet. The
-function still selects that entry, and get_packet_txtime() retries
-one cycle at a time while holding the qdisc lock. It never finds a
-window that fits.
+Patch 1 sets sk_validate_xmit_skb while holding tls_device_lock, before
+tls_device_queue_ctx_destruction() can drop the socket's context reference
+and allow __sk_destruct() to free the socket.
 
-The search also considers an entry starting exactly at the cycle end,
-even though the schedule restarts at its first entry there. Stop the
-search at the cycle boundary and compare against the usable window.
-A packet that fits no usable entry in either schedule takes the
-existing drop path.
+Patch 2 installs tls_validate_xmit_skb_sw() only on hardware-TX sockets,
+leaving RX-only and software-TX sockets unchanged. Setup publishes
+tls_validate_xmit_skb() before releasing device_offload_lock, and
+TLS_TX_DEV_DOWN records the replacement for the TX tls_dev_del() call
+without relying on tx_conf.
 
-A link speed change can make the search and retry loop disagree if
-they compute the packet duration separately. Pass one duration from
-the caller so both checks use the same value.
+Patch 3 extends the existing TLS_RX_DEV_CLOSED flag to include RX driver
+state that was never installed. Setup and deletion update the flag under
+device_offload_lock, allowing tls_device_down() to decide whether to call
+the RX tls_dev_del() without reading rx_conf before setup publishes it.
 
-During an oper-to-admin transition, a packet may fit no usable window
-in the current oper cycle but fit a later cycle extended up to the
-admin base. Check the earliest such cycle with one bounded search,
-including an entry starting at that cycle. If it still cannot fit,
-search admin from its base. A retry may also move minimum_time past
-the admin base after using an extended oper window. Switch to admin
-before the next search in that case.
+Changes in v8:
+- Rebased on net, no changes. v7 was archived without review.
 
-An entry may have a next_txtime in a later oper cycle. Compute the
-projected interval end in that cycle, accounting for its extension,
-instead of shifting the current cycle's end. Otherwise a packet that
-fits the extended window can be dropped.
+Changes in v7:
+- Split the device-down classification patch into separate TX
+  (tls_validate_xmit_skb_sw() on RX-only sockets) and RX
+  (TLS_RX_DEV_CLOSED extended to "never installed") fixes.
+- Commit messages: name the functions involved instead of "the
+  destructor", "the validator" and "the fallback".
+- Drop the added comment in tls_device_down().
+- Move the f08d8c1bb97c dependency into the Cc: stable line.
 
-A projected entry can also hide an earlier fitting window in the
-extended oper cycle. Probe that cycle even when the normal search
-finds an entry. Use an earlier fitting extended window while leaving
-a normal candidate on its ordinary retry path.
+Changes in v6:
+- Resolved the conflict with the recent fix.
 
-Normalize the cycle remainder and start an admin search no earlier
-than its base time. Reject SO_TXTIME timestamps before the oper base
-so validation does not use a cycle before that schedule starts.
-Validate SO_TXTIME against a pending admin schedule when the timestamp
-reaches its base.
+Changes in v5:
+- Reorder: the socket use-after-free fix is now patch 1.
 
-Let a packet start exactly when its gate opens and end exactly when it
-closes, for SO_TXTIME timestamps as well as generated txtimes. The old
-checks rejected both. A start time at the entry end stays invalid even
-when the packet's duration rounds to zero.
+v7: https://lore.kernel.org/netdev/20261126014327.1638133-1-rjethwani@purestorage.com/
+v6: https://lore.kernel.org/netdev/20261123222947.1014041-1-rjethwani@purestorage.com/
+v5: https://lore.kernel.org/netdev/20261116183519.3314837-1-rjethwani@purestorage.com/
+v4: https://lore.kernel.org/netdev/20261111232930.2532497-1-rjethwani@purestorage.com/
 
-An unprivileged user can trigger the lockup in a user and network
-namespace with one packet.
+Rishikesh Jethwani (3):
+  tls: fix socket use-after-free during device-down
+  tls: restrict device-down TX fallback to hardware TX sockets
+  tls: use TLS_RX_DEV_CLOSED to skip RX tls_dev_del in device-down
 
-A reproducer is available on request.
+ include/net/tls.h    | 10 ++++++----
+ net/tls/tls_device.c | 28 +++++++++++++++++-----------
+ net/tls/tls_main.c   |  1 +
+ 3 files changed, 24 insertions(+), 15 deletions(-)
 
-This bug was found and the fix prepared with AI coding tools (OpenAI Codex
-agents, with review by Claude).
 
-Fixes: 4cfd5779bd6e ("taprio: Add support for txtime-assist mode")
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-Changes in v3:
-- Reject SO_TXTIME timestamps before the oper base.
-- Accept a start exactly at gate open and an end exactly at gate close;
-  keep a start at gate close invalid even for a zero duration.
-- Validate SO_TXTIME against admin when the timestamp reaches its base.
-- Search the earliest future extended oper cycle once, including an entry
-  at its start.
-- Recompute projected interval ends in their own cycles, including the
-  extension.
-- Compare projected candidates with the extended oper cycle, keeping
-  the ordinary retry when the extended result is later.
-- Move to admin before retrying after its base.
-- v2: https://lore.kernel.org/r/20261210-sched-taprio-v2c-v2-1-7042eb1abe72@certik.com
-- v1: https://lore.kernel.org/r/20261205-sched-taprio2-v1-1-09c11317bcad@certik.com
-
- net/sched/sch_taprio.c | 109 +++++++++++++++++++++++++++++++++++++++----------
- 1 file changed, 88 insertions(+), 21 deletions(-)
-
-diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
-index 4f69ef3d847a..fbfccad0eb11 100644
---- a/net/sched/sch_taprio.c
-+++ b/net/sched/sch_taprio.c
-@@ -228,13 +228,15 @@ static void switch_schedules(struct taprio_sched *q,
- }
- 
- /* Get how much time has been already elapsed in the current cycle. */
--static s32 get_cycle_time_elapsed(struct sched_gate_list *sched, ktime_t time)
-+static s64 get_cycle_time_elapsed(struct sched_gate_list *sched, ktime_t time)
- {
- 	ktime_t time_since_sched_start;
--	s32 time_elapsed;
-+	s64 time_elapsed;
- 
- 	time_since_sched_start = ktime_sub(time, sched->base_time);
--	div_s64_rem(time_since_sched_start, sched->cycle_time, &time_elapsed);
-+	div64_s64_rem(time_since_sched_start, sched->cycle_time, &time_elapsed);
-+	if (time_elapsed < 0)
-+		time_elapsed += sched->cycle_time;
- 
- 	return time_elapsed;
- }
-@@ -244,7 +246,7 @@ static ktime_t get_interval_end_time(struct sched_gate_list *sched,
- 				     struct sched_entry *entry,
- 				     ktime_t intv_start)
- {
--	s32 cycle_elapsed = get_cycle_time_elapsed(sched, intv_start);
-+	s64 cycle_elapsed = get_cycle_time_elapsed(sched, intv_start);
- 	ktime_t intv_end, cycle_ext_end, cycle_end;
- 
- 	cycle_end = ktime_add_ns(intv_start, sched->cycle_time - cycle_elapsed);
-@@ -334,19 +336,18 @@ static struct sched_entry *find_entry_to_transmit(struct sk_buff *skb,
- 						  ktime_t time,
- 						  ktime_t *interval_start,
- 						  ktime_t *interval_end,
-+						  ktime_t packet_transmit_time,
- 						  bool validate_interval)
- {
--	ktime_t curr_intv_start, curr_intv_end, cycle_end, packet_transmit_time;
-+	ktime_t curr_intv_start, curr_intv_end, cycle_end;
- 	ktime_t earliest_txtime = KTIME_MAX, txtime, cycle, transmit_end_time;
- 	struct sched_entry *entry = NULL, *entry_found = NULL;
--	struct taprio_sched *q = qdisc_priv(sch);
- 	struct net_device *dev = qdisc_dev(sch);
- 	bool entry_available = false;
--	s32 cycle_elapsed;
-+	s64 cycle_elapsed;
- 	int tc, n;
- 
- 	tc = netdev_get_prio_tc_map(dev, skb->priority);
--	packet_transmit_time = length_to_duration(q, qdisc_pkt_len(skb));
- 
- 	*interval_start = 0;
- 	*interval_end = 0;
-@@ -364,19 +365,20 @@ static struct sched_entry *find_entry_to_transmit(struct sk_buff *skb,
- 		curr_intv_end = get_interval_end_time(sched, admin, entry,
- 						      curr_intv_start);
- 
--		if (ktime_after(curr_intv_start, cycle_end))
-+		if (!ktime_before(curr_intv_start, cycle_end))
- 			break;
- 
- 		if (!(entry->gate_mask & BIT(tc)) ||
--		    packet_transmit_time > entry->interval)
-+		    packet_transmit_time > ktime_sub(curr_intv_end, curr_intv_start))
- 			continue;
- 
- 		txtime = entry->next_txtime;
- 
- 		if (ktime_before(txtime, time) || validate_interval) {
- 			transmit_end_time = ktime_add_ns(time, packet_transmit_time);
--			if ((ktime_before(curr_intv_start, time) &&
--			     ktime_before(transmit_end_time, curr_intv_end)) ||
-+			if ((!ktime_after(curr_intv_start, time) &&
-+			     ktime_before(time, curr_intv_end) &&
-+			     !ktime_after(transmit_end_time, curr_intv_end)) ||
- 			    (ktime_after(curr_intv_start, time) && !validate_interval)) {
- 				entry_found = entry;
- 				*interval_start = curr_intv_start;
-@@ -389,7 +391,8 @@ static struct sched_entry *find_entry_to_transmit(struct sk_buff *skb,
- 				entry_available = true;
- 				entry_found = entry;
- 				*interval_start = ktime_add_ns(curr_intv_start, cycle);
--				*interval_end = ktime_add_ns(curr_intv_end, cycle);
-+				*interval_end = get_interval_end_time(sched, admin, entry,
-+								      *interval_start);
- 			}
- 		} else if (ktime_before(txtime, earliest_txtime) &&
- 			   !entry_available) {
-@@ -397,7 +400,7 @@ static struct sched_entry *find_entry_to_transmit(struct sk_buff *skb,
- 			entry_found = entry;
- 			n = div_s64(ktime_sub(txtime, curr_intv_start), cycle);
- 			*interval_start = ktime_add(curr_intv_start, n * cycle);
--			*interval_end = ktime_add(curr_intv_end, n * cycle);
-+			*interval_end = get_interval_end_time(sched, admin, entry, *interval_start);
- 		}
- 	}
- 
-@@ -410,13 +413,23 @@ static bool is_valid_interval(struct sk_buff *skb, struct Qdisc *sch)
- 	struct sched_gate_list *sched, *admin;
- 	ktime_t interval_start, interval_end;
- 	struct sched_entry *entry;
-+	int packet_transmit_time;
-+
-+	packet_transmit_time = length_to_duration(q, qdisc_pkt_len(skb));
- 
- 	rcu_read_lock();
- 	sched = rcu_dereference(q->oper_sched);
- 	admin = rcu_dereference(q->admin_sched);
-+	if (admin && admin != sched &&
-+	    !ktime_before(skb->tstamp, admin->base_time))
-+		sched = admin;
- 
--	entry = find_entry_to_transmit(skb, sch, sched, admin, skb->tstamp,
--				       &interval_start, &interval_end, true);
-+	if (!sched || ktime_before(skb->tstamp, sched->base_time))
-+		entry = NULL;
-+	else
-+		entry = find_entry_to_transmit(skb, sch, sched, admin, skb->tstamp,
-+					       &interval_start, &interval_end,
-+					       packet_transmit_time, true);
- 	rcu_read_unlock();
- 
- 	return entry;
-@@ -491,7 +504,7 @@ static long get_packet_txtime(struct sk_buff *skb, struct Qdisc *sch)
- 	rcu_read_lock();
- 	admin = rcu_dereference(q->admin_sched);
- 	sched = rcu_dereference(q->oper_sched);
--	if (admin && ktime_after(minimum_time, admin->base_time))
-+	if (admin && !ktime_before(minimum_time, admin->base_time))
- 		switch_schedules(q, &admin, &sched);
- 
- 	/* Until the schedule starts, all the queues are open */
-@@ -504,12 +517,63 @@ static long get_packet_txtime(struct sk_buff *skb, struct Qdisc *sch)
- 	packet_transmit_time = length_to_duration(q, len);
- 
- 	do {
-+		struct sched_entry *extended_entry;
-+		ktime_t extended_start, extended_end, extended_txtime;
-+		ktime_t extended_cycle, next_cycle, candidate_txtime;
-+
- 		sched_changed = false;
-+		if (admin && admin != sched &&
-+		    !ktime_before(minimum_time, admin->base_time))
-+			sched = admin;
- 
- 		entry = find_entry_to_transmit(skb, sch, sched, admin,
- 					       minimum_time,
- 					       &interval_start, &interval_end,
--					       false);
-+					       packet_transmit_time, false);
-+		if (admin && admin != sched && sched->cycle_time_extension > 0) {
-+			extended_cycle = admin->base_time - sched->cycle_time_extension;
-+			extended_cycle -= get_cycle_time_elapsed(sched, extended_cycle);
-+			next_cycle = minimum_time;
-+			next_cycle -= get_cycle_time_elapsed(sched, minimum_time);
-+			next_cycle += sched->cycle_time;
-+			extended_cycle = max_t(ktime_t, extended_cycle, next_cycle);
-+			if (ktime_before(extended_cycle, admin->base_time)) {
-+				extended_entry = find_entry_to_transmit(skb, sch, sched,
-+									admin, extended_cycle,
-+									&extended_start,
-+									&extended_end,
-+									packet_transmit_time,
-+									false);
-+				if (extended_entry) {
-+					extended_txtime = max3(extended_entry->next_txtime,
-+							       extended_cycle, extended_start);
-+					candidate_txtime = KTIME_MAX;
-+					if (entry) {
-+						candidate_txtime = max3(entry->next_txtime,
-+									minimum_time,
-+									interval_start);
-+					}
-+					if (ktime_before(extended_txtime, admin->base_time) &&
-+					    ktime_before(extended_txtime, extended_end) &&
-+					    !ktime_after(ktime_add(extended_txtime,
-+								   packet_transmit_time),
-+							  extended_end) &&
-+					    (!entry || ktime_before(extended_txtime,
-+								      candidate_txtime))) {
-+						entry = extended_entry;
-+						interval_start = extended_start;
-+						interval_end = extended_end;
-+						minimum_time = extended_cycle;
-+					}
-+				}
-+			}
-+		}
-+		if (!entry && admin && admin != sched) {
-+			sched = admin;
-+			minimum_time = max_t(ktime_t, minimum_time, admin->base_time);
-+			sched_changed = true;
-+			continue;
-+		}
- 		if (!entry) {
- 			txtime = 0;
- 			goto done;
-@@ -520,8 +584,9 @@ static long get_packet_txtime(struct sk_buff *skb, struct Qdisc *sch)
- 		txtime = max_t(ktime_t, txtime, interval_start);
- 
- 		if (admin && admin != sched &&
--		    ktime_after(txtime, admin->base_time)) {
-+		    !ktime_before(txtime, admin->base_time)) {
- 			sched = admin;
-+			minimum_time = max_t(ktime_t, minimum_time, admin->base_time);
- 			sched_changed = true;
- 			continue;
- 		}
-@@ -532,9 +597,11 @@ static long get_packet_txtime(struct sk_buff *skb, struct Qdisc *sch)
- 		/* Update the txtime of current entry to the next time it's
- 		 * interval starts.
- 		 */
--		if (ktime_after(transmit_end_time, interval_end))
-+		if (!ktime_before(txtime, interval_end) ||
-+		    ktime_after(transmit_end_time, interval_end))
- 			entry->next_txtime = ktime_add(interval_start, sched->cycle_time);
--	} while (sched_changed || ktime_after(transmit_end_time, interval_end));
-+	} while (sched_changed || !ktime_before(txtime, interval_end) ||
-+		 ktime_after(transmit_end_time, interval_end));
- 
- 	entry->next_txtime = transmit_end_time;
- 
+base-commit: f35ff5412227ea4c0bd0a6f59a5d865ed55a4835
 -- 
-2.43.0
+2.50.1
 
