@@ -1,69 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578262;
-	b=0KAIibEa6C4NmwwUe3Qj7XE7DBe6gxM68r6GYcaQlxrmy+homHh9vGfIA2qruN9nO69P
-	 sI3yX4J05Efmf5U22uj5eBQLkDZeyp3EqRpihpRA2ar0F7O8QQWMD1RGOnwshzbQsxyhr
-	 lA/3oReqbXRgVGgUBcxtQQ04/40glNj9HSFpenDAtShuu0meH66rLKnSoOYd+7pvtAKpX
-	 K9CRJrzPrjuoRPuNWi8iXL3ZAvn6PNLczvMHzgkH3aF3LCZBjJTsmGCi08FD3tz8tNc0g
-	 pJJR7ijwWFGLPOSck6ewR5tLPT2+p9wHeQh85zIbPA6SSut7GsdzMPutwcR9zBqUGSQ==
+	t=1797578329;
+	b=xmFal24tSoxrQWk9hRrqVBGEbAQdTGWwviYV5mR+AVplWqZOIZvM5Y3efoVPlf7t45M5
+	 OWi099X7yd0zWDQtL8sQ4AnUoGk6IOkrdsCAZiwxQJANZ1sMQkQ0T6oJyPIOqL7UzNdn9
+	 hBcMGxeQzNXEh5vTVge11fMbRXxLBIGVD2kuG89NwvcxAysMpFg6LNXZs0CR4Pax5kcwu
+	 zqTahOFc7UUoU0XEsncHaAkXwT6/SfxelmbYokwPg4GT8ik5Szo5Dgii7IKNJF0yQTNWU
+	 6iN7vOSCLoAZYMBEwu0ChbUfxzwSUIqQ1gqnmxTcKwFLXLgK6twfiF4Wo4se6ThqbgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578262;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gVLCSuPgHFXwlOxtSWXkyObazWn0bA3G12LrK5w+PTI=;
-	b=r1scFSSYi7NR7lmkKQj5MratecdYQMgcqaAkodlqaf7Bc0ykCY5IJ4HLf7lv/lfLHLK/
-	 M7bqw03ChIFNbkMRiJ6N8z+eeu+PSBoTrl/7ul20NMyn0e+dwIKlxWkMA2as86cpzcEFX
-	 HefYY/E8ljViijZZu7YvnTAWH/4hsv3eHuC02UN9EI5UP7VDiTaCuB1PRbRyTxkat59xG
-	 AWhQnhlI6QByWbtiYMHvAm4gmUAOti+7WRP08X6z/IPwkG6SfpByz5OydekOOFKmJE1hJ
-	 ydjVGnGYGygzxJzOeGzzi9dt44jTjnmEJPzdizhlp9AEYgY2672R32eytKCwrcyVmWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578329;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=VbGTgZHxhLdkFdCgmmArBMD3Y3fvQZzxZvYobfi+TaQ=;
+	b=Tup+XJjS/xodDyTk5iKFsYpgr72eRNaOU+4x8+xMww5aMyVmkVIbuBEBgt6f6QfPK/wK
+	 bqu1jwItK8Z9KUXvxQo5IU/yq6s2CUexL2SiEXov/MoSn5yb/mlziP/8uPX4TQ/Iu3RMF
+	 joxkyMkss9Irc0pFJZIdJk8CFwV7zD7ipl19VH/3E5TF7G4cyYq8P4WjmKi2MwQpl9sRe
+	 qpiMNPbsXXQa6xaO1Ud6FdPr0vqbzbXJIA965lbugqwK95j5ifbXn8Qu80zYZkmcE5xuM
+	 y+I03lD5UwEoBtoe+bIkddIMNt2XltHaoGcpmZXXmXrQAX0w+UpKq1IrbitdeNFjyjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XRn0rOQV;
-	arc=none smtp.remote-ip=91.218.175.32
-Received: from mta0.migadu.com (out-32.mta0.migadu.com [91.218.175.32])
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=MEf3Ohbp;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B56AF606A32E
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 07:17:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B56AF606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F18606A331
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 07:18:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78F18606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XRn0rOQV
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Kn1dsDBQ4XljIPmoCwnKog0D3BbrPGnmAY2zWAj2vGo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797578258; v=1; x=1798183058;
- b=XRn0rOQVJ19evHbJicLsEKbVopaBiHeP6n0ktjIIqz3OSIX9SIBC0yc3mSTJ1F4OB9oaPS4i
- 6GlnMnoM01hSFp82KiQ1SeM2F1wOfrbHtX/6dz+Z8dKrq0uPAubS6c8mKT+e8uC930nfVXSPB+p
- YE6S9xm+HihtsnZGeLkkoJNQ=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 85d94dc9597c0700;
-	Fri, 18 Dec 2026 07:17:38 +0000
-X-Mizu-Trace-ID: 85d94dc9597c0700
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 18 Dec 2026 15:17:26 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Baoli Zhang <baoli.zhang@linux.intel.com>
-Cc: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=MEf3Ohbp
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38a2a394335so2084625eec.1
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 23:18:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=asu.edu; s=google; t=1797578329; x=1798183129; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VbGTgZHxhLdkFdCgmmArBMD3Y3fvQZzxZvYobfi+TaQ=;
+        b=MEf3OhbpmA53EHfBq/Lui3qQwNVGgrI+H59kX0VHjjBRJ4SNwJu8OA2SwyIwOozAx1
+         ozGQ1Vjy7dhNZzAbL+fkMl1fcGTrr41Uvabshq2VN8gsbJvIEMqjKn4GokBRv2xD/Bl4
+         eUj8NDVN4+IoAGSIYvqASWoYJd4DAa09Y7XAV4g6CRcRrkNUOBSEtf5g6ax1CxJjnWPS
+         O2go0D2DbSQTeTmLsCYdMWxARd86i7sxUJH9gs8fvyhF3LIALvofd2V70/0t0yOBtlEL
+         x/YI+k0kDq9U0icdj3UXrX0wGKmiyCBfMe66JpyHENp5Qgno2Qb4eC3Tw1uACVYWyOlW
+         M/2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797578329; x=1798183129;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VbGTgZHxhLdkFdCgmmArBMD3Y3fvQZzxZvYobfi+TaQ=;
+        b=VsJqtT9hKJbpZU+Mw6kjp6bTxgGG1PwXjzc9N3gb4KDy0RREY+KKd7JaJ/SQR2N1F+
+         bnxXIa6ikadcqp4D/8TW3WkbtwcZSTlMx39psl5ok9ZdaXBDxJfLgFTisCjQyAX5YpWZ
+         s9Uapqgwk7zChZ399L4HxuR+Qo3O5DtaNSX+bxIDa8AFHXs1S+P/X3/5B0y00Yevr7qy
+         XMeEoz+IkCU6xFu5AazJCsxu/6N2TWFAxByuoQBIsVDIb3uMbS8hzWxClZ/TbzbfIxsG
+         1boia7pmnZtvUtPA9JSvD65GiPJoNV4Jvif7qNfuaaQPA3syWyD77GVoy2eRKc/yUsZE
+         +oGA==
+X-Gm-Message-State: AB4q+uGP1Ggdc1H6SyheqltaBkgkrsbK97MpEX9dazrV4AY9INttO+WX
+	3Vn4JxayUTGqGbntry3I5XQralWW6ON66sFs2vQGNpc9CBwgc0csJgSUWYn3mxvAHQ==
+X-Gm-Gg: AZFdTZep25LOz1uH3qkOinMn2MoaI+JjbNh8VIXvMYwueuORyTyuDWP6jY9ab68Jh6o
+	XN97E63nA8jjaaipCWm/JpPGYTp/Q5dgSkp+A0Mj2mDIYhTfgX2UYTwKeCk417cNgMWGO2PYVx6
+	jPUpHt1KQDDvhZ7G9u/cO05YDTRmWYirMm8GkBTjWw/8TcLEqg+Qsztq9wlWNa4NAYfvjMwh0G9
+	DfT+/R+gAhUEEZczCCWw0a0grGs6jdlkYTp0KA1i5nvUyprW9YJd9DZVnspxIpU+JvJzMamQRuQ
+	/rheqR2qP8xKYMFul+/02sOKlyxhPBRmi43XmUiz0ItRRAWwsxTLw3WbBkIpYJcVFPttbo/Ry5j
+	jO6Kekzb6IhqTCitqddxXP4HHNRHFMPieweSCdwjiCe4uKfmg4MuRNhWzKEH7stXTf6yf3nSjVA
+	mkQ+M8FavBpqn0cG7rkSpWUWO2QUw3yZXydLz4NuoSSF0k6nHn8Hlv3UdQZZRs0SSResshPiGBH
+	2iRaMjGBO9h961Se06VK6oxz2t2BR35Q+249SwMcNWfMAaSGJMP/4YyhcyYix5t2nhYoj9LAUc9
+	obCO4Qv7g/1VeBI2hq0OXhTkiQ+7yPzKUjbedaj5BZu3qqpKgq3zkgBlkW0eiDipmMDIPTkYkTi
+	LX0RUdm7RItc=
+X-Received: by 2002:a05:7300:1484:b0:385:3595:5e87 with SMTP id 5a478bee46e88-38a725b834emr5554239eec.16.1797578328383;
+        Thu, 17 Dec 2026 23:18:48 -0800 (PST)
+Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a619ea61esm22438602eec.2.2026.12.17.23.18.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 23:18:48 -0800 (PST)
+From: Xiang Mei <xmei5@asu.edu>
+To: "David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jamie Iles <jamie.iles@oss.qualcomm.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Simon Horman <horms@kernel.org>,
-	Hangbin Liu <liuhangbin@kylinos.cn>
-Subject: Re: [PATCH net v4 2/2] bonding: cancel the slave notify work before
- putting the slave
-Message-ID: <ayTeBgM2CFKaeW-7@fedora>
-References: <20261218015817.2859365-1-baoli.zhang@linux.intel.com>
- <20261218015817.2859365-3-baoli.zhang@linux.intel.com>
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	co+0c01f3aae4ccc28c@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: core: reject out-of-range mac_len in skb_mpls_push()
+Date: Fri, 18 Dec 2026 00:18:46 -0700
+Message-ID: <20261218071846.497170-1-xmei5@asu.edu>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,75 +101,76 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218015817.2859365-3-baoli.zhang@linux.intel.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Baoli,
-On Fri, Dec 18, 2026 at 09:58:17AM +0800, Baoli Zhang wrote:
-> Commit b9ad3e9f5a7a ("bonding: wait for sysfs kobject destruction before
-> freeing struct slave") moved the cancel of slave->notify_work into
-> slave_kobj_release(). With CONFIG_DEBUG_KOBJECT_RELEASE that release is
+skb_mpls_push() memmove()s mac_len bytes without checking it.  mac_len is
+an int and memmove() takes a size_t, so a negative value becomes a huge
+length.
 
-CONFIG_DEBUG_KOBJECT_RELEASE is a very corner case. I think this series
-should be target to net-next.
+On the TC egress path tcf_mpls_act() passes skb_network_offset(skb), which
+is negative when the 16-bit skb->network_header has wrapped.  An
+unprivileged user namespace can arrange that with a netkit device whose
+headroom pushes skb->data more than 64 KiB past skb->head, then send a
+frame through an act_mpls PUSH filter:
 
-> delayed, and by the time it runs the bond may have destroyed bond->wq.
+  BUG: KASAN: out-of-bounds in skb_mpls_push (net/core/skbuff.c:6809)
+  Read of size 18446744073709486094 at addr ffff888021960002 by task exploit/201
+  CPU: 1 UID: 1000 PID: 201 Comm: exploit Not tainted 7.4.0-rc6+ #32
+  Call Trace:
+   kasan_check_range (mm/kasan/generic.c:186 mm/kasan/generic.c:200)
+   __asan_memmove (mm/kasan/shadow.c:94)
+   skb_mpls_push (net/core/skbuff.c:6809)
+   tcf_mpls_act (net/sched/act_mpls.c:85)
+   tcf_action_exec (net/sched/act_api.c:1175)
+   mall_classify (net/sched/cls_matchall.c:42)
+   __tcf_classify.constprop.0 (net/sched/cls_api.c:1779)
+   tcf_classify (net/sched/cls_api.c:1828)
+   tc_run (net/core/dev.c:4637)
+   __dev_queue_xmit (net/core/dev.c:5036)
+   packet_xmit (net/packet/af_packet.c:277)
+   packet_sendmsg (net/packet/af_packet.c:3211)
+   __sock_sendmsg (net/socket.c:816)
+   __sys_sendto (net/socket.c:2281)
+   __x64_sys_sendto (net/socket.c:2288)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:89)
+   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+  Kernel panic - not syncing: Fatal exception in interrupt
 
+Require mac_len to describe a MAC header inside the linear data area, as
+the kerneldoc already says it does.  Both callers drop the packet when
+skb_mpls_push() fails.
 
-After kobject_put(&slave->kobj), the slave_kobj_release() will still
-be called even bond->wq is destroyed, right?
+Cc: stable@vger.kernel.org
+Fixes: fa4e0f8855fc ("net/sched: fix corrupted L2 header with MPLS 'push' and 'pop' actions")
+Reported-by: co+0c01f3aae4ccc28c@bugs.sh
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
+---
+Kyle Zeng's "net: preserve skb header offsets during headroom changes" [1]
+fixes the same offset wrap, but only where an existing skb head is grown;
+skb_mpls_push() is untouched.  Here the headroom is reserved when the skb
+is first allocated, so those checks never run: with [1] applied and this
+patch absent, the reproducer still hits the same out-of-bounds.  The two
+are independent.
 
-> 
-> __bond_release_one() queues the notify work while holding RTNL, so the
+[1] https://lore.kernel.org/netdev/20261120192330.48965-1-kylebot@openai.com/
 
-Do you mean the slave->notify_work, can you explain where it is called in
-__bond_release_one?
+ net/core/skbuff.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-> work fails rtnl_trylock() and re-arms itself with a one jiffy delay.
-> destroy_workqueue() in bond_destructor() does not wait for a delayed
-> work whose timer is still pending, so the timer can fire later and try
-> to queue the work on the destroyed workqueue, which triggers the
-> "cannot queue" warning in __queue_work().
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 8ac7ad1378a1..fbc515f8ee50 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -6792,6 +6792,9 @@ int skb_mpls_push(struct sk_buff *skb, __be32 mpls_lse, __be16 mpls_proto,
+ 	if (unlikely(!eth_p_mpls(mpls_proto)))
+ 		return -EINVAL;
+ 
++	if (unlikely((unsigned int)mac_len > skb_headlen(skb)))
++		return -EINVAL;
++
+ 	/* Networking stack does not allow simultaneous Tunnel and MPLS GSO. */
+ 	if (skb->encapsulation)
+ 		return -EINVAL;
+-- 
+2.43.0
 
-Honestly, I don't think this warning needs fixing. It only appears
-when CONFIG_DEBUG_KOBJECT_RELEASE is enabled. And the notify_work will
-eventually be canceled in slave_kobj_release().
-
-Thanks
-Hangbin
-> 
-> bond_enslave() has the same problem on its error path.
-> 
-> Cancel the work before putting the slave in both places. The work only
-> trylocks RTNL, so cancelling it synchronously under RTNL is fine.
-> 
-> Fixes: b9ad3e9f5a7a ("bonding: wait for sysfs kobject destruction before freeing struct slave")
-> Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
-> ---
->  drivers/net/bonding/bond_main.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-> index a02d9c8218c22..f3a2a5d1a12dc 100644
-> --- a/drivers/net/bonding/bond_main.c
-> +++ b/drivers/net/bonding/bond_main.c
-> @@ -2398,6 +2398,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
->  	dev_set_mtu(slave_dev, new_slave->original_mtu);
->  
->  err_free:
-> +	cancel_delayed_work_sync(&new_slave->notify_work);
->  	kobject_put(&new_slave->kobj);
->  
->  err_undo_flags:
-> @@ -2599,6 +2600,7 @@ static int __bond_release_one(struct net_device *bond_dev,
->  		slave_dev->priv_flags &= ~IFF_BONDING;
->  
->  	bond_xdp_set_features(bond_dev);
-> +	cancel_delayed_work_sync(&slave->notify_work);
->  	kobject_put(&slave->kobj);
->  
->  	return 0;
-> -- 
-> 2.43.0
-> 
