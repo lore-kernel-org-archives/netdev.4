@@ -1,104 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797564532;
-	b=DYKYJwJDY3hI4HR3+aP7EVJzlnXcciltF5MJqEEd7HOrTzCxh3Hp64sF4fLNpVKbfwWq
-	 B7T6XnMLQu0ll9dvz64qxj2dBvE9Ls0LpNKtpXFduFvhJHlrTC9mHqwHtLgyatVbWWJar
-	 vF1EhbeQBJEmIGnSDjPBvBND1m4k76vH+jRUP98ex5DRGwvlBmo+2yBV10hkU6HFw2UME
-	 uj/qHFgERWtZswCmMFgEF38PQwlgyD7KjqscS6obUUd9XxDBzz7RTjN1zsp2pflOty+PY
-	 edwqATnOqJ+9+Z/kAn52ce/Z2IZYxp/7BkcCNeRR0yLebwGTCDIA6+ztHMWWTGqUKsg==
+	b=ihfxvGD6umEUuT+ZDHQoP+OVbgb8scpmMJWJW9whWGEhznmZYGeTrSiUBlbyLAtPe8Ty
+	 7n+aOBF/XnZJPrIqtJHS7zeL/cvyqLwqArkBixdoEvNerMtoW9oV85wP9jkW2gJbHFhaE
+	 sZWDaeKswBtEGyxemsoG5G/E8JeZUXpFhyOm/ztPs0IAj+1l7mY+0yzBNZS3Cq5IFf4p+
+	 s+CQDtADjGaPdDFm67wFPSOfpBbL+sCD80bOVvrbzWo5n0f46OKXac9y1UCIpUx3rmqXz
+	 6TFv3uHt6Md1fHm2t+CKn5J1DZm2o/Qeslr6Vl9t8wztwjnOLRoprdmjzCc9QLxgpgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797564532;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=4+rQn+ney4Z6APB/7qKOpIOLEZWn2di421rNKoZNT3w=;
-	b=4mh2O9UrugyKl4kDNlF7v2+gF71vQxCLL/BiA2CGNUPkNa9q7san0D2yY6A1cDeL8vVr
-	 GU6IqcbpWA9eMkesSpsBM0E+SLArbdjPz/B09QHMHJ33Vl/5QqvyIjGWhUa8Jl5rYv7HT
-	 8iZBdrkGzZjgk08DVoXIHX3aAN7hxWpq3EYgQC7kMXOXJwTmvj35BRxYsKkF/NlyZ5SLx
-	 +t9H12cKp5IJO1k125+jYCMt499CVaHZs9EPPwfGJyNR3IhIWAi8kdTqMAR2UUlgnZDIL
-	 x+BvNMImFHVO9V2T25DrVxRJRzwVzSAxx04rx/8jp2dH2723MrEjsJwnsBp3xn5i+3A==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lnhQqDARQ6shOfBdrFKvcMM6zsTawx7Flo6bUls/ylU=;
+	b=uEm4TSjXtCLHP7Lsuev0Npx5eb96C3Ik/9KiH3sbjPuGbsMYIwbsIQBsAOO089DTAAGe
+	 8XSrW4EjKEx7YQkFNNrYlHg7XjM3ZwII3rW5Usi8BguPLxuVHu4xZ376/VR0yO6lGB2wY
+	 KU1ATCVgfJoAa0qRsyn97cdfdLB8BO9XrYuQvJ+QQNpSpAfMhW/vB36p6nge/hPMa01kX
+	 cTRslSb2rRqm4sfoZIk9w5yVH2KLsLAATdNm7jHGgcFYzDUcAcEfiEno6oqeM2wXoLyDS
+	 UUFaK4GBi3qwZI2FiNsZpZaDufM0xVjNGUTLfYlHLmP0QROMgp/k2SOqokmxCwRjMSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="EfJ/XUHy";
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dJH3ybqv;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D54D60A261B
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 03:28:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D54D60A261B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60FF460A2626
+	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 03:28:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60FF460A2626
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EfJ/XUHy
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6c92a83cbb1so2207833a12.1
-        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 19:28:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dJH3ybqv
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1451706c88.0
+        for <netdev@vger.kernel.org>; Thu, 17 Dec 2026 19:28:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797564530; x=1798169330; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797564531; x=1798169331; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4+rQn+ney4Z6APB/7qKOpIOLEZWn2di421rNKoZNT3w=;
-        b=EfJ/XUHyD2wOdE2OeMg4AVU9exTSPkuoiSotKNTHWrmC3J8G3kTVBLKgGJGbpmAgVq
-         7OtR3W2K+GGiQLPBbR4pBGo2vWIJgfsAdyzFDyOnjVSHn4r3cix4wv6jw556hm0yZHQY
-         MG9lhsSoD8xKrD9iI7voulMVk3xrepE6xzPm2A3rSh9It2iVp4N8Y/FZjkFaqgp91U30
-         1kkOCaAxFKgLYB80KN96evgrO81OO7/+7d4qBQefB78wwua+FNEGhejO+UxSExh6YIfx
-         fkmQ7+4SpU9g0xWOw9f4KBCWGy0RqHReWL0EZD6gVi7ydKxqKr8Uz7HbUCml06o6ESsW
-         J9Gw==
+        bh=lnhQqDARQ6shOfBdrFKvcMM6zsTawx7Flo6bUls/ylU=;
+        b=dJH3ybqv/X6s8Sa0u8E5cvqiW4O9mEr0X0jYooxqBc3EiEiVPSXjW1cCEVVaU0jCGL
+         am/QkwyScDUNcykjVRfFUSCoYICPBHu0M9SdVxqAtZpF/qXhSDI3E5YcjNK06cqRZm1+
+         LyYyr6XjEL44zSv96x2uNveO/H8IqT4yCXsh0FqKGVCO+Gr3iQZEDcG0buKjpGUJMMi1
+         2bfa6JOJZHanjP43zICckouu8r8aUlWUOgGM0XC9bXBRqEOiE/gYGunVB9QWqBe+Cgec
+         TMJGfVwZokJLMS4tWDYxpwnxj2crjX7o8pPO3RdmBmpsxFDS5z/oOAsrCgfzL8LXB05i
+         VTuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797564530; x=1798169330;
+        d=1e100.net; s=20260707; t=1797564531; x=1798169331;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4+rQn+ney4Z6APB/7qKOpIOLEZWn2di421rNKoZNT3w=;
-        b=l3LksDzMyvDCgEMshsOA4nJ7F1E8gwJPyin2W0+tdEOMHGdcogH0A7qiGsOJS8K2VO
-         aDuuPqBh82E2895OO3q2s2MdMRfF9Pi2AT+LbLSfuVh+PMGAzHxtGEFLty/atRjQJdIk
-         AkWSRpTU3qmMPy7QE6GSIPTtnBcLUKoIrW2zXWQ8IzVGm1xRUNYjGpNQl0g/Yp7s2c0c
-         vKt/oG4ix3YWICofn+8jaJlvX6IqDXB1gbCudepeZaMQuQ7ZETOWWttf3LHGGvWJzVhK
-         Ko//YSNR+Xuf2u4vpFpb62CiVRDHDTycBbju4SwldHKbn3nemSxfXyAnvK3Fik3HRviG
-         ikNw==
-X-Gm-Message-State: AB4q+uGUFet5+kVlr0a8sdFKW7wAST/l/yfVCzP8xFjTIeAkqO9uienr
-	4O4+YQF03AIxvgLlWabUwa8ZGDdR1LH0xT51Fh49ooNkSHvdtaNU+Ihz+nmZ6U7ldq8=
-X-Gm-Gg: AZFdTZeQo5hHKHQJeqlwJBzIdmBCOzIVWwiAiUoY3nimSZFRkIAK1ln10Nt5y7ZQHde
-	wO7lB57dvLLMJP+5i/njXEjtEOMpE6MxKmpntgcTC3pm65q8WP7LIiTthGg4JJB6hwxiO4aRQnn
-	HpFuI911Eua/h0Nwy7X79/Ve8UkVNl4jHW5LfKtYb2JA+6XVPUoBnzFbzT3FqPO9ahvbWCm1Oxg
-	jR4SFuQC9qsyO3OJdscNliRqzB5mqcOM4Eb02/f3tf2ttGB4B+njVGJoMcmtjVzcyX/iwk0moxr
-	o5ZnpuKKwLeygt8a+CeHnlqsg0OOW02YkIIqJzqNQrAXMgLHMQg7d36AUG6n1gGyJxtKJangJUP
-	h16dJWJMpkXgW2hUcpdDRRDSiPcZkCsKMRC4F08U8AYqNHnI9lYeRNH1oEiWT/xkSes16D/Szc6
-	uhAhPmr0acaCEGCYV9l7k1eRSJvmu/lmZbXBN3cULxlx1w9sclSwSVil/jD11tZe0fuqzgKsAUJ
-	L+oShRTkJnbEubeAPxOFpdgKPFVy7rtOFcJbAQBIYgEWaKq1GUfjKLSaZpM79tjVOd4cCW8lgJp
-	zuhIh190/eeoN2HY5QIvbaOCbT3zua2HiOHETyXVK0Lrlq1x7296WbYcMK7o3m8zZBkC5/cmrbZ
-	aoBYU3+Odha1P5bk68yaxaT2Yd0UeM6zMtqK8BWOTIwY2H2LxKsz/iqKwQQqwjlC92D1mo+8VBR
-	wLkYs3jxU=
-X-Received: by 2002:a05:6402:42d2:b0:6c8:7d56:a0e3 with SMTP id 4fb4d7f45d1cf-6ccaf498d2fmr296479a12.10.1797564530453;
+        bh=lnhQqDARQ6shOfBdrFKvcMM6zsTawx7Flo6bUls/ylU=;
+        b=r1vc9jxkDvksZ5uKnVJDhgHrktC7IpVYOy2LcxJ/nATmdEdu6pS5MMM3ckPvIo0yl0
+         4700JCyN6OrUWHX7x+eh+L7Mp0AahhCO+dHSo5Omf+lejSpwFGZ6fzkxvKSqwcUIJ5+j
+         burtejRl/m2sWq6jG9NowL/O/EWn6Yb7tul2sDY6cZMc3YQQl/TNhsm2ZBGwfrNK4ArY
+         JoRRKE3fFN7f/wH1uL2tRSVeDQ95vBLx//1N10ZV/X2CxoOau4CqRcIl90qUQPzpn6Gd
+         K79KCUQkjM4D/8Vp89DC8cRuoHbmMqxg809vantngLooWJOckqJtsWsWyHdr91WXhBMC
+         xzmA==
+X-Gm-Message-State: AB4q+uF/beSimGADyeoIZ433D4Y88nh86JgWxTif9TBmV4dAdSFvz6x3
+	3dEymPGR2VklHtQIYGET2oIl9Jer23X8cIAHwe3r89+uHiE7pqe3/6STngcJOLLLsYLKHwOf
+X-Gm-Gg: AZFdTZf6rx2j4Fr++0sSbDKO6KzVjDIKEI6+RLnws6Aqtu07CEBJj8cuv3xQCn3V7Mv
+	e8TKV0sDBF+T35oJV0oiD5YZjqOP6BjdJaXVqOGKkPYVxZmYgXS34IzpJtHeCVLLKh898ygS5KB
+	SCASERBiaFUWhL8tI2V0xGFr41YkxGElXr+P/uqdS8ceH8aI1a+v5Z2AzMs/a+PM3mMKkc5/Cga
+	Qtr55UqwKjBE+GiCeOSMHshDkW5YHBnk54tjlI2H7I+rIW3K7rB/ScFki0+HiWimDSEbBAGvS//
+	n0Qxuhl2h6VotYuYcN7TxY+TStEsDeyZrZV1LQR2U4p0CVf4zFDOPipEC1e8kBzPCNdQQs0Z1E7
+	Nu+GGfwrmx4e+0cqC6YhzY68KWcCH/dXXjGhX2RDf9La4vWe04GS0ERJKItBurB+QrI+o5/l2/B
+	BwmFNJNg94RcEnhhSZZLAbXBCdGZI+39/IOwru+UIZhxvwTFdw0ilRWsLVa2sIRWGfr5l13g1SY
+	TEkiCS2s2gw6mSukWUu002AdMeNm10XAuN3NFMEO011d/7iThSDeIaPvFZoI61Cz4gFg9nVC00c
+	+Xl+aXOEp+Vtcf43txyn0PZ13bswXZl4CKT2DoPPSyDKiO5gbkZmjpn0xhk1nkLZ8duuXZzOWl4
+	0WAGzwflSOWrKl85F3Q+BG4IwINYxHdFM0C/7G5z6jg==
+X-Received: by 2002:a05:701a:cbcc:20b0:1b6:2c3a:ad13 with SMTP id a92af1059eb24-1bc086fc95dmr3785711c88.12.1797564531189;
+        Thu, 17 Dec 2026 19:28:51 -0800 (PST)
+Received: from cmgs-mbp14.turtle-clownfish.ts.net ([116.88.205.165])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1be1836f8a2sm3321203c88.2.2026.12.17.19.28.46
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
         Thu, 17 Dec 2026 19:28:50 -0800 (PST)
-Received: from devuan.lan ([46.8.7.52])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c9b89630bcsm2281186a12.23.2026.12.17.19.28.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 19:28:50 -0800 (PST)
-From: Herman Semenoff <germanaizek0@gmail.com>
-X-Google-Original-From: Herman Semenoff <GermanAizek@yandex.ru>
-To: netdev@vger.kernel.org,
-	manishc@marvell.com,
-	rahulv@marvell.com,
-	GR-Linux-NIC-Dev@marvell.com
-Cc: willemb@google.com,
-	andrew+netdev@lunn.ch,
+From: Zhefu Peng <ilskdw@gmail.com>
+To: netdev@vger.kernel.org
+Cc: andrew+netdev@lunn.ch,
 	davem@davemloft.net,
-	edumazet@google.com,
+	edumazet@kernel.org,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-kernel@vger.kernel.org,
-	Herman Semenoff <GermanAizek@yandex.ru>
-Subject: [PATCH net-next v2 6/6] netxen_nic: batch RX free-list removal under rds_ring lock
-Date: Fri, 18 Dec 2026 06:29:16 +0300
-Message-ID: <20261218032916.44339-7-GermanAizek@yandex.ru>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261218032916.44339-1-GermanAizek@yandex.ru>
-References: <20261218032916.44339-1-GermanAizek@yandex.ru>
+	horms@kernel.org,
+	kuniyu@google.com,
+	mschiffer@universe-factory.net,
+	nicolas.dichtel@6wind.com,
+	willemb@google.com,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH net v8 2/2] selftests: net: add a test for vxlan snooping moving a MAC
+Date: Fri, 18 Dec 2026 11:28:32 +0800
+Message-ID: <20261218032832.26394-3-ilskdw@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261218032832.26394-1-ilskdw@gmail.com>
+References: <20261218032832.26394-1-ilskdw@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,227 +109,277 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-While holding rds_ring->lock, netxen_post_rx_buffers_locked() previously
-looped over rds_ring->free_list removing buffers one by one with
-list_del(), dirtying prev/next pointers for every descriptor replenished.
+Add a test for a learning VXLAN device that snoops a known MAC.
 
-Clean up and streamline RX buffer posting:
-- Rename netxen_post_rx_buffers_locked() to __netxen_post_rx_buffers()
-  so the lockless attach caller netxen_post_rx_buffers() can share it
-  without a misleading _locked suffix.
-- Iterate with list_for_each_entry(), hoist cpu_to_le32(dma_size) out of
-  the loop, and detach all posted entries at once via INIT_LIST_HEAD()
-  (or WRITE_ONCE(head->next, &buffer->list) on partial fill, avoiding
-  stale pointers to a stack-local list head).
-- Replace list_for_each() + list_entry() with list_for_each_entry() in
-  netxen_process_rcv_ring().
+The first case moves the MAC from an on-link IPv4 remote to a remote
+behind a router, and checks that traffic to the MAC still flows. Its
+pings run on one CPU, because the route cache is per CPU and only the
+CPU that filled it hits the stale entry. This case fails while the
+device keeps the route cached for the previous remote.
 
-Tested on HP NC375T (NetXen NX3031, PCIe 81:00.0, eth2, 1000Mb/s Full)
-against an OpenWrt 24.10.5 MIR3G (MT7621 MIPS) at 192.168.5.1 (8s):
-  Before: ping min/avg 0.408/0.513 ms, TX4 909 Mbps, RX4 664 Mbps
-  After:  ping min/avg 0.380/0.507 ms, TX4 914 Mbps, RX4 667 Mbps
+The second case moves the MAC from a global IPv6 remote to a link-local
+one, and checks that the FDB entry records the new output interface.
+Both remotes are on-link, so this case checks the interface, not the
+route cache.
 
-Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
+The third case adds a dynamic entry with a "via" device, and checks
+that traffic from the entry's remote leaves the device in place.
+
+This test was written with the help of an AI coding assistant.
+
+Signed-off-by: Zhefu Peng <ilskdw@gmail.com>
 ---
- .../ethernet/qlogic/netxen/netxen_nic_init.c  | 123 +++++++-----------
- 1 file changed, 47 insertions(+), 76 deletions(-)
+ tools/testing/selftests/net/Makefile          |   1 +
+ .../selftests/net/test_vxlan_snoop_move.sh    | 228 ++++++++++++++++++
+ 2 files changed, 229 insertions(+)
+ create mode 100755 tools/testing/selftests/net/test_vxlan_snoop_move.sh
 
-diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-index ffda9703612d..e1b26297cc08 100644
---- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-+++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-@@ -28,9 +28,9 @@ static unsigned int crb_addr_xform[NETXEN_MAX_CRB_XFORM];
- 
- #define NETXEN_NIC_XDMA_RESET 0x8000ff
- 
--static void
--netxen_post_rx_buffers_locked(struct netxen_adapter *adapter,
--			      struct nx_host_rds_ring *rds_ring);
-+static int
-+__netxen_post_rx_buffers(struct netxen_adapter *adapter,
-+			 struct nx_host_rds_ring *rds_ring);
- static void
- netxen_post_rx_buffers_nodb(struct netxen_adapter *adapter,
- 			    struct nx_host_rds_ring *rds_ring);
-@@ -1647,8 +1647,6 @@ netxen_process_rcv_ring(struct nx_host_sds_ring *sds_ring, int max)
- {
- 	struct netxen_adapter *adapter = sds_ring->adapter;
- 
--	struct list_head *cur;
--
- 	struct status_desc *desc;
- 	struct netxen_rx_buffer *rxbuf;
- 
-@@ -1710,15 +1708,13 @@ netxen_process_rcv_ring(struct nx_host_sds_ring *sds_ring, int max)
- 			&adapter->recv_ctx.rds_rings[ring];
- 
- 		if (!list_empty(&sds_ring->free_list[ring])) {
--			list_for_each(cur, &sds_ring->free_list[ring]) {
--				rxbuf = list_entry(cur,
--						struct netxen_rx_buffer, list);
-+			list_for_each_entry(rxbuf, &sds_ring->free_list[ring],
-+					    list)
- 				netxen_alloc_rx_skb(adapter, rds_ring, rxbuf);
--			}
- 			spin_lock(&rds_ring->lock);
- 			netxen_merge_rx_buffers(&sds_ring->free_list[ring],
- 						&rds_ring->free_list);
--			netxen_post_rx_buffers_locked(adapter, rds_ring);
-+			__netxen_post_rx_buffers(adapter, rds_ring);
- 			spin_unlock(&rds_ring->lock);
- 		} else {
- 			netxen_post_rx_buffers_nodb(adapter, rds_ring);
-@@ -1806,101 +1802,76 @@ int netxen_process_cmd_ring(struct netxen_adapter *adapter)
- 	return done;
- }
- 
--void
--netxen_post_rx_buffers(struct netxen_adapter *adapter, u32 ringid,
--	struct nx_host_rds_ring *rds_ring)
-+static int
-+__netxen_post_rx_buffers(struct netxen_adapter *adapter,
-+			 struct nx_host_rds_ring *rds_ring)
- {
- 	struct rcv_desc *pdesc;
- 	struct netxen_rx_buffer *buffer;
- 	int producer, count = 0;
--	netxen_ctx_msg msg = 0;
- 	struct list_head *head;
-+	__le32 dma_size;
-+	u32 mask;
- 
- 	producer = rds_ring->producer;
--
- 	head = &rds_ring->free_list;
--	while (!list_empty(head)) {
--
--		buffer = list_entry(head->next, struct netxen_rx_buffer, list);
-+	dma_size = cpu_to_le32(rds_ring->dma_size);
-+	mask = rds_ring->num_desc - 1;
- 
-+	list_for_each_entry(buffer, head, list) {
- 		if (!buffer->skb) {
- 			if (netxen_alloc_rx_skb(adapter, rds_ring, buffer))
- 				break;
- 		}
- 
- 		count++;
--		list_del(&buffer->list);
- 
- 		/* make a rcv descriptor  */
- 		pdesc = &rds_ring->desc_head[producer];
--		pdesc->addr_buffer = cpu_to_le64(buffer->dma);
- 		pdesc->reference_handle = cpu_to_le16(buffer->ref_handle);
--		pdesc->buffer_length = cpu_to_le32(rds_ring->dma_size);
-+		pdesc->buffer_length = dma_size;
-+		pdesc->addr_buffer = cpu_to_le64(buffer->dma);
- 
--		producer = get_next_index(producer, rds_ring->num_desc);
-+		producer = (producer + 1) & mask;
- 	}
- 
- 	if (count) {
-+		if (list_entry_is_head(buffer, head, list)) {
-+			INIT_LIST_HEAD(head);
-+		} else {
-+			WRITE_ONCE(head->next, &buffer->list);
-+			buffer->list.prev = head;
-+		}
- 		rds_ring->producer = producer;
- 		NXWRIO(adapter, rds_ring->crb_rcv_producer,
--				(producer-1) & (rds_ring->num_desc-1));
--
--		if (NX_IS_REVISION_P2(adapter->ahw.revision_id)) {
--			/*
--			 * Write a doorbell msg to tell phanmon of change in
--			 * receive ring producer
--			 * Only for firmware version < 4.0.0
--			 */
--			netxen_set_msg_peg_id(msg, NETXEN_RCV_PEG_DB_ID);
--			netxen_set_msg_privid(msg);
--			netxen_set_msg_count(msg,
--					     ((producer - 1) &
--					      (rds_ring->num_desc - 1)));
--			netxen_set_msg_ctxid(msg, adapter->portnum);
--			netxen_set_msg_opcode(msg, NETXEN_RCV_PRODUCER(ringid));
--			NXWRIO(adapter, DB_NORMALIZE(adapter,
--					NETXEN_RCV_PRODUCER_OFFSET), msg);
--		}
-+		       (producer - 1) & mask);
- 	}
+diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
+index baea3e7f0..69d440c5b 100644
+--- a/tools/testing/selftests/net/Makefile
++++ b/tools/testing/selftests/net/Makefile
+@@ -118,6 +118,7 @@ TEST_PROGS := \
+ 	test_vxlan_mdb.sh \
+ 	test_vxlan_nh.sh \
+ 	test_vxlan_nolocalbypass.sh \
++	test_vxlan_snoop_move.sh \
+ 	test_vxlan_under_vrf.sh \
+ 	test_vxlan_vnifilter_notify.sh \
+ 	test_vxlan_vnifiltering.sh \
+diff --git a/tools/testing/selftests/net/test_vxlan_snoop_move.sh b/tools/testing/selftests/net/test_vxlan_snoop_move.sh
+new file mode 100755
+index 000000000..e4df6d587
+--- /dev/null
++++ b/tools/testing/selftests/net/test_vxlan_snoop_move.sh
+@@ -0,0 +1,228 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# Check that a learning VXLAN device fully updates a remote when snooping
++# moves a known MAC to another VTEP:
++#
++# - The route cached for the old remote is dropped. The old remote is
++#   on-link and the new one is behind a router, so a stale cached route
++#   blackholes traffic to the moved MAC.
++# - The output interface follows the new remote. The MAC moves from a
++#   global IPv6 address to a link-local one, which needs an interface.
++# - Traffic from the remote of a dynamic entry keeps the entry's "via"
++#   device.
 +
-+	return count;
- }
- 
--static void
--netxen_post_rx_buffers_locked(struct netxen_adapter *adapter,
--			      struct nx_host_rds_ring *rds_ring)
-+void
-+netxen_post_rx_buffers(struct netxen_adapter *adapter, u32 ringid,
-+		       struct nx_host_rds_ring *rds_ring)
- {
--	struct rcv_desc *pdesc;
--	struct netxen_rx_buffer *buffer;
--	int producer, count = 0;
--	struct list_head *head;
--
--	producer = rds_ring->producer;
--
--	head = &rds_ring->free_list;
--	while (!list_empty(head)) {
--
--		buffer = list_entry(head->next, struct netxen_rx_buffer, list);
--
--		if (!buffer->skb) {
--			if (netxen_alloc_rx_skb(adapter, rds_ring, buffer))
--				break;
--		}
--
--		count++;
--		list_del(&buffer->list);
--
--		/* make a rcv descriptor  */
--		pdesc = &rds_ring->desc_head[producer];
--		pdesc->reference_handle = cpu_to_le16(buffer->ref_handle);
--		pdesc->buffer_length = cpu_to_le32(rds_ring->dma_size);
--		pdesc->addr_buffer = cpu_to_le64(buffer->dma);
--
--		producer = get_next_index(producer, rds_ring->num_desc);
--	}
-+	netxen_ctx_msg msg = 0;
- 
--	if (count) {
--		rds_ring->producer = producer;
--		NXWRIO(adapter, rds_ring->crb_rcv_producer,
--				(producer - 1) & (rds_ring->num_desc - 1));
-+	if (__netxen_post_rx_buffers(adapter, rds_ring) &&
-+	    NX_IS_REVISION_P2(adapter->ahw.revision_id)) {
-+		u32 last_prod = (rds_ring->producer - 1) &
-+				(rds_ring->num_desc - 1);
-+		/*
-+		 * Write a doorbell msg to tell phanmon of change in
-+		 * receive ring producer
-+		 * Only for firmware version < 4.0.0
-+		 */
-+		netxen_set_msg_peg_id(msg, NETXEN_RCV_PEG_DB_ID);
-+		netxen_set_msg_privid(msg);
-+		netxen_set_msg_count(msg, last_prod);
-+		netxen_set_msg_ctxid(msg, adapter->portnum);
-+		netxen_set_msg_opcode(msg, NETXEN_RCV_PRODUCER(ringid));
-+		NXWRIO(adapter,
-+		       DB_NORMALIZE(adapter, NETXEN_RCV_PRODUCER_OFFSET), msg);
- 	}
- }
- 
-@@ -1914,7 +1885,7 @@ netxen_post_rx_buffers_nodb(struct netxen_adapter *adapter,
- 	if (!spin_trylock(&rds_ring->lock))
- 		return;
- 
--	netxen_post_rx_buffers_locked(adapter, rds_ring);
-+	__netxen_post_rx_buffers(adapter, rds_ring);
- 	spin_unlock(&rds_ring->lock);
- }
- 
++# shellcheck disable=SC2154,SC2329 # set by setup_ns, run by tests_run
++source lib.sh
++
++ALL_TESTS="
++	test_move_behind_router
++	test_move_to_link_local
++	test_same_remote_keeps_via
++"
++
++MAC=02:00:c0:a8:00:0a
++
++ping_ns()
++{
++	local ns=$1; shift
++
++	ip netns exec "$ns" ping -c 3 -W 1 -i 0.2 "$@" &> /dev/null
++}
++
++ping_pinned()
++{
++	local ns=$1; shift
++
++	taskset -c "$CPU" ip netns exec "$ns" ping -c 3 -W 1 -i 0.2 "$@" \
++		&> /dev/null
++}
++
++add_sw_port()
++{
++	local ns=$1; shift
++	local dev=$1; shift
++	local port=$1; shift
++
++	ip link add "$dev" netns "$ns" type veth peer name "$port" netns "$sw"
++	ip -n "$sw" link set "$port" master br0 up
++	ip -n "$ns" link set "$dev" up
++}
++
++test_move_behind_router()
++{
++	local name="IPv4 move to a remote behind a router"
++
++	RET=0
++
++	if [[ ! $CPU =~ ^[0-9]+$ ]]; then
++		log_test_skip "$name"
++		return
++	fi
++
++	if ! setup_ns sw ex a r b; then
++		log_test_skip "$name"
++		return
++	fi
++	defer cleanup_ns "$sw" "$ex" "$a" "$r" "$b"
++
++	ip -n "$sw" link add br0 up type bridge
++	add_sw_port "$ex" e0 s-e
++	add_sw_port "$a" a0 s-a
++	add_sw_port "$r" r0 s-r
++	ip link add r1 netns "$r" type veth peer name b0 netns "$b"
++	ip -n "$r" link set r1 up
++	ip -n "$b" link set b0 up
++
++	ip -n "$ex" addr add 10.0.1.1/24 dev e0
++	ip -n "$ex" route add default via 10.0.1.254
++	ip -n "$a" addr add 10.0.1.2/24 dev a0
++	ip -n "$r" addr add 10.0.1.254/24 dev r0
++	ip -n "$r" addr add 10.0.2.254/24 dev r1
++	ip netns exec "$r" sysctl -wq net.ipv4.ip_forward=1
++	ip -n "$b" addr add 10.0.2.2/24 dev b0
++	ip -n "$b" route add default via 10.0.2.254
++
++	ip -n "$ex" link add vx0 type vxlan id 42 dstport 4789 \
++		local 10.0.1.1 learning
++	bridge -n "$ex" fdb append 00:00:00:00:00:00 dev vx0 dst 10.0.1.2
++	bridge -n "$ex" fdb append 00:00:00:00:00:00 dev vx0 dst 10.0.2.2
++	ip -n "$ex" addr add 192.168.0.1/24 dev vx0
++	ip -n "$ex" link set vx0 up
++
++	ip -n "$a" link add vx0 address "$MAC" type vxlan id 42 dstport 4789 \
++		local 10.0.1.2 remote 10.0.1.1
++	ip -n "$b" link add vx0 address "$MAC" type vxlan id 42 dstport 4789 \
++		local 10.0.2.2 remote 10.0.1.1
++	ip -n "$a" addr add 192.168.0.10/24 dev vx0
++	ip -n "$b" addr add 192.168.0.10/24 dev vx0
++	ip -n "$a" link set vx0 up
++
++	ping_pinned "$ex" 192.168.0.10
++	check_err $? "ping before the move failed"
++
++	ip -n "$a" link set vx0 down
++	ip -n "$b" link set vx0 up
++	ip netns exec "$b" ping -c 1 -W 1 192.168.0.1 &> /dev/null
++
++	bridge -n "$ex" fdb show dev vx0 | grep -q "$MAC dst 10.0.2.2 "
++	check_err $? "fdb entry did not move to the new remote"
++
++	ping_pinned "$ex" 192.168.0.10
++	check_err $? "ping after the move failed"
++
++	log_test "$name"
++}
++
++test_move_to_link_local()
++{
++	local name="IPv6 move from a global to a link-local remote"
++	local ns
++
++	RET=0
++
++	if ! setup_ns sw ex a b; then
++		log_test_skip "$name"
++		return
++	fi
++	defer cleanup_ns "$sw" "$ex" "$a" "$b"
++
++	for ns in "$sw" "$ex" "$a" "$b"; do
++		ip netns exec "$ns" sysctl -wq net.ipv6.conf.all.accept_dad=0
++		ip netns exec "$ns" sysctl -wq \
++			net.ipv6.conf.default.accept_dad=0
++	done
++
++	ip -n "$sw" link add br0 up type bridge
++	add_sw_port "$ex" e0 s-e
++	add_sw_port "$a" a0 s-a
++	add_sw_port "$b" b0 s-b
++
++	ip -n "$ex" addr add 2001:db8:1::1/64 dev e0 nodad
++	ip -n "$ex" addr add fe80::1/64 dev e0 nodad
++	ip -n "$a" addr add 2001:db8:1::2/64 dev a0 nodad
++	ip -n "$b" addr add fe80::b/64 dev b0 nodad
++
++	ip -n "$ex" link add vx0 type vxlan id 42 dstport 4789 \
++		local 2001:db8:1::1 learning
++	bridge -n "$ex" fdb append 00:00:00:00:00:00 dev vx0 dst 2001:db8:1::2
++	bridge -n "$ex" fdb append 00:00:00:00:00:00 dev vx0 dst fe80::b via e0
++	ip -n "$ex" addr add 192.168.0.1/24 dev vx0
++	ip -n "$ex" link set vx0 up
++
++	ip -n "$a" link add vx0 address "$MAC" type vxlan id 42 dstport 4789 \
++		local 2001:db8:1::2 remote 2001:db8:1::1
++	ip -n "$b" link add vx0 address "$MAC" type vxlan id 42 dstport 4789 \
++		local fe80::b remote fe80::1 dev b0 nolearning
++	ip -n "$a" addr add 192.168.0.10/24 dev vx0
++	ip -n "$b" addr add 192.168.0.10/24 dev vx0
++	ip -n "$a" link set vx0 up
++
++	ping_ns "$ex" 192.168.0.10
++	check_err $? "ping before the move failed"
++
++	ip -n "$a" link set vx0 down
++	ip -n "$b" link set vx0 up
++	ip netns exec "$b" ping -c 1 -W 1 192.168.0.1 &> /dev/null
++
++	bridge -n "$ex" fdb show dev vx0 | grep -q "$MAC dst fe80::b via e0 "
++	check_err $? "fdb entry did not move to the new remote and interface"
++
++	ping_ns "$ex" 192.168.0.10
++	check_err $? "ping after the move failed"
++
++	log_test "$name"
++}
++
++test_same_remote_keeps_via()
++{
++	local name="Traffic from the same remote keeps the via device"
++
++	RET=0
++
++	if ! setup_ns sw ex a; then
++		log_test_skip "$name"
++		return
++	fi
++	defer cleanup_ns "$sw" "$ex" "$a"
++
++	ip -n "$sw" link add br0 up type bridge
++	add_sw_port "$ex" e0 s-e
++	add_sw_port "$a" a0 s-a
++
++	ip -n "$ex" addr add 10.0.1.1/24 dev e0
++	ip -n "$a" addr add 10.0.1.2/24 dev a0
++
++	ip -n "$ex" link add vx0 type vxlan id 42 dstport 4789 \
++		local 10.0.1.1 learning
++	bridge -n "$ex" fdb add "$MAC" dev vx0 dst 10.0.1.2 via e0 dynamic
++	ip -n "$ex" addr add 192.168.0.1/24 dev vx0
++	ip -n "$ex" link set vx0 up
++
++	ip -n "$a" link add vx0 address "$MAC" type vxlan id 42 dstport 4789 \
++		local 10.0.1.2 remote 10.0.1.1
++	ip -n "$a" addr add 192.168.0.10/24 dev vx0
++	ip -n "$a" link set vx0 up
++
++	ping_ns "$a" 192.168.0.1
++	check_err $? "ping from the remote failed"
++
++	bridge -n "$ex" fdb show dev vx0 | grep -q "$MAC dst 10.0.1.2 via e0 "
++	check_err $? "fdb entry lost its via device"
++
++	log_test "$name"
++}
++
++cleanup()
++{
++	defer_scopes_cleanup
++}
++
++require_command taskset
++CPU=$(awk '/^Cpus_allowed_list:/ { print $2 }' /proc/self/status)
++CPU=${CPU%%[-,]*}
++
++trap cleanup EXIT
++tests_run
++
++exit "$EXIT_STATUS"
 -- 
-2.55.0
+2.54.0
 
