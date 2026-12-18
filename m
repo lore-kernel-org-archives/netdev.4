@@ -1,139 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797625809;
-	b=JAZJxPcx8L28646kiZnco9FfhVfgTKIXrzXNxH9feN2JlPOBjqOhkaGdBT/f0NnuRnVn
-	 OQ0o5AazIBI+z8NiJ5ge7F0ZKIK+Be2TvvDIh0q4M+xecn2NWcUYTQo18BW9BsUA2wVKi
-	 1WacEE0bhsCWiqOHy3WEsWtQ2B1t1YaWPxX7TTHhm9BMzukD6pb6ivNb/f7R6XY3wQttL
-	 rdDOiHNJAoE+1XSR7BkIuaaopNdhFN82FT3tvUDsY9vraFvhtjbDq0c5R8p12F97lvJec
-	 U+nSxL/kz29GxGWzwaPIrqHMs/QB8koybf9cCgnGLPnSV8/F6O6yYPFl3eiuB9whMWA==
+	t=1797625810;
+	b=1tvMLVBdnXg1rnZfNe9sF6Dl1SKHJpBBdmJUrdhuKsplWNpXJFQFvKRiR6B2+yaOQ7R+
+	 G1MVRwLVmZOM2bE36JDKHmwDAg5rzt2WF2S8rqO4DjuFUL9DrH3eIewGpdmf0yZiW8abY
+	 N5j+41GvfltAOETuiATfvnvziBxOraHuyg47DKRbaY14VJF2qlJDdjbmm3evYXzTHihoK
+	 VPOKvqzlpME06KzMmhhZJJ/+gtXhg2W+1QmacZxEt9CMLSFNq2t8wu2wgWO5uNq+PS9l0
+	 VzpuCPBkVRkE0XH4PzroZah9nPSGk8lF4h799AnC5WruJ5LZQelP/JRTrY6uiX13ORA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797625809;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cv84hkbRu0CPCUNmzbhnfm7lU9GxW8wyQ9JCOSYqCbc=;
-	b=qPR6iTsz8/7x/AzEZdSZeVyi3DDIV2pbyTV9FW/YqonlugTvB/P/Izhv6yk6O4duovpg
-	 XIx+CxOP99HRUyra3txFzdzDFePufNljtzNeBiz6F76SMBdSEzZk5KQ/nAH0PDyasT2sx
-	 YamVYmvXMau7dF9RFVEK4o58lnZJGKf6JSpNy/BJo4PIryNT/bKt78EfIFDJtJW1MbWmm
-	 Am93mMRluqKre7YZTKSdl6hsMhAFVjb1e9TSP7hk5Bc2TWmwMKhqT1mVQBGJ1aBz/JXMb
-	 DWyiAmxW6BCEwGkxyqMsvyX03PR5Vt3miVjSlobM2RWTHykR1HClBXTfwL4wJggkMYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797625810;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=gCQh1XT5KjUIJwhkeawRC4txXmhOjCTjIFNlRdBYazs=;
+	b=NlWh6pQt6cD/S/8A8GJ/1OGknBAiF73xfnAwl4XTxZIp9U5IAURx7uIuREe2WwZpEMXO
+	 Uzvjw6/xzVL44rBoRAts5H6/0IW0HrXIe/6vXvECiHkyUFR28JpGQZIEFG4oF2MfI0Cyu
+	 2gue+CymlnwNZl3NdW1Dk2VdAbfO5jA3alf02jszAmCaUhKKcIvjiFx1SVUC/71vph5E8
+	 NOSyet1LUxkc0rLwrNGh/jt3KwVds915D+4lPKQWnbhjcKJf3Z0aP1G95Lcz/8+nkfe9G
+	 iTsEYn7f0zFh6PjcsqZzeM9C6qsOsZIFZZPtipLQ26Ptd5pUtqYBG78UeXvHIp+D7qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=t0.technology;
-	spf=pass smtp.mailfrom=t0.technology;
-	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b="LD/YNpiy";
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsggPt5i;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D88606A32F
-	for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 20:30:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89D88606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=t0.technology
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t0.technology
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54430606A6A4;
+	Fri, 18 Dec 2026 20:30:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=LD/YNpiy
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f52b18e6d0so11858105ad.0
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 12:30:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=t0.technology; s=google; t=1797625809; x=1798230609; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cv84hkbRu0CPCUNmzbhnfm7lU9GxW8wyQ9JCOSYqCbc=;
-        b=LD/YNpiy+gbxsp0n9qrCKjEMlZTxK6cERXGnPOMYfmvVR4CAZICO2rtvBkOu6J1kGZ
-         am8JO39UNV5ccpVAGF2iJiPjTyjGhwhcC6w/SUYNG5o1dxqDscNHXqGf2Bs/URjDK8uH
-         FxEQrSwtfwL2xhym3Gx93YyLy+UGrNYeMO6isnX9kr7m1AQo/22lp8Zwf0GVic8pb4Ko
-         TuCPsXvyFtwPNbFNwbdQs45UF5vcQMEtxzjp65heBpxd9W2ttylfYo3xpZPNp0iiqat2
-         LVQkaCIL2rWXKA1PIRfAmNEbX/TxqKFgvVkizIRfWyYs2zjBTMr/+ZbpeXoOvDbSwD00
-         NASA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797625809; x=1798230609;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cv84hkbRu0CPCUNmzbhnfm7lU9GxW8wyQ9JCOSYqCbc=;
-        b=N0pXkcUDivtgNDQ7yNnDKYLkYe35rbeGl6h3JZrNhUqYb9vG+SJWZ34T2/g21fuK6c
-         ner4k8Sgyuor0YSkPDprqzjiney1amkQtvKSui25paXfnR1u7XiwWr5TNce85kVvbA2o
-         ssRyqd5dS2edgGNzvBlp5VQPUBbWcscHMvFGGzunz2Qy5+zJtpBauv4bRAsZjT5SK4ku
-         CR24ss+DTAzQF9e81loziJIaP7hIls6C+JnA/Yr2k9hgQ3BRbbBbk6lzwnNIw4vR7FdH
-         hF5mUY5gfvNsPg+hYaGV9UBucPNThzVG9APInl18XQYZM7t20e+pCjiRhGGf7DcrrftB
-         5XRg==
-X-Gm-Message-State: AB4q+uE3Yu52UQmrxmh44K/A1M+2aR3S2EbCFJIT+G56JHo0N9gbu8xm
-	MmIWLKS8aiOkdLLBeJYnkab0SRyPCtGJA/10CABrqJJJge2ya1XubgPkmeXkAb73kOD6MWWuI9b
-	JSnsC7dtJJQ==
-X-Gm-Gg: AZFdTZeZ2YADfZzSa0024ltPlx2hfqzBfK0rT79xgSTWpr5o7MkKlx9E5s5xOL4nNzn
-	Ycd9BIiZWLJNHc2VMq4mqr5b73++ZNL7kngpGZzYZ2X+sa6iLFwl6kFi1is5d02/UN5kMWlEVr9
-	LacWHEKBYdSqhHY58HPO8H8b+rNayG2NUig9jkYpMlEdZHL3O/pPBx+Fiyn0QYh8kQSIcnPMIGB
-	QE9n+fJoAAS24kmD2zozTsNvn+9L6rtfQdEE7C7Uwhgq9uCvhVHPjJl6MShQmExYUWjqhRP8RQT
-	W+++3KLDwd5M4FbrmwBgwIxlixpHUPIDLRO75pCQ17wfzvyEQPGdFoH2Dlyi6XHYAyst9CQNsyy
-	Psf7CjFmSRCyBcBp82iRcThtAopf+G06yozHK86jIsOaZWCjw+895Edv81P7EeMV8ZSwDopo3Ce
-	O7mzdNB6RcsBHZF/H/iul+FRxqlDo76WE4JEbhwaH+ckJ6XeaXTlRBvlkCR8F7ACENj8Sspfh4t
-	hCMaIZSL63mmt0YFjeDdgUhEZH3jRDUthSxwg5FYTzzpQkmX/yALRRh8eP9m8Fc0L1aFfZfcw9q
-	OpNfYiODOJ6b0+TqEAZnWmWp8dwiCStoLs9jM++stwnFyYZF38JY6Xlaf8w8UJQ2m3T2O8i8DuE
-	TDITTtmjqI8skww==
-X-Received: by 2002:a17:903:1a83:b0:2f4:992b:dbcf with SMTP id d9443c01a7336-2f5492754c8mr57402905ad.52.1797625808991;
-        Fri, 18 Dec 2026 12:30:08 -0800 (PST)
-Received: from spillway.. (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f56332eeedsm28897025ad.22.2026.12.18.12.30.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 12:30:08 -0800 (PST)
-From: Graeme Smecher <gsmecher@t0.technology>
-To: netdev@vger.kernel.org
-Cc: bpf@vger.kernel.org,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	intel-wired-lan@lists.osuosl.org,
-	Joshua Washington <joshwash@google.com>,
-	Harshitha Ramamurthy <hramamurthy@google.com>,
-	Gerhard Engleder <gerhard@engleder-embedded.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Dima Ruinskiy <dima.ruinskiy@intel.com>,
-	Jacob Keller <jacob.e.keller@intel.com>,
-	Jeroen de Borst <jeroendb@google.com>,
-	Kurt Kanzenbach <kurt@linutronix.de>,
-	Praveen Kaligineedi <pkaligineedi@google.com>,
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
-	MD Danish Anwar <danishanwar@ti.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Meghana Malladi <m-malladi@ti.com>,
-	David Carlier <devnexen@gmail.com>,
-	linux-arm-kernel@lists.infradead.org,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ankit Garg <nktgrg@google.com>,
-	Jordan Rhee <jordanrhee@google.com>,
-	Philippe Schenker <philippe.schenker@impulsing.ch>
-Subject: [PATCH net v3 7/9] tsnep: free the frame copy when XSK zero-copy XDP_TX fails
-Date: Fri, 18 Dec 2026 13:30:01 -0700
-Message-ID: <20261218202953.3275-18-gsmecher@t0.technology>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261218202953.3275-11-gsmecher@t0.technology>
-References: <20261218202953.3275-11-gsmecher@t0.technology>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsggPt5i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 054C11F01821;
+	Fri, 18 Dec 2026 20:30:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797625810;
+	bh=gCQh1XT5KjUIJwhkeawRC4txXmhOjCTjIFNlRdBYazs=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=SsggPt5iDUzFdY2GbHZRfFBZyfxQyIQkbaQOxftOfjT8/u2pMwoWMwDA5yCX64gu8
+	 k5vxJ48KkJKiUJpWg4+iwXr1E/HNo9NqjDfIKsTPQ3LnATPuB7tlc3Xh9Jxbx6nKLi
+	 0D9LYOt2cP+UX7YU+aeXJgNoevl+9Z3T6LYoITdto6JEKXzYf5JSi41gjh03sNEl5i
+	 5PflJXCRWzKnmAAuH01U1ZwLL9QSeLacKlXyS/hPMMg6ZBF5Jix4NX28FAJbL3X3fJ
+	 zxjITtlOkRXfbrMu3OeGs41HARmPkGruglxNQD8X+rQj/L0dOY2pYuygUHq6PHYf04
+	 40ReNMgHmS10A==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EFEB8392ED58;
+	Fri, 18 Dec 2026 20:30:09 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -144,36 +54,50 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v3 0/2] net: stmmac: dwmac-socfpga: route the
+ auxiliary snapshot trigger from the FPGA
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179762580874.1942103.5861004652852282468.git-patchwork-notify@kernel.org>
+Date: Fri, 18 Dec 2026 20:30:08 +0000
+References: <cover.1797033254.git.jjc@jclark.com>
+In-Reply-To: <cover.1797033254.git.jjc@jclark.com>
+To: James Clark <jjc@jclark.com>
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, richardcochran@gmail.com,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org,
+ muhammad.nazim.amirul.nazle.asmade@altera.com
 
-xdp_convert_buff_to_frame() copies an XSK zero-copy buff into a new page
-and releases the original. If tsnep_xdp_xmit_frame_ring() then fails,
-the copy is leaked. Free it.
+Hello:
 
-Compile-tested only.
+This series was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-Fixes: 3fc2333933fd ("tsnep: Add XDP socket zero-copy RX support")
-Cc: stable@vger.kernel.org
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Signed-off-by: Graeme Smecher <gsmecher@t0.technology>
----
- drivers/net/ethernet/engleder/tsnep_main.c | 4 ++++
- 1 file changed, 4 insertions(+)
+On Sat, 12 Dec 2026 07:29:02 +0700 you wrote:
+> On Agilex 5, an external timestamp trigger driven by the FPGA design
+> never reaches the EMAC. The EMAC's trigger input takes its signal from
+> an HPS pin unless a bit in the System Manager selects the FPGA fabric.
+> Nothing in the kernel sets that bit.
+> 
+> Patch 1 adds a boolean device tree property for an EMAC whose trigger
+> is driven by the FPGA design. Patch 2 makes dwmac-socfpga set the bit
+> from it.
+> 
+> [...]
 
-diff --git a/drivers/net/ethernet/engleder/tsnep_main.c b/drivers/net/ethernet/engleder/tsnep_main.c
-index 5db04e209dc67..d25e6d7cd1ee5 100644
---- a/drivers/net/ethernet/engleder/tsnep_main.c
-+++ b/drivers/net/ethernet/engleder/tsnep_main.c
-@@ -755,6 +755,10 @@ static bool tsnep_xdp_xmit_back(struct tsnep_adapter *adapter,
- 
- 	__netif_tx_unlock(tx_nq);
- 
-+	/* With zero-copy, xdpf is a copy: free it */
-+	if (!xmit && zc)
-+		xdp_return_frame(xdpf);
-+
- 	return xmit;
- }
- 
+Here is the summary with links:
+  - [net-next,v3,1/2] dt-bindings: net: altr,socfpga-stmmac: add altr,f2h-ptp-aux-trig
+    https://git.kernel.org/netdev/net-next/c/85bce15f95dd
+  - [net-next,v3,2/2] net: stmmac: dwmac-socfpga: route the auxiliary snapshot trigger from the FPGA
+    https://git.kernel.org/netdev/net-next/c/06d88ff060db
+
+You are awesome, thank you!
 -- 
-2.47.3
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
