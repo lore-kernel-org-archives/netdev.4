@@ -1,119 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797711430;
-	b=Wy6evZDydQtHue4v6ieVnmKuA2IDRvhREQphmlMWATkwotETgLURT5+Z/otPQKCMkoQk
-	 KFI7h5hIujvDNK18P+phadKaX2Kqs2/5uy5rIoYamZwNlwOU2R2AhqeccyYYl9/L42o0n
-	 JNkiZHG44nqlQir9MyagLdjaJNdTKoVqBd/YrNVfEa6FJ0iemYbsM4V9fa76qQL2iun4r
-	 F9YyqNZiasQMu9IXNprKO/reoG04yj23JHvNANDazOYb4zMr11TfMk7sm+s7elZr45yGj
-	 HxJrYXgPfIuB22hPVUYRjOUZ2muFp2MSZzZPbmSc7fVRAWa3IKmqf9CiCEUDDEs62rA==
+	t=1797711606;
+	b=rtjM4MMBhUbRwzaxdbXVKN0/CJhOumB7Va8iNi5GH6WrJTc1CCSMAFlV24Sk2Sgym2wl
+	 88oqdtpgo3zXaeiyRhap9mBWujvWH4ViKXqJef96p4dU4demYpoheQTHY4DnrL6kdK0Rc
+	 ZQ1aJujTzs5tlQh/PTHvIA1DGw/FYWKZYgeBpDYFHvwapaLLEx7UGDZXfU/pM5AIVv72S
+	 EYJ9Xmc1pUPQHWiHU5iY4lN4Y2URBKuXxV076xLovkqCezCILAOnoNRhmDInDFow4KQAl
+	 soZSnYQZZLXezQQTeW42QRqAK3tBHf1xyfdLYt8PCtoGrwX/AvKgAlxdVZMaAb2BFCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797711430;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VzmmAzUjib8clzAplk2zs+pjm6YkbWmKwZEmxqA723I=;
-	b=P8hv3o2NEqL3bIMym6XdnocO0u+ffV2hA9bOswSjA5xoAg9QNHSTptj6Gmv0Yli10bU+
-	 AWmWGOdf93M401aG9IdOO0PhaTD/tbF6/8B7bk2uGPb7u4s0/E66t0bbnupy6Oa+b2ul3
-	 VGKwvp0EtqiGR2/Yj+7eo+a6cOavsdgmU5cevIDUgZe93uw/zI0OJHNaeaV44mN/Sm5Fj
-	 8zUkWco7JOCKlsggHndLHqNd5bqpKdGE6KMeq4SZt8xa61mWFcfrFzWsrjgrvzPIUDIYU
-	 fj2me4xnYzNe/Sx+xmiC2e/DZdtYpSyIT969zEZFefPBocOEc+6pinCxL/IA2Mntlrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797711606;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=EKHVA16KoiCJ7FLmq9066R4Yy/gEXMHivjQsWIqbW6s=;
+	b=SzvQZ7Dd9WBdI/z5LE7c+iSoTL71yst69/lv88UWRO/7ojib33yBPtqD3uXZ3NsEEEXv
+	 6vGkHiHX0DHkCBLsq0OHhKkAlfwpPftEsFu/oN2t6A9LFTLTRABJOW/CVYHpIOwg1bFwq
+	 eEFOf1tHDro3xxIl+i5vV+pMoFfbYba8Yq206cWuoxI74AWsDrHDsklwmh0p91qIuEnzj
+	 RnAWNPu1/0nMpvEo/hN0bas0BHXAlRjrnv1zKQV6s6XHUNgaKupkxa5M5ho/QTFyRzPP+
+	 4oDo6ZaTXNb0/Y+KlFNeFAuzAzEY/sSCMitrHqnlDzyUyPuUapcI5zLD42aDj1O37ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=gqdeEZC8;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BclvsXK2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83E8B60A260B
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 20:17:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83E8B60A260B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AA8B606A332;
+	Sat, 19 Dec 2026 20:20:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=gqdeEZC8
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c598d65ffddso178916266b.2
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 12:17:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797711428; x=1798316228; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VzmmAzUjib8clzAplk2zs+pjm6YkbWmKwZEmxqA723I=;
-        b=gqdeEZC83BuJN9idZUy2CZNXcwoxE0SqE3bB24xJw1MVFOQIj4Lc1SUwWH8f+Mz+n1
-         gIWFVdx9ideldBcTtSYXZTPIqTzIEM2opSS4d2nRRDb4BFc0BxQm41PDxW4zUaRNooKh
-         tFbg5Aag/K7F5HYvt9U1twPk6zNEPdw15L4PH7QPVTRP/qaH4TG9cvF8+GXX7RRukFah
-         LeAycs1u9e5WE4BpWDf13+nxlPWXT6Jds7YFDNT845vOGpohoywPAh6lDCyZGlvVqP7M
-         ZgP5FQoyRCOqDGCVAsGCDZUh0Y/YrU4s+q3MqR23N63J6NTeB7TD+V31oJxVdjP2rMrm
-         TBbQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797711428; x=1798316228;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VzmmAzUjib8clzAplk2zs+pjm6YkbWmKwZEmxqA723I=;
-        b=ZZj4OkfECvs0G6Ls6+DSXVoAIQCpUiFCksaIvygR41KGkkgwgzOyf3ORlbnhEBzunm
-         Ni9tcW1f8QvN3JQKkYtxX0DrysBntPuZ7Lz3OxXQ9mdKV1rdxvfLJ1mMiNpltyeuQdHE
-         qcxzJCkv7/9gmgbNo8rEGe9sut9TEFW9RtjQqOYaWidJNTbB8Lt4EOZ3RCRaqg/KlKH2
-         ja2JvfZIzS2sJKB7CBb4rNEovAtIDUDxD0anhyWkDTX3AszidjcmolkfEn2yXnZw66NK
-         x0cBL+zvTi8dZllL8aAzDk1GfKJxpzVx7aMhYfjpDi7Lg8eDnJFsUPo0aOZ2pzrX5G7u
-         JyBA==
-X-Gm-Message-State: AB4q+uGkUkpSsuVeeqXQI5o0/PH3l+1BlFgsCgQjfhtWA7iyjfUnnvID
-	8t4cuKRaF16cFmRvzj9RHlOk36YF+UzP1iXUfm7SB5SXsdcprPLiOtwV1WDY0uN/3vHhIL3Odej
-	lKj77jK0m
-X-Gm-Gg: AZFdTZfYBYIuyH7SLeOcVwr6i42LcFizd6ftR7MXJIB/OyEMUCFhTx1QVXkLdjjQCc/
-	Fyb20ZTqD15pjwjGnD4c4W+s9ra7Os6B+ZFkw+yzhQfdR661tOCY5m8tznFMuPDxTul3KnFUYOR
-	PN0oWMBqUx17clFVY4XuPvXmCiPqO/tiUi72kyLQtHdH8eE4yFWldWVX59QavDISnNCX+JfD7Po
-	ZUMm83xwPZYKnz9lFxNscvaeiWHgkJ6S4/D89iL/1yGyMZfXeG048PvmPCD/8AxPxmrluY2iDzL
-	ToC7XHg3sYNyU0GBeB1gXmKh0moPg+BWEVfFV/RkQkMNqYJtU7FztoFX2sat46k3QXpcgpN/fH1
-	tyExy7XWECBYnUk10sWMKaCiFN3mbLha3e5eYVv1SarcmmB2g20CEVVjlRwa2hxfWf27oM9kTBH
-	/CG9VmpdIxNhrEcBpMRxNrrL8kriR2O0qn4kxLCkayjiFRmKYk2jfkkETAU3sP6W4nDzsul4QOm
-	gKUiGGN8NUAfAVK+6iMvn6LPSnFnz+VIZoJKlKfPVFBGmaBY/HtvVOFgxrtWKlhHwL9uSWOeVD/
-	YV9r/graktT/Udbt6oMgzXNPyzAwWqalNBWAzf6oDhK2U+cCaBdQU8EFsrMcPpS0l/SoEbJZfg8
-	9e6CY+JQtkHvyQoWh3AtAQQX5gOY5lFCztuf/Zsgb1+QVxrR/LMzAr5VtxSGWpt8Fn6EFpgetwM
-	7H+eQQVmI562nqlSnbr4OOBRO1L3rD7kyj1yqsdaMsRS4VoiKEEysyBy/Lj60JgCMikyjQ6kApu
-	zt1Mu3HKk1spFZI+me98bFhZwOfBWHZWePTn/5zJ5xu2Hj7H7u15jyietIkP+4ETX29iCq7X/wi
-	j2yhG5kkYZSk/87XxGE15B7V3VbZmJBWjA==
-X-Received: by 2002:a17:907:2da2:b0:c55:410f:73a1 with SMTP id a640c23a62f3a-c599c683901mr117970366b.14.1797711427884;
-        Sat, 19 Dec 2026 12:17:07 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([185.152.146.51])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a633975sm58060866b.54.2026.12.19.12.17.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 12:17:06 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: netdev@vger.kernel.org,
-	linux-hyperv@vger.kernel.org
-Cc: haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	hawk@kernel.org,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	bpf@vger.kernel.org,
-	gargaditya@linux.microsoft.com,
-	mhklinux@outlook.com,
-	mikelley@microsoft.com,
-	sashal@kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	ernis@linux.microsoft.com,
-	stephen@networkplumber.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v3 3/3] hv_netvsc: fall back to one queue when a sub channel fails to open
-Date: Sat, 19 Dec 2026 21:17:01 +0100
-Message-ID: <20261219201701.1672758-4-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261219201701.1672758-1-julius@bairaktaris.de>
-References: <20261219201701.1672758-1-julius@bairaktaris.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BclvsXK2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01F7A1F000D9;
+	Sat, 19 Dec 2026 20:20:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797711606;
+	bh=EKHVA16KoiCJ7FLmq9066R4Yy/gEXMHivjQsWIqbW6s=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=BclvsXK2ccXuE3iTopB+C2NE5bU/Ru/6WgxViNaq6u1LPdVeP8KkAtiaHh4mzrDU5
+	 TOXZCfmeEtfGicgyY+EpwuYoElQqkzztszV/nY0uw3Slbl0xW/VllN1Du0WdSzBNcA
+	 Rh932qvLg479d5pWW8nGY4ky7Zgzkw1e8fvX7in7/yiB4uBytC8dMeooPjKYQibbl3
+	 hqMh0tmj9HZwLRbKaax10ArJlD7fQSVk8tMrLWlUtYVoj74H39Z5ptfjqeGQz79hs1
+	 YCztIpuJqRJ+J1N3Aak5Wgi3pP+9asrUzXEu+M/ZG4bFJcDS5buNSgbk3myYEYIcI4
+	 V+hm2oq574biA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9D2039D0C9C;
+	Sat, 19 Dec 2026 20:20:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -124,343 +54,60 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v10 0/7] net: macb: implement ethtool set
+ channels
+ count operation
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179771160475.2462438.6459459948826899417.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 20:20:04 +0000
+References: <20261211-macb-set-channels-v10-0-c64d63c6c722@bootlin.com>
+In-Reply-To: <20261211-macb-set-channels-v10-0-c64d63c6c722@bootlin.com>
+To: =?utf-8?q?Th=C3=A9o_Lebrun_=3Ctheo=2Elebrun=40bootlin=2Ecom=3E?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
+Cc: conor.dooley@microchip.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux@armlinux.org.uk, horms@kernel.org, haokexin@gmail.com,
+ richardcochran@gmail.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, nb@tipi-net.de, pvalerio@redhat.com,
+ vladimir.kondratiev@mobileye.com, gregory.clement@bootlin.com,
+ benoit.monin@bootlin.com, tawfik.bayouk@mobileye.com,
+ thomas.petazzoni@bootlin.com, vineeth.karumanchi@amd.com,
+ stable+noautosel@kernel.org
 
-netvsc_sc_open() counts a sub channel in open_chn even when vmbus_open()
-fails, for example when the order-8 ring buffer allocation fails in a
-guest with fragmented memory. The channel stays in chan_table with no
-ring buffer and a disabled NAPI, and rndis_set_subchannel() goes on as if
-it had opened.
+Hello:
 
-The next netvsc_detach() or netvsc_close() then hangs in
-netvsc_wait_until_empty(), with RTNL held: napi_synchronize() waits for
-NAPI_STATE_SCHED to clear, and a disabled NAPI keeps it set.
+This series was applied to netdev/net-next.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-  hv_netvsc ... eth0: sub channel open failed: -12
-  task:GnsEngine state:D
-   msleep+0x38/0x60
-   netvsc_wait_until_empty+0x49/0x100
-   netvsc_detach+0x135/0x1b0
-   netvsc_change_mtu+0xb9/0x120
+On Fri, 11 Dec 2026 18:12:26 +0100 you wrote:
+> Add support for changing the active number of queues.
+> Tested on Mobileye EyeQ5.
+> 
+> If the interface is running, use context swapping to realloc rings on
+> the fly. To avoid introducing bugs with stale ENST config, we first fix
+> how ENST config gets applied.
+> 
+> [...]
 
-netvsc_device_remove() would also call napi_disable() on it a second
-time, which never returns either.
+Here is the summary with links:
+  - [net-next,v10,1/7] net: macb: move macb_tx_complete() ahead
+    https://git.kernel.org/netdev/net-next/c/a9e24bbf309b
+  - [net-next,v10,2/7] net: macb: reclaim Tx frames before shuffles
+    (no matching commit)
+  - [net-next,v10,3/7] net: macb: shuffle empty Tx rings
+    (no matching commit)
+  - [net-next,v10,4/7] net: macb: trigger transmit at link-up
+    (no matching commit)
+  - [net-next,v10,5/7] net: macb: cache ENST config across link down/up
+    (no matching commit)
+  - [net-next,v10,6/7] net: macb: implement ethtool_ops.get|set_channels()
+    (no matching commit)
+  - [net-next,v10,7/7] net: macb: distribute evenly Tx SRAM segments
+    (no matching commit)
 
-Record in netvsc_sc_open() which sub channels opened, and fall back to
-one queue unless all of them did. A sub channel that opened cannot be
-closed on its own; vmbus_close() closes it together with the primary
-channel. So when one opened, both callers set the device up again with
-one channel, as netvsc_set_channels() does: netvsc_attach() removes and
-adds the device, and netvsc_subchan_work(), where the device may already
-be up, detaches and attaches it. When none opened, they only drop to one
-channel. Either way the device keeps the channel maximum the host
-offers, so ethtool -L can raise the count again, and its indirection
-table points at the one queue. netvsc_subchan_work() takes the device
-info it needs for this before it asks for the sub channels.
-
-netvsc_attach() now sets the real queue counts to 1 whenever the device
-ends up with one channel, which also covers ethtool -L combined 1; that
-kept the previous counts before. netvsc_subchan_work() runs only after
-probe, which set them to 1.
-
-If adding the device again fails, it is left without a netvsc_device, as
-after a channel or MTU change whose restore fails: netvsc_attach()
-returns the error to its caller, and netvsc_subchan_work() logs it.
-
-Fixes: 7b2ee50c0cd5 ("hv_netvsc: common detach logic")
-Link: https://github.com/microsoft/WSL/issues/41622
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
-v3:
-- the netvsc_detach() check from patch 1 moves into the new
-  netvsc_detach() wrapper
-v2: https://lore.kernel.org/netdev/20261218155018.993217-3-julius@bairaktaris.de/
-
- drivers/net/hyperv/hyperv_net.h   |  4 ++
- drivers/net/hyperv/netvsc.c       | 32 ++++++----
- drivers/net/hyperv/netvsc_drv.c   | 98 ++++++++++++++++++++++++++-----
- drivers/net/hyperv/rndis_filter.c | 28 ++++++++-
- 4 files changed, 134 insertions(+), 28 deletions(-)
-
-diff --git a/drivers/net/hyperv/hyperv_net.h b/drivers/net/hyperv/hyperv_net.h
-index 9edff5e054dbe..bb4f36046e6da 100644
---- a/drivers/net/hyperv/hyperv_net.h
-+++ b/drivers/net/hyperv/hyperv_net.h
-@@ -228,6 +228,9 @@ struct netvsc_device *netvsc_device_add(struct hv_device *device,
- int netvsc_alloc_recv_comp_ring(struct netvsc_device *net_device, u32 q_idx);
- void netvsc_device_remove(struct hv_device *device);
- void netvsc_drop_channels(struct netvsc_device *nvdev, u32 num_chn);
-+bool netvsc_subchan_opened(const struct netvsc_device *nvdev);
-+void netvsc_subchan_setup(struct net_device *ndev,
-+			  struct netvsc_device *nvdev);
- int netvsc_send(struct net_device *net,
- 		struct hv_netvsc_packet *packet,
- 		struct rndis_message *rndis_msg,
-@@ -1146,6 +1149,7 @@ struct netvsc_channel {
- 	struct bpf_prog __rcu *bpf_prog;
- 	struct xdp_rxq_info xdp_rxq;
- 	bool xdp_flush;
-+	bool opened;	/* sub channel opened by netvsc_sc_open() */
- 
- 	struct netvsc_stats_tx tx_stats;
- 	struct netvsc_stats_rx rx_stats;
-diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
-index 2e247c505d73b..0e7d2c585f012 100644
---- a/drivers/net/hyperv/netvsc.c
-+++ b/drivers/net/hyperv/netvsc.c
-@@ -127,6 +127,25 @@ void netvsc_drop_channels(struct netvsc_device *nvdev, u32 num_chn)
- 	synchronize_net();
- }
- 
-+/**
-+ * netvsc_subchan_opened - check whether a sub channel of a device opened
-+ * @nvdev: the netvsc device
-+ *
-+ * Return: true if netvsc_sc_open() opened one of the sub channels below
-+ * @nvdev->num_chn.
-+ */
-+bool netvsc_subchan_opened(const struct netvsc_device *nvdev)
-+{
-+	u32 i;
-+
-+	for (i = 1; i < nvdev->num_chn; i++) {
-+		if (nvdev->chan_table[i].opened)
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- /* Worker to setup sub channels on initial setup
-  * Initial hotplug event occurs in softirq context
-  * and can't wait for channels.
-@@ -136,7 +155,6 @@ static void netvsc_subchan_work(struct work_struct *w)
- 	struct netvsc_device *nvdev =
- 		container_of(w, struct netvsc_device, subchan_work);
- 	struct rndis_device *rdev;
--	int ret;
- 
- 	/* Avoid deadlock with device removal already under RTNL */
- 	if (!rtnl_trylock()) {
-@@ -145,16 +163,8 @@ static void netvsc_subchan_work(struct work_struct *w)
- 	}
- 
- 	rdev = nvdev->extension;
--	if (rdev) {
--		ret = rndis_set_subchannel(rdev->ndev, nvdev, NULL);
--		if (ret == 0) {
--			netif_device_attach(rdev->ndev);
--		} else {
--			/* fallback to only primary channel */
--			netvsc_drop_channels(nvdev, 1);
--			nvdev->max_chn = 1;
--		}
--	}
-+	if (rdev)
-+		netvsc_subchan_setup(rdev->ndev, nvdev);
- 
- 	rtnl_unlock();
- }
-diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
-index ab9f13d7b6211..e246f2f03a6b6 100644
---- a/drivers/net/hyperv/netvsc_drv.c
-+++ b/drivers/net/hyperv/netvsc_drv.c
-@@ -978,25 +978,13 @@ static void netvsc_devinfo_put(struct netvsc_device_info *dev_info)
- 	kfree(dev_info);
- }
- 
--static int netvsc_detach(struct net_device *ndev,
--			 struct netvsc_device *nvdev)
-+static int __netvsc_detach(struct net_device *ndev,
-+			   struct netvsc_device *nvdev)
- {
- 	struct net_device_context *ndev_ctx = netdev_priv(ndev);
- 	struct hv_device *hdev = ndev_ctx->device_ctx;
- 	int ret;
- 
--	/* Don't try continuing to try and setup sub channels */
--	cancel_work_sync(&nvdev->subchan_work);
--
--	/*
--	 * cancel_work_sync() also returns false when the work was running and
--	 * its requeue after a failed rtnl_trylock() was dropped. Setting up the
--	 * sub channels leaves open_chn >= num_chn, so a lower open_chn means
--	 * that never happened.
--	 */
--	if (atomic_read(&nvdev->open_chn) < nvdev->num_chn)
--		netvsc_drop_channels(nvdev, 1);
--
- 	netvsc_xdp_set(ndev, NULL, NULL, nvdev);
- 
- 	/* If device was up (receiving) then shutdown */
-@@ -1025,14 +1013,34 @@ static int netvsc_detach(struct net_device *ndev,
- 	return 0;
- }
- 
-+static int netvsc_detach(struct net_device *ndev,
-+			 struct netvsc_device *nvdev)
-+{
-+	/* Don't try continuing to try and setup sub channels */
-+	cancel_work_sync(&nvdev->subchan_work);
-+
-+	/*
-+	 * cancel_work_sync() also returns false when the work was running and
-+	 * its requeue after a failed rtnl_trylock() was dropped. Setting up the
-+	 * sub channels leaves open_chn >= num_chn, so a lower open_chn means
-+	 * that never happened.
-+	 */
-+	if (atomic_read(&nvdev->open_chn) < nvdev->num_chn)
-+		netvsc_drop_channels(nvdev, 1);
-+
-+	return __netvsc_detach(ndev, nvdev);
-+}
-+
- static int netvsc_attach(struct net_device *ndev,
- 			 struct netvsc_device_info *dev_info)
- {
- 	struct net_device_context *ndev_ctx = netdev_priv(ndev);
- 	struct hv_device *hdev = ndev_ctx->device_ctx;
-+	struct netvsc_device_info one_chn;
- 	struct netvsc_device *nvdev;
- 	struct rndis_device *rdev;
- 	struct bpf_prog *prog;
-+	bool reopen;
- 	int ret = 0;
- 
- 	nvdev = rndis_filter_device_add(hdev, dev_info);
-@@ -1042,13 +1050,27 @@ static int netvsc_attach(struct net_device *ndev,
- 	if (nvdev->num_chn > 1) {
- 		ret = rndis_set_subchannel(ndev, nvdev, dev_info);
- 
--		/* if unavailable, just proceed with one queue */
-+		/* If unavailable, proceed with one queue */
- 		if (ret) {
-+			reopen = netvsc_subchan_opened(nvdev);
- 			netvsc_drop_channels(nvdev, 1);
--			nvdev->max_chn = 1;
-+			if (reopen) {
-+				rndis_filter_device_remove(hdev, nvdev);
-+
-+				one_chn = *dev_info;
-+				one_chn.num_chn = 1;
-+				nvdev = rndis_filter_device_add(hdev, &one_chn);
-+				if (IS_ERR(nvdev))
-+					return PTR_ERR(nvdev);
-+			}
- 		}
- 	}
- 
-+	if (nvdev->num_chn == 1) {
-+		netif_set_real_num_tx_queues(ndev, 1);
-+		netif_set_real_num_rx_queues(ndev, 1);
-+	}
-+
- 	prog = dev_info->bprog;
- 	if (prog) {
- 		bpf_prog_inc(prog);
-@@ -1087,6 +1109,50 @@ static int netvsc_attach(struct net_device *ndev,
- 	return ret;
- }
- 
-+/**
-+ * netvsc_subchan_setup - open the sub channels of a device after probe
-+ * @ndev: the network device
-+ * @nvdev: its netvsc device
-+ *
-+ * Falls back to one channel if a sub channel fails to open.
-+ *
-+ * Context: RTNL held.
-+ */
-+void netvsc_subchan_setup(struct net_device *ndev, struct netvsc_device *nvdev)
-+{
-+	struct netvsc_device_info *dev_info;
-+	bool reopen;
-+	int ret;
-+
-+	/* Taken before a sub channel opens: the fallback needs it */
-+	dev_info = netvsc_devinfo_get(nvdev);
-+	if (!dev_info) {
-+		netvsc_drop_channels(nvdev, 1);
-+		return;
-+	}
-+
-+	ret = rndis_set_subchannel(ndev, nvdev, NULL);
-+	if (ret == 0) {
-+		netif_device_attach(ndev);
-+		goto out;
-+	}
-+
-+	/* fallback to only primary channel */
-+	reopen = netvsc_subchan_opened(nvdev);
-+	netvsc_drop_channels(nvdev, 1);
-+	if (reopen) {
-+		dev_info->num_chn = 1;
-+		ret = __netvsc_detach(ndev, nvdev);
-+		if (!ret)
-+			ret = netvsc_attach(ndev, dev_info);
-+		if (ret)
-+			netdev_err(ndev, "unable to set up one channel: %d\n",
-+				   ret);
-+	}
-+out:
-+	netvsc_devinfo_put(dev_info);
-+}
-+
- static int netvsc_set_channels(struct net_device *net,
- 			       struct ethtool_channels *channels)
- {
-diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
-index bb0fde6487f85..d9857fa708e84 100644
---- a/drivers/net/hyperv/rndis_filter.c
-+++ b/drivers/net/hyperv/rndis_filter.c
-@@ -1272,6 +1272,8 @@ static void netvsc_sc_open(struct vmbus_channel *new_sc)
- 		netif_queue_set_napi(ndev, chn_index, NETDEV_QUEUE_TYPE_RX,
- 				     NULL);
- 		napi_disable(&nvchan->napi);
-+	} else {
-+		nvchan->opened = true;
- 	}
- 
- 	if (atomic_inc_return(&nvscdev->open_chn) ==
-@@ -1291,7 +1293,7 @@ int rndis_set_subchannel(struct net_device *ndev,
- 	struct net_device_context *ndev_ctx = netdev_priv(ndev);
- 	struct hv_device *hv_dev = ndev_ctx->device_ctx;
- 	struct rndis_device *rdev = nvdev->extension;
--	u32 num_subchn;
-+	u32 num_subchn, opened = 0;
- 	int i, ret;
- 
- 	ASSERT_RTNL();
-@@ -1331,6 +1333,30 @@ int rndis_set_subchannel(struct net_device *ndev,
- 	wait_event(nvdev->subchan_open,
- 		   atomic_read(&nvdev->open_chn) == nvdev->num_chn);
- 
-+	/* Pairs with atomic_inc_return() in netvsc_sc_open() */
-+	smp_rmb();
-+
-+	/* open_chn also counts the sub channels that failed to open */
-+	for (i = 1; i < nvdev->num_chn; i++) {
-+		if (nvdev->chan_table[i].opened)
-+			opened++;
-+	}
-+	if (opened != nvdev->num_chn - 1) {
-+		netdev_warn(ndev, "%u of %u sub channels opened, using one queue\n",
-+			    opened, nvdev->num_chn - 1);
-+		for (i = 1; i < nvdev->num_chn; i++) {
-+			if (!nvdev->chan_table[i].opened)
-+				continue;
-+
-+			netif_queue_set_napi(ndev, i, NETDEV_QUEUE_TYPE_TX,
-+					     NULL);
-+			netif_queue_set_napi(ndev, i, NETDEV_QUEUE_TYPE_RX,
-+					     NULL);
-+			napi_disable(&nvdev->chan_table[i].napi);
-+		}
-+		return -EIO;
-+	}
-+
- 	for (i = 0; i < VRSS_SEND_TAB_SIZE; i++)
- 		ndev_ctx->tx_table[i] = i % nvdev->num_chn;
- 
+You are awesome, thank you!
 -- 
-2.53.0
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
