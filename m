@@ -1,60 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797721189;
-	b=pg9rzZ2V5mitycpbX19Ak/X6aqH+CT/cvpEqNMsHo52KOWF+tNn1ONCKiHQrOOhzbuT0
-	 LabmDSQY7GVXJYDu9rjUt7rnLb5v2AhQ435eAPsJttnchAvMDbBp+UoLIqKSS9yhnb+Wk
-	 wMGxSpYbDP6Fc1sHm+8osLI38VBo/TELWNvO7ptS9H5ju8ZnvfxI6Y8b/D3kPpHn3b9EO
-	 /qJGhhnoYtdlrHWHh9ibhyLkliHmsEJOok4KFMJVzAcP4FD91mHn7OOBk777p22C5meP0
-	 h9dJME18rwsq7QP58Ay+6GNYeAgiQ+I6U8J4aYy0yt/A98QqLqMK239Mb0dcSMHcPYQ==
+	t=1797721936;
+	b=UrhwAwyC9HS+Q0sDyBmzV+AuZBfZx3fYX12dwGKpJxygOH+Snues3aZPMleU2dA4wWoy
+	 qLCIdykkMjkupQYBN4vqOkR1OoyPAohbW4Uen0Bm8dfwWxzmBwtSfU/vWzLG1gxDaX6jz
+	 Ux4pXHMN16chaA+3KClhqRA1bN6/U97/dpSV6rgYBgdP69wMLURDxNhPiX48NJriIDP6h
+	 Mlkcp6KzIPGqNIMSdlYrG4hD6TCeQMsThQoEjIUwgswLxaB6Z10KScwJBL0WINwf3TTS/
+	 4jvYmGzIjXVDypBRLB3Ei3tWKHu7+7USjgUHn0JjzXFy+g5cTmYP/5nTuL9U2zTZGdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797721189;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=hBdUzbcLTaTDyu0aSiiCzSGB4nEi2k1uY4as2CPejOakFj6LKM+ADH7BnvP6qRycJgET
-	 +yV+u5S7nF8kMqgbCkmtK+w5c/h66mtMpB5g0CHfeIL660IYC3RHaMAYYa5z/AQAdx898
-	 lBzeHUs6eCsloACMwoV87aEmEzMZaGAgBAcvDfr7Qo1fgVgwX0R7TizglU52kO+tJE2z5
-	 INe95LAgZNhSR/1QYkwuOdeZ/MDbZTIJWVyCoKMi3SyaurS1CSiZ/0lb0iS/9Vw2U3dnW
-	 egOMLeT7sXcqCuVP7nFHKbDwd6gJP1geEfdz21YWJ39JPERejBeaLeJuMofV+jyN4yA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797721936;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=IptcmKqCwWr0I8RKDSvcCmSpS5NeFCQnKMkA2Ypy5kE=;
+	b=XsuCeap1HjXMs9d+QLazn9sJa91i2+Ew1qdyXkFSpydocS/qmLKJToPq05X9ogpgX9Ji
+	 woLWncrrXGxp9I4bbwl+OKdTyJ3BP5gBX/wZTIjd/HnxKodV6F56hnz2Isevl9MFhZAhq
+	 oeBj/pYobEhQqzSPzdk0vD2QyhNiljl5PKoWrYWs6426JTjDq7nNNB6iCHCp12WORAoSy
+	 /era4gHBkuauQVwIS/B2m94wdc3h3xOXWP/0EJ8BBoIgSMHz3w0NmihUE/TTaCagh2WBi
+	 y5QDbyd14CTCBFOzx6erI21Q25QHoaX60N7ibsKFC5m6dFgzHuKiQWVtwysTvJ2B3Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnwamdl1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqyJ64lK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF387606A32F;
-	Sat, 19 Dec 2026 22:59:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D41D3606A32F;
+	Sat, 19 Dec 2026 23:12:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnwamdl1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21A0D1F000D9;
-	Sat, 19 Dec 2026 22:59:48 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqyJ64lK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5B131F000D9;
+	Sat, 19 Dec 2026 23:12:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797721188;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lnwamdl1HT0itXwl1C2XmR0diEfUkVS8fE+Bb4kZPcV6AtvkX5ZgZICDtuPVq40qJ
-	 P3g+OquuCqPJeWCUeFIl7FwveBMCw1G8M9M067NRJy1+9Q4o+TS7fuuyB69xDl8GBw
-	 7wCI3P9tJ4+yw/kVHjNFabdybt32smX0gN1VJZocbu+vu12o2WRBWEWokggQZvBMCG
-	 4K3kzLzc38J8X5fwa+BCzNNwsrgvw/zbrngI3Rh8+Lqm8AcYhewdtCWlKlfsCQ+71J
-	 FfsO6HVG51S9X+l8rdQlXriNg07keFEfO1URh4S76usUVEkQ8fihOPWhh7b5HlMegS
-	 162FKg6f5IhSQ==
-From: netdev-bot+sinfo@kernel.org
-To: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-Cc: Ioana Ciornei <ioana.ciornei@nxp.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] net: dpaa2-switch: fix error-path port cleanup and NAPI
- deletion in dpaa2_switch_probe()
-Date: Sat, 19 Dec 2026 22:59:47 +0000
-Message-ID: <179772118766.382735.4595126804450160223@kernel.org>
-In-Reply-To: <20261219225729.31587-1-davemadmaxxx@gmail.com>
-References: <20261219225729.31587-1-davemadmaxxx@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1797721936;
+	bh=IptcmKqCwWr0I8RKDSvcCmSpS5NeFCQnKMkA2Ypy5kE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=cqyJ64lK2y8YlGtnvCLD9Ap+ovhP4VwB/ahNI97q137srR7+7yQz/sDUNHFJeDzLv
+	 n30PgVhtNwL0db6vpb9o/id4xmUHpZ5FABU43FM7cmxLjFA/lRVsv1L4tp7ydo3JbJ
+	 q1YvjIoG92Jq8wLoyBcsVXqydPxxpKDy/Qfg2FPbuUij+ayr5HMHNHG+XgVGVODsRq
+	 qwininMWm+NCRw++6ZrRJNXfF+ZGbPL9/1MpdfSnHN2AAEilMEuBMoLTQ0o1WnTLI5
+	 X0eFLkw/oRWZgrWTf9XLRXs3MP0Ju9SLBE3OglaAZANgopwVnx6DzAQcB1Yp2pryf0
+	 UYrgnYBohSwew==
+Date: Sat, 19 Dec 2026 15:12:15 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
+Cc: vjardin@free.fr, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Donald Hunter <donald.hunter@gmail.com>, Nicolas
+ Dichtel <nicolas.dichtel@6wind.com>, Simon Horman <horms@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ =?UTF-8?B?QXNiasO4cm4=?= Sloth =?UTF-8?B?VMO4bm5lc2Vu?= <ast@fiberby.net>,
+ Danielle Ratson <danieller@nvidia.com>, Willem de Bruijn
+ <willemb@google.com>
+Subject: Re: [PATCH net-next v6 1/5] lisp: add LISP (Locator/ID Separation
+ Protocol)
+Message-ID: <20261219151215.0591f141@kernel.org>
+In-Reply-To: <20261216-for-upstream-lisp-v1-v6-1-93df2392ef17@free.fr>
+References: <20261216-for-upstream-lisp-v1-v6-0-93df2392ef17@free.fr>
+	<20261216-for-upstream-lisp-v1-v6-1-93df2392ef17@free.fr>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,30 +69,91 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi!
+On Wed, 16 Dec 2026 10:00:31 +0100 Vincent Jardin via B4 Relay wrote:
+> From: Vincent Jardin <vjardin@free.fr>
+> 
+> LISP (RFC 9300) carries the packets sent to an endpoint identifier
+> (EID) over UDP, to a routing locator (RLOC) of the site of that EID.
+> An EID prefix and its RLOCs are a mapping, which the LISP control
+> plane (RFC 9301) provides.
+> 
+> The data plane of a LISP router (xTR) is a tunnel device. It sends
+> IPv4 and IPv6 packets with a LISP header over UDP (port 4341).
+> 
+> A mapping is a route. The kernel takes the RLOC of a packet from its
+> tunnel metadata, which the lightweight tunnel encapsulation of the
+> route or of its nexthop provides:
+>   "encap ip" for an IPv4 RLOC
+>   "encap ip6" for an IPv6 one
+> whatever the family of the EID prefix.
+> 
+> Example:
+>   ip link add lisp101 type lisp id 101 local 192.0.2.1
+>   ip link set lisp101 master site up
+>   ip -6 nexthop add id 1 encap ip dst 198.51.100.1 dev lisp101
+>   ip route add 10.2.0.0/24 vrf site nhid 1
+>   ip -6 route add 2001:db8:2::/48 vrf site nhid 1
+> 
+> The kernel has no map-cache and it does not resolve anything: it holds
+> no state that the packets of a host create. The routes and the nexthops
+> come from a control plane, in user space, as those of any other routing
+> protocol. A packet without RLOC ends up dropped.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+It'd be great to get a review here from someone with routing know-how.
+Perhaps FRR people since you mentioned FRR in the cover letter?
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Is there interest in deploying LISP on Linux?
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+> A remote site is a nexthop, shared by its EID prefixes.
+> 
+> Signed-off-by: Vincent Jardin <vjardin@free.fr>
+> ---
+>  MAINTAINERS                  |    6 +
+>  drivers/net/Kconfig          |   19 +
+>  drivers/net/Makefile         |    1 +
+>  drivers/net/lisp.c           | 1141 ++++++++++++++++++++++++++++++++++++++++++
+>  include/uapi/linux/if_link.h |   12 +
+>  5 files changed, 1179 insertions(+)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 0675dbf094ac..2f3f48cacded 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -15505,6 +15505,12 @@ F:	Documentation/misc-devices/lis3lv02d.rst
+>  F:	drivers/misc/lis3lv02d/
+>  F:	drivers/platform/x86/hp/hp_accel.c
+>  
+> +LISP DATA PLANE DRIVER
+> +M:	Vincent Jardin <vjardin@free.fr>
+> +L:	netdev@vger.kernel.org
+> +S:	Maintained
+> +F:	drivers/net/lisp.c
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+All the files you create are yours. At a glance you missed
+selftests and docs.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+> +static int lisp_open(struct net_device *dev)
+> +{
+> +	struct lisp_dev *lisp = netdev_priv(dev);
+> +	struct lisp_sock *ls = NULL, *new = NULL;
+> +	struct lisp_sock *iter;
+> +	struct lisp_net *ln;
+> +	int ifindex;
+> +	int err;
+> +
+> +	ifindex = lisp_l3mdev(lisp);
+> +
+> +	if (!poll_state_synchronize_rcu(lisp->rcu_state))
+> +		synchronize_net();
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+You(r LLM) seem to be using advance RCU APIs for no good reason.
+Please don't over-engineer (or explain why you needs this and no
+other tunnel does).
+
+> +	lisp->key.l3mdev = ifindex;
+> +
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+pw-bot: cr
