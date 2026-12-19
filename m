@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698441;
-	b=KwCjH/T53a1o6r9HMYPKqjhwhqAeQJYa6Fabc2mYuvDuo5n2/TbNCl4rY6KDMMwmJV1S
-	 biIx0EoVInkzWI2lWnmimM3074Uf+nTx6RyA4DE1NM2FyXXuh1w6QgtIw/FHYAvx/tjKL
-	 oIXGswreE2fgSiH7OjWPQ/hMVn2p6WTaRJkWKM4H4+p5ra//9sq6oJ2iIfuPhZTItPEYd
-	 EUpYVMOojpbx1Tds38rJGiMbs9dP5zyQpzwD+jpM+uvzCiCtQiIzGOEyrhi8Y+XQBsX9/
-	 bzv6FDH7eA6dPZpTrL8w1uKqksCIBoDQq0kwRra7dIv2qHvMPRE5D/P7ZGrbn7OkrRQ==
+	t=1797698437;
+	b=TJzP2YDNaJ3SkuW5xDbZUMW1eYpvtz9jNCq3X5kWiPrS+qYYzCf6mdWiaHdnBnAfnQxZ
+	 Nb1/Mo3SP18zWN1G59RussLgtzUCK4gtFUxqfA5eXGUkoUrnFlzGBE/XaHoc/MRnSMb2B
+	 6cfix3vePCGbbo2G27BP49lk911Cy5oSb96yIz11ZePu2Y4tWnqczPi2K3OpOKV79aJOC
+	 U6Tbf402IoeURs6fw+vaSF03hOyRsaWoEWbgV6a4dyLq8d1Tv3xUW85GjfMJ2Z2bkaDa1
+	 4JzOzEnrGUKsu6w37Zk+YXRJYdgPEx4uo9lI5Z49RVy6zXMIC8kVwLggz6Rx+2QTTnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698441;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797698437;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=lBCbFyCU0ITdQrYG5KjWVT/R/FK5i55aVqDph99l6D8=;
-	b=oFk+sfVnwlamOTfATfw+abz5REonb/qa0C9KNU8g/L9cjXO6c/pYZCAaNtbO80hRwOGO
-	 +fstyv6aUIpKKRRgh8TcicT8sYxNRHIPM2haJG540V2fE4izF8OUTIx0soyLjvXV+46VB
-	 kurHEcIZFkP5H5FSH9hhBUQCHvv/mJ4yLgrpMA45abOwPLETRYnl8oKC/H0ipEqp7DSbd
-	 LEIBLb9wnBvDaXvB6e/qsVp3CAAny7/8vbRPDkVyclwBY7hA7ZXjbqGkciu8l2NvysViu
-	 6tTdyZvlyG321OYkLP72jIrCdw60RLi2GsFW+cIkEUl1B4MQehhb3mOvyMbysTfRRXw==
+	bh=omT2eovSfB0t/k96XQvVbBKLXckL1e+UFQA4/GGEShw=;
+	b=qNX3IausMN2dGdAIZVDp3jCo+q11nDR7OG+1/O/pEEzSIxw/ItkOaFfKKR9uefNur/XL
+	 Qh8CfPVC8s2VPnruHISpqkCUDJQ3zZhk9dSnVEqF+8+fbBn3w9It+pvy0QwJO9+WUtBAK
+	 1TBepa8C93kS36r9vII8PtwpGvBfVQlukdPknBT0wLlZ/Kkl7/hxQHD4tXx1M8P/8lukW
+	 awQezLlM/fD/kk1xxs902ve69gWpSJ5V0DEsOzFa9HvVfo0jWdr5aUsiA6jBNtvIfwUQ7
+	 6b8T/uVlq79pStQB14fVUmdoclnfM7EKTlJzx2xCEuWefPnEHAif709uXST1+/dUntA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNMESWTD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gw2mNcBQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8F4606A68A
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 16:40:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B178F606A338;
+	Sat, 19 Dec 2026 16:40:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNMESWTD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B76EC1F000DA;
-	Sat, 19 Dec 2026 16:40:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gw2mNcBQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 784C11F000E7;
+	Sat, 19 Dec 2026 16:40:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797698440;
-	bh=lBCbFyCU0ITdQrYG5KjWVT/R/FK5i55aVqDph99l6D8=;
+	s=k20260515; t=1797698437;
+	bh=omT2eovSfB0t/k96XQvVbBKLXckL1e+UFQA4/GGEShw=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=XNMESWTDVvHp4TwpVY6i55YlT98h5EVxiKN/mLwy2HnzeSIFORb5Bz048Lfclh871
-	 O6QZbhuaGCan4/eWIABjqHXG1OnHwnUobz/DAgHGmixCFsG2ulWTRQh83S8/WEPty4
-	 bozovKIrasWmtchfppmKf1gUfP7qC5LXWPMF6fyYRQuPJNOqrSPwGo+/WvF2yTGMpS
-	 ywwRuVWD/K431+QtpBJP7uhyqooYvW/IRRoJZgSBK2iojaHE6OKAcLbovmZM3Rf+83
-	 aO5BRKZN8bMfvfWQcxOnEMtktsze3yLyljf9wAGGUR2HraPlUL7fsoG+SRyDhtp4mw
-	 EcAWEFX/TuM9A==
+	b=gw2mNcBQPnCZv10Odjgw08ylBRn/N59H3KbyKPrsOzVD1uaylb93LmHAKaC2PtGXg
+	 aqhwkvYPhL8OXBxBRuCYTs5YXRV/SPVxcfBmZTiqaahO78DhUX/KfjorzigTt19rzj
+	 i3eVuRop5Xbn2nOTVq5Nu0BVU4a2OftZZBHcYAXG2jW3TDQZRH2YM3KVA8+c7HtFAB
+	 jUDqKUGOrRs2ZCoYk1bHT/OQVDMu3zwKif9Gj7EpTHBETsrmEjz3zpm42+B8z5w3VN
+	 xRni5a6K45QzFHdyg++OvCdLxkrSx3yyEOYvVJbL5N0247iQMGUrcDYeM7APdmtBSK
+	 javqRYimHZR4A==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACC7F39D0C2D;
-	Sat, 19 Dec 2026 16:40:40 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FBA539D0C2D;
+	Sat, 19 Dec 2026 16:40:37 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,41 +54,54 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] net: stmmac: rk: Fix PHY reset control leak on
- probe
- failure
+Subject: Re: [PATCH net-next 0/4] net/mlx5: Prepare for Socket-Direct RDMA in
+ RoCE
+ LAG
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179769843916.2390732.9571158835522432486.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 16:40:39 +0000
-References: <20261213033229.799892-1-fuwh1120@163.com>
-In-Reply-To: <20261213033229.799892-1-fuwh1120@163.com>
-To: Wanhui Fu <fuwh1120@163.com>
-Cc: maxime.chevallier@bootlin.com, heiko@sntech.de, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- p.zabel@pengutronix.de, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com
+ <179769843604.2390732.12641404365736882098.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 16:40:36 +0000
+References: <20261215084011.817099-1-tariqt@nvidia.com>
+In-Reply-To: <20261215084011.817099-1-tariqt@nvidia.com>
+To: Tariq Toukan <tariqt@nvidia.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, agoldberger@nvidia.com, gal@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, mbloch@nvidia.com, moshe@nvidia.com,
+ saeedm@nvidia.com, shayd@nvidia.com
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Sun, 13 Dec 2026 11:32:29 +0800 you wrote:
-> rk_gmac_setup() acquires a reset control from the PHY node. If
-> rk_gmac_clk_init() or rk_gmac_init() fails, probe returns without
-> calling rk_gmac_exit(), causing a leak.
+On Tue, 15 Dec 2026 10:40:07 +0200 you wrote:
+> Hi,
 > 
-> Fix this by using devm_add_action_or_reset() to release the reset
-> control and removing the explicit reset_control_put() calls.
+> With Socket-Direct (SD) in RoCE LAG, one RDMA device uses the PFs of all
+> the LAG members. A user context uses the PF of the NUMA it was created
+> on to create all resources.
+> 
+> Ethernet traffic in this setup only reaches the master's flow tables, so
+> rules created on the slave PF would never seen. Therefore, allow rules
+> of another PF to be added to the LAG master's tables and forward back to
+> that PF's tables, and allow that PF's steering anchors to reach the
+> anchor tables on the master.  Firmware lets a flow table miss into a
+> table of another PF through a flow table alias. RoCE traffic is handled
+> by the QPN split FW configuration, indicated by the capability bit this
+> series adds.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next] net: stmmac: rk: Fix PHY reset control leak on probe failure
-    https://git.kernel.org/netdev/net-next/c/f11559f43206
+  - [net-next,1/4] net/mlx5: Add sd_rdma_qpn_split cap bit
+    https://git.kernel.org/netdev/net-next/c/3b0366c18e17
+  - [net-next,2/4] net/mlx5: Allow other vHCA access with the uid of the object
+    https://git.kernel.org/netdev/net-next/c/d34cc921e4a3
+  - [net-next,3/4] net/mlx5: Export mlx5_fc_local_get()
+    https://git.kernel.org/netdev/net-next/c/6a4bdf6f73e5
+  - [net-next,4/4] net/mlx5: SD, allow cross-PF flow table aliases for RX
+    https://git.kernel.org/netdev/net-next/c/1e7f5599cc08
 
 You are awesome, thank you!
 -- 
