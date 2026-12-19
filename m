@@ -1,57 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797642523;
-	b=cr3J00kZy4YzruMg70Jt2714Ypo+Yf/+ejljBoaC4aAF7TtqWq8NKqL3aXotsHQHQlrx
-	 nMaQcL9eDzSg/4MgjBjZQfKtfpgHNlVrVozkKBxujgV4L2HsYkuG6LvoEq8ModOMOENL8
-	 ghUPAxy1X5Fp7LgGEKyu28rjU3tc5RX0GZPVku8mJg4ZK18RhPI7MmZdXt9wCAA/GpoJG
-	 sr6Xe1xkr5Vui6WnKCSDqhbNtwLHhpdbXBWplno0AxkXOCCPlNn5uonZ6bx3cNW3MOIxG
-	 w6DLz0vh68A/cW2l4i5HLZx/26930Dg7M6mSCEBrOJ1Pmz6syI1SPvcSzGdIo6nJV8Q==
+	t=1797642537;
+	b=nJOfi51skTb/MeuHyYPwUS7vMRhbO5InYINk61dyNESrKxvXaK8hdTQeM2/12ZWKy3gB
+	 ggxzRVQTXJnDJV6zUpeVTPVhGRz1WcxtA7+K+5HYuTb0QGRS11xYPYrQAG2vyKxOrVVq+
+	 e2La6OavEDXBtYLqs0aPwrvoWk4LPj+K7GZ8NiDqO1X53WHu6k4KxNtUnTYw7Lw3USpYX
+	 8dZF1lOQ6Ecyyi1mEgrkn1rBO5+muZ/sTPj2QMLW+T/MSAi5xtQs0A6WNXFc94WQk+vG7
+	 AqaDF9ZYUH+zaKfPeEo+NStPYU0zZ7p+WxxTGrqgjdgFwtHSURdR3b+lK1GuvoxZtkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642523;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642537;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=kvTGGD+5f4ysxsSDpUcNNQipclgWs/Ir0Kk0UQdM6yKmX9l8+5d8ZB5RsQAUaouAZUea
-	 8e3w6yYzB576QNS8/MesG1fdZrmq2kXzdfQ9sQ5OHwD+WoCkLCyH9vePBdvtmTwOGrgVT
-	 sa6uHuy5lBjwTlpq6anCxKhmoETZh0VxFvGKCMy4iaqtbT0cNRrGdi7LylSRv9lqz8qGK
-	 wUpsjdbx3xCH4Gyph0AeHLNZkfu0u/8fhPajlhSBrcsSBlqZe9l4qMYQS8wLLejguMdOl
-	 QOEbo07X1sJm76amdcG2Ygd+d6coKoJ+om9aGZ4HcY0f+7zxhSeItO3BVbRJlEmjmSA==
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=T7yxiAX73xwIzSzc28FU50A+mCCITORXtMRtWo6J0qm+aUWAc4Ve5+hSuXSXGQPHslwD
+	 G3QKWeWKx+UGwj1yRPrcf8JTWC5Et4fGzUWdRBDNx2yt3KOye5KjJozseGtgOOT0yZ5bV
+	 ihZoeuHNBjxrqPTTnjUO6loWwN3+Qu2qiv/Wbz4ksw5O6cKOVU7+fNruEfc7XwQhP35uG
+	 iZMnCti3lMQeBoW6v3ge5ZTrOLh+QiiGQtjkQq5VnhJV9tczAXA/8WUBH1LWEQoi0S+Om
+	 X0DNpiRYNYwGBLOJJUJTxqMKCGVtoaOlzNyXmneFwprE1ywuOU1rQSegY9zfTztZekg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBOvgREQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAKiojoq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BB16606A32D;
-	Sat, 19 Dec 2026 01:08:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3103606A333;
+	Sat, 19 Dec 2026 01:08:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBOvgREQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 864491F000DA;
-	Sat, 19 Dec 2026 01:08:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAKiojoq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BDDE1F000D9;
+	Sat, 19 Dec 2026 01:08:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797642523;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	s=k20260515; t=1797642536;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nBOvgREQF3yX6qubCbK39JiJdO8QezBPR5f/yPkY+wYGmRkxrgQgpwduLrXB+wIje
-	 FBV7ixZT8mfMuhNKNm8I7QsOTP34aoUkQH4FKM7oggQ7vFB/ECum7IhuvfJElz5YNk
-	 uqBaFJs8EDL7v/tirjJmZ0VL7XQKMnjGmTkhAK5YCD91aiOm41vsWlhbQwgzrLvOpm
-	 4Y6UsXEcUk5phBbUTwFepTB2elRUNL3+8GdiQ64fW7mlzM045vUAtwNpe7MkaBfAn3
-	 2p6s3KpxY9QD5nD9ebWhD0Fv2auVEv1imilMj0Oz678HyFdp9cMNYXQ2SMnoowr+D/
-	 GF50vy0Zve9qg==
+	b=AAKiojoq+fbOVqNB9w0B/2/LF9GgezokVq9KcTFJoLDEk2R84MJHUQEYTsKwEv+rh
+	 xK5n8MJ+X7AWLSCqpntjDBcAxYe5HzfPg0ESPZ1T/xrHjKjvcHx+UrPHI4nrL+jJq4
+	 lDQIfi7nHYsb3IL1Qyd/eBuUVh3OgQ0z4VdOzDWTMJvqT4w/hbgDgi7HAyGktnuLFM
+	 qcJuruGUp7B3zp0quZPyar/+Gk1as4b0vM+YkDef8SOC2zRfgfqIYKItTaLSZZ2Gtt
+	 A8MtNro0KdKAIH9F2zul7D9I2POGkRupC6X4NfW78mV+PR9+WIM0DK/JgQE43sEwim
+	 7Jt+EgP/lU0MQ==
 From: netdev-bot+sinfo@kernel.org
-To: Pablo Neira Ayuso <pablo@netfilter.org>
-Cc: netfilter-devel@vger.kernel.org, davem@davemloft.net,
- netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
- edumazet@kernel.org, horms@kernel.org, fw@strlen.de, ja@ssi.bg
-Subject: Re: [PATCH net-next 01/14] netfilter: conntrack: prevent
- nf_conntrack_buckets race condition
-Date: Sat, 19 Dec 2026 01:08:42 +0000
-Message-ID: <179764252205.382735.16300426550211612776@kernel.org>
-In-Reply-To: <20261219010440.3670534-2-pablo@netfilter.org>
-References: <20261219010440.3670534-1-pablo@netfilter.org>
- <20261219010440.3670534-2-pablo@netfilter.org>
+To: hexlabsecurity@proton.me
+Cc: "David S. Miller" <davem@davemloft.net>,
+ Sidraya Jayagond <sidraya@linux.ibm.com>,
+ Mahanta Jambigi <mjambigi@linux.ibm.com>,
+ Willem de Bruijn <willemb@google.com>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Eric Dumazet <edumazet@kernel.org>,
+ Dust Li <dust.li@linux.alibaba.com>, "D. Wythe" <alibuda@linux.alibaba.com>,
+ Hidayath Khan <hidayath@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>,
+ linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org,
+ netdev@vger.kernel.org, Guangguan Wang <guangguan.wang@linux.alibaba.com>,
+ linux-s390@vger.kernel.org, Wenjia Zhang <wenjia@linux.ibm.com>,
+ Ursula Braun <ubraun@linux.ibm.com>, Simon Horman <horms@kernel.org>,
+ Wen Gu <guwen@linux.alibaba.com>, Stefan Raspl <raspl@linux.ibm.com>
+Subject: 
+ Re: [PATCH net v2] net/smc: keep the read of the urgent byte inside the RMB
+Date: Sat, 19 Dec 2026 01:08:55 +0000
+Message-ID: <179764253502.382735.5884614039441093690@kernel.org>
+In-Reply-To: <20261218-b4-disp-04cf85a6-v2-1-95ccd669d291@proton.me>
+References: <20261218-b4-disp-04cf85a6-v2-1-95ccd669d291@proton.me>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
@@ -73,10 +81,6 @@ commit messages seem to be missing some information:
  - How the issue was discovered, e.g. hit in production, hit during
    development, syzbot report, manual code inspection, LLM or static
    analysis tool scan.
-
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
 
 Please do not repost the series just to address the above. Instead,
 reply to this email with the missing information, so that reviewers
