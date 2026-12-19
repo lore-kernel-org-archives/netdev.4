@@ -1,49 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797639611;
-	b=r7TDA1qIjCWOHnM90xYdYVJLrX3RJNRRis8wQerJoiwWDw+B+dWgZ3T4vuui63DcpUG8
-	 G9gW2Z5HpMsrEaO7WcmY9Xjpkz5ARxWFlQhIIQvFDEG0fqKez2YERcjVAM8Np2yZho9IJ
-	 1GCRCisXCAMGM0jaIbjM6HGhRxrJofBBTemQ7jynh9UuGcco1R7tzMzBsr7mlz4XGn/Vc
-	 sHgWD+hjR/ZecHFhLj0ru1bN7l4XT/V4nyYYd+/42PckgdexTbQyoV8v6ADfaCJjraMkV
-	 XLb7RZCYyGMc04zBuMGKnWyUsRisasKH2hiDrnb3NTZJrryhhofEYwn5byVl3SFZhgw==
+	t=1797639912;
+	b=0684y8MlHZIhK/+UiV1/iARSw9wFSV2uyPqz2wK5oa0vdhhZ+h8kL3RsF9XL0THa3a6U
+	 3BzHKjnKErIWQvK4A22xmTJFomFVlciqebKt959YvYanoCni9TsEQvzIpgwH5rokHZYKv
+	 Rray7Rdqb2nNKCqeTv8DH89td12q/i/Q4HPxQ4GnjuAnsill8+m7En4esHAKZTtHVU/m9
+	 8opicuJDsluDEjeJsp1wpVP4uQ50GSDsQTi5MU77qNjLPwAyKr4VXJQx1rpbFtLSIJjrl
+	 tz+rrG+jBSg+wNP4fItBaVy29Z5i5UkpScxJx9idHU5EKNLWyfDiwain2TBBJWqWMxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797639611;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=N0hhtZ+N/19Xd8mQaa8Scl26oh03QYzSjOg8dqkwyOQ=;
-	b=0eBr1PR8li8SSYisXwMgHBjlCJKkcpSSOF3iLR0PPuTuyN50wx0d0ObC+jTKpZPB7PBZ
-	 iZucXIWIKweCD+uG2fLiL3JPwq8oNI6msi5u+R0UvixeGbqJg7dz9pCDWgbdJfh6JvSIM
-	 Elu2Suu9xmFKIlU8QWvBTAQ4ncCBGVIzhuvnjFI1t8x5UefNtCyDt39A4DbJAtOBaVU29
-	 VxguPlrouydrxTbV69D9UtAiDpDEl/6SBA1uURlWD30t/K76Ee04pC0U8OQslVokAxjBc
-	 m5YNzPcCwvfB2BUd8e8huKozk+bVn/PwC1FDHkya/sRsK6Klo7XWtCiD5T3Ok/JNsRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797639912;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qcP14dAoVHSrzTq+iyNCx9wVQ0/Wr8uMVLlusch5tS4=;
+	b=uoaes5WJIsYitxU2yfcgKW6TW0mAzf9nQhUUTqSnjto6Qoq/Fpe/x3nyUmnYO41rQ6XH
+	 e03G4oHQp9yTB2OAN+SwxiCNiTgltum9lbGunVcCMC6lIwQwQrAlH9W0F7CndzyzRECoA
+	 FjHOH8y2Kr9GqgcFP7WtWoLkXmQHcQixuWaalJVu+wQrQMEECiBR2FgCv0vnbnaSs2NCO
+	 0omAQKvOwGMIMQetk+2VdG9KpXC57RbxF7iNN320Wd8lZXlagJb2Lch5aYNCegMdvqY4q
+	 x5DVwmKuH1wD11Kzg0VhKF7Y3VIMLRiibL+1ZIfkRFZFjGcXHQrMiBQumsuk5xc4zMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3JcAaFx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLAvq579;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DCE8606A339;
-	Sat, 19 Dec 2026 00:20:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94AA1606A32E;
+	Sat, 19 Dec 2026 00:25:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3JcAaFx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F27D61F000D9;
-	Sat, 19 Dec 2026 00:20:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLAvq579
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0F8E1F000D9;
+	Sat, 19 Dec 2026 00:25:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797639611;
-	bh=N0hhtZ+N/19Xd8mQaa8Scl26oh03QYzSjOg8dqkwyOQ=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=T3JcAaFxSZ+6fTm0m4DU5ytwQj4hCjsUPJpJ81TiWtQGpPPvpGf4WA2ACqk9eDH3q
-	 TTqgjEaK6/LTcVWEI7S5W7auSWPk5fOaIx2ho5EMEzty4FOHIvl7w8/NBQMsuB+YK9
-	 Sx95lQ43MXY7h4jgmVUwHYteLcH1muYqJ8/VYjzb/zOVYRzd2mgimdJUfh6HbMD8kl
-	 eWeyivGNAypENI4TBX3y/NCICJC2fTTtAn4sDAjcDE636utyFFiQo1jg/L3xiwJTer
-	 8L+D2Cu9lYdWlM/u9GBQ4egt4hFwUJJZLEmzHqPFfrpDbTjroFj+GSDMSPigvl/YoS
-	 mOnxJsItfW5JQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9D0939301A8;
-	Sat, 19 Dec 2026 00:20:10 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797639912;
+	bh=qcP14dAoVHSrzTq+iyNCx9wVQ0/Wr8uMVLlusch5tS4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=WLAvq579VKUYdNhnutsF9HiwGsoqxb43pu41y/wt6jhKe4FUkMAjA0qak6CyWarBY
+	 SAl5W67wlanKL93HwZGb4UB4WSxd/yopEAshfTOGhpWYHvW/lsq4Hs7h6r0z70wjNJ
+	 sNZAazWGQtlvlkop2DByO2KwEUVisb0iGmbpBYjbOEKPJfvs0sF2MTN7P7e1xcgczW
+	 g45IL3XeOCVxjuYcnTVuA0dij9ZryAjT+z5H9kyMOsTQXXv4MFa8cuC7W52WBIQS4j
+	 V+gi8Ddao4jF4zsc0Dkx5s5TUXDORzTOYbZMGuF968fGuw+3JGRJzoBny6IUR9agvm
+	 b41zK3DAqIETQ==
+Date: Fri, 18 Dec 2026 16:25:11 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Cc: james@jamessawyer.co.uk, Stefano Garzarella <sgarzare@redhat.com>, Bobby
+ Eshleman <bobbyeshleman@meta.com>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Andrew
+ Lunn <andrew+netdev@lunn.ch>, Simon Horman <horms@kernel.org>, Stefan
+ Hajnoczi <stefanha@redhat.com>, virtualization@lists.linux.dev,
+ kvm@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v2] vsockmon: require CAP_NET_ADMIN in the
+ initial user namespace
+Message-ID: <20261218162511.3b9b2d30@kernel.org>
+In-Reply-To: <20261210-vsockmon-init-cap-v2-1-82fcae488abe@jamessawyer.co.uk>
+References: <20261210-vsockmon-init-cap-v2-1-82fcae488abe@jamessawyer.co.uk>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,50 +63,34 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v6 0/2] rust: net: phy: pass &Device to callbacks
- without exclusive access
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179763960974.2052940.5548338637710480836.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 00:20:09 +0000
-References: <20261210-exp-phy-rs-maybelocked-v6-0-9906ef758ec7@gmail.com>
-In-Reply-To: <20261210-exp-phy-rs-maybelocked-v6-0-9906ef758ec7@gmail.com>
-To: SeungJong Ha <engineer.jjhama@gmail.com>
-Cc: fujita.tomonori@gmail.com, tmgross@umich.edu, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net,
- bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org,
- aliceryhl@google.com, dakr@kernel.org, daniel.almeida@collabora.com,
- tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev, andrew@lunn.ch,
- hkallweit1@gmail.com, linux@armlinux.org.uk, netdev@vger.kernel.org,
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello:
+On Thu, 10 Dec 2026 12:02:25 +0000 James Sawyer via B4 Relay wrote:
+> +	/* A tap may only see what its creator was allowed to see; do not
+> +	 * let it be handed to another namespace after creation.
+> +	 */
+> +	dev->netns_immutable = true;
 
-This series was applied to netdev/net-next.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+I don't get why you do this, TBH. If root wants to give someone 
+a sniffer for the whole system - presumably they know what the
+implications are?
 
-On Thu, 10 Dec 2026 16:10:20 +0900 you wrote:
-> The Rust PHY abstraction gives every driver callback a `&mut Device` and
-> says that PHYLIB holds `phy_device->lock`, but phy_suspend() calls
-> `suspend` without it, also right after the state machine drops the
-> lock, and read_mmd and write_mmd run with the MDIO bus lock held
-> instead. This was found while auditing the SAFETY comments of Rust
-> abstractions against their C callers, and confirmed with Clang's
-> context analysis [1].
-> 
-> [...]
+> +static int vsockmon_newlink(struct net_device *dev,
+> +			    struct rtnl_newlink_params *params,
+> +			    struct netlink_ext_ack *extack)
+> +{
+> +	/* vsock taps receive packets from every network namespace that can
+> +	 * reach the sender, and on kernels or configurations without vsock
+> +	 * namespace isolation that is all of them. Namespace-local
+> +	 * CAP_NET_ADMIN, which any user gets from a user namespace, must
+> +	 * not be enough to watch other namespaces' traffic.
+> +	 */
 
-Here is the summary with links:
-  - [net-next,v6,1/2] rust: net: phy: make &mut Device mean exclusive access
-    https://git.kernel.org/netdev/net-next/c/5d3d444eade1
-  - [net-next,v6,2/2] rust: net: phy: pass &Device to suspend, read_mmd and write_mmd
-    https://git.kernel.org/netdev/net-next/c/313b4355b27f
+Looks a bit sloppy. Don't explain what the code does.
+The first sentence of this comment is fine (explaiing the why)
+second one should go.
 
-You are awesome, thank you!
+> +	if (!capable(CAP_NET_ADMIN)) {
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+pw-bot: cr
