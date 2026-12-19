@@ -1,99 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797663495;
-	b=dzWxlZzZ5XxYrUQiHiJsTc91ygA55E4A1HeMnioXjk3t5Kh9kZ0FeJhxA/tsKgYZkb8d
-	 cUhHgjpOdeGDffiKWvd+dSbimKpjoX3IMntXipysLF4S+jts9GbC37z/88z7+JYHFu/ez
-	 KQprpOT31FD6wJr29aODpsuZSMleZqXSc/C/zzMtU+ihuhT2Azkc4XnWOdBpH7RH9kIFE
-	 QXavG8pVk8Q6RBTgjW4aNySW7NtfJsU83scRg6PqcBI45hynf0zItjEOnR+mZ0/J8Iw8G
-	 JsBn6hc0iNzMFdVS6mIk3KpAIxHF9I1OGHIdu8R55EfV1kmQG3iFoVoQE7KHgLeH45g==
+	t=1797663706;
+	b=vfKm5E8kpdzK4wRVpEyxjoQMloMOpfszZ0O3sYRvtPsHsacBraRrpcgspfFAsqIFhg7M
+	 YegCEgG34XKj9nhW/U2qp5acQrqNTM056a1l2t3UZ2wsx3xdmDWc+5FD1hOr2nC3VZe5r
+	 GCpUnAcPIpGyypFuy4HqbK6DR+IqpyAzRRMWhKP1nx5108wjT+uxWhdgdRMOn5LPBYOFv
+	 5ZRm7u6ncJ/49jJOZqqbJARNBOAvkQCp/WevObI4jEs2cVJF9weMqDjqRFiG6PuSiv0DA
+	 pdQ9Qlt+vXieqMSjDw88w/AS8X1eMRWzcVYNnrQsLsIUxBJZpy47gNzENvDNZvdAa/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797663495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797663706;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=Izlt7U+9ml6wyPflmW4ZIbHzd7G/1tqDa42SAnAWXVc=;
-	b=cATo+6zLn8smav1NeDi2F5d4NaTcCQY+U9hz1ySFiIKvpWC1twk6F1709j17DhdfELvN
-	 wH4IScGEFDhgfC+KPK+7e+u6VktxKa9FMyU6uYG8bCrR/ZXwXu8JRYrUSmqsnt2pwv+GG
-	 yA4IZXw6xp4qFmaR1RJCWjYfu+cSknttUdMMkfa+JLSqJBXpHzlp9AtRRzlKujgelZWzJ
-	 ohUZ7XC+EgiL3oD391cQBQDaDUS5BwLdk1Xl8LHB+uqJH1TKyfZDTCT/usOaQKK/Du6fg
-	 ahuB+o/Az1dLebq0XDTSrKvMGMPRxpaGeUx7TLhJCt5kjMQ/GMLrDxTsToVbpinz3TQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=dIjLSxT2emYjMprY6PdSA6PT6btN3X4rUx3SQsCcRdM=;
+	b=R/ch1xCbEHdnVbTdT1vJhD+26EbyOmEb5X3HI+qCzSInooyVT5eHWB2/n3qq7l3VJ98C
+	 SHBeQ7T44Fra6QBPu8o9HbmHM0DDDXl0TWw0UiODDW5wh/P0sGGzP3XJw35iQAwPvcfxv
+	 Ay8O180cD1hS/GxP4RCQkK7Dksz+Adj8vr34aEAot0P48yXSs1Ojzf7SHvNqd3u2PUTM0
+	 QdjetyYuYAYgU9RW3qwMxXDNfbhhGNUR5/qnlk6bdXqgLg4H1Km1z3IB2EEnGbjkLSlBG
+	 YEUsHz9FBf9deh+K+lv/Bhu8Sb1vwCv9V4yZB7ZTFE+HpspDy3cR7L28fA4k3fcqDEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GBNxgdqR;
-	arc=none smtp.remote-ip=209.85.221.182
-Received: from mail-vk1-f182.google.com (mail-vk1-f182.google.com [209.85.221.182])
+	dmarc=pass header.from=wkennington.com;
+	spf=pass smtp.mailfrom=wkennington.com;
+	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b="Vt/1sn+F";
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D11606A32D
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 06:58:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51D11606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 629BA606A32D
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 07:01:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 629BA606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GBNxgdqR
-Received: by mail-vk1-f182.google.com with SMTP id 71dfb90a1353d-5f1d7e6b5f9so272593e0c.3
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 22:58:14 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=Vt/1sn+F
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce23d98e37cso1177120a12.0
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 23:01:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797663493; x=1798268293; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
+        d=wkennington.com; s=google; t=1797663706; x=1798268506; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Izlt7U+9ml6wyPflmW4ZIbHzd7G/1tqDa42SAnAWXVc=;
-        b=GBNxgdqR2lGYT2yWW7Udjh+irEOp1IctbubrjpQ8LLjNSMDuamEST4S95QA2A9/OMz
-         Hb/M4VNwS1hDxNZySuMwJbGXtayLLu4hDkKwHTjfyUojIpEc5oSgvkDGjZaBY3vcFJrQ
-         Cf+sh21KziAVho72uBMznIdK/C5bLI/2fcGM36sNiYiTEN3ORXa05eBHB0kR+P+t/0KG
-         6QkysQIsFk7HWbVbxB+6p9AwQugParAys3LJRD5Q7UMp/Imn+wlCefVaj40H89ZnbAwF
-         7BpVTiE5QgyOAU1jNgjTmRENgT2S8k/lQho4xdw0T8RTiRmMjNUWndaK4KugROrXCrqd
-         yFjg==
+        bh=dIjLSxT2emYjMprY6PdSA6PT6btN3X4rUx3SQsCcRdM=;
+        b=Vt/1sn+F4unumci1B93YMbTvVveZryVpv4Nn8CxzYqg5bw4uRspmzpPO9WNkTN2Z+X
+         1nDIoC+GaSPjoNdzq3M/3E5woNtwSeYHeZo/mBuHnBPE4r1/NA74GvSu8P84mVL1U/Ix
+         h0/TRlvCU61FYFvA1MUsX/cJJ337ZeY53238AvaKmiE88aosP2NcuYTAVlEx74fSe32H
+         OORkCCxP/vxEDjGYVLyN7B8UynzJB/TVRJdSx9qfNjKX2wEqaF1t5XGp4PMy4hM2XDB2
+         z7yiKJFi2D44j48XakfhodB5zyGhQ+PqVR2DWFooVkDWV3lz6Znm/Bk0ijDOI1Ujct3S
+         UgMg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797663493; x=1798268293;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Izlt7U+9ml6wyPflmW4ZIbHzd7G/1tqDa42SAnAWXVc=;
-        b=2LoPV5UAqFY4w5JrInOfj/J1VDdP1LJlz8WeQhrcgRsDsfamNDz6ARLCfH/RZucQ4m
-         lWoFK//Xqpt7UBAlhlk8y769gMKiUxJDGiPMCwFFxGPBkMnufqJY2vMFqvlIr48+6dxG
-         OxzUv6ZirNbqotpPg3aPMKEjBUZC1SA4BisvojATbIFqSCkE103BSjmsJeM3PPbcbtZx
-         ejgUDaW9/q8IubSHpTmCLobEaFWaupzreyR3N/y9Pk5LK/qc8d1VA+KgNayAstXFkhLx
-         8Zq2hEmQAM+Lmt+3cJKXsJqgduaSo7khlU+19eyGP7OLWbn0lO1ORIHGmlCfRm9bsZJJ
-         O9tQ==
-X-Forwarded-Encrypted: i=1; AL+hErFYPCYQO4I3D7Hkv+LAD4kqBeDPf/iIYtoNcveaMS0Ua+ourALtaNr4TJiI8XDo/l7YpQY8v1k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGsMxC+d6sOmnquozleSm/siNZiS3MZqArMuU3ColbM1okQ8or9
-	2SV4BGNC55ZO9iKx/vRfAzU/Nn2Upsqj+TlJ3Ajy0ySVkRZBiSqNkDpK
-X-Gm-Gg: AZFdTZdd99o576iS9lIlFXQ/z5d52LQ0+mTlqPLdgzqOy09tJpDzqS3S+svjVmX1Bcx
-	AKmbk00ZGxw0wKobkHyQDbH75CRs7R1Nly7IOR97QvLd6ar4iu8kTgRNO04z/U8oMuYh8cxiN1L
-	MhxYG5SSEgI081ng/HGzJoCYDPHLZ4oeKu6O8FSJ7KooBjn5E9FUHBfVhvk4qkxEStYUELsp5+y
-	DQeN8Qy291fo0T39IzcPxFy5dN9zxyzncUdONfQ7rt2oKKneN/GJaY0IAShyosGP7TtIM0hmhza
-	k0yX0myZKgFGO48I93xOEXlTSZLDgzwpzHGezzEsvp81gEkTwvjoT9OCL26lM1Z8+xEPJvrzd+P
-	NgUAdDUxuMG0TEwkioCoIbfJi1kd5GlcU4ZzAlRiBR2bgZC+1KIubCvMy5ZImHXTanDhP+IA3T7
-	mXqsIMP0d24Jv04v4c+dIxBot4taC62Lgu7T0CGh0sVdVLPNBPT8AQHZA30Cc8QOFUtVk+2Yety
-	UFnt/wECoUXurlezfUtmUEqVGrMIu3Cnq8ikx/KQcptmP8PnhfvJMN8cyzZBpHd3z9ddX/W/VIU
-	+VLaxqOGmhdPV3iSMEJq+CgP6eDagTB3rznI/o+bhowk5KfBthMFc9HT7aZH5bbowh2oOkVTBvU
-	27CRGoe8iu3aCRLRF1xJtDRFlrinhADj8bLxy3uKEVx8lY4Gr+HqSBRQ=
-X-Received: by 2002:a05:6102:4498:b0:7db:320c:8f3a with SMTP id ada2fe7eead31-7dd908e79cbmr276753137.27.1797663493204;
-        Fri, 18 Dec 2026 22:58:13 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a359247423sm204094241.6.2026.12.18.22.58.11
+        d=1e100.net; s=20260707; t=1797663706; x=1798268506;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dIjLSxT2emYjMprY6PdSA6PT6btN3X4rUx3SQsCcRdM=;
+        b=n7Xu4zzaFiEJ4J64GJBVGVRXhzP04vriDk5wsZjfzxrDET8yb5XOMtTz8k/JQ1QCdR
+         f6Wh+PoQf2TJ8GNFis+zhmpqA22aYAlAE5fMWmK9Loo9GpC4AwqwXf6cElhOASw5xCp1
+         Ns0LWTGWlm6864njhn5jVGriQw4yqeiqDu26dEOWH8xq3d/8np1SAva+QYXCV3N4jZvF
+         XYiOwNLWPnYxNK0fsPmE5VOfEIH3KW3FCkwOnHb6oz5AFf10+92MRPcKln89OOfBrbqp
+         QgjmDAsI6CkY+jgO1Nm0GEsv25l6pAt4Sc39yEG+L7Nhhz9zitHBhIDHHRHtTR51jHlF
+         24cw==
+X-Forwarded-Encrypted: i=1; AL+hErGmkUoxnXJfZKsI/ny9x1i0c+B1RrTMutqUl+IoGCoRk3KW2uTPSpnf4iApNwYrE4mniE49xcQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwk1y9UfP89iuvZaxG8itFKocyV8pIX+VxjYJD+PNAAzYmeHGv
+	qvCddlsBWnyBFaOVTl/iQQB9TAFdzE6BthzeMgOQkPgVJuDnS6Gj9QX10E1tAI669cA=
+X-Gm-Gg: AZFdTZeH3S4h3qtrqcAMx6uatSkZ/1GFmTuJdpiRQPZ8iLohHm3XkuaYFZOW9r6gqvO
+	d35LJxAyGfLUk7JSyBgxVoMacHAf1huQ6yPH9JIrx9eriOg+n0uWBGR9tfk6vwGcAucN8hCH1mq
+	BGY8pI6tZ8r+vnNASguQrDthT8ZuX/e8CHvsBbhzBlcNJatzOlij1QXuAgkA0tf4SAGeIkWHxO2
+	mdU/f10vW8iZjzq0hrIehhEvMM5GApDYw/fbQMBn4mBl/WCB2xCnro6A98NmwGH6a/MTxwq0xKb
+	2EL17nd2sbrRyKBPE3w4hl2oW9UrnD0Ozh/GpKtQu0AtchBem567NbMQwBifvj1WTcn/gpf+GFN
+	bbw5JxGsn4ZtJJn7OwEXFfWFcd/LJLVGRnS/hzfv9x6U+JTLXg2Fhi3Dy0mIdimkOBSpnZOiv9E
+	VUSGTTe5S4gjkCCd/9Nsi8KXnYq2eCrurkS90mK+14MTMZEpQe0w8osMq/WzN2GdTdb7ZCy54yl
+	GrS6ruHPbatlje2W3b0sPG8OqVNyk+ZwsLSuvuxGgm0HIJtkPyY6iqqT6eTi7wP/FsqMI8s3EoM
+	zwlpokbL+Pq8x+Y11hm87Am6wFjoFPOFOEWiAcYYKbhXDUJeaq2B+XUcdvjXi8ariAyLhVm45E/
+	hcKKxD1tO1lzaaWF7wlaUUHusZfluIioUHQY=
+X-Received: by 2002:a17:90b:5107:b0:3b8:af5a:a9e5 with SMTP id 98e67ed59e1d1-3b9b68fffeemr573369a91.10.1797663705537;
+        Fri, 18 Dec 2026 23:01:45 -0800 (PST)
+Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b5c49esm2577178a91.16.2026.12.18.23.01.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 22:58:12 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 22:58:08 -0800
-Message-Id: <DNOIITRQFBA6.1AV868B6O4IVR@gmail.com>
-To: "Pragyansh Chaturvedi" <r41k0u@ubuntu.com>, <bpf@vger.kernel.org>
-Cc: <varunrmallya@gmail.com>, <kc@kcsrk.info>, <ngs@cse.iitm.ac.in>,
- <daniel@iogearbox.net>, <andrii@kernel.org>, <eddyz87@gmail.com>,
- <yonghong.song@linux.dev>, <memxor@gmail.com>, <netdev@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH bpf v2 1/2] bpf: Back the full raw_tp context in
- test_run
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-In-Reply-To: <20261208070905.128385-2-r41k0u@ubuntu.com>
-References: <axPUDKyHAFXUXdp_@x1c> <20261208070905.128385-2-r41k0u@ubuntu.com>
-Content-Transfer-Encoding: 8bit
+        Fri, 18 Dec 2026 23:01:44 -0800 (PST)
+From: "William A. Kennington III" <william@wkennington.com>
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	linux-aspeed@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net 10/13] net: ftgmac100: Fix rtnl_lock deadlock and serialize reset paths
+Date: Sat, 19 Dec 2026 07:01:42 +0000
+Message-ID: <20261219070142.2228413-1-william@wkennington.com>
+X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
+In-Reply-To: <09351ac9-6c31-43bd-9ff1-17791dc6d130@lunn.ch>
+References: <20261218085656.3904602-1-william@wkennington.com> <20261218085656.3904602-11-william@wkennington.com> <09351ac9-6c31-43bd-9ff1-17791dc6d130@lunn.ch>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,81 +105,81 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 11:09 PM Pragyansh Chaturvedi <r41k0u@ubuntu.com> wrote:
-> BPF_PROG_RUN for RAW_TRACEPOINT compares ctx_size_in with the
-> max_ctx_offset of the program that it runs. The target of a tail call
-> gets the same context:
+On Fri, Dec 18, 2026 at 02:00:59PM +0100, Andrew Lunn wrote:
+> I don't know this driver too well.
+>
+> Why are we in this mess in the first place? Is the driver structured
+> wrongly? Rather than adding more locks, would it be better to fix the
+> structure of the driver?
 
-bpf_trace_run*() has the same problem. Your own report has the splat.
-On sched_switch args[] is 32 bytes, and the target can read 96 bytes.
-Pls fix both in one patch for bpf-next.
+Yeah... this definitely is a mess and adding more locks is not helping.
+Let me do a bigger fixup of this and send it in v2.
 
-The oops on syscall tracepoints in that report needs a separate patch.
+For context, the driver was built around an old "lock the world" pattern
+from commit 855944ce1cc4 where ftgmac100_reset() took both rtnl_lock()
+and phydev->lock even though reset never touches phydev.
 
-> +	ctx = kzalloc_objs(*ctx, MAX_BPF_FUNC_ARGS, GFP_KERNEL_ACCOUNT);
-> +	if (!ctx)
-> +		return -ENOMEM;
+On Aspeed RMII, link-up requires pulsing the SoC SCU reset line (10-20 ms
+sleep), which wipes MAC registers and forces a full quiesce and ring
+reinit. Keeping rtnl_lock() inside ftgmac100_reset() created three broken
+flows:
 
-No need to allocate 96 bytes. Keep them on the stack.
+1. Recursive rtnl_lock() self-deadlock on interface down:
 
-Don't zero args[] in bpf_trace_run*(). It's a fast path, and
-raw_tp progs can read uninitialized stack already.
+  dev_close()                          /* holds rtnl_lock() */
+    ftgmac100_stop()
+      phy_stop()
+        mutex_lock(&phydev->lock)
+        _phy_state_machine()           /* PHY_HALTED */
+          phy_link_down()
+            ftgmac100_adjust_link()
+              mutex_unlock(&phydev->lock) /* BAD: drops caller's lock */
+              ftgmac100_reset()
+                rtnl_lock()            /* DEADLOCK: already held */
 
-The diff below builds, but I didn't boot it:
+2. Deadlock between dev_close() and phy_state_machine() workqueue:
 
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index dbe68a0..6163db1 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -2192,7 +2192,8 @@ out:
- 	void bpf_trace_run##x(struct bpf_raw_tp_link *link,		\
- 			      REPEAT(x, SARG, __DL_COM, __SEQ_0_11))	\
- 	{								\
--		u64 args[x];						\
-+		/* the target of a tail call can use that much */	\
-+		u64 args[MAX_BPF_FUNC_ARGS] __uninitialized;		\
- 		REPEAT(x, COPY, __DL_SEM, __SEQ_0_11);			\
- 		__bpf_trace_run(link, args);				\
- 	}								\
-diff --git a/net/bpf/test_run.c b/net/bpf/test_run.c
-index d6c9dc6..1631089 100644
---- a/net/bpf/test_run.c
-+++ b/net/bpf/test_run.c
-@@ -787,6 +787,8 @@ int bpf_prog_test_run_raw_tp(struct bpf_prog *prog,
- 	__u32 ctx_size_in = kattr->test.ctx_size_in;
- 	struct bpf_raw_tp_test_run_info info;
- 	int cpu = kattr->test.cpu, err = 0;
-+	/* the target of a tail call can use that much */
-+	u64 ctx[MAX_BPF_FUNC_ARGS] = {};
- 	int current_cpu;
- 
- 	/* doesn't support data_in/out, ctx_out, duration, or repeat */
-@@ -809,14 +811,10 @@ int bpf_prog_test_run_raw_tp(struct bpf_prog *prog,
- 	if (prog->sleepable && (kattr->test.flags & BPF_F_TEST_RUN_ON_CPU))
- 		return -EINVAL;
- 
--	if (ctx_size_in) {
--		info.ctx = memdup_user(ctx_in, ctx_size_in);
--		if (IS_ERR(info.ctx))
--			return PTR_ERR(info.ctx);
--	} else {
--		info.ctx = NULL;
--	}
-+	if (copy_from_user(ctx, ctx_in, ctx_size_in))
-+		return -EFAULT;
- 
-+	info.ctx = ctx;
- 	info.retval = 0;
- 	info.prog = prog;
- 
-@@ -847,7 +845,6 @@ int bpf_prog_test_run_raw_tp(struct bpf_prog *prog,
- 	    copy_to_user(&uattr->test.retval, &info.retval, sizeof(u32)))
- 		err = -EFAULT;
- 
--	kfree(info.ctx);
- 	return err;
- }
- 
+  CPU 0 (dev_close)                    CPU 1 (phy_state_machine)
+  -----------------                    -------------------------
+  rtnl_lock()                          mutex_lock(&phydev->lock)
+    ftgmac100_stop()                     _phy_state_machine()
+      phy_stop()                           phy_link_up()
+        mutex_lock(&phydev->lock)            ftgmac100_adjust_link()
+          _phy_state_machine()                 mutex_unlock(&phydev->lock)
+        mutex_unlock(&phydev->lock)            /* BAD: breaks phylib */
+        phy_stop_machine()                     ftgmac100_reset()
+          cancel_delayed_work_sync()             rtnl_lock()
+          /* DEADLOCK: waits on CPU 1 */         /* DEADLOCK: CPU 0 */
 
-pw-bot: cr
+3. Uncancellable reset_task and async ethtool ring changes:
+
+  dev_close()                          /* holds rtnl_lock() */
+    ftgmac100_stop()                   /* BAD: cannot cancel_work_sync() */
+                                       /* since reset_task takes rtnl_lock */
+
+  ftgmac100_set_ringparam()            /* holds rtnl_lock() */
+    schedule_work(&priv->reset_task)   /* BAD: punts async only because */
+                                       /* reset() takes rtnl_lock() */
+
+In v2, I am cleaning up the locking and reset architecture directly:
+- Drop both rtnl_lock() and all phydev->lock manipulation from the
+  driver (the driver never locks or unlocks phydev->lock anymore).
+- Make ftgmac100_set_ringparam() and ftgmac100_set_features() run
+  __ftgmac100_reset() synchronously under rtnl_lock() instead of
+  bouncing ring changes through reset_task, leaving reset_task solely
+  for asynchronous tx_timeout and AHB_ERR recovery.
+- Stop the PHY before teardown and call cancel_work_sync() in
+  ftgmac100_stop().
+- Replace the v1 driver spinlock by reusing netif_addr_lock_bh()
+  (already held by ndo_set_rx_mode()) to serialize the resetting flag,
+  MAHT0/MAHT1, rx_vlan, and MAC restart.
+
+That leaves a single driver mutex (priv->reset_lock) strictly nested
+below rtnl_lock() and phydev->lock (we cannot take rtnl_lock() in
+adjust_link because phy_stop() in ndo_stop() holds rtnl_lock() while
+waiting on the PHY state machine).
+
+Thanks,
+William
