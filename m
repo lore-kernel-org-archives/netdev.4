@@ -1,62 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797696923;
-	b=H1VOb+M+OQJAEMUvU7VyrLTqL+BfZlTW99N27hInuNfa5HsOtqF6mjwNjMMzD7Be50+x
-	 DY/zG54y3EZPu1aLTWAPi61xbP/BPuGJUeBVDrQcha3TL+AihTLk8A8oO7TxXLBrrDboO
-	 IveKn4u+W+zLzmSl4JdfmvcfN8+eOW41+Iv4m25JaOEJqWzB7jsgYGB9T6h5IJ+6abdya
-	 BIeJXJG7bS3moRL8jUeGrwxgbw+DkM0sDEUxm1OYFjwe6KjlJn7J3YOTnzn3Xo8PCjcvC
-	 ku19xGN+quVG8xIT21pXm2UG1O+7oLcSOlbipdf59o7mZLcVbeZN/6wIBZ1hEhNnSfQ==
+	t=1797697053;
+	b=TZEafpSmihElwO9S3H4Z0KthVP2abmyohmVfDE7D/5I3Ky26HUbRuQYIgZt9ZoZA9yQI
+	 +q443cpIUjniTzi+YJGHpg9gYOfR6YfZwhXYZKzqkS3BsRzqyq177zxNpC1WOXby2y7Ca
+	 V2n5QlbI88Mmgb22KsrEJw5GiH4r9ECNhhAFd/3JslhW8lN2iXSea+pv/vW/avbq7/D7p
+	 /PbXeNoJE0z7P+9UvsP/ME+buiB7JzzQ9Ud5m0Ps5O6ZIHk3PDsABIanijCl54/3rQAB9
+	 YUJ/iQ1DcQ5ebDsaQ4XDW/a06VwiZN8fP1RV1yzqgLm6K0JFkg2UPmAnnc/uI71KdEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797696923;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2aFXEN9c2oBvS36BCZGwV/uUa+SrVfoQOx0rAm31mo0=;
-	b=KJ6s+1OCJNz6Kdb983mB6X5wp8ERJufBCRrA6eJm4Rym6sINpNBTRsy7+SdkuAKCfbKV
-	 gAfBdORKBwd42T3dtJsowYgKoix6k0nb00lnbR0PXVU3nkA+yv6a+mOclWKyxnRTfHjo5
-	 Cm+Aez76IkVawFvhHLjfKo85rKnOb4YTzAEsviCdObboxlhnryiBrg4ulRL5qGZbJgCCV
-	 VfOSC5qqD3A5V4Kg/Wawtm9ubbm01MjfCfCOd4ktIBW3Ooc52ECSJ6mfiuXa8yy8Xseky
-	 v+zkUOFO9YrPZPUJBwdETbCSbkDYhialAXRkCsFgcqhYt8hRJ0gNugQ36w+ijaCqwow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797697053;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:In-Reply-To:
+	 References:X-Clacks-Overhead:Date:Message-ID:MIME-Version:
+	 Content-Type;
+	bh=Kbt6fl6DjgC+Iubk9Rbj6CG+uiZ20HMbn2XYt8i77gU=;
+	b=pR6GNn5/ktATcTal8DvJTP/Dz3qLU3j38HWu/rZ3t1AvMVyEqqNuPJiOR/NjH3rMPqJg
+	 NYJzNE8mtRKU9hcK9M667qhZlIFtoU8LO3ia/HV/sQRlRKMclW4WvfrtGSUDFAoos6Sia
+	 q/V5GQy0E9AOSoOnD54ADV80mi0NRhlVxVEG3thabwKe6Z1fhuYI8z4s8st1AgY6YzjZi
+	 t9xSZUSpt0wLhvBKy1lI+CvZaBTKC5dQ9XLWgb0anCOe6GkA8yo6RhhnLnOT9rmQFH0eC
+	 7mZI6Z4baoPWd5t1sv24QeUvZ5wqN+QrLxr2lxUanBwGv0wAv8oPrq+p5R2yEY61JRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnyYp+X2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ux6aDrxr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35A9F606A332
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 16:15:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD0A606A32F;
+	Sat, 19 Dec 2026 16:17:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnyYp+X2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DCA51F000D9;
-	Sat, 19 Dec 2026 16:15:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ux6aDrxr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A0851F000D9;
+	Sat, 19 Dec 2026 16:17:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797696922;
-	bh=2aFXEN9c2oBvS36BCZGwV/uUa+SrVfoQOx0rAm31mo0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=lnyYp+X25y47t0CxUV0q67WquRzAEm7XPPl18ejuXpLaA4yz3lxOqP80aawgg5I5p
-	 L3fbT7Ydfqf4Mm4OglBkRK5qXOsMcYH19FY97MO4cPgxSmOWv1/wbVaHbyATKL2Oog
-	 +fY0ZSwu0M0BvpcC9tIPE/IvbEQLFVWoAT4UMRLB8UC9Iyive2+QshUz+4GHq2omhX
-	 F64ZVwTyPjqpJrZ2NG6+sLq7YU3P26Gap7k0j0/fAZvRXL0V1Clq+SPg8tZ8Y1Ztc8
-	 ymXbE86ddZphAmo3YWdbqrdZ5GTtiK2bLyJrgg4LJhoAQ9cLWc19SjidHdJmuJH+Rj
-	 3DdpfuOvhE5Ig==
-Date: Sat, 19 Dec 2026 08:15:21 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Cc: netdev@vger.kernel.org, pabeni@redhat.com, willemb@google.com, Tony
- Nguyen <anthony.l.nguyen@intel.com>, Aleksandr Loktionov
- <aleksandr.loktionov@intel.com>, Michal Schmidt <mschmidt@redhat.com>,
- edumazet@kernel.org, horms@kernel.org, davem@davemloft.net, Jiri Pirko
- <jiri@resnulli.us>, Jonathan Corbet <corbet@lwn.net>,
- skhan@linuxfoundation.org, rdunlap@infradead.org, andrew+netdev@lunn.ch,
- jacob.e.keller@intel.com, jedrzej.jagielski@intel.com, anzaki@gmail.com,
- brett.creeley@amd.com, Petr Oros <poros@redhat.com>, Donald Hunter
- <donald.hunter@gmail.com>, cratiu@nvidia.com
-Subject: Re: [PATCH net-next v8 12/15] devlink: add cmode to resources
-Message-ID: <20261219081521.4cc0803e@kernel.org>
-In-Reply-To: <20261211215053.87951-13-przemyslaw.kitszel@intel.com>
-References: <20261211215053.87951-1-przemyslaw.kitszel@intel.com>
-	<20261211215053.87951-13-przemyslaw.kitszel@intel.com>
+	s=k20260515; t=1797697053;
+	bh=Kbt6fl6DjgC+Iubk9Rbj6CG+uiZ20HMbn2XYt8i77gU=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Ux6aDrxre5+P7wyGbr+zuLCIhU7pP42enw+sO0700dg1i/INP7oUFZS62R8q0XBfv
+	 9KOz4UBitzdZWEUmJWsK4i6qA7l5qWTVZd3YsGba+caCEQ0BQVSFzQVVPlwyWxbeAg
+	 DvuVoj2vMaZ/ENKYr6AMRKVYvzdVgruXMwaPI7k05IVAwZemmuQGnNFzMDo1PZeNwX
+	 D9bNMpdZ6watXRpg5fkP9Tud75FyZLfIhswFm1fsd41IpZI/Zs+J1HXO5wvIoC/MhQ
+	 JWwV/gDJmqiuFQknTEcPBiIQPWOpEUbKtbi4SLI+YGPO+dB2S2h1LuHmgt5TAVke1L
+	 kIXUaD4QCZkPw==
+Received: by alrua-x1.borgediget.toke.dk (Postfix, from userid 1000)
+	id B864DC169B4; Sat, 19 Dec 2026 17:17:29 +0100 (CET)
+From: Toke =?utf-8?Q?H=C3=B8iland-J=C3=B8rgensen?= <toke@kernel.org>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Daniel Borkmann
+ <daniel@iogearbox.net>, Nikolay Aleksandrov <razor@blackwall.org>,
+ bpf@vger.kernel.org
+Cc: Jakub Kicinski <kuba@kernel.org>, Jesper Dangaard Brouer
+ <hawk@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Kumar Kartikeya
+ Dwivedi <memxor@gmail.com>, Mykola Lysenko <mykolal@meta.com>, Willem de
+ Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
+ <horms@kernel.org>, netdev@vger.kernel.org
+Subject: Re: [PATCH bpf-next v3 00/12] bpf, xdp: multi-program XDP attachment
+In-Reply-To: <DNOIW6HT4TB2.DWSK4D5EEFRG@gmail.com>
+References: <20261217134102.1002987-1-razor@blackwall.org>
+ <87h5gb948d.fsf@toke.dk>
+ <d3d161f5-7c89-4fc7-a3ef-13cfae7777ef@blackwall.org>
+ <773ff81d-5181-4c3b-8e2b-a0ef81d5b603@iogearbox.net>
+ <DNOIW6HT4TB2.DWSK4D5EEFRG@gmail.com>
+X-Clacks-Overhead: GNU Terry Pratchett
+Date: Sat, 19 Dec 2026 17:17:29 +0100
+Message-ID: <877bh5ckiu.fsf@toke.dk>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,49 +70,85 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-On Fri, 11 Dec 2026 22:46:20 +0100 Przemek Kitszel wrote:
-> The size of a devlink resource set by the user takes effect only on
-> the next reload, until then it is reported as size_new. That does not
-> fit resources that the driver could change right away, like the RSS
-> lookup tables, which ice hands out to its PFs and VFs.
-> 
-> Add a configuration mode (cmode) to resources, reusing the values of
-> enum devlink_param_cmode. Existing resources are "driverinit". A driver
-> may make a resource "runtime" with devl_resource_runtime_register(),
-> then DEVLINK_CMD_RESOURCE_SET calls its .size_set() callback with the
-> validated size, which applies the change synchronously, or fails it
-> with nothing changed. As for runtime params, the driver owns the value:
-> .size_get() reports the size, so it stays correct also when the driver
-> changes it on its own, e.g. when a device reset restores the default.
+"Alexei Starovoitov" <alexei.starovoitov@gmail.com> writes:
 
-"driver reset restores it default"? That sounds like a odd thing
-to support. If it's something you expect to happen routinely the
-user config should presumably be kept. If you don't expect it - 
-re-register the resource on reset.
+> On Fri, Dec 18, 2026 at 06:50 AM Daniel Borkmann <daniel@iogearbox.net> wrote:
+>>> Alexei, Daniel: any preference between keeping the tcx model and Toke's defaults?
+>>
+>> strong preference on keeping the XDP model consistent with tcx, it would
+>> be very awkward and confusing when mapping programs from XDP <-> tcx if
+>> from uapi PoV on one side the _PASS semantics mean _NEXT. That libxdp has
+>> chosen to establish such convention internally should not dictate the uapi
+>> side given as mentioned this inconsistency will bite everyone consuming the
+>> two attach flavors outside of libxdp, and I'd rather prefer if this can be
+>> resolved in user space on libxdp side internally; you mentioned this can
+>> be made configurable inside libxdp so I'd go that route or alternatively
+>> if you make libxdp expose new APIs for multi-attach case.
+>
+> I cannot say that it's black and white,
+> but keeping XDP mprog consistent with tcx and netkit
+> does make sense.
+>
+> It forces each bpf prog to think of multi-prog setup.
+> At the same time XDP_PASS being 'pass to whoever is next
+> whether it's next prog or net stack, it's fine'.
+> Also makes sense.
+>
+> I'd like to hear more pros and cons here.
 
-The size AFAIU is user config, we shouldn't lose it, and if we do
-there should at least be a notification. Odd stuff.
+In my mind there are basically two different categories of users of
+multiple attachments:
 
-> There is no size_new for runtime resources, and occ is still the
-> current use. A runtime resource must have no parent and no children,
-> as the sizes in a resource tree are validated with size_new.
-> 
-> Report the new DEVLINK_ATTR_RESOURCE_CMODE for every device resource,
-> like params report the cmode of each value. Port resources can't be set,
-> so they don't report it.
+(1) A single (logical) application splitting its processing between
+    multiple programs. Here each XDP program is aware that they are part
+    of chain and can make decisions about whether the chain should
+    continue (e.g., "this packet does not need any of the processing
+    later in the chain, so skip those and go straight to the stack").
 
->  typedef u64 devlink_resource_occ_get_t(void *priv);
-> +typedef u64 devlink_resource_size_get_t(void *priv);
-> +typedef int devlink_resource_size_set_t(u64 size,
-> +					struct netlink_ext_ack *extack,
-> +					void *priv);
+(2) Running multiple independent applications on the same interface.
+    Here, each XDP program neither knows or cares about what happens
+    after it is done processing. Typically, the XDP program is only
+    interested in a subset of packets and either drop or redirect those,
+    passing everything on.
 
-The priv should presumably go first? I guess these callbacks don't
-get a devlink back pointer because the resource may be owned by a port.
-But still, priv is the owning object most likely, should be first.
+For category (1), splitting PASS and NEXT makes sense for steering the
+flow through the chain; such applications are generally implemented by
+some kind of chain calling today, so that translates.
 
-Since we're adding 2 more callbacks it may also be the time
-to create an ops struct..
+For category (2), XDP_PASS is already used to signal "I don't care about
+this packet, pass it up the stack", and multiple such programs can
+semantically coexist just fine, except for the single-program limitation
+we have today.
+
+There's a substantial number of existing programs in category (2) and I
+think the multi-prog mechanism should compose with those, without
+requiring a flag day (so we should be able to freely mix applications
+ported to the multi-prog aware API with those that haven't, with
+arbitrary ordering).
+
+Since both modes clearly have value in different deployments, how about
+we just support both? An attach mode flag (BPF_F_CHAIN_ON_PASS?) can
+select between them, and dispatcher code can chain or abort based on the
+return code and the flag; this seems quite straight forward and
+self-contained, so not something that will be that burdensome to support
+down the road. We can introduce the same flag for TCX attachments[0] to
+make the API consistent and be able to reuse the same multiprog
+dispatcher later on.
+
+This also has the added benefit that XDP programs attached via the
+existing APIs (whether netlink or bpf_link) become just another program
+in the chain, attached as if it set BPF_F_AFTER|BPF_F_CHAIN_ON_PASS, and
+mprog-aware applications can attach before or after them however they
+like. It also becomes trivial for libxdp to interoperate with mprog
+attachments (we just set the flag).
+
+(This email has already gotten quite long, so I'll reply to Nikolay's
+mail separately.)
+
+-Toke
+
+[0] I'd prefer if the default was the opposite, but since we already
+have the "pass short-circuits" semantics in TCX I guess that ship has
+sailed if we want to preserve consistency.
