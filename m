@@ -1,114 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797668455;
-	b=cnePvfQyYSqNFg6lL1v3X0SdACGGXB9ahSU/y2rI1XUT0SCpAmcXMzBE31Z9wXfBE3lS
-	 MByeqi1MKPSDMLDNlXwF12eL3C7SZFqD9GCMIV9zD1TT9LmNfqNKRTD46gZg16sJzqtTe
-	 K1JoQVuK4PA42ieOZUihRASS0K1sQGSZnjU5qNI0YGcANJPjcH6wE3S3Hqixp4RZq/yHG
-	 cpz9j6ia1HcphCGxRn9vnoDNRtyJvu/9Us42YSjaOaH96b3iTgCwbg0nrP2fQ8A0R+5aF
-	 RZOLI7rTq91hfM2pEqYUTAml2KxLtbzGL68j8+ewlIh5YbrWYoQ+YX4k/In09wY8r3g==
+	t=1797668700;
+	b=gdnYVGwv8rEuqdTufpcWbAGHpvfV7IXM5lcwpOOGNydJQ5z4H9xwxRShB92KMwV94akX
+	 nfmRPA1Q1RBGzvbg+s/K7kVXtQDMURdLscQ/pUAGHLF9Yq9MdTTxZqR1jYHCJr1jjCDro
+	 CYiaeCWI2bZfuDgqptf1P6KWOkGrul8VjtG4x6+KrJfFFIL1zWqjayRRX6XoV3q2xG0rj
+	 jwCk7938tbf00TAOaA07WNtavomqesTInap7Dljxd6Dch8tQl4wKDKoer5xzQZJrBpn9p
+	 gTwuloRmSpxxAWDf4dfzgI7MphpdlXsfM9khiSYGgoOx+YpzAnDrAit2kDIWGZNLC0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797668455;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UsORHcCefcHqD/f1BmeQwNdinJWrkQVHtpQuIJjZmYk=;
-	b=L8pytYHdsDzUg+ejj9hWOZF5sX17E3+gLJTpz/Cfb1BPQaGd2HE6I6BnWi2665mHMifb
-	 HEY+qi5McG0EtoD32qKHlAKq+uUkL42xfRfX+MGAdxh6/VNEUBtEQYDnM4mUgXZ9Msor7
-	 LIcapvVN+mOVILuBEMZzIEdjx9uE+AlXUftC4diZnDXX7vKWJv1M5ZAvCTA0BpysKyxkr
-	 FCTsz/n5qWeMpjF+rQ0Zw/5qv2ZYMM5bx8SNnwl7wcXJdy9suD3lo1IKGtAM6xWRTFTkJ
-	 3of7ekH2L/F5EJwTvSukM32REI62undqWBtxweQ4CLqwT7nZS10I6mAG3en5FhqSC0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797668700;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	b=fykffPuQB2XSgaP36ArTc+E0diha44tqhf0w7z1rTW2rZm94yXIwwUSkPRJl/BYaElOp
+	 csOolAcNCKp5xc5DvEs0Hut+me2c8pD+brZSzfWeLAnWTk7ZrqD0PVOlRDTBX3aUk00Wg
+	 qtY/ATeGPir7VUdSrRU+EDpaoLIdktzaZlai4wesfiGlOqSmwO4qM2BJrfyT8Y36b/CYt
+	 qWRZ7bS27g4Zm3585RxEiIKnejPPHSfJBcAvNo8U+5VJdII585qQrGk/MDzP816fDGUFR
+	 0AfsDbZ3Ni+cQUXAZZTztQ/EhpceCVIbLFcAB/CSDW7y9H/X6RvbzKR4L4cnPAVu5Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZlrWUKj5;
-	arc=none smtp.remote-ip=74.125.227.136
-Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XVJF+bZo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F258F606A331
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 08:20:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F258F606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE4A606A32F;
+	Sat, 19 Dec 2026 08:24:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZlrWUKj5
-Received: by mail-pj2-f8.google.com with SMTP id 98e67ed59e1d1-3b997ce4123so775161a91.1
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 00:20:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797668454; x=1798273254; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UsORHcCefcHqD/f1BmeQwNdinJWrkQVHtpQuIJjZmYk=;
-        b=ZlrWUKj54FgLgVFNJyDSYvWQbz5fZ//FF8b6CMNSImPb67St9qs7Lj03pyhc/Ln5sc
-         ACWwhNHK9PX6FH7ICkVjFHOzrK6ia+0x8CER2BHYM9PecTdwlDVlrcp00ACx7Q35yG7Y
-         gjB469cAMgevdWQI7p97oHaHKP7Y/6TA+gD8PGI74kxKHA/5b+EUQars4rUjSB5OzKF4
-         4xu5Xg/om9UTLgEPwXVzlQBOW7p4PMYJlwfobWt3qm+WmKspFvOOZWq4jrXOFVad5aGY
-         HX8k6v5453E66DnihIdfWsC40vBwSQWUBH9kvzy1YEQI7IMTGGr4EpfLy8ST/OVlQfLB
-         C3wQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797668454; x=1798273254;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UsORHcCefcHqD/f1BmeQwNdinJWrkQVHtpQuIJjZmYk=;
-        b=vBGmJyJGmCMvImd5NhIY11BKOHohELdixC3stWEDgfBoFokALClNRkJ1M8EK4cp9/W
-         lURNoObvzyOZQmMy2hO71iRle+6MMXT16J4scKGGpy57/e33E8Fv6ELPCuzod2OfOO8N
-         aFVxeUf3pw0FFBp+JdOxFp6ElXRfdWN3X5Xlk9674V/S1So7zbjjcWxsNCoNQ+/9de+g
-         jTS6akcdYUuZ2gIo4lAZdxHlAvlO8uwJ5ltmzrXFXGPGr739iY0f+lg6XDWcTr5T5rUC
-         rEi4HY2twIVH90hk7jaPP+fR3aZUyzZYHkrZTMhyoRzFOg/8/kingjXGy4zyQZMQQnvV
-         UeWw==
-X-Forwarded-Encrypted: i=1; AL+hErFbJA88iQYuWcJpBT1hWuggP+78RUIxG3Rab3gtEZFI8gupfz6s5sAn424lq71PuK32CUIGBN8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGBy1refJY3wcpE/fmJdCSL/EbyucNcpwFXT7N1tNqPmD1+HKrS
-	f4k422uveuZxDodya+KqgU2BTbwnnwsAnmh0pWB4xdrn4Ow1eUOZLjZH
-X-Gm-Gg: AZFdTZeAznn4ES6yO6yIUZllJE17dDvpFPjTTve5wv7IKyD6BV3pFNN9TeRc5YhVe0d
-	2HiU527bEu5bMhX3A3dZBYHuj0zOJYENuQa5oDSBd+Es3nOoAGfv2i1VOWE2P0qf3UwT3d+UyNV
-	lx4vGnuHb4QtUMZ/QKjksrI/y8PUDA1akGjR6rArKKCPZphBYHYBppgiu0FCC30O99XDGQ5WcsU
-	0/EmoCS9NIG4dPVgLMtt/ODya4uNsUjugBx8m+pt1o27ctJk0K6/PrX/Cg2XunxCgw9Wv+8PZ7S
-	eoL3VDV0MbDRREyi7H8H1xpqxJXlJvZWhDpbhq8E1VTu0Ooprk3tqKa7aXJXF2/AytQH36gGsgo
-	8JedZ4W2Bj9hTifg0m86US4cJ9zBXOMHr9PPbwMB+eKntzmf1HR02fXGmtLxev14S+AZC6Vqyf+
-	N+2V40+i0v+xZqUe/QH++D+dlFuUkmw8fXUudcfcM2VHFpXPH07TjjdhFldQBQ1AfshFssXGDux
-	92/x8K/mCWGCyPtlpx7UPDxgD9A4qDZe5tkFFdlJ3uERr+nXW4759MmI0lwAYGhaj36VktdzCf/
-	XsAuJFAUVzFpJy5eQ5oFIF/PU+sURtKcvL3OtL9b2XFTmxTjoiaJHhTO738oJnrJ7PWhn8mDIFZ
-	bZeDN
-X-Received: by 2002:a05:6a20:7490:b0:428:34f8:a58 with SMTP id adf61e73a8af0-42cb3a93921mr1221343637.2.1797668454302;
-        Sat, 19 Dec 2026 00:20:54 -0800 (PST)
-Received: from amax.cluster.local ([115.233.223.43])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d142a3dsm942042a12.12.2026.12.19.00.20.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 00:20:54 -0800 (PST)
-From: l1za0.sec@gmail.com
-To: joshwash@google.com,
-	hramamurthy@google.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	hawk@kernel.org,
-	john.fastabend@gmail.com
-Cc: sdf@fomichev.me,
-	jordanrhee@google.com,
-	nktgrg@google.com,
-	kees@kernel.org,
-	eddiephillips@google.com,
-	maolson@google.com,
-	jeroendb@google.com,
-	willemb@google.com,
-	pkaligineedi@google.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	Haocheng Yu <l1za0.sec@gmail.com>,
-	Yihe Zhang <l1zao@zju.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] gve: free XSK buffer when DQO redirect fails
-Date: Sat, 19 Dec 2026 16:20:30 +0800
-Message-Id: <20261219082030.725312-1-l1za0.sec@gmail.com>
-X-Mailer: git-send-email 2.30.2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XVJF+bZo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83A781F000D9;
+	Sat, 19 Dec 2026 08:24:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797668699;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=XVJF+bZoPlTbIERzSiGz/2XntpavqH86OdMyiB84qYttml8uG2PKJkwcaQZLkD66t
+	 4K3dkiySlc0tyFN11z3Z70xoCiPJxtaC0PO3A2rMDhq20VLTRBVHw90FfFuoRyvQOn
+	 VgQLdp/pt0qgKrT5lAWhDp2Nk89/KefeBo/yFmQrCUpDbjhImBOagNYlkzoSNrXfCH
+	 jfyE6KL4/1IUMEP4HxASybkM2EHdVhTC/zrXZNZYo+Yvpc9Mc3yrT2dI1m42MpBiJp
+	 j2yNXUEA0VjZ+rKtFGeij2UWcC3UsqLTJ1WfX5+9tOrEbjA9YOvXnx3EKrP55zyvW+
+	 EnnEnpvkQrllg==
+From: netdev-bot+sinfo@kernel.org
+To: l1za0.sec@gmail.com
+Cc: joshwash@google.com, hramamurthy@google.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, jordanrhee@google.com,
+ nktgrg@google.com, kees@kernel.org, eddiephillips@google.com,
+ maolson@google.com, jeroendb@google.com, willemb@google.com,
+ pkaligineedi@google.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ bpf@vger.kernel.org, Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
+Subject: Re: [PATCH] gve: free XSK buffer when DQO redirect fails
+Date: Sat, 19 Dec 2026 08:24:58 +0000
+Message-ID: <179766869808.382735.6722072224640598624@kernel.org>
+In-Reply-To: <20261219082030.725312-1-l1za0.sec@gmail.com>
+References: <20261219082030.725312-1-l1za0.sec@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -118,40 +67,30 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Haocheng Yu <l1za0.sec@gmail.com>
+Hi!
 
-A failed redirect leaves ownership of the XSK buffer with the driver.
-Returning only the buffer-state descriptor leaks the UMEM frame and
-eventually starves the receive queue. Free the frame on redirect failure.
-Keep XDP_TX error handling unchanged because it has separate ownership
-and conversion failure cleanup.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-Fixes: c1fffc5d66a7 ("gve: implement DQO RX datapath and control path for AF_XDP zero-copy")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
----
- drivers/net/ethernet/google/gve/gve_rx_dqo.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
---- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-+++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-@@ -687,8 +687,10 @@
- 			goto err;
- 		break;
- 	case XDP_REDIRECT:
--		if (unlikely(xdp_do_redirect(priv->dev, xdp, xprog)))
-+		if (unlikely(xdp_do_redirect(priv->dev, xdp, xprog))) {
-+			xsk_buff_free(xdp);
- 			goto err;
-+		}
- 		break;
- 	}
- 
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.43.0
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
