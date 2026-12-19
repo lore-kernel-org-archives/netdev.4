@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797655727;
-	b=ZQe73VjpvSn2wT8Us8XwxJ2VF1Rrz+b9OsZfPXs/nRxmQ4/HVebriV8xL5TSmWJpFchq
-	 4DeBevZI1O17XhMvy4+vBZyk0Zh9QlMwV1eSGffQLUklAs/lcFdxpi7Uu0RFGq1Dojk56
-	 e+zw8v0FPM3aYD5KVMTfQUtfguX7ammPBDkdJE9XSOiti4xs4UPMIed0iIxJHhE/bAmk/
-	 KvWdgzr1sQUuvK/wu8cp9k77hP4xAkKabPIK2DL8T+6OeNsoGfQyPuyAJsQx0Rs2seI6E
-	 TVUIjq2CjAHtEN7JKfjYw5K2XcPiyxox1hS6hYBPtQzEQdmWU4SmBVbAPsblF5BZY5A==
+	t=1797656087;
+	b=076GpmNwmemOrrDMSJ1sR7n3dl4O3pRe8ZgcbbZjpym/7HchenSVaATG22WV6CssbsES
+	 ZwT73FUeFVY5B/31GC2w9I0LDWnnIxfLq7zhh2N7BA8cjCf7P8Pt8pKE1BQJmmtlrBzUl
+	 LLJm33hF+fY+gWjXUExtO88KjPcW4DO26UDD1cozu3Jy9gCvSTIspfnOFi0raoV6y2+vC
+	 B2wBOs6hETyhdNEw4oSSvidpNfsosvqva0MNp5Ob+/ipr2b95XEBEEbaI9Sxy3nIBJx2J
+	 lMpq1yPaB9WzJszzKKKKNGFHTH+FmwZtULQxAj2hayPOhK4ZV90fr3v7I1NcIe+hppg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797655727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797656087;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
 	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=peMX/BbQBLXPtZwjl9x3eyc7dKcoK5iNuroD5xIBbsvax7yfzJTzy3J75RxdfYOA1Di+
-	 FfDhPML+/DxxeJOFNGBHtk6a4caqNjSjB2g6DCaeitoVvyMHrnCwF3QxfhTCXadZ0qKIg
-	 6LexD5VBIoHvo4f8uV9Sl2bEv/w34h/I496/ni28PR0IneDTaQbpa2aiSt4duKj5WufXN
-	 fkhPQCdUYvsHwzPSXRmlJk0oj45r/lqCZrZMEu2/7Bb29eyxu13viA+rEIurfynMuZVcy
-	 Lk0kz4xMmjsCSwXnHyTM4gWyMbObwqhtzcPZ7m4TqUOv+5kwY8f65bJR4mS4/4GwHfA==
+	b=Krdjg5uzW72caF01JLxhxLXgVo2ErHpXSfQbuXq0MX8/hKs9C2b2Dl1nmcl2dmHTTbwY
+	 +mxPbN5tzmhYi6de47qfZlobfa2tzoOTY2dmhjOwdQXTdOH8wSTg/y35D+1PfwblSMVFB
+	 WuQWBTY9GLQ26QZgefIXs+HBPriNTKtTj6TY9m/NRDLF6IYQL1DyJBT5fGLDioFgWpPyo
+	 OIGDQT3BsH8+iLzVM/it6p8Tb4uW1/ptNL3V7k/k0OOyXGqI2omCMFib0o2FP/PN/8oDc
+	 A15igl9CDhxL2YOg+Pl7Nd08VSDJaxumxFaFgSnbCymIWrs/dS6jUkSQLxXG8oIICoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eaQcOlRF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P0CelA8T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CD1F606A332;
-	Sat, 19 Dec 2026 04:48:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4DC4606A32D;
+	Sat, 19 Dec 2026 04:54:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eaQcOlRF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 565B61F000D9;
-	Sat, 19 Dec 2026 04:48:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P0CelA8T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3DC01F000D9;
+	Sat, 19 Dec 2026 04:54:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797655727;
+	s=k20260515; t=1797656087;
 	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eaQcOlRFSl1aj3XGQxG86Qh5mBgvMViC5cLRx28cPmXuEPpidcbU6CnfEvcTYI4RD
-	 R80we5VwadTcy38kK6WU9Otvwexp4bDhsfOUbXtihZEGvkQ7sO3rYcNECCnsLMnh8r
-	 IRtSxElbzkIjFtAdai4ldqb15tTzgDd8MPmgZORhDZbniupohe/cU6aAg+ihtUIXAh
-	 eVbWdJT2gzqsK6xiGscyofN22TPbo+gzxyTRT4h6mT4lMh5UmNOKixkbhjKWNVA9kq
-	 kGuBhPznxhbeRpTcLVJK0STN2Pvgte3CfSZb0I7IUYoRrdxBcG58E3GFDUcpFOfJVP
-	 wh93DevcujxnQ==
+	b=P0CelA8TLduiE43SAF90KcYtEWNMi0AtRSn89HQ3V3qcrSwmtjRjf8+XMaalhClFz
+	 38z124pUEdQSL6z0AmQ4GQO7YWPGVxA3HzsvTSXsVONaeC26D6Z/oTVd21hDhkFD5K
+	 geQWgOotl1/k/vqycNl8DSbxZXWrOtq/tNZ0Y06bf89YmxdxX7pvWIzg7u93bfgGBu
+	 SkKlArIq1Ox7g/+GOPgofJUhJ7ychZCl0AtStc9FU2sfVn4gqUP1h1BpjF0fBPgumz
+	 gBZNx3z/TUnpAadRTGkQmRirMGNpaW4cTpNyCdT9fzO8kKR5KEgwcccSMcx11z45DI
+	 soa5WY+PQvPCw==
 From: netdev-bot+sinfo@kernel.org
 To: l1za0.sec@gmail.com
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- linux-sctp@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, Yihe Zhang <l1zao@zju.edu.cn>,
- stable@vger.kernel.org
-Subject: Re: [PATCH] sctp: include the last complete chunk header in OOTB scan
-Date: Sat, 19 Dec 2026 04:48:45 +0000
-Message-ID: <179765572588.382735.10520326073756202851@kernel.org>
-In-Reply-To: <20261219044738.3926117-1-l1za0.sec@gmail.com>
-References: <20261219044738.3926117-1-l1za0.sec@gmail.com>
+Cc: cel@kernel.org, jlayton@kernel.org, trondmy@kernel.org, anna@kernel.org,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ neil@brown.name, okorniev@redhat.com, Dai.Ngo@oracle.com, tom@talpey.com,
+ horms@kernel.org, yebin10@huawei.com, linux-nfs@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
+Subject: Re: [PATCH] svcrdma: allow initialization when sysctl is disabled
+Date: Sat, 19 Dec 2026 04:54:46 +0000
+Message-ID: <179765608625.382735.7220328433113036104@kernel.org>
+In-Reply-To: <20261219044818.3929348-1-l1za0.sec@gmail.com>
+References: <20261219044818.3929348-1-l1za0.sec@gmail.com>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
