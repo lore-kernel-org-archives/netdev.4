@@ -1,49 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797707418;
-	b=Wn2FbhRgor3kDJffMGU3pbOwImFIflfX8YVelCmn0XukSxBfjvfYh1hK7Wb6iO+i1FCc
-	 Y6K3c002UBce4ZTy4oVPhAZu4CTjBDr7yKWGeUcVAboqpWhjj3VIQvMt3HcxkWS2WqGoI
-	 /Og6884BabxplY8O19kICYo6zApuAXmdduqufAeQubLMsfnXBboCEwELRxBJgLEJ6att4
-	 trsjOUL24G3x9ftscQEkUlq+HSC88QPVU+mZ9W+qt2D+RsJWsWtDFWYNzU372OTlb9+eA
-	 6dpV2n6niqiGtE1THOlvL9lO+WKXh6BQH6tIKKt4ygqtFaqImfTW23ZNaIeMUdafg3Q==
+	t=1797707764;
+	b=NDalxgY+Raa9iaufPly6miyU85GxgWRxqDDOArj/zdMMrKZUGQSk9gHFlE5PeBGITH4Q
+	 Kw9lzxywDuuVoiQgVbqlY2bJR4A5dkfh11QJmmZMQzu9eBn+/QRGZuhFqkjDUw4IynnGk
+	 i/pSREPWcbXzEyhoDa5TCV7NvqgdYQHEUZOm2TsF+eJVVrxd9T53QMJoI9emZVU4tt5LM
+	 /qsqGQ1BJsiTwUGp83XhEHZPCzTGcZfWkUwRwoyUobRnEEjC0x18aJQQHkwVqSS1URi1m
+	 VhsQY0VtFGj1qaYlanoucD5D1Sj6ZTKsrgc5rGq6rJ9QhsLqQf9OEAQJIFcsGbfc7lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797707418;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=JivdxF5QSHXLZYC8xlPFsW+kwWp14S3J3eajnwojOlg=;
-	b=lKQVu+TitVbFNjWrBY9sTB0mhG2EWcS4uWOxqZSa/gi0wIGdbMitFfYHajWVNHwR4uOb
-	 oAhPFJ3lCa45+AKio+Qf6l3NaedJg7MxvnsKSK6QzUGW6dKOS9ENxTKiAoFdccj5wu7sn
-	 tW9Ci3eAK1U6mwunJMg3Zu6WExXV/h+xPSDbyXIwwvONoytKkE6hRHRyMOy8FDC302GSA
-	 cvkS3DVd/2axh7UlSP60pIhIA9KIdklE9EZ1CVhkotMU/SmUxXH2yLBGuEtFVKOjOht8T
-	 qvNak5rlxp6qAJ0wHfo8dsqxUigMfCqpAAvpjtyzOXD1HbdQ7aqejfzTn0W0if5hooQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797707764;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=X6Wi8s9Rspyv4xzdNc5Tgzi970MH0QKBDi48zMJGVEE=;
+	b=JhMHtEZy+T4a2vLZFoJvzAyZqeE45ETOUb/Z+xnOBYVOaQ5Te0fBqYvYgwvfEzRWeeKN
+	 YrXnhSzJXir6GWEe28+xJVA5XROdk9DW/1HpV/NJVNxFxmgAxBn++5jCmRRYIorTkRPVK
+	 yYDkQbuR7RlxB4jbP26owhpnZx0/7R0y5zgz8U9qZj7dltqMrc02EFBNNQYEIC9EJlTVw
+	 BN1ItZcYIcolf/MJyenfMav1i60HDf3cr5jRrxIt4jnJIC0qVjKxP2mhgq+NCU3YtlehX
+	 HC/hM7/7XlFMSD2IFdrALvCV+YQZQUxkAwRiEZn5W509N31aK3Gd/a6twat9logNgxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BziT4SbC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=heapracer.io;
+	spf=pass smtp.mailfrom=heapracer.io;
+	dkim=pass header.d=heapracer-io.20260707.gappssmtp.com header.i=@heapracer-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pnn2Us2K;
+	arc=none smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F5A2606A339;
-	Sat, 19 Dec 2026 19:10:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55274606A333
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 19:16:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55274606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=heapracer.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=heapracer.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BziT4SbC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ADD41F000D9;
-	Sat, 19 Dec 2026 19:10:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797707418;
-	bh=JivdxF5QSHXLZYC8xlPFsW+kwWp14S3J3eajnwojOlg=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=BziT4SbC7fpERkLNIBfsx/AMr24YWz9zLsBluMb+L71MoKvV4RmoJfSNK9t4BPM17
-	 9NoQVfQNttFEF3Fv+l+Weq0/5tmhxB5dhD99mYp/iaaDt9xIBNX7yC3dYtFuAovQxK
-	 dmuXRd2WuJYGk/rDcexYG2v8jUx8MKMCc5tp9YhG0Iq5h/B2XTuo41cYqHyV6YOMWW
-	 0UesIQUhdYiPwSPhlxr7uNsaU1Zmncvz/wEzpGRr+NE0CwfVoQ9rRxN/MQ8Ndumh5i
-	 S5d3O9tCbvgzy7W3X7Oxh/XHL6BJwCBkgvUyPyDVLcC2/vcjhE3VMZ25KrFnqQrayr
-	 7IVqI/8inMOcg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FCCE39D0C3A;
-	Sat, 19 Dec 2026 19:10:18 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=heapracer-io.20260707.gappssmtp.com header.i=@heapracer-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pnn2Us2K
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-92472350cfcso378946d6.2
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 11:16:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=heapracer-io.20260707.gappssmtp.com; s=20260707; t=1797707762; x=1798312562; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=X6Wi8s9Rspyv4xzdNc5Tgzi970MH0QKBDi48zMJGVEE=;
+        b=pnn2Us2K4QxsatPO7wTBGxcR4rsiFQQ9w94l1goYnRhc98R5SC3mUBl36iPajpar8e
+         tMZlmKb7E0UNWGNiAfFMsdhUXBvrQJmwExJx5iolZJNuxC+ijW9YIG4ksQGnqxlnRTCS
+         7f6JkJkMbUnD+o2m1eqlnLwLnCEsT0HiKhYJOR4XoCvabJtPHUATLXvPV9mgaq151Uue
+         8mHGx28rzDH2q7VY9a9/GhzPbT5gQfRF5FY5IgWq3JCWcU4yBODpp4EpeVnHuJZKBRW0
+         ZjLBAe4w0OtVSi3w+1RNrKqGqNtwfeLExF23QMEWgYYG+mfIqGKMgIFMBh0UjVn0nNjf
+         6xvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797707762; x=1798312562;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=X6Wi8s9Rspyv4xzdNc5Tgzi970MH0QKBDi48zMJGVEE=;
+        b=qrlHGtO3+RyDQWK0UvWj6EjkI3OXZFiG9ItpyanGSS/ZgXe3Zi3GzqPvzN3GgWo9jh
+         eApbjynq39n9pw60s5CsSYA8HqYYBSMFSN+iT0TfMy0ZMmPLtxkvLuzzOp2PVTJWlQgZ
+         tM3gAKxRpVQi8+i4V8lau+U5Q5laEauj3UzbPuhTyiLRAdx/TL4oyAomUMwSnouRTlfG
+         G9ItapjAZr5XxxGPVSth1Z30xUf6BWh/P67/BALsruG5356L0v1GoPyj2mTa1HkAODrL
+         +277ENMQWRGN5T7n8g4xfzx7o1DAAfOSxrKOLH2eIjIDeZjqkqCDq9SRuZlKQU9ymeSE
+         xwow==
+X-Forwarded-Encrypted: i=1; AL+hErF6L2X9r5Hd3aCXEdguGOZ6rRAb4r4a7uwkoAwu2MQsvjv+fMnXUwaQQJW+d2W4vaAXstm9IB4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFBrZl/P+fH9PvYfYclH1kMRpUxQ7GtxYbxOrRprHebtovrFqId
+	fZk6Phxeja91nqLSgo4ipPoCbsAgOWXLku9xGZYuFPlMsF6S1Y4McEptGcSVfvDl3mpP
+X-Gm-Gg: AZFdTZfk2G8Fj/5da9lZAwzQH8kZFTVjfU6YHba6BZPvJR8zt939gJtSxNJ2vGTMtyR
+	8XV0uBREYK/EBau+l+8WN1QNUvNBBQLapCPzPNMPtfoVO+/NDkcRAvSfHzY8vfnKwZk1CxjiMT7
+	I9dEN4JoOHHSLtcAbuUQNbBGdb/MpOIMVGSSoBuNhyYqJ3MeUpLFB/n4QqcNxCJBJ1WgqcBpyTO
+	thz8GKW1TbB+1K3v6jC+MoF1EwQ6oNhSNr1B13O20nUfZd+wNor+g0sY92TNJaD5tdcabbr8rck
+	CMQGuTra7IgStzvZn6kyKAgsR7NWGTV6dNhEmiwtV/bP2mII8mBlMqMrVLGMoF40eIOCxDVRqg1
+	6mlKkML4VHyog1xEzeXjwFWfUOrftp86GeBCoMms/glD+ifkZJC9ku82nixVdBu7L5Fmp5b/9SH
+	Q+dZ04KlzjM3lFEoLipR9eTrbPtBQksCYp2s/XrIKj4QruNfLHTl9ySelsofWSKtIHJ0TNQMbi3
+	6D//2mJNJLRR32cJIcxsREL4x61zOCbVJa47hVnuyyVou0044vHnfJr3OPQYY9opS3P08qErv0P
+	dfmSMQCcjGov2QoStSbz3/WNnPGCaQ9jVgltW8TF+llZXKnH31NoUw==
+X-Received: by 2002:a05:620a:a883:20b0:94b:7909:b201 with SMTP id af79cd13be357-951e0a9d427mr403687585a.4.1797707762137;
+        Sat, 19 Dec 2026 11:16:02 -0800 (PST)
+Received: from heapracer.io ([152.232.133.162])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-95262f128dasm110981985a.31.2026.12.19.11.16.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 11:16:01 -0800 (PST)
+From: Xin Yi Hsu <xy@heapracer.io>
+To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	Kent Overstreet <kent.overstreet@gmail.com>,
+	Wyatt Feng <bronzed_45_vested@icloud.com>,
+	linux-sctp@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] sctp: clear stale outbound stream state on shrink
+Date: Sat, 19 Dec 2026 19:16:00 +0000
+Message-ID: <20261219191600.90451-1-xy@heapracer.io>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,74 +104,86 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next 01/15] can: gs_usb: gs_usb_probe(): fix return
- value
- check of gs_make_candev()
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179770741699.2441635.3449780598893848960.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 19:10:16 +0000
-References: <20261215115321.429216-2-mkl@pengutronix.de>
-In-Reply-To: <20261215115321.429216-2-mkl@pengutronix.de>
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net,
- kernel@pengutronix.de, lkp@intel.com, error27@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hello:
+When outbound streams are shrunk in sctp_stream_outq_migrate() -- either
+when INIT-ACK clamps the negotiated stream count in sctp_stream_init()
+or when a denied ADD_OUT_STREAMS request is rolled back in
+sctp_process_strreset_resp() -- two pieces of stale per-stream state
+remain behind:
 
-This series was applied to netdev/net-next.git (main)
-by Marc Kleine-Budde <mkl@pengutronix.de>:
+1. Since commit 2075e50caf5e ("sctp: convert to genradix"), shrinking
+   stream->outcnt no longer frees or zeroes the removed struct
+   sctp_stream_out slots.  Slots previously marked SCTP_STREAM_OPEN
+   during initial setup retain state == SCTP_STREAM_OPEN as well as any
+   mid/mid_uo sequence numbers (affecting both standard DATA and
+   interleaved I-DATA streams).  A subsequent ADD_OUT_STREAMS re-exposes
+   those slots as already open before the peer confirms the request,
+   allowing DATA chunks to be transmitted on unconfirmed streams and,
+   for non-interleaved associations (!peer.intl_capable), setting
+   stream->out_curr to one of those streams when a fragmented message
+   is partially transmitted.
 
-On Tue, 15 Dec 2026 12:49:32 +0100 you wrote:
-> As gs_make_candev() never returns a NULL pointer, don't use
-> IS_ERR_OR_NULL(), but IS_ERR() to check it's return value.
-> 
-> Reported-by: kernel test robot <lkp@intel.com>
-> Reported-by: Dan Carpenter <error27@gmail.com>
-> Closes: https://lore.kernel.org/r/20261130164854.GxDvgW5x-lkp@intel.com/
-> Fixes: d08e973a77d1 ("can: gs_usb: Added support for the GS_USB CAN devices")
-> Link: https://patch.msgid.link/20261215-b4-gs_usb-fixes-part2-v5-1-17f566434baa@pengutronix.de
-> Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
-> 
-> [...]
+2. sctp_stream_outq_migrate() drops unsent DATA chunks for sid >= outcnt
+   via sctp_stream_shrink_out() (without calling sctp_sched_dequeue_done())
+   and frees/clears their per-stream ext via sctp_stream_free_ext(), but
+   never clears stream->out_curr.  If stream->out_curr pointed to a
+   removed stream, the next outbound dequeue with a non-empty
+   out_chunk_list on any stream scheduler (FCFS, RR, PRIO, FC, WFQ)
+   dereferences the stale stream->out_curr->ext, leading to a NULL
+   pointer dereference or, if a fresh empty ext is later allocated for
+   that sid, treating the empty ext->outq list head as a struct
+   sctp_chunk (list_del corruption).
 
-Here is the summary with links:
-  - [net-next,01/15] can: gs_usb: gs_usb_probe(): fix return value check of gs_make_candev()
-    https://git.kernel.org/netdev/net-next/c/cc17d4d49740
-  - [net-next,02/15] can: gs_usb: detach all interfaces if usb_submit_urb() fails with -ENODEV
-    https://git.kernel.org/netdev/net-next/c/d9f4c4b2d3bd
-  - [net-next,03/15] can: gs_usb: gs_can_start_xmit(): mask invalid parts of CAN ID before sending
-    https://git.kernel.org/netdev/net-next/c/72e838605444
-  - [net-next,04/15] can: gs_usb: gs_usb_host_frame_header_valid(): drop CAN frames with invalid DLC
-    https://git.kernel.org/netdev/net-next/c/23a8b18defdd
-  - [net-next,05/15] can: gs_usb: gs_usb_host_frame_header_valid(): move gs_host_frame_header::echo_id checks here
-    https://git.kernel.org/netdev/net-next/c/a96b903227e1
-  - [net-next,06/15] can: gs_usb: gs_usb_get_gs_can(): consolidate validation of struct gs_can
-    https://git.kernel.org/netdev/net-next/c/121fb0b8d8e0
-  - [net-next,07/15] can: gs_usb: gs_usb_get_rx_data_length(): new function decode the RX'ed data length
-    https://git.kernel.org/netdev/net-next/c/ee427b79a653
-  - [net-next,08/15] can: gs_usb: gs_usb_host_frame_header_valid(): drop invalid CAN error frames
-    https://git.kernel.org/netdev/net-next/c/a9b8e9e0b2a0
-  - [net-next,09/15] can: gs_usb: remove unused define GS_CAN_MODE_NORMAL
-    https://git.kernel.org/netdev/net-next/c/cf8c26d94c2a
-  - [net-next,10/15] can: gs_usb: replace all GS_CAN_MODE_* by GS_CAN_FEATURE_*
-    https://git.kernel.org/netdev/net-next/c/db2185b3c59a
-  - [net-next,11/15] can: gs_usb: gs_usb_probe(): cleanup new CAN channel handling
-    https://git.kernel.org/netdev/net-next/c/20c4f7bfb58d
-  - [net-next,12/15] can: gs_usb: gs_make_candev(): reduce scope of variable bt_const_extended
-    https://git.kernel.org/netdev/net-next/c/34531739ce30
-  - [net-next,13/15] can: gs_usb: gs_make_candev(): sort evaluation of device features
-    https://git.kernel.org/netdev/net-next/c/dcb243cc677d
-  - [net-next,14/15] can: gs_usb: gs_usb_receive_bulk_callback(): reduce scope of several variables
-    https://git.kernel.org/netdev/net-next/c/82156601e2fa
-  - [net-next,15/15] can: gs_usb: gs_usb_receive_bulk_callback(): no need to assign CAN_ERR_DLC
-    https://git.kernel.org/netdev/net-next/c/0aed79b614c7
+Fix both as a single logical teardown step in sctp_stream_outq_migrate()
+for removed streams (sid >= outcnt): clear stream->out_curr if it points
+to the removed stream, free its ext, and zero the struct sctp_stream_out
+entry so it returns to SCTP_STREAM_CLOSED with zeroed sequence numbers.
+Surviving streams (sid < outcnt) keep stream->out_curr intact.
+sctp_stream_update(), which replaces the genradix, only runs in
+COOKIE_WAIT, where stream->out_curr is always NULL: no DATA is
+dequeued before COOKIE_ECHOED, and the stale-cookie fallback from
+COOKIE_ECHOED purges the outqueue before returning to COOKIE_WAIT.
 
-You are awesome, thank you!
+Note on tooling and testing: AI-assisted analysis was used to identify
+the root cause and draft this patch, which was reviewed by the author.
+The bug was reproduced by an unprivileged user on an unmodified v7.4-rc7
+KASAN kernel (no kernel modifications or fault injection).  Built with
+W=1 (0 warnings) on v7.4-rc7 with KASAN, PROVE_LOCKING,
+DEBUG_MUTEXES, and DEBUG_ATOMIC_SLEEP enabled, and verified in QEMU/KVM
+against the private unprivileged loopback SCTP reproducer with no KASAN,
+lockdep, or list-debug warnings (kernel selftests were not run).  The
+standalone reproducer is available privately to maintainers upon request
+(omitted from the public post per
+Documentation/process/security-bugs.rst).
+
+Fixes: 2075e50caf5e ("sctp: convert to genradix")
+Fixes: a5f8a90ac9f7 ("sctp: stream: fully roll back denied add-stream state")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xin Yi Hsu <xy@heapracer.io>
+---
+ net/sctp/stream.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/net/sctp/stream.c b/net/sctp/stream.c
+index 30037d0ca160..49d8bda80b3f 100644
+--- a/net/sctp/stream.c
++++ b/net/sctp/stream.c
+@@ -98,8 +98,14 @@ static void sctp_stream_outq_migrate(struct sctp_stream *stream,
+ 		}
+ 	}
+ 
+-	for (i = outcnt; i < stream->outcnt; i++)
++	for (i = outcnt; i < stream->outcnt; i++) {
++		struct sctp_stream_out *sout = SCTP_SO(stream, i);
++
++		if (stream->out_curr == sout)
++			stream->out_curr = NULL;
+ 		sctp_stream_free_ext(stream, i);
++		memset(sout, 0, sizeof(*sout));
++	}
+ }
+ 
+ static int sctp_stream_alloc_out(struct sctp_stream *stream, __u16 outcnt,
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+2.43.0
