@@ -1,102 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.35
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797685128;
-	b=XRcuIDzWfLpf6EChhYZvT1v5QcFnrC5xKDfZ4ZmNN/Sd72Yc152r/jL+xffDV0N495G9
-	 xarEaWeVc4nPJc0jB9nu3TNWzPZVVRmdl9q0WodVDWQ8ZuXVd2jWgmwB1Fbi/ysVSJf+2
-	 LJ4V1e6meqjd09rhhgE4YjMIvq7ZiuJkNu5Jx3C9jtm5zwvywBfdKt2RP/TdZR75/ucO9
-	 AXXHDTjzXgI/to5d4gkECZlqUyZ+hlZsrPhAHUXvVyZC38/S+nIdEp9r5kU5YpFudWpj8
-	 6gGOTcKW5mu7noifuxAWmFkKFSVeBsFllxpN6Sc89nQNaTg0O3R+VOfC9P3c0orW2wQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797685128;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=eKfGWbA2AIBQwjqGGtAURVkekTneAmSG37O0jcGV7GY=;
-	b=w9vvtHa2ZMmOQ0qtrbcdePRr5RYskSEZo5OMCXb4X4sLFBPQvU2fzeV9Jl9SJfk6ZTFa
-	 Eckrjc2NSh2qomNpqoX7QOXUTkRMFs3OAJyuM//yvlxS8+r09o7Cs33Xyyr9uGHyk6tOl
-	 LoKAStPe5Kiw9KL9T+diGS/P1otkNE1tcyKi6vKpFVAc6BRL4iPwJ9J8l2uHopCrYvqQM
-	 LXSqy1fP3KHu9qSPKddNIcybUrwxpQINZYJtPIwRG9cfXqsQaYd72x3QCbBlJrrXNn2++
-	 F57vQqutmslAUWjXufdjVRVkwtgbQ3OWqPZLjt2NE9uPocpTc1xQRkoFW5Qgq69gf8w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=opthpmkR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.35
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011035.outbound.protection.outlook.com [40.107.208.35])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=145.253.228.165
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797686113;
+	b=PniOQ668xieVKTPLf3YCBe3NijSA4gfjYt9La+DJP5VmDKHn9pWS9ptisABU4dvbp+wF
+	 /LHuhQuVRmW10WfjRfp+O6v73YM4XV2GAqr8Tn8zaWuESAEXFVtXleghEKFjq7KVXFokK
+	 67/PrvNCxeKddX7IhNCToHIjY+Zjl1VQwsTBq1CYYjrgvbp4K7PpmiMAA+IwWnfSdrxyt
+	 9nMfV3xKGrpX1BbOc+ASc3coFrvjDlv3J52tmfhYC/RX+88+5o3+sDrB99vjzZ9/RG4v4
+	 ljj1g4VnnauRicG1hrXcv2zdM0HOO1NfqsabuCHE4beLCHUf9XTEsB7+li/3nnXihxQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797686113;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-purgate-server:X-purgate-type:
+	 X-purgate:X-purgate-size:X-purgate-ID;
+	bh=CnISrz67yUIZINnCy03OxE3UPlmeYFUWTBrGEEYsJxk=;
+	b=qlemG8kBrJ01phFshno0JPqOZBdBCxis6TRK6zvRG6Rlgp4n/ld34wwwtWcQebovrJYw
+	 /EczwE7L3g0yKs13sLVLq4Y4j4Uj8CjZhj6eb0sMK+fR2JnAhAmXDV3qn7ys2CHNk0eSh
+	 EeAB6vYtS3ICCmUiWyscBJwjLqJtQ/lr4IPR+QauEFM+N/hDZ1gelL8FPsDYDOlTzs8CK
+	 p4AQEbW35jJOV9cMBYngVl/N45Ss8Zs4EwQc1p2SKQyMrgx1bAFOb4+2IgkM3xw4uVap8
+	 zI+FP+N1xJGNl4Fv73xV0kY6MO7+xMhighvJkwRM7RnT1LkZ6ZWc7GeDOU3/8ZQOz6A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arcor.de;
+	spf=pass smtp.mailfrom=arcor.de;
+	dkim=pass header.d=arcor.de header.i=@arcor.de header.a=rsa-sha256 header.s=vfde-mb-mr2-23sep header.b=ei9TwS1q;
+	arc=none smtp.remote-ip=145.253.228.165
+Received: from mr5.vodafonemail.de (mr5.vodafonemail.de [145.253.228.165])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4AB3606A32F;
-	Sat, 19 Dec 2026 12:58:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4AB3606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 988AD606A333;
+	Sat, 19 Dec 2026 13:15:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 988AD606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=arcor.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arcor.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=opthpmkR
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=V2ZZJKFNyaGot+noWepf23Nm0lDqwpBSR+lJIuHSqEeWEOXsWU6k6R0Xy8FsfryXGuCLlQiG7+h7Jcnh95nWi7B84rjuCugnyj96GvsM5BbcU5grZoJFjcpvvfo62yYJE6HxRXKWHU+MfuALbC1zTfIMxiqoo55w0XNMRaRH1DoLa9Hyahh/kxg4mwRvU6Rh7YRf52Mki+K7Lu5F8jKh5HB7Z7JGMv7TFtPkL5WKSlrjWRdT/u3Z+Go95NyAdzRkbwM84oLTcIySeNJ13hLrpusvnMKhzXX2vn0Wxv4xjQeO8gsUDpQ2yMFExIfbchqB5A97oQAKCxj+7xR1A3FSsw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eKfGWbA2AIBQwjqGGtAURVkekTneAmSG37O0jcGV7GY=;
- b=pS68iESS/tolI6tNu2r+BZvNBwfvH9ij7pTBWQsaLAVCh02mqfxso0ZCIIh9+5sKPxavn6oysuWfPnJ6ZtAHk4d+6fdeUAWAqZ8B/AyO6hPB34vpLaOsKfhijq5RLsyyfc+k2v7yN0Ap4i8rG+i+QyT3O7fGFTc80jgCn3NcCkInLizbct5u8bKCX9RaMtUKYng/uQShJQTxQq2IMkrK7uvPzEQReQf82YXHnZoG5nT9gh5wU7L0IgHDqM41PPGobzQyv4yThytDNCg+kG4fKLcjOCCK0bI5x1V1CRGca53jk77572B/CdjkA0XWHR3DTkwulc0ribGIx0oBr+0ihg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eKfGWbA2AIBQwjqGGtAURVkekTneAmSG37O0jcGV7GY=;
- b=opthpmkRLkUh5FOnbO/j8mvaWDdbUX6b66OKiFXIs4YLXmGijVYy3ROagwktuZikDoyybtgZCSOwEAojSBDWHRMNOtfZ+wJ7SJGyPvmZwFFYOYQzkfmoQAuuID9YpoG1HY/bUSQ3/V7VKvRANpaXl3w4bjXB6GAR3UXfq0qOgUC9Ojlwa1utclnMSHr8crWSAnTkwiYvMhcPHli2ra71yiJND3gLRwbCaSZdOXasxIMKnpVooSKJqjS/HwN8dohH/G5cMhvi/wr/ML+W4y5JtQeyTRhDfUqpTMM0VQ3u6y16D9g5J2EhIIjqM8xbFZ4a0G1N/kLSYd0gk7DkeHmjdg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21) by IA1PR12MB6161.namprd12.prod.outlook.com
- (2603:10b6:208:3eb::21) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Sat, 19 Dec
- 2026 12:58:43 +0000
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761]) by SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761%4]) with mapi id 15.21.0688.018; Sat, 19 Dec 2026
- 12:58:43 +0000
-Message-ID: <567846ea-9626-4343-aca0-cc168edc7d44@nvidia.com>
-Date: Sat, 19 Dec 2026 20:58:34 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2 0/4] net/mlx5e: TC offload with IPsec packet
- offload in NIC mode
-To: Alexandre Cassen <acassen@corp.free.fr>,
- Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
- Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Cosmin Ratiu <cratiu@nvidia.com>, Boris Pismenny <borisp@nvidia.com>,
- Sabrina Dubroca <sd@queasysnail.net>, netdev@vger.kernel.org,
- linux-rdma@vger.kernel.org
-References: <20261217214412.1857499-1-acassen@corp.free.fr>
-Content-Language: en-US
-From: Jianbo Liu <jianbol@nvidia.com>
-In-Reply-To: <20261217214412.1857499-1-acassen@corp.free.fr>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SI2PR04CA0016.apcprd04.prod.outlook.com
- (2603:1096:4:197::7) To SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21)
+	dkim=pass (1024-bit key, unprotected) header.d=arcor.de header.i=@arcor.de header.a=rsa-sha256 header.s=vfde-mb-mr2-23sep header.b=ei9TwS1q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arcor.de;
+	s=vfde-mb-mr2-23sep; t=1797686103;
+	bh=CnISrz67yUIZINnCy03OxE3UPlmeYFUWTBrGEEYsJxk=;
+	h=Date:From:To:Subject:Message-ID:References:Content-Type:
+	 In-Reply-To:From;
+	b=ei9TwS1q9mfCgHRhCd86NilogOT1S9ZS3XYNDLf5vAFDvhZePi8GWTKxP6vKhh4p2
+	 mT2a8LZ3+S9V5VnWKfNO6cgBYIdRPnobIYnSwtuy4tVSmy6B4bR+gOSBW1zIjIPVCH
+	 jy0PVyY9UU5viRDIu0ZXndT+koVuB6D0nIrDjp9w=
+Received: from smtp.vodafone.de (unknown [10.5.0.36])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits))
+	(No client certificate requested)
+	by mr5.vodafonemail.de (Postfix) with ESMTPS id 4js4kb0vJRz3sTqw;
+	Sat, 19 Dec 2026 13:15:02 +0000 (UTC)
+Received: from arcor.de (p3ee2cb09.dip0.t-ipconnect.de [62.226.203.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.vodafone.de (Postfix) with ESMTPSA id 4js4k51Thdz99MX;
+	Sat, 19 Dec 2026 13:14:34 +0000 (UTC)
+Date: Sat, 19 Dec 2026 14:14:26 +0100
+From: Reinhard Speyerer <rspmn@arcor.de>
+To: Marek Figielski <marek@vanilla.pl>
+Cc: =?iso-8859-1?Q?Bj=F8rn?= Mork <bjorn@mork.no>, netdev@vger.kernel.org,
+	linux-usb@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Subject: Re: [PATCH net] net: usb: qmi_wwan: add ASKEY WWHC050 with Qualcomm
+ ID
+Message-ID: <ayaDMm8I1B2PKNU7@arcor.de>
+References: <20261218234326.2473304-1-marek@vanilla.pl>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,152 +75,92 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SAVPR12MB999143:EE_|IA1PR12MB6161:EE_
-X-MS-Office365-Filtering-Correlation-Id: ccdc6d33-fdea-42e2-8a3c-08df5dcfcf65
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|7416014|376014|5023799004|56012099006|11063799006|3023799007|22082099003|18002099003|261102123227099003|261021135927099003|261026140227099003|261021123027099003|261022075727099003|261028144727099003|261021121427099003|261026121527099003|261009223027099003|261022105027099003|10067099003|41080700001|15866825006;
-X-Microsoft-Antispam-Message-Info:
-	fTqJSM68NJ9EaDZ6zQg0h6FbtCv8nS8lsq7ILHZ4KH6LKg4PJBUtknBOnji8/DewKM+PuRtCw2JVts1IvfaZY0Gn7f4fwHjc9uGq0arF04Gsr2QbIfZB0j0NcmVwCq+61cOAITkZCxcy8qkaLLr7fenyMR2dUtjU0hFEsiPY6hBY3qWe3nQBJ6XlJKEuD1ksz1rbaCZtKKOSiUlYkPrM8hVTkP6ADS0PkJuzdAFuFOskPsSUnKoXUWpoqP9XgJo7+GYRnU4B2CTgBpsoXuoKiAYqQUPAwwCNGNnfNf42PedtSlKjUlmk/r5vL33K1IgLnfbbXMLsO6s6jNJCWMA2KxcHZ49zQ6eqFntTfYLCwMwJ+LittPh82NJS+T5NHpvAeI/8qmVqQ6z2LG55CcYxJfT20uOLE6egua4lZ883KNO8R97lAhWJgEAMurCz7HlEDAEF3qnoMArj8PFwDzQMon7YMchGmHyK5LL73SwlB7WnfjAAXFnw5xHSzKJ8k8dmgoBS0R3TGR8rHa8rqFIJWL09SJdtV6xnTqo0NU3fE9NQef5BRDTK6mA0n4cqs6Qg2bFljahixCTrsKqR55ItWgYB/nX7bqKx/AmvPohcmPSa2j/TN16SJgFs04NkI25sjYV+V1dhNF9XPnhbSQcWVodFfLLnmwcAt290rMe+r32SoPQk2tLXs/yzgSCPvu5GwzGII5MuK1OPJt69AzL25a1rY6UbXzB6n4n85oE0kyuarscFHwxL87ufSYNx4l+S
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAVPR12MB999143.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(7416014)(376014)(5023799004)(56012099006)(11063799006)(3023799007)(22082099003)(18002099003)(261102123227099003)(261021135927099003)(261026140227099003)(261021123027099003)(261022075727099003)(261028144727099003)(261021121427099003)(261026121527099003)(261009223027099003)(261022105027099003)(10067099003)(41080700001)(15866825006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eXhoR1lpU3pubHJRVlJrWWlFVVhITTBLZW03VWFkTlVUMU9CaWY0K09RNVhJ?=
- =?utf-8?B?RGdrdnBGVmpxMjl2WE5DNUVMSWI1YmxzdmxxR1VVK2J2QWN1NFllTjl5MkNo?=
- =?utf-8?B?R3hBcFNDRmpuaTRiYWE4UWNMMy9LT3cyODhzMXg3OEd2VGpWZ1BwVFY1R3FN?=
- =?utf-8?B?K21iMkV0M05Tb1VLd1B6NVhnM3BZY0RaSHBRUDMyTm0yTVhYYjdKTVRuQ3M5?=
- =?utf-8?B?T05rSDRNaSsxaHYvd21lSFBkZXlXcnhzdkpvaWZ4WnRvWW4vcG9RUlRuczU1?=
- =?utf-8?B?aVZMamdueDBoUmR1SE9idjJtNXFXOFZZZTFXakFmei9ESGx5ZkdQOFg5cXcz?=
- =?utf-8?B?WFYzL2puR2dNRWg0K1l1bE5oSHVWSFl5N1Q2YjNOMkg5YUhxTDFoVEdSazdB?=
- =?utf-8?B?dzBRVExJY1RKS0JpanA4S0dMZEN1dFdKVm1SdTlWTitOblZLNEowb09GV1hS?=
- =?utf-8?B?cWpMUmpQUHkvMnFJWTNONytmME1PRWVQcXRaalB0NmtPWHRESkxtd2xidGpl?=
- =?utf-8?B?TDFNQmU5SEtmZHkxaXE4NTlmcHV6WmZ0L3dDK0VHQ3k0S3piUGI2WFdhOENI?=
- =?utf-8?B?b1lSTzNTZDZRUEN6a2o0b2ppdWZ1bWRzSVhGVnZsWWxtNVM5N2lLSnhwMWNy?=
- =?utf-8?B?T2k5MzgzNjZvQldtN0dVTzNIR2hpeTRpUGJTa3l2TjViem9xNHVBSWM1b0dE?=
- =?utf-8?B?b2JOUXBPM0VsYVpXU2JVNU1sdHhsdk4zcVRNSEZ0c2ZYdGRSWVVvQ0pRa3Nu?=
- =?utf-8?B?RzM0WjYrWldxektzSHd6NVpQNy91UlFqSEVZZWJLNmFNMlNRYituRXdaalcx?=
- =?utf-8?B?Z3oyZVZJNmFEbUdyUXdhVDkwZzZTZTZmZnRnbDlVNEJTQnl2SFl3cFdXdndr?=
- =?utf-8?B?aGVEbkozc1QwQkxlMkcyZko0ZWxzejVvZmNTMVJBNEQ0bDJNUnl0NmU4azht?=
- =?utf-8?B?RVF2M0ZkN1BtcTF4RUtyM0ZYVUpVajJQeFM5SzVGMHY1NzFHelV0a0daQ2F2?=
- =?utf-8?B?bGlhdTBsVXpZcEZZeDV5eExhNmd0OGtZeFNLMTBid3RTcnN1MGwvaVpuMHFx?=
- =?utf-8?B?Z3daMjBoeG9nWk9HSlZoUDR2MjRya1I4N3lqMTRENjhTMTNTWWhKbVZ4cjNR?=
- =?utf-8?B?NmgyWGNKb3dGRUVDQkFWYWQ1S3pNeVlQNy8wN2tTY1FqcmRXcFJXVlNNZVZT?=
- =?utf-8?B?dklsVHVUMWgxMmxCUnpUSXBGRVExWlVmajZVc0lCM1Jvb0RyT0JZdDlOUFVn?=
- =?utf-8?B?aTdQb0phcUIzVVZkcjYwQk1SSUdydmRXMHdaMTI4UEJsbEFtYjJTVWwyRExG?=
- =?utf-8?B?V0VHL2JnSjRHMWtTbXk3NFM4S3ExNnZ3dWNrdmpuMGgrYk1YdVpOTmIxMnpr?=
- =?utf-8?B?elBtMVJNOWJrY1ZUemtpZXAyY1VFcENwOVlUZnNRYk5FWThyMml6ZGRLb3VQ?=
- =?utf-8?B?ZEFQazhjWmR0SzZjWjVjalFvUzhESVNlRXN4Z3ZUM2lrTUtHSThZQm1ydjQy?=
- =?utf-8?B?VlVhZmVlNW9nNVp3enZSNVU2U0lWRFN3WEgrZGttb043UkZmQzVLdnpSQlQy?=
- =?utf-8?B?a2FtU3RXR0tUYUR4YjdzcWZUdGdHYkdYa1NrWkVMNUJTVXIzRUlnbGlFY3NR?=
- =?utf-8?B?L2Z5dUJDdFRsTXFwOTdHbk9PZDJCTFhNRGFhMXZiclk3SzVkbVAxbkd0Qzh2?=
- =?utf-8?B?QzJJTmtBemxQL29FL2pJZGdwUWZNZjlmbllMQldYaE54a0k1ZExqcTB1WHZW?=
- =?utf-8?B?b0hqS0Q4OEhMMkdHRTlhZ0p4YnF3Uk03eFhnbmhMRFpTQ0E4TURQd0k4czgr?=
- =?utf-8?B?L3VrUWsxOVcrQW5JQ2Q2Tmd3UGhiNHU3ejVmUEhlb1ZOY0Uxb0VhMUl1cHBO?=
- =?utf-8?B?RlludGQzQndaWUNPNmxsdkQvZ0VUcDh4VEhZSzgxcUF2dkFob2NhenNCWm5p?=
- =?utf-8?B?RVJEMGQxQm93OHcxcXQrOGRBZHMxNUFCYk50cFdISXN0OUs0bG9GWmxiUCtw?=
- =?utf-8?B?RVJwM0NkUmc1OE5vbXIvaTVXbHFwNWR3OXJEK0VoUGxIZzRpaEU3dU92V1Zl?=
- =?utf-8?B?OUxob3pvRWtEbjV5R29ML01oVHp2OUV4dnhEQUMzYkNqMGZsc2YwT3RyWGJD?=
- =?utf-8?B?V0dCOUtwM0xCSHR1UnNibFhaN3hXcExlUDRwblFYQ016WHJaTmg0T09ORk1m?=
- =?utf-8?B?VGRaYnRYYmJIVWVuc1VMdnJib1FCdHhlajNSdG12Ym15UFJkMzZweU50SWQ4?=
- =?utf-8?B?bXFMdDk5dE5wdkRCdFgrSVBEV1lnNzV1TlZjV1J4MnRLc3JMZjh6SHRXVUhu?=
- =?utf-8?B?b2Nnbk02cmVIVTBQOC9IVHRDdkFMN2tvMHNZS3JCRE5qR0hFVzdJZz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ccdc6d33-fdea-42e2-8a3c-08df5dcfcf65
-X-MS-Exchange-CrossTenant-AuthSource: SAVPR12MB999143.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 12:58:43.2061
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jaHFR+JEXygFuE0oWyyCGv/Ic4byW7STX2TK3DfI+SLwDUvNOvDK8n9bq6vW6Qs3LVjb1Im070U0Jg7DwEK/hA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6161
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218234326.2473304-1-marek@vanilla.pl>
+X-purgate-server: smtpa05
+X-purgate-type: clean
+X-purgate: clean
+X-purgate-size: 3491
+X-purgate-ID: 155817::1797686102-208DBC4E-DDE76F44/0/0
 
-
-
-On 12/18/2026 5:44 AM, Alexandre Cassen wrote:
-> TC offload and IPsec offload are mutually exclusive on a mlx5 netdev.
-> In NIC mode, this series lets TC filters run with IPsec packet offload
-> in tunnel mode. In switchdev mode, TC offload and IPsec packet offload
-> stay mutually exclusive.
+On Sat, Dec 19, 2026 at 12:43:26AM +0100, Marek Figielski wrote:
+> Add the ASKEY WWHC050 (Qualcomm MDM9635) LTE module as built into the
+> ASUS 4G-AC53U router. This variant enumerates with the generic Qualcomm
+> 0x9026 product ID instead of the ASKEY 1690:7588 ID that is already
+> supported, using this composition:
 > 
-> In software, xfrm_input() passes the inner packet of a tunnel mode SA
-> back to the receive path. TC ingress then matches it at chain 0. The
-> series gives HW the same order (Jianbo req [1]). A chain 0 filter
-> matches the packet before and after IPsec decryption. With IPsec packet
-> offload, a filter that is not in HW only matches the packet after
-> decryption (as today).
+> DIAG + ADB + MODEM + MODEM + RMNET
 > 
-> Example, in NIC mode, of a filter that matches the inner packet:
+> The RMNET interface needs DTR set. Without it the data call connects
+> and ARP and DHCP towards the module work, but no traffic is forwarded
+> to or from the network.
 > 
->    tc filter add dev p0 ingress pref 1 protocol ip flower \
->        dst_ip 198.51.100.50 action mirred egress redirect dev p1
-> 
-> . Patch 1 keeps the SA handle in reg_b on a chain 0 miss.
-> . Patch 2 sends IPsec decrypted packets to chain 0.
-> . Patches 3 and 4 let TC filters coexist with the tunnel mode SA and the
->    policies of IPsec packet offload.
-> 
+> The existing QMI_FIXED_INTF(0x05c6, 0x9026, 3) entry belongs to another
+> composition using this product ID. It does not match this module, where
+> interface 3 is a CDC data interface.
 
-Hi Alexandre,
+Hi Marek,
 
-Thanks for v2. I like your implementation.
+this is yet another case where the device vendor modified the original
+Qualcomm composition without also changing VID/PID.
 
-However, I'm concerned about the complexity introduced by the
-offload classes in patch 4 and the potential races when updating
-the post-decryption table destination in patch 2.
+According to the .inf files available from
+https://github.com/qualcomm/qcom-usb-kernel-drivers the original
+composition has no interface 6 so the patch should not cause any
+problems with devices using the original Qualcomm composition.
 
-Have you considered using an ethtool private flag to enable or disable 
-this feature?
+Regards,
+Reinhard
 
-We could keep the existing behavior by default. When enabled, we
-could reject incompatible TC filters and use one of the free bits in 
-reg_c_2 (maybe other) to identify tunnel mode packet offload for now. 
-The post-decryption table would then have two static rules, sending 
-tunnel mode packet offload traffic to chain 0 and everything else to 
-TTC. This could simplify both patches and allow different IPsec offload
-modes to coexist with TC.
-
-What do you think?
-
-Thanks,
-Jianbo
-
-> A filter with goto, ct or mark stays mutually exclusive with IPsec
-> offload. Transport mode SA and inbound crypto offload SA stay mutually
-> exclusive with TC offload. Nothing depends on skip_sw (Cosmin req [2]).
 > 
-> Tested on ConnectX-7 with firmware 28.48.1000. In NIC mode, inbound
-> traffic of tunnel mode SA ran with drop, pass and redirect filters, in
-> IPv4 and in IPv6. Outbound traffic ran with a redirect filter up to the
-> IPsec TX counters of the device. Without filter, inbound traffic of
-> transport mode SA and crypto offload SA ran too. ESN and PSP did not run.
+> T:  Bus=01 Lev=01 Prnt=01 Port=00 Cnt=01 Dev#=  2 Spd=480  MxCh= 0
+> D:  Ver= 2.10 Cls=00(>ifc ) Sub=00 Prot=00 MxPS=64 #Cfgs=  1
+> P:  Vendor=05c6 ProdID=9026 Rev=ff.ff
+> S:  Manufacturer=Android
+> S:  Product=Android
+> S:  SerialNumber=xxxxxxxxxxxx
+> C:* #Ifs= 7 Cfg#= 1 Atr=80 MxPwr=500mA
+> A:  FirstIf#= 2 IfCount= 2 Cls=02(comm.) Sub=02 Prot=01
+> A:  FirstIf#= 4 IfCount= 2 Cls=02(comm.) Sub=02 Prot=01
+> I:* If#= 0 Alt= 0 #EPs= 2 Cls=ff(vend.) Sub=ff Prot=ff Driver=(none)
+> E:  Ad=81(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+> E:  Ad=01(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+> I:* If#= 1 Alt= 0 #EPs= 2 Cls=ff(vend.) Sub=42 Prot=01 Driver=(none)
+> E:  Ad=02(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+> E:  Ad=82(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+> I:* If#= 2 Alt= 0 #EPs= 1 Cls=02(comm.) Sub=02 Prot=01 Driver=cdc_acm
+> E:  Ad=84(I) Atr=03(Int.) MxPS=  10 Ivl=32ms
+> I:* If#= 3 Alt= 0 #EPs= 2 Cls=0a(data ) Sub=00 Prot=00 Driver=cdc_acm
+> E:  Ad=83(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+> E:  Ad=03(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+> I:* If#= 4 Alt= 0 #EPs= 1 Cls=02(comm.) Sub=02 Prot=01 Driver=cdc_acm
+> E:  Ad=86(I) Atr=03(Int.) MxPS=  10 Ivl=32ms
+> I:* If#= 5 Alt= 0 #EPs= 2 Cls=0a(data ) Sub=00 Prot=00 Driver=cdc_acm
+> E:  Ad=85(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+> E:  Ad=04(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+> I:* If#= 6 Alt= 0 #EPs= 3 Cls=ff(vend.) Sub=ff Prot=ff Driver=qmi_wwan
+> E:  Ad=88(I) Atr=03(Int.) MxPS=   8 Ivl=32ms
+> E:  Ad=87(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+> E:  Ad=05(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
 > 
-> v2:
-> - Drop the devlink param and its TC chain (Jianbo)
-> - Tunnel mode SA only (Jianbo)
-> - No eswitch change.
+> Signed-off-by: Marek Figielski <marek@vanilla.pl>
+> ---
+>  drivers/net/usb/qmi_wwan.c | 1 +
+>  1 file changed, 1 insertion(+)
 > 
-> v1: https://lore.kernel.org/netdev/20261214195423.1399212-1-acassen@corp.free.fr/
-> [1] https://lore.kernel.org/netdev/2f8b8157-fb99-42fc-b7b0-358ab083008d@nvidia.com/
-> [2] https://lore.kernel.org/netdev/64935ec449f56b584c3c0a968b13fd019291b51c.camel@nvidia.com/
+> diff --git a/drivers/net/usb/qmi_wwan.c b/drivers/net/usb/qmi_wwan.c
+> index e9873dc1d..ee7924d15 100644
+> --- a/drivers/net/usb/qmi_wwan.c
+> +++ b/drivers/net/usb/qmi_wwan.c
+> @@ -1126,6 +1126,7 @@ static const struct usb_device_id products[] = {
+>  	{QMI_FIXED_INTF(0x05c6, 0x9022, 2)},
+>  	{QMI_QUIRK_SET_DTR(0x05c6, 0x9025, 4)},	/* Alcatel-sbell ASB TL131 TDD LTE (China Mobile) */
+>  	{QMI_FIXED_INTF(0x05c6, 0x9026, 3)},
+> +	{QMI_QUIRK_SET_DTR(0x05c6, 0x9026, 6)},	/* ASKEY WWHC050 (Qualcomm ID) */
+>  	{QMI_FIXED_INTF(0x05c6, 0x902e, 5)},
+>  	{QMI_FIXED_INTF(0x05c6, 0x9031, 5)},
+>  	{QMI_FIXED_INTF(0x05c6, 0x9032, 4)},
+> -- 
+> 2.53.0
 > 
-> Alexandre Cassen (4):
->    net/mlx5: fs_chains: keep reg_b on a chain 0 miss in NIC RX
->    net/mlx5e: TC, add a table for IPsec decrypted packets
->    net/mlx5e: IPsec, check the eswitch users only in switchdev mode
->    net/mlx5e: TC, allow filters with IPsec tunnel mode packet offload
-> 
->   .../ethernet/mellanox/mlx5/core/en/tc_priv.h  |   1 +
->   .../mellanox/mlx5/core/en_accel/en_accel.h    |  34 +++-
->   .../mellanox/mlx5/core/en_accel/ipsec_fs.c    |  45 ++++--
->   .../net/ethernet/mellanox/mlx5/core/en_tc.c   | 152 ++++++++++++++++--
->   .../net/ethernet/mellanox/mlx5/core/en_tc.h   |   5 +
->   .../mellanox/mlx5/core/lib/fs_chains.c        |  10 +-
->   include/linux/mlx5/driver.h                   |  11 +-
->   7 files changed, 224 insertions(+), 34 deletions(-)
-> 
-
