@@ -1,97 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797650304;
-	b=XhMjebQ6xU3loVvcL4TvvNq9r7vUC7K5CxCut2aiUbBA8UUGFtEvuiKBBrAc0SSwrdgR
-	 E0FWWY1x22wgK2VZ4pO85ZwYjYpu5K7pCxMM3BkiG1ZmDSfdNMnE9I+RJegA3C7GbCCZ1
-	 ZcLfF5XZEveEpq0Nenp4+2BGGKDrVUu8iHweSzCO8nl2+siqkpjpFdU+1Zfy+IknAI7Fb
-	 SEc9siGoMEe/15InemDwxJeCzSyZfLo1OmpumEN6wJXSoiG6PmoXBoVXTJpNLUFMJzRst
-	 JE4GFY2XhwKfxs0wilhXK1PiAX0PDOTm6N/Ax8nAUgR9Yh1JZu83SyEO4tNPzr5QNOw==
+	t=1797650419;
+	b=sFts9bgdbcleov9TGSZ5dIbrtDSoUY7UOBKt0yNN5P6kX9Pc9z+XQ6P5NvGZSXh3wAo/
+	 z1hiaWAxEIRtgC3Uk9R+xcMZi3gUbm1WtceR9MtWmQnwz1xPytrZwwU1VayfpbBSBqGdA
+	 zgMfFbECZl6b0HApdzJPmVM1mQzfa3AGl5pVaKnpxTVU7D8SQbQ4PqTLn8Qj45yykgyaU
+	 QtxTfHDNGWaXcGEs1ibr8u47wovfbn8I9X5hNICC5GJDSZ4Vi6qevph9V04nrMLYOJP3/
+	 E5lX67n3fhQsB3BYdJnoaKMdEMb2ykj/w6ZFTCTRm8Vme2FHR079XleU6nFfE04GsVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797650304;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=lH6RPKvP39gQ2hZslVwNzg7YkFpOiKIAaZq35bxlEok=;
-	b=CGqqwUH1z3b+68hpgmeLNhHGoQ8Ef7xCKId6N1Jt/7Smtig1QZkA7ADHIeku27qv876K
-	 XUimVS33eua0hXj2dxcr0m7hlrcr+frsK7I5bF0QmClkEzqpde1P+Qajdqkf4L3mHZULg
-	 sAKp2m/KYoLPlzg2mM8Jo1mqM6f6xNpb0a4a2BecAn1zWOWWAJ9TJ7eqm6DLXo1KVp8rS
-	 J6FruTibqMSqhq7avFZebl9mgVDrQaFR4MAzgdysK2iEFmx3TFVo8zULsnfaDbmLmDE02
-	 4pCaSpJB96QpL6OsZZ/rZywkFenIQwXXMozXEkqviiGruA4adKP2u3rvCCf/xVuv08A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797650419;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=czlgBu8IGIbyTlkuo4tloU/fKp11kr+ciKkgQk5qHZI=;
+	b=aBWmxbz5uAHBsxVqzDTdmascM7HXM+FEs62lXaks8MylXyKTAb3/DsbcQ7kd/ZZ+N0aP
+	 CKxRtkSdarzYJYEnwDaUWpq3uLpNhTFo/2bh8v9a2iN6VZGE1NbcffGicoiXyMh9EtrHE
+	 5pDJKXjwjtHcKLT+71hkeVdLJN4VEM1uf6/C068TJaLmP3Bzr1Nl5Yi4PlZXfz/prryC2
+	 dIZOnoJi1rbWFBb0h64zKNHGSFDsw4YFyf22sOaVu0d0Yw1YMh4hJC2WeAnHFi0KyUykR
+	 PHWnTZqzBLPhTI5c92u4WgQiVDBkD3tQbjOtMsvfR+olIV6LuK6Tf7m1QHZYMwHuNXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b4bIS9wz;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H5E51CFg;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA292606A32F
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 03:18:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA292606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 739F2606A693;
+	Sat, 19 Dec 2026 03:20:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 739F2606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b4bIS9wz
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso691349b3a.1
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 19:18:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H5E51CFg
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797650303; x=1798255103; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lH6RPKvP39gQ2hZslVwNzg7YkFpOiKIAaZq35bxlEok=;
-        b=b4bIS9wzYYqjaH5qPAd9wqui4m5hQVr2TchC+mRJNrLo6Pc/RJzuPXsRGiusVQ/qFE
-         8MfhhuPSrcAApHf8jJw0rTpjUUxNB1+feE9aFn0CgxfzgpPGrNVNSCoUBcCuflEfunb5
-         6AWK1g/UbzfOpxiBGDch+0WcZf9J4tOeb3MLK+V8HMvb55JMslbhX2+xNgd8WadCIzTA
-         yYmzlOFECJG7jsm9LDQYN98IITqhrkr1veP90pTbkUWb+usgQbUhvYDHK+CcMGxV4Ng0
-         2DkKuyziA0gs1Akb7Gnffhnvzv8rpcBvBiTJpAOhDXsE2svKtf0YW8ql9c9v3Usc28x+
-         AoBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797650303; x=1798255103;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lH6RPKvP39gQ2hZslVwNzg7YkFpOiKIAaZq35bxlEok=;
-        b=mbwfRlH17vtHZwfT1iMw5ZSL942pE9KCsS3drOW/K07dl+0Pae/kGjmXdOM9psHKex
-         PnNmrsYcLUgYiqwdf39fRy9l4o+R2S5bQy8urOKeCwb+DMEcOM6wFw4YFrdMQGwkAMEZ
-         /2l1TWEZF2pfE0bQd5Y0xWZeit8cePkBvMoJq88glsRCScdz1FfG9wA9S2GqNgw7fZlS
-         W2ntOwh5/gpInXj+k5czpul/Nf7lb9lxLKhs1qlJx7JTC/9amr4pWM/PATw+Mza4qdaf
-         yWgeYT6gBDsLuTXTVcXm4czRvhyZaQBMOM8HSoYZ+ExDYdMtvDPayu3HG64ICkGzWsYY
-         90wQ==
-X-Forwarded-Encrypted: i=1; AL+hErHkDbtL6XuLWZ/ev8SG7AYVW7oPTGZKQrTUzl6WbTigiryaQx7m/tpTwcIWEZxLHI1MB8CiKsk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHHGNcjDLN7BmKdcy5DuJkvhb4rOD/v26R6s9XwOPeA09GoLHyH
-	ChxxuYFgEFuHm9/2jw+2suRZvPfSRltgt9qRjRqSGQbSvkwOOoAFTnT3
-X-Gm-Gg: AZFdTZcvnMKUP43VS6RwMV/fVwHCDpk5aRVczGBkfco1W3vkLkyCGfDT2yMHBbB0B2k
-	0XJLy3Ihtr0LAIyqlQrvqNhHW7Tnq0MNl+ByQKtkGe0ND046mnpHWrWDDrxGWsN9alonQqcl3u8
-	9FD6IG8FO43ucZX1pZqc1TQ+UQg2qSGKVludcVtOqxs/da+6jADyhbEPbebABR5Ok5tqsR4cMlQ
-	UwsZY8JIBS127PwIwy1T1FBBIWf/iqRazeBOatOiG57lL79xDHjBF0tKfJG2nm+ju0Ysze+Ilwy
-	8uYlESD7AHnytX48dEJPyjXfj6ZgiUXYxhO7xh7HGYFxWq6l4ZpGbud8+PRZVfAd710XVy5eBSK
-	4xMLu4l+5krVlyMJvbo+dZw1gtvFrQlx9Ax/95JQtsV7LH584YrTVpW3QfX2rOQWJd9FLl4U9+4
-	HfnYitYZPGMR6xavrsy6pffRfT4us24TCkzKQGUoaSbt6VVSsd7wBSKMWgKku2CaQe1Ltw0k4M3
-	hO/jMC/SkaW/tuBhw5o6oiZyoGeHoURdbEm2ZGUv9fsipjWmSv/himhF173LpgOw+a5R57+zhlE
-	zZyP4GuQPpC3zJ6Zn5bTuDvXZm4jge7bQuaDjWpEQLGkR7Zpk8Hj+2o/Y4gRmuGSkqZtqAeR0pb
-	9RklJ6f7+hO4u+akUmxsf6wn/VGnNSNnOC72zkY3V9yyNWw==
-X-Received: by 2002:a17:90b:3e89:b0:3ab:55de:e089 with SMTP id 98e67ed59e1d1-3b9a65d624bmr1039866a91.40.1797650303019;
-        Fri, 18 Dec 2026 19:18:23 -0800 (PST)
-Received: from nichuang (125-227-38-127.hinet-ip.hinet.net. [125.227.38.127])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246294ab8sm191954b3a.52.2026.12.18.19.18.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 19:18:22 -0800 (PST)
-Date: Sat, 19 Dec 2026 03:18:17 +0000
-From: Nick Huang <sef1548@gmail.com>
-To: Wanhui Fu <fuwh1120@163.com>
-Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com,
-	mbloch@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	shayd@nvidia.com, netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org
-Subject: Re: [PATCH net-next v2] net/mlx5: Destroy the completion EQ if
- xa_store() fails
-Message-ID: <ayX3eQ0Palywzg-3@nichuang>
-References: <20261217111001.3839958-1-fuwh1120@163.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797650419; x=1829186419;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=czlgBu8IGIbyTlkuo4tloU/fKp11kr+ciKkgQk5qHZI=;
+  b=H5E51CFgF9sGg0nu1EFiEmD8uJPyAVFSHv5/lF/Kz6vzxEQBOsrsNJHQ
+   L87yKs2ScLDTscjRAEjnNqpXgirkxOEqs7RRaBvRA9btRl/DeSGpe7347
+   d5SISApuHE42ZdkKAmHJhPP4GXlH9ZitUIIu/eIJWuXQtBY51N/qBFoFr
+   vqfePCLJKJC+UfaCgcTUm6llNWud4MsizGpVtN4FxZ5HnYWsGczrx7Lh1
+   08QyZ7rQnZuA+VTSJoSjz9vW5RvDavfcN80xLcwZBnGhfCC9N7ZjYTDSF
+   Dv7y8VzyRXUq/yWEM1Cyz8kfCEfPsGuVeqgjYPXx42FpNUEiQt2eEwVji
+   Q==;
+X-CSE-ConnectionGUID: af9MQx70RsqE7BrjNfpl+g==
+X-CSE-MsgGUID: cSerXNAlSyOrhqdGcVk36w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6676947"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="6676947"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 19:20:18 -0800
+X-CSE-ConnectionGUID: SPyX00aPTkiniQ5PxvFf1A==
+X-CSE-MsgGUID: +Lzzq7D5Qn6QndrZDlxLkA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="17955955"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa004.jf.intel.com with ESMTP; 18 Dec 2026 19:20:15 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xekzV-000000004pZ-0bb2;
+	Sat, 19 Dec 2026 03:20:13 +0000
+Date: Sat, 19 Dec 2026 04:19:30 +0100
+From: kernel test robot <lkp@intel.com>
+To: Nave <naveh.me123@gmail.com>, krzk@kernel.org, kuba@kernel.org,
+	davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
+	horms@kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+c2d417f06523d8133c6a@syzkaller.appspotmail.com,
+	Nave <naveh.me123@gmail.com>
+Subject: Re: [PATCH net v3] nfc: nci: stop queuing cmd_work when
+ unregistering device
+Message-ID: <20261219041509.ThUJiYr1-lkp@intel.com>
+References: <20261217170238.19271-1-naveh.me123@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,58 +89,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217111001.3839958-1-fuwh1120@163.com>
+In-Reply-To: <20261217170238.19271-1-naveh.me123@gmail.com>
 
-On Thu, Dec 17, 2026 at 07:10:01PM +0800, Wanhui Fu wrote:
-> If xa_store() fails, the completion EQ is not added to table->comp_eqs.
-> Therefore mlx5_eq_table_destroy() cannot find it, leaving the EQ in
-> firmware and leaking its buffer.
-> 
-> Call destroy_unmap_eq() under a common destroy_eq label if either
-> mlx5_eq_enable() or xa_store() fails.
-> 
-> Found it by a self-developed static analysis tool and compile-test passed.
-> 
-> Fixes: e3e56775e913 ("net/mlx5: Implement single completion EQ create/destroy methods")
-> Reviewed-by: Shay Drori <shayd@nvidia.com>
-> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
-> ---
-> Changes in v2:
->  - Use the Fixes tag suggested by Shay Drori. Thanks, Shay!
-> ---
->  drivers/net/ethernet/mellanox/mlx5/core/eq.c | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eq.c b/drivers/net/ethernet/mellanox/mlx5/core/eq.c
-> index d11ec263d53c..9a4cf27e3024 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/eq.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/eq.c
-> @@ -1025,10 +1025,8 @@ static int create_comp_eq(struct mlx5_core_dev *dev, u16 vecidx)
->  	if (err)
->  		goto clean_eq;
->  	err = mlx5_eq_enable(dev, &eq->core, &eq->irq_nb);
-> -	if (err) {
-> -		destroy_unmap_eq(dev, &eq->core);
-> -		goto clean_eq;
-> -	}
-> +	if (err)
-> +		goto destroy_eq;
->  
->  	mlx5_core_dbg(dev, "allocated completion EQN %d\n", eq->core.eqn);
->  	err = xa_err(xa_store(&table->comp_eqs, vecidx, eq, GFP_KERNEL));
-> @@ -1040,6 +1038,8 @@ static int create_comp_eq(struct mlx5_core_dev *dev, u16 vecidx)
->  
->  disable_eq:
->  	mlx5_eq_disable(dev, &eq->core, &eq->irq_nb);
-> +destroy_eq:
-> +	destroy_unmap_eq(dev, &eq->core);
->  clean_eq:
->  	kfree(eq);
->  clean_irq:
-> -- 
-> 2.25.1
->
+Hi Nave,
 
-Looks good. The shared error path ensures that destroy_unmap_eq() is called when mlx5_eq_enable() fails.
+kernel test robot noticed the following build warnings:
 
-Acked-by: Nick Huang <sef1548@gmail.com> 
+[auto build test WARNING on net/main]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Nave/nfc-nci-stop-queuing-cmd_work-when-unregistering-device/20261217-190238
+base:   net/main
+patch link:    https://lore.kernel.org/r/20261217170238.19271-1-naveh.me123%40gmail.com
+patch subject: [PATCH net v3] nfc: nci: stop queuing cmd_work when unregistering device
+config: nios2-randconfig-2200-20261219 (https://download.01.org/0day-ci/archive/20261219/20261219041509.ThUJiYr1-lkp@intel.com/config)
+compiler: nios2-linux-gcc (GCC) 8.5.0
+smatch: v0.5.0-9187-g5189e3fb
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261219041509.ThUJiYr1-lkp@intel.com/
+
+smatch warnings:
+net/nfc/nci/core.c:1655 nci_cmd_work() warn: inconsistent indenting
+
+vim +1655 net/nfc/nci/core.c
+
+  1629	
+  1630	static void nci_cmd_work(struct work_struct *work)
+  1631	{
+  1632		struct nci_dev *ndev = container_of(work, struct nci_dev, cmd_work);
+  1633		struct sk_buff *skb;
+  1634	
+  1635		pr_debug("cmd_cnt %d\n", atomic_read(&ndev->cmd_cnt));
+  1636	
+  1637		/* Send queued command */
+  1638		if (atomic_read(&ndev->cmd_cnt)) {
+  1639			skb = skb_dequeue(&ndev->cmd_q);
+  1640			if (!skb)
+  1641				return;
+  1642	
+  1643			kcov_remote_start_common(skb_get_kcov_handle(skb));
+  1644			atomic_dec(&ndev->cmd_cnt);
+  1645	
+  1646			pr_debug("NCI TX: MT=cmd, PBF=%d, GID=0x%x, OID=0x%x, plen=%d\n",
+  1647				 nci_pbf(skb->data),
+  1648				 nci_opcode_gid(nci_opcode(skb->data)),
+  1649				 nci_opcode_oid(nci_opcode(skb->data)),
+  1650				 nci_plen(skb->data));
+  1651	
+  1652	
+  1653					nci_send_frame(ndev, skb);
+  1654	
+> 1655			spin_lock_irq(&ndev->cmd_q.lock);
+  1656			if (!test_bit(NCI_DESTROYING, &ndev->flags))
+  1657				mod_timer(&ndev->cmd_timer,
+  1658					  jiffies + msecs_to_jiffies(NCI_CMD_TIMEOUT));
+  1659			spin_unlock_irq(&ndev->cmd_q.lock);
+  1660	
+  1661			kcov_remote_stop();
+  1662		}
+  1663	}
+  1664	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
