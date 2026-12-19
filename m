@@ -1,87 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797644591;
-	b=byJFWK/REYd9DdWEJFPUFoUBAlCHNLD7OmfZq9bEMpM3b1w1InIWsgLNPYb5wUsjRn/O
-	 DMxxutOBFlKv3Zec+yyDhKoYy5i9BgwRkcDPPdX9BqcvD1+ESP+UFh09J9DLZ8QJYtLlv
-	 HxhMRwooxRZ6A/sdgV1OerCteN+r2VeMELy3066epJ1wxl6j5Dto+BwReWOxomMppN15o
-	 tf6ltu41bVymf/y+Ufd1nRLvc61P9daj3X40GyGzPjiK5NbniHRSuvp+vCGzMynTxKkjn
-	 8sJYsUM1AkM3estLQvDNgEIHhd4o+eILmAr5N1haPoQSR/vsexFndUn+lwdPGan9P5w==
+	t=1797644600;
+	b=prkSAscXUhjzlz6dGmo0TibScxz7WylPiAvOtoAsTriYhr+g2pUt3hAN0hukXP5HqI+W
+	 NhV/FM3ARTz5gZ6zXOAU2gqmjQZkOCL8DTGeAga54N8+SRsUf/43NiAJ3GSKujGRHjNkV
+	 H5K4uJR2k9WQ5SGLJQ90Yx6K5VoxLbwwjC4O21xEbHZEg20PVtqN4tfMxsR+qRlwCsYvi
+	 7zb9F5xOMjq1f8PedGpYteDrn+K9nXnHQ1rb7MC7haiJikpkl+ojjZk+UufM8jI4X0RCu
+	 isBaDHs+R9LpxbiUIEvZKVgyRgr9+Z+nIQ/A7AqvbAvZM/4rJnRfJkZSahPammWkOng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797644591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797644600;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=nILRJQuKOLWggQN8C8Et4WHmmHRroZ/srpFLMxjbTEo=;
-	b=qQdzdLCkoHrwFK+P+jiHU0VEFidrI6BtKsnKiKHSPNv+eBxXbP2hO+r3sfy8ReHvMBjT
-	 u8CoZ28r3UkFVczi4oUc+g0f2JkIUpFpQdVieNBg5Bl2IJtEaOLrrY4lPJtHcYovkjjVz
-	 9tdYb8WzaWzGLzZ8tzcPpsnUJdWK57UIkbolv4mjInNeJ6EKDD8u58vJV/jcLzhWo/9kM
-	 8K+rGNPhMAAtgAO6SvHvESW5QfPxA9ZXTSbiTxrBb6sSq/MVX5AoBYLsLsBawZQqb/ToD
-	 338vQl5gAuHJn1G2dl8dWtx/K6XlamChC35eBNsAOc6FDVODRR6uBSY0Es9M8nTcXBw==
+	bh=2LpGo9lB6jbjR8RLvbYm8/Rs2MiKtwOPxVMZ+1J6rOM=;
+	b=XcJwtnicx21R8fZRF2fj6po6WN/MxjS1oBOhhZKT/hGjIwx2nnce86XFAEKUawpuu/O+
+	 lkPc4UDMm8Oudpq8q5wPVM3uNgRPUuby1GVZPVVM//1rAoyThwIVz2JS/kPxtklORACEX
+	 Qyzcf0I3sRX29SJ15npVi/3T2kr0rjKVI+B7v7yqef1JUlpAxrv+DtD3JiQpuqYMnjPzC
+	 4akVFpCt4g4y7tNLLPz84leaI8gBvUhdi8jhpaCNzAcV2eLXqu05KenN7crz1rVVP+uj7
+	 ck2RTFI7y/Fa4g4wgKxLhcZbo+R+MIY+1xfbb8th0xCpiuH6dSzxfNTovfgJ3V06Mbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vd5oCFqy;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WfITpxHa;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2535606A32E
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 01:43:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2535606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDEB9606A332
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 01:43:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDEB9606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vd5oCFqy
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a2dca7d39so4228447eec.0
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 17:43:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WfITpxHa
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-33fb4680717so4190298eec.1
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 17:43:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797644590; x=1798249390; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797644599; x=1798249399; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=nILRJQuKOLWggQN8C8Et4WHmmHRroZ/srpFLMxjbTEo=;
-        b=vd5oCFqykFmSg0Y5y43yJbZLVxMviKMv1bUxcDeRSPKXSfUndyZWgRNkAwW43Fkt8C
-         OI2flJ8sWMvq5TtIQF0vlQBsniR9cY1pwngPdF0mOdmFHKh/3ONVthgAE2tjh0Aj8N9F
-         uovn+AKwUlOoaxio6uUXAEyMoRI1XeaMvrvaPBVug64aatn88rJN4Pm/xwUnh2pyAQJQ
-         Yy7b2G8BIL7QmG3HUnNNdf0XVQuqA8RgtBBVCyW3J4wvpOoWkq9SLyptMvab8Bj2hTrh
-         /Z/kLI77B4MJNzVGw1W2uXz/BkZLyiL4Mqu1AojI40jObVSLXHOmYcYC4QgdQ30HNSY/
-         quqg==
+        bh=2LpGo9lB6jbjR8RLvbYm8/Rs2MiKtwOPxVMZ+1J6rOM=;
+        b=WfITpxHaNXEt5KGKdO1LcnoXqcOL0eysZcHSLJwi2314Ag56Nsvpy7xbLWr7zjESMD
+         trMKuufuT2YZkW475IovRqVhD65DM/8cPXpC33gQA9FDkHCwFxQpaMziNJQEJQjKi/vd
+         Bn1TVqBiLCHccCeOCt1tZeEBNLLQT1gXnFpIxDr9WTSQ0zsi7kDgaxC86ob9wb8XfF5V
+         Jq6YX69xF0pC9RUBovoEN03FiRD5/mAAKera0Th+8lpx8tosBumHOhYaLO8lmfJBwItM
+         5VuSjjeBz+/jmVHrxhti8ccPKTWqxgl9SGp8nf9RnLzUI3bPiRztpnp6ON3ELC5b89ff
+         4Usg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797644590; x=1798249390;
+        d=1e100.net; s=20260707; t=1797644599; x=1798249399;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nILRJQuKOLWggQN8C8Et4WHmmHRroZ/srpFLMxjbTEo=;
-        b=CkJE8wKX3+1TL7Ym9qlpEItyxRjTxBgBWtb/zrwm3VIVJrsjVi8HZQdxv9am4muwVA
-         +Ts6NJ9tKhnr7a6I2ofebbLNkA4TGES2JvzvhnB2yc0DEi95RI+oH08LOLmm3ndK4esR
-         ncDaCotxB0Dl4RlOdjoFYA/uBXfbJHmMJGlMJwi9+f905/kQ2LNA+y9xHH/ARqCnYBz3
-         eKEvsHk+9WSpPbQwHvEMS1ErHxOWDHIPES10hDT9UwDFDZ30Zno98TxND4mVZ49rnYSm
-         9hjwJ14fze8dH0KDrkLKFxKtl/KHBUwRSAdNJlwtZczO32AXGknuhhC6EkNduMwqZNJk
-         mrWw==
-X-Gm-Message-State: AB4q+uFEo1uQSzW9qF80IW+koj9RxsO8GXpThZOLimCsv8TNgkfXalqa
-	vQHQztRIssHkDnUr2eAhXRReVp2FHjfgEoy1m6uMKujlkQvhNJWSRzGc
-X-Gm-Gg: AZFdTZff32UujqfTfZ1RwgWhOtMehIuMQsqF3XtEEVlrjdl40beofpB8TIKyEK9gFhJ
-	uyPkaoukIzcvTEAkpMqIn27uwFLfFTxq5VzT/HvZPB/we8y7M4jOlPLUIkdIbkGAjz8+y1Y0ZNO
-	/5yRDDc288LgxeVk28kFrDIl/0fWsKwwShw3yRxLoPReg+aHyXul3FQm697EyDfZF2CyAoia9Zr
-	1QgrJ0RGreWg0/xGFHn38Gg1jqp1iLm0JL7mE9O+liOJRGOuhuDNVNsZtl6sgQ3WK2FkiFLAA87
-	89intVFYw7o8+FHX+byCfhPuFKtHq/uL9l7uYhsPvetrwj9J9N8sdJhMTObvRacV6h+O01dz6MB
-	Aonlk/m4qS9pBaUvrPbBR9v+ivImBeqYffc3KT+SFJRU0at7/+ATPuBQYGJM5RTeuzCJ/+p2bfQ
-	//ghj94PS6tcN1M36wykMXmT2hiBLUK3Eudfd42Yjilr99Wa8d2fY4V21712VOXdAmRSRsPgabz
-	gqEsv5ukwhNFZJzi95Osxd23iFyymZIp8PpDEWorPK74Zc4eP+ZZZxLoKXhG442t4f7VW1N/7QZ
-	u5LpANrWvgi0YTQW0pzehp3M5PvQO95EljWicYKZF+i8F3rdledEIes0MOLlXOQBxihZBQPURas
-	oX6YHUkK3B4Uolons80Wm
-X-Received: by 2002:a05:7300:8193:b0:386:a8a1:9855 with SMTP id 5a478bee46e88-38a9ce9fb35mr112115eec.1.1797644589764;
-        Fri, 18 Dec 2026 17:43:09 -0800 (PST)
+        bh=2LpGo9lB6jbjR8RLvbYm8/Rs2MiKtwOPxVMZ+1J6rOM=;
+        b=tBP08WApJ6cjEZMRbJmeC1DzINM0JIJw8V4Q7m6PHYhUwS5KJ6P3s21yU+e6gO9d+e
+         eIKMx5y0lEKh6/C5juebdnxTZG3hBZPbovpS/PKHarw+92ccB5aLWrfxFyPu+MzouW/+
+         MptGi07IJ6fxSnrkAKTXl/n4UsazTjIbI/kJKZpTQ7P77KLRdgcCPhnyTdF7Zz9vzfeL
+         7HDX3u2Ne9gyb7FV9YyNx7Y9cxmVoSO9+H6M3kDtS9FGIwaJR7cNziW+s75omzEI3M9p
+         urgLEEUUaTiQcIEmQmVWiVMGEqUgr8TRrmgF4woOW4j78rgcVMeBpnbDFi8e0EaYcz20
+         wxQg==
+X-Gm-Message-State: AB4q+uEmFrUcCnjhc2b6BqPtOM0241UWbCexX2//lpdPtcXcViJv6bXa
+	ORLosWv27kTIMs1SV8jcmxOCgaD/CxaLaztGh9MkT2JfbY/6idkCj6SHO/VJEPsG
+X-Gm-Gg: AZFdTZcyGHTFErf22sM3+RqIxs75F5NRpnnk282rMIEO2ZOBc0OYgiZf4qxJ84C3vM5
+	rl3Z2tmqiauSthWhSTUwVkb57vAO1+rNsJ8RizcqpkuIwOxZr/lLk9XQZtIs1AtfkOyjEPxyunC
+	Nw8yqU+vYpjb6x6U05o8P5dSA1NTm0xY8mUwgw2Jp0oxeryIQ8K0osrFxrPe+VOOxQDH4WChpe1
+	31e68KZ1gkQcIpyBNH0QdLjCZ7ePgKhYOsvP5DPucFh9tx1g7vzDCPd3Aih5JcwNRRsRi4mslw6
+	LZ27d5PwIYHZbADozBQO9KbvCnvUV0z5G6oZ0b4vr3eX33zFJYccLOYDUBpwERo/GZFj/JCzbbe
+	5TqLV3xRW+4uuxrP4yMjJFrvjGvI3sqWVkI92kjqZQjZROtAfQwUo+n7hM+1dM07YMr+vg0KQUh
+	W0rNLyjgCAlOdqWDRo9a7GgyACxe9FXNaPD49crsUN4B3xxbMu+ZLDusgC46DzXs87Qdn5GKvaB
+	Pc/00kqpWWQ79dr7+nwPhNsuwC0Kz0lW0IMHGwErDGj1eY8IXPlU4PhSpSOJqUlJMFiNsE+9TbH
+	swxSI3MAxmLrCIO2gjpCfjdrlOXH9o6Zmt9JsU1RlVsVVvLrxpQtu8DX1Fl030aZWbnunm1WRpM
+	L3gJRpLG1abZY4wmCn5eQ
+X-Received: by 2002:a05:7300:8189:b0:38a:3963:e636 with SMTP id 5a478bee46e88-38a9a33ef3dmr511596eec.9.1797644598636;
+        Fri, 18 Dec 2026 17:43:18 -0800 (PST)
 Received: from magnetar.tailcd130b.ts.net ([103.11.48.23])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394451sm982022eec.26.2026.12.18.17.43.07
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a363e7csm933402eec.17.2026.12.18.17.43.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 17:43:09 -0800 (PST)
+        Fri, 18 Dec 2026 17:43:18 -0800 (PST)
 From: =?UTF-8?q?Fran=C3=A7ois-Xavier=20Gsell?= <fxgsell@gmail.com>
-To: dima.ruinskiy@intel.com,
-	intel-wired-lan@lists.osuosl.org,
+To: intel-wired-lan@lists.osuosl.org,
 	anthony.l.nguyen@intel.com,
 	przemyslaw.kitszel@intel.com
 Cc: netdev@vger.kernel.org,
@@ -89,13 +88,15 @@ Cc: netdev@vger.kernel.org,
 	davem@davemloft.net,
 	edumazet@kernel.org,
 	kuba@kernel.org,
-	pabeni@redhat.com
-Subject: Re: [PATCH iwl-net 1/2] igc: restore hw_addr on resume after a failed register read
-Date: Sat, 19 Dec 2026 09:43:05 +0800
-Message-ID: <20261219014305.3734297-1-fxgsell@gmail.com>
+	pabeni@redhat.com,
+	sasha.neftin@intel.com,
+	dima.ruinskiy@intel.com
+Subject: Re: [PATCH iwl-net v2 1/2] igc: restore hw_addr on resume after a failed register read
+Date: Sat, 19 Dec 2026 09:43:14 +0800
+Message-ID: <20261219014314.3737816-1-fxgsell@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <a2afa14e-30a3-4e4d-8274-de678cadf830@intel.com>
-References: <20261205113710.1833153-2-fxgsell@gmail.com> <a2afa14e-30a3-4e4d-8274-de678cadf830@intel.com>
+In-Reply-To: <sashiko-outbox-264860@kernel.org>
+References: <20261211012057.3209941-2-fxgsell@gmail.com> <sashiko-outbox-264860@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,18 +109,27 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 17/12/2026 Dima Ruinskiy wrote:
-> Reviewed-by: Dima Ruinskiy <dima.ruinskiy@intel.com>
+On 12/12/2026 sashiko-bot@kernel.org wrote:
+> Can __igc_resume() re-attach a dead netdev if MMIO reads still return
+> all-ones during resume?
+[...]
+> That leaves the dead interface attached with bogus link reports and Tx
+> hangs, contrary to the commit message.
 
-Hi Dima,
+This is existing behaviour rather than something the patch introduces:
+without it hw_addr stays NULL through resume, so every resume after a
+detach ends with the netdev attached and dead. The patch fixes the case
+where the device is reachable again after resume; when MMIO is still
+broken, resume behaves as it did before.
 
-Thanks for the review. v1 has been superseded by v2:
-https://lore.kernel.org/r/20261211012057.3209941-1-fxgsell@gmail.com
+The commit message overstates it, though: "the next register read
+detaches it again" does not hold during resume, since the netdev is
+already detached there and netif_device_attach() runs unconditionally
+afterwards.
 
-v2 moves the restore after pci_enable_device_mem() and pci_set_master(),
-at the same point igc_io_slot_reset() does it, and uses WRITE_ONCE().
-If your Reviewed-by still holds for v2 1/2, could you reply there so
-patchwork picks it up?
+I left a check out to keep this minimal for -net. If you prefer, v3 can
+fix the wording and bail out of __igc_resume() with -ENODEV when
+hw_addr was cleared again after igc_reset(). Happy to do either.
 
 Thanks,
 François-Xavier
