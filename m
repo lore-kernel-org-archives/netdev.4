@@ -1,85 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797656313;
-	b=plg8qZpCVsKx0OjWEvidRxAbyDWZIdu9DKoaCovXrHam+RlO1abjcJ9nb4ru73KHC+3j
-	 9EGNKj0eywqbY/YsJnGL4Ip7qpqCXsngnpaYKuc/9lzKWFi6WxeKdCE/NDLpWyCbv35bZ
-	 wtbZfuCS4fIdFlxaPm6L5qSA0GenN4A3GLMRC3ZPPAIpzU2cec4Oe9OKlylN+BJh2Mdyg
-	 WLWc238BuKxw50Hw+OabSZQxMsSS0VN/H0ra/ppi9tZRKSYCmAxcWoD94ACcJ4yhL5Iyr
-	 XVXRRtW17SJdXRMnBdq2tF9uIWv04kMKrsN6L2MuB9Xgh9DPW3kxGkN8Pxkrn7UbHtg==
+	t=1797657046;
+	b=b+8iln/DFrBxW6vBszEunmF6WYG6Z8ty6pRHFBsGh52iuTVLT+mpfS/KYjMraLUlKPBZ
+	 lsFEjpvja4RhWXVRXvGHf6kLkrI3gDNhDxLO+QjIf07vlFDK2qCDusdZ7J5GsnWBoXNND
+	 JKsaKHSIzUoRguaiTSB1pYsAtuI97RVZ3Xov392onyHdMn6tzy+OxKrvIrqvZ7+5tNoh0
+	 FqLFpDpk8U0Yz0GYlMvOR5UXxMgtrdnDyISxccnGQeJXFDWGTPHNec8GHteYtVIOMiFTR
+	 6I5CPvcHhzQ9JR+/DrkVP1QmADwj2B8AG+CbCy5+pxMH0YC8V7Lgr9E/wH9lh6o6hEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797656313;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797657046;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=sBSie+MJJWXC1EtOV0M0xl4M/vC+78bC+m8x5dl60Iw=;
-	b=FdfsUU/Kn8diOKxaq3YqfUU66EH6drXqxf0GyWzgfufoXCET24/wSm/as6OsbDlDuOAp
-	 iqGv3Zz8FJ306qf6AZF+2Y6UXthJuv9rjNPkCJ8pfy+i7+pDk4ttPqkaUZNxNL3y7/D2T
-	 uxZ37Q/orvfWbRpMmpPKbdcyQ5FUk/S5zHkEwlTNQKADSiVi4JKxToUyLPvZK84e5Gsb2
-	 bQdwwuwh6ueoGNEhmhOr5Rh28lSVcci4zlzVRzNsZjSG7hicfdgDJ5GTNXl4LK01sYJNE
-	 EsOwxAWWoxZ0F9SP3Hkqwv2sV+HCAWiPINOXR67dJdSs1nHYLYJtBoKpYDFQagHl7DA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Khw0p7XpxNhBHX1buWFRfRG05kQy01zY74aZOuBXEf8=;
+	b=PwO/LK8O4lRqOuU1rrDw6bCQ3d/aL0cB/Z1yVEo8AwK4dYejfLGeJQeYaBIjFYxigITq
+	 1y7Rp+qjyoiFMo4THKJCEqPiaUfbcwAJ6jMGfe7NbFnOvoqXn9yDe0poZDbMwoa1OX+ya
+	 HyPTfjxR66itGSbZcpjyUehO9NCFEfiWbtoWGmD1DHGWNM1N3Zo1UKQXBn5+sEKzGf7e4
+	 K5klBJuJHJQ1hnEbMYUv1+UeTGUMlrAKJTy9cjON+XbMZCWAKuob2ienh8Acfo7v2GYMT
+	 VUV0KKNL5iglnwROMxwKe8yQNVAuRrcvmZtgB1GlM6i15u75pxNwD2jdQ0sxJBGtPKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Abi6QUts;
-	arc=none smtp.remote-ip=209.85.221.182
-Received: from mail-vk1-f182.google.com (mail-vk1-f182.google.com [209.85.221.182])
+	dmarc=none header.from=ikotaslabs.com;
+	spf=pass smtp.mailfrom=ikotaslabs.com;
+	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=YXPdTQPv;
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE06606A331
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 04:58:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DE06606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B6EC606A32F
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 05:10:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B6EC606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Abi6QUts
-Received: by mail-vk1-f182.google.com with SMTP id 71dfb90a1353d-5f039516555so906002e0c.2
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 20:58:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=YXPdTQPv
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1a8387e58so2315259a12.0
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 21:10:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797656312; x=1798261112; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=sBSie+MJJWXC1EtOV0M0xl4M/vC+78bC+m8x5dl60Iw=;
-        b=Abi6QUtsKxDPqXz5ne8QVeNGswMaJJxYslmV7cnpiv9Piz8jzjfQUkvpq+zjHJX0OC
-         E6dsWtj75/ajQ7gRngruTU8FH3SXtkE4jgq4HHao99HYb8nagPFZC1Si4ZcOavu3IloX
-         o8YlcC2k8l5zwsgpELmoJpX+KakUqlke57KY/vDuxwpe8aw5p4jMaB/DRj4eiWRbiZsp
-         KiZn8mSNSKrRvAS2SsxVkamQ1Ctzx069SjjXD7RSMVS+l7y1Eltf7fYIQPik9Pz59gVK
-         JGC/TSTY7AvlSXVcB2PjUmd53O7YVr5MuruZ3TKVa1gDfyGc3vl8+3Hk+DvgMYNBKMxn
-         85WA==
+        d=ikotaslabs.com; s=google; t=1797657045; x=1798261845; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Khw0p7XpxNhBHX1buWFRfRG05kQy01zY74aZOuBXEf8=;
+        b=YXPdTQPvqyv2iCopHwCQcAH7HDPIHmCOgL64HX8yAALfTUn60Tse6Ynb4sUgch9X8a
+         C+m6n9CryihFKK+uQ85QQZc170EOHOdJYUsrYu0METRa/zzxwM9obhuwlMKeoCbJbQga
+         Uv2m2gJcNKEkcsj9uqusZjo0eD/Xg21lK5jFbDZbzb0QE5ABM76iz0fL+5+cpdbftE94
+         TML+/y1nu2T1dzaeBsPCrP3sSsncRzakASrFGGsKZxDQ9UGSTP5rBB3zlj3Xf+QYou1P
+         NH5k0Z23cAtEQUTw0PKQmxTxYwZbthfUg6Pc7ecaMNll2rlFBOPOwTc0gwgSj5D4Rkk9
+         cngA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797656312; x=1798261112;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sBSie+MJJWXC1EtOV0M0xl4M/vC+78bC+m8x5dl60Iw=;
-        b=sJl6CzzGmL8jGWddOZ1c+Zax93lC7tfT1E6mXFA7Zm0nJwPaZntjqug0di/AqO7hDe
-         nkudl7VGirhMqiC2DGZsS9gldLlEvnOHfW5beyY+hzZAOvLbtDGwdPvyvR7KUpOaA1VH
-         zKiQg1s6wgAuOY8Hz80gSJctN1usVJXQboaAA1Tsxz4pLU0gEGQQf9dVACn7wybTB0YF
-         GMv8y6Mzxc0PDX9YaZ8NWdOLRTF9k83NASxGAtv3gwLVMuEAOYJrxJIbj2lHAMAVv/9q
-         9ndDsCxeXzwsem/2F3SkcHt4b3k3ABYyeXqYAelr/mfyOPDBcyj5oobi4F3dkuyVoia2
-         BmHg==
-X-Forwarded-Encrypted: i=1; AL+hErEYw1oamOpQ0wp13dckKjgT95f1l1JyyGpX9A3Kpez6d+BYWw21NlW+tQPDlApj9RGS7591hc0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwKDcsoIlk1PWDnwv7prKz5j2oFFuPm5Qama0NkB1fLT9/KUY6
-	16ylPss51w1l5/CP2lo6cogEBhTNhXe2rf4HGXqKV3bGWtemXf07MBAT
-X-Gm-Gg: AZFdTZfAG4e87RA1XfbXUjtNauJkynffONLdrz5xWBeI/YPR8roOmdU5+6AefYXihWd
-	zmRjw2eP6A3PKtjbpbnABgarPbhxqpNj0Qz+ri/GswV7EJa+h/2fkb/iNiayjtoHl48+Be7M/UN
-	MuNA645uRHeNH3LMnr3c2qlE8ly/wbMVPrkzw+7xM0Ue05t2zQzhcst2u5LFr8ju9QripJsBKpe
-	G3t4f/bbQBUqSOyD6hc/aOn36uyiCUoRQqOr1Y129uUxyturVaLZnNITmpJL3/MLYENykl5LGn6
-	NUQbJraRo8rWjzTOqwOgzfoQoRsSgxmR9YVWAzVYkgpHZDew7xMUPM13GnWe0CIIjGwwbFmgckM
-	KkfJx50Nexy8ROYOHBcY2He4BUXSxfFqUcqOB+jP5IAjEiaV6dfofJtQTnIhe4Cw7sgDd2L9Taz
-	TRzVYnISYgBKfJRN2wI5eySL24dNCIwRSn+pe01uFeUrI2vWTeqz3KBGMXnfYc2iXZYLlE8iWzk
-	CWRKG9jYiqdGQRU2Ez0tIqaQDCWxVt8U8ukFPjpL+jYm60UkFSFzuCbUD9KbGxlEQizH2gUJ2xH
-	mSNYaQfW1xby/Suw+n745wckcmqM7jw8+ySUSfX6TS5Vl92yXSSKwHZuPQH/VXzTQRc0JV6Ew0W
-	FV8uKD/L2KMoK+omF0WxfN8ZYi90fnmhB2nO0EdnOZvUt9e91OfHrW+M=
-X-Received: by 2002:a05:6122:614a:b0:5f0:3994:6311 with SMTP id 71dfb90a1353d-5f1d9f2b5c0mr109414e0c.18.1797656312281;
-        Fri, 18 Dec 2026 20:58:32 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d8f50f86sm170737e0c.1.2026.12.18.20.58.31
+        d=1e100.net; s=20260707; t=1797657045; x=1798261845;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Khw0p7XpxNhBHX1buWFRfRG05kQy01zY74aZOuBXEf8=;
+        b=Ugqp8ZBpujEOouEPFv7g9U9GRKzt3YyvHjRxOBMLSdHJPqEyC/ca0mOhL5gN92BY4j
+         3PKFDD+CxFE5sPMmrNeLwBi883K+tZIp9GXi5HQBQBpO00Loaak0vEavCg749ShIqPwI
+         /RlZU4vp3JsVMnqaX57dW3xyq7htYeCGYDMguPi96WzeKfFW8nhXQHA0jUEZRVpprpnH
+         U0me90x689VyA3dOknSuJatP05a3Q4Yyd73g6fQMjJwKAKQX8tiPjiRI+og1YdGF0YIk
+         PfO1pifG8VeHGp4b6odcFzrBvFWxYFg4sDwhIl3vfWcuZmWOaCGr+bPrjmisIBIkTV05
+         DiyQ==
+X-Forwarded-Encrypted: i=1; AL+hErHT8G09iAUjCoL5asK6zNiBQWrHoBZYSBodlMMiSaaN45O86LvQnk16VcW7ZL610R0urwfnqns=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7hIXU10hK7GfE6VZIgX3lllSQkmslPfJ8SgES+thXxTko7v0y
+	nsNrejZk0wRiwEFZD8nynOY4ou8Zw1KMf1OF7JT6G1SCFHT79vEkLLkgpt0QlUeTcC26
+X-Gm-Gg: AZFdTZeEaQ4iLhkS1GP21VRLQSpDfs6td7qgS7sM2RlDCtJClMal1PzUM9laALNedxN
+	zG36K2fx9rSfys+vw1Flww7swTKD21PPbQ7vJTqcU1TQYD5F+KoJwTIHS8qMUKvzwfcpDuLn4KT
+	jnWAwY5zmzIrj5AQpkELbN6i7K/FDvjjxorTNWe/7tPcLLE+3m2KrEwdxBtM/InjvTOwfcSrtOl
+	cqivjfS5CqcZhcHPkLbOZiz6C2is4OsNNObh4sc353OuYwuBaPDqpkqLppWkJgKUF0tOAMzNDKM
+	eBmL2xyx7UkND9m00nD/Ppa6ufjzCr0+epE2jhkunYAc6qPgnnaPVn8ZDv+KNq+UXvQl5EYYdE8
+	QFlSV6XBKk63A7v0fZm4q/Hr8//l1PTAYjN+VVH/otWcY5m5G9xigJH67AWCBKg/uKvyjaLZZHh
+	YQn3FqR6k5b9u91AsHxpaprveog8jjA85Jd2k1fpNOCNNvVDFn8ft+FjCk4JHEsb6OEPGEzbJwi
+	5waVYd1mI5sO6uV/yzoKDC9CjpradlRtnULzJthOE9lJwSXsKULjR+a7LSS3XwxMC2AQwIUDXJF
+	rECtY4Zoep56hxb6QpnRQL3MdRGgrq4Qczu4inCbTzzjDLfWHVVtAUlkeaOgGaUtB7T6E5YbfuG
+	X97E+AWsgyiLyEg/E7RYFGUs84Hf7UjyKZqw2kxtJDGj2AORokhof2rG7cbiCWUDNEDwKB1PdNB
+	6Kw1x1zAebUJAJaCr64av/tNL1pMYONA2yi/UFPQvcRTZKW0tUVFT6ZA==
+X-Received: by 2002:a17:90b:1d4c:b0:3ab:afca:1d79 with SMTP id 98e67ed59e1d1-3b9b3abc5d0mr598734a91.21.1797657045265;
+        Fri, 18 Dec 2026 21:10:45 -0800 (PST)
+Received: from gx81.localdomain ([240b:11:99c0:1c00:9e6b:ff:fe84:e26e])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd248besm1121897a91.2.2026.12.18.21.10.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 20:58:31 -0800 (PST)
+        Fri, 18 Dec 2026 21:10:44 -0800 (PST)
+From: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
+To: sgarzare@redhat.com
+Cc: bobbyeshleman@meta.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	arseny.krasnov@kaspersky.com,
+	yudai@ikotaslabs.com,
+	satoki@ikotaslabs.com,
+	leonardi@redhat.com,
+	niuxuewei.nxw@antgroup.com
+Subject: [PATCH net v4 0/3] vsock: fix receive queue counts above INT_MAX
+Date: Sat, 19 Dec 2026 14:08:52 +0900
+Message-ID: <20261219050855.188253-1-ryosuke@ikotaslabs.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -88,54 +107,42 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 20:58:29 -0800
-Message-Id: <DNOFZ7O5WTF0.3ST3Y93CQHXBP@gmail.com>
-Cc: <davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
- <pabeni@redhat.com>, <horms@kernel.org>, <willemb@google.com>,
- <ast@kernel.org>, <daniel@iogearbox.net>, <andrii@kernel.org>,
- <eddyz87@gmail.com>, <memxor@gmail.com>, <martin.lau@linux.dev>,
- <song@kernel.org>, <yonghong.song@linux.dev>, <jolsa@kernel.org>,
- <emil@etsalapatis.com>, <ihor.solodrai@linux.dev>, <shuah@kernel.org>,
- <posk@google.com>, <dsahern@gmail.com>, <netdev@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH bpf-next 0/3] bpf: lwt: fix IPIP and forwarded tunnel
- GSO in bpf_lwt_push_encap()
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Julius Bairaktaris" <julius@bairaktaris.de>, <bpf@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261218184532.1340667-1-julius@bairaktaris.de>
-In-Reply-To: <20261218184532.1340667-1-julius@bairaktaris.de>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-On Fri Dec 18, 2026 at 10:45 AM PST, Julius Bairaktaris wrote:
-> An lwt xmit program that pushes an IPv4 header over a TCP GSO packet
-> loses the packet in two cases:
->
-> 1/3: the outer protocol IPPROTO_IPIP is refused with -EPROTONOSUPPORT,
-> since handle_gso_encap() matches IPPROTO_IP (0) instead.
->
-> 2/3: on a forwarded packet that is a GSO IPIP or SIT packet already,
-> bpf_lwt_push_ip_encap() moves the inner transport header off the
-> innermost TCP header onto the middle IPv4 header, and
-> qdisc_pkt_len_segs_init() drops the packet as SKB_DROP_REASON_SKB_BAD_GSO
-> when that header's source address is below 80.0.0.0.
->
-> 3/3 adds both cases to the lwt_ip_encap selftest. test_progs -t
-> lwt_ip_encap under QEMU: on bpf-next/master lwt_ip_encap_ipip/egress and
-> lwt_ip_encap_tunnel fail (1448 and 1428 of 5000 bytes received), with 1/3
-> only the tunnel case fails, with 1/3 and 2/3 all lwt_ip_encap tests pass.
->
-> Both go back to the commit that added GSO support to
-> bpf_lwt_push_encap(); as neither case has ever worked, they are sent
-> for bpf-next without Fixes: tags. 1/3 was found by the Sashiko review
-> of another series of mine, 2/3 while testing GSO of forwarded tunnel
-> packets.
->
-> I used Claude (Anthropic) to help write these patches.
+A virtio vsock stream can queue more than INT_MAX bytes. Return 1
+for a positive count in vsock_connectible_wait_data() and clamp the
+SIOCINQ result to INT_MAX. Add a regression test for both fixes.
 
-Unless you tell me how you're using lwt_bpf in production
-and actually hit these issues... AI slop is going to be ignored.
+Changes since v3
 
-pw-bot: cr
+Patches 1 and 2 are unchanged. As discussed with Bobby Eshleman,
+skip the test in patch 3 by default and drop the memory and cgroup
+checks. To run it, find its ID with vsock_test --list and pass
+--pick <id> on both ends.
+
+I tested this on x86-64 QEMU/KVM guests based on net 8c702ac3974b.
+Both peers skipped the test by default with 512 MiB and with 6 GiB.
+With 6 GiB and both fixes, the selected test passed for peer CIDs
+1, 2 and 3 in one guest. With only patch 1, SIOCINQ reported
+-2147483647. With only patch 2 or neither fix, MSG_PEEK returned
+-2147483647.
+
+Codex assisted with the code, VM tests and editing. Claude Fable 5.2
+helped draft the original descriptions. Claude Opus 5.5 helped draft
+the v3 and v4 descriptions from review comments and test results.
+
+Previous versions
+https://lore.kernel.org/netdev/20261217001330.2669971-1-ryosuke@ikotaslabs.com/
+https://lore.kernel.org/netdev/20261215201143.1215653-1-ryosuke@ikotaslabs.com/
+https://lore.kernel.org/netdev/CAN2NGG68dKx9L5sezmDhBNizJVAMGUPEnY0S78---NLRa-frUA@mail.gmail.com/
+https://lore.kernel.org/netdev/cover.1796693971.git.ryosuke@ikotaslabs.com/
+
+ net/vmw_vsock/af_vsock.c         |   6 +-
+ tools/testing/vsock/README       |  10 ++
+ tools/testing/vsock/control.c    |   9 +-
+ tools/testing/vsock/control.h    |   1 +
+ tools/testing/vsock/util.c       |   5 +
+ tools/testing/vsock/util.h       |   2 +
+ tools/testing/vsock/vsock_test.c | 191 +++++++++++++++++++++++++++++++
+ 7 files changed, 219 insertions(+), 5 deletions(-)
