@@ -1,58 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797662938;
-	b=jFcvQ0kcne2YK05dQdvN+6PLeTPjUIGMUunZt3ePdZl98TirGTG5579uuM2L/ob4NzpU
-	 mAauZtA5wWUWcOuyxJkIGcVwbNcjCpIe5nUbMxRBmZpXeDgnxasWyWAGCnbX2uQ6G9/x+
-	 oB56Lxy+CQInxIz1yK1uqX33QgQ9IciXMA2OJ12L9gs4MtUdZt+qqBdNx8EbCU+cs6qKq
-	 sE37k70d6UgJWeJ1+COaUrvfy1a50WHCECobr/e3FnXFPjuq9n3Nv9x0iJJW02gXShfFI
-	 p1NBaskOoQOl8sEPPs8tC7zRxWU4ntjT1VDhtPMV2y2kv1iz3ihafS7jlezo9FS6c9A==
+	t=1797663495;
+	b=dzWxlZzZ5XxYrUQiHiJsTc91ygA55E4A1HeMnioXjk3t5Kh9kZ0FeJhxA/tsKgYZkb8d
+	 cUhHgjpOdeGDffiKWvd+dSbimKpjoX3IMntXipysLF4S+jts9GbC37z/88z7+JYHFu/ez
+	 KQprpOT31FD6wJr29aODpsuZSMleZqXSc/C/zzMtU+ihuhT2Azkc4XnWOdBpH7RH9kIFE
+	 QXavG8pVk8Q6RBTgjW4aNySW7NtfJsU83scRg6PqcBI45hynf0zItjEOnR+mZ0/J8Iw8G
+	 JsBn6hc0iNzMFdVS6mIk3KpAIxHF9I1OGHIdu8R55EfV1kmQG3iFoVoQE7KHgLeH45g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797662938;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=9wWzBjqUOYIHaup4e0ic4dO3PfL8NuEXswiT/5tMuyc=;
-	b=CeoeXNJoZJ09K4r0TpWxh92LC0H9zC4QWz3sooumwhBZO5oTnmDJvULgUmGxY+XdYy0e
-	 B9CXfDdgyoI72UrSzra9AcmEdD+KdJW3bU6mZxKNzA4BZqubARzSzzB0Rt9qOrCNGz0BH
-	 u8ZADgrV/MU+OXjOxsS7CK3h9TV+y5qgTw3HO+dflrOm+s+Sm5hoLXaSx1wS+uNDige9/
-	 5ObNu4bHM7xsk9oatJt/5/JVQbrnhgp1scPd/F8XPW5ZNI35SphmIcpdxSI13jo58U3C4
-	 lpY2z9OnYdow8i12qdDT46Q5D7vfWDvPEdkEZOVIRR4sgqln6763o5iJfPFE8BmcG8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797663495;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=Izlt7U+9ml6wyPflmW4ZIbHzd7G/1tqDa42SAnAWXVc=;
+	b=cATo+6zLn8smav1NeDi2F5d4NaTcCQY+U9hz1ySFiIKvpWC1twk6F1709j17DhdfELvN
+	 wH4IScGEFDhgfC+KPK+7e+u6VktxKa9FMyU6uYG8bCrR/ZXwXu8JRYrUSmqsnt2pwv+GG
+	 yA4IZXw6xp4qFmaR1RJCWjYfu+cSknttUdMMkfa+JLSqJBXpHzlp9AtRRzlKujgelZWzJ
+	 ohUZ7XC+EgiL3oD391cQBQDaDUS5BwLdk1Xl8LHB+uqJH1TKyfZDTCT/usOaQKK/Du6fg
+	 ahuB+o/Az1dLebq0XDTSrKvMGMPRxpaGeUx7TLhJCt5kjMQ/GMLrDxTsToVbpinz3TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmyYmCAE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GBNxgdqR;
+	arc=none smtp.remote-ip=209.85.221.182
+Received: from mail-vk1-f182.google.com (mail-vk1-f182.google.com [209.85.221.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D0E606A32D;
-	Sat, 19 Dec 2026 06:48:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D11606A32D
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 06:58:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51D11606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmyYmCAE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F4B81F000D9;
-	Sat, 19 Dec 2026 06:48:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797662938;
-	bh=9wWzBjqUOYIHaup4e0ic4dO3PfL8NuEXswiT/5tMuyc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mmyYmCAEpkzzcVRzGErIGoKEY/S6/UFEWfwosHRws/RkhmPZW0TdTCIvzWMI2zVzb
-	 YO2rbRlWovQx4Ns194T4oRxw9jjtrzzEY8dSjmXJaka0umr8e9+Ztmm0UiP1PWqvu7
-	 mpjZ85k/jkfJ/k3xZS2pko6SsO3SQCq7B3AuEYkIf5Mg+itK5VjrK3pTebsnB8T+lV
-	 AFFGgrnnYcUlW/RnlbZhTiWSqevxIx5/zRby4gNlPGzhowfW5kJtSfZk1bHTOWHZXW
-	 C6yauj8H7KzUIOqbf5XVoL6TQae1t0rscFYeeXPaDMZrHRyFAAe17sZQmjSjmz+5D8
-	 +UBVh+K3JgDPQ==
-Subject: Re: [PATCH net-next v2] net: sunqe: fix TX_BUFFS_AVAIL() wraparound
- causing DMA buffer overwrite
-From: netdev-bot+sashiko@kernel.org
-To: jbt24@mails.tsinghua.edu.cn
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- andreas@gaisler.com, sparclinux@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sat, 19 Dec 2026 06:48:57 +0000
-Message-ID: <179766293757.3147.14051044531537545325@kernel.org>
-In-Reply-To: <20261215003634.725555-1-jbt24@mails.tsinghua.edu.cn>
-References: <20261215003634.725555-1-jbt24@mails.tsinghua.edu.cn>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GBNxgdqR
+Received: by mail-vk1-f182.google.com with SMTP id 71dfb90a1353d-5f1d7e6b5f9so272593e0c.3
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 22:58:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797663493; x=1798268293; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:from
+         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Izlt7U+9ml6wyPflmW4ZIbHzd7G/1tqDa42SAnAWXVc=;
+        b=GBNxgdqR2lGYT2yWW7Udjh+irEOp1IctbubrjpQ8LLjNSMDuamEST4S95QA2A9/OMz
+         Hb/M4VNwS1hDxNZySuMwJbGXtayLLu4hDkKwHTjfyUojIpEc5oSgvkDGjZaBY3vcFJrQ
+         Cf+sh21KziAVho72uBMznIdK/C5bLI/2fcGM36sNiYiTEN3ORXa05eBHB0kR+P+t/0KG
+         6QkysQIsFk7HWbVbxB+6p9AwQugParAys3LJRD5Q7UMp/Imn+wlCefVaj40H89ZnbAwF
+         7BpVTiE5QgyOAU1jNgjTmRENgT2S8k/lQho4xdw0T8RTiRmMjNUWndaK4KugROrXCrqd
+         yFjg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797663493; x=1798268293;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:from
+         :subject:cc:to:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Izlt7U+9ml6wyPflmW4ZIbHzd7G/1tqDa42SAnAWXVc=;
+        b=2LoPV5UAqFY4w5JrInOfj/J1VDdP1LJlz8WeQhrcgRsDsfamNDz6ARLCfH/RZucQ4m
+         lWoFK//Xqpt7UBAlhlk8y769gMKiUxJDGiPMCwFFxGPBkMnufqJY2vMFqvlIr48+6dxG
+         OxzUv6ZirNbqotpPg3aPMKEjBUZC1SA4BisvojATbIFqSCkE103BSjmsJeM3PPbcbtZx
+         ejgUDaW9/q8IubSHpTmCLobEaFWaupzreyR3N/y9Pk5LK/qc8d1VA+KgNayAstXFkhLx
+         8Zq2hEmQAM+Lmt+3cJKXsJqgduaSo7khlU+19eyGP7OLWbn0lO1ORIHGmlCfRm9bsZJJ
+         O9tQ==
+X-Forwarded-Encrypted: i=1; AL+hErFYPCYQO4I3D7Hkv+LAD4kqBeDPf/iIYtoNcveaMS0Ua+ourALtaNr4TJiI8XDo/l7YpQY8v1k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGsMxC+d6sOmnquozleSm/siNZiS3MZqArMuU3ColbM1okQ8or9
+	2SV4BGNC55ZO9iKx/vRfAzU/Nn2Upsqj+TlJ3Ajy0ySVkRZBiSqNkDpK
+X-Gm-Gg: AZFdTZdd99o576iS9lIlFXQ/z5d52LQ0+mTlqPLdgzqOy09tJpDzqS3S+svjVmX1Bcx
+	AKmbk00ZGxw0wKobkHyQDbH75CRs7R1Nly7IOR97QvLd6ar4iu8kTgRNO04z/U8oMuYh8cxiN1L
+	MhxYG5SSEgI081ng/HGzJoCYDPHLZ4oeKu6O8FSJ7KooBjn5E9FUHBfVhvk4qkxEStYUELsp5+y
+	DQeN8Qy291fo0T39IzcPxFy5dN9zxyzncUdONfQ7rt2oKKneN/GJaY0IAShyosGP7TtIM0hmhza
+	k0yX0myZKgFGO48I93xOEXlTSZLDgzwpzHGezzEsvp81gEkTwvjoT9OCL26lM1Z8+xEPJvrzd+P
+	NgUAdDUxuMG0TEwkioCoIbfJi1kd5GlcU4ZzAlRiBR2bgZC+1KIubCvMy5ZImHXTanDhP+IA3T7
+	mXqsIMP0d24Jv04v4c+dIxBot4taC62Lgu7T0CGh0sVdVLPNBPT8AQHZA30Cc8QOFUtVk+2Yety
+	UFnt/wECoUXurlezfUtmUEqVGrMIu3Cnq8ikx/KQcptmP8PnhfvJMN8cyzZBpHd3z9ddX/W/VIU
+	+VLaxqOGmhdPV3iSMEJq+CgP6eDagTB3rznI/o+bhowk5KfBthMFc9HT7aZH5bbowh2oOkVTBvU
+	27CRGoe8iu3aCRLRF1xJtDRFlrinhADj8bLxy3uKEVx8lY4Gr+HqSBRQ=
+X-Received: by 2002:a05:6102:4498:b0:7db:320c:8f3a with SMTP id ada2fe7eead31-7dd908e79cbmr276753137.27.1797663493204;
+        Fri, 18 Dec 2026 22:58:13 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a359247423sm204094241.6.2026.12.18.22.58.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 22:58:12 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 18 Dec 2026 22:58:08 -0800
+Message-Id: <DNOIITRQFBA6.1AV868B6O4IVR@gmail.com>
+To: "Pragyansh Chaturvedi" <r41k0u@ubuntu.com>, <bpf@vger.kernel.org>
+Cc: <varunrmallya@gmail.com>, <kc@kcsrk.info>, <ngs@cse.iitm.ac.in>,
+ <daniel@iogearbox.net>, <andrii@kernel.org>, <eddyz87@gmail.com>,
+ <yonghong.song@linux.dev>, <memxor@gmail.com>, <netdev@vger.kernel.org>,
+ <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH bpf v2 1/2] bpf: Back the full raw_tp context in
+ test_run
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+In-Reply-To: <20261208070905.128385-2-r41k0u@ubuntu.com>
+References: <axPUDKyHAFXUXdp_@x1c> <20261208070905.128385-2-r41k0u@ubuntu.com>
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -64,129 +104,80 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Mon, Dec 07, 2026 at 11:09 PM Pragyansh Chaturvedi <r41k0u@ubuntu.com> wrote:
+> BPF_PROG_RUN for RAW_TRACEPOINT compares ctx_size_in with the
+> max_ctx_offset of the program that it runs. The target of a tail call
+> gets the same context:
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+bpf_trace_run*() has the same problem. Your own report has the splat.
+On sched_switch args[] is 32 bytes, and the target can read 96 bytes.
+Pls fix both in one patch for bpf-next.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The oops on syscall tracepoints in that report needs a separate patch.
 
-- [High] A live tx_buf[] can still be overwritten after this patch.
-- [Low] v2 removed the Fixes: and Cc: stable tags and retargeted net-
-  next, even though the commit message describes TX data corruption and…
+> +	ctx = kzalloc_objs(*ctx, MAX_BPF_FUNC_ARGS, GFP_KERNEL_ACCOUNT);
+> +	if (!ctx)
+> +		return -ENOMEM;
 
---
+No need to allocate 96 bytes. Keep them on the stack.
 
-net: sunqe: fix TX_BUFFS_AVAIL() wraparound causing DMA buffer overwrite
+Don't zero args[] in bpf_trace_run*(). It's a fast path, and
+raw_tp progs can read uninitialized stack already.
 
-This patch fixes the wrapped branch of TX_BUFFS_AVAIL() in sunqe.h. The
-256-entry descriptor ring is backed by only 16 TX buffers, and the old
-macro did not account for that. Once tx_new wrapped, it overestimated
-free buffers by 240, so qe_start_xmit() could overwrite tx_buf[] slots
-that the QEC still owned.
+The diff below builds, but I didn't boot it:
 
-> Changes in v2:
-> - Drop Fixes: and Cc: stable tags and target net-next.
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index dbe68a0..6163db1 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -2192,7 +2192,8 @@ out:
+ 	void bpf_trace_run##x(struct bpf_raw_tp_link *link,		\
+ 			      REPEAT(x, SARG, __DL_COM, __SEQ_0_11))	\
+ 	{								\
+-		u64 args[x];						\
++		/* the target of a tail call can use that much */	\
++		u64 args[MAX_BPF_FUNC_ARGS] __uninitialized;		\
+ 		REPEAT(x, COPY, __DL_SEM, __SEQ_0_11);			\
+ 		__bpf_trace_run(link, args);				\
+ 	}								\
+diff --git a/net/bpf/test_run.c b/net/bpf/test_run.c
+index d6c9dc6..1631089 100644
+--- a/net/bpf/test_run.c
++++ b/net/bpf/test_run.c
+@@ -787,6 +787,8 @@ int bpf_prog_test_run_raw_tp(struct bpf_prog *prog,
+ 	__u32 ctx_size_in = kattr->test.ctx_size_in;
+ 	struct bpf_raw_tp_test_run_info info;
+ 	int cpu = kattr->test.cpu, err = 0;
++	/* the target of a tail call can use that much */
++	u64 ctx[MAX_BPF_FUNC_ARGS] = {};
+ 	int current_cpu;
+ 
+ 	/* doesn't support data_in/out, ctx_out, duration, or repeat */
+@@ -809,14 +811,10 @@ int bpf_prog_test_run_raw_tp(struct bpf_prog *prog,
+ 	if (prog->sleepable && (kattr->test.flags & BPF_F_TEST_RUN_ON_CPU))
+ 		return -EINVAL;
+ 
+-	if (ctx_size_in) {
+-		info.ctx = memdup_user(ctx_in, ctx_size_in);
+-		if (IS_ERR(info.ctx))
+-			return PTR_ERR(info.ctx);
+-	} else {
+-		info.ctx = NULL;
+-	}
++	if (copy_from_user(ctx, ctx_in, ctx_size_in))
++		return -EFAULT;
+ 
++	info.ctx = ctx;
+ 	info.retval = 0;
+ 	info.prog = prog;
+ 
+@@ -847,7 +845,6 @@ int bpf_prog_test_run_raw_tp(struct bpf_prog *prog,
+ 	    copy_to_user(&uattr->test.retval, &info.retval, sizeof(u32)))
+ 		err = -EFAULT;
+ 
+-	kfree(info.ctx);
+ 	return err;
+ }
+ 
 
-[Severity: Low]
-The commit message describes in-flight TX frames being corrupted and
-later packet payload going out under an earlier frame's destination.
-
-TX_BUFFS_AVAIL(), NEXT_TX() and TX_RING_SIZE all appear to date back to
-the initial import, which would make the tag:
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-
-Was it intended that stable and backport tooling will not pick this up
-without the Fixes: tag? If a maintainer asked for net-next routing,
-please disregard this.
-
-> diff --git a/drivers/net/ethernet/sun/sunqe.h b/drivers/net/ethernet/sun/sunqe.h
-> index 300631e8ac0db..6e7e9dc5aa616 100644
-> --- a/drivers/net/ethernet/sun/sunqe.h
-> +++ b/drivers/net/ethernet/sun/sunqe.h
-> @@ -299,7 +299,7 @@ struct qe_txd {
->  #define TX_BUFFS_AVAIL(qp)                                    \
->          (((qp)->tx_old <= (qp)->tx_new) ?                     \
->  	  (qp)->tx_old + (TX_RING_SIZE - 1) - (qp)->tx_new :  \
-> -			    (qp)->tx_old - (qp)->tx_new - 1)
-> +	  (qp)->tx_old + (TX_RING_SIZE - 1) - TX_RING_MAXSIZE - (qp)->tx_new)
-
-[Severity: High]
-With this fix, qe_start_xmit() stops the queue once 15 frames are in
-flight. Can the queue still be woken while the ring is full?
-
-qe_set_multicast() is the .ndo_set_rx_mode callback, and it always ends
-by waking the queue:
-
-drivers/net/ethernet/sun/sunqe.c:qe_set_multicast() {
-    ...
-	/* Let us get going again. */
-	netif_wake_queue(dev);
-}
-
-qe_start_xmit() copies into the buffer before it checks
-TX_BUFFS_AVAIL():
-
-drivers/net/ethernet/sun/sunqe.c:qe_start_xmit() {
-    ...
-	entry = qep->tx_new;
-
-	txbuf = &qbufs->tx_buf[entry & (TX_RING_SIZE - 1)][0];
-    ...
-	skb_copy_from_linear_data(skb, txbuf, len);
-    ...
-	if (TX_BUFFS_AVAIL(qep) <= 0) {
-		...
-		netif_stop_queue(dev);
-    ...
-}
-
-Consider this sequence while the QEC still owns every posted
-descriptor:
-
-1. qe_start_xmit() posts the 15th frame. avail == 0 and the queue
-   stops.
-
-2. An rx-mode change (multicast join/leave, promisc or allmulti) runs
-   __dev_set_rx_mode()->qe_set_multicast() and wakes the queue.
-
-3. qe_start_xmit() reclaims nothing because TXD_OWN is still set. It
-   posts a 16th frame into slot (tx_old - 1) & 15 and stops the queue
-   at avail == -1.
-
-4. A second rx-mode change wakes the queue again.
-
-5. The 17th frame uses entry tx_old + 16, whose buffer slot is
-   tx_old & 15. qe_txd[tx_old] still has TXD_OWN set and points at that
-   buffer, so skb_copy_from_linear_data() overwrites it.
-
-Each further wake adds another in-flight frame. Once tx_new laps
-tx_old, the ring accounting is lost completely.
-
-Joining a multicast group with IP_ADD_MEMBERSHIP or IPV6_JOIN_GROUP
-does not need any capability, so a local user can trigger these wakes.
-
-The unconditional wake in qe_set_multicast() predates this patch.
-However, the commit message says the fix keeps "in_flight <
-TX_RING_SIZE across wraparound". Does that still hold when
-qe_set_multicast() wakes a full queue?
-
-Should qe_start_xmit() check for free buffers before touching
-tx_buf[]? For example:
-
-	if (TX_BUFFS_AVAIL(qep) <= 0) {
-		netif_stop_queue(dev);
-		spin_unlock_irq(&qep->lock);
-		return NETDEV_TX_BUSY;
-	}
-
-Or should qe_set_multicast() wake the queue only when TX_BUFFS_AVAIL()
-shows free buffers?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215003634.725555-1-jbt24%40mails.tsinghua.edu.cn
+pw-bot: cr
