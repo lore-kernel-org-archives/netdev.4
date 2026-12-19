@@ -1,49 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797700818;
-	b=mGoXkvsEsSAZgyxggvYmsCXEeBN2FKOtLnMaB7TtIRSJ87slQLXl7r00cs7Okgky9o9M
-	 akgpt1RR9NHBN77LSEkBe2wpLJSjwWgb0fQGT7N/0bML5KeXppfcrx5tCtTpUAiD5nOJV
-	 E/ueKl8Ot+VOzQ2M2tCYWlGz8Gjs8cYyjNtM9J8pXZ3TWe/PhHPX7iacN2qZebrmlnHhq
-	 xU1fUvNC393T/xs0XVPpUUBK8PQYW0mPYviUmaSrFbAQMWAlPPtr4gcV5ga4dK9W8Y/5Z
-	 30RErNdYS2jbr/zu99L+eHGHdducnquFOP9gu2i6m3vfe/A1erilgVZDS4qkIYRQ6Pg==
+	t=1797701047;
+	b=LooSyUvWJSLNx/uixQKqe6RiZ6m1GznhslJtEm7o8PSQQelnDwPnd6clP8AVPJVvDxJU
+	 +P+fDt31efKQaUnJB3hBBJ1x5BXbk7d5+/5hTJALw83f3B5ugyyobH/FH1IZafT4M0iA5
+	 BITZELtHTmMmOmqT+OkYHtDj23DwhBO8rb9FjAPplpP7kkTERsgtV3BhVtZo+vo+Jq2zP
+	 C5RLoe6/Yu0qCzId1KkIyJD8k1e0G5eoGDZ44yT/46RMmLiBC9tHsFPgS/quzJD0VE4qd
+	 RFyCVgHuV6urO/VrWiJ1yZu9v2uvNVrf6Lzhy9i7htZDlVUSYAy1en83ojynjeaumpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797700818;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=uu6kNca1VhIik3zxjawogu9hBvbzPW7ww4N5plHnli4=;
-	b=RjBlFZmpIZ6jwRp6YEm7DR2jAGAO/ol9W47zbDiZo1+VdgyArdxs9p7zzAjeiR1v7ySK
-	 960Rf3BufprVVud1bVHnIUQJtes29jTNMkUu32SAkDy/PeWles7MOfytGuE2kn8SQPgzC
-	 2nGS4faAiPcLTU66MSzvWcT650JXqnou9HTxsLsV6pX5AuXRSzrRQl+/8gw3QNR68a/md
-	 d/k8Ms8WiZt3MYHjs5IAOcFDu5hOaveTQX0t2iSnJRxk+6+PI0BksU4HFecaeiZ7AOYMo
-	 q9olQnY7MKc8Py35MQ1foltQo5G0Bh+U8OZlTVkT5z3VnjvUE1Sf94ifCOLjS1NrTkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797701047;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=nTM6W4C2ts+k15I68gBXgZBHhNPwn9PXO1IKc/0BoEs=;
+	b=UYeqA/5imnaYvyyJ9mio9aX9Es8i+u3gfs99atPay74JcGVWuyM6EXXcdg1YKVRM3haK
+	 OfZbnZsK1cnXiEuP7cvKnPEySyvpy1nqQqDszT4GHE4BH3nnMMjhfR8lojaAqF+WILtj9
+	 8N8JF3lBh/n4uc6sGgmDKsHrd44ICPoYZeaUBMlRhz03dBFhwnKpgbXbxa0X1dF3bU08i
+	 HAhlsQXE7rpujPM8woaTL4FyjK49TdU4nB6pngb3dbrAYFPdeALpqMRmHYTSXAYY+ikjr
+	 4b86v8JCuBkHbJ822lWFy/j1Fc8If7Vfmodf4BRX3I8QAg0ggIkTtekpENRcsPAlWUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJb0d9af;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5EynVd3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AEF9606A33C;
-	Sat, 19 Dec 2026 17:20:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E18606A32F;
+	Sat, 19 Dec 2026 17:24:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJb0d9af
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5DA11F000DD;
-	Sat, 19 Dec 2026 17:20:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5EynVd3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B0351F000D9;
+	Sat, 19 Dec 2026 17:24:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797700817;
-	bh=uu6kNca1VhIik3zxjawogu9hBvbzPW7ww4N5plHnli4=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=jJb0d9afuIklB3f/6sqircRQoC3N4XIHj/3Rz6rSHqByT2qexkVSdi148qrWoCNWH
-	 nhBQWpeB4cEJ7TBnBEsVtrYsp23hV9b5inDAWbzRMryKFrC2Gk4NlfgLpH142CkwZK
-	 6AI/CRxBkNoQd9lIbnxh9EayVtMWSkHs1rGY1whfMUkT72ZkchpQwkBbLDsmDcQIUd
-	 L8ph80MoWTza6skxqQgMU31mjZOrGmvmlpBwMMgOx44KaAVXmoBGWBmRilYWYSQIw7
-	 lwxT6HF4cqjOjKzfeqbiWPrgXdFmAlaxEf9N0tocbKXv5zNhRACvlRsnFS7VlGAby5
-	 GQukCff14hm2Q==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACADF39D0C2F;
-	Sat, 19 Dec 2026 17:20:17 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797701046;
+	bh=nTM6W4C2ts+k15I68gBXgZBHhNPwn9PXO1IKc/0BoEs=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=k5EynVd3WKcdcgRt+P2nsdVWf3D+i2h0W89uHI6lWIyexO2HV77mk38s2xhucqqFU
+	 ZLHiSwldaabbcH+Ek90D0WRgd3imH4kBr+0zwM8LiuBxsLp2Edmh07H7DPPg1aOFxb
+	 PMy4bnNiiW0KC+V+RtC+Br36AoQJ97AEuzobuD9eOE43DbtdQaxEdb0iwstouUch0W
+	 /Bi7pHH/vHWsoOHAQKpvEsuKuuDiyDG5zUtDUXuwvYOMA+MyTY3MWTqGiA7DdKA7nJ
+	 vaQehrjBEthoEwCvBM1aWJ37w36A9saSR5DEYqRhirj2ZpiWK3W6A2q8qPkLB0H96q
+	 171RsJFsn53Pw==
+Date: Sat, 19 Dec 2026 09:24:04 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+ <willemb@google.com>, Donald Hunter <donald.hunter@gmail.com>, Magnus
+ Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
+ <maciej.fijalkowski@intel.com>, Jonathan Corbet <corbet@lwn.net>, Saeed
+ Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Tariq
+ Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Alexander Duyck <alexanderduyck@fb.com>, Daniel
+ Borkmann <daniel@iogearbox.net>, Nikolay Aleksandrov <razor@blackwall.org>,
+ Jesper Dangaard Brouer <hawk@kernel.org>, Ilias Apalodimas
+ <ilias.apalodimas@linaro.org>, Alexei Starovoitov <ast@kernel.org>, John
+ Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi
+ <memxor@gmail.com>, netdev@vger.kernel.org, bpf@vger.kernel.org, Stuart
+ Clark <stuclar@meta.com>, Richard Patel <ripatel@wii.dev>, Simon Horman
+ <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Mina Almasry
+ <almasrymina@google.com>, Dragos Tatulea <dtatulea@nvidia.com>, Shuah Khan
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ kernel-team@meta.com, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu
+ <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa
+ <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai
+ <ihor.solodrai@linux.dev>, "Mike Marciniszyn (Meta)"
+ <mike.marciniszyn@gmail.com>, David Wei <dw@davidwei.uk>, Tao Cui
+ <cuitao@kylinos.cn>, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v3 00/15] xsk: Return UMEM chunks explicitly
+Message-ID: <20261219092404.75a02257@kernel.org>
+In-Reply-To: <20261218133846.1145413-1-bjorn@kernel.org>
+References: <20261218133846.1145413-1-bjorn@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,44 +82,17 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: usb: lan78xx: Fix a display message
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179770081625.2405585.10942565183121428869.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 17:20:16 +0000
-References: <20261211025130.12830-1-Tristram.Ha@microchip.com>
-In-Reply-To: <20261211025130.12830-1-Tristram.Ha@microchip.com>
-To:  <Tristram.Ha@microchip.com>
-Cc: Thangaraj.S@microchip.com, o.rempel@pengutronix.de, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- UNGLinuxDriver@microchip.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, tristram.ha@microchip.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Hello:
+On Fri, 18 Dec 2026 14:38:25 +0100 Bj=C3=B6rn T=C3=B6pel wrote:
+> This series adds explicit chunk return. With XDP_UMEM_EXPLICIT_RETURN,
+> the device lays out buffers in the chunks as it does in pages, so a
+> chunk may hold several buffers and a packet may span chunks. A chunk
+> comes back on a descriptor with XDP_RX_CHUNK_RETURNED, or without one
+> once the UMEM stops backing the queue.
 
-This patch was applied to netdev/net-next.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Thu, 10 Dec 2026 18:51:30 -0800 you wrote:
-> From: Tristram Ha <tristram.ha@microchip.com>
-> 
-> The hyphen in the displayed message for using fixed link is not in
-> regular ASCII code and so unsupported terminals cannot display it
-> correctly.
-> 
-> Fixes: d39f339d2603 ("net: usb: lan78xx: refactor PHY init to separate detection and MAC configuration")
-> Signed-off-by: Tristram Ha <tristram.ha@microchip.com>
-> 
-> [...]
-
-Here is the summary with links:
-  - [net] net: usb: lan78xx: Fix a display message
-    https://git.kernel.org/netdev/net-next/c/b955da036627
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+It's a bit too close to the 7.5 PR to review and merge this right now.
+Let's revisit for the next release.
+--=20
+pw-bot: defer
