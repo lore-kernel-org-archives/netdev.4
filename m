@@ -1,113 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797718437;
-	b=cn4eGKT0Ka7pcl0SOlKaXXAP9xeAcpkWB/EHnKi8BSy3vh7fXvJzQibjCypE7O47w0jf
-	 Wz2Xv9ppGOuy3u8H+4Fjo4oArMbPX6bGFk5yEzPPuEKeE4SRkRCfSNy4iA9aCMPhq1+Xy
-	 dtGFCnse7A5H8S2y4ILqGCTTcdO4HAip6QUBhhF2ZegffQ2bf67Ara4rPMbSLc8nNKBFz
-	 hZ4ohP4Ck2gVjDvUFehCMGxFfw/uFwnh9fzSh6NOoZMHDmX0Spocd7MKEfBvo2e2OU/7+
-	 y3T+wosmumVYZsj81B2EVy1Ykq1H0KRwuA1mCavL3F5f+kssdp84Ck/c7FyjtY5aVpA==
+	t=1797718961;
+	b=S4einECsiDMbGBk9i/daq8iPqSvijU6TJWVpCmcRu5wyp5EM7Dm0jhRffRCfKhU1qb3s
+	 hfkWFjI8l+AL5qJh/rNW6HHsIy9nXU8Au5ipO2SL6lA09DLE6mhhGKIgRKiCtlozYhpiv
+	 Kg0Wybns2GMD0oKs7wg/OenV15jUCSwTy8cf58Ykqiaa/za2FzVpZlKvQl4Mk0RPoM+B+
+	 aa68g2wQr02Epb0z9TAyZpSFQsEdo8IflhSPs32mNszVct8I0P1249YZMLVqMSPDzBFeL
+	 S+oLlu8UocbIW4rzQoW2+rWQwRp1SENA+qYmsfMcz84xmDIOj7uFZbIfB6u1uafufkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797718437;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sbMt071qnEX9408X0shV1ZtsjPfx6eU2RTDdS6fQbJI=;
-	b=0i3bLDGsdLGmOw5IUnCytYBmDwNvFf6oiFYPrwVVkGZUBfW1sYyRaaVb6VVkRvTZrNG5
-	 VYtuSu3xgC4w6E1NifMIn9zVFRBbR2flvZS19PVMzfVNFIvqL0vZuzj5GFJviKVAgLLM1
-	 N4OSfddWMJgDaWJ/EGGKxEV6ZgeFEAevNpUzTGaDrlwH2LlSeqbhhvN/f2zIR4dbz6HE2
-	 p21kmkZb+l47MCKNmsiFBajp2qTdHogiovgEaEetIoquoiPh9KRSxDYYsDqxpRNaBkFYq
-	 KSFiaOwGXG0yizLo0ugZwwVAs1swZAoFwd3L9c0cS/eUVhKHzI7zuUCIdAYUwlIxZWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797718961;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=AhyTLdel8Wxt/R9WmHY+51JKiWeK1Z+0rBmk4dJ+Qv8=;
+	b=WZMdUF4TOdrLtUxrmpVxz9CkbpVSozgGpuyBRSvgeyhsArl6af0Gz8ueo+tsTQDcZuF4
+	 BrZDHGlrriNokdXPdDn5iIvQOPTFms7PWHKUSYYTSzdYgaxKJh8fAv2xrmW7Re9A3qoVh
+	 RXJrdqbkJvxyt5SoiEHQfmOgkyGvvurpirABnCNIcpjT9NFoJgOxDVaDy4jz8ew3dkrrl
+	 JVVqTblMd7fY1OpTxTPEP91I0oH4fDs+TJNq4aYRfi9WVGeJDCkaOdH5K5Voe1dqaMhI6
+	 IpCWf5bmSzD4EjaBsfRPxZyXNAr8+nMOi6OCEW/KSdjZMgZEFgV/9Y06uGyLnxDCERg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CzwzBbaz;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.134
+Received: from mail-oo2-f6.google.com (mail-oo2-f6.google.com [74.125.231.134])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADD6D606A32F
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 22:13:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADD6D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CzwzBbaz
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38a43c0b706so5047737eec.0
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 14:13:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797718435; x=1798323235; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sbMt071qnEX9408X0shV1ZtsjPfx6eU2RTDdS6fQbJI=;
-        b=CzwzBbazzuShacuLmc4IWCDsW7BKfal/pdIqrEOqmkvRHMwRgKYFCaCYWUC1OEHsb7
-         OMDnSF7P/gzilfAiIoK018UTmQ1LK0FIbObCQiE95wNKIV1oP+5JQGnS+NiD/qC4rk1I
-         Az1+IEpNoc0V4P/KsUhuEfm5TUAFxucavcKnAd1BcZK+uzNwp6/zEwCMbVfSpGMI76Pr
-         z7BnKEGFDYQ14nnBsee+KJKjXWg2ur5AYT+Tt5rIvnVuFbsWEiKTfUqq1shkM47fkguW
-         DLzh6SnOm1iZi3xq+WtaG7P7rIBXRfjSi0t3aM51QB2dgIuOkCU4qhpc3BU/fxVOkZDn
-         US4g==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A640E606A332
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 22:22:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A640E606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f6.google.com with SMTP id 46e09a7af769-86520115f81so1244389a34.0
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 14:22:40 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797718435; x=1798323235;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sbMt071qnEX9408X0shV1ZtsjPfx6eU2RTDdS6fQbJI=;
-        b=bM+9edZkUqvsFbnJyXTcWwgvQhsSuXrv7q0UrZlYg7GZFvMVpzDsFiE9kL/qUzW39O
-         pGWYRSI+dss3PAcFbleTdcDQc7dhUCyidzroXVnd1Ag+SnR1LvUEMgj8qk06AiSAEu/9
-         /EVjBONrAlyWbcAsyIPN4bgZqV7XxsH1FpDuZvzzu41n2Fnwbf8E4GOS87BuVnfXtIsI
-         ZxL/nU90hf6ERzyCwycobSy8D2UWNzInjTGBo1z/01azTFyGzsKA8Gjz00p6EKdHLo6w
-         BFc4J0vaopNX1Gvqgr6apoQMi1oGsEHRF6dOBphi1iE0F3GiWgNDch1HJ5zZC1ZJho3V
-         9i7g==
-X-Forwarded-Encrypted: i=1; AL+hErEqfvaHk0G6YgreGR+lsN6zzfTVuLo+hS8/nhL6+U+v/N8s0JvOcC/mY3WMPwgvzGQtyMbv8HI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHb2HrvQX7qGfsLfLbvpr93HDXI0MuH6kU7ZQI6PdV6YH7vRzyD
-	SaO0aEy00iXK/ShOWBIroWpShcrXJ0h1nag7aY+B+P/DW5axG6009lMR
-X-Gm-Gg: AZFdTZfdU/zB41mp/07TlF7KVoZUQg6gCeCPzOKgsq/rD7UtVRtXhtf1jZ57+r3AWfE
-	lOxLpgx4KmyJHVSqK5Fo8CxEICiindGMXBb1K8aEtJUF0S03kC82pEypenBRBalWrHFJzVF3sDU
-	hJHkreKXZXYYBrRCFeSyaq2g3sHrsor2av7UhV9cXRbvFaKWJO+1ZxBlEq39uEpba13fpxsZ36I
-	tPYGgqXMY3guk7X9Xq7XV/m0PzC+c3AiN1rf9fl6CBVFC4x6lxw1KMR7vzArOYE0atLZnAlx+/w
-	z6yY2eD5SLFllhyjeIintOkCEN/v78YzXvNAueTFtQJH647wZFb/hd68+lS4gnxzBiJO5qaD3Dh
-	vtWLdqRxppee4qma0PmaKPIqVVwIn+05Q+nN8lIFH83ZcUnM/+NtSTXU+x/0zpb6QUDOlo6Y81T
-	3yP7ybQWw4oCGWPijVPxaseQee1xaGYD67+1zj5BBKNmjWHy3XFlNKWuOeI1cEviOeIAINybNQ6
-	/cakrHZuL5XwtgW62oK99nDvUCbGuFQREwwXkUlQO2nEhxdLUE3ey1V0gwrbFLT5IRqjYAluB+r
-	aHU+jeOmeBeDm2CmcmruQOTm77DhPNSPeEVMifws/ZSwE7d+72ZI/uImsdDiVz9CMMYdnovElxC
-	JjtjekttCJde1vA==
-X-Received: by 2002:a05:7300:5410:b0:387:4952:474c with SMTP id 5a478bee46e88-38a9a330797mr4107779eec.21.1797718434501;
-        Sat, 19 Dec 2026 14:13:54 -0800 (PST)
-Received: from localhost.localdomain ([2601:645:4500:6ea:f966:5e20:bdec:729b])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3376d4sm9763527eec.13.2026.12.19.14.13.53
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 19 Dec 2026 14:13:54 -0800 (PST)
-From: Kyle Stanfield <kylesonfon@gmail.com>
-To: FUJITA Tomonori <fujita.tomonori@gmail.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	netdev@vger.kernel.org,
-	rust-for-linux@vger.kernel.org
-Cc: Andrew Lunn <andrew@lunn.ch>,
-	Trevor Gross <tmgross@umich.edu>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	linux-kernel@vger.kernel.org,
-	Kyle Stanfield <kylesonfon@gmail.com>
-Subject: [PATCH net-next v3] rust: net: phy: mark trivial C wrappers as inline
-Date: Sat, 19 Dec 2026 14:13:29 -0800
-Message-ID: <20261219221329.9943-1-kylesonfon@gmail.com>
-X-Mailer: git-send-email 2.54.0
+        d=1e100.net; s=20260707; t=1797718959; x=1798323759;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AhyTLdel8Wxt/R9WmHY+51JKiWeK1Z+0rBmk4dJ+Qv8=;
+        b=a8kJxvo87jSoBaEIWYH+WRmU7pFPaoTwcejbY5UyUKAens0TTLoyn4mS7b7cxtVOs1
+         QZJzEDn/gMsK9MCDwJ1r2Ba36lVWxoPw0F69d/20yiu+MF7pTpA+A0/uvzconiSR7eey
+         RsyAsIwEXhg0K7rXi31a1ando5Ajqn1oc3M2mF3IJ1VPI5q4khV57kMucBdNici9s0tQ
+         2ha23SmNhKPSx6mnQcleRt7wzJvS1BRLw975OTahw81mokK6W8K8sHXMG+bxmp5X8UJX
+         nRerZ18/I1096qf9nUW9ISPWq1dtjzwpl38m2pBa1XyO+khOGpgt9yjFMLpOTbOebqZE
+         uZuQ==
+X-Forwarded-Encrypted: i=1; AL+hErG0llbUp1koQpUxw4lJDE0kSr0XPNV+zxIw2UztyRGqmunMxJ3jQw2Gu9Laxaj8PiKuQo4p4/U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGijamfUtjzA1nQRYd9GalRvkxkNKP/yubTfaGjMD+snKowtNyP
+	44OQbW+3YxBkI17VXMrYeNjgaQ8O4VsfX4qxtakY2napp3EUzyTSAWb8UIe7PSb261qrFgF2Hiu
+	OH/Mw35fpd/Bl6bUyTW/6oXoXPQCPgwqtNkPOSgTZkN9t8yzSzy1qbnb+iq4=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -117,219 +58,190 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:1388:b0:574:6f37:6728 with SMTP id
+ 5614622812f47-58543b9f111mr2061331b6e.67.1797718959734; Sat, 19 Dec 2026
+ 14:22:39 -0800 (PST)
+Date: Sat, 19 Dec 2026 14:22:39 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2703af.5704dc2f.1201c0.0005.GAE@google.com>
+Subject: [syzbot] [net?] KCSAN: data-race in fq_pie_reset / fq_pie_timer
+From: syzbot <syzbot+35aa3f316d1a1d6b905e@syzkaller.appspotmail.com>
+To: davem@davemloft.net, edumazet@kernel.org, horms@kernel.org, 
+	jhs@mojatatu.com, jiri@resnulli.us, kuba@kernel.org, 
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org, pabeni@redhat.com, 
+	syzkaller-bugs@googlegroups.com, willemb@google.com
+Content-Type: text/plain; charset="UTF-8"
 
-When building with CONFIG_RUST_PHYLIB_ABSTRACTIONS=y, the following
-trivial C wrapper functions in phy.rs and phy/reg.rs are emitted in
-vmlinux:
+Hello,
 
-  T <kernel::net::phy::Device>::read_paged
-  T <kernel::net::phy::Device>::resolve_aneg_linkmode
-  T <kernel::net::phy::Device>::genphy_soft_reset
-  T <kernel::net::phy::Device>::init_hw
-  T <kernel::net::phy::Device>::start_aneg
-  T <kernel::net::phy::Device>::genphy_resume
-  T <kernel::net::phy::Device>::genphy_suspend
-  T <kernel::net::phy::Device>::genphy_update_link
-  T <kernel::net::phy::Device>::genphy_read_lpa
-  T <kernel::net::phy::Device>::genphy_read_abilities
-  T <kernel::net::phy::Registration as core::ops::drop::Drop>::drop
-  T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::read
-  T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::write
-  T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::read_status
-  T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::read
-  T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::write
-  T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::read_status
+syzbot found the following issue on:
 
-These methods are simple wrappers around C phylib / mdiobus functions.
-Mark them #[inline] so callers invoke the C function directly.
+HEAD commit:    9e74372f2d5d Merge tag 'fsverity-fix-for-linus' of git://g..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=1250a76d580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=56904b035e217f5a
+dashboard link: https://syzkaller.appspot.com/bug?extid=35aa3f316d1a1d6b905e
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-In Rust, each crate is a separate compilation unit. When compiling
-a crate, rustc generates metadata (`.rmeta` files) describing
-the crate's public interface for downstream crates.
+Unfortunately, I don't have any reproducer for this issue yet.
 
-Without `#[inline]`, non-generic functions are compiled into
-standalone symbols in vmlinux in case a downstream crate
-calls them without inlining. Marking them `#[inline]` places
-their function bodies in the crate metadata, so callers in
-other crates can inline them directly during compilation,
-without involving the linker or emitting wrapper symbols in
-vmlinux.
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/b843f5f7a726/disk-9e74372f.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/8e5524edc47e/vmlinux-9e74372f.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/861f7409b83e/bzImage-9e74372f.xz
 
-For C readers, Rust's `#[inline]` here is analogous to
-defining a `static inline` wrapper in a header file instead
-of a `.c` file with a forward declaration.
+AI-generated root cause summary:
+During qdisc teardown, __qdisc_destroy() in net/sched/sch_generic.c invokes
+qdisc_reset() -> fq_pie_reset() without holding the qdisc lock and before
+calling ops->destroy() (fq_pie_destroy()), which is where fq_pie's adapt_timer
+is stopped via timer_delete_sync(). Furthermore, shutdown_scheduler_queue() and
+dev_graft_qdisc() reassign dev_queue->qdisc_sleeping before calling qdisc_put(),
+causing fq_pie_timer() to lock noop_qdisc's (or the replacement qdisc's) lock
+via qdisc_root_sleeping(sch) rather than sch's lock. As a result, fq_pie_timer()
+can run concurrently in softirq context with fq_pie_reset(), racing on struct
+fq_pie_flow fields such as flow->backlog and flow->vars.
 
-After this change, none of these symbols are emitted when running
-`nm vmlinux | grep ' _R' | rustfilt | grep 'net::phy'`.
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=35aa3f316d1a1d6b905e
 
-Suggested-by: Alice Ryhl <aliceryhl@google.com>
-Link: https://github.com/Rust-for-Linux/linux/issues/1145
-Signed-off-by: Kyle Stanfield <kylesonfon@gmail.com>
-Reviewed-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Reviewed-by: Andreas Hindborg <a.hindborg@kernel.org>
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+35aa3f316d1a1d6b905e@syzkaller.appspotmail.com
+
+netdevsim netdevsim1 netdevsim2 (unregistering): unset [0, 0] type 1 family 0 port 8472 - 0
+netdevsim netdevsim1 netdevsim1 (unregistering): unset [0, 0] type 1 family 0 port 8472 - 0
+netdevsim netdevsim1 netdevsim0 (unregistering): unset [0, 0] type 1 family 0 port 8472 - 0
+==================================================================
+BUG: KCSAN: data-race in fq_pie_reset / fq_pie_timer
+
+read to 0xffff888138e25e54 of 4 bytes by interrupt on cpu 1:
+ fq_pie_timer+0xe4/0x1d0 net/sched/sch_fq_pie.c:405
+ call_timer_fn+0x36/0x280 kernel/time/timer.c:1749
+ expire_timers kernel/time/timer.c:1800 [inline]
+ __run_timers kernel/time/timer.c:2375 [inline]
+ __run_timer_base+0x40c/0x610 kernel/time/timer.c:2387
+ run_timer_base kernel/time/timer.c:2396 [inline]
+ run_timer_softirq+0x31/0x70 kernel/time/timer.c:2406
+ handle_softirqs+0x109/0x310 kernel/softirq.c:669
+ __do_softirq kernel/softirq.c:703 [inline]
+ invoke_softirq kernel/softirq.c:542 [inline]
+ __irq_exit_rcu+0x40/0xf0 kernel/softirq.c:786
+ instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1062 [inline]
+ sysvec_apic_timer_interrupt+0x74/0x80 arch/x86/kernel/apic/apic.c:1062
+ asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
+ ptep_get include/linux/pgtable.h:496 [inline]
+ vmf_pte_changed mm/memory.c:5872 [inline]
+ do_anonymous_page mm/memory.c:5624 [inline]
+ do_pte_missing mm/memory.c:4798 [inline]
+ handle_pte_fault mm/memory.c:6692 [inline]
+ __handle_mm_fault mm/memory.c:6844 [inline]
+ handle_mm_fault+0x3715/0x3880 mm/memory.c:7011
+ do_user_addr_fault+0x3ce/0xde0 arch/x86/mm/fault.c:1343
+ handle_page_fault arch/x86/mm/fault.c:1483 [inline]
+ exc_page_fault+0x62/0xa0 arch/x86/mm/fault.c:1536
+ asm_exc_page_fault+0x26/0x30 arch/x86/include/asm/idtentry.h:595
+
+write to 0xffff888138e25e54 of 4 bytes by task 379 on cpu 0:
+ fq_pie_reset+0xfe/0x200 net/sched/sch_fq_pie.c:550
+ qdisc_reset+0x51/0x2e0 net/sched/sch_generic.c:1118
+ __qdisc_destroy+0x60/0x220 net/sched/sch_generic.c:1157
+ qdisc_put net/sched/sch_generic.c:1189 [inline]
+ dev_shutdown+0x2e0/0x390 net/sched/sch_generic.c:1558
+ unregister_netdevice_many_notify+0x999/0x15e0 net/core/dev.c:12781
+ unregister_netdevice_many+0x19/0x20 net/core/dev.c:12865
+ ops_exit_rtnl_list net/core/net_namespace.c:188 [inline]
+ ops_undo_list+0x21d/0x410 net/core/net_namespace.c:249
+ cleanup_net+0x38d/0x5e0 net/core/net_namespace.c:713
+ process_one_work kernel/workqueue.c:3512 [inline]
+ process_scheduled_works+0x583/0xa90 kernel/workqueue.c:3595
+ worker_thread+0x56c/0x770 kernel/workqueue.c:3676
+ kthread+0x248/0x2a0 kernel/kthread.c:436
+ ret_from_fork+0x146/0x330 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+Reported by Kernel Concurrency Sanitizer on:
+CPU: 0 UID: 0 PID: 379 Comm: kworker/u8:6 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
+Workqueue: netns cleanup_net
+==================================================================
+bond0 (unregistering): (slave veth1_virt_wifi): Releasing backup interface
+bond0 (unregistering): Released all slaves
+bond1 (unregistering): Released all slaves
+bond2 (unregistering): Released all slaves
+bond3 (unregistering): Released all slaves
+hsr_slave_0: left promiscuous mode
+hsr_slave_1: left promiscuous mode
+veth0_vlan (unregistering): left promiscuous mode
+IPVS: stop unused estimator thread 0...
+netdevsim netdevsim0 netdevsim3 (unregistering): unset [0, 0] type 1 family 0 port 20067 - 0
+netdevsim netdevsim0 netdevsim3 (unregistering): unset [1, 0] type 2 family 0 port 256 - 0
+netdevsim netdevsim0 netdevsim2 (unregistering): unset [0, 0] type 1 family 0 port 20067 - 0
+netdevsim netdevsim0 netdevsim2 (unregistering): unset [1, 0] type 2 family 0 port 256 - 0
+team0: Port device netdevsim1 removed
+netdevsim netdevsim0 netdevsim1 (unregistering): unset [0, 0] type 1 family 0 port 20067 - 0
+netdevsim netdevsim0 netdevsim1 (unregistering): unset [1, 0] type 2 family 0 port 256 - 0
+netdevsim netdevsim0 netdevsim0 (unregistering): unset [0, 0] type 1 family 0 port 20067 - 0
+netdevsim netdevsim0 netdevsim0 (unregistering): unset [1, 0] type 2 family 0 port 256 - 0
+veth1_to_bridge: left allmulticast mode
+veth1_to_bridge: left promiscuous mode
+bridge0: port 1(veth1_to_bridge) entered disabled state
+hsr0: left allmulticast mode
+hsr_slave_0: left allmulticast mode
+hsr_slave_1: left allmulticast mode
+hsr0: left promiscuous mode
+bridge0: port 1(hsr0) entered disabled state
+bond0 (unregistering): Released all slaves
+bond1 (unregistering): Released all slaves
+bond2 (unregistering): Released all slaves
+bond3 (unregistering): Released all slaves
+bond4 (unregistering): Released all slaves
+bond5 (unregistering): Released all slaves
+bond6 (unregistering): Released all slaves
+bond7 (unregistering): Released all slaves
+bond8 (unregistering): Released all slaves
+bond9 (unregistering): Released all slaves
+bond10 (unregistering): Released all slaves
+bond11 (unregistering): Released all slaves
+bond0 (unregistering): Released all slaves
+bond1 (unregistering): Released all slaves
+bond2 (unregistering): Released all slaves
+bond3 (unregistering): Released all slaves
+bond4 (unregistering): Released all slaves
+bond5 (unregistering): Released all slaves
+bond6 (unregistering): Released all slaves
+bond0 (unregistering): Released all slaves
+bond1 (unregistering): Released all slaves
+bond2 (unregistering): Released all slaves
+bond3 (unregistering): Released all slaves
+bond4 (unregistering): Released all slaves
+bond5 (unregistering): Released all slaves
+IPVS: stopping backup sync thread 11391 ...
+hsr_slave_0: left promiscuous mode
+hsr_slave_1: left promiscuous mode
+hsr_slave_0: left promiscuous mode
+hsr_slave_1: left promiscuous mode
+hsr_slave_0: left promiscuous mode
+hsr_slave_1: left promiscuous mode
+IPVS: stop unused estimator thread 0...
+IPVS: stop unused estimator thread 0...
+
+
 ---
-Changes in v3:
-- Rebase onto net-next/main (resolve conflict with `genphy_suspend` and
-  `read_paged` safety updates).
-- Add Reviewed-by tags from FUJITA Tomonori, Andrew Lunn, and Andreas Hindborg.
-- Link to v2: https://lore.kernel.org/netdev/20261218003816.72696-1-kylesonfon@gmail.com/
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-Changes in v2:
-- Clarify in the commit message how Rust's `#[inline]` compares to a
-  C `static inline` header definition, as suggested by Andrew Lunn.
-  Thanks to Andrew, Alice, and Miguel for the review and explanation.
-- Link to v1: https://lore.kernel.org/netdev/20261213001621.353-1-kylesonfon@gmail.com/
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
 
- rust/kernel/net/phy.rs     | 11 +++++++++++
- rust/kernel/net/phy/reg.rs |  6 ++++++
- 2 files changed, 17 insertions(+)
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
-diff --git a/rust/kernel/net/phy.rs b/rust/kernel/net/phy.rs
-index 445321a04..428686fc0 100644
---- a/rust/kernel/net/phy.rs
-+++ b/rust/kernel/net/phy.rs
-@@ -214,6 +214,7 @@ pub fn write<R: reg::Register>(&mut self, reg: R, val: u16) -> Result {
-     }
- 
-     /// Reads a paged register.
-+    #[inline]
-     pub fn read_paged(&mut self, page: u16, regnum: u16) -> Result<u16> {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object, and `phydev->drv` to a valid
-@@ -224,6 +225,7 @@ pub fn read_paged(&mut self, page: u16, regnum: u16) -> Result<u16> {
-     }
- 
-     /// Resolves the advertisements into PHY settings.
-+    #[inline]
-     pub fn resolve_aneg_linkmode(&mut self) {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -232,6 +234,7 @@ pub fn resolve_aneg_linkmode(&mut self) {
-     }
- 
-     /// Executes software reset the PHY via `BMCR_RESET` bit.
-+    #[inline]
-     pub fn genphy_soft_reset(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -240,6 +243,7 @@ pub fn genphy_soft_reset(&mut self) -> Result {
-     }
- 
-     /// Initializes the PHY.
-+    #[inline]
-     pub fn init_hw(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -248,6 +252,7 @@ pub fn init_hw(&mut self) -> Result {
-     }
- 
-     /// Starts auto-negotiation.
-+    #[inline]
-     pub fn start_aneg(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -256,6 +261,7 @@ pub fn start_aneg(&mut self) -> Result {
-     }
- 
-     /// Resumes the PHY via `BMCR_PDOWN` bit.
-+    #[inline]
-     pub fn genphy_resume(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -264,6 +270,7 @@ pub fn genphy_resume(&mut self) -> Result {
-     }
- 
-     /// Suspends the PHY via `BMCR_PDOWN` bit.
-+    #[inline]
-     pub fn genphy_suspend(&self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`. The C
-@@ -277,6 +284,7 @@ pub fn genphy_read_status<R: reg::Register>(&mut self) -> Result<u16> {
-     }
- 
-     /// Updates the link status.
-+    #[inline]
-     pub fn genphy_update_link(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -285,6 +293,7 @@ pub fn genphy_update_link(&mut self) -> Result {
-     }
- 
-     /// Reads link partner ability.
-+    #[inline]
-     pub fn genphy_read_lpa(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -293,6 +302,7 @@ pub fn genphy_read_lpa(&mut self) -> Result {
-     }
- 
-     /// Reads PHY abilities.
-+    #[inline]
-     pub fn genphy_read_abilities(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -695,6 +705,7 @@ pub fn register(
- }
- 
- impl Drop for Registration {
-+    #[inline]
-     fn drop(&mut self) {
-         // SAFETY: The type invariants guarantee that `self.drivers` is valid.
-         // So it's just an FFI call.
-diff --git a/rust/kernel/net/phy/reg.rs b/rust/kernel/net/phy/reg.rs
-index 80e22c264..2469e05a8 100644
---- a/rust/kernel/net/phy/reg.rs
-+++ b/rust/kernel/net/phy/reg.rs
-@@ -104,6 +104,7 @@ pub const fn vendor_specific<const N: u8>() -> Self {
- impl private::Sealed for C22 {}
- 
- impl Register for C22 {
-+    #[inline]
-     fn read(&self, dev: &mut Device) -> Result<u16> {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
-@@ -116,6 +117,7 @@ fn read(&self, dev: &mut Device) -> Result<u16> {
-         Ok(ret as u16)
-     }
- 
-+    #[inline]
-     fn write(&self, dev: &mut Device, val: u16) -> Result {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
-@@ -126,6 +128,7 @@ fn write(&self, dev: &mut Device, val: u16) -> Result {
-         })
-     }
- 
-+    #[inline]
-     fn read_status(dev: &mut Device) -> Result<u16> {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -196,6 +199,7 @@ pub fn new(devad: Mmd, regnum: u16) -> Self {
- impl private::Sealed for C45 {}
- 
- impl Register for C45 {
-+    #[inline]
-     fn read(&self, dev: &mut Device) -> Result<u16> {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
-@@ -206,6 +210,7 @@ fn read(&self, dev: &mut Device) -> Result<u16> {
-         Ok(ret as u16)
-     }
- 
-+    #[inline]
-     fn write(&self, dev: &mut Device, val: u16) -> Result {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
-@@ -215,6 +220,7 @@ fn write(&self, dev: &mut Device, val: u16) -> Result {
-         })
-     }
- 
-+    #[inline]
-     fn read_status(dev: &mut Device) -> Result<u16> {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
--- 
-2.54.0 (Apple Git-157)
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
