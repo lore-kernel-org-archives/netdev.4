@@ -1,96 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797702632;
-	b=o94ZDYlFz5eLzVcSsKqsILQnQW595uMIYUHDW3qb0YU38zRgaO2IRmR1OEguU+R6OfJV
-	 0M/gUZYgXC+6bYaZK30WSz2Y6Cn6Bih0NiHX0cW6RY66C06LemcWGM3jXXMNX+Vlcq7JY
-	 AchceDEo1n8nnaZqL4ERICWs15XapRIrAeSmEqilE3Dbi2oZBuY86t3yRCgzp1J1xkyhx
-	 B+LXUYPe6HI8VhU4Qeshbtp4wc9oIac62WM32ES/HMtHSUXWm7O7+NBt9dC4jcLE0UcRq
-	 2cA9BENFZ7nVu66CA1UCdCz6zEhJ1V0UgI2MvtEnMAdmwOMTy7oTAbstidYTKtz2T6g==
+	t=1797702715;
+	b=PsbBV0C2PMRMucxP/J0JsXC2Eoume11gFUf/JG1q32EGIvnT9CWEmf6EPrJN7DR9qKkr
+	 peZK568ZMzgZ8dYrFpepBuGWHUXsvC3ewL8llDSdISL6OBu6QwzFj4OGGq0J6w40f4JXQ
+	 SVJIQ27APFri9G8rAf7xNpjpiqtg6/Kxg5kCj/6y9Q7hUVqBvjWS2h9t+I0CDLL9CEKRC
+	 7msvArl82WPfuRsiZBzzWr5MnIghgkDddKzEvNjjb216tvZqNRHm6e2EyZDmUwtM8F4pJ
+	 QjSZjNw1x605HGbtVDZfiS3JdaSFSWH+ME1n5MF45z5l1fnr2pKIDYZIolQbOkwdgag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797702632;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=+taaTx3suIj2pkftnzpaBmzh6JRTbnalPE24dKKvpFU=;
-	b=dC2odsyzZZIusJSnDrrAJFMpOJPYLFceYC4Fn373d4MchbioCPt6U07mbpowzMrZ/COE
-	 eZrrmqJ6sQMqzOc1U/xpFO7OunczwBAvYA7TKJgq0me1h3/bx20jTttRjO+sfqjhk3p7r
-	 wCXZecLSW248UVuP8yoPscqPLC4TSLSFZo9FaYiBL+uDWK7KGwdjPH4FuC/fh3baC1uhe
-	 XQHIY1yeL6iT/C/Qe5hXdYn568dYcxpwrDNEMzQzwZLCnGcTNlHSLAwoz7SRiXh90qg5O
-	 VkWgfbX8ltRwwSVDeguSwnPPMiXm99rSdQejUXXKzN8f243xoOpAhbLdh64WZu/sKiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797702715;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer;
+	bh=iDMoLq1mIn6x8CVxH7cmWKNYCw3DWj9Q2vkb8+ikhhU=;
+	b=ZmZkgUr8IVmFxKsdEVIPo8jDP/i7N7JmfMphXVWr8JpJLBosUq506yZiUS9ZkBO5mM+t
+	 Rto/giDsa2kEaxqavutgzXGXOHaif+D5vT7BgUmP1P2eifMF9x/nEouwTbvSaqfaAsyLs
+	 3NfcNdXHGS6PKVgQnoz4Nqs/DEWGmCPWaO1gEf1Rm4z4gjJJXoPIrOXANg2ug6qP6CjOu
+	 xyI4UJP6tcXiVtoo5xEdhcjD4ftf74X/UcE+CFeecEOV7Lo3kvKBWa4ZrE8WGwKFCM+qe
+	 Iex3ZRH0HF+BXdbisZXxuVCPH1ZO17q7VtdRdMZH3UZERlqmRId6HIdztfw+x2ILkHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lgBqWnBw;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WgwkVUPG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D4D6606A332
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 17:50:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D4D6606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E88E606A32F
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 17:51:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lgBqWnBw
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce1b586179dso969228a12.1
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 09:50:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797702631; x=1798307431; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+taaTx3suIj2pkftnzpaBmzh6JRTbnalPE24dKKvpFU=;
-        b=lgBqWnBwrgjXzOsZn1j+lYZogokAsvuyDl/cwEz+v/S8AduypKZf/kiQr1uoHeShbq
-         XjOPaZZncobV8kWTUJO9rMcubC7UPoIxp+FKY8oVR4iQf0LaE0mWmOlaA6hoVrFW5YjU
-         z7/aDQ1g0975GdqS5Aco9kpsMIw/8KcIR8Bu7VrAfMqjQWycpltnDSGEX5BQ3nApG7H5
-         ttefXiJJdmaTbPMj+eKbeEKUQSafSIyfDf3DqyKUudtf6lEVuaxVgYhahI7dkFXOeQob
-         DKY9KLsvKoudMhA7gP6E/FBviRuC6UTh35sS0KVSSJm2vpGbodjeug/LxF0p+LPWNJ9t
-         ObuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797702631; x=1798307431;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+taaTx3suIj2pkftnzpaBmzh6JRTbnalPE24dKKvpFU=;
-        b=LmijMA1PecMbLKqn8PAajyDigy09Yk/Vnl4nEKXU0+B8ajdGERMqJoeUIstoLNOiTG
-         VqdJpo3lr2TS5SWyHARg0ooiULBYd+QwxExT04gawO5k4/rKRvqKEjcpbydsId1wZKax
-         Ndirt/9Jp5+/YMdkD3gXlV4XjwLKcDG6rDPwndraj9GWw7grDRIcyJb5D85YgwGZ4VBD
-         SXMqw5hezApZ+h/aGSLgXBfTDLf8xHZH6j61rtxGsTR4udb0sGoRUqqc476c5GJGilBJ
-         vyiXwotco5CjLnPNwbiHz+h6A+IbNlSt/ldLp2Zw4Q2p+o4CFtOXL83vFQiuhQW7wRpo
-         zuYA==
-X-Forwarded-Encrypted: i=1; AL+hErEQtllVlk/R3i2Lc5xQoV47RPedJTQ3jC27NgOZq/+XFsJWOnvcbapUg3Fom/FT5/PDKRVpeGI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uETx6ZWeBCI2RHAA1EtbYbA2s0PEPxxNPz0G7IDt6BAKcSqX9+5
-	4z/4M8w6cD487+Al8sqLVBfVfhUCe8K3xWloCQ1S3gdOIHS9BdnbUITt
-X-Gm-Gg: AZFdTZdtsrtaJLO7xxOr3eP6GD9vOKrO/P7ZYNqjA/9+GWNI4wNsSviBJeAej9rRfb1
-	YwXeTLgvhiU9RfiYX7Djy3ZPyzfbBM8XRLfNih+LkARXoXZtpKNNMk01IJH71LacwGKeD2wLiFS
-	N1u0d52+C83CLfYZ/U7kNg9+xHTGYifrQgXq08cicvzFPH7S0diU+9BM0UzHUdu3EA4tFCP6KeU
-	iyr42eS6OKXEyB4peD5ttwinyWHkwZoZ+lxxXjYJkg+UcKh37jARe3XEk9RvulzLTTpSm1xWa+x
-	PCSAHgNowhqDkSIcXCh/f0Uj7tr75BcaNpakUOUkQvmk7LMEH7dagbw49WMV9HYFJ716dYc0Wlq
-	2vWesugC+U6/3cgV1M9aJmpkPe6jCYfmxnIJO//fVqQYq8cO4Xg9+TNtTVb7uptCLWRt8rOmvKX
-	KVrc+JQbrSpvjmcEjgBySuBbsPoR5WdlPYdSHb01Xw3W8NWYV3TlyxaiwXV+5iNj8oX1AEp6JmX
-	VHHmCzeIsXX3J7PhJFAREVTvFHhZEQhH0FPflOxE3Yp9DfHvURFLNixhRI3uAX5AdE/StZZV+ZI
-	+QUtV7lbq6pIDJJFDvVQPVmvHy1zEyfklmcVhXy9UpZQIqSwCxY7
-X-Received: by 2002:a17:90a:c2c4:b0:3b5:29e:11aa with SMTP id 98e67ed59e1d1-3b9b4242e93mr1360240a91.43.1797702631509;
-        Sat, 19 Dec 2026 09:50:31 -0800 (PST)
-Received: from [127.0.1.1] ([155.69.199.57])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9893a2793sm5710748a91.1.2026.12.19.09.50.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 09:50:31 -0800 (PST)
-From: Kaixuan Li <kaixuanli0131@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>, Jakub Kicinski <kuba@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject:
- [PATCH net] ethtool: rss: don't pass an indirection table when its size is 0
-Date: Sun, 20 Dec 2026 01:50:26 +0800
-Message-ID: <179770262673.4150581.7324228060533641863@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WgwkVUPG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D3FD1F000D9;
+	Sat, 19 Dec 2026 17:51:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797702715;
+	bh=iDMoLq1mIn6x8CVxH7cmWKNYCw3DWj9Q2vkb8+ikhhU=;
+	h=From:Date:Subject:To:Cc;
+	b=WgwkVUPGdeWmNxJKIl+iO4ofPDLWaAgWjDWkQAat2cXLOxGjJOIxlG7b4aLOrx9Wn
+	 yEcHUSlo4CM3nZewP304ofhgkcRuUPNRe5D9HgYd6B+4o8HUG5Uk2yYLKDiJRYMXqP
+	 19FtdzrhuYhJaeXnX8VUN5zY+fVDEeh6BpYnZqWO33L3yKDlHrB3khTfng0q017hI5
+	 0k9nUlpKunLJoqG4qpYFM5DCyQNJzBV5pTwsgu2BLpZYNAQ63RG7MHgMS5DsRJS2Oj
+	 9x9wj7Sx7U3ACBR5+pELkDQvNMse3rlXDpsriUj42WPLai1T4jfdx5XUzRLOyMBteR
+	 WWcO6FOK7hDsg==
+From: Linus Walleij <linusw@kernel.org>
+Date: Sat, 19 Dec 2026 18:51:50 +0100
+Subject: [PATCH net-next v2] net: dsa: realtek: rtl8366rb: accept the first
+ VID above 15
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,93 +53,127 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261219-rtl8366rb-vlan-15plus-fix-v2-1-1d6b03befb11@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/43NQQqDMBBA0auEWTulSWo0rnqP4kLjqKEhysQGi
+ 3j3gifo+sP7ByRiTwkacQBT9skvERqhCgFu7uJE6AdoBKi7MlJJg7yFWhvDPebQRZTlGj4JR79
+ jpWVp9eA6Zy0UAlam0e+X/YJIG0baN2gLAbNP28Lfa5rl1f/ws0SJupajGyrXW/V4vokjhdvCE
+ 7Tnef4ACo89r80AAAA=
+X-Change-ID: 20261216-rtl8366rb-vlan-15plus-fix-731593dcac99
+To: Linus Walleij <linusw@kernel.org>, 
+ Luiz Angelo Daros de Luca <luizluca@gmail.com>, 
+ =?utf-8?q?Alvin_=C5=A0ipraga?= <alvin.sipraga@analog.com>, 
+ Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Florian Fainelli <f.fainelli@gmail.com>, Ido Schimmel <idosch@nvidia.com>, 
+ Kurt Kanzenbach <kurt@linutronix.de>
+Cc: Vladimir Oltean <vladimir.oltean@nxp.com>, netdev@vger.kernel.org
+X-Mailer: b4 0.16.0
 
-Since commit 78ccf1a70c63 ("ethtool: rss: fix hkey leak when indir_size
-is 0"), rss_get_data_alloc() stores the base of its allocation in
-data->indir_table even when the device reports an indirection table size
-of 0, and rss_prepare_get() passes that pointer to the driver as
-rxfh.indir. The ioctl path only sets rxfh.indir when there is a table to
-fill, and drivers rely on that: they only check rxfh->indir before
-writing their full table. These drivers can report a size of 0:
+With no VLAN configured since boot, adding VID 100 to a VLAN-filtering
+bridge with vlan_default_pvid=0 fails with "VLAN ID not valid". Adding VID
+2 first allows VID 100 to be added afterwards.
 
-  - tg3_get_rxfh_indir_size() returns 0 without SUPPORT_MSIX and there is
-    no key, so the allocation is kzalloc(0). tg3_get_rxfh() writes
-    TG3_RSS_INDIR_TBL_SIZE entries at ZERO_SIZE_PTR.
-  - efx_ethtool_get_rxfh_indir_size() returns 0 with one RX channel, so
-    the allocation holds the 40-byte key only. efx_ethtool_get_rxfh()
-    copies the whole rx_indir_table, 512 bytes, into it. sfc's siena
-    driver has its own copies of these two functions that behave the
-    same way. falcon reports no key, so it fails like tg3.
+The VLAN-add callback validates against the 16-entry member-table limit
+while vlan4k_enabled is false, before enabling the 4K lookup table. Member
+configuration indexes are not the limit on the VID accepted by the lookup
+table that the callback is about to enable.
 
-ETHTOOL_MSG_RSS_GET requires no privileges.
+Make rtl8366rb_is_vlan_valid() validate against the full 4096-entry VID
+range regardless of whether 4K lookup is enabled. The sixteen member
+configuration slots limit table indexes, not the VIDs stored in them.
+Use this common rule in VLAN addition and the VLAN/PVID setters, and
+remove the now-unused private-data argument. Out-of-range values are
+still rejected before changing hardware.
 
-Only pass the table to the driver when its size is non-zero. The base of
-the allocation remains in data->indir_table, so the leak fixed by the
-commit above stays fixed.
+Verified on DIR-685 hardware.
 
-Found by a static analysis tool; the patch was written with an AI
-coding assistant. Without tg3 or sfc hardware, the bug was confirmed
-with a test module (not part of this patch) that registers a netdev
-whose get_rxfh behaves like tg3 or like sfc: on an unpatched v7.3.9
-KASAN kernel, ETHTOOL_MSG_RSS_GET sent by an unprivileged user ends in
-a general protection fault (tg3-like) or a slab-out-of-bounds write
-(sfc-like). With this patch both requests succeed and the key is still
-reported. Kernel selftests were not run.
-
-Fixes: 78ccf1a70c63 ("ethtool: rss: fix hkey leak when indir_size is 0")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kaixuan Li <kaixuanli0131@gmail.com>
+Fixes: b7a9e0da2d1c ("net: switchdev: remove vid_begin -> vid_end range from VLAN objects")
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 ---
-Found by Facet, a static analysis tool we are developing. Claude wrote
-the patch, and I reviewed and tested it. I do not have either NIC, so
-tg3 and sfc were not tested directly. Instead, I used a test netdev
-whose get_rxfh mimics the two callbacks above (the size callback returns
-0, mode A has no key and runs a 128-entry loop like tg3, and mode B has
-a 40-byte key and does a 512-byte memcpy like sfc) on v7.3.9 x86_64 with
-KASAN, built with clang 21. The request was sent by uid 1000.
-net/ethtool/rss.c in v7.3.9 is identical to current mainline.
+This patch targets net-next because it changes rtl8366rb_vlan_add(),
+introduced by dfdc032e8c9e ("net: dsa: realtek: rtl8366rb: Move VLAN handling
+into the driver"). The net tree still uses rtl8366_vlan_add() in
+rtl8366-core.c.
 
-	                            stock                patched
-	mode A, ETHTOOL_GRSSH       indir NULL, ok       -
-	mode A, RSS_GET             indir 0x10, GPF      indir NULL, ok
-	mode B, ETHTOOL_GRSSH       indir NULL, ok       indir NULL, ok
-	mode B, RSS_GET             KASAN, below         indir NULL, ok
+We will not retarget this patch from net-next to net right now because
+of merge conflicts with the VLAN-handling move. The underlying bug
+predates that move; a stable backport will need to adapt the fix to
+the earlier shared VLAN implementation.
 
-	BUG: KASAN: slab-out-of-bounds in rss0_get_rxfh+0x121/0x4f0 [rss0]
-	Write of size 512 at addr ff110000095f6780 by task poc/74
-	 __asan_memcpy+0x40/0x70
-	 rss0_get_rxfh+0x121/0x4f0 [rss0]
-	 rss_prepare+0xb67/0x1350
-	 ethnl_default_doit+0x6d1/0xf70
-	 genl_family_rcv_msg_doit+0x1c9/0x2d0
-	allocated 40-byte region [ff110000095f6780, ff110000095f67a8)
-
-With the patch, mode B still returns its key (the reply is 96 bytes on
-both kernels). I did not run kmemleak on the patched kernel since the
-free path is untouched.
-
-On Maxime's "net: rss: Require indir table size or hash key size to
-support RSS" (v3), Jakub asked whether a device reporting both sizes
-as 0 exists: tg3 without MSI-X and sfc/falcon do. That series would
-hide those two but not sfc/siena, which have a key; this fix keeps
-reporting hfunc for all of them.
-
-I can send the test module and program if they are useful.
+An LLM assisted with diagnosis and development.
 ---
- net/ethtool/rss.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Changes in v2:
+- Simplify rtl8366rb_is_vlan_valid() to check the full VID range regardless
+  of 4K lookup state, and use it in all three callers instead of bypassing
+  it in VLAN addition. Remove its unused private-data argument.
+- Keep targeting net-next to avoid merge conflicts with the VLAN-handling
+  move; older trees require an adapted backport.
+- Link to v1: https://patch.msgid.link/20261216-rtl8366rb-vlan-15plus-fix-v1-1-381fcd7cb924@kernel.org
+---
+ drivers/net/dsa/realtek/rtl8366rb.c | 19 +++++--------------
+ 1 file changed, 5 insertions(+), 14 deletions(-)
 
-diff --git a/net/ethtool/rss.c b/net/ethtool/rss.c
-index d4a1a47..bbd48e0 100644
---- a/net/ethtool/rss.c
-+++ b/net/ethtool/rss.c
-@@ -165,7 +165,8 @@ rss_prepare_get(const struct rss_req_info *request, struct net_device *dev,
- 		goto out_unlock;
+diff --git a/drivers/net/dsa/realtek/rtl8366rb.c b/drivers/net/dsa/realtek/rtl8366rb.c
+index 2e6ce1261a8c..37b9af7c0244 100644
+--- a/drivers/net/dsa/realtek/rtl8366rb.c
++++ b/drivers/net/dsa/realtek/rtl8366rb.c
+@@ -1631,18 +1631,9 @@ static int rtl8366rb_set_mc_index(struct realtek_priv *priv, int port, int index
+ 	return ret;
+ }
  
- 	rxfh.indir_size = data->indir_size;
--	rxfh.indir = data->indir_table;
-+	if (data->indir_size)
-+		rxfh.indir = data->indir_table;
- 	rxfh.key_size = data->hkey_size;
- 	rxfh.key = data->hkey;
+-static bool rtl8366rb_is_vlan_valid(struct realtek_priv *priv, unsigned int vlan)
++static bool rtl8366rb_is_vlan_valid(unsigned int vlan)
+ {
+-	struct rtl8366rb *rb = priv->chip_data;
+-	unsigned int max = RTL8366RB_NUM_VLANS - 1;
+-
+-	if (rb->vlan4k_enabled)
+-		max = RTL8366RB_NUM_VIDS - 1;
+-
+-	if (vlan > max)
+-		return false;
+-
+-	return true;
++	return vlan < RTL8366RB_NUM_VIDS;
+ }
  
+ static int rtl8366rb_enable_vlan(struct realtek_priv *priv, bool enable)
+@@ -1788,7 +1779,7 @@ static int rtl8366rb_set_vlan(struct realtek_priv *priv, int vid, u32 member,
+ 	int mc;
+ 	int ret;
+ 
+-	if (!rtl8366rb_is_vlan_valid(priv, vid))
++	if (!rtl8366rb_is_vlan_valid(vid))
+ 		return -EINVAL;
+ 
+ 	dev_dbg(priv->dev,
+@@ -1842,7 +1833,7 @@ static int rtl8366rb_set_pvid(struct realtek_priv *priv, unsigned int port,
+ 	int mc;
+ 	int ret;
+ 
+-	if (!rtl8366rb_is_vlan_valid(priv, vid))
++	if (!rtl8366rb_is_vlan_valid(vid))
+ 		return -EINVAL;
+ 
+ 	/* Find or allocate a member config for this VID */
+@@ -1943,7 +1934,7 @@ static int rtl8366rb_vlan_add(struct dsa_switch *ds, int port,
+ 	u32 untag = 0;
+ 	int ret;
+ 
+-	if (!rtl8366rb_is_vlan_valid(priv, vlan->vid)) {
++	if (!rtl8366rb_is_vlan_valid(vlan->vid)) {
+ 		NL_SET_ERR_MSG_MOD(extack, "VLAN ID not valid");
+ 		return -EINVAL;
+ 	}
+
+---
+base-commit: 8bfefbc8a65696fc8ce2beb5b981bc3bfb298a7b
+change-id: 20261216-rtl8366rb-vlan-15plus-fix-731593dcac99
+
+Best regards,
+--  
+Linus Walleij <linusw@kernel.org>
+
