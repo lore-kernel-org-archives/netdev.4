@@ -1,49 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698445;
-	b=CJkyeBZpAxlfcrLKNZVhJzVjH4PnQnrIWDJeVYMXuUrSOT+qytpb42zE2t8WNwZWRTYl
-	 Q2EgUxt6TZD4TyJdZWvuXpVuO+Omeumh/JhW7zhoTUek5FkRrybsBc7EfKunCskEYIat/
-	 hBV1eGCVwsTRFCSkwNQoTOUJKl94OLYlxxBxt9IIt1lNmLOkpktTZ0156wRTom2tOiteb
-	 1C31C9uOb4daynVFfLtk9jYYYguxWhY9M4mYFQgkp8M8yHXYmvK/fGpmPuL3vYTAp14uJ
-	 a08Gt1bwXokZIIiyWKp/Z/ggobAS8XbuK+fN7yIgQc+oMziIQoAMo9pmwnZ6dbZI4zA==
+	t=1797698913;
+	b=gsU+aOJbaHWriulj7lxbDZfNrtnEHBYHEonEY2LTSbnTT6GXaK73weMnaJ43o0U3nRwB
+	 y5eSqncMEYEirhOBUVUrv9D+c7Dk/HKzNrePxjxOc5p34bA73XyvqhJzQ6lNeY7AldgLb
+	 RUMUsiOE/djYFEQASjh8/UdpFdiaW/L3SfLpGbb/j+aS40PAKLJJoLwJqhEGJbMbQI4yt
+	 I3ExADkfFDk/rKW+E6y9PeuL4UaMkeJ0TCVXkeDKEiauvAKuHnHdbnScWWDpNR08xhvzq
+	 xnk+/vETZndHsaUDQkBHvumVU8263ipGBZrhqkdjZyhrvCJXrIAOrdm4h+Q2aOxsP3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698445;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=SiD0x0c3mtxx7aQYPbZA3aEkrW4nLN43/6EFcbLkhmc=;
-	b=4wi42XPUMqNjlGfQk4HV96JDfZabS6Pqi410dyp7NObZgQvkQ7mwOET07Bax9LGk8Wj/
-	 0tulhAFeof/Ou57VAjaJHTq81aqEWCZ/lUo9yKA1mVN/gMRNWwYoON49gBHyzMifOvbQH
-	 MuN7OR3//d+RMSCajzsmok/j4+pCSLvQpFlGJKucRuNIZSUKu8+bPfdLn3blOM6GmeBZP
-	 YHwfkjPQnzYYyrxv7ETObYGvikU8UWin1GfjRISOYX4wuZHpmpWEK6Ioqcg5cKpWV8uDl
-	 exlYkzwWmKtfNH1u6DyPXZ5ip2e2xCcKViTd31KvUFIDQjo9moTNDLtxOC2f1VwHhIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797698913;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=YN0DC05trBNstezXtB6imTdbPrdbUQM6659aT8rsNT4=;
+	b=0KQEenfDRnuHB4TVvvqy4RFBiZoeYSp4Ap4her/8wJTf8hgQs1F3jUV1YeoLedRfmP3j
+	 gy6rAFr08W5BX/r4bvV9ih0Hp0yOsr615Iv/sY/GtzybkeI0TizQ5OuS4KK9i27ZFIrD2
+	 2j/5CjWGM1fv3ASyu4tkY8ipO0GbK1pBWgtPYSkNvl9//YLmMa+L2/qmZK3q6Wzt7BfFG
+	 6St6pz0H8fVaOQzYLP8IHhdh6wL/5U3wCKepGM4VFyV6FZfZp4UL5hHnDr3gymhBTTSIq
+	 L1eC/8TF9pJaYuG2dFQ1KFVdIf9lAtRqWjWWtk9E2gJpOYFrdf5hR5hzMz/4aAyVXbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LS7QVoPX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pTPQT9oC;
+	arc=none smtp.remote-ip=209.85.217.45
+Received: from mail-vs1-f45.google.com (mail-vs1-f45.google.com [209.85.217.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34D1B606A687;
-	Sat, 19 Dec 2026 16:40:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B438E606A32F
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 16:48:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B438E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LS7QVoPX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2BD31F000DE;
-	Sat, 19 Dec 2026 16:40:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797698445;
-	bh=SiD0x0c3mtxx7aQYPbZA3aEkrW4nLN43/6EFcbLkhmc=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=LS7QVoPX+FJWafyI9InBlTjyzGQJ+XERgPIudEG65zh4wY9Wh7A+60V0dB7Df4N7o
-	 WsIB1bS7Hn8FHJc53KpIPhB0Tamro4a7wmAub925+YTN5qMDTgtf04cwzA7D6kZBmL
-	 3dpoaaB2ISenLyn67qRKE3kdMj+qfspPNNHAeUo6jmqGBdNjavlr14cbOXCTVHI5oY
-	 4b6nyVpEnTHp4q3bUHq8YgnSFyGcELijUD4YESBzHPrFPdn86oKNHVsQKL7Yg3K4Kl
-	 qFwdSBEX+Rm3Gkxt5Qzl2SOkbvb2QW2/5mtYADXI7tFB34z3maz2f6Jd0lqCvB5y6c
-	 4qLwZCJQFuZYw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9C6339D0C2D;
-	Sat, 19 Dec 2026 16:40:44 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pTPQT9oC
+Received: by mail-vs1-f45.google.com with SMTP id ada2fe7eead31-7777fa8f1ccso946370137.3
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 08:48:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797698912; x=1798303712; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YN0DC05trBNstezXtB6imTdbPrdbUQM6659aT8rsNT4=;
+        b=pTPQT9oCsYun8zQ0CGOaNpJ0NKaJSO8dvBHEDbJ5P0uM3Mn96wEy6DTS03OaC/5lAr
+         +JRLCZAezKYkC19+vdPKRbC7fyTnLbCVttli6MA6LJk0XAaiOCBKajPSTmk90j4SgQOn
+         mNHai0iFMczo9xvTzje1+9JABcTjADRUf7p5EB7qagNTgXUsYGUNTEwo549jCh/MxS2g
+         y8NibCJ2Ji6j7svIUa4DfTQWzPXg/hqNkve95I0zt4M08Wg1ZPOTcZa0aXOe6cK06OFD
+         SQeeGAh8rLIczAu+p1aP3ikmthdi2u5AAsKR1GFJZD3wwNyhScb7m6Uh9GNdpyZ7/2Tk
+         LY8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797698912; x=1798303712;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YN0DC05trBNstezXtB6imTdbPrdbUQM6659aT8rsNT4=;
+        b=v8obuaYnfclBNzGZA6Ir4Sk5g+Jqk3wlAf4FedC94lamZk96pMm0r/PjKssvqUHR5b
+         nZ4q/i0s3sceirH7bbIS18D8tASq4OfJnmWUxc1ODKPxJJR1rXHBKFlQblCQQ7HExfdX
+         SmdFA7QBi5+Bn/vnIXXPZHW0+Jhaj2ppmtp6uLFeuNGds/c5KIzSt5f5g9GvKAjxtOyf
+         6d9umNDvdJt8fFJD+1VlGJfiihjIhNyPKR/uCPW5xH9kpaEuy3cFHnnE4DxVfH37HgHh
+         RLyVkRtK+oVLjDkQqeyc2L4LfQ4XKz1upy9qs1fS+8z2XABapW4BiLOAL4lgYkPoiYJT
+         DkXw==
+X-Forwarded-Encrypted: i=1; AL+hErFRp1r6Gr5VVbu6zkON7PcvEyV90jM+M3j3iVA/bTU2EpXKU2iFpoddPYNuRd1N6gcIDPQ2Zr4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgZD5UJQhaL7bXjsBu+tHlsR7ZuWP7Mwp286Nl7Hfba7hE9b9c
+	7J26DRkywJJncamJUhxY9GQMHGBxxwFsWRsNdH6zNf8usb3RPSVpcZQl
+X-Gm-Gg: AZFdTZct4au5iRsxBtonewXlh6DMr+r46AX15NbRBX0wIxbCm9oOd3nzSAH/60OThe4
+	+2BJxriImm4GFU6A4J6g2LLRtC0EGtqc38FYJ5hbIouAiHkLqNwFA1sxwJRZ6nmNGtlxr2xel6U
+	BxBcOBfBMHnn/BmfLW8mY9Sfv/68XOBY47Vtx0ffToIr2qydhjgy6gfktomuTr2TnRaVT0TNfrn
+	2ya/DNRHpGORl0DevnBCvTLfyQhz4ZZCKIFzobINyR6r58BSG9DbnbEzysGlA0V9qqbGGB4sZP/
+	ioRD+UNUN8hTndZ0jOm7S8Rp6DA5ykL/R3eTTM+G4uxPXcDsGAJ+vkuw329zewx918exPMggL29
+	1mRB6xPS/4DHEi3Jd4gIn7ZoEqTJwLZ3w8rRsQVU8dXKhZGjam1+/mnFRW96llDPKZpmo6KBnPY
+	+cKsaxE4ODs422a2W6aD6Hylqs8Zb4PIalqejJ3d5/5r+EDc9JJkNJVRotiiwiry/9PhijZ0ZJs
+	KZ1ungEa8bLw0VSJQ/lmHO/hOPs37AQUHPaKQcxk05LL+LMaLWRvOei3v9KLdShub3gydHNUXFs
+	4vm92f3mAk5Nyp5ySMdV439xh30ZRNjIv6NBnx/eWw3d/MHDdBQAeOYPaKM97r+rwBTsfFKbBYu
+	WuGq+BchV++5ih5fgat7OXYVkCNKer0bypbLEtiaeO5CqsLHDpFoqLr0=
+X-Received: by 2002:a05:6102:508e:b0:7dd:7711:6fe5 with SMTP id ada2fe7eead31-7dd908918d6mr598445137.15.1797698911466;
+        Sat, 19 Dec 2026 08:48:31 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a35924796csm520420241.7.2026.12.19.08.48.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 08:48:30 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 19 Dec 2026 08:48:28 -0800
+Message-Id: <DNOV2TGNDLTZ.P90G17DXMJYW@gmail.com>
+Cc: "Jakub Kicinski" <kuba@kernel.org>, "Jesper Dangaard Brouer"
+ <hawk@kernel.org>, "Stanislav Fomichev" <sdf@fomichev.me>, "Kumar Kartikeya
+ Dwivedi" <memxor@gmail.com>, "Mykola Lysenko" <mykolal@meta.com>, "Willem
+ de Bruijn" <willemb@google.com>, "Paolo Abeni" <pabeni@redhat.com>, "Simon
+ Horman" <horms@kernel.org>, <netdev@vger.kernel.org>
+Subject: Re: [PATCH bpf-next v3 00/12] bpf, xdp: multi-program XDP
+ attachment
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Nikolay Aleksandrov" <razor@blackwall.org>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?=
+ <toke@kernel.org>, <bpf@vger.kernel.org>
+In-Reply-To: <b88ca22b-d534-4f49-98f8-5b4c8018b926@blackwall.org>
+References: <20261217134102.1002987-1-razor@blackwall.org> <87h5gb948d.fsf@toke.dk> <d3d161f5-7c89-4fc7-a3ef-13cfae7777ef@blackwall.org> <773ff81d-5181-4c3b-8e2b-a0ef81d5b603@iogearbox.net> <DNOIW6HT4TB2.DWSK4D5EEFRG@gmail.com> <cc251f49-1955-4448-ba5f-a89f4e06e225@blackwall.org> <b88ca22b-d534-4f49-98f8-5b4c8018b926@blackwall.org>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,51 +106,98 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v3 0/3] net: mctp: i3c: fix bus removal and
- driver
- unbind races
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179769844339.2390732.6189941665168970593.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 16:40:43 +0000
-References: <20261214-net-mctp-i3c-v3-0-1a2e037c7a35@microsoft.com>
-In-Reply-To: <20261214-net-mctp-i3c-v3-0-1a2e037c7a35@microsoft.com>
-To: Felix Marti <felixmarti@microsoft.com>
-Cc: jk@codeconstruct.com.au, matt@codeconstruct.com.au, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, samagazaryan@google.com, Frank.Li@nxp.com,
- alexandre.belloni@bootlin.com, linux-i3c@lists.infradead.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
-Hello:
+On Sat, Dec 19, 2026 at 12:07 AM Nikolay Aleksandrov <razor@blackwall.org> wrote:
+>> Well, there are a few more, but from my pov most important would be security -
+>> if XDP_PASS can mean either "deliver to the stack" or "run the next program", the program
+>> loses control over what happens to the packets it passes. Today XDP_PASS is final and
+>> guarantees that the packet reaches the stack. If it continued then any program attached
+>> after an ACL or DDoS filter can drop/redirect/modify the same packet. With explicit
+>
+> err, here I meant the packets the filter would let through could be
+> dropped/redirected/modified unexpectedly, of course. A simple example - ACL that
+> only lets ssh pass could lock out people because of later programs
 
-This series was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+All I'm saying it's not black and white.
 
-On Mon, 14 Dec 2026 22:56:20 +0100 you wrote:
-> Three fixes for mctp-i3c device and bus removal, on top of Sam
-> Agazaryan's 9e50f59f80d8 ("net: mctp: i3c: fix deadlock on device
-> removal") and Guangshuo Li's 5a3f240e32b2 ("mctp: i3c: Fix potential
-> thread leak on registration failure") in net-next.
-> 
-> Patch 1 reads the i3c drvdata in mctp_i3c_remove() under busdevs_lock,
-> so a concurrent bus remove notify cannot free mi between the check and
-> its use.
-> 
-> [...]
+Consistency is a good thing, but
 
-Here is the summary with links:
-  - [net-next,v3,1/3] net: mctp: i3c: read drvdata under busdevs_lock in mctp_i3c_remove()
-    https://git.kernel.org/netdev/net-next/c/3282dbe6cac4
-  - [net-next,v3,2/3] net: mctp: i3c: don't deadlock bus removal against a pending TX
-    https://git.kernel.org/netdev/net-next/c/e28d07dad861
-  - [net-next,v3,3/3] net: mctp: i3c: don't free mi while the TX thread is still unlocking it
-    https://git.kernel.org/netdev/net-next/c/3843051fbfc0
+enum tcx_action_base {
+        TCX_NEXT        = -1,
+        TCX_PASS        = 0,
+        TCX_DROP        = 2,
+        TCX_REDIRECT    = 7,
+};
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+matches
 
+enum netkit_action {
+        NETKIT_NEXT     = -1,
+        NETKIT_PASS     = 0,
+        NETKIT_DROP     = 2,
+        NETKIT_REDIRECT = 7,
+};
+
+yet you're proposing
+
+enum xdp_action {
+	XDP_ABORTED = 0,
+	XDP_DROP,
+        XDP_PASS,
+        XDP_TX,
+        XDP_REDIRECT,
++       XDP_NEXT,
+ };
+
+even if you make XDP_NEXT = -1
+it still won't match tcx/netkit XDP_PASS == 2
+which is TCX_DROP == 2.
+
+I looked at what existing XDP chainers do. It's not only libxdp.
+
+  chainer           mechanism  order       next prog runs on
+  ----------------  ---------  ----------  -----------------------
+  libxdp            freplace   priority    XDP_PASS (configurable)
+  bpfman            freplace   priority    XDP_PASS (configurable)
+  Meta XDP chainer  freplace   fixed slot  XDP_PASS (*)
+  katran xdp_root   tail call  fixed slot  explicit tail call
+  L3AF              tail call  list        explicit tail call
+  this series       mprog      list        XDP_NEXT
+
+The tail call ones match your model. XDP_PASS is final and every prog
+has to know that it's in a chain. katran's xdpdump and L3AF's
+ratelimiter both end with the equivalent of:
+
+  bpf_tail_call(ctx, &progs, next);
+  return XDP_PASS;
+
+That's an open coded XDP_NEXT. katran's balancer doesn't do that,
+so under xdp_root [1] it has to be last.
+
+The freplace ones [2][3] continue on XDP_PASS and stop on anything
+else. Progs don't need to know about the chain. To them XDP_PASS
+means "not my packet", not "must reach the stack".
+
+The security argument cuts both ways. With v3:
+
+  attach firewall via netlink   legacy slot, runs last
+  attach katran as a link       returns XDP_PASS for non-VIP traffic
+
+Both attaches succeed and the firewall silently stops seeing traffic
+to the host. That's worse than a later prog dropping ssh that an ACL
+allowed. People will notice the lockout. They won't notice the bypass.
+
+As for consistency with tcx: TCX_NEXT == TC_ACT_UNSPEC, which already
+meant "continue" in cls_bpf. tcx kept the existing convention, and
+the same prog works with both. XDP_NEXT is new. Via netlink, BPF_XDP
+link or on an older kernel it's an invalid action and drops the packet.
+So every prog will need two builds or a load time knob.
+
+(*) It's not open source. I'm inferring this from katran, which is
+built as freplace for the chainer and returns plain XDP_PASS for
+packets it doesn't handle. Meta folks, pls correct me.
+
+[1] https://github.com/facebookincubator/katran/blob/main/katran/lib/bpf/xdp_root.c
+[2] https://github.com/xdp-project/xdp-tools/blob/main/lib/libxdp/xdp-dispatcher.c.in
+[3] https://lpc.events/event/17/contributions/1586/
 
