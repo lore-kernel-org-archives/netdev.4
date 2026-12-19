@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797673208;
-	b=GYFEl6xoW5qR89xi8yFPSKHBpdVoM9oZ0CdwPLwM6Yp4GxA7tAIwLTT0i8AOv0uECvaI
-	 uh4KyMTNFkXFWVjeMX2qV7Er3csoF0hyAcW0ER11Oeh7TXKqNVDnp2M6wiZuNv+bNgY/p
-	 6MiDZtMqkPjpo2x7keu/lImzHMxj4rIhENorie6Cigt+iCreEGU+PPH33XQK/U5lW6BTO
-	 R/wBbX5aHzmJbR/QuipDjNCMeIqyS6j3BuvSktDYWG6lAW6t+uNvkTP8TgMmWJwS2NEiZ
-	 6qkUMWRH0d23ux8FcP6s9BcScgk9GieyumkTh4CYYZIpg4vsF4a4QplFxh+8O4sHPKw==
+	t=1797674408;
+	b=UMBbllPtwl81P14/QAz34OuZ//UH3+yqPhrqEzayfWxtR6QiYTPa+/WTxqYRafFx+T+A
+	 04I4X+6SBk1OgU9V9S3T6+5D1gbRhji/1eY//xGh92eGa/947QLvQT6/YicF8ayg6llIC
+	 m9/6HMQTYpO+xQZBbAjXAYCeemry9Tf3RZ75vvH0uRlGSPhIs91GN2LYwrf9p0eB6gjMc
+	 kN5sDo2i6mtrQ/f6S0+Cr1gULLJS9zGSSEGGUWdxvD+FuN9dMOWeUxnVOY5xaey9zMA9W
+	 mablbxf8GMuL1Xgiibhrgq4DcjgjI2Idi6WpoKKmIwSGjLD1KiLi7GzzzVZ9jym80VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797673208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797674408;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=L7FGxGvInB9kwCrdVy3Ew9r50r2s6USezdPxSuCWSeA=;
-	b=pzIGN/xFSX6plEUUdHQT+cg+7P+FwTsNb56hy+ihe71YbVYE69EqHf4oNXIoxkwmw9TW
-	 lRjTIAIoz6KXIjxEyAi/5OCP5QCBrQzrY6II3hoAvI2tcKzqjGYoEDhdws+Ys4C9gzvBB
-	 MY585hAagnY1JDFMPjMe498nJo8aiysb6y0++791kDKkL1auRRCgbAQ6DNFaaXNzxi6Di
-	 B1QMkiIaVwqrtrxMhicWkKMziZ/sHnnTzrx9uNs1WMKIB42Sg2/WoF01WRi0cLPwLnfGu
-	 0pAAfIniadEGE15K8hR+pLeGJJ1nGWi0pJDxeql5EonlRh73+DjQDL/vODHeNenHP8g==
+	bh=ypuwiBESmLiYDRRikNLtyUSZVK2oM2MIKA6J6Bspbv4=;
+	b=Hnp5xoM2EGKsKEhXjKtzLq4IEbUyselao7Vem0L4SNaF2C4p0t44fQlGNS0tYUccS66M
+	 Aeez8uhqv9OE8M8BkP5DM0r1FhczshF6DR1ARlph1GWjWRyK9P5OEq+JV9M5ZVbEfI956
+	 P0Yid6WOm7melNC2aRV37D0CmaM2ZWBR88fq0f7szRKD6YnF+ndsFoYyXdarrHt1Yv4EL
+	 gDZPoBMmsGy0wP6G//L/YW3hOQ8gD5grhN931UPB5mSeSU7TVCzHxp3aPm/C0ve45ZL+Z
+	 t+G5dW+hMMtSJFfnVTtXd245h9v4HszS8I9gQR/0zM0HHGXf6jkR8ammvylA0de0/QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WavFFwwp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOUjuwvS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0919606A32F;
-	Sat, 19 Dec 2026 09:40:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 634F1606A32F
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 10:00:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WavFFwwp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6C011F000D9;
-	Sat, 19 Dec 2026 09:40:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOUjuwvS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01A7D1F000D9;
+	Sat, 19 Dec 2026 10:00:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797673207;
-	bh=L7FGxGvInB9kwCrdVy3Ew9r50r2s6USezdPxSuCWSeA=;
+	s=k20260515; t=1797674408;
+	bh=ypuwiBESmLiYDRRikNLtyUSZVK2oM2MIKA6J6Bspbv4=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=WavFFwwp++BXHny2l7E3G5rFoO5Ku4O6uwz3A7bjDf11Cjq66BG2LHyhpi2VZEUem
-	 aanShW2RromfzRsWHPAdcBNIw80iXL7knemJ6DAKB5sUqqfZ2X+Wpq11zAVlGeM5ZQ
-	 +u0ua5pvbuai7PjsxN1Li1h9g1FJuSFBb0mLv/KdGoQqBbU8DJBF7yUTijU/KD9VKp
-	 obDskw+yI2U+T163WdpkvlFovOJXTKCLLh3N3g3FtPJ71CD3828Npr+UagB2VighIV
-	 mHzAMI8r7cqkAt8mMhJYAwzj+IeZDnAuu/sAu/NlbSF8nNKfnaG6Tz+LTkSWjPtmSc
-	 HYjoeLagdYGWQ==
+	b=cOUjuwvSglHzSMez/TTkdI3AUEJQ3iOxV7LxXJ0PODRTwtBAcf+dzhsEtvGs+oMWT
+	 AtZQdW4A/LRf5O/JBtLamxVaU05jeVFFdCWazuSUG7s80pwpLA1wLRse+C2fbZwXWw
+	 vWRj4h2ogOSefcdiGku3VImlXlOI9Z6Wlw4o8Qoq8yKYH2M8AugWbEFOSMh4Decfpl
+	 36PwGYcXGySDeCEsmsWOIaCyNM0zfCu9ewmGYQj9/poIhzsNzbGqeb12NTm84NmON4
+	 EYcFyYC1OWU9SyT/2kJ73CDolYEk/V2w/NllIr1Z2P15c27ZV/ra1oDC2peSsaClAo
+	 gkKL/LPQ3n9SQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACD1E39302CD;
-	Sat, 19 Dec 2026 09:40:07 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9CA739302FE;
+	Sat, 19 Dec 2026 10:00:07 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,47 +54,44 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3] net: mana: Clamp the recorded RX queue in
- mana_select_queue()
+Subject: Re: [PATCH net-next] net: stmmac: dwmac-socfpga: fix FPGA PTP clock
+ select on Arria 10 and later
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179767320650.2238846.5584201052914490499.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 09:40:06 +0000
-References: <20261213232829.3313276-1-jmaxwell37@gmail.com>
-In-Reply-To: <20261213232829.3313276-1-jmaxwell37@gmail.com>
-To: Jonathan Maxwell <jmaxwell37@gmail.com>
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- ernis@linux.microsoft.com, dipayanroy@linux.microsoft.com,
- longli@microsoft.com, gargaditya@linux.microsoft.com,
- hamzamahfooz@linux.microsoft.com, hamza@kernel.org,
- stephen@networkplumber.org, linux-hyperv@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+ <179767440655.2245450.8322984275887968654.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 10:00:06 +0000
+References: <20261213131847.1084001-1-jjc@jclark.com>
+In-Reply-To: <20261213131847.1084001-1-jjc@jclark.com>
+To: James Clark <jjc@jclark.com>
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ richardcochran@gmail.com, dinguyen@kernel.org, netdev@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org,
+ muhammad.nazim.amirul.nazle.asmade@altera.com, matthew.gerlach@altera.com
 
 Hello:
 
-This patch was applied to netdev/net.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Paolo Abeni <pabeni@redhat.com>:
 
-On Mon, 14 Dec 2026 10:28:27 +1100 you wrote:
-> mana_select_queue() falls back to the RX queue recorded in the skb when
-> the socket-cached TX queue is unusable:
+On Sun, 13 Dec 2026 20:18:47 +0700 you wrote:
+> On Arria 10, Stratix 10, Agilex 7 and Agilex 5, setting
+> altr,f2h_ptp_ref_clk on an EMAC node does not switch its PTP reference
+> clock to the FPGA: the PHC keeps counting the Clock Manager's clock.
 > 
-> 	txq = sk_tx_queue_get(skb->sk);
-> 
-> 	if (txq < 0 || skb->ooo_okay || txq >= ndev->real_num_tx_queues) {
-> 		if (skb_rx_queue_recorded(skb))
-> 			txq = skb_get_rx_queue(skb);
-> 		else
-> 			txq = mana_get_tx_queue(ndev, skb, txq);
-> 	}
+> This was found while developing an FPGA PTP clock design for a Terasic
+> DE25-Nano (Agilex 5) using altr,f2h_ptp_ref_clk on gmac0: checking the
+> driver against the HPS documentation and reading the System Manager
+> registers on the board showed tsn_global (0x40) stayed 0 while bit 8 of
+> tsn0 (0x44) was set instead.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v3] net: mana: Clamp the recorded RX queue in mana_select_queue()
-    https://git.kernel.org/netdev/net/c/48a871a505d8
+  - [net-next] net: stmmac: dwmac-socfpga: fix FPGA PTP clock select on Arria 10 and later
+    https://git.kernel.org/netdev/net-next/c/a303a0bfdc0a
 
 You are awesome, thank you!
 -- 
