@@ -1,67 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797642307;
-	b=gCNZhS3rMXLoeMiCn9NrCbTg7gpVnW0UiwU3WV+dUExzRCFfsqplBCpdK3+Hu80to6fi
-	 5GDjkNXsnT+mkpREX7sXchaBOT9K4XqV69Nb2/RThdaRH+N7WxkUaT6gxNtBojexA05QE
-	 tUWfmgyoxB5L1DgCFPewz8rX22WUT3ArUcQsLJeSPwvrAJeeQ1T63fRv+HLjOElPtWesy
-	 mZMCDdpA6j7myY2r27O/ZKY6SvcqQf7ORNwGZm9iMilgrKw+/Z+zf0SQvN8O6FSqWual0
-	 AiUL0qBoPtkfea94IiSezvMmBcMaXneUnDsivolOctqJH7ooX9fxQxEc4MOAgdqET9Q==
+	t=1797642347;
+	b=uiW25QPVZcB+O5axP0hcEG2SMBRiUEY0M2wyyp1msW8U6BaEyOnAc8VXQgLYu/KYrM9o
+	 Gg1Zu75X47Eq7XRXZTRMBEALW9fGOaiiYYDmShp91+JP0efSDXp0Vtuln7/BcYDMsFRXh
+	 NWCfXwTWzi+BFr0L7w5J0iWe3pdgXkBwPCYMIyQocRLZyvlZim3BBNtpIoEJf7kTeCi5S
+	 yNaYWyN+ONeGpmZY5iNj/YtT3ypkyXiQPhU2kdgnugeVHnKjIpxNFjkjPZyrs9Fg5tfZh
+	 OePWGv4HL+3qs1pLObgm4so7hu41yDw6GVnas+jD2mvNKIbOZirHVCW4NtY/q+bsREg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642307;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=vgVcobB65I3RaVBBmrRMd44okQxquUPQ1wNKqnBjI/E=;
-	b=L7NUg7Sely4IgBY1HKPU3R3ej4lFNqrzeZBBzrEMJNFq3mEEs9YK8aBedHStSngKNXIB
-	 5vIndj2BZSg9FvFj7DgM3iJPP1VcAE7/rAvCEv7puqderStbkY6bAf4187nNZhpb4CgoV
-	 j38uJEN8nT18vmu9mBL/phu5NnM5EeZyQNphYmDEg0UI/K7v2ttD6pSrHC6GMiXrCxzuS
-	 FkvMpu1I7AZYzAiqZKw+g16+oHHk+Jb8nYgomwdFeQqbRcaJU82r93gdW5CcO7kMaB3XA
-	 uCS8mCUseKoTrqVmonQ8C+3qwwy6eHHB2fh+mkFjnSA5raZ0WcEJ0+e64DCVBEfsuGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642347;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=dSWD5DBrcIQ0BBwb9d7PwmF8jE13wGAr3shn0txT3Os=;
+	b=QVR0yUCqBced9+t2pGCKitgFDkyubnhBa/U1VRRMR378coKDGNcpil/KD63sPD1VFvhg
+	 pO9wG39iAiaiOgLivfmo8unF30BFMpQwJ00VCmzvCAcmmCL8v/KdMVdqqkaVzBcPOi2Nn
+	 1i6iA7Q5c1N7TbQXEfnO8H3ASKNki2h68VEzf/jv1MFSCLzwPAoBJXI5bcne+mdAFc2Jt
+	 hdwZUing6bgxolEX81w/A2liNMOmMnnw9WmbvKnCJNykAK4dPcyfm7V3bHJzPC5MC+Lz6
+	 EYochxEdxp5+AREg2PfcHHWVZEO7Zne0dVNioCfmweX3cnlBuiuzcQ5U5N3+AVvdVMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=EhhILfVP;
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvTE6I5D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B32D5606A338;
-	Sat, 19 Dec 2026 01:05:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B32D5606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A96606A32D
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 01:05:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=EhhILfVP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1797642304;
-	bh=vgVcobB65I3RaVBBmrRMd44okQxquUPQ1wNKqnBjI/E=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=EhhILfVPf+EYr4wAjOwasN2ZW5pMQAQJUy3KkxXpE+ORHi+Tubh/y3IXIe5W3d+eK
-	 SzO6BQcezw9mWIcf0pfdf+6IIZuZ0JjIj5UOdhdRwflt7ajahSQKfWSASPnnf7OuIS
-	 C6WOyZ1/1lZMVs0LcUOjLdT4i3PgrdfFeI5vL9hsB+oecholV/fT6/053kOgKKb+ab
-	 c3bJWO/6X1/I/HNKC1vhR6KcWTr+HfTYYl74eJvDdUgQK1Aacv7IJ5sp2PQZXehY7S
-	 E+0K+myKpzUYzs86fWEosMcZr6V7d7cscDNoYgYq06pIeuVYSsqnQhz37RNM+wh/DN
-	 Q7yXqEH+f99Zg==
-Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id 7AC26603AC;
-	Sat, 19 Dec 2026 02:05:04 +0100 (CET)
-From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: netfilter-devel@vger.kernel.org
-Cc: davem@davemloft.net,
-	netdev@vger.kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	edumazet@kernel.org,
-	horms@kernel.org,
-	fw@strlen.de,
-	ja@ssi.bg
-Subject: [PATCH net-next 14/14] netfilter: flowtable: consolidate device lookup in xmit path
-Date: Sat, 19 Dec 2026 02:04:40 +0100
-Message-ID: <20261219010440.3670534-15-pablo@netfilter.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261219010440.3670534-1-pablo@netfilter.org>
-References: <20261219010440.3670534-1-pablo@netfilter.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvTE6I5D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CE7D1F000D9;
+	Sat, 19 Dec 2026 01:05:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797642347;
+	bh=dSWD5DBrcIQ0BBwb9d7PwmF8jE13wGAr3shn0txT3Os=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=dvTE6I5DDYcBPpSdakeCC2ooOERuNWEigrY3BM9cBF1b593HQpFAg/Q2VFXsA6fJN
+	 WfqkowAfP2VYr7Z9hsR94l91G/SALiHzyZ2vl40b4ZHmFgcFDxnbYgSQtBPuCI6iFd
+	 LikjN+B0WJ6PixHndhYzBYhqEF7Rq0Xb6kshU5OZg2OdwUgmcrulorHlNN6TNgtVqA
+	 r1YNMH9/bQiCXFEATvUudrr6anOQYHZ+UzbpkHuNBh8yNn5/welRtsInzMcM3AtPaf
+	 1Gf375u6vx4GIuGJjfLDjbBS6pw1HibGCoMUekqrq+R4oz12syCliXAb9GPBnw1oDi
+	 Yc/g6q/V8rDGA==
+Date: Fri, 18 Dec 2026 17:05:45 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Arthur Kiyanovski <akiyano@amazon.com>
+Cc: <netdev@vger.kernel.org>, Eric Dumazet <edumazet@google.com>, Paolo
+ Abeni <pabeni@redhat.com>, David Woodhouse <dwmw@amazon.com>, Zorik
+ Machulsky <zorik@amazon.com>, Alexander Matushevsky <matua@amazon.com>,
+ Saeed Bshara <saeedb@amazon.com>, Matt Wilson <msw@amazon.com>, Anthony
+ Liguori <aliguori@amazon.com>, Nafea Bshara <nafea@amazon.com>, Evgeny
+ Schmeilin <evgenys@amazon.com>, Netanel Belgazal <netanel@amazon.com>, Ali
+ Saidi <alisaidi@amazon.com>, Benjamin Herrenschmidt <benh@amazon.com>,
+ David Arinzon <darinzon@amazon.com>, Evgeny Ostrovsky
+ <evostrov@amazon.com>, Ofir Tabachnik <ofirt@amazon.com>, Gilad Ben Yakov
+ <giladben@amazon.com>, Yuval Sarna <ysarna@amazon.com>, Shai Brandes
+ <shaibran@amazon.com>, <ena-linux-upstream-maintainers@amazon.com>
+Subject: Re: [PATCH v1 net-next] MAINTAINERS: Add ENA maintainers mailing
+ list and drop David Arinzon
+Message-ID: <20261218170545.76489e22@kernel.org>
+In-Reply-To: <20261211010400.9335-1-akiyano@amazon.com>
+References: <20261211010400.9335-1-akiyano@amazon.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,100 +68,34 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Consolidate device lookup in the xmit path which is common to the neigh
-and the direct modes.
+On Fri, 11 Dec 2026 01:03:58 +0000 Arthur Kiyanovski wrote:
+> Add an ENA driver maintainers mailing list alias so patches reach the
+> current Amazon ENA Linux developers, not only the named maintainers.
+> 
+> Drop David Arinzon, who no longer maintains the driver.
+> 
+> Signed-off-by: Arthur Kiyanovski <akiyano@amazon.com>
+> ---
+>  MAINTAINERS | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 70be821a1bb3..b477ac33aea0 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -1038,7 +1038,7 @@ F:	drivers/thermal/thermal_mmio.c
+>  
+>  AMAZON ETHERNET DRIVERS
+>  M:	Arthur Kiyanovski <akiyano@amazon.com>
+> -M:	David Arinzon <darinzon@amazon.com>
+> +M:	ena-linux-upstream-maintainers@amazon.com
+>  L:	netdev@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/networking/device_drivers/ethernet/amazon/ena.rst
 
-While at this, replace WARN_ON_ONCE by DEBUG_NET_WARN_ON_ONCE.
-
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
----
- net/netfilter/nf_flow_table_ip.c | 36 +++++++++++++-------------------
- 1 file changed, 14 insertions(+), 22 deletions(-)
-
-diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
-index b265b5bd356b..f120de02e6f5 100644
---- a/net/netfilter/nf_flow_table_ip.c
-+++ b/net/netfilter/nf_flow_table_ip.c
-@@ -864,14 +864,15 @@ static int nf_flow_queue_xmit4(struct sk_buff *skb,
- 				tuplehash->tuple.dst_cache, &ip_addr) < 0)
- 		return NF_DROP;
- 
-+	xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.out.ifidx);
-+	if (!xmit.outdev) {
-+		flow_offload_teardown(flow);
-+		return NF_DROP;
-+	}
-+
- 	switch (tuplehash->tuple.xmit_type) {
- 	case FLOW_OFFLOAD_XMIT_NEIGH:
- 		rt = dst_rtable(tuplehash->tuple.dst_cache);
--		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.out.ifidx);
--		if (!xmit.outdev) {
--			flow_offload_teardown(flow);
--			return NF_DROP;
--		}
- 		neigh = ip_neigh_gw4(rt->dst.dev, rt_nexthop(rt, ip_addr->ip));
- 		if (IS_ERR(neigh)) {
- 			flow_offload_teardown(flow);
-@@ -882,16 +883,11 @@ static int nf_flow_queue_xmit4(struct sk_buff *skb,
- 		skb_dst_set_noref(skb, &rt->dst);
- 		break;
- 	case FLOW_OFFLOAD_XMIT_DIRECT:
--		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.out.ifidx);
--		if (!xmit.outdev) {
--			flow_offload_teardown(flow);
--			return NF_DROP;
--		}
- 		xmit.dest = tuplehash->tuple.out.h_dest;
- 		xmit.source = tuplehash->tuple.out.h_source;
- 		break;
- 	default:
--		WARN_ON_ONCE(1);
-+		DEBUG_NET_WARN_ON_ONCE(1);
- 		return NF_DROP;
- 	}
- 	xmit.tuple = other_tuple;
-@@ -1193,14 +1189,15 @@ static int nf_flow_queue_xmit6(struct sk_buff *skb,
- 				tuplehash->tuple.dst_cache, &ip_addr) < 0)
- 		return NF_DROP;
- 
-+	xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.out.ifidx);
-+	if (!xmit.outdev) {
-+		flow_offload_teardown(flow);
-+		return NF_DROP;
-+	}
-+
- 	switch (tuplehash->tuple.xmit_type) {
- 	case FLOW_OFFLOAD_XMIT_NEIGH:
- 		rt = dst_rt6_info(tuplehash->tuple.dst_cache);
--		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.out.ifidx);
--		if (!xmit.outdev) {
--			flow_offload_teardown(flow);
--			return NF_DROP;
--		}
- 		neigh = ip_neigh_gw6(rt->dst.dev, rt6_nexthop(rt, &ip_addr->in6));
- 		if (IS_ERR(neigh)) {
- 			flow_offload_teardown(flow);
-@@ -1211,16 +1208,11 @@ static int nf_flow_queue_xmit6(struct sk_buff *skb,
- 		skb_dst_set_noref(skb, &rt->dst);
- 		break;
- 	case FLOW_OFFLOAD_XMIT_DIRECT:
--		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.out.ifidx);
--		if (!xmit.outdev) {
--			flow_offload_teardown(flow);
--			return NF_DROP;
--		}
- 		xmit.dest = tuplehash->tuple.out.h_dest;
- 		xmit.source = tuplehash->tuple.out.h_source;
- 		break;
- 	default:
--		WARN_ON_ONCE(1);
-+		DEBUG_NET_WARN_ON_ONCE(1);
- 		return NF_DROP;
- 	}
- 	xmit.tuple = other_tuple;
--- 
-2.47.3
-
+not sure what the official rules are but could you make it an R:
+entry? Or even L: ? Our scripts which try to find inactive
+maintainers / approvers get confused by these M: <list> entries. 
