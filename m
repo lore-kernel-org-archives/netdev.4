@@ -1,57 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797692601;
-	b=X9Ry5fP8YgMLbkcVPtLW7FJ9eXqrAXAW8GV22W/aCviTGw8NciXHht5ZMrf8BLtiIQZ2
-	 cw3Z2RfwritJgg4Ldn3RmRcM0pJ1JiicuPwLiU9uRckm05CDYr9ZUp7LtqXhuedA9Vt5h
-	 GvnMjBB99Re2Ww6M4r6Nfa17ttzI1lB5LOHHVZ6neI2UNh3ejizu7NV34nMcQIpNP8BnH
-	 uBbfD7Kqm8R6fLJ3URJQoFnPNsWI4Py0IKwuVjwPFWX5+IDVCPRoJdG06JitckW23Ksv9
-	 XFx64/LNmmVrSGh4iBHPW3o7Cn+QeZUYDliDjQwN1Hk214Uypv13JlnOXGwbQqoCkFg==
+	t=1797692691;
+	b=4eJouLxAcQt/1iiahPs3qRhdcWdtLqdmvjyMniAjATrEeNtjjxtrAVRPBFYmqYOAJjZr
+	 Ow5rC89ywJh9ddRaHV/tPpwVW4rlLsbMcCt0A7uw+pZGDi6gftYZjMN1uXfpoJSyfQOQZ
+	 P61Xh8MeKtHzeUWcVVkiLvBj3Vq+ty20sD+twAJr09qrVcR79YQMEE292oo3oh4So7H6L
+	 TXyMxlEzTzcXD5PP+OZNEySNh9hVGE6hdsyJSEAo5ttdGeEwCqCAL84xq8Smf22+6/dIe
+	 1wOo7XRQUm4IxIiI5pIulA+AqSmslta6RhOe3FKLj/3eRG/DeQiFnzEdPca7RU/tfhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797692601;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=X57JHMMhle7RYr6Ij/bRebn1zCk/T8TFFvWpzSgNjoA=;
-	b=h/uokb/cHPzQKjRVyC/Th+Cf8vNtYCRmjocwVRI0obG+ws3iehwivjSmH+4ZNBeN/smB
-	 NnrGPYYCJ3xvv8q62QttabXSRCh661y81I6kI0kowWuaUea/s7ce8NlzH1Wk/Qo1VWoDN
-	 rSa7GKa8E0iPivv8GG7j0LxKL/671s7gKnCS8YPzvDIXroNRl8KF5Ys7ZTLKi2FIeNF5A
-	 7lf/rhpJlG5Psn2cYqOzN2jrmkoa1YIUipFPeqHfcNBaMccjUzJb8TXVjnIhX+8X7SaW7
-	 wWa2fxgPsRlJDimV9Ouv1U1QFKsPL6izjTXevdoS+lJMkNUWujkEgy7cU08TgNtxgKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797692691;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 X-Debian-User;
+	bh=Eo/BY3msb+IaPLcVaveeQI1WVCYlToIm3Zxhwmx8DoU=;
+	b=Tj2diNdib0TWCRly+QrA56hXPGsYGYKTRrGkJRmAtnPuBnYM3rqmByB5p0CeAaY20Gd0
+	 wIJM7xyAdN+RBbc9eP/qzsqOkRE8ouzMuJ6Q38imb4NOYf0PqjzIPQovJrdzI5NEXfh+t
+	 6c8tr1p8ju6iw0vpB4H3GdymuLAp3rUG7zf8foFzaHI8vCWR4tll8pyDPtmwj2WTfNdp3
+	 rLI4nmVtE4XX/2dsMTHIyLud5+DIOoocNv8pUyH+HOh8M/7ACz3ryJPjNzBRT37G0Nyfe
+	 ba4jB3rn32ub6qxUbt3nkq/265x8cANlxe1ewb+Zpg+4rPFLBhAr2+LuiyixCMIr+xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RwObeHfc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=cv99z9wF;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1062606A332
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 15:03:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07506606A32F;
+	Sat, 19 Dec 2026 15:04:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07506606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RwObeHfc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33D241F000D9;
-	Sat, 19 Dec 2026 15:03:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797692601;
-	bh=X57JHMMhle7RYr6Ij/bRebn1zCk/T8TFFvWpzSgNjoA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=RwObeHfcGBFxoP2t0HYONJGZTgDIkMFjMwTH4pmIuBp+RZWER/wfth8q//B33jBb4
-	 AKyA+Q0S4p7rfzbclYCDoQ339+if/Xw2RlhRDTijtnZaT0wOh1foGCUsUexQhVDV0R
-	 AbgqkGVWmtu+Ws6bTScH1g9ACVUcmT+YpPwbiEIZuYCs3yxrjB0aytkHZUgKSzVbdk
-	 b39DdIl29nLtIQDU+0di2FrnCv/4+l1FUDVvE6rQ+a9yjhHErYx9Cb6iynAgv4U3ZA
-	 qeWiYt4iTya8xeh2TTv3hxN7b5kJxiAV5Z3J3uqXTXIYklxqJrsnqdmsXVCcd4N6/c
-	 0F7Rs79vknAjw==
-Date: Sat, 19 Dec 2026 07:03:20 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Alexander Duyck <alexander.duyck@gmail.com>
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@google.com, horms@kernel.org, kernel-team@meta.com,
- pabeni@redhat.com
-Subject: Re: [net-next PATCH 1/5] fbnic: Do not accumulate PCS and RS-FEC
- stats from failed register reads
-Message-ID: <20261219070320.4a9579da@kernel.org>
-In-Reply-To: <179701723799.268913.12316404763253429985.stgit@ahduyck-xeon-server.home.arpa>
-References: <179701687884.268913.17750237306935361223.stgit@ahduyck-xeon-server.home.arpa>
-	<179701723799.268913.12316404763253429985.stgit@ahduyck-xeon-server.home.arpa>
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=cv99z9wF
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Type:MIME-Version:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-Transfer-Encoding:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=Eo/BY3msb+IaPLcVaveeQI1WVCYlToIm3Zxhwmx8DoU=; b=cv99z9wFMOJ8E2A6hytm5oRHMS
+	Ue+4IA/uFDxnQ8DuIbxyf58OeBM0O4uPCMGPoP9NDZxTTEa+4vM6Y0IaaUKJGGipqcvYEcYZfvBKy
+	Lu+EqGtjWuw1hEG+a9KOYBTzeNN5rQlfvv/TnOZHmeQRjK3G7Ed1txQ2rWmS1mdEfDhhZWoFyy3Bx
+	zj78Iw3DWATHsv4MVW4xpNXgau7xBNI3FE1Otd6VEOs3CgZEWDVvA+DkSC7yxZJN+eaKuSlcU/vQt
+	G4a05Lg92OhkS6Bn3i6NYBICz/cE07dsqbOzO/FI2+zyF+KrnKxKMD388WF13JjSoPF5kW+e9f34o
+	ojEEO8iw==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <carnil@debian.org>)
+	id 1xevzK-001Mac-1c;
+	Sat, 19 Dec 2026 15:04:46 +0000
+Received: by eldamar.lan (Postfix, from userid 1000)
+	id A673ADC148F; Sat, 19 Dec 2026 16:04:45 +0100 (CET)
+Date: Sat, 19 Dec 2026 16:04:45 +0100
+From: Salvatore Bonaccorso <carnil@debian.org>
+To: Avi Weiss <thnkslprpt@gmail.com>, Jeff Layton <jlayton@kernel.org>,
+	NeilBrown <neil@brown.name>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
+	Chuck Lever <cel@kernel.org>
+Cc: Linux kernel -stable discussions <stable@vger.kernel.org>,
+	Linux kernel regressions <regressions@lists.linux.dev>,
+	linux-nfs@vger.kernel.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [regression] After backport of 702d55edc017 ("SUNRPC: wake poll
+ waiters when an empty pipe is unlinked") to at least 6.12.y and earlier:
+ "nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe" log spam
+ when nfsd shutdown
+Message-ID: <ayadDbOGggKFTKqj@eldamar.lan>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,14 +75,37 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-Debian-User: carnil
 
-On Fri, 11 Dec 2026 11:27:18 -0800 Alexander Duyck wrote:
-> +	/* A failed read disables CSR access and returns all ones */
-> +	if (!fbnic_present(fbd))
-> +		return;
+Hi
 
-FWIW I think we should push back on this sort of AI asks.
-If the device is gone who cares if the stats flap a bit,
-the machine is in serious trouble.. Not worth the LoC.
+Reproduced it in 7.3.10, but as well down to 6.12.y and 6.1.y
+backports. After the 702d55edc017 ("SUNRPC: wake poll waiters when an
+empty pipe is unlinked") and its backports to stable series, when
+shutting down nfsd, log get high frequently spammed with:
+
+Dec 19 14:17:06 hostname systemd[1]: Stopping nfs-server.service - NFS server and services...
+Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
+Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
+Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
+Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
+Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
+Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
+Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
+Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
+Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
+[...]
+
+This possibly could be fixed as well in nfs-utils, as per report in
+https://lore.kernel.org/linux-nfs/18b45da6abb51186d62cc0f8fb559fe8fa2bd0d2.1795106790.git.bcodding@hammerspace.com/
+but is at least percieved as regression from the above commit.
+
+Should it be fixed in nfs-utils or is reporting this a regression the
+right thing?
+
+#regzbot introduced: 702d55edc017632a0c39c1d4bdd579bdbadfd730
+
+Regards,
+Salvatore
