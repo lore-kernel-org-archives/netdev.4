@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797654652;
-	b=x+jNnlVC3S2CgbpSAKQUAQqGUQprahLNdP/auQN3qAD/w2jm3jVosGvqFpV/HoODq3aQ
-	 +HyliynqNhMLtsnENRD2UOE/oxqCS4q8nC7JMXse+i3pux7sCNct89o4CnkaokVV4sRRW
-	 +KtNW/Rv8/2QkaxRlR+cTD0N96Ysg9OjUp0MhbBb7Dy46IC9kt0NsuWAY/x45+4eruEAT
-	 Y6qogINbameIHLDe59/jFk5lcrEG07fjoAMhhwFM/uh0jn6UfsXrkILA4axaUYH4Pb0Wa
-	 X4JaujczEVd8Zy04uyrFjYaDBhm1bIXocVg4SDYi3lD1sRWTdbtY97rMDsrgWNq8XLQ==
+	t=1797654648;
+	b=ZiROkIuY8bjiXU8LgIZZF4MgvmIJuL1rAPODjRayqjdnW+iY5qP6CAWf4U+0ZLht1JIp
+	 X/hyVEzVwkUEkyVlo9xWdYie77qHqNw7t+g7+RycDnRaKlcyopo76HlezuwOfy1sJgs+0
+	 CfG47pYfa9hehUrZOsaHhxNjjcUTq/obE6B0nMbAi1Sj1oqWpGnQbbI93a2hEYVCCxtRP
+	 L+XcsPDHKmwZPSjo01io3inMS0AVI0qU/SJleV9VeUbTOmp7b5NayFj/Nd41IB2AEnfze
+	 KixsHdE2u+LLXgX5tdVEKuTinR+PVlGA0+xrylrsDy9tuIF4xEqR19jTPXuF4qeCzJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797654652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797654648;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=FwZlYtHvIT3Hz3/4q+X2V+pIyiXpZEGOlbZ0nwB9VqI=;
-	b=ZQx2SYr54IP0wW2vf2e7xsvTRmOwHwalwr7ECGMyiIwCiFG6Qwqqi/LJoimYLbuxuDQQ
-	 m5xHB5/1aghrTwACi/pEIBU9MS1PsujCuakgcv73uvTq/vXjHAQAfR/CuOSMPIdZT/R3G
-	 Gnar4AmreX+kT3LgzbcN/7MFsaa99mg8rHmSzvWnwz/QpDZWrYqUch0D5VvP8zqxf1rFl
-	 7JDEWzkSrU+QNWMk5BGCkhsrTCGHwxaOKxebPyjBdSz6RNaaXQ+SywpmI/z7OzMNJcrIE
-	 44VArfAi1V/JV+1XFZOWrJKlunOxgXFJPEI2G1irU6PENM1DiImMQPnAfg/W2yFTkUA==
+	bh=8uYSPdM4hHl1NIIB4NHsX7/zQPDpnbBVJaGi4xUbeLQ=;
+	b=VT+AmuVU5JMyWdD+ak4wYjpFHXOE6S1ACgsljUQveThSmAzuOtG4VlG946Fb7xlAPJGL
+	 xQWVuBtzaOD/WrZ+O9iOSx8pH+6i+gACAOQfV3s3HVQ/LuRNuzDcYs+u0U42eizkGH3bB
+	 WCb+hy2zkqEQlOBTvVCwjeIjeE56L4GG+ebiflKCY1Z0RE6wxUnbwvf8aNsBWSDY8zoYd
+	 gVpfU/m9LGVLPC5xFZxwmQALZSwB6nrm2W7fQBpW61mO8+7rs7/d3pLD2DeNoRcEe4j4y
+	 tHQ4KMdoK2tXx/IWwVL6/ZqohUo9jhEPw+7nZ07t381m2NkGEdVq105d2+OcomwAEXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQrAMA6T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEf2XfvC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47B78606A6AD;
-	Sat, 19 Dec 2026 04:30:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E3B606A680;
+	Sat, 19 Dec 2026 04:30:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQrAMA6T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F9191F000D9;
-	Sat, 19 Dec 2026 04:30:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEf2XfvC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 321B31F000D9;
+	Sat, 19 Dec 2026 04:30:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797654652;
-	bh=FwZlYtHvIT3Hz3/4q+X2V+pIyiXpZEGOlbZ0nwB9VqI=;
+	s=k20260515; t=1797654648;
+	bh=8uYSPdM4hHl1NIIB4NHsX7/zQPDpnbBVJaGi4xUbeLQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kQrAMA6T3tgMLOp3TuAVlljK0mM3F8mwAol85SEeIyEdeWAMNiCIiGNsAqeRr7xuD
-	 JlZFidb/DR5Ys9QeybD7PI7McqEV9tCw4ctAgaCzhrAcO/JwnEK7D6oiJjpry5Er64
-	 jZMHwhGP8gY3r5IEByI8pxjjFqHSSBsGRcFRSfQIzas89MqtKj0oKQ/IINbu3+1xPn
-	 wIvG7FrN5hK/PtP0T30KdUpYqO8J2g6o14vEBbVE3Mvg8y6RbKXm/rjkTp5AVgymDS
-	 Jy2/EBRQnEy0wyp1yhikS+SvOG4CreIRGNvB8yj1nd7Rzc7FP8CsNI+7r9w/8o9SFu
-	 jriFWTW8JTezA==
-Subject: Re: [PATCH net-next v7 08/12] amt: receive the AMT gateway control
- plane over IPv6
+	b=EEf2XfvCcFHs7j7KnOm2QOXkFxQyDbldVTVz/46gZoY8TiPAlQDBpDE11jnSgGsTp
+	 XpOk4M772vg7bYJ69bcDsa+/qRS/UuqRw8QPPjECLz4K9Uwdt6RjPSV7EJvHt4kgGp
+	 IF6jny4HCzy+xIOds7DNpOnE1RLf+uah3m2xe0D0dI86/CeHIfxBG2pO7HIdfWr5hS
+	 bugUe2QbSoUGn1UJVUdEtS/izZfd9H8f/ZmxvT0BHX7Z0hxTomNW5X4qHPkX1m/RiZ
+	 isIyt5q2uQyVjb4FglzFEMRciZT+wMiglbau8bCpKWTOBVWd3a0G93NgyQ6nrVxEpB
+	 SsYhalla+QWEA==
+Subject:
+ Re: [PATCH net-next v7 04/12] amt: send the Membership Query over IPv6
 From: netdev-bot+sashiko@kernel.org
 To: omar@blockcast.net
 Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -49,11 +49,11 @@ Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org, willemb@google.com, dsahern@kernel.org,
  idosch@nvidia.com
-Date: Sat, 19 Dec 2026 04:30:50 +0000
-Message-ID: <179765465095.3147.9288158586505134667@kernel.org>
-In-Reply-To: <20261214233455.666983-9-omar@blockcast.net>
-References: <20261214233455.666983-9-omar@blockcast.net>
-X-sashiko-severity: High
+Date: Sat, 19 Dec 2026 04:30:46 +0000
+Message-ID: <179765464674.3147.13132397301933260039@kernel.org>
+In-Reply-To: <20261214233455.666983-5-omar@blockcast.net>
+References: <20261214233455.666983-5-omar@blockcast.net>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,131 +66,104 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] On an IPv6 relay, amt_rcv() (drivers/net/amt.c) is supposed to
-  drop a Discovery or Request whose source is local to the host.
+- [Low] The two IPv6 send paths in drivers/net/amt.c follow different tx-
+  stats rules for AMT control messages.
 
 --
 
-amt: receive the AMT gateway control plane over IPv6
+amt: send the Membership Query over IPv6
 
-This patch lets amt_rcv() and amt_advertisement_handler() handle the
-gateway control plane over an IPv6 outer transport. The learned IPv6
-relay address is now published under a seqlock. On an IPv6 relay,
-amt_rcv() drops a Discovery or Request whose source is one of the
-host's own addresses.
+This moves the routing and sending of the relay's Membership Query into
+a new amt_udp_xmit() helper. The helper sends over IPv4 or IPv6
+depending on the device's outer family. amt_send_igmp_gq() and
+amt_send_mld_gq() now take the gateway's endpoint as a union amt_addr.
 
 > diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-> index 40c58ed0c07df..69e0be4e1685a 100644
+> index 29e5186870b90..537557c6686eb 100644
 > --- a/drivers/net/amt.c
 > +++ b/drivers/net/amt.c
 
 [ ... ]
 
-> +/* A unicast address is looked up in the stream device's L3 domain (a
-> + * link-local one only on the device itself), an anycast address in the
-> + * whole namespace. A gateway has no reason to send from either.
+> @@ -1235,6 +1240,63 @@ static void amt_req_work(struct work_struct *work)
+>  				 msecs_to_jiffies(100));
+>  }
+>  
+> +/* Route and send an AMT message to @daddr over the device's family. @dscp is
+> + * for the IPv4 lookup only: IPv6 always routes on AMT_TOS.
 > + */
-> +static bool amt_saddr_is_local(const struct amt_dev *amt,
-> +			       const struct in6_addr *a)
+> +static int amt_udp_xmit(struct amt_dev *amt, struct sock *sk,
+> +			struct sk_buff *skb, const union amt_addr *daddr,
+> +			__be16 sport, __be16 dport, dscp_t dscp)
 > +{
-> +	return ipv6_chk_addr(amt->net, a, amt->stream_dev, 0) ||
-> +	       ipv6_chk_acast_addr(amt->net, NULL, a);
-> +}
+> +	struct rtable *rt;
+> +	struct flowi4 fl4;
+> +
+> +	if (amt_v6(amt)) {
+> +		struct dst_entry *dst;
+> +
+> +		dst = amt_route6(amt, sk, &amt->local_ipv6, &daddr->ip6,
+> +				 sport, dport);
+> +		if (IS_ERR(dst)) {
+> +			netdev_dbg(amt->dev, "no route to %pI6c\n",
+> +				   &daddr->ip6);
+> +			return PTR_ERR(dst);
+> +		}
+> +		/* Unlike iptunnel_xmit(), udp_tunnel6_xmit_skb() does not scrub
+> +		 * the skb.
+> +		 */
+> +		skb_scrub_packet(skb, false);
+> +		udp_tunnel6_xmit_skb(dst, sk, skb, amt->dev, &amt->local_ipv6,
+> +				     &daddr->ip6, AMT_TOS,
+> +				     ip6_dst_hoplimit(dst), 0, sport, dport,
+> +				     false, 0);
 
-[ ... ]
+[Severity: Low]
+This passes amt->dev to udp_tunnel6_xmit_skb() for the Membership Query.
+Does that conflict with the comment in amt_send_ctrl_v6()?
 
-> @@ -3506,10 +3594,28 @@ static int amt_rcv(struct sock *sk, struct sk_buff *skb)
->  		kfree_skb(skb);
->  		goto out;
->  	}
-> -	remote_ip = READ_ONCE(amt->remote_ip);
->
->  	skb->dev = amt->dev;
-> -	saddr = ip_hdr(skb)->saddr;
-> +	/* Snapshot the outer source before amt_parse_type() pulls. */
-> +	amt_outer_saddr(amt, skb, &saddr);
-> +	/* IPv6 input delivers a packet from ::. */
-> +	if (amt_v6(amt) && ipv6_addr_any(&saddr.ip6)) {
-> +		err = true;
-> +		goto drop;
-> +	}
-> +	/* IPv4 input refuses a source that is one of this host's own addresses
-> +	 * as a martian, IPv6 input does not. Answering a forged one would send
-> +	 * to ourselves over lo. A packet over lo is from this host, as for
-> +	 * IPv4, so a gateway on the relay's host still works; in a VRF the
-> +	 * incoming interface is the VRF device, so that exception cannot apply
-> +	 * there.
-> +	 */
-> +	if (amt_v6(amt) && amt->mode == AMT_MODE_RELAY &&
-> +	    skb->skb_iif != amt->net->loopback_dev->ifindex &&
-> +	    amt_saddr_is_local(amt, &saddr.ip6)) {
-> +		err = true;
-> +		goto drop;
-> +	}
-
-[Severity: High]
-Does this filter miss a source that is local only through a route?
-
-amt_saddr_is_local() searches only the configured unicast and anycast
-address lists. A prefix can also be local through a route alone, for
-example an AnyIP route:
-
-    ip -6 route add local 2001:db8::/64 dev <stream_dev>
-
-That prefix has no inet6_ifaddr entry. A spoofed Discovery from
-2001:db8::5 arriving on stream_dev would get past both
-ipv6_chk_addr() and ipv6_chk_acast_addr(). The relay then answers it
-to the attacker-chosen source and UDP source port:
-
-drivers/net/amt.c:amt_discovery_handler() {
+drivers/net/amt.c:amt_send_ctrl_v6() {
     ...
-		amt_send_advertisement_v6(amt, amtd->nonce, &daddr, &saddr,
-					  udph->source);
+	/* No netdev: control messages stay out of the tx stats, and a drop
+	 * after this call, which returns void, is not counted.
+	 */
+	udp_tunnel6_xmit_skb(dst, sk, skb, NULL, saddr, daddr, AMT_TOS,
+			     ip6_dst_hoplimit(dst), 0, sport, dport, false, 0);
     ...
 }
 
-In amt_route6(), the strict oif lookup (flowi6_oif = stream_dev)
-matches the RTF_LOCAL route on stream_dev. ip6_rt_get_dev_rcu() then
-makes the dst device loopback_dev. The Advertisement, or the
-Membership Query for a Request, would go out over lo to a port the
-attacker picks.
+The Query is also an AMT control message. With a non-NULL dev,
+ip6tunnel_xmit() in include/net/ip6_tunnel.h counts it:
 
-That looks like the reflection the commit message says this closes:
+	if (dev) {
+		if (unlikely(net_xmit_eval(err)))
+			pkt_len = -1;
+		iptunnel_xmit_stats(dev, pkt_len);
+	}
 
-    so a forged one from the relay's own address would make it send to
-    itself over lo, where a rule such as "-i lo -j ACCEPT" lets it in.
+The recursion-limit path also increments tx_errors on dev. So when
+amt_v6() is true, the IPv6 Query ends up in amt->dev's tx stats through
+amt_request_handler()->amt_send_igmp_gq()/amt_send_mld_gq()->
+amt_send_membership_query()->amt_udp_xmit().
 
-The comment and the commit message also say this behaves "as for
-IPv4". On the IPv4 side, __fib_validate_source() in
-net/ipv4/fib_frontend.c falls back to a full FIB check when custom
-local routes or rules exist:
+The IPv4 Query was already counted through iptunnel_xmit(), so passing
+amt->dev here keeps IPv4 and IPv6 consistent. That leaves the comment in
+amt_send_ctrl_v6() describing a driver-wide rule that only holds for
+messages sent through that helper.
 
-    if (net->ipv4.fib_has_custom_local_routes ||
-        fib4_has_custom_rules(net))
-        goto full_check;
+Should that comment be narrowed, or should NULL be passed here for the
+Query? The mismatch is still present at the end of the series, and
+amt_send_membership_update() also sends through amt_udp_xmit() in a
+later patch.
 
-The IPv6 check has nothing equivalent.
-
-Would a route or dst based check cover every way a source can be local?
-For example, the reply could be refused when the dst that amt_route6()
-returns is RTF_LOCAL or uses loopback_dev, unless the request came in
-over lo. Later patches in the series do not appear to change
-amt_saddr_is_local() or this check.
-
->  	type = amt_parse_type(skb);
->  	if (type == -1) {
->  		err = true;
+> +		return 0;
+> +	}
 
 [ ... ]
 
