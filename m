@@ -1,132 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=59.120.207.196
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797642615;
-	b=xcDrHMO8Iwrh8uwv1ASV30pshKbNkErUPXrIhirIpXd5tL4jRFZnzgwb/p4ROcvh+N4y
-	 zFxQVn0PiNI5ewBSg3PUW8SWahLwcjSb1qdPcHs3yAxLOxcYxtMvUxZgzPyA+b+IPb3Ui
-	 qLRBKQiVo9BC9bbAI06+uNIQ3HnZQWN9ql+nS7ZlMK6XvIaGqBElSGE/2CyDvA0YFY6z3
-	 FtArhW/EyKJymPGXSY9j5H7ox0paCIPOiQivtJhJ3jMbDEvZodGhA4F7yS6tZ1kDxLRCl
-	 Dhi/XNdn2Y+ZhIO9O/2Cdk4TcPnanxOVksK06au3riJWeW90v4rCLd8c6ASRUsyLCtQ==
+	t=1797642632;
+	b=kTpLg3hxCx+kUlPJmq6xlRuNqe/c5cSAqbgJPuGp0klN9FT4bLOKrfmpipMjjNl7oPPT
+	 SvKPPcI42BPq9roM12iEvpdSz7VNxSQ/DoiEzTFtAs6eCKv7ErVN9quulLd9N7V9QHnGG
+	 jbiZKGSmY6YaqdwZ9DgJu1F19HrJYibeXup5gKut9HGFeXE9tq0NU2gZNz2ZPu1zFzeeF
+	 RwEExYJUBYHOudXv6Dhq/YHQx5JwPEI3a2LwYpXSKGPQNPwCgA5t32WtyaHR+3/ZUIOLk
+	 QjC07ewaNm6QrOKDjFtHSlORHNQugLIozzvgJIOA+i8yBeZ7oAo25pEv+W+T8LOgBGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642615;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:X-UUID:X-CID-P-RULE:
-	 X-CID-O-INFO:X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:
-	 X-UUID:Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-originating-ip:x-tm-as-product-ver:x-tm-as-result:
-	 x-tmase-matchedrid:x-tm-as-user-approved-sender:
-	 x-tm-as-user-blocked-sender:x-tmase-result:x-tmase-version:
-	 x-tm-snts-smtp:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=hXz2lcpLBJ3c/8cFJBTz7X1yf5TgNPPJwx0u4ZdfoxM=;
-	b=Pbn22LJGku0pwMWxymiPgx2/Mx+OHZrfnvxeVOjDZ0/V7qGIFhrYyH+i1jyLpdPgxKie
-	 SCQ+jbxNDaDJZBakUJ5gK9tJpGOPVid3oY4R/atVWZNDTAkewXzGvlbmG4rNW+INeM/ds
-	 S2dCZU/LLeu3bYSWDfewOQ+2JO4SkOMqxRR+qL+5Ag+AvEpNWWibcU8lDvkq+Z01qUSBg
-	 guimdfDSbpFWRpcfsExm11jSOsNm/ugqIO8IRisMMqCKEgDBpZSxvZ4GwybKohxEB+IdD
-	 Rr/x1rXcgOPkkzyCE5g2hDnIl4l3u0HBDTq5Ke/M1H2Pdx2TjNy7fohpgyaJjr1Hrug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642632;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
+	bh=EQ9w1ooN4pmCdHgXpQdDj7sF2llAWvuj9U91BcIGuOY=;
+	b=frVXVH+DXkHdHImfeoRG629KHiQdo5ys+SqU7hmKzlfN7zIdRFIIKLTKFkIYFUtpCyiG
+	 gUhfgdOrkV+BJ5bZcAbNpJpVvI5tqNbMpQ1V/eV8NVzgqQ3r8g/NrXp1geSAE3ZP34PNK
+	 bLLVyURkz7pSzroMrofRng0/xkf4kouZ558mQes2DU4IWFAXG7KvnpsLj7Q3MnEQQwKp6
+	 l37CQHYHbtRZGQz8h8DxUgRs13cSw0RUn6FyzssaH6GI5GeJaKI4EHhRK2ZK2c9zuhTOX
+	 ytjCnoFxRReaHlTt0RLupYuw+Rx7oIQFVPyxfY8huC/pylAQNliI6eS1IwAYNkksS3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=compal.com;
-	spf=pass smtp.mailfrom=compal.com;
-	arc=none smtp.remote-ip=59.120.207.196
-Received: from tpecef22.compal.com (exmail3.compal.com [59.120.207.196])
+	dmarc=none header.from=netfilter.org;
+	spf=pass smtp.mailfrom=netfilter.org;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b="pO/y5ZYB";
+	arc=none smtp.remote-ip=217.70.190.124
+Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAFCC606A337;
-	Sat, 19 Dec 2026 01:10:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAFCC606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=compal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=compal.com
-X-UUID: ea1169eafb4811f1a87c2323a98e90a4-20261219
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.20,REQID:493b12af-efc0-422e-9ebc-2b727523eb4f,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:291e20b,CLOUDID:d3932022-bdbe-4947-90a2-b6d10ffcbddc,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|160|836|865|888|898,TC
-	:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,
-	QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0
-	,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: ea1169eafb4811f1a87c2323a98e90a4-20261219
-Received: from sdmg11.sdbg.compal.com [(10.113.168.9)] by tpecef22.compal.com
-	(envelope-from <jackbb_wu@compal.com>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 509875730; Sat, 19 Dec 2026 09:10:00 +0800
-X-UUID: e710b188fb4811f1907ca11d1ee29896-20261219
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.15,REQID:f01253ff-5037-491c-9ebf-666d8331209a,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:e276073,CLOUDID:529d1e3d-56e5-4e86-b45f-fa67934bb70c,B
-	ulkID:nil,BulkQuantity:0,Recheck:0,SF:80|81|82|83|102|110|111|160|836|865|
-	888|898,TC:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0
-	,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,B
-	RR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: e710b188fb4811f1907ca11d1ee29896-20261219
-Received: from sdbmbx11.tpe.compalcomm.com [(10.113.2.135)] by sdmg11.sdbg.compal.com
-	(envelope-from <jackbb_wu@compal.com>)
-	(Compal Mail Service with TLSv1.2 ECDHE-RSA-AES128-SHA 128/128)
-	with ESMTP id 756477292; Sat, 19 Dec 2026 09:09:55 +0800
-Received: from SDBMBX13.tpe.compalcomm.com (10.113.2.137) by
- SDBMBX11.tpe.compalcomm.com (10.113.2.135) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Sat, 19 Dec 2026 09:09:52 +0800
-Received: from SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207]) by
- SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207%11]) with mapi id
- 15.02.2562.058; Sat, 19 Dec 2026 09:09:52 +0800
-From: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-CC: Sergey Ryazanov <ryazanov.s.a@gmail.com>, Johannes Berg
-	<johannes@sipsolutions.net>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
- Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Wen-Zhi Huang <wen-zhi.huang@mediatek.com>, Shi-Wei Yeh
-	<shi-wei.yeh@mediatek.com>, Minano Tseng <Minano.tseng@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, Simon Horman <horms@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	"Yu. Robert (GSM)" <robert_yu@compal.com>, "Chang. Jeff (GSM)"
-	<Jeff_Chang@compal.com>, Eric Dumazet <edumazet@kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
-	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
-	<linux-doc@vger.kernel.org>
-Subject: Re: [PATCH net-next v15 4/6] net: wwan: t9xx: Add control port
-Thread-Topic: [PATCH net-next v15 4/6] net: wwan: t9xx: Add control port
-Thread-Index: AQHdj1WmW/5uLlNubE25yBDayYnxkA==
-Date: Sat, 19 Dec 2026 01:09:52 +0000
-Message-ID: <264803d1d46d4a65809caa0117258453@compal.com>
-References: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com>
- <20261209-t9xx_driver_v1-v15-4-14d1ca382e75@compal.com>,<CAFEp6-2eotMzzX4s1ivKd6Cm7WGgARTqKBtM+3sxbaqwUqYaoQ@mail.gmail.com>
-In-Reply-To: <CAFEp6-2eotMzzX4s1ivKd6Cm7WGgARTqKBtM+3sxbaqwUqYaoQ@mail.gmail.com>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-tm-as-product-ver: SMEX-14.0.0.3239-9.1.2019-30390.003
-x-tm-as-result: No-10--13.139800-8.000000
-x-tmase-matchedrid: EefIVvJ/ke0uv++HU7VXryRFbfQbCufdN0X64jGy2dZa78hB0x+Gafm6
-	7EKzKVWWHe/Upp/4ecRkbVFFvzzCTuixK6eAKUfGfp4lMrDNO0RSJdgFmaKbI4fQwwjme4CtoTi
-	8KNSjzUkRRyTkqdEBYWBKI3+PKpaFw1Ig1YPEDneRj0jujuSQmjj61oDLR3drTWyDQcBBlE3TAX
-	13W70KYqZLbrmGih+G784idJ/bgoOHQaA1x89Vw1mcWIT2GKzJrPdhfR6o8Hm0r4/7hSwDxmNz3
-	0pjQR3yo4NJa7SjFsq4ssz2NHTRNT0wVpvG2n4d28gAxP/Ts6IH2l80MvY9heUo4N9PjSkTthRF
-	AcCnfMqntYDKPAj1Gwx3DZZB8wmHz2gUmgR2512mnAM83AFl3r3nMln9J/vi
-x-tm-as-user-approved-sender: No
-x-tm-as-user-blocked-sender: No
-x-tmase-result: 10--13.139800-8.000000
-x-tmase-version: SMEX-14.0.0.3239-9.1.2019-30390.003
-x-tm-snts-smtp: 83EA7D9CB0D261688355A3AA22DE96749A131148931BCDEA6ED41F1B4842342C2000:8
-Content-Type: text/plain; charset="big5"
-Content-Transfer-Encoding: base64
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C0A63606A68B;
+	Sat, 19 Dec 2026 01:10:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0A63606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=pO/y5ZYB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
+	s=2025; t=1797642629;
+	bh=EQ9w1ooN4pmCdHgXpQdDj7sF2llAWvuj9U91BcIGuOY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=pO/y5ZYBAcgd8woLOt5PZxbbgl8p4euARZWBPA5zSmgApAuV3kBkn+O1CesxcCJQl
+	 WFecgU4IQPgvPXBwD+1cVszyTWbmLKRhC8VLzGKGT1IDB+CFtZM99HIi95I9O7GGTm
+	 wGcCbMBKgTG0V4gzP2xQY9KWJ8PQbow1OcafmR5T1xy4OMqAok5y7pmnPCFksqR66r
+	 pXGcfNgtrmYO4ZaBgo5x7fwviNSe29MwF2ogNUKgnAV2lQ1y/8z8z1rabNDrrtVTGZ
+	 3mNmOVDXWMFm8g33RbDHmthWWj5TTrKt1z35y4uM3sOiPlXI+VhmKYvRpzUbceJa5M
+	 Uxa24KBX3D90w==
+Received: from netfilter.org (mail-agni [217.70.190.124])
+	by mail.netfilter.org (Postfix) with UTF8SMTPSA id D061660074;
+	Sat, 19 Dec 2026 02:10:29 +0100 (CET)
+Date: Sat, 19 Dec 2026 02:10:27 +0100
+From: Pablo Neira Ayuso <pablo@netfilter.org>
+To: netdev-bot+sinfo@kernel.org
+Cc: netfilter-devel@vger.kernel.org, davem@davemloft.net,
+	netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	edumazet@kernel.org, horms@kernel.org, fw@strlen.de, ja@ssi.bg
+Subject: Re: [PATCH net-next 01/14] netfilter: conntrack: prevent
+ nf_conntrack_buckets race condition
+Message-ID: <ayXZg3w-YQsBZTw5@chamomile>
+References: <20261219010440.3670534-1-pablo@netfilter.org>
+ <20261219010440.3670534-2-pablo@netfilter.org>
+ <179764252205.382735.16300426550211612776@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -136,19 +67,35 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <179764252205.382735.16300426550211612776@kernel.org>
 
-T24gRnJpLCBEZWMgMTgsIDIwMjYgYXQgNDoxMiBQTSBMb2ljIFBvdWxhaW4gbG9pYy5wb3VsYWlu
-QG9zcy5xdWFsY29tbS5jb20gd3JvdGU6DQo+IE92ZXJhbGwsIGl0IGxvb2tzIGdvb2QgdG8gbWUs
-IGp1c3QgYSBzbWFsbCBjb21tZW50Lg0KWy4uLl0NCj4+ICtjb25zdCBzdHJ1Y3QgbXRrX3BvcnRf
-b3BzICptdGtfcG9ydF9nZXRfb3BzKGVudW0gbXRrX3BvcnRfdHlwZSB0eXBlKQ0KPj4gK3sNCj4g
-WW91IG1heSB3YW50IHRvIGFkZCBhIGJvdW5kcyBjaGVjayBhZ2FpbnN0IFBPUlRfVFlQRV9NQVgg
-aGVyZSBhbmQNCj4gcmV0dXJuIE5VTEwgKG9yIGFuIGVycm9yL25vLW9wIG9wcyBzdHJ1Y3R1cmUp
-IGZvciBhbiBpbnZhbGlkIHR5cGUuDQo+IE90aGVyd2lzZSwgdGhpcyBmdW5jdGlvbiBwcm92aWRl
-cyBsaXR0bGUgdmFsdWUgb3ZlciBkaXJlY3RseQ0KPiBkZXJlZmVyZW5jaW5nIHRoZSB0YWJsZS4N
-Cg0KVGhhbmtzIGZvciB0aGUgcmV2aWV3IGFuZCBzdWdnZXN0aW9uLg0KDQpJIGFncmVlIHRoYXQg
-YWRkaW5nIGEgYm91bmRzIGNoZWNrIHdvdWxkIG1ha2UgdGhpcyBmdW5jdGlvbiBtb3JlIHVzZWZ1
-bCBhbmQgcm9idXN0Lg0KV291bGQgeW91IHByZWZlciBtZSB0byBpbmNsdWRlIHRoaXMgY2hhbmdl
-IGluIHYxNiwgb3IgYWRkcmVzcyBpdCBpbiBhIGZvbGxvdy11cCBzZXJpZXM/DQoNCklmIHYxNiBp
-cyBuZWVkZWQsIEkgd2lsbCBhbHNvIGFkZHJlc3MgdGhlIFNhc2hpa28gaXNzdWUgYW5kIHRoZSBj
-b21taXQgbWVzc2FnZSBpc3N1ZSBvZiBwYXRjaCA1LzYgaW4gdGhlIHNhbWUgcmV2aXNpb24uDQoN
-ClRoYW5rcw0KSmFjaw==
+On Sat, Dec 19, 2026 at 01:08:42AM +0000, netdev-bot+sinfo@kernel.org wrote:
+> Hi!
+> 
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+> 
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+> 
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
+
+This is nf-next pull request containing assorted patches.
+
+This set aims to be uncontroversial for this late stage, let's see if
+I picked the right set.
+
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+> 
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> -- 
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
