@@ -1,68 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797645598;
-	b=wr7RCw9m7Mk9nT/iSPaz676wC77gSW9vZ0PJWYF84XNh1X0zEffMW75l6sqfNYDmTYGq
-	 eHixvuvCPW1g3zmSsqiD3tS3u1A6g6Xj+lFmU2atmNUC8d/EO5Nfb7DZqAwX61/ofulP6
-	 rrHUk+sgNZcSefaNb+bF9IwLSKRYp+IPMGDx2i1INDvA10EkxoIl1lZIUD3ryoeQRStgb
-	 ch/Qgln2rCi5F6l67LWzEk6vxDBRCosO/lvJeoEyr4FOdqx6s2WH674whU9FUl9P59aCj
-	 18vWt+091v9VZNaTBXbqSK/wCe53RkCbG43f+1v9g9Tdd+qko8XY6WqThVLER8d3lJg==
+	t=1797647756;
+	b=kc9fL5cQPvRz38qpM2UTwcDUh8KPi7L+6if5803r3EavnloF7oLymg7npmTl+98UkMb4
+	 Ibl/UTEEXG+EBja+rGCk0tW3i3gQIyFQaYjatTqV1vn7V1+uNMquYl0N4/zY/pkzA8qGG
+	 E9duJWGPqqwAXTzquabDwtXzxHmkjt8JqHy/DE4hjWbaqoMoXYwnWOdhkxcP28FkccKs/
+	 NK41W8ug+ou13I94fY9jqWBlLhHw0Zhm6PDdyxTQldG1H/z99c85jVjg9e3NemB6Rgq28
+	 dt/8A6g0s3UicEUxGMJ8wXodkwLbk8BXMGJJ0qYle62IKIdoWJW6H2I8WGQ80eRJhKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797645598;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=AGLVgV0Trs8X2ZZvJzRSf8DrdCxfrmtUV/XZBSM3IIk=;
-	b=YVdbDfr/3cICZGOJP7OdrRKi0eHCYsSYqnnfm9OPKVHZcta+AzGtNQuBg/l+RXwgn8Ai
-	 bUPkjyZxHmu5U5oj7Q+yFxboIHx/PBiDIFOnDvCH9gTND2lLm6ldJYpJkG4UKSCp1ESjV
-	 u4b/BNDJVDMGkWAT9XtPLJSQBgRWg78Ts/WUBhKF0UWZwNqBfPZObfB9DFXy6RKUrBHcS
-	 xdt+4Z+kYkbIwhdmUxaLdBLvKs1hETYb0HTb/kOc4yKsuNcLNQliHr5IMicNtXS0wpaRU
-	 bFDOtBkvS1Ty7Bz1JxVehA+jz35bsjf56ctNg03o2UHrozUai4iwVJofodvHtTgof0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797647756;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=PBQePlJe5TiWn2ddgriNd21wWAkMjpdOWMb1lsXvFgg=;
+	b=fOhzQVoZFVElbhGud4bRb+pQs1ltWeshoZqX8gwG4PBiaGOFbW7QdXFTUNpeL60TMgKQ
+	 fEYYp5hUCZl4nYEHEVuVaclSxlorMvFhOpcbNYc1xqHUwj2nN9RySCHobD7hiwmm6SFLd
+	 LntViDUpemSU3uTV+ueliQyu7TejPjEDb72x3/tMbYCcwu4R2lYeFIU6ih4ZtwJn4tbdy
+	 5TsyR0mNRjtDnDynYmwG8mwvmy/1DNPN4ODAZAvE8qViOpnLSmBLwq4eaX3zr0uwJXW3P
+	 tbGRyje6RRHpRi6ngq60ggPJh9YguHIJm4cQTeb5dYv3NmoloH+5yOR0oAXXinyUGtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HN3rqv+A;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=uplnryl5xredbjr3iphuczyrtq.protonmail2 header.b=boTd0oDD;
+	arc=none smtp.remote-ip=185.70.43.22
+Received: from mail-4322.protonmail.ch (mail-4322.protonmail.ch [185.70.43.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F5F5606A32D;
-	Sat, 19 Dec 2026 01:59:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F5F5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D907B606A32E
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 02:35:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D907B606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HN3rqv+A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=AG
-	LVgV0Trs8X2ZZvJzRSf8DrdCxfrmtUV/XZBSM3IIk=; b=HN3rqv+AFbSJ364J6p
-	lhWngGCtPVoKQsY0pstVoIfilq7TDYKKZHAy9+C9q+kh3UwpK3pIGj+Dv37goQ06
-	Sx32yOTXfBMyzZoNVAZ12K3Qtmai7nFR/uLpGA9Dh0JvthTv41l78OsMCqpNVJTE
-	jZtzZ/kZxlDS4/7iSK+zsGbas=
-Received: from 163.com (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDnL4XK5CVrChg6QA--.5000S2;
-	Sat, 19 Dec 2026 09:58:35 +0800 (CST)
-From: XinCheng Wang <guomin16600@163.com>
-To: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
-Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
-	Liu Haijun <haijun.liu@mediatek.com>,
-	Ricardo Martinez <ricardo.martinez@linux.intel.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Shuo Qin <23159100078@stu.xidian.edu.cn>
-Subject: [PATCH net v2] net: wwan: t7xx: Serialize FSM notifier callbacks with unregistration
-Date: Sat, 19 Dec 2026 09:58:34 +0800
-Message-Id: <20261219015834.255461-1-guomin16600@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=uplnryl5xredbjr3iphuczyrtq.protonmail2 header.b=boTd0oDD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=uplnryl5xredbjr3iphuczyrtq.protonmail2; t=1797647752;
+	x=1797906952; bh=PBQePlJe5TiWn2ddgriNd21wWAkMjpdOWMb1lsXvFgg=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=boTd0oDD1kf3dqvgD0+BxtlScUigclSwZ2AMI7mijvuk984GShDxoJzgUls/kxIGW
+	 QU9VIqIlZRA8YyXg4YTQTzw8/5JpQ2zEgh/IUkMb3k5nQtQ7QFFTETrVP+iLjEdaPv
+	 9Z9Chwj4v/sSCexQHT6tW4fSmnvZZGohL+4GYZomiCxiA14JpUE4i4qIWSdbUZiAl/
+	 F9eoC17XCmwzW6ltYD6Vql4avtXEal+V5n+fQDAaoW8TcSMISrlAYeYM7gvl2dBBUj
+	 CJC1i4c1oSgw6AygpFHHuiOdzEcv0Uc58eHesnrlxsV413pOoVDexNpKsP+JsSH97I
+	 k8+E3zLpF4bCw==
+Date: Sat, 19 Dec 2026 02:35:45 +0000
+To: Hidayath Khan <hidayath@linux.ibm.com>
+From: Bryam Vargas <hexlabsecurity@proton.me>
+Cc: Paolo Abeni <pabeni@redhat.com>, "David S . Miller" <davem@davemloft.net>, Willem de Bruijn <willemb@google.com>, Alexandra Winter <wintera@linux.ibm.com>, Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>, linux-s390@vger.kernel.org, Simon Horman <horms@kernel.org>, Thorsten Winkler <twinkler@linux.ibm.com>
+Subject: Re: [PATCH RFC net v5 00/10] net/iucv: serialize the HiperSockets receive path with the socket lock
+Message-ID: <20261219023536.3516158-1-hexlabsecurity@proton.me>
+In-Reply-To: <bf23b643-2e46-4b19-9709-d6a4704ca060@linux.ibm.com>
+References: <20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me> <b2b5d697-8f1b-43a1-9a10-fc68f361c885@linux.ibm.com> <bf23b643-2e46-4b19-9709-d6a4704ca060@linux.ibm.com>
+Feedback-ID: 199661219:user:proton
+X-Pm-Message-ID: 011f437fb95cd2387596e2c29599b72c697a7f60
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,133 +64,65 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnL4XK5CVrChg6QA--.5000S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Gr1UZF4xJr15Ww4UKF1ftFb_yoW7GFW7pa
-	95G390gFWkZ34UWa1jqF4I9F1UW3yDWF17Wry8K34rArsIvry3K3ykAry5JFWrtrZrWrsx
-	Z3yjqrnxAayUCw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jjwZ7UUUUU=
-X-CM-SenderInfo: 5jxrzxbqrwliqq6rljoofrz/xtbC6wyQVmsl5Mxu2gAA3z
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-fsm_state_notify() drops notifier_lock before invoking a callback.
-This allows another thread to unregister the current notifier while
-the callback runs. When the list walk resumes, it can follow the
-next pointer poisoned by list_del().
+On Mon, 14 Dec 2026 12:04:42 +0530, Hidayath Khan wrote:
+> On 11/12/26 6:38 pm, Hidayath Khan wrote:
+>> 8/10 - in iucv_sock_recv_skb(), when the state is IUCV_DISCONN but
+>>     sk_receive_queue is not empty, please read what is queued before
+>>     returning -ENOTCONN. Your mdelay test shows a call that returns
+>>     -ENOTCONN while a byte is queued, and the next calls then return
+>>     the byte and EOF - the reader should get the byte first.
 
-QEMU Q35 fuzzing triggered this fault during modem shutdown. If the
-wait for FSM_CMD_PRE_STOP times out, t7xx_md_exit() proceeds to
-t7xx_ccmni_exit(), which unregisters the CCMNI notifier while the
-FSM thread may still be running its callback.
+Agreed, the reader should get the byte first. The check that fits there
+is the one from your 4/10 point: whether an skb has come in since the
+last look at the queue. By inspection, with a plain "queue not empty"
+check, a blocking MSG_PEEK read would loop there forever, with the
+socket owned, if the z/VM race below loses RCV_SHUTDOWN while the
+queue holds only a zero-length skb that was already peeked.
 
-Replace the spinlock with a mutex and hold it across the list walk
-and callbacks so that unregistration waits for both to finish.
-All callers run in task context. The CCMNI callback can sleep and
-does not modify the notifier list.
+> 4/10: I agree with Sashiko's MSG_PEEK report on this patch: the wait
+> should end on a new skb, as in __skb_wait_for_more_packets(), not on
+> a non-empty queue.
 
-Fixes: 13e920d93e37 ("net: wwan: t7xx: Add core components")
-Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: XinCheng Wang <guomin16600@163.com>
-Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
----
-v2:
-  - Describe the race with unregistration before the reproduction
-    details, as suggested by Loic Poulain.
-  - Add Loic's Reviewed-by and move the AI disclosure to Assisted-by.
-  - No code changes.
+Agreed. 4/10 does not let skb_recv_datagram() wait, because that wait
+sleeps with the socket lock held. __skb_try_recv_datagram() hands back
+the tail of the queue as it found it, so 4/10's own wait can check
+queue->prev against that, as __skb_wait_for_more_packets() does. By
+inspection, on v5 only a z/VM socket can spin in 4/10's wait: a
+peeked zero-length skb stays queued without RCV_SHUTDOWN only when
+iucv_callback_shutdown() overwrites the bit, a race the v5 cover
+letter lists as still open.
 
-v1: https://lore.kernel.org/netdev/20261218013857.65431-1-guomin16600@163.com/
+> 9/10: Please use the same pattern as TX_NOTIFY_DELAYED_OK:
+>
+>      if (atomic_dec_return(&iucv->pendings) <=3D 0)
+>          iucv_sock_wake_msglim(sk);
+>
+> so a sender waiting on pendings is woken (Sashiko's report on this
+> patch).
 
-Built drivers/net/wwan/t7xx/ on x86-64 with W=1 under allmodconfig
-and allyesconfig. The fix has not been runtime-tested.
+Agreed.
 
- drivers/net/wwan/t7xx/t7xx_state_monitor.c | 20 +++++++-------------
- drivers/net/wwan/t7xx/t7xx_state_monitor.h |  3 ++-
- 2 files changed, 9 insertions(+), 14 deletions(-)
+> On the Sashiko findings on the linux-s390 list, which I had missed:
+> the v1 to v4 findings about stage 1 are fixed in v5. On v5, apart
+> from the two above and the 8/10 one I already asked for in the
+> review, the rest are annotations or performance points, or need a
+> forged frame, so I would leave them out of stage 1.
 
-diff --git a/drivers/net/wwan/t7xx/t7xx_state_monitor.c b/drivers/net/wwan/t7xx/t7xx_state_monitor.c
-index 091d7cabd630f2b4607ceefb8fb43a2b0e29bd78..7c1dbd0db136f29ae120f4509e8d69eb7f0316c4 100644
---- a/drivers/net/wwan/t7xx/t7xx_state_monitor.c
-+++ b/drivers/net/wwan/t7xx/t7xx_state_monitor.c
-@@ -57,42 +57,36 @@
- void t7xx_fsm_notifier_register(struct t7xx_modem *md, struct t7xx_fsm_notifier *notifier)
- {
- 	struct t7xx_fsm_ctl *ctl = md->fsm_ctl;
--	unsigned long flags;
- 
--	spin_lock_irqsave(&ctl->notifier_lock, flags);
-+	mutex_lock(&ctl->notifier_lock);
- 	list_add_tail(&notifier->entry, &ctl->notifier_list);
--	spin_unlock_irqrestore(&ctl->notifier_lock, flags);
-+	mutex_unlock(&ctl->notifier_lock);
- }
- 
- void t7xx_fsm_notifier_unregister(struct t7xx_modem *md, struct t7xx_fsm_notifier *notifier)
- {
- 	struct t7xx_fsm_notifier *notifier_cur, *notifier_next;
- 	struct t7xx_fsm_ctl *ctl = md->fsm_ctl;
--	unsigned long flags;
- 
--	spin_lock_irqsave(&ctl->notifier_lock, flags);
-+	mutex_lock(&ctl->notifier_lock);
- 	list_for_each_entry_safe(notifier_cur, notifier_next, &ctl->notifier_list, entry) {
- 		if (notifier_cur == notifier)
- 			list_del(&notifier->entry);
- 	}
--	spin_unlock_irqrestore(&ctl->notifier_lock, flags);
-+	mutex_unlock(&ctl->notifier_lock);
- }
- 
- static void fsm_state_notify(struct t7xx_modem *md, enum md_state state)
- {
- 	struct t7xx_fsm_ctl *ctl = md->fsm_ctl;
- 	struct t7xx_fsm_notifier *notifier;
--	unsigned long flags;
- 
--	spin_lock_irqsave(&ctl->notifier_lock, flags);
-+	mutex_lock(&ctl->notifier_lock);
- 	list_for_each_entry(notifier, &ctl->notifier_list, entry) {
--		spin_unlock_irqrestore(&ctl->notifier_lock, flags);
- 		if (notifier->notifier_fn)
- 			notifier->notifier_fn(state, notifier->data);
--
--		spin_lock_irqsave(&ctl->notifier_lock, flags);
- 	}
--	spin_unlock_irqrestore(&ctl->notifier_lock, flags);
-+	mutex_unlock(&ctl->notifier_lock);
- }
- 
- void t7xx_fsm_broadcast_state(struct t7xx_fsm_ctl *ctl, enum md_state state)
-@@ -629,7 +623,7 @@ int t7xx_fsm_init(struct t7xx_modem *md)
- 	spin_lock_init(&ctl->event_lock);
- 	spin_lock_init(&ctl->command_lock);
- 	ctl->exp_flg = false;
--	spin_lock_init(&ctl->notifier_lock);
-+	mutex_init(&ctl->notifier_lock);
- 
- 	ctl->fsm_thread = kthread_run(fsm_main_thread, ctl, "t7xx_fsm");
- 	return PTR_ERR_OR_ZERO(ctl->fsm_thread);
-diff --git a/drivers/net/wwan/t7xx/t7xx_state_monitor.h b/drivers/net/wwan/t7xx/t7xx_state_monitor.h
-index 6e0601bb752e51cdfc348e443a91c338964ccb0b..60480e168f5d7d30d4ffd83b48f283b91f7446ea 100644
---- a/drivers/net/wwan/t7xx/t7xx_state_monitor.h
-+++ b/drivers/net/wwan/t7xx/t7xx_state_monitor.h
-@@ -18,6 +18,7 @@
- #define __T7XX_MONITOR_H__
- 
- #include <linux/bits.h>
-+#include <linux/mutex.h>
- #include <linux/sched.h>
- #include <linux/spinlock.h>
- #include <linux/types.h>
-@@ -94,7 +95,7 @@ struct t7xx_fsm_ctl {
- 	spinlock_t		command_lock;		/* Protects command queue */
- 	struct task_struct	*fsm_thread;
- 	bool			exp_flg;
--	spinlock_t		notifier_lock;		/* Protects notifier list */
-+	struct mutex		notifier_lock;		/* Protects list and callbacks */
- 	struct list_head	notifier_list;
- 	u32			status;			/* Device boot stage */
- };
+Agreed, with one note. Sashiko's 8/10 point on a premature EOF needs no
+forged frame, only the device going down or reporting a failed
+transmit while afiucv_hs_callback_rx() queues a frame. By inspection,
+net has the same race at the top of recvmsg(). On v5, the cause is
+that afiucv_netdev_event() and afiucv_hs_callback_txnotify() write
+sk_state with no socket lock. The v5 cover letter lists these writes as
+still open. Also by inspection, the 10/10 races give a peer on the LAN
+nothing it can't already do on net with a SYN|ACK, SYN|FIN, WIN or
+data frame of its own.
+
+pw-bot: cr
+
+Thanks,
+Bryam
 
