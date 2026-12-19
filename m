@@ -1,108 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.235
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797672880;
-	b=kP2P7SLS2esQcj71q7kESgaotSfxyPMzn320fu8royjzXi7SKisQg/QRnDXk5H7xCGfn
-	 nhjrPN7XRfUUJq2fByZJW7PXIby8Dx8hzlL/ybQxRWgZkbKUI4ecbmw7BZrFB38VGB64q
-	 uardexxRahdRSLwdvettcr1Q0X8k15lEQkYzmY6+itJf1CGGyV0sJKqCAGkxtSKIqB5XX
-	 kvupB++DmynH4bHlNZlaQ02Ll4A/BexbyxZljMFzxpxZ7xG2K0myjWYtU7W0uqHSt84KP
-	 31AImaCCs88r2UBF5ejgO8JaAHFaKe6cW01EFw+1x2mEK8DkSqHGZyf4C9hnoA+4KmA==
+	t=1797673005;
+	b=OQhSFfNkyNxhBt8TMsgCbRDQ/vD5+1Ep/cR1OsUSOq+dI7nvmHASlfOklgvpjMAR1GTX
+	 etpnbIQtlWzKy03kR52GOqvhLQDBj8XMhODj+W4CDTzIDlspUtq4tbhqkbmdrN5s5+z44
+	 trQKkU9tQsdRTFjvuA9i6XI/py19pRtxVviNHpQRYNCS9RqA3qsF/tHnW7KD5ij5e6jJH
+	 8xzcY2Xa4liXm5hkyRxY7mLntOtQWNOCHIsrK2I5a/fn7YDZVDmZmLtGo2Ray6YTkjab5
+	 1oxir5XD7vzPc5/qwZasV5Vu5/46rgXdZ4/dRoErS/Jo6HhYvRGpN0nMqwqh/AuRRew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797672880;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797673005;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=PNgE9Gf+4wYrCfp3a8V6INXFQ7GRCKSbEtmzTqLIh5E=;
-	b=DZgyFsDhk9V9sSxBsl4B1mfIFYhJkjOE22dpl7T0hr5WvWMSj23cyI2zs1GDjzIC2PPE
-	 C/dFsb5WNdarXEjL/8a24FM1tGqq1xmK/33ijsfylg+VGa5M1AezjIshJyhtv7HbKjrBu
-	 NrUIm+IKdGIxeJOexnz2UmUkIQ/OMrtJXVaLdDkhSzOJ/mJvo3TkYLGJgoRQHPFhAD9g7
-	 TZa4OWmxemyHoXF2tF/yOnHpSNN+x1LhqSP9vcqiqBjP0GW/i7nMYTHAEmluSMHsIKug8
-	 muFTGhl/e7kfPdA1O/nA2qfXLF9znkUGtJYW3kKOoHKoICFZ2eQCAF5YzXccm4Svf8w==
+	bh=e6yBKxeAp1+e9EPfgxn6mzNBuNHeOyYrGP4TW1rzZl8=;
+	b=kCnOMF1IIq6o1bUDqwgAjdLM7Jmue6syP2phjvYvBa34oW8lTQBSOhOYfAFm/ewKiMfy
+	 tvqGaSiytXpVqyQJ7ObWHN7ssnpMwOB7HsBtF4KyjhHqgHCksd9LsEfSgxs6TGzTmLYKM
+	 acpqrC2OQ8Qjr1HV2nx8KvQep/DJ86RsUI7W8M3Rc3b6+qV++AHqFKJIfxK43lbn5XbMv
+	 +YJcD53e0YbVtWdIG/rVwTgSoIdxzqhZCWd+KyE7uIHPBrQ5xNwpnoFUkSQfpX+tT7YTE
+	 g9Mg+DWk40qY7LG3rqn/1qWd4gy6eF4zAodnI/D6begKTDlYo2EKDUo6t1L3PMtx46w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LXhzCDlg;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LYUrkEf6;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=fiIXiJMP;
+	arc=none smtp.remote-ip=203.205.221.235
+Received: from out203-205-221-235.mail.qq.com (out203-205-221-235.mail.qq.com [203.205.221.235])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 182F5606A6AE
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 09:34:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 182F5606A6AE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D56F606A331
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 09:36:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D56F606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LXhzCDlg;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LYUrkEf6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797672879;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PNgE9Gf+4wYrCfp3a8V6INXFQ7GRCKSbEtmzTqLIh5E=;
-	b=LXhzCDlgSMYYPWScQJW/pTN2fZr3J+ksel1y2ZupyRbU5nCXKnfk8/QLbv+098P+yi77+h
-	4Z062S4d0/kQYh5kmP0h0QyDmMEwfcwm+KAmg4IrKJfV+BYpT5mCll7jg54qJpQNn3iAxZ
-	LLKNi39spZgYCKHvTepI49b2Xym39wc=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-529-4JD6i6oOOL-FsLaFpOovVw-1; Sat, 19 Dec 2026 09:34:37 +0000
-X-MC-Unique: 4JD6i6oOOL-FsLaFpOovVw-1
-X-Mimecast-MFC-AGG-ID: 4JD6i6oOOL-FsLaFpOovVw_1797672876
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4eb3f785deaso940401f8f.1
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 01:34:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797672876; x=1798277676; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PNgE9Gf+4wYrCfp3a8V6INXFQ7GRCKSbEtmzTqLIh5E=;
-        b=LYUrkEf6IHh4G4U/H80gVgveeO7EUcojwafr5zjfWHqYI/ivYRBnAWJRNpVHybdP5o
-         HYTOr4yJi5+wjxY1ljl51bKO6mLnHtsvjoZl/twX27eNLWX0z4o1Wgq0ggpQDaRegNha
-         xR04bECpIF4R9fGQpYHAilQ7R9s7JYuwvhj40nnHEvNmIjub05rSlWpq28vmg/diblKw
-         04NX6M/fLOMmHPRt1VgHGMJACirg9ll1XfkMfY9QIO5d0d2Lhqtt83YEL7v+ylMR2TKz
-         tFat7o6p3DF+vqEZ0b2vXFfgslcEfHda6TVpjyd3yb37I+4n9VJd+gxyZuZwgIcwM5K1
-         zSHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797672876; x=1798277676;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PNgE9Gf+4wYrCfp3a8V6INXFQ7GRCKSbEtmzTqLIh5E=;
-        b=JS2gp9SRCOdT8Eg+fBCoutEXotNmTMYNRcBud5+ItG5tCpzeKi6RxGVtGWUQc1+NI0
-         xZkKSE29/wpeF46f7CgR+LxKp4moXEtFoyMsaW6Po+OIeOCT8AM2VV9t5pwVne+j3iq/
-         Uy5nO9mH/V7EDWYsPPZ2349IIGu7YWWd6mdr9u7d2i4KvNJcrJ+NjNc/B3G6YSWgmBIo
-         q2HV6XEzOJ5NJyzJ/3/XO7BbBSv0KOPVQ4SH8FHhfdo0r1Z7GXvwFfuZ8fsRMSJ+Yhul
-         vmFzd8FQVJdZkHH9UYeh4j8TnYXk3KAcdHMXmPqclVIhs4pq+Bkp3WAt1UISN9Mm1QuV
-         7krw==
-X-Forwarded-Encrypted: i=1; AL+hErHXeRhrhaMLuGlfNvTm8oatRrqrrg+hsyldyfERr2B9VzOaFSfFjcjU3JT9I1+ZlPGho5ncjB8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEtAdWZfB2qQltKO2hYiqckyAbrSlNTGB1JpcP/2JvMKchGeFln
-	a3z7K924J/q5fiuyvgehUUNwiDarNfGwjOuR/2y7tQpWtZTtJcvqbDZx4cic2+W6hl1UVZKPnLy
-	STf9e1LvAJB7zxZYt9XQZW/x3JXdaqP6kDYFSKjcRsneMN9jum2lineDhog==
-X-Gm-Gg: AZFdTZd2/oWvpdbQAR5I+cuYAXnkT3tCNG3RA5f+o7jQx28EKAjpFopOtUw4l16od2c
-	HfERL21CF15G4Z7VqiEty5oGvgT3AtjkbplPLXLs3rDy9K5+Z+flq3uTUGmdBJJjlsRFCjebez/
-	wuQoY8JKb2UHWQ5fQqV8yMxGeZsYONfleEbAtV3x8Ngngdr/8OMY1WtdwTStaJPFUpIIxWMwRAQ
-	MpxCFmDzKOcixNqS6bTulwB7T1+LQlAt/vdy9QWXLwpWnMvfW2hcWlHPPPlLOi8ks6E4M2mlKdr
-	kppwj4FkcOeN3ZfIFrTkkopodN8RAHli/l1sj3la1qNk4W6BlYLQCKyHVdSvdcGuwaqpypPe30R
-	lJK6+CWOVDvpj2eP9/tkAieM/DtzaZzMp9A3kNaZeR1cATORzJxmvjFxWsbQ8u6tUZc4dxEsJPM
-	hBOq9h3tFz8XRqa/3uibaCvVcE5oBF+a8ioejk4ZdH15S5ILjsc3X8eb4=
-X-Received: by 2002:a05:6000:5ca:b0:49b:f7e8:6f3d with SMTP id ffacd0b85a97d-4ee52caea40mr5433097f8f.18.1797672876166;
-        Sat, 19 Dec 2026 01:34:36 -0800 (PST)
-X-Received: by 2002:a05:6000:5ca:b0:49b:f7e8:6f3d with SMTP id ffacd0b85a97d-4ee52caea40mr5433052f8f.18.1797672875733;
-        Sat, 19 Dec 2026 01:34:35 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f460f8sm2964828f8f.18.2026.12.19.01.34.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 19 Dec 2026 01:34:35 -0800 (PST)
-Message-ID: <cd05f3d2-1e24-4004-9159-f38e4ffb12f6@redhat.com>
-Date: Sat, 19 Dec 2026 10:34:34 +0100
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=fiIXiJMP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797672996; bh=e6yBKxeAp1+e9EPfgxn6mzNBuNHeOyYrGP4TW1rzZl8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fiIXiJMPYUdKa7z+4reEb0ZHAFBSmM0qH3zTHrUCjwLMSV9ORBTyLZUEsqwBMZQxU
+	 Hea80E5XDHzIZ7Lm1oYsPjS4jscs6koP8FV1jU9OruHL/CFX8nuk7OAET75tG2oq+R
+	 a6tGsbjNYU3pSjpL1AKqrbsbHZHIl+zUR+suNlzQ=
+Received: from gb-prod-gpu4091.shzhisuan.com ([220.203.246.123])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id 920B32E8; Sat, 19 Dec 2026 17:36:32 +0800
+X-QQ-mid: xmsmtpt1797672994t26446a7q
+Message-ID: <tencent_3346098C6B72260CE197344EB1FF7224700A@qq.com>
+X-QQ-XMAILINFO: NPa98HB0c72Nm1wZGuajglb7xo0fqAajYYByfGc11y4bx/OlFQIjIUKnyNnils
+	 hYvFrYECPky4Yn6vN31dioqani3tj6j35K4vQLDz3AYKaYmqD/47TYzt2vDYBZlSQH5k6SBVKKh7
+	 i8Ua3iV45uEOXccp+NSgR73TPJQI5yiON3apf/aKTW3VWI9Lyjyi2y3A56iwqpBs77Hro7VTTQ3i
+	 YmNOz7EX0QURZUfeFplGPP2+doozhPli5ab5LX2CqbzoECXygu6wtjAIW58ID6A22ZB3nGwkOk1M
+	 bU7uO1X5vKRx7iDgt93D9fp2rat0ZnO0YBgCUsKB/heUPz7vr14imdZgHsYynlMAEd5gTZkuFG4H
+	 Iczozm7G9IiGyhbckDTSdCcyUIlTSC+SNCB6jCLLx6aNLofFzaRMfdK/I7tRfGmI+yphpwZxTbfZ
+	 QNM0q9wH7eOLoFk8H2BrkReiZrbiZjNv+ko4vi4xhMtG4Dw/BZLgpKMOIgaZ2kb6nYOjEYuvRRtZ
+	 SKRPv7OKX+NxIIM8zOIjsTw9Yr/ysMNLFUDlnC8SqOKHiyV/JsV4bfHQfmf34UQoT9kMe8e11ZI8
+	 1RcilCdugsYPNxg6haBzPL8Q41HBAUUj36ytmFvho3Cnr3EN0URvWtKuUK1BFZhoVDvTNOBkWUaD
+	 vT5O1ME5wTwNAv0sG7pEpsp9tygZJ/OwjGqXjrtbZX8jZUMUqty22tb0PlTrr48IRsX7mxTrP1Ou
+	 Y6i+A9+wh3BncjY1Cf2MUrGZz1zIoQ9nufXbe139z5hDsLKXrspe4fGozyTpUUnDRL0Et8M87xiP
+	 u2SYvmmv4TZQk62iMZPyphcHZGB89W45paXL47cENo8snOHWdznqlAZaus5Ja8zogk2/6dk2KXmx
+	 A6nETYkJZKDeHFVfRpTBpDL31Hl9mnzctJtKY6trZ64LGUiFMODbrgsGWKifec50i1QWEz8VGIDU
+	 /VSPSG+1qXLjs9JLV44dlzZzzIOEYCI+8SAHMQUzmS5IaiFPn2D64/W/fKH7SV2zsUnnifoCTpdj
+	 Ab0IcDmFEHOZ1vMs1A
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+From: Yunzhi Ke <1578597627@qq.com>
+To: netdev@vger.kernel.org
+Cc: Andrea Mayer <andrea.mayer@uniroma2.it>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>
+Subject: [PATCH net 2/2] seg6: enforce seg6_require_hmac on decapsulation without SRH
+Date: Sat, 19 Dec 2026 09:36:32 +0000
+X-OQ-MSGID: <20261219093632.4045943-3-1578597627@qq.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261219093632.4045943-1-1578597627@qq.com>
+References: <20261219093632.4045943-1-1578597627@qq.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,74 +80,65 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] net: pse-pd: pd692x0: log a firmware problem
- only once
-To: Carlo Szelinsky <github@szelinsky.de>,
- Kory Maincent <kory.maincent@bootlin.com>,
- Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261212204117.2705444-1-github@szelinsky.de>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <20261212204117.2705444-1-github@szelinsky.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/12/26 21:41, Carlo Szelinsky wrote:
-> With an old or broken firmware, or during an update, most driver ops
-> log an error on each call. A tool that reads the PSE status in a loop
-> fills the log with the same line.
-> 
-> Log the message only when the error changes. The caller still gets
-> the error code. A failed update does not always log a line, so clear
-> the logged error when an update starts. The next op then logs the
-> state again.
-> 
-> Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
-> ---
-> Build tested only. I do not have pd692x0 hardware. Kory, can you test
-> it? The AI review of the PSE LED series found this flood:
-> https://lore.kernel.org/r/179677684920.3148.12008346487296489577@kernel.org
-> 
-> The stuck PREPARE state and the race at the start of an update are
-> fixed by my pd692x0 series for net:
-> https://lore.kernel.org/r/20261212203813.2704048-1-github@szelinsky.de
-> 
->   drivers/net/pse-pd/pd692x0.c | 32 ++++++++++++++++++++++++++------
->   1 file changed, 26 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/net/pse-pd/pd692x0.c b/drivers/net/pse-pd/pd692x0.c
-> index 665c1aaea981..2619bb38a5c1 100644
-> --- a/drivers/net/pse-pd/pd692x0.c
-> +++ b/drivers/net/pse-pd/pd692x0.c
-> @@ -100,6 +100,7 @@ struct pd692x0_priv {
->   	struct device_node *np;
->   
->   	enum pd692x0_fw_state fw_state;
-> +	int fw_logged_err;
->   	struct fw_upload *fwl;
->   	bool cancel_request;
->   
-> @@ -398,21 +399,36 @@ static struct pd692x0_priv *to_pd692x0_priv(struct pse_controller_dev *pcdev)
->   
->   static int pd692x0_fw_unavailable(struct pd692x0_priv *priv)
->   {
-> +	int ret;
-> +
->   	switch (priv->fw_state) {
->   	case PD692X0_FW_OK:
-> -		return 0;
-> +		ret = 0;
-> +		break;
->   	case PD692X0_FW_PREPARE:
->   	case PD692X0_FW_WRITE:
->   	case PD692X0_FW_COMPLETE:
-> -		dev_err(&priv->client->dev, "Firmware update in progress!\n");
+When seg6_require_hmac is set to 1, a node must not decapsulate an SRv6
+packet unless it carries a valid HMAC TLV. However, a packet without any
+Routing Header is decapsulated by End.DT4/End.DT6/End.DT46 without any
+check, so the HMAC requirement can be bypassed by simply omitting the
+SRH. The same applies to the RFC 8986 End flavors path.
 
-What about dev_level_ratelimited instead?
+Reject such packets in decap_and_validate() and end_flv8986_core() when
+the ingress interface has seg6_require_hmac > 0, using READ_ONCE() and
+failing closed when the inet6_dev cannot be found. The checks are inside
+CONFIG_IPV6_SEG6_HMAC, so kernels without HMAC support are unchanged.
+The existing SRv6 selftests do not enable this sysctl and are unaffected.
 
-/P
+This fix was developed with AI assistance (DeepSeek
+deepseek-v4-1-flash-261017): the model analyzed the code path, wrote the
+reproducer and the initial patch, and the human submitter reviewed,
+built it and ran the A/B/C/D reproducer plus the SRv6 selftests on
+v7.4-rc7.
+
+Fixes: 140f04c33bbc ("ipv6: sr: implement several seg6local actions")
+Assisted-by: DeepSeek LLM <noreply@deepseek.com>
+Signed-off-by: Yunzhi Ke <1578597627@qq.com>
+---
+ net/ipv6/seg6_local.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
+index b76e98eff..0bd71e245 100644
+--- a/net/ipv6/seg6_local.c
++++ b/net/ipv6/seg6_local.c
+@@ -262,6 +262,12 @@ static bool decap_and_validate(struct sk_buff *skb, int proto)
+ 		return false;
+ 
+ #ifdef CONFIG_IPV6_SEG6_HMAC
+-	if (srh && !seg6_hmac_validate_skb(skb, srh))
++	if (!srh) {
++		struct inet6_dev *idev = __in6_dev_get(skb->dev);
++
++		if (!idev || READ_ONCE(idev->cnf.seg6_require_hmac) > 0)
++			return false;
++	} else if (!seg6_hmac_validate_skb(skb, srh)) {
+ 		return false;
++	}
+ #endif
+@@ -868,8 +874,14 @@ static int end_flv8986_core(struct sk_buff *skb, struct seg6_local_lwt *slwt)
+ 	srhoff = srh ? ((unsigned char *)srh - skb->data) : 0;
+ 	pinfo = seg6_get_srh_pktinfo(srh);
+ #ifdef CONFIG_IPV6_SEG6_HMAC
+-	if (srh && !seg6_hmac_validate_skb(skb, srh))
++	if (!srh) {
++		struct inet6_dev *idev = __in6_dev_get(skb->dev);
++
++		if (!idev || READ_ONCE(idev->cnf.seg6_require_hmac) > 0)
++			goto drop;
++	} else if (!seg6_hmac_validate_skb(skb, srh)) {
+ 		goto drop;
++	}
+ #endif
+ 	flvmask = finfo->flv_ops;
+ 	if (unlikely(flvmask & ~SEG6_LOCAL_FLV8986_SUPP_OPS)) {
+
