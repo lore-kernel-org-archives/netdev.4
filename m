@@ -1,77 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797671251;
-	b=adwfeFGJcLL3aAHbcEGuNOByj83SlpZ/13DWThE314AQsPBjCNaHAtYcHQgaxnOybr8u
-	 uM0oCfLg30cClyCf2Sz2rme+MIS/t2AvHRsoKdvJZCCsezEDxr8nxnvh1oUKcu0b27pwK
-	 1GkaeXS9hesQfIi5brucHM8xRv4FS7R2pAvtZwMdeNkaBpovCQUpt4/EcYjbgVZzVunOj
-	 NnXRHD3AXaosrsK9TO56xpgyD9TodwZ4Qunn2QMSt3uMOy15wk7WM2tZHAg741ytfX5Dh
-	 tcinOOeyLFlbY1qzDEfs2H4224Trzkhv5qmkTRswCYnsSaLnMZ18clMt+yFEevOEdag==
+	t=1797671810;
+	b=embfxHOBBaVW+1+Eosdep0Vve6su0aGjQQmTiQQWf8Dx9LtMgLVNIJZo8rH8eZwK7EeL
+	 /VpUvIXekSB4+YAQLnIkd0XZ7TBmHHum90iGA69KnwJ9tiYuDiXqMFIBpL/1G6mlleI0S
+	 0y40vgRQDn861+1uLayuMjO3Y5Lo0zqLKRXvxtH7glFZz6UZKCZ9qh/LbLZCGXh6Q+jr4
+	 3SrvRbGQMnuVRhpnJtbrhKFZOdq8hVIutAov2uxKKUOWWLnDIhxSY5TZY+hAFkOOEsj0k
+	 xlFeAghzLnqrdC+K5Gt5KGlg4vrpbST6GrZRVSQrkgrIQ+O0x1O5W9HFLAIUEG2whMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797671251;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=RvckjriRVtZGvUJGYSBe/U1vZrDYDw+Jln00CsnbW00=;
-	b=dnemX9wyLgD1guu5Kea1FWBt0DOe57/nxU2+4HiQ+FvcFDOso3PYx9Wr+XEZdGEdP8J6
-	 757CWPic+rZWFOVksBfh0/0yXIMYOGMHgnWpa5Lqc1soKHnc99C7vkk5MqRDOTJDBmuBa
-	 K1me9Un/LfR0Bnnlc0IF5WG9f79lSS/p/B5km05NG+OcOLEKKMBVAbWcN460q9+rE+Ha5
-	 ZT8iM0r2YmiZFNt34Fgeia/hKxc4yrhnLfGxOf6LdV12kPTMVubZb5bCf2vRiD/i2/mep
-	 ZtNIpaBoiMIQU3+OgHJnn4+7H3e2n5qGjsWREKkA2YiE3VYrj4Uwe/zJykBddcwsKzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797671810;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Iao8VU/fm+oySkfjpXPhc68X6D2EA3wbWTKFccZ/5wE=;
+	b=n3qw+jJ2NHL371jE2w6Ne7R/AXd9sDFSKNdRuvULWepEZKaX+q/FK91b/vJdHTuIZURz
+	 bil+Xwqg8voY/QTTmN1p0oEMLz1T8B84wPFNTkiYnEjW71t3nlJ+pYS+22Oo86b41zVfA
+	 SHYsW/MjVZ0yIaE+mWDoyHcJhwVek1JzUF6zDlIhWpvJKpWbbVgQWNIryCPPD/6cedNyn
+	 y32QpQXwGUOT7kdWlxEKT/nueY8M/AB6HvTow+k/7FqpSUht0jOFBjL2OTDHG7QBtZDro
+	 DPCeVcl4zSNKN55qXt205DtyP/1hoA7NeCoaSEwFnljInr1yS3+txTYNE4Bp5lzGWBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b="TBoy/Ygb";
-	arc=none smtp.remote-ip=212.227.17.11
-Received: from mout.web.de (mout.web.de [212.227.17.11])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JyUBs3ff;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01128606A33A
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 09:07:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01128606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CEB6606A32F;
+	Sat, 19 Dec 2026 09:16:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CEB6606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=TBoy/Ygb
-DKIM2-Signature:  i=1; m=1; t=1797671248;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:qidtn9UMulagGsVImjGH9I86BC9l
-   3C9ZClOPmt48FsZv3GAIjR91I3OZ45GX6/5doxoQZgPTyrvEMJO6JoWIsW8wzbd++Pj1oKR0HYz
-   S7/uJb2EAvHudDD5WBFX5GQ2F1kCjvPs4ysIUFAMhQsAAQPDRwmgEQ9mAteAvyjWo0oFzv6d44d
-   PXobnJP4jykBDy/UbmOv0nT3dYABDNnU/TJ5SkGtTR0iC8NQn2X9W0H/wuNWEIa7VInMlcmT4GZ
-   869WBEYLVyDK3YM3/5Q9EDxngp7Et81S2iVTNVMyXEua/T+dSnutPQT0euxX5KTsOvfCa/ZLRxr
-   JTgwaj21kJVIhQ==;
-Message-Instance:  m=1;
- h=sha256:
-   0prZVAcvR9+jlH3on9qMYxBuwaSx0O+bCTcbd1zUUU0=:
-   2rDiaumI10+QIpHXdvrlKXFhZqPr/jUHRKKsShrTOMQ=,
-  sha512:
-   HNVmxBDDo/eSvk2p3LPTeiO6ZO4A2UolULRCTs+7tQunxgcrQ+3rlp2BgBFmyknT3ZKwvbPVFj7S4+KkmMO5Gg==:
-   7dTdB8fpNCzxhhxd/+5Q9vrK68dBuo7wkYTa9dofle+IFnCrMAO2ZDiYmYdkSI2gYIX+jO9AbRwZvi+eJs+opg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1797671213; x=1798276013; i=markus.elfring@web.de;
-	bh=RvckjriRVtZGvUJGYSBe/U1vZrDYDw+Jln00CsnbW00=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=TBoy/Ygb3KevonDmQq6b3yKEce4QDRRVJm/uE1sQ+j6l+Ixvz3lNmomkvsutnE4c
-	 WcJMqa43VRL/ijRwwUWvl5Nkd51tzZIlc8gfklvGWlKyad7gtkTgBr56HegmCMXvE
-	 NuXW7Yd62BHAPFy20t66ybwYLqsHwfoR4kAs+nYXYtUe4A8sg03CpI3V7/extpHBK
-	 Oh9pkv5t/JsCbSeJGfJBhj2Skj8GkZpONem9lQ6Ia8di3/pJ3uhqjbfBtV0NenXB6
-	 aPvfA+zcjiMcZYkwGySmDNVsO0X3Jk3Hev9fR7F47EqCRkOcFZ4Ycn8lfKC5CbkFq
-	 Qc47NDkQTeq+IetXeA==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb106
- [213.165.67.124]) with ESMTPSA (Nemesis) id 1MCGWe-1xVWzm2WJO-00Adbw; Sat, 19
- Dec 2026 10:06:52 +0100
-Message-ID: <8c0fb27f-590c-4e8b-a16b-f254d0dcb80e@web.de>
-Date: Sat, 19 Dec 2026 10:06:50 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JyUBs3ff
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Ia
+	o8VU/fm+oySkfjpXPhc68X6D2EA3wbWTKFccZ/5wE=; b=JyUBs3ffKg5GxpiIg5
+	4b+StdxDCca6GsoW6CCXuEWwv2qWi4YDA8rCkYfvIcnI5Ti0Ef3llwF+vZ4FxHXV
+	CsDxX9vojy+8RZFivAqHJjCUWdOnZX+Pp0hzq/fxfmaP1yhXkZHwRG859ZuEuUwB
+	cE63FAyfDyNIlycv9DW5qXccU=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD336pkSyZr+1GAQA--.15142S2;
+	Sat, 19 Dec 2026 17:16:20 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Zhu Yanjun <zyjzyj2000@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH rdma-rc v2] RDMA/rxe: fix per-netns UDP socket lifetime races
+Date: Sat, 19 Dec 2026 17:16:20 +0800
+Message-ID: <20261219091620.18-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,183 +62,740 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 net] net/ncsi: fix use-after-free in generic netlink
- query path
-To: Yang Luohan <ylh440104@gmail.com>, netdev@vger.kernel.org,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Paul Fertser <fercerpav@gmail.com>,
- Samuel Mendoza-Jonas <sam@mendozajonas.com>, Simon Horman
- <horms@kernel.org>, Willem de Bruijn <willemb@google.com>
-Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org
-References: <20261219040205.3001-1-ylh440104@gmail.com>
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261219040205.3001-1-ylh440104@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:ojc6kTPQQa4GZWrartLR3UHHcRnm8XwO+ViEeuFB1M//f0U14lV
- +1nEcdGxqY2mIjVrtmsuuVY1nT+KADfmL1evQSzV0fygWQsAa3KKsP0qQqBIOXHi0yUNZjD
- BKTP967z2K7QLb0ameVVHw32RJXzzgADAaqXl/vkgz011fgOb7BwX6YP5YBOXWdKiaEbgze
- qnZFV5F2P7zZkuBsIH+Cg==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:wlOSeyd+pD0=;IJT97n5SkRZGzZLTUMYnp+90jU6
- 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
- 4l6bTh2m6wicW+yIBuwxeyxJ6q6TbZnkN
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD336pkSyZr+1GAQA--.15142S2
+X-Coremail-Antispam: 1Uf129KBjvAXoWfAw4rtr1Dtr4kWrW3Ww17Jrb_yoW8tw1UZo
+	WxW3WfJw18Ary8XayxXFyrJFyUurs8WwsxXr43Kws09anYqay8A34fA3W5JFW2qF1rGFWk
+	XryxGw4UKF4xWFyfn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjTRZzsRDUUUU
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7gVQjmsmS2UPuAAA3h
 
-=E2=80=A6
-> ---
-> Changes in v2:
->  - use goto chains for the reference cleanup in the error paths of
->    ncsi_pkg_info_nl(), ncsi_pkg_info_all_nl(), ncsi_set_interface_nl()
->    and ncsi_set_channel_mask_nl() (suggested by Markus Elfring)
-=E2=80=A6
-> +++ b/net/ncsi/ncsi-netlink.c
-=E2=80=A6
-> @@ -174,39 +178,41 @@
->  	if (!ndp)
->  		return -ENODEV;
-> =20
-> +	rc =3D -ENOMEM;
->  	skb =3D genlmsg_new(NLMSG_DEFAULT_SIZE, GFP_KERNEL);
->  	if (!skb)
-> -		return -ENOMEM;
-> +		goto out;
-> =20
-> +	rc =3D -EMSGSIZE;
->  	hdr =3D genlmsg_put(skb, info->snd_portid, info->snd_seq,
->  			  &ncsi_genl_family, 0, NCSI_CMD_PKG_INFO);
+The per-netns RoCEv2 UDP sockets were shared between rxe devices by
+using sk->sk_refcnt as a device counter: rxe_net_ipv{4,6}_init() looked
+the socket up under rcu_read_lock(), dropped the lock and then did an
+unconditional sock_hold(), while rxe_sock_put() decided between
+__sock_put() and releasing the socket from a racy refcount_read().
 
-How do you think about to move such error code assignments to other source=
- code places?
+A concurrent "rdma link add" and "rdma link delete" in one namespace can
+therefore take a reference on a socket that is being (or has been)
+released, which KASAN reports as a slab-use-after-free in rxe_net_init(),
+or, more often, silently leaks an unhashed socket and leaves the new
+device without a receive socket.  Transient sk_refcnt holders (sock_diag,
+BPF iterators) and dellink racing NETDEV_UNREGISTER for the same device
+also unbalance the count.
 
+Track the users of the sockets explicitly: each rxe device is attached
+to its namespace under a mutex, the sockets are created by the first
+attach and released by the last detach, and detach is idempotent and
+also called from rxe_dealloc().  rxe_ns_exit() clears attached devices
+so a late detach never touches a freed namespace.  rxe_find_route6() now
+uses the IPv6 socket only within an RCU read-side critical section.
 
-> -	if (!hdr) {
-> -		kfree_skb(skb);
-> -		return -EMSGSIZE;
-> -	}
-> +	if (!hdr)
-> +		goto out_free;
-=E2=80=A6
->  	genlmsg_end(skb, hdr);
-> -	return genlmsg_reply(skb, info);
-> +	rc =3D genlmsg_reply(skb, info);
-> =20
-> -err:
-> -	kfree_skb(skb);
-> +out:
-> +	ncsi_dev_priv_put(ndp);
+Since nldev_newlink() calls rxe_net_add() without rtnl_lock(), reading
+dev_net(ndev) and attaching could race __dev_change_net_namespace() or a
+namespace already in cleanup_net().  Pin the namespace with a temporary
+maybe_get_net() reference, resolve it and attach under RTNL, and keep the
+reference only until rxe_add() and the namespace recheck have completed.
+The device must not hold a namespace reference for its whole lifetime,
+or cleanup_net() could never run.  rxe_add() cannot run under RTNL because
+ib_get_eth_speed() takes RTNL itself, so after registration recheck under
+RTNL whether ndev moved before rxe became visible to the netns notifier
+and move the socket membership to the new namespace if needed.  Compare
+rxe->ns_net through rxe_ns_has_moved(), which reads it under
+rxe_ns_mutex, since rxe_ns_detach() on the dellink path does not hold
+RTNL.
 
-Would a label like =E2=80=9Cput_ndp=E2=80=9D be nicer?
+Keep the slow socket teardown out of the global namespace mutex:
+rxe_ns_unpublish() atomically clears the socket pointers while holding
+the mutex, while rxe_ns_finish_release() calls synchronize_rcu() and
+udp_tunnel_sock_release() after the mutex has been dropped.  Only sk6 has
+lockless readers, so synchronize_rcu() is skipped when sk6 is absent.
 
+Fixes: 13f2a53c2a71 ("RDMA/rxe: Add net namespace support for IPv4/IPv6 sockets")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+v2:
+  Address Sashiko AI review of v1:
 
->  	return rc;
-> +
-> +out_free:
-> +	kfree_skb(skb);
-> +	goto out;
->  }
-Will further software refinements become better supported?
+  - [struct net UAF / netns mismatch] Serialize the dev_net() read and
+    initial attach with RTNL, and pin the namespace with a temporary
+    maybe_get_net() reference while the device is being created.  The
+    reference is dropped after rxe_add() and the namespace recheck; no
+    lifetime reference is kept (that would prevent cleanup_net() from
+    running).  rxe_add() cannot be called under RTNL because
+    ib_get_eth_speed() takes RTNL itself, so after registration recheck
+    dev_net(ndev) under RTNL and move the socket membership if ndev
+    moved before rxe became visible to NETDEV_UNREGISTER.  The
+    comparison reads rxe->ns_net through rxe_ns_has_moved() under
+    rxe_ns_mutex, since the dellink path calls rxe_ns_detach() without
+    holding RTNL.
 
-Regards,
-Markus
+  - [global mutex stalls cleanup_net()/RTNL] Split the old
+    rxe_ns_release_socks() into rxe_ns_unpublish() (atomic unpublish
+    under rxe_ns_mutex) and rxe_ns_finish_release() (synchronize_rcu()
+    and udp_tunnel_sock_release() with the mutex dropped).
+
+  - [O(N) synchronize_rcu() / unnecessary wait without sk6] Only sk6 has
+    lockless readers (rxe_find_route6() under rcu_read_lock()), so
+    synchronize_rcu() is skipped when sk6 is absent.
+---
+---
+ drivers/infiniband/sw/rxe/rxe.c       |   7 +-
+ drivers/infiniband/sw/rxe/rxe_net.c   | 201 ++++++++++--------------
+ drivers/infiniband/sw/rxe/rxe_net.h   |   2 +-
+ drivers/infiniband/sw/rxe/rxe_ns.c    | 217 ++++++++++++++++++++------
+ drivers/infiniband/sw/rxe/rxe_ns.h    |  16 +-
+ drivers/infiniband/sw/rxe/rxe_verbs.h |   4 +
+ 6 files changed, 267 insertions(+), 180 deletions(-)
+
+diff --git a/drivers/infiniband/sw/rxe/rxe.c b/drivers/infiniband/sw/rxe/rxe.c
+index af39209..c9ef0d2 100644
+--- a/drivers/infiniband/sw/rxe/rxe.c
++++ b/drivers/infiniband/sw/rxe/rxe.c
+@@ -22,6 +22,9 @@ void rxe_dealloc(struct ib_device *ib_dev)
+ {
+ 	struct rxe_dev *rxe = container_of(ib_dev, struct rxe_dev, ib_dev);
+ 
++	/* safety net for paths that never called dellink (e.g. rmmod) */
++	rxe_ns_detach(rxe);
++
+ 	rxe_pool_cleanup(&rxe->uc_pool);
+ 	rxe_pool_cleanup(&rxe->pd_pool);
+ 	rxe_pool_cleanup(&rxe->ah_pool);
+@@ -236,10 +239,6 @@ static int rxe_newlink(const char *ibdev_name, struct net_device *ndev)
+ 		goto err;
+ 	}
+ 
+-	err = rxe_net_init(ndev);
+-	if (err)
+-		return err;
+-
+ 	err = rxe_net_add(ibdev_name, ndev);
+ 	if (err) {
+ 		rxe_err("failed to add %s\n", ndev->name);
+diff --git a/drivers/infiniband/sw/rxe/rxe_net.c b/drivers/infiniband/sw/rxe/rxe_net.c
+index c572cda..4a1d79d 100644
+--- a/drivers/infiniband/sw/rxe/rxe_net.c
++++ b/drivers/infiniband/sw/rxe/rxe_net.c
+@@ -7,6 +7,7 @@
+ #include <linux/skbuff.h>
+ #include <linux/if_arp.h>
+ #include <linux/netdevice.h>
++#include <linux/rtnetlink.h>
+ #include <linux/if.h>
+ #include <linux/if_vlan.h>
+ #include <net/udp_tunnel.h>
+@@ -19,10 +20,6 @@
+ #include "rxe_loc.h"
+ #include "rxe_ns.h"
+ 
+-#ifndef SK_REF_FOR_TUNNEL
+-#define SK_REF_FOR_TUNNEL	2
+-#endif
+-
+ #ifdef CONFIG_DEBUG_LOCK_ALLOC
+ /*
+  * lockdep can detect false positive circular dependencies
+@@ -141,7 +138,10 @@ static struct dst_entry *rxe_find_route6(struct rxe_qp *qp,
+ 	memcpy(&fl6.daddr, daddr, sizeof(*daddr));
+ 	fl6.flowi6_proto = IPPROTO_UDP;
+ 
+-	ndst = ip6_dst_lookup_flow(net, rxe_ns_pernet_sk6(net), &fl6, NULL);
++	/* the per-net socket is only valid inside the rcu read section */
++	rcu_read_lock();
++	ndst = ip6_dst_lookup_flow(net, rxe_ns_pernet_sk6_rcu(net), &fl6, NULL);
++	rcu_read_unlock();
+ 	if (IS_ERR(ndst)) {
+ 		rxe_dbg_qp(qp, "no route to %pI6\n", daddr);
+ 		return NULL;
+@@ -256,8 +256,7 @@ drop:
+ 	return 0;
+ }
+ 
+-static struct socket *rxe_setup_udp_tunnel(struct net *net, __be16 port,
+-					   bool ipv6)
++struct socket *rxe_setup_udp_tunnel(struct net *net, __be16 port, bool ipv6)
+ {
+ 	int err;
+ 	struct socket *sock;
+@@ -288,12 +287,6 @@ static struct socket *rxe_setup_udp_tunnel(struct net *net, __be16 port,
+ 	return sock;
+ }
+ 
+-static void rxe_release_udp_tunnel(struct sock *sk)
+-{
+-	if (sk)
+-		udp_tunnel_sock_release(sk);
+-}
+-
+ static void prepare_udp_hdr(struct sk_buff *skb, __be16 src_port,
+ 			    __be16 dst_port)
+ {
+@@ -647,6 +640,7 @@ const char *rxe_parent_name(struct rxe_dev *rxe, unsigned int port_num)
+ 
+ int rxe_net_add(const char *ibdev_name, struct net_device *ndev)
+ {
++	struct net *net, *new_net;
+ 	int err;
+ 	struct rxe_dev *rxe = NULL;
+ 
+@@ -654,50 +648,90 @@ int rxe_net_add(const char *ibdev_name, struct net_device *ndev)
+ 	if (!rxe)
+ 		return -ENOMEM;
+ 
++	INIT_LIST_HEAD(&rxe->ns_node);
++
++	/*
++	 * nldev_newlink() calls here without rtnl_lock(), so ndev's
++	 * namespace is not otherwise stable against a concurrent
++	 * __dev_change_net_namespace().  Resolve it and attach under RTNL
++	 * so the two cannot interleave.  Keep a temporary reference only
++	 * while the device is being created: rxe_ns_attach() must not make
++	 * the namespace permanently refcounted by the device, or
++	 * cleanup_net() could never run while an rxe device exists.
++	 */
++	rtnl_lock();
++	net = dev_net(ndev);
++	if (!maybe_get_net(net)) {
++		rtnl_unlock();
++		err = -ENODEV;
++		goto err_dealloc;
++	}
++	err = rxe_ns_attach(rxe, net);
++	rtnl_unlock();
++	if (err) {
++		put_net(net);
++		goto err_dealloc;
++	}
++
+ 	ib_mark_name_assigned_by_user(&rxe->ib_dev);
+ 
+ 	err = rxe_add(rxe, ndev->mtu, ibdev_name, ndev);
+ 	if (err) {
+-		ib_dealloc_device(&rxe->ib_dev);
+-		return err;
++		rxe_ns_detach(rxe);
++		put_net(net);
++		goto err_dealloc;
+ 	}
+ 
++	/*
++	 * rxe_add() can call ib_get_eth_speed(), which takes RTNL itself,
++	 * so RTNL cannot be held across it.  If ndev was moved before rxe
++	 * became visible to the NETDEV_UNREGISTER notifier, the attach
++	 * above still refers to the old namespace.  Recheck under RTNL
++	 * once the device is registered; if it moved, move the socket
++	 * membership to the new namespace.  A move after registration is
++	 * handled by rxe_notify() -> rxe_net_del() in the usual way (it
++	 * clears rxe->ns_net before this check observes it).  The compare
++	 * uses rxe_ns_has_moved() so rxe->ns_net is read under
++	 * rxe_ns_mutex; rxe_ns_detach() from the dellink path does not hold
++	 * RTNL.
++	 */
++	rtnl_lock();
++	new_net = dev_net(ndev);
++	if (rxe_ns_has_moved(rxe, new_net)) {
++		if (!maybe_get_net(new_net)) {
++			rtnl_unlock();
++			put_net(net);
++			ib_unregister_device_queued(&rxe->ib_dev);
++			return -ENODEV;
++		}
++		rxe_ns_detach(rxe);
++		err = rxe_ns_attach(rxe, new_net);
++		rtnl_unlock();
++		put_net(new_net);
++		put_net(net);
++		if (err) {
++			ib_unregister_device_queued(&rxe->ib_dev);
++			return err;
++		}
++		return 0;
++	}
++	rtnl_unlock();
++	put_net(net);
++
+ 	return 0;
+-}
+ 
+-static void rxe_sock_put(struct sock *sk,
+-					void (*set_sk)(struct net *, struct sock *),
+-					struct net *net)
+-{
+-	if (refcount_read(&sk->sk_refcnt) > SK_REF_FOR_TUNNEL) {
+-		__sock_put(sk);
+-	} else {
+-		set_sk(net, NULL);
+-		rxe_release_udp_tunnel(sk);
+-	}
++err_dealloc:
++	ib_dealloc_device(&rxe->ib_dev);
++	return err;
+ }
+ 
++/*
++ * Called from dellink, NETDEV_UNREGISTER and rxe_dealloc, possibly concurrently
++ * for the same device; rxe_ns_detach() makes this exactly-once.
++ */
+ void rxe_net_del(struct ib_device *dev)
+ {
+-	struct net_device *ndev;
+-	struct sock *sk;
+-	struct net *net;
+-
+-	ndev = ib_device_get_netdev(dev, 1);
+-	if (!ndev)
+-		return;
+-
+-	net = dev_net(ndev);
+-
+-	sk = rxe_ns_pernet_sk4(net);
+-	if (sk)
+-		rxe_sock_put(sk, rxe_ns_pernet_set_sk4, net);
+-
+-	sk = rxe_ns_pernet_sk6(net);
+-	if (sk)
+-		rxe_sock_put(sk, rxe_ns_pernet_set_sk6, net);
+-
+-	dev_put(ndev);
++	rxe_ns_detach(container_of(dev, struct rxe_dev, ib_dev));
+ }
+ 
+ static void rxe_port_event(struct rxe_dev *rxe,
+@@ -812,56 +846,6 @@ static struct notifier_block rxe_net_notifier = {
+ 	.notifier_call = rxe_notify,
+ };
+ 
+-static int rxe_net_ipv4_init(struct net *net)
+-{
+-	struct sock *sk;
+-	struct socket *sock;
+-
+-	sk = rxe_ns_pernet_sk4(net);
+-	if (sk) {
+-		sock_hold(sk);
+-		return 0;
+-	}
+-
+-	sock = rxe_setup_udp_tunnel(net, htons(ROCE_V2_UDP_DPORT), false);
+-	if (IS_ERR(sock)) {
+-		pr_err("Failed to create IPv4 UDP tunnel\n");
+-		return -1;
+-	}
+-	rxe_ns_pernet_set_sk4(net, sock->sk);
+-
+-	return 0;
+-}
+-
+-static int rxe_net_ipv6_init(struct net *net)
+-{
+-#if IS_ENABLED(CONFIG_IPV6)
+-	struct sock *sk;
+-	struct socket *sock;
+-
+-	sk = rxe_ns_pernet_sk6(net);
+-	if (sk) {
+-		sock_hold(sk);
+-		return 0;
+-	}
+-
+-	sock = rxe_setup_udp_tunnel(net, htons(ROCE_V2_UDP_DPORT), true);
+-	if (PTR_ERR(sock) == -EAFNOSUPPORT) {
+-		pr_warn("IPv6 is not supported, can not create a UDPv6 socket\n");
+-		return 0;
+-	}
+-
+-	if (IS_ERR(sock)) {
+-		pr_err("Failed to create IPv6 UDP tunnel\n");
+-		return -1;
+-	}
+-
+-	rxe_ns_pernet_set_sk6(net, sock->sk);
+-
+-#endif
+-	return 0;
+-}
+-
+ int rxe_register_notifier(void)
+ {
+ 	int err;
+@@ -879,30 +863,3 @@ void rxe_net_exit(void)
+ {
+ 	unregister_netdevice_notifier(&rxe_net_notifier);
+ }
+-
+-int rxe_net_init(struct net_device *ndev)
+-{
+-	struct net *net;
+-	struct sock *sk;
+-	int err;
+-
+-	net = dev_net(ndev);
+-
+-	err = rxe_net_ipv4_init(net);
+-	if (err)
+-		return err;
+-
+-	err = rxe_net_ipv6_init(net);
+-	if (err)
+-		goto err_out;
+-
+-	return 0;
+-
+-err_out:
+-	/* If ipv6 error, release ipv4 resource */
+-	sk = rxe_ns_pernet_sk4(net);
+-	if (sk)
+-		rxe_sock_put(sk, rxe_ns_pernet_set_sk4, net);
+-
+-	return err;
+-}
+diff --git a/drivers/infiniband/sw/rxe/rxe_net.h b/drivers/infiniband/sw/rxe/rxe_net.h
+index 5624967..3d1c5c8 100644
+--- a/drivers/infiniband/sw/rxe/rxe_net.h
++++ b/drivers/infiniband/sw/rxe/rxe_net.h
+@@ -15,7 +15,7 @@ int rxe_net_add(const char *ibdev_name, struct net_device *ndev);
+ void rxe_net_del(struct ib_device *dev);
+ 
+ int rxe_register_notifier(void);
+-int rxe_net_init(struct net_device *ndev);
++struct socket *rxe_setup_udp_tunnel(struct net *net, __be16 port, bool ipv6);
+ void rxe_net_exit(void);
+ 
+ #endif /* RXE_NET_H */
+diff --git a/drivers/infiniband/sw/rxe/rxe_ns.c b/drivers/infiniband/sw/rxe/rxe_ns.c
+index 64621c8..1d09a24 100644
+--- a/drivers/infiniband/sw/rxe/rxe_ns.c
++++ b/drivers/infiniband/sw/rxe/rxe_ns.c
+@@ -4,25 +4,42 @@
+ #include <net/netns/generic.h>
+ #include <net/net_namespace.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/skbuff.h>
+ #include <linux/pid_namespace.h>
+ #include <net/udp_tunnel.h>
+ 
++#include "rxe.h"
+ #include "rxe_ns.h"
+ 
+ /*
+- * Per network namespace data
++ * Per network namespace data.
++ *
++ * The UDP tunnel sockets are shared by all rxe devices attached to the
++ * namespace.  Their lifetime is tied to @devs (the set of attached rxe
++ * devices), not to sk->sk_refcnt: the sockets exist iff @devs is not
++ * empty.  @devs and the publication of rxe_sk4/rxe_sk6 are protected by
++ * rxe_ns_mutex.  Lockless readers must use rcu_read_lock() and must not
++ * use the socket after rcu_read_unlock() (UDP sockets are SOCK_RCU_FREE).
+  */
+ struct rxe_ns_sock {
+ 	struct sock __rcu *rxe_sk4;
+ 	struct sock __rcu *rxe_sk6;
++	struct list_head devs;
+ };
+ 
++static DEFINE_MUTEX(rxe_ns_mutex);
++
+ /*
+  * Index to store custom data for each network namespace.
+  */
+ static unsigned int rxe_pernet_id;
+ 
++static struct rxe_ns_sock *rxe_ns_sk(struct net *net)
++{
++	return net_generic(net, rxe_pernet_id);
++}
++
+ /*
+  * Called for every existing and added network namespaces
+  */
+@@ -31,34 +48,73 @@ static int rxe_ns_init(struct net *net)
+ 	/* defer socket create in the namespace to the first
+ 	 * device create.
+ 	 */
++	INIT_LIST_HEAD(&rxe_ns_sk(net)->devs);
+ 
+ 	return 0;
+ }
+ 
++/*
++ * Unpublish both sockets and hand them back to the caller, which still
++ * holds rxe_ns_mutex.  Deciding "I am the last user" stays atomic with
++ * the unpublish, but the caller must drop rxe_ns_mutex before passing
++ * the result to rxe_ns_finish_release() -- that step can block for a
++ * full RCU grace period and must not hold a lock that cleanup_net()
++ * (via rxe_ns_exit(), under pernet_ops_rwsem) or RTNL (via the
++ * NETDEV_UNREGISTER notifier, via rxe_ns_detach()) may be waiting on.
++ */
++static void rxe_ns_unpublish(struct rxe_ns_sock *ns_sk, struct sock **sk4,
++			     struct sock **sk6)
++{
++	lockdep_assert_held(&rxe_ns_mutex);
++
++	*sk4 = rcu_replace_pointer(ns_sk->rxe_sk4, NULL,
++				   lockdep_is_held(&rxe_ns_mutex));
++	*sk6 = rcu_replace_pointer(ns_sk->rxe_sk6, NULL,
++				   lockdep_is_held(&rxe_ns_mutex));
++}
++
++/*
++ * Release sockets unpublished by rxe_ns_unpublish().  Called with
++ * rxe_ns_mutex NOT held.  rxe_sk4 has no lockless reader anywhere in
++ * this driver; only rxe_sk6 is read by rxe_find_route6() under
++ * rcu_read_lock(), so the RCU grace period is only needed when sk6 is
++ * present.
++ */
++static void rxe_ns_finish_release(struct sock *sk4, struct sock *sk6)
++{
++	if (!sk4 && !sk6)
++		return;
++
++	if (sk6)
++		synchronize_rcu();
++
++	if (sk4)
++		udp_tunnel_sock_release(sk4);
++	if (sk6)
++		udp_tunnel_sock_release(sk6);
++}
++
+ static void rxe_ns_exit(struct net *net)
+ {
+-	/* called when the network namespace is removed
++	/* Called when the network namespace is removed, or for every
++	 * namespace on module unload.  Devices that are still attached
++	 * (e.g. their unregistration is queued, or ib_unregister_driver()
++	 * did not go through dellink) are detached here, so that a later
++	 * rxe_ns_detach() never dereferences the freed net.
+ 	 */
+-	struct rxe_ns_sock *ns_sk = net_generic(net, rxe_pernet_id);
+-	struct sock *sk;
+-
+-	rcu_read_lock();
+-	sk = rcu_dereference(ns_sk->rxe_sk4);
+-	rcu_read_unlock();
+-	if (sk) {
+-		rcu_assign_pointer(ns_sk->rxe_sk4, NULL);
+-		udp_tunnel_sock_release(sk);
++	struct rxe_ns_sock *ns_sk = rxe_ns_sk(net);
++	struct rxe_dev *rxe, *tmp;
++	struct sock *sk4 = NULL, *sk6 = NULL;
++
++	mutex_lock(&rxe_ns_mutex);
++	list_for_each_entry_safe(rxe, tmp, &ns_sk->devs, ns_node) {
++		list_del_init(&rxe->ns_node);
++		rxe->ns_net = NULL;
+ 	}
++	rxe_ns_unpublish(ns_sk, &sk4, &sk6);
++	mutex_unlock(&rxe_ns_mutex);
+ 
+-#if IS_ENABLED(CONFIG_IPV6)
+-	rcu_read_lock();
+-	sk = rcu_dereference(ns_sk->rxe_sk6);
+-	rcu_read_unlock();
+-	if (sk) {
+-		rcu_assign_pointer(ns_sk->rxe_sk6, NULL);
+-		udp_tunnel_sock_release(sk);
+-	}
+-#endif
++	rxe_ns_finish_release(sk4, sk6);
+ }
+ 
+ /*
+@@ -71,45 +127,118 @@ static struct pernet_operations rxe_net_ops = {
+ 	.size = sizeof(struct rxe_ns_sock),
+ };
+ 
+-struct sock *rxe_ns_pernet_sk4(struct net *net)
++/*
++ * Attach @rxe to @net, creating the namespace sockets for the first
++ * device.  Each successful call must be paired with rxe_ns_detach();
++ * extra rxe_ns_detach() calls are harmless.
++ */
++int rxe_ns_attach(struct rxe_dev *rxe, struct net *net)
+ {
+-	struct rxe_ns_sock *ns_sk = net_generic(net, rxe_pernet_id);
+-	struct sock *sk;
++	struct rxe_ns_sock *ns_sk;
++	struct socket *sock4, *sock6 = NULL;
++	int err = 0;
++
++	/*
++	 * The caller holds a temporary reference on @net while this
++	 * function runs (and until rxe_add() has completed).  The device
++	 * itself must not keep a namespace reference: that would prevent
++	 * cleanup_net() from ever tearing the namespace down while an rxe
++	 * device is attached.  rxe_ns_exit() clears rxe->ns_net under
++	 * rxe_ns_mutex before the namespace is freed.
++	 */
++	ns_sk = rxe_ns_sk(net);
++	mutex_lock(&rxe_ns_mutex);
++	if (WARN_ON_ONCE(rxe->ns_net)) {
++		err = -EINVAL;
++		goto out;
++	}
++
++	if (!list_empty(&ns_sk->devs))
++		goto attach;
+ 
+-	rcu_read_lock();
+-	sk = rcu_dereference(ns_sk->rxe_sk4);
+-	rcu_read_unlock();
++	sock4 = rxe_setup_udp_tunnel(net, htons(ROCE_V2_UDP_DPORT), false);
++	if (IS_ERR(sock4)) {
++		err = PTR_ERR(sock4);
++		pr_err("Failed to create IPv4 UDP tunnel: %d\n", err);
++		goto out;
++	}
++
++	if (IS_ENABLED(CONFIG_IPV6)) {
++		sock6 = rxe_setup_udp_tunnel(net, htons(ROCE_V2_UDP_DPORT),
++					     true);
++		if (IS_ERR(sock6)) {
++			err = PTR_ERR(sock6);
++			sock6 = NULL;
++			if (err != -EAFNOSUPPORT) {
++				pr_err("Failed to create IPv6 UDP tunnel: %d\n",
++				       err);
++				udp_tunnel_sock_release(sock4->sk);
++				goto out;
++			}
++			pr_warn("IPv6 is not supported, can not create a UDPv6 socket\n");
++			err = 0;
++		}
++	}
+ 
+-	return sk;
++	rcu_assign_pointer(ns_sk->rxe_sk4, sock4->sk);
++	if (sock6)
++		rcu_assign_pointer(ns_sk->rxe_sk6, sock6->sk);
++
++attach:
++	list_add_tail(&rxe->ns_node, &ns_sk->devs);
++	rxe->ns_net = net;
++out:
++	mutex_unlock(&rxe_ns_mutex);
++	return err;
+ }
+ 
+-void rxe_ns_pernet_set_sk4(struct net *net, struct sock *sk)
++/*
++ * True if @rxe is attached to a namespace other than @net.  Reading
++ * rxe->ns_net here under rxe_ns_mutex is required because all other
++ * accesses to it (attach, detach, exit) use the same mutex, while the
++ * post-registration recheck in rxe_net_add() holds only RTNL.
++ */
++bool rxe_ns_has_moved(struct rxe_dev *rxe, struct net *net)
+ {
+-	struct rxe_ns_sock *ns_sk = net_generic(net, rxe_pernet_id);
++	bool moved;
++
++	mutex_lock(&rxe_ns_mutex);
++	moved = rxe->ns_net && rxe->ns_net != net;
++	mutex_unlock(&rxe_ns_mutex);
+ 
+-	rcu_assign_pointer(ns_sk->rxe_sk4, sk);
+-	synchronize_rcu();
++	return moved;
+ }
+ 
+-#if IS_ENABLED(CONFIG_IPV6)
+-struct sock *rxe_ns_pernet_sk6(struct net *net)
++/* Drop @rxe's use of its namespace sockets.  Idempotent. */
++void rxe_ns_detach(struct rxe_dev *rxe)
+ {
+-	struct rxe_ns_sock *ns_sk = net_generic(net, rxe_pernet_id);
+-	struct sock *sk;
++	struct rxe_ns_sock *ns_sk;
++	struct sock *sk4 = NULL, *sk6 = NULL;
++
++	mutex_lock(&rxe_ns_mutex);
++	if (!rxe->ns_net) {
++		mutex_unlock(&rxe_ns_mutex);
++		return;
++	}
+ 
+-	rcu_read_lock();
+-	sk = rcu_dereference(ns_sk->rxe_sk6);
+-	rcu_read_unlock();
++	ns_sk = rxe_ns_sk(rxe->ns_net);
++	list_del_init(&rxe->ns_node);
++	rxe->ns_net = NULL;
++	if (list_empty(&ns_sk->devs))
++		rxe_ns_unpublish(ns_sk, &sk4, &sk6);
++	mutex_unlock(&rxe_ns_mutex);
+ 
+-	return sk;
++	rxe_ns_finish_release(sk4, sk6);
+ }
+ 
+-void rxe_ns_pernet_set_sk6(struct net *net, struct sock *sk)
++#if IS_ENABLED(CONFIG_IPV6)
++/*
++ * Caller must hold rcu_read_lock(); the returned socket (may be NULL)
++ * must not be used after rcu_read_unlock() and no reference is taken.
++ */
++struct sock *rxe_ns_pernet_sk6_rcu(struct net *net)
+ {
+-	struct rxe_ns_sock *ns_sk = net_generic(net, rxe_pernet_id);
+-
+-	rcu_assign_pointer(ns_sk->rxe_sk6, sk);
+-	synchronize_rcu();
++	return rcu_dereference(rxe_ns_sk(net)->rxe_sk6);
+ }
+ #endif /* IPV6 */
+ 
+diff --git a/drivers/infiniband/sw/rxe/rxe_ns.h b/drivers/infiniband/sw/rxe/rxe_ns.h
+index 4da2709..5f4ac3f 100644
+--- a/drivers/infiniband/sw/rxe/rxe_ns.h
++++ b/drivers/infiniband/sw/rxe/rxe_ns.h
+@@ -3,21 +3,19 @@
+ #ifndef RXE_NS_H
+ #define RXE_NS_H
+ 
+-struct sock *rxe_ns_pernet_sk4(struct net *net);
+-void rxe_ns_pernet_set_sk4(struct net *net, struct sock *sk);
++struct rxe_dev;
++
++int rxe_ns_attach(struct rxe_dev *rxe, struct net *net);
++void rxe_ns_detach(struct rxe_dev *rxe);
++bool rxe_ns_has_moved(struct rxe_dev *rxe, struct net *net);
+ 
+ #if IS_ENABLED(CONFIG_IPV6)
+-void rxe_ns_pernet_set_sk6(struct net *net, struct sock *sk);
+-struct sock *rxe_ns_pernet_sk6(struct net *net);
++struct sock *rxe_ns_pernet_sk6_rcu(struct net *net);
+ #else /* IPv6 */
+-static inline struct sock *rxe_ns_pernet_sk6(struct net *net)
++static inline struct sock *rxe_ns_pernet_sk6_rcu(struct net *net)
+ {
+ 	return NULL;
+ }
+-
+-static inline void rxe_ns_pernet_set_sk6(struct net *net, struct sock *sk)
+-{
+-}
+ #endif /* IPv6 */
+ 
+ int rxe_namespace_init(void);
+diff --git a/drivers/infiniband/sw/rxe/rxe_verbs.h b/drivers/infiniband/sw/rxe/rxe_verbs.h
+index 80df376..044385d 100644
+--- a/drivers/infiniband/sw/rxe/rxe_verbs.h
++++ b/drivers/infiniband/sw/rxe/rxe_verbs.h
+@@ -449,6 +449,10 @@ struct rxe_dev {
+ 	atomic64_t		stats_counters[RXE_NUM_OF_COUNTERS];
+ 
+ 	struct rxe_port		port;
++
++	/* per-netns UDP socket membership, protected by rxe_ns_mutex */
++	struct net		*ns_net;
++	struct list_head	ns_node;
+ };
+ 
+ static inline void rxe_counter_inc(struct rxe_dev *rxe, enum rxe_counters index)
+-- 
+2.53.0
+
