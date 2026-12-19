@@ -1,96 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797721054;
-	b=sPuH3RLTmlbRDnyGONO3IMGcyOhOpZX+aXBEpVsBoUyrCUtaPpiIDF/nTdZQcvFhuur1
-	 NeKxTIQ/8sQgORnfqQtmd3CgSx64GBUrmLEVxyUwC7AUff/Z5WfoD88CYljrioF8BeXH0
-	 hwnLhtZ8nudp1Zz8wOiuUghjSW4Gv2O48/0lCRv/dPR0qAyR6gNyS/T/nZnkHgWv7g4Ko
-	 uuo8tl9L5ag0heBTlNeqEFR1jDWkMlJXGsb5opwDC0pTd+TgczyDp0P9Ggts6uV/PFkCf
-	 udK6iVY3AjAOuO4OxnX+DS5T+s0OKMAwo3VRARxtGHqzjtpk3SYk7dIbFciCApLwsfA==
+	t=1797721189;
+	b=pg9rzZ2V5mitycpbX19Ak/X6aqH+CT/cvpEqNMsHo52KOWF+tNn1ONCKiHQrOOhzbuT0
+	 LabmDSQY7GVXJYDu9rjUt7rnLb5v2AhQ435eAPsJttnchAvMDbBp+UoLIqKSS9yhnb+Wk
+	 wMGxSpYbDP6Fc1sHm+8osLI38VBo/TELWNvO7ptS9H5ju8ZnvfxI6Y8b/D3kPpHn3b9EO
+	 /qJGhhnoYtdlrHWHh9ibhyLkliHmsEJOok4KFMJVzAcP4FD91mHn7OOBk777p22C5meP0
+	 h9dJME18rwsq7QP58Ay+6GNYeAgiQ+I6U8J4aYy0yt/A98QqLqMK239Mb0dcSMHcPYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797721054;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=XfCxw0Puzz4Xo9veg3Q2nCq5Z+5HHKaShev0yxBW+o0=;
-	b=1FCqm++HpccgGp2WFTjxnD/GEsTNkeZWXPNcPEmSTvqSlFQ8EWpKHfza159GQzB/DNaB
-	 FCf9gaH8IuYJXKJmejePQZzQC7ql96uifgzFr6GXZoR0xrv+1Zl4XOOkbmEOIFm2rnGCo
-	 beyeKSD8kdxlMMIyrkmMoY/D4SPlv9pbjvAkHEurcm7EpMZdze/ZvXv0+4BFvLGmlqJEa
-	 Ad1PWWiIp548mT3kj83946bCM7zflF6JCzArX9VTzor1Ty7I0sA/GGumHCZHw0QSwhSbi
-	 pkIZ8HaTp6+oppUm3MrGAk/68XmgggpswZcNu00dqT5xzGCXpFmxpWiKcvtcCJBjKsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797721189;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	b=hBdUzbcLTaTDyu0aSiiCzSGB4nEi2k1uY4as2CPejOakFj6LKM+ADH7BnvP6qRycJgET
+	 +yV+u5S7nF8kMqgbCkmtK+w5c/h66mtMpB5g0CHfeIL660IYC3RHaMAYYa5z/AQAdx898
+	 lBzeHUs6eCsloACMwoV87aEmEzMZaGAgBAcvDfr7Qo1fgVgwX0R7TizglU52kO+tJE2z5
+	 INe95LAgZNhSR/1QYkwuOdeZ/MDbZTIJWVyCoKMi3SyaurS1CSiZ/0lb0iS/9Vw2U3dnW
+	 egOMLeT7sXcqCuVP7nFHKbDwd6gJP1geEfdz21YWJ39JPERejBeaLeJuMofV+jyN4yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="N/KES2+O";
-	arc=none smtp.remote-ip=209.85.221.175
-Received: from mail-vk1-f175.google.com (mail-vk1-f175.google.com [209.85.221.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnwamdl1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5206B606A333
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 22:57:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5206B606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF387606A32F;
+	Sat, 19 Dec 2026 22:59:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N/KES2+O
-Received: by mail-vk1-f175.google.com with SMTP id 71dfb90a1353d-5f03f54a003so2156358e0c.1
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 14:57:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797721053; x=1798325853; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XfCxw0Puzz4Xo9veg3Q2nCq5Z+5HHKaShev0yxBW+o0=;
-        b=N/KES2+Oz5+ICVicjX31kj81L7gl4H8lvmu1S2GqMWmjItdCbjey42/EI4t1uokaAv
-         0Ke7BlucSwoIDXLG8SG0qQynR0g9JSWATDBAmlxOyOF23L/nTGXd9r9Yg486aZXHYsyw
-         lP0+Yt1cbAsMPgMc+54g29rl7UTSEFnlOj3m95gSREiTN1ArM5lTwvsEsuEwaVqCHeEo
-         6NN38jUOWEOFsw/XRp/QmGtGDA5MjCiFLY5sBoCzE6ITRfwWgGMZRmavkCtOZ8CuTArs
-         yJGc6YP5itZ5rqKoAeGuypRmQOFFMrP3AubJXSUi/dkssijIDfNpc2hP9YlEb8dB6gLq
-         +l4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797721053; x=1798325853;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XfCxw0Puzz4Xo9veg3Q2nCq5Z+5HHKaShev0yxBW+o0=;
-        b=CXfCiRgkvQLlU3X9WFoiif6eCdg1YsSaA+T5mg3hZElnPoiGEeNCLddztyGonLB1NR
-         3iWTpl9CQrisr82/NokdMZIdyxpgTeq1nROMrtc+wpRf8Kp12cn7INFr5lR4/YZp/3BV
-         e9iS1ro5dQP/1uxbn/UF3C6Fv2Yr5JWzodXy+FOuU+D+Ly3c11zYh8A13W1jLknyv+eV
-         e0uOhQRniNtsCfTqzfz0UHtAWeEeOvyLKUUqUWj1grOijGdBvcap5WToIwYHTPZ2PpfD
-         /brnxCjSFyhz6uqWF+ae1pwzpvcHeEPxRJYCuVqjFQgDnty9wsYORjFwOjILi+tXRMFO
-         GvNg==
-X-Gm-Message-State: AB4q+uHgm/vTnH3EBzDq41UabrrjvfuagHT8lXIThnfbi7uASVTXeYtk
-	YZfYRwr8QMzT/BeMDGy9XMCBNKmQcacsFnySgw73sOViDCO+NCy+d/yd
-X-Gm-Gg: AZFdTZfE8hWIA9tk3GjG4MzRmZ1ahaPXjmar/NevG6HYRDl9Wz2ckwBoKrqIujTtKap
-	CTLg8w0pguyfCiaC4WDd/8m56c0JZATEPDbacyGop1X7Ps0URnB3fBaBwDWUl/lLQYoigE2uSnX
-	820Y49P5BAkCLx7/9OxfbGEX4E0AGg7GMF2hzDmhcqX1kC2ahle85kUM0v2I3Qi1+Ab7elMwUYA
-	z/5us0omTTpu05+VVWZABz559E0qqZUretLFAUNf60SY80+3Xc6THHaGorJo0Ik4HpcLopcjJCy
-	LezysFBMRrvQCjfpRZf5k7RH7kfybQgbyPxeBFeY9d0EqbLuy1+9NdXWStMpDE4CVlHar5oM4Tw
-	n/sfxKyTDQZGyQdCbIMW2BeHLEclzRisurf0athjh7msdAw8JnIyiw9kipl297SuuyvumKXOLxr
-	xSv4itw1p27mLBCPqKNiyTRQPk/X58Xgk7+MscakIRlHIKBFnrgfGp6SwfgmJ4rDlxQOuW4c+4Y
-	t/7UlgMAK4MQsw0rYR/T2BNDrH4E5bbeImzFTFrdMcEK3m+tnvxEFI1Y8wRTt/mEi8++M7vYRtb
-	Zpr8kBmEh16ACtYOIjal3hU8zApxArjouy+As9pSTq1MwAT4JGEtSQVqY2NmFgLy46L0t5Xtuvp
-	1M0bqlql+gexz/MknYgDpMuEItwgWxvZohEwUg1gTJ+WwgZkeysQaXu8UaHM/vhwmSa2w7WhLWx
-	0tEg==
-X-Received: by 2002:a05:6123:49:b0:5f0:ff6:683 with SMTP id 71dfb90a1353d-5f1d89ef3e8mr908901e0c.20.1797721053167;
-        Sat, 19 Dec 2026 14:57:33 -0800 (PST)
-Received: from instance-20261219-201330.us-east1-c.c.kerneles-bugger.internal (12.7.24.34.bc.googleusercontent.com. [34.24.7.12])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d8e6543esm777351e0c.0.2026.12.19.14.57.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 14:57:32 -0800 (PST)
-From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-To: Ioana Ciornei <ioana.ciornei@nxp.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-Subject: [PATCH] net: dpaa2-switch: fix error-path port cleanup and NAPI deletion in dpaa2_switch_probe()
-Date: Sat, 19 Dec 2026 22:57:29 +0000
-Message-ID: <20261219225729.31587-1-davemadmaxxx@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnwamdl1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21A0D1F000D9;
+	Sat, 19 Dec 2026 22:59:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797721188;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=lnwamdl1HT0itXwl1C2XmR0diEfUkVS8fE+Bb4kZPcV6AtvkX5ZgZICDtuPVq40qJ
+	 P3g+OquuCqPJeWCUeFIl7FwveBMCw1G8M9M067NRJy1+9Q4o+TS7fuuyB69xDl8GBw
+	 7wCI3P9tJ4+yw/kVHjNFabdybt32smX0gN1VJZocbu+vu12o2WRBWEWokggQZvBMCG
+	 4K3kzLzc38J8X5fwa+BCzNNwsrgvw/zbrngI3Rh8+Lqm8AcYhewdtCWlKlfsCQ+71J
+	 FfsO6HVG51S9X+l8rdQlXriNg07keFEfO1URh4S76usUVEkQ8fihOPWhh7b5HlMegS
+	 162FKg6f5IhSQ==
+From: netdev-bot+sinfo@kernel.org
+To: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Cc: Ioana Ciornei <ioana.ciornei@nxp.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] net: dpaa2-switch: fix error-path port cleanup and NAPI
+ deletion in dpaa2_switch_probe()
+Date: Sat, 19 Dec 2026 22:59:47 +0000
+Message-ID: <179772118766.382735.4595126804450160223@kernel.org>
+In-Reply-To: <20261219225729.31587-1-davemadmaxxx@gmail.com>
+References: <20261219225729.31587-1-davemadmaxxx@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,44 +64,30 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-In dpaa2_switch_probe(), the loop variable 'i' is reused across the port
-probe loop, the NAPI setup loop, and the netdev registration loop, which
-breaks error-path cleanup in two ways:
+Hi!
 
-1. If dpaa2_switch_setup_irqs() fails and jumps to err_stop, 'i' holds
-   DPAA2_SWITCH_RX_NUM_FQS rather than ethsw->sw_attr.num_ifs. Falling
-   through to err_free_netdev either leaks ports (when num_ifs >
-   DPAA2_SWITCH_RX_NUM_FQS) or accesses ethsw->ports[] out of bounds
-   (when num_ifs < DPAA2_SWITCH_RX_NUM_FQS).
-2. If register_netdev() fails and jumps to err_unregister_ports, the
-   unregister loop decrements 'i' down to -1, so the fall-through loop at
-   err_free_netdev never executes and leaks all probed ports.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-In addition, err_stop does not delete the NAPI instances added with
-netif_napi_add() before removing the ports, unlike dpaa2_switch_remove().
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Delete the NAPI instances in err_stop and reset 'i' to
-ethsw->sw_attr.num_ifs before falling through to err_free_netdev.
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
----
- drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c | 3 +++
- 1 file changed, 3 insertions(+), 0 deletions(-)
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-diff --git a/drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c b/drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c
---- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c
-+++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c
-@@ -4188,6 +4188,9 @@
- 	dpaa2_switch_teardown_irqs(sw_dev);
- err_stop:
- 	dpsw_disable(ethsw->mc_io, 0, ethsw->dpsw_handle);
-+	for (i = 0; i < DPAA2_SWITCH_RX_NUM_FQS; i++)
-+		netif_napi_del(&ethsw->fq[i].napi);
-+	i = ethsw->sw_attr.num_ifs;
- err_free_netdev:
- 	for (i--; i >= 0; i--)
- 		dpaa2_switch_remove_port(ethsw, i);
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.43.0
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
