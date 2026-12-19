@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797704113;
-	b=vpX1uUuJup/pu4EMMJhopAaG8EIwvPdgESWANvW4RH60Wht4D+6LjZ0sjw7XS8j3WLoq
-	 o+uHnVLpbFk96XydmDFCmzD9wj8Wx9RXlRdjtmGCkynaOdYP45xXEPhMZm/4n7cV4N5V+
-	 fKBXgPrlNgWrPYBhqGNHwZMRmcimRsZEt18j1bfFxUo0yHLj4gdYTAYJ2wLCvw3JVuTHF
-	 OvjznsQ4DtogcFDu070aOSpebODJVvDYn5p7AWpg+7Z20ZgbYQTdLdmK7xU2tuRcfMaIr
-	 iatViCeTv1wrVG37CJevz6I+mLE1LDFCnX8LkHh4gCy2aFo9PKc5Jl7NudpeVFc8aVA==
+	t=1797704121;
+	b=Qsfmd2Qn4Iu7DFganYcclAzs+KHhPHWZB0wY8dlEimEb5IcVN97xejlcuY+YUHNOgiIK
+	 OYlJQQHv5SmouosfN82Sdw9W3m96Dkgltbrhl9xHQ7AcUvDYW/sSauUZXFkzLgD7eNgva
+	 ZwgSn8ApKUTTPwNl7XAHCAIqUO9FuwxD3twAuo8STkvri8wOEvHsvgBaMcVuMQnBmGWyM
+	 6Duz8Yu4tpyv6IX2RhrypD5kKEezhGkw/fDBzUW+fBGstY+2AAaNlJHsR+4+Cf8YzvdB0
+	 1Zuebr4pxTeOO9oT/2D0BqVPxCXghXq+rq1LSFd5ZfeORTNBOvgY7OGGQv5pAbn8PSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797704113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797704121;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Kd6581Wn0sNrFttz+qv2QO8wWtEoN2a1v+o1sm6CHz0=;
-	b=Xt4eq0LdnOj7D4y/XJ/0Ko84ETF+ejbQi9BKktp8Q5I6KSGWjdZ+c047Lyi6JPFAQcoP
-	 7FFx6JbBXNFI9mbXLkGjVY2nyqN5S7ksRhc6JtVRP2R11NAuKiUeZR5BnXyRunPlWud8E
-	 Vq3jO9eB51OpJeYsefNmEHAxQmX15IIXgWPCxcF6cVGT6rmsn5Y0zATQVV7/UNR4/D6q8
-	 W6JeE58OgkKDDGjmM98lhuwq0GtDSTsT8t9CFfli+vIWY0bmiwCRrlDkiHHF5TNSMXwEY
-	 mCIn2vw6vN/KbtoNZgF4TzU+vYMNrucaYJ/gNGel1/vqz6FrM+WCOGtGi96ed4tETng==
+	bh=Ji70p9UiA4LbSrh4yU+Jphqs8whC5vfLZOlvmrYW+bI=;
+	b=ViAwtmPJIaF1s5WL9RvYLX46CvE2waxVSTySZ7SClIhjbI75JEKE5rZ4mRiXhNUhxi41
+	 Nja+SLoLRitKbn1eAShdbOpIUw3afb4YBOc4vRaLbx5ezjSpyPg7/os2WMXr2VbXOtwkf
+	 t9uP81WEwXM8ATsb5V+tnHtYFm1VSU4koPTcnOFox7lFgZQN5MH0CvBNjzzRp2MreJHiO
+	 0ft3fe+N5p6XSSk0BwRgeNvyKCRt9nOHHfsnCaUdzpoxUQocvUtQdayKybH4Ua6tI9Lt4
+	 ATgSI1/MfN+vIJ2sKogwWuXQgXSwziCiEbUf+ppO5WJkWUW2oy0rdrpdaruz2pf8TEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUphLptU;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sEl6M2+g;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54BA2606A333
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 18:15:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54BA2606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B78F9606A332
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 18:15:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B78F9606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUphLptU
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38431138772so3698019eec.1
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 10:15:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sEl6M2+g
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3874cf7625cso4027640eec.0
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 10:15:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797704111; x=1798308911; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797704120; x=1798308920; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Kd6581Wn0sNrFttz+qv2QO8wWtEoN2a1v+o1sm6CHz0=;
-        b=oUphLptUUdOX9gQf/TZRY7qAAxyfHRJolowYz5hgVMH59juW4XMmxOTfeodNQl0NMo
-         Rqi43vjzLPsdw0KPsKI/9/S0Z21q9dUQGw2Z9OFd5BKEoDS322B//uR/QNb+hdUpPs7m
-         rfBfjuId4/57RiB3sQMb0wnP9KEPe61GiyKiKtPS20qEjUtlXWHfSMwYD2rw1BQw+xjM
-         OcB1S3OGeEkMhowI5DTlcepNwgkmj0wF5hD1sZJ0/CvKe/F/yJQBsAzAfyq2MkNAzfCf
-         ihUM7iU28XeE4ov35D2NJg1PdBd8Rj4KySMwQT984SLz2EoKIhbWnElD4xcr+Ggrohz+
-         MwsA==
+        bh=Ji70p9UiA4LbSrh4yU+Jphqs8whC5vfLZOlvmrYW+bI=;
+        b=sEl6M2+gGPxb1MRhDMNF0EWbL8jhtexgrcMNxhbaA3Qcojo8aM5b/8B692wsB6ET5h
+         JQZqxXlKKl4A7zEsQzKkC9yQnwcPhWtoSVUY0aI7Dvwl5OVzny8kFtGfV3pnMyEfgz6E
+         wm0l3Hnsobk3RSSXokcL2oFoo4BCxIc7Xg1xtqqDIDRYDgQqdNLDdBOoUR5KM3E+eXQW
+         yjn5pO/XpmxV9he/hqBJuTf3QWrKa25Mwj0KfhM9KCQH8NEJFxQB5aKBpOXQGQiCTo1r
+         ihVKFLVJ+tgY/GgytbtaNzACWQWqQNxxKpXjQCIWB8006iBsXSqCth8xB6GVWSBWStgb
+         4JIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797704111; x=1798308911;
+        d=1e100.net; s=20260707; t=1797704120; x=1798308920;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Kd6581Wn0sNrFttz+qv2QO8wWtEoN2a1v+o1sm6CHz0=;
-        b=HriAWdUP1ocr8hqAkmr57ZnK9YTZ9HhOguah1UrcbbE3rfCBoFti/AQp16E5MrcWe5
-         /W+RclcKUR9umDzx9C3QssyFmh1x120vC8oPwsWbc0Aj/aEzUgdSz+FYWrIma9wz6NTP
-         WEohdi/qHSKzWKTSEof/vML7Lsp/Jn8DCeWGc3HSpp1S7x1SSizawcuybqpVMVTWtYpd
-         ltvQQkuAVDpf8aYy7eL8z0JkAWdV0AC9PL1upF3Ei6LpaJuj+X30r4+UTYT2iX+nhN5W
-         RqetAkhdqhY+Ly1AFMJ56xfs9AyS548UypyqbGB5RnDSkZGl66rAyqTQI1l8TJAvvetA
-         LKMQ==
-X-Gm-Message-State: AB4q+uGfNzxCiyx/BcT0zIGaIFINNoIczUzHCUrRcvKbTB7UpbwXSJVK
-	pHZ0BnSj3PiAnLM+eXPlzZLC6ECKJ5g7wJACiIRJML1cuoGHf6eQCOPnzAmrQCHcwJE=
-X-Gm-Gg: AZFdTZfzLZhje9NJ22Dn1PbchapAFUpxynoykaS9G+O6A60+HvIZcIw4YAy867RJR/B
-	TPmYUPXC24aS5FC28E+ZeEXN7bMAunLrd5dQlT79cnylHIcRqn7oOxPTnBTjIJT0jtH5Urgd+AM
-	rYODkUKVC/qv/ysX0BHT829FQvUPJclTEh3xcdlOZvD7WWtGr5qvqbBLL7R1DekOH1YI2FpbS/X
-	ueqFnTf7ASXq4YB8tZ9Lw1ntaHiwZvvpkmlJoo2yIfLeqXuthxs8Q2Cg0x2zc8MuTQxZc8plqpL
-	s9ScmFY2GNpzphXzLvNLOIsnuXAQ2ikklB4QZ5YXAD+6xni3To5LVe744auCFU58fngVgnLkUzs
-	SCcdlf6lOpMXeZ9ZVX+4kOn0ThL+cT+O6h8uAoSkPCfuDx/k+e6HBhTAy3JQiXmrDTt2QSITL2e
-	u8N1JWfbt+K/QQVqk0LhGp5HD9xeHf0FgBskkLM4h4vjwMKO/GZ7y34G8r6CXrGi4QzhRwn2s1v
-	TLj7sbjvJwOtD2Lw6AyTlyJhQpuIkkTGJDK73o5KpfMqGo2QPTLlA5guWjLXQUiVsv68T/dfWyT
-	UfF2d8aqQQSjbO0oL3v4QvqQwKsUQuWRmk5AH2/4O52tC3owyrl4rGG8VMTxlZLQ6LHm6wFicgL
-	SZNx+ws1eelGb8S+yxo2TPi2iQM/QVQPg
-X-Received: by 2002:a05:7300:8bac:b0:36a:1f4f:3e9 with SMTP id 5a478bee46e88-38a9a3ad930mr3186665eec.20.1797704111394;
-        Sat, 19 Dec 2026 10:15:11 -0800 (PST)
+        bh=Ji70p9UiA4LbSrh4yU+Jphqs8whC5vfLZOlvmrYW+bI=;
+        b=rbQWsvxaNGXY1cwwBQnyxufYuV1c8GNJduBpp9CI1yiW/Wxx70mXAHVhdVc7wRIwQe
+         ccRX739FlfJZnez7yoVinx9d3d4g8SvtSqQxOA85rNZq/RXGu9fpa5NXLmfJ62AlhiFU
+         I83tD9xCeIJBsTj05CrCk7BE8obWbewKdQe6FLnQ95tWdpthK/dUP+eLIYlUEQdm3QV1
+         5cmvp9G4rVuJv4b1xMeQoogEpvA42gykw1VTG7L84YngC5XUFRz7Y2fpjbdYThdwMRAA
+         lkQigoEnvfSj+KOT6rjeHi56gDJBXPdm0CviPL/eVpVo5y7ctz8Z77bNbiZV3w5s5K2l
+         yN4Q==
+X-Gm-Message-State: AB4q+uGX93NJkMdOF+o5iRargLG3NQH9bcIs35jpyUb/7syUD0S7HFrA
+	GpobrARTvMFHdd5a4WWwIf4hek/0oaV5IQBIgb4ny//a2D0cCHUjHd84JvqUY4F5FX4=
+X-Gm-Gg: AZFdTZfd6+tcva+OkxqMm3JXmXklUQNs4umqvZigWbWvFNoHdKkM4pYa6UUa4FGy7gp
+	SAypb3elYIf/kEolz1UoXQI68Ol6tI+oaIGD3E5vyB8Umj2MLDTurTo6rDCxXJZJlr5UT2kBzFe
+	JgeznLBpYNyzhY8Mv6CEz09EBn5yx4SdavHoMEtx6FK5Anzfr5SiLU12CtC9jO5moZhABucgJyC
+	dnuRo66rvY6nRrU2ySE323HwZz45fl1IRFmx5Wift/bU0q/xoeg2dj4iHG3eFIF4ljgH2B2Yoyj
+	GRCQQCxCLSVRi7mpdyaQiqV7+eqOTU10AOhvxgkpKOzuhN8/E+SS+cPCujTft3QkOi2UQG+6g89
+	ONT323AEoA4mvHZM4KQWaUyuUdlkIP/wRmONchZzlqf25UucZYfms9oZwZkoVRVQFS1eBZtOF3x
+	bEt0mZ9jSAgG1drtsooZ3HOIlBi4bBnlMaux9t/yqQgU/GNxwpbg4v28tzrDWCSBQRcv7wYUFu4
+	aKfqCDrpY6GvtmYwq5Vgd1CYv7YNnIpBwDaRxBbQzJAA8lsY1m3CMgZ923u4otBdOwxq0+SCXZ1
+	FodVok7rKeTNBE3XHfBkOaz5zRxtf7mKndNpDVr5g8QIE4yjh8EUo3eFCGh4N1gawh0KH0NOPM9
+	8TRDDAlbzQgKng1DsyPjC2uakmS84sRrQ
+X-Received: by 2002:a05:7300:8b14:b0:387:4c40:b7a0 with SMTP id 5a478bee46e88-38a9a3624admr3328285eec.14.1797704119645;
+        Sat, 19 Dec 2026 10:15:19 -0800 (PST)
 Received: from LAPTOP-U20H80Q8.localdomain ([117.231.192.228])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a338004sm10125875eec.15.2026.12.19.10.15.05
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a338004sm10125875eec.15.2026.12.19.10.15.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 10:15:11 -0800 (PST)
+        Sat, 19 Dec 2026 10:15:19 -0800 (PST)
 From: Jishnav Somisetty <deepspace185@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Marcel Holtmann <marcel@holtmann.org>,
@@ -93,9 +93,9 @@ Cc: Marcel Holtmann <marcel@holtmann.org>,
 	Simon Horman <horms@kernel.org>,
 	linux-bluetooth@vger.kernel.org,
 	osmocom-net-gprs@lists.osmocom.org
-Subject: [RFC net-next v2 3/7] Bluetooth: btusb: use typed accesses for Qualcomm vendor headers
-Date: Sat, 19 Dec 2026 10:14:19 -0800
-Message-ID: <20261219181423.3038-4-deepspace185@gmail.com>
+Subject: [RFC net-next v2 4/7] Bluetooth: inspect device dump control records without pulling
+Date: Sat, 19 Dec 2026 10:14:20 -0800
+Message-ID: <20261219181423.3038-5-deepspace185@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261219181423.3038-1-deepspace185@gmail.com>
 References: <20261219181423.3038-1-deepspace185@gmail.com>
@@ -110,79 +110,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Inspect the common vendor event header without moving the cursor.
-Consume it only when the handler takes the event, so unrelated events
-remain available to the caller.
-
-Read the packet type as a single byte before changing the skb control
-block. On failure free a received packet or return the send error to
-the owner of the outgoing skb, before taking the transmit lock.
+The handlers for the size and pattern records only need to read them.
+Use typed views of the linear head and retain the exact length checks.
+Keep the unaligned little-endian load for the size. The worker still
+owns the skb and releases it after handling the record.
 
 OpenAI Codex (GPT-6) drafted this patch and commit message as part
 of a request to implement and test a cross-subsystem hardening change.
 
 Signed-off-by: Jishnav Somisetty <deepspace185@gmail.com>
 ---
- drivers/bluetooth/btusb_qcom.c | 27 +++++++++++++++++++--------
- 1 file changed, 19 insertions(+), 8 deletions(-)
+ net/bluetooth/coredump.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/bluetooth/btusb_qcom.c b/drivers/bluetooth/btusb_qcom.c
-index cc4cfcde2..25a5f4125 100644
---- a/drivers/bluetooth/btusb_qcom.c
-+++ b/drivers/bluetooth/btusb_qcom.c
-@@ -2537,15 +2537,15 @@ static bool btqcom_handle_ev_vendor(struct hci_dev *hdev, struct sk_buff *skb)
- 	const struct qhci_vse_comm *vse_comm;
- 	u16 vse_id;
+diff --git a/net/bluetooth/coredump.c b/net/bluetooth/coredump.c
+index 71fc8dab4..31d626b7e 100644
+--- a/net/bluetooth/coredump.c
++++ b/net/bluetooth/coredump.c
+@@ -195,6 +195,7 @@ hdr_free:
  
--	if (skb->len < QHCI_VSE_COMM_SIZE)
-+	vse_comm = skb_peek_obj(skb, struct qhci_vse_comm);
-+	if (!vse_comm)
- 		return false;
- 
--	vse_comm = (const void *)skb->data;
- 	vse_id = vse_comm->ev_class << 8 | vse_comm->ev_type;
- 
- 	switch (vse_id) {
- 	case (QBT_EV_CLASS_DATALOG << 8) | QBT_EV_TYPE_MEMDUMP:
--		skb_pull_data(skb, QHCI_VSE_COMM_SIZE);
-+		skb_pull(skb, sizeof(*vse_comm));
- 		btqcom_handle_memdump(hdev, skb_get(skb));
- 		return true;
- 	default:
-@@ -2623,8 +2623,14 @@ out_free_skb:
- /* Implements hdev->recv_vendor_pkt(). */
- static void btqcom_recv_vendor_pkt(struct hci_dev *hdev, struct sk_buff *skb)
+ static void hci_devcd_handle_pkt_init(struct hci_dev *hdev, struct sk_buff *skb)
  {
--	hci_skb_pkt_type(skb) = *(const u8 *)skb_pull_data(skb, 1);
-+	const u8 *type = skb_pull_obj(skb, u8);
-+
-+	if (!type) {
-+		kfree_skb(skb);
-+		return;
-+	}
++	const __le32 *size;
+ 	u32 dump_size;
  
-+	hci_skb_pkt_type(skb) = *type;
- 	switch (hci_skb_pkt_type(skb)) {
- 	case QPERI_EVENT_PKT:
- 		qperi_handle_evt(hdev, skb);
-@@ -4256,11 +4262,16 @@ int btusb_qcom_send_frame(struct hci_dev *hdev, struct sk_buff *skb)
+ 	if (hdev->dump.state != HCI_DEVCOREDUMP_IDLE) {
+@@ -202,12 +203,13 @@ static void hci_devcd_handle_pkt_init(struct hci_dev *hdev, struct sk_buff *skb)
+ 		return;
+ 	}
  
- 	pkt_type = hci_skb_pkt_type(skb);
- 	is_vendor = pkt_type == HCI_VENDOR_PKT;
--	/* an empty vendor packet has no path to reach here */
--	if (is_vendor)
--		hci_skb_pkt_type(skb) = *(const u8 *)skb_pull_data(skb, 1);
-+	if (is_vendor) {
-+		const u8 *type = skb_pull_obj(skb, u8);
-+
-+		if (!type)
-+			return -EINVAL;
-+
-+		pkt_type = *type;
-+		hci_skb_pkt_type(skb) = pkt_type;
-+	}
+-	if (skb->len != sizeof(dump_size)) {
++	size = skb_peek_obj(skb, __le32);
++	if (!size || skb->len != sizeof(*size)) {
+ 		bt_dev_dbg(hdev, "Invalid dump init pkt");
+ 		return;
+ 	}
  
--	pkt_type = hci_skb_pkt_type(skb);
- 	need_lock = pkt_type == HCI_COMMAND_PKT ||
- 		    pkt_type == QPERI_COMMAND_PKT;
+-	dump_size = get_unaligned_le32(skb_pull_data(skb, 4));
++	dump_size = get_unaligned_le32(size);
+ 	if (!dump_size) {
+ 		bt_dev_err(hdev, "Zero size dump init pkt");
+ 		return;
+@@ -237,20 +239,19 @@ static void hci_devcd_handle_pkt_skb(struct hci_dev *hdev, struct sk_buff *skb)
+ static void hci_devcd_handle_pkt_pattern(struct hci_dev *hdev,
+ 					 struct sk_buff *skb)
+ {
+-	struct hci_devcoredump_skb_pattern *pattern;
++	const struct hci_devcoredump_skb_pattern *pattern;
  
+ 	if (hdev->dump.state != HCI_DEVCOREDUMP_ACTIVE) {
+ 		DBG_UNEXPECTED_STATE();
+ 		return;
+ 	}
+ 
+-	if (skb->len != sizeof(*pattern)) {
++	pattern = skb_peek_obj(skb, struct hci_devcoredump_skb_pattern);
++	if (!pattern || skb->len != sizeof(*pattern)) {
+ 		bt_dev_dbg(hdev, "Invalid pattern skb");
+ 		return;
+ 	}
+ 
+-	pattern = skb_pull_data(skb, sizeof(*pattern));
+-
+ 	if (!hci_devcd_memset(hdev, pattern->pattern, pattern->len))
+ 		bt_dev_dbg(hdev, "Failed to set pattern");
+ }
