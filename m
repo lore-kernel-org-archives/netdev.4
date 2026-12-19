@@ -1,49 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797674408;
-	b=UMBbllPtwl81P14/QAz34OuZ//UH3+yqPhrqEzayfWxtR6QiYTPa+/WTxqYRafFx+T+A
-	 04I4X+6SBk1OgU9V9S3T6+5D1gbRhji/1eY//xGh92eGa/947QLvQT6/YicF8ayg6llIC
-	 m9/6HMQTYpO+xQZBbAjXAYCeemry9Tf3RZ75vvH0uRlGSPhIs91GN2LYwrf9p0eB6gjMc
-	 kN5sDo2i6mtrQ/f6S0+Cr1gULLJS9zGSSEGGUWdxvD+FuN9dMOWeUxnVOY5xaey9zMA9W
-	 mablbxf8GMuL1Xgiibhrgq4DcjgjI2Idi6WpoKKmIwSGjLD1KiLi7GzzzVZ9jym80VA==
+	t=1797674471;
+	b=z1vgnm27PSJMUfnu7eEKOuslS4VgWNfLMaCfNB57t0qK75yQy1WyFHo3urUknhVDHlOt
+	 L6C5gLHv+zAhs/XKhjw/HqwyzHdvnVEFGEoNXD1KmIKejgwywvsPCBcqRZjzqv4TuSnfW
+	 xzBaPNlsUpA/l0WpIfBHscBsUpA2PCJnuqn+MT8lY0esSViNDDutBkJe89FROLltnL8LD
+	 Pn2+ayBru1PQ1mcCuP42X3E2GwU5u6uwdhoxS1b+deyAP/zk/BHw9VJOjHfCSY36+gIMf
+	 jM4lW0dkWjxHbt+pNldEuRq4XUePBiuj7BTP/NrRd128Rutlaom6T7H5yA/JNAaaCvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797674408;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=ypuwiBESmLiYDRRikNLtyUSZVK2oM2MIKA6J6Bspbv4=;
-	b=Hnp5xoM2EGKsKEhXjKtzLq4IEbUyselao7Vem0L4SNaF2C4p0t44fQlGNS0tYUccS66M
-	 Aeez8uhqv9OE8M8BkP5DM0r1FhczshF6DR1ARlph1GWjWRyK9P5OEq+JV9M5ZVbEfI956
-	 P0Yid6WOm7melNC2aRV37D0CmaM2ZWBR88fq0f7szRKD6YnF+ndsFoYyXdarrHt1Yv4EL
-	 gDZPoBMmsGy0wP6G//L/YW3hOQ8gD5grhN931UPB5mSeSU7TVCzHxp3aPm/C0ve45ZL+Z
-	 t+G5dW+hMMtSJFfnVTtXd245h9v4HszS8I9gQR/0zM0HHGXf6jkR8ammvylA0de0/QA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797674471;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=z39stahqt+q3cA2/vKGG0zbDQTSlQtCPkrbgYw39iG0=;
+	b=c3LTmZUiQCBxXjCsfyl5hcKdW7Gyui0yhx87j5soRjfzytjZOtmapMwSf6y+pjC9sSVE
+	 k3HDFE7+1zaFIHZ4bHlXxqXMl460B59paxbHUnV3U1o+2eflImdIh5PxxvYGsOHFYPEr/
+	 Q1nnY4l9+CZhDWs6zmJjSLFG2AfGVItAhJ+uZ1Mu2jYmLiZbqkPjWBMiJdfoiHo9fKOBZ
+	 loFH8w5Z3L4tn3Nz4ZNpwtzbVN1bFAlFs/wakZSrvXELcj/Ce8MWjI9NSTe9Z5xWsRlv5
+	 O+toYmroJVPSoTZJBvw8hqoR+nRuDjC8/rb2nwmHQGV2G6sADMmda3legRetx0TZEYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOUjuwvS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="fZDEpO/e";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LzMYkekH;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 634F1606A32F
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 10:00:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E03606A32F
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 10:01:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44E03606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOUjuwvS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01A7D1F000D9;
-	Sat, 19 Dec 2026 10:00:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797674408;
-	bh=ypuwiBESmLiYDRRikNLtyUSZVK2oM2MIKA6J6Bspbv4=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=cOUjuwvSglHzSMez/TTkdI3AUEJQ3iOxV7LxXJ0PODRTwtBAcf+dzhsEtvGs+oMWT
-	 AtZQdW4A/LRf5O/JBtLamxVaU05jeVFFdCWazuSUG7s80pwpLA1wLRse+C2fbZwXWw
-	 vWRj4h2ogOSefcdiGku3VImlXlOI9Z6Wlw4o8Qoq8yKYH2M8AugWbEFOSMh4Decfpl
-	 36PwGYcXGySDeCEsmsWOIaCyNM0zfCu9ewmGYQj9/poIhzsNzbGqeb12NTm84NmON4
-	 EYcFyYC1OWU9SyT/2kJ73CDolYEk/V2w/NllIr1Z2P15c27ZV/ra1oDC2peSsaClAo
-	 gkKL/LPQ3n9SQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9CA739302FE;
-	Sat, 19 Dec 2026 10:00:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fZDEpO/e;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LzMYkekH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797674469;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=z39stahqt+q3cA2/vKGG0zbDQTSlQtCPkrbgYw39iG0=;
+	b=fZDEpO/eQ8L1xe2rZWTx+K8QojdpOwoRBnGg51IYg1vdFSPHMA7I3Kc4sYIR4eWb2WKbRa
+	weX2HPD832NCDoITeNbYvOoYJbKVQUtP5WitBBRUQn08wPhzmws5zs3tXu2TFGT3vrWAvZ
+	QCVWx7RgIsr5v9YAn4BIHnPtYAN0Ow0=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-582-pfbJsgLUOBmiv_JiUOMWIQ-1; Sat, 19 Dec 2026 10:01:07 +0000
+X-MC-Unique: pfbJsgLUOBmiv_JiUOMWIQ-1
+X-Mimecast-MFC-AGG-ID: pfbJsgLUOBmiv_JiUOMWIQ_1797674466
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4a7c864000eso1854751f8f.0
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 02:01:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797674466; x=1798279266; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=z39stahqt+q3cA2/vKGG0zbDQTSlQtCPkrbgYw39iG0=;
+        b=LzMYkekHM2mtAs+dWYns6QBHRnzIcZhcnBeXY9/hsEus+tOumU/Nx+bQczDGlbrvB3
+         YDgj6vOevQNOLzNt6HK2D23Hi9tpvKNqvcb5haK6yVDhO3nXFmtl2TN/znNeLNOMwF8B
+         bhKuZOgNr56YEbg/G4y3z74p+oIqWdlUApLqLRIwP+pfYsToOliRsCmyfhBx5W1W74aX
+         Ppr9slpmPS+LLZJOidvjEA5Fa6GUutoT+hCfDFK7+53TSCH4Sv+qa3o4YQrpoNeShRSz
+         ecGpQNReHT43odipgb4+raWLSD44CY2jihKi5SIkz83ObK+0EtpNCb4afSGpgFom58ey
+         6ItA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797674466; x=1798279266;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=z39stahqt+q3cA2/vKGG0zbDQTSlQtCPkrbgYw39iG0=;
+        b=0aVzHvy8Sfhu18Mb8oqhPVvCV8kbx4orluIrovdcmR94e4iX3FR/XfL5Woc++05p26
+         IjH6+94sPHF/VpKVJdVspLkPrjh8F1PKHUR7xC5NX/1ibWelERWrI5lywV/aXGUfwLrD
+         PlYdYyUvMGXllM22QENwGvZgzvPFJCXo8Fk3a4ks/kgHpWJPy45iVU1vqIfD7jg3RQ+k
+         YfXAW0zHiUNSvGfdXPtPnyW3V/5FmI1UAv/darfKMcIdBJkBBb1SbiBWmDj7Buf3O+yY
+         9AgBXtXOELp7Rcs3vsRs340YuLJ6r6Nuslw69ojfzF6p3vPwrHZZvn2zL6fLntSVijmt
+         oFHA==
+X-Forwarded-Encrypted: i=1; AL+hErEwGsmqSjtfXJNKJsRCdn2Yb3GUDCDUicGGRZ2omd11HNjaq//p0qqB5tZ3gCRdaX942OwrGsg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2HjDzUGYt1or7GIpUVzQr5yVfkzuOKj3pkBjQ43VA6K5rWLgP
+	Tv3L3HArW1NSW/4HmyvqJLa8Cb1kIs9Vr3vlDidJoXQCAHa+4GO+r4dbIJwNVHWpD1UElX5/lgd
+	FM45DrlEXtqAClVRFQr9QDZIfuuWDa7cgeaxNA/DwA/N6fIxkhFmhsZKxLw==
+X-Gm-Gg: AZFdTZdFshUii+VBfpZ6kWrBtIScmbFZOAqYkhz9tMqUq+o5Pvlaj7efihUplSRw+d0
+	sMERSHOcOhoPKhstXI+/xJMm5/FKFknNWZ5vUYdIfW4K3xenCDXLZkygkfJ3+v3+NKC28AEWJq+
+	D2t7nzhj9rQvP7fTO8vqBh8vHDAs+qzhybbgA8dpSBcXLDcgMmKjgCRhJSIv+M5MgoOTlzPrLNG
+	qt7rWZrAW+Qx1W/BEipWrcPgOp4L648yTmP9jGi02woET4ty7ewYDJPco3tmc/OOy+N/Cy+TxA4
+	Eso+L/WGvznvbx5vy5wjC9TJLsS5onQ/kUykeDFyU8gvlY3/qrvmxvPlEw8CWc8Wn4Q/HnqPs6F
+	l81xaa8Ejf2kuzLtzD/b02s9xfHZdD6RTgoXYqhImSS2QStD0r7f4rHeas0Nn145fsODrXoKcsN
+	e6b8v9w1i4eAnQljff5Fxpz6eL+H7FIuoFiavVgwK4JJf8VsyKcAYhZNo=
+X-Received: by 2002:a05:600c:4f4d:b0:4bd:8348:62ab with SMTP id 5b1f17b1804b1-4bdb28c2766mr15839085e9.34.1797674465578;
+        Sat, 19 Dec 2026 02:01:05 -0800 (PST)
+X-Received: by 2002:a05:600c:4f4d:b0:4bd:8348:62ab with SMTP id 5b1f17b1804b1-4bdb28c2766mr15838555e9.34.1797674464821;
+        Sat, 19 Dec 2026 02:01:04 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm57068035e9.14.2026.12.19.02.01.02
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 19 Dec 2026 02:01:03 -0800 (PST)
+Message-ID: <c8dfaec7-3cc4-4a68-ae92-2a029e75eef2@redhat.com>
+Date: Sat, 19 Dec 2026 11:01:01 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,49 +112,62 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] tcp: fix MD5 and AO payload hashing for frag_list
+ skbs
+To: =?UTF-8?B?SsOpcsOpbXkgSmVhbg==?= <Jeremy.Jean@oss.cyber.gouv.fr>,
+ Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>
+Cc: Kuniyuki Iwashima <kuniyu@google.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ netdev@vger.kernel.org, stable@vger.kernel.org
+References: <20261213210632.140056-2-Jeremy.Jean@oss.cyber.gouv.fr>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261213210632.140056-2-Jeremy.Jean@oss.cyber.gouv.fr>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] net: stmmac: dwmac-socfpga: fix FPGA PTP clock
- select on Arria 10 and later
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179767440655.2245450.8322984275887968654.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 10:00:06 +0000
-References: <20261213131847.1084001-1-jjc@jclark.com>
-In-Reply-To: <20261213131847.1084001-1-jjc@jclark.com>
-To: James Clark <jjc@jclark.com>
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- richardcochran@gmail.com, dinguyen@kernel.org, netdev@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org,
- muhammad.nazim.amirul.nazle.asmade@altera.com, matthew.gerlach@altera.com
 
-Hello:
-
-This patch was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
-
-On Sun, 13 Dec 2026 20:18:47 +0700 you wrote:
-> On Arria 10, Stratix 10, Agilex 7 and Agilex 5, setting
-> altr,f2h_ptp_ref_clk on an EMAC node does not switch its PTP reference
-> clock to the FPGA: the PHC keeps counting the Clock Manager's clock.
+On 12/13/26 22:06, Jérémy Jean wrote:
+> The TCP-MD5 and TCP-AO hash helpers are shared by IPv4 and IPv6. IPv6
+> reassembly advances each fragment data pointer past the Fragment
+> header, but does not update the child transport header. The helpers
+> therefore hash the Fragment header and omit bytes at the end of each
+> frag_list child.
 > 
-> This was found while developing an FPGA PTP clock design for a Terasic
-> DE25-Nano (Agilex 5) using altr,f2h_ptp_ref_clk on gmac0: checking the
-> driver against the HPS documentation and reading the System Manager
-> registers on the board showed tsn_global (0x40) stayed 0 while bit 8 of
-> tsn0 (0x44) was set instead.
+> The omitted payload bytes are not authenticated. An active attacker
+> who can observe and inject packets can therefore modify them while
+> reusing a valid TCP-MD5 digest or TCP-AO MAC, without knowing the
+> key.
 > 
-> [...]
+> When no TCP header is being skipped, start hashing at skb->data.
+> 
+> Fixes: d7fd1b5747ff ("tcp: tcp_md5_hash_skb_data() frag_list handling")
+> Fixes: 1e03d32bea8e ("net/tcp: Add TCP-AO sign to outgoing packets")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+> ---
+>   net/ipv4/tcp.c    | 5 ++++-
+>   net/ipv4/tcp_ao.c | 6 ++++--
+>   2 files changed, 8 insertions(+), 3 deletions(-)
+> 
+> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+> index 80de376..c81939b 100644
+> --- a/net/ipv4/tcp.c
+> +++ b/net/ipv4/tcp.c
+> @@ -4894,13 +4894,16 @@ int tcp_getsockopt(struct sock *sk, int level, int optname, char __user *optval,
+>   void tcp_md5_hash_skb_data(struct md5_ctx *ctx, const struct sk_buff *skb,
+>   			   unsigned int header_len)
+>   {
+> +	const u8 *data = skb->data;
+>   	const unsigned int head_data_len = skb_headlen(skb) > header_len ?
+>   					   skb_headlen(skb) - header_len : 0;
+>   	const struct skb_shared_info *shi = skb_shinfo(skb);
+>   	struct sk_buff *frag_iter;
+>   	unsigned int i;
 
-Here is the summary with links:
-  - [net-next] net: stmmac: dwmac-socfpga: fix FPGA PTP clock select on Arria 10 and later
-    https://git.kernel.org/netdev/net-next/c/a303a0bfdc0a
+Minor nit: please respect the reverse christmas tree order above.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+/P
 
 
