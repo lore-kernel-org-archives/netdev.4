@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797642294;
-	b=DvRZ+z0xJaC/+YPsJj0LPSTTJ5W6JHT2QM/qKrvhgyioe1jATLNc/EYaPYqrWC0m5b1b
-	 bQGaogl5SARskb4CGiOQHINgIq7xPDa/APndrQdaH7ssnOSbfpvX1C1UAW70ZkjJ2dDdl
-	 uqV/9F/SO2kIIara49MUpRrBFsj8Q2QMV/BYUD9/v18Xj32K9ajgcfWFySlaeQm0G9wSH
-	 iZgOsD7mPxZYrD+iv18q+Y2dZjpuVj015EUCCwzqOG2PwVIkuWRkhlLiJ7+7b0Q/+yKok
-	 1j/pfvmqgkvSrj4FnB1s0OjE4Mz+FSGoml+hWIdYZSH4l73NFrSU5bnGFZVt8HdY+hg==
+	t=1797642295;
+	b=WnJSHCHNkmusD56laRhz1q8ZMA0wieh9lILkSMGNLBkmg2K42zk8iYN/KSmbAlUp5Wfy
+	 2HH1EZzhQyOq3iikcX66tW4WOMehCTDYDh4RJhZspsiMP74h0NjzavxyYKQTIAyLcnSzM
+	 mV6AzelWkScJi87HkQ+qr7dv/B17Sz6yr6rFmJ3a907GVFAX/7nIFGZ8T/gVndC3jSffW
+	 7XsDhYzD0FnFJD7CJm776ZRSE4EjElft2NxVZoZRNSQ4n+qhPTnSZCAd+Adkig+SFZ2KU
+	 B6uwXal9gWAf0gkCq+zYMpKSJtwgIeAbmcCyfIfLq8WKVvAZMw3srHf8As4aea5/Hrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642294;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642295;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=PdPHH+gCcHeAkSmZ7wQr1JMSOcFfMNwSkjVlNXHVrEw=;
-	b=o/FwuFMG1J/giyfHrPkFJua84D799g3EQBMmVSqlpYjDwkoQrW5IX+AV1MEyKM/7kvEJ
-	 yiBLBaY0F2pRKUreLkvjg2dV5/lzM+1xRe78nB+0vWD33GSa/lk30oAWKSC/2x3NiZVYJ
-	 qG0wQyn/QurEc+LcTlapFjYN9H5RC8mK6ezPOaIDka5P2cexVbRb1fwcBBlSoSGDC2xp7
-	 jqYnaW3fhCBRYhrydysAZAqS+Kfs6B8SYMtFB6/cfqoDGuCH82G83MCbUVifEeydEi84X
-	 hnppPF3K3En7BTg9b++/HmsSUgHZyul+5LXl/tjHNK4OaPjRRQm2SIb+4GgNIvcPSxg==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
+	bh=P1ISGVdssUS2Zv2YLq9ze5uY6YhKUZmLoMmA58CdAn4=;
+	b=NOVnbXrM6c8auVC5JvnUsHMHzPjVowSP9ORsLoy7GH6cJqz0H+7/c0J9A8bxnj8x51W2
+	 z39T8G+qBPUH07HXk114vr6USxF1JT3+xDkbRNwwGvWBvN3Ped6cUapffKPUAuM3hdfYP
+	 p8476OWobYeFhJ0NL/W8o8REEMMYg66D+KLKQGsJEh/iNR5PA5cyRHaCLEMgdpMToPNzc
+	 e7SXmoovnczjCBmkFEb07DGC1DIwSodQNXLs8d5A6FVSX6SiF1qIfLUrDL+pQaxhoi/dJ
+	 P5PsI46mh2ABYlaRVrS0mINpp18X6GPNNpCLq+4InWsnbGnurtlBdzXsw0Z+zhj9qKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b="BU/XCA4m";
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=MfbiGSXr;
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A089606A32E;
-	Sat, 19 Dec 2026 01:04:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A089606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE486606A334;
+	Sat, 19 Dec 2026 01:04:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE486606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=BU/XCA4m
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=MfbiGSXr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1797642285;
-	bh=PdPHH+gCcHeAkSmZ7wQr1JMSOcFfMNwSkjVlNXHVrEw=;
-	h=From:To:Cc:Subject:Date:From;
-	b=BU/XCA4mEd5IKt7KdHPZ00lrEtav73g5JhXb4LAZqR5fhZVQr0dth0RnqJB3qt3P2
-	 KspqOJOvfMshs9y/+iUlLugVQNJtIozNGC19Top3d9ctkAsMpCiAM5XmWth2mPbe4O
-	 7mGgW5Y/n6snTZVbN1t9J8K1p5BakabQIyd8cig0qlElvReDdLpXipsWNsc8JR3CeM
-	 u77L+EGDS6y1FKDtLLAPWhWDb7HDlj/pCS8cncofDgwh3i5GjqOYKb/KVZZaPe0jDV
-	 cLoLz/06BFQoekDQYlTM0q6idy7Y+Rl81cXnGj2pcmyJ0Iez2Z1SMpXZTWFPP8ZGrH
-	 yO0S86LV26/Ug==
+	s=2025; t=1797642286;
+	bh=P1ISGVdssUS2Zv2YLq9ze5uY6YhKUZmLoMmA58CdAn4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=MfbiGSXrCwI085z0YhqUJth0LsRtRWsJVexry99/YtAVOQ+amWVCqtbbX6kHXWpoP
+	 rT9HNBQoGABxm4aHqo2f7iBtLPbL+ynYHrphRzhJhRrAKbioMt0l3IBDCY3QoTs7T8
+	 FciFz7L18gb4X+g6EwOAbbmlCflV7cKKRJ1EZIaAl4/vnRlpWzXM7wkpzWKFh3N1Zk
+	 87NSy3aUjp6XO65e9UuQYlLXE7vKVimB4lD08mhoFU25BzuPX2VIEfJALsV9XMxzsq
+	 o4nN3sAl94pxKs4LLxh01zH6xfhc9rpPNA//LZUYc2nFV5ojudQxgOHYA6eOBUgM2b
+	 aPwQOBfD4Y3og==
 Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id 80604603AC;
-	Sat, 19 Dec 2026 02:04:44 +0100 (CET)
+	by mail.netfilter.org (Postfix) with ESMTPSA id 4C87E603AD;
+	Sat, 19 Dec 2026 02:04:46 +0100 (CET)
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 To: netfilter-devel@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -56,10 +56,12 @@ Cc: davem@davemloft.net,
 	horms@kernel.org,
 	fw@strlen.de,
 	ja@ssi.bg
-Subject: [PATCH net-next 00/14] Netfilter updates for net-next
-Date: Sat, 19 Dec 2026 02:04:26 +0100
-Message-ID: <20261219010440.3670534-1-pablo@netfilter.org>
+Subject: [PATCH net-next 01/14] netfilter: conntrack: prevent nf_conntrack_buckets race condition
+Date: Sat, 19 Dec 2026 02:04:27 +0100
+Message-ID: <20261219010440.3670534-2-pablo@netfilter.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261219010440.3670534-1-pablo@netfilter.org>
+References: <20261219010440.3670534-1-pablo@netfilter.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,120 +73,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+From: Fernando Fernandez Mancera <fmancera@suse.de>
+
+There is a race condition in the nf_conntrack_buckets sysctl handler.
+The implementation uses a single global variable as a temporary buffer
+to parse user input. Because sysctl handlers are not locked, a
+concurrent read or write can overwrite this shared variable after a
+writer has parsed its input but before the actual resize occurs.
+
+While this sysctl is only writable from the initial network namespace,
+the race can trigger if a monitoring daemon reads the sysctl while an
+administrator or orchestrator is writing to it.
+
+Fix this by removing the unnecessary global state by using a local-stack
+table instead and delegating the locking/serialization to
+nf_conntrack_hash_resize() function.
+
+Fixes: 3183ab8997a4 ("netfilter: conntrack: allow increasing bucket size via sysctl too")
+Reported-by: VEGA <vega@nebusec.ai>
+Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+---
+ net/netfilter/nf_conntrack_standalone.c | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
+
+diff --git a/net/netfilter/nf_conntrack_standalone.c b/net/netfilter/nf_conntrack_standalone.c
+index 299691d7ac1e..4492c7046755 100644
+--- a/net/netfilter/nf_conntrack_standalone.c
++++ b/net/netfilter/nf_conntrack_standalone.c
+@@ -536,27 +536,22 @@ EXPORT_SYMBOL_GPL(nf_conntrack_count);
+ /* Sysctl support */
  
-The following batch contains a late Netfilter updates for net-next:
+ #ifdef CONFIG_SYSCTL
+-/* size the user *wants to set */
+-static unsigned int nf_conntrack_htable_size_user __read_mostly;
+-
+ static int
+ nf_conntrack_hash_sysctl(const struct ctl_table *table, int write,
+ 			 void *buffer, size_t *lenp, loff_t *ppos)
+ {
++	unsigned int htable_size = READ_ONCE(nf_conntrack_htable_size);
++	struct ctl_table tmp = *table;
+ 	int ret;
+ 
+-	/* module_param hashsize could have changed value */
+-	nf_conntrack_htable_size_user = nf_conntrack_htable_size;
++	tmp.data = &htable_size;
+ 
+-	ret = proc_dointvec(table, write, buffer, lenp, ppos);
++	ret = proc_dointvec(&tmp, write, buffer, lenp, ppos);
+ 	if (ret < 0 || !write)
+ 		return ret;
+ 
+ 	/* update ret, we might not be able to satisfy request */
+-	ret = nf_conntrack_hash_resize(nf_conntrack_htable_size_user);
+-
+-	/* update it to the actual value used by conntrack */
+-	nf_conntrack_htable_size_user = nf_conntrack_htable_size;
++	ret = nf_conntrack_hash_resize(htable_size);
+ 	return ret;
+ }
+ 
+@@ -660,7 +655,6 @@ static const struct ctl_table nf_ct_sysctl_table[] = {
+ 	},
+ 	[NF_SYSCTL_CT_BUCKETS] = {
+ 		.procname       = "nf_conntrack_buckets",
+-		.data           = &nf_conntrack_htable_size_user,
+ 		.maxlen         = sizeof(unsigned int),
+ 		.mode           = 0644,
+ 		.proc_handler   = nf_conntrack_hash_sysctl,
+@@ -1156,8 +1150,6 @@ static int __init nf_conntrack_standalone_init(void)
+ 		ret = -ENOMEM;
+ 		goto out_sysctl;
+ 	}
+-
+-	nf_conntrack_htable_size_user = nf_conntrack_htable_size;
+ #endif
+ 
+ 	nf_conntrack_init_end();
+-- 
+2.47.3
 
-1) Patch 1 addresses a race in the nf_conntrack_buckets sysctl handler,
-   that has been reported by LLM. From Fernando F. Mancera.
-
-2) Two patches to use {WRITE,READ}_ONCE to annotate data-races on conntrack
-   sysctl handlers, from Jiayuan Chen.
-
-3) Support for SCTP in netlink dump port filtering, from Shashank Mohan Jain.
-
-4) Do not schedule hw stats fetch for a flow that is in teardown state.
-
-5) Remove NF_FLOW_HW_DYING since the PENDING bit has been generalized.
-
-6) Make IPS_HELPER unchangeable through ctnetlink, from Florian Westphal.
-
-7) Remove redundant ifidx in the flow tuple union that describes the tx
-   path.
-
-8) Skip unnecessary checks if flow is in teardown state from GC.
-
-9) Two patches to validate if nftables expression is used from the correct
-   chain priority. This is used by nft_ct zone validation. From Florian Westphal.
-
-10) Limit ipset hashsize to 2^30 after rhashtable conversion, from Florian Westphal.
-
-11) Remove unused ipset stubs after rhashtable conversion, also from Florian.
-
-12) Consolidate device lookup in the flowtable tx path and use
-    DEBUG_NET_WARN_ON_ONCE.
-
-Please, pull these changes from:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/netfilter/nf-next.git nf-next-26-12-19
-
-Thanks.
-
-----------------------------------------------------------------
-
-The following changes since commit 8bfefbc8a65696fc8ce2beb5b981bc3bfb298a7b:
-
-  ppp: retire BSD-Compress (2026-12-15 10:12:28 +0100)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/netfilter/nf-next.git nf-next-26-12-19
-
-for you to fetch changes up to d0d3b08e29cba02a8816d3e1e6091d80ac2aa244:
-
-  netfilter: flowtable: consolidate device lookup in xmit path (2026-12-19 01:51:28 +0100)
-
-----------------------------------------------------------------
-netfilter pull request 26-12-19
-
-----------------------------------------------------------------
-Fernando Fernandez Mancera (1):
-      netfilter: conntrack: prevent nf_conntrack_buckets race condition
-
-Florian Westphal (5):
-      netfilter: conntrack: do not let userspace clear IPS_HELPER
-      netfilter: nf_tables: take chain priority into account for validation cache
-      netfilter: nft_ct: validate hook and priority for ct zone set
-      netfilter: ipset: limit hashsize to 2^30
-      netfilter: ipset: remove obsolete data_next stubs
-
-Jiayuan Chen (2):
-      netfilter: conntrack: annotate data-races around conntrack sysctls
-      netfilter: conntrack: annotate data-races around timeout and tcp sysctls
-
-Pablo Neira Ayuso (5):
-      netfilter: flowtable: unify hardware offload handling in GC worker
-      netfilter: flowtable: remove HW_DYING bit after new pending bit
-      netfilter: flowtable: remove redundant ifidx field in tuple output union
-      netfilter: flowtable: GC skips dst check for flows in teardown state
-      netfilter: flowtable: consolidate device lookup in xmit path
-
-Shashank Mohan Jain (1):
-      netfilter: ctnetlink: support port filters for SCTP
-
- include/net/netfilter/nf_conntrack_acct.h          |  6 +--
- include/net/netfilter/nf_conntrack_timestamp.h     |  2 +-
- include/net/netfilter/nf_flow_table.h              |  4 --
- include/net/netfilter/nf_tables.h                  |  4 ++
- include/uapi/linux/netfilter/nf_conntrack_common.h |  7 ++-
- net/netfilter/ipset/ip_set_hash_gen.h              |  9 ++--
- net/netfilter/ipset/ip_set_hash_ip.c               |  5 ---
- net/netfilter/ipset/ip_set_hash_ipmac.c            | 13 ------
- net/netfilter/ipset/ip_set_hash_ipmark.c           |  6 ---
- net/netfilter/ipset/ip_set_hash_ipport.c           |  7 ---
- net/netfilter/ipset/ip_set_hash_ipportip.c         |  7 ---
- net/netfilter/ipset/ip_set_hash_ipportnet.c        |  7 ---
- net/netfilter/ipset/ip_set_hash_mac.c              |  6 ---
- net/netfilter/ipset/ip_set_hash_net.c              |  6 ---
- net/netfilter/ipset/ip_set_hash_netiface.c         |  6 ---
- net/netfilter/ipset/ip_set_hash_netnet.c           |  6 ---
- net/netfilter/ipset/ip_set_hash_netport.c          |  7 ---
- net/netfilter/ipset/ip_set_hash_netportnet.c       |  7 ---
- net/netfilter/nf_conntrack_core.c                  |  8 ++--
- net/netfilter/nf_conntrack_ecache.c                |  2 +-
- net/netfilter/nf_conntrack_expect.c                |  2 +-
- net/netfilter/nf_conntrack_netlink.c               |  5 +--
- net/netfilter/nf_conntrack_proto.c                 |  6 +--
- net/netfilter/nf_conntrack_proto_gre.c             |  4 +-
- net/netfilter/nf_conntrack_proto_icmp.c            |  4 +-
- net/netfilter/nf_conntrack_proto_icmpv6.c          |  4 +-
- net/netfilter/nf_conntrack_proto_sctp.c            |  4 +-
- net/netfilter/nf_conntrack_proto_tcp.c             | 39 +++++++++--------
- net/netfilter/nf_conntrack_proto_udp.c             |  8 ++--
- net/netfilter/nf_conntrack_standalone.c            | 18 +++-----
- net/netfilter/nf_flow_table_core.c                 | 43 +++++++++---------
- net/netfilter/nf_flow_table_ip.c                   | 36 ++++++---------
- net/netfilter/nf_flow_table_offload.c              |  1 -
- net/netfilter/nf_tables_api.c                      | 51 ++++++++++++++++++++--
- net/netfilter/nft_ct.c                             | 42 ++++++++++++++++++
- 35 files changed, 191 insertions(+), 201 deletions(-)
