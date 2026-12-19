@@ -1,81 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797701323;
-	b=RQIO85RJKtjVzKmU0mVlVM07KVuxnbTT3UR7lDlyykOYbhmtQGZkxih542OmLNdiE/Q8
-	 pOOe5h51q2rmZeTziLYb29wQXviV35Uf6/8P5udqVjc6z6SASg79KrsL8Pses5Ug3sEYm
-	 NiXpZOxuVPhmRhyyXIwBf99lIGoJV/M/epnf48zZj9x27OI+TG5tnJhdtz5xnWIZ/ynNz
-	 oB22T/k8TWA3hAlcGQQpKHw9bY7Pl7HrhTB1GT4LAVYibDvpR1Gc8tZRBlVaEByEhvsSL
-	 1Q8KZKSsqIu1Ncybpuu/1Pfo0jbQb+EZOOU+FdNkoNxeaNoqBcgxWoXuAqIb9b5dRoQ==
+	t=1797701411;
+	b=hIVEk57wcsKqLe9EKsp2zR1W/OyHHOhfbRS/Bbd+ytchpFPAdP424cS/obgdCMBXqBel
+	 JphnRoJVrPoouy/lUogWAYubBOqjAWyC6Ul469e2kbTXysTv7gUaMlkGuE8EHS2YMj+xe
+	 gpHp+aGRI6eEEBCunUi7w704aq69REg5ENhHq8YoDH5jR+0BKxoOJmI9pqRsoiOK7MIyX
+	 6Y0MUhZekMRI9pmHP+MKkQ5pBXxDmXfxCfIfyWkOZCZGyqWPDgljjChuocU2/+uaaVwKj
+	 ljQqHFftMLo9QounyjjgtEwZFUYub21D1tFcDVSIkoAOhHI9FXSi2KJxmd0BH8vqcSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797701323;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=kN3abhH2iwE+em6WcF1ADekQvj6OkelmrjquTWdiGMw=;
-	b=4Rbz6D8FhPz0id5qZ6G2kyCAQhX2syHEO6cld0Ql4jWblif42BpS7dUp0UXFXx1DCHkG
-	 tZSVEzXk10iWvd0+64mIn0MBBBfcRDzztHuIwYgtE+FBuvTXhV3iE4t/c+RTOmz+SEJ4u
-	 XJM5Ypde9buOO29BHCTs4nx0ETOVkF0SZGefGon9szGl1vyS+SllGN7xpfmaOi4A3IGQT
-	 FvoHPk/tuI79SugGxD5F3n4g2I0wS6X93SKLEePiGng+lZZnyqX0DDZkz2hJ5JOtVQIzl
-	 7oU2Od2kQlUkN3gXZKmk1MaTdro2mJcHUA1x6KvawLzD3tzD/+wfTXb6lXYtA2JzWtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797701411;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=aX7QOPnlmz/H5GcJ74HrySqdxHgi1/kH8dfEQBeArSA=;
+	b=Qvvyd50naF4LdwnskJ2IWlA8IsVoa/ZInvwvnUA/LVsLBtKeIiWe8w1Jv3sOu+cD+CDx
+	 6N2WbJIRuaX20KeSEj51jCL4CcSSV1QYPdB2tQELI0Q+OIn0uqK1FDS7rzZLjG16sl6Ht
+	 q92uqHuQA67Mewp32lRylYwUxQ3lyGPkDubAKrzCxpvXqI74XOjv6QUzMWbbtWl+LbvA1
+	 N43vT0XNU8VfcirwZgPh7OYoM+inbsiaP/Gdmph/eFghpNJSWG9NDbks8z4SEODGfTOoJ
+	 pBZQHMoBgBuLMtcjvwntuageQyNhgpLvzHt26Xneauu+fj5ShiZuWrJBnVgGFNeij4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Zqh9z3KI;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GqHWgokH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EEA5606A32F
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 17:28:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EEA5606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC1B2606A32F;
+	Sat, 19 Dec 2026 17:30:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Zqh9z3KI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797701322;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=kN3abhH2iwE+em6WcF1ADekQvj6OkelmrjquTWdiGMw=;
-	b=Zqh9z3KIYFa1OvpTE9h5pTwWPpHravji56mwz8txS4vl/a/CxXNLVlKQpmYwEuLdlYQzW+
-	N/YeAycBw/13JqGAWjQmlrs9ddSM9b5SEUU5bD/yuOVLcU6ItZ/FJFCgRUI1sIN2o0vahY
-	R9ypwDuXb33jVypL327HnJqU5Khd1bw=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-108--pUsHkeGOxi79P6LJ06MfQ-1; Sat,
- 19 Dec 2026 17:28:38 +0000
-X-MC-Unique: -pUsHkeGOxi79P6LJ06MfQ-1
-X-Mimecast-MFC-AGG-ID: -pUsHkeGOxi79P6LJ06MfQ_1797701316
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 5371D195608B;
-	Sat, 19 Dec 2026 17:28:35 +0000 (UTC)
-Received: from mschmidt-thinkpadp1gen4i.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 080D91800BFE;
-	Sat, 19 Dec 2026 17:28:30 +0000 (UTC)
-From: Michal Schmidt <mschmidt@redhat.com>
-To: intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org
-Cc: anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
-	jacob.e.keller@intel.com,
-	aleksander.lobakin@intel.com,
-	maciej.fijalkowski@intel.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	tirthendu.sarkar@intel.com,
-	aleksandr.loktionov@intel.com
-Subject: [PATCH net v2] i40e: free the armed xdp_buff when cleaning the Rx ring
-Date: Sat, 19 Dec 2026 18:28:29 +0100
-Message-ID: <20261219172829.153772-1-mschmidt@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GqHWgokH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A96C1F000D9;
+	Sat, 19 Dec 2026 17:30:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797701411;
+	bh=aX7QOPnlmz/H5GcJ74HrySqdxHgi1/kH8dfEQBeArSA=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=GqHWgokH3XZmkc0hCRhCJfprGlEvcxCCxKzXjZzus3eZC+eCzetuujhn8pNNi+vbO
+	 jgUf4valPgXO0DOjIzf95SxGbV8oeGWD1BvWMUekkpbAD5u6jdO+tQ41PljXSem0jx
+	 knqp0+U0zSa/b4E/Fsaq6++QjrGm4+OQlmd6uEKlwStbSJR0rWEii9uQk3kcokqcFu
+	 0cIqaTv2Bm7x7RmliG8dF/5N3BOyxawVeBeLyMODKb9AgO6fWlV5g5XhxwlZXLYKo/
+	 1Y8K3RvP1njemUyY4ilzOLZgWcsATOre83QGvCkn538bPaqoBJJD13mxHewEcGucp5
+	 8mH62wbkiF4xQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB8B39D0C37;
+	Sat, 19 Dec 2026 17:30:11 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,110 +54,59 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+Subject: Re: [PATCH net-next 1/8] can: bittiming: register_candev(): reject
+ unusable bit-timing constants
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179770141026.2409742.9595537121691092594.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 17:30:10 +0000
+References: <20261218143146.824403-2-mkl@pengutronix.de>
+In-Reply-To: <20261218143146.824403-2-mkl@pengutronix.de>
+To: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net,
+ kernel@pengutronix.de, 25031212351@stu.xidian.edu.cn, stable@vger.kernel.org,
+ byu@xidian.edu.cn, wencheng@xidian.edu.cn
 
-i40e_clean_rx_irq() legitimately exits mid-packet with the ring's
-xdp_buff armed ("if (!size) break"): the remaining descriptors of a
-chained frame are processed in the next poll, so an armed
-rx_ring->xdp_ctx.xdp across polls is by design.
+Hello:
 
-If the ring is torn down while a packet is pending (ifdown/ifup,
-ethtool -G, MTU change, PF reset), the drain in i40e_clean_rx_ring()
-drops the pagecnt_bias references of every Rx buffer slot, but the
-reference that i40e_get_rx_buffer() lent to the pending packet's
-head (and to each registered frag) is not accounted for by the
-drain: the head page is left with one leaked reference. Nothing
-clears the armed xdp_buff's data pointers either:
-xdp_init_buff() at reconfiguration only resets frame_sz/rxq/flags.
-The first frame received after the rebuild is therefore misprocessed
-as a continuation of the phantom packet: i40e_add_xdp_frag() writes
-skb_shared_info state into the stale page and i40e_build_skb()
-constructs an skb over it.
+This series was applied to netdev/net-next.git (main)
+by Marc Kleine-Budde <mkl@pengutronix.de>:
 
-i40e_set_ringparam() can also resurrect an armed xdp_buff that
-points at freed pages: it clones the live rings into temporary ones
-while the interface is still running, so a clone can inherit an
-armed xdp_buff. If the pending packet completes between the clone
-and i40e_down(), the pages are freed by the time of the copy-back,
-and the clone's xdp_buff is copied over the live ring pointing at
-them. The first frame received after the rebuild then writes into
-freed memory, as reproduced on net/main v7.4-rc6:
+On Fri, 18 Dec 2026 15:19:06 +0100 you wrote:
+> From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+> 
+> Reject unusable bit timing constants during registration, so that a device
+> or driver handing out such values fails to probe instead of taking the
+> kernel down later.
+> 
+> can_bittiming_const_valid() is the hook register_candev() uses to verify
+> the constants a driver registers. The values can_calc_bittiming() and
+> can_calc_pwm() depend on are not checked.
+> 
+> [...]
 
-    BUG: KASAN: use-after-free in i40e_clean_rx_irq [i40e]
-    Write of size 1 at addr ffff8881d6297ec2 by task swapper/8/0
-    ...
-    kernel BUG at include/linux/mm.h:1189!  /* page_frag_free(),
-       VM_BUG_ON_PAGE(page_ref_count(page) == 0), from skb_release_data()
-       of an skb built over the same freed page */
+Here is the summary with links:
+  - [net-next,1/8] can: bittiming: register_candev(): reject unusable bit-timing constants
+    https://git.kernel.org/netdev/net-next/c/cb61a04246ba
+  - [net-next,2/8] can: bittiming: can_calc_bittiming(): fix potential divide-by-zero
+    https://git.kernel.org/netdev/net-next/c/d3f101141d54
+  - [net-next,3/8] can: bittiming: can_fixup_bittiming(): reject too high values for prop-seg/phase-seg1
+    https://git.kernel.org/netdev/net-next/c/3c995759aefe
+  - [net-next,4/8] can: j1939: convert to getsockopt_iter
+    (no matching commit)
+  - [net-next,5/8] can: isotp: convert to getsockopt_iter
+    https://git.kernel.org/netdev/net-next/c/a36efe480a05
+  - [net-next,6/8] can: bcm: Document cyclic transmission failures
+    https://git.kernel.org/netdev/net-next/c/f8cac72b9233
+  - [net-next,7/8] can: bcm: add TX_TIMER_FORWARD for phase stable cyclic transmissions
+    https://git.kernel.org/netdev/net-next/c/5f1a5fe31d97
+  - [net-next,8/8] can: gw: avoid losing statistics updates on concurrent receive
+    https://git.kernel.org/netdev/net-next/c/736a6f541ee0
 
-The same signature was observed twice in an ethtool feature-toggle
-test under traffic, originally reported by the Red Hat QE team on
-RHEL 9.8. With an instrumented driver, the armed xdp_buff
-surviving i40e_clean_rx_ring() and the misprocessed first frame
-afterwards are directly observable within a few ring teardown
-cycles under a flood of chained frames. A self-contained
-reproducer and the instrumentation are available at
-https://gitlab.com/mschmidt2/repro/-/tree/master/RHEL-156006.
-
-The sibling ice driver handles this state in ice_clean_rx_ring() by
-returning the armed buffer before draining the ring slots. Do the
-same in i40e: xdp_return_buff() drops the reference that
-i40e_get_rx_buffer() lent to the pending packet's head and to each
-registered frag, so the subsequent __page_frag_cache_drain() of the
-same slots returns the pages to the allocator exactly once.
-Clearing the cloned xdp_ctx in i40e_set_ringparam() together with
-the already cleared xdp_rxq prevents the clone from carrying the
-stale state back. With the i40e_clean_rx_ring() change alone, the
-allocation-failure unwind path in i40e_set_ringparam() would call
-xdp_return_buff() on a clone that may still share pages with the
-live ring; the memset prevents this as well.
-
-This bug was found, analyzed, and the fix developed with AI
-assistance (GLM 5.3, via the OpenCode agent). The commit message
-was revised following review by Claude Opus 5.5, also via OpenCode.
-Reproduction and validation were performed on an Intel XL710.
-
-Fixes: e213ced19bef ("i40e: add support for XDP multi-buffer Rx")
-Signed-off-by: Michal Schmidt <mschmidt@redhat.com>
----
-Changes in v2: also clear the cloned xdp_ctx in i40e_set_ringparam()
-and drop the comment above the i40e_clean_rx_ring() hunk (feedback
-from Aleksandr Loktionov and the Sashiko AI review); reword the
-commit message to accurately describe the page reference accounting;
-add AI assistance disclosure.
----
- drivers/net/ethernet/intel/i40e/i40e_ethtool.c | 1 +
- drivers/net/ethernet/intel/i40e/i40e_txrx.c    | 5 +++++
- 2 files changed, 6 insertions(+)
-
-diff --git a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
-index 58d842d67642..26b009eccb75 100644
---- a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
-@@ -2180,6 +2180,7 @@ static int i40e_set_ringparam(struct net_device *netdev,
- 			rx_rings[i].rx_bi = NULL;
- 			/* Clear cloned XDP RX-queue info before setup call */
- 			memset(&rx_rings[i].xdp_rxq, 0, sizeof(rx_rings[i].xdp_rxq));
-+			memset(&rx_rings[i].xdp_ctx, 0, sizeof(rx_rings[i].xdp_ctx));
- 			/* this is to allow wr32 to have something to write to
- 			 * during early allocation of Rx buffers
- 			 */
-diff --git a/drivers/net/ethernet/intel/i40e/i40e_txrx.c b/drivers/net/ethernet/intel/i40e/i40e_txrx.c
-index 7f68adb5109b..98676d22c1b2 100644
---- a/drivers/net/ethernet/intel/i40e/i40e_txrx.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_txrx.c
-@@ -1470,6 +1470,11 @@ void i40e_clean_rx_ring(struct i40e_ring *rx_ring)
- 	if (!rx_ring->rx_bi)
- 		return;
- 
-+	if (rx_ring->xdp_ctx.xdp.data) {
-+		xdp_return_buff(&rx_ring->xdp_ctx.xdp);
-+		rx_ring->xdp_ctx.xdp.data = NULL;
-+	}
-+
- 	if (xdp_rxq_info_is_reg(&rx_ring->xdp_rxq))
- 		xdp_rxq_info_unreg(&rx_ring->xdp_rxq);
- 
+You are awesome, thank you!
 -- 
-2.56.1
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
