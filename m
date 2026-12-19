@@ -1,76 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797715437;
-	b=ah7iiDkq2maqHDXYgt85ZPd7d3nGRn/3Z4ydgDhTYcly/QgJH27osOdNR6ZddjLvErG6
-	 MBYgEy2XXXwKpQQ1Kq3VSeFKDNyjoyZ84AOi+vFFpzayTgYRXWvxziOU6oZEWkPJmGNpD
-	 70TG/6B2ECqtR5kEyFqX4XVeiZdcSyyqNQnI6zVwoQ+yYpfYwhtqYBWa3L6RPay6ltzQe
-	 gFRGld9v8gkLj+TRdGBhSu7KaWPtfbYg0JkDh75lqZUPBiQUbK0E7Fdh3ZtjG3czZFfeG
-	 kOXEFaqyuLV5Ho1LjMj5D16nWH8dC2rghr9Vqn7vIdHz+GsSg7h5YWM3pDkbiDtTs8A==
+	t=1797715787;
+	b=IhxRcsSQzU9kQyHq1yU851ZjTL4MAhGTOiSoOg9x5dfkYFrIVvCm58jfecmSrHCi3N7i
+	 ufjkwKhdAUsdoVgPOEFaqaZ1dvqtmI7xRJgfNlMl6wgPAlSoajkT5AcL95JU3cK38Cto3
+	 1uOWiYgYewVkWM1/Mjl9DDa0E4fqcV3G/wNbJJ6N0EeJtkKxILMxXKgPFlpRiRGrUxvyf
+	 0SskMzTh4B2227rJJBFVrVlAo+fuBu2W+EDQIdgVuXWozFROTKNA+iTQ/tkgHB1cOFHnU
+	 EXEsLXgMgv9Un09kSAwKOEG26nme7swtSQrtGN3XuVPhOC63ZYckE2WYfh/Q4NAJH7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797715437;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797715787;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=SgIrCeJZZb4NvcwK88gYOhJltA2fH3wsxP722acIHBY=;
-	b=zVHKHMxDdszMVeojasV6GzE17lP3i5ZmSlDRNTJuHQ3lz11K1E482CpFEqVqGKr3Jfqn
-	 L9cytE9U4HSS2uEHacX746I9EU87AB9ouPJq7eFgM4W7cyy2Od29eeqtgz3QvlKayOBwj
-	 kiNsLKToefixEEifRNaj1evy2xx0QSautVeNgQv4Pe9+KSMIZ04iCGQJ/RSZ0NLMiZVoL
-	 vR17lhTBQk9WW+zTafcitufxI2t7Xs87h/gfoWx4T2SOGrSESWtEeS9y0nw1/5A+pKX9y
-	 DusBCm9PANzYJvCFeoqvhaeaiqdXu8KnFi6SNct78SVwORWfIPGV3MDGMW9HKOX4W8g==
+	bh=a3P9qU3PnofN/Zk1wl4D5gVCGQgXC5J+Jx3ZvxMTxl0=;
+	b=tk6N1Vt1ydeQ8XL3m9PoQixHps/ypIVsfRiHmuiuwtkUqgOqhCgz39KbtyiOarurOtqy
+	 TNZhXxmbGn3dhJaNnmUf7hMkLskRZQGPqlUzYkyWty8sBdkwuVsBZCH58PsmfFuFDO7aX
+	 K1kjc9YJp2huxmXjphyFTwqfq1s9fkECENXcixXKs7ixLDsMj4It8AKreSKi9l11ecv+I
+	 85VcPAxl43Ggkz5KdmXcLzIhrmoPO7O0n57niLjtypoMTbNxMwnw0Y25dkYs8y93KnY4B
+	 DvuJXytJJ6Xn3lbkjqBFZd3bKw1VpbELaXfA8lJ7V4SnNK5eg0Gp2EGTTsrQhVSXJ6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XCqHLSiv;
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HysPBlyl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DF48606A32F
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 21:23:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DF48606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36DE1606A686;
+	Sat, 19 Dec 2026 21:29:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XCqHLSiv
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94b075c37d7so747931285a.2
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 13:23:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797715436; x=1798320236; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=SgIrCeJZZb4NvcwK88gYOhJltA2fH3wsxP722acIHBY=;
-        b=XCqHLSivkgVnk/yRBu6eBUII39gvKPvJPi3aUS3Gv8noi5tBqkwiEK2nOqqA0As9hX
-         co9kIJ+5xJAXTciMZkuXBzFcnQPqIg39MSUc1B4vAtX9AodzNm1gCpCJ/G7GcMeSqitC
-         XJywu+QfcCokKvW6gYcAAm6j+JaaXoAX5Ab39+dQ65c5jUsDTu5rluCamoOTvxZCgZvg
-         CZCjx0cTxCHjuxb0qvgjdr7AHJG/V9glKpZX0qC24kSse1zNp0u6f3H5PUN+aTEuD6Bf
-         241/WzwtqSyuEIthjkPi+J3kMSoNXtpO/Eah68lk9Otm5Em/JA4E4+U7HfY5528NKH0F
-         ueBw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797715436; x=1798320236;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SgIrCeJZZb4NvcwK88gYOhJltA2fH3wsxP722acIHBY=;
-        b=g+TBXatBC8XYqf2Oyxfhg3qM/5bY9gg8oguu5G+YBMJWWjDlHOglR5zCICFbh4GqFP
-         mC056O7+pMtjbz3beAIBySJWrTR8HKUHIYA7NfGK4xcTBVOncbtl+FlUoQ657WyWZL9m
-         1LXaY3TjqyiIwYnfLoKjYBn3C9HwfWLtjyLZtAKZcZe5p7rWr9SkffBxEhYz1OtBhya7
-         fQWPrZs2y1vUTW9Y436TZc5jkCt5YSDf9X6Brluq7ic7Z8KWvArtotrvMCaw5dUSJa1L
-         BYtb0fy/K+uqI3UHUDypxzMHsCYz0TCOM9bMKvKB5UJhqXYbneS2LH504uMWzyqxHxhN
-         WvVA==
-X-Forwarded-Encrypted: i=1; AL+hErGnQY17evWG9cOJrzR94tihnv9QpDxexCrrhBDqQV28spvUrxScD1c/gGwM42Z7tNa60R+ihk4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHlp+0Xe7dZCVMii7OzPJ86Zdq++pvN1JRLQ6mHFcI09o49haA1
-	7tnwLDk3tkK8cJ2zhpBEaLudgUMl/8iUTqomeNwBF2HGcFqK9F7SrpHszjoWBa+ZZpKcf1eJW4Q
-	Pryg25tH1oQ==
-X-Received: from qkaj5.prod.google.com ([2002:a05:620a:a45:b0:94d:4212:406a])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:444a:b0:94e:49e3:b2f2
- with SMTP id af79cd13be357-951ddf94b6emr508102885a.71.1797715435960; Sat, 19
- Dec 2026 13:23:55 -0800 (PST)
-Date: Sat, 19 Dec 2026 16:23:55 -0500
-In-Reply-To: <179746423748.3147.12737221103205365881@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HysPBlyl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BBF71F000D9;
+	Sat, 19 Dec 2026 21:29:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797715786;
+	bh=a3P9qU3PnofN/Zk1wl4D5gVCGQgXC5J+Jx3ZvxMTxl0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=HysPBlylZzCO408EhFZQp+SZ0Z12DKBUFua1CjvvQKVPfP3DYyJfnrwxHiywss8pJ
+	 aD5YAkk15MFbTpg9haUoRwks4QWi1U0IyzlZaFwYXc92oXd65zIRsneYVIg0h8Qb+5
+	 F3sMoP4wiOZC9v1QVC/Va0IOOtPNbqAAB96GjVwhXLjBPHJ4sNgG+Wpp2bvrbCUqoL
+	 0r1mcMmLiOhnseMbm0fA8hvjSLo58jti48A/68LffJF9PyYy28hCaD04MIzKyP6uBL
+	 tH7hhdOvuJY/jKsyo7XUoa8jqgUBIdt9z8b5mzHXGiQy+NPx6cG+N2QsqyeKf4K1Om
+	 k3UsL+oE+lo1w==
+Date: Sat, 19 Dec 2026 13:29:45 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Omar Ramadan <omar@blockcast.net>
+Cc: Taehee Yoo <ap420073@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Shuah Khan
+ <shuah@kernel.org>, Simon Horman <horms@kernel.org>,
+ netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Willem de Bruijn <willemb@google.com>, David
+ Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>
+Subject: Re: [PATCH net-next v7 00/12] amt: add an IPv6 outer transport
+Message-ID: <20261219132945.453757f9@kernel.org>
+In-Reply-To: <20261214233455.666983-1-omar@blockcast.net>
+References: <20261214233455.666983-1-omar@blockcast.net>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,119 +62,19 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261214-phy-mscc-mdix-v1-1-244db579f20c@solid-run.com> <179746423748.3147.12737221103205365881@kernel.org>
-Message-ID: <willemb.129a6e3851f01@google.com>
-Subject: Re: [PATCH net-next 1/2] net: phy: mscc: don't disable polarity
- correction in forced mdi modes
-From: Willem de Bruijn <willemb@google.com>
-To: netdev-bot+sashiko@kernel.org, josua@solid-run.com
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	netdev@vger.kernel.org, paweldembicki@gmail.com
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-netdev-bot+sashiko@ wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->=20
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->=20
-> - [Medium] The patch also removes DISABLE_POLARITY_CORR_MASK from the
->   auto-MDIX (else) branch of vsc85xx_mdix_set().
-> - [Low] The commit fixes a user-visible bug but has no Fixes: tag (and no
->   stable Cc).
->=20
-> --
->=20
-> net: phy: mscc: don't disable polarity correction in forced mdi modes
->=20
-> This patch removes DISABLE_POLARITY_CORR_MASK from both branches of
-> vsc85xx_mdix_set(). Polarity correction then no longer depends on the
-> MDI-X setting. The goal is to keep the link working in forced MDI or
-> MDI-X mode when the link partner has inverted polarity within a pair.
->=20
-> > diff --git a/drivers/net/phy/mscc/mscc_main.c b/drivers/net/phy/mscc/ms=
-cc_main.c
-> > index e8b0f64377955..95ff53b531526 100644
-> > --- a/drivers/net/phy/mscc/mscc_main.c
-> > +++ b/drivers/net/phy/mscc/mscc_main.c
-> > @@ -231,11 +231,9 @@ static int vsc85xx_mdix_set(struct phy_device *phy=
-dev, u8 mdix)
-> >  	reg_val =3D phy_read(phydev, MSCC_PHY_BYPASS_CONTROL);
-> >  	if (mdix =3D=3D ETH_TP_MDI || mdix =3D=3D ETH_TP_MDI_X) {
-> >  		reg_val |=3D (DISABLE_PAIR_SWAP_CORR_MASK |
-> > -			    DISABLE_POLARITY_CORR_MASK  |
-> >  			    DISABLE_HP_AUTO_MDIX_MASK);
->=20
-> [Severity: Low]
-> The commit message describes a broken link in forced MDI or MDI-X mode,
-> but there is no Fixes: tag.
->=20
-> Both DISABLE_POLARITY_CORR_MASK lines in vsc85xx_mdix_set() came from the
-> commit that added this function. vsc85xx_config_aneg() reaches it with
-> phydev->mdix_ctrl, so anyone who forces MDI or MDI-X through ethtool hits
-> this path.
->=20
-> Should this carry the following tag so stable trees can pick it up?
->=20
-> Fixes: 233275ecf3c1 ("net: phy: Add mdi(x) support in Microsemi PHYs driv=
-er")
->=20
-> >  	} else {
-> >  		reg_val &=3D ~(DISABLE_PAIR_SWAP_CORR_MASK |
-> > -			     DISABLE_POLARITY_CORR_MASK  |
-> >  			     DISABLE_HP_AUTO_MDIX_MASK);
-> >  	}
->=20
-> [Severity: Medium]
-> This hunk also changes the auto-MDIX path. Before the patch, auto mode
-> cleared bit 4 of MSCC_PHY_BYPASS_CONTROL, which made sure polarity
-> correction was on. With this change, does any code in the driver still
-> clear that bit?
->=20
-> After this patch DISABLE_POLARITY_CORR_MASK in mscc.h has no users. The
-> only other writer of this register is a read-modify-write that just sets
-> PARALLEL_DET_IGNORE_ADVERTISED:
->=20
-> drivers/net/phy/mscc/mscc_main.c:vsc8584_config_pre_init() {
->     ...
-> 	reg =3D phy_base_read(phydev,  MSCC_PHY_BYPASS_CONTROL);
-> 	reg |=3D PARALLEL_DET_IGNORE_ADVERTISED;
-> 	phy_base_write(phydev, MSCC_PHY_BYPASS_CONTROL, reg);
->     ...
-> }
->=20
-> The accesses in mscc_ptp.c read the register and write the same value
-> back.
->=20
-> The bit could already be set when the driver binds. A bootloader or
-> firmware could have set it. So could an older kernel that forced MDI or
-> MDI-X before a kexec or warm reboot.
->=20
-> If the bit also survives genphy_soft_reset(), polarity correction stays
-> disabled in every mode, including auto. The link would then fail against
-> a partner with inverted polarity. Before this patch, auto mode recovered
-> from that state.
->=20
-> The commit message only mentions forced modes. Would it be more robust
-> to always clear DISABLE_POLARITY_CORR_MASK in vsc85xx_mdix_set(), which
-> turns polarity correction on regardless of the MDI-X setting, rather
-> than never touching the bit?
->=20
-> >  	rc =3D phy_write(phydev, MSCC_PHY_BYPASS_CONTROL, reg_val);
->=20
+On Mon, 14 Dec 2026 23:34:42 +0000 Omar Ramadan wrote:
+> The amt driver runs AMT (RFC 7450) only over IPv4: the relay and the
+> gateway bind one AF_INET UDP socket and every message is routed and
+> sent with the IPv4 helpers. RFC 7450 defines the protocol over either
+> IP version, with an IPv6 form of the Relay Advertisement, so a gateway
+> on an IPv6-only access network cannot reach an amt relay today.
 
-PTAL at this Sashiko comment
-
+Don't think we'll have time to review this in time for v7.5 
+and since the base spec patch was merged it this series should 
+also extend it.
+-- 
 pw-bot: cr
-
