@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797715175;
-	b=JyTfGjTtCMatco+PFnbrYliSDM5Gp0sCiZ7P0Lgxl9p5it6QQGbNR2LDOJfCBFCVlgvz
-	 CpvPzOhKwYemGCx+GJnLTbgpON7Ut12gsvHiyUiQ47I4E4AK2aCpg1wOE7vspOOKHGBKl
-	 ZOxj7K1834igG91KuUZ+G2U8YGXA5C49b3Qi07nwxRbpX1I7rocJaD4GXGrzxx+j03rdg
-	 zzJO6H8/lm/+st+RqZYz4IxKTWXgaGrIM7lO3KwbpdlQarKrEcB1mOr4V+JQvG4SkcLVB
-	 1HKCK1TQm1Mh4wO9rQ6dSD0FnrYt7BqzusbwKaDrIoY5+75l0jkhbHpOVar0LsJ/RKg==
+	t=1797715290;
+	b=o4DpTopZy5kN7omLohPEkcQN0X15dwtn8AV4qnnCk1yATov9X4ut3AWfXtSLA/h9cj4u
+	 07KAyYkjXZbZbcmNB2SYHi56m8Z1PaEP06FU7ogKkNzg2QGhE8G/PxslMulLzDk8dBAEY
+	 iNMLgp3PXc9r54QLE9CHwNoBZiYLjALIQh92UxLaG2SEBjMenDmT0oQzpaZ5uA+Nh3S7K
+	 hz3rC05eMOB8Iw159IjeSbGcKy6BjpWZzIaNOR8MlBj1PdkY0mwBOfezoZZpI0D8Ku75B
+	 uXJFZ/S1+Ie/nN4J+hlNbKR4niTPqje21FFfSxN8MWOmFVHu2p8rVjUL7tA+aBpRbIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797715175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797715290;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=a/K0vptZ+SMgkasiYEPri1jbJ+6xadHQ9VCNssMJDl0=;
-	b=no96zFGlbUs15hV3Wlx7iSWGrG3DsQ4TUYkInQxX1yCnzvkuyRRTiJ8qO3MOSt9QfieJ
-	 FJ6j7hFiR9v6QoRI3NPS+US9XlTBe413NC3XHGqd/9n4WDx1pL5Wi1UKgQr7umjnD266E
-	 rNccA+xHajDMPmAvwNw5lyzWJXlbTqCqlQsOwy4DtC7t0RmbropOA0a3vOPf98KBG746Y
-	 NuMhYEl0M178wZe3yJqxnEW7+Z4sM9dfK33rOyUd33z0o4IeBj+80JG9fSrQON53S2cPa
-	 OHX0/1gBVLqTTgbCh8kM7AqvuDWX8Fg8qBE249E2LpbGkt4IW0L5CB6pC1sB2sp5XWw==
+	bh=vtb4sBBUy9VoTzUO45gsoJKOLEiMxs+DGoZkz4HMDNg=;
+	b=ukZcmMjBEM6hP+uVra2avgwaLooxTk05kjJN23MuQIyWZYWxdbkXH0cF+Ur8wewND8Ok
+	 LQx64CTSwlPayfb4lV+e7Yo1GjT38ZVqn1+CwyKiZMZALPV6bvSv65Oxtl5jj7ORX+qXb
+	 fSvahpW2is5T0wE8EH4lPiFxubFSNwvmpaYhgEOppKiLkWdneAM9hsTib5JjZGZFrlzIe
+	 ahpOXkztK7DkWSKptH9e3KVhe3frrNQcsKKwn0a+U7Co/LfFPpnVGoclxgo5A11gyvCbV
+	 jVULA5sIjwqX3PmXaGv4mKlcZ+j43RqMsX503kNMcSsj1EZV6c7bb55jUP/4LetlF6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLd0FqYs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrlayyXU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD5C606A32F;
-	Sat, 19 Dec 2026 21:19:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB6D606A32F;
+	Sat, 19 Dec 2026 21:21:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLd0FqYs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B99171F000D9;
-	Sat, 19 Dec 2026 21:19:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrlayyXU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F004D1F000D9;
+	Sat, 19 Dec 2026 21:21:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797715175;
-	bh=a/K0vptZ+SMgkasiYEPri1jbJ+6xadHQ9VCNssMJDl0=;
+	s=k20260515; t=1797715290;
+	bh=vtb4sBBUy9VoTzUO45gsoJKOLEiMxs+DGoZkz4HMDNg=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jLd0FqYseRPx9DYq0M0tPl/278oVdnV03jSGQBfDA8y6EyB3tl8pZn/s1D2kjwqc6
-	 d7kirfn6oAhhrkUpmoClDOaJm3vsWPKCjMmeCO3MZWbVfQ8BEqimKiZVWmq4b90SeD
-	 Bs8m5cbcO1+x3PA0odXFFNY22sOzOKdP7pHNQmn1XPphq2YOW9ejnCWyy2A0V9xX1W
-	 Tyyq3MTG/J/x5JDvBI8n+LwsFt0+jj56HSxfB6Pk1cwB6RGwE2iBZyqpMg1UTAgSKS
-	 R9EoVnrLkhMfq7fimY8QHRixafWjtB8wl+2mJdDLS/bzVxP3neTHSP9+CI59JYE3OX
-	 2/xT+RoFaarBg==
-Date: Sat, 19 Dec 2026 13:19:34 -0800
+	b=jrlayyXUFwgH4v+ighcZNbR6mVq5pqOB4og8ovK4Rl0IQ1HBIvjHNypdaMctDGVb4
+	 EvXZbnn7jaqDD/Yp1P3gzBr/kSdktySJbkqfJj8Ty8OnKXCtB0t8Q72VSoek0mDH6S
+	 s4o7enD0D4cd9MRKRsv/V7Sc33NyYsUnuAVNYJl0etbcTP4otQJI04zj/ipRH8Ll8I
+	 6+RQFRAGX1zJBROhcC4NZnpN6quzM9B664dY8w3BJuOrB6hVeXzTAmCfrTz1SKkbMa
+	 D6+SSH+7lZeNQVd79m3o16qOpCwotlZuQTN9TrqBLTPS6mJF9jgVxjKJCQuociI3eB
+	 pyETgl0DLBD7w==
+Date: Sat, 19 Dec 2026 13:21:29 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: javen <javen_xu@realsil.com.cn>
-Cc: <andrew@lunn.ch>, <hkallweit1@gmail.com>, <linux@armlinux.org.uk>,
- <davem@davemloft.net>, <edumazet@google.com>, <pabeni@redhat.com>,
- <nb@tipi-net.de>, <maxime.chevallier@bootlin.com>,
- <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <daniel@makrotopia.org>, <vladimir.oltean@nxp.com>
-Subject: Re: [PATCH net-next v8 1/4] net: ethtool: tsconfig: allow selecting
- a provider
-Message-ID: <20261219131934.7a36dbf3@kernel.org>
-In-Reply-To: <20261214064136.617-2-javen_xu@realsil.com.cn>
-References: <20261214064136.617-1-javen_xu@realsil.com.cn>
-	<20261214064136.617-2-javen_xu@realsil.com.cn>
+To: Vladimir Vdovin <deliran@verdict.gg>
+Cc: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+ <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan
+ <shuah@kernel.org>, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v7 0/2] ipv6: Cache pmtu for all paths of a
+ multipath route
+Message-ID: <20261219132129.321ffa6b@kernel.org>
+In-Reply-To: <20261214093428.38906-1-deliran@verdict.gg>
+References: <20261214093428.38906-1-deliran@verdict.gg>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,18 +65,12 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Mon, 14 Dec 2026 14:41:33 +0800 javen wrote:
-> A hwtstamp provider can only be selected with ETHTOOL_MSG_TSCONFIG_SET
-> when the device already has an active time stamping source: a MAC
-> implementing ndo_hwtstamp_set(), a PHY flagged as default_timestamp, or
-> a previously selected dev->hwprov.
-> 
-> This patch makes it possible to select a PHY time stamper on a MAC
-> without time stamping support. New phy drivers are expected to rely on
-> dev->hwprov rather than default_timestamp.
+On Mon, 14 Dec 2026 12:34:26 +0300 Vladimir Vdovin wrote:
+> Commit 7d3f3b4367f3 fixed an IPv4 PMTU issue that caused packet loss
+> on flows behind two ECMP uplinks in production. This series addresses
+> the IPv6 case deferred at the time [1]. The IPv4 change from v4 was
+> merged separately [2].
 
-This lacks context. Why do we have to select anything if there's only
-one option? Cover letter also doesn't explain. Please improve the
-explanation, and answer the unanswered Clashiko reports.
--- 
+very likely that im missing some context here, but this no longer
+applies so out of patchwork it goes:
 pw-bot: cr
