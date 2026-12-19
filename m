@@ -1,87 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797711428;
-	b=3P0pGVrXD9eEZanW9R+zR8aVBjwqp7sHFfMGERApntsSOCPTmaKp2GGRn2HMWIHSW0Sn
-	 NAM356Xd+dRnzkserEMwH+eFHlYDmzE3X4/rPn5iJkXQRK5paJNjp2v/QSf7A+7A9B+BK
-	 9my7WXAzjF4xLizmA5WlXcPSeqK+9wYqcN4jL/5hWuTD2e24Sc23EqDVIr1ouzivi+g6A
-	 URYAPBXwgePgBi4r7RLLRjb+pf+SH3TXTDBPY+KeKZi6yrN0Zja9KwrzJqF/ZkmLWgP72
-	 9JTKv+dvHh4A9vfNkYtLEEJzc7D8GNquQrJlSzwL9R8eueqNfsM3X0Ma82SgfhpOhVw==
+	t=1797711424;
+	b=tgRCJzAqtm3cKM9MKqWor/lNOPVjjuP5UlXLBqPGUFzs3fn9NkvpktephvpRYJfAda12
+	 k3vFI8D+u8d3Jb+rX5KmLQMXQu2xj2fJBi2tNAdQ32ln7Dk94CLDYYr6tI6bP4ZigJp/I
+	 WQr1V6/pt12Wsbx6I+OVw+rt+JxEDWOqhv+IPA68wCoH+n9ce97X+7YmfrAyQpea4Cdr1
+	 Nold28goVvUTZuuQzyCLgsrFliE7U2QGHPzp6St6WL9y2EmPQpTOdGsHUVUtcosDuzb+q
+	 /oUwHYlM+csGHEw2Cel+odctoe9zt5HnMV7S4gV7NPBYLT1CLNc9R7WWpN1XCxEjMVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797711428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797711424;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=g24WtGjrDwtAbT8uVgDBZBS1sLTLPgEDLY0Nz8GJPNg=;
-	b=ssqOc9NvMAHou82hjngNelfJI6uBLGXu4lWKNiDGnYXL0foi179VhBSE9kPR8E3bVLos
-	 hyNDGxvqY3mldwHdxg8ojUC0O5Cl1ltpFUpv016RK7TzYQXmF531LvMDpoxXEm6IfYgxP
-	 tJ8wgJRlfwgAAMUw6GFfkDXSupiAPv8kLK8v1Htrol1/GoxTbIBlbLSrsXqtl27HnBqxm
-	 3h1Vw/gYZa+fF7e6ad+WGZVEHubBg1O+TyF5Nm/SXWI7bJuO7XMrSOtUT5kxp/TB7aOi7
-	 KXZ/djsmep8ckcn42TbYoymvIp2mQO7ML0HrCk3ITqRMoqNgzuKe/ejnyAWy+OdM5Ug==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=76GAa9vpZA7AmqBxDnVb5hV1UQuENm+iAie+/BCm7hs=;
+	b=LxJWs4GUD9WDV7d/13SS2iBGDOkE3paUTAR9RUXajWVUD8MtE3IqNIO5XQ6ga4IHqwUG
+	 qE2dRtbu3oO2XF4NW9TxRBYf6VUBe4buh3gfOC2v7eh5ekZwO89+R+L/7MrmeYlEYNkr1
+	 E9tsbjRbLAArNEC8FefaS611gaR4zE7BYYsnJFV/a0nj+3tjzZJMXxEH2c+YVxEuQxfsO
+	 OKJsMcFgi69n2HxgFrq0hCdxQYy7OCvg/OhOOaGATiGTGKTBPg9uiSR+A/2JDOD3siguw
+	 yW4rjvHPyitiC3a7gwCqGU1RjoQEgUomjQmYPH/rAt2q/WhiAs3yJG5M/yMfdT8Cbsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=tn61qEyr;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=O38o0uSk;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE0F0606A6B2
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 20:17:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE0F0606A6B2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5523606A332
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 20:17:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5523606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=tn61qEyr
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c530a7692bcso437981066b.2
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 12:17:07 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=O38o0uSk
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c516a192844so442935066b.1
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 12:17:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797711426; x=1798316226; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=g24WtGjrDwtAbT8uVgDBZBS1sLTLPgEDLY0Nz8GJPNg=;
-        b=tn61qEyrtlCPJzKB6iSO8LmXQZHhTXn0PZCxv2oa/GvqD0cUHRSqKvQ1mjtXqADqV8
-         OTtuNAuq8VqtAi1zLsBwkdQCiSqmHxJNem8ef11TBRLmvMO+c8gRIC/CkRTzNJ/dMDe+
-         IReXBlrO6mnlVo4cxeVTwICnFa88aD3DoxQFiXDRtcHTyRjB7ZPfBJBog3IkoiN9POVE
-         bVfp3OaNdkQU6+wzVRI/mT3ej2VTe0MKANFQlLDvnsBGTjaAcr3Q6xL8tDZv5hUgdQ1U
-         012ivUj9KZcB7XkM8s8i56Ks4LBOKj2e8Qe4mnoACKLrZhRexCGkLxkOESjkgSwS/tTv
-         p9dg==
+        d=bairaktaris.de; s=google; t=1797711422; x=1798316222; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=76GAa9vpZA7AmqBxDnVb5hV1UQuENm+iAie+/BCm7hs=;
+        b=O38o0uSko1o296cM+hXaQDuIu8qEc/l48wKCQXraNRFtfVUGDZcou1DOwq+OHQZLL4
+         WYSCjXR+MTc3bwJNK7MEWrk+c8OsYV/UcvfexaAB1JkQGH3ouBxivK3WhkjQeFvRFUhX
+         gPM3pB7lY7A3NWe3kWpegRvO+8HuLkQzjCGTbBu9oVCt/sJuIJ5sjmXf3r6WxgMmM7az
+         W+4/zoeRF9JVp24t+DpgmyXYd2M+9PQOqeNs2ItueNW9uv3MU3GowxvVz/a8QdwW8qY1
+         UL5wimUIrZIuGse5bK0RUReEN1KUmis2WWUPFi9iOkiVAYTbolqFaYL7IxvD3A/0pYPq
+         Dchg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797711426; x=1798316226;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=g24WtGjrDwtAbT8uVgDBZBS1sLTLPgEDLY0Nz8GJPNg=;
-        b=bpZZePOPy1F//eIKRSlATyPZgqKkMPFJN5qXIgVdcSFSab+LJZEfHqnkORIdSRdIwQ
-         0LmfzU2HASoY/zZjBHd9ZisyUTAovPxCpCWFPDPn5WVruPbirn3QLSb4VWqNh0X3+F9P
-         hvbPFRRZRrhI4LfUBEBHQou+9GPENy/Xc8hxbQHNQ+YJot5XuizAb2bMIqn0mt8g8cf3
-         igmB/rmOz+XNEcDeFh46e3DzQDSAWhgxOqqtwlEk74n3GMx7N7i0mzLn4/B6hf15z/9S
-         zYMzOumFSlXkiF/9P3HcEBj/KIBJuOoc3TMTjGJkrdbmFTTiSM/toUeDjSYm4oBEf9wa
-         aB0w==
-X-Gm-Message-State: AB4q+uFPl/8/MRX0oYfr+kD51wfp/uBeMOj7OIRmHLx6d+m4GoJ6UJKG
-	tqJnJroma0WVPnXapjBWiIV/NE6FQW+1W9wsn0tZ16K45A7/z3uJ3Cg0gxFP62S65+ioqbVPVJb
-	GuuNTLAez
-X-Gm-Gg: AZFdTZcDSWPHMgP0WKdVAX6K50dT9KXSKbgYG+rXNG14ZS1F2rUJPILAsAuP4jK9/lW
-	z7xH+BLquxsWSzmYAVUgBEl22cGkWtjmBeF0seWzUKWHJQsV6H7KvMHvdMxMSsjf4JWiYkhPA6J
-	zeGCNJ2EPdPHcG9CJb1KXGOuS0e4n36NNibG0nSyVuwqTeuiI/5YIRGydGRiOzD/d6ks5jbX6fC
-	OxXreLtd9xFcfkhZayH9YP3iebhO1jBIdAvnWQeh5bzclKrlRX3ZmXiedWu2DnzGZQ10bBt98g1
-	PSs+tCpRuQ+fykuxMQMxE2Qa0pcQnOFyKIP+SrzSrL6oi+pZakivzS/xyYlgqEKue0URvjkw+l8
-	NpIEBu0jCp3VmhJE5Zcl6BKoYKjsIkCVZ9JCGlLwqkq6NL0DYYPpAeYUHrhI1RJwPqfJu702Gs8
-	XUDqRsNKlKEZBvpGJfK9wRSiCVrMRkLvDZU2muL4lw3EZcLIy02zPMlDS/WWUuzdCEugnd33nER
-	teFbSo2BCN5vQc+JaCZtju+oKV644yRX7dfCJsfoxcGetAk4juOk94kxP/lfv+LCn9SQTZlKJyb
-	dRwiyFPfYmFLMFBYg78CoCQe9lRNYyZzjbpD2cEf+YXFgme3fQIMMYgncSpqnkYBTj4qRw6tKHF
-	FciAlfMGHXFqkR25MuGJMjWRIalVsj6c+j/SXwLV/jz8DwX8IEGGkpo60Aa3KIKPXEvmiaS5qa1
-	a7M6wOgh9q1uiULNMO2vXyO1bvL2e1RshdrA2XVcNmACWp6SvHuQFbK86Oe8a5a99HwGMbmzkx5
-	jQf/jsjCkONIy2NST5+mZ9LOBVnEw/EcW22nGUGf3CgaXuKVU2u5EF1LxVbcn4oITThIW6vA8tO
-	Y95Obo3u/fo/3pIcoE18G6uHara/du2KRAQ=
-X-Received: by 2002:a17:907:9688:b0:c40:5ee3:8698 with SMTP id a640c23a62f3a-c599c6df0damr125407766b.31.1797711425068;
-        Sat, 19 Dec 2026 12:17:05 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797711422; x=1798316222;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=76GAa9vpZA7AmqBxDnVb5hV1UQuENm+iAie+/BCm7hs=;
+        b=p5ts9iU9/M+m8x/HabYTKGw7zwt749lteULfy9RpX69mNuM1kPhO43Lz5YwjjJNHtx
+         bW2jZrsv+zpSpVxKl3iXXna7bPcxCB5rJlwI7pZkVmaTifAvFsaoNBgYWDHuOwc/VR2i
+         U3JlwcpiGwLGj1xw4xXGMD/kN9dQCyq8erbC26ZonGEVmaS0G6meVPC9JXQXDCbX7Pnk
+         1aSxzlCt/2YrApHGg6bE6qnnLBkgLXO/S/56d6j4373nmdX3c5MZkdow7799+9GKbDQC
+         41jhvnHpeuhmOcqfO9jAlRT8kP/HK0l3j5rxStrc/CPA3E/VDzXvn50z24TAsneaxuRJ
+         OrcA==
+X-Gm-Message-State: AB4q+uGSOoFsfckXvHo4n200asTSfvnPIGd7uD4tpthTwL5B0qMv7oMv
+	EedeMexWqjS+GlY9q8bNRJshlTIiJkdhiRVYeepmPNnlBuzXqwYSil0GyIw1FWbKqAEUyF2JCWs
+	bZpW6ZNSj
+X-Gm-Gg: AZFdTZcp4XnQ1k9O376PMP9NdeqAhvIAEBeP77iakAcJ+KO1kzVCZYnjkLkdUoc3Lt3
+	yhil6FbUHJuYtFuBL7dZ/Ct2+xpfeCC+Kp1lggARgQwsvE1zJvAWSH0xQoGXlan+lD3QtPa6nqH
+	AJfk2NnyihGzAHg+bFZY1r9vc00LmS/vI6mGj3LCY+r+PuQCD+pCpj6G//hJB65Ssf4UyD9hNf+
+	GjHnpOu6G2ZDd4QIAQgYlrNECqKhik0k4Ignrf6sUNv+jl/n7gVPKhBS/rpkv08I1qc6lGzrQE2
+	sBGArte6fEeqoIwjdp63WTAy7Vx6Mm26YtI8cm3W7dEIWrKYGtNScxBpVOAhnweDZ4iO1qUl92/
+	AvO2HdZRwTo5q3Pk1RUFSrLx/HaBHoVU9a2+MkV52+ziZpLLc97Zpoingmz6TGbqfof1vIPRAdd
+	VxiL0ZxFh9CPtZeNWskSM7bK0vmFgci9CTxm63Q2K4QlJwf2y/Ry2KklARMF0HYut5vSc7pu8YG
+	+EBFs7IuGMioxFjtLJpHqUA+WEwkFORgQvKDsR606UuKsmcOmAoxMoq/5qPDLZcHsKn0kUL8g0m
+	fQGdnZKNGYE8mXgINs0CwGpnrrfDAwRE3J5QaNFtA9qBheSAZ1e4iC3Vc5byQ/iqvdTvTqEGMlR
+	DVelvS7iAhq9QvaSoBhXN4ywAfZoqKQ2aRP7jetXcCY7Maq80biB2uPAWa81MuayGrwT1H63dNR
+	pXP+zx2zy7fJdH0coo85abF5KAb4EdWIKZSLw4YJOhk8EJiXY6ijWu2GPADqR7zcxcEcxPDXs3S
+	8difTfskLa2OMHFIB7hiB6m9oeYrEE7R1hbNoSKsEl4KkjNL7HWjl7U140A4g/bEh+yVzeLSQg/
+	26Yzx7nxDkYuza5Evdk0W27/SM4xqDfKdg==
+X-Received: by 2002:a17:907:1610:b0:c52:bd88:642d with SMTP id a640c23a62f3a-c599c6e3f3fmr140773166b.22.1797711421955;
+        Sat, 19 Dec 2026 12:17:01 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([185.152.146.51])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a633975sm58060866b.54.2026.12.19.12.17.04
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a633975sm58060866b.54.2026.12.19.12.16.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 12:17:04 -0800 (PST)
+        Sat, 19 Dec 2026 12:17:00 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: netdev@vger.kernel.org,
 	linux-hyperv@vger.kernel.org
@@ -108,12 +106,10 @@ Cc: haiyangz@microsoft.com,
 	ernis@linux.microsoft.com,
 	stephen@networkplumber.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net v3 2/3] hv_netvsc: keep the RSS key across an attach with one channel
-Date: Sat, 19 Dec 2026 21:17:00 +0100
-Message-ID: <20261219201701.1672758-3-julius@bairaktaris.de>
+Subject: [PATCH net v3 0/3] hv_netvsc: fall back to one queue when a sub channel fails to open
+Date: Sat, 19 Dec 2026 21:16:58 +0100
+Message-ID: <20261219201701.1672758-1-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261219201701.1672758-1-julius@bairaktaris.de>
-References: <20261219201701.1672758-1-julius@bairaktaris.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -125,76 +121,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 17d912568984 ("hv_netvsc: Fix hash key value reset after
-other ops"), netvsc_attach() programs the RSS key that
-netvsc_devinfo_get() copied from the old rndis_device. Every attach
-allocates a new rndis_device with a zeroed key, and the key is written
-only when RSS is set up, which an attach with one channel never does.
+When a netvsc sub channel fails to open, for example when its order-8
+ring buffer allocation fails in a guest with fragmented memory,
+rndis_set_subchannel() treats it as open and the next MTU change, down
+or channel change hangs in netvsc_wait_until_empty() with RTNL held.
+WSL 2 users hit this when the host changes the MTU of the guest NIC
+(https://github.com/microsoft/WSL/issues/41622).
 
-So after "ethtool -L eth0 combined 1", "ethtool -L eth0 combined 4"
-gives the host an all-zero Toeplitz key: every flow hashes to the same
-value, and all receive traffic lands on one queue.
+Patch 3 records which sub channels opened and falls back to one queue
+otherwise. Patch 1 makes the channel count, the NAPIs added for it and
+the XDP program references held for it agree wherever the count is
+lowered, which the fallback relies on. Patch 2 keeps the RSS key across
+an attach with one channel; the fallback, which keeps the channel
+maximum for ethtool -L, is a second way to that state.
 
-Start every rndis_device with the key of the device info it is created
-from, and give the device info made at probe netvsc_hash_key.
+Tested on WSL 2's own NIC, with the patched driver loaded as a module
+on the 6.18.58.1 WSL kernel (16 channels), 3 runs per case. With
+fail_page_alloc making 6 or all 15 sub channels fail to open, the device
+ends up with one queue and an RSS table without entries for missing
+rings, and ethtool -L raises it to 16 and lowers it to 1 again. After
+ethtool -L combined 1 and back to 16, the host gets netvsc_hash_key. An
+XDP program attached while sub channel setup is pending is freed after
+an MTU change or after the fallback.
 
-Fixes: 17d912568984 ("hv_netvsc: Fix hash key value reset after other ops")
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
-v3: new patch (Sashiko on v2 2/2)
+v3:
+- netvsc_detach() drops to one channel when open_chn is below num_chn,
+  not only when cancel_work_sync() returned true; it returns false when
+  subchan_work was running and failed rtnl_trylock() (Aditya Garg).
+- netvsc_drop_channels() also puts the XDP program references of the
+  channels it drops, which a program attached while subchan_work was
+  pending leaked on every path that lowers the count (Aditya Garg).
+- netvsc_drop_channels() lowers num_chn before it deletes the NAPIs and
+  waits for one RCU grace period for all of them instead of one per
+  NAPI (Sashiko).
+- New patch 2: keep the RSS key across an attach with one channel
+  (Sashiko: all-zero RSS key after the one-channel fallback).
+- Comments that repeated the commit messages are shortened.
+- Rebased onto net 8873630a6911.
 
- drivers/net/hyperv/hyperv_net.h   | 1 +
- drivers/net/hyperv/netvsc_drv.c   | 2 ++
- drivers/net/hyperv/rndis_filter.c | 4 +++-
- 3 files changed, 6 insertions(+), 1 deletion(-)
+v2:
+- New patch 1: delete the NAPIs of the channels that a lower channel
+  count drops, and fill the indirection table once the count is final
+  (Sashiko: NAPIs above the granted count never deleted).
+- Record which sub channels opened in netvsc_sc_open() instead of reading
+  the vmbus channel state (Sashiko: use-after-free in
+  rndis_subchannel_opened(), false match on the primary channel).
+- When a sub channel opened, set the device up again with one channel,
+  which closes the sub channels that opened, keeps the host's channel
+  maximum for ethtool -L and gives an indirection table for one queue
+  (Sashiko: ethtool -L cannot raise the count, stale indirection table,
+  opened sub channels left open).
+- Set the real queue counts to 1 whenever the device ends up with one
+  channel.
+- Rebased onto net 3e1ea6f1406f.
 
-diff --git a/drivers/net/hyperv/hyperv_net.h b/drivers/net/hyperv/hyperv_net.h
-index c6033c4a8fb64..9edff5e054dbe 100644
---- a/drivers/net/hyperv/hyperv_net.h
-+++ b/drivers/net/hyperv/hyperv_net.h
-@@ -170,6 +170,7 @@ struct hv_netvsc_packet {
- };
- 
- #define NETVSC_HASH_KEYLEN 40
-+extern const u8 netvsc_hash_key[NETVSC_HASH_KEYLEN];
- 
- struct netvsc_device_info {
- 	unsigned char mac_adr[ETH_ALEN];
-diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
-index 2a218ef856710..ab9f13d7b6211 100644
---- a/drivers/net/hyperv/netvsc_drv.c
-+++ b/drivers/net/hyperv/netvsc_drv.c
-@@ -960,6 +960,8 @@ struct netvsc_device_info *netvsc_devinfo_get(struct netvsc_device *nvdev)
- 		dev_info->send_section_size = NETVSC_SEND_SECTION_SIZE;
- 		dev_info->recv_sections = NETVSC_DEFAULT_RX;
- 		dev_info->recv_section_size = NETVSC_RECV_SECTION_SIZE;
-+
-+		memcpy(dev_info->rss_key, netvsc_hash_key, NETVSC_HASH_KEYLEN);
- 	}
- 
- 	return dev_info;
-diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
-index dc0ec780b068c..bb0fde6487f85 100644
---- a/drivers/net/hyperv/rndis_filter.c
-+++ b/drivers/net/hyperv/rndis_filter.c
-@@ -52,7 +52,7 @@ struct rndis_request {
- 	u8 request_ext[RNDIS_EXT_LEN];
- };
- 
--static const u8 netvsc_hash_key[NETVSC_HASH_KEYLEN] = {
-+const u8 netvsc_hash_key[NETVSC_HASH_KEYLEN] = {
- 	0x6d, 0x5a, 0x56, 0xda, 0x25, 0x5b, 0x0e, 0xc2,
- 	0x41, 0x67, 0x25, 0x3d, 0x43, 0xa3, 0x8f, 0xb0,
- 	0xd0, 0xca, 0x2b, 0xcb, 0xae, 0x7b, 0x30, 0xb4,
-@@ -1492,6 +1492,8 @@ struct netvsc_device *rndis_filter_device_add(struct hv_device *dev,
- 	if (!rndis_device)
- 		return ERR_PTR(-ENODEV);
- 
-+	memcpy(rndis_device->rss_key, device_info->rss_key, NETVSC_HASH_KEYLEN);
-+
- 	/* Let the inner driver handle this first to create the netvsc channel
- 	 * NOTE! Once the channel is created, we may get a receive callback
- 	 * (RndisFilterOnReceive()) before this call is completed
+v2: https://lore.kernel.org/all/20261218155018.993217-1-julius@bairaktaris.de/
+v1: https://lore.kernel.org/netdev/20261114220358.5429-1-julius@bairaktaris.de/
+
+I used Claude (Anthropic) to help write these patches.
+
+Julius Bairaktaris (3):
+  hv_netvsc: delete the NAPIs of the channels a lower count drops
+  hv_netvsc: keep the RSS key across an attach with one channel
+  hv_netvsc: fall back to one queue when a sub channel fails to open
+
+ drivers/net/hyperv/hyperv_net.h   |  6 ++
+ drivers/net/hyperv/netvsc.c       | 69 ++++++++++++++++++-----
+ drivers/net/hyperv/netvsc_drv.c   | 94 ++++++++++++++++++++++++++++---
+ drivers/net/hyperv/rndis_filter.c | 54 ++++++++++++++----
+ 4 files changed, 188 insertions(+), 35 deletions(-)
+
+
+base-commit: 8873630a6911df9962469a69b7f36a73fb1a27fa
 -- 
 2.53.0
 
