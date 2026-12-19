@@ -1,74 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797708639;
-	b=NK0Mvhzs2iRR9ybJHM/K235+54BodM2q+IkvV5OLONa0p7iXXXUeSmiumkaK67vZfcKB
-	 v/Vp/2tEnV+QyT4IJgiQGkQpef6du5Zmb6gRxeSgfWF2wVsKEj8IsVCQ9JqdzlGZW2hk9
-	 qpBrZ3+esWEabBMt4dgm4D6KX2XznJJPJX0ROH3ZTL8V4h6r7yySCpkHLtYsoYBeC02ra
-	 sc1Cbm+0Zg79IVYnxR92VxY4W7w9mbJrGqFmARyxhsgnL15DefbZdhclOq7xmwf0J37jQ
-	 ph7MqQJxe6FJRlC1OyhOzeufOhDmmJbAhfEM/cfeDnKAa8ksRTTES3jfQrDn4NG9VgA==
+	t=1797709191;
+	b=lmOkyXNR7IS1lDXXE5zysjXHCrF9Aolgg2npKzdP7dE27bFS/WSQ51bwrIhopqGHE9/v
+	 5/QIvixcNSZNLXdTcXVY+s/r243b2rr6Zax4wATYNr75lJkt1X2lMxDHkIK5vMhOO4D8z
+	 1eqORRcafq4qABrrckJAO1J8XJYQaB3gtxy5bOIhqO2iHOLxuOoVNSPFnPYZ0Ng1FfgDG
+	 IWFFH7kFtbir6CVto66jhad/ah2u2psPs5jULxsBs0zYu1M8MbyYmEHunc3gGyvV+sAa6
+	 VeCSrFLEDKwHRYv6c7NvEB0Mf8uKGwoYBDPutbwwm5fCXPLLHbEcfEmoy2lHzJRteAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797708639;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797709191;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Content-Type;
-	bh=u8xIKCdxdsay37sMTFp3ztEgvz/dW4Jabta3cdzP0c8=;
-	b=IrUrYSmd7ujOqRfauc3wdsIZZJh9HHGo1sPZ/srKQb6DxrfHT1ltEVlbJysVOe0/lMO2
-	 BCob4Poq3DJeD5XkTuWdSNkpaRL0XZrDfemK9ZxHoNB2DcLbBhdHABu93vV0F1vu2EBoe
-	 hgB0BYKuahQ8UF6KEdlh2gItHAb6cVpLt4S3+ZPM2oPLz+qbiXoJ7ytsdKOsIFkwcsfDg
-	 GjtwK0ic/pCx6AZ+D4RJZCEPA0xiBjHUWopKQneoMfrFy84qwdQAhwJ7Cstd/Ba7JBiGP
-	 Rj4xNw8uC9vGpGtVon6bEZwVFMOMbukE3PSZRvyxhVYF+AJkwXg/xng4CGMf/DwnH2g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=M+38eVzIXNMLdyfYOevhJ4AXYWqsNXLC2gCJJCiwF3g=;
+	b=Ce0yFllobzdgdDqkYze9i7oMeAPaStadxO2jKVg0SK9fmJqbAy9WjWYq11q2GUOUH0vp
+	 AJM1cTw1e77lLR3UMzRRYM2CIdQsj53/kaD5FcjUm5pXY3ZVlyK3QsGAYMPqeTh7pVobV
+	 zz0w/hwdn1fB+fXJ0DT8cPGTh9KMZMWDIDx0HRE4M70dzFo0uD1A6tlw7QaAyjy1wLMAP
+	 IzvaEVU97p+zT2HAi+cXKcRle18OP6puu6PC8ePbk155Ky5zzwmFHHKi4qtBa+ThebhbU
+	 D/tdi9lzKZazNYZJl7toOCBKWU4Scsn+hwDCpfnQViMhaNywsdS/8T/5OMNZthsJo2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZTOcl9iT;
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oVuvHtMo;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D39B0606A32F
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 19:30:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D39B0606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0047B606A332
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 19:39:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0047B606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZTOcl9iT
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94cf0da7f56so750284585a.0
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 11:30:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oVuvHtMo
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38aa699ce1cso513832eec.1
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 11:39:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797708637; x=1798313437; darn=vger.kernel.org;
-        h=content-type:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=u8xIKCdxdsay37sMTFp3ztEgvz/dW4Jabta3cdzP0c8=;
-        b=ZTOcl9iTaVh7SKImAD9f6on5ax1UY27PJNQupH9lPHb0gv9yBMFBWpdVghkwxqQr+m
-         AL10spZA+XYj85RdO/eemtJJiDShA3kMZ97OpLYfu3GTuTbroBVjJiY6FJfPTMDwb2BG
-         bYJgyeP3+SpmMxBjEY2+KtL5UW7PIcOlN+MAPL4YrQQ5lJLZKwp96SzmroHUzFBeVQEJ
-         3cHTLB7n27FMSV9Bh9vwOTzT44MiJeB9iK8BS1BZrRe2sUVOONM1NyyxpLK9TDCFQ/DH
-         N74E0f5fGkp2FdIerdFFxFFMrx9nmcuPdJBNFenbJzt/qqRpFZ80YSMC+bIZTI/aCdi1
-         jOgw==
+        d=gmail.com; s=20260707; t=1797709190; x=1798313990; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=M+38eVzIXNMLdyfYOevhJ4AXYWqsNXLC2gCJJCiwF3g=;
+        b=oVuvHtMo2WFYJdPaxYESVAzMIrwbZWxr83OfUXPfhGBQuu3IxyKkWJmlzekscsh86K
+         EtssnM78cqDs54jNVbda2LAPBtWPhw6k8PTIaX+k432utKoblKXPO3PTbTMDuVSHwZ6+
+         GMjiNuF4aqiJMZ0uep/QmwH0blCcWcIGRJw3KzRRhgicJeF8pgjO1Qfz/biWcbMppq0O
+         YWPBPIDtPcALq2YANeB387KOWNa9RgeFIdgdZCNj2ZqF6ggstaLQvky4cRQKRmhGABov
+         dHsad2NAe40grVMBmFe7XQxuDkMVHrfLLmhFuyBmMa3sSccSgImCboJChE3yzAG0aYwN
+         enVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797708637; x=1798313437;
-        h=content-type:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797709190; x=1798313990;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=u8xIKCdxdsay37sMTFp3ztEgvz/dW4Jabta3cdzP0c8=;
-        b=UG3D4Ry7BdJfSHJxbyYaqsZbdmqCC+swrpcDaxq3Cvr3KS5HqX1eS1PaULN74ousEv
-         izOZGZEPpfiQ5R2IkLUlOfLs5cO8vBYKZHZKogg1IWUxX7XpYhqD0yIy7Bm9PCN0dNbb
-         HdBbhee2gmI2L44aPpoMvOZu/+shCJ3HFyMN26byZSZKZ3euzVoJdd6tspsse9xUGbo+
-         MX8rRZlfS7onozXZGapvS/UwMlx5IAJ9ifIuFOhb3r8W6O0sTIfPkQfE6G/grKRQHmHa
-         8kngGdIPa9e0P+HNFXTWVnP+Y0VkozUJZ6AOEGgu0NX5nR3zVCADBv4Y9rAkhnASpRjl
-         0K/g==
-X-Forwarded-Encrypted: i=1; AL+hErEBIO/lansHiRLLOZphWf0kjvmr5tLFrSHtlPOlDumJlvmxmnE9zn3fDF1XcEMMwUjwsSrDSK4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGbwZCXh+hjSoYDZTrHF/bZNqvXkFygrzyr8LyRleo0eFX7YoxY
-	ErtW5bvDl+U2/+Q8ljYjYxzi5KkvTa/hE5i+ipM+v7Hz9dHA1/1RkZy+Hq0khvSore5IUtW8u3p
-	qwEuepY8kCw==
-X-Received: from qknwb4.prod.google.com ([2002:a05:620a:4d44:b0:94a:ce95:3f95])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:28ce:b0:949:733e:ddd8
- with SMTP id af79cd13be357-951de5803c8mr466878885a.54.1797708636643; Sat, 19
- Dec 2026 11:30:36 -0800 (PST)
-Date: Sat, 19 Dec 2026 14:30:36 -0500
-In-Reply-To: <20261216065812.1788737-1-ansuelsmth@gmail.com>
+        bh=M+38eVzIXNMLdyfYOevhJ4AXYWqsNXLC2gCJJCiwF3g=;
+        b=P4iNfHz1UdAm5Sce7TKJY1dAcIwOEFecv/L7uBmiOHBSkYsSISeZ336t5Z389e1Seu
+         PzKhILydcVhEkr1BY8MTLADFvjPJAFZ+knWv5twvA3JpORxgZtZjoBRPLsp4ALvZWPpe
+         IeVhozjqZTc2+aq4pI/RvAtvz6Ta+3qbTHxvMtDcbL+4vRpgIjTbX9Jy6Sl9ObJQe5de
+         CkdDc5mbFu7wauCq+wYf+8iSfZuAsAR5CSZy1Mqh3h6pNU/tOS9HJZ6yGisKngRtbgcK
+         VkswlyCfp94+VFcIv5fclHspCJwtLA/07eLZ77sTZrM+FAWnebpW+CbwodfT/h8as1Q9
+         HcgQ==
+X-Forwarded-Encrypted: i=1; AL+hErFD/SFJ09M8uIF/14BQHW26ztlA7yl2UO7TLVXSYFeI5HtZjr3j+7lK9npZIQpjZzy6O8rlzRk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIFDOtcN7tzSC+DO04+JGr3UQkHZy/9vAA2LcpnpTcZhQuh6tu
+	jxneUnZwi9A7l5QKwyjRGtlGhXv8l2K1U9FM4BrZ9quWm/RVJjZ5KhXd
+X-Gm-Gg: AZFdTZemHySkuYlL+2bPk/ZH4ecWVl3WjrJP5mEPu1nh9AIiumoc2xiSnmi67LK4Zpe
+	LkO65P0kEZ851LwxoomVi+c9BMztgVw41S4UuqSgVF8hKZlpXxTQeTkmWe5oUeJ4lUtBw7bjBxK
+	h1Z9Mq4zbaRUQVykde5JUiy0H2Wl0/hd4epdQjVDDUn4CzJjrMabTu3SYFd39yLU9eK3IxiWB6J
+	L6ot7RPrd+hLOyL7GBcCOMk9cGCF+LuKVIVr76iQcfpmdoiAhFRRU5fZyq40RXn0v1uFF38b/Ju
+	tNBqokyi//jfMZYjGYuL/ZAPwWK+006MYD3FPrEPUPuTIMtfyaUqspcBu/Hx+1CrmGUdLs3fEsT
+	gLvKKdCTx1nlwNslCiS8t5WmyG+nu2R1OWoRC5V2Vp2Oo44TusQroNRJakkbX2EdBK0DXUn8KwE
+	IDLl1tWbHwlC0CM72pen/JgIrSQfIqvlngLA0xkxTlcCipci6kqzNqptP2yTBFXJuXEgAGoqrlm
+	aH9XWoZpl/FSx/vztpU8BzGv3CYrEVWoUzG1fBKdFK9dJjgsGqq8FSVmqh06ht3SeMg1OYUpfz7
+	4lN+8UJImTcigro/fMXkSiqGHPlOAUWYyNwURgC1nhVIbueZTzAM40prqb6HVlTuK7gxui8SDCi
+	xV8IjjGUvd9T2vhzUb3UUd9s=
+X-Received: by 2002:a05:7300:4305:b0:386:5adb:ac29 with SMTP id 5a478bee46e88-38a9a0d3c54mr3744631eec.7.1797709190014;
+        Sat, 19 Dec 2026 11:39:50 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade2d5sm8049138c88.2.2026.12.19.11.39.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 11:39:49 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: KP Singh <kpsingh@kernel.org>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>
+Cc: bpf@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	co+c4bff1ab7d214997@bugs.sh,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>
+Subject: [PATCH bpf] bpf, lsm: Reject sk_storage helpers on untrusted hooks
+Date: Sat, 19 Dec 2026 11:29:14 -0800
+Message-ID: <20261219192910.1142731-5-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,129 +117,74 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261216065812.1788737-1-ansuelsmth@gmail.com>
-Message-ID: <willemb.4ab64c3db79e@google.com>
-Subject: Re: [PATCH net-next v8 0/7] net: phy: mediatek: calibration for AN7581/3
-From: Willem de Bruijn <willemb@google.com>
-To: Christian Marangi <ansuelsmth@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
-	Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
-	Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, 
-	SkyLake Huang <SkyLake.Huang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Joris Vaisvila <joey@tinyisr.com>, 
-	Ahmed Naseef <naseefkm@gmail.com>, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Christian Marangi wrote:
-> This small series adds calibration support for Airoha AN7581 and
-> AN7583 integrated PHYs.
-> 
-> The calibration logic is quite big so I decided to split
-> the driver from the mediatek one to keep things organized.
-> 
-> Minor change were needed and just additional symbol to use what
-> is common between mediatek and airoha PHYs.
-> 
-> I followed the naming pattern of mtk by calling the new source
-> airoha-ge-soc and related config.
-> 
-> The calibration use lots of static table and software calibration
-> at runtime instead of using efuse to calibrate.
-> 
-> There is one pecularity where some register and calibration needs
-> to be done on port0 first and then with the related port.
-> 
-> This is O.K. as port0 presence is mandatory for the functionality
-> of the integrated switch and it's assumed to be always present
-> on the MDIO bus.
-> 
-> MAINTAINERS is updated to reflect the changed code.
-> 
-> (this was tested from a long time and also verified by Airoha for
-> correct order of calibration)
-> 
-> Changes v8:
-> - Fix kdoc warning
-> - Make the calib table const
-> - Reduce too long lines
-> 
-> Changes v7:
-> - Readd missing patch for __mtk_tr_write
-> - Better handle EEE
-> - Better handle master-slave config
-> - Better handle locking on trasformer selection
-> 
-> Changes v6:
-> - Fix deadlock with phy_package
-> - Lock the bus when using the MMD package OPs
-> - Better clear and handle cross PHY register
-> - Fix non negative offset in calib table
-> - Add imply for Airoha SoC DSA driver
-> - Fix wrong documentation description for function
-> 
-> Changes v5:
-> - Add review tag
-> - Add additional helper for phy package
-> - Use __phy_package helper instead of phydev_p0
-> - Better use lock and unlock for phy package
-> - Configure base address for the phy package
-> 
-> Changes v4:
-> - Fix typo in Kconfig
-> - Prevent out-of-bounds for zcal_ctrl
-> - Protect concurrent rext_sw_calib_done
-> - Validate port 0 presence for calibration
-> - Correctly set shared local variable
-> - Use phy_package_init_once for shared tables
-> - Better handle early exit restore
-> - Better handle phy_select_page
-> 
-> Changes v3:
-> - Address comments from sashiko bot
-> - Apply review and suggested changes from Airoha
-> - Rebase on top of net-next
-> 
-> Changes v2:
-> - Split header register patch from cal_cycle part
-> - Fix missing EXPORT_SYMBOL_GPL
-> 
-> Christian Marangi (7):
->   net: phy: mediatek: export __mtk_tr_write
->   net: phy: mediatek: move MTK GE SoC registers define to dedicated
->     header
->   net: phy: add additional helper for PHY package
->   net: phy: mediatek: split Airoha code to dedicated source
->   net: dsa: mt7530: mmio: Impl AIROHA_GE_SOC_PHY for Airoha SoC
->   net: phy: mediatek: add calibration logic for AN7581
->   net: phy: mediatek: add calibration logic for AN7583
-> 
->  MAINTAINERS                              |    9 +
->  drivers/net/dsa/Kconfig                  |    1 +
->  drivers/net/phy/mediatek/Kconfig         |   23 +-
->  drivers/net/phy/mediatek/Makefile        |    1 +
->  drivers/net/phy/mediatek/airoha-ge-soc.c | 2065 ++++++++++++++++++++++
->  drivers/net/phy/mediatek/mtk-ge-soc.c    |  523 +-----
->  drivers/net/phy/mediatek/mtk-ge-soc.h    |  374 ++++
->  drivers/net/phy/mediatek/mtk-phy-lib.c   |   77 +-
->  drivers/net/phy/mediatek/mtk.h           |   16 +
->  drivers/net/phy/phy_package.c            |   61 +
->  drivers/net/phy/phylib.h                 |   82 +
->  11 files changed, 2701 insertions(+), 531 deletions(-)
->  create mode 100644 drivers/net/phy/mediatek/airoha-ge-soc.c
->  create mode 100644 drivers/net/phy/mediatek/mtk-ge-soc.h
-> 
-> -- 
-> 2.55.0
-> 
+sk_clone() runs security_sk_alloc() and security_sk_clone() before
+clearing newsk->sk_bpf_storage or initializing newsk->sk_refcnt, and
+sk_prot_free() runs security_sk_free() after bpf_sk_storage_free().
+bpf_lsm_func_proto() exposes bpf_sk_storage_get() and
+bpf_sk_storage_delete() to all LSM hooks, and
+ARG_PTR_TO_BTF_ID_SOCK_COMMON accepts plain PTR_TO_BTF_ID without
+PTR_TRUSTED, so calling them from those hooks hits uninitialized or
+freed socket state:
 
-This series fails to apply cleanly against current net-next
-(drivers/net/phy/mediatek/mtk-ge-soc.c:1179). Please rebase onto latest
-net-next and repost v9.
+  BUG: KASAN: slab-use-after-free in bpf_sk_storage_get (net/core/bpf_sk_storage.c:244)
+  Read of size 8 at addr ffff88800ee8e500 by task python3/127
+  Call Trace:
+   <IRQ>
+   bpf_sk_storage_get (net/core/bpf_sk_storage.c:244)
+   bpf_prog_1d4816f59791fee8_check_sk_alloc+0x43/0x60
+   bpf_trampoline_6442563747+0x65/0xfd
+   security_sk_alloc (security/security.c:4577)
+   sk_prot_alloc (net/core/sock.c:2284)
+   sk_clone (net/core/sock.c:2517)
+   inet_csk_clone_lock (net/ipv4/inet_connection_sock.c:1217)
+   tcp_create_openreq_child (net/ipv4/tcp_minisocks.c:550)
+   tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1700)
+   ...
 
-pw-bot: cr
+Add bpf_lsm_sk_clone_security alongside sk_alloc_security and
+sk_free_security in untrusted_lsm_hooks, and reject sk_storage helpers
+on untrusted LSM hooks and freplace extensions (prog->aux->dst_prog).
 
+Fixes: 30897832d8b9 ("bpf: Allow local storage to be used from LSM programs")
+Fixes: c0c852dd1876 ("bpf: Do not mark certain LSM hook arguments as trusted")
+Reported-by: <co+c4bff1ab7d214997@bugs.sh>
+Suggested-by: Kuniyuki Iwashima <kuniyu@google.com>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+---
+Context from prior netdev discussion:
+  https://lore.kernel.org/netdev/20261207171102.3101477-1-bestswngs@gmail.com/
 
+ kernel/bpf/bpf_lsm.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
+index ae23511fd811..3200f4b342f5 100644
+--- a/kernel/bpf/bpf_lsm.c
++++ b/kernel/bpf/bpf_lsm.c
+@@ -262,8 +262,12 @@ bpf_lsm_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
+ 		return &bpf_inode_storage_delete_proto;
+ #ifdef CONFIG_NET
+ 	case BPF_FUNC_sk_storage_get:
++		if (prog->aux->dst_prog || !bpf_lsm_is_trusted(prog))
++			return NULL;
+ 		return &bpf_sk_storage_get_proto;
+ 	case BPF_FUNC_sk_storage_delete:
++		if (prog->aux->dst_prog || !bpf_lsm_is_trusted(prog))
++			return NULL;
+ 		return &bpf_sk_storage_delete_proto;
+ #endif /* CONFIG_NET */
+ 	case BPF_FUNC_spin_lock:
+@@ -417,6 +421,7 @@ BTF_ID(func, bpf_lsm_namespace_init)
+ BTF_ID(func, bpf_lsm_namespace_free)
+ #ifdef CONFIG_SECURITY_NETWORK
+ BTF_ID(func, bpf_lsm_sk_alloc_security)
++BTF_ID(func, bpf_lsm_sk_clone_security)
+ BTF_ID(func, bpf_lsm_sk_free_security)
+ #endif /* CONFIG_SECURITY_NETWORK */
+ BTF_ID(func, bpf_lsm_task_free)
+-- 
+2.56.1
 
