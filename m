@@ -1,79 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797645033;
-	b=P8E8/T3zjR6+8KVhhyVLMzuoxRmmEnLn1w/zjJQdui3YxzWprnGMhdHnIT0bFZNF6ulW
-	 Psw+U/V+Vs1xh6hbycXgR3ZxVGnA9i7Cq3oLcyvpffCK07ItYTTItTuWaR7CRd0ZUnEje
-	 O1vFyFhptu428Dlu3qFhTcOyNWxXWB5R48DmbAHVuQaZQqxTbSWHcpWqeIq3ytqDz2+S0
-	 L4vVKfrtyU19PzKYDrkU+91lG7o1tAEU3rqCcdje7o4HlXyBv+NlsiHm/eoZatP9VtYp8
-	 ds+TRTzr1IpuVbjrAIsZO+2phlPG4nr1j66X3oHHfxLkvQaCdcnnadGHJo8Gd7pbMkw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797645033;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6MX8icFFuUN4NKbUEYkBXdMnM7mEXaFym94Md7SYWVc=;
-	b=Fe6E1+6fObCtjNSZEr1tScpog2YgyAuWcrYWj42Y6KfNwY1cf8CbISLPXIAeszs3J5+m
-	 gL2VBnZiVlbZlWE+QP5rD6uesLhZ9cv3iOYHFppfKLmq1P5S5QuryZWnZIlwRxsxJssIo
-	 i58+hV5HT9jk9pi+oLFCPh1UmH4g8zoVo6mzyQSuSP74fcbGvbcF5ODOp3EsBIxLuGS0P
-	 dK2TFXbkfFhQoSq3vdvzSnixO/I8L2R6DOnTaRcHxxi2Lw0iziZYWmVSHbEdCrbEkHkGl
-	 Fodh2+YkIWmV5XkDfHCHSUEOpwr/utIxeFtE1MZfbH0VEbXmR9n4Tw2DqE5SDfinMYQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nXEGSCio;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B25E1606A32D
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 01:50:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nXEGSCio
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797645033;
-	b=JVHEpXVvIbQoWBbXNrDZaJWMrZu8DUoaNJLctQQezJKRYz5w1L7eMZDoW9d/rSne63CW
-	 M/LSUrAGfKVbDdYhrLSodKUu3bprReKapaJlhc3M1M2cY7vFzLe2g5wzQna0QlHWjoJeB
-	 DyNshoveXjBxLvODd7x8onJDazgXVqlDJKr/A4E43zVuzP8lFl87w14VGkwZtFsfHWOwP
-	 Oxblz/fOM5yy86A7QbkKC7gWcSYuc+5Y6rt7SchLLspcDqp1nonkBgsKO3NwsDnx645lV
-	 tY/7VeVjSKm+31ZOfHlp0/BiYYqOmKegnbw3CpLVcnOUdFl6n61xJGCrLXy+hTTQT9A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797645033;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6MX8icFFuUN4NKbUEYkBXdMnM7mEXaFym94Md7SYWVc=;
-	b=HKlnod0pq82LivvBTNHheUftUkHdmWRb+e3+qRfZcqiTnu4l4K3xuSlG/6GEXpxbH2Fc
-	 FfN3WeP7buOZDsMLjN54UUPILi52Yfh88nGBOGaWUeNuIN8iG/aaZ/ht8Qdq6vafspRzD
-	 hA66CQgqDxohHQPi/1t5u8jLJjsQRyiTCiLHX8EXx+KhQwmo/AS/9jmQw5fiLsxM299jO
-	 HXMMT4CG6HqYNkkKgXqDmfGrq+mAtSNQdt3P56sjgWrVbU1PHvnCog1zYT/FR9XMIpZ0H
-	 NoPR6vDB1YcGaN79MUvJL7msYy4HYuAaLLeTTWj1w7XuI6m5euRUebnB/t0VAn0Sg4g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797645598;
+	b=wr7RCw9m7Mk9nT/iSPaz676wC77gSW9vZ0PJWYF84XNh1X0zEffMW75l6sqfNYDmTYGq
+	 eHixvuvCPW1g3zmSsqiD3tS3u1A6g6Xj+lFmU2atmNUC8d/EO5Nfb7DZqAwX61/ofulP6
+	 rrHUk+sgNZcSefaNb+bF9IwLSKRYp+IPMGDx2i1INDvA10EkxoIl1lZIUD3ryoeQRStgb
+	 ch/Qgln2rCi5F6l67LWzEk6vxDBRCosO/lvJeoEyr4FOdqx6s2WH674whU9FUl9P59aCj
+	 18vWt+091v9VZNaTBXbqSK/wCe53RkCbG43f+1v9g9Tdd+qko8XY6WqThVLER8d3lJg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797645598;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=AGLVgV0Trs8X2ZZvJzRSf8DrdCxfrmtUV/XZBSM3IIk=;
+	b=YVdbDfr/3cICZGOJP7OdrRKi0eHCYsSYqnnfm9OPKVHZcta+AzGtNQuBg/l+RXwgn8Ai
+	 bUPkjyZxHmu5U5oj7Q+yFxboIHx/PBiDIFOnDvCH9gTND2lLm6ldJYpJkG4UKSCp1ESjV
+	 u4b/BNDJVDMGkWAT9XtPLJSQBgRWg78Ts/WUBhKF0UWZwNqBfPZObfB9DFXy6RKUrBHcS
+	 xdt+4Z+kYkbIwhdmUxaLdBLvKs1hETYb0HTb/kOc4yKsuNcLNQliHr5IMicNtXS0wpaRU
+	 bFDOtBkvS1Ty7Bz1JxVehA+jz35bsjf56ctNg03o2UHrozUai4iwVJofodvHtTgof0w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HN3rqv+A;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B00DE1F000D9;
-	Sat, 19 Dec 2026 01:50:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797645033;
-	bh=6MX8icFFuUN4NKbUEYkBXdMnM7mEXaFym94Md7SYWVc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=nXEGSCioqs/BYjVNKqPDfcIMs/uzPIRlg19bojqFUHCsSfBUBuS88URexZlY74zzq
-	 YUisr+TeFRWpPqZ4A/ToW3fWg3WUlFBL3ik85fGpC3LrrJ/T92zN+eK6bNJ72tLiiV
-	 EzZ1i6OzdAd/Fgi3fvKiiECNRChHjYHwk60mXG0lxe7UEjQunFhPR1htH0G9SrI+Do
-	 ttjR47HN4uo5dmsYBmQf0FfZZoQX5Ibie3CWJmpe26wC5jDbeN+8Q4Raa4hE68rhIH
-	 XmTf2kj7TI86DTsnlht3tWug0uIKIzDpmjB3prxXVap0LzZilpgVCgUpLp4sTd4yU9
-	 i2oqFUob2B/gQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0A3D65566B;
-	Sat, 19 Dec 2026 01:50:32 +0000 (UTC)
-From: Dawid Czaja via B4 Relay <devnull+czaja52.gmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 02:49:03 +0100
-Subject: [PATCH net v2] net: phy: air_en8811h: keep CKO state per PHY
- across MCU restart
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F5F5606A32D;
+	Sat, 19 Dec 2026 01:59:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F5F5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HN3rqv+A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=AG
+	LVgV0Trs8X2ZZvJzRSf8DrdCxfrmtUV/XZBSM3IIk=; b=HN3rqv+AFbSJ364J6p
+	lhWngGCtPVoKQsY0pstVoIfilq7TDYKKZHAy9+C9q+kh3UwpK3pIGj+Dv37goQ06
+	Sx32yOTXfBMyzZoNVAZ12K3Qtmai7nFR/uLpGA9Dh0JvthTv41l78OsMCqpNVJTE
+	jZtzZ/kZxlDS4/7iSK+zsGbas=
+Received: from 163.com (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDnL4XK5CVrChg6QA--.5000S2;
+	Sat, 19 Dec 2026 09:58:35 +0800 (CST)
+From: XinCheng Wang <guomin16600@163.com>
+To: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
+Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+	Liu Haijun <haijun.liu@mediatek.com>,
+	Ricardo Martinez <ricardo.martinez@linux.intel.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Shuo Qin <23159100078@stu.xidian.edu.cn>
+Subject: [PATCH net v2] net: wwan: t7xx: Serialize FSM notifier callbacks with unregistration
+Date: Sat, 19 Dec 2026 09:58:34 +0800
+Message-Id: <20261219015834.255461-1-guomin16600@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,324 +72,133 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-en8811h-cko-v2-1-0f43d974d4d8@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/22NwQ6CMBBEf4Xs2RraKqAn/8NwoMsCq9KaFomG9
- N8teDVzmsnMmwUCeaYA52wBTzMHdjYZtcsAh8b2JLhNHlSuCqnyQpCtKikHgXcnEMvuqFppOq0
- hLZ6eOn5vtCtYmqD+heFlboTTyllrA4fJ+c/2Ocut/Bc/S5FkNJZtdcD8ZC792PBjj26EOsb4B
- exF/669AAAA
-X-Change-ID: 20261206-en8811h-cko-cc7f52d1bf33
-To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, Lucien Jheng <lucienzx159@gmail.com>, 
- =?utf-8?q?Bj=C3=B8rn_Mork?= <bjorn@mork.no>, 
- Dawid Czaja <czaja52@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797645031; l=10146;
- i=czaja52@gmail.com; s=20261206; h=from:subject:message-id;
- bh=cg7WV8Zm5uxB7Rbx2DKyNT5+YeJBf1MLlhJ/KUzc+ns=;
- b=e8hMpIs2vsGz0DgLkWc67tsRIguFe0MLSgaVchPAX0wU9kaD7hg6c5kxnBNvrfmkAHagbmOb3
- qGyNnCf4UbgD+0X/HgnZtpuSlnxonVBS20v/VwNdK8kq3jujuhsTXIo
-X-Developer-Key: i=czaja52@gmail.com; a=ed25519;
- pk=qSPf+kCeNzGA4u2826SQnm52MisXwixIIYOVeW2J54w=
-X-Endpoint-Received: by B4 Relay for czaja52@gmail.com/20261206 with
- auth_id=1763
-X-Original-From: Dawid Czaja <czaja52@gmail.com>
-Reply-To: czaja52@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnL4XK5CVrChg6QA--.5000S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Gr1UZF4xJr15Ww4UKF1ftFb_yoW7GFW7pa
+	95G390gFWkZ34UWa1jqF4I9F1UW3yDWF17Wry8K34rArsIvry3K3ykAry5JFWrtrZrWrsx
+	Z3yjqrnxAayUCw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jjwZ7UUUUU=
+X-CM-SenderInfo: 5jxrzxbqrwliqq6rljoofrz/xtbC6wyQVmsl5Mxu2gAA3z
 
-From: Dawid Czaja <czaja52@gmail.com>
+fsm_state_notify() drops notifier_lock before invoking a callback.
+This allows another thread to unregister the current notifier while
+the callback runs. When the list walk resumes, it can follow the
+next pointer poisoned by list_del().
 
-en8811h_suspend() and en8811h_resume() call clk_save_context() and
-clk_restore_context(). These walk every clock registered in the system,
-not only the CKO of this PHY, and are meant for the late stages of
-system suspend, not for every PHY suspend and resume.
+QEMU Q35 fuzzing triggered this fault during modem shutdown. If the
+wait for FSM_CMD_PRE_STOP times out, t7xx_md_exit() proceeds to
+t7xx_ccmni_exit(), which unregisters the CCMNI notifier while the
+FSM thread may still be running its callback.
 
-phy_attach_direct() resumes the PHY unconditionally, so on the first
-attach clk_restore_context() runs before any clk_save_context().
-priv->cko_is_enabled is still 0 at that point and the restore_context
-op gates CKO, on every EN8811H and AN8811HB in the system. On boards
-where CKO of one PHY clocks another chip, that clock disappears as soon
-as the first port is brought up. One example is the Zyxel EE3301-00,
-where the bootloader keeps CKO of the PHY at address 0xd enabled.
+Replace the spinlock with a mutex and hold it across the list walk
+and callbacks so that unregistration waits for both to finish.
+All callers run in task context. The CCMNI callback can sleep and
+does not modify the notifier list.
 
-The save and restore are there because the MCU restart in
-.config_init() turns CKO back on, even when the clock framework has
-disabled it. Handle that inside the driver instead: record the state
-the clock framework asked for in the .enable and .disable ops, start
-from the hardware state when the clock is registered, and gate CKO
-again in .config_init() if it should be off. Drop the save_context and
-restore_context ops and the custom suspend and resume callbacks.
-
-The root cause analysis, the change and this changelog were prepared
-with the help of an AI assistant (Claude, Anthropic).
-
-Fixes: 6b9c9def95cb ("net: phy: air_en8811h: Introduce resume/suspend and clk_restore_context to ensure correct CKO settings after network interface reinitialization.")
-Fixes: 0a55766b7711 ("net: phy: air_en8811h: Add clk provider for an8811hb")
-Signed-off-by: Dawid Czaja <czaja52@gmail.com>
+Fixes: 13e920d93e37 ("net: wwan: t7xx: Add core components")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: XinCheng Wang <guomin16600@163.com>
+Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 ---
-I reviewed the AI-assisted analysis and change and ran the tests
-below on my unit.
+v2:
+  - Describe the race with unregistration before the reproduction
+    details, as suggested by Loic Poulain.
+  - Add Loic's Reviewed-by and move the AI disclosure to Assisted-by.
+  - No code changes.
 
-Tested with this change backported to an
-OpenWrt 6.18 kernel on a Zyxel EE3301-00 (Airoha AN7581, two EN8811H):
-CKO of both PHYs stays enabled after the ports are attached and after
-two link down/up cycles of each port. On this tree the change is
-compile-tested (arm64, W=1). AN8811HB is compile-tested only.
----
-Changes in v2:
-- Drop the system-wide clk_save_context()/clk_restore_context() calls
-  and the save_context/restore_context ops. Track the CKO state in the
-  .enable/.disable ops and gate CKO again in .config_init() after the
-  MCU restart, so the state cannot go stale (Sashiko review).
-- New subject, since the patch now changes more than the first attach.
-- Link to v1: https://patch.msgid.link/20261206-en8811h-cko-v1-1-1b3c7d84c09b@gmail.com
----
- drivers/net/phy/air_en8811h.c | 111 ++++++++++++++++++------------------------
- 1 file changed, 48 insertions(+), 63 deletions(-)
+v1: https://lore.kernel.org/netdev/20261218013857.65431-1-guomin16600@163.com/
 
-diff --git a/drivers/net/phy/air_en8811h.c b/drivers/net/phy/air_en8811h.c
-index 81aa9df08de..84d56124909 100644
---- a/drivers/net/phy/air_en8811h.c
-+++ b/drivers/net/phy/air_en8811h.c
-@@ -12,7 +12,6 @@
-  * Copyright (C) 2023, 2026 Airoha Technology Corp.
-  */
- 
--#include <linux/clk.h>
- #include <linux/clk-provider.h>
- #include <linux/phy.h>
- #include <linux/phy/phy-common-props.h>
-@@ -894,10 +893,17 @@ static int an8811hb_clk_enable(struct clk_hw *hw)
+Built drivers/net/wwan/t7xx/ on x86-64 with W=1 under allmodconfig
+and allyesconfig. The fix has not been runtime-tested.
+
+ drivers/net/wwan/t7xx/t7xx_state_monitor.c | 20 +++++++-------------
+ drivers/net/wwan/t7xx/t7xx_state_monitor.h |  3 ++-
+ 2 files changed, 9 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/net/wwan/t7xx/t7xx_state_monitor.c b/drivers/net/wwan/t7xx/t7xx_state_monitor.c
+index 091d7cabd630f2b4607ceefb8fb43a2b0e29bd78..7c1dbd0db136f29ae120f4509e8d69eb7f0316c4 100644
+--- a/drivers/net/wwan/t7xx/t7xx_state_monitor.c
++++ b/drivers/net/wwan/t7xx/t7xx_state_monitor.c
+@@ -57,42 +57,36 @@
+ void t7xx_fsm_notifier_register(struct t7xx_modem *md, struct t7xx_fsm_notifier *notifier)
  {
- 	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
- 	struct phy_device *phydev = priv->phydev;
-+	int ret;
-+
-+	ret = air_phy_buckpbus_reg_modify(phydev, AN8811HB_CLK_DRV,
-+					  AN8811HB_CLK_DRV_CKO_MASK,
-+					  AN8811HB_CLK_DRV_CKO_MASK);
-+	if (ret < 0)
-+		return ret;
+ 	struct t7xx_fsm_ctl *ctl = md->fsm_ctl;
+-	unsigned long flags;
  
--	return air_phy_buckpbus_reg_modify(phydev, AN8811HB_CLK_DRV,
--					   AN8811HB_CLK_DRV_CKO_MASK,
--					   AN8811HB_CLK_DRV_CKO_MASK);
-+	WRITE_ONCE(priv->cko_is_enabled, 1);
-+
-+	return 0;
+-	spin_lock_irqsave(&ctl->notifier_lock, flags);
++	mutex_lock(&ctl->notifier_lock);
+ 	list_add_tail(&notifier->entry, &ctl->notifier_list);
+-	spin_unlock_irqrestore(&ctl->notifier_lock, flags);
++	mutex_unlock(&ctl->notifier_lock);
  }
  
- static void an8811hb_clk_disable(struct clk_hw *hw)
-@@ -905,6 +911,8 @@ static void an8811hb_clk_disable(struct clk_hw *hw)
- 	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
- 	struct phy_device *phydev = priv->phydev;
- 
-+	WRITE_ONCE(priv->cko_is_enabled, 0);
-+
- 	air_phy_buckpbus_reg_modify(phydev, AN8811HB_CLK_DRV,
- 				    AN8811HB_CLK_DRV_CKO_MASK, 0);
- }
-@@ -923,34 +931,16 @@ static int an8811hb_clk_is_enabled(struct clk_hw *hw)
- 	return (pbus_value & AN8811HB_CLK_DRV_CKO_MASK);
- }
- 
--static int an8811hb_clk_save_context(struct clk_hw *hw)
--{
--	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
--
--	priv->cko_is_enabled = an8811hb_clk_is_enabled(hw);
--
--	return 0;
--}
--
--static void an8811hb_clk_restore_context(struct clk_hw *hw)
--{
--	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
--
--	if (!priv->cko_is_enabled)
--		an8811hb_clk_disable(hw);
--}
--
- static const struct clk_ops an8811hb_clk_ops = {
- 	.recalc_rate		= an8811hb_clk_recalc_rate,
- 	.enable			= an8811hb_clk_enable,
- 	.disable		= an8811hb_clk_disable,
- 	.is_enabled		= an8811hb_clk_is_enabled,
--	.save_context		= an8811hb_clk_save_context,
--	.restore_context	= an8811hb_clk_restore_context,
- };
- 
- static int an8811hb_clk_provider_setup(struct device *dev, struct clk_hw *hw)
+ void t7xx_fsm_notifier_unregister(struct t7xx_modem *md, struct t7xx_fsm_notifier *notifier)
  {
-+	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
- 	struct clk_init_data init = {};
- 	int ret;
+ 	struct t7xx_fsm_notifier *notifier_cur, *notifier_next;
+ 	struct t7xx_fsm_ctl *ctl = md->fsm_ctl;
+-	unsigned long flags;
  
-@@ -967,6 +957,9 @@ static int an8811hb_clk_provider_setup(struct device *dev, struct clk_hw *hw)
- 	init.num_parents = 0;
- 	hw->init = &init;
- 
-+	/* Start from the state the bootloader left CKO in. */
-+	priv->cko_is_enabled = an8811hb_clk_is_enabled(hw) != 0;
-+
- 	ret = devm_clk_hw_register(dev, hw);
- 	if (ret)
- 		return ret;
-@@ -993,10 +986,17 @@ static int en8811h_clk_enable(struct clk_hw *hw)
- {
- 	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
- 	struct phy_device *phydev = priv->phydev;
-+	int ret;
-+
-+	ret = air_phy_buckpbus_reg_modify(phydev, EN8811H_CLK_CGM,
-+					  EN8811H_CLK_CGM_CKO,
-+					  EN8811H_CLK_CGM_CKO);
-+	if (ret < 0)
-+		return ret;
-+
-+	WRITE_ONCE(priv->cko_is_enabled, 1);
- 
--	return air_phy_buckpbus_reg_modify(phydev, EN8811H_CLK_CGM,
--					   EN8811H_CLK_CGM_CKO,
--					   EN8811H_CLK_CGM_CKO);
-+	return 0;
- }
- 
- static void en8811h_clk_disable(struct clk_hw *hw)
-@@ -1004,6 +1004,8 @@ static void en8811h_clk_disable(struct clk_hw *hw)
- 	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
- 	struct phy_device *phydev = priv->phydev;
- 
-+	WRITE_ONCE(priv->cko_is_enabled, 0);
-+
- 	air_phy_buckpbus_reg_modify(phydev, EN8811H_CLK_CGM,
- 				    EN8811H_CLK_CGM_CKO, 0);
- }
-@@ -1022,34 +1024,16 @@ static int en8811h_clk_is_enabled(struct clk_hw *hw)
- 	return (pbus_value & EN8811H_CLK_CGM_CKO);
- }
- 
--static int en8811h_clk_save_context(struct clk_hw *hw)
--{
--	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
--
--	priv->cko_is_enabled = en8811h_clk_is_enabled(hw);
--
--	return 0;
--}
--
--static void en8811h_clk_restore_context(struct clk_hw *hw)
--{
--	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
--
--	if (!priv->cko_is_enabled)
--		en8811h_clk_disable(hw);
--}
--
- static const struct clk_ops en8811h_clk_ops = {
- 	.recalc_rate		= en8811h_clk_recalc_rate,
- 	.enable			= en8811h_clk_enable,
- 	.disable		= en8811h_clk_disable,
- 	.is_enabled		= en8811h_clk_is_enabled,
--	.save_context		= en8811h_clk_save_context,
--	.restore_context	= en8811h_clk_restore_context,
- };
- 
- static int en8811h_clk_provider_setup(struct device *dev, struct clk_hw *hw)
- {
-+	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
- 	struct clk_init_data init = {};
- 	int ret;
- 
-@@ -1066,6 +1050,9 @@ static int en8811h_clk_provider_setup(struct device *dev, struct clk_hw *hw)
- 	init.num_parents = 0;
- 	hw->init = &init;
- 
-+	/* Start from the state the bootloader left CKO in. */
-+	priv->cko_is_enabled = en8811h_clk_is_enabled(hw) != 0;
-+
- 	ret = devm_clk_hw_register(dev, hw);
- 	if (ret)
- 		return ret;
-@@ -1314,6 +1301,12 @@ static int an8811hb_config_init(struct phy_device *phydev)
- 		priv->mcu_needs_restart = true;
+-	spin_lock_irqsave(&ctl->notifier_lock, flags);
++	mutex_lock(&ctl->notifier_lock);
+ 	list_for_each_entry_safe(notifier_cur, notifier_next, &ctl->notifier_list, entry) {
+ 		if (notifier_cur == notifier)
+ 			list_del(&notifier->entry);
  	}
- 
-+	/* Restarting the MCU turns CKO back on. Keep it off if the clock
-+	 * framework has disabled it.
-+	 */
-+	if (IS_ENABLED(CONFIG_COMMON_CLK) && !READ_ONCE(priv->cko_is_enabled))
-+		an8811hb_clk_disable(&priv->hw);
-+
- 	ret = an8811hb_config_serdes_polarity(phydev);
- 	if (ret < 0)
- 		return ret;
-@@ -1348,6 +1341,12 @@ static int en8811h_config_init(struct phy_device *phydev)
- 		priv->mcu_needs_restart = true;
- 	}
- 
-+	/* Restarting the MCU turns CKO back on. Keep it off if the clock
-+	 * framework has disabled it.
-+	 */
-+	if (IS_ENABLED(CONFIG_COMMON_CLK) && !READ_ONCE(priv->cko_is_enabled))
-+		en8811h_clk_disable(&priv->hw);
-+
- 	/* Select mode 1, the only mode supported.
- 	 * Configures the SerDes for 2500Base-X with rate adaptation
- 	 */
-@@ -1547,20 +1546,6 @@ static irqreturn_t en8811h_handle_interrupt(struct phy_device *phydev)
- 	return IRQ_HANDLED;
+-	spin_unlock_irqrestore(&ctl->notifier_lock, flags);
++	mutex_unlock(&ctl->notifier_lock);
  }
  
--static int en8811h_resume(struct phy_device *phydev)
--{
--	clk_restore_context();
--
--	return genphy_resume(phydev);
--}
--
--static int en8811h_suspend(struct phy_device *phydev)
--{
--	clk_save_context();
--
--	return genphy_suspend(phydev);
--}
--
- static void an8811hb_remove(struct phy_device *phydev)
+ static void fsm_state_notify(struct t7xx_modem *md, enum md_state state)
  {
- 	struct en8811h_priv *priv = phydev->priv;
-@@ -1581,8 +1566,8 @@ static struct phy_driver en8811h_driver[] = {
- 	.get_rate_matching	= en8811h_get_rate_matching,
- 	.config_aneg		= en8811h_config_aneg,
- 	.read_status		= en8811h_read_status,
--	.resume			= en8811h_resume,
--	.suspend		= en8811h_suspend,
-+	.resume			= genphy_resume,
-+	.suspend		= genphy_suspend,
- 	.config_intr		= en8811h_clear_intr,
- 	.handle_interrupt	= en8811h_handle_interrupt,
- 	.led_hw_is_supported	= en8811h_led_hw_is_supported,
-@@ -1603,8 +1588,8 @@ static struct phy_driver en8811h_driver[] = {
- 	.get_rate_matching	= en8811h_get_rate_matching,
- 	.config_aneg		= en8811h_config_aneg,
- 	.read_status		= en8811h_read_status,
--	.resume			= en8811h_resume,
--	.suspend		= en8811h_suspend,
-+	.resume			= genphy_resume,
-+	.suspend		= genphy_suspend,
- 	.config_intr		= en8811h_clear_intr,
- 	.handle_interrupt	= en8811h_handle_interrupt,
- 	.led_hw_is_supported	= en8811h_led_hw_is_supported,
-
----
-base-commit: eb71efcafb3c9422025a4c79fcb55afabd859e15
-change-id: 20261206-en8811h-cko-cc7f52d1bf33
-
-Best regards,
---  
-Dawid Czaja <czaja52@gmail.com>
-
+ 	struct t7xx_fsm_ctl *ctl = md->fsm_ctl;
+ 	struct t7xx_fsm_notifier *notifier;
+-	unsigned long flags;
+ 
+-	spin_lock_irqsave(&ctl->notifier_lock, flags);
++	mutex_lock(&ctl->notifier_lock);
+ 	list_for_each_entry(notifier, &ctl->notifier_list, entry) {
+-		spin_unlock_irqrestore(&ctl->notifier_lock, flags);
+ 		if (notifier->notifier_fn)
+ 			notifier->notifier_fn(state, notifier->data);
+-
+-		spin_lock_irqsave(&ctl->notifier_lock, flags);
+ 	}
+-	spin_unlock_irqrestore(&ctl->notifier_lock, flags);
++	mutex_unlock(&ctl->notifier_lock);
+ }
+ 
+ void t7xx_fsm_broadcast_state(struct t7xx_fsm_ctl *ctl, enum md_state state)
+@@ -629,7 +623,7 @@ int t7xx_fsm_init(struct t7xx_modem *md)
+ 	spin_lock_init(&ctl->event_lock);
+ 	spin_lock_init(&ctl->command_lock);
+ 	ctl->exp_flg = false;
+-	spin_lock_init(&ctl->notifier_lock);
++	mutex_init(&ctl->notifier_lock);
+ 
+ 	ctl->fsm_thread = kthread_run(fsm_main_thread, ctl, "t7xx_fsm");
+ 	return PTR_ERR_OR_ZERO(ctl->fsm_thread);
+diff --git a/drivers/net/wwan/t7xx/t7xx_state_monitor.h b/drivers/net/wwan/t7xx/t7xx_state_monitor.h
+index 6e0601bb752e51cdfc348e443a91c338964ccb0b..60480e168f5d7d30d4ffd83b48f283b91f7446ea 100644
+--- a/drivers/net/wwan/t7xx/t7xx_state_monitor.h
++++ b/drivers/net/wwan/t7xx/t7xx_state_monitor.h
+@@ -18,6 +18,7 @@
+ #define __T7XX_MONITOR_H__
+ 
+ #include <linux/bits.h>
++#include <linux/mutex.h>
+ #include <linux/sched.h>
+ #include <linux/spinlock.h>
+ #include <linux/types.h>
+@@ -94,7 +95,7 @@ struct t7xx_fsm_ctl {
+ 	spinlock_t		command_lock;		/* Protects command queue */
+ 	struct task_struct	*fsm_thread;
+ 	bool			exp_flg;
+-	spinlock_t		notifier_lock;		/* Protects notifier list */
++	struct mutex		notifier_lock;		/* Protects list and callbacks */
+ 	struct list_head	notifier_list;
+ 	u32			status;			/* Device boot stage */
+ };
 
