@@ -1,88 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797666496;
-	b=GKHVefIIWorIKrEz+aNm+R1yCMr2z0pUjRzJdMaYVeLgNt4XDCvWho9HQBERHXiztPCR
-	 biNfLmN52ULcc3ZYnFK+bG5oWvi0uI/mY6Uv9QdxoFxLoaS2aFUNve9dvnqFKXbJ1vx1w
-	 Ty9QSFmOHQU0QLRjtObn53F21uiG60pkvyK9aezKsJ4JcOUnR5MvhMwQuMoF1XN9wicai
-	 QftN9fD9E4i3GKKgOQRMU1aRIhQuKLYf2e6nw0Zm3AIy94DpWFYj0vp/mhQWyGB6Awwie
-	 0Y5vSwneFpi5LQhlQiFJQRT5En4tNftSG9Bo/HThzShR/JExX42x13lXYNxdeXxnR3A==
+	t=1797666766;
+	b=jWYoxUL9hBQWLD80v54ZUPQGLdXBi6hOb4A0SuudQky13UOnfOm4G8888NDtOBp/0B5k
+	 vCWnGLPDrBVHH2o+S/ZuRyD5OUYBXy8WakXUY5D2zaCtmEK51Tv5ctaAv1qDvNpWipK9y
+	 4GJmR5IOC9NVvbhPek2Wml+MwSn/GqDm8lWQyMVRG1pgKNf35fKo3Sq0Z6W4AeOOlO2hx
+	 S4HYbxdw0xWtc8ZUI86IyZiOTs9uOXefpsIn3Sqb959bPscQi8NF7IX9lEifxCzSW3fFd
+	 GeJjjrIL9kysXWR2Ldwlsk/jSUZ+1SzuXFOPuZEGyKPqJamSc5U6RDu7QeDicWPoB7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797666496;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Zc2sMgEGA5jyHd/SyDrJFgvNTEu6Rv2YcwkKPoMdIX8=;
-	b=bHjNzs25hM3IBYdSQxy41X4Uwpn+SY4gQwLY/A7kkmCYtPanpdK4li8M27N94lGD9mHj
-	 fvlYi5Jt+p+AiW/BxpwlKRuFxVuaWr3UgrkDSMzsYFMCUJ+Lvv+5K3WqN6N5QzfeFU+LA
-	 K75MpfkgmtFxkaYnl/Q+i50yD4JLFdOf42ppmiJUd6h7mNf5OdRbjuEIOvQmw5rNjkcrx
-	 IsxQ2AYl0dsPGrieAfIePqgQDjtHHQt3dWzrjEZ8NP0Vw4fDcwKXCLG3pXhmIGM5S6axL
-	 KpaIPgcH+8HMqJBYcn28DEFtJW0xeeDakPQu4FqdR7yC7/oQjEgzoW3gakrvwKews9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797666766;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=eEUpGBHRyddD8fsaCYDN7siyqU64Uz1qFQZl8PBEEkk=;
+	b=ujWGcZIVlFcIyVWTEy/pbhWzq/IBgwM4L00KQj7Os789+N5ApXrWBrOWjRvufk+m3sih
+	 MlqYC57i7/mOcHLSyxysITY/pzSKocV25AIqMCzi0KT9Zp5tUjCTld7v0RT3i/WCkC8Bh
+	 LpWlpjCUebmOSxN+vf9vdy7cC84JHaRoLCxuoIzYDOXQ24qUaT+HPjBtULIXfdg2gpVXL
+	 WcqHRDM51G8J9nKtscH2NRlDvoJiZCxkzOSusE+6253pdl7C9F5H1VkkjwHyk2I66OheN
+	 +1TzF5EocjmKbzplMf3LAsXdr7hULjCyg/lYIupkQ5+N5SR+Q/hu6Bg4H3q92szzTnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=Ic9HWTf0;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="fwUY0/Za";
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32BDF606A32F
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 07:48:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32BDF606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFDC1606A32F
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 07:52:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFDC1606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=Ic9HWTf0
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a32576da88so1556682f8f.3
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 23:48:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1797666494; x=1798271294; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Zc2sMgEGA5jyHd/SyDrJFgvNTEu6Rv2YcwkKPoMdIX8=;
-        b=Ic9HWTf0K7Lql04HRnrOnu61p9hhAIbAvCYPbHX+0ZQd2WBoVSa5QinYhsQFUt+ABn
-         tzxtTIfZ8+jmQ6LtrRwa91dGfHHk9CGAT9YoGJ+7Thm1JKxJpqGt8pv1IYMnOOymJWw4
-         DEiJc0bhvAfwN+dln0Qfo1/iVelsTA1WoPkUyXqDs2e5HWz0RAVxcTCTEZLNtns0/dIX
-         kQWHlCgBYCww5yhq2Sf3lRNQ17xbZSc6vZHuvIGDIi98miwbqTVoT1c5jZgbsLQ/Ljyi
-         K4AZh0tVe29dff7esH2xfBXtEd22V7s2l2Cs0g/U41eYuT6G8/+3QQNfsPdoUddsm68c
-         QwMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797666494; x=1798271294;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Zc2sMgEGA5jyHd/SyDrJFgvNTEu6Rv2YcwkKPoMdIX8=;
-        b=hM6nHOpIMmnY0k3OZOc1UJwKevDhTYmae/fUif6s4KdWhneCltR4pu7DDuxq5SihzC
-         lRI9hMIeeXiT8Ov6RIaQn5cTsTU8ezzPfufo2oAj+yYVscUYIvCODYBDD9JVJXLF+2OC
-         /rIoILh0HgC7C/C0DWWGOl2Q8zirOYkn+b60G1UygzdLAQyFzBpgP16HdNZ9jD3SPcHO
-         1nNdOZFAheWmC430MUjREZWVKH30gXH183SS0yDGp8qfcdPBzgS1hsxBY3vhuj/t138M
-         7sEb2FaJbfSfFQCcXa0H6iIJ0dvu2hNhTnUOJeNEDESZeM3/KdyHG1HD90KbXrg+3hld
-         VvFQ==
-X-Forwarded-Encrypted: i=1; AL+hErG3dA34fZwcGFOR4JIy+Vp1W09T5vvUkZk032SdtnPRU3GdGm7Jg01VyvOzKqYe+piU5WP/iII=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGE6Y3oHc2IaoD6q65B8lWVdU2BnGHcbzJ6VDc8t5TwfAmiNmKc
-	nDMfMSysAdivuo6CGEB+IQNTrRbpDD3OHNdZam33x1UidIKv/dLfWvfCjRLQ9mDHQqA=
-X-Gm-Gg: AZFdTZfmaoOf/Y78BaoIaEZYeOxnO6KzvMWcMO6S8WPhFeGgPszFpYOFTiPJ4GABvIa
-	OiaTVjlgnQEvm9qfMDfVRiLYYKiV01EQLFM5rahhDIIZPwHQUSScfjzDiLhDm0ReRq76nOkucGy
-	wWDRgMpjXeB7Q4NgkO/V1VI3/pqG1jcTjnD81FmmUrl8fxl8ZU1FkV4fWIQuHVRl+OGIBhmfdwc
-	W8TKKxmJPg7gWxJvhOPbOSO+B4pktpjYIGfcCEpqYaHkNzNuILwFoU5FbnkAev5rgwGWgBZJ+C9
-	MkzgbfXLQaH5MGWtuM6mh4h+QP+lnaW+i3gjAK84mc8a5jnzIy86YSoEKoY//m/NvsWifF0/Xzh
-	fuswPMSksAd41DeSgKo+qF1sOxVWLSkcBZA0ciLYh27PoI/RmjB2XhlXHmIHt4yadXoXWPttzHy
-	VVY0mJXMMbKCktVlAULB3czBo1YsJOtqx8IvIReVI7ib7jChFHGAlFy26pWpNK4XCgA9JGjzTIp
-	LqX5bpoC7QxZqRp+8J1RgBikv6iKY2/h6CuTqgcIuPvDm3FPtMoeB4OU6RArqzfpsDn186mqiIJ
-	jVbaqZ59Pmhw2ZvGQBHTEcJpD2Wncb/ltZvazcF5cuaaHVwtQ/53AcOC5idv36+NfSl8CxKaQ2c
-	4Jw9q
-X-Received: by 2002:a5d:5e83:0:b0:4ea:ee80:7fb1 with SMTP id ffacd0b85a97d-4eef64f8ed8mr1226216f8f.44.1797666494007;
-        Fri, 18 Dec 2026 23:48:14 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee4ceb9f6sm2131497f8f.59.2026.12.18.23.48.12
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 23:48:13 -0800 (PST)
-Message-ID: <cc251f49-1955-4448-ba5f-a89f4e06e225@blackwall.org>
-Date: Sat, 19 Dec 2026 09:48:12 +0200
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fwUY0/Za
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 00B164E41A3E;
+	Sat, 19 Dec 2026 07:52:41 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id BE27E6088C;
+	Sat, 19 Dec 2026 07:52:41 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 294C1103C1006;
+	Sat, 19 Dec 2026 08:52:33 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797666760; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=eEUpGBHRyddD8fsaCYDN7siyqU64Uz1qFQZl8PBEEkk=;
+	b=fwUY0/ZaE3AK7BDfSVNmaS6InXc7Uhb2kwURf5FgH773lHNnhchivmjAXj5/jNHsI043H8
+	r4g3lU1GuT2GxAyqYMowOrEAsE2g4VV10ZZZ8aGybKthqTkEDzBliTeZLHMisFdRYQdB8W
+	Uj8bG4WdfiNCtlOmaR3OBIygKHARpbJF1G6r1SgfwFe/KTyoLG8eztE02Z1RghLSXXaXZA
+	qcUPWs/K5tjeNbmXFfS4QLHytWwZVx7R6QpUtO4xQZBZwR0tcHprT7ygVnZhIEc19UDCyQ
+	5H2xzsVvVJ338KtUsOa7s+zicNVqZGjmx8F1HRysfkSiNsqm4v3tXRtbYemmAg==
+Message-ID: <d4685214-e006-4250-8e95-98b49ba62aed@bootlin.com>
+Date: Sat, 19 Dec 2026 08:52:33 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,55 +63,89 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v3 00/12] bpf, xdp: multi-program XDP attachment
-Content-Language: en-US, bg
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
- Daniel Borkmann <daniel@iogearbox.net>,
- =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@kernel.org>,
- bpf@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>, Jesper Dangaard Brouer
- <hawk@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Mykola Lysenko
- <mykolal@meta.com>, Willem de Bruijn <willemb@google.com>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- netdev@vger.kernel.org
-References: <20261217134102.1002987-1-razor@blackwall.org>
- <87h5gb948d.fsf@toke.dk> <d3d161f5-7c89-4fc7-a3ef-13cfae7777ef@blackwall.org>
- <773ff81d-5181-4c3b-8e2b-a0ef81d5b603@iogearbox.net>
- <DNOIW6HT4TB2.DWSK4D5EEFRG@gmail.com>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <DNOIW6HT4TB2.DWSK4D5EEFRG@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [PATCH net 1/6] net: stmmac: Disable TX checksum offload in
+ forced threshold DMA mode
+To: Chen-Yu Tsai <wens@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, Jernej Skrabec <jernej@kernel.org>,
+ Samuel Holland <samuel@sholland.org>, linux-sunxi@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ LABBE Corentin <clabbe.montjoie@gmail.com>,
+ Arun Iyengar <aiyengar1990@gmail.com>,
+ James Hilliard <james.hilliard1@gmail.com>, Nicolai Buchwitz <nb@tipi-net.de>
+References: <20261214173815.1457826-1-wens@kernel.org>
+ <20261214173815.1457826-2-wens@kernel.org>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261214173815.1457826-2-wens@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 19/12/2026 09:15, Alexei Starovoitov wrote:
-> I cannot say that it's black and white,
-> but keeping XDP mprog consistent with tcx and netkit
-> does make sense.
+Hi,
+
+On 12/14/26 18:38, Chen-Yu Tsai wrote:
+> In stmmac_hw_init(), clearing priv->plat->tx_coe when
+> priv->plat->force_thresh_dma_mode is set currently lives inside the
+> `if (priv->hw_cap_support)` branch. On MAC cores without a hardware DMA
+> capability register (such as dwmac-sun8i), platform code sets
+> priv->plat->tx_coe = true and stmmac_get_hw_feature() returns an error
+> (-EINVAL when .get_hw_feature is not implemented, or -EOPNOTSUPP when
+> the register reads zero), so stmmac_get_hw_features() returns 0 and TX
+> checksum offload remains enabled even though hardware cannot compute TX
+> checksums in threshold DMA mode. Booting an Allwinner H618 board with
+> snps,force_thresh_dma_mode broke all outbound TCP/UDP traffic (including
+> SSH) due to invalid TX checksums while ICMP still worked.
 > 
-> It forces each bpf prog to think of multi-prog setup.
-> At the same time XDP_PASS being 'pass to whoever is next
-> whether it's next prog or net stack, it's fine'.
-> Also makes sense.
+> Move the force_thresh_dma_mode check outside the
+> `if (priv->hw_cap_support)` block so TX checksum offload is always
+> disabled in forced threshold DMA mode regardless of whether the core
+> exposes a hardware DMA capability register.
 > 
-> I'd like to hear more pros and cons here.
+> Triggered at runtime while testing snps,force_thresh_dma_mode on
+> Allwinner H618 (Orange Pi Zero 3, dwmac-sun8i); drafted with
+> Antigravity (AI coding assistant) under the author's direction and
+> review, compile-tested with W=1 C=1 on arm and arm64, and
+> hardware-tested on Allwinner H616.
+> 
+> Fixes: a8df35d45800 ("stmmac: hardware TX COE doesn't work when force_thresh_dma_mode is set")
+> Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
 
-Well, there are a few more, but from my pov most important would be security -
-if XDP_PASS can mean either "deliver to the stack" or "run the next program", the program
-loses control over what happens to the packets it passes. Today XDP_PASS is final and
-guarantees that the packet reaches the stack. If it continued then any program attached
-after an ACL or DDoS filter can drop/redirect/modify the same packet. With explicit
-next we don't have that ambiguity and the program decides which packets later programs
-may act on.
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 
-By the way the same ambiguity also breaks position independence - the same program
-would mean different things depending on what is attached after it and that changes
-every time programs are attached/detached/reordered. With XDP_NEXT, XDP_PASS keeps
-its meaning in any position (i.e. every ret code means the same regardless of program's
-position in the chain).
+Maxime
 
-Cheers,
-  Nik
-
-
+> ---
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 10 +++++-----
+>  1 file changed, 5 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 39a65e9753ab..c40a4484c6c2 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -7604,11 +7604,7 @@ static int stmmac_hw_init(struct stmmac_priv *priv)
+>  					ilog2(priv->hw->multicast_filter_bins);
+>  		}
+>  
+> -		/* TXCOE doesn't work in thresh DMA mode */
+> -		if (priv->plat->force_thresh_dma_mode)
+> -			priv->plat->tx_coe = false;
+> -		else
+> -			priv->plat->tx_coe = priv->dma_cap.tx_coe;
+> +		priv->plat->tx_coe = priv->dma_cap.tx_coe;
+>  
+>  		/* In case of GMAC4 rx_coe is from HW cap register. */
+>  		priv->plat->rx_coe = priv->dma_cap.rx_coe;
+> @@ -7623,6 +7619,10 @@ static int stmmac_hw_init(struct stmmac_priv *priv)
+>  		dev_info(priv->device, "No HW DMA feature register supported\n");
+>  	}
+>  
+> +	/* TXCOE doesn't work in thresh DMA mode */
+> +	if (priv->plat->force_thresh_dma_mode)
+> +		priv->plat->tx_coe = false;
+> +
+>  	if (priv->plat->rx_coe) {
+>  		priv->hw->rx_csum = priv->plat->rx_coe;
+>  		dev_info(priv->device, "RX Checksum Offload Engine supported\n");
 
