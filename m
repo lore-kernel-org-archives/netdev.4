@@ -1,107 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797657057;
-	b=gu0fRAEQzvZtO7QyuPKZ6lGidTfej09YMiAaUPmwsMNSuUcEvBMu8P2IpnAtgFB5Xxey
-	 hnMl2jzCSgkNuBvaK84EXMCfmXXWOM9ZsSR0Ujw5L3o0RK3ReUQgXWhxpLPDUB4DluNqS
-	 mkB0W9WM81Ih+RxFXvZgU6hoeX3tRRvfpPIASEsybEQ+P/hh1ZV4JlkFdGbSjNeKIn4eq
-	 vekVQz+xK4chnQhf5pDZV01thkDfdoP9Sp+eQAROGZx9eVj8qEvIOGZsVM9GRj0MVKpQe
-	 bnoSwK2y1886fRlClhqkw/TATx2KeGC7Gdpxnb30dQRCWkq0bc3R1APrLYHCJ9MjuDg==
+	t=1797657252;
+	b=O8ybRm5TEBXPZ6tKP4pciqtnnzv6O3H8qcsok8kbvxqd5dXI8Ibb8LeHaLKoI5B+KBzv
+	 h38b+DV0Ado3sE3QNeFqB/3bI8dL1a+UvJ7qmuhV0V1szxzC6tLE4n2sZ7ry4Nedn0cIs
+	 8TJ3FNWCZSpDZI6Hy+icsnNhPPGkoCGOFy1nm9g93jOAkObX8/eoO70ysQfF6L0OHafBB
+	 BIgd1sc9YsZiM+iUCW1qaICnGiRSo5inmXe9wFUln3aj7KXVT0tljdOql9H7Pa1bJcPz4
+	 py47EHoEgmWXmX1s86gbqgvdAbBBSvTezaFeAhLEF/CJinr7lQ1aWuCJxNpI2PP1mSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797657057;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=aJEAIbk400P+W9RR1IMj2PYmu/XIlner5/DKjEYXF5A=;
-	b=otxxGTB1hRdGV+cwGLs7UQhWZNBkvDBy336arS020i/cUyihpjFEfx0aBuh3M2XIFbB7
-	 dELzfMcnWk7TcHoa9IvyssfSG05pYXpNSTmudxOz7TAMDvM0AWDLIltnG4fMtNIclRMOb
-	 trQYAhm3E0GP8RG8mHZ73x/tNqZwWpJMi6BLNy8FWHcdHTBlYjwke607P9WIiz6fsNUDf
-	 bgQNBkVPCz6K6yStFz38L3bJjk2aCwnIZYtv96gxkoFqBkzaMv/d5dms7krSJYiq3f4Xy
-	 frHYM4Tocj0f38vQe+UmEAUGPb0IvhprDJd0g4HWvJwUdNBqmCH3Ko31g8WcqVXuwfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797657252;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
+	 Content-Type;
+	bh=rlFmnQ4Pab4EpxTIZ8RUyLXTNWXJ8UG8o+wRlC5rICM=;
+	b=nTtVsccKLG8cBgdqtNCJl0BA4LBqMHLJX3RXbBJuyaVbpTll995oW/w8qEexIeqL5Ib3
+	 bwvzCGAFOcx813+Z9plhmXeW3Jpjf0v7b/3IcFW40J9lp8CglfrdxTCpjEh5Sd5BfI6WV
+	 lKQSXrQooHw+TzHJa+oVonPtfDuQ5ybyOe78wBzRxRXo0ShFL1XzgXGmlANacs7bag8pU
+	 +t78GGTz43X7GhhyMwQOc6MCmwwVjlcM2VHlcn0XDXmsfh+5bIoDwIoKiAem1bdHnAQRO
+	 4ctvjCrto1EC0STo40WIuaMGnkzU90GFo4+DjSfdDRsslHcL1akuQZU7X/cCb2/OPKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ikotaslabs.com;
-	spf=pass smtp.mailfrom=ikotaslabs.com;
-	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=F0g6iwGI;
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=VnK7KFpO;
+	arc=none smtp.remote-ip=209.85.215.226
+Received: from mail-pg1-f226.google.com (mail-pg1-f226.google.com [209.85.215.226])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC366606A32F
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 05:10:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC366606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B1DC606A32D
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 05:14:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B1DC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=F0g6iwGI
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce3ef8368d2so819665a12.0
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 21:10:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ikotaslabs.com; s=google; t=1797657056; x=1798261856; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aJEAIbk400P+W9RR1IMj2PYmu/XIlner5/DKjEYXF5A=;
-        b=F0g6iwGIK8NrsimmYsGTf4HLVHOM889Gd+FSfJd9ciPpSF29tNVRfe4LbzKM9DT1mb
-         5AT4uyjYu25O/ohvRp9jsK+74jXwgBlNLUWZ8sYo3nBt21qpsQtzNcVwQwAyBkYrYckG
-         ORVfcEXYmjuwdfQ7AER0sS/VUQaeMAs9dCJ/d5fDYoXTZGtuWeCXKCHVcIZBjO/BmaL1
-         OD524w+COF8Dqz/Sz6ZiNkqnbQljBTkw6O5kIhyx3hUQDHzz4NzHFf2bBHUXicRgQGRs
-         dvEOPTnA+2jYSZcbRs4Ass6CucZXNmF6Uc3aMTnombgZbpQtb9lyQ2bLuDWpQMt7gJUb
-         1IgA==
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=VnK7KFpO
+Received: by mail-pg1-f226.google.com with SMTP id 41be03b00d2f7-ce1b324c772so1429552a12.2
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 21:14:12 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797657056; x=1798261856;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aJEAIbk400P+W9RR1IMj2PYmu/XIlner5/DKjEYXF5A=;
-        b=bM6p6jlCu8c3RaoI/sFS1kpuY7b7fl4r0fd70Yv68Aa3C5gvyglcXUwXbtbYXG45/5
-         xWyu6lWa8HMpRoxxYSvx3DKVen79EeQRU59QVo2XIWjCaWPvtRkrhlBdyCaVMQ1y63Bf
-         /iv/FxPCfNkWkJRbxy/4LPs3xPUbv38M+o/fBJ8bCpeDMlytrxghL+hryHLWmYrGdEvg
-         TjZBp0JbpLbv76O4CYKrIp6vsB3vpgCJf7iAesc7UKEFflpYFni/mAbvAWJRF8bK0h4G
-         aOB6X9KoxpvBGx1zBjscmG+jJCdqaFgRPWRs4tlfeLnHIHhO3NyEvok2YIfHlYIeXVQ5
-         qI8g==
-X-Forwarded-Encrypted: i=1; AL+hErHQD4H7bp4mcSZJERKrQARWoFHDPfsa9saE1zcK2Ur5SMxHAJYqpr6i5+YE5C7vXQUsLoPLuKM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH2WAz//HIuY0OQIeWwU57hFlJMIDgYtmBNs+nnYPx+ICckV0w/
-	9zxKZT0XGqBN0bdQEhpxWzCn/pkgw/AYo93J0eFq0DDiIZJFiUDACrHzZNZjiGhoTwHs
-X-Gm-Gg: AZFdTZe8m7Qc7IZ3qvfcU93Q1dQjhltZoXo9V5MJzfhE4CRzd0Q83MnLjynstY2oyCC
-	RKgXVgMwUH5ztW36GE4U+FbwkhcTN+j45P9qGlDa0ZVg/2BmZM38aX57JrFglVESIvPfQNKha0M
-	Y2THYTJZEezKK2VgykIcPEEbujPSTXmNX2z1zSPL8uH9sXTzeLS3SXly/Ex3rUP/ki8pm5KfbFT
-	6nQFeaaGjV57L07SMqPY0479BVCAyqw+pp2Uk29FaJNRKAYc2EyoBtFB9/oyPFqglPvkX/U0GtV
-	1WA+C8IYQALvZ9gClwYaZ992zPtsK18/0chsyYyKhD44C6V4X6Z4dvXiG4+J9SrZhr/PlFum6Rw
-	qDMQLP0Gzu9C0vYbEP08H7l9H8YSTUEnnjTRnXudGJqi3suR24oEaQUhibZr3sm95jGYa12j1xW
-	oBrZZxw/w8+8nvdsSlmDdi9Lhbadp+4mwBXt/W4WSwAImBK503InHc+7B+J9L8xo1W3h8lsxC4R
-	dZ/KfTuk7nTLzCxGspjjH92u83PjmocLmwuvNQEU6F1dg+jIJAhnZ+hAu+MFPmtW+A8XxwVlk37
-	M5TUG+kYjDaTcuV7TIU2KFcDFIA12TsqOyX7dagS+EupGcrGGAdfN2b+IKinfVXP9GL2qL5e7xK
-	M2Zlw4pUMRkVqSltep547GibWUCRfDvK57nemG4YhxbhXuUnHu7k0/9BHNpbzri0VKfpzfYad6z
-	aXUc+3koTsRGlAZ3A8bvu+1eWzXjJqIKXw
-X-Received: by 2002:a17:90b:3f0b:b0:3b1:bd6d:fcc2 with SMTP id 98e67ed59e1d1-3b9b4238f09mr485662a91.40.1797657056010;
-        Fri, 18 Dec 2026 21:10:56 -0800 (PST)
-Received: from gx81.localdomain ([240b:11:99c0:1c00:9e6b:ff:fe84:e26e])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd248besm1121897a91.2.2026.12.18.21.10.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 21:10:55 -0800 (PST)
-From: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
-To: sgarzare@redhat.com
-Cc: bobbyeshleman@meta.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org,
-	arseny.krasnov@kaspersky.com,
-	yudai@ikotaslabs.com,
-	satoki@ikotaslabs.com,
-	leonardi@redhat.com,
-	niuxuewei.nxw@antgroup.com
-Subject: [PATCH net v4 3/3] vsock/test: add test for SOCK_STREAM queues over INT_MAX
-Date: Sat, 19 Dec 2026 14:08:55 +0900
-Message-ID: <20261219050855.188253-4-ryosuke@ikotaslabs.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261219050855.188253-1-ryosuke@ikotaslabs.com>
-References: <20261219050855.188253-1-ryosuke@ikotaslabs.com>
+        d=1e100.net; s=20260707; t=1797657252; x=1798262052;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rlFmnQ4Pab4EpxTIZ8RUyLXTNWXJ8UG8o+wRlC5rICM=;
+        b=R2mjCITZ7+TuKdGpHRx/5iTjz2dLj8ilbotbdPZCiCqXboKHCjoP+faEZ8tKwAjvA1
+         4K5yQYn+Y17lcivbJBFIgF5SGG74KKTLi8+trrLgb3jIco4F9oWUVRzXDod30Ey+S9zb
+         DYFImIJmlbRHmVMvWJVNNew6CgqFuJbufIruxhVwCdGnvCS3C3wRY/hvh7r4EDjPpQ3G
+         oc59RgY0sBcJdS+5aLoXWswoPlxSfxP71PE2UZrsXyS8Yaj5WcA5dKKMVhO8zoRzUc2V
+         V9Wm7qMzefkhIEQj3HHeYKOdQlU/Vhjdq3WmqUiNV/aau0Re20LI4pRF49t2pUigC5eK
+         ILOA==
+X-Forwarded-Encrypted: i=1; AL+hErF7wRRQHqqKf8PwVAq+pvXfAGPwE3VuJaN+CbndFBCzP7p/acaOoDBTziTXnKrFxYOy/gYJ0WM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3Pz4FpqMD21r87tTTho4oVDZE1j6KIkn+DNPmMYgTqtHinkuC
+	kAdk6qoMLwsz0EIyHwc/GegQUT5q4Q9EseEdJMBAvmiKrPZuR6sPmNEmZSE7n4ai/5UQ47RA5KD
+	0U1WyK3j++x8qsSAtO006Y3/383o7h/7d/9nqBzRc5koemcAOxVylWtECEM4Ckg1+wp897LIP/F
+	1lveok3/CnfVi6ON9JSbdOk+dlh3ZO+Ju/7+ZPRDgNaJ0l4pvlHyCZ+1UVkGzlkFxTEv+EN0rzG
+	05+ATT0Ug==
+X-Gm-Gg: AZFdTZeT1LkebUalSApkb3zqf+u4G1BmVfQQO3vHpFWWMFacQv7KqFfH+wmi7kW54ZO
+	R3zpQO5QSBbJNU/ufB+Su5+SY3w0OpscYhBEqKWf1w5eixlqx22doYfMy+ygysTn1Z2qw5XyyLf
+	wtAZ84RJkanYeaGeI8YZ2OfPOrUlZ1Y3ao9qY24rkrrOjdOdCvedX4meNKRoC6RxB7PwNofMDeb
+	03yglxtHvpPjJk6hk76RZ5RDDjJYsaTEyxm7h7ZGft5FKKaK9m4ABEoSilKzWQZBYItwU27axP/
+	ZmBSUMwU/iuqt7utTFUz76PT7OJbkCmMsygIyOR2kI72JaSCdSreNut0nkuMs4tZ3IPxPpOhxpS
+	0RXpMDrhDdgZ7WUkVLlblOZ8ImygQsVUaaq13pO4Bv70OjCFJDHP3VRviizc6Qw3QIOQZ67Q7G7
+	qRv3UZnmHdWQ2wx+zxXm7nEKM/ByDSUV3tkOS/j8wBVw==
+X-Received: by 2002:a17:90b:3d82:b0:3a7:9e3d:b3 with SMTP id 98e67ed59e1d1-3b9b3eb4287mr609260a91.66.1797657251385;
+        Fri, 18 Dec 2026 21:14:11 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9b6ffc46fsm350675a91.1.2026.12.18.21.14.11
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 18 Dec 2026 21:14:11 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5f1d118e9c3so785811e0c.1
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 21:14:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797657250; x=1798262050; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rlFmnQ4Pab4EpxTIZ8RUyLXTNWXJ8UG8o+wRlC5rICM=;
+        b=VnK7KFpOO1jlpTMT0Pr6t+Rn8XNfDlzO9+PIJXSiQDMUt7zx3pidEe87TBgcdzj9Pl
+         NA86r+jj38lQFR26qF7uHAS989txUOy8Ad4EyKOCSR77jp9B2VfdnryPFjkXjnnyzr6w
+         ap0+twhNINZ6LJrpyZqKPfYyOlCCuH5ONBd1c=
+X-Forwarded-Encrypted: i=1; AL+hErF8qvEJD8uiT8eyRhJJZ7RAuFgaTi/xS0m9Eko75qLpgrk1TQXNw8Xli2ej/A0lf6PhLmwFhPI=@vger.kernel.org
+X-Received: by 2002:a05:6122:4d85:b0:5f0:145a:1b5d with SMTP id 71dfb90a1353d-5f1d899dfc5mr239510e0c.8.1797657250438;
+        Fri, 18 Dec 2026 21:14:10 -0800 (PST)
+X-Received: by 2002:a05:6122:4d85:b0:5f0:145a:1b5d with SMTP id
+ 71dfb90a1353d-5f1d899dfc5mr239506e0c.8.1797657250081; Fri, 18 Dec 2026
+ 21:14:10 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,347 +98,257 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+References: <20261201132011.2705569-6-vikas.gupta@broadcom.com>
+ <179648197746.3146.17151739096735720714@kernel.org> <CAHLZf_vRgPf-ExvHNa7nh8KVLeSTv-ErDFv66XsCQt+rZ_CGXw@mail.gmail.com>
+ <20261218071859.5672865a@kernel.org>
+In-Reply-To: <20261218071859.5672865a@kernel.org>
+From: Vikas Gupta <vikas.gupta@broadcom.com>
+Date: Sat, 19 Dec 2026 10:43:57 +0530
+X-Gm-Features: Aa3M54r9zMtLD7UHzNobdYzbj4dMNXZlgFZC8NyDVB9raO2Iigkm66XJ-1Goo_U
+Message-ID: <CAHLZf_ticqZP0P8NZx8pW9+YmPkfY-BfwDaSsHNnBSzi=JAByg@mail.gmail.com>
+Subject: Re: [PATCH net-next v12 05/10] bnge: add ethtool support to manage
+ RSS contexts
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: netdev-bot+sashiko@kernel.org, davem@davemloft.net, edumazet@google.com, 
+	pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com, 
+	vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com, 
+	dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
+	boundary="000000000000db1cb00662f5b15e"
 
-Add a vsock_test case for "vsock: avoid narrowing the receive queue
-length to int" and "vsock: clamp SIOCINQ count to INT_MAX". Queue
-INT_MAX + 2 bytes on a SOCK_STREAM socket. Check that MSG_PEEK reads
-the first byte without consuming it and that SIOCINQ saturates at
-INT_MAX and reports the exact count again below the boundary.
+--000000000000db1cb00662f5b15e
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The queue alone takes over 2 GiB on the client, so skip this test
-by default. Use the existing --pick option on both ends to run it.
-Both data sockets use VMADDR_CID_LOCAL on the client regardless of
---peer-cid. The server only handles the control connection.
+On Fri, Dec 18, 2026 at 8:49=E2=80=AFPM Jakub Kicinski <kuba@kernel.org> wr=
+ote:
+>
+> On Sun, 6 Dec 2026 14:08:54 +0530 Vikas Gupta wrote:
+> > > > +void bnge_refill_dflt_rss_ctxs(struct bnge_dev *bd)
+> > > > +{
+> > >
+> > > [ ... ]
+> > >
+> > > > +     if (resize) {
+> > > > +             if (ethtool_rxfh_ctxs_can_resize(bd->netdev, tbl_size=
+)) {
+> > > > +                     dev_warn(bd->dev,
+> > > > +                              "RSS contexts cannot be resized to %=
+u entries\n",
+> > > > +                              tbl_size);
+> > > > +                     return;
+> > > > +             }
+> > > > +             ethtool_rxfh_ctxs_resize(bd->netdev, tbl_size);
+> > > > +     }
+> > > > +
+> > > > +     mutex_lock(&bd->netdev->ethtool->rss_lock);
+> > > > +     xa_for_each(&bd->netdev->ethtool->rss_ctx, context, ctx) {
+> > > > +             if (!ctx->indir_user_size)
+> > > > +                     bnge_set_dflt_rss_indir_tbl(bd, ctx);
+> > > > +     }
+> > > > +     mutex_unlock(&bd->netdev->ethtool->rss_lock);
+> > > >  }
+> > >
+> > > [Severity: Medium]
+> > > Will user space get a stale indirection table in the RSS notification
+> > > here?
+> > >
+> > > ethtool_rxfh_ctxs_resize() sends ETHTOOL_MSG_RSS_NTF for every contex=
+t
+> > > before it returns. At that point each table has only been resized in
+> > > place:
+> > >
+> > > net/ethtool/common.c:ethtool_rxfh_ctxs_resize() {
+> > >     ...
+> > >         xa_for_each(&dev->ethtool->rss_ctx, context, ctx) {
+> > >                 ethtool_rxfh_resize(ethtool_rxfh_context_indir(ctx),
+> > >                                     ctx->indir_size, new_indir_size);
+> > >                 ctx->indir_size =3D new_indir_size;
+> > >         }
+> > >         mutex_unlock(&dev->ethtool->rss_lock);
+> > >
+> > >         xa_for_each(&dev->ethtool->rss_ctx, context, ctx)
+> > >                 ethtool_rss_notify(dev, ETHTOOL_MSG_RSS_NTF, context)=
+;
+> > > }
+> > >
+> > > rss_prepare_ctx() copies ethtool_rxfh_context_indir(ctx) into the mes=
+sage
+> > > when it is built. So listeners receive the table as spread over the o=
+ld
+> > > ring count.
+> > >
+> > > The loop after the resize then rewrites the default-table contexts wi=
+th
+> > > ethtool_rxfh_indir_default(i, bd->rx_nr_rings) and sends no further
+> > > notification. bnge_hwrm_realloc_rss_ctx_vnic() programs the hardware =
+from
+> > > the refilled table, so the last RSS_NTF matches neither the context s=
+tate
+> > > nor the device.
+> > >
+> > > For example, if RX rings drop from 100 to 60, the table shrinks from =
+128 to
+> > > 64 entries. The notified table holds entries 0..63 of the i % 100 spr=
+ead,
+> > > and entries 60..63 name RX queues that no longer exist.
+> > >
+> > > bnge_reserve_rings() already follows the opposite order for context 0=
+:
+> > >
+> > >         /* Notify only now, so the notification reports the new ring =
+count
+> > >          * and the reset indirection table.
+> > >          */
+> > >         if (indir_lost)
+> > >                 ethtool_rxfh_indir_lost(bd->netdev);
+> > >
+> > > A related case: when the ring count changes but the table size does n=
+ot,
+> > > no resize happens. The default contexts are then rewritten without an=
+y
+> > > notification.
+> > >
+> > > Would it work to refill the default contexts under rss_lock before ca=
+lling
+> > > ethtool_rxfh_ctxs_resize()? The other option is to send a fresh RSS_N=
+TF
+> > > after the refill.
+> >
+> > This isn't something the driver should handle =E2=80=94 it belongs in t=
+he generic/core
+> >  layer rather than in individual drivers.
+>
+> Why do you touch the indirection tables of additional contexts in the
+> first place? This looks wrong. They can only be correct or lost (latter
+> only on fatal / "should never happen" device error).
+> The driver should never mess with the indirection tables of extra
+> contexts.
 
-Check SIOCINQ every 32 MiB and sleep 1 ms between retries to let
-the loopback worker run. Send progress updates outside timed waits
-since both use SIGALRM. Allow the server two timeout intervals per
-line for this test to cover a full client wait between updates.
+Thanks, I agree with your points.
 
-Add an optional run callback to struct test_case so both sides can
-report a skip after the NEXT barrier if loopback or SIOCINQ is
-unavailable. Keep the existing run_client and run_server paths for
-cases without that callback.
+In the in-flight series the runtime firmware reservation is gone =E2=80=94
+ring layouts are
+validated against a local pool reserved once at probe, so the firmware can =
+no
+longer grant fewer RX rings than requested on the ethtool -L path:
+https://lore.kernel.org/netdev/20261218055227.1230321-1-vikas.gupta@broadco=
+m.com/
 
-Signed-off-by: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
----
- tools/testing/vsock/README       |  10 ++
- tools/testing/vsock/control.c    |   9 +-
- tools/testing/vsock/control.h    |   1 +
- tools/testing/vsock/util.c       |   5 +
- tools/testing/vsock/util.h       |   2 +
- tools/testing/vsock/vsock_test.c | 191 +++++++++++++++++++++++++++++++
- 6 files changed, 216 insertions(+), 2 deletions(-)
+Please review the series above. On top of that I'll drop the
+extra-context resize/refill itself
+(bnge_refill_dflt_rss_ctxs() and the ethtool_rxfh_ctxs_resize()/notify path=
+),
+so the driver only refreshes its own default table and never touches
+additional contexts.
+If this looks good, I'll post v2 with those changes.
 
-diff --git a/tools/testing/vsock/README b/tools/testing/vsock/README
-index 680ce666ceb5..707f3aa3ad71 100644
---- a/tools/testing/vsock/README
-+++ b/tools/testing/vsock/README
-@@ -36,6 +36,16 @@ Invoke test binaries in both directions as follows:
-                        --control-port=1234 \
-                        --peer-cid=3
- 
-+The SOCK_STREAM client loopback test for queues over INT_MAX is skipped
-+by default. It queues just over 2 GiB on the client. Allow extra memory
-+for socket buffer overhead and check the client's cgroup limits first.
-+Find the test ID with vsock_test --list and pass --pick <id> on both
-+sides to run it.
-+
-+Both data sockets use VMADDR_CID_LOCAL on the client regardless of
-+--peer-cid. The server only waits for the result. The test skips if
-+loopback or SIOCINQ is unavailable.
-+
- Some tests are designed to produce kernel memory leaks. Leaks detection,
- however, is deferred to Kernel Memory Leak Detector. It is recommended to enable
- kmemleak (CONFIG_DEBUG_KMEMLEAK=y) and explicitly trigger a scan after each test
-diff --git a/tools/testing/vsock/control.c b/tools/testing/vsock/control.c
-index 0066e0324d35..52472250c021 100644
---- a/tools/testing/vsock/control.c
-+++ b/tools/testing/vsock/control.c
-@@ -172,13 +172,13 @@ unsigned long control_readulong(void)
-  *
-  * The caller must free() the returned string.
-  */
--char *control_readln(void)
-+char *control_readln_timeout(unsigned int seconds)
- {
- 	char *buf = NULL;
- 	size_t idx = 0;
- 	size_t buflen = 0;
- 
--	timeout_begin(TIMEOUT);
-+	timeout_begin(seconds);
- 
- 	for (;;) {
- 		ssize_t ret;
-@@ -224,6 +224,11 @@ char *control_readln(void)
- 	return buf;
- }
- 
-+char *control_readln(void)
-+{
-+	return control_readln_timeout(TIMEOUT);
-+}
-+
- /* Wait until a given line is received or a timeout occurs */
- void control_expectln(const char *str)
- {
-diff --git a/tools/testing/vsock/control.h b/tools/testing/vsock/control.h
-index c1f77fdb2c7a..f0c7876589be 100644
---- a/tools/testing/vsock/control.h
-+++ b/tools/testing/vsock/control.h
-@@ -9,6 +9,7 @@ void control_init(const char *control_host, const char *control_port,
- void control_cleanup(void);
- void control_writeln(const char *str);
- char *control_readln(void);
-+char *control_readln_timeout(unsigned int seconds);
- unsigned long control_readulong(void);
- void control_expectln(const char *str);
- bool control_cmpln(char *line, const char *str, bool fail);
-diff --git a/tools/testing/vsock/util.c b/tools/testing/vsock/util.c
-index 299a4e8ecb63..23f10bdc0ff2 100644
---- a/tools/testing/vsock/util.c
-+++ b/tools/testing/vsock/util.c
-@@ -529,6 +529,11 @@ void run_tests(const struct test_case *test_cases,
- 		control_cmpln(line, "NEXT", true);
- 		free(line);
- 
-+		if (test_cases[i].run) {
-+			puts(test_cases[i].run(opts) ? "ok" : "skipped");
-+			continue;
-+		}
-+
- 		if (opts->mode == TEST_MODE_CLIENT)
- 			run = test_cases[i].run_client;
- 		else
-diff --git a/tools/testing/vsock/util.h b/tools/testing/vsock/util.h
-index 9dabb547021e..18e253e20df5 100644
---- a/tools/testing/vsock/util.h
-+++ b/tools/testing/vsock/util.h
-@@ -65,6 +65,8 @@ struct test_case {
- 	/* Called when test mode is TEST_MODE_SERVER */
- 	void (*run_server)(const struct test_opts *opts);
- 
-+	/* Combined callback for cases which can skip at run time. */
-+	bool (*run)(const struct test_opts *opts);
- 	bool skip;
- };
- 
-diff --git a/tools/testing/vsock/vsock_test.c b/tools/testing/vsock/vsock_test.c
-index 10b9074fb87f..05d52915cea8 100644
---- a/tools/testing/vsock/vsock_test.c
-+++ b/tools/testing/vsock/vsock_test.c
-@@ -11,7 +11,10 @@
- #include <stdio.h>
- #include <stdlib.h>
- #include <string.h>
-+#include <err.h>
- #include <errno.h>
-+#include <limits.h>
-+#include <stdint.h>
- #include <unistd.h>
- #include <linux/kernel.h>
- #include <sys/types.h>
-@@ -2694,6 +2697,189 @@ static void test_so_inq_validation_client(const struct test_opts *opts)
- 	close(fd);
- }
- 
-+#define QUEUE_BATCH		(32U << 20)
-+
-+static void set_large_buffer(int fd)
-+{
-+	setsockopt_ull_check(fd, AF_VSOCK, SO_VM_SOCKETS_BUFFER_MAX_SIZE,
-+			     UINT32_MAX, "SO_VM_SOCKETS_BUFFER_MAX_SIZE");
-+	setsockopt_ull_check(fd, AF_VSOCK, SO_VM_SOCKETS_BUFFER_SIZE,
-+			     UINT32_MAX, "SO_VM_SOCKETS_BUFFER_SIZE");
-+}
-+
-+static bool loopback_pair(int *tx, int *rx)
-+{
-+	struct sockaddr_vm addr;
-+	socklen_t len = sizeof(addr);
-+	int listener;
-+
-+	*tx = socket(AF_VSOCK, SOCK_STREAM, 0);
-+	if (*tx < 0) {
-+		if (errno == EAFNOSUPPORT || errno == EPROTONOSUPPORT)
-+			return false;
-+		err(EXIT_FAILURE, "socket");
-+	}
-+	listener = vsock_bind_try(VMADDR_CID_LOCAL, VMADDR_PORT_ANY,
-+				  SOCK_STREAM);
-+	if (listener < 0) {
-+		if (errno != EADDRNOTAVAIL)
-+			err(EXIT_FAILURE, "bind");
-+		close(*tx);
-+		return false;
-+	}
-+	set_large_buffer(listener);
-+	set_large_buffer(*tx);
-+	if (listen(listener, 1))
-+		err(EXIT_FAILURE, "listen");
-+	if (getsockname(listener, (struct sockaddr *)&addr, &len))
-+		err(EXIT_FAILURE, "getsockname");
-+	if (vsock_connect_fd(*tx, VMADDR_CID_LOCAL, addr.svm_port))
-+		err(EXIT_FAILURE, "connect");
-+	*rx = accept(listener, NULL, NULL);
-+	if (*rx < 0)
-+		err(EXIT_FAILURE, "accept");
-+	close(listener);
-+	return true;
-+}
-+
-+static int queued_bytes(int fd)
-+{
-+	int bytes;
-+
-+	if (ioctl(fd, SIOCINQ, &bytes))
-+		err(EXIT_FAILURE, "SIOCINQ");
-+	return bytes;
-+}
-+
-+/* Give the loopback worker time to deliver each batch. Control writes
-+ * also use SIGALRM, so report progress outside this timeout section.
-+ */
-+static void wait_for_batch(int rx, int goal)
-+{
-+	timeout_begin(TIMEOUT);
-+	while (queued_bytes(rx) != goal) {
-+		timeout_check("SIOCINQ");
-+		timeout_usleep(1000);
-+	}
-+	timeout_check("SIOCINQ");
-+	timeout_end();
-+}
-+
-+/* A single batch can take longer than the control socket timeout. */
-+static void report_progress(time_t *last)
-+{
-+	struct timespec now;
-+
-+	if (clock_gettime(CLOCK_MONOTONIC, &now))
-+		err(EXIT_FAILURE, "clock_gettime");
-+	if (now.tv_sec - *last >= TIMEOUT / 3) {
-+		control_writeln("PROGRESS");
-+		*last = now.tv_sec;
-+	}
-+}
-+
-+static bool check_large_queue(int tx, int rx)
-+{
-+	static const char buf[60 * 1024] = { 'A', 'B', 'C' };
-+	const unsigned int before = INT_MAX - 1;
-+	unsigned int sent = 0;
-+	unsigned char byte = 0;
-+	time_t last = 0;
-+	ssize_t ret;
-+	int queued;
-+
-+	if (!vsock_ioctl_int(rx, SIOCINQ, 0)) {
-+		fprintf(stderr, "SIOCINQ unavailable on the loopback stream\n");
-+		return false;
-+	}
-+	while (sent < before) {
-+		unsigned int goal = sent + min(before - sent, QUEUE_BATCH);
-+
-+		while (sent < goal) {
-+			size_t n = min_t(size_t, goal - sent, sizeof(buf));
-+
-+			send_buf(tx, buf, n, 0, n);
-+			sent += n;
-+			report_progress(&last);
-+		}
-+		/* Limit outstanding work and check the exact count
-+		 * at INT_MAX - 1 before crossing the boundary.
-+		 */
-+		wait_for_batch(rx, goal);
-+		report_progress(&last);
-+	}
-+
-+	send_buf(tx, buf, 3, 0, 3);
-+	if (shutdown(tx, SHUT_WR))
-+		err(EXIT_FAILURE, "shutdown");
-+
-+	/* Loopback delivers the shutdown after the preceding data. The
-+	 * receiver has not consumed anything, so exactly INT_MAX + 2
-+	 * bytes are queued even if SIOCINQ reports a saturated count.
-+	 */
-+	report_progress(&last);
-+	vsock_wait_remote_close(rx);
-+	report_progress(&last);
-+	queued = queued_bytes(rx);
-+	ret = recv(rx, &byte, 1, MSG_PEEK | MSG_DONTWAIT);
-+	if (ret != 1 || byte != 'A')
-+		errx(EXIT_FAILURE, "MSG_PEEK returned %zd (%#x), SIOCINQ %d",
-+		     ret, byte, queued);
-+	expect_res(queued, INT_MAX, "SIOCINQ above INT_MAX");
-+
-+	recv_byte(rx, 1, MSG_DONTWAIT);
-+	expect_res(queued_bytes(rx), INT_MAX, "SIOCINQ after first byte");
-+	recv_buf(rx, &byte, 1, MSG_DONTWAIT, 1);
-+	expect_res(byte, 'B', "second byte");
-+	expect_res(queued_bytes(rx), INT_MAX, "SIOCINQ at INT_MAX");
-+	recv_buf(rx, &byte, 1, MSG_DONTWAIT, 1);
-+	expect_res(byte, 'C', "third byte");
-+	expect_res(queued_bytes(rx), INT_MAX - 1, "SIOCINQ below INT_MAX");
-+
-+	return true;
-+}
-+
-+static bool wait_for_result(void)
-+{
-+	/* A client operation can consume a full TIMEOUT after part of
-+	 * the progress interval has already elapsed. Allow for both.
-+	 */
-+	for (;;) {
-+		char *line = control_readln_timeout(2 * TIMEOUT);
-+		bool more = control_cmpln(line, "PROGRESS", false);
-+		bool ok = control_cmpln(line, "DONE", false);
-+
-+		if (!more && !ok)
-+			control_cmpln(line, "SKIP", true);
-+		free(line);
-+		if (!more)
-+			return ok;
-+	}
-+}
-+
-+static bool test_stream_large_queue(const struct test_opts *opts)
-+{
-+	bool passed;
-+	int tx, rx;
-+
-+	if (opts->mode == TEST_MODE_SERVER)
-+		return wait_for_result();
-+
-+	if (!loopback_pair(&tx, &rx)) {
-+		fprintf(stderr, "VSOCK loopback is unavailable\n");
-+		control_writeln("SKIP");
-+		return false;
-+	}
-+
-+	passed = check_large_queue(tx, rx);
-+	/* Closing rx can purge more than 2 GiB. */
-+	control_writeln("PROGRESS");
-+	close(tx);
-+	close(rx);
-+	control_writeln(passed ? "DONE" : "SKIP");
-+	return passed;
-+}
-+
- static struct test_case test_cases[] = {
- 	{
- 		.name = "SOCK_STREAM connection reset",
-@@ -2912,6 +3098,11 @@ static struct test_case test_cases[] = {
- 		.name = "SO_INQ option validation",
- 		.run_client = test_so_inq_validation_client,
- 	},
-+	{
-+		.name = "SOCK_STREAM client loopback queue > INT_MAX (opt-in)",
-+		.run = test_stream_large_queue,
-+		.skip = true,
-+	},
- 	{},
- };
- 
+Thanks,
+Vikas
+
+--000000000000db1cb00662f5b15e
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Description: S/MIME Cryptographic Signature
+
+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
+ZKzsTDzWEhPsCM5DcbMg/B7eD9n+rBWHxsk+yKJKdkLpkpTKdxxTd1Y5Ln+k5KCTjxlCUQQ7Q2Zz
+qYU8bfRq5ZMwUVJD3NZCqEKbEIgSX2vXFS61zdPwnLyHyaC/erAWmgHLu4kzpk/V10NcnUjX9FYK
+f/Ggi9MeMNG20gEIUbCg3RgYf89YLXUJDOuoz/Yajw/VuiVlwS81wF44DmJhAVcGzrI00uydpksG
+oQY2qVlhYsvNTqU2V/uaBrKQnyM0PkU140cCAwEAAaOCAdwwggHYMA4GA1UdDwEB/wQEAwIFoDAM
+BgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3NlY3Vy
+ZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEFBQcw
+AYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1UdIARe
+MFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIBFiZo
+dHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAyhjBo
+dHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwIwYDVR0RBBww
+GoEYdmlrYXMuZ3VwdGFAYnJvYWRjb20uY29tMBMGA1UdJQQMMAoGCCsGAQUFBwMEMB8GA1UdIwQY
+MBaAFAApNp5ceroPry1QLdugI4UYsKCSMB0GA1UdDgQWBBQI6pBWVwIN47wGrC1m7lYfqN94QjAN
+BgkqhkiG9w0BAQsFAAOCAgEAOdSnSEyuTvTtsnmEilB0JfgRKx1MM7kNdv0pfWcINJhssfHD8Fc5
+wm+JzenYR9yJAkntX0Lr9yv+OG0Jqhvy7u9gKljfI4jXO4qxZ2jf1YvI+fDK29/NV3JAQuipT3Vs
+IxBI73CQO11VwMePOTsUNM1s+9cWT5zLuqOEEu+95jRo5KEtH1/4nahrToLU1Y+flylsBaAUhB72
+KoBBzdewa+psa32lY8X23AWDoczIlUBmPt0hmApBvHOUCYszSiBu4/VhVDuq2iMBtnYAj2j9Q7Ct
+pZHPj6fQv247S9dTDDym05r8arHAsUw7B29KvPfxeaqexL4gwQQjIsfdZeh88XYLXA+mvEej6OlO
+YO3546G7bczFxIjO6V9RrvYEeAb+n7udXYymuIm02XtxIkr/Uk0gRuFoOpG2Dw1OH8xsOUER1+16
+qGb2QKMgaKL/IIM3gXAuCxNVBOT+Fj/wh5hw7MFvTTXPFA8IKusoHZYpxdrr9xjoJ/wt6j4/E6K4
+IO/WuSc4nM6kshiwIu5c6r97213ZtJFOrjoITiBIYFP0WQsTsEbWvaBX/7daT5IVr9rvCOCk2JA8
+bOWwP4OYXCKJY5nZOntb0ECSI7RM0kGelGY4MAD42+OBWHxKU1Qvt5WK4kIXdKpdFp9Drv17PyCU
+dR4AvAJyWnkqZyi5QuRg/hMxggJXMIICUwIBATBiMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQKExBH
+bG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAyMDIz
+Agxt8eaxmNwH4eu5pUowDQYJYIZIAWUDBAIBBQCggccwLwYJKoZIhvcNAQkEMSIEIOj9v3bUf1zy
+Yg1CId5UkCT6CHyVKcgdppiQdQ7JR40sMBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZI
+hvcNAQkFMQ8XDTI2MTIxOTA1MTQxMFowXAYJKoZIhvcNAQkPMU8wTTALBglghkgBZQMEASowCwYJ
+YIZIAWUDBAEWMAsGCWCGSAFlAwQBAjAKBggqhkiG9w0DBzALBgkqhkiG9w0BAQcwCwYJYIZIAWUD
+BAIBMA0GCSqGSIb3DQEBAQUABIIBADH2uAz1J/Q3zEEIWp4SrR1sMsX71bTQErZZo/cO8aMO/Rr5
+zE59cPC74gpfS8bxU2f0hbUGXTjaSo918/rz3yN8Hk6J2HCUoCot85HX3YvHyDOxwR3ymtSNoHiL
+cdwfZzezStQag/ImLv1sOivYvNeXGc96NRt9ORT2TDsXg7wJPJt09u2GUEmu8YOsDGEGYTuZh1Wh
+HMnw7w7u4yxJetD323PtCjC5BD0DhYSJK5enGyLKxU6s5f52vTL3UmkszycDcjOWjF4bGz2CTGSS
+ykom96PxZGmFgIo2zegbNRNJ96r6JbWYP1cXYC2hpfYnjjkKRcTOSxHoxElCXL9qYrY=
+--000000000000db1cb00662f5b15e--
