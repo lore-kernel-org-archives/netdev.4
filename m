@@ -1,59 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797711112;
-	b=oSoMR8lcZt+dKlpfo1kHzaWui/aIVbgVOtfd6+bMfMM/n6vnJCoNdpG+jZFSPfVmlrfG
-	 gkw06qPLc9vKd41411yh2BOLhZwo5/VD7e3rSFGJx1TVmrXYPX1tPQULehkQlBUSFEgUK
-	 ljlQMVXrVCw6nBpQt5Az2BB0AK3yvPSOrznb9PpbJR5hY0kO8a9PHZ9/agtFN8+glYLuc
-	 cnqZ/1W1bOlDivberuZUn4Wd59nxisbfh1i31VPj+pzKhytxxmSmPRL9OkFtPKdj8mXyH
-	 vD0os9uXu9ILD/jyzOx5HkNAVooga3O2al++Ss1sgWtoe1JyXNsXBERhNVThWKFaU9w==
+	t=1797711178;
+	b=tTQuj08V8K2uKO7SBSoTU8sUdIOK4NT5XTyr6B8YpGTenls++ZQm9rJlwNUZPb/8OZr5
+	 MGxfhvAcc8EpBqi3GJknKja2Zi4Sx3+11FSf+vqrKMmuB5aHqOmUspCIDA2/sMqCdamcU
+	 SFVHxb5Y8o4fatPLNRzm0jTPjcT/D4yJbRIjzzvbd4yiOXiIWpMwiVDKj6zPW/eQlGYAj
+	 VudbpLqb7+SDf4fnF0151sUbl/HWRIBm2jPXt4mx2qRz/iNJBVm7uaq9xDbokGBbmsbC/
+	 df3SbUV42K7RQGWvMo/F9oSlsUA5b/7kwqCjWMyD4h74op2qAN/Z2ui/h1cy59aighw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797711112;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Fn0ufyoRNKp+kgEFO8oE1lbH8ar444OUBVUXsSdhpTM=;
-	b=xqZ7O2ByabJmM38gmeckgDTOMXxd+iCIGTff1zVvwUpbJ84U9JBTpSd16yEINMUcJCPu
-	 LYWnTrYMTjisNA49vcp9mQElc3ni4orsnLv/IBfvH3DiIxCTKXQM2BkY6FzQLhvjJADZo
-	 rYqt805JO7Y8BVux4Xvb/6QDtWvEGclPSteJnNINwxVI9ECdCA6qTZz3tknMlT8wHHx36
-	 uvJuNOEGUtjEz/4Ypj2F6AJ5vDa9Hx8TRPOkwDY4hsG8Oq8LpjaGGY6wma6rK2/6vJE/t
-	 4KyMehsd6zMo9xaHyG0lgVNtYhxMokmZ0M1uH5nl6kzlH2mSzpHiw0rZT1qh1cnADtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797711178;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=dlh+tnfhCDP/cwfQ1YDuiw1ZZbHX8BjnoZdUJCnAdh8=;
+	b=BlkLfQGqw5n2JdAZiNiDuXeRfk060sgi6CeuS1tGKC+8VpeWcMVTXXBrpCZKc+KCYu/Z
+	 Y3PyxSpaXHVGl+NNqhPLBJ5hUllN0tMMkRV1ztQUUaQg2T8HRPGtXLTP6+sSAeNaFpv1H
+	 AVauYEvx/sgUD1IM2PrC1wE7w+QOBnJ5kUu6H1eBTXHF2OWMFiTy1qV2LqyxVu+eBjS1k
+	 nEZjzOuyz/0bEM7NuRLinFAaIl2SMFdXEFecVBkorKPR1a/3lGqrVd274UosYCUkd+I9a
+	 kiYPStDE3QctrSx1mJWhXquxxn9R4Ssnqlf+Af8xFkhxwriuKbcMFgNctCOUCuIuHYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VakQ4QUW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=qqUMxD1c;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59241606A32F;
-	Sat, 19 Dec 2026 20:11:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B130606A32F;
+	Sat, 19 Dec 2026 20:12:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B130606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VakQ4QUW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C29C81F000D9;
-	Sat, 19 Dec 2026 20:11:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797711112;
-	bh=Fn0ufyoRNKp+kgEFO8oE1lbH8ar444OUBVUXsSdhpTM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=VakQ4QUWsv+LhuA0Cg4GQBfr3A7jGZEjCass3OKlJmuG8N63LlRgYIusuUwT01AbB
-	 FvjRLDLoEqjGf+oxo9G15pk6uyy6uL5RTOYsvlrlRUGOSxhF4AD7FJeX7upiqWOMKm
-	 Sb/7Ekvw6WZWNaff3tjfVjpoHcC+V4/4lEZ7trkkEMKYzEJaGh4Wvl51+DwUkD5bK2
-	 ilRBcz80RJgOTCr1ezhOSjmon2CTzsGTREjbHlaHyWiad1NL5yC/BxHDycOAGQBzSi
-	 7mMQA4n1umWBEzSGXbeDUPos4KDuR+h0VGFuyw8yKGl+ZXT3Hjjirl6Jl9Zj4m1Om4
-	 stnoHKIk7RSEw==
-Date: Sat, 19 Dec 2026 12:11:51 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: <subash.a.kasiviswanathan@oss.qualcomm.com>
-Cc: <netdev-bot+sinfo@kernel.org>, <sean.tranchetti@oss.qualcomm.com>,
- <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
- <pabeni@redhat.com>, <netdev@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <horms@kernel.org>, <willemb@google.com>
-Subject: Re: [PATCH net-next v7 0/5] net: qualcomm: rmnet: Update MTU
- handling during format changes
-Message-ID: <20261219121151.5aa1f7b7@kernel.org>
-In-Reply-To: <000701dd8a04$c353bc50$49fb34f0$@oss.qualcomm.com>
-References: <20261212063218.630945-1-subash.a.kasiviswanathan@oss.qualcomm.com>
-	<179705745664.3307.12556074402269185082@kernel.org>
-	<000701dd8a04$c353bc50$49fb34f0$@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=qqUMxD1c
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1797711169; bh=lXDY8Z+dTPEBD79bYtVuD+UOFWXbtK3BWuZdl6GUVso=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=qqUMxD1cdAenJReF1mf+LWW47ErYeCF4l3neiMFo2tC/GNKR0H0iJ8fju5yS1TtPa
+	 MM+mBCr7mZzRiFQxb+EwrfSkVb19bDTZtBWdBLpFGzLerSJ/z9oZvpAjNVPAt0I0LU
+	 9RK+7ddslSKtQ4sJ002LyZdO1crbSVF0l4pqkZjYDEW9twiLi4AFRt2UlLwfCch1+G
+	 EBQIgUHlMOG0WqWcnyf4zf8Hnky3kO66NWFArlvtaRzlHmzcgjMVWW603IfXGYHyEY
+	 6TTJDIIw1f3ydKI6CxgHT1lty8PN51h4S7VXwKdDIjECr2VTxgaiw7rIqJ3sRHebFZ
+	 aPW7piUtxIGJg==
+Received: from [0.0.0.0] (unknown [213.228.1.188])
+	by rcs.proxad.net (Postfix) with ESMTPSA id 3B49444C032C;
+	Sat, 19 Dec 2026 21:12:48 +0100 (CET)
+Message-ID: <7b514710-fbcb-444b-b9ce-0a11b6504fb8@corp.free.fr>
+Date: Sat, 19 Dec 2026 21:12:47 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,30 +56,56 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2 0/4] net/mlx5e: TC offload with IPsec packet
+ offload in NIC mode
+Content-Language: en-US
+To: Jianbo Liu <jianbol@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
+ Mark Bloch <mbloch@nvidia.com>, Jamal Hadi Salim <jhs@mojatatu.com>,
+ Jiri Pirko <jiri@resnulli.us>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
+ Cosmin Ratiu <cratiu@nvidia.com>, Boris Pismenny <borisp@nvidia.com>,
+ Sabrina Dubroca <sd@queasysnail.net>, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org
+References: <20261217214412.1857499-1-acassen@corp.free.fr>
+ <567846ea-9626-4343-aca0-cc168edc7d44@nvidia.com>
+From: Alexandre Cassen <acassen@corp.free.fr>
+In-Reply-To: <567846ea-9626-4343-aca0-cc168edc7d44@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On Fri, 11 Dec 2026 23:48:14 -0700
-subash.a.kasiviswanathan@oss.qualcomm.com wrote:
-> >  - Whether the issue was actually triggered, or is only theoretical
-> >    (e.g. found by LLM and not proven at runtime). If it was triggered
-> >    please include the symptoms, like the stack trace or kernel messages.
-> > 
-> > Please do not repost the series just to address the above. Instead, reply to this
-> > email with the missing information, so that reviewers can take it into account.
-> > 
-> > *IMPORTANT*: If you do repost (for other reasons) - please include the
-> > relevant info in the cover letter or commit messages.
-> > --
-> > The evaluation is done by an LLM so it may be wrong, if you think that is the
-> > case please reply and explain.  
-> 
-> The cover letter has this information already. Pasting the first two lines below for reference -
-> 
-> "This patch series addresses the code review comments raised by Sashiko
-> as part of the rmnet coalescing series. Changes were tested on QEMU only
-> and not on real hardware."
+Hi Jianbo,
 
-And which part of this quote answers the question "[was] the issue was
-actually triggered" ? "Tested" means you checked for regressions, not
-that the corner cases fixed by the series were exercised.
+On 12/19/26 1:58 PM, Jianbo Liu wrote:
+> However, I'm concerned about the complexity introduced by the
+> offload classes in patch 4 and the potential races when updating
+> the post-decryption table destination in patch 2.
+> 
+> Have you considered using an ethtool private flag to enable or disable 
+> this feature?
+> 
+> We could keep the existing behavior by default. When enabled, we
+> could reject incompatible TC filters and use one of the free bits in 
+> reg_c_2 (maybe other) to identify tunnel mode packet offload for now. 
+> The post-decryption table would then have two static rules, sending 
+> tunnel mode packet offload traffic to chain 0 and everything else to 
+> TTC. This could simplify both patches and allow different IPsec offload
+> modes to coexist with TC.
+> 
+> What do you think?
+
+
+agreed, off by default was my initial intention with the devlink param 
+in v1. do you prefer a private flag because the flag is per netdev ?
+
+simplicity wins for me, let me investigate properly the impact, but it 
+will reduce code for sure.
+
+will submit when net-next will reopen (sending to you privately before).
+
+pw-bot: cr
+
