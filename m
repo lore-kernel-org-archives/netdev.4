@@ -1,64 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.145.95.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797701077;
-	b=utfXBGb9wi/qaTdHOSbhxxITa0iCdfGBsvp2ef118Sek1v4/VF+Z6c7F456seBoN9wSa
-	 WXjiOnd27gZjsBwRI1X1r0CkNNeS65Ese5it3f50n6+MsVAMvoSxaHB/pFQheNpQhPuPD
-	 xjRbbG3snSGAftzfO0cTkxG3Xche4oXeJH7GvGz/kG9v5gwewjO0OFFA6wqarW+bXrWFQ
-	 BN5RxjywBw/ujKkYoBVeykBfN96/dsmdKaIgtu4rD5jL9LW29+zObjlTm56RFu6YqaxnT
-	 mlFEKXta+ZqL2ENJJ1ZgPcIykS4G70XxLpyfKZpA2+FmeTa+q2sUXXiaC3DwMJ7pTlQ==
+	t=1797701283;
+	b=4RvKXtKSkkf5VhqrnH9LudHuGoH/+rtskE9kTOvTf0Hqxm37PP2nzHZWahrsJU3lc+Jl
+	 jLyFE4JgMb56N9sjXk42buYCHxZD5VKqfff/XMwAjtSSnxn56+dg0ZB7/EOWsyKRgPG6n
+	 jSHZAYYqAl1CreIRxbJFuHI/IKv6xA2kOuJbZdlS2AE8xyj3lcKsuE6v8FJrV0Xql0Cpc
+	 1I0fiJil/em46ynb0mNVRbiREnBmYAV9M0/funLPNpPFYhsC2XLZDZh4L5XB9Q3AMLNF6
+	 2tZDwR4WYlTi/nLBwzEaXqpr0w7pA6s45QrPpRmTxGOp8/JSp02UfbRv61K0htefuXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797701077;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:X-Clacks-Overhead:Message-ID:MIME-Version:
-	 Content-Type;
-	bh=xUu75fvpqbZz73AMg3ZT6WY4NvaDA3toKROYSNKMyTQ=;
-	b=XrMV/GMqmoCZK3SFFqrAKrmx9SgwFqfIbCuNalWiIZXF7Me+EzkV3dYCVhgKF7OrpT8H
-	 6vgaANiBa5Pn3G4LTbmmVVJfekohnujPcoW1XIWkL5kK4ilwAVmIdZeaeCmVD249Nu2kb
-	 Wloc8jLmAqlLYNOqOx1d83qWfB6PA4/cE7cCe1EKNJ9jrX/tPoliw1u4r3G81w1hf7Fx5
-	 U9TRWZ/n1kEvMGmbTls4cMUXS3t9SJkFMHHYCASrzjsfLPtOo7s4qMOjwkl+jtkdxj7mz
-	 IxGzyQoPOeEOaUXHnOnFWaRiAATC0o9P9DgV4LePJywahlltEgReziX5CF0fA7UrOZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797701283;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:From:
+	 To:Cc:References:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=zUqEQ4XZ79F5cYMnveq//1f5tu+yEOcvdaOvnAII4fI=;
+	b=aJ+AO6Lyxe8wsyMshHPVjT8GAXY4jvhPmcE70yKy6JuH7y/xR2Z9kHB5xxKbDdvdLedk
+	 4n3Ku8GAyJEkQ51QEtamRg56HerudYXOgjuveNny7jkjGtsaeiXqEidzSxIWUh2OqZu1f
+	 Zxx9p/L9zZB64k/Yhk1uikbGBc2YqtX8oWBFx1c+gjPoLqN87ncwcNxx5aVtkIhT+cZnt
+	 dW/E1XyoonHZ4oCB+42/D1LUmadxy1Qmv2Qb6VFL06RY7xv0pu2lF1HbAQ36j+LP2zZXM
+	 fCmOmKIpA63hOCofEZFTUVUgaJ3LQ/kdIPrXKY3dzOhMGxIivE+54w1+zVfCFer4Ezg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=toke.dk;
-	spf=pass smtp.mailfrom=toke.dk;
-	dkim=pass header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=E155Cuny;
-	arc=none smtp.remote-ip=45.145.95.4
-Received: from mail.toke.dk (mail.toke.dk [45.145.95.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=VTcicjr1;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A217E606A32F
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 17:24:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A217E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=toke.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toke.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39266606A32F
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 17:28:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39266606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=E155Cuny
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=toke.dk; s=20161023;
-	t=1797701074; bh=A+gEbv1gATRyJDyBK1uq/yesBFGdzAL1NGpWNm2Fyf0=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=E155CunyZobyaB01al8zGyuiK255l8h8VUPdH6ZbHvD/IVoNE1EthB4rR2cpNpmmd
-	 aDJKGXAuWI8n0jlcditvh2xqh14spo7pAfSq6ItK0o2/kUiGV1Sd3I6mAHCRoRlmXi
-	 2/0vPesFDWIXGGFwhHwlNcRWBfbqQmx8fIoWOq6wcuhKQAZKn0F2H+x7dm3OqjICTX
-	 O2+blNiqHOkqyHLHJI/gSpEGddNTipXE8lv+8JF0SSFvVNeTE0vA9/M8dRtDIYRURq
-	 Er+S0wPQ4Od5SyhFBMRiF3XbcL/fuGCSC5yWqG/hLaVQrmit0B/kQDrTAv4sw6Q75A
-	 elyq7onDkFT6g==
-From: Toke =?utf-8?Q?H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
-To: Julius Bairaktaris <julius@bairaktaris.de>
-Cc: netdev@vger.kernel.org, cake@lists.bufferbloat.net, Jonas =?utf-8?Q?K?=
- =?utf-8?Q?=C3=B6ppeler?=
- <j.koeppeler@tu-berlin.de>, Jamal Hadi Salim <jhs@mojatatu.com>, Jiri
- Pirko <jiri@resnulli.us>, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon
- Horman <horms@kernel.org>, Victor Nogueira <victor@mojatatu.com>
-Subject: Re: [PATCH net-next v4 4/4] net/sched: sch_cake: skip the
- dissection for a packet of an active flow
-In-Reply-To: <20261218195718.2840290-5-julius@bairaktaris.de>
-References: <20261218195718.2840290-1-julius@bairaktaris.de>
- <20261218195718.2840290-5-julius@bairaktaris.de>
-Date: Sat, 19 Dec 2026 18:24:32 +0100
-X-Clacks-Overhead: GNU Terry Pratchett
-Message-ID: <87sdztb2un.fsf@toke.dk>
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=VTcicjr1
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ef5a425c76so182433f8f.1
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 09:28:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=blackwall.org; s=google; t=1797701281; x=1798306081; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:references:cc:to
+         :from:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zUqEQ4XZ79F5cYMnveq//1f5tu+yEOcvdaOvnAII4fI=;
+        b=VTcicjr1Rv3w+QcC5D0a4OB1aY+0x3/nPGXqcg/bcqyJXUcaMewj0VJSPMgqsljqVV
+         lftzDjcL29NIHxcosI8v+3WMrkgqoDf1AstzGt7rIS+XBJYMCxwVaL1CBsge7fJnl4/i
+         L7n7qx5vlPCnbBvcZCQpxl5F2Sx8w0fotQ+qqvpmDgQJQENjGkQ03P8qk6B0+4Vvbob+
+         FBZfOTct+f45V3WbVURnp1ipLoZHNbB3tckfKiLklvuqk25qLdZDgMNa+yAKYy/pH782
+         a6LebU553pKW7TnnA+e87kF1JMtUjhvKImbwU+/UENNpS1W33Enc3jj1yO9kh36WJdfx
+         aKjg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797701281; x=1798306081;
+        h=content-transfer-encoding:content-type:in-reply-to:references:cc:to
+         :from:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zUqEQ4XZ79F5cYMnveq//1f5tu+yEOcvdaOvnAII4fI=;
+        b=EgwQ+zwSVgzYoa1fjK4isNdFnls0n1fX6JFb+Qgo9fMXHmEaqsdfTAvl0HG3stNvN4
+         egah5AfBg/wgEjS4r+QP6LJn4iYMjXplGBPjlokOmtA81ZaL5T4/anUJyF3qfhe+lHAW
+         KwHrGodbqDLjzKwOyha3bVeOzXSkZqff/NYx7mGVBwdkvxjZlyWsxE5UxF6WrNF9pD+q
+         FcxjKnMDz+92RbUHx4A8T/JrT4QzhrF/Z56TO0+8HrFvJZOLk9bneH+YUFICSAQo6J/l
+         8pfoU4M9IxDiMIHS8Y+OyVMoQdraldr5kxwNrmEuz3dnp6XX0urEaiCDZpbLW5G1Rq/h
+         rgsA==
+X-Forwarded-Encrypted: i=1; AL+hErF/hLHBn3Ltnb/l2Meu+zJJkoliCcjjaNrxNX9JiGeGfOmXjXqtQ6wVlEgga5zEwvbUM6V0bOo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDFZcX2iqdydJJw5Pi7BJsx2D/bzA9iIOCQwN5qSpk/86dRPAX
+	LrlS5r4VM2pPxLDkxNagikGfFmIcLf69vqnJsS9upQnyAqxmERwQDpDNWI/k+mCRr7w=
+X-Gm-Gg: AZFdTZdJNUMQbQbHk5nmcQ2A6t+Hq5XXLBuK4dOlSfjS+NHrLoCtFBqyrKcO+aygRgA
+	choBM46aRwy7a7CrYnYbICdRAVpgEzTdIi3vfJX862JTjkzZMaZW605n059mwMN599zvzG4MVrD
+	CXhuBMG+E2QLh3Ghvd2AL5dWyDpygII9ARkx3qnR535ULyb5r4mZYX1D/67dD/cv7lHhco9LxTv
+	64sYpzF+5paI+wM8JmDZGoYk34roiU2ewVXKHxq4Yzj1WgmSZeY7Cs0+nl65HgDNRzdSZLz6XNO
+	okNviTcX2G9KBTZUlsJC2WEinvpkhk83XyuY9O/ijdYdmOym7I2E15PSVFolUTI55SNGpDYUcLK
+	+RJXjgzwWKzHkE7t9+m/d4O5cibXEbtwUPIKBwSMymizDrzN+iQw/NOrFx7Kh9/t5PdROt/Psci
+	VKw8uBgN+NjkAaqWLQCM8gMMgn5DO/Ek9n/KYH6vLyfmOkaUOmUy8HP93T7ylkn7ibVprZAgW7e
+	zIkqlwoFGOXCqXmBe5iRlBaEsVNBanr+J6HcsdlDx5FHbbga7sVbDoRN/hb3kU8qQKw0BFBPKPr
+	NS1NSBjD1VetA4PnYhmrBjhK98NwDK75wa1XombqpfxEzLbt2ANkvtroTcMjNBxTYUU2ECOjo/F
+	OwIl/o4yxoYrxqpL3aHTj5P0NPg==
+X-Received: by 2002:a05:6000:40da:b0:4e4:bdca:65a9 with SMTP id ffacd0b85a97d-4eef7b50baemr3425879f8f.54.1797701281092;
+        Sat, 19 Dec 2026 09:28:01 -0800 (PST)
+Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef86d7efacsm1080533f8f.38.2026.12.19.09.27.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 19 Dec 2026 09:28:00 -0800 (PST)
+Message-ID: <a09300f5-3249-4abb-9467-546e44356c9c@blackwall.org>
+Date: Sat, 19 Dec 2026 19:27:59 +0200
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,174 +91,96 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v3 00/12] bpf, xdp: multi-program XDP attachment
+Content-Language: en-US, bg
+From: Nikolay Aleksandrov <razor@blackwall.org>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+ =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, bpf@vger.kernel.org
+Cc: Jakub Kicinski <kuba@kernel.org>, Jesper Dangaard Brouer
+ <hawk@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Mykola Lysenko
+ <mykolal@meta.com>, Willem de Bruijn <willemb@google.com>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ netdev@vger.kernel.org
+References: <20261217134102.1002987-1-razor@blackwall.org>
+ <87h5gb948d.fsf@toke.dk> <d3d161f5-7c89-4fc7-a3ef-13cfae7777ef@blackwall.org>
+ <773ff81d-5181-4c3b-8e2b-a0ef81d5b603@iogearbox.net>
+ <DNOIW6HT4TB2.DWSK4D5EEFRG@gmail.com> <877bh5ckiu.fsf@toke.dk>
+ <DNOVMBKY3OGU.3G5FE7701Y9L0@gmail.com>
+ <da074b84-c70d-4552-a716-a296746ef172@blackwall.org>
+In-Reply-To: <da074b84-c70d-4552-a716-a296746ef172@blackwall.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Julius Bairaktaris <julius@bairaktaris.de> writes:
+On 19/12/2026 19:17, Nikolay Aleksandrov wrote:
+> On 19/12/2026 19:13, Alexei Starovoitov wrote:
+>> On Sat, Dec 19, 2026 at 08:17 AM Toke Høiland-Jørgensen <toke@kernel.org> wrote:
+>>> Since both modes clearly have value in different deployments, how about
+>>> we just support both? An attach mode flag (BPF_F_CHAIN_ON_PASS?) can
+>>> select between them, and dispatcher code can chain or abort based on the
+>>> return code and the flag;
+>>
+>> I like it. You meant something like:
+>>
+>>    if (act == XDP_NEXT || (act == XDP_PASS && chain_on_pass))
+>>            continue;
+>>    return act;
+>>
+>>> We can introduce the same flag for TCX attachments[0] to
+>>> make the API consistent and be able to reuse the same multiprog
+>>> dispatcher later on.
+>>
+>> Let's not. tc progs had TC_ACT_UNSPEC long before tcx.
+>> No need to add uapi just for symmetry.
+>>
+>>> This also has the added benefit that XDP programs attached via the
+>>> existing APIs (whether netlink or bpf_link) become just another program
+>>> in the chain, attached as if it set BPF_F_AFTER|BPF_F_CHAIN_ON_PASS, and
+>>> mprog-aware applications can attach before or after them however they
+>>> like.
+>>
+>> I'd rather keep the legacy prog last and its verdict final.
+>> Those apps didn't opt in and have no way to ask for a position,
+>> so the order would depend on who attached first.
+>>
+>>
+>> Nik, Daniel,
+>>
+>> does that work for you? If so, for v4 pls:
+>>
+>> - add the flag in this series, so that no kernel has XDP mprog
+>>    without it.
+>>
+>> - keep it in bpf_mprog_entry (u64 bitmap?), so it's swapped together
+>>    with the prog array. It cannot be in the prog, since the same prog
+>>    can be attached elsewhere with different flags. The fast path cannot
+>>    get it from the link either, since cp_items is memmove-d in place.
+>>
+>> - report it in link_attach_flags and in bpftool. bpf_mprog_query()
+>>    always returns 0 there today. Admins need to see whose XDP_PASS
+>>    ends the chain.
+>>
+>> Does it make sense?
+>> Also how would it fit future xdp_dispatcher-like optimization?
+>>
+> 
+> Agreed and it does. I asked if I could do it in a follow-up, but I'll re-spin a v4
+> with the flag in that case, so Toke please don't mind my question in my previous
+> reply to you mail.
+> 
+> Thanks,
+>   Nik
 
-> When the flow mode hashes flows and the skb carries an L4 hash,
-> cake_hash() takes skb->hash as the flow hash. In the dual-srchost,
-> dual-dsthost and triple-isolate modes it still dissects every packet and
-> runs flow_hash_from_keys() twice for the host hashes, although its set
-> lookup only reads those when the flow is given a queue it does not hold
-> yet. Once the flow's tag is in its set and that queue is still in use,
-> the lookup ends at the queue and leaves the host indices and counts as
-> they are.
->
-> Check for such a queue first and skip the dissection when the flow has
-> one. In nat mode a conntrack tuple rewrites the keys, and the flow hash
-> is then a hash of the rewritten keys rather than skb->hash, so the tuple
-> is now looked up ahead of the dissection, once per packet as before, and
-> a packet that has one takes the full path. A packet nat mode leaves
-> alone, IPv6 or an IPv4 packet without a conntrack entry, can take the
-> shortcut.
->
-> Each packet ends up in the queue, with the host indices and the
-> counters, that the full path gives it: per-flow and per-host isolation
-> are unchanged, and two flows with the same skb->hash share one queue as
-> they did before. A packet that misses scans the set twice, eight tag
-> compares. With nat and no host hashing, a packet without a conntrack
-> tuple now skips the dissection with no queue check, which picks the
-> queue the full path picked.
->
-> In nat mode most IPv4 packets of a NAT router have a conntrack tuple, so
-> they save nothing; IPv6 packets and the modes without nat do. Under QEMU,
-> with eight TCP flows from local sockets forwarded through CAKE in
-> dual-dsthost mode at 300 Mbit/s, cake_hash() took 261-369 ns per call
-> against 1020-1342 ns before (ftrace function profiler, four runs each).
->
-> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-> ---
-> Changes in v4: none.
->
-> Changes in v3:
-> - Message: a measurement after the change replaces the profile taken
->   before it, which ran in nat mode, where an IPv4 packet with a
->   conntrack entry takes the full path (Sashiko).
->
->  net/sched/sch_cake.c | 72 ++++++++++++++++++++++++++++++++++++--------
->  1 file changed, 60 insertions(+), 12 deletions(-)
->
-> diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
-> index 02d8ab9fb4a8c..2d46074aa1a69 100644
-> --- a/net/sched/sch_cake.c
-> +++ b/net/sched/sch_cake.c
-> @@ -596,26 +596,41 @@ static enum qdisc_drop_reason cobalt_should_drop(struct cobalt_vars *vars,
->  	return reason;
->  }
->  
-> +/* The conntrack tuple nat mode takes a packet's addresses and ports from */
-> +struct cake_nat_tuple {
-> +#if IS_ENABLED(CONFIG_NF_CONNTRACK)
-> +	struct nf_conntrack_tuple tuple;
-> +#endif
-> +};
-> +
-> +static bool cake_nat_lookup(struct cake_nat_tuple *nat,
-> +			    const struct sk_buff *skb)
-> +{
-> +#if IS_ENABLED(CONFIG_NF_CONNTRACK)
-> +	if (skb_protocol(skb, true) != htons(ETH_P_IP))
-> +		return false;
-> +
-> +	return nf_ct_get_tuple_skb(&nat->tuple, skb);
-> +#else
-> +	return false;
-> +#endif
-> +}
-> +
->  static bool cake_update_flowkeys(struct flow_keys *keys,
-> +				 const struct cake_nat_tuple *nat,
->  				 const struct sk_buff *skb)
->  {
->  #if IS_ENABLED(CONFIG_NF_CONNTRACK)
-> -	struct nf_conntrack_tuple tuple = {};
-> +	const struct nf_conntrack_tuple *tuple = &nat->tuple;
->  	bool rev = !skb->_nfct, upd = false;
->  	__be32 ip;
->  
-> -	if (skb_protocol(skb, true) != htons(ETH_P_IP))
-> -		return false;
-> -
-> -	if (!nf_ct_get_tuple_skb(&tuple, skb))
-> -		return false;
-> -
-> -	ip = rev ? tuple.dst.u3.ip : tuple.src.u3.ip;
-> +	ip = rev ? tuple->dst.u3.ip : tuple->src.u3.ip;
->  	if (ip != keys->addrs.v4addrs.src) {
->  		keys->addrs.v4addrs.src = ip;
->  		upd = true;
->  	}
-> -	ip = rev ? tuple.src.u3.ip : tuple.dst.u3.ip;
-> +	ip = rev ? tuple->src.u3.ip : tuple->dst.u3.ip;
->  	if (ip != keys->addrs.v4addrs.dst) {
->  		keys->addrs.v4addrs.dst = ip;
->  		upd = true;
-> @@ -624,12 +639,12 @@ static bool cake_update_flowkeys(struct flow_keys *keys,
->  	if (keys->ports.ports) {
->  		__be16 port;
->  
-> -		port = rev ? tuple.dst.u.all : tuple.src.u.all;
-> +		port = rev ? tuple->dst.u.all : tuple->src.u.all;
->  		if (port != keys->ports.src) {
->  			keys->ports.src = port;
->  			upd = true;
->  		}
-> -		port = rev ? tuple.src.u.all : tuple.dst.u.all;
-> +		port = rev ? tuple->src.u.all : tuple->dst.u.all;
->  		if (port != keys->ports.dst) {
->  			keys->ports.dst = port;
->  			upd = true;
-> @@ -713,6 +728,25 @@ static u16 cake_get_flow_quantum(struct cake_tin_data *q,
->  		(u16)prandom_u32_state(&q->dither)) >> 16;
->  }
->  
-> +/* Whether the flow with @hash holds a queue of @q that is still in use. Its
-> + * tag is then in that queue's set once, and cake_hash() resolves to that
-> + * queue without allocating, so it reads no host hash.
-> + */
+Missed your xdp dispatcher question the first timer around, sorry about that.
+It actually fits well. The image is regenerated whenever the entry is swapped and since the bitmap
+is swapped together with the prog array, the generator reads a consistent snapshot of both
+and emits the check per slot - XDP_NEXT continues everywhere, XDP_PASS continues only in slots
+with the flag. The bitmap is then never read at run time and slots without the flag pay nothing.
+Until then the C loop only tests the bit when a program returns XDP_PASS.
 
-Drop the comment.
+Cheers,
+  Nik
 
-> +static bool cake_flow_active(const struct cake_tin_data *q, u32 hash)
-> +{
-> +	u32 reduced_hash = hash % CAKE_QUEUES;
-> +	u32 inner_hash = reduced_hash % CAKE_SET_WAYS;
-> +	u32 outer_hash = reduced_hash - inner_hash;
-> +	u32 i, k;
-> +
-> +	for (i = 0, k = inner_hash; i < CAKE_SET_WAYS;
-> +	     i++, k = (k + 1) % CAKE_SET_WAYS)
-> +		if (q->tags[outer_hash + k] == hash)
-> +			return q->flows[outer_hash + k].set != CAKE_SET_NONE;
-> +
-> +	return false;
-> +}
-> +
->  static u32 cake_hash(struct cake_tin_data *q, const struct sk_buff *skb,
->  		     int flow_mode, u16 flow_override, u16 host_override)
->  {
-> @@ -723,6 +757,8 @@ static u32 cake_hash(struct cake_tin_data *q, const struct sk_buff *skb,
->  	u16 reduced_hash, srchost_idx, dsthost_idx;
->  	struct flow_keys keys, host_keys;
->  	bool use_skbhash = skb->l4_hash;
-> +	struct cake_nat_tuple nat;
-> +	bool nat_found = false;
->  
->  	if (unlikely(flow_mode == CAKE_FLOW_NONE))
->  		return 0;
-> @@ -734,11 +770,23 @@ static u32 cake_hash(struct cake_tin_data *q, const struct sk_buff *skb,
->  	if ((!hash_flows || (use_skbhash && !nat_enabled)) && !hash_hosts)
->  		goto skip_hash;
->  
-> +	if (nat_enabled)
-> +		nat_found = cake_nat_lookup(&nat, skb);
-> +
-> +	/* Without a conntrack tuple to rewrite the keys from, the SKB hash is
-> +	 * the flow hash. The host hashes are only read when a queue is newly
-> +	 * allocated to the flow, so a packet of a flow that already holds an
-> +	 * active queue needs neither them nor the dissection.
-> +	 */
 
-And this one.
-
--Toke
