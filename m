@@ -1,49 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797675007;
-	b=XnB1E1u3MwaNB5wTg7ktkX4FKg6+nQ6M1S69lzOy9CUYZih6yhCLT/206AUbzN+Uz/cf
-	 AglmFcF7+WRnL88bds+B/hx8LyY6adkNxfoPc0UB939+ThxdkjYRTj8Ss0AuSHT/ySIdj
-	 ZE9pnCnhNOnyGRif6SfnBBlVTF5QX6traaRldH8HsCMEb5ztYVi4R966U+4VuGBdV6cLb
-	 kFkkZe0R7AEQ6LjHo+iPyBGDoapv3IgIfFZ86pGKLPG1+hVTDwgJNn7gdr7eK9aXMacl5
-	 3JAI0Sc+yKY16ys3QDDuVCs50045W7UaCrCoLibPXFRY3z1G+1fs3jUcAR2mXxsL17w==
+	t=1797675217;
+	b=a/iC6mjlWh41cWuTOWgh1fT0Unr2NuMTTJvmsuHNQiipv+AZhPVkO2EVjac4Yxy3EcLl
+	 7qmPTP0cpVV0+MS6z8OT1HKQNvK7VKQIUzM1eQ2C2ebcDa2jKD8Awt19oUcvcQDffxiRv
+	 PXcNt7tmjM6zg42DFRqBI/Em4O6f85oOTO2QxIRxf0tw3XvHsCyRMhFBIE8czvi1HkHOM
+	 q49aEjr2zDGCqxpKfiSJpJamm9iNCurBeoCucVXSJgud1XVdbtcr6vs0XhBqtrw6zACUA
+	 yz1WnVtiZR3eeucRR74HhwTNZw8e5LAcV6khApXuCodBM0LWouSEsdbsCn8qayPeXkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797675007;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=S0Bkpc13/Vk0SdeAUdt53EId82E0weVJQMJ4dfzg7mc=;
-	b=Ptf/86P2yCL6tzDn+UxVyKUKO9/+QotRgq9zF9+g0v3iOyuAe2FcEXhNpGGD7eFNNfTJ
-	 MDT3UEWEvQDtD+9HYWPLV2dzC2pv9k1WEtS9Vu9Dg3/CUBzZulFETLLa/LzwaIcteHF3m
-	 m8ONp7w40xyzuArHBmCi2R5X3mcgVrOg51DU93m+RWNjfrm1Ns4ADgWTGeSvW+b61Cr7o
-	 Bk4CF9g+1z/Z3J4cQYjfm586Y+ote+OHxqCQgWRwjk1JVTBWevAO1VCC5syz49Y5sRp/9
-	 kI3frPmWk6Aq8G4mfXI/5DQlU9CZFnSGtdSS2jRbayjxERfjU2/EBugZj48p1Bx/aHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797675217;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PSdY0wlplGIrH7z2nVnfj1ZvGgZqwEUz54e3VhIdqOU=;
+	b=HctNCFiWarfrlPfTqsz9Tnr0WbRqD8ms0n1qROv9vGn2WqmR7Re5PbCQLlvRUJA2AwRy
+	 1Mll7lu0moU2U1LcJl4GHro/zU5ERUEr7JFRuu1HwvqHlqPE/ez/y51twQamjlKsl4aa1
+	 NrVQW3AKUyP9FfP/fRoi9cZTxlmcrRFneu9lKEOHzCfcbDPZfI1D7sZ5kYV8X9QQ8l7PC
+	 kGsbFlPy+EcpeY5BhZWjdJM8g+kueS2Pd68U0lcgLR7g6ECOMMdWH3v/bcvU8U0sChHAf
+	 VUuUyH5bqlWMyDtKtUj4Bv8H1dB278bsjlxvFl9OTw/DDDZroLz4571O3vVpJruESuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oP2+Hiao;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TZ1B3pNL;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Dw80SDj4;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD51606A32F;
-	Sat, 19 Dec 2026 10:10:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4F71606A331
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 10:13:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4F71606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oP2+Hiao
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE11E1F000D9;
-	Sat, 19 Dec 2026 10:10:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797675007;
-	bh=S0Bkpc13/Vk0SdeAUdt53EId82E0weVJQMJ4dfzg7mc=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=oP2+HiaoJU+iFQOxuPWiCiB5OEOHdbQ/3S7pkJx8dlmTp5fb5Z8NrjCfLhlcHr7jt
-	 mBrJXRIFlIdEXWMr8sxVYAGLJLSMRkfzIs8YhMqY/KUm1BCrWqVTbDCey/DPWz4a/Q
-	 3fP8FPY58XTJYXuaAxxu+2mSUxtu9ggr4kp1qPFzcF71IckZkhnv3CPzQLeN0eSZLn
-	 n3q/e53NjJzfn/Xcv+s04k807y9fjy8L7wuhYjkhIPWLA3gNY+N5YQ08CtGCN9s9Hv
-	 FNOfhDDjkG6nSO4uq/SAajqlfmbKab/n3afZ11PMr5n1+h3djLcak9cN2ebMxTNObN
-	 CDvnZBRFWuQpQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E20D13930B20;
-	Sat, 19 Dec 2026 10:10:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TZ1B3pNL;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Dw80SDj4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797675215;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PSdY0wlplGIrH7z2nVnfj1ZvGgZqwEUz54e3VhIdqOU=;
+	b=TZ1B3pNLAbRwD5oeZ0Y64iftgC/vKk7judxFzhA6JT8CM8D7RPD7KvImZfr/Ks2FRJi/nK
+	h1aGkJgPdHHcPWcery4EPUaP9TeGsshgLZXmoS+M5RmOjhqpR5yBF5W6WMeKblCwCLzDyd
+	Z/IjFdAzRKOw5RISiE9Y6FfpcmoyKGU=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-326-fgEoT6VzNxSvdfMAScgn8w-1; Sat, 19 Dec 2026 10:13:33 +0000
+X-MC-Unique: fgEoT6VzNxSvdfMAScgn8w-1
+X-Mimecast-MFC-AGG-ID: fgEoT6VzNxSvdfMAScgn8w_1797675212
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bc3706863dso20615925e9.2
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 02:13:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797675212; x=1798280012; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PSdY0wlplGIrH7z2nVnfj1ZvGgZqwEUz54e3VhIdqOU=;
+        b=Dw80SDj44jSLur3i70QBcW0RWQKHTPOXpBl/QjzeXjgOIzoUhj/EbC2zPQb5WzPERP
+         ES8BCrwB+yLW4aVnFJxWR201HaAALV2DlwRrJGg2YRutFeSDN+MFY7VwsV/FgJLN6cMS
+         aR88+IHgR5hXrrTi3bk5/+a3RLIDVEwEQgGFUbSuDZpNR/WQ2MNz6VqDZq0twVx+G20w
+         OizElOEKFRSVWlDa6PZai+98wmuxmHxBEFaFjg1Jjitpi52UYhwBG46YbopeadnbreW0
+         ilAWfZEGe87Sv5tnUWikJn9Gfc285RC2t6JZp8h19yLpC7Th4767JpS0h1T36MKokggM
+         KMRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797675212; x=1798280012;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PSdY0wlplGIrH7z2nVnfj1ZvGgZqwEUz54e3VhIdqOU=;
+        b=Qd2FHscpLuFbQTFiiRy+eDUJi1y+kQA0tQ5cTFK8Dx+XVz7cN5CbtA3E21urkukBfs
+         kwXQt1kzJ/rdMXDK6W2ZYAoSGUPWDsUk8I4Iqaayj2rLhaGxPOrG0rfxaGthOk0ZZBQO
+         L9I67cLZ2KdPBXnIFUl/Icbg45P3G5QgPItu35DXavShH9hQX41QGuY/tNP96iZxwePz
+         rANr0vJpdMhGGlTkuqseCFl+XgitlWePkZlgVSJ/ohr7Ji0G+kwmFMfcY+wI+D6JyR7J
+         syPfwEOzxCMoUe+g+ulS/e2XzoiMfDr+3QaxJ5dVb92sN2YtjHwSzlFZjuNDNid1ymiQ
+         1tHg==
+X-Gm-Message-State: AB4q+uEAsZRQTP+ZWLwM8I7Nt3AHcSTiY30SJd1gjT+qkshopUiNqj/j
+	N5zFwjckHd0aY43ZxHYV7kKgeYhsVm/OoW2wnC1PKJu9zL6HjievdtbIBDZY8EpRp//ib/hW7Wt
+	uoltyQkksAl4GNWSfdHJKVh+EjH9BFInWC1rlvffO4w5y4K4/kq7X8MfYnA==
+X-Gm-Gg: AZFdTZegx38Fwk8pKvVUjnEwrne+RAFXMC7BpZ5hdCh1QC9FXEhJns7Et6YRjAtYS+W
+	ClQalsW0Bb5EgrwSzgeTbxv/8vEjbG9o5zK6Xi9CKgo3kjqTeB5Qx19WQ34mubOALgKz8gApzk0
+	TRODQnXvDdZvgc4hASC8IqQNTvdIjAVtSU67pvl3QYTCldqt2PnVGhHHrys7zvjjUX3Ks9ZYL1j
+	jLKEsuxq+1fWZPp8X99PYlvfdm2Xuq2eWS8Vs4HYl3H8BxPkJ1GWkpKicwOcIV5Xl6g/RUsCtwn
+	OM4T42F10trJguOrsTuppTgdwHDA/hg1LVZq/QNVgDFhprbTgTMiZ0Usg37nwsuiKA0/gQyIvwX
+	AwsJFT6RWdusAy3XQxOELHgG5+lNHw6siKpFC5ipuzk07R0uYey3hYWekAFfSi0RLwicQ0b50Tb
+	FYA5wHYzQt17fGvbIn2rVmK9QxCvNpJ6vTfaRYPhqRxUkStzx2rpszhlI=
+X-Received: by 2002:a05:600c:8b56:b0:4bc:2528:e971 with SMTP id 5b1f17b1804b1-4bdb253d389mr18770365e9.11.1797675212337;
+        Sat, 19 Dec 2026 02:13:32 -0800 (PST)
+X-Received: by 2002:a05:600c:8b56:b0:4bc:2528:e971 with SMTP id 5b1f17b1804b1-4bdb253d389mr18769875e9.11.1797675211929;
+        Sat, 19 Dec 2026 02:13:31 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056841sm33159185e9.13.2026.12.19.02.13.30
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 19 Dec 2026 02:13:31 -0800 (PST)
+Message-ID: <9e7fb58f-8850-416c-9c2b-55173350694e@redhat.com>
+Date: Sat, 19 Dec 2026 11:13:30 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,49 +111,52 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] net: phy: mediatek: add LED polarity support for
- MT7988
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179767500551.2248921.3858803677768247393.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 10:10:05 +0000
-References: 
- <gf65re3MhJh6eIAiPTwnrURhbPOcakgfN3eBmqb6I6zzulF2Efjj8xQzbnjpy3HJhUfjCn_16eE5vI6Sp0S8x-L9JsvXACyQdm2F5d0oUjY=@proton.me>
-In-Reply-To: 
- <gf65re3MhJh6eIAiPTwnrURhbPOcakgfN3eBmqb6I6zzulF2Efjj8xQzbnjpy3HJhUfjCn_16eE5vI6Sp0S8x-L9JsvXACyQdm2F5d0oUjY=@proton.me>
-To: John <therealgraysky@proton.me>
-Cc: netdev@vger.kernel.org, daniel@makrotopia.org, dqfext@gmail.com,
- SkyLake.Huang@mediatek.com, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, matthias.bgg@gmail.com,
- angelogioacchino.delregno@collabora.com, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v8 0/3] tls: fix device-down socket lifetime and
+ offload state
+To: patchwork-bot+netdevbpf@kernel.org,
+ Rishikesh Jethwani <rjethwani@purestorage.com>
+Cc: netdev@vger.kernel.org, kuba@kernel.org, sd@queasysnail.net,
+ john.fastabend@gmail.com, davem@davemloft.net, edumazet@kernel.org,
+ horms@kernel.org, tariqt@nvidia.com
+References: <20261218180001.50146-1-rjethwani@purestorage.com>
+ <179767200802.2230173.1578130417650229723.git-patchwork-notify@kernel.org>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <179767200802.2230173.1578130417650229723.git-patchwork-notify@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hello:
-
-This patch was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
-
-On Sat, 12 Dec 2026 16:07:42 +0000 you wrote:
-> From: John Audia <therealgraysky@proton.me>
-> The MT7988 built-in GbE PHY driver sets each LED's polarity at probe
-> time: LED0 from the bootstrap value of its pin and LED1 from a fixed
-> mask. Boards whose LED wiring doesn't match end up with LEDs lit while
-> the link is down, e.g. when a strap level is set by a resistor rather
-> than by the LED on that pin. The generic DT "active-low" and
-> "active-high" properties can't correct this, because the driver has
-> no .led_polarity_set and of_phy_led() then fails the PHY probe.
+On 12/19/26 10:20, patchwork-bot+netdevbpf@kernel.org wrote:
+> Hello:
 > 
-> [...]
+> This series was applied to netdev/net.git (main)
+> by Paolo Abeni <pabeni@redhat.com>:
+> 
+> On Fri, 18 Dec 2026 10:59:58 -0700 you wrote:
+>> This series fixes a socket use-after-free and incorrect TX/RX driver-state
+>> handling in tls_device_down().
+>>
+>> Patch 1 sets sk_validate_xmit_skb while holding tls_device_lock, before
+>> tls_device_queue_ctx_destruction() can drop the socket's context reference
+>> and allow __sk_destruct() to free the socket.
+>>
+>> [...]
+> 
+> Here is the summary with links:
+>    - [net,v8,1/3] tls: fix socket use-after-free during device-down
+>      https://git.kernel.org/netdev/net/c/66ab6a36203d
+>    - [net,v8,2/3] tls: restrict device-down TX fallback to hardware TX sockets
+>      (no matching commit)
+>    - [net,v8,3/3] tls: use TLS_RX_DEV_CLOSED to skip RX tls_dev_del in device-down
+>      (no matching commit)
+The patchwork bot has been confused by the similar series I applied:
 
-Here is the summary with links:
-  - [net-next] net: phy: mediatek: add LED polarity support for MT7988
-    https://git.kernel.org/netdev/net-next/c/2948500d2b3f
+https://lore.kernel.org/netdev/20261210122938.75109-1-anantxgarg@gmail.com/
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+patch 1/3 is AFAICS exactly the same. Please check if 2 and 3 are still
+needed on top of the above and ev rebase.
 
+Thanks,
 
+Paolo
