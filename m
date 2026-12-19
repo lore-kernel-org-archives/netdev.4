@@ -1,73 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797662859;
-	b=yN1JWh8JQVLCj1i3aFA8qTY8uBpRRjU5OcDJHG6kIOeFfoLEi6Lef9CskgWXPuI2hUjT
-	 ERU9dSmvy46ZgqDof0QlN4mfHOrlnlRtR1WUXr6ZHiKvEtaQvGExhXpLjFqUyF5C9pn/S
-	 1IS6BM1DLvepBfimG7mtNf5Rb8DVjRnZeSeHaNuMgeMyBjT22mieW4E0dchk7bjhGFxxf
-	 IQ/40PztNktugds/Ku/LVsfOi2iov9+dHcMOow297XoallJ3i1WgM0xDCppSyc902/KLL
-	 D46dTlkHFvbrEZ2GHDR51UJ6i8qI0Hf5R6PwKRaruqocUfvmzv0zAe5ZgpgqUPjX2tg==
+	t=1797662938;
+	b=jFcvQ0kcne2YK05dQdvN+6PLeTPjUIGMUunZt3ePdZl98TirGTG5579uuM2L/ob4NzpU
+	 mAauZtA5wWUWcOuyxJkIGcVwbNcjCpIe5nUbMxRBmZpXeDgnxasWyWAGCnbX2uQ6G9/x+
+	 oB56Lxy+CQInxIz1yK1uqX33QgQ9IciXMA2OJ12L9gs4MtUdZt+qqBdNx8EbCU+cs6qKq
+	 sE37k70d6UgJWeJ1+COaUrvfy1a50WHCECobr/e3FnXFPjuq9n3Nv9x0iJJW02gXShfFI
+	 p1NBaskOoQOl8sEPPs8tC7zRxWU4ntjT1VDhtPMV2y2kv1iz3ihafS7jlezo9FS6c9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797662859;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=PRZAD0UVsc90MKOvBdTZ0pUDuJTaYbaOi5nKkXv5XaM=;
-	b=hAaI/T2DUfY0LO/ioV5colQnIY50KpisLCE9vZoQqlPYTiNJx/3iNXZQ3v3GNsdJA76K
-	 sv8VGYiePHBbLt84oGPSFpEzCdIF2SxEkkf5lyppBIdl64QCizXA/uHOIFjmV5Pg7fsMD
-	 2dnnCMH42/s6C9UlecAXpf/3XLr7RQZSBGRiiYKazJX2/lnQodxBxr5V3tsRWmzwIclAC
-	 FGXVkhemw/MS3v2mCo0nSmhsxPuAyhB0I8HZagWrLPd3c2IUsgcL19WJ3DvKBXi2LPwGv
-	 JU0ntKDuZoXUMekg0XKVyQGGsK+87VKfFD6o7JC5Q3+Fo5QlE9swWPPJdc7U+8yJXFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797662938;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=9wWzBjqUOYIHaup4e0ic4dO3PfL8NuEXswiT/5tMuyc=;
+	b=CeoeXNJoZJ09K4r0TpWxh92LC0H9zC4QWz3sooumwhBZO5oTnmDJvULgUmGxY+XdYy0e
+	 B9CXfDdgyoI72UrSzra9AcmEdD+KdJW3bU6mZxKNzA4BZqubARzSzzB0Rt9qOrCNGz0BH
+	 u8ZADgrV/MU+OXjOxsS7CK3h9TV+y5qgTw3HO+dflrOm+s+Sm5hoLXaSx1wS+uNDige9/
+	 5ObNu4bHM7xsk9oatJt/5/JVQbrnhgp1scPd/F8XPW5ZNI35SphmIcpdxSI13jo58U3C4
+	 lpY2z9OnYdow8i12qdDT46Q5D7vfWDvPEdkEZOVIRR4sgqln6763o5iJfPFE8BmcG8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=ymmnIZIy;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 95B64606A32D;
-	Sat, 19 Dec 2026 06:47:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95B64606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmyYmCAE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D0E606A32D;
+	Sat, 19 Dec 2026 06:48:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=ymmnIZIy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=ymmnIZIyjhiln98k0TYB74acVB8s2NiLtgjEIedL1B79A2L7i5j0u2edvYFv1wawh+WJpXhcbD0Ep
-	 9YndkB5pFlihI39kHSVSO6bqOnvAjWv7jl3hH0whKQyshWYXy8+7SV35e8uBScDdic6UzrKdFFrZ1V
-	 mbOlo9GFKLZciffg=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b26287cf55-08e7d;
-	Sat, 19 Dec 2026 14:47:27 +0800 (CST)
-X-RM-TRANSID:2ee16b26287cf55-08e7d
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b26286e55e-f67fc;
-	Sat, 19 Dec 2026 14:47:26 +0800 (CST)
-X-RM-TRANSID:2ee76b26286e55e-f67fc
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: Tung Quang Nguyen <tung.quang.nguyen@est.tech>
-Cc: Jon Maloy <jmaloy@redhat.com>,
-	Ying Xue <ying.xue@windriver.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	tipc-discussion@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] tipc: validate header and payload length in tipc_disc_rcv()
-Date: Fri, 18 Dec 2026 22:47:09 -0800
-Message-ID: <20261219064711.8518-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <DU0P189MB236926720F0346018B5E183AC65C2@DU0P189MB2369.EURP189.PROD.OUTLOOK.COM>
-References: <20261216145615.10485-1-yanhaishuang@cmss.chinamobile.com> <DU0P189MB236926720F0346018B5E183AC65C2@DU0P189MB2369.EURP189.PROD.OUTLOOK.COM>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmyYmCAE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F4B81F000D9;
+	Sat, 19 Dec 2026 06:48:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797662938;
+	bh=9wWzBjqUOYIHaup4e0ic4dO3PfL8NuEXswiT/5tMuyc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=mmyYmCAEpkzzcVRzGErIGoKEY/S6/UFEWfwosHRws/RkhmPZW0TdTCIvzWMI2zVzb
+	 YO2rbRlWovQx4Ns194T4oRxw9jjtrzzEY8dSjmXJaka0umr8e9+Ztmm0UiP1PWqvu7
+	 mpjZ85k/jkfJ/k3xZS2pko6SsO3SQCq7B3AuEYkIf5Mg+itK5VjrK3pTebsnB8T+lV
+	 AFFGgrnnYcUlW/RnlbZhTiWSqevxIx5/zRby4gNlPGzhowfW5kJtSfZk1bHTOWHZXW
+	 C6yauj8H7KzUIOqbf5XVoL6TQae1t0rscFYeeXPaDMZrHRyFAAe17sZQmjSjmz+5D8
+	 +UBVh+K3JgDPQ==
+Subject: Re: [PATCH net-next v2] net: sunqe: fix TX_BUFFS_AVAIL() wraparound
+ causing DMA buffer overwrite
+From: netdev-bot+sashiko@kernel.org
+To: jbt24@mails.tsinghua.edu.cn
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ andreas@gaisler.com, sparclinux@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sat, 19 Dec 2026 06:48:57 +0000
+Message-ID: <179766293757.3147.14051044531537545325@kernel.org>
+In-Reply-To: <20261215003634.725555-1-jbt24@mails.tsinghua.edu.cn>
+References: <20261215003634.725555-1-jbt24@mails.tsinghua.edu.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,30 +63,130 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 18, 2026, Tung Quang Nguyen wrote:
-> No check can help because you let an forged/crafted/tampered message
-> enter the TIPC stack. A valid-looking protocol header does not
-> necessarily guarantee that all fields accessed by the receiver are
-> present in the packet payload.
->
-> TIPC cannot handle that kind of forged message. So, it requires a
-> secure environment or the usage of IPsec/TIPC encryption feature. In
-> the case of unprivileged user, my on-going patch
-> (https://lore.kernel.org/netdev/20261217083628.193036-1-tung.quang.nguyen@est.tech/)
-> will prohibit that.
->
-> So, please drop you patch.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Understood, thanks for the explanation and for the pointer to the
-CAP_NET_ADMIN patch. You're right that this is only reachable with a
-forged frame on an enabled bearer, which is outside the TIPC trust
-model, and your patch closes the unprivileged path. Please drop this
-one.
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
-Thanks,
-Haishuang
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
+- [High] A live tx_buf[] can still be overwritten after this patch.
+- [Low] v2 removed the Fixes: and Cc: stable tags and retargeted net-
+  next, even though the commit message describes TX data corruption and…
 
+--
+
+net: sunqe: fix TX_BUFFS_AVAIL() wraparound causing DMA buffer overwrite
+
+This patch fixes the wrapped branch of TX_BUFFS_AVAIL() in sunqe.h. The
+256-entry descriptor ring is backed by only 16 TX buffers, and the old
+macro did not account for that. Once tx_new wrapped, it overestimated
+free buffers by 240, so qe_start_xmit() could overwrite tx_buf[] slots
+that the QEC still owned.
+
+> Changes in v2:
+> - Drop Fixes: and Cc: stable tags and target net-next.
+
+[Severity: Low]
+The commit message describes in-flight TX frames being corrupted and
+later packet payload going out under an earlier frame's destination.
+
+TX_BUFFS_AVAIL(), NEXT_TX() and TX_RING_SIZE all appear to date back to
+the initial import, which would make the tag:
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+
+Was it intended that stable and backport tooling will not pick this up
+without the Fixes: tag? If a maintainer asked for net-next routing,
+please disregard this.
+
+> diff --git a/drivers/net/ethernet/sun/sunqe.h b/drivers/net/ethernet/sun/sunqe.h
+> index 300631e8ac0db..6e7e9dc5aa616 100644
+> --- a/drivers/net/ethernet/sun/sunqe.h
+> +++ b/drivers/net/ethernet/sun/sunqe.h
+> @@ -299,7 +299,7 @@ struct qe_txd {
+>  #define TX_BUFFS_AVAIL(qp)                                    \
+>          (((qp)->tx_old <= (qp)->tx_new) ?                     \
+>  	  (qp)->tx_old + (TX_RING_SIZE - 1) - (qp)->tx_new :  \
+> -			    (qp)->tx_old - (qp)->tx_new - 1)
+> +	  (qp)->tx_old + (TX_RING_SIZE - 1) - TX_RING_MAXSIZE - (qp)->tx_new)
+
+[Severity: High]
+With this fix, qe_start_xmit() stops the queue once 15 frames are in
+flight. Can the queue still be woken while the ring is full?
+
+qe_set_multicast() is the .ndo_set_rx_mode callback, and it always ends
+by waking the queue:
+
+drivers/net/ethernet/sun/sunqe.c:qe_set_multicast() {
+    ...
+	/* Let us get going again. */
+	netif_wake_queue(dev);
+}
+
+qe_start_xmit() copies into the buffer before it checks
+TX_BUFFS_AVAIL():
+
+drivers/net/ethernet/sun/sunqe.c:qe_start_xmit() {
+    ...
+	entry = qep->tx_new;
+
+	txbuf = &qbufs->tx_buf[entry & (TX_RING_SIZE - 1)][0];
+    ...
+	skb_copy_from_linear_data(skb, txbuf, len);
+    ...
+	if (TX_BUFFS_AVAIL(qep) <= 0) {
+		...
+		netif_stop_queue(dev);
+    ...
+}
+
+Consider this sequence while the QEC still owns every posted
+descriptor:
+
+1. qe_start_xmit() posts the 15th frame. avail == 0 and the queue
+   stops.
+
+2. An rx-mode change (multicast join/leave, promisc or allmulti) runs
+   __dev_set_rx_mode()->qe_set_multicast() and wakes the queue.
+
+3. qe_start_xmit() reclaims nothing because TXD_OWN is still set. It
+   posts a 16th frame into slot (tx_old - 1) & 15 and stops the queue
+   at avail == -1.
+
+4. A second rx-mode change wakes the queue again.
+
+5. The 17th frame uses entry tx_old + 16, whose buffer slot is
+   tx_old & 15. qe_txd[tx_old] still has TXD_OWN set and points at that
+   buffer, so skb_copy_from_linear_data() overwrites it.
+
+Each further wake adds another in-flight frame. Once tx_new laps
+tx_old, the ring accounting is lost completely.
+
+Joining a multicast group with IP_ADD_MEMBERSHIP or IPV6_JOIN_GROUP
+does not need any capability, so a local user can trigger these wakes.
+
+The unconditional wake in qe_set_multicast() predates this patch.
+However, the commit message says the fix keeps "in_flight <
+TX_RING_SIZE across wraparound". Does that still hold when
+qe_set_multicast() wakes a full queue?
+
+Should qe_start_xmit() check for free buffers before touching
+tx_buf[]? For example:
+
+	if (TX_BUFFS_AVAIL(qep) <= 0) {
+		netif_stop_queue(dev);
+		spin_unlock_irq(&qep->lock);
+		return NETDEV_TX_BUSY;
+	}
+
+Or should qe_set_multicast() wake the queue only when TX_BUFFS_AVAIL()
+shows free buffers?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215003634.725555-1-jbt24%40mails.tsinghua.edu.cn
