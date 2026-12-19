@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797653086;
-	b=lI1rGEjnfb99RY4GcejS/uua3WfLQhzU/2BCKnLUXHyiDiYqMRXhmgpk/tCIy1g/nZ5y
-	 relhklgG1vTuXhuYqINO8W1dNEBpoDpZVYvQcfMWA7DfKBrInvRq0+7mXwuKI76KLJevw
-	 /3NJ7oSp+qcLxu/tDh61Oo+SHHFucUQsUNX3OMAkCdLyKuf79i8Or7XeADKhF1nho2gdg
-	 +kwy2amZleM+syWPdb6A6NUIyM1xf8Rbff7twVn96QiQ19ww3mLqTS3eeC1S60ldp3xrr
-	 cUh3FMPSJwAYK8zowrCMpr4PRiD2LM1MzvfTUn3oocmv22QWsN1AZYWrnRK3c0wzIdA==
+	t=1797654646;
+	b=5mWICgVR4Jia7daEmsp/cl/BOwqLK9Q4rZ6xn//eZMuXByY03SS9A/83xff6B1tTzpUZ
+	 /rr/vU/leFqh3nafLOWqv+2gEXxje6ABbsr67eqOrmLc1bj4wMjPzhZieH51SpNuESJY8
+	 L7y7QO6ZqtZqlhtjF9mw5+OcdEh5ynoqLHsv7KVlrgAFEr6CLq79n02JPwH5cIAoqki6n
+	 3+h1U7LpJ//zD8SnLgouyIBfhxc3pTqFsshSBxG2svDxFIlOh2/cDAZv14tdCzfjLQakv
+	 8PFC8H+k9bv7bX6a1xiRfokOS/S+00dO3XItTf4LOSLRBfSVX3QOA4J0tLTJWPdPeLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797653086;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797654646;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=jX5ETXodSJBMbL4a5+HU+t4pqxLHfS5juS8ONV1w03MAFN8COpE8tLmmwNygC6PV8+gF
-	 7QFgDqQyPK3USJIvF6mfy+FgEfwvKZjBu2dS7bV6TIOcp2gC3RWHnIha1FHpWh85l+1zd
-	 yC/Nw0NNU6LUrsqclZtjH4TcFg6h8McJms8JZHqUPvJhMP7k+xD/W0A+fF4l4aiQRjj+o
-	 8ACiof+VXyA97bVgIy1Cr8S1IMIMfIZOOmYtDINBgwv0ib4JFAPfziKbKQ23dSmcEyNu0
-	 UkGLIiE69xMXapGwLxS+p11qhCoYKbrOWjBDt89ml4PyqDjv66VM+5vyatqJXyY8Bsw==
+	bh=GJ+5Kz44OM6Np4JI6bfr8nKLEDC0/bsj6ClXzvdoxE4=;
+	b=ollIRpRKZtoUCOdyp657ZZwByoA3Nh9/b1qU8WhIYpSnrFuO9x+JFHx+YYmGaCFwSbXW
+	 O0BCEgia5N7PJfyKA4Q5hObESDg2RqzTBz1XoJ35iRIi3TqmG9jJqmFx/ht9rLkG8CQbP
+	 6LSDrp+Jx7gG3KvkVmuRNe7+AaEyBuSnDkZWJWycZTmrXVEoY4AC5e826kJNKoi/A3N2t
+	 6YPwqcDI7CQ3SMMJgPGFpiur3bh7GT2L/IMJTFDjB02Erhnl34SZLeNEKb6N2UAu3rpkJ
+	 4zrhvoEZCwze3InM6xtNRP7sPwjomAkf25KL2cNQ0wbogpjtubC42+km2tl6n0RVMWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsEcQpnF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WaWC90Bg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ECB5606A684;
-	Sat, 19 Dec 2026 04:04:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3173606A33A;
+	Sat, 19 Dec 2026 04:30:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsEcQpnF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC9AD1F000D9;
-	Sat, 19 Dec 2026 04:04:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WaWC90Bg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE1A41F000D9;
+	Sat, 19 Dec 2026 04:30:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797653085;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TsEcQpnFDbwrIlJE66oRf42B+H3gmdH/L2A0yhxlC5vqmqzYoP2QQNCbejnPO/RO3
-	 RkzqCdM5ou1pWHIQv4iqjPTHtzsjp5OaLuAcHFmcNlzG85vMElM8dWd1qN1dTY/Hba
-	 papJj3OEBST5aqJbd0JXPmMBoAieaWa9wduNSXAmLmaSQFoONQY+VlTL5OBfza4rjF
-	 IjLkqYMlLy0UYPq2GgpZ1TEIDPyW2p7wbUZNJt0hX6xuZKP22Y9d4HW1UGJn/ceeWl
-	 5xJOxTfpri0ZoLeb0M7CTQdRDSlSgIzlpQPw9IENwQ1bGTgX6P+UEQtZli72oVXGfZ
-	 zXv4iciXTjWDA==
-From: netdev-bot+sinfo@kernel.org
-To: Hanyang Zhou <justiceupholdyqm@gmail.com>
-Cc: Andrew Lunn <andrew@lunn.ch>, Florian Fainelli <f.fainelli@gmail.com>,
- Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Luke Howard <lukeh@padl.com>
-Subject: Re: [PATCH net-next v2] net: dsa: mv88e6xxx: size ATU snapshot buffer
- and region by num_macs
-Date: Sat, 19 Dec 2026 04:04:44 +0000
-Message-ID: <179765308444.382735.12806799438592597522@kernel.org>
-In-Reply-To: <CA+TLk-6LpuYsCkHdUnhPJuL7ZaXKBMGprxWQJU2PgGd61oQkJw@mail.gmail.com>
-References: <CA+TLk-6LpuYsCkHdUnhPJuL7ZaXKBMGprxWQJU2PgGd61oQkJw@mail.gmail.com>
-Auto-Submitted: auto-generated
+	s=k20260515; t=1797654646;
+	bh=GJ+5Kz44OM6Np4JI6bfr8nKLEDC0/bsj6ClXzvdoxE4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=WaWC90BgQ+X6H3VwncTWBCLIhtm1WO8PdRqjCVJxM9s6zdh/HgZnCvXPxKruUUJ6a
+	 LuMxg+w3YPHbWetjpDAgaNiqHQooSyAJs8x8jCNJbX97kFfwsl5TAOdHmctFRjEg5N
+	 fPcSvc25oBLtuMclJ3yqFIx1qGWT3h9DhhKGWG193m/Rj9I0I7OBPewg6WZXraBe0j
+	 ucAU4TR8VFRTDH6OVnJJugc0LUd+qw9qRsfo42hajCN8ccO+sDUCDsR9yo65ncjAaY
+	 Fux8TATx0jrp1qeL8z+zU3DHJKZLKCQyaGBqOD1D+uwH1EOPbJgM9woGdKwpJIcnhg
+	 QtRs4nbSRDCtg==
+Subject: Re: [PATCH net-next v7 03/12] amt: key relay tunnels on a union
+ amt_addr endpoint
+From: netdev-bot+sashiko@kernel.org
+To: omar@blockcast.net
+Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
+ horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, willemb@google.com, dsahern@kernel.org,
+ idosch@nvidia.com
+Date: Sat, 19 Dec 2026 04:30:45 +0000
+Message-ID: <179765464541.3147.2728870653936813615@kernel.org>
+In-Reply-To: <20261214233455.666983-4-omar@blockcast.net>
+References: <20261214233455.666983-4-omar@blockcast.net>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,25 +66,87 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Hi!
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Low priority / nit picks for your consideration:
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+- [Low] Not a bug once the whole series is applied; kept here only
+  because this concern requires separate validation.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+--
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+amt: key relay tunnels on a union amt_addr endpoint
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+This commit changes the relay tunnel endpoint from a __be32 ip4 to a
+union amt_addr. It adds amt_outer_saddr() and amt_relay_mac() for the
+Request and Update paths, plus amt_same_source(), which counts an IPv6
+/64 as one source for the per-source tunnel cap. amt_v6() is still
+false for every device, so the commit is described as having no
+functional change.
+
+> diff --git a/drivers/net/amt.c b/drivers/net/amt.c
+> index f4d45781d85fe..29e5186870b90 100644
+> --- a/drivers/net/amt.c
+> +++ b/drivers/net/amt.c
+
+[ ... ]
+
+> @@ -3198,15 +3242,12 @@ static bool amt_request_handler(struct amt_dev *amt, struct sk_buff *skb)
+>  	if (!have && (full || per_src >= amt_max_tunnels_per_src(amt)))
+>  		return true;
+>  
+> -	mac = siphash_3u32((__force u32)iph->saddr,
+> -			   (__force u32)udph->source,
+> -			   (__force u32)amtrh->nonce,
+> -			   &key) >> 16;
+> +	mac = amt_relay_mac(&saddr, udph->source, amtrh->nonce, &key);
+>  	if (!amtrh->p)
+> -		amt_send_igmp_gq(amt, iph->saddr, udph->source, amtrh->nonce,
+> +		amt_send_igmp_gq(amt, saddr.ip4, udph->source, amtrh->nonce,
+>  				 mac);
+>  	else
+> -		amt_send_mld_gq(amt, iph->saddr, udph->source, amtrh->nonce,
+> +		amt_send_mld_gq(amt, saddr.ip4, udph->source, amtrh->nonce,
+>  				mac);
+
+[Severity: Low]
+saddr can now hold an IPv6 outer address. Is passing saddr.ip4 here
+meant to be temporary?
+
+amt_send_igmp_gq() and amt_send_mld_gq() still take a __be32 daddr. On
+an IPv6 outer transport, the Membership Query would go to an IPv4
+address built from the first four bytes of the gateway's IPv6 source.
+
+amt_send_multicast_data() in this patch has the same pattern:
+
+	fl4.daddr              = tunnel->addr.ip4;
+
+None of this can run at this commit. Nothing writes amt->local_ipv6
+yet, so amt_v6() is false for every device and amt_outer_saddr() always
+fills .ip4. The commit message says the same.
+
+Later patches in the series seem to fix both callers:
+
+  - "amt: send the Membership Query over IPv6" changes
+    amt_send_igmp_gq() and amt_send_mld_gq() to take a
+    const union amt_addr *.
+
+  - "amt: forward multicast data over IPv6" makes
+    amt_send_multicast_data() route through amt_route6() with
+    &tunnel->addr.ip6.
+
+The netlink attribute that can make amt_v6() true comes later, in "amt:
+add netlink attributes for an IPv6 outer transport". It lands after
+both of those changes.
+
+Could the commit message say that these two .ip4 users are left for
+later patches? Otherwise the new struct amt_tunnel_list comment, "in
+the outer family", reads as though every user already follows it.
+
+>  
+>  	return false;
+
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214233455.666983-1-omar%40blockcast.net
