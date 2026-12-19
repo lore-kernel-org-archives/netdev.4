@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797723478;
-	b=ZRHKx9ZcaQJQN4KwwMPttHFTb6UgFMh5BudBKsW62XhphMF1j86CVMyo6sDSiypccqM6
-	 ZOjaqx7RVNVP/qn55ZZ3jLk4CAVJEkK/IunoI3PnmSuAQxv+PuVVO0L1idvlmU83EklEX
-	 aYwTWJdPDfFvVbeabYahrJYZ+aV05AhmIPRTVz81Qf2uoDomnRHP56AtDOdUyJOvnX1uo
-	 gxkAmKB9+Mgh8yHLWcl7TRgYWsfLu+kaPdYPIfTQyzXCIAAhEXnUp5LtWlz2qpeCAZS2l
-	 adThRYWhqZysU13iKkD72y6cMIbFHkB5oioy/mRhVEdB5Lrf0Or9dNwWUpTraeOAxrw==
+	t=1797723483;
+	b=PHcsFijpIEGVrh/Em0tZ5+mcjK5KHq0iil0UL8RPNY6mCMgPxU+pVTIAa2/5JgzPmok1
+	 Pi4V0V58odECUtVFoyG0Z2QC5V83zjy3AusKEvDNCxjk9e+RhiEcE+lgBObFi4oy+MU/k
+	 WS9KCpV0w5rcIE8cP5eB7GbFHxc7XENVYXWCflNUs1WgxH2u3OOmvQAx94qyo7pkUnZDM
+	 QMLobiqBn6ZtLzxj5gvUKh5S6j1lEEwQfXNHn9iFcUSyyaZcyJpjx2h2iNuandWFOnLjs
+	 pjmNkM/4kkznwhtWGsN5mEvwxttmUBWrinzN5HBiMlRZrnA7cBRIZGfKs8Y/8/cDhnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797723478;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797723483;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=8lgMB5EouMQmTtLY5pUkum4lSVa86nyPnZa9bVEgy7M=;
-	b=Strj1UYvMcTr7Cp6/HiJMRSCpVF/sL5Cw0/NBxwlouU86Rp6GRgyV3v7aVfqLliJTQf4
-	 4QPEWTs3nNtJa6ctfcAfMfoXB9/shXCyxJOxSb4Jv6cvgb5Jz3E+JDVN1k3kbYRhHCLB6
-	 z8ftpgOUuqakMKt+cJoYj5Rg1b6TvyYd4OtrHcirbnTK7yeuFoB0sDEhmWDGBiaZj21HO
-	 9dCrKkBm2qRJdELV4FatB5daFib6B1kr7YOLVBGrn9oBk4Fh50KG7BYJMo8LzekHjX0ht
-	 kuFv71Ouek8zRniJxl2d6cZXQkSrPOYLkCv96pD+ZH0axjH9geURDNkHjXDXwlV2Vdw==
+	bh=RYY+bNb+dy16gWIaF1Jl6T6qJHezNDbu2I1Rw4Vy9jM=;
+	b=5Kpb2GKFaILTZlFa0BF5HQMNMM88sdXuiYAksej6Vfix52A8IZxrc5syO0TMXXOhkKoz
+	 k/mee+zmU78dm5ooqVJSAbnN6bzMKzUGWaRlnpBSon9WNbV8Z/QlchgApUui3hevwdVta
+	 /W/CvLnUPFodP43+Ax46rZhpifd6wxVYxmYkdbnexFtmfoH3B0yrPjQIreqP7vhSNzEHr
+	 xoqtiN469HByJ4R5YMU/tpZHLHDamy61ZADen5LBWFokhR/R1frB5+6jtxpHrA9XIm/6x
+	 HHXYqY6/qGBYcSohhik89f0WZMBOse4nv8EajtxvTA3Rb9vJYH3A8P78uZ9QvJ/64ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPvAneEm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8loJldD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D52606A334;
-	Sat, 19 Dec 2026 23:37:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E542606A68C;
+	Sat, 19 Dec 2026 23:38:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPvAneEm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FBA71F000DD;
-	Sat, 19 Dec 2026 23:37:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8loJldD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2CF61F000E7;
+	Sat, 19 Dec 2026 23:38:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797723477;
-	bh=8lgMB5EouMQmTtLY5pUkum4lSVa86nyPnZa9bVEgy7M=;
+	s=k20260515; t=1797723482;
+	bh=RYY+bNb+dy16gWIaF1Jl6T6qJHezNDbu2I1Rw4Vy9jM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LPvAneEmEVKl/6mDuOGhP2u1MqCtx16WplUg7NwrupLmPboDCUAvL9OrKJpy7vil7
-	 WMAWOGAnyBN57692+0IznQRxs5ei/eJJCg7wg12l/qnu5h6CubO47uX10razsu+WPK
-	 9Mz6fq2wfDjK3RE2HFT3xOe2BR/s9M7FhaUhhhwTgzPJt1+Aim9HW4bsChncZkJSjS
-	 txaixteDftvth0SkZthNRNg0mCLAev48WjgSuiPcnXryh3HvbnnLN/EV8cNPIJR2Hn
-	 9TrJtJeQu9rYY/0jN1s2PshZFYOIFAyBcrfphmn2cL/WiJGYJonegJdE9UOoWOL3Q0
-	 9Ajw/18h/VzLg==
-Subject: Re: [PATCH net-next v5 2/2] net: ethernet: broadcom: Add BCMBCA
- SYSTEMPORT driver
+	b=C8loJldDO4tgOIcLHzxK0zbRWFHMHzWFCkMDpgH4g4PqKgMilhunGJeB2vqLqHNph
+	 n09O5tr4EfQxT93kmWIKvpsfeYnHOqNvx5VoCzSM2WT54qrchQGWQWwek/LI0VRNYy
+	 SfglP2gajcRoTQqI/VHYhtGig6hYfvtsaeOZ+4ZeVyS0+jMT3CD4dgj1f7OT1ww0TR
+	 hcNvhcy4GxeScgYX+J4eFS1+MnzO+A15mzvVsLBG6WQNJ8uOa4M1+y6NVsoV6Pn/Fj
+	 JoBBhWYCw24clpkMV30jzbSx8RAh0WDlczjkX+GAVYxaDiW1yNJgf++ummr3s/WG10
+	 Zp4iUjZ1g1upQ==
+Subject:
+ Re: [PATCH net-next v3 2/4] net: dsa: b53: Get reset GPIO from device tree
 From: netdev-bot+sashiko@kernel.org
 To: wafgo01@gmail.com
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- florian.fainelli@broadcom.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, hjf3108@gmail.com, rajashekar.hudumula@broadcom.com,
- william.zhang@broadcom.com, anand.gore@broadcom.com, kursad.oney@broadcom.com,
- rafal@milecki.pl, linux@armlinux.org.uk,
+Cc: netdev@vger.kernel.org, florian.fainelli@broadcom.com,
+ jonas.gorski@gmail.com, andrew@lunn.ch, olteanv@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ linux@armlinux.org.uk, rafal@milecki.pl,
  bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Date: Sat, 19 Dec 2026 23:37:56 +0000
-Message-ID: <179772347610.3147.3513912970013222865@kernel.org>
-In-Reply-To: <20261216214012.273316-3-wafgo01@gmail.com>
-References: <20261216214012.273316-3-wafgo01@gmail.com>
+ linux-kernel@vger.kernel.org
+Date: Sat, 19 Dec 2026 23:38:01 +0000
+Message-ID: <179772348155.3147.14586286215759648772@kernel.org>
+In-Reply-To: <20261216220536.320251-3-wafgo01@gmail.com>
+References: <20261216220536.320251-3-wafgo01@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -69,10 +68,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 3
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -80,243 +79,105 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] When sysport_dma_stop() fails, sysport_stop() and the err_dma
-  path of sysport_open() call sysport_leak_rings().
-- [Medium] The driver never programs a receive-buffer length for the RDMA
-  engine.
-- [Medium] The TX DMA stop sequence can time out, and once it does the
-  port cannot be recovered.
-- [Low] In bcmbca_sysport_probe()
-  (drivers/net/ethernet/broadcom/bcmbca_sysport.c:1160) the driver tells…
-- [Low] bcmbca_sysport_probe()
-  (drivers/net/ethernet/broadcom/bcmbca_sysport.c:1173) calls…
-- [Low] The comment on RSB_STATUS_LEN
-  (drivers/net/ethernet/broadcom/bcmbca_sysport.c:145) says the hardware…
+- [Medium] The new DT reset GPIO is requested (and so first driven
+  deasserted) too late in probe.
 
 --
 
-net: ethernet: broadcom: Add BCMBCA SYSTEMPORT driver
+net: dsa: b53: Get reset GPIO from device tree
 
-This adds a new driver for the SYSTEMPORT Ethernet controller found in
-BCM47622 family SoCs. It reuses unimac.h from bcmsysport but has its own
-DMA handling: DDR descriptor rings, a 32 byte RX status block in front of
-each frame, and TX completion written by hardware to memory. Only one RX
-queue and one TX ring are used.
+On platforms other than BCM47xx, this commit reads the b53 switch reset
+GPIO from the "reset-gpios" DT property. The reset sequence now uses
+logical values with the cansleep variants and msleep(), and the BCM47xx
+NVRAM GPIO is marked active low. DT lookup errors are propagated so that
+-EPROBE_DEFER works.
 
-> diff --git a/drivers/net/ethernet/broadcom/bcmbca_sysport.c b/drivers/net/ethernet/broadcom/bcmbca_sysport.c
-> new file mode 100644
-> index 0000000000000..8ba0dbb34a2a9
-> --- /dev/null
-> +++ b/drivers/net/ethernet/broadcom/bcmbca_sysport.c
-> @@ -0,0 +1,1230 @@
+> diff --git a/drivers/net/dsa/b53/b53_priv.h b/drivers/net/dsa/b53/b53_priv.h
+> index df00a5ae46c9d..c329411dbb28b 100644
+> --- a/drivers/net/dsa/b53/b53_priv.h
+> +++ b/drivers/net/dsa/b53/b53_priv.h
 
 [ ... ]
 
-> +#define RSB_LEN				32
-> +/* RBUF_4B_ALGN: 2 bytes after the RSB, IP header 4 byte aligned */
-> +#define RX_PAD				2
-> +#define RSB_STATUS_LEN			GENMASK(31, 18)	/* RSB + frame, no FCS */
-
-[Severity: Low]
-This isn't a bug, but the comment says the length field covers RSB + frame.
-sysport_rx_poll() treats it as RSB + pad + frame:
-
-	len -= RSB_LEN + RX_PAD;	/* no FCS */
-
-Both length checks in sysport_rx_poll() also include RX_PAD.
-
-Should the comment read "RSB + pad + frame, no FCS"?
+> @@ -488,19 +489,25 @@ static inline struct gpio_desc *b53_switch_get_reset_gpio(struct b53_device *dev
 
 [ ... ]
 
-> +/* DMA did not stop and can still write to the rings, leak them */
-> +static void sysport_leak_rings(struct bcmbca_sysport *priv)
-> +{
-> +	unsigned int i;
-> +
-> +	/* keep the data, but do not pin the sockets */
-> +	for (i = 0; i < TX_RING_SIZE; i++)
-> +		if (priv->tx_slots[i].skb)
-> +			skb_orphan(priv->tx_slots[i].skb);
-> +	memset(priv->rx_slots, 0, sizeof(priv->rx_slots));
+>  #else
+>  static inline struct gpio_desc *b53_switch_get_reset_gpio(struct b53_device *dev)
+>  {
+> -	return ERR_PTR(-ENODEV);
+> +	return devm_gpiod_get_optional(dev->dev, "reset", GPIOD_OUT_LOW);
+>  }
+>  #endif
 
 [Severity: Medium]
-skb_orphan() only runs the destructor and clears skb->sk:
+Is the reset GPIO requested too late in probe to help a switch that
+starts out held in reset?
 
-include/linux/skbuff.h:skb_orphan() {
-	if (skb->destructor) {
-		skb->destructor(skb);
-		skb->destructor = NULL;
-		skb->sk		= NULL;
+This devm_gpiod_get_optional() call with GPIOD_OUT_LOW is the first time
+the driver drives the line deasserted. It is only reached at the end of
+b53_switch_init(), and no settle delay follows it:
+
+drivers/net/dsa/b53/b53_common.c:b53_switch_init() {
+    ...
+	dev->reset_gpio = b53_switch_get_reset_gpio(dev);
+	if (IS_ERR(dev->reset_gpio))
+		return dev_err_probe(dev->dev, PTR_ERR(dev->reset_gpio),
+				     "failed to get reset GPIO\n");
+
+	return 0;
+}
+
+The probe-time identification reads all happen before this point.
+b53_mdio_probe() reads the PHY ID and returns -ENODEV if the OUI does not
+match:
+
+drivers/net/dsa/b53/b53_mdio.c:b53_mdio_probe() {
+    ...
+	phy_id = mdiobus_read(mdiodev->bus, 0, 2) << 16;
+	phy_id |= mdiobus_read(mdiodev->bus, 0, 3);
     ...
 }
 
-It does not drop skb->_nfct or the skb extensions. The dst is already
-released by __dev_queue_xmit() under the default IFF_XMIT_DST_RELEASE,
-which leaves conntrack and the extensions.
+b53_switch_register() runs chip detection before it calls
+b53_switch_init():
 
-On a router WAN port most of these TX skbs are forwarded and hold a
-conntrack reference. Can each of the up to 511 leaked skbs pin an nf_conn
-forever?
-
-If so, nf_conntrack_cleanup_net_list() keeps looping back to
-i_see_dead_people while the count is non-zero:
-
-net/netfilter/nf_conntrack_core.c:nf_conntrack_cleanup_net_list() {
+drivers/net/dsa/b53/b53_common.c:b53_switch_register() {
     ...
-		if (atomic_read(&cnet->count) != 0)
-			busy = 1;
+	if (!dev->chip_id && b53_switch_detect(dev))
+		return -EINVAL;
+
+	ret = b53_switch_init(dev);
     ...
 }
 
-That would make rmmod nf_conntrack spin forever. The same would happen
-when deleting a netns that holds this device, which also blocks later
-netns cleanup.
+The is5325() branch of b53_switch_init() also reads B53_VLAN_CTRL4_25
+before the GPIO is requested.
 
-Would calling nf_reset_ct() and skb_ext_reset() next to skb_orphan() avoid
-this?
+The MDIO core does not cover this case either. mdiobus_register_device()
+only handles a reset GPIO for devices with MDIO_DEVICE_FLAG_PHY set, and
+the switch is a plain mdio_device.
 
-[ ... ]
+Suppose the line is asserted when probe starts. That can happen with a
+board pull-down, the power-on state of a GPIO expander, or a bootloader
+that left it asserted. Would these reads then go to a chip held in reset,
+so probe fails with -ENODEV or -EINVAL before the line is ever released?
 
-> +	sysport_rmw(priv, RDMA_CONTROL, RDMA_EN | RDMA_RING_CFG,
-> +		    RDMA_RING_CFG_DDR_DESC);
-> +	sysport_writel(priv, 0, RDMA_CINDEX(0));
-> +	sysport_writel(priv, lower_32_bits(priv->rx_ring_dma),
-> +		       RDMA_DDR_DESC_RING_START_LO(0));
-> +	sysport_writel(priv, upper_32_bits(priv->rx_ring_dma),
-> +		       RDMA_DDR_DESC_RING_START_HI(0));
-> +	sysport_writel(priv, RX_RING_ORDER, RDMA_DDR_DESC_RING_SIZE(0));
-> +	sysport_writel(priv, LOCRAM_RING_EN |
-> +		       FIELD_PREP(LOCRAM_RING_SIZE, LOCRAM_RING_SIZE_VENDOR),
-> +		       RDMA_LOCRAM_DESCRING_SIZE(0));
-> +	sysport_writel(priv, FIELD_PREP(RDMA_INTR_TIMEOUT, RX_COAL_TIMEOUT) |
-> +		       FIELD_PREP(RDMA_INTR_THRESH, RX_COAL_FRAMES),
-> +		       RDMA_BUFDONE_INTR_CFG(0));
+The 50ms/20ms pulse in b53_switch_reset_gpio() only runs later, from
+b53_switch_reset() during b53_setup(). By then probe has already failed.
 
-[Severity: Medium]
-How does the RDMA engine learn the size of each RX buffer? None of the
-writes in sysport_hw_init() carries a buffer length. The RX descriptor
-filled in by sysport_rx_post() only has addr and status.
+For comparison, mv88e6xxx_probe() requests the reset GPIO with
+GPIOD_OUT_LOW before it calls mv88e6xxx_detect().
 
-sysport_rx_alloc() maps exactly RX_BUF_SIZE bytes, and skb_shared_info
-sits right behind the mapped window. sysport_rx_poll() relies on the
-hardware splitting frames at the buffer boundary.
+This is still the case at the end of the series. The later commit
+"net: dsa: b53: Setup BCM53134 IMP SerDes for 2.5G" adds another
+b53_switch_detect() call in b53_mdio_probe() before
+b53_switch_register(). That puts chip access even further ahead of this
+request.
 
-bcmsysport programs this length explicitly for the same UniMAC/RBUF:
-
-drivers/net/ethernet/broadcom/bcmsysport.c:bcm_sysport_init_rx_ring() {
-    ...
-	rdma_writel(priv, priv->num_rx_bds << RDMA_RING_SIZE_SHIFT |
-			  RX_BUF_LENGTH, RDMA_RING_BUF_SIZE);
-    ...
-}
-
-Here the boundary would be whatever the reset default or CFE left. The
-probe comment notes that CFE leaves RX DMA running.
-
-If that boundary is below 2044 bytes (32 byte RSB + 2 byte pad + 2010 byte
-frame at max_mtu), would full-size frames be split and dropped as
-rx_length_errors?
-
-If it is above 2048, is the UMAC_MAX_FRAME_LEN truncation the only thing
-that keeps DMA writes out of skb_shared_info? At SYSPORT_MAX_MTU that
-leaves no margin.
-
-If the buffer size is fixed in hardware for this RDMA generation, could a
-comment say so?
-
-[ ... ]
-
-> +static int sysport_stop(struct net_device *ndev)
-> +{
-> +	struct bcmbca_sysport *priv = netdev_priv(ndev);
-> +
-> +	netif_stop_queue(ndev);
-> +	phylink_stop(priv->phylink);
-> +	phylink_disconnect_phy(priv->phylink);
-
-[ ... ]
-
-> +	/* a pause frame can stall TDMA, reset UniMAC before draining */
-> +	sysport_umac_reset(priv);
-> +	if (sysport_dma_stop(priv))
-> +		sysport_leak_rings(priv);
-> +	else
-> +		sysport_free_rings(priv);
-> +	return 0;
-> +}
-
-[Severity: Medium]
-In sysport_stop() the MAC TX path is disabled before TDMA is stopped:
-
-sysport_stop()
-  phylink_stop()
-    sysport_mac_link_down()   clears CMD_TX_EN | CMD_RX_EN
-  sysport_umac_reset()        pulses CMD_SW_RESET, TX stays off
-  sysport_dma_stop()          clears TDMA_EN, polls TDMA_DISABLED for 10 ms
-
-bcm_sysport_stop() in bcmsysport.c drives the same UniMAC/TBUF. It
-disables TDMA first and drains while MAC TX is still enabled:
-
-	/* Wait for a maximum packet size to be drained */
-	usleep_range(2000, 3000);
-
-It clears CMD_TX_EN only after that, and its enable/disable polls wait
-much longer than 10 ms.
-
-Can TDMA get stuck mid-packet here because the MAC is already disabled?
-Could it also need more than 10 ms to drain at 10 Mbps, or while the
-partner is asserting pause?
-
-If sysport_dma_stop() times out, the rings are leaked while the ring
-start, CSB address and ring enable registers still point at them. The
-next sysport_open() runs the same sequence before sysport_hw_init() ever
-issues the TOPCTRL flush:
-
-	/* a pause frame can stall TDMA, reset UniMAC before draining */
-	sysport_umac_reset(priv);
-	ret = sysport_dma_stop(priv);
-	if (ret)
-		return ret;
-
-Once this happens, does the interface stay unusable until reboot? The
-enable polls in sysport_hw_init() use the same 10 ms bound.
-
-[ ... ]
-
-> +static const struct ethtool_ops sysport_ethtool_ops = {
-> +	.get_link		= ethtool_op_get_link,
-> +	.get_link_ksettings	= sysport_get_link_ksettings,
-> +	.set_link_ksettings	= sysport_set_link_ksettings,
-> +};
-
-[Severity: Low]
-bcmbca_sysport_probe() advertises MAC_SYM_PAUSE | MAC_ASYM_PAUSE.
-sysport_mac_link_up() then applies the resolved rx_pause/tx_pause.
-However, sysport_ethtool_ops has no .get_pauseparam or .set_pauseparam
-hooks.
-
-Without them, ethtool -a cannot report the pause state, and ethtool -A
-cannot turn pause off while the interface is up.
-
-The comments in sysport_open() and sysport_stop() say a pause frame can
-stall TDMA. Should these hooks be wired to
-phylink_ethtool_get_pauseparam() and phylink_ethtool_set_pauseparam()?
-
-[ ... ]
-
-> +	ndev->netdev_ops = &sysport_netdev_ops;
-> +	ndev->ethtool_ops = &sysport_ethtool_ops;
-> +	ndev->max_mtu = SYSPORT_MAX_MTU;
-> +	netif_napi_add_weight(ndev, &priv->rx_napi, sysport_rx_poll, NAPI_WEIGHT);
-> +	netif_napi_add_tx(ndev, &priv->tx_napi, sysport_tx_poll);
-
-[Severity: Low]
-This isn't a bug, but NAPI_WEIGHT is 64, the same as NAPI_POLL_WEIGHT.
-Could this use netif_napi_add() and drop the private NAPI_WEIGHT define,
-the way the TX NAPI already uses netif_napi_add_tx()?
-
-[ ... ]
+Could the reset GPIO be requested and deasserted before the first
+register access?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216214012.273316-1-wafgo01%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216220536.320251-1-wafgo01%40gmail.com
