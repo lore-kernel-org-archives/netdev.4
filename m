@@ -1,83 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797650419;
-	b=sFts9bgdbcleov9TGSZ5dIbrtDSoUY7UOBKt0yNN5P6kX9Pc9z+XQ6P5NvGZSXh3wAo/
-	 z1hiaWAxEIRtgC3Uk9R+xcMZi3gUbm1WtceR9MtWmQnwz1xPytrZwwU1VayfpbBSBqGdA
-	 zgMfFbECZl6b0HApdzJPmVM1mQzfa3AGl5pVaKnpxTVU7D8SQbQ4PqTLn8Qj45yykgyaU
-	 QtxTfHDNGWaXcGEs1ibr8u47wovfbn8I9X5hNICC5GJDSZ4Vi6qevph9V04nrMLYOJP3/
-	 E5lX67n3fhQsB3BYdJnoaKMdEMb2ykj/w6ZFTCTRm8Vme2FHR079XleU6nFfE04GsVw==
+	t=1797650919;
+	b=FttSzA1QjPo1lqjScOiSHvoVFcq8IWPWd1aoVGJhp6attYtxTPwBH99is4IUPafasudD
+	 irgytMw36ppVmpv/nItXzK028fcnV0BYaR9gKNJWghEcguOoo3HLBZkhjgRWPbCbkHnHM
+	 4+HWke6jwmkcPFvNBB+91xdPH+xgNX4L/02c9OpOdoUdYx+3nVrurmVhGMQWY/G8+yxmM
+	 hlywC/nYaUHSVMJNZG0Lk6tUcjkrfcp5cpuXGtN9zYnwUm48z7tBenVcOX7kF+oH4yD8n
+	 PE+ZlhJ/oAHJg4WxTAwLpjXwTjenPMTDo49s8OrhI+UbkAjYeMbQEnYS7g2b4wpclfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797650419;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=czlgBu8IGIbyTlkuo4tloU/fKp11kr+ciKkgQk5qHZI=;
-	b=aBWmxbz5uAHBsxVqzDTdmascM7HXM+FEs62lXaks8MylXyKTAb3/DsbcQ7kd/ZZ+N0aP
-	 CKxRtkSdarzYJYEnwDaUWpq3uLpNhTFo/2bh8v9a2iN6VZGE1NbcffGicoiXyMh9EtrHE
-	 5pDJKXjwjtHcKLT+71hkeVdLJN4VEM1uf6/C068TJaLmP3Bzr1Nl5Yi4PlZXfz/prryC2
-	 dIZOnoJi1rbWFBb0h64zKNHGSFDsw4YFyf22sOaVu0d0Yw1YMh4hJC2WeAnHFi0KyUykR
-	 PHWnTZqzBLPhTI5c92u4WgQiVDBkD3tQbjOtMsvfR+olIV6LuK6Tf7m1QHZYMwHuNXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797650919;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=dlXykIPQUIP42dh8x1yXhRkOhM1zyXuH6QBnmm2QZZ8=;
+	b=BVWDK9uSHcju8cdWhqZth8gqYpa8qjTEcSEowc6D3TTQ3K1CRjiIhoHCo8ZU0iucvfjf
+	 eg4r6+v8TWqsQ8LC+wS/IUfViq9d1xF8yv4t2krhfLhFq1DGkIynypCfv4azouIxoWdnf
+	 yrP4l/uepN45OO0B+q0nL0WpuIxekzn9+GtfeZ9dK1ZSX8NguuwwaSTzf1nvA2tq19ULP
+	 iXwBBGNKlbaU2qIJgcS4WVekD7+4BkrDbBaQY4bZauaWT/uBmU69Vivt2T3EneycRaF+O
+	 /pxAgjox2SFJnKMwfHZiECxGCOOy8s6hoffpT/CDNUX7sUJbOoxPhQx4oWJkMaVSm/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H5E51CFg;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=RoZeSPpE;
+	arc=none smtp.remote-ip=209.85.160.48
+Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 739F2606A693;
-	Sat, 19 Dec 2026 03:20:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 739F2606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D944606A331
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 03:28:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D944606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H5E51CFg
+	dkim=pass (2048-bit key, unprotected) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=RoZeSPpE
+Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-4f5baa543baso1822797fac.0
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 19:28:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797650419; x=1829186419;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=czlgBu8IGIbyTlkuo4tloU/fKp11kr+ciKkgQk5qHZI=;
-  b=H5E51CFgF9sGg0nu1EFiEmD8uJPyAVFSHv5/lF/Kz6vzxEQBOsrsNJHQ
-   L87yKs2ScLDTscjRAEjnNqpXgirkxOEqs7RRaBvRA9btRl/DeSGpe7347
-   d5SISApuHE42ZdkKAmHJhPP4GXlH9ZitUIIu/eIJWuXQtBY51N/qBFoFr
-   vqfePCLJKJC+UfaCgcTUm6llNWud4MsizGpVtN4FxZ5HnYWsGczrx7Lh1
-   08QyZ7rQnZuA+VTSJoSjz9vW5RvDavfcN80xLcwZBnGhfCC9N7ZjYTDSF
-   Dv7y8VzyRXUq/yWEM1Cyz8kfCEfPsGuVeqgjYPXx42FpNUEiQt2eEwVji
-   Q==;
-X-CSE-ConnectionGUID: af9MQx70RsqE7BrjNfpl+g==
-X-CSE-MsgGUID: cSerXNAlSyOrhqdGcVk36w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6676947"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6676947"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 19:20:18 -0800
-X-CSE-ConnectionGUID: SPyX00aPTkiniQ5PxvFf1A==
-X-CSE-MsgGUID: +Lzzq7D5Qn6QndrZDlxLkA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="17955955"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa004.jf.intel.com with ESMTP; 18 Dec 2026 19:20:15 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xekzV-000000004pZ-0bb2;
-	Sat, 19 Dec 2026 03:20:13 +0000
-Date: Sat, 19 Dec 2026 04:19:30 +0100
-From: kernel test robot <lkp@intel.com>
-To: Nave <naveh.me123@gmail.com>, krzk@kernel.org, kuba@kernel.org,
-	davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
-	horms@kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+c2d417f06523d8133c6a@syzkaller.appspotmail.com,
-	Nave <naveh.me123@gmail.com>
-Subject: Re: [PATCH net v3] nfc: nci: stop queuing cmd_work when
- unregistering device
-Message-ID: <20261219041509.ThUJiYr1-lkp@intel.com>
-References: <20261217170238.19271-1-naveh.me123@gmail.com>
+        d=riscstar.com; s=google; t=1797650918; x=1798255718; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dlXykIPQUIP42dh8x1yXhRkOhM1zyXuH6QBnmm2QZZ8=;
+        b=RoZeSPpE2y/AgZmnAGBM5FCj6vh8yKFGgR2qx+IoDy+gsN0uTL/FANK5kv4ywWeMrg
+         uYwqSbQyC7OMi78/1n1/9KqdU7Y4LCwlGgXsGE1ycPV6qeZwr9LbE/D02ke9AEdD/C0N
+         4JdDQbfc9W5K4E0HHlFI6b+CC0LaM8hXxeti/De9advlKjNmnPpL09BPp8scQuWw5CYs
+         yKnBtMOwthHzCILqoxaPdwAWGVYlUQGEsUOH2SHvinmyHtCcmIdjnM+V5mNx5JwDdWp9
+         /myU+n0BByP5Y6bCKP+EXJxxzMBerQgyoH4h3djuTF9UproJ/WJW0qSIwzNIQ07tmW0m
+         p5MA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797650918; x=1798255718;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dlXykIPQUIP42dh8x1yXhRkOhM1zyXuH6QBnmm2QZZ8=;
+        b=eKCK6rz6QiPTgN0puu2YtMuWxNBHXVS8bmQ1LcLQ8FOW68KaWW46usWvrhR5yW4dqv
+         LG9OQ4d7qSI9mY1eQnpiBsQs/fOoEkZHYB2RTz7q2ysMTBSmxj7xX5ozilJm8j8/b+ya
+         q3vydDZuHniJ8GVoblT+gHha87cgAODTFXBqniZEVZHTAGfB78lzk/alCuOpXJx4hwX3
+         sKIdtR+LLMKFK+WnEKT7073zo1MAa/8LMMgVB+RED97KivYBT2cko8WEiFwlN2Bjf6Aj
+         b2PkDYa87fexjyeLJghBJXsTcPvKMNkWVrMCJ1wdJUUR0DvQzIPVfYX4dQQ5bR+lxWu4
+         vu3Q==
+X-Forwarded-Encrypted: i=1; AL+hErEdy7ExB/yQwZ+nsGFmw/74XFeVn3eq1IPDdKool/Pu3usL0gsXf+uWU2xKKG/3yYqhjm+f5vs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGFte3rRGleZxOqRwPzS/gV40BKjAFfBdR5rdUC4YMQry50phzr
+	eUnoyc+VbXb1Cl6OHt7SJu6UyPDr0I17iAg2v5i2tBS6zY/J/k9nqMrJC6r0UGaAyrY=
+X-Gm-Gg: AZFdTZc5Pa7LMgpc/onPxiLAiUNcac53ZpNl2oZveyHm0R2/uOlmkwSTktAxVFFKMgY
+	TA+P6tb13ei9BCYUjw1h8qg7Snmng4urT7vorU1ml8vK831gFxjrhJjW+tHg8fwcANqenBxFt1V
+	ijDoV5zFn3ovaqFDPCc2QTCTYAwnLOZSv4QoJw243kuRRARvEMMsFdYjKDwjyAmVgaKZtxdMrpJ
+	v8M+QFBTUtcSvXFwvdOH3r5Y1PoPHhCH1G22FNT/yUq+4GytM8dLnFqRyLhInEENtwXRE7e4Jov
+	CWZZckbAFLtRLglqN7hhrI1pWwMEyIrmgXyoqqzGLdf7BRGC21wc+y33CkVuC4xixgCe76yoEvV
+	uOyQIhMUvoAjqDo0FV9wwLgsntuZrX7BHftHF4l/mdTiXV2weELtfBV/NSLnTeJ6d7S5WMiybY0
+	LgGBu2QRMv+FWNQtUdwPxZHAx00E/VpRuZRI73ZeNchy3/biWj0/prnM+eJqcBRfXWX9rOpm2Kw
+	8aYNehFamNiDHlrYojCXs4R5XKdGDfFUbFZ/Hm2A5angeWtvb+Y1i/hdYgktu+X5clFl4kkACEt
+	Q7d2WR4AKi3HPeQdr+W9r+KgoGVNTZZwtf+e1eH4aJKXEJAgNbTkp+Dz4PN3WagPddcBRo1cH2k
+	=
+X-Received: by 2002:a05:6870:82a5:b0:4a7:424b:934 with SMTP id 586e51a60fabf-5121ad9952fmr398949fac.12.1797650918142;
+        Fri, 18 Dec 2026 19:28:38 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5120b8210d1sm648172fac.17.2026.12.18.19.28.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 19:28:37 -0800 (PST)
+Message-ID: <51e91d97-d6aa-48bf-bc1b-8c35c38e845e@riscstar.com>
+Date: Fri, 18 Dec 2026 21:28:36 -0600
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,71 +93,73 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217170238.19271-1-naveh.me123@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 1/5] dt-bindings: net: add support for Toshiba
+ TC9564
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ hkallweit1@gmail.com, linux@armlinux.org.uk, richardcochran@gmail.com,
+ p.zabel@pengutronix.de, peppe.cavallaro@st.com, joabreu@synopsys.com,
+ mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+ daniel@riscstar.com, netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261019030129.1470307-1-elder@riscstar.com>
+ <20261019030129.1470307-2-elder@riscstar.com>
+ <7ea35e21-aa5d-4ded-ae4d-fb88d072cdad@lunn.ch>
+ <5738c671-c72c-4bbd-99b1-47369dfd2b73@riscstar.com>
+ <7e2b7331-8b50-4e69-b3a8-5c01127d26d8@lunn.ch>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <7e2b7331-8b50-4e69-b3a8-5c01127d26d8@lunn.ch>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Nave,
+On 12/18/26 4:58 AM, Andrew Lunn wrote:
+>> Anyway, should I simply omit specifying what's supported in *our*
+>> binding and just inherit phy-mode from "snps,dwmac.yaml"?
+> 
+> Seems reasonable. Make the C code fail the probe if an unsupported
+> value is found.
 
-kernel test robot noticed the following build warnings:
+I'll do that: inherit whatever values are valid for phy-mode,
+from "snps,dwmac.yaml", and have the code return early with
+an error if an unsupported one is found.
 
-[auto build test WARNING on net/main]
+>   
+>> Otherwise, I think something more like this:
+>>
+>>      phy-mode:
+>>        enum:
+>>          - 10gbase-r
+>>          - usxgmii
+>>          - 2500base-x
+>>          - sgmii
+>>          - rgmii
+>>
+>> (Should the rgmii option be constrained somehow?)
+> 
+> Can your support all four rgmii modes? Or does this MAC have hard
+> coded delays you cannot turn off?
+> 
+> https://elixir.bootlin.com/linux/v6.15/source/Documentation/devicetree/bindings/net/ethernet-controller.yaml#L287
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Nave/nfc-nci-stop-queuing-cmd_work-when-unregistering-device/20261217-190238
-base:   net/main
-patch link:    https://lore.kernel.org/r/20261217170238.19271-1-naveh.me123%40gmail.com
-patch subject: [PATCH net v3] nfc: nci: stop queuing cmd_work when unregistering device
-config: nios2-randconfig-2200-20261219 (https://download.01.org/0day-ci/archive/20261219/20261219041509.ThUJiYr1-lkp@intel.com/config)
-compiler: nios2-linux-gcc (GCC) 8.5.0
-smatch: v0.5.0-9187-g5189e3fb
+I was aware that there are different varieties but thank
+you for pointing me at that great resource.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261219041509.ThUJiYr1-lkp@intel.com/
+Our board does not use RGMII.  The 10 Gbps PHY is a Marvell
+AQR113C and and its connections are labeled on the schematic
+with "USXGMII".  The 2.5 Gbps PHY is a Qualcomm QEP8121 and
+its connections say "SXGMII".
 
-smatch warnings:
-net/nfc/nci/core.c:1655 nci_cmd_work() warn: inconsistent indenting
+The binding would allow RGMII but the C code (initially) will not.
 
-vim +1655 net/nfc/nci/core.c
+Thanks.
 
-  1629	
-  1630	static void nci_cmd_work(struct work_struct *work)
-  1631	{
-  1632		struct nci_dev *ndev = container_of(work, struct nci_dev, cmd_work);
-  1633		struct sk_buff *skb;
-  1634	
-  1635		pr_debug("cmd_cnt %d\n", atomic_read(&ndev->cmd_cnt));
-  1636	
-  1637		/* Send queued command */
-  1638		if (atomic_read(&ndev->cmd_cnt)) {
-  1639			skb = skb_dequeue(&ndev->cmd_q);
-  1640			if (!skb)
-  1641				return;
-  1642	
-  1643			kcov_remote_start_common(skb_get_kcov_handle(skb));
-  1644			atomic_dec(&ndev->cmd_cnt);
-  1645	
-  1646			pr_debug("NCI TX: MT=cmd, PBF=%d, GID=0x%x, OID=0x%x, plen=%d\n",
-  1647				 nci_pbf(skb->data),
-  1648				 nci_opcode_gid(nci_opcode(skb->data)),
-  1649				 nci_opcode_oid(nci_opcode(skb->data)),
-  1650				 nci_plen(skb->data));
-  1651	
-  1652	
-  1653					nci_send_frame(ndev, skb);
-  1654	
-> 1655			spin_lock_irq(&ndev->cmd_q.lock);
-  1656			if (!test_bit(NCI_DESTROYING, &ndev->flags))
-  1657				mod_timer(&ndev->cmd_timer,
-  1658					  jiffies + msecs_to_jiffies(NCI_CMD_TIMEOUT));
-  1659			spin_unlock_irq(&ndev->cmd_q.lock);
-  1660	
-  1661			kcov_remote_stop();
-  1662		}
-  1663	}
-  1664	
+					-Alex
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+>        Andrew
+
