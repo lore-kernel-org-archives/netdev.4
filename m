@@ -1,63 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797642632;
-	b=kTpLg3hxCx+kUlPJmq6xlRuNqe/c5cSAqbgJPuGp0klN9FT4bLOKrfmpipMjjNl7oPPT
-	 SvKPPcI42BPq9roM12iEvpdSz7VNxSQ/DoiEzTFtAs6eCKv7ErVN9quulLd9N7V9QHnGG
-	 jbiZKGSmY6YaqdwZ9DgJu1F19HrJYibeXup5gKut9HGFeXE9tq0NU2gZNz2ZPu1zFzeeF
-	 RwEExYJUBYHOudXv6Dhq/YHQx5JwPEI3a2LwYpXSKGPQNPwCgA5t32WtyaHR+3/ZUIOLk
-	 QjC07ewaNm6QrOKDjFtHSlORHNQugLIozzvgJIOA+i8yBeZ7oAo25pEv+W+T8LOgBGQ==
+	t=1797642680;
+	b=ngayIHYjrVrR1FNXG0YOvxGnukhLZSSFHya1R2HP9iFjv+QSdPDYIy85qYnucP6voFE9
+	 XqvgYacWPVKVV11ignYlB5qyCmuQvMt6SJ6J1USUWkZ1ip4VDx8kEbDMbYGLC5f7KZaO8
+	 4MIPvGHsTXowp56W1biSdI0dkEL53Hve0qB4g7yEC/LcQJ8mL0bzB3Hhk9Gm+eSk9qJ1Z
+	 Kbmr6gt4DpgkSh7oo0Xu3SIxJnobINkj6o7aE78MRfeTM0usilkBpAwzUb/OYXgDY3K12
+	 8Qrx80br4xMlrHvTtOwsoh005bd+5wdlZoWY5SKJCmW+Ua1lfW4GziR75599BtC6T0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642632;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
-	bh=EQ9w1ooN4pmCdHgXpQdDj7sF2llAWvuj9U91BcIGuOY=;
-	b=frVXVH+DXkHdHImfeoRG629KHiQdo5ys+SqU7hmKzlfN7zIdRFIIKLTKFkIYFUtpCyiG
-	 gUhfgdOrkV+BJ5bZcAbNpJpVvI5tqNbMpQ1V/eV8NVzgqQ3r8g/NrXp1geSAE3ZP34PNK
-	 bLLVyURkz7pSzroMrofRng0/xkf4kouZ558mQes2DU4IWFAXG7KvnpsLj7Q3MnEQQwKp6
-	 l37CQHYHbtRZGQz8h8DxUgRs13cSw0RUn6FyzssaH6GI5GeJaKI4EHhRK2ZK2c9zuhTOX
-	 ytjCnoFxRReaHlTt0RLupYuw+Rx7oIQFVPyxfY8huC/pylAQNliI6eS1IwAYNkksS3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642680;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=gmWz2yyyAGEYSECWkHIiX4CAdkHNZ5VjXvp1PgUF2Sg=;
+	b=OVY0MvLLLQupB47RHL8li0XoNoYkd2TKPUhwoW3f0kslARk57Ov2fXBh28HH3ALAkhFO
+	 3GWdNOdamtHSgMBIGPuxLVGsL9/bXvZwwdcOadjjw2cc8UdgB3c9t1HydysuRhmaulE8R
+	 SOZd4CXvvHOKmrnf/27/94XcZO8Lp2L8eZ8DtVVrcF38iIBk5hz0Nob8W4KrqQ6sruQ7w
+	 /eGdgC4ACi0zlj566JBGJcJ2IdXsuU4O5a41CNLIzEJvYsc7/3n8l3sC3iR8tCpYYKHNA
+	 qaXToKIhQf2tx7MkGl35fw6MZ3Ro5M9AHklPaFVsSM4HoSHKyDp6w+oKr0SxW5KxClQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b="pO/y5ZYB";
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=MrpbGr2G;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C0A63606A68B;
-	Sat, 19 Dec 2026 01:10:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0A63606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89197606A32D
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 01:11:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89197606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=pO/y5ZYB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1797642629;
-	bh=EQ9w1ooN4pmCdHgXpQdDj7sF2llAWvuj9U91BcIGuOY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=pO/y5ZYBAcgd8woLOt5PZxbbgl8p4euARZWBPA5zSmgApAuV3kBkn+O1CesxcCJQl
-	 WFecgU4IQPgvPXBwD+1cVszyTWbmLKRhC8VLzGKGT1IDB+CFtZM99HIi95I9O7GGTm
-	 wGcCbMBKgTG0V4gzP2xQY9KWJ8PQbow1OcafmR5T1xy4OMqAok5y7pmnPCFksqR66r
-	 pXGcfNgtrmYO4ZaBgo5x7fwviNSe29MwF2ogNUKgnAV2lQ1y/8z8z1rabNDrrtVTGZ
-	 3mNmOVDXWMFm8g33RbDHmthWWj5TTrKt1z35y4uM3sOiPlXI+VhmKYvRpzUbceJa5M
-	 Uxa24KBX3D90w==
-Received: from netfilter.org (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with UTF8SMTPSA id D061660074;
-	Sat, 19 Dec 2026 02:10:29 +0100 (CET)
-Date: Sat, 19 Dec 2026 02:10:27 +0100
-From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: netdev-bot+sinfo@kernel.org
-Cc: netfilter-devel@vger.kernel.org, davem@davemloft.net,
-	netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	edumazet@kernel.org, horms@kernel.org, fw@strlen.de, ja@ssi.bg
-Subject: Re: [PATCH net-next 01/14] netfilter: conntrack: prevent
- nf_conntrack_buckets race condition
-Message-ID: <ayXZg3w-YQsBZTw5@chamomile>
-References: <20261219010440.3670534-1-pablo@netfilter.org>
- <20261219010440.3670534-2-pablo@netfilter.org>
- <179764252205.382735.16300426550211612776@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=MrpbGr2G
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797642677;
+	bh=uELnhUeMdYGXmq1BWahpp9CR8IVgdPngf/BqBOTdC2k=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=MrpbGr2G9p8IrTu63f2gw2KrsWZfUEh6c6ZMiZQzwT8cQ6AMc+misckCCbFta58Zf
+	 /csQKNyc3h8lIRBbyl2uA2YONc62AAV0GQDdUSMDnaMQo8GXukOstImlcukLwCTcf4
+	 XoDmQOTGYZ0v1wEdokHMOtWQ7ju5O+a9yLR8DctNsSVkd5tLnKaSIaNE3R9EkJ1K4w
+	 2RCpvr7z8TdEAaV6pA+45L6idPozo+/div7MtUqZFDI4TV7PgfDSd80gknyXG71Udw
+	 3cVW1c41cUDOD7lAtAzuMvG8JJr3XPYIkGstt3sCV6oFzAbqz5DO2MvwuohpPFwOHX
+	 e4Zb1qsTMG0yg==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4A28217E0E89;
+	Sat, 19 Dec 2026 02:11:17 +0100 (CET)
+Message-ID: <75b18cfd-57a3-49a9-b72b-cef84bccd298@collabora.com>
+Date: Sat, 19 Dec 2026 03:11:16 +0200
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,35 +61,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <179764252205.382735.16300426550211612776@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 09/11] net: phy: as21xxx: Restore the LED events
+ reset by the firmware
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: Andrew Lunn <andrew@lunn.ch>, Christian Marangi <ansuelsmth@gmail.com>,
+ Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ kernel@collabora.com, netdev@vger.kernel.org
+References: <20261209-as21xxx-fixes-v2-0-a867366a7806@collabora.com>
+ <20261209-as21xxx-fixes-v2-9-a867366a7806@collabora.com>
+ <ee2c72ab-41ca-4213-a37b-5e3c069c32ac@lunn.ch>
+ <210f5205-6a68-445c-8ea7-5c70629eefcd@collabora.com>
+ <20261218160714.1930de3b@kernel.org>
+Content-Language: en-US
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <20261218160714.1930de3b@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 19, 2026 at 01:08:42AM +0000, netdev-bot+sinfo@kernel.org wrote:
-> Hi!
-> 
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
-> 
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
-> 
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
+Hi Jakub,
 
-This is nf-next pull request containing assorted patches.
-
-This set aims to be uncontroversial for this late stage, let's see if
-I picked the right set.
-
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
+On 12/19/26 2:07 AM, Jakub Kicinski wrote:
+> On Wed, 9 Dec 2026 19:52:39 +0200 Cristian Ciocaltea wrote:
+>>>> Fixes: 830877d89edc ("net: phy: Add support for Aeonsemi AS21xxx PHYs")
+>>>> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>  
+>>>
+>>> We are getting into the territory of net-next. You say this is a
+>>> prerequisites for doing autoneg over IPC. So this seems like a new
+>>> feature, not a fix.  
+>>
+>> Doing autoneg over IPC in the following patch was the only approach that was
+>> effective.  Regardless, we can move this to net-next.
 > 
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> -- 
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
+> I'm trying to quickly wrap up our v7.5 PR so I'm going to apply first 8
+> patches now. 
+
+Thanks for picking this up.
+
+> Not immediately obvious to me whether AI bot replies to
+> patches 10 and 11 can be ignored and don't have the time to investigate
+> myself :(
+
+I will handle the remaining patches as net-next material, including the Sashiko
+findings.
+
+Regards,
+Cristian
