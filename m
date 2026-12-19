@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797644600;
-	b=prkSAscXUhjzlz6dGmo0TibScxz7WylPiAvOtoAsTriYhr+g2pUt3hAN0hukXP5HqI+W
-	 NhV/FM3ARTz5gZ6zXOAU2gqmjQZkOCL8DTGeAga54N8+SRsUf/43NiAJ3GSKujGRHjNkV
-	 H5K4uJR2k9WQ5SGLJQ90Yx6K5VoxLbwwjC4O21xEbHZEg20PVtqN4tfMxsR+qRlwCsYvi
-	 7zb9F5xOMjq1f8PedGpYteDrn+K9nXnHQ1rb7MC7haiJikpkl+ojjZk+UufM8jI4X0RCu
-	 isBaDHs+R9LpxbiUIEvZKVgyRgr9+Z+nIQ/A7AqvbAvZM/4rJnRfJkZSahPammWkOng==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797644600;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=2LpGo9lB6jbjR8RLvbYm8/Rs2MiKtwOPxVMZ+1J6rOM=;
-	b=XcJwtnicx21R8fZRF2fj6po6WN/MxjS1oBOhhZKT/hGjIwx2nnce86XFAEKUawpuu/O+
-	 lkPc4UDMm8Oudpq8q5wPVM3uNgRPUuby1GVZPVVM//1rAoyThwIVz2JS/kPxtklORACEX
-	 Qyzcf0I3sRX29SJ15npVi/3T2kr0rjKVI+B7v7yqef1JUlpAxrv+DtD3JiQpuqYMnjPzC
-	 4akVFpCt4g4y7tNLLPz84leaI8gBvUhdi8jhpaCNzAcV2eLXqu05KenN7crz1rVVP+uj7
-	 ck2RTFI7y/Fa4g4wgKxLhcZbo+R+MIY+1xfbb8th0xCpiuH6dSzxfNTovfgJ3V06Mbg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WfITpxHa;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797645033;
+	b=P8E8/T3zjR6+8KVhhyVLMzuoxRmmEnLn1w/zjJQdui3YxzWprnGMhdHnIT0bFZNF6ulW
+	 Psw+U/V+Vs1xh6hbycXgR3ZxVGnA9i7Cq3oLcyvpffCK07ItYTTItTuWaR7CRd0ZUnEje
+	 O1vFyFhptu428Dlu3qFhTcOyNWxXWB5R48DmbAHVuQaZQqxTbSWHcpWqeIq3ytqDz2+S0
+	 L4vVKfrtyU19PzKYDrkU+91lG7o1tAEU3rqCcdje7o4HlXyBv+NlsiHm/eoZatP9VtYp8
+	 ds+TRTzr1IpuVbjrAIsZO+2phlPG4nr1j66X3oHHfxLkvQaCdcnnadGHJo8Gd7pbMkw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797645033;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6MX8icFFuUN4NKbUEYkBXdMnM7mEXaFym94Md7SYWVc=;
+	b=Fe6E1+6fObCtjNSZEr1tScpog2YgyAuWcrYWj42Y6KfNwY1cf8CbISLPXIAeszs3J5+m
+	 gL2VBnZiVlbZlWE+QP5rD6uesLhZ9cv3iOYHFppfKLmq1P5S5QuryZWnZIlwRxsxJssIo
+	 i58+hV5HT9jk9pi+oLFCPh1UmH4g8zoVo6mzyQSuSP74fcbGvbcF5ODOp3EsBIxLuGS0P
+	 dK2TFXbkfFhQoSq3vdvzSnixO/I8L2R6DOnTaRcHxxi2Lw0iziZYWmVSHbEdCrbEkHkGl
+	 Fodh2+YkIWmV5XkDfHCHSUEOpwr/utIxeFtE1MZfbH0VEbXmR9n4Tw2DqE5SDfinMYQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nXEGSCio;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B25E1606A32D
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 01:50:33 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nXEGSCio
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797645033;
+	b=JVHEpXVvIbQoWBbXNrDZaJWMrZu8DUoaNJLctQQezJKRYz5w1L7eMZDoW9d/rSne63CW
+	 M/LSUrAGfKVbDdYhrLSodKUu3bprReKapaJlhc3M1M2cY7vFzLe2g5wzQna0QlHWjoJeB
+	 DyNshoveXjBxLvODd7x8onJDazgXVqlDJKr/A4E43zVuzP8lFl87w14VGkwZtFsfHWOwP
+	 Oxblz/fOM5yy86A7QbkKC7gWcSYuc+5Y6rt7SchLLspcDqp1nonkBgsKO3NwsDnx645lV
+	 tY/7VeVjSKm+31ZOfHlp0/BiYYqOmKegnbw3CpLVcnOUdFl6n61xJGCrLXy+hTTQT9A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797645033;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6MX8icFFuUN4NKbUEYkBXdMnM7mEXaFym94Md7SYWVc=;
+	b=HKlnod0pq82LivvBTNHheUftUkHdmWRb+e3+qRfZcqiTnu4l4K3xuSlG/6GEXpxbH2Fc
+	 FfN3WeP7buOZDsMLjN54UUPILi52Yfh88nGBOGaWUeNuIN8iG/aaZ/ht8Qdq6vafspRzD
+	 hA66CQgqDxohHQPi/1t5u8jLJjsQRyiTCiLHX8EXx+KhQwmo/AS/9jmQw5fiLsxM299jO
+	 HXMMT4CG6HqYNkkKgXqDmfGrq+mAtSNQdt3P56sjgWrVbU1PHvnCog1zYT/FR9XMIpZ0H
+	 NoPR6vDB1YcGaN79MUvJL7msYy4HYuAaLLeTTWj1w7XuI6m5euRUebnB/t0VAn0Sg4g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDEB9606A332
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 01:43:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDEB9606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WfITpxHa
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-33fb4680717so4190298eec.1
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 17:43:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797644599; x=1798249399; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2LpGo9lB6jbjR8RLvbYm8/Rs2MiKtwOPxVMZ+1J6rOM=;
-        b=WfITpxHaNXEt5KGKdO1LcnoXqcOL0eysZcHSLJwi2314Ag56Nsvpy7xbLWr7zjESMD
-         trMKuufuT2YZkW475IovRqVhD65DM/8cPXpC33gQA9FDkHCwFxQpaMziNJQEJQjKi/vd
-         Bn1TVqBiLCHccCeOCt1tZeEBNLLQT1gXnFpIxDr9WTSQ0zsi7kDgaxC86ob9wb8XfF5V
-         Jq6YX69xF0pC9RUBovoEN03FiRD5/mAAKera0Th+8lpx8tosBumHOhYaLO8lmfJBwItM
-         5VuSjjeBz+/jmVHrxhti8ccPKTWqxgl9SGp8nf9RnLzUI3bPiRztpnp6ON3ELC5b89ff
-         4Usg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797644599; x=1798249399;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2LpGo9lB6jbjR8RLvbYm8/Rs2MiKtwOPxVMZ+1J6rOM=;
-        b=tBP08WApJ6cjEZMRbJmeC1DzINM0JIJw8V4Q7m6PHYhUwS5KJ6P3s21yU+e6gO9d+e
-         eIKMx5y0lEKh6/C5juebdnxTZG3hBZPbovpS/PKHarw+92ccB5aLWrfxFyPu+MzouW/+
-         MptGi07IJ6fxSnrkAKTXl/n4UsazTjIbI/kJKZpTQ7P77KLRdgcCPhnyTdF7Zz9vzfeL
-         7HDX3u2Ne9gyb7FV9YyNx7Y9cxmVoSO9+H6M3kDtS9FGIwaJR7cNziW+s75omzEI3M9p
-         urgLEEUUaTiQcIEmQmVWiVMGEqUgr8TRrmgF4woOW4j78rgcVMeBpnbDFi8e0EaYcz20
-         wxQg==
-X-Gm-Message-State: AB4q+uEmFrUcCnjhc2b6BqPtOM0241UWbCexX2//lpdPtcXcViJv6bXa
-	ORLosWv27kTIMs1SV8jcmxOCgaD/CxaLaztGh9MkT2JfbY/6idkCj6SHO/VJEPsG
-X-Gm-Gg: AZFdTZcyGHTFErf22sM3+RqIxs75F5NRpnnk282rMIEO2ZOBc0OYgiZf4qxJ84C3vM5
-	rl3Z2tmqiauSthWhSTUwVkb57vAO1+rNsJ8RizcqpkuIwOxZr/lLk9XQZtIs1AtfkOyjEPxyunC
-	Nw8yqU+vYpjb6x6U05o8P5dSA1NTm0xY8mUwgw2Jp0oxeryIQ8K0osrFxrPe+VOOxQDH4WChpe1
-	31e68KZ1gkQcIpyBNH0QdLjCZ7ePgKhYOsvP5DPucFh9tx1g7vzDCPd3Aih5JcwNRRsRi4mslw6
-	LZ27d5PwIYHZbADozBQO9KbvCnvUV0z5G6oZ0b4vr3eX33zFJYccLOYDUBpwERo/GZFj/JCzbbe
-	5TqLV3xRW+4uuxrP4yMjJFrvjGvI3sqWVkI92kjqZQjZROtAfQwUo+n7hM+1dM07YMr+vg0KQUh
-	W0rNLyjgCAlOdqWDRo9a7GgyACxe9FXNaPD49crsUN4B3xxbMu+ZLDusgC46DzXs87Qdn5GKvaB
-	Pc/00kqpWWQ79dr7+nwPhNsuwC0Kz0lW0IMHGwErDGj1eY8IXPlU4PhSpSOJqUlJMFiNsE+9TbH
-	swxSI3MAxmLrCIO2gjpCfjdrlOXH9o6Zmt9JsU1RlVsVVvLrxpQtu8DX1Fl030aZWbnunm1WRpM
-	L3gJRpLG1abZY4wmCn5eQ
-X-Received: by 2002:a05:7300:8189:b0:38a:3963:e636 with SMTP id 5a478bee46e88-38a9a33ef3dmr511596eec.9.1797644598636;
-        Fri, 18 Dec 2026 17:43:18 -0800 (PST)
-Received: from magnetar.tailcd130b.ts.net ([103.11.48.23])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a363e7csm933402eec.17.2026.12.18.17.43.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 17:43:18 -0800 (PST)
-From: =?UTF-8?q?Fran=C3=A7ois-Xavier=20Gsell?= <fxgsell@gmail.com>
-To: intel-wired-lan@lists.osuosl.org,
-	anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com
-Cc: netdev@vger.kernel.org,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	sasha.neftin@intel.com,
-	dima.ruinskiy@intel.com
-Subject: Re: [PATCH iwl-net v2 1/2] igc: restore hw_addr on resume after a failed register read
-Date: Sat, 19 Dec 2026 09:43:14 +0800
-Message-ID: <20261219014314.3737816-1-fxgsell@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-264860@kernel.org>
-References: <20261211012057.3209941-2-fxgsell@gmail.com> <sashiko-outbox-264860@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id B00DE1F000D9;
+	Sat, 19 Dec 2026 01:50:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797645033;
+	bh=6MX8icFFuUN4NKbUEYkBXdMnM7mEXaFym94Md7SYWVc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=nXEGSCioqs/BYjVNKqPDfcIMs/uzPIRlg19bojqFUHCsSfBUBuS88URexZlY74zzq
+	 YUisr+TeFRWpPqZ4A/ToW3fWg3WUlFBL3ik85fGpC3LrrJ/T92zN+eK6bNJ72tLiiV
+	 EzZ1i6OzdAd/Fgi3fvKiiECNRChHjYHwk60mXG0lxe7UEjQunFhPR1htH0G9SrI+Do
+	 ttjR47HN4uo5dmsYBmQf0FfZZoQX5Ibie3CWJmpe26wC5jDbeN+8Q4Raa4hE68rhIH
+	 XmTf2kj7TI86DTsnlht3tWug0uIKIzDpmjB3prxXVap0LzZilpgVCgUpLp4sTd4yU9
+	 i2oqFUob2B/gQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0A3D65566B;
+	Sat, 19 Dec 2026 01:50:32 +0000 (UTC)
+From: Dawid Czaja via B4 Relay <devnull+czaja52.gmail.com@kernel.org>
+Date: Sat, 19 Dec 2026 02:49:03 +0100
+Subject: [PATCH net v2] net: phy: air_en8811h: keep CKO state per PHY
+ across MCU restart
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,30 +83,324 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261219-en8811h-cko-v2-1-0f43d974d4d8@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/22NwQ6CMBBEf4Xs2RraKqAn/8NwoMsCq9KaFomG9
+ N8teDVzmsnMmwUCeaYA52wBTzMHdjYZtcsAh8b2JLhNHlSuCqnyQpCtKikHgXcnEMvuqFppOq0
+ hLZ6eOn5vtCtYmqD+heFlboTTyllrA4fJ+c/2Ocut/Bc/S5FkNJZtdcD8ZC792PBjj26EOsb4B
+ exF/669AAAA
+X-Change-ID: 20261206-en8811h-cko-cc7f52d1bf33
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, Lucien Jheng <lucienzx159@gmail.com>, 
+ =?utf-8?q?Bj=C3=B8rn_Mork?= <bjorn@mork.no>, 
+ Dawid Czaja <czaja52@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797645031; l=10146;
+ i=czaja52@gmail.com; s=20261206; h=from:subject:message-id;
+ bh=cg7WV8Zm5uxB7Rbx2DKyNT5+YeJBf1MLlhJ/KUzc+ns=;
+ b=e8hMpIs2vsGz0DgLkWc67tsRIguFe0MLSgaVchPAX0wU9kaD7hg6c5kxnBNvrfmkAHagbmOb3
+ qGyNnCf4UbgD+0X/HgnZtpuSlnxonVBS20v/VwNdK8kq3jujuhsTXIo
+X-Developer-Key: i=czaja52@gmail.com; a=ed25519;
+ pk=qSPf+kCeNzGA4u2826SQnm52MisXwixIIYOVeW2J54w=
+X-Endpoint-Received: by B4 Relay for czaja52@gmail.com/20261206 with
+ auth_id=1763
+X-Original-From: Dawid Czaja <czaja52@gmail.com>
+Reply-To: czaja52@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On 12/12/2026 sashiko-bot@kernel.org wrote:
-> Can __igc_resume() re-attach a dead netdev if MMIO reads still return
-> all-ones during resume?
-[...]
-> That leaves the dead interface attached with bogus link reports and Tx
-> hangs, contrary to the commit message.
+From: Dawid Czaja <czaja52@gmail.com>
 
-This is existing behaviour rather than something the patch introduces:
-without it hw_addr stays NULL through resume, so every resume after a
-detach ends with the netdev attached and dead. The patch fixes the case
-where the device is reachable again after resume; when MMIO is still
-broken, resume behaves as it did before.
+en8811h_suspend() and en8811h_resume() call clk_save_context() and
+clk_restore_context(). These walk every clock registered in the system,
+not only the CKO of this PHY, and are meant for the late stages of
+system suspend, not for every PHY suspend and resume.
 
-The commit message overstates it, though: "the next register read
-detaches it again" does not hold during resume, since the netdev is
-already detached there and netif_device_attach() runs unconditionally
-afterwards.
+phy_attach_direct() resumes the PHY unconditionally, so on the first
+attach clk_restore_context() runs before any clk_save_context().
+priv->cko_is_enabled is still 0 at that point and the restore_context
+op gates CKO, on every EN8811H and AN8811HB in the system. On boards
+where CKO of one PHY clocks another chip, that clock disappears as soon
+as the first port is brought up. One example is the Zyxel EE3301-00,
+where the bootloader keeps CKO of the PHY at address 0xd enabled.
 
-I left a check out to keep this minimal for -net. If you prefer, v3 can
-fix the wording and bail out of __igc_resume() with -ENODEV when
-hw_addr was cleared again after igc_reset(). Happy to do either.
+The save and restore are there because the MCU restart in
+.config_init() turns CKO back on, even when the clock framework has
+disabled it. Handle that inside the driver instead: record the state
+the clock framework asked for in the .enable and .disable ops, start
+from the hardware state when the clock is registered, and gate CKO
+again in .config_init() if it should be off. Drop the save_context and
+restore_context ops and the custom suspend and resume callbacks.
 
-Thanks,
-François-Xavier
+The root cause analysis, the change and this changelog were prepared
+with the help of an AI assistant (Claude, Anthropic).
+
+Fixes: 6b9c9def95cb ("net: phy: air_en8811h: Introduce resume/suspend and clk_restore_context to ensure correct CKO settings after network interface reinitialization.")
+Fixes: 0a55766b7711 ("net: phy: air_en8811h: Add clk provider for an8811hb")
+Signed-off-by: Dawid Czaja <czaja52@gmail.com>
+---
+I reviewed the AI-assisted analysis and change and ran the tests
+below on my unit.
+
+Tested with this change backported to an
+OpenWrt 6.18 kernel on a Zyxel EE3301-00 (Airoha AN7581, two EN8811H):
+CKO of both PHYs stays enabled after the ports are attached and after
+two link down/up cycles of each port. On this tree the change is
+compile-tested (arm64, W=1). AN8811HB is compile-tested only.
+---
+Changes in v2:
+- Drop the system-wide clk_save_context()/clk_restore_context() calls
+  and the save_context/restore_context ops. Track the CKO state in the
+  .enable/.disable ops and gate CKO again in .config_init() after the
+  MCU restart, so the state cannot go stale (Sashiko review).
+- New subject, since the patch now changes more than the first attach.
+- Link to v1: https://patch.msgid.link/20261206-en8811h-cko-v1-1-1b3c7d84c09b@gmail.com
+---
+ drivers/net/phy/air_en8811h.c | 111 ++++++++++++++++++------------------------
+ 1 file changed, 48 insertions(+), 63 deletions(-)
+
+diff --git a/drivers/net/phy/air_en8811h.c b/drivers/net/phy/air_en8811h.c
+index 81aa9df08de..84d56124909 100644
+--- a/drivers/net/phy/air_en8811h.c
++++ b/drivers/net/phy/air_en8811h.c
+@@ -12,7 +12,6 @@
+  * Copyright (C) 2023, 2026 Airoha Technology Corp.
+  */
+ 
+-#include <linux/clk.h>
+ #include <linux/clk-provider.h>
+ #include <linux/phy.h>
+ #include <linux/phy/phy-common-props.h>
+@@ -894,10 +893,17 @@ static int an8811hb_clk_enable(struct clk_hw *hw)
+ {
+ 	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
+ 	struct phy_device *phydev = priv->phydev;
++	int ret;
++
++	ret = air_phy_buckpbus_reg_modify(phydev, AN8811HB_CLK_DRV,
++					  AN8811HB_CLK_DRV_CKO_MASK,
++					  AN8811HB_CLK_DRV_CKO_MASK);
++	if (ret < 0)
++		return ret;
+ 
+-	return air_phy_buckpbus_reg_modify(phydev, AN8811HB_CLK_DRV,
+-					   AN8811HB_CLK_DRV_CKO_MASK,
+-					   AN8811HB_CLK_DRV_CKO_MASK);
++	WRITE_ONCE(priv->cko_is_enabled, 1);
++
++	return 0;
+ }
+ 
+ static void an8811hb_clk_disable(struct clk_hw *hw)
+@@ -905,6 +911,8 @@ static void an8811hb_clk_disable(struct clk_hw *hw)
+ 	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
+ 	struct phy_device *phydev = priv->phydev;
+ 
++	WRITE_ONCE(priv->cko_is_enabled, 0);
++
+ 	air_phy_buckpbus_reg_modify(phydev, AN8811HB_CLK_DRV,
+ 				    AN8811HB_CLK_DRV_CKO_MASK, 0);
+ }
+@@ -923,34 +931,16 @@ static int an8811hb_clk_is_enabled(struct clk_hw *hw)
+ 	return (pbus_value & AN8811HB_CLK_DRV_CKO_MASK);
+ }
+ 
+-static int an8811hb_clk_save_context(struct clk_hw *hw)
+-{
+-	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
+-
+-	priv->cko_is_enabled = an8811hb_clk_is_enabled(hw);
+-
+-	return 0;
+-}
+-
+-static void an8811hb_clk_restore_context(struct clk_hw *hw)
+-{
+-	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
+-
+-	if (!priv->cko_is_enabled)
+-		an8811hb_clk_disable(hw);
+-}
+-
+ static const struct clk_ops an8811hb_clk_ops = {
+ 	.recalc_rate		= an8811hb_clk_recalc_rate,
+ 	.enable			= an8811hb_clk_enable,
+ 	.disable		= an8811hb_clk_disable,
+ 	.is_enabled		= an8811hb_clk_is_enabled,
+-	.save_context		= an8811hb_clk_save_context,
+-	.restore_context	= an8811hb_clk_restore_context,
+ };
+ 
+ static int an8811hb_clk_provider_setup(struct device *dev, struct clk_hw *hw)
+ {
++	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
+ 	struct clk_init_data init = {};
+ 	int ret;
+ 
+@@ -967,6 +957,9 @@ static int an8811hb_clk_provider_setup(struct device *dev, struct clk_hw *hw)
+ 	init.num_parents = 0;
+ 	hw->init = &init;
+ 
++	/* Start from the state the bootloader left CKO in. */
++	priv->cko_is_enabled = an8811hb_clk_is_enabled(hw) != 0;
++
+ 	ret = devm_clk_hw_register(dev, hw);
+ 	if (ret)
+ 		return ret;
+@@ -993,10 +986,17 @@ static int en8811h_clk_enable(struct clk_hw *hw)
+ {
+ 	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
+ 	struct phy_device *phydev = priv->phydev;
++	int ret;
++
++	ret = air_phy_buckpbus_reg_modify(phydev, EN8811H_CLK_CGM,
++					  EN8811H_CLK_CGM_CKO,
++					  EN8811H_CLK_CGM_CKO);
++	if (ret < 0)
++		return ret;
++
++	WRITE_ONCE(priv->cko_is_enabled, 1);
+ 
+-	return air_phy_buckpbus_reg_modify(phydev, EN8811H_CLK_CGM,
+-					   EN8811H_CLK_CGM_CKO,
+-					   EN8811H_CLK_CGM_CKO);
++	return 0;
+ }
+ 
+ static void en8811h_clk_disable(struct clk_hw *hw)
+@@ -1004,6 +1004,8 @@ static void en8811h_clk_disable(struct clk_hw *hw)
+ 	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
+ 	struct phy_device *phydev = priv->phydev;
+ 
++	WRITE_ONCE(priv->cko_is_enabled, 0);
++
+ 	air_phy_buckpbus_reg_modify(phydev, EN8811H_CLK_CGM,
+ 				    EN8811H_CLK_CGM_CKO, 0);
+ }
+@@ -1022,34 +1024,16 @@ static int en8811h_clk_is_enabled(struct clk_hw *hw)
+ 	return (pbus_value & EN8811H_CLK_CGM_CKO);
+ }
+ 
+-static int en8811h_clk_save_context(struct clk_hw *hw)
+-{
+-	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
+-
+-	priv->cko_is_enabled = en8811h_clk_is_enabled(hw);
+-
+-	return 0;
+-}
+-
+-static void en8811h_clk_restore_context(struct clk_hw *hw)
+-{
+-	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
+-
+-	if (!priv->cko_is_enabled)
+-		en8811h_clk_disable(hw);
+-}
+-
+ static const struct clk_ops en8811h_clk_ops = {
+ 	.recalc_rate		= en8811h_clk_recalc_rate,
+ 	.enable			= en8811h_clk_enable,
+ 	.disable		= en8811h_clk_disable,
+ 	.is_enabled		= en8811h_clk_is_enabled,
+-	.save_context		= en8811h_clk_save_context,
+-	.restore_context	= en8811h_clk_restore_context,
+ };
+ 
+ static int en8811h_clk_provider_setup(struct device *dev, struct clk_hw *hw)
+ {
++	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
+ 	struct clk_init_data init = {};
+ 	int ret;
+ 
+@@ -1066,6 +1050,9 @@ static int en8811h_clk_provider_setup(struct device *dev, struct clk_hw *hw)
+ 	init.num_parents = 0;
+ 	hw->init = &init;
+ 
++	/* Start from the state the bootloader left CKO in. */
++	priv->cko_is_enabled = en8811h_clk_is_enabled(hw) != 0;
++
+ 	ret = devm_clk_hw_register(dev, hw);
+ 	if (ret)
+ 		return ret;
+@@ -1314,6 +1301,12 @@ static int an8811hb_config_init(struct phy_device *phydev)
+ 		priv->mcu_needs_restart = true;
+ 	}
+ 
++	/* Restarting the MCU turns CKO back on. Keep it off if the clock
++	 * framework has disabled it.
++	 */
++	if (IS_ENABLED(CONFIG_COMMON_CLK) && !READ_ONCE(priv->cko_is_enabled))
++		an8811hb_clk_disable(&priv->hw);
++
+ 	ret = an8811hb_config_serdes_polarity(phydev);
+ 	if (ret < 0)
+ 		return ret;
+@@ -1348,6 +1341,12 @@ static int en8811h_config_init(struct phy_device *phydev)
+ 		priv->mcu_needs_restart = true;
+ 	}
+ 
++	/* Restarting the MCU turns CKO back on. Keep it off if the clock
++	 * framework has disabled it.
++	 */
++	if (IS_ENABLED(CONFIG_COMMON_CLK) && !READ_ONCE(priv->cko_is_enabled))
++		en8811h_clk_disable(&priv->hw);
++
+ 	/* Select mode 1, the only mode supported.
+ 	 * Configures the SerDes for 2500Base-X with rate adaptation
+ 	 */
+@@ -1547,20 +1546,6 @@ static irqreturn_t en8811h_handle_interrupt(struct phy_device *phydev)
+ 	return IRQ_HANDLED;
+ }
+ 
+-static int en8811h_resume(struct phy_device *phydev)
+-{
+-	clk_restore_context();
+-
+-	return genphy_resume(phydev);
+-}
+-
+-static int en8811h_suspend(struct phy_device *phydev)
+-{
+-	clk_save_context();
+-
+-	return genphy_suspend(phydev);
+-}
+-
+ static void an8811hb_remove(struct phy_device *phydev)
+ {
+ 	struct en8811h_priv *priv = phydev->priv;
+@@ -1581,8 +1566,8 @@ static struct phy_driver en8811h_driver[] = {
+ 	.get_rate_matching	= en8811h_get_rate_matching,
+ 	.config_aneg		= en8811h_config_aneg,
+ 	.read_status		= en8811h_read_status,
+-	.resume			= en8811h_resume,
+-	.suspend		= en8811h_suspend,
++	.resume			= genphy_resume,
++	.suspend		= genphy_suspend,
+ 	.config_intr		= en8811h_clear_intr,
+ 	.handle_interrupt	= en8811h_handle_interrupt,
+ 	.led_hw_is_supported	= en8811h_led_hw_is_supported,
+@@ -1603,8 +1588,8 @@ static struct phy_driver en8811h_driver[] = {
+ 	.get_rate_matching	= en8811h_get_rate_matching,
+ 	.config_aneg		= en8811h_config_aneg,
+ 	.read_status		= en8811h_read_status,
+-	.resume			= en8811h_resume,
+-	.suspend		= en8811h_suspend,
++	.resume			= genphy_resume,
++	.suspend		= genphy_suspend,
+ 	.config_intr		= en8811h_clear_intr,
+ 	.handle_interrupt	= en8811h_handle_interrupt,
+ 	.led_hw_is_supported	= en8811h_led_hw_is_supported,
+
+---
+base-commit: eb71efcafb3c9422025a4c79fcb55afabd859e15
+change-id: 20261206-en8811h-cko-cc7f52d1bf33
+
+Best regards,
+--  
+Dawid Czaja <czaja52@gmail.com>
+
+
