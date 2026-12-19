@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797723472;
-	b=JBs8Hg43AqJut6jq8t5arm1izALgEuTz/MSt2cw1hNX9pyVxAkvDhBqBnibQDr+1Mk8V
-	 qrmBGIFfeQNMWEfrs7mZAnEmhMBwfIFQJ0DgY4ejpB6oJm4iumVWfhuhhoZXEo9ghbAEa
-	 EesrQjjePEF4D6vN5OCqRK1BxSBzAaFCkjrBip0lMHcSSeoP8bynoyqtpYoC7auDDsoki
-	 87vezxp4kRnm+0ZiCtDIm2kGbJvH15oLt6Jw5OiaRnvYoBiJGtyYthuUHfuLTME2JFqkS
-	 FvI/qQCQPSD74VSj7sH41wYsHC4yUifVHu7dcgVjzqRmFZVIArVxWyqFhpCYf98dvJw==
+	t=1797723476;
+	b=GdBw3xkQ6FHKEjGWwgoH136TDFgF2GYCtwBLHYGW8PLkx1jsThLL3C6izxOoQ4Le70SL
+	 ioOmDb0I+pNf5QumKjdk7ztHTu+pwcHVQCaj3wGgmfixEPvkn4kCcVvsYAv68vR8iq++p
+	 4e2qrTgXJ/DJxFfJWzJHglpWlbFbXNB1gcvic24BwiGWOjdwpGC339Hc8t9Fya+z7e60M
+	 QMyUQPD2wV6kBTEOCnTvCK1HMXKVZOcsBY3Y4Tg610or6ExB8iEBYHca+D+KlRjqVVfdl
+	 ZUAWsvK6DxWZ8l+GdHIpywLuHFYrI5c746Mu6LI4t5zlVRXWOjxMchYcgrIe/OiAPjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797723472;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797723476;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=wjTslobNVvDF8PdJ/wwEB5qJy3S8qqipNYhJey1WEH8=;
-	b=BG23fRdjrNpf8SShcTzNqObrXjJEQsEYEzsPXkQxasDmnbaz5XwLM/uyZWuMrauhtgCX
-	 8w53+NSQVKInhC1Whc23BjgRpfVbF0k2RI6N+EbZSi6BCGNFClfg6K0ama6AWM0gn5FHn
-	 /szU+Rlhb1Mx2AEOV7YjDnvjQ1qm2FdlpCdJQ5mhd1xd09tpaIj2ITDUr9ClvuBBhA64g
-	 tiOeuw73Pj/z32Yx900kyDGbCaTaU8L4PCUHzOFhWspaZ3lh8xlFtRe3Z8bxuRRcc37Ba
-	 a/t/6BTf4rho24jzLi2BszcWoLo182UEpq1eDc1gnjpz1KwUiu5bg2+t6gmE6EFFqmA==
+	bh=tPDIGrGJgcs6mjeZlzyGg1wBaGHZYUNKcHi4xjgLJPM=;
+	b=YqHs2bsczFi3QRa53VrwAu4tjXWFPZyf67HmyX138dWK4TBUTXzxA5g1qbGx9VBmZ8XW
+	 sCkj68mKp3Aqt7IHWlXocHQYBB5ed5NUBnOM7xVG2YzgIxmOst8T/uoH/C4dpZkKCj8S9
+	 8f/eQGBOm7pIhRBodJSytGUZsZoX48VpGDSKIVewcq3I/2vykQTVDhhwbvlRrySXjw3K5
+	 IOKHYR0c5kz8PWBqf+DWEPL4vJy3QCPonb2jnvhre4SksAGxbG3XB5K7/y2CPRTGg+C2k
+	 uPLeLL8TezJnTvlYJS4p7QjhjqpVcU7kgfUKVQOHHy+UWIWEqpF9zBA+dWkA40Na89A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWKy33Bp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCASYIgW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14C12606A337
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 23:37:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22D43606A332;
+	Sat, 19 Dec 2026 23:37:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWKy33Bp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F9951F000DA;
-	Sat, 19 Dec 2026 23:37:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCASYIgW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D53031F000DA;
+	Sat, 19 Dec 2026 23:37:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797723471;
-	bh=wjTslobNVvDF8PdJ/wwEB5qJy3S8qqipNYhJey1WEH8=;
+	s=k20260515; t=1797723475;
+	bh=tPDIGrGJgcs6mjeZlzyGg1wBaGHZYUNKcHi4xjgLJPM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hWKy33Bp9EyD0+0KY53jQgBhgZtAt5ACkwt4rlqWy4rhyqsnEU5z5dE2sbbo/ZZ7J
-	 K2yJ5El8VsrevcYXqSkvQQvuMFuuI63Wpa1+AfVUyA5LGas/ua0sRLFZS6KFYdr2ya
-	 xK90vNohsnHmKYTj1Jsqp+vuqqo9nBHi+LWZuAas6waQC3751ercpY9rJJrQQK0L+a
-	 KrCp14Yr2E9WMMTaY6QGLVMGIiAZ9BAgn7wVN6Bb3SvjLuGIPmdBp16KVIdfjCIaYZ
-	 HqyTzmrSTEIQlCJUPy9YxVCbz0nPSFkcY3JJigmw43CexV0LRerNJU01q+aNhtZh87
-	 cz5J21JSKg7Jw==
-Subject: Re: [PATCH net-next v10 2/2] net: dsa: motorcomm: Add limited ACL
- flow statistics support
+	b=NCASYIgWh6awIAv6RrFtAg0rF2ILAMUITsnWZnk0iox5u8ffNhU++DNSEdZg0ujZi
+	 K6STaFJFIeua6FZeDXTCj5xNPr1UArsAgW1vU7heWHhRardOVmUL3jJNNrv6urvRBr
+	 ZS7fzzHm5eNfLLhKV2NNJwUTi+ymxYZPr9Y6LNm1uKBs2HZPcKUz5xAFgKvIMKcGET
+	 7QyYHO+zbHE5/Q7FIy0Fth44s/5GRahEsLPOAHM+WLbpwnWJy1ipw8jev/vKH8hAfI
+	 jZ84LRG+l1hdK4GzzPkbJNwbTR4Uleifjrq34xGTME3hEbwRaPQxwccXeJI4gyhLMN
+	 ppvElag/lw0Dg==
+Subject:
+ Re: [PATCH net-next v5 1/2] dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
 From: netdev-bot+sashiko@kernel.org
-To: mmyangfl@gmail.com
-Cc: netdev@vger.kernel.org, andrew@lunn.ch, olteanv@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
-Date: Sat, 19 Dec 2026 23:37:51 +0000
-Message-ID: <179772347110.3147.15506901630749320581@kernel.org>
-In-Reply-To: <20261216213505.3217962-3-mmyangfl@gmail.com>
-References: <20261216213505.3217962-3-mmyangfl@gmail.com>
-X-sashiko-severity: Medium
+To: wafgo01@gmail.com
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ florian.fainelli@broadcom.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, hjf3108@gmail.com, rajashekar.hudumula@broadcom.com,
+ william.zhang@broadcom.com, anand.gore@broadcom.com, kursad.oney@broadcom.com,
+ rafal@milecki.pl, linux@armlinux.org.uk,
+ bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Date: Sat, 19 Dec 2026 23:37:54 +0000
+Message-ID: <179772347445.3147.5448177477576820600@kernel.org>
+In-Reply-To: <20261216214012.273316-2-wafgo01@gmail.com>
+References: <20261216214012.273316-2-wafgo01@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -63,248 +69,77 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 3
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] Flow statistics for a shared ingress block can stop updating
-  permanently.
-- [Medium] When a flow counter is allocated, yt921x_acl_add() resets it
-  by writing two zero words straight to YT921X_FLOWSTATn_STAT(statid)…
-- [Low] The patch makes an unrelated change to existing meter bookkeeping
-  and the commit message does not mention it.
-- [Low] The patch says FLOWSTAT counts only forwarded frames.
-- [Low] yt921x_acl_add() writes YT921X_FLOWSTAT_CTRL_TYPE_FLOW |
-  YT921X_FLOWSTAT_CTRL_EN (plus PKT_MODE) to…
+- [Low] The new binding
+  Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml…
 
 --
 
-net: dsa: motorcomm: Add limited ACL flow statistics support
+dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
 
-This patch implements .cls_flower_stats() for the yt921x switch using the
-hardware flow counters. A counter is assigned to a rule when feasible, and
-skip_sw rules whose stats request cannot be met are rejected. Rules from a
-shared ingress block that spans several ports reuse one counter.
+This adds a new binding for the SYSTEMPORT Ethernet controller in the
+BCM47622 SoC, which is also used in BCM6755. It shares the UniMAC with
+brcm,systemport but has a different DMA engine, so it gets its own
+compatible.
 
-> diff --git a/drivers/net/dsa/motorcomm/tc.c b/drivers/net/dsa/motorcomm/tc.c
-> index d3c24679d86a5..6dca510a3f6c3 100644
-> --- a/drivers/net/dsa/motorcomm/tc.c
-> +++ b/drivers/net/dsa/motorcomm/tc.c
+> diff --git a/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+> new file mode 100644
+> index 0000000000000..e42f324454502
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
 
 [ ... ]
 
-> @@ -1117,6 +1164,9 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
->  			if (res)
->  				return res;
->  
-> +			/* The meter may drop frames that exceed the limit */
-> +			ruleext->stat_applicable = false;
+> +description:
+> +  SYSTEMPORT Ethernet controller in the BCM47622 SoC. BCM6755 is a
+> +  variant of BCM47622 with the same block and uses the same compatible.
+> +  Not compatible with brcm,systemport, the DMA engine is different.
 > +
->  			action[0] |= YT921X_ACL_ACTa_METER_EN;
->  			break;
->  		}
+> +allOf:
+> +  - $ref: ethernet-controller.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: brcm,bcm47622-systemport
 
 [Severity: Low]
-This handles police actions inside the rule. What about the per-port
-ingress policer?
+Should BCM6755 have its own SoC-specific compatible here, with
+brcm,bcm47622-systemport as the fallback?
 
-yt921x_dsa_port_policer_add() programs meter port + YT921X_METER_NUM
-through yt921x_meter_config(). That function always sets
-YT921X_METER_CTRLc_DROP_R. The meter is then enabled via
-YT921X_PORTn_METER. Neither path checks the other.
+The description tells BCM6755 users to use the BCM47622 compatible. The
+single const leaves no room for a pair like this:
 
-As a result, a skip_sw flower rule with hw_stats immediate is accepted and
-given a counter even when its port also has a matchall police filter. The
-commit message says FLOWSTAT only counts forwarded frames. If so, could
-the reported stats undercount matched frames that the port meter drops?
-The same question applies to other pipeline drops such as VLAN or STP.
+    compatible = "brcm,bcm6755-systemport", "brcm,bcm47622-systemport";
 
-This depends on whether the hardware applies the port meter before or
-after the ACL lookup, which I could not confirm.
+Documentation/devicetree/bindings/writing-bindings.rst says:
 
-[ ... ]
+    DO use a SoC-specific compatible for all SoC devices, followed by a
+    fallback if appropriate.
 
-> @@ -1291,6 +1350,45 @@ yt921x_acl_reserve(struct yt921x_priv *priv, unsigned int entscnt,
->  	return UINT_MAX;
->  }
->  
-> +static int
-> +yt921x_acl_stat(struct yt921x_priv *priv, enum tc_setup_type type,
-> +		unsigned long tag, u16 ports_mask, struct flow_stats *stats)
-> +{
+Neither the commit message nor the binding says that BCM47622 and BCM6755
+are the same die. That is the usual reason a shared compatible is accepted.
 
-[ ... ]
+The binding also has no per-instance properties for queue counts,
+interrupt-router wiring or WoL presence. That leaves the compatible as
+the only way to tell the two integrations apart. The driver later in the
+series matches only "brcm,bcm47622-systemport".
 
-> +	aclrule = yt921x_acl_find(priv, type, tag, ports_mask, NULL);
-> +	if (!aclrule)
-> +		return -ENOENT;
-> +
-> +	if (aclrule->clone)
-> +		/* Shared ingress block uses one counter; sample for the first
-> +		 * rule only.
-> +		 */
-> +		return 0;
+If the BCM6755 integration later turns out to differ, can the driver tell
+the two SoCs apart without changing the DT ABI?
 
-[Severity: Medium]
-Can the stats for a shared block freeze permanently once the port that
-owns the first rule leaves the block?
-
-DSA lets several ports bind the same block. Each port registers its own
-cb in dsa_user_setup_tc_block(), so each port gets its own REPLACE,
-DESTROY and STATS calls with the same cookie. In yt921x_acl_add(), only
-the first copy gets clone == false:
-
-	aclrule = yt921x_acl_find(priv, ruleext->r.type, ruleext->r.tag, 0,
-				  NULL);
-	clone = !!aclrule;
-
-Take ports A and B sharing a block, with A holding the non-clone rule. If
-the clsact qdisc on A is removed, tcf_block_unbind() replays
-FLOW_CLS_DESTROY only to the cb for A. That reaches
-yt921x_acl_del(..., BIT(A)), which keeps the FLOWSTAT bit allocated
-because the rule for B still has the same tag. The rule for B keeps
-clone == true, though.
-
->From then on, every call along this path for B hits the early return
-above:
-
-fl_hw_update_stats()
-  yt921x_dsa_cls_flower_stats()
-    yt921x_acl_stat()
-
-So tc -s shows frozen counters while the hardware keeps counting.
-
-Re-binding A does not fix it. The replayed rule finds the surviving rule
-for B and is also marked clone == true.
-
-Should yt921x_acl_del() promote one of the remaining rules to
-clone == false when the sampling rule is removed?
-
-After the previous rule is deleted, the comment on the new field in tc.h
-("clone of the previous rule for a shared ingress block") is also no
-longer accurate.
-
-[ ... ]
-
-> @@ -1422,9 +1520,14 @@ yt921x_acl_del(struct yt921x_priv *priv, enum tc_setup_type type,
->  	}
->  
->  	if (aclrule->action[0] & YT921X_ACL_ACTa_METER_EN)
-> -		clear_bit(FIELD_GET(YT921X_ACL_ACTa_METER_ID_M,
-> -				    aclrule->action[0]),
-> -			  priv->meters_map);
-> +		__clear_bit(FIELD_GET(YT921X_ACL_ACTa_METER_ID_M,
-> +				      aclrule->action[0]),
-> +			    priv->meters_map);
-
-[Severity: Low]
-This isn't a bug, but this changes the existing meter release from
-clear_bit() to __clear_bit(), and the commit message doesn't mention it.
-
-Every access happens under priv->reg_lock, so the non-atomic op is safe.
-However, yt921x_acl_add() still calls the atomic
-set_bit(meterid, priv->meters_map), while the new flowstats_map uses
-__set_bit().
-
-Could the meter change be split out, or at least made consistent and
-mentioned in the commit message? The commit message also doesn't mention
-that sw_assisted becomes a bitfield.
-
-> +	if (aclrule->action[0] & YT921X_ACL_ACTa_FLOWSTAT_EN &&
-> +	    !yt921x_acl_find(priv, type, tag, 0, NULL))
-> +		__clear_bit(FIELD_GET(YT921X_ACL_ACTa_FLOWSTAT_ID_M,
-> +				      aclrule->action[0]),
-> +			    priv->flowstats_map);
-
-[ ... ]
-
-> @@ -1476,6 +1581,49 @@ yt921x_acl_add(struct yt921x_priv *priv,
->  		}
->  	}
->  
-> +	aclrule = yt921x_acl_find(priv, ruleext->r.type, ruleext->r.tag, 0,
-> +				  NULL);
-> +	clone = !!aclrule;
-
-[ ... ]
-
-> +	} else {
-> +		statid = find_first_zero_bit(priv->flowstats_map,
-> +					     YT921X_FLOWSTAT_NUM);
-> +		if (statid < YT921X_FLOWSTAT_NUM) {
-> +			u32 zeros[2] = {};
-> +
-> +			ctrl = YT921X_FLOWSTAT_CTRL_TYPE_FLOW |
-> +			       YT921X_FLOWSTAT_CTRL_EN;
-> +			if (ruleext->r.stat_pkt_mode)
-> +				ctrl |= YT921X_FLOWSTAT_CTRL_PKT_MODE;
-> +			res = yt921x_reg_write(priv,
-> +					       YT921X_FLOWSTATn_CTRL(statid),
-> +					       ctrl);
-> +			if (res)
-> +				return res;
-
-[Severity: Low]
-The counter is enabled in hardware here, before several later steps that
-can fail:
-
-  kvzalloc_obj() of the block
-  kvmemdup() of the rule
-  the YT921X_ACL_PORT write
-  yt921x_acl_commit()
-
-The err: label frees the software objects but never disables
-YT921X_FLOWSTATn_CTRL(statid). In the same way, yt921x_acl_del() frees
-the ID in flowstats_map with __clear_bit() but leaves the CTRL register
-enabled.
-
-Should these paths disable the counter, so that the hardware state
-matches the free slot in flowstats_map?
+One option is to add "brcm,bcm6755-systemport" with the BCM47622 fallback.
+Another is to state in the description that BCM6755 uses the same silicon.
 
 > +
-> +			res = yt921x_reg64_write(priv,
-> +						 YT921X_FLOWSTATn_STAT(statid),
-> +						 zeros);
-> +			if (res)
-> +				return res;
-> +			priv->flowstats_last[statid] = 0;
-
-[Severity: Medium]
-Does writing zeros to the FLOWSTAT data registers actually clear the
-hardware counter?
-
-Nothing else in the driver writes to a counter data register. MIB
-counters are cleared with the YT921X_MIB_CTRL_CLEAN command bit, and
-YT921X_METERn_STAT is never written.
-
-Suppose these registers are read-only, or a direct write does not clear
-them. A recycled ID is freed by __clear_bit() in yt921x_acl_del() and
-found again by find_first_zero_bit() here, so it would keep the count of
-its previous owner. On the first stats query, this code in
-yt921x_acl_stat() would then report that stale count as new hits and
-update lastused as well:
-
-	diff = stat - priv->flowstats_last[statid];
-	priv->flowstats_last[statid] = stat;
-
-Would it be more robust to read the counter back after programming it,
-and use that value as the flowstats_last[] baseline?
-
-> +		} else if (ruleext->stat_required && !ruleext->r.sw_assisted) {
-> +			NL_SET_ERR_MSG_MOD(extack,
-> +					   "No free flow counter for the requested HW stats");
-> +			return -EOPNOTSUPP;
-> +		}
-> +	}
+> +  reg:
+> +    maxItems: 1
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216213505.3217962-1-mmyangfl%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216214012.273316-1-wafgo01%40gmail.com
