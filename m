@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797654648;
-	b=ZiROkIuY8bjiXU8LgIZZF4MgvmIJuL1rAPODjRayqjdnW+iY5qP6CAWf4U+0ZLht1JIp
-	 X/hyVEzVwkUEkyVlo9xWdYie77qHqNw7t+g7+RycDnRaKlcyopo76HlezuwOfy1sJgs+0
-	 CfG47pYfa9hehUrZOsaHhxNjjcUTq/obE6B0nMbAi1Sj1oqWpGnQbbI93a2hEYVCCxtRP
-	 L+XcsPDHKmwZPSjo01io3inMS0AVI0qU/SJleV9VeUbTOmp7b5NayFj/Nd41IB2AEnfze
-	 KixsHdE2u+LLXgX5tdVEKuTinR+PVlGA0+xrylrsDy9tuIF4xEqR19jTPXuF4qeCzJw==
+	t=1797654654;
+	b=wDyIWdjTgwsrQUWhDZxOi8XLvsIqQnJdo8k3Xq0qwhlKPtWKRo3ZlAywzpPDbL6WNrE9
+	 tu9TpHifrxlxPILEFlLhTlcEMIjyqhHQCUvqY+mJx3b8dHgKRxJRVJh68hKVIUGm6KFhO
+	 rO6/7A2eDKr8eiFZ4IqnPviTHA97cEmM0TY8vmD6fzVveso9/XDukYRBNdCBqwUKjba9/
+	 wYx2Ib5KWNYDu/sekf4FKy39Rz95uJ3r2ShywmhwBasDMNJu5xb7z4MI7MVBh8C2Brp7W
+	 ImF8IgstemmEf6H9+BMsShjObBV+DwRqUf6iGgW37MPG4F4oJ1pBhbPHz4Ga7W0lZFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797654648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797654654;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=8uYSPdM4hHl1NIIB4NHsX7/zQPDpnbBVJaGi4xUbeLQ=;
-	b=VT+AmuVU5JMyWdD+ak4wYjpFHXOE6S1ACgsljUQveThSmAzuOtG4VlG946Fb7xlAPJGL
-	 xQWVuBtzaOD/WrZ+O9iOSx8pH+6i+gACAOQfV3s3HVQ/LuRNuzDcYs+u0U42eizkGH3bB
-	 WCb+hy2zkqEQlOBTvVCwjeIjeE56L4GG+ebiflKCY1Z0RE6wxUnbwvf8aNsBWSDY8zoYd
-	 gVpfU/m9LGVLPC5xFZxwmQALZSwB6nrm2W7fQBpW61mO8+7rs7/d3pLD2DeNoRcEe4j4y
-	 tHQ4KMdoK2tXx/IWwVL6/ZqohUo9jhEPw+7nZ07t381m2NkGEdVq105d2+OcomwAEXg==
+	bh=zmnygsToDPbduxPoKMpUifRpR1MstHlh0C3UtpMv/zI=;
+	b=m2UX9SBV7gVuo17bOUQtBGX2K4F2bf1y+JLacH18ftFP/X4oStR1xnaxqGgh3j0p8p3a
+	 LOOaS3GfquYGsfemc4b/lbtmokWql7MwkBN+l7Nq7ylRfqUOSHwDKqG49ZkqbB0ub1qr+
+	 BdN17/T+QzV7i2vrp9VqhDnVe2RgVFLJ8IwNwbvH8q38jaSoY4eBN8YUvnLaQIfV+I5Ws
+	 Qgh5HRCk40rUTDedxrTrCf5rb1fHrgBB8CLR5fIUSarn91eIgKr9Rgj4OLzsnC+0ORW9I
+	 ToSNPajCwnfF5JgNp80i16xjfSd+K9xNC+apatJOEb3UV8D9K80qua90IBKu64lkznA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEf2XfvC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WVyrOXGd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E3B606A680;
-	Sat, 19 Dec 2026 04:30:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E57BB60A260E;
+	Sat, 19 Dec 2026 04:30:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEf2XfvC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 321B31F000D9;
-	Sat, 19 Dec 2026 04:30:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WVyrOXGd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB83D1F000E4;
+	Sat, 19 Dec 2026 04:30:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797654648;
-	bh=8uYSPdM4hHl1NIIB4NHsX7/zQPDpnbBVJaGi4xUbeLQ=;
+	s=k20260515; t=1797654653;
+	bh=zmnygsToDPbduxPoKMpUifRpR1MstHlh0C3UtpMv/zI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=EEf2XfvCcFHs7j7KnOm2QOXkFxQyDbldVTVz/46gZoY8TiPAlQDBpDE11jnSgGsTp
-	 XpOk4M772vg7bYJ69bcDsa+/qRS/UuqRw8QPPjECLz4K9Uwdt6RjPSV7EJvHt4kgGp
-	 IF6jny4HCzy+xIOds7DNpOnE1RLf+uah3m2xe0D0dI86/CeHIfxBG2pO7HIdfWr5hS
-	 bugUe2QbSoUGn1UJVUdEtS/izZfd9H8f/ZmxvT0BHX7Z0hxTomNW5X4qHPkX1m/RiZ
-	 isIyt5q2uQyVjb4FglzFEMRciZT+wMiglbau8bCpKWTOBVWd3a0G93NgyQ6nrVxEpB
-	 SsYhalla+QWEA==
-Subject:
- Re: [PATCH net-next v7 04/12] amt: send the Membership Query over IPv6
+	b=WVyrOXGdT5q94iNry1v1/RRC5YQH84vXT+sL4OsDLUNuMP8hpHIYoSV8pDFV6jiC+
+	 PuvJoSYotwNPSUr8OsRgRGRN/i3Ig2vYhAunIP+3RiuotyV3yCJryXcAoRe6rLaOwi
+	 UnRlU0+28c4647rTZgqe2+qeuuHCaNGbob758Nm9extUckbwzV7N/4z794aeNEg2Tt
+	 vNIQY9JJ8uMCowRkXnvqxGMbDrqBtI5ZcKfGeP9weo4u2bnoZZJa3V5ekuEKrO5g3u
+	 OvVyfcr7wZsCm9hzpMfweHMRBuyjcStv3CK8rAf2Pz0SGtWvRcCbbn7FteFcNoTpFM
+	 3gzlf45Bxj0MQ==
+Subject: Re: [PATCH net-next v7 11/12] selftests: net: add amt_v6.sh for an
+ IPv6 outer transport
 From: netdev-bot+sashiko@kernel.org
 To: omar@blockcast.net
 Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -49,10 +49,10 @@ Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org, willemb@google.com, dsahern@kernel.org,
  idosch@nvidia.com
-Date: Sat, 19 Dec 2026 04:30:46 +0000
-Message-ID: <179765464674.3147.13132397301933260039@kernel.org>
-In-Reply-To: <20261214233455.666983-5-omar@blockcast.net>
-References: <20261214233455.666983-5-omar@blockcast.net>
+Date: Sat, 19 Dec 2026 04:30:52 +0000
+Message-ID: <179765465231.3147.142082428073053141@kernel.org>
+In-Reply-To: <20261214233455.666983-12-omar@blockcast.net>
+References: <20261214233455.666983-12-omar@blockcast.net>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -72,98 +72,83 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The two IPv6 send paths in drivers/net/amt.c follow different tx-
-  stats rules for AMT control messages.
+- [Low] In test_frag4() (tools/testing/selftests/net/amt_v6.sh, line
+  337), the comment "13 bytes that repeat: 1328 data bytes fit the first…
 
 --
 
-amt: send the Membership Query over IPv6
+selftests: net: add amt_v6.sh for an IPv6 outer transport
 
-This moves the routing and sending of the relay's Membership Query into
-a new amt_udp_xmit() helper. The helper sends over IPv4 or IPv6
-depending on the device's outer family. amt_send_igmp_gq() and
-amt_send_mld_gq() now take the gateway's endpoint as a union amt_addr.
+This adds amt_v6.sh, a variant of amt.sh in which the gateway<->relay
+link uses IPv6, with a second gateway on that link. It covers relay
+discovery, IPv4 and IPv6 multicast forwarding, per-/64 tunnel caps,
+tunnel MTU handling for IPv6 and IPv4 payloads, and filtering of
+Discovery messages by source and destination. The script is added to
+TEST_PROGS.
 
-> diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-> index 29e5186870b90..537557c6686eb 100644
-> --- a/drivers/net/amt.c
-> +++ b/drivers/net/amt.c
+> diff --git a/tools/testing/selftests/net/amt_v6.sh b/tools/testing/selftests/net/amt_v6.sh
+> new file mode 100755
+> index 0000000000000..d1aee76e8a69d
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/amt_v6.sh
+> @@ -0,0 +1,806 @@
 
 [ ... ]
 
-> @@ -1235,6 +1240,63 @@ static void amt_req_work(struct work_struct *work)
->  				 msecs_to_jiffies(100));
->  }
->  
-> +/* Route and send an AMT message to @daddr over the device's family. @dscp is
-> + * for the IPv4 lookup only: IPv6 always routes on AMT_TOS.
-> + */
-> +static int amt_udp_xmit(struct amt_dev *amt, struct sock *sk,
-> +			struct sk_buff *skb, const union amt_addr *daddr,
-> +			__be16 sport, __be16 dport, dscp_t dscp)
+> +# An IPv4 datagram above the tunnel MTU. With DF clear the relay fragments it
+> +# to the tunnel MTU before encapsulating (RFC 7450 s5.3.3.6.2.1), so the whole
+> +# datagram arrives, and the AMT datagrams stay within the MTU. With DF set it
+> +# is dropped. The route MTU of 1400 gives a tunnel MTU of 1350, below the 1408
+> +# byte packet, which fits the 1440 byte MTU of amtr.
+> +# test_frag4 <clear|set> <description>
+> +test_frag4()
 > +{
-> +	struct rtable *rt;
-> +	struct flowi4 fl4;
+> +	local df=$1 desc=$2 len=1380 tries=5
+> +	local out want pid drop frag fragfail msgs
 > +
-> +	if (amt_v6(amt)) {
-> +		struct dst_entry *dst;
-> +
-> +		dst = amt_route6(amt, sk, &amt->local_ipv6, &daddr->ip6,
-> +				 sport, dport);
-> +		if (IS_ERR(dst)) {
-> +			netdev_dbg(amt->dev, "no route to %pI6c\n",
-> +				   &daddr->ip6);
-> +			return PTR_ERR(dst);
-> +		}
-> +		/* Unlike iptunnel_xmit(), udp_tunnel6_xmit_skb() does not scrub
-> +		 * the skb.
-> +		 */
-> +		skb_scrub_packet(skb, false);
-> +		udp_tunnel6_xmit_skb(dst, sk, skb, amt->dev, &amt->local_ipv6,
-> +				     &daddr->ip6, AMT_TOS,
-> +				     ip6_dst_hoplimit(dst), 0, sport, dport,
-> +				     false, 0);
+> +	RET=0
+> +	ip -n "$RELAY" -6 route add "$GW6/128" dev br_gw mtu 1400
+> +	out=$(mktemp)
+> +	# 13 bytes that repeat: 1328 data bytes fit the first fragment, so the
+> +	# second one starts off the period, and a misplaced one shows.
 
 [Severity: Low]
-This passes amt->dev to udp_tunnel6_xmit_skb() for the Membership Query.
-Does that conflict with the comment in amt_send_ctrl_v6()?
+This isn't a bug, but is the 1328 in this comment off by the UDP header?
 
-drivers/net/amt.c:amt_send_ctrl_v6() {
+With the 1400 byte route MTU, amt_tmtu() gives 1350. Then
+amt_send_frags4() passes tmtu - hlen = 1330 as the fragment limit:
+
+drivers/net/amt.c:amt_send_frags4() {
     ...
-	/* No netdev: control messages stay out of the tx stats, and a drop
-	 * after this call, which returns void, is not counted.
-	 */
-	udp_tunnel6_xmit_skb(dst, sk, skb, NULL, saddr, daddr, AMT_TOS,
-			     ip6_dst_hoplimit(dst), 0, sport, dport, false, 0);
+	ip_frag_init(skb, hlen, amt_ip_hlen(amt) + sizeof(struct udphdr) +
+		     sizeof(struct amt_header_mcast_data), tmtu - hlen, false,
+		     &state);
     ...
 }
 
-The Query is also an AMT control message. With a non-NULL dev,
-ip6tunnel_xmit() in include/net/ip6_tunnel.h counts it:
+ip_frag_next() rounds a non-final fragment down to a multiple of 8,
+which gives 1328 bytes:
 
-	if (dev) {
-		if (unlikely(net_xmit_eval(err)))
-			pkt_len = -1;
-		iptunnel_xmit_stats(dev, pkt_len);
+net/ipv4/ip_output.c:ip_frag_next() {
+    ...
+	if (len > state->mtu)
+		len = state->mtu;
+	if (len < state->left)	{
+		len &= ~7;
 	}
+    ...
+}
 
-The recursion-limit path also increments tx_errors on dev. So when
-amt_v6() is true, the IPv6 Query ends up in amt->dev's tx stats through
-amt_request_handler()->amt_send_igmp_gq()/amt_send_mld_gq()->
-amt_send_membership_query()->amt_udp_xmit().
+That is 1328 bytes of IPv4 payload, and the first 8 bytes are the UDP
+header that nc adds. So the first fragment carries 1320 bytes of the
+pattern, and the second fragment starts at pattern offset 1320, not 1328.
 
-The IPv4 Query was already counted through iptunnel_xmit(), so passing
-amt->dev here keeps IPv4 and IPv6 consistent. That leaves the comment in
-amt_send_ctrl_v6() describing a driver-wide rule that only holds for
-messages sent through that helper.
+The check still works, since 1320 is not a multiple of 13 either. Could
+the comment say 1320, so that later changes to len or the MTU are
+not based on the wrong offset?
 
-Should that comment be narrowed, or should NULL be passed here for the
-Query? The mismatch is still present at the end of the series, and
-amt_send_membership_update() also sends through amt_udp_xmit() in a
-later patch.
-
-> +		return 0;
-> +	}
+> +	want=$(mktemp)
+> +	yes 0123456789abc | tr -d '\n' | head -c "$len" > "$want"
 
 [ ... ]
 
