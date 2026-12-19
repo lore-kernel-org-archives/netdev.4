@@ -1,79 +1,203 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.7
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797683377;
-	b=PEw3Qin+9zFKonbVt7Hjzqxw7pZlIHHTJ3/aP29yni8xkvLnrbDEHfnNbXuk16wpik+e
-	 E3xGa6JNKLrfIfd8/AAdIl43/wcHBlcaCAKwGO3li2VGIWQtO3giI6zYpRKGYu34q313z
-	 bIp+gEK/VdLbszLZXuYnVIFwarHDYw7mwufaBOByiru86+4Of6uZiwS80TThojdOhFoSL
-	 mpNvUzJpJjQXA5kTGr4am4+hCtsQmvT2o5cAm/Oh1deZsFNbU3xY05wQa06RF37I9FDwT
-	 ziPn/TGNZ6qkKn2xKktsh+1HgNIG6nUlKO73VeBUZx6uMx/ox+D101zVI4aORoimEaQ==
+	t=1797683707;
+	b=LrFg+/E2Qpi8dnm8QVETAJ/WJfu8XdLzbVaShx1Uw523nJk2NqRc8Lj6+ILJcJ8Ip3zx
+	 GiOFFRGbukVHJeB1JJ4F4hiZ1aQjWT2Ux7DfmOHJEWmzku26URsODZvoGg+AI1HcshFdd
+	 PrwuUh+9eRIP105HO8nAI0Q1gOv5Z2rK1rGldbf1tTRZ4Xs688lLi+RV444c18hQSD/iA
+	 djsdCz89+TKXwiSKq30FZ/hTpRHQcMddHQSeRsPzp3giomoyPDATpYkJCZxPXdBrcXC5C
+	 kRMJFTDSnY3edrjkRXovvbAvBnYxJZw+3lWbBoFN6gjT5c05jEnfM2/GnG99Z/yPZvQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797683377;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=c74Nbb9q9po+JoPT7oiImxHaGsNEfcsT5lTRiQDqjEk=;
-	b=Qk12XrxXmdADUuGqd3Isz7Pc6diSX/7F0pj53pdn6mqtHYx7xs45u76IsFCpux2nlDpH
-	 GEZEw6j7HO8u3DcVeNxFU9tuz6W/XJqVpP5AtRbLv0jjbbFVjjRmVVmuIc59KQBR47Xs3
-	 6x+BpQgXSJKwGt3f/6Em8WH4Epf1DcmGaXmeZJGmSBAeu+fwP9Y2R+rxTUtX5yimT4cCT
-	 0rbN6penvmdzhrf1Xj/Uy5kvRG/RdIXicZBPCWCMt0iXayA8TFwq4fq9kluZS2R7zkMDn
-	 jdSgPlkjYtcXIaWGay7MaW7A7KCGDiNtCI0cqlnKW707CA3Pfilq3hfluA6V7J0a13Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797683707;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=sioZpeczgwK8cCBZ5sfvcEoajDkkqGi+WVy8VfCFY3k=;
+	b=dkeUX0ZV6tshe2gHDJvWhWaiy4yR9e6Im+RR/Asj0/dZIUlQJBr8uu7/wOUgdLfG60+b
+	 zAy2RaKYaZYFddvenx7WQY05v/L77UKg+LP45Hl874ze+tuoEJCHl5XlGpzE6yKOSUL/D
+	 +XHL4Jme+95zdb+3I/5D7rPMjrEUM+1/j9Ox3XAouEneXMkmmEbEa8zwI3YasLxaUkMvb
+	 pgB+VpNK23WA4Dbf2dIstViYRvUtC9AfqoWLjxtVEfQQ+QHWxPSfUE0A9FjgNssfaBGru
+	 tXNd76PzhrfqvZMa5rPr+9H324b4ZBv7Cy/CQc6I07eY84DH9uVXc09AP8iFsPIRWcA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fhi7JEIB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Unt1+Msz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FFAD606A33F;
-	Sat, 19 Dec 2026 12:29:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D95E606A32F;
+	Sat, 19 Dec 2026 12:35:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D95E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fhi7JEIB
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797683377;
-	b=ucto3F8hNUrIjrp2LvS90wvNvwWGBMkf5M+5RcszPIHQ5OJ9+o2iNUDHERQ6f7c1neEW
-	 iZFnvuGAsF1wSEpZNg55UUJYrydL/GfFG4Kr+cymrvjbehaWz4SNcHE+IA3HvxiLx/mbI
-	 7JT+Beg4eAR2IZ4mH+fgUZ01Q+CZDZzy8lUiQR9i2J0AfrBDcES4uLqpbEZWjMqllkGG6
-	 hp1pC+ewP9kA2ij4ZFf3dGxH/YaW5bMS9obL1jNuzYmE6o8gOkFYWiHAm4gBjt1Q4E6+0
-	 WRiO/89NjeV1dLuoeitjDJFp3FyCLP6KB8m4Q2vAEURrGpcVWNDIOzny+QgrinRaD+Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797683377;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=c74Nbb9q9po+JoPT7oiImxHaGsNEfcsT5lTRiQDqjEk=;
-	b=An5hqlnNg66P8NtMnbHM3zpw9yaRz0laivcn8kws/kdpLwrofqYZaCoCxN8P1FVTKeI0
-	 pHVS78FudpFARRV00qXMK5NcNMm9ifM8TNbZKeKCRNGAKI2ALzAO1UlwlDFtZcnbyX5B2
-	 nVRcv7Jyi08tisYWFis3i+72eCWE2SiRMkwo+RDL6RrJtRR7Lz0OGBnQwAiyEr47HQ/Dy
-	 WToYrUcZFm+TRTRJlmmlw2ibKHnHqUfs6p2Y5WWK/pyE8Mf/4nYCd+Tnjf4FNZuLrhvLC
-	 uzX2j0IneOiKDEMoYTL126r0t64b909HUD1w82FcDW448zFklytgeefr7SrTwNDRkeg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 873A71F000DB;
-	Sat, 19 Dec 2026 12:29:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797683377;
-	bh=c74Nbb9q9po+JoPT7oiImxHaGsNEfcsT5lTRiQDqjEk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Fhi7JEIB1C40zmQFEaYOo4397cvbeXWd9jJFnVXsY+5EoVKbsYEypSVXs0dXme1nR
-	 IPtu4rSDK0a4wCjEt2hqM1v1IaouqJzhpXxjBkt/eQnugxQUbv+JDEpIk+TDlzxfD4
-	 PLHY8SPgzMEBsNHTyibPOEIxvxlY9XdZrTIz0DVCVthASyMoEciVjkLkxkMYDaAMK0
-	 ioBtr06A5r3sG0yAiqopn0xwNfZqCpL3bA7XbuAyIgTPWL22uwrcCOwt+FdYBWZw7g
-	 Iw9Oq05wNnfo5BjILZ/dSN8bG4nPkxJeto0IuTeOQM2KI3pZaynfM73ybznDAusWNf
-	 esEp+2qjKz0rw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 148A655895;
-	Sat, 19 Dec 2026 12:29:36 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 12:29:34 +0000
-Subject: [PATCH RFC nf-next v4 2/2] selftests: netfilter: check source MAC
- changes on a bridged flow
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Unt1+Msz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797683707; x=1829219707;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=sioZpeczgwK8cCBZ5sfvcEoajDkkqGi+WVy8VfCFY3k=;
+  b=Unt1+MszQiG8oWH4wcwszi9NSnDeE4Pq9MNjvEjaduJeI8Zdd/XARzG1
+   hd7iS3IMqnTSqAag+8YatPIKMtvKegPp7FRQEqhpAiOZJ6iAn0YVnO7Kd
+   38nv5KhrYsDaeKdRKqmC68EUkoo6iEk5TnalLWRpYl2ij3tSkNMrSu5r6
+   ZkvkY1hmL00+sxa/bL1Cq20eFDqnGupU4PTBsCeR5ovSvAKPBB/23HKUY
+   INlHILnByzEw6p7mfGh2KezzwuE8Uod/DQacEBW/LEUjxHoHiETzJNdij
+   0RqhoZ/QhxIz/qWoHD5/49GDuycGr6A/u50j3EM7bdM/j6GvyNmtbHhAo
+   w==;
+X-CSE-ConnectionGUID: t1pypz0eT72nhSNKajek4g==
+X-CSE-MsgGUID: FCoJHkIWQHiSH77zUmuggw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6692678"
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
+   d="scan'208";a="6692678"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 04:34:59 -0800
+X-CSE-ConnectionGUID: d3jPKE8zRfeVJiFet4oyXg==
+X-CSE-MsgGUID: 0DUAIy91SOuwPPsr0u/PzA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
+   d="scan'208";a="18179391"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+  by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 04:34:58 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Sat, 19 Dec 2026 04:34:57 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Sat, 19 Dec 2026 04:34:57 -0800
+Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.56) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Sat, 19 Dec 2026 04:34:57 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GNOoO9KekWZyZ8b9+phw5Ou32Bds7VlG9QmmV7edpuzZKVqsehbRuQp58WHiNnplkIbaX0N3Orsgg3463cQGyN0Ynj+ygrCBvjhwhZKJrhZocZvqkWj8kqJ9n/aXG20UaOSo7papaGMnFYWNDpFk+ZjKvdRf0AZiJ47XnEEcYUV+Iw9gNDUs4Jyi7fKnPDtR7UOTAaL3e7Vm6k0z5l6zG5kzslHSX0LpLOc4YyOaM9lVjsKZNvc9LGC8sHw3DEGs6RFkShd4a9w2+ZpH5JNTfeOvq6xUZCBTSco2N2Qe+kRCfAaLtGlg6FL/TgDvrHtqQwxDyKHsiFAr01GoxcbSGg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=sioZpeczgwK8cCBZ5sfvcEoajDkkqGi+WVy8VfCFY3k=;
+ b=yfeuCMSx0SIt8IGnEAki8spGTwTtYw/HLNd5lMI/k4ESLIY8D3gkyagIDhrk04sUdAM63mOEY4diXbSiJ55ORQrmARr85Xv2X8PNP0aLYRu1J4Ut9dPnZ2FPf80obx+K9v7SWQgL/ir20W4JSLDMH5adOuezlsUMA1x7QolrFyhPhdERzlAyGyp8Z4TWNPGHTcbZh8IatJJneK8WwjqemZry0sgDkGvtdVDNnUtbICilpF+Mk5cnG3YdY6LKzNwsCFNWpPXnoM/T1VbTkdQzxyK9LSZsL46l2r0T7gBowWkKyibrd1dYC48EPdja0RYaof2wGx2w46Q2HLbbTrHKLA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from BL1PR11MB5493.namprd11.prod.outlook.com (2603:10b6:208:31f::5)
+ by SA1PR11MB8393.namprd11.prod.outlook.com (2603:10b6:806:373::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Sat, 19 Dec
+ 2026 12:34:53 +0000
+Received: from BL1PR11MB5493.namprd11.prod.outlook.com
+ ([fe80::6fb7:3e29:db28:7eb]) by BL1PR11MB5493.namprd11.prod.outlook.com
+ ([fe80::6fb7:3e29:db28:7eb%5]) with mapi id 15.21.0731.010; Sat, 19 Dec 2026
+ 12:34:52 +0000
+From: "Temerkhanov, Sergey" <sergey.temerkhanov@intel.com>
+To: Graeme Smecher <gsmecher@t0.technology>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>
+CC: "bpf@vger.kernel.org" <bpf@vger.kernel.org>, Daniel Borkmann
+	<daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, "Stanislav
+ Fomichev" <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>, "Alexei
+ Starovoitov" <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, "Jiri
+ Olsa" <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, "Paolo
+ Abeni" <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, "Simon
+ Horman" <horms@kernel.org>, Jesper Dangaard Brouer <hawk@kernel.org>,
+	"Karlsson, Magnus" <magnus.karlsson@intel.com>, "Fijalkowski, Maciej"
+	<maciej.fijalkowski@intel.com>, =?iso-8859-1?Q?Bj=F6rn_T=F6pel?=
+	<bjorn@kernel.org>, "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
+	"Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, "intel-wired-lan@lists.osuosl.org"
+	<intel-wired-lan@lists.osuosl.org>, Joshua Washington <joshwash@google.com>,
+	Harshitha Ramamurthy <hramamurthy@google.com>, Gerhard Engleder
+	<gerhard@engleder-embedded.com>, "Lobakin, Aleksander"
+	<aleksander.lobakin@intel.com>, "Ruinskiy, Dima" <dima.ruinskiy@intel.com>,
+	"Keller, Jacob E" <jacob.e.keller@intel.com>, Jeroen de Borst
+	<jeroendb@google.com>, Kurt Kanzenbach <kurt@linutronix.de>, "Praveen
+ Kaligineedi" <pkaligineedi@google.com>, Sriram Yagnaraman
+	<sriram.yagnaraman@ericsson.com>, MD Danish Anwar <danishanwar@ti.com>, Roger
+ Quadros <rogerq@kernel.org>, Meghana Malladi <m-malladi@ti.com>, David
+ Carlier <devnexen@gmail.com>, "linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, Lorenzo Bianconi
+	<lorenzo@kernel.org>, Ankit Garg <nktgrg@google.com>, Jordan Rhee
+	<jordanrhee@google.com>, Philippe Schenker <philippe.schenker@impulsing.ch>
+Subject: RE: [PATCH net v3 9/9] ixgbe: fix cleanup of multi-buffer XDP frames
+ on AF_XDP Tx rings
+Thread-Topic: [PATCH net v3 9/9] ixgbe: fix cleanup of multi-buffer XDP frames
+ on AF_XDP Tx rings
+Thread-Index: AQHdjy6qn3ArRpRr5UeUGKnaLt34GLdkRlLg
+Date: Sat, 19 Dec 2026 12:34:52 +0000
+Message-ID: <BL1PR11MB549322F3FC175FD676F531DC805B2@BL1PR11MB5493.namprd11.prod.outlook.com>
+References: <20261218202953.3275-11-gsmecher@t0.technology>
+ <20261218202953.3275-20-gsmecher@t0.technology>
+In-Reply-To: <20261218202953.3275-20-gsmecher@t0.technology>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: BL1PR11MB5493:EE_|SA1PR11MB8393:EE_
+x-ms-office365-filtering-correlation-id: 58d7fde5-f9be-4b08-ebc0-08df5dcc7afc
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|376014|7416014|23010399003|1800799024|38070700021|22082099003|18002099003|10067099003|261022105027099003|261009223027099003|261026140227099003|261028144727099003|56012099006|261026121527099003|11063799006|4143699003;
+x-microsoft-antispam-message-info: L0XMaAbjp7GWeDj7amtx5X2ZnEZoULqjTJWCAmQteEPizwgq/EeqzLKPivEHdjt7239otxEPJgs60ok3JoJub092rTqZb5HjrSBTSszj83JaUVoXu1W67KICTdGRD7mE0cQ1vhHBP25Pwq3JLgYRDfz14u6nuMW7TVvTvN+10t66WuKZ6H+Ig/5WDgCx0UiJ0Rxuq8hzwFXBf39drOXbQXWFJdQQKDMhgFbY4nTFIN/7Gi9FFC8AdLtPRag5JzgqbBBquD70f6vZI7aehUzRspMzTp+R8h5SQBr9SkDjH8Ps4lOFaClV2xscJKIRA69N5p6zKn7jdxFdYXHpm6v6HYBhWbQvvmHrHeDtFyL8EsOKc21JJwt6YZr9pfycsbCg56pSFpyuyLi8E1bO9x24WYMn/7XizYqPcaFQ9ynk73HIf+Io2gSaIsPYDv1bZlqwIWxaNLqPFgMz75NztHuFz0u/Fr96Hr1sWmT8xagWtshWtVZGqXtr1u9XdU2vCD2BzIuzw7BsaBOPvJZqk/pn2mf6kUG1gZNsmAe89p6Q69Dx3v3Dkt6COGEh2geMkfn7Z8vzrrl95enz1ha/e+Z9FIwCpWxY5Kmc/MHaru25UWtsCa1DEBmxVJBrVwK9s3a6vjVbs6+954fCfkwIYmXFCCIqI1kPiTuOd5ikBEBLepNkDb+fb39kBPBKc8Z28THZAL9qPb74+Ohe+dFYs+BzLOpiBBIGYRTBLrqdiddK8ow=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR11MB5493.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(23010399003)(1800799024)(38070700021)(22082099003)(18002099003)(10067099003)(261022105027099003)(261009223027099003)(261026140227099003)(261028144727099003)(56012099006)(261026121527099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?f3UP0IIi2IYj9okvsdS4rBewEf7k2hoZgLs74LPGYAPl3NWf5rh34kvULj?=
+ =?iso-8859-1?Q?IXKLyjIbUCQ9y67C1kc0dsdY7FEKDChtmYcTF0C8axpd7tP2OHEtsuNOVS?=
+ =?iso-8859-1?Q?MpY0Nd5s8qd7CrGcyef/iNPWYUkwLV7X2GKyy3/vF+69ZaDODBZhWeMbBn?=
+ =?iso-8859-1?Q?mItzhd2zBb9sJhfYPka7RUrT2BaLWiYn6I+gL6A6BkkExdGO41vr9cqdoe?=
+ =?iso-8859-1?Q?A1puYMfhhLQwXd/0I7qh0wj3npjGRXB5cVcQk4yiee3QW4FjElbW6JCoFR?=
+ =?iso-8859-1?Q?w+uAHl6/lshhGc1TLEIRnEdsOptHqok+F8xpEFeBljt0ZdphIv5Map1u+j?=
+ =?iso-8859-1?Q?Ykvvr3T22hGCx8C0tLNybjTidalu9ZiSL4K05/DcWNPgNPHRNHh1Z6u7B5?=
+ =?iso-8859-1?Q?QsD1lWbLKyBkZJfgWBQctKiIY0SLgc3gHQvyMAblYaHV3SwSJ3K5fFbTGx?=
+ =?iso-8859-1?Q?XkzhRkvu6mt0gQvtJJ9jAZmAzdeigIS0RafTDIGrgyn4MVpuQk8N6BNf0q?=
+ =?iso-8859-1?Q?ywhScwOvzMbdsVVUG5dRCxyHh7hgGxtkVemsvOZ7uXIUVAELhe82TLeiNC?=
+ =?iso-8859-1?Q?QjNJBokOpzGpZRkYwQVhhgP6HywwMPeNoO+sW3ea3a+A+FGccIYZv4bV8n?=
+ =?iso-8859-1?Q?q2/9Ii5Kr3kKIjWKzhOclOVzdk97WvTVKIz8p6X/H/YFVSW+wn7p0AGiMF?=
+ =?iso-8859-1?Q?de48pygv4JSp9DN0L7ndLH+9tIXULAUgnP2pQAZwnJwww6s66vSIXGl7gx?=
+ =?iso-8859-1?Q?VPh7V90fWY3IMRq0IU7JyGVPCKVRuMAVPRXNUBDwT/D6/SqHsXQpwAON/r?=
+ =?iso-8859-1?Q?nc6fgX1gNIx8YSvbCf7jEfcbzKBBsPLILJi/8g0vLnsenocVO33gzhkvze?=
+ =?iso-8859-1?Q?extT0ZVAncGnCA+YsJDRDWvySqaHkpGJS50CGz1uK/DdnwSk1hYnXIpnDu?=
+ =?iso-8859-1?Q?aBQaX/3/jKYSTMKogLf45ceKGEaNgVi3NCDh5lWxzTO1pf7fdC/utTJA6j?=
+ =?iso-8859-1?Q?oXhUUFlaO37Xk+bJRRgMOpwBzU4s8/HkG3IljqQb6nYHPzQ2xC+TgHFize?=
+ =?iso-8859-1?Q?fOnXNM+LOCmpW3OY+iJIaoCvTSa0JBfKibtnulNfAlXPlpRN1dJlv/e3m4?=
+ =?iso-8859-1?Q?RvGNdN1Gf1K8vmHbS01O8dodFTEKIATzj+AqLFRfDFEsoGJGap5jTZQJKn?=
+ =?iso-8859-1?Q?NK4I+Mqbsu71tWc2UkJmAXm7z5NJN90HGJf57Vr2f0W68OINFoPNq/ROiD?=
+ =?iso-8859-1?Q?DAXyGfyKpTvZVeFylty7+LCnzJ49KwjcKnEQaQxdY05yjKaqJrcueRsdEr?=
+ =?iso-8859-1?Q?BqFOPliIFFv5VheuML992ind4HuWi8bQmJr0wfuyfVJUCEE2l0aSW4Ce9A?=
+ =?iso-8859-1?Q?x05joXvMPrdresKFRhcBP3kiVrDy156mTxmBQ/pbfDgNPNqm0RscsiPE0/?=
+ =?iso-8859-1?Q?r4fO+3iTUVzud+al8iaw6XU65h8Ruu8jC3ilPc1NhCD4rmnivptnNED25w?=
+ =?iso-8859-1?Q?6pCDTS2DQS68PP4Td9k4h8G2GNVEzN8MPL38d6gImFhzCxbAJf2A3JlecT?=
+ =?iso-8859-1?Q?Y+Xfr/9z777VP51tqgZr5iUXyc9BBC5+nocWdRHORH5D/A0jBFB/Dw6EqO?=
+ =?iso-8859-1?Q?DG81RPWIVkhd5No/diQ6RJJWGkhOZNUB2PyYXCliMbHcq0PPxDjm/Iq9pi?=
+ =?iso-8859-1?Q?4/yzaZ+kAVpFSrT16dnB+obXQS9NUtRbiSbPIeU2UaPYS9RQe4HXZQCOUk?=
+ =?iso-8859-1?Q?sIeNK3WH7wWFgr7Otcnlb/1Lh0dfaM5LyB7/KHNSor2p43G7JWV743aEPS?=
+ =?iso-8859-1?Q?s0IONieiIA=3D=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,195 +207,85 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-mt7620-nf-flowtable-mac-submit-20261209-v4-2-2a13a3149ca8@gmail.com>
-References: <20261219-mt7620-nf-flowtable-mac-submit-20261209-v4-0-2a13a3149ca8@gmail.com>
-In-Reply-To: <20261219-mt7620-nf-flowtable-mac-submit-20261209-v4-0-2a13a3149ca8@gmail.com>
-To: netfilter-devel@vger.kernel.org, 
- Pablo Neira Ayuso <pablo@netfilter.org>, 
- Willem de Bruijn <willemb@google.com>
-Cc: Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
- coreteam@netfilter.org, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
- netdev@vger.kernel.org, Shuah Khan <shuah@kernel.org>, 
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797683374; l=5083;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=EedS3mzKIVG64h6snGPM2X8bHB4Ki2lhRlCiGbTmYuM=;
- b=0/UK67egdLH5W3G8yzPQAAM8Ir0zFnuvmvDlhPpXIWRgKYs7aS8cabJiYugHeI8g5YfdhWWis
- D35cURpSc2BCEahXSrKq0xHg5rmqD+abhA4IJ6kOFVZ/EGTmFznuY9U
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
-Content-Transfer-Encoding: 7bit
+X-Exchange-RoutingPolicyChecked: Rkcj5GFoWF+TKD4RMmnpXUUS8Cxk91rBw26etZ/Pgeuxb6mj8fpGSSiMZn3YVlciD+rYYUoAJyoD6YkrTnAACryWHnVBO1QwCrU5fvFWK5xDxSea3KYcxkgRVNv033tLZJhhw74NVt9J8VfpQlgboNcr7kI/CEmcXkcooqViQ/4/lfLzls+oyIgChzlgzi2O9bhpGRufbDPEj3UExx2leXYEl4ZBeq7tL4Fogss7VeUqO0Vz4VsbGGkxSf7A3IW6q1ZsqMcCd+jwVO37ADRCVZt+ajaO9GKW46Vl46cy+GatXXSQnQaN4gaXtI0U2JlnARCeuFhkHIGkYqPjgpcdmg==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR11MB5493.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 58d7fde5-f9be-4b08-ebc0-08df5dcc7afc
+X-MS-Exchange-CrossTenant-originalarrivaltime: 19 Dec 2026 12:34:52.7936
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: XLfrDyzBrEWs3isc364Vz9H5r7gjpw50wUKfZMLlKfkkaWZ4nAvPByaPrqcSEZoTWaj1R1H84wcdKCCoHE9yy7iRPCsvkFfYHMtBMGAw/BE=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR11MB8393
+X-OriginatorOrg: intel.com
 
-From: Gleb Pesin <dormancygrace@gmail.com>
 
-Add the bridged source address regression to nft_flowtable.sh. Route a
-TCP stream through two bridges and change one bridge address while the
-connection is offloaded. Update the peer neighbour entry, then check
-the Ethernet source address at the receiver and the forwarding counter
-on the router. Both directions use direct transmit so a cached dst in
-the opposite direction cannot conceal the bug.
 
-The old source address counter continues growing on the unpatched
-kernel. It stops with the fix, while the new address counter grows.
-Use the existing test script and avoid a conntrack userspace dependency.
-OpenAI Codex (GPT-6) assisted with the test and QEMU runs.
+> -----Original Message-----
+> From: Graeme Smecher <gsmecher@t0.technology>
+...
+> Subject: [PATCH net v3 9/9] ixgbe: fix cleanup of multi-buffer XDP frames=
+ on
+> AF_XDP Tx rings
+>=20
+> An XDP frame with frags uses one descriptor per buffer, and only the last=
+ one
+> has the RS bit. The cleanup for rings with an AF_XDP socket frees the fra=
+me
+> when the first one is done, and treats the others as AF_XDP
+> descriptors: it reports bogus completions to userspace, and never unmaps =
+the
+> frags.
+...
+> +static u16 ixgbe_clean_xdp_tx_frame(struct ixgbe_ring *tx_ring, u16
+> +ntc)
+>  {
+> -	xdp_return_frame(tx_bi->xdpf);
+> -	dma_unmap_single(tx_ring->dev,
+> -			 dma_unmap_addr(tx_bi, dma),
+> -			 dma_unmap_len(tx_bi, len), DMA_TO_DEVICE);
+> -	dma_unmap_len_set(tx_bi, len, 0);
+> +	struct ixgbe_tx_buffer *tx_bi =3D &tx_ring->tx_buffer_info[ntc];
+> +	union ixgbe_adv_tx_desc *eop_desc =3D tx_bi->next_to_watch;
+> +	struct xdp_frame *xdpf =3D tx_bi->xdpf;
+> +	union ixgbe_adv_tx_desc *tx_desc;
+> +
+> +	tx_bi->xdpf =3D NULL;
+> +	tx_bi->next_to_watch =3D NULL;
 
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
- .../selftests/net/netfilter/nft_flowtable.sh       | 128 +++++++++++++++++++++
- 1 file changed, 128 insertions(+)
+It might be worth checking whether these NULL stores can become visible lat=
+er than the values for the same slot
+that ixgbe_xmit_xdp_ring() has republished. On some platforms the next_to_c=
+lean store (a plain store at the end
+of ixgbe_clean_xdp_tx_irq()/plain load in ixgbe_desc_unused()) may apparent=
+ly become visible to another CPU
+before those NULL stores are.
 
-diff --git a/tools/testing/selftests/net/netfilter/nft_flowtable.sh b/tools/testing/selftests/net/netfilter/nft_flowtable.sh
-index 449c518bd947..b062d735a480 100755
---- a/tools/testing/selftests/net/netfilter/nft_flowtable.sh
-+++ b/tools/testing/selftests/net/netfilter/nft_flowtable.sh
-@@ -29,6 +29,134 @@ log_netns=$(sysctl -n net.netfilter.nf_log_all_netns)
- checktool "nft --version" "run test without nft tool"
- checktool "socat -h" "run test without socat"
- 
-+# Both paths must use direct transmit. A cached dst in the opposite
-+# direction could otherwise invalidate the flow on a route change.
-+test_bridge_source_mac()
-+(
-+	set -e
-+	local old=02:00:00:10:00:01
-+	local new=02:00:00:10:00:02
-+
-+	local client="" server="" router=""
-+	setup_ns client server router || exit $?
-+	trap cleanup_all_ns EXIT
-+
-+	skip()
-+	{
-+		echo "SKIP: $*"
-+		exit "$ksft_skip"
-+	}
-+
-+	setup_link()
-+	{
-+		local ns=$1 i=$2 mac=$3
-+
-+		ip link add "port$i" netns "$router" type veth peer name eth0 \
-+			netns "$ns" || skip "cannot create veth pair"
-+		ip -n "$ns" link set eth0 up
-+		ip -n "$ns" addr add "10.0.$i.2/24" dev eth0
-+		ip -n "$ns" route add default via "10.0.$i.1"
-+		ip -n "$router" link add "br$i" address "$mac" type bridge ||
-+			skip "cannot create bridge"
-+		ip -n "$router" link set "port$i" master "br$i"
-+		ip -n "$router" link set "port$i" up
-+		ip -n "$router" addr add "10.0.$i.1/24" dev "br$i"
-+		ip -n "$router" link set "br$i" up
-+	}
-+
-+	packets()
-+	{
-+		ip netns exec "$client" nft list counter ip test "$1" |
-+			awk '/packets/ { print $2 }'
-+	}
-+
-+	setup_link "$client" 1 "$old"
-+	setup_link "$server" 2 02:00:00:20:00:01
-+	ip netns exec "$router" sysctl -qw net.ipv4.ip_forward=1
-+	ip netns exec "$client" ping -c 1 -W 2 10.0.2.2 >/dev/null
-+
-+	ip netns exec "$router" nft -f - <<-RULES || skip "cannot set up flowtable"
-+	table ip test {
-+		counter slow {}
-+		flowtable ft {
-+			hook ingress priority 0
-+			devices = { port1, port2 }
-+		}
-+		chain transit {
-+			type filter hook forward priority 0
-+			meta l4proto tcp counter name slow flow add @ft
-+		}
-+	}
-+	RULES
-+
-+	ip netns exec "$client" nft -f - <<-RULES || skip "cannot set up MAC counters"
-+	table ip test {
-+		counter before {}
-+		counter after {}
-+		chain input {
-+			type filter hook input priority 0
-+			tcp dport 12345 ether saddr $old counter name before
-+			tcp dport 12345 ether saddr $new counter name after
-+		}
-+	}
-+	RULES
-+
-+	ip netns exec "$client" socat -u TCP4-LISTEN:12345 OPEN:/dev/null &
-+	wait_local_port_listen "$client" 12345 tcp
-+	ip netns exec "$server" sh -c '
-+		while printf "%4096s" x; do sleep 0.05; done
-+	' | ip netns exec "$server" socat -u STDIN TCP4:10.0.1.2:12345 &
-+
-+	# shellcheck disable=SC2329 # called by the wait helper
-+	slow_packets()
-+	{
-+		ip netns exec "$router" nft list counter ip test slow |
-+			awk '/packets/ { print $2 }'
-+	}
-+
-+	# A growing receiver counter with no new forwarded packets in the
-+	# slow path demonstrates offload without relying on conntrack-tools.
-+	# shellcheck disable=SC2329 # called by the wait helper
-+	offloaded()
-+	{
-+		local start
-+
-+		start=$(slow_packets) || return 1
-+		[ -n "$start" ] &&
-+			slowwait_for_counter 2 5 packets "$1" >/dev/null &&
-+			[ "$(slow_packets)" = "$start" ]
-+	}
-+
-+	if ! slowwait 10 offloaded before; then
-+		echo "FAIL: no offloaded traffic with the initial source MAC"
-+		exit 1
-+	fi
-+
-+	ip -n "$router" link set br1 address "$new"
-+	ip -n "$client" neigh replace 10.0.1.1 lladdr "$new" nud permanent dev eth0
-+
-+	if ! slowwait 10 offloaded after; then
-+		echo "FAIL: no offloaded traffic with the new source MAC"
-+		exit 1
-+	fi
-+
-+	last=$(packets before)
-+	if ! slowwait_for_counter 5 5 packets after >/dev/null ||
-+	   [ "$(packets before)" != "$last" ]; then
-+		echo "FAIL: stale source MAC after flow replacement"
-+		exit 1
-+	fi
-+	echo "PASS: offloaded TCP flow uses the new bridge source MAC"
-+)
-+
-+if [ "$#" -eq 0 ]; then
-+	test_bridge_source_mac
-+	rc=$?
-+	if [ "$rc" -ne 0 ] && [ "$rc" -ne "$ksft_skip" ]; then
-+		exit "$rc"
-+	fi
-+fi
-+
- setup_ns ns1 ns2 nsr1 nsr2
- 
- cleanup() {
+A frame >=3D 2 descriptors long is reusable as soon as next_to_clean advanc=
+es past it, and ixgbe_desc_unused() then
+reports m-1 free descriptors, enough for a new frame. ixgbe_xmit_xdp_ring()=
+ may refill the head slot immediately
+after the next_to_clean store then.
 
--- 
-2.53.0
-
+> +
+> +	do {
+> +		tx_bi =3D &tx_ring->tx_buffer_info[ntc];
+> +		tx_desc =3D IXGBE_TX_DESC(tx_ring, ntc);
+> +
+> +		dma_unmap_single(tx_ring->dev,
+> +				 dma_unmap_addr(tx_bi, dma),
+> +				 dma_unmap_len(tx_bi, len),
+> DMA_TO_DEVICE);
+> +		dma_unmap_len_set(tx_bi, len, 0);
+> +
+> +		if (++ntc =3D=3D tx_ring->count)
+> +			ntc =3D 0;
+> +	} while (tx_desc !=3D eop_desc);
+> +
+> +	xdp_return_frame(xdpf);
+> +
+> +	return ntc;
+>  }
+>=20
 
