@@ -1,103 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797668432;
-	b=F/ZfixG3RDuGblKi4ekf+UluLergmoOwKk73Xrzc9vLov+c1x3q/i5mF4JORQDv66h/z
-	 nHzT+C6qZag11S+rYW7KNp52xxTF7NJUSw95qsmmkuZ0pGSWz+P4vEIPAszP68UBYjDY5
-	 Snp2YSaqkwX98EIWIFMHYfqFczclPccdX+P7mtsuW6i62rHumWwyIBPsjsp41ybP6C46H
-	 m/stKIJNPvMrCE7Z7Ffl913T2T7ssNE4SdNJyNmI3Jf6Y+SWKe2dFQLpCIipa9FRzyzA9
-	 kBXynoAuMGqoFAEANLfbrucCxSq90F7z/Lgs92ZKoIJO2RtluqQcUXHyi53geblvDZA==
+	t=1797668455;
+	b=cnePvfQyYSqNFg6lL1v3X0SdACGGXB9ahSU/y2rI1XUT0SCpAmcXMzBE31Z9wXfBE3lS
+	 MByeqi1MKPSDMLDNlXwF12eL3C7SZFqD9GCMIV9zD1TT9LmNfqNKRTD46gZg16sJzqtTe
+	 K1JoQVuK4PA42ieOZUihRASS0K1sQGSZnjU5qNI0YGcANJPjcH6wE3S3Hqixp4RZq/yHG
+	 cpz9j6ia1HcphCGxRn9vnoDNRtyJvu/9Us42YSjaOaH96b3iTgCwbg0nrP2fQ8A0R+5aF
+	 RZOLI7rTq91hfM2pEqYUTAml2KxLtbzGL68j8+ewlIh5YbrWYoQ+YX4k/In09wY8r3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797668432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797668455;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ueHmD94vldVBGFhH6UUzfvYsaqMftOxaFbH5GacN69o=;
-	b=OlW9aSf/5qaySqZmYtSXvBZW6CKn7FqpXs8viEO/cEoIo7qOlZniwXXTK277ON/Vg4iK
-	 UGzg0FAYk9obtgI+Syxh032iB6cFkZT8X32ozOMn99Px2bBmSRYq35ldD8ZqQJNT9H5ay
-	 1srF2OZUakJJ5OW8R0qLPjwNMCvZRSWTHxf8uYZNx6fV55XHwhDyz9+swb1TQh36pf1XK
-	 WKFnYVNEoYWffAYcXVMKevECguV/IhaAHcJIWrCu5xlWS5RoLqxKXtuenrG6U9EIXyS84
-	 2KkWG9n2u14zndixh0V6NDDia/u8aKSmeXNP54WsAm/gy5IuSs1dFG9xQIYqoq5QHfA==
+	bh=UsORHcCefcHqD/f1BmeQwNdinJWrkQVHtpQuIJjZmYk=;
+	b=L8pytYHdsDzUg+ejj9hWOZF5sX17E3+gLJTpz/Cfb1BPQaGd2HE6I6BnWi2665mHMifb
+	 HEY+qi5McG0EtoD32qKHlAKq+uUkL42xfRfX+MGAdxh6/VNEUBtEQYDnM4mUgXZ9Msor7
+	 LIcapvVN+mOVILuBEMZzIEdjx9uE+AlXUftC4diZnDXX7vKWJv1M5ZAvCTA0BpysKyxkr
+	 FCTsz/n5qWeMpjF+rQ0Zw/5qv2ZYMM5bx8SNnwl7wcXJdy9suD3lo1IKGtAM6xWRTFTkJ
+	 3of7ekH2L/F5EJwTvSukM32REI62undqWBtxweQ4CLqwT7nZS10I6mAG3en5FhqSC0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nj7EZTy+;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZlrWUKj5;
+	arc=none smtp.remote-ip=74.125.227.136
+Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 029B0606A331
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 08:20:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 029B0606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F258F606A331
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 08:20:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F258F606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nj7EZTy+
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38aa3c6e5fcso4805eec.1
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 00:20:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZlrWUKj5
+Received: by mail-pj2-f8.google.com with SMTP id 98e67ed59e1d1-3b997ce4123so775161a91.1
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 00:20:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797668431; x=1798273231; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ueHmD94vldVBGFhH6UUzfvYsaqMftOxaFbH5GacN69o=;
-        b=Nj7EZTy+p3tuDK7ix2/v4j05lRBkWXNHUaqP4+NCJpzOAtbzVI0i1YC90dSCS+3EwR
-         T9qLN2E8Hn7qiT1rYmEtvGLyWioi962F50b/c+xErkb0pWtscRcD9krmqhneRQoJWV6h
-         zcEPOvAiZISe6nBiLQgNrddemN3woGLATxpHt0eX9CZzsAGNr3XVHrp0lntt6O1Vb4hO
-         HB0BDRROR/3eiBu4d2Zq2aKhMOvF+Mx1OKuirmzaTbzFHBgQE9urN3b63eiVlQU8qr1P
-         AtnoH3Fh5I5HKwTmROq494XHrQ62lZ9egi9u5RZ1s7cAcintjmbfrkAo6Z/niLBaQWfM
-         0AFA==
+        d=gmail.com; s=20260707; t=1797668454; x=1798273254; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UsORHcCefcHqD/f1BmeQwNdinJWrkQVHtpQuIJjZmYk=;
+        b=ZlrWUKj54FgLgVFNJyDSYvWQbz5fZ//FF8b6CMNSImPb67St9qs7Lj03pyhc/Ln5sc
+         ACWwhNHK9PX6FH7ICkVjFHOzrK6ia+0x8CER2BHYM9PecTdwlDVlrcp00ACx7Q35yG7Y
+         gjB469cAMgevdWQI7p97oHaHKP7Y/6TA+gD8PGI74kxKHA/5b+EUQars4rUjSB5OzKF4
+         4xu5Xg/om9UTLgEPwXVzlQBOW7p4PMYJlwfobWt3qm+WmKspFvOOZWq4jrXOFVad5aGY
+         HX8k6v5453E66DnihIdfWsC40vBwSQWUBH9kvzy1YEQI7IMTGGr4EpfLy8ST/OVlQfLB
+         C3wQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797668431; x=1798273231;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ueHmD94vldVBGFhH6UUzfvYsaqMftOxaFbH5GacN69o=;
-        b=ZNTxuYjr0RroxsqBfH0e68U2y16nP0Qrvt00vI4zVx0OnWwffTriw92qe8L+pgkHTE
-         p4YM94aVtnWP8SWqDk0InEz6E3f2qTZLYGI3i55qF9LSbeus7T24RuOw54FPj/GdrvMN
-         WIMMwUCEEyU/bquPgYYJ1IjEkgBhwf2G+c7olwA+ZUj6cqtxaA70WtzDQrQg2I1f4UV3
-         gL63UNLvom7siB1oZPAJTP252Diwv1E5A8PPcF42/8dpM1jN7Z9aNPYIGvVO/17zmAbE
-         nQB/zVOAa+AWLGZP+nmEWBpNijcc00uQ4myN5DNsgSAsOPU/8GxSlK5Genm/qigN8qle
-         JspQ==
-X-Gm-Message-State: AB4q+uGK0DrF64P2CkSQttYKAYVKAgEo9CQnz9QpFKcxsJl83p+MD4QV
-	pt6xyRE47+nu7tahJz5Q+edRsG4SoR/PiDkIsGGUHViGNhOhDlABpPFi7aGZBM5AIPE=
-X-Gm-Gg: AZFdTZeKolz9k6J8bHvhqs39kE7puTgKXbfWwoYeIlA4Bq7297qNwng4ptgk54ze6wG
-	DG4UDh/9UDA9HwMhRlgwgIRFCs6EjcKY/SbZFhFrdwrJpwvkVUSgzzeK7q40EDih9QrVpkQo/Dy
-	Lc2Q1IUbmLOlWumk7Hl0qNDHnQafCLVV04tORg32aLAAP6IeR+JGAwjXpRePDie7KkT+XYzSp+2
-	oqenEdsfLa4yRWU/4MkblrNKDG2Quh4pB3oCT0ceHpfmoFuKlZN8vmSC/2gpYdJgfreqkONnuyw
-	nP3etVNu3b9F62ol+OKjEw1diUyPmCbL42ouc+UJjpeXg26awrUvqtDmDh/YQDRbFxy1M1KPbQ/
-	Dm+aO9ciwCtu9SS+r3FZVEgY0y9gjj5hmjPylVmozvS6FwlUIZ2pYRyDkfo87OylN6NvIKLkjCu
-	+gyhmWhYBQ6oeGL10fGfivhp5zhOD7gELazvfnBBTe1TM3pjR+gEhboLGRchH8WJLDB8fOVVkgS
-	ZnJym/wm5iWRvfCPHVOWJl/YPZu+Lx6sHxo4QGLviXEDaDx8S3FdYuJA0SmTrlO+tSGI+w48Ffk
-	Cx3cYTUnvcvsUVxAdScF3yoz5kxpbSYL2/6W/vVK3iFB8I7J5Q+Wp5YV8Ne3jru0lQiG02hYSt2
-	Mbws4/NDHGEOQqY4KaQHhaCQMTBZlLOomlIpbDvY0Ntl8A+KnL+dgdH3qp8MeE9l9MbWwdi3zfb
-	j37O5kn6+C/sITt0I24fjHCBor9MLRjp7UP82cCWY=
-X-Received: by 2002:a05:7300:1495:b0:386:a7f2:88e2 with SMTP id 5a478bee46e88-38a9a5111abmr1556460eec.23.1797668430970;
-        Sat, 19 Dec 2026 00:20:30 -0800 (PST)
-Received: from Mac.net (198-27-228-154.fiber.dynamic.sonic.net. [198.27.228.154])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a30051csm3842760eec.5.2026.12.19.00.20.29
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 19 Dec 2026 00:20:30 -0800 (PST)
-From: Ahmad Byagowi <ahmadexp@gmail.com>
-To: netdev@vger.kernel.org
-Cc: willemb@google.com,
-	horms@kernel.org,
+        d=1e100.net; s=20260707; t=1797668454; x=1798273254;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UsORHcCefcHqD/f1BmeQwNdinJWrkQVHtpQuIJjZmYk=;
+        b=vBGmJyJGmCMvImd5NhIY11BKOHohELdixC3stWEDgfBoFokALClNRkJ1M8EK4cp9/W
+         lURNoObvzyOZQmMy2hO71iRle+6MMXT16J4scKGGpy57/e33E8Fv6ELPCuzod2OfOO8N
+         aFVxeUf3pw0FFBp+JdOxFp6ElXRfdWN3X5Xlk9674V/S1So7zbjjcWxsNCoNQ+/9de+g
+         jTS6akcdYUuZ2gIo4lAZdxHlAvlO8uwJ5ltmzrXFXGPGr739iY0f+lg6XDWcTr5T5rUC
+         rEi4HY2twIVH90hk7jaPP+fR3aZUyzZYHkrZTMhyoRzFOg/8/kingjXGy4zyQZMQQnvV
+         UeWw==
+X-Forwarded-Encrypted: i=1; AL+hErFbJA88iQYuWcJpBT1hWuggP+78RUIxG3Rab3gtEZFI8gupfz6s5sAn424lq71PuK32CUIGBN8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBy1refJY3wcpE/fmJdCSL/EbyucNcpwFXT7N1tNqPmD1+HKrS
+	f4k422uveuZxDodya+KqgU2BTbwnnwsAnmh0pWB4xdrn4Ow1eUOZLjZH
+X-Gm-Gg: AZFdTZeAznn4ES6yO6yIUZllJE17dDvpFPjTTve5wv7IKyD6BV3pFNN9TeRc5YhVe0d
+	2HiU527bEu5bMhX3A3dZBYHuj0zOJYENuQa5oDSBd+Es3nOoAGfv2i1VOWE2P0qf3UwT3d+UyNV
+	lx4vGnuHb4QtUMZ/QKjksrI/y8PUDA1akGjR6rArKKCPZphBYHYBppgiu0FCC30O99XDGQ5WcsU
+	0/EmoCS9NIG4dPVgLMtt/ODya4uNsUjugBx8m+pt1o27ctJk0K6/PrX/Cg2XunxCgw9Wv+8PZ7S
+	eoL3VDV0MbDRREyi7H8H1xpqxJXlJvZWhDpbhq8E1VTu0Ooprk3tqKa7aXJXF2/AytQH36gGsgo
+	8JedZ4W2Bj9hTifg0m86US4cJ9zBXOMHr9PPbwMB+eKntzmf1HR02fXGmtLxev14S+AZC6Vqyf+
+	N+2V40+i0v+xZqUe/QH++D+dlFuUkmw8fXUudcfcM2VHFpXPH07TjjdhFldQBQ1AfshFssXGDux
+	92/x8K/mCWGCyPtlpx7UPDxgD9A4qDZe5tkFFdlJ3uERr+nXW4759MmI0lwAYGhaj36VktdzCf/
+	XsAuJFAUVzFpJy5eQ5oFIF/PU+sURtKcvL3OtL9b2XFTmxTjoiaJHhTO738oJnrJ7PWhn8mDIFZ
+	bZeDN
+X-Received: by 2002:a05:6a20:7490:b0:428:34f8:a58 with SMTP id adf61e73a8af0-42cb3a93921mr1221343637.2.1797668454302;
+        Sat, 19 Dec 2026 00:20:54 -0800 (PST)
+Received: from amax.cluster.local ([115.233.223.43])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d142a3dsm942042a12.12.2026.12.19.00.20.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 00:20:54 -0800 (PST)
+From: l1za0.sec@gmail.com
+To: joshwash@google.com,
+	hramamurthy@google.com,
 	andrew+netdev@lunn.ch,
 	davem@davemloft.net,
 	edumazet@kernel.org,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	richardcochran@gmail.com,
-	rmk+kernel@armlinux.org.uk,
-	vadim.fedorenko@linux.dev,
-	vladimir.oltean@nxp.com
-Subject: [PATCH net v7 RESEND 2/2] ptp: shut down enabled unassigned EXTTS channels on unregister
-Date: Sat, 19 Dec 2026 00:20:26 -0800
-Message-ID: <timecard-ptp-core-v7-resend-2-6bad78c9-ahmadexp@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <timecard-ptp-core-v7-resend-0-6bad78c9-ahmadexp@gmail.com>
-References: <timecard-ptp-core-v7-resend-0-6bad78c9-ahmadexp@gmail.com>
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com
+Cc: sdf@fomichev.me,
+	jordanrhee@google.com,
+	nktgrg@google.com,
+	kees@kernel.org,
+	eddiephillips@google.com,
+	maolson@google.com,
+	jeroendb@google.com,
+	willemb@google.com,
+	pkaligineedi@google.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	Haocheng Yu <l1za0.sec@gmail.com>,
+	Yihe Zhang <l1zao@zju.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] gve: free XSK buffer when DQO redirect fails
+Date: Sat, 19 Dec 2026 16:20:30 +0800
+Message-Id: <20261219082030.725312-1-l1za0.sec@gmail.com>
+X-Mailer: git-send-email 2.30.2
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,210 +120,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-EXTTS requests can enable a channel without an assigned pin. The
-unregister path only disables assigned EXTTS pins, so an enabled
-unassigned channel can remain armed when resources are released.
+From: Haocheng Yu <l1za0.sec@gmail.com>
 
-Track successful ioctl and sysfs enables under pincfg_mux. Clear the
-bit on successful disable, including when changing a pin assignment.
-On unregister keep the existing assigned-pin cleanup and send one
-disable for each tracked channel, before disabling PPS. Do not send
-requests to unassigned channels that were never enabled. This avoids
-calling drivers that can change the pin mux on an EXTTS disable.
+A failed redirect leaves ownership of the XSK buffer with the driver.
+Returning only the buffer-state descriptor leaks the UMEM frame and
+eventually starves the receive queue. Free the frame on redirect failure.
+Keep XDP_TX error handling unchanged because it has separate ownership
+and conversion failure cleanup.
 
-The calls still follow POSIX clock unregister and precede PPS source
-release. This patch does not change any driver or any pin assignment.
-
-Developed with coding-assistant support using the v5 and v6 review.
-
-Fixes: a60fc3294a37 ("ptp: rework ptp_clock_unregister() to disable events")
-Link: https://lore.kernel.org/r/179579937848.3135.14198689317939903929@kernel.org
-Signed-off-by: Ahmad Byagowi <ahmadexp@gmail.com>
+Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+Fixes: c1fffc5d66a7 ("gve: implement DQO RX datapath and control path for AF_XDP zero-copy")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
 ---
- drivers/ptp/ptp_chardev.c | 53 +++++++++++++++++++++++++++++++--------
- drivers/ptp/ptp_clock.c   | 11 ++++++++
- drivers/ptp/ptp_private.h |  7 +++++-
- drivers/ptp/ptp_sysfs.c   |  2 +-
- 4 files changed, 61 insertions(+), 12 deletions(-)
+ drivers/net/ethernet/google/gve/gve_rx_dqo.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/ptp/ptp_chardev.c b/drivers/ptp/ptp_chardev.c
-index f63b45f5ee6a..b2e198c65e7e 100644
---- a/drivers/ptp/ptp_chardev.c
-+++ b/drivers/ptp/ptp_chardev.c
-@@ -17,9 +17,28 @@
- 
- #include "ptp_private.h"
- 
--static int ptp_disable_pinfunc(struct ptp_clock_info *ops,
-+int ptp_extts_enable(struct ptp_clock *ptp, struct ptp_clock_request *req,
-+		     bool enable)
-+{
-+	struct ptp_clock_info *info = ptp->info;
-+	unsigned int chan = req->extts.index;
-+	int err;
-+
-+	lockdep_assert_held(&ptp->pincfg_mux);
-+	if (info->n_ext_ts <= 0 || chan >= info->n_ext_ts)
-+		return -EINVAL;
-+
-+	err = info->enable(info, req, enable);
-+	if (!err)
-+		__assign_bit(chan, ptp->extts_enabled, enable);
-+
-+	return err;
-+}
-+
-+static int ptp_disable_pinfunc(struct ptp_clock *ptp,
- 			       enum ptp_pin_function func, unsigned int chan)
- {
-+	struct ptp_clock_info *ops = ptp->info;
- 	struct ptp_clock_request rq;
- 	int err = 0;
- 
-@@ -31,7 +50,7 @@ static int ptp_disable_pinfunc(struct ptp_clock_info *ops,
- 	case PTP_PF_EXTTS:
- 		rq.type = PTP_CLK_REQ_EXTTS;
- 		rq.extts.index = chan;
--		err = ops->enable(ops, &rq, 0);
-+		err = ptp_extts_enable(ptp, &rq, false);
+diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+--- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
++++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+@@ -687,8 +687,10 @@
+ 			goto err;
  		break;
- 	case PTP_PF_PEROUT:
- 		rq.type = PTP_CLK_REQ_PEROUT;
-@@ -50,14 +69,28 @@ static int ptp_disable_pinfunc(struct ptp_clock_info *ops,
- void ptp_disable_all_events(struct ptp_clock *ptp)
- {
- 	struct ptp_clock_info *info = ptp->info;
-+	struct ptp_clock_request req = { .type = PTP_CLK_REQ_EXTTS };
-+	unsigned long chan;
- 	unsigned int i;
- 
- 	mutex_lock(&ptp->pincfg_mux);
--	/* Disable any pins that may raise EXTTS events */
--	for (i = 0; i < info->n_pins; i++)
--		if (info->pin_config[i].func == PTP_PF_EXTTS)
--			ptp_disable_pinfunc(info, info->pin_config[i].func,
--					    info->pin_config[i].chan);
-+	/* Retain existing cleanup for assigned pins not tracked below. */
-+	for (i = 0; i < info->n_pins; i++) {
-+		const struct ptp_pin_desc *pin = &info->pin_config[i];
-+
-+		if (pin->func == PTP_PF_EXTTS && info->n_ext_ts > 0 &&
-+		    pin->chan < info->n_ext_ts &&
-+		    !test_bit(pin->chan, ptp->extts_enabled))
-+			ptp_disable_pinfunc(ptp, pin->func, pin->chan);
-+	}
-+
-+	/* A successful EXTTS request need not have an assigned pin. */
-+	if (info->n_ext_ts > 0) {
-+		for_each_set_bit(chan, ptp->extts_enabled, info->n_ext_ts) {
-+			req.extts.index = chan;
-+			info->enable(info, &req, 0);
+ 	case XDP_REDIRECT:
+-		if (unlikely(xdp_do_redirect(priv->dev, xdp, xprog)))
++		if (unlikely(xdp_do_redirect(priv->dev, xdp, xprog))) {
++			xsk_buff_free(xdp);
+ 			goto err;
 +		}
-+	}
- 
- 	/* Disable the PPS event if the driver has PPS support */
- 	if (info->pps) {
-@@ -115,7 +148,7 @@ int ptp_set_pinfunc(struct ptp_clock *ptp, unsigned int pin,
- 	 * channel.
- 	 */
- 	if (pin1) {
--		ptp_disable_pinfunc(info, func, chan);
-+		ptp_disable_pinfunc(ptp, func, chan);
- 		pin1->func = PTP_PF_NONE;
- 		pin1->chan = 0;
- 	}
-@@ -123,7 +156,7 @@ int ptp_set_pinfunc(struct ptp_clock *ptp, unsigned int pin,
- 	/* Disable whatever function was previously assigned to the requested
- 	 * pin.
- 	 */
--	ptp_disable_pinfunc(info, pin2->func, pin2->chan);
-+	ptp_disable_pinfunc(ptp, pin2->func, pin2->chan);
- 	pin2->func = func;
- 	pin2->chan = chan;
- 
-@@ -241,7 +274,7 @@ static long ptp_extts_request(struct ptp_clock *ptp, unsigned int cmd, void __us
- 		return -EOPNOTSUPP;
- 
- 	scoped_cond_guard(mutex_intr, return -ERESTARTSYS, &ptp->pincfg_mux)
--		return ops->enable(ops, &req, req.extts.flags & PTP_ENABLE_FEATURE ? 1 : 0);
-+		return ptp_extts_enable(ptp, &req, req.extts.flags & PTP_ENABLE_FEATURE);
- }
- 
- static long ptp_perout_request(struct ptp_clock *ptp, unsigned int cmd, void __user *arg)
-diff --git a/drivers/ptp/ptp_clock.c b/drivers/ptp/ptp_clock.c
-index 47ffc773065a..10f8dccdea4f 100644
---- a/drivers/ptp/ptp_clock.c
-+++ b/drivers/ptp/ptp_clock.c
-@@ -219,6 +219,7 @@ static void ptp_clock_release(struct device *dev)
- 
- 	ptp_cleanup_pin_groups(ptp);
- 	kfree(ptp->vclock_index);
-+	bitmap_free(ptp->extts_enabled);
- 	mutex_destroy(&ptp->pincfg_mux);
- 	mutex_destroy(&ptp->n_vclocks_mux);
- 	/* Delete first entry */
-@@ -346,6 +347,14 @@ struct ptp_clock *ptp_clock_register(struct ptp_clock_info *info,
- 		goto no_memory;
+ 		break;
  	}
  
-+	if (info->n_ext_ts > 0) {
-+		ptp->extts_enabled = bitmap_zalloc(info->n_ext_ts, GFP_KERNEL);
-+		if (!ptp->extts_enabled) {
-+			err = -ENOMEM;
-+			goto no_extts_bitmap;
-+		}
-+	}
-+
- 	err = xa_alloc(&ptp_clocks_map, &index, ptp, xa_limit_31b,
- 		       GFP_KERNEL);
- 	if (err)
-@@ -492,6 +501,8 @@ struct ptp_clock *ptp_clock_register(struct ptp_clock_info *info,
- no_memory_queue:
- 	xa_erase(&ptp_clocks_map, index);
- no_slot:
-+	bitmap_free(ptp->extts_enabled);
-+no_extts_bitmap:
- 	kfree(ptp);
- no_memory:
- 	return ERR_PTR(err);
-diff --git a/drivers/ptp/ptp_private.h b/drivers/ptp/ptp_private.h
-index 99e7eb241336..0ad8b53405af 100644
---- a/drivers/ptp/ptp_private.h
-+++ b/drivers/ptp/ptp_private.h
-@@ -51,7 +51,8 @@ struct ptp_clock {
- 	long dialed_frequency; /* remembers the frequency adjustment */
- 	struct list_head tsevqs; /* timestamp fifo list */
- 	spinlock_t tsevqs_lock; /* protects tsevqs from concurrent access */
--	struct mutex pincfg_mux; /* protect concurrent info->pin_config access */
-+	struct mutex pincfg_mux; /* protects pin configuration and enable state */
-+	unsigned long *extts_enabled;
- 	wait_queue_head_t tsev_wq;
- 	int defunct; /* tells readers to go away when clock is being removed */
- 	struct device_attribute *pin_dev_attr;
-@@ -148,6 +149,10 @@ extern const struct class ptp_class;
- 
- void ptp_disable_all_events(struct ptp_clock *ptp);
- 
-+/* Caller must hold pincfg_mux. */
-+int ptp_extts_enable(struct ptp_clock *ptp, struct ptp_clock_request *req,
-+		     bool enable);
-+
- /* caller must hold pincfg_mux */
- int ptp_set_pinfunc(struct ptp_clock *ptp, unsigned int pin,
- 		    enum ptp_pin_function func, unsigned int chan);
-diff --git a/drivers/ptp/ptp_sysfs.c b/drivers/ptp/ptp_sysfs.c
-index 90fdddc1e6a7..1583f8d75907 100644
---- a/drivers/ptp/ptp_sysfs.c
-+++ b/drivers/ptp/ptp_sysfs.c
-@@ -62,7 +62,7 @@ static ssize_t extts_enable_store(struct device *dev,
- 
- 	if (mutex_lock_interruptible(&ptp->pincfg_mux))
- 		return -ERESTARTSYS;
--	err = ops->enable(ops, &req, enable ? 1 : 0);
-+	err = ptp_extts_enable(ptp, &req, enable);
- 	mutex_unlock(&ptp->pincfg_mux);
- 	if (err)
- 		goto out;
--- 
-2.54.0 (Apple Git-157)
 
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+-- 
+2.43.0
