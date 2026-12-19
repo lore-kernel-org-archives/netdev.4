@@ -1,89 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797654678;
-	b=w/t1K6KrCY8zu5wsHtcEPwOGuUDPE4OgTPGkscXGjhhTOpad8rIkWpwfUyTLHzCNDUgd
-	 FqxHdbOs5YSPsDnt7955NzuGiZu6VjZ0W16uiAayaMelXk4Mf5NhvE6y7nDHPRqXrTRkT
-	 WgGXQPdzK98TQbLt06ptQafGvmlpw7BQFNg45SA9HejF8GWg6lHZTHrazW8+IIz4zn1s6
-	 CNOSI/OL5s1Xyc8FKWdqAP8gRvAtr+KCqtBOF7gtsMPL48CZh6jukFdLpyedfT1sGWUpX
-	 vgG8SlBAj7L+SibhcCe5koEjMMi+E8fSMjAtK6/D50/D1vtD4LHA970fiDEAVO22vRA==
+	t=1797654800;
+	b=RElu3Ogjy6VnsY4c3Y2jBTW/ta98F/DrIQbuV0o3QYuYqrVknKaMqiB5umPWlNIvb1q2
+	 oD9guuKhvoBE0mD8Q8pvUYQG/KogykTCfyFezU9+lTnAT3hQDYiy3ubq6j2Y4hGY4NwQ7
+	 h3OE0IroQeIcA/SlOn2KHDgACU9tzsXa2FYzbb2B+PaXjbdwTHxOOV1mTiGeKO7qFrrFU
+	 TSeEnaz0WPdJ+m7+irxU35FAk5t2ahWxfd496wBtOJA+R8xNc19qZfq2PAzRfjA0MiKV3
+	 dJrJ67fnpyBt7MqxdFPyu0qvDjeov7ifz2ZBS+ICByh5CS6NF1VYuPCFhrJA8/L/CFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797654678;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797654800;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=LUt6ceRRomN/vaPJEYH//lD7V29PqX7gHfo+NkkkEbY=;
-	b=NfhtDQrS+hksaIPJGvIU6dB08PF5VaHs390ndbyKMIg/wXnVTZcTcjQD9F5/ngJ8/r/4
-	 v2tk3wlN3filhnDxUjIQObFBi9eDUcjIwol6XyPVmEOoY5dS3sfHq55AydIHFW19fGVbW
-	 vuqlVMLODSZG8jUr2uJdTmbw0pvXuXKc9rWrUR4+X4XxyHvo8dwVlb7kIXiBFLpT/oNID
-	 ybV+BaksrwaKpYoK/Efg0TxMITkb9D9Nw9kKLF2v6QrH6ldBZQnBkjT+CXHTh6llE5zIK
-	 xZMQ23kIBJ6WkKIktvURbYIrUpnxUqLUzF/E3RJycyTuXDUGMA2zRBC4JkjaMdAqo0w==
+	bh=H18siwo9aCkM0d6sjyLSvas09jxWQVyK06gy0e5yoUk=;
+	b=j4ekt5dIXpgrp3xosOEdw7vZ1p5T/fXkA0dO7+/eyEB2LqFJL4gEGg+t3zYOX4ROen5B
+	 n40TZb9CEJQnSwKiCcwQxBVHsMZF2lmiFTuzypyLSdVrqMwr1dGxhdd1JWFOTxTfrYriB
+	 Zg1F3VMbbGzAMvaSDvs3d1/H/mqQKtig8npddVewARdN3e4kkvbkBcK5pZDmnmqgKSrMa
+	 inxGtVoRiSDA47+JFmPPjSa3I60RUXZ1RyGIardViIAC1DRbcgqr70BnqZEcT4beDLh7o
+	 IGTXekQnjK0R+8gJrnuhzEWFqHpQYki6hZR5v2ZQexz5Mv+Hh1Mv3uoH2Q4LNNURbHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ArQUQoXY;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0GDiz7Gc;
+	arc=none smtp.remote-ip=74.125.227.139
+Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23602606A33A
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 04:31:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23602606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71A8606A333
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 04:33:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D71A8606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ArQUQoXY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797654678; x=1829190678;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=+g3u1r4G/PcdXmXFOYzFKdC9s8sGQfmEQFpL7FrBM90=;
-  b=ArQUQoXYBXLZI15HBUYEjNWFRFAG3cOtxTx26hMaDX6efFDitDPnVpJ0
-   nYn/6utAl9/bkYvzUbRKEAvDT+mJtgW/tayBpdAuxQfajsAmCA4Sccea1
-   DTDr0WbldWxkmijEuAumdi6M9mh2/JvO4v9h8bVuG2nTompjC4+xL8dWq
-   wWVPxdDzYEDmUjufvm2bOZv0YINx47Zwu+AB9Ow+P8FHG4yhNJvw3tkV1
-   mKEomc5Zf8GXBxeAglfpk/b0cWgEszh24NIlgEh9zs19Kusqla7VazZdH
-   Ztj8FEuy3EwQFy+WKFw4//P5G727g+kSGx+G35IjKCdLdwIxl8HuQ61ux
-   g==;
-X-CSE-ConnectionGUID: rby57cn5Sd+YqoJ4wTVmwg==
-X-CSE-MsgGUID: 30pn44+sTCaUQj3WqoPVBg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="194421"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="194421"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 20:31:18 -0800
-X-CSE-ConnectionGUID: oo0hhGDcQ3OTXltAwe0kaQ==
-X-CSE-MsgGUID: H7s5n8AhTEuFTv2uiO9Ddw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="17909374"
-Received: from irvmail002.ir.intel.com ([10.43.11.120])
-  by orviesa005.jf.intel.com with ESMTP; 18 Dec 2026 20:31:15 -0800
-Received: from pkitszel-desk.intel.com (unknown [10.245.244.250])
-	by irvmail002.ir.intel.com (Postfix) with ESMTP id 2C07D3587;
-	Sat, 19 Dec 2026 04:31:13 +0000 (GMT)
-From: Przemek Kitszel <przemyslaw.kitszel@intel.com>
-To: netdev@vger.kernel.org,
-	Jakub Kicinski <kuba@kernel.org>,
-	pabeni@redhat.com,
-	willemb@google.com
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Michal Schmidt <mschmidt@redhat.com>,
-	edumazet@kernel.org,
-	horms@kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0GDiz7Gc
+Received: by mail-pj2-f11.google.com with SMTP id d9443c01a7336-2f138cc0a18so9762505ad.1
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 20:33:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797654799; x=1798259599; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=H18siwo9aCkM0d6sjyLSvas09jxWQVyK06gy0e5yoUk=;
+        b=0GDiz7GcK1vy4+6A8WABKAq5QEfGLAGCHA8Ztk1gqj0O+/Sn2oheNftxT3pEzExCT9
+         3UWDPOGflkf+9Mf3rC27qlzbKLGLypd0UDPEk7Of/GC+VeTmyQtf8160OlNcPzuvq8Be
+         HxQdZqd6j4Mou3Nx/7WxLhfmFzcqTx4PwHCOOEiDHScvls0jSP90KF0n3Oa5hhChmezl
+         Eor3UPZUJ/wv7QZZ+GRLeOPUhuJn/5FtWt6nYk3YMrV+2VAokuu+VjofbZntt1XrN1Qc
+         NcvlMB8lFA7hI5I5Ac+IijgXt4uc54DcAcdGTJOjXbBxibnqMlD2UmUB06T/gUPs7TF0
+         RPsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797654799; x=1798259599;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=H18siwo9aCkM0d6sjyLSvas09jxWQVyK06gy0e5yoUk=;
+        b=CKUZcCRW4yWlIzteA3S9uq5N2z9ITGZfyb5zDMsgPglkXW6rT/+nQ6+wDy027h0uWD
+         XAG4ub/o0Wk+eyqDJ5m3ZX9kc0MlfiXwyAdGk3A7FhRkMuq0qrpbb0heqLxWTYA8vPq9
+         ep4WFQF3gaUhee2/vYnprGkBQGnvDyB10uDIsPa4P60Jm//h9h/XE/LeF48BY6zfthL2
+         7+a5Deg1cKtNdhQyF2TGcTfeEsZI7GMfDj9G+wjaUVLw0RXqhu1Nrk4VUGzIhprZwbIa
+         nkv7UOQbdHdjEYu0TVW73OBQPYccK2zxX1hYLraP1t0oh7cOA2CA3bt9UzA9ICwXp0JY
+         vJ4Q==
+X-Forwarded-Encrypted: i=1; AL+hErFmDAtj9PRDtSqw/1sg9b86fd32R1skbHf9IU+zTFBREsUzgYw8eTKKXo03Rcr1p7yse9fLErc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGMOf1ztyfkyJGtFHeQyktUPKfEv9tbmEzY4yWmCw3rTzcIb6vQ
+	CZayNu4cuTWZ9srqhm9lYutMDuancvZgjp0cnh+vodAxgDWZfS3u7iKP
+X-Gm-Gg: AZFdTZf4bQNx6U/EtYoO/vX5gO+he3CdQYRQefRgq6tGeV6mTDM3bDpz+QDsio1UImN
+	TlNCNyPzhr8VXiMY/oUQKNEw8autNa+b5DZG3jL1HyKbKOsNL8h8gDokU/tfcUq83+XUgiHegdf
+	P9VOKDaR/n9IirQsRL73g1f0WOPMWIqBA8enS3FL2Lq64VTseKejNZiN2rhM43pMe2GBeJjKOO9
+	yffBjfjQxFCm+A6eY0UO00uThUZFHy9YDve6N4KhLzHNC0fcbqc21fHcY2nissvmEt2La6mKFXA
+	uQeOQLlwzgQnyzjSwrXz86ZMgdU6cg7YZmycRQtHcBKKIpDPVZ8/p+rK4wIL1LQS/M0mRdQbzT9
+	tCp0Qrsl3gPw6tNA495pM3mf2YnGW7JPf9hklSyBZXgFcOd27z2kQ1Rs0eSYQUIEoeyrF+/exiv
+	xcYehWhe3YABVvnz/Hb+OFRSWhynS2wO05rf5d8cf6D97PMADm+FrH7P12ExEcTwisu4Msfl2OK
+	oZVPptBoPslY9ZVxIxU/f6DgZaa1NjytTdPQisKbp1mWtV4I44c0D9pBaqVqGpbCV8xCjCLYN6M
+	iX1QA42EZjOl7lWAozSQaehH+Z9UGiaYTPxJjAYDU3qO6ea7QGHP2AeWmuw=
+X-Received: by 2002:a17:903:2448:b0:2e9:7ff5:5459 with SMTP id d9443c01a7336-2f590d922e8mr4372355ad.15.1797654799130;
+        Fri, 18 Dec 2026 20:33:19 -0800 (PST)
+Received: from amax.cluster.local ([115.233.223.43])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51b9d2sm3245595ad.64.2026.12.18.20.33.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 20:33:18 -0800 (PST)
+From: l1za0.sec@gmail.com
+To: aconole@redhat.com,
+	echaudro@redhat.com,
+	i.maximets@ovn.org,
 	davem@davemloft.net,
-	andrew+netdev@lunn.ch,
-	jacob.e.keller@intel.com,
-	Petr Oros <poros@redhat.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Subject: [PATCH net-next v2 2/2] ice: don't block on locks in ice_tear_down_devlink_rate_tree()
-Date: Sat, 19 Dec 2026 05:23:02 +0100
-Message-ID: <20261219043108.70389-3-przemyslaw.kitszel@intel.com>
-X-Mailer: git-send-email 2.51.1
-In-Reply-To: <20261219043108.70389-1-przemyslaw.kitszel@intel.com>
-References: <20261219043108.70389-1-przemyslaw.kitszel@intel.com>
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: horms@kernel.org,
+	netdev@vger.kernel.org,
+	dev@openvswitch.org,
+	linux-kernel@vger.kernel.org,
+	Haocheng Yu <l1za0.sec@gmail.com>,
+	Yihe Zhang <l1zao@zju.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] net: openvswitch: only export ND data for zero ICMPv6 code
+Date: Sat, 19 Dec 2026 12:33:10 +0800
+Message-Id: <20261219043310.3857143-1-l1za0.sec@gmail.com>
+X-Mailer: git-send-email 2.30.2
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -95,340 +107,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ice_tear_down_devlink_rate_tree() is called with RTNL held (dcbnl, mqprio),
-and then blocks on the PF devlink lock and pf->vfs.table_lock, both of which
-are taken the other way around elsewhere:
- - ice_start_vfs() and ice_free_vfs() hold table_lock and call
-   ice_eswitch_{attach,detach}_vf(), which take the PF devlink lock and
-   register/unregister representor netdevs (so RTNL).
- - ice_probe() holds the devlink lock across ice_load(), which registers
-   the netdev (so RTNL).
+From: Haocheng Yu <l1za0.sec@gmail.com>
 
-Lockdep reports a possible ABBA deadlock:
+The packet parser initializes the neighbor discovery fields only for
+solicitation and advertisement messages with code zero. The netlink
+serializer currently emits those fields based on the type alone, so an
+upcall for a nonzero code can expose uninitialized key data.
 
-        CPU0                    CPU1
-        ----                    ----
-   lock(&pf->vfs.table_lock);
-                                lock(&devlink->lock_key);
-                                lock(&pf->vfs.table_lock);
-   lock(&devlink->lock_key);
+Use the same neighbor discovery predicate as the parser when deciding
+whether to emit the ND attribute.
 
-Swapping the two locks would only fix this particular pair, as the RTNL
-inversion would remain. Instead, only try both locks, table_lock first, as
-the VF paths take them, and fail with -EAGAIN when either is contended,
-unlike the -EBUSY of an enabled custom Tx scheduler. Keep both until the
-end, for a single unlock path.
-
-Return early, without taking any lock, when no tree is exported. Track
-that with a flag, written under both RTNL and the devlink lock, so it is
-stable under RTNL. Take RTNL for the export, so it is ordered against
-enabling DCB, which tears the tree down first. This way DCB configuration
-fails on contention only when there is a tree to tear down. It also covers
-ice_pf_dcb_cfg() with locked == false, called from probe or devlink reload,
-where the devlink lock is already held and RTNL is not. There, the old
-code hung on that lock whenever the FW LLDP agent had negotiated more
-than one TC.
-
-Propagate the error to dcbnl ops. For that, stop ice_dcbnl_setapp() from
-folding all errors into ICE_DCB_NO_HW_CHG. ice_dcbnl_setapp() updates the
-app list, and may switch the FW to DSCP mode, before it calls
-ice_pf_dcb_cfg(). To fail before any change in the usual case, move the
-custom Tx scheduler check and the teardown into a helper, and call it from
-ice_dcbnl_setapp() first; the teardown in ice_pf_dcb_cfg() then has nothing
-left to do.
-ice_dcbnl_delapp() does not add TCs, so it has no tree to tear down.
-mqprio is rejected in switchdev mode, so it never has a tree to tear down.
-
-dcbnl passes the errno to userspace as a u8 status, and
-ice_dcbnl_cee_set_all() can't report it at all, so log the -EAGAIN too.
-
-DCB init, called when the FW LLDP agent is turned on via ethtool priv
-flags, ignores ice_pf_dcb_cfg() failures. Tear the tree down before
-starting the agent instead, and fail the ethtool op on contention. Keep
-the tree when the custom Tx scheduler is enabled: DCB can't be configured
-then anyway, and the teardown would drop only the devlink objects, not
-the scheduler nodes they control.
-
-Found during development, reproducer:
-  PF=ens801f7np7
-  BDF=$(basename $(readlink /sys/class/net/$PF/device))
-  ethtool --set-priv-flags $PF fw-lldp-agent off
-  devlink dev eswitch set pci/$BDF mode switchdev
-  echo 2 > /sys/class/net/$PF/device/sriov_numvfs
-  dcb ets set dev $PF tc-tsa all:ets tc-bw all:0 0:50 1:50 prio-tc all:0 4:1
-
-Fixes: fff292b47ac1 ("ice: add VF representors one by one")
-Signed-off-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+Fixes: 7c988176b6c1 ("net: openvswitch: fix overwriting ct original tuple for ICMPv6")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
 ---
-v2:
- * track the exported tree with a flag instead of looking for rate_node
-   pointers in the Tx scheduler tree, which misses a tree left behind by
-   a reset (Willem)
- * take RTNL for the export, so a new representor can't export a tree
-   right after DCB got enabled (Willem)
- * tear the tree down before starting the FW LLDP agent, DCB init
-   ignores the error; fail the ethtool op on contention (me)
- * log the -EAGAIN, dcbnl reports it poorly or not at all (me)
- * don't propagate the error from mqprio, it is rejected in switchdev (me)
----
- .../net/ethernet/intel/ice/devlink/devlink.h  |  2 +-
- drivers/net/ethernet/intel/ice/ice.h          |  2 ++
- drivers/net/ethernet/intel/ice/ice_dcb_lib.h  |  1 +
- .../net/ethernet/intel/ice/devlink/devlink.c  | 25 ++++++++++++---
- drivers/net/ethernet/intel/ice/ice_dcb_lib.c  | 32 ++++++++++++++++---
- drivers/net/ethernet/intel/ice/ice_dcb_nl.c   | 18 ++++++++++-
- drivers/net/ethernet/intel/ice/ice_eswitch.c  |  3 ++
- drivers/net/ethernet/intel/ice/ice_ethtool.c  |  8 +++++
- drivers/net/ethernet/intel/ice/ice_repr.c     |  6 +++-
- 9 files changed, 84 insertions(+), 13 deletions(-)
+ net/openvswitch/flow_netlink.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/ice/devlink/devlink.h b/drivers/net/ethernet/intel/ice/devlink/devlink.h
-index 62af38d11fd9..66a3b14489df 100644
---- a/drivers/net/ethernet/intel/ice/devlink/devlink.h
-+++ b/drivers/net/ethernet/intel/ice/devlink/devlink.h
-@@ -20,7 +20,7 @@ void ice_devlink_init_regions(struct ice_pf *pf);
- void ice_devlink_destroy_regions(struct ice_pf *pf);
+diff --git a/net/openvswitch/flow_netlink.c b/net/openvswitch/flow_netlink.c
+index de0053f..783dbe4 100644
+--- a/net/openvswitch/flow_netlink.c
++++ b/net/openvswitch/flow_netlink.c
+@@ -2207,8 +2207,7 @@ static int __ovs_nla_put_key(const struct sw_flow_key *swkey,
+ 			icmpv6_key->icmpv6_type = ntohs(output->tp.src);
+ 			icmpv6_key->icmpv6_code = ntohs(output->tp.dst);
  
- int ice_devlink_rate_init_tx_topology(struct devlink *devlink, struct ice_vsi *vsi);
--void ice_tear_down_devlink_rate_tree(struct ice_pf *pf);
-+int ice_tear_down_devlink_rate_tree(struct ice_pf *pf);
- void ice_devlink_rate_clear_tx_topology(struct ice_vsi *vsi);
+-			if (swkey->tp.src == htons(NDISC_NEIGHBOUR_SOLICITATION) ||
+-			    swkey->tp.src == htons(NDISC_NEIGHBOUR_ADVERTISEMENT)) {
++			if (sw_flow_key_is_nd(swkey)) {
+ 				struct ovs_key_nd *nd_key;
  
- #endif /* _ICE_DEVLINK_H_ */
-diff --git a/drivers/net/ethernet/intel/ice/ice.h b/drivers/net/ethernet/intel/ice/ice.h
-index 432da05c48c0..e2bf36f53ff6 100644
---- a/drivers/net/ethernet/intel/ice/ice.h
-+++ b/drivers/net/ethernet/intel/ice/ice.h
-@@ -539,6 +539,8 @@ struct ice_eswitch {
- 	struct ice_esw_br_offloads *br_offloads;
- 	struct xarray reprs;
- 	bool is_running;
-+	/* written under both RTNL and the devlink lock */
-+	bool rate_tree_exported;
- };
- 
- struct ice_agg_node {
-diff --git a/drivers/net/ethernet/intel/ice/ice_dcb_lib.h b/drivers/net/ethernet/intel/ice/ice_dcb_lib.h
-index da9ba814b4e8..dd00cb459212 100644
---- a/drivers/net/ethernet/intel/ice/ice_dcb_lib.h
-+++ b/drivers/net/ethernet/intel/ice/ice_dcb_lib.h
-@@ -20,6 +20,7 @@ u8 ice_dcb_get_num_tc(struct ice_dcbx_cfg *dcbcfg);
- void ice_vsi_set_dcb_tc_cfg(struct ice_vsi *vsi);
- bool ice_is_pfc_causing_hung_q(struct ice_pf *pf, unsigned int txqueue);
- u8 ice_dcb_get_tc(struct ice_vsi *vsi, int queue_index);
-+int ice_dcb_prep_multi_tc(struct ice_pf *pf);
- int
- ice_pf_dcb_cfg(struct ice_pf *pf, struct ice_dcbx_cfg *new_cfg, bool locked);
- int ice_dcb_bwchk(struct ice_pf *pf, struct ice_dcbx_cfg *dcbcfg);
-diff --git a/drivers/net/ethernet/intel/ice/devlink/devlink.c b/drivers/net/ethernet/intel/ice/devlink/devlink.c
-index ce411730ee8f..ad905a55f676 100644
---- a/drivers/net/ethernet/intel/ice/devlink/devlink.c
-+++ b/drivers/net/ethernet/intel/ice/devlink/devlink.c
-@@ -688,26 +688,41 @@ static int ice_devlink_tx_sched_layers_validate(struct devlink *devlink, u32 id,
-  * @pf: pf struct
-  *
-  * This function tears down tree exported during VF's creation.
-+ *
-+ * Return: 0 on success or when no tree is exported, -EAGAIN if a lock could
-+ * not be taken.
-  */
--void ice_tear_down_devlink_rate_tree(struct ice_pf *pf)
-+int ice_tear_down_devlink_rate_tree(struct ice_pf *pf)
- {
- 	struct devlink *devlink;
- 	struct ice_vf *vf;
- 	unsigned int bkt;
- 
-+	if (!pf->eswitch.rate_tree_exported)
-+		return 0;
-+
-+	ASSERT_RTNL();
-+
- 	devlink = priv_to_devlink(pf);
- 
--	devl_lock(devlink);
--	mutex_lock(&pf->vfs.table_lock);
-+	/* Both locks are taken before RTNL elsewhere, so only try them here */
-+	if (!mutex_trylock(&pf->vfs.table_lock))
-+		return -EAGAIN;
-+	if (!devl_trylock(devlink)) {
-+		mutex_unlock(&pf->vfs.table_lock);
-+		return -EAGAIN;
-+	}
- 	ice_for_each_vf(pf, bkt, vf) {
- 		if (vf->devlink_port.devlink_rate)
- 			devl_rate_leaf_destroy(&vf->devlink_port);
- 	}
--	mutex_unlock(&pf->vfs.table_lock);
--
- 	ice_devlink_rate_clear_tx_topology(ice_get_main_vsi(pf));
- 	devl_rate_nodes_destroy(devlink);
-+	pf->eswitch.rate_tree_exported = false;
- 	devl_unlock(devlink);
-+	mutex_unlock(&pf->vfs.table_lock);
-+
-+	return 0;
- }
- 
- /**
-diff --git a/drivers/net/ethernet/intel/ice/ice_dcb_lib.c b/drivers/net/ethernet/intel/ice/ice_dcb_lib.c
-index 0bc6dd375687..4703b92209c5 100644
---- a/drivers/net/ethernet/intel/ice/ice_dcb_lib.c
-+++ b/drivers/net/ethernet/intel/ice/ice_dcb_lib.c
-@@ -341,6 +341,28 @@ int ice_dcb_bwchk(struct ice_pf *pf, struct ice_dcbx_cfg *dcbcfg)
- 	return 0;
- }
- 
-+/**
-+ * ice_dcb_prep_multi_tc - prepare the Tx scheduler for more than one TC
-+ * @pf: pointer to the PF struct
-+ *
-+ * Return: 0 on success, negative errno on failure.
-+ */
-+int ice_dcb_prep_multi_tc(struct ice_pf *pf)
-+{
-+	int err;
-+
-+	if (pf->hw.port_info->is_custom_tx_enabled) {
-+		dev_err(ice_pf_to_dev(pf), "Custom Tx scheduler feature enabled, can't configure DCB\n");
-+		return -EBUSY;
-+	}
-+
-+	err = ice_tear_down_devlink_rate_tree(pf);
-+	if (err)
-+		dev_err(ice_pf_to_dev(pf), "devlink-rate tree in use, can't configure DCB, try again\n");
-+
-+	return err;
-+}
-+
- /**
-  * ice_pf_dcb_cfg - Apply new DCB configuration
-  * @pf: pointer to the PF struct
-@@ -364,12 +386,12 @@ int ice_pf_dcb_cfg(struct ice_pf *pf, struct ice_dcbx_cfg *new_cfg, bool locked)
- 
- 	/* Enable DCB tagging only when more than one TC */
- 	if (ice_dcb_get_num_tc(new_cfg) > 1) {
-+		int err;
-+
- 		dev_dbg(dev, "DCB tagging enabled (num TC > 1)\n");
--		if (pf->hw.port_info->is_custom_tx_enabled) {
--			dev_err(dev, "Custom Tx scheduler feature enabled, can't configure DCB\n");
--			return -EBUSY;
--		}
--		ice_tear_down_devlink_rate_tree(pf);
-+		err = ice_dcb_prep_multi_tc(pf);
-+		if (err)
-+			return err;
- 
- 		set_bit(ICE_FLAG_DCB_ENA, pf->flags);
- 	} else {
-diff --git a/drivers/net/ethernet/intel/ice/ice_dcb_nl.c b/drivers/net/ethernet/intel/ice/ice_dcb_nl.c
-index bb5cc0a2ba69..c0e4a55beecf 100644
---- a/drivers/net/ethernet/intel/ice/ice_dcb_nl.c
-+++ b/drivers/net/ethernet/intel/ice/ice_dcb_nl.c
-@@ -735,6 +735,7 @@ static int ice_dcbnl_setapp(struct net_device *netdev, struct dcb_app *app)
- 	struct ice_pf *pf = ice_netdev_to_pf(netdev);
- 	struct ice_dcb_app_priority_table new_app;
- 	struct ice_dcbx_cfg *old_cfg, *new_cfg;
-+	int tc_to_prep;
- 	u8 max_tc;
- 	int ret;
- 
-@@ -792,6 +793,21 @@ static int ice_dcbnl_setapp(struct net_device *netdev, struct dcb_app *app)
- 		goto setapp_out;
- 	}
- 
-+	/* fail before any HW change; DSCP mode enables max_tc TCs */
-+	if (old_cfg->pfc_mode == ICE_QOS_MODE_VLAN)
-+		tc_to_prep = max_tc;
-+	else
-+		tc_to_prep = ice_dcb_get_num_tc(new_cfg);
-+
-+	if (tc_to_prep > 1) {
-+		ret = ice_dcb_prep_multi_tc(pf);
-+		if (ret) {
-+			clear_bit(app->protocol, new_cfg->dscp_mapped);
-+			dcb_ieee_delapp(netdev, app);
-+			goto setapp_out;
-+		}
-+	}
-+
- 	new_app.selector = app->selector;
- 	new_app.prot_id = app->protocol;
- 	new_app.priority = app->priority;
-@@ -849,7 +865,7 @@ static int ice_dcbnl_setapp(struct net_device *netdev, struct dcb_app *app)
- 	/* return of zero indicates new cfg applied */
- 	if (ret == ICE_DCB_HW_CHG_RST)
- 		ice_dcbnl_devreset(netdev);
--	else
-+	else if (ret > 0)
- 		ret = ICE_DCB_NO_HW_CHG;
- 
- setapp_out:
-diff --git a/drivers/net/ethernet/intel/ice/ice_eswitch.c b/drivers/net/ethernet/intel/ice/ice_eswitch.c
-index 6e7bba473898..4cb6cc870262 100644
---- a/drivers/net/ethernet/intel/ice/ice_eswitch.c
-+++ b/drivers/net/ethernet/intel/ice/ice_eswitch.c
-@@ -568,8 +568,11 @@ static void ice_eswitch_detach(struct ice_pf *pf, struct ice_repr *repr)
- 		/* since all port representors are destroyed, there is
- 		 * no point in keeping the nodes
- 		 */
-+		rtnl_lock();
- 		ice_devlink_rate_clear_tx_topology(ice_get_main_vsi(pf));
- 		devl_rate_nodes_destroy(devlink);
-+		pf->eswitch.rate_tree_exported = false;
-+		rtnl_unlock();
- 	} else {
- 		ice_eswitch_start_reprs(pf);
- 	}
-diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool.c b/drivers/net/ethernet/intel/ice/ice_ethtool.c
-index 8f13b7607c9f..553428fc0e9c 100644
---- a/drivers/net/ethernet/intel/ice/ice_ethtool.c
-+++ b/drivers/net/ethernet/intel/ice/ice_ethtool.c
-@@ -9,6 +9,7 @@
- #include "ice_fltr.h"
- #include "ice_lib.h"
- #include "ice_dcb_lib.h"
-+#include "devlink/devlink.h"
- #include <net/dcbnl.h>
- #include <net/libeth/rx.h>
- 
-@@ -1808,6 +1809,13 @@ static int ice_set_priv_flags(struct net_device *netdev, u32 flags)
- 				goto ethtool_exit;
- 			}
- 
-+			if (!pf->hw.port_info->is_custom_tx_enabled)
-+				ret = ice_tear_down_devlink_rate_tree(pf);
-+			if (ret) {
-+				clear_bit(ICE_FLAG_FW_LLDP_AGENT, pf->flags);
-+				goto ethtool_exit;
-+			}
-+
- 			/* Remove rule to direct LLDP packets to default VSI.
- 			 * The FW LLDP engine will now be consuming them.
- 			 */
-diff --git a/drivers/net/ethernet/intel/ice/ice_repr.c b/drivers/net/ethernet/intel/ice/ice_repr.c
-index 096566c697f4..275c089de01e 100644
---- a/drivers/net/ethernet/intel/ice/ice_repr.c
-+++ b/drivers/net/ethernet/intel/ice/ice_repr.c
-@@ -352,12 +352,16 @@ static void ice_repr_rem_sf(struct ice_repr *repr)
- 
- static void ice_repr_set_tx_topology(struct ice_pf *pf, struct devlink *devlink)
- {
-+	rtnl_lock();
- 	/* only export if ADQ and DCB disabled and eswitch enabled*/
- 	if (ice_is_adq_active(pf) || ice_is_dcb_active(pf) ||
- 	    !ice_is_switchdev_running(pf))
--		return;
-+		goto unlock;
- 
- 	ice_devlink_rate_init_tx_topology(devlink, ice_get_main_vsi(pf));
-+	pf->eswitch.rate_tree_exported = true;
-+unlock:
-+	rtnl_unlock();
- }
- 
- /**
+ 				nla = nla_reserve(skb, OVS_KEY_ATTR_ND, sizeof(*nd_key));
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
 -- 
-2.51.1
-
+2.43.0
