@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797642304;
-	b=J4+9N45YFRxLp5OMTXmOABmnVeaXiQQZpAV7TSjpa/NXjE9Xswwke9E8S/zRhT5o7Oo6
-	 /zOPq3Onk9K/G4QblUXBF7RDxuWUEBPZfOABqe+ipZSFgW5KEIhd39ClygwuHptqn9Bcw
-	 vdlGw4j3yAF2mDCT4OY671Qsj6ULlgAENP3oUR+7+Al+2gNDyvsfeyJ9ArAa+pd1u5VTq
-	 gFnbZRfrXddJuPkuDBp4QUIQ5/h6fyTwc9QMhdL6oLHan72KFIGTDUC5Bmob0z4Ysv6oU
-	 qG8fyIQaSBLMbEpCZXmtJHYHBGh3K9ZiozJbQQwRbOIjPSLD9TIwZ73NAPrz8b/Hc4w==
+	t=1797642300;
+	b=pe9cwobri7XBUGTrdp+5D6+TzD9O2wD+WBLPbJkiqKztabYQzS4b7o/dUXEkC6KfnqaH
+	 O2b/9BdYzK5hTw57IMKwqlrrgljsZAia9KFRAMHrC/gg4ODNNpH4H1+Txr9wOMWjGhtkP
+	 nhz3pp+7kmnASNVcpCZ8edaaegOhKkVkLEOZiYkA5IktYzMkuIzfVQcR918pwmXgCcE1y
+	 cevwQ4YYDoTY+Ly1Wv1OIGUCqnUsr2PSNNR94/tLDX/bONIwogw48Ncal68KoqgUr/0S5
+	 xUF02pFlLaQYCsapnxSCz39ZPCJKvuWS/nYNqxjZ1ndzDs5wb6d0QqWIgm824lF11uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642300;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=Sl9XQU8Kk+qu2vSoWyu6PbgXrXsu0Qr5wNE7H8mUwYo=;
-	b=Kx8nSc6dBGWsoKj2OALkbXv0lC4ERkGok3aFZsaMhRrx+lePlt0ql9wGhgt5/XO9eJ2z
-	 Z7owOasOZBtzJJJIO2vSkPyDF/mM5125gSUQVd1r1vPWcFrFg+riictzL9gl6vvGvojGG
-	 qUynFBFnRAOdFSaOKx+8Ww8bL2L6jm+NJSpXyaDo162V8VwlX0Iee4ZUE2wbw1Jx77QnJ
-	 vMhPGgwmoJwrW+9SdwEBMexS4MogTBUEYI85WjHpOxbahaH+M9xVUUGMfHx6B5o9HRfAr
-	 puAVBVh5rq1GMTnCO1KscEozrEd/+ylvJZ7grjRvwDNYU74z7x5O64EDPAAzNb4FsVA==
+	bh=lnmMlvarTiOwLIe5iLvz+V9aZs3o4aWOAQYJ7ceKjCQ=;
+	b=acmB4ZrDLLgnjX1Oe35h/kIorrqb+ChQG2fcajhuDlAGogLUcQXsCsl8fEcW6DMZ/Jm6
+	 Sg1UGSQ1SY/Kwj2NJJtRRk9EnMYKVAyuVD5dFRGzWjpb27pW+Xd/OABECM0ibe6Ala5go
+	 6vBM2hMfUX+EnudT7QFb1pZP1Gb71BQkPXr5Ot5lobcnACCW5NHZq3wvsvrBqAxBa4Djy
+	 ODzttm+ohdAGETNShQvCZIX6JYYnV2ozYkZefbN4ZLdF6roBDr7QSSJSI01gEZY25SJ0J
+	 60z2G3LwY2TyWi/DqSyabJ0A4LSYlDGuba5MUUTBNjZL7Qf6sk5yAFuAGs02B0/BMNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=PWi5L+vV;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b="p/W3GDB4";
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E128A606A687;
-	Sat, 19 Dec 2026 01:05:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E128A606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA81C606A6A0;
+	Sat, 19 Dec 2026 01:04:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA81C606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=PWi5L+vV
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=p/W3GDB4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1797642302;
-	bh=Sl9XQU8Kk+qu2vSoWyu6PbgXrXsu0Qr5wNE7H8mUwYo=;
+	s=2025; t=1797642298;
+	bh=lnmMlvarTiOwLIe5iLvz+V9aZs3o4aWOAQYJ7ceKjCQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=PWi5L+vVA+AOy4gv8boDWBXSHZbNgzkg2TA98UDP+rw8ze38zjrpFlUypzfGjk4hR
-	 lBSLeMKx/daxwcb/smxrR730xpp+kw9COJEJvzyJGU7Q3TBiSIykYEr+7bJZ3s7LTZ
-	 qDu0LiSRAxg6cs3B5DT50pvue+JSvTw9Tt1LCUgasAJQFgsS5g2jqv9Aa6msnalBuR
-	 /2YpWDxjQex3GYtGBGjAjVFQPqTqNsjPLSH+4KGB3Id5LrWpxbUQxUZt4ntY3Ltmlp
-	 0sSqJbEK3oJcdOdt4Xho58p2bTkaF7e7yy1ipdLX+16q5VPu/QvSKaYYOvowm+6Y9L
-	 mnfughmsnwNlA==
+	b=p/W3GDB4y/UFb6HESF/ALu4hHeF5DRlfWJYdnn6nhSCYsGOj02gZdMz/Rslowfnkt
+	 uZa/3XZUoCGZRgJxYTSBUZM6xPs/QJzCdswMyzUqQFGuSWfqwMb2smilEX5VZBwanX
+	 gBwq/LSh9tqdgEDJuo0vR/aYb9FknPzf40583Bxz0S06SbUglPqfGzZvbPQVD5tzSX
+	 NyXLXamRECIUNf10yCF2uL4x6HVCAH2uOsoYP23hRm7QLddZarwExoMBC0UjqhXXpv
+	 ow1/CMGPpZ+2X+PaOkhc6CeqVr1thcsb4+A/nzsfRMYb/zqkHl0FVKeS8LdfZ+LW6P
+	 t87W9A/Ei0eJA==
 Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id 9B2B4603AD;
-	Sat, 19 Dec 2026 02:05:01 +0100 (CET)
+	by mail.netfilter.org (Postfix) with ESMTPSA id CEE0F603AD;
+	Sat, 19 Dec 2026 02:04:57 +0100 (CET)
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 To: netfilter-devel@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -56,9 +56,9 @@ Cc: davem@davemloft.net,
 	horms@kernel.org,
 	fw@strlen.de,
 	ja@ssi.bg
-Subject: [PATCH net-next 12/14] netfilter: ipset: limit hashsize to 2^30
-Date: Sat, 19 Dec 2026 02:04:38 +0100
-Message-ID: <20261219010440.3670534-13-pablo@netfilter.org>
+Subject: [PATCH net-next 09/14] netfilter: flowtable: GC skips dst check for flows in teardown state
+Date: Sat, 19 Dec 2026 02:04:35 +0100
+Message-ID: <20261219010440.3670534-10-pablo@netfilter.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261219010440.3670534-1-pablo@netfilter.org>
 References: <20261219010440.3670534-1-pablo@netfilter.org>
@@ -73,41 +73,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Florian Westphal <fw@strlen.de>
+If the flow is already in teardown state, skip unnecessary checks since
+this flow is already going away.
 
-The create path accepts any hashsize up to INT_MAX, but htable_bits is
-fls(hashsize - 1), so a hashsize in (2^30, INT_MAX] results in
-htable_bits = 31.  mtype_head() then reports jhash_size(31) = 2^31, which
-is above INT_MAX, so 'ipset save | ipset restore' fails with -ENOMEM.
-
-Reject hashsize values above 2^30 so every reported hashsize can be
-created again.
-
-Fixes: d9e64be130e1 ("netfilter: ipset: replace internal hash table with rhashtable")
-Signed-off-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 ---
- net/netfilter/ipset/ip_set_hash_gen.h | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ net/netfilter/nf_flow_table_core.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/net/netfilter/ipset/ip_set_hash_gen.h b/net/netfilter/ipset/ip_set_hash_gen.h
-index 193a5e87989f..6f3474720baa 100644
---- a/net/netfilter/ipset/ip_set_hash_gen.h
-+++ b/net/netfilter/ipset/ip_set_hash_gen.h
-@@ -2025,9 +2025,12 @@ IPSET_TOKEN(HTYPE, _create)(struct net *net, struct ip_set *set,
- 	if (tb[IPSET_ATTR_HASHSIZE]) {
- 		/* Not used anymore, just for backwards compat, old hash
- 		 * implementation used to -ENOMEM on too large hashsize.
-+		 * Limit to 2^30 so that the size reported back via
-+		 * mtype_head() (a power of two) is never above INT_MAX and
-+		 * can always be fed back to create.
- 		 */
- 		hashsize = ip_set_get_h32(tb[IPSET_ATTR_HASHSIZE]);
--		if (hashsize > INT_MAX)
-+		if (hashsize > (1U << 30))
- 			return -ENOMEM;
- 		if (hashsize < IPSET_MIMINAL_HASHSIZE)
- 			hashsize = IPSET_MIMINAL_HASHSIZE;
+diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
+index 5992cf9687f3..6fe49199b2c2 100644
+--- a/net/netfilter/nf_flow_table_core.c
++++ b/net/netfilter/nf_flow_table_core.c
+@@ -584,16 +584,17 @@ static void nf_flow_offload_gc_step(struct nf_flowtable *flow_table,
+ 		return;
+ 
+ 	teardown = test_bit(NF_FLOW_TEARDOWN, &flow->flags);
+-
+-	if (nf_flow_has_expired(flow) ||
+-	    nf_ct_is_dying(flow->ct) ||
+-	    !nf_flow_dst_check(&flow->tuplehash[FLOW_OFFLOAD_DIR_ORIGINAL].tuple) ||
+-	    !nf_flow_dst_check(&flow->tuplehash[FLOW_OFFLOAD_DIR_REPLY].tuple) ||
+-	    nf_flow_custom_gc(flow_table, flow)) {
+-		flow_offload_teardown(flow);
+-		teardown = true;
+-	} else if (!teardown) {
+-		nf_flow_table_extend_ct_timeout(flow->ct);
++	if (!teardown) {
++		if (nf_flow_has_expired(flow) ||
++		    nf_ct_is_dying(flow->ct) ||
++		    !nf_flow_dst_check(&flow->tuplehash[FLOW_OFFLOAD_DIR_ORIGINAL].tuple) ||
++		    !nf_flow_dst_check(&flow->tuplehash[FLOW_OFFLOAD_DIR_REPLY].tuple) ||
++		    nf_flow_custom_gc(flow_table, flow)) {
++			flow_offload_teardown(flow);
++			teardown = true;
++		} else {
++			nf_flow_table_extend_ct_timeout(flow->ct);
++		}
+ 	}
+ 
+ 	if (teardown) {
 -- 
 2.47.3
 
