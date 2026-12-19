@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797707417;
-	b=YQ9TGfTU0BmA3HvFSbneKrMvwYcfrw58lCRfEm40Hmx0Cepq2yRkcuC3hgTeCI34+pw8
-	 wzyIM8FWKJ9IxlbqI579moFkcsYyp3/pbviYsNN/65sg2WGepUNSIsRToXh9wsLMvURmg
-	 jTJKPdKlzJmgSpwpct2RrUJzbvbgJc7YQeq+isO/UsPbi34C9x36susp7ECuqGIAkhJ1s
-	 NP8r/47sOwCVeycnSQpuZrbF1A/I6XRHbldlTBn5tUnL7jDNvkYZc3kHwiMog9BNdtuJ5
-	 smWy0soJe5nrbPsGubjCoUz9KaPn/kHdl9JvQAhTTCdr5rOcWB75YIBEqV9ekLTXjbQ==
+	t=1797707418;
+	b=Wn2FbhRgor3kDJffMGU3pbOwImFIflfX8YVelCmn0XukSxBfjvfYh1hK7Wb6iO+i1FCc
+	 Y6K3c002UBce4ZTy4oVPhAZu4CTjBDr7yKWGeUcVAboqpWhjj3VIQvMt3HcxkWS2WqGoI
+	 /Og6884BabxplY8O19kICYo6zApuAXmdduqufAeQubLMsfnXBboCEwELRxBJgLEJ6att4
+	 trsjOUL24G3x9ftscQEkUlq+HSC88QPVU+mZ9W+qt2D+RsJWsWtDFWYNzU372OTlb9+eA
+	 6dpV2n6niqiGtE1THOlvL9lO+WKXh6BQH6tIKKt4ygqtFaqImfTW23ZNaIeMUdafg3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797707417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797707418;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=GJUPzWkRWprhBatUEJFkmbH2FdFGxWeYs9qGkaeyCa0=;
-	b=zOqtDeaG/zCB4t+dDv3Cuq7OgKNbh10pgoRtgx/KTZB8+qIFVt5cifPYBmSyHzqtavrI
-	 KzIVBGZBCglBEeSZXhMWQcmO2JeP73f6LE6I7OpClmuf7x1OrZvHnN1hcJ8PuI2OXmrNR
-	 B5VziZ+GwuAXOnfJPdjEgWkV79tozzJnR6oVVET8qrps+aeYGwIIoJnQOgkVYpOShVOnh
-	 SCQmQAt0Ek33HppPwvFd/ZyfBqzCaHipWib4vh1UfFA+0CD8rc0nnERKXAVQEod1pND85
-	 boJC4Dft0g/z4fl9isgS3PfaqogQJ5s2I+pzDAtIan8GIMIETpV9goLKjzllWG+uoXw==
+	bh=JivdxF5QSHXLZYC8xlPFsW+kwWp14S3J3eajnwojOlg=;
+	b=lKQVu+TitVbFNjWrBY9sTB0mhG2EWcS4uWOxqZSa/gi0wIGdbMitFfYHajWVNHwR4uOb
+	 oAhPFJ3lCa45+AKio+Qf6l3NaedJg7MxvnsKSK6QzUGW6dKOS9ENxTKiAoFdccj5wu7sn
+	 tW9Ci3eAK1U6mwunJMg3Zu6WExXV/h+xPSDbyXIwwvONoytKkE6hRHRyMOy8FDC302GSA
+	 cvkS3DVd/2axh7UlSP60pIhIA9KIdklE9EZ1CVhkotMU/SmUxXH2yLBGuEtFVKOjOht8T
+	 qvNak5rlxp6qAJ0wHfo8dsqxUigMfCqpAAvpjtyzOXD1HbdQ7aqejfzTn0W0if5hooQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9eAwBrG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BziT4SbC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 565DB606A337;
-	Sat, 19 Dec 2026 19:10:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F5A2606A339;
+	Sat, 19 Dec 2026 19:10:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9eAwBrG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1C141F000D9;
-	Sat, 19 Dec 2026 19:10:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BziT4SbC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ADD41F000D9;
+	Sat, 19 Dec 2026 19:10:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797707417;
-	bh=GJUPzWkRWprhBatUEJFkmbH2FdFGxWeYs9qGkaeyCa0=;
+	s=k20260515; t=1797707418;
+	bh=JivdxF5QSHXLZYC8xlPFsW+kwWp14S3J3eajnwojOlg=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=U9eAwBrG0cBVg7Ud9XRrdOBlsTPJ6aFV1mSK6tNfoCPyuj8jlXnvV9a7U9OM6bPbA
-	 EpCan+go+o5fB43bXDD8ysjSdK2o+72+YbxHM5ERZ95rfvmg7MEdlMh/xaaK1THyZu
-	 DARyNOIsBYTqLb3Whay1y90VIM89vjeucK+mQyPwyZxCb1rIq0ZOy1F9xeRi2Iy0+5
-	 MZImTH3npUuRues9iDkXntfpBjoU9pPCjm4KtIT9AoSxnxLpZ6mEGC2oHhsqaXnGHg
-	 jML3UXa++07A0D80TJYVtZ9FugXOfhC7SlV3uYl7NGg8GAQrLpv2/MeJ/Fqw1ke+Yi
-	 FK6A453VIKDzQ==
+	b=BziT4SbC7fpERkLNIBfsx/AMr24YWz9zLsBluMb+L71MoKvV4RmoJfSNK9t4BPM17
+	 9NoQVfQNttFEF3Fv+l+Weq0/5tmhxB5dhD99mYp/iaaDt9xIBNX7yC3dYtFuAovQxK
+	 dmuXRd2WuJYGk/rDcexYG2v8jUx8MKMCc5tp9YhG0Iq5h/B2XTuo41cYqHyV6YOMWW
+	 0UesIQUhdYiPwSPhlxr7uNsaU1Zmncvz/wEzpGRr+NE0CwfVoQ9rRxN/MQ8Ndumh5i
+	 S5d3O9tCbvgzy7W3X7Oxh/XHL6BJwCBkgvUyPyDVLcC2/vcjhE3VMZ25KrFnqQrayr
+	 7IVqI/8inMOcg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9C6F39D0C3A;
-	Sat, 19 Dec 2026 19:10:16 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FCCE39D0C3A;
+	Sat, 19 Dec 2026 19:10:18 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,45 +54,69 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: ksz884x: remove __init from netdev_init()
+Subject: Re: [PATCH net-next 01/15] can: gs_usb: gs_usb_probe(): fix return
+ value
+ check of gs_make_candev()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179770741549.2441635.12625849050513470711.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 19:10:15 +0000
-References: <20261214084303.519437-1-26031212453@stu.xidian.edu.cn>
-In-Reply-To: <20261214084303.519437-1-26031212453@stu.xidian.edu.cn>
-To: Xincheng Wang <26031212453@stu.xidian.edu.cn>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, byu@xidian.edu.cn
+ <179770741699.2441635.3449780598893848960.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 19:10:16 +0000
+References: <20261215115321.429216-2-mkl@pengutronix.de>
+In-Reply-To: <20261215115321.429216-2-mkl@pengutronix.de>
+To: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net,
+ kernel@pengutronix.de, lkp@intel.com, error27@gmail.com
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+This series was applied to netdev/net-next.git (main)
+by Marc Kleine-Budde <mkl@pengutronix.de>:
 
-On Mon, 14 Dec 2026 16:43:03 +0800 you wrote:
-> netdev_init() is assigned to netdev_ops.ndo_init and invoked from
-> pcidev_init() via register_netdev(). Because it is marked __init, its
-> code is discarded once module initialization completes. A subsequent
-> PCI rescan, hotplug, or driver rebind then jumps into freed .init.text,
-> triggering an Oops:
+On Tue, 15 Dec 2026 12:49:32 +0100 you wrote:
+> As gs_make_candev() never returns a NULL pointer, don't use
+> IS_ERR_OR_NULL(), but IS_ERR() to check it's return value.
 > 
->   Oops: int3: 0000 [#1] SMP KASAN PTI
->   RIP: 0010:0xffffffffa0020051
->   Call Trace:
->    register_netdevice+0x635/0x2370
->    register_netdev+0x3b/0x60
->    pcidev_init+0x2fd5/0x46a0 [ksz884x]
->    local_pci_probe+0xde/0x1b0
->    pci_rescan_bus+0x31/0x40
->    rescan_store+0xf9/0x130
+> Reported-by: kernel test robot <lkp@intel.com>
+> Reported-by: Dan Carpenter <error27@gmail.com>
+> Closes: https://lore.kernel.org/r/20261130164854.GxDvgW5x-lkp@intel.com/
+> Fixes: d08e973a77d1 ("can: gs_usb: Added support for the GS_USB CAN devices")
+> Link: https://patch.msgid.link/20261215-b4-gs_usb-fixes-part2-v5-1-17f566434baa@pengutronix.de
+> Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: ksz884x: remove __init from netdev_init()
-    https://git.kernel.org/netdev/net-next/c/63b34f2a078b
+  - [net-next,01/15] can: gs_usb: gs_usb_probe(): fix return value check of gs_make_candev()
+    https://git.kernel.org/netdev/net-next/c/cc17d4d49740
+  - [net-next,02/15] can: gs_usb: detach all interfaces if usb_submit_urb() fails with -ENODEV
+    https://git.kernel.org/netdev/net-next/c/d9f4c4b2d3bd
+  - [net-next,03/15] can: gs_usb: gs_can_start_xmit(): mask invalid parts of CAN ID before sending
+    https://git.kernel.org/netdev/net-next/c/72e838605444
+  - [net-next,04/15] can: gs_usb: gs_usb_host_frame_header_valid(): drop CAN frames with invalid DLC
+    https://git.kernel.org/netdev/net-next/c/23a8b18defdd
+  - [net-next,05/15] can: gs_usb: gs_usb_host_frame_header_valid(): move gs_host_frame_header::echo_id checks here
+    https://git.kernel.org/netdev/net-next/c/a96b903227e1
+  - [net-next,06/15] can: gs_usb: gs_usb_get_gs_can(): consolidate validation of struct gs_can
+    https://git.kernel.org/netdev/net-next/c/121fb0b8d8e0
+  - [net-next,07/15] can: gs_usb: gs_usb_get_rx_data_length(): new function decode the RX'ed data length
+    https://git.kernel.org/netdev/net-next/c/ee427b79a653
+  - [net-next,08/15] can: gs_usb: gs_usb_host_frame_header_valid(): drop invalid CAN error frames
+    https://git.kernel.org/netdev/net-next/c/a9b8e9e0b2a0
+  - [net-next,09/15] can: gs_usb: remove unused define GS_CAN_MODE_NORMAL
+    https://git.kernel.org/netdev/net-next/c/cf8c26d94c2a
+  - [net-next,10/15] can: gs_usb: replace all GS_CAN_MODE_* by GS_CAN_FEATURE_*
+    https://git.kernel.org/netdev/net-next/c/db2185b3c59a
+  - [net-next,11/15] can: gs_usb: gs_usb_probe(): cleanup new CAN channel handling
+    https://git.kernel.org/netdev/net-next/c/20c4f7bfb58d
+  - [net-next,12/15] can: gs_usb: gs_make_candev(): reduce scope of variable bt_const_extended
+    https://git.kernel.org/netdev/net-next/c/34531739ce30
+  - [net-next,13/15] can: gs_usb: gs_make_candev(): sort evaluation of device features
+    https://git.kernel.org/netdev/net-next/c/dcb243cc677d
+  - [net-next,14/15] can: gs_usb: gs_usb_receive_bulk_callback(): reduce scope of several variables
+    https://git.kernel.org/netdev/net-next/c/82156601e2fa
+  - [net-next,15/15] can: gs_usb: gs_usb_receive_bulk_callback(): no need to assign CAN_ERR_DLC
+    https://git.kernel.org/netdev/net-next/c/0aed79b614c7
 
 You are awesome, thank you!
 -- 
