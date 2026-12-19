@@ -1,61 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797654651;
-	b=wwwuDWyLJi9m6+Vz4le9NrG1zwfyINIGxXYzTC7x8+4DB6R7XMEjDVEwYU0oXt191EL+
-	 4kMGjjM6R+1MEH3pbzr/UdfTtvDVpyqJGbLEQVR3wigCVkmsUamD16Ih+foKSj4CJDvbm
-	 LUoutXQN/zSIQoWevElxnt9G6UxOuSkU997j/EsZhIv4biq/vrq5caWau01hfT4WcDaER
-	 0LrtT9sHDUDWq4Fvz6/EGkoqXbVz0LopTPlb9pnvZrIYsFk/6mKeiG8xOXnX5f5xa8UIl
-	 qLJa/HVUhsjHB6FBoXnxAypHtU0X72G80rMTAQ8/5EBrS6WhLXue7qQ4sO8cT1OFXHg==
+	t=1797654677;
+	b=Sw5e/i8bEK8wyhp4gM/A3IDvP5+mkCCw1A2z4Eka9QotsqGIqan5X2KURErrYQkCtc56
+	 t0n/Kt/oZVFgHLfRvQgD6ABdhAvbVlZUFSU9y7NfI+3yw5afQf84BN8/Wm9FEDWZDbF+U
+	 g4KTiN2Tg8uRim62c3IaNtHbtZzOb34w119HYtT59Ci+J+sJCvEHDA4b6JPNdUfDdcdyd
+	 l9TXijpK5KNkGy23IBkrwV0HWHhPsjpsqAneyD8je5iz+WfpSQqJvlKr8/YNMRaBFGFYN
+	 g0tCqJ8yegVh3wQDWyrT4A3DBqDdjbl/V4G5xnqI5l2+L812TirT93KSZdgtmOZu+ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797654651;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=FCvn0NrVxzdylTk4ODhCylvTsneaWzF7QbB8aQ0c9ZM=;
-	b=zw6bXUEpzX212v2+6hW5UNN52TI9GoFgVy/H6ILlmKMKkMjZTLSlXcPpPic5+THUrd0b
-	 /gRnsjsPSyxKT3PxtbaQpi3EQzEyBkfHwf/pH1K0ai6i0aDhujvnUIhae8fUulh27mq2T
-	 UHzoErcxHa1lUMFFB/HHdUNz8UUkVhq3+kJd9hWQriGOpHuL/lUAZ2NEn//zVika6GR9E
-	 Dxn+Tt0fEzEBzTWqlVGp6h4xZWDaW/u1aEkYRXJkpt9byG8lfS9o+TCxAgQJUnft1hkli
-	 lBpE/amtGfUYWZoUtsNDKjZxcnHKV+rv6x0pMmF+Wao5DlzkUxHhDrKXzRwBGaMd04g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797654677;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=FsRdKuw3qrZG6oURli5chFBYaCWU3oHJW8Etn1ojwag=;
+	b=T7+D2JpVCP6N+H8YZazzQVk0X7+DsyZHSSl0cVHqe0GpoGssdyJmnDYlRxD0a5hu43Bp
+	 3CyCVRmrSLQiYMf0odE8dM6VcXEdG5qi1nzOSYfogMaNMDkw8ybjHuc0hcToSJZ3WOFH7
+	 MltzrhXyhkczV7ujT6+eGXyO1g2ezFSnC7yY263NVSwDgNIYJZtsUVSzQ6yRC4bCx4u+9
+	 ybaTdSUBEtG8yVf+2yA949SZg7oztaZ62YUHOLTTtE+80pW7p5lS6/h5DMIBBD71Ngwic
+	 71ISymmr6czLMS3fkyjnJhr6u+Vffo6Hl7RlCOtNITAbFw4Wv9M4n9GWVI3E8IYH2dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CiV6Xc22;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="OBSt/5km";
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E33B606A691;
-	Sat, 19 Dec 2026 04:30:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C033606A32D
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 04:31:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C033606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CiV6Xc22
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2AAA1F000DC;
-	Sat, 19 Dec 2026 04:30:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797654650;
-	bh=FCvn0NrVxzdylTk4ODhCylvTsneaWzF7QbB8aQ0c9ZM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CiV6Xc22cNt2cmirKAo8xTfvZ+4HWpj/S+mMSx3LeCdfco9Q87jT4x6xsH2SrMT7/
-	 6ZepVInCEg6C9VpppyqTYoGCzi5WEe9GaRmZYdqJCOWAlWNKQM7OP5IZoEhDT4gl94
-	 Sqy5yPuTJQ1Be7Rb3j++UyIJO6AJOMzbW/slhp/37Sc1VuFvMu0udhrSVzYlWd2rMk
-	 V0DQilTABfQgeIBL9uAl7uKojCLYZ6gcDgsK6UDpEnY3yYj9qbDZtboCQymg6hEmiF
-	 XblDCBWRJ3zzm2zx1clS2ptwHcS1Vpk3xOuJdlaO5wzXOAp6xX3dLEeuDuMfK0ypeL
-	 35SD9RpzBnTow==
-Subject: Re: [PATCH net-next v7 06/12] amt: size the encapsulation headroom by
- the outer IP version
-From: netdev-bot+sashiko@kernel.org
-To: omar@blockcast.net
-Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, willemb@google.com, dsahern@kernel.org,
- idosch@nvidia.com
-Date: Sat, 19 Dec 2026 04:30:49 +0000
-Message-ID: <179765464952.3147.18005481906712870401@kernel.org>
-In-Reply-To: <20261214233455.666983-7-omar@blockcast.net>
-References: <20261214233455.666983-7-omar@blockcast.net>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OBSt/5km
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797654676; x=1829190676;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=Qc/LDPqS3iz0pTRPWbv3CUadC9jDRdYTJ3mJR7xhAb8=;
+  b=OBSt/5kmUhrOtcvL4S6E7dan/wGuCx5zC3hrEOGLtHokaRszXIQYJ/sV
+   RD+d/w5J+zRpXcENwnffk+PHt53Mn9w0WhAHDdXSwPhDzi2lGTof0GFBq
+   SG5T5+s7F8b/H8m/hVYMt9PwmeyapaADBEYirXRearOTRB1w/fRuMD2NW
+   vq8bjg8hHeE7YgLlym+kL0nw4X77dEYUT5Wg5FZ9SAPp0H+HlxskhexJV
+   Yu0PkrxQuLxeoZXtXG8HIYtN0/idF3K1zND6yfVoxf0I8FIV/Hee4kM2I
+   swEcA4INdBGJ5OJnhytOh2vUeHV32phyFHI4oWfTrH4sP8PcBKVBAQSN5
+   Q==;
+X-CSE-ConnectionGUID: MiMBnkUYQrCfl90UJss7fQ==
+X-CSE-MsgGUID: OYwUJSWhTuGjUAevNi/Kpw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="194409"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="194409"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 20:31:15 -0800
+X-CSE-ConnectionGUID: X0Ul6oe4RnSaHf1z9AM8UQ==
+X-CSE-MsgGUID: Vgg21x0gT5GLRGlxycvPoQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="17909365"
+Received: from irvmail002.ir.intel.com ([10.43.11.120])
+  by orviesa005.jf.intel.com with ESMTP; 18 Dec 2026 20:31:13 -0800
+Received: from pkitszel-desk.intel.com (unknown [10.245.244.250])
+	by irvmail002.ir.intel.com (Postfix) with ESMTP id 1337A3584;
+	Sat, 19 Dec 2026 04:31:11 +0000 (GMT)
+From: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+To: netdev@vger.kernel.org,
+	Jakub Kicinski <kuba@kernel.org>,
+	pabeni@redhat.com,
+	willemb@google.com
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Michal Schmidt <mschmidt@redhat.com>,
+	edumazet@kernel.org,
+	horms@kernel.org,
+	davem@davemloft.net,
+	andrew+netdev@lunn.ch,
+	jacob.e.keller@intel.com,
+	Petr Oros <poros@redhat.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Subject: [PATCH net-next v2 0/2] ice: fix devlink rate tree teardown from DCB/mqprio
+Date: Sat, 19 Dec 2026 05:23:00 +0100
+Message-ID: <20261219043108.70389-1-przemyslaw.kitszel@intel.com>
+X-Mailer: git-send-email 2.51.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,53 +91,67 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Two fixes for ice_tear_down_devlink_rate_tree(), the function that DCB
+and mqprio use to drop the devlink rate tree before enabling TCs.
 
-Low priority / nit picks for your consideration:
+1. A use-after-free: the teardown leaves stale rate_node pointers in the
+   Tx scheduler nodes, and a later devlink port add writes to freed memory.
+2. A possible ABBA deadlock between RTNL (held by the caller) and the PF
+   devlink / VF table locks (taken the other way around by representor
+   attach/detach and probe). The patch only trylocks them and returns
+   -EAGAIN on contention, and skips locking when no tree is exported.
+   This also removes a self-deadlock on the devlink lock when DCB is
+   configured from probe or devlink reload.
 
-- [Low] amt: duplicate headroom and MTU setup across mode branches in
-  amt_newlink()
+This is a part of my DCB fixes [1], the part that matters most now, as it
+is needed for XLVF [2] to be merged w/o amplifying those bugs. Today the
+deadlock is reachable only in switchdev mode, as only the eswitch
+(representor) paths take the PF devlink lock under the VF table lock. With
+XLVF it would be reachable in legacy mode too: ice_init_vf_devlink() takes
+the VF table lock and then the PF devlink lock, and the RSS LUT size
+setter takes the PF devlink lock and then RTNL, while the teardown takes
+RTNL first. The rest of the DCB fixes will follow separately.
 
---
+Petr Oros is working on the proper solution for the lock inversion:
+provider-owned registration as in i40e and mlx5, which makes it
+impossible by construction. That is a bigger net-next change across ice,
+irdma and iidc_rdma.h (not public yet).
 
-> diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-> --- a/drivers/net/amt.c
-> +++ b/drivers/net/amt.c
-> @@ -3993,10 +4000,10 @@ static int amt_newlink(struct net_device *dev,
->  		amt->qrv = READ_ONCE(amt->net->ipv4.sysctl_igmp_qrv);
->  		amt->qri = 10;
->  		dev->needed_headroom = amt->stream_dev->needed_headroom +
-> -				       AMT_RELAY_HLEN;
-> -		dev->mtu = amt->stream_dev->mtu - AMT_RELAY_HLEN;
-> +				       amt_hlen(amt);
-> +		dev->mtu = amt->stream_dev->mtu - amt_hlen(amt);
->  		dev->max_mtu = dev->mtu;
-> -		dev->min_mtu = ETH_MIN_MTU + AMT_RELAY_HLEN;
-> +		dev->min_mtu = ETH_MIN_MTU + amt_hlen(amt);
->  	} else {
->  		if (!data[IFLA_AMT_DISCOVERY_IP]) {
->  			NL_SET_ERR_MSG_ATTR(extack, tb[IFLA_AMT_DISCOVERY_IP],
+Tested on Intel E810-C for QSFP [8086:1592]: dcbnl, FW LLDP agent and
+mqprio paths, in legacy and switchdev mode, with a PF reset in between.
 
-[Severity: Low]
-amt_hlen() now switches on amt->mode itself, so two blocks in
-amt_newlink() have become identical: the needed_headroom, mtu,
-max_mtu and min_mtu assignments in the AMT_MODE_RELAY branch, and the
-same four at the end of the gateway branch.
+[1] https://lore.kernel.org/netdev/20261102105346.30739-1-przemyslaw.kitszel@intel.com
+[2] https://lore.kernel.org/all/20261121230123.316391-1-przemyslaw.kitszel@intel.com
 
-Neither branch changes amt->mode, amt->local_ipv6 or amt->stream_dev
-before those lines. Nothing reads the dev fields until the if/else
-has finished. The gateway paths that jump to err earlier don't care
-about dev->mtu either.
+v2:
+ * track the exported tree with a flag, and take RTNL for the export
+   (Willem)
+ * check extack before using pi->root in the rate node ops, which
+   devlink calls also during a reset (Willem)
+ * tear the tree down also before starting the FW LLDP agent, keep it
+   with custom Tx topology; log the -EAGAIN (me)
+ * more details in the per-patch changelogs
 
-So the four assignments could be done once after the if/else, with
-amt_hlen() stored in a local hlen instead of being called three times
-per branch.
+v1: https://lore.kernel.org/netdev/20261210104933.232032-1-przemyslaw.kitszel@intel.com
 
-This is not a functional problem, just one less place to keep in sync
-when the v6 bits land. Could you fold that into this patch?
+Przemek Kitszel (2):
+  ice: clear stale rate_node pointers in
+    ice_tear_down_devlink_rate_tree()
+  ice: don't block on locks in ice_tear_down_devlink_rate_tree()
+
+ .../net/ethernet/intel/ice/devlink/devlink.h  |  2 +-
+ drivers/net/ethernet/intel/ice/ice.h          |  2 +
+ drivers/net/ethernet/intel/ice/ice_dcb_lib.h  |  1 +
+ .../net/ethernet/intel/ice/devlink/devlink.c  | 41 ++++++++++++++-----
+ drivers/net/ethernet/intel/ice/ice_dcb_lib.c  | 32 ++++++++++++---
+ drivers/net/ethernet/intel/ice/ice_dcb_nl.c   | 18 +++++++-
+ drivers/net/ethernet/intel/ice/ice_eswitch.c  |  3 ++
+ drivers/net/ethernet/intel/ice/ice_ethtool.c  |  8 ++++
+ drivers/net/ethernet/intel/ice/ice_repr.c     |  6 ++-
+ 9 files changed, 95 insertions(+), 18 deletions(-)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214233455.666983-1-omar%40blockcast.net
+2.51.1
+
