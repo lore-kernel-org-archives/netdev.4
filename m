@@ -1,53 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797695383;
-	b=I7V2Kv9JxuMTRJktDFl9R1CcAF7BceRFiYaq2v2PJj3xSKh4YWA+aAm9bM1FV3+SQjCs
-	 hbYF0EzoMMVMR0R17zDC4V6e85/4waI41d/8c0pzdGF8ipTkHuj6xTu52+KSNwV7/qcTz
-	 cqW4O0oGAHN4Z4KlTyFZW6K2L0bHIzIpczF60jD+8R1Mo7+1S9bzro4/TxtNO+9G+2vWy
-	 gEQ3Ci1Lnilu4304Obzd9DNAn2l+TEVKKD4eFi8+IZEiL2xni8QkWiej8c7Gnb5Cq/dqg
-	 XbYhLqbG0rd5S9aO63wKIXO8hWXcWlxmswUD7RqWhhQOdUkF8tWVuRcAFEYJ2rd/vlg==
+	t=1797696303;
+	b=atD5r4oaQf3qAlApb13tF9QpRWKjMJOvXAo1vjXcsdaaDU2vOT0kQr4tK6LQ9o0FNKgD
+	 Vu4vWM0sSI2Y7yvKRDtjAexxB88vdnukwkjdLWdlnXD4sUoe/x5hDT4rXO1cWreP8GPvV
+	 S604ld6daesfuj4lxTkkDzp91am+EvqJBtzlwKYgm/fy+dNd/KclJVFTM4uDEeARnCkFY
+	 FxCOZhrV3iZpzL4HC/yfhNbbeGtPdjvrgukbo9cLwtYsIqBBl5STlKEgaVocT5mAKXTJX
+	 mK149jZ8qPoQtWwJlIsWBheQYLrpOTOcOiT0H4+ApUXTZsU4O6AamCcw8QJTOoAtPWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797695383;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dYzWWusR6HGl7QktSZSH6ydRFnqTNbBnd/K6Lb9KxVI=;
-	b=ppcYm2bXFBe0euZUMUjENp+R46qqeoa2tFQQpGoYjBpow3YnH//rK+afuzlhCHhB8hTX
-	 e7PC4w7MNrJ/UIhJDPju0kHkMuaBCmsbQI0PuO1t7zjWQMMJGxHS2HQvh6oYmKHCgtlfH
-	 AloiM34A+9MrjU+Yi70H7KruK+WM5HRTVEwHw/BrZDvzdclVTCOj1QBvYhXQaa9Zkz0H1
-	 39A6zEVysU9Ztg3Ag4tdFTniJzyldtQzIYIcaGI9v8kv5cQGbuytzdQccAn2LT1MUMp9E
-	 WTN/AKhCvXxIYjmKIQ1aRCqhy/HwQiD7t+549dwWAPPaeh1KMn0Vs/xxxeAuweFN7Lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797696303;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=nfYl9tEPLEhQAwOWHrH3uIfbUz/J4if4UEi8cWqpouo=;
+	b=Rog78E1PbI364eX50AUO8Bg08uLPaTl3U6Z61I4MSrV87vytkfELGhBLBhkAWKxJE7vQ
+	 AHkbUMyZbUc2qcC+afuiPTmd2h4cX/lfby4Axasn7obbQh2VOl50Q4IQiRbyODW0IICai
+	 FEjfqBqZKDmlN/r35tr7lRw7VEtwr+kpYUp+C8VBblPz+EXiKemfuDn2JSH73nODQ4JM7
+	 nOkDvYucEK1tjzQFOvs6PdS23J6ZS7G98E56NhYrmWll39dL0VScVfi2BU5S5/F2Z8lcy
+	 V0qLlwuXJ0ZGBACnEFDb89AMwVdjXnhKYZLFvj/gBZxu0mueILJKBcZzFYcHDdRpnaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gsCHde68;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C704F606A684
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 15:49:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C704F606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xeuyX-000000007Mw-1UnX;
-	Sat, 19 Dec 2026 15:49:31 +0000
-Date: Sat, 19 Dec 2026 15:49:23 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Piotr Kubik <piotr@kubik.pl>
-Cc: netdev@vger.kernel.org, Oleksij Rempel <o.rempel@pengutronix.de>,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Subject: Re: [PATCH net-next] net: pse-pd: report searching for a PI that
- waits for a PD
-Message-ID: <179761351323.2125668.5487785601697949273@makrotopia.org>
-References: <20261218161229.3766387-1-piotr@kubik.pl>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BC1B606A332
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 16:05:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BC1B606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gsCHde68
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so21391235e9.1
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 08:05:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797696302; x=1798301102; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nfYl9tEPLEhQAwOWHrH3uIfbUz/J4if4UEi8cWqpouo=;
+        b=gsCHde68Ed+nqLPzB3Iw26W7HDTLVGUhniLEaAc29weL+kUzQabhtYJNtwECU66IHK
+         SzH9gla67gGKKfX/x5dLZGooqcgat97b7G/8vslOHRH6v35GxLYt4S7rlYzasfNsg8gY
+         llXUz6HLxQqBhc/vw6bzsBowCvh+ygL01OON50VkJKCnHqr1wB+N4uCpWFbYJiMhIuUI
+         8m4n2xqs9r+zuTCJmMQeL4Pi369n3oDZA4B4CdZahr/GEgQ3nN+SVRo1djba1ZK0dPOZ
+         8DdEK5QGlStGK3Ebde8i3bbeE5RZCYnrhffDMtsJJw6vQzBa+FORQX+NvHYuxEKpmiJP
+         B0tg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797696302; x=1798301102;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nfYl9tEPLEhQAwOWHrH3uIfbUz/J4if4UEi8cWqpouo=;
+        b=OSP5UFdwKNmcMWKpgwEcEck18HY3zj3kjYHZZHPimjdJp3oKuBwZ2ZW1Mikj4Dk4W0
+         NtxF+p2XmU9jFRSFkkLTNYeyoSyeA9hEO3GyJ4ft6GQgMuHRkWhG2HYpGNsOCvBm/Tkv
+         v1Dgm+h7mKd3TlQ6fOJs4lTkm3yCW3OIblkDt9uW+H/N0FiNBXAMWR9qsKb2p9/MbfvL
+         XzTm3OgyzvfLzaJsRJlVIJ8NvmFzxbw6EyQyDTwesZEmJz7RxtSZYH2eFORBGofOwdgZ
+         T7nI7kRTvakW+9MJxLkJ+dDc4D4HTQtjBGzekXMZZwqyYUVo284bFaIIfIhuWmZtUiFH
+         tMMw==
+X-Gm-Message-State: AB4q+uH3fsLltJzK4m8Z+QiBPbeCb4VEf06GQv5TiEMLcs0olt5KY6sZ
+	V/XAEgI5pDj1tgaBikRolcZMTKJ319NCsNYBWXz7SLRsBai+9mHncMr7
+X-Gm-Gg: AZFdTZcX6iRMDLvE3nAk7GCskg2hKL82raV5ppgy5vyOqqxPdCXm7bWfsxthtVK4LJq
+	rxiTT49D2QR2dMmDkbcH62YqQ62gMvvu7nrC/vDWEk3VHik6fd81V2ZEcWnPUUGkASHSePYNDtl
+	SXJKTS3KtzM6N+VZ7M2DiWXIgXGugpGZa0FV1LloFFUwXijS9xRQAv8rkzgr8qzuyieZRYZyV/a
+	PdG1yvOvYx9QHuNe6+xzEvvFNCX+hUYyKb4N2kU4w8eq88+KHLKVP8lPK3ao2VM/T9BxE/HBLQH
+	peWYq2g1AO4GfAeiRfW8jHvNuOaztm32j1hcb2uNZix9kYhXTbIjOehkgRfTpvN3HW3JjTukJF2
+	4PL5kkLlG1Uz2DQ1eHYtM42GFixnY6aoVBQNZAKMKFs9qOOIBZ2VXveqBQcYrZMRMRWVYktFJzi
+	ZJ8OJIrZXxCtaCfBC7X2YNB+Sp3wWO8g85pp+APT9nEzE78EKHrWuy111q5pcaaiFVsN/rvzKaT
+	0H0AAXNT/6DT0w26Vvdt+O7WrlPFT6Y8LUc9bOYQU6b5Ey0MV6s3qk6Ne69Whj304l1Ds75Pqs3
+	TWKizhYTmsWdKe2DR4Sh393DtAFFhyaPUi5l2MOIyBj/oRggJCwzKPFrSm0u9omI7mtOiOPgOb2
+	39kBjQF+P30u5oFg/fwRVrdBlKrSn9EB+S3Mzgafr5JRa7o0oOmRvySAtuvQqDrQmJGhBmSy9Mk
+	ZYTch1
+X-Received: by 2002:a05:600c:1d02:b0:4bc:67b9:d1ed with SMTP id 5b1f17b1804b1-4bdb2569145mr33964135e9.35.1797696301478;
+        Sat, 19 Dec 2026 08:05:01 -0800 (PST)
+Received: from kali ([95.86.64.115])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm73820765e9.15.2026.12.19.08.05.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 08:05:01 -0800 (PST)
+From: Nave <naveh.me123@gmail.com>
+To: krzk@kernel.org,
+	kuba@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	horms@kernel.org
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	lkp@intel.com,
+	syzbot+c2d417f06523d8133c6a@syzkaller.appspotmail.com,
+	Nave <naveh.me123@gmail.com>
+Subject: [PATCH net v4] nfc: nci: stop queuing cmd_work when unregistering device
+Date: Sat, 19 Dec 2026 18:04:39 +0200
+Message-ID: <20261219160440.10945-1-naveh.me123@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -57,33 +102,156 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218161229.3766387-1-piotr@kubik.pl>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 05:12:29PM +0100, Piotr Kubik wrote:
-> @@ -1745,6 +1745,15 @@ int pse_ethtool_get_status(struct pse_control *psec,
->  	status->podl_pw_status = pw_status.podl_pw_status;
->  	status->c33_pw_status = pw_status.c33_pw_status;
->  
-> +	/* Under software power control, an admin enabled PI keeps its power
-> +	 * off until a PD is classified, so the driver cannot tell it from a
-> +	 * PI that is admin disabled.
-> +	 */
-> +	if (pi->pw_d && pse_pw_d_is_sw_pw_control(pcdev, pi->pw_d) &&
+syzbot hit a "pwq busy" warning in destroy_workqueue() when removing an
+NCI device in nci_unregister_device().
 
-Nit: pse_pw_d_is_sw_pw_control() already returns false for a NULL
-pw_d, so the pi->pw_d test is redundant.
+After commit 4527025d440c ("nfc: nci: fix circular locking dependency in
+nci_close_device"), there is a small window where new work can still get
+added to cmd_wq during teardown. Even after nci_unregister_device() sets
+NCI_UNREG and nci_close_device() flushes cmd_wq, concurrent callers in
+nci_send_cmd(), an expiring nci_cmd_timer, or incoming responses in
+nci_rsp_packet() can still queue cmd_work before
+destroy_workqueue(ndev->cmd_wq) runs. Also, nci_cmd_work() can restart
+cmd_timer after teardown has started.
 
-> +	    pi->admin_state_enabled &&
-> +	    status->c33_pw_status == ETHTOOL_C33_PSE_PW_D_STATUS_DISABLED)
-> +		status->c33_pw_status = ETHTOOL_C33_PSE_PW_D_STATUS_SEARCHING;
+Add an NCI_DESTROYING flag set under ndev->cmd_q.lock in
+nci_unregister_device() after nci_close_device() completes. Check this
+flag under the same lock before queuing cmd_work in nci_send_cmd(),
+nci_cmd_timer(), and nci_rsp_packet(), and before re-arming cmd_timer in
+nci_cmd_work(). Finally, synchronously cancel cmd_timer and cmd_work and
+purge any remaining skbs from ndev->cmd_q right before destroying cmd_wq.
 
-Tested on an SDG-9000 running OpenWrt's 6.18 kernel with the si3474
-interrupt series: an admin enabled PI without a PD reports searching,
-also after its PD was unplugged and after an admin disable and enable,
-an admin disabled PI reports disabled, and a PI with a PD reports
-delivering power.
+Reported-by: syzbot+c2d417f06523d8133c6a@syzkaller.appspotmail.com
+Closes: https://appspot.com
+Fixes: 4527025d440c ("nfc: nci: fix circular locking dependency in nci_close_device")
+Signed-off-by: Naveh Medalion <naveh.me123@gmail.com>
+---
+Changes in v3:
+- Replace early NCI_UNREG/NCI_UP checks with a dedicated NCI_DESTROYING
+  flag serialized under ndev->cmd_q.lock after nci_close_device(), so
+  nfcmrvl firmware downloads and device reset during close are not blocked.
+- Also guard queuing cmd_work in nci_rsp_packet() and re-arming cmd_timer
+  in nci_cmd_work() under ndev->cmd_q.lock.
+- Purge ndev->cmd_q after cancel_work_sync() in nci_unregister_device() to
+  avoid leaking queued command skbs.
 
-Reviewed-by: Daniel Golle <daniel@makrotopia.org>
-Tested-by: Daniel Golle <daniel@makrotopia.org>
+---
+Changes in v4:
+- Fix indentation of nci_send_frame() in nci_cmd_work().
+
+---
+Changes in v4:
+- Fix indentation of nci_send_frame() in nci_cmd_work().
+---
+ include/net/nfc/nci_core.h |  1 +
+ net/nfc/nci/core.c         | 36 ++++++++++++++++++++++++++++++------
+ net/nfc/nci/rsp.c          |  6 +++++-
+ 3 files changed, 36 insertions(+), 7 deletions(-)
+
+diff --git a/include/net/nfc/nci_core.h b/include/net/nfc/nci_core.h
+index 664d5058e..6d560dcb3 100644
+--- a/include/net/nfc/nci_core.h
++++ b/include/net/nfc/nci_core.h
+@@ -31,6 +31,7 @@ enum nci_flag {
+ 	NCI_DATA_EXCHANGE,
+ 	NCI_DATA_EXCHANGE_TO,
+ 	NCI_UNREG,
++	NCI_DESTROYING,
+ };
+ 
+ /* NCI device states */
+diff --git a/net/nfc/nci/core.c b/net/nfc/nci/core.c
+index 73e3a9647..c1a9d393c 100644
+--- a/net/nfc/nci/core.c
++++ b/net/nfc/nci/core.c
+@@ -622,11 +622,15 @@ static int nci_close_device(struct nci_dev *ndev)
+ static void nci_cmd_timer(struct timer_list *t)
+ {
+ 	struct nci_dev *ndev = timer_container_of(ndev, t, cmd_timer);
++	unsigned long flags;
+ 
+-	atomic_set(&ndev->cmd_cnt, 1);
+-	queue_work(ndev->cmd_wq, &ndev->cmd_work);
++	spin_lock_irqsave(&ndev->cmd_q.lock, flags);
++	if (!test_bit(NCI_DESTROYING, &ndev->flags)) {
++		atomic_set(&ndev->cmd_cnt, 1);
++		queue_work(ndev->cmd_wq, &ndev->cmd_work);
++	}
++	spin_unlock_irqrestore(&ndev->cmd_q.lock, flags);
+ }
+-
+ /* NCI data exchange timer function */
+ static void nci_data_timer(struct timer_list *t)
+ {
+@@ -1329,6 +1333,14 @@ void nci_unregister_device(struct nci_dev *ndev)
+ 
+ 	nci_close_device(ndev);
+ 
++	spin_lock_irq(&ndev->cmd_q.lock);
++	set_bit(NCI_DESTROYING, &ndev->flags);
++	spin_unlock_irq(&ndev->cmd_q.lock);
++
++	timer_delete_sync(&ndev->cmd_timer);
++	cancel_work_sync(&ndev->cmd_work);
++	skb_queue_purge(&ndev->cmd_q);
++
+ 	destroy_workqueue(ndev->cmd_wq);
+ 	destroy_workqueue(ndev->rx_wq);
+ 	destroy_workqueue(ndev->tx_wq);
+@@ -1411,8 +1423,15 @@ int nci_send_cmd(struct nci_dev *ndev, __u16 opcode, __u8 plen, const void *payl
+ 	if (plen)
+ 		skb_put_data(skb, payload, plen);
+ 
+-	skb_queue_tail(&ndev->cmd_q, skb);
++	spin_lock_irq(&ndev->cmd_q.lock);
++	if (test_bit(NCI_DESTROYING, &ndev->flags)) {
++		spin_unlock_irq(&ndev->cmd_q.lock);
++		kfree_skb(skb);
++		return -ENODEV;
++	}
++	__skb_queue_tail(&ndev->cmd_q, skb);
+ 	queue_work(ndev->cmd_wq, &ndev->cmd_work);
++	spin_unlock_irq(&ndev->cmd_q.lock);
+ 
+ 	return 0;
+ }
+@@ -1630,10 +1649,15 @@ static void nci_cmd_work(struct work_struct *work)
+ 			 nci_opcode_oid(nci_opcode(skb->data)),
+ 			 nci_plen(skb->data));
+ 
++
+ 		nci_send_frame(ndev, skb);
+ 
+-		mod_timer(&ndev->cmd_timer,
+-			  jiffies + msecs_to_jiffies(NCI_CMD_TIMEOUT));
++		spin_lock_irq(&ndev->cmd_q.lock);
++		if (!test_bit(NCI_DESTROYING, &ndev->flags))
++			mod_timer(&ndev->cmd_timer,
++				  jiffies + msecs_to_jiffies(NCI_CMD_TIMEOUT));
++		spin_unlock_irq(&ndev->cmd_q.lock);
++
+ 		kcov_remote_stop();
+ 	}
+ }
+diff --git a/net/nfc/nci/rsp.c b/net/nfc/nci/rsp.c
+index 02024c942..e0250bee7 100644
+--- a/net/nfc/nci/rsp.c
++++ b/net/nfc/nci/rsp.c
+@@ -455,7 +455,11 @@ void nci_rsp_packet(struct nci_dev *ndev, struct sk_buff *skb)
+ 	kfree_skb(skb);
+ 
+ 	/* trigger the next cmd */
++	spin_lock_irq(&ndev->cmd_q.lock);
+ 	atomic_set(&ndev->cmd_cnt, 1);
+-	if (!skb_queue_empty(&ndev->cmd_q))
++	if (!test_bit(NCI_DESTROYING, &ndev->flags) &&
++	    !skb_queue_empty(&ndev->cmd_q))
+ 		queue_work(ndev->cmd_wq, &ndev->cmd_work);
++	spin_unlock_irq(&ndev->cmd_q.lock);
++
+ }
+-- 
+2.53.0
+
