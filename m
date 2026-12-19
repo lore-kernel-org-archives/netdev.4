@@ -1,60 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797712761;
-	b=P0yIQSWafJ0mcJM+IV97W1gvvkG8egENzxXZncL9rYSoP5+Bu3D2zo5R65nqL+xwWhhM
-	 dlAwqgQJ2ozdszBtCPW6u4At4Ejoq+2vzwOYIAKx+yHJrC3pFYNRb1TFJpOexP1kWEzpm
-	 biIGwAAy4c0z4/gLn+NSXyqHW22o+SrTmTp71+MTsS1q8m43MG+Crnnrd9h7XDI6v2ONm
-	 Bla2d86xu+glHYGLjOoyU1zD+mwMRRAFiiUTppPaicFwXHb5BiMh1Q0wYH37A6CcFA1Mg
-	 iP5SQI9uWH2tXSD+uusDFS30BRVHSj4EqeV+fMhUudOR2Hivv2SEr8jrS6Irr4OCLlA==
+	t=1797712836;
+	b=Y7saZkY5NWx4m59Qy1/qOFgSFnzqN2TS+JCysaAyBnlVhQm+VwUVK3UsAO1/J+FKRwYA
+	 xVD/U9X8vcAl6Qr4PQB6DpEC7Y7s8KSGpKYN/YEXFwRfgN0mVdYfVxWFnRIrk1u0qn7jq
+	 caf09YLZpbmQLl1mkmbmoV3FbTb8EluxgHA7yUP1/69GfO4PGtKswlVtUCGNgRELCgkEw
+	 tmZ11U2ugsA7iBhByiWQiixXZNMc72mb1nyUwFdB1OaTXGnbzoZIs3FPMLLp9mY66JiRo
+	 6/oFUdHTWCdCK6R7Hixo9hnS+2c6TRsEi0pdMP6XP80kEUQ71ZidSliTMXVZGtObOtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797712761;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797712836;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=DSePuqfScQ1hXEg3EGpCXUU40i4OHiLH9ubZbpD9sDg=;
-	b=x0ACFVzP0JuN6lKGprc1531p3k0lP2MMdyvsV3gLSpfIWuOdau7XrKyj8Gq0V57C2W4D
-	 NSpxOmhyYcHR8Zi9Cgzm9dSnshOED+EaLrBZuXaUxqH52wkwkX7j2YFR++sxLiauSMgvC
-	 W+CF9lhuE41QI7o1YxRzCNgZhA9fVkCo0oaCCc3YSrABOcGDeNxrVExRL2WN12J3+IqjH
-	 UHTSJeoCSdajOl+RhY/iQ3RXVwx5/Smh/AHE/GahsMJPjWaA5YlwfvYSsd7YN5psOyx4k
-	 U/eeMym3kV8XJ2NYwzbn8LMll9CiRR6tntAPVbYP3pMJFkP65ZPvH6i7ogU+qNuL/tQ==
+	bh=sP15RWU2QMifh/QqelDw+fklqVMQ6NGsYFFRoGTyQ5U=;
+	b=MivJIvQqGFUikLzu0DagU3VOejCm1g6cPp/Agk5HrynsvuBZ8xLEe5p+16310DtKnPoo
+	 sc9rwb50QrR+KPEV78BhDGDuIS1kHiBVrK9WXVkcJ5+xVkB0+dvNZ6l64m+3DQfk2kF3q
+	 wSC0m4FIt/kzhWWFzwe9xgNdiypayH1PJTwo+CL8TEb1r732SOzTpDMMl63p49UZaeYdj
+	 PBdJpB/h03stXmKfMxr68KMBagD79BwnxQZ26Mxyp6q9GzfkW9CF2B/eOY4RINvJwd3Jx
+	 OzQGlyVkcleIx6COzptOngM0DaU48ExnEf7mm2J1L8fg9hWwOq3XQkUG4C4MgpagT0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J7zL9dVi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwAecsGv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 937D3606A32F;
-	Sat, 19 Dec 2026 20:39:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03033606A32F;
+	Sat, 19 Dec 2026 20:40:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J7zL9dVi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 138F41F000DA;
-	Sat, 19 Dec 2026 20:39:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwAecsGv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A77C61F000D9;
+	Sat, 19 Dec 2026 20:40:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797712761;
-	bh=DSePuqfScQ1hXEg3EGpCXUU40i4OHiLH9ubZbpD9sDg=;
+	s=k20260515; t=1797712835;
+	bh=sP15RWU2QMifh/QqelDw+fklqVMQ6NGsYFFRoGTyQ5U=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=J7zL9dViFkA7EkXDvxNntn/mUpzHUIptEmYwd0nZ4i0/6g6ieU23bzdBk8LBOaRqO
-	 P2BobDQxNHC1Z2zdE2gqff4KU5itLXRu2J20zZxLCeSjmM1/bk7T9N1/oMHhA+5W8l
-	 7zSO7l3D2iZfL8+/CaGDRBzQzrSkdnUsbbpXBJsj58hECIq07QbnoLdd5jSvE/YG5i
-	 z68XgeCw9AKdJsfwWmTovQ3T/QZJuJBlhyv/DE8wBfN0eRLLtJxeRsVTq20YKKrM7R
-	 G5tTgNv5ZnYUgNU9Br7r5jBXSMsNATUiX+d0YivUmCSaIRu/rdiVhVh86fwZOqrkMg
-	 bUd5FZ53DB0IQ==
-Date: Sat, 19 Dec 2026 12:39:20 -0800
+	b=XwAecsGvTKvngR47X+709HpVUSOSiJlIohBFJDCQAIPRJtmyxZkbzcnP+P4ouoyA+
+	 XpIaHR/VOVt2WKgynontuzIQt6XbZOVS7hnqKJvfZvfhPjGmdwcnfrc0lSVRY40+k7
+	 4gs8nJdGZTyusjNLJu+o9WSHNSi1Riv8hUU1kBwQaH/lT6lf1bEVeW0vosWVP72x9S
+	 M/+zds21HizITAdbz7mMsk71Cv4hld7UVw8h60VkHb52OOvYBFJOwzOiLSqCzaH83N
+	 k0aaVzl36Q5iyy6sEjzrpSyLSHC/w18+2/kUqXFJ4vhefCeqQrS7KPz2eZ4KUHNGWW
+	 6oM6f+8usE9mw==
+Date: Sat, 19 Dec 2026 12:40:34 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Austin Schuh <austin.linux@gmail.com>
-Cc: Xin Long <lucien.xin@gmail.com>, Marcelo Ricardo Leitner
- <marcelo.leitner@gmail.com>, linux-sctp@vger.kernel.org,
- netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon
- Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>, Shuah
- Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 0/9] sctp: fix abandoned messages, late fragments
- and partial delivery
-Message-ID: <20261219123920.03e7d343@kernel.org>
-In-Reply-To: <20261213211121.1036527-1-austin.linux@gmail.com>
-References: <20261213211121.1036527-1-austin.linux@gmail.com>
+To: valentin <valentin@devling.xyz>
+Cc: Daniel Borkmann <daniel@iogearbox.net>, Nikolay Aleksandrov
+ <razor@blackwall.org>, Alexei Starovoitov <ast@kernel.org>,
+ bpf@vger.kernel.org, netdev@vger.kernel.org, Andrii Nakryiko
+ <andrii@kernel.org>, Martin KaFai Lau <martin.lau@linux.dev>, Eduard
+ Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev
+ <sdf@fomichev.me>, Song Liu <song@kernel.org>, Yonghong Song
+ <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, "David S .
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Willem de Bruijn <willemb@google.com>, Jesper
+ Dangaard Brouer <hawk@kernel.org>, Qi Wu <shijing.wuqi@linux.alibaba.com>
+Subject: Re: [PATCH bpf-next 0/3] bpf: Fewer and shorter RCU waits for tcx
+ and netkit
+Message-ID: <20261219124034.4a994f81@kernel.org>
+In-Reply-To: <20261213215709.286145-1-valentin@devling.xyz>
+References: <20261213215709.286145-1-valentin@devling.xyz>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,12 +73,10 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 13 Dec 2026 13:11:12 -0800 Austin Schuh wrote:
-> This series fixes six problems in the SCTP data path, found while working
-> on our userspace SCTP message bridge application, which uses PR-SCTP,
-> and adds selftests that reproduce each of them on an unmodified kernel.
+On Sun, 13 Dec 2026 22:57:06 +0100 valentin wrote:
+>  drivers/net/netkit.c | 7 +++++--
+>  include/net/tcx.h    | 2 +-
 
-I'm going to assume without looking that at least one of the sashiko
-complaints is valid here since this is a v1
--- 
-pw-bot: cr
+FWIW
+
+Acked-by: Jakub Kicinski <kuba@kernel.org>
