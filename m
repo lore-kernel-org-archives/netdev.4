@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797663707;
-	b=e+ENYEHWLtSjW1n2LYKw5L/xOZAcH7N45pKmItNODAG5A/t2hzFkn98dzheIFcDJThFL
-	 jvU5XOWa2CZgomn+k+HJjc9xNxmlfxLI6rsdRhM1FXoO3X6JdfNliTmiUcaBR934chFng
-	 wV6NbjF/Mvfvlafk+INpeonheyoj4ROx39lCtkoSTYqNAQ1o1gR2NBKOMlcE0yAC+spV9
-	 Gq+fcrbetg6UjfDczTztJGwr/u/cr7n2UJM6LGbGQQh6s72kaCsHXk9dZcP6yWbiKMjWf
-	 /LFLCo2Z63fN3uJCkwBs06nBpxjaWkQdJKFJGBkfUuZ6SzUyEsV3hSQ0SzlGn6r3rIA==
+	t=1797663709;
+	b=eEaPOD98ycE5+FraIMu+Py/lR6BfJuRWqfSSWI54HFkjvXQhohBb8gnKXGVOGeQmYXcL
+	 9+Ixzrx6A2E7i4iT55dFxBSjneXNOgVyWSPgo1tE3baEUu4tdbqYFoz/qKszmGH7WDiH5
+	 bVtbCZLwRJWNiRpDJ9fIbH2ENDYWQYIhFq0Aie8DHl0lfPM2VXJrsL0UhmS0ozqiuUcra
+	 1DyFw304DjLA2nwu6Z2TNUdb4GRARdJR0VSv9QxkyDwQ7DNYH8bfikOUf9YIgUMn20IGQ
+	 ALmR1KVd9slc3ki1a0t0VWZ8Mxx1qsk+ONoNAe4SaH9Bi13/81KAVz7KFbOeNAIM9Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797663707;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797663709;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=MVnOLOM9MtrCclYXogFhVdOfBP8wny5LpEKBIcxhWUo=;
-	b=EstkoYQjNeOqhAxclD/9Oa8H1RmflRZKBgCwRHsHFgbjsvu2f3RmHyebUDDqA2bhBbjU
-	 Dmyrtenl3Ke6Qh6w5hPPJNhIdjgUL1zsHWmetiLD6UXTyWK3EdZAL2BSqDJ3DL+2i9O0P
-	 G4gGtFqDjwQHoogtovoU39RVdcgKUD/KoKVZ6oeSYELhJ5QPBRQ/jLPrixxPGF6uwL41J
-	 1henJPLWLh1t8v8BzBPwvzUafAtACC1AxGqipFT/ZzBnVCxzD8Qe17dOu9hU4h7XuH+87
-	 SsomBkiDlFOCVjF1d6xi0MI+TvAmHLaoGS9Z92pAS5Ow57ruUjgkqQY7tuIqZ5m0fcg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=mNV+0Fs6NeEy1/eZ/xJOQiXC0s3npt2Y78WL2croNSQ=;
+	b=gOP42nLBrsTJD+yD5/K0HAl+8aVCTMYO/JLQb0P3uBmWdM7XqmuCOMYbSCeRpt+3doN6
+	 dkUXQPNjL7vJbjHSTTfmhexc72J9scxWX+ewZMgMoTOvP+fEj6N4vmTbpHQauJy/P9SLo
+	 XiP+2y7LOCJ3cdSnIpbIErSxfX8LNea67LuACbANECvaDnBgMJ/LEGNV5suiwdcagHNeH
+	 oX183eAN3O4S5AoHKbIh36V6FfSVyAjfRgSiLGSfKqegV+cUj7A2tcKy3Qt0/KWYMaBaR
+	 vJwdOAQxKKkOKltPo5+/qRzIAUJ+ZrvZhJEP3iF1OqYoxZhVMFy6xgVoRe9LXCP5R2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wkennington.com;
 	spf=pass smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=Hlw7CotA;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=gNR7XNnJ;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 279BD606A336
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 07:01:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 279BD606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D902606A33A
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 07:01:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D902606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=Hlw7CotA
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f49f3fe7fbso15551805ad.2
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 23:01:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=gNR7XNnJ
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f4f5bf835dso20031275ad.1
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 23:01:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797663706; x=1798268506; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MVnOLOM9MtrCclYXogFhVdOfBP8wny5LpEKBIcxhWUo=;
-        b=Hlw7CotAVZgvW07PjWsaCVrvdnYx1JrMckNthXxgHcmwQVfzimT0CJBDm1TON7SSTQ
-         gCzDZQF4Z4O+iUIBXYP/k3rU4lhBW88niMOy4imU5FYtbZJvjgMCgyDnc546jjtr7wEj
-         HWFfkERg+FEikljYVTT1l6mHp3TcU3TGTDR7q/Ul2CiZ1TuX7xaBxibsDZkwO05e4NoF
-         D7BrYfGa6wtFnYR6EY46tVNTpE9wHR+7JBA3csmagz1QKV8K49CifBJA56+6Yvku1MIu
-         +iF7aaW2lelh7nIkEENKVyILd1Lc4zHYpHjsheNOBaiF71oVtxuqziWw1weXREueuR18
-         GAIQ==
+        d=wkennington.com; s=google; t=1797663709; x=1798268509; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mNV+0Fs6NeEy1/eZ/xJOQiXC0s3npt2Y78WL2croNSQ=;
+        b=gNR7XNnJrMmB5ehE9lvgD3UIow1Cfa7KPs2CYpCYP7rAQrTTsUYFX8AN8h4OLAyufm
+         wKgyKLIYERu5Qn0EJIJ2KA46Yo0YTv9TtKIiTO3NXUuUwYdIEWHuBLPcdJ21idYCjOMx
+         V02LJkvgDYatk97YDX/2Si/8slpXs3XU2ObYSh+l196WZIzRtV0Oj/MTzcc10iuAHHWM
+         Mxpio5dvWaAr/EWWIv6IwVeBFFSLC4eQ8s6T1K+cRGHT/OJN6P4OcEdSio4hYHp5rfjJ
+         qPKQ0KtvbEtyjLZv2Yp7zvrbmWK1n012m09/GUHngmXTlX+kXhkKj6uHeSetWYev8W4m
+         Q4FA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797663706; x=1798268506;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MVnOLOM9MtrCclYXogFhVdOfBP8wny5LpEKBIcxhWUo=;
-        b=HLuavXyLs+k6iWaZStnLo/Uy/MdNcmKxH4naRVn2jnY9OnmNXaqQYVHMIW8DGjwOdD
-         K4zPG1rWUJJFOGLKlNCkaybTsDpZVdUrCQuLZMG8eI/nc9sXFpoovyfn9PApbTs/XIO4
-         XToBznqq9zJaPkpm7fF+y37kKzhJZSr15wWa25sy7mssgXDc2/3DqX08jz70kC4CqYYg
-         SnBWXf1tgU7fGxJazXLpLl1zAPAnzavT6+oCf+yOFvW24LzB+BrqVRqLuCAusE43V9Lb
-         vVk0fNfjZomMad8UxUSNYvzyx4eV+WWyIJ5HcjNNqjOS76EqxJ9Jg1Zqu26BkwjOqqbN
-         TuGg==
-X-Forwarded-Encrypted: i=1; AL+hErHXt9/E7H+4FaBISmALPDuZLeoe8/G/+4+FXW31Jyv5p5u3lu1CrRdiiPFxd6mG6nwUY5QQOJo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHubOS+4pFvsxNtA5TxZ0lm9LZ7TsC1fdG5Fcv/Oc27IAdnIzJs
-	4bHC9AMEuKkVpz5lCKXu3Is9fd+ntkXDStwQnA+QZqnogo2g9x2qzvr4QFms5IftnfM=
-X-Gm-Gg: AZFdTZcWUccHSMu1ZlRc3H0JxFLGB4hYZaveC1KUaTHuVKwOaRvz9A7bhVi8wKJn1J5
-	UAxk55QyVMi6p+GLDbUWwGU+tX5wwIRQSR0Ir/4ISL2dKAe6w2ms4xp7fNGUY38y0hhdE3NRWUC
-	zpfnqQDDqBZmoUMJQLZE7jnu/GgrMrg1E99jzgj11JyKjqJ01LPDEMe4jniPUXDbVExbOfKbov1
-	jjwuPFvHx8Wk3ODKErCqlOIt0etePKk5W7dxmD+yIj16q/g6jplpZLGNyW/sTJUnjm+Ou3EQ5pL
-	Xll2H9aUwDOu27ufpVTt4ccUXl1wHBjMoyiLRaZzr1wZrrVv50TXUCouGGPV4oj4HzCB2L6l+/x
-	b3LIdCLJUuDCv7nfW5p8q44qH/rBam9oDzYah0DEM5iAXj1nKxTTh5kYF2xVwelJ5hT0cNHpBx1
-	Qv7nKi1ZjdImOqD55yFz7NIpRzj9Bg13tz1ljO++OyyQUZOmd0xVF6CZTHRYW+PwE9L8hzgxBt3
-	7GECEmE5rW8vf8Xz/uYj2zukUv64XBtA/xpNBk2e+nBdBlQNRCwVd0wEjWNTmdYKui+7X+z7ngr
-	dFGagO0FfGuSECpBJS4N2hdhR6uUoczXAXsX+2XZy8vPqjSGVox5pNHSxdQfzXPcLHB39MnXgw2
-	9Pj2rliVuccijTp0D0CzoaQDMkmy/ykSFw50=
-X-Received: by 2002:a17:903:32c6:b0:2f0:2e6d:f301 with SMTP id d9443c01a7336-2f590d938d6mr6750995ad.12.1797663706468;
-        Fri, 18 Dec 2026 23:01:46 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797663709; x=1798268509;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mNV+0Fs6NeEy1/eZ/xJOQiXC0s3npt2Y78WL2croNSQ=;
+        b=nxzaYxJwYBlqqHmguAL8lNvAO1l4/ktSzqPphD5wLkt74YWbBirRDd8bwCpZIoHGTl
+         DVjlIMraI1hbnihc3PQ03j1xMLEtIAhQFkqKIIssbm7ysb2zjtUdCNK+qQRE4BJJQiLM
+         8yeL74dwNPsXOqKcCX4g2hfkd7BehEuPIkp8+ODPo5pxTwwBg1JVBYtvsGP7KiUbIBGD
+         TJq3o7ImYgdv9wYYxTpvq/gSVNZ9iNii0EW1Pv3dUIIt9YstcjYeVYCXdrjWc7zpf6On
+         AlspGi27dJYR8e0C+H+Qd5/Uk1aIBkPRwmRy3FXn/iFCkUmltPXL6fMobZJEGGI8yo6x
+         VS/Q==
+X-Gm-Message-State: AB4q+uEmBbPWFeaYs1S6MidfB+slDMIt9AAiCrQ6C44RXfInvtaM2s+N
+	EzjW6hFOA6iW+C+Bk4UfVAEGddZBDWKlZjnIB5Y0pCCgRAmCXjuZhFkkm9fUD7JrOsY=
+X-Gm-Gg: AZFdTZc2Rm6SsCoTbSQBMQ4uP6V7jOYXBk1TQOO+DiDuK3qCUgJXq4qQz2q9pQvnFsq
+	vtn6sqhjQI9qYCF9s+ga6QFHKujZeM5ZOcnlmYmaZCkXFkjO4GTVvn/BEuBzAN7qYyxw6IXX3h8
+	WB23Yp8A5Ic0YRMvCG8eBQifYomqNVZq1XXkp0vpoxjs4WAR3mlOKb5bMUf9y/KwXCSBSpGo7OW
+	y3vliyAl7hEzZjqJmpE1rgMS+sJI7pyE0REejes2fBaqGKnmPt9AdS2h08EErC8jb/x3VBvNG59
+	wAvLE3MQV4vuiRevXyOr5eDRD35dlCYX1gl1U4MzGHps4Lem9X1zaajM/Nx8AGcrPBSqJDuqcvJ
+	+sQRgaO2pQ/J7Zra3oeKFslgQTD/jels7D73puCVzy6earLcSZTYcZ979sxYKmKp1V1JD+Suzfi
+	5uM17QN/SooGlNthKOo9/VOjut7cU3dJ5SNgPsq5MGRtpifLqQi5zdumxNKMWXPhSTYMIowPHku
+	9TI85YURAN0AvTmeE99Ja8CKBXE+y6uhOKiviNIX2oStD2XVOEV++Lt19KylXWXTie5vN7P+sgD
+	Trde8P6p4pSwJAf6NvE0bPVUPpLQnWfydsVhbtXF8a4n3p+sIl52ZT6RxC5GY+i6Ou7mrQ7kYq4
+	8rIx3z2KTn0uc4tsEcRzN6nCJ7oplxh5QkAM=
+X-Received: by 2002:a17:902:ec90:b0:2f5:33eb:ac24 with SMTP id d9443c01a7336-2f58cb3ad33mr7541945ad.2.1797663708523;
+        Fri, 18 Dec 2026 23:01:48 -0800 (PST)
 Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ffc07sm5634155ad.38.2026.12.18.23.01.46
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59b4b341esm1470165ad.1.2026.12.18.23.01.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 23:01:46 -0800 (PST)
+        Fri, 18 Dec 2026 23:01:48 -0800 (PST)
 From: "William A. Kennington III" <william@wkennington.com>
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: "David S. Miller" <davem@davemloft.net>,
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
 	Joel Stanley <joel@jms.id.au>,
 	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Jacky Chou <jacky_chou@aspeedtech.com>,
+	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
 	linux-aspeed@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 11/13] net: ftgmac100: Preserve pause frames on NC-SI fixed PHY
-Date: Sat, 19 Dec 2026 07:01:45 +0000
-Message-ID: <20261219070145.2228505-1-william@wkennington.com>
+Subject: [PATCH net v2 00/13] net: ftgmac100: Fix TX SG, reset/locking races, and Aspeed RMII SCU reset
+Date: Sat, 19 Dec 2026 07:01:34 +0000
+Message-ID: <20261219070147.2228631-1-william@wkennington.com>
 X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
-In-Reply-To: <8425e305-fbce-405f-98ee-9e3b1d1e3f76@lunn.ch>
-References: <20261218085656.3904602-1-william@wkennington.com> <20261218085656.3904602-12-william@wkennington.com> <8425e305-fbce-405f-98ee-9e3b1d1e3f76@lunn.ch>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,36 +106,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 02:20:33PM +0100, Andrew Lunn wrote:
-> > +	phy_support_asym_pause(phydev);
->
-> I cannot say i understand what is going on here, but it seems odd you
-> set .pause = 1, .asym_pause = 0, But then say
-> phy_support_asym_pause().  Does the fake negotiation used by
-> fixed-link result in symmetric pause being passed to adjust link? Can
-> async pause be configured by ethtool --pause?
+We have been running similar fixes in production for years across large
+fleets of Aspeed AST2600 and AST2700 systems as these issues surfaced
+under real workloads. Those downstream patches have gone through several
+review and debugging cycles and evolved into this series, verified
+against the Faraday FTGMAC100 and Aspeed AST2400/AST2500/AST2600/AST2700
+datasheets.
 
-Using phy_support_asym_pause() there was a mismatch with .pause = 1,
-.asym_pause = 0. I switched it to phy_support_sym_pause(phydev) for v2.
+Summary of fixes:
+- Hardware register & allocation fixes (patches 1-2): restore AST2600
+  MAC58 (TM) in ftgmac100_init_hw() across SCU resets, and honor the gfp
+  argument in ftgmac100_alloc_rx_buf().
+- Scatter-gather TX & ring fixes (patches 3-7): free TX descriptors in
+  ring order to avoid wrapped SG skb UAF and reset ring pointers cleanly,
+  reload nr_frags after ftgmac100_prep_tx_csum(), validate the IPv4
+  header before reading protocol (with eth_skb_pad() after csum prep),
+  count TX stats once per multi-fragment packet, and reject TX rings
+  smaller than TX_THRESHOLD.
+- Reset, locking, and NC-SI fixes (patches 8-13): remove obsolete
+  ndo_poll_controller, serialize resets against interrupts/NAPI/reset
+  paths without rtnl_lock or phydev->lock violations, preserve symmetric
+  pause frames on NC-SI fixed PHY, guard optional SCU resets (skipping
+  when embedded MDIO shares the reset domain and handling reset failures
+  safely), and restore MAC_MADR/MAC_LADR after probe clock enable.
 
-To answer both questions directly:
-- Yes, fixed-link fake autoneg resolves symmetric pause and passes it
-  to ftgmac100_adjust_link(). swphy_read_reg() maps
-  fixed_phy_status.pause to LPA_PAUSE_CAP and .asym_pause to
-  LPA_PAUSE_ASYM in MII_LPA. With .pause = 1, .asym_pause = 0, and
-  phy_support_sym_pause(phydev), fake autoneg advertises Pause and sees
-  LPA_PAUSE_CAP, so phy_resolve_aneg_pause() sets phydev->pause = 1 and
-  phydev->asym_pause = 0. That matches ftgmac100_probe()'s defaults
-  (priv->tx_pause = true, priv->rx_pause = true, priv->aneg_pause =
-  true) and avoids the spurious full MAC/SCU reset during NC-SI bringup.
-- Yes, asymmetric pause can still be configured via
-  "ethtool -A <dev> autoneg off rx <on|off> tx <on|off>", because
-  ftgmac100_set_pauseparam() writes priv->rx_pause (FTGMAC100_FCR_FC_EN)
-  and priv->tx_pause (FTGMAC100_FCR_FCTHR_EN) directly in FCR when
-  autoneg is off.
+Changes in v2 (addressing Andrew Lunn's review comments):
+- Patch 10: Dropped all phydev->lock manipulation from the driver,
+  made ftgmac100_set_ringparam() and ftgmac100_set_features() execute
+  __ftgmac100_reset() synchronously under rtnl_lock() instead of punting
+  to reset_task, and reused netif_addr_lock_bh() instead of adding a new
+  driver spinlock.
+- Patch 11: Switched ftgmac100_probe_ncsi() from
+  phy_support_asym_pause() to phy_support_sym_pause() to match
+  .pause = 1, .asym_pause = 0, and documented swphy resolution and
+  ethtool -A behavior.
+- Patch 12: Dropped read_poll_timeout(reset_control_status, ...) from
+  ftgmac100_pulse_scu_reset() in favor of reset_control_deassert()'s
+  contract (fixing the Aspeed clock and reset controllers in companion
+  patches). Replaced netif_device_detach()/attach() on reset failure
+  with a quiesced TX-drop path under __netif_tx_lock_bh(txq) and a
+  delayed_work exponential-backoff retry (1s..30s) without racing phylib
+  carrier state.
 
-I also updated the v2 commit message to document both the swphy
-resolution and the ethtool -A behavior.
+Hardware verification:
+- Four AST2600 platforms (5.15 backport, including dual-MAC NC-SI and
+  1Gbps RGMII/fixed-link) and one AST2700A2 platform (6.18 backport):
+  verified 128/128 rings, NETIF_F_SG enabled, TM=0x18000000,
+  IER=0x0000019D, 15k-21k zero-copy SG TX packets (1428B) + 16 MiB TCP
+  SG streams, concurrent multicast/synchronous-ring-reset/TX stress
+  races, unbind/rebind MAC preservation, link flaps, and warm reboots
+  with zero errors or dmesg warnings.
+- Compiled against mainline (W=1 KCFLAGS=-Werror, CONFIG_NETPOLL=y/n,
+  CONFIG_NET_NCSI=y/n, arm and arm64).
 
-Thanks,
-William
+Related patches sent separately to their respective trees:
+- clk: "[PATCH v2] clk: aspeed: Add dummy read after reset deassert and
+  clock ungate" (independent)
+- reset: "[PATCH] reset: aspeed: Add dummy read after reset deassert"
+  (independent)
+- net-next: "net: ftgmac100: Segment SoC quirks via match_data flags"
+  (cleanup refactor on top of this series)
+- aspeed/dt: "ARM: dts: aspeed: g6: Add resets to MAC nodes" (depends at
+  runtime on this series landing first)
+
+v1: https://lore.kernel.org/netdev/20261218085656.3904602-1-william@wkennington.com/
+
+William A. Kennington III (13):
+  net: ftgmac100: Program AST2600 TM register in ftgmac100_init_hw()
+  net: ftgmac100: Honor gfp argument in ftgmac100_alloc_rx_buf()
+  net: ftgmac100: Free TX buffers in ring order and reset pointers on
+    ring init
+  net: ftgmac100: Reload nr_frags after TX checksum preparation
+  net: ftgmac100: Validate IP header before reading protocol in TX csum
+  net: ftgmac100: Count TX stats once per multi-fragment packet
+  net: ftgmac100: Reject TX ring sizes too small for TX_THRESHOLD
+  net: ftgmac100: Remove obsolete ndo_poll_controller
+  net: ftgmac100: Serialize reset against interrupts and NAPI
+  net: ftgmac100: Fix rtnl_lock deadlock and serialize reset paths
+  net: ftgmac100: Preserve pause frames on NC-SI fixed PHY
+  net: ftgmac100: Guard optional SCU reset and handle reset failure
+    safely
+  net: ftgmac100: Restore MAC address after probe clock enable
+
+ drivers/net/ethernet/faraday/ftgmac100.c | 544 +++++++++++++++--------
+ 1 file changed, 370 insertions(+), 174 deletions(-)
+
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
+
