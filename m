@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797714520;
-	b=5DyfBCR9l9kiIjSO7vsQ3aF4ZdkqoEbN+HHie2xMZCR9YU7tFght+CSe2zO6NeIJaWx+
-	 /bE1ZhLpfpLfxnk0CqJcxSMlZ3YutlNadIGQ4HtblmhZN3oV9rtSIFgFB8pPu/r66rD5I
-	 n053xSyky3zc3UnNrXo2esPtGvWwBNKYs9bm4AtgH2t8gfpxvDfk9immc6MfRti6EsFvT
-	 nFcwMz4fCVsCG0zhJlv4QPISeC1Y8LMII1YemwvNkR62DhuFAceILHnxr/Ms4RyU4HKy1
-	 U3e+9fpZg2ALYg6+CPH7sizHOMFpIYrDa6YCAKOt/N84BD7jZFjpkXnrOUthWjazDlQ==
+	t=1797714844;
+	b=o1x6Hhjav4KQRZZ+9+7C82hkotCWNTNppLGU0cOt9k2seO5hAvi8vRiooZ1s/p49c0gA
+	 zx6mllALEML6pAY4MKYfGK8aONzurYGm+L98Lmeu8D1G+xyFkgMsf9ACwBb42Y3J5OHkU
+	 64oAxf1dzl0cY5TWuKtoDYJeR4aMcaAAVZia+wv/jwlUC4skc/G5X/Fnio6CAbfFF1Lpo
+	 vLmj4p60fqrnacMQ9iUkcBoAvs1Xdsu20N/lOlbKGnlH2TPwLi4hj97FcM4TtBUDDq6VR
+	 Nd4TlR/4Q3p/ylMnjMQ/ot38oKBXv4+kNghP3P/mQ8wm7JQA7eOToM1kDwmw5nPxTIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797714520;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797714844;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=rwvxzNhGlBQ8C42JCHJUbNLGNij1aYhzVbFeDgaQVBY=;
-	b=ADXzUalhA/LIzNX1mzxdBJ9ZN0WJJvKDhn/uOsY6ETXUB4aXOoHW4ZM6mjCCkpzMKsyu
-	 sNF2xMCd8ymQRjBetwqULhna5udhEI/kd9QP2vA46jwl/yZeDkOx8or2KaJlwvpls4Mq6
-	 dAyn0XLuYIMAJGozuFO0DyfyVviRZkfyOpJ+v3OWuNj1W0H24vWl7yXEXGX+wGomMmnT1
-	 frHeCFlzFPBHos6EW86IO5COdm1BWC/mTW8P7/bb0WhEolDQiHXYwdck9fktSshXMdLba
-	 eQ6Uf2q9vYp4itzPtmxo+sQqWRpSAX6Bfoo96j6wg+JT7pzcb2nfV7YKpQStfr8hFCA==
+	bh=Xcde/z9+tZm4ROmdnqvXggRrckUFEojBmGZWiaYwrCk=;
+	b=gk8gfWtBWg/A2nPjd3r6+S+HE/snwc03r3nSmqJmKaQl/i2dAiSWrBwNZzU+Tg42nKei
+	 BqNyk97ZUDYiOE1wHjJcFBmsy7+8XCtTGcIuSwWvgnpK9KppFApy2CloPxgk3LjmG0u1x
+	 AH637PyeaRfNzj+JhjscWJw93vTsmeLGusTxpIEpBiDl/m+et4s0PAMSQDz9L6Y3UIEF/
+	 lLmG5trkwJlsLMi8PB7dxTc1GSXyoWcaV5psVQMYe3/tqzm3RwhnEJtE26yPQo9GbTU7f
+	 znfiC6lR3JoJESmzVfgMaPDu8QDO5B3kNxEk6b1OAjKj6ZP3ep3DW43vuNVs76MvkRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="C+F3/9m8";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5LNdgyY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1278F606A32F
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 21:08:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5095606A32F;
+	Sat, 19 Dec 2026 21:14:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+F3/9m8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 420531F000D9;
-	Sat, 19 Dec 2026 21:08:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5LNdgyY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 298081F000D9;
+	Sat, 19 Dec 2026 21:14:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797714519;
-	bh=rwvxzNhGlBQ8C42JCHJUbNLGNij1aYhzVbFeDgaQVBY=;
+	s=k20260515; t=1797714844;
+	bh=Xcde/z9+tZm4ROmdnqvXggRrckUFEojBmGZWiaYwrCk=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=C+F3/9m8xbv3frdqFarsHt6xNLLL6cK4bmxuMjHzhOFUc+8syKCgMXw66PDD24utk
-	 Fd5OhfmErUeHKyRKlcQ0DdMLXlQIvpb+f1KCJ4eOZS/ouX1h+5U5QXSfnDfqrc7MCo
-	 +v/wEi+f9gOtsz6CDxWMDpTSb1tHHkn+ZI0pAdB/qXO+CGn6+ORx23ZBIsbtBvefY1
-	 GqFccPTxHjfkf2HczeYfCfJHTBzJGOadx0f7Lsm2eSeUAQnbKFuprXQu9xxWvNKrm8
-	 N9SjM+IEZ8xyrBzAQ03hjKG/O4XwHSp5SF9NvTTwQQKOo+kW9ZnPGSumBfSEJ6JDxE
-	 5fvlHVOBykipw==
-Date: Sat, 19 Dec 2026 13:08:38 -0800
+	b=g5LNdgyYkNId80+xopZ+0kv0qYba9WaI9QRg22t15idvXulyBTLelBIFcfatVnJfs
+	 kUZILrBqHD6bPAfCn6Va1gyKxjx8of7Nh6Zudoj4PTVE/Y39ciIp6JJ/kBXH5DHBPM
+	 8ORiqNhqi6jZeSr3LHl4rPh7DCCw36XCvvzgvZsPMax3ym11QpwT9lQ7oS2wnpI7s+
+	 42wl9/sK64ELyrkwpkl2OKjACxa49slpYD7eKXjNFTSOliV5XJwDsqjhkLtkJnxHQR
+	 Vq/oBe0Ydts60Qv6HJoaXiSy/vQY47MxsSbE7qXAKTuiyTYa72RNfeUPkf5d7XbmEM
+	 4+vUcdEQU9AGQ==
+Date: Sat, 19 Dec 2026 13:14:03 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Ho Jie Feng <hjf3108@gmail.com>
-Cc: netdev@vger.kernel.org, Florian Fainelli
- <florian.fainelli@broadcom.com>, Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Andrew Lunn <andrew@lunn.ch>,
- Heiner Kallweit <hkallweit1@gmail.com>, Russell King
- <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Subject: Re: [PATCH net-next v2] net: phy: bcm7xxx: add BCM47622 GPHY
- support
-Message-ID: <20261219130838.7726b16f@kernel.org>
-In-Reply-To: <20261215071917.2814663-1-hjf3108@gmail.com>
-References: <20261215071917.2814663-1-hjf3108@gmail.com>
+To: Satish Kharat <satishkh@cisco.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Willem de Bruijn
+ <willemb@google.com>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Sesidhar Baddela <sebaddel@cisco.com>, Aravind Dhanasekaran
+ <aradhana@cisco.com>, Reese Faucette <rfaucett@cisco.com>, Stanislav
+ Fomichev <sdf@fomichev.me>, Shuah Khan <shuah@kernel.org>,
+ linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v7 00/10] enic: add V2 VF receive control over
+ MBOX
+Message-ID: <20261219131403.10853f73@kernel.org>
+In-Reply-To: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc@cisco.com>
+References: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc@cisco.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,11 +68,14 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 15 Dec 2026 15:19:16 +0800 Ho Jie Feng wrote:
-> Support internal Gigabit PHY of the BCM47622 / BCM6755.
+On Sun, 13 Dec 2026 08:32:22 -0800 Satish Kharat wrote:
+> An ENIC V2 VF relies on the PF for its station address and receive
+> filters. Add VF mailbox support for the station address, secondary
+> address lists and packet-filter modes. Serialize VF requests around
+> the single expected reply slot and recover the mailbox when the VF
+> can no longer establish the PF's state.
 
-We seem to have an unanswered question here and merge window is upon us
-This will have to be reposted after new year, please try to respond in 
-a timely fashion.
+no longer applies + same of the sashiko reports look valid
+please note that net-next is closed until Jan 4th
 -- 
-pw-bot: defer
+pw-bot: cr
