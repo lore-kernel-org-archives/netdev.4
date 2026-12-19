@@ -1,70 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=61.135.153.165
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797662124;
-	b=EQsETqbRAYVK2PshTWhPbUlsi60HQzkbfAy4ueA3+F5MPHg20PR3Ds8Fhwlolpkd8e2y
-	 f1l2LYmP+D0ZReyhg43rJyonXz5xsKAxR1XF9Dg0DkP5Cil/ua/P76j/FZqF7/mLS20MR
-	 NdNN3yF/c3rFVSeSIN8RXaRrAzROcri6mLeoIpFS8KYPnEE5ut6i4QodGreUfO9KKjdGY
-	 a5j8AdAEzxQX5ICt5cKmrwbCIF/OSXDnwJBdFD4YTzg/TsSkVZDfK8aeQn57tnTor3T4F
-	 jQ+AKNBRgd4BJaJJx0bdL/KPPKWtebLjYzBqm7PaQfGW9kIPdWGnW3hD176yUzV1P6Q==
+	t=1797662490;
+	b=3kNFhbYfKEilu7jb/w4TKM+T5v9LwNk3NpSAPzPYWBT3sga+CTP72XiRGWRKlKZ9xR2x
+	 Z5zeCgHOWxqyEpV/6qSZo+1KwtfDzAz8QR2ixDzD+JGZYBLGsY7VTNe2O90j7EyNCKrkF
+	 3WpUQw7GNNANkEU3cV2q++9oBf8bIhd8IwVv2fiyHIx5FHhfoMwyQZt7OPT/3C9ZAXC9x
+	 2w8+mUC31zQKxQV8HfMRVLILLMNqiiLxWbIO9wACnKEU5vWtK1JXu+7U9xOrS4ZaGxqLf
+	 zzwWEKTbnODOJQqyb7GdmlDAtkZxxywAPe/Tv6WXqG5Y/IvQaqZjSKemBQYdIit5aNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797662124;
-	h=DMARC-Filter:DKIM-Signature:X-SMAIL-HELO:Received:X-Sender:X-Auth-ID:
-	 X-SMAIL-MID:X-SMAIL-UIID:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=c+zHGb9tdh/wDf9sFzds1NNokHH1vUquZ7uuxatEqUQ=;
-	b=vLYuLkZusvKt76idZ4XFZT6XCkWkuExBq2Ji06T8cCMY/rqacgqNDHjjEI3rfziE1GYf
-	 m+jWf3dvYVhti0MXNFSUP8odzl7+njHHE3ppA3j6zQ8rlG1ZLEsXzdLMsCsGWAmLaizVh
-	 DGPqoVVa/DbmocxJsUfgxgYjiT+MlA14WmKxDlzFzpEsTs7dQf4hgT5k1y30Hz67z61/y
-	 lsdTK9yFS0CvZUteWU1QPFSvUjDeRl2GVZThyzp5EM599gPv9BJzn9GlCmIzfdcDmEALm
-	 Ep7Y5t3B4Dr/C0vp5NXSmaX1VKoOHgX73UZ1Bp0byockuNeqCDx3UvXwbyIxl73j4IQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797662490;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=CPPku/Tiqqtm1PM/1r/gmqLT3srQWzBdYhH/RsAuLmc=;
+	b=EvcygsimP7+4QMQDA3z8QYECtqi68udUcT8WKtW6Or5NQaD4771kxyzkuy0WxH9VshCr
+	 lIMVheZAPu6AiUHwKaKK4pTquwY/4CD/iPSgMPSZWDWGBLQnFyg/xL8WqzX//i8PMDU12
+	 0CURFdHGU3v1IVg4CEaukgWU+2uNaEILmc+voXNz7MfjPUCnM5EAsNArKyZBkYKpBDyDB
+	 nhhMXLImXzhp949/upuLOjo17Ig4J6J8ba6J0Q9gpL60JoolFN+2axVMSacG7Nkfh5c4U
+	 yrqW/F1CZ5xr51inAHPqjheiWE3gYQZbVa99v+lh18wrAE0toTf6Ar+FZzjxGmFuC9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sina.com;
-	spf=pass smtp.mailfrom=sina.com;
-	dkim=pass header.d=sina.com header.i=@sina.com header.a=rsa-sha256 header.s=201208 header.b=lSvNLuo4;
-	arc=none smtp.remote-ip=61.135.153.165
-Received: from smtp153-165.sina.com.cn (smtp153-165.sina.com.cn [61.135.153.165])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sHY65QWU;
+	arc=none smtp.remote-ip=209.85.221.175
+Received: from mail-vk1-f175.google.com (mail-vk1-f175.google.com [209.85.221.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA70606A32F
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 06:35:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAA70606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sina.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sina.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32FCA606A331
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 06:41:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32FCA606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=sina.com header.i=@sina.com header.a=rsa-sha256 header.s=201208 header.b=lSvNLuo4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sina.com; s=201208; t=1797662121;
-	bh=c+zHGb9tdh/wDf9sFzds1NNokHH1vUquZ7uuxatEqUQ=;
-	h=From:Subject:Date:Message-ID;
-	b=lSvNLuo4mzW//5SCf6SNZUK2F80mmwpBWo0bg4SYsGACRi3WILeHXrE3Qu+1tvqGQ
-	 tmRd/r68mkvjr6G2lSW9NYS7IjZplr9xzNyfGLAcPcWT5ft6I9faXxFw6llDXUzjpj
-	 a2ol1bSOEo0HnDYsKZCdWU6yem7K7/3BN44t6rc8=
-X-SMAIL-HELO: localhost.localdomain
-Received: from unknown (HELO localhost.localdomain)([114.254.1.204])
-	by sina.com (10.54.253.32) with ESMTP
-	id 6B26259B000076E1; Sat, 19 Dec 2026 14:35:10 +0800 (CST)
-X-Sender: hdanton@sina.com
-X-Auth-ID: hdanton@sina.com
-Authentication-Results: sina.com;
-	 spf=none smtp.mailfrom=hdanton@sina.com;
-	 dkim=none header.i=none;
-	 dmarc=none action=none header.from=hdanton@sina.com
-X-SMAIL-MID: 8965714456740
-X-SMAIL-UIID: 3ECA56246BD04519B0E027693266EFE6-20261219-143510-1
-From: Hillf Danton <hdanton@sina.com>
-To: syzbot <syzbot+96b008441cedac4f8fb4@syzkaller.appspotmail.com>
-Cc: edumazet@google.com,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	dmitry.torokhov@gmail.com,
-	Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>,
-	netdev@vger.kernel.org,
-	syzkaller-bugs@googlegroups.com
-Subject: Re: [syzbot] [net?] possible deadlock in tasklet_action_common (3)
-Date: Sat, 19 Dec 2026 14:35:02 +0800
-Message-ID: <20261219063504.613-1-hdanton@sina.com>
-In-Reply-To: <6b259cc5.630be696.1b3e02.005b.GAE@google.com>
-References: 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sHY65QWU
+Received: by mail-vk1-f175.google.com with SMTP id 71dfb90a1353d-5f1cbd04987so390775e0c.0
+        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 22:41:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797662489; x=1798267289; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
+         :from:subject:message-id:date:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CPPku/Tiqqtm1PM/1r/gmqLT3srQWzBdYhH/RsAuLmc=;
+        b=sHY65QWUXRHM6rCigv0LNU2feXZ2M1Y8z91j16Sv/AdVGmc2CUDRy9kwMfluBpOag5
+         ypGLWMnwB7TBlMPNMIXSMKxjp8Z+qil0B/LbLa7/41pG1e3bvgeui8fYpT4RLsgGEFWU
+         EzezaQU0M2r6w2IrvRBGNks8Z12f73WbL40ydoC/upA+Sj7szGxPo2KgeqlmmcgTSuis
+         bHuXk+OROel7zfMNI9pHpPqGYpDlLo8pcYkCL03KqVgignyzBXgU4exOGmcO0UrSDodw
+         4QQzIFT/nTU/Q7ZF6LZqoFkA27+OGhM8td31VQ8fCZ1wBuuDX5zcNHz3KSEkcClt47cG
+         STmQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797662489; x=1798267289;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
+         :from:subject:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CPPku/Tiqqtm1PM/1r/gmqLT3srQWzBdYhH/RsAuLmc=;
+        b=whw1gSLdzyIp7OFkn2qE8076DCTw1+XsSIIzG+z3WYghtj+EsKDYsp6PdC9Qk5ts2q
+         FzvtsklVjvdtM5+zkSZNRxM6TSCPYSkGmCSpGnEc8fSxV1jhE/UtYS21HU+/kC2bVvpb
+         ytdv/m1Vy9DI2k+E4ws1+XITiiUJij4ee1pPNhXXhHn/LXmdhqlVvxcG7aijHrRMcgSl
+         de5d1QusVpFLfwQmyh718pHdb4O19v+XqXt/VkPo5oz1m3gF0C1CCx1aV+Crf8YqDK6i
+         7qWhirF+53kXSopUmDpP8FR/HfYwh/F/d62T9kVorjzlP/b/zxBdN9BhQ4HFUS/H0sLD
+         69wQ==
+X-Forwarded-Encrypted: i=1; AL+hErFEFyN0an8kf0h67hm5PuqyvTXVjHRsx2TXa/c0fSrXC7r1hr3da9bbjHhuQXfYORhkpNaf5Hs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF2k+momHHQhAn+t2OqSli7yJaLIJ4hgdSK3B9gt2BmzBTxvDl6
+	DdS5sNADfY8Hk+RqFDeTMPywtL5TnXFjWVDsiEZPg1Y2IeW7R8B59S0R
+X-Gm-Gg: AZFdTZevpo/6oEFsJEefTFKzX3IzeaDaPvQSdde0zwR4DjlzqOwmFLx8BTpwiFbzEUM
+	XwkVq/TAvn4PTV5Sr90/TKW2xTDCS4wQtqYxiwdleFxVwsVYqXsloCUUhejG56EstLNZHOfP0sH
+	LTos/j1Byn9cEVPEB0kg/pEyUAtFseoEQcF2DdGbvIryRxi3umgj3qs1gJ+jpULPz68qab3Bs0p
+	yq1SnUNQmCum4zq17zt+tzsROmnXQe9afL2lIvwf3atO5lDYtu11n28sf8yXI+t0Snn/TM73ndc
+	FP/P6JgnY4azHWej0qnOoxs5zHaAlXELzKGABfepavDkLPdD2zYlUgAqKI658f5nR/YK4tBejWt
+	NfBX480qCIy0aI2chA+QScLSH7l8o9AOJKQ8r6OQPVg5AOhzPzhXcUWqUxOac/om0ofEyvh3b/2
+	MlTn/AA0EQ9sNDVtpA7S8vQmY+kHXp3qQWJGvLINMp3riVhQrsDtoPlUwFwUeTjSwVYx0v5kVQl
+	tq/25JBbDd+RwbAo3rvwx4okve4inw8c7toukSbZASm7bVdPLg6N6yfJ0mHEfmGB5LzHFS/6PKa
+	+cotfqhSybSFG+CxzgP37k1VOVQj6PaVhfHcT3WsA/nR6lp6UCHHgFg5XitlTS5n5O0X+pSX8/j
+	KOu/jPbLYGQLiSH+f/phXFtK6J+X65+Z1v9J7ke+HJic1tw3Hr1y6vprkIQUzSp+nu7utYvZQ9B
+	NS
+X-Received: by 2002:a05:6122:3127:b0:5f1:ba8b:f4ec with SMTP id 71dfb90a1353d-5f1d89592e0mr256580e0c.5.1797662488928;
+        Fri, 18 Dec 2026 22:41:28 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d9014eb3sm229083e0c.6.2026.12.18.22.41.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 22:41:28 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 18 Dec 2026 22:41:26 -0800
+Message-Id: <DNOI61CZNXJK.1TEZ3CBC97RYO@gmail.com>
+Subject: Re: [RFC PATCH bpf-next v3 0/6] memcg_ext: dynamic memory.low
+ protection requests
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Hui Zhu" <hui.zhu@linux.dev>, "Daniel Borkmann" <daniel@iogearbox.net>,
+ "John Fastabend" <john.fastabend@gmail.com>, "Andrii Nakryiko"
+ <andrii@kernel.org>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>, "Song Liu" <song@kernel.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Johannes
+ Weiner" <hannes@cmpxchg.org>, "Michal Hocko" <mhocko@kernel.org>, "Roman
+ Gushchin" <roman.gushchin@linux.dev>, "Shakeel Butt"
+ <shakeel.butt@linux.dev>, "Muchun Song" <muchun.song@linux.dev>, "JP
+ Kobryn" <jp.kobryn@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>,
+ "Shuah Khan" <shuah@kernel.org>, <davem@davemloft.net>, "Jakub Kicinski"
+ <kuba@kernel.org>, "Jesper Dangaard Brouer" <hawk@kernel.org>, "Stanislav
+ Fomichev" <sdf@fomichev.me>, "KP Singh" <kpsingh@kernel.org>, "Tao Chen"
+ <chen.dylane@linux.dev>, "Mykyta Yatsenko" <yatsenko@meta.com>, "Leon
+ Hwang" <leon.hwang@linux.dev>, "Anton Protopopov"
+ <a.s.protopopov@gmail.com>, "Amery Hung" <ameryhung@gmail.com>, "Tobias
+ Klauser" <tklauser@distanz.ch>, "Eyal Birger" <eyal.birger@gmail.com>,
+ "Rong Tao" <rongtao@cestc.cn>, "Hao Luo" <haoluo@google.com>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Miguel Ojeda" <ojeda@kernel.org>,
+ "Nathan Chancellor" <nathan@kernel.org>, "Kees Cook" <kees@kernel.org>,
+ "Tejun Heo" <tj@kernel.org>, "Jeff Xu" <jeffxu@chromium.org>,
+ <mkoutny@suse.com>, "Jan Hendrik Farr" <kernel@jfarr.cc>, "Christian
+ Brauner" <brauner@kernel.org>, "Randy Dunlap" <rdunlap@infradead.org>,
+ "Brian Gerst" <brgerst@gmail.com>, "Masahiro Yamada"
+ <masahiroy@kernel.org>, "Willem de Bruijn" <willemb@google.com>, "Jason
+ Xing" <kerneljasonxing@gmail.com>, "Paul Chaignon"
+ <paul.chaignon@gmail.com>, "Lance Yang" <lance.yang@linux.dev>, "Jiayuan
+ Chen" <jiayuan.chen@linux.dev>, "Emil Tsalapatis" <emil@etsalapatis.com>,
+ "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Barry Song"
+ <baohua@kernel.org>, "Geliang Tang" <geliang@kernel.org>,
+ <linux-kernel@vger.kernel.org>, <bpf@vger.kernel.org>,
+ <cgroups@vger.kernel.org>, <linux-mm@kvack.org>, <netdev@vger.kernel.org>,
+ <linux-kselftest@vger.kernel.org>
+Cc: "Hui Zhu" <zhuhui@kylinos.cn>
+In-Reply-To: <cover.1797488932.git.zhuhui@kylinos.cn>
+References: <cover.1797488932.git.zhuhui@kylinos.cn>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,147 +133,37 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-> Date: Fri, 18 Dec 2026 12:51:17 -0800	[thread overview]
-> Hello,
-> 
-> syzbot found the following issue on:
-> 
-> HEAD commit:    d74658b96e25 Merge tag 'drm-fixes-2026-12-16' of https://g..
-> git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-> console output: https://syzkaller.appspot.com/x/log.txt?x=10b317d9580000
-> kernel config:  https://syzkaller.appspot.com/x/.config?x=60a43c1395495820
-> dashboard link: https://syzkaller.appspot.com/bug?extid=96b008441cedac4f8fb4
-> compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-> C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15644b6d580000
-> 
-> The issue was bisected by AI to:
-> 
-> commit 21664814b89e1268bc48e9f641b813746a7dbaae
-> Author: Eric Dumazet <edumazet@google.com>
-> Date:   Sun Nov 16 20:27:17 2025 +0000
-> 
->     net: use napi_skb_cache even in process context
-> 
-> reasoning:      https://syzkaller.appspot.com/ai_job?id=3161a2bb-5612-4462-8ef4-b5ea819da3a6
-> 
-> AI-generated root cause summary:
-> On CONFIG_PREEMPT_RT kernels, spin_lock_irqsave() maps to an rt_spin_lock that
-> does not disable hardware interrupts, preemption, or bottom halves. When
-> input_inject_event() holds &dev->event_lock via spin_lock_irqsave() and calls
-> hidp_input_event() -> hidp_send_message() -> alloc_skb(..., GFP_ATOMIC),
-> __alloc_skb() checks `if (!in_hardirq() && !irqs_disabled())`
-> (net/core/skbuff.c:697), which unexpectedly evaluates to true on PREEMPT_RT and
-> invokes local_bh_disable() / local_bh_enable() around napi_skb_cache_get(false).
-> Because preemption and BH were not disabled by &dev->event_lock,
-> local_bh_enable() (__local_bh_enable_ip) runs __do_softirq() inline while
-> &dev->event_lock is held, acquiring tasklet_sync_callback.cb_lock in
-> tasklet_action_common() and creating a circular locking dependency (and real
-> deadlock) with kbd_bh -> input_inject_event(), which acquires those locks in the
-> opposite order.
-> 
-> full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=96b008441cedac4f8fb4
-> 
-> IMPORTANT: if you fix the issue, please add the following tag to the commit:
-> Reported-by: syzbot+96b008441cedac4f8fb4@syzkaller.appspotmail.com
-> 
-> The bisection result may be wrong.
-> If you agree with it, please also add:
-> Fixes: 21664814b89e ("net: use napi_skb_cache even in process context")
-> 
-> ======================================================
-> WARNING: possible circular locking dependency detected
-> syzkaller #0 Not tainted
-> ------------------------------------------------------
-> syz-executor289/6035 is trying to acquire lock:
-> ffff8880b8424460 (tasklet_sync_callback.cb_lock){+...}-{3:3}, at: spin_lock include/linux/spinlock_rt.h:45 [inline]
-> ffff8880b8424460 (tasklet_sync_callback.cb_lock){+...}-{3:3}, at: tasklet_lock_callback kernel/softirq.c:934 [inline]
-> ffff8880b8424460 (tasklet_sync_callback.cb_lock){+...}-{3:3}, at: tasklet_action_common+0xc5/0x600 kernel/softirq.c:984
-> 
-> but task is already holding lock:
-> ffff8880336b0270 (&dev->event_lock){+.+.}-{3:3}, at: spin_lock include/linux/spinlock_rt.h:45 [inline]
-> ffff8880336b0270 (&dev->event_lock){+.+.}-{3:3}, at: class_spinlock_irqsave_constructor include/linux/spinlock.h:643 [inline]
-> ffff8880336b0270 (&dev->event_lock){+.+.}-{3:3}, at: input_inject_event+0xcb/0x320 drivers/input/input.c:419
-> 
-> which lock already depends on the new lock.
-> 
-> 
-> the existing dependency chain (in reverse order) is:
-> 
-> -> #1 (&dev->event_lock){+.+.}-{3:3}:
->        rt_spin_lock+0x83/0x400 kernel/locking/spinlock_rt.c:56
->        spin_lock include/linux/spinlock_rt.h:45 [inline]
->        class_spinlock_irqsave_constructor include/linux/spinlock.h:643 [inline]
->        input_inject_event+0xcb/0x320 drivers/input/input.c:419
->        led_trigger_event+0x13b/0x220 drivers/leds/led-triggers.c:577
->        kbd_propagate_led_state drivers/tty/vt/keyboard.c:1130 [inline]
->        kbd_bh+0x1b4/0x2c0 drivers/tty/vt/keyboard.c:1309
->        tasklet_action_common+0x31c/0x600 kernel/softirq.c:995
->        handle_softirqs+0x1d4/0x6c0 kernel/softirq.c:669
->        __do_softirq kernel/softirq.c:703 [inline]
->        __local_bh_enable_ip+0x16f/0x2b0 kernel/softirq.c:325
->        local_bh_enable include/linux/bottom_half.h:33 [inline]
->        irq_forced_thread_fn+0xe9/0x120 kernel/irq/manage.c:1170
->        irq_thread+0x460/0x6d0 kernel/irq/manage.c:1278
->        kthread+0x38b/0x470 kernel/kthread.c:436
->        ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
->        ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-> 
-> -> #0 (tasklet_sync_callback.cb_lock){+...}-{3:3}:
->        check_prev_add kernel/locking/lockdep.c:3209 [inline]
->        check_prevs_add kernel/locking/lockdep.c:3328 [inline]
->        validate_chain kernel/locking/lockdep.c:3952 [inline]
->        __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
->        lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
->        rt_spin_lock+0x83/0x400 kernel/locking/spinlock_rt.c:56
->        spin_lock include/linux/spinlock_rt.h:45 [inline]
->        tasklet_lock_callback kernel/softirq.c:934 [inline]
->        tasklet_action_common+0xc5/0x600 kernel/softirq.c:984
->        handle_softirqs+0x1d4/0x6c0 kernel/softirq.c:669
->        __do_softirq kernel/softirq.c:703 [inline]
->        __local_bh_enable_ip+0x16f/0x2b0 kernel/softirq.c:325
->        local_bh_enable include/linux/bottom_half.h:33 [inline]
->        __alloc_skb+0x1b1/0x7a0 net/core/skbuff.c:700
->        alloc_skb include/linux/skbuff.h:1391 [inline]
->        hidp_send_message+0xb5/0x230 net/bluetooth/hidp/core.c:108
->        hidp_send_intr_message net/bluetooth/hidp/core.c:140 [inline]
->        hidp_input_event+0x2a4/0x380 net/bluetooth/hidp/core.c:172
->        input_event_dispose+0xad/0x700 drivers/input/input.c:322
->        input_inject_event+0x216/0x320 drivers/input/input.c:424
->        evdev_write+0x328/0x4c0 drivers/input/evdev.c:533
->        vfs_write+0x29f/0xbb0 fs/read_write.c:665
->        ksys_write+0x156/0x270 fs/read_write.c:719
->        do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
->        do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
->        entry_SYSCALL_64_after_hwframe+0x77/0x7f
-> 
-> other info that might help us debug this:
-> 
->  Possible unsafe locking scenario:
-> 
->        CPU0                    CPU1
->        ----                    ----
->   lock(&dev->event_lock);
->                                lock(tasklet_sync_callback.cb_lock);
->                                lock(&dev->event_lock);
->   lock(tasklet_sync_callback.cb_lock);
-> 
->  *** DEADLOCK ***
+On Thu, Dec 17, 2026 at 02:55 PM Hui Zhu <hui.zhu@linux.dev> wrote:
+> arm that claims something userspace cannot do.  The workload places a
+> victim A (32M file re-read on a 500ms pace, hooks attached), a filler B
+> (112M of file cache rewritten continuously) and a one-shot 64M anon burst
+> C under T (memory.max=160M, memory.low=64M, swap off); the metric is A's
+> pgsteal over a 30s window.  On QEMU 8 GiB, no swap, psi=1, kernel
 
-A known issue [11]
+No. This workload doesn't need bpf or an agent. One write is enough:
 
-[11] Subject: Re: [syzbot] [input?] possible deadlock in tasklet_action_common (2)
-https://lore.kernel.org/lkml/20260522073508.VfBubDl8@linutronix.de/
+  echo max > T/A/memory.low
 
-But Eric looks innocent if irq thread is preempted.
+Then reclaim skips A as long as B has pages to reclaim:
 
-	irq_thread
-	lock(tasklet_sync_callback.cb_lock);
-	
-	preempted
-		lock(&foo->lock);
-		__do_softirq
-		lock(tasklet_sync_callback.cb_lock);
+  shrink_node_memcgs(T)
+    mem_cgroup_calculate_protection(T, A)   elow = max
+    mem_cgroup_below_low(T, A)              elow >= usage, skip A
 
-	lock(&foo->lock);
+The prog gets the same skip, but only after A loses pages.
+That wait can help only B and C. The cover shows no gain for them.
+
+Tejun asked for a realistic case that user space can't handle:
+https://lore.kernel.org/all/5572f45165fa3ec7d16e1d17eb2c3fb6@kernel.org/
+Pls don't respin without a workload where the prog beats a static
+memory.low.
+
+> Patches 1-3 are Shakeel Butt's base [3], included so the series stands
+> alone.  Patch 4 adds a prog_tests harness for the lock-holder sample.
+
+Shakeel's newer RFC removes the call that high_policy() defers:
+https://lore.kernel.org/all/20261122024737.2741569-7-shakeel.butt@linux.dev/
+Then patch 2 has nothing to hook.
+
+pw-bot: cr
