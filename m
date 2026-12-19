@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797668700;
-	b=gdnYVGwv8rEuqdTufpcWbAGHpvfV7IXM5lcwpOOGNydJQ5z4H9xwxRShB92KMwV94akX
-	 nfmRPA1Q1RBGzvbg+s/K7kVXtQDMURdLscQ/pUAGHLF9Yq9MdTTxZqR1jYHCJr1jjCDro
-	 CYiaeCWI2bZfuDgqptf1P6KWOkGrul8VjtG4x6+KrJfFFIL1zWqjayRRX6XoV3q2xG0rj
-	 jwCk7938tbf00TAOaA07WNtavomqesTInap7Dljxd6Dch8tQl4wKDKoer5xzQZJrBpn9p
-	 gTwuloRmSpxxAWDf4dfzgI7MphpdlXsfM9khiSYGgoOx+YpzAnDrAit2kDIWGZNLC0Q==
+	t=1797668711;
+	b=Z39KSyKblo8SqiiV1x4E2lwQspKrTJLaxIUaKwXOuryBwFF1Ed7/Cce1FEsFAUeo69mz
+	 8d8fGezNOuhrjdPTGivyq2nxx9u6HvxfwjF3RseVk96sYwVgG8PhrMM3fyuSEmaZuCGY0
+	 Xnm2IHuFyax9k1NwSliKqOZDwz3ZqjcPLyRpXiLFYI14frXZMLNyJnzqvxB18KANbBOfu
+	 ERAStjAa+dUpmku1R+/mt/ZdLMWsthdrJx7qQrf6IMMJv94I4ipfauVCuzepIVjhk3eXj
+	 Xbcuqd5BT6ZGu0/I481RJIQPdyWzEJGXfWzfN4/F3Lzu6V7mRDwOTFXp4Xv8yYyRKWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797668700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797668711;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=fykffPuQB2XSgaP36ArTc+E0diha44tqhf0w7z1rTW2rZm94yXIwwUSkPRJl/BYaElOp
-	 csOolAcNCKp5xc5DvEs0Hut+me2c8pD+brZSzfWeLAnWTk7ZrqD0PVOlRDTBX3aUk00Wg
-	 qtY/ATeGPir7VUdSrRU+EDpaoLIdktzaZlai4wesfiGlOqSmwO4qM2BJrfyT8Y36b/CYt
-	 qWRZ7bS27g4Zm3585RxEiIKnejPPHSfJBcAvNo8U+5VJdII585qQrGk/MDzP816fDGUFR
-	 0AfsDbZ3Ni+cQUXAZZTztQ/EhpceCVIbLFcAB/CSDW7y9H/X6RvbzKR4L4cnPAVu5Tw==
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	b=x1Cf+fkQKIzMDWOJ213jUbNB+gSuk366Wy/+rUwzCemI9mCJQYq0cbqmaOau8P77hqC7
+	 HKVaDHIMYsB7aTo/zK+DS/JPBABRdwF13x6ZD0CiqFUulbP6pKTkt5SqZ6PH4KPL9ythe
+	 /XFSyImfrGdzT4LMhM/3Mr52DXgNs3T3aapQvSN6/iAkAfbHmlRh392EjCp9Rowjqe9uQ
+	 N8Gj2lO6IsoDb2MF8W+u1EJ9MIqt2aQWmlw8KvPqplr8BdMyHpWX+rlHb5NsRMTjB19oM
+	 VMPg4WjlsmD91K7DyqGBhwPUO8quT+fRQKH77PQoTtiwkMwoxql7YaUEQ1XoQazFnIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XVJF+bZo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+0ggGAl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE4A606A32F;
-	Sat, 19 Dec 2026 08:24:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAC7A606A33B
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 08:25:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XVJF+bZo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83A781F000D9;
-	Sat, 19 Dec 2026 08:24:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+0ggGAl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2B9C1F000D9;
+	Sat, 19 Dec 2026 08:25:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797668699;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	s=k20260515; t=1797668711;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XVJF+bZoPlTbIERzSiGz/2XntpavqH86OdMyiB84qYttml8uG2PKJkwcaQZLkD66t
-	 4K3dkiySlc0tyFN11z3Z70xoCiPJxtaC0PO3A2rMDhq20VLTRBVHw90FfFuoRyvQOn
-	 VgQLdp/pt0qgKrT5lAWhDp2Nk89/KefeBo/yFmQrCUpDbjhImBOagNYlkzoSNrXfCH
-	 jfyE6KL4/1IUMEP4HxASybkM2EHdVhTC/zrXZNZYo+Yvpc9Mc3yrT2dI1m42MpBiJp
-	 j2yNXUEA0VjZ+rKtFGeij2UWcC3UsqLTJ1WfX5+9tOrEbjA9YOvXnx3EKrP55zyvW+
-	 EnnEnpvkQrllg==
+	b=n+0ggGAlSRaMH0QOfYbuAkuIUIDEF0PaDS2n1qCYAAlBuDHd2GvL0zZIIMCQHB96g
+	 m/iMGI+gF3xLS4EkhHgQd+E2ab9jK0PKYoZ+hxLVgiE4Mm9fVddQLB1nwkjPortz82
+	 r8tG0KZ72dBuFvMeNjrLKG+SiyNv0dgWnywe6/VESOMthQhkFERgENbDuvAdm5ca4V
+	 1GbTuUhpuB81nE0yfDjcYhP2tbUrDZZk0Fzw67P5DW0020ZuwtCYpIvHZJf/zmPDs+
+	 Ve8BbPXkkcRbDH7JQuCkWVJN1Ab9H+J2sXQGg/UeTsz7tEZNEKYyEpvUp4oErigZip
+	 zMmsZIMuttb8A==
 From: netdev-bot+sinfo@kernel.org
-To: l1za0.sec@gmail.com
-Cc: joshwash@google.com, hramamurthy@google.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, jordanrhee@google.com,
- nktgrg@google.com, kees@kernel.org, eddiephillips@google.com,
- maolson@google.com, jeroendb@google.com, willemb@google.com,
- pkaligineedi@google.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- bpf@vger.kernel.org, Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
-Subject: Re: [PATCH] gve: free XSK buffer when DQO redirect fails
-Date: Sat, 19 Dec 2026 08:24:58 +0000
-Message-ID: <179766869808.382735.6722072224640598624@kernel.org>
-In-Reply-To: <20261219082030.725312-1-l1za0.sec@gmail.com>
-References: <20261219082030.725312-1-l1za0.sec@gmail.com>
+To: Ahmad Byagowi <ahmadexp@gmail.com>
+Cc: netdev@vger.kernel.org, willemb@google.com, horms@kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, richardcochran@gmail.com,
+ rmk+kernel@armlinux.org.uk, vadim.fedorenko@linux.dev,
+ vladimir.oltean@nxp.com
+Subject: 
+ Re: [PATCH net v7 RESEND 0/2] ptp: serialize requests and stop active EXTTS
+Date: Sat, 19 Dec 2026 08:25:10 +0000
+Message-ID: <179766871018.382735.17993334834412974301@kernel.org>
+In-Reply-To: <timecard-ptp-core-v7-resend-0-6bad78c9-ahmadexp@gmail.com>
+References: <timecard-ptp-core-v7-resend-0-6bad78c9-ahmadexp@gmail.com>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
@@ -73,17 +71,9 @@ Hi!
 This is an automated message. This series looks like a fix, but its
 commit messages seem to be missing some information:
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
-
  - Whether the issue was actually triggered, or is only theoretical
    (e.g. found by LLM and not proven at runtime). If it was triggered
    please include the symptoms, like the stack trace or kernel messages.
-
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
 
 Please do not repost the series just to address the above. Instead,
 reply to this email with the missing information, so that reviewers
