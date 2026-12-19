@@ -1,55 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797686270;
-	b=iUu+PzWlTUBNNtkWmsfWtlralpJ0jidGQr11AEewHqT3CRRu+QG1TfcuE4Oknn1ahKnd
-	 8X9tJ6yY/xurGYcsIJy0GBXaRIhMVDp/X++su6p5cJm8YafPYwnZ4rF81PkLL4K6Fo5GR
-	 whriGIOnKHKd41k0Zm6oZa0zxAVWAHK0jSWC/XX2hZNMQ2KR1JJ3N5pNQGJvqJZQh8Mg5
-	 ryuRoc/5b2Sx2ctuvj5GfTAjXSRseJh0oBo3Gl19cmYhXLLEn+UYjhsTsftnP5iBvgkkU
-	 zSJx0cm3TNaDol7eIqLOVpSXPtaHluvvaNAhF//tfQFQ7ijMvnCew1yOAIwwMEe3H8w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797686270;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Content-Language:To:Cc:From:Subject:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Ed24b8UOPqW3z8Vuk3bFrSXOY5t6exSvR8+PprYU8hw=;
-	b=ec21VEvVsAXJ3bYNykeq6FTHxfgJGIbSP0E9sGQxT33zPRJlKEQ2PI2I5ZuuU1ntYqcA
-	 VwdbY8uddmq2NaLQEyXHePJV/cblMQN5DrQWBc4lTMNEo2d3RIc46IRErpReiH2HcQMQ3
-	 b/eM+Pv3M0XjTisQ3pnbQk34OynWWJMK0+xWSe74JX1Q8sggPcSmpUYFcu+FUyNFkFuIi
-	 7Dnhg6ODsoPxTvBKzfYN2o3wsxeNszCJHAecrCstuaFKUPgnN14aVRpoYHn0Ujd+zPWNA
-	 ipLuJ8/HqeM+5HnbRMKZUxkZBrgKrSbnJXVZLa0jK0tvPWwnBlmS557w3Dsvx64f5Hw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=V9KVKy5w;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797689454;
+	b=uo1dVc+S2a11nvlcDkwQwnoMryVIUld/hT1U+IceaLKTr5BG8A/N+MNMeACwM5YTx59K
+	 zCM5vS4HBWj4SMMQca+RmjtbtG/5m/gm/9R7DyiOaySDAUHeJy1NNDiDW+ljs8+goObdt
+	 oEvzreCyc0w5z/HNBUkV5CW7OYItmD/Gcq1lTdtgk4i1uPzPRkSn552/cHsKPDjQ5JlTX
+	 RPfLUaDGP4OiizXx2PBbb6abLHczg/8E/18jYRERY5eF4shZfQvnNH6NtkNRqFDi3Hl5y
+	 CmSSHSHemRKmQv4fF5i6bWF5iAXG8gepf41v7pP0EQDshMXZ7GOxd9iSMSSjoLcBK4A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797689454;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=nlUHHmxnu2jBo1Ele3zGWKWBLJzkRuYRK5BB1Rbl13g=;
+	b=oqK29tCmbYQmKYLU50u+3j/cZQ/0aNKoV09tsqSWITZm7M3cGwfoozoWTh8ovg+1/WPS
+	 8QyBLXlEiFubimF7A6NLyqFtiihkO2qOPn85bGJII4WVevVoqDE5WY51aU2ZZpQAqSb7e
+	 MgWFz3MekMTAlnPsRHvodDuEgnK+JTrkvZQ7Xjuh1mXkciI3Vs9IeXGKy38pxMI7MQT6I
+	 9+58jEP72CKO8PycmvyLlVCjGPt/BflaBqV2C3eXQyL1x41ltTtHDEFcCugefhHxtX2gc
+	 DQ295AATL/9AfQxGieGPAzJv1Q0D34kqbamuQdxsGfZnLMDc8cisVy/xQQNcz7uLxtw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a8nvOKpK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.181
+Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9657E606A32F;
-	Sat, 19 Dec 2026 13:17:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9657E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B911606A32F
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 14:10:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B911606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=V9KVKy5w
-Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 6DB415340A54;
-	Sat, 19 Dec 2026 14:17:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797686265;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:autocrypt:autocrypt;
-	bh=Ed24b8UOPqW3z8Vuk3bFrSXOY5t6exSvR8+PprYU8hw=;
-	b=V9KVKy5wr1nHecerHviAI8OccVlJ/4lb+GFX4NIJrTuJrjNxJO0CrdJqLqnspWIuMCFfDT
-	eFxoXu+Ce8GAS6k08DZBj7xmMlOI+gkzYFLPirntn0pv+OfiBib2KIsTSaAROww7VyHp2H
-	acEEAgK4XoDaYmr5YyFFndrkc+onGRg=
-Message-ID: <30ce6b4d-65fa-4fdd-91a2-334d5500441c@ixit.cz>
-Date: Sat, 19 Dec 2026 14:17:45 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a8nvOKpK
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3ae5ab4fcdcso27771411fa.3
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 06:10:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797689452; cv=none;
+        d=google.com; s=arc-20260327;
+        b=syUznaSefswivmg5n3p/jREsjS6Mr4uMqpYgrBz+mGy536cCWnVvGPzzy5rD6NUeDn
+         FaRO5Oxuw0zxRXHoQpP+Ss1rzVX6GJf5BYUG6yzqnrQ7BFLygmrwpeAsqXQQgOhoNeW4
+         k/VdjkzN+D99CAQBXABna7oAp0GNAIs0piaOlUXUGkbrBO6TpBjLUuLW8BtmIIkAJ40N
+         LOHdpLAlmm6bC4L6ymltXsFB2GgtHo0IpmM6BbPtWxQ9ayo1Vyd/f7MGmxZ8pjVaeVqG
+         9qMBjQwOjfFyILY4uZ/Zn3178Ja2tlguLVsgXUpIUQLh0WqG6h0kIB+Q+/HhEoeuMpj6
+         peYQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=nlUHHmxnu2jBo1Ele3zGWKWBLJzkRuYRK5BB1Rbl13g=;
+        fh=7Vf+G9whd0pDY6ELHzlqzehY5etFX0zFPx4hVkQzFqU=;
+        b=c3Znlf+5UdfBBdE3CbrqYiYmMZW9/jfyJpP917CQazsAp0vRv01IyG3pL3ImbkOEtG
+         u9CJ3kWSvGjJ8dsnJMUf8/kr5YUL1ly3lal1LwJXTZaYXaoVvrswGqcCG6ONz7VTlmxA
+         pp5yya1lEO7RFMKeSgnnh5KWB+QMCOfgG+bcNDVBKIgi8Kz+tM75/R6HKDjIYB8diQ8w
+         o20+RfDcfJ2r6KqlN3rUybG8JnZzeNiwI1ACYwV+UqPN/jCGt8hqzqsaZox57oJflahO
+         GFtkU3GdCn/E1gY9lwzj29/jh+M7qr0e7i3RPCKVkr03tMgNkkwxfKahTtQngypNqtKH
+         x3mw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797689452; x=1798294252; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nlUHHmxnu2jBo1Ele3zGWKWBLJzkRuYRK5BB1Rbl13g=;
+        b=a8nvOKpKlPtm96qaQQH0yNuVmOlBAkCC0W/lE3QvFdj1uPHpLDLKo6b/T8wkkylQ5b
+         eALW/Eg1CzhUnh0RFEzPxoFOa06xvE9ICwtqmh04Ul2hqO9X1hCfRlo2n/pXZt3PQkxm
+         Sp6fZp3jMiREcN0CofdPCe6nSkiiVANyq38d2IEbSS4VJoNSO19uwWB+zzA8Yd4TTOIo
+         gROPcE1m/x1HidxogBDW5IrcKYNKVzMBQiOzbSneNZMSMYPobrFO9Rg9BFe+qYraOsHj
+         8wGqdU853cZt22dSgQak5s2QLJ+J0dfvyYMumNb8uGQMt2sISMQuCe6nQfut1PPGZOTM
+         RnqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797689452; x=1798294252;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=nlUHHmxnu2jBo1Ele3zGWKWBLJzkRuYRK5BB1Rbl13g=;
+        b=UElw6h33PUOYsVSUAR7WjGM1GobKTamSIzjjAc8in2o4C+zHvsX2GqeIAKjeKUP2+9
+         aS5H0g5B5JhvhqL0BIMRAgEt8kR9KbX28uenN0j+NeHzVB0AzgL9VNcNwhp+vhaHJv36
+         u6UpHre3GFEh0TuSLeOHTmI/sVabJ7FaYotJdd7u0xq/xGG4OlBKYtmr9yX60tuzhMXF
+         tGHdj2geyCGdiKsOuZfLZANZrfTMVqIfXiegP/qQ1sx4KW5k/LIzjU7lbK2E/K3zVVLo
+         eQhkfDVSy0SOpstiJLVn1/5NH/svVq4weFtRegddhjRo8ZWm/9BMtyWG9vqkO8j3qE5Q
+         8tSA==
+X-Gm-Message-State: AB4q+uER3duf/V9eHtS/ctLTwX/3DqXD56n4gUTpRFcYPEoRF8xNG08+
+	4rd7756+fL45xgnIEhsL9Rq3p1yQnk+D1vqmUODJBUf/rL0EX7KQBe7lecdzFOF5aG6DZqd11Af
+	2ofqNwTho/XX8f4imVj3sSH2XcmZM6qk=
+X-Gm-Gg: AZFdTZcVONy5IVefac8TutLqRuZRcvtvh0SPuybgNbD55eSrXdyi8ttMyaMjCdbonSd
+	BBEzk2R5HgVo5tkfi9DNXfpfkpfgcXW71xOZ6fkrJyEG9/7TQI4dVd8BQlgH945QUHSXEMo1jVX
+	0bgGufJGaTGMU1YK7zRMTFy8qbi6ZWS6SoJ12TT4Z6ZUwGnblwkjJEUKbT8qjOhVXpcJvJhkvAa
+	d7WOlJbitUT9mi2WV86BJR43vLhhccUkF86SpRwX9q2fExgSbc+AbrWHZFqq6fyL//ch50ABk6K
+	pdPJX1LELX3u9Avva0/pheL4lSfcI4toD4I/nmma8t3+tp2e2lDAOT/Zk2XD005pAESXh/qwTXy
+	JGCpWB8F9zVjgwqG5YHbZBEfwW1QS7r5Jv8QQJ93XeSs2aIjrz0v3Hwfio/c+JkdGVe0UqjfHeo
+	vrxPCsc2BSqpQTzqzDza2r1O2rcx7BFdBtni8V4Fnc6zi70aXHNU6Nw5oPW11cksjQu0QPP2ek
+X-Received: by 2002:a05:6512:3d28:b0:5c5:4c6b:fce3 with SMTP id
+ 2adb3069b0e04-5c580a85d04mr316177e87.10.1797689451474; Sat, 19 Dec 2026
+ 06:10:51 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,133 +103,34 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US, cs-CZ
-To: Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- "David S. Miller" <davem@davemloft.net>
-Cc: netdev@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>,
- oe-linux-nfc@lists.linux.dev
-From: David Heidelberg <david@ixit.cz>
-Subject: [pull-request] NFC updates for next-next 2026-12-19
-Autocrypt: addr=david@ixit.cz; keydata=
- xsFNBF5v1x4BEADS3EddwsNsvVAI1XF8uQKbdYPY/GhjaSLziwVnbwv5BGwqB1tfXoHnccoA
- 9kTgKAbiXG/CiZFhD6l4WCIskQDKzyQN3JhCUIxh16Xyw0lECI7iqoW9LmMoN1dNKcUmCO9g
- lZxQaOl+1bY/7ttd7DapLh9rmBXJ2lKiMEaIpUwb/Nw0d7Enp4Jy2TpkhPywIpUn8CoJCv3/
- 61qbvI9y5utB/UhfMAUXsaAgwEJyGPAqHlC0YZjaTwOu+YQUE3AFzhCbksq95CwDz4U4gdls
- dmv9tkATfu2OmzERZQ6vJTehK0Pu4l5KmCAzYg42I9Dy4E6b17x6NncKbcByQFOXMtG0qVUk
- F1yeeOQUHwu+8t3ZDMBUhCkRL/juuoqLmyDWKMc0hKNNeZ9BNXgB8fXkRLWEUfgDXsFyEkKp
- NxUy5bDRlivf6XfExnikk5kj9l2gGlNQwqROti/46bfbmlmc/a2GM4k8ZyalHNEAdwtXYSpP
- 8JJmlbQ7hNTLkc3HQLRsIocN5th/ur7pPMz1Beyp0gbE9GcOceqmdZQB80vJ01XDyCAihf6l
- AMnzwpXZsjqIqH9r7T7tM6tVEVbPSwPt4eZYXSoJijEBC/43TBbmxDX+5+3txRaSCRQrG9dY
- k3mMGM3xJLCps2KnaqMcgUnvb1KdTgEFUZQaItw7HyRd6RppewARAQABzSBEYXZpZCBIZWlk
- ZWxiZXJnIDxkYXZpZEBpeGl0LmN6PsLBlAQTAQgAPgIbAwULCQgHAgYVCgkICwIEFgIDAQIe
- AQIXgBYhBNd6Cc/u3Cu9U6cEdGACP8TTSSByBQJl+KksBQkPDaAOAAoJEGACP8TTSSBy6IAQ
- AMqFqVi9LLxCEcUWBn82ssQGiVSDniKpFE/tp7lMXflwhjD5xoftoWOmMYkiWE86t5x5Fsp7
- afALx7SEDz599F1K1bLnaga+budu55JEAYGudD2WwpLJ0kPzRhqBwGFIx8k6F+goZJzxPDsf
- loAtXQE62UvEKa4KRRcZmF0GGoRsgA7vE7OnV8LMeocdD3eb2CuXLzauHAfdvqF50IfPH/sE
- jbzROiAZU+WgrwU946aOzrN8jVU+Cy8XAccGAZxsmPBfhTY5f2VN1IqvfaRdkKKlmWVJWGw+
- ycFpAEJKFRdfcc5PSjUJcALn5C+hxzL2hBpIZJdfdfStn+DWHXNgBeRDiZj1x6vvyaC43RAb
- VXvRzOQfG4EaMVMIOvBjBA/FtIpb1gtXA42ewhvPnd5RVCqD9YYUxsVpJ9d+XsAy7uib3BsV
- W2idAEsPtoqhVhq8bCUs/G4sC2DdyGZK8MRFDJqciJSUbqA+5z1ZCuE8UOPDpZKiW6H/OuOM
- zDcjh0lOzr4p+/1TSg1PbUh7fQ+nbMuiT044sC1lLtJK0+Zyn0GwhR82oNM4fldNsaHRW42w
- QGD35+eNo5Pvb3We5XRMlBdhFnj7Siggp4J8/PJ6MJvRyC+RIJPGtbdMB2/RxWunFLn87e5w
- UgwR9jPMHAstuTR1yR23c4SIYoQ2fzkrRzuazsFNBF5v1x4BEADnlrbta2WL87BlEOotZUh0
- zXANMrNV15WxexsirLetfqbs0AGCaTRNj+uWlTUDJRXOVIwzmF76Us3I2796+Od2ocNpLheZ
- 7EIkq8budtLVd1c06qJ+GMraz51zfgSIazVInNMPk9T6fz0lembji5yEcNPNNBA4sHiFmXfo
- IhepHFOBApjS0CiOPqowYxSTPe/DLcJ/LDwWpTi37doKPhBwlHev1BwVCbrLEIFjY0MLM0aT
- jiBBlyLJaTqvE48gblonu2SGaNmGtkC3VoQUQFcVYDXtlL9CVbNo7BAt5gwPcNqEqkUL60Jh
- FtvVSKyQh6gn7HHsyMtgltjZ3NKjv8S3yQd7zxvCn79tCKwoeNevsvoMq/bzlKxc9QiKaRPO
- aDj3FtW7R/3XoKJBY8Hckyug6uc2qYWRpnuXc0as6S0wfek6gauExUttBKrtSbPPHiuTeNHt
- NsT4+dyvaJtQKPBTbPHkXpTO8e1+YAg7kPj3aKFToE/dakIh8iqUHLNxywDAamRVn8Ha67WO
- AEAA3iklJ49QQk2ZyS1RJ2Ul28ePFDZ3QSr9LoJiOBZv9XkbhXS164iRB7rBZk6ZRVgCz3V6
- hhhjkipYvpJ/fpjXNsVL8jvel1mYNf0a46T4QQDQx4KQj0zXJbC2fFikAtu1AULktF4iEXEI
- rSjFoqhd4euZ+QARAQABwsF8BBgBCAAmAhsMFiEE13oJz+7cK71TpwR0YAI/xNNJIHIFAmX4
- qVAFCQ8NoDIACgkQYAI/xNNJIHKN4A/+Ine2Ii7JiuGITjJkcV6pgKlfwYdEs4eFD1pTRb/K
- 5dprUz3QSLP41u9OJQ23HnESMvn31UENk9ffebNoW7WxZ/8cTQY0JY/cgTTrlNXtyAlGbR3/
- 3Q/VBJptf04Er7I6TaKAmqWzdVeKTw33LljpkHp02vrbOdylb4JQG/SginLV9purGAFptYRO
- 8JNa2J4FAQtQTrfOUjulOWMxy7XRkqK3QqLcPW79/CFn7q1yxamPkpoXUJq9/fVjlhk7P+da
- NYQpe4WQQnktBY29SkFnvfIAwqIVU8ix5Oz8rghuCcAdR7lEJ7hCX9bR0EE05FOXdZy5FWL9
- GHvFa/Opkq3DPmFl/0nt4HJqq1Nwrr+WR6d0414oo1n2hPEllge/6iD3ZYwptTvOFKEw/v0A
- yqOoYSiKX9F7Ko7QO+VnYeVDsDDevKic2T/4GDpcSVd9ipiKxCQvUAzKUH7RUpqDTa+rYurm
- zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
- fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
- ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+References: <20261127-timecard-core-v7-0-ahmadexp@gmail.com> <20261218072252.76acba0d@kernel.org>
+In-Reply-To: <20261218072252.76acba0d@kernel.org>
+From: Ahmad Byagowi <ahmadexp@gmail.com>
+Date: Sat, 19 Dec 2026 06:10:40 -0800
+X-Gm-Features: Aa3M54qApTtsrRmlJLPeQtGksYnQf3UDz4slYiPWM0JjD7i9n4G-8HOExoAmxZ8
+Message-ID: <CAOQiBWM=-vfPgjsukGAawhRJ=KV+8XxEL_EGzJbUeZNVbtYE1A@mail.gmail.com>
+Subject: Re: [PATCH net v7 0/2] ptp: serialize requests and stop active EXTTS
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net, 
+	edumazet@kernel.org, pabeni@redhat.com, richardcochran@gmail.com, 
+	rmk+kernel@armlinux.org.uk, vadim.fedorenko@linux.dev, 
+	vladimir.oltean@nxp.com
+Content-Type: text/plain; charset="UTF-8"
 
-The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
+Thanks, Jakub. I reposted both PTP core v7 patches unchanged in a new
+thread. Patchwork has the cover and both patches:
 
-   Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
+https://patchwork.kernel.org/series/1248741/
 
-are available in the Git repository at:
+Both patches still apply to net.
+Time Card driver series remains separate.
 
-   https://codeberg.org/linux-nfc/linux.git tags/nfc-net-next-20261219
 
-for you to fetch changes up to f705c88a95c3e0240c42228d13a0aa0da3ed6225:
-
-   NFC: digital: fix target leak after Type 1 Tag discovery (2026-12-19 14:11:00 
-+0100)
-
-----------------------------------------------------------------
-Small NFC fixes 20261219
-
-  - Convert LLCP getsockopt to getsockopt_iter and widen option value
-    locals to u32
-  - Add optional pvdd-supply support to the s3fwrn5 I2C driver and DT
-    binding
-  - Fix skb leak and tx_in_flight accounting on nfcmrvl USB TX submission
-    errors
-  - Fix target memory leak after Type 1 Tag discovery in the digital core
-  - Use print_hex_dump_debug() in st-nci NDLC_DUMP_SKB()
-  - Clean up a redundant dev_err() in trf7970a and a comment typo in nfc i2c
-    drivers
-
-nfc: llcp: convert to getsockopt_iter
-nfc: llcp: widen getsockopt value locals to u32
-nfc: nfcmrvl: drop tx_in_flight when URB submission fails
-nfc: nfcmrvl: free skb on nfcmrvl_usb_nci_send() errors
-nfc: s3fwrn5: i2c: Enable the pvdd supply
-nfc: st-nci: Use print_hex_dump_debug() in NDLC_DUMP_SKB()
-NFC: digital: fix target leak after Type 1 Tag discovery
-NFC: fix comment typo in i2c drivers
-NFC: trf7970a: Remove redundant dev_err()
-dt-bindings: net: nfc: samsung,s3fwrn5: Add pvdd-supply
-
-Signed-off-by: David Heidelberg <david@ixit.cz>
-
-----------------------------------------------------------------
-Asdlerto Korry (2):
-       dt-bindings: net: nfc: samsung,s3fwrn5: Add pvdd-supply
-       nfc: s3fwrn5: i2c: Enable the pvdd supply
-
-Bilal Yazıcıoğlu (2):
-       nfc: nfcmrvl: free skb on nfcmrvl_usb_nci_send() errors
-       nfc: nfcmrvl: drop tx_in_flight when URB submission fails
-
-Breno Leitao (2):
-       nfc: llcp: widen getsockopt value locals to u32
-       nfc: llcp: convert to getsockopt_iter
-
-Luca Weiss (1):
-       nfc: st-nci: Use print_hex_dump_debug() in NDLC_DUMP_SKB()
-
-Pan Chuang (1):
-       NFC: trf7970a: Remove redundant dev_err()
-
-Ruslan Vagner (1):
-       NFC: fix comment typo in i2c drivers
-
-Xia Yan (1):
-       NFC: digital: fix target leak after Type 1 Tag discovery
-
-  .../bindings/net/nfc/samsung,s3fwrn5.yaml           |  5 ++++
-  drivers/nfc/microread/i2c.c                         |  2 +-
-  drivers/nfc/nfcmrvl/usb.c                           | 28 ++++++++++++++++------
-  drivers/nfc/pn544/i2c.c                             |  2 +-
-  drivers/nfc/s3fwrn5/i2c.c                           |  7 ++++++
-  drivers/nfc/st-nci/ndlc.c                           |  2 +-
-  drivers/nfc/st21nfca/i2c.c                          |  2 +-
-  drivers/nfc/trf7970a.c                              |  4 +---
-  net/nfc/digital_technology.c                        | 13 +++++++---
-  net/nfc/llcp_sock.c                                 | 25 ++++++++++---------
-  10 files changed, 60 insertions(+), 30 deletions(-)
+On Fri, 18 Dec 2026 07:22:52 -0800, Jakub Kicinski <kuba@kernel.org> wrote:
+> On Fri, 27 Nov 2026 11:20:35 -0800 Ahmad Byagowi wrote:
+> > This series is limited to the PTP/PHC core. No driver change is needed
+> > to apply it.
+>
+> Looks like patchwork archived this series because it wasn't processed
+> in time. Could you please repost? some of the maintainers were on a
+> vacation so the patch review queue grew to crazy length :(
