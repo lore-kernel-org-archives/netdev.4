@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=12.32.117.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606686;
-	b=fBkBOI8Q3KGndUXtEXZQm6WmEFz5u3TnlnoSQRNb+3rnylDeS6++WBBz971/OUhJ58gK
-	 eD+uf43sN4KDiX1myjChcl0Ag7jEhWDUc5YdXYO/3nxui+7f0RThXe7OSAIVPHb7tLsDB
-	 lMzVj6U6ehzFjqhSXxoWVF+QJHZ01pLmtNsUnOppgGFDRxASB9+Bkf+/x1rdqdp4zCaka
-	 jpHAlV3KKV80SJF5EAod9RmMPAuRAQeknVxuTuK9/4U0ANv6cuRtqZJczoTh+uqfy/gn3
-	 0y/8Y1+99Fs9QSBZmDJ7NjoGBpfHg0vEUwVX0BaprqJQw09KmkvLzgtE8cDMfF5rSeg==
+	t=1797606715;
+	b=fTDuTdxMPBjpi4rvmtVLnOvv+6js/LXBN7E9QQpVLFTH2gCOll+KCYKrRxHIYncWp3iD
+	 1IwPw7oteDRgTU/85+RH5hFV4QUZpj0UxogTPpO7GfVGdAOdyCPsvg2zbN9pBpIuGldrr
+	 bTCmig/HziONSPBMSILdH3xB2dcJ6aiyyoi0W1GeTRyo4aPd5yO93yUakH4roF9Q0NS5p
+	 gniErW7SHVq7Gisc8VFSfOzwfT7SQPGLWlmYPuzqgntaX4RarAV9hjQ38V/1inDbsnjz+
+	 F8qgq5hrSgVvVVmqZLhBUXL/KvA/2TIsUYk/wBFzmHqqt67jFQJw0SuC93aqP8HpPmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606715;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=t7J+nU5QLQQJn0deD+cUA0ggUmd5F3ZgkQksyqO9Fy4=;
-	b=gOUlk/jSsmsC45pGiHAAg6P/MauhfwSmTTHH2MCV1yx40h0yyHWL7u3/oD4mQ0hhS+xE
-	 J+RNTwrMx+/z5Nsu89FYGCehEs451oTuyXFp1/cPmsPFlSXb9yq71cif06n0TgOigVkw1
-	 V4iRrA5lm3n/nITTOo3KAes3tqCLNX/rykKBB7bXB7ovsQHipLhiFhqwzMCDRIYQINd5Q
-	 VOcfPVNMt4htonrLrDFXjdW+/cOjNB/61w1Fc0TLGfhxqrlhOnWGYGlMPxcT2awgQ34RY
-	 orONe0IGcqg/wG5foO7s83Px1juTopd4wYvyR4YH6wLJTReIjvLaT06TVORzVKkdvkw==
+	bh=zgwa0WY/p2F0qblThlrOfZETeMkXa48aqgxwgyf1WcE=;
+	b=nzOqgT3VjJAiEgvQ2toedc4vZBU3Rwwc/COcFrP/CLLA2rTNGn408UZxh1qCeOwgxLZd
+	 h2sF5xJ7UINQsAHlc9NBn6CclUxZE7nCapWFsSwCkzhOzJyWoboG0tcLQghNrxVZ2fap8
+	 IdtDbSehBVy2VGWp6OQpNnxFcEomoyFtWsX6Bk05UIi+wwxmFbNbwDxwX/M1NUT6Slkhc
+	 RtBwCJus1QoTC2rTDASJFWzlCJmsaW4SiXynHqoN/HLAD0SN1RDJko0aFrkk0370HCQrR
+	 c88/d5LG2wMkDyVtJOe8CsokQoxTyY0f4OF8dGhkkNXmF2C8Wl+misrbT2+VfX8P1Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chelsio.com;
 	spf=pass smtp.mailfrom=chelsio.com;
@@ -23,14 +23,14 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from stargate.chelsio.com (unknown [12.32.117.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96689606A688;
-	Fri, 18 Dec 2026 15:11:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96689606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F64960A2633;
+	Fri, 18 Dec 2026 15:11:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F64960A2633
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chelsio.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chelsio.com
 Received: from mehrangarh-blr-asicdesigners-com.asicdesigners.com (mehrangarh.blr.asicdesigners.com [10.193.185.169])
-	by stargate.chelsio.com (8.14.7/8.14.7) with ESMTP id 6BIF8OqN010982;
-	Fri, 18 Dec 2026 07:11:00 -0800
+	by stargate.chelsio.com (8.14.7/8.14.7) with ESMTP id 6BIF8OqO010982;
+	Fri, 18 Dec 2026 07:11:06 -0800
 From: Potnuri Bharat Teja <bharat@chelsio.com>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
@@ -38,9 +38,9 @@ Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
         ayush.sawal@chelsio.com, willemdebruijn.kernel@gmail.com,
         horms@kernel.org, linux-kernel@vger.kernel.org, bharat@chelsio.com,
         harshitha.vr@chelsio.com
-Subject: [PATCH net-next v7 13/15] cxgb4: extend CUDBG support for T7 adapters
-Date: Fri, 18 Dec 2026 19:40:40 -0500
-Message-Id: <20261219004042.1464496-14-bharat@chelsio.com>
+Subject: [PATCH net-next v7 14/15] cxgb4: extend debugfs support for T7 adapters
+Date: Fri, 18 Dec 2026 19:40:41 -0500
+Message-Id: <20261219004042.1464496-15-bharat@chelsio.com>
 X-Mailer: git-send-email 2.39.1
 In-Reply-To: <20261219004042.1464496-1-bharat@chelsio.com>
 References: <20261219004042.1464496-1-bharat@chelsio.com>
@@ -55,2575 +55,2225 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-T7 has more than one microprocessor core in CIM, a new memory layout,
-three MPS TCAMs and new register ranges.  Extend the CUDBG collection
-code so a debug dump taken on T7 is complete and can be decoded.
+On T7 the CIM logic analyzer, the CIM queues and the firmware device
+log exist once per uP core.  Create a debugfs directory per core
+(core_N) for these files, and add the T7 CIM queues.  The PIF and MA
+logic analyzers are not per core and are created once, in core_0.  On
+T4 - T6 the CIM files stay in the adapter directory with their
+existing names.
 
-Changes:
+All CIM files read through the core aware accessors, which take
+cim_lock, so debugfs and a CUDBG dump running at the same time do not
+mix up the shared CIM access registers.  The PIF and MA LA readers
+take it as well, as they rewrite CIM_DEBUGCFG.  The core 0 only
+wrappers and t4_cim_write_core(), which have no caller left, are
+removed.
 
-- CIM: collect the device log, CIM LA, queue configuration and IBQ/OBQ
-  contents for every uP core.  Records for core 0 keep the existing
-  entity IDs; each extra core gets its own record of these entities.
-  The UP CIM indirect registers, the PIF LA and the MA LA are
-  collected once, for core 0.  The dump length includes the records
-  for all cores.
-- Entity headers: struct cudbg_entity_hdr gains per_core_flag, set on
-  the records of the per core entities, so it grows from 52 to 56
-  bytes on all chips.  The CIM LA, queue configuration, IBQ/OBQ and
-  SGE context records use a versioned (rev1) layout on all chips, and
-  an SGE context record holds up to 16 words.  The dump keeps version
-  1.14: this is the layout Chelsio's cudbg tool decodes as version
-  1.14.  Dumps from earlier kernels carry the same version number with
-  the 52-byte header and the old record layouts.
-- CIM queue configuration: T5 and T6 read the shadow copies of the
-  queue pointer registers.
-- Memory: add the T7 memory regions to the meminfo collection and
-  limit region sizes to 4GB.  Fill the memory descriptors through a
-  common helper.  Memory entity lengths and the dump length are
-  clamped to 4GB, as T7 memories can be larger.
-- SGE context: use the T7 context size and read context data with
-  unaligned-safe helpers.  T7 contexts are read one by one through
-  firmware, as their 28-byte size does not split into the 64-bit
-  words of the memory image.
-- TID info: add the hash TID count and the T6+ fields, and skip the
-  ETHOFLD query when firmware is not ready.
-- LE TCAM: treat T7 like T6 for the CLIP TCAM index and the TID count.
-- MPS TCAM: read all three T7 TCAMs, using the indirect SRAM_H
-  access for the upper bits.
-- Registers: take the register dump length from t4_get_regs_len()
-  so it matches the chip.
-- Flash: the dump start address is written as 0 rather than as
-  FLASH_EXP_ROM_START, as the expansion ROM is not at the start of the
-  T7 flash.
-- Add the T7 PM, MA, HMA, TP, CIM and UP indirect register ranges.
-- Check return values in the UP CIM register loops and stop on error.
-- Hold cim_lock while reading the CIM queue size, since the select
-  register is shared with debugfs.
+Each file gets a struct t4_linux_debugfs_data (adapter, uP core, per
+file data) as private data instead of the adapter pointer; l2t.c and
+clip_tbl.c are updated accordingly.
+
+Other T7 additions: the three MPS TCAMs in mps_tcam, the PM Rx cache
+statistics in pm_stats, the trace4 - trace7 filter files, and the T7
+EDC, MC and HMA sizes for the memory files, which read at most the
+first 4GB of a memory.
+
+Changes for existing adapters:
+
+  - On T5 no "mc1" file is created when the memory controllers run in
+    split mode, as there is no separate second memory then.
+  - meminfo prints 64-bit region addresses and a wider name column.
+  - The TID information reports the ETHOFLD range as "UOTID range",
+    and the HPFTID range on T6 and later only.
+  - Mailbox owner 3 is shown as "FW Deferred" instead of "unknown".
+  - The T6 cim_la file no longer ends with an empty row.
+  - clip_tbl prints nothing when the adapter has no CLIP table.
+  - L2T entries for loopback neighbours use the logical port number
+    plus 4, like the other L2T entries, instead of the Tx channel.
 
 Signed-off-by: Potnuri Bharat Teja <bharat@chelsio.com>
 ---
- .../net/ethernet/chelsio/cxgb4/cudbg_entity.h |   99 +-
- drivers/net/ethernet/chelsio/cxgb4/cudbg_if.h |   23 +-
- .../net/ethernet/chelsio/cxgb4/cudbg_lib.c    | 1297 ++++++++++++++---
- .../net/ethernet/chelsio/cxgb4/cudbg_lib.h    |   60 +-
- .../ethernet/chelsio/cxgb4/cudbg_lib_common.h |    1 +
- .../net/ethernet/chelsio/cxgb4/cxgb4_cudbg.c  |  133 +-
- drivers/net/ethernet/chelsio/cxgb4/t4_hw.h    |    1 +
- drivers/net/ethernet/chelsio/cxgb4/t4_regs.h  |   65 +
- 8 files changed, 1469 insertions(+), 210 deletions(-)
+ drivers/net/ethernet/chelsio/cxgb4/clip_tbl.c |   10 +-
+ .../net/ethernet/chelsio/cxgb4/cudbg_lib.c    |    4 +-
+ drivers/net/ethernet/chelsio/cxgb4/cxgb4.h    |   10 -
+ .../ethernet/chelsio/cxgb4/cxgb4_debugfs.c    | 1092 ++++++++++++-----
+ .../ethernet/chelsio/cxgb4/cxgb4_debugfs.h    |   21 +-
+ .../net/ethernet/chelsio/cxgb4/cxgb4_main.c   |    2 +-
+ drivers/net/ethernet/chelsio/cxgb4/l2t.c      |    7 +-
+ drivers/net/ethernet/chelsio/cxgb4/t4_hw.c    |   96 +-
+ drivers/net/ethernet/chelsio/cxgb4/t4_regs.h  |    9 +
+ 9 files changed, 850 insertions(+), 401 deletions(-)
 
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cudbg_entity.h b/drivers/net/ethernet/chelsio/cxgb4/cudbg_entity.h
-index d5218e74284c..2e033c505d73 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cudbg_entity.h
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cudbg_entity.h
-@@ -21,13 +21,58 @@ struct cudbg_mbox_log {
- 	u32 lo[MBOX_LEN / 8];
- };
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/clip_tbl.c b/drivers/net/ethernet/chelsio/cxgb4/clip_tbl.c
+index 6954c15d2b82..7c13bc984883 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/clip_tbl.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/clip_tbl.c
+@@ -17,6 +17,7 @@
+ #include <net/addrconf.h>
+ #include "cxgb4.h"
+ #include "clip_tbl.h"
++#include "cxgb4_debugfs.h"
  
--struct cudbg_cim_qcfg {
--	u8 chip;
--	u16 base[CIM_NUM_IBQ + CIM_NUM_OBQ_T5];
--	u16 size[CIM_NUM_IBQ + CIM_NUM_OBQ_T5];
--	u16 thres[CIM_NUM_IBQ];
--	u32 obq_wr[2 * CIM_NUM_OBQ_T5];
--	u32 stat[4 * (CIM_NUM_IBQ + CIM_NUM_OBQ_T5)];
-+#define CUDBG_CIM_IBQ_REV 1
-+
-+struct cim_ibq_rev1 {
-+	struct cudbg_ver_hdr ver_hdr;
-+	u8 qid;
-+	u8 coreid;
-+	u32 data[]; /* Must be last */
-+};
-+
-+#define CUDBG_CIM_OBQ_REV 1
-+
-+struct cim_obq_rev1 {
-+	struct cudbg_ver_hdr ver_hdr;
-+	u8 qid;
-+	u8 coreid;
-+	u32 data[]; /* Must be last */
-+};
-+
-+#define CUDBG_CIM_QCFG_REV 1
-+
-+enum cudbg_entity_cim_qcfg_qtype {
-+	CUDBG_ENTITY_CIM_QCFG_QTYPE_IBQ = 0,
-+	CUDBG_ENTITY_CIM_QCFG_QTYPE_OBQ,
-+};
-+
-+struct cim_qcfg_rev1_data {
-+	u8 qtype;
-+	u8 qid;
-+	u16 base;
-+	u16 size;
-+	u16 thres;
-+	u32 obq_wr[2];
-+	u32 stat[4];
-+};
-+
-+struct cim_qcfg_rev1 {
-+	struct cudbg_ver_hdr ver_hdr;
-+	u8 num_cim_ibq;
-+	u8 num_cim_obq;
-+	u8 coreid;
-+	struct cim_qcfg_rev1_data data[]; /* Must be last */
-+};
-+
-+#define CUDBG_CIM_LA_REV 1
-+
-+struct cim_la_rev1 {
-+	struct cudbg_ver_hdr ver_hdr;
-+	u8 coreid;
-+	u8 ncol;
-+	u16 nrow;
-+	u32 config;
-+	u32 data[]; /* Must be last */
- };
+ static inline unsigned int ipv4_clip_hash(struct clip_tbl *c, const u32 *key)
+ {
+@@ -249,12 +250,17 @@ EXPORT_SYMBOL(cxgb4_update_root_dev_clip);
  
- struct cudbg_rss_vf_conf {
-@@ -50,6 +95,25 @@ struct cudbg_hw_sched {
- 	u32 map;
- };
+ int clip_tbl_show(struct seq_file *seq, void *v)
+ {
+-	struct adapter *adapter = seq->private;
+-	struct clip_tbl *ctbl = adapter->clipt;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adapter = d->adap;
++	struct clip_tbl *ctbl;
+ 	struct clip_entry *ce;
+ 	char ip[60];
+ 	int i;
  
-+#define CUDBG_TP_INDIR_REG_REV 1
-+#define CUDBG_PM_INDIR_REG_REV 1
-+#define CUDBG_MA_INDIR_REG_REV 1
-+#define CUDBG_UP_CIM_INDIR_REG_REV 1
-+#define CUDBG_HMA_INDIR_REG_REV 1
++	ctbl = adapter->clipt;
++	if (!ctbl)
++		return 0;
 +
-+struct cudbg_indir_reg_data {
-+	u32 offset;
-+	u32 data;
-+};
-+
-+struct cudbg_indir_reg_entity {
-+	struct cudbg_ver_hdr ver_hdr;
-+	u32 indir_reg;
-+	u32 indir_data;
-+	u32 nentries;
-+	struct cudbg_indir_reg_data data[];
-+};
-+
- #define SGE_QBASE_DATA_REG_NUM 4
+ 	read_lock_bh(&ctbl->lock);
  
- struct sge_qbase_reg_field {
-@@ -187,16 +251,27 @@ struct cudbg_tid_info_region_rev1 {
- 	struct cudbg_ver_hdr ver_hdr;
- 	struct cudbg_tid_info_region tid;
- 	u32 tid_start;
--	u32 reserved[16];
-+	u32 nhash;
-+	u32 reserved[15];
- };
- 
- #define CUDBG_LOWMEM_MAX_CTXT_QIDS 256
- #define CUDBG_MAX_FL_QIDS 1024
- 
--struct cudbg_ch_cntxt {
--	u32 cntxt_type;
--	u32 cntxt_id;
--	u32 data[SGE_CTXT_SIZE / 4];
-+#define CUDBG_SGE_CTXT_REV 1
-+#define CUDBG_SGE_CTXT_DATA_MAX 16
-+
-+struct sge_ctxt_rev1_data {
-+	u8 ctxt_type;
-+	u8 size;
-+	u32 ctxt_id;
-+	u32 data[CUDBG_SGE_CTXT_DATA_MAX];
-+};
-+
-+struct sge_ctxt_rev1 {
-+	struct cudbg_ver_hdr ver_hdr;
-+	u32 nentries;
-+	u8 data[]; /* Must be last */
- };
- 
- #define CUDBG_MAX_RPLC_SIZE 128
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cudbg_if.h b/drivers/net/ethernet/chelsio/cxgb4/cudbg_if.h
-index c84719e3ca08..4ee70831e224 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cudbg_if.h
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cudbg_if.h
-@@ -26,8 +26,8 @@ enum cudbg_dbg_entity_type {
- 	CUDBG_CIM_IBQ_TP0 = 6,
- 	CUDBG_CIM_IBQ_TP1 = 7,
- 	CUDBG_CIM_IBQ_ULP = 8,
--	CUDBG_CIM_IBQ_SGE0 = 9,
--	CUDBG_CIM_IBQ_SGE1 = 10,
-+	CUDBG_CIM_IBQ_SGE = 9,
-+	CUDBG_CIM_IBQ_PCIE = 10,
- 	CUDBG_CIM_IBQ_NCSI = 11,
- 	CUDBG_CIM_OBQ_ULP0 = 12,
- 	CUDBG_CIM_OBQ_ULP1 = 13,
-@@ -71,7 +71,23 @@ enum cudbg_dbg_entity_type {
- 	CUDBG_HMA = 68,
- 	CUDBG_QDESC = 70,
- 	CUDBG_FLASH = 71,
--	CUDBG_MAX_ENTITY = 72,
-+	CUDBG_CIM_IBQ_TP2  = 73,
-+	CUDBG_CIM_IBQ_TP3  = 74,
-+	CUDBG_CIM_IBQ_IPC1 = 75,
-+	CUDBG_CIM_IBQ_IPC2 = 76,
-+	CUDBG_CIM_IBQ_IPC3 = 77,
-+	CUDBG_CIM_IBQ_IPC4 = 78,
-+	CUDBG_CIM_IBQ_IPC5 = 79,
-+	CUDBG_CIM_IBQ_IPC6 = 80,
-+	CUDBG_CIM_IBQ_IPC7 = 81,
-+	CUDBG_CIM_OBQ_IPC1 = 82,
-+	CUDBG_CIM_OBQ_IPC2 = 83,
-+	CUDBG_CIM_OBQ_IPC3 = 84,
-+	CUDBG_CIM_OBQ_IPC4 = 85,
-+	CUDBG_CIM_OBQ_IPC5 = 86,
-+	CUDBG_CIM_OBQ_IPC6 = 87,
-+	CUDBG_CIM_OBQ_IPC7 = 88,
-+	CUDBG_MAX_ENTITY,
- };
- 
- struct cudbg_init {
-@@ -79,6 +95,7 @@ struct cudbg_init {
- 	void *outbuf; /* Output buffer */
- 	u32 outbuf_size;  /* Output buffer size */
- 	u8 compress_type; /* Type of compression to use */
-+	u8 coreid; /* uP core for the per-core entities */
- 	void *compress_buff; /* Compression buffer */
- 	u32 compress_buff_size; /* Compression buffer size */
- 	void *workspace; /* Workspace for zlib */
+ 	seq_puts(seq, "IP Address                  Users\n");
 diff --git a/drivers/net/ethernet/chelsio/cxgb4/cudbg_lib.c b/drivers/net/ethernet/chelsio/cxgb4/cudbg_lib.c
-index a1f472dcaea7..2374811402a8 100644
+index 2374811402a8..3478c87b337c 100644
 --- a/drivers/net/ethernet/chelsio/cxgb4/cudbg_lib.c
 +++ b/drivers/net/ethernet/chelsio/cxgb4/cudbg_lib.c
-@@ -5,6 +5,7 @@
+@@ -1309,7 +1309,7 @@ static int cudbg_read_cim_ibq(struct cudbg_init *pdbg_init,
+ 	cim_ibq_buff->qid = qid;
+ 	cim_ibq_buff->coreid = coreid;
  
- #include <linux/sort.h>
- #include <linux/string.h>
-+#include <linux/unaligned.h>
+-	/* t4_read_cim_ibq will return no. of read words or error */
++	/* t4_read_cim_ibq_core will return no. of read words or error */
+ 	no_of_read_words = t4_read_cim_ibq_core(padap, coreid, qid,
+ 						cim_ibq_buff->data,
+ 						qsize / sizeof(u32));
+@@ -1516,7 +1516,7 @@ static int cudbg_read_cim_obq(struct cudbg_init *pdbg_init,
+ 	cim_obq_buff->qid = qid;
+ 	cim_obq_buff->coreid = coreid;
  
- #include "t4_regs.h"
- #include "cxgb4.h"
-@@ -15,6 +16,7 @@
- #include "cudbg_lib.h"
- #include "cudbg_zlib.h"
- #include "cxgb4_tc_mqprio.h"
-+#include "cudbg_indir_reg.h"
+-	/* t4_read_cim_obq will return no. of read words or error */
++	/* t4_read_cim_obq_core will return no. of read words or error */
+ 	no_of_read_words = t4_read_cim_obq_core(padap, coreid, qid,
+ 						cim_obq_buff->data,
+ 						qsize / sizeof(u32));
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4.h b/drivers/net/ethernet/chelsio/cxgb4/cxgb4.h
+index e34d6af9c0e7..58dcad5935f3 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4.h
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4.h
+@@ -1966,24 +1966,14 @@ u8 t4_cim_num_ibq(struct adapter *adap);
+ u8 t4_cim_num_obq(struct adapter *adap);
+ void t4_read_cimq_cfg_core(struct adapter *adap, u8 coreid, u16 *base,
+ 			   u16 *size, u16 *thres);
+-int t4_read_cim_ibq(struct adapter *adap, unsigned int qid, u32 *data,
+-		    size_t n);
+ int t4_read_cim_obq_core(struct adapter *adap, u8 coreid, u32 qid, u32 *data,
+ 			 size_t n);
+-int t4_read_cim_obq(struct adapter *adap, unsigned int qid, u32 *data,
+-		    size_t n);
+ int t4_cim_read_core(struct adapter *adap, u8 group, u8 coreid,
+ 		     unsigned int addr, unsigned int n, unsigned int *valp);
+ int t4_cim_read(struct adapter *adap, unsigned int addr, unsigned int n,
+ 		unsigned int *valp);
+-int t4_cim_write_core(struct adapter *adap, u8 group, u8 coreid,
+-		      unsigned int addr, unsigned int n,
+-		      const unsigned int *valp);
+-int t4_cim_write(struct adapter *adap, unsigned int addr, unsigned int n,
+-		 const unsigned int *valp);
+ int t4_cim_read_la_core(struct adapter *adap, u8 coreid, u32 *la_buf,
+ 			u32 *wrptr);
+-int t4_cim_read_la(struct adapter *adap, u32 *la_buf, unsigned int *wrptr);
+ void t4_cim_read_pif_la(struct adapter *adap, u32 *pif_req, u32 *pif_rsp,
+ 			unsigned int *pif_req_wrptr,
+ 			unsigned int *pif_rsp_wrptr);
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.c
+index fce77152f69f..c90fe10e40e1 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.c
+@@ -196,21 +196,22 @@ static int cim_la_show_pc_t6(struct seq_file *seq, void *v, int idx)
  
- static const u32 t6_tp_pio_array[][IREG_NUM_ELEM] = {
- 	{0x7e40, 0x7e44, 0x020, 28}, /* t6_tp_pio_regs_20_to_3b */
-@@ -178,10 +180,40 @@ static const u32 t6_hma_ireg_array[][IREG_NUM_ELEM] = {
- 	{0x51320, 0x51324, 0xa000, 32} /* t6_hma_regs_a000_to_a01f */
+ static int cim_la_open(struct inode *inode, struct file *file)
+ {
+-	int ret;
+-	unsigned int cfg;
++	struct t4_linux_debugfs_data *d = inode->i_private;
++	struct adapter *adap = d->adap;
++	u8 coreid = d->coreid;
+ 	struct seq_tab *p;
+-	struct adapter *adap = inode->i_private;
++	unsigned int cfg;
++	int ret;
+ 
+-	ret = t4_cim_read(adap, UP_UP_DBG_LA_CFG_A, 1, &cfg);
++	ret = t4_cim_read_core(adap, 1, coreid, UP_UP_DBG_LA_CFG_A, 1, &cfg);
+ 	if (ret)
+ 		return ret;
+ 
+-	if (is_t6(adap->params.chip)) {
+-		/* +1 to account for integer division of CIMLA_SIZE/10 */
+-		p = seq_open_tab(file, (adap->params.cim_la_size / 10) + 1,
++	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T6) {
++		p = seq_open_tab(file, adap->params.cim_la_size / 10,
+ 				 10 * sizeof(u32), 1,
+ 				 cfg & UPDBGLACAPTPCONLY_F ?
+-					cim_la_show_pc_t6 : cim_la_show_t6);
++				 cim_la_show_pc_t6 : cim_la_show_t6);
+ 	} else {
+ 		p = seq_open_tab(file, adap->params.cim_la_size / 8,
+ 				 8 * sizeof(u32), 1,
+@@ -220,7 +221,7 @@ static int cim_la_open(struct inode *inode, struct file *file)
+ 	if (!p)
+ 		return -ENOMEM;
+ 
+-	ret = t4_cim_read_la(adap, (u32 *)p->data, NULL);
++	ret = t4_cim_read_la_core(adap, coreid, (u32 *)p->data, NULL);
+ 	if (ret)
+ 		seq_release_private(inode, file);
+ 	return ret;
+@@ -256,8 +257,9 @@ static int cim_pif_la_show(struct seq_file *seq, void *v, int idx)
+ 
+ static int cim_pif_la_open(struct inode *inode, struct file *file)
+ {
++	struct t4_linux_debugfs_data *d = inode->i_private;
++	struct adapter *adap = d->adap;
+ 	struct seq_tab *p;
+-	struct adapter *adap = inode->i_private;
+ 
+ 	p = seq_open_tab(file, 2 * CIM_PIFLA_SIZE, 6 * sizeof(u32), 1,
+ 			 cim_pif_la_show);
+@@ -302,8 +304,9 @@ static int cim_ma_la_show(struct seq_file *seq, void *v, int idx)
+ 
+ static int cim_ma_la_open(struct inode *inode, struct file *file)
+ {
++	struct t4_linux_debugfs_data *d = inode->i_private;
++	struct adapter *adap = d->adap;
+ 	struct seq_tab *p;
+-	struct adapter *adap = inode->i_private;
+ 
+ 	p = seq_open_tab(file, 2 * CIM_MALA_SIZE, 5 * sizeof(u32), 1,
+ 			 cim_ma_la_show);
+@@ -323,8 +326,112 @@ static const struct file_operations cim_ma_la_fops = {
+ 	.release = seq_release_private
  };
  
-+/* Size of the T7 indirect register entities collected for @types */
-+static u32 cudbg_indir_reg_len(struct adapter *adap,
-+			       const enum cudbg_indir_type *types, int ntypes)
++static int cim_qcfg_show_t7(struct seq_file *seq, struct adapter *adap,
++			    u8 coreid)
 +{
-+	u32 chip_ver = CHELSIO_CHIP_VERSION(adap->params.chip);
-+	const struct cudbg_indir_type_entry *arr;
-+	u32 len = 0;
-+	int i;
-+
-+	for (i = 0; i < ntypes; i++) {
-+		arr = cudbg_get_indir_reg_info(chip_ver, types[i]);
-+		if (!arr)
-+			continue;
-+		len += sizeof(struct cudbg_indir_reg_entity) +
-+		       sizeof(struct cudbg_indir_reg_data) * arr->nentries;
-+	}
-+	return len;
-+}
-+
-+/* Length in bytes of a memory entity of @size_mb MB.  T7 memory BARs can
-+ * describe 4GB or more, which does not fit the u32 entity length, so clamp
-+ * it the way cudbg_fill_mem_desc() clamps the region it is collected from.
-+ */
-+static u32 cudbg_mem_entity_len(u32 size_mb)
-+{
-+	return min_t(u64, (u64)size_mb << 20, U32_MAX);
-+}
-+
- u32 cudbg_get_entity_length(struct adapter *adap, u32 entity)
- {
-+	u32 chip_ver = CHELSIO_CHIP_VERSION(adap->params.chip);
- 	struct cudbg_tcam tcam_region = { 0 };
- 	u32 value, n = 0, len = 0;
-+	int ret;
- 
- 	switch (entity) {
- 	case CUDBG_REG_DUMP:
-@@ -193,6 +225,9 @@ u32 cudbg_get_entity_length(struct adapter *adap, u32 entity)
- 		case CHELSIO_T6:
- 			len = T5_REGMAP_SIZE;
- 			break;
-+		case CHELSIO_T7:
-+			len = T7_REGMAP_SIZE;
-+			break;
- 		default:
- 			break;
- 		}
-@@ -201,84 +236,121 @@ u32 cudbg_get_entity_length(struct adapter *adap, u32 entity)
- 		len = adap->params.devlog[0].size;
- 		break;
- 	case CUDBG_CIM_LA:
--		if (is_t6(adap->params.chip)) {
--			len = adap->params.cim_la_size / 10 + 1;
--			len *= 10 * sizeof(u32);
--		} else {
--			len = adap->params.cim_la_size / 8;
--			len *= 8 * sizeof(u32);
--		}
--		len += sizeof(u32); /* for reading CIM LA configuration */
-+		len = sizeof(struct cim_la_rev1) +
-+		      adap->params.cim_la_size * sizeof(u32);
- 		break;
- 	case CUDBG_CIM_MA_LA:
- 		len = 2 * CIM_MALA_SIZE * 5 * sizeof(u32);
- 		break;
- 	case CUDBG_CIM_QCFG:
--		len = sizeof(struct cudbg_cim_qcfg);
-+		len = sizeof(struct cim_qcfg_rev1) +
-+		      (t4_cim_num_ibq(adap) + t4_cim_num_obq(adap)) *
-+		      sizeof(struct cim_qcfg_rev1_data);
- 		break;
- 	case CUDBG_CIM_IBQ_TP0:
- 	case CUDBG_CIM_IBQ_TP1:
- 	case CUDBG_CIM_IBQ_ULP:
--	case CUDBG_CIM_IBQ_SGE0:
--	case CUDBG_CIM_IBQ_SGE1:
-+	case CUDBG_CIM_IBQ_SGE:
-+	case CUDBG_CIM_IBQ_PCIE:
- 	case CUDBG_CIM_IBQ_NCSI:
--		len = CIM_IBQ_SIZE * 4 * sizeof(u32);
-+		len = sizeof(struct cim_ibq_rev1) +
-+		      CIM_IBQ_SIZE * 4 * sizeof(u32);
-+		break;
-+	case CUDBG_CIM_IBQ_TP2:
-+	case CUDBG_CIM_IBQ_TP3:
-+	case CUDBG_CIM_IBQ_IPC1:
-+	case CUDBG_CIM_IBQ_IPC2:
-+	case CUDBG_CIM_IBQ_IPC3:
-+	case CUDBG_CIM_IBQ_IPC4:
-+	case CUDBG_CIM_IBQ_IPC5:
-+	case CUDBG_CIM_IBQ_IPC6:
-+	case CUDBG_CIM_IBQ_IPC7:
-+		if (chip_ver < CHELSIO_T7)
-+			break;			/* len stays 0 */
-+		len = sizeof(struct cim_ibq_rev1) +
-+		      CIM_IBQ_SIZE * 4 * sizeof(u32);
- 		break;
- 	case CUDBG_CIM_OBQ_ULP0:
--		len = cudbg_cim_obq_size(adap, 0);
-+		len = sizeof(struct cim_obq_rev1) +
-+		      cudbg_cim_obq_size(adap, 0, 0);
- 		break;
- 	case CUDBG_CIM_OBQ_ULP1:
--		len = cudbg_cim_obq_size(adap, 1);
-+		len = sizeof(struct cim_obq_rev1) +
-+		      cudbg_cim_obq_size(adap, 1, 0);
- 		break;
- 	case CUDBG_CIM_OBQ_ULP2:
--		len = cudbg_cim_obq_size(adap, 2);
-+		len = sizeof(struct cim_obq_rev1) +
-+		      cudbg_cim_obq_size(adap, 2, 0);
- 		break;
- 	case CUDBG_CIM_OBQ_ULP3:
--		len = cudbg_cim_obq_size(adap, 3);
-+		len = sizeof(struct cim_obq_rev1) +
-+		      cudbg_cim_obq_size(adap, 3, 0);
- 		break;
- 	case CUDBG_CIM_OBQ_SGE:
--		len = cudbg_cim_obq_size(adap, 4);
-+		len = sizeof(struct cim_obq_rev1) +
-+		      cudbg_cim_obq_size(adap, 4, 0);
- 		break;
- 	case CUDBG_CIM_OBQ_NCSI:
--		len = cudbg_cim_obq_size(adap, 5);
-+		len = sizeof(struct cim_obq_rev1) +
-+		      cudbg_cim_obq_size(adap, 5, 0);
- 		break;
- 	case CUDBG_CIM_OBQ_RXQ0:
--		len = cudbg_cim_obq_size(adap, 6);
-+		len = sizeof(struct cim_obq_rev1) +
-+		      cudbg_cim_obq_size(adap, 6, 0);
- 		break;
- 	case CUDBG_CIM_OBQ_RXQ1:
--		len = cudbg_cim_obq_size(adap, 7);
-+		len = sizeof(struct cim_obq_rev1) +
-+		      cudbg_cim_obq_size(adap, 7, 0);
-+		break;
-+	case CUDBG_CIM_OBQ_IPC1:
-+	case CUDBG_CIM_OBQ_IPC2:
-+	case CUDBG_CIM_OBQ_IPC3:
-+	case CUDBG_CIM_OBQ_IPC4:
-+	case CUDBG_CIM_OBQ_IPC5:
-+	case CUDBG_CIM_OBQ_IPC6:
-+	case CUDBG_CIM_OBQ_IPC7:
-+		if (chip_ver < CHELSIO_T7)
-+			break;			/* len stays 0 */
-+		/* IPC1..IPC7 are OBQ 9..15, see cudbg_collect_cim_obq_ipc*() */
-+		len = sizeof(struct cim_obq_rev1) +
-+		      cudbg_cim_obq_size(adap,
-+					 9 + entity - CUDBG_CIM_OBQ_IPC1, 0);
- 		break;
- 	case CUDBG_EDC0:
- 		value = t4_read_reg(adap, MA_TARGET_MEM_ENABLE_A);
- 		if (value & EDRAM0_ENABLE_F) {
- 			value = t4_read_reg(adap, MA_EDRAM0_BAR_A);
--			len = EDRAM0_SIZE_G(value);
-+			len = chip_ver >= CHELSIO_T7 ? T7_EDRAM0_SIZE_G(value) :
-+						       EDRAM0_SIZE_G(value);
- 		}
--		len = cudbg_mbytes_to_bytes(len);
-+		len = cudbg_mem_entity_len(len);
- 		break;
- 	case CUDBG_EDC1:
- 		value = t4_read_reg(adap, MA_TARGET_MEM_ENABLE_A);
- 		if (value & EDRAM1_ENABLE_F) {
- 			value = t4_read_reg(adap, MA_EDRAM1_BAR_A);
--			len = EDRAM1_SIZE_G(value);
-+			len = chip_ver >= CHELSIO_T7 ? T7_EDRAM1_SIZE_G(value) :
-+						       EDRAM1_SIZE_G(value);
- 		}
--		len = cudbg_mbytes_to_bytes(len);
-+		len = cudbg_mem_entity_len(len);
- 		break;
- 	case CUDBG_MC0:
- 		value = t4_read_reg(adap, MA_TARGET_MEM_ENABLE_A);
- 		if (value & EXT_MEM0_ENABLE_F) {
- 			value = t4_read_reg(adap, MA_EXT_MEMORY0_BAR_A);
--			len = EXT_MEM0_SIZE_G(value);
-+			len = chip_ver >= CHELSIO_T7 ? T7_EXT_MEM0_SIZE_G(value) :
-+						       EXT_MEM0_SIZE_G(value);
- 		}
--		len = cudbg_mbytes_to_bytes(len);
-+		len = cudbg_mem_entity_len(len);
- 		break;
- 	case CUDBG_MC1:
- 		value = t4_read_reg(adap, MA_TARGET_MEM_ENABLE_A);
- 		if (value & EXT_MEM1_ENABLE_F) {
- 			value = t4_read_reg(adap, MA_EXT_MEMORY1_BAR_A);
--			len = EXT_MEM1_SIZE_G(value);
-+			len = chip_ver >= CHELSIO_T7 ? T7_EXT_MEM1_SIZE_G(value) :
-+						       EXT_MEM1_SIZE_G(value);
- 		}
--		len = cudbg_mbytes_to_bytes(len);
-+		len = cudbg_mem_entity_len(len);
- 		break;
- 	case CUDBG_RSS:
- 		len = t4_chip_rss_size(adap) * sizeof(u16);
-@@ -297,7 +369,17 @@ u32 cudbg_get_entity_length(struct adapter *adap, u32 entity)
- 		len = sizeof(struct cudbg_hw_sched);
- 		break;
- 	case CUDBG_TP_INDIRECT:
--		switch (CHELSIO_CHIP_VERSION(adap->params.chip)) {
-+		if (chip_ver >= CHELSIO_T7) {
-+			static const enum cudbg_indir_type t[] = {
-+				CUDBG_INDIR_TYPE_TP_TM_PIO_ADDR,
-+				CUDBG_INDIR_TYPE_TP_PIO_ADDR,
-+				CUDBG_INDIR_TYPE_TP_MIB_INDEX,
-+			};
-+
-+			len = cudbg_indir_reg_len(adap, t, ARRAY_SIZE(t));
-+			break;
-+		}
-+		switch (chip_ver) {
- 		case CHELSIO_T5:
- 			n = sizeof(t5_tp_pio_array) +
- 			    sizeof(t5_tp_tm_pio_array) +
-@@ -340,6 +422,15 @@ u32 cudbg_get_entity_length(struct adapter *adap, u32 entity)
- 		len = sizeof(struct ireg_buf) * n * 2;
- 		break;
- 	case CUDBG_PM_INDIRECT:
-+		if (chip_ver >= CHELSIO_T7) {
-+			static const enum cudbg_indir_type t[] = {
-+				CUDBG_INDIR_TYPE_PM_RX_DBG_CTRL,
-+				CUDBG_INDIR_TYPE_PM_TX_DBG_CTRL,
-+			};
-+
-+			len = cudbg_indir_reg_len(adap, t, ARRAY_SIZE(t));
-+			break;
-+		}
- 		n = sizeof(t5_pm_rx_array) / (IREG_NUM_ELEM * sizeof(u32));
- 		len = sizeof(struct ireg_buf) * n * 2;
- 		break;
-@@ -350,7 +441,11 @@ u32 cudbg_get_entity_length(struct adapter *adap, u32 entity)
- 		len = sizeof(u32) * CUDBG_NUM_PCIE_CONFIG_REGS;
- 		break;
- 	case CUDBG_DUMP_CONTEXT:
--		len = cudbg_dump_context_size(adap);
-+		ret = cudbg_dump_context_size(adap, chip_ver >= CHELSIO_T7 ?
-+						    SGE_CTXT_SIZE_T7 :
-+						    SGE_CTXT_SIZE);
-+		if (ret > 0)
-+			len = sizeof(struct sge_ctxt_rev1) + ret;
- 		break;
- 	case CUDBG_MPS_TCAM:
- 		len = sizeof(struct cudbg_mps_tcam) *
-@@ -368,7 +463,14 @@ u32 cudbg_get_entity_length(struct adapter *adap, u32 entity)
- 		len = sizeof(u16) * NMTUS * NCCTRL_WIN;
- 		break;
- 	case CUDBG_MA_INDIRECT:
--		if (CHELSIO_CHIP_VERSION(adap->params.chip) > CHELSIO_T5) {
-+		if (chip_ver >= CHELSIO_T7) {
-+			static const enum cudbg_indir_type t[] = {
-+				CUDBG_INDIR_TYPE_MA_LOCAL_DEBUG_CFG,
-+				CUDBG_INDIR_TYPE_MA_LOCAL_DEBUG_PERF_CFG,
-+			};
-+
-+			len = cudbg_indir_reg_len(adap, t, ARRAY_SIZE(t));
-+		} else if (chip_ver > CHELSIO_T5) {
- 			n = sizeof(t6_ma_ireg_array) /
- 			    (IREG_NUM_ELEM * sizeof(u32));
- 			len = sizeof(struct ireg_buf) * n * 2;
-@@ -379,6 +481,15 @@ u32 cudbg_get_entity_length(struct adapter *adap, u32 entity)
- 		      sizeof(struct cudbg_ulptx_la);
- 		break;
- 	case CUDBG_UP_CIM_INDIRECT:
-+		if (chip_ver >= CHELSIO_T7) {
-+			static const enum cudbg_indir_type t[] = {
-+				CUDBG_INDIR_TYPE_CIM_CTL,
-+				CUDBG_INDIR_TYPE_UP,
-+			};
-+
-+			len = cudbg_indir_reg_len(adap, t, ARRAY_SIZE(t));
-+			break;
-+		}
- 		n = 0;
- 		if (is_t5(adap->params.chip))
- 			n = sizeof(t5_up_cim_reg_array) /
-@@ -395,7 +506,13 @@ u32 cudbg_get_entity_length(struct adapter *adap, u32 entity)
- 		len = sizeof(struct cudbg_mbox_log) * adap->mbox_log->size;
- 		break;
- 	case CUDBG_HMA_INDIRECT:
--		if (CHELSIO_CHIP_VERSION(adap->params.chip) > CHELSIO_T5) {
-+		if (chip_ver >= CHELSIO_T7) {
-+			static const enum cudbg_indir_type t[] = {
-+				CUDBG_INDIR_TYPE_HMAT6_LOCAL_DEBUG_CFG,
-+			};
-+
-+			len = cudbg_indir_reg_len(adap, t, ARRAY_SIZE(t));
-+		} else if (chip_ver > CHELSIO_T5) {
- 			n = sizeof(t6_hma_ireg_array) /
- 			    (IREG_NUM_ELEM * sizeof(u32));
- 			len = sizeof(struct ireg_buf) * n;
-@@ -404,13 +521,18 @@ u32 cudbg_get_entity_length(struct adapter *adap, u32 entity)
- 	case CUDBG_HMA:
- 		value = t4_read_reg(adap, MA_TARGET_MEM_ENABLE_A);
- 		if (value & HMA_MUX_F) {
--			/* In T6, there's no MC1.  So, HMA shares MC1
--			 * address space.
--			 */
--			value = t4_read_reg(adap, MA_EXT_MEMORY1_BAR_A);
--			len = EXT_MEM1_SIZE_G(value);
-+			if (chip_ver >= CHELSIO_T7) {
-+				value = t4_read_reg(adap, MA_HOST_MEMORY_BAR_A);
-+				len = T7_HMA_SIZE_G(value);
-+			} else {
-+				/* In T6, there's no MC1.  So, HMA shares MC1
-+				 * address space.
-+				 */
-+				value = t4_read_reg(adap, MA_EXT_MEMORY1_BAR_A);
-+				len = EXT_MEM1_SIZE_G(value);
-+			}
- 		}
--		len = cudbg_mbytes_to_bytes(len);
-+		len = cudbg_mem_entity_len(len);
- 		break;
- 	case CUDBG_QDESC:
- 		cudbg_fill_qdesc_num_and_size(adap, NULL, &len);
-@@ -534,13 +656,39 @@ static int cudbg_mem_desc_cmp(const void *a, const void *b)
- 	       ((const struct cudbg_mem_desc *)b)->base;
- }
- 
-+/* Fill @md from a memory BAR's base and size, both in MB.  The T7 BARs
-+ * have 16-bit MB fields that can describe memory above 4GB, but the
-+ * meminfo dump keeps byte addresses in u32, so clamp rather than wrap.
-+ */
-+static void cudbg_fill_mem_desc(struct adapter *padap,
-+				struct cudbg_mem_desc *md,
-+				u32 base_mb, u32 size_mb, u32 idx)
-+{
-+	u64 base = (u64)base_mb << 20;
-+	u64 limit = base + ((u64)size_mb << 20);
-+
-+	if (limit > U32_MAX) {
-+		if (limit > BIT_ULL(32))
-+			dev_warn_once(padap->pdev_dev,
-+				      "memory %u ends above 4GB, meminfo is truncated\n",
-+				      idx);
-+		base = min_t(u64, base, U32_MAX);
-+		limit = U32_MAX;
-+	}
-+
-+	md->base = base;
-+	md->limit = limit;
-+	md->idx = idx;
-+}
-+
- int cudbg_fill_meminfo(struct adapter *padap,
- 		       struct cudbg_meminfo *meminfo_buff)
- {
-+	u32 lo, hi, used, alloc, chip_ver;
- 	struct cudbg_mem_desc *md;
--	u32 lo, hi, used, alloc;
- 	int n, i;
- 
-+	chip_ver = CHELSIO_CHIP_VERSION(padap->params.chip);
- 	memset(meminfo_buff->avail, 0,
- 	       ARRAY_SIZE(meminfo_buff->avail) *
- 	       sizeof(struct cudbg_mem_desc));
-@@ -558,27 +706,57 @@ int cudbg_fill_meminfo(struct adapter *padap,
- 	lo = t4_read_reg(padap, MA_TARGET_MEM_ENABLE_A);
- 	if (lo & EDRAM0_ENABLE_F) {
- 		hi = t4_read_reg(padap, MA_EDRAM0_BAR_A);
--		meminfo_buff->avail[i].base =
--			cudbg_mbytes_to_bytes(EDRAM0_BASE_G(hi));
--		meminfo_buff->avail[i].limit =
--			meminfo_buff->avail[i].base +
--			cudbg_mbytes_to_bytes(EDRAM0_SIZE_G(hi));
--		meminfo_buff->avail[i].idx = 0;
-+		if (chip_ver >= CHELSIO_T7)
-+			cudbg_fill_mem_desc(padap, &meminfo_buff->avail[i],
-+					    T7_EDRAM0_BASE_G(hi),
-+					    T7_EDRAM0_SIZE_G(hi), 0);
-+		else
-+			cudbg_fill_mem_desc(padap, &meminfo_buff->avail[i],
-+					    EDRAM0_BASE_G(hi),
-+					    EDRAM0_SIZE_G(hi), 0);
- 		i++;
- 	}
- 
- 	if (lo & EDRAM1_ENABLE_F) {
--		hi =  t4_read_reg(padap, MA_EDRAM1_BAR_A);
--		meminfo_buff->avail[i].base =
--			cudbg_mbytes_to_bytes(EDRAM1_BASE_G(hi));
--		meminfo_buff->avail[i].limit =
--			meminfo_buff->avail[i].base +
--			cudbg_mbytes_to_bytes(EDRAM1_SIZE_G(hi));
--		meminfo_buff->avail[i].idx = 1;
-+		hi = t4_read_reg(padap, MA_EDRAM1_BAR_A);
-+		if (chip_ver >= CHELSIO_T7)
-+			cudbg_fill_mem_desc(padap, &meminfo_buff->avail[i],
-+					    T7_EDRAM1_BASE_G(hi),
-+					    T7_EDRAM1_SIZE_G(hi), 1);
-+		else
-+			cudbg_fill_mem_desc(padap, &meminfo_buff->avail[i],
-+					    EDRAM1_BASE_G(hi),
-+					    EDRAM1_SIZE_G(hi), 1);
- 		i++;
- 	}
- 
--	if (is_t5(padap->params.chip)) {
-+	if (chip_ver >= CHELSIO_T7) {
-+		/* MC0:*/
-+		if (lo & EXT_MEM0_ENABLE_F) {
-+			hi = t4_read_reg(padap, MA_EXT_MEMORY0_BAR_A);
-+			cudbg_fill_mem_desc(padap, &meminfo_buff->avail[i],
-+					    T7_EXT_MEM0_BASE_G(hi),
-+					    T7_EXT_MEM0_SIZE_G(hi), 3);
-+			i++;
-+		}
-+		/* MC1:*/
-+		if (lo & EXT_MEM1_ENABLE_F) {
-+			hi = t4_read_reg(padap, MA_EXT_MEMORY1_BAR_A);
-+			cudbg_fill_mem_desc(padap, &meminfo_buff->avail[i],
-+					    T7_EXT_MEM1_BASE_G(hi),
-+					    T7_EXT_MEM1_SIZE_G(hi), 4);
-+			i++;
-+		}
-+		/* HMA: avail[] has room for 4 regions only */
-+		if ((lo & HMA_MUX_F) && i < ARRAY_SIZE(meminfo_buff->avail)) {
-+			hi = t4_read_reg(padap, MA_HOST_MEMORY_BAR_A);
-+			cudbg_fill_mem_desc(padap, &meminfo_buff->avail[i],
-+					    HMATARGETBASE_G(hi),
-+					    T7_HMA_SIZE_G(hi), 5);
-+			i++;
-+		}
-+
-+	} else if (is_t5(padap->params.chip)) {
- 		if (lo & EXT_MEM0_ENABLE_F) {
- 			hi = t4_read_reg(padap, MA_EXT_MEMORY0_BAR_A);
- 			meminfo_buff->avail[i].base =
-@@ -612,6 +790,7 @@ int cudbg_fill_meminfo(struct adapter *padap,
- 			i++;
- 		}
- 
-+		/* In T6 there's no MC1, so HMA shares the MC1 address space */
- 		if (lo & HMA_MUX_F) {
- 			hi = t4_read_reg(padap, MA_EXT_MEMORY1_BAR_A);
- 			meminfo_buff->avail[i].base =
-@@ -820,10 +999,7 @@ int cudbg_collect_reg_dump(struct cudbg_init *pdbg_init,
- 	u32 buf_size = 0;
- 	int rc = 0;
- 
--	if (is_t4(padap->params.chip))
--		buf_size = T4_REGMAP_SIZE;
--	else if (is_t5(padap->params.chip) || is_t6(padap->params.chip))
--		buf_size = T5_REGMAP_SIZE;
-+	buf_size = t4_get_regs_len(padap);
- 
- 	rc = cudbg_get_buff(pdbg_init, dbg_buff, buf_size, &temp_buff);
- 	if (rc)
-@@ -839,15 +1015,18 @@ int cudbg_collect_fw_devlog(struct cudbg_init *pdbg_init,
- 	struct adapter *padap = pdbg_init->adap;
- 	struct cudbg_buffer temp_buff = { 0 };
- 	struct devlog_params *dparams;
-+	u8 coreid = 0;
- 	int rc = 0;
- 
-+	coreid = pdbg_init->coreid;
-+
-+	dparams = &padap->params.devlog[coreid];
- 	rc = t4_init_devlog_params(padap);
- 	if (rc < 0) {
- 		cudbg_err->sys_err = rc;
- 		return rc;
- 	}
- 
--	dparams = &padap->params.devlog[0];
- 	rc = cudbg_get_buff(pdbg_init, dbg_buff, dparams->size, &temp_buff);
- 	if (rc)
- 		return rc;
-@@ -875,39 +1054,50 @@ int cudbg_collect_cim_la(struct cudbg_init *pdbg_init,
- 			 struct cudbg_error *cudbg_err)
- {
- 	struct adapter *padap = pdbg_init->adap;
-+	struct cim_la_rev1 *cim_la_buff;
- 	struct cudbg_buffer temp_buff = { 0 };
-+	u8 ncol, coreid = 0;
- 	int size, rc;
- 	u32 cfg = 0;
-+	u16 nrow;
- 
--	if (is_t6(padap->params.chip)) {
--		size = padap->params.cim_la_size / 10 + 1;
--		size *= 10 * sizeof(u32);
--	} else {
--		size = padap->params.cim_la_size / 8;
--		size *= 8 * sizeof(u32);
--	}
-+	if (CHELSIO_CHIP_VERSION(padap->params.chip) >= CHELSIO_T6)
-+		ncol = 10;
-+	else
-+		ncol = 8;
- 
--	size += sizeof(cfg);
-+	coreid = pdbg_init->coreid;
-+
-+	nrow = padap->params.cim_la_size / ncol;
-+	size = sizeof(*cim_la_buff) + padap->params.cim_la_size * sizeof(u32);
- 	rc = cudbg_get_buff(pdbg_init, dbg_buff, size, &temp_buff);
- 	if (rc)
- 		return rc;
- 
--	rc = t4_cim_read(padap, UP_UP_DBG_LA_CFG_A, 1, &cfg);
-+	cim_la_buff = (void *)temp_buff.data;
-+	cim_la_buff->ver_hdr.signature = CUDBG_ENTITY_SIGNATURE;
-+	cim_la_buff->ver_hdr.revision = CUDBG_CIM_LA_REV;
-+	cim_la_buff->ver_hdr.size = sizeof(*cim_la_buff) -
-+		sizeof(struct cudbg_ver_hdr);
-+
-+	rc = t4_cim_read_core(padap, 1, coreid, UP_UP_DBG_LA_CFG_A, 1, &cfg);
- 	if (rc) {
- 		cudbg_err->sys_err = rc;
- 		cudbg_put_buff(pdbg_init, &temp_buff);
- 		return rc;
- 	}
- 
--	memcpy((char *)temp_buff.data, &cfg, sizeof(cfg));
--	rc = t4_cim_read_la(padap,
--			    (u32 *)((char *)temp_buff.data + sizeof(cfg)),
--			    NULL);
-+	rc = t4_cim_read_la_core(padap, coreid, cim_la_buff->data, NULL);
- 	if (rc < 0) {
- 		cudbg_err->sys_err = rc;
- 		cudbg_put_buff(pdbg_init, &temp_buff);
- 		return rc;
- 	}
-+
-+	cim_la_buff->coreid = coreid;
-+	cim_la_buff->config = cfg;
-+	cim_la_buff->ncol = ncol;
-+	cim_la_buff->nrow = nrow;
- 	return cudbg_write_and_release_buff(pdbg_init, &temp_buff, dbg_buff);
- }
- 
-@@ -931,41 +1121,161 @@ int cudbg_collect_cim_ma_la(struct cudbg_init *pdbg_init,
- 	return cudbg_write_and_release_buff(pdbg_init, &temp_buff, dbg_buff);
- }
- 
-+static void cudbg_cim_qcfg_copy(struct cim_qcfg_rev1_data *data, u8 num_cim_ibq,
-+				u8 num_cim_obq, u16 *base, u16 *size,
-+				u16 *thres, u32 *stat, u32 *obq_wr)
-+{
-+	u8 i = 0;
-+
-+	while (i < num_cim_ibq) {
-+		data->qtype = CUDBG_ENTITY_CIM_QCFG_QTYPE_IBQ;
-+		data->qid = i;
-+		data->base = *base;
-+		data->size = *size;
-+		data->thres = *thres;
-+		memcpy(data->stat, stat, sizeof(data->stat));
-+
-+		stat += ARRAY_SIZE(data->stat);
-+		thres++;
-+		size++;
-+		base++;
-+		data++;
-+		i++;
-+	}
-+
-+	while (i < num_cim_ibq + num_cim_obq) {
-+		data->qtype = CUDBG_ENTITY_CIM_QCFG_QTYPE_OBQ;
-+		data->qid = i - num_cim_ibq;
-+		data->base = *base;
-+		data->size = *size;
-+		memcpy(data->stat, stat, sizeof(data->stat));
-+		memcpy(data->obq_wr, obq_wr, sizeof(data->obq_wr));
-+
-+		obq_wr += ARRAY_SIZE(data->obq_wr);
-+		stat += ARRAY_SIZE(data->stat);
-+		size++;
-+		base++;
-+		data++;
-+		i++;
-+	}
-+}
-+
-+static int cudbg_collect_cim_qcfg_t5(struct cudbg_init *pdbg_init,
-+				     struct cim_qcfg_rev1_data *data,
-+				     u8 num_cim_ibq, u8 num_cim_obq)
-+{
-+	u32 stat[4 * (CIM_NUM_IBQ + CIM_NUM_OBQ_T5)];
-+	struct adapter *padap = pdbg_init->adap;
-+	u16 base[CIM_NUM_IBQ + CIM_NUM_OBQ_T5];
-+	u16 size[CIM_NUM_IBQ + CIM_NUM_OBQ_T5];
-+	u32 obq_wr[2 * CIM_NUM_OBQ_T5];
-+	u16 thres[CIM_NUM_IBQ];
-+	int ret;
-+
-+	/* T5 and T6 read the shadow copies, T4 has no shadow registers */
-+	ret = t4_cim_read(padap, is_t4(padap->params.chip) ?
-+				 UP_IBQ_0_RDADDR_A : UP_IBQ_0_SHADOW_RDADDR_A,
-+			  4 * (num_cim_ibq + num_cim_obq), stat);
-+	if (ret < 0)
-+		return ret;
-+
-+	ret = t4_cim_read(padap, is_t4(padap->params.chip) ?
-+				 UP_OBQ_0_REALADDR_A : UP_OBQ_0_SHADOW_REALADDR_A,
-+			  2 * num_cim_obq, obq_wr);
-+	if (ret < 0)
-+		return ret;
-+
-+	t4_read_cimq_cfg(padap, base, size, thres);
-+
-+	cudbg_cim_qcfg_copy(data, num_cim_ibq, num_cim_obq, base, size, thres,
-+			    stat, obq_wr);
-+	return 0;
-+}
-+
-+static int cudbg_collect_cim_qcfg_t7(struct cudbg_init *pdbg_init, u8 coreid,
-+				     struct cim_qcfg_rev1_data *data,
-+				     u8 num_cim_ibq, u8 num_cim_obq)
-+{
-+	u32 stat[4 * (CIM_NUM_IBQ_T7 + CIM_NUM_OBQ_T7)];
++	static const char *const qname_t7[] = {
++		/* IBQ */
++		"TP0",
++		"TP1",
++		"TP2",
++		"TP3",
++		"ULP",
++		"SGE0",
++		"PCIE",
++		"NC-SI",
++		"RSVD",
++		"IPC1",
++		"IPC2",
++		"IPC3",
++		"IPC4",
++		"IPC5",
++		"IPC6",
++		"IPC7",
++		/* OBQ */
++		"ULP0",
++		"ULP1",
++		"ULP2",
++		"ULP3",
++		"SGE",
++		"NC-SI",
++		"SGE0-RX",
++		"RSVD",
++		"RSVD",
++		"IPC1",
++		"IPC2",
++		"IPC3",
++		"IPC4",
++		"IPC5",
++		"IPC6",
++		"IPC7",
++	};
++	u32 stat[(4 * (CIM_NUM_IBQ_T7 + CIM_NUM_OBQ_T7))];
 +	u16 base[CIM_NUM_IBQ_T7 + CIM_NUM_OBQ_T7];
 +	u16 size[CIM_NUM_IBQ_T7 + CIM_NUM_OBQ_T7];
-+	struct adapter *padap = pdbg_init->adap;
 +	u32 obq_wr[2 * CIM_NUM_OBQ_T7];
 +	u16 thres[CIM_NUM_IBQ_T7];
++	u32 *wr = obq_wr;
++	u32 *p = stat;
 +	u32 addr;
 +	int ret;
 +	u8 i;
 +
-+	ret = t4_cim_read_core(padap, 1, coreid, T7_UP_IBQ_0_SHADOW_RDADDR_A,
-+			       4 * num_cim_ibq, stat);
++	ret = t4_cim_read_core(adap, 1, coreid, T7_UP_IBQ_0_SHADOW_RDADDR_A,
++			       4 * CIM_NUM_IBQ_T7, stat);
 +	if (ret < 0)
 +		return ret;
 +
-+	ret = t4_cim_read_core(padap, 1, coreid, T7_UP_OBQ_0_SHADOW_RDADDR_A,
-+			       4 * num_cim_obq, &stat[4 * num_cim_ibq]);
++	ret = t4_cim_read_core(adap, 1, coreid, T7_UP_OBQ_0_SHADOW_RDADDR_A,
++			       4 * CIM_NUM_OBQ_T7, &stat[4 * CIM_NUM_IBQ_T7]);
 +	if (ret < 0)
 +		return ret;
 +
 +	addr = T7_UP_OBQ_0_SHADOW_REALADDR_A;
-+	for (i = 0; i < num_cim_obq * 2; i++, addr += 8) {
-+		ret = t4_cim_read_core(padap, 1, coreid, addr, 1, &obq_wr[i]);
++	for (i = 0; i < CIM_NUM_OBQ_T7 * 2; i++, addr += 8) {
++		ret = t4_cim_read_core(adap, 1, coreid, addr, 1, &obq_wr[i]);
 +		if (ret < 0)
 +			return ret;
 +	}
 +
-+	t4_read_cimq_cfg_core(padap, coreid, base, size, thres);
++	t4_read_cimq_cfg_core(adap, coreid, base, size, thres);
 +
-+	cudbg_cim_qcfg_copy(data, num_cim_ibq, num_cim_obq, base, size, thres,
-+			    stat, obq_wr);
++	seq_printf(seq,
++		   "  Queue  Base  Size Thres  RdPtr WrPtr  SOP  EOP Avail\n");
++
++	for (i = 0; i < CIM_NUM_IBQ_T7; i++, p += 4) {
++		if (!size[i])
++			continue;
++
++		seq_printf(seq, "%7s %5x %5u %5u %6x  %4x %4u %4u %5u\n",
++			   qname_t7[i], base[i], size[i], thres[i],
++			   IBQRDADDR_G(p[0]) & 0xfff, IBQWRADDR_G(p[1]) & 0xfff,
++			   QUESOPCNT_G(p[3]), QUEEOPCNT_G(p[3]),
++			   T7_QUEREMFLITS_G(p[2]) * 16);
++	}
++
++	for ( ; i < CIM_NUM_IBQ_T7 + CIM_NUM_OBQ_T7; i++, p += 4, wr += 2) {
++		if (!size[i])
++			continue;
++
++		seq_printf(seq, "%7s %5x %5u %12x  %4x %4u %4u %5u\n",
++			   qname_t7[i], base[i], size[i],
++			   QUERDADDR_G(p[0]) & 0xfff, (wr[0] << 1),
++			   QUESOPCNT_G(p[3]), QUEEOPCNT_G(p[3]),
++			   T7_QUEREMFLITS_G(p[2]) * 16);
++	}
++
 +	return 0;
 +}
 +
- int cudbg_collect_cim_qcfg(struct cudbg_init *pdbg_init,
- 			   struct cudbg_buffer *dbg_buff,
- 			   struct cudbg_error *cudbg_err)
+ static int cim_qcfg_show(struct seq_file *seq, void *v)
  {
-+	struct cim_qcfg_rev1 *cim_qcfg_buff;
-+	u8 num_cim_ibq, num_cim_obq, coreid = 0;
- 	struct adapter *padap = pdbg_init->adap;
-+	struct cim_qcfg_rev1_data *data;
- 	struct cudbg_buffer temp_buff = { 0 };
--	struct cudbg_cim_qcfg *cim_qcfg_data;
-+	u32 size;
- 	int rc;
- 
--	rc = cudbg_get_buff(pdbg_init, dbg_buff, sizeof(struct cudbg_cim_qcfg),
--			    &temp_buff);
-+	coreid = pdbg_init->coreid;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
++	u8 coreid = d->coreid;
 +
-+	num_cim_ibq = t4_cim_num_ibq(padap);
-+	num_cim_obq = t4_cim_num_obq(padap);
-+	size = sizeof(*cim_qcfg_buff) +
-+		((num_cim_ibq + num_cim_obq) * sizeof(*data));
++	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7)
++		return cim_qcfg_show_t7(seq, adap, coreid);
 +
-+	rc = cudbg_get_buff(pdbg_init, dbg_buff, size, &temp_buff);
- 	if (rc)
- 		return rc;
+ 	static const char * const qname[] = {
+ 		"TP0", "TP1", "ULP", "SGE0", "SGE1", "NC-SI",
+ 		"ULP0", "ULP1", "ULP2", "ULP3", "SGE", "NC-SI",
+@@ -332,7 +439,6 @@ static int cim_qcfg_show(struct seq_file *seq, void *v)
+ 	};
  
--	cim_qcfg_data = (struct cudbg_cim_qcfg *)temp_buff.data;
--	cim_qcfg_data->chip = padap->params.chip;
--	rc = t4_cim_read(padap, UP_IBQ_0_RDADDR_A,
--			 ARRAY_SIZE(cim_qcfg_data->stat), cim_qcfg_data->stat);
--	if (rc) {
--		cudbg_err->sys_err = rc;
--		cudbg_put_buff(pdbg_init, &temp_buff);
--		return rc;
--	}
-+	cim_qcfg_buff = (void *)temp_buff.data;
-+	cim_qcfg_buff->ver_hdr.signature = CUDBG_ENTITY_SIGNATURE;
-+	cim_qcfg_buff->ver_hdr.revision = CUDBG_CIM_QCFG_REV;
-+	cim_qcfg_buff->ver_hdr.size = sizeof(*cim_qcfg_buff) -
-+		sizeof(struct cudbg_ver_hdr);
+ 	int i;
+-	struct adapter *adap = seq->private;
+ 	u16 base[CIM_NUM_IBQ + CIM_NUM_OBQ_T5];
+ 	u16 size[CIM_NUM_IBQ + CIM_NUM_OBQ_T5];
+ 	u32 stat[(4 * (CIM_NUM_IBQ + CIM_NUM_OBQ_T5))];
+@@ -391,16 +497,19 @@ static int cimq_show(struct seq_file *seq, void *v, int idx)
+ 
+ static int cim_ibq_open(struct inode *inode, struct file *file)
+ {
+-	int ret;
++	struct t4_linux_debugfs_data *d = inode->i_private;
++	struct adapter *adap = d->adap;
++	unsigned int qid = d->data;
++	u8 coreid = d->coreid;
+ 	struct seq_tab *p;
+-	unsigned int qid = (uintptr_t)inode->i_private & 7;
+-	struct adapter *adap = inode->i_private - qid;
++	int ret;
+ 
+ 	p = seq_open_tab(file, CIM_IBQ_SIZE, 4 * sizeof(u32), 0, cimq_show);
+ 	if (!p)
+ 		return -ENOMEM;
+ 
+-	ret = t4_read_cim_ibq(adap, qid, (u32 *)p->data, CIM_IBQ_SIZE * 4);
++	ret = t4_read_cim_ibq_core(adap, coreid, qid, (u32 *)p->data,
++				   CIM_IBQ_SIZE * 4);
+ 	if (ret < 0)
+ 		seq_release_private(inode, file);
+ 	else
+@@ -418,16 +527,19 @@ static const struct file_operations cim_ibq_fops = {
+ 
+ static int cim_obq_open(struct inode *inode, struct file *file)
+ {
+-	int ret;
++	struct t4_linux_debugfs_data *d = inode->i_private;
++	struct adapter *adap = d->adap;
++	unsigned int qid = d->data;
++	u8 coreid = d->coreid;
+ 	struct seq_tab *p;
+-	unsigned int qid = (uintptr_t)inode->i_private & 7;
+-	struct adapter *adap = inode->i_private - qid;
++	int ret;
+ 
+ 	p = seq_open_tab(file, 6 * CIM_OBQ_SIZE, 4 * sizeof(u32), 0, cimq_show);
+ 	if (!p)
+ 		return -ENOMEM;
+ 
+-	ret = t4_read_cim_obq(adap, qid, (u32 *)p->data, 6 * CIM_OBQ_SIZE * 4);
++	ret = t4_read_cim_obq_core(adap, coreid, qid, (u32 *)p->data,
++				   6 * CIM_OBQ_SIZE * 4);
+ 	if (ret < 0) {
+ 		seq_release_private(inode, file);
+ 	} else {
+@@ -638,8 +750,9 @@ static int tp_la_show3(struct seq_file *seq, void *v, int idx)
+ 
+ static int tp_la_open(struct inode *inode, struct file *file)
+ {
++	struct t4_linux_debugfs_data *d = inode->i_private;
++	struct adapter *adap = d->adap;
+ 	struct seq_tab *p;
+-	struct adapter *adap = inode->i_private;
+ 
+ 	switch (DBGLAMODE_G(t4_read_reg(adap, TP_DBG_LA_CONFIG_A))) {
+ 	case 2:
+@@ -663,11 +776,14 @@ static int tp_la_open(struct inode *inode, struct file *file)
+ static ssize_t tp_la_write(struct file *file, const char __user *buf,
+ 			   size_t count, loff_t *pos)
+ {
+-	int err;
+-	char s[32];
++	struct t4_linux_debugfs_data *d = file_inode(file)->i_private;
++	struct adapter *adap = d->adap;
+ 	unsigned long val;
+-	size_t size = min(sizeof(s) - 1, count);
+-	struct adapter *adap = file_inode(file)->i_private;
++	size_t size;
++	char s[32];
++	int err;
 +
-+	cim_qcfg_buff->num_cim_ibq = num_cim_ibq;
-+	cim_qcfg_buff->num_cim_obq = num_cim_obq;
-+	cim_qcfg_buff->coreid = coreid;
-+	data = cim_qcfg_buff->data;
++	size = min(sizeof(s) - 1, count);
  
--	rc = t4_cim_read(padap, UP_OBQ_0_REALADDR_A,
--			 ARRAY_SIZE(cim_qcfg_data->obq_wr),
--			 cim_qcfg_data->obq_wr);
-+	if (CHELSIO_CHIP_VERSION(padap->params.chip) >= CHELSIO_T7)
-+		rc = cudbg_collect_cim_qcfg_t7(pdbg_init, coreid, data,
-+					       num_cim_ibq, num_cim_obq);
-+	else
-+		rc = cudbg_collect_cim_qcfg_t5(pdbg_init, data, num_cim_ibq,
-+					       num_cim_obq);
- 	if (rc) {
- 		cudbg_err->sys_err = rc;
- 		cudbg_put_buff(pdbg_init, &temp_buff);
- 		return rc;
+ 	if (copy_from_user(s, buf, size))
+ 		return -EFAULT;
+@@ -707,8 +823,9 @@ static int ulprx_la_show(struct seq_file *seq, void *v, int idx)
+ 
+ static int ulprx_la_open(struct inode *inode, struct file *file)
+ {
++	struct t4_linux_debugfs_data *d = inode->i_private;
++	struct adapter *adap = d->adap;
+ 	struct seq_tab *p;
+-	struct adapter *adap = inode->i_private;
+ 
+ 	p = seq_open_tab(file, ULPRX_LA_SIZE, 8 * sizeof(u32), 1,
+ 			 ulprx_la_show);
+@@ -748,10 +865,11 @@ static int pm_stats_show(struct seq_file *seq, void *v)
+ 		"Read:", "Write bypass:", "Write mem:", "Flush:"
+ 	};
+ 
+-	int i;
+ 	u32 tx_cnt[T6_PM_NSTATS], rx_cnt[T6_PM_NSTATS];
+ 	u64 tx_cyc[T6_PM_NSTATS], rx_cyc[T6_PM_NSTATS];
+-	struct adapter *adap = seq->private;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
++	int i;
+ 
+ 	t4_pmtx_get_stats(adap, tx_cnt, tx_cyc);
+ 	t4_pmrx_get_stats(adap, rx_cnt, rx_cyc);
+@@ -791,6 +909,61 @@ static int pm_stats_show(struct seq_file *seq, void *v)
+ 		seq_printf(seq, "Rx latency    %10u  %20llu\n",
+ 			   rx_cnt[i], rx_cyc[i]);
  	}
- 
--	t4_read_cimq_cfg(padap, cim_qcfg_data->base, cim_qcfg_data->size,
--			 cim_qcfg_data->thres);
- 	return cudbg_write_and_release_buff(pdbg_init, &temp_buff, dbg_buff);
- }
- 
-@@ -973,21 +1283,37 @@ static int cudbg_read_cim_ibq(struct cudbg_init *pdbg_init,
- 			      struct cudbg_buffer *dbg_buff,
- 			      struct cudbg_error *cudbg_err, int qid)
- {
-+	struct cim_ibq_rev1 *cim_ibq_buff;
- 	struct adapter *padap = pdbg_init->adap;
- 	struct cudbg_buffer temp_buff = { 0 };
- 	int no_of_read_words, rc = 0;
-+	u8 coreid = 0;
- 	u32 qsize;
- 
-+	if (qid >= t4_cim_num_ibq(padap))
-+		return CUDBG_STATUS_ENTITY_NOT_FOUND;
 +
-+	coreid = pdbg_init->coreid;
++	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7) {
++		u32 stats[T7_PM_RX_CACHE_NSTATS];
 +
- 	/* collect CIM IBQ */
- 	qsize = CIM_IBQ_SIZE * 4 * sizeof(u32);
--	rc = cudbg_get_buff(pdbg_init, dbg_buff, qsize, &temp_buff);
-+	rc = cudbg_get_buff(pdbg_init, dbg_buff, sizeof(*cim_ibq_buff) + qsize,
-+			    &temp_buff);
- 	if (rc)
- 		return rc;
-+	cim_ibq_buff = (void *)temp_buff.data;
-+	cim_ibq_buff->ver_hdr.signature = CUDBG_ENTITY_SIGNATURE;
-+	cim_ibq_buff->ver_hdr.revision = CUDBG_CIM_IBQ_REV;
-+	cim_ibq_buff->ver_hdr.size = sizeof(*cim_ibq_buff) -
-+		sizeof(struct cudbg_ver_hdr);
-+	cim_ibq_buff->qid = qid;
-+	cim_ibq_buff->coreid = coreid;
- 
- 	/* t4_read_cim_ibq will return no. of read words or error */
--	no_of_read_words = t4_read_cim_ibq(padap, qid,
--					   (u32 *)temp_buff.data,
--					   qsize / sizeof(u32));
-+	no_of_read_words = t4_read_cim_ibq_core(padap, coreid, qid,
-+						cim_ibq_buff->data,
-+						qsize / sizeof(u32));
++		t4_pmrx_cache_get_stats(adap, stats);
 +
- 	/* no_of_read_words is less than or equal to 0 means error */
- 	if (no_of_read_words <= 0) {
- 		if (!no_of_read_words)
-@@ -1015,24 +1341,63 @@ int cudbg_collect_cim_ibq_tp1(struct cudbg_init *pdbg_init,
- 	return cudbg_read_cim_ibq(pdbg_init, dbg_buff, cudbg_err, 1);
- }
- 
-+int cudbg_collect_cim_ibq_tp2(struct cudbg_init *pdbg_init,
-+			      struct cudbg_buffer *dbg_buff,
-+			      struct cudbg_error *cudbg_err)
-+{
-+	struct adapter *padap = pdbg_init->adap;
-+
-+	if (CHELSIO_CHIP_VERSION(padap->params.chip) <= CHELSIO_T6)
-+		return CUDBG_STATUS_ENTITY_NOT_FOUND;
-+
-+	return cudbg_read_cim_ibq(pdbg_init, dbg_buff, cudbg_err, 2);
-+}
-+
-+int cudbg_collect_cim_ibq_tp3(struct cudbg_init *pdbg_init,
-+			      struct cudbg_buffer *dbg_buff,
-+			      struct cudbg_error *cudbg_err)
-+{
-+	struct adapter *padap = pdbg_init->adap;
-+
-+	if (CHELSIO_CHIP_VERSION(padap->params.chip) <= CHELSIO_T6)
-+		return CUDBG_STATUS_ENTITY_NOT_FOUND;
-+
-+	return cudbg_read_cim_ibq(pdbg_init, dbg_buff, cudbg_err, 3);
-+}
-+
- int cudbg_collect_cim_ibq_ulp(struct cudbg_init *pdbg_init,
- 			      struct cudbg_buffer *dbg_buff,
- 			      struct cudbg_error *cudbg_err)
- {
-+	struct adapter *padap = pdbg_init->adap;
-+
-+	if (CHELSIO_CHIP_VERSION(padap->params.chip) >= CHELSIO_T7)
-+		return cudbg_read_cim_ibq(pdbg_init, dbg_buff, cudbg_err, 4);
-+
- 	return cudbg_read_cim_ibq(pdbg_init, dbg_buff, cudbg_err, 2);
- }
- 
--int cudbg_collect_cim_ibq_sge0(struct cudbg_init *pdbg_init,
--			       struct cudbg_buffer *dbg_buff,
--			       struct cudbg_error *cudbg_err)
-+int cudbg_collect_cim_ibq_sge(struct cudbg_init *pdbg_init,
-+			      struct cudbg_buffer *dbg_buff,
-+			      struct cudbg_error *cudbg_err)
- {
-+	struct adapter *padap = pdbg_init->adap;
-+
-+	if (CHELSIO_CHIP_VERSION(padap->params.chip) >= CHELSIO_T7)
-+		return cudbg_read_cim_ibq(pdbg_init, dbg_buff, cudbg_err, 5);
-+
- 	return cudbg_read_cim_ibq(pdbg_init, dbg_buff, cudbg_err, 3);
- }
- 
--int cudbg_collect_cim_ibq_sge1(struct cudbg_init *pdbg_init,
-+int cudbg_collect_cim_ibq_pcie(struct cudbg_init *pdbg_init,
- 			       struct cudbg_buffer *dbg_buff,
- 			       struct cudbg_error *cudbg_err)
- {
-+	struct adapter *padap = pdbg_init->adap;
-+
-+	if (CHELSIO_CHIP_VERSION(padap->params.chip) >= CHELSIO_T7)
-+		return cudbg_read_cim_ibq(pdbg_init, dbg_buff, cudbg_err, 6);
-+
- 	return cudbg_read_cim_ibq(pdbg_init, dbg_buff, cudbg_err, 4);
- }
- 
-@@ -1040,17 +1405,84 @@ int cudbg_collect_cim_ibq_ncsi(struct cudbg_init *pdbg_init,
- 			       struct cudbg_buffer *dbg_buff,
- 			       struct cudbg_error *cudbg_err)
- {
-+	struct adapter *padap = pdbg_init->adap;
-+
-+	if (CHELSIO_CHIP_VERSION(padap->params.chip) >= CHELSIO_T7)
-+		return cudbg_read_cim_ibq(pdbg_init, dbg_buff, cudbg_err, 7);
-+
- 	return cudbg_read_cim_ibq(pdbg_init, dbg_buff, cudbg_err, 5);
- }
- 
--u32 cudbg_cim_obq_size(struct adapter *padap, int qid)
-+int cudbg_collect_cim_ibq_ipc1(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err)
-+{
-+	return cudbg_read_cim_ibq(pdbg_init, dbg_buff, cudbg_err, 9);
-+}
-+
-+int cudbg_collect_cim_ibq_ipc2(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err)
-+{
-+	return cudbg_read_cim_ibq(pdbg_init, dbg_buff, cudbg_err, 10);
-+}
-+
-+int cudbg_collect_cim_ibq_ipc3(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err)
-+{
-+	return cudbg_read_cim_ibq(pdbg_init, dbg_buff, cudbg_err, 11);
-+}
-+
-+int cudbg_collect_cim_ibq_ipc4(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err)
- {
-+	return cudbg_read_cim_ibq(pdbg_init, dbg_buff, cudbg_err, 12);
-+}
-+
-+int cudbg_collect_cim_ibq_ipc5(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err)
-+{
-+	return cudbg_read_cim_ibq(pdbg_init, dbg_buff, cudbg_err, 13);
-+}
-+
-+int cudbg_collect_cim_ibq_ipc6(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err)
-+{
-+	return cudbg_read_cim_ibq(pdbg_init, dbg_buff, cudbg_err, 14);
-+}
-+
-+int cudbg_collect_cim_ibq_ipc7(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err)
-+{
-+	return cudbg_read_cim_ibq(pdbg_init, dbg_buff, cudbg_err, 15);
-+}
-+
-+u32 cudbg_cim_obq_size(struct adapter *padap, int qid, u8 coreid)
-+{
-+	unsigned int v, m;
- 	u32 value;
- 
--	t4_write_reg(padap, CIM_QUEUE_CONFIG_REF_A, OBQSELECT_F |
--		     QUENUMSELECT_V(qid));
-+	if (CHELSIO_CHIP_VERSION(padap->params.chip) >= CHELSIO_T7) {
-+		v = T7_OBQSELECT_F | T7_QUENUMSELECT_V(qid) |
-+		    CORESELECT_V(coreid);
-+		/* value is in 512-byte units */
-+		m = 128;
-+	} else {
-+		v = OBQSELECT_F | QUENUMSELECT_V(qid);
-+		/* value is in 256-byte units */
-+		m = 64;
++		i = 0;
++		seq_puts(seq, "\n\nPM RX Cache Stats\n");
++		seq_printf(seq, "%-40s    %u\n", "ReqWrite", stats[i++]);
++		seq_printf(seq, "%-40s    %u\n", "ReqReadInv", stats[i++]);
++		seq_printf(seq, "%-40s    %u\n", "ReqReadNoInv", stats[i++]);
++		seq_printf(seq, "%-40s    %u\n", "Write Split Request",
++			   stats[i++]);
++		seq_printf(seq, "%-40s    %u\n",
++			   "Normal Read Split (Read Invalidate)", stats[i++]);
++		seq_printf(seq, "%-40s    %u\n",
++			   "Feedback Read Split (Read NoInvalidate)",
++			   stats[i++]);
++		seq_printf(seq, "%-40s    %u\n", "Write Hit", stats[i++]);
++		seq_printf(seq, "%-40s    %u\n", "Normal Read Hit", stats[i++]);
++		seq_printf(seq, "%-40s    %u\n", "Feedback Read Hit",
++			   stats[i++]);
++		seq_printf(seq, "%-40s    %u\n", "Normal Read Hit Full Avail",
++			   stats[i++]);
++		seq_printf(seq, "%-40s    %u\n", "Normal Read Hit Full UnAvail",
++			   stats[i++]);
++		seq_printf(seq, "%-40s    %u\n",
++			   "Normal Read Hit Partial Avail", stats[i++]);
++		seq_printf(seq, "%-40s    %u\n", "FB Read Hit Full Avail",
++			   stats[i++]);
++		seq_printf(seq, "%-40s    %u\n", "FB Read Hit Full UnAvail",
++			   stats[i++]);
++		seq_printf(seq, "%-40s    %u\n", "FB Read Hit Partial Avail",
++			   stats[i++]);
++		seq_printf(seq, "%-40s    %u\n", "Normal Read Full Free",
++			   stats[i++]);
++		seq_printf(seq, "%-40s    %u\n",
++			   "Normal Read Part-avail Mul-Regions", stats[i++]);
++		seq_printf(seq, "%-40s    %u\n",
++			   "FB Read Part-avail Mul-Regions", stats[i++]);
++		seq_printf(seq, "%-40s    %u\n", "Write Miss FL Used",
++			   stats[i++]);
++		seq_printf(seq, "%-40s    %u\n", "Write Miss LRU Used",
++			   stats[i++]);
++		seq_printf(seq, "%-40s    %u\n",
++			   "Write Miss LRU-Multiple Evict", stats[i++]);
++		seq_printf(seq, "%-40s    %u\n", "Write Hit Increasing Islands",
++			   stats[i++]);
++		seq_printf(seq, "%-40s    %u\n",
++			   "Normal Read Island Read split", stats[i++]);
++		seq_printf(seq, "%-40s    %u\n", "Write Overflow Eviction",
++			   stats[i++]);
++		seq_printf(seq, "%-40s    %u\n", "Read Overflow Eviction",
++			   stats[i++]);
 +	}
-+
-+	mutex_lock(&padap->cim_lock);
-+	t4_write_reg(padap, CIM_QUEUE_CONFIG_REF_A, v);
- 	value = t4_read_reg(padap, CIM_QUEUE_CONFIG_CTRL_A);
--	value = CIMQSIZE_G(value) * 64; /* size in number of words */
-+	mutex_unlock(&padap->cim_lock);
-+	value = CIMQSIZE_G(value) * m; /* size in number of words */
- 	return value * sizeof(u32);
- }
- 
-@@ -1058,20 +1490,37 @@ static int cudbg_read_cim_obq(struct cudbg_init *pdbg_init,
- 			      struct cudbg_buffer *dbg_buff,
- 			      struct cudbg_error *cudbg_err, int qid)
- {
-+	struct cim_obq_rev1 *cim_obq_buff;
- 	struct adapter *padap = pdbg_init->adap;
- 	struct cudbg_buffer temp_buff = { 0 };
- 	int no_of_read_words, rc = 0;
-+	u8 coreid = 0;
- 	u32 qsize;
- 
-+	if (qid >= t4_cim_num_obq(padap))
-+		return CUDBG_STATUS_ENTITY_NOT_FOUND;
-+
-+	coreid = pdbg_init->coreid;
-+
- 	/* collect CIM OBQ */
--	qsize =  cudbg_cim_obq_size(padap, qid);
--	rc = cudbg_get_buff(pdbg_init, dbg_buff, qsize, &temp_buff);
-+	qsize = cudbg_cim_obq_size(padap, qid, coreid);
-+	rc = cudbg_get_buff(pdbg_init, dbg_buff, sizeof(*cim_obq_buff) + qsize,
-+			    &temp_buff);
- 	if (rc)
- 		return rc;
-+	cim_obq_buff = (void *)temp_buff.data;
-+	cim_obq_buff->ver_hdr.signature = CUDBG_ENTITY_SIGNATURE;
-+	cim_obq_buff->ver_hdr.revision = CUDBG_CIM_OBQ_REV;
-+	cim_obq_buff->ver_hdr.size = sizeof(*cim_obq_buff) -
-+		sizeof(struct cudbg_ver_hdr);
-+	cim_obq_buff->qid = qid;
-+	cim_obq_buff->coreid = coreid;
- 
- 	/* t4_read_cim_obq will return no. of read words or error */
--	no_of_read_words = t4_read_cim_obq(padap, qid,
--					   (u32 *)temp_buff.data, qsize);
-+	no_of_read_words = t4_read_cim_obq_core(padap, coreid, qid,
-+						cim_obq_buff->data,
-+						qsize / sizeof(u32));
-+
- 	/* no_of_read_words is less than or equal to 0 means error */
- 	if (no_of_read_words <= 0) {
- 		if (!no_of_read_words)
-@@ -1141,6 +1590,55 @@ int cudbg_collect_obq_sge_rx_q1(struct cudbg_init *pdbg_init,
- 	return cudbg_read_cim_obq(pdbg_init, dbg_buff, cudbg_err, 7);
- }
- 
-+int cudbg_collect_cim_obq_ipc1(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err)
-+{
-+	return cudbg_read_cim_obq(pdbg_init, dbg_buff, cudbg_err, 9);
-+}
-+
-+int cudbg_collect_cim_obq_ipc2(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err)
-+{
-+	return cudbg_read_cim_obq(pdbg_init, dbg_buff, cudbg_err, 10);
-+}
-+
-+int cudbg_collect_cim_obq_ipc3(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err)
-+{
-+	return cudbg_read_cim_obq(pdbg_init, dbg_buff, cudbg_err, 11);
-+}
-+
-+int cudbg_collect_cim_obq_ipc4(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err)
-+{
-+	return cudbg_read_cim_obq(pdbg_init, dbg_buff, cudbg_err, 12);
-+}
-+
-+int cudbg_collect_cim_obq_ipc5(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err)
-+{
-+	return cudbg_read_cim_obq(pdbg_init, dbg_buff, cudbg_err, 13);
-+}
-+
-+int cudbg_collect_cim_obq_ipc6(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err)
-+{
-+	return cudbg_read_cim_obq(pdbg_init, dbg_buff, cudbg_err, 14);
-+}
-+
-+int cudbg_collect_cim_obq_ipc7(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err)
-+{
-+	return cudbg_read_cim_obq(pdbg_init, dbg_buff, cudbg_err, 15);
-+}
-+
- static int cudbg_meminfo_get_mem_index(struct adapter *padap,
- 				       struct cudbg_meminfo *mem_info,
- 				       u8 mem_type, u8 *idx)
-@@ -1155,8 +1653,10 @@ static int cudbg_meminfo_get_mem_index(struct adapter *padap,
- 		flag = EDC1_FLAG;
- 		break;
- 	case MEM_MC0:
--		/* Some T5 cards have both MC0 and MC1. */
--		flag = is_t5(padap->params.chip) ? MC0_FLAG : MC_FLAG;
-+		/* T5 may have both MC0 and MC1, T7 reports MC0 and MC1 */
-+		flag = (is_t5(padap->params.chip) ||
-+			CHELSIO_CHIP_VERSION(padap->params.chip) >= CHELSIO_T7) ?
-+		       MC0_FLAG : MC_FLAG;
- 		break;
- 	case MEM_MC1:
- 		flag = MC1_FLAG;
-@@ -1655,6 +2155,33 @@ int cudbg_collect_hw_sched(struct cudbg_init *pdbg_init,
- 	return cudbg_write_and_release_buff(pdbg_init, &temp_buff, dbg_buff);
- }
- 
-+static void *cudbg_collect_indir_reg_init(struct cudbg_indir_reg_entity *e,
-+					  u16 rev, u32 indir_reg,
-+					  u32 indir_data, u32 nentries)
-+{
-+	struct cudbg_ver_hdr *ver_hdr = &e->ver_hdr;
-+
-+	ver_hdr->signature = CUDBG_ENTITY_SIGNATURE;
-+	ver_hdr->revision = rev;
-+	ver_hdr->size = sizeof(*e) - sizeof(*ver_hdr);
-+
-+	e->indir_reg = indir_reg;
-+	e->indir_data = indir_data;
-+	e->nentries = nentries;
-+	return e;
-+}
-+
-+static void *cudbg_collect_indir_reg_init_next(struct cudbg_indir_reg_entity *e,
-+					       u16 rev, u32 indir_reg,
-+					       u32 indir_data, u32 nentries)
-+{
-+	struct cudbg_indir_reg_entity *n;
-+
-+	n = (void *)((u8 *)e + (sizeof(*e) + sizeof(e->data[0]) * e->nentries));
-+	return cudbg_collect_indir_reg_init(n, rev, indir_reg, indir_data,
-+					    nentries);
-+}
-+
- int cudbg_collect_tp_indirect(struct cudbg_init *pdbg_init,
- 			      struct cudbg_buffer *dbg_buff,
- 			      struct cudbg_error *cudbg_err)
-@@ -1665,6 +2192,77 @@ int cudbg_collect_tp_indirect(struct cudbg_init *pdbg_init,
- 	int i, rc, n = 0;
- 	u32 size;
- 
-+	if (CHELSIO_CHIP_VERSION(padap->params.chip) >= CHELSIO_T7) {
-+		/* T7 path - new indirect reg framework */
-+		struct cudbg_indir_reg_entity *tp_tm_entity, *tp_pio_entity;
-+		struct cudbg_indir_reg_entity *tp_mib_entity;
-+		const struct cudbg_indir_type_entry *tp_tm_arr;
-+		const struct cudbg_indir_type_entry *tp_pio_arr;
-+		const struct cudbg_indir_type_entry *tp_mib_arr;
-+		struct cudbg_indir_reg_data *reg_data;
-+		u32 chip_ver;
-+
-+		chip_ver = CHELSIO_CHIP_VERSION(padap->params.chip);
-+		tp_tm_arr = cudbg_get_indir_reg_info(chip_ver, CUDBG_INDIR_TYPE_TP_TM_PIO_ADDR);
-+		tp_pio_arr = cudbg_get_indir_reg_info(chip_ver, CUDBG_INDIR_TYPE_TP_PIO_ADDR);
-+		tp_mib_arr = cudbg_get_indir_reg_info(chip_ver, CUDBG_INDIR_TYPE_TP_MIB_INDEX);
-+
-+		if (!tp_tm_arr || !tp_pio_arr || !tp_mib_arr)
-+			return CUDBG_STATUS_ENTITY_NOT_FOUND;
-+
-+		size = sizeof(*tp_tm_entity) + sizeof(*tp_pio_entity) +
-+			sizeof(*tp_mib_entity) + sizeof(*reg_data) *
-+			(tp_tm_arr->nentries + tp_pio_arr->nentries +
-+			 tp_mib_arr->nentries);
-+
-+		rc = cudbg_get_buff(pdbg_init, dbg_buff, size, &temp_buff);
-+		if (rc)
-+			return rc;
-+
-+		tp_tm_entity = cudbg_collect_indir_reg_init((void *)temp_buff.data,
-+							    CUDBG_TP_INDIR_REG_REV,
-+							    TP_TM_PIO_ADDR_A,
-+							    TP_TM_PIO_DATA_A,
-+							    tp_tm_arr->nentries);
-+
-+		tp_pio_entity = cudbg_collect_indir_reg_init_next(tp_tm_entity,
-+								  CUDBG_TP_INDIR_REG_REV,
-+								  TP_PIO_ADDR_A,
-+								  TP_PIO_DATA_A,
-+								  tp_pio_arr->nentries);
-+
-+		tp_mib_entity = cudbg_collect_indir_reg_init_next(tp_pio_entity,
-+								  CUDBG_TP_INDIR_REG_REV,
-+								  TP_MIB_INDEX_A,
-+								  TP_MIB_DATA_A,
-+								  tp_mib_arr->nentries);
-+
-+		reg_data = tp_tm_entity->data;
-+		for (i = 0; i < tp_tm_entity->nentries; i++, reg_data++) {
-+			reg_data->offset = tp_tm_arr->reg_arr[i].addr;
-+			t4_tp_tm_pio_read(pdbg_init->adap, &reg_data->data, 1,
-+					  reg_data->offset, true);
-+		}
-+
-+		reg_data = tp_pio_entity->data;
-+		for (i = 0; i < tp_pio_entity->nentries; i++, reg_data++) {
-+			reg_data->offset = tp_pio_arr->reg_arr[i].addr;
-+			t4_tp_pio_read(pdbg_init->adap, &reg_data->data, 1,
-+				       reg_data->offset, true);
-+		}
-+
-+		reg_data = tp_mib_entity->data;
-+		for (i = 0; i < tp_mib_entity->nentries; i++, reg_data++) {
-+			reg_data->offset = tp_mib_arr->reg_arr[i].addr;
-+			t4_tp_mib_read(pdbg_init->adap, &reg_data->data, 1,
-+				       reg_data->offset, true);
-+		}
-+
-+		return cudbg_write_and_release_buff(pdbg_init, &temp_buff,
-+				dbg_buff);
-+	}
-+
-+	/* T5/T6 path */
- 	if (is_t5(padap->params.chip))
- 		n = sizeof(t5_tp_pio_array) +
- 		    sizeof(t5_tp_tm_pio_array) +
-@@ -2063,6 +2661,36 @@ int cudbg_collect_pcie_indirect(struct cudbg_init *pdbg_init,
- 	return cudbg_write_and_release_buff(pdbg_init, &temp_buff, dbg_buff);
- }
- 
-+static void cudbg_collect_indir_reg(struct adapter *padap,
-+				    struct cudbg_indir_reg_entity *e,
-+				    const struct cudbg_indir_type_entry *arr,
-+				    u16 rev, u32 indir_reg, u32 indir_data)
-+{
-+	struct cudbg_indir_reg_entity *entity;
-+	struct cudbg_indir_reg_data *reg_data;
-+	u32 i;
-+
-+	entity = cudbg_collect_indir_reg_init(e, rev, indir_reg, indir_data,
-+					      arr->nentries);
-+	reg_data = entity->data;
-+	for (i = 0; i < entity->nentries; i++, reg_data++) {
-+		reg_data->offset = arr->reg_arr[i].addr;
-+		t4_read_indirect(padap, entity->indir_reg, entity->indir_data,
-+				 &reg_data->data, 1, reg_data->offset);
-+	}
-+}
-+
-+static void cudbg_collect_indir_reg_next(struct adapter *padap,
-+					 struct cudbg_indir_reg_entity *e,
-+					 const struct cudbg_indir_type_entry *arr,
-+					 u16 rev, u32 indir_reg, u32 indir_data)
-+{
-+	struct cudbg_indir_reg_entity *n;
-+
-+	n = (void *)((u8 *)e + (sizeof(*e) + sizeof(e->data[0]) * e->nentries));
-+	cudbg_collect_indir_reg(padap, n, arr, rev, indir_reg, indir_data);
-+}
-+
- int cudbg_collect_pm_indirect(struct cudbg_init *pdbg_init,
- 			      struct cudbg_buffer *dbg_buff,
- 			      struct cudbg_error *cudbg_err)
-@@ -2073,6 +2701,46 @@ int cudbg_collect_pm_indirect(struct cudbg_init *pdbg_init,
- 	int i, rc, n;
- 	u32 size;
- 
-+	if (CHELSIO_CHIP_VERSION(padap->params.chip) >= CHELSIO_T7) {
-+		/* T7 path - new indirect reg framework */
-+		const struct cudbg_indir_type_entry *pm_rx_arr, *pm_tx_arr;
-+		u32 chip_ver;
-+
-+		chip_ver = CHELSIO_CHIP_VERSION(padap->params.chip);
-+		pm_rx_arr = cudbg_get_indir_reg_info(chip_ver,
-+						     CUDBG_INDIR_TYPE_PM_RX_DBG_CTRL);
-+		pm_tx_arr = cudbg_get_indir_reg_info(chip_ver,
-+						     CUDBG_INDIR_TYPE_PM_TX_DBG_CTRL);
-+
-+		if (!pm_rx_arr || !pm_tx_arr)
-+			return CUDBG_STATUS_ENTITY_NOT_FOUND;
-+
-+		size = sizeof(struct cudbg_indir_reg_entity) +
-+			sizeof(struct cudbg_indir_reg_data) *
-+			pm_rx_arr->nentries;
-+		size += sizeof(struct cudbg_indir_reg_entity) +
-+			sizeof(struct cudbg_indir_reg_data) *
-+			pm_tx_arr->nentries;
-+
-+		rc = cudbg_get_buff(pdbg_init, dbg_buff, size, &temp_buff);
-+		if (rc)
-+			return rc;
-+
-+		cudbg_collect_indir_reg(padap, (void *)temp_buff.data,
-+					pm_rx_arr, CUDBG_PM_INDIR_REG_REV,
-+					PM_RX_DBG_CTRL_A,
-+					PM_RX_DBG_CTRL_A + 4);
-+
-+		cudbg_collect_indir_reg_next(padap, (void *)temp_buff.data,
-+					     pm_tx_arr, CUDBG_PM_INDIR_REG_REV,
-+					     PM_TX_DBG_CTRL_A,
-+					     PM_TX_DBG_CTRL_A + 4);
-+
-+		return cudbg_write_and_release_buff(pdbg_init, &temp_buff,
-+						    dbg_buff);
-+	}
-+
-+	/* T5/T6 path */
- 	n = sizeof(t5_pm_rx_array) / (IREG_NUM_ELEM * sizeof(u32));
- 	size = sizeof(struct ireg_buf) * n * 2;
- 	rc = cudbg_get_buff(pdbg_init, dbg_buff, size, &temp_buff);
-@@ -2155,20 +2823,22 @@ int cudbg_collect_tid(struct cudbg_init *pdbg_init,
- 	 FW_PARAMS_PARAM_Y_V(0) | \
- 	 FW_PARAMS_PARAM_Z_V(0))
- 
--	para[0] = FW_PARAM_PFVF_A(ETHOFLD_START);
--	para[1] = FW_PARAM_PFVF_A(ETHOFLD_END);
--	rc = t4_query_params(padap, padap->mbox, padap->pf, 0, 2, para, val);
--	if (rc <  0) {
--		cudbg_err->sys_err = rc;
--		cudbg_put_buff(pdbg_init, &temp_buff);
--		return rc;
-+	if (padap->flags & CXGB4_FW_OK) {
-+		para[0] = FW_PARAM_PFVF_A(ETHOFLD_START);
-+		para[1] = FW_PARAM_PFVF_A(ETHOFLD_END);
-+		rc = t4_query_params(padap, padap->mbox, padap->pf, 0, 2, para, val);
-+		if (rc <  0) {
-+			cudbg_err->sys_err = rc;
-+			cudbg_put_buff(pdbg_init, &temp_buff);
-+			return rc;
-+		}
-+		tid->uotid_base = val[0];
-+		tid->nuotids = val[1] - val[0] + 1;
- 	}
--	tid->uotid_base = val[0];
--	tid->nuotids = val[1] - val[0] + 1;
- 
- 	if (is_t5(padap->params.chip)) {
- 		tid->sb = t4_read_reg(padap, LE_DB_SERVER_INDEX_A) / 4;
--	} else if (is_t6(padap->params.chip)) {
-+	} else if (CHELSIO_CHIP_VERSION(padap->params.chip) >= CHELSIO_T6) {
- 		tid1->tid_start =
- 			t4_read_reg(padap, LE_DB_ACTIVE_TABLE_START_INDEX_A);
- 		tid->sb = t4_read_reg(padap, LE_DB_SRVR_START_INDEX_A);
-@@ -2193,6 +2863,7 @@ int cudbg_collect_tid(struct cudbg_init *pdbg_init,
- 	tid->nstids = padap->tids.nstids;
- 	tid->stid_base = padap->tids.stid_base;
- 	tid->hash_base = padap->tids.hash_base;
-+	tid1->nhash = padap->tids.nhash;
- 
- 	tid->natids = padap->tids.natids;
- 	tid->nftids = padap->tids.nftids;
-@@ -2257,7 +2928,7 @@ static int cudbg_sge_ctxt_check_valid(u32 *buf, int type)
- 	return buf[index] & (1U << bit);
- }
- 
--static int cudbg_get_ctxt_region_info(struct adapter *padap,
-+static int cudbg_get_ctxt_region_info(struct adapter *padap, u8 sge_ctxt_size,
- 				      struct cudbg_region_info *ctx_info,
- 				      u8 *mem_type)
- {
-@@ -2305,7 +2976,7 @@ static int cudbg_get_ctxt_region_info(struct adapter *padap,
- 	/* Get number of data freelist queues */
- 	flq = HDRSTARTFLQ_G(value);
- 	ctx_info[CTXT_FLM].exist = true;
--	ctx_info[CTXT_FLM].end = (CUDBG_MAX_FL_QIDS >> flq) * SGE_CTXT_SIZE;
-+	ctx_info[CTXT_FLM].end = (CUDBG_MAX_FL_QIDS >> flq) * sge_ctxt_size;
- 
- 	/* The number of CONM contexts are same as number of freelist
- 	 * queues.
-@@ -2316,30 +2987,32 @@ static int cudbg_get_ctxt_region_info(struct adapter *padap,
  	return 0;
  }
  
--int cudbg_dump_context_size(struct adapter *padap)
-+int cudbg_dump_context_size(struct adapter *padap, u8 sge_ctxt_size)
+@@ -802,7 +975,8 @@ static int pm_stats_open(struct inode *inode, struct file *file)
+ static ssize_t pm_stats_clear(struct file *file, const char __user *buf,
+ 			      size_t count, loff_t *pos)
  {
--	struct cudbg_region_info region_info[CTXT_CNM + 1] = { {0} };
-+	struct cudbg_region_info region_info[CTXT_MAX] = { {0} };
- 	u8 mem_type[CTXT_INGRESS + 1] = { 0 };
--	u32 i, size = 0;
-+	u32 i, nr_entries = 0;
- 	int rc;
+-	struct adapter *adap = file_inode(file)->i_private;
++	struct t4_linux_debugfs_data *d = file_inode(file)->i_private;
++	struct adapter *adap = d->adap;
  
- 	/* Get max valid qid for each type of queue */
--	rc = cudbg_get_ctxt_region_info(padap, region_info, mem_type);
-+	rc = cudbg_get_ctxt_region_info(padap, sge_ctxt_size, region_info,
-+					mem_type);
- 	if (rc)
- 		return rc;
+ 	t4_write_reg(adap, PM_RX_STAT_CONFIG_A, 0);
+ 	t4_write_reg(adap, PM_TX_STAT_CONFIG_A, 0);
+@@ -820,8 +994,9 @@ static const struct file_operations pm_stats_debugfs_fops = {
  
--	for (i = 0; i < CTXT_CNM; i++) {
-+	for (i = 0; i < CTXT_MAX; i++) {
- 		if (!region_info[i].exist) {
- 			if (i == CTXT_EGRESS || i == CTXT_INGRESS)
--				size += CUDBG_LOWMEM_MAX_CTXT_QIDS *
--					SGE_CTXT_SIZE;
-+				nr_entries += CUDBG_LOWMEM_MAX_CTXT_QIDS;
- 			continue;
- 		}
- 
--		size += (region_info[i].end - region_info[i].start + 1) /
--			SGE_CTXT_SIZE;
-+		nr_entries += (region_info[i].end -
-+			       region_info[i].start + 1) /
-+			       sge_ctxt_size;
- 	}
--	return size * sizeof(struct cudbg_ch_cntxt);
-+
-+	return nr_entries * sizeof(struct sge_ctxt_rev1_data);
- }
- 
- static void cudbg_read_sge_ctxt(struct cudbg_init *pdbg_init, u32 cid,
-@@ -2361,32 +3034,48 @@ static void cudbg_read_sge_ctxt(struct cudbg_init *pdbg_init, u32 cid,
- 		t4_sge_ctxt_rd_bd(padap, cid, ctype, data);
- }
- 
--static void cudbg_get_sge_ctxt_fw(struct cudbg_init *pdbg_init, u32 max_qid,
--				  u8 ctxt_type,
--				  struct cudbg_ch_cntxt **out_buff)
-+static u32 cudbg_get_sge_ctxt_fw(struct cudbg_init *pdbg_init, u8 sge_ctxt_size,
-+				 u32 max_qid, u8 ctxt_type,
-+				 struct sge_ctxt_rev1 *ctxt_buff,
-+				 struct sge_ctxt_rev1_data **out_buff)
+ static int tx_rate_show(struct seq_file *seq, void *v)
  {
--	struct cudbg_ch_cntxt *buff = *out_buff;
-+	struct sge_ctxt_rev1_data *buff;
-+	u8 *out = (u8 *)*out_buff;
-+	u32 j, total_size = 0;
-+	u32 entry_size;
- 	int rc;
--	u32 j;
-+
-+	entry_size = sizeof(struct sge_ctxt_rev1_data);
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
+ 	u64 nrate[NCHAN], orate[NCHAN];
+-	struct adapter *adap = seq->private;
  
- 	for (j = 0; j < max_qid; j++) {
-+		buff = (struct sge_ctxt_rev1_data *)out;
-+
- 		cudbg_read_sge_ctxt(pdbg_init, j, ctxt_type, buff->data);
- 		rc = cudbg_sge_ctxt_check_valid(buff->data, ctxt_type);
- 		if (!rc)
- 			continue;
+ 	t4_get_chan_txrate(adap, nrate, orate);
+ 	if (adap->params.arch.nchan == NCHAN) {
+@@ -856,9 +1031,10 @@ static int cctrl_tbl_show(struct seq_file *seq, void *v)
+ 		"0.5", "0.5625", "0.625", "0.6875", "0.75", "0.8125", "0.875",
+ 		"0.9375" };
  
--		buff->cntxt_type = ctxt_type;
--		buff->cntxt_id = j;
--		buff++;
-+		buff->ctxt_type = ctxt_type;
-+		buff->ctxt_id = j;
-+		buff->size = sge_ctxt_size;
-+		total_size += entry_size;
-+		ctxt_buff->nentries++;
-+		out += entry_size;
- 		if (ctxt_type == CTXT_FLM) {
-+			buff = (struct sge_ctxt_rev1_data *)out;
-+
- 			cudbg_read_sge_ctxt(pdbg_init, j, CTXT_CNM, buff->data);
--			buff->cntxt_type = CTXT_CNM;
--			buff->cntxt_id = j;
--			buff++;
-+			buff->ctxt_type = CTXT_CNM;
-+			buff->ctxt_id = j;
-+			buff->size = sge_ctxt_size;
-+			total_size += entry_size;
-+			ctxt_buff->nentries++;
-+			out += entry_size;
- 		}
- 	}
+-	int i;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
+ 	u16 (*incr)[NCCTRL_WIN];
+-	struct adapter *adap = seq->private;
++	int i;
  
--	*out_buff = buff;
-+	*out_buff = (struct sge_ctxt_rev1_data *)out;
-+	return total_size;
- }
+ 	incr = kmalloc_objs(*incr, NMTUS);
+ 	if (!incr)
+@@ -902,13 +1078,16 @@ static char *unit_conv(char *buf, size_t len, unsigned int val,
  
- int cudbg_collect_dump_context(struct cudbg_init *pdbg_init,
-@@ -2395,27 +3084,39 @@ int cudbg_collect_dump_context(struct cudbg_init *pdbg_init,
+ static int clk_show(struct seq_file *seq, void *v)
  {
- 	struct cudbg_region_info region_info[CTXT_CNM + 1] = { {0} };
- 	struct adapter *padap = pdbg_init->adap;
-+	struct sge_ctxt_rev1 *ctxt_buff;
-+	struct sge_ctxt_rev1_data *buff;
- 	u32 j, size, max_ctx_size, max_ctx_qid;
- 	u8 mem_type[CTXT_INGRESS + 1] = { 0 };
- 	struct cudbg_buffer temp_buff = { 0 };
--	struct cudbg_ch_cntxt *buff;
-+	u8 i, k, sge_ctxt_size;
- 	u8 *ctx_buf;
--	u8 i, k;
- 	int rc;
++	struct t4_linux_debugfs_data *d = seq->private;
++	unsigned int cclk_ps, tre, dack_re, res;
++	struct adapter *adap = d->adap;
++	unsigned long long tp_tick_us;
+ 	char buf[32];
+-	struct adapter *adap = seq->private;
+-	unsigned int cclk_ps = 1000000000 / adap->params.vpd.cclk;  /* in ps */
+-	u32 res = t4_read_reg(adap, TP_TIMER_RESOLUTION_A);
+-	unsigned int tre = TIMERRESOLUTION_G(res);
+-	unsigned int dack_re = DELAYEDACKRESOLUTION_G(res);
+-	unsigned long long tp_tick_us = (cclk_ps << tre) / 1000000; /* in us */
++	cclk_ps = 1000000000 / adap->params.vpd.cclk;  /* in ps */
++	res = t4_read_reg(adap, TP_TIMER_RESOLUTION_A);
++	tre = TIMERRESOLUTION_G(res);
++	dack_re = DELAYEDACKRESOLUTION_G(res);
++	tp_tick_us = (cclk_ps << tre) / 1000000; /* in us */
  
-+	if (CHELSIO_CHIP_VERSION(padap->params.chip) >= CHELSIO_T7)
-+		sge_ctxt_size = SGE_CTXT_SIZE_T7;
-+	else
-+		sge_ctxt_size = SGE_CTXT_SIZE;
+ 	seq_printf(seq, "Core clock period: %s ns\n",
+ 		   unit_conv(buf, sizeof(buf), cclk_ps, 1000));
+@@ -1080,13 +1259,17 @@ static const struct seq_operations devlog_seq_ops = {
+  */
+ static int devlog_open(struct inode *inode, struct file *file)
+ {
+-	struct adapter *adap = inode->i_private;
+-	struct devlog_params *dparams = &adap->params.devlog[0];
++	struct t4_linux_debugfs_data *d = inode->i_private;
++	struct adapter *adap = d->adap;
++	struct devlog_params *dparams;
+ 	struct devlog_info *dinfo;
++	u8 coreid = d->coreid;
+ 	unsigned int index;
+ 	u32 fseqno;
+ 	int ret;
+ 
++	dparams = &adap->params.devlog[coreid];
 +
- 	/* Get max valid qid for each type of queue */
--	rc = cudbg_get_ctxt_region_info(padap, region_info, mem_type);
-+	rc = cudbg_get_ctxt_region_info(padap, sge_ctxt_size, region_info, mem_type);
- 	if (rc)
- 		return rc;
- 
--	rc = cudbg_dump_context_size(padap);
-+	rc = cudbg_dump_context_size(padap, sge_ctxt_size);
- 	if (rc <= 0)
- 		return CUDBG_STATUS_ENTITY_NOT_FOUND;
- 
- 	size = rc;
--	rc = cudbg_get_buff(pdbg_init, dbg_buff, size, &temp_buff);
-+	rc = cudbg_get_buff(pdbg_init, dbg_buff, size + sizeof(*ctxt_buff), &temp_buff);
- 	if (rc)
- 		return rc;
-+	ctxt_buff = (void *)temp_buff.data;
-+	ctxt_buff->ver_hdr.signature = CUDBG_ENTITY_SIGNATURE;
-+	ctxt_buff->ver_hdr.revision = CUDBG_SGE_CTXT_REV;
-+	ctxt_buff->ver_hdr.size = sizeof(*ctxt_buff) -
-+		sizeof(struct cudbg_ver_hdr);
-+	ctxt_buff->nentries = 0;
- 
- 	/* Get buffer with enough space to read the biggest context
- 	 * region in memory.
-@@ -2425,13 +3126,17 @@ int cudbg_collect_dump_context(struct cudbg_init *pdbg_init,
- 			   region_info[CTXT_INGRESS].end -
- 			   region_info[CTXT_INGRESS].start + 1);
- 
--	ctx_buf = kvzalloc(max_ctx_size, GFP_KERNEL);
--	if (!ctx_buf) {
--		cudbg_put_buff(pdbg_init, &temp_buff);
--		return -ENOMEM;
-+	/* T7 reads the contexts one by one and needs no memory image */
-+	ctx_buf = NULL;
-+	if (CHELSIO_CHIP_VERSION(padap->params.chip) < CHELSIO_T7) {
-+		ctx_buf = kvzalloc(max_ctx_size, GFP_KERNEL);
-+		if (!ctx_buf) {
-+			cudbg_put_buff(pdbg_init, &temp_buff);
-+			return -ENOMEM;
-+		}
- 	}
- 
--	buff = (struct cudbg_ch_cntxt *)temp_buff.data;
-+	buff = (struct sge_ctxt_rev1_data *)ctxt_buff->data;
- 
- 	/* Collect EGRESS and INGRESS context data.
- 	 * In case of failures, fallback to collecting via FW or
-@@ -2440,13 +3145,23 @@ int cudbg_collect_dump_context(struct cudbg_init *pdbg_init,
- 	for (i = CTXT_EGRESS; i <= CTXT_INGRESS; i++) {
- 		if (!region_info[i].exist) {
- 			max_ctx_qid = CUDBG_LOWMEM_MAX_CTXT_QIDS;
--			cudbg_get_sge_ctxt_fw(pdbg_init, max_ctx_qid, i,
--					      &buff);
-+			cudbg_get_sge_ctxt_fw(pdbg_init, sge_ctxt_size, max_ctx_qid, i,
-+					      ctxt_buff, &buff);
- 			continue;
- 		}
- 
- 		max_ctx_size = region_info[i].end - region_info[i].start + 1;
--		max_ctx_qid = max_ctx_size / SGE_CTXT_SIZE;
-+		max_ctx_qid = max_ctx_size / sge_ctxt_size;
-+
-+		/* T7 contexts are 28 bytes, which is not a whole number of
-+		 * the 64-bit words the memory image is converted in below.
-+		 * Read them one by one through firmware or backdoor access.
-+		 */
-+		if (CHELSIO_CHIP_VERSION(padap->params.chip) >= CHELSIO_T7) {
-+			cudbg_get_sge_ctxt_fw(pdbg_init, sge_ctxt_size,
-+					      max_ctx_qid, i, ctxt_buff, &buff);
-+			continue;
-+		}
- 
- 		/* If firmware is not attached/alive, use backdoor register
- 		 * access to collect dump.
-@@ -2461,30 +3176,34 @@ int cudbg_collect_dump_context(struct cudbg_init *pdbg_init,
- 
- 		if (rc || !is_fw_attached(pdbg_init)) {
- 			max_ctx_qid = CUDBG_LOWMEM_MAX_CTXT_QIDS;
--			cudbg_get_sge_ctxt_fw(pdbg_init, max_ctx_qid, i,
--					      &buff);
-+			cudbg_get_sge_ctxt_fw(pdbg_init, sge_ctxt_size, max_ctx_qid, i,
-+					      ctxt_buff, &buff);
- 			continue;
- 		}
- 
- 		for (j = 0; j < max_ctx_qid; j++) {
--			__be64 *dst_off;
- 			u64 *src_off;
-+			u8 *dst_off;
- 
--			src_off = (u64 *)(ctx_buf + j * SGE_CTXT_SIZE);
--			dst_off = (__be64 *)buff->data;
-+			src_off = (u64 *)(ctx_buf + j * sge_ctxt_size);
-+			dst_off = (u8 *)buff->data;
- 
- 			/* The data is stored in 64-bit cpu order.  Convert it
--			 * to big endian before parsing.
-+			 * to big endian before parsing.  buff->data is only
-+			 * 4-byte aligned in the dump.
- 			 */
--			for (k = 0; k < SGE_CTXT_SIZE / sizeof(u64); k++)
--				dst_off[k] = cpu_to_be64(src_off[k]);
-+			for (k = 0; k < sge_ctxt_size / sizeof(u64); k++)
-+				put_unaligned_be64(src_off[k],
-+						   dst_off + k * sizeof(u64));
- 
- 			rc = cudbg_sge_ctxt_check_valid(buff->data, i);
- 			if (!rc)
- 				continue;
- 
--			buff->cntxt_type = i;
--			buff->cntxt_id = j;
-+			buff->ctxt_type = i;
-+			buff->ctxt_id = j;
-+			buff->size = sge_ctxt_size;
-+			ctxt_buff->nentries++;
- 			buff++;
- 		}
- 	}
-@@ -2494,11 +3213,11 @@ int cudbg_collect_dump_context(struct cudbg_init *pdbg_init,
- 	/* Collect FREELIST and CONGESTION MANAGER contexts */
- 	max_ctx_size = region_info[CTXT_FLM].end -
- 		       region_info[CTXT_FLM].start + 1;
--	max_ctx_qid = max_ctx_size / SGE_CTXT_SIZE;
-+	max_ctx_qid = max_ctx_size / sge_ctxt_size;
- 	/* Since FLM and CONM are 1-to-1 mapped, the below function
- 	 * will fetch both FLM and CONM contexts.
+ 	/* If we don't know where the log is we can't do anything.
  	 */
--	cudbg_get_sge_ctxt_fw(pdbg_init, max_ctx_qid, CTXT_FLM, &buff);
-+	cudbg_get_sge_ctxt_fw(pdbg_init, sge_ctxt_size, max_ctx_qid, CTXT_FLM, ctxt_buff, &buff);
+ 	if (dparams->start == 0)
+@@ -1153,11 +1336,13 @@ static const struct file_operations devlog_fops = {
+  */
+ static int mboxlog_show(struct seq_file *seq, void *v)
+ {
+-	struct adapter *adapter = seq->private;
+-	struct mbox_cmd_log *log = adapter->mbox_log;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
++	struct mbox_cmd_log *log;
+ 	struct mbox_cmd *entry;
+ 	int entry_idx, i;
  
- 	return cudbg_write_and_release_buff(pdbg_init, &temp_buff, dbg_buff);
++	log = adap->mbox_log;
+ 	if (v == SEQ_START_TOKEN) {
+ 		seq_printf(seq,
+ 			   "%10s  %15s  %5s  %5s  %s\n",
+@@ -1191,10 +1376,11 @@ static int mboxlog_show(struct seq_file *seq, void *v)
+ 
+ static inline void *mboxlog_get_idx(struct seq_file *seq, loff_t pos)
+ {
+-	struct adapter *adapter = seq->private;
+-	struct mbox_cmd_log *log = adapter->mbox_log;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
+ 
+-	return ((pos <= log->size) ? (void *)(uintptr_t)(pos + 1) : NULL);
++	return ((pos <= adap->mbox_log->size) ?
++			(void *)(uintptr_t)(pos + 1) : NULL);
  }
-@@ -2546,7 +3265,72 @@ static int cudbg_collect_tcam_index(struct cudbg_init *pdbg_init,
- 	u32 ctl, data2;
- 	int rc = 0;
  
--	if (CHELSIO_CHIP_VERSION(padap->params.chip) >= CHELSIO_T6) {
-+	if (CHELSIO_CHIP_VERSION(padap->params.chip) >= CHELSIO_T7) {
-+		/* CtlReqID   - 1: use Host Driver Requester ID
-+		 * CtlCmdType - 0: Read, 1: Write
-+		 * CtlXYBitSel- 0: Y bit, 1: X bit
-+		 ####### for T6 ######
-+		 * CtlTcamSel     -   26:25    Control bit. 0: TCAM0, 1: TCAM1.
-+		 * CtlTcamIndex   -   24:17    Control bits. Index of TCAM location to be accessed.
+ static void *mboxlog_start(struct seq_file *seq, loff_t *pos)
+@@ -1241,14 +1427,16 @@ static const struct file_operations mboxlog_fops = {
+ 
+ static int mbox_show(struct seq_file *seq, void *v)
+ {
+-	static const char * const owner[] = { "none", "FW", "driver",
+-					      "unknown", "<unread>" };
+-
++	static const char * const owner[] = {
++		"none", "FW", "driver", "FW Deferred", "<unread>"
++	};
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
++	unsigned int mbox = d->data;
++	void __iomem *addr;
+ 	int i;
+-	unsigned int mbox = (uintptr_t)seq->private & 7;
+-	struct adapter *adap = seq->private - mbox;
+-	void __iomem *addr = adap->regs + PF_REG(mbox, CIM_PF_MAILBOX_DATA_A);
+ 
++	addr = adap->regs + PF_REG(mbox, CIM_PF_MAILBOX_DATA_A);
+ 	/* For T4 we don't have a shadow copy of the Mailbox Control register.
+ 	 * And since reading that real register causes a side effect of
+ 	 * granting ownership, we're best of simply not reading it at all.
+@@ -1278,14 +1466,14 @@ static int mbox_open(struct inode *inode, struct file *file)
+ static ssize_t mbox_write(struct file *file, const char __user *buf,
+ 			  size_t count, loff_t *pos)
+ {
+-	int i;
+-	char c = '\n', s[256];
++	struct t4_linux_debugfs_data *d = file_inode(file)->i_private;
++	struct adapter *adap = d->adap;
++	unsigned int mbox = d->data;
+ 	unsigned long long data[8];
+-	const struct inode *ino;
+-	unsigned int mbox;
+-	struct adapter *adap;
++	char s[256], c = '\n';
+ 	void __iomem *addr;
+ 	void __iomem *ctrl;
++	int i;
+ 
+ 	if (count > sizeof(s) - 1 || !count)
+ 		return -EINVAL;
+@@ -1298,9 +1486,6 @@ static ssize_t mbox_write(struct file *file, const char __user *buf,
+ 		   &data[7], &c) < 8 || c != '\n')
+ 		return -EINVAL;
+ 
+-	ino = file_inode(file);
+-	mbox = (uintptr_t)ino->i_private & 7;
+-	adap = ino->i_private - mbox;
+ 	addr = adap->regs + PF_REG(mbox, CIM_PF_MAILBOX_DATA_A);
+ 	ctrl = addr + MBOX_LEN;
+ 
+@@ -1325,10 +1510,11 @@ static const struct file_operations mbox_debugfs_fops = {
+ 
+ static int mps_trc_show(struct seq_file *seq, void *v)
+ {
+-	int enabled, i;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
++	unsigned int trcidx = d->data;
+ 	struct trace_params tp;
+-	unsigned int trcidx = (uintptr_t)seq->private & 3;
+-	struct adapter *adap = seq->private - trcidx;
++	int enabled, i;
+ 
+ 	t4_get_trace_filter(adap, &tp, trcidx, &enabled);
+ 	if (!enabled) {
+@@ -1391,6 +1577,26 @@ static unsigned int xdigit2int(unsigned char c)
+ #define TRC_RSS_ENABLE 0x33
+ #define TRC_RSS_DISABLE 0x13
+ 
++/* RSS control register for the packets of trace filter @trcidx */
++static u32 mps_trc_rss_control_reg(struct adapter *adap, unsigned int trcidx)
++{
++	static const u32 t5_filter_rss_control[] = {
++		MPS_TRC_RSS_CONTROL_A, MPS_TRC_FILTER1_RSS_CONTROL_A,
++		MPS_TRC_FILTER2_RSS_CONTROL_A, MPS_TRC_FILTER3_RSS_CONTROL_A,
++	};
 +
-+		 ####### for T7B ######
-+		 * CtlTcamSel     -   27:26    Control bit. 0: TCAM0, 1: TCAM1, 2: TCAM2.
-+		 * CtlTcamIndex   -   25:17    Control bits. Index of TCAM location to be accessed.
-+		 */
++	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7)
++		return adap->trace_rss ?
++		       T7_MPS_TRC_FILTER0_RSS_CONTROL_A + 8 * trcidx :
++		       T7_MPS_T5_TRC_RSS_CONTROL_A;
 +
-+		/* Read tcamy */
-+		ctl = (CTLREQID_V(1) | CTLCMDTYPE_V(0) | CTLXYBITSEL_V(0));
-+		if (idx < 512)
-+			ctl |= T7_1_CTLTCAMINDEX_V(idx) | T7_CTLTCAMSEL_V(0);
-+		else if (idx < 1024)
-+			ctl |= T7_1_CTLTCAMINDEX_V(idx - 512) |
-+				T7_CTLTCAMSEL_V(1);
-+		else /* idx 1024 to 1535 */
-+			ctl |= T7_1_CTLTCAMINDEX_V(idx - 1024) |
-+				T7_CTLTCAMSEL_V(2);
++	if (!adap->trace_rss)
++		return MPS_T5_TRC_RSS_CONTROL_A;
 +
-+		t4_write_reg(padap, MPS_CLS_TCAM_DATA2_CTL_A, ctl);
-+		val = t4_read_reg(padap, MPS_CLS_TCAM0_RDATA1_REQ_ID1_A);
-+		tcamy = DMACH_G(val) << 32;
-+		tcamy |= t4_read_reg(padap, MPS_CLS_TCAM0_RDATA0_REQ_ID1_A);
-+		data2 = t4_read_reg(padap, MPS_CLS_TCAM0_RDATA2_REQ_ID1_A);
-+		tcam->lookup_type = DATALKPTYPE_G(data2);
++	return trcidx < ARRAY_SIZE(t5_filter_rss_control) ?
++	       t5_filter_rss_control[trcidx] : 0;
++}
 +
-+		/* 0 - Outer header, 1 - Inner header
-+		 * [71:48] bit locations are overloaded for
-+		 * outer vs. inner lookup types.
-+		 */
-+		if (tcam->lookup_type &&
-+		    tcam->lookup_type != DATALKPTYPE_M) {
-+			/* Inner header VNI */
-+			tcam->vniy =
-+				(((data2 & DATAVIDH2_F) | (DATAVIDH1_G(data2)))
-+				 << 16) |
-+				VIDL_G(val);
-+			tcam->dip_hit = data2 & DATADIPHIT_F;
+ /* Set an MPS trace filter.  Syntax is:
+  *
+  * disable
+@@ -1411,18 +1617,13 @@ static unsigned int xdigit2int(unsigned char c)
+ static ssize_t mps_trc_write(struct file *file, const char __user *buf,
+ 			     size_t count, loff_t *pos)
+ {
+-	int i, enable, ret;
+-	u32 *data, *mask;
+-	struct trace_params tp;
+-	const struct inode *ino;
+-	unsigned int trcidx;
++	struct t4_linux_debugfs_data *d = file_inode(file)->i_private;
++	struct adapter *adap = d->adap;
++	unsigned int trcidx = d->data;
+ 	char *s, *p, *word, *end;
+-	struct adapter *adap;
+-	u32 j;
+-
+-	ino = file_inode(file);
+-	trcidx = (uintptr_t)ino->i_private & 3;
+-	adap = ino->i_private - trcidx;
++	struct trace_params tp;
++	u32 *data, *mask, j, reg;
++	int i, enable, ret;
+ 
+ 	/* Don't accept input more than 1K, can't be anything valid except lots
+ 	 * of whitespace.  Well, use less.
+@@ -1468,28 +1669,9 @@ static ssize_t mps_trc_write(struct file *file, const char __user *buf,
+ 			ret = kstrtouint(end, 10, &j);
+ 			if (ret)
+ 				goto out;
+-			if (!adap->trace_rss) {
+-				t4_write_reg(adap, MPS_T5_TRC_RSS_CONTROL_A, j);
+-				continue;
+-			}
+-
+-			switch (trcidx) {
+-			case 0:
+-				t4_write_reg(adap, MPS_TRC_RSS_CONTROL_A, j);
+-				break;
+-			case 1:
+-				t4_write_reg(adap,
+-					     MPS_TRC_FILTER1_RSS_CONTROL_A, j);
+-				break;
+-			case 2:
+-				t4_write_reg(adap,
+-					     MPS_TRC_FILTER2_RSS_CONTROL_A, j);
+-				break;
+-			case 3:
+-				t4_write_reg(adap,
+-					     MPS_TRC_FILTER3_RSS_CONTROL_A, j);
+-				break;
+-			}
++			reg = mps_trc_rss_control_reg(adap, trcidx);
++			if (reg)
++				t4_write_reg(adap, reg, j);
+ 			continue;
+ 		}
+ 		if (!strncmp(word, "snaplen=", 8)) {
+@@ -1621,9 +1803,10 @@ static const struct file_operations mps_trc_debugfs_fops = {
+ static ssize_t flash_read(struct file *file, char __user *buf, size_t count,
+ 			  loff_t *ppos)
+ {
+-	loff_t pos = *ppos;
++	struct t4_linux_debugfs_data *d = file->private_data;
+ 	loff_t avail = file_inode(file)->i_size;
+-	struct adapter *adap = file->private_data;
++	struct adapter *adap = d->adap;
++	loff_t pos = *ppos;
+ 
+ 	if (pos < 0)
+ 		return -EINVAL;
+@@ -1673,8 +1856,11 @@ static inline void tcamxy2valmask(u64 x, u64 y, u8 *addr, u64 *mask)
+ 
+ static int mps_tcam_show(struct seq_file *seq, void *v)
+ {
+-	struct adapter *adap = seq->private;
+-	unsigned int chip_ver = CHELSIO_CHIP_VERSION(adap->params.chip);
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
++	unsigned int chip_ver;
++
++	chip_ver = CHELSIO_CHIP_VERSION(adap->params.chip);
+ 	if (v == SEQ_START_TOKEN) {
+ 		if (chip_ver > CHELSIO_T5) {
+ 			seq_puts(seq, "Idx  Ethernet address     Mask     "
+@@ -1685,27 +1871,91 @@ static int mps_tcam_show(struct seq_file *seq, void *v)
+ 				 "    P0 P1 P2 P3  ML\n");
+ 		} else {
+ 			if (adap->params.arch.mps_rplc_size > 128)
+-				seq_puts(seq, "Idx  Ethernet address     Mask     "
++				seq_puts(seq,
++					 "Idx  Ethernet address     Mask     "
+ 					 "Vld Ports PF  VF                           "
+ 					 "Replication                                "
+ 					 "    P0 P1 P2 P3  ML\n");
+ 			else
+-				seq_puts(seq, "Idx  Ethernet address     Mask     "
++				seq_puts(seq,
++					 "Idx  Ethernet address     Mask     "
+ 					 "Vld Ports PF  VF              Replication"
+ 					 "	         P0 P1 P2 P3  ML\n");
+ 		}
+ 	} else {
+-		u64 mask;
+-		u8 addr[ETH_ALEN];
++		u32 cls_lo, cls_hi, ctl, data2, vnix = 0, vniy = 0;
+ 		bool replicate, dip_hit = false, vlan_vld = false;
+ 		unsigned int idx = (uintptr_t)v - 2;
++		u8 lookup_type = 0, port_num = 0;
+ 		u64 tcamy, tcamx, val;
+-		u32 cls_lo, cls_hi, ctl, data2, vnix = 0, vniy = 0;
++		u8 addr[ETH_ALEN];
+ 		u32 rplc[8] = {0};
+-		u8 lookup_type = 0, port_num = 0;
+ 		u16 ivlan = 0;
++		u64 mask;
+ 
+-		if (chip_ver > CHELSIO_T5) {
++		if (chip_ver >= CHELSIO_T7) {
++			/* CtlReqID   - 1: use Host Driver Requester ID
++			 * CtlCmdType - 0: Read, 1: Write
++			 * CtlXYBitSel- 0: Y bit, 1: X bit
++			  ####### for T6 ######
++			 * CtlTcamSel   - 26:25  Control bit. 0: TCAM0, 1: TCAM1
++			 * CtlTcamIndex - 24:17  Control bits. Index of TCAM location to be accessed
++			  ####### for T7B ######
++			 * CtlTcamSel   - 27:26  Control bit. 0: TCAM0, 1: TCAM1, 2: TCAM2
++			 * CtlTcamIndex - 25:17  Control bits. Index of TCAM location to be accessed
++			 */
++
++			/* Read tcamy */
++			ctl = (CTLREQID_V(1) |
++					CTLCMDTYPE_V(0) | CTLXYBITSEL_V(0));
++
++			if (idx < 512)
++				ctl |= T7_1_CTLTCAMINDEX_V(idx) | T7_CTLTCAMSEL_V(0);
++			else if (idx < 1024)
++				ctl |= T7_1_CTLTCAMINDEX_V(idx - 512) |
++					T7_CTLTCAMSEL_V(1);
++			else /* idx 1024 to 1535 */
++				ctl |= T7_1_CTLTCAMINDEX_V(idx - 1024) |
++					T7_CTLTCAMSEL_V(2);
++
++			t4_write_reg(adap, MPS_CLS_TCAM_DATA2_CTL_A, ctl);
++			val = t4_read_reg(adap, MPS_CLS_TCAM0_RDATA1_REQ_ID1_A);
++			tcamy = DMACH_G(val) << 32;
++			tcamy |= t4_read_reg(adap,
++					     MPS_CLS_TCAM0_RDATA0_REQ_ID1_A);
++			data2 = t4_read_reg(adap, MPS_CLS_TCAM0_RDATA2_REQ_ID1_A);
++			lookup_type = DATALKPTYPE_G(data2);
++			/* 0 - Outer header, 1 - Inner header
++			 * [71:48] bit locations are overloaded for
++			 * outer vs. inner lookup types.
++			 */
++			if (lookup_type && lookup_type != DATALKPTYPE_M) {
++				/* Inner header VNI */
++				vniy = (((data2 & DATAVIDH2_F) |
++							DATAVIDH1_G(data2)) << 16) |
++					VIDL_G(val);
++				dip_hit = data2 & DATADIPHIT_F;
++			} else {
++				vlan_vld = data2 & DATAVIDH2_F;
++				ivlan = VIDL_G(val);
++			}
++			port_num = DATAPORTNUM_G(data2);
++
++			/* Read tcamx. Change the control param */
++			vnix = 0;
++			ctl |= CTLXYBITSEL_V(1);
++			t4_write_reg(adap, MPS_CLS_TCAM_DATA2_CTL_A, ctl);
++			val = t4_read_reg(adap, MPS_CLS_TCAM0_RDATA1_REQ_ID1_A);
++			tcamx = DMACH_G(val) << 32;
++			tcamx |= t4_read_reg(adap, MPS_CLS_TCAM0_RDATA0_REQ_ID1_A);
++			data2 = t4_read_reg(adap, MPS_CLS_TCAM0_RDATA2_REQ_ID1_A);
++			if (lookup_type && lookup_type != DATALKPTYPE_M) {
++				/* Inner header VNI mask */
++				vnix = (((data2 & DATAVIDH2_F) |
++							DATAVIDH1_G(data2)) << 16) |
++					VIDL_G(val);
++			}
++		} else if (chip_ver > CHELSIO_T5) {
+ 			/* CtlCmdType - 0: Read, 1: Write
+ 			 * CtlTcamSel - 0: TCAM0, 1: TCAM1
+ 			 * CtlXYBitSel- 0: Y bit, 1: X bit
+@@ -1757,8 +2007,19 @@ static int mps_tcam_show(struct seq_file *seq, void *v)
+ 			tcamx = t4_read_reg64(adap, MPS_CLS_TCAM_X_L(idx));
+ 		}
+ 
+-		cls_lo = t4_read_reg(adap, MPS_CLS_SRAM_L(idx));
+-		cls_hi = t4_read_reg(adap, MPS_CLS_SRAM_H(idx));
++		/* t7b changes MPS_T5_CLS_SRAM_H_A to indirect register */
++		if (is_t7(adap->params.chip)) {
++			u32 tmp_ctl = 0;
++
++			tmp_ctl |= SRAMWRN_V(0) |
++				SRAMINDEX_V(idx & SRAMINDEX_M);
++			t4_write_reg(adap, MPS_T5_CLS_SRAM_H_A, tmp_ctl);
++			cls_lo = t4_read_reg(adap, MPS_T5_CLS_SRAM_L_A);
++			cls_hi = t4_read_reg(adap, MPS_T5_CLS_SRAM_H_A);
 +		} else {
-+			tcam->vlan_vld = data2 & DATAVIDH2_F;
-+			tcam->ivlan = VIDL_G(val);
++			cls_lo = t4_read_reg(adap, MPS_CLS_SRAM_L(idx));
++			cls_hi = t4_read_reg(adap, MPS_CLS_SRAM_H(idx));
 +		}
+ 
+ 		if (tcamx & tcamy) {
+ 			seq_printf(seq, "%3u         -\n", idx);
+@@ -1888,11 +2149,11 @@ out:	return 0;
+ 
+ static inline void *mps_tcam_get_idx(struct seq_file *seq, loff_t pos)
+ {
+-	struct adapter *adap = seq->private;
+-	int max_mac_addr = is_t4(adap->params.chip) ?
+-				NUM_MPS_CLS_SRAM_L_INSTANCES :
+-				NUM_MPS_T5_CLS_SRAM_L_INSTANCES;
+-	return ((pos <= max_mac_addr) ? (void *)(uintptr_t)(pos + 1) : NULL);
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
 +
-+		tcam->port_num = DATAPORTNUM_G(data2);
++	return ((pos <= adap->params.arch.mps_tcam_size) ?
++			(void *)(uintptr_t)(pos + 1) : NULL);
+ }
+ 
+ static void *mps_tcam_start(struct seq_file *seq, loff_t *pos)
+@@ -1941,7 +2202,8 @@ static const struct file_operations mps_tcam_debugfs_fops = {
+  */
+ static int sensors_show(struct seq_file *seq, void *v)
+ {
+-	struct adapter *adap = seq->private;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
+ 	u32 param[7], val[7];
+ 	int ret;
+ 
+@@ -1990,9 +2252,10 @@ static int rss_show(struct seq_file *seq, void *v, int idx)
+ 
+ static int rss_open(struct inode *inode, struct file *file)
+ {
+-	struct adapter *adap = inode->i_private;
+-	int ret, nentries;
++	struct t4_linux_debugfs_data *d = inode->i_private;
++	struct adapter *adap = d->adap;
+ 	struct seq_tab *p;
++	int ret, nentries;
+ 
+ 	nentries = t4_chip_rss_size(adap);
+ 	p = seq_open_tab(file, nentries / 8, 8 * sizeof(u16), 0, rss_show);
+@@ -2030,7 +2293,8 @@ static const char *yesno(int x)
+ 
+ static int rss_config_show(struct seq_file *seq, void *v)
+ {
+-	struct adapter *adapter = seq->private;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
+ 	static const char * const keymode[] = {
+ 		"global",
+ 		"global and per-VF scramble",
+@@ -2039,7 +2303,7 @@ static int rss_config_show(struct seq_file *seq, void *v)
+ 	};
+ 	u32 rssconf;
+ 
+-	rssconf = t4_read_reg(adapter, TP_RSS_CONFIG_A);
++	rssconf = t4_read_reg(adap, TP_RSS_CONFIG_A);
+ 	seq_printf(seq, "TP_RSS_CONFIG: %#x\n", rssconf);
+ 	seq_printf(seq, "  Tnl4TupEnIpv6: %3s\n", yesno(rssconf &
+ 							TNL4TUPENIPV6_F));
+@@ -2089,11 +2353,11 @@ static int rss_config_show(struct seq_file *seq, void *v)
+ 
+ 	seq_puts(seq, "\n");
+ 
+-	rssconf = t4_read_reg(adapter, TP_RSS_CONFIG_TNL_A);
++	rssconf = t4_read_reg(adap, TP_RSS_CONFIG_TNL_A);
+ 	seq_printf(seq, "TP_RSS_CONFIG_TNL: %#x\n", rssconf);
+ 	seq_printf(seq, "  MaskSize:      %3d\n", MASKSIZE_G(rssconf));
+ 	seq_printf(seq, "  MaskFilter:    %3d\n", MASKFILTER_G(rssconf));
+-	if (CHELSIO_CHIP_VERSION(adapter->params.chip) > CHELSIO_T5) {
++	if (CHELSIO_CHIP_VERSION(adap->params.chip) > CHELSIO_T5) {
+ 		seq_printf(seq, "  HashAll:     %3s\n",
+ 			   yesno(rssconf & HASHALL_F));
+ 		seq_printf(seq, "  HashEth:     %3s\n",
+@@ -2103,7 +2367,7 @@ static int rss_config_show(struct seq_file *seq, void *v)
+ 
+ 	seq_puts(seq, "\n");
+ 
+-	rssconf = t4_read_reg(adapter, TP_RSS_CONFIG_OFD_A);
++	rssconf = t4_read_reg(adap, TP_RSS_CONFIG_OFD_A);
+ 	seq_printf(seq, "TP_RSS_CONFIG_OFD: %#x\n", rssconf);
+ 	seq_printf(seq, "  MaskSize:      %3d\n", MASKSIZE_G(rssconf));
+ 	seq_printf(seq, "  RRCplMapEn:    %3s\n", yesno(rssconf &
+@@ -2112,16 +2376,16 @@ static int rss_config_show(struct seq_file *seq, void *v)
+ 
+ 	seq_puts(seq, "\n");
+ 
+-	rssconf = t4_read_reg(adapter, TP_RSS_CONFIG_SYN_A);
++	rssconf = t4_read_reg(adap, TP_RSS_CONFIG_SYN_A);
+ 	seq_printf(seq, "TP_RSS_CONFIG_SYN: %#x\n", rssconf);
+ 	seq_printf(seq, "  MaskSize:      %3d\n", MASKSIZE_G(rssconf));
+ 	seq_printf(seq, "  UseWireCh:     %3s\n", yesno(rssconf & USEWIRECH_F));
+ 
+ 	seq_puts(seq, "\n");
+ 
+-	rssconf = t4_read_reg(adapter, TP_RSS_CONFIG_VRT_A);
++	rssconf = t4_read_reg(adap, TP_RSS_CONFIG_VRT_A);
+ 	seq_printf(seq, "TP_RSS_CONFIG_VRT: %#x\n", rssconf);
+-	if (CHELSIO_CHIP_VERSION(adapter->params.chip) > CHELSIO_T5) {
++	if (CHELSIO_CHIP_VERSION(adap->params.chip) > CHELSIO_T5) {
+ 		seq_printf(seq, "  KeyWrAddrX:     %3d\n",
+ 			   KEYWRADDRX_G(rssconf));
+ 		seq_printf(seq, "  KeyExtend:      %3s\n",
+@@ -2135,7 +2399,7 @@ static int rss_config_show(struct seq_file *seq, void *v)
+ 							DISABLEVLAN_F));
+ 	seq_printf(seq, "  EnUpSwt:       %3s\n", yesno(rssconf & ENABLEUP0_F));
+ 	seq_printf(seq, "  HashDelay:     %3d\n", HASHDELAY_G(rssconf));
+-	if (CHELSIO_CHIP_VERSION(adapter->params.chip) <= CHELSIO_T5)
++	if (CHELSIO_CHIP_VERSION(adap->params.chip) <= CHELSIO_T5)
+ 		seq_printf(seq, "  VfWrAddr:      %3d\n", VFWRADDR_G(rssconf));
+ 	else
+ 		seq_printf(seq, "  VfWrAddr:      %3d\n",
+@@ -2147,7 +2411,7 @@ static int rss_config_show(struct seq_file *seq, void *v)
+ 
+ 	seq_puts(seq, "\n");
+ 
+-	rssconf = t4_read_reg(adapter, TP_RSS_CONFIG_CNG_A);
++	rssconf = t4_read_reg(adap, TP_RSS_CONFIG_CNG_A);
+ 	seq_printf(seq, "TP_RSS_CONFIG_CNG: %#x\n", rssconf);
+ 	seq_printf(seq, "  ChnCount3:     %3s\n", yesno(rssconf & CHNCOUNT3_F));
+ 	seq_printf(seq, "  ChnCount2:     %3s\n", yesno(rssconf & CHNCOUNT2_F));
+@@ -2182,9 +2446,11 @@ DEFINE_SHOW_ATTRIBUTE(rss_config);
+ 
+ static int rss_key_show(struct seq_file *seq, void *v)
+ {
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
+ 	u32 key[10];
+ 
+-	t4_read_rss_key(seq->private, key, true);
++	t4_read_rss_key(adap, key, true);
+ 	seq_printf(seq, "%08x%08x%08x%08x%08x%08x%08x%08x%08x%08x\n",
+ 		   key[9], key[8], key[7], key[6], key[5], key[4], key[3],
+ 		   key[2], key[1], key[0]);
+@@ -2199,10 +2465,11 @@ static int rss_key_open(struct inode *inode, struct file *file)
+ static ssize_t rss_key_write(struct file *file, const char __user *buf,
+ 			     size_t count, loff_t *pos)
+ {
+-	int i, j;
+-	u32 key[10];
++	struct t4_linux_debugfs_data *d = file_inode(file)->i_private;
++	struct adapter *adap = d->adap;
+ 	char s[100], *p;
+-	struct adapter *adap = file_inode(file)->i_private;
++	u32 key[10];
++	int i, j;
+ 
+ 	if (count > sizeof(s) - 1)
+ 		return -EINVAL;
+@@ -2287,10 +2554,11 @@ static int rss_pf_config_show(struct seq_file *seq, void *v, int idx)
+ 
+ static int rss_pf_config_open(struct inode *inode, struct file *file)
+ {
+-	struct adapter *adapter = inode->i_private;
+-	struct seq_tab *p;
++	struct t4_linux_debugfs_data *d = inode->i_private;
++	struct adapter *adap = d->adap;
+ 	u32 rss_pf_map, rss_pf_mask;
+ 	struct rss_pf_conf *pfconf;
++	struct seq_tab *p;
+ 	int pf;
+ 
+ 	p = seq_open_tab(file, 8, sizeof(*pfconf), 1, rss_pf_config_show);
+@@ -2298,12 +2566,12 @@ static int rss_pf_config_open(struct inode *inode, struct file *file)
+ 		return -ENOMEM;
+ 
+ 	pfconf = (struct rss_pf_conf *)p->data;
+-	rss_pf_map = t4_read_rss_pf_map(adapter, true);
+-	rss_pf_mask = t4_read_rss_pf_mask(adapter, true);
++	rss_pf_map = t4_read_rss_pf_map(adap, true);
++	rss_pf_mask = t4_read_rss_pf_mask(adap, true);
+ 	for (pf = 0; pf < 8; pf++) {
+ 		pfconf[pf].rss_pf_map = rss_pf_map;
+ 		pfconf[pf].rss_pf_mask = rss_pf_mask;
+-		t4_read_rss_pf_config(adapter, pf, &pfconf[pf].rss_pf_config,
++		t4_read_rss_pf_config(adap, pf, &pfconf[pf].rss_pf_config,
+ 				      true);
+ 	}
+ 	return 0;
+@@ -2355,18 +2623,20 @@ static int rss_vf_config_show(struct seq_file *seq, void *v, int idx)
+ 
+ static int rss_vf_config_open(struct inode *inode, struct file *file)
+ {
+-	struct adapter *adapter = inode->i_private;
+-	struct seq_tab *p;
++	struct t4_linux_debugfs_data *d = inode->i_private;
++	struct adapter *adap = d->adap;
+ 	struct rss_vf_conf *vfconf;
+-	int vf, vfcount = adapter->params.arch.vfcount;
++	struct seq_tab *p;
++	int vf, vfcount;
+ 
++	vfcount = adap->params.arch.vfcount;
+ 	p = seq_open_tab(file, vfcount, sizeof(*vfconf), 1, rss_vf_config_show);
+ 	if (!p)
+ 		return -ENOMEM;
+ 
+ 	vfconf = (struct rss_vf_conf *)p->data;
+ 	for (vf = 0; vf < vfcount; vf++) {
+-		t4_read_rss_vf_config(adapter, vf, &vfconf[vf].rss_vf_vfl,
++		t4_read_rss_vf_config(adap, vf, &vfconf[vf].rss_vf_vfl,
+ 				      &vfconf[vf].rss_vf_vfh, true);
+ 	}
+ 	return 0;
+@@ -2386,7 +2656,8 @@ static const struct file_operations rss_vf_config_debugfs_fops = {
+  */
+ static int dcb_info_show(struct seq_file *seq, void *v)
+ {
+-	struct adapter *adap = seq->private;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
+ 
+ 	if (v == SEQ_START_TOKEN) {
+ 		seq_puts(seq, "Data Center Bridging Information\n");
+@@ -2407,7 +2678,6 @@ static int dcb_info_show(struct seq_file *seq, void *v)
+ 
+ 		if (dcb->msgs) {
+ 			int i;
+-
+ 			seq_puts(seq, "\n  Index\t\t\t  :\t");
+ 			for (i = 0; i < 8; i++)
+ 				seq_printf(seq, " %3d", i);
+@@ -2516,13 +2786,14 @@ static int dcb_info_show(struct seq_file *seq, void *v)
+ static inline void *dcb_info_get_idx(struct adapter *adap, loff_t pos)
+ {
+ 	return (pos <= adap->params.nports
+-		? (void *)((uintptr_t)pos + 1)
+-		: NULL);
++		      ? (void *)((uintptr_t)pos + 1)
++		      : NULL);
+ }
+ 
+ static void *dcb_info_start(struct seq_file *seq, loff_t *pos)
+ {
+-	struct adapter *adap = seq->private;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
+ 
+ 	return (*pos
+ 		? dcb_info_get_idx(adap, *pos)
+@@ -2535,7 +2806,8 @@ static void dcb_info_stop(struct seq_file *seq, void *v)
+ 
+ static void *dcb_info_next(struct seq_file *seq, void *v, loff_t *pos)
+ {
+-	struct adapter *adap = seq->private;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
+ 
+ 	(*pos)++;
+ 	return dcb_info_get_idx(adap, *pos);
+@@ -2571,8 +2843,11 @@ static const struct file_operations dcb_info_debugfs_fops = {
+ 
+ static int resources_show(struct seq_file *seq, void *v)
+ {
+-	struct adapter *adapter = seq->private;
+-	struct pf_resources *pfres = &adapter->params.pfres;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
++	struct pf_resources *pfres;
 +
-+		/* Read tcamx. Change the control param */
-+		ctl |= CTLXYBITSEL_V(1);
-+		t4_write_reg(padap, MPS_CLS_TCAM_DATA2_CTL_A, ctl);
-+		val = t4_read_reg(padap, MPS_CLS_TCAM0_RDATA1_REQ_ID1_A);
-+		tcamx = DMACH_G(val) << 32;
-+		tcamx |= t4_read_reg(padap, MPS_CLS_TCAM0_RDATA0_REQ_ID1_A);
-+		data2 = t4_read_reg(padap, MPS_CLS_TCAM0_RDATA2_REQ_ID1_A);
-+		if (tcam->lookup_type &&
-+		    tcam->lookup_type != DATALKPTYPE_M) {
-+			/* Inner header VNI mask */
-+			tcam->vnix =
-+				(((data2 & DATAVIDH2_F) | (DATAVIDH1_G(data2)))
-+				 << 16) |
-+				VIDL_G(val);
++	pfres = &adap->params.pfres;
+ 
+ 	#define S(desc, fmt, var) \
+ 		seq_printf(seq, "%-60s " fmt "\n", \
+@@ -2595,12 +2870,13 @@ static int resources_show(struct seq_file *seq, void *v)
+ }
+ DEFINE_SHOW_ATTRIBUTE(resources);
+ 
++#ifdef CONFIG_CHELSIO_T4_DCB
+ /**
+  * ethqset2pinfo - return port_info of an Ethernet Queue Set
+  * @adap: the adapter
+  * @qset: Ethernet Queue Set
+  */
+-static inline struct port_info *ethqset2pinfo(struct adapter *adap, int qset)
++static struct port_info *ethqset2pinfo(struct adapter *adap, int qset)
+ {
+ 	int pidx;
+ 
+@@ -2616,6 +2892,7 @@ static inline struct port_info *ethqset2pinfo(struct adapter *adap, int qset)
+ 	BUG();
+ 	return NULL;
+ }
++#endif /* CONFIG_CHELSIO_T4_DCB */
+ 
+ static int sge_qinfo_uld_txq_entries(const struct adapter *adap, int uld)
+ {
+@@ -2658,7 +2935,10 @@ static int sge_qinfo_show(struct seq_file *seq, void *v)
+ 	const struct sge_uld_txq_info *utxq_info;
+ 	const struct sge_uld_rxq_info *urxq_info;
+ 	struct cxgb4_tc_port_mqprio *port_mqprio;
+-	struct adapter *adap = seq->private;
++
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
++
+ 	int i, j, n, r = (uintptr_t)v - 1;
+ 	struct sge *s = &adap->sge;
+ 
+@@ -3208,7 +3488,10 @@ static int sge_queue_entries(struct adapter *adap)
+ 
+ static void *sge_queue_start(struct seq_file *seq, loff_t *pos)
+ {
+-	int entries = sge_queue_entries(seq->private);
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
++
++	int entries = sge_queue_entries(adap);
+ 
+ 	return *pos < entries ? (void *)((uintptr_t)*pos + 1) : NULL;
+ }
+@@ -3219,7 +3502,10 @@ static void sge_queue_stop(struct seq_file *seq, void *v)
+ 
+ static void *sge_queue_next(struct seq_file *seq, void *v, loff_t *pos)
+ {
+-	int entries = sge_queue_entries(seq->private);
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
++
++	int entries = sge_queue_entries(adap);
+ 
+ 	++*pos;
+ 	return *pos < entries ? (void *)((uintptr_t)*pos + 1) : NULL;
+@@ -3254,14 +3540,11 @@ static const struct file_operations sge_qinfo_debugfs_fops = {
+ 
+ int mem_open(struct inode *inode, struct file *file)
+ {
+-	unsigned int mem;
+-	struct adapter *adap;
++	struct t4_linux_debugfs_data *d = inode->i_private;
++	struct adapter *adap = d->adap;
+ 
+ 	file->private_data = inode->i_private;
+ 
+-	mem = (uintptr_t)file->private_data & 0x7;
+-	adap = file->private_data - mem;
+-
+ 	(void)t4_fwcache(adap, FW_PARAM_DEV_FWCACHE_FLUSH);
+ 
+ 	return 0;
+@@ -3270,13 +3553,18 @@ int mem_open(struct inode *inode, struct file *file)
+ static ssize_t mem_read(struct file *file, char __user *buf, size_t count,
+ 			loff_t *ppos)
+ {
++	struct t4_linux_debugfs_data *d = file->private_data;
++	struct adapter *adap = d->adap;
++	unsigned int mem = d->data;
+ 	loff_t pos = *ppos;
+-	loff_t avail = file_inode(file)->i_size;
+-	unsigned int mem = (uintptr_t)file->private_data & 0x7;
+-	struct adapter *adap = file->private_data - mem;
+ 	__be32 *data;
++	loff_t avail;
+ 	int ret;
+ 
++	/* t4_memory_rw() takes a 32-bit offset, so only the first 4GB of
++	 * a memory can be read.
++	 */
++	avail = min_t(loff_t, file_inode(file)->i_size, 1ULL << 32);
+ 	if (pos < 0)
+ 		return -EINVAL;
+ 	if (pos >= avail)
+@@ -3313,18 +3601,19 @@ static const struct file_operations mem_debugfs_fops = {
+ 
+ static int tid_info_show(struct seq_file *seq, void *v)
+ {
+-	struct adapter *adap = seq->private;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
+ 	const struct tid_info *t;
+-	enum chip_type chip;
++	unsigned int chip_ver;
+ 
++	chip_ver = CHELSIO_CHIP_VERSION(adap->params.chip);
+ 	t = &adap->tids;
+-	chip = CHELSIO_CHIP_VERSION(adap->params.chip);
++
+ 	if (t4_read_reg(adap, LE_DB_CONFIG_A) & HASHEN_F) {
+ 		unsigned int sb;
+ 		seq_printf(seq, "Connections in use: %u\n",
+ 			   atomic_read(&t->conns_in_use));
+-
+-		if (chip <= CHELSIO_T5)
++		if (chip_ver <= CHELSIO_T5)
+ 			sb = t4_read_reg(adap, LE_DB_SERVER_INDEX_A) / 4;
+ 		else
+ 			sb = t4_read_reg(adap, LE_DB_SRVR_START_INDEX_A);
+@@ -3365,12 +3654,11 @@ static int tid_info_show(struct seq_file *seq, void *v)
+ 	if (t->nstids)
+ 		seq_printf(seq, "STID range: %u..%u, in use-IPv4/IPv6: %u/%u\n",
+ 			   (!t->stid_base &&
+-			   (chip <= CHELSIO_T5)) ?
++			   (chip_ver <= CHELSIO_T5)) ?
+ 			   t->stid_base + 1 : t->stid_base,
+ 			   t->stid_base + t->nstids - 1,
+ 			   t->stids_in_use - t->v6_stids_in_use,
+ 			   t->v6_stids_in_use);
+-
+ 	if (t->natids)
+ 		seq_printf(seq, "ATID range: 0..%u, in use: %u\n",
+ 			   t->natids - 1, t->atids_in_use);
+@@ -3380,11 +3668,11 @@ static int tid_info_show(struct seq_file *seq, void *v)
+ 		seq_printf(seq, "SFTID range: %u..%u in use: %u\n",
+ 			   t->sftid_base, t->sftid_base + t->nsftids - 2,
+ 			   t->sftids_in_use);
+-	if (t->nhpftids)
++	if (t->nhpftids && chip_ver > CHELSIO_T5)
+ 		seq_printf(seq, "HPFTID range: %u..%u\n", t->hpftid_base,
+ 			   t->hpftid_base + t->nhpftids - 1);
+ 	if (t->neotids)
+-		seq_printf(seq, "EOTID range: %u..%u, in use: %u\n",
++		seq_printf(seq, "UOTID range: %u..%u, in use: %u\n",
+ 			   t->eotid_base, t->eotid_base + t->neotids - 1,
+ 			   atomic_read(&t->eotids_in_use));
+ 	if (t->ntids)
+@@ -3395,22 +3683,17 @@ static int tid_info_show(struct seq_file *seq, void *v)
+ }
+ DEFINE_SHOW_ATTRIBUTE(tid_info);
+ 
+-static void add_debugfs_mem(struct adapter *adap, const char *name,
+-			    unsigned int idx, unsigned int size_mb)
+-{
+-	debugfs_create_file_size(name, 0400, adap->debugfs_root,
+-				 (void *)adap + idx, &mem_debugfs_fops,
+-				 size_mb << 20);
+-}
+-
+ static ssize_t blocked_fl_read(struct file *filp, char __user *ubuf,
+ 			       size_t count, loff_t *ppos)
+ {
+-	int len;
+-	const struct adapter *adap = filp->private_data;
++	struct t4_linux_debugfs_data *d = filp->private_data;
++	const struct adapter *adap = d->adap;
++	ssize_t size;
+ 	char *buf;
+-	ssize_t size = (adap->sge.egr_sz + 3) / 4 +
+-			adap->sge.egr_sz / 32 + 2; /* includes ,/\n/\0 */
++	int len;
++
++	size = (adap->sge.egr_sz + 3) / 4 + adap->sge.egr_sz / 32 +
++	       2; /* includes ,/\n/\0 */
+ 
+ 	buf = kzalloc(size, GFP_KERNEL);
+ 	if (!buf)
+@@ -3427,9 +3710,10 @@ static ssize_t blocked_fl_read(struct file *filp, char __user *ubuf,
+ static ssize_t blocked_fl_write(struct file *filp, const char __user *ubuf,
+ 				size_t count, loff_t *ppos)
+ {
+-	int err;
++	struct t4_linux_debugfs_data *d = filp->private_data;
++	struct adapter *adap = d->adap;
+ 	unsigned long *t;
+-	struct adapter *adap = filp->private_data;
++	int err;
+ 
+ 	t = bitmap_zalloc(adap->sge.egr_sz, GFP_KERNEL);
+ 	if (!t)
+@@ -3455,20 +3739,21 @@ static const struct file_operations blocked_fl_fops = {
+ };
+ 
+ static void mem_region_show(struct seq_file *seq, const char *name,
+-			    unsigned int from, unsigned int to)
++			    u64 from, u64 to)
+ {
+ 	char buf[40];
+ 
+ 	string_get_size((u64)to - from + 1, 1, STRING_UNITS_2, buf,
+ 			sizeof(buf));
+-	seq_printf(seq, "%-15s %#x-%#x [%s]\n", name, from, to, buf);
++	seq_printf(seq, "%-20s %#llx-%#llx [%s]\n", name, from, to, buf);
+ }
+ 
+ static int meminfo_show(struct seq_file *seq, void *v)
+ {
+ 	static const char * const memory[] = { "EDC0:", "EDC1:", "MC:",
+ 					       "MC0:", "MC1:", "HMA:"};
+-	struct adapter *adap = seq->private;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
+ 	struct cudbg_meminfo meminfo;
+ 	int i, rc;
+ 
+@@ -3529,11 +3814,12 @@ DEFINE_SHOW_ATTRIBUTE(meminfo);
+ 
+ static int chcr_stats_show(struct seq_file *seq, void *v)
+ {
++	struct t4_linux_debugfs_data *d = seq->private;
+ #if IS_ENABLED(CONFIG_CHELSIO_TLS_DEVICE)
+ 	struct ch_ktls_port_stats_debug *ktls_port;
+ 	int i = 0;
+ #endif
+-	struct adapter *adap = seq->private;
++	struct adapter *adap = d->adap;
+ 
+ 	seq_puts(seq, "Chelsio Crypto Accelerator Stats \n");
+ 	seq_printf(seq, "Cipher Ops: %10u \n",
+@@ -3617,7 +3903,8 @@ do { \
+ 
+ static void show_tcp_stats(struct seq_file *seq)
+ {
+-	struct adapter *adap = seq->private;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
+ 	struct tp_tcp_stats v4, v6;
+ 
+ 	spin_lock(&adap->stats_lock);
+@@ -3636,7 +3923,8 @@ static void show_tcp_stats(struct seq_file *seq)
+ 
+ static void show_ddp_stats(struct seq_file *seq)
+ {
+-	struct adapter *adap = seq->private;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
+ 	struct tp_usm_stats stats;
+ 
+ 	spin_lock(&adap->stats_lock);
+@@ -3650,8 +3938,9 @@ static void show_ddp_stats(struct seq_file *seq)
+ 
+ static void show_rdma_stats(struct seq_file *seq)
+ {
+-	struct adapter *adap = seq->private;
+-	struct tp_rdma_stats stats;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
++	struct tp_rdma_stats stats = {0};
+ 
+ 	spin_lock(&adap->stats_lock);
+ 	t4_tp_get_rdma_stats(adap, &stats, false);
+@@ -3659,11 +3948,13 @@ static void show_rdma_stats(struct seq_file *seq)
+ 
+ 	PRINT_ADAP_STATS("rdma_no_rqe_mod_defer:", stats.rqe_dfr_mod);
+ 	PRINT_ADAP_STATS("rdma_no_rqe_pkt_defer:", stats.rqe_dfr_pkt);
++
+ }
+ 
+ static void show_tp_err_adapter_stats(struct seq_file *seq)
+ {
+-	struct adapter *adap = seq->private;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
+ 	struct tp_err_stats stats;
+ 
+ 	spin_lock(&adap->stats_lock);
+@@ -3676,7 +3967,8 @@ static void show_tp_err_adapter_stats(struct seq_file *seq)
+ 
+ static void show_cpl_stats(struct seq_file *seq)
+ {
+-	struct adapter *adap = seq->private;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
+ 	struct tp_cpl_stats stats;
+ 	u8 i;
+ 
+@@ -3690,7 +3982,8 @@ static void show_cpl_stats(struct seq_file *seq)
+ 
+ static void show_tp_err_channel_stats(struct seq_file *seq)
+ {
+-	struct adapter *adap = seq->private;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
+ 	struct tp_err_stats stats;
+ 	u8 i;
+ 
+@@ -3710,7 +4003,8 @@ static void show_tp_err_channel_stats(struct seq_file *seq)
+ 
+ static void show_fcoe_stats(struct seq_file *seq)
+ {
+-	struct adapter *adap = seq->private;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
+ 	struct tp_fcoe_stats stats[NCHAN];
+ 	u8 i;
+ 
+@@ -3730,7 +4024,8 @@ static void show_fcoe_stats(struct seq_file *seq)
+ 
+ static int tp_stats_show(struct seq_file *seq, void *v)
+ {
+-	struct adapter *adap = seq->private;
++	struct t4_linux_debugfs_data *d = seq->private;
++	struct adapter *adap = d->adap;
+ 
+ 	seq_puts(seq, "\n--------Adapter Stats--------\n");
+ 	show_tcp_stats(seq);
+@@ -3740,9 +4035,8 @@ static int tp_stats_show(struct seq_file *seq, void *v)
+ 
+ 	seq_puts(seq, "\n-------- Channel Stats --------\n");
+ 	if (adap->params.arch.nchan == NCHAN)
+-		seq_printf(seq, "%-25s %-20s %-20s %-20s %-20s\n",
+-			   " ", "channel 0", "channel 1",
+-			   "channel 2", "channel 3");
++		seq_printf(seq, "%-25s %-20s %-20s %-20s %-20s\n", " ",
++			   "channel 0", "channel 1", "channel 2", "channel 3");
+ 	else
+ 		seq_printf(seq, "%-25s %-20s %-20s\n",
+ 			   " ", "channel 0", "channel 1");
+@@ -3754,34 +4048,186 @@ static int tp_stats_show(struct seq_file *seq, void *v)
+ }
+ DEFINE_SHOW_ATTRIBUTE(tp_stats);
+ 
+-/* Add an array of Debug FS files.
++/* Fill in one Debug FS file entry.
+  */
+-void add_debugfs_files(struct adapter *adap,
+-		       struct t4_debugfs_entry *files,
+-		       unsigned int nfiles)
++static void create_debugfs_file_entry(struct t4_linux_debugfs_entry *f,
++				      const char *name,
++				      const struct file_operations *ops,
++				      umode_t mode, unsigned char data)
+ {
+-	int i;
++	f->name = name;
++	f->ops = ops;
++	f->mode = mode;
++	f->data = data;
++}
+ 
+-	/* debugfs support is best effort */
+-	for (i = 0; i < nfiles; i++)
+-		debugfs_create_file(files[i].name, files[i].mode,
+-				    adap->debugfs_root,
+-				    (void *)adap + files[i].data,
+-				    files[i].ops);
++static void add_debugfs_file_size(struct adapter *adap, struct dentry *dentry,
++				  struct t4_linux_debugfs_entry *f, u64 size)
++{
++	struct t4_linux_debugfs_data *data;
++
++	data = devm_kzalloc(adap->pdev_dev, sizeof(*data), GFP_KERNEL);
++	if (!data)
++		return;
++
++	data->adap = adap;
++	data->data = f->data;
++	data->coreid = 0;
++	debugfs_create_file_size(f->name, f->mode, dentry, data, f->ops, size);
++}
++
++static void add_debugfs_mem(struct adapter *adap, const char *name,
++			    unsigned int i, unsigned int size_mb)
++{
++	struct t4_linux_debugfs_entry f;
++
++	create_debugfs_file_entry(&f, name, &mem_debugfs_fops, 0400, i);
++	add_debugfs_file_size(adap, adap->debugfs_root, &f, (u64)size_mb << 20);
+ }
+ 
+-int t4_setup_debugfs(struct adapter *adap)
++void add_debugfs_files(struct adapter *adap, struct dentry *dentry,
++		       unsigned char coreid, struct t4_linux_debugfs_entry *f,
++		       unsigned int n)
+ {
++	struct t4_linux_debugfs_data *data;
+ 	int i;
+-	u32 size = 0;
+ 
+-	static struct t4_debugfs_entry t4_debugfs_files[] = {
++	for (i = 0; i < n; i++) {
++		data = devm_kzalloc(adap->pdev_dev, sizeof(*data), GFP_KERNEL);
++		if (!data)
++			continue;
++
++		data->adap = adap;
++		data->data = f[i].data;
++		data->coreid = coreid;
++		debugfs_create_file(f[i].name, f[i].mode, dentry, data,
++				    f[i].ops);
++	}
++}
++
++static void add_debugfs_files_multicore(struct adapter *adap)
++{
++	static struct t4_linux_debugfs_entry common_files[] = {
+ 		{ "cim_la", &cim_la_fops, 0400, 0 },
++		{ "cim_qcfg", &cim_qcfg_fops, 0400, 0 },
++		{ "devlog", &devlog_fops, 0400, 0 },
++	};
++	/* The PIF and MA logic analyzers are not per uP core */
++	static struct t4_linux_debugfs_entry la_files[] = {
+ 		{ "cim_pif_la", &cim_pif_la_fops, 0400, 0 },
+ 		{ "cim_ma_la", &cim_ma_la_fops, 0400, 0 },
+-		{ "cim_qcfg", &cim_qcfg_fops, 0400, 0 },
++	};
++	static struct t4_linux_debugfs_entry t4_files[] = {
++		{ "ibq_tp0", &cim_ibq_fops, 0400, 0 },
++		{ "ibq_tp1", &cim_ibq_fops, 0400, 1 },
++		{ "ibq_ulp", &cim_ibq_fops, 0400, 2 },
++		{ "ibq_sge0", &cim_ibq_fops, 0400, 3 },
++		{ "ibq_sge1", &cim_ibq_fops, 0400, 4 },
++		{ "ibq_ncsi", &cim_ibq_fops, 0400, 5 },
++		{ "obq_ulp0", &cim_obq_fops, 0400, 0 },
++		{ "obq_ulp1", &cim_obq_fops, 0400, 1 },
++		{ "obq_ulp2", &cim_obq_fops, 0400, 2 },
++		{ "obq_ulp3", &cim_obq_fops, 0400, 3 },
++		{ "obq_sge", &cim_obq_fops, 0400, 4 },
++		{ "obq_ncsi", &cim_obq_fops, 0400, 5 },
++	};
++	static struct t4_linux_debugfs_entry t5_files[] = {
++		{ "ibq_tp0", &cim_ibq_fops, 0400, 0 },
++		{ "ibq_tp1", &cim_ibq_fops, 0400, 1 },
++		{ "ibq_ulp", &cim_ibq_fops, 0400, 2 },
++		{ "ibq_sge0", &cim_ibq_fops, 0400, 3 },
++		{ "ibq_sge1", &cim_ibq_fops, 0400, 4 },
++		{ "ibq_ncsi", &cim_ibq_fops, 0400, 5 },
++		{ "obq_ulp0", &cim_obq_fops, 0400, 0 },
++		{ "obq_ulp1", &cim_obq_fops, 0400, 1 },
++		{ "obq_ulp2", &cim_obq_fops, 0400, 2 },
++		{ "obq_ulp3", &cim_obq_fops, 0400, 3 },
++		{ "obq_sge", &cim_obq_fops, 0400, 4 },
++		{ "obq_ncsi", &cim_obq_fops, 0400, 5 },
++		{ "obq_sge_rx_q0", &cim_obq_fops, 0400, 6 },
++		{ "obq_sge_rx_q1", &cim_obq_fops, 0400, 7 },
++	};
++	static struct t4_linux_debugfs_entry t7_files[] = {
++		{ "ibq_pcie", &cim_ibq_fops, 0400, 6 },
++		{ "ibq_ncsi", &cim_ibq_fops, 0400, 7 },
++		{ "ibq_ipc2", &cim_ibq_fops, 0400, 10 },
++		{ "ibq_ipc3", &cim_ibq_fops, 0400, 11 },
++		{ "ibq_ipc4", &cim_ibq_fops, 0400, 12 },
++		{ "ibq_ipc5", &cim_ibq_fops, 0400, 13 },
++		{ "ibq_ipc6", &cim_ibq_fops, 0400, 14 },
++		{ "ibq_ipc7", &cim_ibq_fops, 0400, 15 },
++		{ "obq_ncsi", &cim_obq_fops, 0400, 5 },
++		{ "obq_ipc2", &cim_obq_fops, 0400, 10 },
++		{ "obq_ipc3", &cim_obq_fops, 0400, 11 },
++		{ "obq_ipc4", &cim_obq_fops, 0400, 12 },
++		{ "obq_ipc5", &cim_obq_fops, 0400, 13 },
++		{ "obq_ipc6", &cim_obq_fops, 0400, 14 },
++		{ "obq_ipc7", &cim_obq_fops, 0400, 15 },
++	};
++	static struct t4_linux_debugfs_entry t7_sec_files[] = {
++		{ "ibq_tp0", &cim_ibq_fops, 0400, 0 },
++		{ "ibq_tp1", &cim_ibq_fops, 0400, 1 },
++		{ "ibq_tp2", &cim_ibq_fops, 0400, 2 },
++		{ "ibq_tp3", &cim_ibq_fops, 0400, 3 },
++		{ "ibq_ulp", &cim_ibq_fops, 0400, 4 },
++		{ "ibq_sge", &cim_ibq_fops, 0400, 5 },
++		{ "ibq_ipc1", &cim_ibq_fops, 0400, 9 },
++		{ "obq_ulp0", &cim_obq_fops, 0400, 0 },
++		{ "obq_ulp1", &cim_obq_fops, 0400, 1 },
++		{ "obq_ulp2", &cim_obq_fops, 0400, 2 },
++		{ "obq_ulp3", &cim_obq_fops, 0400, 3 },
++		{ "obq_sge", &cim_obq_fops, 0400, 4 },
++		{ "obq_sge_rx_q0", &cim_obq_fops, 0400, 6 },
++		{ "obq_ipc1", &cim_obq_fops, 0400, 9 },
++	};
++	u32 chip = CHELSIO_CHIP_VERSION(adap->params.chip);
++	char name[16];
++	u8 i;
++
++	switch (chip) {
++	case CHELSIO_T4:
++		add_debugfs_files(adap, adap->debugfs_root, 0, common_files,
++				  ARRAY_SIZE(common_files));
++		add_debugfs_files(adap, adap->debugfs_root, 0, la_files,
++				  ARRAY_SIZE(la_files));
++		add_debugfs_files(adap, adap->debugfs_root, 0, t4_files,
++				  ARRAY_SIZE(t4_files));
++		break;
++	case CHELSIO_T5:
++	case CHELSIO_T6:
++		add_debugfs_files(adap, adap->debugfs_root, 0, common_files,
++				  ARRAY_SIZE(common_files));
++		add_debugfs_files(adap, adap->debugfs_root, 0, la_files,
++				  ARRAY_SIZE(la_files));
++		add_debugfs_files(adap, adap->debugfs_root, 0, t5_files,
++				  ARRAY_SIZE(t5_files));
++		break;
++	default:
++		for (i = 0; i < adap->params.num_up_cores; i++) {
++			snprintf(name, sizeof(name), "core_%u", i);
++			adap->debugfs_multicore[i] =
++				debugfs_create_dir(name, adap->debugfs_root);
++
++			if (i == 0) {
++				add_debugfs_files(adap, adap->debugfs_multicore[i], i,
++						  t7_files, ARRAY_SIZE(t7_files));
++				add_debugfs_files(adap, adap->debugfs_multicore[i], i,
++						  la_files, ARRAY_SIZE(la_files));
++			}
++
++			add_debugfs_files(adap, adap->debugfs_multicore[i], i,
++					  common_files, ARRAY_SIZE(common_files));
++			add_debugfs_files(adap, adap->debugfs_multicore[i], i,
++					  t7_sec_files, ARRAY_SIZE(t7_sec_files));
 +		}
-+	} else if (CHELSIO_CHIP_VERSION(padap->params.chip) > CHELSIO_T5) {
- 		/* CtlReqID   - 1: use Host Driver Requester ID
- 		 * CtlCmdType - 0: Read, 1: Write
- 		 * CtlTcamSel - 0: TCAM0, 1: TCAM1
-@@ -2604,13 +3388,24 @@ static int cudbg_collect_tcam_index(struct cudbg_init *pdbg_init,
- 	if (tcamx & tcamy)
- 		return rc;
++		break;
++	}
++}
++
++static int t4_setup_debugfs(struct adapter *adap)
++{
++	static struct t4_linux_debugfs_entry t4_debugfs_files[] = {
+ 		{ "clk", &clk_fops, 0400, 0 },
+-		{ "devlog", &devlog_fops, 0400, 0 },
+ 		{ "mboxlog", &mboxlog_fops, 0400, 0 },
+ 		{ "mbox0", &mbox_debugfs_fops, 0600, 0 },
+ 		{ "mbox1", &mbox_debugfs_fops, 0600, 1 },
+@@ -3791,105 +4237,179 @@ int t4_setup_debugfs(struct adapter *adap)
+ 		{ "mbox5", &mbox_debugfs_fops, 0600, 5 },
+ 		{ "mbox6", &mbox_debugfs_fops, 0600, 6 },
+ 		{ "mbox7", &mbox_debugfs_fops, 0600, 7 },
+-		{ "trace0", &mps_trc_debugfs_fops, 0600, 0 },
+-		{ "trace1", &mps_trc_debugfs_fops, 0600, 1 },
+-		{ "trace2", &mps_trc_debugfs_fops, 0600, 2 },
+-		{ "trace3", &mps_trc_debugfs_fops, 0600, 3 },
+-		{ "l2t", &t4_l2t_fops, 0400, 0},
+ 		{ "mps_tcam", &mps_tcam_debugfs_fops, 0400, 0 },
+-		{ "rss", &rss_debugfs_fops, 0400, 0 },
+-		{ "rss_config", &rss_config_fops, 0400, 0 },
+-		{ "rss_key", &rss_key_debugfs_fops, 0400, 0 },
+-		{ "rss_pf_config", &rss_pf_config_debugfs_fops, 0400, 0 },
+-		{ "rss_vf_config", &rss_vf_config_debugfs_fops, 0400, 0 },
+-		{ "resources", &resources_fops, 0400, 0 },
+-#ifdef CONFIG_CHELSIO_T4_DCB
+-		{ "dcb_info", &dcb_info_debugfs_fops, 0400, 0 },
+-#endif
+-		{ "sge_qinfo", &sge_qinfo_debugfs_fops, 0400, 0 },
+-		{ "ibq_tp0",  &cim_ibq_fops, 0400, 0 },
+-		{ "ibq_tp1",  &cim_ibq_fops, 0400, 1 },
+-		{ "ibq_ulp",  &cim_ibq_fops, 0400, 2 },
+-		{ "ibq_sge0", &cim_ibq_fops, 0400, 3 },
+-		{ "ibq_sge1", &cim_ibq_fops, 0400, 4 },
+-		{ "ibq_ncsi", &cim_ibq_fops, 0400, 5 },
+-		{ "obq_ulp0", &cim_obq_fops, 0400, 0 },
+-		{ "obq_ulp1", &cim_obq_fops, 0400, 1 },
+-		{ "obq_ulp2", &cim_obq_fops, 0400, 2 },
+-		{ "obq_ulp3", &cim_obq_fops, 0400, 3 },
+-		{ "obq_sge",  &cim_obq_fops, 0400, 4 },
+-		{ "obq_ncsi", &cim_obq_fops, 0400, 5 },
+ 		{ "tp_la", &tp_la_fops, 0400, 0 },
+ 		{ "ulprx_la", &ulprx_la_fops, 0400, 0 },
+ 		{ "sensors", &sensors_fops, 0400, 0 },
++		{ "tp_stats", &tp_stats_fops, 0400, 0 },
+ 		{ "pm_stats", &pm_stats_debugfs_fops, 0400, 0 },
+ 		{ "tx_rate", &tx_rate_fops, 0400, 0 },
+ 		{ "cctrl", &cctrl_tbl_fops, 0400, 0 },
+-#if IS_ENABLED(CONFIG_IPV6)
+-		{ "clip_tbl", &clip_tbl_fops, 0400, 0 },
+-#endif
+-		{ "tids", &tid_info_fops, 0400, 0},
+-		{ "blocked_fl", &blocked_fl_fops, 0600, 0 },
+-		{ "meminfo", &meminfo_fops, 0400, 0 },
+-		{ "crypto", &chcr_stats_fops, 0400, 0 },
+-		{ "tp_stats", &tp_stats_fops, 0400, 0 },
+-	};
+-
+-	/* Debug FS nodes common to all T5 and later adapters.
+-	 */
+-	static struct t4_debugfs_entry t5_debugfs_files[] = {
+-		{ "obq_sge_rx_q0", &cim_obq_fops, 0400, 6 },
+-		{ "obq_sge_rx_q1", &cim_obq_fops, 0400, 7 },
++		{ "rss", &rss_debugfs_fops, 0400, 0 },
++		{ "rss_config", &rss_config_fops, 0400, 0 },
++		{ "rss_key", &rss_key_debugfs_fops, 0400, 0 },
++		{ "rss_pf_config", &rss_pf_config_debugfs_fops, 0400, 0 },
++		{ "rss_vf_config", &rss_vf_config_debugfs_fops, 0400, 0 },
++		{ "meminfo", &meminfo_fops, 0400, 0 }
+ 	};
++	u32 val, chip = CHELSIO_CHIP_VERSION(adap->params.chip);
++	struct t4_linux_debugfs_entry f;
++	int i;
  
--	tcam->cls_lo = t4_read_reg(padap, MPS_CLS_SRAM_L(idx));
--	tcam->cls_hi = t4_read_reg(padap, MPS_CLS_SRAM_H(idx));
-+	/* t7b changes MPS_T5_CLS_SRAM_H_A to indirect register */
-+	if (is_t7(padap->params.chip)) {
-+		u32 tmp_ctl = 0;
+-	add_debugfs_files(adap,
+-			  t4_debugfs_files,
++	add_debugfs_files(adap, adap->debugfs_root, 0, t4_debugfs_files,
+ 			  ARRAY_SIZE(t4_debugfs_files));
+-	if (!is_t4(adap->params.chip))
+-		add_debugfs_files(adap,
+-				  t5_debugfs_files,
+-				  ARRAY_SIZE(t5_debugfs_files));
++
++	add_debugfs_files_multicore(adap);
  
--	if (is_t5(padap->params.chip))
--		tcam->repli = (tcam->cls_lo & REPLICATE_F);
--	else if (is_t6(padap->params.chip))
-+		tmp_ctl |= SRAMWRN_V(0) |
-+			SRAMINDEX_V(idx & SRAMINDEX_M);
-+		t4_write_reg(padap, MPS_T5_CLS_SRAM_H_A, tmp_ctl);
-+		tcam->cls_lo = t4_read_reg(padap, MPS_T5_CLS_SRAM_L_A);
-+		tcam->cls_hi = t4_read_reg(padap, MPS_T5_CLS_SRAM_H_A);
-+	} else {
-+		tcam->cls_lo = t4_read_reg(padap, MPS_CLS_SRAM_L(idx));
-+		tcam->cls_hi = t4_read_reg(padap, MPS_CLS_SRAM_H(idx));
+ 	i = t4_read_reg(adap, MA_TARGET_MEM_ENABLE_A);
+ 	if (i & EDRAM0_ENABLE_F) {
+-		size = t4_read_reg(adap, MA_EDRAM0_BAR_A);
+-		add_debugfs_mem(adap, "edc0", MEM_EDC0, EDRAM0_SIZE_G(size));
++		val = t4_read_reg(adap, MA_EDRAM0_BAR_A);
++		if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7)
++			add_debugfs_mem(adap, "edc0", MEM_EDC0, T7_EDRAM0_SIZE_G(val));
++		else
++			add_debugfs_mem(adap, "edc0", MEM_EDC0, EDRAM0_SIZE_G(val));
+ 	}
++
+ 	if (i & EDRAM1_ENABLE_F) {
+-		size = t4_read_reg(adap, MA_EDRAM1_BAR_A);
+-		add_debugfs_mem(adap, "edc1", MEM_EDC1, EDRAM1_SIZE_G(size));
++		val = t4_read_reg(adap, MA_EDRAM1_BAR_A);
++		if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7)
++			add_debugfs_mem(adap, "edc1", MEM_EDC1, T7_EDRAM1_SIZE_G(val));
++		else
++			add_debugfs_mem(adap, "edc1", MEM_EDC1, EDRAM1_SIZE_G(val));
+ 	}
+-	if (is_t5(adap->params.chip)) {
+-		if (i & EXT_MEM0_ENABLE_F) {
+-			size = t4_read_reg(adap, MA_EXT_MEMORY0_BAR_A);
++
++	if (i & EXT_MEM_ENABLE_F) {
++		switch (chip) {
++		case CHELSIO_T5:
++			val = t4_read_reg(adap, MA_EXT_MEMORY0_BAR_A);
+ 			add_debugfs_mem(adap, "mc0", MEM_MC0,
+-					EXT_MEM0_SIZE_G(size));
++					EXT_MEM0_SIZE_G(val));
++			break;
++		case CHELSIO_T4:
++		case CHELSIO_T6:
++			val = t4_read_reg(adap, MA_EXT_MEMORY_BAR_A);
++			add_debugfs_mem(adap, "mc", MEM_MC,
++					EXT_MEM_SIZE_G(val));
++			break;
++		default:
++			val = t4_read_reg(adap, MA_EXT_MEMORY0_BAR_A);
++			add_debugfs_mem(adap, "mc0", MEM_MC0,
++					T7_EXT_MEM0_SIZE_G(val));
++			break;
+ 		}
+-		if (i & EXT_MEM1_ENABLE_F) {
+-			size = t4_read_reg(adap, MA_EXT_MEMORY1_BAR_A);
 +	}
 +
-+	if (CHELSIO_CHIP_VERSION(padap->params.chip) > CHELSIO_T5)
- 		tcam->repli = (tcam->cls_lo & T6_REPLICATE_F);
-+	else
-+		tcam->repli = (tcam->cls_lo & REPLICATE_F);
- 
- 	if (tcam->repli) {
- 		struct fw_ldst_cmd ldst_cmd;
-@@ -2848,8 +3643,8 @@ void cudbg_fill_le_tcam_info(struct adapter *padap,
- 	value = t4_read_reg(padap, LE_DB_ROUTING_TABLE_INDEX_A);
- 	tcam_region->routing_start = value;
- 
--	/* Get clip table index. For T6 there is separate CLIP TCAM */
--	if (is_t6(padap->params.chip))
-+	/* Get clip table index. T6 and later have a separate CLIP TCAM */
-+	if (CHELSIO_CHIP_VERSION(padap->params.chip) >= CHELSIO_T6)
- 		value = t4_read_reg(padap, LE_DB_CLCAM_TID_BASE_A);
- 	else
- 		value = t4_read_reg(padap, LE_DB_CLIP_TABLE_INDEX_A);
-@@ -2877,7 +3672,7 @@ void cudbg_fill_le_tcam_info(struct adapter *padap,
- 					       tcam_region->tid_hash_base;
++	if (i & EXT_MEM1_ENABLE_F) {
++		switch (chip) {
++		case CHELSIO_T5:
++			/* No mc1 when split mode enabled */
++			if (i & MC_SPLIT_F)
++				break;
++
++			val = t4_read_reg(adap, MA_EXT_MEMORY1_BAR_A);
+ 			add_debugfs_mem(adap, "mc1", MEM_MC1,
+-					EXT_MEM1_SIZE_G(size));
+-		}
+-	} else {
+-		if (i & EXT_MEM_ENABLE_F) {
+-			size = t4_read_reg(adap, MA_EXT_MEMORY_BAR_A);
+-			add_debugfs_mem(adap, "mc", MEM_MC,
+-					EXT_MEM_SIZE_G(size));
++					EXT_MEM1_SIZE_G(val));
++			break;
++		case CHELSIO_T4:
++		case CHELSIO_T6:
++			/* No support for mc1 */
++			break;
++		default:
++			/* No mc1 when split mode enabled */
++			if (i & MC_SPLIT_F)
++				break;
++
++			val = t4_read_reg(adap, MA_EXT_MEMORY1_BAR_A);
++			add_debugfs_mem(adap, "mc1", MEM_MC1,
++					T7_EXT_MEM1_SIZE_G(val));
++			break;
  		}
- 	} else { /* hash not enabled */
--		if (is_t6(padap->params.chip))
-+		if (CHELSIO_CHIP_VERSION(padap->params.chip) >= CHELSIO_T6)
- 			tcam_region->max_tid = (value & ASLIPCOMPEN_F) ?
- 					       CUDBG_MAX_TID_COMP_EN :
- 					       CUDBG_MAX_TID_COMP_DIS;
-@@ -2885,7 +3680,7 @@ void cudbg_fill_le_tcam_info(struct adapter *padap,
- 			tcam_region->max_tid = CUDBG_MAX_TCAM_TID;
++	}
+ 
+-		if (i & HMA_MUX_F) {
+-			size = t4_read_reg(adap, MA_EXT_MEMORY1_BAR_A);
++	if (i & HMA_MUX_F) {
++		switch (chip) {
++		case CHELSIO_T4:
++		case CHELSIO_T5:
++			/* No support for hma */
++			break;
++		case CHELSIO_T6:
++			val = t4_read_reg(adap, MA_EXT_MEMORY1_BAR_A);
+ 			add_debugfs_mem(adap, "hma", MEM_HMA,
+-					EXT_MEM1_SIZE_G(size));
++					EXT_MEM_SIZE_G(val));
++			break;
++		default:
++			val = t4_read_reg(adap, MA_HOST_MEMORY_BAR_A);
++			add_debugfs_mem(adap, "hma", MEM_HMA,
++					T7_HMA_SIZE_G(val));
++			break;
+ 		}
  	}
  
--	if (is_t6(padap->params.chip))
-+	if (CHELSIO_CHIP_VERSION(padap->params.chip) >= CHELSIO_T6)
- 		tcam_region->max_tid += CUDBG_T6_CLIP;
- }
- 
-@@ -2968,20 +3763,62 @@ int cudbg_collect_ma_indirect(struct cudbg_init *pdbg_init,
- {
- 	struct adapter *padap = pdbg_init->adap;
- 	struct cudbg_buffer temp_buff = { 0 };
--	struct ireg_buf *ma_indr;
--	int i, rc, n;
--	u32 size, j;
-+	int i, j, rc, n;
-+	u32 size;
- 
- 	if (CHELSIO_CHIP_VERSION(padap->params.chip) < CHELSIO_T6)
- 		return CUDBG_STATUS_ENTITY_NOT_FOUND;
- 
-+	if (CHELSIO_CHIP_VERSION(padap->params.chip) >= CHELSIO_T7) {
-+		/* T7 path - new indirect reg framework */
-+		const struct cudbg_indir_type_entry *ma_arr, *ma_perf_arr;
-+		u32 chip_ver;
+-	debugfs_create_file_size("flash", 0400, adap->debugfs_root, adap,
+-				 &flash_debugfs_fops, adap->params.sf_size);
++	create_debugfs_file_entry(&f, "flash", &flash_debugfs_fops, 0400, 0);
++	add_debugfs_file_size(adap, adap->debugfs_root, &f,
++			      adap->params.sf_size);
 +
-+		chip_ver = CHELSIO_CHIP_VERSION(padap->params.chip);
-+		ma_arr = cudbg_get_indir_reg_info(chip_ver,
-+						  CUDBG_INDIR_TYPE_MA_LOCAL_DEBUG_CFG);
-+		ma_perf_arr = cudbg_get_indir_reg_info(chip_ver,
-+						       CUDBG_INDIR_TYPE_MA_LOCAL_DEBUG_PERF_CFG);
+ 	debugfs_create_bool("use_backdoor", 0600,
+-			    adap->debugfs_root, &adap->use_bd);
++			adap->debugfs_root, &adap->use_bd);
+ 	debugfs_create_bool("trace_rss", 0600,
+-			    adap->debugfs_root, &adap->trace_rss);
++			adap->debugfs_root, &adap->trace_rss);
++	return 0;
++}
 +
-+		if (!ma_arr)
-+			return CUDBG_STATUS_ENTITY_NOT_FOUND;
-+
-+		size = sizeof(struct cudbg_indir_reg_entity) +
-+			sizeof(struct cudbg_indir_reg_data) * ma_arr->nentries;
-+
-+		if (ma_perf_arr)
-+			size += sizeof(struct cudbg_indir_reg_entity) +
-+				sizeof(struct cudbg_indir_reg_data) *
-+				ma_perf_arr->nentries;
-+
-+		rc = cudbg_get_buff(pdbg_init, dbg_buff, size, &temp_buff);
-+		if (rc)
-+			return rc;
-+
-+		cudbg_collect_indir_reg(padap, (void *)temp_buff.data,
-+					ma_arr, CUDBG_MA_INDIR_REG_REV,
-+					MA_LOCAL_DEBUG_CFG_A,
-+					MA_LOCAL_DEBUG_CFG_A + 4);
-+
-+		if (ma_perf_arr)
-+			cudbg_collect_indir_reg_next(padap, (void *)temp_buff.data, ma_perf_arr,
-+						     CUDBG_MA_INDIR_REG_REV,
-+						     MA_LOCAL_DEBUG_PERF_CFG_A,
-+						     MA_LOCAL_DEBUG_PERF_CFG_A + 4);
-+
-+		return cudbg_write_and_release_buff(pdbg_init, &temp_buff,
-+						    dbg_buff);
-+	}
-+
-+	/* T6 path */
- 	n = sizeof(t6_ma_ireg_array) / (IREG_NUM_ELEM * sizeof(u32));
- 	size = sizeof(struct ireg_buf) * n * 2;
-+
- 	rc = cudbg_get_buff(pdbg_init, dbg_buff, size, &temp_buff);
- 	if (rc)
- 		return rc;
- 
--	ma_indr = (struct ireg_buf *)temp_buff.data;
-+	struct ireg_buf *ma_indr = (struct ireg_buf *)temp_buff.data;
- 	for (i = 0; i < n; i++) {
- 		struct ireg_field *ma_fli = &ma_indr->tp_pio;
- 		u32 *buff = ma_indr->outbuf;
-@@ -3096,9 +3933,75 @@ int cudbg_collect_up_cim_indirect(struct cudbg_init *pdbg_init,
- 	else if (is_t6(padap->params.chip))
- 		n = sizeof(t6_up_cim_reg_array) /
- 		    ((IREG_NUM_ELEM + 1) * sizeof(u32));
--	else
-+	else if (CHELSIO_CHIP_VERSION(padap->params.chip) >= CHELSIO_T7) {
-+		/* T7 path - new indirect reg framework */
-+		const struct cudbg_indir_type_entry *cim_arr, *up_arr;
-+		struct cudbg_indir_reg_entity *cim_entity, *up_entity;
-+		struct cudbg_indir_reg_data *reg_data;
-+		u8 coreid = 0, groupid = 0;
-+		u32 chip_ver;
-+
-+		chip_ver = CHELSIO_CHIP_VERSION(padap->params.chip);
-+		cim_arr = cudbg_get_indir_reg_info(chip_ver, CUDBG_INDIR_TYPE_CIM_CTL);
-+		up_arr = cudbg_get_indir_reg_info(chip_ver, CUDBG_INDIR_TYPE_UP);
-+
-+		if (!cim_arr || !up_arr)
-+			return CUDBG_STATUS_ENTITY_NOT_FOUND;
-+
-+		coreid = pdbg_init->coreid;
-+
-+		size = sizeof(*cim_entity) + sizeof(*up_entity) +
-+		       sizeof(*reg_data) * (cim_arr->nentries + up_arr->nentries);
-+
-+		rc = cudbg_get_buff(pdbg_init, dbg_buff, size, &temp_buff);
-+		if (rc)
-+			return rc;
-+
-+		cim_entity = cudbg_collect_indir_reg_init((void *)temp_buff.data,
-+							  CUDBG_UP_CIM_INDIR_REG_REV,
-+							  CIM_HOST_ACC_CTRL_A,
-+							  CIM_HOST_ACC_DATA_A,
-+							  cim_arr->nentries);
-+
-+		up_entity = cudbg_collect_indir_reg_init_next(cim_entity,
-+							      CUDBG_UP_CIM_INDIR_REG_REV,
-+							      CIM_HOST_ACC_CTRL_A,
-+							      CIM_HOST_ACC_DATA_A,
-+							      up_arr->nentries);
-+
-+		reg_data = cim_entity->data;
-+		for (i = 0; i < cim_entity->nentries; i++, reg_data++) {
-+			reg_data->offset = cim_arr->reg_arr[i].addr;
-+			rc = t4_cim_read_core(padap, groupid, coreid,
-+					      reg_data->offset, 1,
-+					      &reg_data->data);
-+			if (rc) {
-+				cudbg_put_buff(pdbg_init, &temp_buff);
-+				return rc;
-+			}
-+		}
-+
-+		groupid = 1; /* T7 UP uses groupid 1 */
-+
-+		reg_data = up_entity->data;
-+		for (i = 0; i < up_entity->nentries; i++, reg_data++) {
-+			reg_data->offset = up_arr->reg_arr[i].addr;
-+			rc = t4_cim_read_core(padap, groupid, coreid,
-+					      reg_data->offset, 1,
-+					      &reg_data->data);
-+			if (rc) {
-+				cudbg_put_buff(pdbg_init, &temp_buff);
-+				return rc;
-+			}
-+		}
-+
-+		return cudbg_write_and_release_buff(pdbg_init, &temp_buff,
-+						    dbg_buff);
-+	} else {
- 		return CUDBG_STATUS_NOT_IMPLEMENTED;
-+	}
- 
-+	/* T5/T6 path */
- 	size = sizeof(struct ireg_buf) * n;
- 	rc = cudbg_get_buff(pdbg_init, dbg_buff, size, &temp_buff);
- 	if (rc)
-@@ -3277,20 +4180,47 @@ int cudbg_collect_hma_indirect(struct cudbg_init *pdbg_init,
- {
- 	struct adapter *padap = pdbg_init->adap;
- 	struct cudbg_buffer temp_buff = { 0 };
--	struct ireg_buf *hma_indr;
- 	int i, rc, n;
- 	u32 size;
- 
- 	if (CHELSIO_CHIP_VERSION(padap->params.chip) < CHELSIO_T6)
- 		return CUDBG_STATUS_ENTITY_NOT_FOUND;
- 
-+	if (CHELSIO_CHIP_VERSION(padap->params.chip) >= CHELSIO_T7) {
-+		/* T7 path - new indirect reg framework */
-+		const struct cudbg_indir_type_entry *hma_arr;
-+		u32 chip_ver;
-+
-+		chip_ver = CHELSIO_CHIP_VERSION(padap->params.chip);
-+		hma_arr = cudbg_get_indir_reg_info(chip_ver,
-+						   CUDBG_INDIR_TYPE_HMAT6_LOCAL_DEBUG_CFG);
-+		if (!hma_arr)
-+			return CUDBG_STATUS_ENTITY_NOT_FOUND;
-+
-+		size = sizeof(struct cudbg_indir_reg_entity) +
-+		       sizeof(struct cudbg_indir_reg_data) * hma_arr->nentries;
-+
-+		rc = cudbg_get_buff(pdbg_init, dbg_buff, size, &temp_buff);
-+		if (rc)
-+			return rc;
-+
-+		cudbg_collect_indir_reg(padap, (void *)temp_buff.data,
-+					hma_arr, CUDBG_HMA_INDIR_REG_REV,
-+					HMA_LOCAL_DEBUG_CFG_A,
-+					HMA_LOCAL_DEBUG_CFG_A + 4);
-+
-+		return cudbg_write_and_release_buff(pdbg_init, &temp_buff,
-+						    dbg_buff);
-+	}
-+
-+	/* T6 path */
- 	n = sizeof(t6_hma_ireg_array) / (IREG_NUM_ELEM * sizeof(u32));
- 	size = sizeof(struct ireg_buf) * n;
- 	rc = cudbg_get_buff(pdbg_init, dbg_buff, size, &temp_buff);
- 	if (rc)
- 		return rc;
- 
--	hma_indr = (struct ireg_buf *)temp_buff.data;
-+	struct ireg_buf *hma_indr = (struct ireg_buf *)temp_buff.data;
- 	for (i = 0; i < n; i++) {
- 		struct ireg_field *hma_fli = &hma_indr->tp_pio;
- 		u32 *buff = hma_indr->outbuf;
-@@ -3583,7 +4513,8 @@ int cudbg_collect_flash(struct cudbg_init *pdbg_init,
- 	u32 addr, i;
- 	int rc;
- 
--	addr = FLASH_EXP_ROM_START;
-+	/* Dump the whole flash, from its first byte */
-+	addr = 0;
- 
- 	for (i = 0; i < count; i += SF_PAGE_SIZE) {
- 		n = min_t(u32, count - i, SF_PAGE_SIZE);
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cudbg_lib.h b/drivers/net/ethernet/chelsio/cxgb4/cudbg_lib.h
-index d6d6cd298930..d92a445bf3b5 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cudbg_lib.h
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cudbg_lib.h
-@@ -30,10 +30,10 @@ int cudbg_collect_cim_ibq_tp1(struct cudbg_init *pdbg_init,
- int cudbg_collect_cim_ibq_ulp(struct cudbg_init *pdbg_init,
- 			      struct cudbg_buffer *dbg_buff,
- 			      struct cudbg_error *cudbg_err);
--int cudbg_collect_cim_ibq_sge0(struct cudbg_init *pdbg_init,
--			       struct cudbg_buffer *dbg_buff,
--			       struct cudbg_error *cudbg_err);
--int cudbg_collect_cim_ibq_sge1(struct cudbg_init *pdbg_init,
-+int cudbg_collect_cim_ibq_sge(struct cudbg_init *pdbg_init,
-+			      struct cudbg_buffer *dbg_buff,
-+			      struct cudbg_error *cudbg_err);
-+int cudbg_collect_cim_ibq_pcie(struct cudbg_init *pdbg_init,
- 			       struct cudbg_buffer *dbg_buff,
- 			       struct cudbg_error *cudbg_err);
- int cudbg_collect_cim_ibq_ncsi(struct cudbg_init *pdbg_init,
-@@ -165,13 +165,61 @@ int cudbg_collect_qdesc(struct cudbg_init *pdbg_init,
- int cudbg_collect_flash(struct cudbg_init *pdbg_init,
- 			struct cudbg_buffer *dbg_buff,
- 			struct cudbg_error *cudbg_err);
-+int cudbg_collect_cim_ibq_tp2(struct cudbg_init *pdbg_init,
-+			      struct cudbg_buffer *dbg_buff,
-+			      struct cudbg_error *cudbg_err);
-+int cudbg_collect_cim_ibq_tp3(struct cudbg_init *pdbg_init,
-+			      struct cudbg_buffer *dbg_buff,
-+			      struct cudbg_error *cudbg_err);
-+int cudbg_collect_cim_ibq_ipc1(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err);
-+int cudbg_collect_cim_ibq_ipc2(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err);
-+int cudbg_collect_cim_ibq_ipc3(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err);
-+int cudbg_collect_cim_ibq_ipc4(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err);
-+int cudbg_collect_cim_ibq_ipc5(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err);
-+int cudbg_collect_cim_ibq_ipc6(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err);
-+int cudbg_collect_cim_ibq_ipc7(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err);
-+int cudbg_collect_cim_obq_ipc1(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err);
-+int cudbg_collect_cim_obq_ipc2(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err);
-+int cudbg_collect_cim_obq_ipc3(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err);
-+int cudbg_collect_cim_obq_ipc4(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err);
-+int cudbg_collect_cim_obq_ipc5(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err);
-+int cudbg_collect_cim_obq_ipc6(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err);
-+int cudbg_collect_cim_obq_ipc7(struct cudbg_init *pdbg_init,
-+			       struct cudbg_buffer *dbg_buff,
-+			       struct cudbg_error *cudbg_err);
- 
- u32 cudbg_get_entity_length(struct adapter *adap, u32 entity);
- struct cudbg_entity_hdr *cudbg_get_entity_hdr(void *outbuf, int i);
- void cudbg_align_debug_buffer(struct cudbg_buffer *dbg_buff,
- 			      struct cudbg_entity_hdr *entity_hdr);
--u32 cudbg_cim_obq_size(struct adapter *padap, int qid);
--int cudbg_dump_context_size(struct adapter *padap);
-+u32 cudbg_cim_obq_size(struct adapter *padap, int qid, u8 coreid);
-+int cudbg_dump_context_size(struct adapter *padap, u8 sge_ctxt_size);
- 
- int cudbg_fill_meminfo(struct adapter *padap,
- 		       struct cudbg_meminfo *meminfo_buff);
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cudbg_lib_common.h b/drivers/net/ethernet/chelsio/cxgb4/cudbg_lib_common.h
-index 9fac777b0b24..65543ee9f5f2 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cudbg_lib_common.h
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cudbg_lib_common.h
-@@ -44,6 +44,7 @@ struct cudbg_entity_hdr {
- 	u8 reserved1[2];
- 	u32 next_ext_offset; /* pointer to next extended entity meta data */
- 	u32 reserved[5];
-+	u8 per_core_flag;    /* entity is repeated in the next record */
- };
- 
- struct cudbg_ver_hdr {
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_cudbg.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_cudbg.c
-index dd66b244466d..1ab63de30aa2 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_cudbg.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_cudbg.c
-@@ -27,8 +27,8 @@ static const struct cxgb4_collect_entity cxgb4_collect_hw_dump[] = {
- 	{ CUDBG_CIM_IBQ_TP0, cudbg_collect_cim_ibq_tp0 },
- 	{ CUDBG_CIM_IBQ_TP1, cudbg_collect_cim_ibq_tp1 },
- 	{ CUDBG_CIM_IBQ_ULP, cudbg_collect_cim_ibq_ulp },
--	{ CUDBG_CIM_IBQ_SGE0, cudbg_collect_cim_ibq_sge0 },
--	{ CUDBG_CIM_IBQ_SGE1, cudbg_collect_cim_ibq_sge1 },
-+	{ CUDBG_CIM_IBQ_SGE, cudbg_collect_cim_ibq_sge },
-+	{ CUDBG_CIM_IBQ_PCIE, cudbg_collect_cim_ibq_pcie },
- 	{ CUDBG_CIM_IBQ_NCSI, cudbg_collect_cim_ibq_ncsi },
- 	{ CUDBG_CIM_OBQ_ULP0, cudbg_collect_cim_obq_ulp0 },
- 	{ CUDBG_CIM_OBQ_ULP1, cudbg_collect_cim_obq_ulp1 },
-@@ -64,16 +64,77 @@ static const struct cxgb4_collect_entity cxgb4_collect_hw_dump[] = {
- 	{ CUDBG_UP_CIM_INDIRECT, cudbg_collect_up_cim_indirect },
- 	{ CUDBG_PBT_TABLE, cudbg_collect_pbt_tables },
- 	{ CUDBG_HMA_INDIRECT, cudbg_collect_hma_indirect },
-+	{ CUDBG_CIM_IBQ_TP2, cudbg_collect_cim_ibq_tp2 },
-+	{ CUDBG_CIM_IBQ_TP3, cudbg_collect_cim_ibq_tp3 },
-+	{ CUDBG_CIM_IBQ_IPC1, cudbg_collect_cim_ibq_ipc1 },
-+	{ CUDBG_CIM_IBQ_IPC2, cudbg_collect_cim_ibq_ipc2 },
-+	{ CUDBG_CIM_IBQ_IPC3, cudbg_collect_cim_ibq_ipc3 },
-+	{ CUDBG_CIM_IBQ_IPC4, cudbg_collect_cim_ibq_ipc4 },
-+	{ CUDBG_CIM_IBQ_IPC5, cudbg_collect_cim_ibq_ipc5 },
-+	{ CUDBG_CIM_IBQ_IPC6, cudbg_collect_cim_ibq_ipc6 },
-+	{ CUDBG_CIM_IBQ_IPC7, cudbg_collect_cim_ibq_ipc7 },
-+	{ CUDBG_CIM_OBQ_IPC1, cudbg_collect_cim_obq_ipc1 },
-+	{ CUDBG_CIM_OBQ_IPC2, cudbg_collect_cim_obq_ipc2 },
-+	{ CUDBG_CIM_OBQ_IPC3, cudbg_collect_cim_obq_ipc3 },
-+	{ CUDBG_CIM_OBQ_IPC4, cudbg_collect_cim_obq_ipc4 },
-+	{ CUDBG_CIM_OBQ_IPC5, cudbg_collect_cim_obq_ipc5 },
-+	{ CUDBG_CIM_OBQ_IPC6, cudbg_collect_cim_obq_ipc6 },
-+	{ CUDBG_CIM_OBQ_IPC7, cudbg_collect_cim_obq_ipc7 },
- };
- 
- static const struct cxgb4_collect_entity cxgb4_collect_flash_dump[] = {
- 	{ CUDBG_FLASH, cudbg_collect_flash },
- };
- 
-+/* uP core state collected again, in its own record, for every additional
-+ * uP core.  The viewer follows per_core_flag to the next record.
++/*
++ * Add an array of Debug FS files.
 + */
-+static const struct cxgb4_collect_entity cxgb4_collect_core_dump[] = {
-+	{ CUDBG_DEV_LOG, cudbg_collect_fw_devlog },
-+	{ CUDBG_CIM_LA, cudbg_collect_cim_la },
-+	{ CUDBG_CIM_QCFG, cudbg_collect_cim_qcfg },
-+	{ CUDBG_CIM_IBQ_TP0, cudbg_collect_cim_ibq_tp0 },
-+	{ CUDBG_CIM_IBQ_TP1, cudbg_collect_cim_ibq_tp1 },
-+	{ CUDBG_CIM_IBQ_TP2, cudbg_collect_cim_ibq_tp2 },
-+	{ CUDBG_CIM_IBQ_TP3, cudbg_collect_cim_ibq_tp3 },
-+	{ CUDBG_CIM_IBQ_ULP, cudbg_collect_cim_ibq_ulp },
-+	{ CUDBG_CIM_IBQ_SGE, cudbg_collect_cim_ibq_sge },
-+	{ CUDBG_CIM_IBQ_IPC1, cudbg_collect_cim_ibq_ipc1 },
-+	{ CUDBG_CIM_OBQ_ULP0, cudbg_collect_cim_obq_ulp0 },
-+	{ CUDBG_CIM_OBQ_ULP1, cudbg_collect_cim_obq_ulp1 },
-+	{ CUDBG_CIM_OBQ_ULP2, cudbg_collect_cim_obq_ulp2 },
-+	{ CUDBG_CIM_OBQ_ULP3, cudbg_collect_cim_obq_ulp3 },
-+	{ CUDBG_CIM_OBQ_SGE, cudbg_collect_cim_obq_sge },
-+	{ CUDBG_CIM_OBQ_RXQ0, cudbg_collect_obq_sge_rx_q0 },
-+	{ CUDBG_CIM_OBQ_IPC1, cudbg_collect_cim_obq_ipc1 },
++static void cxgb4_add_debugfs_files(struct adapter *adap,
++				    struct t4_linux_debugfs_entry *files,
++				    unsigned int nfiles)
++{
++	int i;
++
++	/* debugfs support is best effort */
++	for (i = 0; i < nfiles; i++)
++		add_debugfs_files(adap, adap->debugfs_root, 0, &files[i], 1);
++}
++
++int cxgb4_setup_debugfs(struct adapter *adap)
++{
++	static struct t4_linux_debugfs_entry cxgb4_debugfs_files[] = {
++		{ "blocked_fl", &blocked_fl_fops, 0600 },
++#ifdef CONFIG_CHELSIO_T4_DCB
++		{ "dcb_info", &dcb_info_debugfs_fops, 0400, 0 },
++		#endif /* CONFIG_CHELSIO_T4_DCB */
++		{ "resources", &resources_fops, 0400, 0 },
++		{ "sge_qinfo", &sge_qinfo_debugfs_fops, 0400, 0 },
++#if IS_ENABLED(CONFIG_IPV6)
++		{ "clip_tbl", &clip_tbl_fops, 0400, 0 },
++#endif
++		{ "tids", &tid_info_fops, 0400, 0 },
++		{ "trace0", &mps_trc_debugfs_fops, 0600, 0 },
++		{ "trace1", &mps_trc_debugfs_fops, 0600, 1 },
++		{ "trace2", &mps_trc_debugfs_fops, 0600, 2 },
++		{ "trace3", &mps_trc_debugfs_fops, 0600, 3 },
++		{ "l2t", &t4_l2t_fops, 0400, 0 },
++		{ "crypto", &chcr_stats_fops, 0400, 0 },
++	};
++
++	static struct t4_linux_debugfs_entry cxgb4_t7_debugfs_files[] = {
++		{ "trace4", &mps_trc_debugfs_fops, 0600, 4 },
++		{ "trace5", &mps_trc_debugfs_fops, 0600, 5 },
++		{ "trace6", &mps_trc_debugfs_fops, 0600, 6 },
++		{ "trace7", &mps_trc_debugfs_fops, 0600, 7 },
++	};
++
++	if (IS_ERR_OR_NULL(adap->debugfs_root))
++		return -1;
++
++#ifdef CONFIG_DEBUG_FS
++	t4_setup_debugfs(adap);
++#endif
++
++	cxgb4_add_debugfs_files(adap, cxgb4_debugfs_files,
++				ARRAY_SIZE(cxgb4_debugfs_files));
+ 
++	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7)
++		cxgb4_add_debugfs_files(adap, cxgb4_t7_debugfs_files,
++					ARRAY_SIZE(cxgb4_t7_debugfs_files));
+ 	return 0;
+ }
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.h b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.h
+index bc75a670b488..2642b6bc1a10 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.h
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.h
+@@ -37,7 +37,13 @@
+ 
+ #include <linux/export.h>
+ 
+-struct t4_debugfs_entry {
++struct t4_linux_debugfs_data {
++	struct adapter *adap;
++	unsigned int data;
++	unsigned char coreid;
 +};
 +
-+static bool cxgb4_cudbg_is_core_entity(u32 entity)
-+{
-+	u32 i;
++struct t4_linux_debugfs_entry {
+ 	const char *name;
+ 	const struct file_operations *ops;
+ 	umode_t mode;
+@@ -61,17 +67,18 @@ struct seq_tab *seq_open_tab(struct file *f, unsigned int rows,
+ 			     unsigned int width, unsigned int have_header,
+ 			     int (*show)(struct seq_file *seq, void *v, int i));
+ 
++void add_debugfs_files(struct adapter *adap, struct dentry *dentry,
++		       unsigned char coreid, struct t4_linux_debugfs_entry *f,
++		       unsigned int n);
++int mem_open(struct inode *inode, struct file *file);
 +
-+	for (i = 0; i < ARRAY_SIZE(cxgb4_collect_core_dump); i++)
-+		if (cxgb4_collect_core_dump[i].entity == entity)
-+			return true;
-+
-+	return false;
-+}
-+
-+static u32 cxgb4_cudbg_record_hdr_size(void)
-+{
-+	return sizeof(struct cudbg_hdr) +
-+	       sizeof(struct cudbg_entity_hdr) * CUDBG_MAX_ENTITY;
-+}
-+
-+static u32 cxgb4_cudbg_num_cores(struct adapter *adap)
-+{
-+	return clamp_t(u32, adap->params.num_up_cores, 1, MAX_UP_CORES);
-+}
-+
- u32 cxgb4_get_dump_length(struct adapter *adap, u32 flag)
+ #ifdef CONFIG_DEBUG_FS
+-int t4_setup_debugfs(struct adapter *adap);
++int cxgb4_setup_debugfs(struct adapter *adap);
+ #else
+-static inline int t4_setup_debugfs(struct adapter *adap)
++static inline int cxgb4_setup_debugfs(struct adapter *adap)
  {
- 	u32 i, entity;
--	u32 len = 0;
-+	u64 len = 0;
- 	u32 wsize;
+ 	return 0;
+ }
+ #endif
+-void add_debugfs_files(struct adapter *adap,
+-		       struct t4_debugfs_entry *files,
+-		       unsigned int nfiles);
+-int mem_open(struct inode *inode, struct file *file);
  
- 	if (flag & CXGB4_ETH_DUMP_HW) {
-@@ -93,6 +154,19 @@ u32 cxgb4_get_dump_length(struct adapter *adap, u32 flag)
- 	if (flag & CXGB4_ETH_DUMP_FLASH)
- 		len += adap->params.sf_size;
+ #endif
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
+index 155d09a4520d..df70c9b5260f 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
+@@ -7018,7 +7018,7 @@ int cxgb4_adap_probe(struct adapter *adapter)
+ 		const char *dir_name = pci_name(adapter->pdev);
  
-+	if ((flag & CXGB4_ETH_DUMP_HW) && cxgb4_cudbg_num_cores(adap) > 1) {
-+		u32 core_len = cxgb4_cudbg_record_hdr_size();
-+
-+		for (i = 0; i < ARRAY_SIZE(cxgb4_collect_core_dump); i++) {
-+			entity = cxgb4_collect_core_dump[i].entity;
-+			core_len += cudbg_get_entity_length(adap, entity);
-+		}
-+		len += (u64)core_len * (cxgb4_cudbg_num_cores(adap) - 1);
-+	}
-+
-+	/* The dump length is a u32: do not let large T7 memories wrap it */
-+	len = min_t(u64, len, U32_MAX);
-+
- 	/* If compression is enabled, a smaller destination buffer is enough */
- 	wsize = cudbg_get_workspace_size();
- 	if (wsize && len > CUDBG_DUMP_BUFF_SIZE)
-@@ -133,6 +207,7 @@ static void cxgb4_cudbg_collect_entity(struct cudbg_init *pdbg_init,
- 		entity_hdr->hdr_flags = ret;
- 		entity_hdr->sys_err = cudbg_err.sys_err;
- 		entity_hdr->sys_warn = cudbg_err.sys_warn;
-+		entity_hdr->per_core_flag = cxgb4_cudbg_is_core_entity(e->entity);
- 		total_size += entity_hdr->size;
+ 		adapter->debugfs_root = debugfs_create_dir(dir_name, cxgb4_debugfs_root);
+-		t4_setup_debugfs(adapter);
++		cxgb4_setup_debugfs(adapter);
  	}
  
-@@ -160,6 +235,47 @@ static void cudbg_free_compress_buff(struct cudbg_init *pdbg_init)
- 	vfree(pdbg_init->compress_buff);
+ 	if (is_uld(adapter))
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/l2t.c b/drivers/net/ethernet/chelsio/cxgb4/l2t.c
+index 426189d6c25a..dab34913b15c 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/l2t.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/l2t.c
+@@ -47,6 +47,7 @@
+ #include "t4fw_api.h"
+ #include "t4_regs.h"
+ #include "t4_values.h"
++#include "cxgb4_debugfs.h"
+ 
+ /* identifies sync vs async L2T_WRITE_REQs */
+ #define SYNC_WR_S    12
+@@ -425,7 +426,7 @@ struct l2t_entry *cxgb4_l2t_get(struct l2t_data *d, struct neighbour *neigh,
+ 	int hash = addr_hash(d, addr, addr_len, ifidx);
+ 
+ 	if (neigh->dev->flags & IFF_LOOPBACK)
+-		lport = netdev2pinfo(physdev)->tx_chan + 4;
++		lport = netdev2pinfo(physdev)->lport + 4;
+ 	else
+ 		lport = netdev2pinfo(physdev)->lport;
+ 
+@@ -726,10 +727,10 @@ static int l2t_seq_open(struct inode *inode, struct file *file)
+ 	int rc = seq_open(file, &l2t_seq_ops);
+ 
+ 	if (!rc) {
+-		struct adapter *adap = inode->i_private;
++		struct t4_linux_debugfs_data *d = inode->i_private;
+ 		struct seq_file *seq = file->private_data;
+ 
+-		seq->private = adap->l2t;
++		seq->private = d->adap->l2t;
+ 	}
+ 	return rc;
+ }
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/t4_hw.c b/drivers/net/ethernet/chelsio/cxgb4/t4_hw.c
+index 0ba2da178bfa..a68baa98fb3d 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/t4_hw.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/t4_hw.c
+@@ -4727,6 +4727,8 @@ void t4_cim_read_pif_la(struct adapter *adap, u32 *pif_req, u32 *pif_rsp,
+ 	int i, j;
+ 	u32 cfg, val, req, rsp;
+ 
++	/* CIM_DEBUGCFG is saved, used as the read pointer and restored */
++	mutex_lock(&adap->cim_lock);
+ 	cfg = t4_read_reg(adap, CIM_DEBUGCFG_A);
+ 	if (cfg & LADBGEN_F)
+ 		t4_write_reg(adap, CIM_DEBUGCFG_A, cfg ^ LADBGEN_F);
+@@ -4752,6 +4754,7 @@ void t4_cim_read_pif_la(struct adapter *adap, u32 *pif_req, u32 *pif_rsp,
+ 		rsp = (rsp + 2) & PILADBGRDPTR_M;
+ 	}
+ 	t4_write_reg(adap, CIM_DEBUGCFG_A, cfg);
++	mutex_unlock(&adap->cim_lock);
  }
  
-+/* Append one record per additional uP core after record 0.  Each record
-+ * has its own cudbg_hdr and entity table and holds only the per-core
-+ * entities.  Returns the total length of the appended records.
-+ */
-+static u32 cxgb4_cudbg_collect_cores(struct cudbg_init *pdbg_init,
-+				     struct cudbg_hdr *hdr0, u32 offset,
-+				     u32 size)
-+{
-+	u32 hdr_size = cxgb4_cudbg_record_hdr_size();
-+	struct adapter *adap = pdbg_init->adap;
-+	u32 start = offset;
-+	u8 coreid;
-+
-+	for (coreid = 1; coreid < cxgb4_cudbg_num_cores(adap); coreid++) {
-+		struct cudbg_buffer dbg_buff = { 0 };
-+		void *rec = (u8 *)hdr0 + offset;
-+		struct cudbg_hdr *hdr = rec;
-+		u32 rec_size = hdr_size;
-+
-+		if (size - offset < hdr_size)
-+			break;
-+
-+		memset(rec, 0, hdr_size);
-+		memcpy(hdr, hdr0, sizeof(*hdr));
-+		dbg_buff.data = rec;
-+		dbg_buff.size = size - offset;
-+		dbg_buff.offset = hdr_size;
-+
-+		pdbg_init->coreid = coreid;
-+		cxgb4_cudbg_collect_entity(pdbg_init, &dbg_buff,
-+					   cxgb4_collect_core_dump,
-+					   ARRAY_SIZE(cxgb4_collect_core_dump),
-+					   rec, &rec_size);
-+		hdr->data_len = rec_size;
-+		offset += rec_size;
-+	}
-+	pdbg_init->coreid = 0;
-+
-+	return offset - start;
-+}
-+
- int cxgb4_cudbg_collect(struct adapter *adap, void *buf, u32 *buf_size,
- 			u32 flag)
+ void t4_cim_read_ma_la(struct adapter *adap, u32 *ma_req, u32 *ma_rsp)
+@@ -4759,6 +4762,8 @@ void t4_cim_read_ma_la(struct adapter *adap, u32 *ma_req, u32 *ma_rsp)
+ 	u32 cfg;
+ 	int i, j, idx;
+ 
++	/* CIM_DEBUGCFG is saved, used as the read pointer and restored */
++	mutex_lock(&adap->cim_lock);
+ 	cfg = t4_read_reg(adap, CIM_DEBUGCFG_A);
+ 	if (cfg & LADBGEN_F)
+ 		t4_write_reg(adap, CIM_DEBUGCFG_A, cfg ^ LADBGEN_F);
+@@ -4773,6 +4778,7 @@ void t4_cim_read_ma_la(struct adapter *adap, u32 *ma_req, u32 *ma_rsp)
+ 		}
+ 	}
+ 	t4_write_reg(adap, CIM_DEBUGCFG_A, cfg);
++	mutex_unlock(&adap->cim_lock);
+ }
+ 
+ void t4_ulprx_read_la(struct adapter *adap, u32 *la_buf)
+@@ -14538,22 +14544,6 @@ int t4_read_cim_ibq_core(struct adapter *adap, u8 coreid, u32 qid, u32 *data,
+ 	return ret;
+ }
+ 
+-/*
+- *	t4_read_cim_ibq - read the contents of a CIM inbound queue
+- *	@adap: the adapter
+- *	@qid: the queue index
+- *	@data: where to store the queue contents
+- *	@n: capacity of @data in 32-bit words
+- *
+- *	Reads the contents of the selected CIM queue starting at address 0 up
+- *	to the capacity of @data.  @n must be a multiple of 4.  Returns < 0 on
+- *	error and the number of 32-bit words actually read on success.
+- */
+-int t4_read_cim_ibq(struct adapter *adap, unsigned int qid, u32 *data, size_t n)
+-{
+-	return t4_read_cim_ibq_core(adap, 0, qid, data, n);
+-}
+-
+ static int t4_read_cim_obq_data_core(struct adapter *adap, u8 coreid, u32 addr,
+ 				     u32 *data)
  {
-@@ -237,8 +353,13 @@ int cxgb4_cudbg_collect(struct adapter *adap, void *buf, u32 *buf_size,
- 					   buf,
- 					   &total_size);
+@@ -14619,22 +14609,6 @@ int t4_read_cim_obq_core(struct adapter *adap, u8 coreid, u32 qid, u32 *data,
+ 	return ret;
+ }
  
--	cudbg_free_compress_buff(&cudbg_init);
- 	cudbg_hdr->data_len = total_size;
-+
-+	if (flag & CXGB4_ETH_DUMP_HW)
-+		total_size += cxgb4_cudbg_collect_cores(&cudbg_init, cudbg_hdr,
-+							total_size, size);
-+
-+	cudbg_free_compress_buff(&cudbg_init);
- 	if (cudbg_init.compress_type != CUDBG_COMPRESSION_NONE)
- 		*buf_size = size;
- 	else
-@@ -266,8 +387,8 @@ int cxgb4_cudbg_vmcore_add_dump(struct adapter *adap)
- 	struct vmcoredd_data *data = &adap->vmcoredd;
- 	u32 len;
+-/*
+- * t4_read_cim_obq - read the contents of a CIM outbound queue
+- * @adap: the adapter
+- * @qid: the queue index
+- * @data: where to store the queue contents
+- * @n: capacity of @data in 32-bit words
+- *
+- * Reads the contents of the selected CIM queue starting at address 0 up
+- * to the capacity of @data.  @n must be a multiple of 4.  Returns < 0 on
+- * error and the number of 32-bit words actually read on success.
+- */
+-int t4_read_cim_obq(struct adapter *adap, unsigned int qid, u32 *data, size_t n)
+-{
+-	return t4_read_cim_obq_core(adap, 0, qid, data, n);
+-}
+-
+ static int __t4_cim_read_core(struct adapter *adap, u8 group, u8 coreid,
+ 			      unsigned int addr, unsigned int n,
+ 			      unsigned int *valp)
+@@ -14738,49 +14712,6 @@ static int __t4_cim_write_core(struct adapter *adap, u8 group, u8 coreid,
+ 	return ret;
+ }
  
--	len = sizeof(struct cudbg_hdr) +
--	      sizeof(struct cudbg_entity_hdr) * CUDBG_MAX_ENTITY;
-+	/* One header per uP core record; the core count is not known yet */
-+	len = cxgb4_cudbg_record_hdr_size() * MAX_UP_CORES;
- 	len += CUDBG_DUMP_BUFF_SIZE;
+-/**
+- *	t4_cim_write - write a block into CIM internal address space
+- *	@adap: the adapter
+- *	@addr: the start address within the CIM address space
+- *	@n: number of words to write
+- *	@valp: set of values to write
+- *
+- *	Writes a block of 4-byte words into the CIM intenal address space.
+- */
+-int t4_cim_write(struct adapter *adap, unsigned int addr, unsigned int n,
+-		 const unsigned int *valp)
+-{
+-	return t4_cim_write_core(adap, 0, 0, addr, n, valp);
+-}
+-
+-/**
+- *      t4_cim_write_core - write a block into CIM internal address space
+- *      of a control register group on specific core.
+- *      @adap: the adapter
+- *      @group: the control register group to select for write
+- *      @coreid: the uP coreid
+- *      @addr: the start address within the CIM address space
+- *      @n: number of words to write
+- *      @valp: set of values to write
+- *
+- *      Writes a block of 4-byte words into the CIM internal address space
+- *      of a control register @group on a specific @coreid.
+- *
+- *      Return: 0 on success, -EBUSY if the CIM host access is busy, or
+- *      a negative error code if an access times out.
+- */
+-int t4_cim_write_core(struct adapter *adap, u8 group, u8 coreid,
+-		      unsigned int addr, unsigned int n,
+-		      const unsigned int *valp)
+-{
+-	int ret;
+-
+-	mutex_lock(&adap->cim_lock);
+-	ret = __t4_cim_write_core(adap, group, coreid, addr, n, valp);
+-	mutex_unlock(&adap->cim_lock);
+-	return ret;
+-}
+-
+ static int __t4_cim_read_la_core(struct adapter *adap, u8 coreid,
+ 				 u32 *la_buf, u32 *wrptr)
+ {
+@@ -14853,21 +14784,6 @@ static int __t4_cim_read_la_core(struct adapter *adap, u8 coreid,
+ 	return ret;
+ }
  
- 	data->size = len;
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/t4_hw.h b/drivers/net/ethernet/chelsio/cxgb4/t4_hw.h
-index 13c56fedfc5c..6f45f68e4299 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/t4_hw.h
-+++ b/drivers/net/ethernet/chelsio/cxgb4/t4_hw.h
-@@ -80,6 +80,7 @@ enum ctxt_type {
- 	CTXT_INGRESS,
- 	CTXT_FLM,
- 	CTXT_CNM,
-+	CTXT_MAX,
- };
- 
- enum {
+-/**
+- *	t4_cim_read_la - read CIM LA capture buffer
+- *	@adap: the adapter
+- *	@la_buf: where to store the LA data
+- *	@wrptr: the HW write pointer within the capture buffer
+- *
+- *	Reads the contents of the CIM LA buffer with the most recent entry at
+- *	the end	of the returned data and with the entry at @wrptr first.
+- *	We try to leave the LA in the running state we find it in.
+- */
+-int t4_cim_read_la(struct adapter *adap, u32 *la_buf, unsigned int *wrptr)
+-{
+-	return t4_cim_read_la_core(adap, 0, la_buf, wrptr);
+-}
+-
+ /**
+  *	t4_cim_read_la_core - read CIM LA capture buffer on specific core
+  *	@adap: the adapter
 diff --git a/drivers/net/ethernet/chelsio/cxgb4/t4_regs.h b/drivers/net/ethernet/chelsio/cxgb4/t4_regs.h
-index 137d4e3c204e..4032bbf6a8bf 100644
+index 4032bbf6a8bf..5b71556be7e3 100644
 --- a/drivers/net/ethernet/chelsio/cxgb4/t4_regs.h
 +++ b/drivers/net/ethernet/chelsio/cxgb4/t4_regs.h
-@@ -1811,6 +1811,10 @@
- #define T7_EDRAM0_SIZE_M    0xffffU
- #define T7_EDRAM0_SIZE_G(x) (((x) >> T7_EDRAM0_SIZE_S) & T7_EDRAM0_SIZE_M)
+@@ -1911,6 +1911,10 @@
+ #define EXT_MEM0_ENABLE_V(x) ((x) << EXT_MEM0_ENABLE_S)
+ #define EXT_MEM0_ENABLE_F    EXT_MEM0_ENABLE_V(1U)
  
-+#define T7_EDRAM0_BASE_S    16
-+#define T7_EDRAM0_BASE_M    0xffffU
-+#define T7_EDRAM0_BASE_G(x) (((x) >> T7_EDRAM0_BASE_S) & T7_EDRAM0_BASE_M)
++#define MC_SPLIT_S    6
++#define MC_SPLIT_V(x) ((x) << MC_SPLIT_S)
++#define MC_SPLIT_F    MC_SPLIT_V(1U)
 +
- #define MA_EDRAM1_BAR_A 0x77c4
+ #define MA_INT_ENABLE_A 0x77dc
+ #define MA_INT_CAUSE_A	0x77e0
  
- #define EDRAM1_BASE_S    16
-@@ -1821,6 +1825,14 @@
- #define EDRAM1_SIZE_M    0xfffU
- #define EDRAM1_SIZE_G(x) (((x) >> EDRAM1_SIZE_S) & EDRAM1_SIZE_M)
+@@ -4869,6 +4873,7 @@
+ #define T7_MPS_TRC_FILTER_MATCH_CTL_A_A 0xa460
+ #define T7_MPS_TRC_FILTER_MATCH_CTL_B_A 0xa480
+ #define T7_MPS_T5_TRC_RSS_CONTROL_A 0xa434
++#define T7_MPS_TRC_FILTER0_RSS_CONTROL_A 0xa3f4
  
-+#define T7_EDRAM1_SIZE_S    0
-+#define T7_EDRAM1_SIZE_M    0xffffU
-+#define T7_EDRAM1_SIZE_G(x) (((x) >> T7_EDRAM1_SIZE_S) & T7_EDRAM1_SIZE_M)
-+
-+#define T7_EDRAM1_BASE_S    16
-+#define T7_EDRAM1_BASE_M    0xffffU
-+#define T7_EDRAM1_BASE_G(x) (((x) >> T7_EDRAM1_BASE_S) & T7_EDRAM1_BASE_M)
-+
- #define MA_EXT_MEMORY_BAR_A 0x77c8
+ #define TFMINPKTSIZE_S    16
+ #define TFMINPKTSIZE_M    0x1ffU
+@@ -8602,4 +8607,8 @@
+ #define T7_UP_OBQ_0_SHADOW_RDADDR_A 0x600
+ #define T7_UP_OBQ_0_SHADOW_REALADDR_A 0x704
  
- #define EXT_MEM_BASE_S    16
-@@ -1845,6 +1857,24 @@
- #define EXT_MEM1_SIZE_M    0xfffU
- #define EXT_MEM1_SIZE_G(x) (((x) >> EXT_MEM1_SIZE_S) & EXT_MEM1_SIZE_M)
- 
-+#define T7_EXT_MEM1_SIZE_S    0
-+#define T7_EXT_MEM1_SIZE_M    0xffffU
-+#define T7_EXT_MEM1_SIZE_G(x) (((x) >> T7_EXT_MEM1_SIZE_S) & T7_EXT_MEM1_SIZE_M)
-+
-+#define T7_EXT_MEM1_BASE_S    16
-+#define T7_EXT_MEM1_BASE_M    0xffffU
-+#define T7_EXT_MEM1_BASE_G(x) (((x) >> T7_EXT_MEM1_BASE_S) & T7_EXT_MEM1_BASE_M)
-+
-+#define MA_HOST_MEMORY_BAR_A 0x77cc
-+
-+#define HMATARGETBASE_S    16
-+#define HMATARGETBASE_M    0xffffU
-+#define HMATARGETBASE_G(x) (((x) >> HMATARGETBASE_S) & HMATARGETBASE_M)
-+
-+#define T7_HMA_SIZE_S    0
-+#define T7_HMA_SIZE_M    0xffffU
-+#define T7_HMA_SIZE_G(x) (((x) >> T7_HMA_SIZE_S) & T7_HMA_SIZE_M)
-+
- #define MA_EXT_MEMORY0_BAR_A 0x77c8
- 
- #define EXT_MEM0_SIZE_S    0
-@@ -1855,6 +1885,10 @@
- #define T7_EXT_MEM0_SIZE_M    0xffffU
- #define T7_EXT_MEM0_SIZE_G(x) (((x) >> T7_EXT_MEM0_SIZE_S) & T7_EXT_MEM0_SIZE_M)
- 
-+#define T7_EXT_MEM0_BASE_S    16
-+#define T7_EXT_MEM0_BASE_M    0xffffU
-+#define T7_EXT_MEM0_BASE_G(x) (((x) >> T7_EXT_MEM0_BASE_S) & T7_EXT_MEM0_BASE_M)
-+
- #define MA_TARGET_MEM_ENABLE_A 0x77d8
- 
- #define EXT_MEM_ENABLE_S    2
-@@ -1935,6 +1969,9 @@
- #define ARB4_PAR_RDQUEUE_ERROR_V(x) ((x) << ARB4_PAR_RDQUEUE_ERROR_S)
- #define ARB4_PAR_RDQUEUE_ERROR_F    ARB4_PAR_RDQUEUE_ERROR_V(1U)
- 
-+#define MA_LOCAL_DEBUG_CFG_A 0x78f8
-+#define MA_LOCAL_DEBUG_PERF_CFG_A 0x7914
-+
- #define MA_WRITE_TIMEOUT_ERROR_ENABLE_A 0x78d4
- #define MA_WRITE_TIMEOUT_ERROR_STATUS_A 0x78d8
- #define MA_READ_TIMEOUT_ERROR_ENABLE_A 0x78dc
-@@ -6033,6 +6070,12 @@
- #define MPS_CLS_TCAM_X_L(idx) (MPS_CLS_TCAM_X_L_A + (idx) * 16)
- #define NUM_MPS_CLS_TCAM_X_L_INSTANCES 512
- 
-+#define T7_CTLTCAMSEL_S    26
-+#define T7_CTLTCAMSEL_V(x) ((x) << T7_CTLTCAMSEL_S)
-+
-+#define T7_1_CTLTCAMINDEX_S    17
-+#define T7_1_CTLTCAMINDEX_V(x) ((x) << T7_1_CTLTCAMINDEX_S)
-+
- #define MPS_CLS_SRAM_L_A 0xe000
- 
- #define T6_MULTILISTEN0_S    26
-@@ -6899,6 +6942,10 @@
- 
- #define ULP_RX_TDDP_PSZ_A 0x19178
- 
-+#define MPS_CLS_TCAM0_RDATA1_REQ_ID1_A 0xf020
-+#define MPS_CLS_TCAM0_RDATA0_REQ_ID1_A 0xf01c
-+#define MPS_CLS_TCAM0_RDATA2_REQ_ID1_A 0xf024
-+
- /* registers for module SF */
- #define SF_DATA_A 0x193f8
- #define SF_OP_A 0x193fc
-@@ -7892,6 +7939,16 @@
- 
- #define NUM_MPS_T5_CLS_SRAM_L_INSTANCES 512
- 
-+#define MPS_T5_CLS_SRAM_L_A 0xe000
-+#define MPS_T5_CLS_SRAM_H_A 0xe004
-+
-+#define SRAMWRN_S    31
-+#define SRAMWRN_V(x) ((x) << SRAMWRN_S)
-+
-+#define SRAMINDEX_S    16
-+#define SRAMINDEX_M    0x7ffU
-+#define SRAMINDEX_V(x) ((x) << SRAMINDEX_S)
-+
- #define T5_PORT0_BASE 0x30000
- #define T5_PORT_STRIDE 0x4000
- #define T5_PORT_BASE(idx) (T5_PORT0_BASE + (idx) * T5_PORT_STRIDE)
-@@ -8510,6 +8567,9 @@
- #define QUENUMSELECT_S    0
- #define QUENUMSELECT_V(x) ((x) << QUENUMSELECT_S)
- 
-+/* registers for module HMA */
-+#define HMA_LOCAL_DEBUG_CFG_A 0x51320
-+
- #define HMA_INT_ENABLE_A 0x51304
- #define HMA_INT_CAUSE_A 0x51308
- 
-@@ -8537,4 +8597,9 @@
- #define MAMST_INT_CAUSE_V(x) ((x) << MAMST_INT_CAUSE_S)
- #define MAMST_INT_CAUSE_F    MAMST_INT_CAUSE_V(1U)
- 
-+/* registers for module UP */
-+#define T7_UP_IBQ_0_SHADOW_RDADDR_A 0x400
-+#define T7_UP_OBQ_0_SHADOW_RDADDR_A 0x600
-+#define T7_UP_OBQ_0_SHADOW_REALADDR_A 0x704
++#define T7_QUEREMFLITS_S    0
++#define T7_QUEREMFLITS_M    0xfffU
++#define T7_QUEREMFLITS_G(x) (((x) >> T7_QUEREMFLITS_S) & T7_QUEREMFLITS_M)
 +
  #endif /* __T4_REGS_H */
 -- 
