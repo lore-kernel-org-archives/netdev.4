@@ -1,49 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797638407;
-	b=euDm2PWxT3X6M0bLVGLDU30UZhZJ4+b9aT5a5CagPmTxeMsuCSykeCW/T7SiPobqUcAc
-	 TGJT2c73biTNG427lTj0j7EJAHlNGR9LRwCLjpxLgId7N/B9Km97qycT8IPteuegkAZW2
-	 5Q5ThZuQQUd6zJW9EqzI6eh/dgQQw9Gc0p0i6kVaWGNFUgaMEL0EYV/6eWlZQvhOcQMKo
-	 z+bZT3VuaWofHlHqIyNu/WrOReiWzHlyx6Qi5M7UD9jlwng1aRCe+3VR2GD4DKrA8Dpe2
-	 yW4x0ZE5pI7lAH20g/Ek0bwpn9DekVZvYPvdrn2T35iQbVS1XFJu+RFU4tRKmbmnX5w==
+	t=1797638835;
+	b=Bw+Xj3h790uE0MQwyudPJ4ni8Hm2eBXY1TYVY1i4ft1vMgUzDFrNL/zZcktvlDmtt6Qa
+	 ZBhsEOiigA9vqOnoPeZrSG1/yBhjn4qdfNnZQkC8hwHsmONVfLT2k+drMx+MTrBELcsio
+	 6gf2qBs3x9v1lgE8y+OF4Cw3Jqig01AwDuieajPFxDgQAA7QumxIa9AwBjRrSA8pFI4Bz
+	 zBGEk80EgolRT9oOQ8yZ3/RuRgHca3sgxoLh3n7ZSdZF73G4oOoJmoa/DJU9+0gcYdO6L
+	 4IeJJryR1MgcPxQG63xH+6l3rpYR2HeHoPzSZnochAhSrbHZVRvsGWp1YmPB4UTnG2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797638407;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=o0TxwuKyuVCIxGAWdQH1Og2sa2pACbYfXDTcMUH8xig=;
-	b=bfWNO85qDvhfsmJHvMMwmJmA6snUi4/J4fG9TfysbqaFIcdubOGAweyaQ+L2k5XjWS7k
-	 94wvAqAO5ug4GPgVY1tzOeGjBV03Ifz7UInoOLOuwgZkPpSdMu5sjhhYvHNHQwxPedYgM
-	 h+32rPhuSTZOjUvc8ORdUaIzo2qB4u4YVe7MjVPh9oKuByGRNYj8k6IStxIWcnbb63vUr
-	 apklCugloSqcyllblAz/ciqD4YSPcad7zpRchbWB8IF2C8vJ3CGDD9JWvYkmrwfLH0nJq
-	 cp9fDQ06XSTl9CPk0MOC6lmiOqnaSBZmDO4JSOV0vS+t9VFX075PKno6rPU83UV9hgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797638835;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=DKBPng20XqBJ5lQpj+8THViku4GOildt3KzpPoOM3rY=;
+	b=KTWfs/xG0Hodt7Z91LwoXnujCDqzaVz1AFnnH7p91eouIFWXJ2vezBupu7Lazh0bFuq/
+	 MYphfXc8OCUEGlH7Te1W+8Ci0lXGQ4qX6m/0MXJFzNlDt8Z9a+b0JMYmfS6QHz0aQr7ZE
+	 Ne6SoNDBxLPaGvjWEZYMLMztP0LNCjPH6hLZBSbCDJ1u0hG22BIqUYNPCParInVPlF2Bk
+	 zmTohJEBHQuoF2kDs7DEmjgVZ/s8RGZxRfHzKlk6w1ui97A5/NTWkBUTcsgbdcT+L74e0
+	 c0QhvLEJQK8kxFj7LlSfDEFAwCiGtrzakG1/ehjr9qlHrQ9rBw251K/4mtITwWIipVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QPp944VM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdTxm2mA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48063606A32D;
-	Sat, 19 Dec 2026 00:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D62FA606A32D
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 00:07:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QPp944VM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDFB01F000DA;
-	Sat, 19 Dec 2026 00:00:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdTxm2mA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25EE21F000D9;
+	Sat, 19 Dec 2026 00:07:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797638406;
-	bh=o0TxwuKyuVCIxGAWdQH1Og2sa2pACbYfXDTcMUH8xig=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=QPp944VMACaaf4VhkYQZm7alwuTvSvga5DLOb/7Nsv/FnvUhm8B1INYmWdLZkIA3h
-	 N11PXIWWEBodkUrliksgUeAGvmz9TK8lH6lvcn61fSy1KY5RSRnK+XiXB253nzyZcB
-	 xyfMLBKMNLnXrZjL40O5GV8IXeCY4LXH4zIKWHcWd/VbgZIAqwjn5FNXtukMigiX5P
-	 BeCzSunrbwp5zYamRv5wGS78oXT299XpIaJVRak5yq6XctRpFGsLsaQyJDnZ9Hveou
-	 AM1Vi5Tl6TPTBiXB3ZswC7XHZQHwZgdX3Sds3oigwJ6SJvs2LXPWcnnw+KCK8QxWYA
-	 GD4t4ZOIIjYAA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACC6F39301A8;
-	Sat, 19 Dec 2026 00:00:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797638835;
+	bh=DKBPng20XqBJ5lQpj+8THViku4GOildt3KzpPoOM3rY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=IdTxm2mAwx4F3/TTw/4d0sUbFhg2Zd7eqkQnZThTry01yPbxsgvKJ6TqpOAWd+Qwe
+	 LQ16Y12X5CfW6hiAYKFVLg2cb2SpXdr708Lynf6p7KULjok/GPiSLMwvHLS2jGO2hk
+	 /mvSt5Nt8bGH7FUdlB/AL8AayHII2QJkS3n+lqYQPZxVJRHfjOstsM37BOkkPlLgfA
+	 xn+OXW2BTz9tV6hKQe/3G4X6sbeAwOSYZWpJHJmSrMa996Y2ARN6N34TwQ+LB2TWlV
+	 xDa2WOQyJhnqZ3/ZQwlm4ZFiJiNnchr9BuJZQRVWhANdnJ4qt3jwdHJvHF5aUsndbO
+	 9LmP7Q3YOGSBA==
+Date: Fri, 18 Dec 2026 16:07:14 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Christian Marangi <ansuelsmth@gmail.com>,
+ Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ kernel@collabora.com, netdev@vger.kernel.org
+Subject: Re: [PATCH net v2 09/11] net: phy: as21xxx: Restore the LED events
+ reset by the firmware
+Message-ID: <20261218160714.1930de3b@kernel.org>
+In-Reply-To: <210f5205-6a68-445c-8ea7-5c70629eefcd@collabora.com>
+References: <20261209-as21xxx-fixes-v2-0-a867366a7806@collabora.com>
+	<20261209-as21xxx-fixes-v2-9-a867366a7806@collabora.com>
+	<ee2c72ab-41ca-4213-a37b-5e3c069c32ac@lunn.ch>
+	<210f5205-6a68-445c-8ea7-5c70629eefcd@collabora.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,48 +65,21 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH mptcp-next] selftests: mptcp: sockopt: mask ECN bits when
- comparing IP_TOS
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179763840525.2044710.15936450550841072680.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 00:00:05 +0000
-References: <20261209075124.1872326-1-xiangzao@linux.alibaba.com>
-In-Reply-To: <20261209075124.1872326-1-xiangzao@linux.alibaba.com>
-To: Yuanhe Shu <xiangzao@linux.alibaba.com>
-Cc: matttbe@kernel.org, martineau@kernel.org, geliang@kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, shuah@kernel.org, fw@strlen.de,
- netdev@vger.kernel.org, mptcp@lists.linux.dev,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello:
-
-This patch was applied to netdev/net-next.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Wed,  9 Dec 2026 15:51:24 +0800 you wrote:
-> test_ip_tos_sockopt() sets a random DSCP value (rand() & 0xfc) with
-> setsockopt(IP_TOS) and expects getsockopt(IP_TOS) to return the same
-> byte. For SOCK_STREAM sockets __ip_sock_set_tos() preserves the ECN
-> bits already held by the socket.
+On Wed, 9 Dec 2026 19:52:39 +0200 Cristian Ciocaltea wrote:
+> >> Fixes: 830877d89edc ("net: phy: Add support for Aeonsemi AS21xxx PHYs")
+> >> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>  
+> > 
+> > We are getting into the territory of net-next. You say this is a
+> > prerequisites for doing autoneg over IPC. So this seems like a new
+> > feature, not a fix.  
 > 
-> mptcp_init_sock() marks the meta socket ECT through mptcp_ca_reset()
-> -> tcp_assign_congestion_control() whenever the default congestion
-> control sets TCP_CONG_NEEDS_ECN. That path does not consult
-> net.ipv4.tcp_ecn. The returned TOS then carries ECN bits that were not
-> part of the input, and the full-byte comparison fails:
-> 
-> [...]
+> Doing autoneg over IPC in the following patch was the only approach that was
+> effective.  Regardless, we can move this to net-next.
 
-Here is the summary with links:
-  - [mptcp-next] selftests: mptcp: sockopt: mask ECN bits when comparing IP_TOS
-    https://git.kernel.org/netdev/net-next/c/04af09fcb802
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+I'm trying to quickly wrap up our v7.5 PR so I'm going to apply first 8
+patches now. Not immediately obvious to me whether AI bot replies to
+patches 10 and 11 can be ignored and don't have the time to investigate
+myself :(
