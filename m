@@ -1,66 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797712836;
-	b=Y7saZkY5NWx4m59Qy1/qOFgSFnzqN2TS+JCysaAyBnlVhQm+VwUVK3UsAO1/J+FKRwYA
-	 xVD/U9X8vcAl6Qr4PQB6DpEC7Y7s8KSGpKYN/YEXFwRfgN0mVdYfVxWFnRIrk1u0qn7jq
-	 caf09YLZpbmQLl1mkmbmoV3FbTb8EluxgHA7yUP1/69GfO4PGtKswlVtUCGNgRELCgkEw
-	 tmZ11U2ugsA7iBhByiWQiixXZNMc72mb1nyUwFdB1OaTXGnbzoZIs3FPMLLp9mY66JiRo
-	 6/oFUdHTWCdCK6R7Hixo9hnS+2c6TRsEi0pdMP6XP80kEUQ71ZidSliTMXVZGtObOtQ==
+	t=1797713285;
+	b=2Aw8yGjM1/YCR0RG1RfqRyXg6THehvQrQRqpLKENojHangLBFen1cFtJHIqXCOTKk4Tu
+	 EPJ/jFyeEM7AHFhVi7+lPBYWZGMwlClPslBHhvddgZboDXFlAZ3PogO5BK7XkYg4/jg+N
+	 Ax655t0ntqzCNwYAtGumLKPle2R8NQkFdlZ2JbdboMUPKTV85CNY8xwFWkYGHWkP/37zm
+	 Fg0r/bXjK+JklC+IJIllwfaVM/eAZj3LA50uLB3ijgxVRqtF9kmJdX0KMIKc4KPyfu5QT
+	 Y7iGFlNd40PvgrotD2lJuGYjvOfbC+YdFqlGtb37JEVLFwLH9COgv7SAYcW0+Mg42Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797712836;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797713285;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=sP15RWU2QMifh/QqelDw+fklqVMQ6NGsYFFRoGTyQ5U=;
-	b=MivJIvQqGFUikLzu0DagU3VOejCm1g6cPp/Agk5HrynsvuBZ8xLEe5p+16310DtKnPoo
-	 sc9rwb50QrR+KPEV78BhDGDuIS1kHiBVrK9WXVkcJ5+xVkB0+dvNZ6l64m+3DQfk2kF3q
-	 wSC0m4FIt/kzhWWFzwe9xgNdiypayH1PJTwo+CL8TEb1r732SOzTpDMMl63p49UZaeYdj
-	 PBdJpB/h03stXmKfMxr68KMBagD79BwnxQZ26Mxyp6q9GzfkW9CF2B/eOY4RINvJwd3Jx
-	 OzQGlyVkcleIx6COzptOngM0DaU48ExnEf7mm2J1L8fg9hWwOq3XQkUG4C4MgpagT0w==
+	bh=Dn8Ukgz6H6BtfsqUYOqkQ5jRwBwXguE8+qSo+0ABQi0=;
+	b=cEi4/A4tByC5MPQjcF/st7Ftkmne3QoywNxalbT2OmGPNxBsqaQ8tqItb0Y/KPVjHMT8
+	 FIgwh/A+G28E5WWTUv5hgUH0k/wma4D9U9kVvzPkCCxkk1BPswKXe4kcjW84V0ikdGB7x
+	 t7OYxKScHFm8KLYGhSk6u/QKuE19uAOuhWB+5d0f+1ieKS4t3lJm0oPOWasN4Dak6BRd6
+	 axW2XkpdksFQO2Bktj/d36BHoBSdBRpX/nP5wzQZD/q2GjfpfmexwXKa3Vt5jmcu4jevG
+	 M771wENrQ/RZ35pp1RuwMX5abE6MOVDvAJ8K3TFufMyoqB7VmKtcqk6njjq6D1CXjIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwAecsGv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eUvAHZUb;
+	arc=none smtp.remote-ip=209.85.222.198
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03033606A32F;
-	Sat, 19 Dec 2026 20:40:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E28606A334
+	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 20:48:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1E28606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwAecsGv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A77C61F000D9;
-	Sat, 19 Dec 2026 20:40:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797712835;
-	bh=sP15RWU2QMifh/QqelDw+fklqVMQ6NGsYFFRoGTyQ5U=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=XwAecsGvTKvngR47X+709HpVUSOSiJlIohBFJDCQAIPRJtmyxZkbzcnP+P4ouoyA+
-	 XpIaHR/VOVt2WKgynontuzIQt6XbZOVS7hnqKJvfZvfhPjGmdwcnfrc0lSVRY40+k7
-	 4gs8nJdGZTyusjNLJu+o9WSHNSi1Riv8hUU1kBwQaH/lT6lf1bEVeW0vosWVP72x9S
-	 M/+zds21HizITAdbz7mMsk71Cv4hld7UVw8h60VkHb52OOvYBFJOwzOiLSqCzaH83N
-	 k0aaVzl36Q5iyy6sEjzrpSyLSHC/w18+2/kUqXFJ4vhefCeqQrS7KPz2eZ4KUHNGWW
-	 6oM6f+8usE9mw==
-Date: Sat, 19 Dec 2026 12:40:34 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: valentin <valentin@devling.xyz>
-Cc: Daniel Borkmann <daniel@iogearbox.net>, Nikolay Aleksandrov
- <razor@blackwall.org>, Alexei Starovoitov <ast@kernel.org>,
- bpf@vger.kernel.org, netdev@vger.kernel.org, Andrii Nakryiko
- <andrii@kernel.org>, Martin KaFai Lau <martin.lau@linux.dev>, Eduard
- Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev
- <sdf@fomichev.me>, Song Liu <song@kernel.org>, Yonghong Song
- <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
- <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, "David S .
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Andrew Lunn
- <andrew+netdev@lunn.ch>, Willem de Bruijn <willemb@google.com>, Jesper
- Dangaard Brouer <hawk@kernel.org>, Qi Wu <shijing.wuqi@linux.alibaba.com>
-Subject: Re: [PATCH bpf-next 0/3] bpf: Fewer and shorter RCU waits for tcx
- and netkit
-Message-ID: <20261219124034.4a994f81@kernel.org>
-In-Reply-To: <20261213215709.286145-1-valentin@devling.xyz>
-References: <20261213215709.286145-1-valentin@devling.xyz>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eUvAHZUb
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9531f865af0so7133085a.2
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 12:48:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797713284; x=1798318084; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Dn8Ukgz6H6BtfsqUYOqkQ5jRwBwXguE8+qSo+0ABQi0=;
+        b=eUvAHZUb10b0fBBblKypEfSZZVuojDrSXvqBR1vEG8RaQxRiJwZm/MXdyCP9gyMpGU
+         toDu0JQY3qyX4X57rgzgF0l0PDQNt775PEnCQiB8xDESYp38cL2tcYnkqriN/LwdQcPo
+         jr6okr0Yu9EWO9W07y1Rarh/D9pQemcflSyIZ/yRsLtApbpCQSARmD6veX/ddVzcMZ/C
+         D6EZ63w3kHmSJAiePl0eTOlvAD0d6aQY4UK16w274kL+zZYCPvxLBobblU3iuM5We98j
+         /tq+7jdCmNMudMa7JJiEUT6fdJd2gktkQrh1z77H3Ym4LxUEUPIazkElTpY2z6WDJ/jm
+         Gzvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797713284; x=1798318084;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Dn8Ukgz6H6BtfsqUYOqkQ5jRwBwXguE8+qSo+0ABQi0=;
+        b=Y5MloJcshEebSp1TGNpidkXraSH0T4IYhbFA3dzM0rjQlf/s6pzHDZOK4VFNME+aDg
+         Dwil8qW0aUteRHVzH6PhXQsbeXW7Sen6lG3Tc8Oj/9BVjh6MVqQbj+20zPJoigraDt5L
+         SucQsvx7cke3lTzH4jKnWBLSp5c8F9+nnQNpzR6sEC23WSHftUq1T5L/DsPADCoyIfCN
+         j2M/jnclT7Ub6G8I+IdqCiwRODXDrDKdcH6peOPA47ToZxCVYfL8Mu+on3S2Pf9vmxsA
+         qhmE2OPb2Esl9gGJH++lwKFO4pv2J0ayhZA0AFQborwVveDiMobqhTkd5KRwIpsVpLYG
+         m4PQ==
+X-Forwarded-Encrypted: i=1; AL+hErEmGmwN1bn5IV5+OeUNuMeNiqgm9W6H4V6u/p8DW1E1J0K3XPblif/F6fBaPfpCiahOPnxeJSA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6HE5KtXsKIeIalrUvd9BnTpK1+rIogzs8WD7v+mky/v3Zzsnd
+	+V2QxwAqA3N5vlDnSf5T61sB1UoG6QMlYLWXgS/k/CuvMUsHCCMukDQ8Y1EtZnZJXAT0vtds/3S
+	UqPOLk7OiCg==
+X-Received: from qkip16.prod.google.com ([2002:a05:620a:22f0:b0:94b:5166:8327])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:6301:20b0:93c:6534:d04d
+ with SMTP id af79cd13be357-951ddbabed6mr326274585a.35.1797713283460; Sat, 19
+ Dec 2026 12:48:03 -0800 (PST)
+Date: Sat, 19 Dec 2026 15:48:02 -0500
+In-Reply-To: <179746647810.3147.4254481929577127743@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,14 +79,275 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261213081138.2237272-1-flashhhhha@gmail.com> <179746647810.3147.4254481929577127743@kernel.org>
+Message-ID: <willemb.256c4de5afa9@google.com>
+Subject: Re: [PATCH net-next] inet: frags: charge reassembly queues to the
+ netns memory cgroup
+From: Willem de Bruijn <willemb@google.com>
+To: netdev-bot+sashiko@kernel.org, flashhhhha@gmail.com
+Cc: edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	davem@davemloft.net, dsahern@kernel.org, idosch@nvidia.com, 
+	willemb@google.com, horms@kernel.org, fw@strlen.de, hannes@cmpxchg.org, 
+	mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, 
+	muchun.song@linux.dev, netdev@vger.kernel.org, 
+	netfilter-devel@vger.kernel.org, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, 13 Dec 2026 22:57:06 +0100 valentin wrote:
->  drivers/net/netkit.c | 7 +++++--
->  include/net/tcx.h    | 2 +-
+netdev-bot+sashiko@ wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+>=20
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 2 =C2=B7 Low: 1
+>=20
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>=20
+> - [Medium] Legitimate fragmented traffic can be dropped when the netns
+>   memcg is at memory.max only because of reclaimable page cache.
+> - [Medium] Any host that can send packets to a netns, including remote
+>   hosts, can now put unreclaimable memory into a memcg that does not=E2=
+=80=A6
+> - [Low] Drops caused by the new memcg limit are indistinguishable from
+>   malformed-datagram failures.
+>=20
+> --
+>=20
+> inet: frags: charge reassembly queues to the netns memory cgroup
+>=20
+> This patch charges the memory held by IP fragment reassembly queues
+> (fqdir->mem) to the memory cgroup of struct net, and keeps an obj_cgroup
+> reference in the fqdir. New queues and queued fragments are charged with
+> GFP_NOWAIT and dropped when the charge fails. Memory added during
+> reassembly is force charged with GFP_ATOMIC.
+>=20
+> > diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
+> > index f809ba8b5f7d2..cd1a25abcd4fc 100644
+> > --- a/net/ipv4/inet_fragment.c
+> > +++ b/net/ipv4/inet_fragment.c
+>=20
+> [ ... ]
+>=20
+> > @@ -102,6 +104,84 @@ const u8 ip_frag_ecn_table[16] =3D {
+> >  };
+> >  EXPORT_SYMBOL(ip_frag_ecn_table);
+> > =20
+> > +#ifdef CONFIG_MEMCG
+> > +/* Queued fragments are orphaned, and might have been sent by someone =
+else.
+> > + * Charge the memory of the queues of a netns to the memory cgroup whi=
+ch
+> > + * struct net is charged to, i.e. the one of the task which created th=
+e
+> > + * netns, so that raising the per netns limits does not let the netns =
+use
+> > + * memory outside of this cgroup. Do not use the current task: fqdir_i=
+nit()
+> > + * also runs when a module registers its pernet operations, for all th=
+e
+> > + * existing netns, in the context of the task loading the module.
+> > + */
+> > +static void fqdir_memcg_init(struct fqdir *fqdir)
+> > +{
+> > +	struct obj_cgroup *objcg =3D NULL;
+> > +	struct mem_cgroup *memcg, *old;
+> > +
+> > +	if (!memcg_kmem_online() || net_eq(fqdir->net, &init_net))
+> > +		return;
+> > +
+> > +	rcu_read_lock();
+> > +	memcg =3D mem_cgroup_from_virt(fqdir->net);
+>=20
+> [Severity: Medium]
+> Can remote senders now put unreclaimable memory into a cgroup that has
+> nothing to do with them?
+>=20
+> struct net comes from net_cachep, which net_ns_init() creates with
+> SLAB_ACCOUNT. That means this lookup returns the cgroup of whichever task
+> created the netns:
+>=20
+> net/core/net_namespace.c:net_ns_init() {
+>     ...
+> 	net_cachep =3D kmem_cache_create("net_namespace", sizeof(struct net),
+> 					SMP_CACHE_BYTES,
+> 					SLAB_PANIC|SLAB_ACCOUNT, NULL);
+>     ...
+> }
+>=20
+> Every queue created in inet_frag_alloc() and every fragment linked in
+> inet_frag_queue_insert() is then charged to that objcg. Both happen only
+> because packets were received. The only bounds are fqdir->high_thresh
+> (4 MiB per fqdir by default, unbounded if the userns owner raises it) and
+> a reassembly timeout that the sender can keep refreshing.
+>=20
+> In the usual case, a flood of incomplete fragments can hold up to the sum
+> of high_thresh over ipv4, ipv6 and nf_conntrack ipv6 inside the
+> container's budget. This memory has no shrinker. The container's own
+> GFP_KERNEL allocations then have to reclaim other memory or hit memcg OOM=
+.
+>=20
+> Some runtime daemons create the pod netns from their own process (for
+> example a CRI runtime). In that case the queues of every tenant are
+> charged to the daemon's cgroup, e.g. containerd.service. Before this patc=
+h
+> that memory was not charged to any memcg.
+>=20
+> If that cgroup or one of its ancestors is limited (for example by an
+> enforced system-reserved), could traffic to many pods push the daemon
+> into reclaim or memcg OOM?
+>=20
+> The commit message says:
+>=20
+>     When a daemon creates the netns on behalf of a container, the queues
+>     are charged to the daemon's cgroup, as struct net already is.
+>=20
+> struct net and the other per-netns objects are bounded and cannot be
+> grown remotely, but fragment memory can. Should the commit message
+> mention this difference?
+>=20
+> > +	for (; memcg && !mem_cgroup_is_root(memcg);
+> > +	     memcg =3D parent_mem_cgroup(memcg)) {
+>=20
+> [ ... ]
+>=20
+> > @@ -372,9 +456,14 @@ static struct inet_frag_queue *inet_frag_alloc(str=
+uct fqdir *fqdir,
+> >  {
+> >  	struct inet_frag_queue *q;
+> > =20
+> > +	if (!frag_memcg_charge(fqdir, f->qsize, GFP_NOWAIT))
+> > +		return NULL;
+> > +
+>=20
+> [Severity: Medium]
+> Can this drop legitimate fragmented traffic when the cgroup is at
+> memory.max only because of reclaimable page cache?
+>=20
+> GFP_NOWAIT has neither __GFP_DIRECT_RECLAIM nor __GFP_HIGH. Once
+> page_counter_try_charge() fails, try_charge_memcg() goes straight to
+> nomem and returns -ENOMEM. It does no reclaim and queues no async
+> reclaim:
+>=20
+> mm/memcontrol.c:try_charge_memcg() {
+>     ...
+> 	if (!gfpflags_allow_blocking(gfp_mask))
+> 		goto nomem;
+>     ...
+> nomem:
+> 	...
+> 	if (!(gfp_mask & (__GFP_NOFAIL | __GFP_HIGH))) {
+> 		ret =3D -ENOMEM;
+> 		goto out;
+> 	}
+>     ...
+> }
+>=20
+> A container doing file IO usually sits at memory.max, full of reclaimable
+> page cache. For such a container, the queue charge here and the
+> per-fragment charges in inet_frag_queue_insert() only succeed when
+> consume_obj_stock() or consume_stock() find bytes or pages already in the
+> receiving CPU's per-cpu stock. Otherwise the queue is not created, or the
+> fragment gets IPFRAG_NOMEM, and the datagram is lost.
+>=20
+> Whether that happens depends on which CPU last charged the memcg, on
+> RSS/RPS spreading, and on other memcgs evicting the stock.
+>=20
+> The notes below the --- say that refusing the charges at memory.max
+> dropped 5-10% of the datagrams in this same page cache case. The "no
+> loss" result reported for that case seems to depend on the per-cpu stock
+> leakage, which the commit message only describes as weaker enforcement.
+>=20
+> The existing socket code behaves differently. mem_cgroup_sk_charge() uses
+> gfp_memcg_charge():
+>=20
+> include/net/sock.h:gfp_memcg_charge() {
+> 	return in_softirq() ? GFP_ATOMIC : GFP_KERNEL;
+> }
+>=20
+> In softirq, socket RX memory is force charged and pressure is applied
+> afterwards. The packet is not refused.
+>=20
+> Should the commit message at least say that containers at memory.max can
+> lose fragmented UDP, DNS or tunnel traffic this way?
+>=20
+> >  	q =3D kmem_cache_zalloc(f->frags_cachep, GFP_ATOMIC);
+> > -	if (!q)
+> > +	if (!q) {
+>=20
+> [ ... ]
+>=20
+> > @@ -471,13 +570,17 @@ int inet_frag_queue_insert(struct inet_frag_queue=
+ *q, struct sk_buff *skb,
+> >  	 * Duplicates, however, should be ignored (i.e. skb dropped, but the
+> >  	 * queue/fragments kept for later reassembly).
+> >  	 */
+> > -	if (!last)
+> > +	if (!last) {
+> > +		if (!frag_memcg_charge_skb(q, skb))
+> > +			return IPFRAG_NOMEM;
+>=20
+> [Severity: Low]
+> Can drops caused by the new memcg limit be told apart from drops of
+> malformed datagrams?
+>=20
+> ip_frag_queue() only special-cases IPFRAG_DUP. IPFRAG_NOMEM therefore
+> falls through to discard_qp, and the skb is freed with the default
+> SKB_DROP_REASON_NOT_SPECIFIED. Overlap, too-big and mixed-secpath errors
+> get the same reason:
+>=20
+> net/ipv4/ip_fragment.c:ip_frag_queue() {
+>     ...
+> insert_error:
+> 	if (err =3D=3D IPFRAG_DUP) {
+> 		SKB_DR_SET(reason, DUP_FRAG);
+> 		err =3D -EINVAL;
+> 		goto err;
+> 	}
+> 	...
+> discard_qp:
+> 	inet_frag_kill(&qp->q, refs);
+> 	__IP_INC_STATS(net, IPSTATS_MIB_REASMFAILS);
+> err:
+> 	kfree_skb_reason(skb, reason);
+>     ...
+> }
+>=20
+> ip6_frag_queue() in net/ipv6/reassembly.c follows the same pattern.
+>=20
+> The new-queue path has the same gap. When frag_memcg_charge() fails in
+> inet_frag_alloc(), inet_frag_create() returns NULL without setting
+> *reason, and ip_defrag() frees the skb as NOT_SPECIFIED.
+>=20
+> Killing the queue on IPFRAG_NOMEM is described in the commit message, and
+> nf_ct_frag6_queue() does the same. lowpan_frag_queue() only frees the skb
+> for all insertion errors, and that predates this patch. What remains is
+> the drop reason.
+>=20
+> The existing per-netns limit in inet_frag_find() reports
+> SKB_DROP_REASON_FRAG_MEM_LIMIT. Could the memcg failures use that reason,
+> or a new one?
+>=20
+> >  		fragrun_create(q, skb);  /* First fragment. */
+> > -	else if (FRAG_CB(last)->ip_defrag_offset + last->len < end) {
+> > +	} else if (FRAG_CB(last)->ip_defrag_offset + last->len < end) {
+>=20
+> [ ... ]
+>=20
+> --=20
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261213081138.2237272-1-flashhhhha%40gmail.com
 
-FWIW
+Both medium points look valid.
 
-Acked-by: Jakub Kicinski <kuba@kernel.org>
+The series also does not apply to net-next currently.
+
+Please address or respond to these medium comments and rebase.
+
+pw-bot: cr
