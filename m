@@ -1,68 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797642537;
-	b=nJOfi51skTb/MeuHyYPwUS7vMRhbO5InYINk61dyNESrKxvXaK8hdTQeM2/12ZWKy3gB
-	 ggxzRVQTXJnDJV6zUpeVTPVhGRz1WcxtA7+K+5HYuTb0QGRS11xYPYrQAG2vyKxOrVVq+
-	 e2La6OavEDXBtYLqs0aPwrvoWk4LPj+K7GZ8NiDqO1X53WHu6k4KxNtUnTYw7Lw3USpYX
-	 8dZF1lOQ6Ecyyi1mEgrkn1rBO5+muZ/sTPj2QMLW+T/MSAi5xtQs0A6WNXFc94WQk+vG7
-	 AqaDF9ZYUH+zaKfPeEo+NStPYU0zZ7p+WxxTGrqgjdgFwtHSURdR3b+lK1GuvoxZtkg==
+	t=1797642606;
+	b=hxfda1eWJ0E4GU3udSfOpxm6geh04q7KnvXlivJi+ue5uLZlEt9zNIj4UM0+GuPkzjMh
+	 Y0KKrXP6ShvbuwRTjmvkQ3o1zvTM4Hl+eu8G13TREvSkPj8AnzH952srEhiRDK4rY3c1E
+	 9HH3WEFrXaXJDIMa6FgMhmpE2B0h+chA2g8sntEJrQNcjHIXOvIBEGs9nYkrxoK3y4d3f
+	 E/BytC0jtt8teJld7j1vFmMgEzq9DGns2CY9UvVRMh54m3RHcojXx3T5QnLiFo1QKzGhf
+	 vMCSRfq0XNyn8mMC+SBcV6hXDjO/UmoL/HkB1JumQ+dLYQYh3CIkcFG+VUH3C8iPkaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642537;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=T7yxiAX73xwIzSzc28FU50A+mCCITORXtMRtWo6J0qm+aUWAc4Ve5+hSuXSXGQPHslwD
-	 G3QKWeWKx+UGwj1yRPrcf8JTWC5Et4fGzUWdRBDNx2yt3KOye5KjJozseGtgOOT0yZ5bV
-	 ihZoeuHNBjxrqPTTnjUO6loWwN3+Qu2qiv/Wbz4ksw5O6cKOVU7+fNruEfc7XwQhP35uG
-	 iZMnCti3lMQeBoW6v3ge5ZTrOLh+QiiGQtjkQq5VnhJV9tczAXA/8WUBH1LWEQoi0S+Om
-	 X0DNpiRYNYwGBLOJJUJTxqMKCGVtoaOlzNyXmneFwprE1ywuOU1rQSegY9zfTztZekg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642606;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=b3AeE/Ncqw3+2IzoRR1tQHCgv9AQW0bMp1idvZyS7zg=;
+	b=L+TEzIt2Eh9qVgYBL03xhGyDxWzGcD3TFir/370bmflz6WFUgyFzJNIvO0JBcRi4Lzp6
+	 0ijhcWd7/Z21yYpjIvd1MummwYp07WWFB/ekhgzHeDCDqD1+F9F3gnM7lQ6E2XMOu5bTA
+	 3Z56xdvpVZoGI0iX9U3k2vRUTc1pZfctH42gD2r/P5rRMXmqzlq4o9DPMQsisrelELb6t
+	 ySb6b67ZQCmF0+QQGRuyj7tCmDjB7ygWl3vntE8gDH/zDGTAdx5mrasTiB5ZSFcr7PYl0
+	 zxeS07v62ga/lAGwIV7+oLG3+faUURkTd61v2Aj/emDi3MMD4mant97A9M6cKROEd4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAKiojoq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6DkVCJb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3103606A333;
-	Sat, 19 Dec 2026 01:08:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B44606A332;
+	Sat, 19 Dec 2026 01:10:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAKiojoq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BDDE1F000D9;
-	Sat, 19 Dec 2026 01:08:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6DkVCJb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B52351F000DD;
+	Sat, 19 Dec 2026 01:10:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797642536;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AAKiojoq+fbOVqNB9w0B/2/LF9GgezokVq9KcTFJoLDEk2R84MJHUQEYTsKwEv+rh
-	 xK5n8MJ+X7AWLSCqpntjDBcAxYe5HzfPg0ESPZ1T/xrHjKjvcHx+UrPHI4nrL+jJq4
-	 lDQIfi7nHYsb3IL1Qyd/eBuUVh3OgQ0z4VdOzDWTMJvqT4w/hbgDgi7HAyGktnuLFM
-	 qcJuruGUp7B3zp0quZPyar/+Gk1as4b0vM+YkDef8SOC2zRfgfqIYKItTaLSZZ2Gtt
-	 A8MtNro0KdKAIH9F2zul7D9I2POGkRupC6X4NfW78mV+PR9+WIM0DK/JgQE43sEwim
-	 7Jt+EgP/lU0MQ==
-From: netdev-bot+sinfo@kernel.org
-To: hexlabsecurity@proton.me
-Cc: "David S. Miller" <davem@davemloft.net>,
- Sidraya Jayagond <sidraya@linux.ibm.com>,
- Mahanta Jambigi <mjambigi@linux.ibm.com>,
- Willem de Bruijn <willemb@google.com>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Eric Dumazet <edumazet@kernel.org>,
- Dust Li <dust.li@linux.alibaba.com>, "D. Wythe" <alibuda@linux.alibaba.com>,
- Hidayath Khan <hidayath@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>,
- linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org,
- netdev@vger.kernel.org, Guangguan Wang <guangguan.wang@linux.alibaba.com>,
- linux-s390@vger.kernel.org, Wenjia Zhang <wenjia@linux.ibm.com>,
- Ursula Braun <ubraun@linux.ibm.com>, Simon Horman <horms@kernel.org>,
- Wen Gu <guwen@linux.alibaba.com>, Stefan Raspl <raspl@linux.ibm.com>
-Subject: 
- Re: [PATCH net v2] net/smc: keep the read of the urgent byte inside the RMB
-Date: Sat, 19 Dec 2026 01:08:55 +0000
-Message-ID: <179764253502.382735.5884614039441093690@kernel.org>
-In-Reply-To: <20261218-b4-disp-04cf85a6-v2-1-95ccd669d291@proton.me>
-References: <20261218-b4-disp-04cf85a6-v2-1-95ccd669d291@proton.me>
-Auto-Submitted: auto-generated
+	s=k20260515; t=1797642605;
+	bh=b3AeE/Ncqw3+2IzoRR1tQHCgv9AQW0bMp1idvZyS7zg=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=L6DkVCJbwWAoGjTjUUiPVfM5wti/nCyGrYnHbChwXUDzrVGr1MfwSw3efZaBtUIGR
+	 mbLQYxWNjM2MxB3cDp+h12n8xzDDJrEOHEDCa+lHRCLKCQqbuQGNVWVLZVrs6y9qNU
+	 IGQohAbfHM+AKYWxqxPWoZkblsXdFd9T49kne5e8eKo3Vqx221814GjpC/CxJK9YPH
+	 a7L0xM2qH9e+Mqlt84uhVgR9aC+rYyoS7BOf2Z4pywOZ61kfqreJDNhNQWZVCZONJ2
+	 tYw8qEDAHBRMSG6lcV+37I/5SdHltqBTL4p9pGgPpkjH6kc36WYxi/8i3+109VjhO0
+	 R6POYlrGLKmRg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACC9A39301AA;
+	Sat, 19 Dec 2026 01:10:05 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,22 +53,49 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v3] net: wwan: core: don't expose ports before their
+ driver
+ is ready
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179764260450.2068621.3675309070125198940.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 01:10:04 +0000
+References: <20261210-wwan-port-ready-v3-1-4ae398d98bc1@oss.qualcomm.com>
+In-Reply-To: <20261210-wwan-port-ready-v3-1-4ae398d98bc1@oss.qualcomm.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: ryazanov.s.a@gmail.com, johannes@sipsolutions.net, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ stephan@gerhold.net, chandrashekar.devegowda@intel.com,
+ haijun.liu@mediatek.com, ricardo.martinez@linux.intel.com,
+ gregkh@linuxfoundation.org, netdev@vger.kernel.org,
+ linux-remoteproc@vger.kernel.org, linux-usb@vger.kernel.org,
+ stable@vger.kernel.org, sashiko-bot@kernel.org, matthias.bgg@gmail.com,
+ angelogioacchino.delregno@collabora.com, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
 
-Hi!
+Hello:
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+This patch was applied to netdev/net-next.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+On Thu, 10 Dec 2026 16:59:19 +0100 you wrote:
+> Since it was added, wwan_create_port() registers the port device, so the
+> port can be opened and started before the function returns. Port drivers
+> only store the returned port pointer after that, and their RX and TX
+> completion paths read it from that field. A port opened in this window
+> can complete a transfer while the field is still NULL, e.g. in
+> mhi_wwan_ctrl:
+> 
+> [...]
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Here is the summary with links:
+  - [v3] net: wwan: core: don't expose ports before their driver is ready
+    https://git.kernel.org/netdev/net-next/c/30c32ed49bb6
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+You are awesome, thank you!
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
