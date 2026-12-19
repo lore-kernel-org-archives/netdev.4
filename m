@@ -1,102 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797642846;
-	b=qHQa4vzNbusFzYWLHKW8V6rqSu7KeygiBAPN6B0I7ROaBnjBf7i7UStJQ+ZlGrwwU3Cg
-	 5i5S3lARNT0/yYkiYy9Cvegyi7IUAZQ7LHDL/5cYVieeX/zVJVfJt1XglXb7GCr2prKtb
-	 tLvj161dScL5FrGmgqgtInVGDsNopjD3zNRYeg9CPToyQAFDATmT/H6XAXsLy9TW3biUi
-	 gMEJx8g3JwA00vTgcK6wY6UDe7CK7nhL3CPN2eGdiP/4PTWG0omPSB4U00OKuZZagHmyI
-	 S2LR2XHe6fkoIwK/Yc9V8UBjNprRRja1YH1i0olcV0Adpb/dTKLnwBHwKaSO6AcfqnQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642846;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=pAO02CXV0NzBr1e7DVItKclHFNSMmud1Wz/+feiJUic=;
-	b=X7FExQ/uIjUEdbYcr+8Hg2kDZ6L3ZUXUa8F5W5xKrVN7uCuDYd4gJug9C1ASXuOoiyGS
-	 9t4nZubl91qlaoT+FSlJZnpBMRWMy3H08vHBbRhCN4XD0J4NQ7zLyGfDshZo7k/T/CzwU
-	 0uqGXQ5vdVEDDCnvG6OemerPgN0QbzaBzpChok6MFayBcc+weE2tTUYEp5W/J9zIeBmKa
-	 /i83O7oY2I2dRE+0MyA5xgyzjMXsJNErGwUKvs13CNw5VZDhlotYb0z94oyZUJOokqnNn
-	 h2fsS7Dj2WCWpTWAa4fcSjqDxiS+z+GMIhxF2CyYqwO4WGmsBGTqDwEdHqR9gTILzxQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gAicVbdJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.171
-Received: from mail-vk1-f171.google.com (mail-vk1-f171.google.com [209.85.221.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=59.120.207.196
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797643544;
+	b=DUvC15YkdsaEqvIPG0QqV8aqV8RegXcG/48iAKfEesGgS+v1+v099dzPZcjHvFF5gGDT
+	 eX8EROaVn7TpekF//ic6OqTPqPLc2O6bGiEUI+FOQiSwW6yUBFNx9Er3bKaIsJpLAIurK
+	 23V47kn5JnpDBPQEufF/pwl6ji6d2bcvtCkcx7Jew4Au1cgvzwnpI6FtqJ1p/Cp7H9QGt
+	 jh2O4tJE65OhdKjK1k4v085VA9xJGlYxoBpOo1LW/kl6ABbW9Vz9whw9Q2CaQkFzQ+tb9
+	 pZw9o+hcLBvl4PUV8mLBCpCOKklDHmAGyb5KMmMSFnpbcPWopiPSXhSLbjqu32DtS9g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797643544;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:X-UUID:X-CID-P-RULE:
+	 X-CID-O-INFO:X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:
+	 X-UUID:Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-originating-ip:x-tm-as-product-ver:x-tm-as-result:
+	 x-tmase-matchedrid:x-tm-as-user-approved-sender:
+	 x-tm-as-user-blocked-sender:x-tmase-result:x-tmase-version:
+	 x-tm-snts-smtp:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=VYz0S6xAH7AJcGD8jpEAabHyyY1SfvjMAPo9WS+1a3Y=;
+	b=KHIq2A+k0z6BEufZV6tHkqLrmJFha0U2hHHganWYragS7/ZZtvlEEtHPfyrpXFXN61D4
+	 o9FazlMRENDcpVlo/TvB7NhiIWoCsTGf1duhJ5Ingu53OEgVzq4C6SX4iHyy6sPyepR25
+	 fsCdpHUcgxJK/bClLJHuo3uQUTxMPQO76bdWJUBYakL2GXN+ZM07eZUN8PVmDiZecIm8J
+	 iAX5wct1chnNeA/3RtoolKzomvoTXykCffFvkeyTLaC3lOhyINNsd2Ub3+V2xgtDxoXHT
+	 tPzUc6n48lJ6RXPES+z8SnWmDvuzTta6gfHidTexDEf7xVKYwMNzUjN8xzbVVN9fZiA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=compal.com;
+	spf=pass smtp.mailfrom=compal.com;
+	arc=none smtp.remote-ip=59.120.207.196
+Received: from tpecef22.compal.com (exmail3.compal.com [59.120.207.196])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69016606A32E
-	for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 01:14:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69016606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gAicVbdJ
-Received: by mail-vk1-f171.google.com with SMTP id 71dfb90a1353d-5f1cecbcc5dso292916e0c.0
-        for <netdev@vger.kernel.org>; Fri, 18 Dec 2026 17:14:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797642845; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LLrD7/0Xrozt2YD9SOg3VG+nE1RZNP1yAWSJVV8dAM75RYhMEpi6RkHjiSxDtkUNnF
-         IkjiOLOYfieSrCj4vXE2dgGE37Bob7Ma47ndZsJXA04E1loniuoYHMkzJ28jDcNpcLu5
-         xyGW2Mt7RQRhnANx3gezhKzhM6b4I6YmkiJRvEQVukOGsDyQKlaUoCuhM4dwlWCC5QDM
-         SeraOgsx6/+8Py5jHiBzcrtSLIGAiaPt03jAlkK9cGQdX0Zj/cItcr2IypMpfN4Oa2K2
-         6PEl0D3cHPBIPgjA7+SL44ykyQrhF6Sxub2tBATrQAPHiu1Bh64BTe5BYGQyEd+2ix9w
-         IIgw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=pAO02CXV0NzBr1e7DVItKclHFNSMmud1Wz/+feiJUic=;
-        fh=Itqym6jXIaopcq/RF83sYcNffFH6W3AmbNvQxg6Q0qc=;
-        b=bYXLyeRVpU8CGvMvFMwWL+C3j5Mc6F0FCbtThbka0RhHwPJuHqCj96wJ1lJLAvip5H
-         4Z9tDZAt3JFjt+D7I+HnmHoue5fOhOJJ98hikRrqs4HFSzhX8D80oOdaWUwmeDO+2tnl
-         pCW9hpzkVAOYBqp1OwH1jpeOKzbGGSivEh0+kHHPYSR5JLDZcRp6ACJQ1bUqfJ6xSrQo
-         3cgEI4C4Iub/5OLBm4Wf/ybLtXHI0B6niefONn/ReunDVEtL1jKntyljfdBjaQhrR9N9
-         XB/TVemB1jPnqFe4keCOLfY6rabBzTqSxEM6EiIy6lPS5eVdavZU+aY6rIRwYfzbKMu9
-         GhuA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797642845; x=1798247645; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pAO02CXV0NzBr1e7DVItKclHFNSMmud1Wz/+feiJUic=;
-        b=gAicVbdJkVOaGT9B9JtQN/z4KO+Wbt4f5SR7ML9Frf3kUlo1FdyauxHGexVMj8xP3q
-         UU+AaYJtg3S30zA8+jjsWZyz8xxncDJ8wtBnrn+uCBBoloaQLBGtMsK8m1ooJeUk6dFT
-         /JGl7w2nRIrJUJIRKoCgCx+cft5ru7DeWpod/UFaJihwa5qEGoYgVyj+cJJzLSnMLO3z
-         NpvNcrSKVrbkuAanTClgbtGljI0gnvyi6p4JBKYsMkmtmcI9FMOCm7wtLL+dMZpA82dR
-         nknCBtRhTZuVABYSNpr0c70d+YFXItfK7qqzI/oeZGu197BPwzUiNtVljQy5vlDyLKiI
-         6dTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797642845; x=1798247645;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pAO02CXV0NzBr1e7DVItKclHFNSMmud1Wz/+feiJUic=;
-        b=hk/KCBMWabA37TmEEkJG4+t8CM2T+pOied67eJnIzaTxopdoGRBrp54Ok/XK74+N2v
-         1wHLIVSKQlhtsN0rGOVZJxF8PYIugbocRk7r9Vh8M10F2+objK354Pl2jyEZPyWGvBJT
-         jTCWwb6FAvi3HZjJ6PA9UJJvHVyDVh/0+CoPEdotbF8JqCtegm2XNnE1E24exYCVZUCS
-         43fLcXuOfnfUyXLIVAoGMo0CQaIg1tcVI/RgREiIG0u6K+dtckQZ9Y8QqIllkE0nFl9j
-         dJ1BHQqtJUW1B0hqGjwqrTgBZt0oca+ZGtn5+AFnAhUzlbkosXFI6M/kzUIJ7xZAzgFv
-         9fMA==
-X-Forwarded-Encrypted: i=1; AL+hErG0tICz7Br6jaE/qbclX9Ajw1i1BY6yjdXCpi0d2mfvzSYUpRVEGcZ9epPBkLP/YDrDfB6RoZQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpgKFzNKAxr5+GVHmqQjVGhMR2l3RSt9f4/rD9tZoe5v3yLupX
-	BLYmv71zCiZlZJKjohROB8Cjef1aovyeT0qwO+a4Q6xrDA0AimPo1eNRLS16geqGqXsNMbRAJJh
-	WyXoI8cLhu22O9EyaOp3JCCJM1MY626Y=
-X-Gm-Gg: AZFdTZfUL6dt+DFFg1kVYmzNkO5P3gu7dL7F2eKW/gFoh3+FH5ZkDZsDmVxYSDPRyBl
-	CPREJ9jX7euc/QpcxmZd/WKp60/Lb+yLP/PMD7MGE+P3Ot7Om/D5vESPsOVu6Iduax7OexLawWv
-	PM+lpisI81fJAnl7ynPRyTpMQca/qk2RF2udnSll2yNNxLeuna/8fA3hVaUnZPJicsUBG2Xhgk5
-	xKxn5KWtteTRSk213+4z7rlkFvYWpzFpY3JdnmSCn1BFvqNd0SH/dXXkzPOdSPfJP0bxk/g1khO
-	2yQ9ct4EOnsMKgf+bvZV6dDXVYJI6ROClZv7ofC5oBPlmVdLhZNq3NnpF4Ougdou5YFOpcmcu1U
-	Ao3CgWLWgYaz/Zgc11Fe4dsZ5bQpoToZsGH9LWbSbDk/5zhfzhlNQfnybvx559oiRRYcRBWwGB7
-	nB1t5Kgt3/8XN+DaZs8ymDssy00DNvTqo8G8+y5v7kCq7mLhU6CbRmkc7ilpORvd8F3eqDtFXhV
-	Hqe53kzguOZjQ4gEFxxqWO9iQX3hQ9HeB2xlqVglELR/1yv7aO8
-X-Received: by 2002:a05:6102:292a:b0:7dd:8c0b:ba05 with SMTP id
- ada2fe7eead31-7dd908c41b7mr94284137.32.1797642845292; Fri, 18 Dec 2026
- 17:14:05 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9F29606A32D;
+	Sat, 19 Dec 2026 01:25:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9F29606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=compal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=compal.com
+X-UUID: 18a0605cfb4b11f1a87c2323a98e90a4-20261219
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.20,REQID:0ef30812-6888-4b1c-9931-d05173aeb2e6,IP:0,U
+	RL:0,TC:0,Content:8,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:8
+X-CID-META: VersionHash:291e20b,CLOUDID:1071945d-015b-4567-a751-877975c3a545,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|160|836|865|888|898,TC
+	:-5,Content:4|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,
+	QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0
+	,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 18a0605cfb4b11f1a87c2323a98e90a4-20261219
+Received: from sdmg11.sdbg.compal.com [(10.113.168.9)] by tpecef22.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 2097441025; Sat, 19 Dec 2026 09:25:37 +0800
+X-UUID: 170c48e6fb4b11f1907ca11d1ee29896-20261219
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.15,REQID:c7383fe7-fdf0-4728-9d99-a75132fb25bd,IP:0,U
+	RL:0,TC:0,Content:8,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:8
+X-CID-META: VersionHash:e276073,CLOUDID:ef70945d-015b-4567-a751-877975c3a545,B
+	ulkID:nil,BulkQuantity:0,Recheck:0,SF:80|81|82|83|102|110|111|160|836|865|
+	888|898,TC:-5,Content:4|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0
+	,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,B
+	RR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 170c48e6fb4b11f1907ca11d1ee29896-20261219
+Received: from sdbmbx12.tpe.compalcomm.com [(10.113.2.136)] by sdmg11.sdbg.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Compal Mail Service with TLSv1.2 ECDHE-RSA-AES256-SHA 256/256)
+	with ESMTP id 294989204; Sat, 19 Dec 2026 09:25:35 +0800
+Received: from SDBMBX13.tpe.compalcomm.com (10.113.2.137) by
+ SDBMBX12.tpe.compalcomm.com (10.113.2.136) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA) id 15.2.2562.58;
+ Sat, 19 Dec 2026 09:25:33 +0800
+Received: from SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207]) by
+ SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207%11]) with mapi id
+ 15.02.2562.058; Sat, 19 Dec 2026 09:25:33 +0800
+From: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+CC: Sergey Ryazanov <ryazanov.s.a@gmail.com>, Johannes Berg
+	<johannes@sipsolutions.net>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Wen-Zhi Huang <wen-zhi.huang@mediatek.com>, Shi-Wei Yeh
+	<shi-wei.yeh@mediatek.com>, Minano Tseng <Minano.tseng@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	"Yu. Robert (GSM)" <robert_yu@compal.com>, "Chang. Jeff (GSM)"
+	<Jeff_Chang@compal.com>, Eric Dumazet <edumazet@kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
+	<linux-doc@vger.kernel.org>
+Subject: Re: [PATCH net-next v15 5/6] net: wwan: t9xx: Add FSM thread
+Thread-Topic: [PATCH net-next v15 5/6] net: wwan: t9xx: Add FSM thread
+Thread-Index: AQHdj1fXMRbGeR8rZEKFIg45kUcvwA==
+Date: Sat, 19 Dec 2026 01:25:33 +0000
+Message-ID: <4e54025ee70546f39babd5004ef03f1c@compal.com>
+References: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com>
+ <20261209-t9xx_driver_v1-v15-5-14d1ca382e75@compal.com>,<CAFEp6-0n2EZFjyZEqiZgXGNARJYdyNHKto0-y5aPRDPFsawG7A@mail.gmail.com>
+In-Reply-To: <CAFEp6-0n2EZFjyZEqiZgXGNARJYdyNHKto0-y5aPRDPFsawG7A@mail.gmail.com>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-tm-as-product-ver: SMEX-14.0.0.3239-9.1.2019-30390.003
+x-tm-as-result: No-10--16.674900-8.000000
+x-tmase-matchedrid: Sx6Z8sZ1/uwuv++HU7VXryRFbfQbCufdN0X64jGy2dZa78hB0x+Gafm6
+	7EKzKVWWHe/Upp/4ecRWx+lQLjBH24dBoDXHz1XDbSejuH+Mi13XvIoYXRYB//JgeLgc7Ld81ce
+	Cw4FpPpxbAuDCdcVqK57Q3w3hnTf7Ywef5ftd8uGR56oPlJMEz/7PK9VtALVRLZI5AxSlq/tWe/
+	UTGfVMWKsazu5EVGQPqwe7HwIedywBLl2cytNh0D0a7hCWhLg9vZc1RlmploCNYN8w7dbL+QJmk
+	j1SAkweoli4ZoiOHT/uW6lJEClulnxICyjuOwjnizfBJLTC23DpAuB7xNymfQ==
+x-tm-as-user-approved-sender: No
+x-tm-as-user-blocked-sender: No
+x-tmase-result: 10--16.674900-8.000000
+x-tmase-version: SMEX-14.0.0.3239-9.1.2019-30390.003
+x-tm-snts-smtp: 2BCB264B16D11103B0DCCEEF530CA828DD2685A9B4B290D6E7C2DE44A82C9E7D2000:8
+Content-Type: text/plain; charset="big5"
+Content-Transfer-Encoding: base64
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,88 +135,23 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-submit-acx00-phy-stats-v1-v7-0-d32bb6de5669@gmail.com>
- <20261210-submit-acx00-phy-stats-v1-v7-2-d32bb6de5669@gmail.com>
- <2d96ae6c-8e91-43b0-9a20-1d5887273737@lunn.ch> <20261218165645.3d0311dc@kernel.org>
-In-Reply-To: <20261218165645.3d0311dc@kernel.org>
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 18 Dec 2026 18:13:54 -0700
-X-Gm-Features: Aa3M54qcrg_K2lAoYY2As__-EMNVO8InXFt6vvWXNYYxQkOZ-txpBJRYf6NsvpA
-Message-ID: <CADvTj4oP5Qn2OBghSo2B9+3hQvXqLGc48r=BUSWfzinY61M=xQ@mail.gmail.com>
-Subject: Re: [PATCH net-next v7 2/3] ethtool: document PHY-dependent receive
- counter coverage
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
-	Russell King <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Oleksij Rempel <o.rempel@pengutronix.de>, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 5:56=E2=80=AFPM Jakub Kicinski <kuba@kernel.org> wr=
-ote:
->
-> On Wed, 16 Dec 2026 14:23:35 +0100 Andrew Lunn wrote:
-> > On Thu, Dec 10, 2026 at 05:17:56PM -0700, James Hilliard wrote:
-> > > A PHY can count a frame with a bad FCS in its receive frame, byte and
-> > > error counters. In particular, a frame error count does not tell us h=
-ow
-> > > many bytes were in the damaged frames. Describing both rx_packets and
-> > > rx_bytes as successful traffic implies a guarantee that these hardwar=
-e
-> > > counters cannot provide directly.
-> > >
-> > > Document that RxFrames and RxOctets may include errored traffic and t=
-hat
-> > > RxErrors can overlap RxFrames. This also covers PHYs that count only
-> > > successful frames, without changing the values their drivers report.
-> > >
-> > > Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-> >
-> > Reviewed-by: Andrew Lunn <andrew@lunn.ch>
->
-> "may or may not" sort of definitions are pretty useless for the
-> consumers IMHO. The commit message talks about how hard it
-> is to subtract bad bytes, but the documentation now adds:
->
->   +Do not assume that adding ``RxErrors`` to ``RxFrames`` gives a total.
->
-> So frames.. AFAICT there was some back and forth on this topic (why not
-> subtract errors in drivers which need it), but I think we swung too far
-> back.
-
-So, doing subtraction like this is somewhat complicated when
-it comes to correctly handling edge cases, the values are polled
-separately which makes things somewhat complex as you don't
-really get an atomic snapshot of both values at the same time.
-
-We can do subtractions for frame counters but not byte counters,
-in fact it's AFAIU entirely impossible to do for the byte counters
-since the hardware does not report error bytes.
-
-Since these are likely rarely used diagnostics I think it's probably
-good enough to just report them more or less as-is from the PHY
-registers.
-
-> In my mind the definition of "success packets/bytes" should
-> be what was passed to the next layer.
-
-From my analysis, that isn't possible with this hardware as there
-are frames which affect the PHY counters but appear impossible
-to forward to the MAC.
-
-> If we truly can't do the
-> math that's fine, let's add a small asterisk. But let's _try_
-> to have consistent definition across the devices.
-
-I mean, we can't do it with bytes on this hardware since the PHY
-hardware does not report error byte counts, and we know the
-bytes it counts include frames that increment the error frame
-counter.
-
-I'm guessing precise behavior will vary a bit in practice between
-hardware so a looser definition is probably the most practical
-option.
+T24gU2F0LCBEZWMgMTksIDIwMjYgYXQgMTI6NDUgQU0sIExvaWMgUG91bGFpbg0KPGxvaWMucG91
+bGFpbkBvc3MucXVhbGNvbW0uY29tPiB3cm90ZToNCj4NCj4gVGhlIGNvbW1pdCBtZXNzYWdlIGlz
+IHVudXN1YWxseSBkZXRhaWxlZCBhYm91dCBpbXBsZW1lbnRhdGlvbiBkZXRhaWxzLA0KPiBmYWls
+dXJlIHNjZW5hcmlvcywgYW5kIGxpbWl0YXRpb25zLiBNb3N0IG9mIHRoZXNlIGRldGFpbHMgYmVs
+b25nIGluDQo+IHRoZSBjb2RlIHJhdGhlciB0aGFuIHRoZSBjb21taXQgbWVzc2FnZS4gUGxlYXNl
+IGtlZXAgdGhlIGNvbW1pdA0KPiBtZXNzYWdlIGNvbmNpc2UgYW5kIGZvY3VzZWQgb24gZXhwbGFp
+bmluZyB0aGUgcHVycG9zZSBhbmQgaGlnaC1sZXZlbA0KPiBjaGFuZ2VzIG9mIHRoZSBwYXRjaC4g
+SW4gaXRzIGN1cnJlbnQgZm9ybSwgaXQgcmVhZHMgbW9yZSBsaWtlIGFuDQo+IGFnZ3JlZ2F0aW9u
+IG9mIExMTS1nZW5lcmF0ZWQgYW5hbHlzaXMuDQo+DQo+IFJlZ2FyZHMsDQo+IExvaWMNCg0KU29y
+cnksIEkgYW0gc3RpbGwgZ2V0dGluZyB1c2VkIHRvIHdvcmtpbmcgd2l0aCBTYXNoaWtvLg0KDQpJ
+bml0aWFsbHksIEkgd2FudGVkIFNhc2hpa28gdG8gcmVhZCB0aGUgY29tbWl0IG1lc3NhZ2Ugc28g
+dGhhdCBpdCBjb3VsZA0Kd2FpdmUgY2VydGFpbiBmYWxzZS1wb3NpdGl2ZSBjb25jZXJucy4gSG93
+ZXZlciwgc3RhcnRpbmcgZnJvbSBWMTQsIEkNCmxlYXJuZWQgdGhhdCB0aGUgYXBwcm9wcmlhdGUg
+d2F5IHRvIHByb3ZpZGUgdGhpcyBpbmZvcm1hdGlvbiBpcyB0byBwdXQNCml0IGluIHRoZSAiU2Fz
+aGlrbywgZG8gbm90IHJlcG9ydCBhbnkgb2YgdGhlIGZvbGxvd2luZyBjb25jZXJuczoiDQpzZWN0
+aW9uLg0KDQpJIGFzc3VtZSBJIHNob3VsZCBhZGRyZXNzIHRoaXMgaW4gVjE2IGJ5IG1vdmluZyBh
+bGwgdGhlIGluZm9ybWF0aW9uDQppbnRlbmRlZCBmb3IgU2FzaGlrbyBpbnRvIHRoYXQgc2VjdGlv
+biBhbmQga2VlcGluZyB0aGUgY29tbWl0IG1lc3NhZ2UNCmNvbmNpc2UuIElzIHRoYXQgY29ycmVj
+dD8NCg0KVGhhbmtzLg==
