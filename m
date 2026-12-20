@@ -1,86 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797798785;
-	b=sSckjuLxvZ3uuAmr31qRhHcfWXwNRIsiFkRzw/JUnoshNvPttEW6dOSfaSXNRbIaoBNg
-	 47smXEA6/iLzzmsDF76bTvDIrThF16Tkh5xgkGeTJLZFuEYiGZ9UY9k1hn3LbBjadG9Q9
-	 C9k4BBj8UtWEE3uOlr0/2kVKg1l5O+wVCfBRQF4QN7lOCW06PCuthY1YtAeIzWc5vEsyy
-	 PE+S7YWXqgfvVBSljgEjoLQWfKVUUDPt9jAATgMIaEB8s9qg/Lwww4grtlWhX+IYn2vN6
-	 qN2CpDsQlyoQ6OaYtH5z2s6TRbeO6VomBQXE9TXjJ/iOo+u/a1qorJnjoO4C4Wd9yew==
+	t=1797799282;
+	b=imRKYujb7em7gzbMj3G1yerysOqfiMAbUZEHn9Etrzt8EEk6L1ycPnUWiQDqttuq1yvV
+	 XCIv6pjrsw5hHffOXdFuO4xavGXiFiI+EGGxAHRQigiBQtzNY0U5v9/2abP69iEsfmthh
+	 LD5nf4lrfQk6E7NiGaQiB6Ne7xEF4lK+VUbmsXkmmZFQLOjmU+K3WsyejfnC9hnltvBN5
+	 zBeNkhmZZ4ZQIcYG+dMD0T/+N3CxV8jEq6jNbAOu13sVNlvBfpwmM1j3NSTLj1jr7+Ykv
+	 Hdg0cZHl39tm39czv3nRzcx/UGg4blOsJAT1UkrVQNhZHj/27z7EU+DhDeKRGK0zlww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797798785;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
-	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
-	 X-Virus-Status;
-	bh=MnfyQd8BVkylxI3QnNd/+goVFqZO6iEKYTjbDBgd7xU=;
-	b=0dzHvNu4VTe0dhjGGPR5k88k0y9PISM72bzziGHxRRGazeIR0YLBsk67+mYl+5eBP9nb
-	 IprFQLeC4Vx1mqEDvM+yt+GjKlL7Q4kydGtpSuQbwGBfcTcsVcUo0dv01TC4v/0Awq5xv
-	 DOEWXwGG5si3ojIneWHzA9DZi/BIkNqmWciHZvky74s0snB8iGRoU3LSHX2xbpPA3HrRq
-	 W90Ez0gh+qpN9zSl5PBxb0OjRYgTF2IdUbe8X86EEXlS+T5etKxe3Ug4knyqDd5jRYcTX
-	 6J4RfTNupFruairrsuzCrvT5GKomWLDy6NcgmE1g2SYe5QMnvHgnGVuZ56/QBjgmH2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797799282;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=e2Qb0KWXbxESBrGNVjwOPcdFrUQc9EEvEDkEQUaKOU4=;
+	b=MX902B2sYPPDevg+Kcacv1mqrtWAriH7pOxosT5JbQVvXJLUECFWuv08OOGfPZYO9UNk
+	 H0Ji7/qUWndnl36wjroTIYurZflkZDPZ/yH3ohe3B953fnT3R7yrAdDAkUXtGLWBd8t63
+	 yrpEufTjcs/uNRaxfXKxfTylInz1KL17CZZE1Tbq0UqKG5oqF+TpuIVQC1sqOs8OrE7lc
+	 kooYWOPjFnrv2iPhXU+bBW1p6L7Srx3G08sOtejpECLS/QAymMY9FIoPKESMYeXIHbkMd
+	 5FnCU1Sh+1Jk5e3VS7d9UJnO1cF4wWnC1VSEOqLiuJ0K0IaGT8gJ0LzOn63DbVr4y6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniroma2.it;
-	spf=pass smtp.mailfrom=uniroma2.it;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=KImCZLWq;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=W4A6Baxc;
-	arc=none smtp.remote-ip=160.80.4.32
-Received: from smtp.uniroma2.it (smtp-2015.uniroma2.it [160.80.4.32])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BC324606A31A;
-	Sun, 20 Dec 2026 20:33:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC324606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvfxtuQW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2C7B0606A31A;
+	Sun, 20 Dec 2026 20:41:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=KImCZLWq;
-	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=W4A6Baxc
-Received: from smtpauth-2019-1.uniroma2.it (smtpauth-2019-1.uniroma2.it [160.80.5.46])
-	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6BKKWNH6006355;
-	Sun, 20 Dec 2026 21:32:28 +0100
-Received: from lubuntu-18.04 (unknown [160.80.103.126])
-	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id DB3AF1209E1;
-	Sun, 20 Dec 2026 21:32:18 +0100 (CET)
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
-	s=ed201904; t=1797798739; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MnfyQd8BVkylxI3QnNd/+goVFqZO6iEKYTjbDBgd7xU=;
-	b=KImCZLWqdiJuOmap3ZpsJvMIMSOu3siDoE7zYZdYL25e7Ao18euW4KkXGOkmUQg67BhkkR
-	uuODDEpFdjHjU1Cg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
-	t=1797798739; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MnfyQd8BVkylxI3QnNd/+goVFqZO6iEKYTjbDBgd7xU=;
-	b=W4A6Baxc4z89xLb9InELVJ91EKhhKo2vP16ipjZTXP5R0G0yFXnLRJCzOJpg+RjR+dTP+P
-	Thf4qgRkYBpnMjemmooPVAf8pn8AvzT8ClxRz5rblsekTK0a1YCotigKbp0pTJGPnDowYS
-	bcjjQNUYZt3VEUOYvCRIJDBI9HAJ20dKXt+uGyY3RfDV2qysQVSvdFhdEmdXH8/LjgAR5u
-	LnhixmKjdNxvxm+8wg2HAaK1FuBUToTREojnnM8j0fabB7dFQHvm4uuHndqthksJ3kce72
-	9nokETr/DRORQq0VQ1F17QtwazIbKnuBi5osANXKBHELE2VOI9h2Upcw/SD45A==
-Date: Sun, 20 Dec 2026 21:32:18 +0100
-From: Andrea Mayer <andrea.mayer@uniroma2.it>
-To: Yunzhi Ke <1578597627@qq.com>
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
-        stable@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
-        Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo
- Abeni <pabeni@redhat.com>,
-        Willem de Bruijn <willemb@google.com>,
-        Simon
- Horman <horms@kernel.org>,
-        Stefano Salsano <stefano.salsano@uniroma2.it>,
-        Andrea Mayer <andrea.mayer@uniroma2.it>
-Subject: Re: [PATCH net 1/2] ipv6: sr: enforce RFC 8754 Last Entry and
- Segments Left checks
-Message-Id: <20261220213218.de5a6a03dc4d39e8e898ef1e@uniroma2.it>
-In-Reply-To: <tencent_1343049835831372F0C71BC1D94F38043809@qq.com>
-References: <20261214091154.1018-1-1578597627@qq.com>
- <tencent_1343049835831372F0C71BC1D94F38043809@qq.com>
-X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvfxtuQW
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0FC041F000D9;
+	Sun, 20 Dec 2026 20:41:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797799281;
+	bh=e2Qb0KWXbxESBrGNVjwOPcdFrUQc9EEvEDkEQUaKOU4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hvfxtuQWPSfprcFFfg8DGDoaGWNLxyorETdbZDbP7h3WyisimsiYCgt8BX85FYnc4
+	 MASybAXdLVXg5UqIj7/LTuoVcNuKPblRCRWbtuZ+F6tnIqHCYr3AHOOKOaZp58aZCQ
+	 YZ8t2PCPp51U/kvaJvTWais8WwiYd2RPv9v0dN0bOLTm8ik4KeGDUPeZ9Phipkwnfj
+	 OI04FiTsFglXWDfK7/bN+L5TMkL62wSkIptQ09RKHPG1ii5USS1uKyWH+mxLfnagw2
+	 xQZrI30kZD5hxPdrIsmEYlPxqlub6fkIxNbyLO7mfXIcn1PrKTvXA4WWgw82ak7IwX
+	 wJ7KdHvVNJk6g==
+Date: Sun, 20 Dec 2026 22:41:17 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
+	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
+	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: Re: [PATCH v9 00/15] KEYS: Drop key_type_dead
+Message-ID: <ayg9bRWcHG1dAp7_@kernel.org>
+References: <20261220200308.2963925-1-jarkko@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,130 +86,25 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
-X-Virus-Status: Clean
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220200308.2963925-1-jarkko@kernel.org>
 
-On Mon, 14 Dec 2026 17:11:53 +0800
-Yunzhi Ke <1578597627@qq.com> wrote:
+On Sun, Dec 20, 2026 at 10:02:53PM +0200, Jarkko Sakkinen wrote:
+> When a module unregisters a key type, the garbage collector makes several
+> passes over the serial tree to find live keys of that type, change their
+> type to key_type_dead and destroy their payloads.
+> 
+> Let keys and keyring restrictions pin the module that provides their key
+> type. This removes the need for key_type_dead. While a key or restriction
+> pins the module, rmmod fails.
+> 
+> Release cached keys before module unload. Where keys can outlive their
+> users, move the key type into a separate module so that the keys do not
+> pin the client module.
 
-> RFC 8754, section 4.3.1.1, S09-S11 requires an SRv6 segment endpoint to
-> reject an SRH whose Last Entry exceeds (Hdr Ext Len / 2) - 1 or whose
-> Segments Left is greater than Last Entry + 1.
+I'll do v10 to fix the remaining Sashiko issues for this but after that
+at least two week break.
 
-Hi Yunzhi,
-thanks for the patch.
-
->
-> ipv6_srh_rcv() only verifies that Segments Left is smaller than
-> Hdr Ext Len / 2.  An attacker in possession of a validly signed SRH can
-> therefore set Segments Left outside the signed segment list; the kernel
-> then uses 16 bytes from the SRH TLV area as the next segment address and
-> forwards the packet to a destination that is not part of the
-> HMAC-authorized segment list.  This bypasses the segment list
-> authorization provided by the SRH HMAC TLV.
-
-I could reproduce this on net. Without this patch, a signed SRH with
-Segments Left set past the segment list is forwarded to the address I
-inserted after the list. With it, the packet is dropped. Signed SRHs
-built by the kernel, in encap and encap.red mode, are delivered as
-before.
-
->
-> Add the missing checks after the HMAC validation and before the segment
-> address is used.
-
-It would help to say in the commit message what changes for a user.
-As far as I can see, when the SRH fails the new checks, the packet is
-dropped, Ip6InHdrErrors is incremented and the source gets an ICMPv6
-Parameter Problem pointing to Segments Left.
-
-For the v2, please also add how the issue was found and how the fix
-was tested, as you did in your reply to the bot. Please also say
-whether reproducing it needed a modified kernel.
-
->
-> The pre-existing Segments Left vs Hdr Ext Len / 2 check is kept; for a
-> reduced SRH with Segments Left == Last Entry + 1 == Hdr Ext Len / 2 it is
-> stricter than RFC 8754, but that is a separate pre-existing behavior.
->
-> Fixes: 1ababeba4a21 ("ipv6: implement dataplane support for rthdr type 4 (Segment Routing Header)")
-> Cc: stable@vger.kernel.org
-> Assisted-by: LLM
-
-checkpatch, as run by the netdev CI on this patch, reports this line:
-
-	WARNING: Non-standard signature: Assisted-by:
-	ERROR: Unrecognized email address: 'LLM'
-
-> Signed-off-by: Yunzhi Ke <1578597627@qq.com>
-> ---
->  net/ipv6/exthdrs.c | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
->
-> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-> index 843f78d2c..d286ba404 100644
-> --- a/net/ipv6/exthdrs.c
-> +++ b/net/ipv6/exthdrs.c
-> @@ -375,6 +375,7 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
->  	struct ipv6_sr_hdr *hdr;
->  	struct in6_addr *addr;
->  	int accept_seg6;
-> +	int max_last_entry;
-
-Please keep the reverse xmas tree order: max_last_entry goes above
-accept_seg6.
-
->  
->  	hdr = (struct ipv6_sr_hdr *)skb_transport_header(skb);
->  
-> @@ -423,6 +424,17 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
->  		return 1;
->  	}
->  
-> +	/* RFC 8754, section 4.3.1.1, S09-S11 */
-
-With the lines of the pseudocode, the reader has to open the RFC to
-see what is checked. A comment that says what is checked would be
-clearer, for example:
-
-	/* RFC 8754, section 4.3.1.1: the segment list must fit in the SRH
-	 * and Segments Left must not exceed Last Entry + 1.
-	 */
-
-> +	max_last_entry = (hdr->hdrlen >> 1) - 1;
-> +	if (hdr->first_segment > max_last_entry ||
-> +	    hdr->segments_left > hdr->first_segment + 1) {
-> +		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INHDRERRORS);
-> +		icmpv6_param_prob(skb, ICMPV6_HDR_FIELD,
-> +				  (u8 *)&hdr->segments_left -
-> +				  skb_network_header(skb));
-
-The (u8 *) cast is not needed: segments_left is __u8.
-
-> +		return -1;
-> +	}
-> +
->  	if (hdr->segments_left >= (hdr->hdrlen >> 1)) {
->  		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INHDRERRORS);
->  		icmpv6_param_prob(skb, ICMPV6_HDR_FIELD,
-
-The two blocks do the same thing when they fail, but they test
-different conditions. Yours is the check in RFC 8754, section
-4.3.1.1. The old one comes from 1ababeba4a21 ("ipv6: implement
-dataplane support for rthdr type 4 (Segment Routing Header)"), which
-predates RFC 8754. As your commit message says, the old check is
-stricter than RFC 8754 in one case. Since one check comes from the RFC
-and the other is not in RFC 8754, the choice of keeping them separate
-looks reasonable to me.
-
-There is no selftest that exercises the SRv6 HMAC. I think it would
-be good to add one, also for the case fixed here.
-
-For the v2, please run scripts/get_maintainer.pl on the patch and Cc
-everyone it lists.
-
-Thanks,
-Andrea
+Br, Jarkko
