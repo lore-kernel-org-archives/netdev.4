@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727434;
-	b=LDhRdJNFE20eWk//Ec6G17WWqz7qwrqXOTHBQmKgSQZQC+wohO+tNt7K2YdbiJ5ObNC7
-	 NDNYPtXk55ggz0aNH14HW/jfQTj5VOHsRvnI5kdKETq4SlP2RCJziI0ctyT5iuRqcLKMG
-	 WBYXGFDz5m1dkAunDD99PoZh31U/al6FkzxljnXKX9EhQwuD3Jw6DOrMYBRLs4JSvnx3H
-	 q2VyO4EnHvp/7HmXUKG8mEgf1lGZNT1+ZENuRDVRexN0/i40mhK0tXjaGBOQzAJF67SWw
-	 NASgzsvMKIbjAeUaEHXFtqu23dn4EFIT4Emyos3djw/XZ4mVULdiaDtRzY7VyxnBd0w==
+	t=1797727436;
+	b=N3LOHwWy7ah9YaTdaN8eoJIecxNYxq//+OLhdRikmxqS+ESssF08k8jgk7pR9AjpMN3y
+	 Rvs5CBk9yYcltVjhQ3rtakePaNpX9eVn4kKXHQhdmCfoEtMEsj10q4qtdDEgFsUP+Aarj
+	 VlBKQu3lmcDSKM6MpuLJdFJBbH++au+A8h+nGdqDcZsjKHLx75hPZsUx4UGnr7fXq/sjV
+	 bTxSYXs4Nj7eGNUOTQWYJzB1C96ty+S33FCGc+vdKaPSdohFZ98roMrKjX/vnD+Ucqq9Q
+	 il+X6kcV6CUcuTUqxg+OlnACANRdCcfs2uv3zdUdex4ShkuFJuX/NmHJ7jFZ2E3yHPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727436;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=8YjMEl1paS0SQfT1TTo9wLqu88ShyhXnfYvJypblTyw=;
-	b=xxpeXvtc7DRTtxnDpSEFmdH9hpY/98t1w8OSwjxe1Bo5l/xGzcXFhyqVona8OP1aG2rA
-	 X44+DIFFC5DVtuJhTnk5QM1NWQkyUo+XmJgYaJkwSLMmFWULrpF6/0/N3gjXVaLk6dduY
-	 wPylFduJs2QDN/hSkad9hcNL6KR8nQZDZowEXTEF8DmvN/ddFAgiPguF1z6TXkjQpoLX5
-	 lj6YybP54i8SFB66Dr4JmPRMLZL6H8KET4abl7j8i6wfQ56hq4pDRgcEpfPVWqsItzVT0
-	 IF5iy+4THxqtlsgap45HQXyZm+6IxDG7Mmglv4N2zU2IgwR4c/AexiMDseAGee9ksOg==
+	bh=PowQAWKrOXIM521v37wolkaHVdLtApqCN61LChLW0m8=;
+	b=sLkSH3aaIutKLTXNssI8/qPVPjP92rUXCv+ZClVOrdJRRHFX6lecgGC/B7HxIu/+yThw
+	 XBoTHrYWCkbin9Uj4udtt/tyENaIOkLifQkESbfKZmDSM6MYs5mZfudj3ozdqqxPnv1MW
+	 OYNSv7MeE8iGCZxJ/YgmlNoQscA1B55Wd3iBxw6wZPGjGdBukzR7tDOKMg7zYRUrT8oDh
+	 tDkDMNUbtQtYSDGvSH5jfLC+LzxNxtYCWprHIvPgM1xlqE8C4yAF7gfeaQxe96Nc1SciN
+	 bP7FQr3R9Q5Ffef9FGyBborfHKwNSCcIeAfWWbQc5ARgeovwg4TH8GaW/embUclMvBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VL+zDmHy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVgSlkQL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC2BB606A334
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:43:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7527C606A33C
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:43:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VL+zDmHy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C80C1F000DA;
-	Sun, 20 Dec 2026 00:43:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVgSlkQL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 674581F000DC;
+	Sun, 20 Dec 2026 00:43:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727434;
-	bh=8YjMEl1paS0SQfT1TTo9wLqu88ShyhXnfYvJypblTyw=;
+	s=k20260515; t=1797727436;
+	bh=PowQAWKrOXIM521v37wolkaHVdLtApqCN61LChLW0m8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VL+zDmHyeDY5YMVcTS2rWDgXeUYHfH6CTBlye2vHTLBdSMxlWN6rE8q0uHwDIh2QS
-	 C1+POM8XZQXZsGRqDx6v3xfA513bqgaqiwKiYrGakpyVElaxaPZll2vaMl1q9GgG89
-	 fsGr2c0m2BOzOGTI5yemfao9d9M1NgUKeMzt/MAUos5SabTdkqKvQt35E0ASoRyipc
-	 kj+klycQNmE1+RRx64dOgqqHOgkADpDGdhfMWoKufICa065VnOblXa0THDhAQHA1DF
-	 sz3Lwvuch/gA2rEicGPeVoYdsGsucF4ods7YXtz97rv1JBGZ25ereCFlwAs2gXfhWG
-	 i3taXT3yx1AYw==
-Subject: Re: [PATCH net-next v12 05/14] net: ethernet: cortina: Correct free
- queue DMA mappings
+	b=NVgSlkQL61U9fiqLkvIKhNmaxAIg/ln14QVeCrI/B9fonQAEZjlMGLkBUzBFpld+8
+	 I3WA847z/Mw7hncjamVmOreDYDe55/LR6idlI94FjN9zFJ7AAlMl2gfzIRUd5CbJnP
+	 6nnI2XsYh/dNHYBSFLZzMDHdwsP6BbIs44H8acTXqmIAIu6PKEDkKrgcuiigEze7O2
+	 P5UvO5wBVSYxdu4CoM20+o0bBpFvpjhko8GFkd1645Jp938s6/bPxSiKmCutADvesq
+	 OBIrhmO0iiGDC0GFoxv+GIHVwl91lRFn5iVnK4/LfoQHBO/jhzfw223SDv1rhqeahU
+	 qd4iZn0DNz7gw==
+Subject: Re: [PATCH net-next v12 07/14] net: ethernet: cortina: Preserve
+ in-flight free queue pages
 From: netdev-bot+sashiko@kernel.org
 To: linusw@kernel.org
 Cc: ulli.kroll@googlemail.com, willemb@google.com, andrew+netdev@lunn.ch,
  davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
  mirq-linux@rere.qmqm.pl, mhun512@gmail.com, edumazet@kernel.org,
  netdev@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:43:53 +0000
-Message-ID: <179772743371.3147.2166936510365042743@kernel.org>
-In-Reply-To: <20261217-gemini-ethernet-fixes-3-v12-5-5734fa072481@kernel.org>
-References: <20261217-gemini-ethernet-fixes-3-v12-5-5734fa072481@kernel.org>
-X-sashiko-severity: High
+Date: Sun, 20 Dec 2026 00:43:54 +0000
+Message-ID: <179772743492.3147.541448720708789622@kernel.org>
+In-Reply-To: <20261217-gemini-ethernet-fixes-3-v12-7-5734fa072481@kernel.org>
+References: <20261217-gemini-ethernet-fixes-3-v12-7-5734fa072481@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,10 +65,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,155 +76,188 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] net: cortina: sleeping freeq_lock in u64_stats_update_begin() on
-  PREEMPT_RT
-- [Low] The commit message of "net: ethernet: cortina: Correct free queue
-  DMA mappings" asks for a backport ("Backport this change together with…
+- [Medium] gmac_drain_rxq() has only one recovery action: refill the
+  software free queue with geth_fill_freeq(), then poll GMAC_DMA_RX_BUSY…
+- [Medium] geth_resize_freeq() keeps an existing free queue larger than
+  the newly computed order only when the peer port is running (`if…
+- [Low] This commit fixes a long-standing RX bug and the message asks for
+  a backport ("Backport both changes together with their prerequisites,…
 
 --
 
-net: ethernet: cortina: Correct free queue DMA mappings
+net: ethernet: cortina: Preserve in-flight free queue pages
 
-The patch keeps the free queue page DMA base separate from the fragment
-iterator and drops the invalid unmap in the replacement path. It also
-replaces the PAGE_SIZE-offset lookup with geth_freeq_lookup(), which takes
-the free queue lock and works out the fragment offset from the saved DMA
-base. Mappings that do not fit in the 32-bit hardware descriptors are now
-rejected.
+This patch stops tying free queue page metadata to free queue ring
+positions. Metadata slots now come from a pool tracked by a bitmap, so a
+page referenced by an unprocessed RX descriptor keeps its DMA-to-page
+association. It also gives each posted fragment its own page reference
+and adds an RX DMA drain step on stop, open and resize. The drain refills
+the free queue and waits for rdBusy to clear.
 
-> The locked linear scan is temporary: the following "Index free queue
-> fragments with XArray" patch removes it. Backport this change together
-> with that patch, "Preserve in-flight free queue pages" and "Recycle
-> claimed free queue pages", which complete the mapping lifetime and DMA
-> synchronization fixes.
->
-> Signed-off-by: Linus Walleij <linusw@kernel.org>
+> The following "Recycle claimed free queue pages" patch restores recycling
+> independently of queue position. Backport both changes together with
+> their prerequisites, including "Index free queue fragments with XArray".
 
 [Severity: Low]
-The commit message asks for a backport. Should it also carry a Fixes: tag
-and a Cc: stable@vger.kernel.org tag?
+Should this patch have a Fixes: tag and a Cc: stable line? The message
+asks for a backport, but no patch in the series has either.
 
-The lines this patch removes all come from the original driver commit:
+The position-indexed refill replaced here appears to come from the
+original driver. In it, geth_fill_freeq() calls
+geth_freeq_alloc_map_page(geth, pn) on a page with
+page_ref_count(page) > 1. That drops the old page's XArray entries while
+RX descriptors may still reference it. git blame on the baseline
+geth_fill_freeq() points to:
 
-  4d5ae32f5e1e ("net: ethernet: Add a driver for Gemini gigabit ethernet")
+Fixes: 4d5ae32f5e1e ("net: ethernet: Add a driver for Gemini gigabit ethernet")
 
-Those lines are in geth_freeq_alloc_map_page(), gmac_get_queue_page(),
-geth_setup_freeq() and geth_cleanup_freeq():
+Without the tag, stable tooling can't tell which branches need this fix
+and its companion patches.
 
-  - the advanced mapping iterator stored in gpage->mapping
-  - the replacement path reading
-    freeq_ring[pn << fpp_order].word2.buf_adr after it was overwritten,
-    then unmapping the new buffer with frag_len
-  - the "mapping + PAGE_SIZE" lookup key, which stops matching once a page
-    is replaced
-
-So something like this would seem to apply:
-
-  Fixes: 4d5ae32f5e1e ("net: ethernet: Add a driver for Gemini gigabit ethernet")
-
-The companion patches are only named by subject, and none of the patches in
-the series has a Fixes: tag. Could stable tooling pick this patch without
-them?
-
-On its own, this patch leaves the in-flight fragments of replaced pages
-unresolvable and leaked, and it adds no DMA sync. The later patches in the
-series fix that. Would it help to state the dependency in a form the stable
-process can act on?
+> diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
+> index fe19b3464fff2..b97e915666630 100644
+> --- a/drivers/net/ethernet/cortina/gemini.c
+> +++ b/drivers/net/ethernet/cortina/gemini.c
 
 [ ... ]
 
-> diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
-> --- a/drivers/net/ethernet/cortina/gemini.c
-> +++ b/drivers/net/ethernet/cortina/gemini.c
-> @@ -760,32 +760,43 @@ static int gmac_setup_rxq(struct net_device *netdev)
->  	return 0;
->  }
->  
-> -static struct gmac_queue_page *
-> -gmac_get_queue_page(struct gemini_ethernet *geth,
-> -		    struct gemini_ethernet_port *port,
-> -		    dma_addr_t addr)
-> +static struct page *geth_freeq_lookup(struct gemini_ethernet *geth,
-> +				      dma_addr_t mapping,
-> +				      unsigned int *page_offs)
->  {
-> +	unsigned int frag_len = 1 << geth->freeq_frag_order;
->  	struct gmac_queue_page *gpage;
-> -	dma_addr_t mapping;
-> +	unsigned long flags;
-> +	dma_addr_t page_mapping;
-> +	struct page *page = NULL;
->  	int i;
->  
-> -	/* Only look for even pages */
-> -	mapping = addr & PAGE_MASK;
+> @@ -1177,9 +1267,7 @@ static int geth_resize_freeq(struct gemini_ethernet_port *port)
+>  	else
+>  		other_port = geth->port0;
+>  	other_netdev = other_port ? other_port->netdev : NULL;
 > -
-> +	spin_lock_irqsave(&geth->freeq_lock, flags);
->  	if (!geth->freeq_pages) {
->  		dev_err_ratelimited(geth->dev,
->  				    "try to get page with no page list\n");
-> -		return NULL;
-> +		goto unlock;
->  	}
->  
->  	/* Look up a ring buffer page from virtual mapping */
->  	for (i = 0; i < geth->num_freeq_pages; i++) {
->  		gpage = &geth->freeq_pages[i];
-> -		if (gpage->mapping == mapping)
-> -			return gpage;
-> +		if (!gpage->page || mapping < gpage->mapping)
-> +			continue;
+> -	if (other_netdev && netif_running(other_netdev))
+> -		return -EBUSY;
+> +	other_running = other_netdev && netif_running(other_netdev);
+
+[ ... ]
+
+> @@ -1204,8 +1292,21 @@ static int geth_resize_freeq(struct gemini_ethernet_port *port)
+>  	new_order = max_t(unsigned int, new_order, fls(rptr));
+>  	dev_dbg(geth->dev, "set shared queue to size %d order %d\n",
+>  		new_size, new_order);
+> -	if (geth->freeq_ring && geth->freeq_order == new_order)
+> -		return 0;
+> +	if (new_order <= PAGE_SHIFT - geth->freeq_frag_order)
+> +		return -EINVAL;
 > +
-> +		page_mapping = gpage->mapping;
-> +		if (mapping - page_mapping > PAGE_SIZE - frag_len ||
-> +		    ((mapping - page_mapping) & (frag_len - 1)))
-> +			continue;
+> +	if (geth->freeq_ring) {
+> +		page_slots = geth_freeq_page_slots(geth, geth->freeq_order);
+> +		if (geth->freeq_order == new_order &&
+> +		    geth->num_freeq_pages >= page_slots)
+> +			return 0;
+> +		if (other_running && geth->freeq_order >= new_order &&
+> +		    geth->num_freeq_pages >= page_slots)
+> +			return 0;
+> +	}
 > +
-> +		page = gpage->page;
-> +		*page_offs = mapping - page_mapping;
-> +		break;
->  	}
->  
-> -	return NULL;
-> +unlock:
-> +	spin_unlock_irqrestore(&geth->freeq_lock, flags);
-> +	return page;
+> +	if (other_running || geth->rx_pending)
+> +		return -EBUSY;
+
+[Severity: Medium]
+Should the reuse check for a larger queue depend on whether teardown is
+possible, rather than only on other_running?
+
+If the peer is down but its drain timed out, rx_pending is set and the
+check below refuses teardown. Even so, an existing queue with a larger
+freeq_order is not reused. A queue with an equal order is reused in that
+state.
+
+gmac_open() no longer tolerates -EBUSY:
+
+	err = geth_resize_freeq(port);
+	if (err) {
+		netdev_err(netdev, "could not resize freeq\n");
+		goto err_stop_phy;
+	}
+
+So this sequence seems to leave the port unable to open:
+
+1. Port A is down and port B is running. ethtool -G shrinks A's RX
+   ring. gmac_set_ringparam()->geth_resize_freeq() takes the
+   other_running branch and keeps the larger freeq_order.
+2. B is stopped and its gmac_drain_rxq() times out, which leaves B's
+   bit set in rx_pending.
+3. A is opened. new_order < freeq_order and other_running is false, so
+   neither reuse branch matches. rx_pending then returns -EBUSY and the
+   open fails.
+
+The same can happen when an earlier setup picked a larger order because
+fls(rptr) was large, and the hardware rptr has since wrapped low.
+
+Would testing (other_running || geth->rx_pending) in the larger-queue
+reuse branch avoid this? The final state of the series has the same
+condition, with freeq_buf_order added.
+
+[ ... ]
+
+> @@ -1968,11 +2069,44 @@ static void gmac_stop_dma(struct gemini_ethernet_port *port)
+>  	writel(dma_ctrl.bits32, dma_ctrl_reg);
 >  }
 >  
->  static void gmac_cleanup_rxq(struct net_device *netdev)
+> +/* Clearing rd_enable does not abort a frame waiting for SWFQ buffers. */
+> +static int gmac_drain_rxq(struct gemini_ethernet_port *port)
+> +{
+> +	struct gemini_ethernet *geth = port->geth;
+> +	void __iomem *reg = port->dma_base + GMAC_DMA_RX_FIRST_DESC_REG;
+> +	u32 val;
+> +	int ret;
+> +
+> +	ASSERT_RTNL();
+> +
+> +	if (!(geth->rx_pending & BIT(port->id)))
+> +		return 0;
+> +
+> +	if (readl(reg) & GMAC_DMA_RX_BUSY) {
+> +		geth_fill_freeq(geth, GFP_KERNEL);
+> +		ret = readl_poll_timeout(reg, val, !(val & GMAC_DMA_RX_BUSY),
+> +					 100, 20000);
+> +		if (ret) {
+> +			netdev_err(port->netdev, "RX DMA still busy, retaining RX queues\n");
+> +			return ret;
+> +		}
+> +	}
+> +
+> +	/* Only now is the final RX producer pointer available. */
+> +	gmac_cleanup_rxq(port->netdev);
+> +	geth->rx_pending &= ~BIT(port->id);
+> +	return 0;
+> +}
 
-[Severity: High]
-On 32-bit PREEMPT_RT, which ARM Gemini can be built with, does this
-new lock end up being taken with preemption disabled?
+[Severity: Medium]
+Can this drain succeed if RX DMA is stalled on a full default RX queue
+rather than on an empty free queue?
 
-gmac_napi_poll() calls u64_stats_update_begin(&port->rx_stats_syncp)
-before it calls gmac_rx(). It only calls u64_stats_update_end() after
-gmac_rx() returns. On 32-bit, __u64_stats_update_begin() calls
-preempt_disable_nested(), and under PREEMPT_RT that is a real
-preempt_disable(). The whole RX loop therefore runs non-preemptible.
+The only recovery action here is geth_fill_freeq(). Nothing claims
+descriptors or advances the read pointer of the port's RX queue before
+the poll. gmac_cleanup_rxq() only runs after rdBusy has cleared.
 
-Before this patch gmac_get_queue_page() was a lockless scan. Now
-gmac_rx() calls geth_freeq_lookup() for every RX descriptor, and
-geth_freeq_lookup() takes geth->freeq_lock with spin_lock_irqsave().
-On PREEMPT_RT, freeq_lock is a sleeping rtmutex-based lock. That
-means:
+gmac_stop() disables NAPI before the drain and ignores its return value:
 
-  - rt_spin_lock() will trigger the sleeping-in-atomic check in
-    rtlock_might_resched() on every received packet
-  - it can really block when the lock is contended, for example by
-    geth_fill_freeq() running from gemini_port_irq_thread(), or by
-    the other port's NAPI poll
+	napi_disable(&port->napi);
+	...
+	port->geth->rx_pending |= BIT(port->id);
+	gmac_drain_rxq(port);
 
-The broad u64_stats section around gmac_rx() was there before this
-patch. However, this is the first patch that puts a sleeping lock
-inside it. The later XArray patch keeps the same pattern through
-geth_freeq_claim(), so it is still present at the end of the series.
+Descriptors posted after the last NAPI poll therefore stay in the ring.
+The free queue budget is twice the combined RX ring size, so a single
+port can fill its ring.
 
-Could the u64_stats_update_begin()/end() section be narrowed so it
-covers only the rx counter updates in gmac_rx() and
-port->rx_napi_exits, rather than the whole gmac_rx() call? If so,
-should that change come earlier in the series than this patch, so
-the lookup is never called inside the preempt-disabled region?
+If the engine holds rdBusy while waiting for RX queue space, the poll
+times out and rx_pending stays set. Every later gmac_open() or
+gmac_set_ringparam() then repeats the drain against the same full ring:
+
+	err = gmac_drain_rxq(port);
+	if (err)
+		return err;
+
+Would that leave the interface failing to open with -ETIMEDOUT until
+gemini_port_remove()? That is the only path that tries a port reset.
+
+The tests in the commit message use forced free queue starvation. I
+couldn't confirm from the code or headers how rdBusy behaves when the RX
+queue itself is full. The final state of the series leaves
+gmac_drain_rxq() unchanged.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-gemini-ethernet-fixes-3-v12-0-5734fa072481%40kernel.org
