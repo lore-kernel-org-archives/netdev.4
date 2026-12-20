@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797755916;
-	b=z6gYpqHPWnfpdbp1j4djFLLGauicGUzRfmgjW9F1Aq6d8QgZNbTLXXPwU/itCqEtPWg0
-	 x9Tm65c2RkKrzzkGXEGXEudxfddfBVlTZQnNeZU+reUgMfcEmFXn3H6luaJ4ShoZLuaaV
-	 4TgyPqwhcsAhDLgPQDw7jgciQt+HY0Ogzek6yngWqegXmUVtIW0im8NXLK+1En6xl9UfE
-	 fz/e4AqoUhQf3yHe4JWek+q/2CcSotS/1ptLY/lNFQ6eXblc/9wk6cL07b6DiYqrwtgFW
-	 PyU5P75GeEDIoc/YYyu0+e5nU6CrcQmYZsTaJkS3VbUQhHaWOZHe1nKDxhZJhyuNBww==
+	t=1797755917;
+	b=sGqwII89Ld4N2Epq1OqoV18/3M/DIL2RcR3SMTg12uEYGKqlNAS9skGK9VZHQuRRwpV+
+	 qKfcsxrQ9ima+xkBTj8OCIG5wEzsU3ZyJeK8GvnRqjKaqJMGYUPhUMOMEpfVuFE95cN/z
+	 QmQqz9LkB7pOu7cfAjj0JnaExDZO4TW3zRfKUfW05JAC3XyxqNMQljgmGG9amek1wE6eB
+	 QjkIMJl/GqwuEoHyPysEtlbnYBFkuoTEupu7qBpgB5IkhkwHFWBp/vGIOnBCk+gVmKkCw
+	 2wnu/zry7qo7ZOgnpd0f5z/yrBjl0lUt2N7z4qLxm8CQwVtZTV1Qdb8keNbx3LEKAhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797755916;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797755917;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=GYnEBNdKTs6j3VmqWgui+sJPjznPphWLCJWISNE4cAs=;
-	b=5IxgW2dO5FS5VGiip9PacPZIcn8h3JrtlP7bRHSIOKITBy4Oq/GTcXrGN7cxhvV11Q5M
-	 NWx/4RNW3CGEWqPnxusbhVH6tCnksBx+EiFI5eiVWsrq5jexgOUS0IVY5D9s7YK1T8bjD
-	 K/PulCWyQTKJuIi4OGrWw3+nJWPi2gQNjXg/nejrVXuNdFyZO1xz2qr39HrI/Bd2OsqGV
-	 J0A/BDY0+5zAEjQU5Gw4pX9GveLvByz/cFmENjLV1xtcywJsUnUUC7l2mtEFqBJAdixf3
-	 7U6eEo9DnWwiKfaHjSqtAr2lCYVUrvlcZTPiBgihqF2gS875VEHjGI4Gt/WA0WWz2rw==
+	bh=iVpur0N03Bt/7lhfq1MjP+aMmrwp3VW/+2uAz5p5tDU=;
+	b=3xNLh+FbudwxUlldEY3RMDDW8zGi7LA1RONV1b+z5jrNwWSUYfCPu4P81AbaSQqOmAVu
+	 4LyJhFU0ElERXobuLVoQqvjbg+GQF9y6U7IwGVubfseRlRfZTW7rXY55C1HPYpkp9k2wZ
+	 +uKJWYl5AQFeQI/j53vEyVMyh+an+KdLWnWHERlSrXx7BhGPm/QB0NLYnlEmnnYB4ATRk
+	 XCmdgBANz/9BaQ4Dl5z2jcRFn1vqQPJHBj0Y86xoqCO0f1CXYZwW4OvxMNQasjnC2dtjR
+	 HHINt9kSRsC9Lfpz/6G5GLzrLnH3QJ7MeXhUPs30VzTaA363CQyhyfgumCkpQuQabtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wkennington.com;
 	spf=pass smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=j3e3qCMR;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=DlYKHkxJ;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95C6B606A6A1
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 08:38:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95C6B606A6A1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32E0B60A3803
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 08:38:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32E0B60A3803
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=j3e3qCMR
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f53ed6a424so21410025ad.2
-        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:38:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=DlYKHkxJ
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f5675d6bc8so20250195ad.1
+        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:38:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797755915; x=1798360715; darn=vger.kernel.org;
+        d=wkennington.com; s=google; t=1797755916; x=1798360716; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=GYnEBNdKTs6j3VmqWgui+sJPjznPphWLCJWISNE4cAs=;
-        b=j3e3qCMRRYUNk+VPye1Pb+VEQ8sfa99WIx+c4Ye8hh7ZtZIoD+dBt81HzMF1yxR+Vf
-         seQ+D/DQBDevPXoseWu4+BP8yuKTwqAZfV04GjMRD3ADPXXe4+WNn4XN9biIwv9H0Ht0
-         ggJekUEXCqjP3VXiOxEg06fqUqxsOMoCdTq+iptQDgJl7Y/7RIMCYGpSHmXeYBXh1s6O
-         Jb9ZEWpm0D8copoT0aJC6rldWXwVkCWn0DV89oun78FjqhxRTRHiNeCOnNZDZhlDMkxF
-         f1KsIK9am38cRTqhxBTpjXG8TTr9q1Y6u2vVZWtUZTNiIax5eCKjQuXQGjmRkEFNS6wW
-         lV7A==
+        bh=iVpur0N03Bt/7lhfq1MjP+aMmrwp3VW/+2uAz5p5tDU=;
+        b=DlYKHkxJcbTIZ3dtlM9qakuKcVXODfXe3bS+q7nLdZloboK9SWY/fNjULoVdXWSXpD
+         Dwifr1hbBhmHHYrPOnw7gN3TvwFCSiL5hlydOHeg5sIAvr7o6NF0H5CxSo774kX/B3gC
+         rKdx5WzSNaX5382DPM1kkr+zQU9pLzW4rafMvp0WPhYBr6uTDmItEzyIyH9pLhjGSY5w
+         ImhQvlvVADbJgxwe89OyHef/aC3UkOfJqeTP1bbVzXBqM/Qp/J8fKO5bUTf7lgGZd3Bk
+         EDmoS/5hfVdHB6RqA72EDdcqofWXnw/y8nVksQhkLQ1BA3z1ywhur9HLmBeBkGf+tx/P
+         ZeAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797755915; x=1798360715;
+        d=1e100.net; s=20260707; t=1797755916; x=1798360716;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GYnEBNdKTs6j3VmqWgui+sJPjznPphWLCJWISNE4cAs=;
-        b=P69c4njZkuGUzY9ubOs7NaSUTWu9/dqNaSgDGTFgG3wzakvxpFMqjytn1QYyeW1T7e
-         jIs69ZmWV6xT3cPhZzbRXO3c3SkhsIFrErWFDVe0PoBCmygfj2v6u/Uh2+WfDQFpxb4r
-         TErHUYz6IGN80x/DbLTuMemV/RfoWv1ptUG3iB8DHg7R1leU6YkiKEeFC07v8IXznYhn
-         sF3Rr9KClQNPNxQrHntVcPi/PW9GJNrtemLdQ3ml2BVoMouu+IrLRrRBNJ4aq0O5mWx+
-         ZiCG34NheUbnvft5XsVtOpc86a8GTdLff7CJNmLQQgXJ5YULN1CZFGBcWUnSrEjN3rT1
-         tJ5g==
-X-Forwarded-Encrypted: i=1; AL+hErH0YTuANgcxOx/Fo1yEVbqqFnWjIEynE1/FOJKH22YRXcPqmfJIYj/vjHZIMZWVVvvuZyL+IGo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEN7G4DUVwxacF4lRdY+T9NaWoghrAXLQjhl44lI/mYKVA539l1
-	+R1/hVLs196DaJOZhOARbTqMo+8Tto5Vj2ZlnRpkswEwTuRAHxunwvOffuiaTiz20hI=
-X-Gm-Gg: AZFdTZc5QXC02ySHm5Z1xaN9W1vO6S/Ja9drK+9CbMjyN0EHlCv7aykd7fUX4x87R+9
-	E6UQN/kisXOQYZLPSFgGujvKKuhi1qJvcV6+/zu2h0evAXIyna7ur+l86rz990oyksOWx0RVHrC
-	oFK4Wlh9eWhVMobIFqjnxkoSF4pXjzGuMbfssEw/V5kXROsjn3HcwELyaNmO7NTV5vj33pGA7C3
-	0Pbaa+EquHilP53dgOS+Lj5UUw/UDDYC1fEBPpjpTTD+wEoHOw6MScW6ySONkS39iehuFN+Ro8U
-	UUnEtAutt68Qf8F+9uw4VQx5rcmD7fLiGnzjYuwzp2ToD4kjiJUHvbLy2ivPnPrXBDEIik2OvDY
-	e13gTB1jeerHKBe9vZWjUAF8hzbdXTPlmyAbnZjgioAnWnLPC5eC0iUiGYY35lrtbTtFt/haC5G
-	I7pVcP/coTtrvRGqOLNBUiSWrHGaDCQjFvCfXZAekjDGmlR0L4P+rCbdLy4K7O8r5DvJhsSpywt
-	5o9FF7pJUJTN8A6KHmVEKzpdf6VmiiIqBNAF3Ba6bdtnERY0wOVsxkFSD/pn+6kSaH2LiTwzCUA
-	UbZItn5JbyDooQzNq7+sNpdwQw8JL0Mboy1Ey1yhUTHF7wE1KZ+kBCDt3FHTM3WwLIJYgGY28/x
-	3ve4rQJEv46yOmsgKYod8RObBhE7NiRPwy+E=
-X-Received: by 2002:a17:903:22c1:b0:2f7:1b8d:5775 with SMTP id d9443c01a7336-2f71b8d589bmr7725055ad.6.1797755914837;
-        Sun, 20 Dec 2026 00:38:34 -0800 (PST)
+        bh=iVpur0N03Bt/7lhfq1MjP+aMmrwp3VW/+2uAz5p5tDU=;
+        b=q1CSOKpr2DOHhfgCntZ0D+IGn9uQJUjJD1HdmpL8iy7XS8VlvnaCinnFIcm3tMcKr7
+         w6D7ShAFNEST5CiTHJsQaW+3LuePNDtqb7+bHoz6tL8n7DZ62zA6Prlh4jr7qR3ixl+9
+         A/VMgq9EutoG043+uYJhMHfuJqeP/lte0QynuNucvRDdET54d86NT5vxxH2TP4hyBTWg
+         QwnL3bqtifPTwUK34rNmPx9tClB4ojFsJcmZX4RhQv0G85h9T2cwdiZDUpiCDOGgFxWo
+         hc1PzUUSXWJWNtPLLCs7h1s0YkyNq96X6TyfAiX5v9eFg5Az1ZSAiTWbbMNV2lfJFGfG
+         YcLg==
+X-Forwarded-Encrypted: i=1; AL+hErFOvuvU4bQUXf51tw46YH5TknbtSh5nFZkyYeYrolr3C8JAy9g/kRf1RQARuLiiWUs3+Vxqh/o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGsyttTBRUtpKeflejxKEmeZS9+Jt4T6y1H4smfCh/aFsVru3pt
+	Wac8Fp8QbPG0TAmEXiHjYan+8Fs8rxDW+bXOpS/9fDE53k3OsfEYcA4J59uU6zX9FTY=
+X-Gm-Gg: AZFdTZcv0+Wvnxa5Bvnz2LWQcm//m2cfZg73W+Yj8qn0px81hRQF0uONHBkWh71S7a9
+	4fOzgQcx2ZIujl3JWdWz5Z3cKWw6KEZ8Pj3eP40tSdbXDurMyP/XsC1YEyQZNFerItP1GqzRAnq
+	ImFVJzE0DyjRCds0UBjEoHdcXTHYWXZsR//rh895gZEfVvk0bQkshaHnIvH4SFwpKOM1tPu5hgZ
+	s/mCQIUBiTS6QY6PBr1vHeplaTGRiXJ19HASsYsMATMCWOM0KxKWYvl6qyyjDBeSg7+9A3WLT94
+	m5JBPrLnaec/Yt276rRborTvbpC7rZBY4UXutjoWBSsax4e8OzWynfm7ib9E6ZRF+S/B2g3Ujp5
+	c5uXj/ifDkucgEPwtZElUS1a07sYz4/K6nm7M+JBPcyfLI0D1GTuQUIxT1peiYLWeqVsXOQZ6fA
+	4u1e4qyxHtW+vLjHmwmNny9CHUimXvmn4thCWdjjfoBCesX2tIE6dHwx4sun16rVsTxvmoXvmaf
+	T8+NBsapDLwGLeX8FpLb8BvVlMBG3J77viRf4XkmQbPqwyKlxkyZFy8gyrqyYa86t2dyULgddmN
+	/c9NCx0bZi81S+rWPGDYIkBWHIbHVffaUaH73cZi4TdvRyOgqVU1NCA+q6SjxFRWPCUGK1SuNZD
+	P0dtnDN1uyYTKzNcJgDQZW3Rqi8iIjXuhSwg=
+X-Received: by 2002:a17:902:fc4f:b0:2f0:2547:a302 with SMTP id d9443c01a7336-2f590d50c16mr32032825ad.28.1797755916566;
+        Sun, 20 Dec 2026 00:38:36 -0800 (PST)
 Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59f117a32sm15724895ad.33.2026.12.20.00.38.34
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59f117a32sm15724895ad.33.2026.12.20.00.38.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 00:38:34 -0800 (PST)
+        Sun, 20 Dec 2026 00:38:36 -0800 (PST)
 From: "William A. Kennington III" <william@wkennington.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -97,9 +97,9 @@ Cc: "William A. Kennington III" <william@wkennington.com>,
 	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
 	linux-aspeed@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH net-next 3/7] net: ftgmac100: Serialize reset paths and handle reset failure safely
-Date: Sun, 20 Dec 2026 08:38:28 +0000
-Message-ID: <20261220083900.1-4-william@wkennington.com>
+Subject: [RFC PATCH net-next 5/7] net: ftgmac100: Handle zero-length TX segments and use napi_consume_skb()
+Date: Sun, 20 Dec 2026 08:38:30 +0000
+Message-ID: <20261220083900.1-6-william@wkennington.com>
 X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
 In-Reply-To: <20261220083900.1-1-william@wkennington.com>
 References: <20261220083900.1-1-william@wkennington.com>
@@ -115,862 +115,226 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace ftgmac100_reset()'s "lock the world" rtnl_lock() and
-phydev->lock juggling with a dedicated priv->reset_lock ordered strictly
-below rtnl_lock() and PHY/phylink locks:
+Avoid submitting zero-length DMA mappings or zero-length TX descriptors
+when a paged skb has skb_headlen(skb) == 0 or contains zero-length
+fragments (for example after TC/eBPF header pop):
+- Pull up to ETH_HLEN into the linear head when skb_headlen(skb) == 0.
+- Skip zero-length fragments in ftgmac100_hard_start_xmit(), mark LTS on
+  the final actually-mapped descriptor, and unwind only mapped
+  descriptors on DMA mapping failure.
 
-  rtnl_lock() -> PHY/phylink locks -> priv->reset_lock
-    -> mdio_lock / netif_addr_lock_bh() / __netif_tx_lock_bh()
-
-This removes the AB-BA deadlock between phy_stop() and adjust_link, lets
-ftgmac100_stop() synchronously cancel reset_task, executes
-ftgmac100_set_ringparam() and ftgmac100_set_features() synchronously
-with rollback (also fixing set_features reading stale netdev->features),
-and quiesces IRQs, NAPI, TX, and set_rx_mode() across the 10-20 ms
-Aspeed RMII SCU reset window.
-
-When external or MAC reset fails, keep IRQs, NAPI, and data-path MMIO
-quiesced, drop TX packets safely under __netif_tx_lock_bh(), and retry
-via delayed_work with capped exponential backoff (1s..30s) rather than
-re-enabling the device on wedged hardware.
+Also switch NAPI TX completion from dev_kfree_skb() to
+napi_consume_skb(skb, budget) so completed TX skbs use the per-CPU NAPI
+recycle cache while non-NAPI cleanup paths keep dev_kfree_skb_any().
 
 Signed-off-by: William A. Kennington III <william@wkennington.com>
 ---
- drivers/net/ethernet/faraday/ftgmac100.c | 476 ++++++++++++++++-------
- 1 file changed, 335 insertions(+), 141 deletions(-)
+ drivers/net/ethernet/faraday/ftgmac100.c | 82 ++++++++++++++++--------
+ 1 file changed, 55 insertions(+), 27 deletions(-)
 
 diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-index 8a7b6b2ea631f..b6d67466cf5c2 100644
+index ba5afae03ff62..d65225b04dc96 100644
 --- a/drivers/net/ethernet/faraday/ftgmac100.c
 +++ b/drivers/net/ethernet/faraday/ftgmac100.c
-@@ -114,7 +114,9 @@ struct ftgmac100 {
- 	struct device *dev;
- 	struct ncsi_dev *ndev;
- 	struct napi_struct napi;
--	struct work_struct reset_task;
-+	struct delayed_work reset_task;
-+	/* Serializes reset, open/stop, link updates, and config changes */
-+	struct mutex reset_lock;
- 	struct mii_bus *mii_bus;
- 	struct clk *clk;
- 
-@@ -138,7 +140,15 @@ struct ftgmac100 {
- 	bool aneg_pause;
- 
- 	/* Misc */
-+	bool opened;
- 	bool need_mac_restart;
-+	bool resetting;
-+	bool ext_reset_failed;
-+	bool hw_quiesced;
-+	unsigned int reset_retries;
-+	atomic_t reset_pending;
-+	bool rx_vlan;
-+	bool new_rx_vlan;
- };
- 
- static int ftgmac100_reset_mac(struct ftgmac100 *priv, u32 maccr)
-@@ -164,31 +174,64 @@ static int ftgmac100_reset_mac(struct ftgmac100 *priv, u32 maccr)
- 	return -EIO;
- }
- 
-+static void ftgmac100_schedule_reset(struct ftgmac100 *priv,
-+				     unsigned long delay)
-+{
-+	atomic_set(&priv->reset_pending, 1);
-+	mod_delayed_work(system_wq, &priv->reset_task, delay);
-+}
-+
-+static int ftgmac100_pulse_reset_ctrl(struct ftgmac100 *priv)
-+{
-+	int err;
-+
-+	/* Skip external reset when no reset line exists or when this MAC hosts
-+	 * an embedded MDIO bus sharing the MAC reset domain.
-+	 */
-+	if (!priv->rst || priv->mii_bus)
-+		return 0;
-+
-+	/* Quiesce active DMA bursts and run a bounded MAC software reset
-+	 * before asserting the external reset control (skip MAC MMIO if a
-+	 * prior external reset left the block held in reset).
-+	 */
-+	if (!priv->ext_reset_failed) {
-+		iowrite32(0, priv->base + FTGMAC100_OFFSET_MACCR);
-+		ioread32(priv->base + FTGMAC100_OFFSET_MACCR);
-+		ftgmac100_reset_mac(priv, 0);
-+		usleep_range(100, 200);
-+	}
-+
-+	err = reset_control_assert(priv->rst);
-+	if (err) {
-+		dev_err(priv->dev, "Failed to assert mac reset (%d)\n", err);
-+		return err;
-+	}
-+	usleep_range(10000, 20000);
-+	err = reset_control_deassert(priv->rst);
-+	if (err) {
-+		priv->ext_reset_failed = true;
-+		dev_err(priv->dev, "Failed to deassert mac reset (%d)\n", err);
-+		return err;
-+	}
-+
-+	priv->ext_reset_failed = false;
-+	return 0;
-+}
-+
- static int ftgmac100_reset_and_config_mac(struct ftgmac100 *priv)
+@@ -707,7 +707,7 @@ static void ftgmac100_free_tx_packet(struct ftgmac100 *priv,
+ 				     unsigned int pointer,
+ 				     struct sk_buff *skb,
+ 				     struct ftgmac100_txdes *txdes,
+-				     u32 ctl_stat)
++				     u32 ctl_stat, int budget)
  {
- 	u32 maccr = 0;
- 
--	/* Aspeed RMII needs SCU reset to clear status; skip when no reset
--	 * line exists or when this MAC hosts an embedded MDIO bus sharing
--	 * the MAC reset domain.
--	 */
--	if ((priv->quirks & FTGMAC100_QUIRK_RMII_RESET) &&
--	    priv->rst && !priv->mii_bus &&
--	    priv->netdev->phydev &&
--	    priv->netdev->phydev->interface == PHY_INTERFACE_MODE_RMII) {
--		int err;
-+	/* Aspeed RMII needs SCU reset to clear status */
-+	if (priv->ext_reset_failed ||
-+	    ((priv->quirks & FTGMAC100_QUIRK_RMII_RESET) &&
-+	     priv->netdev->phydev &&
-+	     priv->netdev->phydev->interface == PHY_INTERFACE_MODE_RMII)) {
-+		int err = ftgmac100_pulse_reset_ctrl(priv);
- 
--		err = reset_control_assert(priv->rst);
--		if (err) {
--			dev_err(priv->dev, "Failed to reset mac (%d)\n", err);
--			return err;
--		}
--		usleep_range(10000, 20000);
--		err = reset_control_deassert(priv->rst);
--		if (err) {
--			dev_err(priv->dev, "Failed to deassert mac reset (%d)\n", err);
-+		if (err)
- 			return err;
--		}
+ 	dma_addr_t map = le32_to_cpu(txdes->txdes3);
+ 	size_t len;
+@@ -721,12 +721,16 @@ static void ftgmac100_free_tx_packet(struct ftgmac100 *priv,
  	}
  
- 	switch (priv->cur_speed) {
-@@ -267,14 +310,18 @@ static int ftgmac100_initial_mac(struct ftgmac100 *priv)
- 
- static int ftgmac100_set_mac_addr(struct net_device *dev, void *p)
- {
-+	struct ftgmac100 *priv = netdev_priv(dev);
- 	int ret;
- 
- 	ret = eth_prepare_mac_addr_change(dev, p);
- 	if (ret < 0)
- 		return ret;
- 
-+	mutex_lock(&priv->reset_lock);
- 	eth_commit_mac_addr_change(dev, p);
--	ftgmac100_write_mac_addr(netdev_priv(dev), dev->dev_addr);
-+	if (!priv->hw_quiesced && !priv->ext_reset_failed)
-+		ftgmac100_write_mac_addr(priv, dev->dev_addr);
-+	mutex_unlock(&priv->reset_lock);
- 
- 	return 0;
- }
-@@ -321,10 +368,6 @@ static void ftgmac100_init_hw(struct ftgmac100 *priv)
- 	/* Write MAC address */
- 	ftgmac100_write_mac_addr(priv, priv->netdev->dev_addr);
- 
--	/* Write multicast filter */
--	iowrite32(priv->maht0, priv->base + FTGMAC100_OFFSET_MAHT0);
--	iowrite32(priv->maht1, priv->base + FTGMAC100_OFFSET_MAHT1);
--
- 	/* Configure descriptor sizes and increase burst sizes according
- 	 * to values in Aspeed SDK. The FIFO arbitration is enabled and
- 	 * the thresholds set based on the recommended values in the
-@@ -391,7 +434,7 @@ static void ftgmac100_start_hw(struct ftgmac100 *priv)
- 		maccr |= FTGMAC100_MACCR_HT_MULTI_EN;
- 
- 	/* Vlan filtering enabled */
--	if (priv->netdev->features & NETIF_F_HW_VLAN_CTAG_RX)
-+	if (priv->rx_vlan)
- 		maccr |= FTGMAC100_MACCR_RM_VLAN;
- 
- 	/* Hit the HW */
-@@ -401,6 +444,7 @@ static void ftgmac100_start_hw(struct ftgmac100 *priv)
- static void ftgmac100_stop_hw(struct ftgmac100 *priv)
- {
- 	iowrite32(0, priv->base + FTGMAC100_OFFSET_MACCR);
-+	ioread32(priv->base + FTGMAC100_OFFSET_MACCR);
- }
- 
- static void ftgmac100_calc_mc_hash(struct ftgmac100 *priv)
-@@ -424,14 +468,15 @@ static void ftgmac100_set_rx_mode(struct net_device *netdev)
- {
- 	struct ftgmac100 *priv = netdev_priv(netdev);
- 
--	/* Setup the hash filter */
--	ftgmac100_calc_mc_hash(priv);
--
--	/* Interface down ? that's all there is to do */
--	if (!netif_running(netdev))
-+	/* Interface down or resetting? ftgmac100_init_all() will
-+	 * recompute and program MAHT0/MAHT1 and MACCR before clearing
-+	 * priv->resetting.
-+	 */
-+	if (priv->resetting || !netif_running(netdev))
- 		return;
- 
--	/* Update the HW */
-+	/* Setup and update the hash filter */
-+	ftgmac100_calc_mc_hash(priv);
- 	iowrite32(priv->maht0, priv->base + FTGMAC100_OFFSET_MAHT0);
- 	iowrite32(priv->maht1, priv->base + FTGMAC100_OFFSET_MAHT1);
- 
-@@ -590,8 +635,7 @@ static bool ftgmac100_rx_packet(struct ftgmac100 *priv, int *processed)
- 	skb_put(skb, size);
- 
- 	/* Extract vlan tag */
--	if ((netdev->features & NETIF_F_HW_VLAN_CTAG_RX) &&
--	    (csum_vlan & FTGMAC100_RXDES1_VLANTAG_AVAIL))
-+	if (priv->rx_vlan && (csum_vlan & FTGMAC100_RXDES1_VLANTAG_AVAIL))
- 		__vlan_hwaccel_put_tag(skb, htons(ETH_P_8021Q),
- 				       csum_vlan & 0xffff);
- 
-@@ -782,6 +826,10 @@ static netdev_tx_t ftgmac100_hard_start_xmit(struct sk_buff *skb,
- 	u32 f_ctl_stat, ctl_stat, csum_vlan;
- 	dma_addr_t map;
- 
-+	/* Drop packets while hardware is quiesced after a failed MAC reset */
-+	if (unlikely(priv->hw_quiesced))
-+		goto drop;
-+
- 	/* Reject oversize packets */
- 	if (unlikely(skb->len > MAX_PKT_SIZE)) {
- 		if (net_ratelimit())
-@@ -1172,6 +1220,8 @@ static int ftgmac100_mdiobus_write(struct mii_bus *bus, int phy_addr,
- 	return -EIO;
- }
- 
-+static int __ftgmac100_reset(struct ftgmac100 *priv);
-+
- static void ftgmac100_get_drvinfo(struct net_device *netdev,
- 				  struct ethtool_drvinfo *info)
- {
-@@ -1190,8 +1240,10 @@ ftgmac100_get_ringparam(struct net_device *netdev,
- 	memset(ering, 0, sizeof(*ering));
- 	ering->rx_max_pending = MAX_RX_QUEUE_ENTRIES;
- 	ering->tx_max_pending = MAX_TX_QUEUE_ENTRIES;
-+	mutex_lock(&priv->reset_lock);
- 	ering->rx_pending = priv->rx_q_entries;
- 	ering->tx_pending = priv->tx_q_entries;
-+	mutex_unlock(&priv->reset_lock);
- }
- 
- static int
-@@ -1201,6 +1253,8 @@ ftgmac100_set_ringparam(struct net_device *netdev,
- 			struct netlink_ext_ack *extack)
- {
- 	struct ftgmac100 *priv = netdev_priv(netdev);
-+	unsigned int old_rx, old_tx;
-+	int err = 0;
- 
- 	if (ering->rx_pending > MAX_RX_QUEUE_ENTRIES ||
- 	    ering->tx_pending > MAX_TX_QUEUE_ENTRIES ||
-@@ -1211,12 +1265,21 @@ ftgmac100_set_ringparam(struct net_device *netdev,
- 	    !is_power_of_2(ering->tx_pending))
- 		return -EINVAL;
- 
-+	mutex_lock(&priv->reset_lock);
-+	old_rx = priv->new_rx_q_entries;
-+	old_tx = priv->new_tx_q_entries;
- 	priv->new_rx_q_entries = ering->rx_pending;
- 	priv->new_tx_q_entries = ering->tx_pending;
--	if (netif_running(netdev))
--		schedule_work(&priv->reset_task);
-+	if (priv->opened) {
-+		err = __ftgmac100_reset(priv);
-+		if (err) {
-+			priv->new_rx_q_entries = old_rx;
-+			priv->new_tx_q_entries = old_tx;
-+		}
+ 	/* Free SKB on last segment */
+-	if (ctl_stat & FTGMAC100_TXDES0_LTS)
+-		dev_kfree_skb(skb);
++	if (ctl_stat & FTGMAC100_TXDES0_LTS) {
++		if (budget >= 0)
++			napi_consume_skb(skb, budget);
++		else
++			dev_kfree_skb_any(skb);
 +	}
-+	mutex_unlock(&priv->reset_lock);
- 
--	return 0;
-+	return err;
+ 	priv->tx_skbs[pointer] = NULL;
  }
  
- static void ftgmac100_get_pauseparam(struct net_device *netdev,
-@@ -1224,9 +1287,11 @@ static void ftgmac100_get_pauseparam(struct net_device *netdev,
- {
- 	struct ftgmac100 *priv = netdev_priv(netdev);
- 
-+	mutex_lock(&priv->reset_lock);
- 	pause->autoneg = priv->aneg_pause;
- 	pause->tx_pause = priv->tx_pause;
- 	pause->rx_pause = priv->rx_pause;
-+	mutex_unlock(&priv->reset_lock);
- }
- 
- static int ftgmac100_set_pauseparam(struct net_device *netdev,
-@@ -1235,17 +1300,20 @@ static int ftgmac100_set_pauseparam(struct net_device *netdev,
- 	struct ftgmac100 *priv = netdev_priv(netdev);
- 	struct phy_device *phydev = netdev->phydev;
- 
-+	mutex_lock(&priv->reset_lock);
- 	priv->aneg_pause = pause->autoneg;
- 	priv->tx_pause = pause->tx_pause;
- 	priv->rx_pause = pause->rx_pause;
-+	mutex_unlock(&priv->reset_lock);
- 
- 	if (phydev)
- 		phy_set_asym_pause(phydev, pause->rx_pause, pause->tx_pause);
- 
--	if (netif_running(netdev)) {
--		if (!(phydev && priv->aneg_pause))
--			ftgmac100_config_pause(priv);
--	}
-+	mutex_lock(&priv->reset_lock);
-+	if (priv->opened && !priv->hw_quiesced && !priv->ext_reset_failed &&
-+	    !(phydev && priv->aneg_pause))
-+		ftgmac100_config_pause(priv);
-+	mutex_unlock(&priv->reset_lock);
- 
- 	return 0;
- }
-@@ -1291,7 +1359,7 @@ static irqreturn_t ftgmac100_interrupt(int irq, void *dev_id)
- 				netdev_warn(netdev,
- 					   "AHB bus error ! Resetting chip.\n");
- 			iowrite32(0, priv->base + FTGMAC100_OFFSET_IER);
--			schedule_work(&priv->reset_task);
-+			ftgmac100_schedule_reset(priv, 0);
- 			return IRQ_HANDLED;
- 		}
- 
-@@ -1343,12 +1411,20 @@ static int ftgmac100_poll(struct napi_struct *napi, int budget)
- 	 * after an RX overflow
- 	 */
- 	if (budget && unlikely(priv->need_mac_restart)) {
--		ftgmac100_start_hw(priv);
-+		bool restarted = false;
-+
-+		netif_addr_lock_bh(priv->netdev);
- 		priv->need_mac_restart = false;
-+		if (likely(!priv->resetting)) {
-+			ftgmac100_start_hw(priv);
-+			restarted = true;
-+		}
-+		netif_addr_unlock_bh(priv->netdev);
- 
- 		/* Re-enable "bad" interrupts */
--		iowrite32(FTGMAC100_INT_BAD,
--			  priv->base + FTGMAC100_OFFSET_IER);
-+		if (restarted)
-+			iowrite32(FTGMAC100_INT_BAD,
-+				  priv->base + FTGMAC100_OFFSET_IER);
- 	}
- 
- 	/* As long as we are waiting for transmit packets to be
-@@ -1377,11 +1453,10 @@ static int ftgmac100_poll(struct napi_struct *napi, int budget)
- 			return budget;
- 
- 		/* deschedule NAPI */
--		napi_complete(napi);
--
--		/* enable all interrupts */
--		iowrite32(FTGMAC100_INT_ALL,
--			  priv->base + FTGMAC100_OFFSET_IER);
-+		if (napi_complete_done(napi, work_done))
-+			/* enable all interrupts */
-+			iowrite32(FTGMAC100_INT_ALL,
-+				  priv->base + FTGMAC100_OFFSET_IER);
- 	}
- 
- 	return work_done;
-@@ -1402,7 +1477,15 @@ static int ftgmac100_init_all(struct ftgmac100 *priv, bool ignore_alloc_err)
- 	/* Reinit and restart HW */
- 	ftgmac100_init_hw(priv);
- 	ftgmac100_config_pause(priv);
-+
-+	netif_addr_lock_bh(priv->netdev);
-+	priv->rx_vlan = priv->new_rx_vlan;
-+	ftgmac100_calc_mc_hash(priv);
-+	iowrite32(priv->maht0, priv->base + FTGMAC100_OFFSET_MAHT0);
-+	iowrite32(priv->maht1, priv->base + FTGMAC100_OFFSET_MAHT1);
- 	ftgmac100_start_hw(priv);
-+	priv->resetting = false;
-+	netif_addr_unlock_bh(priv->netdev);
- 
- 	/* Re-enable the device */
- 	napi_enable(&priv->napi);
-@@ -1414,59 +1497,118 @@ static int ftgmac100_init_all(struct ftgmac100 *priv, bool ignore_alloc_err)
- 	return err;
- }
- 
--static void ftgmac100_reset(struct ftgmac100 *priv)
-+static int __ftgmac100_reset(struct ftgmac100 *priv)
+-static bool ftgmac100_tx_complete_packet(struct ftgmac100 *priv)
++static bool ftgmac100_tx_complete_packet(struct ftgmac100 *priv, int budget)
  {
  	struct net_device *netdev = priv->netdev;
-+	struct netdev_queue *txq = netdev_get_tx_queue(netdev, 0);
-+	bool was_quiesced;
- 	int err;
+ 	struct ftgmac100_txdes *txdes;
+@@ -746,7 +750,7 @@ static bool ftgmac100_tx_complete_packet(struct ftgmac100 *priv)
+ 		netdev->stats.tx_packets++;
+ 		netdev->stats.tx_bytes += skb->len;
+ 	}
+-	ftgmac100_free_tx_packet(priv, pointer, skb, txdes, ctl_stat);
++	ftgmac100_free_tx_packet(priv, pointer, skb, txdes, ctl_stat, budget);
+ 	txdes->txdes0 = cpu_to_le32(ctl_stat & priv->txdes0_edotr_mask);
  
-+	lockdep_assert_held(&priv->reset_lock);
-+
-+	/* Check if the interface is still up */
-+	if (!priv->opened)
-+		return 0;
-+
- 	netdev_dbg(netdev, "Resetting NIC...\n");
+ 	/* Ensure the descriptor config is visible before setting the tx
+@@ -759,13 +763,13 @@ static bool ftgmac100_tx_complete_packet(struct ftgmac100 *priv)
+ 	return true;
+ }
  
--	/* Lock the world */
--	rtnl_lock();
--	if (netdev->phydev)
--		mutex_lock(&netdev->phydev->lock);
-+	was_quiesced = priv->hw_quiesced;
-+
-+	/* Block concurrent set_rx_mode() during reset */
-+	netif_addr_lock_bh(netdev);
-+	priv->resetting = true;
-+	netif_addr_unlock_bh(netdev);
-+
-+	netif_trans_update(netdev);
-+	if (!was_quiesced) {
-+		/* Quiesce hardirqs, NAPI, and TX, then wait out any in-flight
-+		 * ftgmac100_poll() between napi_complete_done() and its
-+		 * trailing IER write before touching MMIO or external reset.
-+		 */
-+		disable_irq(netdev->irq);
-+		napi_disable(&priv->napi);
-+		netif_tx_disable(netdev);
-+		synchronize_net();
-+	} else {
-+		/* Drain any in-flight hard_start_xmit() drop path */
-+		netif_tx_disable(netdev);
-+	}
-+
- 	if (priv->mii_bus)
- 		mutex_lock(&priv->mii_bus->mdio_lock);
+-static void ftgmac100_tx_complete(struct ftgmac100 *priv)
++static void ftgmac100_tx_complete(struct ftgmac100 *priv, int budget)
+ {
+ 	struct net_device *netdev = priv->netdev;
  
-+	if (!was_quiesced) {
-+		/* Mask and flush IER and stop MAC before reset */
-+		iowrite32(0, priv->base + FTGMAC100_OFFSET_IER);
-+		ioread32(priv->base + FTGMAC100_OFFSET_IER);
-+		priv->need_mac_restart = false;
-+		ftgmac100_stop_hw(priv);
-+	}
+ 	/* Process all completed packets */
+ 	while (ftgmac100_tx_buf_cleanable(priv) &&
+-	       ftgmac100_tx_complete_packet(priv))
++	       ftgmac100_tx_complete_packet(priv, budget))
+ 		;
  
--	/* Check if the interface is still up */
--	if (!netif_running(netdev))
--		goto bail;
-+	err = ftgmac100_reset_and_config_mac(priv);
+ 	/* Restart queue if needed */
+@@ -813,9 +817,9 @@ static netdev_tx_t ftgmac100_hard_start_xmit(struct sk_buff *skb,
+ 					     struct net_device *netdev)
+ {
+ 	struct ftgmac100 *priv = netdev_priv(netdev);
+-	struct ftgmac100_txdes *txdes, *first;
+-	unsigned int pointer, nfrags, len, i, j;
+-	u32 f_ctl_stat, ctl_stat, csum_vlan;
++	struct ftgmac100_txdes *txdes, *first, *prev = NULL;
++	unsigned int pointer, end_ptr, nfrags, len, i;
++	u32 f_ctl_stat, ctl_stat, prev_ctl_stat = 0, csum_vlan;
+ 	dma_addr_t map;
  
--	/* Stop the network stack */
--	netif_trans_update(netdev);
--	napi_disable(&priv->napi);
--	netif_tx_disable(netdev);
-+	if (priv->mii_bus)
-+		mutex_unlock(&priv->mii_bus->mdio_lock);
-+
-+	/* Free all rx and tx buffers (host memory only) */
-+	ftgmac100_free_buffers(priv);
- 
--	/* Stop and reset the MAC */
--	ftgmac100_stop_hw(priv);
--	err = ftgmac100_reset_and_config_mac(priv);
- 	if (err) {
--		/* Not much we can do ... it might come back... */
--		netdev_err(netdev, "attempting to continue...\n");
-+		unsigned long delay = HZ << min_t(unsigned int,
-+						  priv->reset_retries, 5);
-+
-+		/* Keep IRQ, NAPI, and data-path MMIO disabled; drop TX in
-+		 * hard_start_xmit() while quiesced so dev_watchdog() does not
-+		 * fire continuously, and retry with capped exponential backoff.
-+		 */
-+		if (net_ratelimit())
-+			netdev_err(netdev,
-+				   "MAC reset failed (%d), quiescing device\n",
-+				   err);
-+		__netif_tx_lock_bh(txq);
-+		priv->hw_quiesced = true;
-+		netif_wake_queue(netdev);
-+		__netif_tx_unlock_bh(txq);
-+		/* Only driver-owned (PHY-less) links mutate carrier here;
-+		 * phylib owns carrier whenever netdev->phydev is attached.
-+		 */
-+		if (!netdev->phydev)
-+			netif_carrier_off(netdev);
-+		if (priv->reset_retries < 5)
-+			priv->reset_retries++;
-+		ftgmac100_schedule_reset(priv, min(delay, 30UL * HZ));
-+		return err;
+ 	/* Drop packets while hardware is quiesced after a failed MAC reset */
+@@ -843,8 +847,15 @@ static netdev_tx_t ftgmac100_hard_start_xmit(struct sk_buff *skb,
+ 		return NETDEV_TX_OK;
  	}
  
--	/* Free all rx and tx buffers */
--	ftgmac100_free_buffers(priv);
-+	priv->reset_retries = 0;
-+	atomic_set(&priv->reset_pending, 0);
-+	cancel_delayed_work(&priv->reset_task);
-+	__netif_tx_lock_bh(txq);
-+	priv->hw_quiesced = false;
-+	__netif_tx_unlock_bh(txq);
- 
- 	/* Setup everything again and restart chip */
- 	ftgmac100_init_all(priv, true);
-+	enable_irq(netdev->irq);
-+	if (was_quiesced && !netdev->phydev) {
-+		netif_tx_lock_bh(netdev);
-+		netif_carrier_on(netdev);
-+		netif_tx_unlock_bh(netdev);
-+	}
- 
- 	netdev_dbg(netdev, "Reset done !\n");
--bail:
--	if (priv->mii_bus)
--		mutex_unlock(&priv->mii_bus->mdio_lock);
--	if (netdev->phydev)
--		mutex_unlock(&netdev->phydev->lock);
--	rtnl_unlock();
-+	return 0;
- }
- 
- static void ftgmac100_reset_task(struct work_struct *work)
- {
- 	struct ftgmac100 *priv = container_of(work, struct ftgmac100,
--					      reset_task);
-+					      reset_task.work);
- 
--	ftgmac100_reset(priv);
-+	mutex_lock(&priv->reset_lock);
-+	if (atomic_xchg(&priv->reset_pending, 0))
-+		__ftgmac100_reset(priv);
-+	mutex_unlock(&priv->reset_lock);
- }
- 
- static void ftgmac100_adjust_link(struct net_device *netdev)
-@@ -1476,12 +1618,21 @@ static void ftgmac100_adjust_link(struct net_device *netdev)
- 	bool tx_pause, rx_pause;
- 	int new_speed;
- 
-+	/* If phylib turned carrier off while phydev->link is still set
-+	 * (e.g. phy_start_cable_test() -> phy_link_down()), leave cached
-+	 * link state untouched and avoid resetting the MAC.
+-	/* Read fragment count after csum prep and padding, which may
+-	 * linearize or pull fragments from the skb.
++	/* Ensure the linear head is non-empty so we never submit a
++	 * zero-length DMA mapping or FTS descriptor.
 +	 */
-+	if (phydev->link && !netif_carrier_ok(netdev))
-+		return;
++	if (unlikely(!skb_headlen(skb)) &&
++	    !pskb_may_pull(skb, min_t(unsigned int, skb->len, ETH_HLEN)))
++		goto drop;
 +
- 	/* We store "no link" as speed 0 */
- 	if (!phydev->link)
- 		new_speed = 0;
- 	else
- 		new_speed = phydev->speed;
- 
-+	mutex_lock(&priv->reset_lock);
-+
- 	/* Grab pause settings from PHY if configured to do so */
- 	if (priv->aneg_pause) {
- 		rx_pause = tx_pause = phydev->pause;
-@@ -1493,11 +1644,14 @@ static void ftgmac100_adjust_link(struct net_device *netdev)
- 	}
- 
- 	/* Link hasn't changed, do nothing */
--	if (phydev->speed == priv->cur_speed &&
-+	if (!priv->hw_quiesced &&
-+	    new_speed == priv->cur_speed &&
- 	    phydev->duplex == priv->cur_duplex &&
- 	    rx_pause == priv->rx_pause &&
--	    tx_pause == priv->tx_pause)
-+	    tx_pause == priv->tx_pause) {
-+		mutex_unlock(&priv->reset_lock);
- 		return;
-+	}
- 
- 	/* Print status if we have a link or we had one and just lost it,
- 	 * don't print otherwise.
-@@ -1511,23 +1665,13 @@ static void ftgmac100_adjust_link(struct net_device *netdev)
- 	priv->tx_pause = tx_pause;
- 
- 	/* Link is down, do nothing else */
--	if (!new_speed)
-+	if (!new_speed) {
-+		mutex_unlock(&priv->reset_lock);
- 		return;
-+	}
- 
--	/* Disable all interrupts */
--	iowrite32(0, priv->base + FTGMAC100_OFFSET_IER);
--
--	/* Release phy lock to allow ftgmac100_reset to acquire it, keeping lock
--	 * order consistent to prevent dead lock.
--	 */
--	if (netdev->phydev)
--		mutex_unlock(&netdev->phydev->lock);
--
--	ftgmac100_reset(priv);
--
--	if (netdev->phydev)
--		mutex_lock(&netdev->phydev->lock);
--
-+	__ftgmac100_reset(priv);
-+	mutex_unlock(&priv->reset_lock);
- }
- 
- static int ftgmac100_mii_probe(struct net_device *netdev)
-@@ -1595,6 +1739,47 @@ static int ftgmac100_mii_probe(struct net_device *netdev)
- 	return 0;
- }
- 
-+static void ftgmac100_teardown(struct ftgmac100 *priv)
-+{
-+	struct net_device *netdev = priv->netdev;
-+
-+	mutex_lock(&priv->reset_lock);
-+	priv->opened = false;
-+
-+	netif_addr_lock_bh(netdev);
-+	priv->resetting = true;
-+	netif_addr_unlock_bh(netdev);
-+
-+	free_irq(netdev->irq, netdev);
-+	if (!priv->hw_quiesced)
-+		napi_disable(&priv->napi);
-+	netif_napi_del(&priv->napi);
-+	netif_tx_disable(netdev);
-+	priv->need_mac_restart = false;
-+
-+	/* disable and flush all interrupts before stopping MAC */
-+	if (!priv->hw_quiesced && !priv->ext_reset_failed) {
-+		iowrite32(0, priv->base + FTGMAC100_OFFSET_IER);
-+		ioread32(priv->base + FTGMAC100_OFFSET_IER);
-+		if (priv->mii_bus)
-+			mutex_lock(&priv->mii_bus->mdio_lock);
-+		ftgmac100_stop_hw(priv);
-+		ftgmac100_reset_mac(priv, 0);
-+		if (netdev->addr_assign_type != NET_ADDR_RANDOM)
-+			ftgmac100_write_mac_addr(priv, netdev->dev_addr);
-+		if (priv->mii_bus)
-+			mutex_unlock(&priv->mii_bus->mdio_lock);
-+	}
-+	priv->hw_quiesced = false;
-+	priv->reset_retries = 0;
-+	atomic_set(&priv->reset_pending, 0);
-+	ftgmac100_free_buffers(priv);
-+	ftgmac100_free_rings(priv);
-+	mutex_unlock(&priv->reset_lock);
-+
-+	cancel_delayed_work_sync(&priv->reset_task);
-+}
-+
- static int ftgmac100_open(struct net_device *netdev)
- {
- 	struct ftgmac100 *priv = netdev_priv(netdev);
-@@ -1603,10 +1788,17 @@ static int ftgmac100_open(struct net_device *netdev)
- 	if (priv->use_ncsi && !priv->ndev)
- 		return -ENODEV;
- 
-+	mutex_lock(&priv->reset_lock);
-+
-+	netif_addr_lock_bh(netdev);
-+	priv->resetting = true;
-+	netif_addr_unlock_bh(netdev);
-+
- 	/* Allocate ring buffers  */
- 	err = ftgmac100_alloc_rings(priv);
- 	if (err) {
- 		netdev_err(netdev, "Failed to allocate descriptors\n");
-+		mutex_unlock(&priv->reset_lock);
- 		return err;
- 	}
- 
-@@ -1625,9 +1817,16 @@ static int ftgmac100_open(struct net_device *netdev)
- 	}
- 
- 	/* Reset the hardware */
-+	if (priv->mii_bus)
-+		mutex_lock(&priv->mii_bus->mdio_lock);
- 	err = ftgmac100_reset_and_config_mac(priv);
-+	if (priv->mii_bus)
-+		mutex_unlock(&priv->mii_bus->mdio_lock);
- 	if (err)
- 		goto err_hw;
-+	priv->hw_quiesced = false;
-+	priv->reset_retries = 0;
-+	atomic_set(&priv->reset_pending, 0);
- 
- 	/* Initialize NAPI */
- 	netif_napi_add(netdev, &priv->napi, ftgmac100_poll);
-@@ -1645,15 +1844,16 @@ static int ftgmac100_open(struct net_device *netdev)
- 		netdev_err(netdev, "Failed to allocate packet buffers\n");
- 		goto err_alloc;
- 	}
-+	priv->opened = true;
-+	if (!netdev->phydev || priv->use_ncsi)
-+		netif_carrier_on(netdev);
-+	mutex_unlock(&priv->reset_lock);
- 
- 	if (netdev->phydev) {
- 		/* If we have a PHY, start polling */
- 		phy_start(netdev->phydev);
- 	}
- 	if (priv->use_ncsi) {
--		/* If using NC-SI, set our carrier on and start the stack */
--		netif_carrier_on(netdev);
--
- 		/* Start the NCSI device */
- 		err = ncsi_start_dev(priv->ndev);
- 		if (err)
-@@ -1663,18 +1863,20 @@ static int ftgmac100_open(struct net_device *netdev)
- 	return 0;
- 
- err_ncsi:
--	phy_stop(netdev->phydev);
-+	if (netdev->phydev)
-+		phy_stop(netdev->phydev);
-+	ftgmac100_teardown(priv);
- 	netif_carrier_off(netdev);
--	napi_disable(&priv->napi);
--	netif_stop_queue(netdev);
-+	return err;
-+
- err_alloc:
--	ftgmac100_free_buffers(priv);
- 	free_irq(netdev->irq, netdev);
-+	ftgmac100_free_buffers(priv);
- err_irq:
- 	netif_napi_del(&priv->napi);
- err_hw:
--	iowrite32(0, priv->base + FTGMAC100_OFFSET_IER);
- 	ftgmac100_free_rings(priv);
-+	mutex_unlock(&priv->reset_lock);
- 	return err;
- }
- 
-@@ -1682,29 +1884,15 @@ static int ftgmac100_stop(struct net_device *netdev)
- {
- 	struct ftgmac100 *priv = netdev_priv(netdev);
- 
--	/* Note about the reset task: We are called with the rtnl lock
--	 * held, so we are synchronized against the core of the reset
--	 * task. We must not try to synchronously cancel it otherwise
--	 * we can deadlock. But since it will test for netif_running()
--	 * which has already been cleared by the net core, we don't
--	 * anything special to do.
--	 */
--
--	/* disable all interrupts */
--	iowrite32(0, priv->base + FTGMAC100_OFFSET_IER);
--
--	netif_stop_queue(netdev);
--	napi_disable(&priv->napi);
--	netif_napi_del(&priv->napi);
--	if (netdev->phydev)
--		phy_stop(netdev->phydev);
- 	if (priv->ndev)
- 		ncsi_stop_dev(priv->ndev);
-+	if (netdev->phydev)
-+		phy_stop(netdev->phydev);
- 
--	ftgmac100_stop_hw(priv);
--	free_irq(netdev->irq, netdev);
--	ftgmac100_free_buffers(priv);
--	ftgmac100_free_rings(priv);
-+	ftgmac100_teardown(priv);
-+
-+	if (!netdev->phydev || priv->use_ncsi)
-+		netif_carrier_off(netdev);
- 
- 	return 0;
- }
-@@ -1713,11 +1901,8 @@ static void ftgmac100_tx_timeout(struct net_device *netdev, unsigned int txqueue
- {
- 	struct ftgmac100 *priv = netdev_priv(netdev);
- 
--	/* Disable all interrupts */
--	iowrite32(0, priv->base + FTGMAC100_OFFSET_IER);
--
- 	/* Do the reset outside of interrupt context */
--	schedule_work(&priv->reset_task);
-+	ftgmac100_schedule_reset(priv, 0);
- }
- 
- static int ftgmac100_set_features(struct net_device *netdev,
-@@ -1725,23 +1910,27 @@ static int ftgmac100_set_features(struct net_device *netdev,
- {
- 	struct ftgmac100 *priv = netdev_priv(netdev);
- 	netdev_features_t changed = netdev->features ^ features;
-+	int err = 0;
- 
--	if (!netif_running(netdev))
--		return 0;
--
--	/* Update the vlan filtering bit */
- 	if (changed & NETIF_F_HW_VLAN_CTAG_RX) {
--		u32 maccr;
--
--		maccr = ioread32(priv->base + FTGMAC100_OFFSET_MACCR);
--		if (priv->netdev->features & NETIF_F_HW_VLAN_CTAG_RX)
--			maccr |= FTGMAC100_MACCR_RM_VLAN;
--		else
--			maccr &= ~FTGMAC100_MACCR_RM_VLAN;
--		iowrite32(maccr, priv->base + FTGMAC100_OFFSET_MACCR);
-+		bool old_rx_vlan;
-+
-+		mutex_lock(&priv->reset_lock);
-+		old_rx_vlan = priv->new_rx_vlan;
-+		priv->new_rx_vlan = !!(features & NETIF_F_HW_VLAN_CTAG_RX);
-+		if (priv->opened) {
-+			err = __ftgmac100_reset(priv);
-+			if (err)
-+				priv->new_rx_vlan = old_rx_vlan;
-+		} else {
-+			netif_addr_lock_bh(netdev);
-+			priv->rx_vlan = priv->new_rx_vlan;
-+			netif_addr_unlock_bh(netdev);
-+		}
-+		mutex_unlock(&priv->reset_lock);
- 	}
- 
--	return 0;
-+	return err;
- }
- 
- static const struct net_device_ops ftgmac100_netdev_ops = {
-@@ -2018,7 +2207,8 @@ static int ftgmac100_probe(struct platform_device *pdev)
- 	priv->netdev = netdev;
- 	priv->dev = &pdev->dev;
- 	priv->quirks = quirks;
--	INIT_WORK(&priv->reset_task, ftgmac100_reset_task);
-+	INIT_DELAYED_WORK(&priv->reset_task, ftgmac100_reset_task);
-+	mutex_init(&priv->reset_lock);
- 
- 	/* map io memory */
- 	priv->res = devm_request_mem_region(&pdev->dev,
-@@ -2079,6 +2269,8 @@ static int ftgmac100_probe(struct platform_device *pdev)
- 			goto err;
- 	}
- 
-+	priv->resetting = true;
-+
- 	/* Default ring sizes */
- 	priv->rx_q_entries = priv->new_rx_q_entries = DEF_RX_QUEUE_ENTRIES;
- 	priv->tx_q_entries = priv->new_tx_q_entries = DEF_TX_QUEUE_ENTRIES;
-@@ -2102,6 +2294,8 @@ static int ftgmac100_probe(struct platform_device *pdev)
- 	if (np && of_get_property(np, "no-hw-checksum", NULL))
- 		netdev->hw_features &= ~(NETIF_F_HW_CSUM | NETIF_F_RXCSUM);
- 	netdev->features |= netdev->hw_features;
-+	priv->rx_vlan = !!(netdev->features & NETIF_F_HW_VLAN_CTAG_RX);
-+	priv->new_rx_vlan = priv->rx_vlan;
- 
- 	/* register network device */
- 	err = register_netdev(netdev);
-@@ -2147,7 +2341,7 @@ static void ftgmac100_remove(struct platform_device *pdev)
- 	/* There's a small chance the reset task will have been re-queued,
- 	 * during stop, make sure it's gone before we free the structure.
++	/* Read fragment count after csum prep, padding, and head pull,
++	 * which may linearize or consume fragments from the skb.
  	 */
--	cancel_work_sync(&priv->reset_task);
-+	cancel_delayed_work_sync(&priv->reset_task);
+ 	nfrags = skb_shinfo(skb)->nr_frags;
  
- 	ftgmac100_phy_disconnect(netdev);
- }
+@@ -867,7 +878,8 @@ static netdev_tx_t ftgmac100_hard_start_xmit(struct sk_buff *skb,
+ 
+ 	/* Grab the next free tx descriptor */
+ 	pointer = priv->tx_pointer;
+-	txdes = first = &priv->txdes[pointer];
++	first = &priv->txdes[pointer];
++	txdes = first;
+ 
+ 	/* Setup it up with the packet head. Don't write the head to the
+ 	 * ring just yet
+@@ -877,8 +889,6 @@ static netdev_tx_t ftgmac100_hard_start_xmit(struct sk_buff *skb,
+ 	f_ctl_stat |= FTGMAC100_TXDES0_TXDMA_OWN;
+ 	f_ctl_stat |= FTGMAC100_TXDES0_TXBUF_SIZE(len);
+ 	f_ctl_stat |= FTGMAC100_TXDES0_FTS;
+-	if (nfrags == 0)
+-		f_ctl_stat |= FTGMAC100_TXDES0_LTS;
+ 	txdes->txdes3 = cpu_to_le32(map);
+ 	txdes->txdes1 = cpu_to_le32(csum_vlan);
+ 
+@@ -890,6 +900,8 @@ static netdev_tx_t ftgmac100_hard_start_xmit(struct sk_buff *skb,
+ 		skb_frag_t *frag = &skb_shinfo(skb)->frags[i];
+ 
+ 		len = skb_frag_size(frag);
++		if (unlikely(!len))
++			continue;
+ 
+ 		/* Map it */
+ 		map = skb_frag_dma_map(priv->dev, frag, 0, len,
+@@ -897,23 +909,35 @@ static netdev_tx_t ftgmac100_hard_start_xmit(struct sk_buff *skb,
+ 		if (dma_mapping_error(priv->dev, map))
+ 			goto dma_err;
+ 
++		/* Flush the previous fragment's txdes0 now that we know it is
++		 * not the last descriptor, avoiding any uncached RMW.
++		 */
++		if (prev)
++			prev->txdes0 = cpu_to_le32(prev_ctl_stat);
++
+ 		/* Setup descriptor */
+ 		priv->tx_skbs[pointer] = skb;
+ 		txdes = &priv->txdes[pointer];
+ 		ctl_stat = ftgmac100_base_tx_ctlstat(priv, pointer);
+ 		ctl_stat |= FTGMAC100_TXDES0_TXDMA_OWN;
+ 		ctl_stat |= FTGMAC100_TXDES0_TXBUF_SIZE(len);
+-		if (i == (nfrags - 1))
+-			ctl_stat |= FTGMAC100_TXDES0_LTS;
+-		txdes->txdes0 = cpu_to_le32(ctl_stat);
+ 		txdes->txdes1 = 0;
+ 		txdes->txdes3 = cpu_to_le32(map);
++		prev = txdes;
++		prev_ctl_stat = ctl_stat;
+ 
+ 		/* Next one */
+ 		pointer = ftgmac100_next_tx_pointer(priv, pointer);
+ 	}
+ 
+-	/* Order the previous packet and descriptor udpates
++	/* Mark the final actually-mapped descriptor with LTS */
++	if (prev)
++		prev->txdes0 = cpu_to_le32(prev_ctl_stat |
++					   FTGMAC100_TXDES0_LTS);
++	else
++		f_ctl_stat |= FTGMAC100_TXDES0_LTS;
++
++	/* Order the previous packet and descriptor updates
+ 	 * before setting the OWN bit on the first descriptor.
+ 	 */
+ 	dma_wmb();
+@@ -948,17 +972,21 @@ static netdev_tx_t ftgmac100_hard_start_xmit(struct sk_buff *skb,
+ 	if (net_ratelimit())
+ 		netdev_err(netdev, "map tx fragment failed\n");
+ 
+-	/* Free head */
++	/* Free head and all mapped fragments up to end_ptr */
++	if (prev)
++		prev->txdes0 = cpu_to_le32(prev_ctl_stat);
++	end_ptr = pointer;
+ 	pointer = priv->tx_pointer;
+-	ftgmac100_free_tx_packet(priv, pointer, skb, first, f_ctl_stat);
++	ftgmac100_free_tx_packet(priv, pointer, skb, first, f_ctl_stat, -1);
+ 	first->txdes0 = cpu_to_le32(f_ctl_stat & priv->txdes0_edotr_mask);
+ 
+-	/* Then all fragments */
+-	for (j = 0; j < i; j++) {
+-		pointer = ftgmac100_next_tx_pointer(priv, pointer);
++	for (pointer = ftgmac100_next_tx_pointer(priv, pointer);
++	     pointer != end_ptr;
++	     pointer = ftgmac100_next_tx_pointer(priv, pointer)) {
+ 		txdes = &priv->txdes[pointer];
+ 		ctl_stat = le32_to_cpu(txdes->txdes0);
+-		ftgmac100_free_tx_packet(priv, pointer, skb, txdes, ctl_stat);
++		ftgmac100_free_tx_packet(priv, pointer, skb, txdes, ctl_stat,
++					 -1);
+ 		txdes->txdes0 = cpu_to_le32(ctl_stat & priv->txdes0_edotr_mask);
+ 	}
+ 
+@@ -1004,7 +1032,7 @@ static void ftgmac100_free_buffers(struct ftgmac100 *priv)
+ 		if (!skb)
+ 			continue;
+ 		ftgmac100_free_tx_packet(priv, pointer, skb, txdes,
+-					 le32_to_cpu(txdes->txdes0));
++					 le32_to_cpu(txdes->txdes0), -1);
+ 	}
+ 
+ 	priv->rx_pointer = 0;
+@@ -1439,7 +1467,7 @@ static int ftgmac100_poll(struct napi_struct *napi, int budget)
+ 
+ 	/* Handle TX completions */
+ 	if (ftgmac100_tx_buf_cleanable(priv))
+-		ftgmac100_tx_complete(priv);
++		ftgmac100_tx_complete(priv, budget);
+ 
+ 	/* Handle RX packets */
+ 	while (work_done < budget) {
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
