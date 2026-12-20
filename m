@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728050;
-	b=tiBats/qkK3ET1FUIHJV8bwPrWwRlVnjQcOnl7oXoBobI19xKwv+xTXi5ZRGWA67WUpa
-	 IhMZI55DWx/j2OzTiolXZJuiJdYGMFIN4HpTSEDQGwXqnTMxftTRvduv1u0Y6eocnQCrj
-	 kqrFXwzI4pOk5x9LVze4oIwLHWxjf0/xLiwzr4sUu5pweDW5XTW14i/nHwchcprGtwPzR
-	 fhRKzKbZ5Rg6lbfWgM++vlbcTIgsi4GRVFByx47DM8TDFVeJPA9lwXPCwjrOXi7942BCl
-	 wwDdn3LaJgB6CniX/XdDjKFfRluGvZJUuB6ub8NEL/abNBpJBuJ7yCjcIW057nCbm2w==
+	t=1797728051;
+	b=vmjwU7BYQ8SCUR4fIteiEWTc/JvSS49E6PY8GIAOPNu1PHmayYs2B7aeVj7jP/lcV5NN
+	 2b5WE8kUPihUn+DdpeqwNENtO3eA7VtsTU5Zk4R99k2cXgnNxe/o8Jb14k1mwLEoKYvaZ
+	 W2WRmOJ8jlQHGt44dD5D1tfGv3RfHzGpVkbBhXmWtMjdlF8AViG8ItTXnDdu4jEthtQHY
+	 TAHrl+JBaY6ebbVdPRA9NZDtvB3zzV+vNeGaHrA+6NveTCW0+DbOLJLmaX6N75wJ1oTtY
+	 Xq1NbC0kZX2L6wR4eK8OU4kMCiNvK80NYX0mzqTrFmGsV0uGeiaBXpGgSDc5XgNLVDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728050;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728051;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=4psXdTj8L1p6uSJXZykJnVUS4/8rz5UOnOA861dAsIU=;
-	b=RGvXAw8FsB8aQ7L/puUH4P5/4NPWUsUBco8c0t6U59b5+0t9W0kYdzdbUPkDNRC0dVeI
-	 cd3PqPO+R4/vUHdK8sT3GMydXCAP3orPtM1GyAgZ0rC7Msuqq/JUcOfmzE+5C39Xf2ASg
-	 woNLT2iVVXycXkFLG5//FEzoYNfWPc0E6n+kGE+xARassJtyjjZidbX4KWv0DLdhJ90R9
-	 vRLC0XN2hFun1ur58YJ0mblwgWzEwS942dpHOpOYH1QBv0+vHxbNPaD7rhZVKmytOKhw+
-	 T5fr6wZowGzfqHTdQaKZFUpX6C6T6yiBqEpMuJD1rJzzFxOdofY7bmKq2eZErlLq0XQ==
+	bh=CNsGeZ1133vph6mw/PBcyGQknYAyymwW8nbwO1g/vdo=;
+	b=A6YOQveOzSJbfFOJ7VehYiNirI5BWdtFwRXxqVeSxjq1UHWjOGJdx+/8EnTGQzkfNjA9
+	 qslCn09kTLR9JdH3kRPnc5DPemlazYjxUa9jYEIdyIC0AXj0MK4EHcmDtGWEzaEIUZVfN
+	 sVTJ3fw3WyRamaUl1lZ8QkdStuNdbC6GYTltcqDVkH5KqXB6/Cc2gMw269j7MQ8rmIn+8
+	 AXvXE9JUy7KZfrYxrZ7v50Jab1ktNy5bdUILyG6ycVR2p591ibzLCohNQpLyfwaot6fcM
+	 pIOZ5dqAIG1U9n5HahRnxRsarQHoxYMZPRyZYPqsyFspaiy01rklz09rWZcr7Xcc7pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGSomI26;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QV8H2b87;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1AF9606A33C
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:54:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76667606A32F
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:54:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGSomI26
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4768F1F000DB;
-	Sun, 20 Dec 2026 00:54:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QV8H2b87
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69DB61F000DE;
+	Sun, 20 Dec 2026 00:54:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728049;
-	bh=4psXdTj8L1p6uSJXZykJnVUS4/8rz5UOnOA861dAsIU=;
+	s=k20260515; t=1797728051;
+	bh=CNsGeZ1133vph6mw/PBcyGQknYAyymwW8nbwO1g/vdo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=gGSomI26rSQ2o4WwlOuqcdI07Qbes0Zi+Jn679gJKm8nSwYuP+x1Xcl8QENNA5P5P
-	 jonVctD8Wb1n7drDj1im+pDJEyN/ZfZoN/MIPq74jstNGc8I4WiPtI15nPTFQoN0Zr
-	 p6Ky40TAT2sBXNFXu+JWcIvMYwsGvgO3PMJ4MUr4tD5JLPHIL1wkM73yUH2HnV32md
-	 0AjdPcMl0wTdRvrSs0bQ0zNleCkSxKMIwblNEZlH8PqR6N2zLUyuFclL2Gcbj3YaBJ
-	 nYXwWIkVXEdPxADpz2wsvvQFPbbCGDagxfdjo8tzHOgS6FMC6U8BSJpotMy7doi9yZ
-	 GfkLxYh5hmLVg==
-Subject: Re: [PATCH net-next v8 11/13] bnxt_en: Restore the TC configuration
- if the reopen fails
+	b=QV8H2b87JQsBLMuRvg80jP8a6WvopmIqEe0BACCZ2M+wjrA8R30oiA2pVgxEEMRH/
+	 bpwiUqS+NBJhlA2KI6q5n2QjIAmyNm/P80E97nXf6dS2fX0XxguxAjaM6ThJIXfwx6
+	 S8s12uug+ixcUyq2tY5e8iUxXgk4/iDyBAnkqBw3c51NqHG7/m7huj7pRVfFrtbX2J
+	 9ck5SvZfrI9fIpivoIaf4la5RBRV2TwfnVWqKzhhXtiLRtW8GtIZrYflbQFKz25/6Z
+	 vb72ZaG9GBGTOPV/L54cRpShDJYKfBbksU9ZAjMEFnaeGuvhvZmzT0FYIljSbOZZP4
+	 tSkMnYGrSuETg==
+Subject: Re: [PATCH net-next v8 12/13] bnxt_en: Fix ring accounting/validation
+ when rings are constrained by FW
 From: netdev-bot+sashiko@kernel.org
 To: michael.chan@broadcom.com
 Cc: davem@davemloft.net, netdev@vger.kernel.org, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch,
  pavan.chebbi@broadcom.com, andrew.gospodarek@broadcom.com
-Date: Sun, 20 Dec 2026 00:54:08 +0000
-Message-ID: <179772804882.3147.1141895485644138295@kernel.org>
-In-Reply-To: <20261218041645.3889945-12-michael.chan@broadcom.com>
-References: <20261218041645.3889945-12-michael.chan@broadcom.com>
-X-sashiko-severity: Low
+Date: Sun, 20 Dec 2026 00:54:09 +0000
+Message-ID: <179772804994.3147.12803229447067041820@kernel.org>
+In-Reply-To: <20261218041645.3889945-13-michael.chan@broadcom.com>
+References: <20261218041645.3889945-13-michael.chan@broadcom.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,212 +64,225 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
-- [Low] The commit message says the bp->num_tc / dev->num_tc mismatch is
-  latent today and only "becomes visible" once a later patch in the…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the DCB path
-  runs bnxt_setup_mq_tc() without the netdev instance lock, and the new…
-- [Medium] This problem wasn't introduced by this patch, but the new
-  resync in bnxt_setup_tc() misses part of the case it targets.
+- [High] In combined mode (BNXT_FLAG_SHARED_RINGS), bnxt_adj_rings() now
+  clamps RX to TX even when no XDP program is attached:…
+- [Medium] When FW grants fewer rings than requested,
+  __bnxt_reserve_rings() copies the grant into hw_resc->resv_*…
 
 --
 
-bnxt_en: Restore the TC configuration if the reopen fails
+bnxt_en: Fix ring accounting/validation when rings are constrained by FW
 
-This patch saves bp->num_tc and the ring counts in bnxt_setup_mq_tc() and
-restores them, together with dev->num_tc, when bnxt_open_nic() fails after
-adding or changing TCs. For mqprio, bnxt_setup_tc() also resets the
-driver's TCs to 0 if the failed reopen left the device down, to match
-mqprio_destroy() zeroing dev->num_tc.
-
-Link: https://lore.kernel.org/netdev/179695143236.3148.5121018045055101245@kernel.org/
-
-> Today a TX ring shortage with
-> TCs configured is caught by the TC reset at the end of
-> bnxt_reserve_rings(), which leaves bp->num_tc and dev->num_tc both
-> at 0.  A later patch in this series rejects the short reservation
-> earlier, so that reset is no longer reached and the mismatched state
-> becomes visible.
-
-[Severity: Low]
-Can this mismatch already happen without the later patch? The TC reset at
-the end of bnxt_reserve_rings() only handles the TX shortage case. Other
-bnxt_open_nic() failures skip it. One example is the early return in
-bnxt_reserve_rings(), taken when __bnxt_reserve_rings(),
-bnxt_init_int_mode() or bnxt_change_msix() fails:
-
-	if (rc) {
-		netdev_err(bp->dev, "ring reservation/IRQ init failure rc: %d\n", rc);
-		return rc;
-	}
-
-The checks at the top of bnxt_open_nic() are another:
-
-	rc = bnxt_check_dma_stopped(bp);
-	if (!rc && test_bit(BNXT_STATE_ABORT_ERR, &bp->state))
-		rc = -EIO;
-
-So are the bnxt_alloc_mem(), IRQ request and HWRM init failures later in
-__bnxt_open_nic().
-
-Before this patch, bnxt_setup_mq_tc() returned from those failures with
-bp->num_tc == tc. mqprio_enable_offload() sets priv->hw_offload only on
-success, so mqprio_destroy() then calls netdev_set_num_tc(dev, 0). That
-leaves bp->num_tc == tc and dev->num_tc == 0.
-
-A later request with the same tc then hits "if (bp->num_tc == tc) return
-0;" in bnxt_setup_mq_tc() and never calls netdev_set_num_tc().
-
-Since the patch fixes a mismatch that can already be reached, should the
-commit message say so and carry a Fixes: tag so stable picks it up?
+This patch changes how the driver handles firmware ring grants that are
+smaller than requested. bnxt_adj_tx_rings() becomes bnxt_adj_rings(). It
+scales TX rings evenly across TCs and XDP and, in combined channel mode,
+clamps RX and TX to match even without XDP. bnxt_rings_ok() now checks
+for a minimum viable configuration, and __bnxt_reserve_rings() only
+calls bnxt_adj_rings() when bp->bnapi has not been allocated.
 
 > diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> index a339e1e7f51d8..508245eb1cfbc 100644
+> index 508245eb1cfbc..5e5c1cad64e72 100644
 > --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 > +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 
 [ ... ]
 
-> @@ -16004,10 +16012,23 @@ int bnxt_setup_mq_tc(struct net_device *dev, u8 tc)
->  	bp->tx_nr_rings += bp->tx_nr_rings_xdp;
->  	bnxt_set_cp_rings(bp, sh);
->  
-> -	if (netif_running(bp->dev))
-> -		return bnxt_open_nic(bp, true, false);
-> -
-> -	return 0;
-> +	if (netif_running(bp->dev)) {
-> +		rc = bnxt_open_nic(bp, true, false);
-> +		/* a TC delete cannot be undone, only an add or a change */
-> +		if (rc && tc) {
-> +			bp->num_tc = old_tc;
-> +			bp->tx_nr_rings = old_tx;
-> +			bp->tx_nr_rings_per_tc = old_tx_per_tc;
-> +			bp->tx_nr_rings_xdp = old_tx_xdp;
-> +			bp->rx_nr_rings = old_rx;
-> +			bnxt_set_cp_rings(bp, sh);
-> +			if (old_tc)
-> +				netdev_set_num_tc(dev, old_tc);
-> +			else
-> +				netdev_reset_tc(dev);
+> @@ -8328,49 +8355,67 @@ static int __bnxt_reserve_rings(struct bnxt *bp, bool irq_re_init)
 
-[Severity: High]
-This isn't a bug introduced by this patch, but the DCB caller reaches this
-code without the netdev instance lock. dcb_doit() is a plain RTNL doit
-handler. It calls fn->cb() without netdev_lock_ops(), and
-bnxt_dcbnl_ieee_setets() calls bnxt_setup_mq_tc(dev, max_tc) without
-taking netdev_lock().
+[ ... ]
 
-bnxt sets dev->queue_mgmt_ops, so netdev_need_ops_lock() is true for this
-device. The DCB path looks like this:
-
-  dcb_doit()                        [RTNL only]
-    dcbnl_ieee_set()
-      bnxt_dcbnl_ieee_setets()
-        bnxt_setup_mq_tc()
-          bnxt_close_nic()
-            ...
-              bnxt_disable_napi()
-                napi_disable_locked()   -> netdev_assert_locked()
-
-When the reopen fails, bnxt_open_nic() calls netif_close(), and that
-asserts dev->lock in netif_close_many()/__dev_close_many().
-
-The new restore block above then writes bp->num_tc and the ring counts,
-and calls netdev_set_num_tc()/netdev_reset_tc(), on the same unlocked
-path.
-
-bnxt_fw_reset_task() holds only netdev_lock(), without RTNL, around
-bnxt_fw_reset_close():
-
-	netdev_lock(bp->dev);
-	if (test_bit(BNXT_STATE_ABORT_ERR, &bp->state)) {
-		netdev_unlock(bp->dev);
-		goto fw_reset_abort;
-	}
-	bnxt_fw_reset_close(bp);
-
-bnxt_close_nic() also says the close is safe during a FW reset "because
-we are holding netdev instance lock".
-
-The DCB path holds only RTNL and the FW reset path holds only dev->lock.
-Can the two paths tear down the same rings, NAPI instances and IRQs at
-the same time?
-
-The commit message says bnxt_dcbnl_ieee_setets() "goes through the same
-path and is fixed the same way". The mqprio ndo_setup_tc path holds the
-instance lock, but the DCB path does not. Should bnxt_dcbnl_ieee_setets()
-take netdev_lock() around the bnxt_setup_mq_tc() call?
-
-> +		}
-> +	}
-> +	return rc;
->  }
->  
->  static int bnxt_setup_tc_block_cb(enum tc_setup_type type, void *type_data,
-> @@ -16042,10 +16063,24 @@ static int bnxt_setup_tc(struct net_device *dev, enum tc_setup_type type,
->  						  bp, bp, true);
->  	case TC_SETUP_QDISC_MQPRIO: {
->  		struct tc_mqprio_qopt *mqprio = type_data;
-> +		int rc;
->  
->  		mqprio->hw = TC_MQPRIO_HW_OFFLOAD_TCS;
->  
-> -		return bnxt_setup_mq_tc(dev, mqprio->num_tc);
-> +		rc = bnxt_setup_mq_tc(dev, mqprio->num_tc);
-> +		/* mqprio_destroy() resets dev->num_tc to 0 after a failed
-> +		 * offload.  If the failed reopen left the device down, reset
-> +		 * the driver's TCs to match.
-> +		 */
-> +		if (rc && mqprio->num_tc && bp->num_tc && !netif_running(dev)) {
+>  	tx_cp = bnxt_num_tx_to_cp(bp, hwr.tx, bp->tx_nr_rings_xdp, rx_rings);
+>  	hwr.cp = sh ? max_t(int, tx_cp, rx_rings) : tx_cp + rx_rings;
+> -	if (hwr.tx != bp->tx_nr_rings) {
+> -		netdev_warn(bp->dev,
+> -			    "Able to reserve only %d out of %d requested TX rings\n",
+> -			    hwr.tx, bp->tx_nr_rings);
+> +
+> +	if (!bnxt_rings_ok(bp, &hwr)) {
+> +		rc = -ENOMEM;
+> +		goto reserve_rings_exit;
+>  	}
+>  	bp->tx_nr_rings = hwr.tx;
+> +	bp->rx_nr_rings = rx_rings;
+> +	bp->cp_nr_rings = hwr.cp;
+> +
+> +	if (!bp->bnapi)
+> +		bnxt_adj_rings(bp);
 
 [Severity: Medium]
-This isn't a bug introduced by this patch, but the !netif_running(dev)
-check means the resync is skipped for the bnxt_setup_mq_tc() error
-returns that leave the device running:
 
-	if (tc > bp->max_tc) {
-		...
-		return -EINVAL;
+By this point bnxt_copy_reserved_rings() has already stored the firmware
+grant in hw_resc->resv_*. bnxt_adj_rings() can then reduce three counts
+below that grant:
+
+  - bp->tx_nr_rings, through integer division by tcs or tcs + 1
+  - bp->rx_nr_rings, through the new combined-mode clamp
+  - bp->cp_nr_rings
+
+The commit message says:
+
+    Any leftover rings after integer division are intentionally left unused
+    and stay reserved until the next reservation.
+
+On the __bnxt_open_nic() path, nothing reserves again after this. Only
+bnxt_set_dflt_rings() calls __bnxt_reserve_rings() a second time. So while
+the interface is up, the PF holds more rings in firmware than the driver
+counts show.
+
+Can this throw off the SR-IOV budget? The VF calculations use the driver
+counts, not the PF's actual reservation:
+
+drivers/net/ethernet/broadcom/bnxt/bnxt_sriov.c:bnxt_hwrm_func_vf_resc_cfg() {
+    ...
+	vf_tx_rings = hw_resc->max_tx_rings - bp->tx_nr_rings;
+    ...
+}
+
+drivers/net/ethernet/broadcom/bnxt/bnxt_sriov.c:bnxt_sriov_enable() {
+    ...
+		if (hw_resc->max_tx_rings - bp->tx_nr_rings >= min_tx_rings &&
+		    avail_cp >= min_tx_rings)
+			tx_ok = 1;
+    ...
+}
+
+On P5, bnxt_get_avail_cp_rings_for_en() also subtracts bp->rx_nr_rings
+and bp->tx_nr_rings.
+
+For example, with 4 TCs and 30 TX rings granted, bnxt_adj_rings() uses 28.
+The PF still holds the other 2, but they are counted as free for VFs.
+
+Under the default strategy these values go to firmware as min_tx_rings,
+min_rx_rings and min_cmpl_rings. Could the VF minimums plus the PF
+reservation then exceed the function maximum? If so,
+HWRM_FUNC_VF_RESOURCE_CFG could fail and bnxt_cfg_hw_sriov() would enable
+fewer VFs than requested. Depending on firmware policy, the guarantees
+could also end up over-committed.
+
+Before this patch, the FW-constrained path kept bp->tx_nr_rings and
+bp->rx_nr_rings equal to the grant. The TC case went through the TC reset
+path instead. So this mismatch looks new.
+
+[ ... ]
+
+> @@ -13371,13 +13429,30 @@ static void bnxt_set_xdp_tx_rings(struct bnxt *bp)
+>  	bp->tx_nr_rings += bp->tx_nr_rings_xdp;
+>  }
+>  
+> -static void bnxt_adj_tx_rings(struct bnxt *bp)
+> +static void bnxt_adj_rings(struct bnxt *bp)
+>  {
+> -	/* Make adjustments if reserved TX rings are less than requested */
+> -	bp->tx_nr_rings -= bp->tx_nr_rings_xdp;
+> -	bp->tx_nr_rings_per_tc = bnxt_tx_nr_rings_per_tc(bp);
+> -	if (bp->tx_nr_rings_xdp)
+> -		bnxt_set_xdp_tx_rings(bp);
+> +	int tcs = bp->num_tc ? bp->num_tc : 1;
+> +	int rx = bp->rx_nr_rings;
+> +
+> +	/* Make adjustments to rings based on TC/XDP/shared rings policies */
+> +	if (bp->tx_nr_rings_xdp) {
+> +		tcs++;
+> +		bp->tx_nr_rings_per_tc = bp->tx_nr_rings / tcs;
+> +		bp->tx_nr_rings_xdp = bp->tx_nr_rings_per_tc;
+> +	} else {
+> +		bp->tx_nr_rings_per_tc = bnxt_tx_nr_rings_per_tc(bp);
+> +	}
+> +
+> +	if (bp->flags & BNXT_FLAG_SHARED_RINGS) {
+> +		bp->tx_nr_rings_per_tc = min(bp->tx_nr_rings_per_tc, rx);
+> +		bp->rx_nr_rings = bp->tx_nr_rings_per_tc;
+
+[Severity: High]
+
+In combined mode this clamp now applies even with no XDP program
+attached. Before this patch, a firmware shortfall that only affected TX
+left bp->rx_nr_rings alone. For example, with 8 RX granted and only 4 of
+8 TX granted, the old code kept rx=8/tx=4, while this drops RX to 4.
+
+After this point only the default RSS table is rechecked, through
+bnxt_check_rss_tbl_lost() and bnxt_reset_dflt_rss_tbl(). Two kinds of
+stored RX index are not rechecked against the new count:
+
+  - non-default ethtool RSS context indirection tables
+  - user n-tuple filter rxq values
+
+The ethtool core checked those against the channel count only when the
+user set them.
+
+bnxt_alloc_mem() then sizes bp->rx_ring[] (and bp->vnic_info[] when RFS is
+on) from the reduced count. Later, __bnxt_open_nic() reprograms the
+saved RSS contexts:
+
+bnxt_hwrm_realloc_rss_ctx_vnic()
+  __bnxt_setup_vnic_p5()
+    bnxt_hwrm_vnic_set_rss_p5()
+      bnxt_fill_hw_rss_tbl_p5()
+
+drivers/net/ethernet/broadcom/bnxt/bnxt.c:bnxt_fill_hw_rss_tbl_p5() {
+    ...
+		else if (vnic->flags & BNXT_VNIC_RSSCTX_FLAG)
+			j = ethtool_rxfh_context_indir(vnic->rss_ctx)[i];
+    ...
+		rxr = &bp->rx_ring[j];
+
+		ring_id = rxr->rx_ring_struct.fw_ring_id;
+		*ring_tbl++ = cpu_to_le16(ring_id);
+		ring_id = bnxt_cp_ring_for_rx(bp, rxr);
+    ...
+}
+
+Can j be at or above the new bp->rx_nr_rings here? If so, this reads past
+the end of bp->rx_ring[] and then dereferences rxr->rx_cpr loaded from
+that memory.
+
+The n-tuple replay has the same problem. On firmware without
+BNXT_FW_CAP_CFA_RFS_RING_TBL_IDX_V2, the path is bnxt_cfg_usr_fltrs() ->
+bnxt_cfg_one_usr_fltr() -> bnxt_hwrm_cfa_ntuple_filter_alloc():
+
+	} else {
+		vnic = &bp->vnic_info[fltr->base.rxq + 1];
+		req->dst_id = cpu_to_le16(vnic->fw_vnic_id);
 	}
-	...
-	rc = bnxt_check_rings(bp, bp->tx_nr_rings_per_tc, bp->rx_nr_rings,
-			      sh, tc, bp->tx_nr_rings_xdp);
-	if (rc)
-		return rc;
 
-Both return before bnxt_close_nic() and leave bp->num_tc unchanged.
-bp->num_tc is non-zero here if TCs were already set through
-bnxt_dcbnl_ieee_setets(), or if an existing offloaded mqprio is being
-replaced.
+Nothing checks the stored rxq against the smaller vnic_info[] array. With
+V2, a stale ring index is sent to firmware instead.
 
-hw_offload is set only on success, so mqprio_destroy() still resets the
-core state:
+The commit message says:
 
-	if (priv->hw_offload && dev->netdev_ops->ndo_setup_tc)
-		mqprio_disable_offload(sch);
-	else
-		netdev_set_num_tc(dev, 0);
+    As noted in the cover letter, we have similar existing issues
+    regarding RSS tables for non-default RSS contexts and user defined
+    n-tuple filters when RX rings shrink due to FW or MSI-X constraints.
+    The fixes for these are deferred to a separate patchset.
 
-That leaves dev->num_tc == 0 while bp->num_tc == N. The TX rings stay
-bound to per-TC firmware CoS queues in bnxt_alloc_tx_rings():
+The underlying problem already existed. What is new here is the trigger:
+a TX-only shortfall in non-XDP combined mode now shrinks RX. The last
+patch in the series ("bnxt_en: Fix ring accounting/validation when IRQs
+are constrained") adds another caller, bnxt_adj_rings_to_irqs(), and it
+also only rechecks the default table.
 
-	qidx = bp->tc_to_qidx[j];
-	ring->queue_id = bp->q_info[qidx].queue_id;
+Could the non-XDP RX clamp be left out until the non-default RSS context
+tables and n-tuple filters are rechecked against the new RX count?
 
-The stack then spreads flows across all TX queues without regard to the
-TC mapping. A later request with the same tc returns early on "if
-(bp->num_tc == tc) return 0;" and never calls netdev_set_num_tc() again.
-
-Should the resync also cover the case where bnxt_setup_mq_tc() failed
-before closing the device?
+> +		if (bp->tx_nr_rings_xdp)
+> +			bp->tx_nr_rings_xdp = bp->tx_nr_rings_per_tc;
+> +	}
+> +
+> +	bp->tx_nr_rings = bp->tx_nr_rings_per_tc * tcs;
+> +	bnxt_set_cp_rings(bp, bp->flags & BNXT_FLAG_SHARED_RINGS);
+> +	bnxt_reset_dflt_rss_tbl(bp);
+>  }
 
 [ ... ]
 
