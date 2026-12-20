@@ -1,49 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797780005;
-	b=OLbCKpnYLDYG9Cg3v09aGfLw/xgqmC5CVhdRlM1HwbYyD4/5FnAVm95KTEzK+dgJuKdx
-	 yZhVlElvj55m2oNp/FCxR7D7//bYLn8sudou/kiMn4eK49vIUEBERwp6jQuTstrWFAbk9
-	 HSETOmwMd6niInsb4RdaufEMazSwUqVBAAn4aQuT7j3acIpg6wrA9N0NyZAQaS7DQUfUJ
-	 KGqL+QpIpWpM1MMShoVjT69etOmv+999aqyQoLbWH+cuHQMUA9L78usCAdxRJaQFMoEqE
-	 eiLpLxrQm0c4jmuvUw5iniQ5sQswTdwVKP8HbSfqdSHiyqv+DbQyUCzxgqZu6E7rrrg==
+	t=1797780102;
+	b=JS6bGuayLbUvGNxN/fsKM9JI00xXFvNSazix4rO7NDN5yUtbw2ozchn1gK02P8imMoOq
+	 W9g2FjgbioROX8Vin2pT6qDIzIK34U1thF0LdprD6LUsG//7iq1/BSset6pxjZno6dbuT
+	 jTQsMVtBT8oYmEGbzljnTc61dGUhe2Z1DaPr8z4ELih5FKXyCkuZBSk5QYOPwxyx4ZeLz
+	 /oli9fxxfBZ2w6forg6HA/YcIdfjWx8uuWXw/dEdtsRTjXZIagIoiBJEPKiFoQsiSCM9P
+	 DrsNv95skAgsvRyF+IPmPuTyKwP37RE10hP7ilord/Jd+2q7iJIhA65FdxPPGWEZHUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797780005;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=5K5va2GU84oYXltiWDuo4Al7/KhV1xoGC9j9PdkZOFY=;
-	b=xMa73BBjZTMI2lttJlMMUlSIf9T35F2x2f4VUkUfMvunCNbRB7qp6lIIaMteBi4neOOF
-	 J1ETOS1OTzVcwAB9H96nUAvPOjLxqbDmUxEAd63ERJIZWldgA6dBbV5Dt/HtBrdmqFxsU
-	 IwVoNXb+Ebh0P9l9K2Vh9JyYzv5Ce9dT4TVTD9i8O1Yz8W6SWhG8zPbuDch2kW2huta4f
-	 j31zz7dZcdlp9C0mX9T9aCw3CLVS6luNV8GoefHtHs0STtKaZG8f/AHnkWdmlIFaWVIuc
-	 /Sr1DWWXbuoajsqOIEV0N/t5Q7AGeCNavhiylEHr1Em7Rs3yQJYXWfaAw+/ISN3VQIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797780102;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=QnQiVd0cn837SxHUO59+sHWAQpjZa1xTct390eajLgE=;
+	b=3VvP1QPuqvpSFYHWW4TlDZ7RvR4IHLXXVhOdSYkodPpf3ccWaqeeEmEdEVsLhSkpvUDu
+	 269VFgvtKvkH7M2TmUj04AMOYSqWqq0pH25sJuWPKg/C2a4TnVTDcK9+CbHBTzH29b+UD
+	 gpLASp9DHgE8DDGTkBvScKu9ROWgGZjP5QIs4vWGfUldYnadHdw/q8r17eiiAm1Umodx3
+	 LojOs3gX4AEZOxTFxufWUD1VMRlk4Flv9n/lGG1CCfTUU8f+nvZNYNTdSWUA7O2ZztPhs
+	 Td3W06+HSGQzL0RrpAvCJmKzFh/O54pyZdqdbw0O/gpTCu+6hJcS0bsuvd3GEXrEPNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jShO4I+T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPQe97+J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A31B8606A31A;
-	Sun, 20 Dec 2026 15:20:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD03606A31A;
+	Sun, 20 Dec 2026 15:21:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jShO4I+T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 790071F000DB;
-	Sun, 20 Dec 2026 15:20:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPQe97+J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BA441F000D9;
+	Sun, 20 Dec 2026 15:21:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797780005;
-	bh=5K5va2GU84oYXltiWDuo4Al7/KhV1xoGC9j9PdkZOFY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=jShO4I+T2NvFMhFY1os1mGtgKnXqGfN8yEQTJ61I3otMCZMFkupsqSY7+/b5oGumo
-	 TEZhtCC2zO8btYJ5DnJCz8E1W9FQNI+4rNsYJN6J3nvkxCPsTIdLE1AUoJZRSqJiie
-	 hHPoax53cf4ub4ODtCuRFor382IHnbl2s59ACpNf9ePmukvwPdLTqYqr1dUtPLnyHr
-	 y4fMbHfiKvY3pWWkegFCoqax50UgbaxSksmzteghE0NcE0XzgQwyh5h51HbP0A5C+R
-	 n3gay+YWKmU+O+qOnRePqyjcRVv9J5g7L7pZsyH5+OURAbobt6xrKIfrz4FlukqroR
-	 swUypav3pT2Pg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FC543AA93BF;
-	Sun, 20 Dec 2026 15:20:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797780102;
+	bh=QnQiVd0cn837SxHUO59+sHWAQpjZa1xTct390eajLgE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=PPQe97+JVgPKkEPkHyqtCjHmyMdmQm33xKZ4ERqSpMFBjAQm2TsF5+BqYPzwFcvHj
+	 wyyAUI1JyXZVzNOR7vSqYQQB261WkNY1/6bzQbdC1n4GE3k/Q1YwyvReL+E2X0AA/V
+	 U0aiwSQxoJbHrGW84xTqarTMAZm7YVPnjtAzEoaQCkdSwbgyjV54fBkaRrYryhzfph
+	 3g+42im3pr4p3as0OhVkJM+3Fp9k87gGb0M5QfoWFsC9ycOG81jqreFKBYCCgVLTIV
+	 f/iOVziAoig+w4ECtrTdMzR3zbJZYAGlAUD1LLBTKQaUzFp8mtmHAmGfJCKxaw9Xkl
+	 mxhv690xkuqEA==
+Date: Sun, 20 Dec 2026 07:21:41 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Gustavo Luiz Duarte
+ <gustavold@gmail.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Andy Shevchenko
+ <andriy.shevchenko@intel.com>, kernel-team@meta.com
+Subject: Re: [PATCH net-next] netconsole: enable context analysis
+Message-ID: <20261220072141.292cb71a@kernel.org>
+In-Reply-To: <80a1d42412778066627ab80928e6d89fe3f51321.1797538398.git.chris@chrisdown.name>
+References: <80a1d42412778066627ab80928e6d89fe3f51321.1797538398.git.chris@chrisdown.name>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,47 +62,17 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] ipv4: protect skb->dev access in ip_mc_output()
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179778000425.2825810.7139788953355196731.git-patchwork-notify@kernel.org>
-Date: Sun, 20 Dec 2026 15:20:04 +0000
-References: <179747892670.67561.5549392180937640002@mediatek.com>
-In-Reply-To: <179747892670.67561.5549392180937640002@mediatek.com>
-To: Qian Hu <qian.hu@mediatek.com>
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- srv_heupstream@mediatek.com, chuanbing.xiang@mediatek.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello:
-
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Thu, 17 Dec 2026 11:42:06 +0800 you wrote:
-> In ip_mc_output(), skb->dev is assigned directly from rt->dst.dev without
-> holding an RCU read lock. During concurrent device unregistration, the
-> route's device pointer can be replaced with blackhole_netdev and its
-> reference to the old net_device dropped while ip_mc_output() is still
-> using skb->dev.
+On Thu, 17 Dec 2026 20:14:32 +0000 Chris Down wrote:
+> Andy asked in review whether __must_hold() would let the compiler catch
+> locking mistakes in netconsole [0]. It only does that in files built
+> with Clang's context analysis, so let's enable it for netconsole.
 > 
-> In the multicast and broadcast loopback paths, ip_mc_finish_output()
-> replaces the cloned skb's dst with a loopback route while keeping the
-> original skb->dev, and passes the skb to dev_loopback_xmit() -> netif_rx().
-> With RPS enabled, get_rps_cpu() then accesses dev->_rx on the stale or
-> freed net_device, leading to a kernel panic.
-> 
-> [...]
+> With Clang 23 netconsole.o builds without warnings at W=1, with and
+> without CONFIG_NETCONSOLE_DYNAMIC.
 
-Here is the summary with links:
-  - [net,v2] ipv4: protect skb->dev access in ip_mc_output()
-    https://git.kernel.org/netdev/net/c/806a860d1e7a
-
-You are awesome, thank you!
+Let's do this after the merge window, please repost in ~2.2 weeks
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+pw-bot: defer
