@@ -1,101 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797742115;
-	b=XKK/1EqesBwugcam221Y/NE1wDtlOicedsckrKj1387QX7ln03rVTAlmWThUblkTfM5p
-	 w8/LU8ifMh9eHE66eldfT6rCIXbup2hyh1qIYXq2wxJ9Ffi+Sbw9lIwdwpmuewmdU+Ggm
-	 a2Qx8PnjzIz4bu6LP/kwdi5y8YULZazBXyguPdWha5yXto/0LJGzUcPsmjK2rzXZ8BRxB
-	 rk9SvNIXtSAB7Lz3+3ZbaUUfHke6FjjazHP48nEkuBJr43SgVRQdrofeWqbNzpc5q+b+b
-	 a1qbiXtJIjAJpyMNsnICK7Err75i3JgV+msn1CekV557achLnOYIjlniTI9WcaZn2Pw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797742115;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=mYXMoLx2ArENo9348hfL8k/5Fz+p43UwZatnmlH5ofI=;
-	b=ylvzJxNOlFX+7WOOMa7LeddaCC5fKu5TcIxFZbXN7aEKZLJwBc0xCkbKq9Lua9sM622v
-	 Sj2PFCb3H2jKblPbPTwraCe5A5jpan+rI4BpAG0KXcii849iJY//WJuO40H/vH2XIwhQ1
-	 cMzpg379tMWmgzP/sFRnHoNuv/kx0FXdzlN4erS1z+eELGXmzteIB2wqEqc8F2FPFXdBV
-	 ZYRqnpsBGFJjNI4oJ6kTZVNnfg6YkoXObY8LL0BM2t/6ZwIJCCu7c7pXSre+HTr6v99mQ
-	 YArd3PCh615gU1aqCO6WfdLl8ATe/RyUcKIXNwohKaS+WV2SReQaxUyfqAgeRvVE7Vw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="IOURroa/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797742436;
+	b=alKfsAYxmHbjCooQndSg3bnzp6w/Zk/JJmnqY/IequXbC2fRHJVyPzbBUGOqhU68Dm78
+	 W1sC1Oos6Cj3G/llWFkg6sUSZ2TF7hgtDdMqSLzpZQHxd4S1syY/r0PAnAqu/Nf00E1GY
+	 Grsee2rMkAuu/SJ5TmUKPx5iAUgmjplZJwVkfWB9Erc2UFz5acCFBxzDr76yCrHCmkbJ0
+	 VrhFHr8mQLovY7aN8+DEAsaOQaYm79Fna47cU42+XS3PaNFnidlRgUTp2rDOzhtfeI6xr
+	 GO7dGoLesRN3Wthhc6zdNUoix77dQTeG7snajlAXxxfGpmuk+h0B0dvLnWzVqKYOUmA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797742436;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=wIatpANWACowaSFktY+uQBfZIYRvGhk3Xn5YudrmtVk=;
+	b=arj0awP9mSF7atD1rjMAbjhTI9uOkT3wA7Xr7DFVvucHqHRzZbntQd9omqzG9/v8mfc1
+	 qZA7aE3BziFxAWxgRY5SPbfp8TKFQFOtKUA4hhjg7UtFVTj5nK9DdSjrUxx/cO0oygQxF
+	 Xal+tHTl3W4PhpFAF5g61U6mFkBLl8nYa45JqVcm8C8z6QVYS63h9HWNEUNjgbeygRuSN
+	 EcwR08zWCjZOOOWCkQacevRd6AAFVDpqyICPwUpqntOdHs4IEbl0yQZkeGB3Lj9yML3+m
+	 c0KtaBz2A3b6d7Ct1i25Yz+usyNbcFsser5Ifd1ygiGuTMmMkrPI8sZ8Mrb5CplczHg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaLir6WD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53CDF606A325
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 04:48:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53CDF606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03E42606A31A;
+	Sun, 20 Dec 2026 04:53:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IOURroa/
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38ab5b0184aso197602eec.0
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 20:48:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797742114; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eTf0xXAqpVXTKZy27p/iVFpm028AlGa1SM4s/H6A/kNyId0MOnDUqRX2HVntE1aCQn
-         WR5MxujpFgf/fiL+OiEuwmiI2bitRKSICWHdDTfb1Jw+aIC2GNXZZwHPs7UzyBvtLSeA
-         Zfd4Z2TLzBq7RlORIv7mJhKHyPgCTePTOWt4ZvP4qRkVmn+c4QDYiUiXvCn5QxgnbNGF
-         x1JTYBxl6+hl5FjLB4cKrAgntbzI6SFXelKoqiVUnBYBJ+jCLsXazvqdrW2qHuPZvtyt
-         qzKHrHDnNC9f4nlaJxwARDurpK1E8YOfbZWzZYiBgZS3aI57n5zp1NMseG6OKxEJBeLn
-         EGwA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=mYXMoLx2ArENo9348hfL8k/5Fz+p43UwZatnmlH5ofI=;
-        fh=cNH833j6OhRSnZfo0MsNT4jJX1owRffh3w6rmtnyCIU=;
-        b=rElcvGFrSeCDV2HPcFzGgbMe3G/+nU9EYb6T4vyqF4ePIYznNp0+NMEWV1izcOus/3
-         fGrppMfXJMYFylwhFKH1qh8Iw4S5pLLQNKWfrXk7+/u0QMHEPg6SvXwQQ7IgTqC3QfWb
-         bcLxgdXiFgxbpRPkeHBvnWZymCbcu6uOD0mJy+21zLfsyPGqofayqYhHcQSvQt1C6E8f
-         TABAWZSCwfG3ZcXIGUPqV/90KGIaA7k41bZov59qZ89a7MZ8/UYeg8Oz0BW2PcuFZEkN
-         La4XAZaVCHUK6TZAdgf7TAw4yA+0qMKKPRqfgQ0kP+1IF63AIYfLrbI8ODgrTUJwNxeu
-         wZKg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797742114; x=1798346914; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mYXMoLx2ArENo9348hfL8k/5Fz+p43UwZatnmlH5ofI=;
-        b=IOURroa/Q4tp+V+aSHpo9hAV3LPwKDMnaKk+YH9nRk81psy2sThMcl1kk9+f8xNA87
-         zpzXQL/vtVIzlfDdsob2l+3/2RU9+bSV/q3ZtAg1zhpzae0lWFOO312gXsdMgf5y1hHF
-         l9e2qAgO0YCmKj3hdVOJbjSLwzvv0CER54ongCxQgskdJY7OpXjERSxDC2FYYvyXE6E3
-         kRahxkmAqC244bQqCrzkmsUxihZT34cUSeH1B3IFqh6LQB6yvEVSSshx2+Cp2rHHredg
-         HfiuVW/yvhO1bC+xZOT+HLS7dv/V7vYxMKZH/ZgRfarA4Pmk6JFd2BaUIDNJdJ63dYkD
-         nt4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797742114; x=1798346914;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=mYXMoLx2ArENo9348hfL8k/5Fz+p43UwZatnmlH5ofI=;
-        b=aUo1yVyUyTGe4Pjd7QV98qwWEiVVPmJNnU6tHGUKA99nEsE47oyw6DU+WZHQ4NxQfE
-         6D7OuueUJPoIromcaC8J1zQqvlrXaX5mk9XH08E5o2SzHAxN00l+3ap23x49/1l1kWfp
-         X+fe5rqPs6JXJTLUyslJyGgTSyYDAxVMB6zZ/p+/cAVQMPwPVAcQqEL00/F40rbEcZQK
-         gEoUWRMcslUq/h3C90qxDxfMpCIzukGI4R/p+ttaWmnITTZqmFqhun0txJ5y8ZB2wAFH
-         RcSSVkkRiBdChUE62Z4iIS0InROuJnavPBnnZkiKjbvc4KPvSPr7OEbTGa+EfhnarSid
-         K5iw==
-X-Forwarded-Encrypted: i=1; AL+hErH2ezmXtc3l/cbodtnBZ/Hx3WCKeQTq5ao0A6i1mn0kz41nJ8rH6gNSdqqlhdlHm+6EuJsAxuI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE/KhwKL2+Gm2EHf6kP2Wof9QjnbD4DxSnrd3iK2CNMNCJv6+n1
-	DH2aygKI/CKRG4Tc1k97wwwK7316+FfVxYEdv5vzdk1JmEPduloCMC2G7ktiH2vdkXECgA3/Ynv
-	RgFdN6PD5BQtXTqm5DbACsvNGfRkPcnk=
-X-Gm-Gg: AZFdTZdOb9xG/aiULmUPJA9LXv6icmmUiqwyZO+Z95MkJPBnKgYF0G2OxCjtzrbNxwY
-	R4UuKXcN6ncPJODIvHv5DraNepS+wv87TjuxIOoLUnJa8o8fO9inQAZR4mXXoelmwxZkB6DaeWr
-	/7Jqspo3HW4wXwiYFSmh3eAMcBUJns2/EF1HnPH4D+sw2zqa6Rd3cUpJdU+2emlfx1aU9V+RGgC
-	wuOq9ztHQUzW/ZAoChglUb2s2E6TuykL96EQ5/u1X/EfextuuovSx0arK+lzOPotEA8iCOXiteH
-	pJse3Rf+gsvcZXLiTUKESmm+e/cLtR77yU+9EYFE2Hs8ydIUrxTzRO1YeW88HikTE/ePYUKXPVL
-	VgBkmWy8fUHLblxMUv/olAejDqderEREjjaMdQ5EPKA99imBIAY9aMOr2f5VBdchjzqowK77UB2
-	64TJJn
-X-Received: by 2002:a05:7301:2f9b:b0:387:1be3:2c1b with SMTP id
- 5a478bee46e88-38a9a04596dmr5149339eec.15.1797742114213; Sat, 19 Dec 2026
- 20:48:34 -0800 (PST)
-Received: from 407408718192 named unknown by gmailapi.google.com with
- HTTPREST; Sat, 19 Dec 2026 22:48:33 -0600
-From: Hanyang Zhou <justiceupholdyqm@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaLir6WD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7E301F000D9;
+	Sun, 20 Dec 2026 04:53:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797742435;
+	bh=wIatpANWACowaSFktY+uQBfZIYRvGhk3Xn5YudrmtVk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=TaLir6WDg4DcqqeW5B66d4fFou7sB2i3HnH+EPT+lwH8qufqxCMrrv9/tdEknr34v
+	 KSd+FRsBwwbrxTYwNIMvjY7ejtApHop2QuEpQv0I+vUnGXAd3x5niWjA9+FsbnLZqp
+	 C6c0P+vgAdFNrGoIjtmCUWBu6c9B6m0wAtam/HmUl+5n46cvr5v1L9MI+72L0uOWpg
+	 ipr/87NoYHZnDpNbDlhgmzPvsyRjdxGdngjs145vSG+7lGudACH4AkC9727Kd9D5Ks
+	 VqkUGm1kMxL7IcV0LC+jkexmLJqYYjt/H/fkubvoueR/QChnJLVo9dwP14DsIJoJA5
+	 Nvidu4sIwrCrw==
+Subject: Re: [PATCH] rxrpc: Wake socket waiters when requeuing a contended
+ call in recvmsg()
+From: netdev-bot+sashiko@kernel.org
+To: cod2643377464@163.com
+Cc: dhowells@redhat.com, marc.dionne@auristor.com, amatri@whu.edu.cn,
+ chenjing@whu.edu.cn, cnacwu@whu.edu.cn, ruichao.liang@ntu.edu.sg,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, linux-afs@lists.infradead.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Sun, 20 Dec 2026 04:53:54 +0000
+Message-ID: <179774243432.3147.11291163392399822426@kernel.org>
+In-Reply-To: <20261216043618.1511-1-cod2643377464@163.com>
+References: <20261216043618.1511-1-cod2643377464@163.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,78 +65,184 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 22:48:33 -0600
-X-Gm-Features: Aa3M54pTFUa24UFCIUz_gwT_Uf_41KPMzTe-ttqFGmqhjXDrTk1lSVF3htkMy6I
-Message-ID: <CA+TLk-4gFjSZEWAb9qhrpc9G=eio+-io-CD+PCgdzU3AHe=k3Q@mail.gmail.com>
-Subject: [PATCH net-next v3] net: dsa: mv88e6xxx: size ATU snapshot buffer and
- region by num_macs
-To: Andrew Lunn <andrew@lunn.ch>, Florian Fainelli <f.fainelli@gmail.com>, 
-	Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Luke Howard <lukeh@padl.com>
-Content-Type: text/plain; charset="UTF-8"
 
-From: Luke Howard <lukeh@padl.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-The ATU devlink region and its snapshot buffer are both sized by the
-number of forwarding databases, but the ATU can hold up to
-mv88e6xxx_num_macs() entries (which is 8192 on the 6352 series).
+Critical: 0 · High: 1 · Medium: 1 · Low: 1
 
-Fixes: bfb255428966 ("net: dsa: mv88e6xxx: Add devlink regions")
-Assisted-by: Claude:claude-opus-4-8
-Signed-off-by: Luke Howard <lukeh@padl.com>
-Signed-off-by: Hanyang Zhou <justiceupholdyqm@gmail.com>
----
-v3: regenerated so the patch survives mail transport intact (the v2 copy
-    arrived with the leading space stripped from blank context lines, which
-    is why it did not apply). The base blob is still 124f986 and the change
-    is byte-identical to v2; there is no code change in this revision.
-    Added the discovery/testing information requested by the patchwork bot.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-v2: repost of patch 16/17 of the July 2026 series
+- [High] The fix is incomplete: the MSG_PEEK branch of error_requeue_call
+  in rxrpc_recvmsg() (net/rxrpc/recvmsg.c) still loses the wakeup that…
+- [Medium] rxrpc: sk_data_ready() on MSG_DONTWAIT contention causes
+  EPOLLET spin
+- [Low] rxrpc: inaccurate Fixes trailer citing 2c28769a51de in commit
+  message
 
-    https://lists.openwall.net/netdev/2026/07/03/134
+--
 
-    Rebased; no functional change. Reposted with the original author's
-    permission.
+rxrpc: Wake socket waiters when requeuing a contended call in recvmsg()
 
-On discovery and testing (requested by netdev-bot):
+This patch makes rxrpc_recvmsg() call sk_data_ready() after releasing the
+socket lock when the error_requeue_call path has put a dequeued call back
+onto rx->recvmsg_q. The aim is to avoid losing wakeups for other readers
+and for poll() when call->user_mutex is contended.
 
- - How found: manual code inspection of the mv88e6xxx devlink region code
-   while reviewing the July 2026 series. The fix was written by Luke
-   Howard; I helped with the rebase and repost.
- - Triggered: no. I do not have mv88e6xxx hardware to test with, so this is
-   a code-level fix. The mismatch is static: the region is created with
-   num_databases * sizeof(entry) bytes and the snapshot buffer is allocated
-   with the same count, while an ATU database can hold num_macs() entries,
-   so a region access beyond the FDB count walks past the allocation.
- - No stack traces or kernel messages to include.
+> diff --git a/net/rxrpc/recvmsg.c b/net/rxrpc/recvmsg.c
+> index 0c960f13b5fc4..51ee0363f3399 100644
+> --- a/net/rxrpc/recvmsg.c
+> +++ b/net/rxrpc/recvmsg.c
 
- drivers/net/dsa/mv88e6xxx/devlink.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[ ... ]
 
-diff --git a/drivers/net/dsa/mv88e6xxx/devlink.c
-b/drivers/net/dsa/mv88e6xxx/devlink.c
-index 124f986..add1811 100644
---- a/drivers/net/dsa/mv88e6xxx/devlink.c
-+++ b/drivers/net/dsa/mv88e6xxx/devlink.c
-@@ -380,7 +380,7 @@ static int mv88e6xxx_region_atu_snapshot(struct devlink *dl,
- 	int fid = -1, err = 0, count = 0;
+> @@ -596,6 +597,7 @@ int rxrpc_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
+>  			list_add(&call->recvmsg_link, &rx->recvmsg_q);
+>  			rxrpc_see_call(call, rxrpc_call_see_recvmsg_requeue);
+>  			spin_unlock_irq(&rx->recvmsg_lock);
+> +			requeued = true;
+>  		} else if (list_is_first(&call->recvmsg_link, &rx->recvmsg_q)) {
+>  			spin_unlock_irq(&rx->recvmsg_lock);
+>  			rxrpc_put_call(call, rxrpc_call_see_recvmsg_requeue_first);
 
- 	table = kzalloc_objs(struct mv88e6xxx_devlink_atu_entry,
--			     mv88e6xxx_num_databases(chip));
-+			     mv88e6xxx_num_macs(chip));
- 	if (!table)
- 		return -ENOMEM;
+[ ... ]
 
-@@ -776,7 +776,7 @@ int mv88e6xxx_setup_devlink_regions_global(struct
-dsa_switch *ds)
+> @@ -610,6 +612,8 @@ int rxrpc_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
+>  	}
+>  error_no_call:
+>  	release_sock(&rx->sk);
+> +	if (requeued && !sock_flag(&rx->sk, SOCK_DEAD))
+> +		rx->sk.sk_data_ready(&rx->sk);
 
- 		switch (i) {
- 		case MV88E6XXX_REGION_ATU:
--			size = mv88e6xxx_num_databases(chip) *
-+			size = mv88e6xxx_num_macs(chip) *
- 				sizeof(struct mv88e6xxx_devlink_atu_entry);
- 			break;
- 		case MV88E6XXX_REGION_VTU:
+[Severity: Medium]
+With MSG_DONTWAIT, does this turn a contended call into a busy loop
+for edge-triggered epoll and FASYNC readers?
+
+When mutex_trylock(&call->user_mutex) fails with MSG_DONTWAIT set, the
+call goes straight back to the head of rx->recvmsg_q and requeued is
+set. sk_data_ready() is then invoked before -EWOULDBLOCK is returned.
+At that point user_mutex is still held by its owner. For example,
+rxrpc_send_data() holds it across rxrpc_wait_to_be_connected(),
+rxrpc_init_client_conn_security(), copy_from_iter_full() and packet
+encryption, and a concurrent recvmsg() can hold it too.
+
+sk_data_ready here is sock_def_readable(). That calls
+wake_up_interruptible_sync_poll(), which runs ep_poll_callback()
+synchronously and relinks an EPOLLET epitem onto ep->rdllist. It also
+calls sk_wake_async_rcu(). So the sequence looks like this:
+
+reader (EPOLLET, MSG_DONTWAIT):
+    epoll_wait() reports EPOLLIN
+    rxrpc_recvmsg()
+        dequeues call C
+        mutex_trylock(&C->user_mutex) fails
+        error_requeue_call puts C back, requeued = true
+        release_sock()
+        sk_data_ready()          <- re-arms the epitem
+        returns -EWOULDBLOCK
+    epoll_wait() returns at once, rxrpc_poll() sees a
+    non-empty rx->recvmsg_q and reports EPOLLIN again
+    ...
+
+This repeats for as long as the mutex owner keeps user_mutex. It burns
+CPU and sends SIGIO on every pass for FASYNC sockets. It also wakes
+every non-exclusive poll waiter, and takes lock_sock() and the
+irq-disabling rx->recvmsg_lock over and over, which contends with the
+other calls multiplexed on the same socket.
+
+Level-triggered pollers already see EPOLLIN in this state. Before this
+patch, though, EPOLLET and FASYNC users got no new event from a failed
+MSG_DONTWAIT attempt.
+
+In the MSG_DONTWAIT case the reader never slept, so it did not consume
+anyone's wakeup. The only remaining concern is the window where the
+call was briefly off rx->recvmsg_q, and that window exists only because
+the call is unlinked before user_mutex is taken.
+
+Would it be better to limit the wakeup to the interrupted
+mutex_lock_interruptible() case? Or could the call stay on
+rx->recvmsg_q until user_mutex has actually been acquired, so that no
+wakeup is needed for the trylock failure at all?
+
+[Severity: High]
+Can a MSG_PEEK reader that reaches error_requeue_call still lose the
+wakeup?
+
+Only the non-PEEK list_add branch sets requeued. With MSG_PEEK, the call
+stays on rx->recvmsg_q and rxrpc_recvmsg() only takes a ref:
+
+	if (!(flags & MSG_PEEK))
+		list_del_init(&call->recvmsg_link);
+	else
+		rxrpc_get_call(call, rxrpc_call_get_recvmsg);
+
+On error_requeue_call, the MSG_PEEK case just drops that ref:
+
+	} else {
+		rxrpc_put_call(call, rxrpc_call_put_recvmsg_peek_nowait);
+	}
+
+So requeued stays false and the new sk_data_ready() call is skipped.
+
+Here is a possible sequence. Reader P uses blocking MSG_PEEK and reader R
+also blocks. Both are asleep in prepare_to_wait_exclusive():
+
+rxrpc_notify_socket()
+    call C is queued on rx->recvmsg_q
+    sk->sk_data_ready(sk)        <- wakes only P (exclusive wait)
+
+P in rxrpc_recvmsg():
+    try_again finds C, leaves it queued (MSG_PEEK)
+    mutex_trylock(&call->user_mutex) fails, sendmsg() holds it
+    mutex_lock_interruptible() is interrupted by a signal
+    goto error_requeue_call -> MSG_PEEK else branch
+    requeued == false, so sk_data_ready() is not called
+    returns -ERESTARTSYS
+
+R then stays asleep while C is still readable on rx->recvmsg_q. It only
+wakes on an unrelated later notification, its timeout, or a signal. If all
+of C's data and its completion have already arrived, that notification may
+never come.
+
+This looks like the case described in point 2 of the commit message:
+
+  "If that waiter aborts on mutex_lock_interruptible() and requeues the
+   call silently, any remaining exclusive waiter stays asleep even though
+   unread data remains queued on rx->recvmsg_q."
+
+Should the wakeup also be passed on in the MSG_PEEK branch? More
+generally, should it be passed on whenever error_requeue_call is reached
+while rx->recvmsg_q is non-empty?
+
+>  error_trace:
+>  	trace_rxrpc_recvmsg(call_debug_id, rxrpc_recvmsg_return, ret);
+>  	return ret;
+
+[Severity: Low]
+Is the second Fixes tag accurate?
+
+As far as I can tell, 540b1c48c37a is the commit that introduced
+call->user_mutex and the error_requeue_call path in rxrpc_recvmsg().
+That path re-added the call to rx->recvmsg_q with list_add() and never
+called sk_data_ready(), so the missing wakeup dates from there.
+
+2c28769a51de only changed how the requeue is done. It guarded
+list_add() with list_empty() and added the list_is_first() and
+list_move() cases to fix list corruption and ref handling. It neither
+added nor removed a wakeup, so it does not look like the origin of
+this bug.
+
+Any tree with 2c28769a51de also has 540b1c48c37a, so the extra tag
+does not widen stable coverage. It mainly misattributes the bug.
+
+If the intent was to record that this patch builds on the list_empty()
+structure from 2c28769a51de, that is a backport dependency rather than
+a Fixes target. Could the second tag be dropped, with the dependency
+noted separately if it matters for stable?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216043618.1511-1-cod2643377464%40163.com
