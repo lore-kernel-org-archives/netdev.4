@@ -1,96 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797741758;
-	b=tThvSLou1fbgJGeFYpgSCfji+ud8iiGLyRcjMYgMoZWeiKqA3tyKdkhHlgda2eXuUegn
-	 YTo6YsuGb1oiW5LcFsAIgJX5HXbEctb5ekgIfmZX7FDjPLsXvDxkggeRjO1Q+DVs8qlca
-	 4vX7UnknwOwlNqLiTRL3QxM7VaWH5ZaSDju9pFLozvainEMFGkZjadr9LEfGZWz5ygh8t
-	 IewUNWTwViRRLsuNVA1HaI3mJ80fD7bzO2hBkjjyVg/O4bEy1wGeQpt/HTtWZuLJH79Ma
-	 GjPnd3DDyhUYKL89xsO3xe2g6surp3yBdTysePXbB1ImH5JU6AWb5Z0WA716ZFlCMnQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797741758;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797742115;
+	b=XKK/1EqesBwugcam221Y/NE1wDtlOicedsckrKj1387QX7ln03rVTAlmWThUblkTfM5p
+	 w8/LU8ifMh9eHE66eldfT6rCIXbup2hyh1qIYXq2wxJ9Ffi+Sbw9lIwdwpmuewmdU+Ggm
+	 a2Qx8PnjzIz4bu6LP/kwdi5y8YULZazBXyguPdWha5yXto/0LJGzUcPsmjK2rzXZ8BRxB
+	 rk9SvNIXtSAB7Lz3+3ZbaUUfHke6FjjazHP48nEkuBJr43SgVRQdrofeWqbNzpc5q+b+b
+	 a1qbiXtJIjAJpyMNsnICK7Err75i3JgV+msn1CekV557achLnOYIjlniTI9WcaZn2Pw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797742115;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=i7BOpxOmq1O+bNYyQCVmbju95xH3dbIZx4QlePmKhwo=;
-	b=Fmc/6KGdJcj1ELssVe4uAX78XOZGKHgWO9lXJZZjN8dIaygaFhPQJIpiDVjJv/OugFAc
-	 NhFtGOvQPYi3RwinmziKp2Uw/3WdmJrmJAgmoC9YYmKRJzPSp2irPa4E//Pye3zSbt4QC
-	 LVE+glA5pz9TRxZremuxs1Y51/TgRExr9OELe5FJtK7SWA7efquCu02l+5uyBwz/PR/z3
-	 7jUon8OHbSMQUmXXFCvzbk7r6oIsrEwa1cOiHY2OYV0EJaFygiBtVkWXN0KqGI6hCob2N
-	 mUWho8B2MwLBWjvv9DZll9nZQ855dxkfapWe4IxZ0RzzEJE9vMAwXMCfeZlk28NDFCA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=mYXMoLx2ArENo9348hfL8k/5Fz+p43UwZatnmlH5ofI=;
+	b=ylvzJxNOlFX+7WOOMa7LeddaCC5fKu5TcIxFZbXN7aEKZLJwBc0xCkbKq9Lua9sM622v
+	 Sj2PFCb3H2jKblPbPTwraCe5A5jpan+rI4BpAG0KXcii849iJY//WJuO40H/vH2XIwhQ1
+	 cMzpg379tMWmgzP/sFRnHoNuv/kx0FXdzlN4erS1z+eELGXmzteIB2wqEqc8F2FPFXdBV
+	 ZYRqnpsBGFJjNI4oJ6kTZVNnfg6YkoXObY8LL0BM2t/6ZwIJCCu7c7pXSre+HTr6v99mQ
+	 YArd3PCh615gU1aqCO6WfdLl8ATe/RyUcKIXNwohKaS+WV2SReQaxUyfqAgeRvVE7Vw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prMDBQRf;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="IOURroa/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24217606A325
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 04:42:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24217606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53CDF606A325
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 04:48:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53CDF606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prMDBQRf
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38a456f1491so9953619eec.1
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 20:42:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IOURroa/
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38ab5b0184aso197602eec.0
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 20:48:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797742114; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eTf0xXAqpVXTKZy27p/iVFpm028AlGa1SM4s/H6A/kNyId0MOnDUqRX2HVntE1aCQn
+         WR5MxujpFgf/fiL+OiEuwmiI2bitRKSICWHdDTfb1Jw+aIC2GNXZZwHPs7UzyBvtLSeA
+         Zfd4Z2TLzBq7RlORIv7mJhKHyPgCTePTOWt4ZvP4qRkVmn+c4QDYiUiXvCn5QxgnbNGF
+         x1JTYBxl6+hl5FjLB4cKrAgntbzI6SFXelKoqiVUnBYBJ+jCLsXazvqdrW2qHuPZvtyt
+         qzKHrHDnNC9f4nlaJxwARDurpK1E8YOfbZWzZYiBgZS3aI57n5zp1NMseG6OKxEJBeLn
+         EGwA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=mYXMoLx2ArENo9348hfL8k/5Fz+p43UwZatnmlH5ofI=;
+        fh=cNH833j6OhRSnZfo0MsNT4jJX1owRffh3w6rmtnyCIU=;
+        b=rElcvGFrSeCDV2HPcFzGgbMe3G/+nU9EYb6T4vyqF4ePIYznNp0+NMEWV1izcOus/3
+         fGrppMfXJMYFylwhFKH1qh8Iw4S5pLLQNKWfrXk7+/u0QMHEPg6SvXwQQ7IgTqC3QfWb
+         bcLxgdXiFgxbpRPkeHBvnWZymCbcu6uOD0mJy+21zLfsyPGqofayqYhHcQSvQt1C6E8f
+         TABAWZSCwfG3ZcXIGUPqV/90KGIaA7k41bZov59qZ89a7MZ8/UYeg8Oz0BW2PcuFZEkN
+         La4XAZaVCHUK6TZAdgf7TAw4yA+0qMKKPRqfgQ0kP+1IF63AIYfLrbI8ODgrTUJwNxeu
+         wZKg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797741757; x=1798346557; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=i7BOpxOmq1O+bNYyQCVmbju95xH3dbIZx4QlePmKhwo=;
-        b=prMDBQRf83eckBpglsvwBCVn5id9YL56KTmezUOqqxCd2ZhiPnmRa646LNoqsFrj6F
-         av6LjhjkiUplYSvD/rYR+LNfzp85CHn9/cQqB33Vmj8PNBD/L+ygSeqxbuGx1Rucbpdr
-         9eUNThoGXBePvXeB0tbBZrnL/1QcwCRkvHDUrXfl1UzAzO3NskzCpPG+bvKDsNJdFwo5
-         JDd+TStNroSUsq7QsLz7ijYeXbtT1hRFbGdCrWWouCEvym9iIcIaBFSlrKZzsgYzpuHC
-         7K/IomUzTK/kTjKFb5+vnLL2ZHwvPCaA0QYiSBluDWyddgP6K/6H4MLWC3QtrTks5Ka1
-         pgrg==
+        d=gmail.com; s=20260707; t=1797742114; x=1798346914; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mYXMoLx2ArENo9348hfL8k/5Fz+p43UwZatnmlH5ofI=;
+        b=IOURroa/Q4tp+V+aSHpo9hAV3LPwKDMnaKk+YH9nRk81psy2sThMcl1kk9+f8xNA87
+         zpzXQL/vtVIzlfDdsob2l+3/2RU9+bSV/q3ZtAg1zhpzae0lWFOO312gXsdMgf5y1hHF
+         l9e2qAgO0YCmKj3hdVOJbjSLwzvv0CER54ongCxQgskdJY7OpXjERSxDC2FYYvyXE6E3
+         kRahxkmAqC244bQqCrzkmsUxihZT34cUSeH1B3IFqh6LQB6yvEVSSshx2+Cp2rHHredg
+         HfiuVW/yvhO1bC+xZOT+HLS7dv/V7vYxMKZH/ZgRfarA4Pmk6JFd2BaUIDNJdJ63dYkD
+         nt4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797741757; x=1798346557;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=i7BOpxOmq1O+bNYyQCVmbju95xH3dbIZx4QlePmKhwo=;
-        b=08XTcTJt12qAqcRx36Vp39iqmKV7rMv1OFc2ggCsSuRJllg4S12FDp2jYIkTtyj++0
-         e7Q+BFzaxc/iThcF1FQECCrHYhNsx+zbQMr3ybBUtwKmkW8Sn6t4G2/P7E/Q/yFJBKdO
-         RA4b0ETpNkq1PI1sn0mF2gskt/BPN53W1EfzF4A7Avws4emlHa9fOTUHrGC7c0R51ug1
-         67ie7cs5A/wmc0vYZrGSIb4+sqZt7bi9irKEWg0XAMgMGbqEoroJv0OroHt5rrzBdw9I
-         QxpYYTMfDJsnxChhogiZR5Na5GuUkXFsSPSwDyqvs/3XuNivEeTzkO4XMSd21yfpCr0u
-         pvTw==
-X-Forwarded-Encrypted: i=1; AL+hErFtk1b3G7YlMPOBAbcuPJXDMrDa+mK5KQndpK61vdG//K7CETY97HNYy/1bCU/0QTjb7bIyk20=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2ZMb7BBXWhz6CrQM1HAEkWO08/eyS2fH4YJ/KetnE4ZF4913A
-	4DYwe7+AE8I1iQYyfKRR0+EXPtF/LYfCgMb87QJrYcvc41wlRi3lB2SO
-X-Gm-Gg: AZFdTZex2EEgueUHUOagUn9UAS13wTqeWsOCz4k5g6NP6vNMAAsBj+I96zQr/M++7A4
-	YeN4wZzT8cZ/pv8N2egBxZSQsfx1UIEXi1bo5Ku7fwQyevEyOlQ16cgNDyYXMabdB0T/HlMC1Cg
-	kv13dQRHxuMBiB1ZlgFA9GKuXAVg8+mEbG89DFxh5wMSmwnaNM+4kE3+G9SFeCn5fdtORAmmEt0
-	kdqxLHqfdXmF4bR6JGNKw+EvxjKoo1i5yPbDF58NhI2UVjY1U8sAHNci1WJIJ+mhcPkhsI9HsQO
-	07Qrf/qmGBKPUut0vTvQ4AmBkzAvEQJrbII+pSUZoZ1tUwqYnOJ88HIOITktOwHe7SCOy3j3WRG
-	0NAVg/K4UfZ9k/zVdWcOaNRNIHl56V9yq1WgbWb3jEr5DZgCidCVaIaR0lHrn8YlFRoXE0c/Fx4
-	DThfPEIMbaFgHYqGqW7zWeM9FSf5u7U+5NCWju08bRU2vf3jec1yKClOg7OHjAeVnw1rO19gGdL
-	wMqd1hMvHt18W8xeuP6ai5j08jxt3nocHAadwa1xnePG7KfrUiQ1fsEVswvNqBmkyzQ8AAvxpx7
-	OizxUdqHvFnB06qUe+k4wL/vaQklYOiVhpM2Z3SbME44S6U8TQMGmJKq+4WGc3qpz6h/FajIH07
-	P4Xmtmd622+Cok0J0WncE/oa3HhPSISXCz3H+VA==
-X-Received: by 2002:a05:7300:72c5:b0:387:4ea2:b362 with SMTP id 5a478bee46e88-38a9a0b670dmr5344299eec.30.1797741757031;
-        Sat, 19 Dec 2026 20:42:37 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:6d70:29a5:31e2:f246])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm12943346c88.8.2026.12.19.20.42.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 20:42:35 -0800 (PST)
-Date: Sat, 19 Dec 2026 20:42:32 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Hillf Danton <hdanton@sina.com>
-Cc: syzbot <syzbot+96b008441cedac4f8fb4@syzkaller.appspotmail.com>, 
-	edumazet@google.com, linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>, 
-	netdev@vger.kernel.org, syzkaller-bugs@googlegroups.com
-Subject: Re: [syzbot] [net?] possible deadlock in tasklet_action_common (3)
-Message-ID: <aydchExTWvf8cxX4@google.com>
-References: <6b259cc5.630be696.1b3e02.005b.GAE@google.com>
- <20261219063504.613-1-hdanton@sina.com>
+        d=1e100.net; s=20260707; t=1797742114; x=1798346914;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=mYXMoLx2ArENo9348hfL8k/5Fz+p43UwZatnmlH5ofI=;
+        b=aUo1yVyUyTGe4Pjd7QV98qwWEiVVPmJNnU6tHGUKA99nEsE47oyw6DU+WZHQ4NxQfE
+         6D7OuueUJPoIromcaC8J1zQqvlrXaX5mk9XH08E5o2SzHAxN00l+3ap23x49/1l1kWfp
+         X+fe5rqPs6JXJTLUyslJyGgTSyYDAxVMB6zZ/p+/cAVQMPwPVAcQqEL00/F40rbEcZQK
+         gEoUWRMcslUq/h3C90qxDxfMpCIzukGI4R/p+ttaWmnITTZqmFqhun0txJ5y8ZB2wAFH
+         RcSSVkkRiBdChUE62Z4iIS0InROuJnavPBnnZkiKjbvc4KPvSPr7OEbTGa+EfhnarSid
+         K5iw==
+X-Forwarded-Encrypted: i=1; AL+hErH2ezmXtc3l/cbodtnBZ/Hx3WCKeQTq5ao0A6i1mn0kz41nJ8rH6gNSdqqlhdlHm+6EuJsAxuI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/KhwKL2+Gm2EHf6kP2Wof9QjnbD4DxSnrd3iK2CNMNCJv6+n1
+	DH2aygKI/CKRG4Tc1k97wwwK7316+FfVxYEdv5vzdk1JmEPduloCMC2G7ktiH2vdkXECgA3/Ynv
+	RgFdN6PD5BQtXTqm5DbACsvNGfRkPcnk=
+X-Gm-Gg: AZFdTZdOb9xG/aiULmUPJA9LXv6icmmUiqwyZO+Z95MkJPBnKgYF0G2OxCjtzrbNxwY
+	R4UuKXcN6ncPJODIvHv5DraNepS+wv87TjuxIOoLUnJa8o8fO9inQAZR4mXXoelmwxZkB6DaeWr
+	/7Jqspo3HW4wXwiYFSmh3eAMcBUJns2/EF1HnPH4D+sw2zqa6Rd3cUpJdU+2emlfx1aU9V+RGgC
+	wuOq9ztHQUzW/ZAoChglUb2s2E6TuykL96EQ5/u1X/EfextuuovSx0arK+lzOPotEA8iCOXiteH
+	pJse3Rf+gsvcZXLiTUKESmm+e/cLtR77yU+9EYFE2Hs8ydIUrxTzRO1YeW88HikTE/ePYUKXPVL
+	VgBkmWy8fUHLblxMUv/olAejDqderEREjjaMdQ5EPKA99imBIAY9aMOr2f5VBdchjzqowK77UB2
+	64TJJn
+X-Received: by 2002:a05:7301:2f9b:b0:387:1be3:2c1b with SMTP id
+ 5a478bee46e88-38a9a04596dmr5149339eec.15.1797742114213; Sat, 19 Dec 2026
+ 20:48:34 -0800 (PST)
+Received: from 407408718192 named unknown by gmailapi.google.com with
+ HTTPREST; Sat, 19 Dec 2026 22:48:33 -0600
+From: Hanyang Zhou <justiceupholdyqm@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,158 +105,78 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261219063504.613-1-hdanton@sina.com>
+Date: Sat, 19 Dec 2026 22:48:33 -0600
+X-Gm-Features: Aa3M54pTFUa24UFCIUz_gwT_Uf_41KPMzTe-ttqFGmqhjXDrTk1lSVF3htkMy6I
+Message-ID: <CA+TLk-4gFjSZEWAb9qhrpc9G=eio+-io-CD+PCgdzU3AHe=k3Q@mail.gmail.com>
+Subject: [PATCH net-next v3] net: dsa: mv88e6xxx: size ATU snapshot buffer and
+ region by num_macs
+To: Andrew Lunn <andrew@lunn.ch>, Florian Fainelli <f.fainelli@gmail.com>, 
+	Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Luke Howard <lukeh@padl.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Sat, Dec 19, 2026 at 02:35:02PM +0800, Hillf Danton wrote:
-> > Date: Fri, 18 Dec 2026 12:51:17 -0800	[thread overview]
-> > Hello,
-> > 
-> > syzbot found the following issue on:
-> > 
-> > HEAD commit:    d74658b96e25 Merge tag 'drm-fixes-2026-12-16' of https://g..
-> > git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-> > console output: https://syzkaller.appspot.com/x/log.txt?x=10b317d9580000
-> > kernel config:  https://syzkaller.appspot.com/x/.config?x=60a43c1395495820
-> > dashboard link: https://syzkaller.appspot.com/bug?extid=96b008441cedac4f8fb4
-> > compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-> > C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15644b6d580000
-> > 
-> > The issue was bisected by AI to:
-> > 
-> > commit 21664814b89e1268bc48e9f641b813746a7dbaae
-> > Author: Eric Dumazet <edumazet@google.com>
-> > Date:   Sun Nov 16 20:27:17 2025 +0000
-> > 
-> >     net: use napi_skb_cache even in process context
-> > 
-> > reasoning:      https://syzkaller.appspot.com/ai_job?id=3161a2bb-5612-4462-8ef4-b5ea819da3a6
-> > 
-> > AI-generated root cause summary:
-> > On CONFIG_PREEMPT_RT kernels, spin_lock_irqsave() maps to an rt_spin_lock that
-> > does not disable hardware interrupts, preemption, or bottom halves. When
-> > input_inject_event() holds &dev->event_lock via spin_lock_irqsave() and calls
-> > hidp_input_event() -> hidp_send_message() -> alloc_skb(..., GFP_ATOMIC),
-> > __alloc_skb() checks `if (!in_hardirq() && !irqs_disabled())`
-> > (net/core/skbuff.c:697), which unexpectedly evaluates to true on PREEMPT_RT and
-> > invokes local_bh_disable() / local_bh_enable() around napi_skb_cache_get(false).
-> > Because preemption and BH were not disabled by &dev->event_lock,
-> > local_bh_enable() (__local_bh_enable_ip) runs __do_softirq() inline while
-> > &dev->event_lock is held, acquiring tasklet_sync_callback.cb_lock in
-> > tasklet_action_common() and creating a circular locking dependency (and real
-> > deadlock) with kbd_bh -> input_inject_event(), which acquires those locks in the
-> > opposite order.
-> > 
-> > full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=96b008441cedac4f8fb4
-> > 
-> > IMPORTANT: if you fix the issue, please add the following tag to the commit:
-> > Reported-by: syzbot+96b008441cedac4f8fb4@syzkaller.appspotmail.com
-> > 
-> > The bisection result may be wrong.
-> > If you agree with it, please also add:
-> > Fixes: 21664814b89e ("net: use napi_skb_cache even in process context")
-> > 
-> > ======================================================
-> > WARNING: possible circular locking dependency detected
-> > syzkaller #0 Not tainted
-> > ------------------------------------------------------
-> > syz-executor289/6035 is trying to acquire lock:
-> > ffff8880b8424460 (tasklet_sync_callback.cb_lock){+...}-{3:3}, at: spin_lock include/linux/spinlock_rt.h:45 [inline]
-> > ffff8880b8424460 (tasklet_sync_callback.cb_lock){+...}-{3:3}, at: tasklet_lock_callback kernel/softirq.c:934 [inline]
-> > ffff8880b8424460 (tasklet_sync_callback.cb_lock){+...}-{3:3}, at: tasklet_action_common+0xc5/0x600 kernel/softirq.c:984
-> > 
-> > but task is already holding lock:
-> > ffff8880336b0270 (&dev->event_lock){+.+.}-{3:3}, at: spin_lock include/linux/spinlock_rt.h:45 [inline]
-> > ffff8880336b0270 (&dev->event_lock){+.+.}-{3:3}, at: class_spinlock_irqsave_constructor include/linux/spinlock.h:643 [inline]
-> > ffff8880336b0270 (&dev->event_lock){+.+.}-{3:3}, at: input_inject_event+0xcb/0x320 drivers/input/input.c:419
-> > 
-> > which lock already depends on the new lock.
-> > 
-> > 
-> > the existing dependency chain (in reverse order) is:
-> > 
-> > -> #1 (&dev->event_lock){+.+.}-{3:3}:
-> >        rt_spin_lock+0x83/0x400 kernel/locking/spinlock_rt.c:56
-> >        spin_lock include/linux/spinlock_rt.h:45 [inline]
-> >        class_spinlock_irqsave_constructor include/linux/spinlock.h:643 [inline]
-> >        input_inject_event+0xcb/0x320 drivers/input/input.c:419
-> >        led_trigger_event+0x13b/0x220 drivers/leds/led-triggers.c:577
-> >        kbd_propagate_led_state drivers/tty/vt/keyboard.c:1130 [inline]
-> >        kbd_bh+0x1b4/0x2c0 drivers/tty/vt/keyboard.c:1309
-> >        tasklet_action_common+0x31c/0x600 kernel/softirq.c:995
-> >        handle_softirqs+0x1d4/0x6c0 kernel/softirq.c:669
-> >        __do_softirq kernel/softirq.c:703 [inline]
-> >        __local_bh_enable_ip+0x16f/0x2b0 kernel/softirq.c:325
-> >        local_bh_enable include/linux/bottom_half.h:33 [inline]
-> >        irq_forced_thread_fn+0xe9/0x120 kernel/irq/manage.c:1170
-> >        irq_thread+0x460/0x6d0 kernel/irq/manage.c:1278
-> >        kthread+0x38b/0x470 kernel/kthread.c:436
-> >        ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-> >        ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-> > 
-> > -> #0 (tasklet_sync_callback.cb_lock){+...}-{3:3}:
-> >        check_prev_add kernel/locking/lockdep.c:3209 [inline]
-> >        check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-> >        validate_chain kernel/locking/lockdep.c:3952 [inline]
-> >        __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
-> >        lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
-> >        rt_spin_lock+0x83/0x400 kernel/locking/spinlock_rt.c:56
-> >        spin_lock include/linux/spinlock_rt.h:45 [inline]
-> >        tasklet_lock_callback kernel/softirq.c:934 [inline]
-> >        tasklet_action_common+0xc5/0x600 kernel/softirq.c:984
-> >        handle_softirqs+0x1d4/0x6c0 kernel/softirq.c:669
-> >        __do_softirq kernel/softirq.c:703 [inline]
-> >        __local_bh_enable_ip+0x16f/0x2b0 kernel/softirq.c:325
-> >        local_bh_enable include/linux/bottom_half.h:33 [inline]
-> >        __alloc_skb+0x1b1/0x7a0 net/core/skbuff.c:700
-> >        alloc_skb include/linux/skbuff.h:1391 [inline]
-> >        hidp_send_message+0xb5/0x230 net/bluetooth/hidp/core.c:108
-> >        hidp_send_intr_message net/bluetooth/hidp/core.c:140 [inline]
-> >        hidp_input_event+0x2a4/0x380 net/bluetooth/hidp/core.c:172
-> >        input_event_dispose+0xad/0x700 drivers/input/input.c:322
-> >        input_inject_event+0x216/0x320 drivers/input/input.c:424
-> >        evdev_write+0x328/0x4c0 drivers/input/evdev.c:533
-> >        vfs_write+0x29f/0xbb0 fs/read_write.c:665
-> >        ksys_write+0x156/0x270 fs/read_write.c:719
-> >        do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-> >        do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-> >        entry_SYSCALL_64_after_hwframe+0x77/0x7f
-> > 
-> > other info that might help us debug this:
-> > 
-> >  Possible unsafe locking scenario:
-> > 
-> >        CPU0                    CPU1
-> >        ----                    ----
-> >   lock(&dev->event_lock);
-> >                                lock(tasklet_sync_callback.cb_lock);
-> >                                lock(&dev->event_lock);
-> >   lock(tasklet_sync_callback.cb_lock);
-> > 
-> >  *** DEADLOCK ***
-> 
-> A known issue [11]
-> 
-> [11] Subject: Re: [syzbot] [input?] possible deadlock in tasklet_action_common (2)
-> https://lore.kernel.org/lkml/20260522073508.VfBubDl8@linutronix.de/
-> 
-> But Eric looks innocent if irq thread is preempted.
-> 
-> 	irq_thread
-> 	lock(tasklet_sync_callback.cb_lock);
-> 	
-> 	preempted
-> 		lock(&foo->lock);
-> 		__do_softirq
-> 		lock(tasklet_sync_callback.cb_lock);
-> 
-> 	lock(&foo->lock);
+From: Luke Howard <lukeh@padl.com>
 
-I have plans to convert the tasklet in keyboard.c to a work struct, but
-I do not believe this is a priority really...
+The ATU devlink region and its snapshot buffer are both sized by the
+number of forwarding databases, but the ATU can hold up to
+mv88e6xxx_num_macs() entries (which is 8192 on the 6352 series).
 
-Thanks.
+Fixes: bfb255428966 ("net: dsa: mv88e6xxx: Add devlink regions")
+Assisted-by: Claude:claude-opus-4-8
+Signed-off-by: Luke Howard <lukeh@padl.com>
+Signed-off-by: Hanyang Zhou <justiceupholdyqm@gmail.com>
+---
+v3: regenerated so the patch survives mail transport intact (the v2 copy
+    arrived with the leading space stripped from blank context lines, which
+    is why it did not apply). The base blob is still 124f986 and the change
+    is byte-identical to v2; there is no code change in this revision.
+    Added the discovery/testing information requested by the patchwork bot.
 
--- 
-Dmitry
+v2: repost of patch 16/17 of the July 2026 series
+
+    https://lists.openwall.net/netdev/2026/07/03/134
+
+    Rebased; no functional change. Reposted with the original author's
+    permission.
+
+On discovery and testing (requested by netdev-bot):
+
+ - How found: manual code inspection of the mv88e6xxx devlink region code
+   while reviewing the July 2026 series. The fix was written by Luke
+   Howard; I helped with the rebase and repost.
+ - Triggered: no. I do not have mv88e6xxx hardware to test with, so this is
+   a code-level fix. The mismatch is static: the region is created with
+   num_databases * sizeof(entry) bytes and the snapshot buffer is allocated
+   with the same count, while an ATU database can hold num_macs() entries,
+   so a region access beyond the FDB count walks past the allocation.
+ - No stack traces or kernel messages to include.
+
+ drivers/net/dsa/mv88e6xxx/devlink.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/dsa/mv88e6xxx/devlink.c
+b/drivers/net/dsa/mv88e6xxx/devlink.c
+index 124f986..add1811 100644
+--- a/drivers/net/dsa/mv88e6xxx/devlink.c
++++ b/drivers/net/dsa/mv88e6xxx/devlink.c
+@@ -380,7 +380,7 @@ static int mv88e6xxx_region_atu_snapshot(struct devlink *dl,
+ 	int fid = -1, err = 0, count = 0;
+
+ 	table = kzalloc_objs(struct mv88e6xxx_devlink_atu_entry,
+-			     mv88e6xxx_num_databases(chip));
++			     mv88e6xxx_num_macs(chip));
+ 	if (!table)
+ 		return -ENOMEM;
+
+@@ -776,7 +776,7 @@ int mv88e6xxx_setup_devlink_regions_global(struct
+dsa_switch *ds)
+
+ 		switch (i) {
+ 		case MV88E6XXX_REGION_ATU:
+-			size = mv88e6xxx_num_databases(chip) *
++			size = mv88e6xxx_num_macs(chip) *
+ 				sizeof(struct mv88e6xxx_devlink_atu_entry);
+ 			break;
+ 		case MV88E6XXX_REGION_VTU:
