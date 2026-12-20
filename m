@@ -1,54 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728199;
-	b=DGvmnsOX5F/sU5Y85mx/P7TSXqC3G4sahkhCKHUFEJH85M2Lsjyz0vBs/933+vTJAIDJ
-	 WvEo4o5vfOc+1qj1eHRP89p80DRPOiQI9yLPgEqO4ZeDeOYNH/HFsQlNuUg31bQ1YCbiQ
-	 pDFHlkQCTZxnfrjPhEalSzU8nCG/Cun68NCxf5S+lAognm6psl7pkdVqZyy5e/Lu3l8K2
-	 MxG4dIjCsKbD8l1HWJJ/r17V4AEDDvdRn8e+/1jmib0FB+otZ7AA82ZA8Tvls9p+Kpu7u
-	 CAZuubrf6j/qbjIh8AqsSvutdmB0TcnZu/oRGKS5erDTHB3nv1x6g7imuk8Qe0rfi6Q==
+	t=1797728195;
+	b=h3luDvcxuMSkLE9qOF4/jn0nijXjzPe6jNlh782qAU0cdenWQg2EbpS/IGfPgtxJBAhN
+	 +uM5ZWKOVFX8418zwcuu6OxOcb98pGyVdyr76P1w9IKe9rshNhTKst25+H1vw7dBzrasZ
+	 M1R1vpGi2HyT0jEi0sq5oyP5uXaVmfqtnb4zMcsi471kpFwS8BrQLoJ585yXP0Tv4T951
+	 0Nt9cCRqeKz13oV+xxi0kv3V1zSWntUf7RBjU9nDGm02vyIqvayWXAqJvrTemWnghi5Zn
+	 dVtPb12u1XaHzLxG75gQEJIPFXLGTGVIG60/Pvpem1eIgiO/esROb4/6X+QAdG5NixA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728199;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728195;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=ze/GaTzU2TmulHDCzR53exLb44KxwPkom6eHVLOrxo0=;
-	b=iKb2ImC9m9Y+Rd9XSoHKCUiKSPao8ZvwGCda9+gsEM5vVsHgvP/51mRubZnbkIwbTthe
-	 WxdyREXOq3H26BreEh+sL7eMZHAE/mmYKk6A5SkPS3EsjQGUFunF1lZffPJxk/5PRzT2Z
-	 Lag/4ZywuWw3cuB8u35mre0JSLc2adBGr51j52B5l+l5jSXIOFHBDRXvdy43eJq0sTzYe
-	 9h20jInhiHlTdUrcTqIInCHdx6EQIzVjoxy7S2JiDKkwZAFzZ53zZfyi+MDu3nusQ/9TZ
-	 vPmi8r70SXPQUgq484hebvkWvudf+cBid6VzAb8JzB5tkvj7Qf1fi+oaBBYSHpfopGw==
+	bh=liFNcq/Jo+C0r2eAn/ALhhDmK4Kv9VqeBc14YQ6OD9Q=;
+	b=vf7xxJhIiM/YAxkgstNnFP3JbvNl3o0vtMLqzCJk3/E9OEibgDmdXB6mmAhRlK0oZ6Lw
+	 AG6zixiwFuDSGHWumWQ2j78tZo/WH+doqtBnjvYZEGAcmHGjCT7mFYIpCjzc+3Qd6XTAC
+	 M42TyFMOsD3KVG1+S7WI0qu6tx2EKq7q2FJgNrryNOe2haw48pEr30bSxyfQ95WWUDnsw
+	 sym2XJSswrg6WcH/Dgn2TxR/VBsnVW4ykGYVYNYWFVi8c5f2n+J3UX9WwJ7dEQD1x+WQa
+	 QRKggCgNKyUqZykW6POsnku0lS0FSIjzlb6WpVcnzq3auJHs3zgzlkWnmeSQOrtwUKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jK6yEwl5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZuP6TYC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BD92606A33E
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:56:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A20606A68B;
+	Sun, 20 Dec 2026 00:56:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jK6yEwl5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDAB71F00AED;
-	Sun, 20 Dec 2026 00:56:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZuP6TYC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E2AF1F000D9;
+	Sun, 20 Dec 2026 00:56:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728199;
-	bh=ze/GaTzU2TmulHDCzR53exLb44KxwPkom6eHVLOrxo0=;
+	s=k20260515; t=1797728195;
+	bh=liFNcq/Jo+C0r2eAn/ALhhDmK4Kv9VqeBc14YQ6OD9Q=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jK6yEwl532jpCp8UMNlsfioVzCNX/Jgbqv98x47liJpKhM6NvTaAWcj833l5OqARS
-	 P7OdnyfCd3k8qUv9ZBgXQfBk3GXfh5mmqvRMjW6RkpBp8NBRt8kjIUqmLJ3a2hvJZd
-	 sMKJuVSlNwJ39nLQM03xijG4ut29juz4tidsDuBNqxvPKf2kMfCdzfUUVYTwvSY/Bm
-	 56ME3mj6IknHNDwSU0YTomQqIU3c8REAURRFEnCB/cMjMkk94sB0GojBpGvh9WTPEb
-	 mM4mQE3be9WrIZm9j+ChZex1FIKXyY6ic46CUEiW6s8X6pfOgVaQs9ZAgzxpp5p6dC
-	 6er4NVNdMi57Q==
-Subject: Re: [net-next PATCH v2] vlan: netlink: Reject unsupported NIC changes
+	b=IZuP6TYCk/sMLoX3BaKv4+7vLKOsfx0ndjKICzTqEdX1ej2j4rSafcwoeqM9wk6O5
+	 oYN0B3okWVNQCv5+IWFYhNjpZ/9CS+HsJRg0NJX6c+MZPVvtKs6vLJ0sWoKCxCKalA
+	 oRKa/aH/G6ORVw28uCWc3Xf3H+WsFWtTO67cTMwzCtlRMMbWO4Y0YG9klRg9Sa4Qs9
+	 nTgY755GFRAZfg8t77rCzIHJ095sm001GR/gtXl0ai/Z2Vc0k3TVBiO6vBTQHMwkzs
+	 OAnsNpNJXIoWqV4eo57qK2usWjg/7yhRLfK3zh1cl+e8lmVm+jvA2r/9y1/dJyI0Zz
+	 ZuoFOaUL2XVCA==
+Subject: Re: [PATCH net-next v4 8/9] net: pse-pd: tps23881: Add reset assert
+ action on unregister
 From: netdev-bot+sashiko@kernel.org
-To: phil@nwl.cc
-Cc: pabeni@redhat.com, netdev@vger.kernel.org, hangbin.liu@linux.dev,
- kuba@kernel.org
-Date: Sun, 20 Dec 2026 00:56:38 +0000
-Message-ID: <179772819838.3147.725621125456765962@kernel.org>
-In-Reply-To: <20261218114220.4080339-1-phil@nwl.cc>
-References: <20261218114220.4080339-1-phil@nwl.cc>
+To: kory.maincent@bootlin.com
+Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, roman@damex.org,
+ maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
+Date: Sun, 20 Dec 2026 00:56:33 +0000
+Message-ID: <179772819399.3147.18205833912724586733@kernel.org>
+In-Reply-To: <20261218-feat_tps23861-v4-8-932bd38b723d@bootlin.com>
+References: <20261218-feat_tps23861-v4-8-932bd38b723d@bootlin.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -73,105 +78,78 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The new vlan_changelink() (net/8021q/vlan_netlink.c) rejects a
-  changed data[IFLA_VLAN_ID] or data[IFLA_VLAN_PROTOCOL] with…
+- [Medium] On unbind or probe failure, the PIs are only turned off when
+  the optional reset GPIO is present.
 
 --
 
-vlan: netlink: Reject unsupported NIC changes
+net: pse-pd: tps23881: Add reset assert action on unregister
 
-This patch renames the existing vlan_changelink() to __vlan_changelink()
-and adds a new vlan_changelink() wrapper around it. The wrapper returns
--EOPNOTSUPP with an extack message when IFLA_VLAN_ID or IFLA_VLAN_PROTOCOL
-differs from the current value. IFLA_LINK and IFLA_LINK_NETNSID are left
-unchecked on purpose.
+This patch adds a devm action to tps23881_i2c_probe() that asserts the
+reset GPIO on unregister or probe failure. The goal is to turn off the PIs
+before the controller supplies are powered off, so the ports cannot
+back-power anything.
 
-> diff --git a/net/8021q/vlan_netlink.c b/net/8021q/vlan_netlink.c
-> index 8c0c33cff4539..0bd5d23953f15 100644
-> --- a/net/8021q/vlan_netlink.c
-> +++ b/net/8021q/vlan_netlink.c
+> diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
+> index 4fb8f72ba49c5..1b868e9aa3be3 100644
+> --- a/drivers/net/pse-pd/tps23881.c
+> +++ b/drivers/net/pse-pd/tps23881.c
 
 [ ... ]
 
-> @@ -135,6 +135,28 @@ static int vlan_changelink(struct net_device *dev, struct nlattr *tb[],
->  	return 0;
->  }
->  
-> +static int vlan_changelink(struct net_device *dev, struct nlattr *tb[],
-> +			   struct nlattr *data[],
-> +			   struct netlink_ext_ack *extack)
-> +{
-> +	struct vlan_dev_priv *vlan = vlan_dev_priv(dev);
-> +
-> +	if (data[IFLA_VLAN_ID] &&
-> +	    nla_get_u16(data[IFLA_VLAN_ID]) != vlan->vlan_id) {
-> +		NL_SET_ERR_MSG_MOD(extack, "Changing VLAN ID not supported");
-> +		return -EOPNOTSUPP;
-> +	}
-> +
-> +	if (data[IFLA_VLAN_PROTOCOL] &&
-> +	    nla_get_be16(data[IFLA_VLAN_PROTOCOL]) != vlan->vlan_proto) {
-> +		NL_SET_ERR_MSG_MOD(extack,
-> +				   "Changing VLAN protocol not supported");
-> +		return -EOPNOTSUPP;
-> +	}
-> +
-> +	return __vlan_changelink(dev, tb, data, extack);
-> +}
+> @@ -1470,6 +1477,10 @@ static int tps23881_i2c_probe(struct i2c_client *client)
+>  		/* TPS23880 datasheet (Rev G) indicates minimum reset pulse is 5us */
+>  		usleep_range(5, 10);
+>  		gpiod_set_value_cansleep(reset, 0); /* De-assert reset */
+> +		ret = devm_add_action_or_reset(dev, tps23881_reset_assert,
+> +					       reset);
+> +		if (ret)
+> +			return ret;
 
 [Severity: Medium]
-Can a request with a different tb[IFLA_LINK] still succeed silently here?
+What turns the PIs off on boards that do not have a reset GPIO?
 
-The commit message says:
+The reset line comes from devm_gpiod_get_optional(). The new teardown
+action is only registered inside the if (reset) block, so when reset-gpios
+is missing from DT, nothing on the devres unwind path tells the controller
+to drop port power.
 
-  In theory, there are also IFLA_LINK and IFLA_LINK_NETNSID but iproute2
-  sets the former attribute only when also setting NLM_F_CREATE (i.e.,
-  with 'link add', not 'link set' commands) and the latter is irrelevant
-  without the former. So just ignore both of them.
+pse_controller_unregister() does not seem to cover this case either. It
+disables the IRQ, unlinks the controller, cancels ntf_work, flushes the
+power domains and frees the kfifo. It never calls ops->pi_disable.
 
-For iproute2 that is true. 'ip link add' also sets NLM_F_EXCL, so
-rtnl_changelink() returns -EEXIST early.
+The last patch in the series ("net: pse-pd: tps23881: Add support for Vdd
+and Vpwr power supply") adds devm_regulator_bulk_get_enable() for vdd and
+vpwr. Once that patch is applied, unbinding a board without a reset GPIO,
+or failing probe after the regulators are enabled, would turn the supplies
+off while the ports are still enabled. The commit message says this state
+must be avoided:
 
-Other netlink clients (pyroute2, ynl, hand-built messages) can send
-NLM_F_CREATE without NLM_F_EXCL. In that case the path is:
+    The reset must be asserted to turn off the PIs before powering off
+    the controller, to avoid possible back-powering.
 
-__rtnl_newlink()
-    if (dev)
-        return rtnl_changelink(...);
+The example in ti,tps23881.yaml uses this exact configuration: it sets
+vpwr-supply and has no reset-gpios.
 
-rtnl_changelink()
-    if (nlh->nlmsg_flags & NLM_F_EXCL)
-        return -EEXIST;
+The driver can already turn ports off over I2C. tps23881_pi_disable()
+writes the PWOFF bits to TPS23881_REG_PW_EN and then waits 5ms:
 
-    if (nlh->nlmsg_flags & NLM_F_REPLACE)
-        return -EOPNOTSUPP;
+drivers/net/pse-pd/tps23881.c:tps23881_pi_disable() {
     ...
-        err = ops->changelink(dev, tb, data, extack);
+	ret = i2c_smbus_write_word_data(client, TPS23881_REG_PW_EN, val);
+	if (ret)
+		return ret;
+    ...
+	fsleep(5000);
+    ...
+}
 
-Take an RTM_NEWLINK request with NLM_F_CREATE, ifname=vlan0, IFLA_LINK set
-to a different ifindex, IFLA_INFO_KIND=vlan and IFLA_VLAN_ID equal to the
-current id. It reaches vlan_changelink(), which returns 0, and vlan0 stays
-on its original real_dev.
+Could the teardown path fall back to a PWOFF write like this when there
+is no reset GPIO?
 
-Nothing in net/core/rtnetlink.c reads tb[IFLA_LINK] on this path either,
-so do_setlink() ignores it as well.
-
-Isn't this the same pattern of ignoring an attribute and still returning
-success that the patch sets out to remove?
-
-There are two related gaps:
-
-A request that carries IFLA_LINK but no IFLA_INFO_DATA never reaches the
-driver at all. A complete fix may therefore have to live in the rtnetlink
-core.
-
-vlan_changelink() is not passed link_net, so it cannot reliably compare
-tb[IFLA_LINK_NETNSID] at the driver level.
-
-Should a changed IFLA_LINK be rejected too, either here or in the
-rtnetlink core?
-
-[ ... ]
+>  
+>  		/* TPS23880 datasheet indicates the minimum time after power on reset
+>  		 * should be 20ms, but the document describing how to load SRAM ("How
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218114220.4080339-1-phil%40nwl.cc
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218-feat_tps23861-v4-0-932bd38b723d%40bootlin.com
