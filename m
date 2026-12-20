@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727439;
-	b=3mLnhc+ab4zQay/dCmpFr2yrUHOXwlA/bWEFdddyufzMEUpFmmI/EeO3kQaaOQ7JQD+/
-	 GmpNbvnY62yjR1+F36m14/ZrwdEbQPEpMaCym1iPcziI479GOc0dltOWBETBbp4WJhFax
-	 u33pVCgJSRtTUSTCd8jycsN8mNf6g2ehFH3+pa4GcBqE3p+ZLRAnvPeEayRd+KFtQuhmi
-	 U1yaICeCyJthuq6G1Zdl+xfxzpOrciN3lO8S33yS7UqVDPpzDkNKbZfIC9ws86ugT/IzP
-	 8LcEJ+/sLfu5eHdyyUIcrZ/aeb4HbMhIixJ3M0c3bgp2EklUMjyytEJj4QrjiTXMOAg==
+	t=1797727445;
+	b=oyKqFN0unCnKp6/9GFzWepYGSKL8TEpTC3+51fLDxCpIM8reYYOEivuluHLUOGGYktad
+	 mxlfqbj9UumLYfgysR3lczkO2KO/Aou5wwI+8mEb8ELm9JJYDfOALynSwUaFzb7E+s+N9
+	 jP1V5OfhwSyv60RIVi9teeF6fGKZsVdZxSl5dY+A6gIrhR1MeDuwEdP/M6FiP8kdgyKk6
+	 PQzAKkjRcgKbOuzgKRzSnwwS289u4ZZMrtbTFbPWP3NIupbWZVeU8VMVeWVFVIcq2ixbv
+	 dwE32OT6KtF7A+3rqBTeCizOU3CGOfK316rQ2nTub/Qi0XX9kZzLZ/dQLfp9UBoI6ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727439;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727445;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=4NnWnpxrtm/d5xDKuCRcJyWUqPBXiygd6GTclOeFEtI=;
-	b=YWJb+qRW+m+AZFFTdx+V9oezK54fg0D1fivxNYRVb9ci7ZcM/Wk3rX0IlRezeExKZgEG
-	 Ly8aKd64Dh7LjKGTAaBmf/6DF6JYKeyZFFklYh7fQR+BADkV2Lrp4xuf0gRnMmgyuJCly
-	 LOGMZb4nExaLdrHd4kkDBd66M9Ty+NsfWcMidQTlxhhxyWCjcztCreD+VvSI907O3KKh4
-	 EC8LMVd5t8LJ1ajq7J1u/N46V00TzCD2zTKNN00pPnuj9Dr7t4FYUl30gL/RMNgjUenSu
-	 uRtI2Zm79izOwhjC5XZPdiKLKJowtT3/GPpSEkRAw81LNlTr2ok1+ojC+/AgMhe3Pvg==
+	bh=oYFH91gP5pjS/I7pGpR9GT1gKVMYcblpqVecjYCeQz4=;
+	b=Zdkp5+wISE1ZIeX/k0c88p9JVlq4/n8skEXoqBIJh7JNllt1cko34Du2jzPg8gv/gwm0
+	 TBS0dSkQLSWM9VvSsgW7fFoPN6bVcMneDMh1zquQ/ufIyd+BcRQWbBP7H7l+8Nx39Tnap
+	 TL2ZFD9U7eLuyUznbkFbpkZrCUEPZmsqM4h9x4oIz5YTE7RHumbjVU2eXNm3rPwqhcf/n
+	 P2CPkyPPlF1xP6MqP4SGhd+48Ovrg8Aa+mlHSk0dCQd4TZvDfMCMR77lS0gMf352tB64E
+	 23nDHdwgy5yOmG+j7uQpgqtCFSOMmNCVieLw+vbc7+6hB8HN3WbrUiZZVbdDuHs9BDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnYDBV98;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z3Uoqq9j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF346606A68D
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:43:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 239EB606A332
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:44:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnYDBV98
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F215F1F000D9;
-	Sun, 20 Dec 2026 00:43:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z3Uoqq9j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2113F1F000DA;
+	Sun, 20 Dec 2026 00:44:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727439;
-	bh=4NnWnpxrtm/d5xDKuCRcJyWUqPBXiygd6GTclOeFEtI=;
+	s=k20260515; t=1797727445;
+	bh=oYFH91gP5pjS/I7pGpR9GT1gKVMYcblpqVecjYCeQz4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cnYDBV98dg/QxMZAJyAKvfpkeaLyT8l5rEjY0zhL4tYcOHJQR6IYcq8M5z/4w2bRn
-	 EVawqxVU7XHGT3m0GXY19byVSFwrWlsEWiVLZ2rnMYnceL1tMOD671tubRg06HFHsJ
-	 q0Yg2gUeOVpE0hZlw/3/QmM+7PxDkaYRO7O8rlW7Q7cVgZXsTMNVTC2LkYxTMo2OLT
-	 v6XKZ6I2kxvRH2fvNv5aH05d3TXnzYiq5G1Sd7cSY44h0gqe3v7BufVEl/+NT+wTwS
-	 8vNQlMpmK7rwIsxObMzy+/fLWY8wmY/GaNMS4oP+n9Zg7cxjekY1YmFVX6ePLrKMd7
-	 bLlIflbCnGYmw==
-Subject: Re: [PATCH net-next v12 13/14] net: ethernet: cortina: Release
- partial RX frames on stop
+	b=Z3Uoqq9jid+o26PnlJjNWH3uf7o85CId8GfI5MN2l51ugshUTJWLSMdA4K3hUazh5
+	 q7KvbQleSyo5EB6QW2S/gaWPtTHDH40fYrJOAyA4lKtdbR//maIG1GKcL6KjwOGENN
+	 I7TlBYqtTlLCEwJjSvcUomeolh+qro3F2tZcEwwjSRUTGM6QPPcE/HaAmxbsI0mjOp
+	 9694d8NXg+B+q4FDmj2+dzTk+1aVZUJLEfPUjFYRaToA4V0TViSd00Zobl3dycxK4y
+	 p1T9izIEjzjLE064gBrqU4vZaaKkzhqCcf7xFU7uGCpP2Zo6VbJTKf3C+xE5YacG79
+	 j1Ocz/Fy43hEw==
+Subject: Re: [PATCH net-next v2 1/3] net: stmmac: xgmac: read the timestamp
+ status register at the XGMAC address
 From: netdev-bot+sashiko@kernel.org
-To: linusw@kernel.org
-Cc: ulli.kroll@googlemail.com, willemb@google.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- mirq-linux@rere.qmqm.pl, mhun512@gmail.com, edumazet@kernel.org,
- netdev@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:43:58 +0000
-Message-ID: <179772743854.3147.6621818690511970547@kernel.org>
-In-Reply-To: <20261217-gemini-ethernet-fixes-3-v12-13-5734fa072481@kernel.org>
-References: <20261217-gemini-ethernet-fixes-3-v12-13-5734fa072481@kernel.org>
-X-sashiko-severity: Low
+To: jjc@jclark.com
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ richardcochran@gmail.com, zxyan0222@gmail.com,
+ muhammad.nazim.amirul.nazle.asmade@altera.com, rohan.g.thomas@altera.com,
+ netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org
+Date: Sun, 20 Dec 2026 00:44:03 +0000
+Message-ID: <179772744365.3147.5990565625174466189@kernel.org>
+In-Reply-To: <4bde13cf59e3b53c828cc86871b6f78cc0f8d1be.1797505982.git.jjc@jclark.com>
+References: <4bde13cf59e3b53c828cc86871b6f78cc0f8d1be.1797505982.git.jjc@jclark.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,133 +68,153 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] This commit fixes a reachable bug but has no Fixes: tag.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it is a high-
-  severity bug in the same teardown function.
+- [Medium] The new XGMAC handler drains the shared auxiliary snapshot
+  FIFO without proper serialization against the dwmac-socfpga cross-…
 
 --
 
-net: ethernet: cortina: Release partial RX frames on stop
+net: stmmac: xgmac: read the timestamp status register at the XGMAC address
 
-When gmac_stop() runs, this commit frees any partially assembled RX frame
-still held in napi->skb. A later reopen then cannot get that stale skb
-back from napi_get_frags(). The discarded frame is counted in rx_dropped
-using the irqsave u64_stats update helpers.
+This patch gives XGMAC its own hwtimestamp operations. The new timestamp
+interrupt handler reads the timestamp status register at the XGMAC address
+(0xd20) instead of the GMAC4 address (0xb20). When an external timestamp
+channel is enabled, the new handler drains the auxiliary snapshot FIFO and
+reports PTP_CLOCK_EXTTS events.
 
-> diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
-> index f3e61c901142b..308b873009fa0 100644
-> --- a/drivers/net/ethernet/cortina/gemini.c
-> +++ b/drivers/net/ethernet/cortina/gemini.c
-> @@ -2315,12 +2315,19 @@ static int gmac_open(struct net_device *netdev)
->  static int gmac_stop(struct net_device *netdev)
->  {
->  	struct gemini_ethernet_port *port = netdev_priv(netdev);
-> +	unsigned long flags;
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> index d458bb177bba5..d24878edb3c35 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+
+[ ... ]
+
+> @@ -1163,6 +1164,63 @@ static int dwxgmac3_rxp_config(void __iomem *ioaddr,
+>  	return ret;
+>  }
 >  
->  	hrtimer_cancel(&port->rx_coalesce_timer);
-
-[Severity: High]
-This is a pre-existing issue and this patch did not introduce it. Can
-rx_coalesce_timer be re-armed after this hrtimer_cancel()?
-
-The RX interrupt is masked only later, by gmac_enable_irq(netdev, 0). The
-handler is released only by free_irq(). An RX interrupt in that window
-reaches this code in gmac_irq():
-
-drivers/net/ethernet/cortina/gemini.c:gmac_irq() {
-    ...
-	if (val & (DEFAULT_Q0_INT_BIT << netdev->dev_id)) {
-		gmac_enable_rx_irq(netdev, 0);
-
-		if (!port->rx_coalesce_nsecs) {
-			napi_schedule(&port->napi);
-		} else {
-			...
-			hrtimer_start(&port->rx_coalesce_timer, ktime,
-				      HRTIMER_MODE_REL);
-		}
-	}
-    ...
-}
-
-The RX IRQ can still be enabled at this point in two ways:
-
-  - NAPI is idle.
-  - A poll that finishes inside napi_disable() re-enables it through
-    napi_complete_done()->gmac_enable_rx_irq(dev, 1).
-
-Clearing rd_enable also does not abort a frame that is already in
-flight. Nothing cancels the timer a second time once the IRQ is quiet.
-
-With a nonzero ethtool -C rx-usecs, the delay can be up to about 4.29
-seconds. So the timer can still be queued after gmac_stop() returns.
-
-If the interface is reopened before the timer expires, gmac_open() calls
-hrtimer_setup(). __hrtimer_setup() then does memset(timer, 0, ...) on a
-node that is still linked into the hrtimer base rbtree.
-
-If the device is removed while the port is up,
-gemini_port_remove()->unregister_netdevice()->gmac_stop() runs. Devres
-then frees the devm_alloc_etherdev_mqs() private area, which holds the
-queued hrtimer. When the timer fires, gmac_coalesce_delay_expired() would
-dereference the freed port->napi.
-
-gmac_open() seems to have the same problem in reverse order:
-
-drivers/net/ethernet/cortina/gemini.c:gmac_open() {
-    ...
-	gmac_enable_irq(netdev, 1);
-	gmac_enable_tx_rx(netdev);
-	netif_tx_start_all_queues(netdev);
-
-	hrtimer_setup(&port->rx_coalesce_timer, &gmac_coalesce_delay_expired, CLOCK_MONOTONIC,
-		      HRTIMER_MODE_REL);
-    ...
-}
-
-An RX interrupt between these calls can start a timer that is then
-memset while it is queued. On the first open, it would instead call
-hrtimer_start() on a timer that was never set up.
-
-Would it work to set up the timer once, or before enabling IRQs? In
-gmac_stop(), hrtimer_cancel() could then be called again after
-gmac_enable_irq(netdev, 0) and free_irq().
-
->  	netif_tx_stop_all_queues(netdev);
->  	gmac_disable_tx_rx(netdev);
->  	gmac_stop_dma(port);
->  	napi_disable(&port->napi);
-> +	if (port->rx_skb) {
-> +		napi_free_frags(&port->napi);
-> +		flags = u64_stats_update_begin_irqsave(&port->rx_stats_syncp);
-> +		port->stats.rx_dropped++;
-> +		u64_stats_update_end_irqrestore(&port->rx_stats_syncp, flags);
+> +static void dwxgmac2_timestamp_status(struct stmmac_priv *priv)
+> +{
+> +	struct mac_device_info *hw = priv->hw;
+> +	u32 status, num_snapshot, acr, i;
+> +	void __iomem *ioaddr = hw->pcsr;
+> +	struct ptp_clock_event event;
+> +	unsigned long flags;
+> +	u64 ts;
+> +
+> +	status = readl(ioaddr + XGMAC_TIMESTAMP_STATUS);
+> +
+> +	/* Without an external timestamp channel, the snapshots in the FIFO
+> +	 * belong to a cross-timestamp.
+> +	 */
+> +	if (!(priv->plat->flags & STMMAC_FLAG_EXT_SNAPSHOT_EN) ||
+> +	    !priv->ptp_clock)
+> +		return;
+> +
+> +	num_snapshot = FIELD_GET(XGMAC_TIMESTAMP_ATSNS_MASK, status);
+> +	if (!num_snapshot)
+> +		return;
+> +
+> +	acr = readl(priv->ptpaddr + PTP_ACR);
+> +	/* stmmac_enable() sets the flag before it writes the channel to
+> +	 * PTP_ACR, so it is possible that no channel is selected.
+> +	 */
+> +	if (!FIELD_GET(PTP_ACR_MASK, acr))
+> +		return;
+> +
+> +	event.type = PTP_CLOCK_EXTTS;
+> +	event.index = ilog2(FIELD_GET(PTP_ACR_MASK, acr));
+> +
+> +	for (i = 0; i < num_snapshot; i++) {
+> +		read_lock_irqsave(&priv->ptp_lock, flags);
+> +		stmmac_get_ptptime(priv, priv->ptpaddr, &ts);
+> +		read_unlock_irqrestore(&priv->ptp_lock, flags);
+> +
+> +		event.timestamp = ts;
+> +		ptp_clock_event(priv->ptp_clock, &event);
 > +	}
->  	port->rx_skb = NULL;
+> +}
 
-[Severity: Low]
-Should this commit carry a Fixes: tag?
+[Severity: Medium]
+Can this FIFO drain race with the dwmac-socfpga cross-timestamp, which
+uses the same auxiliary snapshot FIFO?
 
-Commit 06937db21ee3 ("net: ethernet: cortina: Make RX SKB per-port") added
-the port->rx_skb = NULL line in gmac_stop(). It did not release the
-partial skb held in napi->skb.
+dwxgmac2_timestamp_status() checks STMMAC_FLAG_EXT_SNAPSHOT_EN once, with
+no lock held. It then reads PTP_ACR and pops num_snapshot entries through
+stmmac_get_ptptime(), which reads PTP_ATNR/PTP_ATSR. None of this holds
+priv->aux_ts_lock, and stmmac.h documents that lock as protecting the
+auxiliary snapshot registers.
 
-Before that commit, the function-static skb in gmac_rx() survived stop.
-It was released by napi_free_frags() on the next SOF descriptor.
+stmmac_enable() and smtg_crosststamp() rely on that mutex and on the flag
+to keep the EXTTS user and the cross-timestamp user of the FIFO apart.
+Here is one possible sequence:
 
-06937db21ee3 itself carries Fixes: 4d5ae32f5e1e, so it is a stable
-candidate. Stable trees that took 06937db21ee3 may not pick up this
-follow-up unless it has a tag such as:
+CPU0 (MAC interrupt)
+dwxgmac2_timestamp_status()
+    reads ATSNS = N
+    sees STMMAC_FLAG_EXT_SNAPSHOT_EN set
 
-Fixes: 06937db21ee3 ("net: ethernet: cortina: Make RX SKB per-port")
+CPU1
+stmmac_enable(PTP_CLK_REQ_EXTTS, off)
+    mutex_lock(&priv->aux_ts_lock);
+    priv->plat->flags &= ~STMMAC_FLAG_EXT_SNAPSHOT_EN;
+    clears the PTP_ACR channel mask
+    mutex_unlock(&priv->aux_ts_lock);
+smtg_crosststamp()
+    sees the flag clear
+    arms the internal channel in PTP_ACR
+    clears the FIFO with ATSFC, toggles GPO0
+
+CPU0
+    remaining loop iterations pop the cross-timestamp snapshot
+    ptp_clock_event(priv->ptp_clock, &event);  /* PTP_CLOCK_EXTTS */
+
+In that case userspace gets a spurious EXTTS event. If PTP_ACR is read
+after the re-arm, the event index could be int_snapshot_num.
+smtg_crosststamp() would then either time out polling ATSNS and return
+-ETIMEDOUT, or pop an empty FIFO and return a wrong device time.
+
+stmmac_enable() clears the flag under a mutex that the hardirq handler
+cannot take. So nothing waits for a handler that has already passed the
+flag check. smtg_crosststamp() also polls XGMAC_TIMESTAMP_STATUS without
+any lock shared with this handler, and both sides take ptp_lock only for
+reading.
+
+The comment above the flag check, "Without an external timestamp channel,
+the snapshots in the FIFO belong to a cross-timestamp", depends on this
+same unlocked check.
+
+At this commit the interrupt path cannot run yet, because nothing sets
+XGMAC_TSIE. It becomes reachable with "net: stmmac: xgmac: enable the
+timestamp interrupt for external timestamps".
+
+After "net: stmmac: xgmac: collect TX timestamps in the timestamp interrupt
+handler", dwxgmac2_take_tx_timestamp() also calls this helper whether or
+not TSIE is set. The ts_status_lock added there is not taken by
+smtg_crosststamp(), so the race is still there at the end of the series.
+
+On PREEMPT_RT, the threaded handler and the TX path can be preempted while
+draining, which makes the window much wider.
+
+The GMAC4 timestamp_interrupt() uses the same unlocked pattern. On XGMAC,
+though, the old handler read 0xb20 and never drained the XGMAC FIFO, so
+this race is new for XGMAC.
+
+Should the drain be serialized against smtg_crosststamp(), for example
+with a lock that both paths take around the flag check, the PTP_ACR read
+and the FIFO pops?
+
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-gemini-ethernet-fixes-3-v12-0-5734fa072481%40kernel.org
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797505982.git.jjc%40jclark.com
