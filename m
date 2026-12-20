@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797740057;
-	b=mUsmMAMdeAy9YA/yt+CCPUeKK64nmnlQ0WC5rFZa4p2HEpt+bKwRGwk/Zy0YJjNvrVQ6
-	 29oJ+aAWYcZKOwmZZGkbPfdvSEydauMXt9gsy4cEbyWSMG3C4slcojQfI0nTxgujudUOm
-	 8K/v6ZSw9Lr3LNdkFN53AJMApAzpzDXe1jG3fapaSjL5sBL1DNBThk3//F3+D6EmeY8vb
-	 f0C225uZ1SHhQwXz8M2htJxZUlQCZ4lKITTufvgNamV4+ImFHXsDcekBoB51fFgcDy2+v
-	 Nn+BEa5hH4A+d1cAqVxSsso69p6uPi5pTQNuBZr2uH4mzCZc1JP1+kN/3S6S9JnTOdQ==
+	t=1797740061;
+	b=OlJf5NUusnWwznwLCERuz+7UdpLxOD5CdjRicfzLPieXLDXKerwX64hJZJzanpaRdCnW
+	 GnMQNe21jDBbTDShaWD6AthsAtv3iYmlnCl8Ywu4GS593fZRujl4ihDBOHIl9W8AZnjbm
+	 WjgZ4XfonDMm2HOmJkKXGfcx1cYREO9sTjmHrm0wkO5XOSW2nzyukyxdQM/qXSGvnUX5O
+	 lI06stpNBgTSlbp+0mI3Uom93KhkRNThDBPAwDC7yXDftEZsqbWa5OHUH/Q5wmErQd/7U
+	 hYWEGTdE/G98sR1iYy2IbyXuRXht2FrtxUEOC9LqwpfgzBNXlEGpZXbQyPvO6Njaq0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797740057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797740061;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pdR8YGzM9IZeFfu9X7JFmgPjJ2G2UkXgTVX8bAwZYZA=;
-	b=SZgi9xxN8YloO7BP3W2qHQoCt61mqCpoywFhvPrOq3XV+spmCmEYiQyk9sei3DtA7hxC
-	 25Ro4EsiI8WXndBdDTuJfZV6t04qdBb2+DGKxh8GQsX4uOb4v2CBbRkLtlsstrvb+1t7h
-	 oZAOpNx+GQqrYq9VejffdJQwxaGn6b17s3Ry5TkasZVcAltbRMAWmv5Fk9gCwB4C0tn5S
-	 DVvCA8iOoVcy8oC3bAYRIGD29D3wNwcxlrrKVPiLZw68NDlhRQR3GVMuiR4LAJHQ5bP0H
-	 erKzAOQRtRaClNutWSzxxDHfMN1laeWR8JeY8ecyPMz0GPgX94t4gaVr32igkoFjo6w==
+	bh=cz4pBIHzCD5vSQsCEqFVDheFKsNmiiyftzni6Xbu4IM=;
+	b=U1W7Xq6y+d6ibrrSMOHryOKt7DlIJK/rV4G1vraB5uEfhiy41L6zNjeoH2wG6DYsf02+
+	 zUkuOoH8Uf+OKwXSANSlDFxqMNqJA68jmcXCm18fBw4jre+LL5FYqOk+5DxOOebfNr7Ee
+	 DSlrKObn82kQSgnUHQYTQ+Kmeq1ep+BFZdZp93zywuTOQ2RjOO+h0TAhXCiSbAWOeqk3Y
+	 eeEc2P4v7sqgJHlLPXHph9ROCnXbxoi/GmrEUTWQ9++sMk2JZSnFtwQzWS/HXKwM6tnmn
+	 TmuBOOlGOs6jahzoP3FiBXUfHd2CHP6cV5Td1MWrRepfPbMAIs6vDVmegX/YGEFY2Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ytzo7HFb;
-	arc=none smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rpN2Wx0i;
+	arc=none smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C9F606A31A
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 04:14:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87C9F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBDB6606A31A
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 04:14:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBDB6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ytzo7HFb
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b503e2a87bso33133037b3.3
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 20:14:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rpN2Wx0i
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b4e04eda5aso23741647b3.1
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 20:14:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797740057; x=1798344857; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797740060; x=1798344860; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pdR8YGzM9IZeFfu9X7JFmgPjJ2G2UkXgTVX8bAwZYZA=;
-        b=Ytzo7HFb08l0Ju7SVqgcht2n5nK9Li96djQ00BXEDl77RH8/mVq8PCC4bYSlnmhWYc
-         gt6Ggp/uau3lEQi9R9WdiwsgU/DbCKiACksdWCWaqHCAbmannQw4pEji3xH4ZFwAjxty
-         nNcvMi1qgP9VE7DrpmLjrpdLOJdNjm8La1fXOL52DxQN8IYTQzlt3OI/0Jzmxh2wl83r
-         oV8kiov4MP41yYLcwjF//LqDi9VbzGft94cnojB5IDFHLjc0xFcsPPU2pScZZit6yvht
-         4XOD7wioFcFWrMhxuQ8EU1tVKZJUE7Oz0mQBVsyCkPbi6CBhhw7S1GrncZ94JK6dxTyn
-         8xaQ==
+        bh=cz4pBIHzCD5vSQsCEqFVDheFKsNmiiyftzni6Xbu4IM=;
+        b=rpN2Wx0ip5jTClTRrqJJ/511cSz0AXc+ngHfgywwoF9DqdmajenEmyu1JUpPuryddn
+         ZVaIoVK9l+OIccxS9rj52KY/YVsAd1VoBNRUo2Na2dnXqOb2ogQZ0qrWTFo/LYqBU0bM
+         9nOqkk6IWRwVcFjbRAINtIAt863Ij5/e4IOdvRTB+OoclrPBUjoPi6RvUnVgWNmlSdSk
+         4R0tymlwLlGScCIVCjoggEx8YHVgqwtQwa3VOLI1btmbCS+C5QPFMtYKdwrCXwx30wvL
+         oSoVJDGKuqt1UkBl0Kiwq1eoWhXGdoHOt2yuEx5Iy6U4zCb2D2r8NV5kEkyj/95vB74b
+         a0kw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797740057; x=1798344857;
+        d=1e100.net; s=20260707; t=1797740060; x=1798344860;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pdR8YGzM9IZeFfu9X7JFmgPjJ2G2UkXgTVX8bAwZYZA=;
-        b=hq3qmOvHG8pfrDm0G9Ok0cJGw0PoUVbkLDx7/y3tmTbrQJPlbyGpcEF4UN2tuFALUA
-         fJ/PsZIyx/z6HDeAHHX86YUuF0B997rwDwSl2YF7SQlfH+TIo92Pdmjaj5nephCI1aj8
-         KMzTUaOvgLfu750zsCbZDEeSyLu7HDMcMpJ3MQ+Q9sKvlVCqedF0KWrOtGA1T9ZAuH6d
-         Cq2DBAKA+XF5+WD9hh8KIN2oXDdn0g/ynOdGrVnX4URap9N9qwYeo9QGwrtIgqiAaGr3
-         sovbTcuWS94KhW0dIoCbqdS7Q7haCQDGE4ThYcR+gRWkUaZCScKDRaCMvqwdYq1f6A3S
-         flVg==
-X-Gm-Message-State: AB4q+uFVzaZk6nQUhWnmPUSEjWYAjjENsVU3jZbSYMDbubBEKIZOE0tM
-	vr5M45zwneT5sHunO4Cq/hGmzcZ3O0fmdPmBwr31fFQoxx9Xqx22zHdqVJ5Ho5zumjRNOQ==
-X-Gm-Gg: AZFdTZeTfzW115W3ZKTpgl74WNZhQ7fqIDmIba2rfiS3BpSqHzFTmYuyNsmooH+3ms6
-	65szqLj6OMoMKVDu7R8U5esVMSG45+reL9antu+6ZhXuHUWDu0G7O2zPPWS/eU88kaFchRGMBF6
-	mvcAeRCTfzGI1dSgSxOnbI/rbLWN5UKy763KIyHnS4FWIzQMroP/OLEkPbox7VI2EnJG3/EkVcK
-	svJ4IvHHujCm1bGlkd/84hJ7+ddM01g5OLySY7pxHxfOJQ8s+SrP3jH3n9TyMR6JxM3GenC9sSu
-	t4uE9Mem5CCxDSNdj7lr7p8bBe6ugVlY69J6SmEMj8C5PFGcYItENWgc/TOvnuHYfHq0P10UWsI
-	qGdxV/ebwAvZ3axjEIW17ssl72CHUjTa1dD2KUjFiaS4y9zl+HzL+XIxvrU9D/xtc1ptHmk3bAA
-	yJoxT9f6Da/7ZiIjjRf3tpsqEwxTQbTZossSx/LpBDBzyFnMtOJlJF7p6K6PmdmWdFMLT29K60H
-	/uIp9pC04VL1tvX1uiclhhmWLAqXBTxHuD2Z8K31+BwLjiQ7MlrGYMVZ7q+Mob+hQJT28E8IaUE
-	kTTWWGQcn7dIahPbfrKfhrPYRFRdzkWapCvTjkUBHBBwXmP1gD3MoMkLDP1xzlUAwyv5JhH9e5s
+        bh=cz4pBIHzCD5vSQsCEqFVDheFKsNmiiyftzni6Xbu4IM=;
+        b=cB5/mExO8PnZx+2qpBk1iobd7dkv4Qy7qsZzXBchRH93S01lJZELgmAMd3d3reJS8+
+         cW3TCn1FD64pzUnTOCstoPKLvVyO5PpsZ7u+3dVYa7kmXQvV/B0MtDUC9AmadsVKkJdg
+         X74j1JFqBwEGrgwvg2pcdVZmKBdddccJLm9KGof921jCaKAUkLsTQXIZ3qIWgceDR0ce
+         4fWlIj8Zt07J+Xueu+AAnEmd0DBuzIboXZD4hOrxi4QHRUqq4mH5SUHoXx2X5IQ4jyHV
+         Kb4uf2z6TIqzDseWxHg66GqVfFa/v47bxGkzyiow7EuAnTIJZ/HdGxo54tkpF744uBpF
+         l6PA==
+X-Gm-Message-State: AB4q+uHOzSq952H39jMRzcgmgnS4mSaNcerlvYzhoSp5Md26c/Qt6TV5
+	L/tw4c+t9Otwh6YbTtxdJol9D9X24vcMW5T5yuHlC1gvigJJErM7eAGwzZ7cMyXIGYpN5A==
+X-Gm-Gg: AZFdTZfNBFc558PqsW5bItsgIw7eQ9g2fRKDQPV5RseiKgVclpdVEBBZUABXNr8P5UY
+	0zTw4g1W2UDSt8pOhAaATivLiihnOav0F4FrBGUblMdOyBJXn3lDT9k1EoPRmKemIT+rl6dBJ0B
+	j075ZKeNzn3tDzfWiNJRljNkfzdx2DHRjxPT/8XarhUf5jFioNahhhSZ06CYyocJXT24yQX+hLo
+	uACvTIpZO7GviCbeIitWUI6AmXopuiEhxJtCHQZufYprtJIcRtCAVPNRtPe9H2z6RVzCF4cohES
+	7IewSSaAhZJGuLegaE3ftBudRdXF89gxHfYQRAUdAOrnLohHYM7JGFwpWq/Zynqvywj6B/J3heG
+	CGDkVb3uQco01OyL7RXL1572GAL/nqSf7sSCHnAzt+xdkXJalJ8eUOXgxOTk9x1giF+eMVhjn9R
+	DBUoTyqFaLkgVdJmW/olRoCqGCGfmtgAdEQV67oULs3oHyq5oV9P8t8lbzOKSX4XqIk9iRllmWM
+	8ENk77lFm+olX1Chrp/EPcXYOQzLNwk39v8m0AtnKCsS+F4mVUoJokWMdUcncLA8qMjOlBNMvDv
+	aaXOh/PWYBuF/U6TpBWDSe+ni3ZtvEm8txGkQCkegnqH9DkrRFZB0pQdzRiC4HInY1AZDGq8Gxw
 	=
-X-Received: by 2002:a05:690c:6e81:b0:8b4:ed94:df25 with SMTP id 00721157ae682-8b8e4dee361mr11908747b3.36.1797740056694;
-        Sat, 19 Dec 2026 20:14:16 -0800 (PST)
+X-Received: by 2002:a05:690c:998d:b0:8b7:ae9a:71fe with SMTP id 00721157ae682-8b8e33847cemr12511317b3.20.1797740059979;
+        Sat, 19 Dec 2026 20:14:19 -0800 (PST)
 Received: from VPN-158-226.vpn.usf.edu ([2607:fe50:0:f802::4046])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2ed63b0sm16568417b3.31.2026.12.19.20.14.13
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2ed63b0sm16568417b3.31.2026.12.19.20.14.16
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 19 Dec 2026 20:14:16 -0800 (PST)
+        Sat, 19 Dec 2026 20:14:19 -0800 (PST)
 From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 To: netdev@vger.kernel.org
 Cc: "David S . Miller" <davem@davemloft.net>,
@@ -89,9 +89,9 @@ Cc: "David S . Miller" <davem@davemloft.net>,
 	Neal Cardwell <ncardwell@google.com>,
 	Kuniyuki Iwashima <kuniyu@google.com>,
 	Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Subject: [PATCH net 1/2] inet: fix IPv4/IPv6 type confusion in established lookups
-Date: Sat, 19 Dec 2026 23:14:07 -0500
-Message-ID: <20261220041408.79968-2-juanagusnicco@gmail.com>
+Subject: [PATCH net 2/2] tcp: fix IPv4/IPv6 type confusion on ICMPv6 errors
+Date: Sat, 19 Dec 2026 23:14:08 -0500
+Message-ID: <20261220041408.79968-3-juanagusnicco@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261220041408.79968-1-juanagusnicco@gmail.com>
 References: <20261220041408.79968-1-juanagusnicco@gmail.com>
@@ -106,85 +106,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Native IPv6 TCP sockets, requests and TIME_WAIT sockets hold
-LOOPBACK4_IPV6 (127.0.0.6) as their IPv4 local address, and they share
-the established hash table with IPv4 sockets. inet_match() does not
-check the family, so an IPv4 segment to 127.0.0.6 whose inet_ehashfn()
-value equals a native socket's inet6_ehashfn() value is matched to it.
+tcp_v6_err() looks up the socket that sent the quoted packet by its IPv6
+addresses and handles the error as IPv6, but the socket can be one that
+sends IPv4: a v4-mapped socket, found when the quoted ::ffff:L ->
+::ffff:R header's inet6_ehashfn() value equals its IPv4 hash, or a
+native socket that its owner reconnects to a v4-mapped peer before
+tcp_v6_err() takes the socket lock.
 
-tcp_v4_rcv() then delivers IPv4 data to a native IPv6 connection, or
-completes a native IPv6 request through the IPv4 branch of
-tcp_v6_syn_recv_sock(). That child gets the v4-mapped handlers while
-its peer stays native, so its backlogged IPv6 segments go to
-tcp_v4_do_rcv(), and the reset for one that carries a Destination
-Options header overflows the options buffer on the stack:
+A Packet Too Big then makes tcp_v6_mtu_reduced() store an IPv6 route in
+the socket. If the route uses a nexthop object, ip6_dst_check() keeps it
+and __ip_queue_xmit() uses the rt6_info as an rtable; otherwise the IPv4
+packets are misrouted until a retransmission timeout. With an IPv4
+Record Route option, ip_rt_get_source() then reads rt_is_input from
+bits 16-23 of rt6_info.sernum, which are set once the netns has inserted
+65536 routes (Packet Too Big messages that create exceptions count), and
+dereferences skb->dev, which is still NULL:
 
-  BUG: KASAN: stack-out-of-bounds in __ip_options_echo+0x4bd/0x650
-  Write of size 100 at addr ffa0000003077888 by task l1/633
+  BUG: KASAN: null-ptr-deref in ip_rt_get_source+0x2ef/0x480
+  Read of size 4 at addr 00000000000000e0 by task python3/321
 
-Packets from 127.0.0.0/8 are dropped on the wire by default, but a user
-who can create a user namespace can send them on its own loopback.
-Before commit 49e60a8b6101 ("tcp_metrics: use SipHash to fix remote
-infoleak of client addresses"), merged for v7.4 and marked for stable,
-the order of the tcp_metrics dump also gives away the per-netns hash mix
-that a colliding tuple needs.
+A remote attacker can send the error, but must be the connection's IPv4
+peer, to know the sequence numbers, and must find a 32-bit hash
+collision between the connection's IPv4 tuple and the quoted IPv6 one.
+The race needs no collision, but only the socket's owner can reconnect
+the socket. The report above is from the collision, with a colliding
+tuple given to the reproducer. With a 1 ms delay added before
+bh_lock_sock() to widen the window, the race gives the same report
+within seconds, with the owner reconnecting fresh sockets in a loop.
 
-Fix this in inet_match(): an IPv6 socket matches only if its peer is
-v4-mapped, the test sk_ehashfn() uses to choose inet_ehashfn(), so a
-socket that fails it is only ever found through a hash collision. The
-check runs only when the socket's IPv4 local address, which was just
-compared, is LOOPBACK4_IPV6, so other lookups read nothing more.
+Fix this where tcp_v6_err() acts on the socket, as tcp_v4_err() does
+since commit 10d1066aa67c ("ipv4: ignore ICMP errors for IPv6 sockets
+that never send IPv4"): under bh_lock_sock(), ignore the error if the
+socket's icsk_af_ops do not build an IPv6 header. A request socket found
+this way can only be dropped, as tcp_req_err() does nothing
+family-specific.
 
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
 Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 ---
-Tested on net f9586e5537ad with KASAN and a colliding tuple: without
-the patch, an IPv4 ACK from 127.0.0.6 completed a native IPv6 request
-in 20 of 20 attempts, with the report above 6 times; with it, none. On
-net a219d9ce3b, before my tcp_metrics fix 49e60a8b6101 closed the key
-leak, an unprivileged run in a user namespace that leaked the keys
-itself got the report in 9 of 19 attempts.
-
-inet_match() runs for every received TCP segment, so the new check
-reads sk_v6_daddr only when the IPv4 address it has just compared is
-127.0.0.6. Reading it every time touches a second cache line, and an
-earlier version that did cost 0.5-0.9% in stream tests between
-v4-mapped sockets. With the gate, request/response and stream
-throughput did not change measurably (20 boots per kernel). The
-reproducers are available to the maintainers on request.
+Tested on net f9586e5537ad with KASAN and a colliding tuple: on a
+connection with a Record Route option, over a nexthop-object IPv6
+route, after 70000 Packet Too Big messages raised fib6_sernum past
+65536, one quoting the v4-mapped tuple gives the report above; with the
+patch, nothing happens. The misrouting without Record Route was tested
+on net a219d9ce3b, with an earlier (not sent) version of this patch that
+checked the quoted address instead.
 
 This applies unmodified to all stable releases, 6.1 to 7.3.
+dccp_v6_err() in 6.1 to 6.12 has the same lookup and needs a separate
+stable-only fix.
 
- include/net/inet_hashtables.h | 8 ++++++++
+ net/ipv6/tcp_ipv6.c | 8 ++++++++
  1 file changed, 8 insertions(+)
 
-diff --git a/include/net/inet_hashtables.h b/include/net/inet_hashtables.h
-index 44b7e39a1245..15587f1e6fb1 100644
---- a/include/net/inet_hashtables.h
-+++ b/include/net/inet_hashtables.h
-@@ -27,6 +27,7 @@
- #include <net/sock.h>
- #include <net/route.h>
- #include <net/tcp_states.h>
-+#include <net/transp_v6.h>
- #include <net/netns/hash.h>
+diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
+index 2f13d4f0f511..ffb21142a0cb 100644
+--- a/net/ipv6/tcp_ipv6.c
++++ b/net/ipv6/tcp_ipv6.c
+@@ -458,6 +458,14 @@ static int tcp_v6_err(struct sk_buff *skb, struct inet6_skb_parm *opt,
+ 	}
  
- #include <linux/refcount.h>
-@@ -364,6 +365,13 @@ static inline bool inet_match(const struct net *net, const struct sock *sk,
- 	    sk->sk_addrpair != cookie)
- 	        return false;
+ 	bh_lock_sock(sk);
++	if (unlikely(READ_ONCE(inet_csk(sk)->icsk_af_ops)->net_header_len !=
++		     sizeof(struct ipv6hdr))) {
++		bh_unlock_sock(sk);
++		sock_put(sk);
++		__ICMP6_INC_STATS(net, __in6_dev_get(skb->dev),
++				  ICMP6_MIB_INERRORS);
++		return -ENOENT;
++	}
+ 	if (sock_owned_by_user(sk) && type != ICMPV6_PKT_TOOBIG)
+ 		__NET_INC_STATS(net, LINUX_MIB_LOCKDROPPEDICMPS);
  
-+#if IS_ENABLED(CONFIG_IPV6)
-+	if (unlikely(sk->sk_rcv_saddr == LOOPBACK4_IPV6) &&
-+	    sk->sk_family == AF_INET6 &&
-+	    !ipv6_addr_v4mapped(&sk->sk_v6_daddr))
-+		return false;
-+#endif
-+
- 	/* READ_ONCE() paired with WRITE_ONCE() in sock_bindtoindex_locked() */
- 	return inet_sk_bound_dev_eq(net, READ_ONCE(sk->sk_bound_dev_if), dif,
- 				    sdif);
 -- 
 2.53.0
 
