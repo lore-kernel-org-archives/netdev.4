@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797786662;
-	b=nKIz7SRzia1iTbFTMQjVOcOidMnCbX3ShgqVP8USx9wkK42ejHx9RwN3PqOqCs5rS5pS
-	 TBDXdDsbuew21gFIVYv34jG1z6fHWXCdl/rTfkJ6gqTpe+yjNLh9Bie3y8JRZOfq+QtBa
-	 m09IvfdTi8yXLp8rUUVnrKac9qDlTfdragsLXo4g3fCzysCTg1LMKQ7gtmxBoX7Z6X+x0
-	 DNyGlxTqDbl7Nv4r6g2s0E++8OlnqIepe58iRzsqqymg2v2g8kaowGZ/fbUHHLBx0S8ll
-	 Doh7xfWDKHPAn9ccL2oC4E7YZlozsMk76l/l+rxLEQQhEbHpuBUrS6vvS/Jhpnr/zyQ==
+	t=1797786673;
+	b=coIrJgf3KOyIUTHegDecburl1lhLpN7ymcuDwOmdtzQ93vzINEbkrr3JSGZ+VxJbAJqG
+	 5Lruq+MA6HmBD+kHxM9uyBq+BiAMg9jL8UG+aClWODf8pp8VzidL0L+/B5ZVp36UL6gLm
+	 uEVisSZkIHy/FqliKKejmGl4OYwQPxpP+8WwL8pFbxDUJZkN1b3uOlmv12sf6v4a2Ccmt
+	 xDMluCGMw7vMWEV8FFRrMhbZ9DiaTZD2rTNDGG5erfw3g4NUluNGWgalrI5LvtAUVuDbP
+	 tDdnWTVAMRT9kZKOmoxZjLluD5q0nMtlmCtL7drQPOYnpxJkkL1JXya39ItLurc7VuQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797786662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797786673;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type;
-	bh=MIlaLxVBUSTe8s0p/eKta+a90BdAbM2m0azStrx06QA=;
-	b=knJc7S+KeRdtZ69jbm+T8C2siOcV9KQEnCHmKtkYpgsXEA3OTMq23aCcSmUQ52WBM6gr
-	 xebQyIFCrfKEiT1/2iDjXGRhLk75MO1KIl+9CrEXQZLZPLklxFirPVevWaFyjeQPZ9HhC
-	 /vc+OOu5TdDmn8+nmNQkRt6l+xu0cHmEPke3PjC9A/pFncNkXY0yqhYA1zsDnxxVpSkTu
-	 2xYWG8tsXTAsZsn418RyqFCrnBn2Gv4Cjp7C0ygcLMc+wH2hky8NgEEOAYn7e5LDTkF9H
-	 paX9dQGYCFcp8SvBySUCyircxvMO3MNFQGFJgRXFRgS57MnRw2/jBliTCoXDHOTAMHg==
+	bh=ir85PyggNNvgebDBi1zQ0juGoT2uC1SCdTBob2O1csM=;
+	b=MetvOHvRCwl43/3hkE+a+Lsfu/dltFl2tJ0SKK7bjhKO2x5xlgRDLcmZf/AyPZggxtXK
+	 hkylgO7qB1kYJfifBqqmIiUGmZhbIduDVY0gklB900iWg2umwOZIN9ZHU2PWep6PLS/VT
+	 FScMbieu0AifHH/qUg5L9qpq7UkHm72t4BkzFSnKz6HSK6Kmk3GO+BrFidS2FnR1qSKtw
+	 7im6XnC8bb7sir9QC0/MVt4zMgsvL6GFYML5zUTI2OuguZq1zylyWk/FDT9HYUqjpOdV5
+	 zHdLHH9NL15obAavjeVvxfiISJC3roYyvHbB6iNfG352t1d7OIk2nrYZWcrj6NSRs1A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B2TEpAWg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
-Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QdbxUF2k;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.54
+Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A0E606A31A
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 17:11:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17A0E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 389D9606A31A
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 17:11:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 389D9606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B2TEpAWg
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3b04c79c9b6so18687871fa.0
-        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 09:11:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797786660; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QdbxUF2k
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c3a5476ed9so2701169e87.1
+        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 09:11:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797786671; cv=none;
         d=google.com; s=arc-20260327;
-        b=CnXRDdivcnEChqro78Xg9j4JZroM2nteoJaDoIFeg5kqoBIgg2vaHpYi6Tw18EFzSa
-         bv1XCUIRzPzMCdmEqI0U8gM4nt2bFxNjTDdVEWciB4PhZLkaxzOMerpLcGmGU3/Ko3KQ
-         MW10PaN/PPP+laiYT/dfYtdoHFFgCDPoZjcpYaakdah8L3Gsj1X9REenvuplPvEzrXN9
-         YDgQLMyqXwT9h5OUkq/CsWZiDj0jNmJ32XgRzC+ZD0YWdnrn3QxVghuewLpEQlpwOa1D
-         1ProstfWgwycKw4s/kzaN19kgiQ84h7ES1FLU4ZTnspY1ZbxDTuxyeYxhzO1BCf7jCBI
-         J1ng==
+        b=jcIBpKy9zSg7AKoVqd0fXhy8H/npulEMlnDv1EHSfClpzGwPMCwHv6syFIa+CAu8Gt
+         recJXFEdxKMwH0bwZ9zzEbbfEqTIkX1AcCIlEkoSjaHAd5+Pvth79xkqEdCySq7fOPuk
+         Yhye4mZduXeUeKRjFW3h94h039CP7sH1Aha3aoNA5mwpdHOlNmtb6K9Xq2CpCXJDoW3K
+         cNIfGBKBIaxbeyU0MypuiADxBqfCx5r8+XCTkSiAE5aDxNmtjPEr549PnZG4WIcVtrJm
+         7amiVGF635Sd+o95/EWYcmtd7A+tluYvz2kFE3eS1c+GaDDZvTbvmlR3BvH2rI5m0GDl
+         QgWw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=MIlaLxVBUSTe8s0p/eKta+a90BdAbM2m0azStrx06QA=;
-        fh=ILagw2ezPJnI6A2wvFQLotf2dzrWIMIk8JFDpuY5nKk=;
-        b=TCiJ5FMSEu4PhVPoPvbvYKuTvj76OqUF2StlD8PipAR9Ncs/oTL7C7+vnBJJpCIbGB
-         jQvs1iHuCzNXgNJRMnKIq0pRFzg62T2bs8xpn3cvTqUMqUEVVsGY26NW/D+LqNT7dR+K
-         HDIjMITHLEa1xUE6Rc1Uw8tKLbRWneMU7K7VDJCs/P4zXlB2KINr/L1WmOxpwibVD//t
-         qcYG6DZfa2h6+Bt/TpZxTlXDUvs20EftMSKh2qPuQQXctSSkYb4+XaOh1feQ8QuSeqNq
-         n/tblCCI7gsuyEiAG7z/98T5blgrSJP7EiSAynUCMwnu13eQQXZ6fJmYgjvhaMprz6Np
-         2rTQ==;
+        bh=ir85PyggNNvgebDBi1zQ0juGoT2uC1SCdTBob2O1csM=;
+        fh=tJP+knwqKokr0y3ZoJ129eKEtGVmHoJ/+49aJVbZvHU=;
+        b=f9eJFNLo/PaqkW2Ql2FR06UZ31hPm4PbtrABrLlEVGWwmVISyCppFzixDg1gVQl004
+         UOUmmGd+oHUNbFIbPIHfuP5r/NDonTjbU2KTpvF8uP/tPNOgBSRCPFUb4zSDp9ZNxaRf
+         bHZfyv/HODFm68BWXlPPkVV5HFyWNoZzL2E+xH2emqVSLEFJF8zFGv2A9mDa91C2aquD
+         9eEV0f+z1Ah2J9JsLysDkAY/GH2GSK7wrc+nEDJAcfmD8IHzfxJv/S+4cvscjTtBKtx2
+         tkb177WBHnC8UcGikkD8MOQLyUW9ceYpo12KBOpcL5ArAfxtX1Aq1UzRezg8QutT3u4z
+         BV5A==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797786660; x=1798391460; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797786671; x=1798391471; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MIlaLxVBUSTe8s0p/eKta+a90BdAbM2m0azStrx06QA=;
-        b=B2TEpAWgaFt0QYUn89nRPAGkmCGmRjYqD6Xl51785+wTuGlO+26+WQHkUyLMTbcnNa
-         fEJuJrGYweSardfdoHfrgFrZSjy9b2steWJVQZTWR3IsyD3GFBSUS45BbSyf+qo4bFHN
-         R9J9YDVyXwqX57c36mO6G+X/GD89TBYhBqcEPNKXqI1PuAVqFOpZPEHO51jk5j1UxkUk
-         n8te/Gm1tfNwYlRsRA6wbJUd0tiaLAIfW8NOGy77/XPAZYFAhVc2MWOJg+j3LxN5lT/R
-         FsJ1zdgke7UWxTP9W9kh3aFDVIQ/8fdONU8brRXbzvsTvANvEadQpjJ4rVIb2ZnqNA6q
-         zr6w==
+        bh=ir85PyggNNvgebDBi1zQ0juGoT2uC1SCdTBob2O1csM=;
+        b=QdbxUF2kKoh2ajJUBH0cJp8B23MbqJOEe3Pk6pvbn8bBP9ekGhAbutJIfwbhA+28Oa
+         xKGa+IiXtDZC9OLYdlZVRgePe5blhSco550yh3XdAZZ5dZXgVEH7Nnc3cketzUBZCJGP
+         FAuT/OFzie9nOHlbT+MfZrRrJDtIZK3lfYv+81v06/od3miCLXUG9Hjoqi/ICunhJj5j
+         MZNZXXZuQoTK8dUH3mnknp+M9E/c314j4oowiY82X00thdHZI/xKod2OXBWm4zPBl86H
+         z6GPP4um/5DgmPB7/Gp20pXPmR396SLn9SfteRfAUjTbrYqPXrs7c2I4luXZQQXj0oxr
+         /Qjg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797786660; x=1798391460;
+        d=1e100.net; s=20260707; t=1797786671; x=1798391471;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=MIlaLxVBUSTe8s0p/eKta+a90BdAbM2m0azStrx06QA=;
-        b=VMCShLNeXN8KhyPOUP6/q2C6oBHnmIv3FDjQdTpPOfweJlyWXFJpKlPm8V232iyl+3
-         Au+wPxHwRx1HspSaQ4jWux4T2Oj7ZYvKIuhiRbna8ycDMZFDIlkghXu52NjEfHnoxK3K
-         pjV9wZdqsiLdK1qcXpOkn+nCsCu5UHn/eUyEMiQmCniNmskmC9wE9iUPyclDNgGPkG8Q
-         RR/sTHGsmhfYF8feGS8y4GQeVuGt0LfQb4n3lU0CLp5IQfX2MJRhYmhkBx3A/sUrtn2Z
-         xUkHZ43fHsFvBQMz0YB5YmiJ14A7DT6/fLaT/KPb0grUYs7OLPL4VeOWDmWHmr9hDWKe
-         uo+A==
-X-Gm-Message-State: AB4q+uG7DwXS76NYsWJdM5F8fpIW7JTwR9WpzDcBdTZRuY5kyauuE7L2
-	seV4i9G+PBlm4oxEzzgMzgG1edjcMLpyjiW3u1mR9/76XboiV3zi3qBw757tMz3AF2s2fznm41V
-	BZx9NaFglZbYLJcywzDQ/8EDXw85m+qU=
-X-Gm-Gg: AZFdTZdyvxu7YwpmcsDDzR8s93NB7AxoTURefMFrIe8HR92OE0wfi80NkowC8bqqr+f
-	11hiWN+mKL9KoyAceY6R+qinbSpPls1FSRCXs4D5RJC0pam0k4vHli6MPRje3gf4p4ODg1xIwaV
-	1saNfOYQ/aovESR4PUEY7P2r1O6kBQfClUSqJLp+BbUvaucPp+suJbXkyuJgT0ARAhGroqyj51X
-	Io0+uUMzhFt9NLGWBfNdfhKma77XhNkwMs4jyt+ciLvdedC9t+ryOQD1fzsnlg0bmhTc6roRT1G
-	iwoZBeFkRvXoqwP/9EsTsNd9W9sEtsv5pEP0Qi2tqm4qQn8XYdUnx8+0j0eKFYBXZoBL4Hrvr8R
-	07f/Z+MvjCFJSs7muF8tQlnYVehQTUWK9/35mfSsB2goyznno4z1GHxXZAX/3AxgF3mUc22xXMb
-	dJiLo3PNoHm3rMXLPc7H3QglUBp/BWqYmiXJlkVWzNHWgEF9fOh0XqOFP0CPzvr/7oOvB8nU+Z
-X-Received: by 2002:a05:6512:2252:b0:5c3:9ef7:7531 with SMTP id
- 2adb3069b0e04-5c5797efc87mr990952e87.13.1797786659799; Sun, 20 Dec 2026
- 09:10:59 -0800 (PST)
+        bh=ir85PyggNNvgebDBi1zQ0juGoT2uC1SCdTBob2O1csM=;
+        b=sFCm2rjjaTgdYg6UEMVk2hmEuxIthS/DCyxFVRXO+ZzPqvHCGb9oMwy7gmDlOY8Ibu
+         Me3S8PsLbHXgOMfP28aBUu2sqYi9XiGa+Wsynhqk0sk7AolOCUK6ILfLwwYvfzBrTnQK
+         qzpnyme04DRsVFAKmJadKzeCtBYhcqqjx08q9K+qjctpfserfuUmPXm4jxV6jrKEKNkw
+         Q0yK8z+TbYsw06XMxWpC5SBG5YzdMiYXETXfPN1MH1WmzjxG4ainJKTWc2ut/70DGer1
+         vhveOAdnU1ozG/OpRjczItNGnvYE7MeiW8SiNYFu1yZbBtkMdc62onqO50FnKvfFnOow
+         lOMg==
+X-Gm-Message-State: AB4q+uGd/6iO31H+hEXSd4oO11DSxXx90U4RqxgroMHPcK1nEcA5+KL7
+	mqYchdl/QtsygA8KdWjYEgi6IpUrokQ9M64MR43R5uaCWhEm1l/LZ47pcMsljwdXsxXpy8rdexf
+	v+zVMQDXzmA4VcQQ4ky4AsWIFx7B74uk=
+X-Gm-Gg: AZFdTZcHyohIDv+dzNt0tYAD9RYRQtWXLGDaQIeQVuHQNrx6HP97AS6lPOcgCvX2gsm
+	eJMW6zr0NmugF8hhkb/brZWixRwkcQMB97hOYxkc8teOLHLYcjSofQ8zhpUcvy7zWbUMmTZfnb7
+	YUXIzY1cj8hjzK0imUuetATIAm3CjptPMjgujWRHCMGXuRzSQDz1Cfl3Y8wZK99jYxqIFrbjL0C
+	gaVsITffTnhjA5rKDVKTJ/WQupDmzUm68913BsbrM8grsVvWtbOTcQkf4S0MAxvoXJkwNrDNFLQ
+	FwHbEdsIfQNMuk7g+ltRtT2fNEroETFwskf2RxTclh5NBfAaCt+VsgTiXYZerlGQNKtNP3LTOht
+	xjEJXviJWswjO83JU3KYCDacrwgBdav6FkHiuCLdN40qQR+UrMU6p28gZKNhEIsO+Y2SDrm/reW
+	ZbWrxM+9EdpV/KNbCy4abidyMmb/izgWAR0xOWBNqmcf1JwCHA0/rozGpctVAIyfpCAIZVbppV
+X-Received: by 2002:a05:6512:4c9:b0:5c5:6f1d:632f with SMTP id
+ 2adb3069b0e04-5c580a450demr765325e87.38.1797786671253; Sun, 20 Dec 2026
+ 09:11:11 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,42 +103,39 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210170758.5783-2-ahmadexp@gmail.com> <179726813419.3136.2443030531436709546@kernel.org>
-In-Reply-To: <179726813419.3136.2443030531436709546@kernel.org>
+References: <20261210170758.5783-1-ahmadexp@gmail.com> <willemb.3204fe8a5867d@google.com>
+In-Reply-To: <willemb.3204fe8a5867d@google.com>
 From: Ahmad Byagowi <ahmadexp@gmail.com>
-Date: Sun, 20 Dec 2026 09:10:47 -0800
-X-Gm-Features: Aa3M54p94MoAkUs5HiTxc_241isNu_goOZ1HZEZNJzB90dTvoiXwSjR_QMDgWOs
-Message-ID: <CAOQiBWP-vXxeZp59hQWGL3HdPxSYpc-w_dSjNSjJLBHxpTMv2Q@mail.gmail.com>
-Subject: Re: [PATCH net v9 1/8] ptp: ocp: serialize SMA routing across sysfs,
- PTP and DPLL
-To: netdev-bot+sashiko@kernel.org
+Date: Sun, 20 Dec 2026 09:10:59 -0800
+X-Gm-Features: Aa3M54pfXNvp5KRi97WOsa4_T0D2yjgS7O8aUWKR4GUWuGRufMQJBbIW7azOW6s
+Message-ID: <CAOQiBWMk0GgzTKdk0ZcdQcb2gQnH8RmVh+H57Mx1XWUhtX6HgQ@mail.gmail.com>
+Subject: Re: [PATCH net v9 0/8] ptp: ocp: fix SMA routing and DPLL selector reporting
+To: Willem de Bruijn <willemb@google.com>
 Cc: netdev@vger.kernel.org, richardcochran@gmail.com, 
 	vadim.fedorenko@linux.dev, andrew+netdev@lunn.ch, horms@kernel.org, 
 	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	jiri@resnulli.us, arkadiusz.kubalewski@intel.com, milena.olech@intel.com
+	jiri@resnulli.us, arkadiusz.kubalewski@intel.com, jonathan.lemon@gmail.com, 
+	milena.olech@intel.com
 Content-Type: text/plain; charset="UTF-8"
 
-> Should 09eeb3aecc6c be the only commit tagged here?
+> Please address the Medium [...] findings
 
-No. The v10 locking patch adds 1aa66a3a135a, which made PTP pin
-verification call the sysfs SMA store, and retains 09eeb3aecc6c for
-the later DPLL access path. The serialization test with concurrent
-modeled sysfs and DPLL operations still passes.
+Thanks, Willem. v10 is posted as a new thread, with the cover and
+all 12 patches in Patchwork:
 
-https://patchwork.kernel.org/project/netdevbpf/patch/20261219143319.46964-2-ahmadexp@gmail.com/
+https://patchwork.kernel.org/series/1248920/
 
-> can this leave sma->mode
-> out of sync with the hardware on ART boards?
+Patch 1 adds the earlier sysfs/PTP locking Fixes tag. Patches 9 and 10
+fix repeated direction requests and ART state after a rejected mux
+operation. Patch 11 clears both SMA routes on explicit disable without
+writing at bind. Patch 12 corrects ADVA and ADVA X1 frequency reporting
+without removing 10 MHz output support.
 
-Yes. v10 patch 10 programs an advertised single-mux route before
-updating the cached state. The model now switches both directions with
-one write at 1 PPS or 10 MHz, and leaves both the modeled register and
-readback unchanged on rejection. Patches 2 and 3 separately address
-the encoded selector and DPLL frequency readback findings:
-https://patchwork.kernel.org/project/netdevbpf/patch/20261219143319.46964-3-ahmadexp@gmail.com/
-https://patchwork.kernel.org/project/netdevbpf/patch/20261219143319.46964-4-ahmadexp@gmail.com/
-
-https://patchwork.kernel.org/project/netdevbpf/patch/20261219143319.46964-11-ahmadexp@gmail.com/
+All 12 patches applied to net at 48a871a505d8 and passed strict
+checkpatch. The OCP and DPLL objects built on x86_64 and i386 in both
+allmodconfig and allyesconfig with W=1 and -Werror. The modeled tests
+passed all 12 disable/rebind and 40 ADVA capability cases, plus the
+direction and routing regressions. No physical card was tested.
 
 Thanks,
 Ahmad
