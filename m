@@ -1,68 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797781630;
-	b=4Gy9O7zFN2LnHCwQ29rZr1KcJ8zwATbdqFN0c3gK4D8ARnx8Z5qMyTfGbsh4/UTjhzEz
-	 OspEycEAtzEz4RxVujNlAQTuXeh01UdXT0qdWbEGb2GBy2sF664BN2DEmiABR9kxXLj2+
-	 bl6hjzBJAg+6VFApbhT9JeWFEDZ7qI4zUznnIHwCoRnK5YHk2HyYdQQtcD/CDlXAM08uf
-	 IxkiE51Y40zOuAqXQAAJXGFx3rDSV2sKXAz5a+ToAfK2+pQjWcmBHcm5FwSjMGKnwBTmx
-	 e4pi47yTeG5yoB2RK15fRbE4AMgm8uRZCvVk3oL2+ZQE9bE3MpqTsTyOLV/GBvXnaOA==
+	t=1797781730;
+	b=czbpfMMP7kmAmYwG91BEL5BpEG6vrUu4qIi196G8M/SCCPxxH8hvn3KHjr2EKpTOb0JZ
+	 qCga44SobJGoIx1DRZnbM+yRj0FTsSGalXXCJ7BFq2/Yn9pLNG/hzojRkqmmrW63WWKlB
+	 OCN5H8ner6Q0G3hddVcHI1WWC/V+VR/L4kri0atXyTvuCEWDzO+Kmo0cWelOUmPXeEDZv
+	 knOGPJSIaDkhTkmRzrc+NkcbjMPuA0LNiFxMe5dNMnptLasBZIeT//KL/VBZ7hJXUzBzp
+	 zNmjukVdP0+eFZ7xnIWo9Dscm0zcpBhHawdAljkBwY2dRlVih2iO7I70PWOAncX2xMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797781630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797781730;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=czYYMg6CMP5Z25Ybe4WQo73J2fwIJVYGsm8OAf3Mq4g=;
-	b=tVk3NUgTDAaXovgE8B1zIbK4ukj/oyG8sXu+1KTTY4KPRWwQaLK+9+ephR3QmEeh+Rj8
-	 sF8J2IkHm21eC1kr8w964gZvJFPQGFaVCB3P76/twri6bzogB7NuBskOFH0omXHn+fCJQ
-	 h2GC0dnvooRz6opM9RlbOzJiNvAaE3A3IrPctcciNL0vAKXlLLyioxRSSB7pDFCy1bfen
-	 AWDV4uQ0I7tNN1T+RWdhGLsJ53ZbaMDVcP6BC84a5SvGXDK3s99D+XNYiqJOouoTJ3ZF+
-	 IqMz2fXGiU7A1+9leEQ36k8+zq02R6RcZHiuQ+tC+2Fouc0sCkZZve4QksfseUwKc0w==
+	bh=0u4jFDel+1X3hS5chQFb6K8WLzWrcKc2h2invbPzKwc=;
+	b=FTw6PfgapEthA4tkc7a1vb32HdMFgGi1B0+aCJeGpDWW2k8h5Cs587s6NrpGdMFKttO0
+	 XLQA0WQDShBcx+2CMaH1fFnIvJPJyTZT3m3TdMzHmiY2r2Y3RfJcL3nl8t1fQFaHEN0kQ
+	 hgj+j6eDaNPVdoJerh2y+Bwmf+IrFXuPYR0NKrw6pQ95kZv2E5qP3XsmsZMML51TmqN0X
+	 7rFA4HN3uEMpzbUi1VD/ClZ2m0kZ2wUuJGM+cTL0HRsEULdUce0vFT/9OQJZdYyPkaXlq
+	 nXEbkAeMzxMa647Vex9qSxdGN/kdV9BOeWcrkZvfWu8CfEx7UzjXRiCQa9tkB+I1qog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmHfvJAv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ku/ZkAHx";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC4F606A31A;
-	Sun, 20 Dec 2026 15:47:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD84606A325;
+	Sun, 20 Dec 2026 15:48:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmHfvJAv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 012861F000D9;
-	Sun, 20 Dec 2026 15:47:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ku/ZkAHx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2129A1F000D9;
+	Sun, 20 Dec 2026 15:48:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797781629;
-	bh=czYYMg6CMP5Z25Ybe4WQo73J2fwIJVYGsm8OAf3Mq4g=;
+	s=k20260515; t=1797781730;
+	bh=0u4jFDel+1X3hS5chQFb6K8WLzWrcKc2h2invbPzKwc=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=KmHfvJAvXd/pg+B5JybSM1VQWAILvRrjAJTtSQg8s3i6D+Q5NSi/C96mILWdKugDt
-	 bPV3p3OqUOzUUvrGr2EQM5RlWcBVtzEcBwAdzyEsbBU/lU9JOCdDnlLUGLg1LHzxQS
-	 1G6OHNvvMVCQQCO3PXRulNp5G0cPaSpLh4w6GO+zpXemhBk+2ntSqTloRr9tpJNlZ4
-	 3DVO8c1sSaVYyHUaFS5kizSSV/cRtkGDWeMYul/bfYGrDHtmgosCSC3vYznfdMznQk
-	 vmL39DYZq0VYgTn+aTe8QrXZvhJE3L29OmgW/QHL+Rjp6xZ7lFuvVv23Q6mYH9bhBj
-	 +visES1hErqlg==
-Date: Sun, 20 Dec 2026 07:47:08 -0800
+	b=Ku/ZkAHxXdYPxLXY0o85Y9lr05r73s7B1yiE/DYz5OL+TN/Uz+PFvWv2wHcjxb8by
+	 o655Xlywg8m/lCarqnV3RiFN48flylyvsPQ1gMQ4SIN8hTlCi1xrI17TPq7CH+QTBr
+	 JRpJttqp+l5edxIbHJl2CicN9cYRa8Odhza5ghA5lxhT7OQLG4DqPwI2s3VyjXalFx
+	 s+vXFIxY5p8BVr096wmhUgXtj0y9aOI+66X7rNVHwACMZeg5KFIOybdjIbVSRkAF6n
+	 I/aWQCtoJkbOOGwZbS8kwNLPND928b8HKHkf6yX6sRfJ7Rb9SbPnt1YrPYMJDXsO7T
+	 l3Ymm6qCuaJ3g==
+Date: Sun, 20 Dec 2026 07:48:49 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
- <maciej.fijalkowski@intel.com>, Alexei Starovoitov <ast@kernel.org>, Daniel
- Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko
- <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya
- Dwivedi <memxor@gmail.com>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de
- Bruijn <willemb@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, Shuah
- Khan <shuah@kernel.org>, Dragos Tatulea <dtatulea@nvidia.com>,
- netdev@vger.kernel.org, bpf@vger.kernel.org, Simon Horman
- <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
- <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
- <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
- <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
- linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next 0/2] xsk: Give zero-copy multi-buffer pools the
- whole chunk
-Message-ID: <20261220074708.3b786284@kernel.org>
-In-Reply-To: <20261218081905.831289-1-bjorn@kernel.org>
-References: <20261218081905.831289-1-bjorn@kernel.org>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next] bonding: use synchronize_net() when unlinking
+ a slave
+Message-ID: <20261220074849.3448446b@kernel.org>
+In-Reply-To: <20261218-feat-bond-release-sync-net-v1-1-408d14d4ab7c@linux.dev>
+References: <20261218-feat-bond-release-sync-net-v1-1-408d14d4ab7c@linux.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,17 +61,14 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Fri, 18 Dec 2026 09:19:01 +0100 Bj=C3=B6rn T=C3=B6pel wrote:
-> Commit 4c75f44bd87d ("xsk: Keep the shared info of zero-copy buffers
-> in kernel memory") in net moved the shared info of zero-copy buffers
-> into the buffer pool [1]. It left the tailroom that multi-buffer pools
-> reserve for it to net-next, as handing that to the device changes
-> buffer sizes.
+On Fri, 18 Dec 2026 03:37:32 -0500 Qiliang Yuan wrote:
+> Subject: [PATCH net-next] bonding: use synchronize_net() when unlinking a slave
 
-Tempting to apply but people likely didn't have enough time to ack.
-So let's revisit after the merge window pls
---=20
-pw-bot: defer
+Could you add a sentence on how this problem/optimization opportunity
+was discovered to the commit msg? Please repost after the merge window
+(after January 4th).
+-- 
+pw-bot: cr
