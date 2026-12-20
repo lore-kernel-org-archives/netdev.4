@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728088;
-	b=Y8nF3EbRDynZgoH3ZJrE/alGtE27PCv6WqJfcrLEjBKnGN9MLod7C5A9HcqOc0YkTBSs
-	 Q7pQwLqTyzFvWIQh6UvZoFDpMh/LnB5Szp1qeXVpUrE6YF5iGBPuLhEkymCUCNAmqS5sI
-	 fqRke0RpBEcTLVFhn1fHcSujZRwYqnn9xLtVsFql8e0gf6kXlz61dNP5beTTepI4W9Kat
-	 4Q8uNhNRoqudf0vWgNQWPWn15MdKa6PTzG/5nRW3iPZC919bC8LjRa1NaaS3EgQRyJ66Y
-	 Zoul6o0Yz5EzdIcKEcyDkRV9Xg3lNNUUxBKVuDJcMQWcKYypyEjmJLsaDdQA9/LZ7mw==
+	t=1797728091;
+	b=G3YiuU4RoQgOXniizqvsjzq+AFcBBXNeHEWGMtOW7n+OokSHJSoo1Mb/tkZLT2PWOqSB
+	 Jze4j1axnJIjUyppsvJeihWiU7yAZAC6mDjnvI1OZQQsno8sT0uhVguQodsbfgjuHHa+c
+	 IbB8fJlvZ/mjdYFEOh10jPm/AauRgFPQ1/2EXBMp/ny+ox2scgnQtoA9AP6PwWiJ/L5c6
+	 zrU2jsuOyULapf/fGxHAalH5CV19gcImovaAFotlZkIU04+VB3Zhi+FW9mDDn9NNyBSdk
+	 7AxMXvb5cNNh/hFjX4h7Vosjn69hfb45OfIaJ707iQgbGlSOTYU/ySWXogbUNxJnI0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728088;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728091;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=2+mWW9AyV3HsMWl4nmjjF3fxeQUpGsPkHtRXnU1/OLE=;
-	b=xnufTuA5fvJMQjazrX7thGyFDjddKrOrD6QKV3apYDlJtWcyKtfNk/U9w+/i7FkCGdnN
-	 94TwaL3cMcWdtgh6I/73FcpWPrxGzR28kMojA/BF6AHKPrrb6h21HimaHN17HRbEtFmMJ
-	 pmH7Yv8RBGV28ODNi6jpb+NoqR3h6qOlhezr2Mc3g/eAJvt3Y1D9qtD4Ho0i+N+v6CwkE
-	 xTZw/9u/1bj13HXJCUFBYg11DpkTdZ5s3tJ5wgea6nP2qq8oWVUpxeAuBIkT4M0fXBuw2
-	 0qLFUD08mmTSNPzNnCGDFUE0vqmIacahVGNXwQypQjiLiLeZpOgs4/5AhtlBhP8D2MQ==
+	bh=b+kFcujLCyUwSeYfTIU5PSyPwy3OTprrj6yPzt44IgE=;
+	b=0G95QMNtHWbAulVq2Gdcy1bVzb3oc2beJxShzW3dCYOv3B6f8NftdG4mhJZB0fbO8EpD
+	 aRFCt8WPpb3y99CybbSbfqZnVc8vT8KSM1wolnE9LdjsBx5FPE7ohBSLuLsOD89+Xw9QN
+	 D+og9blIu1rSd2OJy74LUMpT7XyN2xilxpvbksKfOtgOWRTlzoQuID4PKGhm8NhADVqxJ
+	 415BlbccCE5Av4vDwOxDuxPclWw6S1UltD9Tkr3eeN3zOytZP29HzvjNaC96rg+Gkbf0L
+	 n8nI91O/ObMI3UaS+TmJ9OZ/micr6R/1FVowQ9UyzWquyPzh+77SjCGygWmWwM4X00g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ge5UJsNz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQjZHoFr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CC12606A682
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:54:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FEF3606A682;
+	Sun, 20 Dec 2026 00:54:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ge5UJsNz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C53B1F00AFA;
-	Sun, 20 Dec 2026 00:54:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQjZHoFr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9048F1F000D9;
+	Sun, 20 Dec 2026 00:54:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728088;
-	bh=2+mWW9AyV3HsMWl4nmjjF3fxeQUpGsPkHtRXnU1/OLE=;
+	s=k20260515; t=1797728091;
+	bh=b+kFcujLCyUwSeYfTIU5PSyPwy3OTprrj6yPzt44IgE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Ge5UJsNzEbk4MGpvCZj6seW/jcYnu30Ohm1Gd0nMm0GFU7vnOLq2FA1HvCA6HC+tr
-	 6s/WLbYazeN69YQ6q0QvD6FPl345ZZZHoEcEYG79VCKtuW02MVjcRVNegNaonffQ+s
-	 CwaqLMnvy3v2FHdbjp213gK/FyEUHv4Fr6McjbmSjA0DLQwmE+VP+U1rtWuBdsLhs5
-	 OR5ktGZ9WP5kpKzJ+P9IKCBSwcQnL+pUFSptY2ugSEC+SQoeYmDMyS9I5cS9as8bdk
-	 Sez0p0tJSjV2FvZMu5qIs0M6Lpn7lSaWReHzR9XXwHNj7ts/W5aKiGB1iHkttvSj3h
-	 yRQ4mNlBhxi1w==
-Subject: Re: [PATCH net-next v4 1/3] net: libwx: preserve queue stats across
- reconfiguration
+	b=UQjZHoFraErFONGzufjTUFRwOZ5/xcf9e4YvxjOb3Amz36C89KQ83nflBa6jNhzXp
+	 9CehyIbI8SEClsO8POo/CyMtPZG0dYLFbJNjwKTcubTuU9G2PSd/gi9rR4YRX+Yef2
+	 h1ezGdgBJ1fwKD5TfOeYYIM5bUjK1wyKuDFP+tlGUI3zX27ljtXhIdBjZWNO24tvvM
+	 vcLJiTKVYYEfsza6nE09o8VnsjOJzw+AbffrE3WUY05BS0LqCaR9yQ+zG6cz1RZJeZ
+	 40s7Y1oSiLNk4CV02isoMzYFBIPw7bJAyOHQLfL/5XeRZaWjeObCc64P5ri4IHTOWm
+	 rnGenSQqppE3g==
+Subject: Re: [PATCH net-next v3 RESEND 1/2] net: sgi: ioc3-eth: apply the DMA
+ attributes only to 64-bit addresses
 From: netdev-bot+sashiko@kernel.org
-To: mengyuanlou@net-swift.com
-Cc: netdev@vger.kernel.org, jiawenwu@trustnetic.com, andrew+netdev@lunn.ch,
+To: kaloz@kernel.org
+Cc: tsbogend@alpha.franken.de, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, duanqiangwen@net-swift.com, linglingzhang@net-swift.com
-Date: Sun, 20 Dec 2026 00:54:47 +0000
-Message-ID: <179772808712.3147.1062224198621724391@kernel.org>
-In-Reply-To: <20261218064623.7307-2-mengyuanlou@net-swift.com>
-References: <20261218064623.7307-2-mengyuanlou@net-swift.com>
+ linux-mips@vger.kernel.org, sashiko-bot@kernel.org
+Date: Sun, 20 Dec 2026 00:54:50 +0000
+Message-ID: <179772809014.3147.15021851429578104509@kernel.org>
+In-Reply-To: <20261218081059.25332-2-kaloz@kernel.org>
+References: <20261218081059.25332-2-kaloz@kernel.org>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 0 (1) · Medium: 2 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,122 +75,194 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] net: libwx: per-packet u64_stats_t atomics in
-  wx_clean_rx_irq()
-- [Low] The patch fixes a real, existing bug, but it is bundled into a
-  large feature and refactor commit with no Fixes: tag.
+- [Medium] When the IOC3 is given a Bridge 32-bit direct-window DMA
+  address (bits 63:60 are zero), the patch drops every ordering and…
+- [Medium] `ioc3_init()` sets the device-wide ERBAR register with
+  `ioc3_erbar(ip->rxr_dma)`, i.e. from the address form of the RX…
+- [Low] Both new early returns in `ioc3_map()` and `ioc3_erbar()` are
+  dead code in the current tree.
+
+Pre-existing issues:
+- [High] This problem was not introduced by this patch, but it remains in
+  the `ioc3_init()` path the patch edits.
 
 --
 
-net: libwx: preserve queue stats across reconfiguration
+net: sgi: ioc3-eth: apply the DMA attributes only to 64-bit addresses
 
-This patch makes per-ring packet, byte and error counters survive
-ethtool -L, reset and resume. It does this by folding them into new
-qstats_base_* accumulators under hw_stats_lock when queue vectors are
-freed. It also splits the per-ring seqcount into napi_syncp and
-xmit_syncp, converts the counters to u64_stats_t, and initializes the
-seqcounts, which were never initialized before.
+This patch changes ioc3_map() so that Bridge 32-bit direct window DMA
+addresses come back unchanged, with no DMA attributes OR-ed onto them. It
+also replaces ERBAR_VAL with ioc3_erbar(), which writes 0 to ERBAR when
+the RX ring address is a window address. The aim is to prepare for IP35,
+which will hand the IOC3 window addresses.
 
-> Initializing the seqcount alone could be split out as a fix for
-> commit 3c47e8ae113a ("net: libwx: Support to receive packets in NAPI"),
-> but this patch also renames it, moves the error counters and adds
-> per-ring readers, so leave the split to a follow-up.
-
-> diff --git a/drivers/net/ethernet/wangxun/libwx/wx_lib.c b/drivers/net/ethernet/wangxun/libwx/wx_lib.c
-> index fa4cd55c5091a..35a862dc8bfb4 100644
-> --- a/drivers/net/ethernet/wangxun/libwx/wx_lib.c
-> +++ b/drivers/net/ethernet/wangxun/libwx/wx_lib.c
-
-[ ... ]
-
-> @@ -2182,6 +2211,8 @@ static int wx_alloc_q_vector(struct wx *wx,
+> diff --git a/drivers/net/ethernet/sgi/ioc3-eth.c b/drivers/net/ethernet/sgi/ioc3-eth.c
+> index ee284a4f75ff2..8ea6a54d6da3b 100644
+> --- a/drivers/net/ethernet/sgi/ioc3-eth.c
+> +++ b/drivers/net/ethernet/sgi/ioc3-eth.c
+> @@ -152,19 +152,37 @@ static inline int ioc3_alloc_skb(struct ioc3_private *ip, struct sk_buff **skb,
+>  }
 >  
->  		/* apply Tx specific ring traits */
->  		ring->count = wx->tx_ring_count;
-> +		u64_stats_init(&ring->napi_syncp);
-> +		u64_stats_init(&ring->xmit_syncp);
->  
->  		ring->queue_index = txr_idx;
->  		ring->reg_idx = wx_get_reg_idx(wx, txr_idx, false);
-> @@ -2210,6 +2241,7 @@ static int wx_alloc_q_vector(struct wx *wx,
->  
->  		/* apply Rx specific ring traits */
->  		ring->count = wx->rx_ring_count;
-> +		u64_stats_init(&ring->napi_syncp);
->  		ring->queue_index = rxr_idx;
->  		ring->reg_idx = wx_get_reg_idx(wx, rxr_idx, true);
-
-[Severity: Low]
-
-The code here looks correct. Could these u64_stats_init() calls be sent
-on their own to net with a Fixes: tag, though?
-
-Before this patch, the per-ring syncp was never initialized. The rings
-are embedded in a q_vector allocated with kzalloc_flex(), and nothing
-under drivers/net/ethernet/wangxun/ calls u64_stats_init().
-
-On 32-bit kernels with CONFIG_DEBUG_LOCK_ALLOC, the first
-u64_stats_update_begin() in wx_clean_rx_irq() or wx_clean_tx_irq() hands
-lockdep a seqcount with no key on non-static memory. Lockdep then reports
-"trying to register non-static key" and turns itself off. None of LIBWX,
-NGBE, TXGBE, NGBEVF or TXGBEVF depend on 64BIT.
-
-The commit message leaves the split to a follow-up, but a merged commit
-cannot be split afterwards. The later patches in the series ("net:
-wangxun: expose queue stats via netdev-genl" and "net: wangxun: expose VF
-stats through ndo_get_stats64") do not add a Fixes: tag or a separate fix
-either, so stable trees will not get the init.
-
-Would it work to send a minimal patch first that only adds
-u64_stats_init(&ring->syncp) for the TX and RX rings in
-wx_alloc_q_vector(), with:
-
-Fixes: 3c47e8ae113a ("net: libwx: Support to receive packets in NAPI")
-
-and then rebase this patch on top of it?
-
-[ ... ]
-
-> @@ -673,6 +680,7 @@ static int wx_clean_rx_irq(struct wx_q_vector *q_vector,
+>  #ifdef CONFIG_PCI_XTALK_BRIDGE
+> +/* A Bridge 64-bit direct-mapped DMA address carries the target widget in
+> + * bits 63:60 and the DMA attributes below it.  An address in the 32-bit
+> + * direct window carries neither, so attributes OR-ed onto one form a
+> + * 64-bit address aimed at widget 0.
+> + */
+>  static inline unsigned long ioc3_map(dma_addr_t addr, unsigned long attr)
 >  {
->  	unsigned int total_rx_bytes = 0, total_rx_packets = 0;
->  	u16 cleaned_count = wx_desc_unused(rx_ring);
-> +	struct wx_rx_queue_stats rx_stats = {};
->  
->  	do {
->  		struct wx_rx_buffer *rx_buffer;
+> +	if (!(addr & PCI64_ATTR_TARG_MASK))
+> +		return addr;
+> +
 
 [Severity: Medium]
-Is u64_stats_t the right type for this per-poll accumulator? rx_stats
-lives on the stack of wx_clean_rx_irq() and no other context can see
-it. Because its fields are u64_stats_t, every update in the RX hot path
-still goes through local64_inc() or local64_add().
+For a window address, this early return drops every attribute the driver
+relies on:
 
-On 64-bit kernels that has a real cost. arm64 and riscv have no
-asm/local.h of their own, so include/asm-generic/local.h turns
-local_inc() and local_add() into atomic_long_inc() and
-atomic_long_add(). On x86_64, local_inc() is an incq on a memory
-operand, so the compiler cannot keep the counter in a register either.
+  - PCI64_ATTR_BAR on the RX buffer pointers set in ioc3_alloc_rx_bufs()
+    and ioc3_rx()
+  - PCI64_ATTR_PREC on the ring bases set in ioc3_start()
+  - PCI64_ATTR_PREF on the TX buffer pointers set in ioc3_start_xmit()
 
-Before this patch, wx_rx_checksum(), wx_is_non_eop(),
-wx_update_rsc_stats() and the alloc_rx_buff_failed path bumped plain
-u64 fields. Now wx_rx_checksum() pays for an atomic or memory RMW on
-csum_unnecessary_cnt for every checksum-offloaded TCP/UDP/SCTP packet,
-against a variable that is private to this function.
+ioc3_erbar() also returns 0 in this case. That turns off the barrier on
+the final RX store, which is the w0 valid flag write.
 
-The fold at the end of the poll also does eight u64_stats_add() calls
-into rx_ring->stats and rx_ring->rx_stats every time. That includes
-polls that cleaned nothing, such as a TX-only interrupt on a combined
-TxRx vector, and error and RSC deltas that are almost always zero.
+What replaces these attributes on the window path? The commit message
+says window DMA takes them only from the slot's Device(x) register. The
+only in-tree writes to Device(x) set or clear SWAP_DIR:
 
-Would it work to keep the per-poll counters as plain integers, the
-same way total_rx_packets and total_rx_bytes already are? For example,
-a small local struct of unsigned ints could be passed to the helpers
-instead. The values would only be converted to u64_stats_t when they
-are folded into the ring under napi_syncp.
+arch/mips/pci/pci-xtalk-bridge.c:bridge_probe() {
+    ...
+	for (slot = 0; slot < 8; slot++) {
+		bridge_set(bc, b_device[slot].reg, BRIDGE_DEV_SWAP_DIR);
+    ...
+}
 
-Skipping the error and RSC adds when their delta is zero would also
-keep the common case down to the packets and bytes update.
+The other one is the matching bridge_clr() in bridge_disable_swapping().
+Nothing sets BRIDGE_DEV_BARRIER, BRIDGE_DEV_PREF, BRIDGE_DEV_PRECISE or
+BRIDGE_DEV_COH. BRIDGE_DEV_D32_BITS in arch/mips/include/asm/pci/bridge.h
+is defined but never used.
+
+ioc3_rx() takes ERXBUF_V in w0 to mean that err, the byte count and the
+payload have all landed:
+
+	while (w0 & ERXBUF_V) {
+		err = be32_to_cpu(rxb->err);		/* It's valid ...  */
+		if (err & ERXBUF_GOODPKT) {
+			len = ((w0 >> ERXBUF_BYTECNT_SHIFT) & 0x7ff) - 4;
+			skb_put(skb, len);
+
+Without the barrier, can the valid flag become visible before the earlier
+payload writes? If so, stale frame data would reach netif_rx().
+
+Should the window path program Device(x), or should the driver refuse
+window mode until something does?
+
+>  	return (addr & ~PCI64_ATTR_BAR) | attr;
+>  }
+>  
+> -#define ERBAR_VAL	(ERBAR_BARRIER_BIT << ERBAR_RXBARR_SHIFT)
+> +/* The RX barrier's upper address bits follow the same form. */
+> +static inline u32 ioc3_erbar(dma_addr_t addr)
+> +{
+> +	if (!(addr & PCI64_ATTR_TARG_MASK))
+> +		return 0;
+> +
+> +	return ERBAR_BARRIER_BIT << ERBAR_RXBARR_SHIFT;
+> +}
+
+[Severity: Low]
+Can the new early returns in ioc3_map() and ioc3_erbar() be reached in
+the current tree? bridge_probe() sets:
+
+	bc->baddr = (u64)bd->masterwid << 60 | PCI64_ATTR_BAR;
+
+phys_to_dma() then returns bc->baddr + paddr. Every in-tree masterwid is
+non-zero:
+
+  - IP27: 0xa, or a Hub port in 0x8..0xf
+  - IP30: IP30_WIDGET_HEART, which is 0x8
+
+So bits 63:60 are never zero, and this patch changes nothing on current
+kernels.
+
+IP35 shows up in only a few headers under arch/mips and has no platform
+code. Would this patch fit better in the series that adds IP35 support?
+The window path could then be reviewed and tested with the Device(x)
+setup it depends on.
+
+>  #else
+
+[ ... ]
+
+> @@ -727,7 +745,7 @@ static void ioc3_init(struct net_device *dev)
+>  	readl(&regs->emcr);
+>  
+>  	/* Misc registers  */
+> -	writel(ERBAR_VAL, &regs->erbar);
+> +	writel(ioc3_erbar(ip->rxr_dma), &regs->erbar);
+
+[Severity: Medium]
+The ERBAR value is picked from the form of the RX descriptor ring
+address, ip->rxr_dma from dma_alloc_coherent(). But the IOC3 applies
+ERBAR's upper bits to the final store into each RX buffer, not to the
+ring.
+
+Each RX buffer gets its own dma_map_single() address from
+ioc3_alloc_skb(), and ioc3_map() checks each one separately:
+
+	rxr[n_entry] = cpu_to_be64(ioc3_map(d, PCI64_ATTR_BAR));
+
+What guarantees that the ring and every RX buffer use the same address
+form? Suppose a platform hands out window addresses for some memory and
+64-bit direct addresses for the rest.
+
+With a 64-bit ring and a window buffer, ERBAR would be 0x01000000. The
+valid flag store would then become a 64-bit address aimed at widget 0,
+which is the misrouting this patch is meant to prevent.
+
+With a window ring and 64-bit buffers, ERBAR would be 0, and the last
+store into each buffer would carry no barrier.
+
+[Severity: High]
+This isn't a bug introduced by this patch, but it is in the ioc3_init()
+path being edited here. ioc3_init() starts with:
+
+	timer_delete_sync(&ip->ioc3_timer);	/* Kill if running	*/
+
+Two callers hold ip->ioc3_lock when they call ioc3_init():
+
+  - ioc3_timeout(), via spin_lock_irq()
+  - ioc3_error(), via spin_lock(), in hardirq context from
+    ioc3_interrupt()
+
+The timer callback takes the same lock:
+
+ioc3_timer()
+  mii_check_media()
+  ioc3_setup_duplex()
+    spin_lock_irq(&ip->ioc3_lock);
+
+Can this deadlock on SMP? CPU1 holds ioc3_lock and waits in
+timer_delete_sync() for the running callback, while CPU0 is inside that
+callback spinning on ioc3_lock.
+
+On a single CPU, the error interrupt can arrive while ioc3_timer() is in
+mii_check_media() with IRQs enabled. ioc3_interrupt()->ioc3_error()->
+ioc3_init() would then wait forever for a callback that cannot resume.
+
+The timer is also set up without TIMER_IRQSAFE:
+
+	timer_setup(&ip->ioc3_timer, ioc3_timer, 0);
+
+So every recovery through ioc3_error() would hit this check in
+__timer_delete_sync():
+
+	WARN_ON(in_hardirq() && !(timer->flags & TIMER_IRQSAFE));
+
+>  	readl(&regs->etcdc);			/* Clear on read */
+
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218064623.7307-1-mengyuanlou%40net-swift.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218081059.25332-1-kaloz%40kernel.org
