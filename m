@@ -1,65 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797764574;
-	b=xxpBdds8S4Fcx20o82kU8lbzvIcnPYMV+VYzutCR6DlN7jrbbdogjQkz8mbLgI8bZ34i
-	 I9hQy2gH11/G/lNwgc6bv9SD+HVIaBDNLH0HoAxxMpzcquK+oO78kprS2s4qtqq57E3yx
-	 4WANzrZDaw6IipD0Mv7C+x/C4VifbLQSegf4uju6lyVKyxoyfImOaEtQ6U9yEO0qdS/hZ
-	 bbwLy7Kv9NNCOezPbo7FAKmO+jtZumm4jxFck3RUDqQjq+bEdmkJhxEo8UY++kM2rRWEX
-	 OGlgd4Ie60QGiHbpWKW/xzuwIxXqH5BUIxyQMYVNk4XyysHIymlrzbjAMWdg851Lfpw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797764574;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=5tzBz55L353hiDR5O48qYU+wpGjRSFYU2hbe8HlK1Lk=;
-	b=gfnLW9INYcBsxHgoNzQlkC+1mgAh2dZgR8Uq7BJx+jZd8sdabpoVU0iFVn9Jm9obxMhU
-	 //cFSEylrZDsc0lhOa9miOvmMFmUO4GjVe30OIm/JZLfOO8aKiV/aiJIU5nYSxTH5csfn
-	 MI9wpXAfbdOKl7GedtfP3tvpXOBnmn3NtsATo46I6TcX+MKNQurO1JqOYBdDnrR/q2wDc
-	 7XsGqmHRwfQS06auVkICZbgwJqc885kjgrjcVihzE6Cd0wAyphwHNI9BVhzZm1eedaoAk
-	 LKXaULFfveKuZBY2MS6AeYcBRNUvIdNmZHR1ZaBiGJfNOqKpkIHzVxr7vVW6jUIpDUQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Evm5tGyY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797765600;
+	b=U7+uvV0cX8BV+g1Tf565wekqkcDGi8AaonBgGNQeDd+pxDNfbCQ9XCq1FdMGPbA7o7bA
+	 uvndiXhavo2VeMcfFiIctWvDTElr5+u8ffp6UzXOaJdyC0Q4gUOGoEreCXfUzG/0BOmFf
+	 ZnY9DcGbFnyysF9E8rQQQpX1Th6zinL48CaCh9THtiVIX0FCP5C6955dhqx3h9MZ+8aUB
+	 9vf0bFF+w0kxG7qQ5Dmk0DQNmie+TXPkTNo2qkCv/UtnwDehytfVoNop98FLXQtHAFj4U
+	 mKyLJVAfWfQ0jfJ6ZOnSGN2/gsPifjZbLe+BOIlzV8v40ORzYb3LmVdVrWItErWvpkw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797765600;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=8DjbUEv6lXdZYmH+17EVQxpGlxE52nFkzqIgruy6Iik=;
+	b=bcuC9eJj4RR+H9QNj5E9lY28YWSawqbIq46H4fnzO0l+47KL6MyvlnCmTdFp6zZDcM54
+	 qKIa/S+Z99FXxtajHmNFGA8AAnSFIOQUrDE4uEA+d61yRhqkKX68k7BJQO+UUHqMmSjQh
+	 jQy2A2gv5pK3fMLprC6QBEOO6IF+UNBJQAHBIZUB+9TUQtnKriZYwXI4MrYM7y62mXjzD
+	 xi6MPTAyNaMVkNTCgy0c9psXyrRI69C2u/dwQ2T/M1vCbAfd0IOou2wdDJSD96QagnvNv
+	 OE2gMjTuQ1MzhmupPlPHtHeYrGV7nABTXc1CHiBPw3d5w2wYKCCl4GzowGM51dDfY/Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V8q62QIK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C0B7606A32F;
-	Sun, 20 Dec 2026 11:02:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82095606A325
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 11:19:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82095606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Evm5tGyY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 708801F000DC;
-	Sun, 20 Dec 2026 11:02:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797764573;
-	bh=5tzBz55L353hiDR5O48qYU+wpGjRSFYU2hbe8HlK1Lk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Evm5tGyY29EUbcTMr3bh7hdi3YV9tD73Xyg01OJrf79rqepP2jdkAzR9a3ZdxGQvq
-	 EfWlRrStlsyyw//lSCI7nsWiofIc7Tgujvzjx8X5rjRTul+eickdvRhmcRQj6xoSH8
-	 TEzCydIwNIyhZO6VtH0YWQvGwoi4qZ5fcyt2ICodawYTeQIKfRXWFhg7pkreO4ksPR
-	 nTIufx4ffUnwKdHwZa0Cej2Jg44bsHK4TsOKxuuoRNmQZWraHcrgmksxvj9kUJ7sza
-	 7FofAbtDfVR0pWAEE1Tqo3FvLPAz3605Qw0VOW/O0cqR6cbU9N6QB4bPpWEE9ZswqJ
-	 B2wkyFBCh5rEg==
-Subject: Re: [PATCH net v9 4/6] igb: fix RTNL assertions when resuming from
- runtime suspend
-From: netdev-bot+sashiko@kernel.org
-To: antonio@mandelbit.com
-Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
- przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- janislacis06@gmail.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, sriram.yagnaraman@ericsson.com,
- kurt@linutronix.de, maciej.fijalkowski@intel.com, hkallweit1@gmail.com,
- joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
- netdev@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
-Date: Sun, 20 Dec 2026 11:02:52 +0000
-Message-ID: <179776457200.3147.5237483525725191840@kernel.org>
-In-Reply-To: <20261216102346.2580138-5-antonio@mandelbit.com>
-References: <20261216102346.2580138-5-antonio@mandelbit.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V8q62QIK
+Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67db35e7953so2718674d50.0
+        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 03:19:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797765598; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KEpx1LHgoiDTDVmDaxzLXrh8hKWdic00rCVYgwlC5Fqds0+vZKjiQ6VelVpoOE9pSq
+         ZkZzutIqffndH/eHrpcLWEL6gokIIFn7qLwTYtK2kMeuPwL7/ExG7eFDmJHKW05KTkub
+         ZzNhr6DwT3OQPailr21MTYxED5UJ2gqoguxWeVgcsLWETeO8ner9XUlKaEfWvbzZR6gR
+         eb3zUGh7eCW4iN+/rCI/QIQoqqS0ybxc5L9hgzNgI6nD/tRkxYZK7rkpCMuv0JbPxbah
+         rAeUMNZI6wnKoNEi2FIjQjZKR/7vZzJuKNcCgh2syb7qHj/Dj0yh80g/iYnm/Jv5ineM
+         tESg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=8DjbUEv6lXdZYmH+17EVQxpGlxE52nFkzqIgruy6Iik=;
+        fh=A/WLGTuNs/iatkb6QdHRZoN1X3hoNGNep20YABspijw=;
+        b=Hnvo2TzY26DyQgUenLGtdhqwgxj49vmX0Lfrg25yCf+eVKIRsy07fCFtj0YUqFEydI
+         So1A1aAzdk0xuDbTC4pYbTW5bmnoiuTJu4VoLeVXNvWiqAvYY+IJZdqmRMb2twyCyA54
+         3M47vYOLEyjTmySkcCHcyitlBfQi1l/Mw3xlP1JtB4neGiBEbduDzpKvk+JYzYYetAoj
+         VRJzDX9oeq5UDr0OmaC9bKihZ0mLc1H5y903UjAirReMPwlGLVPfI+dasPOoaXrrmrdr
+         s2v3oXXULHGhODWzEbijVBKgFvaKLZ4la1luCsF9eecDEjsg79G6cE6FUwhMcTM80eW4
+         phRg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797765598; x=1798370398; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8DjbUEv6lXdZYmH+17EVQxpGlxE52nFkzqIgruy6Iik=;
+        b=V8q62QIKVMLblGlLfTbuzcYzBdmWq9yxy3YjzD3U/tI4sEKaq4Ri/eNs0EOglTZa19
+         OEZLuUgIIaEzPFy64oMlKlSlxcxzwDHmtZ28HI8ZEvTQ07Ta5YYeI+NlkZ2zcRw4vwX1
+         uUxi5UqI+X6C7WtRfnVco2YW2BYLDTNL1JEwSEmh5i1JoktA0P0jaOxOfaJyqBI6jYeF
+         4KO9kEH2ZboDTc7txTduUswkIJtGNVxTwhemFmOhjVhA6K1wcKA+DSSP+oWhFUV7qBDg
+         QkaUEqJufZuS6O7zHD9lAI/bWYUDFPYNh9lqsP86EGU27F2/jtYCBuqGKfauvYR+BhGO
+         cBYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797765598; x=1798370398;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=8DjbUEv6lXdZYmH+17EVQxpGlxE52nFkzqIgruy6Iik=;
+        b=PjCLBFG8ofUmwcsNPhTDIRvNKZrMpfgFm0/zmpjsrFbcKHZ+WQ/0JQmxJDlJvHeF0H
+         z/gflINCcnWrSq61i4f4iolQSSWxyGgg1WT7mSl5W7zRxxgxWz/ZTw6w54/QE8NkX+GC
+         G7bFSYT72aTHTxmz3UP/BnHgmb2q8Rj855Vvbqg5euLn31iB1MA1L51t6eBR+IdUv/Rc
+         vQqFODH+BLXv8AncM1hRrl7MhCPN2GOH7gnYAC7uNqq5jDFYaYdFE54zzszp7W4tlC/k
+         plBR1GXwJUqsb2F8YN8XduFJZ/dubcUw5vzCgUxNPnO0OHqoc04ll5ZyH3rR4vq+/aHK
+         LPPQ==
+X-Forwarded-Encrypted: i=1; AL+hErEeOSZ2KFEU2I4wJSIp5LhksZjWjxsJUjflFPyLc++HkNbegXpYqvJgIaPGIhCky3ChX1iHZCc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGywMxxyt/CQKAtycKObrJHGLX8xWjloDz7i7iwmLLd5dR2MmH4
+	FaW5+IlSjk/TC+vaQj4/eOGEUQLyau5T6XwcGPAtuUtZwCrxz5ygOynNCe50EQIKzhnU6nnunq+
+	+RHc6DQCsdcDTVWaD6BJ3HcOEcdlNK5Y=
+X-Gm-Gg: AZFdTZfnHkX4V30EMmf5vaX6cIgCXPCk3F8IVO5sY8GhYAFuBqU6oHKNFDpR3hISIXx
+	KAHYrqrjV6mLeaJ2aq8vr9n4hefvkwz7ja/eieXmQee3fLBCFSXNWgHRtdTxiXBDmR8peT3es9G
+	tKQ6KQmbe0hL+5nvQIdzVA6qqGubn+Uthqur+zY/PGCwTegVqqUK3BDBLnJKe4CAc3IWnSyZLPW
+	SsLEnFuumDgD9/H/KS3ZVj0gttGP7Z9AapxOiQOI4FMn7MDeq1dzVJT0swz+CekmA9lVKDCXZ6i
+	XJ9nN3b+jbsawn6bEWGBrjJ2VWCx+s7dUCPYjSjyMwZ6e5cGIY4tS4Z1hMMSLRkGNpHeh5Xb9P0
+	jCikTJooBMWFKLYhYqgslqIb3w5cR0U+fn5ilrd8jc+R59A1uke/+QFx/UL5OjTv6diO3IptC3n
+	jhMmFR4u7Jc/onrZdoDcD9HkgHPASYLrzGz4T52TMKVtriG8w8j9o2+g+nmQ==
+X-Received: by 2002:a05:690e:128b:b0:67e:63cf:63d5 with SMTP id
+ 956f58d0204a3-681d9f94ed6mr1058684d50.94.1797765598471; Sun, 20 Dec 2026
+ 03:19:58 -0800 (PST)
+Received: from 138594053405 named unknown by gmailapi.google.com with
+ HTTPREST; Sun, 20 Dec 2026 12:19:57 +0100
+From: No Thanks <lord.xidious@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,152 +105,125 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Sun, 20 Dec 2026 12:19:57 +0100
+X-Gm-Features: Aa3M54ryifoLy5F4XXdGAl0f_epninnpDpzx4heo5SkTf_yx4J68sqnjLQItp3A
+Message-ID: <CAJiLh+1RkVZA+AH_eEDYvW76Jpa4vMgr7wayFxQVg4XZttuOsg@mail.gmail.com>
+Subject: Re: [BUG] ipvs: replies of a connection leave with the address of
+ another virtual service after a conn_tab resize
+To: ja@ssi.bg
+Cc: zrgu@stu.xjtu.edu.cn, horms@kernel.org, pablo@netfilter.org, fw@strlen.de, 
+	lvs-devel@vger.kernel.org, netfilter-devel@vger.kernel.org, 
+	netdev@vger.kernel.org, regressions@lists.linux.dev, xingfeng@stu.xjtu.edu.cn, 
+	p-zhang@xjtu.edu.cn
+Content-Type: multipart/mixed; boundary="000000000000e3220406630eeb12"
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+--000000000000e3220406630eeb12
+Content-Type: text/plain; charset="UTF-8"
 
-Low priority / nit picks for your consideration:
+Hi Julian,
 
-- [Low] In the commit message body of "igb: fix RTNL assertions when
-  resuming from runtime suspend", the patch does not say that it depends…
-- [Low] The new comment above igb_rtnl_resume_task() in
-  drivers/net/ethernet/intel/igb/igb_main.c names the wrong guards.
+You said the NAT-collision patch in your reply was not tested yet, so
+I tested it.
 
---
+Setup: v7.4-rc7 with your "[PATCH RFC nf v2] ipvs: fix connection
+reuse with the resizable hash tables" applied first, then this patch
+on top. Two network namespaces for client and real server, two NAT
+virtual services (VIP1, VIP2) sharing one real server, rr scheduler,
+ipvsadm/iptables NAT as in the bug report. I wrote a reproducer
+following the scenario in your and Daniel's messages: a client opens
+a connection to VIP1 from a given source port, the real server
+closes, the client reconnects from the same source port to VIP2,
+repeated continuously under load for 30 seconds, while watching with
+tcpdump for a SYN-ACK whose source address does not match the VIP the
+client actually connected to. I ran three variants of this: one that
+forces conn_tab to resize on every check (conn_lfactor=0), one that
+only lets it grow, and one that holds the table at a fixed size, to
+see whether the bug needs a resize in either direction or happens
+regardless.
 
-igb: fix RTNL assertions when resuming from runtime suspend
+Unpatched (v7.4-rc7, no ipvs fix): misrouted SYN-ACKs in all three
+variants, 771 to 1223 wrong out of roughly 6000 to 7000 pairs per
+30-second run, resize counts (checked independently with a kprobe on
+conn_resize_work_handler) ranging from 21 to 169 depending on the
+variant.
 
-On runtime resume, which runs without RTNL, __igb_open() no longer sets
-the real queue counts or links queues to NAPIs. A new
-igb_rtnl_resume_task() work item takes RTNL and does that work instead.
-Until the work item runs, igb_xmit_frame() drops packets for stack queues
-the device no longer has, and the RTNL assertion for the RSS key moves
-from igb_write_rss_key() to igb_set_rxfh().
+With v2 and this patch applied: zero misrouted SYN-ACKs in all three
+variants, with resize counts in the same range as the unpatched runs
+(21 to 169), so the fix is not just happening to avoid resizes.
 
-Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
+To make sure the NAT-collision patch itself was doing the work, and
+not just its v2 prerequisite, I reverted this patch alone, rebuilt
+with v2 still applied, and reran the same three variants: the
+misrouting came back in all three (923, 359 and 1016 wrong
+respectively), confirming this patch is what is needed, not only v2.
 
-> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-> index d11bb83ff70ab..7b93c0d53c381 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_main.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
+It builds with W=1 and no warnings, and checkpatch.pl --strict reports
+no errors or warnings.
 
-[ ... ]
+The test setup and analysis were prepared with the help of Claude, an
+AI coding assistant. I read the patch, built it, and ran every test
+myself.
 
-> @@ -4169,10 +4172,45 @@ static int igb_sw_init(struct igb_adapter *adapter)
->  	return 0;
->  }
->  
-> +static void igb_link_queue_napis(struct igb_adapter *adapter)
-> +{
-> +	int i;
-> +
-> +	for (i = 0; i < adapter->num_q_vectors; i++)
-> +		igb_set_queue_napi(adapter, i, &adapter->q_vector[i]->napi);
-> +}
-> +
-> +/* Some settings need RTNL, which isn't held when resuming from runtime
-> + * suspend: apply them from here instead, if the device is still up. Once
-> + * it's resumed, no resume or suspend can run until pm_runtime_put(). There
-> + * are no q_vectors after a failed resume, or a system suspend or shutdown
-> + * that started after the runtime resume.
-> + */
+Tested-by: David Fisk <lord.xidious@gmail.com>
 
-[Severity: Low]
-Is this comment accurate about what guards the work item?
+--000000000000e3220406630eeb12
+Content-Type: text/plain; charset="US-ASCII"; name="0004-reply-ipvs-natcol-tested-by.txt"
+Content-Disposition: attachment; 
+	filename="0004-reply-ipvs-natcol-tested-by.txt"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: cf1fe6494c893a8_0.1
 
-The usage reference taken by pm_runtime_get_sync() only blocks runtime
-suspend. A system suspend through igb_suspend()->__igb_shutdown() with
-runtime == false can still run, and so can __igb_resume() with
-rpm == false. Both take rtnl_lock(), and that is what keeps them out of
-this work item:
-
-__igb_shutdown() {
-	...
-	if (!runtime) {
-		rtnl_lock();
-	...
-}
-
-The next sentence of the same comment also says a system suspend can
-start after the runtime resume.
-
-The part about "no q_vectors after a failed resume" only holds when
-igb_init_interrupt_scheme() fails. __igb_open() can also fail during
-resume, in igb_setup_all_tx_resources(), igb_setup_all_rx_resources() or
-igb_request_irq() on the MSI or legacy path. Its error labels free the
-IRQs and rings but never call igb_clear_interrupt_scheme():
-
-err_set_queues:
-	igb_free_irq(adapter);
-err_req_irq:
-	igb_release_hw_control(adapter);
-	igb_power_down_link(adapter);
-	igb_free_all_rx_resources(adapter);
-err_setup_rx:
-	igb_free_all_tx_resources(adapter);
-err_setup_tx:
-	igb_reset(adapter);
-
-__igb_resume() doesn't clear them either, so adapter->num_q_vectors
-stays non-zero.
-
-After a failed runtime resume, the num_q_vectors check isn't what
-protects the work item. pm_runtime_get_sync() returns -EINVAL because
-power.runtime_error is set.
-
-A failed system resume doesn't set runtime_error, and the runtime status
-stays RPM_ACTIVE. Suppose a work item queued by an earlier runtime
-resume is still pending at that point. It would see pm_runtime_get_sync()
-return 1, netif_running() true and num_q_vectors != 0. Could it then
-call netif_set_real_num_queues() on a detached device and link the stack
-queues to NAPIs that were never enabled?
-
-Could the comment name RTNL and the return value of
-pm_runtime_get_sync() as the actual guards?
-
-> +static void igb_rtnl_resume_task(struct work_struct *work)
-> +{
-> +	struct igb_adapter *adapter = container_of(work, struct igb_adapter,
-> +						   rtnl_resume_task);
-> +	struct device *dev = &adapter->pdev->dev;
-> +
-> +	rtnl_lock();
-> +	if (pm_runtime_get_sync(dev) >= 0 && netif_running(adapter->netdev) &&
-> +	    adapter->num_q_vectors) {
-
-[Severity: Low]
-This work item takes RTNL and then resumes the device synchronously.
-That is only deadlock-free if the runtime suspend path never waits for
-RTNL. That guarantee comes from the earlier patch "igb: don't wait for
-RTNL when runtime suspending":
-
-__igb_shutdown() {
-	...
-	if (!runtime) {
-		rtnl_lock();
-	} else if (!rtnl_trylock()) {
-		schedule_work(&adapter->rpm_retry_task);
-		return -EBUSY;
-	}
-	...
-}
-
-Without that patch, __igb_shutdown() calls rtnl_lock() unconditionally,
-including on runtime suspend. If a runtime suspend is in RPM_SUSPENDING,
-rpm_resume() here waits uninterruptibly for it to finish. Meanwhile the
-suspend waits for the RTNL this work item holds.
-
-Should the commit message body state the dependency on "igb: don't wait
-for RTNL when runtime suspending" and on "igb: resume the device before
-changing XDP or XSK settings"? The only mention is the "patch 1" remark
-in the notes below the --- line, and those notes are dropped on apply.
-
-The patch has Cc: stable, its Fixes: tags differ from those of the
-prerequisites, and there is no "# depends on" note. The other patches
-in the series that have prerequisites name them in their bodies.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216102346.2580138-1-antonio%40mandelbit.com
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PQpUSElTIElTIEVNQUlMIE5VTUJFUiA0IE9GIDQuClNFTkQgVE86IGphQHNzaS5iZwpD
+QzogenJndUBzdHUueGp0dS5lZHUuY24sIGhvcm1zQGtlcm5lbC5vcmcsIHBhYmxvQG5ldGZpbHRl
+ci5vcmcsIGZ3QHN0cmxlbi5kZSwgbHZzLWRldmVsQHZnZXIua2VybmVsLm9yZywgbmV0ZmlsdGVy
+LWRldmVsQHZnZXIua2VybmVsLm9yZywgbmV0ZGV2QHZnZXIua2VybmVsLm9yZywgcmVncmVzc2lv
+bnNAbGlzdHMubGludXguZGV2LCB4aW5nZmVuZ0BzdHUueGp0dS5lZHUuY24sIHAtemhhbmdAeGp0
+dS5lZHUuY24KU1VCSkVDVCBMSU5FIChjb3B5IGV4YWN0bHkpOiBSZTogW0JVR10gaXB2czogcmVw
+bGllcyBvZiBhIGNvbm5lY3Rpb24gbGVhdmUgd2l0aCB0aGUgYWRkcmVzcyBvZiBhbm90aGVyIHZp
+cnR1YWwgc2VydmljZSBhZnRlciBhIGNvbm5fdGFiIHJlc2l6ZQo9PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CkVWRVJZVEhJTkcg
+QkVUV0VFTiBUSEUgVFdPIExJTkVTIEJFTE9XIElTIFRIRSBFTUFJTCBCT0RZLgpDT1BZIEFMTCBP
+RiBJVCwgRVhBQ1RMWSBBUyBJUy4KRE8gTk9UIENIQU5HRSwgU1VNTUFSSVpFLCBPUiBSRUZPUk1B
+VCBBTlkgT0YgSVQuCi0tLS0tLS0tLS0tLS0tLS0tIEJPRFkgU1RBUlQgKGNvcHkgZnJvbSBoZXJl
+KSAtLS0tLS0tLS0tLS0tLS0tLQpIaSBKdWxpYW4sCgpZb3Ugc2FpZCB0aGUgTkFULWNvbGxpc2lv
+biBwYXRjaCBpbiB5b3VyIHJlcGx5IHdhcyBub3QgdGVzdGVkIHlldCwgc28KSSB0ZXN0ZWQgaXQu
+CgpTZXR1cDogdjcuNC1yYzcgd2l0aCB5b3VyICJbUEFUQ0ggUkZDIG5mIHYyXSBpcHZzOiBmaXgg
+Y29ubmVjdGlvbgpyZXVzZSB3aXRoIHRoZSByZXNpemFibGUgaGFzaCB0YWJsZXMiIGFwcGxpZWQg
+Zmlyc3QsIHRoZW4gdGhpcyBwYXRjaApvbiB0b3AuIFR3byBuZXR3b3JrIG5hbWVzcGFjZXMgZm9y
+IGNsaWVudCBhbmQgcmVhbCBzZXJ2ZXIsIHR3byBOQVQKdmlydHVhbCBzZXJ2aWNlcyAoVklQMSwg
+VklQMikgc2hhcmluZyBvbmUgcmVhbCBzZXJ2ZXIsIHJyIHNjaGVkdWxlciwKaXB2c2FkbS9pcHRh
+YmxlcyBOQVQgYXMgaW4gdGhlIGJ1ZyByZXBvcnQuIEkgd3JvdGUgYSByZXByb2R1Y2VyCmZvbGxv
+d2luZyB0aGUgc2NlbmFyaW8gaW4geW91ciBhbmQgRGFuaWVsJ3MgbWVzc2FnZXM6IGEgY2xpZW50
+IG9wZW5zCmEgY29ubmVjdGlvbiB0byBWSVAxIGZyb20gYSBnaXZlbiBzb3VyY2UgcG9ydCwgdGhl
+IHJlYWwgc2VydmVyCmNsb3NlcywgdGhlIGNsaWVudCByZWNvbm5lY3RzIGZyb20gdGhlIHNhbWUg
+c291cmNlIHBvcnQgdG8gVklQMiwKcmVwZWF0ZWQgY29udGludW91c2x5IHVuZGVyIGxvYWQgZm9y
+IDMwIHNlY29uZHMsIHdoaWxlIHdhdGNoaW5nIHdpdGgKdGNwZHVtcCBmb3IgYSBTWU4tQUNLIHdo
+b3NlIHNvdXJjZSBhZGRyZXNzIGRvZXMgbm90IG1hdGNoIHRoZSBWSVAgdGhlCmNsaWVudCBhY3R1
+YWxseSBjb25uZWN0ZWQgdG8uIEkgcmFuIHRocmVlIHZhcmlhbnRzIG9mIHRoaXM6IG9uZSB0aGF0
+CmZvcmNlcyBjb25uX3RhYiB0byByZXNpemUgb24gZXZlcnkgY2hlY2sgKGNvbm5fbGZhY3Rvcj0w
+KSwgb25lIHRoYXQKb25seSBsZXRzIGl0IGdyb3csIGFuZCBvbmUgdGhhdCBob2xkcyB0aGUgdGFi
+bGUgYXQgYSBmaXhlZCBzaXplLCB0bwpzZWUgd2hldGhlciB0aGUgYnVnIG5lZWRzIGEgcmVzaXpl
+IGluIGVpdGhlciBkaXJlY3Rpb24gb3IgaGFwcGVucwpyZWdhcmRsZXNzLgoKVW5wYXRjaGVkICh2
+Ny40LXJjNywgbm8gaXB2cyBmaXgpOiBtaXNyb3V0ZWQgU1lOLUFDS3MgaW4gYWxsIHRocmVlCnZh
+cmlhbnRzLCA3NzEgdG8gMTIyMyB3cm9uZyBvdXQgb2Ygcm91Z2hseSA2MDAwIHRvIDcwMDAgcGFp
+cnMgcGVyCjMwLXNlY29uZCBydW4sIHJlc2l6ZSBjb3VudHMgKGNoZWNrZWQgaW5kZXBlbmRlbnRs
+eSB3aXRoIGEga3Byb2JlIG9uCmNvbm5fcmVzaXplX3dvcmtfaGFuZGxlcikgcmFuZ2luZyBmcm9t
+IDIxIHRvIDE2OSBkZXBlbmRpbmcgb24gdGhlCnZhcmlhbnQuCgpXaXRoIHYyIGFuZCB0aGlzIHBh
+dGNoIGFwcGxpZWQ6IHplcm8gbWlzcm91dGVkIFNZTi1BQ0tzIGluIGFsbCB0aHJlZQp2YXJpYW50
+cywgd2l0aCByZXNpemUgY291bnRzIGluIHRoZSBzYW1lIHJhbmdlIGFzIHRoZSB1bnBhdGNoZWQg
+cnVucwooMjEgdG8gMTY5KSwgc28gdGhlIGZpeCBpcyBub3QganVzdCBoYXBwZW5pbmcgdG8gYXZv
+aWQgcmVzaXplcy4KClRvIG1ha2Ugc3VyZSB0aGUgTkFULWNvbGxpc2lvbiBwYXRjaCBpdHNlbGYg
+d2FzIGRvaW5nIHRoZSB3b3JrLCBhbmQKbm90IGp1c3QgaXRzIHYyIHByZXJlcXVpc2l0ZSwgSSBy
+ZXZlcnRlZCB0aGlzIHBhdGNoIGFsb25lLCByZWJ1aWx0CndpdGggdjIgc3RpbGwgYXBwbGllZCwg
+YW5kIHJlcmFuIHRoZSBzYW1lIHRocmVlIHZhcmlhbnRzOiB0aGUKbWlzcm91dGluZyBjYW1lIGJh
+Y2sgaW4gYWxsIHRocmVlICg5MjMsIDM1OSBhbmQgMTAxNiB3cm9uZwpyZXNwZWN0aXZlbHkpLCBj
+b25maXJtaW5nIHRoaXMgcGF0Y2ggaXMgd2hhdCBpcyBuZWVkZWQsIG5vdCBvbmx5IHYyLgoKSXQg
+YnVpbGRzIHdpdGggVz0xIGFuZCBubyB3YXJuaW5ncywgYW5kIGNoZWNrcGF0Y2gucGwgLS1zdHJp
+Y3QgcmVwb3J0cwpubyBlcnJvcnMgb3Igd2FybmluZ3MuCgpUaGUgdGVzdCBzZXR1cCBhbmQgYW5h
+bHlzaXMgd2VyZSBwcmVwYXJlZCB3aXRoIHRoZSBoZWxwIG9mIENsYXVkZSwgYW4KQUkgY29kaW5n
+IGFzc2lzdGFudC4gSSByZWFkIHRoZSBwYXRjaCwgYnVpbHQgaXQsIGFuZCByYW4gZXZlcnkgdGVz
+dApteXNlbGYuCgpUZXN0ZWQtYnk6IERhdmlkIEZpc2sgPGxvcmQueGlkaW91c0BnbWFpbC5jb20+
+Ci0tLS0tLS0tLS0tLS0tLS0tIEJPRFkgRU5EIChjb3B5IHRvIGhlcmUpIC0tLS0tLS0tLS0tLS0t
+LS0tCg==
+--000000000000e3220406630eeb12--
