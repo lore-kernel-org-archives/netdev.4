@@ -1,108 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797757955;
-	b=KFEk/A3TiWYfvVVKe2ZYCnnJ7dbdot8hP0XtstmCtUyXs3D//nElk107N0fk57+ZpHDw
-	 uka87/7FCmdSAtggSt8AKFwCIdi5IV2TnzE8lbT5XnS99sFgT8teQsqlOSwU7Z6d5cCNn
-	 RUeCuQ98pLt6K+/shTblzM4O/0RTTAALKYgOnYfNpfvtwPwcZwfgEr3eceW/43llNxBTc
-	 sQH0GuuGhucUfAojsLaMERnEmcy12k6TCLwxQJV8/4yUYKT5rpsBZ8a2V1DnmT/pyuxRp
-	 jeobu6NEutkjRKcey46l63rrQkyfDORe7ChKFXE7c0oQfXfic9sCS0K0oqaHE7vrZYA==
+	t=1797757978;
+	b=eqKHQLlDHMVMra9btdo+YYvuAZnJeW6q31DXn04RE8N6F9Q24L5/DUYYJsIIf/foCUk0
+	 MAzBVjvr1gh6Awk20jTbl87wbQ6PQi2+hK91BHP1kh/ArAsBQiUcYEUc3KJFUYjwVDcK5
+	 neHh0JRDMHkPaqO1AFnIuipXBdLL81Cos6CPeQ2kenay9wAhdBeo9xrA6UL9Hktbh25nf
+	 aUbtv0x10SxTyBoplEazbxKDGavEdUbjsjkfYdDvOrqPUZEW97WTp1HFs6v4r5heWwSfe
+	 nsPCtYKJmEuByUFX3WEDDqjm59mtfX9ung/orHkcuZsuy3ZXFnhhQsy6QdcfbM/q6YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797757955;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797757978;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Gm59il0cTont3TIVYbuYl5yZmOcTdflQ4yBKgNev7CA=;
-	b=C8K33A6lu+BmeZDAgGNW0R1uknq1Jpb9zCT9ZURWKis0Rc+/2oUzMeWN4hPY0WO3vz4i
-	 StvdmA2UewNfn0o2JP2lunkBRndfneIr68gen6ZvsaxE9Haq1X80P4nnWG7HCF8eYHujg
-	 q35Q0Gpix3+HUt2+KGkwK3xBO03Y9JPeH17BZ8WSc6cxanHEMOmmHKf1U5Tm+wbqbbTU2
-	 pfOIxZ3wVzWmaosBC9iNdjpD9ilBGJBco+bxmWuLXBaWalo8/ded7K1/ABXgxNUqqzIgQ
-	 ANDI6k9cxNu6IMZAZ2RpkiKFCTdN2qhRlBv9pzVx50Mh1viv4uextFjxeOWA749bo0Q==
+	bh=VSdFHIW6sH7/BOwhszkq8DiZ2VUS8WdpFcwLYt2OqHQ=;
+	b=yVzD/g7v/+S1c3+S4kik3J3Hnpk4yayUPZdI3v7HXo6k/IG+MIQKj6oe5ONmn4ldDUAM
+	 nsP1pG00JHDngtbC29tcUVJ9fWhGjSB71UQH6Dcu3bFskgAvdbBGgFAUqP+o6Y4BMtHYH
+	 ZfRoeBOOyWWgvj5ZUaLtgR+b3cUIgzHYMwdbchawA6ZAscwboAeAknT1w5ee/sqp9eT0z
+	 AhJKvtlhA7O2AEtTROzK13BBNYoz7mNy5NcG9jF9wE5or4SS+EML0QqSvXiDbB3GGRYWQ
+	 PzE7VgsO6yRo3LliINK+fcvhcOqXMj4ZZoSzdmUbbMAAkE9/+pOiCj95nTLse/0ufqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bK6QBHRE;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="kntE/fwF";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=presceralabs.ai;
+	spf=pass smtp.mailfrom=presceralabs.ai;
+	dkim=pass header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=TKvPY+T7;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A399D606A325
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 09:12:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A399D606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E11F4606A31A
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 09:12:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E11F4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=presceralabs.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=presceralabs.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bK6QBHRE;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=kntE/fwF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797757953;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Gm59il0cTont3TIVYbuYl5yZmOcTdflQ4yBKgNev7CA=;
-	b=bK6QBHRENVF60V0ZPFPezOH5FUVBWeHXx1a/m0VZE2D1N8QkBoL+TbZ4p/s74Aq0ZJugdz
-	ErX8kRF49EEjsWMIMJF+iHPihy6QjlIS+nuiUiseyNOBB0RAcJurebDoKY0e/I82UQFPrw
-	y4h2S66YYCjRtI/TAM24xPJE3Kz4hLU=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-363-VQKWEKivMw-S-8OFfX6P1Q-1; Sun, 20 Dec 2026 09:12:31 +0000
-X-MC-Unique: VQKWEKivMw-S-8OFfX6P1Q-1
-X-Mimecast-MFC-AGG-ID: VQKWEKivMw-S-8OFfX6P1Q_1797757950
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4efc287d1d4so55993f8f.1
-        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 01:12:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=TKvPY+T7
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38a456f1491so10340306eec.1
+        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 01:12:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797757950; x=1798362750; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gm59il0cTont3TIVYbuYl5yZmOcTdflQ4yBKgNev7CA=;
-        b=kntE/fwFZ0dcu2iUcaY6jOfRqi3EhhkFJmClOEuS5zs917s8yX4ew2JZviQAU2p3LT
-         ltklCnrm8XnIr83DJQwN/ynK2D9jUGhdyUGXMXTd37+WK3lm/IBSxqg9EnuumVYaWpa/
-         5Ow0Jue9owIcMPPEmab3QMHmuaR6WHYaO0LlAVMnA+XFnZjhC+Nmt6WtQGtqgfgpNfEb
-         B1SUdv/1uTTdbn+DtORe6VHeYW1gQ7EYKZEP6dnVw+6yyZNkBy2I9goSCdb2SLPO9W9U
-         36eaBUGlN3pP7Zryo/lHo7cqJNW8uZbMQi/kiWvQ+jS8/CZusKOxcCx8qiRllFfr8ewb
-         gmlQ==
+        d=presceralabs.ai; s=google; t=1797757977; x=1798362777; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VSdFHIW6sH7/BOwhszkq8DiZ2VUS8WdpFcwLYt2OqHQ=;
+        b=TKvPY+T74VyU/Q0OD+3ApecaRYoVNpS+eNQgf/zG/Yyec/dGEmuNj9wfKOLy2+LNhF
+         L8yFgsMX314vUa1sav3YEOwtdJmDfU4vMwFCJVZGdorw8b/2LOAl3hbtPbCZTcX+kWhP
+         31iIT3+uDpPLEYKvK7OKOvfH7olihIKJ8mDEyf+Ff9HyBDngFMm3R0fbNPP3EUYnge70
+         1jGVD9s0lwKjjDqk7N4Y1ZIXynpOypnn/4V0vAspxHyMSZNWQzsw6TSCqIFifuD7VcNK
+         9u2nC3Jhuc2MFYb1dvvh8SpMf1U0Ean9im3TQxvgx0zFFQRZeLdFw8kqg/6RAz3Nr/+H
+         zw2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797757950; x=1798362750;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797757977; x=1798362777;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Gm59il0cTont3TIVYbuYl5yZmOcTdflQ4yBKgNev7CA=;
-        b=k7xjd9E5HkLfB7FQP5JkTYj/Ku1punsm1+f1AJgr0SoterGOqB1E/i52adQ44G7H6r
-         KLLHlZYoUgpljOawmJwB7kLqy1lcK97C0xUXFql+KTdAb5J6jMrdNn+SalZCMbIBgow2
-         FnEaBnMlCc4PjBMlCNZCHbKCC0j92K0daRBh5YdgL3ULudt5NPfWX1Z57dswmsMqZRNF
-         o39A7GIO/4OmxvM36NxRsFR/JtJkugqJ6g2d1LhA1CqtiYtz57HrqIyrsns8zHw2jVEK
-         ml03WTsA02/TdQJfBS9q/hzDOUaXrKwsMlwU0DurZQUNAucLEfYHORC0zE2X0SU2fkEw
-         SYbA==
-X-Forwarded-Encrypted: i=1; AL+hErEp6g5LsC++MteoaxrdJd7CKUhhcwpaBPLRABM1cTPi1u3sQuoBL7CEi+/Ruzi6QwyLcHQqRN8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEfnMSsxFzIaDkhwPPxO8bKnS3uVdtb08aesT2jo2DP9TAp4Q8t
-	TnGwEn7QZlJ+CBRONn06LgmNhPfsREPu0/Gmv3aciUilWq6KGo1acX2nKWhTIDLO2pl5sY/sKLR
-	smWeCsAPxxmQoGk7pnOWtWkVwt7B+KLKA5YGFkkR0Z53rYFajVqhHjaCPcQWHs/KIHA==
-X-Gm-Gg: AZFdTZc5QKFEGC6hkp2sDwfU3oFRhTbjfGAxLl3JsKFSNZFwGxOJcaDIVH373QIDb1z
-	sliI45O+/0FfdldjIGXNucLrpfAX+jsXSwfV1RDDJTKcQAlHe2Tbs1GylwG+O/Oi/gjwm9aCWW3
-	zEjtW8niImaSPeRwyUEyx71uypcdhd7G5jziJYj2Ptskwa4fj2Gt8LPfWqZj2OPQidcbkomvzKF
-	k30bmZT8NsDwq1m6EDSqT5h+3LS7nEy3blfLngR41bRvWB4C07a0CGN+O1FFB2wJLRFEqvzkaD0
-	1a3K0Bi3w1b+r5o994EbIT3jL3XjalkIxVHQKYUoud8rDxKvVA8Jw0kJtZNpypCmCg+QkMcBnRx
-	rvudI3h37VZiv7zjU+vZNOhvs3MJ+LxlAHdv9NcMFSXSPmraH4y0O5Vm+M3s/yXddVm4tPr8gPE
-	7rRfkVwFvFGfKRzk5YI1MkRiPuQ3ZI5eZSJl7zL89gRVjEhdtl/nMzXKI=
-X-Received: by 2002:a05:600c:46ce:b0:4bc:2e89:8d05 with SMTP id 5b1f17b1804b1-4bdb273405bmr66080225e9.3.1797757950296;
-        Sun, 20 Dec 2026 01:12:30 -0800 (PST)
-X-Received: by 2002:a05:600c:46ce:b0:4bc:2e89:8d05 with SMTP id 5b1f17b1804b1-4bdb273405bmr66079675e9.3.1797757949872;
-        Sun, 20 Dec 2026 01:12:29 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm126497085e9.11.2026.12.20.01.12.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 01:12:28 -0800 (PST)
-Message-ID: <d34ada91-f96b-47e5-9513-d92933b41d18@redhat.com>
-Date: Sun, 20 Dec 2026 10:12:27 +0100
+        bh=VSdFHIW6sH7/BOwhszkq8DiZ2VUS8WdpFcwLYt2OqHQ=;
+        b=GnDWHKU2VL8sbRdFRf2K9Ou3ELysXSMykrhKGhgroU9n6m9G/se7zzKJiVYKC06JHV
+         RSUJ5dIteZAx8QS8dUyJpzNrKZ2BAOh1FSUkk9LRPfMcVSrPlfAD8GOwX/bq/aiYCyVu
+         ZMGtAM+iifn00BKFv4VsWJyAMeYmWAbsxKDTe8VyPp0BBKhNUEEqx7O/H5dnqzat0Gfl
+         Mg5fhsZs7+uQn8WFjMD2T8lUQt+xT/pWv5J0OmpYHTBkVtB6pmfqYjSdY7WXBdZS4HsE
+         oZpGc7XE9OCEOEPgPdBxrrVJo+zJ5qfjdNKPSrPpElo1D3kPDhznzgDlO478zgxCjTk8
+         pF7A==
+X-Forwarded-Encrypted: i=1; AL+hErEZgDgyz8B6SOnG2lqlRdIS9KhSILXkfWzkrTu2IOtZSUn2g/SzrX5KjZmIyB3w8cYS1KRQLRI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGDHrrVneI9/9mh4BSXB16SSZoKAownAteV3dcJOjg0DG9aTCvf
+	aIHR0xmlAiWuOMNwTDRCNOkEqN/Lq/14AQo6rQaZrNFD/fhMy4XDdyb9GE0gRbjYuIYJ
+X-Gm-Gg: AZFdTZeOGGjulMY/GTHA3qm71OUl20HGnwwPrV+S1VUVEZhMHo+4snajl1QlYxi7ZWM
+	S8IIUFTeKfo4U3AiFHD6Ozzs85VSx83d4+9A5c0F4Jhk8U2sXHQfiniVigUfmRVv4PXmBtzSSjp
+	y2KZNT2V3QI/BAs+sSmz6tfFlV4jHtkTAuxc7JPipD0U14xvnL4hldcmdp1uE/OEdBd1hjl8AjS
+	Bu0G7VR8TYVoiGOZclezFHpPVZG2TZkt/XDaZqyxUITrz6k01JKoFBSJeimt0eCZ7z2mPKWQFe5
+	Msf9t+vpVkhGJp7m7lSDlj8bxvdKtihenqAxDQSCoOuO6LyGL1yzC++2bjHp5kIcehzLi/xV7Pr
+	zJQsFg3DhJUFB0IqQ15lmF3VXfRrZSQC81a2gTdHefODNQMRRD8/T7Rc3IDOm4xzTjEMyqM3Uv1
+	7JUT4c+Q2tJH6nEJsZL6rKKB8CqIF4RMS7/Mq7RpceyzeFaARKJqv4KU5MB05iHqqQxa8yrzkrq
+	xmQmcdVwshCIHpFQmj3kYAnRfz8Zbj3QIhYCBUakQ8rPDDSiSAwxJDOp352zBjs8OgC6w8wE/3y
+	0Qy7OzrBFVCc1HU3R9wyhbYP0nzX1rHl60aAJPNKBY1C7A==
+X-Received: by 2002:a05:701a:814d:10b0:1bb:388e:31be with SMTP id a92af1059eb24-1c14e5f568bmr4018093c88.7.1797757976873;
+        Sun, 20 Dec 2026 01:12:56 -0800 (PST)
+Received: from sparc01 ([106.51.126.61])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394451sm14208936eec.26.2026.12.20.01.12.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 01:12:56 -0800 (PST)
+From: Piyus Kedia <piyus@presceralabs.ai>
+To: Allison Henderson <achender@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org
+Cc: Simon Horman <horms@kernel.org>,
+	rds-devel@oss.oracle.com,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	Avinash Repaka <avinash.repaka@oracle.com>,
+	linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Subject: [PATCH net v6] net/rds: fix FRMR use-after-free of the QP and cm_id at shutdown
+Date: Sun, 20 Dec 2026 09:12:49 +0000
+Message-ID: <20261220091249.1574794-1-piyus@presceralabs.ai>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,82 +107,202 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 1/5] net: add dev_scrub_upper_xnet() helper
-To: Zhenchen Wang <zhenchenwang@foxmail.com>, netdev@vger.kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- andrew+netdev@lunn.ch, horms@kernel.org, shuah@kernel.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261216051107.1248419-1-zhenchenwang@foxmail.com>
- <tencent_C40532DD94BF73342ED820879C326A26A606@qq.com>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <tencent_C40532DD94BF73342ED820879C326A26A606@qq.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/16/26 06:11, Zhenchen Wang wrote:
-> A tool-assisted review found that VLAN, macvlan and ipvlan pass an
-> skb to an upper device in another network namespace without scrubbing
-> it; in UML, an nftables rule in the receiving namespace matched a
-> mark set by tc on the lower device.
-> 
-> Add dev_scrub_upper_xnet() to scrub the skb before skb->dev changes
-> to the upper device. When the namespaces differ, it calls
-> skb_scrub_packet(skb, true) and clears skb->priority, matching
-> ____dev_forward_skb().
-> 
-> The receive path can resume at another_round in
-> __netif_receive_skb_core() after the software timestamp check, so
-> the helper keeps skb->tstamp. It also keeps skb->pkt_type for the
-> VLAN PACKET_OTHERHOST check.
-> 
-> Signed-off-by: Zhenchen Wang <zhenchenwang@foxmail.com>
-> 
-> ---
->   include/linux/netdevice.h | 26 ++++++++++++++++++++++++++
->   1 file changed, 26 insertions(+)
-> 
-> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-> index d2d1371abe31..40b4b0427bd5 100644
-> --- a/include/linux/netdevice.h
-> +++ b/include/linux/netdevice.h
-> @@ -4545,6 +4545,32 @@ static __always_inline int ____dev_forward_skb(struct net_device *dev,
->   	return 0;
->   }
->   
-> +/**
-> + * dev_scrub_upper_xnet - scrub an skb before delivery to an upper device
-> + * @upper: destination device
-> + * @skb: packet received on the lower device
-> + *
-> + * Call before changing skb->dev to @upper. If the devices are in
-> + * different network namespaces, scrub the skb and clear its priority.
-> + * Preserve the packet type and software receive timestamp.
-> + */
-> +static inline void dev_scrub_upper_xnet(const struct net_device *upper,
-> +					struct sk_buff *skb)
-> +{
-> +	ktime_t tstamp;
-> +	u8 pkt_type;
-> +
-> +	if (net_eq(dev_net(upper), dev_net(skb->dev)))
-> +		return;
-> +
-> +	pkt_type = skb->pkt_type;
-> +	tstamp = skb->tstamp;
-> +	skb_scrub_packet(skb, true);
-> +	skb->pkt_type = pkt_type;
-> +	skb->tstamp = tstamp;
-> +	skb->priority = 0;
+The FRMR code uses the connection's QP and cm_id with nothing that makes
+the connection teardown wait for it, so rds_ib_conn_path_shutdown() can
+free them while they are in use.  Mapping memory with RDS_CMSG_RDMA_MAP
+while the connection drops posts the registration to a freed QP:
 
-This can potentially causes regressions to existing setup; I clear
-justification (relevant use-case) would help.
+  BUG: KASAN: slab-use-after-free in rxe_post_send.cold+0x2bd/0x385
+   rds_ib_post_reg_frmr+0x401/0x600
+   rds_ib_get_mr+0x189/0x3d0
+   __rds_rdma_map+0x5a0/0xc30
+  Freed by task 13:
+   rdma_destroy_qp+0x97/0x1f0
+   rds_ib_conn_path_shutdown+0x19c/0xaa0
 
-AFAICS every caller sets skb->dev to upper, such assignement should
-be moved here.
+and closing a socket at that time makes the MR pool flush read the freed
+cm_id in rds_ib_post_inv() (KASAN in rds_ib_unreg_frmr()).  A local user
+with an RDS socket on an RDMA device can trigger both.  Here rxe read the
+freed QP; in other runs it unlocked a spinlock inside it, which writes
+to freed memory.
 
-I'm not good at picking names, but this is rx path only so possibly
-some variation of __skb_tunnel_rx() would be a better name.
+Registration: add the gate the UEK tree uses (Link below).
+__rds_rdma_map() counts the request in cp_rdma_map_pending and then
+checks that the path is up; the shutdown marks the path down and waits
+for the count to reach zero after rdma_disconnect() has put the QP in
+the error state, so that a registration stuck behind other work requests
+is flushed.  A full barrier between the two steps makes sure that either
+the shutdown waits for the request or the request sees the path down.
+Then it fails with -ENODEV as with no QP, which starts the connection and
+makes sendmsg() return -EAGAIN.  setsockopt(RDS_GET_MR) passes no
+connection and an ODP mapping does not use the QP, so neither is gated.
 
-/P
+Invalidation: the teardown already waits for every MR in use, and only
+an MR in use needs invalidating, so rds_ib_post_inv() checks the state
+before it reads the cm_id.  The completion can release the MR before
+ib_post_send() returns, so it counts the MR in use once more until then.
+
+This was found with syzkaller driven by an AI agent; the fix and this
+changelog were drafted with Claude Code and reviewed and tested by us.
+
+Fixes: 1659185fb4d0 ("RDS: IB: Support Fastreg MR (FRMR) memory registration mode")
+Cc: stable@vger.kernel.org
+Link: https://github.com/oracle/linux-uek/commit/81b038b57dee
+Suggested-by: Allison Henderson <achender@kernel.org>
+Co-developed-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@presceralabs.ai>
+---
+v6, for Sashiko's review of v5: wait for the map requests after
+rdma_disconnect(), since a REG_MR stuck behind other work requests
+completes only once the QP is in the error state (v5 could hang; a
+forced test did); do not gate ODP mappings; wake only if someone waits.
+Tested on rxe with KASAN and lockdep: the hang and the ODP failure show
+on v5 and not here; forced delays in each race window and 24 four-minute
+stress runs give no report.
+v5: https://lore.kernel.org/r/20261218020425.3353819-1-piyus@presceralabs.ai/
+
+ net/rds/connection.c |  1 +
+ net/rds/ib_cm.c      |  9 +++++++++
+ net/rds/ib_frmr.c    | 21 ++++++++++++++++++---
+ net/rds/rdma.c       | 26 ++++++++++++++++++++++++++
+ net/rds/rds.h        |  1 +
+ 5 files changed, 55 insertions(+), 3 deletions(-)
+
+diff --git a/net/rds/connection.c b/net/rds/connection.c
+index c752a8623cfc..6df97d07e682 100644
+--- a/net/rds/connection.c
++++ b/net/rds/connection.c
+@@ -152,6 +152,7 @@ static void __rds_conn_path_init(struct rds_connection *conn,
+ 	atomic_set(&cp->cp_state, RDS_CONN_DOWN);
+ 	cp->cp_send_gen = 0;
+ 	cp->cp_reconnect_jiffies = 0;
++	atomic_set(&cp->cp_rdma_map_pending, 0);
+ 	cp->cp_conn->c_proposed_version = RDS_PROTOCOL_VERSION;
+ 	INIT_DELAYED_WORK(&cp->cp_send_w, rds_send_worker);
+ 	INIT_DELAYED_WORK(&cp->cp_recv_w, rds_recv_worker);
+diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
+index 16bfeaaf3b97..ae7846910664 100644
+--- a/net/rds/ib_cm.c
++++ b/net/rds/ib_cm.c
+@@ -1094,6 +1094,15 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path *cp)
+ 				ic->i_cm_id, err);
+ 		}
+ 
++		/* The path is not up now, so no new RDMA map request will
++		 * use the QP.  Wait for the ones still using it; see
++		 * __rds_rdma_map().  Wait only after rdma_disconnect(): it
++		 * moves the QP to the error state, so their work requests
++		 * complete even if the send queue was stuck.
++		 */
++		wait_event(cp->cp_waitq,
++			   !atomic_read(&cp->cp_rdma_map_pending));
++
+ 		/* kick off "flush_worker" for all pools in order to reap
+ 		 * all FRMR registrations that are still marked "FRMR_IS_INUSE"
+ 		 */
+diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
+index 8397aa4a17ac..71f608bf1676 100644
+--- a/net/rds/ib_frmr.c
++++ b/net/rds/ib_frmr.c
+@@ -270,13 +270,19 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
+ {
+ 	struct ib_send_wr *s_wr;
+ 	struct rds_ib_frmr *frmr = &ibmr->u.frmr;
+-	struct rdma_cm_id *i_cm_id = ibmr->ic->i_cm_id;
++	struct rdma_cm_id *i_cm_id;
+ 	int ret = -EINVAL;
+ 
+-	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
++	/* rds_ib_conn_path_shutdown() frees the cm_id and its QP only
++	 * after every MR in use has been released.  So read them only if
++	 * this MR is in use (an MR not in use has nothing to invalidate).
++	 * Acquire: read them only after this check.
++	 */
++	if (smp_load_acquire(&frmr->fr_state) != FRMR_IS_INUSE)
+ 		goto out;
+ 
+-	if (frmr->fr_state != FRMR_IS_INUSE)
++	i_cm_id = ibmr->ic->i_cm_id;
++	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
+ 		goto out;
+ 
+ 	while (atomic_dec_return(&ibmr->ic->i_fastreg_wrs) <= 0) {
+@@ -293,7 +299,16 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
+ 	s_wr->ex.invalidate_rkey = frmr->mr->rkey;
+ 	s_wr->send_flags = IB_SEND_SIGNALED;
+ 
++	/* The invalidation can complete and release the MR before
++	 * ib_post_send() returns, and the shutdown could then free the QP
++	 * that ib_post_send() is still using.  Count one more MR in use
++	 * until it returns, so the shutdown keeps waiting.
++	 */
++	atomic_inc(&ibmr->ic->i_fastreg_inuse_count);
+ 	ret = ib_post_send(i_cm_id->qp, s_wr, NULL);
++	if (atomic_dec_and_test(&ibmr->ic->i_fastreg_inuse_count) &&
++	    wq_has_sleeper(&rds_ib_ring_empty_wait))
++		wake_up(&rds_ib_ring_empty_wait);
+ 	if (unlikely(ret)) {
+ 		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
+ 		frmr->fr_inv = false;
+diff --git a/net/rds/rdma.c b/net/rds/rdma.c
+index 71b57abb96c4..14d2cd6d1e6e 100644
+--- a/net/rds/rdma.c
++++ b/net/rds/rdma.c
+@@ -288,6 +288,27 @@ static int __rds_rdma_map(struct rds_sock *rs, struct rds_get_mr_args *args,
+ 
+ 		rdsdebug("RDS: trans_private nents is %u\n", nents);
+ 	}
++
++	/* get_mr() uses the connection's QP, and the connection shutdown
++	 * frees that QP.  The shutdown first marks the path down and then
++	 * waits until cp_rdma_map_pending is zero; see
++	 * rds_ib_conn_path_shutdown().  We do the reverse: count ourselves
++	 * first, then check that the path is up.  So either the shutdown
++	 * waits for us, or we see the path down and give up without
++	 * touching the QP.  An ODP mapping does not use the QP, so it needs
++	 * neither.
++	 */
++	if (cp && !need_odp) {
++		atomic_inc(&cp->cp_rdma_map_pending);
++		/* The count must be visible before we read the state. */
++		smp_mb__after_atomic();
++		/* Acquire: if the path is up, its QP is fully set up. */
++		if (atomic_read_acquire(&cp->cp_state) != RDS_CONN_UP) {
++			trans_private = ERR_PTR(-ENODEV);
++			goto get_mr_done;
++		}
++	}
++
+ 	/* Obtain a transport specific MR. If this succeeds, the
+ 	 * s/g list is now owned by the MR.
+ 	 * Note that dma_map() implies that pending writes are
+@@ -296,6 +317,11 @@ static int __rds_rdma_map(struct rds_sock *rs, struct rds_get_mr_args *args,
+ 		sg, nents, rs, &mr->r_key, cp ? cp->cp_conn : NULL,
+ 		args->vec.addr, args->vec.bytes,
+ 		need_odp ? ODP_ZEROBASED : ODP_NOT_NEEDED);
++get_mr_done:
++	if (cp && !need_odp &&
++	    atomic_dec_and_test(&cp->cp_rdma_map_pending) &&
++	    wq_has_sleeper(&cp->cp_waitq))
++		wake_up_all(&cp->cp_waitq);
+ 
+ 	if (IS_ERR(trans_private)) {
+ 		/* In ODP case, we don't GUP pages, so don't need
+diff --git a/net/rds/rds.h b/net/rds/rds.h
+index e3937c1ff3a1..182c53427df4 100644
+--- a/net/rds/rds.h
++++ b/net/rds/rds.h
+@@ -120,6 +120,7 @@ struct rds_conn_path {
+ 
+ 	struct workqueue_struct	*cp_wq;
+ 	atomic_t		cp_state;
++	atomic_t		cp_rdma_map_pending;
+ 	unsigned long		cp_send_gen;
+ 	unsigned long		cp_flags;
+ 	unsigned long		cp_reconnect_jiffies;
+-- 
+2.53.0
+
