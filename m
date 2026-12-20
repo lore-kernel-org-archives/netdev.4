@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797731896;
-	b=kHAqxkyctUntRyNfWKygua6LTAqqqZisR6MPatCZDSb9a+K4HDnwlSfahQrh1xEiV7ox
-	 MPcZrSf7Z+r14hoF/Fwr27jDiEtrAV6nD1OXciQLAN9Ida5G+xDm4bz7RGegTOMVzgBh+
-	 Y0KnmIlUoqRMnkdRnnr7Dum5u8QAWR6B6rw+SAmaMrM6Ib9YStNT1xXApfM0a4JeqeA26
-	 uv0mo78jG62p1YujUvvm3K/oGuRvWMLfLXsfwHHqLo4f9FxbAkxDv7OQb/0NN3CbN9tqp
-	 8R6iRO40JTK73znRafmQysZViFOuaiF3iCEZxBwOOK7pWxLVktztRQ0nJBpBrPaQfAw==
+	t=1797731903;
+	b=dRylC0Nkswy2PiLoGJeOXC3sppRZujAUc/12udNyUL8q/OTkGKuQE7y42erKaj4ODc1e
+	 c72ko2tUnep2+IQcGl90i60rdUEizaxhuc1yklMegoJofUVxaJDJBg7U6+epKPa1aSVOb
+	 5T8DIuPyIrOA7cwN3JRbPeUra05gVlLKKlCkp7psJk6J35wwatBCBlIs6Em18knqvyvTt
+	 ADoWkRSVhLw/+r9mDk24YNmI/4V8tXxGFtJOjmOpMZ0i1Rwef/zKtpsvUWV7BpdIuSm09
+	 Fa+LtORPvuwdLeUAqxeUmtLX0drbHX4OhERK/T5uM9FAnjwI/WiLS5ASJep5B8qGqfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797731896;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797731903;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nl1ej5QUcbNyr/t3WsmuZoObsC8ylWa9u+emqEZA6Kc=;
-	b=yWX1GkcRfSKCM/LD+V/+Ygwmb7w37gpMqqS6oQHMTpHqvzF9UcTlP7gptHQNs3HlXwQp
-	 yDji0HR/0m9UtFICH28oqrmWm7Pu7duVVmoo+BXAA7vd/IlgF4emt33XJT8eD/lxjonBS
-	 /lrpJ3KKFREn8wdcGVP+O8KRuLfVUGiNVPnAaaRNCl4Zoh1novgyh2bI6Fu/xbNHcZhxx
-	 UMdlkGsQdnDCswzrd8ur6cFpdFgn0pebGKgJN6eOY1TVjI9a6Vzv41GvpOIpC8vuoWf8g
-	 opt4vt/cw8fFpzS6qb/svMYbVk1Iwq30Ivc6rsthmeC78VDBbTgK2joNrzsAYC1IWbA==
+	bh=Ps/JGSYNNG+nQMrC38xQscq/Wtp/r1ehe/yf+DnEdwU=;
+	b=agc/C23AKAG4srIBDZl+LWmcI0X6QPBW776+C/HLNpZNj6jO0aDwV+zVxbyVrZbMWG2C
+	 DXrLFwMVTBhM4vZwmvAAhf7TZpZaHyjmwZxEXEUxgONm4FBwCYbkpT6YFmt8Kp1XdUZAB
+	 Nu2KdD+7SCe8JEYgrOSSUZy/zc4L95nyLLCiJFbW8LapWsGECSr2ZAY/jRfztPfYIp0wI
+	 sRXAhsM5GcAVJ27Mmqj5som9Fb1F3tZCNwRbOBG4vpEOR2NcHSaTxvwsaqcZ0+gelAvK8
+	 yuIjNM0hfLuYAlwQwUm+cRMztUrckpMHIpLjC4LGVK29Dl2q3ATVIth0m5FJzQAleBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=jclark.com;
 	spf=pass smtp.mailfrom=jclark.com;
-	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nxILsq6o;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LBsumMU0;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47D0D606A32F
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 01:58:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47D0D606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D4F606A32F
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 01:58:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2D4F606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nxILsq6o
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so1481681b3a.3
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 17:58:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LBsumMU0
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce3ecf37de5so2452421a12.1
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 17:58:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1797731895; x=1798336695; darn=vger.kernel.org;
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1797731902; x=1798336702; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nl1ej5QUcbNyr/t3WsmuZoObsC8ylWa9u+emqEZA6Kc=;
-        b=nxILsq6okmKVyZHMuaZImpIjqyClC9o4sVLctpz/aAQqeMV6J2+L/LJIuXA3/945Ag
-         RoAAzlGkaxxpq0opdD6MuM9NiEIV12fdgwitv86psHU2ZcHfoDJyFtYwp6M42rO4+n1o
-         e3zmlus6L/joVO9SNuTYW9gYcbiDn256vhscONoTSlPE+86CnccHs6ZZzSiVD7I8c9pu
-         g1HUAz7IQalrwxR7JRtSGjWDogBTTZyU9jZN5jrqoAJ3/h3NIeVAM9xT2ls+TW4bMPJN
-         o3porQSTSKRaWZbyTQwlTxwTdJxb7VqjM3TtFH8J6x4L88DhP0gdCdSmcBNJzC/JA8Jf
-         341g==
+        bh=Ps/JGSYNNG+nQMrC38xQscq/Wtp/r1ehe/yf+DnEdwU=;
+        b=LBsumMU0mOTSRFZRMp4lc8qY2XvwGJQ2FakWvhTib9bDlULy/p6fSlKttXu2jRmQbd
+         IOc7jmdJ4+oOEVWk59jufLZsS+RPlifIFJF15rir1oN3TAEblz+sLobpsY9tlbm0CfxH
+         40MlkRoug4P4N1buI4zZC0ZM5rs452FN28sIBhzPqt3uS8RdifJQu7BwLGxcVyLFYzhP
+         D4dgiizKyHTwjeG74aDCOxmkZd9hLFaBZDAWV3cyim6wCLtCP7lufrqRd9RDufz5faC7
+         23K5zeh6flnxI6d6D4xEZA4fS+WiX8UJGxsPPcU70+tMSi6wXW5S4mdKocT1/d4ZuzGK
+         yyQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797731895; x=1798336695;
+        d=1e100.net; s=20260707; t=1797731902; x=1798336702;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nl1ej5QUcbNyr/t3WsmuZoObsC8ylWa9u+emqEZA6Kc=;
-        b=sLfSxFUjC2jNnOHBgxvAapNbLiIeADbXN0zdus4HsZzn6UD3nxDLdt5R6Yx3MP9gWx
-         r681N538/AsH+7dOygK68p3rUvR/xsaUtvx4zSL9E5OeLfXPKufChp92i0ZXraY99C7y
-         BH32CSUmQPCoVdPEX/cZz/0ZzbBTR4lfOfRIzDl9o70gkgX+IFRaTWKIbr4EPdFjEV5P
-         Xz/4ZuWJGTzQYXIjn7feRiCnU+nfzXYhBtyIlXxXadWpU+k/0P4RTldNS1/HtqtN1TcJ
-         N6PHz2UPphWuNnjCBuFcFt1U2B3krQJei6ntmZIo0/eHYOlgQYF3u8HpARyRCvUqKMH6
-         iPmA==
-X-Forwarded-Encrypted: i=1; AL+hErGPfz5lsTL8afHgp9IsuxsYQqF1Smt5yJd96iJcq77Z7I6Npfp2AeJizQU4GHP2rC62kS2+bPY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEkipeD+8+lImY0mrrX8aWSMcWqVqfDbyGn1f4lWD1qXP4S0ygV
-	lrHHdnN6pY4cclFelk7Qc7SuFyhp6wRrr7ZkM4NkpeNtuzIqjDYhfzZFdrgYG4PVAQ==
-X-Gm-Gg: AZFdTZfUgyBs50GAiYWKtX1AkptN0wm/Hck/aDgTHoHtjfU9qcfzwFTmY/en6oqwGxJ
-	fpXV9wc3XhL2STjOBsQIiqL9vhmN7rh1tMZZGJ5dH6DJsD7fBnX1GHLz3UxGy67kQ3RjYio8xwR
-	7KYeBqDfwDCHnh7Yj8cp/U/QMeNwoinsvdY5+K1zDeQGAAOkiMau4KBOTCodnWuSVT2xbTWJWb9
-	dprMAEUNssiY6YVknn9n33pqYtNCGTjQD2KCJLZ4cZJlbfOQZJIyD1oNwjyjPse0qQHy0LcA29F
-	E3Sv+VEn4MxuKZUeMevqA8naEpwChxAho6vctZfqjgnlOgEH3pJMe2yKkeE6SKLDtFL7CSuo7v+
-	107cNFy8zPZRaoFcEPHCzfuTQNJ+3AgYKbsnCDqjbYLLd+Yi65HS0RK5aSILjrEM+r7qykW8Ela
-	D7DfnhfqhGRZrA8UCOih+a8lnJTV/QGcx2+Z93H16ezPMN1UnN6KxYQ/f4Bu689ccNl7ziR32ld
-	rIknZygTYZK0wBpGa6Z1Ebu/tFHLLz+RwwzwuDP8eV7H/V9VXZsapydKqhW5Rip9Cry53f/YULt
-	XeS3lyEeLf1erpO3cRvqTldVmfq/guGmGU9OuSyMcap8Gppp/C9fxq0LNjV5Z+OX1gmjNeJ9IVk
-	NEa/b5O3LcmAYI0g1OJBHzT15COc5sPCY3B7s+g==
-X-Received: by 2002:a05:6a00:2d99:b0:8ef:6ab:454c with SMTP id d2e1a72fcca58-8f24612d307mr2700933b3a.34.1797731895463;
-        Sat, 19 Dec 2026 17:58:15 -0800 (PST)
+        bh=Ps/JGSYNNG+nQMrC38xQscq/Wtp/r1ehe/yf+DnEdwU=;
+        b=ODIJ+rioZP6rz1eNar2AHntk8OGiojl4oVyDkUqBQAC03b0GWnMJTeiBJ2esfJpwig
+         M5ysocQtuUUkuFDSnyJ6IMHbFYoXN5QCoZAJwQfaI+at3vqIxsaqmM2anKZ/7zZIGUIi
+         uGE/h7pArsarWGQvTuEn7qxdmz2YaUpOFVwA9zeCsD/v4TLz8ygrMHRwuFESHSyizClL
+         2mPoiXzxb5ynaoGQUiJKo6FXTWZdiBj8JwIl8FyukCLyDh5OlXbf8MPO3Z9iid811OCb
+         R6vfOFzWfF6HhGwXAzxBxb4FPfDi+IWxt4y+onteT3xQC1c1jYVF9ssGdIKHuX7RwlWd
+         pKdA==
+X-Forwarded-Encrypted: i=1; AL+hErHvnO9CVQN/jPitCtYEr5AWzIfmNUv1yKiNUAOY/9F9fDW0yr7yxUWqBeBzImUokMcb+HVOoa4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF47SIfBlPjCnq4WHyTHKJRghlB07CAE5zSFPVrcjDHMMFVLdFM
+	e13WHLQP0JZNOpZ3Q5fEhj1a7hkBaXTRsgAuZENIQumSrdNSYcCJji9xFv4W7wfepA==
+X-Gm-Gg: AZFdTZeNtWOjcqE49KbMqZyYwulWXH0/tKKIaAI3uB5OqGTAjo6pumM2ikT3n7bXS7q
+	b0BT+IBVEZkVsc6ELmYm/VwCpweAu6PdJCM3Y45A3yeqdorOM/wibml+u4p2whH9K21nrAX6f7P
+	jAdvxq9jp9YXjnxZTRS+PMlz+n2Z5KuJwVc+pfCAqjX0jjEucSP1oxixtZtc37Lx4xAOhrS+ZfB
+	kgExCrLcoZQrD7KCUiGYPP0GxaL3udlOpqdnYQh5Nn8BRrvoFt/Fn8Yhni2w6IpgcHEhGQWlmE6
+	xHRmjUj7gJG3449W9igI6yTWPu7PYyQywpWRkYV/4W4gRpcE7ah3MANawco6ndNOuwgroxevJFy
+	O5XgaBOnMMmpHkvQUQZmBMZZr4TJn805FRmoaM3V3Tpi4N9kxlhu0jtZfW4OX8q66SS6opV6sqz
+	1E1mm273KNf49hIBBT8/dsIvkD/tjkHgQ6HcPNs8VBIzqX0mJmHV8ijkVAE9wsAxkV2AEkOO6mG
+	G/kFv/QIVmMxTQY5egsYlj4PudX+KIvqT8dnTcG7YffWljCw/K4iILwXc+3PvipkjorjxKDPhNb
+	LCOXIEHwmrR5gpdtXU08HqxNC4hBBVeMMEnpL9Kh/VwKnIZjOPpvbPt3ncnSqAkMC1Wd7Pje3yf
+	W92iLBiw5lumeAZPZEcFuJkV2oPphexd4EUBih5g=
+X-Received: by 2002:a05:6a21:3291:b0:42e:2ca5:8bbb with SMTP id adf61e73a8af0-42e2ca58fb3mr257799637.51.1797731902188;
+        Sat, 19 Dec 2026 17:58:22 -0800 (PST)
 Received: from cantal.lan ([58.136.75.69])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623aa64sm2126061b3a.10.2026.12.19.17.58.11
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d153851sm2469360a12.19.2026.12.19.17.58.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 17:58:14 -0800 (PST)
+        Sat, 19 Dec 2026 17:58:21 -0800 (PST)
 From: James Clark <jjc@jclark.com>
 To: netdev-bot+sashiko@kernel.org
 Cc: maxime.chevallier@bootlin.com,
@@ -96,12 +96,12 @@ Cc: maxime.chevallier@bootlin.com,
 	netdev@vger.kernel.org,
 	linux-stm32@st-md-mailman.stormreply.com,
 	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH net-next v2 1/3] net: stmmac: xgmac: read the timestamp status register at the XGMAC address
-Date: Sun, 20 Dec 2026 08:58:09 +0700
-Message-ID: <20261220015809.1753995-1-jjc@jclark.com>
+Subject: Re: [PATCH net-next v2 2/3] net: stmmac: xgmac: collect TX timestamps in the timestamp interrupt handler
+Date: Sun, 20 Dec 2026 08:58:15 +0700
+Message-ID: <20261220015815.1754035-1-jjc@jclark.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179772744365.3147.5990565625174466189@kernel.org>
-References: <4bde13cf59e3b53c828cc86871b6f78cc0f8d1be.1797505982.git.jjc@jclark.com> <179772744365.3147.5990565625174466189@kernel.org>
+In-Reply-To: <179772744516.3147.10897384623152776659@kernel.org>
+References: <895f5d21fd82e348787a37c901bf5d3cd098f873.1797505982.git.jjc@jclark.com> <179772744516.3147.10897384623152776659@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -114,21 +114,14 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
 > [Severity: Medium]
-> Can this FIFO drain race with the dwmac-socfpga cross-timestamp, which
-> uses the same auxiliary snapshot FIFO?
+> Does the locking actually enforce the exclusion this comment describes?
 [...]
-> Should the drain be serialized against smtg_crosststamp(), for example
-> with a lock that both paths take around the flag check, the PTP_ACR read
-> and the FIFO pops?
+> Is something else expected to keep STMMAC_FLAG_EXT_SNAPSHOT_EN and PTP_ACR
+> stable while dwxgmac2_timestamp_status() drains the snapshot FIFO?
 
-This was raised on v1:
-
-https://lore.kernel.org/netdev/20261210053606.855102-1-jjc@jclark.com/
-
-The race is a bug in how stmmac_enable() switches channels. It affects
-the GMAC4 timestamp_interrupt() handler in the same way, and is only new
-for XGMAC because external timestamps did not work on XGMAC before.
-Fixing it means changing stmmac_enable() for both cores, so I think it
-is better done as a separate patch.
+No, nothing else keeps STMMAC_FLAG_EXT_SNAPSHOT_EN and PTP_ACR stable
+while the snapshots are read. As with 1/3, this is the same bug in how
+stmmac_enable() switches channels on and off, so I think it is better
+done as a separate patch.
 
 James
