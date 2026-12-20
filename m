@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797781730;
-	b=czbpfMMP7kmAmYwG91BEL5BpEG6vrUu4qIi196G8M/SCCPxxH8hvn3KHjr2EKpTOb0JZ
-	 qCga44SobJGoIx1DRZnbM+yRj0FTsSGalXXCJ7BFq2/Yn9pLNG/hzojRkqmmrW63WWKlB
-	 OCN5H8ner6Q0G3hddVcHI1WWC/V+VR/L4kri0atXyTvuCEWDzO+Kmo0cWelOUmPXeEDZv
-	 knOGPJSIaDkhTkmRzrc+NkcbjMPuA0LNiFxMe5dNMnptLasBZIeT//KL/VBZ7hJXUzBzp
-	 zNmjukVdP0+eFZ7xnIWo9Dscm0zcpBhHawdAljkBwY2dRlVih2iO7I70PWOAncX2xMQ==
+	t=1797781775;
+	b=ePB+OAxN31QAx/TLfHrzi8ajnIfQQ1DcDZW2DGkPusvz3TZndYw1S+QxTUA7uDVXx1j6
+	 O5zK9yh5OgwtEmR/aBkvxwstfhEIiacxxhtlTL8dinDQu4hmVf7pNDLsGzhw9NIX4pkLb
+	 ho6t2xoJBtwQqYwa1DyXttJKBN69X0i1bV4ufYpmdfcgkk5T0u9JoZQYMK1Vu/lozCf2p
+	 iPMAuJ4PiW2ZOQTZgmCjqcpit61kddE6clmm56/AytmDzEeD6umPV5zDFFojcYz8IkoB+
+	 WS4UtU0L1frXhE6E98Zm8xKHB4hSkONDnq2lXmMNk9urOj4btyGw9YvaWQphgFZ468Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797781730;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797781775;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=0u4jFDel+1X3hS5chQFb6K8WLzWrcKc2h2invbPzKwc=;
-	b=FTw6PfgapEthA4tkc7a1vb32HdMFgGi1B0+aCJeGpDWW2k8h5Cs587s6NrpGdMFKttO0
-	 XLQA0WQDShBcx+2CMaH1fFnIvJPJyTZT3m3TdMzHmiY2r2Y3RfJcL3nl8t1fQFaHEN0kQ
-	 hgj+j6eDaNPVdoJerh2y+Bwmf+IrFXuPYR0NKrw6pQ95kZv2E5qP3XsmsZMML51TmqN0X
-	 7rFA4HN3uEMpzbUi1VD/ClZ2m0kZ2wUuJGM+cTL0HRsEULdUce0vFT/9OQJZdYyPkaXlq
-	 nXEbkAeMzxMa647Vex9qSxdGN/kdV9BOeWcrkZvfWu8CfEx7UzjXRiCQa9tkB+I1qog==
+	bh=b0pgahgf6v9EVx3Hy3oP6wH4yE85d+IftTJnsfkVfiY=;
+	b=b/IeiBU14gkXr3PdEAfoSMl+irNyok8UkR30bU1xQs/NCi80vdXheeo4fVPNHGioMjxV
+	 DNj7CrbjozjvEd9VgPunFRUBW0miz1yUHLCRrrFqAoTG61q0MnPIJ0hQk6CTTdMyACvty
+	 VlSxQaYDq1n944V2HcojfJvNeHbL1lvP5J1ek78J3udY5QLmmIaSgmBeMvRl+XZD911lI
+	 NNDfzUKmmarvPI2hMoQ1srRHFGMAyDN0jcAtQKu9iOzDZedKfkL1hrIcZ8KtxZbdgJiFb
+	 yhgNM3j/mP1ivFCeSBYvyUu8sb/z0Jvt+IhOkEwtPsxaDk4t7cfJE3sTSqGN28QmaLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ku/ZkAHx";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuZy5LWO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD84606A325;
-	Sun, 20 Dec 2026 15:48:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B84606A31A;
+	Sun, 20 Dec 2026 15:49:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ku/ZkAHx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2129A1F000D9;
-	Sun, 20 Dec 2026 15:48:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuZy5LWO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C4BD1F000D9;
+	Sun, 20 Dec 2026 15:49:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797781730;
-	bh=0u4jFDel+1X3hS5chQFb6K8WLzWrcKc2h2invbPzKwc=;
+	s=k20260515; t=1797781774;
+	bh=b0pgahgf6v9EVx3Hy3oP6wH4yE85d+IftTJnsfkVfiY=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Ku/ZkAHxXdYPxLXY0o85Y9lr05r73s7B1yiE/DYz5OL+TN/Uz+PFvWv2wHcjxb8by
-	 o655Xlywg8m/lCarqnV3RiFN48flylyvsPQ1gMQ4SIN8hTlCi1xrI17TPq7CH+QTBr
-	 JRpJttqp+l5edxIbHJl2CicN9cYRa8Odhza5ghA5lxhT7OQLG4DqPwI2s3VyjXalFx
-	 s+vXFIxY5p8BVr096wmhUgXtj0y9aOI+66X7rNVHwACMZeg5KFIOybdjIbVSRkAF6n
-	 I/aWQCtoJkbOOGwZbS8kwNLPND928b8HKHkf6yX6sRfJ7Rb9SbPnt1YrPYMJDXsO7T
-	 l3Ymm6qCuaJ3g==
-Date: Sun, 20 Dec 2026 07:48:49 -0800
+	b=LuZy5LWOOul3+j8f+Dc7gW26swKuUD57eURZqHWsm4W0zwwSX6Y81ZBLEk865uh1C
+	 pKzq8WmFkdP1T7V9fJVkTMFehar/zwyqE+B3B4vk1dZ7ecAKMNLbxT0ndDbqpyBk1J
+	 IlhyvKLokOoujI6o4RVeqM20JFzY3aVP/PyQfTUwe0VusIVEjHtAUAI+Gt+2kVba6W
+	 389FcTVhqb8kZelNAo4MBmI9vtKXBMc0BLsf1dl+xK9WHGaRdUIzyVUULAmnveTiSS
+	 21EDQJXNO5FnuogbnxWWFbAi/lzHzQCmcn91bw68WAQl1E/Jfmu3Nkx9gy9URcZrOU
+	 hTeaN9ff7TyiA==
+Date: Sun, 20 Dec 2026 07:49:33 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Qiliang Yuan <qiliang.yuan@linux.dev>
-Cc: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next] bonding: use synchronize_net() when unlinking
- a slave
-Message-ID: <20261220074849.3448446b@kernel.org>
-In-Reply-To: <20261218-feat-bond-release-sync-net-v1-1-408d14d4ab7c@linux.dev>
-References: <20261218-feat-bond-release-sync-net-v1-1-408d14d4ab7c@linux.dev>
+To: Julius Bairaktaris <julius@bairaktaris.de>
+Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
+ netdev@vger.kernel.org, bridge@lists.linux.dev, "David S . Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman
+ <horms@kernel.org>, Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel
+ <idosch@nvidia.com>, Alvin =?UTF-8?B?xaBpcHJhZ2E=?=
+ <alvin.sipraga@analog.com>, Florian Fainelli <f.fainelli@gmail.com>,
+ Florian Fainelli <florian.fainelli@broadcom.com>, Tobias Waldekranz
+ <tobias@waldekranz.com>, Linus Walleij <linusw@kernel.org>, Pawel Dembicki
+ <paweldembicki@gmail.com>
+Subject: Re: [PATCH net-next v5 0/4] net: dsa: FDB events and tagging after
+ a port left its bridge
+Message-ID: <20261220074933.34f7e43b@kernel.org>
+In-Reply-To: <20261218091219.1546567-1-julius@bairaktaris.de>
+References: <20261218091219.1546567-1-julius@bairaktaris.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,11 +70,19 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 18 Dec 2026 03:37:32 -0500 Qiliang Yuan wrote:
-> Subject: [PATCH net-next] bonding: use synchronize_net() when unlinking a slave
+On Fri, 18 Dec 2026 10:12:15 +0100 Julius Bairaktaris wrote:
+> Patch 1 drops the FDB events still queued when a port has left its
+> bridge, and frees the bridge only after its lockless readers are done.
+> Patch 2 holds the device that a queued FDB event reports to. Patch 3
+> grants TX forwarding offload only for a bridge that has a number, as
+> DSA did until the grant moved into .port_bridge_join(). Patch 4 makes
+> the taggers forward a marked frame on behalf of the bridge only while
+> the port is in a bridge that has a number; it relies on the grace
+> period that patch 1 adds before the bridge is freed, and on patch 3 for
+> the frames the bridge marks. Patches 1 and 2 change the same exit of
+> dsa_user_switchdev_event_work(), so they go together.
 
-Could you add a sentence on how this problem/optimization opportunity
-was discovered to the commit msg? Please repost after the merge window
-(after January 4th).
+net-next has closed and this did not make the cut, please repost after
+net-next reopens (second week of January).
 -- 
-pw-bot: cr
+pw-bot: defer
