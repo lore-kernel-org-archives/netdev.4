@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797734409;
-	b=4jXCRbDjY3v/CifSRj/1449LFFQx5WWrBp2WHI+9hZp/JhQKmv5IGFOJLr1YJet6QJ4N
-	 ZoLrnGk2MMciPNyab6y9lXNgJitrQCIImyzz63c4Bvth80oBCTdXWseijjrvYaHhVTUFu
-	 drupXbYkTTW8QQtOl9eHI4EQ511Wqm5lpb6ZRuhRSMW3CbW7DGeg3FkFdsof6JMqK2rb/
-	 oNh22fviKnXV2cfsXEfi/f3rbM4DpGmN30UqDWzQpDNTwizhEOfqpyvh3o+g5iAx0bv3i
-	 lefOnkLIzTYNSCcxEm3GyRexqawNsB/pw6RMZTlorg/hFo14sRLgn0y43R5nVZt1ntw==
+	t=1797734411;
+	b=Uv7nKmWyi34HAA1aM1yAOuo6oQdKHQ2AoWZj5iAbbbWsaFyXjo2MgBB0aZK26tKrtdBS
+	 OYCNIZbjQovVTn41gslNzq+iaQupmyQ8QkgYrUn89vN8CzOhtK6NIphYjxL4ZWaC2x147
+	 7PSZYf/pyBF60zzz7g/zrnKpL4DoxYQG3PHEAfnIqF2imOu1pQUJhCUltaZLbo5aeAnen
+	 Iz/FO0wOWNmR7gsAjnr+xgtAZ4IXBVM20djgjmXzkUtRMJ7PcndJAkgG6n9iSf3BtfcWH
+	 DJGdD855PavKFMd+K75KxeSP/W0HNWxI6dCN3knHatHvMHqkZzeTnBxIqbB0LfTHPvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797734409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797734411;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=TllfzNSkWJul+X8bkw4Cy6tv/q2k4SJfs572pLS3s4o=;
-	b=inQUTW4xdSFkq7fi2kcKwx2B9f9bHH66P7ZvV+izord20b+fBZ2MTpMFTj7R7fajQ/fN
-	 OdJb8nkSTLQBacTJhT2KMrWDCp4ofYR8s8GzQ6QyvBxPIRjJQ9Jg0R9/y6aK7OP9h6Dy6
-	 fsjSQHYG6D/VJC/5Qu0PV4bN2yTUgRFuno65PXbYh966yanrDXf6ybgERi6ReMUCCrtKM
-	 KPRMhC0E2RDYi6qEDVM/4zBmfkFsmZ+tfXC2+kIFGSuOQbcnOm7FyvocBzTPkuO2Kbe8Y
-	 TJqaVuAQCNxHhWeHuUd+e9jB5oGkRsAizTozGgmoYDhDHETddl3l96vsvoS2mOmpuWg==
+	bh=F3bZy9cIHs4i0nM9wfiC6gL7o8ubPU1JJieGBwLUrec=;
+	b=m00aXNHc9Rf3RdXtiES2hK9M7UTNWEzwdB7/fkIzBCJCVgGsuBB7gZLewyuNMVMENJUD
+	 fPd7Y5GO9QHgVCF2IO0rZ6YpcJyE5pqjYa6FLZ2ZD8Bja4Z3TjURYSWdanY825Fxjkh2X
+	 X4vrt56SWeNA3WBTt3nWP+19FcW/8fXl3E2A3rTGQnwNmNZ9anIGpvdjBgQ/y4NX6stvY
+	 yPn0n0z1r0rUiWa7NqYJNmQYmXu28scNNjRP3qJ/PtwLZ/KFMIfwmvj3N3s+tJzeB6OLT
+	 32YpXmt6SfbpPd1PkVPa+gAXP1C0WatjoAIQnm1NiwHiVjs/16TJTi/i2gZ2cdHl3kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7htF2t2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMQf8BZx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB7EE606A31A;
-	Sun, 20 Dec 2026 02:40:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF09A606A31A
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 02:40:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7htF2t2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B49B11F000D9;
-	Sun, 20 Dec 2026 02:40:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMQf8BZx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EB801F000D9;
+	Sun, 20 Dec 2026 02:40:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797734409;
-	bh=TllfzNSkWJul+X8bkw4Cy6tv/q2k4SJfs572pLS3s4o=;
+	s=k20260515; t=1797734411;
+	bh=F3bZy9cIHs4i0nM9wfiC6gL7o8ubPU1JJieGBwLUrec=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=L7htF2t2h5RbzBuVS5PnM1P04ZSeVXPEMG/WF2USjqdS1KbVCL7jon/2sdn+hgfgd
-	 zkQY/CjMlQaMTog4aQI3UW3eXM+7Jf0NejIRCDQK7IYxpUH7GKsVMVBttadNuGABx/
-	 u24syXfy8iLwsBT9fLEryzHsBehCDQQGWlfA6SCVkezxQasogijhqPfVeGc8POGMQr
-	 n8k50xS1nRFWGBYBYiURKTOPCYoFtI8TFpqqJByI/p8oH44Cu81JoxN39KnwZZYaDn
-	 2gW7mkLrllHPdB1c5F4oRmxtxd4UqEHyLq5YAUmMGCZX/5y+9AD2xv26W/FyzFkgxY
-	 xIEJtcpnWfKbg==
+	b=NMQf8BZxj8igyigi3VR47/B4qBlixcL0PkQrUPUcqtgxuYZwMgLUxpMWb6I1LyfcC
+	 5AE1Jx5Pycy4nuysDEp0HJhJP5fBBxFyyZMng+yQVckosWMVsArT7cmEHOmoxgMsbi
+	 xFCG6OBS5cL6RvAejdNLzFiz046csUUoK5wo8HMUaE8IeMgzwZiLKFDIMZC+mNqtJ9
+	 /t2YLXjlq+3kzkwHaJMjMV3uFt3DE/dl7pMOncumc4Nrxeio1WxeBe7ISGZGoaybGK
+	 e00/EIxSTxSleuajN4fYH8PRATbacpVYXY29KzmNKKRq3CoRE8eCaR76KgAm3B+7Hf
+	 uG6VdWKLqOF8w==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACC7739D5FE6;
-	Sun, 20 Dec 2026 02:40:09 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32C8439D5FE6;
+	Sun, 20 Dec 2026 02:40:11 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,43 +54,36 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2] bridge: match the leaving host when
- shortening
- the group timer
+Subject: Re: [PATCH net-next] net: altera: Don't leak priv->rx_ring in
+ free_skbufs()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179773440828.2583897.7718193221672216422.git-patchwork-notify@kernel.org>
-Date: Sun, 20 Dec 2026 02:40:08 +0000
-References: <20261218-bridge-m2u-leave-v2-1-2e00a0a3a84f@gmail.com>
-In-Reply-To: <20261218-bridge-m2u-leave-v2-1-2e00a0a3a84f@gmail.com>
-To: huanglicheng <a2071264258@gmail.com>
-Cc: razor@blackwall.org, idosch@nvidia.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, bridge@lists.linux.dev, netdev@vger.kernel.org
+ <179773440983.2583897.2291444881783689202.git-patchwork-notify@kernel.org>
+Date: Sun, 20 Dec 2026 02:40:09 +0000
+References: <20261217144423.28133-1-tklauser@distanz.ch>
+In-Reply-To: <20261217144423.28133-1-tklauser@distanz.ch>
+To: Tobias Klauser <tklauser@distanz.ch>
+Cc: boon.khai.ng@altera.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Fri, 18 Dec 2026 15:33:32 +0800 you wrote:
-> From: huanglicheng <a2071264258@gmail.com>
+On Thu, 17 Dec 2026 15:44:23 +0100 you wrote:
+> Free priv->rx_ring in free_skbufs() along with priv->tx_ring. Otherwise,
+> each interface shutdown causes a leak of priv->rx_ring.
 > 
-> With multicast-to-unicast enabled, a bridge can maintain multiple port
-> groups for the same multicast group and port, distinguished by source
-> MAC address.
-> 
-> The final loop in br_multicast_leave_group() only compares the port before
-> shortening a port group's timer. Unlike the preceding loop, it does not
-> use br_port_group_equal(). A Leave from one host can therefore shorten
-> an unrelated host's timer to the last-member interval. Without another
-> report, that unrelated host loses its membership prematurely.
-> 
-> [...]
+> Signed-off-by: Tobias Klauser <tklauser@distanz.ch>
+> ---
+>  drivers/net/ethernet/altera/altera_tse_main.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 
 Here is the summary with links:
-  - [net-next,v2] bridge: match the leaving host when shortening the group timer
-    https://git.kernel.org/netdev/net-next/c/37637ba8d441
+  - [net-next] net: altera: Don't leak priv->rx_ring in free_skbufs()
+    https://git.kernel.org/netdev/net-next/c/6b19e0f7c44c
 
 You are awesome, thank you!
 -- 
