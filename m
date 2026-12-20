@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727358;
-	b=nlD4G4pLOj/3o0BQoMJXuHECNR7TZeT55XHHL5ROPINVSfCN1XXyTTaWqsVa+O/ZXjU8
-	 /BKQ6xapgK/TxAgEJXbNOb+iwZ5GXObyBY1GxkzUbzYwRw3VSVjee+MixZ9wubsPwdUGI
-	 tz8IgVcvi4hdqjrs8I3Tnl5Q0QAHxqmkyLp835mw4JRqmYLvzDvfcC9owpeeStKIvCI0E
-	 x9wqBYdKU6YsN1/nFbxOsNwKurln3FbR3gGMDJmU6/5FlIBEviYTGazR+1rRlEzVpQeuz
-	 n53SHduVz9CUyqqF2Bs+YSudUZYKngSTlPVEIe1DkYMhAF2HYJGZmez02XwFszFg4ww==
+	t=1797727384;
+	b=jlQ1zZ4V4IuKCdZ3fQiW3LOnL/K/dxSxgVr6UGOHc86rffyq1UKEj3uyD/r2et+IOu80
+	 UKTRXgMDM7WtMbweJWlcJyCceeYDaM7jOn7ME527JM+HrYCOnFV+7nl0FF7TKwJPZoXnw
+	 FnrlMLo4GEwL/Ih8odlugIsqFjTNkBuWCdRV8uYsNOFNnL0gKpTYmmrBE66gDV/xRZkAy
+	 qk3DUaPR/Zn2Tj01GSFdU5SNrUZcj9W7JSsNLUGw9fjBUq1R/+qXaXxd/H8iKLB7IBPsA
+	 OPZ2/D2isjl8C/mTigqXHGM0R5a4cZUBODILFl+N9iydBMsLByzM4jr9ix2D1i/2jzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727358;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727384;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=0pWzqoGe7l1hs6MhcPWUUIAmy2mcyujDDF7BLoVlMZ0=;
-	b=01qc2n9gFA0vmo4jo7kKnokzk1RXAhQqqXZ4yigLYl4Lp5f/kVtYYSZpJ8TXjbhQ5lov
-	 /1LeqFtnpI0jLerhg4J3VhJaB0I86+UzPYY4I4bpvyRzurXq4RcaDp4hb/LE4vDqqYtiF
-	 cjDbdjAEOSlXgwKG+iUvHqXIbF00jlwdWX5SYtNfK63safnspa9k6WqLVMlRoEQxNxVJg
-	 gf+K7GTQrW6X0VX3rRI71m9fnQlBTxqHxr7xk3QhvzRADCR0hm+ZOMQ7KizdgiwtpPA/Q
-	 Fbecr8bz1H1YGnocQGMUkSO9KP91PFgJCpNuGhS46An+ZVFBomz2/R0v3J5HmnaUICw==
+	bh=o2SHM6TWDyS5pUnh+tXgPSG8ItRe90v5NZMP0LaFvtM=;
+	b=chP4I2lvcq5NSMdZ9gjxCTxeKw9Xgep8/iTAC1CSDMCx2Hq5jMLFdmky/t6wO7V4F7eG
+	 8qQcgb8Rei3QjKe0yGYgrPTfENnGnImCw3LFYc4gxp1ZisSCyUvkYMwq97oTf+FSbB1h1
+	 97RuSi8jDTHNlUKQZJTQrZPmPROwfG40hkn5FsVd3lmKxlvsdzMa1yDjsydp2LAGSbJzP
+	 GKSrbFK7ID/At4rQnD8W6WnYgbEyBjqv8C7CqaWu32wqxOoBVmOHViNycDRUanK823fNy
+	 +GjBaO+abdxLFfY5exRphpf5bTt+WB6Hmf5C5qe5Su1UhtAVmpFj/OSPtdxuL1PLesg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYLkiv1L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZMv0Vmu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C8C0606A332
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:42:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF9A606A32F;
+	Sun, 20 Dec 2026 00:43:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYLkiv1L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40FA11F000DA;
-	Sun, 20 Dec 2026 00:42:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZMv0Vmu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 887B81F000D9;
+	Sun, 20 Dec 2026 00:43:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727357;
-	bh=0pWzqoGe7l1hs6MhcPWUUIAmy2mcyujDDF7BLoVlMZ0=;
+	s=k20260515; t=1797727384;
+	bh=o2SHM6TWDyS5pUnh+tXgPSG8ItRe90v5NZMP0LaFvtM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HYLkiv1L8rUxLJo6PN5R5KCn+V1Sp6LT2FxMO+5rRpvT5+ZqCX6xjP19zkBa0UiHr
-	 2ZBzdG2DyA7j1vZdtCcJiFroSA9qro52v6XrAMx9Cx0KbsWZqBqv39yhrXt98Yl/f6
-	 yCg4SVUdVQoxAc6aq6d5s38i6r2AlYErJhIMN2udgnm/XYjC9OeKSqRPJPrepWapJa
-	 Im8Mq5SwcZ2RFpuP82PeurLTND1Ue59D9J3YP3V8lHd0xZVwlLJrJFPnYPYX0FOWp0
-	 FhIDbLYS1xn1YCVp2tw1BEYOtr5c/TOp+tzZsuSdp7kGLNIPET5iBAJmf4pyU3Bovw
-	 RRpkI2ZXOSXzQ==
-Subject:
- Re: [PATCH net-next V6] net: dsa: b53: prefer CPU port 8 when available
+	b=UZMv0Vmu/nSeWkv2Ls9bPSynLrekkPwiyjjZYTs3vlCQIUXCGDUJh2jKOtAlFac5U
+	 khtanaNxNqwKImDKw244ZsVCru0V7+RK5EGWGE5Tu97ufblz+ssQAKxYoGQVpvoTz4
+	 ocy3Tp5o6hqfZErH6TvTUtwanOjkcATRvR3hmPWdZ6Wwd+IvtAzZB/U33WA9t+DH5m
+	 SIsFJ7CW4EyBHWsTyIGibm3EPgMO8L5hLrr3SY3QLtuRc5XYz1WFLoDi3VAOqajGvg
+	 So0PqCpG9PFhz0X6+b231fm6smy18nY9b74gg4ed5uO61H+2h1NFPGRBde1IwvHE+L
+	 pruWwZ6UAgOqg==
+Subject: Re: [PATCH net-next v9 1/2] arp: Add arp_no_learn_l2_multicast sysctl
 From: netdev-bot+sashiko@kernel.org
-To: zajec5@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, andrew@lunn.ch, olteanv@gmail.com,
- florian.fainelli@broadcom.com, jonas.gorski@gmail.com, netdev@vger.kernel.org,
- rosenp@gmail.com, rafal@milecki.pl
-Date: Sun, 20 Dec 2026 00:42:36 +0000
-Message-ID: <179772735681.3147.7453754547022427255@kernel.org>
-In-Reply-To: <20261216125615.11734-1-zajec5@gmail.com>
-References: <20261216125615.11734-1-zajec5@gmail.com>
-X-sashiko-severity: Medium
+To: starchang@google.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ dsahern@kernel.org, idosch@nvidia.com, andrew+netdev@lunn.ch, ja@ssi.bg,
+ donald.hunter@gmail.com, corbet@lwn.net, rdunlap@infradead.org,
+ skhan@linuxfoundation.org, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 20 Dec 2026 00:43:03 +0000
+Message-ID: <179772738313.3147.1720265183835911379@kernel.org>
+In-Reply-To: <20261217063105.1117356-2-starchang@google.com>
+References: <20261217063105.1117356-2-starchang@google.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,77 +66,84 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch makes b53_preferred_default_local_cpu_port()
-  (drivers/net/dsa/b53/b53_common.c:761) return port 8 whenever port 8…
+- [Low] The new ip-sysctl.rst text for arp_no_learn_l2_multicast says the
+  knob "prevents stations that can send group-addressed frames but not…
 
 --
 
-net: dsa: b53: prefer CPU port 8 when available
+arp: Add arp_no_learn_l2_multicast sysctl
 
-This adds a .preferred_default_local_cpu_port callback to the b53 driver.
-The callback returns port 8 (IMP0) whenever port 8 is configured as a CPU
-port, except on BCM5325/BCM5365. DSA then uses port 8 as the default CPU
-port instead of the lowest-numbered one.
+This adds a per-device IPv4 sysctl, arp_no_learn_l2_multicast. When it is
+set, arp_process() does not create or update neighbour entries from ARP
+packets received in link-layer multicast or broadcast frames. Requests for
+local and proxied addresses are still answered. The goal is to stop
+Hole-196 style ARP cache poisoning by stations that hold the Wi-Fi group
+key.
 
-> This change may affect devices with multiple Ethernet interfaces &
-> multiple CPU ports enabled (like some Northstars). In general, network
-> setup refers to non-CPU switch ports (e.g. "wan", "lan1", "lan2").
-> Setup may need adjusting if it refers CPU-connected Ethernet interface
-> directly (e.g. switching from eth1 to eth0 may be needed).
+> diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
+> index 671011c74e14c..9116f8d89d0f6 100644
+> --- a/Documentation/networking/ip-sysctl.rst
+> +++ b/Documentation/networking/ip-sysctl.rst
+> @@ -2253,6 +2253,34 @@ arp_evict_nocarrier - BOOLEAN
+>
+>  	Default: 1 (enabled)
+>
+> +arp_no_learn_l2_multicast - BOOLEAN
+> +	Do not create or update neighbour entries from ARP packets that
+> +	are received in link-layer multicast or broadcast frames.
+> +	ARP requests for local and proxied addresses are still answered,
+> +	and neighbours are still learned from ARP packets received in
+> +	unicast frames, such as replies to our own requests.
+> +
+> +	This prevents stations that can send group-addressed frames but
+> +	not unicast frames to this host from changing its neighbour
+> +	entries, e.g. on Wi-Fi networks with client isolation, where all
+> +	stations share the group key. It does not protect against ARP
+> +	sent in unicast frames.
 
-[Severity: Medium]
-Is this description of the impact complete?
+[Severity: Low]
+Is this paragraph broader than the code? It says the knob stops these
+stations "from changing its neighbour entries". The only limitation it
+lists is ARP sent in unicast frames.
 
-b53_preferred_default_local_cpu_port() now returns port 8, so
-dsa_tree_setup_cpu_ports() in net/dsa/dsa.c skips every other local CPU
-port:
+The patch only gates the IPv4 ARP path in arp_process(). On a dual-stack
+host, a station with the group key can still send a group-addressed
+Neighbor Solicitation. The NS would be sent to the victim's solicited-node
+address, with target set to the victim's address, saddr set to the
+router's link-local address, and an SLLAO carrying the attacker's MAC.
+ndisc_recv_ns() in net/ipv6/ndisc.c would then do:
 
-    preferred_cpu_dp = dsa_switch_preferred_default_local_cpu_port(cpu_dp->ds);
-    if (preferred_cpu_dp && preferred_cpu_dp != cpu_dp)
-        continue;
+    neigh = ipv6_neigh_lookup(dev, saddr);
+    if (!neigh && (!inc || lladdr || !dev->addr_len)) {
+        neigh = ipv6_neigh_create(dev, saddr);
+    ...
+    if (neigh)
+        ndisc_update(dev, neigh, lladdr, NUD_STALE,
+                     NEIGH_UPDATE_F_WEAK_OVERRIDE|
+                     NEIGH_UPDATE_F_OVERRIDE,
+                     NDISC_NEIGHBOUR_SOLICITATION, &ndopts);
 
-On any board whose DT keeps both port 5 and port 8 enabled, all user ports
-then move to the port 8 conduit.
+Nothing on that path checks skb->pkt_type, so the router's nd_tbl entry
+can still be overridden.
 
-The eth1 to eth0 example seems to match BCM53573/BCM47189, not Northstar.
-bcm53573.dtsi connects port@5 to gmac1 and port@8 to gmac0, and
-bcm47189-tenda-ac9.dts keeps both ports enabled.
+Leaving IPv6 out seems like a reasonable scope choice for an arp_ knob.
+Could the text say "IPv4 (ARP) neighbour entries" instead? It could also
+note that IPv6 neighbour discovery, such as multicast NS with SLLAO, is
+not covered by this setting.
 
-On the affected Northstar boards the move looks like gmac0 to gmac2.
-bcm-ns.dtsi connects port@5 to gmac0, port@7 to gmac1 and port@8 to gmac2.
-bcm47094-asus-rt-ac3100.dtsi, which the RT-AC3100 and RT-AC88U boards
-include, labels all three ports "cpu".
+> +
+> +	Note that with this set, gratuitous ARP and other broadcast ARP
+> +	replies no longer update existing entries or resolve pending
+> +	ones, and broadcast requests neither add nor update an entry for
+> +	their sender, so traffic to it may need its own ARP resolution.
 
-The message also leaves out that user port MAC addresses can change.
-dsa_user_create() in net/dsa/user.c does:
-
-    if (!is_zero_ether_addr(port->mac))
-        eth_hw_addr_set(user_dev, port->mac);
-    else
-        eth_hw_addr_inherit(user_dev, conduit);
-
-On RT-AC3100, gmac0, gmac1 and gmac2 get &et0macaddr 0, 1 and 2. Only the
-wan port has its own MAC, so lan1-lan4 would change from the gmac0 MAC to
-the gmac2 MAC.
-
-On Tenda AC9, wan and lan1-lan4 have no DT MAC. They would change from the
-gmac1 MAC to the gmac0 MAC.
-
-Could the commit message list the affected SoCs, including BCM53573? It
-could also give the actual conduit changes and mention that user port MAC
-addresses change, since DHCP reservations or MAC-based firewall rules may
-depend on them.
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216125615.11734-1-zajec5%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217063105.1117356-1-starchang%40google.com
