@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728120;
-	b=S8WmXHLdsIwATIQA5eOVgP45xfk3geGeLaWx3PM1+qCqZgub+y9DxHC8siH9gvWNyTU5
-	 bVQiaLglowjd3gafkyDlrxzKc6n9eEip/ltKxN2ype9ewOg5bb/8fohLex/4uBjX7kSmH
-	 Xy7VKa8qxEKcdv1hF+wn35sfTT2g/Cy487eYL/EC3NZ2rPJMzvY+Ne1hy820cTDGH6Ex1
-	 3qYllGBP4+DgUxJFnpgjxjhlHDCd5EidSCF3IMhB3Zhl3KZa3LEb3ajRSjdjgR2RwT+8+
-	 R/ACwrJo+P5SdUQJDBgTfqvt4AWrJXRdLNpERhHgPhve7nXeZY7uVjh0AGJIzpcenwA==
+	t=1797728145;
+	b=L7oeIa11EXvI7UejbT0HKCyZ9Q/QajpyKzT33Up2egK51BTh7kZnqZZiXoU+03S8xWbx
+	 IyeupvpwHP2f9ZRlPxk521JLOxbb2m7aDg8/Fo+o/B4GZVOPn55w5qy8afMisDpGMEJxi
+	 97WbCjVO9sZmzZLnXeQyL2OBwcl5wQFI5yW849GB0OgFVF0/dVXcnB3u9Ai84aJtwbhju
+	 977WleM7MALv+YETy/jRM6gZwSNmADIQNP3ezCxKCHTyrU0UqYvUspDNIDaSy4a1xxMGv
+	 awUiHxoX49/jQr/9xkDu6mkYoHlPWWNkLX63xMmRedScpMXKGpLuoPNFFpfNvbBz1Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728145;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=6QvSGpNvYQamhBphJqv4nXvg3QHZDHol21SaCXcqJkA=;
-	b=x7y+QxBcfVrSKohtbIEVZ3OHbjPY6xw2HqK22J23LV2RQYP2Qg02Dal+rBo/Q0qLblPv
-	 0ChI9eea4Wurs43nI5gpW8bsGK0q6XgRG8kk4scgdab+dfzDKh5In2XuxpUyaW8vW9zru
-	 0F2c7EDw8WsWwAQ5UiDQRJKBNvg+rCigRFOJTtbX2etQZcUNjJNuF4gvaovgre00seTJ8
-	 tUTeS8Hc5dBipKulkVFlHBKTK18PIjeHgeio3fxqgsSMTIsGHWXuhJF1ty8uEoODLThTQ
-	 2YhK32PUAgGZlwvOjUKPMfswsYMfDljpUtfTzeQ5ABCC1D2+3NbJECg26IhLOeTB6og==
+	bh=urFkYvqDVs6UceteNaQFXyaQNFtlz+NYZHi+3wZHri8=;
+	b=Q2TOvsM0n3kiir00zYKzy3PiyWqtepRBnqKbBlkFK2oz4ycryori6VS8U3V5Lsfa7tmW
+	 tAiKj7kD/KPikDKwczVN5h8FfDD+hXv4Pw02nPE7SnsCOUKeynzco4l4Ef/axJKaL+xLL
+	 6shvE5mlT2s+xMxuNuA/URqQI2jXpO5T477qfk9PsTSirVdGAy/TsOsvQb9yJW/oHQjbk
+	 qKgtWsfa4Z9Tk7VeRm60V4Va7TbaxJ8mEbyNurZAjMwvnwjZzPIGqoIH99zvlOrh7SXpy
+	 zCmrF+3bW+q4qZ2EL3u2h2fP2Uu5P075W7nvqh7w5x4j6WYRVQB4KaDRyBuh8ziW9bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODRj+aro;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ctxatelv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBAD1606A332;
-	Sun, 20 Dec 2026 00:55:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 073C1606A336;
+	Sun, 20 Dec 2026 00:55:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODRj+aro
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4044A1F000E4;
-	Sun, 20 Dec 2026 00:55:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ctxatelv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1277B1F000DA;
+	Sun, 20 Dec 2026 00:55:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728120;
-	bh=6QvSGpNvYQamhBphJqv4nXvg3QHZDHol21SaCXcqJkA=;
+	s=k20260515; t=1797728144;
+	bh=urFkYvqDVs6UceteNaQFXyaQNFtlz+NYZHi+3wZHri8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ODRj+aroA1YG3Rg8OYoGBzJMQQ1+Lbr7PLrXrXpD00w4UxOViBDKC7Q1uOUgwOk8K
-	 v/wELu2Hi5wmcuAOaOFcbjzOWmpl/u131Y7Uzwx5Kpsh/CRa3EDeLozChua7wggHWM
-	 QJqUygNUHpXQArH+3pWXEvk8ZfJ3ED29VIFgA4e/b4u+7HjPsaTsNIcvdJ1Ou4m+qq
-	 eQ8arj+Nz8LlTvteq1DM2NDnlgtabIAfylseC4wQvJ/DPMgUGkuSl+FnQCdS4odFgq
-	 OZYBX/94oNTBcaHqPv4SxjX72El+E+8TQbZLut+LqnCLg3LLmQeYHBgBIPV4l6m1u1
-	 qXAql2Nquz0Tw==
-Subject: Re: [PATCH net-next v6 05/10] net: stmmac: qcom-ethqos: add
- DLL-bypass for PHY-managed RGMII delays
+	b=Ctxatelv8Et/rO9l7xAZ0lZZxNUDjYeyWiGvNBfMYq5j8ttNIhtBKfMuMKKp51Lva
+	 fKXGN2IrRkUC2nhUeqRqkPsZkEegvfN9gGke5AXnySFWvr8Z+DYbe3jpuceqeiqGKX
+	 QnMng1/bixnd52UDMd1uztwZFLqmqMOqzW30hsdt3VInvvKDKEDKmrV59SeCR63Ke5
+	 FHcs5P78U70LdNjH8fvSxIVyiy10SD5uwwLBPgs1QXn0jVV0x6JUx91ye0ooYQkjqT
+	 kAyFM/0Jid5uFFHbvu47q0vgaH1etyhBlEyZ5aLJM2pnFx0esqHJekxg4ZrxuRejbu
+	 pYfPFRNeH3GWQ==
+Subject:
+ Re: [PATCH net-next v16 3/5] net: xdp: add xdp_buff_shrink_tail() helper
 From: netdev-bot+sashiko@kernel.org
-To: mohd.anwar@oss.qualcomm.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, afd@ti.com, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, richardcochran@gmail.com, andersson@kernel.org,
- konradybcio@kernel.org, alexandre.torgue@foss.st.com, peppe.cavallaro@st.com,
- joabreu@synopsys.com, maxime.chevallier@bootlin.com,
- mcoquelin.stm32@gmail.com, lorenzo.bianconi@oss.qualcomm.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
-Date: Sun, 20 Dec 2026 00:55:18 +0000
-Message-ID: <179772811884.3147.2154164646245175067@kernel.org>
-In-Reply-To: <20261218-shikra_ethernet-v6-5-c0f7e076b0b3@oss.qualcomm.com>
-References: <20261218-shikra_ethernet-v6-5-c0f7e076b0b3@oss.qualcomm.com>
-X-sashiko-severity: Medium
+To: lorenzo.bianconi@oss.qualcomm.com
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, Jose.Abreu@synopsys.com, boon.leong.ong@intel.com,
+ horms@kernel.org, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
+ martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ matthew.gerlach@altera.com, boon.khai.ng@altera.com, linux@armlinux.org.uk,
+ willemb@google.com, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org, nb@tipi-net.de
+Date: Sun, 20 Dec 2026 00:55:42 +0000
+Message-ID: <179772814261.3147.568774575783939206@kernel.org>
+In-Reply-To: <20261218-stmmac-rx-mb-v16-3-7b4c8bcc18c3@oss.qualcomm.com>
+References: <20261218-stmmac-rx-mb-v16-3-7b4c8bcc18c3@oss.qualcomm.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -72,157 +72,108 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] When `phy_managed_delays` is set,
-  `ethqos_fix_mac_speed_rgmii()` (dwmac-qcom-ethqos.c:592-595) returns…
-- [Low] At 100M and 10M, `ethqos_rgmii_bypass_macro_init()` calls
-  `rgmii_setmask(ethqos, RGMII_CONFIG2_RSVD_CONFIG15,…
+- [Low] The concern is that the new exported xdp_buff_shrink_tail() does
+  not document that it may free whole trailing frags through…
+- [Low] The new exported xdp_buff_shrink_tail(struct xdp_buff *xdp, int
+  offset), declared at include/net/xdp.h:404 and defined at…
 
 --
 
-net: stmmac: qcom-ethqos: add DLL-bypass for PHY-managed RGMII delays
+net: xdp: add xdp_buff_shrink_tail() helper
 
-This commit adds a DLL-bypass configuration path for qcom-ethqos platforms
-where the PHY manages the RGMII delays. A new phy_managed_delays driver
-data flag selects the path. It powers down the DLL, selects DDR bypass and
-programs the IO_MACRO for operation without a MAC-added delay. On these
-platforms the link clock is no longer doubled at 100M and 10M.
+This moves the XDP tail-shrink logic out of bpf_xdp_adjust_tail() into
+net/core/xdp.c and renames the frag helpers. It also adds an exported
+xdp_buff_shrink_tail(). The helper takes a positive number of bytes to
+remove and handles linear buffers too, so stmmac can use it to strip the
+FCS from multi-descriptor frames.
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> index f2428f0467bbb..3d91174816398 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-
-[ ... ]
-
-> @@ -515,6 +526,60 @@ static void ethqos_rgmii_macro_init(struct qcom_ethqos *ethqos, int speed)
->  		      RGMII_IO_MACRO_CONFIG);
->  }
->  
-> +static void ethqos_rgmii_bypass_macro_init(struct qcom_ethqos *ethqos,
-> +					   int speed)
-> +{
-> +	rgmii_clrmask(ethqos, RGMII_CONFIG2_TX_TO_RX_LOOPBACK_EN,
-> +		      RGMII_IO_MACRO_CONFIG2);
-> +
-> +	if (speed == SPEED_1000)
-> +		rgmii_setmask(ethqos, RGMII_CONFIG_DDR_MODE, RGMII_IO_MACRO_CONFIG);
-> +	else
-> +		rgmii_clrmask(ethqos, RGMII_CONFIG_DDR_MODE, RGMII_IO_MACRO_CONFIG);
-> +	rgmii_setmask(ethqos, RGMII_CONFIG_BYPASS_TX_ID_EN, RGMII_IO_MACRO_CONFIG);
-> +	rgmii_clrmask(ethqos, RGMII_CONFIG_POS_NEG_DATA_SEL, RGMII_IO_MACRO_CONFIG);
-> +	rgmii_clrmask(ethqos, RGMII_CONFIG_PROG_SWAP, RGMII_IO_MACRO_CONFIG);
-> +
-
-[ ... ]
-
-> +	if (speed == SPEED_1000)
-> +		rgmii_clrmask(ethqos, RGMII_CONFIG2_RSVD_CONFIG15, RGMII_IO_MACRO_CONFIG2);
-> +	else
-> +		rgmii_setmask(ethqos, RGMII_CONFIG2_RSVD_CONFIG15, RGMII_IO_MACRO_CONFIG2);
+> diff --git a/include/net/xdp.h b/include/net/xdp.h
+> index d0269a995b16e..f01fd13e547dc 100644
+> --- a/include/net/xdp.h
+> +++ b/include/net/xdp.h
+> @@ -401,6 +401,9 @@ struct sk_buff *__xdp_build_skb_from_frame(struct xdp_frame *xdpf,
+>  struct sk_buff *xdp_build_skb_from_frame(struct xdp_frame *xdpf,
+>  					 struct net_device *dev);
+>  struct xdp_frame *xdpf_clone(struct xdp_frame *xdpf);
+> +int xdp_buff_shrink_tail(struct xdp_buff *xdp, int offset);
+> +bool xdp_buff_shrink_data(struct xdp_buff *xdp, skb_frag_t *frag,
+> +			  int shrink, bool tail);
 
 [Severity: Low]
-At 100M and 10M, this writes all ones (0xFFFE0000) into bits 31:17 of
-RGMII_IO_MACRO_CONFIG2. The driver defines that field as reserved:
+This is a documentation question rather than a bug. xdp_buff_shrink_tail()
+is now exported for drivers. Should it say somewhere that it can free
+whole trailing frags?
 
-#define RGMII_CONFIG2_RSVD_CONFIG15		GENMASK(31, 17)
+The release happens along this path:
 
-The existing ethqos_rgmii_macro_init() path always clears this field.
-Every POR table also programs RGMII_IO_MACRO_CONFIG2 to 0x00002060, which
-leaves bits 31:17 at zero.
+  xdp_buff_shrink_tail()
+    xdp_frags_shrink_tail()
+      xdp_buff_shrink_data()
+        __xdp_return()
 
-Does the bypass-mode programming guide really require all 15 reserved
-bits to be set? If it calls for a specific encoding rather than 0x7fff,
-this sets unintended bits in RGMII_IO_MACRO_CONFIG2 on every 10/100
-link-up.
+The free method comes from xdp->rxq->mem.type. A driver that still tracks
+one of those pages could free it a second time.
 
-In either case, could this use a named value or a short comment
-explaining the write?
+bpf_xdp_adjust_tail() already releases frags the same way. The stmmac
+caller later in the series also clears buf->page and buf->sec_page after
+handing pages to the xdp_buff. So there doesn't seem to be an in-tree
+problem.
 
-> +
-> +	if (ethqos->data->rgmii_config_loopback_en)
-> +		rgmii_setmask(ethqos, RGMII_CONFIG_LOOPBACK_EN, RGMII_IO_MACRO_CONFIG);
-> +	else
-> +		rgmii_clrmask(ethqos, RGMII_CONFIG_LOOPBACK_EN, RGMII_IO_MACRO_CONFIG);
-> +
-> +	rgmii_setmask(ethqos, RGMII_CONFIG2_RX_PROG_SWAP, RGMII_IO_MACRO_CONFIG2);
-> +}
+Separately, xdp_buff_shrink_data() is declared in this public header but
+is not exported. The header already does the same for xdpf_clone() and
+__xdp_return(), and a modular user would get a modpost error rather than
+fail at runtime.
+
+Is xdp_buff_shrink_data() meant to be called from outside net/core?
 
 [ ... ]
 
-> @@ -524,6 +589,11 @@ static void ethqos_fix_mac_speed_rgmii(void *bsp_priv,
->  	unsigned int i;
->  	u32 val;
->  
-> +	if (ethqos->data->phy_managed_delays) {
-> +		ethqos_configure_rgmii_bypass(ethqos, speed);
-> +		return;
-> +	}
+> diff --git a/net/core/xdp.c b/net/core/xdp.c
+> index 33a6740b411f3..7f9f4cb7dbd30 100644
+> --- a/net/core/xdp.c
+> +++ b/net/core/xdp.c
+> @@ -673,6 +673,95 @@ struct sk_buff *xdp_build_skb_from_buff(const struct xdp_buff *xdp)
 
-[Severity: Medium]
-With this early return, does anything on the bypass path program
-RGMII_CONFIG_INTF_SEL or RGMII_CONFIG_MAX_SPD_PRG_2/_9 in
-RGMII_IO_MACRO_CONFIG?
+[ ... ]
 
-The path is ethqos_fix_mac_speed_rgmii()->ethqos_configure_rgmii_bypass()
-->ethqos_rgmii_bypass_macro_init(), so ethqos_rgmii_macro_init() never
-runs. That function is the only place these fields are written:
+> +int xdp_buff_shrink_tail(struct xdp_buff *xdp, int offset)
+> +{
+> +	if (unlikely(offset < 0))
+> +		return -EINVAL;
 
-ethqos_rgmii_macro_init() {
-    ...
-	/* Select RGMII, write 0 to interface select */
-	rgmii_clrmask(ethqos, RGMII_CONFIG_INTF_SEL, RGMII_IO_MACRO_CONFIG);
-    ...
-	if (speed == SPEED_100)
-		rgmii_updatel(ethqos, RGMII_CONFIG_MAX_SPD_PRG_2,
-			      FIELD_PREP(RGMII_CONFIG_MAX_SPD_PRG_2, 1),
-			      RGMII_IO_MACRO_CONFIG);
-	else if (speed == SPEED_10)
-		rgmii_updatel(ethqos, RGMII_CONFIG_MAX_SPD_PRG_9,
-			      FIELD_PREP(RGMII_CONFIG_MAX_SPD_PRG_9, 19),
-			      RGMII_IO_MACRO_CONFIG);
-    ...
-}
+[Severity: Low]
+This isn't a bug, but could this exported helper have a kernel-doc block?
+Could the parameter also have a name other than offset?
 
-On the bypass path these fields keep whatever value the hardware already
-held. That could be the reset default or a value left by a bootloader or
-earlier software.
+In bpf_xdp_adjust_tail(), offset is a signed delta and a negative value
+means shrink. Here it is a positive number of bytes to remove, and a
+negative value returns -EINVAL. Because of this, bpf_xdp_adjust_tail() has
+to negate it:
 
-INTF_SEL selects the IO macro interface. MAX_SPD_PRG holds
-speed-dependent divider values. Neither looks like one of the retained DLL
-or DDR delay fields the commit message says are outside the timing path.
+	if (offset < 0)
+		return xdp_buff_shrink_tail(xdp, -offset);
 
-The bypass path also changes the 100M/10M link clock to 25/2.5 MHz in
-ethqos_set_clk_tx_rate(), but MAX_SPD_PRG is not reprogrammed to match.
+Only the commit message describes this. Neither the header nor the source
+mentions the sign convention or the rule that at least ETH_HLEN bytes must
+remain.
 
-The commit message says:
+Recent driver-facing helpers in net/core/xdp.c, such as
+xdp_build_skb_from_buff() and xdp_return_frag(), have kernel-doc.
 
-    The bypass programming sequence explicitly configures all fields
-    required for no-MAC-delay operation.
+Would renaming the parameter to len or shrink, and documenting it, help
+driver authors avoid passing a negative value?
 
-Is that accurate given the fields above? If they hold non-default values
-at link-up, could the IO macro end up set for the wrong interface or
-divider, so the link fails or runs with wrong timing at 10/100?
+> +
+> +	if (unlikely(xdp_buff_has_frags(xdp))) /* non-linear xdp buff */
+> +		return xdp_frags_shrink_tail(xdp, offset);
 
-Separately, ethqos_configure_rgmii_bypass() only sets PDN in
-SDCC_HC_REG_DLL_CONFIG and DDR_BYPASS in SDCC_USR_CTL. The other
-DLL_CONFIG, USR_CTL and DDR_CONFIG bits keep their previous values, so
-correctness depends on those bits being outside the timing path, as the
-commit message states.
-
-The platforms that set this flag later in the series (QCS615, Shikra)
-have no POR table, so skipping the POR reset loop makes no difference for
-them. Only the fields that are never written matter here.
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218-shikra_ethernet-v6-0-c0f7e076b0b3%40oss.qualcomm.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218-stmmac-rx-mb-v16-0-7b4c8bcc18c3%40oss.qualcomm.com
