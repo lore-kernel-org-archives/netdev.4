@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797731467;
-	b=lmFH4HnrMiCE34a7dASd/wHWvnYtrSTv3HVNbb/gH5H0tz/JmrwW2C3jQI2VmSKpbskT
-	 No6CUCuA5aF4dH606Sz+9OHpeIRI8gGn01sCDpPS1CZSsF5rIDedeC9ztqX7fss+zA+dr
-	 688BKrSD5Xyz9Eu4GsXo02vQO0AI09pv8qQ14GtuJfTyElmxaNxxcWnhnefUMd3lTd+9q
-	 2b2gctAeEd5B1cFuIolZYhlnsFB7WEv1NKPKWAH4vYU4x3/NKB0z20hSuwySFvGy75ub8
-	 x5gb0bsPPX1ePJyIXPgrlykVMMD4fKK1Ronwqesut4P4awet7SRDkegc6vns7m/uAbQ==
+	t=1797731463;
+	b=4U7bD9aoIGglf13/8Hiu7ZZe1EeskL4zCXhSi2HQV2YO0t5q+w4L2J3mGlwFOH9A6HEa
+	 fwj/7VEjVPFuBEJU/CtCDseHQ79HtQ/Pcg3qJpqd+phiDAWQKARjjsMrGD8nnqOUksDG4
+	 JxKINomlM228jhHyJzqL+86kxYq70yUNrDkpuS+rl2qgIZnkypLr9KXc2S5rdy8nb8azT
+	 roLMoc+jktV4djck3iBLB4NE//fGBRplUfL3ILVf1Su2GN78j4yitqNkmjagxf8fDYcHs
+	 XCq2KgKRjXw2fWbhG4sNH2M+hdgTMfVuB4DAXdYnSJ0LcVnnsg9PJCpvnEoZ2Ptes2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797731467;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797731463;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=kJZ1OXCvuWMrdsyMqlqXD8INTkFL7CS+9hFjzx4vi20=;
-	b=0OpoCST9XdcTyGBXZ3m1yUeAV2N0Jwzlblp0hbdrZVn9/IgPC7rcWdcXe2nCOu//gfX2
-	 JzIY8gXBR2iRohGtThXgTbvlj7fRwfoPSjG4B8TC05/Q0UCY7xL5RepbbDeWOYmpZqt1u
-	 HZj5spPDu3bj35nE+0LF3pRcKIuQ1p5e7rCurskz6NRigqEhfXPNulEmIutGpSwfyqirV
-	 qNUMNmpTQdUX0AM8PAtAKrmM8EK6guLe/spBIzUMMAgoGvumENH9buA567bFpty+LZ6Jl
-	 qGn6HqNFr8onWjV2DQaA3/M2e4ULIxh8+1giEa8ZPZGL3d69noFwTspjjSM9coLC8Dg==
+	bh=2suI/jk7syHW5u6/QaWF1sn4GEfWoiNZA33m2ch9fls=;
+	b=APFYBQ9wEzMtxRP8CCllu+7/n53t77hTeaE9Ew9kEk92KDTjQ0J2Ciq0S2Kf+V82Q18F
+	 XQND9Dq3woG64xylK9GLUS/nBNaLVNswflITZb843wlIsiPJ29f6Z018q63TZzMlG6WRd
+	 DuyANdqbhm7LiTMDliX35ZIjLkzw1FGcEIvHgz6vN/nh2jA0ZN9W4H/dtsg6KXcXfx8Xg
+	 Aikm4P3fbjCqcejD/n+iWGt1X63eITIMHzU5nIP0QSXP1kRbtvS/gupQ3dej48Epw6Wml
+	 VFG8oCRMItNjpWanCkAxlXQcA5jkjA7FyKHDzO7mGLWntRdADnaACeI0Jr0cRa66cCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mjt08tFt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IJqLtseI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30437606A33C;
-	Sun, 20 Dec 2026 01:51:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C60D4606A32F;
+	Sun, 20 Dec 2026 01:51:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mjt08tFt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CCD71F000DB;
-	Sun, 20 Dec 2026 01:51:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IJqLtseI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA5451F000D9;
+	Sun, 20 Dec 2026 01:51:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797731466;
-	bh=kJZ1OXCvuWMrdsyMqlqXD8INTkFL7CS+9hFjzx4vi20=;
+	s=k20260515; t=1797731463;
+	bh=2suI/jk7syHW5u6/QaWF1sn4GEfWoiNZA33m2ch9fls=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Mjt08tFtwGZ60lfFzRpeQpLx5KBDihcvshkZd95T2LxgtIYkAH8kNcxkQPE4+Vat0
-	 B9ouosCn+OXPYtKsCuq6SLbdkuUzBGEZ7WknQ+pa62tg5dG83MmoSSrL+h39tpUgaf
-	 BbzQ3fwgdyU9j+ngee8jmDLGrRQ11GIGc5C8Zcj1/+giTcaX/mEUBNAJ/GOmaofZMJ
-	 xgT3czGem2LuNKeJiEOZTCYFvuTaEXxDJdI0yuskq9j4rdZ9oQuprC/E/Nq88vuH3d
-	 yl3WBRJ24gYkzySF2QKojCO6c6Kh8qNhlcUahltJewiJzEWNkOUEVDjnI3trUdi8f1
-	 H+QVJ3yYJ54VA==
-Subject: Re: [PATCH net-next 11/14] netfilter: nft_ct: validate hook and
- priority for ct zone set
+	b=IJqLtseILuL6SHhIm280Q8YkKy2D0xzywyb7r+dtaPR1ks1cWAEn7EhP69LyK0ChE
+	 378hacMeVHHQnK4oDbU0WOBwEKEuOD4CtflWHhzy7yHk+otsXEHMspzE7FHQdzUFZ3
+	 MeqUfTuvrS66XrM692epMZv/s/I8ZrQVtf7ZgssM0o1QjMDXcKVcgGxnOf7lIPfUIC
+	 O2wRVKMGV/OFr//WHvqICEyRHjWfdwWaJQn1Z7as1cidr394m+6YnJaUqVAhZLqHAJ
+	 PSPCjrYm74MfvmMH6N7ER0U7PHze1bJciv+ESHjBj17W3nFrTCeKjcawyLjGx3Jc3F
+	 A+s9hv5zOzPXQ==
+Subject: Re: [PATCH net-next 01/14] netfilter: conntrack: prevent
+ nf_conntrack_buckets race condition
 From: netdev-bot+sashiko@kernel.org
 To: pablo@netfilter.org
 Cc: netfilter-devel@vger.kernel.org, davem@davemloft.net,
  netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
  edumazet@kernel.org, horms@kernel.org, fw@strlen.de, ja@ssi.bg
-Date: Sun, 20 Dec 2026 01:51:05 +0000
-Message-ID: <179773146580.3147.12397989241403769720@kernel.org>
-In-Reply-To: <20261219010440.3670534-12-pablo@netfilter.org>
-References: <20261219010440.3670534-12-pablo@netfilter.org>
-X-sashiko-severity: Medium
+Date: Sun, 20 Dec 2026 01:51:02 +0000
+Message-ID: <179773146239.3147.14565795624238874415@kernel.org>
+In-Reply-To: <20261219010440.3670534-2-pablo@netfilter.org>
+References: <20261219010440.3670534-2-pablo@netfilter.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,144 +64,73 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The new nft_ct_set_zone_validate() in net/netfilter/nft_ct.c
-  makes the kernel reject 'ct zone set' rulesets that load today.
+- [Low] The commit message ("netfilter: conntrack: prevent
+  nf_conntrack_buckets race condition") is accurate but leaves out two…
 
 --
 
-netfilter: nft_ct: validate hook and priority for ct zone set
+netfilter: conntrack: prevent nf_conntrack_buckets race condition
 
-This adds a .validate callback for the "ct zone set" expression. The
-callback limits the expression to prerouting/output base chains
-(prerouting only for bridge) with a priority before conntrack, and
-rejects NAT chains and families other than ip, ip6, inet and bridge. The
-patch carries Fixes: edee4f1e9245 ("netfilter: nft_ct: add zone id set
-support").
+This commit removes the global nf_conntrack_htable_size_user scratch
+variable that the nf_conntrack_buckets sysctl handler used. In its place
+the handler uses a stack copy of the ctl_table that points at a local
+variable. Serialization of concurrent resizes is left to
+nf_conntrack_hash_resize().
 
-> diff --git a/net/netfilter/nft_ct.c b/net/netfilter/nft_ct.c
-> index 5a8db55920364..7a1661a2189c6 100644
-> --- a/net/netfilter/nft_ct.c
-> +++ b/net/netfilter/nft_ct.c
+> While this sysctl is only writable from the initial network namespace,
+> the race can trigger if a monitoring daemon reads the sysctl while an
+> administrator or orchestrator is writing to it.
 
-[ ... ]
+[Severity: Low]
+The code change looks correct. Could the commit message say more
+precisely who can trigger the race and what happens when it fires?
 
-> @@ -755,6 +756,46 @@ static const struct nft_expr_ops nft_ct_set_ops = {
->  };
->  
->  #ifdef CONFIG_NF_CONNTRACK_ZONES
-> +static int nft_ct_set_zone_validate(const struct nft_ctx *ctx,
-> +				    const struct nft_expr *expr)
-> +{
-> +	unsigned int hooks;
-> +	int err;
-> +
+Before this patch, every access went through nf_conntrack_hash_sysctl().
+It stored to the global before calling proc_dointvec(), even when write
+was 0:
 
-[ ... ]
+    /* module_param hashsize could have changed value */
+    nf_conntrack_htable_size_user = nf_conntrack_htable_size;
 
-> +	switch (ctx->family) {
-> +	case NFPROTO_IPV4:
-> +	case NFPROTO_IPV6:
-> +	case NFPROTO_INET:
-> +		hooks = (1 << NF_INET_PRE_ROUTING) | (1 << NF_INET_LOCAL_OUT);
-> +		break;
-> +	case NFPROTO_BRIDGE:
-> +		hooks = (1 << NF_INET_PRE_ROUTING);
-> +		break;
-> +	default:
-> +		return -EOPNOTSUPP;
-> +	}
-> +
-> +	err = nft_chain_validate_hooks(ctx->chain, hooks);
-> +	if (err)
-> +		return err;
-> +
-> +	if (nft_is_base_chain(ctx->chain)) {
-> +		const struct nft_base_chain *basechain = nft_base_chain(ctx->chain);
-> +
-> +		if (basechain->type->type == NFT_CHAIN_T_NAT ||
-> +		    basechain->ops.priority >= NF_IP_PRI_CONNTRACK)
-> +			return -EOPNOTSUPP;
-> +	}
+    ret = proc_dointvec(table, write, buffer, lenp, ppos);
 
-[Severity: Medium]
+nf_conntrack_standalone_init_sysctl() kmemdup()s nf_ct_sysctl_table for
+each netns. For non-init namespaces it only changes the mode:
 
-Will nft_ct_set_zone_validate() reject rulesets that work reliably today?
-The patch has a Fixes: tag, so it will likely be backported to stable.
-Two cases look affected.
-
-The first case is inet ingress. For NFPROTO_INET the hook mask does not
-include NF_INET_INGRESS. A chain like this one:
-
-  table inet t {
-    chain c {
-      type filter hook ingress device X priority P;
-      ct zone set 1;
+    if (!net_eq(&init_net, net)) {
+        ...
+        table[NF_SYSCTL_CT_BUCKETS].mode = 0444;
     }
-  }
 
-now fails in nft_chain_validate_hooks() with -EOPNOTSUPP. Before this
-patch, nft_ct_set_init()->nf_ct_netns_get(net, NFPROTO_INET) succeeded
-and the rule loaded.
+The .data pointer was never repointed, so every netns shared the same
+global. Any user who can read /proc/sys/net/netfilter/nf_conntrack_buckets
+could overwrite a root writer's parsed value, not just a monitoring
+daemon. That covers init_net (0644) and every other netns (0444).
 
-The commit message says:
+When that happens, nf_conntrack_hash_resize() gets the current table
+size. nf_ct_alloc_hashtable() leaves that size unchanged, so this branch
+is taken:
 
-  "Such rulesets were accepted before, but only worked as a side effect
-   of hook ordering."
+    if (old_size == hashsize) {
+        mutex_unlock(&nf_conntrack_mutex);
+        kvfree(hash);
+        return 0;
+    }
 
-Is that accurate? Inet ingress runs from the netdev ingress path. That
-path always comes before ip_rcv() and the PRE_ROUTING hooks.
+The requested resize is then dropped without notice, and write() still
+returns success. Two concurrent writers could also end up resizing to
+each other's value.
 
-So the template that nft_ct_set_zone_eval() attaches always reaches the
-defrag hook at -400. There, nf_ct_defrag_user() reads the zone from it:
-
-  zone_id = nf_ct_zone_id(nf_ct_zone(ct), CTINFO2DIR(ctinfo));
-
-The template then also reaches nf_conntrack_in(). This order is fixed by
-the packet path, so these setups seem to work every time.
-
-The second case is a priority of exactly NF_IP_PRI_CONNTRACK (-200). For
-the bridge family, -200 is NF_BR_PRI_FILTER_BRIDGED, i.e. "priority
-filter". Bridge conntrack prerouting is registered at the same priority
-in nf_ct_bridge_hook_ops:
-
-  .priority	= NF_IP_PRI_CONNTRACK,
-
-nf_hook_entries_grow() places a newly registered hook in front of
-existing hooks with the same priority:
-
-  if (inserted || reg->priority > orig_ops[i]->priority) {
-
-On a first load, nf_tables_addchain() registers the chain hook before
-the rule's init registers the bridge conntrack hooks. Conntrack then runs
-first and the rule has no effect.
-
-Bridge conntrack may already be registered, for example on a ruleset
-reload while the old rules still hold the netns reference. In that case
-the new chain goes first and the rule takes effect. The new check rejects
-these configurations too, and the commit message does not mention them.
-
-An nft batch is atomic, so one rejected "ct zone set" rule stops the
-whole ruleset from loading. After a stable update, could a host come up
-without its firewall, where before the worst case was a rule that
-silently did nothing?
-
-Separately, ingress is not the only placement where defrag sees the
-zone. Prerouting/output chains below -400 (like iptable_raw's
-raw_before_defrag) are still accepted, and they also run before defrag.
-
-Could NF_INET_INGRESS stay allowed for inet? If not, could the commit
-message mention the rejected cases, given the stable backport?
+Could the message state that unprivileged readers in any network
+namespace could trigger this? It would also help to say that the result
+is a lost resize that still reports success. Both facts would help stable
+and security backporters.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219010440.3670534-2-pablo%40netfilter.org
