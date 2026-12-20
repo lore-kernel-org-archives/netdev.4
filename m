@@ -1,60 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797779408;
-	b=lzrCIAOZ6elr63RRZr8cb3G3yiErmSdgROoUO5whZM0Exb9gymLAPTOzqk7qerHWgxZg
-	 tfoPir9HLT9NmkbJ9km10684eFvtJBpMa+5vUqSWorL5aVA4llAtWA2IFt3JpK6dQHuHB
-	 ohw76xqZ1M5IVnEX26V++0dLSYv8JYGE6tfxLiobX/mz7QIjgWtD6fnrOEOdDwdLBGY5V
-	 p4AnZgHVKzY29xSgUFYZS+wDGdTZSZbXZGOe0Ki3wRClalU16GY/BZjmsoWBvfGyaDjSP
-	 G0BnBM9BZG4+l/cH5jusyCllsqxLnuZONY7P6TuKy+0gtPD5Q9J0VwR56d76yylHqxw==
+	t=1797779420;
+	b=kKDjXIXTBkz4n7pXahUQPoUNMdJpNCxLHmeDBlR4belKgbm2/6oUrbq2a7qf05ZJUyl5
+	 6ALw2pexuiUHr/kAOsOnx4VW1bKB5ymI4GR+xyuz1U8vlWduoX0rWP8ANBqf3y2z9y3j2
+	 lc3c+4KgJef250GSl7NO6J7VJou0uQMHITAnaU8fYRa6ZzyHIEkx+GWQDe59mVryf98CS
+	 i2Wb8NwsokBTej/qupI5pwUEwSn5zwjiKFRd3tROzaXyvDn/5aE1NpIDQ98gd/xxE+cPy
+	 mDVWj/mYQgqGgEgqJljtl3dAAuvDM6BbsEW1C2HW+QXum+OClpQfnTj/ZsnMKq/8Pmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797779408;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=3yi5QvtRUnLgUAwWFaddHcZJ82Eo1rEbFXeKT+NLEHI=;
-	b=giIaqBkXQKpN7IbVtK0TA0RPSs+1kEWtoSeKUqtsLtb7dri1hhLjQ0rn25VNVQclskqK
-	 zswsoQB0LIih+w/ALIhEnDjwvqqu+xSUpKXMUM76NiIEgMQLLMIuIsVDYtRiIWnyXlOAP
-	 DaWhQoJNq7JR0KCsOlEq2S07tWm0OfvxhJwni9j0yOudXYg5wt+bTG6e0FnrPVlIQzM6n
-	 68mbWAXEW2H+Kll19ZAPAc6HuL7Ge6j5SSloMD3eeF1LvmJjNQyBSsbK3sIu+bRJSx3wB
-	 2SfLmJvOj6A3hbX4RkrmNqBFOwWfX6V1G2Ar54rC/6j5ES1j8eKlrw+c71l9gPJMZRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797779420;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=W0bh73+ueVLuVb33ef6oRSuI9O0UDKl8RqzxwfH68fQ=;
+	b=zPjcIUbrmHEb6QpGSoSb0xY+z+aICXERY3wxWtRDGtBi3O07oIJr0cjLxfrSRsGt+rLA
+	 4GWYOuYr+k+4ZDmo10m3ybGhyIAaeOKNt+UqYd1redvc/Fcvav3H/vrV//JUSw1HZ+9mO
+	 HxSnEGufUkKUBiFBBNHwZ06uyQh1ObNtw2/V83PGAqwC0Zl8JdHXrXarrkFOrDrhRgCDI
+	 musy3zEujYW7QfxcCicDXxfM567V0u8ficJmovajxOxgQQfgAbWXu27KtK3xgot86Iizc
+	 npEEzw5V/VVuYm9IQU/aN+SyXLs0i+6nfAUrj8VSXFCJnF9/OgJ+HW2KLJxs5Kdy9mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EVUupzK4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7fEpmF6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B9CB606A325;
-	Sun, 20 Dec 2026 15:10:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A76FA606A31A;
+	Sun, 20 Dec 2026 15:10:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EVUupzK4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61D651F000D9;
-	Sun, 20 Dec 2026 15:10:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7fEpmF6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BA131F000D9;
+	Sun, 20 Dec 2026 15:10:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797779408;
-	bh=3yi5QvtRUnLgUAwWFaddHcZJ82Eo1rEbFXeKT+NLEHI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=EVUupzK4bWhGQGuckEpC098cqx5a5rgRunH5QAGFPGmaIlEx8niV08D1bXHp1CQ5i
-	 j3N79iUfydj/5fr/krIEi6aZ6bjAL/ZWEnXGuyDxf+Vx+ViEx70BarmJP56xe897iy
-	 G7QGOwKxYgwBGzeqEBk8RH+F7wpIe+t2Che1H8oozwbWhPeKWtnGYuvPdkkxvsCom/
-	 7UvlE0m6cPH6QCazAXbrsyyTuio+lFuMwxsUQagriz6FjizU5twk178yRHBk5V0N9H
-	 qzmSXqDUyDygGUVukMgSj4fwsvNYwCHv1SRJVQkLWW+zLHorLxbnzuw75H5JBmx6WD
-	 +yTXB9h4Vbnfw==
-Subject:
- Re: [PATCH net] tipc: validate header and payload length in tipc_disc_rcv()
-From: netdev-bot+sashiko@kernel.org
-To: yanhaishuang@cmss.chinamobile.com
-Cc: jmaloy@redhat.com, tung.quang.nguyen@est.tech, ying.xue@windriver.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, netdev@vger.kernel.org,
- tipc-discussion@lists.sourceforge.net, linux-kernel@vger.kernel.org
-Date: Sun, 20 Dec 2026 15:10:06 +0000
-Message-ID: <179777940689.3147.4486371729301984858@kernel.org>
-In-Reply-To: <20261216145615.10485-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261216145615.10485-1-yanhaishuang@cmss.chinamobile.com>
-X-sashiko-severity: Medium
+	s=k20260515; t=1797779420;
+	bh=W0bh73+ueVLuVb33ef6oRSuI9O0UDKl8RqzxwfH68fQ=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=c7fEpmF6iYQR1EdS510OkVoJc/1XooIGkKvm2P7PCsmKqFq1KC4OkjOTh+91MrvJX
+	 T3yoa3b0Q9rwc5PC+yniXH9nTFovGBr3oN6yaNQqLOzGPa1arpN1Swj0J8jtmC4WgV
+	 yulX1uuTYMh3WBFq4Dv/xThP96gZcXNlHxxXrBi2lAQrVx2t/QvJ1T9txnzCvXMHtU
+	 ZxeMJqVrboZ2eHYLjMsrj1rk2cMO1hFMorcbEoSDCP1VaUNJYBoIF3B2eCpJaFaAAx
+	 UYD9/7cQSBk0jsNRz/TYHKz/hvwN3Mcofc5ogbm3Hbzd7Lty//ZaTjXmV2qICwqpeA
+	 bDYWQsN+aMdyQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32ADC3809A18;
+	Sun, 20 Dec 2026 15:10:20 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,97 +53,67 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v3 0/8] net/sched: do not commit a change that
+ fails
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179777941875.2821431.9340151207845462330.git-patchwork-notify@kernel.org>
+Date: Sun, 20 Dec 2026 15:10:18 +0000
+References: <SER-FAOP.v3.r0.20261216075206@mojatatu.com>
+In-Reply-To: <SER-FAOP.v3.r0.20261216075206@mojatatu.com>
+To: Jamal Hadi Salim <jhs@mojatatu.com>
+Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, shawnq1@163.com, victor@mojatatu.com, ycheng@google.com,
+ ncardwell@google.com, mohitbhasi1998@gmail.com, tahiliani@nitk.edu.in,
+ lesliemonis@gmail.com, vsaicharan1998@gmail.com, sdp.sachin@gmail.com,
+ gautamramk@gmail.com, david.ward@ll.mit.edu, vinicius.gomes@intel.com,
+ vladimir.oltean@nxp.com, shuah@kernel.org, linux-kselftest@vger.kernel.org
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hello:
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+This series was applied to netdev/net-next.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On Wed, 16 Dec 2026 08:31:48 -0500 you wrote:
+> A control-plane request that returns an error must not change live state.
+> Each patch closes one verified instance of that rule. They are posted
+> together so they can be read against the same invariant, not because they
+> share a file.
+> 
+>  1/8 net/sched: validate the size table before a qdisc change
+>  2/8 net/sched: unbind class filters only after a successful delete
+>  3/8 net/sched: cls_fw: publish the head only after the filter is added
+>  4/8 net/sched: sch_fq: validate a change before committing it
+>  5/8 net/sched: sch_fq_pie: validate a change before committing it
+>  6/8 net/sched: sch_gred: validate a change before committing it
+>  7/8 net/sched: taprio: commit per-TC max-sdu and fp only with the schedule
+>  8/8 selftests: tc-testing: cover failed changes that must not commit
+> 
+> [...]
 
-- [Medium] The patch adds `if (msg_hdr_sz(hdr) < MAX_H_SIZE) {
-  kfree_skb(skb); return; }` to tipc_disc_rcv() in net/tipc/discover.c…
+Here is the summary with links:
+  - [net-next,v3,1/8] net/sched: validate the size table before a qdisc change
+    https://git.kernel.org/netdev/net-next/c/9a03520119de
+  - [net-next,v3,2/8] net/sched: unbind class filters only after a successful delete
+    https://git.kernel.org/netdev/net-next/c/6ad54cc5d99d
+  - [net-next,v3,3/8] net/sched: cls_fw: publish the head only after the filter is added
+    https://git.kernel.org/netdev/net-next/c/de007db60daa
+  - [net-next,v3,4/8] net/sched: sch_fq: validate a change before committing it
+    https://git.kernel.org/netdev/net-next/c/8a2ca41a7e11
+  - [net-next,v3,5/8] net/sched: sch_fq_pie: validate a change before committing it
+    https://git.kernel.org/netdev/net-next/c/68e14e15f46e
+  - [net-next,v3,6/8] net/sched: sch_gred: validate a change before committing it
+    https://git.kernel.org/netdev/net-next/c/f6b9704d4440
+  - [net-next,v3,7/8] net/sched: taprio: commit per-TC max-sdu and fp only with the schedule
+    https://git.kernel.org/netdev/net-next/c/1727098f99de
+  - [net-next,v3,8/8] selftests: tc-testing: cover failed changes that must not commit
+    (no matching commit)
 
---
-
-tipc: validate header and payload length in tipc_disc_rcv()
-
-This patch moves the header field reads in tipc_disc_rcv() so they happen
-after skb_linearize(). It then drops discovery messages whose header is
-shorter than MAX_H_SIZE, and messages that set TIPC_NODE_ID128 but carry
-less than NODE_ID_LEN bytes of payload. The aim is to stop a 16-byte leak
-of uninitialized skb data into peer_id.
-
-> diff --git a/net/tipc/discover.c b/net/tipc/discover.c
-> index b9d06595b0673..f4c1058f9573c 100644
-> --- a/net/tipc/discover.c
-> +++ b/net/tipc/discover.c
-
-[ ... ]
-
-> @@ -218,6 +213,24 @@ void tipc_disc_rcv(struct net *net, struct sk_buff *skb,
->  		return;
->  	}
->  	hdr = buf_msg(skb);
-> +	if (msg_hdr_sz(hdr) < MAX_H_SIZE) {
-> +		kfree_skb(skb);
-> +		return;
-> +	}
-
-[Severity: Medium]
-
-Does this check drop discovery messages from peers that send a 40-byte
-(INT_H_SIZE) header?
-
-tipc_msg_validate() accepts any header size from MIN_H_SIZE to MAX_H_SIZE:
-
-net/tipc/msg.c:tipc_msg_validate() {
-    ...
-	hsz = msg_hdr_sz(buf_msg(skb));
-	if (unlikely(hsz < MIN_H_SIZE) || (hsz > MAX_H_SIZE))
-		return false;
-    ...
-}
-
-tipc_disc_init_msg() has built discovery messages with a MAX_H_SIZE header
-only since commit 948fa2d115c5 ("tipc: increase size of tipc discovery
-messages") in v4.1. Before that it used INT_H_SIZE. That commit says
-INT_H_SIZE "was enough for Ethernet/IB/IPv4", and the Ethernet and
-InfiniBand media addresses both fit inside a 40-byte header.
-
-Before this patch, a frame with a 40-byte header still went through
-msg2addr() and tipc_node_check_dest(), and the link was set up. The only
-defect was that msg_peer_net_hash() and msg_sugg_node_addr() (words 13
-and 14) were read past the end of the header.
-
-With the new check, those frames are freed silently with no ratelimited
-warning. Can this stop neighbour discovery and link setup with such peers?
-
-TIPC still has code for older peers elsewhere. For example,
-tipc_link_bc_init_rcv() has "Compatibility: accept older, less safe
-initial synch data". This function also keeps the non-TIPC_NODE_ID128
-fallback:
-
-	else
-		sprintf(peer_id, "%x", src);
-
-Would a narrower fix work instead? It would read words 13 and 14 only
-when msg_hdr_sz(hdr) >= MAX_H_SIZE and default them to 0 otherwise. It
-would keep the TIPC_NODE_ID128 and msg_data_sz() check below, which is
-the part that closes the 16-byte leak into peer_id.
-
-> +
-> +	caps = msg_node_capabilities(hdr);
-> +	if ((caps & TIPC_NODE_ID128) && msg_data_sz(hdr) < NODE_ID_LEN) {
-> +		kfree_skb(skb);
-> +		return;
-> +	}
-
-[ ... ]
-
+You are awesome, thank you!
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216145615.10485-1-yanhaishuang%40cmss.chinamobile.com
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
