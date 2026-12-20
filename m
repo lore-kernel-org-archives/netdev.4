@@ -1,61 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797762867;
-	b=NToD8yq+qjq1xUvu10zDn4C2tCEsYVZvOmiuuwI54TP4UW+AJ78yLhLTMmiOIrmVoWj5
-	 rrxhUuBJuuAVJ42IpEnzGxWiJmxQri/izbOyRsaiNLVnbm8rFyRRLfsRv5pZ7HTtJ0Lmf
-	 G4dN/LK1Uzlcchfb1AXOhxB1nnKTaVjr2tswPRNQWGhnPLe/IiOQzPNW8rY3cWeHVoUEv
-	 JrEAD6mkJWMNfsjO+GLv1+ZP2yPvhzdKEHO1NOq2mSleWmm7h1A+4btZYGXlG5klbn9hd
-	 wYH2HQi16JbhTKePEEf84v+oty8VIyw4O6UoKkrq1BJuooDTsIJ6RVDg+aQ/EPpsTaw==
+	t=1797762980;
+	b=5Ql0x7ujtuN++JTUclmV41r9a2GuWm8eStQHaJHyw8m2CWbAQcXbyfeBVDXFh4iN9WW8
+	 4BpdMn9tn+ANLBuEBrVpP6KZVSFO0+T5P+EfL3mFf3W66Ez7XFTEdrqMQU4TEG57t/TUl
+	 ZW7kfpm/3d9fcmqYWK95dw1sXvoxIRW/F3f6JjBtEOCCFmyamnykXrG0z6WFQFiqs4PSD
+	 v4D91oTF2u8G9iegJr6/UVC91ekUCpkLuZX61AyHh0nTLq+HB1einYtotInfEnTlQFBJE
+	 LZ2gad2L9PxhCygJewrljjUAWo7UHFS1UoN1tSlbaxMdbboTLktRu3i1Sf+H2M9Sx5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797762867;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=+COigURgZIvFihGNDnnwxv7JoLA5Ui/mr8yHl5VQOTI=;
-	b=SmvGm2EQNHmvr78udrPowAz8fh7Lyrs1ZrUplwUaddsLKFRqnwiNTzj5n+L5dUjFksy4
-	 Rey5BM71Qd9WoifiK0Ad2YA/wmNI4nns9jxF/7OwnGo0AmJ0+rYM+hhY3GR9l64BJwOOi
-	 zgwdUGFXX/gq515ALdr8i8RagkDsY/uNdyJFqokfjNFlUhHRPy86hp7SFqES0PXfh3qWz
-	 BcgkKhQK7jZ1QfWtDMHqx5wkdn5jzhKSsuRUB5TNGw+VS07uFDWD2kXoa6ZdnEIfXBQ61
-	 oyMUzCGMEQeveCY4I+XfP0KT61GijAd1BMXFIbxHPcXIHSm/BTVti9c6/mIFFv6H0RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797762980;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=logx6FDc5+eHEZGit4Mxj2p2PxR93sT+TdW1atuhltU=;
+	b=zZUdN8OaFmXItjNrfEUjmGFdkuB6/dCdEgNjNJVtEgFmyAdOBTO0+oaXP/GUU+PR3jSC
+	 LyAqSNBQvJJWoRhD+XydJOlmwE3DOlKiDLf6odXxTj7yYEHATCC/Wx2pI1VfSNfslY+Eb
+	 Hgu1LutROtxLPGZYLtfxU6aNvKki+nkN8eXpGaTk5Wus2Wc335AmbKCxQFoAYFt3FIQ9Z
+	 ltNXuJTkbCGE3/NVXFFRJayWmE0lXe7zIJu4PVrTj1a541Id0rJt5jdGpEmA4oybFt9Uw
+	 wo/40jU6g3DdwRuwLK6Xu6BIubAMg35dKo7mXI9a3lVzZKpQlXBVP8+TmnrBVJcz6TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seu.edu.cn;
-	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=SuypAVWT;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=jclark.com;
+	spf=pass smtp.mailfrom=jclark.com;
+	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PwOpPn2H;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E177606A338;
-	Sun, 20 Dec 2026 10:34:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E177606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9F56606A31A
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 10:36:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9F56606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=SuypAVWT
-Received: from PC-202605011814.localdomain (unknown [223.112.146.162])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7190f8f9e;
-	Sun, 20 Dec 2026 18:34:19 +0800 (GMT+08:00)
-From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Elad Nachman <eladv6@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Vadym Kochan <vadym.kochan@plvision.eu>,
-	Serhiy Boiko <serhiy.boiko@plvision.eu>,
-	Taras Chornyi <taras.chornyi@plvision.eu>,
-	Andrii Savka <andrii.savka@plvision.eu>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Jianhao Xu <jianhao.xu@seu.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: marvell: prestera: Protect sw->event_handlers updates with a mutex
-Date: Sun, 20 Dec 2026 19:34:19 +0900
-Message-Id: <20261220103419.4086464-1-runyu.xiao@seu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PwOpPn2H
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b83df6b9baso1590765a91.3
+        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 02:36:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1797762979; x=1798367779; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=logx6FDc5+eHEZGit4Mxj2p2PxR93sT+TdW1atuhltU=;
+        b=PwOpPn2HlrurKM5xO4yzeALPP9eeXn5XvkK9qFN/LCFoing5zq5IpZPbwBgcUVEtg/
+         uPFc4UA0cQNgdHusTrSTp7YbO3heT0SO0YM1jKXWzRUbJVIgM7cXaBK8mm7OWaQUOiB0
+         ZVoMWRQvx6HLfhbVge1t/cDt1w1ylREvFKKexS/7z6Vh4wwSzS99KyFUwr6bSXeDjRxW
+         BRJDSlWy1Y22UwHXcCLnhi/231vXJ+FkbgLrK85RPd+39FzdStoKanwV4+ddVXFAwM4D
+         dbxmk/RUsbOxlKyFImvGN35cLUjM6oWgpYEDv/Nnr6/zmWMrC/HoI04pCIcz4OiLDD92
+         F6zw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797762979; x=1798367779;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=logx6FDc5+eHEZGit4Mxj2p2PxR93sT+TdW1atuhltU=;
+        b=F5vvMda9BuwJu/dBpoHx79nu3g6gm0kBsNU8XiWhb+aMbw3g37ii6JYFunAG1TUcmx
+         M9BHIkb2qp3MNAUZiLpw/xvQ/wEThzMHG/ThL0QyxN4MAfIbf3z6nVoYgQlWCabzI6Ba
+         vVjDrNocsUeX1XvuN6k8oidB5LAw+ndCe0kGiFZ6PPgMwRq93L1X7OQyoiV8nCrl9CcV
+         g8f0xTe2b+Lxg3JtLzyTkoShrn9I96Wn6Fal3lViKBOwrDbgL+5s3i8DI3yEAeh8NNdl
+         8hVIZNMeyyNE1OjCOURzu5dwkHsuJ724khPAiGRrYZ9xMGRU80zVSImKmXLs/PvKydXY
+         Kh0w==
+X-Gm-Message-State: AB4q+uEnXVnAIcozE93CtSTIOiiDkaOTypa5xsHr58CTmbwBeR/55+RM
+	IxOgkz+F/wf8Cn4AAU2XcUJiLzR9C1e/tOlexvafYZugLFAuzC6HtqD3uL7RaGaeIA==
+X-Gm-Gg: AZFdTZeLZyK70tSdPKgesU9/cS9hwGfOjMFUFI3xrXnitJUfvu/Cs4Yr9EfG7QL/mdK
+	qpXuXvpm5AG6F8HxUKCBzaxeDfzOj2hr+m/EARYkCNpgLeNB/bvM4dMPKNLkaZ9AW/V0NNcld3n
+	PEGL2vySqx6fPxl7HZqQD/DSRb6tZ5UhHjcfz0HaLtkA5TiOLA01AiX/ruG064JjJYamfcOQnm6
+	0KgnqXCetpff11FEhC4dv+BGejMNiIBKSiungRI22gQYoubFgBIDqchVeLgCXCQAklrRR3rdBn+
+	G/H0mH8aeWcDH0gv/8j0suEO6atNgPvM+7nnD2y9RViSi/xeTPzt5YSh+5ep20+u+tWLNCRKNaR
+	Q4ly3PjaEBwd72Mwf3uQeBdsoS6m5mG9xqXfffC0UQ4v8RVZfPyWX+OdSfko8/Bn0ey6lqeTRNq
+	sM9YXZlZR6UfiXS+yoY4xoI6SMX/L0FCkaPesKRmfB/gGvLgfkLJ/fWMF7Jlr3NIjI03EyDUtWx
+	EsHLnOkZc2dvRHG4pR6bJDYRehEO5jfd/yeYr7sa8ZkRj4+y+ckvKIZOo14yJRq36eBqzIWoEIc
+	vcgUjZF0K/3AlbuH1/cQOxuna8Et8Vwukw+Cqr7gEcoC2XEjwutw2itMnRi4eapwX1yfkY2EKag
+	Cu2CZ4jSb2AL2LBS6sPqQvXWXyylxbu8Rp5zDHw==
+X-Received: by 2002:a17:90b:1c04:b0:3ac:929e:691 with SMTP id 98e67ed59e1d1-3b9b4182436mr3220218a91.17.1797762979059;
+        Sun, 20 Dec 2026 02:36:19 -0800 (PST)
+Received: from cantal.lan ([58.136.75.69])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b22abesm7943590a91.8.2026.12.20.02.36.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 02:36:18 -0800 (PST)
+From: James Clark <jjc@jclark.com>
+To: Ahmad Byagowi <ahmadexp@gmail.com>
+Cc: netdev@vger.kernel.org,
+	willemb@google.com,
+	horms@kernel.org,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	richardcochran@gmail.com,
+	vadim.fedorenko@linux.dev
+Subject: Re: [PATCH net v7 RESEND 1/2] ptp: serialize sysfs enable requests with ioctl paths
+Date: Sun, 20 Dec 2026 17:36:13 +0700
+Message-ID: <20261220103613.2151283-1-jjc@jclark.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <timecard-ptp-core-v7-resend-1-6bad78c9-ahmadexp@gmail.com>
+References: <timecard-ptp-core-v7-resend-0-6bad78c9-ahmadexp@gmail.com> <timecard-ptp-core-v7-resend-1-6bad78c9-ahmadexp@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,145 +106,5 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa29304428503a1kunm7e79cc75ac149
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSEoYVkMZHh4aSR1CSkIeGlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSkpJVUpPTVVKTUlZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pPSExVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=SuypAVWTJgpRu1OQdaguCx3TvEE3u8gcyqDVVRqdy2bUk6ttWHLUDmAkkMwmyYr3gxxZVhJGj3m93oQF8tnx6lhgc7/wRaY5GDh/6BWUjLz23Dt9Ybd2daQs9JfITOsBe+FE91En8TvTrCySgfCnQSWai5hZeZmuBkNSoWxFNMs=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=+COigURgZIvFihGNDnnwxv7JoLA5Ui/mr8yHl5VQOTI=;
-	h=date:mime-version:subject:message-id:from;
 
-__find_event_handler() traverses sw->event_handlers with the 3-argument
-list_for_each_entry_rcu(). While prestera_find_event_handler() holds
-rcu_read_lock(), prestera_hw_event_handler_register() and
-prestera_hw_event_handler_unregister() call __find_event_handler() and
-mutate sw->event_handlers without rcu_read_lock() or any updater lock,
-triggering a suspicious RCU usage warning under CONFIG_PROVE_RCU_LIST.
-
-Add sw->event_handlers_lock to serialize event handler registration and
-unregistration, and pass lockdep_is_held(&sw->event_handlers_lock) to
-list_for_each_entry_rcu() in __find_event_handler().
-
-This issue was found by a static analysis tool and validated by manual
-code inspection (not reproduced at runtime). An LLM assisted with this
-patch.
-
-No Marvell Prestera switch hardware was available for runtime testing.
-Compile-tested only (x86_64 allyesconfig and allmodconfig W=1 builds
-with GCC 15.2.0 and CONFIG_WERROR disabled; zero warnings in
-drivers/net/ethernet/marvell/prestera/prestera_hw.c). Kernel selftests
-were not run.
-
-Fixes: 501ef3066c89 ("net: marvell: prestera: Add driver for Prestera family ASIC devices")
-Cc: stable@vger.kernel.org
-Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
----
- .../net/ethernet/marvell/prestera/prestera.h  |  1 +
- .../ethernet/marvell/prestera/prestera_hw.c   | 32 +++++++++++++++----
- 2 files changed, 26 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/net/ethernet/marvell/prestera/prestera.h b/drivers/net/ethernet/marvell/prestera/prestera.h
-index 35554ee805cd0..4ae83c3bab5c3 100644
---- a/drivers/net/ethernet/marvell/prestera/prestera.h
-+++ b/drivers/net/ethernet/marvell/prestera/prestera.h
-@@ -291,6 +291,7 @@ struct prestera_switch {
- 	struct prestera_acl *acl;
- 	struct prestera_span *span;
- 	struct list_head event_handlers;
-+	struct mutex event_handlers_lock; /* protects event_handlers */
- 	struct notifier_block netdev_nb;
- 	struct prestera_trap_data *trap_data;
- 	char base_mac[ETH_ALEN];
-diff --git a/drivers/net/ethernet/marvell/prestera/prestera_hw.c b/drivers/net/ethernet/marvell/prestera/prestera_hw.c
-index 7695cbb2ce626..0137377eb94ae 100644
---- a/drivers/net/ethernet/marvell/prestera/prestera_hw.c
-+++ b/drivers/net/ethernet/marvell/prestera/prestera_hw.c
-@@ -920,7 +920,8 @@ __find_event_handler(const struct prestera_switch *sw,
- {
- 	struct prestera_fw_event_handler *eh;
- 
--	list_for_each_entry_rcu(eh, &sw->event_handlers, list) {
-+	list_for_each_entry_rcu(eh, &sw->event_handlers, list,
-+				lockdep_is_held(&sw->event_handlers_lock)) {
- 		if (eh->type == type)
- 			return eh;
- 	}
-@@ -1060,6 +1061,7 @@ int prestera_hw_switch_init(struct prestera_switch *sw)
- 	int err;
- 
- 	INIT_LIST_HEAD(&sw->event_handlers);
-+	mutex_init(&sw->event_handlers_lock);
- 
- 	prestera_hw_build_tests();
- 
-@@ -1087,6 +1089,7 @@ int prestera_hw_switch_init(struct prestera_switch *sw)
- void prestera_hw_switch_fini(struct prestera_switch *sw)
- {
- 	WARN_ON(!list_empty(&sw->event_handlers));
-+	mutex_destroy(&sw->event_handlers_lock);
- }
- 
- int prestera_hw_switch_ageing_set(struct prestera_switch *sw, u32 ageing_ms)
-@@ -2251,14 +2254,21 @@ int prestera_hw_event_handler_register(struct prestera_switch *sw,
- 				       void *arg)
- {
- 	struct prestera_fw_event_handler *eh;
-+	int err = 0;
-+
-+	mutex_lock(&sw->event_handlers_lock);
- 
- 	eh = __find_event_handler(sw, type);
--	if (eh)
--		return -EEXIST;
-+	if (eh) {
-+		err = -EEXIST;
-+		goto out;
-+	}
- 
- 	eh = kmalloc_obj(*eh);
--	if (!eh)
--		return -ENOMEM;
-+	if (!eh) {
-+		err = -ENOMEM;
-+		goto out;
-+	}
- 
- 	eh->type = type;
- 	eh->func = fn;
-@@ -2268,7 +2278,10 @@ int prestera_hw_event_handler_register(struct prestera_switch *sw,
- 
- 	list_add_rcu(&eh->list, &sw->event_handlers);
- 
--	return 0;
-+out:
-+	mutex_unlock(&sw->event_handlers_lock);
-+
-+	return err;
- }
- 
- void prestera_hw_event_handler_unregister(struct prestera_switch *sw,
-@@ -2277,12 +2290,17 @@ void prestera_hw_event_handler_unregister(struct prestera_switch *sw,
- {
- 	struct prestera_fw_event_handler *eh;
- 
-+	mutex_lock(&sw->event_handlers_lock);
-+
- 	eh = __find_event_handler(sw, type);
- 	if (!eh)
--		return;
-+		goto out;
- 
- 	list_del_rcu(&eh->list);
- 	kfree_rcu(eh, rcu);
-+
-+out:
-+	mutex_unlock(&sw->event_handlers_lock);
- }
- 
- int prestera_hw_counter_trigger(struct prestera_switch *sw, u32 block_id)
--- 
-2.34.1
-
+Reviewed-by: James Clark <jjc@jclark.com>
