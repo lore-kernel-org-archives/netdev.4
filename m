@@ -1,59 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728194;
-	b=gduJFyK+Ycm1nq1kRLvXpmY5/RPc0wUeA4+2a19xkERr+73h5olJG2Mu399hGCZhXiVz
-	 BuZ90Cn0+SL5HSahJqsRqjcORQwEyBxdbSNbm8lCCUl3pTPXheUdp0+G8CWFCqgWpxGEy
-	 PzvTR6qGatjXCkdQ9ovFGl7lSN0VwbMHs8J+vdFEdiPAJlQnmFpwk8sMn3EJ+Ey5WaPHr
-	 eu5lXxFiWXWlMYliSjGoa3biDc8Z54DMRlkpCCSDPio2Y/2lwjRiqSQWWEqbYtlrkHsYg
-	 ErCXTTW2VvJGbL2TJNeI63UWvhl1/mZ7HNwO09gtXs9yxTqQSiEDGVpojkajx8nZ1sw==
+	t=1797728199;
+	b=DGvmnsOX5F/sU5Y85mx/P7TSXqC3G4sahkhCKHUFEJH85M2Lsjyz0vBs/933+vTJAIDJ
+	 WvEo4o5vfOc+1qj1eHRP89p80DRPOiQI9yLPgEqO4ZeDeOYNH/HFsQlNuUg31bQ1YCbiQ
+	 pDFHlkQCTZxnfrjPhEalSzU8nCG/Cun68NCxf5S+lAognm6psl7pkdVqZyy5e/Lu3l8K2
+	 MxG4dIjCsKbD8l1HWJJ/r17V4AEDDvdRn8e+/1jmib0FB+otZ7AA82ZA8Tvls9p+Kpu7u
+	 CAZuubrf6j/qbjIh8AqsSvutdmB0TcnZu/oRGKS5erDTHB3nv1x6g7imuk8Qe0rfi6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728199;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=ul7hnHOlv32GOBPYESmZdCN0jPTORDbwOuIo0HQA0QY=;
-	b=cuAl/XGWyus28/JyIIExDKM9mAyY5P3XeT6sl50txWryX799ZB1tA8eSi0eULsCykFF3
-	 BMFuzEXLC2b6+2Yy90CVtCHkGjaNthvdp7d3Gs9TYY07x/Ghfll6LN7ja2S5piXRQ+MiP
-	 1Pspp3pqictELIY2+/r7xM0xtKqIITLw5zMrN1B+58azCHWQr+WecPHOA3Uh+oOTxjweT
-	 6IDveRmVISGpoKh33UKPw/QYr8tmKcaJ1e8BMCfeZlQ1DNaGhh0qCK18hBKh4GAtM6x7+
-	 a2qMOraOUelFjCyboUnYvBWfLAF1Cv8RauQOc3dVoHDdhjVvelFAk3zrvRuXAxFSdIg==
+	bh=ze/GaTzU2TmulHDCzR53exLb44KxwPkom6eHVLOrxo0=;
+	b=iKb2ImC9m9Y+Rd9XSoHKCUiKSPao8ZvwGCda9+gsEM5vVsHgvP/51mRubZnbkIwbTthe
+	 WxdyREXOq3H26BreEh+sL7eMZHAE/mmYKk6A5SkPS3EsjQGUFunF1lZffPJxk/5PRzT2Z
+	 Lag/4ZywuWw3cuB8u35mre0JSLc2adBGr51j52B5l+l5jSXIOFHBDRXvdy43eJq0sTzYe
+	 9h20jInhiHlTdUrcTqIInCHdx6EQIzVjoxy7S2JiDKkwZAFzZ53zZfyi+MDu3nusQ/9TZ
+	 vPmi8r70SXPQUgq484hebvkWvudf+cBid6VzAb8JzB5tkvj7Qf1fi+oaBBYSHpfopGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+ULD2cW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jK6yEwl5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CADA606A332;
-	Sun, 20 Dec 2026 00:56:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BD92606A33E
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:56:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+ULD2cW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F31511F000D9;
-	Sun, 20 Dec 2026 00:56:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jK6yEwl5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDAB71F00AED;
+	Sun, 20 Dec 2026 00:56:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728193;
-	bh=ul7hnHOlv32GOBPYESmZdCN0jPTORDbwOuIo0HQA0QY=;
+	s=k20260515; t=1797728199;
+	bh=ze/GaTzU2TmulHDCzR53exLb44KxwPkom6eHVLOrxo0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=C+ULD2cWBShTeE4lEWeCEKjHFaZy8I1enHE+2lDTZ6HbkjsdDl7w7Yvhl0snROipA
-	 G7J1Iq3XIYUKbk+IFykj4PZxbtr6YhXTnibsxaRIwlRIUqEfIj/RNKIZk75RORzA4r
-	 4NfvxQGZThDxIO5NtgEyG9eQBr3bfh8adbFKqGQ8O+bgIPXANpgIOt3otsGLSb9JfK
-	 rUjG+CDQ+2J69rt0N4kAh2vQCnAdcnTOG9lhCn3msMduX9Vdw1X+Gon/2wD4mA5uKp
-	 ywErXh6yyd+Bjdx/0aMdJHdSJIuHWZeAtwlQkugUtdf4uH/dJYL4S/15pLe1DskEc8
-	 zk1tSV+wEzBhQ==
-Subject: Re: [PATCH net-next v4 2/9] net: pse-pd: Add helpers to convert
- between mW and uA
+	b=jK6yEwl532jpCp8UMNlsfioVzCNX/Jgbqv98x47liJpKhM6NvTaAWcj833l5OqARS
+	 P7OdnyfCd3k8qUv9ZBgXQfBk3GXfh5mmqvRMjW6RkpBp8NBRt8kjIUqmLJ3a2hvJZd
+	 sMKJuVSlNwJ39nLQM03xijG4ut29juz4tidsDuBNqxvPKf2kMfCdzfUUVYTwvSY/Bm
+	 56ME3mj6IknHNDwSU0YTomQqIU3c8REAURRFEnCB/cMjMkk94sB0GojBpGvh9WTPEb
+	 mM4mQE3be9WrIZm9j+ChZex1FIKXyY6ic46CUEiW6s8X6pfOgVaQs9ZAgzxpp5p6dC
+	 6er4NVNdMi57Q==
+Subject: Re: [net-next PATCH v2] vlan: netlink: Reject unsupported NIC changes
 From: netdev-bot+sashiko@kernel.org
-To: kory.maincent@bootlin.com
-Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, roman@damex.org,
- maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:56:32 +0000
-Message-ID: <179772819257.3147.4132858982409178752@kernel.org>
-In-Reply-To: <20261218-feat_tps23861-v4-2-932bd38b723d@bootlin.com>
-References: <20261218-feat_tps23861-v4-2-932bd38b723d@bootlin.com>
+To: phil@nwl.cc
+Cc: pabeni@redhat.com, netdev@vger.kernel.org, hangbin.liu@linux.dev,
+ kuba@kernel.org
+Date: Sun, 20 Dec 2026 00:56:38 +0000
+Message-ID: <179772819838.3147.725621125456765962@kernel.org>
+In-Reply-To: <20261218114220.4080339-1-phil@nwl.cc>
+References: <20261218114220.4080339-1-phil@nwl.cc>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,10 +62,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,128 +73,105 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit is described as a refactor.
-- [Low] The kernel-doc for pse_mW_to_uA() in include/linux/pse-pd/pse.h
-  says only "Return: the current in uA".
+- [Medium] The new vlan_changelink() (net/8021q/vlan_netlink.c) rejects a
+  changed data[IFLA_VLAN_ID] or data[IFLA_VLAN_PROTOCOL] with…
 
 --
 
-net: pse-pd: Add helpers to convert between mW and uA
+vlan: netlink: Reject unsupported NIC changes
 
-This commit adds the pse_uA_to_mW() and pse_mW_to_uA() helpers. They
-replace the open-coded power/current conversions in the PSE core. The
-commit also saturates the result of pse_mW_to_uA() to INT_MAX, which
-avoids an integer overflow when the voltage reading is very low.
+This patch renames the existing vlan_changelink() to __vlan_changelink()
+and adds a new vlan_changelink() wrapper around it. The wrapper returns
+-EOPNOTSUPP with an extack message when IFLA_VLAN_ID or IFLA_VLAN_PROTOCOL
+differs from the current value. IFLA_LINK and IFLA_LINK_NETNSID are left
+unchecked on purpose.
 
-> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
-> index ae31175921a07..2987267f06bc8 100644
-> --- a/drivers/net/pse-pd/pse_core.c
-> +++ b/drivers/net/pse-pd/pse_core.c
+> diff --git a/net/8021q/vlan_netlink.c b/net/8021q/vlan_netlink.c
+> index 8c0c33cff4539..0bd5d23953f15 100644
+> --- a/net/8021q/vlan_netlink.c
+> +++ b/net/8021q/vlan_netlink.c
 
 [ ... ]
 
-> @@ -1976,12 +1965,8 @@ int pse_ethtool_set_pw_limit(struct pse_control *psec,
->  			       "Error reading PSE voltage");
->  		return ret;
->  	}
-> -	uV = ret;
+> @@ -135,6 +135,28 @@ static int vlan_changelink(struct net_device *dev, struct nlattr *tb[],
+>  	return 0;
+>  }
 >  
-> -	tmp_64 = pw_limit;
-> -	tmp_64 *= 1000000000ull;
-> -	/* uA = mW * 1000000000 / uV */
-> -	uA = DIV_ROUND_CLOSEST_ULL(tmp_64, uV);
-> +	uA = pse_mW_to_uA(pw_limit, ret);
-
-[Severity: Medium]
-Should the saturation part of this change be a separate fix with a Fixes:
-tag?
-
-The commit message only says the saturation is there "to avoid a possible
-integer overflow when the voltage read is very low". The old code looks
-like it could crash the kernel from an ethtool netlink request.
-
-pw_limit can be as large as MAX_PI_PW (99900 mW), and the old code only
-rejected uV == 0 and uV < 0. A positive voltage reading below about
-46.5 mV pushes the result above INT_MAX. For example, pw_limit = 99900
-and uV = 30000 gives about 3.33e9, which truncates to about -9.65e8 in
-the int uA. A reading like that is possible with tps23881, where
-tps23881_pi_get_voltage() returns (reg & 0x3fff) * TPS23881_UV_STEP.
-
-If the PI is not under software power control, pse_pi_update_pw_budget()
-does not fail, and the value reaches the regulator core:
-
-ETHTOOL_MSG_PSE_SET
-  pse_ethtool_set_pw_limit()
-    regulator_set_current_limit(psec->ps, 0, uA)
-      regulator_check_current_limit()
-
-drivers/regulator/core.c:regulator_check_current_limit() {
-	BUG_ON(*min_uA > *max_uA);
-	...
-}
-
-With min_uA = 0 and a negative max_uA, wouldn't this hit the BUG_ON?
-
-Other low voltages can wrap to a small positive value below
-MAX_PI_CURRENT. A bogus limit is then programmed and the call reports
-success.
-
-The new pse_mW_to_uA() clamps to INT_MAX, and pse_pi_set_current_limit()
-rejects that with -ERANGE, so this patch does close the path. But the
-patch is presented as a refactor, so stable kernels won't pick up the
-fix.
-
-Would it make sense to split this out, mention the BUG_ON in the commit
-message, and add:
-
-Fixes: 4a83abcef5f4 ("net: pse-pd: Add new power limit get and set c33 features")
-
-> diff --git a/include/linux/pse-pd/pse.h b/include/linux/pse-pd/pse.h
-> index 17738ffcd224f..d2cac6dd0d04e 100644
-> --- a/include/linux/pse-pd/pse.h
-> +++ b/include/linux/pse-pd/pse.h
-
-[ ... ]
-
-> +/**
-> + * pse_mW_to_uA - Convert power and voltage to current in microamps
-> + * @mW: power in milliwatts
-> + * @uV: voltage in microvolts
-> + *
-> + * Return: the current in uA
-> + */
-> +static inline int pse_mW_to_uA(int mW, int uV)
+> +static int vlan_changelink(struct net_device *dev, struct nlattr *tb[],
+> +			   struct nlattr *data[],
+> +			   struct netlink_ext_ack *extack)
 > +{
-> +	s64 tmp_64;
+> +	struct vlan_dev_priv *vlan = vlan_dev_priv(dev);
 > +
-> +	if (uV <= 0)
-> +		return INT_MAX;
+> +	if (data[IFLA_VLAN_ID] &&
+> +	    nla_get_u16(data[IFLA_VLAN_ID]) != vlan->vlan_id) {
+> +		NL_SET_ERR_MSG_MOD(extack, "Changing VLAN ID not supported");
+> +		return -EOPNOTSUPP;
+> +	}
 > +
-> +	tmp_64 = mW;
-> +	tmp_64 *= 1000000000ull;
-> +	/* uA = mW * 1000000000 / uV */
-> +	return min_t(s64, DIV_ROUND_CLOSEST_ULL(tmp_64, uV), INT_MAX);
+> +	if (data[IFLA_VLAN_PROTOCOL] &&
+> +	    nla_get_be16(data[IFLA_VLAN_PROTOCOL]) != vlan->vlan_proto) {
+> +		NL_SET_ERR_MSG_MOD(extack,
+> +				   "Changing VLAN protocol not supported");
+> +		return -EOPNOTSUPP;
+> +	}
+> +
+> +	return __vlan_changelink(dev, tb, data, extack);
 > +}
 
-[Severity: Low]
-The kernel-doc says only "Return: the current in uA". The helper also
-returns INT_MAX for an invalid voltage (uV <= 0), and it silently clamps
-any overflowing result to INT_MAX. Could the kernel-doc state the uV > 0
-precondition and the INT_MAX saturation?
+[Severity: Medium]
+Can a request with a different tb[IFLA_LINK] still succeed silently here?
 
-pse_pi_get_current_limit() returns this value unchanged as the regulator
-get_current_limit result:
+The commit message says:
 
-	ret = pse_mW_to_uA(mW, ret);
+  In theory, there are also IFLA_LINK and IFLA_LINK_NETNSID but iproute2
+  sets the former attribute only when also setting NLM_F_CREATE (i.e.,
+  with 'link add', not 'link set' commands) and the latter is irrelevant
+  without the former. So just ignore both of them.
 
-With a small positive voltage, the regulator core can then report a
-limit of INT_MAX uA (about 2147 A). That is far above MAX_PI_CURRENT
-(1920000 uA), which pse_pi_set_current_limit() enforces with -ERANGE. So
-a get can report a value that a set would reject.
+For iproute2 that is true. 'ip link add' also sets NLM_F_EXCL, so
+rtnl_changelink() returns -EEXIST early.
 
-All current callers check for uV == 0 and uV < 0 before calling, so only
-future callers can reach the uV <= 0 branch. Would it be better to
-return an error here, or to clamp to MAX_PI_CURRENT?
+Other netlink clients (pyroute2, ynl, hand-built messages) can send
+NLM_F_CREATE without NLM_F_EXCL. In that case the path is:
+
+__rtnl_newlink()
+    if (dev)
+        return rtnl_changelink(...);
+
+rtnl_changelink()
+    if (nlh->nlmsg_flags & NLM_F_EXCL)
+        return -EEXIST;
+
+    if (nlh->nlmsg_flags & NLM_F_REPLACE)
+        return -EOPNOTSUPP;
+    ...
+        err = ops->changelink(dev, tb, data, extack);
+
+Take an RTM_NEWLINK request with NLM_F_CREATE, ifname=vlan0, IFLA_LINK set
+to a different ifindex, IFLA_INFO_KIND=vlan and IFLA_VLAN_ID equal to the
+current id. It reaches vlan_changelink(), which returns 0, and vlan0 stays
+on its original real_dev.
+
+Nothing in net/core/rtnetlink.c reads tb[IFLA_LINK] on this path either,
+so do_setlink() ignores it as well.
+
+Isn't this the same pattern of ignoring an attribute and still returning
+success that the patch sets out to remove?
+
+There are two related gaps:
+
+A request that carries IFLA_LINK but no IFLA_INFO_DATA never reaches the
+driver at all. A complete fix may therefore have to live in the rtnetlink
+core.
+
+vlan_changelink() is not passed link_net, so it cannot reliably compare
+tb[IFLA_LINK_NETNSID] at the driver level.
+
+Should a changed IFLA_LINK be rejected too, either here or in the
+rtnetlink core?
+
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218-feat_tps23861-v4-0-932bd38b723d%40bootlin.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218114220.4080339-1-phil%40nwl.cc
