@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727349;
-	b=lVJs9Ltbaw0uUlh4wA+HDAYJ/B+ctm0nZEZPAi/PGWJEpO+ckLHca+dLoW5fyj/mZCSW
-	 p11a4yJYl+QFGX3by33BZOtENpRTLpq2s5kC8U9REiCthykNI2ZGDWnvDmxQisMjXN8As
-	 UMVcm/aOBt48kSGVj16ACplRHs3qDfWanRrsY6OzZh9dVpdEz3Zt0tk3m4+zIlHW7aVFA
-	 kTQvj//LlBx68hdZld3USJeamy0LYK9xomZq/tmoK5kTXkJhQ3vbFUrEN7Tnj6vOOy4IO
-	 Hri3kjc3CawL7k+SXUJXLEyKNSLPiumqbhYo+W7nD4/y3TbCJwQq6pshz6YSWkuqh6Q==
+	t=1797727350;
+	b=NthWIOEh0stRAXLpjzUAoZfqMMr7sY1RfdcboGYuyeaMtexvEZgpQ3qWoQADnkUAFc1m
+	 Ed5THDEiGYP9DSU/+8A/K1LOCe7q7j1OzN1RTZn7mC/yd6j04vfdynIzWLJHtO0rCAYZR
+	 6Sdj0zF38ASZ2Wn7SyP8vdbUcDYj/lbBN3XxJR4sLUmbWcInyNeQf92o8mWC51nPkZ7hs
+	 RCG3jBFj1zT18N9+u6pDh3hrhrR8Q5J3dQ6Mgt7sv1a2qfhnzRTNQDcRkGotLfK/53xa8
+	 SpOc+Ar0+348a23q2JF3B/9xEtW6EGICC/Q+ddTp/dchNl3MHZRDnG3qMGEQEXXqZJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727349;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727350;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=sE/nO9nqOfskVHMBnc2PcZADYGaPTpauvuyoSlfh9Nc=;
-	b=DdRQnUVXdWrBZn9bY9N74UfP5ekQPu7SeyTm6+NRuP/3sOs324JN7kxfKksaMajTKUMZ
-	 dMWNR7j0GI1WVx+ohCHMKD2Djrc9Jwhpxv4a5r8EPQgEViWAM/u6bPYMwy12OEFrm8Y8w
-	 Ew9ozwIvGlEdMSa0TPPkEUsG7wPDgTpxJLF1JSbuSzZFDh2Un8hNxG1Iht4CUFjEq3QxP
-	 6DpZ+ljx7CxyfcNMcNUACLp1Jfz3C2RFJQ+JFLQAdGfXLyN8QVpyed9f/luSINAxZDczM
-	 bPcunM44aWB7DsYdH7XEqo13XioAvZ0KUD33QVuF9yQzizhEtdENPxHV9Sn/MjvBdRQ==
+	bh=h33mi6riPnzMnFOIBTUdJS1pPj1yxANqlGOC6i9Z0xU=;
+	b=nq6YbsqIII8/KhkRKIUpg+pD5VYdNk2UPlVxTSZNj80AyDPEDRm2dDRWiBWneY76wGS4
+	 9rDncpmAmyZTEZ4BdMB6dP1dvdSTTs8uQuBJ3GHciyQbxV1IYOLl+IuDC6FlejzaykEGw
+	 urWVt8MPkYeALhrIun0RIT5PlA5+z0O9VfVQSuXd15y+MW9ZqbJxDtF9NNNm3zs3cDDV0
+	 N0LBPg3ECFTDUqSLHmHVq8DSAG8QojoSDyO8+Hhr9LlLJiLdl5+/epFhYcE5XBzuSxvAX
+	 ogU7litiRh4TlKqS46Vf+lXhB4JO9qLTBbleOloPAIE+7+NDRvujkNXp1E+RbZ9JaLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b5XYCvkA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MaV+eu/T";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBBA1606A33B
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:42:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44B50606A336
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:42:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b5XYCvkA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B07E31F000D9;
-	Sun, 20 Dec 2026 00:42:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MaV+eu/T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36BDB1F000D9;
+	Sun, 20 Dec 2026 00:42:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727348;
-	bh=sE/nO9nqOfskVHMBnc2PcZADYGaPTpauvuyoSlfh9Nc=;
+	s=k20260515; t=1797727350;
+	bh=h33mi6riPnzMnFOIBTUdJS1pPj1yxANqlGOC6i9Z0xU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=b5XYCvkA/AMiJCj0bza2BddH06lAVYjqEN7kFUmGIY06RtYelMP0KBveyWcU5Bfqk
-	 GXIwpAxZHbT32jdRaZ3Vp9e0gzVgCJDnknuLlYeqPcQAacvH610vm+IHUdATjlOqv4
-	 49VuReHIpyyceY04d1vj88LcpTpg1YYkbANcEffZ0w3pS0mPNhDKJTrpw+KkObe38g
-	 rmAyggus++T/hZWBxr6dSpSjsI0HCzSuf55PGrafMvqZJ9SMNlpCQsDyHzGKRCd2wA
-	 rJ8OqfWfp4KpmRW0txjUfQYXqfRH9fQFRQ6y3pB8azT01cwLbGn8ON0bMH+6xJmf8w
-	 pZga4kllKMtoQ==
-Subject: Re: [PATCH net-next v16 4/8] hsr: Drop received PTP packets
+	b=MaV+eu/Tfabmwbk/2BFzgr2uqqM4hfxlYkHV1wGxr/0+ZO1mgpGYuP634P4sJ7jH+
+	 yv9/DxxzoUiWMx1vPfjinZAQd6ABF9GFbfi70IOdMZm+sdacRTC5LnBBnMXKSAsJ2l
+	 islhgtT2LxdQIrs4FXpbA4ROn1khcEg52BZYZqF2bFBIywME+bR4Or4MFWlVonn15Z
+	 rhrbqsB2UcM/bRcrSi97/zMW3OnrSvGrfg9wBe3BsDfC/+MPaq/M2sGao7Ar0dEEDr
+	 xS+sL3aAqKJiLv4N50iL8f/Yp8Im9ZOWbJq6CjonPmnCtLZ9SE3t1318gjijTW2ygm
+	 3VfzCd3mhzknA==
+Subject: Re: [PATCH net-next v16 5/8] hsr: Use the port and header information
+ in hsr_forward_skb()
 From: netdev-bot+sashiko@kernel.org
 To: bigeasy@linutronix.de
 Cc: netdev@vger.kernel.org, j-rameshbabu@ti.com, andrew+netdev@lunn.ch,
@@ -49,11 +50,11 @@ Cc: netdev@vger.kernel.org, j-rameshbabu@ti.com, andrew+netdev@lunn.ch,
  pratheesh@ti.com, richardcochran@gmail.com, horms@kernel.org, vigneshr@ti.com,
  willemdebruijn.kernel@gmail.com, daniel.machon@microchip.com,
  edumazet@kernel.org
-Date: Sun, 20 Dec 2026 00:42:27 +0000
-Message-ID: <179772734729.3147.2354396995125407462@kernel.org>
-In-Reply-To: <20261216-hsr_ptp-v16-4-4e49015e0e14@linutronix.de>
-References: <20261216-hsr_ptp-v16-4-4e49015e0e14@linutronix.de>
-X-sashiko-severity: Low
+Date: Sun, 20 Dec 2026 00:42:28 +0000
+Message-ID: <179772734880.3147.6586120455427955331@kernel.org>
+In-Reply-To: <20261216-hsr_ptp-v16-5-4e49015e0e14@linutronix.de>
+References: <20261216-hsr_ptp-v16-5-4e49015e0e14@linutronix.de>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,118 +67,105 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] hsr_handle_frame() in net/hsr/hsr_slave.c now filters out every
-  received PTP frame on purpose.
-- [Low] The new in-code comment in hsr_handle_frame() says "Userland
-  needs to capture the packet on the original interface instead of hsr."…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] With this patch, hsr_forward_do() (net/hsr/hsr_forward.c)
+  honours the userspace-supplied req_tx_port and has_hsr_header values…
 
 --
 
-hsr: Drop received PTP packets
+hsr: Use the port and header information in hsr_forward_skb()
 
-This commit makes hsr_handle_frame() drop all received PTP frames. For
-HSR it checks the encapsulated protocol in the HSR tag, and for PRP or
-untagged frames it checks the outer ethertype. The goal is to stop the
-HSR stack from forwarding them. PTP stacks are expected to capture the
-frames on the slave interfaces via ETH_P_ALL sockets.
+This patch makes hsr_forward_skb() use the requested TX port and the
+has_hsr_header flag passed down from the upper layer. A frame with a
+requested port is sent only on that port. A frame that already carries
+an HSR header is cloned and sent unchanged, which skips sequence number
+assignment, source address substitution and node_db registration.
 
-> diff --git a/net/hsr/hsr_slave.c b/net/hsr/hsr_slave.c
-> index 84d8a40bba0a6..86a05f3fc1cc5 100644
-> --- a/net/hsr/hsr_slave.c
-> +++ b/net/hsr/hsr_slave.c
-
-[ ... ]
-
-> @@ -64,15 +64,28 @@ static rx_handler_result_t hsr_handle_frame(struct sk_buff **pskb)
->  	skb_reset_mac_header(skb);
->  	if ((!hsr->prot_version && protocol == htons(ETH_P_PRP)) ||
->  	    protocol == htons(ETH_P_HSR)) {
-> -		if (!pskb_may_pull(skb, ETH_HLEN + HSR_HLEN)) {
-> -			kfree_skb(skb);
-> -			goto finish_consume;
-> -		}
-> +		if (!pskb_may_pull(skb, ETH_HLEN + HSR_HLEN))
-> +			goto finish_free_consume;
->
->  		skb_set_network_header(skb, ETH_HLEN + HSR_HLEN);
->  	}
->  	skb_reset_mac_len(skb);
->
-> +	/* PTP packets are not supposed to be forwarded via HSR as-is. The
-> +	 * latency introduced by forwarding renders the time information
-> +	 * useless. Userland needs to capture the packet on the original
-> +	 * interface instead of hsr.
-> +	 */
-
-[Severity: Low]
-Could this comment say which kind of capture actually works on the
-original interface?
-
-In __netif_receive_skb_core(), ptype_all taps (ETH_P_ALL sockets) are
-delivered before rx_handler runs. Protocol-specific delivery
-(ptype_specific / ptype_base) only happens if rx_handler returns
-RX_HANDLER_PASS.
-
-Since the code below frees the frame and returns RX_HANDLER_CONSUMED, an
-AF_PACKET socket bound to ETH_P_1588 on the slave interface would receive
-nothing. Only ETH_P_ALL listeners would see these frames.
-
-The commit message mentions this limitation, but the in-tree comment does
-not. The uAPI header include/uapi/linux/hsr_ptp.h does not mention it
-either, since it only documents the TX side (struct hsr_inline_header).
-
-Would it help to note the ETH_P_ALL requirement here, or in the uAPI
-header?
-
-> +	if ((!hsr->prot_version && protocol == htons(ETH_P_PRP)) ||
-> +	    protocol == htons(ETH_P_HSR)) {
-> +		hsr_ethhdr = (struct hsr_ethhdr *)skb_mac_header(skb);
-> +		if (hsr_ethhdr->hsr_tag.encap_proto == htons(ETH_P_1588))
-> +			goto finish_free_consume;
-> +	} else {
-> +		if (protocol == htons(ETH_P_1588))
-> +			goto finish_free_consume;
-> +	}
-> +
+> diff --git a/net/hsr/hsr_forward.c b/net/hsr/hsr_forward.c
+> index f49d962337f8b..1d1d75ed8cd06 100644
+> --- a/net/hsr/hsr_forward.c
+> +++ b/net/hsr/hsr_forward.c
 
 [ ... ]
 
-> @@ -84,7 +97,10 @@ static rx_handler_result_t hsr_handle_frame(struct sk_buff **pskb)
->  		hsr_forward_skb(skb, port, HSR_PT_NONE, false);
->  	}
->
-> -finish_consume:
-> +	return RX_HANDLER_CONSUMED;
-> +
-> +finish_free_consume:
-> +	kfree_skb(skb);
->  	return RX_HANDLER_CONSUMED;
+> @@ -570,6 +571,20 @@ static void hsr_forward_do(struct hsr_frame_info *frame)
+>  		if ((port->dev->features & NETIF_F_HW_HSR_DUP) && sent)
+>  			continue;
+>  
+> +		/* If this frame has a specific outgoing port specified (by the
+> +		 * sender) then send it on this port only.
+> +		 */
+> +		if (frame->req_tx_port != HSR_PT_NONE &&
+> +		    frame->req_tx_port != port->type)
+> +			continue;
+> +		/* If this TX frame already has a HSR header then forward the
+> +		 * frame with it and don't add one.
+> +		 */
+> +		if (frame->has_hsr_header && frame->skb_std) {
+> +			skb = skb_clone(frame->skb_std, GFP_ATOMIC);
+> +			goto inject_into_stack;
+> +		}
 
-[Severity: Low]
-This isn't a bug, but should the PTP policy drop use its own drop reason?
+[Severity: Medium]
+What happens on this path when the slave devices have HSR offload
+features enabled?
 
-kfree_skb() is kfree_skb_reason(skb, SKB_DROP_REASON_NOT_SPECIFIED). That
-means every PTP sync, follow-up and delay frame received on a slave or
-interlink port will show up in the skb:kfree_skb tracepoint and in
-drop_monitor as an unexplained drop. In a PTP-enabled HSR ring this
-happens continuously at the sync rate.
+The commit message says:
 
-The finish_free_consume label is also used for pskb_may_pull() failures
-on truncated HSR frames and for frames sent by this node. The intended
-PTP filter, a malformed frame and a self-originated frame would all look
-the same in drop-reason output.
+  This is only used in the pure software version. Hardware with any kind
+  of NETIF_F_HW_* offload support need to be addressed separately.
 
-Would kfree_skb_reason() with a dedicated reason for the two ETH_P_1588
-checks keep drop accounting meaningful?
+Nothing in the code seems to enforce that. Later in the series,
+hsr_ptp_parse_header() in net/hsr/hsr_device.c rejects only PRP, GSO,
+CHECKSUM_PARTIAL and skbs without a socket. It does not check
+hsr->fwd_offloaded or the slave features.
 
->
->  finish_pass:
+If the requested slave has NETIF_F_HW_HSR_DUP, hsr_xmit() passes a single
+clone to dev_queue_xmit(), and the hardware duplicates it onto both ring
+ports. On DSA (ksz9477, xrs700x), dsa_xmit_port_mask() in net/dsa/tag.h
+does this:
+
+		dsa_hsr_foreach_port(other_dp, dp->ds, hsr_dev)
+			mask |= BIT(other_dp->index);
+
+The ICSSG transmit paths in drivers/net/ethernet/ti/icssg/icssg_common.c
+do this:
+
+		if (emac->prueth->is_hsr_offload_mode &&
+		    (ndev->features & NETIF_F_HW_HSR_DUP))
+			dst_tag_id = PRUETH_UNDIRECTED_PKT_DST_TAG;
+
+Wouldn't req_tx_port then be silently ignored on the wire?
+
+Now take a slave with NETIF_F_HW_HSR_TAG_INS (xrs700x, ICSSG) and
+has_hsr_header set. The frame already carries an HSR tag built by
+userspace, and the goto inject_into_stack path sends it unchanged. ICSSG
+also does this:
+
+		if (emac->prueth->is_hsr_offload_mode &&
+		    (ndev->features & NETIF_F_HW_HSR_TAG_INS))
+			epib[1] |= PRUETH_UNDIRECTED_PKT_TAG_INS;
+
+Can this frame go out with a second HSR tag, or with a sequence number
+other than the one userspace provided? The exact switch and firmware
+behaviour isn't visible in the kernel source, but in both cases the
+hardware is told to insert its own tag.
+
+Should requests with a requested port or a pre-built HSR header be
+rejected when hsr->fwd_offloaded is set or the egress slave has
+NETIF_F_HW_HSR_DUP or NETIF_F_HW_HSR_TAG_INS? hsr_ptp_parse_header()
+would be one place to do it. That way these requests fail instead of
+sending different traffic than requested.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216-hsr_ptp-v16-0-4e49015e0e14%40linutronix.de
