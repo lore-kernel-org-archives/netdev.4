@@ -1,107 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797731909;
-	b=FhSJjevOpT5Tyq+7HPolNQ6yEHRQHtGx2OzAx6YtEgrDeJXvhXlh0lnHimvfLQdD/EaF
-	 adziSWQSzwAAefeC6ad4EBfPaFUe8AqeuMie2MRDl2nDB0kKrvtbt8sBg2EAYCVn4S62g
-	 xmEz/2DgTS+goZ4QJuLNIonsfzq4VUJ7Gt6hjg/Gu2Km7T3W+c8mOHbgtKO40gAcGiZBN
-	 ffXuR3QUr8gloBHYATTckNlxnMNTeFfeJ+Qitr+j4ODmM8L335zVaC32pEB1PmFKkrV41
-	 /NhlDCKH8JtDOIEM+Edxjmv4AzXoUh1gUu/+G4n8Wx3PpdsLUYt3/rwLJ1sygkF4rUw==
+	t=1797731912;
+	b=WDKVGT8kj/x78ZqnHyk2rBExh6nChs4XfNVDQbDwjbGDWC4xvEX6ROLaeF8miNCh5zhH
+	 1/dWQM1f56g3XuZq09pQMG3ylWHLXkc/BJB8Wp+/+CiiZo9vw3p0jIHDyRcmgYzKOzNxu
+	 PBmFx0xvZtpU2QV+27Luj5hr/xVnd12F0e1l3rme59VXnNkUgycl+FLvvcnEjl0+YlcBj
+	 EdefK13lpixjYkbfIIwFcvJLihrQmnYU76iWk88GCN7d6jofbgANV0bq/FCFVgH5K0PvG
+	 Iu+xbcFGaPy7A1eL4AA4ouEBhvfAwUBWYuzWklx3OVpkOVuz4HAsjkao3f+SMpcbEoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797731909;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=M4G37f89QA8/+cCn+OpN7gHCQWtvsIkPUorapJsmymY=;
-	b=sZ8Cl5Bvo/X7mLfnm3x6nmcnTlj9ZnWEznO2EhlT+5jM9X8vXkcya47FwbuTIONwKoZZ
-	 6RGNuOx2G2D98Xh9zyIBWsr3NcdEh8SiCJ0lpBPH+zATRJrhIYORqHinJrxtwIGB5WXaV
-	 3jAEkEZ+/D6nLL/n7HC4s61jYcCiax9mYavyHOek4TC533AARbRg9HhmDHXM2kiZSNFp+
-	 wKe1jMpkxyc9PZZ+XCkHUVgvy8/++2XSjPa2EVGD/xLeGf0HKXYhf41b/9JV59qusqojI
-	 f/YXKzVlzCKO71gA79JkS+9T7VJEAKPSM626QVgLzrsvt0V3leTxXkwI2peWzUDTX7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797731912;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=21lgsmtHRJ6q4ODB/z5TLgphcCgehkEZ2EqX78S1dmM=;
+	b=uK2wd7HSrqSb4q4n1FWyHw/Zan2lNJgSnrMdcDNhm32QnW0tB0EYXUoMpyYuFvExM8zQ
+	 +T/Z/jRMGD/A1twP+aLbgDdQ/3ZQJptVlBb7X2yaou7i7iCCcOa7lN4wIT9TUaKP3l74E
+	 5xJiLA/WwYAyZwEzwUba9gp9BoGzebl7ggc3/ov/1ywW3vaaTnL3+RW+0CwSSYqH9QNaS
+	 IsR8FRDrWqyeQU/o5gNm2eOFKtE+/9tmY6F/iYJ8b8EtSzOAu+NYlxLBj7mZVmSi/TTUB
+	 QkApemHnzUYEV839iptTqkklE+cNVYD3WAEgp1m6mFaQxcx9iqNJPnpI++ZMR/SWv4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jclark.com;
-	spf=pass smtp.mailfrom=jclark.com;
-	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=K4jsNgPv;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QScqdSIM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65505606A32F
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 01:58:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65505606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 811B0606A32F
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 01:58:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=K4jsNgPv
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b9c5e97dbfso302028a91.0
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 17:58:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1797731909; x=1798336709; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=M4G37f89QA8/+cCn+OpN7gHCQWtvsIkPUorapJsmymY=;
-        b=K4jsNgPvsOUnsQnSU/BPQXRDT4fnSKBbF0YLuOfHmtu4NxxrgCeOuI2dlMM6D/Vfo2
-         /flDKFt1YDAiOF7j/KShg8C3D2gA+ml1Wr/obJaKbODhZoRTs2H9bgUvYHKAhRuo1A4t
-         hXLty9ENLjl8seUAG75ImtYkVkaVZET8F4te7cXtFPQmQD7hSqJGai4ytqdxBjwVvqwH
-         Iu3ghN+9lCsub/Q8C+V3Cj2JS/r7SlW/dmTMkO8artNXWuJ0WwDkjhMxWp6pLrRnXM5a
-         mbs2Ai8N0lzLClHnMRCq2BggVDmajYNEzk/sfy0GjVzprQxQBgVk9ljALE76YfpTeLbN
-         Pp8g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797731909; x=1798336709;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=M4G37f89QA8/+cCn+OpN7gHCQWtvsIkPUorapJsmymY=;
-        b=vP+S9+BY9bInd8+5+W/BxwXEr4LdudSqFrOUOVj/b0RGouHd3zhPcFjyB2elTJxEf6
-         OSYIlkCCdxY+AbDCwy54aBfc+iskrm9lg/stLtppNrPfV7kpvObaL1EFD+b+dwdtvKO2
-         3vQrKV433lhGAsBnfAuJ6gEacrtjW5/FUR/Ro7cRcChAeQmQ9LMuuo2BU3lMTRyew3En
-         jphU6WHVj5ypgCDA/Isy+FKUrHXc0v/lzuZvEUzBPVIvBHESEVYyE7BDBx8DQZ5C+yUL
-         KIIzwkAt5k0NiYis3GjxF/AOp6HlWbi1XytPHhBLg8psnCfc4lGgrPU2nwAZTvW7Cag0
-         AGvA==
-X-Forwarded-Encrypted: i=1; AL+hErHZqriQsQAxmRl7NOAdD5/fZU/M1cIdWTyZljdRcZDKL5CqerWQHTHS//NBlI4eEUoFqA9zzTk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHM08nuJO8C0Ebkqe5QqlNx+/CJ2m9LSg7zYOzd4rvTb30Fa2BR
-	qWmtKtgUa1U2Xn18DH9FlWMS/G1VX4cU5WGzhahySteQRKEWi05OkPl7DIWlPDGsRw==
-X-Gm-Gg: AZFdTZdA1sGsicxLaVT7vfXwtlbt96JdXXMu+8brtUjMVaRCLP13Kj67yEVjJCc7F1N
-	oizgBOP73tgpiXXPOCJyP9AHfEzX0Wj388F8ms0Wx6iWBpSmOWaB3lyfRHFhtX5p/4wnfA5VNJE
-	W0YgAu3negISvl6C5+jubQyYDysNMrAaH3RYzg30TNMv4yuCAlgHjQCvYwjpQTo1OOJ6XUaCN63
-	r2TJ799aRgINbfDVJ6KUWxkSNCY7MzaF04tAHzfGfWGPESW8t8Pp5UyNHA8X7GM+9unMbwrCdHn
-	bUoEONl1B/l9JGvJYDgjkfox4bD74g7ccrdkDzAhbmMGLBQZ59jEpYiGJKCn1CtteUURrG3lTCf
-	y6QXoA13qnsdLMTv1p85GcvhChcMnDhCzlNWcARfG1m9xXExVuCDz9774ZklOTPIuEQDtp2AXKd
-	5ON2GWWWhVo/cKKUTySrYW+JvyhR+yRLBRNayFU/sFcHyfnCa71TP65twSiwRzWc6HSuUiUYoQ8
-	GdXcnYfh0bHrb0j66HxYAI7Dn6lFdKlkJxI4bw0UANpE2K/nWFqMh+68vcinQJZBv8lITWQLoKJ
-	aUr/IqnE67ddn2Jvb3w3DEXuKVgimn1ZIbo1yJI278oC+wgEVxpueV4yTAT1h3+Ny4wRyFW4oI5
-	a9LBXGy2xORzxLObV/JbAT2jbJ96pdpOXYoD3RA==
-X-Received: by 2002:a17:90b:53cb:b0:3b0:a1af:e4fa with SMTP id 98e67ed59e1d1-3b9b68f789fmr2312613a91.24.1797731908710;
-        Sat, 19 Dec 2026 17:58:28 -0800 (PST)
-Received: from cantal.lan ([58.136.75.69])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9ba73c1fcsm2220260a91.3.2026.12.19.17.58.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 17:58:28 -0800 (PST)
-From: James Clark <jjc@jclark.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: maxime.chevallier@bootlin.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com,
-	richardcochran@gmail.com,
-	zxyan0222@gmail.com,
-	muhammad.nazim.amirul.nazle.asmade@altera.com,
-	rohan.g.thomas@altera.com,
-	netdev@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH net-next v2 3/3] net: stmmac: xgmac: enable the timestamp interrupt for external timestamps
-Date: Sun, 20 Dec 2026 08:58:22 +0700
-Message-ID: <20261220015822.1754064-1-jjc@jclark.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179772744651.3147.18070904436086263491@kernel.org>
-References: <4a155a3ff6cbffc68709c086c96db8f2e6f5993f.1797505982.git.jjc@jclark.com> <179772744651.3147.18070904436086263491@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QScqdSIM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C67F91F000DA;
+	Sun, 20 Dec 2026 01:58:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797731912;
+	bh=21lgsmtHRJ6q4ODB/z5TLgphcCgehkEZ2EqX78S1dmM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=QScqdSIMRDFfwVt5UZXhmXO16yMTX2frVxm4FODI9rbARha0mK5WASslU1MeQKAmw
+	 SFf+ngp44zr0d99FR8fLv5qw5d0Cb9TDXnK1PhaJHSvpCZHkiXkIWyS6AateZxC8NE
+	 IwFL/0aLjdzRisw3k/i3qhkvuKL0vJaWZfdjWyLSoueqb0XybRMhE9ZX/8MuLw1438
+	 qSQDwOah0itfNXKGIj3u8fnXx1UHMfniTTOXGWc+GFkd8StsEUBJrVi9eDRd+hSKS4
+	 aFX8zIJC76ohVLOcdfzDQFGm6DA+SQ04mDUvDuiS5E4QME6WlEXM0Zs1ytzQ70AD1C
+	 WAVECL3VPzUNw==
+Date: Sat, 19 Dec 2026 17:58:31 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Alex Austin <alex.austin@amd.com>
+Cc: Andy Moreton <andy.moreton@amd.com>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "Richard
+ Cochran" <richardcochran@gmail.com>, <netdev@vger.kernel.org>,
+ <linux-net-drivers@amd.com>
+Subject: Re: [PATCH net-next 0/8] sfc: extend PHC support for EXTTS
+Message-ID: <20261219175831.61fa928e@kernel.org>
+In-Reply-To: <20261217-sfc_extts_upstream-v1-0-ea14ecbedc61@amd.com>
+References: <20261217-sfc_extts_upstream-v1-0-ea14ecbedc61@amd.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,27 +61,15 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-> [Severity: Medium]
-> What clears XGMAC_TSIE if the interface is closed while an external
-> timestamp channel is still enabled?
-[...]
-> Would it make sense to clear XGMAC_TSIE in stmmac_release_ptp() or
-> stmmac_ptp_unregister(), or before stmmac_free_irq()? Ideally the ACR
-> channel and STMMAC_FLAG_EXT_SNAPSHOT_EN would be cleared at the same point.
+On Thu, 17 Dec 2026 21:52:01 +0000 Alex Austin wrote:
+> Extend PTP hardware clock support on sfc adapters. Add support for
+> external timestamping and convert the gettime64 callback to gettimex64.
+> Whilst working in the area, include several other improvements.
 
-Nothing clears XGMAC_TSIE, the PTP_ACR channel or
-STMMAC_FLAG_EXT_SNAPSHOT_EN on close. GMAC4 has the same problem.
-GMAC_INT_DEFAULT_ENABLE includes GMAC_INT_TSIE, so the timestamp
-interrupt is always enabled on GMAC4. __stmmac_release() frees the IRQ
-without clearing TSIE, and nothing disables the channel in PTP_ACR when
-the PTP clock is unregistered. After close, GMAC4 is left with TSIE set
-and the channel still enabled, as XGMAC is with this patch. The same
-holds on a shared interrupt line.
-
-This is only new for XGMAC because this patch makes external timestamps
-work on XGMAC. The close path is existing code shared by both cores, so
-I think it is better fixed in a separate patch.
-
-James
+release is closing so no time to rebute sashiko even if it's 100% wrong
+let's revisit after net-next reopens
+-- 
+pw-bot: cr
