@@ -1,70 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797777573;
-	b=IJpZuyM1gUxNwFVeu/4JJJDrIdr+Hfzc2wh53ZMs3tRbH57PvLEsMwdc8zkxNOgzKIbH
-	 zY9oHG/l+KxOzv8DR1JSOOay+KcZEtFEuVDfqtM5Vy6jt6OdOVjdoRejKegEucMIDDxY/
-	 yDRm9MSIh35l8fqW6+H++gh4AUxEbn+S7Nuvk1hrS7E8sJ8EKx1iJBTVSN/Kp14H8pr0l
-	 1U/CTFGKP40XDRUhdDvz3AIvBhDrxFR5JaSD3k90qqxs6ad/KCWDO6aMgR756HE6RvIFx
-	 XxaOoIbkhRMPbrX+FKEPfXhGn60CRrLFjpfX4pGVOl2i1RbjSXMaLgbglyaE9UWn0qQ==
+	t=1797777607;
+	b=Jn6HWNorULnypu2JPHNxniF89ini9gROdefZ24inpjLesOpvU2ccqHBTcd9HQuYJiMt0
+	 FoePShJxMLNCD45441ghPyCOOG14sTfdHq/4b4NooSmeAtbU2iCWR0++E/TfeIeATffsf
+	 ndcPdX4oKT6S5QfkDLyfjjqOS58mK7Xn102CRqEgYFphDvg4f4j1FYSCTO/zkTYYqL8/H
+	 zWIgEwtU+t+5HtNQXaWxcfG+BsXilGl43BrHnKVBqdA+g3Svbg8eUuXgO0DclFKh5OYD6
+	 I8XErLIbsV+fH3PGly5QBZzuRn9r6aY+oFHfBGXCA3raMV5B3wGvotYlJmw0zYNrB/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797777573;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=vA+skgM+M6lxjANks9yVgYFS0PEX1HSV+T7VkB3oIHM=;
-	b=CEYo4L5oydqAC1UR2oIYVNJpdWDaIEhUHhJFfYSN47Cg37Tt086Py5y5BdtKXMrYfAHQ
-	 owKQ4qQGIEcv3Zk33LyHMmnS32u4UeybzTxGcvmfMsA35L3iFEqmbpgsFuEMtOz+ubN3v
-	 V7Pi4jH3Jl9f/a3SVkVkgKYmnUqQLu/TYRjEWyBcSY3hhtzy+gT4/0CmPIlPBFR67Z04W
-	 UP6fMUQq2Cfx3A1mKCmjh//AQ8Pus4AsPmsq2DbZav456MlyXXYyCRhte+q+qDwe0XW59
-	 dm+G5QH2avwelWSf5TGWvyetSgirzhqH7DnMgzQiKVVc3ToHkdieBD/MjSIQ3gY/6OA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797777607;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=vmK/jDS5rEM2WKQc5BPrwKTZyvkU3PwV2G/uKZf32nM=;
+	b=na1YISZVoi8dBzyon8beT12op+7Qs3FY+BYeeNtRP6gjN3GuMvINQ1GkWChX9AFMNemc
+	 AwQhZr5ABN4BRaaMBiaX97CuhFK3FRRmE9lt+RfMdpPVvssciAxQ3Prdh2dQDnJgOHHHn
+	 hpk5TqaBAvoosdaPHxoAU3Iywm/IfFsluGG3fMb+UuMlMo3sfOxMWOCJ744cqzPooctPm
+	 giHuLYxSgnf8vbRrleiIA7YhBzjKfq+Z9i9osHYoN626P+A1QJgYJD7S3sDUu8Zua0Lfq
+	 Zpzw375OzCluoYTYLNKZPLYFbZyqKQDfTNFMpTEfJHzEnSG3nkQQcnqHMywcG9cBrZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="QW/RAisX";
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iN4Vpyxr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35FC3606A31A;
-	Sun, 20 Dec 2026 14:39:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35FC3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7C31606A336
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 14:40:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=QW/RAisX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=vA+skgM+M6lxjANks9yVgYFS0PEX1HSV+T7VkB3oIHM=; b=QW/RAisXJBQGU6CdSLwZzyLkfJ
-	NsSxSfgf9hTon3+SQiMzOJ+1OSkc6Blm0dgBpENUIULVrJKKmWq5F0jlBwd19FI9rvwRbRBYpsQeC
-	Mt0eJKvr+IhIU0FHI2GFeVfRlikUloS+lPNToG4AezvVrsCJjm4Vn/3cNzdaV9Hli3tU=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xfI4F-006FLO-VJ; Sun, 20 Dec 2026 15:39:19 +0100
-Date: Sun, 20 Dec 2026 15:39:19 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Joseph Telaak <joseph@telaak.dev>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>
-Subject: Re: [PATCH iwl-next v5 3/4] e1000: attach a CE4100 PHY through
- phylink
-Message-ID: <51a92ef3-4535-4bbc-8237-aa73728e00b5@lunn.ch>
-References: <20261216-e1000-phylink-v5-0-61d881e9e2c7@telaak.dev>
- <20261216-e1000-phylink-v5-3-61d881e9e2c7@telaak.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iN4Vpyxr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C5661F00AE9;
+	Sun, 20 Dec 2026 14:40:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797777606;
+	bh=vmK/jDS5rEM2WKQc5BPrwKTZyvkU3PwV2G/uKZf32nM=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=iN4Vpyxrph/ic3r4zbFPY3FpAIxcBP7UXzuVLt89+A2RnOBOvRyG4EIiy6S6q8YsP
+	 o5ULKXV0I+EipWlULxO8+c33Sty0a23PPiLVkEeLQbiuJy+cDmR/Hfr/WhIPqHKa9v
+	 P2laaqf6OoMiwQPzaMfVzd0Riqpv5Hf3e7GYhmnAa2zPb4QY1o/VeJoY1m8s4h3sru
+	 22GQrDZpHe3HgMN/UMOOTHa9w30CI/hrATMkon5qbBje4b3ahsl2BHzP/jpWZMb+3e
+	 TLtYKtoT+Ld35YqzCyRikfKCSAm1rXV0OTvsX8RTRMH608QnTPlATyyrNoXrbsLnRi
+	 i0dOVvjYtTseg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB783AA93B8;
+	Sun, 20 Dec 2026 14:40:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,61 +53,47 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-e1000-phylink-v5-3-61d881e9e2c7@telaak.dev>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v2 net-next] MAINTAINERS: Add ENA maintainers mailing list
+ and
+ drop David Arinzon
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179777760526.2807366.11878053935220716928.git-patchwork-notify@kernel.org>
+Date: Sun, 20 Dec 2026 14:40:05 +0000
+References: <20261220122053.1971-1-akiyano@amazon.com>
+In-Reply-To: <20261220122053.1971-1-akiyano@amazon.com>
+To: Arthur Kiyanovski <akiyano@amazon.com>
+Cc: kuba@kernel.org, netdev@vger.kernel.org, edumazet@google.com,
+ pabeni@redhat.com, dwmw@amazon.com, zorik@amazon.com, matua@amazon.com,
+ saeedb@amazon.com, msw@amazon.com, aliguori@amazon.com, nafea@amazon.com,
+ evgenys@amazon.com, netanel@amazon.com, alisaidi@amazon.com, benh@amazon.com,
+ darinzon@amazon.com, evostrov@amazon.com, ofirt@amazon.com,
+ giladben@amazon.com, ysarna@amazon.com, shaibran@amazon.com,
+ ena-linux-upstream-maintainers@amazon.com
 
-> +static int e1000_mdio_register(struct e1000_adapter *adapter)
-> +{
-> +	struct device *dev = &adapter->pdev->dev;
-> +	struct device_node *np;
-> +	struct mii_bus *bus;
-> +	int err;
-> +
-> +	np = of_get_available_child_by_name(dev->of_node, "mdio");
-> +	if (!np)
-> +		return 0;
-> +
-> +	/* Without phylink, e1000's own PHY code would drive the bus too */
-> +	if (!adapter->phylink) {
-> +		e_dev_err("an mdio node needs a phy-handle or a fixed-link\n");
-> +		err = -EINVAL;
-> +		goto out;
-> +	}
+Hello:
 
-I don't think this can actually happen because of:
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
->  
->  	if (hw->mac_type == e1000_ce4100) {
->  		err = e1000_phylink_init(adapter);
->  		if (err)
->  			goto err_phylink;
-> +
-> +		err = e1000_mdio_register(adapter);
-> +		if (err)
-> +			goto err_phylink;
->  	}
+On Sun, 20 Dec 2026 12:20:51 +0000 you wrote:
+> Add an ENA driver maintainers mailing list alias so patches reach the
+> current Amazon ENA Linux developers, not only the named maintainers.
+> 
+> Drop David Arinzon, who no longer maintains the driver.
+> 
+> Signed-off-by: Arthur Kiyanovski <akiyano@amazon.com>
+> 
+> [...]
 
-You only register the mdio bus if phylink was successfully
-initialised.
+Here is the summary with links:
+  - [v2,net-next] MAINTAINERS: Add ENA maintainers mailing list and drop David Arinzon
+    https://git.kernel.org/netdev/net/c/215f5e69d898
 
-> -		if (adapter->phylink)
-> +		if (adapter->phylink) {
-> +			struct phy_device *phydev = netdev->phydev;
-> +
-> +			/* phylib leaves the PHY's setup to us on resume; the
-> +			 * lock keeps its IRQ handler and state machine out
-> +			 */
-> +			if (phydev) {
-> +				mutex_lock(&phydev->lock);
-> +				if (phy_init_hw(phydev))
-> +					e_dev_warn("PHY setup failed on resume\n");
-> +				mutex_unlock(&phydev->lock);
-> +			}
->  			phylink_resume(adapter->phylink);
-> +		}
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-This is probably wrong. There should not be a reason to bypass phylink
-and go direct to the PHY.
 
-    Andrew
