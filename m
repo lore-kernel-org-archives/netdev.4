@@ -1,61 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797775188;
-	b=XVSvpDh4HfvDFdSx7KroclQAtLV6my1PEJwqH54Q80bzdtcaXagovb1HT1+9IUoY8avQ
-	 1Cta0YgPhGaRlGs59MTUUlXXtscvK9Q1l6Y7CGspdAwtCYW4VyxhOwou7jntd330TLkqC
-	 xQdZbcJ1Vf16ogaRNNueKCM+F1+7xyi8R7R7/O5gtstVxqtMmHuLry/YQufznxxSFGwYU
-	 9ekpIZbs68MEIJXnYFQPrhlBCGQag5KK2+vVVt+svas9cvY/WewOoLOTH+FRrSmsiX48F
-	 hecFaSV9U80fIYhxwkSD4Mt5UdEDiEX9U6UODVi2lDySRdYVxkKcdMIYLXesg67eLbA==
+	t=1797776096;
+	b=aVqtK5abUnAhBcCxW87oN4gXtzmTldNBqaXiy2v0ajSs2puO4bQzsmqLb07DRjzlhjVI
+	 5wH7u4uSoWHJniZH4i9ziDoPXZddUNvk9Hsm2k7ZbR7cvuN/ClDO8li7da8R8my+5ByTo
+	 Z7OW9xcT6Ga//WlI2Kh/2Qql1WPYwsrTJmowdZdKGv+CRpuZvp15DJmZsjwndDf0xQd6n
+	 v4SverHIqR+cf9MgN7xHFQPJcAACX37Fob3dW4Q0NAKzAwSqFvvdC1J6CgLWfTm1LQI+s
+	 4mM82b5oeAyUeQS2rFAiP8FhY6FQaqZNpkHlghcm9qtUkyETO24q4rzZ/VIy1aXSxQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797775188;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=AbHNErFOLEafUfNbMWuFISz4fiR7pkcBTTOaIZ2U4ps=;
-	b=41E6FSCN47b22+kHYhM65s6jJWqTUVhA4U6nEvuHkw/cqrnLwE0g7AYBhSlvdwp/4H0N
-	 GWVgxOOp4a6iyUS25TGVVdgMg7xA5N+nhgyMXjrAjpAO09iNNIjOmGSrxrBEsL/4gowoF
-	 8CM7SNyQbPxK72R/9Mou+WHqOKQZuB+UiF8xdQpD4LJS+vrDoRU+yxsGi4j4eE5YUOFiv
-	 5Ba1a/dtnbtrEHc6MgcK6zKMpC8oVBDCk1tJc0laH7FlerphSicsakdadLD6J216dYasB
-	 9nmTZ2x2lw793uzfQV/Q1sOcdxv1b68NTFDmhgC6aYepButjoiJFinT5c6mvyp4mErA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797776096;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Qwlin/LE4wWEdKRew9F1OHoAt66wqn+OAwW7Odg1oSQ=;
+	b=zO66H5v/4CntQaXanicKRgyJx6QE/1VBWrvbg8MPEaTLC3E4qxLplzG/Bo+drSXVFfuC
+	 /HbERPix54WUWF7uQLf4pVC0uObpcj10sOY0ulJiP/x3tqt40leUhNVRpZshSTnC5/lWt
+	 NChQ7fEnllTM7aXwXs+2+l7qiiVmI1wJZVMMW21DWRgvThSHo6WM/PmORCT77zCuG5Y3g
+	 Re0Pft5MAEN2qX5DQT3JEBHOAekZ0f0qd1vG9Je/6eB8e96pghrHOWJtXSE4zp4g3ZWB2
+	 gWMW36FU9y/nkMIC2eMqG9BHeiS7MXwYgDPZT7W1RDUuZXAW91blzzy11wXvhHAhFdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghRoq7t9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=f6FGXCK7;
+	arc=none smtp.remote-ip=91.218.175.18
+Received: from mta0.migadu.com (out-18.mta0.migadu.com [91.218.175.18])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81D5E606A336;
-	Sun, 20 Dec 2026 13:59:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 488B3606A31A
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 14:14:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 488B3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghRoq7t9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A8A51F000D9;
-	Sun, 20 Dec 2026 13:59:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797775188;
-	bh=AbHNErFOLEafUfNbMWuFISz4fiR7pkcBTTOaIZ2U4ps=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ghRoq7t90p4eEO2gPD/UZexq7dGs1WGtVLWHqjywiwGJ+9J24XOwMERiJIrp5V2bR
-	 rhxRvmq3V7ydTyW+B6kWsuaeKyWeUEWIK1NqupPIqE43QGFbVHF4fFSSj6jA/7NJnq
-	 ZyIdAJEa18UJPa7p1pF7YmannX06bynYtKGc8faaoQi9wz6bm9VhL/eFgUZihzhbUe
-	 UwGkUL3dBFQnWBMyrFIjIxe0uP3IikeyIfafE8fx0dHT2FYCi/DkEYbs9w46d7PVHa
-	 SwqngexJHDU04mmRCUTQWnAy3CG6newGSZFJsyRrfyiBLEZYjzrCSBsYpJQ9zPZXat
-	 79LyTO20qKjCA==
-Subject:
- Re: [PATCH net v3] net: reject oversized heads in alloc_skb_with_frags()
-From: netdev-bot+sashiko@kernel.org
-To: zhaogongyi@bytedance.com
-Cc: netdev@vger.kernel.org, willemb@google.com, jasowangio@gmail.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- yanhaishuang@cmss.chinamobile.com, narcisav.kernel@gmail.com,
- stable@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sun, 20 Dec 2026 13:59:47 +0000
-Message-ID: <179777518710.3147.5980770679151803542@kernel.org>
-In-Reply-To: <20261216134050.9165-1-zhaogongyi@bytedance.com>
-References: <20261216134050.9165-1-zhaogongyi@bytedance.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=f6FGXCK7
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=xJoVxn8MXlD7Io586b30nUaxFXP4yHeJonwL8hbe2EE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797776093; v=1; x=1798380893;
+ b=f6FGXCK7I0kViCYB7uT4Ftm7gaV4y2rKbDFzGLBz+UPaxndKkNmgWHnzDAFfQFVt9daw9ZW3
+ 8UYpa0DdNd6ns/oNQyfJ0oSQyIk6efHIWT4B6VSnLXRcULFbcoeVpY2tWZj2VvI4P05UD47QlXE
+ vRBtXmcP5249U5tFVd6x4wRY=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7a0f87b9b4e8eb70;
+	Sun, 20 Dec 2026 14:14:53 +0000
+X-Mizu-Trace-ID: 7a0f87b9b4e8eb70
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <ca082511-b1c4-4e31-ad62-132b06e70466@linux.dev>
+Date: Sun, 20 Dec 2026 14:14:51 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,112 +58,40 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ptp: ocp: initialize system timestamp clock ID
+To: Jianqiang Zou <jq.zou@outlook.com>,
+ Richard Cochran <richardcochran@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Bin Yu <byu@xidian.edu.cn>, Mingyu Wang <25181214217@stu.xidian.edu.cn>,
+ Xuan Tang <26031212449@stu.xidian.edu.cn>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <TYCPR01MB116074E6255BBF4068168903D895A2@TYCPR01MB11607.jpnprd01.prod.outlook.com>
+Content-Language: en-US
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+In-Reply-To: <TYCPR01MB116074E6255BBF4068168903D895A2@TYCPR01MB11607.jpnprd01.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On 20/12/2026 03:43, Jianqiang Zou wrote:
+> From: Jianqiang Zou <jq.zou@outlook.com>
+> 
+> ptp_ocp_signal_set() uses only the PHC timestamp and should not collect
+> system timestamps. ptp_ocp_summary_show(), however, reads the pre/post
+> system timestamps and therefore needs an initialized clockid.
+> 
+> Pass NULL in signal setup and select CLOCK_REALTIME for the summary
+> snapshots. This prevents either path from sending an uninitialized
+> clockid to ktime_get_snapshot_id().
+> 
+> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+> Co-developed-by: Mingyu Wang <25181214217@stu.xidian.edu.cn>
+> Signed-off-by: Mingyu Wang <25181214217@stu.xidian.edu.cn>
+> Co-developed-by: Xuan Tang <26031212449@stu.xidian.edu.cn>
+> Signed-off-by: Xuan Tang <26031212449@stu.xidian.edu.cn>
+> Signed-off-by: Jianqiang Zou <jq.zou@outlook.com>
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch fixes one caller of the faulty retry, but the retry
-  itself is left unchanged.
-
---
-
-net: reject oversized heads in alloc_skb_with_frags()
-
-This commit adds a check to alloc_skb_with_frags(). If header_len exceeds
-SKB_WITH_OVERHEAD(KMALLOC_MAX_SIZE), the function fails with -EMSGSIZE
-before it calls alloc_skb(). The goal is to stop the pfmemalloc retry in
-kmalloc_reserve() from reaching the allocator warning in
-___kmalloc_large_node().
-
-Link: https://lore.kernel.org/all/willemb.2a642f9c61714@google.com/
-Link: https://lore.kernel.org/netdev/20261108180953.67715-1-yanhaishuang@cmss.chinamobile.com/
-
-> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-> index 8ac7ad1378a12..76ab0444a7097 100644
-> --- a/net/core/skbuff.c
-> +++ b/net/core/skbuff.c
-> @@ -6964,6 +6964,9 @@ struct sk_buff *alloc_skb_with_frags(unsigned long header_len,
->  	int nr_frags = 0;
->  
->  	*errcode = -EMSGSIZE;
-> +	if (unlikely(header_len > SKB_WITH_OVERHEAD(KMALLOC_MAX_SIZE)))
-> +		return NULL;
-> +
-
-[Severity: Medium]
-This covers the alloc_skb_with_frags() callers. Can other callers still
-reach the pfmemalloc retry in kmalloc_reserve() with an impossible size?
-
-The first attempt in kmalloc_reserve() is quiet. The retry passes the
-caller's flags through unchanged:
-
-net/core/skbuff.c:kmalloc_pfmemalloc() {
-	if (!gfp_pfmemalloc_allowed(flags))
-		return NULL;
-	...
-	return kmalloc_node_track_caller(obj_size, flags, node);
-}
-
-gfp_pfmemalloc_allowed() is true for a PF_MEMALLOC task, for an OOM
-victim, or when __GFP_MEMALLOC is set. In that case an obj_size above
-KMALLOC_MAX_SIZE reaches WARN_ON_ONCE_GFP(size > KMALLOC_MAX_SIZE, flags)
-in ___kmalloc_large_node() without __GFP_NOWARN.
-
-ppp_write() is one example. It only checks the lower bound on count:
-
-drivers/net/ppp/ppp_generic.c:ppp_write() {
-	...
-	if (count < PPP_PROTO_LEN)
-		return -EINVAL;
-	ret = -ENOMEM;
-	skb = alloc_skb(count + pf->hdrlen, GFP_KERNEL);
-	...
-}
-
-count is bounded only by MAX_RW_COUNT. Opening /dev/ppp needs
-CAP_NET_ADMIN in the user namespace.
-
-Would an OOM-victim task that writes more than KMALLOC_MAX_SIZE to a PPP
-unit hit the same warning through this chain?
-
-ppp_write()->alloc_skb()->__alloc_skb()->kmalloc_reserve()->
-    kmalloc_pfmemalloc()->kmalloc_node_track_caller()
-
-Head expansion may be a second route, though I have not confirmed it end
-to end. With the new limit, SKB_HEAD_ALIGN(header_len) can be exactly
-KMALLOC_MAX_SIZE. If such a head was served from reserves,
-pskb_expand_head() does this:
-
-	if (skb_pfmemalloc(skb))
-		gfp_mask |= __GFP_MEMALLOC;
-
-	data = kmalloc_reserve(&size, gfp_mask, NUMA_NO_NODE, NULL);
-
-Here size is osize + nhead + ntail, which is above KMALLOC_MAX_SIZE.
-Could that reach the same retry? pskb_carve_inside_header() and
-pskb_carve_inside_nonlinear() follow the same pattern.
-
-Would it make sense to also handle this in kmalloc_reserve() or
-kmalloc_pfmemalloc()? For example, the retry could fail quietly when
-obj_size exceeds KMALLOC_MAX_SIZE, or add __GFP_NOWARN in that case. The
--EMSGSIZE check here could stay for the errno.
-
-The patch is Cc: stable. Could the commit message mention that these
-other paths are still exposed?
-
->  	if (unlikely(data_len > MAX_SKB_FRAGS * (PAGE_SIZE << order)))
->  		return NULL;
->  
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216134050.9165-1-zhaogongyi%40bytedance.com
+Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
