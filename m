@@ -1,108 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797801284;
-	b=reKPdjfdTSWmBWa1R/Lpa4aGqMHSeRSdWB4A2j2ydLYLNZoklSNnn+ubXucEAZ4uiv5D
-	 N8ky0vndnl5Uq956VZulo9MXn03OFIBoINR0PEu6dWA71RK059KdI+jqow68/dxoojYvl
-	 gF7anx3BuGqNdBoDcMePrm2rnDXF06HaKUJmEpGXFpjkZKQfIcEnDR5jkqvP7b7lW/1/K
-	 Ic9RBk7/CFjk0snbvu/CON6kSgNysOObVdrv5kiyI0coxPAcurn6GFY7qK/cG8QQTtuBi
-	 V06CMkS0j0V/cPgqS1mpXx3bVlTk1S/6HQ6vnYCdWophLjC1bm8oAeXUqPK1XqbDOZA==
+	t=1797802353;
+	b=rtao2wtO0VUBi7aR7Cix3l/ibWj783Focar2Tcrwqhk1Hn4yDgi5Vyg2gnhp3MHNAwt7
+	 nr45lyKIygEGGU4d0XcT6nmAsLeQ8SR67dwKE1flUqX3d2p6gIyfKKTXxJE71Na2fPiQB
+	 9Mkgl+P4urDSjKrc8CMH5uLyCoRJzCKfnWyyQqz2CTlUPOQKqGkZpDEKiiBYL3+6glg+M
+	 rxG3x02QgEwL/hf1hWHybgpb89jq87qjsQwNWD2CkJelVsii2DdEA6uyf1UgoPe4yqsZD
+	 X0rQYTKfgt5qWr3RTteYjPY0GXZ+fEIxpa18XI46KRIoJq9DdV2nrhJIWGKFdyNR4Kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797801284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797802353;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=kDNdQdOt91WIikAjhUmPzd/BO5nY42x1mPBumdaOGak=;
-	b=JpC5IlAjDi/DDtfJRSgSqObGr/pKK7+PCIs523nBU7VG5X8pJ8ZM9+sSZGafYwnU2EWi
-	 ackF9C35MF+X6y1SsmLEY4fs9uNnUiv/ZReKt9s2zoJ9rp3S4ieeTL+TPrBonvDe9Eq24
-	 zsgxLExSt6zh9ePfV7cOgRA2MMETCYKaF/MyKcMMrHOfKcfeTzCkvAtAkWf28OIOwci+k
-	 IWHmjx0FO9y2qT2G0HqQhiBc7EwWB8VcJMbhJNPX2UC4yhAYYaLfwqZd29y6hkV2EYqpb
-	 ATJdDfF9PHg4matKoB689LzR1JTa8knUoVoSjDJ47rP0/ikPZ0JB0otFd+CMVx4x4PQ==
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=6DWv9BMlQynkKDP3RKCHPfzAT9M+BidNk9WcbWHbFbM=;
+	b=vTqMuQh7AU0qSNCcp5J1x+DKlse6/I1IOHCHgWvHFR7PfVhgX3Vut9YaEB/lczWZZlNC
+	 17KytMa0+YKc5FrZWKafz3xwOPO7ziiddfsVQCOUry0tLuxzB55+Z4e6BkeC9u+JQztHr
+	 poiBgWnpSXoXKkAYfOPeUGgkQiO9RyabZC5Q6uboU/XNyVvUU4mhDKgbIOs+blS8ny1Uc
+	 AoVjvTQI3O3im4iV8hDD24ODx25Vxrur1hF7iMZzvc73OzFtf/DOA83AcUtzWZvVx2+h4
+	 YuF2ChInnVkJruOMYyd5I5cm5Q7do9UGzDmfj9/JRwi5dW/sOKXnJbLigS7DsKsHezw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wkennington.com;
-	spf=pass smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=awT5NZ7A;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L9K1ZKOC;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11514606A32F
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 21:14:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11514606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1356606A31A
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 21:32:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1356606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=awT5NZ7A
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f53bb01f69so20546325ad.0
-        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 13:14:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L9K1ZKOC
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e9cec84da4so2528977b3a.3
+        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 13:32:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797801282; x=1798406082; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kDNdQdOt91WIikAjhUmPzd/BO5nY42x1mPBumdaOGak=;
-        b=awT5NZ7AJ7R4xVwLEb+sccL1uy7ogmss0996IUKM6vT9Hvk5fafH3+doxk7+QxzPJX
-         mt0Z/iU5YrghHKH2Tz1Rty21GTVS9zPwk8B+lFXsPoRD3okNrc6RU+5/EqEBi1lkydWw
-         gP9JNU4ybWjFo7X45gEf00QGKWget0+Ge9hec0xJZPQ02q64UGCHh20nhPCBMdvoEIyT
-         +TGF8CGuevKHdqDG/Vl9c5cnjNt0Lu4vYtxG/sBC6r0H4PCag/c5OPTkEMeq38ZHCO1B
-         Be/lEWWLxw5myMtGE+0Ld0z76OtcXVYHLOKnVbERgKgZF3aHE8ucfYLLKpMne3Y8O3Ry
-         pNeg==
+        d=gmail.com; s=20260707; t=1797802352; x=1798407152; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=6DWv9BMlQynkKDP3RKCHPfzAT9M+BidNk9WcbWHbFbM=;
+        b=L9K1ZKOCf+7Jmu/AXusBoLZOkch60okgKCXp3NFr8p1hfBGKAdchbqLkCzm56Qddu7
+         KxiRmWtNYvWCE3nvupXpl3UefjsXiMPgaPVcq31LRBzT0C7neJSGMNLMGdJ14pEocvC6
+         HUPaSEdHiA3oAjyAND0hSNhKFxlSfpymTd+9mYdIigX7HKHMZujXL3qTl/GY6pfWpwNw
+         I//4QsN4/Inix3Zb6P1P16jPMhoucLIAXmgiQoRfSQU5SdCUPAm7bHNUOib4FzkCqYSh
+         SuG2Rt2seJy1uaCixPEcO43ZTwZayoGXP23wkKXWyx76twxHNH9GDIaILz8O8HJItDdJ
+         s6Tg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797801282; x=1798406082;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797802352; x=1798407152;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kDNdQdOt91WIikAjhUmPzd/BO5nY42x1mPBumdaOGak=;
-        b=RuOhKz/+F0rT5R+hHtS3U04kMXatUOtrgA+Ufs5XAbmkaUgOK5JJbflqgZ9WIZsAIz
-         jYa9c0jg1speKNGDRo/nTF7+lv/L1Jl6S9W1Z5EMTvgj8n432HvUcCYhDPnUtir5t7Mt
-         iZwYVKhh6ok0A1xFPYAs3Bd/Z/2D6Net38hNOYUU1t0KNxxsQ+CpXG0SAA0I+Ki8nX3s
-         9luqB/CIVi/zfvqEzeTi8tbC56q9s54Tncq+3FLqfcIwGTBD452ZnfD4n6gD+dwEhvIf
-         jGAExHygCMG338XRgtE/noMi5/oX42TmC/x6+DuYE9U1cOSoZGm1OV41wgVXdvAZEX4S
-         uhEw==
-X-Forwarded-Encrypted: i=1; AL+hErG+kVyoHkyPeY1eINl+teGoy/m4dMlKWyBtIpkX45aE+u+aZ7iDBzRvCoEIMmv+Vgp/q4GlP5Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEKUfmnaxyzcNo3lhkHCGxJapTeb53ZwAFPL22FSl2C5LnwIumo
-	P+/9DxA/HiPjpIO/kB68QuUCdqFih7tTThC5ndGK+FdMTi2Uda25zEFHP+gdes3qcB0=
-X-Gm-Gg: AZFdTZfqdOUDDyUWh2PFwU9lDhZOxa3dDb/g9yYfAYfE2GSoZxkd0U8krDWlTbRHz/8
-	K5/C4+rl+Q0gHKOYSG7Uu3KcGU11wChN0IWmA/XqpwUMa1617ZLO6fUmBF+E+TgnBFNe546864+
-	60z6PrH3kU+cdn6w4fAOqTf8BU1GvDdIj84fkdOvOWbtOBgUVhhyO9KEnhLHiu+v1WAx0fOq+2X
-	c1vW7s2N1FpbEM/+qbu+nQA7UdeVy+dgFEWHXMcWh87u0hnQxbQ7q+pLBUrxSQal54PlF53yx54
-	Bt4GN4pq4WEO4AbdBOgDJ/XG74cpwpgKRd+vnv3CtpjrONT8vk77WzbnxPb5m3FAf0aU9teL+AX
-	2CsSsyC+HwCrwPrq7Bz0fcAH19oRSRS8eIgoX4T88GwSHNfKJqS0GNmdb1KqAn9viQevwsOAV6B
-	dsLpuC6aIp2BD5mx5TWpY/xXzoYQSLVMJoTbdltdHZiQm84x5qNAWc3gIPhSuh4k7JUoqDuL4gz
-	QNFXlX6oooXp3dP8RQp84nIWI0zA43AsObEB1Z9XSIsCBXdm7nB4AqkQg6q2FMJbJcaAtP0jsck
-	00gK3Tvqlwb76w/barbbX180IXc7EKCZ5KuUh8EUEvFwk/eciayUV7d5OGkZrizA8k70D7zE3yQ
-	Qk0wpehvp9haYRE84InxkaX+Uh4GYSAKtKr0=
-X-Received: by 2002:a17:90b:1b11:b0:3b9:61b6:f4a9 with SMTP id 98e67ed59e1d1-3b9b69413e6mr4082572a91.38.1797801282333;
-        Sun, 20 Dec 2026 13:14:42 -0800 (PST)
-Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b23d1esm8618077a91.9.2026.12.20.13.14.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 13:14:42 -0800 (PST)
-From: "William A. Kennington III" <william@wkennington.com>
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Jacky Chou <jacky_chou@aspeedtech.com>,
-	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
-	linux-aspeed@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: ftgmac100: Use phy_get_pause() to resolve negotiated pause
-Date: Sun, 20 Dec 2026 21:14:40 +0000
-Message-ID: <20261220211440.2427036-1-william@wkennington.com>
-X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
-In-Reply-To: <0355be12-dbe8-4e98-ba5e-60222a4f92f7@lunn.ch>
-References: <20261220104733.891104-1-william@wkennington.com> <0355be12-dbe8-4e98-ba5e-60222a4f92f7@lunn.ch>
+        bh=6DWv9BMlQynkKDP3RKCHPfzAT9M+BidNk9WcbWHbFbM=;
+        b=migE+vJmQ1goIXUyvw2gSMgeXFhwe4Rov79GvDD1kJgsOm0JATDT4MS2+BY0tyDWMI
+         C/T2JP4/tGv6Nxap20IDGa5X6tO3HRFUIDX3NgDAfkcfQ8GuSl1agA+zpe3Jc8GnUQB2
+         cOO8818ew5DZuK6y/zViahniDkRzZ0e58eyaGjZwmN9wqXwFXQEp674/ql7fJFWlzj8b
+         xLMWY7U8jJD6IDKdqLuTbgp6G5qkX4xJfXTzO1DL+doG25fMXQWcR7WtsONxhAihUSsu
+         XYabE7PKYZS3Cd9AAl9nX0MzAYpXJxPSa8Mp/Wg8+VNOPW3oltukI7Wj+VJl+Ayggu5O
+         5biA==
+X-Forwarded-Encrypted: i=1; AL+hErHw6nrUxFQRCtVQwhFP5WLDdakd5ddLlp8MJYjUvIoBBMsecnZk5kt6fYWNBDhFnOMi0YW+gtc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHp7rM5r5rkFAuWpTBC0qhQVeWWBpqxBQWqyk+uI5act86jNSmB
+	JKNaQX83fOzLy2AZ62UFbpY7qI415sb5CrofB7TDIVNCTIK3oSkV4ZrL
+X-Gm-Gg: AZFdTZdtUFtrhRAdBwwNAgnlg6luKlCIdHeSw3dNYBEnyxzVyl4HfXVo/rRxEP3p4yp
+	9VF35tRQo7yRM1pSFx+QVzxYqSgkm70NZkFr15lbtbtocqRrQ4daVFk9BTbioVpQaRMT4OaKcqW
+	hu9ecavBkhyyXgXIfeYL92FowqW+dZQXD0F2sPp0nv3AxznfHfhdUDHaw8cVFAS+QDpsBCvc5+W
+	koln2S9t7LSKw5lAwvNcT8Pi5VVcdJ0EAICNmsM5lWyy+x6GjJEZaElvQvAopSACT52eEYyNzd7
+	d3Pp+MsghEscqaTkgcYKRhfypuMin3qA33/oiS8KdPZs4jlQ2/+WecoXHWciKJX0juWtZlUv0Rt
+	TqK9kHx23PzM+jYJor5TsHtfMa4WrO6Od82Rz0Y4WAFlJp/ixjylJtrMvY9fHcMDVayxK8Fg3A6
+	W4ZN+inmjbKS+43vJ7OogMA7nBUuvnV8JiSLjsmKEA3CThSBA2OOdpbSMNF6BjC+qaHNjVn5Rmx
+	YVz2UbTW8UTSEzIiBwNddQHd0j7UdWvPq/EQT648OseE7f1Yv7tcsE6eJQ6bPeVu/A71asaHgA5
+	kkXr/fnUcZ6dqsmySxTC74ZvjeAvRTMrceXKGEpnoFfsCB8Pj40=
+X-Received: by 2002:a17:90b:1c03:b0:3b7:e592:9817 with SMTP id 98e67ed59e1d1-3b9b3afa156mr3741945a91.34.1797802352158;
+        Sun, 20 Dec 2026 13:32:32 -0800 (PST)
+Received: from localhost ([131.107.8.175])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98939a3casm6749230a91.0.2026.12.20.13.32.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 13:32:31 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,40 +87,67 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Sun, 20 Dec 2026 13:32:31 -0800
+Message-Id: <DNPVQUH5HWDF.33RU3WL4Z5XR3@gmail.com>
+Cc: "Sergey Ryazanov" <ryazanov.s.a@gmail.com>, "Johannes Berg"
+ <johannes@sipsolutions.net>, "Andrew Lunn" <andrew+netdev@lunn.ch>, "David
+ S. Miller" <davem@davemloft.net>, "Eric Dumazet" <edumazet@kernel.org>,
+ "Jakub Kicinski" <kuba@kernel.org>, "Abdun Nihaal" <nihaal@cse.iitm.ac.in>,
+ "M Chetan Kumar" <m.chetan.kumar@intel.com>, <netdev@vger.kernel.org>
+Subject: Re: [PATCH net v2 0/3] net: wwan: iosm: send the host sleep message
+ on every suspend
+From: "David Westen" <davidlwesten@gmail.com>
+To: "Maciej S. Szmigiero" <mail@maciej.szmigiero.name>, "David Westen"
+ <davidlwesten@gmail.com>, "Loic Poulain" <loic.poulain@oss.qualcomm.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261124172627.41847-1-davidlwesten@gmail.com>
+ <8a69bc6b-b00b-4906-9be5-b2ef633825d8@redhat.com>
+ <DNNXPDGEITTZ.3Q5UKGKHPNYF3@gmail.com>
+ <CAFEp6-3bFjv4C99pfFtrND-WUdt+2ujTicf9YVyiZr4t=P97Bg@mail.gmail.com>
+ <DNO05NNZX7D3.B77UG59WC6MN@gmail.com>
+ <d81de7b3-249b-4baa-9908-00906b0012e7@maciej.szmigiero.name>
+In-Reply-To: <d81de7b3-249b-4baa-9908-00906b0012e7@maciej.szmigiero.name>
 
-On Sun, Dec 20, 2026 at 03:53:06PM +0100, Andrew Lunn wrote:
-> Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Hi Maciej,
+
+Thanks for the feedback!
+
+On Sun Dec 20, 2026 at 5:12 AM PST, Maciej S. Szmigiero wrote:
+> On 18.12.2026 17:34, David Westen wrote:
+>> 1. Explain in the commit message that this BIOS has no WWAN _DSM, and
+>>     that the modem crashes on the doorbell path even when it is kept in
+>>     D0.
 >
-> However, i think there is another bug in ftgmac100_set_pauseparam():
+> That's for sure a good idea - people otherwise will wonder if the issue
+> isn't just modem being put into D3* instead of D0.
+
+Will do.
+
+>> 2. Add a DMI quirk list for the doorbell path.
 >
-> 	if (netif_running(netdev)) {
-> 		if (!(phydev && priv->aneg_pause))
-> 			ftgmac100_config_pause(priv);
-> 	}
+> We don't have examples yet of systems that need D0, nor certainty that
+> they indeed exist so adding an empty list AFAIK makes no sense.
 >
-> phydev should not make a difference here. If pause autoneg is off, you
-> always configure the MAC with the forced setting.
+> Instead, let's maybe add a module parameter to let people override the
+> automatic D0 vs D3* selection without having to patch the iosm module
+> and re-build it, that many users could find difficult?
+>
+>> 3. Keep reading the _DSM and use the doorbells only when it explicitly
+>>     asks for D0L1.2
+>
+> That's also a good idea - if a system explicitly requests D0 I think we
+> should default to D0 path unless we're certain that the data in modem
+> ACPI object is wrong.
 
-When pause autoneg is off it always calls ftgmac100_config_pause(priv)
-regardless of phydev. The phydev check is only there so the
-!phydev && aneg_pause case still configures the MAC directly (since
-there is no PHY to negotiate or call adjust_link), though !phydev should
-really reject autoneg=1 with -EINVAL instead (which the phylink
-conversion below does for the no-PHY/NC-SI path).
+I'll do 3 in v3: any _DSM result other than D3L2 keeps the doorbell
+path, and only a missing _DSM result switches to the host sleep
+messages. Systems whose firmware asks for D0 keep today's behavior, so I
+think 1 and 3 together cover the concern, and the module parameter would
+be redundant. If a system without the _DSM turns out to need the
+doorbells, a quirk for it can be added then.
 
-> Everybody gets pause wrong, which is why phylink made it much
-> simpler. If you are having fun hacking on this driver, you could
-> convert it to phylink.
-
-One step ahead of you :) I posted an RFC conversion to phylink (along
-with locking, page_pool, and 64-bit stats) for net-next here:
-https://lore.kernel.org/netdev/20261220083900.1-1-william@wkennington.com/
-
-That eliminates ftgmac100_adjust_link() and delegates PHY/fixed-link
-pause negotiation to phylink (leaving only direct MAC FCR control for
-use-ncsi). I also have a v2 of that RFC lined up to add
-ETHTOOL_LINK_MODE_Asym_Pause_BIT on use-ncsi and rebase cleanly on top
-of this patch once net-next reopens.
+Thanks,
+David
