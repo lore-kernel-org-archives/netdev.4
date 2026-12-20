@@ -1,64 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797733261;
-	b=34yRDF+WgZRDQoB6hap7YcqRf/3pWQZvPpMRCoY/0P+FR96WUTEQK3KQ8YeiRh/0K16H
-	 X0FKc5wULxMycezVO/16lbglZkq6Z0ewDBPMWFLSlRXO0IcGZtKPkRD2EQ6kVkfbqVP6/
-	 oWvS0uibXUUyHGLNTeabk55IKhflledMm6DN5FX53uz/rjG+Gr7EZvKQTQ6WJKH5EhO7Q
-	 0MszBbkl9djJ/T2B3OGNUklXw41lYOE9Uk7Z+4OPcTJAj55HmfVTaMGxbOXwCJYys6F8m
-	 SAfW0hLHjDSxC2OdzRk+rAyGfvDkkVwCpdBXmQFXqXzVj0JEX4uV3LxyUGhdMCx9/8g==
+	t=1797733684;
+	b=ZXnbF9vCqofYwPxKIYvLTZjJZ0tIneQ51n//wfMuqkY03YcAmr5D7khlWBWkvGxNrbjy
+	 9nT6aQCh4/6TCUcChwFIllb2VqeOVJ9r9T7KntMWdnfzFvsHYqsqFnM2UkEjCmTLMRCga
+	 EuIkBf5ev8wJyAwPZ4eF8nl6QqY3LhNCPgTcsSBLKW9VtYq3MKthdO5SQtRGrQUs/3S1M
+	 qOdJNHY7V+poxCsHQZ5A98ddV96OOm8f/N59M8NV1+b68scqklMpZ8P5z2OxeQjBHqn4J
+	 y0SoI/25+ErRN58oMhDpqShKW90Nf6HcJkWwlnleTIrD7nVpw3kvZzwnnFMJBB22aGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797733261;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797733684;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=+Er30Kg0OBoeEdBvVY4jBFh+PMfAzux26CIJU+NPLDI=;
-	b=DMT0G+v/PdJ2GBbntQLY17Uj0UTOoomrtlEYoLOEGnV8t14EsSuHx7Zlk9/OySqZIzly
-	 5Rcp3LczUshB7ucm8BEzh1yipZvb3Qwn23MUVJjYW6JTPc2w8LgfAkg2D9xtCzFfWaPbm
-	 dS3+dE0zyy9mHgCKbmb/R1Vp1bFdy/rHMSF9qZasFrCPlCjINpkHbCynRTadASs9mXs1B
-	 FfCFpqHoOK/yiEuk6+2VVoRtUS21lRJsMEJCldvCOyOEVSRAwVVywfUcsv6LRdQCQHSRU
-	 b7HMr3+6nH4CySOk0lzJsQ3MgN23oSt/5fk5sNFltEITUa4+xJ/j1m0tpH8cpuFB2Lw==
+	bh=tTsJxZ20nYgQgEXaKFubQ5h8G78aj2R3uM2rYccOaoA=;
+	b=w8Czd5BXMNIDSJEkHMWGyTRHxyeskwGAzlgBGtk2DqQIXXjyB03AKT744+dDocqmgogu
+	 /rxkix7+9ro18t/uvad76OKwvcjT4p2MOCE1q0N/qQ4GcXVajgZ1RzObP4fUiajG3PtR5
+	 HBb9oj9C9gPBh24aT7V+obz59Ng5AESz08L/I74zP/aMzwQ5omjz8GUgSfX5y6o55AspP
+	 5VWNokg049RvEtU7Ra9GakN3MwqnS5rfakZbhQbVyqAvy2I4yscX+P7cm81EPTSmYiEJA
+	 2yCVFevnjabopqLSdYMSu40GAlj6rg7E4ypHrrxsIhxoYIJ9ccR31xagU0hgumb3nHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9f7JL8v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GS/z8yBa";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BBB6606A32F;
-	Sun, 20 Dec 2026 02:21:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C8E606A32F;
+	Sun, 20 Dec 2026 02:28:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9f7JL8v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F6621F000D9;
-	Sun, 20 Dec 2026 02:21:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GS/z8yBa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FA6B1F000D9;
+	Sun, 20 Dec 2026 02:28:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797733261;
-	bh=+Er30Kg0OBoeEdBvVY4jBFh+PMfAzux26CIJU+NPLDI=;
+	s=k20260515; t=1797733683;
+	bh=tTsJxZ20nYgQgEXaKFubQ5h8G78aj2R3uM2rYccOaoA=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=W9f7JL8vzunJlBvKMdZJA0o4ItJm+asoq3Q0twAbvjTypMScfUqMUEXGTsbAE44M2
-	 d3J9HI0na/Ssv/hJnTM7wRTcbDdxEYPRWfOoEXFMuBL6B44v0EHrRaHgAue2LIkm1u
-	 ucxEbvlFO828hrzdmj7dM00z7LbbfAQAbs6w8f3Y321MbY+fXBZM7jGL9qzCZNpA0N
-	 VQD9S6mHrAoeASknUb3cm7cHvE7/v3Z+PEMerrzNi19fzpUK52wuEtOTxXuyMTTHSH
-	 ES0PXNdXBOXpi3cRNqNV9ay3sRgXBR+JqXup/H1f2CetI7N/nfDY+t0bgB4cGBTzUj
-	 AVMPuNmebVInw==
-Date: Sat, 19 Dec 2026 18:20:59 -0800
+	b=GS/z8yBaVnXUO9wxAqNh1qMfs7lm551Z+6Wpz1ru0QlAWa5vWAfVSKIyiQk9LxR9y
+	 dMKpZpUeBbo2ZQMib4wjOMfHpe91aERasOzX0trSA2/B2KzkGhw9HqUSrbOjYVnA6+
+	 i8bpPubWePS05vKh8RtQNqmiodRz4s9E0gxEaDev2pZY9nLEojLFeGg3qaSIcg0+lk
+	 eoDYig0l0apFFNS1ceuUM2d4e/vXJv5fkQXZGQdGecQ6vVpyUs1trKOjI1A/RMcjOr
+	 pRVXV39tOuJ0590jcfryaIm7bUrPBxC4GEuj5Jbg6qYxR6iGw65fxPAr3o8vrK8ABU
+	 3K3BSDKI07oTQ==
+Date: Sat, 19 Dec 2026 18:28:02 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Jesper Dangaard Brouer <hawk@kernel.org>
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org,
- tianyi.gao@linux.dev, jhs@mojatatu.com, jiri@resnulli.us,
- willemb@google.com, ast@kernel.org, daniel@iogearbox.net,
- john.fastabend@gmail.com, sdf@fomichev.me, bpf@vger.kernel.org,
- kernel-team@cloudflare.com, simon.schippers@tu-dortmund.de,
- j.koeppeler@tu-berlin.de, toshiaki.makita1@gmail.com,
- mkroemeke@cloudflare.com, matt@readmodwrite.com, alex.austin@amd.com,
- andy.moreton@amd.com, linux-net-drivers@amd.com, ecree.xilinx@gmail.com,
- habetsm.xilinx@gmail.com, ihuguet@redhat.com
-Subject: Re: [PATCH net-next v2 5/5] veth: enable dev_watchdog and recover
- stalled peer NAPI
-Message-ID: <20261219182059.7eb7bc79@kernel.org>
-In-Reply-To: <20261218131918.595978-6-hawk@kernel.org>
-References: <20261218131918.595978-1-hawk@kernel.org>
-	<20261218131918.595978-6-hawk@kernel.org>
+To: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, roman@damex.org, maxime.chevallier@bootlin.com,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com,
+ devicetree@vger.kernel.org, Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH net-next v4 0/9] net: pse-pd: Preparation series for
+ supporting the TPS23861 controller
+Message-ID: <20261219182802.76e1ffec@kernel.org>
+In-Reply-To: <20261218-feat_tps23861-v4-0-932bd38b723d@bootlin.com>
+References: <20261218-feat_tps23861-v4-0-932bd38b723d@bootlin.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,31 +68,16 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 18 Dec 2026 14:19:18 +0100 Jesper Dangaard Brouer wrote:
-> +	xoff = READ_ONCE(txq->state) & QUEUE_STATE_ANY_XOFF;
+On Fri, 18 Dec 2026 12:04:03 +0100 Kory Maincent (AddSecure) wrote:
+> Support for the TPS23861 controller spans more than 15 patches, so this
+> work is first sent as a preparation series.
+> 
+> This series introduces new helpers for conversions between uA, uV and
+> mW, adds VDD and VPWR power supply and performs some cleanups and a few
+> changes in the TPS23881 driver.
 
-netif_xmit_stopped() ? 
-You can toss the READ_ONCE in the helper if that's why
-you open code
-
-> +	rcu_read_lock();
-> +	rcv = rcu_dereference(priv->peer);
-> +	if (rcv && txqueue < rcv->real_num_rx_queues) {
-> +		struct veth_priv *rcv_priv = netdev_priv(rcv);
-> +		struct veth_rq *rq = &rcv_priv->rq[txqueue];
-> +
-> +		if (rcu_access_pointer(rq->napi)) {
-> +			masked = READ_ONCE(rq->rx_notify_masked);
-> +			napi_state = READ_ONCE(rq->xdp_napi.state);
-> +			/* Recover lost NAPI wakeup if rx_notify_masked stuck */
-> +			if (!(napi_state & NAPIF_STATE_SCHED))
-> +				veth_napi_schedule(rq);
-
-Why are you checking _SCHED? You want to avoid MISSED?
-Timer fired things must already be bad, I don't think MISSED matters
-
-> +		}
-> +	}
-> +	rcu_read_unlock();
-
-I'll apply other patches.
+At a glance looks like one of the Mediums on the last patch is now.
+Not enough time until PR to investigate so let's revist after the merge
+window
+-- 
+pw-bot: cr
