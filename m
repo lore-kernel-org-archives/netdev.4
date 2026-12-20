@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728031;
-	b=ptBvrK8MeVeYN391uKUzEidDMAuFQWPun1A7DQnU/XkHm2rjHIC9Uo9S1JZ829JFIN+k
-	 nfs2iDh1fEwKQBxBKljCM+flTXo2/pvfYGFEMCgnuVCVfA9eVoyHQtSX5oJYqt2SfYL1+
-	 1jea8G0tO/4Rd0M1kHpjGPlKdorKn/o1Ev2d6/BD8FLrW20UlBJADFagGS5bHQpW98H/N
-	 r7jbesh5wgeP+mgt8KnTgIfG5I37c6tjoZJ9K+DJo5mxOL7ON+Wy/WWUIdUFPMZaD1AZg
-	 fvbHXOpmQM2rj8Gc+FeNjsz/jngI4TWhV+BtLnf18bx4QEyR7Kqgum8UO62VgFJCbnQ==
+	t=1797728032;
+	b=2j1tuBJYJ5Mb9E4/+QPkQr8UaRlnKjHAe5TZbQdkeaHdEVkoWKTig7MNhv4a5daE4lFe
+	 UlgSYGXLzVgUTH6FqpyQrAJoENF5c5kJz08MbqQmDEd6lGkkBoaN+/2vgKynA6zvCNWpO
+	 OPPvXWm8F2UU2uVX58kvRKsHr9Xs8MeCAGiuIfiPvswwYoM/xdP2v4WFUduf5RuuFVKiY
+	 14uTvJoJ+DFr43lm5soS7gr2wJk5EKCAhWsYchVSNG0yFzcQLHeCcmlIGVG712O6bmqnI
+	 SW6fezdEOAp7mpDlrSVOrsQfjv1/Jic5qCIGyOWZO/NvD/1qnIe2iqC2s/WNV0JBpaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728031;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728032;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=DwyQF6L7P6Mxd7Exy5wsJUByXFGpUMm9KIShKbEKpms=;
-	b=wi5N7KtyoIziVTGDskA/4Ch+Z5H6e871e+InS+Jr7lZgOcY5WzkX6Pf+TP3k0tjJUQHD
-	 7alcKuCfcvuRvEwls22hLUbHXJjLOUkD28sNbMysgrKAH10Ip9nWelJM1XZXtAQQIFBQ9
-	 X9kui/xiUBni+PLzMqn7X0mW53Z6Vn4UEgaigwPk1zrOD5IyqWecO3vI9Kkw9qxzX3rbT
-	 e8j1DF513XklN4oDJMHHyikvp0HXHDp96HyIHRtkMrj6xdV0UtUAO8cO2m13AyZGmt3rX
-	 9mbqWpZWe/qOnc+vOdu0mMoOz+r8lr/ABJsGEFTm1CfPOCE0o26TbnOsnmwRc7u3URA==
+	bh=KV6MP/ra5C+fHTD+i/JqOs7aWpNd5PctoZRj9nPUCgs=;
+	b=bCisL72zVKnAZ6YjRQ7VPCdy+hvcIuD1w/+Mqyb/8mumkYpsEYVmrc1tIi3sALjAriFq
+	 7LcokO0onCh8TTizdQzSNEvuXxY1LpqiIT7rgioh22ezSTRhqqFyHPSO2zXN4NRfgDjdx
+	 oMaEdjOvicCnn6/MKjkNNu54wdJlAzaMN1s3SVsc8cKeuk9x+DaC0r0kMVr9RzsYVkIJj
+	 XyfnD72ajFDFlw9L+V0lI4cnDIIdPzZDJOfvy91g2n6nNtWiFQwweAZTRrV9PkJGgVuGO
+	 JmhPJSF1p1KAMpI7HfUHGws5SAb2jHCWiJu11I/3vBJnzD87CQp1ZC/PZX3p8aH3ckQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhKXjjeM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLXoJuzN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67670606A68C;
-	Sun, 20 Dec 2026 00:53:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0634606A691;
+	Sun, 20 Dec 2026 00:53:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhKXjjeM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E7DA1F000E7;
-	Sun, 20 Dec 2026 00:53:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLXoJuzN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9D721F000D9;
+	Sun, 20 Dec 2026 00:53:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728031;
-	bh=DwyQF6L7P6Mxd7Exy5wsJUByXFGpUMm9KIShKbEKpms=;
+	s=k20260515; t=1797728032;
+	bh=KV6MP/ra5C+fHTD+i/JqOs7aWpNd5PctoZRj9nPUCgs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RhKXjjeM3PRv8dc25v6FUUIMN9Wwy7x9NpgKfOmlrCnn8GXOQfxifoju1brObMV56
-	 QkmiH+a6VGrM3cWctBW7eD/7JEDjV4uv+8jmgw+PI14qJZNasSzRjmsyxoWgPI9vAq
-	 eeLrT3vL4JIwBQJ6g420IPIQbufHxjjUNzSN2Bkgm2LIAsX352igD3ywE0zi6WSzR2
-	 JVCGCmpCtvhuanmwj0UXREClS5dDa5oROG8ZAjm4N4jbslS8q/yLLe0dBUWS4EoGnV
-	 DJvwrHf7WVOCGLsYxUprPJxW2vn9n3T6WWwASBKtoLxu7vy502Xqf4op2zilj55zaX
-	 4zl2bB78pnQCQ==
-Subject: Re: [PATCH net-next v2 5/6] netxen_nic: fuse TX DMA mapping and
- descriptor fill into a single pass
+	b=iLXoJuzNOvhQuU9thaeUX3Y9hFsbySezEGFhpzKG4JSS8FO12TJLSmxc3wEpDttFQ
+	 LA8wkOQurKkoqDOp2BsToHyZgqVSFnUpAJWWuFNPR4ZtBSQKyVsUIswaApkaXdRGth
+	 Hgn+Z6ifhD8AP9b36XO2PSBBHbSBUpsQRMzFzaNFYrjXez8bWYflUbmyqVi/a2Noet
+	 aRoLaVa/AOi9opVDMkaz34W9bQAPnAaZY1hjyzU1GDdaObFWIUi5Taj/DPtcF5KEC3
+	 1aeSIq8ySMqaIcaO585wqxBvaueAhJhVBTwxWtjyX9suMyxdCKyagD030/AWqI+iV1
+	 dM3uEQOUhOYDg==
+Subject: Re: [PATCH net-next v2 6/6] netxen_nic: batch RX free-list removal
+ under rds_ring lock
 From: netdev-bot+sashiko@kernel.org
 To: germanaizek0@gmail.com
 Cc: netdev@vger.kernel.org, manishc@marvell.com, rahulv@marvell.com,
  GR-Linux-NIC-Dev@marvell.com, willemb@google.com, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
  linux-kernel@vger.kernel.org, GermanAizek@yandex.ru
-Date: Sun, 20 Dec 2026 00:53:50 +0000
-Message-ID: <179772803011.3147.13948400558706759008@kernel.org>
-In-Reply-To: <20261218032916.44339-6-GermanAizek@yandex.ru>
-References: <20261218032916.44339-6-GermanAizek@yandex.ru>
+Date: Sun, 20 Dec 2026 00:53:51 +0000
+Message-ID: <179772803144.3147.12083820230548447878@kernel.org>
+In-Reply-To: <20261218032916.44339-7-GermanAizek@yandex.ru>
+References: <20261218032916.44339-7-GermanAizek@yandex.ru>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,71 +71,141 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message presents benchmark numbers as the effect of
-  this patch: average ping drops 0.553 -> 0.396 ms (about 28%), TX4…
-- [Low] The commit author is 'Herman Semenoff <germanaizek0@gmail.com>',
-  but the only Signed-off-by trailer is 'Herman Semenoff…
+- [Low] The From:/Signed-off-by addresses don't match.
+- [Low] The commit message overstates the evidence and leaves out some
+  behaviour changes.
+- [Low] __netxen_post_rx_buffers()
+  (drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c) no longer calls…
 
 --
 
-netxen_nic: fuse TX DMA mapping and descriptor fill into a single pass
+netxen_nic: batch RX free-list removal under rds_ring lock
 
-This patch merges the DMA mapping loop from netxen_map_tx_skb() into the
-descriptor fill loop in netxen_nic_xmit_frame(). It also makes
-cmd_buf->skb != NULL the only marker of live TX DMA mappings. With that,
-netxen_release_tx_buffers() unmaps only when cmd_buf->skb is set, and
-netxen_process_cmd_ring() no longer zeroes frag->dma on completion.
+This commit merges netxen_post_rx_buffers() and
+netxen_post_rx_buffers_locked() into a shared __netxen_post_rx_buffers()
+helper, and leaves the P2 doorbell write in netxen_post_rx_buffers(). The
+helper walks rds_ring->free_list with list_for_each_entry() and detaches
+all posted entries at once instead of calling list_del() on each buffer.
+netxen_process_rcv_ring() is also converted to list_for_each_entry().
 
-> Tested on HP NC375T (NetXen NX3031, PCIe 81:00.0, eth2, 1000Mb/s Full)
-> against an OpenWrt 24.10.5 MIR3G (MT7621 MIPS) at 192.168.5.1 (8s):
->   Before: ping min/avg 0.334/0.553 ms, TX4 896 Mbps, RX4 639 Mbps
->   After:  ping min/avg 0.277/0.396 ms, TX4 906 Mbps, RX4 647 Mbps
+>     - Iterate with list_for_each_entry(), hoist cpu_to_le32(dma_size) out of
+>       the loop, and detach all posted entries at once via INIT_LIST_HEAD()
+>       (or WRITE_ONCE(head->next, &buffer->list) on partial fill, avoiding
+>       stale pointers to a stack-local list head).
 
-[Severity: Low]
-Do these numbers show an effect of this patch?
+[ ... ]
 
-The only hot path change is the loop fusion in netxen_nic_xmit_frame().
-The dma_map_single() and skb_frag_dma_map() calls, the descriptor writes
-and the netxen_nic_update_cmd_producer() doorbell write are the same before
-and after.
-
-The other changes are in netxen_process_cmd_ring(), which no longer does
-the frag->dma = 0ULL stores, and in netxen_release_tx_buffers(), which now
-checks cmd_buf->skb before unmapping.
-
-Can those changes cut the average RTT by about 0.157 ms (0.553 -> 0.396
-ms)?
-
-The next patch in the series, "netxen_nic: batch RX free-list removal under
-rds_ring lock", starts from a tree that already contains this patch. Its
-baseline is:
-
-  Before: ping min/avg 0.408/0.513 ms, TX4 909 Mbps, RX4 664 Mbps
-
-That is about 0.12 ms slower than the "After" ping reported here for the
-same code. So the noise between runs is about as large as the gain claimed
-here. The data also comes from a single 8 second run, with no repeat count
-or variance, and TX4/RX4 are not defined.
-
-Could the commit message describe this as a simplification instead? The
-other option is to back the numbers with repeated runs and variance, or
-with a cycle level measurement of the xmit path.
-
-> Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
+>     Tested on HP NC375T (NetXen NX3031, PCIe 81:00.0, eth2, 1000Mb/s Full)
+>     against an OpenWrt 24.10.5 MIR3G (MT7621 MIPS) at 192.168.5.1 (8s):
+>       Before: ping min/avg 0.408/0.513 ms, TX4 909 Mbps, RX4 664 Mbps
+>       After:  ping min/avg 0.380/0.507 ms, TX4 914 Mbps, RX4 667 Mbps
 
 [Severity: Low]
-This isn't a bug, but the author address and the sign-off address don't
-match:
+These numbers come from a single 8 second run on each side. Ping avg goes
+from 0.513 to 0.507 ms, and TX/RX go up by 5 and 3 Mbps, roughly 0.5%.
 
-  Author: Herman Semenoff <germanaizek0@gmail.com>
-  Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
+Is that outside normal run-to-run variation? As it stands it doesn't seem
+to show that the batched removal helps.
 
-checkpatch.pl warns about this From:/Signed-off-by: email address
-mismatch. If the patch is applied as is, the recorded author address has
-no sign-off. All six patches in the series have the same mismatch.
+The NX3031 is a P3 part, so the rewritten doorbell branch in
+netxen_post_rx_buffers() never ran during this testing:
 
-Could the git author be set to the yandex address, or a Signed-off-by be
-added for the gmail address?
+	if (__netxen_post_rx_buffers(adapter, rds_ring) &&
+	    NX_IS_REVISION_P2(adapter->ahw.revision_id)) {
+		u32 last_prod = (rds_ring->producer - 1) &
+				(rds_ring->num_desc - 1);
+
+>From the code, the doorbell count still matches the old
+(producer - 1) & (num_desc - 1) value. Could the message say that the P2
+path, where NXWRIO() goes through adapter->io_write, was not tested?
+
+What does "avoiding stale pointers to a stack-local list head" refer to?
+Neither the old code nor the new code uses a stack-local list head. Also,
+the posted entries are now left with stale pointers into
+rds_ring->free_list.
+
+On the attach path, the old netxen_post_rx_buffers() wrote addr_buffer
+first. The shared helper now writes it last:
+
+		pdesc->reference_handle = cpu_to_le16(buffer->ref_handle);
+		pdesc->buffer_length = dma_size;
+		pdesc->addr_buffer = cpu_to_le64(buffer->dma);
+
+This looks harmless because the producer NXWRIO() comes after all three
+stores. It still might be worth mentioning in the commit message.
+
+>     Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
+
+[Severity: Low]
+The author is Herman Semenoff <germanaizek0@gmail.com>, but the only
+Signed-off-by uses the yandex address. checkpatch.pl reports this as
+FROM_SIGN_OFF_MISMATCH.
+
+Could this be resent with a matching Signed-off-by? Another option is a
+From: line in the body, so the yandex address is recorded as the author.
+
+> diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
+> index ffda9703612da..e1b26297cc082 100644
+> --- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
+> +++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
+
+[ ... ]
+
+> @@ -1806,101 +1802,76 @@ int netxen_process_cmd_ring(struct netxen_adapter *adapter)
+>  	return done;
+>  }
+>  
+> -void
+> -netxen_post_rx_buffers(struct netxen_adapter *adapter, u32 ringid,
+> -	struct nx_host_rds_ring *rds_ring)
+> +static int
+> +__netxen_post_rx_buffers(struct netxen_adapter *adapter,
+> +			 struct nx_host_rds_ring *rds_ring)
+>  {
+
+[ ... ]
+
+> +	list_for_each_entry(buffer, head, list) {
+>  		if (!buffer->skb) {
+>  			if (netxen_alloc_rx_skb(adapter, rds_ring, buffer))
+>  				break;
+>  		}
+>  
+>  		count++;
+> -		list_del(&buffer->list);
+
+[ ... ]
+
+>  	if (count) {
+> +		if (list_entry_is_head(buffer, head, list)) {
+> +			INIT_LIST_HEAD(head);
+> +		} else {
+> +			WRITE_ONCE(head->next, &buffer->list);
+> +			buffer->list.prev = head;
+> +		}
+
+[Severity: Low]
+Is it worth editing list_head internals by hand here to save a few
+pointer stores per descriptor?
+
+Posted buffers are never unlinked now. Their next/prev pointers still
+point at each other, at &rds_ring->free_list, and at the first unposted
+entry, instead of LIST_POISON1/2. The CONFIG_DEBUG_LIST checks in
+list_del() also no longer run for this removal.
+
+The loop cursor is also used after list_for_each_entry() finishes, when
+it can be container_of(head). It is only passed to list_entry_is_head(),
+so the result is correct. Using the cursor after the loop is a pattern
+the tree has been moving away from, though.
+
+Nothing seems to unlink a posted buffer today. Completed buffers are
+re-added with list_add_tail() in netxen_process_rcv_ring(), and
+netxen_alloc_sw_resources() rebuilds free_list on attach.
+
+If a later change double-unlinks or moves a posted buffer, though,
+wouldn't rds_ring->free_list be silently corrupted rather than tripping
+the poison values or the debug-list checks? Would it be simpler to keep
+list_del() or use one of the standard list helpers?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218032916.44339-1-GermanAizek%40yandex.ru
