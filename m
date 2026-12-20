@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728116;
-	b=KXQC7maBZLIAa91PuGsS1L283QCJbUWnRktfNMhX1O7X+t37gKV3psff0ytwE9/9CHps
-	 uI89GgVu76ym1z7wWbhki9o53ELVnRomIbnp3Pbeng2eJ0U51+TpP9kJMn5R4jh7VMHMX
-	 zPG4ukKjEfRqmE7zITajZVEFHlBSxgfgk0InWk3MFmF+f9P1sZqa5hMOimesWxlfsh+q4
-	 dIEiTO35ky+nn0NuoCvBKR0UwgkpZPn18vQtTfCdAq0He8MonDYjqEPaOqVYdCfx1Alb/
-	 mXCOvtXqGUakd7oPvdcX6I22mu1r8+ZnYuxaFJELZakrn2XOAqbspJfbP9EjikN+4/g==
+	t=1797728118;
+	b=Uz8lgU9F6zWQLIKSaddCJ8vMyAsvnfBVMqdj0kMRwLLZuFBrVrLXWCkTA3GaaoX9YU2a
+	 9qKXCR8EsjlJH+NoKJYi2xadHzXN0QNKPtFe+t+1pXUaYliRQ61O4iQnlhtrSbwt848DI
+	 AdUGl13lNWUFPeAkBK/EVbaUwo63Ix3hOWrTEl5nzfPsLru58WRPJNcM1rPIGXw5dr5LZ
+	 s+1jZA5HUXAtp4w0ubJYXRXrLzRCB5gtyWPKCj9EqG3uJgJDa6+lp3FC6+lkud0nuutv6
+	 HI1c9PRaQ4St2cqfEARv2nrNJhIIU6q6zz2fMjG0Gc9JBHyxBW/WeAfyRpEhU/BtpHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728116;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728118;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=J+H3pR7O6WSWvKFZ6fqhPOlGzIroDnhktSK0oG9Nvyo=;
-	b=MAX8aLnNai7SzjJyL9CE2TBb8xM9BBx5BnqlKEWjn01HkhOvVex4wtLPhWHhXS8+U5pO
-	 dObEyYsKAsKYHsy0Me5Ayaj+TJfk43mHSSKQiNdqNrc9EBF3EcdRlM3gGI7Rp0mS+XzOS
-	 Ig83h4IzvH3nPCPI1j50tgNaLzbnAqfttNDd5L5gqST2GaXOheXeiGJzNhkdUl/Q2scGy
-	 hg1atUnqi5a1VQPJtW7USQMmc2Rf10ixLvAdlzFzK88V7ob4DsCDiDHS9lWowalydBqj3
-	 59nVfdDpLS+nc+GqW3sYj3D1Nck19vvtN7/r1R+t0fIZkZ60n80z8IfQOxHeosXyyRQ==
+	bh=9bHDfERf6a+42cAgHfBDIhW1GDc0zpLrcMr5fNk12YE=;
+	b=qSnH/Fxc0a00NGn2sIx+etcttSEe/bhcaZjzNbNXP2VAxK+1LUhCdGdygmzZSLk5Lrjq
+	 oCZuNZmyazEGYZxFlHCH9XcDTySzvf+ShuV8isA2CPMu67LdL28bGRLc+9wl/O8XTYD5u
+	 BVDGvQKgY9yNnxwmZdG9BqvYRi1Xcp4zbDLGPathNaP/DsCMkNI/aBDph9V9+ovpIjtlj
+	 wih/RQ2TYB5NG/m94KrCChZ4UueRrofIfHmUaGD1hDxSmSLc6Cdx+5SVRklmzNT+67kj4
+	 NddJQrjsBUNom2RiXJ7mJTvdEEn0nXXT62aPui6E9c2Ufx17PEFjxKpiiO9oP/crxlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W0rwJldc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMoXF3XZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9410606A32F;
-	Sun, 20 Dec 2026 00:55:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9B8E606A334;
+	Sun, 20 Dec 2026 00:55:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W0rwJldc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59AED1F000D9;
-	Sun, 20 Dec 2026 00:55:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMoXF3XZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F22A1F000DE;
+	Sun, 20 Dec 2026 00:55:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728116;
-	bh=J+H3pR7O6WSWvKFZ6fqhPOlGzIroDnhktSK0oG9Nvyo=;
+	s=k20260515; t=1797728118;
+	bh=9bHDfERf6a+42cAgHfBDIhW1GDc0zpLrcMr5fNk12YE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=W0rwJldc5QM8UbKTY5fODesrBp66jt6ZSNmHDUsjM4rcGHM4kIBICpHQXfcwXcaOZ
-	 h57X6fIpEu4MIc0ZSBVTcfparorqK20iUXwFU9nOhrx5dDyN8tlJcd2MQOd8CFyafI
-	 3ue7+g/tolw43iNMXpJg3zjFSwsPJLYGIvH6gOn/lrYxJsuKYGZ0or13aJUDFBN/OE
-	 ZnaGmMoualxyF87fi3rRlzXACO1oPxjSTWJWQqSPbxL+bfmUWToomtcIQ3W0/wJZ3i
-	 ndlS4rQZczgI3F/qcRo1lstlinXqFuo7T0CcufjllfvGyeGLCuCuoNgFEWvR+iukiW
-	 QTakGfOwqkakw==
-Subject: Re: [PATCH net-next v6 02/10] net: phy: dp83867: add regulator supply
- management
+	b=hMoXF3XZm4W2KxH+nmmavdlIjGDA8zh0QLLxebj0CbLgRJqwlrEzy3vCXomHyHhlr
+	 nivr/gxBjK9p6GfNEpfGbBoQ/JCcg/o+CeJ3BnFyENjbqLKZPoT9rVKfkbTToyQ7jB
+	 kNCXY0yUuHPHmMVd0I4IGYQq1QFvg0XaxS+TWUmnKsZv/ln8Pp7jz3BfxjmdvMtb3K
+	 /64HYSU4JcRuAyWZh8wWnNrKZFcDhb5iXTx00rknlKwb4lArEkRHpDdpe8jHHwEkTH
+	 FXFf6Mw2J4zEWTQCwLjpGTGc1sj1eYZdZBZlxbBSTvaa/MMk4fZ3pYdUATSzAV3Ag5
+	 f+X4Vx3SlWJdA==
+Subject: Re: [PATCH net-next v6 03/10] dt-bindings: net: qcom,ethqos: add
+ qcom,shikra-ethqos compatible
 From: netdev-bot+sashiko@kernel.org
 To: mohd.anwar@oss.qualcomm.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -55,10 +55,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
  linux-stm32@st-md-mailman.stormreply.com,
  linux-arm-kernel@lists.infradead.org
-Date: Sun, 20 Dec 2026 00:55:14 +0000
-Message-ID: <179772811494.3147.6997561131114222128@kernel.org>
-In-Reply-To: <20261218-shikra_ethernet-v6-2-c0f7e076b0b3@oss.qualcomm.com>
-References: <20261218-shikra_ethernet-v6-2-c0f7e076b0b3@oss.qualcomm.com>
+Date: Sun, 20 Dec 2026 00:55:16 +0000
+Message-ID: <179772811690.3147.2054847470034709769@kernel.org>
+In-Reply-To: <20261218-shikra_ethernet-v6-3-c0f7e076b0b3@oss.qualcomm.com>
+References: <20261218-shikra_ethernet-v6-3-c0f7e076b0b3@oss.qualcomm.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -72,10 +72,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -83,157 +83,188 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] This patch makes dp83867_probe() return -EPROBE_DEFER whenever
-  a described supply (for example a GPIO-controlled fixed regulator, or…
-- [Low] dp83867_probe() powers the PHY rails and sleeps 200 ms in
-  dp83867_power_on() before running dp83867_of_init(), which can still…
+- [Medium] The Shikra branch of qcom,ethqos.yaml requires `pcie-tile-axi-
+  noc` (clock index 5) on every qcom,shikra-ethqos node.
+- [Low] In Documentation/devicetree/bindings/net/qcom,ethqos.yaml the
+  patch declares `operating-points-v2` and `opp-table` under the top-…
+- [Low] The commit message says "Shikra's EMAC supports RGMII only".
+- [Low] For EMAC0, the operating-points-v2 description in
+  qcom,ethqos.yaml (lines 86-89) asks for three separate OPP rates:…
 
 --
 
-net: phy: dp83867: add regulator supply management
+dt-bindings: net: qcom,ethqos: add qcom,shikra-ethqos compatible
 
-This patch adds dp83867_power_on(). At probe time it acquires and enables
-up to four optional supplies: vdda-2p5, vdd-1p0, vdda-1p8 and vddio. If
-any of them were enabled it then sleeps for 200 ms. Absent supplies are
-skipped, and nothing happens when CONFIG_REGULATOR is disabled.
+This patch adds the qcom,shikra-ethqos compatible to the qcom,ethqos and
+snps,dwmac bindings. Shikra needs six clocks, including two NOC access
+clocks, plus operating-points-v2 and power-domains, and a new if/else
+block in allOf enforces this. Existing compatibles stay limited to four
+clocks.
 
-> diff --git a/drivers/net/phy/dp83867.c b/drivers/net/phy/dp83867.c
-> index b4b4931c6f8ce..ed8b3089e8e0b 100644
-> --- a/drivers/net/phy/dp83867.c
-> +++ b/drivers/net/phy/dp83867.c
+> diff --git a/Documentation/devicetree/bindings/net/qcom,ethqos.yaml b/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
+> index ef520f8105773..3dd2bda1af514 100644
+> --- a/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
+> +++ b/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
 
 [ ... ]
 
-> @@ -730,11 +731,45 @@ static int dp83867_resume(struct phy_device *phydev)
->  	return 0;
->  }
+> @@ -81,6 +83,14 @@ properties:
+>        - const: cpu-mac
+>        - const: mac-mem
 >  
-> +static int dp83867_power_on(struct phy_device *phydev)
-> +{
-> +	static const char * const supply_names[] = {
-> +		"vdda-2p5", "vdd-1p0", "vdda-1p8", "vddio",
-> +	};
-> +	struct device *dev = &phydev->mdio.dev;
-> +	bool supplies_enabled = false;
-> +	int i, ret;
-> +
-> +	if (!IS_ENABLED(CONFIG_REGULATOR))
-> +		return 0;
-> +
-> +	for (i = 0; i < ARRAY_SIZE(supply_names); i++) {
-> +		ret = devm_regulator_get_enable_optional(dev, supply_names[i]);
-> +		if (ret == -ENODEV)
-> +			continue;
-> +		if (ret)
-> +			return dev_err_probe(dev, ret,
-> +					     "failed to enable %s supply\n",
-> +					     supply_names[i]);
-
-[Severity: Medium]
-What happens to the PHY if this returns -EPROBE_DEFER and the MAC attaches
-it before the regulator provider has bound?
-
-With this change dp83867_probe() defers whenever a described supply has
-not bound yet. One example is a GPIO-controlled fixed regulator behind a
-GPIO expander or PMIC GPIO. fw_devlink also parses the new -supply
-properties on the PHY node and holds off the PHY probe until the regulator
-device binds.
-
-While the PHY is unbound, nothing stops the MAC from attaching it. For
-stmmac this happens from ndo_open:
-
-stmmac_open()
-  stmmac_init_phy()
-    phylink_fwnode_phy_connect()
-      phy_attach_direct()
-
-phy_attach_direct() then binds genphy permanently:
-
-drivers/net/phy/phy_device.c:phy_attach_direct() {
-    ...
-	if (!d->driver) {
-		if (phydev->is_c45)
-			d->driver = &genphy_c45_driver.mdiodrv.driver;
-		else
-			d->driver = &genphy_driver.mdiodrv.driver;
-
-		phydev->is_genphy_driven = 1;
-	}
-    ...
-}
-
-After that, none of the DP83867-specific setup in dp83867_of_init() and
-dp83867_config_init() runs. That covers RGMII delays, FIFO depths, the
-CLK_OUT mux, IO impedance, the rxctrl strap quirk and the SGMII clock.
-
-The regulators are also never requested, because genphy does not ask for
-them. If that regulator is the only switch for the rail, the PHY stays
-unpowered and genphy cannot talk to it.
-
-fw_devlink does not seem to prevent this. The supplier links on the PHY
-node only create SYNC_STATE_ONLY proxy links on the MAC, and these do not
-gate MAC probe or open.
-
-The genphy fallback is long-standing phylib behaviour. Does this patch add
-a new and fairly likely source of deferral for boards that describe the
-supplies?
-
-> +		supplies_enabled = true;
-> +	}
-> +
-> +	/* Datasheet section 6.6 suggests a 200ms post power-up stabilization */
-> +	if (supplies_enabled)
-> +		fsleep(200000);
-> +
-> +	return 0;
-> +}
-> +
->  static int dp83867_probe(struct phy_device *phydev)
->  {
->  	struct dp83867_private *dp83867;
->  	int ret;
->  
-> +	ret = dp83867_power_on(phydev);
-> +	if (ret)
-> +		return ret;
-> +
+> +  operating-points-v2:
+> +    description: |
+> +      For Shikra, the OPP table specifies the rates for the NOC access
+> +      clocks in "stmmaceth", "axi-noc", "pcie-tile-axi-noc" order.
 
 [Severity: Low]
-Could the power-on come after dp83867_of_init() has parsed the DT and
-nvmem data?
+For EMAC0, this description asks for three separate OPP rates. Can these
+clocks actually run at different rates?
 
-dp83867_probe() enables the rails and sleeps for 200 ms before it calls
-dp83867_of_init(), and that call can still fail.
-dp83867_of_init_io_impedance() passes nvmem errors back up, including
--EPROBE_DEFER:
+In drivers/clk/qcom/gcc-shikra.c, gcc_emac0_axi_clk,
+gcc_emac0_axi_sys_noc_clk and gcc_pcie_tile_axi_sys_noc_clk are all
+branches of gcc_emac0_axi_clk_src. None of them has its own divider, and
+all of them pass rate requests up to the parent:
 
-drivers/net/phy/dp83867.c:dp83867_of_init_io_impedance() {
-    ...
-	cell = of_nvmem_cell_get(of_node, "io_impedance_ctrl");
-	if (IS_ERR(cell)) {
-		ret = PTR_ERR(cell);
-		if (ret != -ENOENT && ret != -EOPNOTSUPP)
-			return phydev_err_probe(phydev, ret,
-						"failed to get nvmem cell io_impedance_ctrl\n");
-    ...
-}
+	.name = "gcc_emac0_axi_clk",
+	.parent_hws = (const struct clk_hw*[]) {
+		&gcc_emac0_axi_clk_src.clkr.hw,
+	},
+	.num_parents = 1,
+	.flags = CLK_SET_RATE_PARENT,
 
-It can also return -ERANGE for an out-of-range cell, and dp83867_of_init()
-returns -EINVAL for bad DT values.
+The driver later in the series uses dev_pm_opp_config_clks_simple(),
+which calls clk_set_rate() on each clock in turn. If so, every call
+reprograms the same RCG and the last value wins.
 
-On any of these failures phy_probe() re-asserts reset. The driver core
-then releases the devm regulator enables, which turns the rails off again.
+A DT that gives these three clocks different opp-hz values would pass
+validation. The hardware would then run at a rate other than the one the
+selected OPP, and its required-opps VDD_CX vote, describes.
 
-On -EPROBE_DEFER, each retry power-cycles the unconfigured PHY and holds
-up the deferred-probe worker for another 200 ms. With fw_devlink=on,
-nvmem-cells is parsed too, so the window is mostly limited to
-fw_devlink=off or permissive. It also covers nvmem layouts that register
-cells after the provider binds.
+Should the description state that the three values must match, or
+document the shared parent?
 
-The OF variant of dp83867_of_init() does not touch PHY registers, so the
-rails could be enabled once parsing succeeds. The non-OF variant does read
-RGMIIDCTL over MDIO, so any reordering would need to keep power-on ahead
-of that read.
+> +
+> +  opp-table:
+> +    type: object
+> +
+
+[ ... ]
+
+> @@ -95,6 +105,32 @@ required:
+>    - clock-names
+>    - reg-names
+>  
+> +allOf:
+> +  - $ref: snps,dwmac.yaml#
+> +
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: qcom,shikra-ethqos
+> +    then:
+> +      properties:
+> +        clocks:
+> +          minItems: 6
+> +        clock-names:
+> +          minItems: 6
+
+[Severity: Medium]
+This makes pcie-tile-axi-noc mandatory on every qcom,shikra-ethqos node.
+Is that right for both EMAC instances?
+
+Shikra seems to have two EMACs, each with its own AXI RCG
+(gcc_emac0_axi_clk_src and gcc_emac1_axi_clk_src) and its own GDSC.
+There is only one PCIe-tile NOC branch, though, and its parent is EMAC0's
+RCG:
+
+drivers/clk/qcom/gcc-shikra.c:
+	.name = "gcc_pcie_tile_axi_sys_noc_clk",
+	.parent_hws = (const struct clk_hw*[]) {
+		&gcc_emac0_axi_clk_src.clkr.hw,
+	},
+	.num_parents = 1,
+	.flags = CLK_SET_RATE_PARENT,
+
+The commit message says:
+
+  The three clocks under the EMAC RCG gate DMA NOC access.
+
+Does that hold for EMAC1? Its stmmaceth and axi-noc clocks come from
+gcc_emac1_axi_clk_src, but pcie-tile-axi-noc comes from EMAC0's RCG.
+
+In "net: stmmac: qcom-ethqos: add Shikra EMAC support", every instance
+registers stmmaceth, axi-noc and pcie-tile-axi-noc through
+dev_pm_opp_config_clks_simple(). An OPP set on EMAC1 would then go
+through:
+
+ethqos_clks_config(true)
+  qcom_ethqos_set_opp()
+    dev_pm_opp_set_opp()
+      clk_set_rate() on pcie-tile-axi-noc
+        -> gcc_emac0_axi_clk_src reprogrammed
+
+If the two OPP tables give different rates, could EMAC1 probing or
+resuming retune EMAC0's AXI/NOC RCG while EMAC0 DMA is running?
+
+The binding has no per-instance way to describe this shared parent. I
+could not tell from the tree whether EMAC1 needs the PCIe-tile path at
+all.
+
+> +          contains:
+> +            const: rgmii
+
+[Severity: Low]
+The commit message says "Shikra's EMAC supports RGMII only", and this
+contains: const: rgmii is how the binding enforces it, by ruling out
+"phyaux". Other in-tree hardware descriptions seem to disagree.
+Documentation/devicetree/bindings/clock/qcom,shikra-gcc.yaml lists these
+GCC inputs:
+
+      - description: EMAC0 sgmiiphy mac rclk source
+      - description: EMAC0 sgmiiphy mac tclk source
+      - description: EMAC1 sgmiiphy mac rclk source
+      - description: EMAC1 sgmiiphy mac tclk source
+
+gcc-shikra.c also implements gcc_emac{0,1}_cc_sgmiiphy_{rx,tx}_clk
+phy-mux clocks and gcc_emac{0,1}_phy_aux_clk. That is the same layout
+sa8775p uses for SGMII ethqos with "phyaux" and phys = <&serdes>.
+
+If the silicon can do SGMII, does this exclude a valid phyaux/SerDes
+configuration?
+
+If it really is RGMII-only, the Shikra branch still accepts phys,
+phy-names = "serdes" and any phy-mode. Should those be constrained too?
+
+> +      required:
+> +        - operating-points-v2
+> +        - power-domains
+> +    else:
+> +      properties:
+> +        clocks:
+> +          maxItems: 4
+> +        clock-names:
+> +          maxItems: 4
+
+[Severity: Low]
+operating-points-v2 and opp-table are added under the top-level
+properties, so every compatible now accepts them. Only the description
+text limits them to Shikra.
+
+Before this patch, unevaluatedProperties: false rejected both properties
+on every ethqos compatible, and snps,dwmac.yaml does not define them.
+
+This else branch only caps clocks and clock-names. Should it also set
+operating-points-v2: false and opp-table: false? Otherwise qcs404,
+qcs615, sa8775p, qcs8300, sc8280xp and sm8150 nodes with an OPP table
+pass dtbs_check.
+
+The commit message says existing compatibles "retain their four-clock
+layout", but it does not mention this loosening.
+
+> +
+>  unevaluatedProperties: false
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218-shikra_ethernet-v6-0-c0f7e076b0b3%40oss.qualcomm.com
