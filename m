@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727306;
-	b=LZpdUJ3k7V874EaVRzufdF4aBtVziRZnXW+USzu/fY/yRJoHfIBk1bXiSVfkJKVt6Rn4
-	 gtgQvp36tHwOrdjIJX7QjyUxHMrmZqYRsMSdb18iDkrluKaeAZH9/HtgnIBcVkgnfvm5s
-	 E4oVoP2ifHx+YWD/CI2lAfTsHulhhYdVIobIBt+oWEMGPQH4OPMRi53LslMIZ1eXKJWEf
-	 ZVrzz1Bjuva/UNQdRifupCtKHxW5mCqFyCiqOPVgLad6ZT/ietF5Hv8ATLiACODk1uIKp
-	 po/MJBHJEXSdNd1HyhnMyN5RzPzEjcc2nQdztiAomNHgwVwROkwVXOGcs6uV59/FHeQ==
+	t=1797727303;
+	b=gL2vMqR2ck7PMvPT/swe3nvoh9kHqx5XqkVYAXSYeKA4yJgkkfQIlvL4GgHPDTyR5+i/
+	 lDxVADlx8yh3mIENoEa4JnfBdJ6QWCUJMwZmMXfM/qejFNXYK3QpETciXBZk8lu6BAUmd
+	 hWMai2+2i3dj0VrYTUI1qUQbTb4csj4vyMWtmXcevQzoPJbqRe7q0aZkbe/AZzeRGZdGU
+	 JEGfFinzuQpySSPhjFpQkHzMYvKXUQgVgM/VVl1F0PtiBgS/vOTMp+ksmCWWxJn62AYUo
+	 7DPirdgRTJa8pRKPWn8pbEiXoWYw8dc96OkgklsxLj6XzIjuCMQS7PO+9zLwBPjDBBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727306;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727303;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ewd4BNLf2yj/okfuiETBlN1D1WyEwFoIeOoiNpVJrgg=;
-	b=HuhgAeizi8T5NhQWLySLGYU4GUY6v3CM5hKmHERHYEMNVJuyd8ULRlQHZFmvCD7Z5GzU
-	 fLIPQi+tMJny2AQa4T2VLKmKwUCW7pkAIRIUyPfXIPJox6Mxz3kFwdwz+i8Rlz6ozBKfx
-	 /ZkuZuHrTMD8kIgQ9/iqXe3N6hlzPO61A9jjmadE/425+eZmD/L52kzWDf5MxSXqQArpe
-	 z2KbvcLNPmBsuPJrOQmh7Wrf8xt0l98g0qkda4+Gjuswq55OSBZZI8I0g7KG9n7zoRiQd
-	 dyqosk8Ac4G7k0RESucY4FBwtLOzZ9u9yZTBmNrvHmeGFqMqjpLqueTGKvE0w6+awNw==
+	bh=OhAeegxB9ImXxvd/ZmasoIJlAv5qPERwNIYmZQhQQA4=;
+	b=ZKCOeFEdomeIke31uvfJu4u4DgkIhnlAKviZXLPQQidtCNqQeWhcv3tsrqZmhSyrIhlp
+	 dFn8+7kBKU/O60JYYGW/spwggxGzrn4hB2pjfvGmptD0NS8B8AB7pPjMCh4AkKpyTVVO4
+	 kq3DsvWaiJOO5jYYUv1Tl9PwWPWlXGSr00APBnquL+HnoM+yQxdI88xcd6iaTwj3hUkMA
+	 x4KqkXEYquoJgP1kOhR831WCAZA4n/NmPqI4FLe2qhPOdyqEylliOrr5LF9s1TaJQz5Mc
+	 JaJLl7RKPHs6qR1FCJx4u11COWr//zmPnnMOJuZANNsSyO+ke1eNhKP/r/emvVhctmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B2HaWLkc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fop2C5ga;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70E1E606A33C;
-	Sun, 20 Dec 2026 00:41:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA19D606A334;
+	Sun, 20 Dec 2026 00:41:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B2HaWLkc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3581F1F000D9;
-	Sun, 20 Dec 2026 00:41:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fop2C5ga
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8197B1F000D9;
+	Sun, 20 Dec 2026 00:41:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727306;
-	bh=Ewd4BNLf2yj/okfuiETBlN1D1WyEwFoIeOoiNpVJrgg=;
+	s=k20260515; t=1797727303;
+	bh=OhAeegxB9ImXxvd/ZmasoIJlAv5qPERwNIYmZQhQQA4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=B2HaWLkc+dzyh8MxMPMscwBhK6WjknM06GYNJHNVNa0ldpx1lUMWgW4+dcc88qcTy
-	 RXff8MU7kCWkspl0PYT5mm+xdmr4EdQa82VdagSMZessh0gS3TqZRh5nCE3JOo/2xX
-	 9WR3t6CJWpaxHEh43XcXRixJm3pX31QBZr58aDTFFWOM9qkUFwzKY0pdCxqd63INAW
-	 OuSMRujDnXUv/n8RC6n41X3pstPC3R1FZhVqfLGFfAmFA4AMFJsWNC6MYl+MA+uoPU
-	 8YAmz8k1yakbLTLENlQn2J39wmFb1Gf+YGrpLH5t9gTRdDRc7pm6WChCfX3A4fAgAy
-	 l4uiOG3NxaXJw==
-Subject:
- Re: [PATCH net-next 3/3] net: hibmcge: add RX recovery via RX_DROP interrupt
+	b=Fop2C5ga3omY5EGQPBJuvNWL5z/cMxYYlE+TsYFUfPt/a0hUiIuT72K8y62EEUKp2
+	 ItCZbFC7OzWPtkw1FWceuXr4CMLAVhJ84c9Fi80+DAtj3ttmHOpFcvHxfviV6SOszE
+	 n2zXaNR+lak1fSBPfDunNU94jigiX4YF9+QeKBmWXhglOtsazVwZd3v4bYqnNQg1FV
+	 5kVkuFg0ChpGHDiq/FJKb506793At3fJPC781fgn49cvrUF9OpJP+yQzf6iqfgA5OH
+	 n4KS4a1rIt8u7A0l3TIiGPiBtq2HRUFffPU3WS3CjuJtrdQB7VXmAyIG4R4g/WM7pD
+	 K7WPPNnM0UYjQ==
+Subject: Re: [PATCH net-next 1/3] net: hibmcge: enable HW CRC stripping and
+ add rx-fcs support
 From: netdev-bot+sashiko@kernel.org
 To: shaojijie@huawei.com
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
@@ -49,11 +49,11 @@ Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  liuyonglong@huawei.com, chenhao418@huawei.com, yangshuaisong@h-partners.com,
  ningwei15@huawei.com, fengzheng6@huawei.com, netdev@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:41:44 +0000
-Message-ID: <179772730472.3147.4282749215905339617@kernel.org>
-In-Reply-To: <20261216032654.2892229-4-shaojijie@huawei.com>
-References: <20261216032654.2892229-4-shaojijie@huawei.com>
-X-sashiko-severity: High
+Date: Sun, 20 Dec 2026 00:41:42 +0000
+Message-ID: <179772730207.3147.7494922094403768045@kernel.org>
+In-Reply-To: <20261216032654.2892229-2-shaojijie@huawei.com>
+References: <20261216032654.2892229-2-shaojijie@huawei.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -69,7 +69,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,220 +77,190 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] net: hibmcge: unmasked RX_DROP IRQ and no OOM backoff cause IRQ
-  storm
-- [Medium] The recovery added by this patch depends on RX_DROP staying
-  unmasked in HBG_REG_CF_INTRPT_MSK_ADDR, but a race can mask it until…
-- [Medium] net: hibmcge: hbg_irq_handle_rx_drop() schedules NAPI without
-  masking RX IRQ
-- [Low] This patch fixes a real RX stall that already exists in released
-  kernels, but it is not marked as a fix.
+- [Medium] The patch adds `hbg_hw_set_crc_strip(priv,
+  !(priv->netdev->features & NETIF_F_RXFCS))` to…
+- [Low] This patch fixes a user-visible bug but is presented as a new
+  feature, with no Fixes: tag.
+- [Low] hbg_net_set_features() changes the GMAC CF_CRC_STRIP register
+  (HBG_REG_SGMII_BASE + 0x1B0, BIT(0)) with a read-modify-write while…
+- [Low] hbg_hw_init_rx_control() always enables RECV_CTRL_STRIP_PAD_EN_B
+  (HBG_REG_RECV_CTRL_ADDR BIT(3)).
 
 --
 
-net: hibmcge: add RX recovery via RX_DROP interrupt
+net: hibmcge: enable HW CRC stripping and add rx-fcs support
 
-The RX_DROP interrupt used to be a log-only error entry. This patch gives
-it a handler that schedules RX NAPI and then unmasks the interrupt again.
-The goal is to retry RX buffer allocation after the hardware FIFO has been
-drained by sustained page allocation failures.
+This commit turns on HW CRC stripping by default in
+hbg_hw_init_rx_control() and adds NETIF_F_RXFCS to hw_features. A new
+ndo_set_features callback toggles the strip register, and
+hbg_restore_user_def_settings() restores the setting after a reset.
 
-> diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_irq.c b/drivers/net/ethernet/hisilicon/hibmcge/hbg_irq.c
-> index 2d67c7557b72e..351e2660d4538 100644
-> --- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_irq.c
-> +++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_irq.c
-> @@ -35,6 +35,13 @@ static void hbg_irq_handle_rx_buf_val(struct hbg_priv *priv,
->  	hbg_hw_irq_enable(priv, irq_info->mask, true);
+> diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c b/drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c
+> index 7234618e8e818..9c08715527655 100644
+> --- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c
+> +++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c
+> @@ -35,6 +35,7 @@ static void hbg_restore_user_def_settings(struct hbg_priv *priv)
+>  	hbg_hw_set_pause_enable(priv, pause_param->tx_pause,
+>  				pause_param->rx_pause);
+>  	hbg_hw_set_rx_pause_mac_addr(priv, rx_pause_addr);
+> +	hbg_hw_set_crc_strip(priv, !(priv->netdev->features & NETIF_F_RXFCS));
+
+[Severity: Medium]
+
+Can this race with ethtool -K rx-fcs on the FLR path?
+
+hbg_pci_err_reset_done()->hbg_reset_done()->hbg_rebuild() reaches this
+code without rtnl_lock(). hbg_err_reset() takes rtnl_lock() around
+hbg_reset(), but this path does not.
+
+On the feature side, __netdev_update_features() calls ndo_set_features()
+first and stores dev->features = features only afterwards.
+hbg_reset_prepare() calls netif_device_detach() without RTNL. FLR only
+needs the interface to be down, and ethtool -K still works in that state.
+hbg_net_set_features() also does not check HBG_NIC_STATE_RESETTING.
+
+One possible interleaving:
+
+CPU0 (ethtool -K rx-fcs on)      CPU1 (FLR reset_done)
+hbg_net_set_features()
+  hbg_hw_set_crc_strip(priv, 0)
+                                 hbg_rebuild()
+                                   hbg_hw_init_rx_control()
+                                     hbg_hw_set_crc_strip(priv, 1)
+                                   hbg_restore_user_def_settings()
+                                     reads old dev->features (no RXFCS)
+                                     hbg_hw_set_crc_strip(priv, 1)
+dev->features |= NETIF_F_RXFCS
+
+The hardware would then strip the FCS while the netdev reports rx-fcs on.
+It stays that way until the feature is toggled again. The opposite
+mismatch looks possible in the same way.
+
+Both writes are also non-atomic read-modify-writes of
+HBG_REG_CF_CRC_STRIP_ADDR, so they can interleave too.
+
+The MTU and MAC address restore here already lack this serialization. This
+patch adds one more case for the new feature.
+
 >  }
->
-> +static void hbg_irq_handle_rx_drop(struct hbg_priv *priv,
-> +				   const struct hbg_irq_info *irq_info)
-> +{
-> +	hbg_irq_handle_rx(priv, irq_info);
-> +	hbg_hw_irq_enable(priv, irq_info->mask, true);
-> +}
+>  
+>  int hbg_rebuild(struct hbg_priv *priv)
+> diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_hw.c b/drivers/net/ethernet/hisilicon/hibmcge/hbg_hw.c
+> index 54ed1c17bc2df..4ec0c3189f17e 100644
+> --- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_hw.c
+> +++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_hw.c
 
-[Severity: High]
-Can this turn into an interrupt storm while the RX FIFO is empty?
+[ ... ]
 
-hbg_irq_handle_rx_drop() unmasks HBG_INT_MSK_RX_DROP_B again from
-hardirq context, before NET_RX_SOFTIRQ has run hbg_napi_rx_poll().
-HBG_INT_MSK_RX_B stays masked until napi_complete_done(). Nothing
-holds RX_DROP off in the same way while NAPI is pending.
-
-In the condition this patch targets the FIFO is empty, so every frame
-the hardware receives is dropped and raises another RX_DROP. Each one
-costs a hardirq, several MMIO accesses in hbg_irq_handle(), and a
-napi_schedule() call. If it lands while the poll is running it sets
-NAPIF_STATE_MISSED, napi_complete_done() returns false, and NAPI is
-polled again.
-
-If memory is still short, hbg_rx_fill_buffers() at the top of
-hbg_napi_rx_poll() fails again in page_pool_dev_alloc_frag(). The
-error is ignored, and the poll completes with packet_done == 0. The
-next dropped frame repeats the whole hardirq, softirq and failing
-atomic allocation cycle, at whatever rate the link delivers frames.
-Nothing backs off, which can also starve the reclaim needed for the
-allocation to succeed.
-
-The frame rate is set by whoever sends traffic to the interface, so a
-remote peer can drive this without any local privilege.
-
-The rx and err interrupts set up in hbg_irq_init() are separate
-MSI/MSI-X vectors and can be affined to different CPUs. Repeated
-napi_schedule() calls from the err vector would also bounce the
-rx_ring.napi state between CPUs and move the poll onto the err CPU.
-
-Would it work to leave RX_DROP masked until the NAPI poll completes,
-and re-enable it next to HBG_INT_MSK_RX_B in hbg_napi_rx_poll()? Or
-could the retry after an allocation failure be rate limited, for
-example from the existing hbg_service_task() delayed work, instead of
-relying only on RX_DROP?
-
-[Severity: Medium]
-Does the NAPI poll scheduled here run with the RX completion
-interrupt still unmasked?
-
-hbg_irq_handle() only masks info->mask before calling the handler,
-and for RX_DROP that is HBG_INT_MSK_RX_DROP_B in
-HBG_REG_CF_INTRPT_MSK_ADDR. hbg_hw_irq_enable() handles
-HBG_INT_MSK_RX_B separately and writes it to
-HBG_REG_CF_IND_RXINT_MSK_ADDR. Masking RX_DROP therefore leaves the
-RX completion interrupt alone.
-
-In the recovery case the previous hbg_napi_rx_poll() has already
-called napi_complete_done() and written 1 to
-HBG_REG_CF_IND_RXINT_MSK_ADDR. hbg_irq_handle_rx_drop() then calls
-napi_schedule() while RX_B is still unmasked, so the poll that
-refills the ring runs with RX completion interrupts enabled.
-
-Once hbg_rx_fill_buffers() refills the FIFO, each received frame can
-raise the rx vector while the poll is still running. That means extra
-hardirqs and NAPIF_STATE_MISSED repolls, and napi_defer_hard_irqs and
-gro_flush_timeout can no longer keep RX interrupts quiet.
-
-There also seems to be a window at the end of hbg_napi_rx_poll():
-
-	if (likely(packet_done < budget &&
-		   napi_complete_done(napi, packet_done)))
-		hbg_hw_irq_enable(priv, HBG_INT_MSK_RX_B, true);
-
-If the rx hardirq fires after napi_complete_done() has cleared
-NAPIF_STATE_SCHED but before hbg_hw_irq_enable() runs, it masks RX_B
-and schedules a new poll. The old poll then writes 1 to
-HBG_REG_CF_IND_RXINT_MSK_ADDR, and the new poll also runs with RX_B
-unmasked. The hardirq can run on another CPU, or it can preempt
-NET_RX_SOFTIRQ on the same CPU. The normal RX path keeps RX_B masked
-during the poll, so this window does not exist there.
-
-Should hbg_irq_handle_rx_drop() mask HBG_INT_MSK_RX_B before it
-schedules NAPI? For example, it could use napi_schedule_prep() and
-__napi_schedule() as described in Documentation/networking/napi.rst.
-
-[Severity: Medium]
-The recovery only works if the RX_DROP bit stays unmasked in
-HBG_REG_CF_INTRPT_MSK_ADDR. Can a concurrent update lose that bit?
-
-hbg_hw_irq_enable() does an unlocked MMIO read-modify-write of the shared
-mask register:
-
-drivers/net/ethernet/hisilicon/hibmcge/hbg_hw.c:hbg_hw_irq_enable() {
-    ...
-	value = hbg_reg_read(priv, HBG_REG_CF_INTRPT_MSK_ADDR);
-	if (enable)
-		value |= mask;
-	else
-		value &= ~mask;
-
-	hbg_reg_write(priv, HBG_REG_CF_INTRPT_MSK_ADDR, value);
-}
-
-hbg_irq_init() registers the same hbg_irq_handle() on the tx, rx and err
-vectors. Those vectors can run at the same time on different CPUs.
-
-Each call to hbg_irq_handle() reads the combined status from
-hbg_hw_get_irq_status(). It then does disable and re-enable
-read-modify-writes for every set bit, whichever vector fired.
-
-One possible interleaving when RX_DROP and RX_BUF_AVL are both pending in
-the low-FIFO condition:
-
-CPU A (err vector)                    CPU B (rx vector)
-hbg_hw_irq_enable(RX_DROP, false)
-                                      read mask (RX_DROP=0)
-hbg_irq_handle_rx_drop()
-  hbg_hw_irq_enable(RX_DROP, true)
-    read, set, write RX_DROP=1
-                                      write stale mask
-                                      (RX_DROP=0, RX_BUF_AVL=0)
-                                      ...
-                                      hbg_irq_handle_rx_buf_val()
-                                        re-enables only RX_BUF_AVL
-
-After that, hbg_irq_handle() skips the bit every time:
-
-	if (!hbg_hw_irq_is_enabled(priv, info->mask))
-		continue;
-
-Nothing unmasks RX_DROP again until hbg_all_irq_enable() runs on the next
-open. The hbg_all_irq_enable() loop in hbg_net_open(), which runs in
-process context, appears to race with the hardirq handler in the same way.
-
-Before this patch a lost RX_DROP bit only cost a debugfs counter. With
-this patch, would it silently disable the recovery path and let the RX
-stall described in the commit message come back?
-
-Would putting a spinlock_t, taken with spin_lock_irqsave(), around the
-INTRPT_MSK read-modify-write close this?
-
->  #define HBG_IRQ_I(name, handle) \
->  	{#name, HBG_INT_MSK_##name##_B, false, false, false, handle}
->  #define HBG_ERR_IRQ_I(name, need_print, need_reset) \
-> @@ -56,7 +63,7 @@ static const struct hbg_irq_info hbg_irqs[] = {
->  	HBG_ERR_IRQ_I(REL_BUF_ERR, true, false),
->  	HBG_ERR_IRQ_I(TXCFG_AVL, false, false),
->  	HBG_ERR_IRQ_I(TX_DROP, false, false),
-> -	HBG_ERR_IRQ_I(RX_DROP, false, false),
-> +	HBG_IRQ_I(RX_DROP, hbg_irq_handle_rx_drop),
+> @@ -368,8 +374,7 @@ static void hbg_hw_init_rx_control(struct hbg_priv *priv)
+>  			    HBG_STATUS_ENABLE);
+>  	hbg_reg_write_field(priv, HBG_REG_RX_BUF_SIZE_ADDR,
+>  			    HBG_REG_RX_BUF_SIZE_M, priv->dev_specs.rx_buf_size);
+> -	hbg_reg_write_field(priv, HBG_REG_CF_CRC_STRIP_ADDR,
+> -			    HBG_REG_CF_CRC_STRIP_B, HBG_STATUS_DISABLE);
+> +	hbg_hw_set_crc_strip(priv, HBG_STATUS_ENABLE);
 
 [Severity: Low]
-This change appears to fix an RX stall that already exists in released
-kernels. Should it carry a Fixes: tag and go to net instead of net-next?
 
-When page_pool allocation fails, hbg_rx_fill_one_buffer() in hbg_txrx.c
-returns early without advancing ntu:
+Should this default change be split out as a separate fix for net, with a
+Fixes: tag?
 
-	ret = hbg_buffer_alloc_page(buffer);
-	if (unlikely(ret))
-		return ret;
+The commit message says:
 
-hbg_napi_rx_poll() then drains until hbg_queue_is_empty(ntc, ntu). After
-that it re-arms only the RX completion interrupt:
+  The driver did not enable HW CRC stripping, so the 4-byte FCS
+  remained in received packets.
 
-	if (likely(packet_done < budget &&
-		   napi_complete_done(napi, packet_done)))
-		hbg_hw_irq_enable(priv, HBG_INT_MSK_RX_B, true);
+The HBG_STATUS_DISABLE default comes from commit a239b2b1dee2 ("net:
+hibmcge: Add mdio and hardware configuration supported in this module").
+Since that commit, hbg_napi_rx_poll() has passed the FCS to the stack
+through skb_put(buffer->skb, pkt_len). It has also counted the FCS in
+rx_bytes through dev_sw_netstats_rx_add(priv->netdev, pkt_len).
 
-At that point the FIFO is empty, so no RX completion ever fires again.
-hbg_service_task() does not refill the ring, and RX_BUF_AVL only bumps a
-counter. The interface stays dead until it is brought down and up.
+Without a Fixes: a239b2b1dee2 tag, stable kernels won't pick up this fix.
+It is also combined with the new NETIF_F_RXFCS / ndo_set_features feature,
+which is net-next material.
 
-The stall appears to date back to:
+Could the commit message also mention the visible behavior changes? The
+rx_bytes accounting changes, and bridged, forwarded and AF_PACKET frames no
+longer carry the trailing 4 bytes.
 
-f72e25594061 ("net: hibmcge: Implement rx_poll function to receive packets")
+>  }
+>  
+>  int hbg_hw_init(struct hbg_priv *priv)
 
-The RX_DROP entry reused here came from:
+[ ... ]
 
-fd394a334b1c ("net: hibmcge: Add support for abnormal irq handling feature")
+> diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_main.c b/drivers/net/ethernet/hisilicon/hibmcge/hbg_main.c
+> index 4c8bd32166b43..536f74f0dd842 100644
+> --- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_main.c
+> +++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_main.c
 
-The patch is titled "add RX recovery", has no Fixes: tag, and is the last
-patch of a series whose other two patches are features. Without a Fixes:
-tag it would go to net-next, so stable kernels that have the stall would
-not get the fix.
+[ ... ]
 
->  	HBG_ERR_IRQ_I(RX_AHB_ERR, true, false),
->  	HBG_ERR_IRQ_I(MAC_FIFO_ERR, true, true),
->  	HBG_ERR_IRQ_I(RBREQ_ERR, true, true),
+> @@ -235,6 +237,18 @@ static void hbg_net_tx_timeout(struct net_device *netdev, unsigned int txqueue)
+>  	netdev_info(netdev, "%s", buf);
+>  }
+>  
+> +static int hbg_net_set_features(struct net_device *netdev,
+> +				netdev_features_t features)
+> +{
+> +	netdev_features_t changed = features ^ netdev->features;
+> +	struct hbg_priv *priv = netdev_priv(netdev);
+> +
+> +	if (changed & NETIF_F_RXFCS)
+> +		hbg_hw_set_crc_strip(priv, !(features & NETIF_F_RXFCS));
+
+[Severity: Low]
+
+Is it safe to change CF_CRC_STRIP while the port is up and MAC RX is
+enabled?
+
+Elsewhere the driver changes GMAC framing settings only while the port is
+quiesced. hbg_hw_adjust_link() calls
+hbg_hw_mac_enable(priv, HBG_STATUS_DISABLE) before it changes port mode
+and duplex. hbg_net_change_mtu() does:
+
+	if (netif_running(netdev))
+		return -EBUSY;
+
+hbg_net_set_features() does neither. Suppose the bit changes while a frame
+is in the GMAC->PCU pipeline. Could the descriptor pkt_len that
+hbg_napi_rx_poll() uses for skb_put() and the stats then disagree with the
+buffer contents? The frame would carry 4 extra non-FCS bytes or be
+truncated by 4 bytes.
+
+Unless the hardware is known to apply this bit only at frame boundaries,
+would it make sense to return -EBUSY while running, or to wrap the write in
+hbg_hw_mac_enable(DISABLE/ENABLE)?
+
+[Severity: Low]
+
+With rx-fcs on, does the delivered FCS still match the delivered frame?
+
+hbg_hw_init_rx_control() always enables pad stripping:
+
+	hbg_reg_write_field(priv, HBG_REG_RECV_CTRL_ADDR,
+			    HBG_REG_RECV_CTRL_STRIP_PAD_EN_B,
+			    HBG_STATUS_ENABLE);
+
+This function only clears CF_CRC_STRIP and leaves pad stripping on.
+
+The Ethernet FCS covers everything from DA through the pad. Suppose the
+GMAC removes the pad from short frames but keeps the FCS. The trailing 4
+bytes would then be either an FCS over bytes that were removed, or not the
+FCS at all.
+
+Unless the hardware turns off pad stripping when CRC stripping is off,
+should pad stripping be disabled whenever NETIF_F_RXFCS is set? It would
+then need to be turned back on when the feature is cleared, and set
+correctly again in hbg_restore_user_def_settings().
+
+> +
+> +	return 0;
+> +}
+> +
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216032654.2892229-1-shaojijie%40huawei.com
