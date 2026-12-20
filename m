@@ -1,66 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797744626;
-	b=Ejpoix13dMmx/oJQQ11MOe8A5wzp5fhD24efiXKSYIlp4G9mW63/PHokT5RNNokXhP8B
-	 DczMfWi541i/x2xJeoZBZMPsKht7S7jVaZ8noIIxEKtMHER7RzrgvtI5dzrTUKHWyWPeH
-	 zwRbU0DEr8L2UTymlQ1H7RuZMe0vbsr5It6XsPikrDcMpt8FQ+nqhrqhZoX77qNjbbM5r
-	 8iyLx/bUdw9+BR2UB1vwtImWF9BgnJdhFsoQJmv2gKP/wbN0ZHazg3dlUKjrY696kJSvg
-	 Jl8hm0BT5aeRQXigI4EQNlaiUP02MFLwKkX5NI+rCOEHRX9MIhd5aVZ2ZYDDZTqoFZw==
+	t=1797744968;
+	b=0Jj5yuJdLRQfNzhLFgukaEJSbBi3EKwiMXGVjSFizOdHJq7kyHTuEtR+HIizsAMBG2Ro
+	 Q9F29qw7GzyQhvgdM5bxNpRr/OXjB/rEdCDlICgDAPIroPc2XEg0sImSbq8RUvj0U61pW
+	 sHbuDhg/nBuTGQgxnuOMWTiSMzkPZ3L5WUphc7CNVeLV4X7jDinA9AmkJwPMT7cQlWfrM
+	 PwdDFtvd4TyIFFqOlPlvXhiKz8r0n1NroAlznLxB0SsLwPOaNvr0uct6biN5flxUC9jgw
+	 7Ae3p0Wwf97ozJpLyfcmCpbrP1cQ5n9zeGeeI6pNOdSH/6PhWB8xlPGwPx+/cXApekA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797744626;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797744968;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Im70e1NBAGI+lFxOwqXlHgSKvgbd9dwl9g5Ebl5+boU=;
-	b=2iH98xD+Nh4Dmh/Nyv7ivbb9qVGW6Ho2vkR/8wa6ls0mZlj8sL+s8Mt92RyTOUGhK4HT
-	 iZGyQPbMuugVHAZRB9PC44OSjBkpU2wbz/NnwSCBLEwYCvlm29eCBtebitDWBR4E7wIay
-	 r9ykn9DzlJxsJfiQ2ReXE29bPeyGV9BKbBpGiudjlXNEgFBjnvA+PnE0Ftr7soDR8oW27
-	 rJseAKtT8lZZbBxsEuOJM2AcFOfUbZyXEV3lGm4cxT1BBdJTKS0q8yhZ2TCLzpA4j+0Mr
-	 syeYrb4z8kKZ75mUjyms0vXCQz8ULhYdNPz0np+fLKFo95vLwFZ9gklL+DOEOvSWxOQ==
+	 X-Rspamd-Queue-Id;
+	bh=UD3J8ojMEGJlVNzHNhi/I0cdDjIdggz+H7skZMjStzk=;
+	b=sShhWTcV3ak8eSi6+jrnPc7VzHa0k72GM4I/PMJZ6vGNeDabJn49WUpJQcpYAeT4tOsx
+	 JDXZEnjmp8DGKdvvoxUzGqvDJ+gQP4/n7xuIUdFhwXT61hpnYRRDjgPmhKTlwzy+XAdWL
+	 sPxezqgoG41etUkoScsMdOtN6+8jz/ZzV8LsYjy7J3u+I2bQ46KNChh1b+1Y23WK3tzwy
+	 fo8JPefoZE2AfNCYZsmxi+fh5gMxWdFOMCbTuqN2bN+hJCKMmkgDww9pKIG/ITx00d3Ii
+	 PDwElJuJ6XDNyYZfTNeEUY11sRrasI51jqzyUhv40LAOwcK0WYeMZJ/4ecJNtiCOy6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aptSuKRm;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dmarc=pass header.from=nerdworks.de;
+	spf=pass smtp.mailfrom=nerdworks.de;
+	dkim=pass header.d=nerdworks.de header.i=@nerdworks.de header.a=rsa-sha256 header.s=MBO0001 header.b=JPU+pNxg;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF6FE606A31A;
-	Sun, 20 Dec 2026 05:30:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF6FE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 815DB606A31A
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 05:36:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 815DB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nerdworks.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nerdworks.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aptSuKRm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Im
-	70e1NBAGI+lFxOwqXlHgSKvgbd9dwl9g5Ebl5+boU=; b=aptSuKRmeMU/oSA/tD
-	jB5lsdB0geCchs/f4oyNlYS8oe2A6maIbCK/ImNq2ciNwY5XvViW3+XJPyqoOdCb
-	G1Av2iTyr4YCI/fiFn+IEdUKAgqp+MB2iegZn7Ry0Bhvrzg28cjCZAsV/ga9A1jR
-	ILcIzxmUNs4fkdoLu8uPfFaq0=
-Received: from DESKTOP-8BCJEBG.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgB3ppu3Zydrx5JNMw--.49226S2;
-	Sun, 20 Dec 2026 13:29:28 +0800 (CST)
-From: Yi Lu <cod2643377464@163.com>
-To: David Howells <dhowells@redhat.com>,
-	Marc Dionne <marc.dionne@auristor.com>
-Cc: Yi Lu <amatri@whu.edu.cn>,
-	Jing Chen <chenjing@whu.edu.cn>,
-	Cong Wu <cnacwu@whu.edu.cn>,
-	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=nerdworks.de header.i=@nerdworks.de header.a=rsa-sha256 header.s=MBO0001 header.b=JPU+pNxg
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jsVVV2PHzzMltN;
+	Sun, 20 Dec 2026 06:36:02 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nerdworks.de;
+	s=MBO0001; t=1797744962;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=UD3J8ojMEGJlVNzHNhi/I0cdDjIdggz+H7skZMjStzk=;
+	b=JPU+pNxgVTsieRMMb8sZM0JRaF1Z/WlTso9xC+JEyXkE0pRC/y0eEXBziXAGe2q3icu1FH
+	Aj7J5x4ZHyt+7RF74e0z10+ZQfb4HoEbBktZYZbSlp5pex4hPnfTmMS2l3HUUpuvbuLyzP
+	f5HBkUtGs9rKvj0CBKvnFkW51nyfC0hXvgBh0yoPIRlVp9QRx/wlN4Eq0dMT5Inr7WS8Ll
+	jYivY5EBaIr46urvCPZVcMjpdgf/ncCQvZkXeIwD2oHbgQK6uhYEYZiiQSiYzAXKfkrlx4
+	aozLiAiAtHVInnlavaDasJYs45nNYcrFI/lRhiBlhwaZsgreJokniYQy2Gki6w==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of enno@nerdworks.de designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=enno@nerdworks.de
+From: Enno Richter <enno@nerdworks.de>
+To: netdev@vger.kernel.org
+Cc: ipsec@lists.linux.dev,
 	Paolo Abeni <pabeni@redhat.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	"David S . Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
 	Simon Horman <horms@kernel.org>,
-	linux-afs@lists.infradead.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] rxrpc: Fix lost wakeups when recvmsg() contends on call->user_mutex
-Date: Sun, 20 Dec 2026 13:29:27 +0800
-Message-ID: <20261220052927.394-1-cod2643377464@163.com>
-X-Mailer: git-send-email 2.43.0
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Antony Antony <antony.antony@secunet.com>,
+	Mark Gray <mark.d.gray@redhat.com>,
+	Qiuyu Xiao <qiuyu.xiao.qyx@gmail.com>,
+	Beniamino Galvani <b.galvani@gmail.com>,
+	"John W . Linville" <linville@tuxdriver.com>,
+	Enno Richter <enno@nerdworks.de>
+Subject: [PATCH net v2 0/2] udp_tunnel/geneve: prevent IPsec sport/dport collision and dst_cache poisoning
+Date: Sun, 20 Dec 2026 06:35:57 +0100
+Message-ID: <20261220053559.16002-1-enno@nerdworks.de>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,177 +88,67 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgB3ppu3Zydrx5JNMw--.49226S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3XrW8ur17KFW5JFWxZF1UWrg_yoWxZFW5pF
-	4rXrZxGw48Xw1IyrZaqFyxWF1rXr4xW3y7Gr1ru3Z3Cr18uFZYqF18KwsxXF1Ykws7Jr1j
-	qr1q93yjkr45Xr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jYNtxUUUUU=
-X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC0hmsmmsnZ7kFwAAA3q
+X-Rspamd-Queue-Id: 4jsVVV2PHzzMltN
 
-From: Yi Lu <amatri@whu.edu.cn>
+In OVN/OVS deployments with transport-mode IPsec enabled for Geneve
+(UDP/6081), ovs-monitor-ipsec + Libreswan install two equal-priority
+bidirectional connections per peer ('sport 6081' and 'dport 6081') that
+overlap on (proto=udp, sport=6081, dport=6081).
 
-In rxrpc_recvmsg(), a non-MSG_PEEK reader first unlinks the front call
-from rx->recvmsg_q under rx->recvmsg_lock and only afterwards attempts
-to acquire call->user_mutex. If call->user_mutex is contended (for
-instance by a concurrent sendmsg()) and MSG_DONTWAIT is set or
-mutex_lock_interruptible() is interrupted by a signal, execution jumps
-to error_requeue_call without notifying socket waiters.
+Because Geneve defaults to port_min=1, port_max=USHRT_MAX, 1 in 65,534
+flows hashes to outer sport == 6081. This causes two distinct packet-drop
+modes on the receiving host (both incrementing UDP_MIB_INERRORS with
+InCsumErrors == 0):
 
-This loses wakeups in two ways:
+1. Direct XfrmInTmplMismatch on every packet of the colliding flow.
+2. Multi-minute XfrmInStateMismatch blackouts affecting unrelated normal
+   flows when a colliding packet hits a cold per-CPU dst_cache and caches
+   the sport-matched xfrm_dst in the port-agnostic tunnel dst_cache.
 
-1. While a non-MSG_PEEK reader has temporarily removed the call from
-   rx->recvmsg_q before error_requeue_call puts it back, a concurrent
-   rxrpc_poll() or another rxrpc_recvmsg() thread checking
-   list_empty(&rx->recvmsg_q) after prepare_to_wait_exclusive()
-   (neither of which holds lock_sock()) can observe an empty queue and
-   go to sleep.
-2. rxrpc_recvmsg() sleeps via prepare_to_wait_exclusive(), so
-   sk_data_ready() wakes only a single waiter. If that waiter (with or
-   without MSG_PEEK) blocks on mutex_lock_interruptible() for
-   call->user_mutex and is interrupted by a signal, any remaining
-   exclusive waiter stays asleep even though unread data remains queued
-   on rx->recvmsg_q.
+Patch 1 tracks active outbound XFRM policies with a non-zero selector
+sport_mask in net->xfrm.policy_out_sport_count and bypasses dst_cache
+lookup and population in udp_tunnel_dst_lookup() and
+udp_tunnel6_dst_lookup() whenever any such policy is installed (and also
+skips caching if an xfrm_state in the returned bundle constrains
+sel.sport_mask). Patch 2 prevents Geneve from emitting outer sport ==
+tp_dst when more than one source port is available in the configured
+range.
 
-Keep the call on rx->recvmsg_q by taking a call reference until
-call->user_mutex has been acquired, and only unlink it afterwards when
-MSG_PEEK is not set. Consequently:
-
-- A failed MSG_DONTWAIT mutex_trylock() never removes the call from
-  rx->recvmsg_q and never consumes an exclusive wakeup, so it drops the
-  temporary reference without calling sk_data_ready(), avoiding an
-  EPOLLET or FASYNC busy-spin while call->user_mutex remains held.
-- When a blocking reader (including MSG_PEEK) is interrupted in
-  mutex_lock_interruptible(), forward the wakeup via sk_data_ready()
-  after releasing the socket lock if rx->recvmsg_q or rx->recvmsg_oobq
-  is still non-empty.
-
-Discovered by our static concurrency analysis tool and manual code
-inspection of rxrpc_recvmsg(), rxrpc_poll(), and rxrpc_notify_socket().
-Dynamically reproduced and verified in a QEMU/KVM VM (CONFIG_AF_RXRPC=y,
-CONFIG_USERFAULTFD=y) with user-space AF_RXRPC loopback tests covering
-interrupted non-MSG_PEEK and MSG_PEEK exclusive waiters as well as
-EPOLLET + MSG_DONTWAIT under call->user_mutex contention.
-
-Fixes: 540b1c48c37a ("rxrpc: Fix deadlock between call creation and sendmsg/recvmsg")
-Cc: stable@vger.kernel.org
-Reported-by: Jing Chen <chenjing@whu.edu.cn>
-Reported-by: Cong Wu <cnacwu@whu.edu.cn>
-Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
-Signed-off-by: Yi Lu <amatri@whu.edu.cn>
----
-v1: https://lore.kernel.org/r/20261216043618.1511-1-cod2643377464@163.com
 Changes in v2:
-- Defer unlinking the call from rx->recvmsg_q until after
-  call->user_mutex is acquired so MSG_DONTWAIT contention neither
-  creates a transient empty-queue window nor triggers an EPOLLET/FASYNC
-  spin via sk_data_ready().
-- Forward the exclusive wakeup when a blocking MSG_PEEK reader is
-  interrupted in mutex_lock_interruptible() as well.
-- Drop the extra Fixes: 2c28769a51de tag and include the discovery and
-  runtime QEMU reproduction details in the commit message.
- net/rxrpc/recvmsg.c | 63 ++++++++++++++++++++++-----------------------
- 1 file changed, 31 insertions(+), 32 deletions(-)
+- Patch 1: Track outbound sport-selective XFRM policies per netns
+  (net->xfrm.policy_out_sport_count) and bypass dst_cache completely
+  while any exist, closing the plain-route, bypass-policy, and
+  higher-priority sport-policy cache gaps reported by Sashiko AI review
+  (Scenarios A, B, and C).
+- Patch 1: Update Fixes: tag to 34beb2159451 ("geneve: add transport
+  ports in route lookup for geneve") so older stable trees are properly
+  marked affected.
+- Patch 2: Unchanged.
+- Add Cc: for Kuniyuki Iwashima, Mark Gray, Qiuyu Xiao, and John W.
+  Linville.
 
-diff --git a/net/rxrpc/recvmsg.c b/net/rxrpc/recvmsg.c
-index 0c960f1..cbc1f8a 100644
---- a/net/rxrpc/recvmsg.c
-+++ b/net/rxrpc/recvmsg.c
-@@ -474,10 +474,10 @@ try_again:
- 		goto error_trace;
- 	}
- 
--	/* Find the next call and dequeue it if we're not just peeking.  If we
--	 * do dequeue it, that comes with a ref that we will need to release.
--	 * We also want to weed out calls that got requeued whilst we were
--	 * shovelling data out.
-+	/* Pin the front call on rx->recvmsg_q and leave it queued until we
-+	 * hold call->user_mutex, so a failed trylock/wait never transiently
-+	 * hides the call from poll() or other readers.  We also want to weed
-+	 * out calls that got requeued whilst we were shovelling data out.
- 	 */
- 	spin_lock_irq(&rx->recvmsg_lock);
- 	l = rx->recvmsg_q.next;
-@@ -504,27 +504,37 @@ try_again:
- 		rxrpc_put_call(call, rxrpc_call_put_recvmsg);
- 		goto try_again;
- 	}
--	if (!(flags & MSG_PEEK))
--		list_del_init(&call->recvmsg_link);
--	else
--		rxrpc_get_call(call, rxrpc_call_get_recvmsg);
-+	rxrpc_get_call(call, rxrpc_call_get_recvmsg);
- 	spin_unlock_irq(&rx->recvmsg_lock);
- 
- 	call_debug_id = call->debug_id;
--	trace_rxrpc_recvmsg(call_debug_id, rxrpc_recvmsg_dequeue, 0);
- 
- 	/* We're going to drop the socket lock, so we need to lock the call
- 	 * against interference by sendmsg.
- 	 */
- 	if (!mutex_trylock(&call->user_mutex)) {
- 		ret = -EWOULDBLOCK;
--		if (flags & MSG_DONTWAIT)
--			goto error_requeue_call;
-+		if (flags & MSG_DONTWAIT) {
-+			rxrpc_put_call(call, rxrpc_call_put_recvmsg_peek_nowait);
-+			goto error_no_call;
-+		}
- 		ret = -ERESTARTSYS;
--		if (mutex_lock_interruptible(&call->user_mutex) < 0)
--			goto error_requeue_call;
-+		if (mutex_lock_interruptible(&call->user_mutex) < 0) {
-+			rxrpc_put_call(call, rxrpc_call_put_recvmsg);
-+			goto error_wake_next;
-+		}
- 	}
- 
-+	if (!(flags & MSG_PEEK)) {
-+		spin_lock_irq(&rx->recvmsg_lock);
-+		if (!list_empty(&call->recvmsg_link)) {
-+			list_del_init(&call->recvmsg_link);
-+			rxrpc_put_call(call, rxrpc_call_put_recvmsg);
-+		}
-+		spin_unlock_irq(&rx->recvmsg_lock);
-+	}
-+	trace_rxrpc_recvmsg(call_debug_id, rxrpc_recvmsg_dequeue, 0);
-+
- 	release_sock(&rx->sk);
- 
- 	if (test_bit(RXRPC_CALL_RELEASED, &call->flags)) {
-@@ -589,25 +599,14 @@ error_unlock_call:
- 	trace_rxrpc_recvmsg(call_debug_id, rxrpc_recvmsg_return, ret);
- 	return ret;
- 
--error_requeue_call:
--	if (!(flags & MSG_PEEK)) {
--		spin_lock_irq(&rx->recvmsg_lock);
--		if (list_empty(&call->recvmsg_link)) {
--			list_add(&call->recvmsg_link, &rx->recvmsg_q);
--			rxrpc_see_call(call, rxrpc_call_see_recvmsg_requeue);
--			spin_unlock_irq(&rx->recvmsg_lock);
--		} else if (list_is_first(&call->recvmsg_link, &rx->recvmsg_q)) {
--			spin_unlock_irq(&rx->recvmsg_lock);
--			rxrpc_put_call(call, rxrpc_call_see_recvmsg_requeue_first);
--		} else {
--			list_move(&call->recvmsg_link, &rx->recvmsg_q);
--			spin_unlock_irq(&rx->recvmsg_lock);
--			rxrpc_put_call(call, rxrpc_call_see_recvmsg_requeue_move);
--		}
--		trace_rxrpc_recvmsg(call_debug_id, rxrpc_recvmsg_requeue, 0);
--	} else {
--		rxrpc_put_call(call, rxrpc_call_put_recvmsg_peek_nowait);
--	}
-+error_wake_next:
-+	release_sock(&rx->sk);
-+	if ((!list_empty(&rx->recvmsg_q) ||
-+	     !skb_queue_empty_lockless(&rx->recvmsg_oobq)) &&
-+	    !sock_flag(&rx->sk, SOCK_DEAD))
-+		rx->sk.sk_data_ready(&rx->sk);
-+	goto error_trace;
-+
- error_no_call:
- 	release_sock(&rx->sk);
- error_trace:
+Both patches pass scripts/checkpatch.pl --strict (0 errors/warnings),
+compile cleanly with both CONFIG_XFRM=y and CONFIG_XFRM=n, and were
+verified RED -> GREEN for IPv4 and IPv6 in QEMU (arm64) across all
+scenarios (OVS equal-priority sport/dport collision, sport-only ESP
+policy, higher-priority sport allow/bypass policy, higher-priority sport
+block policy, higher-priority sport alternate-SA policy, and post-flush
+dport-only recovery).
+
+v1: https://lore.kernel.org/netdev/20261215154733.45018-1-enno@nerdworks.de/
+
+Enno Richter (2):
+  udp_tunnel: bypass dst_cache when outbound XFRM policies match sport
+  geneve: avoid emitting outer source port equal to destination port
+
+ drivers/net/geneve.c       | 36 ++++++++++++++++++++++++------------
+ include/net/netns/xfrm.h   |  1 +
+ include/net/xfrm.h         | 22 ++++++++++++++++++++++
+ net/ipv4/udp_tunnel_core.c |  6 +++++-
+ net/ipv6/ip6_udp_tunnel.c  |  6 +++++-
+ net/xfrm/xfrm_policy.c     | 11 +++++++++++
+ 6 files changed, 68 insertions(+), 14 deletions(-)
+
 -- 
-2.43.0
+2.56.1
 
