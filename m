@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797779408;
-	b=prDF5J2/r0GkxwxF2dJu0M7w7eeYbHvO981QghodtcJZyQiIeByDuFdHPtZ+B0YRfZRb
-	 8ZvP3NJ+E1PFQt0UBBjwkegLQf/o3a51EFANHtAHgS+KXb0fZqFtlmn/hWzkoJDdmke2c
-	 ZOC+/4j7eqRAq56uA6uCHj4gCZZmwFxBeNUFTUuJn5SAlv/+jhReJNMyYgg+k8Uf8O3c4
-	 yvAxlRWEMnt5BxPPyIdjG3jHOmLMUCRRR4bHI0zgiOGBuhthYMtO1ofC9Tc0ODHEl2QFS
-	 dC/YhnKwkHG7KsttQdG25sGk5H17JKfPV3S+fhrZ4vAhtIdm8L6fmbw2CkOs+AgmG8Q==
+	t=1797779409;
+	b=efoxHTCP1Oqy3d3+iG4d1SjqKLctkmjrQ56jVihKAZgjEAvTRAWwca3pHgf/WB0Myg+q
+	 vzRcIasHSxsMus+gZZaEKUwdi4Rh9SE31VDzHZZmsjlSUwfK+/n/pXQBk6tmgX/VCviZa
+	 +2R8PWO2WBOmrvfyTxBExE25d49hgO0/z7VgEEtqX6EXmqqoeIWdx6JgbHyPVJo9ukyt2
+	 E6PfRmG0blDm0OILyD2EgMSGS74dF2IRERbk0brX1viXqV3jMVndwfUlkh++gaParxlDu
+	 DMm7gdOq0oOWY7I5yRkn0FyPWgU7t+Jm7nxX8XlnUq1vdrlU9SbRTePcEE4AYw52iRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797779408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797779409;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=dbxwJg01261iPC22cbmbfMu7roGNnmHTrTkbYgZTN6E=;
-	b=Nnkgr1qooe+bH6zz8qZf9VJHgngNxs1xSSmS6IlBYC5H/li3GL0jypGYmlxYwhYTRokV
-	 ZnGKLvTBbpJCOULQpttiS+Gqqsi1lk8jukRnzbkvnnC1Xr90kqWkp2FwUtPomfv5d8def
-	 ogop4J2F92nUOjjBIEyHAAhucUuPN9x7MOxfCEavwl7EOxkxl6TbJ3ozq4985lHMxNYxV
-	 3D+l0FWwCbYYFF5v+fPLWV+wM/wsCedU+z5ynXCSArMRF5LMum6jAPh0z6pj+PjNxM9jE
-	 2rCgVJF/Og/0CojCJtO58/KadPEIamWScAfcKL48yG0N9q0fXHgL7ULJzRZkbgjgcQQ==
+	bh=vjrHOJekgIguebIN0qpwIXbBvBTqsu0gmMiehYEKFvA=;
+	b=FiEmP/KkWWlzVgTNBELKNKrS5otnZKgTKelaq4q26lJ73IzMG4/L2KC2tk6WufrsLg/2
+	 GufRmBtCpWvfQEK+T0jERPUv3BVF9wza6JAbibus0g0IBYMMYWIKerSYWkE6+mTMEYpZv
+	 i+IH+c7FY8pDDtEZ9Ujo0UEdvjKLTYN4kyNJUVcKSmerVw9IP8dhTB7DiOcbDKyjBFKWb
+	 5S7XIiUDZ0hMr7UzxZu8j66dep6T4UppKZSCm3Vjq9puhn6WRO//iLcxEvPbv/4BUebtj
+	 kh6qv77AEJnNF76i4+4bJZkv4DHimhUWYfNpENseyv9YY054B0R/v1Y0GvcVhxUZXEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYgNaRdn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MscTfMM6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30BD1606A31A
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 15:10:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88FAB606A32F;
+	Sun, 20 Dec 2026 15:10:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYgNaRdn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B91D71F000DA;
-	Sun, 20 Dec 2026 15:10:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MscTfMM6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32F451F000DE;
+	Sun, 20 Dec 2026 15:10:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797779407;
-	bh=dbxwJg01261iPC22cbmbfMu7roGNnmHTrTkbYgZTN6E=;
+	s=k20260515; t=1797779409;
+	bh=vjrHOJekgIguebIN0qpwIXbBvBTqsu0gmMiehYEKFvA=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=oYgNaRdncQeiLVy78Dtny9cXJBBsCokyeEYG9NJuNWrmHrlikGLQpZCzg7jRsIZoM
-	 UnQX4jPTMVdE36zg38B5R5QziPuHx+2yXyNHlhzrzaAkeD3RD/clac8Zp9UpkLNTzF
-	 uT+3URmYrJcKc+JgN93GAGWE7IzMm/JjJBZjwfUBh9NPS9KL3bz0/uEtjthDT9kVyR
-	 x3l6goEcz4i/OlVa9P26Pue4xdRT9/cm/XaH0Ef6dgz5hLr++iNJP7Lp5qUat3QLF4
-	 uEz2x8jCos6kv130uEvvXqTJOrQ3UdhkWgSgAdigsasDAK/HR0uUlfetr4peqPvkmy
-	 apFNH7Gy8zFQg==
+	b=MscTfMM6w0DVIdRXw9AQ0gdjek3uIYwYfGz0lSiF8xmeypGrrWH8E+gUVIcYTkjTn
+	 /usFxGRbKmF8wa1rkGYf9PFb8A8ZNP77TVv6SkIN8n4oXLcrK3DoLY2L1SDb7ey/6Y
+	 GfYJv9NU/KWnVXTXVjljOXP3pgFomdJaCZwhGK/pHNNRXDsGII62Au237c6GQxjQ7j
+	 x0JpaL8M4KUHlbbJwKP1zYi24OecmNUlMsECryGy3LXtew2CNyWCtysIx2yC3aCHEG
+	 CdywMuFaB0whLRIvEKopakQ+Z7Ce32asvvHc6t9/9apcX7jHbOSus8xdErz72DfVHx
+	 kgSDQC6t5FtVg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACC7A3809A18;
-	Sun, 20 Dec 2026 15:10:07 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 298A53809A18;
+	Sun, 20 Dec 2026 15:10:09 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,40 +54,38 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 0/2] ipv4: do not let RTM_GETROUTE replies carry a
- stale
- skb->dev
+Subject: Re: [PATCH net RESEND v4] sctp: fix use-after-free after association
+ migration
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179777940651.2821431.13156348131748982027.git-patchwork-notify@kernel.org>
-Date: Sun, 20 Dec 2026 15:10:06 +0000
-References: <20261216182437.466120-1-edumazet@kernel.org>
-In-Reply-To: <20261216182437.466120-1-edumazet@kernel.org>
-To: Eric Dumazet <edumazet@kernel.org>
-Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, dsahern@kernel.org, idosch@nvidia.com, horms@kernel.org,
- netdev@vger.kernel.org
+ <179777940781.2821431.15410908623879528485.git-patchwork-notify@kernel.org>
+Date: Sun, 20 Dec 2026 15:10:07 +0000
+References: <20261217030320.1656545-1-pkfxxxing@gmail.com>
+In-Reply-To: <20261217030320.1656545-1-pkfxxxing@gmail.com>
+To: Yong Liu <pkfxxxing@gmail.com>
+Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, linux-sctp@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
 Hello:
 
-This series was applied to netdev/net.git (main)
+This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Wed, 16 Dec 2026 19:24:34 +0100 you wrote:
-> RTM_GETROUTE requests with RTA_IIF store the input device in skb->dev,
-> without holding a reference on it. Two paths then hand an skb still
-> carrying this pointer to rtnl_unicast() after the RCU section has
-> ended. netlink_unicast() runs the socket filter of the receiver, which
-> can dereference skb->dev (SKF_AD_IFINDEX, SKF_AD_HATYPE,
-> __sk_buff->ifindex) after the device has been freed.
+On Thu, 17 Dec 2026 11:03:17 +0800 you wrote:
+> SCTP timers and ICMP error handling can cache asoc->base.sk before
+> locking it. If accept or peeloff migrates the association in between,
+> processing under the old socket lock can race with an abort on the new
+> socket that frees the association's queues. Transport and association
+> references do not keep those queues alive. With mdelay() instrumentation
+> widening the race, KASAN reported a slab-use-after-free in
+> sctp_chunk_abandoned() from the T3 retransmit path.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,1/2] ipv4: do not leak RCU protected skb->dev in inet_rtm_getroute()
-    https://git.kernel.org/netdev/net/c/8f1c606d6b1a
-  - [net,2/2] ipmr: do not keep skb->dev in queued netlink route queries
-    https://git.kernel.org/netdev/net/c/281e694ee7e6
+  - [net,RESEND,v4] sctp: fix use-after-free after association migration
+    https://git.kernel.org/netdev/net/c/89bf6b8aabed
 
 You are awesome, thank you!
 -- 
