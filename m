@@ -1,72 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797726237;
-	b=vglHGPNZeQFKiv99iOPYPp3yXw3ytmS2GEFJ9K4nGEG1PQw28Kyqu2gx9TjPaGH4+auX
-	 4zQ6hu6uj/ctYMj5m2KML3QTE0VYo6o3q3MEIn0wYUq4YG5w3LpVyThPnm9sgdCR2YvxU
-	 bzZlg9P3T/H8zSDaeP9DYJa8rad0ZzarfgshyLb/fWXqgo47oXTMXA8+CzPO2YWTZhQ0L
-	 iQaPmy82IQfxnILrYSXs0WphAWU3p3H+nYEle8671H6R/2NjUSDYst7VS3QPy7Htwc/Jg
-	 B0ek3I7rHBNMUqZ8cDRPoOXUwB6+aykZYGlhTlB0TUwLwk3DE6DwasB9PunnxQvGT1g==
+	t=1797726352;
+	b=GCYbgFxN5ZGQMcC5Z6UNVNmxZf6FFtOBM0jMlfSTQhxkqJEpeEXjGD+9eETRK7oR6fl7
+	 3mTMwZr4gTe0CaxnPVskH6qJidtvArBMnvEXtC4f93tok79kzsaBhVzlGpmgHdxtCASnw
+	 l0wIv7PDDu9F9Gdnkm/JBjxGdSav95HmSqUyjdPyCO0R0Hi4HVrkSZxVuqBRD+sjaLy56
+	 TnDy84OXw5f+VOArkpLj3oQkcNaZmQb0yAeJZPK2VUyeOWPbFZip2Ykuodi5zbH64GAtc
+	 LVZ/SJYrBTiS9iPf3uhuUf7XUZtRHRKlvJ/AMmQOzEZVvAMki5lg6E9tkJNTyb52JWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797726237;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=q7vSGQu0gE247QDzJtdx2TsztfXYBrV6swn5Nkvg1SQ=;
-	b=QhtxjrBQfghQPUIX/rlCxFR7cuGDHs5TVsxr0VTIyCan3uTtVHcIA6ZyxBFrNLIDKj9M
-	 AH7KPEUJAYdOnl44wtRvEyi9B+HroxaukO0oAduIWpabzpfmV95udbG9pvKiS5BaWAmIe
-	 EegK0X2zbu0HHP/mW2PugCHF2zUXIuFYz9jPeoF+iwGnIXWEkrdiGfD23X6tCe1a9kI4P
-	 a6gE9ZYQDqzxKCuBXomf7KR3XC6y7JrRt98RW7R0yCX+eFjHzru/2/fua51NlbLcMerBt
-	 JfhvZunHOHDM9t7z+x8y/6MeMWW0OIGjQMgkMyPr1HT290C/RJtK3ly1Izq3b6nxb7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797726352;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=b1krRZIj74Y8TXzAa+pWJnQy3raGxs3BgvWE9OxgpoM=;
+	b=J/br929dG++dntNyh/08Pm1oK5sOudk7f8SK+g5G6QIQdKZbwnWLjGY/ARMG8v05Oso9
+	 nrgfulODvxvHUlBcvOT/U790bX3V1bqzyuPs/KuS51WRrZs/8ikcKG0BO4uE8LGrTWVzd
+	 BBc9nSVljwGStNOVDVrzPPZ+fNwx0CT/SbvfcA4A4OSokQTdB5DszWqeAEBR1UJW7yTXV
+	 odn8URRdUzrNLMsfDyNWu/mBycodTm5zXu7vG08qi0KoSE2eG+46SbqUXol4VjEpW+XZI
+	 6JDnCE6HFhM7yUh/wF2D5WLBcz6GkGDCJ+L10e1jG7k89TgCMl/cRkPOEzttnb5cMGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--namangulati.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Gl19gWHw;
-	arc=none smtp.remote-ip=209.85.222.197
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="sdanwRj/";
+	arc=none smtp.remote-ip=91.218.175.83
+Received: from mta0.migadu.com (out-83.mta0.migadu.com [91.218.175.83])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 309F9606A32F
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:23:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 309F9606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--namangulati.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C92606A332
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:25:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79C92606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Gl19gWHw
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94b0b5cdadfso516413185a.1
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 16:23:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797726236; x=1798331036; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q7vSGQu0gE247QDzJtdx2TsztfXYBrV6swn5Nkvg1SQ=;
-        b=Gl19gWHwb/AbjCW+Otmi6EGFgzazvc+INeDVtcIo4CvrjXMKCCHYlOhGssXwWVors5
-         NyIDBZ7ohvJMwh1syTd671tMpK4DWrUAoa8ZsCbFZcGy0aBnjQOjz1lFktB+NsMKJdqo
-         Y9FwVDqkWe7GDoDCnlz7FAOnTdGPoHmHAx/dTneJ42gYwQQRefyOIctBN89W2ZXA15vq
-         U2D7BuoH/oEWOa9xhzsWdrD+GvAIPn/4LsrKQNcGGbiEluovrFsIyvEw0EeNHQxhrN1K
-         AITkXjr0OPH1FEG+j1GCLM6M5/AEh1HnEKmAb74HMUNIK2CRx0RkgZI8a8yhUP0k6Ny2
-         yt4A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797726236; x=1798331036;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=q7vSGQu0gE247QDzJtdx2TsztfXYBrV6swn5Nkvg1SQ=;
-        b=Ejg804+Y7luyH842Saw/ldpoHzgPwvNLiooYy3/WEYJsjxhcGVwHShZ5mZWaQbLnX7
-         WxIDWFYD3f+39XVlDb1DD7wrIgjxRMm0xzSnh15rDFbpuMPHiGwz/+En/jUEPK4c2zO8
-         4TfuC0iprsYRHts973vZWEe3CuJ1zo/JJszfSGnpIy1CHh1SS1/M/o8fc16thIULqwwL
-         HdiiO+Bl3tUUwy8mxKtwfblD7UWz04PbFIGMD6CBUJajn7BOYMC8oXs6MR3zaYD8R7r+
-         t4qSMrfJwNO44C6LHyYNAPUxA/YVfwN5ZDw8LOIUwlytjI/3r9N+EgbVbfGoQv6RA232
-         FWQQ==
-X-Forwarded-Encrypted: i=1; AL+hErGWavpyGRkz0yThtMO1qeqIuY5Ha82rFz182pxYAg53pPBdesJvQ8ngORB80FeGuPaR3yL7FKA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE93a/G/arThX1AJXn2DFt85peGI54V+lt5UnWLzhtECvlRBf25
-	/h3FLWIl0+LKgefJHeLx4gjjyLRAhg8+5hJjQ/zgl5NS4KV3EaZ0MXVv8vjnuKEmpUuTep4xOT2
-	nfle20WJI7TynKZeXwC6D4r3Nzg==
-X-Received: from qkjs17.prod.google.com ([2002:a05:620a:1211:b0:94f:6cc:96c5])
- (user=namangulati job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:2912:b0:949:7058:dbcb with SMTP id af79cd13be357-9515be6f198mr843855985a.14.1797726236067;
- Sat, 19 Dec 2026 16:23:56 -0800 (PST)
-Date: Sun, 20 Dec 2026 00:23:49 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sdanwRj/
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=YEB5xOaX2LuWEleawgOqbbyWs03avA5YwfnHnPMgiFY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797726349; v=1; x=1798331149;
+ b=sdanwRj/bx+ZzM0iQWeVMAnLO+XwRZPjvA5yOU3A4h3ZRsGrDEQiAC5o5t7fpOiA/XCbzfg4
+ LGQhW2dRhmEIBZw7RoQHJrz+HsSLRXYyzS8Zfk9iogw9BwgDcPkuTFKj9O5tJIXFdhPQXCqh8o3
+ dUY99fPKLjulpZz+CkzaxPHQ=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id d0a794575060f1f9;
+	Sun, 20 Dec 2026 00:25:49 +0000
+X-Mizu-Trace-ID: d0a794575060f1f9
+X-Migadu-Flow: FLOW_OUT
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+To: netdev@vger.kernel.org
+Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Lorenzo Colitti <lorenzo@google.com>,
+	Aditi Ghag <aditi.ghag@isovalent.com>,
+	Martin KaFai Lau <martin.lau@kernel.org>,
+	bpf@vger.kernel.org
+Subject: [PATCH net] tcp: fix race with a child's owner in inet_csk_listen_stop()
+Date: Sun, 20 Dec 2026 08:25:36 +0800
+Message-ID: <20261220002537.114902-1-jiayuan.chen@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,165 +73,181 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261220002350.3441721-1-namangulati@google.com>
-Subject: [PATCH net v3] veth: check NETIF_F_GRO in dev->features instead of wanted_features
-From: Naman Gulati <namangulati@google.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
-	Naman Gulati <namangulati@google.com>, 
-	syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com, 
-	Tianyi Gao <tianyi@cloudflare.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-veth_gro_requested() checks dev->wanted_features & NETIF_F_GRO instead
-of dev->features & NETIF_F_GRO. It originally inspected wanted_features
-in commit d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
-because attaching an XDP program used to force NETIF_F_GRO into
-dev->features. Commit d7db7775ea2e ("net: veth: do not manipulate GRO
-when using XDP") removed that manipulation, and per the documentation
-dev->wanted_features should never be referenced in drivers.
+A child is in ehash before accept(), so its socket lock can be owned
+while the listener is closed. Three owners are known:
 
-When userspace enables NETIF_F_GRO via ethtool on an IFF_UP veth device,
-ethtool sets NETIF_F_GRO in dev->wanted_features before calling
-__netdev_update_features() and leaves it set even if ndo_set_features
-fails and the napi was never enabled, yet still causing
-veth_gro_requested() to return true.
+- the bpf tcp iterator, lock_sock() on every full socket
+- tcp_abort() from SOCK_DESTROY
+- sockmap, sk_msg redirect to a child added by a sockops prog
 
-Subsequent paths that use veth_gro_requested() to infer whether GRO NAPI
-is active then operate on uninitialized or deleted NAPI state:
+The first two have been reported a few times already, and sockmap hit
+it recently as well.
 
-- veth_close() calls veth_napi_del() -> napi_disable(&rq->xdp_napi) on
-  a NAPI instance that was never enabled. On error rollback,
-  netif_napi_del() leaves NAPI_STATE_SCHED | NAPI_STATE_NPSVC set, so
-  napi_disable_locked() loops forever in usleep_range() while holding
-  rtnl_lock() and netdev_lock().
+In all of them inet_csk_listen_stop() does not take the child's socket
+lock. It only takes bh_lock_sock() and then disconnects and destroys
+the child under the owner:
 
-- veth_enable_xdp() sees napi_already_on == true, skips NAPI setup, and
-  publishes an uninitialized rq->napi pointer.
+WARNING: net/ipv4/inet_connection_sock.c:1539 at inet_csk_listen_stop+0x7ad/0xc80, CPU#3: lsw/1027
+CPU: 3 UID: 0 PID: 1027 Comm: lsw Tainted: G        W           7.4.0-rc5+ #2 PREEMPT
+Tainted: [W]=WARN
+RIP: 0010:inet_csk_listen_stop+0x7ad/0xc80
+RSP: 0018:ffff88811130f8e0 EFLAGS: 00010202
+RAX: 0000000000000000 RBX: ffff8881083e4e00 RCX: 0000000000000001
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: ffff8881083e4fc0
+RBP: ffff88811130f970 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000000 R12: ffff888113a0bc28
+R13: dffffc0000000000 R14: ffff88800d0fce00 R15: ffff888113a0b2b8
+FS:  00007ff673761740(0000) GS:ffff888164074000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007ff673762060 CR3: 000000010daf2004 CR4: 0000000000770ef0
+PKRU: 55555554
+Call Trace:
+ <TASK>
+ __tcp_close+0xb64/0xee0
+ tcp_close+0x24/0xf0
+ inet_release+0x10a/0x240
+ __sock_release+0xaf/0x270
+ sock_close+0x18/0x30
+ __fput+0x360/0xa90
+ fput_close_sync+0xe6/0x1d0
+ __x64_sys_close+0x80/0xe0
+ x64_sys_call+0x2680/0x27e0
+ do_syscall_64+0xe7/0x630
+ entry_SYSCALL_64_after_hwframe+0x76/0x7e
+RIP: 0033:0x7ff67387a724
+RSP: 002b:00007fffa5bb9198 EFLAGS: 00000202 ORIG_RAX: 0000000000000003
+RAX: ffffffffffffffda RBX: 0000000000000005 RCX: 00007ff67387a724
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000005
+RBP: 0000000000000040 R08: 0000000000000040 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000006
+R13: 000055ccaf7303a0 R14: 0000000000000000 R15: 0000000000000040
+ </TASK>
 
-- veth_disable_xdp(), veth_enable_range_safe(),
-  veth_disable_range_safe(), and veth_set_xdp_features() similarly
-  become inconsistent with the active NAPI state.
+Wait for the owner: take the child's lock with lock_sock_nested()
+before bh_lock_sock(). The callers hold the listener's lock, and the
+order, listener then child, is the one the comment in tcp_fastopen.c
+describes. Destroying a socket with its lock owned and releasing it
+afterwards is what tcp_close() does.
 
-Check dev->features & NETIF_F_GRO instead and rename
-veth_gro_requested() to veth_gro_enabled() for clarity.
+BPF is the exception, it can't wait. bpf_sock_destroy() on a listener
+gets here from tcp_abort(), inside the iterator prog. So skip
+inet_csk_listen_stop() in tcp_abort() in BPF context and call it from
+bpf_iter_tcp_seq_show() once the prog has returned, the listener's lock
+is still held there. The accept queue can't change in between: accept()
+needs the listener's lock, and inet_csk_reqsk_queue_add() drops a new
+child when the listener is not in TCP_LISTEN.
 
-Fixes: d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
-Reported-by: syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/netdev/6b19f674.032c4f57.1554a0.0007.GAE@google.com/
-Signed-off-by: Naman Gulati <namangulati@google.com>
-Reviewed-by: Tianyi Gao <tianyi@cloudflare.com>
-Tested-by: Tianyi Gao <tianyi@cloudflare.com>
+Other options:
+1. Fix the owners one by one. This was done for one race in
+   tcp_abort() by commit dbd62ad55a4c ("tcp: avoid double destroy in
+   tcp_abort() of an unaccepted child"), which notes that the WARN can
+   still trigger.
+2. Let the owner do it from tcp_release_cb(). It needs a new deferred
+   flag, and the listener and the req must stay around until then.
+
+Fixes: c1e64e298b8c ("net: diag: Support destroying TCP sockets.")
+Fixes: 4ddbcb886268 ("bpf: Add bpf_sock_destroy kfunc")
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
 ---
-Changes in v3:
-- Rebase onto latest net/main
+ net/ipv4/inet_connection_sock.c | 12 ++++++++++--
+ net/ipv4/tcp.c                  |  4 +++-
+ net/ipv4/tcp_ipv4.c             | 11 ++++++++++-
+ 3 files changed, 23 insertions(+), 4 deletions(-)
 
-Changes in v2:
-- Drop unnecessary double negation in veth_gro_enabled() (Willem)
-
-Note: Will attempt a follow-up cleanup on net-next to check rq->napi
-directly for runtime NAPI state instead of inferring it from
-NETIF_F_GRO.
-
-v2: https://lore.kernel.org/netdev/20261216174203.783953-1-namangulati@google.com/
-v1: https://lore.kernel.org/netdev/20261210010619.2951903-1-namangulati@google.com/
-
- drivers/net/veth.c | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-index 4fc0bc3d9430b..2805d95047852 100644
---- a/drivers/net/veth.c
-+++ b/drivers/net/veth.c
-@@ -1130,9 +1130,9 @@ static void veth_napi_del(struct net_device *dev)
- 	veth_napi_del_range(dev, 0, dev->real_num_rx_queues);
+diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+index 1404f2132e84..395fdad0a621 100644
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -1515,6 +1515,12 @@ struct sock *inet_csk_complete_hashdance(struct sock *sk, struct sock *child,
+ 	return NULL;
  }
  
--static bool veth_gro_requested(const struct net_device *dev)
-+static bool veth_gro_enabled(const struct net_device *dev)
- {
--	return !!(dev->wanted_features & NETIF_F_GRO);
-+	return dev->features & NETIF_F_GRO;
- }
++/* MPTCP locks the listener subflow with SINGLE_DEPTH_NESTING */
++#define INET_CSK_CHILD_DEPTH_NESTING	2
++#if INET_CSK_CHILD_DEPTH_NESTING == SINGLE_DEPTH_NESTING
++#error "The child requires its own lockdep subclass"
++#endif
++
+ /*
+  *	This routine closes sockets which have been at least partially
+  *	opened, but not yet accepted.
+@@ -1537,10 +1543,11 @@ void inet_csk_listen_stop(struct sock *sk)
+ 		struct sock *child = req->sk, *nsk;
+ 		struct request_sock *nreq;
  
- static int veth_enable_xdp_range(struct net_device *dev, int start, int end,
-@@ -1196,7 +1196,7 @@ static void veth_disable_xdp_range(struct net_device *dev, int start, int end,
++		sock_hold(child);
++		/* The child is in ehash and can have an owner, wait for it */
++		lock_sock_nested(child, INET_CSK_CHILD_DEPTH_NESTING);
+ 		local_bh_disable();
+ 		bh_lock_sock(child);
+-		WARN_ON(sock_owned_by_user(child));
+-		sock_hold(child);
  
- static int veth_enable_xdp(struct net_device *dev)
- {
--	bool napi_already_on = veth_gro_requested(dev) && (dev->flags & IFF_UP);
-+	bool napi_already_on = veth_gro_enabled(dev) && (dev->flags & IFF_UP);
- 	struct veth_priv *priv = netdev_priv(dev);
- 	int err, i;
+ 		nsk = reuseport_migrate_sock(sk, child, NULL);
+ 		if (nsk) {
+@@ -1574,6 +1581,7 @@ void inet_csk_listen_stop(struct sock *sk)
+ 		reqsk_put(req);
+ 		bh_unlock_sock(child);
+ 		local_bh_enable();
++		release_sock(child);
+ 		sock_put(child);
  
-@@ -1230,7 +1230,7 @@ static void veth_disable_xdp(struct net_device *dev)
- 	for (i = 0; i < dev->real_num_rx_queues; i++)
- 		rcu_assign_pointer(priv->rq[i].xdp_prog, NULL);
+ 		if (!has_current_bpf_ctx())
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index f4a0afa862ba..4375d2d680c9 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -5174,7 +5174,9 @@ int tcp_abort(struct sock *sk, int err)
  
--	if (!netif_running(dev) || !veth_gro_requested(dev))
-+	if (!netif_running(dev) || !veth_gro_enabled(dev))
- 		veth_napi_del(dev);
- 	else
- 		synchronize_net();
-@@ -1276,7 +1276,7 @@ static void veth_disable_range_safe(struct net_device *dev, int start, int end)
- 	if (priv->_xdp_prog) {
- 		veth_napi_del_range(dev, start, end);
- 		veth_disable_xdp_range(dev, start, end, false);
--	} else if (veth_gro_requested(dev)) {
-+	} else if (veth_gro_enabled(dev)) {
- 		veth_napi_del_range(dev, start, end);
+ 	if (sk->sk_state == TCP_LISTEN) {
+ 		tcp_set_state(sk, TCP_CLOSE);
+-		inet_csk_listen_stop(sk);
++		/* bpf_iter_tcp_seq_show() does it after the prog */
++		if (!has_current_bpf_ctx())
++			inet_csk_listen_stop(sk);
+ 		listener = true;
  	}
- }
-@@ -1303,7 +1303,7 @@ static int veth_enable_range_safe(struct net_device *dev, int start, int end)
- 			veth_disable_xdp_range(dev, start, end, true);
- 			return err;
- 		}
--	} else if (veth_gro_requested(dev)) {
-+	} else if (veth_gro_enabled(dev)) {
- 		return veth_napi_enable_range(dev, start, end);
- 	}
- 	return 0;
-@@ -1321,7 +1321,7 @@ static void veth_set_xdp_features(struct net_device *dev)
- 				     NETDEV_XDP_ACT_REDIRECT |
- 				     NETDEV_XDP_ACT_RX_SG;
  
--		if (priv_peer->_xdp_prog || veth_gro_requested(peer))
-+		if (priv_peer->_xdp_prog || veth_gro_enabled(peer))
- 			val |= NETDEV_XDP_ACT_NDO_XMIT |
- 			       NETDEV_XDP_ACT_NDO_XMIT_SG;
- 		xdp_set_features_flag(dev, val);
-@@ -1424,7 +1424,7 @@ static int veth_open(struct net_device *dev)
- 		err = veth_enable_xdp(dev);
- 		if (err)
- 			return err;
--	} else if (veth_gro_requested(dev)) {
-+	} else if (veth_gro_enabled(dev)) {
- 		err = veth_napi_enable(dev);
- 		if (err)
- 			return err;
-@@ -1452,7 +1452,7 @@ static int veth_close(struct net_device *dev)
+diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+index 216339cea9bc..dff823577590 100644
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -3282,6 +3282,7 @@ static int bpf_iter_tcp_seq_show(struct seq_file *seq, void *v)
+ {
+ 	struct bpf_iter_meta meta;
+ 	struct bpf_prog *prog;
++	bool listener = false;
+ 	struct sock *sk = v;
+ 	uid_t uid;
+ 	int ret;
+@@ -3289,8 +3290,10 @@ static int bpf_iter_tcp_seq_show(struct seq_file *seq, void *v)
+ 	if (v == SEQ_START_TOKEN)
+ 		return 0;
  
- 	if (priv->_xdp_prog)
- 		veth_disable_xdp(dev);
--	else if (veth_gro_requested(dev))
-+	else if (veth_gro_enabled(dev))
- 		veth_napi_del(dev);
+-	if (sk_fullsock(sk))
++	if (sk_fullsock(sk)) {
+ 		lock_sock(sk);
++		listener = sk->sk_state == TCP_LISTEN;
++	}
  
- 	return 0;
-@@ -1652,7 +1652,7 @@ static int veth_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+ 	if (unlikely(sk_unhashed(sk))) {
+ 		ret = SEQ_SKIP;
+@@ -3312,6 +3315,12 @@ static int bpf_iter_tcp_seq_show(struct seq_file *seq, void *v)
+ 	prog = bpf_iter_get_info(&meta, false);
+ 	ret = tcp_prog_seq_show(prog, &meta, v, uid);
  
- 	if (old_prog) {
- 		if (!prog) {
--			if (peer && !veth_gro_requested(dev))
-+			if (peer && !veth_gro_enabled(dev))
- 				xdp_features_clear_redirect_target(peer);
- 
- 			if (dev->flags & IFF_UP)
-
-base-commit: d9df20783b2615ca00a01e33e3031395ee0eb49d
++	/* The prog may have aborted the listener, see tcp_abort().
++	 * Close the children left in its accept queue here.
++	 */
++	if (listener && sk->sk_state == TCP_CLOSE)
++		inet_csk_listen_stop(sk);
++
+ unlock:
+ 	if (sk_fullsock(sk))
+ 		release_sock(sk);
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
+2.43.0
 
