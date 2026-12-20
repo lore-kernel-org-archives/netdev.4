@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797784974;
-	b=v+bq3/2Qh7o+9Kt6J+n7ODKXzxMfpegsZMsopTES102UcYDLXG0trnSVmVPVm0V52pHq
-	 IJRPA+R8j3drqeaT71DtIcYmAzFF2Ns8SvRg/3jG2fBSZK6SSlrT+UTCQrHPVsiAaj7xl
-	 3UPnn1wn8dL1GaVcI5IZNkkHbwahwTuokJNwuFoyOOBpkOCil95uIV+QwnLrPzYUqGhsQ
-	 16Qwpy0c/r6eClceTIH7Ic08SL036Cy4jTNY+7BT9JYHsHXd9sIrAc1Zne5htAV94tsMc
-	 kdYa+oyAqrfswveojHzMuaV5yDUPL/CpOKxlI3+h4pxYq+0NnJFJhm/Nn95RH1VXVrQ==
+	t=1797785016;
+	b=uQQJ65eCpkjNJ/8dDTCH+jcdsEC4ihK7e8Djn0wv+0cf/gM2gjWHeadb82bmt64lLuE6
+	 fVgtuAnz7AyZno4WCFvr6W/VxHx1wOuqyz6+dDjkOSwkqxEIAPWwdozHxa1GRCjQS3mY1
+	 XD8dwVoH1mYdObHucLITh5LB8dvE3fE9JND/NMkfCBjTVTOahxpuDl7NUojWPOMxjcamt
+	 v4hg+olqQxZJSa13a2XBa3E8PouZGvFo6897LwX0t6f+I+3myz0NgV5sfbVzEKtYSAmht
+	 5fWhMP/m345UlqlwiFrO0v4Gtad3k93+SlOixPNRKVptXbeV6OxtW747VrfHYDdR5RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797784974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785016;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=CBFdTXLj7cKPgiBQBPJRggsW/sO5lM3jXYikKd3FG1A=;
-	b=O72kiRhXmmMPO+mkNYzZ4FYy8H4+M7L/IIZeknYl48O84ArfntkNGpmSD+Udt6dBeUtZ
-	 wQ0HXDJPHLq/pa+B96r1UhftXC/YL0ZCu/ThKx5rMDxsO1vEM8D4GrEpzciQteUGgZi+O
-	 W/g1J2L0XJSQ0epGOaOomeQTu91Rhu4EXrRE6kpPNgrY4OlEx62kGuonN89iqJpNlP3Go
-	 /l1eqJY5YmJjSuPdW0iW/efWtebdzz43PFKlh9YBnZ+c49Jk3NRZgv2MaDx3RG53jwT87
-	 txqj2eFKxUQXsDBevNxp9hfp7YaveNvB2g6fXfiVvue7CvaWp4tyysBdfCagUPAsNdQ==
+	bh=/hQYzV2gHkx8px8haL5ezrbDU5LtMCuywPrP/h1GJzI=;
+	b=d5wklpKALkGW7FSBC50H/NmUIwxNP7Gi/Dvw51Tapg4bFgwrYoOQsRRMqRQPc62fAUeM
+	 4plMJ5bCG1N9bT1yx4i0tMn56Kpru4aSRoZaEszoNQHpYQ+bUjeF6/V4hj9OPaxIUCTzY
+	 HkX6Kd1suk+UBZdIRs0uTaBb+FQRMgR/zFXj3zBchNQ8aDnNX1rlrCyO1jBJqqpNoka0o
+	 5uLFO0SOl/vX8HDM5XDZKtiOij61uQzeD2ODySJpcgt8Uc67MCNHaatXEZGZtYF/DflWI
+	 zswnyCXwmRFdc9O7EXDCbDj6ZM/9hdVV55eHzkx3QoDSfWgYMKyb8KAZfhmZ5nFh/Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y/s6EWLD";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAS5QBal;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9963E606A31A;
-	Sun, 20 Dec 2026 16:42:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3882606A31A;
+	Sun, 20 Dec 2026 16:43:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y/s6EWLD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E74CE1F000D9;
-	Sun, 20 Dec 2026 16:42:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAS5QBal
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 157141F000D9;
+	Sun, 20 Dec 2026 16:43:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797784974;
-	bh=CBFdTXLj7cKPgiBQBPJRggsW/sO5lM3jXYikKd3FG1A=;
+	s=k20260515; t=1797785016;
+	bh=/hQYzV2gHkx8px8haL5ezrbDU5LtMCuywPrP/h1GJzI=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Y/s6EWLDKeMma+CcQEbMhgq5vBxP4UF1GGKP+tPT3aaB9AwpnLqq4mFpepCWJW1rn
-	 WTV3MRUjlx0BWUsmAMQWKAjtwxgcT2lORW+UeNasQeYTuOdA+6FdBZmGCD032hGUgu
-	 b2ubMFy8eI7998/zwmHc4fgoSn871ylCGHUVn0JXIG2sRn/cORVLI5Jon2agXd91E2
-	 LGmF3OrL/vf9hTbe2kkTLDUBagr8Q53hHBYCGq5LzMq5YaM4oSvMTLcV3f+R6ahMVH
-	 95UWGfequpSSwM4RTauUWgsUB9/TY/E5KShbUM2qQjekLqyEjZjqI3AyvIbKBDR6rs
-	 GVuHXmEnkqCxg==
-Date: Sun, 20 Dec 2026 08:42:53 -0800
+	b=GAS5QBal5uzFm89jpiTsmqtI9NHCsOmcH4YSZ2Hc+gYFOFZOLaw+YyCbzbTU7GXG5
+	 bYW/CgnnkpT+bbqG1OEV5s5E+K8fayH4PkiewNoxrSBp5YMypSaWu+4UNXupf0dCYs
+	 3+i7/GlZ2C1gNUMEqxvoj4KyCqn9ZHX7WLN+QdbZE1pSFRERh2cVe7lEJMAhLt8M75
+	 usRQ7dfooxFCNdM2OTCSao2b2JDcqYI/xG0jKPIVF9Cw813NCGoapCdbCO4pIq2t8r
+	 VuY8aAgXC04HXsVwSy3zf1v5U/s63fwuqfLF+j0vSupj2yY5j9I3pCbARU6LGOPtXU
+	 J7gcHuFnjKp2Q==
+Date: Sun, 20 Dec 2026 08:43:35 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Chih Kai Hsu <hsu.chih.kai@realtek.com>
-Cc: <davem@davemloft.net>, <netdev@vger.kernel.org>, <nic_swsd@realtek.com>,
- <linux-kernel@vger.kernel.org>, <linux-usb@vger.kernel.org>,
- <edumazet@google.com>, <bjorn@mork.no>, <pabeni@redhat.com>,
- <andrew+netdev@lunn.ch>, <mail@birger-koblitz.de>
-Subject: Re: [PATCH net-next v12 00/12] r8152: refactor and extend
- RTL8157/8159 support
-Message-ID: <20261220084253.259027ec@kernel.org>
-In-Reply-To: <20261218053749.45769-1-nic_swsd@realtek.com>
-References: <20261218053749.45769-1-nic_swsd@realtek.com>
+To: "A. Sverdlin" <alexander.sverdlin@siemens.com>
+Cc: netdev@vger.kernel.org, Siddharth Vadapalli <s-vadapalli@ti.com>, Roger
+ Quadros <rogerq@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Karl
+ Mehltretter <kmehltretter@gmail.com>, Kevin Hao <haokexin@gmail.com>,
+ Guangshuo Li <lgs201920130244@gmail.com>, Aleksandr Loktionov
+ <aleksandr.loktionov@intel.com>, Ilias Apalodimas
+ <ilias.apalodimas@linaro.org>, Murali Karicheri <m-karicheri2@ti.com>,
+ Grygorii Strashko <grygorii.strashko@ti.com>, Mugunthan V N
+ <mugunthanvnm@ti.com>, linux-omap@vger.kernel.org,
+ linux-doc@vger.kernel.org
+Subject: Re: [PATCH net-next v2 0/2] net: ethernet: ti: cpsw: Support
+ cascaded switches
+Message-ID: <20261220084335.750dbbc5@kernel.org>
+In-Reply-To: <20261218171001.2678600-1-alexander.sverdlin@siemens.com>
+References: <20261218171001.2678600-1-alexander.sverdlin@siemens.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,14 +71,11 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 18 Dec 2026 13:37:37 +0800 Chih Kai Hsu wrote:
-> RTL8157 and RTL8159 have different init, enable, up/down, hw_phy_cfg,
-> and PHY access sequences from RTL8156. This series first fixes the
-> up/down, unload, change_mtu and flow control settings that these chips
-> shared with RTL8156 but need to be different, then separates the shared
-> callbacks by chip generation and adds the missing RTL8157/RTL8159
-> functionality: TGPHY register access via phy_read/phy_write pointers in
-> struct rtl_ops, and UPS support via r8157_ups_en().
+On Fri, 18 Dec 2026 18:09:57 +0100 A. Sverdlin wrote:
+> A DSA switch with a VLAN-based tagging protocol, like LAN9303, doesn't work
+> behind CPSW: the tagger encodes the source port in the VID, but the
+> VLAN-aware ALE drops frames with VIDs it doesn't know, even on a
+> promiscuous interface.
 
 Sorry but this series didn't make it to the tree in time for the 7.5
 pull request. Please resend in 3 weeks (after net-next reopens).
