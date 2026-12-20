@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797780503;
-	b=Mw205eon+VbV/mZ6PaW8ffogBgBqq1fGv8wyO+MFY7A5PZrnW91R9Bq7vOTiwNC50hym
-	 2zcmWJRcuWnHO+diWHkh+l9Pm+K/gC2mmyASTmfBNk5tQjpxmWK/pcVU3xiGAsxR4UBMA
-	 IVyftEybaLE7fTd3jlI5lJUuZxAyzOAzPbRK09CE1ixeoi6MzRagfC8KsGOEgvgxSTXlA
-	 neMwN/cyYgpQAJAWnmQIrwlrVNfX80aHiaUmTbdkMuo34eLfeJj7tC3il+5E+jrg6tKHJ
-	 rAFCUgSQB6ogBY2nBdXnol+45ByMbbK3cNSB/GfnJBqAv5Cc8yO2t3hELB46N2nDPJw==
+	t=1797780576;
+	b=BFvQZkqpI7gMx5Y5VxEK4R49TySaYGtoN+cqXQbYh2Y8HuIhR7QEYW9Jc6SMr2k+g7vc
+	 hguXWpeIr7/2qy/Ry5DjKYF5meokEEC0lQu4LKQsSTSYd6x5RVKLKm3HedItYawoBIJ0T
+	 yr/SDppIEPwhPTZawhp8T1JNx4sXi85EJaug7P5S7yXdprqqQxZYD/5Q7nnYHfwwjpTrx
+	 SwLZQlYVOBfgfjyhz0MV+K6L6fb/HR350+jLEgksf1FSX1uib+72gEQWI8VJYBjizZd/u
+	 oOw9GY9vuIAnZYBbPOQGkYXWF/H+VJeDO4XkZ/nsiirr1L7GGoxAPFiI910Kqnc6+kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797780503;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797780576;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=T4rax96c4q+upiBbkNVm7YUP9eGm8J0xVGeJZApEM2A=;
-	b=LCq2b+Ghzi+izBqGonoGW+AqKvtOC6SqWWdpabvjdXboDvKSl0pHWikPOS349dPpdIHq
-	 HC3yZTdLV7zN46oy4as3kKBBVGaK7zGU9gQ0vNAIiVfvkqaKyiTAaxULcg++jqJ1/Ot8J
-	 vo8s6z2oByO+GyLslOa5bfOryxwGsgwu62Y9C2i+j6uLg2Bn2gFb0qE2qdkMiUO5BpnD/
-	 81Vw2LUS0bSGmknE/UkRWNYe3p4RXmE+du98q4Fu6wvSGMdOYEzOTQUJL1YgPNTOBOvbR
-	 jV28IKjHqLmNyzWJKXtQ9Xhpj+Up4Ho1y+8AkEPOjcpgAhe/EhIO26/0zNQ203l45Og==
+	bh=ko7lga++Wv6i9spY3WvFUh8bzc9en8SUmH5drZ5SFug=;
+	b=eaJq9HAn0pAVmJIAO43UU7xVGzVtWOtdytdrzsRWW2peeOtNxXh37REgc9LPArO2xoUY
+	 6KfnvgJaLJ4imyOlMI32u56GeuwxmYc8YRpBSka+Urk6o0C0mexgNhjmaqCj9GW58olar
+	 OoMPcfttz1CoCGgdNDvYvAoDwHnULioDi8Pvi/tnoDew7RSAdpiEm+K1ptyD/6pJ1d7C3
+	 6rvAwB2yX/hOSCJg5L5twGABTPDBkKjaoOCYVKNqay7NQmWD+N0R+fQAF+w5vd1tv95Wm
+	 xQmIe6hLVIuO1mmSH+QE1LL7nRByOt/vBupaPOfBSp64KM8hwMggrDfhXULcpoHck1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Pk4/utah";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IS8F6tmw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B2A0606A31A;
-	Sun, 20 Dec 2026 15:28:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E36C3606A31A;
+	Sun, 20 Dec 2026 15:29:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pk4/utah
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A0E71F000D9;
-	Sun, 20 Dec 2026 15:28:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IS8F6tmw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 386D41F000D9;
+	Sun, 20 Dec 2026 15:29:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797780502;
-	bh=T4rax96c4q+upiBbkNVm7YUP9eGm8J0xVGeJZApEM2A=;
+	s=k20260515; t=1797780575;
+	bh=ko7lga++Wv6i9spY3WvFUh8bzc9en8SUmH5drZ5SFug=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Pk4/utahwFlnEJJSG5cZH+d8r6M9sU6K2JMbUjPM77jzXRK7QyLL+F98YzatqfY9y
-	 ou8WZhIbaBcENhvPQheqB/trY/0/mHQ7L4B5VW/qu9bf7hBt2XwtrHUcYOrP7wPL0Z
-	 RlcPCkLjY413Pk4yh+0RZHXODcPZz/ZmJnHKbVErv6Nr1+Btgr9mY9545JSClove6P
-	 vEYxSv8tE3u48ribGssXEOiv6bdoUKJYQxQxrbFLPEtjfek4iDfOnVAhRZwzFKdwAZ
-	 FrFnya0jovI9EcuNiIiEoy3ffRQsp1TFk74FoWVCudt4Gw70X70DZutbTpklZ2Fq73
-	 ovI51Db1jBNXA==
-Date: Sun, 20 Dec 2026 07:28:21 -0800
+	b=IS8F6tmwQMZV82fZdhpbC7clYwMiFx9cn5bV9xJkDvmCImYiWj21pwpq96ZTBhgC7
+	 S+e/+07QUm1qvPEljkuGBz4worjFM23iNtrMTN7KZZMVp22ctO4fU6DbYzUAuE+ONd
+	 +vRyIGf5WxfDSsc1vnfgxcsM5UWMNwtDU/Xyik00F5h9IrMfQushpAUrSvpWUmPAxQ
+	 C3uw6fCe4S0Ec4lK2dh82U3gWeG+ti0tzWNTGGK9JPUma875VIFE+GfPxtOH3gPgZM
+	 Zzykihh0eup7P23mP4dtVrOvYNPxR3En9n3Od+hf+1WkrVDZWKSKRbbfDeynCJ+6+0
+	 LY14EFHtwd/GQ==
+Date: Sun, 20 Dec 2026 07:29:34 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Sandeep Haemoon <sandeeph@loljews.com>
-Cc: netdev@vger.kernel.org, Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi
- <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Russell King <linux@armlinux.org.uk>, Daniel Golle <daniel@makrotopia.org>,
- Mason Chang <mason-cw.chang@mediatek.com>, Frank Wunderlich
- <frank-w@public-files.de>, linux-mediatek@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v10 2/2] net: ethernet: mtk_eth_soc: add 9K
- jumbo
-Message-ID: <20261220072821.01e8b873@kernel.org>
-In-Reply-To: <patch-0192168308dc1a48f369ac6930336118@loljews.com>
-References: <patch-c389a2c7359fa031d97b153db89af4c8@loljews.com>
-	<patch-0192168308dc1a48f369ac6930336118@loljews.com>
+To: wei.fang@oss.nxp.com
+Cc: xiaoning.wang@nxp.com, claudiu.manoil@nxp.com, vladimir.oltean@nxp.com,
+ andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
+ edumazet@google.com, pabeni@redhat.com, chleroy@kernel.org,
+ richardcochran@gmail.com, andrew+netdev@lunn.ch, wei.fang@nxp.com,
+ imx@lists.linux.dev, netdev@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v5 net-next 00/14] net: enetc: refactor NTMP table
+ handling and add generic helpers
+Message-ID: <20261220072934.40f97469@kernel.org>
+In-Reply-To: <20261218030841.2664848-1-wei.fang@oss.nxp.com>
+References: <20261218030841.2664848-1-wei.fang@oss.nxp.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,13 +66,11 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 18 Dec 2026 04:52:25 +0200 Sandeep Haemoon wrote:
-> The driver caps max_mtu at 2030 bytes and programs the MAC max-rx
-> field for at most 2048-byte frames, so an MTU above 2030 is rejected
-> and 9K jumbo frames are not usable on the 10G XGMII MACs.
+On Fri, 18 Dec 2026 11:08:27 +0800 wei.fang@oss.nxp.com wrote:
+> This series refactors the NTMP infrastructure to improve maintainability
+> and future-proof the driver.
 
-the commit message needs to be trimmed down for human consumption.
-Please find the appropriate guidance in the process docs (not 
-just ask your AI to make it shorter)
+Didn't get to reading this in time for 7.5, please repost after the
+merge window, sorry.
 -- 
-pw-bot: cr
+pw-bot: defer
