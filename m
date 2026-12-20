@@ -1,94 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728976;
-	b=vd+m/DyFDqbVOCPON1XrL1KvQbaLCPphkM1OMrEIG+FDfASTuzVR4IEtHwEXwkPKH5Zu
-	 awXply7LfURDanxVEIPm+A3h2NhwvHeRDF0c+bwQgLsa6Lo6zLCMd/pS052nKekGY7dIc
-	 vm9DVE7KMB5LGUhAMGu1d8kf5UWnoDt/Gr9bqeVxnwA9snL4T5XrGiN1brkY9S3wbzZB0
-	 2IIkHFPhoMTC8GWsqtaW4KT/Kd/DGTI5ZchlvogJ6SH4uaVZlVxHQfrxN2XWCx1gBuwLC
-	 Rc7SQZutMkQzEWiL4zRPDXbWxccjQN66vb5foywWuZNvl3wiliWOWVzGt3ruoHd8m7Q==
+	t=1797728991;
+	b=LxER39VHyQouxlWO4tz6bSOHpJzZK7c+cgeEIv6pqoLizrkOQuMkiLqfzT4G+jTf14uC
+	 wEiba6EyhIVFnAlKk/0RHjXycwbeYt5nVc2VUNNYE+3gkQOdoTWNKCIY500gYa9a44fl+
+	 FPJ8KGA0PM5bN6QHc+Kt3uytr+8YkQc3kOznpJ0d2biGKJWdgz+5hDfMTNUsmWo1lNGtf
+	 Pgk7Kdem+oyDjZaLg3SyWoyKeBibbzLSIcilK5UUAdRWm/3NVfq0e/Mc4iAhzAI8H51jx
+	 q9Sd8ghaI6iIsG+kH4yyWwjYX51Tb8lDyTmHKdNkcy4NV8+hOkDZPw+52xkC1CaulnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728991;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:Message-ID:In-Reply-To:References:To:Cc:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=wD4HKV8Ex9QO9aG3qpTgm9DInygUWR6LuOTUzunE4Eo=;
-	b=UA3DG8bc8oQjE/ZKXAscN7uVZMME+Fc2kv4DKA9k4NvLZiiXtDkguMmpg6zcar9vqxRm
-	 4Q+qOxsIXT6D7Ca10ElkhVoQr8kz/nivzMFduuoB5oo7t9878F20vslgnTVWksp3Z9jAV
-	 Rv0jiyfutpdqqyx6Vmx9vdk5R3nHY7mlaQ4fl0y16PYX4cqh4MBZqPCg2oOZSrrUYx8vr
-	 MHvEZFUH43SLy8jOMbW9aPIVGXgjQ8UgBGcddhIPLQAjnr41dCjwH3eEJePK0V2YnmEEO
-	 yh68xnu+9uHDvXl35QVPVIlZdvn7rvdMExhqBY5eAdNbK0zNsw+Z33QpA8cwPt8+pMw==
+	bh=L6uXnHQQ2am+nHpcGLcv1MRqNQyrDP3Pvxl27xD7iBI=;
+	b=r6HfswPQYm/UIbb7OqSqhCoKfUFH/cCWLmSKkrjQz4/Fi3EBag77cxdEqsOj9Z3WbY3i
+	 z6/0JuE4hPifIxXIp1BuVGMAecJ91p2gEhLG86aE+MfMA0Z8Fg4vhEbfBSJTawEV6hysw
+	 cyiInB7ZGjUazLlhkBYVgxcJxpUFBthCLN9P0w52dvgVks3ePNHYwXhtj2hHwO6BfWCm2
+	 e1UzneL4JfNmYYbYo7bTDGtz8SnlYrqz5dzLtL0lVP8IA59+OKoaMQjQCmZKtTP7RyzBl
+	 sn+OrXHNtaf3KFwR9KTRhCassACcpGTHpyHEuyoVdxPDfahi2DLiI9FeetWVAqUv51g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KaGUJSmr;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fLqTkXcQ;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE91606A32F
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 01:09:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FE91606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75687606A32F
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 01:09:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75687606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KaGUJSmr
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38aa699ce1cso805787eec.1
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 17:09:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fLqTkXcQ
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-387486ad5abso5536501eec.0
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 17:09:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797728975; x=1798333775; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797728991; x=1798333791; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:content-type:cc:to
          :references:in-reply-to:message-id:subject:date:from:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=wD4HKV8Ex9QO9aG3qpTgm9DInygUWR6LuOTUzunE4Eo=;
-        b=KaGUJSmrB0XT/nwQ7kjZH7gaD1CArAftqYZlZBEdVDVCL+DWMdixueC43pJSCDumb2
-         l67xZd9bksBcD+CsbRPC4YdkcNJD7sJ869D1I8idZu+XKxnvTvt9X1ZOkakcsJTNG7cm
-         rHF7KEZ0EgqljBFStlIexOxVxcVUt2AZVLGeHlv3AOR+iYu5K5ZEydNtVsxqWlHDtlGv
-         X1NKFN8WTqXyFZJ04HTmfEsOq8v6bCt6ONYlABz9+x1KQZZbijzf6fJHCtPH3iB6Uc8j
-         wtgYu2U+HhK08aeX20/qJ+QsHXWgrgmBwOq0IuoNuw2c05WDg3C2ugbqyHpUOjEyJbyC
-         yUNA==
+        bh=L6uXnHQQ2am+nHpcGLcv1MRqNQyrDP3Pvxl27xD7iBI=;
+        b=fLqTkXcQ/eHgdtWsqqdY02yUPUoJNbdKjWawdUIxi/6q1A3/ayBgFymu/1Ewq/TnPu
+         3TUSkMRAXCXuBjfoCcEltQ8rb7usuCjiyYo3i55QsIXWyoxT1Og6syXMzeErbD6vMmFt
+         g/t+AChfkwiTP99qJ8ahZ2Vyc7R7jcQgEhuZb5J48BxlPnqmOnUP9goFvpV6PUdiYmVq
+         3HkKAnhq+jZJJ9Pp6aviC9Ykyh9CMe9pmr5aX3vcQ1y1vkzdw0rQguT16jBHrd12E7V+
+         tbzPl57z2N8WvnDYP+2IegTRK0il59Rvvmgfqo4BanvN73z5kqqdA9Gr62PtAloBNwcO
+         Ypow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797728975; x=1798333775;
+        d=1e100.net; s=20260707; t=1797728991; x=1798333791;
         h=mime-version:content-transfer-encoding:content-type:cc:to
          :references:in-reply-to:message-id:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wD4HKV8Ex9QO9aG3qpTgm9DInygUWR6LuOTUzunE4Eo=;
-        b=T8/P3Ny4peqdW8baZkkpx2jq3kWwCobLSzHWsJFdbyBTRWMwLS3WCI/HnMggFt8VX2
-         U7YSs1/8J4oCF+4Rz7tGBCbZq6WVkKtXq3lTxZLWT9GqrXW4e5ukyv52h5P1SfgwJEzo
-         tt6M0cxMfHhqpPSQXS8dY9ma+li4Y5QvnPXh4/rV7YE9gm4TXFtL3MQDsU6eL4Q4QiPs
-         lpjLeswWQaYvu5Uh4Ki0VLvtqqheSnP5OwGCqutp9H3WFLEu7a1dckhs7fVllZ4nZq0O
-         1Vpq8j8Uueqq7wb7Yl/9ElfLikdsgCgU2ODxdM6c67AFPfrdwr1Od1wBnjoGpA41Ab9u
-         F+xQ==
-X-Forwarded-Encrypted: i=1; AL+hErG5CinuyV+1KlJm3xexRyXGIytHQ16yQg7ZQzsVuVgkXQSRmbxau4xAVxWWW9gZMieF1/KclvM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEA77aojQ7hmlxpQpjQ/NIup/LcxUQH9xjPmkSEJLiTMjWUQZM/
-	xkotFa4M5J6vVM1kd8tc2fYQ3bkXyEs8SuD5Vuhjxi3i9Nyv+drjcfxM
-X-Gm-Gg: AZFdTZfa8Oov848u2AXkDHb/jQ/L1UP61zQLr+GbWKCOWEf3Oi1JL7bu4a/P0fvatPJ
-	vaWIqwEY2iRlyEEpimGYSGqXyf0QFqXw2qQLfvus1E0nHNZj19DZUcQZtzxyTNN6Fu/7Wquk6KS
-	MYtHn4ePabeIP/ISYIuRvCA3HJlQHp3oerFIA+OTBUGjX1vNjlsTqglXFU90gqI4GXO8HHMuc+Y
-	OGSzZ7S+vNq+c1nCoL7A9rhJw/vhWqXtVFXRwtGteUMISWUxDQysyX3cBAkIMBX7dmTSvIruYWl
-	TqBn2En6KMCRdCeD33HQnFe8NOW/fkgyFX7aoIF0Fr2sk44lA2Xk4pBm/QasSLhYEMAvaFlUxZw
-	R1yX+TzGZatSXKsHnIDo0Vui6z+YevW/0YLB5/5m7Ehk3AaBlxKaFUPcl5zNKvpRw3kL6xp99OH
-	ZXVGXBcJGUoza0awJI8pKUCPdgU/DEPRsevWUK2FoGGsLiy9RdR/ZKjgBBY0oC1MuwG19cBJPYf
-	19S0hc1P8qJMT00wiaxL65kpZzlbhchfKdh8ep2Mlay5R0fq46A30gGsPk8f26c1BzQKbddQY8K
-	tkD5cns3rbEEP4Q+XsS1cllFUfFZ7vS0vaforZgw2k87yZSiUEkdHYOihaDhSbvQKEn7iiCxXtt
-	zeXndkxVk7TU=
-X-Received: by 2002:a05:7300:72c3:b0:38a:3d57:ac0 with SMTP id 5a478bee46e88-38a99c8bdbfmr4306051eec.0.1797728975188;
-        Sat, 19 Dec 2026 17:09:35 -0800 (PST)
+        bh=L6uXnHQQ2am+nHpcGLcv1MRqNQyrDP3Pvxl27xD7iBI=;
+        b=AUTZj0oycxk+p1/qdm4ZE1OOqASFHJwON2o98DEQklmoBCGQGh3yym0u5XVbY/ZRxK
+         ++Xy2KWKwbKyU7Hmx6/YoYdYjGDy9nWmZaXLP1LvWrRuZCcEDH/0kpHlBPmSlLrfMTiQ
+         W29du6U0LeCFvmQniLaxKEQlM9vT7ZmepO/NFkGyDHzL/q78r6VG1a9NHExKnyiy2MSZ
+         pNA1/Ob636++wgAMVgSkWwokLPewhgOn5GfC5VJjlmgyCS4c0FpxgvH9kiQu8LUu4Lwb
+         vkI2/nZ8t7uRehtAOdf6btFjC+Q9CGoxfzzxHFwLbAzaMBZkSqrDRbxHBhMhIfGCXhFi
+         qYYA==
+X-Forwarded-Encrypted: i=1; AL+hErH8+gDQmZB11NKpKzTKmAdmQyOQdwsPVEyscjJiHwTf2rvb/oMLzCquh7xofEkUaGN7XQTVRNo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHVmEf0R7mJAY/Bx0OthF4X6nGpG2GiXbsuxEj38vuUdzAxbiNu
+	Fa3T0/effDp0NTC+on4n8Dtd2i7NLYZr0ov658TGBOIX8ublsc5ANAGO
+X-Gm-Gg: AZFdTZdKRuYH4fdJQRvtr8PxuD89yHpaJ9CH1wilDgPVQsOrKTtjRA8hDs0/8Yo4yVz
+	BpIpFHQI3cdVR4pyr2l0gxcfJBB47YHYGRyhEl1ObCADesY02PUHvQmGbRG8TeAcggXaOgDp3f9
+	IfM/4bLRjJS8UQVtF7SPMR3TZufEa2tLYZDx3IpEMrv4ei3WA7k2WIp7QKcNSA/jPweKhxu83KD
+	DKm0NmkoBHpxok5/WLArmV/MfiNm/iJ9BJibR34Bn01+aIAAP90hBT2Sq1S6/CP3RbbFATX4vkv
+	L8E1UV+50gFIpIo1zGEGmvNQBrD06XKs1d0vmO9lzX0ejCJa8xOoLJ+jjkfq6+KafFB+LcjbogW
+	FtgU/RMr+gm7oNytN9iR5TY3R3fAfdS8c4jbr2ljN/pieHxcvm5xleL3KJEffCeOuPgNjaxe8rX
+	rH7yyBvOpRJhe71z31G8J6zUZAEQ92oG0kLZJAfIdonLdHTj9KxSSB2MgHUvOVKBEIuoRuTwENk
+	qnYIs7CHVgwoD52JXrJNwgf1SHYYXMKW629Nu0qnc5tIDj2vCw8druiRYoFxefjFoL/cw7qbLZA
+	RowKV9Pm4WmVV0FH/t5YyyeYiwOJHKel9L3ph+iJF11vlvEmairFIAD5UglekBcgiA==
+X-Received: by 2002:a05:7301:9e41:b0:36e:b3e6:ebe7 with SMTP id 5a478bee46e88-38a9a516e92mr4229753eec.26.1797728990474;
+        Sat, 19 Dec 2026 17:09:50 -0800 (PST)
 Received: from [172.21.0.2] (vldb.skku.ac.kr. [115.145.173.180])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3652besm10518046eec.19.2026.12.19.17.09.29
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3c3413sm10520868eec.29.2026.12.19.17.09.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 17:09:34 -0800 (PST)
+        Sat, 19 Dec 2026 17:09:50 -0800 (PST)
 From: Kyuwon Cho <kyuwoncho18@gmail.com>
 Date: Sun, 20 Dec 2026 09:54:36 +0900
-Subject: Re: [PATCH net v3 3/5] ip_tunnel: clear encapsulation metadata on
- decapsulation
-Message-ID: <179772807673.90178.3343518896594131806@gmail.com>
-In-Reply-To: <179752402947.3147.14305599023090182482@kernel.org>
-References: =?utf-8?q?=3Cb48e3008f9aec8ecd6d645e1bba6ef3c106abb89=2E17972608?=
+Subject:
+ Re: [PATCH net v3 5/5] bpf: clear encapsulation metadata after decapsulation
+Message-ID: <179772807675.90179.1627585103980958387@gmail.com>
+In-Reply-To: <179752403189.3147.17573078481350931796@kernel.org>
+References: =?utf-8?q?=3C3e51e024c5bf5dd4846b440df46011e0c166326c=2E17972608?=
  =?utf-8?q?36=2Egit=2Ekyuwoncho18=40gmail=2Ecom=3E?=
- <179752402947.3147.14305599023090182482@kernel.org>
+ <179752403189.3147.17573078481350931796@kernel.org>
 To: netdev-bot+sashiko@kernel.org
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  pabeni@redhat.com, dsahern@kernel.org, idosch@nvidia.com, willemb@google.com,
@@ -113,30 +112,25 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Thu, 17 Dec 2026 16:13:49 +0000, netdev-bot+sashiko@kernel.org wrote:
+On Thu, 17 Dec 2026 16:13:51 +0000, netdev-bot+sashiko@kernel.org wrote:
 > [Severity: High]
-> Is the nested IPIP case from the commit message fully closed by this
-> change?
-[...]
-> The xfrm tunnel-mode
-> decap still seems to be left out.
+> Does this cover every shrink of a packet without active encapsulation, as
+> the commit message says? The clear is only in bpf_skb_net_shrink(). Two
+> other helpers remove header bytes through the same bpf_skb_net_hdr_pop()
+> primitive, and neither of them clears the record:
 
-Correct. With an IPcomp tunnel-mode state on the receiver, the nested
-IPIP packet goes through xfrm_input() instead of ipip_rcv(), and with
-patches 1-5 applied it still reaches prepare_frag() with the stale
-record. v4 adds a patch that calls skb_clear_encap() in the decaps
-block of xfrm_input(), which covers tunnel, BEET and IP-TFS mode.
+Right. v4 moves the clear into bpf_skb_net_hdr_pop(), so the 6to4
+bpf_skb_change_proto() and the seg6 adjust_srh paths drop the record
+too. That patch also carries the Fixes: tag for 2be7e212d541 from the
+Low item.
 
 > [Severity: High]
-> This isn't a bug introduced by this patch, but the sink the commit message
-> names is still unhardened at the end of the series.
+> This is a pre-existing issue, not one introduced by this patch. Since the
+> commit message names the OVS fragmentation sink, though: should
+> ovs_fragment() also check for a negative network offset?
 
-This is left alone on purpose. The same check in ovs_fragment() was
-proposed before, and the reviewers asked for the code that leaves the
-stale record behind to be fixed instead:
+No. The same check was proposed before, and the reviewers asked for the
+code that leaves the stale record behind to be fixed instead:
 https://lore.kernel.org/netdev/8842a086-aa7f-4d2a-936b-59dc35724d5c@ovn.org/
-A negative-offset check would also miss stale positive offsets. This
-series, together with add700666e13 and 210f0db78707 in net, clears the
-record at every decapsulation path found so far.
-
-pw-bot: cr
+A negative-offset check would also miss stale positive offsets. v4
+clears the record where it goes stale.
