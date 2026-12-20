@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797738614;
-	b=o6IBkEpL4HrWavDCvtADzJQJQhtViero8bNQgot4jRKVhCYeITUCydsF2ExaRRHklNdH
-	 znx3P8Zfp0kVxYB/arErgYiGqHd81IoUeCH3M885cWHkNkr5eh/D7br3d5BIDpUyRxrfE
-	 nXFHnBWXEO9meEow0KPWeEO029VFNtGJIdInpJ/DimLvjW14IS7uZJHFHWUROnF4E1B7J
-	 A+in2kFnvENbrLvyc8eKPMdovE5K2IW1RMz2CSCYQzB3pw6ed8GOGyvIORgobp1J1b1x3
-	 82vKeAa8cEHxRKyaIKzvHUqoDDHVFFH3XUcanOCEFa+46BF44vCATGaBuVHZWz6Mkkg==
+	t=1797738606;
+	b=ITgJSv2nGiCtvGUmtWyG6PM2CFH8iAb44CB+Et7b+q/MLFP7h4dl/nSvXGhrEVFkI1Zx
+	 GoVIr4VezS9A6Y1Cq2K6tmW2MLhpQ/uqQnS3Sar5sfIDRo+3nuz4B4BoFu2HdQEY15Hn8
+	 jOBGJRShc4vPDFsWh6nL2VZXBAJ2xOWh1vhCDcaPvZTQvnnNp8TcQcHNADqchSqE/gaIv
+	 cpVDvidjetwA1W6RL84Fy7ekNxqUDZDbelknvNE7IFl15ufv+VZhA5jN1Lt35F7v3fEc3
+	 KeWB4IIktcodLGTonWDeOhBtFC/XOirqdeDs5Hk8Qk2rnYN0N6xQoHbWLMq2i3iIqjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797738614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797738606;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
 	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=pVQpin30FFRHPnTE+QYO2dtjb4Ku3lqEJfWVqiURllUCL/zZ8scjmwJaUK/Myz2mJ3Zk
-	 uBgfpJ29Lzyg3/5dLw64Ts6HdYeiBoZ2agRFNwNMq13IIBu+3HToS7udDis0fFr7pUUfv
-	 1QPYFe4+aWDVXsSBMzpm7pd4Q2x54mJNQvWgA+au5oP0x8FZ3CLuebTUHCztqdkjFN0Km
-	 Uq9J/CAW9Pn3VaEmGGu0eUQhFFyN8r/EruJzWrxwlAKYPcMLKLqr6rMPw8ec7ovxRnbiw
-	 E531U3k1k4IM/JLgRd6cQLcSrIZxBS4Rz7ZRLWz3punXTCoyQpk9QbD8lgBqEznawmg==
+	b=DNFDuWyWitHEzZJB/5RxXSC7hKRKrjTo4ZAFYT0q8S9qBoYr1WQdkYH+/HOjM0ys5pnX
+	 MiIeJCpRm5Nfn81aTPmcnPKF6UYTOZfXFB0sZweQ4n/QBRBCFhZDOsUMpzMXM7fNQ/nT4
+	 RpdnLu4J1OuczjU+1Mexus/WIM8QerdgNbON0IqYve5gWulgRS8rTj3ymJLbe+MmVfqyd
+	 s7LjtLkbqlh42PAVpmRq/QaV/VQKTCuajt86Ok6LxAQxo3TFRN0Gj1zlCWmnYQFCQtTlX
+	 k028GOgwC1bHw2OLAmUG+GCI6stOqjeu6mvlKqgPMkc3Or6ItGSHohFUOLEa6tcdbQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HjmvD0oL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPerSEUm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CDCE606A33A;
-	Sun, 20 Dec 2026 03:50:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66794606A325;
+	Sun, 20 Dec 2026 03:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HjmvD0oL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 390531F000DB;
-	Sun, 20 Dec 2026 03:50:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPerSEUm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FD011F000D9;
+	Sun, 20 Dec 2026 03:50:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797738613;
+	s=k20260515; t=1797738606;
 	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HjmvD0oL1nDDv5D8+rEuprxXt3QnukIL3A1eWEodvYNsuNFNLgcGxlkqgBXvJ8mw5
-	 rSPGOAlwfW4vSsu3DVNzEXxn77ewNmbbX6g98IydGKUQ53MCM94Bd107uymE3wzma4
-	 42TZlrc2mguy223DdzHFOpWpr3MKgX2Lz70qCjO/1ecp5G/6mw4z2rxOJagiJXbBhO
-	 ZK8CxwRHtFVXaunc9k9xavHShd5JJCQSo25nLP6vtr6rzySXvr98DUUF4l5wn0U65d
-	 toF/HyPTdSAtNsizVZmBqkS54M0oWttk6/5wDYBkel0hrJlnRUMfze6IGjlnY2bwZi
-	 i3LBE3TeWhrfw==
+	b=nPerSEUmjd5qtbWMtYm/notAqjgARBvJdqKUM1AToGMOxk0dofIqKaCPJ/8FpHn8I
+	 PbpXtu6XEEgX2491Fhw/gxL+ll/elvUhEkGQFFfVVgIaaP1PE3RrM3xSScA8xM1Hzh
+	 Wi1/LUs7YhfKqbNjUfZdOUgAHUGw781XftZJtxgRqQE82veknx7n4oNh0+fvPz8bOg
+	 q9m5KmLVsbdd2OHi0WRlUkaLmgnjETfFIjbD2HjTibcs3bCVtSvo0uD6PuxZya6EDj
+	 BJtI5uxkGQ35KQ2eSYBJRzPnif5mQ9lIL9mssswONu2PIaLgNxZ1pCnJ8ETRn08ZEn
+	 dDnyO9XFtGhcQ==
 From: netdev-bot+sinfo@kernel.org
 To: Jianqiang Zou <jq.zou@outlook.com>
 Cc: Richard Cochran <richardcochran@gmail.com>,
@@ -50,11 +50,11 @@ Cc: Richard Cochran <richardcochran@gmail.com>,
  Mingyu Wang <25181214217@stu.xidian.edu.cn>,
  Xuan Tang <26031212449@stu.xidian.edu.cn>, netdev@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ptp: ocp: handle missing signal output resources
-Date: Sun, 20 Dec 2026 03:50:12 +0000
-Message-ID: <179773861281.382735.5541061140931502683@kernel.org>
-In-Reply-To: <TYCPR01MB11607AB43FC9D08A395E6F586895A2@TYCPR01MB11607.jpnprd01.prod.outlook.com>
-References: <TYCPR01MB11607AB43FC9D08A395E6F586895A2@TYCPR01MB11607.jpnprd01.prod.outlook.com>
+Subject: Re: [PATCH] ptp: ocp: initialize system timestamp clock ID
+Date: Sun, 20 Dec 2026 03:50:04 +0000
+Message-ID: <179773860474.382735.8481061897890798686@kernel.org>
+In-Reply-To: <TYCPR01MB116074E6255BBF4068168903D895A2@TYCPR01MB11607.jpnprd01.prod.outlook.com>
+References: <TYCPR01MB116074E6255BBF4068168903D895A2@TYCPR01MB11607.jpnprd01.prod.outlook.com>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
