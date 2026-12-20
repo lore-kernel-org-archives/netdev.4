@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727634;
-	b=UUKWvvvNw/cBv5lZQHzAHwb5sU9gBcYkl/DTzWhBuYDx5mBebjKEcuAQXwxCXCzUIaq0
-	 OFhHb20Ux5DBS+1voBdg5R0BUBuPzAnZ1W3HPma3DwzmEsqaWzdi+m8qqzfWtnEI5xdYd
-	 NFBCmcihYmTjjr8Cyb9LMMrWvpCVaLiZ78hWiwoyMkysnNSHw/KpGI1ROxVE05HYBrctD
-	 y0x8JybVNti9jx0rJlz7m7qTpkToWQwnYapzIJFS3013OvK6oyReL6CHK+1mPBHnmTv5S
-	 gWZthgO2zS2owO5ry7WDFmoSDzHWeGrfI+3K8Q65A8M0fQI5dTurGlq4fyKuJgoWOyQ==
+	t=1797727635;
+	b=TVAozePn5bqxNNOe7ZChABpb93MCJf5ZhF+Jy0G57JleuuEfNAxge4/ont7Y2E2PunQ6
+	 fQYWauoH1X5pYf+8ECHU1YUCsx9S5zw2cBknkMYeLL2ZE7iizb+w+758GetPAmB2IZ+K7
+	 n3NTEBK+26ADw8fYgnwyZhcGtdyiGCdhEmF8O7E6CeMgRb505xX4P6+nYuEaX61Lbw3RM
+	 wdBHhsRFa9fQ5fKQHKfmwza1zbG0gzJt43wmr9SdG4Mp+2eW4aGVsiG/uW+4zYwjcq/I6
+	 WS6MM3dc2GkMZRgfVOw4yV6nkE7lYibvI3YrXMardzQhlpI6lm3m4o6YwYxJADlKFXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727634;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727635;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=RDuhS2XBst4Rx/qo+w/g3kKOlcFynH+X0mEwkQ15oXc=;
-	b=nyF4/kId2ssLaNr4ElmFLQiwL6k0q0x/ly5EmsJtiWwjO9GsWeYOZ0mppB+Y+rVFjLP/
-	 c0HbuDEa1Xe8/8JsCZVXWdV1BsrlA6qBxjy7eU5BALejt9RX6TicNbEo+9/+1mEnhzIb1
-	 IVW3zXwAux9EivBrVNaOR3ZFj4t49ofosUB2sd1S31PSNTVFg9VgMY4HjRkuOF46XtImd
-	 k9XpfgT46tjwSfu481rE6Ajq9xoKw8hCAIPSO1xsWDAcb3dCRJYbpTihpSIN5nKSQnkA+
-	 IbFCyMyIegSK0oLxnp0GjD3qSMf929O61Hde9smegPdxztBZG+7iQgMm/MrgP9VdNmg==
+	bh=kNlQDxyGvq0Yo2NAaMRaCkxAv67lQKUHNxWfVHN+e0k=;
+	b=vI2wLJPtVlBqZA4UB++SDixdjzu4eKi/9GYQnSksHH91VDhdXSQwyImldiGKefSg2xLS
+	 unzGpjeqGCztnto+db7Pp5GojAKTglKKf62v5rBGUSSs+pI/xAK6OvZaslMggZ/dqtEwb
+	 hRErTyiQUz5pHmPuDum+htmzRmCPKf/Mso7q+d9UzW70+aY9931ZIXhWC9KeXqwYGKJ7M
+	 L0Mud+emvseOjOmfFpuDfPkkwbxZq6xIkO6qnqCVOoSxYHIi0MG1Z1CbVHUhJQ00811YU
+	 fdM/JfF+zNR7J11441iR+tU4Mj50ROw4swNhNGLR829GCYlwoVE9z4tbF0NaWl7x+Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCZMafJK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxeKe+Qd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBFFB606A33F;
-	Sun, 20 Dec 2026 00:47:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E98606A683;
+	Sun, 20 Dec 2026 00:47:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCZMafJK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2388F1F000D9;
-	Sun, 20 Dec 2026 00:47:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxeKe+Qd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 620641F000D9;
+	Sun, 20 Dec 2026 00:47:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727633;
-	bh=RDuhS2XBst4Rx/qo+w/g3kKOlcFynH+X0mEwkQ15oXc=;
+	s=k20260515; t=1797727635;
+	bh=kNlQDxyGvq0Yo2NAaMRaCkxAv67lQKUHNxWfVHN+e0k=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bCZMafJKmhpiBnpUnrcl84byG3soRhXI/1LXt1seqodt1xxQdmM349f7Z/hnKEggO
-	 Ln88enivXLZpjMzFDzKLaJd7UFNKgyDkqCFSqqy+fVb6NASgMFHbMvXi/1Uo/ukrFk
-	 9bMUMHglVl6Y+Q/atevH5tWx4sqFL6xOkruiEJPT49BWXUcNhaakyqQdSz5sm38unB
-	 G0hE7Z0MahVFqLnBeMVsJnPzP9qHqxrnVqjcLku18jCcdkn8HpaTnu8GeQQLph/REs
-	 b/NvN/K+RsEMTorksuL5Op54+K565CH9FrOls0g3xdwA3sdQMkMfoEMSPGdmTxMK3w
-	 oUUsJ5BeZXHbg==
-Subject: Re: [PATCH net-next 4/6] gve: add logic to receive mbx messages
+	b=CxeKe+QdlqhZGTa1jHdw8paIKIijX3MYUGwI0aS00uNXvI1DYnvaI4BqaWbpdW7lA
+	 0irpKQi0fp9M8UYylH6hvHSRhAoUcb9c+0Ljtdkmkn+IGpluvsVIlbCI9bhLWs0cnj
+	 +VuXMSZPAFkZPXG9JbHkNkf3EpSCQiWNmOWh68cRVRKaSR6SFyl4l2s97ZxvHhYwGA
+	 DnG+hhq0hMi6PkC3JvLUARJ38AFfHW1CvsC01v9/r5P+Js6mJjRVz4hmTag/1yMOOG
+	 lzLbmyaC5DDEJO90rDi+kvfJXLB0sghWjSZhKIekQ1MMhRJsiA6BfJnaB3fVDYAlZb
+	 wkTtTL2hDteQg==
+Subject:
+ Re: [PATCH net-next 5/6] gve: add the send routines for mailbox messages
 From: netdev-bot+sashiko@kernel.org
 To: hramamurthy@google.com
 Cc: netdev@vger.kernel.org, joshwash@google.com, andrew+netdev@lunn.ch,
@@ -48,10 +49,10 @@ Cc: netdev@vger.kernel.org, joshwash@google.com, andrew+netdev@lunn.ch,
  ziweixiao@google.com, willemb@google.com, jordanrhee@google.com,
  przemyslaw.kitszel@intel.com, maolson@google.com,
  linux-kernel@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:47:12 +0000
-Message-ID: <179772763271.3147.5591557471210815422@kernel.org>
-In-Reply-To: <20261217222336.3587200-5-hramamurthy@google.com>
-References: <20261217222336.3587200-5-hramamurthy@google.com>
+Date: Sun, 20 Dec 2026 00:47:13 +0000
+Message-ID: <179772763398.3147.4204965742574345480@kernel.org>
+In-Reply-To: <20261217222336.3587200-6-hramamurthy@google.com>
+References: <20261217222336.3587200-6-hramamurthy@google.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +66,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+Critical: 0 · High: 0 · Medium: 1 · Low: 4
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,221 +77,204 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] gve_probe() publishes the back-pointer with a plain
-  `WRITE_ONCE(mailbox->priv, priv)` (gve_main.c:3083).
-- [Medium] gve_mbx_clean_rx_ring() (gve_mailbox.c:105-116) treats an RX
-  descriptor as a valid message response as soon as GVE_MBX_FLAG_DD is…
-- [Low] The commit message does not mention a change that affects every
-  gve device, including AdminQ-only ones.
-- [Low] The comment added in gve_service_task() says "The probe routine
-  can call service task before the ctrl_ops are set.
+- [Medium] Nothing separates unsolicited async events from replies to
+  driver requests on the mailbox RX ring.
+- [Low] The commit message says late responses for timed-out requests are
+  always dropped.
+- [Low] The commit message does not mention that gve_mbx_send_msg() now
+  detects a device/mailbox reset by reading the RX queue_len register…
+- [Low] gve_mbx_send_msg() always sets GVE_MBX_FLAG_BUF | GVE_MBX_FLAG_RD
+  and fills addr_high/addr_low, even when msg_size is 0.
+- [Low] GVE_MBX_MSG_POOL_SIZE (63 - 16 = 47) is meant to cap the number
+  of requests in flight so that 16 RX buffers stay available for async…
 
 --
 
-gve: add logic to receive mbx messages
+gve: add the send routines for mailbox messages
 
-This patch adds mailbox status codes and gve_mbx_clean_rx_ring() to
-process mailbox RX completions. On GVE_MBX_STATUS_UNAVAILABLE_ERROR it
-schedules a device reset through a new priv back-pointer in struct
-gve_mailbox. Probe now sets up gve_wq and the service task before it
-publishes mailbox->priv. The probe-in-progress check also moves from
-gve_handle_reset() to the top of gve_service_task().
+This commit adds gve_mbx_send_msg_wait(), which sends a message over the
+mailbox TX ring and waits for the response using a completion. A message
+pool, sized to leave RX buffers free for async events, tracks the
+outstanding requests. A cookie built from the slot index and a salt is
+used to match responses in gve_mbx_process_resp_completion().
 
 > diff --git a/drivers/net/ethernet/google/gve/gve_mailbox.c b/drivers/net/ethernet/google/gve/gve_mailbox.c
-> index bb95e11810ebd..81ec909e07504 100644
+> index 81ec909e07504..4992dda93b26a 100644
 > --- a/drivers/net/ethernet/google/gve/gve_mailbox.c
 > +++ b/drivers/net/ethernet/google/gve/gve_mailbox.c
-> @@ -66,6 +66,68 @@ static void gve_mbx_post_rx_bufs(struct gve_mailbox *mailbox)
+> @@ -43,6 +43,217 @@ static void gve_mbx_prep_rx_desc(struct gve_mailbox *mailbox, u16 idx)
 
 [ ... ]
 
-> +static void __maybe_unused gve_mbx_clean_rx_ring(struct gve_mailbox *mailbox)
+> +static int gve_mbx_send_msg(struct gve_mailbox *mailbox, u32 opcode,
+> +			    u16 msg_size, const void *msg, u16 cookie)
 > +{
 
 [ ... ]
 
-> +		recv_desc = gve_mbx_get_desc(mbx_rx, ntc);
+> +	if (gve_mbx_reset_detected(mailbox)) {
+> +		dev_err_ratelimited(&mailbox->pdev->dev,
+> +				    "Mailbox reset detected, cannot send mbx msg\n");
+> +		priv = READ_ONCE(mailbox->priv);
+> +		if (priv && !gve_get_reset_in_progress(priv))
+> +			gve_schedule_reset(priv);
+> +		return -EIO;
+> +	}
+
+[Severity: Low]
+This isn't a bug, but the commit message doesn't mention this new reset
+trigger. gve_mbx_send_msg() now reads the RX queue_len register through
+gve_mbx_reset_detected(). When it detects a reset, it schedules a full
+driver reset with gve_schedule_reset() and then returns -EIO.
+
+Before this patch, the mailbox code only scheduled a reset on a
+GVE_MBX_STATUS_UNAVAILABLE_ERROR response. The commit message also doesn't
+mention the new per-descriptor TX DMA buffers allocated in
+gve_mbx_alloc_rings().
+
+Could the commit message describe both of these?
+
+[ ... ]
+
+> +	send_desc->destination = cpu_to_le16(GVE_MBX_CONTROL_PLANE);
+> +	send_desc->pfid_vfid = 0;
+> +	send_desc->buf_len = cpu_to_le16(msg_size);
+> +	send_desc->cmd_opcode = cpu_to_le32(opcode);
+> +	send_desc->cmd_cookie = cpu_to_le16(cookie);
+> +	send_desc->addr_high = cpu_to_le32(upper_32_bits(send_msg->pa));
+> +	send_desc->addr_low = cpu_to_le32(lower_32_bits(send_msg->pa));
+> +	send_desc->flags = cpu_to_le16(GVE_MBX_FLAG_BUF | GVE_MBX_FLAG_RD);
+
+[Severity: Low]
+Should GVE_MBX_FLAG_BUF | GVE_MBX_FLAG_RD be set when msg_size is 0?
+
+gve_mbx_send_msg_wait() explicitly allows send_buf_size == 0 with a NULL
+send_buf. In that case the descriptor still claims an attached buffer,
+with buf_len set to 0 and addr_high/addr_low pointing at the TX buffer.
+
+The comments in struct gve_mbx_desc say buf_len is "0 when no payload" and
+that flags carries the extra payload indication.
+
+The libie control queue uses the same flag layout. It only ORs in BUF|RD
+when there is a payload:
+
+    if (likely(msg->data_len))
+        desc->qword0 |= cpu_to_le64(LIBIE_CTLQ_DESC_QWORD0(msg->data_len));
+
+If the gve device follows the same convention, could every zero-payload
+command be rejected or mishandled?
+
+[ ... ]
+
+> +	mbx_msg_pool->salt++;
+> +	mbx_msg.sw_cookie =
+> +		FIELD_PREP(GVE_MBX_COOKIE_SALT_M, mbx_msg_pool->salt) |
+> +		FIELD_PREP(GVE_MBX_COOKIE_INDEX_M, idx);
+
+[Severity: Low]
+The commit message says:
+
+  Since responses can arrive in any order, the salt and opcode
+  are also checked so that a late response for a request that
+  has already timed out is dropped.
+
+Does this always hold? mbx_msg_pool->salt is a u16, but
+GVE_MBX_COOKIE_SALT_M is GENMASK(15, 6). FIELD_PREP() therefore keeps only
+10 bits, so the salt part of the cookie repeats every 1024 sends.
+
+gve_mbx_alloc_msg_idx() returns the lowest free slot from
+find_first_zero_bit(), so serialized callers keep reusing slot 0.
+
+Suppose the device answers a request after the 60 second timeout. Suppose
+also that the salt has advanced by a multiple of 1024 while a request with
+the same opcode is outstanding in that slot. Then
+gve_mbx_process_resp_completion() sees a matching sw_cookie and opcode:
+
+    if (mbx_msg && mbx_msg->sw_cookie == cookie &&
+        mbx_msg->opcode == opcode) {
+        mbx_msg->status = retval;
+        ...
+        memcpy(mbx_msg->recv_buf, rx_buf->va, mbx_msg->resp_len);
+
+Wouldn't the newer caller then receive the stale status and payload?
+
+A 16-bit cookie with a 6-bit index can't avoid wraparound entirely. The
+libie transaction manager accepts a smaller 8-bit window
+(LIBIE_CTLQ_XN_COOKIE_M), so this may be an acceptable tradeoff.
+
+Could the commit message say that late responses are only reliably dropped
+within a 1024-request window?
+
+[ ... ]
+
+> +	timeout = msecs_to_jiffies(GVE_MBX_MSG_TIMEOUT_MSEC);
+> +	if (!wait_for_completion_timeout(&mbx_msg.work, timeout)) {
+> +		err = -ETIMEDOUT;
+> +		goto err_lock_free_cookie;
+> +	}
 > +
-> +		/* check if desc is marked as done */
-> +		if (!(le16_to_cpu(READ_ONCE(recv_desc->flags)) &
-> +		      GVE_MBX_FLAG_DD))
-> +			break;
-> +		/* Read the descriptor only after seeing DD */
-> +		dma_rmb();
+> +	err = gve_mbx_status_to_errno(mbx_msg.status);
+> +	if (!err && recv_buf)
+> +		*resp_len = mbx_msg.resp_len;
 > +
-> +		retval = le16_to_cpu(recv_desc->cmd_retval);
-> +		opcode = le32_to_cpu(recv_desc->cmd_opcode);
+> +err_lock_free_cookie:
+> +	spin_lock(&mailbox->lock);
 > +
-> +		/* check for error status code in response */
-> +		if (retval != GVE_MBX_STATUS_PASSED)
-> +			gve_mbx_process_err_resp(mailbox, retval, opcode);
+> +err_unmap_cookie:
+> +	clear_bit(idx, mbx_msg_pool->map);
+> +	mbx_msg_pool->msgs[idx] = NULL;
 
-[Severity: Medium]
-Should this loop also check GVE_MBX_FLAG_ERR and the retval field in the
-descriptor?
+[Severity: Low]
+Can freeing the slot on timeout eat into the async event RX reserve?
 
-This patch defines GVE_MBX_FLAG_ERR in gve_mailbox.h, but nothing reads
-it, either here or later in the series. Nothing reads the retval field
-(in the union with pfid_vfid in struct gve_mbx_desc) either. The loop
-only checks DD and only looks at cmd_retval.
+GVE_MBX_MSG_POOL_SIZE is 63 - 16 = 47. The struct gve_mbx_msg_pool comment
+says "The pool size caps the number of requests in flight", which is what
+keeps 16 RX buffers free for async events.
 
-If the device writes back DD|ERR, cmd_retval may still hold the 0 that
-the memset in gve_mbx_prep_rx_desc() left there (GVE_MBX_STATUS_UNSET).
-The driver would then log "Mailbox error 0x0000 for opcode 0x...". If
-the device puts GVE_MBX_STATUS_UNAVAILABLE_ERROR in the descriptor
-retval instead of cmd_retval, no reset gets scheduled.
+After a timeout the slot can be reused right away, but the device may
+still answer the timed-out request later. Once one or more requests have
+timed out, the device can have more than 47 requests whose replies each
+use an RX buffer.
 
-Later in the series, gve_mbx_process_resp_completion() also completes
-the waiting message using this cmd_retval and cookie. Would the waiter
-then get -EIO or time out instead of seeing the error the device
-reported?
+The TX ring size doesn't bound this either. TX DD is set when the device
+consumes the message, not when it replies.
 
-Whether this happens depends on the device ABI, which I couldn't check
-from the driver code.
+The mailbox task added later in the series cleans RX every 1ms, so this
+should be rare in practice. The invariant described in the comment is
+still not enforced, though.
 
-> diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
-> index ba5225a526883..f8acab25f8728 100644
-> --- a/drivers/net/ethernet/google/gve/gve_main.c
-> +++ b/drivers/net/ethernet/google/gve/gve_main.c
-> @@ -2322,13 +2322,6 @@ static void gve_handle_status(struct gve_priv *priv, u32 status)
+[ ... ]
+
+> @@ -115,6 +370,9 @@ static void __maybe_unused gve_mbx_clean_rx_ring(struct gve_mailbox *mailbox)
+>  		if (retval != GVE_MBX_STATUS_PASSED)
+>  			gve_mbx_process_err_resp(mailbox, retval, opcode);
 >  
->  static void gve_handle_reset(struct gve_priv *priv)
->  {
-> -	/* A service task will be scheduled at the end of probe to catch any
-> -	 * resets that need to happen, and we don't want to reset until
-> -	 * probe is done.
-> -	 */
-> -	if (gve_get_probe_in_progress(priv))
-> -		return;
-> -
->  	if (gve_get_do_reset(priv)) {
->  		rtnl_lock();
->  		netdev_lock(priv->dev);
-> @@ -2422,7 +2415,16 @@ static void gve_service_task(struct work_struct *work)
->  {
->  	struct gve_priv *priv = container_of(work, struct gve_priv,
->  					     service_task);
-> -	const struct gve_ctrl_ops *ops = priv->ctrl_ops;
-> +	const struct gve_ctrl_ops *ops;
+> +		rx_buf = &mailbox->rx_bufs[ntc];
+> +		gve_mbx_process_resp_completion(mailbox, recv_desc, rx_buf);
 > +
-> +	if (gve_get_probe_in_progress(priv))
-> +		return;
-
-[Severity: Low]
-This changes what the service task does during probe for every gve
-device, including AdminQ-only ones.
-
-Before this patch, only gve_handle_reset() returned early during probe.
-If gve_mgmnt_intr() queued the service task during probe, the task still
-ran gve_handle_status() and the link status reporting:
-
-    gve_handle_status(priv,
-                      ioread32be(&priv->reg_bar0->device_status));
-    ...
-    ops->report_link_status(priv);
-    gve_handle_link_status(priv);
-
-Now the whole task does nothing until probe finishes. The window is also
-wider: gve_set_probe_in_progress() used to run after map_db_bar() and
-now runs before gve_adminq_init().
-
-The work does not appear to be lost, because gve_probe() queues
-service_task again after gve_clear_probe_in_progress(). However, the
-commit message only describes the mailbox back-pointer and the earlier
-workqueue allocation.
-
-Could the commit message mention this change to the AdminQ path?
-
-> +
-> +	/* The probe routine can call service task before the ctrl_ops are set.
-> +	 * So, ensure ctrl ops are set only when probe is finished to avoid
-> +	 * null pointer dereference.
-> +	 */
-> +	ops = priv->ctrl_ops;
-
-[Severity: Low]
-This isn't a bug, but is this comment accurate?
-
-The code here doesn't set priv->ctrl_ops. That only happens in
-gve_probe():
-
-    priv->ctrl_ops = &gve_adminq_ops;
-
-This code only waits until the probe check passes before it reads
-priv->ctrl_ops into ops.
-
-Also, the probe routine doesn't queue the service task before ctrl_ops
-is set. It queues it only after gve_clear_probe_in_progress(). The early
-runs come from the mailbox error path,
-gve_mbx_process_err_resp()->gve_schedule_reset(), which runs from
-gve_mbx_task() later in the series. Later in probe, gve_mgmnt_intr() can
-also queue it.
-
-Perhaps the comment could say that the service task can be queued before
-probe sets ctrl_ops, so ctrl_ops is not read until probe is finished?
-
-[ ... ]
-
-> @@ -3064,13 +3066,28 @@ static int gve_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
->  	priv->ethtool_flags = 0x0;
->  	priv->rx_cfg.packet_buffer_size = GVE_DEFAULT_RX_BUFFER_SIZE;
->  	priv->max_rx_buffer_size = GVE_DEFAULT_RX_BUFFER_SIZE;
-> -	priv->mailbox = mailbox;
-> +
-> +	gve_set_probe_in_progress(priv);
-> +	priv->gve_wq = alloc_ordered_workqueue("gve", 0);
-> +	if (!priv->gve_wq) {
-> +		dev_err(&pdev->dev, "Could not allocate workqueue");
-> +		err = -ENOMEM;
-> +		goto abort_with_netdev;
-> +	}
-> +	INIT_WORK(&priv->service_task, gve_service_task);
-> +	INIT_WORK(&priv->stats_report_task, gve_stats_report_task);
-> +	spin_lock_init(&priv->stats_lock);
-> +
-> +	if (mailbox) {
-> +		priv->mailbox = mailbox;
-> +		WRITE_ONCE(mailbox->priv, priv);
-> +	}
 
 [Severity: Medium]
-Is WRITE_ONCE() enough to publish priv here?
+How are unsolicited async events from the device handled here?
 
-Nothing orders the stores to priv->gve_wq, priv->service_task,
-priv->stats_report_task, priv->stats_lock and priv->service_task_flags
-before the store to mailbox->priv. The reader in
-gve_mbx_process_err_resp() then uses those fields:
+gve_mbx_clean_rx_ring() passes every completed RX descriptor to
+gve_mbx_process_resp_completion(). That function decodes an index from
+cmd_cookie and only matches it against msg_pool.
 
-    priv = READ_ONCE(mailbox->priv);
-    if (retval == GVE_MBX_STATUS_UNAVAILABLE_ERROR && priv &&
-        !gve_get_reset_in_progress(priv))
-            gve_schedule_reset(priv);
+A later commit, "gve: set up a mailbox task to clean messages from the mbx
+queue", calls gve_mbx_clean_rx_ring() from gve_mbx_task() every 1ms. From
+then on, each async event would hit one of these paths:
 
-gve_schedule_reset() then does:
+  - dropped with a "Received invalid cookie" error
+  - dropped with a "Stale mailbox response" error
+  - if its cookie and opcode happen to match an outstanding request,
+    completing that request with the event's status and payload
 
-    queue_work(priv->gve_wq, &priv->service_task);
+These are the events GVE_MBX_EVENT_RX_RESERVE reserves buffers for. Is
+that the intended behavior?
 
-Later in the series, this reader runs from gve_mbx_task() on
-mailbox->wq. gve_mbx_init()->gve_mbx_start() starts that task before
-alloc_etherdev_mqs(), so the reader can run at the same time as this
-store.
-
-On a weakly ordered CPU such as arm64, could the mailbox task see a
-non-NULL mailbox->priv before it sees the gve_wq and INIT_WORK() stores?
-It would then call queue_work() with a NULL workqueue or an uninitialized
-work_struct.
-
-To hit this, the device has to post a GVE_MBX_STATUS_UNAVAILABLE_ERROR
-response in that short window, most likely an unsolicited one. At this
-commit the reader is still __maybe_unused. It becomes reachable with
-"gve: set up a mailbox task to clean messages from the mbx queue", and
-the last patch in the series still uses a plain WRITE_ONCE() here.
-
-Would it be safer to use smp_store_release() here and smp_load_acquire()
-in gve_mbx_process_err_resp(), or rcu_assign_pointer() and
-rcu_dereference()?
-
-[ ... ]
+There doesn't seem to be any event dispatch elsewhere in the series.
+Mailbox mode is currently disabled because gve_check_mailbox_mode()
+returns false.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217222336.3587200-1-hramamurthy%40google.com
