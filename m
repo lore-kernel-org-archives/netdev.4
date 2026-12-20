@@ -1,61 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797795397;
-	b=czi0dC9J04qYxbpVme/PMF8ke8yItft7yBXpBFfXhFvgXnNhrQW62GNBfflKXKN7Jptg
-	 yqM80ghUN3aWjhl+RNQTx1m2gQC84DtqfFduPjOcuRobB72HqDqf/tS5XXaqWXMyyZOGB
-	 nI9gjAy1w+VoiEtDI1D3a1n8Vwk+pkWUxfa8UVlk5y9KrltEAsN8FKgpZjk+ya3D/kwWb
-	 cSx+SLc+eI9HoUMIFqrRov2zzejJDkrGDAGkTd6uC5IODZbArntA5jbczX8okG1fvz+cE
-	 iEufKz+5x+7571EZ3/be7jXgydQmtu+PU3wZ9t2LS0kOZv8Ne/lRcirYvranxw7d4Bw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797795397;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=d4iM2xrNbU74Qhw4FRQgXa77I5++e7Ue2xQw4NAc6mo=;
-	b=vgiL2CRvomCvWTO5PrTlvFplwW89VkCNKZXEbPv2+RL1YNYOCHptOv4Enx4tF9IlwyD8
-	 +/44C8wtNBgJ7wZikzcXlfKDj4uncuM0dhICoh1NSyO7mZce687Sy6UCo8lxJcicZ2XYb
-	 ip/tMhqQO4ks/xUvFVvQNyvwwGClc4CZhByLoFS9IdeH8iDqrv/oBW1OzBDC3Dmrbh8Q+
-	 i9H0Lfl8/4XfdyrROHjztlvw4QF4rq2Qnq3UI9OhtLCfbiVv/4MDWn3Sxh5riue0BBE1e
-	 KYnk5M2OjqXpAlwiFawT2izShslWOqJsqhWZIExsWZSOrUWGk9047d81pQvLAxD+wNw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qq3gQ0wI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.7
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797795727;
+	b=XEU68wai3wW3pdlyPF5UMo2yBhLrckRnbdCEgA3OM4tXemrQyEonFEspaEjIiTPPmInY
+	 UJ/njQYxW/mY0jICvjanjJb1+J6B74QM1Rg8TAwjNc/zwWmqaWTjalhAmJdFqaD3ClPja
+	 /sp7eaUJIihZJjRkWTW9zUhRVvvoio0BRL5AbCIVh7warf5NulIYFdI+eotscIcOnnCL+
+	 mRVZKXnucKGTbEtpVRyFwv/91VnDmGRsbWUIKh+qIKVjgOksosH0nrm/Rhqr2QpIR9qPD
+	 6Lqo/keCmlxzIwnDH3g+8jN9s9RECARZq+vx6FXED696qZyzGQyVbY+S3k+Zf7iypwA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797795727;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=v4FVlyk17by5HUGO9e2QOk1JmhTh5k8J1BoX0CNbwAQ=;
+	b=H27N+C/luImKOlyKwnGysgJi8LiLKQcH2d+PN+6gq/NGJeAkrx+1tH7r07cUuxlvDo9s
+	 nnqo2sHvavqptX3t4ZPxruxIvBsgR4HwvO4XRVyIXWhpVn7UJk3PaJKe4flOC6JzO5GL5
+	 z+gFHOi7JRpwYP7RSn62GiNH+DfnUtdRBvjCXG/BzSJtEVQ7RUstSiJP0nbRMLLie82j9
+	 BMIP9n6owWSbNyl9V0JNc8jqVKqglZjElNqvedVwjo4Zs7LoRphE9Tjqz9B+dSGMLkAOM
+	 9YB26iyH/LUAA2fRCvixlcgX/eFejZaususfLQRnYAxCAu9VBiaZWrceIRa3yLmolqg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QqMzL4Ru;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.7
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010007.outbound.protection.outlook.com [52.101.56.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24164606A33C;
-	Sun, 20 Dec 2026 19:36:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D49606A31A
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 19:42:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84D49606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qq3gQ0wI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 374431F000DA;
-	Sun, 20 Dec 2026 19:36:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797795397;
-	bh=d4iM2xrNbU74Qhw4FRQgXa77I5++e7Ue2xQw4NAc6mo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Qq3gQ0wI66NCVx03JHplyvpKF7GUHt8hRORhr96Y57XwaSf+M8z+CXoiyt4zpUkhP
-	 hdUhQcIsTWseid2DS04K6Dr1fy+8ZvOg2I26doKcH//vqPXOOEiFvuFHhjK8EWlnLm
-	 paquG5ceUZoQm3qoFOkMZlXR1EqsjI/ekUczE51fetiMoG6M+BF/qsW0TJ8QMHR9Bh
-	 J/WQ6ecDaxf/PsTWIa2suaBSOuousM4OM0HNHTTirSpgz6xqjSQSmWKR/6SBeJofW9
-	 YN7lFv4/BDSe/hXX4yOgTeGQnzXrxameJxTUYIgB0xKv/eELN2hjsBJupzPFPMXxOE
-	 uu0vcNUliVlwg==
-Subject:
- Re: [PATCH net v2 2/2] net/ncsi: bound filter indices by the bitmap width
-From: netdev-bot+sashiko@kernel.org
-To: aambrozewicz@nvidia.com
-Cc: netdev@vger.kernel.org, sam@mendozajonas.com, fercerpav@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, gshan@redhat.com, joel@jms.id.au,
- michael.bommarito@gmail.com, stable@vger.kernel.org,
- netdev-bot+sashiko@kernel.org
-Date: Sun, 20 Dec 2026 19:36:35 +0000
-Message-ID: <179779539578.3147.15347686385082765163@kernel.org>
-In-Reply-To: <20261216191048.1672042-3-aambrozewicz@nvidia.com>
-References: <20261216191048.1672042-3-aambrozewicz@nvidia.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QqMzL4Ru
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MSdnUoQBw3PZLQ35GNqjX7SKBefC1snFi7DxE6pB78j5QR+t4ITno2fmCHrDQg3m13vIRxId6USX86jt8rSf9Bih4i44fThZPvHSd4i4c8BsfRZ5pQby9Y3Jppgg6TGlFqABnUD87Uk4MP4JppPYd7dr7Yfu7hjIHYylOyGCjDIFpTrNAtHN9mYBRiGbUArc/GOoIcorULus870EURfk2h6N4sgCRStWLQkg5dfBhAUG69ywafRp4nlbi+A00fLuY95vTfNw6oEAlS8dWAVtelKjc7YljUOcxbF0EjWhRtU+VwL/jHgdGa4ow6J61uzIeB2YIKqgL6hmS1k/yl6hfw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=v4FVlyk17by5HUGO9e2QOk1JmhTh5k8J1BoX0CNbwAQ=;
+ b=VQ0aIJQ+gTw4ax6SGSYKLo3HDg8VFOmZBOOGuf2wPHKP9t9vkpYRWrQLIiD2/Ug8XMQX1MN47w4Dz8k+v5phCoveX3258CJTCnnjHrHnSPm/ibhN+TN7iWfNR3VQsjPFUYF3pEUFwzuiNaNYMd4KQd0/iX98E4VNZ9v8LEeRQUCymqf60KajZ3V7p4BrZFyMjd4Jxp5Bjadk4/tHDs1iopuWxoRUAuF4LvAGtH/lIhbG4XayJ0iwidiH2yXWTw9E9oUY0uTcNN5/D73rXg0GrLoQ5Vy5QMZwVxRNcq5Yj09K+LkdkSkfreu5U1DiwExAbSe3dvZklx2JgsPJTlUM/w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=v4FVlyk17by5HUGO9e2QOk1JmhTh5k8J1BoX0CNbwAQ=;
+ b=QqMzL4RuMczC7mU65Rtuq6znE39wwAVawImwT/xCW93m/mjUVsk2/LLALnsjGQoLFjDxlvqPKyqZ/mQ0Jsm/YJrcMSo7Hi2znRno/wwSDgtAj1VNA2ndZcwft/GS0Bf2cXVtIVD161j04avnYNuVK6kVJs0t/n9s89b+NC10tb801ZLCLuUEz5p7d81c4I0IcmNhZ+cu02M4IVSOskQ6czNbd4usD/VYw/D6Ohbl2TEZdS962DHP1XpDntuXDr1quI7FPlAYvlArjjkNZRjsBvuDI1cCO9PmgiouqDRCVC/ZY1DPsNO9vshnkHAZvGQ0lB7ptHVg2onSiVJYIglVow==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by PH7PR12MB5998.namprd12.prod.outlook.com (2603:10b6:510:1da::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Sun, 20 Dec
+ 2026 19:42:02 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0731.009; Sun, 20 Dec 2026
+ 19:42:01 +0000
+Date: Sun, 20 Dec 2026 21:41:53 +0200
+From: Ido Schimmel <idosch@nvidia.com>
+To: cheng-zhongliang <codelogic@163.com>
+Cc: netdev@vger.kernel.org, bridge@lists.linux.dev,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>
+Subject: Re: [PATCH net 1/2] net: bridge: honor fdb_local_vlan_0 when adding
+ an existing VLAN
+Message-ID: <20261220194153.GA629342@shredder>
+References: <20261218123613.12752-1-codelogic@163.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218123613.12752-1-codelogic@163.com>
+X-ClientProxiedBy: TL2P290CA0027.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:3::11) To LV8PR12MB9407.namprd12.prod.outlook.com
+ (2603:10b6:408:1f9::13)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,198 +101,103 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|PH7PR12MB5998:EE_
+X-MS-Office365-Filtering-Correlation-Id: f70bbd6a-396b-408b-633a-08df5ed15167
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|56012099006|11063799006|3023799007|18002099003|22082099003|261022105027099003|261028144727099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003|261102123227099003|261022075727099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	0WTO+e0c1HDWuX4abTx4XfsYIXo04LxR2YyEmoxY6Lqohxh10RUMb22/vLQHGhlpPWYD1lPUBeyUnvbNvaetTgR97eckT7y1frWUR/U+4iuwNEna47JyBVDe4Xhr/bRawvJElUg8XayUDkJBwQuuPbNhXyiwwtjFdY1dANo3BThCunorxT0NuSTwp9hMRjihq+jNMOINthSXVpRcXvFOXAtJZlvTFco9sAOXZ0Ipb7UM7xvqglHMDSUOviYVd9TevRMRGf8YySk0vGIMKOzRdZDeBIQXhP7axC0VyuspbNryYJ7lqhSywgFqyhp2QZf26YDypx0fkR2eEn64Mz/bDTe0DwVl3fKDBD/5nsxyvZkfFObF0njPjHZW1z4ez4qJFHLe+g7zXaG9mELzxtrTawsOVluOWmW144Q14NncUdJVGI090qE8EBEayKCr3qKz7zqg8YJGJiCiNUHEqcQJIPUG3UN6veumHM74XNbvu5IKbsGROlE3Y4BAIAxmJZ+Hq9wc6wJyGo8QxKuxzUiuZamA4o5V7hghFLO47a/NQ00ZDkFsojaAwgDRfmSHSG8lyTOR4pthbC2QD3jvggd74/ibzw5zLQJ9/Ys+akCjHIh/GuLTYymTp+17mDhxJxeLK1DQmB1vGJEIsJUuUoRoBlXGbpaXI1UBEx1gmiLb07I=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(56012099006)(11063799006)(3023799007)(18002099003)(22082099003)(261022105027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022075727099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?SLD8QO5KeAz3BrNI56fmuOBTmwnfCRS+7eDRaEYFikeyExSl5vtXn/cDh5d6?=
+ =?us-ascii?Q?/mvFc4sVF8nRUDVuEDPutzkNaywPyJ+K2iXtAXp/eXeS/a9SZ7BJl8/jDptd?=
+ =?us-ascii?Q?4cS1p4f3zE59OnyRGxnDcHXs5F0/l7e5MfIt9vV50Il45lsa/AFcPWkOGuvu?=
+ =?us-ascii?Q?XUl3GHVg1bzCRKRti2RT5YSe2BCpthtXelBmcI4Z643NWzAeDdpcrup4CvZz?=
+ =?us-ascii?Q?bM6AHiJyOZeJEJtKMbNDrjwffhW4XUYVu92aEUzwgGF0iyTDvL4pZBBJ94dL?=
+ =?us-ascii?Q?KiNTHRQEK696rSEhS8/qk/7bC1A+kaFfsX7FhnLsrv2/6ah/d9kZINLnEknO?=
+ =?us-ascii?Q?aryiTxDYKChp8lE3+2qwJ52hE2fuAbXRNt714SZ9yaa/tnRa9Iahv+ejKafH?=
+ =?us-ascii?Q?DdAaxRVsnZEUzMhBi6qQ6IVkMCoXHJiQqdIOjbxcTIDhM1U9Fz/gcBDGmKFa?=
+ =?us-ascii?Q?0zzLVjR5AcQh/UJV23ePqX5vIZIBptf43L8BNsgdFlhJ/Ko3HBZZsIZ9symW?=
+ =?us-ascii?Q?/7Qgh9lfEKuZ7j3blqfkg+aXWYgf2YxeURuU1aNNAQ73xpTUOBey7dx22yxR?=
+ =?us-ascii?Q?QC83RJjk/uSJPKqerOM+2MITNWYT8X+w+s+IlQDeqm27DRrnx5K0t01rbzom?=
+ =?us-ascii?Q?42OA4uHvF23zAucrhrfkHgT8Wgpm8OPCLWI9Ye815Imr6v9dSflpAB48lsK1?=
+ =?us-ascii?Q?W/LC65Z3o0R5L8TAceorPgSsed5eL27sDwK9EspQ7OL01wm0n46My9P1F0/h?=
+ =?us-ascii?Q?J+39JNhg/JcDjs6sWiVXMrZOBhhELkQ43ya56q+253CTBNJaWQMZjga/gxmP?=
+ =?us-ascii?Q?pD/eRSDckzvxx/fKEXHQgxvRGcR5cVhf+8QrzHckKplZ9J2a7m0TMF2/lU5S?=
+ =?us-ascii?Q?ZEDDN4ApHwElXeDEsuE4JRx9ViEp78XUcU/6gY1juCvsumFP7d3m9YXnt40+?=
+ =?us-ascii?Q?ggTDkFgp6gPaQKBJ9ezBEGLMpSMf9tGOrvcKcWe3PBGW/ZdYJy1kdoHFOGMb?=
+ =?us-ascii?Q?5/0JpBjlxNN5wGZj1pUVzlilpOZgTVXTse4zeB6M+l/K/1X8p71yTfAGtLcY?=
+ =?us-ascii?Q?q0ONWP3b4LxLsrpp3UTbZ3f3tyTwRK2sHAmb76RWzvgqDDyN8PWFSTxyvB+o?=
+ =?us-ascii?Q?WUgzqaaKXyk15M2ymlyRb5961vydS5kUYVqHLt1xpmtCfEgtdXy3VALw2CGG?=
+ =?us-ascii?Q?Cy+tgW+uTqEyCLtewdUR+dvGT3U4WPMvpsGDRx1FWP6mciTRTN1bOMymB+6P?=
+ =?us-ascii?Q?mJTtiHeykUIGiH/bBNucJHoURJ//59no5XXOFTsJNhD9D2WZaZ0eaV7PKp6X?=
+ =?us-ascii?Q?W3J+p3pQ+Vs5oJOBZsr6VcqDcHlIbMW70MpxIQFL/AA2WKK1prb/ZTSmtrAV?=
+ =?us-ascii?Q?Ae9WdpoFrAZ1oXTa+ZNDU6Pyq0TpJSRr3q3ACi8h7zPij/ddzAZE2VJd8EVD?=
+ =?us-ascii?Q?4RvdSn5I/C92b9scPjzl0FSo4HCnbmGZS15al3Xssh9Eu9TFv8ZN9UIcWq6N?=
+ =?us-ascii?Q?hyof5YNxRjyQFjv+ig4BzRqH6MtMzAmFJGHPWv5Wjb8FI3ufOCMgmuoMGFH3?=
+ =?us-ascii?Q?rvax/1nM/L1nfiS4ZjgRB8R3WjWyD8G0XcijhPr454GetFSlxMdzqqzNJQF+?=
+ =?us-ascii?Q?wEpVx9Cuga25JCkqHDCuklV2jSRVm0b2EkHIlm9QHg9eTYZgeEy9ZvDMG1vv?=
+ =?us-ascii?Q?cSrnch1etwc9OsDeTq+BjeXgu6wV65esoIuAfsY79LMGQPb3M6kIOUAVB+jN?=
+ =?us-ascii?Q?o1wczCIDZQ=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f70bbd6a-396b-408b-633a-08df5ed15167
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Dec 2026 19:42:01.8256
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: xU5qShUkjA3GKOQ2EQ3619zfD8c8JoVNuYl898HL6dYXiCCqdRZxA1EOd3QHUDs+e6APNGUc3YaKSkMld9TiRQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB5998
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Fri, Dec 18, 2026 at 08:36:11PM +0800, cheng-zhongliang wrote:
+> Adding a VLAN to a bridge port first creates a bridge-wide VLAN
+> context. Adding the same VLAN to the bridge itself then goes through
+> br_vlan_add_existing(), which installs a local FDB entry for the bridge
+> MAC on that VLAN regardless of the fdb_local_vlan_0 setting.
+> 
+> Skip this FDB insertion when fdb_local_vlan_0 is enabled, as
+> __vlan_add() already does when creating a new bridge VLAN.
+> 
+> Source inspection identified the missing option check in
+> br_vlan_add_existing(). The issue was reproduced on an unmodified
+> kernel by running the following commands in a fresh network namespace.
+> 
+>   ip link add br-fdb address 02:00:00:00:00:01 type bridge \
+>       vlan_filtering 1 vlan_default_pvid 0 fdb_local_vlan_0 1
+>   ip link add dummy-fdb address 02:00:00:00:00:02 type dummy
+>   ip link set dummy-fdb master br-fdb
+>   bridge vlan add dev dummy-fdb vid 100
+>   bridge vlan add dev br-fdb vid 100 self
+>   bridge fdb show dev br-fdb
+> 
+> Tested both builds on the same net baseline in QEMU. The original
+> kernel showed local FDB entries for the bridge MAC on VLANs 0 and 100.
+> With the fix, only the VLAN 0 entry remained. The new forwarding
+> selftest failed on the original kernel due to the extra VLAN 2 entry
+> and passed on the patched kernel.
+> 
+> Fixes: a29aba64e022 ("net: bridge: BROPT_FDB_LOCAL_VLAN_0: Skip local FDBs on VLAN creation")
+> Signed-off-by: cheng-zhongliang <codelogic@163.com>
 
-Low priority / nit picks for your consideration:
+The diff LGTM, but this is not a regression. br_vlan_add_existing()
+never honored fdb_local_vlan_0. Please target net-next and drop the
+Fixes tag. Note that net-next is currently closed, so please repost once
+it reopens:
 
-- [Low] When a controller reports more than 64 VLAN filters, the new
-  clamp in ncsi_rsp_handler_gc() (net/ncsi/ncsi-rsp.c:826-843) sets…
+https://netdev.bots.linux.dev/net-next.html
 
-Pre-existing issues:
-- [Medium] ncsi_rsp_handler_gc() (net/ncsi/ncsi-rsp.c) stores each new
-  allocation directly into nc->mac_filter.addrs (line 818) and…
-- [Medium] Each time ncsi_rsp_handler_gc() (net/ncsi/ncsi-rsp.c) runs, it
-  stores new kzalloc() buffers in nc->mac_filter.addrs (line 818) and…
-- [Medium] ncsi_rsp_handler_gc() (net/ncsi/ncsi-rsp.c:818-843) sets
-  nc->vlan_filter.vids, then bitmap = U64_MAX, then n_vids = vlan_cnt,…
+Please also trim the commit message. How the issue was found and tested
+can go below the '---' line. Instead, please describe the user-visible
+impact. Besides the redundant entry, br_fdb_change_mac_address() does
+not update per-VLAN entries when the option is enabled, so after a
+bridge MAC change a local entry for the old MAC stays on the VLAN, and
+it is not removed when the VLAN is deleted from the bridge either.
 
---
-
-net/ncsi: bound filter indices by the bitmap width
-
-This commit limits the VLAN filter count from Get Capabilities to the
-64-bit width of the vlan_filter bitmap and logs a warning when it does.
-It also makes the Set MAC Address response handler reject indices past
-the mac_filter bitmap width. Both changes stop bitmap operations from
-flipping bits in the table pointer that follows the bitmap.
-
-Closes: https://lore.kernel.org/r/179717027905.3136.17962750747770288452@kernel.org
-
-> diff --git a/net/ncsi/ncsi-rsp.c b/net/ncsi/ncsi-rsp.c
-> index 3187513d62e15..3e410ba6864a7 100644
-> --- a/net/ncsi/ncsi-rsp.c
-> +++ b/net/ncsi/ncsi-rsp.c
-
-[ ... ]
-
-> @@ -820,15 +822,25 @@ static int ncsi_rsp_handler_gc(struct ncsi_request *nr)
->  	nc->mac_filter.n_mc = rsp->mc_cnt;
->  	nc->mac_filter.n_mixed = rsp->mixed_cnt;
->  
-> +	/* One u64 bitmap tracks the VLAN filters; DSP0222 allows 15 */
-> +	vlan_cnt = rsp->vlan_cnt;
-> +	if (vlan_cnt > BITS_PER_TYPE(nc->vlan_filter.bitmap)) {
-> +		netdev_warn(ndp->ndev.dev,
-> +			    "NCSI: Channel %u reports %u VLAN filters, using %zu\n",
-> +			    nc->id, vlan_cnt,
-> +			    BITS_PER_TYPE(nc->vlan_filter.bitmap));
-> +		vlan_cnt = BITS_PER_TYPE(nc->vlan_filter.bitmap);
-> +	}
-
-[Severity: Low]
-When a controller reports more than 64 VLAN filters, n_vids becomes 64
-and bitmap is U64_MAX. The first configuration state then only clears
-selectors 1 to 64:
-
-net/ncsi/ncsi-manage.c:clear_one_vid() {
-    ...
-	index = find_first_bit(bitmap, ncf->n_vids);
-	if (index >= ncf->n_vids) {
-		spin_unlock_irqrestore(&nc->lock, flags);
-		return -1;
-	}
-    ...
-}
-
-What happens to NC filter entries 65 and above that are already
-programmed? They could come from firmware defaults, an earlier boot
-stage, or raw netlink Set VLAN Filter commands. No Set VLAN Filter
-disable is sent for them.
-
-When VIDs are registered, ncsi_configure_channel() then sends Enable
-VLAN:
-
-	nca.type = NCSI_PKT_CMD_EV;
-	nca.bytes[3] = NCSI_CAP_VLAN_NO;
-
-Would this enable filtering while those untracked entries are still
-active, so tagged traffic that matches them keeps reaching the BMC?
-
-This only affects controllers outside DSP0222. Could the clear phase
-send a disable for every selector up to rsp->vlan_cnt? If not, could the
-warning say that the extra hardware filters are left as they are? Right
-now it only says "using %zu".
-
-> +
->  	nc->vlan_filter.vids = kzalloc_objs(*nc->vlan_filter.vids,
-> -					    rsp->vlan_cnt, GFP_ATOMIC);
-> +					    vlan_cnt, GFP_ATOMIC);
->  	if (!nc->vlan_filter.vids)
->  		return -ENOMEM;
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch. What
-happens if this GFP_ATOMIC allocation fails when ncsi_rsp_handler_gc()
-runs a second time on a channel that is already set up?
-
-nc->vlan_filter.vids is then NULL, but n_vids and bitmap (U64_MAX from
-the first run) keep their old values. The same happens to
-nc->mac_filter.addrs a few lines above, where n_uc, n_mc and n_mixed
-keep their old values:
-
-	nc->mac_filter.addrs = kzalloc(size, GFP_ATOMIC);
-	if (!nc->mac_filter.addrs)
-		return -ENOMEM;
-
-Later users check indices only against those stale counts, then write
-through the table. For example, ncsi_rsp_handler_svf():
-
-	if (cmd->index == 0 || cmd->index > ncf->n_vids)
-		return -ERANGE;
-	...
-		ncf->vids[cmd->index - 1] = ntohs(cmd->vlan);
-
-and clear_one_vid():
-
-	index = find_first_bit(bitmap, ncf->n_vids);
-	...
-	vid = ncf->vids[index];
-	clear_bit(index, bitmap);
-	ncf->vids[index] = 0;
-
-ncsi_rsp_handler_sma() and set_one_vid() do the same with addrs and
-vids. Of these accessors, only ncsi_rsp_handler_gp() checks for a NULL
-addrs or vids.
-
-Can this end in a write through a NULL pointer from the rx softirq or
-from the NCSI work item?
-
-There are two ways the handler can run again. ncsi_rcv_rsp() picks the
-handler from hdr->type and the request from hdr->id only, so a GC-type
-response matched to any outstanding request runs it. A Get Capabilities
-sent with NCSI_CMD_SEND_CMD over netlink also reaches nrh->handler(nr).
-
-Would it help to allocate into local variables and update the channel
-only after both allocations succeed?
-
-[Severity: Medium]
-This is also a pre-existing issue and not something this patch
-introduced. Does a repeated Get Capabilities response leak the old
-nc->vlan_filter.vids and nc->mac_filter.addrs tables?
-
-Both pointers are overwritten without a kfree(). The only place they are
-freed is ncsi_remove_channel(), which frees only the current pointers:
-
-	kfree(nc->mac_filter.addrs);
-	kfree(nc->vlan_filter.vids);
-
-A CAP_NET_ADMIN user can send Get Capabilities at any time through
-ncsi_send_cmd_nl(), which sets nca.type = hdr->type. A controller can
-also answer any outstanding request with a GC-type response, because
-ncsi_validate_rsp_pkt() does not compare types.
-
-Each extra response leaks up to 255 * ETH_ALEN bytes plus the VLAN
-table, and the memory stays lost until the channel is removed.
-
->  	/* Set VLAN filters active so they are cleared in the first
->  	 * configuration state
->  	 */
->  	nc->vlan_filter.bitmap = U64_MAX;
-> -	nc->vlan_filter.n_vids = rsp->vlan_cnt;
-> +	nc->vlan_filter.n_vids = vlan_cnt;
-
-[Severity: Medium]
-This is a pre-existing issue as well. ncsi_rsp_handler_gc() sets vids,
-bitmap and n_vids (and addrs and the MAC counts) from the rx softirq
-without taking nc->lock. clear_one_vid(), set_one_vid() and the SVF and
-SMA handlers all access these fields under
-spin_lock_irqsave(&nc->lock).
-
-Suppose a second GC runs while the NCSI work item is in clear_one_vid()
-on another CPU, and the controller now reports fewer VLAN filters than
-before. Can the reader see the new, smaller vids array together with the
-old n_vids and bitmap?
-
-CPU0 (work item)                    CPU1 (rx softirq)
-clear_one_vid()
-  spin_lock_irqsave(&nc->lock)
-  index = find_first_bit(bitmap,
-                         ncf->n_vids)
-                                    ncsi_rsp_handler_gc()
-                                      nc->vlan_filter.vids = <new, smaller>
-  vid = ncf->vids[index]
-  ncf->vids[index] = 0
-                                      nc->vlan_filter.n_vids = vlan_cnt
-
-Would this write past the end of the new vids allocation? On weakly
-ordered BMC CPUs, these stores can also become visible out of order.
-
-Should the GC handler update these fields under nc->lock?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216191048.1672042-1-aambrozewicz%40nvidia.com
+pw-bot: cr
