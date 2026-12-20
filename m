@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727541;
-	b=qcnRQhDZus4sZKu+S51//yI++EiqrXr8SbOGVxwpxgF/SdN0Gez7VMJ77gOL+TXnIP18
-	 deuS1V5rinLk/3Use9FyhsGOkRv/qztMWvm8xLIBOhNXZXW3Vys0o74VrxmesF5s7QgSJ
-	 EllsXSVii6kstQSqG/Mg4bmnfRmhN6q17yZq3qdMm0/1i6wJHey8/hYgbvakxGP4Z1vNE
-	 0owUJl+Cus9VgZsoNWEw8YQ9QZY9R/v+zMoAj4dovpwI3HM2gj/RwPmliYikLg6voLwPB
-	 jRn1rYdBTvXIIQIfzPkC1fhpFMCEP3ctrkJQe9hBlIcc52KGIKhE5Fgjde2hI+66IKA==
+	t=1797727542;
+	b=mKjwLMhQDEJ1rtCO7rgvMQTzjp7EPbuyfR5gcqgjH8Ert7WsGOVQ9ZpByo73iamyJlVq
+	 gccLoRrZSy6CrF0Y1mAsI4HqTymkDxuu/n783Dpj1eZ1lNWTDsh9olMSHLtfbCXq4sJeJ
+	 QKf7laDC5VTKQl+uy2sRyGGnhW/+W7CjNMHjXrrUt9PxtvglvvaeBf5NLuK0Mbenkw8BP
+	 O/8Xhy2Juhg5YIerIsTukfvvkT2IHM9FLmTiEIQ+DMD4PA74v9VK5Zwlb0N+FDyU6cTaw
+	 UyGze/NEVo0Gi0Y1Z/tJW95rySSusniezm2crPKJqj5W4RKDH1v9weCmWaOl5sjEdzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727541;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727542;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=+3k8nKEzu/V0gz/+TZa7ofqlbDBgV/Pr6h1y0+XvLeI=;
-	b=xVslu3mmrb7boYgOFP0fsPJ4l36YqlrN9b8LF2TYaNrBsXbSV/ulFewcO1tqNGA1gr4A
-	 zoRXP2/5lPicPIx7hYbFtoPVMAi8wJb7OmizUTEA0umeWpkIFqaVpwiwI8kfjGNmUAsqe
-	 OhnyEnrr6JF4UHp55lUSrlwhgB3BgnN0FK3HvtFH99Vx9NPzAqNW2X8F3zAoh9iPudbJE
-	 FTrVl66jV8QuUSyfxcBd8omTjFFIyqhhPOezUJP5j6h74O3dmAoTbbWvFlBEQ3ISF3OJ4
-	 bqpCouu2+jxLx7dcQAsWARiohyvRZQ8ng4K7MLqzfyneKiMlS2bQKN/yCJfARE3n/6Q==
+	bh=WreaG26xZROn2grE8vtrWcxhC4bBuSNKseSpvgTCOcA=;
+	b=F06v3UaaiTUai1pBTIFmLDOCprY4EBwLziizX1zPQNvGyFc0rCeyx0Whso1ZI31G5dMR
+	 WCBc+aBBp/Ec2HAEMZiCWMuFjKl7vWYd+8xL1loovxye+VwpYJN+XLGGX1dkoiZlcY0RO
+	 3WYV6tGliDSaHlU/m9IgM6eYZUjXJsT9ry73aFwuoVLu/Vi0A4Z1MdPe8zV770AskBK4Y
+	 2/rnfyeFoJsRxMUl1N2dkOEOPsUFgYdt+uvY8GFCVFVJBwNXyGKj2WatcEMHp3LrhGB6y
+	 913oz7Rp5HcsgzYGlmpKac000iLxGgy/1OKeH2Nmi7OnSLgPkgmR0w1Hwg4cgWkwF0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkV7YN2z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bk+JIC6N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D0E606A338
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:45:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1685606A337
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:45:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkV7YN2z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FB191F000D9;
-	Sun, 20 Dec 2026 00:45:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bk+JIC6N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDE161F000DA;
+	Sun, 20 Dec 2026 00:45:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727541;
-	bh=+3k8nKEzu/V0gz/+TZa7ofqlbDBgV/Pr6h1y0+XvLeI=;
+	s=k20260515; t=1797727542;
+	bh=WreaG26xZROn2grE8vtrWcxhC4bBuSNKseSpvgTCOcA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IkV7YN2zh+6hAUmVMkGCa+syxFjvbAF4hgd/EkNiDOZDe6uJsl8Yb5A00z/LUjM7y
-	 d4MCCCMww5GB+pj5mZ6EGxjFwqEt4rW4ysq91ZMScOSlaYWR/OJWKmY1sZfaE17r2c
-	 MCxlSg0QsFOGqJ0wmOqxgFuNOIBYLcyIV/O1gQWFIX3G9aqKXs2/TgsN5If4o+t26U
-	 edc0+XGXal4qQCUTGQclVsbuwwWP9jrnFguSlr/r7JEAR52Y/La8NZWbglP8xGLWEa
-	 F0UMMrRqaJgdOkTQpYY3IwbufPAsqeXadvhbKxUhdxPQ2vbK/6VgnGegqeBAyZ4iCN
-	 l+QpIQN5OI1gQ==
-Subject: Re: [PATCH net-next v5 4/7] net: phy: broadcom: Wire-up cable tests
- for BCM54210E
+	b=bk+JIC6NgWv+uG8XFnx8HFerP6ZlGmKGI6qAj8gu5QJGRum/d7Kbg8wMZyZCsFjoj
+	 0ZUsfSwnDb7rP3odcZvcLx4ALLAIgo/KMn7Mh2ezqiNRN0wW8K5dEwbHdkhmOP5y5L
+	 OKGmIv3KdhtJ+lg1dEdw0wdjbTReOjtuIZVsvv9r3thFIhuDYQ6bkM1nP+LIRIwKvZ
+	 iQpj6mBLmD0zEa1HyGsq9X+qFB+6v0WyyFPQiLyvtcnU2DMx/0ty+wMGh4/OQlp/Ho
+	 Scz1Z3uVYmx07hgGmy2sdAqDB5a6v2a5tKhojBxCtuLtdXoa3Rvk3SjE5cW563XSLq
+	 utdDrFlLAWxBQ==
+Subject: Re: [PATCH net-next v5 5/7] net: phy: broadcom: Use struct
+ bcm54xx_phy_priv for BCM54616S
 From: netdev-bot+sashiko@kernel.org
 To: florian.fainelli@broadcom.com
 Cc: netdev@vger.kernel.org, nb@tipi-net.de,
@@ -49,10 +49,10 @@ Cc: netdev@vger.kernel.org, nb@tipi-net.de,
  linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, richardcochran@gmail.com,
  michael@walle.cc, jonathan.lemon@gmail.com
-Date: Sun, 20 Dec 2026 00:45:40 +0000
-Message-ID: <179772754007.3147.614798873855080078@kernel.org>
-In-Reply-To: <20261217173525.2300801-5-florian.fainelli@broadcom.com>
-References: <20261217173525.2300801-5-florian.fainelli@broadcom.com>
+Date: Sun, 20 Dec 2026 00:45:41 +0000
+Message-ID: <179772754142.3147.11992714315022507744@kernel.org>
+In-Reply-To: <20261217173525.2300801-6-florian.fainelli@broadcom.com>
+References: <20261217173525.2300801-6-florian.fainelli@broadcom.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,10 +66,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 3 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,107 +77,173 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] When bcm_phy_cable_test_start() fails, the undo path in
-  bcm54xx_cable_test_start() (drivers/net/phy/broadcom.c) runs its steps…
+- [Medium] The commit message names the wrong mechanism, and the Fixes:
+  tag points at the wrong commit.
+- [Medium] bcm54616s_probe() (broadcom.c:826) now runs the whole
+  bcm54xx_phy_probe(), not just an allocation.
+- [Medium] The wakeup source registered by bcm54xx_phy_probe() is leaked
+  on bcm54616s_probe()'s new error paths, and the device cannot be…
 
 --
 
-net: phy: broadcom: Wire-up cable tests for BCM54210E
+net: phy: broadcom: Use struct bcm54xx_phy_priv for BCM54616S
 
-This commit enables cable diagnostics on the BCM54210E PHY. Auto power-down
-is turned off while the test runs, because the ECD run never finishes on an
-open cable when it is on. Once the test is done, auto power-down and the
-PHY_BRCM_EN_MASTER_MODE forced master bits in MII_CTRL1000 are restored.
+This commit drops the 1-byte struct bcm54616s_phy_priv and moves
+mode_1000bx_en into struct bcm54xx_phy_priv. bcm54616s_probe() now calls
+bcm54xx_phy_probe(), so phydev->priv has the layout that the shared bcm54xx
+callbacks expect.
+
+> bcm54616s_probe() stores a struct bcm54616s_phy_priv, which only holds
+> a single bool, in phydev->priv. The BCM54616S driver entry however also
+> uses callbacks shared with the other bcm54xx PHYs, such as
+> bcm54xx_get_stats() and bcm54xx_config_init(), which cast phydev->priv
+> to struct bcm54xx_phy_priv and read members like stats and ptp that lie
+> past the end of the allocation.
+
+[ ... ]
+
+> Fixes: 5a32fcdb1e68 ("net: phy: broadcom: Add statistics for all Gigabit PHYs")
+
+[Severity: Medium]
+Is the reference to bcm54xx_get_stats() accurate? The BCM54616S entry in
+broadcom_drivers[] has no .get_stats, .get_sset_count or .get_strings:
+
+	PHY_ID_MATCH_MODEL(PHY_ID_BCM54616S),
+	.name		= "Broadcom BCM54616S",
+	/* PHY_GBIT_FEATURES */
+	.soft_reset     = genphy_soft_reset,
+	.config_init	= bcm54xx_config_init,
+	.config_aneg	= bcm54616s_config_aneg,
+	.config_intr	= bcm_phy_config_intr,
+	.handle_interrupt = bcm_phy_handle_interrupt,
+	.read_status	= bcm54616s_read_status,
+	.probe		= bcm54616s_probe,
+	...
+
+None of these callbacks appear to read priv->stats. The out-of-bounds read
+seems to come from bcm54xx_config_init() calling bcm54xx_ptp_config_init()
+unconditionally:
+
+bcm54xx_config_init()
+  bcm54xx_ptp_config_init()
+    struct bcm54xx_phy_priv *priv = phydev->priv;
+    if (priv->ptp)
+
+Should the Fixes: tag point at 15acf89e1286 ("net: phy: broadcom: Add
+Broadcom PTP hooks to bcm-phy-lib") instead? The commit message of
+5a32fcdb1e68 says BCM54616S was left out of the statistics support:
+
+    the BCM54616S would require some switching between the coper and fiber
+    modes to fetch the appropriate statistics which is not supported yet.
+
+The unconditional priv->ptp read in config_init was added by 15acf89e1286.
+Kernels that contain 5a32fcdb1e68 but not 15acf89e1286 do not have the
+out-of-bounds read, but the current tag would still pull this patch into
+them.
 
 > diff --git a/drivers/net/phy/broadcom.c b/drivers/net/phy/broadcom.c
-> index 9085b72e322f4..195b44183ee6f 100644
+> index 195b44183ee6f..c7e5e5d277c49 100644
 > --- a/drivers/net/phy/broadcom.c
 > +++ b/drivers/net/phy/broadcom.c
 
 [ ... ]
 
-> @@ -1469,6 +1477,55 @@ static int bcm54xx_disable_autonomous_eee(struct phy_device *phydev)
->  				  BCM54XX_MII_BUF_CNTL0_AUTOGREEEN_EN, 0);
+> @@ -814,20 +815,19 @@ static int bcm54811_config_aneg(struct phy_device *phydev)
+>  	return bcm5481x_config_delay_swap(phydev);
 >  }
 >  
-> +static int bcm54xx_cable_test_start(struct phy_device *phydev)
-> +{
+> -struct bcm54616s_phy_priv {
+> -	bool mode_1000bx_en;
+> -};
+> +static int bcm54xx_phy_probe(struct phy_device *phydev);
+>  
+>  static int bcm54616s_probe(struct phy_device *phydev)
+>  {
+> -	struct bcm54616s_phy_priv *priv;
+> -	int val;
+> +	struct bcm54xx_phy_priv *priv;
 > +	int val, ret;
-> +
-> +	/* The ECD run never finishes on a line without energy while auto
-> +	 * power-down is enabled.
-> +	 */
-> +	val = bcm_phy_read_shadow(phydev, BCM54XX_SHD_APD);
-> +	if (val < 0)
-> +		return val;
-> +
-> +	ret = bcm_phy_write_shadow(phydev, BCM54XX_SHD_APD,
-> +				   val & ~BCM54XX_SHD_APD_EN);
-> +	if (ret < 0)
+>  
+> -	priv = devm_kzalloc_obj(&phydev->mdio.dev, *priv);
+> -	if (!priv)
+> -		return -ENOMEM;
+> +	/* The shared bcm54xx callbacks expect a struct bcm54xx_phy_priv */
+> +	ret = bcm54xx_phy_probe(phydev);
+> +	if (ret)
 > +		return ret;
-> +
-> +	ret = bcm_phy_cable_test_start(phydev);
-> +	if (ret < 0) {
-> +		/* phylib does not reprogram the PHY when cable_test_start()
-> +		 * fails, undo what the cable test start may have changed:
-> +		 * BMCR, MII_ADVERTISE and MII_CTRL1000, then auto power-down
-> +		 * and the forced master mode.
-> +		 */
-> +		genphy_config_aneg(phydev);
-> +		bcm54xx_adjust_rxrefclk(phydev);
-> +		bcm54210e_apply_master_mode(phydev);
 
 [Severity: Medium]
-Should the restore order be reversed in this error path?
+bcm54xx_phy_probe() does more than allocate the private struct. It ends
+with:
 
-_bcm_phy_cable_test_start() in bcm-phy-lib.c clears the advertisement
-registers before any step that can fail:
+	if (!bcm54xx_phy_can_wakeup(phydev))
+		return 0;
 
-    phy_write(phydev, MII_BMCR, BMCR_ANENABLE);
-    phy_write(phydev, MII_ADVERTISE, ADVERTISE_CSMA);
-    phy_write(phydev, MII_CTRL1000, 0);
+	return device_init_wakeup(&phydev->mdio.dev, true);
 
-If __bcm_phy_cable_test_init() or __bcm_phy_modify_exp() then fails, the
-first call here is genphy_config_aneg(). In
-__genphy_config_aneg()->genphy_config_advert(), the advertisement no longer
-matches what the test wrote, so it reports a change, and
-genphy_check_and_restart_aneg() restarts autonegotiation.
+This means a BCM54616S with a valid PHY interrupt or a "wakeup" GPIO is now
+marked wakeup-capable and wakeup-enabled. The BCM54616S entry has no
+.get_wol, .set_wol, .suspend or .resume. bcm54xx_set_wakeup_irq() is
+therefore never reached, and nothing arms a wake source in hardware.
 
-CTL1000_AS_MASTER | CTL1000_ENABLE_MASTER are only ORed back into
-MII_CTRL1000 by bcm54210e_apply_master_mode() after that restart.
+Does this change how the PHY core handles this PHY? phy_may_wakeup() now
+returns device_may_wakeup(), which is true. Before this patch it fell back
+to phy_drv_wol_enabled(), which was false without .get_wol. So in
+phy_suspend():
 
-phy_start_cable_test() deals with the failure like this:
+	phydev->wol_enabled = phy_may_wakeup(phydev) ||
+			      (netdev && netdev->ethtool->wol_enabled);
+	/* If the device has WOL enabled, we cannot suspend the PHY */
+	if (phydev->wol_enabled && !(phydrv->flags & PHY_ALWAYS_CALL_SUSPEND))
+		return -EBUSY;
 
-    err = phydev->drv->cable_test_start(phydev);
-    if (err) {
-        netif_testing_off(dev);
-        phy_link_up(phydev);
-        goto out_free;
-    }
+this now sets wol_enabled and returns -EBUSY where it used to return 0.
 
-It does not call phy_init_hw() or _phy_start_aneg(), so nothing restarts
-aneg once the master bits are back.
+phylink_phy_supports_wol() would also report this PHY as WoL-capable. For
+MACs with wol_phy_speed_ctrl and no MAC WoL, phylink_phy_pm_speed_ctrl()
+becomes true. phylink_suspend() then calls phylink_speed_down() for a PHY
+that cannot wake the system. The PM core's wakeup_path propagation could
+also keep parent power domains on during system suspend.
 
-On every other path the master bits are set before aneg restarts:
-config_init before config_aneg, the get_status success path before
-_phy_start_aneg() from PHY_UP, and the abort path through phy_init_hw().
+The commit message only describes the private struct layout. Is the wakeup
+setup meant to apply to BCM54616S as well?
 
-On BCM53573 boards, where bgmac-bcma.c sets PHY_BRCM_EN_MASTER_MODE for the
-BCM54210E, could the negotiation started here run without forced master?
-Whether that happens depends on whether the PHY applies a CTRL1000 write
-made shortly after an aneg restart.
+>  
+> -	phydev->priv = priv;
+> +	priv = phydev->priv;
+>  
+>  	val = bcm_phy_read_shadow(phydev, BCM54XX_SHD_MODE);
+>  	if (val < 0)
 
-This error path is still the same at the end of the series. The later
-commit "net: phy: broadcom: Recover BCM54210E from aborted cable tests"
-only adds a return ret.
+[Severity: Medium]
+Can this leak the wakeup source registered by bcm54xx_phy_probe()?
+device_init_wakeup(&phydev->mdio.dev, true) is not devm-managed. After it
+succeeds, bcm54616s_probe() can still fail here, and again on the second
+shadow read:
 
-Would it make sense to call bcm54xx_adjust_rxrefclk() and
-bcm54210e_apply_master_mode() before genphy_config_aneg()?
+		val = bcm_phy_read_shadow(phydev, BCM54616S_SHD_100FX_CTRL);
+		if (val < 0)
+			return val;
 
-> +	}
-> +
-> +	return ret;
-> +}
+With "net: phy: broadcom: Propagate shadow register read errors" from
+earlier in this series, both reads return the MDIO error. Neither path
+calls device_init_wakeup(dev, false). The BCM54616S entry has no .remove,
+and device_unbind_cleanup() does not touch the wakeup state.
+
+On the next probe of the same device (sysfs bind, module reload, or a
+deferred retry), device_wakeup_attach() finds the old source:
+
+	if (dev->power.wakeup) {
+		spin_unlock_irq(&dev->power.lock);
+		return -EEXIST;
+	}
+
+bcm54xx_phy_probe() then returns -EEXIST, so the PHY cannot probe again
+until reboot. device_may_wakeup() also stays true while no driver is bound.
+
+The same leak applies to later error paths in phy_probe() and to
+unbind/rebind. Other bcm54xx entries already have that problem, but this
+change newly exposes BCM54616S to it.
 
 [ ... ]
 
