@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797774956;
-	b=meiUXAvSmoK66Q/m2GryXsKPLTyUCuPNGdn9j6LtWAf2obFzpHMV1lIlTT6UBnz3PeeU
-	 CnzbA9aX7lZIBtMHXta0vHnZ3eu/u/QLW9rcF0O4wtsmiaUvU0u3IPs7TD86B9tDo7mYe
-	 W6Nq4k6kcmRqFiKk8n7N+mQ2NXDro4kDjzS+VCtgB6cCksR+aZO4TXlDDEXLj0BDPRvht
-	 laDetpgbIe670m3g/EEFfvbhEkzHkx+hkOm5aOgHQzRHpCYnXAE/MRvpfp391Pqi9Dq1G
-	 mScUciGpoHbZGDc2Ls2tTo9v6NrhaEuSLlYvXr1R9PQ7cCC8NxqnicF5T8iHWg2pM/A==
+	t=1797774982;
+	b=XZ+xFiqaUhZBaAHrwy+bqcdPGjOjDRiJzSiyoZg5lFt51CHzmYvpF8oB6wj02XVTSJf/
+	 MJbrmfOMcVylgl8WkMhJoBTTOab7hZP0BQM7oUfsJw+sS7LsVEw/GAy7UaVi1nP+F3Ond
+	 UEnmo8sLrlkCZIcImFnMM1Zez7vALqX1ABKfIV4ud17OzJxhX/AMoE+DaM6EYt4gNDXWw
+	 mtycUWUd/yhceoJ7jJN+XbXijCEb1V+pEI+bg5h+7UGdeF2dli963N/DfvTZj/gmi2nUW
+	 RBvhTNeuxOr7FQ9fNsVVfballCv+Cg6uoDXd9RuEDQ06/Y2rFed/zSU7Su+YoUWqu9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797774982;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=U+HXpHLMiX+M8jubDvACWQa22SEIBSKQeWcN2l2Be0I=;
-	b=rfjozYLAJgjOBshQ4BsVcSL8+RYeLvh7kfsMufkY0F1ZT+H6VTtP0j5D1nKZMOxBHkBt
-	 VpxfU0he4HxnXc88tMepOktqSfTMJ9FW3YcjC5tG0bEFgj8JlyM+I3UNQTtKwbaKsvoV/
-	 koipdBbZ7xPeuF+JOvbGpweY6jJIArnkZVySM9lWn97ZLjYG1YDzRKkgoj+5J+UguEefX
-	 NF8ee47tjl8uYv0WI6jxRDmwzKazlhPZHl7AnfqXmYUI6DlZFQ1oddnAT/iQhk+/Ppxfk
-	 LEYIm0MmAX0q/2+VR0hrwm/PkHL9Wc/8xhUDL4tX9pfpuj97HPtCZPUFV5QnJ363nFg==
+	bh=JXEXfltHVNYtqduewEaUoMbQfOF9vhINF/pDrna2iB0=;
+	b=J3RnypOZnUWayW8dvME8KuvJCJAOtB3IfmJZL71zPsTfSQfBkI4Keo/b9NbGFrC1PYIS
+	 prBFxmC2flYBlGPWJkCttP4lLt4Tu7+/2bXYRoot5tlfotGx1n8MVvf1Az0SVp8rGglA3
+	 xcxX6k5hqhLUWurbe5aSNSYVtXRTiSCQBsEJuOFKvngqR1B0kZ/TEkzi1r2fyGyMXjS7O
+	 R3lWa4TgZvlKngig6vXj1zno5opZdVPFqaXTAGiVoOB2opRqZS6dHsWLHKHz+B4FZNu5f
+	 sLlBL+JbaMny80/JMY3YDLoMaIpwcERO0Xe72e+iv0JAyOOmi+BGiF0c72geC7kV1IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="qD/ciuDg";
-	arc=none smtp.remote-ip=95.215.58.134
-Received: from mta1.migadu.com (out-134.mta1.migadu.com [95.215.58.134])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TIIhy47S;
+	arc=none smtp.remote-ip=95.215.58.144
+Received: from mta1.migadu.com (out-144.mta1.migadu.com [95.215.58.144])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8032606A31A
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 13:55:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8032606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F04606A31A
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 13:56:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85F04606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qD/ciuDg
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TIIhy47S
 X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=kLbn0skO39hI1+4Hz/xCPE6YWSK/mha3GQtq71I3I90=;
+DKIM-Signature: a=rsa-sha256; bh=zcXf7fIJxTCd82B56DzNZ1Q6UQvu3tEhIHWVhejpQVU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797774953; v=1; x=1798379753;
- b=qD/ciuDgWJKCiNRrsBGV+N6mX0Vzu6COUNdhnTlH488iVHtXX4rJnP/+oaq5MHbD/LhxM/+b
- o0LfCjuSjGAIoOFiIUcFiGf3pTQyaGaJP1jor60uipvRubu/PfSDCgipR2ql8AEjs/22iZyAXsZ
- wG7HBvA8wdxKJyw0vPcL5Igk=
+ t=1797774979; v=1; x=1798379779;
+ b=TIIhy47Soq2l13aowvS2Y2qHf3w8Xpobl5dBWBksbT3TSJ/zVJkzHn0LZNW3LWPnpV95z/J/
+ QOTSGioOvxLL7+nWfKBTjUFbVGuswPejCYXBgNDrMC5Z+4pfyOa3RMH801VEdvBU8Luy58mIq+l
+ /TalwSnDDF4DtZAEPokMV/B0=
 X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b0c1a1bdfdc23725;
-	Sun, 20 Dec 2026 13:55:53 +0000
-X-Mizu-Trace-ID: b0c1a1bdfdc23725
+Received: by smtp.migadu.com with ESMTPS id af08f6573cb2cfa4;
+	Sun, 20 Dec 2026 13:56:19 +0000
+X-Mizu-Trace-ID: af08f6573cb2cfa4
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <d3d0a909-cd3c-4254-87e5-0aa415bb7ff5@linux.dev>
-Date: Sun, 20 Dec 2026 13:55:50 +0000
+Message-ID: <eb1a318b-a955-42fd-8ab6-c0e345ebd6b7@linux.dev>
+Date: Sun, 20 Dec 2026 13:56:18 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,82 +59,42 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v7 RESEND 1/2] ptp: serialize sysfs enable requests
- with ioctl paths
+Subject: Re: [PATCH net v7 RESEND 2/2] ptp: shut down enabled unassigned EXTTS
+ channels on unregister
 To: Ahmad Byagowi <ahmadexp@gmail.com>, netdev@vger.kernel.org
 Cc: willemb@google.com, horms@kernel.org, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, richardcochran@gmail.com
+ pabeni@redhat.com, richardcochran@gmail.com, rmk+kernel@armlinux.org.uk,
+ vladimir.oltean@nxp.com
 References: <timecard-ptp-core-v7-resend-0-6bad78c9-ahmadexp@gmail.com>
- <timecard-ptp-core-v7-resend-1-6bad78c9-ahmadexp@gmail.com>
+ <timecard-ptp-core-v7-resend-2-6bad78c9-ahmadexp@gmail.com>
 Content-Language: en-US
 From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <timecard-ptp-core-v7-resend-1-6bad78c9-ahmadexp@gmail.com>
+In-Reply-To: <timecard-ptp-core-v7-resend-2-6bad78c9-ahmadexp@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 19/12/2026 08:20, Ahmad Byagowi wrote:
-> Drivers may call ptp_find_pin() from their enable callback; that helper
-> requires the caller to hold pincfg_mux. The ioctl paths hold the lock,
-> but the EXTTS, PPS and periodic-output sysfs stores do not.
+> EXTTS requests can enable a channel without an assigned pin. The
+> unregister path only disables assigned EXTTS pins, so an enabled
+> unassigned channel can remain armed when resources are released.
 > 
-> Take pincfg_mux around the three sysfs callbacks. Leave existing
-> validation, permission checks and callback error handling unchanged.
-> Return -ERESTARTSYS if lock acquisition is interrupted.
+> Track successful ioctl and sysfs enables under pincfg_mux. Clear the
+> bit on successful disable, including when changing a pin assignment.
+> On unregister keep the existing assigned-pin cleanup and send one
+> disable for each tracked channel, before disabling PPS. Do not send
+> requests to unassigned channels that were never enabled. This avoids
+> calling drivers that can change the pin mux on an EXTTS disable.
 > 
-> Developed with coding-assistant support during review and validation.
+> The calls still follow POSIX clock unregister and precede PPS source
+> release. This patch does not change any driver or any pin assignment.
 > 
-> Fixes: 62582a7ee783 ("ptp: Avoid deadlocks in the programmable pin code.")
-> Link: https://lore.kernel.org/r/179579937722.3135.2568812643544816671@kernel.org
+> Developed with coding-assistant support using the v5 and v6 review.
+> 
+> Fixes: a60fc3294a37 ("ptp: rework ptp_clock_unregister() to disable events")
+> Link: https://lore.kernel.org/r/179579937848.3135.14198689317939903929@kernel.org
 > Signed-off-by: Ahmad Byagowi <ahmadexp@gmail.com>
 
-Hi Ahmad,
-
-Looks like you have lost my Rb tag during re-send. Please, keep it next 
-time.
+And in this patch as well...
 
 Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-
-> ---
->   drivers/ptp/ptp_sysfs.c | 9 +++++++++
->   1 file changed, 9 insertions(+)
-> 
-> diff --git a/drivers/ptp/ptp_sysfs.c b/drivers/ptp/ptp_sysfs.c
-> index 8e0e0aa09981..90fdddc1e6a7 100644
-> --- a/drivers/ptp/ptp_sysfs.c
-> +++ b/drivers/ptp/ptp_sysfs.c
-> @@ -60,7 +60,10 @@ static ssize_t extts_enable_store(struct device *dev,
->   	if (req.extts.index >= ops->n_ext_ts)
->   		goto out;
->   
-> +	if (mutex_lock_interruptible(&ptp->pincfg_mux))
-> +		return -ERESTARTSYS;
->   	err = ops->enable(ops, &req, enable ? 1 : 0);
-> +	mutex_unlock(&ptp->pincfg_mux);
->   	if (err)
->   		goto out;
->   
-> @@ -130,7 +133,10 @@ static ssize_t period_store(struct device *dev,
->   		goto out;
->   
->   	enable = req.perout.period.sec || req.perout.period.nsec;
-> +	if (mutex_lock_interruptible(&ptp->pincfg_mux))
-> +		return -ERESTARTSYS;
->   	err = ops->enable(ops, &req, enable);
-> +	mutex_unlock(&ptp->pincfg_mux);
->   	if (err)
->   		goto out;
->   
-> @@ -157,7 +163,10 @@ static ssize_t pps_enable_store(struct device *dev,
->   	if (cnt != 1)
->   		goto out;
->   
-> +	if (mutex_lock_interruptible(&ptp->pincfg_mux))
-> +		return -ERESTARTSYS;
->   	err = ops->enable(ops, &req, enable ? 1 : 0);
-> +	mutex_unlock(&ptp->pincfg_mux);
->   	if (err)
->   		goto out;
->   
-> 
-> base-commit: 4392bb809812ac79449cd0cf1f5e00469ee102d1
