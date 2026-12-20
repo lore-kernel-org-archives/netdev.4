@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727477;
-	b=Yaa39VulzObhRu7rmvaiU6yk0SrP1q4WnfABfbWOGW7gkhJqnQ5ctxvwcP9mYzb39KQo
-	 0OoGEMC4bE1Tc6qoxqxZfxPBHZHcwApQdV1e7/xKZ6BcGK0pMtHg2GepWHwZv2z/A+u6R
-	 8vfk/GZo+sY7gAaghCbXTHGim3sXe2zWbPbrUSDAvyPS6W1fKkXS1C4JFlUoisC6pFVe7
-	 uNqkHfE4pr9wyzEdSrNaEN7FaERqtwk4tQ1SPVFTC/qXBgiP1vWOG3WcX3Onx58y7eJWq
-	 72Iz5wxllJpBe7c72bHDw07wXrh68aw5omDD3JsQclxXfj8mE1YnrpZPYS6SpEz1lmg==
+	t=1797727494;
+	b=NAboiZwIJQIHMTdrolIV6cwUEShGL5w4BqdlytW/0BCVVJkS1aJRXvsdWtctBnFGF0zy
+	 mJKO+KqO9kxtNN2sjWpvDX/KVXjOvU/QjJnPqFIkKZp0ZVUvG1tZZb8+e2a0D6OxCm5mQ
+	 BPSzDdkhyV1igMEJrx68qNDGjTok4LZot4tKpoJnuYT/SSqnCGIp+YAE01qnkEL9ACDCp
+	 8N2o14yZMfwT55XrOBhVYvS3BDz95OxM8cEQFR8wwlMWx4XIjsX6vVB00sMVnTnmRBwRo
+	 6f6RPIZnzK3mcxqIsi+Da2H76X2aXGFwpZBEPJS1dowxvUA/CuOdU1wrztKJKkpFqcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727477;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=WDKAqP86lYyXs8OgliZoQ7IR9xgVA1ivCGs6kf1kBLw=;
-	b=n0z4n7MBLQHSCFPxYFGmTbLtDAFF4w0h6kqwgEXcJnyDgM48oSg9iospK9hcvIDtG6QI
-	 Dkp8N43/EIy5iyordShaJVxgYqvKlNVigCD63NKhoSi8809/KYvbQM7pFjUvPC+4O+a1W
-	 MHxIpsh6Zf3np7v++crad5vJkl0g1NO4ZA/qjo92ycdPFyfDz66y+xVu+NjcV4MgHEYZ1
-	 WToBBpZ9czz4KDt6wVHH/edTKA0A/gO5/5YNmqg/EF+W5LyPhowgXdbTiOYwB21RadBas
-	 GbgDJreTzINVmnwjSXAKlNHuaUevcFZkpUs75TgYqzNAkNSrVKxekl4CxBZAct0usbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727494;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=iyWJxsUjUE4yWTJYD9zKJHi72swem79wqdEcx5r5bFw=;
+	b=alF40hgBrQSwIe74G2ICDRsFQq9EVnTuW36f0lhOqq9Ge9Y2fTJFL8gCqAqK2daTXA71
+	 CDZHfqkaAepWWeIAULbThl1Q34B4qnWzju9PKrBMPChqL84Lt4rYoru6qRtRYaJzUb5Id
+	 xt8JmxDv6y8suTLbBjoHKqt/sqlmyrMa9fQ6mfwm4bqDQj/9IDBriiE+I+hmBDh6IetTc
+	 c1AMCTEUTRQ+giWiuiF5NFvimaEHcpnKaKsqB/574m7ZOaWtCzMj4Qt6MXK1Rnrmr9BZJ
+	 jipVyXWbjfWFm3fJbn2tbm86cYYMuxfrGgTJotabtDVU8UxU4UrrXofTBBz8T94bWqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOJlCqGz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdnKBhN2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2971A606A339;
-	Sun, 20 Dec 2026 00:44:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D4AD606A332;
+	Sun, 20 Dec 2026 00:44:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOJlCqGz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D93B1F000D9;
-	Sun, 20 Dec 2026 00:44:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdnKBhN2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 156931F000D9;
+	Sun, 20 Dec 2026 00:44:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727477;
-	bh=WDKAqP86lYyXs8OgliZoQ7IR9xgVA1ivCGs6kf1kBLw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LOJlCqGz8UHourxtP5PfqWk9DWHPUP3C4WI9XzyItY9O7AGrJathQ+MMPSYAxOQ0N
-	 Fof42D0AyX1HLaYu7Dp8NeLOnQa7/tQJHKQRD2RlveeD2BfJT+q75UMj+kx0fnIqHs
-	 5U/bR3c0dJ9k/DhsaSTA4WuOf7N4t7heGyZ9j51yXrbPvvuGa1G/XkkMD6lTCejrqO
-	 kMG95UsiNZvIjTsefT+OF761ncDA1OLgh+t8yb7LMhTd5txiVQOrqDsAKxS1NgDuDI
-	 4vBmxgpZNJ7HnzwHI8zMxZ0hfOKJwbcaRx6XAiY7cSZ5buS/hWvSOPx/eLsn8YFgpV
-	 lZEE7MzcYff0Q==
-Subject: Re: [PATCH net-next 2/4] ipv6: take the netns of a nexthop-object dst
- from its ops
-From: netdev-bot+sashiko@kernel.org
-To: ralf@mandelbit.com
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, linux-kernel@vger.kernel.org,
- antonio@mandelbit.com, andrea.mayer@uniroma2.it
-Date: Sun, 20 Dec 2026 00:44:35 +0000
-Message-ID: <179772747596.3147.16416756991566887345@kernel.org>
-In-Reply-To: <06beff525a923468fbcb7594b0a0ccfdc14a7c0a.1797513940.git.ralf@mandelbit.com>
-References: <06beff525a923468fbcb7594b0a0ccfdc14a7c0a.1797513940.git.ralf@mandelbit.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797727494;
+	bh=iyWJxsUjUE4yWTJYD9zKJHi72swem79wqdEcx5r5bFw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=hdnKBhN2MZ7OPHAhDLtG8fzXOG19/8J3AiWN4STAtr2jZtJCcnHRB5WtUCDxGqCXo
+	 rj4hZl8fp38EgYARYbSA2bZ8cgFZdA8ZEHDnzdb0NRjZoxqmAVq69S+EdTVAI+wh7Z
+	 k3zUFAaC9J6MGJOMwD/8i8eMvhr0UVFOzJudm3b08pLLM9JET9EABfVHPPU01o9Te+
+	 la8ab+Loq9wjF8+LzqD4A49pApcBUrpaVcFsl/iS0uQ+aI7COnx9q7xIxQb+2erHQM
+	 Ax4bI8NLoNH+PrxwfhG90GHr6nixMHxhCAbgxmuaANRI1GZ5baox2gX/3+kePGAI7Z
+	 nnT4WLqQ7S9ag==
+Date: Sat, 19 Dec 2026 16:44:53 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Mohamed Khalfella <mkhalfella@purestorage.com>
+Cc: Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
+ Leon Romanovsky <leon@kernel.org>, Mark Bloch <mbloch@nvidia.com>, Yael
+ Chemla <ychemla@nvidia.com>, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>
+Subject: Re: [PATCH net-next v2] net/mlx5e: Hash aRFS-steered packets like
+ RSS
+Message-ID: <20261219164453.22b8e669@kernel.org>
+In-Reply-To: <20261218220314.1472481-1-mkhalfella@purestorage.com>
+References: <20261218220314.1472481-1-mkhalfella@purestorage.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,65 +63,20 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Fri, 18 Dec 2026 15:03:14 -0700 Mohamed Khalfella wrote:
+> aRFS rules forward matching packets to the channel's direct TIR. Direct
+> TIRs are created with rx_hash_fn = INVERTED_XOR8 and no hash fields, so
+> the CQE of a steered packet carries no RSS hash. mlx5e then leaves
+> skb->hash unset and the stack computes a software flow hash, which
+> differs from the Toeplitz hash the same flow had on its RSS queue.
 
-Low priority / nit picks for your consideration:
+Unfortunately you posted this late, see the net-next closing
+announcement:
+https://lore.kernel.org/all/20261218131216.75238d79@kernel.org/
 
-- [Low] The patch fixes a user-visible bug in rt6_is_valid()
-  (net/ipv6/route.c), but the commit message has no Fixes: tag.
-
---
-
-ipv6: take the netns of a nexthop-object dst from its ops
-
-rt6_is_valid() now gets the netns for the nexthop-object sernum check
-from dst->ops, using rt6_exception_net(), and no longer reads it from
-dst->dev. This prevents a comparison against init_net's generation when
-dst_dev_put() or rt6_uncached_list_flush_dev() switches dst->dev to
-blackhole_netdev during the check.
-
-> ipv6: take the netns of a nexthop-object dst from its ops
->
-> rt6_is_valid validates a nexthop-object dst by comparing its stored
-> generation (rt->sernum) with the FIB generation of its device's netns
-> (dst_dev_net_rcu(&rt->dst)).
-
-[ ... ]
-
-> Move and reuse rt6_exception_net to get the netns from dst->ops instead.
-> It always returns the netns the dst was allocated and stamped in, and
-> never changes when dst->dev is replaced.
->
-> Signed-off-by: Ralf Lici <ralf@mandelbit.com>
-
-[Severity: Low]
-Should this have a Fixes: tag?
-
-The commit message describes packets being dropped, a bug users can
-see. The wrong-netns comparison seems to go back to commit 8f34e53b60b3
-("ipv6: Use global sernum for dst validation with nexthop objects"). That
-commit added rt6_is_valid() as:
-
-    return rt6->sernum == rt_genid_ipv6(dev_net(rt6->dst.dev));
-
-The same commit also made rt6_get_pcpu_route() call dst_dev_put() on
-stale per-CPU dsts that other code could still be holding.
-
-The writer side of the race can still be reached with this patch applied.
-fib6_nh_release_dsts() calls dst_dev_put() on per-CPU nexthop dsts, and
-so does the PREEMPT_RT path in rt6_make_pcpu_route().
-
-This also looks like it finishes the change made by bc499d790618 ("ipv6:
-check nexthop-object dsts under RCU and require their route") earlier in
-this cycle. That commit already named the blackhole_netdev genid match,
-but it only added the rt->from check.
-
-Without a Fixes: tag, stable maintainers may not see that kernels with
-8f34e53b60b3 need this fix. If the tag was left out on purpose for a
-net-next series, could the commit message say so?
-
+Please repost in ~3 weeks.
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797513940.git.ralf%40mandelbit.com
+pw-bot: defer
