@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727445;
-	b=oyKqFN0unCnKp6/9GFzWepYGSKL8TEpTC3+51fLDxCpIM8reYYOEivuluHLUOGGYktad
-	 mxlfqbj9UumLYfgysR3lczkO2KO/Aou5wwI+8mEb8ELm9JJYDfOALynSwUaFzb7E+s+N9
-	 jP1V5OfhwSyv60RIVi9teeF6fGKZsVdZxSl5dY+A6gIrhR1MeDuwEdP/M6FiP8kdgyKk6
-	 PQzAKkjRcgKbOuzgKRzSnwwS289u4ZZMrtbTFbPWP3NIupbWZVeU8VMVeWVFVIcq2ixbv
-	 dwE32OT6KtF7A+3rqBTeCizOU3CGOfK316rQ2nTub/Qi0XX9kZzLZ/dQLfp9UBoI6ag==
+	t=1797727446;
+	b=WfIVkGmyBVrCfeTKaodFH15mQsRTiKtl2XJku3aIgB9xylPtpPm2R+jnWHdWrkVJak+h
+	 A/FDq+RcoBaMn5GJXaKInJPmYOYyrHXZ3YJsBGuruXEW0z6UZFjTg7EQmVkTV0nMHyWuM
+	 2J65EIsopK/Wn5uhMeXBaoS/T2x5nA7XZ4q3NC+bSJfzjNnpRZN7bfAq+P4k7O6BApCtI
+	 Dpausqh0xxw+y6B0PmS1rwBo9y3ZVBptDyuahjNJO+3uo6YIEI4GT017w+KkVmsuj6XXh
+	 dWVRf21MrqgQKuSX3xFAw7yW0ekTM4EmP85yTkdQF+aN4aotCrtIvkDJTdc+eY8IZ7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727445;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727446;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=oYFH91gP5pjS/I7pGpR9GT1gKVMYcblpqVecjYCeQz4=;
-	b=Zdkp5+wISE1ZIeX/k0c88p9JVlq4/n8skEXoqBIJh7JNllt1cko34Du2jzPg8gv/gwm0
-	 TBS0dSkQLSWM9VvSsgW7fFoPN6bVcMneDMh1zquQ/ufIyd+BcRQWbBP7H7l+8Nx39Tnap
-	 TL2ZFD9U7eLuyUznbkFbpkZrCUEPZmsqM4h9x4oIz5YTE7RHumbjVU2eXNm3rPwqhcf/n
-	 P2CPkyPPlF1xP6MqP4SGhd+48Ovrg8Aa+mlHSk0dCQd4TZvDfMCMR77lS0gMf352tB64E
-	 23nDHdwgy5yOmG+j7uQpgqtCFSOMmNCVieLw+vbc7+6hB8HN3WbrUiZZVbdDuHs9BDA==
+	bh=bTsOIr+umAPd4yOSJTOIiNA33S5AnOKsJ+k50BZrqYY=;
+	b=uFq/RW7wvudmSpB6fP8c6wdE92y0+Y6muWrvB+fX8tcZH4X81hFoUJzwgvJRLCcNdA2Z
+	 KvhLKQOm0fSKZOmHBY+FJ9Xz1GAjhsA6tOfruldHhBsw5MR+3JotLqVTyAQbU/T4QHnst
+	 OtrHN+ugMFTvVZvy/PxO3Gll8J0hZ74kEXYe3aHRxZrBh0tMlrzQt087paXwbqkiFtuwM
+	 oXc9xG2XNriFvRugbb6kFqcFJ7Fas8ZdfWARLSUcQsFuMSgzYmlWPXQYs7b7JG2Kz2Ajv
+	 wTTMb9VykLt/hDvjg2wqKv8D35o29bLcKCfEGGSYDLF0+TikdU5muGJZV4Wo85sK2jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z3Uoqq9j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNRnbPpp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 239EB606A332
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:44:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79CE1606A33B
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:44:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z3Uoqq9j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2113F1F000DA;
-	Sun, 20 Dec 2026 00:44:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNRnbPpp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E2831F000D9;
+	Sun, 20 Dec 2026 00:44:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727445;
-	bh=oYFH91gP5pjS/I7pGpR9GT1gKVMYcblpqVecjYCeQz4=;
+	s=k20260515; t=1797727446;
+	bh=bTsOIr+umAPd4yOSJTOIiNA33S5AnOKsJ+k50BZrqYY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Z3Uoqq9jid+o26PnlJjNWH3uf7o85CId8GfI5MN2l51ugshUTJWLSMdA4K3hUazh5
-	 q7KvbQleSyo5EB6QW2S/gaWPtTHDH40fYrJOAyA4lKtdbR//maIG1GKcL6KjwOGENN
-	 I7TlBYqtTlLCEwJjSvcUomeolh+qro3F2tZcEwwjSRUTGM6QPPcE/HaAmxbsI0mjOp
-	 9694d8NXg+B+q4FDmj2+dzTk+1aVZUJLEfPUjFYRaToA4V0TViSd00Zobl3dycxK4y
-	 p1T9izIEjzjLE064gBrqU4vZaaKkzhqCcf7xFU7uGCpP2Zo6VbJTKf3C+xE5YacG79
-	 j1Ocz/Fy43hEw==
-Subject: Re: [PATCH net-next v2 1/3] net: stmmac: xgmac: read the timestamp
- status register at the XGMAC address
+	b=MNRnbPppyT/lOaHXai0M13p67NM34Uje1sdxXgnEHMLUeEGDat/A0DypJXmc0eOyF
+	 x07ddUC95q7qdZH0MSlklukeOpME7Y4xGHaMIN4s9kkadntNwvZ+ZWK7rUMYXW09sd
+	 qVjVY29Y9dt6MDVtPhWQMWpy8lI4cbwEapTx+bIpD7mSWzgEmpwXMVeer51W/nxhLQ
+	 XIueFtuuUQ9DEvXVnS8kjXI1DYiZ8LRxAtRUHiK3uweiutNyLbMYzYzaG2alf/TG2j
+	 GHnDAmNNonEBZAUgZp5e5YzI09gTUfyI07el3aBAB03iVBOe+QRSL/83ABzLyl3GoB
+	 Yz73Akr6titqw==
+Subject: Re: [PATCH net-next v2 2/3] net: stmmac: xgmac: collect TX timestamps
+ in the timestamp interrupt handler
 From: netdev-bot+sashiko@kernel.org
 To: jjc@jclark.com
 Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -51,10 +51,10 @@ Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  muhammad.nazim.amirul.nazle.asmade@altera.com, rohan.g.thomas@altera.com,
  netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
  linux-arm-kernel@lists.infradead.org
-Date: Sun, 20 Dec 2026 00:44:03 +0000
-Message-ID: <179772744365.3147.5990565625174466189@kernel.org>
-In-Reply-To: <4bde13cf59e3b53c828cc86871b6f78cc0f8d1be.1797505982.git.jjc@jclark.com>
-References: <4bde13cf59e3b53c828cc86871b6f78cc0f8d1be.1797505982.git.jjc@jclark.com>
+Date: Sun, 20 Dec 2026 00:44:05 +0000
+Message-ID: <179772744516.3147.10897384623152776659@kernel.org>
+In-Reply-To: <895f5d21fd82e348787a37c901bf5d3cd098f873.1797505982.git.jjc@jclark.com>
+References: <895f5d21fd82e348787a37c901bf5d3cd098f873.1797505982.git.jjc@jclark.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -79,140 +79,127 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The new XGMAC handler drains the shared auxiliary snapshot
-  FIFO without proper serialization against the dwmac-socfpga cross-…
+- [Medium] The patch adds a TX-completion caller of
+  dwxgmac2_timestamp_status() and documents an exclusion with…
 
 --
 
-net: stmmac: xgmac: read the timestamp status register at the XGMAC address
+net: stmmac: xgmac: collect TX timestamps in the timestamp interrupt handler
 
-This patch gives XGMAC its own hwtimestamp operations. The new timestamp
-interrupt handler reads the timestamp status register at the XGMAC address
-(0xd20) instead of the GMAC4 address (0xb20). When an external timestamp
-channel is enabled, the new handler drains the auxiliary snapshot FIFO and
-reports PTP_CLOCK_EXTTS events.
+This commit makes the XGMAC timestamp interrupt handler read a waiting TX
+timestamp and keep it in a kfifo protected by a new ts_status_lock. The TX
+path takes held timestamps from the kfifo. When the kfifo is empty, the TX
+path calls dwxgmac2_timestamp_status() itself, which also reports pending
+auxiliary snapshots.
 
 > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> index d458bb177bba5..d24878edb3c35 100644
+> index d24878edb3c35..e34be83f68abc 100644
 > --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
 > +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
 
 [ ... ]
 
-> @@ -1163,6 +1164,63 @@ static int dwxgmac3_rxp_config(void __iomem *ioaddr,
+> @@ -1164,6 +1170,11 @@ static int dwxgmac3_rxp_config(void __iomem *ioaddr,
 >  	return ret;
 >  }
 >  
-> +static void dwxgmac2_timestamp_status(struct stmmac_priv *priv)
-> +{
-> +	struct mac_device_info *hw = priv->hw;
-> +	u32 status, num_snapshot, acr, i;
-> +	void __iomem *ioaddr = hw->pcsr;
-> +	struct ptp_clock_event event;
-> +	unsigned long flags;
-> +	u64 ts;
-> +
-> +	status = readl(ioaddr + XGMAC_TIMESTAMP_STATUS);
-> +
-> +	/* Without an external timestamp channel, the snapshots in the FIFO
-> +	 * belong to a cross-timestamp.
-> +	 */
-> +	if (!(priv->plat->flags & STMMAC_FLAG_EXT_SNAPSHOT_EN) ||
-> +	    !priv->ptp_clock)
-> +		return;
-> +
-> +	num_snapshot = FIELD_GET(XGMAC_TIMESTAMP_ATSNS_MASK, status);
-> +	if (!num_snapshot)
-> +		return;
-> +
-> +	acr = readl(priv->ptpaddr + PTP_ACR);
-> +	/* stmmac_enable() sets the flag before it writes the channel to
-> +	 * PTP_ACR, so it is possible that no channel is selected.
-> +	 */
-> +	if (!FIELD_GET(PTP_ACR_MASK, acr))
-> +		return;
-> +
-> +	event.type = PTP_CLOCK_EXTTS;
-> +	event.index = ilog2(FIELD_GET(PTP_ACR_MASK, acr));
-> +
-> +	for (i = 0; i < num_snapshot; i++) {
-> +		read_lock_irqsave(&priv->ptp_lock, flags);
-> +		stmmac_get_ptptime(priv, priv->ptpaddr, &ts);
-> +		read_unlock_irqrestore(&priv->ptp_lock, flags);
-> +
-> +		event.timestamp = ts;
-> +		ptp_clock_event(priv->ptp_clock, &event);
-> +	}
-> +}
+> +/* The interrupt handler and the TX path read the timestamp status register
+> + * here, with ts_status_lock held. smtg_crosststamp() polls the register
+> + * without the lock, but only while no external timestamp channel is on, when
+> + * this function does not read the snapshots.
+> + */
+>  static void dwxgmac2_timestamp_status(struct stmmac_priv *priv)
 
 [Severity: Medium]
-Can this FIFO drain race with the dwmac-socfpga cross-timestamp, which
-uses the same auxiliary snapshot FIFO?
+Does the locking actually enforce the exclusion this comment describes?
 
-dwxgmac2_timestamp_status() checks STMMAC_FLAG_EXT_SNAPSHOT_EN once, with
-no lock held. It then reads PTP_ACR and pops num_snapshot entries through
-stmmac_get_ptptime(), which reads PTP_ATNR/PTP_ATSR. None of this holds
-priv->aux_ts_lock, and stmmac.h documents that lock as protecting the
-auxiliary snapshot registers.
+dwxgmac2_timestamp_status() holds only hw->ts_status_lock. Two paths change
+STMMAC_FLAG_EXT_SNAPSHOT_EN and PTP_ACR: stmmac_enable(PTP_CLK_REQ_EXTTS)
+in stmmac_ptp.c and smtg_crosststamp() in dwmac-socfpga.c. Both hold only
+priv->aux_ts_lock, and neither takes ts_status_lock.
 
-stmmac_enable() and smtg_crosststamp() rely on that mutex and on the flag
-to keep the EXTTS user and the cross-timestamp user of the FIFO apart.
-Here is one possible sequence:
+This patch adds a TX completion caller that is not gated on TSIE. It runs
+whenever hw->tx_ts is empty:
 
-CPU0 (MAC interrupt)
+stmmac_get_tx_hwtstamp() / stmmac_xsk_fill_timestamp()
+  stmmac_get_mac_tx_timestamp()
+    dwxgmac2_get_mac_tx_timestamp()
+      dwxgmac2_take_tx_timestamp()
+        dwxgmac2_timestamp_status()
+
+Inside dwxgmac2_timestamp_status(), the flag is tested once, after
+num_snapshot has already been taken from the status read:
+
+	if (!(priv->plat->flags & STMMAC_FLAG_EXT_SNAPSHOT_EN) ||
+	    !priv->ptp_clock)
+		return;
+	...
+	acr = readl(priv->ptpaddr + PTP_ACR);
+	...
+	for (i = 0; i < num_snapshot; i++) {
+		...
+		stmmac_get_ptptime(priv, priv->ptpaddr, &ts);
+		...
+		ptp_clock_event(priv->ptp_clock, &event);
+	}
+
+Can the following interleaving happen while an EXTTS channel is on and
+ptp4l is sending timestamped packets?
+
+CPU0 (TX NAPI, ts_status_lock held)
 dwxgmac2_timestamp_status()
-    reads ATSNS = N
-    sees STMMAC_FLAG_EXT_SNAPSHOT_EN set
+  reads XGMAC_TIMESTAMP_STATUS, ATSNS > 0
+  sees STMMAC_FLAG_EXT_SNAPSHOT_EN set
 
 CPU1
-stmmac_enable(PTP_CLK_REQ_EXTTS, off)
-    mutex_lock(&priv->aux_ts_lock);
-    priv->plat->flags &= ~STMMAC_FLAG_EXT_SNAPSHOT_EN;
-    clears the PTP_ACR channel mask
-    mutex_unlock(&priv->aux_ts_lock);
+stmmac_enable(EXTTS, off)
+  clears STMMAC_FLAG_EXT_SNAPSHOT_EN and the PTP_ACR mask
 smtg_crosststamp()
-    sees the flag clear
-    arms the internal channel in PTP_ACR
-    clears the FIFO with ATSFC, toggles GPO0
+  sees the flag clear, arms the internal channel in PTP_ACR
+  sets ATSFC, toggles GPO0, polls ATSNS
 
 CPU0
-    remaining loop iterations pop the cross-timestamp snapshot
-    ptp_clock_event(priv->ptp_clock, &event);  /* PTP_CLOCK_EXTTS */
+  reads PTP_ACR, which now selects the internal channel
+  pops the cross-timestamp snapshot in the loop
+  reports it as PTP_CLOCK_EXTTS
 
-In that case userspace gets a spurious EXTTS event. If PTP_ACR is read
-after the re-arm, the event index could be int_snapshot_num.
-smtg_crosststamp() would then either time out polling ATSNS and return
--ETIMEDOUT, or pop an empty FIFO and return a wrong device time.
+If so, userspace would get a bogus EXTTS event, possibly carrying the
+internal channel's index. smtg_crosststamp() would then either time out
+waiting on ATSNS or read the wrong FIFO entry.
 
-stmmac_enable() clears the flag under a mutex that the hardirq handler
-cannot take. So nothing waits for a handler that has already passed the
-flag check. smtg_crosststamp() also polls XGMAC_TIMESTAMP_STATUS without
-any lock shared with this handler, and both sides take ptp_lock only for
-reading.
+The window is narrow without PREEMPT_RT. With PREEMPT_RT, ts_status_lock
+is a sleeping lock, so the TX NAPI thread can be preempted inside the
+window.
 
-The comment above the flag check, "Without an external timestamp channel,
-the snapshots in the FIFO belong to a cross-timestamp", depends on this
-same unlocked check.
+The follow-up commit "net: stmmac: xgmac: enable the timestamp interrupt
+for external timestamps" sets TSIE. After that, the interrupt-side caller
+seems to have the same window, and the final state of the series does not
+appear to close it.
 
-At this commit the interrupt path cannot run yet, because nothing sets
-XGMAC_TSIE. It becomes reachable with "net: stmmac: xgmac: enable the
-timestamp interrupt for external timestamps".
+Is something else expected to keep STMMAC_FLAG_EXT_SNAPSHOT_EN and PTP_ACR
+stable while dwxgmac2_timestamp_status() drains the snapshot FIFO?
 
-After "net: stmmac: xgmac: collect TX timestamps in the timestamp interrupt
-handler", dwxgmac2_take_tx_timestamp() also calls this helper whether or
-not TSIE is set. The ts_status_lock added there is not taken by
-smtg_crosststamp(), so the race is still there at the end of the series.
+>  {
+>  	struct mac_device_info *hw = priv->hw;
 
-On PREEMPT_RT, the threaded handler and the TX path can be preempted while
-draining, which makes the window much wider.
+[ ... ]
 
-The GMAC4 timestamp_interrupt() uses the same unlocked pattern. On XGMAC,
-though, the old handler read 0xb20 and never drained the XGMAC FIFO, so
-this race is new for XGMAC.
-
-Should the drain be serialized against smtg_crosststamp(), for example
-with a lock that both paths take around the flag check, the PTP_ACR read
-and the FIFO pops?
+> +static bool dwxgmac2_take_tx_timestamp(struct stmmac_priv *priv, u64 *ts)
+>  {
+> -	void __iomem *ioaddr = hw->pcsr;
+> -	u32 value;
+> +	struct mac_device_info *hw = priv->hw;
+> +	unsigned long flags;
+> +	bool found;
+> +
+> +	spin_lock_irqsave(&hw->ts_status_lock, flags);
+> +	if (kfifo_is_empty(&hw->tx_ts))
+> +		dwxgmac2_timestamp_status(priv);
+> +	found = kfifo_get(&hw->tx_ts, ts);
+> +	spin_unlock_irqrestore(&hw->ts_status_lock, flags);
+> +
+> +	return found;
+> +}
 
 [ ... ]
 
