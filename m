@@ -1,70 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797726352;
-	b=GCYbgFxN5ZGQMcC5Z6UNVNmxZf6FFtOBM0jMlfSTQhxkqJEpeEXjGD+9eETRK7oR6fl7
-	 3mTMwZr4gTe0CaxnPVskH6qJidtvArBMnvEXtC4f93tok79kzsaBhVzlGpmgHdxtCASnw
-	 l0wIv7PDDu9F9Gdnkm/JBjxGdSav95HmSqUyjdPyCO0R0Hi4HVrkSZxVuqBRD+sjaLy56
-	 TnDy84OXw5f+VOArkpLj3oQkcNaZmQb0yAeJZPK2VUyeOWPbFZip2Ykuodi5zbH64GAtc
-	 LVZ/SJYrBTiS9iPf3uhuUf7XUZtRHRKlvJ/AMmQOzEZVvAMki5lg6E9tkJNTyb52JWQ==
+	t=1797727304;
+	b=lIdMdFRBtrDkHTaVndPDIc+J4b139ebgCIvPQg/zvz6RXsT0+dQIxID0ioT5+oz2Rhcs
+	 N/Hin6huoT/dVEec73obuW44Pv9SQhFcjZOc4iPKOQGJ5XhROWpCOsbGsR2aMQHTT7ZtW
+	 BEYX5w5xYt76AMMtYe6uXcjTuVRYHY1JFBChDj3zzRDYlYZfoC2NQrEnec0nAtofZgiwf
+	 bdQnl+xzhGijYzEDlR9XTpt3FkBTlN8CrTJVah1JnvJi5KtCoqlNl1QKKABdCu7Uu3TSA
+	 di3lqxKEt+NiinQN9uBSDYF3M3VReGvrQhb5v55h/FhwPjB4cQje+bSVKYp6eVmuG2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797726352;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=b1krRZIj74Y8TXzAa+pWJnQy3raGxs3BgvWE9OxgpoM=;
-	b=J/br929dG++dntNyh/08Pm1oK5sOudk7f8SK+g5G6QIQdKZbwnWLjGY/ARMG8v05Oso9
-	 nrgfulODvxvHUlBcvOT/U790bX3V1bqzyuPs/KuS51WRrZs/8ikcKG0BO4uE8LGrTWVzd
-	 BBc9nSVljwGStNOVDVrzPPZ+fNwx0CT/SbvfcA4A4OSokQTdB5DszWqeAEBR1UJW7yTXV
-	 odn8URRdUzrNLMsfDyNWu/mBycodTm5zXu7vG08qi0KoSE2eG+46SbqUXol4VjEpW+XZI
-	 6JDnCE6HFhM7yUh/wF2D5WLBcz6GkGDCJ+L10e1jG7k89TgCMl/cRkPOEzttnb5cMGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727304;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=hMnhVIuICtCt+EqJiXka5YfFC2XYIX4rlUaAivbrQuI=;
+	b=tf/X3fxkjqETSLY5xwu4CDk4yeP4Bdiwtqqgw/qOyQEgCLuR/ZUA3OOKHbdcr4OLTZVn
+	 WPUsoIZs8hhbbYn5V9ieNJJ+bnYOa76TmJ3IyaXaMpPZVVADsRKnaZYoT6fOHXRSdGQYW
+	 vu8/SgbvBzeIrbbbqZ47VJEqxk++HDD53mhL8HHNCRPnJIqvXjZhJsMvV3YlBxXvviP++
+	 +K/HKWmPzsgpfVCRCo6jKR5pflX7U7DiX9W1uYK/l3M7Pt/npwL0w352Uw17tfPlggJAv
+	 50hy2WyrlGFe5AxWuoZD/TJNqaUJluXJj9q8155Fo1hRCIsL9w+IQJmxnO7Z3LgYDCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="sdanwRj/";
-	arc=none smtp.remote-ip=91.218.175.83
-Received: from mta0.migadu.com (out-83.mta0.migadu.com [91.218.175.83])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MWVytMl+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C92606A332
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:25:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79C92606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC345606A332;
+	Sun, 20 Dec 2026 00:41:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sdanwRj/
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=YEB5xOaX2LuWEleawgOqbbyWs03avA5YwfnHnPMgiFY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797726349; v=1; x=1798331149;
- b=sdanwRj/bx+ZzM0iQWeVMAnLO+XwRZPjvA5yOU3A4h3ZRsGrDEQiAC5o5t7fpOiA/XCbzfg4
- LGQhW2dRhmEIBZw7RoQHJrz+HsSLRXYyzS8Zfk9iogw9BwgDcPkuTFKj9O5tJIXFdhPQXCqh8o3
- dUY99fPKLjulpZz+CkzaxPHQ=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d0a794575060f1f9;
-	Sun, 20 Dec 2026 00:25:49 +0000
-X-Mizu-Trace-ID: d0a794575060f1f9
-X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: netdev@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Neal Cardwell <ncardwell@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Lorenzo Colitti <lorenzo@google.com>,
-	Aditi Ghag <aditi.ghag@isovalent.com>,
-	Martin KaFai Lau <martin.lau@kernel.org>,
-	bpf@vger.kernel.org
-Subject: [PATCH net] tcp: fix race with a child's owner in inet_csk_listen_stop()
-Date: Sun, 20 Dec 2026 08:25:36 +0800
-Message-ID: <20261220002537.114902-1-jiayuan.chen@linux.dev>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MWVytMl+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAD671F000DA;
+	Sun, 20 Dec 2026 00:41:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797727304;
+	bh=hMnhVIuICtCt+EqJiXka5YfFC2XYIX4rlUaAivbrQuI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=MWVytMl+HcpzHl+Mtf8AD2PFvsjSYe/SfmZkzBpV0bQhOMIKtR1YGdHzmOS3Za4IQ
+	 Z6lA7b/y7YwpN4qHsd3y3zsawP6MJKAac4q3rJ6LMjomIzIhToHkieSQxx7BFEfhvU
+	 SPLMbNJGCo9V00jwbvlKYVmBZo0kh2Hf8qu1Z0umSQ2fDl5Nqh5u3FfAmzDevOpnKk
+	 cBxkCLxUuTKmnlMx2ghgEK6VE1qIVuhWAZWzGS2pOwBscKEusGnrv8Aw2nF5TG99Nq
+	 3AEvO0M5YHrDoYSCeLkS49SnJYkOelfcVZfGbP7GgbGGCm91NxR8QLvVZClO+lGASR
+	 0EZT9bwR0N9SA==
+Subject: Re: [PATCH net-next 2/3] net: hibmcge: use coherent TX pool to avoid
+ swiotlb bounce
+From: netdev-bot+sashiko@kernel.org
+To: shaojijie@huawei.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, andrew+netdev@lunn.ch, shenjian15@huawei.com,
+ liuyonglong@huawei.com, chenhao418@huawei.com, yangshuaisong@h-partners.com,
+ ningwei15@huawei.com, fengzheng6@huawei.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Sun, 20 Dec 2026 00:41:43 +0000
+Message-ID: <179772730337.3147.5112600276152791137@kernel.org>
+In-Reply-To: <20261216032654.2892229-3-shaojijie@huawei.com>
+References: <20261216032654.2892229-3-shaojijie@huawei.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,180 +65,249 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-A child is in ehash before accept(), so its socket lock can be owned
-while the listener is closed. Three owners are known:
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-- the bpf tcp iterator, lock_sock() on every full socket
-- tcp_abort() from SOCK_DESTROY
-- sockmap, sk_msg redirect to a child added by a sockops prog
+Critical: 0 · High: 0 · Medium: 1 · Low: 5
 
-The first two have been reported a few times already, and sockmap hit
-it recently as well.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-In all of them inet_csk_listen_stop() does not take the child's socket
-lock. It only takes bh_lock_sock() and then disconnects and destroys
-the child under the owner:
+- [Medium] The commit message's root cause ('the bounce pool exhausts and
+  TX stalls permanently') does not match the code, and the message…
+- [Low] By default every TX frame is copied into the coherent pool on
+  every platform, including ones where dma_map_single() never uses…
+- [Low] The commit describes a user-visible bug: on a 32-bit DMA device,
+  TX stops under high traffic because swiotlb is exhausted.
+- [Low] If hbg_ring_tx_bounce_init() fails during ndo_open, every
+  ring->queue[i].tx_bounce_buf stays NULL, so hbg_tx_use_bounce() is…
+- [Low] priv->tx_copybreak is written with a plain store in
+  hbg_ethtool_set_tunable() (ethtool context, RTNL held).
+- [Low] The new u64 counter priv->stats.tx_bounce_cnt is incremented with
+  a plain '++' in hbg_net_start_xmit() for every bounced frame, which by…
 
-WARNING: net/ipv4/inet_connection_sock.c:1539 at inet_csk_listen_stop+0x7ad/0xc80, CPU#3: lsw/1027
-CPU: 3 UID: 0 PID: 1027 Comm: lsw Tainted: G        W           7.4.0-rc5+ #2 PREEMPT
-Tainted: [W]=WARN
-RIP: 0010:inet_csk_listen_stop+0x7ad/0xc80
-RSP: 0018:ffff88811130f8e0 EFLAGS: 00010202
-RAX: 0000000000000000 RBX: ffff8881083e4e00 RCX: 0000000000000001
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: ffff8881083e4fc0
-RBP: ffff88811130f970 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000000 R12: ffff888113a0bc28
-R13: dffffc0000000000 R14: ffff88800d0fce00 R15: ffff888113a0b2b8
-FS:  00007ff673761740(0000) GS:ffff888164074000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007ff673762060 CR3: 000000010daf2004 CR4: 0000000000770ef0
-PKRU: 55555554
-Call Trace:
- <TASK>
- __tcp_close+0xb64/0xee0
- tcp_close+0x24/0xf0
- inet_release+0x10a/0x240
- __sock_release+0xaf/0x270
- sock_close+0x18/0x30
- __fput+0x360/0xa90
- fput_close_sync+0xe6/0x1d0
- __x64_sys_close+0x80/0xe0
- x64_sys_call+0x2680/0x27e0
- do_syscall_64+0xe7/0x630
- entry_SYSCALL_64_after_hwframe+0x76/0x7e
-RIP: 0033:0x7ff67387a724
-RSP: 002b:00007fffa5bb9198 EFLAGS: 00000202 ORIG_RAX: 0000000000000003
-RAX: ffffffffffffffda RBX: 0000000000000005 RCX: 00007ff67387a724
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000005
-RBP: 0000000000000040 R08: 0000000000000040 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000006
-R13: 000055ccaf7303a0 R14: 0000000000000000 R15: 0000000000000040
- </TASK>
+--
 
-Wait for the owner: take the child's lock with lock_sock_nested()
-before bh_lock_sock(). The callers hold the listener's lock, and the
-order, listener then child, is the one the comment in tcp_fastopen.c
-describes. Destroying a socket with its lock owned and releasing it
-afterwards is what tcp_close() does.
+net: hibmcge: use coherent TX pool to avoid swiotlb bounce
 
-BPF is the exception, it can't wait. bpf_sock_destroy() on a listener
-gets here from tcp_abort(), inside the iterator prog. So skip
-inet_csk_listen_stop() in tcp_abort() in BPF context and call it from
-bpf_iter_tcp_seq_show() once the prog has returned, the listener's lock
-is still held there. The accept queue can't change in between: accept()
-needs the listener's lock, and inet_csk_reqsk_queue_add() drops a new
-child when the listener is not in TCP_LISTEN.
+This patch adds a pre-allocated coherent TX buffer pool to hibmcge. Outgoing
+frames are copied into this pool instead of being passed to
+dma_map_single(), so the 32-bit DMA device does not use swiotlb. The copy
+threshold is set through the ETHTOOL_TX_COPYBREAK tunable, and a new
+tx_bounce_cnt counter shows up in ethtool -S.
 
-Other options:
-1. Fix the owners one by one. This was done for one race in
-   tcp_abort() by commit dbd62ad55a4c ("tcp: avoid double destroy in
-   tcp_abort() of an unaccepted child"), which notes that the WARN can
-   still trigger.
-2. Let the owner do it from tcp_release_cb(). It needs a new deferred
-   flag, and the listener and the req must stay around until then.
+> The hibmcge NIC is a 32-bit DMA device, so TX dma_map_single consumes
+> a swiotlb bounce buffer for every packet.  Under high traffic the
+> bounce pool exhausts and TX stalls permanently.
+>
+> Add a pre-mapped coherent TX buffer pool (one entry per TX ring,
+> sized for the maximum frame length) and memcpy each frame into it
+> instead of calling dma_map_single, avoiding swiotlb consumption for
+> bounced frames.  Expose the bounce count as tx_bounce_cnt via
+> ethtool -S.
 
-Fixes: c1e64e298b8c ("net: diag: Support destroying TCP sockets.")
-Fixes: 4ddbcb886268 ("bpf: Add bpf_sock_destroy kfunc")
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
----
- net/ipv4/inet_connection_sock.c | 12 ++++++++++--
- net/ipv4/tcp.c                  |  4 +++-
- net/ipv4/tcp_ipv4.c             | 11 ++++++++++-
- 3 files changed, 23 insertions(+), 4 deletions(-)
+[ ... ]
 
-diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-index 1404f2132e84..395fdad0a621 100644
---- a/net/ipv4/inet_connection_sock.c
-+++ b/net/ipv4/inet_connection_sock.c
-@@ -1515,6 +1515,12 @@ struct sock *inet_csk_complete_hashdance(struct sock *sk, struct sock *child,
- 	return NULL;
- }
- 
-+/* MPTCP locks the listener subflow with SINGLE_DEPTH_NESTING */
-+#define INET_CSK_CHILD_DEPTH_NESTING	2
-+#if INET_CSK_CHILD_DEPTH_NESTING == SINGLE_DEPTH_NESTING
-+#error "The child requires its own lockdep subclass"
-+#endif
-+
- /*
-  *	This routine closes sockets which have been at least partially
-  *	opened, but not yet accepted.
-@@ -1537,10 +1543,11 @@ void inet_csk_listen_stop(struct sock *sk)
- 		struct sock *child = req->sk, *nsk;
- 		struct request_sock *nreq;
- 
-+		sock_hold(child);
-+		/* The child is in ehash and can have an owner, wait for it */
-+		lock_sock_nested(child, INET_CSK_CHILD_DEPTH_NESTING);
- 		local_bh_disable();
- 		bh_lock_sock(child);
--		WARN_ON(sock_owned_by_user(child));
--		sock_hold(child);
- 
- 		nsk = reuseport_migrate_sock(sk, child, NULL);
- 		if (nsk) {
-@@ -1574,6 +1581,7 @@ void inet_csk_listen_stop(struct sock *sk)
- 		reqsk_put(req);
- 		bh_unlock_sock(child);
- 		local_bh_enable();
-+		release_sock(child);
- 		sock_put(child);
- 
- 		if (!has_current_bpf_ctx())
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index f4a0afa862ba..4375d2d680c9 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -5174,7 +5174,9 @@ int tcp_abort(struct sock *sk, int err)
- 
- 	if (sk->sk_state == TCP_LISTEN) {
- 		tcp_set_state(sk, TCP_CLOSE);
--		inet_csk_listen_stop(sk);
-+		/* bpf_iter_tcp_seq_show() does it after the prog */
-+		if (!has_current_bpf_ctx())
-+			inet_csk_listen_stop(sk);
- 		listener = true;
- 	}
- 
-diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-index 216339cea9bc..dff823577590 100644
---- a/net/ipv4/tcp_ipv4.c
-+++ b/net/ipv4/tcp_ipv4.c
-@@ -3282,6 +3282,7 @@ static int bpf_iter_tcp_seq_show(struct seq_file *seq, void *v)
- {
- 	struct bpf_iter_meta meta;
- 	struct bpf_prog *prog;
-+	bool listener = false;
- 	struct sock *sk = v;
- 	uid_t uid;
- 	int ret;
-@@ -3289,8 +3290,10 @@ static int bpf_iter_tcp_seq_show(struct seq_file *seq, void *v)
- 	if (v == SEQ_START_TOKEN)
- 		return 0;
- 
--	if (sk_fullsock(sk))
-+	if (sk_fullsock(sk)) {
- 		lock_sock(sk);
-+		listener = sk->sk_state == TCP_LISTEN;
-+	}
- 
- 	if (unlikely(sk_unhashed(sk))) {
- 		ret = SEQ_SKIP;
-@@ -3312,6 +3315,12 @@ static int bpf_iter_tcp_seq_show(struct seq_file *seq, void *v)
- 	prog = bpf_iter_get_info(&meta, false);
- 	ret = tcp_prog_seq_show(prog, &meta, v, uid);
- 
-+	/* The prog may have aborted the listener, see tcp_abort().
-+	 * Close the children left in its accept queue here.
-+	 */
-+	if (listener && sk->sk_state == TCP_CLOSE)
-+		inet_csk_listen_stop(sk);
-+
- unlock:
- 	if (sk_fullsock(sk))
- 		release_sock(sk);
+> If the pool cannot be allocated, fall back to dma_map_single and warn,
+> so the interface still works.
+
+[Severity: Medium]
+Is the "TX stalls permanently" description accurate? Before this patch, a
+failed mapping in hbg_net_start_xmit() dropped the packet and the queue
+kept running:
+
+	if (unlikely(hbg_dma_map(buffer))) {
+		buffer->skb = NULL;
+		dev_kfree_skb_any(skb);
+		return NETDEV_TX_OK;
+	}
+
+TX swiotlb slots are also released on completion through
+hbg_napi_tx_recycle()->hbg_buffer_free()->hbg_dma_unmap(). So TX can hold
+at most ring->len slots at once.
+
+A permanent exhaustion would need some other long-lived holder of swiotlb
+slots. hbg_ring_page_pool_init() creates the RX page_pool with
+PP_FLAG_DMA_MAP on the same 32-bit device. Its pages stay mapped while
+they sit in the pool or in socket queues.
+
+Could the RX page_pool be the real consumer? If so, this patch leaves it
+unaddressed.
+
+The fallback paragraph also seems to contradict that premise. If
+dma_map_single() is the path that stalls, how does falling back to it
+keep the interface working?
+
+This fallback can be reached at runtime. hbg_ring_tx_bounce_init() runs
+from hbg_ring_init() on every ndo_open. It makes one contiguous
+dma_alloc_coherent() of ring->len * SKB_DATA_ALIGN(max_frame_len) bytes,
+which has to come from below 4 GiB. A failure only produces a dev_warn().
+
+Two smaller wording points:
+
+- "consumes a swiotlb bounce buffer for every packet" is only true when
+  skb data is above 4 GiB and there is no IOMMU.
+- "one entry per TX ring" looks like it should say one entry per TX
+  descriptor.
+
+> diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_ethtool.c b/drivers/net/ethernet/hisilicon/hibmcge/hbg_ethtool.c
+> index 1d62ff913737c..fc2e99a21dbf1 100644
+> --- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_ethtool.c
+> +++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_ethtool.c
+
+[ ... ]
+
+> @@ -475,6 +476,38 @@ hbg_ethtool_get_rmon_stats(struct net_device *netdev,
+>  	*ranges = hbg_rmon_ranges;
+>  }
+>
+> +static int hbg_ethtool_get_tunable(struct net_device *dev,
+> +				   const struct ethtool_tunable *tunable,
+> +				   void *data)
+> +{
+> +	struct hbg_priv *priv = netdev_priv(dev);
+> +
+> +	if (tunable->id != ETHTOOL_TX_COPYBREAK)
+> +		return -EOPNOTSUPP;
+> +
+> +	*(u32 *)data = priv->tx_copybreak;
+
+[Severity: Low]
+If hbg_ring_tx_bounce_init() fails during ndo_open, every
+ring->queue[i].tx_bounce_buf stays NULL. hbg_tx_use_bounce() then returns
+false for every frame.
+
+Should hbg_ethtool_get_tunable() still report priv->tx_copybreak
+(max_frame_len by default) in that case?
+
+hbg_ethtool_set_tunable() also accepts new values that have no effect.
+Apart from the one-time dev_warn(), userspace is told that bouncing is
+active when it is not.
+
+> +	return 0;
+> +}
+> +
+> +static int hbg_ethtool_set_tunable(struct net_device *dev,
+> +				   const struct ethtool_tunable *tunable,
+> +				   const void *data)
+> +{
+
+[Severity: Low]
+The commit message describes a user-visible bug, TX stopping under high
+traffic, but there is no Fixes: tag. The workaround also comes bundled
+with new user-visible interfaces: ETHTOOL_TX_COPYBREAK get/set_tunable
+support and the tx_bounce_cnt counter in ethtool -S.
+
+Would it make sense to send the fix to net with a Fixes: tag, and the new
+ethtool interfaces to net-next separately?
+
+The series also carries "net: hibmcge: enable HW CRC stripping and add
+rx-fcs support", so it may be aimed at net-next. Even so, as posted the
+fix can't be backported cleanly to stable kernels that would hit the same
+stall.
+
+> +	struct hbg_priv *priv = netdev_priv(dev);
+> +
+> +	if (tunable->id != ETHTOOL_TX_COPYBREAK)
+> +		return -EOPNOTSUPP;
+> +
+> +	if (*(u32 *)data > priv->dev_specs.max_frame_len) {
+> +		netdev_err(dev, "tx copybreak %u exceeds max %u\n",
+> +			   *(u32 *)data, priv->dev_specs.max_frame_len);
+> +		return -EINVAL;
+> +	}
+> +
+> +	priv->tx_copybreak = *(u32 *)data;
+
+[Severity: Low]
+This plain store runs under RTNL. hbg_tx_use_bounce() reads
+priv->tx_copybreak from hbg_net_start_xmit() while holding only the TX
+queue lock.
+
+The commit message says tx_copybreak can be changed while the interface
+is running. Won't KCSAN report this as a data race?
+
+The per-packet decision is cached in buffer->tx_bounced, so map and unmap
+stay consistent. Still, should this be WRITE_ONCE() here, with READ_ONCE()
+in hbg_tx_use_bounce() and hbg_ethtool_get_tunable()?
+
+> +	return 0;
+> +}
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_main.c b/drivers/net/ethernet/hisilicon/hibmcge/hbg_main.c
+> index 536f74f0dd842..09289d29cfc47 100644
+> --- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_main.c
+> +++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_main.c
+> @@ -376,6 +376,7 @@ static void hbg_init_user_def(struct hbg_priv *priv)
+>  	pause_param->autoneg = priv->mac.pause_autoneg;
+>  	hbg_hw_get_pause_enable(priv, &pause_param->tx_pause,
+>  				&pause_param->rx_pause);
+> +	priv->tx_copybreak = priv->dev_specs.max_frame_len;
+
+[Severity: Low]
+hbg_net_start_xmit() already rejects frames with skb->len >
+max_frame_len. With this default, hbg_tx_use_bounce() is therefore true
+for every frame whenever the pool exists:
+
+	return buffer->tx_bounce_buf && len <= priv->tx_copybreak;
+
+Should bouncing depend on whether the platform needs it, for example via
+dma_addressing_limited() or is_swiotlb_active()?
+
+As written, systems with an IOMMU, or with all RAM below 4 GiB, also pay
+for a full-frame memcpy on every packet. The commit message doesn't
+describe that trade-off.
+
+This also turns ETHTOOL_TX_COPYBREAK, normally a small-packet threshold,
+into an on/off switch for avoiding swiotlb, with the maximum frame length
+as the default.
+
+>  }
+
+> diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_txrx.c b/drivers/net/ethernet/hisilicon/hibmcge/hbg_txrx.c
+> index 2ea025fd964fd..f6204cec684d8 100644
+> --- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_txrx.c
+> +++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_txrx.c
+
+[ ... ]
+
+> @@ -154,10 +160,17 @@ netdev_tx_t hbg_net_start_xmit(struct sk_buff *skb, struct net_device *netdev)
+>  	buffer = &ring->queue[ntu];
+>  	buffer->skb = skb;
+>  	buffer->skb_len = skb->len;
+> -	if (unlikely(hbg_dma_map(buffer))) {
+> -		buffer->skb = NULL;
+> -		dev_kfree_skb_any(skb);
+> -		return NETDEV_TX_OK;
+> +	buffer->tx_bounced = hbg_tx_use_bounce(priv, buffer, skb->len);
+> +	if (buffer->tx_bounced) {
+> +		memcpy(buffer->tx_bounce_buf, skb->data, skb->len);
+> +		buffer->skb_dma = buffer->tx_bounce_buf_dma;
+> +		priv->stats.tx_bounce_cnt++;
+
+[Severity: Low]
+This u64 counter is incremented with a plain ++ on every bounced frame,
+which by default means every frame. hbg_ethtool_get_stats() reads it from
+process context without any u64_stats_sync.
+
+HIBMCGE only depends on PCI && PCI_MSI, so it can be built for 32-bit
+kernels. On those kernels, can an ethtool -S reader see a torn
+tx_bounce_cnt?
+
+Existing software counters such as tx_dma_err_cnt use the same pattern.
+This one is on the per-packet hot path, though, so it crosses 32-bit
+boundaries much sooner.
+
+Would u64_stats_t with u64_stats_update_begin()/u64_stats_update_end()
+and u64_stats_fetch_begin()/u64_stats_fetch_retry() be a better fit here?
+
+> +	} else {
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216032654.2892229-1-shaojijie%40huawei.com
