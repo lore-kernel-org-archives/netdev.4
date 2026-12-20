@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797797016;
-	b=Ok1gDsAShDRzC9ACWuy0loEfI/JygbHCFdcFscsEUbjOirICz6cUPmqXGNPEdMhd3R4s
-	 JH62FxvIki/nuDezmMkyoEQAZfjVxQ56YZLGuN+jTBscVa+WEwVDXDdiW5ZAkFzXTV3jR
-	 g7NSKUHg83l7jv7D6hozWe8lYIWAOXCqhbDOr/ZRQrl51h3UN6A3PFjGM3jaQUCtohoJY
-	 wvNhPBasV13GGEoKWHNaNpMtAp4Ke3mq88sdvCiwufqVIGsiig2YbQItmPX77dyWIBr5Y
-	 5SfoT5eQsxLRNeQZAMx8jfdMzfJQcrjCFOUdQatu4knDF/q3kAWT0FnwGwggtxZtX7Q==
+	t=1797797027;
+	b=L0BRV3VqyM8MdxpHc/JipjEWwBi+QysjxzNHLoPCXEkhC9Nb/Ur8UTOE0J+RB1X0zL4Q
+	 SRk3yUvarEIbQxROGr6F9KtKCGn5XL+N5w/tzxB4kowZK48hiLsgzYhr8BNzvUt8XU8S4
+	 cWaP1rNCPISZtpGE4ocnHAjgxjYrnzUIYE1Kpt1yZCahcrWF8c8R12LT3367LaBqdmfBs
+	 jp9SdLvyW+/50JocgbMDLOIuwAS92si95Y3Mt1uyUwWZNKhs1EcpUNKO2FQcE/x46YZRy
+	 GBvNpPDKJLgo27qmvIM7pRqbxb2E4+mPVbGLh6w91brj2KgclHtufJwyGr8y0A4SRdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797797016;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797797027;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gEo6p5BI9etgCFlXkTcfOsLrrgzXialgXsNU5vkZm7s=;
-	b=xrn/ba0A/aJcScZOdf36jEtPy2CmAx068Riwl52GBBmEEia6kUKuWLwxtvBCjwr3xHBL
-	 QMKtmfSe4HHFJIa5ExMC+gPQdDvxwVtacxS9KNtfTe1rFZGV1JukTPoZn8QV4sEdq0vuX
-	 hOovevSVm6WWHJoWbQVEPd00+9LnP6PDFRykoshhksVR+2I0/HDFmFIk0QzOghzwrDp+m
-	 Rtzb0AwhD6HZR7iiZTFVytl8vFcmZA3X2R/QjsAweBtg7bxYmCGP6Ej9JyJdX1lHOVY6s
-	 ZPopJ+FeBYZyutO9dR/8WJorBuJIPrWPG9j06obSRlzgCaAPEaPuxOfddKMwdxBc3qw==
+	bh=GeIUgs5TV4mW5FjZ7jKxljikNuXh6w/nh97ZQAGpHi0=;
+	b=x3Mxro0PJMSJKzwF+hn+jXWbghQv8UY8P07Wax+r1lQqBBfIKxufoPUpWnPflpJ9xbVD
+	 99CkKiJ36W+TzsiuoeBXNPICrha6jrGEL1xbZTt8xF3Kas8AUh6WPpAjh1ECGpT2di7kn
+	 mzfYj+skZemabBNlT8CGrLKtig++A2XZrks2Mz6NGNR/J69ZRClZDEt3IAVmw0JtKz/EY
+	 ghq+XC6Y1KM1r5T5QxXwoEXCLxks6KtPbLzznFn4clCzHSFSKjVA6ePjUK/1CUqjzQ6vI
+	 VViDZyAnasjPvwxxqcn6E36WQzodT76d6HmveLbsSmOi6S35ajBluCJwh/hzpXJQwzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cjNFifz8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XuehQV6d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7AEE8606A696;
-	Sun, 20 Dec 2026 20:03:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B5890606A336;
+	Sun, 20 Dec 2026 20:03:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cjNFifz8
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8A0A21F000D9;
-	Sun, 20 Dec 2026 20:03:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XuehQV6d
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E276B1F000D9;
+	Sun, 20 Dec 2026 20:03:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797797016;
-	bh=gEo6p5BI9etgCFlXkTcfOsLrrgzXialgXsNU5vkZm7s=;
+	s=k20260515; t=1797797027;
+	bh=GeIUgs5TV4mW5FjZ7jKxljikNuXh6w/nh97ZQAGpHi0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cjNFifz8yqATltWStwJZwXlGdLVaW9ewyZi2OkDxMcb1ZwCMWAL2L9JHy1A1B4v6F
-	 UshqtHL+wSese4WeKZLDrw9JgfLTdP8vlLoJk0U7BbAbTZ5/HDKkoJxRFjaPi6bG88
-	 Q3JUWVLhzs0+fOKyJrEZzOnQCV8P7HumHdkBFVccNifFnBoWYXoGEQ6PmglXxUiq6m
-	 BBvNH45JKITqFp0r6G4h3yru9Ei+tHe06iCc5nyIKdaUBUH7TGwQm0ZoXQTNbegD00
-	 pWvwQfTwzPG27/mIxse769PcJY9VhAVfzXKDZ/gfQecLL/Ejtw8rDyGLaEuAFtP0Iy
-	 CN/Zt0acA1wgA==
+	b=XuehQV6dA6eDWSNwtaQNpLLyYUZ8PaFZ/tZNN5rlG4XQNSjMPsu6KFi7aGEeYVh0w
+	 wrq2lgz5RlmNZq/lsyRQVk5yHAc6KkEDzn9WMqF6UFuiOmYRKDVzC7t3I7/+VBmsgX
+	 NqBQHYGB0n/ZdkYWmrSps/+PczQT3C9wQGIx1fT33bUOfsvO8MK5+beCCmX5VvpwfA
+	 qicBvEjzfvqhFd0OP6iMXNVAOcTwi3LE4AGj/C3gMsgcXon044+AeL5kPQUbsgsTNp
+	 M6hX81z3ZlnHXed9uGPJdlIhYQJ6i/YSLqoMLCkmT6VAm/sjoPN9kTeTKx7xAWNiM+
+	 IJgW5ojQONeLA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -86,9 +86,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Trond Myklebust <trondmy@kernel.org>,
 	Vasily Gorbik <gor@linux.ibm.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH v9 05/15] KEYS: Add key_gc_flush() for draining RCU callbacks
-Date: Sun, 20 Dec 2026 22:02:58 +0200
-Message-ID: <20261220200308.2963925-6-jarkko@kernel.org>
+Subject: [PATCH v9 08/15] smb: client: Clear idmap/SPNEGO caches when the last session is unloaded
+Date: Sun, 20 Dec 2026 22:03:01 +0200
+Message-ID: <20261220200308.2963925-9-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220200308.2963925-1-jarkko@kernel.org>
 References: <20261220200308.2963925-1-jarkko@kernel.org>
@@ -103,504 +103,219 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-keyring_clear() and key_unlink() release keyring links via call_rcu(),
-key_put() defers final key destruction to key_gc_work, and a destroyed
-keyring frees its index from an rcu_work item.
+CIFS caches cifs.idmap and cifs.spnego keys in module-owned keyrings
+that are only destroyed in module_exit().
 
-Once keys and keyring restrictions pin their key type, callers that
-clear an internal cache before module unload need a synchronous barrier
-so module references can be dropped before delete_module() checks the
-refcount. rcu_barrier() alone is not sufficient, as it waits for the
-callback that queues the index cleanup rather than for the cleanup.
+Once keys pin the kernel module of the key type, the cached entries will
+retain CIFS pinned after the last SMB session has been torn down.
 
-Track allocated and pending-GC key counts on struct key_type, and count
-restrictions against the restricting key type. Add key_gc_flush(), which
-takes one or more key types, drains pending RCU callbacks and key_gc_wq,
-where keyring indexes are now freed, and synchronously reaps
-unreferenced keys of the given types. Reap keyrings first, repeating
-while each pass makes progress, as destroying a keyring drops the last
-reference to its links and restrictions. Bound the repetition by the
-number of keyrings present at entry, and serialize flushes per type
-rather than globally.
-
-Drop key_gc_lock across synchronize_rcu() in the collector so that a
-flush does not wait for a grace period behind an unrelated GC pass.
+When cifs is a module that can be unloaded, clear the idmap and SPNEGO
+cache keyrings from a work item when the last session is freed, and
+flush both key types outside cifs_session_mutex. Queue the work on
+system_dfl_long_wq, as the flush can wait for a grace period, and wait
+for it from normal process context while keeping workqueue and
+noreclaim socket-demux session releases non-blocking and reclaim-safe.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/key-type.h |   6 ++
- include/linux/key.h      |   6 ++
- security/keys/gc.c       | 172 +++++++++++++++++++++++++++++++++++----
- security/keys/key.c      |   6 ++
- security/keys/keyring.c  |  19 +++--
- 5 files changed, 186 insertions(+), 23 deletions(-)
+ fs/smb/client/cifs_spnego.c |  7 ++++++
+ fs/smb/client/cifsacl.c     |  7 ++++++
+ fs/smb/client/cifsfs.c      |  4 ++++
+ fs/smb/client/cifsproto.h   | 10 +++++++++
+ fs/smb/client/misc.c        | 45 +++++++++++++++++++++++++++++++++++--
+ 5 files changed, 71 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/key-type.h b/include/linux/key-type.h
-index bb97bd3e5af4..ad49fffb7351 100644
---- a/include/linux/key-type.h
-+++ b/include/linux/key-type.h
-@@ -10,6 +10,7 @@
+diff --git a/fs/smb/client/cifs_spnego.c b/fs/smb/client/cifs_spnego.c
+index 3088f3643406..ed4eca705ced 100644
+--- a/fs/smb/client/cifs_spnego.c
++++ b/fs/smb/client/cifs_spnego.c
+@@ -15,6 +15,7 @@
+ #include <linux/key-type.h>
+ #include <linux/keyctl.h>
+ #include <linux/inet.h>
++#include <linux/ratelimit.h>
+ #include "cifsglob.h"
+ #include "cifs_spnego.h"
+ #include "cifs_debug.h"
+@@ -200,6 +201,12 @@ cifs_get_spnego_key(struct cifs_ses *sesInfo,
+ 	return spnego_key;
+ }
  
- #include <linux/key.h>
- #include <linux/errno.h>
-+#include <linux/cache.h>
- 
- #ifdef CONFIG_KEYS
- 
-@@ -163,6 +164,11 @@ struct key_type {
- 	/* internal fields */
- 	struct list_head	link;		/* link in types list */
- 	struct lock_class_key	lock_class;	/* key->sem lock class */
-+	struct {
-+		atomic_t	nr_keys;	/* Keys and restrictions */
-+		atomic_t	gc_pending;	/* Unreferenced keys pending GC */
-+		unsigned long	gc_busy;	/* Serialize flushes of this type */
-+	} ____cacheline_aligned_in_smp;
- } __randomize_layout;
- 
- extern struct key_type key_type_keyring;
-diff --git a/include/linux/key.h b/include/linux/key.h
-index 0d2d64e10f7b..0a796c8802f7 100644
---- a/include/linux/key.h
-+++ b/include/linux/key.h
-@@ -30,6 +30,7 @@ typedef int32_t key_serial_t;
- typedef uint32_t key_perm_t;
- 
- struct key;
-+struct key_type;
- struct net;
- 
- #ifdef CONFIG_KEYS
-@@ -424,6 +425,9 @@ extern int restrict_link_reject(struct key *keyring,
- 
- extern int keyring_clear(struct key *keyring);
- bool keyring_is_empty(const struct key *keyring);
-+void __key_gc_flush(struct key_type * const *types);
-+#define key_gc_flush(...) \
-+	__key_gc_flush((struct key_type *[]){ __VA_ARGS__, NULL })
- 
- extern key_ref_t keyring_search(key_ref_t keyring,
- 				struct key_type *type,
-@@ -512,6 +516,8 @@ extern void key_init(void);
- #define key_remove_domain(d)		do { } while(0)
- #define key_lookup(k)			NULL
- 
-+#define key_gc_flush(...)		do { } while (0)
++struct key_type *cifs_spnego_clear_cache(void)
++{
++	keyring_clear(spnego_cred->thread_keyring);
++	return &cifs_spnego_key_type;
++}
 +
- #endif /* CONFIG_KEYS */
- #endif /* __KERNEL__ */
- #endif /* _LINUX_KEY_H */
-diff --git a/security/keys/gc.c b/security/keys/gc.c
-index 7ac6fc9a7916..48638a55f8d2 100644
---- a/security/keys/gc.c
-+++ b/security/keys/gc.c
-@@ -5,6 +5,7 @@
-  * Written by David Howells (dhowells@redhat.com)
-  */
+ int
+ init_cifs_spnego(void)
+ {
+diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
+index fd5a0b72f574..5840ea9c0a4d 100644
+--- a/fs/smb/client/cifsacl.c
++++ b/fs/smb/client/cifsacl.c
+@@ -13,6 +13,7 @@
+ #include <linux/string.h>
+ #include <linux/keyctl.h>
+ #include <linux/key-type.h>
++#include <linux/ratelimit.h>
+ #include <uapi/linux/posix_acl.h>
+ #include <linux/posix_acl.h>
+ #include <linux/posix_acl_xattr.h>
+@@ -539,6 +540,12 @@ sid_to_id(struct cifs_sb_info *cifs_sb, struct smb_sid *psid,
+ 	return 0;
+ }
  
-+#include <linux/mutex.h>
++struct key_type *cifs_idmap_clear_cache(void)
++{
++	keyring_clear(root_cred->thread_keyring);
++	return &cifs_idmap_key_type;
++}
++
+ int
+ init_cifs_idmap(void)
+ {
+diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
+index 3ff7295908f4..59fdd0a50fe0 100644
+--- a/fs/smb/client/cifsfs.c
++++ b/fs/smb/client/cifsfs.c
+@@ -2293,6 +2293,7 @@ init_cifs(void)
+ 
+ out_clean_proc:
+ 	cifs_proc_clean();
++	cifs_cancel_session_cache_clear();
+ 	exit_cifs_idmap();
+ out_cifs_swn_init:
+ #ifdef CONFIG_CIFS_SWN_UPCALL
+@@ -2341,6 +2342,9 @@ exit_cifs(void)
+ 	unregister_filesystem(&smb3_fs_type);
+ 	cifs_proc_clean();
+ 	cifs_release_automount_timer();
++	flush_workqueue(serverclose_wq);
++	flush_workqueue(cifsiod_wq);
++	cifs_cancel_session_cache_clear();
+ 	exit_cifs_idmap();
+ #ifdef CONFIG_CIFS_SWN_UPCALL
+ 	cifs_genl_exit();
+diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
+index df5837ace319..263801719fb1 100644
+--- a/fs/smb/client/cifsproto.h
++++ b/fs/smb/client/cifsproto.h
+@@ -58,8 +58,18 @@ do {									\
+ } while (0)
+ int init_cifs_idmap(void);
+ void exit_cifs_idmap(void);
++struct key_type *cifs_idmap_clear_cache(void);
++void cifs_cancel_session_cache_clear(void);
+ int init_cifs_spnego(void);
+ void exit_cifs_spnego(void);
++#ifdef CONFIG_CIFS_UPCALL
++struct key_type *cifs_spnego_clear_cache(void);
++#else
++static inline struct key_type *cifs_spnego_clear_cache(void)
++{
++	return NULL;
++}
++#endif
+ const char *build_path_from_dentry(struct dentry *direntry, void *page);
+ char *__build_path_from_dentry_optional_prefix(struct dentry *direntry,
+ 					       void *page, const char *tree,
+diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
+index e0110f2a8a1b..9f6b3bbe4604 100644
+--- a/fs/smb/client/misc.c
++++ b/fs/smb/client/misc.c
+@@ -9,7 +9,10 @@
  #include <linux/slab.h>
- #include <linux/security.h>
- #include <keys/keyring-type.h>
-@@ -29,6 +30,9 @@ static struct {
- 	.work = __WORK_INITIALIZER(key_gc_work.work, key_garbage_collector),
+ #include <linux/ctype.h>
+ #include <linux/mempool.h>
++#include <linux/mutex.h>
++#include <linux/sched.h>
+ #include <linux/vmalloc.h>
++#include <linux/workqueue.h>
+ #include "cifsglob.h"
+ #include "cifsproto.h"
+ #include "cifs_debug.h"
+@@ -33,6 +36,11 @@ struct tcon_list {
+ 	struct cifs_tcon *tcon;
  };
  
-+static LIST_HEAD(key_gc_graveyard);
-+static DEFINE_MUTEX(key_gc_lock);
++/* Serialize session admission with deferred idmap/SPNEGO cache clearing. */
++static DEFINE_MUTEX(cifs_session_mutex);
++static void cifs_cache_clear_workfn(struct work_struct *work);
++static DECLARE_WORK(cifs_cache_clear_work, cifs_cache_clear_workfn);
 +
- /*
-  * Delay between key revocation/expiry in seconds
-  */
-@@ -165,6 +169,9 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
- 	while (!list_empty(keys) && chunk--) {
- 		struct key *key =
- 			list_entry(keys->next, struct key, graveyard_link);
-+		struct key_type *type = key->type;
-+		struct key_type *restrict_type =
-+			key->restrict_link ? key->restrict_link->keytype : NULL;
- 		short state = key->state;
+ /* The xid serves as a useful identifier for each incoming vfs request,
+    in a similar way to the mid which is useful to track each sent smb,
+    and CurrentXid can also provide a running counter (although it
+@@ -74,7 +82,6 @@ sesInfoAlloc(void)
  
- 		list_del(&key->graveyard_link);
-@@ -178,8 +185,8 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
- #endif
- 
- 		/* Throw away the key data if the key is instantiated */
--		if (state == KEY_IS_POSITIVE && key->type->destroy)
--			key->type->destroy(key);
-+		if (state == KEY_IS_POSITIVE && type->destroy)
-+			type->destroy(key);
- 
- 		security_key_free(key);
- 
-@@ -193,9 +200,113 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
- 
- 		memzero_explicit(key, sizeof(*key));
- 		kmem_cache_free(key_jar, key);
-+		if (restrict_type)
-+			atomic_dec_return_release(&restrict_type->nr_keys);
-+		atomic_dec_return_release(&type->nr_keys);
-+		atomic_dec_return_release(&type->gc_pending);
+ 	ret_buf = kzalloc_obj(struct cifs_ses);
+ 	if (ret_buf) {
+-		atomic_inc(&sesInfoAllocCount);
+ 		spin_lock_init(&ret_buf->ses_lock);
+ 		ret_buf->ses_status = SES_NEW;
+ 		++ret_buf->ses_count;
+@@ -86,10 +93,36 @@ sesInfoAlloc(void)
+ 		spin_lock_init(&ret_buf->chan_lock);
+ 		get_random_bytes(&ret_buf->enc_nonce_high,
+ 				 sizeof(ret_buf->enc_nonce_high));
++
++		mutex_lock(&cifs_session_mutex);
++		atomic_inc(&sesInfoAllocCount);
++		mutex_unlock(&cifs_session_mutex);
  	}
+ 	return ret_buf;
  }
  
-+static int key_gc_reap(struct key_type *type)
++static void
++cifs_cache_clear_workfn(struct work_struct *work)
 +{
-+	struct key *key, *tmp;
-+	struct rb_node *cursor;
-+	int detached = 0;
-+	LIST_HEAD(graveyard);
++	struct key_type *idmap = NULL, *spnego = NULL;
 +
-+	if (!atomic_read_acquire(&type->gc_pending))
-+		return 0;
-+
-+	wait_on_bit_lock(&type->gc_busy, 0, TASK_UNINTERRUPTIBLE);
-+	mutex_lock(&key_gc_lock);
-+
-+	list_for_each_entry_safe(key, tmp, &key_gc_graveyard, graveyard_link) {
-+		if (key->type == type) {
-+			list_move_tail(&key->graveyard_link, &graveyard);
-+			detached++;
-+		}
++	mutex_lock(&cifs_session_mutex);
++	if (!atomic_read(&sesInfoAllocCount)) {
++		idmap = cifs_idmap_clear_cache();
++		spnego = cifs_spnego_clear_cache();
 +	}
++	mutex_unlock(&cifs_session_mutex);
 +
-+	if (detached < atomic_read_acquire(&type->gc_pending)) {
-+		unsigned int chunk = KEY_GC_CHUNK_SIZE;
-+
-+		spin_lock(&key_serial_lock);
-+		cursor = rb_first(&key_serial_tree);
-+		while (cursor) {
-+			key = rb_entry(cursor, struct key, serial_node);
-+			cursor = rb_next(cursor);
-+
-+			if (key->type == type &&
-+			    !test_bit_acquire(KEY_FLAG_USER_ALIVE, &key->flags)) {
-+				if (key_gc_work.cursor == &key->serial_node)
-+					key_gc_work.cursor = cursor;
-+				rb_erase(&key->serial_node, &key_serial_tree);
-+				list_add_tail(&key->graveyard_link, &graveyard);
-+				detached++;
-+				if (detached >=
-+				    atomic_read_acquire(&type->gc_pending))
-+					break;
-+			}
-+
-+			if (cursor && (!--chunk || spin_is_contended(&key_serial_lock) ||
-+				       need_resched())) {
-+				chunk = KEY_GC_CHUNK_SIZE;
-+				spin_unlock(&key_serial_lock);
-+				cond_resched();
-+				spin_lock(&key_serial_lock);
-+			}
-+		}
-+		spin_unlock(&key_serial_lock);
-+	}
-+
-+	mutex_unlock(&key_gc_lock);
-+
-+	if (!list_empty(&graveyard)) {
-+		synchronize_rcu();
-+		while (!list_empty(&graveyard)) {
-+			key_gc_unused_keys(&graveyard);
-+			cond_resched();
-+		}
-+	}
-+
-+	clear_and_wake_up_bit(0, &type->gc_busy);
-+	return detached;
++	if (idmap)
++		key_gc_flush(idmap, spnego);
 +}
 +
-+/**
-+ * __key_gc_flush - Drain deferred keyring releases and collect unused keys
-+ * @types: NULL-terminated array of key types to collect
-+ *
-+ * Live references are not waited on. May sleep.
-+ */
-+void __key_gc_flush(struct key_type * const *types)
++void
++cifs_cancel_session_cache_clear(void)
 +{
-+	struct key_type * const *p;
-+	int remaining, reaped;
-+
-+	for (p = types; *p; p++)
-+		if (atomic_read_acquire(&(*p)->nr_keys))
-+			break;
-+	if (!*p)
-+		return;
-+
-+	rcu_barrier();
-+	flush_workqueue(key_gc_wq);
-+
-+	/* Bound nested keyring teardown even if new keyrings keep arriving. */
-+	remaining = atomic_read(&key_type_keyring.nr_keys);
-+	while (remaining > 0) {
-+		reaped = key_gc_reap(&key_type_keyring);
-+		if (!reaped)
-+			break;
-+		remaining -= reaped;
-+	}
-+	for (p = types; *p; p++)
-+		if (*p != &key_type_keyring)
-+			key_gc_reap(*p);
++	cancel_work_sync(&cifs_cache_clear_work);
 +}
-+EXPORT_SYMBOL_GPL(__key_gc_flush);
 +
- /*
-  * Garbage collector for unused keys.
-  *
-@@ -205,11 +316,11 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
-  */
- static void key_garbage_collector(struct work_struct *work)
+ void
+ sesInfoFree(struct cifs_ses *buf_to_free)
  {
--	static LIST_HEAD(graveyard);
- 	typeof(key_gc_work) *gc = &key_gc_work;
- #define KEY_GC_REAP_AGAIN	0x01	/* - Need another cycle */
- #define KEY_GC_REAPING_LINKS	0x02	/* - We need to reap links */
- #define KEY_GC_DESTROYING	0x04	/* - We need to destroy keys */
-+#define KEY_GC_SCANNING		0x08	/* - Scan in progress */
- #define KEY_GC_REAPING_DEAD_1	0x10	/* - We need to mark dead keys */
- #define KEY_GC_REAPING_DEAD_2	0x20	/* - We need to reap dead key links */
- #define KEY_GC_REAPING_DEAD_3	0x40	/* - We need to reap dead keys */
-@@ -222,9 +333,11 @@ static void key_garbage_collector(struct work_struct *work)
+@@ -101,7 +134,6 @@ sesInfoFree(struct cifs_ses *buf_to_free)
+ 	}
  
- 	kenter("[%lx,%x]", key_gc_flags, gc->state);
- 
-+	mutex_lock(&key_gc_lock);
+ 	unload_nls(buf_to_free->local_nls);
+-	atomic_dec(&sesInfoAllocCount);
+ 	kfree(buf_to_free->serverOS);
+ 	kfree(buf_to_free->serverDomain);
+ 	kfree(buf_to_free->serverNOS);
+@@ -117,6 +149,15 @@ sesInfoFree(struct cifs_ses *buf_to_free)
+ 		kref_put(&iface->refcount, release_iface);
+ 	spin_unlock(&buf_to_free->iface_lock);
+ 	kfree_sensitive(buf_to_free);
 +
- 	if (gc->state & KEY_GC_DESTROYING)
- 		goto destroy_keys;
--	if (gc->cursor) {
-+	if (gc->state & KEY_GC_SCANNING) {
- 		spin_lock(&key_serial_lock);
- 		goto continue_scanning;
- 	}
-@@ -246,17 +359,20 @@ static void key_garbage_collector(struct work_struct *work)
- 
- 	gc->end = TIME64_MAX;
- 
--	/* As only this function is permitted to remove things from the key
--	 * serial tree, if cursor is non-NULL then it will always point to a
--	 * valid node in the tree - even if lock got dropped.
-+	/* Only holders of key_gc_lock remove entries from key_serial_tree,
-+	 * so a non-NULL cursor remains valid when key_serial_lock is dropped.
- 	 */
- 	spin_lock(&key_serial_lock);
- 	gc->cursor = rb_first(&key_serial_tree);
-+	if (gc->cursor)
-+		gc->state |= KEY_GC_SCANNING;
- 
- continue_scanning:
- 	while (gc->cursor && chunk) {
- 		key = rb_entry(gc->cursor, struct key, serial_node);
- 		gc->cursor = rb_next(gc->cursor);
-+		if (!gc->cursor)
-+			gc->state &= ~KEY_GC_SCANNING;
- 		chunk--;
- 
- 		if (!test_bit_acquire(KEY_FLAG_USER_ALIVE, &key->flags)) {
-@@ -272,7 +388,9 @@ static void key_garbage_collector(struct work_struct *work)
- 				goto skip_dead_key;
- 			} else if (key->type == &key_type_keyring &&
- 				   key->restrict_link) {
--				goto found_restricted_keyring;
-+				if (refcount_inc_not_zero(&key->usage))
-+					goto found_restricted_keyring;
-+				goto wait_unreferenced_key;
- 			}
- 		}
- 
-@@ -297,9 +415,13 @@ static void key_garbage_collector(struct work_struct *work)
- 				goto found_keyring;
- 		}
- 
--		if (unlikely(gc->state & KEY_GC_REAPING_DEAD_3))
--			if (key->type == key_gc_dead_keytype)
--				goto destroy_dead_key;
-+		if (unlikely(gc->state & KEY_GC_REAPING_DEAD_3)) {
-+			if (key->type == key_gc_dead_keytype) {
-+				if (refcount_inc_not_zero(&key->usage))
-+					goto destroy_dead_key;
-+				goto wait_unreferenced_key;
-+			}
-+		}
- 
- 	skip_dead_key:
- 		if (spin_is_contended(&key_serial_lock) || need_resched())
-@@ -307,10 +429,12 @@ static void key_garbage_collector(struct work_struct *work)
- 	}
- 
- contended:
-+	if (!gc->cursor)
-+		gc->state &= ~KEY_GC_SCANNING;
- 	spin_unlock(&key_serial_lock);
- 
- maybe_resched:
--	if (gc->cursor) {
-+	if (gc->state & KEY_GC_SCANNING) {
- 		if (!chunk) {
- 			queue_work(key_gc_wq, &key_gc_work.work);
- 			goto out;
-@@ -341,23 +465,25 @@ static void key_garbage_collector(struct work_struct *work)
- 	}
- 
- 	if (unlikely(gc->state & KEY_GC_REAPING_DEAD_2) ||
--	    !list_empty(&graveyard)) {
-+	    !list_empty(&key_gc_graveyard)) {
- 		/* Make sure that all pending keyring payload destructions are
- 		 * fulfilled and that people aren't now looking at dead or
- 		 * dying keys that they don't have a reference upon or a link
- 		 * to.
- 		 */
- 		kdebug("gc sync");
-+		mutex_unlock(&key_gc_lock);
- 		synchronize_rcu();
-+		mutex_lock(&key_gc_lock);
- 	}
- 
- 	gc->state |= KEY_GC_DESTROYING;
- 
- destroy_keys:
--	if (!list_empty(&graveyard)) {
-+	if (!list_empty(&key_gc_graveyard)) {
- 		kdebug("gc keys");
--		key_gc_unused_keys(&graveyard);
--		if (!list_empty(&graveyard)) {
-+		key_gc_unused_keys(&key_gc_graveyard);
-+		if (!list_empty(&key_gc_graveyard)) {
- 			queue_work(key_gc_wq, &key_gc_work.work);
- 			goto out;
- 		}
-@@ -387,9 +513,17 @@ static void key_garbage_collector(struct work_struct *work)
- 	    test_bit(KEY_GC_REAP_REQUESTED, &key_gc_flags))
- 		queue_work(key_gc_wq, &key_gc_work.work);
- out:
-+	mutex_unlock(&key_gc_lock);
- 	kleave(" [end %x]", gc->state);
- 	return;
- 
-+	/* Wait for an in-flight final key_put() to finish clearing USER_ALIVE. */
-+wait_unreferenced_key:
-+	spin_unlock(&key_serial_lock);
-+	while (test_bit_acquire(KEY_FLAG_USER_ALIVE, &key->flags))
-+		cpu_relax();
-+	spin_lock(&key_serial_lock);
-+
- 	/* We found an unreferenced key - once we've removed it from the tree,
- 	 * we can safely drop the lock.
- 	 */
-@@ -398,7 +532,7 @@ static void key_garbage_collector(struct work_struct *work)
- 	rb_erase(&key->serial_node, &key_serial_tree);
- 	spin_unlock(&key_serial_lock);
- 
--	list_add_tail(&key->graveyard_link, &graveyard);
-+	list_add_tail(&key->graveyard_link, &key_gc_graveyard);
- 	gc->state |= KEY_GC_REAP_AGAIN;
- 	goto maybe_resched;
- 
-@@ -408,6 +542,7 @@ static void key_garbage_collector(struct work_struct *work)
- found_restricted_keyring:
- 	spin_unlock(&key_serial_lock);
- 	keyring_restriction_gc(key, key_gc_dead_keytype);
-+	key_put(key);
- 	goto maybe_resched;
- 
- 	/* We found a keyring and we need to check the payload for links to
-@@ -427,10 +562,13 @@ static void key_garbage_collector(struct work_struct *work)
- 	spin_unlock(&key_serial_lock);
- 	kdebug("destroy key %d", key->serial);
- 	down_write(&key->sem);
-+	atomic_inc(&key_type_dead.nr_keys);
-+	atomic_dec_return_release(&key_gc_dead_keytype->nr_keys);
- 	key->type = &key_type_dead;
- 	if (key_gc_dead_keytype->destroy)
- 		key_gc_dead_keytype->destroy(key);
- 	memset(&key->payload, KEY_DESTROY, sizeof(key->payload));
- 	up_write(&key->sem);
-+	key_put(key);
- 	goto maybe_resched;
- }
-diff --git a/security/keys/key.c b/security/keys/key.c
-index f2e6d62bc8ea..94cc041f509a 100644
---- a/security/keys/key.c
-+++ b/security/keys/key.c
-@@ -235,6 +235,8 @@ struct key *key_alloc(struct key_type *type, const char *desc,
- 	key = ERR_PTR(-EINVAL);
- 	if (!desc || !*desc)
- 		goto error;
-+	if (restrict_link && type != &key_type_keyring)
-+		goto error;
- 
- 	if (type->vet_description) {
- 		ret = type->vet_description(desc);
-@@ -322,6 +324,9 @@ struct key *key_alloc(struct key_type *type, const char *desc,
- 	/* publish the key by giving it a serial number */
- 	refcount_inc(&key->domain_tag->usage);
- 	atomic_inc(&user->nkeys);
-+	atomic_inc(&type->nr_keys);
-+	if (restrict_link && restrict_link->keytype)
-+		atomic_inc(&restrict_link->keytype->nr_keys);
- 	key_alloc_serial(key);
- 
- error:
-@@ -741,6 +746,7 @@ void key_put(struct key *key)
- 				spin_unlock_irqrestore(&key->user->lock, flags);
- 			}
- 			/* Mark key as safe for GC after key->user done. */
-+			atomic_inc(&key->type->gc_pending);
- 			clear_bit_unlock(KEY_FLAG_USER_ALIVE, &key->flags);
- 			key_schedule_gc_work(false);
- 		}
-diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-index e286ef301db5..519666e009d5 100644
---- a/security/keys/keyring.c
-+++ b/security/keys/keyring.c
-@@ -178,7 +178,7 @@ static void keyring_index_free(struct key *keyring)
- 
- 	rcu_assign_pointer(keyring->index, NULL);
- 	/* rhashtable_destroy() may sleep, so defer via rcu_work. */
--	queue_rcu_work(system_dfl_wq, &index->rcu_work);
-+	queue_rcu_work(key_gc_wq, &index->rcu_work);
- }
- 
- static DEFINE_RWLOCK(keyring_name_lock);
-@@ -493,6 +493,9 @@ struct key *keyring_alloc(const char *description, kuid_t uid, kgid_t gid,
- 	if (!IS_ERR(keyring)) {
- 		ret = key_instantiate_and_link(keyring, NULL, 0, dest, NULL);
- 		if (ret < 0) {
-+			if (restrict_link && restrict_link->keytype)
-+				atomic_dec_return_release(&restrict_link->keytype->nr_keys);
-+			keyring->restrict_link = NULL;
- 			key_put(keyring);
- 			keyring = ERR_PTR(ret);
- 		}
-@@ -939,6 +942,8 @@ int keyring_restrict(key_ref_t keyring_ref, const char *type,
- 	} else if (keyring_detect_restriction_cycle(keyring, restrict_link)) {
- 		ret = -EDEADLK;
- 	} else {
-+		if (restrict_link && restrict_link->keytype)
-+			atomic_inc(&restrict_link->keytype->nr_keys);
- 		keyring->restrict_link = restrict_link;
- 		notify_key(keyring, NOTIFY_KEY_SETATTR, 0);
- 	}
-@@ -1715,12 +1720,14 @@ void keyring_restriction_gc(struct key *keyring, struct key_type *dead_type)
- 	down_write(&keyring->sem);
- 
- 	keyres = keyring->restrict_link;
-+	if (keyres->keytype == dead_type) {
-+		keyres->check = restrict_link_reject;
- 
--	keyres->check = restrict_link_reject;
--
--	key_put(keyres->key);
--	keyres->key = NULL;
--	keyres->keytype = NULL;
-+		key_put(keyres->key);
-+		keyres->key = NULL;
-+		atomic_dec_return_release(&dead_type->nr_keys);
-+		keyres->keytype = NULL;
++	if (atomic_dec_and_test(&sesInfoAllocCount) &&
++	    IS_MODULE(CONFIG_CIFS) && IS_ENABLED(CONFIG_MODULE_UNLOAD)) {
++		queue_work(system_dfl_long_wq, &cifs_cache_clear_work);
++		if (!(current->flags &
++		      (PF_WQ_WORKER | PF_MEMALLOC | PF_MEMALLOC_NOFS |
++		       PF_MEMALLOC_NOIO)))
++			flush_work(&cifs_cache_clear_work);
 +	}
+ }
  
- 	up_write(&keyring->sem);
- 
+ struct cifs_tcon *
 -- 
 2.47.3
 
