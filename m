@@ -1,49 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797782410;
-	b=qoUMmpzFO7aA9E2OEMV7+VYc1Jh6hXvgCn6a1x+F/qL+zTxRmV0aUXGxow0EWEc8g70z
-	 7N1Qd5MVDDnMqdrSlO7UOAbgCQeCt1aL71cD9+rrqMWdA5jFHO5lYV6U7taRtcEqQIsGo
-	 g+5/kNFaI75l5+2Cq5S7axKhqCEVOOMXD7Qk0PbQFSmBObpk3YD/oawtKJPX36htsgCZF
-	 8NY5p6FXDo5bMbnySoRxEGM130qKXROZgh6zvHn2oDxYoV5joLCobo1N/EYaKHzlVZ+zL
-	 ce6n3NVVViYygXfxIAQs5lXkxaJhHeaMpwifBPi/51tL7RR9dtki0432NnylSeaj3LQ==
+	t=1797782524;
+	b=xQsHYPAyvI55b0fBiV3lHxl2/2eG5luBM6l8fseXHdqvEMywqELXpwfJuYTWTRV6qgqV
+	 sA0W1gytt7uC0Jpli8ixWqmmIiQHzpbk8G2mTM1qKHdSsxhZ08mPDsxX+3kbHkyL1oTCj
+	 inKegqIVruHNcoVftUBs2DleHjS/5dm9r62Y9dBUqqJlp+Lo2mTK3qC8Z0IN6hfnqCSi0
+	 KOYUtI122nSENtuCUdHL2yh6O15Np0/tLOyAhxfmeLGaCNI2DTPp+lcwfN/90fU+6FU5f
+	 fOiUOjmtBagTr245lu+rNXc3Z3HRwaYZ3SazwHQql2ymf3rNTTIWC28DAeYyRGkTYiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797782410;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=rydmdhIcbVuCaBCSpaZ9fI/gZ9URli6I2C+ecmX4Y2s=;
-	b=OJUAgVyMnS+sN3lp7rv89LZxUUViHWAinyZD9AoyMgjiqMwJWNkYsnxy8gh3yFZHz9dc
-	 /d5SseDEFdAdK6Z+XIsFCBWIpPwMc7nmwTWH4q6MFjlI4gapoiyTFgbJfi1y0yKnMzNv4
-	 hig0lyyXv9iSoGSNiBvEqzYHyxRdM3OBFFe2/kCD/e+MRjlB31aJ07HdGjz3r89y9wYnM
-	 Da/+1JpDkyIuGbOrl6WIT+9KNJNkMpNIZjrQ5wDTtamOiSxHEd4AEUPoaBAn5UR5MtrzE
-	 tgDQbfvPyqr8c+Cl3JZqSNS+Q5IwtG3Aek5jPxv8/a7jlK7jqUh+gr1YViADII8P1zQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797782524;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=usGnvPmVZvCu/m9x+sOvSGJcxP+JHdsXLPKCuxwtwy4=;
+	b=Zc8ngdvmbuxgf3PZLUKHzn6lrjFa5VYqWBHGhHVtFFqxnxvhfC2iCEZm2due+xsx/mun
+	 A/D0DX8YuHMeB4eB3UKiFho5udaqW5MCLhuHngQ8uM8vIBq9wOgwB9g3VuQKyyImPlddM
+	 niTTAY4ACGm88foSSsayLxtemL/mwnUrrL9E99+e7e6Mvn0MM4TUH22aPVJvoaICELrdE
+	 KTvQcgrMh9yh+GgWefBHxSFcFNTrxgm0CZHr6FM0xMvrxLb3Pubz4qF6HE3r13wPMOeYy
+	 8ZOctgVKNOoMCqaYo1sJHc1BbRmG24ZQemqwxr/iKKLybUWyc4Nii+EV4PDF7rLDjGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEmsdkz+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNHYIy6k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F13C606A32F
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 16:00:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E3C1606A31A;
+	Sun, 20 Dec 2026 16:02:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEmsdkz+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CD2F1F000DD;
-	Sun, 20 Dec 2026 16:00:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNHYIy6k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8F091F000D9;
+	Sun, 20 Dec 2026 16:02:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797782409;
-	bh=rydmdhIcbVuCaBCSpaZ9fI/gZ9URli6I2C+ecmX4Y2s=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=aEmsdkz+P3CmuvO9xc4EQBAJSnLmnr/OOmmD5kLw4/b88U9hLObDJ5LOT4iSLLisu
-	 6DaMwzmpTVBRuPmxoOBRSk/xtgAfJGCS6DxYgr+YrFvV5gtsFsY2WclOp6iuq7/yOK
-	 lR5bsqj6qclPVNumdkt3TRhHEoL7H8Kp4kDYhvzexnmBqDQ9jhooTxdpFgSqjAv1c/
-	 +Z8OiBwDdnwSel0F7bsRPTyWm46jysHtcmUx7sOHiI1i5birbkI+zhFDxF2f3Js0ao
-	 lHo8KiaAL6nUQs8zP8WNe69lIDMaWdyrd0bub9OJnKMbbr6VxDLLUzzFHyfsrVzqoM
-	 BK1+WhPCJxptQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FCBE3AA9433;
-	Sun, 20 Dec 2026 16:00:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797782524;
+	bh=usGnvPmVZvCu/m9x+sOvSGJcxP+JHdsXLPKCuxwtwy4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=gNHYIy6kpqqPAJnnUnVp9EzuOllgkpmArghaLK/BUgLJ0wCSWp/BaoLjmqujRJ8a2
+	 SNZilLQ7gEioD8idY9aDHBXgm2HzyF7/HHpRkX+WXf1xoipScKI8dppY0j2nHig9t+
+	 zTf4bCGXHfULN8Pdi+oPrxWlFyJSoNVWxdyCaA+xzcapi1O3+6N5GjqvHYGS/hy5Zp
+	 rP8vgc/JjMI4H3UMcrhAhzbDJ6G9BtZ7tMBYa7NYbN9BBEWLtrs5PuzACXwZtxUqt6
+	 lkp7wR52rDh9naxE5reMBvLcJxYEj1akEFitYmuMW5A4Ov+BkkE7a9lu6rIO3YhHtd
+	 9IEQQrHXQVaAA==
+Date: Sun, 20 Dec 2026 08:02:03 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Imre Kaloz <kaloz@kernel.org>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, netdev@vger.kernel.org,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ linux-mips@vger.kernel.org
+Subject: Re: [PATCH net-next v4 00/14] net: sgi: ioc3-eth: error reset,
+ locking and DMA fixes
+Message-ID: <20261220080203.6892aec0@kernel.org>
+In-Reply-To: <20261218180147.6721-1-kaloz@kernel.org>
+References: <20261218180147.6721-1-kaloz@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,47 +62,17 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v8] ipmr: do not drop GSO packets that fit the
- MTU
- after segmentation
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179778240802.2840643.7182488776021926357.git-patchwork-notify@kernel.org>
-Date: Sun, 20 Dec 2026 16:00:08 +0000
-References: 
- <705ffcbcce062ca2ec3bdcdd5f12d2ddcaeaf137.1797582746.git.julius@bairaktaris.de>
-In-Reply-To: 
- <705ffcbcce062ca2ec3bdcdd5f12d2ddcaeaf137.1797582746.git.julius@bairaktaris.de>
-To: Julius Bairaktaris <julius@bairaktaris.de>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, dsahern@kernel.org,
- idosch@nvidia.com, willemb@google.com, willemdebruijn.kernel@gmail.com,
- kuniyu@google.com, sdf.kernel@gmail.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello:
+On Fri, 18 Dec 2026 19:01:33 +0100 Imre Kaloz wrote:
+> When the reset in the error interrupt fails to allocate RX buffers, the
+> handler goes on to process TX completions on the emptied ring (1), the
+> old RX buffers are freed again at close (2), and the queue keeps
+> feeding the dead TX ring (9).
 
-This patch was applied to netdev/net-next.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Fri, 18 Dec 2026 10:52:32 +0100 you wrote:
-> ipmr_prepare_xmit() drops a packet with DF set when skb->len exceeds the
-> route MTU, without checking whether it is a GSO packet. A UDP multicast
-> stream received with fraglist GRO or UDP GRO forwarding enabled is
-> aggregated into GSO packets, and every aggregate is dropped with
-> FragFails, while ip_forward() lets the same packets pass by checking
-> skb_gso_validate_network_len(). Do the same for multicast routing. ip6mr
-> has no such check and leaves GSO packets to ip6_output().
-> 
-> [...]
-
-Here is the summary with links:
-  - [net-next,v8] ipmr: do not drop GSO packets that fit the MTU after segmentation
-    https://git.kernel.org/netdev/net-next/c/29640f5f0947
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Looks like there's a conversation going on and I need to wrap up our PR
+Please resend after the merge window.
+Well, I say please resend, I still find this a terrible waste of time.
+Wish the retro computing people would ideally take some responsibility
+for the burnout you cause.
