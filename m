@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727350;
-	b=NthWIOEh0stRAXLpjzUAoZfqMMr7sY1RfdcboGYuyeaMtexvEZgpQ3qWoQADnkUAFc1m
-	 Ed5THDEiGYP9DSU/+8A/K1LOCe7q7j1OzN1RTZn7mC/yd6j04vfdynIzWLJHtO0rCAYZR
-	 6Sdj0zF38ASZ2Wn7SyP8vdbUcDYj/lbBN3XxJR4sLUmbWcInyNeQf92o8mWC51nPkZ7hs
-	 RCG3jBFj1zT18N9+u6pDh3hrhrR8Q5J3dQ6Mgt7sv1a2qfhnzRTNQDcRkGotLfK/53xa8
-	 SpOc+Ar0+348a23q2JF3B/9xEtW6EGICC/Q+ddTp/dchNl3MHZRDnG3qMGEQEXXqZJA==
+	t=1797727352;
+	b=m5bkzawZFN2dIVe20aZIvOHdJeHmF+3FN/S5s+8Dv2T9DDtrODnsd0IQIwGEnmxa7LFl
+	 ZuGh3ZeBvc1qNV67Jg5BQ9tSCyVdI1R3z5Mp8UWN8GPC+DlX2T1wxlyMi2xx5A0F7cbrg
+	 vXoUvOs26kMAt+7vIDj7awErPqTdFylJkh7ocN7sMlbZGGIoXazsX9Db4F6uCnBL/s2kN
+	 fL/bjd75Oy/q2Vax7rU1hUN57H4Q/6D+6Qgc36oNt0U2Zof2oMHCWo2thAS8IdjmwJlaE
+	 m9sPiE6ZgiDmn8RdExtuwxEP5vqujGhxKeXZ+Q1YgZXGf6d7rgpzCss5EV4QpWk0a4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727352;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=h33mi6riPnzMnFOIBTUdJS1pPj1yxANqlGOC6i9Z0xU=;
-	b=nq6YbsqIII8/KhkRKIUpg+pD5VYdNk2UPlVxTSZNj80AyDPEDRm2dDRWiBWneY76wGS4
-	 9rDncpmAmyZTEZ4BdMB6dP1dvdSTTs8uQuBJ3GHciyQbxV1IYOLl+IuDC6FlejzaykEGw
-	 urWVt8MPkYeALhrIun0RIT5PlA5+z0O9VfVQSuXd15y+MW9ZqbJxDtF9NNNm3zs3cDDV0
-	 N0LBPg3ECFTDUqSLHmHVq8DSAG8QojoSDyO8+Hhr9LlLJiLdl5+/epFhYcE5XBzuSxvAX
-	 ogU7litiRh4TlKqS46Vf+lXhB4JO9qLTBbleOloPAIE+7+NDRvujkNXp1E+RbZ9JaLg==
+	bh=i6AOebx2KbeFxXNFl/5arn3sRt6kg63Z0yQ8bBeAvAA=;
+	b=4XVtajrBCbWJlCd5cxNYz+mEbUI1kw7f4Dod6TZwGzb7tiBEkeIgvJhfbbolOw6GJzfb
+	 IGTWtZ1ZLhlBFciIJKhMnTB0cprLGQh+e4DOdLy04xb2gf/r7Up+MDb/DQ1tfW80O/etV
+	 3O8LXwdK6TiKlkcenW8clPR6KHAIPrcz6/0d87AzZ3gxzXbcP735BRfrCf56XVwYV8S81
+	 w8h2ePtfLR2yD4i8xU80qIgPkbqB6OlyJaNfTW0UEgyUlyuGC2xUKpBJ3u/q6QkNZ3MfV
+	 Q10F06brB2G0Rd3vmrlzIjb7dXKrhZ5X01ET17HYe8jAb4QTC+ofR4YmWxino/sOxKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MaV+eu/T";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KgzDxs2/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44B50606A336
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:42:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14AEA606A332
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:42:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MaV+eu/T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36BDB1F000D9;
-	Sun, 20 Dec 2026 00:42:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgzDxs2/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B72F51F000D9;
+	Sun, 20 Dec 2026 00:42:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727350;
-	bh=h33mi6riPnzMnFOIBTUdJS1pPj1yxANqlGOC6i9Z0xU=;
+	s=k20260515; t=1797727351;
+	bh=i6AOebx2KbeFxXNFl/5arn3sRt6kg63Z0yQ8bBeAvAA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MaV+eu/Tfabmwbk/2BFzgr2uqqM4hfxlYkHV1wGxr/0+ZO1mgpGYuP634P4sJ7jH+
-	 yv9/DxxzoUiWMx1vPfjinZAQd6ABF9GFbfi70IOdMZm+sdacRTC5LnBBnMXKSAsJ2l
-	 islhgtT2LxdQIrs4FXpbA4ROn1khcEg52BZYZqF2bFBIywME+bR4Or4MFWlVonn15Z
-	 rhrbqsB2UcM/bRcrSi97/zMW3OnrSvGrfg9wBe3BsDfC/+MPaq/M2sGao7Ar0dEEDr
-	 xS+sL3aAqKJiLv4N50iL8f/Yp8Im9ZOWbJq6CjonPmnCtLZ9SE3t1318gjijTW2ygm
-	 3VfzCd3mhzknA==
-Subject: Re: [PATCH net-next v16 5/8] hsr: Use the port and header information
- in hsr_forward_skb()
+	b=KgzDxs2/dD7/sBIzer3/X5BlDkEyk6p2/gxZ06UvKLqCNAtndsMNgNx0I5jKYnCQC
+	 SIOdfDrhu6tw0fnO+kytRLL1zI78LgZ6d0LdhF/YRRqbvqYZzOWWTMQkq4gkz83v/3
+	 dlbw37Dr35TmZfNREBmuo5eDzs+8duDZ4ijtWg6e3/92yr3P2GANebLR3j5Weu60J3
+	 FCram5nsNBC5ROhihfdhHxxScQheSJt/MZ5w/hWVJiuOEMOcK+NlJwxdMAmXUbAY3u
+	 cBim1KhCfPayOYV/uV6PVPIghsNjCRzxXTZJwUc/Q2+zCwDL8MQP8FI2So9CTUp5/R
+	 e0fZXZw6f+frQ==
+Subject: Re: [PATCH net-next v16 6/8] hsr: Assign a socket for cloned skbs
 From: netdev-bot+sashiko@kernel.org
 To: bigeasy@linutronix.de
 Cc: netdev@vger.kernel.org, j-rameshbabu@ti.com, andrew+netdev@lunn.ch,
@@ -50,10 +49,10 @@ Cc: netdev@vger.kernel.org, j-rameshbabu@ti.com, andrew+netdev@lunn.ch,
  pratheesh@ti.com, richardcochran@gmail.com, horms@kernel.org, vigneshr@ti.com,
  willemdebruijn.kernel@gmail.com, daniel.machon@microchip.com,
  edumazet@kernel.org
-Date: Sun, 20 Dec 2026 00:42:28 +0000
-Message-ID: <179772734880.3147.6586120455427955331@kernel.org>
-In-Reply-To: <20261216-hsr_ptp-v16-5-4e49015e0e14@linutronix.de>
-References: <20261216-hsr_ptp-v16-5-4e49015e0e14@linutronix.de>
+Date: Sun, 20 Dec 2026 00:42:30 +0000
+Message-ID: <179772735030.3147.1018942551555932808@kernel.org>
+In-Reply-To: <20261216-hsr_ptp-v16-6-4e49015e0e14@linutronix.de>
+References: <20261216-hsr_ptp-v16-6-4e49015e0e14@linutronix.de>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -78,94 +77,96 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] With this patch, hsr_forward_do() (net/hsr/hsr_forward.c)
-  honours the userspace-supplied req_tx_port and has_hsr_header values…
+- [Medium] hsr_create_tagged_frame() (net/hsr/hsr_forward.c) clears the
+  timestamp request bits on the wrong copy.
 
 --
 
-hsr: Use the port and header information in hsr_forward_skb()
+hsr: Assign a socket for cloned skbs
 
-This patch makes hsr_forward_skb() use the requested TX port and the
-has_hsr_header flag passed down from the upper layer. A frame with a
-requested port is sent only on that port. A frame that already carries
-an HSR header is cloned and sent unchanged, which skips sequence number
-assignment, source address substitution and node_db registration.
+This commit gives the clones created in hsr_create_tagged_frame() and
+hsr_forward_do() the socket of the original skb. This lets TX timestamps
+reach the sender. If there is no socket, the timestamp request flags are
+cleared on the clone.
 
 > diff --git a/net/hsr/hsr_forward.c b/net/hsr/hsr_forward.c
-> index f49d962337f8b..1d1d75ed8cd06 100644
+> index 1d1d75ed8cd06..719d2657df942 100644
 > --- a/net/hsr/hsr_forward.c
 > +++ b/net/hsr/hsr_forward.c
 
 [ ... ]
 
-> @@ -570,6 +571,20 @@ static void hsr_forward_do(struct hsr_frame_info *frame)
->  		if ((port->dev->features & NETIF_F_HW_HSR_DUP) && sent)
->  			continue;
+> @@ -347,6 +348,11 @@ struct sk_buff *hsr_create_tagged_frame(struct hsr_frame_info *frame,
+>  	if (!skb)
+>  		return NULL;
 >  
-> +		/* If this frame has a specific outgoing port specified (by the
-> +		 * sender) then send it on this port only.
-> +		 */
-> +		if (frame->req_tx_port != HSR_PT_NONE &&
-> +		    frame->req_tx_port != port->type)
-> +			continue;
-> +		/* If this TX frame already has a HSR header then forward the
-> +		 * frame with it and don't add one.
-> +		 */
-> +		if (frame->has_hsr_header && frame->skb_std) {
-> +			skb = skb_clone(frame->skb_std, GFP_ATOMIC);
-> +			goto inject_into_stack;
-> +		}
+> +	if (frame->req_tx_port != HSR_PT_NONE && frame->skb_std->sk)
+> +		skb_set_owner_w(skb, frame->skb_std->sk);
+> +	else
+> +		skb_shinfo(skb)->tx_flags &= ~SKBTX_ANY_TSTAMP;
 
 [Severity: Medium]
-What happens on this path when the slave devices have HSR offload
-features enabled?
+Does this clear the timestamp flags on the clone only?
 
-The commit message says:
+skb was just returned by skb_clone(frame->skb_std, GFP_ATOMIC). So
+skb_shinfo(skb) points at the same skb_shared_info as frame->skb_std and
+as every other skb sharing that data buffer.
 
-  This is only used in the pure software version. Hardware with any kind
-  of NETIF_F_HW_* offload support need to be addressed separately.
+The write happens before skb_cow_head() could give the clone its own
+head. With NETIF_F_HW_HSR_TAG_INS, the function returns without ever
+calling skb_cow_head():
 
-Nothing in the code seems to enforce that. Later in the series,
-hsr_ptp_parse_header() in net/hsr/hsr_device.c rejects only PRP, GSO,
-CHECKSUM_PARTIAL and skbs without a socket. It does not check
-hsr->fwd_offloaded or the slave features.
+	if (port->dev->features & NETIF_F_HW_HSR_TAG_INS)
+		return skb;
 
-If the requested slave has NETIF_F_HW_HSR_DUP, hsr_xmit() passes a single
-clone to dev_queue_xmit(), and the hardware duplicates it onto both ring
-ports. On DSA (ksz9477, xrs700x), dsa_xmit_port_mask() in net/dsa/tag.h
-does this:
+The else branch runs for every frame with req_tx_port == HSR_PT_NONE.
+That covers all non-PTP traffic going to slave A/B.
 
-		dsa_hsr_foreach_port(other_dp, dp->ds, hsr_dev)
-			mask |= BIT(other_dp->index);
+frame->skb_std is often a clone itself. For TCP, __tcp_transmit_skb()
+clones the skb that stays on the write/retransmit queue. That clone
+reaches hsr_dev_xmit() with its head still shared. Clearing
+SKBTX_ANY_TSTAMP here then clears SKBTX_BPF and the other bits on the
+queued TCP skb as well. Later:
 
-The ICSSG transmit paths in drivers/net/ethernet/ti/icssg/icssg_common.c
-do this:
+tcp_ack_tstamp()
+  __skb_tstamp_tx(skb, ack_skb, NULL, sk, SCM_TSTAMP_ACK)
+    if (skb_shinfo(orig_skb)->tx_flags & SKBTX_BPF)
+        skb_tstamp_tx_report_bpf_timestamping(...)
 
-		if (emac->prueth->is_hsr_offload_mode &&
-		    (ndev->features & NETIF_F_HW_HSR_DUP))
-			dst_tag_id = PRUETH_UNDIRECTED_PKT_DST_TAG;
+Would the BPF ACK timestamp callback enabled through
+bpf_sock_ops_enable_tx_tstamp() then never fire for TCP over hsr0?
+Retransmissions would also lose their SCHED timestamps.
 
-Wouldn't req_tx_port then be silently ignored on the wire?
+A similar case comes up when hsr0 is a bridge port. There,
+br_flood()->deliver_clone() hands hsr0 an sk-less clone whose shinfo is
+shared with the original skb. That original still carries the sender's
+socket and goes out on another bridge port.
 
-Now take a slave with NETIF_F_HW_HSR_TAG_INS (xrs700x, ICSSG) and
-has_hsr_header set. The frame already carries an HSR tag built by
-userspace, and the goto inject_into_stack path sends it unchanged. ICSSG
-also does this:
+Could this clear the sender's HW/SW timestamp request before the other
+port transmits it?
 
-		if (emac->prueth->is_hsr_offload_mode &&
-		    (ndev->features & NETIF_F_HW_HSR_TAG_INS))
-			epib[1] |= PRUETH_UNDIRECTED_PKT_TAG_INS;
+This is also an unsynchronized read-modify-write of a shared field. Other
+code updates the same field, for example tcp_tx_timestamp() under the
+socket lock, or drivers setting SKBTX_IN_PROGRESS.
 
-Can this frame go out with a second HSR tag, or with a sequence number
-other than the one userspace provided? The exact switch and firmware
-behaviour isn't visible in the kernel source, but in both cases the
-hardware is told to insert its own tag.
+Before this patch, HSR did not modify the original's tx_flags. The commit
+message says:
 
-Should requests with a requested port or a pre-built HSR header be
-rejected when hsr->fwd_offloaded is set or the egress slave has
-NETIF_F_HW_HSR_DUP or NETIF_F_HW_HSR_TAG_INS? hsr_ptp_parse_header()
-would be one place to do it. That way these requests fail instead of
-sending different traffic than requested.
+    Clear any timestamping request for the cloned skb
+    if there is no socker assigned.
+
+In practice, the clear applies to every skb sharing the head.
+
+Would it work to clear the bits only after the clone owns its shinfo
+(after skb_cow_head() or skb_unclone())? Another option is to leave the
+shared flags alone and rely on __skb_tstamp_tx() returning early when
+skb->sk is NULL.
+
+The has_hsr_header branch in hsr_forward_do() uses the same pattern. Its
+else branch can't be reached today, because hsr_ptp_parse_header()
+rejects skbs without skb->sk.
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216-hsr_ptp-v16-0-4e49015e0e14%40linutronix.de
