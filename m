@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727538;
-	b=sMzJ5dkySS2gK8kjcypHab8ubZp/xxOr6pUoDlE7aY7aKQ5mjtwnVV6lhKMgTWaVZuio
-	 /JSqRC+WJp9DiLqJuW0zf03f1Jfzo5V/GwG28JvNAymI8EpM8/xiZarISZFaW6/8gj0Oi
-	 q8DODbzBxOsRCugPNpzkqMwJ45x5XGlbSSi6Nj5oIjmjMDPfaA02jReoVujJ+DuXYs9vt
-	 3vo1vqA24nvpeEpRg6du8JgwntEE7dJ0dCTHj3ff3ia+5iYOVqGt3u/W5aCjWUrqFhP7d
-	 Ys/JBJtoF9n1gTOJBNVlytRwfIDD/P3djyzq0eJd9ZOs5F6Q8WLyjj241UKiWTB+fKA==
+	t=1797727540;
+	b=dNch2bV1EiJ6IBKDCN94PmG9RsDQE78iv5TzIBYPEsmfCuaQqLBCUcF0UlBroEtCL6ao
+	 suK64qY9fbgqxBd/KRy1BubdqlFEQnVLPyb9DKtv4nCEXUWCoWOgRQ0pqRplE1YqZqeNP
+	 5ZH6BgLl55R7sPiF1iVAh1IFwtPWvXBVwGNTzq+7UUjzv3VdzFUiP2MWSZBm3ExlKf2oX
+	 M3kiuUbSDFJ8vt1H61cD/cAUrCkVCfwdlgGV1Bhzvn6OZTqmDlYdeX8C0KqVOUlf1xlrb
+	 HEUVxZmg3M5mS6rH8PORHE949Mfki/ykcnlAaMt1TtqDar4+BdPSN7k2d558HqlNLEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727540;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=fPqTZqLrkA3BiXooq72WNgeSRsP7eBnZPm17xDY8eLc=;
-	b=HnDc+uvZfNDUHPsNlV+HTeYOrp4sZpEFFiK5zGlqVyevcNKELjyRxaT6i+vVi0YWiPxR
-	 zS2sEnlHSIVGiw17DhMRiGkcrAc+0pATXgJXvoURvQy3kMKjd09Q9e9hArm4XTDgwXneZ
-	 WHXwL7bcf96Drjpa6OaaNxWn9JFpsjiThs+rg2q4YbBTLZKAMeP8ap3th6xHdMN+UNZc7
-	 iOFbM5w1B6qDXq+1ZeaJC+8jHuZjBl/FU4X7NThAmr8MTf4d2B1x4enNT1IbAQgcVP0Hd
-	 oaZQTVSLAHzKaMQmyVWYDzk6uBRo5czbdg8IkDcgta54rvjpSzpOU5I0PooFwCsVXkw==
+	bh=slAjS56+dCnuJ7i0sXZqQtiSOwEMqJoN7SDJUd9BD+Q=;
+	b=1bOvVqID87y5c/aOff6P237lGzA30Wstbpe1DPaJ9aS5ZeP3cPkr2asspLoNiqfnrOH0
+	 9gpbBepWQjtASk1HxLnG9YXIf+cGhX/SDPZ6HujjvQHiX3G7lJy7+IF/naG0bgIlvMLSl
+	 9t7PjC4HmEFInGnvVcEnIb/4yZWH4hguIWxT+g2WvQIuT7D+tEE6IbtUPa48LqsGNkbUe
+	 eJ0thPNreqvcq07YmSVFdIenVVkxRxLgV/ImkyIp3ASpXtqAyytA2UH+g1599KT0jefPF
+	 yMVQAN6fg1RS/Yp5gf5ZL22BnbsD9ih2o/uytj/ld0ruie3Y0QStgD6FR1wBjYri+QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ccOkTkCd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="io65olq/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DEE8606A32F
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:45:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346BC606A334
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:45:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ccOkTkCd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5CCF1F000D9;
-	Sun, 20 Dec 2026 00:45:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=io65olq/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 149031F000DB;
+	Sun, 20 Dec 2026 00:45:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727538;
-	bh=fPqTZqLrkA3BiXooq72WNgeSRsP7eBnZPm17xDY8eLc=;
+	s=k20260515; t=1797727539;
+	bh=slAjS56+dCnuJ7i0sXZqQtiSOwEMqJoN7SDJUd9BD+Q=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ccOkTkCdupDQgC3Oqh0vL/1PO5k1qWtLBanEJHha9EqKcoP/8SxiqtrrgdnvYlkI5
-	 RGj9YBhDSky12eLt5TH4/taW9gFS87McxsAgalMPzA3udZKVZcWAbgx3w8A61Lr4ny
-	 xbnXfRzU92APJ/3MZ+WrDtFXpTAw+aOwspDmQZWpp+krCDK9rl0PPudreRa7UiLRcj
-	 JF3RJb2ehLN+EiX2bB90JW+lnL2KBFcOaTFDahqTyAXLekbUKCSruWkwBrOhP+EQIJ
-	 UNZ3MWPeZduJ1cZ2fCurSkfvz0APvNyQJQW0p+s3zyOOshtggOtAwQ9LsN6lrbhOPV
-	 TE6ajnsv0AbRg==
-Subject: Re: [PATCH net-next v5 1/7] net: phy: broadcom: Report failed ECD
- pairs as unspecified
+	b=io65olq/8DCYnLKqFsP5fn2niyKxFFFz5bnBY6HwpvV4TX9hVoa56edPPu2dJ9vo+
+	 raLzvr0rPuM8YbkIHFJlqMAf2GIhjfssVuod/Rz0HhCWK8gNFenDhBNa2L2EbhiKtt
+	 tUKjYGWYM5/tboprdW2ZQUVjv4n0jXVFsJBGxmKr2+WCDTx1mhVMjk4Mam+zyeiek9
+	 ZM+KTFEKpuNfRG5HpRqS61k6twpo/R/tvoF+9jdR+7JqikomTVkiVBNYcK2prrZfR+
+	 t9emtJIf0/YSlDm9n38qOuYQKZx1lYlufMgZTDAU8ZPVliCE49CrAU5u5AaN/1MAYV
+	 t6rYdQAVMjiAQ==
+Subject: Re: [PATCH net-next v5 3/7] net: phy: broadcom: Propagate shadow
+ register read errors
 From: netdev-bot+sashiko@kernel.org
 To: florian.fainelli@broadcom.com
 Cc: netdev@vger.kernel.org, nb@tipi-net.de,
@@ -49,11 +49,11 @@ Cc: netdev@vger.kernel.org, nb@tipi-net.de,
  linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, richardcochran@gmail.com,
  michael@walle.cc, jonathan.lemon@gmail.com
-Date: Sun, 20 Dec 2026 00:45:37 +0000
-Message-ID: <179772753720.3147.11410551233177660431@kernel.org>
-In-Reply-To: <20261217173525.2300801-2-florian.fainelli@broadcom.com>
-References: <20261217173525.2300801-2-florian.fainelli@broadcom.com>
-X-sashiko-severity: Low
+Date: Sun, 20 Dec 2026 00:45:38 +0000
+Message-ID: <179772753859.3147.17378940376327355663@kernel.org>
+In-Reply-To: <20261217173525.2300801-4-florian.fainelli@broadcom.com>
+References: <20261217173525.2300801-4-florian.fainelli@broadcom.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,126 +66,126 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
-- [Low] Besides the 0x47ae fix, the patch changes what happens when a
-  length-register MDIO read fails, and the commit message does not…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix is incomplete.
+- [Low] The commit fixes a real defect but has no Fixes: tag.
 
 --
 
-net: phy: broadcom: Report failed ECD pairs as unspecified
+net: phy: broadcom: Propagate shadow register read errors
 
-When an ECD measurement fails, the engine leaves the saturated value
-0x47ae in the pair's length register. This patch reports such pairs as
-unspecified and leaves out the fault length. The length register is now
-read for every pair, and a distance is only reported for OPEN and SHORT
-results.
+This commit makes bcm_phy_read_shadow() check the return value of both
+the shadow select phy_write() and the following phy_read(). It returns
+the negative errno instead of masking it with MII_BCM54XX_SHD_DATA(),
+so callers checking for "< 0" can now see MDIO errors.
 
 > diff --git a/drivers/net/phy/bcm-phy-lib.c b/drivers/net/phy/bcm-phy-lib.c
-> index b64beade8dd93..28f7d4cb85913 100644
+> index 4daafe2467942..a8f01e3b465d8 100644
 > --- a/drivers/net/phy/bcm-phy-lib.c
 > +++ b/drivers/net/phy/bcm-phy-lib.c
-> @@ -722,19 +722,31 @@ static bool bcm_phy_distance_valid(int result)
->  	return false;
->  }
+> @@ -241,8 +241,17 @@ EXPORT_SYMBOL_GPL(bcm_phy_handle_interrupt);
 >  
-> -static int bcm_phy_report_length(struct phy_device *phydev, int pair)
-> +static int bcm_phy_cable_test_report_pair(struct phy_device *phydev,
-> +					  u8 pair, int fault)
+>  int bcm_phy_read_shadow(struct phy_device *phydev, u16 shadow)
 >  {
-> -	int val;
-> +	int code = bcm_phy_cable_test_report_trans(fault);
-> +	int len;
->  
-> -	val = __bcm_phy_read_exp(phydev,
-> +	len = __bcm_phy_read_exp(phydev,
->  				 BCM54XX_EXP_ECD_PAIR_A_LENGTH_RESULTS + pair);
-> -	if (val < 0)
-> -		return val;
-> +	if (len < 0)
-> +		return len;
-
-[ ... ]
-
-> @@ -772,23 +784,22 @@ static int _bcm_phy_cable_test_get_status(struct phy_device *phydev,
->  	pair_c = FIELD_GET(BCM54XX_ECD_FAULT_TYPE_PAIR_C_MASK, ret);
->  	pair_d = FIELD_GET(BCM54XX_ECD_FAULT_TYPE_PAIR_D_MASK, ret);
->  
-> -	ethnl_cable_test_result(phydev, ETHTOOL_A_CABLE_PAIR_A,
-> -				bcm_phy_cable_test_report_trans(pair_a));
-> -	ethnl_cable_test_result(phydev, ETHTOOL_A_CABLE_PAIR_B,
-> -				bcm_phy_cable_test_report_trans(pair_b));
-> -	ethnl_cable_test_result(phydev, ETHTOOL_A_CABLE_PAIR_C,
-> -				bcm_phy_cable_test_report_trans(pair_c));
-> -	ethnl_cable_test_result(phydev, ETHTOOL_A_CABLE_PAIR_D,
-> -				bcm_phy_cable_test_report_trans(pair_d));
-> -
-> -	if (bcm_phy_distance_valid(pair_a))
-> -		bcm_phy_report_length(phydev, 0);
-> -	if (bcm_phy_distance_valid(pair_b))
-> -		bcm_phy_report_length(phydev, 1);
-> -	if (bcm_phy_distance_valid(pair_c))
-> -		bcm_phy_report_length(phydev, 2);
-> -	if (bcm_phy_distance_valid(pair_d))
-> -		bcm_phy_report_length(phydev, 3);
-> +	ret = bcm_phy_cable_test_report_pair(phydev, ETHTOOL_A_CABLE_PAIR_A,
-> +					     pair_a);
-> +	if (ret)
-> +		goto out;
-> +	ret = bcm_phy_cable_test_report_pair(phydev, ETHTOOL_A_CABLE_PAIR_B,
-> +					     pair_b);
-> +	if (ret)
-> +		goto out;
-> +	ret = bcm_phy_cable_test_report_pair(phydev, ETHTOOL_A_CABLE_PAIR_C,
-> +					     pair_c);
-> +	if (ret)
-> +		goto out;
-> +	ret = bcm_phy_cable_test_report_pair(phydev, ETHTOOL_A_CABLE_PAIR_D,
-> +					     pair_d);
-> +	if (ret)
-> +		goto out;
->  
->  	ret = 0;
->  	*finished = true;
+> -	phy_write(phydev, MII_BCM54XX_SHD, MII_BCM54XX_SHD_VAL(shadow));
+> -	return MII_BCM54XX_SHD_DATA(phy_read(phydev, MII_BCM54XX_SHD));
 
 [Severity: Low]
-Is this change to error handling intended? The commit message does not
-mention it.
+Should this have a Fixes: tag?
 
-Before this patch, _bcm_phy_cable_test_get_status() ignored the return
-value of bcm_phy_report_length(). The length register was only read for
-pairs where bcm_phy_distance_valid() was true. If that read failed, only
-that one length was lost. All four pair results were still reported and
-*finished was set to true.
+Before this change, an MDIO failure here returned 0x3fb. Callers that
+check "< 0", such as the SHD_MODE, SCR3 and APD users in broadcom.c and
+bcm-phy-lib.c, then wrote that value back into PHY configuration
+registers.
 
-Now bcm_phy_cable_test_report_pair() reads the length register for every
-pair, including OK, INVALID and BUSY pairs. Any MDIO read error makes
-_bcm_phy_cable_test_get_status() jump to out. At that point the results
-for the earlier pairs are already in phydev->skb, and *finished = true
-never runs.
+git blame puts both of these removed lines in:
 
-phy_state_machine() then handles the non-zero return:
+a1cba5613edf ("net: phy: Add Broadcom phy library for common interfaces")
 
-	case PHY_CABLETEST:
-		err = phydev->drv->cable_test_get_status(phydev, &finished);
-		if (err) {
-			phy_abort_cable_test(phydev);
+That commit moved existing broadcom code into bcm-phy-lib.c, so the
+pattern may be older still.
 
-phy_abort_cable_test() calls ethnl_cable_test_finished(). That closes the
-nest and multicasts the partial message. It then calls phy_init_hw().
+Other fixes in this series carry Fixes: tags, for example "net: phy:
+broadcom: Report failed ECD pairs as unspecified". Without one, stable
+tooling may not pick this patch up.
 
-So if one length read fails, can userspace get a completed cable test
-notification that covers only some of the pairs, followed by a PHY
-re-init? This includes a failed read of an OK pair's length register,
-which the old code never read.
+> +	int ret;
+> +
+> +	ret = phy_write(phydev, MII_BCM54XX_SHD, MII_BCM54XX_SHD_VAL(shadow));
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	ret = phy_read(phydev, MII_BCM54XX_SHD);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	return MII_BCM54XX_SHD_DATA(ret);
 
-Would it work to read all four length registers before the first call to
-ethnl_cable_test_result()? If not, could the commit message at least
-mention the new error propagation, since the patch carries a Fixes tag?
+[Severity: High]
+Two callers still turn the new negative return into a plausible register
+value. Is the fix complete without updating them as well?
+
+bcm54xx_config_clock_delay() in drivers/net/phy/broadcom.c doesn't check
+the return value:
+
+    val = bcm_phy_read_shadow(phydev, BCM54810_SHD_CLK_CTL);
+    if (phydev->interface == PHY_INTERFACE_MODE_RGMII ||
+        phydev->interface == PHY_INTERFACE_MODE_RGMII_RXID) {
+        val &= ~BCM54810_SHD_CLK_CTL_GTXCLK_EN;
+    }
+    ...
+    rc = bcm_phy_write_shadow(phydev, BCM54810_SHD_CLK_CTL, val);
+
+bcm_phy_downshift_set() in drivers/net/phy/bcm-phy-lib.c doesn't check
+it either. The earlier bcm54xx_auxctl_read() in the same function is
+checked:
+
+    val = bcm_phy_read_shadow(phydev, BCM54XX_SHD_SCR2);
+    val &= ~(BCM54XX_SHD_SCR2_WSPD_RTRY_LMT_MASK <<
+             BCM54XX_SHD_SCR2_WSPD_RTRY_LMT_SHIFT |
+             BCM54XX_SHD_SCR2_WSPD_RTRY_DIS);
+    ...
+    return bcm_phy_write_shadow(phydev, BCM54XX_SHD_SCR2, val);
+
+bcm_phy_write_shadow() takes a u16 val and applies the same mask:
+
+    return phy_write(phydev, MII_BCM54XX_SHD,
+                     MII_BCM54XX_SHD_WRITE |
+                     MII_BCM54XX_SHD_VAL(shadow) |
+                     MII_BCM54XX_SHD_DATA(val));
+
+So -EIO still becomes 0x3fb plus the caller's bit changes. The masking
+now just happens on the write side.
+
+After a transient read failure the write can still succeed. The RGMII
+TX clock delay register or the Spare Control 2 wirespeed retry register
+then gets a value derived from the errno, and both functions return
+success.
+
+bcm54xx_config_clock_delay() runs from config_init for BCM54210E,
+BCM54612E, BCM50610/M and other RGMII PHYs. bcm_phy_downshift_set() is
+reached from the ETHTOOL_PHY_DOWNSHIFT tunable.
+
+All the other callers of bcm_phy_read_shadow() already check "< 0".
+Later patches in the series don't change either of these two sites.
+
+Would adding a check after both reads close the gap?
+
+    if (val < 0)
+        return val;
+
+>  }
+>  EXPORT_SYMBOL_GPL(bcm_phy_read_shadow);
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217173525.2300801-1-florian.fainelli%40broadcom.com
