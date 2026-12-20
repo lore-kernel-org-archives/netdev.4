@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727542;
-	b=mKjwLMhQDEJ1rtCO7rgvMQTzjp7EPbuyfR5gcqgjH8Ert7WsGOVQ9ZpByo73iamyJlVq
-	 gccLoRrZSy6CrF0Y1mAsI4HqTymkDxuu/n783Dpj1eZ1lNWTDsh9olMSHLtfbCXq4sJeJ
-	 QKf7laDC5VTKQl+uy2sRyGGnhW/+W7CjNMHjXrrUt9PxtvglvvaeBf5NLuK0Mbenkw8BP
-	 O/8Xhy2Juhg5YIerIsTukfvvkT2IHM9FLmTiEIQ+DMD4PA74v9VK5Zwlb0N+FDyU6cTaw
-	 UyGze/NEVo0Gi0Y1Z/tJW95rySSusniezm2crPKJqj5W4RKDH1v9weCmWaOl5sjEdzw==
+	t=1797727544;
+	b=iJozDl6gOA80Jp76hrG0LmSqfkriRuejoN0u/h9o1yzgtb4j2ssHEDdBmKzFKCNFxnEU
+	 F30EAN7zLHlCMQ1Kjp9iK9uuv9068yA/WuM0+PuSPEqvfCjhLtuMt7FBr2B5S4ZaGNpqr
+	 QP8yzkqeFTsk3wAOApki2xu9Hk271nfy+e6XaMZ0iBiPL6VsqpuQp2edsucJebvmRLgJM
+	 chYdhudSO0Y6HD40wkiOBh5ImxWmTHi1/56oKgkpPgwz1D0wXFru+AXZBJQZOe0fxXQdW
+	 RUGiKWRnfkRvQtgAOfsDmlQw0PpjvHKJ3Aj86NPy9Ru2QQjzUoe/78hWLue8fLr9eFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727542;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727544;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=WreaG26xZROn2grE8vtrWcxhC4bBuSNKseSpvgTCOcA=;
-	b=F06v3UaaiTUai1pBTIFmLDOCprY4EBwLziizX1zPQNvGyFc0rCeyx0Whso1ZI31G5dMR
-	 WCBc+aBBp/Ec2HAEMZiCWMuFjKl7vWYd+8xL1loovxye+VwpYJN+XLGGX1dkoiZlcY0RO
-	 3WYV6tGliDSaHlU/m9IgM6eYZUjXJsT9ry73aFwuoVLu/Vi0A4Z1MdPe8zV770AskBK4Y
-	 2/rnfyeFoJsRxMUl1N2dkOEOPsUFgYdt+uvY8GFCVFVJBwNXyGKj2WatcEMHp3LrhGB6y
-	 913oz7Rp5HcsgzYGlmpKac000iLxGgy/1OKeH2Nmi7OnSLgPkgmR0w1Hwg4cgWkwF0w==
+	bh=sYM2jh5CkMUNLqEF54bN2J4MwXwr8ZeD5gaVcC/hGgM=;
+	b=o4C+csIZV7JQQB2urN66RCA49Q1YwXMzi+rU8xzEwizVZ1aN150dOQcSfhPs3i3cJ3E3
+	 CqIpU9bPG7ioww7oR/ka8HpNZGQ3GHks6fionlppp8KdT9hLOmaAfQMwu4Ji+ImLA5Frd
+	 FZO87+vUHJqj/JsdM+hjgqtcLevpu4CAs7010wdd20QLBonKBrfDON+izxNMNfOUBLxY5
+	 jYAIUJaKUMjGeH3zWAv+RYQLIEI+BCawxivl6AqKsi4loSVGc1l8wKo8JzcEB14yqk6NG
+	 dbcOx55sYkXvFT5RY3R4zU04JCDQdP08FWVSpzj+vWnKb5vJb4pyJjqJbaCBVWdn73w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bk+JIC6N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDKsUFeb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1685606A337
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:45:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282FD606A336
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:45:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bk+JIC6N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDE161F000DA;
-	Sun, 20 Dec 2026 00:45:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDKsUFeb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24EE01F000DB;
+	Sun, 20 Dec 2026 00:45:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727542;
-	bh=WreaG26xZROn2grE8vtrWcxhC4bBuSNKseSpvgTCOcA=;
+	s=k20260515; t=1797727544;
+	bh=sYM2jh5CkMUNLqEF54bN2J4MwXwr8ZeD5gaVcC/hGgM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bk+JIC6NgWv+uG8XFnx8HFerP6ZlGmKGI6qAj8gu5QJGRum/d7Kbg8wMZyZCsFjoj
-	 0ZUsfSwnDb7rP3odcZvcLx4ALLAIgo/KMn7Mh2ezqiNRN0wW8K5dEwbHdkhmOP5y5L
-	 OKGmIv3KdhtJ+lg1dEdw0wdjbTReOjtuIZVsvv9r3thFIhuDYQ6bkM1nP+LIRIwKvZ
-	 iQpj6mBLmD0zEa1HyGsq9X+qFB+6v0WyyFPQiLyvtcnU2DMx/0ty+wMGh4/OQlp/Ho
-	 Scz1Z3uVYmx07hgGmy2sdAqDB5a6v2a5tKhojBxCtuLtdXoa3Rvk3SjE5cW563XSLq
-	 utdDrFlLAWxBQ==
-Subject: Re: [PATCH net-next v5 5/7] net: phy: broadcom: Use struct
- bcm54xx_phy_priv for BCM54616S
+	b=CDKsUFebUbtxP0xBjPbrX98vKcSiiNWdGGTFJQsBubj7HENMxq9i+RxtbcDGTzwCW
+	 CHfBAMqB6EGvexQpQmAsl9+S35/tLb7IR+hJiJKcQxuvrQXENU+eBJWtj/lHpsqSCx
+	 vHaTnRUvs0bt/Ni6b2Wo4dafSlx+PFLfNGoUK7QD9qaVw/kWIH7nPH9ctJnsgSgNom
+	 MdAF47w6bypE64hEZXRREj2q3LikjzftJy7tsJlXWiV/mtY9+NPsiko3hwQ5xOCycG
+	 qTZRb5xXme2oCxi+JcZBF0FFJRbTlVQfyZ1IFCnJU9N7hs/S85sl6Q3eYZOhaebleQ
+	 CPrymZ37HcjFA==
+Subject: Re: [PATCH net-next v5 7/7] net: phy: broadcom: Recover BCM54210E
+ from aborted cable tests
 From: netdev-bot+sashiko@kernel.org
 To: florian.fainelli@broadcom.com
 Cc: netdev@vger.kernel.org, nb@tipi-net.de,
@@ -49,10 +49,10 @@ Cc: netdev@vger.kernel.org, nb@tipi-net.de,
  linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, richardcochran@gmail.com,
  michael@walle.cc, jonathan.lemon@gmail.com
-Date: Sun, 20 Dec 2026 00:45:41 +0000
-Message-ID: <179772754142.3147.11992714315022507744@kernel.org>
-In-Reply-To: <20261217173525.2300801-6-florian.fainelli@broadcom.com>
-References: <20261217173525.2300801-6-florian.fainelli@broadcom.com>
+Date: Sun, 20 Dec 2026 00:45:42 +0000
+Message-ID: <179772754268.3147.9917623666327486540@kernel.org>
+In-Reply-To: <20261217173525.2300801-8-florian.fainelli@broadcom.com>
+References: <20261217173525.2300801-8-florian.fainelli@broadcom.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,10 +66,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 0
+Critical: 0 · High: 0 · Medium: 4 · Low: 4
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,173 +77,403 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message names the wrong mechanism, and the Fixes:
-  tag points at the wrong commit.
-- [Medium] bcm54616s_probe() (broadcom.c:826) now runs the whole
-  bcm54xx_phy_probe(), not just an allocation.
-- [Medium] The wakeup source registered by bcm54xx_phy_probe() is leaked
-  on bcm54616s_probe()'s new error paths, and the device cannot be…
+- [Medium] In drivers/net/phy/broadcom.c, bcm54210e_cable_test_reset()
+  reads BCM54XX_SHD_LEDS1 and BCM54XX_SHD_LEDS2 before…
+- [Medium] The new save/reset/restore sequence for the PHC is not atomic
+  with respect to PTP clock operations.
+- [Medium] net: phy: unlocked bcm_ptp_stop() races with bcm_ptp_enable()
+  on pin_work
+- [Medium] net: phy: unlocked mid-reset cable test reset via
+  phy_mii_ioctl()
+- [Low] This one is speculative.
+- [Low] In drivers/net/phy/broadcom.c, bcm54210e_cable_test_reset()
+  returns as soon as genphy_soft_reset() returns any negative value.
+- [Low] The new chip-wide BMCR soft reset is issued from inside
+  bcm54xx_config_init(), through bcm54210e_cable_test_reset().
+- [Low] net: phy: broadcom: unlocked read of saved_valid in
+  bcm_ptp_save_clock()
 
 --
 
-net: phy: broadcom: Use struct bcm54xx_phy_priv for BCM54616S
+net: phy: broadcom: Recover BCM54210E from aborted cable tests
 
-This commit drops the 1-byte struct bcm54616s_phy_priv and moves
-mode_1000bx_en into struct bcm54xx_phy_priv. bcm54616s_probe() now calls
-bcm54xx_phy_probe(), so phydev->priv has the layout that the shared bcm54xx
-callbacks expect.
+This adds a five second timeout to the BCM54210E cable test. When phylib
+re-initializes the PHY after an aborted cable test, bcm54xx_config_init()
+now resets the PHY. Statistics, LED routing, wake filters and the PTP
+clock time and frequency are saved before the reset and restored after
+it.
 
-> bcm54616s_probe() stores a struct bcm54616s_phy_priv, which only holds
-> a single bool, in phydev->priv. The BCM54616S driver entry however also
-> uses callbacks shared with the other bcm54xx PHYs, such as
-> bcm54xx_get_stats() and bcm54xx_config_init(), which cast phydev->priv
-> to struct bcm54xx_phy_priv and read members like stats and ptp that lie
-> past the end of the allocation.
+> diff --git a/drivers/net/phy/bcm-phy-ptp.c b/drivers/net/phy/bcm-phy-ptp.c
+> index cee52519a877b..526bc7eff68bf 100644
+> --- a/drivers/net/phy/bcm-phy-ptp.c
+> +++ b/drivers/net/phy/bcm-phy-ptp.c
 
 [ ... ]
 
-> Fixes: 5a32fcdb1e68 ("net: phy: broadcom: Add statistics for all Gigabit PHYs")
+> @@ -908,6 +919,59 @@ void bcm_ptp_stop(struct bcm_ptp_private *priv)
+>  }
+>  EXPORT_SYMBOL_GPL(bcm_ptp_stop);
+>  
+> +/* A PHY reset clears the NCO, remember the PHC time and frequency so that
+> + * bcm_ptp_restore_clock() can put them back. The time is advanced by the
+> + * time that elapsed in between, which is good enough for a servo to pick up.
+> + */
+> +void bcm_ptp_save_clock(struct bcm_ptp_private *priv)
+> +{
+> +	mutex_lock(&priv->mutex);
+> +	priv->saved_pending = true;
+> +	priv->saved_valid = !bcm_ptp_framesync_ts(priv->phydev, NULL,
+> +						  &priv->saved_ts,
+> +						  priv->nse_ctrl);
+> +	priv->saved_raw = ktime_get_raw();
+> +	mutex_unlock(&priv->mutex);
 
 [Severity: Medium]
-Is the reference to bcm54xx_get_stats() accurate? The BCM54616S entry in
-broadcom_drivers[] has no .get_stats, .get_sset_count or .get_strings:
+Can PTP clock operations race with the reset here?
 
-	PHY_ID_MATCH_MODEL(PHY_ID_BCM54616S),
-	.name		= "Broadcom BCM54616S",
-	/* PHY_GBIT_FEATURES */
-	.soft_reset     = genphy_soft_reset,
-	.config_init	= bcm54xx_config_init,
-	.config_aneg	= bcm54616s_config_aneg,
-	.config_intr	= bcm_phy_config_intr,
-	.handle_interrupt = bcm_phy_handle_interrupt,
-	.read_status	= bcm54616s_read_status,
-	.probe		= bcm54616s_probe,
-	...
-
-None of these callbacks appear to read priv->stats. The out-of-bounds read
-seems to come from bcm54xx_config_init() calling bcm54xx_ptp_config_init()
-unconditionally:
+priv->mutex is dropped right after the snapshot. It is not taken again
+until bcm_ptp_restore_clock(). In between, the chip is reset and
+re-initialized with only phydev->lock held, and none of the PTP clock ops
+take that lock:
 
 bcm54xx_config_init()
-  bcm54xx_ptp_config_init()
-    struct bcm54xx_phy_priv *priv = phydev->priv;
-    if (priv->ptp)
+  bcm54210e_cable_test_reset()
+    bcm_ptp_save_clock()        <- priv->mutex released
+    genphy_soft_reset()
+      phy_poll_reset()          <- sleeps for at least 50ms
+  __bcm54xx_config_init()
+    bcm54xx_ptp_config_init()
+      bcm_ptp_restore_clock()   <- priv->mutex taken again
 
-Should the Fixes: tag point at 15acf89e1286 ("net: phy: broadcom: Add
-Broadcom PTP hooks to bcm-phy-lib") instead? The commit message of
-5a32fcdb1e68 says BCM54616S was left out of the statistics support:
+A gettimex64 from phc2sys or ptp4l in this window would read the NCO
+right after the reset, close to 0, and hand that value to the servo.
 
-    the BCM54616S would require some switching between the coper and fiber
-    modes to fetch the appropriate statistics which is not supported yet.
+A settime64 or adjtime in the same window would either be wiped by the
+reset, or reach the hardware and then be overwritten by
+bcm_ptp_restore_clock() with saved_ts plus the elapsed time.
 
-The unconditional priv->ptp read in config_init was added by 15acf89e1286.
-Kernels that contain 5a32fcdb1e68 but not 15acf89e1286 do not have the
-out-of-bounds read, but the current tag would still pull this patch into
-them.
+Would a clock step from userspace be silently lost in that case? Should
+the whole save/reset/restore sequence be excluded against the PTP clock
+ops?
+
+> +
+> +	if (!priv->saved_valid)
+> +		phydev_warn(priv->phydev,
+> +			    "Failed to save PHC time, it will restart from 0\n");
+> +}
+> +EXPORT_SYMBOL_GPL(bcm_ptp_save_clock);
+> +
+> +/* Must be called after bcm_ptp_config_init() */
+> +void bcm_ptp_restore_clock(struct bcm_ptp_private *priv)
+> +{
+> +	struct timespec64 ts;
+> +
+> +	mutex_lock(&priv->mutex);
+> +	if (priv->saved_pending) {
+> +		if (priv->freq)
+> +			bcm_ptp_set_freq_locked(priv, priv->freq);
+> +
+> +		if (priv->saved_valid) {
+> +			ts = ns_to_timespec64(timespec64_to_ns(&priv->saved_ts) +
+> +					ktime_to_ns(ktime_sub(ktime_get_raw(),
+> +							      priv->saved_raw)));
+> +			bcm_ptp_settime_locked(priv, &ts);
+
+[Severity: Low]
+bcm_ptp_save_clock() reads priv->saved_valid after dropping
+priv->mutex. bcm_ptp_restore_clock() and bcm_ptp_discard_clock() both
+clear that field with priv->mutex held.
+
+The comment above bcm54210e_cable_test_reset() notes that a BMCR_RESET
+write through phy_mii_ioctl() can reach bcm54xx_config_init() without
+phydev->lock. A second config_init() can reach
+bcm_ptp_discard_clock() or bcm_ptp_restore_clock() between the
+mutex_unlock() and the test here. That is a data race on
+priv->saved_valid that KCSAN would report. It would also print this
+message even though bcm_ptp_framesync_ts() succeeded:
+
+    Failed to save PHC time, it will restart from 0
+
+This only affects a log message. Could the result of
+bcm_ptp_framesync_ts() be kept in a local variable and tested after
+the unlock instead?
+
+[Severity: Low]
+This one is speculative, but can the time load undo the frequency restore
+here?
+
+bcm_ptp_set_freq_locked() sets FREQ_MDIO_SEL in NCO_TIME_2_CTRL and fires
+a framesync with FREQ_LOAD:
+
+    bcm_phy_write_exp(priv->phydev, NCO_TIME_2_CTRL, FREQ_MDIO_SEL);
+
+bcm_ptp_settime_locked() then writes the same register without that bit
+and fires a second framesync:
+
+    bcm_phy_write_exp(phydev, NCO_TIME_2_CTRL, (ns >> 36) & 0xfff);
+
+bcm_ptp_config_init() has just set SHADOW_CTRL so that FREQ_LOAD is
+always allowed on framesync. If the hardware reads the frequency select
+again on the second framesync, the PHC would run at the reset default
+rate until the next adjfine.
+
+This depends on NSE behaviour that is not documented. Would loading the
+time first and the frequency last avoid the question?
+
+> +		}
+> +	}
+> +	priv->saved_pending = false;
+> +	priv->saved_valid = false;
+> +	mutex_unlock(&priv->mutex);
+> +}
+> +EXPORT_SYMBOL_GPL(bcm_ptp_restore_clock);
+
+[ ... ]
 
 > diff --git a/drivers/net/phy/broadcom.c b/drivers/net/phy/broadcom.c
-> index 195b44183ee6f..c7e5e5d277c49 100644
+> index 022041fe4f923..0d53ab5da8b01 100644
 > --- a/drivers/net/phy/broadcom.c
 > +++ b/drivers/net/phy/broadcom.c
 
 [ ... ]
 
-> @@ -814,20 +815,19 @@ static int bcm54811_config_aneg(struct phy_device *phydev)
->  	return bcm5481x_config_delay_swap(phydev);
+> @@ -466,7 +471,93 @@ static int bcm54811_config_init(struct phy_device *phydev)
+>  	return bcm5481x_set_brrmode(phydev, priv->brr_mode);
 >  }
 >  
-> -struct bcm54616s_phy_priv {
-> -	bool mode_1000bx_en;
-> -};
-> +static int bcm54xx_phy_probe(struct phy_device *phydev);
->  
->  static int bcm54616s_probe(struct phy_device *phydev)
->  {
-> -	struct bcm54616s_phy_priv *priv;
-> -	int val;
-> +	struct bcm54xx_phy_priv *priv;
-> +	int val, ret;
->  
-> -	priv = devm_kzalloc_obj(&phydev->mdio.dev, *priv);
-> -	if (!priv)
-> -		return -ENOMEM;
-> +	/* The shared bcm54xx callbacks expect a struct bcm54xx_phy_priv */
-> +	ret = bcm54xx_phy_probe(phydev);
-> +	if (ret)
-> +		return ret;
+> -static int bcm54xx_config_init(struct phy_device *phydev)
+> +/* Reset the PHY to stop an ECD run that did not complete, the engine cannot be
+> + * stopped otherwise. This is best effort: the caller goes on to re-initialize
+> + * the PHY regardless, so failures are only logged and never skip config_init().
+> + *
+> + * Called from the cable test abort path with phydev->lock held. A raw
+> + * BMCR_RESET write through phy_mii_ioctl() while a cable test is running can
+> + * get here without it, phylib does not serialize that.
+> + */
+> +static void bcm54210e_cable_test_reset(struct phy_device *phydev)
+> +{
+
+[ ... ]
+
+> +	ret = genphy_soft_reset(phydev);
+> +	if (ret < 0) {
+> +		phydev_err(phydev, "Failed to reset PHY after cable test: %d\n",
+> +			   ret);
+> +		return;
+> +	}
+
+[Severity: Low]
+Should every error from genphy_soft_reset() skip the LED and WoL restore?
+
+genphy_soft_reset() can fail after BMCR_RESET has already been written:
+
+drivers/net/phy/phy_device.c:genphy_soft_reset() {
+    ...
+	ret = phy_modify(phydev, MII_BMCR, BMCR_ISOLATE, res);
+    ...
+	ret = phy_poll_reset(phydev);
+	if (ret)
+		return ret;
+
+	/* BMCR may be reset to defaults */
+	if (phydev->autoneg == AUTONEG_DISABLE)
+		ret = genphy_setup_forced(phydev);
+    ...
+}
+
+The chip registers may already be cleared if phy_poll_reset() times out,
+or if genphy_setup_forced() fails after the reset completed. The saved
+wake filters and WOL_EN are then dropped, and __bcm54xx_config_init()
+does not program them again.
+
+Would WoL then stay disabled in the PHY while the host IRQ wake set up
+by bcm54xx_phy_set_wol() (priv->wake_irq_enabled) stays armed? No reset
+has happened only when the phy_modify() write itself fails.
+
+> +
+> +	if (led_ctl >= 0)
+> +		bcm_phy_write_exp(phydev, BCM54XX_TOP_MISC_LED_CTL, led_ctl);
+> +
+> +	/* The LED source selectors may have been set through the LED class
+> +	 * with bcm_phy_led_brightness_set().
+> +	 */
+> +	if (leds1 >= 0)
+> +		bcm_phy_write_shadow(phydev, BCM54XX_SHD_LEDS1, leds1);
 
 [Severity: Medium]
-bcm54xx_phy_probe() does more than allocate the private struct. It ends
-with:
+Is this LEDS1 restore overwritten right away?
 
-	if (!bcm54xx_phy_can_wakeup(phydev))
-		return 0;
+bcm54xx_config_init() calls __bcm54xx_config_init() right after this
+helper. On any PHY that is not on an SFP module, that function writes
+the whole LEDS1 register without a read-modify-write:
 
-	return device_init_wakeup(&phydev->mdio.dev, true);
+drivers/net/phy/broadcom.c:__bcm54xx_config_init() {
+    ...
+	if (!phy_on_sfp(phydev)) {
+		val = BCM54XX_SHD_LEDS1_LED1(BCM_LED_SRC_MULTICOLOR1) |
+			BCM54XX_SHD_LEDS1_LED3(BCM_LED_SRC_MULTICOLOR1);
+		bcm_phy_write_shadow(phydev, BCM54XX_SHD_LEDS1, val);
+    ...
+}
 
-This means a BCM54616S with a valid PHY interrupt or a "wakeup" GPIO is now
-marked wakeup-capable and wakeup-enabled. The BCM54616S entry has no
-.get_wol, .set_wol, .suspend or .resume. bcm54xx_set_wakeup_irq() is
-therefore never reached, and nothing arms a wake source in hardware.
+bcm_phy_led_brightness_set() keeps LED indices 0 and 1 in LEDS1:
 
-Does this change how the PHY core handles this PHY? phy_may_wakeup() now
-returns device_may_wakeup(), which is true. Before this patch it fell back
-to phy_drv_wol_enabled(), which was false without .get_wol. So in
-phy_suspend():
+    reg = index >= 2 ? BCM54XX_SHD_LEDS2 : BCM54XX_SHD_LEDS1;
 
-	phydev->wol_enabled = phy_may_wakeup(phydev) ||
-			      (netdev && netdev->ethtool->wol_enabled);
-	/* If the device has WOL enabled, we cannot suspend the PHY */
-	if (phydev->wol_enabled && !(phydrv->flags & PHY_ALWAYS_CALL_SUSPEND))
-		return -EBUSY;
+After an aborted cable test, LEDs 0 and 1 would go back to link/activity
+while the LED class still reports the brightness that was set. Only
+LEDS2 and TOP_MISC_LED_CTL keep their restored values, plus LEDS1 on SFP
+setups.
 
-this now sets wol_enabled and returns -EBUSY where it used to return 0.
+The commit message says:
 
-phylink_phy_supports_wol() would also report this PHY as WoL-capable. For
-MACs with wol_phy_speed_ctrl and no MAC WoL, phylink_phy_pm_speed_ctrl()
-becomes true. phylink_suspend() then calls phylink_speed_down() for a PHY
-that cannot wake the system. The PM core's wakeup_path propagation could
-also keep parent power domains on during system suspend.
+    preserve the LED routing, including the LED selector shadow registers
+    that bcm_phy_led_brightness_set() programs
 
-The commit message only describes the private struct layout. Is the wakeup
-setup meant to apply to BCM54616S as well?
+config_init already rewrote LEDS1 on abort before this patch. Should the
+commit message claim be corrected, or should LEDS1 be restored after
+__bcm54xx_config_init() has applied its defaults?
 
+> +	if (leds2 >= 0)
+> +		bcm_phy_write_shadow(phydev, BCM54XX_SHD_LEDS2, leds2);
+
+[ ... ]
+
+> @@ -568,6 +659,30 @@ static int bcm54xx_config_init(struct phy_device *phydev)
+>  	return 0;
+>  }
 >  
-> -	phydev->priv = priv;
-> +	priv = phydev->priv;
->  
->  	val = bcm_phy_read_shadow(phydev, BCM54XX_SHD_MODE);
->  	if (val < 0)
+> +static int bcm54xx_config_init(struct phy_device *phydev)
+> +{
+> +	struct bcm54xx_phy_priv *priv = phydev->priv;
+> +	int ret;
+> +
+> +	/* phylib reinitializes the PHY before leaving PHY_CABLETEST on an
+> +	 * abort. Reset the ECD engine before the defaults, including auto
+> +	 * power-down, are applied below.
+> +	 */
+> +	if (phy_id_compare_model(phydev->drv->phy_id, PHY_ID_BCM54210E) &&
+> +	    phydev->state == PHY_CABLETEST)
+> +		bcm54210e_cable_test_reset(phydev);
 
 [Severity: Medium]
-Can this leak the wakeup source registered by bcm54xx_phy_probe()?
-device_init_wakeup(&phydev->mdio.dev, true) is not devm-managed. After it
-succeeds, bcm54616s_probe() can still fail here, and again on the second
-shadow read:
+Is it safe to run the reset from the phy_mii_ioctl() path?
 
-		val = bcm_phy_read_shadow(phydev, BCM54616S_SHD_100FX_CTRL);
-		if (val < 0)
-			return val;
+The comment above bcm54210e_cable_test_reset() says a BMCR_RESET write
+through phy_mii_ioctl() can get here without phydev->lock. That path
+also does not wait for the reset it just issued:
 
-With "net: phy: broadcom: Propagate shadow register read errors" from
-earlier in this series, both reads return the MDIO error. Neither path
-calls device_init_wakeup(dev, false). The BCM54616S entry has no .remove,
-and device_unbind_cleanup() does not touch the wakeup state.
+drivers/net/phy/phy.c:phy_mii_ioctl() {
+    ...
+		if (prtad == phydev->mdio.addr &&
+		    devad == MII_BMCR &&
+		    val & BMCR_RESET)
+			return phy_init_hw(phydev);
+    ...
+}
 
-On the next probe of the same device (sysfs bind, module reload, or a
-deferred retry), device_wakeup_attach() finds the old source:
+The BCM54210E has no .soft_reset, so phy_init_hw() reaches
+bcm54xx_config_init() without polling that reset. phydev->state is
+still PHY_CABLETEST, so bcm54210e_cable_test_reset() runs unlocked
+against a chip that is in reset or has just come out of it.
 
-	if (dev->power.wakeup) {
-		spin_unlock_irq(&dev->power.lock);
-		return -EEXIST;
-	}
+That has a few effects:
 
-bcm54xx_phy_probe() then returns -EEXIST, so the PHY cannot probe again
-until reboot. device_may_wakeup() also stays true while no driver is bound.
+- bcm_phy_get_stat() does an unlocked read-modify-write of
+  priv->stats[]. This races with phy_ethtool_get_stats() and the
+  state machine, and the u64 stores can tear on 32-bit.
 
-The same leak applies to later error paths in phy_probe() and to
-unbind/rebind. Other bcm54xx entries already have that problem, but this
-change newly exposes BCM54616S to it.
+- bcm_phy_read_shadow() is a select write followed by a read. A
+  concurrent phy_led_set_brightness() or bcm54xx_adjust_rxrefclk()
+  can make the saved LEDS1 and LEDS2 values come from the wrong
+  shadow register.
+
+- phy_state_machine() can abort the same cable test under
+  phydev->lock. It then runs its own save/reset/restore of the WoL,
+  LED and PHC state, overlapping with this one.
+
+- The WoL, LED and PHC values are saved after the ioctl already
+  wrote BMCR_RESET. They may be the reset defaults rather than what
+  was programmed, and a second reset follows.
+
+bcm_ptp_framesync_ts() makes the last point worse. It stores
+bcm_phy_read_exp() in a u16 and only tests INTC_FSYNC, which is bit 0.
+A 0xffff read, or an odd negative errno, passes that test. saved_valid
+then becomes true with a bogus time, and bcm_ptp_restore_clock()
+later loads it into the PHC.
+
+The comment documents the missing serialization but does not prevent
+these races. Could the reset be limited to the phylib abort path, or
+should phy_mii_ioctl() take phydev->lock before it calls
+phy_init_hw()?
+
+[Severity: Medium]
+Can this race with bcm_ptp_enable()?
+
+bcm54xx_ptp_stop() ends up in bcm_ptp_cancel_func() without
+priv->mutex. That function tests and clears priv->pin_active, does a
+read-modify-write of priv->nse_ctrl, writes NSE_CTRL and calls
+cancel_delayed_work_sync() on priv->pin_work.
+
+bcm_ptp_enable() is reached from PTP_PEROUT_REQUEST and
+PTP_EXTTS_REQUEST on /dev/ptpN. It takes only priv->mutex, never
+phydev->lock. bcm_ptp_perout_locked() and bcm_ptp_extts_locked() set
+priv->pin_active before they initialize the work:
+
+	priv->pin_active = true;
+	INIT_DELAYED_WORK(&priv->pin_work, bcm_ptp_perout_work);
+	schedule_delayed_work(&priv->pin_work, 0);
+
+priv->pin_work is only initialized there, not in bcm_ptp_init(). On
+the first enable, bcm_ptp_cancel_func() can see pin_active set and
+call cancel_delayed_work_sync() on a zeroed delayed_work. It can also
+run while INIT_DELAYED_WORK() rewrites the same structure.
+
+The reverse order is possible too. This path clears pin_active, then
+a concurrent enable skips its own cancel and re-initializes pin_work
+while cancel_delayed_work_sync() is still working on it.
+
+Nothing stops a new PEROUT or EXTTS request between
+bcm54xx_ptp_stop() and genphy_soft_reset() either. pin_active and
+nse_ctrl would then say the pin is active, and pin_work would keep
+running against a chip that was just reset.
+
+bcm54xx_suspend() already calls bcm_ptp_stop() without the mutex. This
+patch adds a call while the interface is up and PTP users can be
+active. Should the stop/save/reset sequence be serialized against
+bcm_ptp_enable()? Should pin_work be initialized once in
+bcm_ptp_init()?
+
+[Severity: Low]
+Does a reset issued from config_init() undo platform fixups?
+
+phy_init_hw() runs ->soft_reset, then the fixups, then ->config_init():
+
+drivers/net/phy/phy_device.c:phy_init_hw() {
+    ...
+	ret = phy_scan_fixups(phydev);
+	if (ret < 0)
+		return ret;
+
+	phy_interface_zero(phydev->possible_interfaces);
+
+	if (phydev->drv->config_init) {
+		ret = phydev->drv->config_init(phydev);
+    ...
+}
+
+genphy_soft_reset() in bcm54210e_cable_test_reset() would clear any
+register that a phy_register_fixup*() callback wrote for this PHY.
+__bcm54xx_config_init() only re-applies the driver's own defaults, so
+those registers are never written again.
+
+Would board-specific settings from such a fixup be lost after an aborted
+cable test? No in-tree fixup matches PHY_ID_BCM54210E today; the
+Broadcom fixup in mach-imx7d targets BCM54220. So this only affects
+boards that register their own fixup.
+
+> +
+> +	ret = __bcm54xx_config_init(phydev);
 
 [ ... ]
 
