@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727386;
-	b=VQ16wIEbhocVBvbpLaI8/6ZqpJR6ks4lAt//2lym+TPonPwX0VcQKHUcKgfItH66HlFy
-	 nqlB8OIhxQq5oWmuTwGg9hQWQ6g5858ArRcYxQ0JmZfGzutTnd9fPtXiunOiOTafLf0lk
-	 mj9cEt+LA1uq6Td5XsvhBypzY/qxCA65FiYsZWrykJT9MNYqA5tpezTl1vBrRsuRJhVVf
-	 P5MrsT08av2rhUIr3u0wOU97hu2rS93mqn4mBPS98ZsNwyoelD+zI2zQngzJ+Qntv6ohC
-	 ECQ/5FvIpaD+uhKrEpclhUcx6iQYcB0rJD8hILb4UstZs1YoFBTf4VpIuZGk3Ct2YvA==
+	t=1797727400;
+	b=xIQAjgL1sIxXtHXDsmwIV+p+nftdKrwwRgIqMAzrUVID+XtAAZEIt9oCV9RU6BzMr2HM
+	 Vj3QKlLLKCsQgZQfnBL75gV4vvUkR2Bnmgje6jXh4mDWXoKvSIjanimwhFrvENpgN7w9G
+	 EXTg6t4hXIMa/m7ttg80WylZQqtqSFBq+s1iJ+wH5MLD2m7HYwB6pM8wPklpeQrV0x7+0
+	 4KpjHLIaRO/MudDn2WMwtBuyiaAzu0Lbp8ossE+yB8bzr78tJGDDeXF2NSOY220HKe93Y
+	 NxaoPrhkwyOIwCex2ZSFnk1dx7xEDsMkSCp37Vd654C8tgnVj7HsdKgISjj817fuDIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727400;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=SJ5U+UxRzL3lgEtZ0dkxU+LcowVUPT/kNRyTYL6BOIo=;
-	b=NQqIp0sWkRd8SFEjpUpZCQvEKL9AyREZSdByWKZTGK3s46+Sos1O8nMyfXXSL+kEecDS
-	 MsS9SwFaUhzO8nDP8y9PG2xpBMkEXiDYU8he1dk+tmCwFwAXxgKqKNCxaGsiuWxCaoCGC
-	 9BzuAbLNPvMji8GxhG+e+5PkSZUOGrPMR85qKT7lAvmHgz2H4hGlAKG5fQtMHETAYeNUe
-	 hYCqS6ULzGQd91+Digc50dq97Sc6M34D5fEp4al59ZMiHDWlp2HUDjQmhKIhhciviSblF
-	 m6VthXdj3NkmG+Lxxmyro0WKg+cVYFKlUvCMIZj0dkAoWlU3c2/Q0QRIxjerYWADGiw==
+	bh=YqpqbU40hM4LKiw6ep+DjonCC9CECLFWiQxZE8BDou4=;
+	b=CpGKAZNDAbK/+PfeyeXzlfUmjA02iWPXg9OQlko/7GE9z7fGzpxigCDYGFUsUDUqoPN2
+	 DYAsT9hqYW9Th02netEsyGc11XT4Mqt+aMRu/WE3sPc3016p3OAUYJFRHaizmHT9HrLgB
+	 4uh3Mi4SEflLCg94rQ8/OQrd7jDc+Ci4Z2peMEzYhN6zsK2McmYpr5qM9tYeECkgJtkDT
+	 lPGQqbGWUNUHTUIYfgjEMQRN6ijLUOuqL8xNbTXG5vdvgjxFPfESMih07kNuGw4ITf1rM
+	 7lB0MEcRK/inLhrB1u+cpnC5aGTg1Z/Z9A/sqMeYqYHb2JQzXjIkvWd3kTTjvhBt9PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAI+oxkH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2ac9xBY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DEF1606A337;
-	Sun, 20 Dec 2026 00:43:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C91FC606A32F;
+	Sun, 20 Dec 2026 00:43:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAI+oxkH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AD981F000D9;
-	Sun, 20 Dec 2026 00:43:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2ac9xBY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B67371F000D9;
+	Sun, 20 Dec 2026 00:43:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727386;
-	bh=SJ5U+UxRzL3lgEtZ0dkxU+LcowVUPT/kNRyTYL6BOIo=;
+	s=k20260515; t=1797727400;
+	bh=YqpqbU40hM4LKiw6ep+DjonCC9CECLFWiQxZE8BDou4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MAI+oxkHa95jZe+HDAK1BG06AixydKOwABw8j9f57WAzdk/wf4VGBSF03QuWf5hU9
-	 cDrAs8jhUbjVnf3sfdwlq+aYu+1CayOxGfM8swXSAxpyins50n/0aPU8UAPJxfNqso
-	 mHEKf0on+8phudaygLwiMx/881ZKtRy2H+VMd8RBj0wj0pIFWohS+FMhD9KJSPKdCV
-	 vQ105J4U/pYvpgsbfj8XRcIW5dGH/GjUyQv/B8YHAPsjnhbxTakZEse7Ntsq+vH+id
-	 ikmdZfMc8zDFPuC7G360mumvTC41+sXHorTNGRYrfyhWiQtO8hrXJRfV41lv7iFHP9
-	 RYDd+vW+9gY6g==
-Subject: Re: [PATCH net-next v9 2/2] selftests: net: Add
- arp_no_learn_l2_multicast test
+	b=G2ac9xBYddFKCJaqWSoe5IE9UzLZA9tEgGsRp7zJUm3QDA4YT+cV6bJ/Mr6vdOtmp
+	 rmLxukKp6sq/46OBYmo9qqBvTYkwbLwUM+Fh2wcy/nWU7j8G2XIFS9cnhZKCT4jvjO
+	 sPQ96Ba9gr38PA672z2weDsYXBw0H5/eWn21GwD5SbIG/YqVarmTNYq+P8lnWcdtKd
+	 7/dgAZSxZt2P9dBzd+oPywi75KPJDqrnWVe5GqFtEEk1NIX4+Az5qrop+oc6zqyWX/
+	 fFgTEwyxfCQFdGdi4Fvc0io9wR1n2rojcGKVJ7ZRYI8NCmigXIfEM4c2KisfiZi0C7
+	 ATxLEbgTl2CBA==
+Subject: Re: [PATCH net-next v31 1/4] dt-bindings: net: Document Motorcomm
+ YT8824 PHY package
 From: netdev-bot+sashiko@kernel.org
-To: starchang@google.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- dsahern@kernel.org, idosch@nvidia.com, andrew+netdev@lunn.ch, ja@ssi.bg,
- donald.hunter@gmail.com, corbet@lwn.net, rdunlap@infradead.org,
- skhan@linuxfoundation.org, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:43:04 +0000
-Message-ID: <179772738464.3147.14700195299737192752@kernel.org>
-In-Reply-To: <20261217063105.1117356-3-starchang@google.com>
-References: <20261217063105.1117356-3-starchang@google.com>
-X-sashiko-severity: Medium
+To: kyle.switch@motor-comm.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, Frank.Sae@motor-comm.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ ming.xu@motor-comm.com, xiaolin.xu@motor-comm.com,
+ jianmin.wang@motor-comm.com
+Date: Sun, 20 Dec 2026 00:43:19 +0000
+Message-ID: <179772739931.3147.8245775445368841572@kernel.org>
+In-Reply-To: <20261217084954.2475807-2-kyle.switch@motor-comm.com>
+References: <20261217084954.2475807-2-kyle.switch@motor-comm.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -67,136 +68,107 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] selftests: net: iputils-only arping flags break with Thomas
-  Habets arping
-- [Low] The new selftest
-  tools/testing/selftests/net/arp_no_learn_l2_multicast.sh only tests…
+- [Low] In Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml,
+  the `10g-qxgmii` branch of `allOf` does not check the address layout…
 
 --
 
-selftests: net: Add arp_no_learn_l2_multicast test
+dt-bindings: net: Document Motorcomm YT8824 PHY package
 
-This adds a selftest for net.ipv4.conf.<dev>.arp_no_learn_l2_multicast.
-With the knob cleared, it checks that a broadcast gratuitous ARP updates an
-existing neighbour entry. With the per-interface knob set, it checks that
-broadcast ARP neither changes nor creates entries, while requests for local
-addresses are still answered and unicast replies are still learned.
+This adds a YAML binding for the Motorcomm YT8824 four-PHY package,
+built on ethernet-phy-package.yaml. It adds a new vendor property,
+motorcomm,package-mode, and defines the package reg as the address of
+the shared top extended register block. It also adds a maintainer and
+the new file to the MOTORCOMM PHY DRIVER section in MAINTAINERS.
 
-> diff --git a/tools/testing/selftests/net/arp_no_learn_l2_multicast.sh b/tools/testing/selftests/net/arp_no_learn_l2_multicast.sh
-> new file mode 100755
-> index 0000000000000..a15fcb426e8fa
+> diff --git a/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+> new file mode 100644
+> index 0000000000000..688cc945b1986
 > --- /dev/null
-> +++ b/tools/testing/selftests/net/arp_no_learn_l2_multicast.sh
-> @@ -0,0 +1,185 @@
+> +++ b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
 
 [ ... ]
 
-> +set_knob()
-> +{
-> +	ip netns exec "${VICTIM_NS}" \
-> +		sysctl -qw net.ipv4.conf.veth0.arp_no_learn_l2_multicast="$1"
-> +}
+> +  motorcomm,package-mode:
+> +    description: |
+> +      PHY package can be configured in 2 modes:
+> +      - internal: YT8824 is embedded in the switch, using
+> +        an internal interface to the MAC. The member PHYs are
+> +        fixed at MDIO addresses 4..7 and the shared top
+> +        extended register block is at address 9.
+> +      - 10g-qxgmii: YT8824 is a standalone external PHY,
+> +        connected via 10G QXGMII. The member PHYs start at
+> +        the base MDIO address and the shared top extended
+> +        register block is at base + 4.
+> +    $ref: /schemas/types.yaml#/definitions/string
+> +    enum: [ internal, 10g-qxgmii ]
 
 [ ... ]
 
-> +send_garp()
-> +{
-> +	ip netns exec "${ATTACKER_NS}" \
-> +		arping -A -c1 -I veth1 "${GW_ADDR}" >/dev/null 2>&1
-> +	# A fixed delay, since the negative checks wait for an update that
-> +	# must not happen
-> +	sleep 0.5
-> +}
-
-[Severity: Medium]
-The comment above send_garp() reads as if Thomas Habets' arping is
-handled. However, all three arping invocations use iputils option
-semantics:
-
- - In Habets' arping, -A does not send an ARP reply. It only filters
-   which replies are counted.
- - The interface is normally given with -i rather than -I.
- - The meaning of -w has changed between its releases.
-
-The prerequisite check at the bottom of the script only runs
-command -v arping. If the arping in PATH is the Habets one, the test
-runs instead of skipping. That is what the package named arping
-installs on Debian and Ubuntu.
-
-send_garp() discards both stderr and the exit status. A rejected or
-misinterpreted invocation therefore means no gratuitous ARP with
-sip == tip ever reaches veth0. The results then look like this:
-
- - test_disabled() fails, as intended for the positive control.
- - test_bcast_garp_ignored() reports [ OK ] without having exercised
-   anything.
- - The "broadcast request does not update entry" check in
-   test_bcast_request_answered() also reports [ OK ] without having
-   exercised anything.
- - test_bcast_request_answered() and test_bcast_request_no_create()
-   report FAIL (no reply) instead of exiting with ksft_skip.
-
-So on those systems the run is a mix of spurious failures and
-vacuous passes, which is worse than a clean skip.
-
-Could the script check up front that it has the iputils variant and
-exit with ksft_skip otherwise? One way would be to check that
-arping -V mentions iputils. Alternatively, the frames could be built
-without relying on arping's option parsing at all, for example with
-mausezahn or a small raw socket helper.
-
-Either way, the comment above send_garp() should be updated so it no
-longer implies the Habets variant is supported.
+> +  - if:
+> +      properties:
+> +        motorcomm,package-mode:
+> +          const: 10g-qxgmii
+> +    then:
+> +      properties:
+> +        reg:
+> +          minimum: 4
+> +          maximum: 31
+> +      patternProperties:
+> +        "^ethernet-phy@[0-9a-f]+$":
+> +          properties:
+> +            reg:
+> +              maximum: 30
 
 [Severity: Low]
-This isn't a bug, but the test covers only part of what arp_process() and
-Documentation/networking/ip-sysctl.rst define for this knob. Would it be
-worth extending it?
+Does this branch check the layout given in the motorcomm,package-mode
+description above? The description says the member PHYs are at
+base..base+3 and the top block is at base + 4. This block only applies
+absolute bounds: package reg 4..31, and each child reg at most 30.
 
-Every frame comes from arping. That is send_garp() here, plus the plain
-requests in test_bcast_request_answered() and
-test_bcast_request_no_create(). The victim only ever sees
-PACKET_BROADCAST, so the multicast half of the condition is never reached:
+Nothing ties the children to the package reg, so these layouts all
+seem to pass dt_binding_check:
 
-net/ipv4/arp.c:arp_process() {
-    ...
-	l2_bmc_no_learn = (skb->pkt_type == PACKET_BROADCAST ||
-			   skb->pkt_type == PACKET_MULTICAST) &&
-			  IN_DEV_ARP_NO_LEARN_L2_MULTICAST(in_dev);
-    ...
-}
+  reg = <4> with ethernet-phy@4 (a member PHY on the top-block address)
+  reg = <4> with member PHYs at 20..23
+  reg = <5> with member PHYs at 0..3
 
-set_knob() only writes conf/veth0, and setup() forces conf/all to 0. The
-documented rule is that the knob is enabled if either conf/all or
-conf/<interface> is set (IN_DEV_ORCONF in
-IN_DEV_ARP_NO_LEARN_L2_MULTICAST()), and that is never checked. A case
-with conf/all=1 and veth0=0 would cover it.
+The internal branch is fully pinned (package reg const 9, PHYs 4..7).
+The 10g-qxgmii branch looks like it validates the layout, but it does
+not.
 
-Forwarding and proxy_arp/pneigh are never configured. That means the
-IN_DEV_FORWARD branch of arp_process(), which has its own guard, never
-runs:
+Later in the series, the driver in "net: phy: Add driver for Motorcomm
+Quad 2.5GbE phy" depends on this layout. Shared top-block accesses use
+__phy_package_read()/__phy_package_write() at offset 0, so they go to
+the package reg address. yt8824_utp_shared_group() in
+drivers/net/phy/motorcomm.c computes:
 
-	if (!l2_bmc_no_learn) {
-		n = neigh_event_ns(tbl, sha, &sip, dev);
+	base_addr = phy_package_get_base_addr(phydev);
+	if (priv->package_mode == PHY_INTERFACE_MODE_INTERNAL)
+		base_addr = 4;
+	else
+		base_addr = base_addr - 4;
 
-ip-sysctl.rst also says that proxied requests are still answered, and that
-broadcast replies no longer resolve pending (INCOMPLETE) entries. Neither
-of these is tested.
+	if (addr < base_addr || addr >= base_addr + YT8824_UTP_SHARED_GROUPS * 2)
+		return -EINVAL;
 
-The commit message describes the narrower broadcast-only scope accurately,
-so this is only a coverage gap. As it stands, a regression in the
-multicast, conf/all or proxy paths would still pass all five checks.
+So a wrong package reg is only partly caught at runtime. For example,
+reg = <5> with PHYs at 0..3 rejects PHY 0, puts PHYs 1..3 in the wrong
+groups, and sends top-block accesses to MDIO address 5.
+
+JSON schema cannot express a constraint relative to another property's
+value. Would it be better to state this limitation in the binding? If
+base really is "typically 0x0", another option is to pin or enumerate
+the supported combinations, for example package reg const 4 with
+member PHYs 0..3.
+
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217063105.1117356-1-starchang%40google.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217084954.2475807-1-kyle.switch%40motor-comm.com
