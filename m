@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727567;
-	b=veUhK7jqscyoU3VhtfpSm9xTzxOd7r+kUY85GbswI7TAyEdCPfVrMkfK2RxKKl9a/jd0
-	 0FEuAK0Wli9LkWcSAx4Bj5rMo6XbROg1myd8Ys+NsNOqxbMQGsWV5yUXbpY5GRdERUKDN
-	 HMh/BOnBZsPZfIogYTDp/GruAhJAgRM87do94rB+4YHOd8F5EFTT5lBaqw4vMMhpa+cl8
-	 y5eqUfmNYy+JDt3CtFlGDbG9gHc1bqKPiEw5vAF75jy8vr6wsGfNTtjk6sWV56coJo0zw
-	 70h5xr2s8yXbzyr9MSKE9+pUDTY0j2VogVA0lhCwUrUgzLJQztvJvCOT1MJAtYf5MCg==
+	t=1797727593;
+	b=2dnurGH3EBWt8JnfODoZuHLl0W0Icy2aoeVkJ+TrQ7jkB8l9iP393AhFjLALeKZzu6ny
+	 XhQoLHgGKxcnycZEQ2jm0hBlY0eCl9wQI0LgwYrY3t1iPBHpDo9uSLKRLSyk+lk6GWbQK
+	 0BP0eFtlmzamcisx9wCJm1AixINQKinheGo1fwH5v7a5rkp2DFSmfbg4GG4GB4etHWfoF
+	 KnAYil5Aj8IOKrnxgSL1GihD03qlr06P442xEmow93FLNg1uoNxxRq8K0eb/pwM5UpVJj
+	 xn8G/0BIemkyZF2buWvTlmzEnEzlQ2SkN/UDQbL6mgc7s5gvGxhUnQegH3c1GaOwztQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727593;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=E7JZICmyshZTrXa+AwtS7RIe2S7XoG3FaHnkf55Raqw=;
-	b=vIXHYz3OZ5TvOborj4xpkXCvxKYQYhwfkQL76scKFoPKmZBFtsSgc6Xb58zgnsgpEMfI
-	 QxkUuSaDd1fZO+/9Xp+k1GcWKzcB04bKsQJ+owZ6CjrXPXR6psSHY8vwIl1ozYS50ZoKt
-	 c3UxzfjzizfKxWeEZmzcT2wn3N7W1ollLu7v/6B2qssWD7uVVpJQwNddQeHuLAxc7wJSi
-	 ORk/Mv7WsTHg/z3p060eg9fFA1sedJwqvGRrYahO5dvaHwaSi6ggVQB0j+fU2H4/5KPke
-	 Nj7f99rGyZtZBDwYR0R2D1sVpwmzGwGHTnx/kpsRKH38xSm/NX+57x/tmU4Uf1RUfmQ==
+	bh=HFM/O9d+TgPiWK4dnbOYCLAHG/PN54/DAegNJBoKY3M=;
+	b=tLGUOGWdiXG6P1pb2LV2DXDZ62cCQjzCve1gBoOD8t/1OYMgx+TWos/Worn0e4SF7ZK0
+	 EQEmGCOBzw9kLEKo7+QennAY9+bGZF7b7ZLWmqwJiHIxm0QscNmkyN+XgGGXQHTAYI6+K
+	 abc7fAZhlr71deQWL+ULIaayhQZCNS8VHpGUauVLM8uXYSp4e1leIWPAXIZ2eKIue7ovq
+	 Upgaw+L+v+hqGtHUQGvr96K0cmNFc7XMGsHfdKm4u1laqcGCau4ayWYngxmOnaztIeHRv
+	 Zha239N0+Fr6TGwVxb4YPUf5iBvSqHiBYCGQtWbegN3P6qPQBORYVkGkmtlqHORxKkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGzrHoDT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZ6ZLdrf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E95606A33C
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:46:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB14B606A32F
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:46:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGzrHoDT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D49A91F000D9;
-	Sun, 20 Dec 2026 00:46:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZ6ZLdrf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07C241F000D9;
+	Sun, 20 Dec 2026 00:46:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727567;
-	bh=E7JZICmyshZTrXa+AwtS7RIe2S7XoG3FaHnkf55Raqw=;
+	s=k20260515; t=1797727592;
+	bh=HFM/O9d+TgPiWK4dnbOYCLAHG/PN54/DAegNJBoKY3M=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=iGzrHoDTpvOTJU4RzCnWmnMwiHaYIyRpp5Isb0cMK14KLymb/W7F/Cqy612VsRTO7
-	 V6nNBSrfZ3c/6BMzgkM5SsqHCXSA4p6IwGM4CPysyRUz/ZmFyAq5kOerEyy5VXdWoh
-	 +Eb6DMkpWVvesBHYGDmUXc5GACm1FO4hGLuDyz7o/lfcig/4w4QIjOxdljiv+7ibth
-	 HYbvFcXV7b+Zg54U6DhGlxDnJuYX6QpWr9UV+bwWkZB13KkCXsCU7JoSJNGBcIA2yW
-	 CI3yydKrmQNT1QcbR3m3BYjOuVdK2IStROJSBB2MULaG4w0VxCZuC3cRTIzAU0IIKZ
-	 cfn2+sANDS0Zw==
-Subject: Re: [PATCH net-next v19 4/4] net/sched: cake: resolve the flow only
- after the split is admitted
+	b=gZ6ZLdrffSpJ3Yt5AWBF9mNroxH+zVTLoG0oGUTQLcs4WTsN7Yd+xzk2+eUdj1FxF
+	 aH4U/uUh8tNkpmAwIcrK5xIRefQLYoqWTWYvXypQdpzlxs01CNOBDvDhD8eVxmRBQ/
+	 5bE1pZUcqMzPjlHiIkMrD+c2iUbb39cwbfV1hiJSUmv4+p6gKE/PuqUQOVvRlwP00Q
+	 iafWKFC88O6XCWkcJsH5HXttN/EI/aJpVbXm1JmcTcppDSEG0uhgvysgUhhFQnFS4D
+	 5wECZWttxB1EQ0SpVrOurU9DtlMJ29u9OJV16yMsC75UmBJDTXhtbSS78gw9nRw9bu
+	 uXUy9qN1s0GYQ==
+Subject: Re: [PATCH net-next v9 2/6] net: dsa: motorcomm: Treat the whole LAG
+ as a hairpin unit
 From: netdev-bot+sashiko@kernel.org
-To: jhs@mojatatu.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, jiri@resnulli.us,
- willemb@google.com, toke@toke.dk, victor@mojatatu.com,
- stephen@networkplumber.org, vinicius.gomes@intel.com, sashiko-bot@kernel.org
-Date: Sun, 20 Dec 2026 00:46:06 +0000
-Message-ID: <179772756641.3147.5689762966463005941@kernel.org>
-In-Reply-To: <QDISC-BA27.v19.r0.20261217123841-4@mojatatu.com>
-References: <QDISC-BA27.v19.r0.20261217123841-4@mojatatu.com>
-X-sashiko-severity: Medium
+To: mmyangfl@gmail.com
+Cc: netdev@vger.kernel.org, andrew@lunn.ch, olteanv@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Date: Sun, 20 Dec 2026 00:46:31 +0000
+Message-ID: <179772759155.3147.8101386774926306876@kernel.org>
+In-Reply-To: <20261217180916.3472398-3-mmyangfl@gmail.com>
+References: <20261217180916.3472398-3-mmyangfl@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,128 +63,147 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The commit message's "Conditions to recreate the bug" section
-  shows no bug, and the patch's new root-level split refusal is…
+- [Low] The patch silently changes behaviour for ports that are both
+  isolated and in hairpin mode, and this applies to plain ports as well…
+- [Low] net: dsa: motorcomm: driver-local dsa_lag_ports() collides with
+  DSA namespace
 
 --
 
-net/sched: cake: resolve the flow only after the split is admitted
+net: dsa: motorcomm: Treat the whole LAG as a hairpin unit
 
-This patch splits cake_hash() into a key extraction step with no side
-effects and a separate flow resolution step. It also moves the GSO split
-in cake_enqueue() ahead of flow resolution. A split is now refused if its
-segment sum would push the cake backlog, or an ancestor's backlog, past
-QDISC_MAX_BACKLOG.
+This patch makes yt921x_bridge() treat all local members of an offloaded
+LAG as one unit when hairpin is off. A port can then no longer forward a
+frame back out through any member of its own LAG. A new helper,
+dsa_lag_ports(), builds the LAG member mask.
 
-Link: https://lore.kernel.org/netdev/179231933068.3135.80340792633077986@kernel.org/
-Link: https://lore.kernel.org/netdev/179269577270.3135.16072065138845192450@kernel.org/
-
-> diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
-> index ea9df977219dc..e731354a68628 100644
-> --- a/net/sched/sch_cake.c
-> +++ b/net/sched/sch_cake.c
+> diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
+> index c96512faeca25..409ff5305a935 100644
+> --- a/drivers/net/dsa/motorcomm/chip.c
+> +++ b/drivers/net/dsa/motorcomm/chip.c
 
 [ ... ]
 
-> @@ -1785,12 +1813,52 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
->  	if (unlikely(qdisc_backlog_overflow(sch, skb)))
->  		return qdisc_drop_overlimit(skb, sch, to_free);
->  
-
-[ ... ]
-
-> +		/* The split books the segment sum; one copy, see
-> +		 * qdisc_ancestors_backlog_room().
-> +		 */
-> +		skb_list_walk_safe(segs, seg, nskb)
-> +			slen += seg->len;
+> @@ -1341,17 +1355,19 @@ static int yt921x_bridge(struct yt921x_priv *priv, u16 ports_mask)
+>  	/* Block from non-cpu bridge ports ... */
+>  	for_each_set_bit(port, &targets_mask, YT921X_PORT_NUM) {
+>  		struct yt921x_port *pp = &priv->ports[port];
+> +		struct dsa_port *dp = dsa_to_port(ds, port);
+> +		u32 lag_mask;
 > +
-> +		reserve = slen;
-> +		if (unlikely((u64)READ_ONCE(sch->qstats.backlog) + reserve >
-> +			     QDISC_MAX_BACKLOG ||
-> +			     !qdisc_ancestors_backlog_room(sch, reserve))) {
-> +			qdisc_qstats_overlimit(sch);
+> +		lag_mask = dp->lag ? dsa_lag_ports(ds, dp->lag) : BIT(port);
+>  
+>  		/* to non-bridge ports */
+>  		ctrl = ~ports_mask;
+>  		/* to isolated ports when isolated */
+>  		if (pp->isolated)
+>  			ctrl |= isolated_mask;
+> -		/* to itself when non-hairpin */
+> +		/* to itself (or LAG members) when non-hairpin */
+>  		if (!pp->hairpin)
+> -			ctrl |= BIT(port);
+> -		else
+> -			ctrl &= ~BIT(port);
+> +			ctrl |= lag_mask;
 
-[Severity: Medium]
-Is the root-level half of this check in cake_enqueue() stricter than the
-qdisc's normal admission rule?
+[Severity: Low]
+Removing the else branch also changes behaviour for ports that are both
+isolated and in hairpin mode, including ports that are not in a LAG. Is
+that intended?
 
-qdisc_backlog_overflow(), called just above, refuses a packet with
-len <= QDISC_PKT_LEN_MAX only after the backlog has already reached
-QDISC_MAX_BACKLOG:
+ctrl starts as ~ports_mask, so the port's own bit is clear. Then, for an
+isolated port, isolated_mask sets it again, because isolated_mask
+includes the port itself:
 
-include/net/sch_generic.h:qdisc_backlog_overflow() {
-    ...
-	if (likely(len <= QDISC_PKT_LEN_MAX))
-		return backlog >= QDISC_MAX_BACKLOG;
-    ...
-}
+	if (pp->isolated)
+		ctrl |= isolated_mask;
 
-So a normal enqueue can cross QDISC_MAX_BACKLOG by up to 1 MiB.
-QDISC_MAX_BACKLOG is defined to leave 4 MiB of room below U32_MAX:
+Before this patch, the else branch cleared BIT(port) again for a hairpin
+port. An isolated port with hairpin on could therefore still reflect
+frames out of its ingress port.
 
-#define QDISC_MAX_BACKLOG	(U32_MAX - 2 * QDISC_PKT_LEN_MAX - \
-				 QDISC_BULK_MAX)
+Now nothing clears that bit. So YT921X_PORTn_ISOLATION for an isolated
+hairpin port (or an isolated LAG with hairpin on) blocks egress to the
+port itself.
 
-__qdisc_calculate_pkt_len() clamps the stab-inflated pkt_len of the GSO
-skb:
+The new result seems to match the software bridge. In
+net/bridge/br_forward.c, should_deliver() checks !br_skb_isolated(p, skb),
+which blocks delivery between isolated ports even when hairpin is set. So
+the code change itself looks correct.
 
-	pkt_len = clamp_t(int, pkt_len, 1, QDISC_PKT_LEN_MAX);
+The commit message only describes blocking non-hairpin frames from
+looping back through other LAG members. Could it also mention that
+isolated plus hairpin forwarding changes for non-LAG ports, to align
+with bridge isolation semantics? That would help reviewers and stable
+backporters.
 
-With split-gso off, the same skb passes the guard and books 1,048,576
-bytes.
+The later patch "net: dsa: motorcomm: Derive port isolation masks on the
+fly" keeps the same logic in yt921x_isolation_calc_bridge(). It does not
+clear the self or LAG bits for hairpin ports either, so this change
+remains at the end of the series.
 
-With split-gso on, the new check drops it whenever the backlog is between
-QDISC_MAX_BACKLOG - slen and QDISC_MAX_BACKLOG. That happens even though
-the split would book less (66,316 bytes in the example) than the unsplit
-path. Should this change in drop behaviour be mentioned in the commit
-message?
+>  
+>  		res = yt921x_reg_write(priv, YT921X_PORTn_ISOLATION(port),
+>  				       ctrl);
 
-The commit message also says:
+[ ... ]
 
-  # Send 32 frames for the ring and 4091 for cake, then the split.
-  ...
-  for _ in range(4123):
+> @@ -1319,12 +1319,26 @@ static int yt921x_isolate(struct yt921x_priv *priv, int port)
+>  	return 0;
+>  }
+>  
+> +static u32
+> +dsa_lag_ports(struct dsa_switch *ds, const struct dsa_lag *lag)
+> +{
+> +	struct dsa_port *dp;
+> +	u32 mask = 0;
+> +
+> +	dsa_lag_foreach_port(dp, ds->dst, lag)
+> +		if (dp->ds == ds)
+> +			mask |= BIT(dp->index);
+> +
+> +	return mask;
+> +}
+> +
+>  /* Make sure to include the CPU port in ports_mask, or your bridge will
+>   * not have it.
+>   */
+>  static int yt921x_bridge(struct yt921x_priv *priv, u16 ports_mask)
+>  {
+>  	unsigned long targets_mask = ports_mask & ~dsa_cpu_ports(&priv->ds);
+> +	struct dsa_switch *ds = &priv->ds;
+>  	u32 isolated_mask;
+>  	u32 ctrl;
+>  	int port;
 
-and:
+[Severity: Low]
+This helper is static to chip.c, but its name sits in the core DSA
+namespace. include/net/dsa.h already provides dsa_user_ports(),
+dsa_cpu_ports() and dsa_bridge_ports(), all with the same
+dsa_<group>_ports(ds, ...) shape.
 
-  #   - 4091 frames queued in cake leave 1114031 bytes below
-  #     QDISC_MAX_BACKLOG.
-  #   - The split's segment sum is 66316 bytes, so it is admitted.
-  #   - One more frame queued in cake (4092) leaves 65471, 845 short, and
-  #     the split is refused before it books anything.
+If a generic dsa_lag_ports() is ever added to include/net/dsa.h,
+chip.c will stop building because of the conflicting static
+declaration. Every other local helper in this file uses the yt921x_
+prefix, so this one stands out.
 
-Does the script reach the refused case? With 4091 frames in cake, the
-split is admitted both before and after this patch. The script never sends
-the 4092nd frame.
+The same LAG member mask is also open-coded with
+dsa_lag_foreach_port() in yt921x_dsa_port_lag_join() and
+yt921x_dsa_port_lag_leave().
 
-In the 4092-frame case without this patch, the backlog ends at
-4,290,707,520 + 66,316 = 4,290,773,836, which is QDISC_MAX_BACKLOG + 845.
-That is inside the designed headroom and nothing wraps.
+Would it make sense to rename this to something like
+yt921x_lag_ports() and reuse it in those two callbacks? If you think
+other drivers would want it, you could instead propose it as a generic
+helper in include/net/dsa.h next to dsa_bridge_ports().
 
-The unsplit path for the same skb ends at QDISC_MAX_BACKLOG + 983,105.
-That is much further past the threshold than the split this patch now
-refuses.
-
-The commit message already describes the ancestor-room half this way:
-
-  # The ancestor-room half of the check is a defensive bound, not a proven
-  # one: ...
-
-Since the patch carries a Fixes: tag, could the "Conditions to recreate
-the bug" section describe the root-level refusal the same way, as
-hardening rather than a reproducible bug?
+There is no runtime impact. The name is still unchanged at the end of
+the series, where yt921x_isolation_calc_bridge() keeps calling it.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-BA27.v19.r0.20261217123841%40mojatatu.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217180916.3472398-1-mmyangfl%40gmail.com
