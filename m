@@ -1,60 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797784601;
-	b=Bhyj0U0gnzsGC4Rl+wRDQAAzQs4dCq0KlOcYGGp/ZlWtbTU76F+JXrT9N3oKf+ER892r
-	 /LE7HTlclds5LZP6XKvmzcGZvW4VI4ufnuxOpibQjvxMeTuXxK1Znlp94tyRcnS0q0uU6
-	 y7TZvOss66ElH9rOY+sX76A653HG+V8dFMietZDbWTltnUBThhtE2/BJjEEmzrBLwQ7jC
-	 PNFEufFXn1mS4I9o8UzkMdaklsKqDw3Gostrr6yrgRYHjzAMEuqxOxwROKUe48D2qoMSB
-	 3ceT9LKLYBusA+90ASCd4dGfkJ3AI/Dg8PcYTtqCaUK/Fm+CsuF9tqCIuUVY+a1HylQ==
+	t=1797784747;
+	b=iQLnBnI3EscHQ/G2OIBbXePRA5GIE1tH/zQchoaE3aVFdRHIBK970dQHnQ2zrteG0sQr
+	 QkZPF/R43RWs3RNdJBc/rXViR+ostTmGLwTsv4ye2EaZYU8AWyTDUkqgVnHz+CDE4+w/L
+	 kstHLuVOZzv0Wr2ZwHyANb4lvIOnjs+GJPyuXb9i4aHt7qa/em6mP3aLOvWYsNAtXA3uc
+	 +6EvVR3n4y2RhhWkOGfkztvIAITLUge0RL63DcKuu48O1sqrNMJurKpUk1Bi43mGHYMLN
+	 3WbS7mwDtr4e5QwekJHM6Oe4uIqapSwd8g2bFeM2oZEI8KseQGcYcPGKqdnRaYXLLKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797784601;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=msnoFpPTJumbLz3DYs93fN5eF1HIQvL+nEcJ7Rev28U=;
-	b=nTWBVXWIWhVipDVnpxPjYxRK6wfjoKinOmNmjzoSXVDC0yO8XimoMEvjzXINwPntOVOF
-	 bFeD2iUVUpRQUCa/2/DB5f5a/KbyLTgdH6dDDuZk45fk+RULlmvhRSmsMxswT1fMIPFTu
-	 EbL5ljjbKIUN0GJhQmFTiXf+beDwtFxi93u3F8E8Bqn6LMQdlWaZfp7fmHJn+ZPNxhikx
-	 WY9+xR3EqYVG+LldVCjXPY0rbxq6iQWgtBpAvd8c4wwi2pPU23es3VQTIcavRsJsw3vHA
-	 7CPwsJMw6toUGCYqEzFDPo7/IQGUFZOXE1Hef6e5i1u/MOVjyTtsNEn9Fc6aqxsBEIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797784747;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
+	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
+	 X-Virus-Status;
+	bh=9fJ9DbX3HIXClPSUS4iWzP5FCfPiyWVnnBtmKaUPqWk=;
+	b=l3PuxuQDDyC9XmrHLESaWlM6nLl7P/sGuLuBdiXSUClvy544uJdHuA4OY6vkiRmpSAi8
+	 G7tm19ljPcze5cavvzo+fsLec5DchW73SEt12Xls9117Skpvqn34cOaUJDIcNxUSSVJXB
+	 Lipf93xRfmI78xwmRsEGOLsVPshuFFPbeoSw0ooz1XLJDqxJL7/P9kGu+xi3K7P6+E8ec
+	 0dhstYTTgwUOQtpm5dSHZ187uZb3VlGlKbCkbXMREB2U//wtCeue77Hqcye1nslOixx6J
+	 zEe1X+W1h+J6xaRmQGEGUbjr/LYAAq7iBY5YVWXoZBuIhALsIRDxcszZvzuvGUxf5Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW0c6BAM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44ACD606A31A;
-	Sun, 20 Dec 2026 16:36:41 +0000 (UTC)
+	dmarc=pass header.from=uniroma2.it;
+	spf=pass smtp.mailfrom=uniroma2.it;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=u6APi5sS;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=s8oIqxyf;
+	arc=none smtp.remote-ip=160.80.4.32
+Received: from smtp.uniroma2.it (smtp.uniroma2.it [160.80.4.32])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4FA37606A31A;
+	Sun, 20 Dec 2026 16:39:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FA37606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW0c6BAM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 995851F000D9;
-	Sun, 20 Dec 2026 16:36:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797784601;
-	bh=msnoFpPTJumbLz3DYs93fN5eF1HIQvL+nEcJ7Rev28U=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=IW0c6BAMm9Z/QZIOxmbSHuoYt0tFoyY78hg06G0hQr/+YEQASH6o7ciD2a9AFYq02
-	 MRLyGslTEQwXrhukTe6Bql4dTTye7jOYVkHKt9PHYDtIQEk/P3wVLv9OcIu8jfsC0P
-	 ZVC9rSllp7AYil0XM0gFc6cryOz/Ayt9qjF8N1CXk7NnjV4Y6ekNDEXsVIl+cbs4D3
-	 0jey3A8egUGrLC2s74FO4S4tqKAAkR6FqS9M6HTiyRG++kE5KK+ZlUZD2ma2ejq9PM
-	 1Lpe+aw5iS19uDmqNYtArPniVsTszvcVRLs/mCoMczFrfgyPS8kb+VGXHIYh0jGRdU
-	 Rv781MDcDTj1w==
-Date: Sun, 20 Dec 2026 08:36:40 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Kyle Switch <kyle.switch@motor-comm.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
- pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, Frank.Sae@motor-comm.com, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- ming.xu@motor-comm.com, xiaolin.xu@motor-comm.com,
- jianmin.wang@motor-comm.com
-Subject: Re: [PATCH net-next v31 0/4] net: phy: Add driver for Motorcomm
- Quad 2.5GbE phy
-Message-ID: <20261220083640.0b9f4616@kernel.org>
-In-Reply-To: <20261217084954.2475807-1-kyle.switch@motor-comm.com>
-References: <20261217084954.2475807-1-kyle.switch@motor-comm.com>
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=u6APi5sS;
+	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=s8oIqxyf
+Received: from smtpauth-2019-1.uniroma2.it (smtpauth.uniroma2.it [160.80.5.46])
+	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6BKGc2PN002531;
+	Sun, 20 Dec 2026 17:38:07 +0100
+Received: from lubuntu-18.04 (unknown [160.80.103.126])
+	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id 42D731209E1;
+	Sun, 20 Dec 2026 17:37:57 +0100 (CET)
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
+	s=ed201904; t=1797784677; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9fJ9DbX3HIXClPSUS4iWzP5FCfPiyWVnnBtmKaUPqWk=;
+	b=u6APi5sSCHYH5KUBhamsNRIRlJJI4BKtDxETRDQjxb0YD4+dB+6Kag3ZHfzVoNadRAFqzc
+	i31qLqCrSfGu1ACw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
+	t=1797784677; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9fJ9DbX3HIXClPSUS4iWzP5FCfPiyWVnnBtmKaUPqWk=;
+	b=s8oIqxyfP5zqQ6E9xeTSR37/FklJte5tOL97TH6gRFRhi3Yw8p6t66lXToTXZIkeuQIaeD
+	LdX2YNPTUag28rJwt7YG974wfQe8T8PgBrgw8ZCczaavUAH5y5FHon7998SDLAL2Q/kA9Y
+	XXHDaa5JOlVhuW/AXpNyamAsqkR8XjkdcYOrjGhMqjRHDS1VHKhD9CDrt9deBlfIt8Y9jd
+	xhkjGy+DR/8PqYtzobTtB/MNYwRAnRhZJJvsmUjT9Mr0r9sXfF8XSKuSIMxoiHQknI6S3T
+	rZtX4KT0ikH0eH4eQWHB1TOtuwR8rRRNrPs9jP1vNiHoKzYhMKgcixS8bQqoHw==
+Date: Sun, 20 Dec 2026 17:37:56 +0100
+From: Andrea Mayer <andrea.mayer@uniroma2.it>
+To: Lee Keon-Hyeong <leegun25@proton.me>
+Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, davem@davemloft.net,
+        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+        willemb@google.com, horms@kernel.org, ast@kernel.org,
+        daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
+        memxor@gmail.com, martin.lau@linux.dev, john.fastabend@gmail.com,
+        sdf@fomichev.me, Stefano
+ Salsano <stefano.salsano@uniroma2.it>,
+        Hangbin Liu <hangbin.liu@linux.dev>,
+        Andrea Mayer <andrea.mayer@uniroma2.it>
+Subject: Re: [PATCH net] seg6: reset IP6CB after BPF End.DT6 decapsulation
+Message-Id: <20261220173756.efb8f1b18e7e622c3575edc7@uniroma2.it>
+In-Reply-To: <179755031766.264047.2738421551197204319@proton.me>
+References: <179755031766.264047.2738421551197204319@proton.me>
+X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,16 +85,58 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
+X-Virus-Status: Clean
 
-On Thu, 17 Dec 2026 16:49:50 +0800 Kyle Switch wrote:
-> This patchset mainly implements the phy8824 driver. The phy8824 is
-> an Ethernet PHY that provides one 10G SerDes output to four 2.5G ports.
+On Thu, 17 Dec 2026 23:32:09 +0000
+Lee Keon-Hyeong <leegun25@proton.me> wrote:
 
-Sashiko findings seem to relate to v31 changes? I could be wrong but not
-enough time before 7.5 merge window to investigate. Please try again
-after net-next is reopened
--- 
-pw-bot: cr
+> The End.DT6 action in bpf_lwt_seg6_action() removes the outer IPv6
+> headers but leaves IP6CB(skb) containing offsets and flags from the
+> outer packet.
+> 
+> When the inner packet is delivered locally, ip6_protocol_deliver_rcu()
+> can use the stale nhoff to access data beyond the skb head, resulting
+> in a KASAN slab-out-of-bounds report.
+> 
+> Commit f967455fb2a5 ("seg6: reset IP6CB after IPv6 decapsulation")
+> fixed this issue in decap_and_validate(), but does not cover the
+> End.BPF path.
+> 
+> Record the decapsulation in the per-CPU SEG6 BPF state and reset
+> IP6CB after the BPF program returns, since bpf_prog_run_save_cb()
+> can restore stale control block fields. Reuse the initialization
+> logic from decap_and_validate() to preserve iif and IP6SKB_L3SLAVE.
+> 
+> Found during an LLM-assisted code review. Reproduced with a
+> standalone userspace program on v7.4-rc7 and net/main
+> (f6d1bb828be5), both built with KASAN and BPF enabled.
+> 
+> On patched net/main, the inner packet was delivered without a KASAN
+> report. The existing lwt_seg6local BPF selftest also passed.
+> 
+> No kernel source modifications or fault injection were required
+> to reproduce the issue.
+> 
+> Fixes: 486cdf21583e ("bpf: add End.DT6 action to bpf_lwt_seg6_action helper")
+> Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
+> 
+> [snip]
+
+Hi Lee,
+thanks.
+
+Do you have the KASAN report for this? If you do, could you add a
+reasonably trimmed trace to the commit message, with a few lines on
+how the inner packet reaches local delivery? For a net fix it helps
+to have them in the log, as the commit you cite, f967455fb2a5
+("seg6: reset IP6CB after IPv6 decapsulation"), did.
+
+I would also like to run your reproducer on my side. Can you send it
+to me?
+
+Ciao,
+Andrea
