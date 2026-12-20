@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728017;
-	b=jbsidV9XZQdG4yJxN8cUOCau1cWD/MIzyo/vfUDss2MA4cUCrji4JxxTAJ2DO5+tWZUi
-	 6mM6OtRchWl3viIw/6ZCxMfpqfOGxzKZBwHh1i4PJ2RMRhImCJ/U21rWixdu4v7XywPuH
-	 hwYFx95IC239vXO5rI8/iQ63LNbt/Pen2AzosBvtBCqCgV8iecdHStx6ZLb8m4sPMvLFE
-	 OEuZ90RB4XxAEYfhKJJ5MKfPww1DbGqbKpdcIL/AkvLv9vqGA7NU+AmwHs5l8V+4rijDN
-	 Xb66EZVPZPl5LjcPCvPYW5EVUQTiDaxpb3nTqW4bT6IwKuUkSsaDhvjtmA+fNTO43MQ==
+	t=1797728026;
+	b=UyrTnBR6RIKYOXK4ND6jM58DkLFq0klRzvv6EEoCxoNQi/BZkb52AD4fsbHmaSyvEtYT
+	 6CBQCzd46pdcXMfRRU/p6xlC45fn9/0IX6xPkXms4OEl6eyV00hgdgMhdiiiFUc1CUutW
+	 F/8CLD/gzTt9z0CYwwbiac631X3db9WO7C0fu6iEJ8hRQABDBWXNdRkfi4qNljVCvnJYe
+	 XC5nzARDo2tV2TtSTtY6mBGjckhzCwga66b2hBamk/jUJqOPTnQh+sApbySEQaZNoTjwZ
+	 9J4hMmD11Mt81kcTVHpNANZINz7EwbbWBnZ+e60mw/gqIatyYhcvtqqT89pM1qji39A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728026;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=9MF6B/WaYTywpI5U0a3odGyVtdJblhvzbDHmiNORxSo=;
-	b=pUBGnU7iwe7Rng6M6v36JB/6aJ9FErcUyzkNWpcB2CjYXY4qQm7JuZscUuOy6dUj/5ZF
-	 3ntoXgEq1bEYDyvbkBtrNjq4jhtWw2q5qQytoEkMExB0laRBogsBg2svF/29kaGTaFQKA
-	 ZyZ6b0w2QM4eLzXtUTBq4oKafNet0GvlAwoF5MEvqSQkAf0bWGLTjUhVPZLJncneBosEN
-	 0dA/olX2lpfRTJRxUjupTe+clbAn/hHajkpCUD5Ir1LZwACwVp+YPCATX3JUtl5GQoYw5
-	 2hsNFvK2Ajy0Leb/2wrRwiZlcW7XRMpRTl7Tv9M3Ps4LrT5Z7T8DCoAQEKGDZbAUJmg==
+	bh=rV3ANPJA/Fi8y+OrWlPQ/dx3kKolUJUdOKsw6MLlBnw=;
+	b=LflUtr3NZy5ZA3t+x2+luzqEnqjJyiW2e5lxqhDVwjJopf1zAYhn2Q+iBNN/wuwT3vp2
+	 k/Symbq9vOfYSAtLo2UlaDmB2jiGXPsn8eXiYOocz3Gd4r0DyMDcjZWuGld6d8ol6JeAA
+	 Vf/1mFABrr6GJ3YUL9xYIm6d43fpCtwASdWTWCjnR2ilvp+3dneYpaX7mDNpykodN4MPC
+	 3ilVWxcky1U0sU8D5BPZse8JiZOI6Fhcv3mVkzI/UfpJ6rTMmJEwS5+ExaA9e/Fqm+N+l
+	 um3PVgbNXupCqHl5hYfsFhR4vEk8TetapszDwCkFHy8YXrjUH3U1apW6I4nkluE6fGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHqVodAG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mL7zEHmF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA25606A332;
-	Sun, 20 Dec 2026 00:53:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27559606A332;
+	Sun, 20 Dec 2026 00:53:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHqVodAG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90BF31F000DA;
-	Sun, 20 Dec 2026 00:53:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mL7zEHmF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F87A1F000D9;
+	Sun, 20 Dec 2026 00:53:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728017;
-	bh=9MF6B/WaYTywpI5U0a3odGyVtdJblhvzbDHmiNORxSo=;
+	s=k20260515; t=1797728026;
+	bh=rV3ANPJA/Fi8y+OrWlPQ/dx3kKolUJUdOKsw6MLlBnw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SHqVodAGYK7wSjOdnaPzt2qd8AwCgzTikKMdQP78ao01L6bije3h/GtW25jVRAIaa
-	 Zn/A50Jrq4cnAR+mcHdmJ9lQVonvjrvZlgNyf6NitmOd0q3KZlEI+Iab9Fm9uFLSvg
-	 xAk2l+fVVhI92cswiU2Ly8jrH0W03B4p86YAxmF2Pgt+atkUyyC4GZgN/E+sthTESU
-	 1vuRyWVWm6cyEMYS1p5QL1lJj8RvOyqc2SIhq4R3NZ67UukgXpgYF0qQSE+DTQ1pr3
-	 3LQd1jk3VFX/3qEH84Csl65D9yXicop5V2laP9dzZ4ExO2dFxCQE5nxoEXRMF4/jxk
-	 jV8d3/dy7/LHw==
-Subject: Re: [PATCH net-next v2] net/mlx5e: Hash aRFS-steered packets like RSS
+	b=mL7zEHmFx51uZJgmqa07aBnaUVolbYlWOM90kBd393V8+OUG57oN89RGyruBEniaZ
+	 tvu7C/RUDpeCm5uUmN8Gt0YH8W8aHkpql1I3PGESxKchTdf3x6ttVWUJhu9GA0JmyN
+	 HuzdtMNkRkp5rVri0LZDkN+DVM7q9b0Vop8BI0AQaXXzEPx+o2ZuCdcNrcl1qNVO+M
+	 ieBo6eiZHh9hKnIalKyv7KBZJAlVLqVSxcAc0goj8olYzkz1fJ5tEM0N/VBRIU2fF5
+	 BMYnJAgJewgLsHDjMJvOrsiyhCIBqASP5JLupaV6sZPF+wraXgwau0+jv4G3m+bVlH
+	 uR8nzKAlXHtGQ==
+Subject: Re: [PATCH net-next v2 1/6] netxen_nic: use RX-only NAPI poll for
+ secondary MSI-X rings
 From: netdev-bot+sashiko@kernel.org
-To: mkhalfella@purestorage.com
-Cc: saeedm@nvidia.com, tariqt@nvidia.com, leon@kernel.org, mbloch@nvidia.com,
- ychemla@nvidia.com, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com
-Date: Sun, 20 Dec 2026 00:53:36 +0000
-Message-ID: <179772801613.3147.8369413498959001775@kernel.org>
-In-Reply-To: <20261218220314.1472481-1-mkhalfella@purestorage.com>
-References: <20261218220314.1472481-1-mkhalfella@purestorage.com>
+To: germanaizek0@gmail.com
+Cc: netdev@vger.kernel.org, manishc@marvell.com, rahulv@marvell.com,
+ GR-Linux-NIC-Dev@marvell.com, willemb@google.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ linux-kernel@vger.kernel.org, GermanAizek@yandex.ru
+Date: Sun, 20 Dec 2026 00:53:44 +0000
+Message-ID: <179772802497.3147.7492790717684041272@kernel.org>
+In-Reply-To: <20261218032916.44339-2-GermanAizek@yandex.ru>
+References: <20261218032916.44339-2-GermanAizek@yandex.ru>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +65,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 2 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,128 +76,198 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] When rss[0]'s hash settings change, the RSS indirect TIRs and
-  the new aRFS TIRs are reprogrammed in separate steps.
+- [Medium] netxen_napi_add() now registers netxen_nic_rx_poll() on
+  sds_rings[1..N-1] of every P3 adapter, so only ring 0 reclaims TX…
+- [Medium] On P3 with MSI-X and RSS, ring 0's NAPI is now the only TX
+  reclaim path, which widens the missed-TX-interrupt window that…
+- [Low] The patch also changes the existing netxen_nic_poll().
+- [Low] Submission hygiene: the commit author is 'Herman Semenoff
+  <germanaizek0@gmail.com>' but the only Signed-off-by is 'Herman…
 
 --
 
-net/mlx5e: Hash aRFS-steered packets like RSS
+netxen_nic: use RX-only NAPI poll for secondary MSI-X rings
 
-This patch adds aRFS TIRs per channel and per traffic type. Each one points
-at the channel's direct RQT but hashes with the default RSS context's
-parameters, so aRFS-steered packets get the same skb->hash as on the RSS
-path. aRFS rules now use these TIRs, which are updated whenever the RSS
-key, hash function, symmetric setting, hash fields or LRO change.
+This patch adds netxen_nic_rx_poll(), which only processes the receive
+status ring, and registers it for sds_rings[1..] on non-P2 adapters. On
+P3, only ring 0 then reclaims TX completions. The patch also changes
+netxen_nic_poll() so the ring interrupt is re-enabled only when
+napi_complete_done() returns true.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
-> index 8520394705448..9c9c53f05ffa3 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
+>       Stock:   PING avg 0.658 ms, TX1 638, RX1 464, TX4 934, RX4 558 Mbps
+>       Patch 1: TX1 714 (+11.9%), RX1 621 (+33.8%), TX4 954, RX4 626 Mbps
+>
+>     Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
 
-[ ... ]
+[Severity: Low]
+This isn't a bug, but the Signed-off-by address does not match the author
+address (germanaizek0@gmail.com). checkpatch reports this as
+FROM_SIGN_OFF_MTCH. Could the two addresses be made to match, or a From:
+line be added to the body?
 
-> +/* Re-apply rss[0]'s hash function, key and fields for traffic type @tt to
-> + * that type's aRFS TIR on all channels. No-op if @tt has no aRFS TIRs.
-> + */
-> +static int mlx5e_rx_res_arfs_tirs_update_hash(struct mlx5e_rx_res *res,
-> +					      enum mlx5_traffic_types tt)
-> +{
+The benchmark results are also labelled "Patch 1:". That ties them to
+series numbering rather than to this commit.
 
-[ ... ]
-
-> +	mlx5e_rx_res_arfs_build_rss(res, builder, tt);
-> +
-> +	for (ix = 0; ix < res->max_nch; ix++) {
-> +		struct mlx5e_tir *tir = &res->channels[ix].arfs_tir[tt];
-> +
-> +		err = mlx5e_tir_modify(tir, builder);
-> +		if (err) {
-> +			mlx5_core_warn(res->mdev,
-> +				       "Failed to update hash of aRFS TIR %#x for channel %u, tt %d: err = %d\n",
-> +				       mlx5e_tir_get_tirn(tir), ix, tt, err);
-> +			final_err = final_err ? : err;
-> +		}
-> +	}
-> +
-> +	mlx5e_tir_builder_free(builder);
-> +	return final_err;
-> +}
+> diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c b/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
+> index cffa93a98c332..12507896b4730 100644
+> --- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
+> +++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
 
 [ ... ]
 
-> @@ -261,8 +332,17 @@ int mlx5e_rx_res_rss_set_rxfh(struct mlx5e_rx_res *res, u32 rss_idx,
->  	if (!rss)
->  		return -ENOENT;
->  
-> -	return mlx5e_rss_set_rxfh(rss, indir, key, hfunc, symmetric,
-> -				  res->rss_rqns, vhca_ids, res->rss_nch);
-> +	err = mlx5e_rss_set_rxfh(rss, indir, key, hfunc, symmetric,
-> +				 res->rss_rqns, vhca_ids, res->rss_nch);
-> +	if (err || rss_idx != 0 || !(key || hfunc || symmetric))
-> +		return err;
-> +
-> +	/* aRFS TIRs hash like rss[0]; keep them in sync. */
-> +	for (tt = 0; tt < MLX5E_RX_RES_NUM_ARFS_TT; tt++) {
-> +		err = mlx5e_rx_res_arfs_tirs_update_hash(res, tt);
-> +		final_err = final_err ? : err;
-> +	}
-> +	return final_err;
->  }
+> @@ -172,7 +173,11 @@ netxen_napi_add(struct netxen_adapter *adapter, struct net_device *netdev)
+>
+>  	for (ring = 0; ring < adapter->max_sds_rings; ring++) {
+>  		sds_ring = &recv_ctx->sds_rings[ring];
+> -		netif_napi_add(netdev, &sds_ring->napi, netxen_nic_poll);
+> +		/* TX completions are bound to msi_index 0 on P3+. */
+> +		netif_napi_add(netdev, &sds_ring->napi,
+> +			       (ring == 0 ||
+> +				NX_IS_REVISION_P2(adapter->ahw.revision_id)) ?
+> +			       netxen_nic_poll : netxen_nic_rx_poll);
 
 [Severity: Medium]
-If one of the two update steps fails, can the RSS TIRs and the aRFS TIRs
-end up hashing differently? Neither step is rolled back when the other one
-fails.
+Has it been confirmed that TX completions always arrive on vector 0 on
+P3? The commit message says:
 
-First case: mlx5e_rss_set_rxfh() in en/rss.c changes rss->hash and then
-ignores the return value of the RSS TIR update:
+  On P3+ adapters, nx_fw_cmd_create_tx_ctx() binds TX completion
+  interrupts to msi_index 0 (sds_rings[0]).
 
-drivers/net/ethernet/mellanox/mlx5/core/en/rss.c:mlx5e_rss_set_rxfh() {
+However, nx_fw_cmd_create_tx_ctx() only requests shared CRB mode:
+
+drivers/net/ethernet/qlogic/netxen/netxen_nic_ctx.c:nx_fw_cmd_create_tx_ctx() {
     ...
-	if (changed_hash)
-		mlx5e_rss_update_tirs(rss);
+	prq->host_int_crb_mode =
+		cpu_to_le32(NX_HOST_INT_CRB_MODE_SHARED);
+
+	prq->interrupt_ctl = 0;
+	prq->msi_index = 0;
     ...
 }
 
-mlx5e_rx_res_arfs_tirs_update_hash() then builds the hash from the software
-copy, mlx5e_rss_get_hash(res->rss[0]). Suppose MODIFY_TIR failed for one of
-the RSS TIRs. The aRFS TIRs for that traffic type get the new
-key/hfunc/symmetric setting, but the RSS TIR keeps the old one. A warning is
-printed and ethtool sees success.
+The qlcnic driver sends the same TX context request in its non multi-TX
+path. There, the binding of TX to a status ring comes from a separate RX
+context field:
 
-Wouldn't that bring back the skb->hash mismatch this patch is trying to
-remove?
+drivers/net/ethernet/qlogic/qlcnic/qlcnic_ctx.c:qlcnic_82xx_fw_cmd_create_rx_ctx() {
+    ...
+		prq->txrx_sds_binding = nsds_rings - 1;
+    ...
+}
 
-Second case: mlx5e_rx_res_arfs_tirs_update_hash() fails, either in the
-builder allocation or in MODIFY_TIR on some channel. The error goes back to
-ethtool, but rss->hash, the RSS TIRs and the indirection table (if indir
-was passed too) all keep the new values.
+qlcnic_napi_add() then puts the TX-reclaiming poll on the last ring, not
+on ring 0:
 
-The per-channel loop also continues after a failure. Some channels' aRFS
-TIRs can end up with the new hash while others keep the old one.
+			if (ring == (adapter->drv_sds_rings - 1))
+				netif_napi_add(netdev, &sds_ring->napi,
+					       qlcnic_poll);
+			else
+				netif_napi_add(netdev, &sds_ring->napi,
+					       qlcnic_rx_poll);
 
-mlx5e_rx_res_rss_set_hash_fields() has the same problem:
+netxen never sets an equivalent field in its RX context request. The
+vector the firmware uses for TX events therefore looks like an
+undocumented default.
 
-	err = mlx5e_rss_set_hash_fields(rss, tt, rx_hash_fields);
-	if (err || rss_idx != 0)
-		return err;
+What if that default is not vector 0, or TX completions are only
+signalled together with RX status interrupts? When the RX traffic (for
+example TCP ACKs) hashes to rings 1..N-1, what reclaims TX descriptors?
+netxen_process_cmd_ring() is the only place that wakes the queue:
 
-	/* aRFS TIRs hash like rss[0]; keep them in sync. */
-	return mlx5e_rx_res_arfs_tirs_update_hash(res, tt);
+	if (netif_queue_stopped(netdev) && netif_carrier_ok(netdev))
+		if (netxen_tx_avail(tx_ring) > TX_STOP_THRESH)
+			netif_wake_queue(netdev);
 
-mlx5e_rss_set_hash_fields() reverts rss->rx_hash_fields[tt] when its own
-TIR update fails. Here, an aRFS failure returns an error and leaves the new
-fields in place.
+A queue stopped in netxen_nic_xmit_frame() would then stay stopped until
+netxen_tx_timeout() resets the device.
 
-When set_rxfh returns an error, the ethtool core does not update
-dev->ethtool->rss_indir_user_size. A user indirection table may still have
-been applied. Could mlx5e_rx_res_rss_update_num_channels() then reset it to
-uniform on a later channel count change?
+Before this patch, every ring's poll called netxen_process_cmd_ring(), so
+reclaim worked whichever vector the firmware used. A passing single-stream
+TX test does not settle this, since the ACK flow may simply have hashed
+to ring 0.
 
-Would it make sense to roll back rss[0] and the aRFS TIRs that were already
-modified when the aRFS update fails? Another option is to use the
-warn-and-continue policy that mlx5e_rss_set_rxfh() already applies to the
-hash TIR updates, and document that choice.
+>  	}
+>
+>  	return 0;
+> @@ -2351,11 +2356,27 @@ static int netxen_nic_poll(struct napi_struct *napi, int budget)
+>  	if (!tx_complete)
+>  		work_done = budget;
+>
+> -	if (work_done < budget) {
+> -		napi_complete_done(&sds_ring->napi, work_done);
+> -		if (test_bit(__NX_DEV_UP, &adapter->state))
+> -			netxen_nic_enable_int(sds_ring);
+> -	}
+> +	if (work_done < budget &&
+> +	    napi_complete_done(&sds_ring->napi, work_done) &&
+> +	    test_bit(__NX_DEV_UP, &adapter->state))
+> +		netxen_nic_enable_int(sds_ring);
+
+[Severity: Low]
+This isn't a bug, but this also changes netxen_nic_poll(). That poll runs
+on every P2 ring and on ring 0 or single-ring P3 setups. The interrupt is
+now re-enabled only when napi_complete_done() returns true.
+
+The new behaviour is the usual NAPI pattern. However, the commit message
+only mentions the napi_complete_done() check for netxen_nic_rx_poll(). It
+also says "P2 adapters keep netxen_nic_poll() on all rings", which
+suggests P2 is unaffected.
+
+Could this change be described in the commit message, or split into a
+separate patch?
+
+> +
+> +	return work_done;
+> +}
+> +
+> +static int netxen_nic_rx_poll(struct napi_struct *napi, int budget)
+> +{
+> +	struct nx_host_sds_ring *sds_ring =
+> +		container_of(napi, struct nx_host_sds_ring, napi);
+> +	struct netxen_adapter *adapter = sds_ring->adapter;
+> +	int work_done;
+> +
+> +	work_done = netxen_process_rcv_ring(sds_ring, budget);
+> +
+> +	if (work_done < budget &&
+> +	    napi_complete_done(&sds_ring->napi, work_done) &&
+> +	    test_bit(__NX_DEV_UP, &adapter->state))
+> +		netxen_nic_enable_int(sds_ring);
+
+[Severity: Medium]
+On multi-ring P3, ring 0 is now the only TX reclaim path. Does that widen
+the missed-interrupt window that netxen_process_cmd_ring() documents?
+
+drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c:netxen_process_cmd_ring() {
+    ...
+	 * There is still a possible race condition and the host could miss an
+	 * interrupt. The card has to take care of this.
+	 */
+	hw_consumer = le32_to_cpu(*(tx_ring->hw_consumer));
+	done = (sw_consumer == hw_consumer);
+	spin_unlock_bh(&adapter->tx_clean_lock);
+    ...
+}
+
+After that last check, netxen_nic_poll() on ring 0 still runs
+netxen_process_rcv_ring() and napi_complete_done() before
+netxen_nic_enable_int() unmasks the vector. TX completions that arrive in
+that gap are signalled while vector 0 is masked.
+
+Before this patch, an RX poll on any RSS ring also called
+netxen_process_cmd_ring() and reclaimed those late completions. Here,
+netxen_nic_rx_poll() re-arms the interrupt without ever checking
+tx_ring->hw_consumer.
+
+Suppose the TX queue was stopped by netxen_nic_xmit_frame() or
+netxen_send_cmd_descs(), and RX traffic is steered away from ring 0. What
+reclaims the remaining descriptors and wakes the queue before the
+watchdog reset? The commit message mentions higher TX reclaim latency,
+but not a possible stall.
+
+>
+>  	return work_done;
+>  }
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218220314.1472481-1-mkhalfella%40purestorage.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218032916.44339-1-GermanAizek%40yandex.ru
