@@ -1,101 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797786014;
-	b=QEiCT6ELO8k25iSZHGYLWYHEtVHB91EEwiwbrYHk1JRvjVGX8YOfQEycps/pz917jOBF
-	 9a+wb9V300KTQ0cnzPpx6ZctiZJ0d5AStPyaoemf0v81dV5UU6CVMlLQ/z6D5vFSifN6R
-	 Rqn0k8eOSwZWkzTSjhS55xZ9TDDYHPGf2zvujT+71BBf4+ctUImRwfK/PFopMyn8SoiU5
-	 Sr1fW3/1eyII56EMBqFj9GflfvKfiWsn3SEF/HTk8vW+ukRlVtdVm0qYg0wr/dSddG7Sd
-	 Me0JqaDTJXbL68a8FaegqTkykrhwgfxmvSJuQ1yHKD2no5SMATfghVqXvaxlhxLDltA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797786014;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797786307;
+	b=vJcRBNr3a54l4TTuVgzh8AoyEmpgP1FDO9WeCo+3djoU5PyT7gsYC1LJoP1a9lzH12F2
+	 gRehY/ZKsqKkHZsYX1n4OG96GiIZwdJugsPBiO2sba5cGtBu36SZgwjeKxoV7kFb+fdO4
+	 vBmEKWDOKHmTuaaA+AQhWqFW/aIqfk/xO8xTrTMGK2B5PiRrkT38B3PhtbzY18oLiN79C
+	 Y+wl+o5/Wgl2c9aqjCzslSx1jm31hbqJjN3MWiVVS+6fnzRl6HpK+8omds7vRFuW9onRs
+	 Wzd4iU6XFcwz52Hlu3jEI1WBKDRoG5iUrD1ALaIFc31ZqC7F1peaE7rWuWyC7dcA6cg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797786307;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=V0uo9qsvw4d3sGI/3lC8q/KhSnMD1jD7MppCsfRrG0k=;
-	b=Dt23Yhf7V8jBcMCDyobA0MXSAxJGWw8nZtmWGGVeqDnuLBJdFm1sRbIggReem3xwGsX0
-	 Uco05oJLPSVhWzowK44Rq+RKCQEGkZQMZ8xltMDC9YxOIiTpAP5YBnm/GiyUBkZTHicQk
-	 q2pfDn6J8RPMUpEw8VjPHjfCe2DCSstqWdffmyyc5vJbsyGUYZ74gnhfJ68GIJJ2CeoGK
-	 OfSqzE/ZhNc80w/ZLXG278zNBwXWFndyiiWkHrGsfjxgsrev9vpLDF7C5OVGUOjwh68Rp
-	 meAdEP+9IKC4PjvjBtJ4T+3csNU8tW6G2kUeKdc1MTiBJpND/xl6hyNTWu9pV7ObaDw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="x/6cN92c";
-	arc=none smtp.remote-ip=209.85.160.50
-Received: from mail-oa1-f50.google.com (mail-oa1-f50.google.com [209.85.160.50])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=VYFW1839a8MlIhmenvfLzdWlmIwRvA62VDqUOaY0NF8=;
+	b=3NGrlDzEw1CAEm3YDH8vD6oXwIIr4r2bKOkRUeu29DqT1t8tdZYq0vRD2viYTdqtwWQ4
+	 QXm9Fvc4FOIPvVMQ4eBmQqGt0Asg11O/fw770WxQhP5naQ63GGnRzVU86sc4kkMeZfetV
+	 SizEbOZ0RaBBE7Vc+6qqE8GCPu25YuBdnb2znnLW9PmIHYaj/4iNumoTAGWZsnaWof/Fi
+	 SvL/ThkzKINHjSIgvW90mxhNIXup6UYc15Efu7zgP4yBEFKWQOXBpKI+JnocHzhG+S0YQ
+	 X8dofNu4e1Q10hJHU1HPAypVHQk3PfwjnhGiShv5UWDhQzZAwi4wUcti71j6zNTiFOw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=uMWrTNnX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73494606A32F
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 17:00:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73494606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A406606A32F
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 17:05:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A406606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x/6cN92c
-Received: by mail-oa1-f50.google.com with SMTP id 586e51a60fabf-4932b13c4ccso2382247fac.3
-        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 09:00:14 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=uMWrTNnX
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8f23e273f34so678415b3a.1
+        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 09:05:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797786307; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EbxeLJ6F7SRZo/68avIqmZqRQKacuqxzzUk7840Tu2Ve9x0C6rsyU0zFrVLNy1w4nQ
+         7LjSYV0YTWKTFaztuvF8G221mV0Up9lB0X/MhmRrDxEIIMrUAk6AMFxvDPISNz9gts5G
+         k3mzIYU/0fmvPPk+/uNWFqXKrgV7jKvBYmELEmt25PGHPY8gpE7XdGAE8mP46w6IbDE+
+         UNwnVLOC3H+CdHJkYY3q/aGfpgPa3knhc7G5ALF9wvoYWOGeBetlUQ37FdRAr3LPJRjW
+         cJHdTuvjBx7Q/FaA9zXY3UH4xR357W5C3HG30KfYIjy/lAZRTOVqvx5MIZ79hl81lxJo
+         fLHg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=VYFW1839a8MlIhmenvfLzdWlmIwRvA62VDqUOaY0NF8=;
+        fh=mESKaV7el16HYJO66gxiOlP2A5yCsZvpVdRg3XAFavI=;
+        b=oZT0+sYeVfqdbu7nsRlyugMFbM67a8ojHvuJYdWlZrJVRib9QjcjZ1Ucxnj8wAWfbO
+         Xj+coocTHqbCPcKhOeC/38IpYXFPv/dCqNhDIp4IeOrVthXInTck0EoRhVlwKzHIh16S
+         c9vgpunhOdB41n6TgRPfmIvIBLDYwBfIxI8XlX4B9xhgsEf4xgR9PRCRmtKBZCWjLC7K
+         l1XnF2Mew1BYYPLmpIlYeSAklhv/2CEhpQgQCY1FSQPKiXqSZDS2aHBOvaNyDn9xxdPl
+         MdbGVqDdO0cHVzh0y54wA8VUHOA/oDaj97B9MAtcmDs8bB5PGAa9vm9/NXrqpPhtdJQn
+         RCjw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797786013; x=1798390813; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=V0uo9qsvw4d3sGI/3lC8q/KhSnMD1jD7MppCsfRrG0k=;
-        b=x/6cN92cXnQiEI1DEc8yATIqk0be/ctcxMAcneY66Q14U+2aP2W4sVs4z2BqqGS4Sb
-         ZQYaRY+ztEfHoVxpdpkcj4eKJpFHb6zLzGkdLDyJqWTHlHUfDWNwex5BwwJo2q195zSa
-         cFNLbQiIb3ZIqMjkRWl9O1oFWTcNTC6rZn63qOm3yM92eBemQv+dQYOEAK904+WvJS/O
-         CxTF66wuyEk1j4H3fmYZLXi1LrGRcbyi5FTj2Wgf4fwxw89iS/LEPTpM9nW9Z9D1qwDt
-         bk4LO8viFRpys9QLqq/A8SwU3sa6B2M0yr71RLeUeNsAgqNN4iswQiteBalMs2qFRKqr
-         /P6Q==
+        d=mojatatu.com; s=google; t=1797786307; x=1798391107; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VYFW1839a8MlIhmenvfLzdWlmIwRvA62VDqUOaY0NF8=;
+        b=uMWrTNnXTRJuilqfgECP2r/dStWfWGPeFewvFFJh+sCLB7mO4PpVBfQxU6JMXCnJxk
+         sPk3C+btGDi0MfNQJ2FTcFNSib2F4wjMwOPREc4fUs/3nr6k9PfAhpwhwKhMtjEO3hAu
+         2BmyLJ8vWUe7xhgSH6uossf58/L1M44N588FY=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797786013; x=1798390813;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=V0uo9qsvw4d3sGI/3lC8q/KhSnMD1jD7MppCsfRrG0k=;
-        b=oeSykSoUlGWRt9OqIouFIyXUsgs4ucSDVfmwl5GV4A77axfexeOm+HLmPbFbKAHPxa
-         0CZQ7/TfacqKWgIt8BhjxDJJ3eJq5Pp8eI8/Fp/2jgmkVtO5V23l52nsNIaHROmhWBfP
-         yc2IjLgUt0OFvyn8kyKPkmNGbkBEYPpxn9UZCRahuv6DGrQiIM2NmRp6TQhrsI5tJeXY
-         4h9dqws5ArJ7rvl8Uh85j3uJPTGzgZrbDQODeTZ+2g/48a1se4NKAbxdTFjIqh235WGV
-         Wa9pHQr7157uAs/VTqLqQfaRAaBjk4xD4gz3Ooz8rOg0ghiNdNu9XvsOdkYEMdFWlsB+
-         uS1A==
-X-Gm-Message-State: AB4q+uHyA7ojaqnZVEdSOM04IUstkpPrnPFoxaNWCdN7qHYLmmXfMXEH
-	JzNBsbq8G51zjh/tbzZQ7SaUU/7vEfonK4j2dkgOHnsWQz0vAgZbxSrKLDA0SCWl
-X-Gm-Gg: AZFdTZd7ko6tJGShKlT5Y/691+/rD/WSh0R8E8Xvm3wGjKWhme47LFoFADzwqax99Pa
-	vu9rJIWRe0rFi5xPZ3AkDIF2SoVZkH566Vhj3ePI+G4kd7KpQDD5xmo9R9IqcwxkWqoUQO6TYeP
-	TWNfqze1G+FcRyhFaot30vnaVDZFZhdp5mQ67GOEQ6ORe9SC6qwBWqXmqV/ISdEtUw1+qNqsqA9
-	zaN83m9XsxxvqW1D2Va6QldDbWZlH54lU5DhDr/u5jkxwPu3VRI9osI3BW5pjCs3WPUWUVTFi9w
-	wr6amXDTSrjqK4R99k/ezY/qVNEAt4+Dw3BGJEt8jt1FLcD7kUawy8g6WLGbv/DeshLVNx0gsaf
-	ZZH89VJMA21lfTyaI5OLCh8fxEINMqe2UQxiSz18tWCtu4eMvZ3pAP7yIRGSuKMLVwmWDGczpzh
-	CqmwMfJnCC+sZeodJ24g4x/OTlpBMNaajxbee4+P6Dx85lBVhtdiU4kMJVgSicAsuoeeR4HlpBN
-	vwpohGspOfIR2RQ18Kp9L6277xegwxC5bHGOqJeiNopxKEOiGGKZV+WDKoS23w7AsZUY+5Q37TC
-	yKM0DuHynVCNTMl7hD7Ur7SpgXhSqOliikc3yhnRZ4jYsTO+7FkMMuVwjIuRu0bHTTBD01e++4C
-	d8GxAYvcvwFLdg2r3v0MYIP8crwOnVzcW1cdL3QI=
-X-Received: by 2002:a05:6870:c26b:b0:4bc:b65:20c1 with SMTP id 586e51a60fabf-5121c447ccbmr4062127fac.40.1797786013104;
-        Sun, 20 Dec 2026 09:00:13 -0800 (PST)
-Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5159a1fa9aasm1136041fac.12.2026.12.20.09.00.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 09:00:12 -0800 (PST)
-From: Luyao Bai <bailuyao1997@gmail.com>
-To: Sunil Goutham <sgoutham@marvell.com>,
-	Geetha sowjanya <gakula@marvell.com>,
-	Ratheesh Kannoth <rkannoth@marvell.com>,
-	Subbaraya Sundeep <sbhatta@marvell.com>,
-	Bharat Bhushan <bbhushan2@marvell.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Naveen Mamindlapalli <naveenm@marvell.com>,
-	Hariprasad Kelam <hkelam@marvell.com>,
-	Tomasz Duszynski <tduszynski@marvell.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] octeontx2-pf: Fix unlock of unheld mbox lock in VF VLAN setting
-Date: Sun, 20 Dec 2026 17:00:06 +0000
-Message-ID: <20261220170006.3834318-1-bailuyao1997@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1797786307; x=1798391107;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VYFW1839a8MlIhmenvfLzdWlmIwRvA62VDqUOaY0NF8=;
+        b=lB31SxUIPqYGkZJu4e9h+17dB1OocdnNTpiUoxARCQi26oxW8grr7h0ednb7X0MgIe
+         aW1i/eR6R7xLh2HNItAa4Nr3C5IJQBvPI6R+5++/niuiJK6tUGoSOQFGFYnsWfp62sY2
+         FnSN6vT2cyfM8+8QgiDmVyi4C3PLx/fMCAr77/JNb8k3aPXmV52idMrkVQX/A6ltIQqK
+         Gq5SJHZqywt43ryODu/GlB7H0MOuJ1tIsBnTZ7RvhhScWbkIAsHgWMnT1cM9TjnYyzOV
+         5f7aKySz8E1k3SsKFBg/8c1jlRYYBsED55PAuqQAzbA/hjnBxH0RbW3+/M/imcYw4yHq
+         8BAA==
+X-Gm-Message-State: AB4q+uFqI1QMH0miHHrlh+o8UGlkIMWC6ulN/b3vijdpz60ydNxeLmXu
+	BgfbiRLf9q1+TVYZppNL+bio0rAfbErWsF92LlPIivQVChshQ3wiGtG9z7h2KuLMw2gg91goA4l
+	nz63DHDTQptGL5CtwMn6BHwfDcMe6hSLJ/rKQsMKJ
+X-Gm-Gg: AZFdTZfl98Hqh7yb7hE+dbfOGRLbt0kIwe1w+D5r24I+xpuhWOG+IpVwv6bTz7Yq+Xr
+	0X6Ztao30cxaSJC5S5Bjx3vpDu9KxUjvpdB0K8GePoGbLzD9kZho3tEryjReXrNxm1nu7lSdBHC
+	sEsVYHd89VrQTKw1q7dRGoh4Au7YRc5iCcVofBtR6Bwoscp6dFGxXcp/oQsEjoIqulynKuXwJdO
+	X7NrGZFrs3iq8i80SWdDWisJ0nIEcdvqzdVrvOpPmIruXM+4KOXDx7Dvso4V2Vzh4FO9kJreqNi
+	WI0U2uxWcybqwQTqH3Lz0kzBiztp5PSF7Y4rl0Uk26BJS03uz+nUEaUgtinl314b05FANU88G6u
+	wGL2lopLQI+xJEO9+TVJKILOg0iineQB8ZWsMHfAp3MxIC6tlvCWIMudwBvYQ4LAJKHG69pWxjo
+	MvQPwIXd1bT0aIDME7IFFXF6zFxPT5fSOrDXQ9FTQAr4quXemxzaC7ji3b/g66Jo4d3+kFoUUsS
+	EN2nOGyqNE0tLn6X79pVpvf1mhZ
+X-Received: by 2002:a05:6a00:a0c:b0:8e2:3cd6:4243 with SMTP id
+ d2e1a72fcca58-8f246d4145dmr3150145b3a.22.1797786306775; Sun, 20 Dec 2026
+ 09:05:06 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,74 +102,33 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <SER-FAOP.v3.r0.20261216075206@mojatatu.com> <20261220065456.7600b46a@kernel.org>
+In-Reply-To: <20261220065456.7600b46a@kernel.org>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+Date: Sun, 20 Dec 2026 12:04:54 -0500
+X-Gm-Features: Aa3M54qIe0ZCjyJE7v6eeqrTJghzFB7maL2FU-bYgZ7mH8jP0iCZ4bY4utUg8IQ
+Message-ID: <CAM0EoMnpTfqGXZqRTASzD+VP7cNor=aQPqPgdLx4+tqHCa-nnw@mail.gmail.com>
+Subject: Re: [PATCH net-next v3 0/8] net/sched: do not commit a change that fails
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net, 
+	edumazet@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+	shawnq1@163.com, victor@mojatatu.com, ycheng@google.com, ncardwell@google.com, 
+	mohitbhasi1998@gmail.com, tahiliani@nitk.edu.in, lesliemonis@gmail.com, 
+	vsaicharan1998@gmail.com, sdp.sachin@gmail.com, gautamramk@gmail.com, 
+	david.ward@ll.mit.edu, vinicius.gomes@intel.com, vladimir.oltean@nxp.com, 
+	shuah@kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When both the requested VLAN and the VF's current VLAN are 0,
-otx2_do_set_vf_vlan() jumps to the out label before it takes
-pf->mbox.lock. The out label then calls mutex_unlock() on the mailbox
-lock, which this task does not hold.
+On Sun, Dec 20, 2026 at 9:54=E2=80=AFAM Jakub Kicinski <kuba@kernel.org> wr=
+ote:
+>
+> On Wed, 16 Dec 2026 08:31:48 -0500 Jamal Hadi Salim wrote:
+> >  8/8 selftests: tc-testing: cover failed changes that must not commit
+>
+> trivial conflict on this one, please resend just the test
 
-This path is reached from a plain "ip link set <pf> vf <n> vlan 0" on a
-VF that has no VLAN configured, which is also the default state. With
-mutex debugging this triggers a warning. Without it, the unlock can
-release the lock while another task holds it and break the
-serialization of mailbox messages to the AF.
+I'm completing the retest now; it will be sent shortly..
 
-There is nothing to do in this case (config->vlan is already 0), so
-return 0 directly.
-
-This was found with an experimental script that looks for error gotos
-whose cleanup chain releases something the function has not acquired
-yet. We wrote it for a research project that turns review feedback on
-earlier kernel patches into search rules. The hit was then checked by an
-AI code review agent, and I confirmed it by reading the code.
-
-I have no OcteonTX2 hardware, so the path was exercised in a QEMU
-guest on v7.4-rc7-58-gdb76e4b3b62c with lockdep, by a test module that
-calls otx2_set_vf_vlan() with VLAN 0 on a hand-built PF with one VF
-that has no VLAN:
-
-  WARNING: bad unlock balance detected!
-  insmod/76 is trying to release lock (&pf->mbox.lock) at:
-  otx2_set_vf_vlan+0x2e9/0x4b0 [rvu_nicpf]
-  but there are no more locks to release!
-
-When another task holds pf->mbox.lock during the call, the mutex is
-unlocked afterwards although that task is still in its critical
-section. With this patch neither happens. Not tested on real hardware,
-and no selftests run.
-
-Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
-warnings.
-
-Fixes: f0c2982aaf98 ("octeontx2-pf: Add support for SR-IOV management functions")
-Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
----
- drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-The fix and this changelog were drafted with an AI coding assistant and
-checked by a separate AI review pass; I reviewed the analysis and the
-change before sending.
-
-The test module used for the reproduction above is not part of this
-patch; I can send it if that is useful.
-
-diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c
-index cb602a4adcfb..0ae9749a8d8b 100644
---- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c
-@@ -2691,7 +2691,7 @@ static int otx2_do_set_vf_vlan(struct otx2_nic *pf, int vf, u16 vlan, u8 qos,
- 	config = &pf->vf_configs[vf];
- 
- 	if (!vlan && !config->vlan)
--		goto out;
-+		return 0;
- 
- 	mutex_lock(&pf->mbox.lock);
- 
-
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
--- 
-2.43.0
-
+cheers,
+jamal
