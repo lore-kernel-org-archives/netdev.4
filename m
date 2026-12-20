@@ -1,57 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797783399;
-	b=1lSHNAFYNssdf4DMM9MesX+ub+pPfdL/SLX8s27Xc1JGRWCVXqu4QwKQ+tCAdd5HIwJh
-	 p/MQgkPwHJkmuy6rj1I1OqEjTvZq1t3gc09/CCYHoJb+px+sYCGxVbA/MHZVzeaZg67EH
-	 EzoFk7/m9cv4WDJesUviDxOlgtf/ZLSODJ2Faq9tQITXAU2QdRq/tlkEX2OXfy9Q95RDc
-	 bwcFxpdKvYhJBRMXg4rFe9wRsWFxihn2ZhuhufH0OtKkEALVuMAe/QxGmDKftZSH55CZg
-	 5FTNkTqcM434ItnBmIX8CalogrDY6SmXrSnMaJVkl6M3OYOCnco/q9osLlcDke/48Zw==
+	t=1797783419;
+	b=QHOoLeyZ9A/brmUgXwhqqgStfLFIST9JXENT/6A2E0X4tVKn3SIMXXXmhYobg4NqFXlp
+	 0cTPhUEGg2mYLczDUvG7AOqCjwGcoXFDQjLQP1sP0R1zcIYA11GBib5Wv5PhpOV2UURmw
+	 xkr56xayWELoO+iJavsQhXhtFxAMIDYT/JjCS47fNzrlhkk2MvOiCb2wCcL6R2VNysrUI
+	 RVjHrWwqRUOWo1lk2BtvwTwnBQeJH+TKWnpmhPCib2GMQEQvc+wjit8kC7P/UmIWRSD1s
+	 5G9kLFqlOxVEp7ZeZESHukSL1PPnrzIHXEshfvJGu1m+DahJPedjUacqrkrhI/xb1yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797783399;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Ob6nfGLVj4sh+J/bbOA9+jjnndzrTplcXDAW43Q93AQ=;
-	b=Bl6NACIR6iF7pt0Nn2uqq6z9DUiPrhwmf2jHn6jD4uOcnQVYSi4eMAOOj84PWpepK8Mg
-	 GNc3Dk4XRDHusUI/JDcNg0pgchbeuKD0NE0OM0ALy0zuTiOh/F9F4C7l3F690GltNUfE7
-	 4MrlwLY9CORxf59sdtQbLs4nJQaGMDYByVyrTsnEgQ7MWuGpKk9eHGxbfJWBbDYVGpPFJ
-	 1TQda5W79dLO+Iwz9xoV9/5O57RhWPxpI/dgGf4pwP3YYPdtIRVsY529TGRdlKt2volzQ
-	 3n0ZR9pkoVptMHPT+K7/RwTr4V6hNQvFaImi/IE20SCs/qEmRFd1DgPDG+ELkBDnlig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797783419;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Sm1YHLKXjIK2rGkHMAvBwbTLZqDrNiWDsc5oI4YtjyA=;
+	b=oxY7FuJB02G50KRPxjZ5nD7fI3+MWi0E3FhMLH40zmMSKFqgPHU1sRScOJiu0t+2fbtc
+	 ug6xOk5ZTixnzS9Irv/EAeRLFrP+exsJDPXQgQZroMNKRa8DxNTMMjKOoMe0fh+2qAy+g
+	 R3xVMvYo69839BT/dcLnD2F5ZA4vIPSekEVJzKxBTgx6wnV3YCmpX2OJYM4IzXMNVRNFM
+	 aN2bO1iNwNCFWz7v4vTEXISsQFQPhqz5QgjQIbVxgchNf5vCOCiNtTSSEXOzVLhKhzXru
+	 Wvi22cVINbTNV/Ug082kUFyhXLz8hhRjWjLovUO3w7oEeY0TSxtOTx/KHCxQiy0tTBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANFGgfKn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=olllmEei;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7335B606A31A;
-	Sun, 20 Dec 2026 16:16:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6299606A31A;
+	Sun, 20 Dec 2026 16:16:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6299606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANFGgfKn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A40C71F000D9;
-	Sun, 20 Dec 2026 16:16:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797783399;
-	bh=Ob6nfGLVj4sh+J/bbOA9+jjnndzrTplcXDAW43Q93AQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ANFGgfKn4O2UYrkAukzjxHXUf6QXGJHDZkrh+9d+84UQsD03M5zZzKOpkakLW6qeL
-	 ZUoplZaYZ/DaPyflg3gbuGloqK3rcS3jWaPd3AKurexVYR+swwPknjA2Go/1JxsulD
-	 7w7fq1b5WYogXiI+mvP+23FY4DghJOiuhioSGfHeSq9qom58BZw4Bm0xDGOUnE6I/R
-	 9WGRIXymWNiOQ19KLF8AouNtkvzilrNBQjszAnonKfAMTHY+0MGuQig2OF/GAMJGfq
-	 4KmJiB10MmzIIhlU8gzWyqoONtLZ/85St4PNjHbFdaUDN5J9Ol9XIyPNa7wjfN7prx
-	 FmWMLoiXNmc8g==
-Date: Sun, 20 Dec 2026 08:16:38 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Herman Semenoff <germanaizek0@gmail.com>
-Cc: netdev@vger.kernel.org, manishc@marvell.com, rahulv@marvell.com,
- GR-Linux-NIC-Dev@marvell.com, willemb@google.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux-kernel@vger.kernel.org, Herman Semenoff <GermanAizek@yandex.ru>
-Subject: Re: [PATCH net-next v2 0/6] netxen_nic: performance optimizations
- for NX3031 (HP NC375T)
-Message-ID: <20261220081638.4697060c@kernel.org>
-In-Reply-To: <20261218032916.44339-1-GermanAizek@yandex.ru>
-References: <20261218032916.44339-1-GermanAizek@yandex.ru>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=olllmEei
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=Sm1YHLKXjIK2rGkHMAvBwbTLZqDrNiWDsc5oI4YtjyA=; b=olllmEei9svYVbWUZb2V0vim8s
+	tJIpR8396+GIHCM+joR7+1U5VE1/NxL6FhBFLfmiIeNjMwGdGF8H9+RUWv705cE3qLlw7MFSYjI5s
+	vVYBMkOBWk1XlJM+OXfAYkLzx6FaHlcaaJKXPVZqR1Qv+9mkDonmCZe4Z89N88OmjyIo=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xfJae-006GSj-2C; Sun, 20 Dec 2026 17:16:52 +0100
+Date: Sun, 20 Dec 2026 17:16:52 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: willie.wiholm@tritechsolutions.se
+Cc: Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Thomas Haemmerle <thomas.haemmerle@wolfvision.net>,
+	netdev@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net v2 0/2] net: phy: dp83867: fix Wake-on-LAN without a
+ PHY IRQ
+Message-ID: <f1ab4fae-e0f4-434e-9f48-7c9cb081284a@lunn.ch>
+References: <20261220-wol-net-v2-0-d8cf66d9a264@tritechsolutions.se>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,17 +67,17 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220-wol-net-v2-0-d8cf66d9a264@tritechsolutions.se>
 
-On Fri, 18 Dec 2026 06:29:10 +0300 Herman Semenoff wrote:
-> This independent series optimizes TX/RX datapath CPU overhead, lock
-> contention, and NUMA/cache locality on QLogic/NetXen NX3031 adapters
-> (tested on a quad-port PCIe HP NC375T, PCI IDs 81:00.0-81:00.3,
-> firmware 4.0.596).
+On Sun, Dec 20, 2026 at 04:16:15PM +0100, Willie Wiholm via B4 Relay wrote:
+> Wake-on-LAN from S3 is broken on an Intel Elkhart Lake board (congatec
+> conga-SA7, dwmac-intel with a DP83867 over RGMII). The system does not
+> wake up from the first suspend after boot or after a link down/up, nor
+> from a suspend after a magic packet was received while running.
 
-Looks like we got no reviews in time for 7.5 please repost in 3 weeks.
-In the meantime you can extract the fix from patch 2 (per Sashiko)
-and post it for net.
--- 
-pw-bot: defer
+This never worked, so this is not a regression fix. Please post to
+net-next in the next cycle.
+
+	 Andrew
