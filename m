@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728007;
-	b=A6bTtqli6gaKMip185fQ9jNHprkp/S+lFCSAacA8n3tPocvoZxSpr7yCs2xuBkwpN4Pu
-	 kfy11gf7cNvmO2NGegJtBkb3xu+yy+2zdP1Xu2YA9mwQQOTBJFEBsLEr4B4lQweKNRuRd
-	 PJ4NSfkkrFRJTVuPZ80j3H55ofs+noAaR8Lg3xPvGGG0yPjesm2DXW3oD1rmyKfAgJ0nk
-	 UiQHUj/60Mplidw46CaqAWRYoLJwNLlhkzH3W8+7abdwvrwDkw9NTaNvAD2ZqiFtJTviU
-	 UdD02yobo9tkdTZX2Y5pQFzIjpgQ+zWIZ0DXdrkJHVD6uJurNU0epvDQPy1j8zyt5mg==
+	t=1797728017;
+	b=jbsidV9XZQdG4yJxN8cUOCau1cWD/MIzyo/vfUDss2MA4cUCrji4JxxTAJ2DO5+tWZUi
+	 6mM6OtRchWl3viIw/6ZCxMfpqfOGxzKZBwHh1i4PJ2RMRhImCJ/U21rWixdu4v7XywPuH
+	 hwYFx95IC239vXO5rI8/iQ63LNbt/Pen2AzosBvtBCqCgV8iecdHStx6ZLb8m4sPMvLFE
+	 OEuZ90RB4XxAEYfhKJJ5MKfPww1DbGqbKpdcIL/AkvLv9vqGA7NU+AmwHs5l8V+4rijDN
+	 Xb66EZVPZPl5LjcPCvPYW5EVUQTiDaxpb3nTqW4bT6IwKuUkSsaDhvjtmA+fNTO43MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728017;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=jsO6roCb9Wo17OFQPHpvvXWm3xR/Jfm6Yy415ih//6o=;
-	b=4Bo5kgImrqwyDuJuBQ2zXxRnyjFM71iMAtlirCCF4q7H039N//QcU9n43pw5m4uXq9AT
-	 oav+lX23tsYzUdsxd3yF1AIK87q0a05Ec0CrmEBie4A3h9IE0CZS3RPYW+Fs+n9vPv/UU
-	 Jl4735CJcVGTFkbXcmDsIW0CsMbgai8SZKB1pct4XCX7+pzVjTyhImGI/sxGlnyEwmpTu
-	 o3WhP9tmF9k6tnwo7qbeUSaoce+/KdIT33nbHQtTusqChJzQyaq3YPDat9PngPhrZSraj
-	 7lsBKnyzd88uP1SKf+dKxFBpnbo2t0sFGR69pX50OckoWVXqDnrFkqxNGLJZHDX/KvQ==
+	bh=9MF6B/WaYTywpI5U0a3odGyVtdJblhvzbDHmiNORxSo=;
+	b=pUBGnU7iwe7Rng6M6v36JB/6aJ9FErcUyzkNWpcB2CjYXY4qQm7JuZscUuOy6dUj/5ZF
+	 3ntoXgEq1bEYDyvbkBtrNjq4jhtWw2q5qQytoEkMExB0laRBogsBg2svF/29kaGTaFQKA
+	 ZyZ6b0w2QM4eLzXtUTBq4oKafNet0GvlAwoF5MEvqSQkAf0bWGLTjUhVPZLJncneBosEN
+	 0dA/olX2lpfRTJRxUjupTe+clbAn/hHajkpCUD5Ir1LZwACwVp+YPCATX3JUtl5GQoYw5
+	 2hsNFvK2Ajy0Leb/2wrRwiZlcW7XRMpRTl7Tv9M3Ps4LrT5Z7T8DCoAQEKGDZbAUJmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSWuOiuO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHqVodAG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBFC9606A338;
-	Sun, 20 Dec 2026 00:53:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA25606A332;
+	Sun, 20 Dec 2026 00:53:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSWuOiuO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0CB61F000DE;
-	Sun, 20 Dec 2026 00:53:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHqVodAG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90BF31F000DA;
+	Sun, 20 Dec 2026 00:53:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728007;
-	bh=jsO6roCb9Wo17OFQPHpvvXWm3xR/Jfm6Yy415ih//6o=;
+	s=k20260515; t=1797728017;
+	bh=9MF6B/WaYTywpI5U0a3odGyVtdJblhvzbDHmiNORxSo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=KSWuOiuO0VzlCT4eqNznBDibZgNGITFUO1IpBied1aDMuAnePDWeUXWsyfj5R1Y+S
-	 z/YeBPj9raBQc30wXD6fVgXmaooTN9qI6SFUeiUuhMKjGRzb27IG1zoaSl+9V9rYBx
-	 lOe8BQc4Lzzq8A1m9XJ3QdunywOXcGy8PD2kjyRyI2I8z7NDTm/+zRvUbms3osNIwh
-	 8VUwxwwbQpKHmCBnPcKbVR/fIZOp0vrsJ91J6tC/d4jmIahauCQuFSjgZYbr1DVYLt
-	 7mgvlnJ4TBQZvdXmn5MFejZJCXfPDmDP+nrgEVR9EANMIdYpKhf4s0sZCfuH7iTaEl
-	 S5wf9iU+GieEQ==
-Subject: Re: [PATCH net-next v4 12/14] net: sgi: ioc3-eth: bound MDIO waits,
- scan for the PHY only in probe
+	b=SHqVodAGYK7wSjOdnaPzt2qd8AwCgzTikKMdQP78ao01L6bije3h/GtW25jVRAIaa
+	 Zn/A50Jrq4cnAR+mcHdmJ9lQVonvjrvZlgNyf6NitmOd0q3KZlEI+Iab9Fm9uFLSvg
+	 xAk2l+fVVhI92cswiU2Ly8jrH0W03B4p86YAxmF2Pgt+atkUyyC4GZgN/E+sthTESU
+	 1vuRyWVWm6cyEMYS1p5QL1lJj8RvOyqc2SIhq4R3NZ67UukgXpgYF0qQSE+DTQ1pr3
+	 3LQd1jk3VFX/3qEH84Csl65D9yXicop5V2laP9dzZ4ExO2dFxCQE5nxoEXRMF4/jxk
+	 jV8d3/dy7/LHw==
+Subject: Re: [PATCH net-next v2] net/mlx5e: Hash aRFS-steered packets like RSS
 From: netdev-bot+sashiko@kernel.org
-To: kaloz@kernel.org
-Cc: tsbogend@alpha.franken.de, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, linux-mips@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:53:26 +0000
-Message-ID: <179772800656.3147.9303386722647575050@kernel.org>
-In-Reply-To: <20261218180147.6721-13-kaloz@kernel.org>
-References: <20261218180147.6721-13-kaloz@kernel.org>
+To: mkhalfella@purestorage.com
+Cc: saeedm@nvidia.com, tariqt@nvidia.com, leon@kernel.org, mbloch@nvidia.com,
+ ychemla@nvidia.com, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com
+Date: Sun, 20 Dec 2026 00:53:36 +0000
+Message-ID: <179772801613.3147.8369413498959001775@kernel.org>
+In-Reply-To: <20261218220314.1472481-1-mkhalfella@purestorage.com>
+References: <20261218220314.1472481-1-mkhalfella@purestorage.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,157 +75,128 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The patch makes ioc3_mdio_read()
-  (drivers/net/ethernet/sgi/ioc3-eth.c:271-287) return 0 when either…
-- [Low] The patch has two Fixes: tags (1da177e4c3f4 and 34a568a244be), so
-  AUTOSEL and the scripts that scan for Fixes: will pick it up for every…
+- [Medium] When rss[0]'s hash settings change, the RSS indirect TIRs and
+  the new aRFS TIRs are reprogrammed in separate steps.
 
 --
 
-net: sgi: ioc3-eth: bound MDIO waits, scan for the PHY only in probe
+net/mlx5e: Hash aRFS-steered packets like RSS
 
-This patch replaces the unbounded MICR_BUSY spin loops in
-ioc3_mdio_read() and ioc3_mdio_write() with a 1 ms
-readl_poll_timeout_atomic() wait. It also removes the ioc3_mii_init()
-PHY rescan from ioc3_error() and ioc3_timeout(), so the driver keeps the
-PHY found at probe time.
+This patch adds aRFS TIRs per channel and per traffic type. Each one points
+at the channel's direct RQT but hashes with the default RSS context's
+parameters, so aRFS-steered packets get the same skb->hash as on the RSS
+path. aRFS rules now use these TIRs, which are updated whenever the RSS
+key, hash function, symmetric setting, hash fields or LRO change.
 
-> Discovered by an AI code review agent. The busy bit and the missing PHY
-> were faked by a modified kernel; with this change, the longest MDIO
-> spin was under 5 ms and the PHY was kept.
->
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Fixes: 34a568a244be ("net: sgi: ioc3-eth: Remove phy workaround")
-
-[Severity: Low]
-Should this also carry a Cc: <stable+noautosel@kernel.org> # <reason>
-tag?
-
-Because of the two Fixes: tags, AUTOSEL and the scripts that scan for
-Fixes: will pick this up for every stable branch. According to the
-commit message, neither the stuck busy bit nor the missing PHY has been
-seen on real hardware.
-
-Other netdev fixes in this tree for problems an LLM reported, and that
-were not seen in real life, use that tag. Examples are 0faedff8daaa
-(netlabel), 76d544c391a2 (bnx2) and 65447c68972d (stmmac).
-Documentation/process/stable-kernel-rules.rst describes it as the way to
-make AUTOSEL and the Fixes:-scanning scripts skip a change.
-
-The patch also changes behaviour. It removes the PHY rescan from
-ioc3_error() and ioc3_timeout(). After 1 ms, ioc3_mdio_read() now
-returns 0 and ioc3_mdio_write() skips the write.
-
-Could the commit message say whether these changes are meant for stable?
-
-> diff --git a/drivers/net/ethernet/sgi/ioc3-eth.c b/drivers/net/ethernet/sgi/ioc3-eth.c
-> index 568a05efaba39..f0aeeaee548c9 100644
-> --- a/drivers/net/ethernet/sgi/ioc3-eth.c
-> +++ b/drivers/net/ethernet/sgi/ioc3-eth.c
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
+> index 8520394705448..9c9c53f05ffa3 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
 
 [ ... ]
 
-> @@ -256,6 +257,14 @@ static int ioc3_set_mac_address(struct net_device *dev, void *addr)
->  	return 0;
->  }
->  
-> +static int ioc3_mdio_wait(struct ioc3_ethregs *regs)
+> +/* Re-apply rss[0]'s hash function, key and fields for traffic type @tt to
+> + * that type's aRFS TIR on all channels. No-op if @tt has no aRFS TIRs.
+> + */
+> +static int mlx5e_rx_res_arfs_tirs_update_hash(struct mlx5e_rx_res *res,
+> +					      enum mlx5_traffic_types tt)
 > +{
-> +	u32 micr;
+
+[ ... ]
+
+> +	mlx5e_rx_res_arfs_build_rss(res, builder, tt);
 > +
-> +	return readl_poll_timeout_atomic(&regs->micr, micr,
-> +					 !(micr & MICR_BUSY), 1, 1000);
+> +	for (ix = 0; ix < res->max_nch; ix++) {
+> +		struct mlx5e_tir *tir = &res->channels[ix].arfs_tir[tt];
+> +
+> +		err = mlx5e_tir_modify(tir, builder);
+> +		if (err) {
+> +			mlx5_core_warn(res->mdev,
+> +				       "Failed to update hash of aRFS TIR %#x for channel %u, tt %d: err = %d\n",
+> +				       mlx5e_tir_get_tirn(tir), ix, tt, err);
+> +			final_err = final_err ? : err;
+> +		}
+> +	}
+> +
+> +	mlx5e_tir_builder_free(builder);
+> +	return final_err;
 > +}
-> +
->  /* Caller must hold the ioc3_lock ever for MII readers.  This is also
->   * used to protect the transmitter side but it's low contention.
->   */
-> @@ -264,12 +273,15 @@ static int ioc3_mdio_read(struct net_device *dev, int phy, int reg)
->  	struct ioc3_private *ip = netdev_priv(dev);
->  	struct ioc3_ethregs *regs = ip->regs;
+
+[ ... ]
+
+> @@ -261,8 +332,17 @@ int mlx5e_rx_res_rss_set_rxfh(struct mlx5e_rx_res *res, u32 rss_idx,
+>  	if (!rss)
+>  		return -ENOENT;
 >  
-> -	while (readl(&regs->micr) & MICR_BUSY)
-> -		;
-> +	/* The mii library takes any value as register content.  0 reads as
-> +	 * no PHY and no link, and adds no BMCR bit to a read-modify-write.
-> +	 */
-> +	if (ioc3_mdio_wait(regs))
-> +		return 0;
->  	writel((phy << MICR_PHYADDR_SHIFT) | reg | MICR_READTRIG,
->  	       &regs->micr);
-> -	while (readl(&regs->micr) & MICR_BUSY)
-> -		;
-> +	if (ioc3_mdio_wait(regs))
-> +		return 0;
+> -	return mlx5e_rss_set_rxfh(rss, indir, key, hfunc, symmetric,
+> -				  res->rss_rqns, vhca_ids, res->rss_nch);
+> +	err = mlx5e_rss_set_rxfh(rss, indir, key, hfunc, symmetric,
+> +				 res->rss_rqns, vhca_ids, res->rss_nch);
+> +	if (err || rss_idx != 0 || !(key || hfunc || symmetric))
+> +		return err;
+> +
+> +	/* aRFS TIRs hash like rss[0]; keep them in sync. */
+> +	for (tt = 0; tt < MLX5E_RX_RES_NUM_ARFS_TT; tt++) {
+> +		err = mlx5e_rx_res_arfs_tirs_update_hash(res, tt);
+> +		final_err = final_err ? : err;
+> +	}
+> +	return final_err;
+>  }
 
 [Severity: Medium]
-Does this comment hold for every register that drivers/net/mii.c reads
-through this callback?
+If one of the two update steps fails, can the RSS TIRs and the aRFS TIRs
+end up hashing differently? Neither step is rolled back when the other one
+fails.
 
-A 0 is safe for MII_PHYSID1 and MII_BMSR. Callers cannot tell a timeout
-from a real register value of 0, though. If the bus stays busy for more
-than 1 ms and then recovers, a 0 from MII_ADVERTISE or MII_LPA looks like
-a valid value.
+First case: mlx5e_rss_set_rxfh() in en/rss.c changes rss->hash and then
+ignores the return value of the RSS TIR update:
 
-ioc3_open() forces the carrier off, so every open and every link-up goes
-through the carrier off->on path in ioc3_timer()->mii_check_media(),
-which does:
-
-drivers/net/mii.c:mii_check_media() {
+drivers/net/ethernet/mellanox/mlx5/core/en/rss.c:mlx5e_rss_set_rxfh() {
     ...
-	lpa = mii->mdio_read(mii->dev, mii->phy_id, MII_LPA);
-    ...
-	media = mii_nway_result(lpa & advertise);
-	duplex = (media & ADVERTISE_FULL) ? 1 : 0;
+	if (changed_hash)
+		mlx5e_rss_update_tirs(rss);
     ...
 }
 
-mii_nway_result(0) returns LPA_10HALF, so mii->full_duplex is set to 0.
-ioc3_timer() passes init_media == 0, so later ticks return early while
-the carrier does not change:
+mlx5e_rx_res_arfs_tirs_update_hash() then builds the hash from the software
+copy, mlx5e_rss_get_hash(res->rss[0]). Suppose MODIFY_TIR failed for one of
+the RSS TIRs. The aRFS TIRs for that traffic type get the new
+key/hfunc/symmetric setting, but the RSS TIR keeps the old one. A warning is
+printed and ethtool sees success.
 
-	if ((!init_media) && (old_carrier == new_carrier))
-		return 0; /* duplex did not change */
+Wouldn't that bring back the skb->hash mismatch this patch is trying to
+remove?
 
-ioc3_setup_duplex() then keeps writing ETCSR_HD and clearing EMCR_DUPLEX
-until the next link flap. A later patch in this series, "set ETCSR in
-ioc3_start", also calls ioc3_setup_duplex() from ioc3_start(), so resets
-from ioc3_error() and ioc3_timeout() apply the same stale value.
+Second case: mlx5e_rx_res_arfs_tirs_update_hash() fails, either in the
+builder allocation or in MODIFY_TIR on some channel. The error goes back to
+ethtool, but rss->hash, the RSS TIRs and the indirection table (if indir
+was passed too) all keep the new values.
 
-Against a full-duplex partner, wouldn't this leave the link up with
-mismatched duplex, instead of "no link" as the comment says?
+The per-channel loop also continues after a failure. Some channels' aRFS
+TIRs can end up with the new hash while others keep the old one.
 
-The ethtool path has a similar problem in
-mii_ethtool_set_link_ksettings():
+mlx5e_rx_res_rss_set_hash_fields() has the same problem:
 
-	advert = mii->mdio_read(dev, mii->phy_id, MII_ADVERTISE);
-	tmp = advert & ~(ADVERTISE_ALL | ADVERTISE_100BASE4);
+	err = mlx5e_rss_set_hash_fields(rss, tt, rx_hash_fields);
+	if (err || rss_idx != 0)
+		return err;
 
-If advert is 0 because of a timeout, tmp loses the selector field
-(ADVERTISE_CSMA) and the pause bits. That value is written back to the
-PHY if the bus has recovered by then, and mii->advertising = tmp is
-cached either way.
+	/* aRFS TIRs hash like rss[0]; keep them in sync. */
+	return mlx5e_rx_res_arfs_tirs_update_hash(res, tt);
 
-In the forced-mode branch, the library sets mii->full_duplex and
-mii->force_media = 1 even if ioc3_mdio_write() dropped the BMCR write
-here:
+mlx5e_rss_set_hash_fields() reverts rss->rx_hash_fields[tt] when its own
+TIR update fails. Here, an aRFS failure returns an error and leaves the new
+fields in place.
 
-	if (ioc3_mdio_wait(regs))
-		return;
+When set_rxfh returns an error, the ethtool core does not update
+dev->ethtool->rss_indir_user_size. A user indirection table may still have
+been applied. Could mlx5e_rx_res_rss_update_num_channels() then reset it to
+uniform on a later channel count change?
 
-Before this patch, the spin returned the correct value once the busy bit
-cleared. A busy bit that never clears also zeroes BMSR, so that case
-stays on the no-link path. The wrong values above need a busy period
-longer than 1 ms that later clears.
-
-Would it be better to make the timeout visible to callers, or to narrow
-the comment to the registers where a 0 is actually safe?
-
->  
->  	return readl(&regs->midr_r) & MIDR_DATA_MASK;
->  }
-
-[ ... ]
+Would it make sense to roll back rss[0] and the aRFS TIRs that were already
+modified when the aRFS update fails? Another option is to use the
+warn-and-continue policy that mlx5e_rss_set_rxfh() already applies to the
+hash TIR updates, and document that choice.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218180147.6721-1-kaloz%40kernel.org
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218220314.1472481-1-mkhalfella%40purestorage.com
