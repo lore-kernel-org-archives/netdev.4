@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797797020;
-	b=2XH667kpPazaF7CoNbHP+boCZfp88sQrWSwq0XjvLt6Rbz0OG2/n5ktsSHQ2tEccmX7S
-	 eK3nH4p+de28VoVU1vb4VeTiIadRLJ79+1kgR47JgZiT1HGwZvieq1B5tziIB1UqVMqnm
-	 51NQ0dbHA4dsCRYo0E74trumdKGrcVqZazkgBOURESy6Ek1PdqDuic1ethQ+OhCDmtTjV
-	 L/sitX10n8agmAf0r8/Uc9AepQfEVbouPUB8dJ5R12Kl3tLquEXc9f2rgcfmzuUc80S7E
-	 uiQmLWal9aSflopOrZAwgofCP65JmhVW3kn6VlRQwclP8lG/5XdrJTlmvoacOF5cnIA==
+	t=1797797031;
+	b=Uo4LopM5h2Ae5NS5Q+ySRkgdbDfPiK2+ROgX4PD1TSxioqV1V0XbEATRzAAaNP04G7ut
+	 Go3WE+7GbObPvw2KbglBlCAs/o53YN7kNs+X1BvqEu1rWJsQG56+R7ALFAsUeB+725F06
+	 gF0DnUURMTUsnMF5KaiskxXlukBPkeI2HSySW3MYprol+msq86L3lXraFYDRjO/FApa2u
+	 534ObqeFni7lmglRODTYKqIo9DAtoCriad9x8KmaVcpxtiTvyxN2iroipTNmJxAZoUVSk
+	 4s0/bK620eQkXHQdRUVdgVRBeSzlhwQM/3Fz4PbTaoDQQH73CZA0BAoB78pdE85x/gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797797020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797797031;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=JD7U3Sn5AlnSg4tjXhapdUuTCFVoUcgu86piN+vKuS8=;
-	b=QofcTGqDjblRAPYsUHUq895V0h7ek0ab8IC9dzH2tEqcqumPPPiz/FsteOZWw0LQmYeZ
-	 wkiUMkt3C+XvH8rKe2x/dJPntkP7S6E8ID09NK7odg47HU7XpbL4ZENRWaIMorrcTceg4
-	 FO3XOMXx/fgq0p1Hm3qal97O3IV1k0BOXsjbYT0RpXhyuo2hcNZRJXodEGWP5YlxWGFZ/
-	 uGelnEwW0sMwpYBFVE7Gx6DI4aRzkcLctvnuC1+XEPWe/NdhT8rhQMjrGEGDN3P+c4mFY
-	 qpmhFIz+2GAIfm5xdS6FUPym6HP+a8TltZkxcTQClfVgtrbyWlPc0UIUrj/b/x4adVA==
+	bh=6z+hewGWksNKuAMpwiZ172fdFI0N5bp51u5JzwGrmGE=;
+	b=T5A+L5ocpeupJnTwV6BzQVE/f1qemd8VRi9RSRGAnnWY2dmRWkQbPpP+0/FXvlZsIokR
+	 tUlgJ2adrf39R75dyM+JKvJwhkW4NB3wWAIXIHlc84a4hXtC07J9ocUo3qRN1TSGArsJP
+	 9+wvA1GemcW9yVUXpJ/dCjqyn/MpupNjvjzN4a9sG5w1ZrpgEX3I95lIaEILHzFXX51N2
+	 eTGW2nqJKK4eXe2RPlzFqTluMaWLmw4DKb2iMA1rRU1x6PYmIjQoYelyUgRecxriLPrb+
+	 RoKPxxBZJVckm35v+PkTpEFnrLbJECqRRPfnqpL532GYWbVEfZkZVTLGHO2LBCl1bgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LdNRG0hT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UEsiUmk/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 78777606A334;
-	Sun, 20 Dec 2026 20:03:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D718C606A6A8;
+	Sun, 20 Dec 2026 20:03:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LdNRG0hT
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5A3AB1F000DD;
-	Sun, 20 Dec 2026 20:03:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEsiUmk/
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DF5E31F000E7;
+	Sun, 20 Dec 2026 20:03:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797797020;
-	bh=JD7U3Sn5AlnSg4tjXhapdUuTCFVoUcgu86piN+vKuS8=;
+	s=k20260515; t=1797797031;
+	bh=6z+hewGWksNKuAMpwiZ172fdFI0N5bp51u5JzwGrmGE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LdNRG0hTxCkpA637KbOhyr4iTFSIW2R1r3sJXGRMPpRZnKp8hkupDiOfv3QV9JeY8
-	 DWJz91DjmMwUk6fqs47/1hJrPs7s7xaYJcZWK3MXJCtmcs+r4uNziEQPcaCYBU2Ei4
-	 13bAMa89aBgoqw08VQOZOlCAQKVdSpnn3z5pGc1sVrqObBS79JKazmhcRA1zNTodp9
-	 kRl8GrG1qP1DyzJaitVl4IPCCt0rR24vyt1a8cJG8kFUIXavQMhC7sZ91kS+UKRT2v
-	 u3zcjAPHpxKUHhhmyl/kLaNxdluoKKL/A63/7k6Bfl/nikwMBQhrmrxX8wCiAWHI4j
-	 oJp3j0AhMQZPg==
+	b=UEsiUmk/6NkTBLRKITy3LzKnHbXTJGvudJ0ZW6qm/y0ane+evYMKL99TG9d3nqekT
+	 tvyn9LtfOXtSv9i2Kjz2SXTgRV/rs7ZWY0HMy1gl+5DRX9y7kQb3benIiagKJTbYYC
+	 GOPeTXoSW1B1RydEz0873Q1gX5NG8PeJ8z2Nmm1wmv5GkM6KJscvWwdUylOgndBgD8
+	 NykUFIEMzAetkr1BKRejHS+CD0aP388CTpszVEwK2JJZiQuS5y7Lna9ZoVH7HXMTaV
+	 hnE7IrLBJwAawjFbc6o/1pVRIBV69AxmDlaf2bGpi1nAAqnlQ4ceLBS57HudgSrAr0
+	 jz3T/3mOzaB9A==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -86,9 +86,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Trond Myklebust <trondmy@kernel.org>,
 	Vasily Gorbik <gor@linux.ibm.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH v9 06/15] dns_resolver: Move the key type into a separate module
-Date: Sun, 20 Dec 2026 22:02:59 +0200
-Message-ID: <20261220200308.2963925-7-jarkko@kernel.org>
+Subject: [PATCH v9 09/15] s390/cert_store: Start tracking subsystem keys
+Date: Sun, 20 Dec 2026 22:03:02 +0200
+Message-ID: <20261220200308.2963925-10-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220200308.2963925-1-jarkko@kernel.org>
 References: <20261220200308.2963925-1-jarkko@kernel.org>
@@ -103,323 +103,346 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Once keys pin to the kernel module of their key type, having the DNS key
-type in the same modules as the resolver will introduce a circular
-dependency preventing module_exit() from ever running.
+cert_store falls back to unregistering and re-registering
+key_type_cert_store_key to purge keys when keyring invalidation fails.
+Once unregister_key_type() stops reaping live keys via key_type_dead,
+that fallback can no longer clear extant certificates.
 
-Introduce dns_resolver_key.ko containing key_type_dns_resolver. On module
-exit, revoke the resolver keyring, drop the credentials, and call
-key_gc_flush() to destroy the keyring and drain the unreferenced DNS
-resolver keys it held.
+Register key_type_cert_store_key once during init before creating sysfs
+attributes, and track subsystem-created keys explicitly so that the
+refresh operation unlinks and invalidates previous entries directly.
+
+Unlink the old keyring from its parent before invalidating it so GC
+cannot remove the link first.
+
+Represent the uninitialized state with a positive value, since a failed
+refresh stores a negative error code and -1 (-EPERM) would otherwise be
+reported as "uninitialized". Access the status with READ_ONCE() and
+WRITE_ONCE(), as cs_status_show() reads it without cs_refresh_lock.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- Documentation/networking/dns_resolver.rst |  8 +--
- net/Makefile                              |  2 +-
- net/dns_resolver/Kconfig                  | 15 ++++++
- net/dns_resolver/Makefile                 |  4 +-
- net/dns_resolver/dns_key.c                | 65 ++++-------------------
- net/dns_resolver/dns_query.c              | 64 ++++++++++++++++++++++
- net/dns_resolver/internal.h               |  7 ---
- 7 files changed, 98 insertions(+), 67 deletions(-)
+ arch/s390/kernel/cert_store.c | 190 ++++++++++++++--------------------
+ 1 file changed, 79 insertions(+), 111 deletions(-)
 
-diff --git a/Documentation/networking/dns_resolver.rst b/Documentation/networking/dns_resolver.rst
-index 52f298834db6..898f4d7e10da 100644
---- a/Documentation/networking/dns_resolver.rst
-+++ b/Documentation/networking/dns_resolver.rst
-@@ -39,6 +39,7 @@ Compilation
- 
- The module should be enabled by turning on the kernel configuration options::
- 
-+	CONFIG_DNS_KEY		- tristate "DNS Resolver key type"
- 	CONFIG_DNS_RESOLVER	- tristate "DNS Resolver support"
- 
- 
-@@ -116,8 +117,8 @@ Keys of dns_resolver type can be read from userspace using keyctl_read() or
- Mechanism
- =========
- 
--The dns_resolver module registers a key type called "dns_resolver".  Keys of
--this type are used to transport and cache DNS lookup results from userspace.
-+The dns_resolver_key module registers a key type called "dns_resolver".  Keys
-+of this type are used to transport and cache DNS lookup results from userspace.
- 
- When dns_query() is invoked, it calls request_key() to search the local
- keyrings for a cached DNS result.  If that fails to find one, it upcalls to
-@@ -148,6 +149,7 @@ Debugging
- =========
- 
- Debugging messages can be turned on dynamically by writing a 1 into the
--following file::
-+following files::
- 
- 	/sys/module/dns_resolver/parameters/debug
-+	/sys/module/dns_resolver_key/parameters/debug
-diff --git a/net/Makefile b/net/Makefile
-index e2b25ede017d..68efeae43029 100644
---- a/net/Makefile
-+++ b/net/Makefile
-@@ -56,7 +56,7 @@ obj-$(CONFIG_IEEE802154)	+= ieee802154/
- obj-$(CONFIG_MAC802154)		+= mac802154/
- 
- obj-$(CONFIG_SYSCTL)		+= sysctl_net.o
--obj-$(CONFIG_DNS_RESOLVER)	+= dns_resolver/
-+obj-$(CONFIG_DNS_KEY)		+= dns_resolver/
- obj-$(CONFIG_CEPH_LIB)		+= ceph/
- obj-$(CONFIG_BATMAN_ADV)	+= batman-adv/
- obj-$(CONFIG_NFC)		+= nfc/
-diff --git a/net/dns_resolver/Kconfig b/net/dns_resolver/Kconfig
-index 7c2dba273e35..2618bad2e771 100644
---- a/net/dns_resolver/Kconfig
-+++ b/net/dns_resolver/Kconfig
-@@ -1,10 +1,25 @@
- # SPDX-License-Identifier: GPL-2.0-only
-+
-+#
-+# Configuration for DNS Resolver key type
-+#
-+config DNS_KEY
-+	tristate "DNS Resolver key type"
-+	depends on KEYS
-+	help
-+	  Support the key type used to cache DNS lookups independently of
-+	  the in-kernel DNS query service.
-+
-+	  To compile this as a module, choose M here: the module is called
-+	  dns_resolver_key.
-+
- #
- # Configuration for DNS Resolver
- #
- config DNS_RESOLVER
- 	tristate "DNS Resolver support"
- 	depends on KEYS
-+	select DNS_KEY
- 	help
- 	  Saying Y here will include support for the DNS Resolver key type
- 	  which can be used to make upcalls to perform DNS lookups in
-diff --git a/net/dns_resolver/Makefile b/net/dns_resolver/Makefile
-index 877532d662d0..586e4c6514de 100644
---- a/net/dns_resolver/Makefile
-+++ b/net/dns_resolver/Makefile
-@@ -3,6 +3,8 @@
- # Makefile for the Linux DNS Resolver.
- #
- 
-+obj-$(CONFIG_DNS_KEY) += dns_resolver_key.o
- obj-$(CONFIG_DNS_RESOLVER) += dns_resolver.o
- 
--dns_resolver-y :=  dns_key.o dns_query.o
-+dns_resolver-y := dns_query.o
-+dns_resolver_key-y := dns_key.o
-diff --git a/net/dns_resolver/dns_key.c b/net/dns_resolver/dns_key.c
-index c12bf47d6363..e2ac2b109938 100644
---- a/net/dns_resolver/dns_key.c
-+++ b/net/dns_resolver/dns_key.c
-@@ -9,6 +9,7 @@
-  *              Wang Lei (wang840925@gmail.com)
-  *		David Howells (dhowells@redhat.com)
-  */
-+
+diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
+index 6e518ff38322..bc12d415b071 100644
+--- a/arch/s390/kernel/cert_store.c
++++ b/arch/s390/kernel/cert_store.c
+@@ -17,6 +17,7 @@
+ #include <linux/key.h>
+ #include <linux/keyctl.h>
+ #include <linux/kobject.h>
++#include <linux/list.h>
  #include <linux/module.h>
- #include <linux/moduleparam.h>
- #include <linux/slab.h>
-@@ -22,15 +23,13 @@
- #include <keys/user-type.h>
- #include "internal.h"
+ #include <linux/rwsem.h>
+ #include <linux/seq_file.h>
+@@ -317,6 +318,18 @@ static int check_certificate_valid(const struct vce *vce)
+ 	return check_certificate_hash(vce);
+ }
  
--MODULE_DESCRIPTION("DNS Resolver");
-+MODULE_DESCRIPTION("DNS Resolver key type");
- MODULE_AUTHOR("Wang Lei");
- MODULE_LICENSE("GPL");
- 
--unsigned int dns_resolver_debug;
-+static unsigned int dns_resolver_debug;
- module_param_named(debug, dns_resolver_debug, uint, 0644);
--MODULE_PARM_DESC(debug, "DNS Resolver debugging mask");
--
--const struct cred *dns_resolver_cache;
-+MODULE_PARM_DESC(debug, "DNS Resolver key debugging mask");
- 
- #define	DNS_ERRORNO_OPTION	"dnserror"
- 
-@@ -318,61 +317,17 @@ struct key_type key_type_dns_resolver = {
- 	.describe	= dns_resolver_describe,
- 	.read		= dns_resolver_read,
- };
-+EXPORT_SYMBOL_GPL(key_type_dns_resolver);
- 
--static int __init init_dns_resolver(void)
-+static int __init init_dns_key(void)
++struct cert_store_key {
++	struct list_head list;
++	struct key *key;
++};
++
++static DEFINE_MUTEX(cs_refresh_lock);
++/* Owned references, protected by cs_refresh_lock. */
++static LIST_HEAD(cs_keys);
++static struct key *active_cs_keyring;
++static struct key *cs_keyring_parent;
++
++/* Return an owned reference to the user session keyring. */
+ static struct key *get_user_session_keyring(void)
  {
--	struct cred *cred;
--	struct key *keyring;
--	int ret;
+ 	key_ref_t us_keyring_ref;
+@@ -326,139 +339,79 @@ static struct key *get_user_session_keyring(void)
+ 	if (IS_ERR(us_keyring_ref)) {
+ 		pr_dbf_msg("Couldn't get user session keyring: %ld",
+ 			   PTR_ERR(us_keyring_ref));
+-		return ERR_PTR(-ENOKEY);
++		return ERR_CAST(us_keyring_ref);
+ 	}
+ 	return key_ref_to_ptr(us_keyring_ref);
+ }
+ 
+-/* Invalidate all keys from cert_store keyring. */
+-static int invalidate_keyring_keys(struct key *keyring)
+-{
+-	unsigned long num_keys, key_index;
+-	long keyring_payload_len, rc;
+-	key_serial_t *key_array;
+-	struct key *current_key;
 -
--	/* create an override credential set with a special thread keyring in
--	 * which DNS requests are cached
--	 *
--	 * this is used to prevent malicious redirections from being installed
--	 * with add_key().
--	 */
--	cred = prepare_kernel_cred(&init_task);
--	if (!cred)
--		return -ENOMEM;
+-	scoped_guard(rwsem_read, &keyring->sem) {
+-		keyring_payload_len = key_type_keyring.read(keyring, NULL, 0);
+-		if (keyring_payload_len <= 0)
+-			return keyring_payload_len;
 -
--	keyring = keyring_alloc(".dns_resolver",
--				GLOBAL_ROOT_UID, GLOBAL_ROOT_GID, cred,
--				(KEY_POS_ALL & ~KEY_POS_SETATTR) |
--				KEY_USR_VIEW | KEY_USR_READ,
--				KEY_ALLOC_NOT_IN_QUOTA, NULL, NULL);
--	if (IS_ERR(keyring)) {
--		ret = PTR_ERR(keyring);
--		goto failed_put_cred;
+-		num_keys = keyring_payload_len / sizeof(key_serial_t);
+-		key_array = kzalloc_objs(key_serial_t, num_keys);
+-		if (!key_array)
+-			return -ENOMEM;
+-
+-		rc = key_type_keyring.read(keyring, (char *)key_array, keyring_payload_len);
 -	}
 -
--	ret = register_key_type(&key_type_dns_resolver);
--	if (ret < 0)
--		goto failed_put_key;
+-	if (rc != keyring_payload_len) {
+-		pr_dbf_msg("Couldn't read keyring payload");
+-		rc = rc < 0 ? rc : -EINVAL;
+-		goto out;
+-	}
 -
--	/* instruct request_key() to use this special keyring as a cache for
--	 * the results it looks up */
--	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
--	cred->thread_keyring = keyring;
--	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
--	dns_resolver_cache = cred;
+-	rc = 0;
+-	for (key_index = 0; key_index < num_keys; key_index++) {
+-		current_key = key_lookup(key_array[key_index]);
+-		if (IS_ERR(current_key))
+-			continue;
+-		pr_dbf_msg("Invalidating key %08x", current_key->serial);
 -
--	kdebug("DNS resolver keyring: %d\n", key_serial(keyring));
--	return 0;
+-		rc = key_unlink(keyring, current_key);
+-		if (rc)
+-			pr_dbf_msg("Couldn't unlink key %08x: %ld", current_key->serial, rc);
+-		key_invalidate(current_key);
+-		key_put(current_key);
+-		if (rc)
+-			break;
+-	}
+-out:
+-	kfree(key_array);
+-	return rc;
+-}
 -
--failed_put_key:
--	key_put(keyring);
--failed_put_cred:
--	put_cred(cred);
--	return ret;
-+	return register_key_type(&key_type_dns_resolver);
- }
- 
--static void __exit exit_dns_resolver(void)
-+static void __exit exit_dns_key(void)
+-static struct key *find_cs_keyring(void)
+-{
+-	struct key *us_keyring;
+-	key_ref_t cs_keyring_ref;
+-
+-	us_keyring = get_user_session_keyring();
+-	if (!IS_ERR(us_keyring)) {
+-		cs_keyring_ref = keyring_search(make_key_ref(us_keyring, true),
+-						&key_type_keyring,
+-						CERT_STORE_KEYRING_NAME,
+-						false);
+-		key_put(us_keyring);
+-		if (!IS_ERR(cs_keyring_ref))
+-			return key_ref_to_ptr(cs_keyring_ref);
+-	}
+-	return NULL;
+-}
+-
+ static void cleanup_cs_keys(void)
  {
--	key_revoke(dns_resolver_cache->thread_keyring);
- 	unregister_key_type(&key_type_dns_resolver);
--	put_cred(dns_resolver_cache);
+-	struct key *cs_keyring, *us_keyring;
++	struct cert_store_key *entry, *tmp;
++	int rc;
+ 
+-	cs_keyring = find_cs_keyring();
+-	if (!cs_keyring)
++	if (!active_cs_keyring)
+ 		return;
+ 
+-	pr_dbf_msg("Found cert_store keyring. Purging...");
+-	/*
+-	 * Remove cert_store_key_type in case invalidation
+-	 * of old cert_store keys failed (= severe error).
+-	 */
+-	if (invalidate_keyring_keys(cs_keyring))
+-		unregister_key_type(&key_type_cert_store_key);
+-
+-	keyring_clear(cs_keyring);
+-	key_invalidate(cs_keyring);
+-	us_keyring = get_user_session_keyring();
+-	if (!IS_ERR(us_keyring)) {
+-		key_unlink(us_keyring, cs_keyring);
+-		key_put(us_keyring);
++	/* Invalidate even certificates unlinked or linked into other keyrings. */
++	list_for_each_entry_safe(entry, tmp, &cs_keys, list) {
++		key_invalidate(entry->key);
++		key_put(entry->key);
++		list_del(&entry->list);
++		kfree(entry);
+ 	}
+-	key_put(cs_keyring);
++
++	rc = keyring_clear(active_cs_keyring);
++	if (rc)
++		pr_dbf_msg("Couldn't clear cert_store keyring: %d", rc);
++
++	/* Unlink before invalidation can schedule keyring GC. */
++	rc = key_unlink(cs_keyring_parent, active_cs_keyring);
++	if (rc && rc != -ENOENT)
++		pr_dbf_msg("Couldn't unlink cert_store keyring: %d", rc);
++
++	key_invalidate(active_cs_keyring);
++	key_put(active_cs_keyring);
++	key_put(cs_keyring_parent);
++	active_cs_keyring = NULL;
++	cs_keyring_parent = NULL;
  }
  
--module_init(init_dns_resolver)
--module_exit(exit_dns_resolver)
--MODULE_LICENSE("GPL");
-+module_init(init_dns_key);
-+module_exit(exit_dns_key);
-diff --git a/net/dns_resolver/dns_query.c b/net/dns_resolver/dns_query.c
-index b8fb9a1245bf..1e1f5fcf9ee4 100644
---- a/net/dns_resolver/dns_query.c
-+++ b/net/dns_resolver/dns_query.c
-@@ -24,8 +24,10 @@
-  */
++/* Return a borrowed reference; cleanup_cs_keys() owns the keyring. */
+ static struct key *create_cs_keyring(void)
+ {
+ 	struct key_restriction *restriction;
+-	struct key *cs_keyring, *us_keyring;
++	struct key *cs_keyring, *parent;
  
- #include <linux/module.h>
-+#include <linux/moduleparam.h>
- #include <linux/slab.h>
- #include <linux/cred.h>
-+#include <linux/keyctl.h>
- #include <linux/dns_resolver.h>
- #include <linux/err.h>
- #include <net/net_namespace.h>
-@@ -35,6 +37,9 @@
- 
- #include "internal.h"
- 
-+static unsigned int dns_resolver_debug;
-+static const struct cred *dns_resolver_cache;
+ 	/* Cleanup previous cs_keyring and all associated keys if any. */
+ 	cleanup_cs_keys();
+-	us_keyring = get_user_session_keyring();
+-	if (IS_ERR(us_keyring))
+-		return NULL;
++	parent = get_user_session_keyring();
++	if (IS_ERR(parent))
++		return parent;
 +
- /**
-  * dns_query - Query the DNS
-  * @net: The network namespace to operate in.
-@@ -137,3 +142,62 @@ int dns_query(struct net *net,
- 	return ret;
+ 	restriction = kzalloc_obj(*restriction);
+ 	if (!restriction) {
+-		key_put(us_keyring);
+-		return NULL;
++		key_put(parent);
++		return ERR_PTR(-ENOMEM);
+ 	}
+ 	/* Reject all links, the kernel bypasses the restriction. */
+ 	restriction->check = restrict_link_reject;
++
+ 	cs_keyring = keyring_alloc(CERT_STORE_KEYRING_NAME, GLOBAL_ROOT_UID,
+ 				   GLOBAL_ROOT_GID, current_cred(),
+ 				   (KEY_POS_ALL & ~KEY_POS_SETATTR) | KEY_USR_VIEW | KEY_USR_READ,
+ 				   KEY_ALLOC_NOT_IN_QUOTA | KEY_ALLOC_SET_KEEP,
+-				   restriction, us_keyring);
+-	key_put(us_keyring);
++				   restriction, parent);
+ 	if (IS_ERR(cs_keyring)) {
+ 		kfree(restriction);
+ 		pr_dbf_msg("Can't allocate cert_store keyring");
+-		return NULL;
++		key_put(parent);
++		return cs_keyring;
+ 	}
+ 
++	active_cs_keyring = cs_keyring;
++	cs_keyring_parent = parent;
+ 	pr_dbf_msg("Successfully allocated cert_store keyring: %08x", cs_keyring->serial);
+ 
+-	/*
+-	 * In case a previous clean-up ran into an
+-	 * error and unregistered key type.
+-	 */
+-	register_key_type(&key_type_cert_store_key);
+-
+ 	return cs_keyring;
  }
- EXPORT_SYMBOL(dns_query);
-+
-+static int __init init_dns_resolver(void)
-+{
-+	struct cred *cred;
-+	struct key *keyring;
-+	int ret;
-+
-+	/*
-+	 * Create an override credential set with a special thread keyring in
-+	 * which DNS requests are cached.  This prevents malicious redirections
-+	 * from being installed with add_key().
-+	 */
-+	cred = prepare_kernel_cred(&init_task);
-+	if (!cred)
-+		return -ENOMEM;
-+
-+	keyring = keyring_alloc(".dns_resolver",
-+				GLOBAL_ROOT_UID, GLOBAL_ROOT_GID, cred,
-+				(KEY_POS_ALL & ~KEY_POS_SETATTR) |
-+				KEY_USR_VIEW | KEY_USR_READ,
-+				KEY_ALLOC_NOT_IN_QUOTA, NULL, NULL);
-+	if (IS_ERR(keyring)) {
-+		ret = PTR_ERR(keyring);
-+		goto failed_put_cred;
+ 
+@@ -496,6 +449,7 @@ static char *get_key_description(struct vcssb *vcssb, const struct vce *vce)
+ static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
+ 			       struct key *keyring)
+ {
++	struct cert_store_key *entry;
+ 	key_ref_t newkey;
+ 	char *desc;
+ 	int rc;
+@@ -504,6 +458,13 @@ static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
+ 	if (!desc)
+ 		return -ENOMEM;
+ 
++	/* Reserve cleanup tracking before the key can be linked elsewhere. */
++	entry = kmalloc_obj(*entry);
++	if (!entry) {
++		rc = -ENOMEM;
++		goto out;
 +	}
 +
-+	/*
-+	 * Instruct request_key() to use this special keyring as a cache for
-+	 * the results it looks up.
-+	 */
-+	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
-+	cred->thread_keyring = keyring;
-+	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
-+	dns_resolver_cache = cred;
-+
-+	kdebug("DNS resolver keyring: %d\n", key_serial(keyring));
-+	return 0;
-+
-+failed_put_cred:
-+	put_cred(cred);
-+	return ret;
-+}
-+
-+static void __exit exit_dns_resolver(void)
-+{
-+	key_revoke(dns_resolver_cache->thread_keyring);
-+	put_cred(dns_resolver_cache);
-+	key_gc_flush(&key_type_keyring, &key_type_dns_resolver);
-+}
-+
-+module_init(init_dns_resolver);
-+module_exit(exit_dns_resolver);
-+
-+MODULE_DESCRIPTION("DNS Resolver");
-+MODULE_AUTHOR("Wang Lei");
-+MODULE_LICENSE("GPL");
-+
-+module_param_named(debug, dns_resolver_debug, uint, 0644);
-+MODULE_PARM_DESC(debug, "DNS Resolver debugging mask");
-diff --git a/net/dns_resolver/internal.h b/net/dns_resolver/internal.h
-index d0d8edcea092..855e0bbf2dd5 100644
---- a/net/dns_resolver/internal.h
-+++ b/net/dns_resolver/internal.h
-@@ -18,16 +18,9 @@ enum {
- 	dns_key_error,
- };
+ 	newkey = key_create_or_update(
+ 		make_key_ref(keyring, true), CERT_STORE_KEY_TYPE_NAME,
+ 		desc, (u8 *)vce + vce->vce_hdr.vc_offset,
+@@ -515,10 +476,12 @@ static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
+ 	if (rc) {
+ 		pr_dbf_msg("Couldn't create a key from Certificate Entry (%d)", rc);
+ 		rc = -ENOKEY;
++		kfree(entry);
+ 		goto out;
+ 	}
  
--/*
-- * dns_key.c
-- */
--extern const struct cred *dns_resolver_cache;
--
- /*
-  * debug tracing
-  */
--extern unsigned int dns_resolver_debug;
--
- #define	kdebug(FMT, ...)				\
- do {							\
- 	if (unlikely(dns_resolver_debug))		\
+-	key_ref_put(newkey);
++	entry->key = key_ref_to_ptr(newkey);
++	list_add_tail(&entry->list, &cs_keys);
+ out:
+ 	kfree(desc);
+ 	return rc;
+@@ -738,13 +701,13 @@ static int fill_cs_keyring(void)
+ 	if (rc)
+ 		goto cleanup_keys;
+ 
+-	rc = -ENOMEM;
+ 	cs_keyring = create_cs_keyring();
+-	if (!cs_keyring)
++	if (IS_ERR(cs_keyring)) {
++		rc = PTR_ERR(cs_keyring);
+ 		goto cleanup_keys;
++	}
+ 
+ 	rc = add_certificates_to_keyring(vcssb, cs_keyring);
+-	key_put(cs_keyring);
+ 	if (rc)
+ 		goto cleanup_keys;
+ 
+@@ -757,18 +720,19 @@ static int fill_cs_keyring(void)
+ 	return rc;
+ }
+ 
+-static DEFINE_MUTEX(cs_refresh_lock);
+-static int cs_status_val = -1;
++static int cs_status_val = 1;
+ 
+ static ssize_t cs_status_show(struct kobject *kobj,
+ 			      struct kobj_attribute *attr, char *buf)
+ {
+-	if (cs_status_val == -1)
++	int status = READ_ONCE(cs_status_val);
++
++	if (status > 0)
+ 		return sysfs_emit(buf, "uninitialized\n");
+-	else if (cs_status_val == 0)
++	if (!status)
+ 		return sysfs_emit(buf, "ok\n");
+ 
+-	return sysfs_emit(buf, "failed (%d)\n", cs_status_val);
++	return sysfs_emit(buf, "failed (%d)\n", status);
+ }
+ 
+ static struct kobj_attribute cs_status_attr = __ATTR_RO(cs_status);
+@@ -793,7 +757,7 @@ static ssize_t refresh_store(struct kobject *kobj, struct kobj_attribute *attr,
+ 			break;
+ 	}
+ 	WRITE_ONCE(cs_refresh_task, NULL);
+-	cs_status_val = rc;
++	WRITE_ONCE(cs_status_val, rc);
+ 	mutex_unlock(&cs_refresh_lock);
+ 
+ 	return rc ?: count;
+@@ -829,14 +793,18 @@ static int __init cert_store_init(void)
+ 	if (!cert_store_kobj)
+ 		goto cleanup_dbf;
+ 
+-	rc = sysfs_create_files(cert_store_kobj, cert_store_attrs);
++	rc = register_key_type(&key_type_cert_store_key);
+ 	if (rc)
+ 		goto cleanup_kobj;
+ 
+-	register_key_type(&key_type_cert_store_key);
++	rc = sysfs_create_files(cert_store_kobj, cert_store_attrs);
++	if (rc)
++		goto cleanup_key_type;
+ 
+ 	return rc;
+ 
++cleanup_key_type:
++	unregister_key_type(&key_type_cert_store_key);
+ cleanup_kobj:
+ 	kobject_put(cert_store_kobj);
+ cleanup_dbf:
 -- 
 2.47.3
 
