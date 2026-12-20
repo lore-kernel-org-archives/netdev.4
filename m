@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727463;
-	b=cSOeDp9faRoTmE/IRqPbtdoxaj1+sNaDZXw2xQqi512EJyqFZc2e/OYO/rmJwns46921
-	 yq3+hpC7Bbz8AbFPKFKgCqWfMgG8g1hB0yF5QKEdetEF7iRXS7Njy2Gc6NJHpnQLULpHY
-	 ZkZG40ReKrmyT/3/fSU4J7BzZUcDuNfcSBVuu65FVVPlshzMV1fG+axXw+wGvghSV/jo2
-	 awdsqV1N2gNUtVQrAN1w7P5fAErlzDJCGcXu6yxTAgCiq5LjAPAeFWIlDXMOtFJVmcElz
-	 fRNSTXHU/CpwmAtc2Z/FZkjiExkfNYVk6JHli7C1KV5DT0Fm7UmmjCZRSXyAuVdZv6w==
+	t=1797727468;
+	b=kb+9aJDPR6qX1PLtero+bK8UyXwJjLqJyIEezgfuz8dR6UQPc/zn/VuitQ80fJRqcGC3
+	 9cen1epwcAqR9JYsfg7Wmleyq9R4KRqFjpwPLsUxzMfXUKXfOml3dQUJj0DC7QZ0L8MPL
+	 aEm5RqQQNdj83KU/4OFYhn0cxZDnsB4qIskCMOWjidM66eIngdnL6o34G9S7GK2Yy2ZtC
+	 2MO71BuFqvKn4/c7jmjGwhZCaUYA45aNXn9AKLIyRzGWQOCks7CMdIU+eI+fGMl6oeIzl
+	 eywgTuqwBcmqQbU9YN0K1ZqSkNW5/hv8hDR2aE8qb/bJJfKbgSpWsGEQX0kk8WCJ93A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727468;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=E/Y4KbU/9KKD0EJ0Nl/hhAraIK5jvxQAumni/AZ7sRI=;
-	b=nCl9lVC3BYxYIKiaf3SYZOTCCossvhBtekTwkypagqvViqpcXhu8ZtpuEN8ePlNQdp9g
-	 8L5yHAOvjd0YCuKnH56N5349N8ukbw+xtQ34CrTtVrroM6kdldd3EjfxfxX97LTrN/MR1
-	 kB+e0GURpc8oowF+FF3Riea/ynzXGFZ6gmC/YlC5L3YociIENPnKlSm7l3MEfmOd+YXAG
-	 RxC+xpitTPRktiHDRsE6z8//J7rX82RIEA2mwhq7qxvgAD/zWoog1UJn0uzmVrpzeNvkb
-	 POIixBaStVxHykQZr5thVTo+FA+GsKEjKfNa71FaDAVIDGIr610vGXJLXyyFMW9wYBA==
+	bh=i5qYPsQQTxYNr0Bx6s2eNvbWAvuMDj/qII+hmH0c66E=;
+	b=Y25E7Qykoiwrkapx+f5g4fm6V5CpZFTK88TeAbtrBBbQ7gAiwHlWVbH7WEVwfCci8cOQ
+	 k+LCPm2bqAmSE41n2RqX6PLO2Zy0WjMnfaLjJl4VbHewzQ35NnzmIBTQKNUU+X7SgJW5L
+	 mXDhsmvrV1OidU+QFgS7us2JbeVGjcoZMttZ/VOW4nGv5ueENk7FcLjUUOb8W65Ly2oQH
+	 2Jujg+QwbMsIhuf0Q2VuwPVb6iqwlbrpflW7UOTbZBkmXGdchQFm7ESFnmr5cjWPxwjUq
+	 D58rvpaf/N563WK3TjP9G+CLQ9apUwJITFNRUzgkeKhTa5z5xw6gj91AFfgxWeXHw5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjyMKNe0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S89/w4+2";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBCE7606A339;
-	Sun, 20 Dec 2026 00:44:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5E95606A332;
+	Sun, 20 Dec 2026 00:44:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjyMKNe0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 157C81F000D9;
-	Sun, 20 Dec 2026 00:44:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S89/w4+2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 365E11F000D9;
+	Sun, 20 Dec 2026 00:44:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727463;
-	bh=E/Y4KbU/9KKD0EJ0Nl/hhAraIK5jvxQAumni/AZ7sRI=;
+	s=k20260515; t=1797727467;
+	bh=i5qYPsQQTxYNr0Bx6s2eNvbWAvuMDj/qII+hmH0c66E=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XjyMKNe05A8qvDKUZ+QnFfNyKW48G+zvraUfDCil3mQKUoU6B7U6t37y/aZyMx8mm
-	 BNcKMQOlnQtR2qr0+zUDG6ubgcj7EK8Ql81ClH6Z9IoDgpJ8ffsdtEVULRGI2gRZpY
-	 SSTSs1ZSurMgsR7oaIbaMFsF9KXgg7knmwioVHA6crXVsotADfeAGEVVIee3JmvJRa
-	 UAf5BOKZup7ZoJHxxUtCDHnxaCrj+Db/OmrFwuiQqXROX9a7NAKzHStMqYtPvUKVHc
-	 8IRRk6mWiObhFdc+USDhlNej0tUmE+SG+P/sGu6bdzduyJgxBQH5hJRhwflYiNsUa4
-	 0UCIU9V1EfjLA==
-Subject: Re: [PATCH net-next v8 1/2] net: usb: ax88179: Make
- AX_RX_CTL_DROPCRCERR setting chip dependent
+	b=S89/w4+2YrQAygonJizPpjh/BNPu1cogdRoh7qEJ1ass1gd9invq6K1muLwp/VwaA
+	 zDSnWuWFsQN+l7fR/uc2dakaEbn7h+06gbdcKz4s+54hc3T/UjJ4aC03S7/83aMiXL
+	 BnkkW7+hq3L3gZSUY1Luq41JuTJLIgFeAHXCZnyGLOaeRN8EsZhFr8RTH78eg7ycVm
+	 WOKuhDDHnIFLYY9KKaeYDMTJ+abzVTO3+O7pAR8bPaiEC0aOopkJeIbpIQgmEYW6UX
+	 gDzDfV//BV3Tg0tw2emqe93mOMVudKNlLKN3NeOWZHzlnwHYiEjPYBk+MnV/6Ckyfw
+	 5wBW8/A1WLMIg==
+Subject: Re: [PATCH net-next v2 1/2] PCI: Add reset quirk for NXP ENETC v4 VFs
+ (erratum ERR053454)
 From: netdev-bot+sashiko@kernel.org
-To: mail@birger-koblitz.de
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-usb@vger.kernel.org, benjamin.larsson@genexis.eu
-Date: Sun, 20 Dec 2026 00:44:22 +0000
-Message-ID: <179772746260.3147.4810448920064337632@kernel.org>
-In-Reply-To: <20261217-fcs-v8-1-ff94e9fd3421@birger-koblitz.de>
-References: <20261217-fcs-v8-1-ff94e9fd3421@birger-koblitz.de>
-X-sashiko-severity: Medium
+To: claudiu.manoil@nxp.com
+Cc: linux-pci@vger.kernel.org, netdev@vger.kernel.org, bhelgaas@google.com,
+ vladimir.oltean@nxp.com, wei.fang@nxp.com, xiaoning.wang@nxp.com,
+ imx@lists.linux.dev, s32@nxp.com, kuba@kernel.org
+Date: Sun, 20 Dec 2026 00:44:26 +0000
+Message-ID: <179772746673.3147.15996060075917193431@kernel.org>
+In-Reply-To: <20261217132558.2526772-2-claudiu.manoil@nxp.com>
+References: <20261217132558.2526772-2-claudiu.manoil@nxp.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 1 · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,128 +75,177 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] ax88179_set_multicast() in drivers/net/usb/ax88179_lib.c is
-  shared by both drivers.
-- [Low] The commit message says only "Use read-modify-write for the
-  changes to rxctrl on AX88179A/AX88279".
+- [High] pci: unguarded BAR0 MMIO access in reset_nxp_enetc4_vf()
+- [Medium] reset_nxp_enetc4_vf() (drivers/pci/quirks.c) returns -ENOTTY
+  unchanged when the FLR it issued times out.
+- [Medium] reset_nxp_enetc4_vf() (drivers/pci/quirks.c) reads the live
+  SIBCAR (0x40) and SICCAR (0x48) values from the VF's own BAR0 just…
 
 --
 
-net: usb: ax88179: Make AX_RX_CTL_DROPCRCERR setting chip dependent
+PCI: Add reset quirk for NXP ENETC v4 VFs (erratum ERR053454)
 
-This commit sets AX_RX_CTL_DROPCRCERR only for AX88279 in ax88179a_reset().
-For AX88179A-class chips, ax88179_set_multicast() now does a
-read-modify-write of the cached data->rxctl value instead of rebuilding it.
-The older AX88179 keeps its previous behaviour.
+This adds a device-specific reset method for NXP ENETC v4 VFs. It reads
+SIBCAR and SICCAR from BAR0 before the FLR and writes them back after it.
+This works around erratum ERR053454, where a VSI FLR loads the register
+map reset values instead of the values programmed in the IERB.
 
-> diff --git a/drivers/net/usb/ax88179_lib.c b/drivers/net/usb/ax88179_lib.c
-> index 821ee9cd8ded1..8b9fafb7139a4 100644
-> --- a/drivers/net/usb/ax88179_lib.c
-> +++ b/drivers/net/usb/ax88179_lib.c
-> @@ -352,11 +352,19 @@ void ax88179_set_multicast(struct net_device *net)
->  	struct usbnet *dev = netdev_priv(net);
->  	u8 *m_filter = ((u8 *)dev->data);
->  	struct ax88179_data *data;
-> -	u16 rxctl = 0;
-> +	u16 rxctl;
->  
->  	data = dev->driver_priv;
->  
-> -	rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
-> +	if (data->chip_version >= AX_VERSION_AX88179A) {
-> +		rxctl = READ_ONCE(data->rxctl);
-
-[Severity: Medium]
-Could this leave the receiver stopped if AX88179A-class silicon gets bound by
-the legacy ax88179_178a.c driver?
-
-ax88179_set_multicast() is the .ndo_set_rx_mode for both ax88179_178a.c and
-ax88179a_devices.c. The new branch is chosen by chip_version, not by which
-driver owns the device. Only ax88179a_reset() puts START/AB/AP into
-data->rxctl.
-
-In the legacy driver, ax88179_bind() allocates ax179_data with
-kzalloc_obj(), so rxctl starts at 0. It also reads chip_version from the
-hardware without rejecting AX88179A-class values:
-
-drivers/net/usb/ax88179_178a.c:ax88179_bind() {
-    ...
-	ax179_data->chip_version = (ax179_data->chip_version & 0xf0) >> 4;
-    ...
-}
-
-The legacy ax88179_reset() then writes AX_RX_CTL from a local variable and
-never updates the cache:
-
-	*tmp16 = AX_RX_CTL_DROPCRCERR | AX_RX_CTL_IPE | AX_RX_CTL_START |
-		 AX_RX_CTL_AP | AX_RX_CTL_AMALL | AX_RX_CTL_AB;
-	ax88179_write_cmd(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, 2, tmp16);
-
-So after usbnet_open()->ax88179_reset(), the call
-__dev_open()->dev_set_rx_mode()->ax88179_set_multicast() would build rxctl
-from 0. It would end up with only IPE (ip_align is 1 in the legacy bind)
-plus the PRO/AMALL/AM bits, and without AX_RX_CTL_START or AX_RX_CTL_AB.
-ax88179_write_cmd_async() then writes that value to AX_RX_CTL.
-
-ax88179_link_reset() then writes the same cache back on every link change:
-
-		ax88179_write_cmd(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, 2,
-				  &ax179_data->rxctl);
-
-The catch-all USB_DEVICE_AND_INTERFACE_INFO(0x0b95, 0x1790, 0xff, 0xff, 0)
-entry and the OEM VID/PID entries in products[] all go to the legacy
-ax88179_bind() without a silicon check. It isn't clear whether such
-hardware exists. Before this patch, though, the function always started
-from AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR, whatever the
-chip version.
-
-The later patch in the series ("net: usb: ax88179: Support NETIF_F_RXFCS
-and NETIF_F_RXALL on AX88179A") keeps the chip_version-keyed branch. It
-also does not set rxctl in the legacy reset, and the deferred
-ax88179_deferred_multicast_write() writes the same cached value. So this
-still looks reachable at the end of the series.
-
-Would it be safer to key the read-modify-write on the driver, or on a flag
-set by ax88179a_bind()? Another option is to have the legacy
-ax88179_reset() fill in ax179_data->rxctl.
-
-> +		rxctl &= ~(AX_RX_CTL_IPE | AX_RX_CTL_DROPCRCERR | AX_RX_CTL_PRO |
-> +			AX_RX_CTL_AMALL | AX_RX_CTL_AM);
-
-[Severity: Low]
-This isn't a bug, but the commit message only says:
-
-    Use read-modify-write for the changes to rxctrl on AX88179A/AX88279.
-
-That line doesn't mention that the programmed RX filter changes on these
-chips.
-
-Before this patch, the first ndo_set_rx_mode call rebuilt rxctl from
-START | AB | DROPCRCERR. That cleared the AX_RX_CTL_AP bit that
-ax88179a_reset() sets:
-
-	rxctl = AX_RX_CTL_START | AX_RX_CTL_AP | AX_RX_CTL_AMALL | AX_RX_CTL_AB;
-
-With this mask, AX_RX_CTL_AP, and any other bit ax88179a_reset() leaves in
-the cache, now stays set across every ax88179_set_multicast() call.
-
-At this point in the series DROPCRCERR is masked out and added back only for
-AX88279. So the main effect of the read-modify-write here is to keep
-START/AB/AP.
-
-Since this patch carries a Fixes: tag and may be backported to stable, could
-the commit message mention that AX_RX_CTL_AP is now kept, and why?
-
-> +		if (data->chip_version == AX_VERSION_AX88279)
-> +			rxctl |= AX_RX_CTL_DROPCRCERR;
-> +	} else {
-> +		rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
-> +	}
->  	if (data->ip_align)
->  		rxctl |= AX_RX_CTL_IPE;
->  
+> diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+> index 6ecc38b4b3c71..eab66a1fb4c93 100644
+> --- a/drivers/pci/quirks.c
+> +++ b/drivers/pci/quirks.c
+> @@ -4380,6 +4380,47 @@ static int reset_qualcomm_modem(struct pci_dev *pdev, bool probe)
 
 [ ... ]
 
+> +static int reset_nxp_enetc4_vf(struct pci_dev *pdev, bool probe)
+> +{
+
+[ ... ]
+
+> +	bar = pci_iomap(pdev, 0, NXP_ENETC_SICCAR + sizeof(u32));
+> +	if (!bar)
+> +		return -ENOMEM;
+> +
+> +	sibcar = ioread32(bar + NXP_ENETC_SIBCAR);
+> +	siccar = ioread32(bar + NXP_ENETC_SICCAR);
+
+[Severity: High]
+Is BAR0 guaranteed to be decoded when these accesses happen?
+
+Every PCI core reset entry point (pci_reset_function(),
+pci_reset_function_locked() and pci_try_reset_function()) calls
+pci_dev_save_and_disable() before __pci_reset_function_locked().
+That writes only PCI_COMMAND_INTX_DISABLE to PCI_COMMAND, so
+PCI_COMMAND_MEMORY stays clear until pci_dev_restore() runs after the
+reset method returns. vfio_pci_core_disable() clears the command
+register the same way before its reset.
+
+On the host this is hidden, because a VF's memory decode follows the
+VF MSE bit in the PF. However, the commit message names VFIO
+assignment as a target. In a guest, the assigned VF still matches
+0x1131:0xef00, so this quirk applies there, while VFIO virtualizes the
+command register. When the guest clears PCI_COMMAND_MEMORY,
+vfio_basic_config_write() zaps the BAR mappings.
+
+The guest's ioread32() calls then hit a disabled BAR. They either
+return all-ones or fault (on arm64 this can be a synchronous external
+abort), and the iowrite32() calls after the FLR have the same problem.
+The follow-up patch calls pci_reset_function_locked() from
+enetc_pci_probe() before pci_enable_device_mem(), so an ordinary guest
+probe goes through this path.
+
+There is no D0 check either. pcistub_reset_device_state() in
+xen-pciback calls __pci_reset_function_locked() directly, and
+pci_dev_save_and_disable() ignores a failure from
+pci_set_power_state(dev, PCI_D0). If the VF is in D3hot, the BAR
+reads return 0xffffffff while config space still works.
+pcie_reset_flr() then succeeds and brings the function back to D0,
+and the quirk writes 0xffffffff into SIBCAR and SICCAR.
+
+reset_qualcomm_modem() refuses to run unless current_state is PCI_D0.
+It also sets PCI_COMMAND_MEMORY around its BAR access and restores the
+old command value afterwards. nvme_disable_and_flr() also enables
+memory decode before it touches BAR0.
+
+Should this quirk do the same, both before the reads and again after
+the FLR before the writes? Should it also check sibcar and siccar with
+PCI_POSSIBLE_ERROR() and refuse to write them back when the reads
+returned all-ones?
+
+[Severity: Medium]
+Because the live values are saved here, does whoever owned the VF before
+the reset get to choose the cache attributes it has afterwards?
+
+The VF's own BAR0 can write these registers. The restore in this quirk
+depends on that, and enetc_configure_si() writes ENETC_SICAR0 the same way
+on rev1. A VFIO user can mmap BAR0 and write any values to offsets 0x40
+and 0x48.
+
+When the device is released, the reset goes through this quirk:
+
+vfio_pci_core_disable()
+  __pci_reset_function_locked()
+    pci_dev_specific_reset()
+      reset_nxp_enetc4_vf()
+
+So the tenant's values are read here and written back after the FLR. A
+correct FLR would have loaded the IERB values instead. VFIO_DEVICE_RESET
+reaches the same path through pci_try_reset_function().
+
+On rev 4 the next owner does not reprogram them. enetc_configure_si() only
+writes the SI cache attributes for rev1:
+
+	if (is_enetc_rev1(si)) {
+		/* set SI cache attributes */
+		enetc_wr(hw, ENETC_SICAR0,
+			 ENETC_SICAR_RD_COHERENT | ENETC_SICAR_WR_COHERENT);
+		enetc_wr(hw, ENETC_SICAR1, ENETC_SICAR_MSI);
+	}
+
+The reverse case also looks like a problem. Some resets skip this quirk:
+an admin who picks "flr" in reset_method, or aer_root_reset() calling
+pcie_reset_flr() directly if the VF is an RCiEP. Those leave the register
+map defaults in place, and every later quirk reset would save and restore
+the wrong defaults.
+
+Could the known-good values be captured once at enumeration instead? For
+example, a PCI fixup that runs before any driver or VFIO binding could
+record them, or they could come from the IERB/PF side. The quirk would
+then restore those values after every reset.
+
+> +
+> +	ret = pcie_reset_flr(pdev, PCI_RESET_DO_RESET);
+> +	if (!ret) {
+> +		iowrite32(sibcar, bar + NXP_ENETC_SIBCAR);
+> +		iowrite32(siccar, bar + NXP_ENETC_SICCAR);
+> +	}
+> +
+> +	pci_iounmap(pdev, bar);
+> +
+> +	return ret;
+
+[Severity: Medium]
+What happens if the FLR times out? pcie_flr() returns the result of
+pci_dev_wait(), and that is -ENOTTY when the device is still not ready:
+
+	if (delay > timeout) {
+		pci_err(dev, "not ready %dms after %s; giving up\n", ...);
+		return -ENOTTY;
+	}
+
+Then the restore is skipped and -ENOTTY goes back to
+__pci_reset_function_locked(). That function reads -ENOTTY as "method not
+supported" and tries the next method:
+
+		rc = method->reset_fn(dev, PCI_RESET_DO_RESET);
+		if (!rc)
+			return 0;
+		...
+		if (rc != -ENOTTY)
+			return rc;
+
+The next method is normally the generic "flr" one, because this quirk's
+probe path only succeeds when FLR is supported. If that second FLR
+completes, the reset returns 0 while SIBCAR and SICCAR hold the register
+map reset values. That is the erratum state this quirk is meant to
+prevent.
+
+The follow-up patch "net: enetc: Reset ENETC v4 VFs through the PCI core
+at probe" relies on this return value in enetc_pci_probe(), so that a VF
+is never used with the wrong cache attributes:
+
+		err = pci_reset_function_locked(pdev);
+		if (err)
+			return dev_err_probe(&pdev->dev, err,
+					     "VF reset failed\n");
+
+In this case it would get 0 and continue probing. VFIO and sysfs resets
+take the same path.
+
+Once the FLR has actually been issued, should the quirk return an error
+other than -ENOTTY, such as -ETIMEDOUT? The core would then not retry
+with a method that ignores the erratum.
+
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-fcs-v8-0-ff94e9fd3421%40birger-koblitz.de
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217132558.2526772-1-claudiu.manoil%40nxp.com
