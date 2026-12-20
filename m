@@ -1,60 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797756080;
-	b=plBw+p+gJhcCtNGLcy89TAflhd1LrmdDbqdz4VUg5spUPKjfTAuLidG06TIcDWWAPNOT
-	 isl/OVsoJDz++8VpLpGaci70bEeoavPog1FtUutbfjGrhsfUtAHVwarOZ1A/GkJ8WUCVd
-	 hop8EapU51vEJ9H6N6BlmIFiH0apAGe90pibrQ3hdX733uJLs/ntAaRIlmr7UrpvzhsjW
-	 He2ARWSoWee8U5hr6N3VRX59OkaX5rZ+JJS55kChI6xF6hqF3FxmPKRKgB/ZlSoyAlvyQ
-	 FDBh2qZ0xwMBaw2XfHpDRO3qY/JEgbosPOWoJavjrOIfJUV8ux397lzIPkpNxNq3IhQ==
+	t=1797756372;
+	b=HqIgDZLQJ7RbuvI+TQDp7swdpA/kk7G1GrPLDVkfV7NdnBH8doMZ2HY/wUwDfCgEoVtv
+	 MLbWQlOLA/BpLM8yxnRLK4E9D46L1aecEcp92/B8i486H7onLxF/Gogh69ygY4EuV7Q8y
+	 HeVSfo86K4YjsLtPdh9ZgRvWKq7LmisUVcNbCNfuT4nEU191ajmVCRjDKI1MZ2DmH0G9V
+	 VFft2NsHz1nVeoPHiZMmeJktxi9mlRgmPDSEsI884u/IqmeqUWFXE64EdQQhXNiq6mYbf
+	 mDrBDkRwIqaC14ID2M0NoDTh6fUGqweqCM6umsT0Z3MjKsKFreQg28VaUyz90h5I9tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797756080;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oIcX65baq8cDfqdJg1dKuPTo8e4SqNr4VDXcf1dTvHw=;
-	b=jLZlFDbF4ExZ2EDbUf1HW6uk2cU74k+BfPfDij5WqGpHBeSd58iJwyCYFZtLfoJ2KH8Q
-	 Cn3v1zUqaAZIhtCBCWUMyPVpxrUMVI6VJj8MDR+p1QdjChlq3Lqy8cWudCmxESzovKBEV
-	 GFyQ/cBStUk9WmfSmXwZPO/ELounX8Ms9GOD6UDjkd7tyxmxiHVqRiI3Vi8z3YuwqJwyq
-	 GPkRArf4dCR/rIrz2Nwx9TbsdcmIq1JU89+jXPxuu/meYIpwiQumYwfW+MDk7KlbubzDF
-	 l9GjIQe0s6eHsYDOJXDm+kRkf882eSA4GcMhFDpLtokksBfypx4ze6aJL2KMenSfW9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797756372;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=oJcAjpmmuMdIr74LlCCS8tdMqSxvs5mqk1TjT/1UGZs=;
+	b=RbK3V/yDCezmNaAg0KFEzMGGEtJFhiu/KfkoCPMHS6iDNMbddvCM4RIaIEj/jdo3rsIh
+	 jgnOQiJUI/HDsvBmdGxoRFythiIrH1F9FaWQ+ECBdbwyrgEr41AVE6sVuZdns06GewkT3
+	 z2/Mjb1inx3hAoLmvmTjzdGv4tKLAhvYgT+PO99m4Hhd6mmXaqiUqZsAAvfyiFFdJMTOW
+	 EW+o1xfuv6dBswT+l3dwErL2Myt6WiLGdGKh12S9YF2kJuw3RHd3ED9ZyxUOgN0JMowFh
+	 Qb2sQ0P+O4HxppZokVveVxkmsOUPXqq7KYBnr7tKijoL6oL34XVjWQTP4hMbljHvndQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RHZmvWxn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=h9ATxvd4;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F135E606A325
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 08:41:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4C76606A31A;
+	Sun, 20 Dec 2026 08:46:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4C76606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RHZmvWxn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E68D31F000D9;
-	Sun, 20 Dec 2026 08:41:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797756079;
-	bh=oIcX65baq8cDfqdJg1dKuPTo8e4SqNr4VDXcf1dTvHw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RHZmvWxn/1GUj3HbM6Q37f+Ro10RGN95S4oxm4U4qaNfyZGvMFl8QzXyPIwyd50Sc
-	 yMAa+/6BF8zErCThQ9n3U2mPtnkolNBVLUlLSoDIQzyrGBqrooq9nsGrQ70efp0Aoy
-	 GuOcrwxN0FW9SLmcjklJKalU9vuVV0+PcJzWkoXy/pdjnMptnC9aSBuAvgavGWfIU2
-	 PHJYKNNr1s+LMmaouCJw2uAiIVGmlP33Gi+te1MjpjMwjXK9LGySZZs7YJ4HFtr2lS
-	 ZSHK/dTgdnA/vcr0xv3t/CjCLdd6WDfymr8y5EP+cQrqwrgxwlbp6kc+75YB8YZYpU
-	 AQd0rcpYAaKyA==
-Subject: Re: [PATCH net] net/sched: act_ct: restore tc_at_ingress after
- defragmentation
-From: netdev-bot+sashiko@kernel.org
-To: z2ad0nam@gmail.com
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, netdev@vger.kernel.org, marcelo.leitner@gmail.com,
- paulb@mellanox.com, yossiku@mellanox.com
-Date: Sun, 20 Dec 2026 08:41:18 +0000
-Message-ID: <179775607848.3147.167475227040967877@kernel.org>
-In-Reply-To: <20261216082959.90885-1-z2ad0nam@gmail.com>
-References: <20261216082959.90885-1-z2ad0nam@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=h9ATxvd4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=oJ
+	cAjpmmuMdIr74LlCCS8tdMqSxvs5mqk1TjT/1UGZs=; b=h9ATxvd4IsrkWF6KrV
+	KKbhq0e4CmM2gegVOCUUl4SZKlw64j48EPn5utpCMP1n+v0mXYIWAIVIpmHvblBY
+	EuVE33+CTF4aWzW+566JZh1jBL74GXd5pBz9qO8K+0+waFkMCVpJU0XWUHUDjcwq
+	S5h6QgTHbWJP9TAn4i06JG4xE=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3X1WilSdrJvvoPg--.31267S2;
+	Sun, 20 Dec 2026 16:45:23 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: sgoutham@marvell.com,
+	rkannoth@marvell.com,
+	gakula@marvell.com,
+	sbhatta@marvell.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net v2] octeontx2-af: mcs: validate ctrlpktrule index, type, and ownership
+Date: Sun, 20 Dec 2026 16:45:20 +0800
+Message-ID: <20261220084520.82993-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179715750780.3136.4916792940106043374@kernel.org>
+References: <20261209100339.2310082-1-zihengw03@163.com> <179715750780.3136.4916792940106043374@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,198 +72,71 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3X1WilSdrJvvoPg--.31267S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWw1fZF4fKr1fuF48Xw4rAFb_yoW5Ww13p3
+	y0gayUKF43Jw4I9rn7AF4jqFyUurs7KFy7uw1Fqr9ru3W3ZryFqFW7KayjgrWDGr1ktrya
+	gFs2g34xXa1DZa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRzHqsUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gMygmsnlaNIeQAA3W
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Sun, Dec 13, 2026, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: High]
+> Do the new ownership and range checks stop one function from writing
+> another rule's registers here? In mcs_reg.h the DA_RANGE macros step 8
+> bytes per rule, but the MAX base is only 8 bytes after the MIN base:
+[...]
+> This makes DA_RANGE_MINX(1) the same address as DA_RANGE_MAXX(0).
+>
+> The COMBO macros (MIN 0x4080, MAX 0x4088, ET 0x4090) overlap in the same
+> way:
+[...]
+> The commit message says the old code allowed "overwriting another rule's
+> registers". For that to be fixed, does the per-rule stride also need to
+> change (for example 0x10 for DA_RANGE and 0x18 for COMBO, checked against
+> the hardware manual)?
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
+Thanks for the detailed catch.  The 8-byte stride in the mcs_reg.h macros
+for DA_RANGE_MINX/DA_RANGE_MAXX (0x4040/0x4048 + a * 0x8 and 0x5d8/0x5e0
+when mcs_blks > 1, plus TX 0x4be0/0x4be8 and 0x858/0x860) and
+COMBO_{MIN,MAX,ET}X (0x4080/0x4088/0x4090 + a * 0x8 and 0x648/0x650/0x658,
+plus TX 0x4c20/0x4c28/0x4c30 and 0x8c8/0x8d0/0x8d8) is indeed a
+pre-existing macro overlap.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+v2 intentionally leaves mcs_reg.h untouched for two reasons:
 
-- [High] net/sched: act_ct: missing nf_skip_egress restore breaks
-  skb_at_tc_egress()
+1. This patch specifically targets the software validation and mailbox
+   race bugs in mcs.c and mcs_rvu_if.c: uninitialized offset on unknown
+   rule_type, allocation spillover across rule types, out-of-bounds
+   ctrlpktrule2pf_map[] accesses, ignored mcs_free_rsrc() errors,
+   rule_idx underflow and BIT_ULL(rule_idx) shift UB, cross-PF ownership
+   bypass, shared BAR4 double-fetch / in-place writes, and missing
+   rvu->rsrc_lock serialization on writes.  With v2 applied, out-of-bounds
+   and underflowed MMIO accesses are blocked across all five rule types,
+   and per-function isolation holds for ETH (ETYPE_CFGX), DA (DAX), and
+   MAC rules.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch only
-  partly handles it, and the commit message claims more than the patch…
+2. Fixing the DA_RANGE and COMBO register strides in mcs_reg.h requires
+   verifying the exact CN10K-B and CNF10K-B register map against Marvell
+   hardware documentation and testing on real hardware.  Guessing a
+   0x10/0x18 stride without hardware confirmation risks breaking valid
+   register offsets in a -net / stable bugfix, so that should be
+   handled in a separate patch by the Marvell maintainers or with
+   hardware verification.
 
---
+> [Severity: High]
+> This isn't a bug introduced by this patch, but the pattern fixed here
+> still exists in rvu_mbox_handler_mcs_free_resources() in mcs_rvu_if.c:
+[...]
+> Since this patch is tagged for stable as MCS mailbox hardening, should
+> these paths be covered too?
 
-net/sched: act_ct: restore tc_at_ingress after defragmentation
+Those issues in rvu_mbox_handler_mcs_free_resources() and the other
+general MCS resource handlers (flow_ids, secy, sc, sa) are separate
+pre-existing bugs that were intentionally left out of scope to keep this
+stable fix focused on the ctrlpktrule alloc/free/write path.  They can
+be addressed in a separate follow-up patch.
 
-This patch saves skb->tc_at_ingress before tcf_ct_handle_fragments()
-calls nf_ct_handle_fragments(), and restores it together with the tc
-control block. This fixes a use-after-free. The trigger is a datagram
-whose first fragment was queued at tc ingress and which is completed at
-clsact egress, so a later mirred redirect takes the ingress path.
+Thanks,
+Ziheng Wei
 
-> diff --git a/net/sched/act_ct.c b/net/sched/act_ct.c
-> index 7602733d7f6b3..96df055d80e11 100644
-> --- a/net/sched/act_ct.c
-> +++ b/net/sched/act_ct.c
-
-[ ... ]
-
-> @@ -873,12 +874,14 @@ static int tcf_ct_handle_fragments(struct net *net, struct sk_buff *skb,
->  		return 0;
->  
->  	cb = *tc_skb_cb(skb);
-> +	at_ingress = skb_at_tc_ingress(skb);
->  	err = nf_ct_handle_fragments(net, skb, zone, family, &proto, &cb.mru);
->  	if (err)
->  		return err;
->  
->  	*defrag = true;
->  	*tc_skb_cb(skb) = cb;
-> +	skb->tc_at_ingress = at_ingress;
-
-[Severity: High]
-Does restoring tc_at_ingress alone leave the skb in a state that
-skb_at_tc_egress() misreads?
-
-skb_at_tc_egress() is:
-
-    return skb->nf_skip_egress && !skb_at_tc_ingress(skb);
-
-nf_skip_egress is also in the headers group. skb_morph() in
-inet_frag_reasm_prepare() copies it from the first fragment, just like
-tc_at_ingress. __netif_receive_skb_core() sets it around
-sch_handle_ingress(), and __dev_queue_xmit() sets it around
-sch_handle_egress(). A head queued by act_ct at clsact ingress
-therefore carries tc_at_ingress = 1 and nf_skip_egress = 1.
-
-act_ct can also run in a sch_red qevent block. tcf_qevent_init() binds
-a shared block, and is_ingress_or_clsact() returns true for any shared
-block, so tcf_ct_init() accepts it. In that case act_ct runs from
-red_enqueue() via tcf_qevent_handle(). By then __dev_queue_xmit() has
-already cleared nf_skip_egress and left the netdev_xmit_skip_txqueue()
-save/restore window, so both bits are 0.
-
-Suppose the head was queued at clsact ingress and the last fragment
-completes the datagram in red_enqueue(). Before this patch both bits
-came back as 1 and skb_at_tc_egress() was false. With this patch
-tc_at_ingress is put back to 0 but nf_skip_egress stays 1. So
-skb_at_tc_egress() now returns true inside red_enqueue().
-
-A skbedit queue_mapping action later in the same qevent block then
-does:
-
-    if (skb_at_tc_egress(skb))
-        netdev_xmit_skip_txqueue(true);
-
-This happens outside any save/restore. __dev_queue_xmit() saves the
-previous value and writes it back after sch_handle_egress(). Wouldn't
-the stale true then stay latched in softnet_data.xmit.skip_txqueue (or
-current->net_xmit on PREEMPT_RT)? A __dev_queue_xmit() nested inside
-an outer sch_handle_egress(), for example via mirred, would hand it
-back to the outer call. The outer call would then skip
-netdev_core_pick_tx() and use whatever skb->queue_mapping the outer
-packet has.
-
-Separately, and not new with this patch, nf_skip_egress itself is left
-at the first fragment's value.
-
-If it stays 1 after red_enqueue() and the skb reaches
-__dev_queue_xmit() again, nf_hook_egress() returns early and the
-nftables netdev egress chains are skipped. A mirred egress redirect or
-a tunnel xmit would get there.
-
-The opposite direction is also possible. The head can be queued with
-nf_skip_egress = 0 by red_enqueue(), netfilter PREROUTING or OVS. All
-of these use the same IP_DEFRAG_CONNTRACK_IN + zone user for IPv4. If
-the datagram is then completed at clsact egress, the bit is cleared.
-skb_at_tc_egress() is then false for the rest of the egress hook, and
-a mirred redirect runs the target's nf_hook_egress() again.
-
-Should tcf_ct_handle_fragments() save and restore nf_skip_egress
-together with tc_at_ingress under CONFIG_NET_EGRESS? Or would it be
-cleaner to restore all of the tc/xgress-owned bits as a unit? That way
-skb_at_tc_ingress() and skb_at_tc_egress() stay consistent with the
-hook that is actually running.
-
-Setting this up needs CAP_NET_ADMIN, but once it is configured the
-fragments can come from any remote peer.
-
-[Severity: High]
-This isn't a bug introduced by this patch, but is tc_at_ingress the only
-state inherited from the first fragment that matters here?
-
-When a non-first fragment completes the datagram,
-inet_frag_reasm_prepare() does:
-
-    skb_morph(skb, head);
-
-The skb returned here then also has the first fragment's data buffer and
-headroom. It also has that fragment's mac and network header offsets,
-mac_len, and the rest of the header group (tc_depth, mark, priority,
-tstamp, ...).
-
-After that, inet_frag_reasm_finish() leaves data at the first fragment's
-network header:
-
-    skb_push(head, head->data - skb_network_header(head));
-
-tcf_ct_act() computes nh_ofs from the completing fragment before defrag.
-It pushes the same value back afterwards:
-
-    nh_ofs = skb_network_offset(skb);
-    skb_pull_rcsum(skb, nh_ofs);
-    err = tcf_ct_handle_fragments(net, skb, family, p->zone, &defrag,
-                                  &skb_is_ours);
-    ...
-out_push:
-    skb_push_rcsum(skb, nh_ofs);
-
-The ip_defrag() queue key is made of these fields:
-
-    saddr, daddr, user (IP_DEFRAG_CONNTRACK_IN + zone), vif, id, protocol
-
-vif is 0 unless an L3 master device is involved. So fragments that act_ct
-sees on different hooks, or on different devices in the same zone, end up
-in the same reassembly queue.
-
-What happens if the first fragment has less headroom than nh_ofs? Can
-skb_push_rcsum() move data below skb->head and hit skb_under_panic()?
-
-A locally generated fragment from raw_send_hdrinc() reserves only
-LL_RESERVED_SPACE(dev), which is 16 bytes for Ethernet:
-
-    hlen = LL_RESERVED_SPACE(rt->dst.dev);
-    ...
-    skb_reserve(skb, hlen);
-
-Suppose the completing fragment passes act_ct in the same zone on the
-egress of a device whose L2 header is longer than 16 bytes. Examples are a
-GRE device with header_ops, or a VLAN device without tag offload and with
-reorder_hdr off. nh_ofs would then be larger than the headroom available.
-
-If there is enough headroom, the pushed bytes are whatever the first
-fragment left there, not the header the egress path built.
-
-Take the case this patch fixes: head queued at tc ingress, datagram
-completed at clsact egress. Would the pushed bytes be the ingress frame's
-Ethernet header, with our own MAC as the destination? For locally built
-buffers, would they be uninitialised headroom?
-
-The frame would then be transmitted, refragmented or mirred with stale L2
-bytes. In the reverse direction (head queued at egress, datagram completed
-at ingress), mac_len and mac_header come from the egress-side skb.
-
-The commit message says:
-
-    With this patch the reproducer shows no KASAN report, and the
-    reassembled packet is cloned and redirected as it is when both
-    fragments go through the egress hook.
-
-Is this accurate beyond the mirred clone decision? The L2 layout of the
-reassembled packet still seems to come from the first fragment.
-
-Triggering this needs CAP_NET_ADMIN and CAP_NET_RAW over the netns, the
-same requirement as for the use-after-free fixed here.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216082959.90885-1-z2ad0nam%40gmail.com
