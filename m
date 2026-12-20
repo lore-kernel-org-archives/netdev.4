@@ -1,63 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797746962;
-	b=mdlK78HDD4P1Dyj8Ve623BFk6PsUyzPttZmzBRCpbA/0VUXEehbtRuysHRCJ4sXaKdwV
-	 /XxAipl+NIM98PDUf5ERTev+w5VONEfPY3hxoBgc9JeFz4UkrTIcdRhgr/ykv/iKJkvFq
-	 ABjNe1WzV7rmeJP3Iv/EiJbgpYm0uUzUFvlNTZ5ez2qXjBg56KAqQTwuAudtNO/Kr9s9U
-	 kD6L7afqxAyucn19ai3fsvgt379Rs1MEECKvWe54WFmQzSTqPY3jjPYcFedvCac96WMn3
-	 yh2O/ILKGdEM7DRVVxLTiQ2C7BTuZ65ly9SzZsJ4En3BBjDxNJdSo0P9ph1ED/2Uudw==
+	t=1797747290;
+	b=L/XWn3leDywAv+4aFEhL9Urbnku+jVWskuxPZafAeN+wx02K4cAkErf4lIoK6Bk+lkMz
+	 2SlWjkmt8T4vAEIz30OPflGakdBL+ERFdkyE8UHTEASSrqZNvTpvdxqz7nB7iwPs+a8+2
+	 PNNNmZPZDjauCZxWXuCIUConf3OnwqvLVqMg/kkUoAwp96azU031AkAA+Ss1qq3+ASCb0
+	 xoziUckI0oh3+0rMOFbqLtEb/WqdpdTK/uGCMIsQC2d5xG35b0hctk2ORjTO8vqPlL5Bf
+	 L39dSOKuuGSZKdrVaGeUQsR0Lmj5RMtPguNymM7b2KGt2dEb1csRK1yMbIL931j/Dqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797746962;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=AH8gCCL2QvUqzUDOYKQBLxWZ7azFEkGJs7YGgxIAeYM=;
-	b=sYXjfX0EPI1Th7LXnU80LUHuusTlF3VwpRmP5M/41iLEWmCyLq4nVAfDm21PvMpksdK5
-	 3W+rIYvZpagCacaniWob0FiEiI5gw5JTMIHSY+mp2hs5Agc+7g8oyLbUGXl+zM2wvFCX8
-	 rXrhAKsmfP4KaM17gazd1InO7fbAMQfVwxUrHidxCuW7QFSAUkvTpHylTCc5vIxVGIDWQ
-	 xOkTotYH28696CTl4d8RIz2YK9FyXayotfRjPFsXwnSYhZK0TNGBO+4L7iz23KV/zD+Ad
-	 hPW154bFEdU631kpGSw0ZVSk9Yyghwar+G6eF07d9uukMmj7Pu60m1WUA3mcQ3bgPPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797747290;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	b=qwW1M/i6Mh+fL9IdN2AnT3tI/JoNw06LSi5NL2CciBt87FU2/kGTgfLYScWLNru/LMDb
+	 23nVFIQqLfegs74c2RtGW1xeoD5U/glB1XuBV1bKl5mPPOu3LbfPiHZ0oObIfAgPkCqK0
+	 a+r2K+onKoWHnoR332qZywjVkvOxJkg7TANlevx8swJDaJ/NWEUbMtvUuNLaLx7tHLPnP
+	 uusdYuf1o5Suth5Q8aMTTf/ZNRO7sTAq6xF0ft7gi9wMDJJgGLJmkmFfJQcJU1zEk1YBL
+	 L5Y0R8nMVOjW6WCeD3/UWWQXHcAMSyWWyvEUhVE9cReiJ3e7oEbDSRcj5ZF2llM792Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=VjRaIZZJ;
-	arc=none smtp.remote-ip=115.124.28.218
-Received: from out28-218.mail.aliyun.com (out28-218.mail.aliyun.com [115.124.28.218])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgLNo3nT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CD65606A332;
-	Sun, 20 Dec 2026 06:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CD65606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C64A1606A31A;
+	Sun, 20 Dec 2026 06:14:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=VjRaIZZJ
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797746958; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=AH8gCCL2QvUqzUDOYKQBLxWZ7azFEkGJs7YGgxIAeYM=;
-	b=VjRaIZZJw0N9ihtH4BwJ321GVA1d757hfw43hB2t+UJagmmDSYV74QBWMnLiuowy7TCipV7eC5qAZGTWkhCFzLJkvfmA6qRlD2WgFebO/ALi576iAcOEHGurZy1+Hud6bdnzYiIYOUuVXD7sPYtOddMvXgmc459fjlj0bEv/eec=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08092026|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0102345-0.00283732-0.986928;FP=10114475682617101889|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=11;RT=11;SR=0;TI=SMTPD_---.kS1-9hB_1797746957;
-Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kS1-9hB_1797746957 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Sun, 20 Dec 2026 14:09:18 +0800
-From: Liu Chao <liuc63@xiaopeng.com>
-To: Ion Badulescu <ionut@badula.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Liu Chao <liuc63@xiaopeng.com>,
-	Lin Qiaojie <linqj@xiaopeng.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: starfire: reject receive descriptors with an out of range entry
-Date: Sun, 20 Dec 2026 14:09:17 +0800
-Message-ID: <20261220060917.1694293-1-liuc63@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgLNo3nT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C54711F000D9;
+	Sun, 20 Dec 2026 06:14:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797747290;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=UgLNo3nTXQngroq8G5XwmE2qSS4AGK20i0udDnTIBEUyPXKJ854FMiBjd3A4gID2j
+	 HL7KDgmv5szb9PEFtjVvDe/UT4GxmoOlljxqBv6mfNVFPF+0ehhjZa9fGWDiVjr9EO
+	 es89cOzOC0/SaszAU3VT2qU5a9WwYpetV6bDUUIwKydGNfXH8pxUWcsBOCwaf4gM2z
+	 TLtdSuZwOxWk7oGcOJiwjYf0uLGV9fB47tiA97ElYU88gaYmq77B69R/OxJhPpiwzH
+	 jAwh+FFaGL8Wsv7hL19sYy5hfACEsp7/WRLf5PElzYnjQLES8LS0scZgIn0SJBS6s+
+	 9EYxMGKWWO6Xg==
+From: netdev-bot+sinfo@kernel.org
+To: Liu Chao <liuc63@xiaopeng.com>
+Cc: David Dillow <dave@thedillows.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Lin Qiaojie <linqj@xiaopeng.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net] net: typhoon: validate the receive descriptors before
+ using them
+Date: Sun, 20 Dec 2026 06:14:49 +0000
+Message-ID: <179774728932.382735.11154713627822901180@kernel.org>
+In-Reply-To: <20261220060905.1692872-1-liuc63@xiaopeng.com>
+References: <20261220060905.1692872-1-liuc63@xiaopeng.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,45 +65,30 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-__netdev_rx() takes the buffer index from the completion descriptor the
-device wrote:
+Hi!
 
-	entry = (desc_status >> 16) & 0x7ff;
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-which spans 2048 values, while rx_info[] has only RX_RING_SIZE (256)
-entries.  The index is then used to read rx_info[entry].skb and
-.mapping, so a descriptor with the upper bits set makes the driver
-dereference whatever follows the array as an skb and hand it to the
-network stack.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Drop the descriptors whose index does not describe a ring entry, in the
-same way as the other error cases in this loop.
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
----
- drivers/net/ethernet/adaptec/starfire.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-diff --git a/drivers/net/ethernet/adaptec/starfire.c b/drivers/net/ethernet/adaptec/starfire.c
-index f1109d90e1fc..4145c80e697e 100644
---- a/drivers/net/ethernet/adaptec/starfire.c
-+++ b/drivers/net/ethernet/adaptec/starfire.c
-@@ -1450,6 +1450,10 @@ static int __netdev_rx(struct net_device *dev, int *quota)
- 
- 		pkt_len = desc_status;	/* Implicitly Truncate */
- 		entry = (desc_status >> 16) & 0x7ff;
-+		if (entry >= RX_RING_SIZE) {
-+			dev->stats.rx_errors++;
-+			goto next_rx;
-+		}
- 
- 		if (debug > 4)
- 			printk(KERN_DEBUG "  netdev_rx() normal Rx pkt length %d, quota %d.\n", pkt_len, *quota);
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.50.1
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
