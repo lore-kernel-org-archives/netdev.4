@@ -1,59 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797785315;
-	b=NUir0gjv+pPvNkBZ/hODWTTBkQlHhffVTBnXIo5gNxWIrWYGf73u28gp4ujOLfeCumY6
-	 PX6uuI0Hgbmd6Tx7f9eT59v5uGBO9wef/9OH4g4GDuj95ZVu18d6nqbEsj6AcJQjNwq3n
-	 NNqC6N3v1S4/SlRNvqR6hiGk19MeFlmRtHbEfUQ+c/0Om9I60SAkBp5V6aJlB4CwzpNZW
-	 kgECJpQrHBbZ6gqGse7vP2pvmgU8/UabKq5QROMBDiF9YWMMx2EPiZdobEszaPmefJt/9
-	 Z3ekvtfZ9f3Yfv3EoIwOPRENjW4a3+nTMayI5nZRVq4a8s00S6U8pHmbpm4M+Bt/u5Q==
+	t=1797785466;
+	b=MmyPps2Thc+mDgzkARfqrRYfhvy08bp6Q8ZkeoNSmjVAO95kSchKyIfzQxvKtDbGQmac
+	 KxaeoRqC4+rIKD08c3M9JJfJfeS4xpW8lFq+utnz5EeyYL5y/D5zaexTHwgoosu5M6PEk
+	 xVrN03PHiiRMNOXuUersNGNM7dV8KXhbyaTzDwQL44/XQ/MswnkgwUkHlD4kcPS0lh5vS
+	 4FDfkSsQm0LBD0GDDvOyPQVGovs96N183b7dxxb3dRY2bL7oWunB1ZmOcWpwae2UJFUKX
+	 fQgYSaUMQurBvcUROvgzCWiFTV6o0aMNdacI9a+n5SFhgfk6GLPxsWTPMNjqB0a4nDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785315;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=7u9rJtYyUGBPmIw+HS35/5Ob3FA38BdhC6MDfGKwhiM=;
-	b=SyQlfT4C9IjDsIRj1yyKLCDYQWRO8+Mf7bf9jJzeEh+DCblB4QvbLx1nbsihw5C3Mfsx
-	 vJjop4h+86p7c4kOZBqkikbqs9GDmqKpn+PG4qfTeNDYZ26OORsJrNnmJ/iJ4hseFa9cP
-	 nw1mAfYHERofiFA2Ht6rN8S+H2QUwwum/WKq4QnVl+6p6eswRtn8ECLJph038EBvDDF0X
-	 LAuYBD+WSUhTIhM0GNsf6M6l0h1BMjGh3kpvupPmqrl3IAfd3gmwwe3tjaM40ImV/ZljN
-	 1h2GuqGIrLP1meZh0OELrD0baOFGQi0X0LuKynx5R/hT7t7SlX00pVJWfxWpbu0Da8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785466;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
+	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=EfVWmciSOVGecEZDR5hBZ9Va2yrcfbJn353UpJjkOHU=;
+	b=028yMUMwZS3K4mOcH7E6fd+Qch3rv4rjxvqQz435/ywK7cPd+32hEXpeSruTffbjvBlI
+	 FmpzEdhu+F4nJ01WUWwlaQUmPxDspXT1hY8iWZZbN2pp0vWY+GAd8CKgGEKkatwFIBd5o
+	 KlU3MoKv+qE54+YKKW3EuBPdYhLWix2KC/K+TMzAy6W2dzdXo2+d69xCfWX2v5SPk4amf
+	 zpjSEBIGJ9y64vmfWGT0waic3DqPJMIpiT3ecgDmT1A0ftyoQFNlII2yRex1mrRK2NShk
+	 g/aSCX82CaO+K/BVXLIYHLk52UuJrANXaUbJkfIX1u8Gz/vPc8OlyF6hYORurCeVMKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDiEcRKF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=birger-koblitz.de;
+	spf=pass smtp.mailfrom=birger-koblitz.de;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Ikg9dVzB;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Ikg9dVzB;
+	arc=none smtp.remote-ip=23.88.97.239
+Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F08C6606A31A;
-	Sun, 20 Dec 2026 16:48:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A0C0606A31A;
+	Sun, 20 Dec 2026 16:51:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A0C0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDiEcRKF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 553641F000D9;
-	Sun, 20 Dec 2026 16:48:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797785314;
-	bh=7u9rJtYyUGBPmIw+HS35/5Ob3FA38BdhC6MDfGKwhiM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kDiEcRKFaVXhN6roWaqmoxQhyvmTomzi+G1q51rHZbOiUfTa5yUlcQci04bQOFZb4
-	 O/4Do2xHvfM9aPPMviAwAAal/G75OOKqsvxjR4Y5as5fdXHlpR7tSde7pJIaCAfIqP
-	 DQ4SwJSLvQi4loCRwArY9ZSjJZZYWceKmrbyAVs1CYKcpoWPZki6ZIfPtdFHmFq+wA
-	 HjQvYlLd2MwP/s9SHcd7pzHKmbfjxHKNrXXEuIsYKSio/8xqquaOYCS39YV17jq3Xh
-	 OfhZePEeXxDbHxva1eh/DQHpNqalwnPcvmXptaP9//m6RdpHyAljt/bhWb/DBKER91
-	 XNnhvY+szpnNA==
-Subject:
- Re: [PATCH] nfc: hci: report driver failures to the NFC core from a work item
-From: netdev-bot+sashiko@kernel.org
-To: sashal@kernel.org
-Cc: david@ixit.cz, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org
-Date: Sun, 20 Dec 2026 16:48:33 +0000
-Message-ID: <179778531384.3147.14816343748499465403@kernel.org>
-In-Reply-To: <20261216155355.896552-1-sashal@kernel.org>
-References: <20261216155355.896552-1-sashal@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Ikg9dVzB;
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Ikg9dVzB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1797785457;
+	bh=fr4eUufJH1tY0Dzf/vS6aA6vkvMUeQGt8ew6Ha2I3ks=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Ikg9dVzBjNnQ4fQ10+elpqizRY2KitBF2kHXAEWkuSkFRwMsV1+QvPDQQwjpjdjgw
+	 noS7AaS+c+c+HEkSmwebF3ChYG0JmOIQuc4GYj/TZqcqpyceZNRaFieQlf05jB/MH8
+	 oZ+KMd5g3vzEKp/gfW0STQjRlyWNworh7YQlQGU2QFOhCA2kBsO18Cog313MJEY5qu
+	 v0/A1Bf1ALp2XiK2U0G+Hrs0zWJ/tYk6iCzRHGiY0OtLARAFZEddY+rlMO6dF6EjLT
+	 Bgazrrhif63lnjQtFHtoNPLxo3tbL483JUyuF11cqp4GWvA/zMyik2lMjOReD6ff3w
+	 C0Scz19befNrg==
+Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
+	id ECEBB48FCA; Sun, 20 Dec 2026 16:50:57 +0000 (UTC)
+X-Spam-Level: 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1797785457;
+	bh=fr4eUufJH1tY0Dzf/vS6aA6vkvMUeQGt8ew6Ha2I3ks=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Ikg9dVzBjNnQ4fQ10+elpqizRY2KitBF2kHXAEWkuSkFRwMsV1+QvPDQQwjpjdjgw
+	 noS7AaS+c+c+HEkSmwebF3ChYG0JmOIQuc4GYj/TZqcqpyceZNRaFieQlf05jB/MH8
+	 oZ+KMd5g3vzEKp/gfW0STQjRlyWNworh7YQlQGU2QFOhCA2kBsO18Cog313MJEY5qu
+	 v0/A1Bf1ALp2XiK2U0G+Hrs0zWJ/tYk6iCzRHGiY0OtLARAFZEddY+rlMO6dF6EjLT
+	 Bgazrrhif63lnjQtFHtoNPLxo3tbL483JUyuF11cqp4GWvA/zMyik2lMjOReD6ff3w
+	 C0Scz19befNrg==
+Received: from [IPV6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb] (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
+	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 1B64B48E25;
+	Sun, 20 Dec 2026 16:50:57 +0000 (UTC)
+Message-ID: <f2b15206-3e24-4337-bb96-09cc40676078@birger-koblitz.de>
+Date: Sun, 20 Dec 2026 17:50:44 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,139 +73,50 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v8 0/2] net: usb: ax88179: Support NETIF_F_RXFCS
+ and NETIF_F_RXALL on AX88179A
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
+ linux-usb@vger.kernel.org, Benjamin Larsson <benjamin.larsson@genexis.eu>
+References: <20261217-fcs-v8-0-ff94e9fd3421@birger-koblitz.de>
+ <20261220082831.57b7f2f8@kernel.org>
+From: Birger Koblitz <mail@birger-koblitz.de>
+Content-Language: en-US
+In-Reply-To: <20261220082831.57b7f2f8@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi Jakub,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+thanks for looking into this in person!
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On 20/12/2026 5:28 pm, Jakub Kicinski wrote:
+> On Thu, 17 Dec 2026 13:51:55 +0100 Birger Koblitz wrote:
+>> The AX88179A-Chip family supports reception of the FCS
+>> at the host. This is configured by enabling the AX_RX_CTL_DROPCRCERR
+>> flag in the USB-adapters RX-controls. For AX88279-based adapters,
+>> the flag has already been always set in order to receive
+>> complete frames, however, the FCS is not necessarily usable, as it
+>> is only part of the transferred up-to 8-byte padding area, and for
+>> some frame-lengths only 2 of the 4 bytes of the FCS are transferred
+>> to the host.
+> 
+> Looking quickly (trying to wrap up net-next PR for 7.5) - small races
+> remain and the spinlock type/consistency is new?
+Indeed, in theory, this would be it. But...
 
-- [Medium] The patch defers nfc_driver_failure() to failure_work, and
-  nothing ties the deferred failure to the poll it came from.
+> > Earlier bot raised using ndo_set_rx_mode_async, maybe that'd be a
+> worthwhile refactor avoiding all these locking problems completely?
+> 
+Yes, that is probably the much smarter solution, but I followed the AI 
+into this rabbit hole here. I believed it was suggesting this, until it 
+didn't anymore.. I will refactor it this way and resubmit for the next 
+round.
 
---
+> Either way, not enough confidence to make 7.5, sorry
+Me neither ;-)
 
-nfc: hci: report driver failures to the NFC core from a work item
-
-This patch moves the nfc_driver_failure() call in nfc_hci_failure() into a
-new failure_work item, so nfc_targets_found() no longer runs with
-msg_tx_mutex or the SHDLC state_mutex held. The work is skipped once the
-device is shutting down. It is cancelled in nfc_hci_unregister_device().
-
-> diff --git a/net/nfc/hci/core.c b/net/nfc/hci/core.c
-> index ba6f0310ffd7c..b1c22fa39b1e2 100644
-> --- a/net/nfc/hci/core.c
-> +++ b/net/nfc/hci/core.c
-> @@ -831,18 +831,25 @@ static int hci_se_io(struct nfc_dev *nfc_dev, u32 se_idx,
->  	return 0;
->  }
->  
-> +static void nfc_hci_failure_work(struct work_struct *work)
-> +{
-> +	struct nfc_hci_dev *hdev = container_of(work, struct nfc_hci_dev,
-> +						failure_work);
-> +
-> +	nfc_driver_failure(hdev->ndev, READ_ONCE(hdev->failure_err));
-> +}
-> +
->  static void nfc_hci_failure(struct nfc_hci_dev *hdev, int err)
->  {
->  	mutex_lock(&hdev->msg_tx_mutex);
->  
-> -	if (hdev->cmd_pending_msg == NULL) {
-> -		nfc_driver_failure(hdev->ndev, err);
-> -		goto exit;
-> +	if (hdev->cmd_pending_msg) {
-> +		__nfc_hci_cmd_completion(hdev, err, NULL);
-> +	} else if (!hdev->shutting_down) {
-> +		WRITE_ONCE(hdev->failure_err, err);
-> +		schedule_work(&hdev->failure_work);
->  	}
-
-[Severity: Medium]
-Can a deferred failure end a later poll that it doesn't belong to?
-
-Nothing records which poll or power session the queued failure came from.
-failure_work is only cancelled in nfc_hci_unregister_device().
-hci_stop_poll(), hci_start_poll() and hci_dev_down() don't cancel or flush
-it. When the work runs, the only check is dev->polling:
-
-net/nfc/core.c:nfc_targets_found() {
-    ...
-	device_lock(&dev->dev);
-
-	if (dev->polling == false) {
-		device_unlock(&dev->dev);
-		return 0;
-	}
-
-	dev->polling = false;
-    ...
-}
-
-The window seems to open in the very case this patch fixes. Suppose
-nfc_stop_poll() holds device_lock when the failure is raised:
-
-msg_rx_work                        netlink
-                                   nfc_stop_poll()
-                                     device_lock()
-nfc_hci_failure()
-  schedule_work(failure_work)
-failure_work
-  nfc_driver_failure()
-    nfc_targets_found()
-      device_lock() <blocks>
-                                     dev->polling = false
-                                     device_unlock()
-                                   nfc_start_poll()
-                                     device_lock()
-                                     hci_start_poll()
-                                       EVT_READER_REQUESTED
-                                     dev->polling = true
-                                     device_unlock()
-      dev->polling = false
-      TARGETS_FOUND, 0 targets
-
-The mutex allows lock stealing, so nfc_start_poll() can take device_lock
-before the woken worker does.
-
-The same thing can happen in two other ways:
-
-- A failure queued while idle wins the race against start_poll. Examples
-  are the default case in nfc_hci_event_received() and a failed target
-  discovery.
-- An SHDLC failure from llc_shdlc_sm_work() is queued before a
-  dev_down/dev_up cycle.
-
-Before this patch, a failure raised while idle saw polling == false and did
-nothing. There was already a smaller window between the HCI send in
-hci_start_poll() and device_unlock(). The deferral now lets failures from
-earlier polls or sessions apply too.
-
-In the stale case, userspace gets a zero-target NFC_EVENT_TARGETS_FOUND for
-a healthy poll. ops->stop_poll is never called, so the reader gate keeps
-polling. A later nfc_stop_poll() then fails here:
-
-net/nfc/core.c:nfc_stop_poll() {
-    ...
-	if (!dev->polling) {
-		rc = -EINVAL;
-		goto error;
-	}
-    ...
-}
-
-So EVT_END_OPERATION is never sent. The polling check in
-nfc_targets_found() also drops any EVT_TARGET_DISCOVERED that arrives in
-this state, even though the chip has activated the target.
-
-Should the queued failure be tied to the poll or power session it was
-raised for, so a stale one is ignored once that poll has ended?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216155355.896552-1-sashal%40kernel.org
+Birger
