@@ -1,61 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797742436;
-	b=alKfsAYxmHbjCooQndSg3bnzp6w/Zk/JJmnqY/IequXbC2fRHJVyPzbBUGOqhU68Dm78
-	 W1sC1Oos6Cj3G/llWFkg6sUSZ2TF7hgtDdMqSLzpZQHxd4S1syY/r0PAnAqu/Nf00E1GY
-	 Grsee2rMkAuu/SJ5TmUKPx5iAUgmjplZJwVkfWB9Erc2UFz5acCFBxzDr76yCrHCmkbJ0
-	 VrhFHr8mQLovY7aN8+DEAsaOQaYm79Fna47cU42+XS3PaNFnidlRgUTp2rDOzhtfeI6xr
-	 GO7dGoLesRN3Wthhc6zdNUoix77dQTeG7snajlAXxxfGpmuk+h0B0dvLnWzVqKYOUmA==
+	t=1797743326;
+	b=kesj7rbe3ya3GxZNjg/npGmJvU4cVkh+fjvYhuTZrvtbk4XSehybUQxvUfFxjHkPt3jj
+	 Mlq7THDRmuTBmo1LW0Ji3uUNzTZ83u/of/U9vXc/vT9JWDhPXIiQheYiKrBE5DpbkdPTp
+	 eefwPSk08UrE8q1rxZRCQbbghT4ALGjHTdWStzE91yC5EOw9fTvV2Lpsol+YEmBJ6a8Hh
+	 r1WNRXtwjuNg4E443caP9oYTJYHuYuA0/h6xxyyq+WWj049VPr1Qn/zk53GyhJS0a71z0
+	 q2LXNNqwVVA/+14aknugzXYmYbCKsuvmMsChh4dRSfYANg6iIxag5j9dh9Bx2U2t9ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797742436;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797743326;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=wIatpANWACowaSFktY+uQBfZIYRvGhk3Xn5YudrmtVk=;
-	b=arj0awP9mSF7atD1rjMAbjhTI9uOkT3wA7Xr7DFVvucHqHRzZbntQd9omqzG9/v8mfc1
-	 qZA7aE3BziFxAWxgRY5SPbfp8TKFQFOtKUA4hhjg7UtFVTj5nK9DdSjrUxx/cO0oygQxF
-	 Xal+tHTl3W4PhpFAF5g61U6mFkBLl8nYa45JqVcm8C8z6QVYS63h9HWNEUNjgbeygRuSN
-	 EcwR08zWCjZOOOWCkQacevRd6AAFVDpqyICPwUpqntOdHs4IEbl0yQZkeGB3Lj9yML3+m
-	 c0KtaBz2A3b6d7Ct1i25Yz+usyNbcFsser5Ifd1ygiGuTMmMkrPI8sZ8Mrb5CplczHg==
+	bh=u5yTVrjGmtIWdIpKordAjwh8yfEz2APsnEZ0k2q+OvU=;
+	b=qRIUsN5m4luOnovHPH4ugt4QdPuHXopOP/8GH/vgXsfgxiSOtRc1+2mLp3kJwe9CFnEp
+	 kOj9w6aFvbSnzbGHA8R8Rfyiurn3PuGCRJ2ERO2sJiiuvrR/BpXwmXbS8FTUvKunJmNZL
+	 d8aDR8xr5HxjxTwaa/MkZvsnPr+cSuZuupQ/BQd9hkECfucLY7KfdBJ9Nx0mIy3ohqjJy
+	 11x34XQcXvkYOY2jw7g4G9kbJnQN96bqdh08wubA1U/s8LOzkazCrZnZKAW5M9G+F9j6f
+	 vqN+NwTbgXTOLDkJnt1Y1/WiNfhLbSu7izklJOoSSHG78aDUyhOy8186TMGV2NTFOUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaLir6WD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hfZiGiMc;
+	arc=none smtp.remote-ip=209.85.167.53
+Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03E42606A31A;
-	Sun, 20 Dec 2026 04:53:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BC01606A325
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 05:08:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BC01606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaLir6WD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7E301F000D9;
-	Sun, 20 Dec 2026 04:53:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797742435;
-	bh=wIatpANWACowaSFktY+uQBfZIYRvGhk3Xn5YudrmtVk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TaLir6WDg4DcqqeW5B66d4fFou7sB2i3HnH+EPT+lwH8qufqxCMrrv9/tdEknr34v
-	 KSd+FRsBwwbrxTYwNIMvjY7ejtApHop2QuEpQv0I+vUnGXAd3x5niWjA9+FsbnLZqp
-	 C6c0P+vgAdFNrGoIjtmCUWBu6c9B6m0wAtam/HmUl+5n46cvr5v1L9MI+72L0uOWpg
-	 ipr/87NoYHZnDpNbDlhgmzPvsyRjdxGdngjs145vSG+7lGudACH4AkC9727Kd9D5Ks
-	 VqkUGm1kMxL7IcV0LC+jkexmLJqYYjt/H/fkubvoueR/QChnJLVo9dwP14DsIJoJA5
-	 Nvidu4sIwrCrw==
-Subject: Re: [PATCH] rxrpc: Wake socket waiters when requeuing a contended
- call in recvmsg()
-From: netdev-bot+sashiko@kernel.org
-To: cod2643377464@163.com
-Cc: dhowells@redhat.com, marc.dionne@auristor.com, amatri@whu.edu.cn,
- chenjing@whu.edu.cn, cnacwu@whu.edu.cn, ruichao.liang@ntu.edu.sg,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, linux-afs@lists.infradead.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Sun, 20 Dec 2026 04:53:54 +0000
-Message-ID: <179774243432.3147.11291163392399822426@kernel.org>
-In-Reply-To: <20261216043618.1511-1-cod2643377464@163.com>
-References: <20261216043618.1511-1-cod2643377464@163.com>
-X-sashiko-severity: High
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hfZiGiMc
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c3a4128725so2213134e87.3
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 21:08:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797743324; x=1798348124; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=u5yTVrjGmtIWdIpKordAjwh8yfEz2APsnEZ0k2q+OvU=;
+        b=hfZiGiMc46qL0yUw4KvnAQ0Fs3WkyOriF99e93QzgCXk6zpNWg9lUiVXlVkkTAP5bg
+         9RRVw/feONX/Vm7fRmnwyGqwBHboEUvlh5iSUHvjCF2JZGvsjcFk9uxrxfLz8jSikQeq
+         ybEjsNchIUmkHHssswUtrpMKpU2kcWhHDg2RDhDXhtmUeAhOVsG40IM8khgCwcTQE++S
+         cSsXBG1zlrMAhLjr229yEq+cMYyg4pWL7FcG4GBN/CtO92XsEx8zZyjazJB63LUy/2Hi
+         cpYsY/XMr954pOVy5V1MN5NPYmA8BfHMVjZQMx9VcgfFA4cPneAp5lDPK/KzrmzbJZFa
+         QE8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797743324; x=1798348124;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=u5yTVrjGmtIWdIpKordAjwh8yfEz2APsnEZ0k2q+OvU=;
+        b=VqKdOF+dNtOqL+K/xkC4B7QT9ghOlpYssRCo5k7LhamhW0Ju4qA44zJpMLpKrCrSo/
+         FUYRZAjdqFejFb2ZpA9nx7ilM8c0bF91Ccfh+Q83yG6L2s/gV+25Ii7voG5gRL8LAHrI
+         Nb1fa7g7y8kOAJjON99fk0NLs6LPHTx9cKfejs7zDhi+0QfiLybIYytJSvwgG93E1u6m
+         nErgLsQNAI3GIPtVq+/zZhE9iDfEkyTm394Je0xmzthUevUcYOCYGWrQacGsULyDirzW
+         CHN8mmqHDpTPTiISNm5UkuhC3FEwsDCp8BCr/hnhfa1lDC0x83MzZW/2XMCyEkWlwxI8
+         UfZQ==
+X-Gm-Message-State: AB4q+uFvx7RC9IetobybRj3JTzm5AIjgDVOGHWIzvkfkIxiYD1BKcDot
+	VfcyDU3tpjkEah6SjEU/saORXNe8QOW5gjT/sgIZam1FkeE2HrdRSkOL
+X-Gm-Gg: AZFdTZdeSx5lx3Ao4TCfPnGjpV2mSt6Fe6QHnuh66cwVXx1egT0HcAC+h/eUAi4hWOQ
+	EDA5VepFzDWvVTfatChT+Zo7Gm3igeNKyIaTuF9SJ/YbPW1Pdx7wWFnQna8j3YC3btzSrAxCHZM
+	bSHI7t/XXKA/c8n/M70LWOzsf2V9nFmhdiGLLcmKeGCrsyNhtnzJ1+CaxWtC3DIJX7euy+2gJzd
+	hNFlqWXhtl/IMxkQxxicrwYgNYdUb7iEdreVbpG/9UP4TFkFnnqvyWAcn4BQOkVGCL/TOctfcSo
+	H2pLl2V9wChToex4SchU5yaN4JpggrWdAm6tfiTbrTSRUetwwN2UfOhGs5yqjETJgC8sdqemovX
+	WqVzCBOjdEWFxW0FWA7cbl5blPQBGfAZHvrW02KiqIQzoYVKwqEOc9AgNymUPeDNi2HQ7LCgQOS
+	jTGRBef4cViS1VJpJzhQFs9DCnO+3Desqhb95wL9dgfJZtekfo+hMkM8vuWCDLcQ39ElFsbQ0wA
+	GcaI1oS31FSECdD13dov/FL9yUN4mIYByXZCmUZ/vt1oHZDrzE/BAw0UDldxVhwdPbwZRnYaeH7
+	UK+YZm+2RwCOE+LA/86Vy646f+6GCUVWfO7MjXcNPbAnOQ6bZL/xtOgSAjuAwhqujhaKuuSEsZT
+	Y
+X-Received: by 2002:a05:6512:124d:b0:5c3:9601:55fd with SMTP id 2adb3069b0e04-5c580a504bamr602619e87.41.1797743324195;
+        Sat, 19 Dec 2026 21:08:44 -0800 (PST)
+Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57ea1a7c5sm688532e87.74.2026.12.19.21.08.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 21:08:43 -0800 (PST)
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: netdev@vger.kernel.org
+Subject:
+ Re: [PATCH net-next v16 2/3] net: cortina: Add CS7542 CPU network datapath
+In-Reply-To: <sashiko-outbox-269207@kernel.org>
+References: <20261213-b4-cs7542-ethernet-v16-0-0cf059deb94b@gmail.com>
+ <20261213-b4-cs7542-ethernet-v16-2-0cf059deb94b@gmail.com>
+ <sashiko-outbox-269207@kernel.org>
+Date: Sun, 20 Dec 2026 08:04:54 +0300
+Message-ID: <179774309438.12.12927310064670094418@gmail.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,183 +102,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+> Can setting NI_CPUXRAM_PKT_DIS_MASK here block the subsequent
+> DMA_LSO_TXQ drain?
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 1
+I've changed the order locally. I disable CPUXRAM RX first, leave TX
+enabled while waiting for the queues to drain, then disable TX.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> Does dma_map_page() with DMA_FROM_DEVICE discard the zeroes written by
+> __GFP_ZERO on non-coherent ARMv7?
 
-- [High] The fix is incomplete: the MSG_PEEK branch of error_requeue_call
-  in rxrpc_recvmsg() (net/rxrpc/recvmsg.c) still loses the wakeup that…
-- [Medium] rxrpc: sk_data_ready() on MSG_DONTWAIT contention causes
-  EPOLLET spin
-- [Low] rxrpc: inaccurate Fixes trailer citing 2c28769a51de in commit
-  message
+Yes, I can't rely on those stores reaching RAM with DMA_FROM_DEVICE.
+I've switched the mappings and syncs to DMA_BIDIRECTIONAL and clear
+the used range before handing the buffer back to the device.
 
---
+> Can cs_ne_rx_poll() avoid calling ktime_get() on every packet in an
+> already-settled batch, as well as twice back-to-back when arming a new
+> rx_batch_due?
 
-rxrpc: Wake socket waiters when requeuing a contended call in recvmsg()
+Yes. The poll loop remembers when the snapshot has settled. Arming
+the deadline no longer immediately reads the clock again. On an
+ownership retry I reuse the retry deadline for the same snapshot.
 
-This patch makes rxrpc_recvmsg() call sk_data_ready() after releasing the
-socket lock when the error_requeue_call path has put a dequeued call back
-onto rx->recvmsg_q. The aim is to avoid losing wakeups for other readers
-and for poll() when call->user_mutex is contended.
+> Does calling napi_complete_done() on every 16 us settling break defeat
+> GRO and create an hrtimer storm at 1 Gbps?
 
-> diff --git a/net/rxrpc/recvmsg.c b/net/rxrpc/recvmsg.c
-> index 0c960f13b5fc4..51ee0363f3399 100644
-> --- a/net/rxrpc/recvmsg.c
-> +++ b/net/rxrpc/recvmsg.c
+I've reduced the number of waits. The current code processes a frame
+if the following descriptor is already CPU-owned, and waits at the
+tail when there is no such successor. This follows the vendor driver.
+I still need to establish the DMA completion guarantee and measure
+the effect on GRO. A positive-budget poll that makes no RX progress
+no longer takes the TX lock to reap completions.
 
-[ ... ]
+I also moved the pending lists next to rx_lock and now return up to
+eight buffers per pool under one lock acquisition. The Kconfig
+dependency is now ARM || COMPILE_TEST.
 
-> @@ -596,6 +597,7 @@ int rxrpc_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
->  			list_add(&call->recvmsg_link, &rx->recvmsg_q);
->  			rxrpc_see_call(call, rxrpc_call_see_recvmsg_requeue);
->  			spin_unlock_irq(&rx->recvmsg_lock);
-> +			requeued = true;
->  		} else if (list_is_first(&call->recvmsg_link, &rx->recvmsg_q)) {
->  			spin_unlock_irq(&rx->recvmsg_lock);
->  			rxrpc_put_call(call, rxrpc_call_see_recvmsg_requeue_first);
-
-[ ... ]
-
-> @@ -610,6 +612,8 @@ int rxrpc_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
->  	}
->  error_no_call:
->  	release_sock(&rx->sk);
-> +	if (requeued && !sock_flag(&rx->sk, SOCK_DEAD))
-> +		rx->sk.sk_data_ready(&rx->sk);
-
-[Severity: Medium]
-With MSG_DONTWAIT, does this turn a contended call into a busy loop
-for edge-triggered epoll and FASYNC readers?
-
-When mutex_trylock(&call->user_mutex) fails with MSG_DONTWAIT set, the
-call goes straight back to the head of rx->recvmsg_q and requeued is
-set. sk_data_ready() is then invoked before -EWOULDBLOCK is returned.
-At that point user_mutex is still held by its owner. For example,
-rxrpc_send_data() holds it across rxrpc_wait_to_be_connected(),
-rxrpc_init_client_conn_security(), copy_from_iter_full() and packet
-encryption, and a concurrent recvmsg() can hold it too.
-
-sk_data_ready here is sock_def_readable(). That calls
-wake_up_interruptible_sync_poll(), which runs ep_poll_callback()
-synchronously and relinks an EPOLLET epitem onto ep->rdllist. It also
-calls sk_wake_async_rcu(). So the sequence looks like this:
-
-reader (EPOLLET, MSG_DONTWAIT):
-    epoll_wait() reports EPOLLIN
-    rxrpc_recvmsg()
-        dequeues call C
-        mutex_trylock(&C->user_mutex) fails
-        error_requeue_call puts C back, requeued = true
-        release_sock()
-        sk_data_ready()          <- re-arms the epitem
-        returns -EWOULDBLOCK
-    epoll_wait() returns at once, rxrpc_poll() sees a
-    non-empty rx->recvmsg_q and reports EPOLLIN again
-    ...
-
-This repeats for as long as the mutex owner keeps user_mutex. It burns
-CPU and sends SIGIO on every pass for FASYNC sockets. It also wakes
-every non-exclusive poll waiter, and takes lock_sock() and the
-irq-disabling rx->recvmsg_lock over and over, which contends with the
-other calls multiplexed on the same socket.
-
-Level-triggered pollers already see EPOLLIN in this state. Before this
-patch, though, EPOLLET and FASYNC users got no new event from a failed
-MSG_DONTWAIT attempt.
-
-In the MSG_DONTWAIT case the reader never slept, so it did not consume
-anyone's wakeup. The only remaining concern is the window where the
-call was briefly off rx->recvmsg_q, and that window exists only because
-the call is unlinked before user_mutex is taken.
-
-Would it be better to limit the wakeup to the interrupted
-mutex_lock_interruptible() case? Or could the call stay on
-rx->recvmsg_q until user_mutex has actually been acquired, so that no
-wakeup is needed for the trylock failure at all?
-
-[Severity: High]
-Can a MSG_PEEK reader that reaches error_requeue_call still lose the
-wakeup?
-
-Only the non-PEEK list_add branch sets requeued. With MSG_PEEK, the call
-stays on rx->recvmsg_q and rxrpc_recvmsg() only takes a ref:
-
-	if (!(flags & MSG_PEEK))
-		list_del_init(&call->recvmsg_link);
-	else
-		rxrpc_get_call(call, rxrpc_call_get_recvmsg);
-
-On error_requeue_call, the MSG_PEEK case just drops that ref:
-
-	} else {
-		rxrpc_put_call(call, rxrpc_call_put_recvmsg_peek_nowait);
-	}
-
-So requeued stays false and the new sk_data_ready() call is skipped.
-
-Here is a possible sequence. Reader P uses blocking MSG_PEEK and reader R
-also blocks. Both are asleep in prepare_to_wait_exclusive():
-
-rxrpc_notify_socket()
-    call C is queued on rx->recvmsg_q
-    sk->sk_data_ready(sk)        <- wakes only P (exclusive wait)
-
-P in rxrpc_recvmsg():
-    try_again finds C, leaves it queued (MSG_PEEK)
-    mutex_trylock(&call->user_mutex) fails, sendmsg() holds it
-    mutex_lock_interruptible() is interrupted by a signal
-    goto error_requeue_call -> MSG_PEEK else branch
-    requeued == false, so sk_data_ready() is not called
-    returns -ERESTARTSYS
-
-R then stays asleep while C is still readable on rx->recvmsg_q. It only
-wakes on an unrelated later notification, its timeout, or a signal. If all
-of C's data and its completion have already arrived, that notification may
-never come.
-
-This looks like the case described in point 2 of the commit message:
-
-  "If that waiter aborts on mutex_lock_interruptible() and requeues the
-   call silently, any remaining exclusive waiter stays asleep even though
-   unread data remains queued on rx->recvmsg_q."
-
-Should the wakeup also be passed on in the MSG_PEEK branch? More
-generally, should it be passed on whenever error_requeue_call is reached
-while rx->recvmsg_q is non-empty?
-
->  error_trace:
->  	trace_rxrpc_recvmsg(call_debug_id, rxrpc_recvmsg_return, ret);
->  	return ret;
-
-[Severity: Low]
-Is the second Fixes tag accurate?
-
-As far as I can tell, 540b1c48c37a is the commit that introduced
-call->user_mutex and the error_requeue_call path in rxrpc_recvmsg().
-That path re-added the call to rx->recvmsg_q with list_add() and never
-called sk_data_ready(), so the missing wakeup dates from there.
-
-2c28769a51de only changed how the requeue is done. It guarded
-list_add() with list_empty() and added the list_is_first() and
-list_move() cases to fix list corruption and ref handling. It neither
-added nor removed a wakeup, so it does not look like the origin of
-this bug.
-
-Any tree with 2c28769a51de also has 540b1c48c37a, so the extra tag
-does not widen stable coverage. It mainly misattributes the bug.
-
-If the intent was to record that this patch builds on the list_empty()
-structure from 2c28769a51de, that is a backport dependency rather than
-a Fixes target. Could the second tag be dropped, with the dependency
-noted separately if it matters for stable?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216043618.1511-1-cod2643377464%40163.com
+Thanks,
+Fil
