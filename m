@@ -1,74 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728466;
-	b=f4tllthakbZ0Gk7VjYQUEdrNqkz7EGNYT5etHMF7nVJicypwl6OmrW5WxJzIQyT1Zu12
-	 ytmwziV8Px8BlWoHM72+tVWMZqKasaYIaqdkN/be5fCqfjyjLkN+gH43RoseRo5VM0DGg
-	 Mvicl8HePhEvTAxlliQUDE2XvDbBp07SRUOW8gdFfHJb8SrGDjP2Esirmo/q08dhvgVkS
-	 Akgu+w4DlWRsQeg6Q/O1R28XcNE8DyntByGV42zrYkCcDciHmmwgSb3YwTuZOazd5ABi+
-	 0wRRdayVz7cKi2r7kpIUQtNnKLmOETej90W95M7umF4r4fx5cxKElklA7EbXRkkcgSQ==
+	t=1797728976;
+	b=vd+m/DyFDqbVOCPON1XrL1KvQbaLCPphkM1OMrEIG+FDfASTuzVR4IEtHwEXwkPKH5Zu
+	 awXply7LfURDanxVEIPm+A3h2NhwvHeRDF0c+bwQgLsa6Lo6zLCMd/pS052nKekGY7dIc
+	 vm9DVE7KMB5LGUhAMGu1d8kf5UWnoDt/Gr9bqeVxnwA9snL4T5XrGiN1brkY9S3wbzZB0
+	 2IIkHFPhoMTC8GWsqtaW4KT/Kd/DGTI5ZchlvogJ6SH4uaVZlVxHQfrxN2XWCx1gBuwLC
+	 Rc7SQZutMkQzEWiL4zRPDXbWxccjQN66vb5foywWuZNvl3wiliWOWVzGt3ruoHd8m7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728976;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=rXISgIzaKAQO4a/hUY90HNwonAnWLRnCMFuB1gK93qY=;
-	b=oXT+x4zxW1HlT7zRHqKf9AENb4LSilnMup75F1rfhWgRynoqg1zfkHsmhZ6YQ8vwSRWc
-	 nscNF7nfTekuv2aAIkxwdAvjTU7VGlCrh0qSGMgjhKzJ3NPiKHS7nOdesO2neCcArfuhm
-	 RxchcFQwe+oSUZz9zblWS7XJADClGWiBeryIU2Q7JxEcIEXZaMum5u6m8oTllpU8wV3rT
-	 LIODvaVHkWaWlmGBTfnlmwYWjk4MC6CnUfjeFclekcV9Inn99Gtl4P5yoxcJwJ8Lji8TJ
-	 b7allOtDjd5S6FiQvcpZWjkur2M3F8iV83o9v6iQ4hvRn0h+PXBMCa8rAvqXarS6Rhw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:Message-ID:In-Reply-To:References:To:Cc:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=wD4HKV8Ex9QO9aG3qpTgm9DInygUWR6LuOTUzunE4Eo=;
+	b=UA3DG8bc8oQjE/ZKXAscN7uVZMME+Fc2kv4DKA9k4NvLZiiXtDkguMmpg6zcar9vqxRm
+	 4Q+qOxsIXT6D7Ca10ElkhVoQr8kz/nivzMFduuoB5oo7t9878F20vslgnTVWksp3Z9jAV
+	 Rv0jiyfutpdqqyx6Vmx9vdk5R3nHY7mlaQ4fl0y16PYX4cqh4MBZqPCg2oOZSrrUYx8vr
+	 MHvEZFUH43SLy8jOMbW9aPIVGXgjQ8UgBGcddhIPLQAjnr41dCjwH3eEJePK0V2YnmEEO
+	 yh68xnu+9uHDvXl35QVPVIlZdvn7rvdMExhqBY5eAdNbK0zNsw+Z33QpA8cwPt8+pMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SVWzomYC;
-	arc=none smtp.remote-ip=209.85.222.199
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KaGUJSmr;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F1C606A32F
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 01:01:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0F1C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE91606A32F
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 01:09:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FE91606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SVWzomYC
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9525571f5ccso171618785a.3
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 17:01:05 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KaGUJSmr
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38aa699ce1cso805787eec.1
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 17:09:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797728465; x=1798333265; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rXISgIzaKAQO4a/hUY90HNwonAnWLRnCMFuB1gK93qY=;
-        b=SVWzomYC90Vxa8T9WZXRJqnbxyQ3btVh8BM48qnXjnTiDUzFGAi6W4jyKrVoS3gL+C
-         xTNiSIjwgd+GDrLKDOMktUyNiOmVnEZ8AalU8d/gmuL5sNlEAXl/RcbtcrewZKOkoePd
-         8ztiK0TSV3Js+bjNSJ8ie930xv0LTGOXsTVqSo2TKN24sa+Z+4t+txCJdJsYqEkW01Mw
-         YnKeKGW8hPT6T8CRJxfpK5L+3h8ANeUG6lrYPCuqKyTW/7h/FR5N4hBbsaEvakp52QL9
-         JnK4IImHzdZtnCliB9JfByOUtuMGCZDCCIXSND79es8xGN1hq1uBG/V5vCYwgSUYsXtj
-         QZ/Q==
+        d=gmail.com; s=20260707; t=1797728975; x=1798333775; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :references:in-reply-to:message-id:subject:date:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=wD4HKV8Ex9QO9aG3qpTgm9DInygUWR6LuOTUzunE4Eo=;
+        b=KaGUJSmrB0XT/nwQ7kjZH7gaD1CArAftqYZlZBEdVDVCL+DWMdixueC43pJSCDumb2
+         l67xZd9bksBcD+CsbRPC4YdkcNJD7sJ869D1I8idZu+XKxnvTvt9X1ZOkakcsJTNG7cm
+         rHF7KEZ0EgqljBFStlIexOxVxcVUt2AZVLGeHlv3AOR+iYu5K5ZEydNtVsxqWlHDtlGv
+         X1NKFN8WTqXyFZJ04HTmfEsOq8v6bCt6ONYlABz9+x1KQZZbijzf6fJHCtPH3iB6Uc8j
+         wtgYu2U+HhK08aeX20/qJ+QsHXWgrgmBwOq0IuoNuw2c05WDg3C2ugbqyHpUOjEyJbyC
+         yUNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797728465; x=1798333265;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rXISgIzaKAQO4a/hUY90HNwonAnWLRnCMFuB1gK93qY=;
-        b=oQKhQSm9htWseel0r/JxhxWJ7zrDd5D1snspPBGGvf4dvinlI31hoBKXVgppaXmd2l
-         IxvHBtfTo/Fruo0KyZ087VmBFX3n2kSTpl6PefTxiI7bJOvj0Wn5iBQR6Yh3VerowmTc
-         YMBRJvZ8IpyvLKgHzK8VLL0dAkmZanFZ7Zehnqi1hv3hadmDzFyQM8eYkPrp9EDPNuso
-         n28Nzim9ikdLJXv+XGzk1ZCuqbvfRWu94w/mSahS2WGBWYf1FKx6IVmXZK+qKDuJBwHk
-         I3myInKXk4IoqKES+2p/22v+2etfSRUpEysNuUl30uJNfxpbwtIRx53E6rUgU34sGmkL
-         YtRA==
-X-Forwarded-Encrypted: i=1; AL+hErEHuxMYgeX75jM+517tI4eHFeduxC2p3l7n4y75Iw82WhWybUyBjg97kb/fdTae4slUgh6qZJ0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFwvD2OXxmP2qCBj/cv3LXuBNYnZTMCNhGl04kRsroXvjGGAPL6
-	VSNkmmRX8gHcJ4eesPf9fv613uR+NYK4LmCEOhKsXw1zJsJt1HivdvkrJpGQG99PLELVmm7ZT4q
-	RlFkPzCLYyw==
-X-Received: from qttt18-n1.prod.google.com ([2002:a05:622a:aa12:10b0:55e:ac48:19b1])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:352:b0:535:266e:f121
- with SMTP id d75a77b69052e-5606c38e544mr43967861cf.1.1797728464545; Sat, 19
- Dec 2026 17:01:04 -0800 (PST)
-Date: Sat, 19 Dec 2026 20:01:04 -0500
-In-Reply-To: <20261216213505.3217962-1-mmyangfl@gmail.com>
+        d=1e100.net; s=20260707; t=1797728975; x=1798333775;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :references:in-reply-to:message-id:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wD4HKV8Ex9QO9aG3qpTgm9DInygUWR6LuOTUzunE4Eo=;
+        b=T8/P3Ny4peqdW8baZkkpx2jq3kWwCobLSzHWsJFdbyBTRWMwLS3WCI/HnMggFt8VX2
+         U7YSs1/8J4oCF+4Rz7tGBCbZq6WVkKtXq3lTxZLWT9GqrXW4e5ukyv52h5P1SfgwJEzo
+         tt6M0cxMfHhqpPSQXS8dY9ma+li4Y5QvnPXh4/rV7YE9gm4TXFtL3MQDsU6eL4Q4QiPs
+         lpjLeswWQaYvu5Uh4Ki0VLvtqqheSnP5OwGCqutp9H3WFLEu7a1dckhs7fVllZ4nZq0O
+         1Vpq8j8Uueqq7wb7Yl/9ElfLikdsgCgU2ODxdM6c67AFPfrdwr1Od1wBnjoGpA41Ab9u
+         F+xQ==
+X-Forwarded-Encrypted: i=1; AL+hErG5CinuyV+1KlJm3xexRyXGIytHQ16yQg7ZQzsVuVgkXQSRmbxau4xAVxWWW9gZMieF1/KclvM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEA77aojQ7hmlxpQpjQ/NIup/LcxUQH9xjPmkSEJLiTMjWUQZM/
+	xkotFa4M5J6vVM1kd8tc2fYQ3bkXyEs8SuD5Vuhjxi3i9Nyv+drjcfxM
+X-Gm-Gg: AZFdTZfa8Oov848u2AXkDHb/jQ/L1UP61zQLr+GbWKCOWEf3Oi1JL7bu4a/P0fvatPJ
+	vaWIqwEY2iRlyEEpimGYSGqXyf0QFqXw2qQLfvus1E0nHNZj19DZUcQZtzxyTNN6Fu/7Wquk6KS
+	MYtHn4ePabeIP/ISYIuRvCA3HJlQHp3oerFIA+OTBUGjX1vNjlsTqglXFU90gqI4GXO8HHMuc+Y
+	OGSzZ7S+vNq+c1nCoL7A9rhJw/vhWqXtVFXRwtGteUMISWUxDQysyX3cBAkIMBX7dmTSvIruYWl
+	TqBn2En6KMCRdCeD33HQnFe8NOW/fkgyFX7aoIF0Fr2sk44lA2Xk4pBm/QasSLhYEMAvaFlUxZw
+	R1yX+TzGZatSXKsHnIDo0Vui6z+YevW/0YLB5/5m7Ehk3AaBlxKaFUPcl5zNKvpRw3kL6xp99OH
+	ZXVGXBcJGUoza0awJI8pKUCPdgU/DEPRsevWUK2FoGGsLiy9RdR/ZKjgBBY0oC1MuwG19cBJPYf
+	19S0hc1P8qJMT00wiaxL65kpZzlbhchfKdh8ep2Mlay5R0fq46A30gGsPk8f26c1BzQKbddQY8K
+	tkD5cns3rbEEP4Q+XsS1cllFUfFZ7vS0vaforZgw2k87yZSiUEkdHYOihaDhSbvQKEn7iiCxXtt
+	zeXndkxVk7TU=
+X-Received: by 2002:a05:7300:72c3:b0:38a:3d57:ac0 with SMTP id 5a478bee46e88-38a99c8bdbfmr4306051eec.0.1797728975188;
+        Sat, 19 Dec 2026 17:09:35 -0800 (PST)
+Received: from [172.21.0.2] (vldb.skku.ac.kr. [115.145.173.180])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3652besm10518046eec.19.2026.12.19.17.09.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 17:09:34 -0800 (PST)
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
+Date: Sun, 20 Dec 2026 09:54:36 +0900
+Subject: Re: [PATCH net v3 3/5] ip_tunnel: clear encapsulation metadata on
+ decapsulation
+Message-ID: <179772807673.90178.3343518896594131806@gmail.com>
+In-Reply-To: <179752402947.3147.14305599023090182482@kernel.org>
+References: =?utf-8?q?=3Cb48e3008f9aec8ecd6d645e1bba6ef3c106abb89=2E17972608?=
+ =?utf-8?q?36=2Egit=2Ekyuwoncho18=40gmail=2Ecom=3E?=
+ <179752402947.3147.14305599023090182482@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, dsahern@kernel.org, idosch@nvidia.com, willemb@google.com,
+ horms@kernel.org, i.maximets@ovn.org, jbenc@redhat.com, ecree@solarflare.com,
+ ecree.xilinx@gmail.com, jesse@kernel.org, julius@bairaktaris.de,
+ andrew+netdev@lunn.ch, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
+ song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
+ emil@etsalapatis.com, ihor.solodrai@linux.dev, john.fastabend@gmail.com,
+ sdf@fomichev.me, david.lebrun@uclouvain.be, alex.aring@gmail.com,
+ nhudson@akamai.com, mtottenh@akamai.com, aglasgal@akamai.com,
+ m.xhonneux@gmail.com, netdev@vger.kernel.org, bpf@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,68 +111,32 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261216213505.3217962-1-mmyangfl@gmail.com>
-Message-ID: <willemb.ac06887032@google.com>
-Subject: Re: [PATCH net-next v10 0/2] net: dsa: motorcomm: Add limited ACL
- flow statistics support
-From: Willem de Bruijn <willemb@google.com>
-To: David Yang <mmyangfl@gmail.com>, netdev@vger.kernel.org
-Cc: David Yang <mmyangfl@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
-	Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
 
-David Yang wrote:
-> This series uses the yt921x hardware flow counters to implement
-> .cls_flower_stats(). A counter in packet mode is assigned to skip_sw rules
-> that cannot drop frames. skip_sw rules whose stats request cannot be met
-> are rejected, and non-skip_sw rules never get a counter.
-> 
-> v10:
->  - set FLOW_ACTION_HW_STATS_DISABLED when no counter
-> v9: https://lore.kernel.org/r/20261212231742.1908001-1-mmyangfl@gmail.com
->  - fix use-after-free in yt921x_acl_del()
-> v8: https://lore.kernel.org/r/20261211202402.1381466-1-mmyangfl@gmail.com
->  - reuse counter for shared TC blocks
-> v7: https://lore.kernel.org/r/20261208190947.629582-1-mmyangfl@gmail.com
->  - do not assign counter for non-skip_sw rules at all
->  - rewording
-> v6: https://lore.kernel.org/r/20261205053825.3798821-1-mmyangfl@gmail.com
->  - fix extack message for double counting case
-> v5: https://lore.kernel.org/r/20261203175220.3567678-1-mmyangfl@gmail.com
->  - warn unsatisfiable stats for non-skip_sw rules via extack
->  - emit warnings only after every fallible step
-> v4: https://lore.kernel.org/r/20261202140644.3402265-1-mmyangfl@gmail.com
->  - do not accept DELAYED stats and do not assign counter when DISABLED
-> v3: https://lore.kernel.org/r/20261130164502.1863422-1-mmyangfl@gmail.com
->  - reword commit message
->  - fix configuration checks
-> v2: https://lore.kernel.org/r/20261128031905.1355254-1-mmyangfl@gmail.com
->  - do not assign counter for police rules
->  - reject explicit delay request
->  - update lastused only when the counter changes
-> v1: https://lore.kernel.org/r/20261126060127.185631-1-mmyangfl@gmail.com
-> 
-> David Yang (2):
->   net: dsa: motorcomm: Refactor yt921x_acl_find
->   net: dsa: motorcomm: Add limited ACL flow statistics support
-> 
->  drivers/net/dsa/motorcomm/chip.c |   1 +
->  drivers/net/dsa/motorcomm/chip.h |   4 +
->  drivers/net/dsa/motorcomm/tc.c   | 215 +++++++++++++++++++++++++++++--
->  drivers/net/dsa/motorcomm/tc.h   |  19 ++-
->  4 files changed, 224 insertions(+), 15 deletions(-)
-> 
-> -- 
-> 2.53.0
-> 
+On Thu, 17 Dec 2026 16:13:49 +0000, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: High]
+> Is the nested IPIP case from the commit message fully closed by this
+> change?
+[...]
+> The xfrm tunnel-mode
+> decap still seems to be left out.
 
-The block freeze sashiko finding looks legitimate. That logic was
-introduced in v8, with fix in v9, so makes sense that it did not
-surface before.
+Correct. With an IPcomp tunnel-mode state on the receiver, the nested
+IPIP packet goes through xfrm_input() instead of ipip_rcv(), and with
+patches 1-5 applied it still reaches prepare_frag() with the stale
+record. v4 adds a patch that calls skb_clear_encap() in the decaps
+block of xfrm_input(), which covers tunnel, BEET and IP-TFS mode.
 
-PTAL at the findings.
+> [Severity: High]
+> This isn't a bug introduced by this patch, but the sink the commit message
+> names is still unhardened at the end of the series.
+
+This is left alone on purpose. The same check in ovs_fragment() was
+proposed before, and the reviewers asked for the code that leaves the
+stale record behind to be fixed instead:
+https://lore.kernel.org/netdev/8842a086-aa7f-4d2a-936b-59dc35724d5c@ovn.org/
+A negative-offset check would also miss stale positive offsets. This
+series, together with add700666e13 and 210f0db78707 in net, clears the
+record at every decapsulation path found so far.
 
 pw-bot: cr
-
