@@ -1,60 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797790462;
-	b=rEqmoqq9bmCLmwBBXXRKDvu5wvrcfjwztodTV8i9F/gnEF+K34KXYtrKp9MA2sdu2ORR
-	 dyN/4BrCfaQ3LZTtZP0ZhgYnvfprr70+cmeoydsekTjZ1RDXfsF3seBrNO1MWLLgwEJZC
-	 F7IevQy9wa7dn3jlx3MqKBR9fOGfhYwWyjGW74N7IYbxHzVumihqnsaMxXqz3ekXOB4KC
-	 To7+4U7Eh8DuAu55MwZ2a94RW67Wr5iPDoPNiwdcT6ZrfhXMGqsVKF4MYWhzJcTc83iyv
-	 5rFO8D57CjTG1UfAwcS4a1d0XHT4F9orMml4Wgi17hQYZ7s8d/E0kvxJjUD1qR3AvXA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797790462;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=koRFV/UYEniCYbIajnnIC3as1vJS8Cxa7eeU2TM9a7w=;
-	b=a/DHa5mLq80BCsv5zXHMppDUJo3/xxr5koDrF04uuLqYVit8oPxQlnDOUngEy4wAGPyG
-	 UWOLTmEv76acs6peJ3Io3uuFWRsBpnpFErWKmbnYDnJ9mOv8x1OfCaVnJVAu/7304UtDD
-	 Jf12SdIUYgEBTT0zX+7vCHrbzclMNRCZMGPsFOETPQVYyuNVwWro1lKq3vnbymlVIQZGV
-	 QGOgKczN9PlIPu6ygVJThRjRyt0rpbcbyIys7jOnoNI0+/dGYIB6tu9uhZH1WRtNYseHy
-	 rCbtyl5XC/PAy6mOlMyrxO8goNgvO8i9iE+QJZ4coEkMFDmD+uZB+WuwyaGavx++98Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JxEJ21a6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797790694;
+	b=mQ1Q9h0PvxFhxxova8YX421hIdaMpIOA8rlM8vCY8tQ3V0QHDtflCNYpS7z1nJY7mTr+
+	 HinNcz3m1Cqe2Qm/oGS2HXvhcJ2iT5RJfnydSTRPV+Zkd0r87ooaqQ/5gLbLIP2E7ihmA
+	 ma1snZy2Wb4W/bBdcgNlrSI0GPFEF7uYv8bjwLX7ntrfIWOsllH7DZgSo2ixrjlBzfoQd
+	 HwcldEMXmSYtvALwkb3faE+tlXDRJl/M395+a8wHgWRzhklY+S0WzqahL4GpTzb4PL8R8
+	 JkhD7hSgClRjhhkui5Nz1k76zSg5EDnv/jaTaBADEFeifeGw0xq5qFftwooL/30//Cg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797790694;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=IAppWsbNyxjHOWt/S0kqyF9BLiJ3MUg6RUBvnpHe/8A=;
+	b=YDEUvLN9MSAmUQUIPCmBxRRT+2soCSAc+GH650ZPxlxjWLCX5P6fFpOivIrn4aMiqxW9
+	 iymnXU9Sf/1rIiyfEa/ZD8hVDtwZY6yXQ7om044JqPyST2OYanymxunQktfOWVaU2mqUD
+	 JJPUJ7f3IRvlXssoc2wJSYu+loHHxcvhYsq3j5AEyzVEZXQCQAnrwz1aIuYUGYjQZNBLJ
+	 Vjq/QDNPp/LGdAuebILTjwIlL0A/IsHcLwQCLY/dT1sBXqa2GXqGxxCp8qPnAk/ZUuPt9
+	 znk9iz/Wamqud040R5UzOo/DP/AMUKLO+V74RDQEsTvtgUVA9Fh2/AaWYBT8DBWQsIg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=e1XEFkRH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC08606A334;
-	Sun, 20 Dec 2026 18:14:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C56E606A31A;
+	Sun, 20 Dec 2026 18:18:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C56E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JxEJ21a6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 551191F000D9;
-	Sun, 20 Dec 2026 18:14:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797790462;
-	bh=koRFV/UYEniCYbIajnnIC3as1vJS8Cxa7eeU2TM9a7w=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JxEJ21a6cr9Vl8M++Q5DtrexTx/E3/jviarWWKk63100K4QQjJ6/NPCXNbr6Cujpu
-	 ZCkHDto0e9WzMVtv7ZXWBlqhEsfSyjmndxy0f5XYDnD3nrLu8YGv7iUeuTnuxD127E
-	 C3hufpog+tvyNXvi94INboA6auvAkSsibBBxmEEw5c40LfrjEOicRrBWsVurFg+WAK
-	 A1KytaiMtDPe48aF0MOvIk1UP2XaHRy2YibXyWn+Sn46I7z1bbXORV5scmHf5p4nTh
-	 nKt8rCt8kx3aFwp0YAAgBsRYt7Yd2He/Soq8YIrbhJNNKup9uydbYRXP9B4+j48eSW
-	 QPTGfVhdCCM6w==
-Subject: Re: [PATCH net 2/2] selftests: net: check IPv6 prefix route selection
- in fib_tests.sh
-From: netdev-bot+sashiko@kernel.org
-To: miaomingc@proton.me
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, shuah@kernel.org, dsahern@gmail.com, netdev@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Date: Sun, 20 Dec 2026 18:14:20 +0000
-Message-ID: <179779046085.3147.16562281594383690975@kernel.org>
-In-Reply-To: <20261217-fix-ipv6-prefix-route-type-v1-2-069e2edcc502@proton.me>
-References: <20261217-fix-ipv6-prefix-route-type-v1-2-069e2edcc502@proton.me>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=e1XEFkRH
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 8ED80200194;
+	Sun, 20 Dec 2026 19:18:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797790684;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=IAppWsbNyxjHOWt/S0kqyF9BLiJ3MUg6RUBvnpHe/8A=;
+	b=e1XEFkRHpRrb35XwqBEyNu/HbP/j3DI6hhISiPdnZD03zXbO4ecFmoRg1jUYm0SfFwPLKj
+	OWW1cGFyAxRNXP9VJAaLnf9YKIWSoe0AGi+uSqqTW+knrib5u55sh//31/WWAKsVwpehFV
+	vf2hHHnBROk/KsVj6WBWNI660FSECuKbKgCy0F9emEOL7lN2mN75iet7fINOK5anW6IQZj
+	6bDdvkeLtyRhUyUAgbaOfVHPmZygSbvm2a4oAfb+rjRL4uc6HVD05DSQdvFTXBmUIc545Z
+	2YaPn31PWEyr3keiRxW9ouXN4XS1x58sW/jqNj5z2O1u1mM0LobFKaKnCWMuTg==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797790684; a=rsa-sha256;
+	cv=none;
+	b=EIXrOMJil/YciYFNUaR/kmWBvCKXpVNBrLUd9NNK1Ne1LxLHUZW0yAuf8S5zslbioKtWeK
+	GYtWNT6FhlvNPrvhRX0rvptQLkcknO2XHcekxS3/JsaOmi9i6BcoykZNL2bK91nYWlZct8
+	Mt6QusAYj65fHi3p5XBzvxBHPwMXj7jKWCC4JWKtV3v564UTfncklZn6qQUxTWnfB1QgMa
+	hmwoSW3BjaMIWVSvqCn+mgZPkYagYeFBLutQx+4kVDKyOf/FojnGsAoAmf3eXksW5gaPBD
+	G20cawtQ6sNwp7Mv2TGfMvFun/TvDo4gXIfYvEtC53cEEMl4YFW9GX5hpwLhEg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797790684;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=IAppWsbNyxjHOWt/S0kqyF9BLiJ3MUg6RUBvnpHe/8A=;
+	b=FSRATxnlPBzmUo8WhuuIOeOx83e5/G5F2g7EPdHe96obMPQxijHPo4So+IYjDFDeUgKfnx
+	KmLZDjjjEiiXaJGI29GU+5na0ndiA8Ceq7yvG9TT0k8mNe58YU6u1qWLdtEYtHYA7cj1ew
+	o8GRK+wNwuiIzvspxilUVb6zuNvyxqEvW0f+05PvETy5i809A+QOObIDxCzsAi0tqcs0wF
+	1s4HARLXfcyXHji3uv6eHjVyad7WEf+GWQXD1zK5JQifKN1G8s3YYnwHXZ+Yralb6MSkjh
+	Q2tN/8b1etWkrq8DZQOgNO9mYvDFPa6Y7ReCW7A7kQTbONGLkENbz52wHni9Uw==
+Date: Sun, 20 Dec 2026 19:18:03 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
+	linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net, 
+	kernel@pengutronix.de, 25031212351@stu.xidian.edu.cn, stable@vger.kernel.org, 
+	byu@xidian.edu.cn, wencheng@xidian.edu.cn
+Subject: Re: [PATCH net-next 5/8] can: isotp: convert to getsockopt_iter
+Message-ID: <20261220-evasive-objective-quokka-5b8ad8-mkl@pengutronix.de>
+References: <20261218111320.787409-6-mkl@pengutronix.de>
+ <179774743753.3144.10212929456430284196@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,109 +89,56 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="yuhemxetmg3vg3cv"
+Content-Disposition: inline
+In-Reply-To: <179774743753.3144.10212929456430284196@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+--yuhemxetmg3vg3cv
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH net-next 5/8] can: isotp: convert to getsockopt_iter
+MIME-Version: 1.0
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On 20.12.2026 06:17:17, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+>
+> - [Medium] In net/can/isotp.c, isotp_getsockopt() now calls
+>   `copy_to_iter(val, len, &opt->iter_out)`, but `val` is a local on-=E2=
+=80=A6
 
-- [Medium] The new test can abort the whole fib_tests.sh run without
-  saying why.
+Correct finding. Already fixed in follow up PR.
 
---
+pw-bot: cr
 
-selftests: net: check IPv6 prefix route selection in fib_tests.sh
+Marc
 
-This adds an ipv6_prefix_route test to fib_tests.sh. It checks three
-things: replacing a /128 address keeps its local and prefix routes,
-noprefixroute removes only the unicast route, and deleting a peer whose
-address matches a subnet-router anycast address keeps the anycast route.
-The checks run on dummy0 and also, when a VRF can be created, on a dummy
-device in that VRF.
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
 
-> diff --git a/tools/testing/selftests/net/fib_tests.sh b/tools/testing/selftests/net/fib_tests.sh
-> index e211ea5a945ef..a9ffb68d6fb95 100755
-> --- a/tools/testing/selftests/net/fib_tests.sh
-> +++ b/tools/testing/selftests/net/fib_tests.sh
+--yuhemxetmg3vg3cv
+Content-Type: application/pgp-signature; name="signature.asc"
 
-[ ... ]
+-----BEGIN PGP SIGNATURE-----
 
-> @@ -1477,6 +1477,76 @@ ipv6_addr_metric_test()
->  	cleanup
->  }
->  
-> +ipv6_prefix_route_check()
-> +{
-> +	local dev=$1
-> +	local addr=2001:db8:101::1
-> +	local peer=2001:db8:102::
-> +	local routes="$IP -6 route show table all dev $dev"
-> +	local out
-> +
-> +	set -e
-> +	$IP -6 addr add $addr/128 dev $dev nodad
-> +	$routes type local exact $addr/128 | grep -q .
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaygb2QAKCRDMOmT6rpmt
+0pFFAP9W7+5de92fXY7iQwHOsbwLPDnyX2lq1TpwruwLnjR4CwD/TRnPbfETxNzZ
+66g/E4fABxJQT7GqTXFdVgLOeRYmxAs=
+=F8C8
+-----END PGP SIGNATURE-----
 
-[Severity: Medium]
-Can this check run before the kernel has installed the local route?
-
-For a nodad address, inet6_addr_add() adds only the unicast prefix route
-itself. It skips ipv6_ifa_notify() and calls addrconf_dad_start(), which
-only queues work on addrconf_wq:
-
-    addrconf_dad_start()
-        addrconf_mod_dad_work(ifp, 0);
-
-The local route is added later by that work item, once it has taken
-rtnl_net_lock:
-
-addrconf_dad_work()
-  addrconf_dad_begin()
-    addrconf_dad_completed()
-      ipv6_ifa_notify(RTM_NEWADDR, ifp)
-        __ipv6_ifa_notify()
-          ip6_ins_rt(net, ifp->rt);
-
-Nothing makes the next ip -6 route show wait for that work. If the dump
-runs first, grep -q . returns 1 while errexit is on.
-
-ipv6_prefix_route_test() is called from the main test loop, not inside an
-if, && or || that would suspend errexit. So the whole script would exit
-with status 1 through trap cleanup EXIT. No log_test line would explain
-the failure, and every test after ipv6_prefix_route in $TESTS would be
-skipped.
-
-The same applies to three other checks that run under set -e:
-
-- the local route check for 2001:db8:101::2
-- the anycast route check after adding 2001:db8:103::1 peer
-  2001:db8:102::/128
-- the peer route check after that same add
-
-The anycast and peer routes are also added only from __ipv6_ifa_notify(),
-through addrconf_join_anycast(ifp) and
-addrconf_prefix_route(&ifp->peer_addr, 128, ...).
-
-The existing peer route checks in ipv6_addr_metric_test() depend on the
-same work item, but they report through log_test instead of errexit.
-
-Could the test wait for these routes before asserting? slowwait or
-busywait from lib.sh, or a short retry loop, would work. Reporting these
-precondition failures through log_test, or skipping the case, instead of
-relying on set -e would also stop a miss from aborting the rest of the
-run.
-
-> +	$routes type unicast exact $addr/128 | grep -q .
-> +	$IP -6 addr replace $addr/128 dev $dev nodad
-> +	set +e
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-fix-ipv6-prefix-route-type-v1-0-069e2edcc502%40proton.me
+--yuhemxetmg3vg3cv--
