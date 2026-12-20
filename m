@@ -1,70 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.12.53.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797770515;
-	b=m/9ub98QUE47DW9n2lZMiGzzOft1r8gKAAo4AJnTV+3J4d8GyMaAx4Zo9wi2tszD51jr
-	 D6POER6JQvUVZDW9885SDR+nIVdqgvQtDd5HDOoJMVj62feSjtnBi61uHsW9JiNNv0Zr2
-	 3mi+4o1JWw17ZTZ5fSFxqo+knL/p7T2YhgFq/MKzYiJpCEF0R/9FuF/uC7vh0OWqZQA3/
-	 /vnb4BBfLmNNkTYCgaqo9RdrorEiPwCApj5fijxKSyB8mAKHr6zNG6uZELrshGFjfr7oQ
-	 ApIxiwcvcFyET/fpxXy+HsK23UP7j/PArmcfeFHYPYKOMMChUajgRhPcTNlJq2HsWfQ==
+	t=1797771696;
+	b=L3o1Ou1fK1K3BIBhRelnZ//J/hqud9kdCoZfiwZT9JUYVRGtvbfJERxp8clti9mOh+Ri
+	 +nX/pg/0iJV+8Dk7WxHZKs6eUMTMHF/oGD1h+0dLkvGt5I6C6J4RgcvqvTISlu0yNURjC
+	 P4RAwSqCG7hLOmtYUJMiNZjr91qIv59SZr3LuH3ivpcp5P1RtOBgtYxQHxGah8bY87Mru
+	 B5fJGypMa7TPkWozPGLkNnxHD3f+EmpgHZCG8lgRP83YMPnuQYdyUwLh1O4JMeYbkWcHj
+	 z4DUoPbUYoB37Achm5cpzNdrpGR8ulC/Bw91NxOXa6yQz1H98Uzk5crx4b57ULv+ltw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797770515;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 CC:In-Reply-To:References:Date:Message-ID:X-Mailer:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=oJyJHYo9VDA3wNSA/Ke/qjFkT7xLkEuVd+iQ+JWJNYA=;
-	b=S9y3zuTPuOuXkLrRWDWCrxlk7N8CxfcHTNe10K1wkxbXFUKbeQVoD09uZPxJQOXHsWIV
-	 5HBalFNtWytLnuYHPtuZ2QFBTAagR8dUa9mUEIlW8ZRgU9XiQUovPhYLB2tLu25axzz4r
-	 NYs/ZFwh/YduK9HKpApexmLLX+FUc/VnRHFMT8Y5tDy8V8Kbz3kHrCiiBbkLPW822nZ0B
-	 b91plWKWaWwV95VeJVFnyLkrfGG8sECqt8o9lVrqtsBEe5Zipp8qhosy9iZV/k0Mt/GBj
-	 aAnUOryifsSZV1llLw4hHuuQLWJguIOPsHs1RTwBlKXKZECSkDv3zUZuOKdIkXbZqQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797771696;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=I5ObyFGaVPhz0TcS8FSrpdAnp+5hZ41oVZNGZnlTKAk=;
+	b=UfTdpghVdaIrVNFXzuX5k5sK1DNDI5zsQsOE1g3MItUuO/L4f3dDhpWGmhrAHPzjsMEe
+	 QDZu1QzlcujrciqZkZErz6FST3uFHJyhXKuuxYSms1RdEAv5f3g0chX8pX1X69V9nYlST
+	 x2M8/PVD3yjA/Ck2AcYONzIMzNNjz5aaER9XuvhhDYmN9JM28tlN0T95ehNhBWyrfplnc
+	 JBBFWbmAZFcFgX7Eb8HBsLhKSFBrsdYSWmBUJwGfvgpeKJdAJ2OAYeKNEgDFMC9VPNIVw
+	 TiEAut8UpWLGtw6XvVkMaNM1JgqMOqar5gFvSTOOkrCgoy5O/HnEzX4jk98o/lif4DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=pSHKDatw;
-	arc=none smtp.remote-ip=52.12.53.23
-Received: from pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.12.53.23])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6815606A31A
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 12:41:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6815606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=QYNHgJ08;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41725606A334;
+	Sun, 20 Dec 2026 13:01:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41725606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=pSHKDatw
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=QYNHgJ08
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797770514; x=1829306514;
-  h=mime-version:content-transfer-encoding:subject:from:to:
-   cc:in-reply-to:references:date:message-id;
-  bh=oJyJHYo9VDA3wNSA/Ke/qjFkT7xLkEuVd+iQ+JWJNYA=;
-  b=pSHKDatwvMsjD02T8hRLYKZXmUM9fzoH6sGBqwfR1neYaDaKTRO4Gs5A
-   8Pc+JQBRN+XrM2ji2QJylKo+EWku4dRNpM10YtRksGFWgd6PsfPNbdD1c
-   JBQ9G9R49SalLszNrjXwaMOwVYFZdiFJeFArknkSrdmTzfXfpFF0pN7mc
-   Q8PdSMnYiOmevC4ib0ySe3DvRZ+MS3kumiiYEi5swawdEPhbSJgbTvAPt
-   AhTIdgmkCUg10Bg0v2642p2t1Q3vhqr5/sfRHaio1BgTcijRTc+H22iID
-   IZc408ffH2ffaFUsuvkES16SC+yA7PJi6zg9mcX8RhF6fLQeqTt5D4FDO
-   w==;
-X-CSE-ConnectionGUID: fwD0GLv5SZqTk+XxJGD8xg==
-X-CSE-MsgGUID: B8zwWMiaSsqmbFU7t3daUQ==
-X-IronPort-AV: E=Sophos;i="6.29,116,1794873600"; 
-   d="scan'208";a="37333278"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 12:41:52 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:28922]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.47.108:2525] with esmtp (Farcaster)
- id d1603066-421c-4755-a28e-9a87386b15fc; Sun, 20 Dec 2026 12:41:52 +0000 (UTC)
-X-Farcaster-Flow-ID: d1603066-421c-4755-a28e-9a87386b15fc
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 20 Dec 2026 12:41:51 +0000
-Received: from dev-dsk-akiyano-1c-2138b29d.eu-west-1.amazon.com (172.19.83.6)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 20 Dec 2026 12:41:48 +0000
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=QYNHgJ08toPBs3lrnbpbAg5xfjsiH7JTj5sm/KinfFcHOPXITufbhVrClTVuaBINPsn/tMt4b9oYU
+	 8xqALAWxbyikiO8n3++shzdFnYnNFQOYxf6161wSdyarfU74VL7BB41zz5tlzbRCjXr6NtKIQgFEg7
+	 td3UqWZYTbbytG1E=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b27d1a4e00-2ebd1;
+	Sun, 20 Dec 2026 21:01:25 +0800 (CST)
+X-RM-TRANSID:2ee56b27d1a4e00-2ebd1
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from  (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b27d18ee6d-ce0af;
+	Sun, 20 Dec 2026 21:01:25 +0800 (CST)
+X-RM-TRANSID:2ee46b27d18ee6d-ce0af
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	netdev@vger.kernel.org
+Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Kees Cook <kees@kernel.org>,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	bpf@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v4 2/3] virtio_net: restore the VLAN filter table on resume
+Date: Sun, 20 Dec 2026 05:01:02 -0800
+Message-ID: <20261220130103.12506-3-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261220130103.12506-1-yanhaishuang@cmss.chinamobile.com>
+References: <20261220130103.12506-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,66 +86,87 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1 net-next] MAINTAINERS: Add ENA maintainers mailing
- list and drop David Arinzon
-From: Arthur Kiyanovski <akiyano@amazon.com>
-To: Jakub Kicinski <kuba@kernel.org>
-CC: Arthur Kiyanovski <akiyano@amazon.com>, <netdev@vger.kernel.org>, "Eric
- Dumazet" <edumazet@google.com>, Paolo Abeni <pabeni@redhat.com>, "David
- Woodhouse" <dwmw@amazon.com>, Zorik Machulsky <zorik@amazon.com>, "Alexander
- Matushevsky" <matua@amazon.com>, Saeed Bshara <saeedb@amazon.com>, "Matt
- Wilson" <msw@amazon.com>, Anthony Liguori <aliguori@amazon.com>, Nafea Bshara
-	<nafea@amazon.com>, Evgeny Schmeilin <evgenys@amazon.com>, Netanel Belgazal
-	<netanel@amazon.com>, Ali Saidi <alisaidi@amazon.com>, Benjamin Herrenschmidt
-	<benh@amazon.com>, David Arinzon <darinzon@amazon.com>, Evgeny Ostrovsky
-	<evostrov@amazon.com>, Ofir Tabachnik <ofirt@amazon.com>, Gilad Ben Yakov
-	<giladben@amazon.com>, Yuval Sarna <ysarna@amazon.com>, Shai Brandes
-	<shaibran@amazon.com>, <ena-linux-upstream-maintainers@amazon.com>
-In-Reply-To: <20261218170545.76489e22@kernel.org>
-References: <20261211010400.9335-1-akiyano@amazon.com>
- <20261218170545.76489e22@kernel.org>
-Date: Sun, 20 Dec 2026 12:41:46 +0000
-Message-ID: <179777050663.32622.5889878918950486108.b4-reply@b4>
-X-Mailer: b4 0.15.2
-X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-18 17:05 -0800, Jakub Kicinski wrote:
-> On Fri, 11 Dec 2026 01:03:58 +0000 Arthur Kiyanovski wrote:
-> > Add an ENA driver maintainers mailing list alias so patches reach the
-> > current Amazon ENA Linux developers, not only the named maintainers.
-> > 
-> > Drop David Arinzon, who no longer maintains the driver.
-> > 
-> > Signed-off-by: Arthur Kiyanovski <akiyano@amazon.com>
-> > ---
-> >  MAINTAINERS | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> > 
-> > diff --git a/MAINTAINERS b/MAINTAINERS
-> > index 70be821a1bb3..b477ac33aea0 100644
-> > --- a/MAINTAINERS
-> > +++ b/MAINTAINERS
-> > @@ -1038,7 +1038,7 @@ F:	drivers/thermal/thermal_mmio.c
-> >  
-> >  AMAZON ETHERNET DRIVERS
-> >  M:	Arthur Kiyanovski <akiyano@amazon.com>
-> > -M:	David Arinzon <darinzon@amazon.com>
-> > +M:	ena-linux-upstream-maintainers@amazon.com
-> >  L:	netdev@vger.kernel.org
-> >  S:	Maintained
-> >  F:	Documentation/networking/device_drivers/ethernet/amazon/ena.rst
-> 
-> not sure what the official rules are but could you make it an R:
-> entry? Or even L: ? Our scripts which try to find inactive
-> maintainers / approvers get confused by these M: <list> entries. 
-> 
+Suspend resets the device, emptying its VLAN filter table, and
+virtnet_restore() doesn't re-add the VLAN IDs, so the device drops tagged
+packets once promiscuous mode is off.
 
-Ack.
-Switched the list from M: to R: in v2.
+Track the IDs added through ndo_vlan_rx_add_vid() and re-add them before
+the queues are enabled. The core VLAN list can't be used: it is only
+pushed through 8021q.ko, which a VLAN-filtering bridge doesn't load, and
+it also holds 802.1ad IDs that virtio_net never sees.
 
-Thanks,
-Arthur
+Found by code review, reproduced in QEMU: after an s2idle cycle ARP on
+VLAN 100 got no reply; with the fix all are answered.
+
+Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to support S4")
+Cc: stable@vger.kernel.org
+Acked-by: Eugenio Pérez <eperezma@redhat.com>
+Tested-by: Kees Cook <kees@kernel.org>
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+---
+ drivers/net/virtio_net.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index cb336f9cc5b3..99d74e66d3ee 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -473,6 +473,9 @@ struct virtnet_info {
+ 
+ 	struct virtio_net_rss_config_hdr *rss_hdr;
+ 
++	/* VLAN IDs in the device filter table, added again after a reset */
++	unsigned long active_vlans[BITS_TO_LONGS(VLAN_N_VID)];
++
+ 	/* Must be last as it ends in a flexible-array member. */
+ 	TRAILING_OVERLAP(struct virtio_net_rss_config_trailer, rss_trailer, hash_key_data,
+ 		u8 rss_hash_key_data[NETDEV_RSS_KEY_LEN];
+@@ -3996,6 +3999,7 @@ static int virtnet_vlan_rx_add_vid(struct net_device *dev,
+ 	if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
+ 				  VIRTIO_NET_CTRL_VLAN_ADD, &sg))
+ 		dev_warn(&dev->dev, "Failed to add VLAN ID %d.\n", vid);
++	set_bit(vid, vi->active_vlans);
+ 	return 0;
+ }
+ 
+@@ -4006,6 +4010,8 @@ static int virtnet_vlan_rx_kill_vid(struct net_device *dev,
+ 	__virtio16 *_vid __free(kfree) = NULL;
+ 	struct scatterlist sg;
+ 
++	clear_bit(vid, vi->active_vlans);
++
+ 	_vid = kzalloc_obj(*_vid);
+ 	if (!_vid)
+ 		return -ENOMEM;
+@@ -5807,6 +5813,15 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
+ 
+ static int init_vqs(struct virtnet_info *vi);
+ 
++static void virtnet_restore_vlans(struct virtnet_info *vi)
++{
++	unsigned int vid;
++
++	for_each_set_bit(vid, vi->active_vlans, VLAN_N_VID)
++		if (virtnet_vlan_rx_add_vid(vi->dev, htons(ETH_P_8021Q), vid))
++			netdev_warn(vi->dev, "Failed to restore VLAN ID %u\n", vid);
++}
++
+ static int virtnet_restore_up(struct virtio_device *vdev)
+ {
+ 	struct virtnet_info *vi = vdev->priv;
+@@ -5825,6 +5840,7 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 	rtnl_lock();
+ 
+ 	virtnet_send_mac_address(vi, vi->dev->dev_addr);
++	virtnet_restore_vlans(vi);
+ 
+ 	if (netif_running(vi->dev))
+ 		err = virtnet_open(vi->dev);
+-- 
+2.43.0
+
+
 
