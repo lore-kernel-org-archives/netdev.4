@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797755961;
-	b=uVyvdQ1S9xHt6j/5iJDQsz944eFYEvZGL24KlCe/+oBJzH2mM5AvkAoXdhmsAHQLqJpr
-	 Pug2nr2YY0rMmqzg7FWIXrXLzf3VFNAFvvU6qP5UC6RQQeNuJpl/Lgf79n6fhLx6zuUL1
-	 /xxDrJ0tl4PqwroTZnZ6ve0/Eqkc+b+YoNd8xCf3sw0Neg9xE0cYtaW6aHGv+n80M5DaU
-	 Fycrw5LB8OXVjb89fUOsJQNL+n6qHTBKWte9lqqRKI+oiDgx1FOaIqTr8IahBORNlArc0
-	 sPL3tIi4MjkJFE8XpEDG0YI2xOWCrdvWIcNqP/M8R0PGHu4hIE7HNuNFlzxVx1T3lKw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797755961;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QKkAYmCBX41j/UQ+2E5AiG/M3SWPFPsQ5KsvDjGYdA4=;
-	b=5lC+TjaF2fdaBqc7/Bb9pHi2xd9nDZKAZ8pdZ384JCfJje9SAjY6rBJ/+KiaOdQ2gZDo
-	 HcO9sWHcrIQ6+AhckvbpZpdaJvqrQFbcueVBB7KGMKpk61HalkFV+vb5KntDkfPKm4WDf
-	 QE8uhLQF3TL24FS9XOaJbEF3Dtk0WP/DvSvZOB40dpK7/3UXY/rMyrwc1454J8SaxZKzL
-	 70hpgiNn3NVgY1lwT+1yM9clO4PcqTCq0WzHINhgI31Bg3Xx1nhUHGTwpY2yv0UWQywkk
-	 U+Uw7eaODAwYj6t1gcwxqarEqapdnHEKlyua3dB1oSjUaq5ABDiJvnoOK3SiMZYrRUg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZiPV/5zl";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797756080;
+	b=plBw+p+gJhcCtNGLcy89TAflhd1LrmdDbqdz4VUg5spUPKjfTAuLidG06TIcDWWAPNOT
+	 isl/OVsoJDz++8VpLpGaci70bEeoavPog1FtUutbfjGrhsfUtAHVwarOZ1A/GkJ8WUCVd
+	 hop8EapU51vEJ9H6N6BlmIFiH0apAGe90pibrQ3hdX733uJLs/ntAaRIlmr7UrpvzhsjW
+	 He2ARWSoWee8U5hr6N3VRX59OkaX5rZ+JJS55kChI6xF6hqF3FxmPKRKgB/ZlSoyAlvyQ
+	 FDBh2qZ0xwMBaw2XfHpDRO3qY/JEgbosPOWoJavjrOIfJUV8ux397lzIPkpNxNq3IhQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797756080;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oIcX65baq8cDfqdJg1dKuPTo8e4SqNr4VDXcf1dTvHw=;
+	b=jLZlFDbF4ExZ2EDbUf1HW6uk2cU74k+BfPfDij5WqGpHBeSd58iJwyCYFZtLfoJ2KH8Q
+	 Cn3v1zUqaAZIhtCBCWUMyPVpxrUMVI6VJj8MDR+p1QdjChlq3Lqy8cWudCmxESzovKBEV
+	 GFyQ/cBStUk9WmfSmXwZPO/ELounX8Ms9GOD6UDjkd7tyxmxiHVqRiI3Vi8z3YuwqJwyq
+	 GPkRArf4dCR/rIrz2Nwx9TbsdcmIq1JU89+jXPxuu/meYIpwiQumYwfW+MDk7KlbubzDF
+	 l9GjIQe0s6eHsYDOJXDm+kRkf882eSA4GcMhFDpLtokksBfypx4ze6aJL2KMenSfW9w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RHZmvWxn;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43661606A6A9;
-	Sun, 20 Dec 2026 08:39:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F135E606A325
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 08:41:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZiPV/5zl
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797755960;
-	b=18jxvimEP7st7+1W6CCJsYs0VL5xs/VYFxDnUaXuPHDjyvwXnnQVSMJrPtiE/j9QLp+P
-	 XES4zvB8PFEGna2UUKwNz5JFbKngSpQ5UmzrTf06nMG8OmJWaZAhSgBrF8lJf2RKFW+SB
-	 uczV1n2sIsde4rp7s2NzV/h/6NchraVKHwvcW3G9C/5jONTghK31L1eEo5c8rjInDmqOR
-	 COhIAzuQeUngbvZ3cC/wn3THS7o1r6idD4mcbXXEkFGgLZAKRuLofdMdL6ziEPwYm84c5
-	 WvHKuJqCT1xDG5IXImsviQBQydhIrb6AHblxguy3AW/X33usIhlYGOpJiPTdzc1Qx9Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797755960;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QKkAYmCBX41j/UQ+2E5AiG/M3SWPFPsQ5KsvDjGYdA4=;
-	b=sF4jnYHWmBy267X7Wae4nKjjF5uE96Wi4iE84B0fl9bhI9Paysuj2MbNJSkAJGzL6EOJ
-	 Zuu6UlmEizHGjSulB99ElGGpl1vhz/DUZpaC5LmgwPr98Aemo2NUtmxju5di4bysBpQQv
-	 86P4Gpx2QQAzB4ugYcRU88VcEMiRhs9m90XIGemSDFWAplYTNDPin/D9lub6C08k1WtgX
-	 74lJSwIjq+BlxvV0YM0/J76rJmPazT2wfSwbxd+H1a8TwAqJF8gaf249g1pppELAEmuS5
-	 GiQzr13hBjmc0vHFZBFW0nwMFN5GVDVYilfPyfch101T34QXd7666eZT2szfBRxutkQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 63F321F000E8;
-	Sun, 20 Dec 2026 08:39:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RHZmvWxn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E68D31F000D9;
+	Sun, 20 Dec 2026 08:41:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797755960;
-	bh=QKkAYmCBX41j/UQ+2E5AiG/M3SWPFPsQ5KsvDjGYdA4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZiPV/5zlQyooVEIeHelGgCLwZdzy2ewm1XokLOvgyanUS26/F2WvLzEE7GfljSNQ9
-	 y65mkZm+gezAJWOaEr/MY/rbTzTryHhmSBOud4XaT75HkT+Nx+6NMdHFnYM0XFyMZ3
-	 mnOZurr5vSqAFOeWhp+aHFegQ8yvSsffuUzaODGm5DT7NBgxud2516qgEtle8KU5bi
-	 S0NX7OBhSwp93NYGLG90qg9CBSMz+xPEWbG6uNPQo0PdEAjVgUNzGrCJKdorl2PFug
-	 ftCMyXOuYsBWGFRxQ3ow7fyxtQX5msRc7l8+tW3t2XIR4iGmxSesRFOBHyLp22az/2
-	 1K4QBu1i9WIQg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7789355BD2;
-	Sun, 20 Dec 2026 08:39:18 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Sun, 20 Dec 2026 03:39:20 -0500
-Subject: [PATCH RFC net v6 05/10] net/iucv: factor out the HiperSockets
- frame dispatch and state changes
+	s=k20260515; t=1797756079;
+	bh=oIcX65baq8cDfqdJg1dKuPTo8e4SqNr4VDXcf1dTvHw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=RHZmvWxn/1GUj3HbM6Q37f+Ro10RGN95S4oxm4U4qaNfyZGvMFl8QzXyPIwyd50Sc
+	 yMAa+/6BF8zErCThQ9n3U2mPtnkolNBVLUlLSoDIQzyrGBqrooq9nsGrQ70efp0Aoy
+	 GuOcrwxN0FW9SLmcjklJKalU9vuVV0+PcJzWkoXy/pdjnMptnC9aSBuAvgavGWfIU2
+	 PHJYKNNr1s+LMmaouCJw2uAiIVGmlP33Gi+te1MjpjMwjXK9LGySZZs7YJ4HFtr2lS
+	 ZSHK/dTgdnA/vcr0xv3t/CjCLdd6WDfymr8y5EP+cQrqwrgxwlbp6kc+75YB8YZYpU
+	 AQd0rcpYAaKyA==
+Subject: Re: [PATCH net] net/sched: act_ct: restore tc_at_ingress after
+ defragmentation
+From: netdev-bot+sashiko@kernel.org
+To: z2ad0nam@gmail.com
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, netdev@vger.kernel.org, marcelo.leitner@gmail.com,
+ paulb@mellanox.com, yossiku@mellanox.com
+Date: Sun, 20 Dec 2026 08:41:18 +0000
+Message-ID: <179775607848.3147.167475227040967877@kernel.org>
+In-Reply-To: <20261216082959.90885-1-z2ad0nam@gmail.com>
+References: <20261216082959.90885-1-z2ad0nam@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,288 +64,198 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-b4-disp-d4e86ca3-v6-5-fdf21043a3b3@proton.me>
-References: <20261220-b4-disp-d4e86ca3-v6-0-fdf21043a3b3@proton.me>
-In-Reply-To: <20261220-b4-disp-d4e86ca3-v6-0-fdf21043a3b3@proton.me>
-To: Willem de Bruijn <willemb@google.com>, 
- Hidayath Khan <hidayath@linux.ibm.com>, 
- Alexandra Winter <wintera@linux.ibm.com>, 
- "David S. Miller" <davem@davemloft.net>, Paolo Abeni <pabeni@redhat.com>, 
- Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>, 
- Thorsten Winkler <twinkler@linux.ibm.com>, Simon Horman <horms@kernel.org>, 
- linux-s390@vger.kernel.org, netdev@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797755956; l=7935;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=llMc6PLmH7RyWkqPvsAmsqybqvXoJY9ukT1Mt9aXjEU=;
- b=1PS1IM6GHbl2s5DLMHATg9sJjQBAZ238mfBZ0WKETTLSFFDymNjY1KwkH4iqtTeB/ojhGZXnK
- JTT+WIhpYFjD/gkH9wWZC8dn5Iwdukm70BeZOOFA3ZZq2OtBsakrkJk
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Reply-To: hexlabsecurity@proton.me
-Content-Transfer-Encoding: 7bit
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Move the switch on the frame type out of afiucv_hs_rcv() into
-afiucv_hs_dispatch(), and the state changes a SYN|ACK, a SYN|FIN and a
-FIN make into afiucv_hs_synack(), afiucv_hs_synfin() and
-afiucv_hs_fin(). The three are still called under the bh_lock_sock() of
-their callbacks, which now test sk where they tested iucv_sk(sk), a
-cast of it. They are defined ahead of iucv_proto: the next patch
-reaches them from proto->release_cb. afiucv_hs_synfin() and
-afiucv_hs_fin() are the same for now and stay two: a later patch sets
-RCV_SHUTDOWN in the second only.
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
 
-No functional change. The next patch runs the dispatch from a second
-place and the three state changes from the task that owns the socket.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Cc: stable@vger.kernel.org # 6.18.x, needed by the next patch
-Tested-by: Hidayath Khan <hidayath@linux.ibm.com>
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
----
-v6: no change; Tested-by from Hidayath [8].
-v5: https://lore.kernel.org/netdev/20261203-b4-disp-8029c32d-v5-5-0bce531e20d0@proton.me/
-v4: https://lore.kernel.org/netdev/20261114-b4-disp-fc0634a3-v4-5-f96c506447ce@proton.me/
-v3: https://lore.kernel.org/netdev/20261110-b4-disp-2a6b4364-v3-4-35677b68e697@proton.me/
+- [High] net/sched: act_ct: missing nf_skip_egress restore breaks
+  skb_at_tc_egress()
 
-checkpatch asks for a Fixes: tag because of the stable line. There is
-none to give: the patch fixes nothing and is marked for stable only so
-that 6/10 applies there.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the patch only
+  partly handles it, and the commit message claims more than the patch…
 
-No functional change, by inspection; v5's notes (link above) have the
-test of that on v5. v6 gives v5's result in v5's default, z/VM and
-opt-in tests (cover letter).
+--
 
-[n]: the references of the cover letter.
----
- net/iucv/af_iucv.c | 155 ++++++++++++++++++++++++++++++++++-------------------
- 1 file changed, 99 insertions(+), 56 deletions(-)
+net/sched: act_ct: restore tc_at_ingress after defragmentation
 
-diff --git a/net/iucv/af_iucv.c b/net/iucv/af_iucv.c
-index 9a98d032e46c..541a1a4b94b3 100644
---- a/net/iucv/af_iucv.c
-+++ b/net/iucv/af_iucv.c
-@@ -39,6 +39,44 @@
- 
- static char iucv_userid[80];
- 
-+/**
-+ * afiucv_hs_synack() - connect a socket, on the SYN|ACK to its SYN
-+ * @sk:		the socket, in IUCV_BOUND
-+ * @window:	the window in the SYN|ACK: the frames the peer takes from us
-+ *
-+ * Context: Softirq, under bh_lock_sock().
-+ */
-+static void afiucv_hs_synack(struct sock *sk, u16 window)
-+{
-+	iucv_sk(sk)->msglimit_peer = window;
-+	sk->sk_state = IUCV_CONNECTED;
-+	sk->sk_state_change(sk);
-+}
-+
-+/**
-+ * afiucv_hs_synfin() - refuse a socket, on the SYN|FIN to its SYN
-+ * @sk:		the socket, in IUCV_BOUND
-+ *
-+ * Context: As afiucv_hs_synack().
-+ */
-+static void afiucv_hs_synfin(struct sock *sk)
-+{
-+	sk->sk_state = IUCV_DISCONN;
-+	sk->sk_state_change(sk);
-+}
-+
-+/**
-+ * afiucv_hs_fin() - disconnect a socket, on the FIN of its peer
-+ * @sk:		the socket, in IUCV_CONNECTED
-+ *
-+ * Context: As afiucv_hs_synack().
-+ */
-+static void afiucv_hs_fin(struct sock *sk)
-+{
-+	sk->sk_state = IUCV_DISCONN;
-+	sk->sk_state_change(sk);
-+}
-+
- static struct proto iucv_proto = {
- 	.name		= "AF_IUCV",
- 	.owner		= THIS_MODULE,
-@@ -2041,18 +2079,14 @@ static int afiucv_hs_callback_syn(struct sock *sk, struct sk_buff *skb)
-  */
- static int afiucv_hs_callback_synack(struct sock *sk, struct sk_buff *skb)
- {
--	struct iucv_sock *iucv = iucv_sk(sk);
--
--	if (!iucv || sk->sk_state != IUCV_BOUND ||
--	    !READ_ONCE(iucv->syn_sent)) {
-+	if (!sk || sk->sk_state != IUCV_BOUND ||
-+	    !READ_ONCE(iucv_sk(sk)->syn_sent)) {
- 		kfree_skb(skb);
- 		return NET_RX_SUCCESS;
- 	}
- 
- 	bh_lock_sock(sk);
--	iucv->msglimit_peer = iucv_trans_hdr(skb)->window;
--	sk->sk_state = IUCV_CONNECTED;
--	sk->sk_state_change(sk);
-+	afiucv_hs_synack(sk, iucv_trans_hdr(skb)->window);
- 	bh_unlock_sock(sk);
- 	consume_skb(skb);
- 	return NET_RX_SUCCESS;
-@@ -2063,17 +2097,14 @@ static int afiucv_hs_callback_synack(struct sock *sk, struct sk_buff *skb)
-  */
- static int afiucv_hs_callback_synfin(struct sock *sk, struct sk_buff *skb)
- {
--	struct iucv_sock *iucv = iucv_sk(sk);
--
--	if (!iucv || sk->sk_state != IUCV_BOUND ||
--	    !READ_ONCE(iucv->syn_sent)) {
-+	if (!sk || sk->sk_state != IUCV_BOUND ||
-+	    !READ_ONCE(iucv_sk(sk)->syn_sent)) {
- 		kfree_skb(skb);
- 		return NET_RX_SUCCESS;
- 	}
- 
- 	bh_lock_sock(sk);
--	sk->sk_state = IUCV_DISCONN;
--	sk->sk_state_change(sk);
-+	afiucv_hs_synfin(sk);
- 	bh_unlock_sock(sk);
- 	consume_skb(skb);
- 	return NET_RX_SUCCESS;
-@@ -2084,19 +2115,15 @@ static int afiucv_hs_callback_synfin(struct sock *sk, struct sk_buff *skb)
-  */
- static int afiucv_hs_callback_fin(struct sock *sk, struct sk_buff *skb)
- {
--	struct iucv_sock *iucv = iucv_sk(sk);
--
- 	/* other end of connection closed */
--	if (!iucv) {
-+	if (!sk) {
- 		kfree_skb(skb);
- 		return NET_RX_SUCCESS;
- 	}
- 
- 	bh_lock_sock(sk);
--	if (sk->sk_state == IUCV_CONNECTED) {
--		sk->sk_state = IUCV_DISCONN;
--		sk->sk_state_change(sk);
--	}
-+	if (sk->sk_state == IUCV_CONNECTED)
-+		afiucv_hs_fin(sk);
- 	bh_unlock_sock(sk);
- 	consume_skb(skb);
- 	return NET_RX_SUCCESS;
-@@ -2164,6 +2191,57 @@ static int afiucv_hs_callback_rx(struct sock *sk, struct sk_buff *skb)
- 	return NET_RX_SUCCESS;
- }
- 
-+/**
-+ * afiucv_hs_dispatch() - run the callback of a frame
-+ * @sk:		the socket the frame is for, or NULL if there is none
-+ * @skb:	the frame
-+ *
-+ * Context: Softirq.
-+ * Return: NET_RX_SUCCESS.
-+ */
-+static int afiucv_hs_dispatch(struct sock *sk, struct sk_buff *skb)
-+{
-+	struct af_iucv_trans_hdr *trans_hdr = iucv_trans_hdr(skb);
-+	int err = NET_RX_SUCCESS;
-+
-+	switch (trans_hdr->flags) {
-+	case AF_IUCV_FLAG_SYN:
-+		/* connect request */
-+		err = afiucv_hs_callback_syn(sk, skb);
-+		break;
-+	case (AF_IUCV_FLAG_SYN | AF_IUCV_FLAG_ACK):
-+		/* connect request confirmed */
-+		err = afiucv_hs_callback_synack(sk, skb);
-+		break;
-+	case (AF_IUCV_FLAG_SYN | AF_IUCV_FLAG_FIN):
-+		/* connect request refused */
-+		err = afiucv_hs_callback_synfin(sk, skb);
-+		break;
-+	case (AF_IUCV_FLAG_FIN):
-+		/* close request */
-+		err = afiucv_hs_callback_fin(sk, skb);
-+		break;
-+	case (AF_IUCV_FLAG_WIN):
-+		err = afiucv_hs_callback_win(sk, skb);
-+		if (skb->len == sizeof(struct af_iucv_trans_hdr)) {
-+			consume_skb(skb);
-+			break;
-+		}
-+		fallthrough;	/* and receive non-zero length data */
-+	case (AF_IUCV_FLAG_SHT):
-+		/* shutdown request */
-+		fallthrough;	/* and receive zero length data */
-+	case 0:
-+		/* plain data frame */
-+		IUCV_SKB_CB(skb)->class = trans_hdr->iucv_hdr.class;
-+		err = afiucv_hs_callback_rx(sk, skb);
-+		break;
-+	default:
-+		kfree_skb(skb);
-+	}
-+	return err;
-+}
-+
- /*
-  * afiucv_hs_rcv() - base function for arriving data through HiperSockets
-  *                   transport
-@@ -2244,42 +2322,7 @@ static int afiucv_hs_rcv(struct sk_buff *skb, struct net_device *dev,
- 	 data -> send FIN
- 	 SYN|ACK, SYN|FIN, FIN -> no action? */
- 
--	switch (trans_hdr->flags) {
--	case AF_IUCV_FLAG_SYN:
--		/* connect request */
--		err = afiucv_hs_callback_syn(sk, skb);
--		break;
--	case (AF_IUCV_FLAG_SYN | AF_IUCV_FLAG_ACK):
--		/* connect request confirmed */
--		err = afiucv_hs_callback_synack(sk, skb);
--		break;
--	case (AF_IUCV_FLAG_SYN | AF_IUCV_FLAG_FIN):
--		/* connect request refused */
--		err = afiucv_hs_callback_synfin(sk, skb);
--		break;
--	case (AF_IUCV_FLAG_FIN):
--		/* close request */
--		err = afiucv_hs_callback_fin(sk, skb);
--		break;
--	case (AF_IUCV_FLAG_WIN):
--		err = afiucv_hs_callback_win(sk, skb);
--		if (skb->len == sizeof(struct af_iucv_trans_hdr)) {
--			consume_skb(skb);
--			break;
--		}
--		fallthrough;	/* and receive non-zero length data */
--	case (AF_IUCV_FLAG_SHT):
--		/* shutdown request */
--		fallthrough;	/* and receive zero length data */
--	case 0:
--		/* plain data frame */
--		IUCV_SKB_CB(skb)->class = trans_hdr->iucv_hdr.class;
--		err = afiucv_hs_callback_rx(sk, skb);
--		break;
--	default:
--		kfree_skb(skb);
--	}
--
-+	err = afiucv_hs_dispatch(sk, skb);
- 	if (sk)
- 		sock_put(sk);
- 	return err;
+This patch saves skb->tc_at_ingress before tcf_ct_handle_fragments()
+calls nf_ct_handle_fragments(), and restores it together with the tc
+control block. This fixes a use-after-free. The trigger is a datagram
+whose first fragment was queued at tc ingress and which is completed at
+clsact egress, so a later mirred redirect takes the ingress path.
+
+> diff --git a/net/sched/act_ct.c b/net/sched/act_ct.c
+> index 7602733d7f6b3..96df055d80e11 100644
+> --- a/net/sched/act_ct.c
+> +++ b/net/sched/act_ct.c
+
+[ ... ]
+
+> @@ -873,12 +874,14 @@ static int tcf_ct_handle_fragments(struct net *net, struct sk_buff *skb,
+>  		return 0;
+>  
+>  	cb = *tc_skb_cb(skb);
+> +	at_ingress = skb_at_tc_ingress(skb);
+>  	err = nf_ct_handle_fragments(net, skb, zone, family, &proto, &cb.mru);
+>  	if (err)
+>  		return err;
+>  
+>  	*defrag = true;
+>  	*tc_skb_cb(skb) = cb;
+> +	skb->tc_at_ingress = at_ingress;
+
+[Severity: High]
+Does restoring tc_at_ingress alone leave the skb in a state that
+skb_at_tc_egress() misreads?
+
+skb_at_tc_egress() is:
+
+    return skb->nf_skip_egress && !skb_at_tc_ingress(skb);
+
+nf_skip_egress is also in the headers group. skb_morph() in
+inet_frag_reasm_prepare() copies it from the first fragment, just like
+tc_at_ingress. __netif_receive_skb_core() sets it around
+sch_handle_ingress(), and __dev_queue_xmit() sets it around
+sch_handle_egress(). A head queued by act_ct at clsact ingress
+therefore carries tc_at_ingress = 1 and nf_skip_egress = 1.
+
+act_ct can also run in a sch_red qevent block. tcf_qevent_init() binds
+a shared block, and is_ingress_or_clsact() returns true for any shared
+block, so tcf_ct_init() accepts it. In that case act_ct runs from
+red_enqueue() via tcf_qevent_handle(). By then __dev_queue_xmit() has
+already cleared nf_skip_egress and left the netdev_xmit_skip_txqueue()
+save/restore window, so both bits are 0.
+
+Suppose the head was queued at clsact ingress and the last fragment
+completes the datagram in red_enqueue(). Before this patch both bits
+came back as 1 and skb_at_tc_egress() was false. With this patch
+tc_at_ingress is put back to 0 but nf_skip_egress stays 1. So
+skb_at_tc_egress() now returns true inside red_enqueue().
+
+A skbedit queue_mapping action later in the same qevent block then
+does:
+
+    if (skb_at_tc_egress(skb))
+        netdev_xmit_skip_txqueue(true);
+
+This happens outside any save/restore. __dev_queue_xmit() saves the
+previous value and writes it back after sch_handle_egress(). Wouldn't
+the stale true then stay latched in softnet_data.xmit.skip_txqueue (or
+current->net_xmit on PREEMPT_RT)? A __dev_queue_xmit() nested inside
+an outer sch_handle_egress(), for example via mirred, would hand it
+back to the outer call. The outer call would then skip
+netdev_core_pick_tx() and use whatever skb->queue_mapping the outer
+packet has.
+
+Separately, and not new with this patch, nf_skip_egress itself is left
+at the first fragment's value.
+
+If it stays 1 after red_enqueue() and the skb reaches
+__dev_queue_xmit() again, nf_hook_egress() returns early and the
+nftables netdev egress chains are skipped. A mirred egress redirect or
+a tunnel xmit would get there.
+
+The opposite direction is also possible. The head can be queued with
+nf_skip_egress = 0 by red_enqueue(), netfilter PREROUTING or OVS. All
+of these use the same IP_DEFRAG_CONNTRACK_IN + zone user for IPv4. If
+the datagram is then completed at clsact egress, the bit is cleared.
+skb_at_tc_egress() is then false for the rest of the egress hook, and
+a mirred redirect runs the target's nf_hook_egress() again.
+
+Should tcf_ct_handle_fragments() save and restore nf_skip_egress
+together with tc_at_ingress under CONFIG_NET_EGRESS? Or would it be
+cleaner to restore all of the tc/xgress-owned bits as a unit? That way
+skb_at_tc_ingress() and skb_at_tc_egress() stay consistent with the
+hook that is actually running.
+
+Setting this up needs CAP_NET_ADMIN, but once it is configured the
+fragments can come from any remote peer.
+
+[Severity: High]
+This isn't a bug introduced by this patch, but is tc_at_ingress the only
+state inherited from the first fragment that matters here?
+
+When a non-first fragment completes the datagram,
+inet_frag_reasm_prepare() does:
+
+    skb_morph(skb, head);
+
+The skb returned here then also has the first fragment's data buffer and
+headroom. It also has that fragment's mac and network header offsets,
+mac_len, and the rest of the header group (tc_depth, mark, priority,
+tstamp, ...).
+
+After that, inet_frag_reasm_finish() leaves data at the first fragment's
+network header:
+
+    skb_push(head, head->data - skb_network_header(head));
+
+tcf_ct_act() computes nh_ofs from the completing fragment before defrag.
+It pushes the same value back afterwards:
+
+    nh_ofs = skb_network_offset(skb);
+    skb_pull_rcsum(skb, nh_ofs);
+    err = tcf_ct_handle_fragments(net, skb, family, p->zone, &defrag,
+                                  &skb_is_ours);
+    ...
+out_push:
+    skb_push_rcsum(skb, nh_ofs);
+
+The ip_defrag() queue key is made of these fields:
+
+    saddr, daddr, user (IP_DEFRAG_CONNTRACK_IN + zone), vif, id, protocol
+
+vif is 0 unless an L3 master device is involved. So fragments that act_ct
+sees on different hooks, or on different devices in the same zone, end up
+in the same reassembly queue.
+
+What happens if the first fragment has less headroom than nh_ofs? Can
+skb_push_rcsum() move data below skb->head and hit skb_under_panic()?
+
+A locally generated fragment from raw_send_hdrinc() reserves only
+LL_RESERVED_SPACE(dev), which is 16 bytes for Ethernet:
+
+    hlen = LL_RESERVED_SPACE(rt->dst.dev);
+    ...
+    skb_reserve(skb, hlen);
+
+Suppose the completing fragment passes act_ct in the same zone on the
+egress of a device whose L2 header is longer than 16 bytes. Examples are a
+GRE device with header_ops, or a VLAN device without tag offload and with
+reorder_hdr off. nh_ofs would then be larger than the headroom available.
+
+If there is enough headroom, the pushed bytes are whatever the first
+fragment left there, not the header the egress path built.
+
+Take the case this patch fixes: head queued at tc ingress, datagram
+completed at clsact egress. Would the pushed bytes be the ingress frame's
+Ethernet header, with our own MAC as the destination? For locally built
+buffers, would they be uninitialised headroom?
+
+The frame would then be transmitted, refragmented or mirred with stale L2
+bytes. In the reverse direction (head queued at egress, datagram completed
+at ingress), mac_len and mac_header come from the egress-side skb.
+
+The commit message says:
+
+    With this patch the reproducer shows no KASAN report, and the
+    reassembled packet is cloned and redirected as it is when both
+    fragments go through the egress hook.
+
+Is this accurate beyond the mirred clone decision? The L2 layout of the
+reassembled packet still seems to come from the first fragment.
+
+Triggering this needs CAP_NET_ADMIN and CAP_NET_RAW over the netns, the
+same requirement as for the use-after-free fixed here.
 
 -- 
-2.56.1
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216082959.90885-1-z2ad0nam%40gmail.com
