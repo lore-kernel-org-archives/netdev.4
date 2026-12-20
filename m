@@ -1,70 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728460;
-	b=JPYWj8vZeNc8LeOfwhwaQDULbAk0CX8O7CWhrlVJRHcuuB+uK2eO4k+2HTQdoicePJsQ
-	 eDVXklZoRJhdP4ib1Fy5gO8rPv96jT4bQ/6hF0vwMFXBU78C0/JfRtWGCqHYA+0+TiyOR
-	 f+h7zvUSgzs1gcHkHfKna97qlRqOlmyUURnAylCBZjmcnUANEZ4AWpVT5ybkGmwt8ll2r
-	 Ilstefs57kufavx7m2gGC0rS08s4nzplkLflknjB+ihTBGLhDC5DXZEOT0M9JFdET0cVC
-	 UIZ3b5ttmsyKKm42cmooPDkkGrTLrccKQLaf2IBUR2qyHz4qdS8DBxMU3u1cdkh0eEA==
+	t=1797728466;
+	b=f4tllthakbZ0Gk7VjYQUEdrNqkz7EGNYT5etHMF7nVJicypwl6OmrW5WxJzIQyT1Zu12
+	 ytmwziV8Px8BlWoHM72+tVWMZqKasaYIaqdkN/be5fCqfjyjLkN+gH43RoseRo5VM0DGg
+	 Mvicl8HePhEvTAxlliQUDE2XvDbBp07SRUOW8gdFfHJb8SrGDjP2Esirmo/q08dhvgVkS
+	 Akgu+w4DlWRsQeg6Q/O1R28XcNE8DyntByGV42zrYkCcDciHmmwgSb3YwTuZOazd5ABi+
+	 0wRRdayVz7cKi2r7kpIUQtNnKLmOETej90W95M7umF4r4fx5cxKElklA7EbXRkkcgSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728460;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UsjqZn89gisRomI+334z+o6p91DiDePN+Kf5k9Q2CWY=;
-	b=iMto91eUFCvww0k37e1nN00hQLca7ime7wkqErBwbit+umQtuCYez5M0wzOIwn7rjDue
-	 oPxlZcvHdBVmyWCUiCm5nQhnUtRAkTzWVqIw2nVhPn2/llLibPnsUOtMLvYfCpNCZLnAH
-	 x3K2pvuTj4Y3AfqY7ZHCvQSHM1Mrz82H6Ieju7piASlTn88sQiF0/fFoicfVcx5AxQBI+
-	 IjXBHUx0OFKrkpENomzSWx2EVrwTjmPmrmjat0JZ86hYG5EdwoBcyxVZwvQAdjWSx7Xmh
-	 CO0TsZwlL2jxDOzL7n00WzuioYjl6yd36+mUiNSfiWmgcZ13wg74kJy+bbEyqlwhU/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728466;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=rXISgIzaKAQO4a/hUY90HNwonAnWLRnCMFuB1gK93qY=;
+	b=oXT+x4zxW1HlT7zRHqKf9AENb4LSilnMup75F1rfhWgRynoqg1zfkHsmhZ6YQ8vwSRWc
+	 nscNF7nfTekuv2aAIkxwdAvjTU7VGlCrh0qSGMgjhKzJ3NPiKHS7nOdesO2neCcArfuhm
+	 RxchcFQwe+oSUZz9zblWS7XJADClGWiBeryIU2Q7JxEcIEXZaMum5u6m8oTllpU8wV3rT
+	 LIODvaVHkWaWlmGBTfnlmwYWjk4MC6CnUfjeFclekcV9Inn99Gtl4P5yoxcJwJ8Lji8TJ
+	 b7allOtDjd5S6FiQvcpZWjkur2M3F8iV83o9v6iQ4hvRn0h+PXBMCa8rAvqXarS6Rhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gnCp0m2j;
-	arc=none smtp.remote-ip=95.215.58.69
-Received: from mta1.migadu.com (out-69.mta1.migadu.com [95.215.58.69])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SVWzomYC;
+	arc=none smtp.remote-ip=209.85.222.199
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C800D606A332
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 01:00:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C800D606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F1C606A32F
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 01:01:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0F1C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gnCp0m2j
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=M8ivIR11ybmWR/BiijkTR+UIFcTtHHgnfqOwheRH8qg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797728457; v=1; x=1798333257;
- b=gnCp0m2jvanSXmI29amtEtqYW7rCeqPSonQngecKjBgSn6+ceYYYeh2dUBiRBzd++i1oJRHA
- gR5iHF7AssdeVf1YBpZXZ3Z1/Vv/aWQFJVFy550xVyEpjYYL5oyXazidUr7qKUdOfqWREqtv6K0
- wtzT65wILd4OzVFPophGUkTA=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a8577f33edc4ffec;
-	Sun, 20 Dec 2026 01:00:57 +0000
-X-Mizu-Trace-ID: a8577f33edc4ffec
-X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: netdev@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>
-Subject: [PATCH net v2 2/2] nexthop: fix NULL deref during IPv6 nexthop replace
-Date: Sun, 20 Dec 2026 09:00:16 +0800
-Message-ID: <20261220010018.162455-2-jiayuan.chen@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261220010018.162455-1-jiayuan.chen@linux.dev>
-References: <20261220010018.162455-1-jiayuan.chen@linux.dev>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SVWzomYC
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9525571f5ccso171618785a.3
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 17:01:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797728465; x=1798333265; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rXISgIzaKAQO4a/hUY90HNwonAnWLRnCMFuB1gK93qY=;
+        b=SVWzomYC90Vxa8T9WZXRJqnbxyQ3btVh8BM48qnXjnTiDUzFGAi6W4jyKrVoS3gL+C
+         xTNiSIjwgd+GDrLKDOMktUyNiOmVnEZ8AalU8d/gmuL5sNlEAXl/RcbtcrewZKOkoePd
+         8ztiK0TSV3Js+bjNSJ8ie930xv0LTGOXsTVqSo2TKN24sa+Z+4t+txCJdJsYqEkW01Mw
+         YnKeKGW8hPT6T8CRJxfpK5L+3h8ANeUG6lrYPCuqKyTW/7h/FR5N4hBbsaEvakp52QL9
+         JnK4IImHzdZtnCliB9JfByOUtuMGCZDCCIXSND79es8xGN1hq1uBG/V5vCYwgSUYsXtj
+         QZ/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797728465; x=1798333265;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rXISgIzaKAQO4a/hUY90HNwonAnWLRnCMFuB1gK93qY=;
+        b=oQKhQSm9htWseel0r/JxhxWJ7zrDd5D1snspPBGGvf4dvinlI31hoBKXVgppaXmd2l
+         IxvHBtfTo/Fruo0KyZ087VmBFX3n2kSTpl6PefTxiI7bJOvj0Wn5iBQR6Yh3VerowmTc
+         YMBRJvZ8IpyvLKgHzK8VLL0dAkmZanFZ7Zehnqi1hv3hadmDzFyQM8eYkPrp9EDPNuso
+         n28Nzim9ikdLJXv+XGzk1ZCuqbvfRWu94w/mSahS2WGBWYf1FKx6IVmXZK+qKDuJBwHk
+         I3myInKXk4IoqKES+2p/22v+2etfSRUpEysNuUl30uJNfxpbwtIRx53E6rUgU34sGmkL
+         YtRA==
+X-Forwarded-Encrypted: i=1; AL+hErEHuxMYgeX75jM+517tI4eHFeduxC2p3l7n4y75Iw82WhWybUyBjg97kb/fdTae4slUgh6qZJ0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFwvD2OXxmP2qCBj/cv3LXuBNYnZTMCNhGl04kRsroXvjGGAPL6
+	VSNkmmRX8gHcJ4eesPf9fv613uR+NYK4LmCEOhKsXw1zJsJt1HivdvkrJpGQG99PLELVmm7ZT4q
+	RlFkPzCLYyw==
+X-Received: from qttt18-n1.prod.google.com ([2002:a05:622a:aa12:10b0:55e:ac48:19b1])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:352:b0:535:266e:f121
+ with SMTP id d75a77b69052e-5606c38e544mr43967861cf.1.1797728464545; Sat, 19
+ Dec 2026 17:01:04 -0800 (PST)
+Date: Sat, 19 Dec 2026 20:01:04 -0500
+In-Reply-To: <20261216213505.3217962-1-mmyangfl@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,63 +77,68 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261216213505.3217962-1-mmyangfl@gmail.com>
+Message-ID: <willemb.ac06887032@google.com>
+Subject: Re: [PATCH net-next v10 0/2] net: dsa: motorcomm: Add limited ACL
+ flow statistics support
+From: Willem de Bruijn <willemb@google.com>
+To: David Yang <mmyangfl@gmail.com>, netdev@vger.kernel.org
+Cc: David Yang <mmyangfl@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
+	Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Content-Type: text/plain; charset="utf-8"
 
-An IPv6 route being deleted is unlinked from f6i_list first, but its
-nexthop is still read afterwards for the delete notification:
+David Yang wrote:
+> This series uses the yt921x hardware flow counters to implement
+> .cls_flower_stats(). A counter in packet mode is assigned to skip_sw rules
+> that cannot drop frames. skip_sw rules whose stats request cannot be met
+> are rejected, and non-skip_sw rules never get a counter.
+> 
+> v10:
+>  - set FLOW_ACTION_HW_STATS_DISABLED when no counter
+> v9: https://lore.kernel.org/r/20261212231742.1908001-1-mmyangfl@gmail.com
+>  - fix use-after-free in yt921x_acl_del()
+> v8: https://lore.kernel.org/r/20261211202402.1381466-1-mmyangfl@gmail.com
+>  - reuse counter for shared TC blocks
+> v7: https://lore.kernel.org/r/20261208190947.629582-1-mmyangfl@gmail.com
+>  - do not assign counter for non-skip_sw rules at all
+>  - rewording
+> v6: https://lore.kernel.org/r/20261205053825.3798821-1-mmyangfl@gmail.com
+>  - fix extack message for double counting case
+> v5: https://lore.kernel.org/r/20261203175220.3567678-1-mmyangfl@gmail.com
+>  - warn unsatisfiable stats for non-skip_sw rules via extack
+>  - emit warnings only after every fallible step
+> v4: https://lore.kernel.org/r/20261202140644.3402265-1-mmyangfl@gmail.com
+>  - do not accept DELAYED stats and do not assign counter when DISABLED
+> v3: https://lore.kernel.org/r/20261130164502.1863422-1-mmyangfl@gmail.com
+>  - reword commit message
+>  - fix configuration checks
+> v2: https://lore.kernel.org/r/20261128031905.1355254-1-mmyangfl@gmail.com
+>  - do not assign counter for police rules
+>  - reject explicit delay request
+>  - update lastused only when the counter changes
+> v1: https://lore.kernel.org/r/20261126060127.185631-1-mmyangfl@gmail.com
+> 
+> David Yang (2):
+>   net: dsa: motorcomm: Refactor yt921x_acl_find
+>   net: dsa: motorcomm: Add limited ACL flow statistics support
+> 
+>  drivers/net/dsa/motorcomm/chip.c |   1 +
+>  drivers/net/dsa/motorcomm/chip.h |   4 +
+>  drivers/net/dsa/motorcomm/tc.c   | 215 +++++++++++++++++++++++++++++--
+>  drivers/net/dsa/motorcomm/tc.h   |  19 ++-
+>  4 files changed, 224 insertions(+), 15 deletions(-)
+> 
+> -- 
+> 2.53.0
+> 
 
-  CPU0 (RTM_DELROUTE)                 CPU1 (RTM_NEWNEXTHOP, replace)
+The block freeze sashiko finding looks legitimate. That logic was
+introduced in v8, with fix in v9, so makes sense that it did not
+surface before.
 
-  spin_lock_bh(&table->tb6_lock)
-  fib6_del_route()
-    fib6_purge_rt()
-      list_del_init(&rt->nh_list)
-                                      rtnl_net_lock()
-                                      replace_nexthop()
-                                        fib6_check_nh_list()
-                                          // old->f6i_list is empty
-                                        replace_nexthop_single()
-                                          old->nh_info = newi // IPv4
-                                      rtnl_net_unlock()
-    inet6_rt_del_notify()
-      rt6_fill_node()
-        nexthop_fib6_nh(nh) // NULL
-        fib_nexthop_info()  // NULL deref
-  spin_unlock_bh(&table->tb6_lock)
+PTAL at the findings.
 
-An empty f6i_list does not mean no IPv6 route is still using the nexthop.
-The delete holds tb6_lock, so call synchronize_net() before the nexthop
-is changed from IPv6 to IPv4, to wait for the in-flight delete.
-
-This predates the RTNL removal: a nexthop route can also be deleted
-without RTNL by the GC, e.g. "ip route add ... nhid 1 expires 10".
-
-Fixes: 7bf4796dd099 ("nexthops: add support for replace")
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
----
- net/ipv4/nexthop.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/net/ipv4/nexthop.c b/net/ipv4/nexthop.c
-index 42e55b5a755e..829f5b4f7951 100644
---- a/net/ipv4/nexthop.c
-+++ b/net/ipv4/nexthop.c
-@@ -2617,6 +2617,14 @@ static int replace_nexthop(struct net *net, struct nexthop *old,
- 			return err;
- 	}
- 
-+	/* An IPv6 route unlinked from f6i_list may still be in use, e.g. for
-+	 * the delete notification. Wait for it before 'old' can no longer be
-+	 * used by IPv6.
-+	 */
-+	if (!fib6_check_nexthop(old, NULL, NULL) &&
-+	    fib6_check_nexthop(new, NULL, NULL))
-+		synchronize_net();
-+
- 	if (old->is_group)
- 		err = replace_nexthop_grp(net, old, new, cfg, extack);
- 	else
--- 
-2.43.0
+pw-bot: cr
 
