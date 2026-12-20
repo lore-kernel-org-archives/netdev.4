@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797755887;
-	b=BIi9EuKAabxfzWUx6iXgUlsVOkY0//Az5KYRnGXS3yb/C9Kxdyct410DxGgzLEeB96I9
-	 VG4CylruK6KMPGkhtqQb/ar7oGLxkxz2YKoVZYRdb3MEcKsaI4NvuZuR7oEMWrJ8J5eRj
-	 l1kIWaaWtVqT7Ac4MgUborndCpGrSNQgdk6SIgj24gokpc7vHZ/bKIgdHGHWz6bqHS0u0
-	 NHrTfKCL7vwFw2hzylpAetPXu0/F/RuNYJu5V6nUWOvv+yFK6hMK3Z9R8jKLupA9VbxKJ
-	 q+Ws2jAe9DOEaGcCVxed8ff6kmPbpFSPa+VKJr/7Te3YzULKYCNTmFON8lVVBNUIqtg==
+	t=1797755888;
+	b=F7xTsfYJ3YPsj7fKeTjXY2Mn3TKDpDH2Su7fxeLytSMnoxpKsaSTGn3CUKsYz8qT7CbL
+	 RzB78lJy6X13pAQojue3yVA/NrE/M7Yb6DPPXH2A97zs2VpkX6rOWNUoekzM70RPvO65v
+	 wLmBc3UHdjAkK883De8eaG9JrmjjhethzqCAAm0zAp9BhHv7/ZVAHoGPglOFn79D97T4R
+	 +0ykmru3Omt7DwjqwuhUqWJFOzH53B7YTxX/JZyVF80wakdGB2k/dZpIsPGO1jJFuhUou
+	 eUu5Ad3vNUpFZVIcPVkgnuG2/rRMqnhJqzlBWVS0mALEBS/Fv5isEZwiPCZCwvH5SUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797755887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797755888;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=aKmBQyRrTCtqfxFe4eAKmUFgjuvlk6OctHJAsri3qDo=;
-	b=np5nWQowqgDyKVGSeAuYpJSpRFQCAsHRInpJL+Qg/6WzxRVylpCwxh2kS3Sv+WGw5eHD
-	 L0xfHW/37AzwKiZCK6OUe2+s4hnFcTZ5tDu3VP5+dE3RpmT6ga3jNP2wWwdosU1mtbvz/
-	 QP08q/crg4hffAGLulpgUg2gh/ckSaFqOXrRK2nUk31mD+uecVwquM/QOrfuK3GkagmEF
-	 QKd0RjErqQ06aFs/mmJXWBTuOp6F5qijzjovOizRLAe4Xam5fzt/Pb86IBpzxPTvyXGGI
-	 EHB0IxVj3Gi6DUWdWvy2XXDV5pdVpkpHaDm+7fwn0ZNZEkmzgCxWACxJH7g6KkdiZ3A==
+	bh=feeOLfRPlIxG3CGHzymxRHI5Ag582xjeu/alOcHM3DU=;
+	b=qeaHM7fihDtPkJpgfGSBu/GIWx7jSvrPQslY1nHNFVXNoaBslzm+pv+NzryCYU7sFtTp
+	 j2Chzz6JrWBVpiCQvwIB6ZEfvd/p7TSnulEKvYtSs0nyQQNv9x+brEQXYJO2m6bU81Apk
+	 Fkvh0lv30weCMX6gK2WWkq2UjUO3vsk0jb1ACoZxuZeBCQKCtQggTWjZ7YNC+dqQkE0DB
+	 Gid89FRu9VIhBCtV2Ij80ZaDalAiKhOT83G8+fm8ILNMD4t6Gc6B063LdQjlxFr8VWBiw
+	 XaPuKgfnAiaKLzkvlHOidanF5HTDz1p+gOLTvAoUQwKXx4VGQ5NOVmjiruBK0ZhDFjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wkennington.com;
 	spf=pass smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b="vs/1Eg9n";
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=dQzjR4P4;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7509360A261A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 047E860A262A
 	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 08:38:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7509360A261A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 047E860A262A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=vs/1Eg9n
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f5a104417eso3327145ad.0
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=dQzjR4P4
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f53ed6a424so21409175ad.2
         for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:38:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=wkennington.com; s=google; t=1797755887; x=1798360687; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=aKmBQyRrTCtqfxFe4eAKmUFgjuvlk6OctHJAsri3qDo=;
-        b=vs/1Eg9nOHiUvLlcHXuVOy27gCRBh0eTKUAPFVr105/GhG1QioWxWbN6HMEMz6x+eD
-         IlxB4eqtbg1CN06ZRnGpcQAVHKZB2rhOWXtFbuLUlgl29s5H3n3MFAbRtzvatXAC1UkP
-         Nx8wgDaQLqBNj+CWWlPjjw7KkIt1mTWtI4NImfD7sKx2ApqOikQ2vwz3/6ait2xZJ+DO
-         X5nM5dvjVZKQadi17xn+29JAeS/FY2/5NHTWXSFkcSn+xfPx3CpD97PFI4m2OJ2lUDQD
-         OkWa8b3K0y0uxpgOH7/ffMrbiUV83VESLjDR/LHQUUnBsyz5tZkVcjUlGfYb1skzM51s
-         N3gg==
+        bh=feeOLfRPlIxG3CGHzymxRHI5Ag582xjeu/alOcHM3DU=;
+        b=dQzjR4P4ZLqlb5RotXdVZx6BlQuX+S2a5zQ/RXaLSD6U+NUZZyrAkBLxNuMAOH7VCG
+         q18DcsjiRh+bvdUIA4WTjBAR/FWl/NZj+4Yjlot6XD0cdSPCY9uAHtkXc0toyvT46Vkf
+         MYSjmdze4P9uq2MrjIKbJYbfbWxg9c2cPv2YDoOSoRzQSFu+wEUjeR7khEzVy6yzWxW9
+         oWSQ5x/RWm1vrO6eipDkwe7HFLoYKoWQdSF94Nep29WKpiS981nNmaoTC8JB1PUoSDWs
+         hbCA0XaDetUGYrCq0UzCyV3BDMdxT2JynW0seU1VVrwY6RMY9JKCe5VHoFbvoB6BJ3fE
+         HWaw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797755887; x=1798360687;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=aKmBQyRrTCtqfxFe4eAKmUFgjuvlk6OctHJAsri3qDo=;
-        b=peILGDvzlORVFMEM9LysKuL0FbKB9UIW+2kqaImVjnUzRi1ydHHRF8PPlaLlTU/IH9
-         G7ayZJMG2TCgH2ZhullyV7ulsCHSoYsbhUJATti4mAmy03HudU4rkqnFMp9/UUzy8Q9I
-         QZBoGvu9yK+VZ15RuJsqkbH/OiiBJuTpXTekYfHh9da280zxd3U8BCU4xIyqkBcJPVey
-         Agaar/DiIFVFKMcNBGl+wXGFuzV0pd9QQ4zliR5t9GMq9nVKX2GCq1acmE4hdi3bVpTs
-         XK5pHsWNvAf17iVqDUEnrW8FIz+WLl3vO3axPWIRymeQtGN/m/D8wTXNtnPck7hDfKry
-         dJfQ==
-X-Forwarded-Encrypted: i=1; AL+hErGApRpsjRB0I2CCs72T0IvbwjlNZPKy85kwwcIq1LBqhvmcq4DmQ0Z/h1KbBuHTwM/rAh0P2g0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGpML5F7ibrxEALz2TYC2oBOtbmWXazbR4HjjaLWFp3btyNOobD
-	ktonZsspQ9zkkGLGvPPBxHXGMiW5folD2332/WhQ8tqPpaARqfSlwihmkTR7e2Il2N8=
-X-Gm-Gg: AZFdTZcWlsWuvK4pM1Lt5f39mm+dKFeT9IfG81lYsYp1yMwdPeW6uersWmpaoQfJLzG
-	phjnpyagYKmhFJlz0KsQ2epASeH3N0DaCP3L+H6VuFpY0aoa0K7R2ZqG79XhlruV+v4NtNZ+5ET
-	IpX1v8mq9p4tkrVNLTRLiYbJdA/Zi+sHkAQrSl+VJbxgGPFMuEce1wudJQXU4wgDO8YkllCE8mV
-	EWHRE0AvXM/KPMxtUryEwCnvTGK/vxmMpO8DvqEitSr0uGHQsFP+l7CpOnOO7kyHDGDi4SSQXay
-	LhvCVOViKsvsvyh5LNncE5VDkStIyPyjYf6LXG/c3SYlsHfmQcIdz7vIwbz2VJyHVEiIOKmiqJb
-	2ykpntQB4wHc1KW1brujSIKfYpqjl+026N1uupf5tPmVFBNyy4wnFF45AG8UTgweo7TwspMYKBU
-	F7JdzzL0X0ZeJFkp1ssv3iSxrir/4gaLPuvvebA0PzcsQQW8KYgd1xr8o5gsimq1E8o+A2B6x6L
-	9ubj9DgKFbqz6bUePlZBPVtsFZy+Pjj1o2iyc0eCIy54ZQxDQhhjdZtOrTdn66OMXXUKP/hAaIt
-	ekC07IFPVd2C7WhfBvNfjgGMdLUHtBey6LzzFfRh76Lr7dZYeqRo2ZbGcRgm6vZHZU5/s2Tz55b
-	ye/7uh8vM7YHeRUQHS+JaJEFjHM+GjG81vUE=
-X-Received: by 2002:a17:902:e80c:b0:2f7:1927:6d66 with SMTP id d9443c01a7336-2f719277960mr7116365ad.29.1797755886932;
-        Sun, 20 Dec 2026 00:38:06 -0800 (PST)
+        bh=feeOLfRPlIxG3CGHzymxRHI5Ag582xjeu/alOcHM3DU=;
+        b=MxLlHmKTZ3UbBBPBJkrEQkdhCxJUAkn/mNa6TYBSWBc1brFCJjLlQ58iZrXT6njBC1
+         KDB3+GsQx1Fj1ir+kQNBU5SkraeTBvDfH0dL9oAG83t1o5OYfSVpbPgRQ5UWikzzeEi4
+         0h3CEZadCHzwzLnjKUXxl3ZRMvkv7yJpvZN1loi2OMlZcX5t/ueuWZY6QMNTn7rJpXvs
+         rqKufJjhoiH9zpISQz1Ca0sCuYJNdt5rnFXXhEh/EvOoLwz1opZ7n0E+0GpEA6B+vRiF
+         IqfjhQGVeCNaU1ahBH53zSC/PlXrFMkh5Jya2ErI3mwk4dvY+pkXQx9skPmwdB60Yi+/
+         SDSg==
+X-Forwarded-Encrypted: i=1; AL+hErFK5nl8OGbmfk7mbV6BVCX9CAIrsakc4RHCo9hBQuZjxRVCrVrxkg7D1wMwEzdzHJJMpVou7xA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCCVuMLTgvMcCwPZLn6LPc3zy1IN9JIfjpeWDhZITn/I79aDkR
+	xv2p6ICbo9CUy6oBArUNICptkvAlRO4TtBQqu4/YgZ6mkoDGg8eisjR60VIlF72o1vU=
+X-Gm-Gg: AZFdTZd88M1rVnQJYZwGICoeBBeZFNeGCMBiD01KCj/juh9dCnINswm78mrChgZ7fZM
+	59XUHrJYcVS7ohWZkuvrLZyFk9KoMVP4NaUzbCGhqw9t/QCgFce5lXk/gvtyZ13TbXmgUF8FaB+
+	WiRgoovMimozp5lM9F/847sc1bW/muuormi34Bxmd9GHiLg9niYzh20O109TaEsirEpCHUe1VL2
+	MxpoSmfatq7ch9kTxnD+y6SJuw5fR8Mq0KsPn27bAqrUZ+3WM7XqGyQsHmpIoNuV2NV50ptNwtv
+	kGz6KwbFHErUSlMolWwt6tR4mSfLLfrAXyh9jrWcSBhOJvElcEAiiQbqBPRysqusccb8Jc6kwSV
+	d+eQCW5NvAQdBRuUZnRRQvu24zHENIgP6ZeFnUsNke1H91uD219sjeOHH1cCaOCzuT96ID6A+fC
+	EPkY05Av0VW738Jh7bWKSCEsfAibz8EWjgOj7jw5AEc1V2zTmG50FEfgqWZrWSr6VTkQTfZkoNe
+	xwtCjVVjfoZxc638Y6rmwQydNvt92RXBaUtrn9XjsLOURsjKygEYsmhE1i2ssHCARkljZ9ZgLGR
+	CdpckoesJqpU/uENcEG7SmLrIcvI2stXMP8Sxzrkdc0ZXCCs1c73owOFcvHqdcGGIN++Ky/6CMp
+	8Azl2zpXi6Tz3MYgxAkM9heseN+8iF0CNfZc=
+X-Received: by 2002:a17:902:ce8b:b0:2f5:8a21:742d with SMTP id d9443c01a7336-2f58d21f4c3mr34274215ad.64.1797755887500;
+        Sun, 20 Dec 2026 00:38:07 -0800 (PST)
 Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59f117a32sm15718625ad.33.2026.12.20.00.38.06
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59f117a32sm15718625ad.33.2026.12.20.00.38.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 00:38:06 -0800 (PST)
+        Sun, 20 Dec 2026 00:38:07 -0800 (PST)
 From: "William A. Kennington III" <william@wkennington.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -97,9 +97,9 @@ Cc: "William A. Kennington III" <william@wkennington.com>,
 	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
 	linux-aspeed@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net v3 06/11] net: ftgmac100: Count TX stats once per multi-fragment packet
-Date: Sun, 20 Dec 2026 08:37:57 +0000
-Message-ID: <20261220083800.1-7-william@wkennington.com>
+Subject: [PATCH net v3 07/11] net: ftgmac100: Reject TX ring sizes too small for TX_THRESHOLD
+Date: Sun, 20 Dec 2026 08:37:58 +0000
+Message-ID: <20261220083800.1-8-william@wkennington.com>
 X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
 In-Reply-To: <20261220083800.1-1-william@wkennington.com>
 References: <20261220083800.1-1-william@wkennington.com>
@@ -115,37 +115,38 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ftgmac100_tx_complete_packet() incremented netdev->stats.tx_packets
-and added the full skb->len to tx_bytes for every TX descriptor
-completed, overcounting packets and bytes by (1 + nr_frags) on
-scatter-gather transmissions.
+ftgmac100_tx_buf_avail() reserves one sentinel slot, so an empty TX
+ring has at most (tx_q_entries - 1) available descriptors. Both
+ftgmac100_hard_start_xmit() and ftgmac100_tx_complete() require at
+least TX_THRESHOLD (MAX_SKB_FRAGS + 1) available descriptors to keep
+or wake the TX queue.
 
-Only update tx_packets and tx_bytes when completing the last segment
-(FTGMAC100_TXDES0_LTS).
+When CONFIG_MAX_SKB_FRAGS is configured to 31..45 (TX_THRESHOLD =
+32..46), setting tx_pending to MIN_TX_QUEUE_ENTRIES (32) via ethtool -G
+leaves TX_THRESHOLD >= tx_pending, so the first transmit stops the TX
+queue and ftgmac100_tx_complete() can never wake it again.
 
-Fixes: 6db7470445f0 ("ftgmac100: Add support for fragmented tx")
+Reject ering->tx_pending <= TX_THRESHOLD with -EINVAL in
+ftgmac100_set_ringparam().
+
+Fixes: 3948b05950fd ("net: introduce a config option to tweak MAX_SKB_FRAGS")
 Signed-off-by: William A. Kennington III <william@wkennington.com>
 ---
- drivers/net/ethernet/faraday/ftgmac100.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/faraday/ftgmac100.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-index 4619678dac1d5..dde3ebe055627 100644
+index dde3ebe055627..0801fade5ec29 100644
 --- a/drivers/net/ethernet/faraday/ftgmac100.c
 +++ b/drivers/net/ethernet/faraday/ftgmac100.c
-@@ -694,8 +694,10 @@ static bool ftgmac100_tx_complete_packet(struct ftgmac100 *priv)
- 		return false;
- 
- 	skb = priv->tx_skbs[pointer];
--	netdev->stats.tx_packets++;
--	netdev->stats.tx_bytes += skb->len;
-+	if (ctl_stat & FTGMAC100_TXDES0_LTS) {
-+		netdev->stats.tx_packets++;
-+		netdev->stats.tx_bytes += skb->len;
-+	}
- 	ftgmac100_free_tx_packet(priv, pointer, skb, txdes, ctl_stat);
- 	txdes->txdes0 = cpu_to_le32(ctl_stat & priv->txdes0_edotr_mask);
- 
+@@ -1194,6 +1194,7 @@ ftgmac100_set_ringparam(struct net_device *netdev,
+ 	    ering->tx_pending > MAX_TX_QUEUE_ENTRIES ||
+ 	    ering->rx_pending < MIN_RX_QUEUE_ENTRIES ||
+ 	    ering->tx_pending < MIN_TX_QUEUE_ENTRIES ||
++	    ering->tx_pending <= TX_THRESHOLD ||
+ 	    !is_power_of_2(ering->rx_pending) ||
+ 	    !is_power_of_2(ering->tx_pending))
+ 		return -EINVAL;
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
