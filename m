@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728092;
-	b=DI1VynhvBdDq2ZRegP83uEWi/TvtpP58KAdNZaUKd+GCY0U7bxIsLbaLcGS7v2gLYmgu
-	 61wAGH2CG5QntDZcVUOptz3d/++9OF67Sey+llKbwMdX0VE4+lO2ZdfTkMxsheYDqCQXe
-	 ocNjy79ZfIq6KCObcT9bN00Kw1Wf2zf7TamiUuOBWN4upwu///WMdMFxgWdXw9oEDp9yM
-	 1WhfAVDTao/2j20CGO5Bp6rgcUj/ILP4XiQby5XJH5cjIXsuu4rMJT/jbynczCe8hSPPZ
-	 TQprZbze8PwEKi7NlqG22Vjm4pRPvHG5HeUboFPHXiTnFpVPjO0jrR1UKf0nf4Us+nw==
+	t=1797728096;
+	b=bRWEc3kaX2vO+jBLq1fwQMUswg8t+yuSA8j6vRScS++BUNSZNCRyhIFo2ucRCqG5/1Gf
+	 hg8BKeNAZQD7evXFS2khC0i/zdWyatPQzlMqV4MKNqlLw49NhHaw7+4JZ/+g8vTtfcBP7
+	 3JJX95q5JVjgrduFmL4ekGnT4p8StfehcktrLSdHY2uSPMIs55ZxIJF4JXM20ks+k0AB8
+	 qrXVKj//zWuIsQlu5BtKOaFQynfqpUSm1agPctV/KUhvqZpA77gs6Q35lkROK5BMzf+Y6
+	 Vw6KoDvhrtOSbm1b4uMQUttuH0nKgLJAF3Z0UZcUqztKonZNc1qKRIT5C2NPMRMsIvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728096;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=yQanWuDIIFGWTsQgi9dlgrw+Ne4ZQflEWZcOC+Jw14k=;
-	b=YgtermqMdSs2edJQcDrbi7ISlI5rl9B93SM6rPe3NMkiNmB8FAOlQ8fRPsvlCYKrPHrW
-	 x2PlhRAU4sIiaXLmfF75Mp4R//Je+djbLzBBvywrGTQZscJ/7Fgj97nBwIpw3+FiPx1z/
-	 B06cPmqr7uDFM4Dp78Y3R//BJeFDr3aZA/006FnsoU1kONq3mymCbQKtLrRk8yP0NM4Ot
-	 yo1Q21OPrNCdn3cxdrX9lXYzrjllLs6d3XdFEC/TXlAKyyvMECVFUC0Iq+xBQfBLgV+8K
-	 aHLe48U2N7E42cRBIL72Z2QsuflXAmpgLZ61m5gsE4Ze65mtqO+1QOdFAidh9B8nuYA==
+	bh=/jF4A7Fdwe+gPHaenTpDq3uPQB0NLAdPPEDMx8Emv3E=;
+	b=zoPe3nFHgCjVTYqiuiFnIoAJsTbt8wVOxAVQwEAdVaJQjrbchr8ocXJR2WdSNE1bOcEi
+	 kmxP+HZUJwnwA900f1UuCMPmhFcR5TM5jH9vRlyS58ZzpylXNrSzwJ6Wuf7EvYTyffroV
+	 4PxhBBM1wYG0Jj0hicyUehB+wGbIoYtRSxNOVBN6LZqlR3Z/3mb9CxHbfInyVvAlD4iSJ
+	 AcJr8fmCy1na2CZMxBsM9iR59Lkoawyom1tUJ5DkJEeuGBlxXrWRgya2UVxz0pEBrg6h5
+	 vE33w2KKVRIvlXlTuU0iWSzRHn2UnQzu8OGlOQt5Me3w+arR/MiWSVxPMGy86AftenA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2ehgzn7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idO30+6w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F4B6606A6AF;
-	Sun, 20 Dec 2026 00:54:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A70BC606A33E;
+	Sun, 20 Dec 2026 00:54:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2ehgzn7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8E181F000E4;
-	Sun, 20 Dec 2026 00:54:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idO30+6w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED83E1F000D9;
+	Sun, 20 Dec 2026 00:54:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728092;
-	bh=yQanWuDIIFGWTsQgi9dlgrw+Ne4ZQflEWZcOC+Jw14k=;
+	s=k20260515; t=1797728096;
+	bh=/jF4A7Fdwe+gPHaenTpDq3uPQB0NLAdPPEDMx8Emv3E=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=a2ehgzn7dmEXSc8kM2F5xOpQgRIOAGeOXYeigIRNtWH+BKG4hT+ABS3xAT0FmueUg
-	 EN9LP2Oi11/uZcgbBK7PvJzYpYUB9zD8+QjkycEXCxrznLLKljEMHL81NcH5Va+HaV
-	 OJJ/dtuOuwR3Pho1+wH90dp4QdSC+ZPJyYWKUkfguBUgvqLpumZ6zjlWocVeiLy7WU
-	 NQqd6Psnz2VAIOxCiQzo0djqmp4LW5FgOuKSJ++YBRidoiMLScE0ilr1MN+D9nyxL6
-	 c9vpPG5SWOWAjDlyhTz2jenLGqx/zJrr/0OK7sNMb+FjktpScRY/enQvih3MjgMDNv
-	 fMV/q5zrJYUlw==
-Subject: Re: [PATCH net-next v3 RESEND 2/2] net: sgi: ioc3-eth: take the MAC
- address from a device property
+	b=idO30+6w7WUbxwDLOb0ftw24dB6WFwhkY1c1WTg+datYKkLf6D6dLtMsZ8311sIOG
+	 fBANr6A8WQopV43FibMCWVKmm7CgFsEeHeYuy3QGunD8AZU/TMkM12+Y/xjzchNQoB
+	 +lSoL5+l53EbJk4E8rd9DwzfsdMEFBJZyfEojcgrEHsWtTp4qDiL+kw3mFC2E/sHU6
+	 dybXtmJ/SsAZ6GDPcCef/e4eqhe7pa5QuBGsm2l/6wvaWk7AD1c4eFWC2DIpyBHJTU
+	 yS5nz/nm+MP0l8YiuU1vSzZbjZem4qSqKnqCPo3GC/lb1qcCbeYIuXiZ+BHr0T2FX2
+	 3eSUfqH2UJjbQ==
+Subject: Re: [PATCH net-next 1/2] xsk: Give zero-copy multi-buffer pools the
+ whole chunk
 From: netdev-bot+sashiko@kernel.org
-To: kaloz@kernel.org
-Cc: tsbogend@alpha.franken.de, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux-mips@vger.kernel.org, sashiko-bot@kernel.org
-Date: Sun, 20 Dec 2026 00:54:51 +0000
-Message-ID: <179772809128.3147.722362869144739469@kernel.org>
-In-Reply-To: <20261218081059.25332-3-kaloz@kernel.org>
-References: <20261218081059.25332-3-kaloz@kernel.org>
+To: bjorn@kernel.org
+Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ andrew+netdev@lunn.ch, shuah@kernel.org, dtatulea@nvidia.com,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, horms@kernel.org,
+ sdf@fomichev.me, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, linux-kselftest@vger.kernel.org
+Date: Sun, 20 Dec 2026 00:54:54 +0000
+Message-ID: <179772809450.3147.5033917746203754862@kernel.org>
+In-Reply-To: <20261218081905.831289-2-bjorn@kernel.org>
+References: <20261218081905.831289-2-bjorn@kernel.org>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -70,121 +76,78 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message carries 'Reported-by: Sashiko <sashiko-
-  bot@kernel.org>' and a 'Closes:' link.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it is a use-
-  after-free.
+- [Low] The commit message lists the user-visible effects of moving
+  xdp_data_hard_end() to the chunk end for buffers with…
 
 --
 
-net: sgi: ioc3-eth: take the MAC address from a device property
+xsk: Give zero-copy multi-buffer pools the whole chunk
 
-This patch makes ioc3eth_probe() try device_get_mac_address() first. It
-falls back to the 1-wire PROM via ioc3eth_get_mac_addr() only when no
-property is present. The motivation is the SGI Fuel system-board IOC3,
-which has no MAC PROM and gets its address from the L1 controller.
+Zero-copy multi-buffer XSk pools no longer reserve skb_shared_info
+tailroom, because the shared info now lives in the buffer pool.
+xdp_data_hard_end() becomes an inline function that reserves no tailroom
+for buffers with XDP_FLAGS_SINFO_EXT. The UMEM headroom limit also stops
+counting the shared info.
 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/179508377126.3136.8138823841306639675@kernel.org/
+> diff --git a/include/net/xdp.h b/include/net/xdp.h
+> index d0269a995b16e..0524027669882 100644
+> --- a/include/net/xdp.h
+> +++ b/include/net/xdp.h
+
+[ ... ]
+
+> @@ -188,13 +189,19 @@ xdp_prepare_buff(struct xdp_buff *xdp, unsigned char *hard_start,
+
+[ ... ]
+
+> -#define xdp_data_hard_end(xdp)				\
+> -	((xdp)->data_hard_start + (xdp)->frame_sz -	\
+> -	 SKB_DATA_ALIGN(sizeof(struct skb_shared_info)))
+> +static __always_inline void *xdp_data_hard_end(const struct xdp_buff *xdp)
+> +{
+> +	u32 tailroom = SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
+> +
+> +	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
+> +		tailroom = 0;
+> +	return xdp->data_hard_start + xdp->frame_sz - tailroom;
+> +}
 
 [Severity: Low]
-Are these trailers a good fit for this change?
+This isn't a bug, but should the commit message also mention
+bpf_xdp_pull_data()?
 
-Reported-by and Closes: present the commit as a fix for a reported bug.
-The failure the message describes, an ioc3-eth probe on the Fuel deferring
-forever, doesn't seem to be reachable in-tree today:
+The message lists the other users whose limits change:
+bpf_xdp_adjust_tail(), the UMEM headroom check, XDP_PASS, XDP_TX, devmap
+and cpumap. The bpf_xdp_pull_data() kfunc in net/core/filter.c also gets
+its tailroom from xdp_data_hard_end():
 
-arch/mips/Kconfig defines only SGI_IP27, SGI_IP30 and SGI_IP32. There is no
-SGI_IP35 symbol, only stale CONFIG_SGI_IP35 branches in asm/sn/addrs.h,
-agent.h and klconfig.h.
-
-drivers/mfd/ioc3.c registers the ioc3-eth cell with resources only. Nothing
-in-tree supplies a MAC property, so device_get_mac_address() always fails
-and the code falls back to ioc3eth_get_mac_addr() as before.
-
-Documentation/process/submitting-patches.rst says Reported-by "is intended
-for bugs; please do not use it to credit feature requests". It also says
-Closes: is for "In case your patch fixes a bug".
-
-Other LLM-originated changes either use a plain Link: to the Sashiko review
-and say they are not fixes, or add a
-"Cc: stable+noautosel@kernel.org # LLM report ..." tag.
-
-Would one of those work better here? That would keep stable autoselection
-and backporters from treating a preparatory IP35 change as a stable fix.
-
-> diff --git a/drivers/net/ethernet/sgi/ioc3-eth.c b/drivers/net/ethernet/sgi/ioc3-eth.c
-> index 8ea6a54d6da3b..a3e6f511d43df 100644
-> --- a/drivers/net/ethernet/sgi/ioc3-eth.c
-> +++ b/drivers/net/ethernet/sgi/ioc3-eth.c
-> @@ -857,8 +857,9 @@ static int ioc3eth_probe(struct platform_device *pdev)
->  		dev_err(&pdev->dev, "Invalid resource\n");
->  		return -EINVAL;
->  	}
-> -	/* get mac addr from one wire prom */
-> -	if (ioc3eth_get_mac_addr(regs, mac_addr))
-> +	/* get mac addr from a device property, or from one wire prom */
-> +	if (device_get_mac_address(&pdev->dev, mac_addr) &&
-> +	    ioc3eth_get_mac_addr(regs, mac_addr))
->  		return -EPROBE_DEFER; /* not available yet */
->  
->  	dev = alloc_etherdev(sizeof(struct ioc3_private));
-
-[Severity: High]
-This is a pre-existing issue, not one introduced by this patch. Can
-ioc3_interrupt() run on a freed net_device after ioc3eth_probe() fails or
-after ioc3eth_remove()?
-
-The IRQ is requested through devres, with the net_device as dev_id:
-
-drivers/net/ethernet/sgi/ioc3-eth.c:ioc3eth_probe() {
+net/core/filter.c:bpf_xdp_pull_data() {
     ...
-	if (devm_request_irq(&pdev->dev, dev->irq, ioc3_interrupt,
-			     IRQF_SHARED, "ioc3-eth", dev)) {
+	void *data_hard_end = xdp_data_hard_end(xdp);
     ...
-out_free:
-	free_netdev(dev);
-	return err;
+	tailroom = data_hard_end - xdp->data_end;
+
+	delta = len - data_len;
+	if (unlikely(delta > tailroom + headroom))
+		return -EINVAL;
+
+	shift = delta - tailroom;
+    ...
 }
 
-Probe can fail after this point: no PHY is found, a DMA ring allocation
-fails, or register_netdev() fails. In that case free_netdev() frees dev
-right away, because it was never registered. The shared IRQ stays
-installed until devres runs after probe returns.
+xp_init_xskb() and the alloc path set XDP_FLAGS_SINFO_EXT on every XSk
+buffer. On zero-copy multi-buffer packets, the kfunc can now pull frag
+data into the last SKB_DATA_ALIGN(sizeof(struct skb_shared_info)) bytes
+of the head chunk.
 
-ioc3eth_remove() frees things in the same order:
+As a result, it moves less of the head with memmove(). It can succeed
+where it used to return -EINVAL. It also copies and frees more frags
+through bpf_xdp_shrink_data().
 
-drivers/net/ethernet/sgi/ioc3-eth.c:ioc3eth_remove() {
-	...
-	unregister_netdev(dev);
-	timer_delete_sync(&ip->ioc3_timer);
-
-	dma_free_coherent(ip->dma_dev, RX_RING_SIZE, ip->rxr, ip->rxr_dma);
-	dma_free_coherent(ip->dma_dev, TX_RING_SIZE + SZ_16K - 1, ip->tx_ring, ip->txr_dma);
-
-	free_netdev(dev);
-}
-
-When devres later calls free_irq(), __free_irq() calls IRQF_SHARED handlers
-one extra time under CONFIG_DEBUG_SHIRQ. Without that option, another
-device on the shared IOC3 PCI interrupt line can still raise an interrupt
-in that window. Either way, ioc3_interrupt() then does:
-
-	struct ioc3_private *ip = netdev_priv(dev_id);
-	struct ioc3_ethregs *regs = ip->regs;
-	...
-	eisr = readl(&regs->eisr);
-	writel(eisr, &regs->eisr);
-
-This reads ip->regs from freed memory and does MMIO through that pointer.
-If EISR bits are latched, it then calls ioc3_rx(), ioc3_tx() or
-ioc3_error() on rings and skb arrays that are already freed.
-
-Would it help to switch to request_irq()? Calling free_irq() explicitly
-before free_netdev() and the dma_free_coherent() calls, in both the probe
-error paths and ioc3eth_remove(), should close this window.
+The new behaviour looks correct, since that region belongs to the chunk.
+A BPF program can still see a different head and frag layout, though.
+Could this kfunc be added to the list of changed users in the commit
+message?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218081059.25332-1-kaloz%40kernel.org
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218081905.831289-1-bjorn%40kernel.org
