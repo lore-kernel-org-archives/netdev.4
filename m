@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797734411;
-	b=Uv7nKmWyi34HAA1aM1yAOuo6oQdKHQ2AoWZj5iAbbbWsaFyXjo2MgBB0aZK26tKrtdBS
-	 OYCNIZbjQovVTn41gslNzq+iaQupmyQ8QkgYrUn89vN8CzOhtK6NIphYjxL4ZWaC2x147
-	 7PSZYf/pyBF60zzz7g/zrnKpL4DoxYQG3PHEAfnIqF2imOu1pQUJhCUltaZLbo5aeAnen
-	 Iz/FO0wOWNmR7gsAjnr+xgtAZ4IXBVM20djgjmXzkUtRMJ7PcndJAkgG6n9iSf3BtfcWH
-	 DJGdD855PavKFMd+K75KxeSP/W0HNWxI6dCN3knHatHvMHqkZzeTnBxIqbB0LfTHPvg==
+	t=1797734412;
+	b=Fmh56nOqOF1FPcRBrr77RhcIbqYlS5gpzOkxndOGA1keC+9aYVTaHvVLPdBP3QRbolCn
+	 nRTo3cAXDA2r2Ylcbnh+voC09SZ0veVUHk6z+JhHvLmkpv9BHCKjbaqXW+iiCEF3LvjlE
+	 oeeJlPWKWcGHMqNqwi5YyDhaFVPBzd+vG42lOttcaOPvgrWkbTCfw0zcV/1gT6W9tvfV9
+	 o2Nn2WWh+WI69ktT7K0+eh7Y0H1Z4DiOyn/D6fkb0ol58I+6aW2qIipEpPWu5ckgJJQzC
+	 5Y1RdfZBjLOap1OS6p1XIWdOO2FEfPYU77egCKHSI76sTD8/pQQ1CrvEVwTPxWMHnJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797734411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797734412;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=F3bZy9cIHs4i0nM9wfiC6gL7o8ubPU1JJieGBwLUrec=;
-	b=m00aXNHc9Rf3RdXtiES2hK9M7UTNWEzwdB7/fkIzBCJCVgGsuBB7gZLewyuNMVMENJUD
-	 fPd7Y5GO9QHgVCF2IO0rZ6YpcJyE5pqjYa6FLZ2ZD8Bja4Z3TjURYSWdanY825Fxjkh2X
-	 X4vrt56SWeNA3WBTt3nWP+19FcW/8fXl3E2A3rTGQnwNmNZ9anIGpvdjBgQ/y4NX6stvY
-	 yPn0n0z1r0rUiWa7NqYJNmQYmXu28scNNjRP3qJ/PtwLZ/KFMIfwmvj3N3s+tJzeB6OLT
-	 32YpXmt6SfbpPd1PkVPa+gAXP1C0WatjoAIQnm1NiwHiVjs/16TJTi/i2gZ2cdHl3kQ==
+	bh=93p9j9fDBIfyFoi2RZ4emgkvJDNNKImlJIHoTkLhIaM=;
+	b=lql31UDPaFgPoBFD/0sDk6WBYYhVV7zdq23oxHPX3rpldrtg8FnfQlZZ9Ijp6c2BtA4b
+	 VHEBb9vEB+YVs3LBEv0xRh7rkQ47XgPA1orz1WSif7/2Pp+sinZRGwWuk2UCe5I4M3PCX
+	 vegdSlwxrhTu8HTnrCNSSXdepwuAYkr4OdK98borV1PIv7g+lR1XNpTbF/EKe+w/vo/0c
+	 VfhXONc/50wGkoASRjI5sywpF8sxFJhYKXuixDeFyGjMGsZJsdTXWiSgfq4tQEkbPZPgE
+	 m8yT8x2y1CZP1HFD60hwNM3TFsj80hmW9Ey15Cs/xdPFuubf75wboP4gCY68/QDU9tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMQf8BZx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MLNRtxF/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF09A606A31A
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 02:40:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB87A606A32F
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 02:40:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMQf8BZx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EB801F000D9;
-	Sun, 20 Dec 2026 02:40:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLNRtxF/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B53171F000DA;
+	Sun, 20 Dec 2026 02:40:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797734411;
-	bh=F3bZy9cIHs4i0nM9wfiC6gL7o8ubPU1JJieGBwLUrec=;
+	s=k20260515; t=1797734412;
+	bh=93p9j9fDBIfyFoi2RZ4emgkvJDNNKImlJIHoTkLhIaM=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=NMQf8BZxj8igyigi3VR47/B4qBlixcL0PkQrUPUcqtgxuYZwMgLUxpMWb6I1LyfcC
-	 5AE1Jx5Pycy4nuysDEp0HJhJP5fBBxFyyZMng+yQVckosWMVsArT7cmEHOmoxgMsbi
-	 xFCG6OBS5cL6RvAejdNLzFiz046csUUoK5wo8HMUaE8IeMgzwZiLKFDIMZC+mNqtJ9
-	 /t2YLXjlq+3kzkwHaJMjMV3uFt3DE/dl7pMOncumc4Nrxeio1WxeBe7ISGZGoaybGK
-	 e00/EIxSTxSleuajN4fYH8PRATbacpVYXY29KzmNKKRq3CoRE8eCaR76KgAm3B+7Hf
-	 uG6VdWKLqOF8w==
+	b=MLNRtxF/dG5xsMzwxlHp+Zp1/NbizYKfoTp+LwoUw8zHJJiyyqndN2KaNfWiUGKoG
+	 2WYRVTg+JC5XRwxWHe9THi7+or0UIVMt0QXI+g7wM6ylqFIyw3lzxrY2CitjjH5iIn
+	 Z7qSCfMN2udCZ1EYV7CqLRgPZv8Olk/tAuKK1gDMoxB0hnpKIzTCpgKoBwspNV1s+0
+	 AHxVnUN+4T7s5pTc4L6s6nV/fp8S0yyQuePu3XBjZAsg1w+c0/zYC0V9VCgtFDDdma
+	 7qDGO4ymvjoGK6if7h4Z0ZxR9lQ3uhUHZGW9Iqbui49T/VeZLiPD7MDrYNoc8+js/b
+	 eWNQBAm1z6TSw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32C8439D5FE6;
-	Sun, 20 Dec 2026 02:40:11 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACB8E39D5FE6;
+	Sun, 20 Dec 2026 02:40:12 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,36 +54,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] net: altera: Don't leak priv->rx_ring in
- free_skbufs()
+Subject: Re: [PATCH net-next v4] net: reject datagram connect while corked
+ frames
+ are pending
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179773440983.2583897.2291444881783689202.git-patchwork-notify@kernel.org>
-Date: Sun, 20 Dec 2026 02:40:09 +0000
-References: <20261217144423.28133-1-tklauser@distanz.ch>
-In-Reply-To: <20261217144423.28133-1-tklauser@distanz.ch>
-To: Tobias Klauser <tklauser@distanz.ch>
-Cc: boon.khai.ng@altera.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org
+ <179773441132.2583897.7738246177433291595.git-patchwork-notify@kernel.org>
+Date: Sun, 20 Dec 2026 02:40:11 +0000
+References: <20261216135209.24416-1-dmnk@google.com>
+In-Reply-To: <20261216135209.24416-1-dmnk@google.com>
+To: Dominik Maier <dmnk@google.com>
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, kuniyu@google.com, horms@kernel.org,
+ netdev@vger.kernel.org, dmnk+artist@google.com
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Thu, 17 Dec 2026 15:44:23 +0100 you wrote:
-> Free priv->rx_ring in free_skbufs() along with priv->tx_ring. Otherwise,
-> each interface shutdown causes a leak of priv->rx_ring.
+On Wed, 16 Dec 2026 14:52:09 +0100 you wrote:
+> Connecting a datagram socket while a corked packet is queued overwrites
+> the queued packet's routing state in place.
 > 
-> Signed-off-by: Tobias Klauser <tklauser@distanz.ch>
-> ---
->  drivers/net/ethernet/altera/altera_tse_main.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> Datagram connect and IPv6 route updates share the socket's cork flow
+> union for route lookups. On a dual-stack socket with a corked IPv4
+> packet, connecting to an IPv6 peer (or refreshing an obsolete IPv6
+> route) overwrites the flow union. Flushing the cork then transmits with
+> aliased address bytes as the source address, and vice versa.
+> 
+> [...]
 
 Here is the summary with links:
-  - [net-next] net: altera: Don't leak priv->rx_ring in free_skbufs()
-    https://git.kernel.org/netdev/net-next/c/6b19e0f7c44c
+  - [net-next,v4] net: reject datagram connect while corked frames are pending
+    https://git.kernel.org/netdev/net-next/c/fa90f58c1875
 
 You are awesome, thank you!
 -- 
