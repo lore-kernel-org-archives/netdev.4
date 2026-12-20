@@ -1,60 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797727437;
-	b=KOIOHPRnt/memZEul7jB5haEnZUSaZ4fE1VQmITjaVHvh6mtpXJuxiRG1FJjQwJY3IsD
-	 Qg94vk9sKuXUVHbb0ZYqT8o8zwOqF6T86ebLFCeKcB8XGMwVlO/nwS5FcFouZMjIrkyGP
-	 4Z+fBYkOswzOGzxMV3LJzGyEu+4Nmd7HR5THv3GcUV2eS5Lt6wQ1xO4xPu82ahmc7HzOq
-	 rklEysOMmhnFePrxJkoXnsKQgipe+7Nysf2LuvJJYM8GEEpy2R9mFGQnh8bpBcOS9ZVu+
-	 oWskp+Hqy5n7kTNwMoLKNpUKILvZWFw6dqPNBHTrLMuKpnyEsivr6EI4hsL0shA3p0Q==
+	b=xG6syVtB9Kj0Xghxw5Dld4adk0I9Aar0CjlWH+GJrPwvDod44AztF0qEDMoW77x5N7u5
+	 Blx+/sMwWvcUJJA/EapgT6jAJ+aZaPZPHLmOXGi6gX06gCY5H8E+V2t8AsPbfq60lPTYq
+	 DpdsgX7NcsfcvEMAry4JUa79L4jt0Vs5SJ6lwBtTaO15eMJo0+oo5gXy2qwNdmxqfu2Yt
+	 LXDvzz3/peXHLO2Hew/cwfJl9TGXxVOF10LJfhdKOV6Nngn/6qxzxhjrJD7TLvCFqo5nX
+	 jHe8RHQwS+32pQcNJw5aFS70JUpH5lu0M2SyK+35FGQ16krY5VIPEIH4zYwyBi/acaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797727437;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=LwT4Lf/A5GO1rOJveJzI7/nc9V0s1vEiNEqat+ZU8YY=;
-	b=G/S4U30maBkPpIXz4/0t8POYhdaSDLo2LOTyom/x9P2KLOMDsv+Wki+htvWDkdhnp2TU
-	 wiNRGxg2A8E9xxk6lDsPndHXU/05WhBGZiNjrVwj9SQxNFBWkZrScFUWbpc7bNZ4RQ5SY
-	 W6KQgcRvvYcIOwHfN0qDEzt+60jXyC9nSBpZl1XkAD7G4ZA0jD2zISiuPutQ6NrxQVzeY
-	 YGbn4lUA1mdoJFNtlz/hT888KE+fEOY6BAIq72QqJXAUKe2MXZLWcdnKIY254eFH6HQBF
-	 ztnXpIzQ/q+zdG0ob+F8O1wK0flM/Yx2CKYbshQYorxfvR9IprVOiusLS5ltiryz+Ug==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=0jlLk/PNv0kueoQdd1u1KpMQGVhRLvRd+PJdXwJbumc=;
+	b=htJxc8+OoKAQAZM62sZ9wC08nGwNVFS8ks2rBMGVw6V6TBoSeNZawl5D/0Q9VZ7XbcQy
+	 676Y0JSEzrDqOG1ZAoBnWAFc9y1WIjuNwHlb3Z+wed5y8q/SOygzbN+ZAPVO1JTyZSXNL
+	 g1jKVqwe7dxZjWAw/STcQgQZrosfnK5HhLm1gzGKssWhcED1UOPycx3jJbBzf2+khDjIu
+	 Ys2HXd1ylPNC7VQJOA70ngJ/vLaBFRHTlJe66GSimOByjGca3rKxyxSXeHI8xxmP70Kds
+	 tm65okJQhsa7YgH4T1YJpNVbcGxSo1LXlzZicSYWZQPgd8sbSSF0rZZonoj+7mXCEkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLR4bei7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=networkplumber.org;
+	spf=pass smtp.mailfrom=networkplumber.org;
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pgw1YGfY;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 867EB606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7026E606A338
 	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:43:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7026E606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLR4bei7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A13101F000D9;
-	Sun, 20 Dec 2026 00:43:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727437;
-	bh=LwT4Lf/A5GO1rOJveJzI7/nc9V0s1vEiNEqat+ZU8YY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=iLR4bei7sijFaPaHz0TID6H/+GwLW/GpnHKEttHYD4634o8MTEHqmqg5wwxvIsaKs
-	 Uzx2Opnj6x5cG3Q21IiyAKIND/Y58+55mBvb1zOxJdLDP1V4bgAnh5dM2oBSR5di3D
-	 jW+ZkW3gZQ5h/s+vDW50i5oltYrwtjG9gUvFqxLN/aIBqZ8IDiL2NVNMIZTUIMKQF3
-	 0g6NL9thk0gi5oVs8iJFNFy19KgsjegZ5dTU4HtSZ54DN/+5JOaS2eMs0LBBkgi1hy
-	 NSDuRAOGtwLO8RNFHlOUqMYB+NCfjAb5eAMZThI4HOzuXfg3pgLRZvRX27BuMn0/rc
-	 WQMcH6r6brOKg==
-Subject: Re: [PATCH net-next v12 11/14] net: ethernet: cortina: Validate RX
- fragment lengths
-From: netdev-bot+sashiko@kernel.org
-To: linusw@kernel.org
-Cc: ulli.kroll@googlemail.com, willemb@google.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- mirq-linux@rere.qmqm.pl, mhun512@gmail.com, edumazet@kernel.org,
- netdev@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:43:56 +0000
-Message-ID: <179772743622.3147.9832352413744802444@kernel.org>
-In-Reply-To: <20261217-gemini-ethernet-fixes-3-v12-11-5734fa072481@kernel.org>
-References: <20261217-gemini-ethernet-fixes-3-v12-11-5734fa072481@kernel.org>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pgw1YGfY
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f71743cfafso741285ad.1
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 16:43:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797727437; x=1798332237; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0jlLk/PNv0kueoQdd1u1KpMQGVhRLvRd+PJdXwJbumc=;
+        b=pgw1YGfYS/yO92s7oU6hnmGj/4TE9jJkiBdoNBC9TV4CCAMxvRCbpPRAqzsWZTkUqs
+         mL88lf3PRpr2OLerrI/UarNY1Rr+ra4XY8UHByvBo/bFaZq9Qz0YpWSi6R7LSa2RgJMf
+         2KcrNUWpb1ko5mUEk1ARuViNnUeDdNyxpfbZo4BmNyjCiIQGPc9mYNSWoKzsJeVRskhZ
+         BUodh7IPL9TLreBwI5exmYe2/VaOwgfRKtZnnTa6o7Fnqe+ze9bPK9tko2kgcbpHmIeR
+         d7nxAVNi/+2dTHKZqEITsGqGT8MTcG034Ia6Z0EacPca1X6Q6x5I1t9QnCb7qemuzIFv
+         iUpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797727437; x=1798332237;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0jlLk/PNv0kueoQdd1u1KpMQGVhRLvRd+PJdXwJbumc=;
+        b=sZN/07v/ZH+5gQ2c5gSnMqNJboqMjeAKfW0KvvSIe4h2xOaZXLjwkCO0rzgOxVV4NN
+         G/uu6yCrALVR9zVqEaV7oUA5mGoSz5lwSG+MLvhTNP82+EjFYf6i2TYYyVEJ9QQfhI2u
+         1QSLK2dtsptV0ju0mCypqrtDn4LQ+QLaOz+zkAu2MYdyFXIslHTOiFtDA8oN/rrSqyLQ
+         IbjOaVqKOHFLVvdPc2BYs3Fgu9fO40AkJf4FN+9AzSy0mNaATSpcdForvyrkJM21XeW2
+         1qhGMnEPuLVyTz/INDMysaZGegs5SWvVaV/49QA98ds+Y8akOxjaC1CJSPOXrLY8QC3l
+         XZvQ==
+X-Forwarded-Encrypted: i=1; AL+hErFIf4WS5Y4sYV8uIkjjXx6NW6Se6912iVZeZMupTaJRPj0G+9sljbd/kCMuR5zmU33VwV31Goc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGDi5ypMBAF/2HVH+dMoJfhs03R8Uo/jFEQvva+n8IwpEn29U2K
+	b9uEhSpP2WIwyqDJH5KvdWYmcFx+fO4EgJ7o4uWfeBOiYyRV6MqnWJGa86BvqwzR5Y8=
+X-Gm-Gg: AZFdTZcZ1F2tYuVlmlKRgRi/BNwOIOOVY/sSG//kooZdQ5a1v0uppsXzhVL3OTdB39e
+	srFEwwOvsnzMgDcLqBZEY9yi7o7FR3ZdKkdnfQpAE5YJvD40iLixNL9aqlhiTJd1fSkZkXex6S+
+	iCxSecQ77wZzVYcMi6+IFZpn93dXLsimvkGKSShAGdw2EFqCzRtilbaphMYVrrCQfXDFW5tWtbt
+	Xe95WvQ9WbWKrrCGJZ9ShuSdeHwbKcOWWySd03aaugnNfThxyAksUq8H4fV7BJ2sKTm8hWWrW2h
+	gteH6fI3FTXWYMCJ6gD1wFQtRmcsgyKrcOa/QvAHb7XRXqOD+3VHqx0mOAt2he6PU3mnjmSIyjO
+	+fAjZvnEiE7AzajJ7wID7+FujGwCuZj4OGQc/RuGmIucPk8NT4vlgMajUM8a/GIu6GgiRyNUAcT
+	wjfVJ7T1c/cTjSU0Fyz9pFeb69dRkDri5We7GggwGp9T4zBA7jiuGtd+dPYA4rF5JFd1/5g9aWo
+	dLh54T3OwALU/mWvLoWenLsN35b8TR+2JujPqmgD20VvLdGQnEpedUEipuWeQgpfFwzZT5YBTZh
+	OgDRkofknL8ZL+1rfrROjUYyemP2rLitvSODB90l1rK2jtpse3gPwAzfZ0dBoR5ZEwVFjPUuVxi
+	quHGAFiDyIOwnWKT/zQ==
+X-Received: by 2002:a17:902:fc46:b0:2f0:60c4:9cf5 with SMTP id d9443c01a7336-2f590f09f90mr22061765ad.61.1797727436807;
+        Sat, 19 Dec 2026 16:43:56 -0800 (PST)
+Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a52db2esm17237825ad.76.2026.12.19.16.43.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 16:43:56 -0800 (PST)
+Date: Sat, 19 Dec 2026 16:43:53 -0800
+From: Stephen Hemminger <stephen@networkplumber.org>
+To: Vincent Jardin <vjardin@free.fr>
+Cc: Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Donald Hunter
+ <donald.hunter@gmail.com>, Nicolas Dichtel <nicolas.dichtel@6wind.com>,
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah
+ Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org,
+ netdev@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, =?UTF-8?B?QXNiasO4cm4=?= Sloth
+ =?UTF-8?B?VMO4bm5lc2Vu?= <ast@fiberby.net>, Danielle Ratson
+ <danieller@nvidia.com>, Willem de Bruijn <willemb@google.com>
+Subject: Re: [PATCH net-next v6 1/5] lisp: add LISP (Locator/ID Separation
+ Protocol)
+Message-ID: <20261219164353.19900be4@phoenix.local>
+In-Reply-To: <ayccvAE0a1XrSQ_a@L30177.local>
+References: <20261216-for-upstream-lisp-v1-v6-0-93df2392ef17@free.fr>
+	<20261216-for-upstream-lisp-v1-v6-1-93df2392ef17@free.fr>
+	<20261219151215.0591f141@kernel.org>
+	<ayccvAE0a1XrSQ_a@L30177.local>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,61 +111,27 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Sun, 20 Dec 2026 01:09:32 +0100
+Vincent Jardin <vjardin@free.fr> wrote:
 
-Low priority / nit picks for your consideration:
+> On Sat, 19 Dec 2026 15:12:15 -0800, Jakub Kicinski wrote:
+> > It'd be great to get a review here from someone with routing know-how.
+> > Perhaps FRR people since you mentioned FRR in the cover letter?
+> >
+> > Is there interest in deploying LISP on Linux?  
+> 
+> I am one of the FRRouting maintainers. I prepare the LISP support:
+> a lispd daemon will handle the related kernel LISP nexthop.
+> Before I emit a pull request on FRR, I want the kernel side to be
+> solid 
+> 
+> Of course, I do not merge my own FRR code, I will ask other FRR
+> maintainers for their reviews.
 
-- [Low] The commit fixes a long-standing defect in gmac_rx()
-  (drivers/net/ethernet/cortina/gemini.c) but has no Fixes: tag.
+What about interoperability? If I remember correctly Cisco had
+there own non-standard extensions to LISP.
 
---
-
-net: ethernet: cortina: Validate RX fragment lengths
-
-This patch adds checks in gmac_rx() so malformed RX descriptor lengths
-are dropped and never become skb fragments. It rejects a short SOF
-fragment before NET_IP_ALIGN is applied, and an EOF frame length below
-ETH_ZLEN or below the bytes already collected. It also rejects zero-length
-non-final descriptors and any fragment that would extend past its DMA
-fragment or page.
-
-> The issue was found by inspecting the descriptor arithmetic and validated
-> against the Gemini receive descriptor definitions. The series was tested on
-> a D-Link DIR-685 with media playback and ksmbd transfers under ping load.
->
-> Signed-off-by: Linus Walleij <linusw@kernel.org>
-
-[Severity: Low]
-Should this patch carry a Fixes: tag?
-
-The unchecked arithmetic in gmac_rx() that this patch guards against seems
-to date back to when the driver was added. Before this patch, the SOF path
-did this with no check on buffer_size:
-
-    page_offs += NET_IP_ALIGN;
-    frag_len -= NET_IP_ALIGN;
-
-The EOF path also had no underflow check:
-
-    if (word3.bits32 & EOF_BIT)
-        frag_len = frame_len - skb->len;
-
-Both results went straight into skb_fill_page_desc() and into
-skb->len/skb->data_len. Zero-length fragments were logged but still
-appended.
-
-git blame attributes these lines to the original driver commit:
-
-    Fixes: 4d5ae32f5e1e ("net: ethernet: Add a driver for Gemini gigabit ethernet")
-
-Other patches in this series ("Normalize free queue pointers on rebuild",
-"Correct free queue DMA mappings", "Preserve in-flight free queue pages")
-give backport instructions, but none of them has a Fixes: tag. Without one,
-stable tooling may not pick up this fix for kernels that still have the
-unchecked length arithmetic.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-gemini-ethernet-fixes-3-v12-0-5734fa072481%40kernel.org
+What did you test with? Linux to Linux is uninteresting.
