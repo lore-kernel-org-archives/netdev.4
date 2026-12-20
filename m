@@ -1,63 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797783197;
-	b=KMWGCkdnUVWQG4Xb8Fc8YNdyny5MIKa+7eUlNCviZL2dgO5u9rvuVV6FCkxTiq5PZd/n
-	 Iyl9lRvyZcMwo5YdNvPxmTZhwNCGDiBZimqhJV28Es72EOheue3xjBaoxkELjQe3M+sTx
-	 GlY6MVIpaUFCizdx+DmYpY6FF1MRRPsQfJl/QFKtWLU9DYDHVG2cE34p/TZwySKzF5HZH
-	 0y8jUMToYEvuce3LDRS5Eh0L7T5uuozYhBYyPw25kFSo5d4JmT8+uHlnfmjQpoQgosBcQ
-	 N77qlaSmV+eJt2IjY4rkp1iqKfb0DND5SQ6eZBQ0N+7epuiSedAZD+MJc1ae95CTyCw==
+	t=1797783371;
+	b=Ce5fs5HRYXrIEREqbl9uyuj+zT4mDsEKDFotoS+J1IblLtnSB2AwDF6KeaYhxkPr1xA8
+	 C0zYc8WZjpVqkZrhWUyy99gw3zL7ZxdF6cbNE/DMGxd15776m4FVwvs+9iLIRsPcDy6sS
+	 0SwfWjiQLVfGtL20aIammZOQpECN6V6+j0OXWI4dvCgwyx067Hz/tOsEoMZHiiNTlOsQi
+	 VMobF8+g5f4hvA3MvN/nOLkMxgE8UsebiuknDr+cEkRGmwYJeH8fa2DwYPgT0sXzhp2q5
+	 G/wMrLv8yMpPqpBBg6P7sy0sbG1SG+mhNMaViV4z0pCpCPr2zpekd26MfFq+Ct+nwag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797783197;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=LRF4bFBD1IHiU+7ucLpxEok3aB1ia2Vz5As5qSI02EE=;
-	b=NVELB0NkTRgOKs2ptZ+1TRnSXsmpGAsO6Hj0p2w7AlvmTByMxD1CvchyCUxfzNDrwBLI
-	 bTEcF+W2Na1i49jQZ2TX8RprCjMmzC9aytHKI/xZG3V8lccr+7PKuEHwshOD7Jgs008XW
-	 xnxWrdcc5McIipJhKx0QUM/VjZBVZq+UbO+ILuT/ug/5/ZyO7q3BjRh1kUYipjmRKSlo8
-	 n7mvi69gbbLlniO863f/1xZ9dOBeSv3O/Q2XDQCVXafmdyDIiC/runQ85XHGaupcmVQsc
-	 qF3Q4Xi8ruELZXJ0NnajKS7X75xc1m9Ezk3w3HkyDiLOG/GQxB0YVoZeFIH9d749FQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797783371;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Y+Uatqn+RsG0QaOoumaatroIu3lXhwzVgNG2FP7PR+8=;
+	b=Sb6b82ChZvaZG+czQJsEyzMRK+e28Vutdv5LEyOEL4VnVmDdO/AgArbknJpYduSx2u9v
+	 nMLG+BubBUQ5wIbSEiJ4tWkzBfMbw7uIvhmXrWl6MeY8Gyg/F2hEs/B+vRJhX33g5vocb
+	 /YhXDnfIBtqpuwWLjnuXcP+AgPRmnctOwU/pJ6iN+ZybR4ItXETX24ZYXs2uZg3UGzI4l
+	 TCF+GWIqun5MvvieHLPgEkC4JH64scz3sAKftAkViIZ8SSNsS3ql2aB7qAjqJ/F1k1fsg
+	 5p50WOlYefWqmjVAj96IGbSVuWSNuY8zQgykjXznZ98xvGmMDmIF9bujfwlhceSk5SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=zmwyNKfN;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7zYMKel;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E368E606A325;
-	Sun, 20 Dec 2026 16:13:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E368E606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FDF7606A32F;
+	Sun, 20 Dec 2026 16:16:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=zmwyNKfN
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=LRF4bFBD1IHiU+7ucLpxEok3aB1ia2Vz5As5qSI02EE=; b=zmwyNKfNYOxQ1NSHJ98qA5aDcZ
-	tdBpW/B3M3fSL8742eK222sUCRemz51T5CXfmRDx7JzV41+McYcIP2jAYHBtc0r8t+ISvBxjpW92G
-	BnU9kt7qoUaLNwrmOHVlrFX6SYgBWIxR3mVbNXzFlc5tpVGXU0odV+GXHWn0M30yvIjM=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xfJWy-006GPc-T2; Sun, 20 Dec 2026 17:13:04 +0100
-Date: Sun, 20 Dec 2026 17:13:04 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: willie.wiholm@tritechsolutions.se
-Cc: Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Thomas Haemmerle <thomas.haemmerle@wolfvision.net>,
-	netdev@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net v2 0/2] net: phy: dp83867: fix Wake-on-LAN without a
- PHY IRQ
-Message-ID: <ae540442-26d8-4e31-8c2e-d137d01197c2@lunn.ch>
-References: <20261220-wol-net-v2-0-d8cf66d9a264@tritechsolutions.se>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7zYMKel
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D9B71F000DE;
+	Sun, 20 Dec 2026 16:16:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797783370;
+	bh=Y+Uatqn+RsG0QaOoumaatroIu3lXhwzVgNG2FP7PR+8=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=B7zYMKel9pH+rdG+bcGJt5FbyKHI1e0iBqFBOowPUnt0pL29zdKNisWdI/SIHdoLh
+	 rczbuXVnEgY+iY7lU8RkidIExs+9SJOIy9tgKbAdrllboWW/1vko12Gu1vmM9W+sH9
+	 VkU7CA6+TBLGshIAHsW9rI6K1yoTrSkBA5JHCR+lQSEEiTIabALpf3cLox3vd2uWS6
+	 vyBK4IwoGzGRh2zKIaRMFMmHL7ShxBJeM3TWfNxWC0FgRTVg2n4RYebL3CjjvKeoTI
+	 IMCRCXhPkBMRFbbREeFd1n4P4Y+eTgulAx2c5IpHDHL6OxVjW8jrUF/tzUp3aJdpxj
+	 CMUQJYYrk2/Dw==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>, Maxime Chevallier
+ <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, Alexei Starovoitov
+ <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard
+ Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Jose Abreu
+ <Jose.Abreu@synopsys.com>, Ong Boon Leong <boon.leong.ong@intel.com>,
+ Simon Horman <horms@kernel.org>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi
+ <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu
+ <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa
+ <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai
+ <ihor.solodrai@linux.dev>, Matthew Gerlach <matthew.gerlach@altera.com>,
+ Boon Khai Ng <boon.khai.ng@altera.com>, Russell King
+ <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ bpf@vger.kernel.org, Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Subject: Re: [PATCH net-next v16 3/5] net: xdp: add xdp_buff_shrink_tail()
+ helper
+In-Reply-To: <20261218-stmmac-rx-mb-v16-3-7b4c8bcc18c3@oss.qualcomm.com>
+References: <20261218-stmmac-rx-mb-v16-0-7b4c8bcc18c3@oss.qualcomm.com>
+ <20261218-stmmac-rx-mb-v16-3-7b4c8bcc18c3@oss.qualcomm.com>
+Date: Sun, 20 Dec 2026 17:16:07 +0100
+Message-ID: <87sdzsnd14.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,60 +76,36 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220-wol-net-v2-0-d8cf66d9a264@tritechsolutions.se>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-> In the RFC thread Andrew suggested exposing the PHY interrupt input of
-> the MAC as an interrupt controller. That would solve it for this board,
-> but every MAC driver used with a polled PHY would need the same, and it
-> only helps when the PHY INT pin is wired to the MAC. With a polled PHY
-> the driver would still enable a WoL interrupt that cannot leave the
-> PHY.
+Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com> writes:
 
-WoL is a bit of a mess, Russell King put the infrastructure in place
-to make it cleaner, but there is a lot of legacy code.
+> Move the XDP tail-shrink logic out of bpf_xdp_adjust_tail() into
+> net/core/xdp.c so it can be shared with drivers. The frag helpers
+> (bpf_xdp_shrink_data_zc(), bpf_xdp_shrink_data() and
+> bpf_xdp_frags_shrink_tail()) move along with it and are renamed to
+> xdp_buff_shrink_data_zc(), xdp_buff_shrink_data() and
+> xdp_frags_shrink_tail().
+>
+> Add xdp_buff_shrink_tail(), which handles the linear case too and is
+> exported with EXPORT_SYMBOL_GPL() for driver use.
 
-What should happen with new WoL support in a PHY, is that the PHY
-driver checks if the PHY can wake the system. It should do this by
-calling
+Makes sense to share this with the drivers!
 
-device_can_wakeup(&dev->mdio.dev).
+I do agree with Sashiko here... some kdoc would be good here. I'd
+mention that the helper can free entire frags, and that the driver must
+account for that when recycling its buffers. Say, if the last frag only
+contains the FCS, stripping the FCS will release that frag. A driver
+that keeps track of the original RX buffers needs to account for that,
+or it might end up releasing the same frag again.
 
-If that returns False, get_wol() should return that WoL is not
-supported. set_wol() should return an error.
+We recently fixed a couple of bugs in mlx5 [1,2], where the driver
+dropped references to pages that XDP had already released.
 
-https://elixir.bootlin.com/linux/v7.3.6/source/drivers/net/phy/realtek/realtek_main.c#L958
+Not a blocker though.
 
-In order that device_can_wakeup() will return true, the driver somehow
-needs to determine if it can actually wake the system. For DT systems,
-the typical pattern is:
+Acked-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
 
-https://elixir.bootlin.com/linux/v7.3.6/source/drivers/net/phy/realtek/realtek_main.c#L756
-
-	/* Mark this PHY as wakeup capable and register the interrupt as a
-	 * wakeup IRQ if the PHY is marked as a wakeup source in firmware,
-	 * and the interrupt is valid.
-	 */
-	if (device_property_read_bool(dev, "wakeup-source") &&
-	    phy_interrupt_is_valid(phydev)) {
-		device_set_wakeup_capable(dev, true);
-		devm_pm_set_wake_irq(dev, phydev->irq);
-
-There is a DT property which says it really can wake the system, and
-the interrupt is valid.
-
-Since you are talking about S3, i assume you are on a less advanced
-ACPI system. 
-
-It is unclear how the WoL mess will get cleaned up, many devices
-report WoL when in fact it cannot actually wake the system. It could
-be tests like the above spread into more PHY drivers.
-
-Even if you don't want to add interrupt support, calling
-device_set_wakeup_capable() on the PHY device in the MAC driver might
-cause less issues in the future, since you are marking the device can
-somehow magically wake the system. But you want to keep it narrow, to
-just your board.
-
-     Andrew
+[1] https://git.kernel.org/netdev/net-next/c/4f7b3d64ca10
+[2] https://git.kernel.org/netdev/net-next/c/93f42aab9212
