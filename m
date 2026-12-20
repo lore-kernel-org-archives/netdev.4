@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728046;
-	b=3WIdHWnoa/IyaJ+1XlZCdA53L85lpxfXHglXUAbxyEu6YAi3tR8wSF8MaVoppcVWmIls
-	 oO14r9Ic274sK3bvwVikjoHsTE+UZImsfGfIj1pZ0ZM+VKtPmufdH78AMNy2yyvU2lgPl
-	 zlDYp2EZi1Lw7nFdw/v4XvoEFRju2gWtFHkCJX41TtMV00eUojRlRvE4O8QDlBGEaIPjJ
-	 Q9QNa8MlmsveuwN8A1FlrjuWcT3OrcbiItXyFYAYB2P/wTq5Dr4Z62110tJXsTWHTjIHN
-	 oXzPW6pA/uJbR4Hsmkz7gB8W+q/Z7Fsh9uDlOd6ZHJiBp23o7idBRG7WASlH0QZvBjQ==
+	t=1797728047;
+	b=a7V90bvEbfinbhzrisorL3ncOveiMWJCKObMIz1lUl7l1L9p34Cq3EK5YPgOvhnHq/J3
+	 5gxqwC2TDMmNfchkBNG1VxOgQOEhXq+EWEWvXpek93R38oxGvqjSYB3hnfnOqwlqQTRVW
+	 9oh5ZCCWsokQ9eY4yGeNKpxECPfICET5gBFA3C9pn6f6p3mQwIq4nZF/oqeiWXVGL2mTH
+	 p2bxqzu+b9Xgc6drhUYDQrppEabxqc1qE3RN922hzJ4pU6dnHyVGPz+MIx2uCiKa8rR7q
+	 93TE50zKxw/4bBcCoFR7aRXmDFUm3ALdmdQYcKKNj6Mi1LRhkiX10PcOXuOZ9ncGY3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728046;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728047;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=fNpoqHVXY9+vDgc2Ip/PewlOmuWXzh7awEezY6b8YII=;
-	b=qLsR2X+5yfjdPSUo6WqfnlO4l6luRo1i7mcM7tP2o67Pot2I5CqZ7eBJmNCfrpe6l6IQ
-	 txksym4eL4Go8zO6pPA0ssz0E2MnJaw0bNa1faCEEwilf5Ve7BwWrEEnR22gN+/PjEUnN
-	 +Dxe53kz5rKr6dRJN4djt9YcgYdlweX4EdFoS4XqWfJq39qSEzm+vChDFxqXoarHZ9o4X
-	 vdkZmHCMfqr7jzS0RBsxJ8qdM+D5y2wKENbMLocziYSvwWXTsq3TtsMQ6N4AbmfxBOVkB
-	 gI/GCs51qbQpfojPUT+OJMVLBJuMDWYMuOSjfOURjQ75qQe2cmXE3vAJQPnXqSseurg==
+	bh=VZHSfPEK1obZo6R1mDuDAw0No1Hfa15LTLYb2pk8r7Q=;
+	b=Zv5Qy1M6SvcvcGF1KLt9TD4t5cJz8m7Mko1/S9keGUHZWD0zFKEPJo7nSiq+Os+eaJxz
+	 F4yT/CdEnVMTBro4Yr9uMFl3dKyN5Zon4mnnbyZkXYLkIn2gMyPAzxDdKNnc+IoieiKb8
+	 EOQckYEEHcq5whsCalesCzQg/44YCb7pvG06OBj7gwYJJwGVDpXhhW+qG47cWROVZxh4d
+	 26XomTuEKM5xA0zEklJr6NiNzZtKAhJ9Qz3seas3MJ9aWYINQpl1/oxshinAADMu5gG1Y
+	 hLs2e7ZLN/eNegYeCFNvDs9ciHmzkeXx0A8Tw6Ku/c7bSVrJEjU4GE2ozdY+OeV/inA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=icXBONIq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tdz7nGuE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEE85606A33D
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:54:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A53BF606A337
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:54:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=icXBONIq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3BCF1F000D9;
-	Sun, 20 Dec 2026 00:54:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tdz7nGuE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B0A51F000DA;
+	Sun, 20 Dec 2026 00:54:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728046;
-	bh=fNpoqHVXY9+vDgc2Ip/PewlOmuWXzh7awEezY6b8YII=;
+	s=k20260515; t=1797728047;
+	bh=VZHSfPEK1obZo6R1mDuDAw0No1Hfa15LTLYb2pk8r7Q=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=icXBONIqGL+zgZarwDQlCQKhMH6apnq/zRWMGVNvDdm87FujT4ljUsGXv4xKzYXrm
-	 KmUy1VsMAyJ0oBv+2pxNmx/Qc+5JCvN8m3/s3lXf86Q3Aoq7YXje4Ar+MfIGF8IbFW
-	 ZX9aXGtNtMCafPXd3yQlg2asnvnJ3mSkwKJRH3epqxKg2xC2EuOIypYx9QDJNLs7Tj
-	 bdX5GWJEO6vlvn3gHGXyzojYJO9jvDZzTgKoXJfDitp3BHxIpSTj+wFQe7wGjvVp7E
-	 JIOYnfs2FmpF4a0spHXEpgSRr7QSg+czPtJ5ThAS94z6U6ECZGE+yDVA+FFsCqmES8
-	 9vfDmWVmsHYEQ==
-Subject: Re: [PATCH net-next v8 02/13] bnxt_en: Clear bp->total_irqs when
- disabling IRQs
+	b=Tdz7nGuEzdtwN+ljzfXyGdV7SUEtUNxWUP20Glcbij5IdCLQJlrjd7oBdO21ikYDI
+	 E5fpOmcYUL5UI6te6/tCokJn6LbwMigRINON8uvNMTeU+esaFzuN1ZSPo59Pofe2Hg
+	 ql0Zecnc7JBYRTMaKyVzV7md/IEl+JxAZFJE5jKKC3/AXFLLO3k3Y8rHcF6pqRmhb7
+	 zE2aWeBRdrybRkw85Xxb7x6/gmZbyYMgL9DiPo7Vvlfaeg2fOzpMcVorvPi4W1fahE
+	 zGTLUnhlPGduKfEcRI0ikv4x8ULFyYJXGdSvqU7MnFNxKqiKRkS9WlLkBWx5FFMLoa
+	 HgyZS6zHhWXkw==
+Subject: Re: [PATCH net-next v8 06/13] bnxt_en: Don't move the ULP MSI-X base
+ when irq_re_init is false
 From: netdev-bot+sashiko@kernel.org
 To: michael.chan@broadcom.com
 Cc: davem@davemloft.net, netdev@vger.kernel.org, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch,
  pavan.chebbi@broadcom.com, andrew.gospodarek@broadcom.com
-Date: Sun, 20 Dec 2026 00:54:05 +0000
-Message-ID: <179772804547.3147.11437970599290962434@kernel.org>
-In-Reply-To: <20261218041645.3889945-3-michael.chan@broadcom.com>
-References: <20261218041645.3889945-3-michael.chan@broadcom.com>
+Date: Sun, 20 Dec 2026 00:54:06 +0000
+Message-ID: <179772804659.3147.6857241854773418327@kernel.org>
+In-Reply-To: <20261218041645.3889945-7-michael.chan@broadcom.com>
+References: <20261218041645.3889945-7-michael.chan@broadcom.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,7 +67,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 0 (1)
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,111 +75,141 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] After this patch, every bnxt_open() that follows a firmware
-  reset or capability change detected in bnxt_hwrm_if_change() (without…
+- [Medium] IRQ/NAPI teardown mismatch after rings shrink while
+  irq_re_init is false.
+
+Pre-existing issues:
+- [Low] Possible negative ULP MSI-X base in __bnxt_reserve_rings()
+  (drivers/net/ethernet/broadcom/bnxt/bnxt.c).
 
 --
 
-bnxt_en: Clear bp->total_irqs when disabling IRQs
+bnxt_en: Don't move the ULP MSI-X base when irq_re_init is false
 
-This patch clears bp->total_irqs and a new bp->irq_tbl_size whenever
-bp->irq_tbl is freed. It also gates the dynamic MSI-X adjustments in
-bnxt_change_msix(), bnxt_reserve_rings() and bnxt_check_rings() on a
-valid bp->irq_tbl, and it avoids a second bnxt_init_int_mode() call in
-bnxt_io_resume().
+This patch passes irq_re_init down to __bnxt_reserve_rings(). When the ULP
+driver is not registered, the ULP MSI-X count is now recomputed and
+published only if irq_re_init is set. This keeps the L2 completion ring
+base in bp->irq_tbl from moving when the IRQ table is not being rebuilt.
+
+Link: https://lore.kernel.org/netdev/179695143005.3148.13505034322095718619@kernel.org/
 
 > diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> index ff608cb3b26bf..268d5ccced1e8 100644
+> index aa754bb7b9f03..538a2bb5c0469 100644
 > --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 > +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 
 [ ... ]
 
-> @@ -11927,6 +11935,8 @@ static void bnxt_clear_int_mode(struct bnxt *bp)
+> @@ -8375,7 +8375,7 @@ static int __bnxt_reserve_rings(struct bnxt *bp)
+>  	if (!bnxt_need_reserve_rings(bp))
+>  		return 0;
 >  
->  	kfree(bp->irq_tbl);
->  	bp->irq_tbl = NULL;
-> +	bp->total_irqs = 0;
-> +	bp->irq_tbl_size = 0;
->  	mutex_unlock(&bp->irq_tbl_lock);
->  }
->  
-> @@ -11969,8 +11979,9 @@ int bnxt_reserve_rings(struct bnxt *bp, bool irq_re_init)
->  
->  	if (irq_re_init && BNXT_NEW_RM(bp) && irqs_required != bp->total_irqs) {
->  		irq_change = true;
-> -		if (!pci_msix_can_alloc_dyn(bp->pdev)) {
-> -			bnxt_ulp_irq_stop(bp);
-> +		if (!pci_msix_can_alloc_dyn(bp->pdev) || !bp->irq_tbl) {
-> +			if (bp->irq_tbl)
-> +				bnxt_ulp_irq_stop(bp);
->  			bnxt_clear_int_mode(bp);
->  			irq_cleared = true;
->  		}
+> -	if (BNXT_NEW_RM(bp) && !bnxt_ulp_registered(edev)) {
+> +	if (BNXT_NEW_RM(bp) && !bnxt_ulp_registered(edev) && irq_re_init) {
 
 [Severity: Medium]
-When bp->irq_tbl is NULL this branch skips bnxt_ulp_irq_stop() but still
-sets irq_cleared. Later in bnxt_reserve_rings() the restart runs
-unconditionally:
 
-	if (irq_cleared) {
-		if (!rc)
-			rc = bnxt_init_int_mode(bp);
-		bnxt_ulp_irq_restart(bp, rc);
-	}
+When irq_re_init is false this skips the ULP recompute. The rest of
+__bnxt_reserve_rings() still trims and commits the L2 ring counts, though:
 
-Can this restart the RDMA IRQs on a device that has just been marked
-fatally detached after a firmware reset?
+    bp->tx_nr_rings = hwr.tx;
+    ...
+    bp->rx_nr_rings = rx_rings;
+    bp->cp_nr_rings = hwr.cp;
 
-On NEW_RM firmware with bnxt_re bound, bnxt_hwrm_if_change(bp, true)
-handles fw_reset or caps_change like this:
+Can bp->cp_nr_rings still drop below the number of IRQs and NAPIs that
+are already set up?
 
-	set_bit(BNXT_STATE_FW_RESET_DET, &bp->state);
-	if (!test_bit(BNXT_STATE_IN_FW_RESET, &bp->state))
-		bnxt_ulp_irq_stop(bp);
-	...
-	bnxt_clear_int_mode(bp);
+At this commit, bnxt_set_features() only sets re_init on a TPA change:
 
-FW_RESET_DET is set, so bnxt_ulp_irq_stop() passes reset=true.
-bnxt_re_stop_irq() then sets ERR_DEVICE_DETACHED, dispatches
-IB_EVENT_DEVICE_FATAL and frees the CREQ/NQ IRQs. en_info->rdev stays
-non-NULL. With this patch, bnxt_clear_int_mode() also sets total_irqs to
-0.
+    if (changes & BNXT_FLAG_TPA) {
+        update_tpa = true;
+        if ((bp->flags & BNXT_FLAG_TPA) == 0 ||
+            (flags & BNXT_FLAG_TPA) == 0 ||
+            (bp->flags & BNXT_FLAG_CHIP_P5_PLUS))
+            re_init = true;
+    }
 
-Next, __bnxt_open_nic()->bnxt_reserve_rings(bp, true) sees that the
-reservations were cancelled and that irqs_required != 0 == total_irqs.
-With bp->irq_tbl NULL, it takes the new branch and later calls
-bnxt_ulp_irq_restart(bp, 0). That reaches:
+So enabling GRO/LRO goes through:
 
-bnxt_ulp_irq_restart()
-  bnxt_re_start_irq()
-    bnxt_qplib_rcfw_start_irq()
-    bnxt_qplib_nq_start_irq()
+    bnxt_reinit_features(bp, false, ...)
+      bnxt_open_nic(bp, false)
+        bnxt_reserve_rings(bp, false)
+          __bnxt_reserve_rings(bp, false)
 
-Both helpers call request_irq() and arm the CREQ/NQ doorbells through
-bnxt_qplib_ring_nq_db(), using ring IDs from before the reset. At that
-point the L2 rings have not been allocated again either, because
-bnxt_init_nic() runs later.
+If firmware grants fewer aggregation rings, bp->cp_nr_rings goes down.
+The IRQs and NAPIs for the old, larger count stay requested and
+registered.
 
-The RDMA device is only rebuilt after __bnxt_open_nic() returns, when
-bnxt_open() queues BNXT_RESTART_ULP_SP_EVENT:
+On the next full close, bnxt_free_irq() and bnxt_del_napi() loop only up
+to the new bp->cp_nr_rings. Then bnxt_free_mem(bp, true) does:
 
-	if (test_and_clear_bit(BNXT_STATE_FW_RESET_DET, &bp->state)) {
-		if (!test_bit(BNXT_STATE_IN_FW_RESET, &bp->state))
-			bnxt_queue_sp_work(bp, BNXT_RESTART_ULP_SP_EVENT);
-	}
+    kfree(bp->bnapi);
+    bp->bnapi = NULL;
 
-Before this patch, total_irqs kept its old value on this path, so
-irqs_required usually matched it and the irq_cleared path was skipped.
-The RDMA IRQs then came back only through the full ULP restart.
+Would that leave IRQ handlers whose dev_id points into the freed bnapi
+memory, and NAPIs on dev->napi_list in freed memory?
 
-Should bnxt_ulp_irq_restart() be called only when bnxt_ulp_irq_stop() was
-actually called here, or be skipped while BNXT_STATE_FW_RESET_DET is set?
+This matches the "enable GRO/LRO/HDS first and encounter ring shortage"
+precondition in the commit message. This patch alone does not seem to
+close that path.
 
-The AER path does not seem to be affected, because bnxt_ulp_stop()->
-bnxt_re_suspend() has already cleared en_info->rdev, so
-bnxt_re_start_irq() returns early. The same stop/restart asymmetry is
-still present at the end of the series.
+Later commits in the series address it. The next commit, "bnxt_en: Reinit
+IRQ when configuring LRO/GRO/HDS", sets irq_re_init when aggregation rings
+are being enabled. Then "bnxt_en: Fix ring accounting/validation when
+rings are constrained by FW" adds a shrink guard that returns -ENOSPC:
+
+    if (bp->bnapi && (rx_rings < req_rx_rings ||
+                      hwr.tx < req_tx_rings)) {
+        ...
+        rc = -ENOSPC;
+        goto reserve_rings_exit;
+    }
+
+So by the end of the series this looks fixed.
+
+>  		ulp_msix = bnxt_get_avail_msix(bp, bp->ulp_num_msix_want);
+>  		if (!ulp_msix)
+>  			bnxt_set_ulp_stat_ctxs(bp, 0);
+> @@ -8471,9 +8471,11 @@ static int __bnxt_reserve_rings(struct bnxt *bp)
+>  		struct bnxt_hw_resc *hw_resc;
+>  
+>  		hw_resc = &bp->hw_resc;
+> -		resv_msix = hw_resc->resv_irqs - bp->cp_nr_rings;
+> -		ulp_msix = min_t(int, resv_msix, ulp_msix);
+> -		bnxt_set_ulp_msix_num(bp, ulp_msix);
+> +		if (irq_re_init) {
+> +			resv_msix = hw_resc->resv_irqs - bp->cp_nr_rings;
+> +			ulp_msix = min_t(int, resv_msix, ulp_msix);
+> +			bnxt_set_ulp_msix_num(bp, ulp_msix);
+> +		}
+
+[Severity: Low]
+
+This is a pre-existing issue and was not introduced by this patch, but
+resv_msix here has no lower bound of zero.
+
+If hw_resc->resv_irqs were smaller than bp->cp_nr_rings, could a negative
+count be published through bnxt_set_ulp_msix_num()? bnxt_alloc_cp_rings()
+uses that count as the base index:
+
+    ring->map_idx = ulp_msix + i;
+
+Could that index bp->irq_tbl[] out of bounds?
+
+At this commit the block only seems to be reached after bnxt_rings_ok()
+succeeds. Every earlier error path returns directly, so bp->cp_nr_rings
+has already been recomputed from the granted rings.
+
+The later commit "bnxt_en: Fix ring accounting/validation when rings are
+constrained by FW" adds goto exits to a common reserve_rings_exit label.
+The same change clamps the value:
+
+    resv_msix = max_t(int, hw_resc->resv_irqs -
+                      bp->cp_nr_rings, 0);
+
+So this looks resolved by the end of the series. The unclamped
+subtraction goes back to d630624ebd70.
 
 [ ... ]
 
