@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728047;
-	b=a7V90bvEbfinbhzrisorL3ncOveiMWJCKObMIz1lUl7l1L9p34Cq3EK5YPgOvhnHq/J3
-	 5gxqwC2TDMmNfchkBNG1VxOgQOEhXq+EWEWvXpek93R38oxGvqjSYB3hnfnOqwlqQTRVW
-	 9oh5ZCCWsokQ9eY4yGeNKpxECPfICET5gBFA3C9pn6f6p3mQwIq4nZF/oqeiWXVGL2mTH
-	 p2bxqzu+b9Xgc6drhUYDQrppEabxqc1qE3RN922hzJ4pU6dnHyVGPz+MIx2uCiKa8rR7q
-	 93TE50zKxw/4bBcCoFR7aRXmDFUm3ALdmdQYcKKNj6Mi1LRhkiX10PcOXuOZ9ncGY3Q==
+	t=1797728048;
+	b=02niGnTebK9YOjZkK3Kr6/vC1/m3lT8TdMdHE2+3JmG1POPdGkne6cGDS5FMj04tRuGm
+	 V1tlw3ivZyvbprQJA15QNbC1gLbM9qJqzhBLjGzWJd+LYNegURzE/W1nCpKYL6SqRBJEq
+	 0UOQSdKA/bR9Wrf1WsHru+lpGWpru1Jde/LbDw1Jla05W+sZvmFwhoTORY6BfKeCK7Gy+
+	 /cVIMtiklplLtVtye7Wc//wwAKrFe2atqWa5gtUcQFdnwkNv9VaSy9IFY1je26OZ356x3
+	 U8ijVn1lgeXsW+BUa74OyDvkw4O46UamByCuPVjx+L2BRR1YJhNAefv26PB2/eagZrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728047;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728048;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=VZHSfPEK1obZo6R1mDuDAw0No1Hfa15LTLYb2pk8r7Q=;
-	b=Zv5Qy1M6SvcvcGF1KLt9TD4t5cJz8m7Mko1/S9keGUHZWD0zFKEPJo7nSiq+Os+eaJxz
-	 F4yT/CdEnVMTBro4Yr9uMFl3dKyN5Zon4mnnbyZkXYLkIn2gMyPAzxDdKNnc+IoieiKb8
-	 EOQckYEEHcq5whsCalesCzQg/44YCb7pvG06OBj7gwYJJwGVDpXhhW+qG47cWROVZxh4d
-	 26XomTuEKM5xA0zEklJr6NiNzZtKAhJ9Qz3seas3MJ9aWYINQpl1/oxshinAADMu5gG1Y
-	 hLs2e7ZLN/eNegYeCFNvDs9ciHmzkeXx0A8Tw6Ku/c7bSVrJEjU4GE2ozdY+OeV/inA==
+	bh=FsdoGTFtzAnbMmnIdYHxhBwqbD017xtX0SxliDDAgaE=;
+	b=favfLDadfAN09uLZ8ushagl15boUkw8FMjdn/XvuOaU/jjduxfO4kNQbuD4XdDgqET0k
+	 r9r8Cu2/gVM/lQnmFSiLewZhmeVC47IH2eO/p7rUORh1qksqyDA6bXnFJvgS68pru9q6I
+	 Knis4/IrU4i0M/SsobJOZcemhSfKbp+7o7DkP2cepi97uasyv9zVOMFz9jyWM97Hhch2j
+	 YG2+zQdWpk34VIDmGZQe6+ZvDKV8Y/sZ86Td2YG4b8dTNvuhDYkNS5kDOFg+v4LNaMvGO
+	 2l6g7wWphjPvUdMVfQrkZBQ6XZDKnmcFcmqftdIJPXZl9LRmEVS08L4QKuNqqN8jcQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tdz7nGuE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mW6ZTFRk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A53BF606A337
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:54:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C41DE606A332
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:54:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tdz7nGuE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B0A51F000DA;
-	Sun, 20 Dec 2026 00:54:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mW6ZTFRk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28E0F1F000DA;
+	Sun, 20 Dec 2026 00:54:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728047;
-	bh=VZHSfPEK1obZo6R1mDuDAw0No1Hfa15LTLYb2pk8r7Q=;
+	s=k20260515; t=1797728048;
+	bh=FsdoGTFtzAnbMmnIdYHxhBwqbD017xtX0SxliDDAgaE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Tdz7nGuEzdtwN+ljzfXyGdV7SUEtUNxWUP20Glcbij5IdCLQJlrjd7oBdO21ikYDI
-	 E5fpOmcYUL5UI6te6/tCokJn6LbwMigRINON8uvNMTeU+esaFzuN1ZSPo59Pofe2Hg
-	 ql0Zecnc7JBYRTMaKyVzV7md/IEl+JxAZFJE5jKKC3/AXFLLO3k3Y8rHcF6pqRmhb7
-	 zE2aWeBRdrybRkw85Xxb7x6/gmZbyYMgL9DiPo7Vvlfaeg2fOzpMcVorvPi4W1fahE
-	 zGTLUnhlPGduKfEcRI0ikv4x8ULFyYJXGdSvqU7MnFNxKqiKRkS9WlLkBWx5FFMLoa
-	 HgyZS6zHhWXkw==
-Subject: Re: [PATCH net-next v8 06/13] bnxt_en: Don't move the ULP MSI-X base
- when irq_re_init is false
+	b=mW6ZTFRkyE33lxoaynoQdgRChcUnRF0XTiw3v1sgvQvpStyZtyX7ubD0wMrpqCGDj
+	 4lyS/fDgXbAWsWuLgTnw2Tx3pptyIcRgQZo8v8lRjyqAzktB0nOsdbDj+Rpfdsn4Xn
+	 3Wt5z1udpWNYpE4vfY1m+kiSBTJWwDQzzV0ld5+Un5qZypf8zmVDXxc2XzV7Vfmx+h
+	 gT4rsK9G8uQdThm92++ZI1Gbw4kd/LPt5ZRFcR90JUH7HPsZymo3u3dAvc/7XWnDev
+	 AG1pTKg4XuDUhJpffkFcpbPdqvcSX3MmPskBPSqfh/sm33s58XsniqgZ2n3+e87/4x
+	 PDguANat0A1Hg==
+Subject: Re: [PATCH net-next v8 09/13] bnxt_en: Rebuild the default RSS table
+ in the reservation path
 From: netdev-bot+sashiko@kernel.org
 To: michael.chan@broadcom.com
 Cc: davem@davemloft.net, netdev@vger.kernel.org, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch,
  pavan.chebbi@broadcom.com, andrew.gospodarek@broadcom.com
-Date: Sun, 20 Dec 2026 00:54:06 +0000
-Message-ID: <179772804659.3147.6857241854773418327@kernel.org>
-In-Reply-To: <20261218041645.3889945-7-michael.chan@broadcom.com>
-References: <20261218041645.3889945-7-michael.chan@broadcom.com>
+Date: Sun, 20 Dec 2026 00:54:07 +0000
+Message-ID: <179772804770.3147.5145672679741929933@kernel.org>
+In-Reply-To: <20261218041645.3889945-10-michael.chan@broadcom.com>
+References: <20261218041645.3889945-10-michael.chan@broadcom.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,7 +67,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0 (1)
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,143 +75,77 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] IRQ/NAPI teardown mismatch after rings shrink while
-  irq_re_init is false.
-
-Pre-existing issues:
-- [Low] Possible negative ULP MSI-X base in __bnxt_reserve_rings()
-  (drivers/net/ethernet/broadcom/bnxt/bnxt.c).
+- [Medium] bnxt_en: bnxt_set_rxfh() desyncs rss_indir_user_size on RSS
+  table shrink
 
 --
 
-bnxt_en: Don't move the ULP MSI-X base when irq_re_init is false
-
-This patch passes irq_re_init down to __bnxt_reserve_rings(). When the ULP
-driver is not registered, the ULP MSI-X count is now recomputed and
-published only if irq_re_init is set. This keeps the L2 completion ring
-base in bp->irq_tbl from moving when the IRQ table is not being rebuilt.
-
-Link: https://lore.kernel.org/netdev/179695143005.3148.13505034322095718619@kernel.org/
-
 > diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> index aa754bb7b9f03..538a2bb5c0469 100644
 > --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 > +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-
-[ ... ]
-
-> @@ -8375,7 +8375,7 @@ static int __bnxt_reserve_rings(struct bnxt *bp)
->  	if (!bnxt_need_reserve_rings(bp))
->  		return 0;
+> @@ -8120,19 +8120,18 @@ static int bnxt_get_total_rss_ctxs(struct bnxt *bp, struct bnxt_hw_rings *hwr)
+>  	return 1;
+>  }
 >  
-> -	if (BNXT_NEW_RM(bp) && !bnxt_ulp_registered(edev)) {
-> +	if (BNXT_NEW_RM(bp) && !bnxt_ulp_registered(edev) && irq_re_init) {
+> -/* Check if a default RSS map needs to be setup.  This function is only
+> - * used on older firmware that does not require reserving RX rings.
+> +/* Rebuild the default RSS indirection table if it is not user configured.
+> + * Keep a new user table that bnxt_set_rxfh() is applying unless it no
+> + * longer fits the RX rings.
+>   */
+> -static void bnxt_check_rss_tbl_no_rmgr(struct bnxt *bp)
+> +static void bnxt_reset_dflt_rss_tbl(struct bnxt *bp)
+>  {
+> -	struct bnxt_hw_resc *hw_resc = &bp->hw_resc;
+> -
+> -	/* The RSS map is valid for RX rings set to resv_rx_rings */
+> -	if (hw_resc->resv_rx_rings != bp->rx_nr_rings) {
+> -		hw_resc->resv_rx_rings = bp->rx_nr_rings;
+> -		if (!netif_is_rxfh_configured(bp->dev))
+> -			bnxt_set_dflt_rss_indir_tbl(bp, NULL);
+> -	}
+> +	if (netif_is_rxfh_configured(bp->dev))
+> +		return;
+> +	if (test_bit(BNXT_STATE_RSS_TBL_PENDING, &bp->state) &&
+> +	    bnxt_get_max_rss_ring(bp) < bp->rx_nr_rings)
+> +		return;
+> +	bnxt_set_dflt_rss_indir_tbl(bp, NULL);
+>  }
+>  
+>  static int bnxt_get_total_vnics(struct bnxt *bp, int rx_rings)
 
 [Severity: Medium]
+bnxt_set_rxfh() sets BNXT_STATE_RSS_TBL_PENDING to protect the new
+user table across the reopen. However, the reservation done by
+bnxt_open_nic() can still change that table, and nothing reports the
+change back to the caller.
 
-When irq_re_init is false this skips the ULP recompute. The rest of
-__bnxt_reserve_rings() still trims and commits the L2 ring counts, though:
+Case 1: __bnxt_reserve_rings() can fail to get enough HW RSS contexts
+and clear BNXT_RSS_CAP_LARGE_RSS_CTX. bnxt_get_rxfh_indir_size() then
+shrinks (for example from 512 to 64 entries) even if rx_nr_rings has
+not changed. bnxt_get_max_rss_ring() only scans the new, smaller size,
+so this check passes. The user table is silently truncated, and stale
+entries are left past the new size.
 
-    bp->tx_nr_rings = hwr.tx;
-    ...
-    bp->rx_nr_rings = rx_rings;
-    bp->cp_nr_rings = hwr.cp;
+Case 2: at this commit the RX rings themselves can shrink during the
+reopen. The pending table then no longer fits, and
+bnxt_set_dflt_rss_indir_tbl() quietly replaces it with the default
+table.
 
-Can bp->cp_nr_rings still drop below the number of IRQs and NAPIs that
-are already set up?
+In both cases bnxt_set_rxfh() still returns 0. The ethtool core
+(ethtool_set_rxfh(), ethtool_set_rxfh_indir(), ethnl_rss_set()) then
+sets rss_indir_user_size to the size from before the reopen. That
+value no longer matches the driver's real table, which breaks later
+ethtool_rxfh_indir_can_resize() checks. Also, netif_is_rxfh_configured()
+is now true, so bnxt_reset_dflt_rss_tbl() will never rebuild the
+default table again.
 
-At this commit, bnxt_set_features() only sets re_init on a TPA change:
-
-    if (changes & BNXT_FLAG_TPA) {
-        update_tpa = true;
-        if ((bp->flags & BNXT_FLAG_TPA) == 0 ||
-            (flags & BNXT_FLAG_TPA) == 0 ||
-            (bp->flags & BNXT_FLAG_CHIP_P5_PLUS))
-            re_init = true;
-    }
-
-So enabling GRO/LRO goes through:
-
-    bnxt_reinit_features(bp, false, ...)
-      bnxt_open_nic(bp, false)
-        bnxt_reserve_rings(bp, false)
-          __bnxt_reserve_rings(bp, false)
-
-If firmware grants fewer aggregation rings, bp->cp_nr_rings goes down.
-The IRQs and NAPIs for the old, larger count stay requested and
-registered.
-
-On the next full close, bnxt_free_irq() and bnxt_del_napi() loop only up
-to the new bp->cp_nr_rings. Then bnxt_free_mem(bp, true) does:
-
-    kfree(bp->bnapi);
-    bp->bnapi = NULL;
-
-Would that leave IRQ handlers whose dev_id points into the freed bnapi
-memory, and NAPIs on dev->napi_list in freed memory?
-
-This matches the "enable GRO/LRO/HDS first and encounter ring shortage"
-precondition in the commit message. This patch alone does not seem to
-close that path.
-
-Later commits in the series address it. The next commit, "bnxt_en: Reinit
-IRQ when configuring LRO/GRO/HDS", sets irq_re_init when aggregation rings
-are being enabled. Then "bnxt_en: Fix ring accounting/validation when
-rings are constrained by FW" adds a shrink guard that returns -ENOSPC:
-
-    if (bp->bnapi && (rx_rings < req_rx_rings ||
-                      hwr.tx < req_tx_rings)) {
-        ...
-        rc = -ENOSPC;
-        goto reserve_rings_exit;
-    }
-
-So by the end of the series this looks fixed.
-
->  		ulp_msix = bnxt_get_avail_msix(bp, bp->ulp_num_msix_want);
->  		if (!ulp_msix)
->  			bnxt_set_ulp_stat_ctxs(bp, 0);
-> @@ -8471,9 +8471,11 @@ static int __bnxt_reserve_rings(struct bnxt *bp)
->  		struct bnxt_hw_resc *hw_resc;
->  
->  		hw_resc = &bp->hw_resc;
-> -		resv_msix = hw_resc->resv_irqs - bp->cp_nr_rings;
-> -		ulp_msix = min_t(int, resv_msix, ulp_msix);
-> -		bnxt_set_ulp_msix_num(bp, ulp_msix);
-> +		if (irq_re_init) {
-> +			resv_msix = hw_resc->resv_irqs - bp->cp_nr_rings;
-> +			ulp_msix = min_t(int, resv_msix, ulp_msix);
-> +			bnxt_set_ulp_msix_num(bp, ulp_msix);
-> +		}
-
-[Severity: Low]
-
-This is a pre-existing issue and was not introduced by this patch, but
-resv_msix here has no lower bound of zero.
-
-If hw_resc->resv_irqs were smaller than bp->cp_nr_rings, could a negative
-count be published through bnxt_set_ulp_msix_num()? bnxt_alloc_cp_rings()
-uses that count as the base index:
-
-    ring->map_idx = ulp_msix + i;
-
-Could that index bp->irq_tbl[] out of bounds?
-
-At this commit the block only seems to be reached after bnxt_rings_ok()
-succeeds. Every earlier error path returns directly, so bp->cp_nr_rings
-has already been recomputed from the granted rings.
-
-The later commit "bnxt_en: Fix ring accounting/validation when rings are
-constrained by FW" adds goto exits to a common reserve_rings_exit label.
-The same change clamps the value:
-
-    resv_msix = max_t(int, hw_resc->resv_irqs -
-                      bp->cp_nr_rings, 0);
-
-So this looks resolved by the end of the series. The unclamped
-subtraction goes back to d630624ebd70.
-
-[ ... ]
+A later patch in the series returns -ENOSPC when RX rings shrink, but
+the LARGE_RSS_CTX fallback case still exists there. Should the pending
+path also notice a change in bnxt_get_rxfh_indir_size() and make
+bnxt_set_rxfh() fail when the user table cannot be kept as given?
+Calling ethtool_rxfh_indir_lost() here would not help, because the
+core writes rss_indir_user_size after we return.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218041645.3889945-1-michael.chan%40broadcom.com
