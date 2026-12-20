@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797797051;
-	b=lDImOFUR4g2r5jCXAsk0dCp3rJD9ijjXzhy1J26eGaH2ALtTdBfHzRnvOz9HH240pVVk
-	 hckyVKJv+yI/QjoT+YqiCIdoVBeVhNvI41e9zuskML5L3CLhe3EADvIofl8CoXE75SIY6
-	 jTnHAKuOdXpSWHuRInYfmNpNitw5PGPEF8FZHUmDpz8MskvC6flMtoVEiOJbJL6+LYQZe
-	 1mstAOz3b1wWnMUoVMfK17NeVUYRL/jkv21YdEwn3j/50kxs3bkshMyMGCmo5ffWrI01L
-	 dcywh/ojC5TgkmHML/0/8o2lNC8ktFaNK8E1MsBTV1jmxY9wD72tJuivtuZjkwuGNWA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797797051;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=pmBO5R0Kq85OIvQ/YXvuMHCTlz7emp1kuqB11wZ+4cs=;
-	b=uES/9y/GLpRjdQSgNBb1U5JT8+Iiv8HyqAEGEgaDA7nPHiLHiGUxw2xQX9PClTCi3zMd
-	 4Zv9vCBo1igEkaanibyxxeKgxUizwrUTwoyi1e3F3bmuV6aPNptYYIUXDISyt/B9VcO37
-	 eYud75orc7zB+2w6bsplYgIzdineH/sAy6HzuqOzF1Qd1k6iCM5CZso9xWNBp9nwJDA2k
-	 uio8HF9d45NvovemheQQ5QZlf5rijoGrw8LlXY8Q1MexyMxoAUfa/ci2uViNndNTTJWY9
-	 nGtIs3gdXyeHrqV9tt5BczwnAiX2yT4A6nxpzdWeA0reuIeQRXMnkuNgbtrm1Z57HAQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVf1Tp9H;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797797473;
+	b=Xynrgwobf7tIGi3OdsWO3FG3y7ITc9foE7QeXl/6XJLBI1fhQs0JywNcyPL2YlAPYfjk
+	 G1OHEPA/gPKRACJiiH1qLmLJhMqreOy/XyNTHAloapddI3BBnrY9hTj/0KjsKe9Xz2x2K
+	 tesWv9V/rShvzEARhUnTZTs3vElSgojEZuw+qrHweEL7lg5O6S718+ZRbPBfYOxdsd+YW
+	 P+TB9q9bq+4yLWBb9s4iCQgN5G554tnYiFDPHC4ldm4fPlXHqoUYF+uQMw2Hi/pEIZc3+
+	 RaSgc+vq5hpYM7vxMTTgN3DzXuvgyMFf729ct9xmaoiYnAXopdYq46/UdOOTNvWVuiA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797797473;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=UgiIzYcsAmEZUjyyc8X3Nm6Ar8PMzEldJj3DbXbIFUs=;
+	b=dmloxEMeFtRoo6Xip2JpDwfPyf0HOQPCemcWldeUjkjKbgg0kOQeUkal9l4pdAp/NS0g
+	 zQkvzewVIX80I1ePNq9ryRuMFNXP3Jj3KwE6swJxvCC6ITRrTUVI7AqPlKRBGRwfXD2u6
+	 cA3chx7uH4nnjrtWxW6xlveHsaeL/1VrDRMysDifIRwmd9EHz/ZeGgVG00iaxU63SZNCm
+	 EnnQxySTiQpbsnpNEGbGUAoq8YGjf8oSH71BaozkLXM96GXwiFDTpbGv/4MROy3y5mUG6
+	 4ScoXKfQmBYWUImCJuBD3Q7ZIGIpZIPSfxpXTNoF2emBLOU0olsGlLKkF9BAx29C5Uw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZfYbqLxr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4832C606A69B;
-	Sun, 20 Dec 2026 20:04:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA2C7606A32F
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 20:11:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA2C7606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVf1Tp9H
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7706D1F000DB;
-	Sun, 20 Dec 2026 20:04:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797797051;
-	bh=pmBO5R0Kq85OIvQ/YXvuMHCTlz7emp1kuqB11wZ+4cs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jVf1Tp9H5xLVPGttoFYLlkuzJUR1fDmYLfwPpBfFER4iia9JZqZu42LGhNBIPfXV5
-	 bhxY7+waMqBDm/jmo6Nz4f73Yug9XM4czbC0eHMB1MJAoy6aKNWYrCqds+TQoSxuUA
-	 lZcTwtVHjD4qTPIwPbB3mavIKJjj3qmx48FpB0RSLJ1TYoVd8jTQahVhAYuySKHCpj
-	 Fgg9n4AVgElABPapBc95eNO4rDk0Ly4ftxCnY/8Rj8+a3yghfLLDuprS9fpJxq3drj
-	 qkV41FKOauTvoWgZXxzRPI61BfdoDAeYWXq8CHrU4mq2QPCTgH2+hVhPya0nW322yd
-	 1r+bijtxzaKHw==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	linux-afs@lists.infradead.org,
-	linux-cifs@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-nfs@vger.kernel.org,
-	linux-s390@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Christoph Hellwig <hch@lst.de>,
-	David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@HansenPartnership.com>,
-	James Morris <jmorris@namei.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Keith Busch <kbusch@kernel.org>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH v9 14/15] KEYS: Pin the backing kernel module for a key type
-Date: Sun, 20 Dec 2026 22:03:07 +0200
-Message-ID: <20261220200308.2963925-15-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261220200308.2963925-1-jarkko@kernel.org>
-References: <20261220200308.2963925-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZfYbqLxr
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so2261671a91.1
+        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 12:11:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797797471; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RNFphgJhO+lIiTqZNoXBwKqtcTTE1lik9sRpHsy1CzOhym3PBdCO43Tt86vHcU4I62
+         QHHZnAPd9aCqbZacJ8hdLCz5UC4oHGw3+LBwGGqVhq9R/L2Iip+R3yvqWRW3QqQqHUEt
+         1W19toDvw6Nt+QIkRf3mK5zSVGqYLFjKbol87zKWfOzS//hKhUBB/MhHR8qAkpq9BFlK
+         h29tyC9AVJotAhTtszE9fr9LpLmiavBg7GFDWcCTm44I5duOKdPUjccXXMVKX16G/q4Y
+         ENKGEcDUeXTf1ntj3riaYLl1DhAY5JroC1tYAhdf8EZhXYACXyV+2GIY5RhEMYWYOq+K
+         ZKsQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=UgiIzYcsAmEZUjyyc8X3Nm6Ar8PMzEldJj3DbXbIFUs=;
+        fh=oRD9q4AjgdrWIAEf2IJQYMNHGspKkZN2pnh3+sddRN4=;
+        b=Q+DRnYdVAgzgy1N1GPFLy3Q5CieglWr1y+zTpPfr98ITpfwz+kx+d+mfreNplhqEZ3
+         Vz5sAapauxvj6YYi31RT9mBq8wYpn98vuNu2D7N51Lvu6V1PF4qkoJUOdfZAjYP0ZA/q
+         IgiQHM99SEI5eDDUm60oKdwlO2sT8MmM0WpyZ+VHW3VUsyO9w1uJgA/iUqLt2PojnEAG
+         uzSn12ngelC5wgifIUOOpkamBqdODzG81IyJPIEgN2euE2n5558tFKABSX9hwE0u4kZp
+         X5ITe1FhQM4PcLtPORoqQFLyncvdgnBcjPKGZZ8g8g/2RWwI+ANfb2EOQmPQC5QibRME
+         OZYw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797797471; x=1798402271; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UgiIzYcsAmEZUjyyc8X3Nm6Ar8PMzEldJj3DbXbIFUs=;
+        b=ZfYbqLxrEEIA4FX7wExFWzH95FnUAF26St3++57alY2bxQ1E2OR+RQW+ktxsWGfcyd
+         ilD/J95ilgU5ZiWvfIrUYmHhSPPEkWdB18rYQGoz5zhjFejPbIntpChVAV6SrqzNd6QI
+         tAKPeogpWPjh3JbSvdS+b8B5Au47E7Q+l+vALkNgywiBOmjr3BafIfqrJfOyC+gnNNHr
+         In8FHVSqFajOoJlUKkRu81ILJA8Mrz+a/hr7iomNvV9BAy7qskZICeuGLaBskyTxv1gv
+         ZxRBYW6LSu5Xjui1H9aKEbyHhZHgONQOHMCjeeIdhJQuv567DU+z5yhpE6K5LS8wtb8D
+         5y5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797797471; x=1798402271;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UgiIzYcsAmEZUjyyc8X3Nm6Ar8PMzEldJj3DbXbIFUs=;
+        b=JWzZ4T1bFk9KQKUUmRm1dqUXY+8vBWrrHmKJTjL/JnLfkEgILNuw5cz912zElf11bs
+         igUePErHJH8Lar1m9TLhUTC8ur1P8ZbUTQh49s74Fg9sa1i37Gg/sqDE/Q1Fg+oWnwUG
+         9N78M5Fpxrb1Q+PkoDxBEkyYTE+BvvXVBPfPiEQkp4A1Ojn5n0zfhySY9l8GxE0PWIvb
+         62DtDW0iJszAMChimv/BG/xq0llr2ecTmf24yce895boRNpkcepIwf2NSCsc0SKSFDwG
+         cvkaRGa6sgv7pUh1qtr8NTYPB4Nvnt8XbYKHJGjfwilFV6hAvGcC95BYSJTonFJR+pua
+         hUwA==
+X-Forwarded-Encrypted: i=1; AL+hErHQ/chPzzFMezpkJY3HFldNiCkkXcntEoGhP3WkYJE1ibkUZFlvt17eYtfCSeNN0cWITfUEsTo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHOU1hbT9Q9oRuyy4YqVGNHu24X6O3r6kBU8seBXKmSJMrYaDxQ
+	VuuVwiFKFqPOMuImxGvlM08iTpXTmHJC9LK57/+T53oGEtg2DCBcfybHczXBzxSPbrX+CPm0Dcr
+	4E5/28kClpwNbuX5wLD8nBjU64eTUZ9A=
+X-Gm-Gg: AZFdTZfaQuT5aZ9R8CwLNWTNrZCuhZjhr6gqVguiHVr6a19s3D/jUjse+MwmGT1e/RC
+	P+GhNJOui1QikoUn2Q3rlr6R3p9wHhY6ynXVoGxzH06UePlWtgOWHv0jeSgYIYXJMEuFbnqpADJ
+	tw/O4cgnUjcyY3keuxnZrIdeth2J58sfEiZUx6CMlapXy30zVWY3DIAKFZq25PMvylw9G7zJXry
+	4E+3rh5HeYHCApvTnLihQBoHnTSYi5HJX63/95jpDTRK07gY+d6oEb9Zk8CjYMvx5irjyrM5Ta4
+	pGV2RVDrUvdccis4Mwwn0hqT9nJjzQaPYrlsEliEPD+bDV3gXlBn2OI7HaMjm7/g3X0YEU3a/jE
+	KPdby7LE/9uiDxR9IB6yMZ6e8Cq0Y2IiYvFT/VnYQcdyfw0kbh4EoFCePLPPkczOaaPDLUSYsg/
+	PEWqOwTJWXhC0fSDUn9plVbFCP0CuzOJyoIMO81sguEU7nMP3ryF28bOr1vw==
+X-Received: by 2002:a17:90b:2704:b0:3b3:ec88:72a6 with SMTP id
+ 98e67ed59e1d1-3b9b6540e30mr3619106a91.3.1797797471067; Sun, 20 Dec 2026
+ 12:11:11 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,391 +105,118 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261216182843.515742-1-ryosuke@ikotaslabs.com>
+In-Reply-To: <20261216182843.515742-1-ryosuke@ikotaslabs.com>
+From: Xin Long <lucien.xin@gmail.com>
+Date: Sun, 20 Dec 2026 15:10:57 -0500
+X-Gm-Features: Aa3M54r5xF9m3fXH3I8heBTP9kuSnoLSJ43tNVrDfEZ5elESiNLTw4WOsN3a3UU
+Message-ID: <CADvbK_eOeYx7v9kTwuW=LBOA5WvCrypk1m0T7cY2NH5R_4wxDQ@mail.gmail.com>
+Subject: Re: [PATCH net v3] sctp: preserve linked associations on send errors
+To: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
+Cc: marcelo.leitner@gmail.com, linux-sctp@vger.kernel.org, 
+	netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add the owner field (populated with THIS_MODULE) to struct key_type.
+On Wed, Dec 16, 2026 at 1:28=E2=80=AFPM Ryosuke Iwahashi <ryosuke@ikotaslab=
+s.com> wrote:
+>
+> An addressed send can create an implicit association and then drop
+> the socket lock in sctp_wait_for_sndbuf(). Another sender can find
+> the association through the transport hash and establish it. If the
+> creating send times out, sctp_sendmsg() frees the association and
+> the other sender loses its connection. Holding a reference keeps
+> the object allocated but does not prevent this teardown.
+>
+> Check whether the association is linked to the endpoint instead of
+> inferring this from the error code. On error, free a new association
+> only if this socket still owns it, it is alive and its list node is
+> empty.
+>
+> The association state alone is insufficient. If building INIT fails,
+> the association can reach COOKIE_WAIT without being linked. Conversely,
+> a linked association can return to CLOSED when T1-init expires.
+>
+> A single send that fails with -EFAULT after registration can now
+> leave the association alive. If both sends wait for buffer space
+> before registration, the creating send can still free the association
+> and the other send can still fail with -ESRCH.
+>
+> On IPv4 loopback, the established association survived the creating
+> send's timeout in six of six runs with the fix and none of six without
+> it. The IPv4 and IPv6 SCTP VRF selftests passed on x86-64 with KASAN
+> and lockdep enabled.
+>
+> Fixes: 4f0087812648 ("sctp: apply rhashtable api to send/recv path")
+> Suggested-by: Xin Long <lucien.xin@gmail.com>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
+> ---
+> v3:
+>   - Check endpoint list membership in sctp_sendmsg() in place of
+>     the CLOSED test. Update the comment and put the two-waiter
+>     limitation in the commit message.
+>   - Sashiko flagged two regressions in v2. I reproduced both and
+>     tested v3. After an oversized INIT failed with ENOMEM, rebinding
+>     the port after close succeeded in 3/3 runs on v3 and 0/3 on v2.
+>     With listen() during an interleaved handshake followed by T1-init
+>     expiry, the next incoming connection succeeded in 3/3 runs on v3
+>     and 0/3 on v2.
+>
+> v2:
+>   - Limit the change to sctp_sendmsg() as suggested by Xin Long.
+>
+> v2: https://lore.kernel.org/netdev/20261215163547.1009512-1-ryosuke@ikota=
+slabs.com/
+> v1: https://lore.kernel.org/netdev/20261207195516.1108605-1-ryosuke@ikota=
+slabs.com/
+>
+> Codex helped identify the original race, implement the change and
+> test it in local VMs. Codex, Claude and Gemini assisted with drafting
+> based on the diff, review and test results.
+>
+>  net/sctp/socket.c | 9 +++++----
+>  1 file changed, 5 insertions(+), 4 deletions(-)
+>
+> diff --git a/net/sctp/socket.c b/net/sctp/socket.c
+> index e97eb78e2..c807c5b09 100644
+> --- a/net/sctp/socket.c
+> +++ b/net/sctp/socket.c
+> @@ -2066,9 +2066,9 @@ static int sctp_sendmsg(struct sock *sk, struct msg=
+hdr *msg, size_t msg_len)
+>
+>                         asoc =3D transport->asoc;
+>                         new =3D true;
+> -                       /* sctp_sendmsg_to_asoc() may release the socket =
+lock,
+> -                        * and the new asoc can be peeled off meanwhile. =
+ Hold
+> -                        * it, and free it on error only if sk still owns=
+ it.
+> +                       /* sctp_sendmsg_to_asoc() may drop the socket loc=
+k.
+> +                        * Hold the asoc across the call. Another sender =
+may
+> +                        * have added it to the endpoint in the meantime.
+>                          */
+>                         sctp_association_hold(asoc);
+>                 }
+> @@ -2093,7 +2093,8 @@ static int sctp_sendmsg(struct sock *sk, struct msg=
+hdr *msg, size_t msg_len)
+>         /* Send msg to the asoc */
+>         err =3D sctp_sendmsg_to_asoc(asoc, msg, msg_len, transport, sinfo=
+);
+>         if (new) {
+> -               if (err < 0 && err !=3D -ESRCH && asoc->base.sk =3D=3D sk=
+)
+> +               if (err < 0 && asoc->base.sk =3D=3D sk && !asoc->base.dea=
+d &&
+> +                   list_empty(&asoc->asocs))
+>                         sctp_association_free(asoc);
+>                 sctp_association_put(asoc);
+>         }
 
-Pin the module in key_alloc() and keyring_restrict(), and release both
-key and restriction module references in key_gc_unused_keys() under RCU
-read lock after freeing the key.
+Acked-by: Xin Long <lucien.xin@gmail.com>
 
-Keep the restriction type under RCU protection on keyring allocation
-failure too, until its key count reflects the dropped module reference.
-
-Do not hand out key types of modules whose initialization is still in
-progress, as a failing init frees the module without unregistering keys
-created against it. Return -ENODEV when the owning module is going
-away or still initializing.
-
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
----
- include/linux/key-type.h |  6 ++++-
- security/keys/gc.c       | 23 ++++++++++++++---
- security/keys/internal.h |  8 ++++++
- security/keys/key.c      | 54 +++++++++++++++++++++++++++++-----------
- security/keys/keyring.c  | 35 ++++++++++++++++++++------
- 5 files changed, 100 insertions(+), 26 deletions(-)
-
-diff --git a/include/linux/key-type.h b/include/linux/key-type.h
-index ad49fffb7351..ee4b86f6ff22 100644
---- a/include/linux/key-type.h
-+++ b/include/linux/key-type.h
-@@ -10,10 +10,12 @@
- 
- #include <linux/key.h>
- #include <linux/errno.h>
-+#include <linux/init.h>
- #include <linux/cache.h>
- 
- #ifdef CONFIG_KEYS
- 
-+struct module;
- struct kernel_pkey_query;
- struct kernel_pkey_params;
- 
-@@ -162,6 +164,7 @@ struct key_type {
- 				     const void *in, const void *in2);
- 
- 	/* internal fields */
-+	struct module		*owner;
- 	struct list_head	link;		/* link in types list */
- 	struct lock_class_key	lock_class;	/* key->sem lock class */
- 	struct {
-@@ -173,7 +176,8 @@ struct key_type {
- 
- extern struct key_type key_type_keyring;
- 
--extern int register_key_type(struct key_type *ktype);
-+int __register_key_type(struct key_type *ktype, struct module *owner);
-+#define register_key_type(ktype) __register_key_type(ktype, THIS_MODULE)
- extern void unregister_key_type(struct key_type *ktype);
- 
- extern int key_payload_reserve(struct key *key, size_t datalen);
-diff --git a/security/keys/gc.c b/security/keys/gc.c
-index 48638a55f8d2..308cf6bcc1d6 100644
---- a/security/keys/gc.c
-+++ b/security/keys/gc.c
-@@ -7,6 +7,7 @@
- 
- #include <linux/mutex.h>
- #include <linux/slab.h>
-+#include <linux/module.h>
- #include <linux/security.h>
- #include <keys/keyring-type.h>
- #include "internal.h"
-@@ -170,8 +171,11 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
- 		struct key *key =
- 			list_entry(keys->next, struct key, graveyard_link);
- 		struct key_type *type = key->type;
-+		struct module *owner = type->owner;
- 		struct key_type *restrict_type =
- 			key->restrict_link ? key->restrict_link->keytype : NULL;
-+		struct module *restrict_owner =
-+			restrict_type ? restrict_type->owner : NULL;
- 		short state = key->state;
- 
- 		list_del(&key->graveyard_link);
-@@ -185,8 +189,13 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
- #endif
- 
- 		/* Throw away the key data if the key is instantiated */
--		if (state == KEY_IS_POSITIVE && type->destroy)
--			type->destroy(key);
-+		if (state == KEY_IS_POSITIVE) {
-+			if (type->destroy)
-+				type->destroy(key);
-+		} else if (key->restrict_link) {
-+			key_put(key->restrict_link->key);
-+			kfree(key->restrict_link);
-+		}
- 
- 		security_key_free(key);
- 
-@@ -200,10 +209,17 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
- 
- 		memzero_explicit(key, sizeof(*key));
- 		kmem_cache_free(key_jar, key);
--		if (restrict_type)
-+
-+		/* Keep types mapped across free_module()'s synchronize_rcu(). */
-+		rcu_read_lock();
-+		if (restrict_type) {
-+			module_put(restrict_owner);
- 			atomic_dec_return_release(&restrict_type->nr_keys);
-+		}
-+		module_put(owner);
- 		atomic_dec_return_release(&type->nr_keys);
- 		atomic_dec_return_release(&type->gc_pending);
-+		rcu_read_unlock();
- 	}
- }
- 
-@@ -563,6 +579,7 @@ static void key_garbage_collector(struct work_struct *work)
- 	kdebug("destroy key %d", key->serial);
- 	down_write(&key->sem);
- 	atomic_inc(&key_type_dead.nr_keys);
-+	module_put(key_gc_dead_keytype->owner);
- 	atomic_dec_return_release(&key_gc_dead_keytype->nr_keys);
- 	key->type = &key_type_dead;
- 	if (key_gc_dead_keytype->destroy)
-diff --git a/security/keys/internal.h b/security/keys/internal.h
-index 1e2a96c3fcf6..5d0131f7b9a2 100644
---- a/security/keys/internal.h
-+++ b/security/keys/internal.h
-@@ -12,6 +12,7 @@
- #include <linux/wait_bit.h>
- #include <linux/cred.h>
- #include <linux/key-type.h>
-+#include <linux/module.h>
- #include <linux/task_work.h>
- #include <linux/keyctl.h>
- #include <linux/refcount.h>
-@@ -100,6 +101,13 @@ extern void key_set_index_key(struct keyring_index_key *index_key);
- extern struct key_type *key_type_lookup(const char *type);
- extern void key_type_put(struct key_type *ktype);
- 
-+static inline bool key_type_try_get(struct key_type *type)
-+{
-+	struct module *owner = type->owner;
-+
-+	return !owner || (!module_is_coming(owner) && try_module_get(owner));
-+}
-+
- extern int __key_link_lock(struct key *keyring,
- 			   const struct keyring_index_key *index_key);
- extern int __key_move_lock(struct key *l_keyring, struct key *u_keyring,
-diff --git a/security/keys/key.c b/security/keys/key.c
-index 94cc041f509a..53a7003f3a92 100644
---- a/security/keys/key.c
-+++ b/security/keys/key.c
-@@ -7,6 +7,7 @@
- 
- #include <linux/export.h>
- #include <linux/init.h>
-+#include <linux/module.h>
- #include <linux/poison.h>
- #include <linux/sched.h>
- #include <linux/slab.h>
-@@ -234,21 +235,32 @@ struct key *key_alloc(struct key_type *type, const char *desc,
- 
- 	key = ERR_PTR(-EINVAL);
- 	if (!desc || !*desc)
--		goto error;
-+		goto out;
- 	if (restrict_link && type != &key_type_keyring)
--		goto error;
-+		goto out;
-+
-+	if (!key_type_try_get(type)) {
-+		key = ERR_PTR(-ENODEV);
-+		goto out;
-+	}
-+
-+	if (restrict_link && restrict_link->keytype &&
-+	    !key_type_try_get(restrict_link->keytype)) {
-+		key = ERR_PTR(-ENODEV);
-+		goto out_put_module;
-+	}
- 
- 	if (type->vet_description) {
- 		ret = type->vet_description(desc);
- 		if (ret < 0) {
- 			key = ERR_PTR(ret);
--			goto error;
-+			goto out_put_restrict_module;
- 		}
- 	}
- 
- 	desclen = strlen(desc);
- 	if (desclen >= KEY_MAX_DESC_SIZE)
--		goto error;
-+		goto out_put_restrict_module;
- 	quotalen = desclen + 1 + type->def_datalen;
- 
- 	/* get hold of the key tracking for this user */
-@@ -328,8 +340,6 @@ struct key *key_alloc(struct key_type *type, const char *desc,
- 	if (restrict_link && restrict_link->keytype)
- 		atomic_inc(&restrict_link->keytype->nr_keys);
- 	key_alloc_serial(key);
--
--error:
- 	return key;
- 
- security_error:
-@@ -343,7 +353,7 @@ struct key *key_alloc(struct key_type *type, const char *desc,
- 	}
- 	key_user_put(user);
- 	key = ERR_PTR(ret);
--	goto error;
-+	goto out_put_restrict_module;
- 
- no_memory_3:
- 	kmem_cache_free(key_jar, key);
-@@ -357,13 +367,22 @@ struct key *key_alloc(struct key_type *type, const char *desc,
- 	key_user_put(user);
- no_memory_1:
- 	key = ERR_PTR(-ENOMEM);
--	goto error;
-+	goto out_put_restrict_module;
- 
- no_quota:
- 	spin_unlock_irqrestore(&user->lock, irqflags);
- 	key_user_put(user);
- 	key = ERR_PTR(-EDQUOT);
--	goto error;
-+
-+out_put_restrict_module:
-+	if (restrict_link && restrict_link->keytype)
-+		module_put(restrict_link->keytype->owner);
-+
-+out_put_module:
-+	module_put(type->owner);
-+
-+out:
-+	return key;
- }
- EXPORT_SYMBOL(key_alloc);
- 
-@@ -809,8 +828,11 @@ struct key_type *key_type_lookup(const char *type)
- 	/* look up the key type to see if it's one of the registered kernel
- 	 * types */
- 	list_for_each_entry(ktype, &key_types_list, link) {
--		if (strcmp(ktype->name, type) == 0)
-+		if (strcmp(ktype->name, type) == 0) {
-+			if (ktype->owner && module_is_coming(ktype->owner))
-+				break;
- 			goto found_kernel_type;
-+		}
- 	}
- 
- 	up_read(&key_types_sem);
-@@ -1309,20 +1331,19 @@ int generic_key_instantiate(struct key *key, struct key_preparsed_payload *prep)
- EXPORT_SYMBOL(generic_key_instantiate);
- 
- /**
-- * register_key_type - Register a type of key.
-+ * __register_key_type - Register a type of key.
-  * @ktype: The new key type.
-+ * @owner: Module owning the key type.
-  *
-  * Register a new key type.
-  *
-  * Returns 0 on success or -EEXIST if a type of this name already exists.
-  */
--int register_key_type(struct key_type *ktype)
-+int __register_key_type(struct key_type *ktype, struct module *owner)
- {
- 	struct key_type *p;
- 	int ret;
- 
--	memset(&ktype->lock_class, 0, sizeof(ktype->lock_class));
--
- 	ret = -EEXIST;
- 	down_write(&key_types_sem);
- 
-@@ -1332,6 +1353,9 @@ int register_key_type(struct key_type *ktype)
- 			goto out;
- 	}
- 
-+	memset(&ktype->lock_class, 0, sizeof(ktype->lock_class));
-+	ktype->owner = owner;
-+
- 	/* store the type */
- 	list_add(&ktype->link, &key_types_list);
- 
-@@ -1342,7 +1366,7 @@ int register_key_type(struct key_type *ktype)
- 	up_write(&key_types_sem);
- 	return ret;
- }
--EXPORT_SYMBOL(register_key_type);
-+EXPORT_SYMBOL(__register_key_type);
- 
- /**
-  * unregister_key_type - Unregister a type of key.
-diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-index 519666e009d5..2217e415e378 100644
---- a/security/keys/keyring.c
-+++ b/security/keys/keyring.c
-@@ -7,6 +7,7 @@
- 
- #include <linux/export.h>
- #include <linux/init.h>
-+#include <linux/module.h>
- #include <linux/sched.h>
- #include <linux/slab.h>
- #include <linux/security.h>
-@@ -493,8 +494,12 @@ struct key *keyring_alloc(const char *description, kuid_t uid, kgid_t gid,
- 	if (!IS_ERR(keyring)) {
- 		ret = key_instantiate_and_link(keyring, NULL, 0, dest, NULL);
- 		if (ret < 0) {
--			if (restrict_link && restrict_link->keytype)
-+			if (restrict_link && restrict_link->keytype) {
-+				rcu_read_lock();
-+				module_put(restrict_link->keytype->owner);
- 				atomic_dec_return_release(&restrict_link->keytype->nr_keys);
-+				rcu_read_unlock();
-+			}
- 			keyring->restrict_link = NULL;
- 			key_put(keyring);
- 			keyring = ERR_PTR(ret);
-@@ -923,7 +928,7 @@ int keyring_restrict(key_ref_t keyring_ref, const char *type,
- 
- 		if (!restrict_type->lookup_restriction) {
- 			ret = -ENOENT;
--			goto error;
-+			goto out;
- 		}
- 
- 		restrict_link = restrict_type->lookup_restriction(restriction);
-@@ -931,7 +936,13 @@ int keyring_restrict(key_ref_t keyring_ref, const char *type,
- 
- 	if (IS_ERR(restrict_link)) {
- 		ret = PTR_ERR(restrict_link);
--		goto error;
-+		goto out;
-+	}
-+
-+	if (restrict_link && restrict_link->keytype &&
-+	    !key_type_try_get(restrict_link->keytype)) {
-+		ret = -ENODEV;
-+		goto out_free_restriction;
- 	}
- 
- 	down_write(&keyring->sem);
-@@ -951,12 +962,21 @@ int keyring_restrict(key_ref_t keyring_ref, const char *type,
- 	up_write(&keyring_serialise_restrict_sem);
- 	up_write(&keyring->sem);
- 
--	if (ret < 0) {
-+	if (ret < 0)
-+		goto out_put_module;
-+
-+	goto out;
-+
-+out_put_module:
-+	if (restrict_link && restrict_link->keytype)
-+		module_put(restrict_link->keytype->owner);
-+
-+out_free_restriction:
-+	if (restrict_link)
- 		key_put(restrict_link->key);
--		kfree(restrict_link);
--	}
-+	kfree(restrict_link);
- 
--error:
-+out:
- 	if (restrict_type)
- 		key_type_put(restrict_type);
- 
-@@ -1725,6 +1745,7 @@ void keyring_restriction_gc(struct key *keyring, struct key_type *dead_type)
- 
- 		key_put(keyres->key);
- 		keyres->key = NULL;
-+		module_put(dead_type->owner);
- 		atomic_dec_return_release(&dead_type->nr_keys);
- 		keyres->keytype = NULL;
- 	}
--- 
-2.47.3
-
+Thank you!
