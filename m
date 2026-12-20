@@ -1,107 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727437;
-	b=xG6syVtB9Kj0Xghxw5Dld4adk0I9Aar0CjlWH+GJrPwvDod44AztF0qEDMoW77x5N7u5
-	 Blx+/sMwWvcUJJA/EapgT6jAJ+aZaPZPHLmOXGi6gX06gCY5H8E+V2t8AsPbfq60lPTYq
-	 DpdsgX7NcsfcvEMAry4JUa79L4jt0Vs5SJ6lwBtTaO15eMJo0+oo5gXy2qwNdmxqfu2Yt
-	 LXDvzz3/peXHLO2Hew/cwfJl9TGXxVOF10LJfhdKOV6Nngn/6qxzxhjrJD7TLvCFqo5nX
-	 jHe8RHQwS+32pQcNJw5aFS70JUpH5lu0M2SyK+35FGQ16krY5VIPEIH4zYwyBi/acaw==
+	t=1797727438;
+	b=2sgek4huSfpuQ8Uuj/UD4rrXvijczqIQHp4Urk55mod/SRMr+yt5SM9KXuuqPZ7yWE/Y
+	 Cy746RSURNZRZpGsP0sGSmYnAHCoAAhnrPEi6AtCIYvyTbP5UxHygEYMdsO2cCB/tMj+4
+	 s3Da33gLAWw1nqVGsUD8F4YhjHdSTEbXSOCtvAEjKum8SUWrffCaAysdRIKSKBg/2h/FO
+	 6wvJB4dZt89GNc/KTV25h9qqpsxivGLzxOveHvJdG3lBNmRobH6V8SBd9VEHNwYlsGNMv
+	 mZNRe7JfdwoRLKfaK/i33b4wd7QEgcEXfQ4DuoXFdKUONnM+ILEZadE2POmW9kYQ7kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727437;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=0jlLk/PNv0kueoQdd1u1KpMQGVhRLvRd+PJdXwJbumc=;
-	b=htJxc8+OoKAQAZM62sZ9wC08nGwNVFS8ks2rBMGVw6V6TBoSeNZawl5D/0Q9VZ7XbcQy
-	 676Y0JSEzrDqOG1ZAoBnWAFc9y1WIjuNwHlb3Z+wed5y8q/SOygzbN+ZAPVO1JTyZSXNL
-	 g1jKVqwe7dxZjWAw/STcQgQZrosfnK5HhLm1gzGKssWhcED1UOPycx3jJbBzf2+khDjIu
-	 Ys2HXd1ylPNC7VQJOA70ngJ/vLaBFRHTlJe66GSimOByjGca3rKxyxSXeHI8xxmP70Kds
-	 tm65okJQhsa7YgH4T1YJpNVbcGxSo1LXlzZicSYWZQPgd8sbSSF0rZZonoj+7mXCEkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727438;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=9sAlDTFeqQ+azMCSx66mn/4QOXDNbS8SmGnzM/nY7Tg=;
+	b=Kfd9jo8l/TbBRLoy2qWFheSmv151a5/luHwu9a8iMovJgOgwe90wWpwSXFC+6yCMu5Pz
+	 KAId6/TJM7UwmXtPJtIce4EtTtt9NClR3hYmD+mr6kzROwOw7FHkeL/ryknNn83Ey+Z7u
+	 QfLQALmL39HQt8XlsduAj5U9RPKymCHtEN5/26quf+osta7lYOnekcBSGYFI2f1f73MtU
+	 5rRPMTPjueVSVgWMMk2cKdSc1JTlk192bGnV0L2I6fSz/iuyB3Bw60aU9KZP5pYJ0CbbT
+	 3jeH5EueR9P12TwvaRoVwBFFwlHATMjq9csJPM3wzX8vvZ5XtM6HRmP86iAoSJL38Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=networkplumber.org;
-	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pgw1YGfY;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aVmNr+oq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7026E606A338
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:43:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7026E606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F048606A681
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:43:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pgw1YGfY
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f71743cfafso741285ad.1
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 16:43:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797727437; x=1798332237; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0jlLk/PNv0kueoQdd1u1KpMQGVhRLvRd+PJdXwJbumc=;
-        b=pgw1YGfYS/yO92s7oU6hnmGj/4TE9jJkiBdoNBC9TV4CCAMxvRCbpPRAqzsWZTkUqs
-         mL88lf3PRpr2OLerrI/UarNY1Rr+ra4XY8UHByvBo/bFaZq9Qz0YpWSi6R7LSa2RgJMf
-         2KcrNUWpb1ko5mUEk1ARuViNnUeDdNyxpfbZo4BmNyjCiIQGPc9mYNSWoKzsJeVRskhZ
-         BUodh7IPL9TLreBwI5exmYe2/VaOwgfRKtZnnTa6o7Fnqe+ze9bPK9tko2kgcbpHmIeR
-         d7nxAVNi/+2dTHKZqEITsGqGT8MTcG034Ia6Z0EacPca1X6Q6x5I1t9QnCb7qemuzIFv
-         iUpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797727437; x=1798332237;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0jlLk/PNv0kueoQdd1u1KpMQGVhRLvRd+PJdXwJbumc=;
-        b=sZN/07v/ZH+5gQ2c5gSnMqNJboqMjeAKfW0KvvSIe4h2xOaZXLjwkCO0rzgOxVV4NN
-         G/uu6yCrALVR9zVqEaV7oUA5mGoSz5lwSG+MLvhTNP82+EjFYf6i2TYYyVEJ9QQfhI2u
-         1QSLK2dtsptV0ju0mCypqrtDn4LQ+QLaOz+zkAu2MYdyFXIslHTOiFtDA8oN/rrSqyLQ
-         IbjOaVqKOHFLVvdPc2BYs3Fgu9fO40AkJf4FN+9AzSy0mNaATSpcdForvyrkJM21XeW2
-         1qhGMnEPuLVyTz/INDMysaZGegs5SWvVaV/49QA98ds+Y8akOxjaC1CJSPOXrLY8QC3l
-         XZvQ==
-X-Forwarded-Encrypted: i=1; AL+hErFIf4WS5Y4sYV8uIkjjXx6NW6Se6912iVZeZMupTaJRPj0G+9sljbd/kCMuR5zmU33VwV31Goc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGDi5ypMBAF/2HVH+dMoJfhs03R8Uo/jFEQvva+n8IwpEn29U2K
-	b9uEhSpP2WIwyqDJH5KvdWYmcFx+fO4EgJ7o4uWfeBOiYyRV6MqnWJGa86BvqwzR5Y8=
-X-Gm-Gg: AZFdTZcZ1F2tYuVlmlKRgRi/BNwOIOOVY/sSG//kooZdQ5a1v0uppsXzhVL3OTdB39e
-	srFEwwOvsnzMgDcLqBZEY9yi7o7FR3ZdKkdnfQpAE5YJvD40iLixNL9aqlhiTJd1fSkZkXex6S+
-	iCxSecQ77wZzVYcMi6+IFZpn93dXLsimvkGKSShAGdw2EFqCzRtilbaphMYVrrCQfXDFW5tWtbt
-	Xe95WvQ9WbWKrrCGJZ9ShuSdeHwbKcOWWySd03aaugnNfThxyAksUq8H4fV7BJ2sKTm8hWWrW2h
-	gteH6fI3FTXWYMCJ6gD1wFQtRmcsgyKrcOa/QvAHb7XRXqOD+3VHqx0mOAt2he6PU3mnjmSIyjO
-	+fAjZvnEiE7AzajJ7wID7+FujGwCuZj4OGQc/RuGmIucPk8NT4vlgMajUM8a/GIu6GgiRyNUAcT
-	wjfVJ7T1c/cTjSU0Fyz9pFeb69dRkDri5We7GggwGp9T4zBA7jiuGtd+dPYA4rF5JFd1/5g9aWo
-	dLh54T3OwALU/mWvLoWenLsN35b8TR+2JujPqmgD20VvLdGQnEpedUEipuWeQgpfFwzZT5YBTZh
-	OgDRkofknL8ZL+1rfrROjUYyemP2rLitvSODB90l1rK2jtpse3gPwAzfZ0dBoR5ZEwVFjPUuVxi
-	quHGAFiDyIOwnWKT/zQ==
-X-Received: by 2002:a17:902:fc46:b0:2f0:60c4:9cf5 with SMTP id d9443c01a7336-2f590f09f90mr22061765ad.61.1797727436807;
-        Sat, 19 Dec 2026 16:43:56 -0800 (PST)
-Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a52db2esm17237825ad.76.2026.12.19.16.43.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 16:43:56 -0800 (PST)
-Date: Sat, 19 Dec 2026 16:43:53 -0800
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: Vincent Jardin <vjardin@free.fr>
-Cc: Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Donald Hunter
- <donald.hunter@gmail.com>, Nicolas Dichtel <nicolas.dichtel@6wind.com>,
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah
- Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, =?UTF-8?B?QXNiasO4cm4=?= Sloth
- =?UTF-8?B?VMO4bm5lc2Vu?= <ast@fiberby.net>, Danielle Ratson
- <danieller@nvidia.com>, Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH net-next v6 1/5] lisp: add LISP (Locator/ID Separation
- Protocol)
-Message-ID: <20261219164353.19900be4@phoenix.local>
-In-Reply-To: <ayccvAE0a1XrSQ_a@L30177.local>
-References: <20261216-for-upstream-lisp-v1-v6-0-93df2392ef17@free.fr>
-	<20261216-for-upstream-lisp-v1-v6-1-93df2392ef17@free.fr>
-	<20261219151215.0591f141@kernel.org>
-	<ayccvAE0a1XrSQ_a@L30177.local>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aVmNr+oq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C48AE1F000DA;
+	Sun, 20 Dec 2026 00:43:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797727438;
+	bh=9sAlDTFeqQ+azMCSx66mn/4QOXDNbS8SmGnzM/nY7Tg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=aVmNr+oqx+S5tvMYv1BLwMMPOIX97fxnMKZlxbcjPDnmE2BGhQdpyvQr9ysSqW6XX
+	 0hDpnSA4KMj9+L/jjC/icj7sUq2KpQ80pa+TPuvSyH/Gx4/1WAXA0T6s3a3l3ij2UR
+	 4Qs6XHYOFYuasCNOB7zldJlQ4eOMPnwRh/ZwzfJzTAolZ5E2saQg/Qpey51YXJxOpD
+	 eukUELSJx3yhrH27V+8ORP/lGGet1o+58keIJy0pZEInhI8UhaIeFVfECPzHQHMjyq
+	 +rbrnm9TPd+fDo1rx1GZQs+Utbj2wJl+GCuedsvKFuVoSOEm/ma+70zu4Q7Nt6kldX
+	 RAfZhtVYKFQpw==
+Subject: Re: [PATCH net-next v12 12/14] net: ethernet: cortina: Account RX
+ buffer size in truesize
+From: netdev-bot+sashiko@kernel.org
+To: linusw@kernel.org
+Cc: ulli.kroll@googlemail.com, willemb@google.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+ mirq-linux@rere.qmqm.pl, mhun512@gmail.com, edumazet@kernel.org,
+ netdev@vger.kernel.org
+Date: Sun, 20 Dec 2026 00:43:57 +0000
+Message-ID: <179772743735.3147.8417498709363918249@kernel.org>
+In-Reply-To: <20261217-gemini-ethernet-fixes-3-v12-12-5734fa072481@kernel.org>
+References: <20261217-gemini-ethernet-fixes-3-v12-12-5734fa072481@kernel.org>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,27 +64,65 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Sun, 20 Dec 2026 01:09:32 +0100
-Vincent Jardin <vjardin@free.fr> wrote:
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-> On Sat, 19 Dec 2026 15:12:15 -0800, Jakub Kicinski wrote:
-> > It'd be great to get a review here from someone with routing know-how.
-> > Perhaps FRR people since you mentioned FRR in the cover letter?
-> >
-> > Is there interest in deploying LISP on Linux?  
-> 
-> I am one of the FRRouting maintainers. I prepare the LISP support:
-> a lispd daemon will handle the related kernel LISP nexthop.
-> Before I emit a pull request on FRR, I want the kernel side to be
-> solid 
-> 
-> Of course, I do not merge my own FRR code, I will ask other FRR
-> maintainers for their reviews.
+Low priority / nit picks for your consideration:
 
-What about interoperability? If I remember correctly Cisco had
-there own non-standard extensions to LISP.
+- [Low] The commit "net: ethernet: cortina: Account RX buffer size in
+  truesize" fixes a real accounting bug but has no Fixes: tag, so stable…
 
-What did you test with? Linux to Linux is uninteresting.
+--
+
+net: ethernet: cortina: Account RX buffer size in truesize
+
+This commit changes gmac_rx() so that each attached page fragment adds
+the full posted free queue buffer size to skb->truesize. Before, it added
+only the received payload length. The skb head is already accounted
+separately.
+
+> diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
+> index 984f412a2985b..f3e61c901142b 100644
+> --- a/drivers/net/ethernet/cortina/gemini.c
+> +++ b/drivers/net/ethernet/cortina/gemini.c
+> @@ -1920,7 +1920,7 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
+>  		skb_fill_page_desc(skb, frag_nr, page, page_offs, frag_len);
+>  		skb->len += frag_len;
+>  		skb->data_len += frag_len;
+> -		skb->truesize += frag_len;
+> +		skb->truesize += freeq_frag_len;
+
+[Severity: Low]
+Should this patch carry a Fixes: tag?
+
+The commit message describes the old behaviour as a bug: short packets
+"understate their memory use to GRO and socket accounting".
+
+The line being replaced in gmac_rx() has been there unchanged since the
+driver was added:
+
+  skb->truesize += frag_len;
+
+That makes the likely tag:
+
+  Fixes: 4d5ae32f5e1e ("net: ethernet: Add a driver for Gemini gigabit ethernet")
+
+Each attached fragment pins a whole 2048 byte free queue buffer
+(1 << DEFAULT_RX_BUF_ORDER). With the old code a 60 byte frame was
+charged only 60 bytes of fragment truesize. Every stable kernel that
+ships this driver has the same under-accounting.
+
+One note for backporting: the freeq_frag_len local was added earlier in
+this series by "net: ethernet: cortina: Validate RX fragment lengths".
+On older kernels the equivalent change would need to use this instead:
+
+  1 << geth->freeq_frag_order
+
+>  		frag_nr++;
+>  
+>  		if (!(word3.bits32 & EOF_BIT))
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-gemini-ethernet-fixes-3-v12-0-5734fa072481%40kernel.org
