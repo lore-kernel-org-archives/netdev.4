@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797774186;
-	b=SET+4H+ZpC0yExCzaY3DJdNHKsnvbxUujs46AnwAp39rJn2eC3nKY10Up4GYrHCC++U/
-	 HRO76/oiTfMrKtSt0KSq0K6kcevfqyk6XPlId8Lg8H+ltqrgZfW9MWpke5JykhUKH/74F
-	 bzVX3cPrPwOJnGgJSC685/oFEzfNJl8KFCL1Vble5erEhzRsUem2lQBpmFq6v6GzOA2DX
-	 8hF7gbjEwzJJp3ggPdncLWykL0TxnUwIVGXLjwgBfi5KQO0gfy/PGQjzjoe/XJ4wTDQkY
-	 Rv7EaUotjBM0Ib6YaI+aFC+EIFG35HR9daNCjTtin2GcV31Zc84GKMUIsvfj/5cMtTA==
+	t=1797774956;
+	b=meiUXAvSmoK66Q/m2GryXsKPLTyUCuPNGdn9j6LtWAf2obFzpHMV1lIlTT6UBnz3PeeU
+	 CnzbA9aX7lZIBtMHXta0vHnZ3eu/u/QLW9rcF0O4wtsmiaUvU0u3IPs7TD86B9tDo7mYe
+	 W6Nq4k6kcmRqFiKk8n7N+mQ2NXDro4kDjzS+VCtgB6cCksR+aZO4TXlDDEXLj0BDPRvht
+	 laDetpgbIe670m3g/EEFfvbhEkzHkx+hkOm5aOgHQzRHpCYnXAE/MRvpfp391Pqi9Dq1G
+	 mScUciGpoHbZGDc2Ls2tTo9v6NrhaEuSLlYvXr1R9PQ7cCC8NxqnicF5T8iHWg2pM/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774186;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=r2wOEEjZ46iRfdCXREdK+KsOSDAEzTQSkUcEaDSkmPQ=;
-	b=4OX7uM/Hq0lYIPdqbcnLLX/symYfya6oRQxbt03Vzf8RGtUwclaf1/utNEVd62WLQexh
-	 694sBTkMdn+IXbNmrmcPoJakbYvho18O6Rx4RNsXG6Yl+CIoesjKH6UtVOhjOeJEprNas
-	 cSh3mZeled8kGgJ8pGhU9dT75sG588BC90T5pRnJrWnrZ/Q6vX9LaDifZ329YBLVSRuZn
-	 c/rKemS0+L59VHdO7DMCm8oBbLRXIKf5SRRA7fcceUmmWHDTvVF259aUmc6jCE7BNich7
-	 LrJjMGROhl4491+WZ8xaPnth3quta7eSTlcAYEM2IqfJynBOToBuAgySPmMUmcOncyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797774956;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=U+HXpHLMiX+M8jubDvACWQa22SEIBSKQeWcN2l2Be0I=;
+	b=rfjozYLAJgjOBshQ4BsVcSL8+RYeLvh7kfsMufkY0F1ZT+H6VTtP0j5D1nKZMOxBHkBt
+	 VpxfU0he4HxnXc88tMepOktqSfTMJ9FW3YcjC5tG0bEFgj8JlyM+I3UNQTtKwbaKsvoV/
+	 koipdBbZ7xPeuF+JOvbGpweY6jJIArnkZVySM9lWn97ZLjYG1YDzRKkgoj+5J+UguEefX
+	 NF8ee47tjl8uYv0WI6jxRDmwzKazlhPZHl7AnfqXmYUI6DlZFQ1oddnAT/iQhk+/Ppxfk
+	 LEYIm0MmAX0q/2+VR0hrwm/PkHL9Wc/8xhUDL4tX9pfpuj97HPtCZPUFV5QnJ363nFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seu.edu.cn;
-	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=Y1oPgBxP;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="qD/ciuDg";
+	arc=none smtp.remote-ip=95.215.58.134
+Received: from mta1.migadu.com (out-134.mta1.migadu.com [95.215.58.134])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE3E8606A69A;
-	Sun, 20 Dec 2026 13:43:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE3E8606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8032606A31A
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 13:55:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8032606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=Y1oPgBxP
-Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71925ea46;
-	Sun, 20 Dec 2026 21:43:01 +0800 (GMT+08:00)
-From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Ayush Sawal <ayush.sawal@chelsio.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Jianhao Xu <jianhao.xu@seu.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH net] ch_ipsec: Fix uld_ctx_list locking and teardown ordering
-Date: Sun, 20 Dec 2026 22:43:01 +0900
-Message-Id: <20261220134301.4173829-1-runyu.xiao@seu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qD/ciuDg
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=kLbn0skO39hI1+4Hz/xCPE6YWSK/mha3GQtq71I3I90=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797774953; v=1; x=1798379753;
+ b=qD/ciuDgWJKCiNRrsBGV+N6mX0Vzu6COUNdhnTlH488iVHtXX4rJnP/+oaq5MHbD/LhxM/+b
+ o0LfCjuSjGAIoOFiIUcFiGf3pTQyaGaJP1jor60uipvRubu/PfSDCgipR2ql8AEjs/22iZyAXsZ
+ wG7HBvA8wdxKJyw0vPcL5Igk=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b0c1a1bdfdc23725;
+	Sun, 20 Dec 2026 13:55:53 +0000
+X-Mizu-Trace-ID: b0c1a1bdfdc23725
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <d3d0a909-cd3c-4254-87e5-0aa415bb7ff5@linux.dev>
+Date: Sun, 20 Dec 2026 13:55:50 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,98 +58,83 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa293b105eb03a1kunmb63bba86b4de3
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSxodVkJMShkdHxgaGR8aTFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pPSExVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=Y1oPgBxPwZw+CovvFEmTwi+wXa2mD2GRVqlFo0N8UNr/vOkUEQnQYYOahcACj85RtdRloJOo1ydVzhDdBig7fLqm0UvLAqHRIEKqi2WHfqB1Mgq/DeTnukac6FdLpjamWrYefpivATqFTvYsy2TYg8ByVwzFq0/xr8n5fDOxkrg=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=r2wOEEjZ46iRfdCXREdK+KsOSDAEzTQSkUcEaDSkmPQ=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v7 RESEND 1/2] ptp: serialize sysfs enable requests
+ with ioctl paths
+To: Ahmad Byagowi <ahmadexp@gmail.com>, netdev@vger.kernel.org
+Cc: willemb@google.com, horms@kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, richardcochran@gmail.com
+References: <timecard-ptp-core-v7-resend-0-6bad78c9-ahmadexp@gmail.com>
+ <timecard-ptp-core-v7-resend-1-6bad78c9-ahmadexp@gmail.com>
+Content-Language: en-US
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+In-Reply-To: <timecard-ptp-core-v7-resend-1-6bad78c9-ahmadexp@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-uld_ctx_list is protected by dev_mutex in CXGB4_STATE_UP and
-ch_ipsec_exit(), but ch_ipsec_uld_state_change() calls
-list_del(&u_ctx->entry) without holding dev_mutex in the
-CXGB4_STATE_START_RECOVERY, CXGB4_STATE_DOWN, and CXGB4_STATE_DETACH
-cases. In addition, ch_ipsec_exit() frees u_ctx entries on uld_ctx_list
-before calling cxgb4_unregister_uld(CXGB4_ULD_IPSEC), allowing a
-concurrent state_change callback to dereference a freed u_ctx.
+On 19/12/2026 08:20, Ahmad Byagowi wrote:
+> Drivers may call ptp_find_pin() from their enable callback; that helper
+> requires the caller to hold pincfg_mux. The ioctl paths hold the lock,
+> but the EXTTS, PPS and periodic-output sysfs stores do not.
+> 
+> Take pincfg_mux around the three sysfs callbacks. Leave existing
+> validation, permission checks and callback error handling unchanged.
+> Return -ERESTARTSYS if lock acquisition is interrupted.
+> 
+> Developed with coding-assistant support during review and validation.
+> 
+> Fixes: 62582a7ee783 ("ptp: Avoid deadlocks in the programmable pin code.")
+> Link: https://lore.kernel.org/r/179579937722.3135.2568812643544816671@kernel.org
+> Signed-off-by: Ahmad Byagowi <ahmadexp@gmail.com>
 
-Initialize u_ctx->entry in ch_ipsec_uld_add(), guard list_add_tail()
-with list_empty(&u_ctx->entry) in CXGB4_STATE_UP, serialize removal
-with dev_mutex using list_del_init(&u_ctx->entry), and call
-cxgb4_unregister_uld(CXGB4_ULD_IPSEC) before draining and freeing
-uld_ctx_list in ch_ipsec_exit() (matching chcr_crypto_exit()).
+Hi Ahmad,
 
-This issue was found by a static analysis tool and validated by manual
-code inspection (not reproduced at runtime). An LLM assisted with this
-patch.
+Looks like you have lost my Rb tag during re-send. Please, keep it next 
+time.
 
-No Chelsio Terminator hardware was available for runtime testing.
-Compile-tested only (x86_64 allyesconfig and allmodconfig W=1 builds
-with GCC 15.2.0 and CONFIG_WERROR disabled; zero warnings in
-drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.c).
-Kernel selftests were not run.
+Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
 
-Fixes: 76f919ebffe2 ("cxgb4/ch_ipsec: Registering xfrmdev_ops with cxgb4")
-Cc: stable@vger.kernel.org
-Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
----
- .../chelsio/inline_crypto/ch_ipsec/chcr_ipsec.c       | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.c b/drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.c
-index efbe07a3ba07d..c7998d3052cc1 100644
---- a/drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.c
-+++ b/drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.c
-@@ -109,6 +109,7 @@ static void *ch_ipsec_uld_add(const struct cxgb4_lld_info *infop)
- 		u_ctx = ERR_PTR(-ENOMEM);
- 		goto out;
- 	}
-+	INIT_LIST_HEAD(&u_ctx->entry);
- 	u_ctx->lldi = *infop;
- out:
- 	return u_ctx;
-@@ -123,14 +124,17 @@ static int ch_ipsec_uld_state_change(void *handle, enum cxgb4_state new_state)
- 	case CXGB4_STATE_UP:
- 		pr_info("%s: Up\n", pci_name(u_ctx->lldi.pdev));
- 		mutex_lock(&dev_mutex);
--		list_add_tail(&u_ctx->entry, &uld_ctx_list);
-+		if (list_empty(&u_ctx->entry))
-+			list_add_tail(&u_ctx->entry, &uld_ctx_list);
- 		mutex_unlock(&dev_mutex);
- 		break;
- 	case CXGB4_STATE_START_RECOVERY:
- 	case CXGB4_STATE_DOWN:
- 	case CXGB4_STATE_DETACH:
- 		pr_info("%s: Down\n", pci_name(u_ctx->lldi.pdev));
--		list_del(&u_ctx->entry);
-+		mutex_lock(&dev_mutex);
-+		list_del_init(&u_ctx->entry);
-+		mutex_unlock(&dev_mutex);
- 		break;
- 	default:
- 		break;
-@@ -801,6 +805,8 @@ static void __exit ch_ipsec_exit(void)
- 	struct ipsec_uld_ctx *u_ctx, *tmp;
- 	struct adapter *adap;
- 
-+	cxgb4_unregister_uld(CXGB4_ULD_IPSEC);
-+
- 	mutex_lock(&dev_mutex);
- 	list_for_each_entry_safe(u_ctx, tmp, &uld_ctx_list, entry) {
- 		adap = pci_get_drvdata(u_ctx->lldi.pdev);
-@@ -809,7 +815,6 @@ static void __exit ch_ipsec_exit(void)
- 		kfree(u_ctx);
- 	}
- 	mutex_unlock(&dev_mutex);
--	cxgb4_unregister_uld(CXGB4_ULD_IPSEC);
- }
- 
- module_init(ch_ipsec_init);
--- 
-2.34.1
-
+> ---
+>   drivers/ptp/ptp_sysfs.c | 9 +++++++++
+>   1 file changed, 9 insertions(+)
+> 
+> diff --git a/drivers/ptp/ptp_sysfs.c b/drivers/ptp/ptp_sysfs.c
+> index 8e0e0aa09981..90fdddc1e6a7 100644
+> --- a/drivers/ptp/ptp_sysfs.c
+> +++ b/drivers/ptp/ptp_sysfs.c
+> @@ -60,7 +60,10 @@ static ssize_t extts_enable_store(struct device *dev,
+>   	if (req.extts.index >= ops->n_ext_ts)
+>   		goto out;
+>   
+> +	if (mutex_lock_interruptible(&ptp->pincfg_mux))
+> +		return -ERESTARTSYS;
+>   	err = ops->enable(ops, &req, enable ? 1 : 0);
+> +	mutex_unlock(&ptp->pincfg_mux);
+>   	if (err)
+>   		goto out;
+>   
+> @@ -130,7 +133,10 @@ static ssize_t period_store(struct device *dev,
+>   		goto out;
+>   
+>   	enable = req.perout.period.sec || req.perout.period.nsec;
+> +	if (mutex_lock_interruptible(&ptp->pincfg_mux))
+> +		return -ERESTARTSYS;
+>   	err = ops->enable(ops, &req, enable);
+> +	mutex_unlock(&ptp->pincfg_mux);
+>   	if (err)
+>   		goto out;
+>   
+> @@ -157,7 +163,10 @@ static ssize_t pps_enable_store(struct device *dev,
+>   	if (cnt != 1)
+>   		goto out;
+>   
+> +	if (mutex_lock_interruptible(&ptp->pincfg_mux))
+> +		return -ERESTARTSYS;
+>   	err = ops->enable(ops, &req, enable ? 1 : 0);
+> +	mutex_unlock(&ptp->pincfg_mux);
+>   	if (err)
+>   		goto out;
+>   
+> 
+> base-commit: 4392bb809812ac79449cd0cf1f5e00469ee102d1
