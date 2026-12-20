@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727540;
-	b=dNch2bV1EiJ6IBKDCN94PmG9RsDQE78iv5TzIBYPEsmfCuaQqLBCUcF0UlBroEtCL6ao
-	 suK64qY9fbgqxBd/KRy1BubdqlFEQnVLPyb9DKtv4nCEXUWCoWOgRQ0pqRplE1YqZqeNP
-	 5ZH6BgLl55R7sPiF1iVAh1IFwtPWvXBVwGNTzq+7UUjzv3VdzFUiP2MWSZBm3ExlKf2oX
-	 M3kiuUbSDFJ8vt1H61cD/cAUrCkVCfwdlgGV1Bhzvn6OZTqmDlYdeX8C0KqVOUlf1xlrb
-	 HEUVxZmg3M5mS6rH8PORHE949Mfki/ykcnlAaMt1TtqDar4+BdPSN7k2d558HqlNLEQ==
+	t=1797727541;
+	b=qcnRQhDZus4sZKu+S51//yI++EiqrXr8SbOGVxwpxgF/SdN0Gez7VMJ77gOL+TXnIP18
+	 deuS1V5rinLk/3Use9FyhsGOkRv/qztMWvm8xLIBOhNXZXW3Vys0o74VrxmesF5s7QgSJ
+	 EllsXSVii6kstQSqG/Mg4bmnfRmhN6q17yZq3qdMm0/1i6wJHey8/hYgbvakxGP4Z1vNE
+	 0owUJl+Cus9VgZsoNWEw8YQ9QZY9R/v+zMoAj4dovpwI3HM2gj/RwPmliYikLg6voLwPB
+	 jRn1rYdBTvXIIQIfzPkC1fhpFMCEP3ctrkJQe9hBlIcc52KGIKhE5Fgjde2hI+66IKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727541;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=slAjS56+dCnuJ7i0sXZqQtiSOwEMqJoN7SDJUd9BD+Q=;
-	b=1bOvVqID87y5c/aOff6P237lGzA30Wstbpe1DPaJ9aS5ZeP3cPkr2asspLoNiqfnrOH0
-	 9gpbBepWQjtASk1HxLnG9YXIf+cGhX/SDPZ6HujjvQHiX3G7lJy7+IF/naG0bgIlvMLSl
-	 9t7PjC4HmEFInGnvVcEnIb/4yZWH4hguIWxT+g2WvQIuT7D+tEE6IbtUPa48LqsGNkbUe
-	 eJ0thPNreqvcq07YmSVFdIenVVkxRxLgV/ImkyIp3ASpXtqAyytA2UH+g1599KT0jefPF
-	 yMVQAN6fg1RS/Yp5gf5ZL22BnbsD9ih2o/uytj/ld0ruie3Y0QStgD6FR1wBjYri+QQ==
+	bh=+3k8nKEzu/V0gz/+TZa7ofqlbDBgV/Pr6h1y0+XvLeI=;
+	b=xVslu3mmrb7boYgOFP0fsPJ4l36YqlrN9b8LF2TYaNrBsXbSV/ulFewcO1tqNGA1gr4A
+	 zoRXP2/5lPicPIx7hYbFtoPVMAi8wJb7OmizUTEA0umeWpkIFqaVpwiwI8kfjGNmUAsqe
+	 OhnyEnrr6JF4UHp55lUSrlwhgB3BgnN0FK3HvtFH99Vx9NPzAqNW2X8F3zAoh9iPudbJE
+	 FTrVl66jV8QuUSyfxcBd8omTjFFIyqhhPOezUJP5j6h74O3dmAoTbbWvFlBEQ3ISF3OJ4
+	 bqpCouu2+jxLx7dcQAsWARiohyvRZQ8ng4K7MLqzfyneKiMlS2bQKN/yCJfARE3n/6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="io65olq/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkV7YN2z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346BC606A334
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:45:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D0E606A338
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 00:45:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=io65olq/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 149031F000DB;
-	Sun, 20 Dec 2026 00:45:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkV7YN2z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FB191F000D9;
+	Sun, 20 Dec 2026 00:45:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727539;
-	bh=slAjS56+dCnuJ7i0sXZqQtiSOwEMqJoN7SDJUd9BD+Q=;
+	s=k20260515; t=1797727541;
+	bh=+3k8nKEzu/V0gz/+TZa7ofqlbDBgV/Pr6h1y0+XvLeI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=io65olq/8DCYnLKqFsP5fn2niyKxFFFz5bnBY6HwpvV4TX9hVoa56edPPu2dJ9vo+
-	 raLzvr0rPuM8YbkIHFJlqMAf2GIhjfssVuod/Rz0HhCWK8gNFenDhBNa2L2EbhiKtt
-	 tUKjYGWYM5/tboprdW2ZQUVjv4n0jXVFsJBGxmKr2+WCDTx1mhVMjk4Mam+zyeiek9
-	 ZM+KTFEKpuNfRG5HpRqS61k6twpo/R/tvoF+9jdR+7JqikomTVkiVBNYcK2prrZfR+
-	 t9emtJIf0/YSlDm9n38qOuYQKZx1lYlufMgZTDAU8ZPVliCE49CrAU5u5AaN/1MAYV
-	 t6rYdQAVMjiAQ==
-Subject: Re: [PATCH net-next v5 3/7] net: phy: broadcom: Propagate shadow
- register read errors
+	b=IkV7YN2zh+6hAUmVMkGCa+syxFjvbAF4hgd/EkNiDOZDe6uJsl8Yb5A00z/LUjM7y
+	 d4MCCCMww5GB+pj5mZ6EGxjFwqEt4rW4ysq91ZMScOSlaYWR/OJWKmY1sZfaE17r2c
+	 MCxlSg0QsFOGqJ0wmOqxgFuNOIBYLcyIV/O1gQWFIX3G9aqKXs2/TgsN5If4o+t26U
+	 edc0+XGXal4qQCUTGQclVsbuwwWP9jrnFguSlr/r7JEAR52Y/La8NZWbglP8xGLWEa
+	 F0UMMrRqaJgdOkTQpYY3IwbufPAsqeXadvhbKxUhdxPQ2vbK/6VgnGegqeBAyZ4iCN
+	 l+QpIQN5OI1gQ==
+Subject: Re: [PATCH net-next v5 4/7] net: phy: broadcom: Wire-up cable tests
+ for BCM54210E
 From: netdev-bot+sashiko@kernel.org
 To: florian.fainelli@broadcom.com
 Cc: netdev@vger.kernel.org, nb@tipi-net.de,
@@ -49,11 +49,11 @@ Cc: netdev@vger.kernel.org, nb@tipi-net.de,
  linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, richardcochran@gmail.com,
  michael@walle.cc, jonathan.lemon@gmail.com
-Date: Sun, 20 Dec 2026 00:45:38 +0000
-Message-ID: <179772753859.3147.17378940376327355663@kernel.org>
-In-Reply-To: <20261217173525.2300801-4-florian.fainelli@broadcom.com>
-References: <20261217173525.2300801-4-florian.fainelli@broadcom.com>
-X-sashiko-severity: High
+Date: Sun, 20 Dec 2026 00:45:40 +0000
+Message-ID: <179772754007.3147.614798873855080078@kernel.org>
+In-Reply-To: <20261217173525.2300801-5-florian.fainelli@broadcom.com>
+References: <20261217173525.2300801-5-florian.fainelli@broadcom.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,10 +66,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,115 +77,109 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The fix is incomplete.
-- [Low] The commit fixes a real defect but has no Fixes: tag.
+- [Medium] When bcm_phy_cable_test_start() fails, the undo path in
+  bcm54xx_cable_test_start() (drivers/net/phy/broadcom.c) runs its steps…
 
 --
 
-net: phy: broadcom: Propagate shadow register read errors
+net: phy: broadcom: Wire-up cable tests for BCM54210E
 
-This commit makes bcm_phy_read_shadow() check the return value of both
-the shadow select phy_write() and the following phy_read(). It returns
-the negative errno instead of masking it with MII_BCM54XX_SHD_DATA(),
-so callers checking for "< 0" can now see MDIO errors.
+This commit enables cable diagnostics on the BCM54210E PHY. Auto power-down
+is turned off while the test runs, because the ECD run never finishes on an
+open cable when it is on. Once the test is done, auto power-down and the
+PHY_BRCM_EN_MASTER_MODE forced master bits in MII_CTRL1000 are restored.
 
-> diff --git a/drivers/net/phy/bcm-phy-lib.c b/drivers/net/phy/bcm-phy-lib.c
-> index 4daafe2467942..a8f01e3b465d8 100644
-> --- a/drivers/net/phy/bcm-phy-lib.c
-> +++ b/drivers/net/phy/bcm-phy-lib.c
-> @@ -241,8 +241,17 @@ EXPORT_SYMBOL_GPL(bcm_phy_handle_interrupt);
->  
->  int bcm_phy_read_shadow(struct phy_device *phydev, u16 shadow)
->  {
-> -	phy_write(phydev, MII_BCM54XX_SHD, MII_BCM54XX_SHD_VAL(shadow));
-> -	return MII_BCM54XX_SHD_DATA(phy_read(phydev, MII_BCM54XX_SHD));
+> diff --git a/drivers/net/phy/broadcom.c b/drivers/net/phy/broadcom.c
+> index 9085b72e322f4..195b44183ee6f 100644
+> --- a/drivers/net/phy/broadcom.c
+> +++ b/drivers/net/phy/broadcom.c
 
-[Severity: Low]
-Should this have a Fixes: tag?
+[ ... ]
 
-Before this change, an MDIO failure here returned 0x3fb. Callers that
-check "< 0", such as the SHD_MODE, SCR3 and APD users in broadcom.c and
-bcm-phy-lib.c, then wrote that value back into PHY configuration
-registers.
-
-git blame puts both of these removed lines in:
-
-a1cba5613edf ("net: phy: Add Broadcom phy library for common interfaces")
-
-That commit moved existing broadcom code into bcm-phy-lib.c, so the
-pattern may be older still.
-
-Other fixes in this series carry Fixes: tags, for example "net: phy:
-broadcom: Report failed ECD pairs as unspecified". Without one, stable
-tooling may not pick this patch up.
-
-> +	int ret;
-> +
-> +	ret = phy_write(phydev, MII_BCM54XX_SHD, MII_BCM54XX_SHD_VAL(shadow));
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	ret = phy_read(phydev, MII_BCM54XX_SHD);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	return MII_BCM54XX_SHD_DATA(ret);
-
-[Severity: High]
-Two callers still turn the new negative return into a plausible register
-value. Is the fix complete without updating them as well?
-
-bcm54xx_config_clock_delay() in drivers/net/phy/broadcom.c doesn't check
-the return value:
-
-    val = bcm_phy_read_shadow(phydev, BCM54810_SHD_CLK_CTL);
-    if (phydev->interface == PHY_INTERFACE_MODE_RGMII ||
-        phydev->interface == PHY_INTERFACE_MODE_RGMII_RXID) {
-        val &= ~BCM54810_SHD_CLK_CTL_GTXCLK_EN;
-    }
-    ...
-    rc = bcm_phy_write_shadow(phydev, BCM54810_SHD_CLK_CTL, val);
-
-bcm_phy_downshift_set() in drivers/net/phy/bcm-phy-lib.c doesn't check
-it either. The earlier bcm54xx_auxctl_read() in the same function is
-checked:
-
-    val = bcm_phy_read_shadow(phydev, BCM54XX_SHD_SCR2);
-    val &= ~(BCM54XX_SHD_SCR2_WSPD_RTRY_LMT_MASK <<
-             BCM54XX_SHD_SCR2_WSPD_RTRY_LMT_SHIFT |
-             BCM54XX_SHD_SCR2_WSPD_RTRY_DIS);
-    ...
-    return bcm_phy_write_shadow(phydev, BCM54XX_SHD_SCR2, val);
-
-bcm_phy_write_shadow() takes a u16 val and applies the same mask:
-
-    return phy_write(phydev, MII_BCM54XX_SHD,
-                     MII_BCM54XX_SHD_WRITE |
-                     MII_BCM54XX_SHD_VAL(shadow) |
-                     MII_BCM54XX_SHD_DATA(val));
-
-So -EIO still becomes 0x3fb plus the caller's bit changes. The masking
-now just happens on the write side.
-
-After a transient read failure the write can still succeed. The RGMII
-TX clock delay register or the Spare Control 2 wirespeed retry register
-then gets a value derived from the errno, and both functions return
-success.
-
-bcm54xx_config_clock_delay() runs from config_init for BCM54210E,
-BCM54612E, BCM50610/M and other RGMII PHYs. bcm_phy_downshift_set() is
-reached from the ETHTOOL_PHY_DOWNSHIFT tunable.
-
-All the other callers of bcm_phy_read_shadow() already check "< 0".
-Later patches in the series don't change either of these two sites.
-
-Would adding a check after both reads close the gap?
-
-    if (val < 0)
-        return val;
-
+> @@ -1469,6 +1477,55 @@ static int bcm54xx_disable_autonomous_eee(struct phy_device *phydev)
+>  				  BCM54XX_MII_BUF_CNTL0_AUTOGREEEN_EN, 0);
 >  }
->  EXPORT_SYMBOL_GPL(bcm_phy_read_shadow);
+>  
+> +static int bcm54xx_cable_test_start(struct phy_device *phydev)
+> +{
+> +	int val, ret;
+> +
+> +	/* The ECD run never finishes on a line without energy while auto
+> +	 * power-down is enabled.
+> +	 */
+> +	val = bcm_phy_read_shadow(phydev, BCM54XX_SHD_APD);
+> +	if (val < 0)
+> +		return val;
+> +
+> +	ret = bcm_phy_write_shadow(phydev, BCM54XX_SHD_APD,
+> +				   val & ~BCM54XX_SHD_APD_EN);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	ret = bcm_phy_cable_test_start(phydev);
+> +	if (ret < 0) {
+> +		/* phylib does not reprogram the PHY when cable_test_start()
+> +		 * fails, undo what the cable test start may have changed:
+> +		 * BMCR, MII_ADVERTISE and MII_CTRL1000, then auto power-down
+> +		 * and the forced master mode.
+> +		 */
+> +		genphy_config_aneg(phydev);
+> +		bcm54xx_adjust_rxrefclk(phydev);
+> +		bcm54210e_apply_master_mode(phydev);
+
+[Severity: Medium]
+Should the restore order be reversed in this error path?
+
+_bcm_phy_cable_test_start() in bcm-phy-lib.c clears the advertisement
+registers before any step that can fail:
+
+    phy_write(phydev, MII_BMCR, BMCR_ANENABLE);
+    phy_write(phydev, MII_ADVERTISE, ADVERTISE_CSMA);
+    phy_write(phydev, MII_CTRL1000, 0);
+
+If __bcm_phy_cable_test_init() or __bcm_phy_modify_exp() then fails, the
+first call here is genphy_config_aneg(). In
+__genphy_config_aneg()->genphy_config_advert(), the advertisement no longer
+matches what the test wrote, so it reports a change, and
+genphy_check_and_restart_aneg() restarts autonegotiation.
+
+CTL1000_AS_MASTER | CTL1000_ENABLE_MASTER are only ORed back into
+MII_CTRL1000 by bcm54210e_apply_master_mode() after that restart.
+
+phy_start_cable_test() deals with the failure like this:
+
+    err = phydev->drv->cable_test_start(phydev);
+    if (err) {
+        netif_testing_off(dev);
+        phy_link_up(phydev);
+        goto out_free;
+    }
+
+It does not call phy_init_hw() or _phy_start_aneg(), so nothing restarts
+aneg once the master bits are back.
+
+On every other path the master bits are set before aneg restarts:
+config_init before config_aneg, the get_status success path before
+_phy_start_aneg() from PHY_UP, and the abort path through phy_init_hw().
+
+On BCM53573 boards, where bgmac-bcma.c sets PHY_BRCM_EN_MASTER_MODE for the
+BCM54210E, could the negotiation started here run without forced master?
+Whether that happens depends on whether the PHY applies a CTRL1000 write
+made shortly after an aneg restart.
+
+This error path is still the same at the end of the series. The later
+commit "net: phy: broadcom: Recover BCM54210E from aborted cable tests"
+only adds a return ret.
+
+Would it make sense to call bcm54xx_adjust_rxrefclk() and
+bcm54210e_apply_master_mode() before genphy_config_aneg()?
+
+> +	}
+> +
+> +	return ret;
+> +}
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217173525.2300801-1-florian.fainelli%40broadcom.com
