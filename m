@@ -1,90 +1,90 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797735558;
-	b=G7HlxluqfYl1X7rYDwlZUjz3FhsfvXOXB4w9zC21dGZuLYfuoJoAy78oaYut0QP8Uay2
-	 HPNqkaroNVgXvqbLQwm8csv5QWxwZ6xNJvK6H8Bi77TPxWz6MukK84mM/tycW+Ap+tdyq
-	 eZzqqxu6lIv4UsoDQNq1qkQWlXmFDP33Jpz309Bn3Byhlb8mZF75qkEeklbdp/+u/na84
-	 IyE2kBJN+kPSFf6oBLXkVdVOb/vo+Kjn5D3x0hT+Af5rSFRmuPGvSb1yL86yeXhg/lLB4
-	 +kGusw/9OtuCZIMJ40jx0Ibltgc4YqhMcSbyM0BpDdiM4bsmggIZn+Q8oMfMncXxcJw==
+	t=1797735549;
+	b=fR1ocU+Qcx3nYHbA8k3tiBP5NrrCdjSeLgOYR6c8sxYT1w+V767qIdMMF/BlIDblajfU
+	 kt3GZsf/niu6Q9NqS7EWiDRQPOKImHS5kiVYTSP03uvxxzWVt8cxIhMxfBXuM3v3au5Xz
+	 79aY61g0r3ydRUdOlhpwWBmXmUKp5qaFZf/X5EcA/O3ENkPa6As2sjY2bB3PSy5rcYcaz
+	 6ad5cHJbHfAJyX4wrBJ7yJtg3KSN5ksYYo0ZaCvUxr8IpWW2xEGQUcPsxyEt45Kpo8smi
+	 Kd2EmdzD83Q0hR6mK7SkQ0H8TNv6o5VozJj3S9fOFumuqYRIDhqy2lfGHyGnLrI0JuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797735558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797735549;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=+IhuyAM00QDryX8Xl8uoCla0M127yZmhU+VxNl6gnMI=;
-	b=Ih+aoS3KPinnYQZPMxyKRYiAAZywYjecu1G9UgMjxZCkrxAA2JXOFDBsWJTC2p9fCnMX
-	 V+L+kAxIc2pC5Hrf67o9pepFb3RDQ8bJLW0ONdenS9/vyf7oHfLhrXtu24cOUNo52QLji
-	 PQkTdMD1/DMD4A/ZZTgrJ7EXWsvfYr/3wltI7IsUH3zg/28tpK1xbBI6088IaJmSJY5DG
-	 NsEqcac4IrXZbJLwNDMXLvdcx9AmquCNk/GVJwwWWCEKTu1x6B0K5FuxPxHHf/T1XA6Ao
-	 Ei0Rhz+EjgyTKcru96c3sMvnAt+U+vSfXLHilgsdpP6btOFCoDrVoD1sSnqGnCRHbtg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=XC5wUgbo/NyERJj7MnM2B07BBokP4HxAnHzZrPkOllE=;
+	b=YOjPrEM4KEmURgxzYRMNv18LCCZSuuxyTDYc51MPfws1lcZV2Ls8fxy3QU/X35qy8iP4
+	 5Tc6XllMzMe/+6WJ7WsEjQVnDxWEj2IxP42r65TWWtGx1co7Jf66nrvx1uhhKhT/Nfnsd
+	 6LNFTLxFKiESQvK+NZZSoZUPoNHZCGvYqujKAIiVuZahPDF/N4i6rQYdhMhGtL1l1w8ZO
+	 lqkqwb1BStI+HsWxAMNV13dUBFCc6SrJm4McomJb3150tdYKjrnqbmN3VYD+isx8G6yBc
+	 Xj6CDdV0Ud3dk3lV8yJHcE86l+sWpIYNRQVwI0kEqBoJFsiDJD10pJOMoTUCgOT1uVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0izrKcse;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="DU/agLkF";
 	arc=none smtp.remote-ip=209.85.210.50
 Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E638C606A339
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 02:59:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E638C606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDBB1606A325
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 02:59:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDBB1606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0izrKcse
-Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-8479f46ecd8so1411061a34.0
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 18:59:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DU/agLkF
+Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-8479f46ecd8so1411041a34.0
+        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 18:59:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797735557; x=1798340357; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+IhuyAM00QDryX8Xl8uoCla0M127yZmhU+VxNl6gnMI=;
-        b=0izrKcsef151PAb9NRt/ExS3zmmFmxfX8lW/p3/A6Icp9xBMCW8L5z0aFnXpuP685+
-         oVV7JiLKT4PgiZnATfZudU1zxAdPHTx2tGdUCJT8c9KaB+mcEmlPLKLMa5wSwCPy5w4+
-         XTikBfcZnHP7SkuHW6X13gUogrYjUts1eIaQxRDVlDPnjDXlI059i7V8NXLExpzP+xKb
-         0illNnpGcsKNXN9oZ/ABosQiW0fJOXNvhFVmYd/ZgKhWDH+Cnv8uIgFBqsmSBT13+3f6
-         yGbl7F5xhTCcFEelYGjg+m4NvNs+0B8g5Y8LSbw56AvMTdsJP9Y/KOSuTi4gxAh0PF/5
-         +jlQ==
+        d=gmail.com; s=20260707; t=1797735548; x=1798340348; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=XC5wUgbo/NyERJj7MnM2B07BBokP4HxAnHzZrPkOllE=;
+        b=DU/agLkF1SOvgPFNJSFhC/OiN+0fcxWyGPU+v5Sm7XXYO3gD0TmEDnJBrwFHMzA6r8
+         4Ta+0BgsX+/0eh4RRbV2TqwSFk5bvdK/fVsoBFiFfRA/MSUykzMtyC5ITB2Sht5l7ebb
+         SHpkYw3PVTEkkuFKAgT5fC+5rvph7BDWwRzFFSouoWGBq0cPS/Dcxy2jv8qUaZjWmX2y
+         usuKe9iYOglRs82htJER5ccBa1M3LKQNbCYzuvCB8TRC9T2M4R/cclsl5bIAE+LUTLd1
+         AdzntnNxnU1RO9lNnHxOryxWZzJJhyYDx3xL4yGnamKa4orpUkMx3AfM9k9+TJ3dMTpH
+         KXXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797735557; x=1798340357;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+IhuyAM00QDryX8Xl8uoCla0M127yZmhU+VxNl6gnMI=;
-        b=0YuZi+DNWIlrg+hyzkbhQ0vBer+rfcMKdhhQMRe8QYRyUTi7OOdyCPT61+JJRsuSXo
-         5ppLzlV4ol6WeGn4gOiCjiqZ1flaZiZp+JwKdsxduh19RfX3YNOFkoYf8VSuJVW/llqR
-         Z5nXcpHD/0he+O/qtxfU3xb0obDxqHz4jrG0+Nigqof9Sr6Rxq82NKLUPhQ86gtWZEKi
-         f4ua7VJV0Sz8X5L6KydRGiwiTXJQdAZXUijhAfUi2p4U/IUQ+MKrW9xEgY5+e8C35ved
-         akc7ID7dv11SsxU7EXymkguLdbT8OBK/i4i5dlOz8mjyYi9qMoHNzxesQWTljl6IOiP6
-         7D7A==
-X-Gm-Message-State: AB4q+uEPTGE4cgfr2D8EPRtiD3j/A7THA9tZoT6Sdj0Wg9tfHFKAUlgz
-	BW7njpsg89hXKuyM/FN93/W3aXkhUFiDTVBtVqmbse+FqvVhi5BMN8my
-X-Gm-Gg: AZFdTZdGbbBUwRyTXosuzQwLZlTJ8QNhny3wmksRvEG5RWKe+lPTj8tsoZopgGjW2kj
-	kDCk3DclPOzzhy3wmUKOAcTqaK1HWTVWozRnJFsDSjWr28Jxj9X0jo9cevPyiqjJ6PMpXuQNgJ6
-	s41h8ne3+zmBGMArrLCVrYk1oNJ4J/G+Tejip8f/D+Hgr8vsHCPXDq4enrgSFvBqzDs1uv/ct2W
-	+isZVH23AFwIt/tAs54FlJmFOt6OFOcUf6MFPK+CzEP71hcq3y6pA3mB2FhK7jv7FltzDteaaCj
-	E2Kfo6Xvfd2ZmIA2YFvfli0QLsMahXWwm0hpjueWi9PJj5/utY51896NtHl7hetKVUBtsz272Kb
-	4PH2WDa2yR1QfF13jyIDhibPGJmaFCsEZKUrbNjUsZ1Fks5X4zELo5sIja50zXsr17kRcIW32eJ
-	/87QeYpP0ZkeYnY+cKfUjC4P4UWLNaAfoKyQLDKeKBxoRdMqeC/gfVSrraLxpPu3xRLpfSJ5IV7
-	/FrS73cNFN1bu3by1Z8+kR+d1SWr2Q8Sn7BwPZY54dGlGtYyuwt774HACwwLwbXPHO2/i2S01Uh
-	3umUFCjJyRAueChg2S+UtHVO6t9XD+ZhqIAn2J76udsFshq0XW+GId7pNSKzPu2JBrtgxsLduqp
-	X+1zFJ2BFB8g8M/Y/epoPgieRQDQXhxQ4h6CaUJmjWiemqytcBHq+YgZ7eReW5LbaZXFf58g6fN
-	JgKbSBNFepKH1lYiMdlH/kGOhcfIiOuVvn59sKW8TPl8eT+3ngupNXdz78fxVFZKbvQYrDdJ0r2
-	EZW
-X-Received: by 2002:a05:6830:6764:b0:866:5e6a:95bc with SMTP id 46e09a7af769-8665e6a9824mr103986a34.22.1797735556827;
-        Sat, 19 Dec 2026 18:59:16 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797735548; x=1798340348;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=XC5wUgbo/NyERJj7MnM2B07BBokP4HxAnHzZrPkOllE=;
+        b=d89WfPBbPdnN9a/3j0lmZBmKj1O8uMMIHt2SkWYYecrWHdnkIhJSui/dqiYI2H0Sgi
+         1JAvEnNyv2rrPWsalNXUfaPQIZJ1aDsXiv05zk9Is0likwIvCK17DHPbvP9RSVEDlRr8
+         94jwVU/ep29xwIBriccx/RJRXQ81Zb+a0u40fsGvXYa+eeKr2zheLYjtA12wJXY7HQgy
+         uUMBnryISBFln3CpDzDdaxhM9lYO93yJsRIbGxGCDKbhCtKnMjBlX0P3TXuu2zC5Y6BI
+         40IzIHw57oas/M6RlKXossEga2fUbTIanz7CeC6OWb0rMNMUvNdkCpnxzDYjHew5og7R
+         KVBA==
+X-Gm-Message-State: AB4q+uHt4On5jtp0zwVqMMNGnQETkE1ycrzMMmX1LT7Brp4qQRztRNYb
+	rPwQNF/ZMwLzgamQ6if5q3XqX0C5dI3ruATIN73gHXmZchsUps2qEu+5
+X-Gm-Gg: AZFdTZdh7RsRMGJRn1oZLJWsvrx/j4Luwn2Han1OkoMP4PfVPTxQLMRoe90QhQnMWly
+	OqCwalfMao2OQyfFx/09efCXcm1IHS0gUNmVJhRxkjA37lJhhsqTBgRZpa839kT7kUc9pF4vC9z
+	w2dbJoXVgxxURYa/8VdE4fNIrF7ZyOf+JdVdVKGcte9C8tRIVjFLjv372Mm4hYZHr7COFzCQ8Ck
+	7zRpmxJ3op2enOIn2qKb6UG78xA4WX75OIXraLnC21bXVigl/z9Sp0MLWhofTFg+eW87jgUyTUH
+	hBiVlvpUEeb91JnGg1yc48yAlA4D0fNKD6TRWscYFiGRTGHJqMw5zH1mO9UY7bQiF+FME5E4rEo
+	+LLuA2NxIStk3o+WoDDZXc+/Fzztr36sUHTUiu0ElftbK5VkgExd1p5SZNAcmiOyCb70cNgLIz/
+	UQEXY5WGMLImAaCFJs1y7VlykLlxz7H8radY3foEaRwAHbfIJDPWM2mEIyixPnmY0lVtKcq556h
+	inOp2jHoOOFpfWD9thugWwKqt/yE9Rd22OB6fhZKE60W/GWwAw9ZFc7367JIsm9cJGYGJ65YmgA
+	mLHi9LXhPWWI7jbsGJIU7Jejr0acw4kNBV/C1z3VIqLGRi+ANf5NheInJ6BOhraMTjI0YZ3PWew
+	YAG8umquFcArwV5qPGPtIbEXDuvX2sVqbkNS2ZnnnGk4zTqDjiD0LVEMZfeiql1KIu+/DrPnxMa
+	N4fUtTbuKXRWktozSVl8lv6F+Tzna+J5BCODtnmd+WC1PrRUAn0yO9qLKJSbRqNHzvpoOCcjrxc
+	RQ=
+X-Received: by 2002:a05:6830:411c:b0:829:8a9b:de79 with SMTP id 46e09a7af769-8664e5350fcmr2138806a34.4.1797735547660;
+        Sat, 19 Dec 2026 18:59:07 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1e1fabsm3751305a34.18.2026.12.19.18.59.15
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1e1fabsm3751305a34.18.2026.12.19.18.59.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 18:59:16 -0800 (PST)
+        Sat, 19 Dec 2026 18:59:07 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sat, 19 Dec 2026 19:59:02 -0700
-Subject: [PATCH net-next v7 7/7] net: stmmac: dwmac-sun8i: support ethtool
- rx-all
+Subject: [PATCH net-next v7 0/7] net: stmmac: support ethtool rx-all on
+ sun8i
+Date: Sat, 19 Dec 2026 19:58:55 -0700
+Message-Id: <20261219-submit-sun8i-rxall-v1-v7-0-7caa457267d8@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -96,9 +96,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-submit-sun8i-rxall-v1-v7-7-7caa457267d8@gmail.com>
-References: <20261219-submit-sun8i-rxall-v1-v7-0-7caa457267d8@gmail.com>
-In-Reply-To: <20261219-submit-sun8i-rxall-v1-v7-0-7caa457267d8@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XQ3WrDIBQH8FcpXs+hJ/GrV3uPsYujObaONumSN
+ HSUvvvOssJCRxiIctDz+6tXMVBfaBDbzVX0NJWhdC0X7mkj0h7bHcnScC1AgdUaQA7neCwjL60
+ vsr/g4SAnLcFam1IGVKAE9556yuUyu6+ipVG2dBnF288OE++Uxm/2franjzNHj/eGiAPJ1B05a
+ LvxPgXjfLRgKGQXQLuIsULKOqG1wTWmUT77Wd+XYez6z/k5k56xf27OQ0mrnPPBOUjGvuyOWA7
+ PHD+LEywVs6YAK3VDqsqRZ+8elepXAaXXlIoVpREteEUW6VGpl0q1ptSsYAZASmzo6lExS8WtK
+ YYV0D5l34QQ/ip2oejVf7GsOF9no7LSOcWlcrvdvgBT36X+gAIAAA==
+X-Change-ID: 20261122-submit-sun8i-rxall-v1-2666ccf2a020
 To: netdev@vger.kernel.org, 
  Maxime Chevallier <maxime.chevallier@bootlin.com>, 
  Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -114,88 +118,131 @@ To: netdev@vger.kernel.org,
 Cc: Jakub Kicinski <kuba@kernel.org>, Sam Edwards <cfsworks@gmail.com>, 
  Oleksij Rempel <o.rempel@pengutronix.de>, 
  linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
- James Hilliard <james.hilliard1@gmail.com>
+ James Hilliard <james.hilliard1@gmail.com>, stable+noautosel@kernel.org
 X-Mailer: b4 0.17-dev
 
-Allow packet captures to see complete frames that the sun8i MAC
-forwards with wire errors. Mark these frames, including runts, as
-errored with an unverified checksum so stmmac can deliver them when
-rx-all is enabled. Incomplete frames and DMA errors still require a
-drop.
+On H616 the PHY can count a bad-FCS frame even when it does not appear
+in a packet capture. Enabling rx-all lets a capture see the complete
+errored frames the MAC can forward. On this hardware, a 64-byte frame
+with a bad FCS reaches DMA, but a 63-byte one does not, even with runt
+forwarding enabled. Both lengths include the FCS.
 
-Set runt forwarding from the rx-all setting at initialization. On a
-running interface, update only the runt bit under RTNL, which also
-serializes RX queue reconfiguration. Phylink changes RX pause in
-RX_CTL0 and no longer writes RX_CTL1. Keep error forwarding enabled
-in both modes so checksum failures still reach the stack.
+Patch 1 prevents both receive paths from counting an error again when
+a poll leaves a descriptor for the next poll. Patch 2 relies on this
+to count a split frame once, even when its last descriptor is deferred.
+It supersedes the standalone sun8i RX checksum-delivery fix [0]. All
+seven patches apply directly to net-next.
+
+The checksum drops were observed on H616. The race between phylink
+and XDP reconfiguration was identified by inspecting the driver and
+checked with forced callback interleavings on the host. I have not
+observed that race on the board.
+
+[0] https://lore.kernel.org/r/20261125-submit-sun8i-rx-features-v1-v3-1-79273f18a028@gmail.com/
 
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+
 ---
- drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c | 29 ++++++++++++++++++++---
- 1 file changed, 26 insertions(+), 3 deletions(-)
+Changes in v7:
+- Document why address-filter status on accepted frames is not a
+  receive-error drop condition.
+- Rebase onto current net-next after asynchronous RX-mode filtering was
+  added, retaining its updated set_filter() callback signature.
+- Put the sun8i RX status override in the existing MAC operations table
+  rather than as a standalone mac_device_info callback.
+- Count a runt once even if the MAC reports an unexplained error
+  summary without setting the length-error bit.
+- Narrow the reg_lock comment to the registers it actually protects.
+- Link to v6: https://patch.msgid.link/20261215-submit-sun8i-rxall-v1-v6-0-784f50f01fcb@gmail.com
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-index f01cbf56a537..ad6ffdc5b293 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-@@ -193,6 +193,7 @@ static const struct emac_variant emac_variant_h616_emac1 = {
- 
- /* Used in RX_CTL1*/
- #define EMAC_RX_MD		BIT(1)
-+#define EMAC_RX_RUNT_FRM	BIT(2)
- #define EMAC_RX_ERR_FRM		BIT(3)
- #define EMAC_RX_TH_MASK		GENMASK(5, 4)
- #define EMAC_RX_TH_32		0
-@@ -656,7 +657,24 @@ static void sun8i_dwmac_core_init(struct mac_device_info *hw,
- 	writel(v, ioaddr + EMAC_BASIC_CTL1);
- 
- 	/* Forward checksum failures to software before starting RX. */
--	writel(EMAC_RX_ERR_FRM, ioaddr + EMAC_RX_CTL1);
-+	v = EMAC_RX_ERR_FRM;
-+	if (dev->features & NETIF_F_RXALL)
-+		v |= EMAC_RX_RUNT_FRM;
-+	writel(v, ioaddr + EMAC_RX_CTL1);
-+}
-+
-+static void sun8i_dwmac_set_rx_all(struct mac_device_info *hw, bool enable)
-+{
-+	void __iomem *ioaddr = hw->pcsr;
-+	u32 v;
-+
-+	/* RTNL serializes this with RX queue reconfiguration. */
-+	v = readl(ioaddr + EMAC_RX_CTL1);
-+	if (enable)
-+		v |= EMAC_RX_RUNT_FRM;
-+	else
-+		v &= ~EMAC_RX_RUNT_FRM;
-+	writel(v, ioaddr + EMAC_RX_CTL1);
- }
- 
- static void sun8i_dwmac_set_mac(struct mac_device_info *hw, bool enable)
-@@ -1152,8 +1170,12 @@ static int sun8i_dwmac_rx_status(struct stmmac_extra_stats *x, struct dma_desc *
- 		x->rx_desc++;
- 		return discard_frame;
- 	}
--	if (unlikely(runt || (status & wire_errors)))
--		return discard_frame;
-+	if (unlikely(runt || (status & wire_errors))) {
-+		/* Keep a complete Ethernet header after stripping the FCS. */
-+		if (len < ETH_HLEN + ETH_FCS_LEN)
-+			return discard_frame;
-+		return rx_error_frame;
-+	}
- 
- 	/* Only a checked IP frame is eligible for CHECKSUM_UNNECESSARY. */
- 	if (!(status & RDES0_FRAME_TYPE) || (status & (csum_mask | RDES0_DRIBBLING)))
-@@ -1169,6 +1191,7 @@ static const struct stmmac_ops sun8i_dwmac_ops = {
- 	.rx_ipc = sun8i_dwmac_rx_ipc,
- 	.rx_status = sun8i_dwmac_rx_status,
- 	.set_filter = sun8i_dwmac_set_filter,
-+	.set_rx_all = sun8i_dwmac_set_rx_all,
- 	.flow_ctrl = sun8i_dwmac_flow_ctrl,
- 	.set_umac_addr = sun8i_dwmac_set_umac_addr,
- 	.get_umac_addr = sun8i_dwmac_get_umac_addr,
+Changes in v6:
+- Check RX ring space before decoding the descriptor in both receive
+  paths so a deferred descriptor cannot update error counters twice.
+- Preserve the error counters from the last descriptor of a split
+  frame while counting the length error once.
+- Rebase onto net-next after the RX FIFO pause thresholds moved to
+  DMA setup. Rely on RTNL for rx-all and RX queue reconfiguration.
+  Keep the per-MAC lock for RX_CTL0, which phylink still updates.
+- Link to v5: https://patch.msgid.link/20261207-submit-sun8i-rxall-v1-v5-0-218cf8d99913@gmail.com
 
--- 
-2.53.0
+Changes in v5:
+- Count short complete frames as length errors and keep frames too
+  short for an Ethernet header out of both receive paths.
+- Opt the checksum fix out of AUTOSEL and document the checksum and
+  split-frame handling that older RX paths need.
+- Pass the MAC context to set_mac() and also serialize RX_CTL0 updates
+  between phylink and XDP reconfiguration.
+- Make either skb path use software checksum verification for a frame
+  marked with a wire error. Document RXALL register ownership on reset
+  and at runtime. Route live RXALL updates through the standard stmmac
+  callback wrapper with the RX clock held.
+- Link to v4: https://patch.msgid.link/20261203-submit-sun8i-rxall-v1-v4-0-af22aec6ae13@gmail.com
+
+Changes in v4:
+- Serialize live RX_CTL1 updates, including phylink pause configuration
+  and RX DMA start/stop, before using the register for rx-all. Sashiko
+  reported the ethtool/phylink race [1]; Codex helped implement and
+  check the locking change.
+- Record the H616 checksum status encoding and the two stmmac checksum
+  fixes needed for backports in patch 1.
+- Link to v3: https://patch.msgid.link/20261201-submit-sun8i-rxall-v1-v3-0-01aa6280e6ae@gmail.com
+
+[1] https://lore.kernel.org/r/sashiko-outbox-247233@kernel.org/
+
+Changes in v3:
+- Carry the checksum-delivery fix as patch 1 against net-next, superseding
+  its separate net submission and removing the external prerequisite.
+- Rebase onto net-next at 0a837a30e55b, following Willem's review.
+- Link to v2: https://patch.msgid.link/20261125-submit-sun8i-rxall-v1-v2-0-4de03fbde087@gmail.com
+
+Changes in v2:
+- Drop the RX_CTL1 lock and leave DMA start, stop and mode setup unchanged.
+- Align the EMAC_RX_MD definition in a separate patch, as Andrew requested.
+- Apply rx-all alongside the other receive filters, independently of RX checksum reporting.
+- Link to v1: https://patch.msgid.link/20261122-submit-sun8i-rxall-v1-v1-0-607789772c56@gmail.com
+
+Standalone checksum-delivery revision notes:
+
+Changes in v3:
+- Explain how both RX paths select their decoder and why the default
+  is installed after descriptor selection.
+- Clarify that moving the checker enable preserves its behavior.
+- Document the checksum-status requirements for stable backports.
+- Link to v2: https://patch.msgid.link/20261122-submit-sun8i-rx-features-v1-v2-1-24a2564f6edf@gmail.com
+
+Changes in v2:
+- Submit the checksum-delivery fix alone for net, following Maxime's
+  review. The RXALL feature will be submitted separately for net-next.
+- Link to v1: https://patch.msgid.link/20261120-submit-sun8i-rx-features-v1-v1-0-5058fecba6b3@gmail.com
+
+---
+James Hilliard (7):
+      net: stmmac: check RX ring space before accounting descriptor errors
+      net: stmmac: dwmac-sun8i: deliver RX checksum errors to the stack
+      net: stmmac: dwmac-sun8i: align EMAC_RX_MD with tabs
+      net: stmmac: pass the MAC context to set_mac()
+      net: stmmac: dwmac-sun8i: serialize receive control updates
+      net: stmmac: add common RXALL handling
+      net: stmmac: dwmac-sun8i: support ethtool rx-all
+
+ drivers/net/ethernet/stmicro/stmmac/common.h       |  12 +-
+ drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c  | 145 ++++++++++++++++++---
+ .../net/ethernet/stmicro/stmmac/dwmac1000_core.c   |   4 +-
+ drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c  |   4 +-
+ drivers/net/ethernet/stmicro/stmmac/dwmac4_lib.c   |   3 +-
+ drivers/net/ethernet/stmicro/stmmac/dwmac_lib.c    |   3 +-
+ .../net/ethernet/stmicro/stmmac/dwxgmac2_core.c    |   7 +-
+ drivers/net/ethernet/stmicro/stmmac/hwif.c         |   2 +-
+ drivers/net/ethernet/stmicro/stmmac/hwif.h         |  10 +-
+ drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c   |   4 +-
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  | 101 ++++++++------
+ 11 files changed, 219 insertions(+), 76 deletions(-)
+---
+base-commit: 88c9578b625e9f79217bab3aef1ca6697d5d08f8
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git main
+change-id: 20261122-submit-sun8i-rxall-v1-2666ccf2a020
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
