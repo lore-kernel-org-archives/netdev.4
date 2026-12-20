@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797784476;
-	b=kSWC3RrBrRREa7O0fqslqiXagHGoa7qZcVOUKcEvh3nzM+BSGKgeBy6hCJ3pDo1UpGRX
-	 q+2l7Sd5BquWh0nTrbUlnEDjKvuQlnTzqR0gmxUD0ngWYCPvyROcWyrRRynxFvqv7PzKZ
-	 gX3dbxJ11RgU+oQxtIAxQEWEJY7nG9PtPW8hugjh2ofUkYWKsZpwmYNjEehzmC12e6Y7j
-	 x3F7qPrpS1CvOu+wIXJ3dfMpquf1lJqbN/2GulFj1BBIc4769nkG7Rx6RgjDFFLD+UGuW
-	 pMdyJ2r83G5QL6bM60pLhrVPfI8LQF+wUa2NW3eMF+D4g/RsElDW45UHBlD8zM8/u2A==
+	t=1797784601;
+	b=Bhyj0U0gnzsGC4Rl+wRDQAAzQs4dCq0KlOcYGGp/ZlWtbTU76F+JXrT9N3oKf+ER892r
+	 /LE7HTlclds5LZP6XKvmzcGZvW4VI4ufnuxOpibQjvxMeTuXxK1Znlp94tyRcnS0q0uU6
+	 y7TZvOss66ElH9rOY+sX76A653HG+V8dFMietZDbWTltnUBThhtE2/BJjEEmzrBLwQ7jC
+	 PNFEufFXn1mS4I9o8UzkMdaklsKqDw3Gostrr6yrgRYHjzAMEuqxOxwROKUe48D2qoMSB
+	 3ceT9LKLYBusA+90ASCd4dGfkJ3AI/Dg8PcYTtqCaUK/Fm+CsuF9tqCIuUVY+a1HylQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797784476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797784601;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=/oHRFgjyaFwzNTt576i5cHB6u/jriWAUcjdCQkQi2Zc=;
-	b=Er9ctFuHXpZtNPrjU353UrryWKYFDKz7IGKotAVuWUAw8BTVm8UsOnBke17HhwVbZLkB
-	 9JRCUpNyB7471fnlOtnytXfcPOzQYcRJg6dFFB0mbFsExIWF7E+mskgDWQZdwUwHD+hI4
-	 315gVOR5ZiKzxWyEszAIvXH7p1vSJiq9srv5nCEL4xs5lPBhRAmDxcOHLMhqpIagXEYlA
-	 3LWa1FruiZ2/fyhOru5PgN4EK+w90mznZhXsyS4/MwZhNfbOFTXmUf+kIHQlmPW1GHJfv
-	 i+GHaJ3Gx1BMd6Sq1pDh62WrRRUgnue6uO3NH0Bz6TCpygAXKBwUqKcw8m4fI2TZwBw==
+	bh=msnoFpPTJumbLz3DYs93fN5eF1HIQvL+nEcJ7Rev28U=;
+	b=nTWBVXWIWhVipDVnpxPjYxRK6wfjoKinOmNmjzoSXVDC0yO8XimoMEvjzXINwPntOVOF
+	 bFeD2iUVUpRQUCa/2/DB5f5a/KbyLTgdH6dDDuZk45fk+RULlmvhRSmsMxswT1fMIPFTu
+	 EbL5ljjbKIUN0GJhQmFTiXf+beDwtFxi93u3F8E8Bqn6LMQdlWaZfp7fmHJn+ZPNxhikx
+	 WY9+xR3EqYVG+LldVCjXPY0rbxq6iQWgtBpAvd8c4wwi2pPU23es3VQTIcavRsJsw3vHA
+	 7CPwsJMw6toUGCYqEzFDPo7/IQGUFZOXE1Hef6e5i1u/MOVjyTtsNEn9Fc6aqxsBEIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6llb8ym;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW0c6BAM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3710F606A31A
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 16:34:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44ACD606A31A;
+	Sun, 20 Dec 2026 16:36:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6llb8ym
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F4C61F000D9;
-	Sun, 20 Dec 2026 16:34:35 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW0c6BAM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 995851F000D9;
+	Sun, 20 Dec 2026 16:36:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797784475;
-	bh=/oHRFgjyaFwzNTt576i5cHB6u/jriWAUcjdCQkQi2Zc=;
+	s=k20260515; t=1797784601;
+	bh=msnoFpPTJumbLz3DYs93fN5eF1HIQvL+nEcJ7Rev28U=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=i6llb8ymrI4doBMG38pTUpvSNsm3xmnioVJdzH7YshMPaGcCtqqLc4Eh9eG51SrKt
-	 Dx27Vz2/kO1CWXBJEa/bhTfjQY5bNMwhX5Tp0oLiQWzW5RTEg/U0/6cyyLAA0jAYeP
-	 qhUzcAUvEHPECxOZb10h4yeUvDe90iNJyj3yLtI3F1iZibiedH3FM2YkU+i91EamH+
-	 52mZtHs7CcJp1tD47hWqhVlh8pQ0JOUWOakC6R/8XmLFnCufoIcEWMhb7zgUAi9Kdw
-	 o10voy/27NRVL/gTAt+hfJqS3Ww5Eq0mLUvhCqogdlaDByH1j4A7Wk/otYpl/Vvfu2
-	 6AR/LisK1VWIg==
-Date: Sun, 20 Dec 2026 08:34:34 -0800
+	b=IW0c6BAMm9Z/QZIOxmbSHuoYt0tFoyY78hg06G0hQr/+YEQASH6o7ciD2a9AFYq02
+	 MRLyGslTEQwXrhukTe6Bql4dTTye7jOYVkHKt9PHYDtIQEk/P3wVLv9OcIu8jfsC0P
+	 ZVC9rSllp7AYil0XM0gFc6cryOz/Ayt9qjF8N1CXk7NnjV4Y6ekNDEXsVIl+cbs4D3
+	 0jey3A8egUGrLC2s74FO4S4tqKAAkR6FqS9M6HTiyRG++kE5KK+ZlUZD2ma2ejq9PM
+	 1Lpe+aw5iS19uDmqNYtArPniVsTszvcVRLs/mCoMczFrfgyPS8kb+VGXHIYh0jGRdU
+	 Rv781MDcDTj1w==
+Date: Sun, 20 Dec 2026 08:36:40 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Hans Ulli Kroll <ulli.kroll@googlemail.com>, Willem de Bruijn
- <willemb@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
- Miller" <davem@davemloft.net>, Paolo Abeni <pabeni@redhat.com>,
- =?UTF-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, Myeonghun
- Pak <mhun512@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
- netdev@vger.kernel.org
-Subject: Re: [PATCH net-next v12 00/14] net: ethernet: cortina: Fix Gemini
- RX buffer management
-Message-ID: <20261220083434.6879bcf3@kernel.org>
-In-Reply-To: <20261217-gemini-ethernet-fixes-3-v12-0-5734fa072481@kernel.org>
-References: <20261217-gemini-ethernet-fixes-3-v12-0-5734fa072481@kernel.org>
+To: Kyle Switch <kyle.switch@motor-comm.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+ pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, Frank.Sae@motor-comm.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ ming.xu@motor-comm.com, xiaolin.xu@motor-comm.com,
+ jianmin.wang@motor-comm.com
+Subject: Re: [PATCH net-next v31 0/4] net: phy: Add driver for Motorcomm
+ Quad 2.5GbE phy
+Message-ID: <20261220083640.0b9f4616@kernel.org>
+In-Reply-To: <20261217084954.2475807-1-kyle.switch@motor-comm.com>
+References: <20261217084954.2475807-1-kyle.switch@motor-comm.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,14 +67,12 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 17 Dec 2026 10:39:16 +0100 Linus Walleij wrote:
-> The Gemini ethernet uses a custom software free queue shared by both
-> ports. Its page metadata, DMA mappings and fragment references are not
-> managed consistently as pages move through the free queue and RX queues.
+On Thu, 17 Dec 2026 16:49:50 +0800 Kyle Switch wrote:
+> This patchset mainly implements the phy8824 driver. The phy8824 is
+> an Ethernet PHY that provides one 10G SerDes output to four 2.5G ports.
 
-As much as I'd love to just apply this and move on - the findings on 7
-looks new and not obvious in the 10 sec that I spent looking at this.
-Since these are fixes feel free to switch to targeting net and you can
-keep posting during the merge window.
+Sashiko findings seem to relate to v31 changes? I could be wrong but not
+enough time before 7.5 merge window to investigate. Please try again
+after net-next is reopened
 -- 
 pw-bot: cr
