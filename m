@@ -1,101 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797800597;
-	b=V5txqIZZPjT84Lp/JjPpYY89YK82r4Pkp3TR5YAwy8XipvmjtWUlzaSNNdUio8U70aVP
-	 Jz/dkRKc0JEi+QSc2eIuSHNb2/G54AhtzlxDRNsTbneakgq4qYIJJ265EGUSKUHv/ZziZ
-	 uELb5TNdHWtKDZfCkLFtS+NbMQxDH+K9nWA/4sVCHphUVVp7pD91KSXXoulIUZR4tT3Ax
-	 Upx2oVyfP7oUfYGGWQt4sQakhhFiBAVYixBxnJOrbb49q1yIlSn+sahegDBAshnmOeMM/
-	 pdcqRo+zC7AzSOSBSs6O7DSHMyzcQPDdFd4TPfUBr79QV73cwZ+zdpBo+05pxjHxdMg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797800597;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797801284;
+	b=reKPdjfdTSWmBWa1R/Lpa4aGqMHSeRSdWB4A2j2ydLYLNZoklSNnn+ubXucEAZ4uiv5D
+	 N8ky0vndnl5Uq956VZulo9MXn03OFIBoINR0PEu6dWA71RK059KdI+jqow68/dxoojYvl
+	 gF7anx3BuGqNdBoDcMePrm2rnDXF06HaKUJmEpGXFpjkZKQfIcEnDR5jkqvP7b7lW/1/K
+	 Ic9RBk7/CFjk0snbvu/CON6kSgNysOObVdrv5kiyI0coxPAcurn6GFY7qK/cG8QQTtuBi
+	 V06CMkS0j0V/cPgqS1mpXx3bVlTk1S/6HQ6vnYCdWophLjC1bm8oAeXUqPK1XqbDOZA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797801284;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mW4lAwWJ0s81vVpJ7f0AmwRcArI3tNZfGKF+6t0FFEk=;
-	b=t0XkVSQvtcIQkbBNjz9DUn+B9cSguSqvgKkmj9pc2+fAHnDRY4Hlo2mDZEHzOBVfYRId
-	 Q2x2GsX8QrF+SxXNy+825Hf6cNylHpLH2p+5t6HE7W5f0bJEpjg5jQ43veDJ9kM3/IIeA
-	 FL1KaZy2NFfQ0U9uWT/RJsoaWWYPGl3v4uqVwpnNqCFm1ON87I07anZa9Z0S/5XBRq3m/
-	 Hh0btBd7BVYmA3hoEacd6fl2W9D4ZJj0eO9Ya0BaCb/dvPeaumxxSmw2t+VgCv48TYgk7
-	 5qNTbYwRLaLqDC9gGPPbnmMIxye23r4H8d8VimWbTdIsnRwDTsbS2tolgbM39h7vOug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0YHIgsT9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=kDNdQdOt91WIikAjhUmPzd/BO5nY42x1mPBumdaOGak=;
+	b=JpC5IlAjDi/DDtfJRSgSqObGr/pKK7+PCIs523nBU7VG5X8pJ8ZM9+sSZGafYwnU2EWi
+	 ackF9C35MF+X6y1SsmLEY4fs9uNnUiv/ZReKt9s2zoJ9rp3S4ieeTL+TPrBonvDe9Eq24
+	 zsgxLExSt6zh9ePfV7cOgRA2MMETCYKaF/MyKcMMrHOfKcfeTzCkvAtAkWf28OIOwci+k
+	 IWHmjx0FO9y2qT2G0HqQhiBc7EwWB8VcJMbhJNPX2UC4yhAYYaLfwqZd29y6hkV2EYqpb
+	 ATJdDfF9PHg4matKoB689LzR1JTa8knUoVoSjDJ47rP0/ikPZ0JB0otFd+CMVx4x4PQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=wkennington.com;
+	spf=pass smtp.mailfrom=wkennington.com;
+	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=awT5NZ7A;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB5B9606A32F
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 21:03:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB5B9606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11514606A32F
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 21:14:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11514606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0YHIgsT9
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso1287728b3a.1
-        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 13:03:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797800596; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gh6nD2xZD0SRv9MkzgdEPVDKzkq3Er8aUStnN3qpzU3TXfq3PtbvUSEDAuiol9FFNe
-         sQM8gIzRALs4AlkenrYgwNnMEenQstT5c7Qzde6cEPR7DvnJzNFDsfcqBbcop1Ig6C06
-         Y0PTAfluyfgrO0zFzffrCkU5d8niVzoIFi/G2Ww2trOj6T8IH4wREbvE8VLCrqGpI8TW
-         uzHAo8VY3qtYNUWdZ+/N/YlWzCFXWvR55XlrHdGUF3bdwWITBrCIYbRvrvmewmY5Rj0x
-         L37dhm8XYWAoXpMqCfHYxHmwK7OiWrjuGwYd2qC0pMkfY8S4stWOC5HOHzo3/5r4gHXF
-         eHbw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=mW4lAwWJ0s81vVpJ7f0AmwRcArI3tNZfGKF+6t0FFEk=;
-        fh=VZncGMKdm/oFIrS4MNLPYuYRRfVJQnDkI1DRFvPMq8Y=;
-        b=KFGW+RUhGSAdlHSpZ1lYeWbiw44810fVJlUcPK6Y1xjLZzmN0vaj4Q1Heb9OmPlXN6
-         vMZj8RWi0V3TTHg5jYMs0/h3PcdYkmdz0n8WlRqEBqESjnCcU1gbW/s7APs7/jzBO0tq
-         g/uqhrw3sVKpMORX7uWOMJfCo41X/7DVA5GVGOVHOCYQqtCuYqNdrlj7YW2ynAMK9xXH
-         nkVDMBbKxvUT2Zr9k+B9skKwNPkJVrSUvDouqfDKyglfddLKmQrJymPT7z0f/hBqkytH
-         tWK6fqOt/qEyrAeeYZGxdZrmb53VcGB+2Kn3sYDb+0tWvoXeXAjFl2FmRg5hRww77+R1
-         hEXw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=awT5NZ7A
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f53bb01f69so20546325ad.0
+        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 13:14:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797800596; x=1798405396; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=wkennington.com; s=google; t=1797801282; x=1798406082; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=mW4lAwWJ0s81vVpJ7f0AmwRcArI3tNZfGKF+6t0FFEk=;
-        b=0YHIgsT9sb0LpWTviyC7rrwyd24VwuCwgknYgVjbKorU67ZnkJCamX7EAPBhpDGAzM
-         D4rAKRTSCLHFel5mPVUcfubeCJNejvwbcHeSNGgTTEEna0FZyXex8JEj+T614JPToXob
-         CRyxdN7PGgQQ3BlDKlM1XVNCyOsF8JlP61FDaMOCN2GJJtu1fdZ9t8w28rl80nFqs5F3
-         iXrECdZRso0b26ClNeeeeRCcfpbcunCGZa+IHhyi8BhIUxRod3UMz6jz5S7goj4u/msO
-         Iks5bUQR8lfwFbhSVAxhYKP+iwk4meddhAUc2N1CmLTMx4y/E8hs8cDurqCSubvzZsNg
-         3xzw==
+        bh=kDNdQdOt91WIikAjhUmPzd/BO5nY42x1mPBumdaOGak=;
+        b=awT5NZ7AJ7R4xVwLEb+sccL1uy7ogmss0996IUKM6vT9Hvk5fafH3+doxk7+QxzPJX
+         mt0Z/iU5YrghHKH2Tz1Rty21GTVS9zPwk8B+lFXsPoRD3okNrc6RU+5/EqEBi1lkydWw
+         gP9JNU4ybWjFo7X45gEf00QGKWget0+Ge9hec0xJZPQ02q64UGCHh20nhPCBMdvoEIyT
+         +TGF8CGuevKHdqDG/Vl9c5cnjNt0Lu4vYtxG/sBC6r0H4PCag/c5OPTkEMeq38ZHCO1B
+         Be/lEWWLxw5myMtGE+0Ld0z76OtcXVYHLOKnVbERgKgZF3aHE8ucfYLLKpMne3Y8O3Ry
+         pNeg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797800596; x=1798405396;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797801282; x=1798406082;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mW4lAwWJ0s81vVpJ7f0AmwRcArI3tNZfGKF+6t0FFEk=;
-        b=a3t/8ojsw+qeaODZC/OXGNs7vhe9FloiTFkxsWcQ3YVhtoGpx4rS25SPXdGHOi17pe
-         fTbeeIVJAPbZUAHXgSMyII9IBjtHtokjvuBWPPZscsN17W+Fl1qoi6/y/c8/1K4emA05
-         K3iG6Nkc+Fz2K6c7TTZtfzs7TQ/NDPUIwC8cX64bgxG0MYKmc8ztEOuQztDHFhyrPigr
-         lYIkgD7fhtSybjSLciD3wKaPnFjH4HrTGn7Bqz5Vbc3irPOWEYxS5Qfdwa7p1tuazzy+
-         z0OmVGHpMqenJ7tEWgSJ+0hyvvabB3Q+vTZhyQSKt7zJ0Rov5xyn3EXHTpwf8mAVxYdH
-         caFg==
-X-Forwarded-Encrypted: i=1; AL+hErGoT/7z8Bu+rAMrHXvmvT5eg3ZeAchBxY1QmyctTP2EuNKPSpzQYsCizDWDXk0OymFzcCPcv2s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHVna5gW8UHfitUMXJCe1mke3Gbmzke8FS0g0uXKl5bTyi4amEC
-	5xlbcn/De6DdVMxjI+aih0IpZLmc3hVBnpc4bojkQV3nrFuQJwKYDpcA0tXiBQwwe/7Yjc2SNRi
-	1Tz01eXuAVf8FjNJylg/ZNgH3iLMZSYQ=
-X-Gm-Gg: AZFdTZevdI/DBrBUpmtsye61fZ8abfo1sQcxrlQRRXQy8bf3YOYxa7/8oNQJIoiVUjV
-	ubT+Q3Yl53w8TPEMUiSRpuJykbY2KKebEIuCYuowZerDDPHZWY5xVD7cD6XqfhvgdXtOPfcZTOw
-	TBHVbZ9/P9k6ZPiD6wpwGwlvpL6dE18bUrt9T+lquv93d89/g2jWTvb4CO7k8s9fR7x4XNwxaQd
-	HEEZM2SCQ2PXis/gPDH4IgSiWxNzXfxMvnKECW0HXNjINCsrt/DxvA0gL9cDya7tULMxYPKBhgX
-	V/OpkdNXgPiqVLRrdkPtiXNxdWvYTtKzG0oE/Ht/4dtUw/ZlGnH96s4ZIii/sUtTu32kuR/mA3N
-	zjB2rrQ/oLeXRY0L4ZzhoufYAGxCIjbODykA4qlwC8Ih0uz5z9sNJkniHJEnc/EA4H+dZtgvk8V
-	jFb01g6ufffpVZ+XYfKh/RsyxfRGNEavX+XSxxWYxVmhxrK9chplgORHCBRw==
-X-Received: by 2002:a05:6a00:189c:b0:8f2:2d23:345e with SMTP id
- d2e1a72fcca58-8f240bd8b38mr3718307b3a.44.1797800596127; Sun, 20 Dec 2026
- 13:03:16 -0800 (PST)
+        bh=kDNdQdOt91WIikAjhUmPzd/BO5nY42x1mPBumdaOGak=;
+        b=RuOhKz/+F0rT5R+hHtS3U04kMXatUOtrgA+Ufs5XAbmkaUgOK5JJbflqgZ9WIZsAIz
+         jYa9c0jg1speKNGDRo/nTF7+lv/L1Jl6S9W1Z5EMTvgj8n432HvUcCYhDPnUtir5t7Mt
+         iZwYVKhh6ok0A1xFPYAs3Bd/Z/2D6Net38hNOYUU1t0KNxxsQ+CpXG0SAA0I+Ki8nX3s
+         9luqB/CIVi/zfvqEzeTi8tbC56q9s54Tncq+3FLqfcIwGTBD452ZnfD4n6gD+dwEhvIf
+         jGAExHygCMG338XRgtE/noMi5/oX42TmC/x6+DuYE9U1cOSoZGm1OV41wgVXdvAZEX4S
+         uhEw==
+X-Forwarded-Encrypted: i=1; AL+hErG+kVyoHkyPeY1eINl+teGoy/m4dMlKWyBtIpkX45aE+u+aZ7iDBzRvCoEIMmv+Vgp/q4GlP5Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKUfmnaxyzcNo3lhkHCGxJapTeb53ZwAFPL22FSl2C5LnwIumo
+	P+/9DxA/HiPjpIO/kB68QuUCdqFih7tTThC5ndGK+FdMTi2Uda25zEFHP+gdes3qcB0=
+X-Gm-Gg: AZFdTZfqdOUDDyUWh2PFwU9lDhZOxa3dDb/g9yYfAYfE2GSoZxkd0U8krDWlTbRHz/8
+	K5/C4+rl+Q0gHKOYSG7Uu3KcGU11wChN0IWmA/XqpwUMa1617ZLO6fUmBF+E+TgnBFNe546864+
+	60z6PrH3kU+cdn6w4fAOqTf8BU1GvDdIj84fkdOvOWbtOBgUVhhyO9KEnhLHiu+v1WAx0fOq+2X
+	c1vW7s2N1FpbEM/+qbu+nQA7UdeVy+dgFEWHXMcWh87u0hnQxbQ7q+pLBUrxSQal54PlF53yx54
+	Bt4GN4pq4WEO4AbdBOgDJ/XG74cpwpgKRd+vnv3CtpjrONT8vk77WzbnxPb5m3FAf0aU9teL+AX
+	2CsSsyC+HwCrwPrq7Bz0fcAH19oRSRS8eIgoX4T88GwSHNfKJqS0GNmdb1KqAn9viQevwsOAV6B
+	dsLpuC6aIp2BD5mx5TWpY/xXzoYQSLVMJoTbdltdHZiQm84x5qNAWc3gIPhSuh4k7JUoqDuL4gz
+	QNFXlX6oooXp3dP8RQp84nIWI0zA43AsObEB1Z9XSIsCBXdm7nB4AqkQg6q2FMJbJcaAtP0jsck
+	00gK3Tvqlwb76w/barbbX180IXc7EKCZ5KuUh8EUEvFwk/eciayUV7d5OGkZrizA8k70D7zE3yQ
+	Qk0wpehvp9haYRE84InxkaX+Uh4GYSAKtKr0=
+X-Received: by 2002:a17:90b:1b11:b0:3b9:61b6:f4a9 with SMTP id 98e67ed59e1d1-3b9b69413e6mr4082572a91.38.1797801282333;
+        Sun, 20 Dec 2026 13:14:42 -0800 (PST)
+Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b23d1esm8618077a91.9.2026.12.20.13.14.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 13:14:42 -0800 (PST)
+From: "William A. Kennington III" <william@wkennington.com>
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Jacky Chou <jacky_chou@aspeedtech.com>,
+	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
+	linux-aspeed@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net: ftgmac100: Use phy_get_pause() to resolve negotiated pause
+Date: Sun, 20 Dec 2026 21:14:40 +0000
+Message-ID: <20261220211440.2427036-1-william@wkennington.com>
+X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
+In-Reply-To: <0355be12-dbe8-4e98-ba5e-60222a4f92f7@lunn.ch>
+References: <20261220104733.891104-1-william@wkennington.com> <0355be12-dbe8-4e98-ba5e-60222a4f92f7@lunn.ch>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,98 +112,39 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211171106.2775243-1-irogers@google.com>
-In-Reply-To: <20261211171106.2775243-1-irogers@google.com>
-From: Xin Long <lucien.xin@gmail.com>
-Date: Sun, 20 Dec 2026 16:03:04 -0500
-X-Gm-Features: Aa3M54qcJIvVJLzmvuC0KAHRk6gECdW2U9UM2PZhYgn1CSHoCkpL2SajMZSF6ZM
-Message-ID: <CADvbK_dnLKzjrNqTk++CDsw__s0YhJ3dBG6zgD+DzVLqf-QiAA@mail.gmail.com>
-Subject: Re: [PATCH net v4] sctp: Fix uninitialized new_value in custom sysctl handlers
-To: Ian Rogers <irogers@google.com>
-Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, linux-sctp@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
-	Elkin Cruz <elkin@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 12:11=E2=80=AFPM Ian Rogers <irogers@google.com> wr=
-ote:
+On Sun, Dec 20, 2026 at 03:53:06PM +0100, Andrew Lunn wrote:
+> Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 >
-> proc_sctp_do_rto_min(), proc_sctp_do_rto_max(), proc_sctp_do_auth(),
-> proc_sctp_do_udp_port(), and proc_sctp_do_probe_interval() point
-> tbl.data at an uninitialized stack variable new_value before calling
-> proc_dointvec() on writes.
+> However, i think there is another bug in ftgmac100_set_pauseparam():
 >
-> proc_dointvec() can return 0 without writing to tbl.data, for example on
-> a zero-length write (*lenp =3D=3D 0) or a write at a non-zero file offset
-> ignored by proc_first_pos_non_zero_ignore(). What happens next depends
-> on stack auto-initialization:
+> 	if (netif_running(netdev)) {
+> 		if (!(phydev && priv->aneg_pause))
+> 			ftgmac100_config_pause(priv);
+> 	}
 >
-> - With the default CONFIG_INIT_STACK_ALL_ZERO=3Dy, new_value is 0, so a
->   zero-length or non-zero-offset write silently resets settings to 0:
->   proc_sctp_do_auth() sets auth_enable to 0 (disabling SCTP-AUTH),
->   proc_sctp_do_udp_port() passes its SYSCTL_ZERO lower bound, sets
->   udp_port to 0, and calls sctp_udp_sock_stop() (tearing down active
->   SCTP-over-UDP tunnel sockets), and proc_sctp_do_probe_interval() sets
->   probe_interval to 0 (disabling PLPMTUD probing). rto_min and rto_max
->   return -EINVAL because 0 is below their lower bound.
-> - With CONFIG_INIT_STACK_NONE=3Dy, proc_sctp_do_auth() stores
->   uninitialized stack bytes into net->sctp.auth_enable and
->   sctp_sk(sk)->ep->auth_enable (leaking them on the next read), while
->   the other four handlers return -EINVAL or apply stack garbage if it
->   happens to fall in range.
->
-> Address all five handlers without introducing data races or stale
-> writebacks on ignored writes:
-> - Replace proc_sctp_do_rto_min() and proc_sctp_do_rto_max() with
->   proc_dointvec_minmax(), which validates against extra1/extra2 and
->   leaves the target unchanged on ignored writes.
-> - In proc_sctp_do_auth() and proc_sctp_do_udp_port(), return early on
->   reads (!write) and hold sctp_sysctl_mutex across new_value
->   initialization, proc_dointvec(), and the conditional WRITE_ONCE() and
->   control-socket update so concurrent writers cannot desynchronize
->   net->sctp.{auth_enable,udp_port} from net->sctp.ctl_sock.
-> - In proc_sctp_do_probe_interval(), return early on reads (!write),
->   initialize old_value and new_value via READ_ONCE(), and only update
->   the sysctl with WRITE_ONCE() when new_value !=3D old_value.
->
-> Converting other readers of these net->sctp fields outside sysctl.c to
-> READ_ONCE() is left for a separate change.
->
-> Discovered via Clang's -Wconditional-uninitialized on an x86_64
-> allyesconfig build; Gemini assisted with triaging the warning, drafting
-> the fix and commit message, and writing the QEMU test scripts. Without
-> this patch on an unmodified kernel booted in QEMU (built with
-> CONFIG_INIT_STACK_NONE=3Dy, no kernel modifications or error injection), =
-a
-> zero-length write:
->
->   fd =3D os.open("/proc/sys/net/sctp/auth_enable", os.O_WRONLY)
->   os.write(fd, b"")
->
-> corrupted auth_enable from 0 to -29894, and the same zero-length write
-> or os.pwrite(fd, b"1\n", 1) returned -EINVAL on rto_min, rto_max,
-> udp_port, and plpmtud_probe_interval.
->
-> Build-tested with LLVM=3D1 W=3D1 (-Werror) and -Wconditional-uninitialize=
-d.
-> Runtime-tested in QEMU with CONFIG_INIT_STACK_NONE=3Dy,
-> CONFIG_KCSAN_STRICT=3Dy, and CONFIG_PROVE_LOCKING=3Dy: all five sysctls
-> preserve their values across zero-length and non-zero-offset writes,
-> reject out-of-range and negative inputs, and pass concurrent
-> read/write/ignored-write stress (including multi-writer contention on
-> sctp_sysctl_mutex across auth_enable and udp_port) with no KCSAN or
-> lockdep reports in SCTP. Also ran tools/testing/selftests/net/sctp_vrf.sh
-> (all 24 IPv4 and IPv6 tests passed).
->
-> Fixes: 4f3fdf3bc59c ("sctp: add check rto_min and rto_max in sysctl")
-> Fixes: b14878ccb7fa ("net: sctp: cache auth_enable per endpoint")
-> Fixes: 046c052b475e ("sctp: enable udp tunneling socks")
-> Fixes: d1e462a7a5f3 ("sctp: add probe_interval in sysctl and sock/asoc/tr=
-ansport")
-> Signed-off-by: Ian Rogers <irogers@google.com>
+> phydev should not make a difference here. If pause autoneg is off, you
+> always configure the MAC with the forced setting.
 
-Acked-by: Xin Long <lucien.xin@gmail.com>
+When pause autoneg is off it always calls ftgmac100_config_pause(priv)
+regardless of phydev. The phydev check is only there so the
+!phydev && aneg_pause case still configures the MAC directly (since
+there is no PHY to negotiate or call adjust_link), though !phydev should
+really reject autoneg=1 with -EINVAL instead (which the phylink
+conversion below does for the no-PHY/NC-SI path).
+
+> Everybody gets pause wrong, which is why phylink made it much
+> simpler. If you are having fun hacking on this driver, you could
+> convert it to phylink.
+
+One step ahead of you :) I posted an RFC conversion to phylink (along
+with locking, page_pool, and 64-bit stats) for net-next here:
+https://lore.kernel.org/netdev/20261220083900.1-1-william@wkennington.com/
+
+That eliminates ftgmac100_adjust_link() and delegates PHY/fixed-link
+pause negotiation to phylink (leaving only direct MAC FCR control for
+use-ncsi). I also have a v2 of that RFC lined up to add
+ETHTOOL_LINK_MODE_Asym_Pause_BIT on use-ncsi and rebase cleanly on top
+of this patch once net-next reopens.
