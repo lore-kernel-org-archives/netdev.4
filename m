@@ -1,130 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797729656;
-	b=YOJSME/VXHXxsmiZt9Bd350xRaMEJVbJ5fiXo4Z+ZvvA85QqoDsXQU0sgIEhILGwR/fQ
-	 Jc2ZSABoS4KSod4186C94XQWN6fLJVNC6r2SU2nbczmriNbeA+zlJ0wxvWVn1Tmxe/O+w
-	 seolmoKYjhXStLknGC+vGJg+EyCgz9lWCDRsXbVIcaO3QpgTi/Wh4V3L+zPXnjuPZruRV
-	 wsYQMgrUIXlzK17Q2ZypULG2PJ4LiM00R7jBKbWVXpuq9oxXD621ndfJ7ZQ8Qp/V5ttzr
-	 pAkLJVd1VEH6QqIrliDxF+kkcenP/YVymWTp/lxhIny231zNIxZel0eVbjxV4wgyKLA==
+	t=1797730819;
+	b=gmbSzBNrm1eEf2kpw3KTTBKC3kPAeXqYoCVH06fDDo6+O+bYyN22eLt4C5O0SrMEBvhH
+	 tus4uyZxtzfHRzndDnXykQ2zLnVVteJoq3HVDgyyFXoGs51RoY5ZFtmmgW2judkHwlmki
+	 aSFXJNihaVqk6I+xGnEtdI2lEk3g6cRyQfiZ6a7BoYaPjM5W7AyXxcF6ehNpvVvj8Npmu
+	 Fs/9y/uOY7FE4TwK28JmrtfPBkz9jAGZ6Q87Mj/hWGlvslGxtpgF4vpkLD8qR+4799UMs
+	 VYv+b5TKZp3EjwbKQ2Pii2KUGLSpJSaBtOEkEadGtw5uqdMtElXTkkI31hlfcJE6XNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797729656;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=mE9g4M26Isa5YutaxSQkEODAzqTaSbX8uBw8Lt4R9us=;
-	b=jXAMW9uTNhRVsaXRgeOZqTnQ3CWDS3R0K4WX3SYiNvb1N2XiBJYMNigZDvrE3tMt4kYK
-	 2RBLfHzxMbEwxrUaT9BWE2PG/n1VvO50B9WfgsOtKfIV2NONNqeNxQi1lu8OcIztfqXR4
-	 oDgD9cq6ZkyfoX70k8Ec0SiEIpH0lVn8GtMlTJ/gUbNyXU+LiQANXYRWD7IhXVZSGUR+N
-	 9bK+isYBp/VtE26Cm2rq5lBqYchtSrCshmIvozFnYMS+BmpJZpmd9b0ZK7REKEpRAT7Vf
-	 3iMaEPd7poQVJtAlKBmEIV29I6s6RXcRDgT6h02Pj/B2Gb+DwmAShvr3ZeFS/xL4VBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797730819;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=e4pbTyWSc6eD8zvUHxustvjx//XrCOa+QB2R0K7UgXg=;
+	b=L01qx1t8lCa/IwlBav7hlJ20z7m2CA45xnENvsq6iZiZkNYEprG2zXHRLwAPFbUFB9IE
+	 Eppxvyl6d1dlhib2I8khL70zby0j55q+sAggQ8lulCys0YKI4TKWZJaut2qt6F3TtBD9l
+	 Qehp/PpEnSGHrdW6aNCOH+Awla3mIh57IMb9kuzoGtq0AN5ShRK9giokav6rp8A8TULtC
+	 fW24n0+yoMKQ1Q+mMVIgsjhDRcei5OfOZLNH3uP9Or/zQn0FbCHDyEWnzIj9jnJfX++zR
+	 WkcMO1JfK74RzM4huks8bk8FRiY72YDp8ooNYZHF4oNKvQNg5blEVAw+OfAToeJfcrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yClhuOhA;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DD4gvJY5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99337606A333
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 01:20:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99337606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6463D606A32F
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 01:40:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yClhuOhA
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38aa3c6e5fcso713001eec.1
-        for <netdev@vger.kernel.org>; Sat, 19 Dec 2026 17:20:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797729656; x=1798334456; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mE9g4M26Isa5YutaxSQkEODAzqTaSbX8uBw8Lt4R9us=;
-        b=yClhuOhAhySGpi465RLMAoQHWoBxrmYRVaVFAO/FlGG7ia42Fs3kNcFq8znQ0D5jJQ
-         yc0B6kQVKCOoEqpNDsanfk59634yK8PJEmpugROs5l2CkL1PHgMBQEqrddZBR/bjEbXT
-         PUdecNprD0b0FQMRObG0LKWVcJ+OSK2HVx0Ut3EF4Cyf5FFolYHtTbilROUf81yhd8gE
-         9I4YUVB9RRsZlMtBG9PbekjAR+2Dnd91UYsae8zv+c9t/s5mVFX0/Vs0AD84MD+JyvaP
-         I2dT3t8zAe2NhwNPZCkHQNAYFkMgcXL+vgA/o2fp4q76MK5jKynIaCcueYt6Ib5pve+J
-         QfNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797729656; x=1798334456;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mE9g4M26Isa5YutaxSQkEODAzqTaSbX8uBw8Lt4R9us=;
-        b=jD1eCMCxYA+nyGgERYZGbczoPPEKdJbH9zw2/YuB1jag4nWRheCzQOPalYNB1WRMCV
-         GISDY4/EC8lhVoDAVA2MKdXXjzqIQT6esK7djalAURwYhjV7/urivoYeTyYtM73IeBT0
-         +K26rxWhFJOsyy/MDF7B9/EV2Jyj6EfmDhXFFtKU3ggoEUhN2n1j+8E/FDNLtu4t/PCA
-         DjSc2ssR1cBvn4g2C2Lp59aZa/CfAmvLcPSK21Nk2e2PolqNyc6xRNXNhGSj/X1u/mMp
-         DNYWmrixro2XlR08Sb3tiuh+gftBhINxBqMBt7vTdMlsTK0X5Qpexq/SfqjQxyyk1oOr
-         W8ww==
-X-Forwarded-Encrypted: i=1; AL+hErGNkLISPAjSs6BtMkLBGH7c7MUzq267t8tZuh0pgUU1si3NCcFf00DjzZLwsRoGkx4fY/ubEU0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+zoi5v5lu+H253/BA1n3HCGUmoU8uOC3FFJjGwawuV5mMtDfu
-	6XLMEmXC2f79thf75r9dJ6suEV7bKGGSPDCeFEinVZ6DYIuO3xca+orf
-X-Gm-Gg: AZFdTZcTwUqlEDEl/jzbDsDbzYLX4Yc24MjPjdcIYgHkyNv7D6Ojl+KImqqFgkVnuq0
-	j2dLgTPbecw763KJCILObyqIxwa6FVCgyb6DUu7LflwcG/6g6RxBIoa+ptL1ES6CJZnheyypN6N
-	2jeB3lhU0yXf34itkBJxN6oDU4eYzvLQTjRoGl1pPxfj9ABlZnBmlyWhVdmZAv4It5+eK5Rxn8a
-	Ysd6BaJokuN2MYbbFQa660MfJLeRpJnX0meBsXOaetJxToELfOb06Tuyvf+BOARkAUWKjWaag57
-	fVTlM3alwVR7LCLpMQhuzVli0npk5UYtp1Gr6uU3qd8iYs4XO8u9d4eQxL5rwSfpmeYpN8VfuK9
-	DXvIfIUEefVIrPkBu0YDlYsVA/ixPKimakwB+GAKQQTP76JsIeol/jcHbm7Q/h0sBsQNJ8kDiwj
-	hE+boAHGqsDNwOk7Tq30NMWE7+OzjV1ZpCpNYc8fC39ZGVbxstO1o0ygMxe0MGXhA5Z6hKeFIGB
-	jwg/Z/5adByUcTNMOkIQUN/M+5lFgsrKEudRMeN47E3HVwFoLhJKqmOQMgBEkU3SxQS+t4iGyOC
-	YF2NewnUQIc/2EgGfmF2uPvRvpdlPpU4DnftCwkV+zBPCcnUp+wFZkaG6NdWn61kE/s0ER9vZ83
-	pgy+ZiZVfXCCm
-X-Received: by 2002:a05:7300:7488:b0:386:b351:d5eb with SMTP id 5a478bee46e88-38a9a38e586mr4970442eec.7.1797729655685;
-        Sat, 19 Dec 2026 17:20:55 -0800 (PST)
-Received: from d4082dd914b5.tail196be.ts.net (vldb.skku.ac.kr. [115.145.173.180])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a30030bsm11042697eec.9.2026.12.19.17.20.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 17:20:55 -0800 (PST)
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Ilya Maximets <i.maximets@ovn.org>,
-	Jiri Benc <jbenc@redhat.com>,
-	Edward Cree <ecree@solarflare.com>,
-	Edward Cree <ecree.xilinx@gmail.com>,
-	Jesse Gross <jesse@kernel.org>,
-	Julius Bairaktaris <julius@bairaktaris.de>,
-	Hangbin Liu <hangbin.liu@linux.dev>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	David Lebrun <david.lebrun@uclouvain.be>,
-	Alexander Aring <alex.aring@gmail.com>,
-	Nick Hudson <nhudson@akamai.com>,
-	Max Tottenham <mtottenh@akamai.com>,
-	Anna Glasgall <aglasgal@akamai.com>,
-	Mathieu Xhonneux <m.xhonneux@gmail.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	ipsec@lists.linux.dev
-Subject: [PATCH net v4 6/6] xfrm: clear encapsulation metadata after tunnel mode decapsulation
-Date: Sun, 20 Dec 2026 10:20:04 +0900
-Message-ID: <13178b0db26fe5b8c0dada9baadbfe320f0c0c00.1797722463.git.kyuwoncho18@gmail.com>
-In-Reply-To: <cover.1797722463.git.kyuwoncho18@gmail.com>
-References: <cover.1797722463.git.kyuwoncho18@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DD4gvJY5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 014BD1F000D9;
+	Sun, 20 Dec 2026 01:40:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797730819;
+	bh=e4pbTyWSc6eD8zvUHxustvjx//XrCOa+QB2R0K7UgXg=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=DD4gvJY56j3YTq7xcBinvUjbIowXu1WIF9ILCETOVlY3aji51mZ/F0Ih+kmPGqSd+
+	 HVhCkwoIv6fhxwoOQO9U8llpnjKvrAAR/91pbZoG4pJwNshVabj4v8onIAIGMVQJeU
+	 XZ8zyFSqCE1mziKusCE0P49zgsBLRNvoq6gwgOvwGDd+gmj1iFS3tNUYXDr8rTUhhL
+	 EVH0msdUyqzu70d26kUeGpVIgdoBIG1+1xZdsGOCiiYee6U9SdalOfU9uKbzdd0JDl
+	 HlNqCywafu7wDaF9T1JIJ7H0PtQZLlcc0zNQTaOTTQT0l7sSTWQ0RTS1ezn0tfVhUD
+	 ZmvtLrbKOJpgw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9C6D39D5FDB;
+	Sun, 20 Dec 2026 01:40:18 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -135,42 +54,42 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] tcp: restore IPv6 operations when reconnecting a
+ reused
+ dual-stack socket
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179773081750.2565756.9705810014859971395.git-patchwork-notify@kernel.org>
+Date: Sun, 20 Dec 2026 01:40:17 +0000
+References: <20261216155002.361760-1-edumazet@kernel.org>
+In-Reply-To: <20261216155002.361760-1-edumazet@kernel.org>
+To: Eric Dumazet <edumazet@kernel.org>
+Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, kuniyu@google.com, ncardwell@google.com,
+ horms@kernel.org, netdev@vger.kernel.org, manas@hacktron.ai
 
-xfrm_input() removes the outer header of a tunnel mode state and
-re-injects the inner packet through gro_cells, but leaves the
-encapsulation state of the skb alone.  A nested IPIP packet received
-through the IPIP states that IPcomp tunnel mode creates (via
-xfrm_tunnel_rcv()) keeps the inner protocol and the inner header record
-of the sender's tunnel transmit.  After the second layer is removed,
-inner_network_header precedes skb->data.  An MPLS push then keeps the
-stale offset because inner_protocol is set, and OVS fragmentation uses
-it as a negative length.  ESP and IPv6 tunnel mode states leave the
-same state behind.
+Hello:
 
-Clear it with skb_clear_encap() before the decapsulated packet is
-re-injected.  Every mode that removes an outer header (tunnel, BEET and
-IP-TFS) ends there.
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-Fixes: 48d2ab609b6b ("net: mpls: Fixups for GSO")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/netdev/179752402947.3147.14305599023090182482@kernel.org/
-Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
----
- net/xfrm/xfrm_input.c | 1 +
- 1 file changed, 1 insertion(+)
+On Wed, 16 Dec 2026 16:50:02 +0100 you wrote:
+> When a dual-stack AF_INET6 socket connects to an IPv4-mapped address,
+> tcp_v6_connect() switches it to the mapped operations:
+> 
+> 	WRITE_ONCE(icsk->icsk_af_ops, &ipv6_mapped);
+> 	sk->sk_backlog_rcv = tcp_v4_do_rcv;
+> 	tp->af_specific = &tcp_sock_ipv6_mapped_specific;
+> 
+> [...]
 
-diff --git a/net/xfrm/xfrm_input.c b/net/xfrm/xfrm_input.c
-index 5ed87d51392a..1e7c3a52ac8a 100644
---- a/net/xfrm/xfrm_input.c
-+++ b/net/xfrm/xfrm_input.c
-@@ -747,6 +747,7 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
- 			sp->olen = 0;
- 		if (skb_valid_dst(skb))
- 			skb_dst_drop(skb);
-+		skb_clear_encap(skb);
- 		if (async)
- 			dev_put(dev);
- 		gro_cells_receive(&gro_cells, skb);
+Here is the summary with links:
+  - [net] tcp: restore IPv6 operations when reconnecting a reused dual-stack socket
+    https://git.kernel.org/netdev/net/c/a970e67a3d50
+
+You are awesome, thank you!
 -- 
-2.43.0
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
