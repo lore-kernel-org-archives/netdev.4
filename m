@@ -1,107 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797759466;
-	b=w8sujmoG93ipVfkEaenFzWlj8DbgqAI34EwG2U0vNxEnYZjtyelfqYC+1F/aYHzrkB8O
-	 NWWeG+4vPIpWdg2QPcW59TvRpcOtnFFLC4Jg94f144NJo8yAKEf9anif+Wf1FPFTdIHvL
-	 YWuQGy9+/KT2uzBCUP58e5lsJL0mERGVexEdNvudUNzATsBP9Ijc2MGCCJoYbZ/+X4365
-	 hq2aDT1xmUgGlD9M6O3PWBoLFOCQzo09uv+/Vdx0pZf6ouvTIYk5/SI1WVTVQ+1NEMXGJ
-	 fgdfqkKfhooVFFBVds1N3dEk5/Lzb4soOWOTPr2XrlFwHwQIUz41hCGRmiGEd8wcVNw==
+	t=1797760591;
+	b=45hbfIn2dIdupqKEpCo2vqoHmxBcvRzLYVcgitGadJ3eL1eeV5Ck8TGfoWofpAAJbWJL
+	 aq0D7ytPMwol07/XfUKMekis1hnRL5JPscwXG4owLmk0oenKl3L6mLKeMZ+FGjAYEqk5g
+	 DPAMk+FsNDHc2qvqqmT4vMh3UQp716doFI9mBZPpXlqlTEK87chmkftkds4+2LMnd/FS1
+	 uzNCDvFaqs43HoWj0BxXIc+XIEOdQqlYGpVqWvk5NdaZ4DSt9JBu8atJd78fyX/9usDfc
+	 JOYAqhi9Fksck1Rco0ojJIyEG+Wl8fxXa26EwhjBIdi6+5ySTsbnd5AeZELvZmObF6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797759466;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+Rj35cHHDYg3ZMxD3yH6LsUXuuT1Yvj+qTpNKE6dFII=;
-	b=zjeSJ1ns/DJccoO5FQf5d6erGNxlQ5CLVaAp9YKaM7qjvCJGrBB2od1ROORMcFk4lS0E
-	 FueYbErUcWpglHP+IBwH6XYqDuOl6RiP4IMTDcIKN/uBYB4BySRbH5GyQseQlaSM04c/Z
-	 8EiE52NmFfqYast9SbKH524iUB+xiPztGbj5ZgwHYoGScqDPyyy6LPLGbO1qKk0KRSaNh
-	 yOcVAJX29iSJ8i7au5LQeumTCc9XgkQf8L5En8UG+lDZDDfjzGPr8zcnVxqL1gv11ZAOo
-	 UYEU3o63RfnvSrFQ2xTFDkbfc198Aio0T4sHJnTX67DPzpeiBdHnp6DLCEHmLQ4XT6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797760591;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
+	 Content-Type;
+	bh=8QTU3FpC9uJmZf7Ix6QyjIQvRhG5gGBYixWBIFGjE1A=;
+	b=TSyfggRVlNgcKdXffnBvrT9bIjs/CcM5ekST4Bg3/e7AYxh8aLwb7GW0J0mULEI1Gvwc
+	 PjusqJwEkSNMuYYYSY77YCPxgLObPlpGKWBePIHNTwNTdX7/kSbd27mpjWxcR5Ke5z4eG
+	 KrT7tHRprUZykGqkbWlVbCv+aGBWagyy6lIIE/CoAIIWdHGNmuCNev2YqvaIjvuPDFJbQ
+	 VdNsHSQwHVW6rUMxanlvnDHU55qZ3xO022niA3FutOn8NDsPSmvNVTUP2G/ewOIPxyFFj
+	 QUyCu83B/xJd7IQNCJdwMUx5gtIkP6E5ehyaquv+Abgl5pXqaYa8Hho8iNxcR2hQpag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f8whlQCV;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bWXtSveq;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=JbAkW3IR;
+	arc=none smtp.remote-ip=209.85.216.98
+Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49AE3606A31A
-	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 09:37:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49AE3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22DE2606A31A
+	for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 09:56:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22DE2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f8whlQCV;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bWXtSveq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797759465;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+Rj35cHHDYg3ZMxD3yH6LsUXuuT1Yvj+qTpNKE6dFII=;
-	b=f8whlQCVeQ1FC5VzYPFzQ0dXJYD88PjkO5bL5KAttK8vaFiR7Zk3FmiT3YDZsaiWZ5v2zp
-	74k9uV8RbsfKes3M+OMwac7TiY4haZcYLoLZzwyWsmxdUdzRf44jXNelVVxrMu6q5nP6Jh
-	aMTqSMVAlN8r0j5VkN5F20vFJjKOkGQ=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-608-vZpUuNXtO869lFYTd_5bRA-1; Sun, 20 Dec 2026 09:37:43 +0000
-X-MC-Unique: vZpUuNXtO869lFYTd_5bRA-1
-X-Mimecast-MFC-AGG-ID: vZpUuNXtO869lFYTd_5bRA_1797759462
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4efc287d1d4so63070f8f.1
-        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 01:37:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797759462; x=1798364262; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+Rj35cHHDYg3ZMxD3yH6LsUXuuT1Yvj+qTpNKE6dFII=;
-        b=bWXtSveq/iHPtrWQoDQcVQ2w1B5+9EXd5IOlZJUh62lydaCbtRirIZRHlcP4QAY/7t
-         NAzfe5/B3s3SrphBq0E52L5kvJ2PRbyC+ttdfATrRcsSYySKn8c7IRKxM83+uRefbk90
-         2EfVX3VX4t45oY+jwCPgjB4aV06pvBzgyZkbyfKQYZVmlg02ZnGttqUkJT3dbLft53Gm
-         mEjY92U9n4a5+TPp8N48eKKSECxNM2Bj/pMa7lZrQ2uDndtARPX0beWjBgtkPAKXyyBh
-         y6u9sh43iv7W71DQGu3Mr8WoYAHjcI4EnoS3bvRqbVQmS9B1tCDPxlh/r+De/doW5ZvN
-         CkOw==
+	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=JbAkW3IR
+Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso1685894a91.1
+        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 01:56:30 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797759462; x=1798364262;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+Rj35cHHDYg3ZMxD3yH6LsUXuuT1Yvj+qTpNKE6dFII=;
-        b=VXa6BWbS+p/3RBV4Rxap++hYQvUvWT5QdcUSGgESCgLazvjA1i8RVUBsn3X2pf1FOC
-         RYMpMD9sM8q2Ipacjjmd1ezpl1sod4A/mVcoZBgqLkI1qLV0VIdjWqCX8R55rOEz1ODP
-         MlIMn6EmAdPDbHiB0JV+dp3zVqhK0cUBjjZkoTHhyne3EOZRG0pU3OVx5qsydc9h/C6f
-         1ysVRCKucnnV11jnWGDxnHjMU7RuQocD55xsB4re16SzV0F8JIaA6lhybnhEaPQontYL
-         mP4pxOdVXkLofQQE52RSGOoWOyD32hFceQUFtz5u2leOIyQ3aYWVYMjcuhjVWwtBk6RF
-         T6hA==
-X-Gm-Message-State: AB4q+uF+o1y7TJOLeHGt0MmAu9WF/VEMq2TAyj8c/TDqlVdFrthdjfmH
-	MIyOtTBKH0VghVftR0p+PREc87HuhQnGiWUPTAg2iwNeGo14pbM/y4AQCTltqDCGYGVy2lmRDYf
-	shuLRgRafqX1metlYMfWA+93rxagmjBJiHHSViGt/F0Hbz1Laf9gpYTxs2g==
-X-Gm-Gg: AZFdTZc+w9P5utDD60aZ7v/BfSy+EVCppY6ad1PaUniFZyNI6kNm8O2bkrXmA536m9G
-	jG5YdoRKyrFxPBZfNWggnxOu+I8F3YIFBR1voxzzxufIBWzBqpJXZXF6h1vVUS9Y6XtxyX17JWs
-	FPhNgD5JY5I7FBTr21jmabxQ3DExv+7lpfQ9LkAQiOkgA51Lyis3AhzXROyZHHb9GJyh3Vin/P9
-	FPZpYYdorpL37U2jz/zkfWuIsZgCIVTCCdp6JCYLT+p5cJDPh45/5SYfbtIoJ9lidoCy/HIi3Ua
-	/qF/82BTvACi+keWs6pEx80RyKq1R5szshCaDhDO/OJzBP6ZrnQFCadmJvjCZr8bFjsKHRH8mX3
-	VUxIfNuKqK4+6DaY158FKWzUi7GYuQQrkfaE7SA7KttYc5ulk7rShelwCP+8KT8+E00f/PlNjjc
-	CdkeyfM/EuhnvsHsFsUN31+HXjjk/FeL11kXgFaoWIDdisCosZZ9g7Juk=
-X-Received: by 2002:a05:600c:4ecc:b0:4bc:36a1:e30e with SMTP id 5b1f17b1804b1-4bdb28b8133mr71105035e9.31.1797759462067;
-        Sun, 20 Dec 2026 01:37:42 -0800 (PST)
-X-Received: by 2002:a05:600c:4ecc:b0:4bc:36a1:e30e with SMTP id 5b1f17b1804b1-4bdb28b8133mr71104775e9.31.1797759461637;
-        Sun, 20 Dec 2026 01:37:41 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3704aaasm201864575e9.1.2026.12.20.01.37.40
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 01:37:41 -0800 (PST)
-Message-ID: <75f3e05e-048d-4d13-bcd3-cc2e0c9d52ef@redhat.com>
-Date: Sun, 20 Dec 2026 10:37:40 +0100
+        d=1e100.net; s=20260707; t=1797760590; x=1798365390;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8QTU3FpC9uJmZf7Ix6QyjIQvRhG5gGBYixWBIFGjE1A=;
+        b=p0WEolxuJ8cyo41+7zZKElrKzOdIGrXEqc5DXeo2ctWmZuNOd8MTpvGxQeE7rl7xNf
+         JVCjqx3DpjuJLpvLGB+lzuhsXenHtOnL4+Fd6WWEJDaUV0sMjlgAqdFAUZTrYyst1U9s
+         +bO7QJcct3nAE1EZaPbOkWiWHTnGlZeY4EVGxwoSk0UNEzxfzhieYvLjWUK6zHNUZTjC
+         hYq5M/hzU7yjq8gh6T4XUxlA7qDLYbw+bmJCOw2G/CNpoMXfBPuVEzvOD4+109W2YLV4
+         nOX2+sVj37zc19loTHIb5JckE7KGPDkWmP866Z+zK4E/dGDwpUA5rioRl2b0QHRN1FDh
+         IZoA==
+X-Forwarded-Encrypted: i=1; AL+hErGdF+iNxKGbpvAjh0HckFiyiMISKETm01LO4h+yiQ4IytU1gmcWTz6fcG95ChH9kAJG6oa4s+o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4GJR1N9kgi2EytWHOG77iFCYcf8iE7uW99iwaqK+rZXiZaOtP
+	KCiuku2LD7TKe8ouDIWtUhFIi0D55aKuJObTxzrpScTDYKzpa8/9iy3y3LjsZ5nqOzFqheUsPf5
+	Mys/UTeqdkvS9JFdVOTGbI2C3/bmukZHxTPnWwQerULVjllTTERG5RM3zAujT+zscsFc4yMgbkr
+	rB/qXVw4KQ7V5zsz6hruB+SGhNac0fWJDba+Q/u3icdd27QSu75MnQ7cgPwZhxxk4hnUEqnfSu7
+	2kn7T2uHMk=
+X-Gm-Gg: AZFdTZcCJOlg3oMul+ekr2tdapxOA1s1kwilZNxDlcGZWqhf1WkrWc2X0GLnOlmxUIC
+	0G4wegCq3xeNMJdU0HOgpM5J65FwNdGjUI4jHVSAw9p0K3lxFR5G/6YYT4fd+U3pR1PvXDdHAsF
+	YKWbtT2KBs+VUuyuVxZKPzzXSEq0HFFgKZU8rLXK26dSOjIp99+WkahmhSmh73Lrt2+RKBstNAD
+	dGDTmV71WL8FVJTxfks31OoGOCazHKNyoIHO+qj1VebYxYohEzEqnHiNz2u/tc70/jyY26cu92R
+	+g6dXp7bFDE3Q17A2mpLTf34Z0z3FReSuYBI9Quh/QbSdtwmEB+NqRGmWj1Haeb0ONgn7FLVcx7
+	FNeZqeUzbVO5v+O7FI57Rg1YtmjPh4Dzxqv2uAo0++G1mLRxPwvyx3FpV+OW+iZRVGL30j4C+ud
+	Y62VV+XmhvgPWe/E1eX88KbyGwvzDrs0qGijvlDwp2eZBcLMdc
+X-Received: by 2002:a17:90b:1846:b0:3b9:740e:bef5 with SMTP id 98e67ed59e1d1-3b9b6969662mr2974751a91.49.1797760590281;
+        Sun, 20 Dec 2026 01:56:30 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9c9340f6bsm1820243a91.3.2026.12.20.01.56.29
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 20 Dec 2026 01:56:30 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c55f07466aaso318051666b.1
+        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 01:56:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797760588; x=1798365388; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8QTU3FpC9uJmZf7Ix6QyjIQvRhG5gGBYixWBIFGjE1A=;
+        b=JbAkW3IRZzMh3FB01i2d2slkmqt1pBrn6uPeazvDL+Fv8mJyPP8X6HVdKzC6tJCsAt
+         gM9E+OS3b/eo8LXsMRWUuvwBhPxunY78j9ChjVfoi88ORdlXAVExhhyGeI8B2TKWhaKq
+         vJQ8aC92fsqYPoosxPvbZIrRL/va3Rma+J7j4=
+X-Forwarded-Encrypted: i=1; AL+hErEo5IZIafr13hDGWXCMgbS20BaJ8+hKwKIaDZzh+iQ774JelXBE6lGdD4lkwMYsbGSNCrZ54Nc=@vger.kernel.org
+X-Received: by 2002:a05:6402:3993:b0:6c5:93f7:417 with SMTP id 4fb4d7f45d1cf-6ce63e9cf4amr1631463a12.9.1797760588388;
+        Sun, 20 Dec 2026 01:56:28 -0800 (PST)
+X-Received: by 2002:a05:6402:3993:b0:6c5:93f7:417 with SMTP id
+ 4fb4d7f45d1cf-6ce63e9cf4amr1631454a12.9.1797760588019; Sun, 20 Dec 2026
+ 01:56:28 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,81 +98,156 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 7/8] xsk: put cq_prod_lock of xsk_buff_pool on
- its own cacheline
-To: Jason Xing <kerneljasonxing@gmail.com>, willemb@google.com,
- magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, sdf@fomichev.me,
- bjorn@kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- horms@kernel.org
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org
-References: <20261218021645.7963-1-kerneljasonxing@gmail.com>
- <20261218021645.7963-8-kerneljasonxing@gmail.com>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <20261218021645.7963-8-kerneljasonxing@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+References: <20261218041645.3889945-3-michael.chan@broadcom.com> <179772804547.3147.11437970599290962434@kernel.org>
+In-Reply-To: <179772804547.3147.11437970599290962434@kernel.org>
+From: Michael Chan <michael.chan@broadcom.com>
+Date: Sun, 20 Dec 2026 01:56:16 -0800
+X-Gm-Features: Aa3M54qepLd4gveFqeX01_0boBX039iDwXdR4R3MeCRD83iPxvzor66_QZ4kFUU
+Message-ID: <CACKFLik7XRVD+egq87g9n1kGCtzM3u1YH=1m4bhujr_b4WzY8g@mail.gmail.com>
+Subject: Re: [PATCH net-next v8 02/13] bnxt_en: Clear bp->total_irqs when
+ disabling IRQs
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, netdev@vger.kernel.org, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch, 
+	pavan.chebbi@broadcom.com, andrew.gospodarek@broadcom.com
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
+	boundary="000000000000481d4e06630dc133"
 
-On 12/18/26 03:16, Jason Xing wrote:
-> In copy mode the skb destructor takes cq_prod_lock for every completed
-> packet.  Which CPU runs it is up to the driver: drivers that
-> skb_orphan() in ndo_start_xmit(), such as tun, loopback and virtio_net
-> without napi_tx, run it right in the sendmsg() thread; virtio_net with
-> napi_tx runs it from the sq NAPI or from virtnet_poll_cleantx() in the
-> rq NAPI; veth runs it when the peer consumes the skb, in a softirq
-> scheduled on the sending CPU. In none of these cases is it tied to
-> the Rx softirq of the bound queue.
-> 
-> The Rx softirq takes rx_lock and updates the free list for every
-> received packet, so the two must not share a line.  Nor can
-> cq_prod_lock join the zero-copy NAPI writers, next to
-> cached_tx_need_wakeup which sendmsg() reads on every call.
-> 
-> Give it a ____cacheline_aligned_in_smp line of its own.  It is not
-> made a group: there is nothing to group it with and no size to assert.
-> 
-> Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
-> Acked-by: Magnus Karlsson <magnus.karlsson@intel.com>
-> Reviewed-by: Björn Töpel <bjorn@kernel.org>
-> ---
->   include/net/xsk_buff_pool.h | 11 ++++++-----
->   1 file changed, 6 insertions(+), 5 deletions(-)
-> 
-> diff --git a/include/net/xsk_buff_pool.h b/include/net/xsk_buff_pool.h
-> index e393ec631bb8..b176bafb0be0 100644
-> --- a/include/net/xsk_buff_pool.h
-> +++ b/include/net/xsk_buff_pool.h
-> @@ -100,6 +100,12 @@ struct xsk_buff_pool {
->   	u8 cached_tx_need_wakeup;
->   	__cacheline_group_end_aligned(xsk_pool_write_txrx);
->   
-> +	/* Mutual exclusion of the completion ring in the SKB mode.
-> +	 * Protect: NAPI TX thread and sendmsg error paths in the SKB
-> +	 * destructor callback.
-> +	 */
-> +	spinlock_t cq_prod_lock ____cacheline_aligned_in_smp;
+--000000000000481d4e06630dc133
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-This should be basically __cacheline_group_begin_aligned(xsk_pool_write_tx),
-right?
+On Sat, Dec 19, 2026 at 4:54=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wro=
+te:
 
-So the current layout is:
+> [Severity: Medium]
+> When bp->irq_tbl is NULL this branch skips bnxt_ulp_irq_stop() but still
+> sets irq_cleared. Later in bnxt_reserve_rings() the restart runs
+> unconditionally:
+>
+>         if (irq_cleared) {
+>                 if (!rc)
+>                         rc =3D bnxt_init_int_mode(bp);
+>                 bnxt_ulp_irq_restart(bp, rc);
+>         }
+>
+> Can this restart the RDMA IRQs on a device that has just been marked
+> fatally detached after a firmware reset?
+>
 
-	__cacheline_group_begin_aligned(xsk_pool_write_rxtx)
-	__cacheline_group_begin_aligned(xsk_pool_write_tx)
-	__cacheline_group_begin_aligned(xsk_pool_write_rx)
+Yes, this is a valid issue.  The old code avoided this restart only by
+accident if the stale bp->total_irqs happened to match the new IRQ
+count.  When it did not match, static MSI-X would do the same restart
+and dynamic MSI-X would hit the NULL irq_tbl (now fixed by this
+patch).
 
-Note that an alternative alignment could be:
+The effect is temporary though.  bnxt_open() will queue
+BNXT_RESTART_ULP_SP_EVENT and everything will be rebuilt properly
+later.
 
-	__cacheline_group_begin_aligned(xsk_pool_write_tx)
-	__cacheline_group_begin(xsk_pool_write_rxtx)
-	__cacheline_group_begin(xsk_pool_write_rx)
+If possible, I'd like to defer this one too.
 
-have you experimented with that? could give better perf if
-the distance between xsk_pool_write_tx and xsk_pool_write_rx is
-more than one cacheline (not to be enforcement with alignment, but
-possibly checked at build time, or with padding between
-xsk_pool_write_tx and xsk_pool_write_rxtx.
+--000000000000481d4e06630dc133
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Description: S/MIME Cryptographic Signature
 
-/P
-
+MIIVWQYJKoZIhvcNAQcCoIIVSjCCFUYCAQExDzANBglghkgBZQMEAgEFADALBgkqhkiG9w0BBwGg
+ghLGMIIGqDCCBJCgAwIBAgIQfofDCS7XZu8vIeKo0KeY9DANBgkqhkiG9w0BAQwFADBMMSAwHgYD
+VQQLExdHbG9iYWxTaWduIFJvb3QgQ0EgLSBSNjETMBEGA1UEChMKR2xvYmFsU2lnbjETMBEGA1UE
+AxMKR2xvYmFsU2lnbjAeFw0yMzA0MTkwMzUzNTNaFw0yOTA0MTkwMDAwMDBaMFIxCzAJBgNVBAYT
+AkJFMRkwFwYDVQQKExBHbG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBS
+NiBTTUlNRSBDQSAyMDIzMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAwjAEbSkPcSyn
+26Zn9VtoE/xBvzYmNW29bW1pJZ7jrzKwPJm/GakCvy0IIgObMsx9bpFaq30X1kEJZnLUzuE1/hlc
+hatYqyORVBeHlv5V0QRSXY4faR0dCkIhXhoGknZ2O0bUJithcN1IsEADNizZ1AJIaWsWbQ4tYEYj
+ytEdvfkxz1WtX3SjtecZR+9wLJLt6HNa4sC//QKdjyfr/NhDCzYrdIzAssoXFnp4t+HcMyQTrj0r
+pD8KkPj96sy9axzegLbzte7wgTHbWBeJGp0sKg7BAu+G0Rk6teO1yPd75arbCvfY/NaRRQHk6tmG
+71gpLdB1ZhP9IcNYyeTKXIgfMh2tVK9DnXGaksYCyi6WisJa1Oa+poUroX2ESXO6o03lVxiA1xyf
+G8lUzpUNZonGVrUjhG5+MdY16/6b0uKejZCLbgu6HLPvIyqdTb9XqF4XWWKu+OMDs/rWyQ64v3mv
+Sa0te5Q5tchm4m9K0Pe9LlIKBk/gsgfaOHJDp4hYx4wocDr8DeCZe5d5wCFkxoGc1ckM8ZoMgpUc
+4pgkQE5ShxYMmKbPvNRPa5YFzbFtcFn5RMr1Mju8gt8J0c+dxYco2hi7dEW391KKxGhv7MJBcc+0
+x3FFTnmhU+5t6+CnkKMlrmzyaoeVryRTvOiH4FnTNHtVKUYDsCM0CLDdMNgoxgkCAwEAAaOCAX4w
+ggF6MA4GA1UdDwEB/wQEAwIBhjBMBgNVHSUERTBDBggrBgEFBQcDAgYIKwYBBQUHAwQGCisGAQQB
+gjcUAgIGCisGAQQBgjcKAwwGCisGAQQBgjcKAwQGCSsGAQQBgjcVBjASBgNVHRMBAf8ECDAGAQH/
+AgEAMB0GA1UdDgQWBBQAKTaeXHq6D68tUC3boCOFGLCgkjAfBgNVHSMEGDAWgBSubAWjkxPioufi
+1xzWx/B/yGdToDB7BggrBgEFBQcBAQRvMG0wLgYIKwYBBQUHMAGGImh0dHA6Ly9vY3NwMi5nbG9i
+YWxzaWduLmNvbS9yb290cjYwOwYIKwYBBQUHMAKGL2h0dHA6Ly9zZWN1cmUuZ2xvYmFsc2lnbi5j
+b20vY2FjZXJ0L3Jvb3QtcjYuY3J0MDYGA1UdHwQvMC0wK6ApoCeGJWh0dHA6Ly9jcmwuZ2xvYmFs
+c2lnbi5jb20vcm9vdC1yNi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUAA4IC
+AQCRkUdr1aIDRmkNI5jx5ggapGUThq0KcM2dzpMu314mJne8yKVXwzfKBtqbBjbUNMODnBkhvZcn
+bHUStur2/nt1tP3ee8KyNhYxzv4DkI0NbV93JChXipfsan7YjdfEk5vI2Fq+wpbGALyyWBgfy79Y
+IgbYWATB158tvEh5UO8kpGpjY95xv+070X3FYuGyeZyIvao26mN872FuxRxYhNLwGHIy38N9ASa1
+Q3BTNKSrHrZngadofHglG5W3TMFR11JOEOAUHhUgpbVVvgCYgGA6dSX0y5z7k3rXVyjFOs7KBSXr
+dJPKadpl4vqYphH7+P40nzBRcxJHrv5FeXlTrb+drjyXNjZSCmzfkOuCqPspBuJ7vab0/9oeNERg
+nz6SLCjLKcDXbMbKcRXgNhFBlzN4OUBqieSBXk80w2Nzx12KvNj758WavxOsXIbX0Zxwo1h3uw75
+AI2v8qwFWXNclO8qW2VXoq6kihWpeiuvDmFfSAwRLxwwIjgUuzG9SaQ+pOomuaC7QTKWMI0hL0b4
+mEPq9GsPPQq1UmwkcYFJ/Z4I93DZuKcXmKMmuANTS6wxwIEw8Q5MQ6y9fbJxGEOgOgYL4QIqNULb
+5CYPnt2LeiIiEnh8Uuh8tawqSjnR0h7Bv5q4mgo3L1Z9QQuexUntWD96t4o0q1jXWLyrpgP7Zcnu
+CzCCBYMwggNroAMCAQICDkXmuwODM8OFZUjm/0VRMA0GCSqGSIb3DQEBDAUAMEwxIDAeBgNVBAsT
+F0dsb2JhbFNpZ24gUm9vdCBDQSAtIFI2MRMwEQYDVQQKEwpHbG9iYWxTaWduMRMwEQYDVQQDEwpH
+bG9iYWxTaWduMB4XDTE0MTIxMDAwMDAwMFoXDTM0MTIxMDAwMDAwMFowTDEgMB4GA1UECxMXR2xv
+YmFsU2lnbiBSb290IENBIC0gUjYxEzARBgNVBAoTCkdsb2JhbFNpZ24xEzARBgNVBAMTCkdsb2Jh
+bFNpZ24wggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCVB+hzymb57BTKezz3DQjxtEUL
+LIK0SMbrWzyug7hBkjMUpG9/6SrMxrCIa8W2idHGsv8UzlEUIexK3RtaxtaH7k06FQbtZGYLkoDK
+RN5zlE7zp4l/T3hjCMgSUG1CZi9NuXkoTVIaihqAtxmBDn7EirxkTCEcQ2jXPTyKxbJm1ZCatzEG
+xb7ibTIGph75ueuqo7i/voJjUNDwGInf5A959eqiHyrScC5757yTu21T4kh8jBAHOP9msndhfuDq
+jDyqtKT285VKEgdt/Yyyic/QoGF3yFh0sNQjOvddOsqi250J3l1ELZDxgc1Xkvp+vFAEYzTfa5MY
+vms2sjnkrCQ2t/DvthwTV5O23rL44oW3c6K4NapF8uCdNqFvVIrxclZuLojFUUJEFZTuo8U4lptO
+TloLR/MGNkl3MLxxN+Wm7CEIdfzmYRY/d9XZkZeECmzUAk10wBTt/Tn7g/JeFKEEsAvp/u6P4W4L
+sgizYWYJarEGOmWWWcDwNf3J2iiNGhGHcIEKqJp1HZ46hgUAntuA1iX53AWeJ1lMdjlb6vmlodiD
+D9H/3zAR+YXPM0j1ym1kFCx6WE/TSwhJxZVkGmMOeT31s4zKWK2cQkV5bg6HGVxUsWW2v4yb3BPp
+DW+4LtxnbsmLEbWEFIoAGXCDeZGXkdQaJ783HjIH2BRjPChMrwIDAQABo2MwYTAOBgNVHQ8BAf8E
+BAMCAQYwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUrmwFo5MT4qLn4tcc1sfwf8hnU6AwHwYD
+VR0jBBgwFoAUrmwFo5MT4qLn4tcc1sfwf8hnU6AwDQYJKoZIhvcNAQEMBQADggIBAIMl7ejR/ZVS
+zZ7ABKCRaeZc0ITe3K2iT+hHeNZlmKlbqDyHfAKK0W63FnPmX8BUmNV0vsHN4hGRrSMYPd3hckSW
+tJVewHuOmXgWQxNWV7Oiszu1d9xAcqyj65s1PrEIIaHnxEM3eTK+teecLEy8QymZjjDTrCHg4x36
+2AczdlQAIiq5TSAucGja5VP8g1zTnfL/RAxEZvLS471GABptArolXY2hMVHdVEYcTduZlu8aHARc
+phXveOB5/l3bPqpMVf2aFalv4ab733Aw6cPuQkbtwpMFifp9Y3s/0HGBfADomK4OeDTDJfuvCp8g
+a907E48SjOJBGkh6c6B3ace2XH+CyB7+WBsoK6hsrV5twAXSe7frgP4lN/4Cm2isQl3D7vXM3PBQ
+ddI2aZzmewTfbgZptt4KCUhZh+t7FGB6ZKppQ++Rx0zsGN1s71MtjJnhXvJyPs9UyL1n7KQPTEX/
+07kwIwdMjxC/hpbZmVq0mVccpMy7FYlTuiwFD+TEnhmxGDTVTJ267fcfrySVBHioA7vugeXaX3yL
+SqGQdCWnsz5LyCxWvcfI7zjiXJLwefechLp0LWEBIH5+0fJPB1lfiy1DUutGDJTh9WZHeXfVVFsf
+rSQ3y0VaTqBESMjYsJnFFYQJ9tZJScBluOYacW6gqPGC6EU+bNYC1wpngwVayaQQMIIGjzCCBHeg
+AwIBAgIMZh03KTi4m/vsqWZxMA0GCSqGSIb3DQEBCwUAMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQK
+ExBHbG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAy
+MDIzMB4XDTI1MDYyMDEzNDk1NloXDTI3MDYyMTEzNDk1NlowgdcxCzAJBgNVBAYTAlVTMRMwEQYD
+VQQIEwpDYWxpZm9ybmlhMREwDwYDVQQHEwhTYW4gSm9zZTEZMBcGA1UEYRMQTlRSVVMrREUtNjYx
+MDExNzENMAsGA1UEBBMEQ2hhbjEQMA4GA1UEKhMHTWljaGFlbDEWMBQGA1UEChMNQlJPQURDT00g
+SU5DLjEiMCAGA1UEAwwZbWljaGFlbC5jaGFuQGJyb2FkY29tLmNvbTEoMCYGCSqGSIb3DQEJARYZ
+bWljaGFlbC5jaGFuQGJyb2FkY29tLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEB
+AKkz4mIH6ZNbrDUlrqM0H0NE6zHUgmbgNWPEYa5BWtS4f4fvWkb+cmAlD+3OIpq0NlrhapVR2ENf
+DPVtLUtep/P3evQuAtTQRaKedjamBcUpJ7qUhBuv/Z07LlLIlB/vfNSPWe1V+njTezc8m3VfvNEC
+qEpXasPSfDgfcuUhcPR+7++oUDaTt9iqGFOjwiURxx08pL6ogSuiT41O4Xu7msabnUE6RY0O0xR5
+5UGwbpC1QSmnBq7TAy8oQg/nNw4vowEh3S2lmjdHCOdR270Ygd7jet8WQKa5ia4ZK4QdkS8+5uLt
+rMMRyM3QurndiZZJBipjPvEWJR/+jod8867f3n0CAwEAAaOCAd0wggHZMA4GA1UdDwEB/wQEAwIF
+oDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3Nl
+Y3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEF
+BQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1Ud
+IAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIB
+FiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAy
+hjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJAYDVR0R
+BB0wG4EZbWljaGFlbC5jaGFuQGJyb2FkY29tLmNvbTATBgNVHSUEDDAKBggrBgEFBQcDBDAfBgNV
+HSMEGDAWgBQAKTaeXHq6D68tUC3boCOFGLCgkjAdBgNVHQ4EFgQUJbO/Fi7RhZHYmATVQf6NlAH2
+qUcwDQYJKoZIhvcNAQELBQADggIBABcLQEF8mPE9o6GHJd52vmHFsKsf8vRmdMEouFxrW+GhXXzg
+2/AqqhXeeFZki82D6/5VAPkeVcgDeGZ43Bv89GHnjh/Vv0iCUGHgClZezpWdKCAXkn698xoh1+Wx
+K/c/SHMqGWfBSVm1ygKAWkmzJLF/rd4vUE0pjvZVBpNSVkjXgc80dTZcs7OvoFnt14UgvjuYe+Ia
+H/ux6819kbi0Tmmj5LwSZW8GXw3zcPmAyEYc0ZDCZk9QckL5yPzMlTAsy0Q+NMVpJ8onLj/mHgTk
+Ev8zt1OUE8MlXZj2+wgVY+az2T8rGmqRU2iOzRlJnc86qVwuwjL9AA9v4R13Yt8zYyA7jL0NiBNP
+WaOSajKBB5Z/4ZVtcvOMILD1+G+CVZX7GUWERT9NRXw/SyIEMU59lFbuvy4zxe3+RbOleCgp3pze
+q8HE2p9rkOJT3MkCNLxe+ij4RytIvPQXACsZeLdfTDUnjeXCDDJ9KugVhuqMelAZc4NissPz8FOn
+2NK++r5/QamlFqYRhsFxSBIvhkh2Q/hD3/zy4j17Yf/FUje5uyg03FblSBOk2WYpRpXEuCpyn5pb
+bYVIzfhQJgwGfO+L8BAeZIFjO1QL3s/zzn+RBlTl4wdDzh8L9eS+QEDhMcSsqb4fFRDbsoVuRjpx
+R5MunSUzk4GcmmM19m7oHhPGeKwIMYICVzCCAlMCAQEwYjBSMQswCQYDVQQGEwJCRTEZMBcGA1UE
+ChMQR2xvYmFsU2lnbiBudi1zYTEoMCYGA1UEAxMfR2xvYmFsU2lnbiBHQ0MgUjYgU01JTUUgQ0Eg
+MjAyMwIMZh03KTi4m/vsqWZxMA0GCWCGSAFlAwQCAQUAoIHHMC8GCSqGSIb3DQEJBDEiBCAdZglc
+pDlhJJEXtU1QeUBdApfAxM/yoPinYKJljRWZaTAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwG
+CSqGSIb3DQEJBTEPFw0yNjEyMjAwOTU2MjhaMFwGCSqGSIb3DQEJDzFPME0wCwYJYIZIAWUDBAEq
+MAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwCgYIKoZIhvcNAwcwCwYJKoZIhvcNAQEHMAsGCWCG
+SAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQARdkk1CC5hanBiKBeC7UFER+DYxyPqdZd5wRe+ksxo
+N6PgvEpkbMWXvSrMzjng6Km9B03Pr17T1pQPF6djGZPs3hQNhUWN4Vb/OkrI9eol3m/eiictwKP+
+dZJqzE73OUxZwFD1avhL33wqGwdMC9MvSBaxtmjh3upr/LJyxJ/FVxEuFuLfYOULbnzug+1Zh7yQ
+qtmWi0Vf21WKig2YdwizT6n1qh3l6sAh2MJ6fT3WbyXa5YqAkvm7Ml1uBp6P7zGsPc09MihEnOCD
+XRDX5fGHcQ05ubltclCign1gFx6nmR7k6yGd932AMKNJXMXgHh5XnbfvvBNwKbaQc8upoV1o
+--000000000000481d4e06630dc133--
