@@ -1,66 +1,157 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875394;
-	b=G9sdi7rzUkCAZgn8QGvrYPn9l0WriVit0iPONJoAxETblKn/BGWG0n6eZJbVu5HPli0+
-	 Ta/KUS3jBsUB9B88SS1lrm4uFBkScEIMyFlqJgqxWLeui0D8p+eTcQ0Q/ldO1z9Ch8iKu
-	 aqxfD3G3BaApZEcNzDqq5i6jjKvTdE3D0lU1jVtL37IbSCXELhdfaoNnz6AB43ZUBjzSp
-	 lcSAq/9m1juaLUMGsMsn9b5seeBt/9Lwaf52QbHEGxG5fb9+TGtSXaVAKugOfbFP0L4dN
-	 mnxBR/r0gR47OftEQHNeSG+tJriYEZ5LDSsuSuBSwaf4kFXaNU3tAu7F8/iFKNQF5Yg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875394;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=wD0FzggB0NcSGwBgn+yHzxTx5dJMwIlTMmWS6KjleLY=;
-	b=wkIXNuv7wW5yI6BeMP53yjjIA20JMTAahMkrkrDeE2oPTdvpPQQZl44RZMLCpgHUmOIY
-	 nxhA+9bsxBFCSnVrHkj4bDWB6JfZ7VEv8aXX17Or2oU9JuCEfRhOLPKWhlQLIdcZRM0pY
-	 dK/wPsT2sJfQ9fXJ45jWozxXShcE8T9dpYGQ5jvR70fS8spimcP4TVKKrgWt0WL8RvDNf
-	 k8DWxZ36b5bgcSGLbd9kapAZpqRVz0lsRHoTm64pSUlbctM3+qJCOt0uokP7PJmHwzttO
-	 zjpoD0/p0G+TXQ9qKx5eNjZ8q27fS8ab5tpv+WuLrbZmhQu1dHVoHqmjfejvoqzAZWg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCIrooJI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.0
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797875493;
+	b=aCdZ0/fwF5eBGHND6Wnk07b6SkUZYqEuKQqHIoER4E3Pydl7HIhpYadtNjnvqxaPZw7u
+	 IM6m10NlaH+Fc0whMqusEa9wPXiD18j9VQG2V5OpeTktZsXFVF6Qbq53aiUPOgcTjD11P
+	 6LnWeJMm/FsRK13UJmcoJluT+az6mgip7RmgKE/puyaBlVhNOIAbF5y07LAHMrWQ28BE7
+	 XPGpFcdUAFjeLhkYCjP1Q7ubAPz7jwALBudUy1AwWA23Q4l5a+5Wau0VMRrbgShH5AXI/
+	 FjHz0ZpnP4EU/MlrYk3RdxJM95QVYJ0J1Mgn+OjJf/UaNgGvwCI9Z1yBb4Y2GrFJgcA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875493;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ld-processed:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=pJdmXWdLUk2YLMnGmp2oacAzNjFLDB7DDFmqClBLhbA=;
+	b=c8rEJizttdkDbL6vVAnyJc46eQ4fWLXgEF8XY5Bv8mYQTdvSgQVpFWLywMc5PI3fivRJ
+	 mY/vZah9rLCYmTZjM48kT+V9odGhSruVvVkCUWooOt2fRo8RcYraPrXuTS1sf36JrZIMa
+	 C2to+yUbpTF07QQcc1tgLvUBFVWAbCr9OprgGgPNb+m0TriCjyG1LdDc4b78xUSgYyZ8X
+	 +tVL7Vujs01Fhd0SoDdcdSieAtf4gRwdMlURJNMOTHD9yzCqgEMWgsjbTBfjKecT8Cg+y
+	 zwpGf7GLUokZ08aJM8tSkO4g5J9ZPpZApHNlqrM0HsUOxYnEyz7i/QYsO1zgVifwmQA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=ZI2hMsh0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.0
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010000.outbound.protection.outlook.com [52.101.229.0])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF092608EBC3;
-	Mon, 21 Dec 2026 17:49:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E428608FD3D;
+	Mon, 21 Dec 2026 17:51:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E428608FD3D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCIrooJI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D3BF1F000D9;
-	Mon, 21 Dec 2026 17:49:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875394;
-	bh=wD0FzggB0NcSGwBgn+yHzxTx5dJMwIlTMmWS6KjleLY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lCIrooJIrl8lZPH0HDBv4TG2v7mDiH84uo9kVBKraPjQqBDUEoCXba47ASk7FwXwJ
-	 fN9JQtMxe1qU2XekS7ZbYIeQrgTUfMCKsHVYb03aPJopB0hJrYLIvgzMjM2R9XSS1p
-	 yH48WtDcwWPaaGKZTefMJjvZG67NgDkQUvaZ/XPpmz8myh8JmG0WCqjvWWGmMw8Ozy
-	 Kkzq7UrxqPoW8GhI6K7pCLkXA15bLUtsaTnB1TOfvjZ3qbld5oQhUoS07THm+/yrl3
-	 ri9epYSU0iw2V1Am7Mj4xSxjAA6400TL8mcZYJmsLAFP6VoHnaNPbNnHZC0N+4s9Kr
-	 gxpfofQcFwYtA==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Adi Prasan <itsadi2409@gmail.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Stefan Schmidt <stefan@datenfreihafen.org>,
-	Sasha Levin <sashal@kernel.org>,
-	alex.aring@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wpan@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] net: mac802154: fix race between slave_close() and in-flight async tx
-Date: Mon, 21 Dec 2026 12:08:30 -0500
-Message-ID: <20261221171316.1184659-1195-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=ZI2hMsh0
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=iDt3pqaFR5dmPkDpKhyn3f+2vxfXroMhgIaC6yoyoLLvJmLxV+9aQG5VlbtGYMuncki50am8BQo9wZ3T+81PWtihA3l+dLAzhOJW8AYYQQE+lB+LKL8x48jQlhlmj22V30uP3xgqzcAi5A7WoDW+0VbH/TGstVZH2GeWEEIymmwO+ZIxHJtL709LfwkTBsIWlqP8qbxVdWzGRZfCWrJ8UWrlWOxOeOIFquZmJoVAcbOOUnITWd5FrBm4LAk6oVM86FuTpdtX9GGB/+o8Auj968T+cizMhTx75yolGsZrxREshyt27mdMJLVuo6kfAaQkTCyCDNxvtS1/MyZobwAp7Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pJdmXWdLUk2YLMnGmp2oacAzNjFLDB7DDFmqClBLhbA=;
+ b=MrWb0dsUBshm6YDjVzBayy7NIgzZAqtO8jaEDCNo/5TnIgA1vQo18AXpVZY5XtT65/ot24UO5LwH/ShSGhV2IMzTgl9WUrDEF/rkIMRPM+EvMqWUBJ4+YduBbJ10qNZAlTjKLhrXj014si5LOe4MG10cVd6dxJSvAndcJIUmvBzI377ZdLC8qr1054H+7v2iaGKP65sawfeM8eEI8FmgaRVZMgfEy9WMSa0uZWJGtBHPV70yqwXeZuMsHG/9T2IW+s+zzOLzrpFvgNpErMtpw2B4XMK5GjRivJ9JfshcgOiB16uswAXy/1WSpUnm+TBeCF1NzkMdksdYlQ2H5Inycw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pJdmXWdLUk2YLMnGmp2oacAzNjFLDB7DDFmqClBLhbA=;
+ b=ZI2hMsh0OKSj/I3SdkhfhwVryupr1qk6Pdp+8CRWsLEaG2cMMOuXSTp3mXHZLd0WxNbjjoHoIPuNIiC214xAD5piD2e1Oi7CZ3StN5HYIhvS2gvR+dRHcLDT2qXdLhHYvp1hAuclf1iqcuoEC2UJnlYF4Ndee0tPYxf31CVB60w=
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
+ by TYRPR01MB13804.jpnprd01.prod.outlook.com (2603:1096:405:216::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 17:51:28 +0000
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 17:51:28 +0000
+From: Biju Das <biju.das.jz@bp.renesas.com>
+To: Andrew Lunn <andrew@lunn.ch>, Russell King <linux@armlinux.org.uk>, Igor
+ Velkov <iav@iav.lv>
+CC: Heiner Kallweit <hkallweit1@gmail.com>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Russell King
+	<linux@armlinux.org.uk>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, geert renesas
+	<geert+renesas@glider.be>, Prabhakar Mahadev Lad
+	<prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+	Chris Paterson <Chris.Paterson2@renesas.com>, Ovidiu Panait
+	<ovidiu.panait.rb@renesas.com>
+Subject: RE: [PATCH net-next v3 5/5] net: phy: Move phy_init_hw() from
+ phy_resume() to __phy_resume()
+Thread-Topic: [PATCH net-next v3 5/5] net: phy: Move phy_init_hw() from
+ phy_resume() to __phy_resume()
+Thread-Index: AQHcyoTCwk/y+FOuVk2TB1SqOfN5wrXeu0yAgAAsRFCAAP1L0IGJbTQQ
+Date: Mon, 21 Dec 2026 17:51:27 +0000
+Message-ID:
+ <TYYPR01MB6603BBCF789B0EB334311AC586592@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <20260412140032.122841-1-biju.das.jz@bp.renesas.com>
+ <20260412140032.122841-6-biju.das.jz@bp.renesas.com>
+ <b3521be0-c5da-45ef-b6bd-64e4a7b97966@lunn.ch>
+ <TY3PR01MB113462DBCD0E25184E2B1630186252@TY3PR01MB11346.jpnprd01.prod.outlook.com>
+ <TY3PR01MB113463FB20FC50C03F10A6FD186222@TY3PR01MB11346.jpnprd01.prod.outlook.com>
+In-Reply-To:
+ <TY3PR01MB113463FB20FC50C03F10A6FD186222@TY3PR01MB11346.jpnprd01.prod.outlook.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|TYRPR01MB13804:EE_
+x-ms-office365-filtering-correlation-id: c9bb4607-85cc-4326-2c1b-08df5f8b09df
+x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|18002099003|22082099003|10067099003|261021121427099003|261026140227099003|261009223027099003|261026121527099003|261022105027099003|261022075727099003|38070700021|261028144727099003|261102123227099003|261102124527099003|6133799003|56012099006|4143699003|11063799006|5023799004;
+x-microsoft-antispam-message-info:
+ ZXInJDH0wqGOtTngoQc5Pcg5aL+lpV99jBO4cxfWZPoVThKY7cbzcR6FkgIr0EeltuYd5FTb9mJBUcrlUhYIyqYkANwBlAnM4CGrtU0U5jYT9Rpxcy/DlSnK9gamgkix0GHrkHucsUGHW1JtJJIqgDaJn3yglOxnjt2SUv19Z8jIeVr2P/TaIQsPWJfr5ynY1KaEZV0uNWIKOJsUGEnZeVOzs/bdS3PMrBN4vyUCCZbnKI7rKRRDjC0YXS0WweArgZG5h0p7Py2dQOp5i0eB9ioRspovQ6hii2bJMkXw7OhLOS/h/BH+6LBbKF3OphOdOFx1scRB7S0zYa0kcWlIdAl5r2rS1QLoy7GqVkAoljm/HhVnoLWCUNVbQ4S4Zhr/1GOWPCfk8NLq86XZtS+pT1/UGW52OUJg1k9bxL61mxTXBOc+C/PnZ4Bec+BkMESXLejxQXc6aj3MWS/GK7+NeC07MIhLyYU/aOzglw6sBy2eXIZX+IRgqNoYoDPRlwDDqm8acoYA0rUluBgggT8Y7pMa4ztc11E2hbTwIlDdEW53ZWCchQRS+rk0ZaoO7iq2kdOH0P+DVkhxvMwFn7KPJW1rlzze3qXiEv+ky4TJQt8eGl3xML9d5lJEGqzlqIFVe1BlyLjBw6e/psYA8ITJbfJUM+qfZWUfrcMmGGxTxJLQuQFTm+gKdBDl9GOtGdlY
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(10067099003)(261021121427099003)(261026140227099003)(261009223027099003)(261026121527099003)(261022105027099003)(261022075727099003)(38070700021)(261028144727099003)(261102123227099003)(261102124527099003)(6133799003)(56012099006)(4143699003)(11063799006)(5023799004);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?1Y67KU0I/kIWPqOa57Y3yz2m9B0VwLNS9eHZX7p09LcHuDGEjNTte/bQB4xF?=
+ =?us-ascii?Q?1gk85VIziL+bHbuYx4Rm2X1TUSgUFzQjPNpj36Mm4ae/qIYNklsGhbmyoFLu?=
+ =?us-ascii?Q?NGRc4oUgYZpHIj3atb5GXqgrzdyW/Uao4xo5X2bZ0jqFMZbgSjCy5bm+5Dph?=
+ =?us-ascii?Q?SYEp91Ziy1mqQ5Sm3IYGTX2y8zFPf502fqYxzYqBP8LbQ1dYmtyyK0xjFdGN?=
+ =?us-ascii?Q?Vp3lvQOWmbTA8rxPoYsDKJej2O8kqET1nx5qA5ZSLWbBLUKvkJLn32rO5BWo?=
+ =?us-ascii?Q?B7uLz49FE60SM/KoMfX/YWiYj7ehQ6+DMcIHf9sqOChYPtAeQkhSKXa07fLJ?=
+ =?us-ascii?Q?3OkZesjh7Zz9B9PjQdQWWhwI86d+m3PjWj/XKN2/kjwQtNS0VVoKh1mTrRSs?=
+ =?us-ascii?Q?sDlo7v8QyUa0gt3GFV5xpoe5EbHVuq5RF3EsNbTJ7+e8FPLTDgMH8R4OiWZe?=
+ =?us-ascii?Q?wwhQsg17hxJ0BNAQx7iezyuCmG9N3PO/OYTNjeROd6SZ3MoM5SdAqCP4s1jR?=
+ =?us-ascii?Q?dWckKZuH2VRmot6or95t/skBvdIRkYcS2UjJ6Jp/srXyr4n3poKKr2WEi1eK?=
+ =?us-ascii?Q?v0Cjkg4+G2qukMxAQv3lYKvMFQGRTGYLZPGAr3qx46zD8Tw0CQiAx5d+c9ZO?=
+ =?us-ascii?Q?//q4/ZqWq+jhcEJxrbcKTOGU9kfm2eWPhT92+VqMMzYSRMB3C1NoTbYbUJTV?=
+ =?us-ascii?Q?lrLS9rA0hFXLrKhpntVKOrW1VlXIWAOXkXOgHMu2QaQgFJK5d2qVvIc+G+Bx?=
+ =?us-ascii?Q?vtHC82ojwP5abYEiSs0TyCwogkGBFKciR0258uNU3+zr+tm9IZrOvfz8rqja?=
+ =?us-ascii?Q?fFiiG3+3QJD6w5L7S5GhvlcxOAExiZY6pEKdcmcDpYBYt542WCzLBSgLNLTh?=
+ =?us-ascii?Q?smhHqk27jiDOlXPAKMvp+MmDGCbDUaFBmI+c2+ZTodLBgVw6dCO7CkQmdxua?=
+ =?us-ascii?Q?uA5hW2AlVxvx0nxpZDOnxN8zSBvujbrnriTClZ3O8yxkgUZW5FFTOiueedvq?=
+ =?us-ascii?Q?GO2O5kS06yuQS36GXDHsV8wIaaxhaT1e7ikzo/7+5dMp19ckX3vsNLZWkiTU?=
+ =?us-ascii?Q?adzVqzPWPMOlCnr+ZtyKjY677xM8TwcFlfY091J5oBwniI8xl9/hraBDX19i?=
+ =?us-ascii?Q?yUYCsOhd5fRUtBoRnb566S50huoOV5r2NREEqcMePZi4ETDxliHn1aw+qShK?=
+ =?us-ascii?Q?QkoxkB9+ZqQ9sYcYuDBiuw4UAHIgK9hjPaPoQEqWP+T20KJ8jIp0faoFhVf0?=
+ =?us-ascii?Q?a6dfX4LtcYWgJm40w1n0Ir/w/R8yhINszLsxw1aqNvZ0ZTJeLrSDEmQOuZhI?=
+ =?us-ascii?Q?nB4kVoHHYh9MmfLGFe+KI1RrPcMd50dNUqkVOvhUtX9u6r+gxRuAp6GYzsfN?=
+ =?us-ascii?Q?IfZ6nCLbEL5vervtgDp6sspGjrh5hyz9GuC8jwu/3ZdhR3rAJ2kyfEWOU/By?=
+ =?us-ascii?Q?Zxx2D5CmXyO14nF/rbs7CTwFrm08qgF4RdhXSEKdJgk6FAqE3mgmCiWQr99K?=
+ =?us-ascii?Q?mtw6brJWM/3ILjpidVjqZgrQMY+93K+dfWQwoFMIYGXV8CVsLil7M2zq+lpw?=
+ =?us-ascii?Q?DmkALV26gM6O4VSpe8Yid4etr2lh7P4NtfMcVtK26LOM1i1yvcwGmyQs7Tfi?=
+ =?us-ascii?Q?Jfr4LvAz4W+lzEJ4ynAnsQG6n/fYP4uF+3CfbTm/J2j8SyHlEtPAFXy5JNTJ?=
+ =?us-ascii?Q?iHzGPm7I0K1/0FFNUXmhxV6NezSEH78EyDyWm6sjxFxt9hqy8AhmEDSPuZtT?=
+ =?us-ascii?Q?Ih5lfXUKMg=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,399 +161,84 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-
-From: Adi Prasan <itsadi2409@gmail.com>
-
-[ Upstream commit 8f382e9fe920d612e1159b8309d14be3a675bce7 ]
-
-netif_stop_queue() prevents new packets from being sent to the driver,
-but it does not wait for a transmission that is already in progress.
-
-drv_xmit_async() can still be running on another CPU when
-mac802154_slave_close() calls drv_stop(). Stopping the queue only
-prevents new transmissions; it does not synchronize with an already
-running tx operation.
-
-This was checked against mac802154_hwsim as well. hwsim_hw_xmit() is
-synchronous, while hwsim_hw_stop() only sets a flag, so there is no
-pending work or locking in the driver that needs to be synchronized.
-
-The race is in the core between stopping the queue and an in-flight
-tx operation. The fix therefore belongs in the common mac802154 code,
-using the same handling already used by ieee802154_suspend(): hold and
-synchronize the queue around ieee802154_stop_device().
-
-Signed-off-by: Adi Prasan <itsadi2409@gmail.com>
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
-Link: https://lore.kernel.org/20261002144827.3479-1-itsadi2409@gmail.com
-Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-
-LLM Generated explanations, may be completely bogus:
-
-The 7.3.6 tree still closes a mac802154 interface without waiting for an
-in-flight transmit. This patch closes that race the same way suspend
-already does, and it belongs in this tree.
-
-## Phase 1: Commit message forensics
-
-**Step 1.1.** Record: [net: mac802154] [fix] [race between
-`slave_close()` and an in-flight asynchronous transmit].
-
-**Step 1.2.** Tags in the committed patch:
-- Reviewed-by: Miquel Raynal `<miquel.raynal@bootlin.com>` (mac802154
-  maintainer)
-- Link:
-  https://lore.kernel.org/20261002144827.3479-1-itsadi2409@gmail.com
-- Signed-off-by: Adi Prasan `<itsadi2409@gmail.com>`
-- Signed-off-by: Stefan Schmidt `<stefan@datenfreihafen.org>` (wpan
-  maintainer, applied it)
-- No Fixes: tag and no Cc: stable (expected for this review)
-- No Reported-by on the committed message
-
-The v1 mail in the same thread did carry `Reported-by:
-syzbot+adb0bf16414b8bb2d799@syzkaller.appspotmail.com` and a Closes:
-link. v2 dropped those lines when the commit text was rewritten.
-
-**Step 1.3.** Record: `netif_stop_queue()` only blocks new sends.
-`drv_xmit_async()` can still be running, or the async operation it
-started can still be in flight, when `mac802154_slave_close()` calls
-`drv_stop()` through `ieee802154_stop_device()`. Symptom described in
-v1, and reproduced by syzbot: `WARN_ON(current_phy->suspended)` in
-`hwsim_hw_xmit()` from `packet_sendmsg`. On real hardware the same
-window lets a transmit continue after `->stop()` has shut the
-transceiver down. The author places the fix in common mac802154 code,
-matching `ieee802154_suspend()`. hwsim itself needs no extra locking:
-`hwsim_hw_xmit()` completes before it returns, and `hwsim_hw_stop()`
-only sets a flag. No kernel version is named in the message.
-
-**Step 1.4.** Record: This is an explicit race fix, not a cleanup
-disguised as one.
-
-## Phase 2: Diff analysis
-
-**Step 2.1.** Record: `net/mac802154/iface.c` only, +5/−1. Function:
-`mac802154_slave_close()`. Single-file surgical change.
-
-**Step 2.2.** Record: Before, the last open interface did
-`ieee802154_stop_device(local)` immediately after `netif_stop_queue()`.
-After, that path does `ieee802154_sync_and_hold_queue()`,
-`synchronize_net()`, `ieee802154_stop_device()`, then
-`ieee802154_release_queue()`. This is the normal `ndo_stop` path, and
-only when `open_count` drops to zero (the only time the PHY is stopped).
-
-**Step 2.3.** Record: Synchronization race.
-`ieee802154_sync_and_hold_queue()` holds the queue,
-`netif_tx_disable()`s every interface (that takes the TX lock, so an in-
-progress `ndo_start_xmit` finishes), and `wait_event()`s until
-`ongoing_txs` is zero. `synchronize_net()` then waits for RCU packet
-processing. `ieee802154_stop_device()` flushes the sync-TX workqueue,
-cancels the IFS timer, and calls `drv_stop()`. The final
-`ieee802154_release_queue()` drops the extra hold so the next open is
-not stuck with `hold_txs > 0`. Suspend already does the same
-hold/sync/stop sequence and releases the queue on resume.
-
-**Step 2.4.** Record: The change is the existing suspend sequence plus
-the release that close needs because there is no resume. It does not
-change APIs or data structures. `ndo_stop` may sleep, and `wait_event` /
-`synchronize_net` match that. A driver that never completes a TX can now
-stall `ifdown` the same way suspend already can. `dev_deactivate_many()`
-has already swapped in `noop_qdisc` before `ndo_stop`, so the
-`netif_wake_queue()` inside `ieee802154_release_queue()` does not start
-a new transmit. These devices do not set `NETIF_F_LLTX`
-(`ieee802154_if_setup()` only sets `IFF_NOARP | IFF_BROADCAST`), so the
-TX lock really does cover `ndo_start_xmit`.
-
-## Phase 3: Git history
-
-**Step 3.1.** Record: In v7.3.6, `mac802154_slave_close()`’s stop call
-comes from `c4227c8a6246b` (2015-06-24, “mac802154: util: add
-stop_device utility function”). The surrounding close path dates to
-`19ec690a431d8` (2014). The helpers come from `f0feb34904735` and
-`ddd9ee7cda122` (both 2022-06-10). All three are ancestors of v7.3.6.
-
-**Step 3.2.** Record: No Fixes: tag. Not applicable. The missing
-synchronization has been in `slave_close()` since the stop-device helper
-was added.
-
-**Step 3.3.** Record: On this branch, after v7.3.6,
-`net/mac802154/iface.c` also has an ioctl-callback cleanup and a typo
-fix. Neither is a prerequisite. The upstream commit `8f382e9fe920` is in
-`origin/master` (Linux 7.4, 2026-12-20) and is not an ancestor of
-v7.3.6. Later mac802154 commits on `origin/master` (`b2c0ed45f1eab`,
-`f89a03c1e1db4`, and others) touch other bugs. None edits this close
-sequence or reverts it. The patch is standalone, not “patch X/Y”.
-
-**Step 3.4.** Record: Adi Prasan has this one mac802154 commit. Miquel
-Raynal reviewed it; Stefan Schmidt applied it to wpan.git.
-
-**Step 3.5.** Record: No prerequisite commit.
-`ieee802154_sync_and_hold_queue()`, `synchronize_net()`,
-`ieee802154_stop_device()`, and `ieee802154_release_queue()` are all in
-v7.3.6 and already used by `ieee802154_suspend()` /
-`ieee802154_resume()`. The upstream diff and the candidate diff are
-identical.
-
-## Phase 4: Mailing list
-
-**Step 4.1.** Record: `b4 dig` found the series.
-- v1 (2026-09-20): “mac802154: synchronize pending transmissions before
-  stopping the hardware” —
-  https://patch.msgid.link/20260920170655.608419-1-itsadi2409@gmail.com
-- v2 (2026-10-02), the applied patch:
-  https://patch.msgid.link/20261002144827.3479-1-itsadi2409@gmail.com
-
-v1 cited syzbot `WARN_ON` at `mac802154_hwsim.c:266` from
-`packet_sendmsg` → `__netdev_start_xmit` → `ieee802154_subif_start_xmit`
-→ `drv_xmit_async`. Miquel Raynal asked for a real name, called the
-comment AI-generated and asked to drop it, and said hwsim is a test
-double so a hwsim-only fix might be enough. v2 dropped the comment,
-explained why the race is in the core, and kept the same five-line
-change. Miquel replied `Reviewed-by`. Stefan Schmidt applied it to
-wpan.git on 2026-11-26 (`8f382e9fe920`). No NAK on v2. Nobody added Cc:
-stable in the thread.
-
-**Step 4.2.** Record: Recipients were Miquel Raynal, Alexander Aring,
-Stefan Schmidt, `linux-wpan@vger.kernel.org`, and `linux-
-kernel@vger.kernel.org`.
-
-**Step 4.3.** Record: The bug report is the v1 syzbot mail. The live
-syzkaller page and lore web pages returned 403, so the report body is
-taken from the saved mbox, not from the website. One syzbot report, a
-WARN_ON, reached from `packet_sendmsg`. No separate user bugzilla report
-is in the thread.
-
-**Step 4.4.** Record: Single patch, two revisions. v2 is what was
-applied. No companion patches are required.
-
-**Step 4.5.** Record: lore.kernel.org/stable returned 403. No stable
-discussion was retrieved. UNVERIFIED whether anyone already asked for
-this on stable.
-
-## Phase 5: Code paths
-
-**Step 5.1.** Record: `mac802154_slave_close()` is the only function the
-diff changes. It calls `ieee802154_sync_and_hold_queue()`,
-`synchronize_net()`, `ieee802154_stop_device()`,
-`ieee802154_release_queue()`.
-
-**Step 5.2.** Record: `mac802154_slave_close` is `ndo_stop` for both
-`mac802154_wpan_ops` and `mac802154_monitor_ops` (`iface.c`).
-`__dev_close_many()` clears `__LINK_STATE_START`, calls
-`dev_deactivate_many()` (waits until the qdisc is not running), then
-`ndo_stop`. Trigger is `ip link set down`, interface removal, and
-`ieee802154_unregister_hw()` → `ieee802154_remove_interfaces()`.
-
-**Step 5.3.** Record: `ieee802154_tx()` does `ieee802154_hold_queue()`,
-increments `ongoing_txs`, and for async drivers calls `drv_xmit_async()`
-and returns. Completion is `ieee802154_xmit_complete()` /
-`ieee802154_xmit_error()`, which release the queue and decrement
-`ongoing_txs`. `ieee802154_stop_device()` only flushes the sync
-workqueue and cancels the IFS timer; it does not wait for async TX. That
-is why suspend already calls `ieee802154_sync_and_hold_queue()` first,
-and close did not.
-
-Concrete drivers in this tree:
-- `at86rf230_xmit()` stores `tx_skb` and starts an SPI async state
-  machine, then returns 0. `at86rf230_stop()` forces
-  `STATE_FORCE_TRX_OFF`, disables the IRQ, and sleeps the chip, with no
-  wait for that chain.
-- `atusb_xmit()` submits a USB control URB and returns.
-- `ca8210_xmit_async()` sets `async_tx_pending` and returns.
-- `hwsim_hw_xmit()` warns if `suspended` is already set, then completes
-  synchronously. `hwsim_hw_stop()` sets the flag. v7.3.6 has that
-  `WARN_ON` at line 266.
-
-`at86rf230_remove()` calls `ieee802154_unregister_hw()` (which closes
-the netdev) and then `ieee802154_free_hw()`. A completion that runs
-after free uses the freed local/phy. Waiting for `ongoing_txs == 0`
-before `drv_stop()` returns makes that completion finish first.
-
-**Step 5.4.** Record: Reachable from userspace. `packet_sendmsg` is the
-syzbot path. `ifdown` / unregister is the close path. An unprivileged
-process cannot down the interface; this needs the usual netadmin
-capability. The race window is real: async xmit returns while the driver
-is still transmitting, and `dev_deactivate_many()` only waits for
-`ndo_start_xmit` to return, not for `ongoing_txs`.
-
-**Step 5.5.** Record: The same hole is what `ieee802154_suspend()`
-already closed. No sibling function in this tree still stops the device
-without that wait. `ieee802154_mlme_tx_locked()` already syncs the queue
-after an async MLME send.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: This checkout is 7.3.6. `Makefile` has `VERSION =
-7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. `git describe HEAD` is
-`v7.3.6-9106-gd1461b6bd0c5b`. `v7.3.6` is an ancestor of HEAD. v7.3.6’s
-`mac802154_slave_close()` still does the unsynchronized
-`ieee802154_stop_device()` call. v7.3.6’s suspend path already has the
-helper sequence. The bug has been in this tree since well before 7.3; it
-was not introduced after the branch point. Upstream `8f382e9fe920`
-(committed 2026-11-26, three days after 7.3.6 on 2026-11-23) is in
-`origin/master` and is not an ancestor of v7.3.6.
-
-**Step 6.2.** Record: Clean apply. The hunk context in v7.3.6 matches
-the patch, and the candidate diff is byte-identical to the upstream
-diff. No rework.
-
-**Step 6.3.** Record: `git log v7.3.6..HEAD -- net/mac802154/iface.c`
-shows no other fix for this race. Nothing in-tree already waits for
-async TX in `slave_close()`.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: `net/mac802154`, IEEE 802.15.4 MAC. Criticality:
-IMPORTANT for 802.15.4 users (several in-tree radios share this core),
-not universal like TCP or the page allocator. Config-specific
-(`CONFIG_MAC802154` and a driver).
-
-**Step 7.2.** Record: The subsystem is mature. The close path is from
-2014/2015; queue flushing has existed since 2022. Recent history is
-small bugfixes, not a new subsystem.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Driver- and config-specific. Users of mac802154
-(at86rf230/231/233/212, atusb, ca8210, mrf24j40, mcr20a, hwsim, and
-others that use async xmit).
-
-**Step 8.2.** Record: Trigger is bringing the last interface down, or
-unregistering the PHY, while an async transmit is in flight. Common for
-`ip link set down` and module remove during traffic. Not an unprivileged
-trigger. Syzbot hit the hwsim WARN from `packet_sendmsg` racing with
-close.
-
-**Step 8.3.** Record: Failure mode is a kernel WARN on hwsim (syzbot)
-and, on async hardware, `->stop()` running while the driver’s TX is
-still using `tx_skb` and the bus. `at86rf230_remove()` then frees the
-hw. That is a use-after-free / hardware teardown race. Severity: HIGH.
-
-**Step 8.4.** Record: Benefit is high for that user population
-(crash/WARN and TX-after-stop on a normal admin path). Risk is low: five
-lines, same sequence suspend has used since 2022, maintainer reviewed,
-wpan maintainer applied, still present unchanged on Linux 7.4. Residual
-edge: if a driver arms the IFS timer (`ifs_handling == true`),
-`hrtimer_cancel()` inside `ieee802154_stop_device()` can skip the
-timer’s `ieee802154_release_queue()`. Suspend already has that behavior;
-most in-tree callers pass `ifs_handling = false` (`at86rf230`, hwsim,
-atusb).
-
-## Phase 9: Synthesis
-
-**Step 9.1.** For: real race; syzbot WARN; async drivers stop the radio
-and can free the hw while TX completion is still pending; fix matches
-the existing suspend path; tiny; helpers present in 7.3.6 since 2022;
-reviewed and applied by the subsystem maintainers; still upstream with
-no revert; clean context in this tree.
-
-Against: limited to 802.15.4; needs netadmin to trigger; v1 reviewer
-wondered if hwsim-only was enough (withdrawn by the v2 Reviewed-by);
-ifdown can wait if a driver never completes; IFS-timer hold leak is
-copied from suspend.
-
-Unresolved: stable-list discussion (lore 403) and the live syzkaller
-page (not fetched). Neither changes the code evidence.
-
-**Step 9.2.** Stable rules:
-1. Obviously correct and tested? PASS. Same sequence as suspend;
-   maintainer Reviewed-by; applied to wpan and present in Linux 7.4.
-   Syzbot reproduced the WARN that v1 targeted. No separate Tested-by on
-   v2.
-2. Fixes a real bug that affects users? PASS. Close/unregister vs in-
-   flight async TX, confirmed in v7.3.6 and in
-   at86rf230/atusb/ca8210/hwsim.
-3. Important? PASS. WARN plus TX-after-stop / completion-after-free on
-   interface teardown. HIGH, not a universal core crash.
-4. Small and contained? PASS. One function, +5/−1.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. Context matches v7.3.6; required helpers
-   are already here.
-
-**Step 9.3.** Record: Not a device-ID, quirk, DT, build, or
-documentation exception. It qualifies as a normal bugfix.
-
-**Step 9.4.** Backport it to this 7.3.6 tree. The buggy close path is
-here, the helpers it uses have been here since 2022, and the patch is
-the suspend-path fix applied to the one caller that was missing it.
-
-Verification:
-- [Phase 1] Parsed the committed message: Reviewed-by Miquel Raynal,
-  Link to `20261002144827.3479-1`, SOB Adi Prasan and Stefan Schmidt. No
-  Fixes:, no Cc: stable, no Reported-by on the committed text.
-- [Phase 2] Diff is `net/mac802154/iface.c`, +5/−1 in
-  `mac802154_slave_close()`: hold queue, `synchronize_net()`,
-  `ieee802154_stop_device()`, `ieee802154_release_queue()`.
-- [Phase 2] Read `ieee802154_sync_and_hold_queue()`,
-  `ieee802154_sync_queue()`, `ieee802154_tx()`,
-  `ieee802154_stop_device()`, and `ieee802154_suspend()` in this tree.
-  Suspend already uses the same hold/`synchronize_net`/stop order.
-- [Phase 2] `ieee802154_if_setup()` sets `IFF_NOARP | IFF_BROADCAST` and
-  `tx_queue_len = 300`, not `NETIF_F_LLTX`.
-- [Phase 2] `__dev_close_many()` calls `dev_deactivate_many()` before
-  `ndo_stop`. `dev_deactivate_many()` installs `noop_qdisc` and waits
-  while `some_qdisc_is_busy()`.
-- [Phase 3] `git blame -L 298,325 v7.3.6 -- net/mac802154/iface.c`: stop
-  call is `c4227c8a6246b` (2015). Helpers `ddd9ee7cda122` and
-  `f0feb34904735` (2022) are ancestors of v7.3.6 (`merge-base --is-
-  ancestor` exit 0).
-- [Phase 3] Upstream `8f382e9fe920` is an ancestor of `origin/master`
-  and not of v7.3.6 or HEAD. `git diff` of the two patch bodies is
-  empty.
-- [Phase 3] `git log v7.3.6..HEAD -- net/mac802154/iface.c`: no other
-  fix of this race. `git log 8f382e9..origin/master -- net/mac802154`
-  shows later unrelated fixes, not a revert.
-- [Phase 4] `b4 dig -c e1bf584333af6` and `-a` / `-w`: v1 then v2; v2 is
-  the applied patch; recipients include Miquel Raynal, Alexander Aring,
-  Stefan Schmidt, linux-wpan. Mbox shows Miquel’s v1 comments and v2
-  Reviewed-by, and Stefan’s “Applied to wpan/wpan.git”.
-- [Phase 4] v1 mbox quotes the syzbot WARN at `hwsim_hw_xmit` from
-  `packet_sendmsg`.
-- [Phase 4] UNVERIFIED: lore and lore/stable HTTP returned 403, so the
-  website thread and any stable-list mail were not read. The mbox from
-  `b4 dig -m` was read instead.
-- [Phase 5] `ndo_stop` for wpan and monitor is `mac802154_slave_close`.
-  `at86rf230_xmit()` returns after `spi` async setup; `at86rf230_stop()`
-  forces TRX_OFF, `disable_irq`, and sleep. `at86rf230_remove()`
-  unregisters and frees the hw. v7.3.6 hwsim still has
-  `WARN_ON(current_phy->suspended)` at line 266.
-- [Phase 6] `Makefile` is 7.3.6. `git describe HEAD` is
-  `v7.3.6-9106-gd1461b6bd0c5b`. `v7.3.6:net/mac802154/iface.c` still
-  calls `ieee802154_stop_device()` with no queue sync. v7.3.6
-  `ieee802154_suspend()` already has the helper sequence.
-- [Phase 8] Failure mode is a WARN on hwsim and stop/free racing an
-  async TX completion on real radios. Severity HIGH. Trigger is
-  interface down or driver unregister during TX.
-
-**YES**
-
- net/mac802154/iface.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/net/mac802154/iface.c b/net/mac802154/iface.c
-index bdd0e8753b0ff..1db2308a37e4f 100644
---- a/net/mac802154/iface.c
-+++ b/net/mac802154/iface.c
-@@ -313,8 +313,12 @@ static int mac802154_slave_close(struct net_device *dev)
- 
- 	clear_bit(SDATA_STATE_RUNNING, &sdata->state);
- 
--	if (!local->open_count)
-+	if (!local->open_count) {
-+		ieee802154_sync_and_hold_queue(local);
-+		synchronize_net();
- 		ieee802154_stop_device(local);
-+		ieee802154_release_queue(local);
-+	}
- 
- 	return 0;
- }
--- 
-2.53.0
-
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c9bb4607-85cc-4326-2c1b-08df5f8b09df
+X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 17:51:28.0029
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: umnJp95zVDfKQytWIV6y2pOejJpzZ5uV9Eh66GWhZJBwwlDCSuMKgESjMHe82C6PssD0Lf3dN40abve8pLDgmWd8zEmYQRhzxQxZUVyAHV4=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYRPR01MB13804
+
+Hi,
+
+> -----Original Message-----
+> From: Biju Das
+> Sent: 15 April 2026 11:00
+> Subject: RE: [PATCH net-next v3 5/5] net: phy: Move phy_init_hw() from ph=
+y_resume() to
+> __phy_resume()
+>=20
+> Hi Andrew/Russell,
+>=20
+> > -----Original Message-----
+> > From: Biju Das <biju.das.jz@bp.renesas.com>
+> > Sent: 14 April 2026 19:43
+> > Subject: RE: [PATCH net-next v3 5/5] net: phy: Move phy_init_hw() from
+> > phy_resume() to __phy_resume()
+> >
+> > Hi Andrew,
+> >
+> > > -----Original Message-----
+> > > From: Andrew Lunn <andrew@lunn.ch>
+> > > Sent: 14 April 2026 17:03
+> > > Subject: Re: [PATCH net-next v3 5/5] net: phy: Move phy_init_hw()
+> > > from
+> > > phy_resume() to __phy_resume()
+> > >
+> > > On Sun, Apr 12, 2026 at 03:00:27PM +0100, Biju wrote:
+> > > > From: Biju Das <biju.das.jz@bp.renesas.com>
+> > > >
+> > > > Now that redundant locking has been removed from PHY driver
+> > > > callbacks,
+> > > > phy_init_hw() can be called with phydev->lock held.
+> > > >
+> > > > Many MAC drivers and the phylink framework resume the PHY via
+> > > > phy_start(), which invokes __phy_resume() directly without going
+> > > > through phy_resume(). Keeping phy_init_hw() in phy_resume() means
+> > > > it is not called in this path.
+> > > >
+> > > > Move phy_init_hw() into __phy_resume() so that PHY soft reset and
+> > > > re-initialisation happen unconditionally on every resume,
+> > > > regardless of which code path triggers it.
+> > >
+> > > I would change the order of these patches. First remove the
+> > > redundant locks. You can then put
+> > > phy_init_hw() into __phy_resume(), rather than first moving it into
+> > > phy_resume() and then __phy_resume().
+> >
+> > Agreed.
+>=20
+> One of my colleague pointed out that this patch may break[1], but we don'=
+t have the hardware to
+> test this IP. According to him
+>=20
+>  "It does a phy_init_hw(), resetting the PHY, it applies some ethtool set=
+tings and then it calls
+> phy_start(). Since we are calling phy_init_hw() again during phy_start(),=
+we might be undoing the
+> ethtool settings"
+>=20
+> This kind of cleanup/fixing will be in 7.2 cycle, right?
+>=20
+> [1] https://elixir.bootlin.com/linux/v7.0/source/drivers/net/ethernet/mar=
+vell/mv643xx_eth.c#L2327
+
+Gentle ping for mv643xx_eth. Does this series work for you or is it breaks =
+because of the above findings?
+
+Cheers,
+Biju
