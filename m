@@ -1,80 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797851689;
-	b=JpXGN1V2ef7x9UWRnpOyDjFQ7FhJn+/rC3S5x4oyiV9agAYShg4MsFgUsm6DX+iZUY2m
-	 wsuC5LEgAgjGS7ECYz97jHa1FnyvMlam0wvp5nfS3hSLIcXUyuLWejpw8EpFRJ7spqZnD
-	 K67m0LWT+Q2t+5xgrL5YbTRYRf5LvdugAPImpi8e5UesMhn7o3Z+HHb6SNfpDnt9Dfs9u
-	 EPQYUIqofEvD6bL8yv/l4AScKpczzEacpAsgfVpabxdxrUuLYeIXn/bnzA+6w3oAph3IY
-	 Nv49wrgRH0L+/wSuR5FUUDAKL0Jo8I83I+/1OmQRgGoXI/WrXvrkqQh2dH7vKVPO7hg==
+	t=1797851913;
+	b=pic3W624wyCkB5mEQ/uMg9G4EKOsUg9LmG31qf6ichsPpLHSt70LEQyOQgk7WA7yCq4+
+	 YwIqfQSFMWZ1+UutS1CN/lPTgnxcaIO5+pdM1Szn8ZpscUlsc/7LyArntUzIt/smL75eZ
+	 wu58KwtTe0gYUE7XQ5YMln0Zfjuci7YhVBO/I7rf+8+/4ZpAJQWoze7ndEh/0K4AsKt8l
+	 H43bpxnYrzWI8tqRmMini5+/a71Y3ASHDcN/+CqKhPsAPFa6eGxmO48xjBrVnx61b6Dad
+	 QireiRVhlg0RIgooDYEeg6uN7hzUrtywe3YotH+RLD+taSor70z49ilh46BVzT758rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797851689;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3megvBqZF/WK6NEqMZXo+jQsI1yPKUWsdi097YSBGX0=;
-	b=U4p+xycEGpzadisIU5ZgOhgX86jpHMclJmibflQQLw1VRBeJA7RIz4wCTg3P7BccKyx2
-	 EpGYXehkjEtk3R6ziI+jFsGv9MeBZu47lAMTPMN3qyvHuD+JaV5X5s3QYPeTk09Imcnlk
-	 r6H3Fu+pmVmwClgK1oeuCAv35WNtlIxJA1VD4Clu1uNH+TP5H7hRlt5knMB2BsCgGPmqE
-	 gxcO/2n1dM4lVrOEBN/zf0K426CSA7eU1Yw5Smp+ymYEAw6XH4kjGfx3cFlmR75o2rgvc
-	 B31h4kxQKQWWY09MKvKEsz+AAvnVfqe1dw+dNKaNDa/lkGWGd9AYxcJIlS+gYtPTjJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797851913;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ZJaehoUjh7bpJIpZpvTwhRv6jwroys4aMkt6lQ7/rxA=;
+	b=qYg9uGWb/zjwDubJwTqTXkUKcnQU4G6z/7GvwdK83jmjuY4mx6LXIxhydb34/eFZf5Vx
+	 Rvd/8X4b0xZsI8QichZfpn1dhYsrnp5IO/LHVfzysoxa71bKaqa7xHrfeuDmnj8RTi41R
+	 he9xK85ZJFlzIDc5FpoaStRb+c/nqqKiVZfDJzbwJovGEzLn0hj6m/83MjQoh9x+QKO5y
+	 Jh7Gu11mNKHefIqVncHe6qR0vZBoNrfRnWdEv7sJGAgC66CEaV/i83YpKDeF71f+pVa9g
+	 vsbWgR4Kx00oBt38nif3dK70GH7ACGu8Y5MK8JKi7mY0KQ+ufkMpCBSBwreh11LoaxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=IPtNrmrq;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37A2F606A334;
-	Mon, 21 Dec 2026 11:14:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A2F606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhKHFfS1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 122ED606A333;
+	Mon, 21 Dec 2026 11:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=IPtNrmrq
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 94671C9336; Mon, 21 Dec 2026 20:14:40 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1797851680;
-	bh=VXa/SsmD0yPM9soEgq8B1ootjWxQSDrYPpVJVPYJBKU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=IPtNrmrqs4Dea0CnPJ19ig8LQhkwGK2ZvsMuWxUL1LO+OXvjuuQce9Wx7rLn3shjL
-	 RLo6e4fsdJFyAuuUo/rpJ04JWZAX8sC407ukRgWLOJhjomUb0kCgXaRF1UWtThxsbq
-	 HvgWPkXddz9IX2rRxvqxN3H1+NbysNrV45FR7PcremV/g1IhcFlXUK5V/wyxP77F+u
-	 B9GGwqbbQYOO85ewNmtCekhMJ1oZKwGzSBIZYoVPnAtuf0nb+P8cUeVMVKFJ7stcaN
-	 P5KyI0ku5uyZ6e0Izy/Rz7vUCIGvGzVINusm+pFu5iEEQTx7puVeuGnBPe2qquIYZA
-	 OyK8XhC2dOODA==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	netdev@vger.kernel.org,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Simon Horman <horms@kernel.org>,
-	Eugenio Pérez <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Richard Weinberger <richard@nod.at>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Chris Arges <carges@cloudflare.com>,
-	Paulos Yibelo <habte.yibelo@gmail.com>,
-	Björn Töpel <bjorn@kernel.org>,
-	Jiri Pirko <jiri@resnulli.us>,
-	virtualization@lists.linux.dev,
-	linux-um@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: Re: [PATCH RFC net v13 00/10] more virtio-net csum hardening
-Date: Mon, 21 Dec 2026 20:14:20 +0900
-Message-ID: <20261221.rfcv13-reply-mst.zakinko@snowrabbit.org>
-In-Reply-To: <20261209124715-mutt-send-email-mst@kernel.org>
-References: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
-	<20261209124715-mutt-send-email-mst@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhKHFfS1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE9931F000D9;
+	Mon, 21 Dec 2026 11:18:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797851912;
+	bh=ZJaehoUjh7bpJIpZpvTwhRv6jwroys4aMkt6lQ7/rxA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=dhKHFfS1KV4w3EHGwzOvlRMiW1esXcFtSDFqpzjPCSD9T3QZrVDMbrOvH71FPdzxh
+	 9TTYWzyJueK2W1NBlbkA5Dny4TD4uezLxPn+GEBpsLeI6IcxxTL9YNqoc1P6LiFjqH
+	 Mzo9YCeKuGkydqa1gsoa8SYuz/yVp76JQ/9XV0A5LBvZxzDwmHHb2erI5sfVs5Cfw9
+	 53i6scwLLSZgxTwKDk/NBYftKDWqp7O20jWGS8tkClSwd7FKMcTOEyGcud/tts0XsP
+	 6eyGuj/kyofJ6NVZ0ESgn0wUjosEDDV9BmTXQfHH2YRchU2PzBc6H9QRD2U/e2XF0Y
+	 amTOaztue55hQ==
+Subject: Re: [PATCH net v2 2/2] net/mlx5e: TC, Use the NIC CT context when
+ deleting a CT action
+From: netdev-bot+sashiko@kernel.org
+To: fuwh1120@163.com
+Cc: saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org, stable@vger.kernel.org
+Date: Mon, 21 Dec 2026 11:18:31 +0000
+Message-ID: <179785191151.3147.13010538571083672572@kernel.org>
+In-Reply-To: <20261217105932.3833168-3-fuwh1120@163.com>
+References: <20261217105932.3833168-3-fuwh1120@163.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,355 +64,197 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 12:48:07PM -0500, Michael S. Tsirkin wrote:
-> > The second open issue, completing the checksum at input under nf/BPF
-> > programs that rely on CHECKSUM_PARTIAL, is still open, hence the RFC.
->
-> So we can alleviate this a bit by detecting that someone is
-> looking at the packet and only doing all of these tricks then?
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Thank you, I tried it to see what it takes and what it gives.
+Critical: 0 · High: 3 · Medium: 0 · Low: 0
 
-Most of what can look at a packet between the tap and the wire already
-has a static key: ingress_needed_key, egress_needed_key and
-tcx_needed_key for the tc and tcx hooks, tcf_sw_enabled_key for
-classifiers that run in software, generic_xdp_needed_key. Netfilter
-has one key per family and hook, nf_hooks_needed[][], so I added a
-counter that nf_static_key_inc() and nf_static_key_dec() move along
-with those, for any family and hook. Open vSwitch has no key either,
-so a datapath moves the same counter when it is created and destroyed.
-One helper in net/core/dev.c says whether any of these is on. As all
-of them do, it answers for the whole host and not for a namespace or a
-device, and I think it has to: a packet from a tap can be forwarded
-into any namespace and out of any device.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The sysctl of patch 7 was the natural place for it. I gave it a third
-value: 0 never validates, 1 always, as now, and 2 only while the helper
-says someone can look. It is consulted where the sysctl already is,
-once per CHECKSUM_PARTIAL packet. The default is still 1.
+- [High] The fix covers only one of the paths it is meant to close.
+- [High] net/mlx5e: NULL deref in mlx5e_tc_action_miss_mapping_put() on
+  mode switch
+- [High] net/mlx5e: slab OOB in mlx5_tc_rule_delete() during NIC CT entry
+  flush
 
-With 2 and nothing attached, a packet whose csum_start matches no
-transport header goes through as it does without the series, and a GSO
-packet with csum_start 4 bytes off is accepted. After "nft add chain
-inet t c { type filter hook forward priority 0; }" the first has its
-checksum completed and the second gets EINVAL; after the table is
-deleted both go through again. A clsact qdisc on some other device,
-an nft chain in another network namespace, and an Open vSwitch datapath
-switch it on in the same way.
+--
 
-What I measured does not make a strong case for it, though.
+net/mlx5e: TC, Use the NIC CT context when deleting a CT action
 
-The check itself is cheap. Writing the same IPv4/TCP frame with
-NEEDS_CSUM into a tap, in an arm64 VM, the median over 31 rounds is 271
-ns per frame with 1, 266 ns with 0 and 267 ns with 2 and nothing
-attached; with the nft chain it is 266, 263 and 269. A frame without
-NEEDS_CSUM, which is not checked with any of the three, takes 273 ns
-with nothing attached. So the check is some 4 ns, about 2% of a write,
-and the measurement does not resolve much less than that.
+This commit changes mlx5e_tc_del_nic_flow() to pass tc->ct to
+mlx5_tc_ct_delete_flow() instead of get_ct_priv(flow->priv). When the
+eswitch switches from legacy to switchdev, get_ct_priv() returns the
+uplink CT context before it has been initialized. Taking control_lock on
+that context then dereferences NULL.
 
-And it does not help the program named in the open issue, because that
-program is itself someone looking. I bridged two taps and put a tc
-pedit on the egress of the second that sets one payload byte and has no
-csum action. A TCP packet written with NEEDS_CSUM leaves with a correct
-checksum on the base and with the series. So does a VXLAN packet on
-4789 with a partial inner checksum, since patch 10. The same packet on
-8472, or behind GUE, is not followed: with v13 its checksum is
-completed at ingress, the byte is edited afterwards, and it leaves with
-a wrong TCP checksum. Value 2 does not change that, as the clsact
-qdisc the pedit sits on is what turns the validation on. Without the
-pedit, value 2 does leave that packet alone.
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> index 7810de566564b..ea4cfa791162c 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> @@ -1457,7 +1457,7 @@ static void mlx5e_tc_del_nic_flow(struct mlx5e_priv *priv,
+>  
+>  	free_flow_post_acts(flow);
+>  	mlx5_tc_ct_match_del(tc->ct, &attr->ct_attr);
+> -	mlx5_tc_ct_delete_flow(get_ct_priv(flow->priv), attr);
+> +	mlx5_tc_ct_delete_flow(tc->ct, attr);
 
-So it would restore the old behaviour, and the old cost, on hosts that
-have no netfilter, tc or XDP anywhere, and nowhere else.
+[Severity: High]
+There is a second mode-dependent dispatch further into the same call.
+After the miss mapping put, __mlx5_tc_ct_delete_flow() calls
+mlx5_tc_ct_del_ft_cb(). When the last NIC flow using a CT zone is
+removed, the ft refcount drops to zero and the zone's entries are
+flushed:
 
-It also leaves things uncovered, and the list is open-ended, which is
-what worries me most: a hook attached while a packet is queued behind
-ingress sees that packet unvalidated; a native XDP program on the
-device, LWT BPF programs and xfrm policies have no key; and anything
-that takes packets through an rx_handler would have to register
-itself.
+mlx5_tc_ct_del_ft_cb()
+  rhashtable_free_and_destroy(&ft->ct_entries_ht,
+                              mlx5_tc_ct_flush_ft_entry, ct_priv)
+    mlx5_tc_ct_entry_put()
+      mlx5_tc_ct_entry_del()
+        mlx5_tc_ct_entry_del_rules()
+          mlx5_tc_ct_entry_del_rule()
+            ct_priv->fs_ops->ct_rule_del()
+              mlx5_ct_fs_dmfs_ct_rule_del()
+                mlx5_tc_rule_delete()
 
-For the pedit case itself v14 has something else, a patch of its own.
-The checksum is still completed at ingress, and an skb extension notes
-where it was stored, what was stored and what the field held before.
-Where the packet leaves the stack the sum is taken again from the
-note, and the checksum is stored anew if something wrote to the packet
-in between. With that the 8472 and GUE packets above leave with a
-right TCP checksum, and with the patch below on top, with value 2 as
-well. It has costs of its own, which are in the v14 cover letter: what
-a hook saw can differ from what leaves once something behind the hook
-edits the packet, it takes the last skb extension id, and it does not
-reach an edit behind a veth pair or a packet delivered to the host
-itself.
+For the NIC ct_priv (ns_type MLX5_FLOW_NAMESPACE_KERNEL), the entry
+attrs come from mlx5_alloc_flow_attr(MLX5_FLOW_NAMESPACE_KERNEL), so
+the trailing union only has room for struct mlx5_nic_flow_attr.
 
-I have not put the third value into v14. It is below as a patch on top
-of v14, so that it can be looked at. If it is what you had in mind, I
-can add it to the next round.
+However, mlx5_tc_rule_delete() chooses between the NIC and eswitch
+paths with is_mdev_switchdev_mode(). That is already true during the
+legacy to switchdev teardown, so it would hand a NIC-sized attr to
+mlx5_eswitch_del_offloaded_rule().
 
-Showta
+__mlx5_eswitch_del_rule() treats attr->esw_attr as a struct
+mlx5_esw_flow_attr, which leads to several problems:
 
--- >8 --
-Subject: [PATCH] net: virtio_net_hdr_validate=2, validate only while packets
- are observed
+- It reads split_count and walks dests[].termtbl well past the end of
+  the allocation.
+- It can pass whatever it finds there to mlx5_eswitch_termtbl_put().
+- It runs esw_cleanup_dests() on the same out-of-bounds data.
+- It decrements esw->offloads.num_flows for a rule it never counted.
+- mlx5e_del_offloaded_nic_rule() is skipped entirely, so the NIC chain
+  table references taken for the CT entry rules are leaked.
 
-A sketch of what Michael suggested on v13: do the validation, and the
-software checksum that follows a mismatch, only while something that
-can look at a packet between ingress and egress is attached.
+Before this patch, the NULL dereference on control_lock kept
+mlx5e_tc_del_nic_flow() from reaching this path. With tc->ct passed
+in, it becomes reachable.
 
-The stack has static keys for most of these already: the ingress,
-egress and tcx hooks, classifiers that run in software, generic XDP.
-net_skb_observed() is true while any of them is on, or while a counter
-is that netfilter bumps for every hook it registers, of any family, and
-openvswitch for every datapath.  All of this is for the whole host: a
-packet that enters through a tap can be forwarded into any network
-namespace and out of any device.
+Should the CT entry rule deletion use ct_priv->ns_type, or the
+namespace the rule was added in, instead of the live eswitch mode? Or
+would it be better to flush the NIC tc table before esw->mode is
+switched to MLX5_ESWITCH_OFFLOADS, so none of these helpers see the new
+mode while tearing down legacy NIC state?
 
-The sysctl gets a third value for it.  With 2 the answer is taken once
-per CHECKSUM_PARTIAL packet, where the sysctl is consulted already.
-The default stays 1.
+[Severity: High]
+With tc->ct passed in, mlx5_tc_ct_delete_flow() no longer faults on
+control_lock and continues into __mlx5_tc_ct_delete_flow(). The first
+thing that does is call mlx5e_tc_action_miss_mapping_put(), and that
+helper still picks its behaviour from the live eswitch mode:
 
-Not covered: a hook attached while a packet is queued behind ingress, a
-native XDP program, LWT BPF programs, xfrm policies, packet sockets.
+    struct mapping_ctx *ctx = mlx5e_get_priv_obj_mapping(priv);
 
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
- Documentation/admin-guide/sysctl/net.rst |  4 +++
- include/linux/netdevice.h                | 11 ++++++
- include/linux/virtio_net.h               | 18 +++++++---
- net/core/dev.c                           | 44 +++++++++++++++++++++++-
- net/core/sysctl_net_core.c               | 12 ++++---
- net/netfilter/core.c                     |  2 ++
- net/openvswitch/datapath.c               |  2 ++
- 7 files changed, 84 insertions(+), 9 deletions(-)
+    if (is_mdev_switchdev_mode(priv->mdev))
+        mlx5_del_flow_rules(attr->act_id_restore_rule);
+    mapping_remove(ctx, act_miss_mapping);
 
-diff --git a/Documentation/admin-guide/sysctl/net.rst b/Documentation/admin-guide/sysctl/net.rst
-index 22faaebfcf09..5e99f6550630 100644
---- a/Documentation/admin-guide/sysctl/net.rst
-+++ b/Documentation/admin-guide/sysctl/net.rst
-@@ -258,6 +258,10 @@ When disabled, the header is trusted not to corrupt the packet, and the
- checksum is offloaded to hardware (or not verified if it never reaches
- hardware). This is only safe if no protocol is processing the packets.
- 
-+With 2, the packet is validated only while something that can look at
-+packets is attached anywhere on the host: a netfilter hook, a tc or tcx
-+classifier, generic XDP or an openvswitch datapath.
-+
- The setting is per network namespace, but only writable by the host
- root: it is read-only in a network namespace owned by a user namespace
- other than the initial one, so root there cannot disable the validation.
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index 171ea992ad63..16368fa70548 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -3595,6 +3595,17 @@ static inline bool dev_validate_header(const struct net_device *dev,
- 	return false;
- }
- 
-+/* Is anything attached that can look at a packet between the point
-+ * where it enters the stack and the point where it leaves: a netfilter
-+ * hook, a tc or tcx classifier, generic XDP, or a datapath that
-+ * registered itself with net_skb_observer_inc()?  The answer is for the
-+ * whole host, not for one network namespace or device, as a packet
-+ * can go on to any of them.
-+ */
-+bool net_skb_observed(void);
-+void net_skb_observer_inc(void);
-+void net_skb_observer_dec(void);
-+
- static inline bool dev_has_header(const struct net_device *dev)
- {
- 	return dev->header_ops && dev->header_ops->create;
-diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
-index 18bbff300354..d968d801f12a 100644
---- a/include/linux/virtio_net.h
-+++ b/include/linux/virtio_net.h
-@@ -95,15 +95,23 @@ static inline struct iphdr *virtio_net_ip4_parse(struct sk_buff *skb,
- 	return (struct iphdr *)(skb->data + nhoff);
- }
- 
-+/* Values of net.core.virtio_net_hdr_validate. */
-+enum {
-+	VIRTIO_NET_HDR_VALIDATE_OFF,
-+	VIRTIO_NET_HDR_VALIDATE_ON,
-+	/* Only while something that can look at packets is attached. */
-+	VIRTIO_NET_HDR_VALIDATE_AUTO,
-+};
-+
- /* Defined in net/core/dev.c, enabled while any network namespace
-- * has net.core.virtio_net_hdr_validate set to 0.
-+ * has net.core.virtio_net_hdr_validate set to something other than 1.
-  */
- DECLARE_STATIC_KEY_FALSE(virtio_net_hdr_validate_disabled_key);
- 
- static inline bool virtio_net_hdr_validate_disabled(struct sk_buff *skb)
- {
- 	const struct net *net;
--	bool disabled;
-+	u8 mode;
- 
- 	if (!static_branch_unlikely(&virtio_net_hdr_validate_disabled_key))
- 		return false;
-@@ -113,10 +121,12 @@ static inline bool virtio_net_hdr_validate_disabled(struct sk_buff *skb)
- 	 */
- 	rcu_read_lock();
- 	net = dev_net_rcu(skb->dev);
--	disabled = !READ_ONCE(net->core.sysctl_virtio_net_hdr_validate);
-+	mode = READ_ONCE(net->core.sysctl_virtio_net_hdr_validate);
- 	rcu_read_unlock();
- 
--	return disabled;
-+	if (mode == VIRTIO_NET_HDR_VALIDATE_AUTO)
-+		return !net_skb_observed();
-+	return mode == VIRTIO_NET_HDR_VALIDATE_OFF;
- }
- 
- /* nsh_gso_segment() gives up once the GSO recursion count passes
-diff --git a/net/core/dev.c b/net/core/dev.c
-index ff2ac808ba75..e0ffea3549db 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -2432,7 +2432,7 @@ DEFINE_STATIC_KEY_FALSE(netstamp_needed_key);
- EXPORT_SYMBOL(netstamp_needed_key);
- 
- /* Enabled while any network namespace has net.core.virtio_net_hdr_validate
-- * set to 0.
-+ * set to something other than 1.
-  */
- DEFINE_STATIC_KEY_FALSE(virtio_net_hdr_validate_disabled_key);
- EXPORT_SYMBOL(virtio_net_hdr_validate_disabled_key);
-@@ -6019,6 +6019,48 @@ void generic_xdp_tx(struct sk_buff *skb, const struct bpf_prog *xdp_prog)
- 
- static DEFINE_STATIC_KEY_FALSE(generic_xdp_needed_key);
- 
-+/* Observers that have no static key of their own here: netfilter
-+ * hooks of any family, the openvswitch datapath.
-+ */
-+static DEFINE_STATIC_KEY_FALSE(net_skb_observers_key);
-+
-+void net_skb_observer_inc(void)
-+{
-+	static_branch_inc(&net_skb_observers_key);
-+}
-+EXPORT_SYMBOL_GPL(net_skb_observer_inc);
-+
-+void net_skb_observer_dec(void)
-+{
-+	static_branch_dec(&net_skb_observers_key);
-+}
-+EXPORT_SYMBOL_GPL(net_skb_observer_dec);
-+
-+bool net_skb_observed(void)
-+{
-+#ifdef CONFIG_NET_INGRESS
-+	if (static_branch_unlikely(&ingress_needed_key))
-+		return true;
-+#endif
-+#ifdef CONFIG_NET_EGRESS
-+	if (static_branch_unlikely(&egress_needed_key))
-+		return true;
-+#endif
-+#ifdef CONFIG_NET_XGRESS
-+	if (static_branch_unlikely(&tcx_needed_key))
-+		return true;
-+#endif
-+#ifdef CONFIG_NET_CLS_ACT
-+	/* Classifiers on a qdisc that is not clsact or ingress. */
-+	if (static_branch_unlikely(&tcf_sw_enabled_key))
-+		return true;
-+#endif
-+	if (static_branch_unlikely(&generic_xdp_needed_key))
-+		return true;
-+	return static_branch_unlikely(&net_skb_observers_key);
-+}
-+EXPORT_SYMBOL_GPL(net_skb_observed);
-+
- int do_xdp_generic(const struct bpf_prog *xdp_prog, struct sk_buff **pskb)
- {
- 	struct bpf_net_context __bpf_net_ctx, *bpf_net_ctx;
-diff --git a/net/core/sysctl_net_core.c b/net/core/sysctl_net_core.c
-index fc4e0e9e865d..74537ac9f871 100644
---- a/net/core/sysctl_net_core.c
-+++ b/net/core/sysctl_net_core.c
-@@ -706,6 +706,7 @@ static int virtio_net_hdr_validate_sysctl(const struct ctl_table *table,
- 					  size_t *lenp, loff_t *ppos)
- {
- 	u8 *value = table->data;
-+	bool was_on, is_on;
- 	u8 old, new;
- 	int ret;
- 
-@@ -720,8 +721,10 @@ static int virtio_net_hdr_validate_sysctl(const struct ctl_table *table,
- 	old = READ_ONCE(*value);
- 	ret = proc_dou8vec_minmax(table, write, buffer, lenp, ppos);
- 	new = READ_ONCE(*value);
--	if (write && !ret && old != new) {
--		if (new)
-+	was_on = old == VIRTIO_NET_HDR_VALIDATE_ON;
-+	is_on = new == VIRTIO_NET_HDR_VALIDATE_ON;
-+	if (write && !ret && was_on != is_on) {
-+		if (is_on)
- 			static_branch_dec(&virtio_net_hdr_validate_disabled_key);
- 		else
- 			static_branch_inc(&virtio_net_hdr_validate_disabled_key);
-@@ -798,7 +801,7 @@ static const struct ctl_table netns_core_table[] = {
- 		.mode		= 0644,
- 		.proc_handler	= virtio_net_hdr_validate_sysctl,
- 		.extra1		= SYSCTL_ZERO,
--		.extra2		= SYSCTL_ONE
-+		.extra2		= SYSCTL_TWO
- 	},
- 	/* sysctl_core_net_init() will set the values after this
- 	 * to readonly in network namespaces
-@@ -914,7 +917,8 @@ static __net_exit void sysctl_core_net_exit(struct net *net)
- 	tbl = net->core.sysctl_hdr->ctl_table_arg;
- 	unregister_net_sysctl_table(net->core.sysctl_hdr);
- 	BUG_ON(tbl == netns_core_table);
--	if (!net->core.sysctl_virtio_net_hdr_validate)
-+	if (net->core.sysctl_virtio_net_hdr_validate !=
-+	    VIRTIO_NET_HDR_VALIDATE_ON)
- 		static_branch_dec(&virtio_net_hdr_validate_disabled_key);
- #if IS_ENABLED(CONFIG_RPS)
- 	kfree(net->core.rps_default_mask);
-diff --git a/net/netfilter/core.c b/net/netfilter/core.c
-index 44c856c1e621..cd327dd0f9f0 100644
---- a/net/netfilter/core.c
-+++ b/net/netfilter/core.c
-@@ -358,6 +358,7 @@ static inline bool __maybe_unused nf_egress_hook(const struct nf_hook_ops *reg,
- 
- static void nf_static_key_inc(const struct nf_hook_ops *reg, int pf)
- {
-+	net_skb_observer_inc();
- #ifdef CONFIG_JUMP_LABEL
- 	int hooknum;
- 
-@@ -373,6 +374,7 @@ static void nf_static_key_inc(const struct nf_hook_ops *reg, int pf)
- 
- static void nf_static_key_dec(const struct nf_hook_ops *reg, int pf)
- {
-+	net_skb_observer_dec();
- #ifdef CONFIG_JUMP_LABEL
- 	int hooknum;
- 
-diff --git a/net/openvswitch/datapath.c b/net/openvswitch/datapath.c
-index b2a0b09fd4a5..c71e9b0807e8 100644
---- a/net/openvswitch/datapath.c
-+++ b/net/openvswitch/datapath.c
-@@ -1926,6 +1926,7 @@ static int ovs_dp_cmd_new(struct sk_buff *skb, struct genl_info *info)
- 
- 	ovs_net = net_generic(ovs_dp_get_net(dp), ovs_net_id);
- 	list_add_tail_rcu(&dp->list_node, &ovs_net->dps);
-+	net_skb_observer_inc();
- 
- 	ovs_unlock();
- 
-@@ -1974,6 +1975,7 @@ static void __dp_destroy(struct datapath *dp)
- 	}
- 
- 	list_del_rcu(&dp->list_node);
-+	net_skb_observer_dec();
- 
- 	/* OVSP_LOCAL is datapath internal port. We need to make sure that
- 	 * all ports in datapath are destroyed first before freeing datapath.
+On the legacy to switchdev path from the commit message, esw->mode is
+already MLX5_ESWITCH_OFFLOADS by the time mlx5e_tc_nic_cleanup() walks
+tc->ht, so is_mdev_switchdev_mode() returns true.
+
+The NIC flow was offloaded in legacy mode. There,
+mlx5e_tc_action_miss_mapping_get() returns before calling
+esw_add_restore_rule(), so attr->act_id_restore_rule is NULL.
+mlx5_del_flow_rules() dereferences handle->rule[0] without checking
+handle. Doesn't this just move the NULL dereference from control_lock
+into mlx5_del_flow_rules()?
+
+mlx5e_get_priv_obj_mapping() makes the same check and returns
+esw->offloads.reg_c0_obj_pool instead of tc->mapping. The miss mapping
+id was allocated from tc->mapping, so mapping_remove() would look it up
+in the wrong pool and the entry in tc->mapping would be leaked. If
+reg_c0_obj_pool has not been created yet at this point, or has already
+been destroyed, mapping_remove() would also take ctx->lock on a NULL or
+stale pointer.
+
+ct_priv already records its namespace in ct_priv->ns_type. Could
+mlx5e_tc_action_miss_mapping_put() key off that, or off the namespace
+the flow was added with, rather than is_mdev_switchdev_mode()? Without
+something like that, the NIC teardown here still seems to crash during
+the mode switch.
+
+[Severity: High]
+Does this cover every path that can reach the uninitialized uplink
+contexts?
+
+free_flow_post_acts() runs just before the patched line. It calls
+mlx5_free_flow_attr_actions() on each cloned post-act attr of the NIC
+flow, and that function still uses the mode-dependent lookups:
+
+drivers/net/ethernet/mellanox/mlx5/core/en_tc.c:mlx5_free_flow_attr_actions() {
+    ...
+	if (attr->post_act_handle)
+		mlx5e_tc_post_act_del(get_post_action(flow->priv), attr->post_act_handle);
+    ...
+	mlx5_tc_ct_delete_flow(get_ct_priv(flow->priv), attr);
+
+	free_branch_attr(flow, attr->branch_true);
+	free_branch_attr(flow, attr->branch_false);
+}
+
+During the mode switch, the teardown path is:
+
+mlx5e_vport_rep_load()
+  mlx5e_vport_uplink_rep_load()
+    mlx5e_netdev_change_profile()
+      mlx5e_detach_netdev()
+        mlx5e_cleanup_nic_rx()
+          mlx5e_tc_nic_cleanup()
+            rhashtable_free_and_destroy(&tc->ht, _mlx5e_tc_del_flow)
+              mlx5e_tc_del_nic_flow()
+
+On this path is_mdev_switchdev_mode() is already true. Also,
+rep->rep_data[REP_ETH].priv already points to the zeroed rpriv. But
+mlx5e_tc_esw_init() has not run yet, so uplink_priv->post_act and
+uplink_priv->ct_priv are both NULL.
+
+parse_tc_actions() splits a NIC flow after any non-clear CT action that
+is not the last action. So a common rule like "ct zone X pipe goto
+chain Y" gets a cloned post-act attr. In legacy mode,
+alloc_flow_post_acts() registers it with
+mlx5e_tc_post_act_add(tc->post_act, attr).
+
+On teardown, would mlx5e_tc_post_act_del() then get a NULL post_act?
+
+drivers/net/ethernet/mellanox/mlx5/core/en/tc/post_act.c:mlx5e_tc_post_act_del() {
+	if (!IS_ERR_OR_NULL(handle->rule))
+		mlx5e_tc_post_act_unoffload(post_act, handle);
+	xa_erase(&post_act->ids, handle->id);
+	kfree(handle);
+}
+
+That NULL dereference would happen before the line fixed here is reached.
+
+A later CT action can also end up in a post-act attr, for example with
+"ct zone 1 pipe ct zone 2 pipe goto chain 1". In that case the
+get_ct_priv() call in mlx5_free_flow_attr_actions() passes the NULL
+uplink ct_priv to mlx5_tc_ct_delete_flow(). That function calls
+mutex_lock(&priv->control_lock) without a NULL check, which is the crash
+the commit message describes. Branch attrs freed through
+free_branch_attr() seem to reach the same code.
+
+On the add side, tc_act_post_parse_ct() offloads CT with
+parse_state->ct_priv, which is tc->ct for NIC flows.
+
+Could the NIC-owned contexts (tc->ct and tc->post_act) also be passed
+through free_flow_post_acts(), mlx5_free_flow_attr_actions() and
+free_branch_attr() for NIC flows? Another option would be to record the
+owning ct_priv and post_act when the flow is added.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217105932.3833168-1-fuwh1120%40163.com
