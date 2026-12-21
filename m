@@ -1,51 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.74.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797882721;
-	b=vNojVpHvmFYsPwRDzFFtmHZIevM0ycaYqileEsswO5G33eiO/9AxxFubBo/mrpZ67C+r
-	 +URQXSMPc9aaebXKIZgwuK1juTaGBWZYs4SaJ5Tp1dJ3uvcllPBdNCrLwI05QAq001lN9
-	 KZetD2VCmHC8t1o1RJ1W7J90Gtu4iTmYqIESWkTb+Nx7Eh0okMTjmjN+bBtcRQ38dVHdY
-	 PwC3AVHT5MGRdKLZg/LNcielGhvRvWaHlW9g9ZcJxsLcUKSkSdRDvM4da181TcMGrbMjt
-	 b111zty/ViVBefC1njbrELmy/PLUxOmJItcwZIcA1G0X8CExoqnQRSo2C33rRKb27fg==
+	t=1797882901;
+	b=ExAgGCukIb+BmWiVtNz80l/i8LNqqc9ve2ZvEC0zZzo/oNQsyGafDpuABW6prHVjxDk5
+	 Sb0qfoI5JstwgNL+tGr7tfv0Ulo0YU251r5KHQsSSRWrS45rb/JQBxpbUA8X/cvut2iQJ
+	 RiM/c2LOMZxvmXMBFrZx9iu7L4gL8QdUi23oxpRg2B1XspKu7QzcJEaVgxpQifuS3j9xD
+	 Lv+uQsgA5BWS63AxkVagwclFw1jCcSmb6RTsU1hh8lMCHrrfekyDZQL8jqKv5q+yCxxru
+	 NmeivRpsmsyQYlqx2aWaHB7G/BLMGj70fkLRX4zv81lqqFTVsD1/W2XSE4+pIrFAedQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797882721;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:
-	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Date:Subject:
-	 Message-Id:Cc:To:X-Mailer:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Info-Out:X-JNJ;
-	bh=2a0b+j8Tffxqe4kO5gJ28NxCuGT0NGRvjJSoD2KAGAw=;
-	b=IUMGQ6V3RLI/s/zbR3AtuJPL738gdKF7NoKgX0hbh2IG74mP7atZagSsTHo7VNto/D0D
-	 b/bj+T5AyuEuk2NE8QQ0eVeWLh+MjlvKtpND6dIzcK1T0yGABs6QGT7gjKHUDGbUJyqkm
-	 hLFLHgfmLpk8akyWxWnYKVIxfQKEIKr3xAnf8A3mH4F/dQ7ME3SNXPZkl9vDJWpbYNFWs
-	 sQLiCJGhH68Xkn9WweaJBTxM1eKNfPuiHghlVmfOPIg9mrB1bsAHsL/dD8QZdYs98JeHb
-	 9ZnUq7/adMIFwUXJUYP1fVlw0faqPnyGpcP/US2g04rfq5ZBQ7c0RgyzUmdqKB/nIgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797882901;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=jp7eaGVZiN+OlmQ4mFBheWleRh83YB8MNGwNJDjU7fo=;
+	b=b9s8q/O1icA5FmL7JlHUsg6jb3GeyKTal9PfrFGA9m46ZPAG2quRS8UBUx3fgV+L35jl
+	 A5cNVJKiS9TUEAbjA39v3DB0F29YUIfqeM/BOnkVhkSJF60CZ/W8yCVZvFr1lZFD04w9L
+	 up/jMLWDkZ4NM/xL52KZm4kM9B8ISal7dKx4x/GUKO84+KM7R59HnEeCZjEU4veWM9YKw
+	 upLULqzAsz1FWXw6h5g5jVYiCj/pPR73m+Xv0Qwb07pvJZ8mP7teWNvQo6Gi2pba/9R/Y
+	 9LMk4jckz9X1MMw5vxx3ZS4lsJPFV1mOKnFmVuiUjvP/nqzzCISljwGCqCpVjqiTzyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=k9Apbak3;
-	arc=none smtp.remote-ip=57.103.74.154
-Received: from outbound.ms.icloud.com (ms-2004c-snip4-3.eps.apple.com [57.103.74.154])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=Pndx4Ppo;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E917E606A333
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 19:52:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E917E606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9BE9606A336
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 19:55:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9BE9606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=k9Apbak3
-Received: from outbound.ms.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-3a-20-percent-0 (Postfix) with ESMTPS id AE7751800132;
-	Mon, 21 Dec 2026 19:51:56 +0000 (UTC)
-X-ICL-RepId: 01a29a29-21ba-7d80-b4ca-77ab43cbf103
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797882720; x=1829418720; bh=2a0b+j8Tffxqe4kO5gJ28NxCuGT0NGRvjJSoD2KAGAw=; h=Content-Type:From:Mime-Version:Date:Subject:Message-Id:To:x-icloud-hme; b=k9Apbak3Lwkd6Pf6r4CdgRqNP4NzkjrviWgbSbwrtx299ySKbO7kQS/l94YJzzbou27TTlMXNsEZJAIFgWvvtfbGVEdgrQcmNT9P5AS34j0kpR7RMr7kcvyz3XtSwzljqWOEqws+3N2rMp38sRgE8c9dffmlq+KI8AuffgfYF6E3gKQZVBTjvzhhmbtixRnqnj7ddvg3zqg2dqCwC9eIBU8k+t8E3PxojNIc2g5yLhqOVRS9I3aHPHi99dEi1K05O5UM4t6+XWbpsUhFJ3PcwHjNAiURMJz9FzEBuw3VJNIVfKeyKTc2oX4p8+OgaPwwTAT1NIaJ2MsrCxlykluhog==
-Received: from smtpclient.apple (unknown [17.156.208.39])
-	by p00-icloudmta-asmtp-us-west-3a-20-percent-0 (Postfix) with ESMTPSA id 9DED9180019A;
-	Mon, 21 Dec 2026 19:51:55 +0000 (UTC)
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
-From: whipsee@icloud.com
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=Pndx4Ppo
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c598afac7ebso22433066b.1
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 11:55:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1797882899; x=1798487699; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jp7eaGVZiN+OlmQ4mFBheWleRh83YB8MNGwNJDjU7fo=;
+        b=Pndx4PpoW7VnOTLAMPQKuJSJ2CcMePV/N7K1W/mPLfSz6OuUv1FCITnwPFi0qXWacL
+         kfIInxUmA1wsl/iyeJpvfgD01KMe5wm0jA6Kh1h+fOFptcpuNsEyPj6RMnQytS1qdsHz
+         N0caIQASzXxOJngxfOM2vnDjky2GJ+pCYG7N8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797882899; x=1798487699;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jp7eaGVZiN+OlmQ4mFBheWleRh83YB8MNGwNJDjU7fo=;
+        b=AWxGKL5r2waGtcyamsgh8mDOAWWJZzCebw/8ExUw48IM8QYartGIR84Ou5t+GUxIiS
+         8tbQ3XktX1rRrHttpNDubtKtx+sbOzX08xIhwoASXmmoeebvcajGCXCLZXlvLej6/Wy/
+         /QaEF5q2x4+ROJ3VAz4y9VkXBXXiL1Pd4VPaFlhLm7Jx2nWNV8MkOEU2pjpEufItiRdW
+         ODJ+RWPzELs3UH/apxwUq8PSL3zCiP/KdbcColHsSH6NxwgR9otzLWzBn0ycXJnfLenq
+         bt7IrJc76XlWZTg3pJiDFcJhfrT8gbphf5/ewKiZXCT2otezhb5VhZKcaSB6Gt2ptwGT
+         BtHQ==
+X-Forwarded-Encrypted: i=1; AL+hErG8P8CP1h8CIHT4JTad0GFefGkGvjI1xHyZZ2mxFIAlH5LlVdlQiV4bJgSdi9UUo1WT8j6Q7mU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFaL3DasQsebYXa5xmanZz1ep9tA2mDJBiBM1DkblmE7knvJh57
+	SjMx08+Y54G22rVmJjoKrHSEV4wQVzGh/d+0e0i+VT9ZIg3i7zS9m/uqRXf9P4jdJDSNGpouCP4
+	yBgJ9OF0=
+X-Gm-Gg: AZFdTZfZiHbIXxyPWHNmVIWC3E5xTRNd8gmN6Wl9p9PgXn95tvdn5Hz9C+E66MDrQOy
+	jOtlV/oS77TB8WPLo7IZkyUcVywN6fauBjLrs4kJN+INojnKrWFZQ2WTvopj8D90bgAIbQp9HCF
+	AFh4H71wU1m1m2DW89nanRrcA3UYQBMFpcyYyDCvN69Z74h+UlHVJYvI7iKyW+oVMCciLW9nbPR
+	OpbkJMXqZPoAJbMEUmVNgT6ZQh8IPHMX3/1mgqyKSgVyrhuH4l9sl1xsk9s1Ec0TJwxBHP4KTWm
+	f0jRwH6omZwihxp5WJBvzMBn6WcaMix/hr2tsUkuZUUHj2eyXIIBbwgZ7y+q6A/2RKMeplqdQzO
+	oVXRphz77MKG7eqzqeso4doc4AJS0h+4pgWSxbiMfCcHN+Mdhm842+VSF2z/G5Ias5/sL6rQhcs
+	S/Fe/r41iFPrKS68eFfW5manwWOu6reHcrVmeNETiR59qWjoIpYKTwUEcDgh0CsIx1BRF7tjNk/
+	hdIMc5C7Gk2+8652jf14fXMdivu7AX0Yr1gV3mDOhFWYP2eNFyC4+JYROjXgatBgFRj8T3G9VJ2
+	KLq8c+Q5RPsgGV/86QRuSPkSbb4D5CnwZzjvXJTSX+kFI5cJ3VGrTwU7h8iYqSsA62Txag6wf1B
+	eXb3BT9usffljKTqfggQYuFiv
+X-Received: by 2002:a17:907:86a3:b0:c52:7251:15ed with SMTP id a640c23a62f3a-c599c6e9b75mr535737866b.32.1797882898684;
+        Mon, 21 Dec 2026 11:54:58 -0800 (PST)
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com. [209.85.208.44])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65de39sm193687466b.73.2026.12.21.11.54.57
+        for <netdev@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 11:54:58 -0800 (PST)
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso26805a12.1
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 11:54:57 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHNyhYTQfUZyKpWxZ1jhr/RCnEaFqIY+nnhGTf2FfcQTe3MVj/exDNw41j1oFBnDy+D8OljUx0=@vger.kernel.org
+X-Received: by 2002:a05:6402:c952:10b0:6d2:1dbf:49eb with SMTP id
+ 4fb4d7f45d1cf-6d21dbf4e31mr883890a12.23.1797882897745; Mon, 21 Dec 2026
+ 11:54:57 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -54,148 +93,29 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Date: Mon, 21 Dec 2026 21:51:43 +0200
-Subject: [PATCH net] mptcp: diag: fix use-after-free in subflow_get_info()
-Message-Id: <05080F67-977C-44E5-B1DB-D95F84CE93B3@icloud.com>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org
-To: netdev@vger.kernel.org, mptcp@lists.linux.dev, matttbe@kernel.org,
- martineau@kernel.org, geliang@kernel.org
-X-Mailer: iPhone Mail (24D5036h)
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0NyBTYWx0ZWRfX7PQY4j/hoDCy
- CW1im4WqILlttNX5isDkNO4bWCA+gFGpEesxroxeXotnhmTyg0NQj6hE6EEJzHb6OjhcLXjwHwG
- K1bcOVUnSvAy0YdezPk3AT1Jez0mA61epsGoIAW17D4LM+b1bnqoqsrtSE6uVnkuLbLQIajRwzK
- wumxCiwjjWmVm1biUrxL15Z9gTWWLoBK9Ji7ZzmLwofv3Bt6Cg7jRiZq4BVIsf8hxCkpxR49NMR
- PN29iYchT5pTczcRXLKB1yyGtltrDANsZ5wC6osexNxSEOhd1qD6/IB/JykOCDmRywYZGlSzJ9E
- cwTsd52wbHbymmWhD7nOuZfW0bs8nkmPHoW32is/6pT94DU5/8t7THoFch5bD4=
-X-Proofpoint-ORIG-GUID: 2cK2BtvEBPmofc7QuQCmjVD9QpqKGj2w
-X-Proofpoint-GUID: 2cK2BtvEBPmofc7QuQCmjVD9QpqKGj2w
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0NyBTYWx0ZWRfXzbIr+2TasQs4
- XWMxbPGLEhutaS8Z3nSOoN1H3ejQq2Jk9vKBmfyR9aeUNaBZzMIzuVpM1bA+pJ3FzQWHPLiVrrc
- vC/viDPkq0stf/3GDS8QfLOHPHlS2wY=
-X-Authority-Info-Out: v=2.4 cv=OYgNnRTY c=1 sm=1 tr=0 ts=6b29835e
- cx=c_apl:c_pps:t_out a=kRaGL2Q7qLiahLf3O6OaIA==:117
- a=kRaGL2Q7qLiahLf3O6OaIA==:17 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10
- a=x7bEGLp0ZPQA:10 a=CiqM-0kdyKwA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=wbbCu9YnSpm8ZdSLOl1R:22 a=AAKO-It69yxVJjVG_j8g:22 a=WLPImCM-SgL-2HRwtqUA:9
- a=CjuIK1q_8ugA:10
-X-JNJ: AAAAAAAB1pbbquJlF3q183uZFvQXjf91qsKLJ3bE5y7uZ1E1Iurcg+Z4Ho0XzkYk21pgHT
- x+5fez/Hd1w3UenmLw7+CUTN4i0ekPnhhSsqEGzMEUPaE9OG4HcUgt0bneyuBPPfiTED6q
- QbEeu+WLAeJNjbOeAZ6apnRSwWod8+AYKVktcKKQHzktlf5y1np3M9LNcM8PYxnIikyKpP
- Amy9FB4GDCv7Yg2XI511UcHqDaZmwBF7IjuJmMcleKVQVWBSEVvH51h9cO5xTOlxPrx6Eg
- 5xOhmrVVxMh1C66J4uogXbRpn4LClxgwP/2Vcg0byqCJyFIqfE++VLpg/0EDV5msiXp1t8
- mveFGKwCpQX9GUlTw2g2EMNFw/NdwRsFJ4kMnSZ4P030rv56FvTkIqfdNhCvMlXaoc+hYQ
- 9km7do/XH0hoNxoJQisEPgPVjCNNW5LCPRM7tsTohbBK1ELZRpukOaseMlwEtf0vRyqb+L
- 9u/Lk1yUJqEyCYYELGdGPhVsGR6RKpnZcvhvd0Iy4gLNy3EEGsLZnW/Y2P5CCFnNU/67DD
- uoS0oTUOD10ANIKWQlVuNL5Gwm8OgsOnkAQBE44PvqnvipKWXhLa5cr4efMLrG3CiAIj7y
- /vjlY4dylsbg1mEq/GnV0KUt8sz+Y5OUYThdk4JKHoOWIMrIbY/QPsJM7aM85hOVuQ4M3J
- 7tpCEM0gthd3o8o5BiDvTn3Pop+hrVpyxYPn/sRySkYOlgtq2XsRPIKnMATu07sucYzg2L
- ifaBdR/uSW7vNC+g4vQ0pOlsBAVA8/epNXNeNBWG3D/It1lOSWV9miAb7GtrKOQlj9I4vH
- zkmqRVUV/XgS5xwlbF6OkCzC2oeaNeKkM6BW544bAX2zeV6zm8Rzre1FmWpwRILoyT/F08
- qRclBxsUUGFlo+joEsJ9lBOatauIVsT9lKa9vvTRM3ZPw9+IIZQptnNwPE3SwY3xOpAs+s
- B9qsOlmbThMvAxE/v+W2z3IuODksH3ljttVEo8FYMUxWkQr5ziAf1vx8Ohf7f5MbcVyA+a
- zfz4zn9PsbRHAtmcLhyXiCaZYGAuFTbLMfen22AmP/Wmw2DwXuAjtzcmTXOAOM2VlumI7v
- tBTTx/lx5q0t7zecQAuNqz53KiPNnD+ylUwsCT8FMtGl6esMQYWofklzCygos/Xy21jWv7
- ljhHOwaedVhkfB/00q8BO3yz0l5355psnKRfNeJq0InW7p8a3iqtqrESotbUyXoT8ClmTO
- 75xXo7KknqHBeTPZGOOUZhyBnU9sK8Ekw+cH4JQOhLANoGd58zuwvnYJWBXkTGXBPxEvHJ
- IHUi+AcGuEp0WCYuba
+MIME-Version: 1.0
+References: <20261220222308.3384451-1-kuba@kernel.org> <20261221185453.GA3464525@ax162>
+ <20261221114912.0eb5b8db@kernel.org>
+In-Reply-To: <20261221114912.0eb5b8db@kernel.org>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Mon, 21 Dec 2026 11:54:41 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wgn+wu3fWZze1HAwmhhdc59Or2GRxNM6zg1YOfuhZxA4w@mail.gmail.com>
+X-Gm-Features: Aa3M54pnZcX6VusSDq98xp97KgwNclq_pfHCp4vbJW_D-lVW1FOOZzyvJJPhkQQ
+Message-ID: <CAHk-=wgn+wu3fWZze1HAwmhhdc59Or2GRxNM6zg1YOfuhZxA4w@mail.gmail.com>
+Subject: Re: [GIT PULL] Networking for v7.5
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: Nathan Chancellor <nathan@kernel.org>, pabeni@redhat.com, willemb@google.com, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-bluetooth@vger.kernel.org, rosenp@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-tcp_diag_dump() collects the sockets of an ehash bucket under the bucket
-lock, takes a reference on each of them, drops the lock and fills the
-netlink reply afterwards. For a subflow, tcp_diag_get_aux() reads
-icsk_ulp_ops and then calls subflow_get_info().
+On Mon, 21 Dec 2026 at 11:49, Jakub Kicinski <kuba@kernel.org> wrote:
+>
+> Linus, if you care would you be willing to take the "fix" directly?
+> Or feel free to slop code your own fix (pretty sure the posted
+> patch is pure slop given the author).
 
-subflow_get_info() takes the subflow socket lock first and enters the
-RCU read side only after that. If the subflow is closed in between,
-tcp_cleanup_ulp() runs subflow_ulp_release() under the socket lock. That
-queues the context for freeing, but leaves icsk_ulp_data pointing to it.
-tcp_cleanup_ulp() then clears only icsk_ulp_ops.
+I'll take the fix once I get to the networking pull. I'm working
+mainly on the -tip branches and some core kernel stuff today, I think.
 
-When the reader waited for the socket lock, or was delayed before it,
-the grace period can end before the reader calls rcu_read_lock(). The
-read side does not protect the context in that case, because the free
-was queued before it started. The reader loads the stale icsk_ulp_data
-and reads freed memory, which is then returned to user space in the
-netlink reply.
-
-Check icsk_ulp_ops again once the lock is held and the RCU read side is
-entered. A cleared pointer means the ULP was already released, so report
-no subflow info, as is done when the context pointer is NULL.
-
-The window is narrow. To reproduce it reliably, add mdelay(1) before
-lock_sock_fast() in subflow_get_info() and dump MPTCP subflows with
-sock_diag while short-lived MPTCP connections are created and closed.
-KASAN then reports, on a kernel with that delay (line numbers include
-the added delay):
-
- BUG: KASAN: slab-use-after-free in subflow_get_info (net/mptcp/diag.c:40)
- Read of size 1 at addr ffff888003aa6864 by task poc/38
-
- Call Trace:
-  <TASK>
-  subflow_get_info (net/mptcp/diag.c:40)
-  tcp_diag_get_aux (net/ipv4/tcp_diag.c:103 net/ipv4/tcp_diag.c:138)
-  inet_sk_diag_fill (net/ipv4/inet_diag.c:333)
-  sk_diag_fill (net/ipv4/tcp_diag.c:284)
-  tcp_diag_dump (net/ipv4/tcp_diag.c:538)
-  __inet_diag_dump (net/ipv4/inet_diag.c:823)
-  netlink_dump (net/netlink/af_netlink.c:2366)
-  __netlink_dump_start (net/netlink/af_netlink.c:2481)
-  inet_diag_handler_cmd (net/ipv4/inet_diag.c:983)
-  netlink_rcv_skb (net/netlink/af_netlink.c:2591)
-  netlink_unicast (net/netlink/af_netlink.c:1342)
-  netlink_sendmsg (net/netlink/af_netlink.c:1927)
-  __sys_sendto (net/socket.c:816)
-
- Allocated by task 46:
-  subflow_create_ctx (net/mptcp/subflow.c:1938)
-  subflow_ulp_init (net/mptcp/subflow.c:2077)
-  tcp_set_ulp (net/ipv4/tcp_ulp.c:150)
-  mptcp_subflow_create_socket (net/mptcp/subflow.c:1899)
-
- Freed by task 12:
-  kvfree_rcu_cb (mm/slub.c:6897)
-  rcu_core (kernel/rcu/tree.c:2919)
-  handle_softirqs (kernel/softirq.c:669)
-
- Last potentially related work creation:
-  call_rcu (kernel/rcu/tree.c:3395)
-  mptcp_subflow_free_ctx (net/mptcp/protocol.h:819)
-  tcp_cleanup_ulp (net/ipv4/tcp_ulp.c:124)
-  tcp_v4_destroy_sock (net/ipv4/tcp_ipv4.c:2491)
-  inet_csk_destroy_sock (net/ipv4/inet_connection_sock.c:1305)
-  __tcp_close (net/ipv4/tcp.c:3319)
-  __mptcp_close_ssk (net/mptcp/protocol.c:2764)
-
-Fixes: b8adb69a7d29 ("mptcp: fix lockless access in subflow ULP diag")
-Assisted-by: Claude:claude-sonnet-5-5
-Signed-off-by: Mihalis Haatainen <mihalis.haatainen@bountyy.fi>
----
- net/mptcp/diag.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/net/mptcp/diag.c b/net/mptcp/diag.c
-index 70cf9ebce83..a6827245b9d 100644
---- a/net/mptcp/diag.c
-+++ b/net/mptcp/diag.c
-@@ -29,6 +29,13 @@ static int subflow_get_info(struct sock *sk, struct sk_bu=
-ff *skb, bool net_admin
-=20
- 	slow =3D lock_sock_fast(sk);
- 	rcu_read_lock();
-+	/* tcp_cleanup_ulp() clears icsk_ulp_ops after subflow_ulp_release(=
-)
-+	 * queued the context for freeing, but leaves icsk_ulp_data danglin=
-g.
-+	 */
-+	if (!inet_csk(sk)->icsk_ulp_ops) {
-+		err =3D 0;
-+		goto nla_failure;
-+	}
- 	sf =3D rcu_dereference(inet_csk(sk)->icsk_ulp_data);
- 	if (!sf) {
- 		err =3D 0;
---=20
-2.43.0
-
+              Linus
