@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874461;
-	b=iROPZSGw9clb1aZhODExA6VnXawhFeKVjthV+muhPJNmkB1Pf3vAwPOufsZ1NoPHKndF
-	 xD3I+luLUtIG/BrRy+Lf72mqqGHkeJRwJq0PXB3gfgCMlq7xNxfKKu6B6arNnpC5imHg2
-	 I5YWV1N0iQ0MxImL6ilRjrzeKiGdPTohQGywb30xnW7Thgs+/iPQ6CC+JfVdI81w7X6lQ
-	 5xdIXlXdbD3KaFa4ntBJEdHh4xSgZ5hqide5DpxsG5De3eAoAl2yRU3LJQn/OL8RMRwsj
-	 9LW3FJ4uBH543oUVcbC6dcA0RDTuS/loBBmZQr2slkN4C9snUks2mJd7K5297kO0Y4g==
+	t=1797874476;
+	b=vr9gYJC2s5RJg6SBz7eGa2Vp5r+yhc83LCXmFkKPlHrBqXnQ/NgvQSnABki0ZiEJUggs
+	 6lChmtr4t4WYK0cA/QxkAhpD7jSvTHz/Z1psDeDbP6zDAoknkwQskQb++sv3CEOMqPoMY
+	 HKJAkv/VzQe+kphe/e2PpHudxpLtn/13+m4rvst9gPIA2P6MRLT7Dp/pnCYZ3Mdh8INkr
+	 c7pyNy880S+ThXXuvhWoachKT4HdMLSadXdDKmUU+JJW/7hHi04kISVIzkg8/x6GTuhxU
+	 Pd3W4aLcn7Cm/OZUi/xAp4EMyN8YdQ2vb4LoIvgSHWJSQrBuBzVI7Mvlrg7JmHQvnVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874476;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=O5mEdeeIALwHo3im7iJ3aYDE20FiftI1y06fMnQiK9Q=;
-	b=4J1o+m9YR23LoVEEXDQGg/BZJqIeqtIam4gaTwPt0P9VSTjS7Hygu/mFa3p1+lTY57cK
-	 kh/dijJtExKFiw1ai7fhIiAoxcASBW6Zj3U94tdotL1fUDd+TCXOSGwOBM4bzQNWgc2iS
-	 RaiFt9wSTNNhEygx5gDvR39LBPIR/B/UK1hsytAYC8en0wTKD3JD/h7w/6VMjLSURlfG7
-	 Dd8jZ8yk0DX244nQOX0H6u7eT8TVNtxVrpU6VfSoc2+u/5wNq014vshe+uqccs090RiG9
-	 vDiAaKupOJ9KT01tEdlZ7V11QEqfT1gI094EvDwXM2IRFxY/GK/edGOScLkPfbsbL1g==
+	bh=SRXBS8AGOPdC2soJvYpME7MhryK8Hz+HFo8r/b3VHUg=;
+	b=rqQjRHBI1UKu9F/De+NJScyJUpwAqfDdm9/K7HNWj5fssesnXBvY2lsW9wWw9HPMY0as
+	 mUqIdoKAaByE2E/AUgM5XTncHm2OGcTkJPPvNYIOzmmtafso+D7vFa5n7bgyIX8wFtM/y
+	 FiJhzkxU3WlLQs2GU4YJ4NsU+6yfJjxN2TWHCpO+5cewxqbjC1y+97yZyuiDG2Os1gNGl
+	 Mg/jJ2dVQA6K03tVs4iGbXWulg6zonFNam1zimHeU6gk3nn9NWO2V8/XC3HuvrjgkJ/Fv
+	 rBh3r9iabMSDY9Xl8T+bnVXRXBKpunuXlGrCGLANTpGNN+IHYfyides+exSSOn/oH8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HG+WgBNx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KYEOKAy3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 534E260A86C0;
-	Mon, 21 Dec 2026 17:34:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F10611D7C8;
+	Mon, 21 Dec 2026 17:34:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HG+WgBNx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF8D51F000DA;
-	Mon, 21 Dec 2026 17:34:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KYEOKAy3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2BD81F000D9;
+	Mon, 21 Dec 2026 17:34:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874461;
-	bh=O5mEdeeIALwHo3im7iJ3aYDE20FiftI1y06fMnQiK9Q=;
+	s=k20260515; t=1797874476;
+	bh=SRXBS8AGOPdC2soJvYpME7MhryK8Hz+HFo8r/b3VHUg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HG+WgBNxOv/qjvVVbItVXOhNncIXzImOFdYc/FH4e3R1KwYPU9YU7oRptZSgNn7k+
-	 5ZPqF6N7PY3naweB5Xcnoomuv/TCUbztsAedNQ147nxXiJoPPTnQC2oKP25naiGlIJ
-	 dzylRNX4kXfq9kndYndcWfBn0+EOeMfPkSHXCIKMF5RGcRV7+LerEOlirx1ajfEkRt
-	 CeEcqCrKihtwULAbTxTdvSeFVLIC00R2IGR0drARNcipPEHGc4qPxS4ZHEWhCbseCw
-	 NaQnRzebFb+0mEYwIrFnBvv6V7+B8Gni8Cr9IyZ6bfpZGAmG3rz4GKGZLe41klQklY
-	 1TVWpv4esuZ2Q==
+	b=KYEOKAy3NYgNbV7Z9CYiSKrl5vrxmxZBMB1IMtb2u4HwA90Ey/Zv6s8JQprsOZKsT
+	 lEr004fh7So6w1TmRvXJFY3OI4tCYL0dA6iIzmMIelFnpVwRgBiaPeov3U9kJWkldX
+	 Wao3jHWDblED7cvyeBqw0+XxjXMYLKVqujAJnePhpwl5fpI5aZq/PpTWYS653eWuWw
+	 MCV7HzNTV3IpMHMw7wUzvDGzn8vlqDJKUtI0diGXH/UTyIg+eDwBFAp32yZ8tUva7D
+	 CXroEnYuklPRCLyQNNKdQwtz/iyB2vHuBehOj0byUYTpG67ILk8SMxGj7ux1PhS9Mw
+	 QbxKsm0AoI8cg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Narcisa Vasile <narcisav.kernel@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Andrei-Alexandru Bleortu <me@andrei-z.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
-	shuah@kernel.org,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] selftests: net: gro: fix OOB access when under-coalescing
-Date: Mon, 21 Dec 2026 11:59:52 -0500
-Message-ID: <20261221171316.1184659-677-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: mac80211: keep the BSS color while a color change is pending
+Date: Mon, 21 Dec 2026 12:00:02 -0500
+Message-ID: <20261221171316.1184659-687-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,286 +75,339 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Narcisa Vasile <narcisav.kernel@gmail.com>
+From: Andrei-Alexandru Bleortu <me@andrei-z.com>
 
-[ Upstream commit 7bc21b740291c06b6437fd7ed7fab2d707b35cff ]
+[ Upstream commit cd9c0566b5b3ccff979b47dbb4abc9e4ad1ada30 ]
 
-When more packets than expected are received, num_pkt
-could index beyond the end of the array. Add a check to prevent
-OOB access.
+When a BSS color change starts, mac80211 tells the driver that the BSS
+color is disabled, as the Beacon frames say during the countdown, but it
+also sets the color to 0. While the BSS Color Disabled subfield is 1, an
+HE STA shall keep using its nonzero color, the one it used before, in the
+BSS_COLOR of the HE PPDUs it transmits (IEEE Std 802.11-2024, 26.11.4),
+and a driver can only do so if it still knows the color.
 
-Continue receiving until the FIN is received to obtain
-the total packet count. This helps diagnose issues by
-distinguishing the cases where no coalescing happened from
-the partial-coalescing cases that didn't meet the test check.
+Keep the current color and only clear enabled.
 
-Signed-off-by: Narcisa Vasile <narcisav.kernel@gmail.com>
-Link: https://patch.msgid.link/20260916010029.50911-1-narcisav.kernel@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Assisted-by: LLM
+Signed-off-by: Andrei-Alexandru Bleortu <me@andrei-z.com>
+Link: https://patch.msgid.link/e696e399eee2f42c2907c45c85aa894705bee1bf.1791111135.git.me@andrei-z.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `7bc21b740291` to the checked-out **Linux v7.3.6** tree. Its
-GRO selftest reads an expected-payload array before validating the
-packet count. The patch applies cleanly, prevents the out-of-bounds
-read, and still reports how many packets arrived. The benefit is
-confined to people running the selftest, and the regression risk is very
-low.
+**Backport `cd9c0566b5b3` to the checked-out Linux `v7.3.6` tree.**
+During a BSS color-change countdown, this tree overwrites the access
+point’s current color with zero before notifying the driver. The patch
+preserves the current color while clearing the enabled flag. That
+changes a real firmware input on supported MediaTek access points. The
+upstream patch applies cleanly, and the patched `cfg.c` compiled against
+the local kernel configuration. [Faulty call](/home/sasha/linux-
+cve/net/mac80211/cfg.c:5801) · [MT7915 firmware
+command](/home/sasha/linux-
+cve/drivers/net/wireless/mediatek/mt76/mt7915/mcu.c:4079) · [MT7996
+firmware command](/home/sasha/linux-
+cve/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c:5065)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `selftests: net: gro`, the action is
-  `fix`, and the stated intent is to prevent an out-of-bounds read when
-  GRO delivers more packets than the test expects.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Narcisa
-  Vasile <narcisav.kernel@gmail.com>`, `Signed-off-by: Jakub Kicinski
-  <kuba@kernel.org>`, and one `Link` to the [original patch submission](
-  https://patch.msgid.link/20260916010029.50911-1-
-  narcisav.kernel@gmail.com).
-- **1.3 Record:** The author identifies the received-packet counter as
-  the unchecked index. She wants the receiver to continue through FIN so
-  the final count distinguishes partial coalescing from no coalescing.
-  The message gives no affected version, crash trace, or observed crash.
-- **1.4 Record:** This is an explicit memory-safety fix. More useful
-  failure diagnostics are a secondary benefit.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `wifi: mac80211`. Action verb `keep`. Preserve
+the current BSS color while a change is pending. |
+| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Andrei-Alexandru
+Bleortu <me@andrei-z.com>` · `Link:` to the [original submission](https:
+//patch.msgid.link/e696e399eee2f42c2907c45c85aa894705bee1bf.1791111135.g
+it.me@andrei-z.com) · `Signed-off-by: Johannes Berg
+<johannes.berg@intel.com>`. These are all four trailers. |
+| 1.3 Body | The author cites IEEE 802.11-2024 §26.11.4: the AP
+continues transmitting its previous nonzero color in HE PPDUs during the
+disabled interval. mac80211 discards the value the driver needs to do
+that. The message gives no affected kernel version, crash trace, or
+observed client outage. [Submitted
+patch](https://lists.openwall.net/linux-kernel/2026/10/04/400) |
+| 1.4 Hidden fix | The subject uses “keep,” but the body identifies a
+specific state-transition bug. The diff corrects the value delivered to
+drivers during that transition. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** One hunk changes `check_recv_pkts()` in
-  `tools/testing/selftests/net/lib/gro.c`, with two lines added and one
-  removed.
-- **2.2 Record:** Previously, every non-FIN packet prompted a comparison
-  with `correct_payload[num_pkt]`. The new left operand, `num_pkt <
-  correct_num_pkts`, short-circuits that comparison and guards the
-  diagnostic read inside the branch. Extra packets still contribute to
-  the byte and packet totals. The FIN break and final count check
-  already existed. [Local receive loop](/home/sasha/linux-
-  cve/tools/testing/selftests/net/lib/gro.c:1186)
-- **2.3 Record:** The logical and physical bounds differ. The caller
-  allocates four slots, while individual cases expect one to four
-  packets. A surplus packet can therefore read a slot outside that
-  case’s expectations while still inside the array. A fifth non-FIN
-  packet indexes beyond the array itself. [Array
-  size](/home/sasha/linux-cve/tools/testing/selftests/net/lib/gro.c:96)
-  · [Caller allocation](/home/sasha/linux-
-  cve/tools/testing/selftests/net/lib/gro.c:1568)
-- **2.4 Record:** The guard uses the bound supplied by every caller.
-  Valid entries still receive geometry checks, and an excess packet
-  count still fails the test. The hunk changes no allocation, locking,
-  interface, or kernel packet-processing code.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `net/mac80211/cfg.c`, one hunk in
+`ieee80211_color_change()`, three lines added and one removed. One call
+argument changes. |
+| 2.2 Before and after | On the `if (changed)` branch, the helper
+previously received `(color = 0, enabled = 0)`. It now receives `(color
+= link_conf->he_bss_color.color, enabled = 0)`. The requested
+replacement color is already stored separately in `color_change_color`.
+Successful finalization publishes that value with `enabled = 1`.
+[Start](/home/sasha/linux-cve/net/mac80211/cfg.c:5795) ·
+[Finalization](/home/sasha/linux-cve/net/mac80211/cfg.c:5645) |
+| 2.3 Mechanism | A logic error conflates the color value with its
+enable flag. The notification helper writes both arguments into the link
+configuration, sets `BSS_CHANGED_HE_BSS_COLOR`, and also propagates the
+values to matching nontransmitting BSS profiles. [Notification
+helper](/home/sasha/linux-cve/net/mac80211/cfg.c:5598) |
+| 2.4 Quality | The replacement reads the same link configuration the
+helper updates, under the existing wiphy lock. The change is confined to
+the pending notification. Regression risk is low and concentrated in how
+drivers consume a nonzero color together with a cleared enable flag. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes both unchecked reads to Coco Li’s
-  `7d1575014a63`, `selftests/net: GRO coalesce test`. The original
-  source contains the reads. Ancestry checks place their introduction in
-  the v5.15 development cycle and confirm the introducing commit is in
-  local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer to follow. Blame and
-  inspection of the introducing commit independently establish
-  provenance.
-- **3.3 Record:** `8888bf4fb980` moved the helper for reuse.
-  `69a4e74e4cc4` added separate over-coalescing accounting. Neither
-  supplied the bounds check. The recent local change `bedf11540c68`
-  removed an unused variable.
-- **3.4 Record:** Narcisa Vasile also authored the adjacent BIG TCP
-  selftests change, `9a483b60a0ad`. The local networking maintainer
-  entry lists committer Jakub Kicinski. [MAINTAINERS](/home/sasha/linux-
-  cve/MAINTAINERS:19014)
-- **3.5 Record:** The BIG TCP commit is absent from local `HEAD`. The
-  guard uses variables already present here, applies cleanly, and
-  compiles independently of that commit.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | Blame attributes the current call to
+`414e736c3db0`, which converted color changes to per-link handling. The
+original implementation, `5f9404abdf2a` (“mac80211: add support for BSS
+color change”), already passed `(0, 0)`. Ancestry checks place its first
+mainline release at **v5.15** and confirm it is in local `HEAD`. |
+| 3.2 `Fixes:` target | No `Fixes:` trailer. The introducing diff
+independently establishes the origin. |
+| 3.3 Related history | `eb87d3e08992` added notification of
+nontransmitting BSS profiles. `414e736c3db0` added per-link handling.
+`f600832794c9` reworked transmitting-profile lookup. The zero argument
+survived these changes. The submitted candidate was patch 2/2. |
+| 3.4 Author | The path-limited author search found this candidate
+through its upstream commit and no earlier mac80211 commit by Andrei-
+Alexandru Bleortu in that history. The listed mac80211 maintainer,
+Johannes Berg, committed and signed it. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:15661) |
+| 3.5 Prerequisites | The local tree has the helper, the per-link
+configuration, and both color fields. The candidate references no symbol
+introduced by patch 1. Its standalone application and compilation were
+verified. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list research
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID and found one
-  revision, v1. The matched thread contains the submission and an
-  automated application notice. It contains no review objection,
-  requested revision, or stable nomination. [Patch thread](https://lore.
-  kernel.org/netdev/20260916010029.50911-1-narcisav.kernel@gmail.com/T/)
-- **4.2 Record:** Recipients included Jakub Kicinski, David Miller, Eric
-  Dumazet, Paolo Abeni, Shuah Khan, original test author Coco Li, and
-  the netdev, linux-kselftest, and linux-kernel lists. The commit
-  carries no formal review or test trailer. [Original submission](https:
-  //patch.msgid.link/20260916010029.50911-1-narcisav.kernel@gmail.com)
-- **4.3 Record:** An automated review of the BIG TCP patch identified
-  the unchecked access as a pre-existing issue. Vasile confirmed the
-  finding and said she had sent a separate fix. This documents how the
-  defect was found. The correspondence gives no field incident or
-  affected-user count. [BIG TCP review thread](https://lore.kernel.org/n
-  etdev/20260913052419.77910-1-narcisav.kernel@gmail.com/T/)
-- **4.4 Record:** The BIG TCP series went through multiple revisions.
-  The bounds fix was submitted separately as a single patch, consistent
-  with the local dependency check. [Author’s discussion](https://lore.ke
-  rnel.org/netdev/20260913052419.77910-1-narcisav.kernel@gmail.com/T/)
-- **4.5 Record:** Two stable-list archive searches, by subject and by
-  `correct_payload` with `under-coalescing`, returned no matches. This
-  result carries no weight in the technical verdict.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` found the October 4 submission by
+author and subject after its patch-ID query returned a server error. `b4
+dig -a` identified one revision of this color patch. The posted version
+included a three-line explanatory comment omitted from the commit. The
+functional edit matches. The retrieved thread contained no objection,
+requested revision, or stable nomination for patch 2. [Original submissi
+on](https://patch.msgid.link/e696e399eee2f42c2907c45c85aa894705bee1bf.17
+91111135.git.me@andrei-z.com) |
+| 4.2 Recipients | `b4 dig -w` identified Johannes Berg, Felix Fietkau,
+`linux-wireless`, `linux-kernel`, and the author. Berg’s maintainer
+sign-off is recorded. The commit carries no formal `Reviewed-by` or
+`Tested-by` trailer. |
+| 4.3 Report and testing | The link is a patch submission. The cover
+letter reports that the series ran with the companion ath11k changes on
+the QCN9074 and IPQ5018 radios of two U6 Enterprise APs. The companion
+color patch specifically records testing on QCN9074. I found no
+independent user report or over-the-air capture establishing client
+impact. [Author’s hardware report](https://lore-
+kernel.gnuweeb.org/linux-
+wireless/cover.1791111135.1.git.me%40andrei-z.com/) · [ath11k test
+record](https://lore-kernel.gnuweeb.org/ath11k/c180e6f0f96e4d27d96130aae
+f7d7d363b67e549.1791111136.git.me%40andrei-z.com/) |
+| 4.4 Series context | Patch 1 adds a station airtime-weight operation.
+The later discussion of its rejection concerns that operation. The
+separate ath11k color patch fixes a second place that discards the color
+when building `WMI_VDEV_PARAM_BSS_COLOR`. Local ath11k needs that driver
+change for the transmit parameter to retain the color. Local MT7915 and
+MT7996 already encode color and enable separately. [ath11k
+submission](https://lkml.iu.edu/2610.0/06818.html) · [Local ath11k
+code](/home/sasha/linux-cve/drivers/net/wireless/ath/ath11k/mac.c:3815)
+|
+| 4.5 Stable discussion | The stable archive’s mbox search returned “No
+results found” for both the exact subject and a query pairing “BSS Color
+Disabled” with “countdown.” I found no stable-specific nomination or
+objection in those searches. |
 
 ### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `check_recv_pkts()` is the only modified function.
-- **5.2 Record:** Its sole direct caller is `gro_receiver()`, with 34
-  calls across test cases. Each passes the same four-slot array and a
-  case-specific count. [Receiver dispatch](/home/sasha/linux-
-  cve/tools/testing/selftests/net/lib/gro.c:1585)
-- **5.3 Record:** The helper calls `recv()`, uses `recv_error()` on
-  receive failure, logs lengths with `vlog()`, and uses `error()` to
-  report packet-count or geometry failures. [Receiver
-  implementation](/home/sasha/linux-
-  cve/tools/testing/selftests/net/lib/gro.c:1161)
-- **5.4 Record:** The Python test runner starts the GRO binary with
-  `--rx`. Its `main()` dispatches to `gro_receiver()`, which opens a raw
-  packet socket and invokes the checker. The affected read executes in
-  the userspace test process. [Python runner](/home/sasha/linux-
-  cve/tools/testing/selftests/drivers/net/gro.py:187) · [C entry
-  point](/home/sasha/linux-
-  cve/tools/testing/selftests/net/lib/gro.c:1881)
-- **5.5 Record:** The sibling `check_capacity_pkts()` already bounds its
-  `flow_order[num_pkt]` write while continuing to count packets. The two
-  uses of `correct_payload[num_pkt]` are both covered by the candidate
-  guard. [Capacity checker](/home/sasha/linux-
-  cve/tools/testing/selftests/net/lib/gro.c:1237)
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `ieee80211_color_change()` is the sole
+modified function. |
+| 5.2 Callers | mac80211 registers it as the cfg80211 `.color_change`
+callback. `nl80211_color_change()` reaches it through
+`rdev_color_change()` from the `NL80211_CMD_COLOR_CHANGE_REQUEST`
+Generic Netlink handler. [Registration](/home/sasha/linux-
+cve/net/mac80211/cfg.c:6125) · [Dispatch](/home/sasha/linux-
+cve/net/wireless/rdev-ops.h:1474) |
+| 5.3 Callees | The function prepares the probe response and beacon,
+records the target color, and reports that the change started. A pending
+update reaches `ieee80211_color_change_bss_config_notify()` and then the
+driver’s `link_info_changed` or `bss_info_changed` callback. The
+immediate-completion branch calls `ieee80211_color_change_finalize()`.
+[Color-change path](/home/sasha/linux-cve/net/mac80211/cfg.c:5752) ·
+[Driver dispatch](/home/sasha/linux-cve/net/mac80211/driver-ops.c:493) |
+| 5.4 Reachability | Userspace can request the change on an up AP with
+an active beacon and `NL80211_EXT_FEATURE_BSS_COLOR`. The command
+requires `CAP_NET_ADMIN` in the relevant user namespace. A successful
+request with a beacon countdown greater than one exercises the pending
+path. [Request checks](/home/sasha/linux-
+cve/net/wireless/nl80211.c:18985) · [Command
+permissions](/home/sasha/linux-cve/net/wireless/nl80211.c:20611) ·
+[Capability enforcement](/home/sasha/linux-
+cve/net/netlink/genetlink.c:1186) |
+| 5.5 Similar patterns | The ordinary AP beacon-update path already
+changes the color-enable flag independently. For supported AP hardware
+BSS slots, MT7915 and MT7996 copy the numeric color into a firmware
+command even when disabled. This establishes a concrete standalone
+effect in this checkout. [Beacon update](/home/sasha/linux-
+cve/net/mac80211/cfg.c:2016) · [MT7915](/home/sasha/linux-
+cve/drivers/net/wireless/mediatek/mt76/mt7915/mcu.c:4079) ·
+[MT7996](/home/sasha/linux-
+cve/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c:5065) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Local-tree cross-check
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, the Makefile
-  reports `7.3.6`, and `HEAD` is `1a0388846138`. The unchecked read is
-  present at [gro.c line 1214](/home/sasha/linux-
-  cve/tools/testing/selftests/net/lib/gro.c:1214).
-- **6.2 Record:** `git apply --check --verbose` succeeded with a 92-line
-  offset. The exact patch compiled against this checkout without edits.
-- **6.3 Record:** The local over-coalescing fix handles too few packets
-  with the expected byte total. Inspection of the current loop confirms
-  that a surplus packet still reaches the unchecked comparison.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The Makefile independently reports `7.3.6`. The zeroing
+call is present at [cfg.c line 5801](/home/sasha/linux-
+cve/net/mac80211/cfg.c:5801). |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` accepted the exact upstream hunk with a 32-line offset. I
+applied it to a temporary copy of the `HEAD` file and built `cfg.o` with
+Kbuild against this checkout’s configuration. Compilation succeeded. |
+| 6.3 Equivalent fix | The local file history includes related beacon
+and multi-BSSID changes. Direct inspection confirms the live call still
+overwrites the color, and the driver notification helper stores the zero
+it receives. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT** for networking validation. The affected
-  executable is a userspace selftest built by the networking selftest
-  library. [Build definition](/home/sasha/linux-
-  cve/tools/testing/selftests/net/lib/Makefile:14)
-- **7.2 Record:** The path-limited 20-commit networking-selftest history
-  showed active maintenance, including checksum, return-value, and GRO
-  helper fixes in November 2026.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT.** mac80211 provides shared wireless
+behavior across drivers. This defect concerns access points using BSS
+color changes. |
+| 7.2 Activity | The 20 most recent local `net/mac80211` commits include
+beacon, encryption, queue, and mesh fixes. The subsystem is active,
+while ancestry traces this particular behavior to the original color-
+change implementation. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is people and CI systems
-  running GRO selftests from this tree.
-- **8.2 Record:** The trigger is receipt of more non-FIN packets than
-  the case expects. Existing large-packet tests send multiple segments
-  and expect coalescing. The source documents timing sensitivity, and
-  the runner retries eligible failures. Opening the receiver socket
-  requires `CAP_NET_RAW` in the user namespace governing the network
-  namespace. Trigger frequency in deployed test systems is unverified.
-  [Large-packet sender](/home/sasha/linux-
-  cve/tools/testing/selftests/net/lib/gro.c:566) · [Retry
-  handling](/home/sasha/linux-
-  cve/tools/testing/selftests/drivers/net/gro.py:362) · [Socket
-  permission check](/home/sasha/linux-cve/net/packet/af_packet.c:3412)
-- **8.3 Record:** **MEDIUM** severity. The verified defect is an out-of-
-  bounds read in the test process during a failure it is supposed to
-  diagnose. I found no evidence of a kernel crash, corruption, or
-  privilege escalation.
-- **8.4 Record:** The benefit is reliable, memory-safe failure reporting
-  for stable-tree testing. Regression risk is very low because the new
-  condition only suppresses comparisons for which the caller supplied no
-  expectation.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Operators of color-change-capable mac80211 HE
+access points. MT7915 and MT7996 provide concrete local examples where
+the corrected value reaches the firmware command. |
+| 8.2 Trigger | An authorized AP color change enters its pending-
+notification branch while the current color is nonzero. The incorrect
+assignment is deterministic whenever those conditions hold. Deployment
+frequency is unverified. |
+| 8.3 Severity | **MEDIUM.** mac80211 gives supported drivers the wrong
+transmit-color configuration during the countdown. The evidence
+establishes the incorrect firmware input. Packet loss, disassociation,
+and throughput degradation attributable to it were unverified. |
+| 8.4 Risk versus benefit | **Moderate, targeted benefit and low
+regression risk.** One argument restores information that existing
+drivers consume. The verified limitation is ath11k’s separate handling
+of its transmit parameter. |
 
 ### Phase 9 — Stable decision
 
-- **9.1 Record:** The evidence for backporting is the longstanding
-  unchecked read, its presence in this checkout, the clean application,
-  and focused tests of the patched receiver. The limiting factors are
-  the selftest-only scope and the absence of a full hardware run. No
-  prerequisite or conflicting local fix emerged.
-- **9.2 Record:** Applying the [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7) gives the
-  following results.
+**9.1 Record:** The case for backporting rests on the long-standing
+local bug, a reachable AP operation, two concrete firmware consumers,
+reported hardware testing, clean application, and successful
+compilation. The limiting evidence is that the hardware report covers
+combined patches and the client-visible effect was not measured
+independently.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Short-circuit evaluation guards
-both reads. The patched receiver passed focused checks. |
-| Real bug affecting users | PASS | Surplus packets can carry the
-receiver’s index beyond its four-slot array. |
-| Important issue | PASS | A concrete memory-safety defect compromises a
-diagnostic tool on its own failure path. |
-| Small and contained | PASS | One condition in one selftest function,
-+2/−1. |
-| No new feature or API | PASS | Only the bounds of an existing
-comparison change. |
-| Applies to this tree | PASS | Exact hunk applies and the patched
-executable builds. |
+**9.2 Record:**
 
-- **9.3 Record:** No exception category is needed. This is a direct bug
-  fix.
-- **9.4 Record:** The verified local defect and low regression risk
-  justify backporting the candidate to v7.3.6.
+| Stable criterion | Assessment |
+|---|---|
+| Obviously correct and tested | **PASS.** The field has the required
+current value, the author reports combined hardware testing, and the
+local patched object compiles. |
+| Fixes a real bug affecting users | **PASS.** A supported AP operation
+sends zero in an existing firmware configuration field. |
+| Important issue | **PASS.** A deployed wireless protocol operation
+supplies incorrect transmit configuration. The local stable rules allow
+concrete functional defects of this kind. Severity is medium. [Stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| Small and contained | **PASS.** One argument, one hunk, one file,
+`+3/−1`. |
+| No new feature or API | **PASS.** The fix uses the existing callback
+and configuration field. |
+| Applies to the local tree | **PASS.** The exact hunk applies without
+modification and the patched object builds. |
+
+**9.3 Record:** No exception category applies. This qualifies as a
+functional bug fix.
+
+**9.4 Record:** Backport the mac80211 commit on its own merits to
+`v7.3.6`. The verified correction to the MediaTek firmware commands is
+sufficient to justify it independently of the ath11k follow-up.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Identified the repository and `HEAD`, checked the Makefile,
-located the candidate with a date- and path-limited Git search, and read
-its full message and trailers. Initial sandbox commands could not start
-because `/tmp` had exhausted its inodes. The read-only checks succeeded
-on retry. The matching project directory had no memory index. |
-| 2 | Inspected `git show --numstat`, the complete hunk, and the local
-receiver, array declaration, and calls. Confirmed one file, +2/−1, and
-both guarded reads. |
-| 3 | Ran line-limited blame, inspected the introducing source, checked
-ancestry against v5.14, v5.15-rc1, and `HEAD`, and inspected file
-history, author history, the BIG TCP diff, and `MAINTAINERS`. Confirmed
-the origin and independence of the fix. |
-| 4 | Ran `b4 dig -c`, then `-a`, `-w`, and `-m`. The combined
-revision/recipient invocation was rejected, so those checks were run
-separately. Direct archive page fetches failed, but the b4 mbox and
-archive search endpoint supplied the original thread, related report,
-author reply, and stable-list search results. |
-| 5 | Semcode was unavailable. Source searches and direct reads verified
-the 34 call sites, receiver dispatch, callees, sibling checker, and raw-
-socket permission check. Initial guessed runner paths were corrected by
-locating the tracked Python runner. |
-| 6 | Checked `git describe`, Makefile version fields, tracked source,
-scoped history, and `git apply --check --verbose`. Built a temporary
-patched copy with GCC; the tracked source was untouched. |
-| 7 | Read the selftest build definition, networking maintainer entry,
-and 20 most recent commits scoped to networking selftests. |
-| 8 | Ran the patched checker under AddressSanitizer using a local Unix
-datagram pair. Matching geometry exited **0**, wrong geometry exited
-**1**, surplus packets exited **1** with the correct total, and over-
-coalescing exited **42**. A separate check supplied one expected length
-and four received packets with distinct unused-slot values. It reported
-all four and the count error without logging spurious geometry
-mismatches. |
-| 9 | Read the checked-out stable rules and confirmed the candidate is
-in upstream release-candidate history. A full NIC-backed run, real-world
-incidence, and an observed crash remain unverified. |
+| 1 | Checked the repository root, `HEAD`, Makefile, and project-memory
+location. The matching project directory had no memory index. A path-
+limited upstream subject search found
+`cd9c0566b5b3ccff979b47dbb4abc9e4ad1ada30`. `git show` confirmed the
+subject, body, author, committer, and four trailers. |
+| 2 | Compared the supplied preimage and postimage Git blobs, obtained
+`+3/−1` with `--numstat`, and read the local start, notification, and
+finalization functions. The sole functional difference is the color
+argument. |
+| 3 | Used line-limited blame, inspected the introducing diff, and
+checked ancestry against `v5.14`, `v5.15-rc1`, `v5.15`, and `HEAD`.
+Path-limited recent-history, author, and message searches identified the
+per-link conversion and related changes. `MAINTAINERS` confirmed Berg’s
+role. |
+| 4 | Ran `b4 dig` in its default, revisions, recipients, and saved-
+thread modes. Read the four-message mac80211 thread and the three-
+message ath11k thread. Direct lore web and Atom fetches failed, but the
+mbox retrieval and archive searches succeeded. The stable queries had
+zero matches. The author’s attribution to the 2024 IEEE clause was
+verified in the submission. Independent inspection of the full 2024
+clause was unavailable. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and direct source reads
+traced the nl80211 handler, permission check, cfg80211 callback,
+mac80211 notification, and driver firmware encoders. Checked the feature
+advertisements and AP hardware-slot guards for both MediaTek examples. |
+| 6 | Confirmed `v7.3.6` with `git describe`, the Makefile, and the
+configured kernel release. Checked local file history and the current
+implementation. The exact patch passed `git apply --check`, and Kbuild
+produced an x86-64 `cfg.o` from the patched temporary copy. The
+checkout’s `cfg.c` matched `HEAD` afterward. |
+| 7 | Inspected the mac80211 maintainer entry, Kconfig, and the latest
+20 path-limited subsystem commits. |
+| 8 | Checked the request gates, beacon countdown branch, independent
+color and enable fields, and ath11k’s disabled-value encoding. Local
+radio behavior, packet captures, deployment frequency, and client
+symptoms remain unverified. |
+| 9 | Compared the verified results with the checkout’s stable rules.
+The decision relies on incorrect driver and firmware configuration
+demonstrated in this tree. |
 
 **YES**
 
- tools/testing/selftests/net/lib/gro.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/mac80211/cfg.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/net/lib/gro.c b/tools/testing/selftests/net/lib/gro.c
-index 1bc92e7a625f3..cd596aae191f0 100644
---- a/tools/testing/selftests/net/lib/gro.c
-+++ b/tools/testing/selftests/net/lib/gro.c
-@@ -1211,7 +1211,8 @@ static void check_recv_pkts(int fd, int *correct_payload,
- 				- sizeof(struct tcphdr) - sizeof(struct iphdr);
- 		}
- 		vlog("%d ", data_len);
--		if (data_len != correct_payload[num_pkt]) {
-+		if (num_pkt < correct_num_pkts &&
-+		    data_len != correct_payload[num_pkt]) {
- 			vlog("[!=%d]", correct_payload[num_pkt]);
- 			bad_packet = true;
- 		}
+diff --git a/net/mac80211/cfg.c b/net/mac80211/cfg.c
+index 070c421a41974..30d783e34e472 100644
+--- a/net/mac80211/cfg.c
++++ b/net/mac80211/cfg.c
+@@ -5832,7 +5832,9 @@ ieee80211_color_change(struct wiphy *wiphy, struct net_device *dev,
+ 	cfg80211_color_change_started_notify(sdata->dev, params->count, link_id);
+ 
+ 	if (changed)
+-		ieee80211_color_change_bss_config_notify(link, 0, 0, changed);
++		ieee80211_color_change_bss_config_notify(link,
++							 link_conf->he_bss_color.color,
++							 0, changed);
+ 	else
+ 		/* if the beacon didn't change, we can finalize immediately */
+ 		ieee80211_color_change_finalize(link);
 -- 
 2.53.0
 
