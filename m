@@ -1,63 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873995;
-	b=HU/Upae4OZqmQ0k8rEkYdowDW5DFRViRpKgHvwdZLkPrD5rPrZL3X+tf/UfWhz0OQDcc
-	 Pa0XF+EIj++EZt5VbUO8di7k45nJni3NBTR2Y2cc2iPR26W0jfA/G9a1w+p7c/sFn9Dl6
-	 FFZLRmDu/MUP7qpp0hx0DFFMG1bd0UjUfn/+ml8r4nKbhUOGlBVOUd3VMENrsoZ7gB+kr
-	 +Xy6be7/DV+NzcRhvVEv0/CU7sxmscc3+vv4+IPoOc0AQTLU3Z7lqLdjLFNXgkdfEPfn+
-	 l7/i/hk042fThnCOcBtdkxHPAzY9MS8r+g5KxjnG922FeuUTbG9n9eATxHkgqGSQ/nw==
+	t=1797874004;
+	b=xZCjEX+yWooFSeWeebeVXdo3qY4Qja5coyjYkBrnk9iCRbdLBB9ENcMIpxLx6/OmS7gX
+	 vvw3h8Yqqnrh1kUtDyvyC1dcGQOBN01DNd7wAgmuKLrFLIz0yiSCEBbpNWqfA9hf8zkg8
+	 aAjdZk3aS1CARQK11sL6CBfbGgTQD+G3fupPZWGN2RQhFk5QWstaTm614wRMCbIsAnjJ4
+	 zS7ka9cKnfJWQRwCW9kb6UINmk0OR3nEf8bEVqID15AXc785gUoiwB00gL0EMHC+oxRkB
+	 pav2cqoegAhFAiQzQ/VZafN5dIOccnwBLuAXZ0RsMlMt7xcMAymj5pfNLWxOPET8jCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874004;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=fOORM7YAR0G5XT9Yctp9o8mWi5QPCrzoQk1L+2Q/yC8=;
-	b=5Dqh8TBDmxy13wxrHq5dwbhNu+qjfwpvVQtf5YQGb8HFiVTIouoRZnp0dKGenQkKXx+c
-	 91bPRw3Nv6xe6oY5g/FlgjqDnVtIziQxn6bU2nKeIENvXJSxowPyAk94+CkuDLkupJmFR
-	 E5AXD1a5j6QdgPaJT7Dw9hPYrEdXkSfXWj/YHkB8p47rSo5GMGDI+GZNyRDYWmINqfBXC
-	 wUCP/Y0gnLvFGTvJU1KhJM5QTF+Hv6CpnUJou7H/B4ZEVyi7YxnWwzT5jjOUOIm++BkxU
-	 6bzqrsJbWg2Y7Yw1KoJJA95tYfBiVcLLHFaERmUkZPCDIUat3Wrd3wNwLCnpmFTYgLQ==
+	bh=u0QQgXrUTkYn5LVdxBaz8VxrIc249wWoVhQLtB15qYo=;
+	b=jEzKqryNMpgzlU3w+Ab5BCkxtOisOr3u8GdaihUGBIzqMcpcl9uV5AXRluLGvK2rzgHF
+	 j0RhIPsA6C1YZvEXOvk7krPxBDhNjbQXN9mA5HniKn110scS4uZDh7WMK35tbeBpMe8WJ
+	 52nEeYHmswtWcPnRcOCasslo1HdJMGIGX9pZMGrdM/X97Cwe+7p/CRR048uS80xMmiN9W
+	 TBVFvwW5lH75UaO1bN+EGR08E3XYmObMlVHiDcGZS96ZBO/7BMjLH1q6T9jDteLsfu2fc
+	 7LG1JZ/c83dxDoug1CumWXn/1Lr3gHLZqddsSBcqySN/eMYaRg+DmwJ3aUzgaByJB8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KbNpMZFf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1RLC59z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606D660D51E6;
-	Mon, 21 Dec 2026 17:26:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D24F60D51FF;
+	Mon, 21 Dec 2026 17:26:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KbNpMZFf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C993D1F000DD;
-	Mon, 21 Dec 2026 17:26:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1RLC59z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 701461F000E8;
+	Mon, 21 Dec 2026 17:26:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873995;
-	bh=fOORM7YAR0G5XT9Yctp9o8mWi5QPCrzoQk1L+2Q/yC8=;
+	s=k20260515; t=1797874004;
+	bh=u0QQgXrUTkYn5LVdxBaz8VxrIc249wWoVhQLtB15qYo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KbNpMZFfqpeWUS4M/MUaLgdzr6v/LishT8ya5irW+NxlQOITMHsDsyPRnpFrmrjaw
-	 r1JiUrz0/UE7FZh2bR7J8e4yEKiX1st+Wi9KpEa95kpCTXRkBuqwhP3z2Ri/YAfzMn
-	 1KBMF0bDQ1BaWObBRrl7hNUx1JIx1cYhKD1Dudzzlk3VR9nDvvv7qEIUKXhnTM2UU3
-	 KNjhAPt9Y2DQE6rQ0bV/JW96G8xtPIWracWMN4Jgq5jFHsnquYPnapHhB4RZEwMk3r
-	 A83SHCKxAA7aIC0f7Uz3SoZUYbFJEgovOUzjxdPkRz574cL4bE8GurCWR16YJ4ewky
-	 OgYlnkcw99J6A==
+	b=l1RLC59zp5TnOLXo+bQXhYA+F8fUEKp+6+dmvTYmzDWmuxCVBBj3HKpTQFqWd75nQ
+	 aOLyTZuVGQgJwOF7yrDTM7ysIsQNHGIf/1aHRa+ZNA5SVAeew5+La7ov2f7vHxq7uj
+	 2DVuYxlV2+O841Na0pifOz1/KhgCT/PaQDOItFeD6FIU24gJlQxqk6gAZxYqLfrbyo
+	 u9FF8dEXToA8USUBB4T2oNvVC5lO2/CIOF4kCLsisT40J5zQK0Qdlnaf7/JnwUk5tQ
+	 ybSHUp9LQe+iE8md6b7sOC4A5vK3RTsR/SrPEiHx7zdfIAdJMERP6aylGB7VNRvjUk
+	 7mNJWQlkLe1Ng==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+Cc: James Hilliard <james.hilliard1@gmail.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
+	peppe.cavallaro@st.com,
+	alexandre.torgue@foss.st.com,
+	joabreu@synopsys.com,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
+	mcoquelin.stm32@gmail.com,
+	wens@csie.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org,
 	netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: ath12k: clear chunk paddr and size in ath12k_qmi_free_target_mem_chunk()
-Date: Mon, 21 Dec 2026 11:55:39 -0500
-Message-ID: <20261221171316.1184659-424-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: stmmac: sun8i: reset the MAC after PHY initialization
+Date: Mon, 21 Dec 2026 11:55:43 -0500
+Message-ID: <20261221171316.1184659-428-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,374 +83,341 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+From: James Hilliard <james.hilliard1@gmail.com>
 
-[ Upstream commit a1af8645cf2dcdac5c6b3929e1dcb2274ca9f27e ]
+[ Upstream commit fee9c17671b6fc008398ad389434eeb134e028fe ]
 
-paddr and size of a chunk are not cleared after the chunk is freed, which
-is safe now since the code checks vaddr only and it is properly cleared
-on free. However, leaving stale values can mislead diagnostics and future
-maintenance. Clear both to reduce such risk, this also aligns with
-ath12k_qmi_free_mlo_mem_chunk().
+The MAC software reset needs a running receive clock from the PHY.
+Resetting the MAC at the end of probe therefore fails when the PHY driver
+has not been loaded or its probe has deferred on a missing supplier. The
+failure removes the MAC and its MDIO bus, so loading the missing driver
+later cannot recover the interface without reprobing the MAC.
 
-Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c5-00302-QCAHMTSWPL_V1.0_V2.0_SILICONZ-1.115823.3
-Tested-on: QCC2072 hw1.0 PCI WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1
+Perform the software reset in the DMA reset callback instead. The stmmac
+core calls it during hardware setup after attaching and initializing the
+PHY, and resumes a suspended PHY before reopening or resuming the MAC.
+Mask interrupts before requesting the reset and retain the existing
+DMA and interrupt-register clearing even if the reset times out. Return
+reset errors through the normal hardware-setup error path.
 
-Signed-off-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-Reviewed-by: Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260730-ath12k-align-qmi-memory-v1-2-0fef98dda614@oss.qualcomm.com
-Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+Remove the unconditional reset from probe. Keep the separate H3 MDIO-mux
+reset after switching the mux and powering the selected PHY, since it is
+needed to latch the selected interface before MDIO accesses.
+
+Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Link: https://patch.msgid.link/20260927-submit-h616-emac1-v1-v6-1-e64971f4e414@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `a1af8645cf2d` to the checked-out v7.3.6 tree.** The commit
-message overlooks a reader outside QMI. The ath12k PCI firmware coredump
-code uses a nonzero `paddr` to decide whether to copy a segment, then
-copies `size` bytes from `v.ioaddr`. QMI cleanup can leave precisely
-that descriptor with a nonzero `paddr`, a positive `size`, and a NULL
-`v.ioaddr`. Clearing the fields makes the dump skip a segment that has
-already been freed. This is a code-verified failure path. I found no
-report of this particular host fault in the patch discussion. [QMI
-cleanup](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/qmi.c:2603) · [PCI coredump
-copy](/home/sasha/linux-cve/drivers/net/wireless/ath/ath12k/pci.c:1431)
+I recommend backporting this to 7.3.6. It fixes a confirmed loss of
+Ethernet on existing boards in this tree, the patch is 26+/27− in one
+file and applies cleanly, and the stmmac core change it depends on is
+already here.
 
-### Phase 1 — Commit message
+The main evidence is an independent report. In August 2026 Pedro Santos
+posted a net patch with the same approach and a concrete failure on an
+Orange Pi Zero 3 (H618 + YT8531 PHY). After an ifdown and a warm reboot,
+the PHY comes back still powered down, so it sends no receive clock. The
+MAC reset at probe never completes, probe fails with -ETIMEDOUT, and the
+interface never appears. He saw the reset bit still set after 10
+seconds, so a longer timeout would not help. That board's device tree is
+in this tree, and its MAC takes the probe-time reset path this commit
+removes.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: ath12k`. Action `clear`. The stated
-intent is to reset a target-memory chunk’s physical address and size
-after freeing it. |
-| 1.2 Tags | `Tested-on` WCN7850 hw2.0 PCI
-`WLAN.HMT.1.1.c5-00302-QCAHMTSWPL_V1.0_V2.0_SILICONZ-1.115823.3`.
-`Tested-on` QCC2072 hw1.0 PCI
-`WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1`. `Signed-off-by`
-Baochen Qiang `<baochen.qiang@oss.qualcomm.com>`. `Reviewed-by`
-Rameshkumar Sundaram `<rameshkumar.sundaram@oss.qualcomm.com>`. `Signed-
-off-by` Jeff Johnson `<jeff.johnson@oss.qualcomm.com>`. The `Link`
-trailer points to the [original
-submission](https://patch.msgid.link/20260730-ath12k-align-qmi-
-memory-v1-2-0fef98dda614@oss.qualcomm.com). There are no `Fixes`,
-`Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailers. |
-| 1.3 Body | The author describes stale metadata, possible confusion
-during diagnostics, and consistency with MLO cleanup. The message gives
-no affected kernel version, observed symptom, or crash trace. |
-| 1.4 Hidden fix | The author’s virtual-address argument holds for QMI’s
-ordinary free and reuse checks. The local PCI coredump has a different
-validity check. That gives the change a standalone correctness benefit.
-|
+## Phase 1: Commit message
+- **1.1 Record:** subsystem `net: stmmac: sun8i:`. The verb is "reset …
+  after"; the intent is to move the MAC soft reset from probe to the DMA
+  reset callback, which runs once the PHY is up. This is a bug fix in
+  practice.
+- **1.2 Record:** Tested-by and Reviewed-by from Maxime Chevallier
+  (Bootlin, stmmac reviewer), author's SoB, `Link:` to the v6 posting,
+  SoB from Jakub Kicinski. No Reported-by, no `Fixes:`, no Cc: stable.
+  The posted v5 and v6 both had `Fixes: 9f93ac8d4085 ("net-next: stmmac:
+  Add dwmac-sun8i")`. That tag is gone from the applied commit, so it
+  was dropped when Jakub applied it.
+- **1.3 Record:** The MAC soft reset needs a running receive clock from
+  the PHY. If that clock is missing when probe runs, the reset times out
+  and probe fails. The MAC and its MDIO bus are torn down and nothing
+  ever retries.
+- **1.4 Record:** It is a real fix, but it arrived as patch 1/3 of a
+  series adding a new SoC variant (H616 EMAC1).
 
-### Phase 2 — Diff
+## Phase 2: Diff analysis
+- **2.1 Record:** one file, about 26 lines added and 27 removed.
+  Touched: `sun8i_dwmac_reset()` (signature changed to take `ioaddr`),
+  `sun8i_dwmac_dma_reset()`, `mdio_mux_syscon_switch_fn()` and
+  `sun8i_dwmac_probe()`. A surgical change.
+- **2.2 Record:**
+  - `sun8i_dwmac_dma_reset()` used to only clear registers and return 0.
+    It now masks interrupts, does the real soft reset, still clears DMA
+    and interrupt state even on timeout, and returns the reset result.
+  - The unconditional reset in the probe `else` branch (variants without
+    an internal PHY) is removed.
+  - The mux-switch reset stays, now with its own error print.
+- **2.3 Record:** hardware sequencing bug. The reset ran before anything
+  guaranteed the PHY's receive clock. It now runs from
+  `stmmac_hw_setup()` → `stmmac_init_dma_engine()` → `stmmac_reset()`,
+  after the PHY has been attached and resumed.
+- **2.4 Record:** The logic is easy to check. One side effect: the sun8i
+  reset callback can now return an error on open, resume and MTU change,
+  where before it never failed.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/net/wireless/ath/ath12k/qmi.c`,
-**+16/−10**, one hunk. The only modified function is
-`ath12k_qmi_free_target_mem_chunk()`. |
-| 2.2 Before and after | `chunk` aliases `&ab->qmi.target_mem[i]`. For
-fixed memory the helper calls `iounmap()` and clears `v.ioaddr`. For
-coherent DMA it calls `dma_free_coherent()` with `prev_size`, `v.addr`,
-and `paddr`, then clears `v.addr`. The patch adds `paddr = 0` and `size
-= 0` after either release. The existing NULL-pointer `continue` still
-skips both stores for an already-empty entry. |
-| 2.3 Mechanism | The producer and consumer disagree about what marks a
-released descriptor. QMI clears the virtual pointer. Both PCI dump
-sizing and copying test the physical address. Clearing it on release
-makes both passes skip that entry. [Dump sizing](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/pci.c:1317) · [Dump
-copying](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/pci.c:1431) |
-| 2.4 Quality | The two stores occur after the release has consumed its
-arguments. A subsequent firmware request supplies a fresh size. The
-change adds no locking, allocation, or interface change. Its protection
-covers a dump examining a descriptor **after cleanup completes**. It
-supplies no synchronization for a copy already in progress. |
+## Phase 3: Git history
+- **3.1 Record:** blame shows the reset helper and the DMA reset
+  callback came from 9f93ac8d4085 (v4.13). The probe-time `else` reset
+  came from 634db83b82658 (2017, v4.15). The behaviour has been the same
+  in every tree since.
+- **3.2 Record:** The applied commit has no `Fixes:`. The posted target,
+  9f93ac8d4085, is in this tree.
+- **3.3 Record:** Mainline is fee9c17671b6f, patch 1/3; patches 2 and 3
+  add the H616 EMAC1 binding and variant. Nothing in this fix depends on
+  them.
+  - The one prerequisite that matters is 06232cb44bc8e, which resumes
+    the PHY before hardware setup on reopen. It is an ancestor of this
+    tree's HEAD.
+  - Without it, an MTU change on a running interface would hit the reset
+    while the PHY is powered down.
+- **3.4 Record:** James Hilliard is an active stmmac contributor. His
+  separate series of stmmac core error-path fixes, which grew to 19
+  patches, mostly did not land.
+- **3.5 Record:** It applies standalone. The upstream parent and v7.3.6
+  differ in this file only in an unrelated `get_ephy_nodes()` hunk.
 
-### Phase 3 — Git history
+## Phase 4: Mailing list
+- **4.1 Record:** b4 dig shows v1–v6. Changes in v3–v5:
+  - v3: the reset move was added.
+  - v4: the timeout handling was kept.
+  - v5: Maxime asked for the generic core fixes to go to net separately;
+    the `Fixes:` tag was added.
+  - v6: tags only. No NAKs.
+- **4.2 Record:** It went to the netdev maintainers, Chen-Yu Tsai,
+  Jernej Skrabec, Samuel Holland, Corentin Labbe, linux-sunxi and
+  netdev. Maxime tested on H2+.
+- **4.3 Record:** Pedro Santos, 2026-08-22, "[PATCH net] net: stmmac:
+  dwmac-sun8i: reset the EMAC when opening, not when probing":
+  - Same approach, same `Fixes:` tag.
+  - Reproduces the Orange Pi Zero 3 failure with BMCR and
+    EMAC_BASIC_CTL1 readings.
+  - Tested over 5 warm reboots and a cold boot.
+  - Paolo Abeni forwarded an AI review with Medium concerns (100 ms
+    timeout, comment placement). No v2 was posted. This mainline commit
+    supersedes it.
+- **4.4 Record:** The review bot raised three points on v6:
+  - H3/H5 boards using an external PHY are still exposed through the
+    mux-switch reset.
+  - The 100 ms timeout may be tight right after the PHY resumes.
+  - A failed reopen after an MTU change can double-free DMA rings in the
+    stmmac core.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `d889913205cf` introduced ath12k’s pointer-only DMA
-cleanup, first present in v6.3. `48090fae676e` added MLO handling and
-`6757079c5890` added fixed-memory handling. The consequential PCI reader
-arrived later, in `a9b46dd2e483`, first present in v6.13. All four are
-ancestors of this checkout. |
-| 3.2 `Fixes` target | Inapplicable. The candidate has no `Fixes`
-trailer. Blame identified the producer and consumer independently. |
-| 3.3 File history | `303c017821d8` documents QMI allocation failure
-during resume and fixed an earlier crash by preserving the original DMA
-allocation size in `prev_size`. It establishes that resume can reach
-this cleanup path. Its crash trace is for a different fault. Recent
-local changes include `ecb517f97e62` and `42399be44b13` in fixed-memory
-assignment. |
-| 3.4 Author | Baochen Qiang is a regular ath12k contributor and
-authored the earlier resume fix. The local `MAINTAINERS` entry names
-Jeff Johnson as ath12k maintainer. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:22297) |
-| 3.5 Dependencies | This is patch 2/3. Patch 1, `4e286c780d75`, changes
-the allocation retry threshold and is absent from `HEAD`. Patch 2 uses
-none of its additions and passes the local apply check independently.
-Patch 3, `f7f05c443361`, builds on this code for 64 KB alignment. |
+  The double free is a core bug that already existed. It was unreachable
+on sun8i only because this reset never failed. Other stmmac variants
+whose DMA reset can time out (dwmac1000, dwmac4) are already exposed to
+it.
+- **4.5 Record:** No stable-specific discussion found. No regression
+  reports since the commit was merged; the only later hits are the net
+  pull for 7.4.
 
-### Phase 4 — Mailing list and external research
+## Phase 5: Code semantics
+- **5.1 Record:** `sun8i_dwmac_dma_reset`, `sun8i_dwmac_reset`,
+  `mdio_mux_syscon_switch_fn`, `sun8i_dwmac_probe`.
+- **5.2 Record:** `.reset` reaches `stmmac_reset()` (hwif.c:100), called
+  from `stmmac_init_dma_engine()` (stmmac_main.c:3286), which is called
+  from `stmmac_hw_setup()`. That in turn runs from `__stmmac_open()`
+  (open, MTU change, XDP) and `stmmac_resume()`.
+- **5.3 Record:** In this tree, `phylink_prepare_resume()` runs before
+  `stmmac_hw_setup()` in both `__stmmac_open()` and `stmmac_resume()`,
+  and stmmac sets `mac_requires_rxc` (stmmac_main.c:1387).
+- **5.4 Record:** Reached on every boot or probe of the affected boards.
+  The warm-reboot case only needs a normal ifdown followed by a reboot.
+- **5.5 Record:** Other stmmac variants already do their soft reset
+  inside this callback, not at probe.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched by exact patch ID.
-`-a` found v1. The six-message thread contains a series review from
-Rameshkumar Sundaram and an upstream application reply from Jeff
-Johnson. I found no objection, requested revision, or stable nomination
-in that thread. [Original thread and replies](https://lore-
-kernel.gnuweeb.org/linux-wireless/179035001448.3875741.87162184549082837
-54.b4-ty@oss.qualcomm.com/T/) |
-| 4.2 Recipients | `b4 dig -w` identified Baochen Qiang, Jeff Johnson
-`<jjohnson@kernel.org>`, `linux-wireless@vger.kernel.org`, and
-`ath12k@lists.infradead.org`. The maintainer and both lists match the
-local `MAINTAINERS` entry. |
-| 4.3 Bug report | The commit links to the patch submission. The thread
-supplies no independent report, affected-user count, or hardware
-reproduction of the post-cleanup coredump fault. |
-| 4.4 Series context | Patch 1 changes per-device retry thresholds.
-Patch 3 addresses the firmware crash attributed to exhausting TLB
-entries by aligning allocations to 64 KB. Patch 2’s independently
-identifiable effect is on the **host’s handling of freed descriptors**.
-[Series discussion](https://lore-kernel.gnuweeb.org/linux-wireless/17903
-5001448.3875741.8716218454908283754.b4-ty@oss.qualcomm.com/T/) |
-| 4.5 Stable discussion | Direct lore web queries returned HTTP 403. The
-stable-list mirror returned no exact-subject match. A broader function-
-name search returned a release diff with the helper in hunk context. I
-found no stable-specific technical argument for or against this change.
-|
+## Phase 6: This tree
+- **6.1 Record:** The tree is v7.3.6. The probe-time reset is present at
+  lines 1220–1223. `sun50i-h618-orangepi-zero3.dts` is present, and
+  `sun50i-h616.dtsi` gives emac0 the `allwinner,sun50i-a64-emac`
+  fallback (no internal PHY), so it takes the reset path being removed.
+- **6.2 Record:** `git apply --check` is clean (offset −4).
+- **6.3 Record:** No equivalent fix is in this tree.
 
-### Phase 5 — Code semantics
+## Phase 7: Subsystem
+- **7.1 Record:** Ethernet driver for Allwinner SoCs
+  (`drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c`). It is used on
+  many popular SBCs (Orange Pi, Pine64, BigTreeTech and others).
+- **7.2 Record:** stmmac is actively developed. The sun8i glue code
+  changes rarely.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `ath12k_qmi_free_target_mem_chunk()` alone.
-The MLO free helper and allocator visible in the supplied context are
-unchanged. |
-| 5.2 Callers | Five direct call sites exist in local `qmi.c`:
-`ath12k_qmi_alloc_chunk()` on a large allocation failure,
-`ath12k_qmi_alloc_target_mem_chunk()` on unwind,
-`ath12k_qmi_assign_target_mem_chunk()` on assignment error,
-`ath12k_qmi_deinit_service()` on teardown, and
-`ath12k_qmi_free_resource()`. The last wrapper has no in-tree caller in
-this checkout. |
-| 5.3 Callees | MLO entries go to `ath12k_qmi_free_mlo_mem_chunk()`.
-Ordinary entries use `iounmap()` or `dma_free_coherent()`. The virtual
-addresses share a union, so clearing `v.addr` also leaves the dump’s
-`v.ioaddr` NULL. [Descriptor definition](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/qmi.h:93) |
-| 5.4 Reachability | The firmware memory-request callback sets the
-segment count, type, and size before assignment or allocation. Error
-cleanup frees existing segments while those entries remain within
-`mem_seg_count`. Separately, an eligible MHI crash notification queues
-reset work. `ath12k_core_reset()` calls `ath12k_coredump_collect()`,
-which dispatches to the PCI dump. The worker requires
-`ATH12K_FLAG_QMI_FW_READY_COMPLETE`. A previously initialized device can
-retain that flag across the suspend/resume power cycle. Thus the
-relevant case is a firmware dump following allocation unwind on a
-previously ready device. I found no direct unprivileged userspace entry
-point. [QMI request](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/qmi.c:3841) · [MHI
-notification](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/mhi.c:151) · [Reset
-worker](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/core.c:1661) |
-| 5.5 Similar patterns | The MLO free helper already zeros both fields
-on its release path. Inside ordinary QMI allocation, reuse requires a
-live virtual pointer. The firmware-response path omits segments for a
-delayed retry. The PCI dump is the decisive additional reader: it
-explicitly includes host DDR, M3 dump, and pageable regions. [Dump type
-mapping](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/coredump.c:12) |
+## Phase 8: Impact and risk
+- **8.1 Record:** Allwinner boards using dwmac-sun8i, mainly those with
+  an external PHY.
+- **8.2 Record:** Triggered by a warm reboot after ifdown on boards with
+  no PHY reset line, or a PHY that is not clocking at probe time.
+  Deterministic on the affected boards.
+- **8.3 Record:** No Ethernet until the next cold boot. Severity HIGH
+  for those users.
+- **8.4 Record:** Benefit is high. Risk is low to medium: the reset now
+  runs on every open and resume, and a timeout there now fails hardware
+  setup. It has been in mainline since v7.4-rc1 with no follow-up fixes
+  or reverts.
 
-### Phase 6 — Local applicability
+## Phase 9: Synthesis
+- **For:**
+  - Documented failure on existing hardware.
+  - Small, single file, clean apply.
+  - Tested by Maxime on H2+ and, for the identical approach, by Pedro on
+    H618.
+  - Reviewed by the stmmac reviewer.
+  - The author meant it as a fix (`Fixes:` was in the posting).
+  - The prerequisite 06232cb44bc8e is present.
+  - No regressions reported.
+- **Against:**
+  - It went in through net-next and the `Fixes:` tag was dropped when it
+    was applied.
+  - It changes when the reset happens, and makes the already-broken core
+    error path after a failed MTU-change reopen reachable on sun8i.
+  - The H3/H5 mux-switch reset path is still exposed.
+- **9.2 stable rules:**
+  1. Obviously correct and tested: PASS.
+  2. Fixes a real bug: PASS.
+  3. Important: PASS (lost network interface).
+  4. Small: PASS.
+  5. No new feature or API: PASS.
+  6. Applies to this tree: PASS.
+- **9.3 Record:** It works like a hardware-sequencing workaround; no
+  formal exception category applies.
 
-| Step | Record: |
-|---|---|
-| 6.1 Target | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The Makefile independently gives `7.3.6`. The local tree
-contains both the pointer-only cleanup and the physical-address-gated
-PCI copy. |
-| 6.2 Apply check | `git apply --check --verbose` succeeded against the
-working tree and `--cached --check` succeeded against the index. The
-sole hunk applied at line 2603 with a one-line offset. No backport
-adjustment is needed. |
-| 6.3 Alternate fixes | The earlier `prev_size` fix is present and
-protects the DMA free length. Inspection of the current producer and
-consumer confirms that the stale-`paddr` condition persists. |
-
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT, driver-specific.** The changed code
-manages firmware memory for the Qualcomm ath12k Wi-Fi driver. The
-concrete reader identified here is PCI coredump collection. |
-| 7.2 Activity | The last 20 local ath12k commits include IRQ cleanup,
-DMA fixes, RX/TX fixes, and resource-leak repairs. The subsystem is
-actively maintained. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | The demonstrated consumer is present on ath12k PCI
-systems built with `CONFIG_ATH12K_COREDUMP`. WCN7850 hw2.0 is one local
-hardware entry with suspend support and a configured firmware dump size.
-[Kconfig](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/Kconfig:53) · [WCN7850
-parameters](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/wifi7/hw.c:450) |
-| 8.2 Conditions | Cleanup must release a dumpable segment with a
-nonzero DMA address, and dump collection must inspect it before it is
-repopulated. Those operations may run sequentially. The frequency of
-that combination and an unprivileged trigger remain unverified. |
-| 8.3 Severity | **HIGH, conditional host fault.** Given that descriptor
-state, the PCI code counts a freed segment and passes a NULL source with
-a positive length to `memcpy_fromio()`. A kernel fault during device
-recovery is the code-derived consequence. I found no field trace of this
-exact sequence. |
-| 8.4 Trade-off | The benefit is narrow but material: a firmware failure
-should not cause the host dump collector to read through NULL.
-Regression risk is low. The patch invalidates metadata only after a real
-release, and the next memory request refreshes the size. |
-
-### Phase 9 — Stable decision
-
-**9.1 Record:** Evidence for backporting includes an existing consumer
-of the stale value, an identified host-fault path, two reported hardware
-tests, subsystem review, and a clean standalone apply. The limiting
-evidence is the optional coredump configuration, the specific ordering
-required, and the lack of a reported instance of this exact fault.
-Runtime frequency and independent hardware reproduction remain unknown.
-
-**9.2 Record:** Applying the local [stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:7) gives the following assessment.
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The stores follow release and
-agree with the reader’s validity check. The author records tests on two
-PCI devices. |
-| Fixes a real bug affecting users | PASS | After completed cleanup, the
-PCI dump can treat a freed descriptor as live and copy from its NULL
-virtual address. |
-| Important issue | PASS | The invalid copy can fault the host kernel
-during firmware crash recovery. |
-| Small and contained | PASS | One helper, one file, +16/−10, with two
-substantive stores. |
-| No new feature or API | PASS | Only internal cleanup state changes. |
-| Applies to the local tree | PASS | Both apply checks succeeded without
-edits. |
-
-**9.3 Record:** No device-ID, hardware-quirk, device-tree, build, or
-documentation exception applies.
-
-**9.4 Record:** The existing PCI coredump reader gives this commit
-sufficient standalone technical merit for v7.3.6.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, `HEAD`, Makefile, and project
-instructions. The matching project directory had no `memory/` index.
-Path-limited subject searches located upstream `a1af8645cf2d` on
-`origin/master`. `git show` confirmed the supplied body, trailers, and
-blob IDs. |
-| 2 | `git show --numstat` and the full diff confirmed one file, one
-hunk, +16/−10. Read the descriptor union and the complete free, reuse,
-allocation, and assignment paths. |
-| 3 | Ran line-limited blame on QMI cleanup and the PCI copy. Inspected
-the introducing commits, the earlier resume fix, and both neighboring
-series commits. Used `git merge-base --is-ancestor` against `HEAD` and
-release tags to verify presence and release boundaries. Path-limited
-file, author, and function-history searches established the related
-changes and maintainer context. |
-| 4 | Ran `b4 dig -c a1af8645cf2d`, `-a`, `-w`, and `-m`. Read the six-
-message mbox and the mirrored thread. Followed the commit link and
-searched for bug reports and stable discussion. The direct web fetch
-failed, and the mirror supplied the thread and stable search results. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and function-body
-inspection identified the five direct call sites, the unused wrapper,
-QMI response handling, and the two PCI `paddr` checks. Traced MHI
-callback registration, reset work, firmware-ready flag handling, PCI
-dispatch, and dump type selection. |
-| 6 | `git describe HEAD`, the release commit subject, and the Makefile
-agreed on v7.3.6. Checked the relevant files against `HEAD`, ran
-working-tree and index apply checks, and inspected local history for
-equivalent fixes. Both apply checks passed. |
-| 7 | Read the ath12k `MAINTAINERS` and Kconfig entries and the last 20
-path-limited subsystem commits. |
-| 8 | Inspected suspend/resume, MHI power transitions, reset
-eligibility, segment-count assignments, dump sizing, and the final copy.
-These establish the conditional invalid read. **Unverified:** field
-frequency, an unprivileged trigger, and a hardware occurrence of the
-exact ordering. I did not build or run the patch on hardware. |
-| 9 | Checked the local stable rules against the candidate’s scope,
-reported testing, local applicability, and the verified
-producer/consumer mismatch. The separate firmware-alignment fix was
-excluded from the benefit assessment. |
+## Verification
+- [Phase 1] Read the commit in ~/linux (fee9c17671b6f); confirmed the v6
+  posting carried a `Fixes:` tag that the applied commit lacks.
+- [Phase 2] Read the 7.3.6 code: the probe `else` reset is at lines
+  1220–1223, and `sun8i_dwmac_dma_reset()` returns 0 unconditionally.
+- [Phase 3] `git blame`: 9f93ac8d4085 (v4.13) and 634db83b82658. `git
+  merge-base --is-ancestor 06232cb44bc8e HEAD`: present. `git describe
+  --contains fee9c17671b6f`: v7.4-rc1. No later commits to this file in
+  mainline or next-20261127 that fix or revert it.
+- [Phase 4] `b4 dig -a`: v1–v6. Read the v5 and v6 threads (Maxime's
+  tags and his request to move the core fixes to net, the review-bot
+  findings). Read Pedro Santos's 2026-08-22 patch and Paolo's reply via
+  lei. A lore search found no regression reports since October.
+- [Phase 5] Confirmed the call chain `stmmac_reset()` →
+  `stmmac_init_dma_engine()` → `stmmac_hw_setup()` from
+  `__stmmac_open()` and `stmmac_resume()`, with
+  `phylink_prepare_resume()` before it in both.
+- [Phase 6] `git apply --check` is clean. Confirmed the Orange Pi Zero 3
+  device tree is present and its emac0 uses the a64 fallback (no
+  internal PHY).
+- UNVERIFIED: not compile-tested (a clean apply using only symbols
+  already in the file). Not tested on hardware. Whether 100 ms is enough
+  for every PHY right after it resumes is unknown; the testers above saw
+  no problem.
 
 **YES**
 
- drivers/net/wireless/ath/ath12k/qmi.c | 26 ++++++++++++++++----------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+ .../net/ethernet/stmicro/stmmac/dwmac-sun8i.c | 53 +++++++++----------
+ 1 file changed, 26 insertions(+), 27 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath12k/qmi.c b/drivers/net/wireless/ath/ath12k/qmi.c
-index ac62f1a9eba1f..6ac78db67b8eb 100644
---- a/drivers/net/wireless/ath/ath12k/qmi.c
-+++ b/drivers/net/wireless/ath/ath12k/qmi.c
-@@ -2602,27 +2602,33 @@ static void ath12k_qmi_free_mlo_mem_chunk(struct ath12k_base *ab,
- static void ath12k_qmi_free_target_mem_chunk(struct ath12k_base *ab)
- {
- 	struct ath12k_hw_group *ag = ab->ag;
-+	struct target_mem_chunk *chunk;
- 	int i, mlo_idx;
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+index 48c52eb962335..9598c386bb216 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+@@ -269,11 +269,33 @@ static const struct emac_variant emac_variant_h6 = {
+ #define SYSCON_ETCS_EXT_GMII	0x1
+ #define SYSCON_ETCS_INT_GMII	0x2
  
- 	for (i = 0, mlo_idx = 0; i < ab->qmi.mem_seg_count; i++) {
--		if (ab->qmi.target_mem[i].type == MLO_GLOBAL_MEM_REGION_TYPE) {
-+		chunk = &ab->qmi.target_mem[i];
++static int sun8i_dwmac_reset(void __iomem *ioaddr)
++{
++	u32 v;
 +
-+		if (chunk->type == MLO_GLOBAL_MEM_REGION_TYPE) {
- 			ath12k_qmi_free_mlo_mem_chunk(ab,
--						      &ab->qmi.target_mem[i],
-+						      chunk,
- 						      mlo_idx++);
- 		} else {
- 			if (test_bit(ATH12K_FLAG_FIXED_MEM_REGION, &ab->dev_flags) &&
--			    ab->qmi.target_mem[i].v.ioaddr) {
--				iounmap(ab->qmi.target_mem[i].v.ioaddr);
--				ab->qmi.target_mem[i].v.ioaddr = NULL;
-+			    chunk->v.ioaddr) {
-+				iounmap(chunk->v.ioaddr);
-+				chunk->v.ioaddr = NULL;
- 			} else {
--				if (!ab->qmi.target_mem[i].v.addr)
-+				if (!chunk->v.addr)
- 					continue;
- 				dma_free_coherent(ab->dev,
--						  ab->qmi.target_mem[i].prev_size,
--						  ab->qmi.target_mem[i].v.addr,
--						  ab->qmi.target_mem[i].paddr);
--				ab->qmi.target_mem[i].v.addr = NULL;
-+						  chunk->prev_size,
-+						  chunk->v.addr,
-+						  chunk->paddr);
-+				chunk->v.addr = NULL;
- 			}
++	v = readl(ioaddr + EMAC_BASIC_CTL1);
++	writel(v | 0x01, ioaddr + EMAC_BASIC_CTL1);
 +
-+			chunk->paddr = 0;
-+			chunk->size = 0;
++	/* The timeout was previously set to 10ms, but some board (OrangePI0)
++	 * need more if no cable plugged. 100ms seems OK
++	 */
++	return readl_poll_timeout(ioaddr + EMAC_BASIC_CTL1, v,
++				  !(v & 0x01), 100, 100000);
++}
++
+ /* sun8i_dwmac_dma_reset() - reset the EMAC
+  * Called from stmmac via stmmac_dma_ops->reset
+  */
+ static int sun8i_dwmac_dma_reset(void __iomem *ioaddr)
+ {
++	int ret;
++
++	writel(0, ioaddr + EMAC_INT_EN);
++
++	/* The PHY receive clock must be running for the reset to complete. */
++	ret = sun8i_dwmac_reset(ioaddr);
++
++	/* Leave DMA and interrupts disabled even if the reset timed out. */
+ 	writel(0, ioaddr + EMAC_RX_CTL1);
+ 	writel(0, ioaddr + EMAC_TX_CTL1);
+ 	writel(0, ioaddr + EMAC_RX_FRM_FLT);
+@@ -281,7 +303,7 @@ static int sun8i_dwmac_dma_reset(void __iomem *ioaddr)
+ 	writel(0, ioaddr + EMAC_TX_DESC_LIST);
+ 	writel(0, ioaddr + EMAC_INT_EN);
+ 	writel(0x1FFFFFF, ioaddr + EMAC_INT_STA);
+-	return 0;
++	return ret;
+ }
+ 
+ /* sun8i_dwmac_dma_init() - initialize the EMAC
+@@ -738,27 +760,6 @@ static void sun8i_dwmac_flow_ctrl(struct mac_device_info *hw,
+ 	writel(v, ioaddr + EMAC_TX_FLOW_CTL);
+ }
+ 
+-static int sun8i_dwmac_reset(struct stmmac_priv *priv)
+-{
+-	u32 v;
+-	int err;
+-
+-	v = readl(priv->ioaddr + EMAC_BASIC_CTL1);
+-	writel(v | 0x01, priv->ioaddr + EMAC_BASIC_CTL1);
+-
+-	/* The timeout was previously set to 10ms, but some board (OrangePI0)
+-	 * need more if no cable plugged. 100ms seems OK
+-	 */
+-	err = readl_poll_timeout(priv->ioaddr + EMAC_BASIC_CTL1, v,
+-				 !(v & 0x01), 100, 100000);
+-
+-	if (err) {
+-		dev_err(priv->device, "EMAC reset timeout\n");
+-		return err;
+-	}
+-	return 0;
+-}
+-
+ /* Search in mdio-mux node for internal PHY node and get its clk/reset */
+ static int get_ephy_nodes(struct stmmac_priv *priv)
+ {
+@@ -895,7 +896,9 @@ static int mdio_mux_syscon_switch_fn(int current_child, int desired_child,
+ 		/* After changing syscon value, the MAC need reset or it will
+ 		 * use the last value (and so the last PHY set).
+ 		 */
+-		ret = sun8i_dwmac_reset(priv);
++		ret = sun8i_dwmac_reset(priv->ioaddr);
++		if (ret)
++			dev_err(priv->device, "EMAC reset timeout\n");
+ 	}
+ 	return ret;
+ }
+@@ -1217,10 +1220,6 @@ static int sun8i_dwmac_probe(struct platform_device *pdev)
+ 			dev_err(&pdev->dev, "Failed to register mux\n");
+ 			goto dwmac_mux;
  		}
+-	} else {
+-		ret = sun8i_dwmac_reset(priv);
+-		if (ret)
+-			goto dwmac_remove;
  	}
  
+ 	pm_runtime_put(&pdev->dev);
 -- 
 2.53.0
 
