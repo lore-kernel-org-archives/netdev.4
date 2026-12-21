@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873833;
-	b=0yzqtYvUzkalXAzGbI8D/39Nx0Jsze0lDY2HH/hF7JdrEbv2fw6oWpcOGXJYdUaFdqGB
-	 /iH7HkcJ6Srn2rLi1KoAcJXmjcik9LIEyiCxPBo6bIhxxSgepQFkjVJ8n7wsJO9N0Si68
-	 h/pf4MsMn1i1pLLWE+zgW+0h0/Th3jLUtqK6wYkHvWAlGs6XiTTUzXPCGn12hoYrgDRNI
-	 RCzCE9FTxAZIqG320Sszybn142zaIWsA/5//3KkuhdaC9CGBWT0mHqb2iYNtvlkWXHQCJ
-	 F5WZT4hClsyDtq2AvfYCFcvTBwDPL80unb1GWNlLGR6WHYCAXKoEvLntLrKknNKhfWA==
+	t=1797873845;
+	b=EwvWiYC/rYG8zVdZDnuuzLjoYlYlX0aXIUqGI6jJ3oxRfTmSw4p6GhnwIwbEgYrBElZc
+	 QZqJ5RB07d1oIEDHXO9Bl8hWmWs6SDaMNdGgfmupnRBk9UWBlKmhhuD3a/9N7WCNG25Ae
+	 X5LN/+mLcCCakyHAt8bFTu/qMDyP6p6606BQ6D9c61UqimWwZg9QftdGmOD05nnBjLR6L
+	 GYD1EDRDMDnuZH8vK2kI751qCJZZ+TZmby4G65vzmux4bO45O5LMRudDsZIZU+R3iB1rZ
+	 Z69ZvnV6WH0UVQnYrVyQfpOAwtOZYHuLWme9QHvYOITNocvQ9ysKTcdVA60EXi+SHJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873833;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873845;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=3rn0EyDCFtKJixs3zelZiLTwR/i3C7AXTTOSVqfOEaA=;
-	b=oIvzTPZo3l4x61/oP5Qxo+5IBrJaBfa8W9wh/wi0cRbjtiYN+0uTE0jnYykIWkuhdMIy
-	 BIJiMRsO1RVly8HGU0zP3lqbScHQHRoznC2o84fJfK5uiaPOtsHKD4YiigXdypM32ZMWj
-	 FSw9bXFwGDp2kc7ZnRWveyYAzR+QwbfTH3sFekaGPXzZyflp4yJE4RK79OCo9fnheBm5q
-	 neKvPtOQu0gwUTbNWARDgr4nu1T5Q67G9iHU5eEh9RPBYuuBdU5rNCbTYbqDGDNz7xAKF
-	 XJEjlZnwcQKLYyQTPuHNolO73JwWwSVHY62c4uc9Fdj6gmvw/II5an748LPJu4B35Xg==
+	bh=/+Um7TuujB529AnkZwDZBB87c+vqxGZrl+Fa0LfligU=;
+	b=hxkt+HyABEaalhiM1hh/v2DSakwu0tiOjj0fAozhQZL9PTQBkNgH/hw4H6CMDjXz7UKi
+	 P9lO18C84xp7f1CR3eeWqC26Wete6AOTHC1WQN7kL/Rnj3Ot/uIwKuVTOGE9haYIt7+fI
+	 pirhFgQrd1aCyoj7Q3tsUy1RsX4Qtvqopq5fAXHx8RIFfJT9Mv3slz3DbxxQYngU9T9QM
+	 aTbbnjheEac7T7c9mdrs5HOrHeK4lZFLWRjA8BJLo4QUDNi0VyJPqddF/RrwNj8w7rkkD
+	 n7wCqd2Snvp3AXeHuHEiymDSB8NGXswQLlgxBC0u8aNPjywbC3WQITtdd6UsXPseCvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dg11bfYu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYeaw4ws;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22DAF6081BBC;
-	Mon, 21 Dec 2026 17:23:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB6E60C0472;
+	Mon, 21 Dec 2026 17:24:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dg11bfYu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B72F71F000E7;
-	Mon, 21 Dec 2026 17:23:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYeaw4ws
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1582C1F000E7;
+	Mon, 21 Dec 2026 17:24:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873833;
-	bh=3rn0EyDCFtKJixs3zelZiLTwR/i3C7AXTTOSVqfOEaA=;
+	s=k20260515; t=1797873845;
+	bh=/+Um7TuujB529AnkZwDZBB87c+vqxGZrl+Fa0LfligU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Dg11bfYuR2adELWpT9GhXxzgEoDPEnGfdC3qjLj7mQSHikGqwP6Akjo/DaM0SXaTq
-	 OJ1SAwV3fRgkZkie3wMkHnq4ZwAbg+cVTuORlBENZJQUBSWN94eBXYNCntupsEejMX
-	 AT23Xv1B5MsIJu1vnEHcqprNNbhs2d7sgxYxhwAJI9sOtvU+rIAGQYZKR7Ntth1ppK
-	 Phyv9i9JK8IL4Kezm96oP5KoIL98J3o+gdiflG3pNJvOHiyqqsALR6/lcaSgZhNwxg
-	 jU50RSTuM7RbMTvNpBMXHiOnV07JtTMGJjLQeSoYhijLYnAu+r0i09SJ8WLLXX/5+X
-	 /FaMQU26oEaxg==
+	b=TYeaw4wsaiEnQh9SlelQE132UwU9NBkAB9Z2/6Rg/DC3u6jG45fTixD7wZwwvtT3A
+	 KGov56mOn40oVs5JYlnT/4NCDEo/6tz7jnZ70Em7rpYUvMvIzi7HsOH0Dgt+MFwnhP
+	 yGUFvyJiRJpJLkIzmTLkVqsEV3i56NcOrr0+yuN9vllp4PSva3nb/Gy61VadfMArMg
+	 BUS/HmNKODOi444JCHQrXGyHsHdJmd+Z1PcESFellL6Ruw+YNmGAn1J6KEg4s5MrXM
+	 7te+CKG9t/TtJHJm1ktJpD0cKV0RVAR52p7Vc7wEW3PZJm6cyzM7zshc2ATA//0rYl
+	 WPf2iiebRd/FA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
@@ -53,9 +53,9 @@ Cc: Johannes Berg <johannes.berg@intel.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: cfg80211: reg: update channels under wiphy mutex
-Date: Mon, 21 Dec 2026 11:54:21 -0500
-Message-ID: <20261221171316.1184659-346-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] wifi: mac80211: mesh: fix path table generation counters
+Date: Mon, 21 Dec 2026 11:54:29 -0500
+Message-ID: <20261221171316.1184659-354-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,457 +76,402 @@ Content-Transfer-Encoding: 8bit
 
 From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit e44b2bf77d7c409a9903e085d4c7867e9e574feb ]
+[ Upstream commit ede3a3e0dadbf20c85bba9dca168cbdea8d7e6e7 ]
 
-Regulatory code updates channels holding only RTNL. Since
-I removed RTNL everywhere, most reading code doesn't take
-it, so it races with the updates.
+The mesh and MPP path generation counters (for netlink)
+are updated wrongly and sometimes unlocked. Fix those
+issues.
 
-Update the relevant regulatory data under wiphy mutex to
-avoid (most of?) those races.
-
-Some drivers acquire the wiphy mutex, so don't cover the
-calls to the regulatory notifiers.
-
-For beacon hints the order of operation changes, and the
-driver notifier will be called only once later, but that
-seems acceptable (even better) to drivers as I see it.
-
-Link: https://patch.msgid.link/20261006120655.8c614b6d2f40.Id85777e278fbcf05b1ae1c42d2424acf6ed75fd6@changeid
+Assisted-by: LLM
+Link: https://patch.msgid.link/20261005224950.373dd5c1e46a.I29b95bc3f62b846084700599a261a203a6e459b4@changeid
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e44b2bf77d7c4` to the checked-out Linux v7.3.6 tree.** A
-regulatory update can change a channel’s flags and power while an
-unprivileged `GET_WIPHY` request reads those fields under a different
-lock. The same mismatch affects scan channel selection. The patch makes
-the writer take the mutex those readers already hold. All seven hunks
-apply cleanly, and the patched `reg.c` compiled against this checkout.
-[Regulatory writer](/home/sasha/linux-cve/net/wireless/reg.c:2531) ·
-[Netlink locking](/home/sasha/linux-cve/net/wireless/nl80211.c:19548) ·
-[Channel reporting](/home/sasha/linux-cve/net/wireless/nl80211.c:1380)
+Backport `ede3a3e0dadb` to the checked-out **v7.3.6** tree. Its mesh
+path dumps can give userspace the same generation number across a real
+deletion, so an incomplete dump can appear consistent. A failed deletion
+can also advance the generation and prompt an unnecessary retry. The
+patch applies cleanly. Six counter checks failed against the local code
+and passed with the patch.
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `wifi: cfg80211: reg:` · **update** · Protect regulatory
-channel updates with the per-radio wiphy mutex. |
-| 1.2 Tags | `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`
-and `Link:` to the original submission. These are the only trailers.
-[Patch submission](https://patch.msgid.link/20261006120655.8c614b6d2f40.
-Id85777e278fbcf05b1ae1c42d2424acf6ed75fd6@changeid) |
-| 1.3 Body | Berg identifies RTNL-only writers racing with readers that
-have dropped RTNL. He limits the claim to the covered races and
-explicitly calls out the change in beacon-notifier timing. The message
-gives no affected version, crash trace, or field report. |
-| 1.4 Hidden fix | The neutral verb “update” describes a synchronization
-fix. The body identifies the conflicting accesses, and both paths exist
-locally. |
+| 1.1 | **Subsystem** `wifi: mac80211: mesh`. **Action** `fix`. The
+stated intent is to correct the mesh and mesh proxy path generation
+counters exported through netlink. |
+| 1.2 | The complete trailers are `Assisted-by: LLM`, `Signed-off-by:
+Johannes Berg <johannes.berg@intel.com>`, and the [Link trailer to the
+original submission](https://patch.msgid.link/20261005224950.373dd5c1e46
+a.I29b95bc3f62b846084700599a261a203a6e459b4@changeid). There are no
+`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc`
+trailers. |
+| 1.3 | The author says the counters receive incorrect updates and some
+updates occur without locking. The message gives no affected version,
+reproducer, trace, or observed application failure. The specific user-
+visible consequence follows from the code and the documented netlink
+contract. |
+| 1.4 | This is an explicit bug fix. Moving the increments changes which
+operations userspace observes as table changes. |
 
-### Phase 2 — Diff
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `net/wireless/reg.c`, **34 additions and 21
-deletions**, across five static functions. |
-| 2.2 Hunks 1–2 | `handle_reg_beacon()` now asserts the wiphy mutex and
-returns whether it cleared `IEEE80211_CHAN_NO_IR`. It still sends the
-per-channel netlink event. The driver callback moves to the caller. |
-| 2.2 Hunk 3 | `wiphy_update_new_beacon()` holds the mutex for the
-channel walk, collects changes across the entire walk, then calls an
-opted-in driver once after unlocking if a channel changed. |
-| 2.2 Hunk 4 | `wiphy_update_regulatory()` holds one mutex across band
-updates, saved-beacon replay, and HT flag calculation. Its existing
-final callback runs after unlock, so replay no longer produces
-intermediate driver callbacks. |
-| 2.2 Hunks 5–6 | `reg_process_pending_beacon_hints()` detaches the
-pending list under `spin_lock_bh()` and releases that lock before
-processing devices. This permits the worker to acquire the sleepable
-wiphy mutex. |
-| 2.2 Hunk 7 | `restore_regulatory_settings()` takes the mutex while
-restoring a custom-regulatory device’s original flags, antenna gain,
-power, and beacon state. |
-| 2.3 Mechanism | The old writer and reader can access the same
-`ieee80211_channel` concurrently. For example,
-`handle_channel_single_rule()` assigns flags and power separately, while
-`nl80211_msg_put_channel()` reads both into one reply. The mutex makes
-those operations mutually exclusive for the covered paths.
-[Writer](/home/sasha/linux-cve/net/wireless/reg.c:1792) ·
-[Reader](/home/sasha/linux-cve/net/wireless/nl80211.c:1380) |
-| 2.4 Quality | The lock boundaries address two concrete hazards. Beacon
-processing releases its spinlock before taking the mutex, and driver
-callbacks run outside the new critical sections. The local rtw89
-notifier takes that same mutex itself. Callback timing is the principal
-behavior change. [rtw89 notifier](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/regd.c:899) |
-
-### Phase 3 — Git history
+## Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `e38f8a7a8bebb` introduced the beacon-hint machinery in
-the v2.6.30 development cycle. The relevant reader-side locking
-transition came later: `a05829a7222e9` released RTNL for ordinary
-nl80211 commands while retaining the wiphy mutex. Ancestry places that
-transition between v5.11 and v5.12-rc1 and confirms it is in this
-checkout. |
-| 3.2 Introducing commit | There is no `Fixes:` target. Inspection of
-`a05829a7222e9` independently establishes the locking change for the
-scan path. |
-| 3.3 File history | Local commit `f4e72e3758072` also moved ordinary
-regulatory enforcement to wiphy work. `9863f60feffbc` protects the
-regulatory database pointer with RCU. Neither serializes the channel-
-field writes examined here. |
-| 3.4 Author | `MAINTAINERS` lists Johannes Berg for cfg80211/nl80211.
-The path-limited author history includes both local changes above.
-[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:112) |
-| 3.5 Prerequisites | The local tree contains the wiphy guard from
-`f42d22d3f7963`. The candidate compiles independently. Later series
-patches cover intersected regulatory domains, DFS state, and removal of
-regulatory RTNL usage. None is required for the verified reader/writer
-pair. |
+| 2.1 | One file, `net/mac80211/mesh_pathtbl.c`, with **12 insertions
+and 11 deletions** across four functions. |
+| 2.2 | **`mesh_path_add()`** previously incremented after unlocking,
+including when the hash lookup returned an existing path. It now
+increments under `walk_lock` only on insertion. **`mpp_path_add()`**
+previously incremented after any hash insertion attempt, including
+`-EEXIST` and other insertion errors. It now increments only on success,
+under the proxy table’s lock. **`__mesh_path_del()`** previously removed
+an entry without updating either generation. It now increments the
+generation of the table it removed the entry from. **`mesh_path_del()`**
+previously incremented the mesh generation even when `table_path_del()`
+returned `-ENXIO`. It now returns that result directly. Proxy entries
+flushed first are accounted for individually by the common deletion
+helper. |
+| 2.3 | There are two defects. First, the generation can change without
+a membership change or stay constant across one. Second, plain integer
+increments after unlocking allow concurrent writers to lose an
+increment. The deterministic accounting errors alone establish the bug.
+|
+| 2.4 | The new insertion conditions match the documented return values
+of both rhashtable helpers. All five callers of the common deletion
+helper hold the corresponding table’s `walk_lock`. The patch adds no
+lock acquisition or lock-order dependency. One limitation remains: the
+netlink reporting functions still read the counters under RCU without
+taking `walk_lock`. The verified improvement is correct, serialized
+writer accounting. [Insertion helper contracts](/home/sasha/linux-
+cve/include/linux/rhashtable.h:957) · [Deletion
+callers](/home/sasha/linux-cve/net/mac80211/mesh_pathtbl.c:854) ·
+[Reporting code](/home/sasha/linux-cve/net/mac80211/cfg.c:2991) |
 
-### Phase 4 — Mailing list
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched v3 **06/19** by patch
-ID. The candidate was **05/18** in v1 and v2. All three posted diffs
-have the same stable patch ID. The v3 cover letter reports that the
-series passed internal CI. The retrieved replies concern other patches.
-[Candidate](https://patch.msgid.link/20261006120655.8c614b6d2f40.Id85777
-e278fbcf05b1ae1c42d2424acf6ed75fd6@changeid) · [CI report and revision
-notes](https://lore.kernel.org/linux-
-wireless/20261006100655.2687533-21-johannes@sipsolutions.net/) |
-| 4.2 Review | `b4 dig -w` identified Berg’s submission and author
-addresses and `linux-wireless@vger.kernel.org`. The retrieved threads
-contained no independent review, objection, or stable nomination
-specific to this patch. |
-| 4.3 Bug report | The `Link:` resolves to the patch submission. I found
-no candidate-specific crash report, sanitizer result, or affected-user
-count. The cover letter’s RTNL hang reports concern the wider series. |
-| 4.4 Series | Earlier patches change nl80211 lookup and dispatch. The
-local handler already releases RTNL before reading channels, which gives
-this patch standalone value even with the local dispatch code. |
-| 4.5 Stable discussion | The exact-subject archive results contained
-the three wireless submissions. Stable-scoped candidate queries returned
-HTTP 404, while a control search found stable-list messages. I could
-verify neither a separate stable request nor a reason for exclusion. |
-
-### Phase 5 — Code semantics
+## Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | `handle_reg_beacon()`, `wiphy_update_new_beacon()`,
-`wiphy_update_regulatory()`, `reg_process_pending_beacon_hints()`, and
-`restore_regulatory_settings()`. |
-| 5.2 Callers | `handle_reg_beacon()` serves both new hints and saved-
-hint replay. The pending-hint worker calls `wiphy_update_new_beacon()`
-from `reg_todo()`. `wiphy_update_regulatory()` serves all-device
-updates, strict-device hint processing, and registration. Restore
-callers cover disconnect, firmware-database recovery, CRDA timeout, and
-`set_regdom()` error recovery. |
-| 5.3 Callees and lock ownership | `handle_band()` calls
-`handle_channel()` for each channel. Saved-beacon and HT processing also
-operate on those channel objects. The registration caller explicitly
-unlocks the wiphy before calling `wiphy_regulatory_register()`, so the
-new guard can acquire it there. [Band walk](/home/sasha/linux-
-cve/net/wireless/reg.c:2027) · [Registration](/home/sasha/linux-
-cve/net/wireless/core.c:1247) |
-| 5.4 Reachability | The writer path includes `reg_regdb_apply()` →
-`set_regdom()` → `update_all_wiphy_regulatory()` →
-`wiphy_update_regulatory()`. On the read side, `nl80211_pre_doit()`
-takes the wiphy mutex and drops RTNL for single-device `GET_WIPHY`; the
-handler then serializes channel flags and maximum power. `TRIGGER_SCAN`
-likewise tests `IEEE80211_CHAN_DISABLED` after dropping RTNL.
-[Regulatory worker](/home/sasha/linux-cve/net/wireless/reg.c:474) ·
-[Unprivileged query](/home/sasha/linux-cve/net/wireless/nl80211.c:19801)
-· [Scan filter](/home/sasha/linux-cve/net/wireless/nl80211.c:11374) |
-| 5.5 Similar patterns | The self-managed regulatory worker already
-takes the wiphy mutex for channel updates. Conversely, the beacon
-producer reads `beacon_found` before its pending-list spinlock. The
-candidate does not change that read, which limits the scope of the fix.
-[Self-managed path](/home/sasha/linux-cve/net/wireless/reg.c:3193) ·
-[Beacon producer](/home/sasha/linux-cve/net/wireless/reg.c:3697) |
+| 3.1 | The defects have distinct origins. `f5ea9120be2e5` introduced
+the mesh generation and incremented it on a failed deletion in
+**v2.6.32**. `a2db2ed3fb7d3` introduced the proxy counter with a post-
+unlock increment in **v3.19**. `2bdaf386f99c` moved the counters into
+per-interface state. `60854fd94573` put the duplicate mesh insertion and
+failed proxy insertion on paths that advance their counters, and routed
+expiry through the uncounted common deletion helper, in **v4.7**. These
+commits are ancestors of local `HEAD`. |
+| 3.2 | There is no `Fixes` trailer to follow. The provenance above
+comes from line blame, historical diffs, and release-tag ancestry
+checks. |
+| 3.3 | Recent local changes cover RCU list insertion (`b143cc08a3a3d`),
+expiry (`97d85f1e43648`), and mesh path quotas (`a5f35d4b112af`,
+`7325a44474f20`). The relevant RCU insertion change is present locally.
+The candidate was submitted as patch 7 of 10. |
+| 3.4 | `MAINTAINERS` lists author Johannes Berg as the mac80211
+maintainer. His local subsystem history includes the RCU mesh insertion
+change and other mac80211 fixes. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:15661) |
+| 3.5 | No missing prerequisite was found. The entire local file has the
+same Git blob ID as the candidate’s parent. No later change to this file
+appeared between the candidate and the inspected `origin/master`. |
 
-### Phase 6 — Local applicability
+## Phase 4 — Mailing list and testing
 
 | Step | Record: |
 |---|---|
-| 6.1 Affected tree | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138e`. The Makefile agrees. The checkout contains both the
-unguarded writers and the wiphy-locked readers. |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted all
-seven hunks with line offsets only. I applied the patch to a temporary
-copy of the local source and compiled it into an x86-64 `reg.o` with the
-checkout’s generated configuration and kernel compiler flags. |
-| 6.3 Equivalent fix | Local source and path-limited history show no
-equivalent guard on these paths. The nearby RCU and enforcement fixes
-protect different operations. |
+| 4.1 | `b4 dig` matched the patch by patch ID. `b4 dig -a` found v1
+only. The retrieved thread contains the cover letter and ten patches,
+with no review reply, objection, or stable nomination for patch 7.
+[Original submission](https://patch.msgid.link/20261005224950.373dd5c1e4
+6a.I29b95bc3f62b846084700599a261a203a6e459b4@changeid) |
+| 4.2 | `b4 dig -w` identified `linux-wireless@vger.kernel.org` and
+Johannes Berg’s submission and Intel addresses. The subsystem maintainer
+authored the patch. The thread provides no independent reviewer
+endorsement. |
+| 4.3 | The cover letter attributes the series to private Sashiko
+reports. The patch link leads to the submission. I found no public bug
+report giving an affected-user count, field severity, or reproducer.
+Separately, Syzbot CI records successful KASAN build, boot, and fuzz
+tests of the patched series with `CONFIG_MAC80211_MESH=y`. It does not
+identify a counter-specific test. [Cover letter](https://lore-
+kernel.gnuweeb.org/linux-
+wireless/20261005204950.2303430-12-johannes@sipsolutions.net/) · [CI res
+ults](https://ci.syzbot.org/series/5dd721f7-a757-4f1b-b23d-c244d79a4ec7)
+· [CI configuration](https://ci.syzbot.org/builds/d885a172-aeca-4183-
+8b0d-c5d7869905cb/config) |
+| 4.4 | Patch 2 of the series changed mesh list insertion to
+`hlist_add_head_rcu()`. The local tree contains that change as
+`b143cc08a3a3d`. Patch 7 can be taken independently here. |
+| 4.5 | A stable-archive mirror search for the subject from October 1
+through November 29, 2026 returned no results. A search for both counter
+names found older discussions about embedding the tables. I found no
+stable-specific technical objection or nomination for this fix. |
 
-### Phase 7 — Subsystem
+## Phase 5 — Code semantics and reachability
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT.** cfg80211 supplies shared wireless
-configuration and regulatory handling. `reg.o` is part of cfg80211, and
-this checkout has `CONFIG_CFG80211=y`. [Kconfig](/home/sasha/linux-
-cve/net/wireless/Kconfig:17) · [Build rules](/home/sasha/linux-
-cve/net/wireless/Makefile:9) |
-| 7.2 Activity | The latest 20 local `net/wireless/` commits include
-regulatory, nl80211, scan, and interface-lifecycle fixes. The history
-shows active maintenance of the affected subsystem. |
+| 5.1 | The four modified functions are `mesh_path_add`, `mpp_path_add`,
+`__mesh_path_del`, and `mesh_path_del`. |
+| 5.2 | `mesh_path_add()` has five call sites in four functions:
+`ieee80211_add_mpath`, `hwmp_route_info_get` (twice),
+`hwmp_rann_frame_process`, and `mesh_nexthop_resolve`. `mpp_path_add()`
+is called by `ieee80211_rx_mesh_data`. `mesh_path_del()` is called by
+`ieee80211_del_mpath` and `ieee80211_build_hdr`. The five direct callers
+of `__mesh_path_del()` are `mesh_path_flush_by_nexthop`,
+`mpp_flush_by_proxy`, `table_flush_by_iface`, `table_path_del`, and
+`mesh_path_tbl_expire`. |
+| 5.3 | The add functions allocate a path, attempt hash insertion, and
+link a newly inserted entry into the list used for dumps. The common
+deletion helper unlinks from the list and hash, marks the path deleted,
+flushes the applicable fast-TX cache entry, and calls
+`mesh_path_free_rcu()`. These are the points where table membership
+actually changes. |
+| 5.4 | There are independent management and traffic paths.
+`NL80211_CMD_NEW_MPATH` reaches `ieee80211_add_mpath()` through
+cfg80211, while unicast mesh TX can reach the same writer through
+`mesh_nexthop_resolve()`. Mesh RX can learn proxy entries, and
+housekeeping expires entries from both tables. For observation,
+`GET_MPATH` and `GET_MPP` dumps look up entries by index and emit
+`pinfo->generation` as `NL80211_ATTR_GENERATION`. Removing an earlier
+entry between dump chunks can shift a later entry past the saved index.
+Without a generation change, userspace can miss that omission. [Indexed
+lookup](/home/sasha/linux-cve/net/mac80211/mesh_pathtbl.c:281) · [Dump
+and netlink encoding](/home/sasha/linux-cve/net/wireless/nl80211.c:9776)
+· [Userspace contract](/home/sasha/linux-
+cve/include/uapi/linux/nl80211.h:2043) |
+| 5.5 | A nearby example follows the same principle: cfg80211 BSS expiry
+holds `bss_lock` and advances `bss_generation` only when an entry was
+unlinked. [BSS expiry](/home/sasha/linux-cve/net/wireless/scan.c:470) |
 
-### Phase 8 — Impact and risk
+## Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Users of cfg80211 radios whose channel data is
-updated by the affected paths. Self-managed devices bypass the ordinary
-`wiphy_update_regulatory()` band update. |
-| 8.2 Trigger | A channel query, scan, or enforcement check must overlap
-a regulatory update on the same radio. An unprivileged user can issue
-the query. The scan command has `GENL_UNS_ADMIN_PERM`. Field frequency
-is unverified. |
-| 8.3 Severity | **MEDIUM** on the evidence available. A query can
-report flags and power from different stages of an update, and scan
-construction can evaluate a partially updated channel list. Channel
-validity also feeds interface enforcement. I found no verified crash,
-incorrect transmission, or field disconnect attributable to this race. |
-| 8.4 Trade-off | The benefit is coherent channel reporting and
-decisions during updates. Regression risk is moderate because the mutex
-spans a band walk and driver notification timing changes. Existing lock
-order, the bounded callback scope, and the series CI result favor
-backporting. |
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
+local file contains the post-unlock increments at lines 728 and 774, the
+unconditional deletion increment at line 953, and the common deletion
+helper with no generation update. [Local path-table
+code](/home/sasha/linux-cve/net/mac80211/mesh_pathtbl.c:687) |
+| 6.2 | **Clean apply.** The local file and upstream parent both resolve
+to blob `0485a979b3c223d8bb10a21dc3d84d7cacb05ec4`. `git apply --check
+--verbose` succeeded. I compiled both versions of the translation unit
+with mesh enabled. |
+| 6.3 | The local file history and counter-write search show no
+equivalent repair. The checkout’s current `.config` disables mesh, so
+this configuration does not exercise the bug. The source tree supports
+mesh-enabled builds through `CONFIG_MAC80211_MESH`. [Build
+rule](/home/sasha/linux-cve/net/mac80211/Makefile:47) |
 
-### Phase 9 — Synthesis
+## Phase 7 — Subsystem context
 
-**9.1 Record:** The strongest evidence for backporting is a demonstrable
-local race on user-visible fields, a matching mutex already held by
-readers, and a clean application and compile. The evidence against is
-the broader critical section, changed callback timing, and the default
-diff’s size with context. Runtime behavior on v7.3.6 hardware and field
-incidence remain unverified.
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT.** The change affects the mac80211 802.11s path
+tables and their cfg80211 reporting callbacks. Its scope is interfaces
+operating as mesh points. |
+| 7.2 | The subsystem is actively maintained. The most recent 20 local
+`net/mac80211` commits include mesh expiry, insertion, traffic handling,
+and other wireless fixes. Blame establishes that the counter defects
+predate this recent work. |
+
+## Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is administrators and management
+software querying path tables on mac80211 mesh interfaces in mesh-
+enabled kernels. |
+| 8.2 | A missing-destination delete or a duplicate mesh add can produce
+a false generation change without any timing dependency. Expiry and
+flushes can cause missed changes. The snapshot consequence arises when
+membership changes during an indexed dump. Direct path-management and
+query commands require `CAP_NET_ADMIN` in the relevant network
+namespace. Normal mesh traffic and housekeeping can change the tables
+independently of those commands. Field frequency is unknown. [nl80211
+operation flags](/home/sasha/linux-cve/net/wireless/nl80211.c:19942) ·
+[Capability enforcement](/home/sasha/linux-
+cve/net/netlink/genetlink.c:1182) |
+| 8.3 | **MEDIUM.** The verified failure is incorrect management data. A
+consumer can accept an incomplete snapshot or retry a valid one. I found
+no evidence of a crash, packet loss, privilege escalation, or
+forwarding-table corruption caused by these counters. |
+| 8.4 | **Moderate benefit for affected users, low backport risk.** The
+fix restores a documented consistency signal during ordinary mesh
+operations. The implementation adds an integer increment inside existing
+writer critical sections and preserves the operation return values. |
+
+## Phase 9 — Synthesis
+
+**9.1 Record:** The strongest evidence for backporting is the
+deterministic failure against the exact local source, the documented
+userspace consequence, and the clean application of a single-file fix.
+The limits are the mesh-specific scope, the lockless reader side, and
+the absence of a live local radio test or measured field incidence.
 
 **9.2 Record:**
 
-| Stable criterion | Result |
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Insertion return values and
+deletion lock coverage match the new accounting. All nine focused checks
+passed after the fix. The mesh-enabled translation unit compiled, and
+upstream series CI passed. |
+| Fixes a real user-visible bug | PASS | The local code miscounts failed
+operations and misses actual removals. nl80211 exports that counter to
+userspace. |
+| Important issue | PASS | An incomplete path-table dump can pass the
+documented consistency check. This is a medium-severity correctness
+issue under the local stable rules. [Stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
+| Small and contained | PASS | One file, four functions, 12 additions
+and 11 deletions. The ordinary three-context-line Git diff is 76 lines
+including headers. |
+| No new feature or API | PASS | The patch corrects the value of an
+existing netlink attribute. |
+| Applies to the local tree | PASS | Exact input blob match, successful
+apply check, and successful mesh-enabled compilation. |
+
+**9.3 Record:** No exception category applies. This qualifies as a
+runtime correctness fix.
+
+**9.4 Record:** Take the upstream change as written for v7.3.6. No
+prerequisite or backport adjustment is needed.
+
+## Verification
+
+| Phase | Actions and results |
 |---|---|
-| 1. Correct and tested | **PASS.** Verified lock pairing and callback
-placement, author-reported v3 series CI, and successful local
-compilation. Testing evidence is series-level for runtime behavior. |
-| 2. Real user-affecting bug | **PASS.** The local writer and
-unprivileged channel-query handler access the same flags and power
-fields without a shared lock. |
-| 3. Important issue | **PASS.** Channel availability and transmit-power
-reporting are operating data, and the disabled flag governs scan
-selection. Severity is medium. |
-| 4. Small and contained | **PASS on technical scope.** Five static
-functions in one file, 55 changed lines. The local rules specify 100
-lines including context. The default three-context rendering exceeds
-that at 129 hunk lines. The same edit has 87 with one context line and
-also passes the applicability check. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 5. No new feature or API | **PASS.** The changed return type belongs
-to a static helper. The existing events, commands, and driver callback
-interface remain in use. |
-| 6. Applies to this tree | **PASS.** All hunks apply without source
-edits, and the patched translation unit compiles. |
-
-**9.3 Record:** No device-ID, quirk, device-tree, build, or
-documentation exception applies.
-
-**9.4 Record:** Backport the standalone channel-locking change. The
-v7.3.6 reader paths establish its value independently of the wider RTNL
-series.
-
-### Verification
-
-- **Phase 1.** Matched the supplied subject and blob IDs to
-  `e44b2bf77d7c409a9903e085d4c7867e9e574feb`. Read the complete Git
-  message and trailers.
-- **Phase 2.** Inspected `git show`, `--numstat`, all seven unified-diff
-  hunks, the local notifier implementation, and the pending-list
-  operations. Counted additions, deletions, and context separately.
-- **Phase 3.** Ran line-limited blame, path-limited file and author
-  histories, and `git merge-base --is-ancestor` checks. Inspected the
-  RTNL transition, wiphy guard, enforcement change, and maintainer
-  entry.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all three
-  revision mailboxes and compared patch IDs. Direct web reads failed or
-  returned HTTP 403. b4 retrieved the threads. Its archive backend
-  supplied the subject results and stable-list control, with the
-  candidate-specific search limitations recorded above.
-- **Phase 5.** Semcode was unavailable. Traced callers, callees, command
-  permissions, mutex acquisition and release, channel serialization,
-  scan filtering, registration, notifier re-entry, and enforcement work
-  directly in the checkout.
-- **Phase 6.** Verified the release through Git and the Makefile,
-  compared the local file with the candidate parent, and checked patch
-  application. The first temporary-copy attempt used an absolute path
-  rejected by Git. The repository-relative retry applied and compiled
-  successfully. The reviewed source file was unchanged afterward.
-- **Phases 7–8.** Checked the local Kconfig, build rules, active
-  configuration, subsystem history, self-managed-device exclusion,
-  netlink command flags, and channel validity consumers. Severity and
-  risk are judgments based on those paths.
-- **Phase 9.** Compared the result with the checkout’s stable rules and
-  verified both diff-context counts and applicability. **Unverified:**
-  hardware runtime results on v7.3.6, race frequency, and any field
-  failure or stable discussion outside the retrieved records. The
-  initial sandbox mount failed, so the checkout checks used escalated
-  command execution. All commands finished.
+| 1 | Identified the checkout with `git describe HEAD`, `git rev-parse
+HEAD`, and the Makefile version fields. Matched the supplied subject
+using a file-scoped upstream search and read the complete commit and
+trailers with `git show`. The initial sandbox launch failed because
+`/tmp` had exhausted its inodes. The checkout checks succeeded on retry.
+|
+| 2 | Inspected `git show --numstat`, the full diff, both hash insertion
+helper contracts, and the lock scope at every deletion call site.
+Confirmed the four functions and the before/after behavior recorded
+above. |
+| 3 | Ran line-range `git blame`, file-scoped history and counter
+searches, historical `git show`, release-boundary and local `git merge-
+base --is-ancestor` checks, and author-scoped subsystem history. Read
+the mac80211 `MAINTAINERS` entry and checked subsequent upstream file
+history. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read the matched mail
+thread, cover letter, and archive search results. Direct lore web access
+failed, and one mirror query returned a bot challenge. The retrieved
+`b4` mailbox and alternate mirror queries supplied the thread and dated
+stable search. Read the Syzbot CI result and confirmed mesh was enabled
+in its patched configuration. |
+| 5 | With no semcode tool available, searched local definitions and
+callers and read the cfg80211 operations, traffic paths, housekeeping,
+all five deletion contexts, indexed dump loop, UAPI documentation, and
+BSS expiry comparison. |
+| 6 | Compared Git blob IDs, ran `git apply --check --verbose`, searched
+local file history for equivalent repairs, and compiled the base and
+patched translation units in temporary storage with mesh enabled. The
+target source file remained clean. |
+| 7 | Checked the mac80211 build rule, mesh callback registration,
+interface-type checks, maintainer entry, and latest 20 path-limited
+subsystem commits. |
+| 8 | Checked Generic Netlink permissions and ran a temporary userspace
+harness using the actual add and delete function bodies with mocked
+kernel helpers. The base passed **3/9**. It failed duplicate mesh add,
+duplicate proxy add, proxy insertion error, missing mesh delete,
+internal proxy delete, and internal mesh delete. The patched code passed
+**9/9**. This tested accounting branches; it did not exercise concurrent
+CPUs or live netlink traffic. |
+| 9 | Compared the implementation, scope, tests, and applicability with
+the local stable rules. Live mesh behavior, field incidence, and the
+frequency of concurrent lost increments remain unverified. The
+deterministic accounting failures and the documented dump contract
+support the decision independently. |
 
 **YES**
 
- net/wireless/reg.c | 55 ++++++++++++++++++++++++++++------------------
- 1 file changed, 34 insertions(+), 21 deletions(-)
+ net/mac80211/mesh_pathtbl.c | 23 ++++++++++++-----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
-diff --git a/net/wireless/reg.c b/net/wireless/reg.c
-index 96d63898af798..439d7a5cd5419 100644
---- a/net/wireless/reg.c
-+++ b/net/wireless/reg.c
-@@ -2154,31 +2154,32 @@ static void reg_call_notifier(struct wiphy *wiphy,
- 		wiphy->reg_notifier(wiphy, request);
- }
+diff --git a/net/mac80211/mesh_pathtbl.c b/net/mac80211/mesh_pathtbl.c
+index 0485a979b3c22..dcb0a58e0fa9c 100644
+--- a/net/mac80211/mesh_pathtbl.c
++++ b/net/mac80211/mesh_pathtbl.c
+@@ -711,8 +711,10 @@ struct mesh_path *mesh_path_add(struct ieee80211_sub_if_data *sdata,
+ 	mpath = rhashtable_lookup_get_insert_fast(&tbl->rhead,
+ 						  &new_mpath->rhash,
+ 						  mesh_rht_params);
+-	if (!mpath)
++	if (!mpath) {
+ 		hlist_add_head_rcu(&new_mpath->walk_list, &tbl->walk_head);
++		sdata->u.mesh.mesh_paths_generation++;
++	}
+ 	spin_unlock_bh(&tbl->walk_lock);
  
--static void handle_reg_beacon(struct wiphy *wiphy, unsigned int chan_idx,
-+static bool handle_reg_beacon(struct wiphy *wiphy, unsigned int chan_idx,
- 			      struct reg_beacon *reg_beacon)
- {
- 	struct ieee80211_supported_band *sband;
- 	struct ieee80211_channel *chan;
- 	bool channel_changed = false;
- 	struct ieee80211_channel chan_before;
--	struct regulatory_request *lr = get_last_request();
-+
-+	lockdep_assert_wiphy(wiphy);
- 
- 	sband = wiphy->bands[reg_beacon->chan.band];
- 	chan = &sband->channels[chan_idx];
- 
- 	if (likely(!ieee80211_channel_equal(chan, &reg_beacon->chan)))
--		return;
-+		return false;
- 
- 	if (chan->beacon_found)
--		return;
-+		return false;
- 
- 	chan->beacon_found = true;
- 
- 	if (!reg_is_world_roaming(wiphy))
--		return;
-+		return false;
- 
- 	if (wiphy->regulatory_flags & REGULATORY_DISABLE_BEACON_HINTS)
--		return;
-+		return false;
- 
- 	chan_before = *chan;
- 
-@@ -2187,11 +2188,10 @@ static void handle_reg_beacon(struct wiphy *wiphy, unsigned int chan_idx,
- 		channel_changed = true;
+ 	if (mpath) {
+@@ -725,7 +727,6 @@ struct mesh_path *mesh_path_add(struct ieee80211_sub_if_data *sdata,
+ 		new_mpath = mpath;
  	}
  
--	if (channel_changed) {
-+	if (channel_changed)
- 		nl80211_send_beacon_hint_event(wiphy, &chan_before, chan);
--		if (wiphy->flags & WIPHY_FLAG_CHANNEL_CHANGE_ON_BEACON)
--			reg_call_notifier(wiphy, lr);
--	}
-+
-+	return channel_changed;
+-	sdata->u.mesh.mesh_paths_generation++;
+ 	return new_mpath;
  }
  
- /*
-@@ -2203,14 +2203,20 @@ static void wiphy_update_new_beacon(struct wiphy *wiphy,
- {
- 	unsigned int i;
- 	struct ieee80211_supported_band *sband;
-+	bool changed = false;
- 
- 	if (!wiphy->bands[reg_beacon->chan.band])
- 		return;
- 
- 	sband = wiphy->bands[reg_beacon->chan.band];
- 
--	for (i = 0; i < sband->n_channels; i++)
--		handle_reg_beacon(wiphy, i, reg_beacon);
-+	scoped_guard(wiphy, wiphy) {
-+		for (i = 0; i < sband->n_channels; i++)
-+			changed |= handle_reg_beacon(wiphy, i, reg_beacon);
+@@ -760,8 +761,10 @@ int mpp_path_add(struct ieee80211_sub_if_data *sdata,
+ 	ret = rhashtable_lookup_insert_fast(&tbl->rhead,
+ 					    &new_mpath->rhash,
+ 					    mesh_rht_params);
+-	if (!ret)
++	if (!ret) {
+ 		hlist_add_head_rcu(&new_mpath->walk_list, &tbl->walk_head);
++		sdata->u.mesh.mpp_paths_generation++;
 +	}
-+
-+	if (changed && wiphy->flags & WIPHY_FLAG_CHANNEL_CHANGE_ON_BEACON)
-+		reg_call_notifier(wiphy, get_last_request());
- }
+ 	spin_unlock_bh(&tbl->walk_lock);
  
- /*
-@@ -2555,11 +2561,15 @@ static void wiphy_update_regulatory(struct wiphy *wiphy,
- 
- 	lr->dfs_region = get_cfg80211_regdom()->dfs_region;
- 
--	for (band = 0; band < NUM_NL80211_BANDS; band++)
--		handle_band(wiphy, initiator, wiphy->bands[band]);
-+	/* the notifier is called below, so ignore beacon hint changes */
-+	scoped_guard(wiphy, wiphy) {
-+		for (band = 0; band < NUM_NL80211_BANDS; band++)
-+			handle_band(wiphy, initiator, wiphy->bands[band]);
-+
-+		reg_process_beacons(wiphy);
-+		reg_process_ht_flags(wiphy);
-+	}
- 
--	reg_process_beacons(wiphy);
--	reg_process_ht_flags(wiphy);
- 	reg_call_notifier(wiphy, lr);
- }
- 
-@@ -3175,12 +3185,14 @@ static void reg_process_pending_beacon_hints(void)
- {
- 	struct cfg80211_registered_device *rdev;
- 	struct reg_beacon *pending_beacon, *tmp;
-+	LIST_HEAD(pending);
- 
- 	/* This goes through the _pending_ beacon list */
- 	spin_lock_bh(&reg_pending_beacons_lock);
-+	list_splice_tail_init(&reg_pending_beacons, &pending);
-+	spin_unlock_bh(&reg_pending_beacons_lock);
- 
--	list_for_each_entry_safe(pending_beacon, tmp,
--				 &reg_pending_beacons, list) {
-+	list_for_each_entry_safe(pending_beacon, tmp, &pending, list) {
- 		list_del_init(&pending_beacon->list);
- 
- 		/* Applies the beacon hint to current wiphys */
-@@ -3190,8 +3202,6 @@ static void reg_process_pending_beacon_hints(void)
- 		/* Remembers the beacon hint for new wiphys or reg changes */
- 		list_add_tail(&pending_beacon->list, &reg_beacon_list);
+ 	if (ret) {
+@@ -771,7 +774,6 @@ int mpp_path_add(struct ieee80211_sub_if_data *sdata,
+ 		mesh_fast_tx_flush_addr(sdata, dst);
  	}
+ 
+-	sdata->u.mesh.mpp_paths_generation++;
+ 	return ret;
+ }
+ 
+@@ -833,10 +835,13 @@ static void __mesh_path_del(struct mesh_table *tbl, struct mesh_path *mpath)
+ 	spin_lock_bh(&mpath->state_lock);
+ 	WRITE_ONCE(mpath->flags, mpath->flags | MESH_PATH_DELETED);
+ 	spin_unlock_bh(&mpath->state_lock);
+-	if (tbl == &mpath->sdata->u.mesh.mpp_paths)
++	if (tbl == &mpath->sdata->u.mesh.mpp_paths) {
++		mpath->sdata->u.mesh.mpp_paths_generation++;
+ 		mesh_fast_tx_flush_addr(mpath->sdata, mpath->dst);
+-	else
++	} else {
++		mpath->sdata->u.mesh.mesh_paths_generation++;
+ 		mesh_fast_tx_flush_mpath(mpath);
++	}
+ 	mesh_path_free_rcu(tbl, mpath);
+ }
+ 
+@@ -944,14 +949,10 @@ static int table_path_del(struct mesh_table *tbl,
+  */
+ int mesh_path_del(struct ieee80211_sub_if_data *sdata, const u8 *addr)
+ {
+-	int err;
 -
--	spin_unlock_bh(&reg_pending_beacons_lock);
+ 	/* flush relevant mpp entries first */
+ 	mpp_flush_by_proxy(sdata, addr);
+ 
+-	err = table_path_del(&sdata->u.mesh.mesh_paths, sdata, addr);
+-	sdata->u.mesh.mesh_paths_generation++;
+-	return err;
++	return table_path_del(&sdata->u.mesh.mesh_paths, sdata, addr);
  }
  
- static void reg_process_self_managed_hint(struct wiphy *wiphy)
-@@ -3580,8 +3590,11 @@ static void restore_regulatory_settings(bool reset_user, bool cached)
- 	for_each_rdev(rdev) {
- 		if (rdev->wiphy.regulatory_flags & REGULATORY_WIPHY_SELF_MANAGED)
- 			continue;
--		if (rdev->wiphy.regulatory_flags & REGULATORY_CUSTOM_REG)
-+		if (rdev->wiphy.regulatory_flags & REGULATORY_CUSTOM_REG) {
-+			guard(wiphy)(&rdev->wiphy);
-+
- 			restore_custom_reg_settings(&rdev->wiphy);
-+		}
- 	}
- 
- 	if (cached && (!is_an_alpha2(alpha2) ||
+ /**
 -- 
 2.53.0
 
