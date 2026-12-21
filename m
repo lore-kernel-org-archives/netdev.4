@@ -1,64 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873261;
-	b=SaLBrdjNJ3LoebrCGca+2hSlVTP0XL3Lu48KMuz08m55b/1KWb+pOX0mi+taZTf3OZo6
-	 +zP4TtaDVK7LjkSFn2CZaW/gDms++zSI3rKrzzq3TCdfYUGyIz9FGbmI3MgoK/vFXpfvW
-	 mCg0o4D5A/b/qw4aam9MCVfACZ6E/wTwR6zYAMlRLnYkG6v+8ssCzCwEkUq/t2Si1CwZp
-	 Svpd6kKIc620gozyG7ox5O3lbcszoRTMG7tL/vw8Z/03QzPACgDtMLv506V+BbcAl9aW1
-	 RaUUjeEM/H8zjG7jxvMAL4TvmOd7k26DoSN5j+ppatBvmsT2hQeIDbWcx3HvSFhSdMw==
+	t=1797873279;
+	b=yhxlaQHEWiMowXU50HLBTBLESKysBBhPMybYYot+ouj4qFfNByAC/ANUDaqSTwE7KuMZ
+	 AY0QILYCO1nz+o55QxAYu8xcpQo6C5GgS04eoUvHO0pUslVARCmJZSeqvot2DJfglBR6S
+	 G8kck6EeQ9m0Mu2hDvrEtD+WD1CI+M/4OOUnH9bjEcg28SbBtqoq5FySFiFLH3Fm3FRby
+	 eFOYSOIa7tPKRNfd+sqw8KtZ586oJHjVcuIOXQxFvsw8WJ24+t7Ievf14WQ4g1tOs+S+A
+	 PNB66w8HEJ89dgvZKc2i9q35cHwK0XaUavGZyeB4CSW6OpOeuK/zR9cHA6r/FTDVgaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873261;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873279;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9MeMOTar+ckqO2B7uyYuaX12tMYoVzLsoJ38og6xdus=;
-	b=pACFGrqJYo6bts2tNc4VfZwT55JmEGSzyMcpI+OhMi6YXyPfyAVrwpTiv7gbQnn15d7c
-	 l/agIbejwhLydKh5SADuGN+3Sw8ppge7VJejJN/6WOiuaD8C4aysUgo3Hea8Yv71NggaO
-	 4hutDKr3+R2aOdGK46/Iq92Wx1PVlueIEzkxiubGml9g3LICQ2cGHceeoUF7DGUc+npuD
-	 +uw5XCJkkPEvWeF0gjjVbrkuQ6hiS8B9xWgR/AAsOENtiNCUwC9SouqJmv3FO1onCLxNR
-	 heLn8JywN5RxHOWnh5zvsjKyYWeBX/YqVSgI83Yv69KYhHH58EbcynIPXzywZ0F9rmg==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=a/1eUeAZ+oz8y2mrh2y24jojGJJ4b+aFsY+2MzKj58M=;
+	b=RRZvmvIUP+y5AwaPjNZi+TFtlG1bl+qcvMFO4bnu7vNxmy3xaq2rlZiW55In/ZUne8Ih
+	 +f5ZeirD8yRL2XNgIH/b8g1n63pLv7zcDLZz16tyzELgts/jYNhqkIQWzIG6TSVFKJSeI
+	 WrlbiL6F6QELt6h0ca5GFLWPrx5bYniTwkMTmgwPF+Afe5+t5qx0msCOw4UqwUzD7GSJ7
+	 yuGvE4IJ1BKtDrrXJ9jpP3mr6vfAb2LsD4kWEaQ7VV31liv7jWQkz8Qjvf8DVJkfwTLha
+	 WSmrmf3774mfNPtx0KldMkJnSpQbOtCR17mkQ3z2xBOinDVsX+CFR2AjpyZpFGht05Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIxvI92h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=agXgJdgY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F92860A2625;
-	Mon, 21 Dec 2026 17:14:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB8F1606A6BA;
+	Mon, 21 Dec 2026 17:14:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIxvI92h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADA971F000DC;
-	Mon, 21 Dec 2026 17:14:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=agXgJdgY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9297E1F000E8;
+	Mon, 21 Dec 2026 17:14:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873261;
-	bh=9MeMOTar+ckqO2B7uyYuaX12tMYoVzLsoJ38og6xdus=;
+	s=k20260515; t=1797873279;
+	bh=a/1eUeAZ+oz8y2mrh2y24jojGJJ4b+aFsY+2MzKj58M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RIxvI92hNv7gMw8CvcESpAT6EfKd8i0oKjg7gU35wA3JhYcL1B9+0fUa9Qb7UJMG4
-	 za1pWvTcmZP9fPbdjA6cGl/bAWSTYWxiF3nM487gM/tGRAMYoSmgUf3MploN8mz6qw
-	 EEFJ1q6XarbgfG7Hu/fe+zfDG8ulKvnzAUcpDyG7ZYpLrHQEngfriv1U8FLjmz34rJ
-	 zZrLJMb51I/C16tqAuFyBjEJgFH8dVX7sWQbn/MSZbkgoIVyPIZZfk46LA4xWCvz+1
-	 FWBVK45zKR4+nYZuHQQPUj6q00AwSRgQJUbh7jGI9DkZvr3vqrbYgGZl+EIzZHcZIl
-	 dhOCwAKYdOqwQ==
+	b=agXgJdgYlhmJHG9yxA4vT88ovEzemZMH9tLp3wrRKMbwlWyXTdba/pRGXS3CiHzq3
+	 nlOl8/H+0DJJvnmEMoywNrVlbrm5p2bBBzW6+uirCPCUAepl4lY9DpH2K0Wq3ERa64
+	 L2pcMaA2OB/UmkZWozVlchZO+Snt4/FoaQpoOUY+ShxTiYhiKg+a+wyiOq1AUQDkCK
+	 vVKX37O7IbFW8Q4vzrkPjDEck+orCC3PX69k/Uf3gfTN+J0BElmK7eU1ZAWyqpYiSO
+	 P5MDjsl5BPX4o6/OxDrP4EfFOeWANP0IW+aIyYHzC58HlOoQzuiAdZaJD8R8sg9onz
+	 927ZgzalmWDyQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Bastien Curutchet (Schneider Electric)" <bastien.curutchet@bootlin.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Prasad Koya <prasad@arista.com>,
+	Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>,
 	Sasha Levin <sashal@kernel.org>,
-	woojung.huh@microchip.com,
-	UNGLinuxDriver@microchip.com,
-	andrew@lunn.ch,
-	f.fainelli@gmail.com,
-	olteanv@gmail.com,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] net: dsa: microchip: fully save the periodic output request
-Date: Mon, 21 Dec 2026 11:49:09 -0500
-Message-ID: <20261221171316.1184659-34-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] macvlan: fix allmulti reference counting in passthru mode
+Date: Mon, 21 Dec 2026 11:49:19 -0500
+Message-ID: <20261221171316.1184659-44-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,388 +67,360 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Bastien Curutchet (Schneider Electric)" <bastien.curutchet@bootlin.com>
+From: Prasad Koya <prasad@arista.com>
 
-[ Upstream commit 1fadd469b628e5857ff2e7a42c4c5aa394cd3229 ]
+[ Upstream commit d8a4f4c59da52b7c31ae337243b8473a19a3f819 ]
 
-When a periodic output is initialized, its period and start time are
-stored to initialize it back in case of restart. These information
-aren't enough if the request contains flags or targets a pin that isn't
-the first output of the switch. At restarts, these two arguments are
-always set to 0.
+Enabling allmulticast on a down passthru macvlan, bringing it up,
+then toggling allmulticast off and on can underflow the lower device's
+allmulti reference count.
 
-The 'flag issue' isn't concrete so far because the driver doesn't
-advertise any .supported_perout_flags so any flag request gets rejected
-by the upper layer.
-I don't know if other switches use non-zero indexes but the KSZ8463 has
-twelve periodic outputs, so this index has to also be saved from now on.
+macvlan_change_rx_flags() only propagates IFF_ALLMULTI changes while
+the macvlan is up. However, the passthru path in macvlan_open() skips
+taking an allmulti reference when IFF_ALLMULTI is already set.
+Clearing allmulticast after opening the device therefore decrements
+a reference that was never taken. With no other allmulti users, the
+unsigned counter wraps from zero to UINT_MAX. The next increment
+fails with -EOVERFLOW and reports "allmulti touches roof".
 
-Save the full request when a periodic output is successfully started.
-Use the saved request when the periodic output is restarted.
+The issue was observed during development testing with 5.10 and 6.12
+kernels. It was reproduced on Linux 6.12.68 by enabling allmulticast
+on a down passthru macvlan, bringing it up, and toggling allmulticast
+off and on. This triggered the “allmulti touches roof” warning.
 
-Signed-off-by: Bastien Curutchet (Schneider Electric) <bastien.curutchet@bootlin.com>
-Link: https://patch.msgid.link/20260925-ksz-perout-v4-1-d675bd21ce49@bootlin.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Prasad Koya <prasad@arista.com>
+Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Verdict: YES, with one strong counter-signal
+**Backport `d8a4f4c59da52` to the checked-out Linux v7.3.6 tree.** A
+passthru macvlan can release an allmulti reference it never acquired.
+That can leave the lower device’s multicast receive-mode count at
+`UINT_MAX`, where the next increment fails. The ten-line fix restores
+balanced accounting, applies to an exact source match, and passed a
+targeted build and callback tests. [Local macvlan
+code](/home/sasha/linux-cve/drivers/net/macvlan.c:634) · [Upstream
+commit](https://git.kernel.org/netdev/net/c/d8a4f4c59da5)
 
-The local tree is v7.3.6. The upstream commit is 1fadd469b628e ("net:
-dsa: microchip: fully save the periodic output request"), patch 01/11 of
-the v4 KSZ8463 periodic-output series in net-next. It is not in this
-tree.
+### Phase 1 — Commit message
 
-The fix is small and real, and it applies cleanly. The counter-signal is
-that Jakub Kicinski deliberately moved an earlier version of this fix
-from `net` to `net-next` and asked for the Fixes: tag to be dropped
-(details in Phase 4).
-
-## Phase 1: Commit message
-
-- **1.1 Subject:** `net: dsa: microchip:`, verb "fully save". It reads
-  like an improvement but it is a hidden fix: the restart path loses the
-  perout channel index and flags.
-- **1.2 Tags:**
-  - Author SoB: Bastien Curutchet (Bootlin).
-  - Link: patch.msgid.link/20260925-ksz-perout-v4-1-….
-  - Jakub Kicinski SoB.
-  - No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable.
-- **1.3 Body:** after a restart (settime/adjtime), the saved state holds
-  only the start time and period, and the restart always sends `index =
-  0, flags = 0`. The author says the flags part is not concrete today,
-  because the PTP core rejects flags the driver does not advertise. He
-  gives the index part as the motivation for the KSZ8463, which has 12
-  outputs.
-- **1.4 Hidden fix?** Yes. In this tree the index bug is reachable on
-  existing switches. The fix also closes a divide-error oops that the
-  commit message never mentions (Phase 4 and Phase 8).
-
-## Phase 2: Diff
-
-- **2.1 Scope:** `ksz_ptp.c` (+19/−17) and `ksz_ptp.h` (two timespec
-  fields replaced by `struct ptp_perout_request perout_request`). It
-  touches `ksz_ptp_enable_perout()` and `ksz_ptp_restart_perout()`. One
-  driver, surgical.
-- **2.2 Flow change:**
-  - **Before:** `ksz_ptp_enable_perout()` stored start and period before
-    any validation. A later `-EINVAL` from the cycle-width or pulse
-    check left a rejected request stored.
-  - **After:** the full request is copied with memcpy only after
-    `ksz_ptp_tou_start()` succeeds.
-  - **Restart:** it now copies the saved request and replaces only the
-    start time, so the index and flags survive. Before, they were forced
-    to 0.
-- **2.3 Bug class:** logic/state bug. Wrong channel on restart, plus
-  validated-after-store, which leads to a truncated u32 divisor in
-  `div_u64()`.
-- **2.4 Quality:** obviously correct, and the restart arithmetic is
-  unchanged. In this tree `request.flags` can only be 0, because
-  `supported_perout_flags` is unset and the core rejects every flag. So
-  copying the flags changes no behaviour, and the restart request is now
-  fully initialised (before, `on`/`rsv` were stack garbage, though
-  unused). Regression risk is very low.
-
-## Phase 3: Git history
-
-- **3.1 Blame:** the restart path, the `index = 0` line and
-  `caps.n_per_out = 3` all come from 1f12ae5b67608 ("net: dsa:
-  microchip: ptp: add periodic output signal"), merged for v6.3. Pin
-  programming came in 343d3bd87a283, same release.
-- **3.2 Fixes target:** none in the commit. The `net` v2 posting had
-  `Fixes: 1f12ae5b6760`, which is in this tree.
-- **3.3 Related commits:** 1fadd469b628e is the first commit of the
-  series. The other ten (1599393bf3fff … 64854d9aab3a6) are refactors
-  plus the KSZ8463 feature, and none is needed by this patch. `git diff
-  1fadd469b628e~1 HEAD` on both files is empty, so this tree matches the
-  parent exactly.
-- **3.4 Author:** Bastien Curutchet, who has a run of microchip KSZ8463
-  work (PTP, tail tag, port offsets).
-- **3.5 Dependencies:** none. `git apply --check` passes cleanly.
-
-## Phase 4: Mailing list
-
-- **4.1 Revisions (`b4 dig -a`):** the series went v1 to v4, and this
-  patch was first added as 01/11 in v4. It started as a standalone
-  `[PATCH net v2]` on 2026-09-17 with Cc: stable and Fixes:
-  1f12ae5b6760.
-- **Paolo Abeni** pointed to a review finding: storing the request
-  before validation lets a period of 0x100000000 ns reach `div_u64()`,
-  whose divisor is u32, so it truncates to 0 and causes a divide error
-  with `ptp_data->lock` held. He called it "bad". The author agreed and
-  moved the save to after success "so both issues get fixed at once".
-- **Jakub Kicinski** then wrote "- net / - Fixes / + net-next / + better
-  commit msg". The author agreed, which is how it became v4 01/11.
-- **v4 review (Sashiko bot):** it argued the index bug is user-visible
-  on the KSZ9477 family today, because `n_per_out = 3`, and asked for
-  Fixes: so stable could pick it up. The author pointed back to the
-  agreement with Jakub. No NAKs; applied by Jakub on 2026-10-01.
-- **4.2 Reviewers:** netdev maintainers Paolo and Jakub were involved;
-  no formal Reviewed-by.
-- **4.3 Bug report:** the author says he hit the reset problem on v6.12
-  (the flags variant, from before d9f3e9ecc456 added the core flag
-  check).
-- **4.4 Series:** this patch stands alone; the rest is the KSZ8463
-  feature.
-- **4.5 Stable list:** a lei search of stable@vger for this patch found
-  nothing.
-
-## Phase 5: Code semantics
-
-- **Callers:** `ksz_ptp_restart_perout()` is called from
-  `ksz_ptp_settime()` and `ksz_ptp_adjtime()` when `tou_mode ==
-  KSZ_PTP_TOU_PEROUT`. `ksz_ptp_enable_perout()` is called from
-  `ksz_ptp_enable()`, which is reached through the `PTP_PEROUT_REQUEST`
-  ioctl.
-- **Index reachability:** `ptp_perout_request()` in `ptp_chardev.c` only
-  rejects `index >= n_per_out`, which is 3, so indexes 1 and 2 reach the
-  driver.
-- **With perout on channel 1 or 2,** a clock step (clock_settime or
-  ADJ_SETOFFSET, for example from ptp4l/phc2sys) goes one of two ways:
-  - If no pin is mapped to channel 0, `ptp_find_pin(…, 0)` fails,
-    settime/adjtime return `-EINVAL`, the `clock_time` cache update is
-    skipped, and the real channel is never re-armed.
-  - If a pin is mapped to channel 0, TOU0 is re-armed on that pin with
-    the other channel's period.
-- **Crash path** (needs ioctl access to `/dev/ptpN`; every value checked
-  in this tree):
-  1. Enable a valid perout.
-  2. Issue a second request with period 4.294967296 s and a start in the
-     past. The core does no range check, so the driver stores the values
-     and then returns `-EINVAL`; `tou_mode` stays PEROUT.
-  3. Step the clock. `div_u64(now - first, (u32)0)` raises a divide
-     error, an oops with the mutex held.
-- **Related, also fixed:** a rejected request (for example a pulse width
-  not aligned to 4) poisons the saved state, so every later step fails
-  with `-EINVAL`.
-- **Not fixed** (pre-existing, outside scope): a period of `{-1 s, 1e9
-  ns}` converts to 0 ns and passes validation. Only one active output is
-  tracked.
-- **Chips affected:** the KSZ9477/KSZ9563/KSZ8563, LAN937x and KSZ8463
-  drivers all call `ksz_ptp_clock_register()`.
-
-## Phase 6: Local tree
-
-- **6.1** The buggy code has been present since v6.3 and is in this
-  tree.
-- **6.2** The patch applies cleanly; the files are byte-identical to the
-  upstream parent.
-- **6.3** No other fix for this is in the tree, and there are no
-  upstream `Fixes: 1fadd469b628` follow-ups.
-
-## Phase 7: Subsystem
-
-- `drivers/net/dsa/microchip` PTP is a peripheral driver used on
-  industrial and embedded switches. It is actively developed.
-
-## Phase 8: Impact and risk
-
-- **Who is affected:** users of Microchip KSZ/LAN937x switches with
-  `NET_DSA_MICROCHIP_KSZ_PTP` enabled and a periodic output configured.
-- **Trigger:**
-  - Index bug: a non-zero perout channel plus any clock step. Niche but
-    realistic for a board with two outputs.
-  - Crash: a privileged user sending an invalid period after a valid
-    one.
-- **Severity:**
-  - Index bug: medium. The PPS/perout output loses alignment after a
-    step and settime/adjtime return errors.
-  - Crash: high, but root-only (a divide-error oops with a mutex held).
-- **Risk:** very low. About 36 lines, local state handling, no API
-  change, and flags are always 0 in this tree.
-
-## Phase 9: Synthesis
-
-**For:**
-- It fixes a real index bug reachable on existing hardware in this tree.
-- It incidentally fixes a privileged-user divide-error oops and the
-  "poisoned state" failure of later steps.
-- It is tiny, applies cleanly and needs no other commits.
-- The author first posted it as a stable fix after hitting the problem
-  in the field, and the review bot argued it was stable-worthy.
-
-**Against:**
-- Jakub explicitly asked to drop Fixes: and route it via net-next.
-- The commit message calls the flags issue not concrete and frames the
-  patch as preparation for KSZ8463.
-- The configuration that hits the bug is niche.
-
-**Stable rules checklist:**
-
-| Rule | Result |
+| Step | Record |
 |---|---|
-| 1. Obviously correct | PASS |
-| 2. Real bug | PASS (index loss on restart; divide error) |
-| 3. Important | PASS, borderline (root-triggerable oops; broken perout
-after a step) |
-| 4. Small | PASS (19+/17−, one driver) |
-| 5. No new features | PASS |
-| 6. Applies to the local tree | PASS |
+| 1.1 | **Record:** Subsystem `macvlan`, verb `fix`. The stated intent
+is to balance the lower device’s allmulti reference across passthru open
+and stop. |
+| 1.2 | **Record:** The complete commit trailers are `Signed-off-by:
+Prasad Koya <prasad@arista.com>` and `Signed-off-by: Dave Miller
+<davem@davem-thinkpadp1gen8.ibmlond.csb>`. The mailing-list follow-up
+supplies additional history below. |
+| 1.3 | **Record:** The author observed the issue during development
+testing on 5.10 and 6.12 and specifically reproduced the `allmulti
+touches roof` warning on 6.12.68. The stated cause is the combination of
+an open path that skips acquisition and a live flag-change path that
+performs the release. [Author’s testing
+report](https://lists.openwall.net/netdev/2026/10/27/71) |
+| 1.4 | **Record:** This is an explicit reference-accounting fix. The
+reference controls multicast reception on the lower network device. |
 
-**Exception category:** none applies.
+### Phase 2 — Diff analysis
 
-Jakub's objection was about routing (the flags issue being masked in
-mainline), and it came before the divide-error analysis was settled. On
-technical merit, the cheap, low-risk fix of a reachable oops plus a
-broken restart path outweighs that.
+| Step | Record |
+|---|---|
+| 2.1 | **Record:** One file, `drivers/net/macvlan.c`, with 10 additions
+and zero deletions. Eight lines change `macvlan_open()` and two change
+`macvlan_stop()`. |
+| 2.2 | **Record:** **Open** formerly jumped to `hash_add` after
+optional promiscuity setup. The patch first acquires an allmulti
+reference if `IFF_ALLMULTI` is set. If acquisition fails, it undoes any
+promiscuity reference taken by this open and returns the error before
+hash insertion. **Stop** formerly jumped past the allmulti release. It
+now drops the reference if `IFF_ALLMULTI` is still set.
+[Patch](https://git.kernel.org/netdev/net/c/d8a4f4c59da5) |
+| 2.3 | **Record:** `macvlan_change_rx_flags()` propagates allmulti
+changes only while the upper device is up. On the unpatched tree, a
+later decrement can therefore take the lower count from zero to
+`UINT_MAX`. If another consumer holds the only reference, that same
+decrement takes its count from one to zero and clears the lower device’s
+`IFF_ALLMULTI`. Both outcomes follow from the local counter
+implementation. [Flag callback](/home/sasha/linux-
+cve/drivers/net/macvlan.c:795) · [Counter and flag
+updates](/home/sasha/linux-cve/net/core/dev.c:9791) |
+| 2.4 | **Record:** The open, live-change, and stop paths agree on
+ownership after the patch. The rollback condition matches the earlier
+acquisition condition, including `MACVLAN_FLAG_NOPROMISC`. The diff adds
+no lock, allocation, or public interface. |
 
-## Verification
-- [Phase 1] Read the full commit (1fadd469b628e): no Fixes:, Reported-
-  by: or Cc: stable.
-- [Phase 2] Read `ksz_ptp_enable_perout()` and
-  `ksz_ptp_restart_perout()` in the local tree: start and period are
-  stored before the cycle-width check, and the restart forces `index =
-  0, flags = 0`.
-- [Phase 3] `git blame`: the restart code and `n_per_out = 3` come from
-  1f12ae5b67608 (`git describe --contains` puts it in the 6.3 merge
-  window).
-- [Phase 3] `git log 1fadd469b628e..origin/master` on both files: only
-  the rest of the series; a grep for Fixes: 1fadd469b628 found nothing.
-- [Phase 4] `b4 dig -a`: v1 to v3 were 10 patches; this patch appears as
-  01/11 in v4.
-- [Phase 4] lei fetch of the v4 thread: the Sashiko review asked for
-  Fixes:/stable; the author pointed to the agreement with the
-  maintainer; the patchwork bot reported it applied to net-next.
-- [Phase 4] lei fetch of the `[PATCH net v2]` thread: Paolo's divide-
-  error concern, the author's agreement to save only after success, and
-  Jakub's "- net, - Fixes, + net-next".
-- [Phase 4] lei search of stable@vger: 0 matches.
-- [Phase 5] `ptp_chardev.c` `ptp_perout_request()`: only an index-bound
-  check and a `supported_perout_flags` check, no period range check.
-  `div_u64()` takes a u32 divisor (`include/linux/math64.h:145`).
-  `TRIG_CYCLE_WIDTH_M` is `GENMASK(31, 0)`.
-- [Phase 5] Callers of `ksz_ptp_clock_register()`: `ksz8.c`,
-  `ksz9477.c`, `lan937x_main.c`.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git merge-base --is-
-  ancestor` shows the commit is not in this tree. `git diff
-  1fadd469b628e~1 HEAD` on both files is empty, and `git apply --check`
-  passes.
-- UNVERIFIED: how the KSZ TOU hardware phase behaves after a step when
-  it is not re-armed. That analysis relies on the driver's own reason
-  for having a restart path.
-- UNVERIFIED: the divide error was not reproduced on hardware; it is
-  derived from code reading. It was also raised by Paolo in the upstream
-  review, and the author agreed.
+### Phase 3 — Git history
+
+| Step | Record |
+|---|---|
+| 3.1 | **Record:** Blame traces the passthru jumps to `eb06acdc8558`,
+first released in v2.6.38. The change responsible for the reported down-
+then-open behavior is `bbeb0eadcf9f`, which restricted flag propagation
+to interfaces that are up. It first appeared in mainline v3.15. Both
+commits are ancestors of local `HEAD`. |
+| 3.2 | **Record:** The committed message has no `Fixes:` trailer. In
+reply to Simon Horman, Koya identified `bbeb0eadcf9f`. Its diff confirms
+that it added the `IFF_UP` guard. A later fix, `c3891fa2543c`, corrected
+rollback in the ordinary open path, which the passthru jump bypasses.
+[Author’s follow-up](https://lists.openwall.net/netdev/2026/10/30/336) |
+| 3.3 | **Record:** The closest recent local change is `62f5a53cc643`,
+which guards promiscuity adjustments in `macvlan_changelink()` while the
+interface is down. It addresses a different counter and leaves both
+allmulti lifecycle paths exposed. |
+| 3.4 | **Record:** The author-scoped networking-driver history also
+found Koya’s `9ac3fc2f42e5`, an `igc` fix. The local networking-driver
+maintainer entry lists Dave Miller and the other netdev maintainers.
+Koya is the reporting developer and patch author. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:18896) |
+| 3.5 | **Record:** The candidate uses helpers and flags already used in
+this file. The file history, matching preimage, and successful build
+establish that it can stand alone here. |
+
+### Phase 4 — Mailing-list research
+
+| Step | Record |
+|---|---|
+| 4.1 | **Record:** `b4 dig` matched the exact patch ID. Its revision
+search found one submission, v1. The bot asked how the bug was found,
+and Horman asked for the introducing commit. Koya answered both. The
+retrieved six-message thread contains no technical objection or request
+to change the code. [Original thread](https://lore.kernel.org/netdev/202
+61027024635.366900-1-prasad@arista.com/) |
+| 4.2 | **Record:** `b4 dig -w` identified netdev, linux-kernel, stable,
+and all five listed networking-driver maintainers: Andrew Lunn, David
+Miller, Eric Dumazet, Jakub Kicinski, and Paolo Abeni. Horman’s reply
+addressed the missing trailer. The commit carries no formal `Reviewed-
+by` or `Tested-by`. [Original submission and
+recipients](https://lists.openwall.net/netdev/2026/10/27/58) |
+| 4.3 | **Record:** The original submission includes the author’s link-
+configuration test. His follow-up identifies the kernel on which he
+observed the warning. The search found one reporting developer.
+Production incidence and the number of affected deployments are
+unverified. [Testing
+report](https://lists.openwall.net/netdev/2026/10/27/71) |
+| 4.4 | **Record:** The patch was submitted individually as `[PATCH
+net]`. The revision and author searches found no companion patch needed
+for this change. |
+| 4.5 | **Record:** The stable-list subject search returned the same six
+messages. Stable was copied on the original email. No separate reviewer
+nomination or stable-specific objection appeared in those results. |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record |
+|---|---|
+| 5.1 | **Record:** `macvlan_open()` and `macvlan_stop()` are the two
+modified functions. The existing `macvlan_change_rx_flags()` callback
+explains why both changes are needed. |
+| 5.2 | **Record:** `macvlan_netdev_ops` registers all three callbacks.
+The networking core calls `ndo_open` in `__dev_open()` and `ndo_stop` in
+`__dev_close_many()`. These are interface lifecycle operations. [Driver
+registrations](/home/sasha/linux-cve/drivers/net/macvlan.c:1193) ·
+[Open](/home/sasha/linux-cve/net/core/dev.c:1689) ·
+[Close](/home/sasha/linux-cve/net/core/dev.c:1758) |
+| 5.3 | **Record:** The relevant callees are `dev_set_allmulti()`,
+`dev_set_promiscuity()`, and the macvlan hash helpers.
+`dev_set_allmulti()` calls `netif_set_allmulti()`, which stores the
+unsigned count, changes `IFF_ALLMULTI` at the zero boundary, and rejects
+a positive increment that would wrap to zero.
+[Wrapper](/home/sasha/linux-cve/net/core/dev_api.c:310) · [Counter
+implementation](/home/sasha/linux-cve/net/core/dev.c:9791) |
+| 5.4 | **Record:** The administrative path is `rtnl_setlink()` →
+`do_setlink()` → `netif_change_flags()` → `__dev_change_flags()`. It
+reaches both lifecycle operations and receive-flag changes. The macvlan
+flag callback returns `void`, so the lower helper’s `-EOVERFLOW` on a
+live toggle is logged and does not propagate through that callback to
+userspace. [Rtnetlink handler](/home/sasha/linux-
+cve/net/core/rtnetlink.c:3565) · [Core flag handling](/home/sasha/linux-
+cve/net/core/dev.c:9858) |
+| 5.5 | **Record:** The ordinary macvlan open and stop paths already
+pair conditional allmulti acquisition and release. The 802.1Q and ipvlan
+callbacks also forward allmulti transitions to a lower device, but use
+different flag-change logic. The direct comparison for this fix is the
+ordinary macvlan path. [Existing acquisition](/home/sasha/linux-
+cve/drivers/net/macvlan.c:670) · [Existing release](/home/sasha/linux-
+cve/drivers/net/macvlan.c:721) |
+
+### Phase 6 — Applicability to this checkout
+
+| Step | Record |
+|---|---|
+| 6.1 | **Record:** `git describe HEAD`, the Makefile, and the release
+tag identify **v7.3.6**, `1a0388846138e`. The passthru jumps and the
+`IFF_UP` guard are present. The local scratch `.config` disables
+`CONFIG_MACVLAN`. Builds of this source that enable the driver contain
+the affected path. |
+| 6.2 | **Record:** The local file and the candidate’s parent both hash
+to `a48c9e662fe9f`. `git apply --check` passed. Applying the diff to a
+temporary copy produced `4f8416bb5169b`, exactly the upstream result.
+The patched driver object built against the local x86-64 kernel build
+tree. No backport adjustment is required. |
+| 6.3 | **Record:** The file contents and path-limited history show no
+equivalent allmulti fix. The nearby promiscuity fix and earlier rollback
+fix leave the two passthru jumps intact. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record |
+|---|---|
+| 7.1 | **Record:** **IMPORTANT** — the macvlan virtual network driver.
+The exposure is limited to users of passthru mode. Macvtap also uses
+`macvlan_common_setup()` and shares these network-device operations.
+[Driver configuration](/home/sasha/linux-cve/drivers/net/Kconfig:165) ·
+[Macvtap setup](/home/sasha/linux-cve/drivers/net/macvtap.c:130) |
+| 7.2 | **Record:** The last 20 local `drivers/net` changes show active
+networking-driver maintenance. The macvlan history includes recent
+fixes, while blame dates these specific accounting paths to much earlier
+releases. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record |
+|---|---|
+| 8.1 | **Record:** Affected users are those running a macvlan-enabled
+kernel with a passthru interface that uses all-multicast reception. The
+corrupted count belongs to the lower device and is shared with its other
+allmulti consumers. |
+| 8.2 | **Record:** The reported trigger requires allmulti to be
+requested while the passthru interface is down, followed by an interface
+state change and a live flag change. It is deterministic and requires no
+race. The verified rtnetlink configuration path requires `CAP_NET_ADMIN`
+in the relevant network namespace. Its frequency in production is
+unknown. [Capability check](/home/sasha/linux-
+cve/net/core/rtnetlink.c:7068) |
+| 8.3 | **Record:** **MEDIUM.** The demonstrated symptom is a warning
+with failed lower-device accounting. The functional consequence is that
+the lower receive mode can disagree with its consumers. The count itself
+is also exposed through rtnetlink’s `IFLA_ALLMULTI`. The report
+establishes neither a crash nor observed packet loss. [Netlink
+reporting](/home/sasha/linux-cve/net/core/rtnetlink.c:2164) |
+| 8.4 | **Record:** **Benefit is meaningful for affected configurations.
+Regression risk is low.** The patch repairs a shared device setting with
+ten lines in two configuration callbacks. Conditional rollback preserves
+other consumers’ references, and the local tests covered both settings
+of `NOPROMISC`. |
+
+### Phase 9 — Stable decision
+
+**9.1 Record:** In favor are the author’s observed failure, the verified
+introducing commit, the faulty paths in v7.3.6, the exact source match,
+and successful targeted tests. The limiting factors are the
+configuration-specific trigger and the absence of a booted, patched
+v7.3.6 integration test. Production frequency and packet-level impact
+remain unverified.
+
+**9.2 Record:** Applied the criteria against the [local stable-kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:6).
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Balanced acquisition and
+release by inspection. Patched object compiled. Isolated tests exercised
+the actual patched callbacks with mocked lower-device helpers, including
+error rollback. |
+| Fixes a real user-affecting bug | **PASS** | Author reproduced the
+warning. The local code implements the same failing accounting. |
+| Important enough for stable | **PASS** | A valid administrative
+operation corrupts a shared receive-mode count and can make subsequent
+legitimate requests fail. |
+| Small and contained | **PASS** | Ten added lines, one driver, two
+functions. |
+| No new feature or API | **PASS** | Uses the existing flag, counter,
+and helper interfaces. |
+| Applies to the local tree | **PASS** | Exact preimage and postimage,
+clean application, successful object build. |
+
+**9.3 Record:** No exception is needed. This qualifies as a runtime
+correctness fix.
+
+**9.4 Record:** The verified receive-mode failure and low backport risk
+justify taking the patch for v7.3.6.
+
+### Verification
+
+- **Phase 1:** Used `git show -s --format=fuller` to verify identity,
+  message, version claims, and every trailer against upstream
+  `d8a4f4c59da52`.
+- **Phase 2:** Used `git show --numstat`, the two-hunk diff, and the
+  local driver and counter implementations to verify scope, control
+  flow, arithmetic, and error handling.
+- **Phase 3:** Used range-limited blame, `git show`, path-limited author
+  and subject logs, and `git merge-base --is-ancestor` against release
+  tags and `HEAD`. These distinguished the original passthru jumps, the
+  later down-state guard, and the separate promiscuity and rollback
+  fixes.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read the six-
+  message mailbox. Direct web retrieval of lore failed, and direct
+  archive queries returned HTTP 403. The b4 archive search succeeded
+  after initializing its configuration and returned the thread for the
+  stable-list, author, and warning-text queries. Indexed copies
+  corroborated the author’s report and the history supplied during
+  review.
+- **Phase 5:** Traced driver registration, netdev open and close,
+  rtnetlink flag changes, and the allmulti helper using source searches
+  and function-body reads. Compared the ordinary macvlan, 802.1Q, and
+  ipvlan paths.
+- **Phase 6:** Checked the release tag, Makefile, `.config`, file
+  history, Git blob IDs, and `git apply --check`. Applied the patch only
+  to a temporary copy and compiled `macvlan.o` with MACVLAN enabled for
+  that build. The tracked driver source matched `HEAD` afterward.
+- **Phase 7:** Read `MAINTAINERS`, Kconfig, the driver Makefile, and
+  macvtap setup. Checked the 20 most recent local networking-driver
+  commits.
+- **Phase 8:** Verified the namespace capability check, unsigned counter
+  boundary, flag update, warning, and netlink count reporting. Ran the
+  patched callbacks across eight combinations of initial allmulti,
+  `NOPROMISC`, and an existing lower-device reference. All 24 open/stop
+  cycles and the injected failure checks passed. This was an isolated
+  callback test with mocked helpers. [Test harness](/tmp/macvlan-
+  review.XUN5uRuy/lifecycle.c)
+- **Phase 9:** Compared those results with the checked-out stable rules.
+  A booted patched-kernel test, production prevalence, and packet loss
+  remain unverified and were not used to justify the decision.
 
 **YES**
 
- drivers/net/dsa/microchip/ksz_ptp.c | 33 ++++++++++++++++-------------
- drivers/net/dsa/microchip/ksz_ptp.h |  3 +--
- 2 files changed, 19 insertions(+), 17 deletions(-)
+ drivers/net/macvlan.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/net/dsa/microchip/ksz_ptp.c b/drivers/net/dsa/microchip/ksz_ptp.c
-index 39cc70d65900b..47cf397481d5e 100644
---- a/drivers/net/dsa/microchip/ksz_ptp.c
-+++ b/drivers/net/dsa/microchip/ksz_ptp.c
-@@ -189,6 +189,7 @@ static int ksz_ptp_enable_perout(struct ksz_device *dev,
- {
- 	struct ksz_ptp_data *ptp_data = &dev->ptp_data;
- 	u64 req_pulse_width_ns;
-+	struct timespec64 tmp;
- 	u64 cycle_width_ns;
- 	u64 pulse_width_ns;
- 	int pin = 0;
-@@ -222,13 +223,9 @@ static int ksz_ptp_enable_perout(struct ksz_device *dev,
- 		return 0;
+diff --git a/drivers/net/macvlan.c b/drivers/net/macvlan.c
+index a48c9e662fe9f..4f8416bb5169b 100644
+--- a/drivers/net/macvlan.c
++++ b/drivers/net/macvlan.c
+@@ -643,6 +643,14 @@ static int macvlan_open(struct net_device *dev)
+ 			if (err < 0)
+ 				goto out;
+ 		}
++		if (dev->flags & IFF_ALLMULTI) {
++			err = dev_set_allmulti(lowerdev, 1);
++			if (err < 0) {
++				if (!(vlan->flags & MACVLAN_FLAG_NOPROMISC))
++					dev_set_promiscuity(lowerdev, -1);
++				goto out;
++			}
++		}
+ 		goto hash_add;
  	}
  
--	ptp_data->perout_target_time_first.tv_sec  = request->start.sec;
--	ptp_data->perout_target_time_first.tv_nsec = request->start.nsec;
--
--	ptp_data->perout_period.tv_sec = request->period.sec;
--	ptp_data->perout_period.tv_nsec = request->period.nsec;
--
--	cycle_width_ns = timespec64_to_ns(&ptp_data->perout_period);
-+	tmp.tv_sec = request->period.sec;
-+	tmp.tv_nsec = request->period.nsec;
-+	cycle_width_ns = timespec64_to_ns(&tmp);
- 	if ((cycle_width_ns & TRIG_CYCLE_WIDTH_M) != cycle_width_ns)
- 		return -EINVAL;
+@@ -713,6 +721,8 @@ static int macvlan_stop(struct net_device *dev)
+ 	dev_mc_unsync(lowerdev, dev);
  
-@@ -249,9 +246,10 @@ static int ksz_ptp_enable_perout(struct ksz_device *dev,
- 	if (ret)
- 		return ret;
- 
-+	tmp.tv_sec = request->start.sec;
-+	tmp.tv_nsec = request->start.nsec;
- 	ret = ksz_ptp_configure_perout(dev, cycle_width_ns, pulse_width_ns,
--				       &ptp_data->perout_target_time_first,
--				       pin);
-+				       &tmp, pin);
- 	if (ret)
- 		return ret;
- 
-@@ -263,6 +261,8 @@ static int ksz_ptp_enable_perout(struct ksz_device *dev,
- 	if (ret)
- 		return ret;
- 
-+	memcpy(&ptp_data->perout_request, request,
-+	       sizeof(struct ptp_perout_request));
- 	ptp_data->tou_mode = KSZ_PTP_TOU_PEROUT;
- 
- 	return 0;
-@@ -763,6 +763,7 @@ static int ksz_ptp_restart_perout(struct ksz_device *dev)
- 	struct ptp_perout_request request;
- 	struct timespec64 next;
- 	struct timespec64 now;
-+	struct timespec64 tmp;
- 	unsigned int count;
- 	int ret;
- 
-@@ -773,10 +774,14 @@ static int ksz_ptp_restart_perout(struct ksz_device *dev)
- 		return ret;
- 
- 	now_ns = timespec64_to_ns(&now);
--	first_ns = timespec64_to_ns(&ptp_data->perout_target_time_first);
-+	tmp.tv_sec = ptp_data->perout_request.start.sec;
-+	tmp.tv_nsec = ptp_data->perout_request.start.nsec;
-+	first_ns = timespec64_to_ns(&tmp);
- 
- 	/* Calculate next perout event based on start time and period */
--	period_ns = timespec64_to_ns(&ptp_data->perout_period);
-+	tmp.tv_sec = ptp_data->perout_request.period.sec;
-+	tmp.tv_nsec = ptp_data->perout_request.period.nsec;
-+	period_ns = timespec64_to_ns(&tmp);
- 
- 	if (first_ns < now_ns) {
- 		count = div_u64(now_ns - first_ns, period_ns);
-@@ -791,12 +796,10 @@ static int ksz_ptp_restart_perout(struct ksz_device *dev)
- 
- 	/* Restart periodic output signal */
- 	next = ns_to_timespec64(next_ns);
-+	memcpy(&request, &ptp_data->perout_request,
-+	       sizeof(struct ptp_perout_request));
- 	request.start.sec  = next.tv_sec;
- 	request.start.nsec = next.tv_nsec;
--	request.period.sec  = ptp_data->perout_period.tv_sec;
--	request.period.nsec = ptp_data->perout_period.tv_nsec;
--	request.index = 0;
--	request.flags = 0;
- 
- 	return ksz_ptp_enable_perout(dev, &request, 1);
- }
-diff --git a/drivers/net/dsa/microchip/ksz_ptp.h b/drivers/net/dsa/microchip/ksz_ptp.h
-index 7067ec9bd1e6f..eb3827203b962 100644
---- a/drivers/net/dsa/microchip/ksz_ptp.h
-+++ b/drivers/net/dsa/microchip/ksz_ptp.h
-@@ -29,8 +29,7 @@ struct ksz_ptp_data {
- 	spinlock_t clock_lock;
- 	struct timespec64 clock_time;
- 	enum ksz_ptp_tou_mode tou_mode;
--	struct timespec64 perout_target_time_first;  /* start of first pulse */
--	struct timespec64 perout_period;
-+	struct ptp_perout_request perout_request;
- };
- 
- int ksz_ptp_clock_register(struct dsa_switch *ds);
+ 	if (macvlan_passthru(vlan->port)) {
++		if (dev->flags & IFF_ALLMULTI)
++			dev_set_allmulti(lowerdev, -1);
+ 		if (!(vlan->flags & MACVLAN_FLAG_NOPROMISC))
+ 			dev_set_promiscuity(lowerdev, -1);
+ 		goto hash_del;
 -- 
 2.53.0
 
