@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873857;
-	b=aYnOknato2aV9BmnmycpT4GflK/GAyij3kUkiYDQi0HzSHddDfuL4rI1n/dFRLuOYMs6
-	 vtqmnNfh7U4obd+cfGufF0w2vrV7h9Ig9aCZsBEZvexxJvozxD5qKc/0d21zEpA6FvNif
-	 iv9LpXVbk0JHDdH+R9340WlIN6atngc+s9M8Jixh5SlPVtTgA3dsWWng06sDVDELR3UlT
-	 JNlZwqOl1ik2p1+yxaCL0bnJlTv7SlzfDqfc/rF8VM8uSqZxBVFsit6taATQ+/hD7aX0X
-	 u94SXOS1W8SX2YGwG6Od22vg6LwbW6MVtLb0afnhM/rSPXSqMnwXjzNJdmmxxTuo/yA==
+	t=1797873874;
+	b=QMhdM6r0XNpXxel4qKKRi/E280O8Jo5J7alUkTnt1R5xR1qS6sm0mLtJDXN4o6UMl8jO
+	 4aZR+RCIzRzoibDL5zqDA2XiXOB8t3MdWimYXIGzByPPTMlg3y+R+YSMwIfpsEvAqvxZ3
+	 j57RhqJJB1kZZQDR3Khclz30Hx4db++iIiInyt9AvuLowGqGML5PjGXmxrj4cqglPBMwy
+	 oOfE1nj4pdVVLwK97QrvvElCzzW9c9XCwJQcAxKzhXRppEZVNNe/NxZ2xmVEAa1cuJnO1
+	 TYgegnJ8rsZUYlwPuVzfOE4MNpxf/MDYaZLer91bbORZKa88p6xmGZVpbFH2qURhDBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873874;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=4MkYYsebS6fSwQCLSnEVdM4vRzNTrQO07AaaL0hYTqs=;
-	b=KVcwRPgXNrvbR11fmyFSHj4gqte5fCrCVZfOJyyf1fxyxxxMUc78IJgEjAxNHA1bMNqX
-	 Cod1wJAfvlgnXhGWq2/a00Ub4r0ECHOZWQ3M5QXAYu+4YqeC01xn0PosjXIJawfaMWyeW
-	 mxKK+MVQ+iOufzlCJtciTSs0GUDaAuwo7DVuRcyh8iUqbN/Uipcpla08bEyvmNvpqzYle
-	 xynU0HppjyKstidUJ+JkkB8tqMtKWstCNE03SEpw7mzz4nexLm+d7QZMc0zLNn6eEkdR6
-	 7C6xEq0PAQkVm8THzWcyhMOudq5O5jGefF/JEHYpLJ1JAuVNWSOmSmn9Cma04Q7i+0A==
+	bh=DhtkWRZndlrLfisFaSCVaaXXcnlSTDyb1d/pq/ieaAQ=;
+	b=coOZ0WRhHk4hL/YCl1rEIKLrHGz5OtKEDxHBBMczVfB1M7kEVqnXiysfctL6NhkGKLXh
+	 DANnvGdBxwm4/6g/WpXsXy5k0eZ9aGZrZSRhcoUDAwp15/XPhpO48I5z8fm34Rzppbign
+	 iLAd6CNBOcopN90gRUEufVQicNHLaeGebQV++R3Igi6PSJ1pGDHPG5b1qnRw6s45Fu8Jk
+	 SQiK6CNE0u3LUqvi9uc2YZVArnIdyyzfGltIGT5CcsBMx/vfQE15bxIsQzJggzw5ue6D4
+	 B5IfBr0Y4qb8HRIJlJgNnvLGhNVRN/RSS4YVc8+1SGcGkSIt/0UuBy0dvW8pS1gHrHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J/Gevs0G";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g3ccjCou;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E181C6085E0A;
-	Mon, 21 Dec 2026 17:24:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BD5F6086CC4;
+	Mon, 21 Dec 2026 17:24:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J/Gevs0G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EDCB1F000E4;
-	Mon, 21 Dec 2026 17:24:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g3ccjCou
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5CFD1F000E8;
+	Mon, 21 Dec 2026 17:24:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873856;
-	bh=4MkYYsebS6fSwQCLSnEVdM4vRzNTrQO07AaaL0hYTqs=;
+	s=k20260515; t=1797873874;
+	bh=DhtkWRZndlrLfisFaSCVaaXXcnlSTDyb1d/pq/ieaAQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J/Gevs0Gxe0euP3JVur8oxWCMeprz4NzPJjjLT9Z9wOARn/Yfv/kXHB77l/Zdgyij
-	 R7E4fiZLR5n4SN9B3lpt9y7JtUmmzhHPWjgelLzosIj7i5PPUogcT8z5XpbwtLGGe1
-	 EFnlWxUXdRG5k7XohNIQ4J6HCl5e6nuu8AiOXwWWI92QATLBtC/AhaMrbPqdHlX0uT
-	 F3ZxN8raqPtHRj3tjWEHeZdrFIGyb2R7FZyYOGwIiyd128HkzJy0rjt2kV1vIJOEYG
-	 t5pIt2x2l0wOHGHcqbBuvMQcw1bYHDLWTaeTH6ooju6XVYBvtQ7FN3RTJbxXVPPtbf
-	 rqTGOK33YfXNg==
+	b=g3ccjCou6m/kGwJ16m4pgW1nQMxmQeZDTYKe/W1+AKQihY2Uv+ErsMITHqwHG7muL
+	 XDRvvFJPOcd8uXCePuRSzJxM6A+cR/vP1Dnsnl+iACSu8MTQvIA2MMPxdyz/1fhaOU
+	 tpj2W0X87ZjXYfWzR7ZIgLK9gVnls8td6dKg37hJr0PucgpqPlJ65vqcQMJjLe1/1C
+	 p6Fbk665lPwtx1EVBY1nn+f/Pn+4ZAKBDASalmuCHaxr5EhauR9sTq3wzgzexsm+2B
+	 vNo3bi+418PIYSj74kOFy/E6h378O/S3Tf6FGbajdo6gaxL2SiJQhNSDxXMdDfg9Fg
+	 XnNTgBAOb6z1g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
-	Jeff Johnson <jjohnson@kernel.org>,
+Cc: Edoardo Canepa <edoardo.canepa@canonical.com>,
+	Po-Hsu Lin <po-hsu.lin@canonical.com>,
+	Simon Horman <horms@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	ath10k@lists.infradead.org,
-	linux-wireless@vger.kernel.org,
+	shuah@kernel.org,
 	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ath10: set 'hw_restart_disconnect' for qca6174 hw3.2
-Date: Mon, 21 Dec 2026 11:54:35 -0500
-Message-ID: <20261221171316.1184659-360-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests/net: run tun tests in a dedicated network namespace
+Date: Mon, 21 Dec 2026 11:54:43 -0500
+Message-ID: <20261221171316.1184659-368-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,307 +76,435 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Linus Torvalds <torvalds@linux-foundation.org>
+From: Edoardo Canepa <edoardo.canepa@canonical.com>
 
-[ Upstream commit 13781efe819fdb9a5f5b786f7711214566dde6f0 ]
+[ Upstream commit fcc1a92b7a901473ce052d34c2d1d33da15739e4 ]
 
-I suspect all the ath10 cases should set this flag (or the test for it
-in ath10k_reconfig_complete() should just be deleted), but this is the
-only hardware I can actually test.
+The tun_vnet_udptnl fixture creates a fresh tap device, assigns it a
+fixed MAC address and installs the outer neighbor entry as
+NUD_PERMANENT.  On systems where systemd-udevd is running and a systemd
+.link file sets
 
-I've been running this on my old Dell XPS 13 for most of a month now,
-and for the first time in the years I've had this laptop, the wireless
-no longer needs a manual restart every once in a while when the firmware
-goes tits up.
+    MACAddressPolicy=persistent
 
-What apparently happens is that the firmware restart resets a wifi mac
-sequence number, and as a result the AP will no longer talk to the
-machine because the sequence number has jumped to the past.  End result:
-everything _looks_ fine after the firmware restart, but no actual
-traffic goes through.
+(the default shipped by systemd in 99-default.link, so this is what
+most systemd-based hosts inherit), systemd-udevd's net_setup_link
+builtin asynchronously sends an RTM_SETLINK to reassign the freshly
+created tap device's MAC to a machine-persistent value.  When that
+lands after the fixture has configured the device, both directions
+break:
 
-[ See also commits 2c3fc50591ff ("ath10k: Trigger sta disconnect on
-  hardware restart") and 75bd32f5ce94 ("wifi: ath10k: Trigger STA
-  disconnect after reconfig complete on hardware restart").
+- recv_gso_packet transmits through the tap, and the address change
+  flushes the neighbor entry the fixture installed:
 
-  I'm just parroting that first commit message, I don't actually know
-  anything about how the ath10 hardware restart works or how the AP
-  sequence numbers affect the time of day.
+    do_setlink
+    -> netif_set_mac_address
+       -> call_netdevice_notifiers(NETDEV_CHANGEADDR)
+          -> ndisc_netdev_event (arp_netdev_event for an IPv4 outer)
+             -> neigh_changeaddr
+                -> neigh_flush_dev(tbl, dev, /* skip_perm = */ false)
 
-  Somebody who knows the driver better should decide if this whole
-  restart should be made unconditional for all ath10 versions or whether
-  the list of entries that set the restart flag should be extended, or
-  whether it really is just a couple of special cases ... ]
+  so the packet hits __neigh_create() and waits on neighbor resolution
+  that never completes.
 
-Cc: Jeff Johnson <jjohnson@kernel.org>
-Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+- send_gso_packet writes frames addressed to the MAC the fixture
+  assigned.  Once the tap has a different address, eth_type_trans()
+  marks them PACKET_OTHERHOST and the IP receive path drops them.
+
+Either way nothing arrives before the receive timeout, and the test
+fails with, for example:
+
+  tun.c:947:send_gso_packet:Expected ret (0) == variant->data_size (1)
+  tun.c:948:send_gso_packet:Expected r_num_mss (0) == variant->r_num_mss (1)
+  tun.c:962:recv_gso_packet:Expected ret (0) == variant->data_size (1)
+
+The failure is non-deterministic and reproduces on a plain
+systemd-based VM with no containers.
+
+Fix by calling unshare(CLONE_NEWNET) from both fixture setups.  The
+harness runs each test in its own forked process, so every test gets a
+private network namespace that is torn down with it, and all tap and
+geneve devices are created in a namespace that systemd-udevd (running
+in the init netns) does not watch, so its RTM_SETLINK never fires
+against them.
+
+Creating a network namespace needs CAP_SYS_ADMIN in the current user
+namespace and CONFIG_NET_NS=y, neither of which the tests required
+before.  Where they are unavailable the unshare() is reported with
+SKIP() rather than aborting, so the binary still emits a full TAP
+stream and a runner can tell "network namespaces unavailable" apart
+from a real tun/tap regression.
+
+Verified on a plain systemd-based VM running the affected kernel.
+Without the fix, 1000 sequential invocations of
+
+  tun -r tun_vnet_udptnl.4in6_nogsosz_1byte.recv_gso_packet
+
+fail 10 times, and 2 out of 20 full runs of the test binary fail.  With
+the fix there are no failures in either case.
+
+Reported-by: Po-Hsu Lin <po-hsu.lin@canonical.com>
+Closes: https://bugs.launchpad.net/bugs/2158217
+Signed-off-by: Edoardo Canepa <edoardo.canepa@canonical.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20260917111520.2614448-1-edoardo.canepa@canonical.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This commit belongs in the 7.3.6 tree. It turns on an existing firmware-
-restart recovery for QCA6174 hw3.2 PCI, the chip in Linus's Dell XPS 13,
-so a firmware crash reconnects the station instead of leaving the link
-up with no traffic.
+**Backport `fcc1a92b7a90` to the checked-out Linux v7.3.6 tree.** This
+tree contains the TAP fixture that intermittently reports a networking
+regression when host `systemd-udevd` changes the test device’s MAC
+address. The nine-line patch applies cleanly and builds. The author
+measured 10 failures in 1,000 targeted runs and 2 failures in 20 full
+runs before the fix, with zero failures in both sets afterward. [Patch
+and measurements](https://lore.kernel.org/netdev/20260917111520.2614448-
+1-edoardo.canepa@canonical.com/)
 
-The checkout is 7.3.6 (`Makefile` `VERSION`/`PATCHLEVEL`/`SUBLEVEL`,
-`git describe` `v7.3.6-9106-gd1461b6bd0c5b`). At tag `v7.3.6` the
-QCA6174 hw3.2 PCI entry still has `hw_restart_disconnect = false`. The
-recovery code that consumes the flag is already present and unchanged
-relative to that tag.
+There is one local reporting caveat. I ran the patched binary with
+namespace creation denied. All 96 tunnel cases stopped before device
+setup and printed the reason. The harness marked 84 `SKIP` and 12
+`XPASS` because it reclassifies skipped cases registered as expected
+failures. This limits diagnostic accuracy on restricted runners. It does
+not affect the isolation fix on runners that can create a namespace.
+[Local harness](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest_harness.h:1247)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: [ath10k] [set] enable `hw_restart_disconnect` for
-the qca6174 hw3.2 hardware-parameter entry.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `selftests/net`, verb `run`. The intent is to
+give each affected TUN selftest its own network namespace. |
+| 1.2 Tags | `Reported-by: Po-Hsu Lin <po-hsu.lin@canonical.com>` ·
+`Closes: https://bugs.launchpad.net/bugs/2158217` · `Signed-off-by:
+Edoardo Canepa <edoardo.canepa@canonical.com>` · `Reviewed-by: Simon
+Horman <horms@kernel.org>` · `Link: https://patch.msgid.link/20260917111
+520.2614448-1-edoardo.canepa@canonical.com` · `Signed-off-by: Jakub
+Kicinski <kuba@kernel.org>`. The commit has no `Fixes`, `Tested-by`,
+`Acked-by`, or stable `Cc` trailer. |
+| 1.3 Body | The fixture assigns a TAP MAC and installs a permanent
+neighbor. A later MAC change by host udev invalidates the neighbor in
+one traffic direction and leaves test frames addressed to the old MAC in
+the other. The observable symptom is a receive timeout followed by a
+zero-byte assertion failure. The author reproduced it on a plain systemd
+VM and gave before-and-after counts without naming the VM’s exact kernel
+release. |
+| 1.4 Hidden fix | The subject describes test setup. The body documents
+a real, measured false failure in both packet directions. |
 
-**Step 1.2.** Record: No `Fixes:` tag. No `Reported-by:`. No `Tested-
-by:` or `Reviewed-by:` on the commit itself. `Cc: Jeff Johnson
-<jjohnson@kernel.org>`. `Signed-off-by: Linus Torvalds`. Upstream commit
-is `13781efe819f` ("ath10: set 'hw_restart_disconnect' for qca6174
-hw3.2"), committed directly (one parent) and present in `origin/master`
-as `v7.4-rc7~49` / Linux 7.4. It is not an ancestor of `v7.3.6`. Body
-points at `2c3fc50591ff` and `75bd32f5ce94`.
+### Phase 2 — Diff
 
-**Step 1.3.** Record: After a firmware restart the MAC sequence number
-(and, per later review, the CCMP packet number) starts over. The AP
-still expects the old values, so it drops frames. The interface stays
-associated and passes no traffic until the user reconnects manually.
-Linus ran the change on a Dell XPS 13 for about a month and the stuck
-link stopped happening. He only claims this for the hardware he tested.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `tools/testing/selftests/net/tun.c`,
+**+9/−0**. Three hunks cover an include and two fixture setup functions.
+|
+| 2.2 Hunk behavior | The first hunk adds `<sched.h>`.
+`FIXTURE_SETUP(tun)` now calls `unshare(CLONE_NEWNET)` before its first
+`tun_alloc()`. `FIXTURE_SETUP(tun_vnet_udptnl)` does the same before
+`tun_open()` or any link, neighbor, route, or socket setup. Each failure
+branch records `strerror(errno)` and returns through `SKIP()`. |
+| 2.3 Mechanism | This fixes a race between test setup and host link
+configuration. The test creates its devices in the child’s new network
+namespace, which also determines where their device events are
+delivered. |
+| 2.4 Quality | Isolation occurs before the first device is created. The
+patch changes no driver, packet-processing code, or ABI. The cost is a
+new execution prerequisite for both fixtures, including the five basic
+lifecycle tests. |
 
-**Step 1.4.** Record: This is a bug fix, not a hidden cleanup. The verb
-is "set", and the body describes a real connectivity failure and the
-existing flag that avoids it.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `24e59f26eef2c` introduced the UDP-tunnel setup, including
+the fixed MAC and neighbor configuration. It first appeared in the v7.0
+development cycle and is an ancestor of this checkout. `839b92fede7ba`
+introduced the older basic fixture in v5.19. The reported packet
+failures concern the UDP-tunnel fixture. |
+| 3.2 Introducing commit | The commit under review has no `Fixes`
+trailer. The mailed v3 identifies `24e59f26eef2c`, independently
+confirmed by blame and `git show`. Its intervening file history includes
+the send and receive tests and a separate IPv6 addressing fix. |
+| 3.3 File history | `400e658aa096c` added the send test,
+`6bdd7ae6059ec` added the receive test, and `87db2fdef5a7c` added
+variants. More recently, `ee2d4c2d7cc18` added a third fixture,
+`tun_vnet_gso`, which tests VLAN-tagged GSO writes. |
+| 3.4 Author | The path-limited author search found this patch upstream
+and no earlier net-selftest commit by Edoardo Canepa in local `HEAD`.
+`MAINTAINERS` lists Simon Horman as networking reviewer and Jakub
+Kicinski as networking maintainer. [Maintainer
+entries](/home/sasha/linux-cve/MAINTAINERS:19014) |
+| 3.5 Prerequisites | Both target fixtures, the harness `SKIP()` macro,
+and the original send and receive tests exist locally. No companion
+commit or source adaptation is needed. |
 
-**Step 2.1.** Record: `drivers/net/wireless/ath/ath10k/core.c`, one line
-in `ath10k_hw_params_list[]` for `"qca6174 hw3.2"`
-(`QCA6174_HW_3_2_VERSION`, `QCA6174_2_1_DEVICE_ID`, `ATH10K_BUS_PCI`).
-Scope is a single-field hardware-parameter change. The SDIO hw3.2 entry
-and the other PCI revisions stay false.
+### Phase 4 — Mailing lists and bug report
 
-**Step 2.2.** Record: Before, `ath10k_init_hw_params()` copies
-`hw_restart_disconnect = false` for this PCI id/version/bus match. After
-a successful restart, `ath10k_reconfig_complete()` skips
-`ieee80211_hw_restart_disconnect()`. After, that call runs for every up
-station vdev.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched v3 by patch ID. Its revision listing
+showed v1 and v3. The v3 changelog linked v2, which I retrieved
+separately. Jakub requested moving `unshare()` from a custom `main()`
+into the fixture setups. Review also identified the need to report
+unavailable namespaces. V3 corrected the send-path explanation, withdrew
+an incorrect device-leak claim, and repeated the measurements on a
+freshly booted host. Simon reviewed v3. I found no later revision or
+outstanding objection in the retrieved threads. [V3 and revision history
+](https://lore.kernel.org/netdev/20260917111520.2614448-1-
+edoardo.canepa@canonical.com/) |
+| 4.2 Review audience | `b4 dig -w` confirmed the recipients included
+the networking maintainers, Simon Horman, kselftest maintainer Shuah
+Khan, original fixture author Xu Du, and the `netdev`, `linux-
+kselftest`, and `linux-kernel` lists. Simon supplied the formal review.
+[Review reply](https://lore.kernel.org/netdev/20260921130901.GP13925@hor
+ms.kernel.org/) |
+| 4.3 Bug report | Ian Whitfield filed the Launchpad report. Retrying
+changed which cases failed, and unexpected `not ok` results failed the
+whole `net:tun` test. The report includes zero-byte results where 1,423
+or 65,423 bytes were expected. Launchpad recorded one affected user and
+zero duplicates. The commit credits Po-Hsu Lin as reporter. [Launchpad
+bug 2158217](https://bugs.launchpad.net/bugs/2158217) |
+| 4.4 Series | The upstream submission is one patch. An earlier Ubuntu
+two-patch submission paired namespace isolation with the IPv6 address
+correction. That correction is present locally as `ef01724fa235a` and
+addresses a distinct routing problem. [Ubuntu
+submission](https://lists.ubuntu.com/archives/kernel-
+team/2026-August/171308.html) |
+| 4.5 Stable discussion | The retrieved upstream threads contain no
+explicit reviewer stable nomination or objection. Direct stable-archive
+queries returned an access or server error. A broader subject search
+recovered the upstream threads. Separate stable-list discussion remains
+unverified. |
 
-**Step 2.3.** Record: Hardware workaround / logic fix. The flag already
-gates station disconnect after `IEEE80211_RECONFIG_TYPE_RESTART` when
-`ar->state == ATH10K_STATE_RESTARTED`. WCN3990 has had it set since
-`2c3fc50591ff`. This commit opts QCA6174 hw3.2 PCI into the same path.
-`ieee80211_hw_restart_disconnect()` only sets
-`IEEE80211_SDATA_DISCONNECT_HW_RESTART` and taints keys so mac80211
-drops the association after reconfig.
+### Phase 5 — Code semantics
 
-**Step 2.4.** Record: The change is one boolean in a table that already
-has the field. It does not change locking, AP/mesh vdevs, or the
-recovery state machine. The user-visible effect is a reconnect after a
-firmware crash instead of a silent black hole. That is the same behavior
-WCN3990 has shipped since 2022, corrected in 2023 by `75bd32f5ce94` to
-run from `ath10k_reconfig_complete()`.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The modified functions are the setups for `tun` and
+`tun_vnet_udptnl`. Semcode was unavailable, so I traced the local source
+and harness macros. |
+| 5.2 Callers | The `TEST_F` wrapper forks and calls setup in the child
+before the test body. Five detach/delete/close cases use `tun`. Two
+packet tests across 48 variants use `tun_vnet_udptnl`. [Harness
+wrapper](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest_harness.h:435) |
+| 5.3 Callees | Basic setup calls `tun_alloc()` twice. Tunnel setup
+calls `tun_open()` to create and address the TAP, installs addresses and
+`NUD_PERMANENT` neighbors, creates the Geneve interface, checks routes,
+and opens a UDP socket. All occur after the new namespace check. [Tunnel
+setup](/home/sasha/linux-cve/tools/testing/selftests/net/tun.c:864) ·
+[Neighbor helper](/home/sasha/linux-
+cve/tools/testing/selftests/net/tuntap_helpers.h:85) |
+| 5.4 Reachability | `recv_gso_packet` sends UDP through Geneve and
+reads the TAP. A MAC change sends `NETDEV_CHANGEADDR` to ARP or IPv6
+neighbor discovery. Both call `neigh_changeaddr()`, which flushes even
+permanent entries, leaving the test waiting for delivery.
+`send_gso_packet` writes an Ethernet frame to the TAP and receives on
+UDP. A unicast frame for the old MAC becomes `PACKET_OTHERHOST` and is
+dropped by IPv4 or IPv6 input. Both paths are exercised directly by the
+selftest. [Packet tests](/home/sasha/linux-
+cve/tools/testing/selftests/net/tun.c:1071) · [Neighbor
+flush](/home/sasha/linux-cve/net/core/neighbour.c:454) · [MAC
+classification](/home/sasha/linux-cve/include/linux/etherdevice.h:651) |
+| 5.5 Similar code | Other net selftests, including `icmp_rfc4884.c`,
+already create private network namespaces. The third local TUN fixture
+passes `NULL` for the MAC, installs no neighbor, and checks TAP write
+results. It has no dependency on delivery to the fixed MAC involved in
+this report. [VLAN fixture](/home/sasha/linux-
+cve/tools/testing/selftests/net/tun.c:552) |
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1.** Record: `git blame` on the current line is the candidate
-commit itself. At `v7.3.6` the same entry, same surrounding fields
-(`hw_clk = qca6174_clk`, `fw_diag_ce_download = true`,
-`mcast_frame_registration = true`), is `false`. The flag was introduced
-by `2c3fc50591ff` (2022-03-21), which set it true only for WCN3990 and
-false for every other entry, including both QCA6174 hw3.2 rows.
-`75bd32f5ce94` (2023-06-01) moved the disconnect from early recovery
-into `ath10k_reconfig_complete()` and did not change which chips set the
-flag.
+| Step | Record: |
+|---|---|
+| 6.1 Tree and affected code | `git describe HEAD` returned **v7.3.6**,
+commit `1a0388846138e`. The local Makefile agrees. The UDP-tunnel setup
+creates the TAP with `param_hwaddr_outer_src` and installs the outer
+neighbor in the inherited namespace. [Local source](/home/sasha/linux-
+cve/tools/testing/selftests/net/tun.c:875) |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted all
+three hunks. The two fixture hunks moved by 1 and 136 lines. The exact
+patch then applied and the `tun` binary built in a temporary copy of the
+local source. |
+| 6.3 Equivalent fixes | File history and source inspection found no
+local namespace isolation for these fixtures. `ef01724fa235a` changes
+IPv6 test addresses, and `c952291593e54` changes assertions for expected
+failures. Neither prevents the MAC change. |
 
-**Step 3.2.** Record: No `Fixes:` tag. Both cited commits are ancestors
-of `HEAD` and of `v7.3.6`. `2c3fc50591ff` lists `Tested-on: QCA6174
-hw3.2 PCI` while leaving the flag false, so that tag is a no-behavior-
-change test, not evidence the chip was immune. The 2026 report shows the
-same failure on that PCI part.
+### Phase 7 — Subsystem context
 
-**Step 3.3.** Record: Recent `core.c` history is unrelated
-initialization and recovery work. This commit is standalone. A later
-ath-next patch ("wifi: ath10k: disconnect stations on every firmware
-restart") deletes the flag entirely. It is not in Linux 7.4
-(`origin/master` still has the flag and the `if` in `mac.c`). It is not
-a prerequisite. On this chip it would do the same thing this one-line
-change already does.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** for networking validation. The change
+is confined to the userspace TUN/TAP selftest. Its direct users are
+kernel testers and CI operators. |
+| 7.2 Activity | The last 20 local changes under
+`tools/testing/selftests/net` include new coverage and fixes to existing
+tests. The narrower `tun.c` history identifies the fixture and packet
+tests precisely enough to establish applicability. |
 
-**Step 3.4.** Record: Author is Linus Torvalds, who committed it
-directly after weeks on his own laptop and asked Jeff Johnson to judge
-whether every ath10k chip should do this. Jeff is the wireless
-maintainer who was Cc'd. Not an ath10k-only series.
+### Phase 8 — Impact and risk
 
-**Step 3.5.** Record: Depends only on `hw_restart_disconnect`,
-`ath10k_reconfig_complete()`, and `ieee80211_hw_restart_disconnect()`.
-All three are in `v7.3.6`. `git diff v7.3.6` vs the parent of the
-candidate shows no change to `mac.c` or `hw.h`. Applies as a one-line
-context match.
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Runners executing the TUN selftests in a
+namespace where host udev manages newly created devices. The local
+networking selftest configuration already requests `CONFIG_NET_NS=y`,
+TUN, and Geneve. [Selftest configuration](/home/sasha/linux-
+cve/tools/testing/selftests/net/config:98) |
+| 8.2 Trigger | Host udev must apply its persistent-MAC policy after the
+fixture has configured the TAP. The ordering is intermittent. Fresh TAP
+creation already requires `CAP_NET_ADMIN` in the relevant namespace. The
+patch additionally requires `CAP_SYS_ADMIN` in the current user
+namespace and kernel network-namespace support to execute the test
+bodies. [Namespace permission check](/home/sasha/linux-
+cve/kernel/nsproxy.c:221) · [systemd default link policy](https://github
+.com/systemd/systemd/blob/v259/network/99-default.link) |
+| 8.3 Severity | **MEDIUM** for validation. A working kernel can fail
+the entire TUN test run, as the distribution report documents. The
+demonstrated failure is a test timeout and false regression report. [Bug
+report](https://bugs.launchpad.net/bugs/2158217) |
+| 8.4 Trade-off | **High benefit for affected runners, low overall
+regression risk.** The measured false failures disappear on the author’s
+VM. Restricted runners lose coverage for both fixtures, and the local
+harness mislabels 12 skipped tunnel cases as `XPASS`. Every such result
+retains the namespace-error diagnostic. |
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis
 
-`b4 dig` got a lore server error for both the local and upstream hashes.
-A direct lore search found the thread.
+**9.1 Record:** The evidence for backporting is the distribution failure
+report, repeat-run measurements, verified local packet paths, maintainer
+review, clean application, and successful build. The evidence against is
+reduced coverage on restricted runners and the verified `XPASS`
+reporting issue. I could verify the denied-namespace path locally. This
+environment lacked `/dev/net/tun` and effective capabilities, so
+privileged packet delivery on a running v7.3.6 kernel remains
+independently unverified.
 
-**Step 4.1.** Record: https://lore.kernel.org/all/gmail-patch-
-mxdgikns.j83zarqvktvr@linux-foundation.org/ — Linus posted the patch on
-2026-12-07, noted he had already committed it, and asked for comment. No
-NAK. Revisions: one submitted version, which matches `13781efe819f`.
+**9.2 Record:** I applied the six criteria to the checked-out tree. Its
+stable rules explicitly allow a real, user-reported problem with
+practical consequences. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**Step 4.2.** Record: To Jeff Johnson; Cc `linux-wireless` and `ath10k`.
-Jeff replied on 2026-12-08: "The PN reset is indeed the issue here. I'm
-not sure why the nerd knob wasn't set for that hardware version."
-Qualcomm agreed a follow-up that drops the flag for every chip is
-appropriate. Loic Poulain replied `Reviewed-by` on that follow-up, and
-wrote that behavior on WCN3990 and QCA6174 hw3.2 is unchanged by making
-the disconnect unconditional. Chaitanya Tata reproduced the AP-side drop
-(reorder window and CCMP replay) on hwsim.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Isolation precedes device
+creation. The author tested both traffic directions through full runs.
+The local build and restricted-runner checks succeeded, with the
+reporting caveat above. |
+| Fixes a real user-affecting bug | PASS | The distribution report
+records unexpected failures of the complete test. |
+| Important issue | PASS | Repeated false regression reports compromise
+stable-kernel validation. Severity is medium. |
+| Small and contained | PASS | Nine additions in one selftest source
+file. |
+| No new feature or API | PASS | Uses existing namespace and harness
+interfaces. |
+| Applies to this tree | PASS | Clean application and successful
+compilation against v7.3.6 headers. |
 
-**Step 4.3.** Record: No bugzilla or syzbot link. The report is the
-author's laptop: firmware crash every so often, link looks up, no
-traffic, manual reconnect required, gone after a month on this patch.
-Severity is loss of connectivity, not an oops.
+**9.3 Record:** No device-ID, quirk, DT, build, or documentation
+exception is needed. This qualifies as a selftest correctness fix.
 
-**Step 4.4.** Record: The follow-up that removes the flag is not in v7.4
-and is not required here. This commit is the mainline fix for the tested
-chip.
+**9.4 Record:** The measured validation benefit and absence of
+production-code changes outweigh the restricted-runner coverage and
+labeling costs on v7.3.6.
 
-**Step 4.5.** Record: A stable-list search for the same words did not
-show a discussion of this commit. No recorded reason to keep it out.
+### Verification
 
-## Phase 5: Call chain
-
-**Step 5.1.** Record: No function body changes. The modified object is
-the `ath10k_hw_params_list[]` initializer. The consumer is
-`ath10k_reconfig_complete()`.
-
-**Step 5.2.** Record: `ath10k_init_hw_params()` selects the row by bus,
-target version, and device id, then copies it into `ar->hw_params`.
-`ath10k_reconfig_complete` is `ieee80211_ops.reconfig_complete`.
-mac80211 calls it after a hardware restart. `ath10k_start()` moves
-`ATH10K_STATE_RESTARTING` to `ATH10K_STATE_RESTARTED` before that
-callback.
-
-**Step 5.3.** Record: On the flagged path the callee is
-`ieee80211_hw_restart_disconnect()` →
-`ieee80211_reconfig_disconnect(...,
-IEEE80211_SDATA_DISCONNECT_HW_RESTART)`. It warns if called outside
-reconfig; this callback runs during reconfig. WCN3990 has used that
-sequence since 2023.
-
-**Step 5.4.** Record: Reachable from normal station operation whenever
-ath10k firmware restarts, and from debugfs `simulate_fw_crash`
-(`drivers/net/wireless/ath/ath10k/debug.c`). No special privilege is
-required for a real firmware crash.
-
-**Step 5.5.** Record: The same flag is already true for WCN3990 and
-false for the other ath10k rows. ath11k and ath12k disconnect stations
-on restart by their own logic. No second QCA6174 hw3.2 PCI row exists.
-The SDIO hw3.2 row is a different entry and is untouched.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: The buggy setting exists at
-`v7.3.6:drivers/net/wireless/ath/ath10k/core.c` line 391,
-`.hw_restart_disconnect = false` on `"qca6174 hw3.2"`. The bug dates to
-the flag's introduction in 2022, which left this chip opted out. Both
-prerequisite commits are in `v7.3.6`.
-
-**Step 6.2.** Record: Clean apply. The `v7.3.6` struct fields around the
-line match the patch context. `mac.c` and `hw.h` match between `v7.3.6`
-and the parent of this change.
-
-**Step 6.3.** Record: `git log -S`/`--grep` on
-`drivers/net/wireless/ath/ath10k/` shows no other change that sets this
-flag for qca6174 hw3.2. `v7.3.6` still has it false.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: `drivers/net/wireless/ath/ath10k/`. Important, not
-core: users of QCA6174 PCI (a common laptop chip, including the XPS 13
-named in the commit).
-
-**Step 7.2.** Record: The driver is mature. The recovery hook has been
-stable since 2023. Recent `core.c` commits are small fixes, not a
-redesign of this table.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Driver-specific and chip-specific. Only PCI
-devices that match QCA6174 hw3.2's bus, target version, and device id.
-Other ath10k chips keep the old flag.
-
-**Step 8.2.** Record: Trigger is a firmware restart while a station
-interface is up. That happens in ordinary use on this hardware; it can
-also be provoked through `simulate_fw_crash`. Not a privileged-userspace
-memory-safety bug.
-
-**Step 8.3.** Record: Failure mode is a dead association: the AP drops
-data frames because the sequence number and the CCMP PN went backwards.
-Severity HIGH for anyone on this chip (network unusable until a manual
-reconnect). Not a panic or filesystem corruption.
-
-**Step 8.4.** Record: Benefit is high for a widely deployed laptop chip,
-and the maintainer confirmed the PN reset is why the flag should have
-been set. Risk is low: one tested boolean, same helper WCN3990 already
-uses, station vdevs only. After a crash the client reconnects instead of
-sitting associated with no traffic.
-
-## Phase 9: Synthesis
-
-Evidence for backporting: real, repeatedly observed loss of
-connectivity; a month of testing on the affected laptop; maintainer
-confirmation that the packet-number reset is the bug and that this
-hardware should have had the flag; one line; prerequisites already in
-7.3.6; identical context so it applies cleanly; no new API.
-
-Evidence against: the author was unsure whether every ath10k chip should
-disconnect, and the follow-up that does that is not in mainline yet.
-That argues against backporting a broader change. It does not argue
-against this chip-specific line. There was no NAK.
-
-Unresolved: lore's `b4` endpoint failed, so the thread was read via the
-raw mailing-list messages instead. No stable-list nomination for this
-exact commit was found.
-
-Stable-rules checklist:
-
-1. Obviously correct and tested? PASS. One existing flag, exercised for
-   weeks on the hardware, and the maintainer identified the PN reset as
-   the reason.
-2. Fixes a real bug that affects users? PASS. Associated station passes
-   no traffic after firmware restart.
-3. Important? PASS. Silent loss of the network link until a manual
-   reconnect. Same class as the existing WCN3990 hardware-restart quirk.
-4. Small and contained? PASS. One line, one table entry.
-5. No new features or APIs? PASS. Enables an existing mac80211
-   disconnect helper for one chip.
-6. Applies to this tree? PASS. `v7.3.6` has the false flag and the same
-   consumer.
-
-Exception category: hardware quirk for an existing driver.
+- **Phase 1.** Read the upstream Git object and compared its subject,
+  full message, trailers, failure counts, and diagnostics with the
+  supplied candidate. The mailed v3 separately identifies the
+  introducing commit.
+- **Phase 2.** Inspected `git show --numstat --patch` and the complete
+  local fixture bodies. Confirmed one file, nine added lines, and
+  namespace creation before either fixture acquires resources.
+- **Phase 3.** Ran line-range blame, inspected the introducing commit,
+  checked the named commits with `git merge-base --is-ancestor`, and
+  queried file, function-name, and author history with path limits.
+  Release ancestry placed the tunnel setup after v6.19 and in v7.0-rc1.
+  An exploratory `v6.20` tag lookup was unavailable and was unnecessary
+  to that determination.
+- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`, then retrieved the v1
+  and v2 mailboxes. Read the reviewer replies, v3 changelog, and Ubuntu
+  submission. Direct browser opens failed for several archive URLs. `b4`
+  recovered the upstream messages, and the Launchpad API returned the
+  report, affected-user count, duplicates, and discussion. Stable-
+  specific archive access remained unsuccessful.
+- **Phase 5.** Traced harness setup, skip, and teardown handling, the
+  TUN open/write paths, Ethernet header construction, Geneve
+  transmission, IPv4/IPv6 neighbor handling, and other-host drops.
+  Checked namespace-tagged device event delivery and systemd’s link-
+  policy implementation. [Kernel event delivery](/home/sasha/linux-
+  cve/lib/kobject_uevent.c:382) · [systemd link configuration](https://g
+  ithub.com/systemd/systemd/blob/v259/src/udev/net/link-config.c#L688) ·
+  [systemd `RTM_SETLINK` construction](https://github.com/systemd/system
+  d/blob/v259/src/libsystemd/sd-netlink/netlink-util.c#L286)
+- **Phase 6.** Cross-checked the tag, HEAD, and Makefile. Ran the apply
+  check, applied the exact patch in a temporary source copy, generated
+  local UAPI headers, and built `tun`. Compared the result with the
+  checkout and confirmed the nine-line difference. The checkout’s
+  `tun.c` remained unchanged.
+- **Phase 7.** Read the networking entries in `MAINTAINERS`, the
+  selftest Makefile, and the 20 most recent path-limited networking-
+  selftest commits.
+- **Phase 8.** Checked the selftest configuration, kernel capability
+  checks, local device availability, and process capabilities. Ran both
+  patched fixture groups. The basic fixture emitted five skips. The
+  tunnel fixture emitted 84 skips and 12 unexpected passes, all with
+  `Operation not permitted`. Both commands completed with status zero.
+  [Basic fixture results](/tmp/tun-review.Y5h2VoUG/ns-denied-tun.tap) ·
+  [Tunnel fixture results](/tmp/tun-review.Y5h2VoUG/ns-denied-
+  tunnel.tap)
+- **Phase 9.** Compared the verified scope, impact, tests, and
+  limitations with the local stable rules. The successful privileged
+  before-and-after runs are the author’s measurements. Separate upstream
+  stable-list discussion and a local privileged packet run remain
+  unverified.
 
 **YES**
 
- drivers/net/wireless/ath/ath10k/core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/testing/selftests/net/tun.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/net/wireless/ath/ath10k/core.c b/drivers/net/wireless/ath/ath10k/core.c
-index 7c2939cbde5f0..286eeaa0854c4 100644
---- a/drivers/net/wireless/ath/ath10k/core.c
-+++ b/drivers/net/wireless/ath/ath10k/core.c
-@@ -388,7 +388,7 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
- 		.tx_stats_over_pktlog = false,
- 		.supports_peer_stats_info = true,
- 		.dynamic_sar_support = true,
--		.hw_restart_disconnect = false,
-+		.hw_restart_disconnect = true,
- 		.use_fw_tx_credits = true,
- 		.delay_unmap_buffer = false,
- 		.mcast_frame_registration = true,
+diff --git a/tools/testing/selftests/net/tun.c b/tools/testing/selftests/net/tun.c
+index afaa81c9bac53..34de2580e32ec 100644
+--- a/tools/testing/selftests/net/tun.c
++++ b/tools/testing/selftests/net/tun.c
+@@ -4,6 +4,7 @@
+ 
+ #include <errno.h>
+ #include <fcntl.h>
++#include <sched.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+@@ -489,6 +490,10 @@ FIXTURE(tun)
+ 
+ FIXTURE_SETUP(tun)
+ {
++	if (unshare(CLONE_NEWNET))
++		SKIP(return, "Cannot create network namespace: %s",
++		     strerror(errno));
++
+ 	memset(self->ifname, 0, sizeof(self->ifname));
+ 
+ 	self->fd = tun_alloc(self->ifname);
+@@ -868,6 +873,10 @@ FIXTURE_SETUP(tun_vnet_udptnl)
+ 	struct sockaddr_storage ssa, dsa;
+ 	void *sip, *dip, *smac, *dmac;
+ 
++	if (unshare(CLONE_NEWNET))
++		SKIP(return, "Cannot create network namespace: %s",
++		     strerror(errno));
++
+ 	flags = (variant->is_tap ? IFF_TAP : IFF_TUN) | IFF_VNET_HDR |
+ 		IFF_MULTI_QUEUE | IFF_NO_PI;
+ 	features = TUN_F_CSUM | TUN_F_UDP_TUNNEL_GSO |
 -- 
 2.53.0
 
