@@ -1,58 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797876445;
-	b=aYOxIL0x+5FZUn4RLUZRTMet2kjcxwswO1fsnqdgZtvfHYhw1TkbrmJ989V50aQyQCU1
-	 faCO+JVw2kqZ13OzPzHz/kmEh2ssHbzrln2f27zbjPo+ekyEWans0BwOc2rs65vjyVhIU
-	 E+J1ArHMg3rR4eaBVnOP3qv31ooB+T+uLxce4+oy57zE3IjShgQt2GslI4+poN9eadPw/
-	 vDvdcHef8p0HBF3wM+g4l4df0I2wvB6nVIt8lP09udBM6sVyTyplkMpIdDocUxXBNRUsf
-	 JSnMs7IuIK+qQGZXR5Fv6kTDCXEaEY5tm8cA4gJqBGFz0jFmY+yJ9QeZ/LlY0KtBvVg==
+	t=1797876472;
+	b=VBAGfzbT9sIVWyyTWP5fmz3UfECq4wpAVhBqGHNpiWsJo36kyi31xHND1FJLntJm984q
+	 d1rqSoI6tgOzY75uB1V7ji03t/QoT64PdJ7+XiM+cll0eQaFG/93GIckOTeMGv4Eb7KD+
+	 EDQr96piOu2c4bmFJyVEggpQyiuNl/zmhxcXf87/lJ6WXzvKAzg0C8XQnMNBp72HRMjr8
+	 a7sav10z4ZseuUu7UdSCnHVipjVFaifM6emBUpCGrQIqq3MJWJvOEAQcAsNAw9kZDUaag
+	 YAbD2kWPUt7EliHkfUrJX6crfC3jn0JL/JqOkQ/CmAzA0aZBsDtlyBau8TV+5l1m5cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797876445;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=eRzRjcFUzfPP+XZr3iphkf0F/agagxdGQvgJyoDB0kk=;
-	b=bn2hbg65ebSl0MkFIS9Zs22bc30JXP2dqanpVD/ovr0EP8ghENsd92l5pxE6dAwor+rB
-	 R5wIRCNm9i7JK/IMDyD0yL5I/5Y2C7TTSjwqLEPKtZXgLG1LOWXp140/+RlwGXANTfwOO
-	 mGOjz+ZowdS38mWgHofRGbqTU0xXlhMLk37np6Vwno0T2UzRiKxT5InKe7k+WLW/rLMRf
-	 qwF82Hkjc0LgvXpDJCj1fYwqTGYbaK0hbmuDT1+XjJFKsXiSoRyhqt0jKyOOJJgDY+TYv
-	 D6SupNarUcuwYSgPiO4DRKbMVwCPkr2gkqE7GeJr6RccJjy8xKBC8uXu3pRD1svhCXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797876472;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=v1iJm0BUWrSZcOADZoggIpNx349IRjP8TIfmFUMFpNo=;
+	b=aDmdJxN7yRBC0wC6Ok3zgAwerOQDSe4xRWjIdLcURVLZoqe6Yzm7xaeLhpg4nVKlnwG9
+	 VC6LVFjzW5baGEk29nzQsU3LtWBgr/d5LBB/PaxUM9cvCUJw5dysPpZuZm1UqrtG/EdQY
+	 TyZ18h3BPNupAtwqows7R6cyw4DgIFDQISF21HmsKXQlnrXzd+2vDEe0I7jb7rUlR129l
+	 AK0kT4Fg8uQXQF+YMU/DA7AV6WXHiGqifDH2o08rrOyGe0PlfQ+E5FwEQAahUpYt1PqCr
+	 WfY/aPkCZCofVcFzEZLHTUr/lmvTb7FbRJsyJqW0OkZHKcYp4MC9EN0MZGYZ0631vww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFm91ZVu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LD7G9ZQr;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4017C606A64E;
-	Mon, 21 Dec 2026 18:07:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD0D606A659
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 18:07:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDD0D606A659
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFm91ZVu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 491601F000DB;
-	Mon, 21 Dec 2026 18:07:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797876444;
-	bh=eRzRjcFUzfPP+XZr3iphkf0F/agagxdGQvgJyoDB0kk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ZFm91ZVuVctvYWLwbg71OhW6jmL9/sxwEaEe/834pybbFfS95gu2cPV7EQtV8T8wj
-	 bLLcAH9J/PKK+8EUjudon9Oh2Wv5iog/qC7xcWqNeU+KdWk1u/w0DbeK1TtrhxvYZL
-	 jFKualrkPNTT/6IYQghue+gzQZ61fidFAebMY34JMVWUnRfqYNHLasNrEzjQ7M/cqq
-	 LaZR5nDOfRlqU6B5rsyuXnxWocONFAsUnhYW6FKxFSfUTfzqUfzIj+Ae7to3gph9i8
-	 EG4BWriacXCHJuxqh1wazXFt3bLvEJq2uK1Z9QcB1q8NVcbU6wsjeHFPPhAbOE8WMx
-	 biDrAda3IrLHQ==
-Subject: Re: [PATCH net 1/2] ipv6: ping: validate flowlabel ownership
-From: netdev-bot+sashiko@kernel.org
-To: leegun25@proton.me
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- shuah@kernel.org, linux-kselftest@vger.kernel.org
-Date: Mon, 21 Dec 2026 18:07:23 +0000
-Message-ID: <179787644381.3147.12786790409569041559@kernel.org>
-In-Reply-To: <179752922044.186053.14700198201617141523@proton.me>
-References: <179752922044.186053.14700198201617141523@proton.me>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LD7G9ZQr
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-55bf11583d9so371190b6e.1
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 10:07:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797876471; x=1798481271; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=v1iJm0BUWrSZcOADZoggIpNx349IRjP8TIfmFUMFpNo=;
+        b=LD7G9ZQrdrS2Ztf8E/vxfkVbg4s5VPg3127ud50RPnv4lHJU1EMG8gZBtMvCI2lxZr
+         UjkVTC4dkj/KCjYtgy7oMTFE444lF++2X/8hDIap9CkoxYs6KeaDSkB+TwcQuGaQVJWm
+         l0rid8SzwviOz4rlX6ltGNKB+pFvRhy99ys1D1W52luPlb6HNuniTewdhAE1sTAMxDYc
+         dZZ6DC+FSnSp5bq6iyslvka7Tlhx5qiaFYC3p7sSIyCJ0TvBAwtYqFZHR6AlkZBaJJ2E
+         v556g8lp3JyQ1O/W9vbKQAOsyL0QIqqw6Ur/eOPjxz5Oa2/1M8m3xA1rQWjEyvpvXtC5
+         lwYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797876471; x=1798481271;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v1iJm0BUWrSZcOADZoggIpNx349IRjP8TIfmFUMFpNo=;
+        b=FPIUkfmmlbLNIek2V1AxdMCDjTGL44Qphd5oiwanPkWIJZ8GSxM4/ldnWiwbzCj90j
+         Vy6UyVWoaRyaWW1G1sDFi8jnk3DzL6Ag5ds9te7OWYOr4QX+CYCLMmD+h9TCsYg3GWQb
+         rr3GSDI6BVXTFM3Rx7A433zN8xhMylpW7CPWWrcSVL9rh/zZQx13NXQ3iccuqw2+ld0/
+         DsSnHcjmnJ4hUXdJMDh4yAqrLE+vbFdTJmhnvDwnWWvxAuZgKKtWSj1/DlqYqHbGfmZl
+         5acZS3tv5eTW1Es76xAMlJ9dugrHOiyuWBsGMkJe9j4VifSQFkeCbs7voEXQWdGxBI2F
+         b87A==
+X-Forwarded-Encrypted: i=1; AL+hErGNWoxWzf3IKAAC9GztsFX/a1eUQc7v2Ps72M9DG4J/zmUc/ORUzCj3vAh/qhXf4Hyn7aXYHk4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFhBtPg0YJ6M6Cq8IYD1dSO6qFciOw+ACmWEYN7DhrvV8uWXV+k
+	12Ux2j4PrlXKkeVg/NL+0TWXjUMhX1QIzphCeizJKHpSidYhxh4BnoH1qTwMP0HmHbaAjSlW2Y9
+	+NfsClZkOJQSVldjqMwR57fnvFcC1bw==
+X-Received: from jabf6-n2.prod.google.com ([2002:a05:6638:e106:20b0:624:abfa:df67])
+ (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:15a2:b0:587:c499:1fea with SMTP id 5614622812f47-5892d69df8amr529127b6e.37.1797876470580;
+ Mon, 21 Dec 2026 10:07:50 -0800 (PST)
+Date: Mon, 21 Dec 2026 18:07:49 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,155 +75,77 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261221180749.3849350-1-zhenwenliang@google.com>
+Subject: [PATCH net] sctp: set peer.auth_capable only with a valid key in sctp_assoc_update()
+From: Zhenwen Liang <zhenwenliang@google.com>
+To: linux-sctp@vger.kernel.org, netdev@vger.kernel.org
+Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, Xin Long <lucien.xin@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Warren Briggs <wbriggs@cellusys.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+sctp_assoc_update() copies peer.auth_capable from the restarting peer
+before anything that can fail, but sets up the association key last.
+If sctp_auth_asoc_init_active_key() then fails, the association claims
+AUTH without an shkey, and the ABORT that sctp_sf_do_assoc_update()
+sends for the failure calls sctp_auth_shkey_hold(NULL) in softirq.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1 (1)
+Set auth_capable only together with the key and clear it on failure.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Reproduced on next-20261210: a peer restart with AUTH (ABORT in its
+chunk list) and failslab on the key allocation give a NULL dereference
+and panic on the first attempt. With this patch and KASAN, three
+injected failures, the teardown and a new association are clean.
 
-- [Medium] ping_v6_sendmsg() checks ownership with fl6_sock_lookup() and
-  then immediately drops the reference with fl6_sock_release()…
-- [Low] The new check in ping_v6_sendmsg() (net/ipv6/ping.c:140-147) is
-  not limited to the cmsg or sockaddr paths.
+The problem was found, and this patch prepared, with the help of a
+formal analysis tool we are developing that uses AI assistance; I have
+reviewed the analysis and the patch.
 
-Pre-existing issues:
-- [Low] The comment in ping_v6_sendmsg() (net/ipv6/ping.c:134-136) says
-  'Changes to txoptions and flow info are not implemented, yet.
+Fixes: 5ee8aa689780 ("sctp: handle errors when updating asoc")
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+---
+This touches the same lines as Warren Briggs' pending 'sctp: carry peer
+capabilities across an INIT collision' (net v5); happy to rebase on it.
 
---
+ net/sctp/associola.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-ipv6: ping: validate flowlabel ownership
-
-This patch adds a flowlabel ownership check to ping_v6_sendmsg(). It
-calls fl6_sock_lookup() after ip6_datagram_send_ctl() and returns -EINVAL
-on lookup errors. The reference is dropped right away because ping does
-not use the flowlabel's transmit options.
-
-> diff --git a/net/ipv6/ping.c b/net/ipv6/ping.c
-> index 6e90d0bf9f3da..07f6f2e11af3c 100644
-> --- a/net/ipv6/ping.c
-> +++ b/net/ipv6/ping.c
-> @@ -137,6 +137,15 @@ static int ping_v6_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
->  		ipc6.opt = NULL;
->  	}
->  
-
-[Severity: Low]
-This issue was already there before this patch. The comment just above
-this point in ping_v6_sendmsg() reads:
-
-	/* Changes to txoptions and flow info are not implemented, yet.
-	 * Drop the options.
-	 */
-	ipc6.opt = NULL;
-
-Only ipc6.opt is dropped. For an IPV6_FLOWINFO cmsg,
-ip6_datagram_send_ctl() still writes fl6->flowlabel and sets ipc6.tclass:
-
-	fl6->flowlabel = IPV6_FLOWINFO_MASK & *(__be32 *)CMSG_DATA(cmsg);
-
-Both values are applied later through ip6_make_flowinfo(). The new check
-below only makes sense because of that.
-
-Could the comment be narrowed to txoptions while this code is being
-touched?
-
-> +	if (fl6.flowlabel & IPV6_FLOWLABEL_MASK) {
-
-[Severity: Low]
-This check is not limited to the sockaddr or cmsg paths. On a connected
-send with no msg_name, fl6.flowlabel comes from np->flow_label:
-
-	} else {
-		...
-		daddr = &sk->sk_v6_daddr;
-		fl6.flowlabel = np->flow_label;
-	}
-
-In that case udpv6_sendmsg() does not check np->flow_label again. It only
-does the lookup inside the msg_controllen block:
-
-	if ((fl6->flowlabel&IPV6_FLOWLABEL_MASK) && !flowlabel) {
-		flowlabel = fl6_sock_lookup(sk, fl6->flowlabel);
-
-For connected sockets, the label is checked once at connect time in
-ip6_datagram_dst_update(). That check passes when fl6_sock_lookup()
-returns NULL, which happens while the netns flowlabel_has_excl is 0.
-ipv6_flowlabel_get() sets that flag, and nothing clears it:
-
-	WRITE_ONCE(sock_net(sk)->ipv6.flowlabel_has_excl, 1);
-
-Take a ping socket with IPV6_FLOWINFO_SEND that connects with a label it
-doesn't own while the netns has no exclusive labels. If another socket in
-the netns later creates an exclusive label, will plain send() calls on
-the connected ping socket start failing with EINVAL? A connected UDPv6
-socket set up the same way keeps working.
-
-The stricter behaviour may be intended. The commit message starts with
-"Unlike UDPv6" and has a Fixes: tag, though. Should it mention this
-change for connected sockets?
-
-> +		struct ip6_flowlabel *flowlabel;
-> +
-> +		flowlabel = fl6_sock_lookup(sk, fl6.flowlabel);
-> +		if (IS_ERR(flowlabel))
-> +			return -EINVAL;
-> +		fl6_sock_release(flowlabel);
-
-[Severity: Medium]
-The reference is dropped here. That happens before
-ip6_sk_dst_lookup_flow(), lock_sock(), ip6_append_data() and
-icmpv6_push_pending_frames() use fl6.flowlabel. Can the label change
-owner in that window?
-
-ip6_append_data() calls ping_getfrag(), which copies the user payload:
-
-	if (!csum_and_copy_from_iter_full(to, fraglen, &pfh->wcheck,
-					  &pfh->msg->msg_iter))
-
-That copy can fault and sleep for as long as the caller arranges, for
-example on userfaultfd-backed memory. While the send is stalled, this
-sequence looks possible:
-
-ping_v6_sendmsg()
-  fl6_sock_lookup()     /* ownership check passes */
-  fl6_sock_release()    /* reference dropped */
-  ip6_append_data()
-    ping_getfrag()      /* blocks on the user copy */
-
-                        other thread: IPV6_FL_A_PUT -> fl_release()
-                        after linger: ip6_fl_gc() frees the label
-                        other socket: allocates it with IPV6_FL_S_EXCL
-
-  send resumes, packet carries the other socket's exclusive label
-
-ip6_fl_gc() only frees labels that have no users:
-
-	if (atomic_read(&fl->users) == 0) {
-
-udpv6_sendmsg() holds its reference until after transmission:
-
-out_no_dst:
-	fl6_sock_release(flowlabel);
-
-rawv6_sendmsg() and l2tp_ip6_sendmsg() do the same.
-
-Could the reference be kept in a local variable and released on each
-return path after release_sock() and dst_release()?
-
-The commit message says "Release the reference immediately since ping
-does not use the flowlabel's transmit options". That holds for the
-options, but the label value is used right up to transmission.
-
-> +	}
-> +
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179752922044.186053.14700198201617141523%40proton.me
+diff --git a/net/sctp/associola.c b/net/sctp/associola.c
+--- a/net/sctp/associola.c
++++ b/net/sctp/associola.c
+@@ -1101,12 +1101,12 @@ int sctp_assoc_update(struct sctp_association *asoc,
+ {
+ 	struct sctp_transport *trans;
+ 	struct list_head *pos, *temp;
++	int err;
+ 
+ 	/* Copy in new parameters of peer. */
+ 	asoc->c = new->c;
+ 	asoc->peer.rwnd = new->peer.rwnd;
+ 	asoc->peer.sack_needed = new->peer.sack_needed;
+-	asoc->peer.auth_capable = new->peer.auth_capable;
+ 	asoc->peer.i = new->peer.i;
+ 
+ 	if (!sctp_tsnmap_init(&asoc->peer.tsn_map, SCTP_TSN_MAP_INITIAL,
+@@ -1186,7 +1186,16 @@ int sctp_assoc_update(struct sctp_association *asoc,
+ 	asoc->peer.peer_hmacs = new->peer.peer_hmacs;
+ 	new->peer.peer_hmacs = NULL;
+ 
+-	return sctp_auth_asoc_init_active_key(asoc, GFP_ATOMIC);
++	/* peer.auth_capable makes chunks listed in peer_chunks use
++	 * asoc->shkey. Set it only together with a valid key, so the
++	 * ABORT sent by the caller on failure does not need one.
++	 */
++	asoc->peer.auth_capable = new->peer.auth_capable;
++	err = sctp_auth_asoc_init_active_key(asoc, GFP_ATOMIC);
++	if (err)
++		asoc->peer.auth_capable = 0;
++
++	return err;
+ }
+ 
+ /* Update the retran path for sending a retransmitted packet.
