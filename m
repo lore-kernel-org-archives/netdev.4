@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875090;
-	b=KmKfP2LZLHUNHShqDE5TjNY2PrnwWSlvGgLzprl8Ys47XUSENvcT6hgZDTxnoIoUaG8h
-	 2sWfAT5Iflbb/ttNLKAfQcarv5h3xIfD5VaV4X5foV4hvLjAlbJAnfs2IT0Fhq/27XXil
-	 a2YoVnOFsWccohrUdvsmga7Bh1AncjmOFr8tRGyVrUeROoTzpVU4kIYHuAC9mMyFJcfpu
-	 uQirx1b8UHBW0d1x5anjzqaK8+I2+jtH97GinoGXUpIN8ZOodMDayI8qAhAaItbBFaso/
-	 WsvN9mgg85bbdO4jsWBNott9uA+yXd16viTghl/9WYYi9zLq+DxFJmjpNvaNioCnuKA==
+	t=1797875131;
+	b=Gz7P9mpa0Vdhv1O46iBtxQud+IckxwGaSjALUHCMQozbH2QXiQdHo20Nmh4LgGNojpyl
+	 wD+nPP8HhInTlANuPKhu4enx1v0ltlRGPOghQQN8ZzCabV8SkJI49VWkRu4z/21QOJ89x
+	 NolhFu9qvOk0oHStsWCNis4B3D+g/wD9SxRs9aYxTya8W45oSc7TgpXl+jEsSYk6vqAxw
+	 4Gva2DUPxEkKqiYpcptyJOEcIp7Ddrw0oAX7UVZxDFopa4hFSrrsVEyrp/zjdoQppgExz
+	 DR5TFoAt4MfwI23oNfxcsBo2orpe9+CrX0fDj2nIze+A7Znu5pAaBHBV8pEwTq/l8HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875090;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875131;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=jO44WvIBuoBU6i2BKwimEB9Zbt/M0ocU+4UkhpFuefY=;
-	b=lLb6VmuoBze+oJ7a06F7Sz+NgAaa1IcsPGmSQdog70fQM3YHKWjr9LBvmq9kQrY+AiKf
-	 nazaMqh/auWpb4EnbVwtpvU63Ar3MNm0RknqJIY1DJ54hjaG/VL4P7OGpgww9GjKIrM6+
-	 Tt4oK8L0DwR1ZrE9dnYr8yvAHMz/b12zWZ24Hac5vvD+vNA9uPEyASxrhQ3KCaT07wtT9
-	 hjd+P5RAkUsE0TjLZ9LvxYq/QBenHrKOpH19BX627vXmHj+NQoaeMtaQ6W7pmc60cZ7J+
-	 gQV0oYVwPYLOvkEi/+KDeBG12CxO4/DsvDB0C85M+UT5xnHOkq6mw9zNvBJ4/4TTPYA==
+	bh=e3XZYDNMmKwevzSxsybMXp2Dtt5f9Tjizp//81SOo+g=;
+	b=Ve43pg9qg6ygeCGLgAd5xzLPNhSfCvhXLFjI5wdH6brFhdKAt4TX8zxwShLpyQfYqdWZ
+	 dL2xuR7KF7fRNHN+SNwKfs2B2L75kD8CrxSww7gbvAgDWXCba0dGsK457uFe5qdjQ9YaV
+	 zpBzfddu0HPi16eJRIHkwhqSo+omA1BNOaKV/6rNLoWLtjYeU4xPsa41ANDFYAjFaDJPk
+	 xBKt/IATHQhlYlGyiqPGsNU3PhlNSLhrCTzYRbhEL1NfonCtmjeliOx8iD3ip45tsii1S
+	 G+Js6uJPITYcm+EWFCqeoVDnPqsSdTcppdfGVg1dMFQUgw5HNR1nFKIj7s2TUlzCuNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ek+Z+RIL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRccFURd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB366073D33;
-	Mon, 21 Dec 2026 17:44:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50EB860CD559;
+	Mon, 21 Dec 2026 17:45:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ek+Z+RIL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3469A1F000D9;
-	Mon, 21 Dec 2026 17:44:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRccFURd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87A091F000DA;
+	Mon, 21 Dec 2026 17:45:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875090;
-	bh=jO44WvIBuoBU6i2BKwimEB9Zbt/M0ocU+4UkhpFuefY=;
+	s=k20260515; t=1797875130;
+	bh=e3XZYDNMmKwevzSxsybMXp2Dtt5f9Tjizp//81SOo+g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ek+Z+RILJthrRMVfjsD/ranWAHJVTDxp29lfsF2pDTHjw8GbEsNwTI92phAsyQotz
-	 GPtKDtESc6i18e1IaeHKoCeJP1gSHNq8wF+377S9a6Q7YBxrEwdCmZfW1It4EzwCzi
-	 +CrKrE+O4MFh4YXH1nE+qhtTQYV660YKjWnMmW2YX1l8iGLi2F25S3vaKvSK1tIwe2
-	 eb7/WELjBazOL4vEA1VCqT/n1zkL8YBnU+vw5+DEP04tenNz7Qv794fgXEwAOfGqj/
-	 PVOM5VDN65JLd5jzG4e9ejLBqNz1h2UQrxKcGp86PqDAnPdNQXltAlPEJSYECGDIn6
-	 YIxtKwhgT9qkQ==
+	b=dRccFURd25qGVAKCGfawzwE7oJuRttLq16XGaKea4/fkNOsAgMfzly5+MPmc/8gLV
+	 zSLbp0YdNNfmYFIkhRYBXgvfrMr7oRtPhmeAWNZ2xBFtuM5QcqhmUpS+ssMLjU0h23
+	 zd58WiLvjdyvKpRbvHArGG6xJoxo61seTi3V9H87+QX0gPLhesaoBw5/TTLIIRNGS9
+	 nwx0yGA4KoUPRghtUXWsHFSZjZmjPenGOyxCCY6IVqS4QRWDgi8ad8tFQLWO3QeE1y
+	 KDvx2Pp6qrSDAYBw3+8qn7QyihTpa1VfUX8IE+4Cj867qhBKwKx8PUjrjMbMQdXufm
+	 vrbUJL34ziJiw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+Cc: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	gregory.greenman@intel.com,
 	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
@@ -55,9 +55,9 @@ Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: ath12k: use per-device max QMI chunk size
-Date: Mon, 21 Dec 2026 12:05:51 -0500
-Message-ID: <20261221171316.1184659-1036-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: fw: add Samsung to TAS and PPAG allow lists
+Date: Mon, 21 Dec 2026 12:06:14 -0500
+Message-ID: <20261221171316.1184659-1059-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,425 +76,237 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+From: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
 
-[ Upstream commit 4e286c780d75831a169b0489afd015214838affd ]
+[ Upstream commit d57bd34a6d4ee7ced4c2f115396e20b2348d1076 ]
 
-When a target memory chunk fails to allocate, ath12k_qmi_alloc_chunk()
-compares the requested chunk size against ATH12K_QMI_MAX_CHUNK_SIZE to
-decide whether to ask the firmware to retry with smaller chunks
-(-EAGAIN) or to give up (-ENOMEM). This threshold is the boundary that
-tells a first (big) request apart from a retry (small) request, so it
-has to match the size the firmware actually falls back to on retry.
+Allow platforms reporting the exact manufacturer string
+"Samsung" to use TAS and PPAG, while retaining the existing
+Samsung Electronics entry.
 
-That fallback size is not the same across all firmware, though. On
-WCN7850 and QCC2072 the firmware splits the request into 512 KB chunks
-on retry, whereas on QCN9274, IPQ5332 and IPQ5424 the firmware retries
-with larger 2 MB segments instead of 512 KB. A single hardcoded 2 MB
-threshold is therefore wrong for the former, and a hardcoded 512 KB
-threshold would be wrong for the latter.
-
-Replace the hardcoded ATH12K_QMI_MAX_CHUNK_SIZE with a per-device
-qmi_max_chunk_size parameter: SZ_512K for WCN7850 and QCC2072, SZ_2M for
-QCN9274, IPQ5332 and IPQ5424. No functional change for the latter (the
-value stays 2 MB); the former now use the correct 512 KB boundary.
-
-Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c5-00302-QCAHMTSWPL_V1.0_V2.0_SILICONZ-1.115823.3
-Tested-on: QCC2072 hw1.0 PCI WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1
-
-Signed-off-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-Reviewed-by: Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260730-ath12k-align-qmi-memory-v1-1-0fef98dda614@oss.qualcomm.com
-Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+Signed-off-by: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
+Link: https://patch.msgid.link/20260926201527.e2e2e1f720af.I18a7292b5a8bd878d074b114b45ce99e1309897e@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `4e286c780d75` to the checked-out **Linux v7.3.6** tree. On
-WCN7850 and QCC2072, a failed 1 MiB allocation illustrates the bug. The
-driver returns `-ENOMEM` and exits the firmware callback without sending
-a response. Both devices can retry with 512 KiB chunks. The patch lets
-the driver send the existing retry response, so firmware bring-up can
-continue. It applies cleanly, and both changed C files compiled against
-this checkout. [Allocation decision](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/qmi.c:2658) · [Firmware
-callback](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/qmi.c:3875)
+## Analysis: wifi: iwlwifi: fw: add Samsung to TAS and PPAG allow lists
+(upstream `d57bd34a6d4ee`)
 
-### Phase 1 — Commit message
+### Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `wifi: ath12k`. Verb `use`. The stated intent is to
-select the QMI retry threshold for each device. |
-| 1.2 | `Tested-on` WCN7850 hw2.0 PCI, firmware
-`WLAN.HMT.1.1.c5-00302-QCAHMTSWPL_V1.0_V2.0_SILICONZ-1.115823.3`.
-`Tested-on` QCC2072 hw1.0 PCI, firmware
-`WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1`. `Signed-off-by`
-Baochen Qiang `<baochen.qiang@oss.qualcomm.com>`. `Reviewed-by`
-Rameshkumar Sundaram `<rameshkumar.sundaram@oss.qualcomm.com>`. `Signed-
-off-by` Jeff Johnson `<jeff.johnson@oss.qualcomm.com>`. The `Link`
-points to the [original
-submission](https://patch.msgid.link/20260730-ath12k-align-qmi-
-memory-v1-1-0fef98dda614@oss.qualcomm.com). No `Fixes`, `Reported-by`,
-`Tested-by`, `Acked-by`, or stable `Cc` appears. |
-| 1.3 | The author identifies a mismatch between the driver's 2 MiB
-cutoff and the 512 KiB retry size of two firmware families. The symptom
-is a recoverable allocation failure being treated as terminal. The
-message gives firmware builds but no affected kernel version, incident
-trace, or failure frequency. |
-| 1.4 | This is a correctness fix despite the neutral subject. It
-changes whether the host answers a firmware memory request after
-allocation fails. |
+- **1.1** Subsystem is `wifi: iwlwifi: fw`. The verb is "add". The
+  commit adds a DMI vendor entry, the exact string "Samsung", to the
+  PPAG and TAS OEM allow lists.
+- **1.2** Tags: author Pagadala Yesu Anjaneyulu (Intel), committed by
+  Miri Korenblit (iwlwifi maintainer), and a Link: to patch.msgid. There
+  is no Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
+- **1.3** Some Samsung platforms report `DMI_SYS_VENDOR` as exactly
+  "Samsung" instead of "SAMSUNG ELECTRONICS CO., LTD". The existing
+  entry does not match them, so those platforms lose PPAG (Per-Platform
+  Antenna Gain) and TAS (Time-Averaged SAR). No crash, trace or version
+  is mentioned.
+- **1.4** This is not a hidden bug fix in the usual sense. It is a
+  platform enablement entry, closest to the quirk/ID exception class: an
+  existing gate wrongly excludes some real hardware.
 
-### Phase 2 — Diff
+### Phase 2: Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 | `hw.h` +1/−0, `qmi.c` +1/−2, `wifi7/hw.c` +7/−0. Total **+9/−2**
-in one driver. `ath12k_qmi_alloc_chunk()` is the only function modified.
-|
-| 2.2 | The header hunk adds a private `u32` field. Two QMI hunks remove
-the global constant and read the field after `dma_alloc_coherent()`
-fails. The hardware-table file adds `<linux/sizes.h>` and six
-initializers. WCN7850 hw2.0 and QCC2072 hw1.0 get `SZ_512K`. QCN9274
-hw1.0 and hw2.0, IPQ5332 hw1.0, and IPQ5424 hw1.0 get `SZ_2M`. |
-| 2.3 | The strict `>` comparison makes the affected interval **greater
-than 512 KiB through exactly 2 MiB**. On the two affected devices,
-failure in that interval now produces `-EAGAIN`. A failed allocation of
-exactly 512 KiB still produces `-ENOMEM`, so a failed fallback-size
-request cannot keep requesting the same retry through this branch. |
-| 2.4 | Every entry in the local hardware table receives an explicit
-value. The patch changes one error-path comparison and uses the existing
-cleanup and response code. It introduces no locking, allocation, or
-userspace API change. [Hardware table](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/wifi7/hw.c:358) |
+- **2.1** One file, `fw/regulatory.c`, +12/−2. It touches only the
+  static tables `dmi_ppag_approved_list[]` and
+  `dmi_tas_approved_list[]`. Scope: a single-file table change.
+- **2.2** In both tables the old `.ident = "SAMSUNG"` entry becomes
+  `"SAMSUNG_ELECTRONICS"`. Its match string is unchanged. A new entry is
+  added: `.ident = "SAMSUNG"` with `DMI_EXACT_MATCH(DMI_SYS_VENDOR,
+  "Samsung")`. There is no `.callback`, so `.ident` is a label only.
+- **2.3** Category (h), a hardware/platform allow-list entry. In
+  `drivers/firmware/dmi_scan.c`, `DMI_MATCH` uses case-sensitive
+  `strstr()`, so "Samsung" can never match "SAMSUNG ELECTRONICS CO.,
+  LTD". `DMI_EXACT_MATCH` uses `strcmp()`, so the new entry matches only
+  that exact string and does not widen to other vendors.
+- **2.4** The change is obviously correct. Its only runtime effect:
+  systems whose vendor string is exactly "Samsung" now pass
+  `iwl_is_ppag_approved()` and `iwl_is_tas_approved()`.
 
-### Phase 3 — Git history
+### Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | `d889913205cf7` introduced both the 2 MiB constant and the
-comparison in the original ath12k driver, including WCN7850. The file is
-absent at v6.2 and contains the comparison at v6.3. Blame attributes the
-current helper to `786f34b5b4a40`, which moved the existing logic.
-`12048e2c052b1` later added the QCC2072 hardware parameters. |
-| 3.2 | There is no `Fixes` tag to follow. Inspection of `d889913205cf7`
-established the origin independently, and ancestry checks confirmed the
-driver introduction and both later changes are in local `HEAD`. |
-| 3.3 | `78cf6fd165729` established the `-EAGAIN` handling used here.
-`26d529b998617` changed the nearby log formatting. The candidate is
-patch 1 of 3 and has a standalone effect on this tree. |
-| 3.4 | Baochen Qiang co-developed the original driver, authored the
-QCC2072 parameter table, and authored `303c017821d88` on the same QMI
-memory path. The local maintainer entry names Jeff Johnson, who signed
-off on this patch. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:22297) |
-| 3.5 | The local tree contains the allocator, retry translation,
-firmware response, and all six hardware entries. Neither later series
-commit supplies a prerequisite. |
+- **3.1** Both lists, including the uppercase Samsung entry, have been
+  in the file for many releases. Similar entries keep being added: HONOR
+  `80b0c88033ff8`, WIKO `9621358038eae`, ASUS `c5318e6e1c643`, XIAOMI
+  `71027eac55feb`.
+- **3.2** There is no Fixes: tag, so there is nothing to follow.
+- **3.3** The commit is patch 07/15 of the "iwlwifi updates 2026-09-24"
+  v2 pull. The other patches in the series cover pcie, NMI and UEFI
+  hardening and are unrelated. The commit stands alone.
+- **3.4** The author is an Intel iwlwifi developer and also wrote the
+  XIAOMI entry. It was committed by the iwlwifi maintainer.
+- **3.5** No dependencies: `git apply --check` on v7.3.6 is clean. The
+  nearby upstream `db96b53de2e04` (Google-ASUS TAS entry) is not in this
+  tree, but it does not affect the patch context.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the exact patch ID. Its revision search found
-v1, posted July 30, 2026. The six-message thread contains Rameshkumar
-Sundaram’s series review and Jeff Johnson’s upstream application reply.
-It contains no objection, requested change, or stable nomination.
-[Review reply](https://lore.kernel.org/ath12k/65b0de31-7bce-4ef7-af43-
-7f298d867bc9@oss.qualcomm.com/) · [Maintainer reply](https://lore.kernel
-.org/ath12k/179035001448.3875741.8716218454908283754.b4-
-ty@oss.qualcomm.com/) |
-| 4.2 | `b4 dig -w` identified Baochen Qiang, Jeff Johnson, `linux-
-wireless@vger.kernel.org`, and `ath12k@lists.infradead.org`. Both lists
-match the local ath12k maintainer entry. |
-| 4.3 | The commit links to the submission. I found no independent
-incident report for a failed allocation in the changed size interval.
-Earlier commit `303c017821d88` does provide WCN7850 logs showing
-firmware requesting 524,288-byte segments after the host declined a
-large allocation. That corroborates the fallback size. Its reported
-resume crash had a separate cause. [Earlier WCN7850 report](https://lore
-.kernel.org/ath12k/20240419034034.2842-1-quic_bqiang@quicinc.com/) |
-| 4.4 | Patch 2, `a1af8645cf2dc`, clears stale address and size fields
-after free. Patch 3, `f7f05c443361e`, aligns target memory to 64 KiB.
-The series’ firmware-crash report concerns alignment. Patch 1
-independently corrects retry negotiation. [Series cover
-letter](https://lore.kernel.org/ath12k/20260730-ath12k-align-qmi-
-memory-v1-0-0fef98dda614@oss.qualcomm.com/) |
-| 4.5 | The stable archive returned “No results found” for the exact
-subject and for a search combining `target_mem_delayed` with the
-affected devices. I found no stable-specific technical objection or
-nomination in those searches. |
+- **4.1** `b4 dig -a` finds only v2: `[PATCH v2 iwlwifi-next 07/15]`.
+  The fetched thread has 17 messages. The only reply is to patch 06.
+  Patch 07 got no comments and no NAKs.
+- **4.2** Sent to Miri Korenblit, Cc linux-wireless.
+- **4.3** No bug report is linked.
+- **4.4** No other patch in the series is needed.
+- **4.5** Precedent in `~/stable-queue/releases`: "fw: Add ASUS to PPAG
+  and TAS list" shipped in 6.12.58 and 6.17.8. "fix OEM's name in the
+  PPAG approved list" shipped in 6.1.30 and 6.3.4, and the matching TAS
+  fix also shipped. The XIAOMI, WIKO and HONOR entries were not
+  backported.
 
-### Phase 5 — Code semantics
+### Phase 5: Semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 | The sole modified function is `ath12k_qmi_alloc_chunk()`. The
-other changes are a structure member and constant table data. |
-| 5.2 | `ath12k_qmi_alloc_target_mem_chunk()` is its sole direct caller,
-with one call site for ordinary supported regions and one for new MLO
-global chunks. It holds the hardware-group mutex. The firmware
-indication is dispatched from QMI receive work. [Call
-sites](/home/sasha/linux-cve/drivers/net/wireless/ath/ath12k/qmi.c:2677)
-· [QMI receive worker](/home/sasha/linux-
-cve/drivers/soc/qcom/qmi_interface.c:523) |
-| 5.3 | The helper reuses matching memory or calls
-`dma_alloc_coherent()`. On a retryable failure it sets
-`target_mem_delayed`, calls `ath12k_qmi_free_target_mem_chunk()`, and
-returns `-EAGAIN`. The caller translates that return to zero so the
-callback can post the response event. It propagates `-ENOMEM`. [Return
-handling](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/qmi.c:2763) |
-| 5.4 | `QMI_WLFW_REQUEST_MEM_IND_V01` invokes
-`ath12k_qmi_msg_mem_request_cb()`. On the dynamic-memory path, a
-terminal error exits before the event is posted. The retry path posts
-`ATH12K_QMI_EVENT_REQUEST_MEM`, and the worker sends a response with
-zero memory segments, allowing firmware to request smaller chunks. This
-is reachable during firmware bring-up or reload. I found no direct
-unprivileged userspace entry point. [Callback](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/qmi.c:3841) · [Response
-construction](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/qmi.c:2463) |
-| 5.5 | A driver-wide search found one use of the ath12k threshold in
-executable code. The sibling ath11k driver also supports delayed memory
-requests, using segment count to identify them. [ath11k
-allocator](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath11k/qmi.c:1979) |
+- **5.1** No functions change, only static data used by
+  `iwl_is_ppag_approved()` and `iwl_is_tas_approved()`.
+- **5.2** Callers:
+  - `mld/regulatory.c:323` `iwl_mld_init_ppag()` and `:569` (TAS config)
+  - `mvm/fw.c:1215` and `:1257`
+  - both debugfs files
+  - All of these run during firmware init and restart.
+- **5.3** If the vendor is not approved: PPAG gets `ppag_flags = 0` and
+  no PPAG command is sent. TAS gets US and Canada added to the TAS block
+  list, so TAS is off there.
+- **5.4** The path runs on every firmware load on affected Samsung
+  laptops with Intel Wi-Fi. It is not reachable by userspace as an
+  attack.
+- **5.5** The same entry is added to both lists, matching how the ASUS
+  commit was done.
 
-### Phase 6 — Local applicability
+### Phase 6: This tree
 
-| Step | Record: |
-|---|---|
-| 6.1 | `HEAD` is exactly **v7.3.6**, `1a0388846138`. The checkout
-contains the hardcoded comparison and PCI support for both affected
-hardware revisions. [Local comparison](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/qmi.c:2658) · [PCI revision
-selection](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/wifi7/pci.c:134) |
-| 6.2 | `git apply --check --verbose` passed. Two table hunks applied
-with a one-line offset. I then applied the patch to an isolated copy of
-the local driver and compiled `qmi.o` and `wifi7/hw.o` against this
-checkout. No backport edit was required. |
-| 6.3 | The local source still has a single 2 MiB threshold. The path-
-limited history and inspection of the error path found no equivalent
-fix. |
+- **6.1** The tree is v7.3.6. Both lists and both consumers exist, and
+  the "Samsung" entry is missing from both. So the gap exists here.
+- **6.2** Applies cleanly (verified).
+- **6.3** No equivalent entry is already in the tree.
 
-### Phase 7 — Subsystem
+### Phase 7: Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT**, hardware-specific wireless networking. The
-failure affects availability of the supported Wi-Fi device during
-firmware initialization. |
-| 7.2 | The driver is actively maintained. The latest 20 local ath12k
-history entries include IRQ cleanup, DMA handling, and TX fixes. The
-most recent entries are dated November 23, 2026. |
+- **7.1** iwlwifi is IMPORTANT: Intel Wi-Fi is in most x86 laptops.
+- **7.2** Active subsystem; these allow lists are updated routinely.
 
-### Phase 8 — Impact and risk
+### Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is users of `CONFIG_ATH12K` with WCN7850
-hw2.0 or QCC2072 hw1.0 using host-allocated QMI memory. Fixed-memory
-assignment takes a separate branch. [Kconfig](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/Kconfig:2) · [Memory-path
-selection](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/qmi.c:3867) |
-| 8.2 | Firmware must request a chunk in the affected interval and
-coherent DMA allocation must fail. This is an allocation failure during
-a device operation. Its frequency in deployed systems is unverified. |
-| 8.3 | **HIGH for device availability.** The verified failure is that
-the driver drops the memory request without sending the response needed
-for fallback. This can leave Wi-Fi unavailable during bring-up or
-reload. I found no evidence attributing a host crash, corruption, or
-security failure to this threshold. |
-| 8.4 | **High benefit for affected devices, low regression risk.** The
-patch restores an existing recovery path. A boundary test of the actual
-helper covered all six hardware entries, seven request sizes, and
-allocation success and failure. All 84 cases passed on each of the
-original and patched versions. DMA and cleanup were stubbed for this
-test. |
+- **8.1** Affected: Samsung laptops with Intel Wi-Fi whose DMI vendor is
+  exactly "Samsung".
+- **8.2** Triggered on every boot and firmware restart on those
+  machines. It is deterministic, not a race.
+- **8.3** Failure mode: the OEM's certified PPAG antenna-gain tables are
+  ignored, and TAS is disabled in US and Canada. The result is lower TX
+  power, range and throughput than the platform was designed for.
+  Severity is MEDIUM: functional degradation, no crash.
+- **8.4** Benefit: correct radio behaviour on real shipping hardware.
+  Risk: very low. It is 12 lines of table data, an exact-match string,
+  and no effect on any other system.
 
-### Phase 9 — Stable criteria and decision
+### Phase 9: Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For backporting:** a locally verified dropped response, a
-documented firmware fallback, testing reported on both affected devices,
-subsystem review, clean application, and successful compilation.
-**Limits:** field incidence and on-device testing of a failure
-specifically inside the changed interval are unverified. |
-| 9.2 | The six criteria are evaluated below against the checked-out
-tree and its [stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9). |
-| 9.3 | The applicable exception is a device-specific firmware
-workaround for existing hardware. |
-| 9.4 | The local driver can recover from this allocation failure once
-it uses the correct threshold. The verified device-availability benefit
-justifies the small error-path change. |
+**For backporting:**
+- It is a platform-enablement entry in an existing allow list, the same
+  class as device IDs and quirks.
+- The patch is tiny and exact-match only.
+- It applies cleanly to 7.3.6 and has no dependencies.
+- It was committed by the maintainer.
+- There is direct precedent: the ASUS PPAG/TAS entry was taken into
+  6.12.y and 6.17.y.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Strict boundary verified, both
-changed objects compiled, and hardware testing reported on both affected
-devices. |
-| Fixes a real user-affecting bug | PASS | Local `-ENOMEM` handling
-drops the firmware request before sending the fallback response. |
-| Important issue | PASS | The affected Wi-Fi device can fail to
-complete bring-up or reload. |
-| Small and contained | PASS | Three files in one driver, +9/−2, one
-executable comparison changed. |
-| No new feature or API | PASS | A private hardware parameter selects an
-existing recovery path. |
-| Applies to this tree | PASS | Exact upstream diff applied to v7.3.6
-and the changed objects built. |
+**Against:**
+- No crash or security impact.
+- No reporter or Tested-by.
+- Some earlier vendor additions (XIAOMI, WIKO, HONOR) were not
+  backported.
+- For affected users, enabling PPAG/TAS changes radio power behaviour.
+  That is intended: the OEM's own BIOS tables become active.
+
+**Unresolved:** I could not find which Samsung models report "Samsung"
+as the vendor.
+
+**Stable rules:**
+1. Obviously correct: PASS (table data with exact match).
+2. Real issue: PASS (feature wrongly gated off on real hardware).
+3. Importance: borderline, but covered by the quirk/ID exception.
+4. Small: PASS (+12/−2).
+5. No new API: PASS.
+6. Applies: PASS.
+
+**Exception category:** hardware/platform quirk or allow-list entry for
+an existing driver.
+
+**Decision:** The rules allow this class of change, the risk is
+negligible, and the ASUS precedent is close.
 
 ### Verification
-
-- **Phase 1.** Matched the supplied subject in path-limited git history
-  and read the full message of
-  `4e286c780d75831a169b0489afd015214838affd`, including both firmware
-  identifiers and every trailer.
-- **Phase 2.** Checked `git show --numstat --patch`, all ten hunks, the
-  six table entries, and the definitions of `SZ_512K` and `SZ_2M`. The
-  diff has 71 changed and context lines with standard three-line
-  context.
-- **Phase 3.** Used targeted blame, historical source at
-  `d889913205cf7`, release-tree inspection, `git merge-base --is-
-  ancestor`, and path-limited file and author logs. These distinguished
-  the original threshold from the helper refactor and subsequent retry
-  handling.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
-  the six-message mailbox and checked both companion commits. Direct
-  browser and initial archive requests failed. The b4 mailbox fetch
-  succeeded, and subsequent lore searches returned explicit empty stable
-  results and 21 unique general-archive messages for the error-string
-  search.
-- **Phase 5.** Semcode was unavailable. Source searches and function-
-  body inspection verified both call sites, QMI worker dispatch, mutex
-  context, error translation, event posting, the delayed response, and
-  the sibling-driver comparison.
-- **Phase 6.** Checked the exact HEAD tag, Makefile version, PCI
-  mapping, and local source. Dry-run application and application to a
-  temporary driver copy both passed. A targeted Kbuild with
-  `CONFIG_ATH12K=m` produced both object files. The checkout’s existing
-  `.config` has ath12k disabled, and the tracked driver files stayed
-  clean.
-- **Phase 7.** Checked the local `MAINTAINERS` entry, Kconfig, and the
-  20 most recent path-limited ath12k commits for ownership, scope, and
-  activity.
-- **Phase 8.** Ran the extracted original and patched helpers with
-  stubbed DMA and cleanup. Assertions checked the return code, delayed
-  flag, and cleanup call at both thresholds, around their boundaries,
-  and at 1 MiB. No local hardware run or field-frequency measurement was
-  performed.
-- **Phase 9.** Checked the local stable rules, verified upstream
-  ancestry, and assessed this candidate independently of the separate
-  alignment fix.
+- [Phase 1] Read the commit message from upstream `d57bd34a6d4ee`: tags
+  are only SoB and Link.
+- [Phase 2] Read `fw/regulatory.c` in the local tree: lists at lines 46
+  and 123, consumers at 314 and 349. Checked `dmi_matches()`:
+  `DMI_MATCH` is `strstr`, `DMI_EXACT_MATCH` is `strcmp`.
+- [Phase 3] `git log` on the file: list additions `80b0c88033ff8`,
+  `9621358038eae`, `c5318e6e1c643` and `71027eac55feb`. The last two are
+  in this tree. `db96b53de2e04` is not.
+- [Phase 3] `git apply --check` of the upstream patch on v7.3.6: clean.
+- [Phase 4] `b4 dig -a`: only v2, patch 07/15. In the thread mbox, the
+  only reply is to patch 06.
+- [Phase 4] `~/stable-queue/releases`: the ASUS entry shipped in 6.12.58
+  and 6.17.8. The OEM-name fixes for the PPAG/TAS lists shipped in
+  6.1.30 and 6.3.4. No XIAOMI, WIKO or HONOR backports.
+- [Phase 5] Callers found in `mld/regulatory.c`, `mvm/fw.c` and both
+  debugfs files. Read the "not approved" branch in mld: PPAG is skipped,
+  and TAS gets US and Canada block-listed.
+- [Phase 6] `git describe`: v7.3.6. The "Samsung" entry is absent from
+  both lists.
+- UNVERIFIED: which Samsung models report vendor "Samsung", and how much
+  throughput they lose in practice.
 
 **YES**
 
- drivers/net/wireless/ath/ath12k/hw.h       | 1 +
- drivers/net/wireless/ath/ath12k/qmi.c      | 3 +--
- drivers/net/wireless/ath/ath12k/wifi7/hw.c | 7 +++++++
- 3 files changed, 9 insertions(+), 2 deletions(-)
+ drivers/net/wireless/intel/iwlwifi/fw/regulatory.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath12k/hw.h b/drivers/net/wireless/ath/ath12k/hw.h
-index 011bb22e21c7b..98a6634ff1e81 100644
---- a/drivers/net/wireless/ath/ath12k/hw.h
-+++ b/drivers/net/wireless/ath/ath12k/hw.h
-@@ -166,6 +166,7 @@ struct ath12k_hw_params {
- 	u8 max_radios;
- 	bool single_pdev_only:1;
- 	u32 qmi_service_ins_id;
-+	u32 qmi_max_chunk_size;
- 	bool internal_sleep_clock:1;
- 
- 	const struct ath12k_hw_ops *hw_ops;
-diff --git a/drivers/net/wireless/ath/ath12k/qmi.c b/drivers/net/wireless/ath/ath12k/qmi.c
-index 280e50a1f31d8..ac62f1a9eba1f 100644
---- a/drivers/net/wireless/ath/ath12k/qmi.c
-+++ b/drivers/net/wireless/ath/ath12k/qmi.c
-@@ -18,7 +18,6 @@
- #define SLEEP_CLOCK_SELECT_INTERNAL_BIT	0x02
- #define HOST_CSTATE_BIT			0x04
- #define PLATFORM_CAP_PCIE_GLOBAL_RESET	0x08
--#define ATH12K_QMI_MAX_CHUNK_SIZE	2097152
- 
- static const struct qmi_elem_info wlfw_host_mlo_chip_info_s_v01_ei[] = {
- 	{
-@@ -2655,7 +2654,7 @@ static int ath12k_qmi_alloc_chunk(struct ath12k_base *ab,
- 					   &chunk->paddr,
- 					   GFP_KERNEL | __GFP_NOWARN);
- 	if (!chunk->v.addr) {
--		if (chunk->size > ATH12K_QMI_MAX_CHUNK_SIZE) {
-+		if (chunk->size > ab->hw_params->qmi_max_chunk_size) {
- 			ab->qmi.target_mem_delayed = true;
- 			ath12k_warn(ab,
- 				    "qmi dma allocation failed (%u B type %u), will try later with small size\n",
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hw.c b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
-index a20c218073449..e53f4ccb9ef32 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/hw.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
-@@ -7,6 +7,7 @@
- #include <linux/types.h>
- #include <linux/bitops.h>
- #include <linux/bitfield.h>
-+#include <linux/sizes.h>
- 
- #include "../debug.h"
- #include "../core.h"
-@@ -369,6 +370,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
- 		.max_radios = 1,
- 		.single_pdev_only = false,
- 		.qmi_service_ins_id = ATH12K_QMI_WLFW_SERVICE_INS_ID_V01_QCN9274,
-+		.qmi_max_chunk_size = SZ_2M,
- 		.internal_sleep_clock = false,
- 
- 		.hw_ops = &qcn9274_ops,
-@@ -461,6 +463,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
- 		.max_radios = 1,
- 		.single_pdev_only = true,
- 		.qmi_service_ins_id = ATH12K_QMI_WLFW_SERVICE_INS_ID_V01_WCN7850,
-+		.qmi_max_chunk_size = SZ_512K,
- 		.internal_sleep_clock = true,
- 
- 		.hw_ops = &wcn7850_ops,
-@@ -553,6 +556,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
- 		.max_radios = 2,
- 		.single_pdev_only = false,
- 		.qmi_service_ins_id = ATH12K_QMI_WLFW_SERVICE_INS_ID_V01_QCN9274,
-+		.qmi_max_chunk_size = SZ_2M,
- 		.internal_sleep_clock = false,
- 
- 		.hw_ops = &qcn9274_ops,
-@@ -643,6 +647,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
- 		.max_radios = 1,
- 		.single_pdev_only = false,
- 		.qmi_service_ins_id = ATH12K_QMI_WLFW_SERVICE_INS_ID_V01_IPQ5332,
-+		.qmi_max_chunk_size = SZ_2M,
- 		.internal_sleep_clock = false,
- 
- 		.hw_ops = &qcn9274_ops,
-@@ -729,6 +734,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
- 		.max_radios = 1,
- 		.single_pdev_only = true,
- 		.qmi_service_ins_id = ATH12K_QMI_WLFW_SERVICE_INS_ID_V01_WCN7850,
-+		.qmi_max_chunk_size = SZ_512K,
- 		.internal_sleep_clock = true,
- 
- 		.hw_ops = &qcc2072_ops,
-@@ -822,6 +828,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
- 		.max_radios = 1,
- 		.single_pdev_only = false,
- 		.qmi_service_ins_id = ATH12K_QMI_WLFW_SERVICE_INS_ID_V01_IPQ5332,
-+		.qmi_max_chunk_size = SZ_2M,
- 		.internal_sleep_clock = false,
- 
- 		.hw_ops = &qcn9274_ops,
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
+index 3ab383b569bc9..f262548834e4d 100644
+--- a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
++++ b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
+@@ -49,11 +49,16 @@ static const struct dmi_system_id dmi_ppag_approved_list[] = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
+ 		},
+ 	},
+-	{ .ident = "SAMSUNG",
++	{ .ident = "SAMSUNG_ELECTRONICS",
+ 	  .matches = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "SAMSUNG ELECTRONICS CO., LTD"),
+ 		},
+ 	},
++	{ .ident = "SAMSUNG",
++	  .matches = {
++			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Samsung"),
++		},
++	},
+ 	{ .ident = "MSFT",
+ 	  .matches = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "Microsoft Corporation"),
+@@ -126,10 +131,15 @@ static const struct dmi_system_id dmi_tas_approved_list[] = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
+ 		},
+ 	},
+-	{ .ident = "SAMSUNG",
++	{ .ident = "SAMSUNG_ELECTRONICS",
+ 	  .matches = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "SAMSUNG ELECTRONICS CO., LTD"),
+ 		},
++	},
++	{ .ident = "SAMSUNG",
++	  .matches = {
++			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Samsung"),
++		},
+ 	},
+ 		{ .ident = "LENOVO",
+ 	  .matches = {
 -- 
 2.53.0
 
