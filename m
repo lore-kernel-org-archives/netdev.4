@@ -1,66 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797845107;
-	b=QUTfFM03YwuE3i5RQ/cGKV6GSy/0QpZhATH6FIexo2sUR1TEhoOwUQ6NLbDoyQk1TntL
-	 O7bwKZlbZoQh7hOMLugXa8tiGArD/H0JM+DN8ignkCkX6MNp9lljXdX9fKZDHs6uNw5jI
-	 FC7WRQismXDb8haXSmjiHFqlVhRnF9vhnv+exCon7rlMarH/LaIATDPMeykf+mA0JhbPH
-	 vX6bfMt9sT95jynFRwIVQDpI9aGmh+f52Wv8e2qoVpRJ3m5MiI3j9dxjKvWfdaTRSBGYK
-	 7SRhfoYHtGxR77sCPI9XumzxzKcoryyIrtANLs6pLO/oApRVF0b3epjg7EjwdwW7j7Q==
+	t=1797845145;
+	b=LkMaJi9JRFn2P50N1SlMDNuDiNU5I31NwoOl0/yEciUCQofKf2Xdlg4SJizl0jvdG+6c
+	 Ln+k1SKY2WnoL3I0DbgjGDdMicIq8QnzX7G0kePaBDK7AFx1szrBsuEMKlyiF4w1KJlrk
+	 dD4BtRt3NcvnK/QWi2WWWLPQ33XUBvQA0R7bDq+6MLX7gVedFHLoC4kuPPgisk7EhaWWq
+	 cFzgraSJw6oLg97X8M1S3mu6xxN2R0j4cW3Hyp5yIHgAsrUDK9eu1lqN5Cff6IsHocxlp
+	 HdwJPmSRIDy4zwxQojvIzsylVeqlxYrUB+QtLJF65m2//dQ5q8DkboOuy61YPX9g1Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845107;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=3qNmhxhrCICJaGMl/ldtlXzsRPtEYla8OvpPcjTS4fM=;
-	b=oykhxT4jmOjWayLu+i16KVIkTnOs1CPuJb1Tb3DH7KSo2/4tOk94mEHmS+QvO3skD4Jz
-	 ev9BSWZOGSYoGEAreYtq3Q7KBCtGM1qYiWpdn20b/NRhjZz+Sh3oOLugnqypDnnx0nUES
-	 vx4KrLLfKZfh3Y9NxNBo8yfOecV/IE2/YZxr49xoyRhhD3dAtC4H4gdri8uzwFr+ursFi
-	 z3GovcjmQBtGxhU6CHFzAMGHmYi4Y6iWuT6QlLvk8MsO/rfLcVhqlyWh40JWrOzO6eupa
-	 JT+ZzrVhu6oYV3Hl7Ih94vHgJm9BaL8Ndcx1M20jIl18rb8hYdziD8KBQkWp/JE6gWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845145;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=C2AppP9eIpc9PQhMtbOOF5nIP+nALtr0makDiVP9vWs=;
+	b=AKMiaMeU67Bg0bY0J+uqEq6waQbyb+7vhDPidP99ccN8XWbQtjVMU4ztBSDmBl3ttBB5
+	 oVujsH8QymQKTMvKV6hOF8ZPahgqJ7L0NFoWLEp4kw66tk15s7ZqPiiTrRLWXtgiRrRVu
+	 Ro5sncdZys9xfgZNvYQz4YvQE6rh72z5ygCCxSVMfjmu6SZEa9B182+WLUJZuqMryKHY+
+	 YDs5jI+wVw7IOs2KfgmzZ+nRloOVDXBPbs8FPi/Oz/VdgNI0D/+LZsVccODT5LSsSBu0o
+	 pXGqu6+01jNrtA3w1Hz2FZdMgLpUsKjkmhh5HDvp3DmZNxkJgWaGs2/35nbQn0IFD9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9YZYTOC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GihsXLT+;
+	arc=none smtp.remote-ip=91.218.175.2
+Received: from mta0.migadu.com (out-2.mta0.migadu.com [91.218.175.2])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F38DB606A31A;
-	Mon, 21 Dec 2026 09:25:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEAA6606A334
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 09:25:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEAA6606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9YZYTOC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27AFF1F000D9;
-	Mon, 21 Dec 2026 09:25:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797845106;
-	bh=3qNmhxhrCICJaGMl/ldtlXzsRPtEYla8OvpPcjTS4fM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=G9YZYTOCcCxgFtN8GzKKI1RuzKz/CCBflGbDl/Q/GSLBuPkT77QKSDfs9jTbcLDv5
-	 H4y5tL4Ag8DXAARx5d4VHV0E8vtwywixkSrMA8micU+yUsLW1FNq+udRZND4Ltp85L
-	 veKF1/ddEYFvaXaK/srcqQtaRejYaIc9U8kmaRVlPf6cFvdRvWHnm+wSGg6GA0rcpX
-	 /vYzZ8uANKDR7DFd9niYx2Bp3mi6sYxJxIEv5JTTqnOnvZrUNK8h/zrI70xGKYgZX9
-	 czjP/12hSW2jQWXeSt7VcQ7FDfhIeAuSZU7D/bSaA0E1iJUaCqEjAp00rnAqtLzpwX
-	 cM/6tL3S5tn7g==
-Subject:
- Re: [PATCH] net: phy: qt2025: request firmware before starting the MCU
-From: netdev-bot+sashiko@kernel.org
-To: poilandgginchi@gmail.com
-Cc: fujita.tomonori@gmail.com, tmgross@umich.edu, andrew@lunn.ch,
- hkallweit1@gmail.com, linux@armlinux.org.uk, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ojeda@kernel.org,
- boqun@kernel.org, gary@garyguo.net, bjorn3_gh@protonmail.com,
- lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com,
- dakr@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
- acourbot@nvidia.com, work@onurozkan.dev, nathan@kernel.org,
- ndesaulniers@google.com, morbo@google.com, justinstitt@google.com,
- netdev@vger.kernel.org, rust-for-linux@vger.kernel.org, llvm@lists.linux.dev,
- stable@vger.kernel.org
-Date: Mon, 21 Dec 2026 09:25:04 +0000
-Message-ID: <179784510467.3147.4588076351053127118@kernel.org>
-In-Reply-To: <20261217-batch4-work-v1-1-c79d6dcf4262@gmail.com>
-References: <20261217-batch4-work-v1-1-c79d6dcf4262@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GihsXLT+
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=0bA+bu1MiRK3SIBU4JTYEvlpQBc/c1vOOHM5mjU6o6s=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797845143; v=1; x=1798449943;
+ b=GihsXLT+Q9s/waC2ndbfzLBgIZ9mhMaQaBFuv900xmL6nMRWpAppgMKprvcVqs6skVnkn7O4
+ yXSyde4KoHSyOPpofSZhIccOvOQ2TBnzdOMKfHs5LZJN34HzJsU0PJhwFgYSXA2OjYwDt3QOLpA
+ KitGJDxvgR9Fnm0tZFDh3arI=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8b4375e97a990668;
+	Mon, 21 Dec 2026 09:25:41 +0000
+X-Mizu-Trace-ID: 8b4375e97a990668
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <d0d78105-7e00-4901-ac42-c303de33403e@linux.dev>
+Date: Mon, 21 Dec 2026 17:25:16 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,118 +58,120 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Betterbird (macOS/Intel)
+Subject: Re: [RFC PATCH bpf-next v3 0/6] memcg_ext: dynamic memory.low
+ protection requests
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
+ JP Kobryn <jp.kobryn@linux.dev>, Andrew Morton <akpm@linux-foundation.org>,
+ Shuah Khan <shuah@kernel.org>, davem@davemloft.net,
+ Jakub Kicinski <kuba@kernel.org>, Jesper Dangaard Brouer <hawk@kernel.org>,
+ Stanislav Fomichev <sdf@fomichev.me>, KP Singh <kpsingh@kernel.org>,
+ Tao Chen <chen.dylane@linux.dev>, Mykyta Yatsenko <yatsenko@meta.com>,
+ Leon Hwang <leon.hwang@linux.dev>,
+ Anton Protopopov <a.s.protopopov@gmail.com>, Amery Hung
+ <ameryhung@gmail.com>, Tobias Klauser <tklauser@distanz.ch>,
+ Eyal Birger <eyal.birger@gmail.com>, Rong Tao <rongtao@cestc.cn>,
+ Hao Luo <haoluo@google.com>, Peter Zijlstra <peterz@infradead.org>,
+ Miguel Ojeda <ojeda@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
+ Kees Cook <kees@kernel.org>, Tejun Heo <tj@kernel.org>,
+ Jeff Xu <jeffxu@chromium.org>, mkoutny@suse.com,
+ Jan Hendrik Farr <kernel@jfarr.cc>, Christian Brauner <brauner@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Brian Gerst <brgerst@gmail.com>,
+ Masahiro Yamada <masahiroy@kernel.org>, Willem de Bruijn
+ <willemb@google.com>, Jason Xing <kerneljasonxing@gmail.com>,
+ Paul Chaignon <paul.chaignon@gmail.com>, Lance Yang <lance.yang@linux.dev>,
+ Jiayuan Chen <jiayuan.chen@linux.dev>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Barry Song <baohua@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ linux-kernel@vger.kernel.org, bpf@vger.kernel.org, cgroups@vger.kernel.org,
+ linux-mm@kvack.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
+Cc: Hui Zhu <zhuhui@kylinos.cn>
+References: <cover.1797488932.git.zhuhui@kylinos.cn>
+ <DNOI61CZNXJK.1TEZ3CBC97RYO@gmail.com>
+Content-Language: en-US
+From: Hui Zhu <hui.zhu@linux.dev>
+In-Reply-To: <DNOI61CZNXJK.1TEZ3CBC97RYO@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+2026/12/19 14:41, Alexei Starovoitov:
+> On Thu, Dec 17, 2026 at 02:55 PM Hui Zhu <hui.zhu@linux.dev> wrote:
+>> arm that claims something userspace cannot do.  The workload places a
+>> victim A (32M file re-read on a 500ms pace, hooks attached), a filler B
+>> (112M of file cache rewritten continuously) and a one-shot 64M anon burst
+>> C under T (memory.max=160M, memory.low=64M, swap off); the metric is A's
+>> pgsteal over a 30s window.  On QEMU 8 GiB, no swap, psi=1, kernel
+> No. This workload doesn't need bpf or an agent. One write is enough:
+>
+>    echo max > T/A/memory.low
+>
+> Then reclaim skips A as long as B has pages to reclaim:
+>
+>    shrink_node_memcgs(T)
+>      mem_cgroup_calculate_protection(T, A)   elow = max
+>      mem_cgroup_below_low(T, A)              elow >= usage, skip A
+>
+> The prog gets the same skip, but only after A loses pages.
+> That wait can help only B and C. The cover shows no gain for them.
+>
+> Tejun asked for a realistic case that user space can't handle:
+> https://lore.kernel.org/all/5572f45165fa3ec7d16e1d17eb2c3fb6@kernel.org/
+> Pls don't respin without a workload where the prog beats a static
+> memory.low.
+>
+>> Patches 1-3 are Shakeel Butt's base [3], included so the series stands
+>> alone.  Patch 4 adds a prog_tests harness for the lock-holder sample.
+> Shakeel's newer RFC removes the call that high_policy() defers:
+> https://lore.kernel.org/all/20261122024737.2741569-7-shakeel.butt@linux.dev/
+> Then patch 2 has nothing to hook.
+>
+> pw-bot: cr
+Hi Alexei,
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+You are right about the workload. Let me say what the measurement was
+trying to answer, and where it falls short.
 
-- [Medium] The patch is incomplete: other probe() failures still leave
-  the micro-controller running.
-- [Low] The patch has Fixes: and Cc: stable tags, but the commit message
-  never says what goes wrong for a user when the 8051 keeps running…
+It answered the question Tejun narrowed to in [1]: "what's left is how
+quickly and how often the protection gets adjusted." The three arms - U
+(a userspace agent writing memory.low), B1 (a bpf_wq poller), B2 (the
+in-hook decision) - run the same policy on the same evidence and differ
+only in where the decision runs, to isolate deciding at the collection
+point from merely running in the kernel. On that narrow question the data
+holds: B2 decides within the pass that steals the working set, the
+out-of-band arms decide after it.
 
---
+But that is only one point, and I leaned on it too hard. The measurement
+assumed dynamic adjustment is needed and never showed it in the workload.
+A's working set is constant, so one static write to memory.low protects it
+with zero loss - better than any arm. Beating a dynamic agent does not
+justify the hook when a static knob beats them all.
 
-net: phy: qt2025: request firmware before starting the MCU
+The next version will cover both points in a workload whose protection
+need changes over time (idle/active phases):
+   - the program beats a static memory.low: a fixed value over-protects the
+     idle phase and starves the siblings, or under-protects the active one;
+   - the program beats a userspace agent: the collection-point decision
+     tracks the changing need faster than out-of-band polling.
+Only the second was measured here; the first is the premise I skipped. I
+will not respin until that workload is in place.
 
-This moves the firmware request and the size check in the QT2025 probe()
-ahead of the MDIO register sequence. With this change, a missing image or
-an image larger than 24 KiB makes probe fail before the 8051 is released
-from reset.
+Thanks for the pointer to Shakeel's newer series [2]; I will rebase onto
+it.
 
-> probe() starts the 8051 boot ROM before requesting and checking the
-> firmware image. A missing image or an image larger than the 24 KiB program
-> memory therefore leaves the micro-controller running after probe fails.
+Best,
+Hui
 
-[Severity: Low]
-This isn't a bug, but the commit carries Fixes: and Cc: stable tags. The
-message doesn't say what a user sees when the 8051 keeps running after a
-failed probe.
+[1] https://lore.kernel.org/all/5572f45165fa3ec7d16e1d17eb2c3fb6@kernel.org/
+[2] 
+https://lore.kernel.org/all/20261122024737.2741569-7-shakeel.butt@linux.dev/ 
 
-Doesn't the next bind clear that state anyway? probe() always holds the
-micro-controller in reset before it configures anything else:
-
-        dev.write(C45::new(Mmd::PMAPMD, 0xc300), 0x0000)?;
-
-Also, phy_probe() re-asserts the optional PHY reset GPIO when drv->probe
-fails.
-
-Could the commit message describe the concrete impact, such as link
-behaviour, bus traffic, power use, or a failure on re-probe? If there is no
-such impact, should the stable tag be dropped?
-
-> diff --git a/drivers/net/phy/qt2025.rs b/drivers/net/phy/qt2025.rs
-> index 470d89a0ac006..8bee36c31f873 100644
-> --- a/drivers/net/phy/qt2025.rs
-> +++ b/drivers/net/phy/qt2025.rs
-
-[ ... ]
-
-> @@ -70,11 +78,6 @@ fn probe(dev: &mut phy::Device) -> Result<()> {
->          // The micro-controller will start running from the boot ROM.
->          dev.write(C45::new(Mmd::PCS, 0xe854), 0x00c0)?;
->  
-> -        let fw = Firmware::request(c"qt2025-2.0.3.3.fw", dev.as_ref())?;
-> -        if fw.data().len() > SZ_16K + SZ_8K {
-> -            return Err(code::EFBIG);
-> -        }
-> -
->          // The 24kB of program memory space is accessible by MDIO.
->          // The first 16kB of memory is located in the address range 3.8000h - 3.BFFFh.
->          // The next 8kB of memory is located at 4.8000h - 4.9FFFh.
-
-[Severity: Medium]
-This covers the missing-image and too-large-image cases. Can probe() still
-fail and leave the micro-controller running?
-
-MICRO_RESETN is released (PMAPMD 0xc300 = 0x0002) and the boot ROM is
-started just above. Every failure after that point returns through ? and
-never writes PMAPMD 0xc300 = 0x0000 again. The rest of probe() looks like
-this:
-
-        for (src_idx, val) in fw.data().iter().enumerate() {
-            ...
-            dev.write(C45::new(dst_mmd, 0x8000 + dst_offset), (*val).into())?;
-            ...
-        }
-        // The micro-controller will start running from SRAM.
-        dev.write(C45::new(Mmd::PCS, 0xe854), 0x0040)?;
-
-        read_poll_timeout(
-            || dev.read(C45::new(Mmd::PCS, 0xd7fd)),
-            |val| *val != 0x00 && *val != 0x10,
-            Delta::from_millis(50),
-            Delta::from_secs(3),
-        )?;
-
-If an MDIO write fails in the download loop or in the SRAM-start write, the
-8051 keeps running from its boot ROM with program SRAM only partly written.
-
-If read_poll_timeout() times out on PCS 0xd7fd, probe returns -ETIMEDOUT
-while the 8051 runs a freshly loaded but unverified SRAM image. The size
-check only enforces an upper bound, so a truncated or corrupt image gets
-through it and can reach this path.
-
-When drv->probe fails, phy_probe() in drivers/net/phy/phy_device.c only
-does this:
-
-out_reset:
-	/* Re-assert the reset signal on error */
-	phy_device_reset(phydev, 1);
-
-QT2025 has no remove callback either. On boards without a PHY reset GPIO,
-nothing stops the MCU.
-
-The commit message names "leaves the micro-controller running after probe
-fails" as the defect. Would it make sense to also add a common error path
-that asserts MICRO_RESETN on any failure after it is released?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-batch4-work-v1-1-c79d6dcf4262%40gmail.com
