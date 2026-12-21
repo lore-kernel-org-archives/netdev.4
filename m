@@ -1,62 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873922;
-	b=LjOHqr+u+E127BFq8AV9aoUlPEe7O6lLIHFgEGdboLBgq1iF7dczQqKlbhj7HrJqy2t1
-	 GB+7PWC9yQjYzeB0AucBkz6c9hdZKArKXtgh//Dbx1L+I45tIokEzc37+LtwzeaB7uC4/
-	 QzmU5AXJFfHRHlPRGSSGTIqZuFZeUeR1IDYYs9MoiTEk3pcgU63Z7XVQ/rSlvXYBS7gWG
-	 y4zGgTwkycu1gJ1zgb23tQSJNOZKpZdBHT4omTCHMBrjhzC0a5Z8RNK0Tc7+HHVDWVYXQ
-	 6cpCfIZUHCKwlna/0P9Qim2XyodlvQG/sNEVYkE8c8uyaQP1JgDDAZ39wBb+sAGx1RA==
+	t=1797873940;
+	b=wYf8bfC6pWUrvYHNgnvSLJoW65g4NpJu84rxjXSXNPpq25e3XrmsVMcKIRRADgbLIkoA
+	 TwQBNhGxKsk3kSIn3Y+hyG5LUfueDi6rMex0xilzYYrTYr6pG2JIWQSaB8ujds6V2Lx5z
+	 7IPOsoSqkGYH3ZTWkCBo8nrbe6rUEiTGN0yNByqGD0umV+SWBHEhGYx9kP9mDIaQCwJap
+	 TPonl7AX1cLEKY1dx4UvA6bBoZJ4qc6nyHA13NO6+YiAmWjhBeG5sBKTTfTMfjyBDnf7B
+	 F3Fnax867TB7vTrj5GE3iXUlHsp66myuXVzTWKOxD1hAh6qO5lrDVrcgorcxMXPMuTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873940;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=NuFCZ/xMe47HhdojvAArDwfBUuNgGbTtLD76+8gwjSE=;
-	b=EXM40FZ2x4G/OzGmQ/XTYRY9KS3fnKh3vnA9pruNXIXuY16bHDu/d6G4FiCME5aR5qI0
-	 ebWoilSAqqE2rWCF8Hxcwm0fFadJCkhouhOZpec5oYfukvyouVjbi8LeGf/6R4/gEHKiU
-	 51mN4HjkKygP3Y8Lxj4ZohkJa48epaF5316jIww6gsc5edArvU4K/Eshm4MLD1TIB3n22
-	 JVg0VllxMMLWHqkL0tL4wbsK8Ie3WyXBavoRNFdSqb7yhTt0ZpSEI/R9ftndEeU+yDABs
-	 dGJ5PfC0PknyCiVg5fj3THd+2eGMC/IQRIMAOXILHdWffvkkh8iqpU8XniOpwytJtYA==
+	bh=6ycKSJIvFb93Sm+Z8FmjHDSVxFc5vB7blAy585Z1WYE=;
+	b=CJBPvK8AJVrLb/ljK2LvjkPTCMnbPbHpivqasK2CQTZYT9eH+fJjhaDr2xMlkfsiDCMq
+	 HZhmchd6/qZ6YwwFZWIzuun9nZeFEnKzIJ0tkC8+B02VFE7ot8WVWXBFVHlooSLXrb+8R
+	 zv4Rg2sPlhwqCyzHmWkyNohsiXNjfwAN4pOf4ULNmM7iJRTzMRZJOqU3V4+1fTnW7fQnJ
+	 pdkI/T5k+QVsCLtxMFL1hNTHvzekuWjcbYV1CaHQWXDbZH8axvzr9q47hEKSfgYJVT9Fo
+	 7otchSVXim+dhwtob/YZG+VTq5M3J+/HpVtTE9YyuivFs5CFGDptJT0pyESjSWING8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKGBLjOs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lp7BzdwO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A0FB60895CD;
-	Mon, 21 Dec 2026 17:25:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7361A608A8C3;
+	Mon, 21 Dec 2026 17:25:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKGBLjOs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A873C1F000E4;
-	Mon, 21 Dec 2026 17:25:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lp7BzdwO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FC131F000D9;
+	Mon, 21 Dec 2026 17:25:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873922;
-	bh=NuFCZ/xMe47HhdojvAArDwfBUuNgGbTtLD76+8gwjSE=;
+	s=k20260515; t=1797873940;
+	bh=6ycKSJIvFb93Sm+Z8FmjHDSVxFc5vB7blAy585Z1WYE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IKGBLjOsFKZqjAm3o1u6AMd20gxLKm1qRjKk9COJv7lBjCGFeesQ+JhiElDA43DjT
-	 RT1bdCTHwg8aCVhBpv6p0OZpE6bBnnTmzJ9KeTiH5yTWEqhKM5LMLxDZMbjeZvAUEB
-	 glsu9+Jc/IAQGVj7/VvoNguYl0GadDQNK8mRUD5cDKUHhM/lZHpVSANbpMRC/7hLR1
-	 WRb+fGiNPGTHt6X1maYrUTc3p1IZuRe+D1gNlfk/O12NGXRDXLGqic+ELwQVBcK/K1
-	 5SNDLJ1wmMsqFxAMZVlgxEFPaqbUfDbyZv3dgiW5Kj1k074/neb8EiWum+TKObTp1P
-	 sAtT1PxWOvOBA==
+	b=lp7BzdwOav9nJjN4vOkSfMs2EEAzkhYL7fv0U/0Fq+qXQvmrgLYo3+9MZN0/dsWIo
+	 x9UlmLztqJNXYYqw8qo+Y5qGrL2M9FRO0w46qlS735N5TiQajBYxSP1egPcXjwy/3F
+	 w2c4i93FWZhuh469MXdhN/2aTl6hjr1hB7f3eEedTI/uxzy91yVC8NnUbYs18QRlRR
+	 jYJmMwsyl9zNuTN0hm6XgOUiYZIpIMunfHBt4u1RsmQac6zVjFQWI7G8acR/BVebCy
+	 l1deW7jqOUKNLfgne7isS4qc/UHXwII5c6jqeyKM0/3d10AkMJZrCm0a9tEQI8b8ih
+	 XEltuD3VA4oPw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yongzhao Chen <yongzhao.derek@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
+Cc: Hangbin Liu <liuhangbin@kylinos.cn>,
+	Fernando Fernandez Mancera <fmancera@suse.de>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	f.fainelli@gmail.com,
-	olteanv@gmail.com,
+	mathew.j.martineau@linux.intel.com,
+	matthieu.baerts@tessares.net,
 	davem@davemloft.net,
 	edumazet@google.com,
 	pabeni@redhat.com,
+	shuah@kernel.org,
 	netdev@vger.kernel.org,
+	mptcp@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: dsa: qca8k: fail mgmt Ethernet MDIO access on busy wait errors
-Date: Mon, 21 Dec 2026 11:55:05 -0500
-Message-ID: <20261221171316.1184659-390-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] selftests: net: update netfilter netlink config
+Date: Mon, 21 Dec 2026 11:55:14 -0500
+Message-ID: <20261221171316.1184659-399-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,351 +80,295 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yongzhao Chen <yongzhao.derek@gmail.com>
+From: Hangbin Liu <liuhangbin@kylinos.cn>
 
-[ Upstream commit fe0811dd1a33f4b50d7107220334a1eb783bbe6b ]
+[ Upstream commit c2437bf72a371a6b4d4442c3e946187eafae09fc ]
 
-qca8k_phy_eth_command() polls MASTER_CTRL over management Ethernet until
-BUSY clears, but only bails out when the poll timed out and the last
-poll request also failed. If every request succeeds while BUSY stays
-set, the -ETIMEDOUT is dropped. A read then returns MASTER_CTRL data
-from a transaction that has not completed, and
-qca8k_internal_mdio_read() does not fall back to the MDIO bus.
+Since commit d4349ba9872d ("netfilter: allow nfnetlink built-in only"),
+NETFILTER_NETLINK was changed to a bool. Use 'y' instead of 'm'.
+Otherwise the build emits:
 
-A failed poll request does not stop the loop either.
-qca8k_phy_eth_busy_wait() leaves the value unchanged on failure, so the
-BUSY test then uses the previous value, or an uninitialized one if the
-first request fails.
+  .config:5688:warning: symbol value 'm' invalid for NETFILTER_NETLINK
 
-Stop polling when a request fails and return the poll error or timeout.
-The poll-error path also leaked read_skb, which is only consumed when the
-read request is sent; free it on this path.
-
-The Sashiko review of v1 identified the dropped timeout. A userspace
-model of the driver's functions reproduces it and the poll-error path
-with scripted BUSY responses and failed poll requests; these cases pass
-after this change.
-
-The polling loop comes from commit 2cd548566384 ("net: dsa: qca8k: add
-support for phy read/write with mgmt Ethernet").
-
-Signed-off-by: Yongzhao Chen <yongzhao.derek@gmail.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Link: https://patch.msgid.link/20261003172405.342-4-yongzhao.derek@gmail.com
+Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Reviewed-by: Fernando Fernandez Mancera <fmancera@suse.de>
+Acked-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20260917-selftest_config-v1-1-bf25ccbfb18e@kylinos.cn
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `fe0811dd1a33f` to the checked-out **Linux v7.3.6** tree. Its
-QCA8K driver can return a PHY register value after the transaction timed
-out, suppressing the existing MDIO fallback. A separate error exit leaks
-the preallocated read packet. The patch fixes both defects, applies
-without edits, and builds for arm64 with `W=1`. The affected path has
-reported model-test coverage. Hardware failure frequency remains
-unverified.
+**Backport `c2437bf72a37` to the checked-out v7.3.6 tree.** Both the
+MPTCP and netfilter selftest fragments request `m` for a boolean symbol.
+I reproduced the warning with each fragment and verified that it stops
+`olddefconfig` when `KCONFIG_WERROR=1`. The two-line fix made both
+strict builds pass. For each suite, the ordinary build produced a byte-
+identical `.config` before and after the fix.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `net: dsa: qca8k`. Action `fail`. The intent
-is to fail a management-Ethernet PHY access when polling fails or the
-switch stays busy. |
-| 1.2 Tags | `Signed-off-by: Yongzhao Chen <yongzhao.derek@gmail.com>` ·
-`Reviewed-by: Andrew Lunn <andrew@lunn.ch>` · `Link:` to the [v3 submiss
-ion](https://patch.msgid.link/20261003172405.342-4-
-yongzhao.derek@gmail.com) · `Signed-off-by: Jakub Kicinski
-<kuba@kernel.org>`. These are the complete committed trailers. |
-| 1.3 Body | The author identifies three defects. A successful poll
-request can report BUSY until the deadline, a failed request leaves its
-output untouched, and the poll-error exit loses `read_skb`. The message
-reports userspace model tests and identifies the introducing commit. It
-gives no affected release number, crash trace, or field report. |
-| 1.4 Hidden fix | The subject describes error propagation. The
-additional memory-leak fix is explicit in the body and independently
-visible in the packet ownership paths. |
+- **1.1 Record:** Subsystem `selftests: net`. Action `update`. The patch
+  corrects the requested value of `CONFIG_NETFILTER_NETLINK` in two
+  networking selftest configurations.
+- **1.2 Record:** The committed trailers are listed below. The commit
+  has no `Fixes`, `Reported-by`, `Tested-by`, or stable `Cc` trailer.
 
-### Phase 2 — Diff analysis
+  | Trailer | Value |
+  |---|---|
+  | `Signed-off-by` | Hangbin Liu `<liuhangbin@kylinos.cn>` |
+  | `Reviewed-by` | Fernando Fernandez Mancera `<fmancera@suse.de>` |
+  | `Acked-by` | Pablo Neira Ayuso `<pablo@netfilter.org>` |
+  | `Acked-by` | Matthieu Baerts (NGI0) `<matttbe@kernel.org>` |
+  | `Link` | [Original submission](https://patch.msgid.link/20260917-
+  selftest_config-v1-1-bf25ccbfb18e@kylinos.cn) |
+  | `Signed-off-by` | Jakub Kicinski `<kuba@kernel.org>` |
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `qca8k_phy_eth_command()`, one file, **5
-insertions and 2 deletions**. [Local driver](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:725) |
-| 2.2 Before and after | Previously, successful polls that kept
-returning BUSY produced `ret = -ETIMEDOUT` and `ret1 = 0`. The `ret < 0
-&& ret1 < 0` check fell through. On a read, the subsequent register
-fetch could overwrite the timeout and return its low 16 bits. The patch
-preserves the timeout. A negative helper result now stops the poll
-immediately and becomes the returned error. |
-| 2.3 Mechanism | `qca8k_phy_eth_busy_wait()` writes `*val` only on
-success. The new short-circuit condition checks `ret1 < 0` before
-inspecting `val`, covering both an uninitialized first sample and a
-stale later sample. The helper transmits an `skb_copy()` of `read_skb`.
-The original still belongs to the caller on poll failure, so the new
-`kfree_skb()` balances its allocation. [Poll helper](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:587) |
-| 2.4 Quality and risk | A successful poll with BUSY clear takes the
-existing completion path. Both failure cases go through the existing
-controller-clear and mutex-release path. The new free occurs before the
-original packet can be transmitted. Regression risk is low. [Cleanup
-path](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:735) |
+- **1.3 Record:** The author reports `symbol value 'm' invalid for
+  NETFILTER_NETLINK` and identifies `d4349ba9872d` as the change that
+  made the symbol boolean. The message gives the diagnostic and its
+  cause without naming a release or reporting a runtime failure.
+- **1.4 Record:** The subject says “update,” but the body describes a
+  reproducible configuration defect. The strict-build failure gives it a
+  concrete consequence beyond the warning.
+
+### Phase 2 — Diff
+
+- **2.1 Record:** The patch changes one assignment in each of two files,
+  totaling **+2/−2**. It modifies no functions. [MPTCP
+  fragment](/home/sasha/linux-
+  cve/tools/testing/selftests/net/mptcp/config:21) · [Netfilter
+  fragment](/home/sasha/linux-
+  cve/tools/testing/selftests/net/netfilter/config:47)
+- **2.2 Record:** The MPTCP hunk changes `CONFIG_NETFILTER_NETLINK=m` to
+  `y`. The netfilter hunk makes the same substitution and leaves the
+  separately defined `CONFIG_NETFILTER_NETLINK_QUEUE=m` intact. Both
+  changes affect kernel configuration for selftests.
+- **2.3 Record:** This is a Kconfig type mismatch. `NETFILTER_NETLINK`
+  is a promptless `bool`. Kconfig rejects the input `m` and accepts `y`.
+  Both fragments request `NF_TABLES=m`, and `NF_TABLES` selects
+  `NETFILTER_NETLINK`. [Symbol definition](/home/sasha/linux-
+  cve/net/netfilter/Kconfig:24) · [Selector](/home/sasha/linux-
+  cve/net/netfilter/Kconfig:455) · [Value parser](/home/sasha/linux-
+  cve/scripts/kconfig/confdata.c:309)
+- **2.4 Record:** The fix is surgical and its regression risk is very
+  low. Both suites resolved to `CONFIG_NETFILTER_NETLINK=y` before and
+  after the change in the ordinary configuration tests. The entire
+  resulting config matched for each suite.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | All nine lines around the original poll and error check
-trace to `2cd548566384`, in the former `drivers/net/dsa/qca8k.c`.
-Ancestry checks place its first mainline release in **v5.18**. It is an
-ancestor of local `HEAD`. |
-| 3.2 Origin | There is no `Fixes:` trailer. I followed the SHA in the
-body. Its diff introduced management-Ethernet PHY access with this exact
-poll condition and error exit. Later locking fixes `526c8ee04bdb` and
-`078e0d596f7b` left those lines intact. |
-| 3.3 Related history | This was patch 3 of 3. `d11306ac2689` addresses
-lower-level MDIO error propagation. `2fc23f832e30` addresses controller
-cleanup after failed page selection. Their diffs touch different
-functions. |
-| 3.4 Author and reviewers | The author search found Yongzhao Chen’s
-three related QCA driver commits. `MAINTAINERS` lists Christian Marangi
-for QCA8K and reviewer Andrew Lunn for DSA and the Ethernet PHY library.
-[QCA8K entry](/home/sasha/linux-cve/MAINTAINERS:22337) · [DSA
-entry](/home/sasha/linux-cve/MAINTAINERS:18962) |
-| 3.5 Prerequisites | Neither sibling commit is an ancestor of local
-`HEAD`. The candidate uses the existing poll macro, packet, cleanup
-label, and fallback. Applying and building it alone verified that
-neither sibling is a prerequisite. |
+- **3.1 Record:** Blame attributes the MPTCP assignment to
+  `8d014eaa9254` and the assignment at the current netfilter path to
+  `3f189349e52a`. Those assignments became invalid with Pablo Neira
+  Ayuso’s `d4349ba9872d`. Ancestry checks place the type change in the
+  v7.2 development cycle, present by v7.2-rc1, and confirm it is an
+  ancestor of this checkout.
+- **3.2 Record:** The commit body identifies the introducing SHA, and
+  the original mailing-list submission explicitly tagged it `Fixes`. Its
+  diff changed `tristate` to `bool` and moved `nfnetlink.o` into the
+  netfilter build object. The intervening local history contains no
+  correction to these two assignments.
+- **3.3 Record:** Recent fragment history includes config sorting
+  (`2aa74c625897`) and an nft offload test (`5394aa0bb00d`). Neither is
+  a missing prerequisite. Both local fragment blobs exactly match the
+  candidate’s parent.
+- **3.4 Record:** Hangbin Liu is a recurring networking selftest
+  contributor. Path-limited author history includes an earlier MPTCP
+  config change (`b83d98c1db29`) and an rtnetlink test fix
+  (`3047957cc686`).
+- **3.5 Record:** The built-in-only conversion is the relevant
+  prerequisite and is present locally. The candidate applies standalone.
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID to
-**v3 3/3**. The fix first appeared in v2 following Sashiko’s review of
-v1. The added and removed code is identical in v2 and v3. On v2 patch 1,
-Andrew Lunn asked whether anyone had reported actual MDIO errors and
-requested `net-next` if none were known. Chen confirmed he knew of none.
-Lunn subsequently reviewed v3 patch 3. This is a reason to temper the
-urgency estimate. [Review request](https://lore.kernel.org/netdev/128751
-33-1659-4507-a007-c3cfa425ec76@lunn.ch/) · [Author’s reply](https://lore
-.kernel.org/netdev/20260930212323.1031-1-yongzhao.derek@gmail.com/) ·
-[Patch 3 review](https://lore.kernel.org/netdev/acbcea38-30e5-4aba-908a-
-7ff986bc4da0@lunn.ch/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that Christian Marangi, Andrew
-Lunn, Vladimir Oltean, Jakub Kicinski, other networking maintainers,
-`netdev`, and `linux-kernel` received the patch. Lunn supplied the
-committed review. |
-| 4.3 Report and testing | Sashiko identified the dropped timeout by
-code review. The author reports seven remaining failing model cases
-after patch 2 and zero after patch 3. The reported router connectivity
-test used PHYs on the SoC MDIO bus and lacked CPU port 0, so it did not
-exercise the affected path. No affected-user count was established.
-[Original finding](https://lore.kernel.org/netdev/179054715863.3145.1017
-9961093285192493@kernel.org/) · [Test report](https://lore.kernel.org/ne
-tdev/20261003172405.342-1-yongzhao.derek@gmail.com/) |
-| 4.4 Series | The v3 cover letter and all three diffs confirm the split
-described in Phase 3. Patch 3 independently restores the Ethernet-to-
-MDIO fallback decision. [Series cover letter](https://lore.kernel.org/ne
-tdev/20261003172405.342-1-yongzhao.derek@gmail.com/) |
-| 4.5 Stable discussion | Stable-archive searches by subject phrase and
-SHA found no candidate-specific discussion. Searching the helper name
-found an older `skb_copy()` allocation check. The retrieved reviews
-contained no explicit stable nomination or patch-3 NAK. |
+- **4.1 Record:** `b4 dig` matched the exact patch ID and found one
+  revision, v1. The six-message thread contains Fernando’s review,
+  Pablo’s and Matthieu’s acknowledgments, and an MPTCP CI report listing
+  successful KVM and performance checks. I found no objection, requested
+  revision, or explicit stable nomination in the thread. [Review thread]
+  (https://lore.kernel.org/netdev/20260917-selftest_config-v1-1-
+  bf25ccbfb18e@kylinos.cn/) · [CI report](https://lore.kernel.org/mptcp/
+  520d28e7-3efb-b479-86b8-6641379aa790@gmail.com/)
+- **4.2 Record:** Original recipients included the netfilter and MPTCP
+  maintainers, networking maintainers, and the `netdev`, `netfilter-
+  devel`, `mptcp`, and `linux-kselftest` lists. Local `MAINTAINERS`
+  confirms Pablo’s netfilter role and Matthieu’s MPTCP role.
+- **4.3 Record:** The linked submission contains the author’s build
+  diagnostic. I found no separate report establishing how many builders
+  encountered it.
+- **4.4 Record:** The author submitted both edits together because they
+  correct the same issue. The revision and thread searches identified a
+  single patch without companion changes.
+- **4.5 Record:** I found no stable-specific discussion. Direct stable-
+  archive queries returned HTTP 403/404, so the broader stable-list
+  history remains unverified and carries no weight in the verdict.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `qca8k_phy_eth_command()` is the sole modified
-function. |
-| 5.2 Callers | Its two direct callers are `qca8k_internal_mdio_read()`
-and `qca8k_internal_mdio_write()`. The driver registers them as internal
-MII bus callbacks, directly or through legacy port-mapping wrappers.
-These operations take mutexes and wait for completions in sleepable
-context. [Callbacks and registration](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:898) |
-| 5.3 Callees | The key operations are `read_poll_timeout()`,
-`qca8k_phy_eth_busy_wait()`, `skb_copy()`, `dev_queue_xmit()`, and
-`wait_for_completion_timeout()`. The poll macro returns zero when its
-condition becomes true, including when a helper error satisfies the new
-condition. This is why assigning `ret = ret1` is necessary. [Poll
-implementation](/home/sasha/linux-cve/include/linux/iopoll.h:34) |
-| 5.4 Reachability | QCA8337 link-status processing calls
-`genphy_read_status()`, which reads PHY registers through the registered
-bus. A second verified path is a DSA port’s `SIOCGMIIREG` request
-through phylink and `mdiobus_read()`. That ioctl requires
-`CAP_NET_ADMIN` in the network namespace. [QCA8337 status
-reader](/home/sasha/linux-cve/drivers/net/phy/qcom/qca83xx.c:95) ·
-[Phylink ioctl](/home/sasha/linux-cve/drivers/net/phy/phylink.c:3541) ·
-[Permission check](/home/sasha/linux-cve/net/core/dev_ioctl.c:756) |
-| 5.5 Similar pattern | The local direct-MDIO sibling
-`qca8k_mdio_busy_wait()` also checks BUSY separately from the accessor
-result. Its accessor clears the output on error. Series patch 1
-addresses that distinct defect. If the fallback read itself fails, this
-checkout’s wrapper can still return `0xffff`. Patch 3 repairs the
-decision to attempt fallback. [Sibling poll](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:794) · [Local
-fallback](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:912) |
+- **5.1 Record:** Both changed files are declarative config fragments.
+  There are no modified functions.
+- **5.2 Record:** The build-time consumer is the selftest configuration
+  merge. `make kselftest-merge` discovers fragments, invokes
+  `merge_config.sh -y -m`, and runs `olddefconfig`. Its `-y` option can
+  preserve a pre-existing `y`, so the warning depends on `m` reaching
+  Kconfig. [Make target](/home/sasha/linux-cve/Makefile:1645)
+- **5.3 Record:** In `olddefconfig`, `conf_read()` calls
+  `conf_read_simple()`, which passes the assignment to
+  `conf_set_sym_val()`. The boolean case warns on `m`. `conf_errors()`
+  makes the warning fatal when `KCONFIG_WERROR` is set.
+  [Parser](/home/sasha/linux-cve/scripts/kconfig/confdata.c:309) ·
+  [Error handling](/home/sasha/linux-cve/scripts/kconfig/conf.c:805)
+- **5.4 Record:** A user can reach this path by configuring a kernel in
+  a writable build directory. I reproduced it as UID 1000. No boot,
+  packet traffic, or timing condition was required.
+- **5.5 Record:** Across the checked-out selftest tree, these were the
+  only two explicit `CONFIG_NETFILTER_NETLINK=m` assignments. The BPF
+  selftest fragment already requests `y`. [BPF
+  fragment](/home/sasha/linux-
+  cve/tools/testing/selftests/bpf/config:111)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The Makefile agrees. The original condition and leak are
-present at lines 725–733. [Local source](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:725) |
-| 6.2 Application | `git apply --check --index --verbose` succeeded with
-a five-line offset. I applied only this candidate to a temporary copy of
-`HEAD` and built both `qca8k-8xxx.o` and the composite `qca8k.o` for
-arm64 with `W=1`. Both succeeded. |
-| 6.3 Other fixes | Local commit `87355b7c3da9` makes the poll helper
-return `-ENOMEM` when `skb_copy()` fails. The caller still mishandles
-that result. Local history and direct inspection found no equivalent
-repair. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138e`. Its Kconfig declares the boolean and both local
+  fragments contain the stale value.
+- **6.2 Record:** `git apply --check --verbose` passed for both files.
+  The matching parent blobs confirm that no context adjustment is
+  needed.
+- **6.3 Record:** The path-limited history search found no equivalent
+  correction, and the before-patch test reproduced the defect on this
+  tree.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL**, specific to the Qualcomm Atheros
-QCA8K DSA switch driver. It affects PHY management on qualifying switch
-configurations. |
-| 7.2 Activity | The last 20 local QCA directory commits include LED,
-fixed-link, and phylink work. The driver is maintained, while blame
-dates this particular error check to 2022. |
+- **7.1 Record:** **IMPORTANT** — networking selftest build
+  infrastructure for MPTCP and netfilter. The patch’s scope is limited
+  to the configurations used to test those subsystems.
+- **7.2 Record:** Networking selftests are actively maintained. The last
+  20 local subsystem commits include changes to MPTCP tests and a
+  netfilter zone-subtest fix.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | The affected configuration requires
-`CONFIG_NET_DSA_QCA8K`, internal PHY access, and an operational
-management-Ethernet conduit on CPU port 0. The in-tree RB3011 device
-tree provides a concrete QCA8337 topology with CPU port 0 and internal
-user ports. [Conduit selection](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:1763) · [RB3011 device
-tree](/home/sasha/linux-cve/arch/arm/boot/dts/qcom/qcom-
-ipq8064-rb3011.dts:66) |
-| 8.2 Trigger | The initial command must be acknowledged. The failure
-then requires either BUSY to persist through the deadline or an
-individual poll request to fail. Kernel link management can reach the
-path during ordinary operation. The verified userspace register ioctl is
-privileged. Field frequency and deliberate unprivileged triggering are
-unverified. |
-| 8.3 Severity | **MEDIUM.** The driver can present unconfirmed data as
-a successful PHY read, including to link-status processing. The old
-combined-error exit also loses one allocated skb each time it is taken.
-The evidence establishes a correctness and resource-ownership defect. It
-does not establish a crash, outage, or security impact. |
-| 8.4 Trade-off | **Moderate benefit, low regression risk.** The
-affected population is narrow, but the failure silently defeats an
-existing recovery mechanism. The fix restores that mechanism and
-releases the retained packet with seven changed lines. |
+- **8.1 Record:** Affected users are developers and CI builders
+  configuring kernels with either fragment.
+- **8.2 Record:** The trigger is deterministic when the merged input
+  contains `m`. I tested each fragment separately against the checkout’s
+  x86-64 defconfig input. Real-world frequency is unverified.
+- **8.3 Record:** **MEDIUM severity.** Ordinary configuration warns and
+  completes. A warnings-as-errors configuration stops before the kernel
+  can be built. The results were the same for both suites.
 
-### Phase 9 — Synthesis
+  | Configuration test | Original fragment | Corrected fragment |
+  |---|---|---|
+  | Ordinary `olddefconfig` | Exit 0, invalid-value warning | Exit 0, no
+  warning |
+  | `KCONFIG_WERROR=1` | Exit 2 from `make` | Exit 0, no warning |
 
-**9.1 Record:** The evidence for backporting is the verified local
-defect, a normal PHY-status consumer, the packet ownership error,
-reported model coverage, maintainer review, and a clean standalone
-application and build. The counterweight is the absence of a known field
-report and direct hardware testing of this path. The direct-MDIO
-fallback also has its own error-handling limitations. None prevents this
-patch from correcting the Ethernet path.
+- **8.4 Record:** The benefit is concrete for strict builds. Regression
+  risk is very low given the two assignment changes, clean application,
+  and byte-identical resolved configs. The limited population affected
+  narrows the benefit.
 
-**9.2 Record:** Assessment against the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10).
+### Phase 9 — Stable decision
 
-| Criterion | Result | Basis |
-|---|---|---|
-| Obviously correct and tested | PASS | Poll semantics and packet
-ownership checked, model tests reported, local arm64 build passed. |
-| Fixes a real user-reachable bug | PASS | A timed-out PHY read can
-return apparent success to an actual register consumer. |
-| Important issue | PASS | Silent incorrect PHY data, suppressed
-recovery, and a repeatable error-path resource leak meet the rules’
-correctness threshold. Severity is medium. |
-| Small and contained | PASS | One function, one file, +5/−2. |
-| No new feature or API | PASS | Only the existing poll decision and
-error cleanup change. |
-| Applies to this checkout | PASS | Clean application and successful
-build against `v7.3.6`. |
+- **9.1 Record:** Evidence for backporting includes the local build
+  failure, successful before-and-after verification, exact
+  applicability, maintainer acknowledgments, and CI results. The
+  limiting consideration is scope: ordinary builds complete and the
+  defect affects selftest configuration. Broader stable-list history and
+  the number of affected builders remain unverified.
+- **9.2 Record:** The [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:10) explicitly
+  recognize build errors.
 
-**9.3 Record:** No exception category is needed. This is a driver bug
-fix.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Valid boolean value, both
+  strict config tests pass, upstream CI reported success |
+  | Fixes a real user-facing bug | PASS | Reproduced the diagnostic with
+  each local fragment |
+  | Important issue | PASS | Strict builds stop during configuration |
+  | Small and contained | PASS | One assignment in each of two test
+  fragments |
+  | No new feature or API | PASS | Only existing configuration values
+  change |
+  | Applies to this tree | PASS | Both hunks passed `git apply --check`
+  |
 
-**9.4 Record:** The verified read and ownership defects justify
-backporting this commit independently to the checked-out tree.
+- **9.3 Record:** The **build-fix exception** applies. The patch
+  corrects an invalid Kconfig input that prevents warnings-as-errors
+  builds from proceeding.
+- **9.4 Record:** Backport the candidate unchanged to this checkout.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the candidate by exact subject in path-limited Git
-history. Read its full message and checked all committed trailers
-against the supplied text. |
-| 2 | Used `git show --numstat` and inspected the full hunk, local
-helper, poll macro, completion, transmit, and cleanup paths. Confirmed
-+5/−2, the lost timeout, output validity, and skb ownership. |
-| 3 | Ran line-limited `git blame`, inspected `2cd548566384` and both
-sibling diffs, searched path-limited file and author histories, and
-checked `MAINTAINERS`. `git merge-base --is-ancestor` confirmed the
-origin is absent from v5.17 and present in v5.18-rc1, v5.18, and local
-`HEAD`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the archived v1
-finding, v2 review and author reply, and v3 thread. Compared v2/v3 code
-and searched the stable archive. The web viewer could not open the links
-and an initial archive query returned HTTP 403. Direct lore retrieval
-and `b4` supplied the messages and search results. |
-| 5 | Semcode was unavailable. Traced callers, callbacks, phylink,
-phylib, ioctl permissions, packet consumption, and the sibling poll
-using local source searches and function bodies. |
-| 6 | Checked `git describe`, the Makefile, local file history,
-ancestry, and `git apply --check`. Built the patched arm64 objects with
-QCA8K enabled. Initial scratch-build attempts lacked support files in
-the temporary source export. Supplying those files resolved the errors.
-The checkout’s driver file remained clean. |
-| 7 | Read the QCA8K and DSA maintainer entries, Kconfig, and the last
-20 local QCA directory commits. |
-| 8 | Checked CPU-port gating, internal-bus selection, the RB3011
-topology, QCA8337 link-status reads, and the local fallback return
-contract. These support the population and medium-severity assessment. |
-| 9 | Compared the findings with the checked-out stable rules.
-**Unverified:** hardware fault behavior on this exact path, field
-incidence, and an unprivileged trigger. I did not independently rerun
-the author’s model. |
+- **Phase 1:** Read the full commit message and trailers from `git
+  show`. Matched the subject, diagnostic, author, and sign-offs to the
+  supplied candidate.
+- **Phase 2:** Checked `--numstat`, both patch hunks, the Kconfig
+  definitions, and the selectors. Compared the generated configs with
+  `cmp`.
+- **Phase 3:** Ran line-limited blame, inspected both files changed by
+  `d4349ba9872d`, tested ancestry with `git merge-base --is-ancestor`,
+  and checked path-limited fragment, symbol, and author history.
+- **Phase 4:** Ran `b4 dig -c c2437bf72a37` and its `-a`, `-w`, and `-m`
+  forms. Read the retrieved mailbox and cross-checked recipients against
+  `MAINTAINERS`. Direct web fetches failed, but mailbox retrieval
+  succeeded. Stable-specific searches did not establish a separate
+  discussion.
+- **Phase 5:** Traced the Makefile target, merge script, parser, and
+  warning handling in source. Searched all tracked selftest fragments
+  for the assignment.
+- **Phase 6:** Verified the release with `git describe HEAD` and the
+  Makefile version fields. Compared fragment blob IDs, checked local
+  history, and dry-ran the exact patch.
+- **Phase 7:** Inspected the networking maintainer entries and the last
+  20 commits under `tools/testing/selftests/net`.
+- **Phase 8:** The first out-of-tree build detected existing in-tree
+  build artifacts. I used a temporary export of the checked-out
+  configuration sources and ran eight `olddefconfig` tests covering both
+  suites, both patch states, and both warning modes. Local testing
+  covered configuration. Runtime test results came from the published
+  MPTCP CI report.
+- **Phase 9:** Checked the measured failure and patch scope against the
+  checkout’s `Documentation/process/stable-kernel-rules.rst`.
 
 **YES**
 
- drivers/net/dsa/qca/qca8k-8xxx.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ tools/testing/selftests/net/mptcp/config     | 2 +-
+ tools/testing/selftests/net/netfilter/config | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/dsa/qca/qca8k-8xxx.c b/drivers/net/dsa/qca/qca8k-8xxx.c
-index 43cc0396c0066..27c0f527bed90 100644
---- a/drivers/net/dsa/qca/qca8k-8xxx.c
-+++ b/drivers/net/dsa/qca/qca8k-8xxx.c
-@@ -726,12 +726,15 @@ qca8k_phy_eth_command(struct qca8k_priv *priv, bool read, int phy,
- 	}
- 
- 	ret = read_poll_timeout(qca8k_phy_eth_busy_wait, ret1,
--				!(val & QCA8K_MDIO_MASTER_BUSY), 0,
-+				ret1 < 0 || !(val & QCA8K_MDIO_MASTER_BUSY), 0,
- 				QCA8K_BUSY_WAIT_TIMEOUT * USEC_PER_MSEC, false,
- 				mgmt_eth_data, read_skb, &val);
- 
--	if (ret < 0 && ret1 < 0) {
-+	if (ret1 < 0)
- 		ret = ret1;
-+
-+	if (ret < 0) {
-+		kfree_skb(read_skb);
- 		goto exit;
- 	}
- 
+diff --git a/tools/testing/selftests/net/mptcp/config b/tools/testing/selftests/net/mptcp/config
+index 59051ee2a9860..bb9c4c97c6206 100644
+--- a/tools/testing/selftests/net/mptcp/config
++++ b/tools/testing/selftests/net/mptcp/config
+@@ -18,7 +18,7 @@ CONFIG_NET_CLS_ACT=y
+ CONFIG_NET_CLS_FW=m
+ CONFIG_NETFILTER=y
+ CONFIG_NETFILTER_ADVANCED=y
+-CONFIG_NETFILTER_NETLINK=m
++CONFIG_NETFILTER_NETLINK=y
+ CONFIG_NETFILTER_XTABLES=m
+ CONFIG_NETFILTER_XTABLES_LEGACY=y
+ CONFIG_NETFILTER_XT_MATCH_BPF=m
+diff --git a/tools/testing/selftests/net/netfilter/config b/tools/testing/selftests/net/netfilter/config
+index c3c121b6f300a..629b2b29ed1a3 100644
+--- a/tools/testing/selftests/net/netfilter/config
++++ b/tools/testing/selftests/net/netfilter/config
+@@ -44,7 +44,7 @@ CONFIG_NET_CLS_U32=m
+ CONFIG_NETDEVSIM=m
+ CONFIG_NETFILTER=y
+ CONFIG_NETFILTER_ADVANCED=y
+-CONFIG_NETFILTER_NETLINK=m
++CONFIG_NETFILTER_NETLINK=y
+ CONFIG_NETFILTER_NETLINK_QUEUE=m
+ CONFIG_NETFILTER_SYNPROXY=m
+ CONFIG_NETFILTER_XTABLES=m
 -- 
 2.53.0
 
