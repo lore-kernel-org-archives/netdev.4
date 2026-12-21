@@ -1,86 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797860528;
-	b=dwHROzB+tv1LtY3twW5nP64XwkMWWwf1S9qtRXpTbT+PdIFHj4d17OvtXYA9Nr3WH4rd
-	 oMbikP8bXmerb4zK5Jmq7OnikyijAWul+CdBodPsq4LMXirsXu9h1Z7ZjAT/KRxSgMag8
-	 MJ8/z5+H3846OSebAhBJOi92w3hIOD4QwhIiFeHZ4hkFNrrke5iabggvEj1dohO1qqNSP
-	 vrrpijFhtVwfBYL2TKSFaBF/4MWgISz/5cpRYSE8Mz0RpytxyfqVuo3AXvoxo4zVB1HeH
-	 wpx1TY5yCccp7TdweJ43k8qOKUHMD64erYqmXsnTqxwKlHoE2YvAS3cZgE9S7J9kR6A==
+	t=1797860603;
+	b=4J7IakomsM1Grrli7VrKCuwJHsVpf0Ik4gKgqNCAuqb0lGkOnwDlzWZRx+1ThahTvx2t
+	 4GbLVS6beXnlZ/KhF4Hv2mips5i/L5F6boRzMOI9TB+3Q1xHr7Yrj4g2zSiugpGEXaai+
+	 a6BJ5GSqNVcasHtDvQqWCAYMYBRSXA6AOTAOQFnqprR183Ha2smvyaZfriI19psJl7xA8
+	 YS5ePIrWFke6c2IdnUTOjP7ZeLQgKSBko270jgAdISI1GrQLZjWMQZoCQh4P3jqKurXZ+
+	 PIQtibkbEEl5JVuoy4Yz49A+FzX0JEHA6adDnx9GM66rCBt/yPLAwbaHZIfQpVNbEpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860528;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=jeGxn1+3diYvfN2EqJRekp7DtRCbkzRD9WeHUcZrIIo=;
-	b=2YtgPsm9Xar+6n5ttOCbzL6iemU4kY+n9SRB9OrglIZbP3L1UlBzLPNAdpknvNMbyxjo
-	 9OJF4QILbqpZpssj1a5orDQc9RXabdoQnDp99pr/kboI8HySakVGs+aKz5BL/uyh28ILW
-	 B2WJcPf7ENY+YU8dshxNB9E3bzFy3Qnv1OY79/KeAE+EjfnTIBdyWJmDtqpen0V868yc4
-	 9DZhZCq9rLmZaNY3iPTbyL1zsVHru9Bh26d36X15qxRjNGV9G6AVMFntxs1mvB6wRYTvj
-	 2izxULuJRPOYxjbc5yThgskf6gk1N+h6kVdyVBE8OshjmZBr4+vcPkCFKybSFPDJcZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860603;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=FX7rpXpXh+5EWCKXlAEVhjYij9TetfR9nnrZoNFxMZM=;
+	b=UByfgbYwJI9x/9VJjKwJaklkSn5lb0BB4QRsYmJwwO3oB3hUNB8CUyPZ5ARgP0cCHboV
+	 1dJp6TIRc4XyAFetx0XW7JwZArj8t4YTJ7dPLXP6CCHKsGTqceqPkuDz7B8sYyGrp/V28
+	 D+e9V1ieh5gXrHQ6xMX7nii2u6MyG/UyHONzkr5ExZMQo6vWXzLNq3CCVF63sI5xNbPO8
+	 8itVidH2fq9XQ3lpW4tNqGgeDOHepUuBvMmuJy/kLr8jEqWGihzMoC/WkXB1dYBK+ns+I
+	 LQf1yXxpdaI/MzYjill2KIYPLqasCI44lmTYTGkBtttykS2dpK/l4DzcoPjvGQ5kTTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nerdworks.de;
-	spf=pass smtp.mailfrom=nerdworks.de;
-	dkim=pass header.d=nerdworks.de header.i=@nerdworks.de header.a=rsa-sha256 header.s=MBO0001 header.b=VP4++XgC;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=AFFfSArv;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=YflojFAa;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A97B5606A31A
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 13:42:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A97B5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nerdworks.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nerdworks.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84976606A31A;
+	Mon, 21 Dec 2026 13:43:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84976606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nerdworks.de header.i=@nerdworks.de header.a=rsa-sha256 header.s=MBO0001 header.b=VP4++XgC
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jtKDq40SkzKqcl;
-	Mon, 21 Dec 2026 14:42:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nerdworks.de;
-	s=MBO0001; t=1797860523;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=AFFfSArv;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=YflojFAa
+Date: Mon, 21 Dec 2026 14:43:18 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797860600;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=jeGxn1+3diYvfN2EqJRekp7DtRCbkzRD9WeHUcZrIIo=;
-	b=VP4++XgCxJsTTPSC0b+VLsfGUB5hVFrEUc9vnse+Ubr0XoKr6QpLmFBlKDP+SwbnJkFDNx
-	2QuD2QMPzR/bYVG9pmSbCi++0isU+8f6krcXLPmvTt7ifX1ERms+Ka6vHEHQnFPdxTu02r
-	9NI0At+hJS5jsFOmhiJzLZi3XGm6kLQbtkLqoDslRvPcLpikasbmFacv13U30mUJsMgAiS
-	ggnxBMUA0XS/331htMe8Jlih74hogEnhhx3ey+vSjG6g10GTI2stkKSNJipRjQB0T4NJXQ
-	3BmT82NAaw6CIsEA6xndV8RpwZGUuur38gI6ngR4TBh9ODrsTdiwMlmY7d4hmQ==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of enno@nerdworks.de designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=enno@nerdworks.de
-From: Enno Richter <enno@nerdworks.de>
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	Jakub Kicinski <kuba@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	"David S . Miller" <davem@davemloft.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Simon Horman <horms@kernel.org>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Antony Antony <antony.antony@secunet.com>,
-	Mark Gray <mark.d.gray@redhat.com>,
-	Qiuyu Xiao <qiuyu.xiao.qyx@gmail.com>,
-	Beniamino Galvani <b.galvani@gmail.com>,
-	"John W . Linville" <linville@tuxdriver.com>,
-	Enno Richter <enno@nerdworks.de>
-Subject: Re: [PATCH net v2 2/2] geneve: avoid emitting outer source port equal to destination port
-Date: Mon, 21 Dec 2026 14:41:57 +0100
-Message-ID: <20261221134157.14895-1-enno@nerdworks.de>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <70e8cd42-966d-4a7b-b280-b53b6d6f7f5c@redhat.com>
-References: <20261220053559.16002-1-enno@nerdworks.de> <20261220053559.16002-3-enno@nerdworks.de> <70e8cd42-966d-4a7b-b280-b53b6d6f7f5c@redhat.com>
+	bh=FX7rpXpXh+5EWCKXlAEVhjYij9TetfR9nnrZoNFxMZM=;
+	b=AFFfSArvL/WKgsY+wF2CffhfkmMrlu+XghvLa8HTHle4k1IzieaVi45zGPszaneCbDu/Ck
+	72MFwQzwr9j8CmOd/8Zntij7fD8b9KUBM7LJrQqYFe1fDwyPCazeMrYUI+dExOSbPXG+Cl
+	kvNChR94Au8AfTJNlJMGxx3Vt+Z0blCojXlvBlLe2rDhihUqqGfYcY+6WPf0DkmVxk1kI6
+	yK4d5XOR9rEBt+gV+2O2QDaUPBHmf+cegQ2FpkqRJseAWorlY12YRS8Cfhi8vSlwK4Ud+S
+	f93gXytSW7wZxY2YRaguxHMcRWdtxeCnUZtRcJ5zunU1uGm/KIge2Bb9xvlUzA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797860600;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FX7rpXpXh+5EWCKXlAEVhjYij9TetfR9nnrZoNFxMZM=;
+	b=YflojFAaZ6TNo2lCRmKPzlF2R4X4tgIXTBJi6Js3Z4x9aSjHcFk7RTzHQN0Deym2RGPBi8
+	HGQerB5pJ01uXkBA==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Hillf Danton <hdanton@sina.com>,
+	syzbot <syzbot+96b008441cedac4f8fb4@syzkaller.appspotmail.com>,
+	edumazet@google.com, linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>,
+	netdev@vger.kernel.org, syzkaller-bugs@googlegroups.com
+Subject: [PATCH] vt: Use a workqueue for LED events
+Message-ID: <20261221134318.sOfPiT5x@linutronix.de>
+References: <6b259cc5.630be696.1b3e02.005b.GAE@google.com>
+ <20261219063504.613-1-hdanton@sina.com>
+ <aydchExTWvf8cxX4@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -90,68 +77,160 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jtKDq40SkzKqcl
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <aydchExTWvf8cxX4@google.com>
 
-On Mon, Dec 21, 2026 at 10:32:50AM +0100, Paolo Abeni wrote:
-> A couple of questions here:
-> 
-> - On top of this patch, is patch 1/2 still required to address your use case?
-> It looks like that the problematic sport/dport pair will never be picked with
-> this patch.
+syzbot trigger a lockdep deadlock report input_dev::event_lock vs
+tasklet_sync_callback.cb_lock on PREEMPT_RT.
+Based on report it would require the input_dev to inject an event into
+LED device which is currently serving as a tasklet. lockdep came to the
+conclusion since alloc_skb() disables BH and enabling it would trigger
+the path but there is nothing in napi_skb_cache_get() to trigger that
+path and an interrupt will also not raise the tasklet in this context.
 
-No, for the OVS/OVN Geneve (UDP/6081) + Libreswan use case specifically,
-patch 2/2 alone is sufficient: once Geneve never emits sport == 6081,
-outbound packets never match Libreswan's -in-1 ('sport 6081') policy and
-dst_cache is never poisoned, eliminating both XfrmInTmplMismatch and
-XfrmInStateMismatch.
+Replace the tasklet here with a workqueue to avoid the warning. Use
+WRITE_ONCE() to update ledstate and READ_ONCE() to read a local version
+which is not changed while evaluated. This avoids the need of disabling/
+flusing the workqueue. The unbound workqueue can be scheduled on
+any-CPU, there is no need to execute it on the current CPU.
 
-There is also an explicit trade-off with patch 1/2 in its v2 form:
-because Libreswan installs the unused 'dir out proto udp sport 6081'
-policy on every OVS IPsec node, patch 1/2 ends up bypassing dst_cache
-for all OVS/OVN IPsec Geneve packets even when patch 2/2 ensures
-sport == 6081 can never occur.
+Reported-by: syzbot+96b008441cedac4f8fb4@syzkaller.appspotmail.com
+Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+---
 
-Patch 1/2 was kept because it fixes a separate, general bug in
-udp_tunnel_dst_lookup() / udp_tunnel6_dst_lookup() (affecting Geneve,
-VXLAN, and bareudp) whenever any real outbound sport-selective XFRM
-policy is configured (e.g., 'sport P -> ESP', 'sport P allow' above
-'dport -> ESP', or 'sport P block' / alternate SA above 'dport -> ESP'),
-where inner-flow hashing can otherwise poison dst_cache into cleartext
-leaks or policy bypasses.
+On 2026-12-19 20:42:32 [-0800], Dmitry Torokhov wrote:
+> I have plans to convert the tasklet in keyboard.c to a work struct, but
+> I do not believe this is a priority really...
 
-If you prefer keeping the two decoupled (and avoiding the dst_cache
-bypass on OVS/Libreswan deployments), I am happy to split them and send
-patch 2/2 standalone while handling patch 1/2 separately.
+Maybe this?
 
-> - Do I read correctly, or setting a tighter geneve configuration would avoid
-> the issue, too? That could be done by supporting  IFLA_GENEVE_PORT_RANGE with
-> iproute2, or switching to ynl to configure the geneve tunnel.
+ drivers/tty/vt/keyboard.c | 47 +++++++++++++++++++--------------------
+ 1 file changed, 23 insertions(+), 24 deletions(-)
 
-Yes, on kernels >= v6.15, setting IFLA_GENEVE_PORT_RANGE to exclude
-6081 (for example, ip_local_port_range, matching VXLAN's default) would
-also avoid the collision.
+diff --git a/drivers/tty/vt/keyboard.c b/drivers/tty/vt/keyboard.c
+index 51d6d42519cfc..63b56b6884693 100644
+--- a/drivers/tty/vt/keyboard.c
++++ b/drivers/tty/vt/keyboard.c
+@@ -132,8 +132,8 @@ static const unsigned char max_vals[] = {
+ 
+ static const int NR_TYPES = ARRAY_SIZE(max_vals);
+ 
+-static void kbd_bh(struct tasklet_struct *unused);
+-static DECLARE_TASKLET_DISABLED(keyboard_tasklet, kbd_bh);
++static void keyboard_led_handler(struct work_struct *dummy);
++static DECLARE_WORK(keyboard_led_work, keyboard_led_handler);
+ 
+ static struct input_handler kbd_handler;
+ static DEFINE_SPINLOCK(kbd_event_lock);
+@@ -396,7 +396,7 @@ static void put_queue_utf8(struct vc_data *vc, u32 value)
+ /* FIXME: review locking for vt.c callers */
+ static void set_leds(void)
+ {
+-	tasklet_schedule(&keyboard_tasklet);
++	queue_work(system_unbound_wq, &keyboard_led_work);
+ }
+ 
+ /*
+@@ -1080,11 +1080,11 @@ static int kbd_led_trigger_activate(struct led_classdev *cdev)
+ {
+ 	struct kbd_led_trigger *trigger =
+ 		container_of(cdev->trigger, struct kbd_led_trigger, trigger);
++	unsigned int local_led_state;
+ 
+-	tasklet_disable(&keyboard_tasklet);
+-	if (ledstate != -1U)
+-		led_set_brightness(cdev, ledstate & trigger->mask ? LED_FULL : LED_OFF);
+-	tasklet_enable(&keyboard_tasklet);
++	local_led_state = READ_ONCE(ledstate);
++	if (local_led_state != -1U)
++		led_set_brightness(cdev, local_led_state & trigger->mask ? LED_FULL : LED_OFF);
+ 
+ 	return 0;
+ }
+@@ -1192,7 +1192,7 @@ static void kbd_init_leds(void)
+  */
+ static unsigned char getledstate(void)
+ {
+-	return ledstate & 0xff;
++	return READ_ONCE(ledstate) & 0xff;
+ }
+ 
+ void setledstate(struct kbd_struct *kb, unsigned int led)
+@@ -1286,14 +1286,14 @@ void vt_kbd_con_stop(unsigned int console)
+ }
+ 
+ /*
+- * This is the tasklet that updates LED state of LEDs using standard
+- * keyboard triggers. The reason we use tasklet is that we need to
++ * This is the workqueue function that updates LED state of LEDs using standard
++ * keyboard triggers. The reason we use workqueue is that we need to
+  * handle the scenario when keyboard handler is not registered yet
+  * but we already getting updates from the VT to update led state.
+  */
+-static void kbd_bh(struct tasklet_struct *unused)
++static void keyboard_led_handler(struct work_struct *dummy)
+ {
+-	unsigned int leds;
++	unsigned int leds, local_led_state;
+ 
+ 	scoped_guard(spinlock_irqsave, &led_lock) {
+ 		leds = getleds();
+@@ -1301,13 +1301,14 @@ static void kbd_bh(struct tasklet_struct *unused)
+ 	}
+ 
+ 	if (vt_switch) {
+-		ledstate = ~leds;
++		WRITE_ONCE(ledstate, ~leds);
+ 		vt_switch = false;
+ 	}
+ 
+-	if (leds != ledstate) {
+-		kbd_propagate_led_state(ledstate, leds);
+-		ledstate = leds;
++	local_led_state = READ_ONCE(ledstate);
++	if (leds != local_led_state) {
++		kbd_propagate_led_state(local_led_state, leds);
++		WRITE_ONCE(ledstate, leds);
+ 	}
+ }
+ 
+@@ -1598,7 +1599,7 @@ static void kbd_event(struct input_handle *handle, unsigned int event_type,
+ 			kbd_keycode(event_code, value, kbd_is_hw_raw(handle->dev));
+ 	}
+ 
+-	tasklet_schedule(&keyboard_tasklet);
++	queue_work(system_unbound_wq, &keyboard_led_work);
+ 	do_poke_blanked_console = 1;
+ 	schedule_console_callback();
+ }
+@@ -1669,12 +1670,11 @@ static void kbd_disconnect(struct input_handle *handle)
+  */
+ static void kbd_start(struct input_handle *handle)
+ {
+-	tasklet_disable(&keyboard_tasklet);
++	unsigned int local_led_state;
+ 
+-	if (ledstate != -1U)
+-		kbd_update_leds_helper(handle, &ledstate);
+-
+-	tasklet_enable(&keyboard_tasklet);
++	local_led_state = READ_ONCE(ledstate);
++	if (local_led_state != -1U)
++		kbd_update_leds_helper(handle, &local_led_state);
+ }
+ 
+ static const struct input_device_id kbd_ids[] = {
+@@ -1724,8 +1724,7 @@ int __init kbd_init(void)
+ 	if (error)
+ 		return error;
+ 
+-	tasklet_enable(&keyboard_tasklet);
+-	tasklet_schedule(&keyboard_tasklet);
++	queue_work(system_unbound_wq, &keyboard_led_work);
+ 
+ 	return 0;
+ }
+-- 
+2.55.0
 
-However, relying on userspace IFLA_GENEVE_PORT_RANGE alone leaves a few
-practical gaps:
-
-1. In OVS/OVN deployments, genev_sys_6081 is created directly by
-   ovs-vswitchd via netlink (lib/dpif-netlink-rtnl.c, passing only
-   IFLA_GENEVE_COLLECT_METADATA, IFLA_GENEVE_UDP_ZERO_CSUM6_RX, and
-   IFLA_GENEVE_PORT), not via iproute2 or ynl.
-2. IFLA_GENEVE_PORT_RANGE was only added in v6.15 (commit e1f95b1992b8),
-   so existing stable/LTS kernels (5.15, 6.1, 6.6, 6.12) and enterprise
-   kernels (e.g. RHEL 9 / 5.14, where we hit this in production on
-   OpenShift 4.21) hardcode 1..USHRT_MAX and have no netlink knob to
-   narrow the source port range.
-3. Unlike VXLAN (which defaults to ip_local_port_range and naturally
-   excludes its IANA port 4789), Geneve's kernel default of 1..65535
-   includes its own IANA dstport (6081), so any default-configured
-   Geneve tunnel over transport-mode IPsec hits this out of the box.
-
-Avoiding sport == tp_dst in drivers/net/geneve.c makes the default safe
-for all callers (OVS, Cilium, iproute2, ynl) and backports cleanly to
-older stable kernels without needing UAPI or userspace changes.
-
-Thanks,
-Enno
