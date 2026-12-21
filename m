@@ -1,63 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873894;
-	b=WmSlEZV+TXLfzaRKwh9y0O5/dVYs5AwoAon0TNDX4SLTimpZ3Z3MczddssEMi4K0noc+
-	 sI4QQcBjalpCCkCgpoTToxmtDIy+TcFuuK4B2IdzGiegdzuW8RpZFyhnAZi22S4YxT6jB
-	 wfFNs/EsEHGd5eUk5UXHyffN3HMM8RsMt56PAMyncMuJOzFCMgTZZGzhhpMug/KG8Pnka
-	 Uyqh8m27yJ2bV70DwCtwSHg/wQ9CVqzJ7LHpGi4prmCcp/zY2cqYZXE6C+VZNv/ieuPNH
-	 6G55IbShj0z1TVtqChaDFhenF6/gE+mHuHPn15TsZNoNcQ1zl929O3B47Ggnx/Lr/4w==
+	t=1797873906;
+	b=qICOJYatYCPXkTqqKzBVR2G+II4rxUojTum21mabRH8xXkOhsAzlfDI2Tgw2zhFXm61R
+	 JXuiL1T/R0zEJYha3s472kCcpsGmqrLd6rmkcY6O9dCu3JXtG5GdsexPP6XkHnJtwZSBs
+	 L8n81ZWRRhbe/pYQmlt2f9RmPyhhn9wPEWIAtbs/RAFyULFqZb3HXdTHJVGRr0jf4eOiO
+	 g6APqkMQqvN0Uwm3sPn9tErs23AG7iKPjpWvxHiMTEpQ9Hw1dJuMkpf++Fxt3So+O9NT3
+	 NGhS7SvOWyY3OZs45Un/r47Vf/lynoT+r1lvAcpFo59BLrE74Wni6CVkHtQFRHro/9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873894;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873906;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=dX0cikQve1+Y52M+h8DSvxZgB5kR1wmOMSvly+wEwXY=;
-	b=X9SOoaxZmJXj/e+PYUXUEzgwXVsuRi4IzPsJ0pGMLnWNxEFNxgpSBdZ5U9U2LyZ3844D
-	 bErGSH2spVmPWxa++ufBLm4tsj4lQkZQ31hUfCg+FNI8J/qK/yK1E61By3jPJNnHN0UBN
-	 7Trl65GmtVkwjyey6bY1mKfeFIruZ1aafjdZeYE0ZDoyhl5/GAotJyPC36hhX8le3m/sv
-	 LeiqyfPQnE01ljH+eUPSupJrDW/xqC7fYEFBu7PKOLBZB5d0q1JAxgf8+jjgV8uXYVgx8
-	 gkR0MDEUW21gBavsNOq5ScNDL0WEckuswfxEHP4EoEcYkK3RMaiQFfj2TXnzNxNmC2Q==
+	bh=IxGlMCBL/AKMwoWAw0TJDj8+ivV3VqeXovPaLzRjkTo=;
+	b=gt/iZ+XM1L3lyJNagDZzVEbNc8SUqRnlgQEKvB685rh30Nh2hrPODcBkb6vByTnq/jJu
+	 UsT9f4t01osTcVV4tyGMoNNphBBxTKdnfz7F2S8m6rQgA27Y/gZAVBEAzA143cFtiQKW3
+	 kThg0m7vhIG8ZU+pBoLD9EsJqauQy7pZ30IFs3u1lD9f4A71OI1TPPxweiwjDWC3lQJCQ
+	 2T8W3AxiYvGz5dPIOBwiflPZG7NpMeXe+PaOZ02V+cio5b/bCGXO29kd6KkJ1Fdd1tQ9C
+	 1Wy5spbFES579wiQi+EZ9zJMQ8wnENzwfbJHpcYdp/rGYl8pZblUTAUSmqmT3v69DcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dS6SvLxd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKPUzUbd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8097D60C857D;
-	Mon, 21 Dec 2026 17:24:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A17AA6073532;
+	Mon, 21 Dec 2026 17:25:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dS6SvLxd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A10781F000DA;
-	Mon, 21 Dec 2026 17:24:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKPUzUbd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5DE51F000DA;
+	Mon, 21 Dec 2026 17:25:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873894;
-	bh=dX0cikQve1+Y52M+h8DSvxZgB5kR1wmOMSvly+wEwXY=;
+	s=k20260515; t=1797873906;
+	bh=IxGlMCBL/AKMwoWAw0TJDj8+ivV3VqeXovPaLzRjkTo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dS6SvLxdZwP5YpmegqaP3XFD9N6IhjxS34WG5NCWUfxFA/NPXt4IiZqqRCaYjZ8Bn
-	 uOuRVHXat3KbV5rCmWNTwID5jmaMCXwQZSstjdkfmDOIuU5K4h1cGGSdQCqd2lMD29
-	 jykwjxT80ql9c91VWuavVSWqpGtQnH7SI678AxvhGFiimlfmHUA88R64OsGc4Z8tGA
-	 0Z5jexOC0HjBmsS26XYOOu7WOqx6mzufJziNtw2//hW6AMDvjS+UxhyRzC5Pve5iV6
-	 jNrzIL/jPrCn6u2Ud7LYtBAr6I9vQte2G91hTkf7MyuVz+o9EHyex+bILQPuWWq2HO
-	 jC4/3gqbu83bw==
+	b=fKPUzUbdu0w9S8aegoGeLar72KL2sImGYuq8wWwuPSF5y7em6WXkEQLv/b75JBtjz
+	 vL69fqxz+a+W+qHGWWb4vz52RYPlwa2EYE/+1HU0aN9pr0HBmolxO6b4RCvMfIisCz
+	 Qr3VBIKgt4zUvy6hfQfHhiS02spZ97mlg97p6AAt2mtytGKBKNL3mQw2wn46ii0Ugd
+	 ARHfHeE4CyHpsSDzSPn+cRMK8i0CuFsJEhjYYsRlfSYT3wmgamQXxYk9cCqwuBlsL6
+	 m7/BBUGAD/yp18Kqosai+Z5EWe04nsYBkzzsHFlhKVm7Ufo1TU9Osu9KddRkULu9XI
+	 UQfCu2AU4gIsg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sven Eckelmann <sven@narfation.org>,
+Cc: Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	mareklindner@neomailbox.ch,
-	sw@simonwunderlich.de,
-	a@unstable.cc,
+	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	b.a.t.m.a.n@lists.open-mesh.org,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] batman-adv: tt: remove only the entry which was looked up from the hash
-Date: Mon, 21 Dec 2026 11:54:52 -0500
-Message-ID: <20261221171316.1184659-377-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: cfg80211: fix kernel-doc %field -> @field cross-references
+Date: Mon, 21 Dec 2026 11:54:58 -0500
+Message-ID: <20261221171316.1184659-383-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,435 +75,335 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sven Eckelmann <sven@narfation.org>
+From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 
-[ Upstream commit bbfb0d2cf03538d3db0580849720bc5fe773d515 ]
+[ Upstream commit 0fdd10cac4425bf5ee818aac1c1c0c8ced3ebf75 ]
 
-batadv_hash_remove() searches a bucket with a compare callback and unlinks
-the first matching entry. batadv_compare_tt() matches any entry for the
-same MAC address and VLAN, not the object which was passed in, and the
-callers in batadv_tt_local_remove() and batadv_tt_global_free() are not
-serialized against the rest of the translation table in any way.
+Struct field cross-references in kernel-doc use @field, not %field (which
+is for constants and #defines). Fix eight instances, while also correcting
+%elems -> @elem naming in cfg80211_mbssid_elems and cfg80211_rnr_elems.
 
-So when the looked up entry was already unlinked by another context and a
-new entry for the same client was added in the meantime, these two
-functions unlink that new entry instead.
-
-Add batadv_compare_tt_entry(), which matches the very object which is
-searched for, and use it for both removals. Nothing is unlinked when the
-entry is gone already, batadv_hash_remove() then simply returns NULL and
-only the reference of the calling context is dropped.
-
-As a side effect the returned hlist_node can no longer belong to a
-different object, so both functions can operate on the entry they were
-given.
-
-Signed-off-by: Sven Eckelmann <sven@narfation.org>
+Assisted-by: LLM
+Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261007-cfg80211-kdoc-v1-1-157b358b291f@oss.qualcomm.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The whole-tree mainline search timed out with no data. A narrower lookup
-of `net/batman-adv/translation-table.c` had already found the commit, so
-the timeout does not change the result.
+I recommend backporting `0fdd10cac442` to the checked-out **v7.3.6**
+tree under the documentation-fix exception. Both array descriptions tell
+readers to look for `elems`, while the structures declare `elem[]`. I
+verified that the original patch applies cleanly and corrects the
+generated documentation at all eight sites. The other six edits change
+formatting only. [Local cfg80211 header](/home/sasha/linux-
+cve/include/net/cfg80211.h:1413)
 
-The buggy translation-table removal path is still present in this 7.3.6
-tree, and the mainline fix applies cleanly. It stops a live client entry
-from being unlinked when an older lookup races with a replacement.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message forensics
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `wifi: cfg80211`. Action `fix`. The stated
+intent is to correct kernel-doc references to structure members. |
+| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Jeff Johnson
+<jeff.johnson@oss.qualcomm.com>` · `Link:` [original submission](https:/
+/patch.msgid.link/20261007-cfg80211-kdoc-v1-1-
+157b358b291f@oss.qualcomm.com) · `Signed-off-by: Johannes Berg
+<johannes.berg@intel.com>`. These are all the trailers. |
+| 1.3 Body | The author identifies eight instances of constant-style
+markup on member names. Two also use the wrong identifier. The message
+gives no affected version, diagnostic, or runtime symptom. |
+| 1.4 Hidden fix | The member-name correction is explicit and
+independently verifiable. The diff contains no hidden change to
+executable code. |
 
-**Step 1.1:** Record: [batman-adv: tt] [remove] [unlink only the
-translation-table object that was looked up, instead of any entry with
-the same MAC and VLAN]
+### Phase 2 — Diff
 
-**Step 1.2:** The message as given has one tag: `Signed-off-by: Sven
-Eckelmann <sven@narfation.org>`. Sven Eckelmann is a batman-adv
-maintainer (`MAINTAINERS`). There is no `Reported-by:`, `Tested-by:`,
-`Reviewed-by:`, `Link:`, or `Cc: stable` in that text. The same change
-in mainline is `bbfb0d2cf035` ("batman-adv: tt: remove only the entry
-which was looked up from the hash", authored and committed 2026-08-30).
-The out-of-tree batman-adv.git copy (`742a0e3573e5`) adds `Fixes:
-af912d77181f ("batman-adv: protect tt_local_entry from concurrent delete
-events")`. That standalone hash is this tree's `ef72706a0543`, which is
-an ancestor of `HEAD`.
+**2.1 Record:** One file, `include/net/cfg80211.h`, with eight additions
+and eight deletions. All changed lines are inside six structure
+documentation blocks. No function or declaration changes.
 
-**Step 1.3:** Record: `batadv_hash_remove()` unlinks the first bucket
-entry for which the compare callback returns true. `batadv_compare_tt()`
-matches MAC plus VLAN, so a lookup that has already lost the race
-unlinks a newer entry for the same client. Symptom: that newer entry
-disappears from the local or global translation table. Root cause:
-`batadv_tt_local_remove()` and `batadv_tt_global_free()` are not
-serialized with the rest of the table between lookup and removal.
+**2.2 Record:** The edits cover the following member descriptions.
 
-**Step 1.4:** Record: This is an explicit race fix. The subject is a
-removal of the wrong object, and the body describes the interleaving.
+| Structure | Before → after |
+|---|---|
+| `cfg80211_mbssid_elems` | `cnt` refers to `%elems` → `@elem`, matching
+the declared array. |
+| `cfg80211_rnr_elems` | The same correction to its `cnt` description. |
+| `cfg80211_scan_info` | `tsf_bssid` refers to `%scan_start_tsf` →
+`@scan_start_tsf`. |
+| `cfg80211_inform_bss` | The `parent_tsf` and `parent_bssid`
+descriptions switch their reciprocal references from `%` to `@`. |
+| `cfg80211_nan_local_sched` | Both `schedule` and `n_channels` refer to
+`%nan_channels` → `@nan_channels`. |
+| `cfg80211_nan_non_evac_channels` | `n_channels` refers to `%chandefs`
+→ `@chandefs`. |
 
-## Phase 2: Diff analysis
+**2.3 Record:** This is a documentation correctness bug. The local
+generator emits inline literals for the old `%` forms and bold member
+names for the new `@` forms. Neither form generates a hyperlink here.
+The two `elem` corrections change what the reader sees as well as how it
+is formatted. [Kernel-doc markup guide](/home/sasha/linux-
+cve/Documentation/doc-guide/kernel-doc.rst:424)
 
-**Step 2.1:** Record: `net/batman-adv/translation-table.c`, +26/−12. New
-static helper `batadv_compare_tt_entry()`. Modified functions:
-`batadv_tt_global_free()`, `batadv_tt_local_remove()`. Single-file,
-surgical.
+**2.4 Record:** Every replacement matches its local declaration. A
+before-and-after kernel-doc run changed exactly the eight expected
+output lines. The patch has no runtime regression path.
 
-**Step 2.2:** Record:
-- Compare helper: `batadv_compare_tt()` stays key-based (MAC and VLAN)
-  for inserts and lookups. The new helper returns true only when `node
-  == &tt->hash_entry`.
-- `batadv_tt_global_free()`: removal uses the identity compare. On
-  success it drops the hash reference on the object it was given. If
-  that object is already gone, it returns without dropping another
-  reference.
-- `batadv_tt_local_remove()`: same identity removal for the immediate
-  purge of a `BATADV_TT_CLIENT_NEW` entry. The lookup reference is still
-  dropped on the `out` path.
+### Phase 3 — Git history
 
-**Step 2.3:** Record: Race / logic fix. Key compare during a non-atomic
-lookup-then-remove unlinks a successor object. Identity compare makes
-`batadv_hash_remove()` a no-op when the looked-up object is already
-unlinked. `batadv_hash_add()` still uses `batadv_compare_tt()`, so
-duplicate MAC/VLAN inserts stay rejected.
+**3.1 Record:** Line-specific blame identified five introducing commits.
+Release-tag ancestry established when each entered the history relevant
+to this checkout.
 
-**Step 2.4:** Record: The change is obviously correct for this tree.
-`hash_entry` is embedded in `struct batadv_tt_common_entry`
-(`net/batman-adv/types.h`). The caller holds a kref, so the pointer is
-stable. A successful remove still drops exactly the hash reference; the
-caller's lookup reference is dropped by `batadv_tt_global_del()`,
-`batadv_tt_local_add()`, and the `out` label of
-`batadv_tt_local_remove()`. `batadv_tt_local_entry_put(NULL)` is already
-safe. No new lock, so no new deadlock. `git apply --check` succeeds
-(hunk offsets only).
+| Affected text | Introducing commit | First release |
+|---|---|---|
+| Scan and parent timestamp references | `1d76250bd34a` | v4.8 |
+| MBSSID `elems` | `dc1e3cb8da8b` | v5.16 |
+| RNR `elems` | `dbbb27e183b1` | v6.4 |
+| Local NAN schedule references | `6e78b70c9a3d` | v7.1 |
+| Non-evacuable NAN channel reference | `ffc44913f1a7` | v7.3.6 in this
+tree. The structure is absent from v7.3.5. |
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 3.2 Fixes target | No `Fixes:` trailer. Blame and ancestry provided
+the provenance above. |
+| 3.3 Related changes | The recent header history includes
+`ffc44913f1a7`, which supplies the structure used by the last hunk. It
+is present at `HEAD`. |
+| 3.4 Author | Jeff Johnson maintains wireless drivers including ath11k
+and ath12k and previously corrected cfg80211 kernel-doc in
+`62cc206cb18b`. Johannes Berg is the listed cfg80211 maintainer and
+signed off this commit. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:112) |
+| 3.5 Prerequisites | All referenced members exist. The candidate names
+no prerequisite, and applying the exact diff required no preparatory
+change. |
 
-**Step 3.1:** Record: `git blame` places the key-based
-`batadv_hash_remove()` calls in `f131a56880d1` (global, 2019-02-23) and
-`3d65b9accab4` / `ef72706a0543` (local, 2019 and 2015).
-`batadv_compare_tt()` has matched MAC and VLAN since 2011–2015. Both
-2019 commits are ancestors of `HEAD`.
+### Phase 4 — Mailing list
 
-**Step 3.2:** Record: Those 2019 commits already describe this window.
-`f131a56880d1` says `batadv_tt_global_free()` is not protected against
-another modification between search and `batadv_hash_remove()`, so the
-removed object may not be the needle, and putting the needle underflows
-the refcount (`Reported-by: Martin Weinelt <martin@linuxlounge.net>`,
-"refcount_t: underflow; use-after-free"). They fixed the underflow by
-putting whichever object was actually unlinked. They left the key
-compare in place, so the successor entry is still unlinked. This commit
-closes that remaining hole.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID. It
+found one revision, v1, dated October 7, 2026. The retrieved thread
+contained only the submission, with no reviewer objection, requested
+change, or stable nomination. [Original
+thread](https://lore.kernel.org/linux-
+wireless/20261007-cfg80211-kdoc-v1-1-157b358b291f@oss.qualcomm.com/) |
+| 4.2 Recipients | `b4 dig -w` listed Jeff Johnson, Johannes Berg,
+`linux-wireless`, and `linux-kernel`. Berg’s sign-off is recorded in
+Git. There is no `Reviewed-by:` trailer. |
+| 4.3 Bug report | The author says the issue surfaced during review of
+another feature. The link leads to the patch submission. It supplies no
+separate user report or affected-user count. |
+| 4.4 Series | `b4 dig -a`, the thread, and the author/subject archive
+search identified a standalone patch. |
+| 4.5 Stable discussion | The archive-wide subject search returned only
+the wireless submission. Stable-list-specific requests returned HTTP
+errors, so a separate stable discussion remains unverified. |
 
-**Step 3.3:** Record: Recent history of this file in 7.3.6 includes
-later TT fixes (`326bea8dbc9d` and neighbors, dated 2026-11-17) stacked
-on code that still has the 2019 remove path. `git log --grep` for this
-subject and for `compare_tt_entry` under `net/batman-adv/` is empty.
-Standalone fix; not a "patch X/Y" series. Mainline later refactors the
-same functions (2026-08-30 extracts and 2026-09 lock-ordering cleanups).
-Those refactors are not in this tree and are not prerequisites: the pre-
-refactor functions here match the patch.
+### Phase 5 — Code semantics
 
-**Step 3.4:** Record: Sven Eckelmann is a listed batman-adv maintainer
-and the author of the 2019 refcount fixes and of the TT fixes already in
-this tree.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | None modified or added. The six affected structures
+are listed in Phase 2. |
+| 5.2 Callers | No changed function has callers to trace. The relevant
+consumer is kernel-doc. |
+| 5.3 Callees | No changed line invokes a function or performs I/O,
+allocation, or locking. |
+| 5.4 Reachability | The verified path is header comment → kernel-doc →
+generated reStructuredText. There is no affected syscall, driver
+operation, or interrupt path. |
+| 5.5 Similar patterns | Neighboring descriptions already use
+`@short_ssid`, `@chain_signal`, and `@nan_channels` for member
+references. [Local examples](/home/sasha/linux-
+cve/include/net/cfg80211.h:3170) |
 
-**Step 3.5:** Record: Depends only on `batadv_hash_remove()`,
-`batadv_choose_tt()`, and the embedded `hash_entry`. All of those exist
-here. `git merge-base --is-ancestor bbfb0d2cf035 HEAD` fails, so the fix
-itself is absent.
+### Phase 6 — Local applicability
 
-## Phase 4: Mailing list and external research
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. All eight original references and all six declarations
+are present. |
+| 6.2 Application | `git apply --check --verbose` passed. Four hunks
+moved by line offsets only. The patch also applied to a copy of the
+`HEAD` header with fuzz disabled. |
+| 6.3 Equivalent fix | All eight old references remain in the checked-
+out header. The path-limited history search found no equivalent
+correction. |
 
-**Step 4.1:** Record: `b4 dig` could not be used because `bbfb0d2cf035`
-is not an object in this repository. lore.kernel.org returned an Anubis
-challenge (403). The commit text was taken from mainline cgit and from
-git.open-mesh.org. Mainline log order shows this change immediately
-before unrelated TT refactors, not as a patch that was replaced by a
-later revision.
+### Phase 7 — Subsystem
 
-**Step 4.2:** Record: Mainline committer is Sven Eckelmann.
-`MAINTAINERS` lists Marek Lindner, Simon Wunderlich, Antonio Quartulli,
-and Sven Eckelmann, with the list `b.a.t.m.a.n@lists.open-mesh.org`.
-Reviewer mail on lore was not retrieved.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** subsystem, 802.11 wireless
+configuration. This particular change affects its driver API
+documentation. [cfg80211 documentation](/home/sasha/linux-
+cve/Documentation/driver-api/80211/cfg80211.rst:102) |
+| 7.2 Activity | The last 20 local `net/wireless` commits include
+cfg80211 and nl80211 changes to regulatory handling, scanning, and NAN.
+Direct inspection established which structures this checkout contains. |
 
-**Step 4.3:** Record: No new bug-report URL on this commit. The same
-window was user-reported in 2019 as a refcount underflow
-(`f131a56880d1`).
+### Phase 8 — Impact and risk
 
-**Step 4.4:** Record: In mainline this commit stands alone. Follow-up
-refactor commits are not required for the identity compare.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Developers reading the cfg80211 header or its
+generated API documentation. |
+| 8.2 Trigger | Reading or generating the affected descriptions exposes
+the error. Privilege, hardware, and timing are irrelevant. |
+| 8.3 Severity | **LOW.** Two descriptions give a nonexistent member
+name. Six others use inconsistent formatting. Kernel-doc completed
+without diagnostics both before and after. |
+| 8.4 Risk versus benefit | Modest, demonstrated benefit for
+documentation readers. Regression risk is very low because the patch
+changes only comments, and the generated output was checked. |
 
-**Step 4.5:** Record: No stable-list discussion was retrieved. The
-mainline message has no `Cc: stable` line. That absence is not treated
-as a negative signal.
+### Phase 9 — Stable decision
 
-## Phase 5: Code semantic analysis
+**9.1 Record:** The evidence for backporting is the two incorrect member
+names, exact local applicability, and verified documentation output. The
+limiting factor is severity: six edits are formatting-only, and no build
+or runtime failure was demonstrated. Separate stable-list discussion
+remains unverified and carries no weight in the decision.
 
-**Step 5.1:** Record: `batadv_compare_tt_entry()` added.
-`batadv_tt_global_free()` and `batadv_tt_local_remove()` modified.
+**9.2 Record:** The requested stable criteria give the following
+results. The local rules exclude trivial edits without user benefit. The
+corrected array name supplies a concrete benefit to readers. [Local
+stable-kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:10)
 
-**Step 5.2:** Record:
-- `batadv_tt_global_free()` is called from `batadv_tt_local_add()` (roam
-  canceled) and from `batadv_tt_global_del()` (last originator gone, or
-  client roamed to this node).
-- `batadv_tt_local_add()` is the mesh transmit path (`batadv` xmit in
-  `mesh-interface.c`), plus VLAN and MAC-address updates.
-- `batadv_tt_global_del()` runs from `_batadv_tt_update_changes()`,
-  which applies TT changes from OGMs and full-table responses.
-- `batadv_tt_local_remove()` is also called from
-  `batadv_tt_global_add()`, multicast listener retract, MAC address
-  change, and VLAN teardown.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Matched each member to its
+declaration and compared kernel-doc output. |
+| Fixes a real bug affecting users | PASS | Two generated descriptions
+identify the array as `elems` instead of `elem`. |
+| Fixes an important operational issue | FAIL | The demonstrated impact
+is documentation accuracy, severity LOW. |
+| Small and contained | PASS | Eight comment lines replaced in one
+header. |
+| No new feature or API | PASS | Every C declaration is unchanged. |
+| Applies to the local tree | PASS | Clean application to v7.3.6 with
+zero fuzz. |
 
-**Step 5.3:** Record: Removal takes the per-bucket `spin_lock_bh` inside
-`batadv_hash_remove()` (`net/batman-adv/hash.h`) and then
-`hlist_del_rcu()`. The lookup uses `rcu_read_lock()` plus
-`kref_get_unless_zero()`. Release is `kfree_rcu()`. Concurrent unlinkers
-that do not go through these two functions hold the same bucket lock
-only for their own `hlist_del_rcu()`: `batadv_tt_global_purge()` from
-the delayed `batadv_tt_purge` worker, `batadv_tt_global_del_orig()`, and
-the table-free paths.
+**9.3 Record:** The requested **documentation-fix exception** applies.
 
-**Step 5.4:** Record: Reachable from ordinary mesh traffic and from the
-periodic TT worker. No single lock is held from
-`batadv_tt_global_hash_find()` / `batadv_tt_local_hash_find()` until
-`batadv_hash_remove()`. `tt.commit_lock` covers commit of the changelog,
-not these removals. After the looked-up object is unlinked,
-`batadv_hash_add()` accepts a new object for that MAC and VLAN because
-its compare no longer sees the old one. The stale
-`batadv_hash_remove(batadv_compare_tt)` then unlinks that new object.
+**9.4 Record:** Backport the commit to this checkout. The deciding
+evidence is the correction of a real identifier in both array
+descriptions.
 
-**Step 5.5:** Record: The only `batadv_hash_remove()` callers in
-`translation-table.c` are these two. Other `batadv_compare_tt()` uses
-are inserts, where key matching is the intended duplicate check. Bridge-
-loop-avoidance has its own hash and is untouched.
+### Verification
 
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION 7`,
-`PATCHLEVEL 3`, `SUBLEVEL 6`). `batadv_compare_tt_entry()` is absent.
-Both remove sites still pass `batadv_compare_tt`. The bug has been in
-this lineage since the 2019 refcount fixes.
-
-**Step 6.2:** Record: Clean apply. `git apply --check` succeeded; hunk 2
-offset −3, hunk 3 offset +22. The functions still have the pre-refactor
-shape this diff was written against.
-
-**Step 6.3:** Record: No other commit in this tree's `net/batman-adv/`
-history fixes this wrong-object unlink. The 2019 commits fixed only the
-refcount side of the same race.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: `net/batman-adv/`, `CONFIG_BATMAN_ADV`. Important
-for mesh users, peripheral for everyone else.
-
-**Step 7.2:** Record: Active. This file has maintainer fixes through
-2026-11-17 in this tree, and the same subsystem continued in mainline
-after 7.3 branched.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Users of batman-adv meshes. The translation table
-is the client forwarding database.
-
-**Step 8.2:** Record: Normal mesh operation. A global entry is looked
-up, then a purge or `batadv_tt_global_del_orig()` unlinks it, then a TT
-add inserts a replacement, then `batadv_tt_global_free()` removes the
-replacement. The local immediate-purge path does the same for
-`BATADV_TT_CLIENT_NEW` entries while `batadv_tt_local_add()` runs from
-transmit. The 2019 underflow report shows this window has been hit. It
-is not an unprivileged privilege-escalation primitive; mesh peers and
-local traffic exercise it as part of the protocol.
-
-**Step 8.3:** Record: The successor entry is removed from the hash and
-its hash reference is dropped. Lookups take a kref and free uses
-`kfree_rcu()`, so this remaining bug is a lost forwarding entry rather
-than another refcount underflow. Effect is client blackholing until a
-later announcement or packet recreates the entry. Severity HIGH for that
-mesh client, not a kernel oops.
-
-**Step 8.4:** Record: Benefit is high for batman-adv users and zero
-elsewhere. Risk is very low: one file, under 40 lines, pointer equality,
-no API or lock-order change, already in mainline since 2026-08-30.
-Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: real race, previously seen as a refcount underflow,
-still able to delete a live TT entry; tiny maintainer fix; present buggy
-code; clean apply; in mainline. Against: optional mesh config;
-consequence is lost connectivity rather than a panic; no `Cc: stable`
-and no new reporter on this specific follow-up; lore review thread not
-retrieved. Unresolved: the lore thread itself.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Pointer identity is locally
-   verifiable; the change has been in mainline since 2026-08-30.
-2. Fixes a real bug that affects users? PASS. Wrong TT entry removed
-   during roaming, OGM updates, and the purge worker.
-3. Important issue? PASS. Lost mesh forwarding entry ("oh, that's not
-   good"), same window as a reported refcount underflow. Severity HIGH
-   for affected clients.
-4. Small and contained? PASS. +26/−12, one file.
-5. No new features or APIs? PASS.
-6. Can apply to this tree? PASS. `git apply --check` succeeded on
-   v7.3.6.
-
-**Step 9.3:** Record: No device-id, quirk, devicetree, build, or
-documentation exception. It qualifies as a bug fix.
-
-**Step 9.4:** Backport it to this tree. The 2019 fixes stopped the
-refcount underflow and left the key compare, so a stale removal still
-deletes the client that replaced the looked-up entry. This tree still
-has that code, and the mainline fix drops only the object the caller
-actually holds.
-
-Verification:
-- [Phase 1] Parsed the given message: subsystem `batman-adv: tt`, action
-  `remove`, only `Signed-off-by: Sven Eckelmann`. No `Reported-by`,
-  `Fixes:`, or `Cc: stable` in that text.
-- [Phase 1] Mainline cgit `bbfb0d2cf03538d3db0580849720bc5fe773d515`
-  matches this diff, including index `88aeefa97db6e..66456a2d45e26`,
-  dated 2026-08-30. Found via the file-scoped log of `translation-
-  table.c`, not the timed-out whole-tree search.
-- [Phase 1] open-mesh `742a0e3573e53034b39491bea416fec22afd4e90` is the
-  same change plus `Fixes: af912d77181f`.
-- [Phase 2] Read `batadv_compare_tt()`, `batadv_tt_global_free()`,
-  `batadv_tt_local_remove()`, and `batadv_hash_remove()` in this tree.
-  Key compare unlinks the first MAC+VLAN match under the bucket lock.
-- [Phase 2] `struct batadv_tt_common_entry` embeds `hash_entry`
-  (`types.h`). Release paths use `kfree_rcu()`.
-- [Phase 2] `git apply --check` succeeded on the current file.
-- [Phase 3] `git blame` on the remove sites: `f131a56880d1`,
-  `3d65b9accab4`, `ef72706a0543`. `git merge-base --is-ancestor`
-  confirms both 2019 commits and `ef72706a0543` are in `HEAD`.
-  `bbfb0d2cf035` is not.
-- [Phase 3] `git show -s f131a56880d1` and `3d65b9accab4`: user-reported
-  refcount underflow when the removed object is not the needle.
-  `Reported-by: Martin Weinelt`.
-- [Phase 3] `git log --oneline -30 -- net/batman-adv/translation-
-  table.c` and `git log --grep` for this subject: fix not present.
-  Author's recent commits are other TT fixes by Sven Eckelmann.
-- [Phase 4] lore fetch blocked by Anubis. `b4 dig` not run: commit
-  object is not local. Commit text verified via kernel.org and open-mesh
-  cgit. Mainline file history lists this commit before later refactors
-  that are absent here.
-- [Phase 4] Whole-repository mainline subject search timed out after 30
-  seconds with 0 bytes. The file-scoped log succeeded and is the source
-  used above.
-- [Phase 5] Callers: `batadv_tt_local_add` from mesh xmit;
-  `batadv_tt_global_del` from `_batadv_tt_update_changes`;
-  `batadv_tt_local_remove` from global add, multicast retract, MAC
-  change, VLAN destroy. Purge worker calls `batadv_tt_global_purge`,
-  which `hlist_del_rcu`s under the bucket lock.
-- [Phase 5] No `commit_lock` or bucket lock held across lookup and
-  `batadv_hash_remove()` in these two functions.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. `batadv_compare_tt_entry`
-  grep: no matches. Blob `HEAD:net/batman-adv/translation-table.c` is
-  `ed8dcb8a66b1`, different from the patch's preimage, but the hunks
-  still apply.
-- [Phase 7] `MAINTAINERS` batman-adv entry lists Sven Eckelmann.
-- [Phase 8] Failure mode verified as unlink plus `batadv_tt_*_entry_put`
-  of the matched object. After 2019 that put matches the unlinked
-  object, so the leftover bug is deletion of the replacement client.
-- UNVERIFIED: lore review comments, `Tested-by`, and any stable-list
-  discussion. Those gaps do not change the code-level result.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject in path-limited `origin/master` history.
+Read the commit body and all four trailers. Verified upstream ancestry
+with `git merge-base --is-ancestor`. |
+| 2 | Inspected `git show --numstat`, every hunk, the six local
+declarations, and the kernel-doc guide. Ran `scripts/kernel-doc -rst
+-Werror` for all six structures before and after applying the patch to a
+temporary copy. Both runs exited zero with empty stderr. Their outputs
+differed on exactly eight lines. |
+| 3 | Blamed the affected lines, read the introducing commit subjects,
+checked each commit against adjacent release tags and `HEAD`, and
+inspected path-limited header and author histories. Checked maintainer
+entries and confirmed the last NAN structure is absent from v7.3.5. |
+| 4 | Ran `b4 dig` by commit, then with `-a`, `-w`, and `-m`. Read the
+saved thread. Direct web fetches failed, but b4 recovered the
+submission. An initial b4 archive query needed configuration
+initialization. The retried author and global subject queries found the
+submission. Stable-specific queries returned HTTP 403/404. |
+| 5 | Inspected the diff, searched the local header for sibling member
+references, checked the cfg80211 documentation directives, and exercised
+the documentation consumer directly. |
+| 6 | Cross-checked `git describe HEAD` against the Makefile version.
+Searched `HEAD` for the eight old references, checked recent file
+history, and ran `git apply --check --verbose`. A final `git diff
+--exit-code HEAD -- include/net/cfg80211.h` confirmed the checkout’s
+header was unchanged. |
+| 7 | Read the 802.11 `MAINTAINERS` entry and the most recent 20 path-
+limited `net/wireless` commits. |
+| 8 | Used the comment-only diff and the generated-output comparison to
+establish the affected audience, reader-visible error, and low severity.
+|
+| 9 | Read the checkout’s stable rules and applied the documentation
+exception specified in the request. The initial sandbox and temporary-
+file checks encountered exhausted `/tmp` inodes. The local checks
+completed using approved read access and workspace scratch space. |
 
 **YES**
 
- net/batman-adv/translation-table.c | 38 ++++++++++++++++++++----------
- 1 file changed, 26 insertions(+), 12 deletions(-)
+ include/net/cfg80211.h | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/net/batman-adv/translation-table.c b/net/batman-adv/translation-table.c
-index ed8dcb8a66b13..2fd4b7702a999 100644
---- a/net/batman-adv/translation-table.c
-+++ b/net/batman-adv/translation-table.c
-@@ -95,6 +95,26 @@ static bool batadv_compare_tt(const struct hlist_node *node, const void *data2)
- 	return (tt1->vid == tt2->vid) && batadv_compare_eth(data1, data2);
- }
- 
-+/**
-+ * batadv_compare_tt_entry() - check if a hash node is a specific TT entry
-+ * @node: the list element pointer of the TT entry stored in the bucket
-+ * @data2: pointer to the tt_common_entry which is looked for
-+ *
-+ * Unlike batadv_compare_tt(), this only matches the very object which is
-+ * passed as @data2 and not just any entry for the same TT client. It is meant
-+ * for batadv_hash_remove() callers which must not unlink an entry they did not
-+ * look up themselves.
-+ *
-+ * Return: true if @node belongs to @data2, false otherwise
-+ */
-+static bool batadv_compare_tt_entry(const struct hlist_node *node,
-+				    const void *data2)
-+{
-+	const struct batadv_tt_common_entry *tt = data2;
-+
-+	return node == &tt->hash_entry;
-+}
-+
+diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
+index 9aa818492c557..f72595af35ad2 100644
+--- a/include/net/cfg80211.h
++++ b/include/net/cfg80211.h
+@@ -1410,7 +1410,7 @@ struct cfg80211_mbssid_config {
  /**
-  * batadv_choose_tt() - return the index of the tt entry in the hash table
-  * @data: pointer to the tt_common_entry object to map
-@@ -572,7 +592,6 @@ static void batadv_tt_global_free(struct batadv_priv *bat_priv,
- 				  struct batadv_tt_global_entry *tt_global,
- 				  const char *message)
- {
--	struct batadv_tt_global_entry *tt_removed_entry;
- 	struct hlist_node *tt_removed_node;
- 
- 	batadv_dbg(BATADV_DBG_TT, bat_priv,
-@@ -580,18 +599,16 @@ static void batadv_tt_global_free(struct batadv_priv *bat_priv,
- 		   tt_global->common.addr,
- 		   batadv_print_vid(tt_global->common.vid), message);
- 
-+	/* remove exactly this object when still present in hash */
- 	tt_removed_node = batadv_hash_remove(bat_priv->tt.global_hash,
--					     batadv_compare_tt,
-+					     batadv_compare_tt_entry,
- 					     batadv_choose_tt,
- 					     &tt_global->common);
- 	if (!tt_removed_node)
- 		return;
- 
- 	/* drop reference of remove hash entry */
--	tt_removed_entry = hlist_entry(tt_removed_node,
--				       struct batadv_tt_global_entry,
--				       common.hash_entry);
--	batadv_tt_global_entry_put(tt_removed_entry);
-+	batadv_tt_global_entry_put(tt_global);
- }
- 
+  * struct cfg80211_mbssid_elems - Multiple BSSID elements
+  *
+- * @cnt: Number of elements in array %elems.
++ * @cnt: Number of elements in array @elem.
+  *
+  * @elem: Array of multiple BSSID element(s) to be added into Beacon frames.
+  * @elem.data: Data for multiple BSSID elements.
+@@ -1427,7 +1427,7 @@ struct cfg80211_mbssid_elems {
  /**
-@@ -1314,7 +1331,6 @@ u16 batadv_tt_local_remove(struct batadv_priv *bat_priv, const u8 *addr,
- 			   unsigned short vid, const char *message,
- 			   bool roaming)
- {
--	struct batadv_tt_local_entry *tt_removed_entry;
- 	struct batadv_tt_local_entry *tt_local_entry;
- 	struct hlist_node *tt_removed_node;
- 	u16 curr_flags = BATADV_NO_FLAGS;
-@@ -1347,18 +1363,16 @@ u16 batadv_tt_local_remove(struct batadv_priv *bat_priv, const u8 *addr,
- 	 */
- 	batadv_tt_local_event(bat_priv, tt_local_entry, BATADV_TT_CLIENT_DEL);
- 
-+	/* remove exactly this object when still present in hash */
- 	tt_removed_node = batadv_hash_remove(bat_priv->tt.local_hash,
--					     batadv_compare_tt,
-+					     batadv_compare_tt_entry,
- 					     batadv_choose_tt,
- 					     &tt_local_entry->common);
- 	if (!tt_removed_node)
- 		goto out;
- 
- 	/* drop reference of remove hash entry */
--	tt_removed_entry = hlist_entry(tt_removed_node,
--				       struct batadv_tt_local_entry,
--				       common.hash_entry);
--	batadv_tt_local_entry_put(tt_removed_entry);
-+	batadv_tt_local_entry_put(tt_local_entry);
- 
- out:
- 	batadv_tt_local_entry_put(tt_local_entry);
+  * struct cfg80211_rnr_elems - Reduced neighbor report (RNR) elements
+  *
+- * @cnt: Number of elements in array %elems.
++ * @cnt: Number of elements in array @elem.
+  *
+  * @elem: Array of RNR element(s) to be added into Beacon frames.
+  * @elem.data: Data for RNR elements.
+@@ -2904,7 +2904,7 @@ struct cfg80211_ssid {
+  * @scan_start_tsf: scan start time in terms of the TSF of the BSS that the
+  *	wireless device that requested the scan is connected to. If this
+  *	information is not available, this field is left zero.
+- * @tsf_bssid: the BSSID according to which %scan_start_tsf is set.
++ * @tsf_bssid: the BSSID according to which @scan_start_tsf is set.
+  * @aborted: set to true if the scan was aborted for any reason,
+  *	userspace will be notified of that
+  */
+@@ -3164,8 +3164,8 @@ enum cfg80211_signal_type {
+  *	ktime_get_boottime_ns() is likely appropriate.
+  * @parent_tsf: the time at the start of reception of the first octet of the
+  *	timestamp field of the frame. The time is the TSF of the BSS specified
+- *	by %parent_bssid.
+- * @parent_bssid: the BSS according to which %parent_tsf is set. This is set to
++ *	by @parent_bssid.
++ * @parent_bssid: the BSS according to which @parent_tsf is set. This is set to
+  *	the BSS that requested the scan in which the beacon/probe was received.
+  * @chains: bitmask for filled values in @chain_signal.
+  * @chain_signal: per-chain signal strength of last received BSS in dBm.
+@@ -4232,9 +4232,9 @@ struct cfg80211_nan_channel {
+  *
+  * This struct defines NAN local schedule parameters
+  *
+- * @schedule: a mapping of time slots to chandef indexes in %nan_channels.
++ * @schedule: a mapping of time slots to chandef indexes in @nan_channels.
+  *	An unscheduled slot will be set to %NL80211_NAN_SCHED_NOT_AVAIL_SLOT.
+- * @n_channels: number of channel definitions in %nan_channels.
++ * @n_channels: number of channel definitions in @nan_channels.
+  * @nan_avail_blob: pointer to NAN Availability attribute blob.
+  *	See %NL80211_ATTR_NAN_AVAIL_BLOB for more details.
+  * @nan_avail_blob_len: length of the @nan_avail_blob in bytes.
+@@ -4262,7 +4262,7 @@ struct cfg80211_nan_local_sched {
+  * This struct defines the set of NAN local schedule channels that must not
+  * be evacuated for concurrent operations.
+  *
+- * @n_channels: number of channel definitions in %chandefs.
++ * @n_channels: number of channel definitions in @chandefs.
+  * @chandefs: array of channel definitions that must not be evacuated. Each
+  *	must match a channel of the current local schedule.
+  */
 -- 
 2.53.0
 
