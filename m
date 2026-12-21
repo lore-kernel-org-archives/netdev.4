@@ -1,97 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797811663;
-	b=xDPhVcE1ZI+HhouxlRs4mhpK1uPnMl2LwRVK0u1TCNPucXatfex7H66AjapTGBY77EeP
-	 jXAs374pR8qJyZkYk6CZuKT0eioHLeogmDkAr/DIuWXggh1FX46JBze5IWjb/mq9eOEMA
-	 4gCbQPbhAcoZaYaUQuIEco1tqBi0E6YrfH4ILQk0M5c+/aXwQFEqCJjVSipX9K/9LBWLa
-	 wgQMv5odyNpFkqTMScXrXlZ0Q0Sq2wDglMV75x2RRyq+XYfGoI6ebNcrCLmku9gvDimgi
-	 H9hQf1Nt6slurNJ/b6fHIFYZ+S5zPKabX+esZ63nwcHTesKwj92JAyN29eNa3eyveQg==
+	t=1797811674;
+	b=FGPwXJzn0fL331gxlnfSiTkk0x8bU4rh0hOjMLJRqsg1e+Bcv1u3xQrgnth4UIxUfW55
+	 oY8qeYzNR8vnfZzVP0+NBsE6r9uGmh30JYtmuZMKlwMmfub4gehMXbU2Zd51XG8R//U5l
+	 xhYRQTSZ6eAC0O8rO/VCJdFWhsXrUL2jxiHFzixG2QBBJakdw6ZSPyrloAGrfXrypXik2
+	 GMrH7tp2vOOYjUrKx4jNSlQk0cxQ6qyXvN5BlmWqp6DZMvmD5k71dquVgyGKhcAuvPudk
+	 COfPxhj9AF2k68ZbUXA4MoWmV7mbNNavi8HSaycfz6YxwLMIt3ZU/OtnxYy5r6FLtsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797811663;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=lxrkDPyQpSs+zt0GdngK2+yaRGp9wUH7MXZfmYbk/KY=;
-	b=zekTB1JfNFO5IVlLuAAJ4giHPQmeDxA22TsHZwYiwFJgwsDSK/Nx3je0hVaj4NCF4nlS
-	 nbkV4aMVMIGJKFB/emeEx58LjcXVF/gRj7SvCfC+7Y97i42PlPChfgZD2PCmlodYO0CEF
-	 XyTNWDjQQlLLWDwO4UChAjYLrqbhGPeNClSyFPkICFwF4x2pBLtOCZdg2LBqmzfjO9YYZ
-	 VI5uK3K/L2Nz9cbMEdnKAmTBkBLxF1nt2q/a49NPECgBkf//Jca2Di7N2aAttQp2ZuIKL
-	 2wSw84K23q4+juI4K3ncM3qZtRwWJkHlJvklcIHT6c48BbZFWyI3rkoBUksztBghzqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797811674;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=irxmBmUwxcuNM464gWvB3+PuSIYjuYIyjFBhXTBNpkQ=;
+	b=seouYFHaHhnTGgRn8zM+WXHj2H4vWKYqc2BksqMCRuMSlIWLSop2Cynn1fYu5hn/yz3g
+	 Oi+u1Td+LQHW5UzLQky/xUZXFC/W/r6M88x2HIsEfpkaYaURYwFQwp5m6zOkz8sMtQTOd
+	 Ma3FvkFG7C6cdyH5ktk+bdGrsX0m7Gg3/SiE7ee3HYEh627syboRDmI4dWJAS5/4lin68
+	 +v1RdRSrMB21YUl/a/As1uQwydrYXq1uz8rdUEORfSqHVuTSGk+/WthZgHG8YrbSpooKF
+	 h//xO7TK9tVHTsMqNzTE7w0fW2Pm1YzKpZQEfyT4tzxg4QT4MMFGItcM3T7s1mtsFwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NX/lT5oh";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=izlofZeu;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=GXBIqfLz;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 15F18606A680;
-	Mon, 21 Dec 2026 00:07:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26F50606A695
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 00:07:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26F50606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NX/lT5oh
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E4C801F000DB;
-	Mon, 21 Dec 2026 00:07:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797811662;
-	bh=lxrkDPyQpSs+zt0GdngK2+yaRGp9wUH7MXZfmYbk/KY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NX/lT5ohipOxI1TfuuU2igFv/i647vgODnYIb005LgOEkqg7fZdBsF6znrlZgt2cy
-	 PxoVw8Kj4a4bXBeStYFt38900CXTQJaquPaIrrRDJsnTvJON3bFy+vliJYpRqK0M+Y
-	 plFLg6kt0qlDWr1l9689m6w5hQM+DWC5Qls1gJPsbJs8TcZlkFAjxI0qAysy7dq16Z
-	 lBmloydFAkxYxb8cT7Hc129wGSDM0IrU3GwroR+KzUkXCPw6zmW6Z7tVBwxUm7LaOy
-	 4caUvGI5UGszS0ZMxiJYMDlzU0kFkLqjkeOuYQJIb/2JqkM+Cb/DPU85gGGiyJDFxH
-	 MBC+ZAkGp9Uew==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	linux-afs@lists.infradead.org,
-	linux-cifs@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-nfs@vger.kernel.org,
-	linux-s390@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Christoph Hellwig <hch@lst.de>,
-	David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@HansenPartnership.com>,
-	James Morris <jmorris@namei.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Keith Busch <kbusch@kernel.org>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH v10 07/15] NFSv4: Clear idmap keyring cache when the last client unloads
-Date: Mon, 21 Dec 2026 02:06:49 +0200
-Message-ID: <20261221000657.335245-8-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261221000657.335245-1-jarkko@kernel.org>
-References: <20261221000657.335245-1-jarkko@kernel.org>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=izlofZeu;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=GXBIqfLz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797811673;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=irxmBmUwxcuNM464gWvB3+PuSIYjuYIyjFBhXTBNpkQ=;
+	b=izlofZeu+zj/QQtAFlIK3KSxdaDynUbc9n1QrAyamUrHqlMl+jDu6fR2hyLqvGUO6fa7Cc
+	3Tg9qim2EOP1EkTgAU0ePavbUux5lPiwml+N5fQ06INsW+3MUUDQarvQmDkIq5H7qUgdx8
+	pKHyUphf6TE4x72LXMVAgtlKJmglngA=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-443-LZ8Pl9w6Oh-HuFEbqG7wIg-1; Mon, 21 Dec 2026 00:07:51 +0000
+X-MC-Unique: LZ8Pl9w6Oh-HuFEbqG7wIg-1
+X-Mimecast-MFC-AGG-ID: LZ8Pl9w6Oh-HuFEbqG7wIg_1797811670
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bdbc44a234so4878055e9.3
+        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 16:07:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797811670; x=1798416470; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=irxmBmUwxcuNM464gWvB3+PuSIYjuYIyjFBhXTBNpkQ=;
+        b=GXBIqfLzG7ZNnVolM9yR1ybCjvA7I78iijUl3LWI+/A2dYNIiKhemcWGNLo6sKcmnF
+         Ik6jbJsHo+N5jsZlbVJcJnGpUQHSmY0FXhbRR96d65iBYDTi3UUJOUmqhaKtJKhhxMFY
+         EngqV6fEcPrvuZ51rt9QJhlYvxZKMJWlymwtK8YlQALRLRoE+V6N94Ik9UsG9LBCwMRr
+         abUO4XZ3KdKfC+DLDXttbyLUTqWPGICfrdvNwHc16UsD9JMAG170idHEWpkTpVDjUgI5
+         qB3ExP2xT1lMiFaBEqEm8yvaYHQgVUYLkYzDb6sT6uNRm1nm5SM4StxI9HADwXzaJBQ/
+         9uHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797811670; x=1798416470;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=irxmBmUwxcuNM464gWvB3+PuSIYjuYIyjFBhXTBNpkQ=;
+        b=wpqb9CT65f9fQWBhMeEMVFIHmHCAyyuEd2GNxmWun7Ru4qMc9qM5fPV8VmDGgv9P8u
+         Jgm7fU5oOJIvhy24BegKJ1OT4xdDPcSUJU1M1AnBfYM3ZU5fH+idHLGK7e5r67NmTnMt
+         NSgRq3SbNZlNswYmRt9ec2ulHKBcRluEdel4Q7QOwvufFeE82qfWsIWmk7ZB3TbQXMGC
+         sVJhUXJcN0lsOzAVHfZ+QoCvJ6hM4jpLABsYkdnsW2tM3QM6R1YZRnejMNHq3++FDxBx
+         gLiAnbWZ/vMWJvg9lL5G5+WlMDc0MRmYZNBNWFiAI7Nt0exOtvEO4HPZY+UeEVWnZrT/
+         HBYA==
+X-Forwarded-Encrypted: i=1; AL+hErEmJ+HILfmTcfBWKQgrJPLsuzSAqDJqFcT8HMcx5RIgb50lnjZf9+WYVJxN6aHwJn/EcaKk/sc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZ0kmHqdMG5bFaigHA0ckG39zjCdUanz1TyxBAb2aCfUZiXa7u
+	W3GVNjrf4jnp4KR36TzxQVPOW5MoMkrGMSVTi5gmzv/gDSItmOPeJF8AkY3ziLP0XQCb8rVaup6
+	wbos8s2OlypBNNVNw8YVQUqHr84DIpWMY1G/HENLoj0T5Aw6/wdFFNxZHDA==
+X-Gm-Gg: AZFdTZclGoUDvvEzsU2/l7YLvQb78dvfN5gqaJ88TzIow33FQaFcRIpYHM0GRvUhXaH
+	cTvP1Laa8qr5uQt0QFE71IW6uz5PgDCrfrNTe2ZDdRa3RbY45Ol2R+a3VFLp75QNYSK5LCkGJbw
+	kjOgnsSH7scghPEV3ZX0Sz7TO4HJdvRqYM1pa3ihGliOYljZ4k0l6bpUUGcNPmlqBtrsf2Njq4r
+	X0Vo7gj7OZ7UTYfyzS0Y2LddEq6ZRygIfX+GoTGeSpG5ubXw5s3q6JpEZ3/xk4c+E0MGnawbgRS
+	ItSfwoaOcRM7fckiJGltCOw+RT8+QmxakYXe8rIlycxPKfKiKESvJ/HbCCigu+RC4x906VC1heY
+	et2JGiw3CPegEMoJTzPQQqEWbHxY7Lazl87DST77HNQzDPlKRd6EssQ==
+X-Received: by 2002:a05:600d:c:b0:4bd:b28d:ec1b with SMTP id 5b1f17b1804b1-4bdb28dec53mr75662075e9.6.1797811670199;
+        Sun, 20 Dec 2026 16:07:50 -0800 (PST)
+X-Received: by 2002:a05:600d:c:b0:4bd:b28d:ec1b with SMTP id 5b1f17b1804b1-4bdb28dec53mr75661815e9.6.1797811669748;
+        Sun, 20 Dec 2026 16:07:49 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e03e7sm13427788f8f.33.2026.12.20.16.07.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 16:07:47 -0800 (PST)
+Date: Sun, 20 Dec 2026 19:07:42 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: gregkh@linuxfoundation.org, rafael@kernel.org, johan@kernel.org,
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+	broonie@kernel.org, geert+renesas@glider.be, linusw@kernel.org,
+	brgl@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com,
+	alison.schofield@intel.com, iweiny@kernel.org, jasowangio@gmail.com,
+	eperezma@redhat.com, xuanzhuo@linux.alibaba.com, jgross@suse.com,
+	sstabellini@kernel.org, oleksandr_tyshchenko@epam.com,
+	baohua@kernel.org, xiaqinxin@huawei.com, m.szyprowski@samsung.com,
+	robin.murphy@arm.com, u.kleine-koenig@baylibre.com,
+	driver-core@lists.linux.dev, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev,
+	kvm@vger.kernel.org, virtualization@lists.linux.dev,
+	netdev@vger.kernel.org, xen-devel@lists.xenproject.org,
+	iommu@lists.linux.dev
+Subject: Re: [PATCH 06/10] vdpa: Allow untainted use of driver_override
+Message-ID: <20261220190653-mutt-send-email-mst@kernel.org>
+References: <20261220231616.2142382-1-dakr@kernel.org>
+ <20261220231616.2142382-7-dakr@kernel.org>
+ <20261220182928-mutt-send-email-mst@kernel.org>
+ <DNPYXSZP6Z28.3CQOZB188BAJB@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,194 +130,63 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNPYXSZP6Z28.3CQOZB188BAJB@kernel.org>
 
-The idmap cache retains keys until nfs_idmap_quit(). Once these keys
-pin nfsv4, they prevent module exit from releasing the cache.
+On Mon, Dec 21, 2026 at 01:02:39AM +0100, Danilo Krummrich wrote:
+> On Mon Dec 21, 2026 at 12:30 AM CET, Michael S. Tsirkin wrote:
+> > On Mon, Dec 21, 2026 at 12:15:50AM +0100, Danilo Krummrich wrote:
+> >> Commit 539fec78edb4 ("vdpa: add driver_override support") added
+> >> driver_override so userspace can choose which vDPA driver binds to a
+> >> device. Without an override, vdpa_dev_match() matches all vDPA drivers
+> >> and the first one to probe successfully binds.
+> >> 
+> >> Neither vhost_vdpa nor virtio_vdpa opted in, so the driver core now
+> >> rejects matches via driver_override for both drivers by default.
+> >> 
+> >> Set .support_driver_override for both drivers to restore explicit driver
+> >> selection.
+> >> 
+> >> Fixes: 9472d33e3998 ("driver core: Disable driver overriding by default")
+> >> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
+> >
+> > But can actually limit what is the override?
+> 
+> Only virtio_vdpa and vhost_vdpa opt in to driver_override, both of which already
+> match all vDPA devices unconditionally in the absence of an override.
+> 
+> > Because the reason we have these is just so people
+> > can bind virtio-vdpa as an option.
+> 
+> Commit 539fec78edb4 ("vdpa: add driver_override support") suggests that vDPA
+> treats driver_override as a regular uAPI rather than a pure debug mechanism, is
+> that correct?
 
-For unloadable builds, drop each departing task's cached idmap key
-before decrementing the client count. Otherwise a concurrent last
-unmount can flush the cache while the first task still holds a key.
+Yes.
 
-Skip cleanup if neither resolver type is in use. On the last unmount,
-clear the cache unless a new client has arrived. Recheck the count
-before flushing outside the mutex. Wait for the work in normal process
-context, but not from a worker or reclaim path.
+> If so, without this patch setting driver_override would either fail, or with
+> allow_driver_override in the kernel command line taint the kernel.
+> 
+> If that is fine, that'd be even better, as I'd like to reduce the use of
+> driver_override, and I'm happy to drop the patch. :)
 
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
----
- fs/nfs/nfs4idmap.c          | 48 +++++++++++++++++++++++++++++++++++++
- include/linux/key-type.h    |  5 ++++
- include/linux/key.h         |  6 +++++
- security/keys/gc.c          |  2 +-
- security/keys/request_key.c | 14 +++++++++++
- 5 files changed, 74 insertions(+), 1 deletion(-)
+It's not fine.
 
-diff --git a/fs/nfs/nfs4idmap.c b/fs/nfs/nfs4idmap.c
-index f629c397557d..886ded10446f 100644
---- a/fs/nfs/nfs4idmap.c
-+++ b/fs/nfs/nfs4idmap.c
-@@ -47,6 +47,9 @@
- #include <keys/request_key_auth-type.h>
- #include <linux/module.h>
- #include <linux/user_namespace.h>
-+#include <linux/mutex.h>
-+#include <linux/sched.h>
-+#include <linux/workqueue.h>
- 
- #include "internal.h"
- #include "netns.h"
-@@ -58,6 +61,12 @@
- static const struct cred *id_resolver_cache;
- static struct key_type key_type_id_resolver_legacy;
- 
-+/* Serializes new idmap admission with deferred idmap cache clearing. */
-+static DEFINE_MUTEX(nfs_idmap_cache_mutex);
-+static atomic_t nfs_idmap_users = ATOMIC_INIT(0);
-+static void nfs_idmap_clear_workfn(struct work_struct *work);
-+static DECLARE_WORK(nfs_idmap_clear_work, nfs_idmap_clear_workfn);
-+
- struct idmap_legacy_upcalldata {
- 	struct rpc_pipe_msg pipe_msg;
- 	struct idmap_msg idmap_msg;
-@@ -242,6 +251,7 @@ int nfs_idmap_init(void)
- 
- void nfs_idmap_quit(void)
- {
-+	cancel_work_sync(&nfs_idmap_clear_work);
- 	key_revoke(id_resolver_cache->thread_keyring);
- 	unregister_key_type(&key_type_id_resolver);
- 	unregister_key_type(&key_type_id_resolver_legacy);
-@@ -469,6 +479,11 @@ nfs_idmap_new(struct nfs_client *clp)
- 	if (error)
- 		goto err_destroy_pipe;
- 
-+	if (IS_MODULE(CONFIG_NFS_V4) && IS_ENABLED(CONFIG_MODULE_UNLOAD)) {
-+		mutex_lock(&nfs_idmap_cache_mutex);
-+		atomic_inc(&nfs_idmap_users);
-+		mutex_unlock(&nfs_idmap_cache_mutex);
-+	}
- 	clp->cl_idmap = idmap;
- 	return 0;
- err_destroy_pipe:
-@@ -479,6 +494,22 @@ nfs_idmap_new(struct nfs_client *clp)
- 	return error;
- }
- 
-+static void nfs_idmap_clear_workfn(struct work_struct *work)
-+{
-+	struct key *keyring = id_resolver_cache->thread_keyring;
-+
-+	mutex_lock(&nfs_idmap_cache_mutex);
-+	if (atomic_read(&nfs_idmap_users)) {
-+		mutex_unlock(&nfs_idmap_cache_mutex);
-+		return;
-+	}
-+	keyring_clear(keyring);
-+	mutex_unlock(&nfs_idmap_cache_mutex);
-+
-+	if (!atomic_read(&nfs_idmap_users))
-+		key_gc_flush(&key_type_id_resolver, &key_type_id_resolver_legacy);
-+}
-+
- void
- nfs_idmap_delete(struct nfs_client *clp)
- {
-@@ -493,6 +524,23 @@ nfs_idmap_delete(struct nfs_client *clp)
- 	rpc_destroy_pipe_data(idmap->idmap_pipe);
- 	put_user_ns(idmap->user_ns);
- 	kfree(idmap);
-+
-+	if (!IS_MODULE(CONFIG_NFS_V4) || !IS_ENABLED(CONFIG_MODULE_UNLOAD))
-+		return;
-+
-+	key_drop_cached_request(&key_type_id_resolver);
-+	key_drop_cached_request(&key_type_id_resolver_legacy);
-+	if (!atomic_dec_and_test(&nfs_idmap_users))
-+		return;
-+
-+	if (!key_type_in_use(&key_type_id_resolver) &&
-+	    !key_type_in_use(&key_type_id_resolver_legacy))
-+		return;
-+
-+	queue_work(system_dfl_long_wq, &nfs_idmap_clear_work);
-+	if (!(current->flags & (PF_WQ_WORKER | PF_MEMALLOC | PF_MEMALLOC_NOFS |
-+				PF_MEMALLOC_NOIO)))
-+		flush_work(&nfs_idmap_clear_work);
- }
- 
- static int nfs_idmap_prepare_message(char *desc, struct idmap *idmap,
-diff --git a/include/linux/key-type.h b/include/linux/key-type.h
-index ad49fffb7351..2a2893b6e38c 100644
---- a/include/linux/key-type.h
-+++ b/include/linux/key-type.h
-@@ -173,6 +173,11 @@ struct key_type {
- 
- extern struct key_type key_type_keyring;
- 
-+/* Includes restrictions and keys awaiting destruction. */
-+static inline bool key_type_in_use(const struct key_type *type)
-+{
-+	return atomic_read_acquire(&type->nr_keys) != 0;
-+}
- extern int register_key_type(struct key_type *ktype);
- extern void unregister_key_type(struct key_type *ktype);
- 
-diff --git a/include/linux/key.h b/include/linux/key.h
-index 79864e86d5ec..a4a610f9b0d5 100644
---- a/include/linux/key.h
-+++ b/include/linux/key.h
-@@ -429,6 +429,12 @@ void __key_gc_flush(struct key_type * const *types);
- #define key_gc_flush(...) \
- 	__key_gc_flush((struct key_type *[]){ __VA_ARGS__, NULL })
- 
-+#ifdef CONFIG_KEYS_REQUEST_CACHE
-+void key_drop_cached_request(const struct key_type *type);
-+#else
-+static inline void key_drop_cached_request(const struct key_type *type) {}
-+#endif
-+
- extern key_ref_t keyring_search(key_ref_t keyring,
- 				struct key_type *type,
- 				const char *description,
-diff --git a/security/keys/gc.c b/security/keys/gc.c
-index cf7037d2ddcf..5297574dd482 100644
---- a/security/keys/gc.c
-+++ b/security/keys/gc.c
-@@ -299,7 +299,7 @@ static void key_gc_reap(struct key_type *type)
- static bool key_gc_needed(struct key_type * const *types)
- {
- 	for (; *types; types++)
--		if (atomic_read_acquire(&(*types)->nr_keys))
-+		if (key_type_in_use(*types))
- 			return true;
- 	return false;
- }
-diff --git a/security/keys/request_key.c b/security/keys/request_key.c
-index 40fbcd15be43..b8bbe6b5ea72 100644
---- a/security/keys/request_key.c
-+++ b/security/keys/request_key.c
-@@ -47,6 +47,20 @@ static void cache_requested_key(struct key *key)
- #endif
- }
- 
-+#ifdef CONFIG_KEYS_REQUEST_CACHE
-+/* Drop the current task's reference before flushing a key type. */
-+void key_drop_cached_request(const struct key_type *type)
-+{
-+	struct key *key = current->cached_requested_key;
-+
-+	if (key && key->type == type) {
-+		current->cached_requested_key = NULL;
-+		key_put(key);
-+	}
-+}
-+EXPORT_SYMBOL_GPL(key_drop_cached_request);
-+#endif
-+
- /**
-  * complete_request_key - Complete the construction of a key.
-  * @authkey: The authorisation key.
--- 
-2.47.3
+> > It is not an arbitrary driver.
+> 
+> The comment in vdpa_dev_match() says
+> 
+>         /* Currently devices must be supported by all vDPA bus drivers */
+> 
+> and vdpa_dev_match() indeed returns 1 unconditionally in the absence of an
+> override.
+> 
+> Hence, driver_override only restricts which of the otherwise matching drivers
+> can bind to a vDPA device.
+
+
+OK.
+
+Acked-by: Michael S. Tsirkin <mst@redhat.com>
 
