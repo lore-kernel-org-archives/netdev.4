@@ -1,64 +1,163 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875234;
-	b=IDfTA+q/vGZoc53iHA5Zoide4zqUA1WvT+z+4WUBHYLtbBkXOQRI75movKGaFgAeHTgn
-	 /884kBRt6jgOTcdoxngVonC73n0MqpRSNFDI9MPt4NN7pJGbVMVvd8apUKUp+nCLn4GRo
-	 bZSE5/Gj14iFNMQ2TMek05CeGidLAV7M8WIYmI6xSXyD5NHOJvstWDWzcv4P+vtiUa0Ng
-	 qRIEPMlS0c+FAAIW4rk4O0oeFyQtWknYPDOeD+Fgh8yXm7eVpSrqvnAF17UqszXzfZeBM
-	 il1u3GP8nIyAFO0FDEvR4Rg0CrjyFRk79rjDZ28Qx0yVCStq5Z0WeQHhC5Y6KcgIhQw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875234;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=3B8ZF9CCupwYfP/1cOUSxiuNnAcFEMwQdYnoJjn5ZyY=;
-	b=x2UqQtP9RZVsDWdu3xRRSHA/smkqXuu4cGUXfQCiOqRwm9X/8U7oMXjoUjSEhJQimzDG
-	 s6qGrJkk3ERDBRYqKfwkUlyjJJN9w1mxasikTgbeIB3Jcr3+TAgDi8vlvbiZkZZnTXmZG
-	 SM3ddxLq63G/4Jvk7IIc8ytYH4rFqbgjjYYRjrZ7mQ9RMzkPuNZTDnqjCH5OQBr1Ohxxn
-	 Yu5M4gqJXiNpgyhuaKeWT3dkccijy+Y4QCBx3qyHLch5Qheqbes6E4KfXforaNcDsWMkd
-	 kDDRJIMumzikJVVLcY6R6oUVE4EzdFs8y63Er9drmiMSPTC+osbyIyb9LBs1PfO956w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giCPqT+q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.39
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797875242;
+	b=4chESEs1R4alUWMMbRMFbESEhVGeMG/+6okwtsbzuBJ3CKKomt3Pv8hSIoQYynDHnWth
+	 KfS7nZZJU/KFZ0BSMSHQHnaXzJLuSWhk3bDdzd2VTGCgEWxAAmgApfSYS8j3sx98cLypV
+	 w58fL3xdXCy4IqCNu7E0iZO83CMHIoqFvsGE94v/W8eciP1TYHDw9OZi27nPhAzChJnnX
+	 ybrfptvMQ6qP7OhVRdBvfNWj0d1CwQdf8gC83V/Z1Ss9Le43PRXjjODXc+OxykiWAZJIP
+	 6XvnGCv/z4SQu6/+qlQInkieCHwH/Ioyjo3C9jGrs38kqOJaZzciXfOfRNVYAm5sOYg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875242;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=3FI5sN/rzCvbr3rTnGZoWTzJneNoBc32yGMuh9ISb4M=;
+	b=eBqGDvoyvLaAZ8tuoJZCZkVnsjKn04CA57dLBtadcLyj80MjxE6EcOSoQIT4K7mP2UGc
+	 p2mt/NVAiqS7VmJvUH7tpN3ZydI5zNV9r6Ydd/6XwYBDDDt6Jm5VYT+nU+xQTdQf0UP2j
+	 lTwUeOe4t27JbOEPYOz7ahh/OYDwmuZNIdwniknTMsCtJ+5fsi5XOnhroDDcQx8YmLolx
+	 WCaqnS+CSqkaM2Va78bVQtVWATyoqEJ7GSFAupnDTRntV09ImmSUXTJqZFrSphrKSy+XC
+	 C785kaKReGcBQiuhf54Wh7PcKmGo7al0nHhlRxtGAbXTc5fTAZCrEG/rOOdxWPuoxQA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=Xgn15fS3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.39
+Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11010039.outbound.protection.outlook.com [52.101.228.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B025160D2371;
-	Mon, 21 Dec 2026 17:47:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6DC860D26DF;
+	Mon, 21 Dec 2026 17:47:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6DC860D26DF
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giCPqT+q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F22691F000D9;
-	Mon, 21 Dec 2026 17:47:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875234;
-	bh=3B8ZF9CCupwYfP/1cOUSxiuNnAcFEMwQdYnoJjn5ZyY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=giCPqT+qa2J/S54yhaGAbbyzJrUQho8vobQr+2TwuDdVInTh9UZSHwZbsEKoPWdfG
-	 t2SJkP8hmbbLVRLLErPvoZlTrLBT/GYpK6hSLxMWxh6Ifzk4meU7rE0HzeFM0EuUcd
-	 LP7DTQ/LoeeA0rXpQg7iJz5wUpf6QC/5tM1PG7zwQb6ThhicITnB0BX6W9BsYJBLhV
-	 kElZMACXJ0WhxsNYYKzhFCfrwgG1pUgjfjJtIfR5dXilRuf+wfsCCpiz0J5sxrklBJ
-	 o0VbTxBd4LcFbir2d0W9F8XOWMq2MOXbmUVodPHHbNyWOI7O1P4mmhu6kf44GUgAzq
-	 /hZ1M7URjNnYg==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Brad Fitzpatrick <bradfitz@tailscale.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	shuah@kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests: net: add a test for GRO of GRE over FOU and GUE
-Date: Mon, 21 Dec 2026 12:07:07 -0500
-Message-ID: <20261221171316.1184659-1112-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=Xgn15fS3
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mziIPkoqxnFzf96UE1aDxlhRjufAZvML143dX45DfjV+GvkhYT75lU0TFu1K+8Ahr88DZsxB2a2XQ2PpNp9dTeSL+BWkE8pkOBEkY0mwKvEoNuAQdHqhkLmWeTCeAG1jowMK3UgTvsxTVEQvIko29DFiTeqxAn2ogqRe+2upgRXzyh4+U3hqa5HlHAJZj1YTk2sWtdYgqDRr6rh3XVWsf2L31QGXNVYsCXpwiVgVk9f5KQfm2d/yZpWui2jqf3EXmTGlOqyanBbTJgy5zFQBos9v0SgmFDpjNey16dJyKzjJjvhORIVTim1S3yWoDgQ6qQg71aO70dCQ3BVb+cpALA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3FI5sN/rzCvbr3rTnGZoWTzJneNoBc32yGMuh9ISb4M=;
+ b=mE9vBlIQ2N39rZ7bJh4dxV51301v4S84WNm4vqUXHssPYGp3iPmhzIL0lZl5BHbjWbx4GUrz1pvZ6erPQjkCbZdJiC6cEd+czPLVuLQb04ZWy5Y2fA6CwJ3DG1gfT5Jx/2jRBSdcY/UXurUQ6iW72kgqPyZg3iKxlqILZUd1aiImlvn9sBUv2/Z+ymqWdlC9dZ+gjGVZxCVg666D1J9ZQsZCAK980I/4M+Pom+Nc8AdNbLzl1Gs0x5q1dMXqUVMolIxkABjphehLiFVRstMqTIMnBacPYkAnAlytf0GYdF+W+kKJzLiLNHZHksb1pIjrPi5tl1V15xWIcnx4mar6yg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3FI5sN/rzCvbr3rTnGZoWTzJneNoBc32yGMuh9ISb4M=;
+ b=Xgn15fS3W6xJxrkN5aK9tVx5/MUBpFYBHZb5QVUhwxqHUB7sCbvtPZzgOdk36VdKW7d5QRgjBRofZEp3LA1OtJke+L15C6/dvPBmub/7FbIuL4K64zF7nhMZFhiLP62tNZnOUhQlIT3/pTWIWbkjZF75cFAkVPxKrlZOwu7YFa4=
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
+ by TYRPR01MB13804.jpnprd01.prod.outlook.com (2603:1096:405:216::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 17:47:18 +0000
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 17:47:18 +0000
+From: Biju Das <biju.das.jz@bp.renesas.com>
+To: Igor Velkov <iav@iav.lv>, Andrew Lunn <andrew@lunn.ch>
+CC: Willem de Bruijn <willemb@google.com>, "netdev-bot+sashiko@kernel.org"
+	<netdev-bot+sashiko@kernel.org>, "hkallweit1@gmail.com"
+	<hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>,
+	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@kernel.org"
+	<edumazet@kernel.org>, "kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>, "shenwei.wang@nxp.com"
+	<shenwei.wang@nxp.com>, "f.fainelli@gmail.com" <f.fainelli@gmail.com>,
+	"kmehltretter@gmail.com" <kmehltretter@gmail.com>, "xiaoning.wang@nxp.com"
+	<xiaoning.wang@nxp.com>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: RE: [PATCH net] net: phy: realtek: restore the RTL8211F interrupt
+ enable on resume
+Thread-Topic: [PATCH net] net: phy: realtek: restore the RTL8211F interrupt
+ enable on resume
+Thread-Index: AQHdkXK+EJ6x8M7QJEa+aSLa0aPOy7dnw3SA
+Date: Mon, 21 Dec 2026 17:47:17 +0000
+Message-ID:
+ <TYYPR01MB6603073A9B6F8BFC57EA972E86592@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <20261213-b4-rtl8211f-iner-v1-1-43b0b9e619ac@iav.lv>
+ <179734835269.3136.6403872952382996258@kernel.org>
+ <20261215-194226-re-c732d033@iav.lv> <willemb.10497252ac82b@google.com>
+ <20261221-010353-re-willem-rtl8211f@iav.lv>
+ <5ba57380-ee4e-4b15-86a2-02d687d060a6@lunn.ch>
+ <20261221-194200-re-andrew-rtl8211f@iav.lv>
+In-Reply-To: <20261221-194200-re-andrew-rtl8211f@iav.lv>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|TYRPR01MB13804:EE_
+x-ms-office365-filtering-correlation-id: c9ad3a0c-e1a9-4530-10a8-08df5f8a74c9
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|56012099006|4143699003|11063799006|22082099003|18002099003|38070700021|261028144727099003|261026121527099003|261022105027099003|261026140227099003|261022075727099003|10067099003;
+x-microsoft-antispam-message-info:
+ 8vNidUSBh5VOg/Hs8abHiAq1DfB9TjNHT38P49ik1aeRH2iC95uOmD/irIN+MaP42mFl3coOApok4ixDCD69kLzB0tMbq64U5+AIqkPvoyi67eOWEMOEmPjCzPDpudyC+xbi5PvueOPNy6zSBimJ4R4qzHJRVmoP2IRRHHehRq0/Ti4c5Awktyw04G6RpuWBwBJMLYUe6k9q3s4asNROJyBomMnvbitc74xm9E9H0nGiI028Yy0KHUyCLFb9yoeChY6iwbz/TJ9HQ8B+BMmsaf8EAeTIa47YTVlFcx6ylqGSkg6SFYa2pEjyXyQ9krib7hJuVdo9nfVC9CCdsh2E4FVBkYPetiqTJJX4S9JAQVYSoZG54eA9VpJeKAUAx5eesS7/g9qF0I2QGmUndiSupwED6aTtYWxWhYsOvo2ER6xGxMWjrbyK+GNi1dN/Ek1RTMzU4o3vYW+pC2f7+ijNLs3wXklSiaLeOp4JM6hnd0WKJXqrRyqv/G67Jr9EdwvWTBzoyDDBzfUl99Bk+gCXRUuDjONvBC+8++ZJ/8sZy4OZLHDnv0F5X/1Jg5Do5U4PaDVBixV/iAPghbqhhdPIWNHFuPXgm8ceTNzoS4sKHlcC14G8D6xlo0f19nG+vIOQr7bb8/paihQHquppTghFMvzouGTSr9Aw1zxpdhPfbwb+gPuUhQLJjOFIwQespD6xjNTGrsBNS20jXO3+ghAYfItVnOJYm9hQ1M7ht9SMWjA=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(56012099006)(4143699003)(11063799006)(22082099003)(18002099003)(38070700021)(261028144727099003)(261026121527099003)(261022105027099003)(261026140227099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?dit2V05ybGovS3lTc1JEamJNdWRHZGVMd2hoZjd0cnl0cTd0VTZabnArTmtu?=
+ =?utf-8?B?WXRFNjVMVWxxYWJuVVU1eWYrUzR4WlJnd1dpcDNaTXB1ZGs2a1R5UUtROGFi?=
+ =?utf-8?B?QWdVWkQvQ1U3amRKWHB0aEN2TTgyWC9nTTgvU0p6T1FicEQvdEwrdGNRUENq?=
+ =?utf-8?B?cEJKOGp4ZC91THdoQWxIZmd5YlpveGJ6eUxkdjJNamJUOXFTYmV1SkF5OU9h?=
+ =?utf-8?B?Z2o2WUdKQStoeVFrTFNZLzFBcnR4ZjFEL2ZHa1pvUDAwTzJGcW5GSW84bENi?=
+ =?utf-8?B?azA4Z2pSdFVEM0lGbXJ4SzFJbWVER2M0NVNTSHROUDZjTW9GWHduRnlZV0tt?=
+ =?utf-8?B?NHFYd2FKQjNReUdheWt1M2NKWVY2REh6MGphNG1hVFBqZ0oxY2hiaWJSOXZh?=
+ =?utf-8?B?UjFza0lzbmNUNzVCczdRblE4YTlGVkJXMGFQYjJXZXFpSzJ5Z1BCRk45TVQ2?=
+ =?utf-8?B?aUd3eWQ4UURpd1g0V1g1Z0NlcUE4STE4dGxNM2RwQ2w2YlNqOU52SlZBVnpx?=
+ =?utf-8?B?eFNERnVTUHNUc25VRUJvbERhR0tmRTNLRzd3V3B0azIyc3FkSU43dDh3NEVa?=
+ =?utf-8?B?UFdHZ1dyZlErY0JHZXF2eElaeXNWbitLWU5xRzFzQlVPMFIyTnhES3piOVc1?=
+ =?utf-8?B?b2toeEhXK2RBV09RbmNFTEVFL3RrNGZUa3Y0V285MEc4bGVoTmJIMldQNjBw?=
+ =?utf-8?B?SlBLdUM0RGxRSE53ZXJkSE1WeWRvVHA4ZmVqUnIvVlRtV0ZKcHpVSHFCY3Bo?=
+ =?utf-8?B?Y0J2amp6Y041SVIyUExqbzVERi8rRW5lOFgybVJRSkpZSGk2bnZadUlXWWNj?=
+ =?utf-8?B?SC82bzg0c2VpQ21SZTJBYlJMUXdZSzNjMGc5MnJTYkNySVlnUVZ0QVdRVDNU?=
+ =?utf-8?B?TlVtTUhhVWVxNXhmT0NpSjJDSnNDUmx0MUt2QWo2dElJQlEyWUFIQkRwdUpM?=
+ =?utf-8?B?N1UxdjVYYWtLSStWQmZzbk80dGpncWY2aWg3Y0NZUFJCVW45bXJBbW5CZWlZ?=
+ =?utf-8?B?MlVtalBtM0hJaDdvUCszRFYyMFlDTUJKcUpUVjZ2amdkTzB4VEY3VnJ4eXFs?=
+ =?utf-8?B?STNiaUx4aGlGdy85RjFFN0hTWFBYVDEyZkxGRXZMNmxOMHJxNEI3ckNSTVlv?=
+ =?utf-8?B?U3UvWStRZmg0TDlmMmNhSC9CN1U5N2lFOUtDbmVNVWdSNlh3YzNxSmRnV0pB?=
+ =?utf-8?B?RTNSc1QyZlJlOFBXMTVseWMvcDRtWW9Jc0J5VnFnWGdkM2IzWWwzOVVOZTNT?=
+ =?utf-8?B?aUhhQmJzaUs0YlNLUTNRQVlRUEZNcVFLLytHbWRXSlhNU1RuR0xCSFNDSlRT?=
+ =?utf-8?B?Vy9BaGhRb2JnaElqdWtTMkp3RUcwZW9Rbkh3T29pYXNhRHFmdElYbUQ1MEZo?=
+ =?utf-8?B?VTBjdUtzN0xpVlJpbWF1L21VdmVISWpZNEhRaU1GQ2R0dDdqbThoYzJLTk5w?=
+ =?utf-8?B?bFR1V250ejE5Umx3Q1RyVWJmeDhIdWtkaDJPU3B2WEp5RmxVT2w1bjZKbHFG?=
+ =?utf-8?B?QkJSYmEzaFJ6MDl2SXdsSC8vdXZ6Skg5bFhzWE9yN3czdTFBc3NKTnVlOGFn?=
+ =?utf-8?B?RGp3U2xGRFNyTzlVaTVnYnFNRGF0K1htSWJ2L3FnQzVtYmliQjFJeHFWL3BW?=
+ =?utf-8?B?SVNnYkIxeVNkVThJeEgxTnh5eTVMMVhTeEdkVE0wbTBsdWlkY3VvMURQUVBs?=
+ =?utf-8?B?QkN4dExuNXM4c0dSVnpUNVBsZFZhRlAxeVE3S3NsNW1GUnluR2lFbUVPQXVG?=
+ =?utf-8?B?TEc4L1Uxb0I1S0pkYjN4bXBYbmlZeFE2OVFzQTJURElyNnZSbmJCL2NGelRK?=
+ =?utf-8?B?M3dXL2IxUUxvK0dUUUJDUWtiV2M3eDFmTk03MmdhN1o2eUN5R2hQcHdWdmt3?=
+ =?utf-8?B?Y3BNZldSTkVYQmFnWGw4b1NaTTQ5MDcrL0xVUGdEa2VTYjZnNkZEaFhyWE9V?=
+ =?utf-8?B?WHNTd01yWHMwUTBVWjV5Vk03Ym5QVjI0WXQ1cjRONUhCdktzeFVqYlRtZEtR?=
+ =?utf-8?B?aXFVOEZOZStJb2hlODI4cmJhTS9wWE5LTC9hZmdBSUFJMzVlemhpeW9GTGlT?=
+ =?utf-8?B?STJnWGtiNHlwMFBpeHJtU1ZJSE9NYTB2aEZZNjdJVTZjRW45OE0vZXZ6YUZy?=
+ =?utf-8?B?VHBqVVR2c2w2dWhxcTEvVmpZMnFSTmtPYWRPaXUzYllUbU5vc2dXbEhIQnkr?=
+ =?utf-8?B?NlZjd1BqZGc5Z01wZmtOL3VuL3J0c3ZldC8wcnlia0xFU3VDcVpxNElDbXJL?=
+ =?utf-8?B?cFRxSDJ1ZC9QT3AzNEx2RCtyNFB6ZG5WY1h1WWphSTd0Wkp0c3dRUExBemFO?=
+ =?utf-8?B?dnNCb0Ntbi9ubzhuT29vSDNpOXpRNFJSUWJ6NjA5SXNFc3pXOXBrZz09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,389 +167,35 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c9ad3a0c-e1a9-4530-10a8-08df5f8a74c9
+X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 17:47:17.8733
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: E5O/xNgTRMYembi6enNcsGH4U3dRi+SdgeXJStztcVJB3yPjJTwKPVXP9qYChDVGpTaNRO4xdvaRcbJ/t7gmhy+MkTh+7CQFpa2UKraY9m0=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYRPR01MB13804
 
-From: Brad Fitzpatrick <bradfitz@tailscale.com>
-
-[ Upstream commit d0eb9632fd987bf3029fc0c845b65ba6b661a41f ]
-
-Send bulk TCP through GRE tunnels carried over UDP by FOU and by GUE,
-each over IPv4 and IPv6, with GRO on at the receiving veth and
-segmentation off at the sender so the receiver gets wire-sized packets
-to merge. Check that the receiver counts no UDP errors.
-
-Verified under virtme-ng: without the previous patch, all four cases
-fail, with the encapsulation socket counting every merged packet in
-UdpInErrors or Udp6InErrors. With it, they pass in a few seconds.
-
-Signed-off-by: Brad Fitzpatrick <bradfitz@tailscale.com>
-Link: https://patch.msgid.link/20261011-bradfitz-gre-fou-gro-b4-v1-2-df713aad1531@tailscale.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-
-LLM Generated explanations, may be completely bogus:
-
-My recommendation is YES for this tree (v7.3.6). The commit adds only a
-test, but the kernel fix it checks is already in 7.3.6, the test applies
-cleanly, and 7.3.y already carries other tests added alongside their
-fixes.
-
-## Phase 1: Commit message
-
-- **1.1 Subject.** Record: subsystem is `selftests: net:`; the verb is
-  "add"; it adds a test for GRO of GRE over FOU and GUE.
-- **1.2 Tags.** Record: author SoB is Brad Fitzpatrick. Committer SoB is
-  Jakub Kicinski, the netdev maintainer. The Link: points to
-  `20261011-bradfitz-gre-fou-gro-b4-v1-2-…`, which is patch 2/2 of a
-  `net` series. There are no Reported-by:, Tested-by:, Fixes: or Cc:
-  stable tags.
-- **1.3 Body.** Record: the test sends bulk TCP over GRE carried by FOU
-  or GUE, over IPv4 and IPv6. GRO is on at the receiver and segmentation
-  is off at the sender. It passes if the receiver counts zero
-  UdpInErrors/Udp6InErrors. Without "the previous patch" all four cases
-  fail; with it they pass.
-- **1.4 Hidden fix?** Record: no. Only test code is touched. It is the
-  regression test for patch 1/2.
-
-## Phase 2: Diff analysis
-
-- **2.1 Inventory.** Record: one line in
-  `tools/testing/selftests/net/Makefile` (TEST_PROGS) and a new 164-line
-  `fou_gre_gro.sh`. No kernel code changes.
-- **2.2 Flow.** Record: the script builds two namespaces joined by a
-  veth, adds FOU/GUE ports and a gre/ip6gre tunnel, and moves 4 MiB with
-  socat. It checks the nstat UDP error counters and the transfer's
-  return code. If GRO did not merge packets, the case is reported as a
-  skip rather than a pass.
-- **2.3 Bug category.** Record: none; this is test coverage for the
-  `gre_gro_complete()` gso_type fix.
-- **2.4 Quality.** Record: no kernel runtime risk. Missing tools or
-  kernel support lead to a skip: `require_command` covers socat, ethtool
-  and nstat, and setup failures return `$ksft_skip`.
-
-## Phase 3: Git history
-
-- **3.1 Blame.** Record: not applicable to a new file. The code it tests
-  is `gre_gro_complete()`, buggy since FOU gained GRO (afe93325bc02).
-  That commit is in this tree.
-- **3.2 Fixes: tag.** Record: none on this commit. The companion fix is
-  upstream 718f364a20ec. In this tree it is 0553db6c101bf, "gre: keep
-  the UDP tunnel GSO type when completing GRO", which changes `gso_type
-  =` to `|= SKB_GSO_GRE`. 3d010c8031e3, the commit that turned the
-  forwarding bug into a local-receive bug too, is also in this tree.
-- **3.3 Related commits.** Record: this is 2/2 of a two-patch series;
-  1/2 is already in 7.3.6.
-- **3.4 Author.** Record: Brad Fitzpatrick (Tailscale) wrote both
-  patches.
-- **3.5 Dependencies.** Record: the test needs these `lib.sh` helpers:
-  `setup_ns`, `cleanup_all_ns`, `log_test`, `log_test_skip`,
-  `check_err`, `ret_set_ksft_status`, `wait_local_port_listen` (ns,
-  port, proto) and `require_command`. All of them exist in this tree
-  with matching signatures.
-
-## Phase 4: Mailing list
-
-- **4.1 Submission.** Record: `b4 dig -c d0eb9632fd987 -a` matched by
-  patch-id to v1 `[PATCH net 0/2] gre: merged GRE-over-FOU/GUE packets
-  are dropped`. There was only one revision.
-- **4.2 Reviewers.** Record: davem, kuba, pabeni, horms, Shuah Khan,
-  Willem de Bruijn, Antoine Tenart, netdev and linux-kselftest were on
-  Cc. Eric Dumazet gave Reviewed-by on 1/2 ("Nice catch, thanks").
-  Patchwork-bot shows the series applied to net on 2026-10-17.
-- **4.3 Bug report.** Record: none linked. The fix's changelog has the
-  author's own measurements: about 26 s with ~9.7k UDP errors before,
-  and 0.2–0.4 s after.
-- **4.4 Series.** Record: two patches; the fix is already backported
-  here.
-- **4.5 Stable discussion.** Record: grepping the saved thread for
-  "stable" found nothing, and no objections were raised.
-
-## Phase 5: Code semantics
-
-- **5.1–5.4 Functions and reachability.** Record: not applicable; no
-  kernel functions change. The fix it covers is reachable by anyone
-  using FOU/GUE GRE tunnels (for example Tailscale-style setups) with
-  GRO on the receiving device.
-- **5.5 Similar tests.** Record: `gre_gso.sh` and `fou_mcast_encap.sh`
-  already exist, but neither covers GRO of GRE inside FOU/GUE.
-
-## Phase 6: Local tree
-
-- **6.1 Tree and code.** Record: `git describe` gives v7.3.6. The code
-  under test, and its fix, are present.
-- **6.2 Apply.** Record: `git apply --check` of the upstream commit
-  d0eb9632fd987 exits 0, so it applies cleanly, including the Makefile
-  hunk between `fin_ack_lat.sh` and `fou_mcast_encap.sh`.
-- **6.3 Already present?** Record: `fou_gre_gro.sh` is not in this tree.
-
-## Phase 7: Subsystem
-
-- **7.1 Subsystem.** Record: networking selftests. The code under test
-  is in net/ipv4 and net/ipv6 GRO (IMPORTANT).
-- **7.2 Activity.** Record: the `selftests/net` area is active, and
-  several selftest commits have already landed in 7.3.y.
-
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected.** Record: only people running kselftests. The
-  kernel is unchanged.
-- **8.2 Triggers.** Record: it runs when the kselftest net suite runs
-  (LKFT, KernelCI and similar).
-- **8.3 Severity.** Record: none for the kernel. The value is a
-  regression guard for a fix that is already backported. That fix stops
-  merged packets from being dropped, which slowed TCP over FOU/GUE GRE
-  tunnels to about one segment per round trip.
-- **8.4 Risk vs. benefit.** Record: low but real benefit (stable CI can
-  confirm 0553db6c101bf works and catch it regressing). Risk is
-  essentially zero (test only, skips when tools are missing).
-
-## Phase 9: Synthesis
-
-**9.1 Evidence for:**
-- It is the companion test, patch 2/2, for a fix already in 7.3.6.
-- It applies cleanly and every helper it needs is present.
-- There is no kernel code change.
-- 7.3.y already took tests added alongside fixes: 3acb86bdf4d70 (bpftool
-  btf dump tests) and 5bcdf3c18c347 (ftrace event-filter-incomplete.tc).
-
-**Evidence against:** by itself it fixes no bug.
-
-**9.2 Stable rules:**
-
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Correct and tested | PASS (author ran it under virtme-ng) |
-| 2 | Fixes a bug | FAIL on its own; it is test coverage for a
-backported fix |
-| 3 | Important issue | Not applicable (the fix it tests addresses
-dropped packets) |
-| 4 | Small and contained | PASS (165 lines, test only) |
-| 5 | No new feature or API | PASS |
-| 6 | Applies to this tree | PASS |
-
-**9.3 Exception category.** Record: none formally. It belongs to the
-regular practice of taking a fix's selftest along with the fix.
-
-**9.4 Decision.** Record: YES. The fix is already in 7.3.6, so this test
-is how stable CI checks that it works and stays fixed. It applies
-cleanly, every helper exists, it cannot affect the running kernel, and
-this tree already took similar tests.
-
-## Verification
-- [Phase 1] Read the upstream commit d0eb9632fd987: SoBs from Brad
-  Fitzpatrick and Jakub Kicinski, a Link: tag, no Fixes:.
-- [Phase 2] Diffstat: Makefile +1, new `fou_gre_gro.sh` +164, no kernel
-  code.
-- [Phase 3] `git show 0553db6c101bf`: the companion fix (upstream
-  718f364a20ec) is in 7.3.6.
-- [Phase 3] `git merge-base --is-ancestor`: afe93325bc02 and
-  3d010c8031e3 are both in HEAD.
-- [Phase 3] `lib.sh`: all eight helpers the script uses exist, and
-  `wait_local_port_listen` takes (ns, port, proto).
-- [Phase 4] `b4 dig -a`: only v1, a two-patch net series. The saved
-  thread has Eric Dumazet's Reviewed-by on 1/2, the patchwork-bot notice
-  that it was applied, and no stable discussion or objections.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` exits
-  0. The test file is absent in this tree.
-- [Phase 7] `git log --diff-filter=A v7.3..HEAD --
-  tools/testing/selftests/` lists new test files from 3acb86bdf4d70 and
-  5bcdf3c18c347.
-- UNVERIFIED: I did not run the test on a 7.3.6 kernel.
-
-**YES**
-
- tools/testing/selftests/net/Makefile       |   1 +
- tools/testing/selftests/net/fou_gre_gro.sh | 164 +++++++++++++++++++++
- 2 files changed, 165 insertions(+)
- create mode 100755 tools/testing/selftests/net/fou_gre_gro.sh
-
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 590b33e16d9fb..55101ed41c524 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -42,6 +42,7 @@ TEST_PROGS := \
- 	fib_rule_tests.sh \
- 	fib_tests.sh \
- 	fin_ack_lat.sh \
-+	fou_gre_gro.sh \
- 	fou_mcast_encap.sh \
- 	fq_band_pktlimit.sh \
- 	gre_gso.sh \
-diff --git a/tools/testing/selftests/net/fou_gre_gro.sh b/tools/testing/selftests/net/fou_gre_gro.sh
-new file mode 100755
-index 0000000000000..21ed50f647ae5
---- /dev/null
-+++ b/tools/testing/selftests/net/fou_gre_gro.sh
-@@ -0,0 +1,164 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Test that GRE packets carried over UDP (FOU or GUE) get through when the
-+# receiver merges them with GRO.
-+#
-+# Send bulk TCP through such tunnels with GRO on at the receiver, and
-+# segmentation off at the sender so the receiver gets wire-sized packets
-+# to merge, and check that the receiver counts no UDP errors (UdpInErrors
-+# or Udp6InErrors). Also check that GRO really merged packets, by comparing
-+# the UDP datagrams the receiver delivered with the packets its veth
-+# received, so that a setup where GRO doesn't engage skips rather than
-+# passes.
-+
-+source lib.sh
-+
-+NSEND=""
-+NRECV=""
-+
-+FOU_PORT=5555
-+TCP_PORT=9000
-+SIZE_MB=4
-+
-+TUN_S=192.168.99.1
-+TUN_R=192.168.99.2
-+
-+cleanup() {
-+	cleanup_all_ns
-+}
-+
-+trap cleanup EXIT
-+
-+# setup_tunnel creates the namespaces, the veth between them and a GRE
-+# tunnel over UDP encapsulation $1 (fou or gue) over IPv$2. It returns
-+# $ksft_skip if the kernel or iproute2 can't set it up.
-+setup_tunnel() {
-+	local encap=$1
-+	local family=$2
-+	local type=gre
-+	local addr_s=10.0.0.1
-+	local addr_r=10.0.0.2
-+	local fou_args="ipproto 47"
-+
-+	if [ "$encap" = gue ]; then
-+		fou_args=gue
-+	fi
-+	if [ "$family" = 6 ]; then
-+		type=ip6gre
-+		addr_s=2001:db8::1
-+		addr_r=2001:db8::2
-+		fou_args="$fou_args -6"
-+	fi
-+
-+	setup_ns NSEND NRECV || return "$ksft_skip"
-+
-+	ip link add veth_s netns "$NSEND" type veth \
-+		peer name veth_r netns "$NRECV" || return "$ksft_skip"
-+	ip -n "$NSEND" addr add 10.0.0.1/24 dev veth_s
-+	ip -n "$NRECV" addr add 10.0.0.2/24 dev veth_r
-+	ip -n "$NSEND" addr add 2001:db8::1/64 dev veth_s nodad
-+	ip -n "$NRECV" addr add 2001:db8::2/64 dev veth_r nodad
-+	ip -n "$NSEND" link set veth_s up
-+	ip -n "$NRECV" link set veth_r up
-+
-+	ip netns exec "$NRECV" ethtool -K veth_r gro on || return "$ksft_skip"
-+	ip netns exec "$NSEND" ethtool -K veth_s tso off gso off \
-+		tx-gre-segmentation off tx-gre-csum-segmentation off \
-+		tx-udp_tnl-segmentation off tx-udp_tnl-csum-segmentation off ||
-+		return "$ksft_skip"
-+
-+	# shellcheck disable=SC2086 # $fou_args is several arguments
-+	ip netns exec "$NSEND" ip fou add port "$FOU_PORT" $fou_args ||
-+		return "$ksft_skip"
-+	# shellcheck disable=SC2086
-+	ip netns exec "$NRECV" ip fou add port "$FOU_PORT" $fou_args ||
-+		return "$ksft_skip"
-+	ip -n "$NSEND" link add gre_t type "$type" \
-+		local "$addr_s" remote "$addr_r" \
-+		encap "$encap" encap-sport auto encap-dport "$FOU_PORT" ||
-+		return "$ksft_skip"
-+	ip -n "$NRECV" link add gre_t type "$type" \
-+		local "$addr_r" remote "$addr_s" \
-+		encap "$encap" encap-sport auto encap-dport "$FOU_PORT" ||
-+		return "$ksft_skip"
-+
-+	ip -n "$NSEND" addr add "$TUN_S/30" dev gre_t
-+	ip -n "$NRECV" addr add "$TUN_R/30" dev gre_t
-+	ip -n "$NSEND" link set gre_t up
-+	ip -n "$NRECV" link set gre_t up
-+}
-+
-+# recv_counter prints the sum of the receiver's nstat counters "$@".
-+recv_counter() {
-+	ip netns exec "$NRECV" nstat -az "$@" |
-+		awk '!/^#/ { n += $2 } END { print n + 0 }'
-+}
-+
-+run_test() {
-+	local encap=$1
-+	local family=$2
-+	local name="GRO of GRE in ${encap^^} over IPv$family"
-+	local datagrams
-+	local packets
-+	local errors
-+	local pid
-+	local rc
-+
-+	RET=0
-+
-+	if ! setup_tunnel "$encap" "$family"; then
-+		log_test_skip "$name"
-+		cleanup_all_ns
-+		return
-+	fi
-+
-+	ip netns exec "$NRECV" socat -u \
-+		TCP4-LISTEN:"$TCP_PORT",bind="$TUN_R",reuseaddr OPEN:/dev/null &
-+	pid=$!
-+	wait_local_port_listen "$NRECV" "$TCP_PORT" tcp
-+
-+	# The timeout only bounds failing runs; passing ones take under a second.
-+	dd if=/dev/zero bs=1M count="$SIZE_MB" 2>/dev/null |
-+		ip netns exec "$NSEND" timeout 20 \
-+			socat -u STDIN TCP4:"$TUN_R":"$TCP_PORT"
-+	rc=$?
-+
-+	# Check the UDP error count rather than the duration, which depends
-+	# on the machine.
-+	errors=$(recv_counter UdpInErrors Udp6InErrors)
-+	check_err "$errors" "$errors UDP errors at the receiver"
-+	check_err "$rc" "transfer failed"
-+
-+	# Without errors, a pass only means something if GRO merged packets:
-+	# then the encapsulation socket sees far fewer datagrams than the
-+	# veth received packets.
-+	datagrams=$(recv_counter UdpInDatagrams Udp6InDatagrams)
-+	packets=$(ip netns exec "$NRECV" \
-+		cat /sys/class/net/veth_r/statistics/rx_packets)
-+	if [ "$RET" -eq 0 ] && [ $((datagrams * 2)) -gt "$packets" ]; then
-+		ret_set_ksft_status "$ksft_skip" \
-+			"GRO didn't merge: $datagrams UDP datagrams from $packets packets"
-+	fi
-+
-+	log_test "$name"
-+	kill "$pid" 2>/dev/null
-+	wait "$pid" 2>/dev/null
-+	cleanup_all_ns
-+}
-+
-+require_command socat
-+require_command ethtool
-+require_command nstat
-+
-+modprobe -q fou
-+modprobe -q ip_gre
-+modprobe -q fou6
-+modprobe -q ip6_gre
-+
-+run_test fou 4
-+run_test gue 4
-+run_test fou 6
-+run_test gue 6
-+
-+exit "$EXIT_STATUS"
--- 
-2.53.0
-
+SGkgQW5kcmV3LA0KDQo+IC0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQo+IEZyb206IElnb3Ig
+VmVsa292IDxpYXZAaWF2Lmx2Pg0KPiBTZW50OiAyMSBEZWNlbWJlciAyMDI2IDE3OjQzDQo+IFRv
+OiBBbmRyZXcgTHVubiA8YW5kcmV3QGx1bm4uY2g+DQo+IENjOiBCaWp1IERhcyA8YmlqdS5kYXMu
+anpAYnAucmVuZXNhcy5jb20+OyBXaWxsZW0gZGUgQnJ1aWpuIDx3aWxsZW1iQGdvb2dsZS5jb20+
+OyBuZXRkZXYtDQo+IGJvdCtzYXNoaWtvQGtlcm5lbC5vcmc7IGhrYWxsd2VpdDFAZ21haWwuY29t
+OyBsaW51eEBhcm1saW51eC5vcmcudWs7IGRhdmVtQGRhdmVtbG9mdC5uZXQ7DQo+IGVkdW1hemV0
+QGtlcm5lbC5vcmc7IGt1YmFAa2VybmVsLm9yZzsgcGFiZW5pQHJlZGhhdC5jb207IHNoZW53ZWku
+d2FuZ0BueHAuY29tOw0KPiBmLmZhaW5lbGxpQGdtYWlsLmNvbTsga21laGx0cmV0dGVyQGdtYWls
+LmNvbTsgeGlhb25pbmcud2FuZ0BueHAuY29tOyBuZXRkZXZAdmdlci5rZXJuZWwub3JnOw0KPiBz
+dGFibGVAdmdlci5rZXJuZWwub3JnDQo+IFN1YmplY3Q6IFJlOiBbUEFUQ0ggbmV0XSBuZXQ6IHBo
+eTogcmVhbHRlazogcmVzdG9yZSB0aGUgUlRMODIxMUYgaW50ZXJydXB0IGVuYWJsZSBvbiByZXN1
+bWUNCj4gDQo+IE9uIE1vbiwgRGVjIDIxLCAyMDI2IGF0IDExOjAyICswMTAwLCBBbmRyZXcgTHVu
+biB3cm90ZToNCj4gPiBQbGVhc2UgcmVtaW5kIHVzIGFib3V0IHRoZSB3aG9sZSBpc3N1ZSBhbmQg
+c3BlY2lmaWNhbGx5IGFib3V0IG12NjQzeHguDQo+IA0KPiBJdCB3YXMgQmlqdSB3aG8gYXNrZWQg
+TWFydmVsbCwgYWRkZWQgdG8gQ2MuIEJpanUsIGNvdWxkIHlvdSBzZW5kIHRoZSByZW1pbmRlcj8N
+Cg0KQXMgcGVyIHRoZSBhbmFseXNpcywNCg0KIiBtdjY0M3h4IGRvZXMgYSBwaHlfaW5pdF9odygp
+LCByZXNldHRpbmcgdGhlIFBIWSwgaXQgYXBwbGllcyBzb21lIGV0aHRvb2wgc2V0dGluZ3MgYW5k
+IHRoZW4gaXQgY2FsbHMNCnBoeV9zdGFydCgpLiBTaW5jZSB3ZSBhcmUgY2FsbGluZyBwaHlfaW5p
+dF9odygpIGFnYWluIGR1cmluZyBwaHlfc3RhcnQoKSx3ZSBtaWdodCBiZSB1bmRvaW5nIHRoZQ0K
+ZXRodG9vbCBzZXR0aW5ncyINCg0KQ2hlZXJzLA0KQmlqdQ0K
