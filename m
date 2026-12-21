@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874350;
-	b=Iq8uKjY4I0zuhBf59EBSc7PYDOd6xEs66xYZDz4Ei5FxThRVo+l0ckaPtLW+26dtQKCX
-	 8XHvCW6oDa/klHQVU1+1QgI98nXWjjE8Y1rJrJiGeQQUTsePp23e782Ilzuwv7Tl97xFU
-	 pdb6+84WtGaFUdJ79d/3CU2mi207rJKkRxx1sKFWRgnBmaJIVH5+ZYUdf3ix1hXoJAbMa
-	 Q0xNFMvaGbeA8TPAB9sCoLoF89p7Ea0FUL1DPu9AV+46cAs/RxShuRoi6Wzzc937N9vKr
-	 41b2NVgMK7RoXqlnejrM5IWJcwVNsaEDSXO3QAnUlz2V+pFJNyrHNUuNLSum1eS8EEA==
+	t=1797874365;
+	b=b9HmnlinfcSP6VPVE498rqBC742Rrvg0uHKfvMFMbFLxNMD1JylVoNv7qkWGT0QIEsmX
+	 Xy0ZLxrxCj4AVRWrQiZFDrXOawemr+LuFKCF9jKAsaEGLJsv0ySPw9tgH8E86UFtkH3ID
+	 IewLINHLfB0QOFk57kp5Z3MagkH6YM1hEn5EKSFIfBPmgOLsx4N/1Zav2MPBTUAX7psJb
+	 9R0TWN9faw6YBgavPx7Qy5eCnzs7HnUD9cS8eiRoma07p4YMSVMLB5ewFosrDXij4NyIo
+	 xtjHfYtTWwo+dQ1Bz7ms3iW0tilVzSuIRF9UhBSwbks63Qon7ocTS18dz6ghlYXsCow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874365;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=UOjYOx3k/kSB3H+mHIzBrr0eHNIywnubDb7soqKOvZs=;
-	b=QwAP2fLy7ZKE3iSCW46G1FtJfLmYhoVAro3uSBwjEAx7ePrj7N1ocYOwfr4RfjPbxF6E
-	 rWsN1Z08rscPUkaUtiKsXjBWgogmXJ0AGewIAskr7WVq7+CTx2xA6FK9/MS6qxSjkxz+U
-	 eu5M1GZ/HP9GCo4Ai/hDsKgDI1J9OnqMpbKFNUC8Aug7A7iLydvy3UKzyt5cKsdQncmWp
-	 RDa0TFVrmFkDy/3NqYi0+cGqYq/v9WIuCmZ5WV6hg00l7eSNw2NH7iy8HMApM+2gwUcaP
-	 49bo4ClLK99+uGfkRIWAr77wL6wyf5NGDQSs2kZY+9HZap6JDf7AhYDifO/Nipz0+wQ==
+	bh=sLRTmUenogJXvT2nCKUdLNeJVRkCb4gvZPUlKiiIJus=;
+	b=OFJbN4PDyzYmOUZgJ7PrKyPTtDNOmnmUULb6iigkxTUtbybX1ycaar5rMWYjyPe4ax5P
+	 fGNZ692OjZOLBiWpbCsdxDAjCNShbGH1r+bruDT4642HMPnGfucHDxAG0XdtPc9sQBN8E
+	 mgQHXt0WD5fhcvSFBYFUCYM6ncMZQjdEZ9Bxe0kBb2y8YaeO8GYpIWtNmPsngBwLbR40O
+	 v+XhnDbk1vu4/iUXCwWweD/JMCQ4QfAysc8eQdYOMRvvI3y75CxzfOeMUlQXdLqvUYfHD
+	 vUwZ79d5Qful55lfhSXcMHAJMpJHFzjHRF3d0Yyhk5/RNaiBpQRvCijcR9oyw3nq6gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+SeJbGE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZI2HsB9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D6F3609BFDB;
-	Mon, 21 Dec 2026 17:32:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A23C607BAAA;
+	Mon, 21 Dec 2026 17:32:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+SeJbGE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EC981F000DA;
-	Mon, 21 Dec 2026 17:32:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZI2HsB9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62FD31F008B3;
+	Mon, 21 Dec 2026 17:32:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874350;
-	bh=UOjYOx3k/kSB3H+mHIzBrr0eHNIywnubDb7soqKOvZs=;
+	s=k20260515; t=1797874364;
+	bh=sLRTmUenogJXvT2nCKUdLNeJVRkCb4gvZPUlKiiIJus=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L+SeJbGELXCcQ2heTrkOiXQxQis+Dna2timyLRbSiNXbuppWbCl4TIOV3kRty6+v1
-	 1ConfK/1j/HFvYnrnb8/4DrIsr8j0foRfCPqS20FKmzBIw5ke8xTd/WP9bAxSchkmE
-	 /W0uisRxtfDHqhptZtRWngST4sfjJ4VcCrgc12vZ5mBMG7KQ4THiiksyyKPKTclFf3
-	 flRl/mjFa5z7SQUiLAzHbspWcZcczCCD7eTc020OSXqhg/cJU+Sf4PguUfcETpDiv5
-	 xqqfdhIIcQoo3WspVRrJrNcd1iS7ebMhdUTTXn8RT9HJ8C0SYNN0gV7yQLehLHNcVJ
-	 fb/bK8rRPaKGg==
+	b=cZI2HsB98IaWvQZPhN2MPY0nZM8Hkizta0yfiZCz20M2lbQq90brR1KHhu/u87sGV
+	 7//zm4PM1Nl9vmfQsfTgKqQi/X78m2YBUfc12vPX2MNdij5u80KKhm/TTD5TWjnjhg
+	 +FSQNhhMsU6MqbYXEm9ewQdVlBsmVc6pWQLCyjWpBgqgeZpjLtoNM0/8vsLjI0TUHL
+	 UVsrr9bIl4Lj5oSMbXuuLWRW15mpA2bI5dcwuJHEbu/lgxsbmqqS1mcVFydUDa4k1P
+	 xMurh0GSfEAVVOVdlZvpLYw9Gdd4CBCeU0J23qxuVbpt2hPfT+mRfmYzS1jWy/czjo
+	 Uor5aonPYVbGw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Javen Xu <javen_xu@realsil.com.cn>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Nicolai Buchwitz <nb@tipi-net.de>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Florian Westphal <fw@strlen.de>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>,
-	hkallweit1@gmail.com,
 	davem@davemloft.net,
 	edumazet@google.com,
 	pabeni@redhat.com,
+	shuah@kernel.org,
 	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: phy: realtek: add support for RTL8261CE_CG
-Date: Mon, 21 Dec 2026 11:58:48 -0500
-Message-ID: <20261221171316.1184659-613-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] selftests: netfilter: nft_queue.sh: only queue icmp echo request/reply
+Date: Mon, 21 Dec 2026 11:58:57 -0500
+Message-ID: <20261221171316.1184659-622-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,315 +75,206 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Javen Xu <javen_xu@realsil.com.cn>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit ca44c21fc117215fdd65c087a19c048ccd52a26e ]
+[ Upstream commit 99fa01d7d1feb14389487d72652065861f7640f6 ]
 
-Add support for RTL8261CE_CG, its phy id is 0x001cc899. RTL8261CE_CG
-share the same sub_phy_id and firmware with RTL8261C_CG.
+The bridge test flakes on debug kernels:
 
-Signed-off-by: Javen Xu <javen_xu@realsil.com.cn>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
-Link: https://patch.msgid.link/20260916081444.497-2-javen_xu@realsil.com.cn
+  FAIL: Expected 10 packets total, but got 24 packets total
+  hook 3 packets 00000008
+  hook 4 packets 00000010
+
+The surplus are icmp fragment reassembly timeouts.  The udp flood in the
+stress test leaves incomplete datagrams behind in ns2 and ns3, 30 seconds
+later their reassembly queues expire and both namespaces send icmp time
+exceeded to ns1's pre-bridge address.  ns3 is not reconfigured when the
+router is turned into a bridge, so its messages arrive via veth2 and are
+then forwarded out of br0. Such packets are locally originated from the
+bridge point of view and are queued from the bridge output and
+postrouting hooks, which is why only those two counters are off.
+
+Restrict the ipv4 rule to echo request/reply, the icmpv6 rule already
+does this.
+
+We used to see 1 flake a day in NIPA before locally queuing this change,
+zero flakes since (over 9 days)
+
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Reviewed-by: Florian Westphal <fw@strlen.de>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `ca44c21fc117` to the checked-out Linux `v7.3.6` tree.** The
-tree already has the RTL8261x driver and the firmware loader that the
-RTL8261CE needs. Its existing entry matches `0x001cc898` exactly, so it
-misses the CE’s `0x001cc899`. The candidate adds that one ID, applies
-cleanly, and builds against the local kernel. This is the device-ID
-addition expressly allowed by the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:16).
+## Analysis: `99fa01d7d1feb` selftests: netfilter: nft_queue.sh: only
+queue icmp echo request/reply
 
-### Phase 1 — Commit message
+### Phase 1: Commit message
+- **1.1** Subsystem is netfilter selftests (`nft_queue.sh`). The verb is
+  "only queue", which narrows a match. The stated aim is to stop a flaky
+  bridge-queue test failure.
+- **1.2** Tags:
+  - Author SoB: Jakub Kicinski (net maintainer)
+  - Reviewed-by: Florian Westphal (netfilter maintainer, who wrote the
+    bridge test)
+  - SoB: Pablo Neira Ayuso (netfilter maintainer)
+  - No Fixes:, Reported-by:, Link: or Cc: stable.
+- **1.3** The bridge test fails on debug kernels with "Expected 10
+  packets total, but got 24". The cause is that the earlier UDP stress
+  test leaves incomplete fragmented datagrams in ns2 and ns3. About 30
+  seconds later their reassembly queues expire and they send ICMP time-
+  exceeded. The bridge test does not reconfigure ns3, so those ICMP
+  packets go through br0. They count as locally originated, so the `ip
+  protocol icmp` rule queues them on the bridge output and postrouting
+  hooks. Jakub reports about one NIPA flake a day before the change and
+  none in 9 days after it.
+- **1.4** This is not a hidden kernel fix. It fixes a false failure in
+  the test itself.
 
-- **1.1 Record:** Subsystem `net: phy: realtek`. Action `add`. The
-  stated intent is to bind the RTL8261CE_CG to the Realtek 10 Gb/s PHY
-  driver.
-- **1.2 Record:** `Signed-off-by: Javen Xu <javen_xu@realsil.com.cn>`,
-  `Reviewed-by: Andrew Lunn <andrew@lunn.ch>`, `Reviewed-by: Nicolai
-  Buchwitz <nb@tipi-net.de>`, `Link: https://patch.msgid.link/2026091608
-  1444.497-2-javen_xu@realsil.com.cn`, and `Signed-off-by: Jakub
-  Kicinski <kuba@kernel.org>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or `Cc` trailers.
-- **1.3 Record:** The author identifies the distinct PHY ID and states
-  that the CE shares the RTL8261C_CG sub-ID and firmware. The message
-  identifies no affected release, crash, or reproducer. [Original
-  submission](https://lists.openwall.net/netdev/2026/09/16/238)
-- **1.4 Record:** The subject describes the change accurately. Its
-  stable value comes from a missing hardware match. The diff contains no
-  hidden error-handling or memory-safety fix.
+### Phase 2: Diff
+- **2.1** One file, +1/-1, in the `load_ruleset()` heredoc.
+- **2.2** Before, the nfq chain queued every IPv4 ICMP packet. After, it
+  queues only echo-request and echo-reply, which matches the icmpv6 rule
+  on the next line.
+- **2.3** Logic fix in the test: the match was too broad.
+- **2.4** Obviously correct. The test only checks ping traffic, so
+  restricting to echo types keeps what it measures. No kernel code
+  changes, so there is no runtime regression risk.
 
-### Phase 2 — Diff
+### Phase 3: Git history
+- **3.1** `ip protocol icmp queue bypass` is at line 95 of this tree.
+  The bridge test that exposes the problem, `8a2cfe7951f67` ("selftests:
+  nft_queue.sh: add a bridge queue test", Florian Westphal), is in v7.2
+  and so in this tree. The stress test `dde1a6084c5ca` is in v7.0.
+- **3.2** There is no Fixes: tag. In practice the flake comes from
+  `8a2cfe7951f67` combined with `dde1a6084c5ca`, and both are present
+  here.
+- **3.3** v7.3 to the fix has no other change to `nft_queue.sh`. The fix
+  stands alone.
+- **3.4** Jakub is the net maintainer and runs NIPA. Florian maintains
+  netfilter and wrote the test.
+- **3.5** No prerequisites. `git apply --check` succeeds on v7.3.6.
 
-- **2.1 Record:** One file, `drivers/net/phy/realtek/realtek_main.c`,
-  with **14 additions and zero deletions**. The two hunks change an ID
-  definition and the `realtek_drvs[]` initializer. No function body
-  changes.
-- **2.2 Record:** Hunk 1 defines `RTL_8261CE_CG` as `0x001cc899`. Hunk 2
-  adds an exact-match entry and assigns the same ten callbacks as the
-  adjacent RTL8261C_CG entry. This affects normal PHY discovery and
-  attachment. [Driver table](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:3404)
-- **2.3 Record:** The existing RTL8261C_CG match compares all 32 bits.
-  The vendor-wide MDIO module alias already covers the CE, but loading
-  the module still leaves phylib needing a matching driver entry. The
-  patch supplies that entry. [Match masks](/home/sasha/linux-
-  cve/include/linux/phy.h:1583) · [MDIO module table](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:3421)
-- **2.4 Record:** Regression risk is low. The exact match selects only
-  the new ID. The material behavior change for CE hardware is that
-  attachment now uses the Realtek initialization path, which returns an
-  error if its existing firmware file cannot be loaded. [Firmware
-  loader](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:581)
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds a single v1, "[PATCH nf-next] …", at
+  `20260918183109.3918131-1-kuba@kernel.org`. The applied version is
+  that v1.
+- **4.2** Florian replied with "Thanks for debugging and fixing this!"
+  and his Reviewed-by. He explained that he had not considered
+  reassembly-timeout ICMP errors when he wrote the test. No objections
+  or NAKs.
+- **4.3** There is no external bug report. The evidence is the NIPA
+  flake rate.
+- **4.4** Standalone, not part of a series.
+- **4.5** Not checked against the stable list (UNVERIFIED). It was sent
+  to nf-next, not nf, so the authors saw it as non-urgent.
 
-### Phase 3 — Git history
+### Phase 5: Semantic analysis
+- `load_ruleset()` is used for the inet tables (prio 0 and 20) and the
+  bridge tables (prio 10 and 20).
+- In `test_queue_stress`, socat floods UDP from `/dev/zero` to ns2 and
+  ns3. `test_queue_bridge` flushes and readdresses only ns1 and ns2; ns3
+  is left alone. That matches the mechanism in the commit message.
+- The same file already restricts ICMPv6 to echo types, and the VRF test
+  matches on `icmp type echo-request`. The fix makes IPv4 consistent
+  with both.
 
-- **3.1 Record:** Blame attributes the `0x001cc898` definition and
-  exact-match entry to Javen Xu’s `b772b5ae4537`. It entered mainline in
-  the `v7.3` cycle and is an ancestor of local `HEAD`. That commit
-  introduced C support with a narrower match, establishing when this
-  coverage gap arose.
-- **3.2 Record:** There is no `Fixes` target to follow. Blame and
-  ancestry independently establish the relevant driver history.
-- **3.3 Record:** `a04171a1cf32` added C firmware loading, and
-  `f0667918d5fc` added D recognition. Both are in this tree. The
-  candidate is patch 1 of 3, and the two later patches concern D
-  variants.
-- **3.4 Record:** Xu authored the original C driver support, its
-  firmware loader, and the D support. Andrew Lunn, one of the
-  candidate’s two reviewers, is a listed Ethernet PHY Library
-  maintainer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:9760)
-- **3.5 Record:** All ten callback implementations are available
-  locally. The preceding upstream commit `3d989d1f40a0` optimizes
-  firmware writes. The candidate applies and compiles without it or
-  either later series patch.
+### Phase 6: This tree (7.3.6)
+- **6.1** The buggy rule, the bridge test and the stress test are all
+  present.
+- **6.2** Applies cleanly.
+- **6.3** No related fix is in the tree.
 
-### Phase 4 — Mailing lists
+### Phase 7: Subsystem
+Kselftest for netfilter nfqueue. It is test code only, but the stable CI
+systems (LKFT, KernelCI, NIPA-style runs) do run net selftests.
 
-- **4.1 Record:** `b4 dig` matched `[PATCH net-next v1 1/3]` by patch
-  ID. `-a` returned v1 as the only matching revision. Lunn and Buchwitz
-  each replied with a review endorsement. The retrieved replies to patch
-  1 contain no objection, requested change, or stable nomination.
-  [Original thread](https://lore.kernel.org/netdev/20260916081444.497-2-
-  javen_xu@realsil.com.cn/)
-- **4.2 Record:** `b4 dig -w` confirmed recipients included PHY
-  maintainers Andrew Lunn and Heiner Kallweit, PHY reviewer Russell
-  King, networking maintainer Jakub Kicinski, Nicolai Buchwitz,
-  `netdev`, and `linux-kernel`. [Archived recipient
-  list](https://lists.openwall.net/netdev/2026/09/16/238)
-- **4.3 Record:** The commit links to the submission. Independent
-  hardware evidence comes from Simon Polack, who reported that the
-  RTL8261CE bound on a Gemtek W1700K and identified its PHY ID as
-  `0x001cc899`, sub-model `0x00`. That board also needed separate SerDes
-  polarity handling for traffic. This verifies the identity and binding
-  on one board. A wider affected-user count is unknown. [Hardware
-  report](https://lists.openwall.net/linux-kernel/2026/09/21/2332) · [ID
-  and sub-model confirmation](https://lists.openwall.net/linux-
-  kernel/2026/09/28/1074)
-- **4.4 Record:** Patch 2 adds RTL8261D firmware and patch 3 adds the
-  RTL8261D_VM ID. Neither supplies anything used by the CE entry. The
-  automated firmware-dependency concern in the thread was addressed to
-  patch 2. [Series cover
-  letter](https://lists.openwall.net/netdev/2026/09/16/237)
-- **4.5 Record:** A separate stable-list discussion is **unverified**.
-  Direct archive searches returned HTTP 403, and the indexed search did
-  not identify a stable-specific discussion. This carries no weight in
-  the verdict.
+### Phase 8: Impact and risk
+- **8.1** Affects people running `nft_queue.sh` on 7.3.y, mainly CI.
+- **8.2** Triggers on timing, mostly on debug and slow kernels: the
+  30-second reassembly timeout has to fire during the bridge test.
+- **8.3** The result is a false FAIL with no kernel impact. Severity is
+  LOW to MEDIUM: flaky tests in stable CI waste triage time and hide
+  real regressions.
+- **8.4** Small benefit, essentially zero risk. A one-line test change
+  cannot regress kernel behaviour.
 
-### Phase 5 — Code semantics
+### Phase 9: Synthesis
+**For backporting:**
+- It removes a confirmed, root-caused flake in a test this tree ships.
+- One line, test-only, reviewed by the test's author, applies cleanly.
+- Stable routinely takes selftest flake fixes when the test is present.
 
-- **5.1 Record:** The only changed runtime object is `realtek_drvs[]`.
-  No functions are added or modified.
-- **5.2 Record:** `module_phy_driver()` registers the array. Phylib
-  dispatches probe and feature discovery during device binding,
-  initialization during attach, and the remaining callbacks during link
-  management, threaded interrupt handling, reset, suspend, and resume.
-  [Driver registration](/home/sasha/linux-
-  cve/drivers/net/phy/phy_device.c:3864) · [PHY
-  probe](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:3685)
-- **5.3 Record:** `rtl8261x_probe()` reads the hardware sub-ID. For
-  `0x00` it selects `rtl_nic/rtl8261c.bin`. `rtl8261x_config_init()`
-  invokes the existing firmware loader when needed. The reported CE sub-
-  ID therefore reaches the intended firmware path without another
-  change. [Probe](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:388) ·
-  [Initialization](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:697)
-- **5.4 Record:** PHY registration leads to `phy_bus_match()` and
-  `genphy_match_phy_device()`. For Clause 45, phylib compares the
-  reported device IDs with the driver’s mask. A match enables the
-  Realtek probe. If no driver has bound, `phy_attach_direct()` has a
-  generic fallback. The verified pre-patch symptom is the missing
-  Realtek binding. Reachability is through hardware discovery, with no
-  unprivileged syscall trigger identified. [Bus
-  match](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:526) ·
-  [Generic fallback](/home/sasha/linux-
-  cve/drivers/net/phy/phy_device.c:1775)
-- **5.5 Record:** Nearby RTL8226 variants also have individual exact-ID
-  entries. I checked the Realtek table and its custom matchers for
-  another path covering `0x001cc899` and found none. [Sibling
-  entries](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:3234)
+**Against:**
+- It fixes no kernel bug.
+- It was sent to nf-next, not the fixes tree.
 
-### Phase 6 — Local applicability
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS (9 days without a flake in NIPA,
+   reviewed by Florian).
+2. Fixes a real bug: PASS, but the bug is in the test, not the kernel.
+3. Important issue: FAIL in the strict sense; selftest fixes are an
+   accepted category.
+4. Small and contained: PASS (+1/-1).
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS.
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
-  `1a0388846138`. The local table contains the RTL8261C_CG callbacks and
-  lacks the CE entry. [Local driver](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:3404)
-- **6.2 Record:** `git apply --check --verbose` succeeded. The hunks
-  moved by 1 and 50 lines and required no edits. I applied the candidate
-  to a temporary copy of the `HEAD` sources and compiled
-  `realtek_main.o` against the configured checkout. The object contains
-  the new CE driver name and the existing C firmware filename.
-- **6.3 Record:** Local code and path-limited history showed no
-  equivalent CE match. The candidate itself is not an ancestor of
-  `HEAD`.
+**Exception category:** a selftest correctness fix, close in spirit to
+build and documentation fixes because it has no runtime risk.
 
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **PERIPHERAL** for this change. It affects one Realtek
-  Ethernet PHY ID. The shared networking and phylib code is untouched.
-- **7.2 Record:** The PHY subsystem is active. The 20 most recent local
-  commits under `drivers/net/phy/` include fixes across multiple
-  vendors. Recent changes to this Realtek file include an RTL8211F
-  resume fix and an internal-PHY EEE fix. Neither supplies the missing
-  CE match.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is systems with this PHY and
-  `CONFIG_REALTEK_PHY` enabled. The local build configuration enables
-  it.
-- **8.2 Record:** The trigger is routine MDIO discovery of the CE ID.
-  The mismatch is deterministic and requires neither a race nor an error
-  condition.
-- **8.3 Record:** **MEDIUM** for affected hardware. The missing match
-  deprives the device of its vendor-specific initialization, including
-  firmware loading. The evidence establishes a binding gap. It does not
-  establish a crash, data loss, or universal loss of connectivity.
-- **8.4 Record:** The benefit is concrete for CE owners and the
-  regression risk is low. The new entry reuses ten existing callbacks
-  and matches a single ID. Availability of `rtl_nic/rtl8261c.bin`
-  matters on affected installations, and the W1700K report limits what
-  can be claimed about link bring-up from this patch alone.
-
-### Phase 9 — Synthesis
-
-- **9.1 Record:** Evidence for backporting includes the missing exact
-  match in `v7.3.6`, hardware confirmation of the ID and sub-ID, two
-  reviews, existing prerequisites, clean application, and a successful
-  object build. The limitations are the firmware requirement and the
-  separate board-specific polarity issue. I did not run a physical PHY
-  test on the patched `v7.3.6` checkout.
-- **9.2 Record:** The six requested stable criteria evaluate as follows.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
-
-  | Criterion | Result | Basis |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Exact match and callback
-  equivalence verified, patched object compiled, CE binding
-  independently observed on hardware. |
-  | Real user-facing issue or permitted device ID | PASS | A documented
-  hardware ID lacks its vendor-driver entry. |
-  | Serious crash, security, corruption, or deadlock | FAIL | The
-  demonstrated issue is hardware recognition. The stable rules expressly
-  allow device IDs independently. |
-  | Small and contained | PASS | 14 additions in one driver file. |
-  | No new feature or API beyond the device ID | PASS | All operations
-  and the firmware path already exist. |
-  | Applies to the local tree | PASS | Both hunks apply without edits
-  and the resulting driver object builds. |
-
-- **9.3 Record:** The applicable exception is **a new device ID for an
-  existing driver**.
-- **9.4 Record:** Backport the candidate on its own to `v7.3.6`. No
-  prerequisite commit or backport adjustment is needed.
+On balance, the test that flakes is in 7.3.y and the stable CI farms run
+it. A one-line fix with no kernel risk that stops false failures is a
+reasonable pick.
 
 ### Verification
+- [Phase 1] `git show 99fa01d7d1feb`: tags are Jakub's SoB, Florian's
+  Reviewed-by and Pablo's SoB; there is no Fixes, Reported-by or Link.
+- [Phase 2] Diff is +1/-1 in the `load_ruleset()` nfq chain, `ip
+  protocol icmp` → `icmp type { echo-request, echo-reply }`.
+- [Phase 3] `git describe HEAD` gives v7.3.6.
+- [Phase 3] `8a2cfe7951f67` (bridge test) is an ancestor of v7.2 and
+  v7.3.
+- [Phase 3] `dde1a6084c5ca` (stress test) is in v7.0.
+- [Phase 3] The fix is in next-20261021, not in v7.3.
+- [Phase 3] `git log v7.3..99fa01d7d1feb -- nft_queue.sh` lists only
+  this commit.
+- [Phase 3] `git apply --check` on the current HEAD succeeds.
+- [Phase 4] `b4 dig -a` shows a single v1 sent to nf-next. The thread
+  contains Florian's R-b and explanation, with no objections.
+- [Phase 5] Read `test_queue_stress` (UDP floods to ns2 and ns3) and
+  `test_queue_bridge` (only ns1 and ns2 readdressed). This is consistent
+  with the commit's mechanism.
+- [Phase 6] Line 95 of the local file has `ip protocol icmp queue
+  bypass`, so the buggy rule is present.
+- UNVERIFIED: the 30-second reassembly-timeout timing (taken from the
+  commit message, not reproduced).
+- UNVERIFIED: whether stable CI has actually seen this flake on 7.3.y.
+- UNVERIFIED: any stable mailing list discussion.
 
-| Phase | Actions performed and results |
-|---|---|
-| 1 | Checked repository root, `HEAD`, release tag, and Makefile
-version. Located the exact subject with a path-limited Git search and
-read the commit body and trailers. The matching project directory had no
-memory index. |
-| 2 | Read `git show --numstat --patch`, both hunks, and the adjacent
-driver entry. `git diff --check` passed. Compared the ten callback
-fields programmatically and evaluated the exact and vendor masks for IDs
-ending in `898`, `899`, and `89a`. Only `899` matched the new entry. |
-| 3 | Blamed the ID and table lines, read the originating commits, and
-checked their ancestry with `git merge-base --is-ancestor`. Checked the
-first release cycle, recent file history, Xu’s path-limited contribution
-history, the preceding optimization, and `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Initial requests
-encountered HTTP 503. Retries recovered the patch-ID match, recipients,
-and ten-message thread. Read the replies, series cover, and independent
-hardware reports. Direct stable-list queries still returned HTTP 403 on
-retry. |
-| 5 | Semcode was unavailable. Traced registration, matching, probe,
-generic fallback, initialization, firmware loading, and callback
-dispatch in the local source. Inspected sibling entries and custom
-matchers. |
-| 6 | Searched local PHY source and file history for the CE name and
-numeric ID, checked candidate ancestry, and ran the clean-apply check.
-Built the patched object in a temporary directory and verified its
-strings. The reviewed driver source in the checkout remained clean. |
-| 7 | Read the PHY maintainer entry, driver Kconfig and Makefile, and
-the 20 most recent path-limited subsystem commits. |
-| 8 | Checked the configured driver, exact-match behavior, firmware-
-error return, generic fallback, and the reported W1700K result. Physical
-operation on this exact local build and the total installed population
-remain unverified. |
-| 9 | Compared the evidence with the checked-out stable rules, including
-their explicit device-ID exception. |
+I couldn't delete `/tmp/nfq-thread` (it holds the downloaded lore
+thread) because it had become the session's working directory and the
+safety check blocked the removal. You can remove it by hand.
 
 **YES**
 
- drivers/net/phy/realtek/realtek_main.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ tools/testing/selftests/net/netfilter/nft_queue.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/phy/realtek/realtek_main.c b/drivers/net/phy/realtek/realtek_main.c
-index 07d38451a397e..b30847226c07d 100644
---- a/drivers/net/phy/realtek/realtek_main.c
-+++ b/drivers/net/phy/realtek/realtek_main.c
-@@ -258,6 +258,7 @@
- #define RTL_8251B				0x001cc862
- #define RTL_8261C				0x001cc890
- #define RTL_8261C_CG				0x001cc898
-+#define RTL_8261CE_CG				0x001cc899
- 
- #define RTL8261C_CE_MODEL		0x00
- #define RTL8261D_MODEL			0x81
-@@ -3413,6 +3414,19 @@ static struct phy_driver realtek_drvs[] = {
- 		.soft_reset		= genphy_c45_pma_soft_reset,
- 		.suspend		= genphy_c45_pma_suspend,
- 		.resume			= genphy_c45_pma_resume,
-+	}, {
-+		PHY_ID_MATCH_EXACT(RTL_8261CE_CG),
-+		.name			= "Realtek RTL8261CE 10Gbps PHY",
-+		.probe			= rtl8261x_probe,
-+		.config_init		= rtl8261x_config_init,
-+		.get_features		= rtl8261x_get_features,
-+		.config_aneg		= rtl8261x_config_aneg,
-+		.read_status		= rtl8261x_read_status,
-+		.config_intr		= rtl8261x_config_intr,
-+		.handle_interrupt	= rtl8261x_handle_interrupt,
-+		.soft_reset		= genphy_c45_pma_soft_reset,
-+		.suspend		= genphy_c45_pma_suspend,
-+		.resume			= genphy_c45_pma_resume,
- 	},
- };
- 
+diff --git a/tools/testing/selftests/net/netfilter/nft_queue.sh b/tools/testing/selftests/net/netfilter/nft_queue.sh
+index 7c857a2e0f349..c8d1f2eb41339 100755
+--- a/tools/testing/selftests/net/netfilter/nft_queue.sh
++++ b/tools/testing/selftests/net/netfilter/nft_queue.sh
+@@ -92,7 +92,7 @@ load_ruleset() {
+ ip netns exec "$nsrouter" nft -f /dev/stdin <<EOF
+ table $family $name {
+ 	chain nfq {
+-		ip protocol icmp queue bypass
++		icmp type { "echo-request", "echo-reply" } queue bypass
+ 		icmpv6 type { "echo-request", "echo-reply" } queue num 1 bypass
+ 	}
+ 	chain pre {
 -- 
 2.53.0
 
