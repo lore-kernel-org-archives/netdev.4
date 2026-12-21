@@ -1,67 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873940;
-	b=wYf8bfC6pWUrvYHNgnvSLJoW65g4NpJu84rxjXSXNPpq25e3XrmsVMcKIRRADgbLIkoA
-	 TwQBNhGxKsk3kSIn3Y+hyG5LUfueDi6rMex0xilzYYrTYr6pG2JIWQSaB8ujds6V2Lx5z
-	 7IPOsoSqkGYH3ZTWkCBo8nrbe6rUEiTGN0yNByqGD0umV+SWBHEhGYx9kP9mDIaQCwJap
-	 TPonl7AX1cLEKY1dx4UvA6bBoZJ4qc6nyHA13NO6+YiAmWjhBeG5sBKTTfTMfjyBDnf7B
-	 F3Fnax867TB7vTrj5GE3iXUlHsp66myuXVzTWKOxD1hAh6qO5lrDVrcgorcxMXPMuTg==
+	t=1797873958;
+	b=aieK5h4QSol+8KizPfEwAkhsNgY2D+k0CqbDyTb/bXbBDBYWKsCT0Tsgl7E0X6FnWDIO
+	 /GLBAxZV7feAMjSdbSXr+AxzYiLDBUhAWx4q8DgelBFEOtjk/6hTImwNxiE4UyuXhkWqx
+	 mQMKQ88Ih4z97DGl2287mArNAoJ/FmN58KcRH3t1mzM1rhZ7XLn9s7swR6Q63VoEDWKDc
+	 tBFmn9gdfhgwgTGkRCR2n3WWNwsoZLTFc5uJJyEuguxZpLg7cKO19sALN8r6UApdg9JjT
+	 sy+/kD3kySjlXF2KycWJEqXIZJFiFfTegvJ+mXQ8FbIL1YWA7PUApexukIZ9dG97W4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873940;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873958;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6ycKSJIvFb93Sm+Z8FmjHDSVxFc5vB7blAy585Z1WYE=;
-	b=CJBPvK8AJVrLb/ljK2LvjkPTCMnbPbHpivqasK2CQTZYT9eH+fJjhaDr2xMlkfsiDCMq
-	 HZhmchd6/qZ6YwwFZWIzuun9nZeFEnKzIJ0tkC8+B02VFE7ot8WVWXBFVHlooSLXrb+8R
-	 zv4Rg2sPlhwqCyzHmWkyNohsiXNjfwAN4pOf4ULNmM7iJRTzMRZJOqU3V4+1fTnW7fQnJ
-	 pdkI/T5k+QVsCLtxMFL1hNTHvzekuWjcbYV1CaHQWXDbZH8axvzr9q47hEKSfgYJVT9Fo
-	 7otchSVXim+dhwtob/YZG+VTq5M3J+/HpVtTE9YyuivFs5CFGDptJT0pyESjSWING8A==
+	bh=ay2UOm/JQrPk+vIl9SIhP1WqJQsHMXpHuTmY+SoiEqE=;
+	b=cqAsg5hkhfUqZNCbrrr53vIeEwTksZm3A5ctjiP+aRSThCHrfAPlqnPDkN4jpZOgkosi
+	 UBnEMPfMWvLdNMtRfN8KHMUZf4g2BwYc524TKlpsrhy4iGqr0I1iKtoYfZTX4D8liTwfT
+	 tdU36IEz3G4LjHEnm+1wdtTEIdDbjlCbFxDPHjJZFUB3B3LwAcrAWMiABDNhcVgNUDei6
+	 lRrOf00nxqEDGp9FwAxPjo7UmnK/ZdxVjjN8VmV0vYoaNZhEVKRlxrykEG9906L6QB1UW
+	 tzTOBFV9yULatqwoxyufaK1fFlhswqYjVRCY9jT43vEiUjBXV963BLA8E9YhKwcm0hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lp7BzdwO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTJcygxO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7361A608A8C3;
-	Mon, 21 Dec 2026 17:25:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10CCF608A8E6;
+	Mon, 21 Dec 2026 17:25:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lp7BzdwO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FC131F000D9;
-	Mon, 21 Dec 2026 17:25:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTJcygxO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CF261F000DB;
+	Mon, 21 Dec 2026 17:25:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873940;
-	bh=6ycKSJIvFb93Sm+Z8FmjHDSVxFc5vB7blAy585Z1WYE=;
+	s=k20260515; t=1797873957;
+	bh=ay2UOm/JQrPk+vIl9SIhP1WqJQsHMXpHuTmY+SoiEqE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lp7BzdwOav9nJjN4vOkSfMs2EEAzkhYL7fv0U/0Fq+qXQvmrgLYo3+9MZN0/dsWIo
-	 x9UlmLztqJNXYYqw8qo+Y5qGrL2M9FRO0w46qlS735N5TiQajBYxSP1egPcXjwy/3F
-	 w2c4i93FWZhuh469MXdhN/2aTl6hjr1hB7f3eEedTI/uxzy91yVC8NnUbYs18QRlRR
-	 jYJmMwsyl9zNuTN0hm6XgOUiYZIpIMunfHBt4u1RsmQac6zVjFQWI7G8acR/BVebCy
-	 l1deW7jqOUKNLfgne7isS4qc/UHXwII5c6jqeyKM0/3d10AkMJZrCm0a9tEQI8b8ih
-	 XEltuD3VA4oPw==
+	b=ZTJcygxOY+12Su+UGXbu5CS9hFO0UoIc7KWgDCQ3QNXAecE9Mxj+ohn0hHkBOHAid
+	 K0yawvp5dzpGzF8huJXtfhXbxuHvzEfPlZvNt2qFiXzd97C6hLcg+l8kJPO1UI3Gu3
+	 mHg0O7erLF6IHYG+rx9tImIgXtF5LqOoROzKI+yQNtAZCSXWkslcwpf6rytiJPhwtt
+	 ils4Zvz17NKIqy7h6ifM7ANX9bSZPVyFDcrWiZi/EExKXX5GHXHV+sjrphvteHITaD
+	 vUqaybIWIRUkul+siM+m9iRRc4L1eJSkVFZrX6KHD77GwAY6DV0xoucHP44hs0T0VG
+	 yZUgvqp+23iKg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hangbin Liu <liuhangbin@kylinos.cn>,
-	Fernando Fernandez Mancera <fmancera@suse.de>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Arnd Bergmann <arnd@arndb.de>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	mathew.j.martineau@linux.intel.com,
-	matthieu.baerts@tessares.net,
+	Larry.Finger@lwfinger.net,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
-	shuah@kernel.org,
+	linux-wireless@vger.kernel.org,
+	b43-dev@lists.infradead.org,
 	netdev@vger.kernel.org,
-	mptcp@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] selftests: net: update netfilter netlink config
-Date: Mon, 21 Dec 2026 11:55:14 -0500
-Message-ID: <20261221171316.1184659-399-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: b43legacy: work around stack frame size warning
+Date: Mon, 21 Dec 2026 11:55:22 -0500
+Message-ID: <20261221171316.1184659-407-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -80,295 +77,236 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Hangbin Liu <liuhangbin@kylinos.cn>
+From: Arnd Bergmann <arnd@arndb.de>
 
-[ Upstream commit c2437bf72a371a6b4d4442c3e946187eafae09fc ]
+[ Upstream commit f07554557ff2dacb36e05343e54a3323d0e010e6 ]
 
-Since commit d4349ba9872d ("netfilter: allow nfnetlink built-in only"),
-NETFILTER_NETLINK was changed to a bool. Use 'y' instead of 'm'.
-Otherwise the build emits:
+I came across a rare warning in the b43legacy driver while building
+randconfig kernels using clang-21.1.8, with KASAN enabled:
 
-  .config:5688:warning: symbol value 'm' invalid for NETFILTER_NETLINK
+drivers/net/wireless/broadcom/b43legacy/main.c:3250:12: error: stack frame size (1392) exceeds limit (1280) in 'b43legacy_wireless_core_init' [-Werror,-Wframe-larger-than]
+ 3250 | static int b43legacy_wireless_core_init(struct b43legacy_wldev *dev)
+      |            ^
 
-Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Reviewed-by: Fernando Fernandez Mancera <fmancera@suse.de>
-Acked-by: Pablo Neira Ayuso <pablo@netfilter.org>
-Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20260917-selftest_config-v1-1-bf25ccbfb18e@kylinos.cn
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+There are no actual large variables on the stack here, just excessive
+spills, and the code looks fine otherwise, so this is really an
+optimization quirk in the compiler. Marking the prepare_phy_data_for_init()
+function as noinline completely avoids the issue, with no function in
+this file using more than 200 bytes of stack space, same as without KASAN.
+
+Link: https://pastebin.com/raw/KpV124Ep # .config
+Link: https://pastebin.com/CxWfsBN0 # assembler output, truncated
+Signed-off-by: Arnd Bergmann <arnd@arndb.de>
+Link: https://patch.msgid.link/20260925130749.4191347-1-arnd@kernel.org
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c2437bf72a37` to the checked-out v7.3.6 tree.** Both the
-MPTCP and netfilter selftest fragments request `m` for a boolean symbol.
-I reproduced the warning with each fragment and verified that it stops
-`olddefconfig` when `KCONFIG_WERROR=1`. The two-line fix made both
-strict builds pass. For each suite, the ordinary build produced a byte-
-identical `.config` before and after the fix.
+**Answer: YES.** This is a build fix for 7.3.6. It applies cleanly,
+changes no runtime behaviour, and fixes a `-Wframe-larger-than` build
+error with clang-21 and KASAN. Main limitation: the error needs an
+uncommon randconfig, so the benefit is small, but the risk is close to
+zero.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `selftests: net`. Action `update`. The patch
-  corrects the requested value of `CONFIG_NETFILTER_NETLINK` in two
-  networking selftest configurations.
-- **1.2 Record:** The committed trailers are listed below. The commit
-  has no `Fixes`, `Reported-by`, `Tested-by`, or stable `Cc` trailer.
+**Step 1.1 (subject)**
+- Subsystem: `wifi: b43legacy:`
+- Verb: "work around"
+- Claimed intent: avoid a clang-21/KASAN stack frame size error in
+  `b43legacy_wireless_core_init()`.
 
-  | Trailer | Value |
-  |---|---|
-  | `Signed-off-by` | Hangbin Liu `<liuhangbin@kylinos.cn>` |
-  | `Reviewed-by` | Fernando Fernandez Mancera `<fmancera@suse.de>` |
-  | `Acked-by` | Pablo Neira Ayuso `<pablo@netfilter.org>` |
-  | `Acked-by` | Matthieu Baerts (NGI0) `<matttbe@kernel.org>` |
-  | `Link` | [Original submission](https://patch.msgid.link/20260917-
-  selftest_config-v1-1-bf25ccbfb18e@kylinos.cn) |
-  | `Signed-off-by` | Jakub Kicinski `<kuba@kernel.org>` |
+**Step 1.2 (tags)**
+- Signed-off-by: Arnd Bergmann (author).
+- Signed-off-by: Johannes Berg (wireless maintainer, applied it).
+- Two pastebin `Link:` tags: the `.config` and the assembler output.
+- `Link:` to patch.msgid 20260925130749.4191347-1-arnd@kernel.org.
+- No Fixes:, Reported-by:, Reviewed-by:, Tested-by: or Cc: stable.
 
-- **1.3 Record:** The author reports `symbol value 'm' invalid for
-  NETFILTER_NETLINK` and identifies `d4349ba9872d` as the change that
-  made the symbol boolean. The message gives the diagnostic and its
-  cause without naming a release or reporting a runtime failure.
-- **1.4 Record:** The subject says “update,” but the body describes a
-  reproducible configuration defect. The strict-build failure gives it a
-  concrete consequence beyond the warning.
+**Step 1.3 (body)**
+- Symptom: `error: stack frame size (1392) exceeds limit (1280) in
+  'b43legacy_wireless_core_init' [-Werror,-Wframe-larger-than]`.
+- Seen with clang-21.1.8 and KASAN in a randconfig build.
+- Cause, per the author: no large stack variables; clang inlines the
+  helper and spills a lot of registers.
+- Effect of the fix, per the author: no function in the file uses more
+  than about 200 bytes of stack.
 
-### Phase 2 — Diff
+**Step 1.4 (hidden fix?)** No runtime bug is hidden here. It is a plain
+build fix.
 
-- **2.1 Record:** The patch changes one assignment in each of two files,
-  totaling **+2/−2**. It modifies no functions. [MPTCP
-  fragment](/home/sasha/linux-
-  cve/tools/testing/selftests/net/mptcp/config:21) · [Netfilter
-  fragment](/home/sasha/linux-
-  cve/tools/testing/selftests/net/netfilter/config:47)
-- **2.2 Record:** The MPTCP hunk changes `CONFIG_NETFILTER_NETLINK=m` to
-  `y`. The netfilter hunk makes the same substitution and leaves the
-  separately defined `CONFIG_NETFILTER_NETLINK_QUEUE=m` intact. Both
-  changes affect kernel configuration for selftests.
-- **2.3 Record:** This is a Kconfig type mismatch. `NETFILTER_NETLINK`
-  is a promptless `bool`. Kconfig rejects the input `m` and accepts `y`.
-  Both fragments request `NF_TABLES=m`, and `NF_TABLES` selects
-  `NETFILTER_NETLINK`. [Symbol definition](/home/sasha/linux-
-  cve/net/netfilter/Kconfig:24) · [Selector](/home/sasha/linux-
-  cve/net/netfilter/Kconfig:455) · [Value parser](/home/sasha/linux-
-  cve/scripts/kconfig/confdata.c:309)
-- **2.4 Record:** The fix is surgical and its regression risk is very
-  low. Both suites resolved to `CONFIG_NETFILTER_NETLINK=y` before and
-  after the change in the ordinary configuration tests. The entire
-  resulting config matched for each suite.
+## Phase 2: Diff analysis
 
-### Phase 3 — Git history
+- **Step 2.1:** one file, +2/−1. Only the declaration of
+  `prepare_phy_data_for_init()` in `main.c` changes. A single-line
+  surgical change.
+- **Step 2.2:** `static void` becomes `static noinline_for_stack void`.
+  The function body is identical. The only effect is that the compiler
+  can no longer inline it into `b43legacy_wireless_core_init()`.
+- **Step 2.3:** build fix (an error under `CONFIG_WERROR`, otherwise a
+  warning). The 1280 limit is the `FRAME_WARN` default for `!64BIT`, so
+  with default settings this hits 32-bit builds only.
+- **Step 2.4:** obviously correct. `noinline_for_stack` is the usual
+  annotation for this. The function runs once per core init and is not
+  hot, so an extra call costs nothing measurable. Regression risk is
+  essentially zero.
 
-- **3.1 Record:** Blame attributes the MPTCP assignment to
-  `8d014eaa9254` and the assignment at the current netfilter path to
-  `3f189349e52a`. Those assignments became invalid with Pablo Neira
-  Ayuso’s `d4349ba9872d`. Ancestry checks place the type change in the
-  v7.2 development cycle, present by v7.2-rc1, and confirm it is an
-  ancestor of this checkout.
-- **3.2 Record:** The commit body identifies the introducing SHA, and
-  the original mailing-list submission explicitly tagged it `Fixes`. Its
-  diff changed `tristate` to `bool` and moved `nfnetlink.o` into the
-  netfilter build object. The intervening local history contains no
-  correction to these two assignments.
-- **3.3 Record:** Recent fragment history includes config sorting
-  (`2aa74c625897`) and an nft offload test (`5394aa0bb00d`). Neither is
-  a missing prerequisite. Both local fragment blobs exactly match the
-  candidate’s parent.
-- **3.4 Record:** Hangbin Liu is a recurring networking selftest
-  contributor. Path-limited author history includes an earlier MPTCP
-  config change (`b83d98c1db29`) and an rtnetlink test fix
-  (`3047957cc686`).
-- **3.5 Record:** The built-in-only conversion is the relevant
-  prerequisite and is present locally. The candidate applies standalone.
+## Phase 3: Git history
 
-### Phase 4 — Mailing-list evidence
+- **Step 3.1:** blame shows `prepare_phy_data_for_init()` dates from
+  75388acd0cd827 (Larry Finger, 2007). The code exists in this tree
+  unchanged.
+- **Step 3.2:** no Fixes: tag. The trigger is compiler behaviour
+  (clang-21), not a kernel commit.
+- **Step 3.3:** recent changes to the file in this tree are treewide
+  `kmalloc_obj` conversions and mac80211 API changes. None touch this
+  function. The fix is standalone.
+- **Step 3.4:** Arnd Bergmann routinely sends compiler warning and build
+  fixes. Sibling fixes of the same kind under `drivers/net/wireless`:
+  - 0e7facea6da2b "wifi: iwlegacy: work around excessive stack usage on
+    clang/kasan"
+  - 2baacfe833460 "wifi: rtlwifi: avoid stack size warning for
+    _read_eeprom_info"
+- **Step 3.5:** no prerequisites. `noinline_for_stack` already exists in
+  this tree and is used, for example, in `brcmfmac/pcie.c:1684`.
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID and found one
-  revision, v1. The six-message thread contains Fernando’s review,
-  Pablo’s and Matthieu’s acknowledgments, and an MPTCP CI report listing
-  successful KVM and performance checks. I found no objection, requested
-  revision, or explicit stable nomination in the thread. [Review thread]
-  (https://lore.kernel.org/netdev/20260917-selftest_config-v1-1-
-  bf25ccbfb18e@kylinos.cn/) · [CI report](https://lore.kernel.org/mptcp/
-  520d28e7-3efb-b479-86b8-6641379aa790@gmail.com/)
-- **4.2 Record:** Original recipients included the netfilter and MPTCP
-  maintainers, networking maintainers, and the `netdev`, `netfilter-
-  devel`, `mptcp`, and `linux-kselftest` lists. Local `MAINTAINERS`
-  confirms Pablo’s netfilter role and Matthieu’s MPTCP role.
-- **4.3 Record:** The linked submission contains the author’s build
-  diagnostic. I found no separate report establishing how many builders
-  encountered it.
-- **4.4 Record:** The author submitted both edits together because they
-  correct the same issue. The revision and thread searches identified a
-  single patch without companion changes.
-- **4.5 Record:** I found no stable-specific discussion. Direct stable-
-  archive queries returned HTTP 403/404, so the broader stable-list
-  history remains unverified and carries no weight in the verdict.
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics
+- **Step 4.1:** `b4 dig` found the submission at
+  https://patch.msgid.link/20260925130749.4191347-1-arnd@kernel.org.
+  Only v1 exists, so the applied version is the only version. The thread
+  (fetched with lei) has no replies: no review comments, no NAKs, no
+  stable nomination.
+- **Step 4.2:** recipients included linux-wireless, b43-dev,
+  llvm@lists.linux.dev, Nathan Chancellor, Nick Desaulniers, Bill
+  Wendling, Justin Stitt and Kees Cook. Johannes Berg applied it.
+- **Step 4.3:** no bug report. Arnd found it in his own randconfig
+  builds.
+- **Step 4.4:** single patch, not part of a series.
+- **Step 4.5:** no stable discussion found in the thread.
 
-- **5.1 Record:** Both changed files are declarative config fragments.
-  There are no modified functions.
-- **5.2 Record:** The build-time consumer is the selftest configuration
-  merge. `make kselftest-merge` discovers fragments, invokes
-  `merge_config.sh -y -m`, and runs `olddefconfig`. Its `-y` option can
-  preserve a pre-existing `y`, so the warning depends on `m` reaching
-  Kconfig. [Make target](/home/sasha/linux-cve/Makefile:1645)
-- **5.3 Record:** In `olddefconfig`, `conf_read()` calls
-  `conf_read_simple()`, which passes the assignment to
-  `conf_set_sym_val()`. The boolean case warns on `m`. `conf_errors()`
-  makes the warning fatal when `KCONFIG_WERROR` is set.
-  [Parser](/home/sasha/linux-cve/scripts/kconfig/confdata.c:309) ·
-  [Error handling](/home/sasha/linux-cve/scripts/kconfig/conf.c:805)
-- **5.4 Record:** A user can reach this path by configuring a kernel in
-  a writable build directory. I reproduced it as UID 1000. No boot,
-  packet traffic, or timing condition was required.
-- **5.5 Record:** Across the checked-out selftest tree, these were the
-  only two explicit `CONFIG_NETFILTER_NETLINK=m` assignments. The BPF
-  selftest fragment already requests `y`. [BPF
-  fragment](/home/sasha/linux-
-  cve/tools/testing/selftests/bpf/config:111)
+## Phase 5: Code semantics
 
-### Phase 6 — Local applicability
+- **Step 5.1:** one function annotated, `prepare_phy_data_for_init()`.
+- **Step 5.2:** its only caller is `b43legacy_wireless_core_init()`
+  (main.c:3286). That function is called from main.c lines 2620, 3464,
+  3575 and 3951 (core init, start, restart and resume paths).
+- **Step 5.3:** the helper only fills fields of `dev->phy` with default
+  values and calls the `b43legacy_default_*` helpers.
+- **Step 5.4:** runtime reachability is irrelevant here. The problem is
+  at compile time.
+- **Step 5.5:** the same clang/KASAN stack-usage workaround pattern has
+  been applied to other wireless drivers (the iwlegacy and rtlwifi
+  commits above).
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138e`. Its Kconfig declares the boolean and both local
-  fragments contain the stale value.
-- **6.2 Record:** `git apply --check --verbose` passed for both files.
-  The matching parent blobs confirm that no context adjustment is
-  needed.
-- **6.3 Record:** The path-limited history search found no equivalent
-  correction, and the before-patch test reproduced the defect on this
-  tree.
+## Phase 6: Local tree
 
-### Phase 7 — Subsystem context
+- **Step 6.1:** the tree is v7.3.6, and the affected code is present at
+  main.c:3210.
+- **Step 6.2:** `git apply --check` of the upstream diff succeeds, so it
+  applies cleanly.
+- **Step 6.3:** no other workaround for this warning is in the tree.
 
-- **7.1 Record:** **IMPORTANT** — networking selftest build
-  infrastructure for MPTCP and netfilter. The patch’s scope is limited
-  to the configurations used to test those subsystems.
-- **7.2 Record:** Networking selftests are actively maintained. The last
-  20 local subsystem commits include changes to MPTCP tests and a
-  netfilter zone-subtest fix.
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+- **Step 7.1:** a legacy Broadcom wireless driver. Peripheral.
+- **Step 7.2:** low activity. The file only receives treewide changes.
 
-- **8.1 Record:** Affected users are developers and CI builders
-  configuring kernels with either fragment.
-- **8.2 Record:** The trigger is deterministic when the merged input
-  contains `m`. I tested each fragment separately against the checkout’s
-  x86-64 defconfig input. Real-world frequency is unverified.
-- **8.3 Record:** **MEDIUM severity.** Ordinary configuration warns and
-  completes. A warnings-as-errors configuration stops before the kernel
-  can be built. The results were the same for both suites.
+## Phase 8: Impact and risk
 
-  | Configuration test | Original fragment | Corrected fragment |
-  |---|---|---|
-  | Ordinary `olddefconfig` | Exit 0, invalid-value warning | Exit 0, no
-  warning |
-  | `KCONFIG_WERROR=1` | Exit 2 from `make` | Exit 0, no warning |
+- **Step 8.1:** affects people building `CONFIG_B43LEGACY` on 32-bit
+  with clang-21+ and KASAN. That mainly means randconfig and CI
+  builders.
+- **Step 8.2:** a build-time trigger only. It becomes a hard failure
+  under `CONFIG_WERROR`, which defaults on with `COMPILE_TEST`, or with
+  `W=e`.
+- **Step 8.3:** the build fails. Severity MEDIUM for affected builders;
+  there is no runtime impact.
+- **Step 8.4:** benefit is low to moderate: a build fix for a supported
+  compiler. Risk is close to zero: one annotation, no logic change. The
+  trade is favourable.
 
-- **8.4 Record:** The benefit is concrete for strict builds. Regression
-  risk is very low given the two assignment changes, clean application,
-  and byte-identical resolved configs. The limited population affected
-  narrows the benefit.
+## Phase 9: Synthesis
 
-### Phase 9 — Stable decision
+**Evidence for**
+- A real build failure with a current, supported clang under `-Werror`.
+- Falls in the build-fix exception category.
+- A one-token, obviously correct change from an expert in this kind of
+  fix, applied by the subsystem maintainer.
+- Applies cleanly to 7.3.6.
 
-- **9.1 Record:** Evidence for backporting includes the local build
-  failure, successful before-and-after verification, exact
-  applicability, maintainer acknowledgments, and CI results. The
-  limiting consideration is scope: ordinary builds complete and the
-  defect affects selftest configuration. Broader stable-list history and
-  the number of affected builders remain unverified.
-- **9.2 Record:** The [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10) explicitly
-  recognize build errors.
+**Evidence against**
+- Only shows up in an uncommon config (32-bit, clang-21, KASAN).
+- Nobody else reviewed it.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Valid boolean value, both
-  strict config tests pass, upstream CI reported success |
-  | Fixes a real user-facing bug | PASS | Reproduced the diagnostic with
-  each local fragment |
-  | Important issue | PASS | Strict builds stop during configuration |
-  | Small and contained | PASS | One assignment in each of two test
-  fragments |
-  | No new feature or API | PASS | Only existing configuration values
-  change |
-  | Applies to this tree | PASS | Both hunks passed `git apply --check`
-  |
+**Unresolved:** whether the sibling iwlegacy and rtlwifi workarounds
+were taken into stable. Not verified, and not relied on for the verdict.
 
-- **9.3 Record:** The **build-fix exception** applies. The patch
-  corrects an invalid Kconfig input that prevents warnings-as-errors
-  builds from proceeding.
-- **9.4 Record:** Backport the candidate unchanged to this checkout.
+**Step 9.2: stable rules checklist**
 
-### Verification
+| # | Rule | Result |
+|---|------|--------|
+| 1 | Obviously correct | PASS: annotation only, function body unchanged
+|
+| 2 | Fixes a real bug | PASS: a real `-Werror` build failure |
+| 3 | Important issue | PASS under the build-fix category; no runtime
+severity |
+| 4 | Small and contained | PASS: 2+/1− |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to this tree | PASS: clean apply |
 
-- **Phase 1:** Read the full commit message and trailers from `git
-  show`. Matched the subject, diagnostic, author, and sign-offs to the
-  supplied candidate.
-- **Phase 2:** Checked `--numstat`, both patch hunks, the Kconfig
-  definitions, and the selectors. Compared the generated configs with
-  `cmp`.
-- **Phase 3:** Ran line-limited blame, inspected both files changed by
-  `d4349ba9872d`, tested ancestry with `git merge-base --is-ancestor`,
-  and checked path-limited fragment, symbol, and author history.
-- **Phase 4:** Ran `b4 dig -c c2437bf72a37` and its `-a`, `-w`, and `-m`
-  forms. Read the retrieved mailbox and cross-checked recipients against
-  `MAINTAINERS`. Direct web fetches failed, but mailbox retrieval
-  succeeded. Stable-specific searches did not establish a separate
-  discussion.
-- **Phase 5:** Traced the Makefile target, merge script, parser, and
-  warning handling in source. Searched all tracked selftest fragments
-  for the assignment.
-- **Phase 6:** Verified the release with `git describe HEAD` and the
-  Makefile version fields. Compared fragment blob IDs, checked local
-  history, and dry-ran the exact patch.
-- **Phase 7:** Inspected the networking maintainer entries and the last
-  20 commits under `tools/testing/selftests/net`.
-- **Phase 8:** The first out-of-tree build detected existing in-tree
-  build artifacts. I used a temporary export of the checked-out
-  configuration sources and ran eight `olddefconfig` tests covering both
-  suites, both patch states, and both warning modes. Local testing
-  covered configuration. Runtime test results came from the published
-  MPTCP CI report.
-- **Phase 9:** Checked the measured failure and patch scope against the
-  checkout’s `Documentation/process/stable-kernel-rules.rst`.
+**Step 9.3 (exception category):** build fix.
+
+**Step 9.4 (decision):** YES, for the reasons above.
+
+## Verification
+
+- [Phase 1] Read the commit with `git show` on f07554557ff2d. Confirmed
+  the tags listed above and no Fixes:, Reported-by: or Cc: stable.
+- [Phase 2] Diff: annotation change only, function body untouched.
+- [Phase 2] `lib/Kconfig.debug`: `FRAME_WARN` defaults to 1280 for
+  `!64BIT` and 2048 for 64BIT. `init/Kconfig`: `WERROR` defaults to
+  `COMPILE_TEST`.
+- [Phase 3] `git blame` on main.c:3210-3215: the code is from
+  75388acd0cd827 (2007).
+- [Phase 3] `git log` on main.c: no related changes in 7.3.6. `git
+  describe --contains` places the upstream commit at next-20260928.
+- [Phase 3] `git grep noinline_for_stack`: the macro exists and is used
+  in `brcmfmac/pcie.c`.
+- [Phase 4] `b4 dig -a`: only v1. `b4 dig -w`: recipients as listed. lei
+  fetch of the thread: no replies.
+- [Phase 5] grep of main.c: one caller of the helper (line 3286);
+  `b43legacy_wireless_core_init()` called at lines 2620, 3464, 3575 and
+  3951.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
+  upstream diff succeeds.
+- UNVERIFIED: the stack size numbers (1392 bytes, about 200 bytes after
+  the fix). I did not reproduce the build; they come from the commit
+  message.
+- UNVERIFIED: whether the sibling iwlegacy and rtlwifi workarounds went
+  to stable.
 
 **YES**
 
- tools/testing/selftests/net/mptcp/config     | 2 +-
- tools/testing/selftests/net/netfilter/config | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ drivers/net/wireless/broadcom/b43legacy/main.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/net/mptcp/config b/tools/testing/selftests/net/mptcp/config
-index 59051ee2a9860..bb9c4c97c6206 100644
---- a/tools/testing/selftests/net/mptcp/config
-+++ b/tools/testing/selftests/net/mptcp/config
-@@ -18,7 +18,7 @@ CONFIG_NET_CLS_ACT=y
- CONFIG_NET_CLS_FW=m
- CONFIG_NETFILTER=y
- CONFIG_NETFILTER_ADVANCED=y
--CONFIG_NETFILTER_NETLINK=m
-+CONFIG_NETFILTER_NETLINK=y
- CONFIG_NETFILTER_XTABLES=m
- CONFIG_NETFILTER_XTABLES_LEGACY=y
- CONFIG_NETFILTER_XT_MATCH_BPF=m
-diff --git a/tools/testing/selftests/net/netfilter/config b/tools/testing/selftests/net/netfilter/config
-index c3c121b6f300a..629b2b29ed1a3 100644
---- a/tools/testing/selftests/net/netfilter/config
-+++ b/tools/testing/selftests/net/netfilter/config
-@@ -44,7 +44,7 @@ CONFIG_NET_CLS_U32=m
- CONFIG_NETDEVSIM=m
- CONFIG_NETFILTER=y
- CONFIG_NETFILTER_ADVANCED=y
--CONFIG_NETFILTER_NETLINK=m
-+CONFIG_NETFILTER_NETLINK=y
- CONFIG_NETFILTER_NETLINK_QUEUE=m
- CONFIG_NETFILTER_SYNPROXY=m
- CONFIG_NETFILTER_XTABLES=m
+diff --git a/drivers/net/wireless/broadcom/b43legacy/main.c b/drivers/net/wireless/broadcom/b43legacy/main.c
+index 6b3e0b2bbca7d..dfff3710dea3d 100644
+--- a/drivers/net/wireless/broadcom/b43legacy/main.c
++++ b/drivers/net/wireless/broadcom/b43legacy/main.c
+@@ -3207,7 +3207,8 @@ static void b43legacy_wireless_core_exit(struct b43legacy_wldev *dev)
+ 	ssb_bus_may_powerdown(dev->dev->bus);
+ }
+ 
+-static void prepare_phy_data_for_init(struct b43legacy_wldev *dev)
++static noinline_for_stack void
++prepare_phy_data_for_init(struct b43legacy_wldev *dev)
+ {
+ 	struct b43legacy_phy *phy = &dev->phy;
+ 	int i;
 -- 
 2.53.0
 
