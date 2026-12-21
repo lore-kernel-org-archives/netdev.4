@@ -1,69 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873969;
-	b=EgVtW4U0C0QTCXwGOg2cUJUggyy18OY5K/Pmxwo42efMtJ3qo4no87gAOfGMS4nH52XR
-	 EHA3SCIAx9f/CABsTNbrmTWwmlni/xHiLXSsyZjXtC03fISmugVrlKgZwoGU9IFWSH1t5
-	 TSlWTeuGGL2c+mRFKBlkLQ6y/SURPDD2bUT+qAGjhnZ2n0ETrcv+x5wFGNEa2KfekZsp7
-	 DYUDNZkyW3ehPVMrzCcKvZDoSnGY9d19gNrMUX2R5ahe9ptAfVgfmnr42XBYgZB81nXue
-	 bHInSZlZc7WyXFwos4t3UEwb1dAeZfB1g4cr2G0FTEzI/meNKn3pQD6giwebblBe5fw==
+	t=1797873995;
+	b=HU/Upae4OZqmQ0k8rEkYdowDW5DFRViRpKgHvwdZLkPrD5rPrZL3X+tf/UfWhz0OQDcc
+	 Pa0XF+EIj++EZt5VbUO8di7k45nJni3NBTR2Y2cc2iPR26W0jfA/G9a1w+p7c/sFn9Dl6
+	 FFZLRmDu/MUP7qpp0hx0DFFMG1bd0UjUfn/+ml8r4nKbhUOGlBVOUd3VMENrsoZ7gB+kr
+	 +Xy6be7/DV+NzcRhvVEv0/CU7sxmscc3+vv4+IPoOc0AQTLU3Z7lqLdjLFNXgkdfEPfn+
+	 l7/i/hk042fThnCOcBtdkxHPAzY9MS8r+g5KxjnG922FeuUTbG9n9eATxHkgqGSQ/nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873969;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873995;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=+1UXJPlq/IsvYskZUvEY8DOJzlIPK86hB1SYCq/N22w=;
-	b=T1FOXrAql4jQecu0G+Nnzp02xd0tkFKLTaYYJRsdkbzOrdJA0M7V72raGaylM8z9UBTr
-	 ANTbBw4C8kb1uQl3uen+NQ4uAI9tsauFlLpzVFnQDBWL28VyGjwLIaDTaf+mJFxYgeEYS
-	 syleGoTkTLHfWKJMNMUhVnxq+3Dm9pQUjI5WUNwHUKHnLkd9Kl3r3x2bNwBVoniSji6HX
-	 a75iIVgySsGvIZ+9ie4bXOgwKz+CdQI+3qGhIbluJQv/qvZ8ricaCHRfM16SWPC1FbPPd
-	 +cjURAGJqf/E2Gm6SlY5SWnQtbfDDJKJuUbyytqMKuFXduyLbcu+fjBCJ8O7XM1GwrQ==
+	bh=fOORM7YAR0G5XT9Yctp9o8mWi5QPCrzoQk1L+2Q/yC8=;
+	b=5Dqh8TBDmxy13wxrHq5dwbhNu+qjfwpvVQtf5YQGb8HFiVTIouoRZnp0dKGenQkKXx+c
+	 91bPRw3Nv6xe6oY5g/FlgjqDnVtIziQxn6bU2nKeIENvXJSxowPyAk94+CkuDLkupJmFR
+	 E5AXD1a5j6QdgPaJT7Dw9hPYrEdXkSfXWj/YHkB8p47rSo5GMGDI+GZNyRDYWmINqfBXC
+	 wUCP/Y0gnLvFGTvJU1KhJM5QTF+Hv6CpnUJou7H/B4ZEVyi7YxnWwzT5jjOUOIm++BkxU
+	 6bzqrsJbWg2Y7Yw1KoJJA95tYfBiVcLLHFaERmUkZPCDIUat3Wrd3wNwLCnpmFTYgLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hs9lgCYT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KbNpMZFf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E84260D1477;
-	Mon, 21 Dec 2026 17:26:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606D660D51E6;
+	Mon, 21 Dec 2026 17:26:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hs9lgCYT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1925E1F000DB;
-	Mon, 21 Dec 2026 17:26:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KbNpMZFf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C993D1F000DD;
+	Mon, 21 Dec 2026 17:26:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873969;
-	bh=+1UXJPlq/IsvYskZUvEY8DOJzlIPK86hB1SYCq/N22w=;
+	s=k20260515; t=1797873995;
+	bh=fOORM7YAR0G5XT9Yctp9o8mWi5QPCrzoQk1L+2Q/yC8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Hs9lgCYTtxJcWYZxUouxoq3hbPwsUeoqHrRvoDdfSAOFnkGEtEvZUO/mW4+7DMvwr
-	 HvqAX+VKEsCkL3kzdjm8hO8fS5RQ154RveVt+1QCpt5i98uzIXbCwMebw39C4Sgkd6
-	 Gq79P1/jDcEPiWIhZXlqV6ZS0bXu7Z8JdVG9fKF/9/tni1+9fWMmBq6FXiypLTSC9Y
-	 JKOPxzVA+7xlUmUF591aGU7JGyPN9kwTyPyeKVRSc/e9ytM4XkgAA85uub0i3jH8cR
-	 zDexVdiEmrK+39NF/90fWYhHJGXgRjCo4gFMmGsK5/so0/1SloG+OFwEpAktSmUasZ
-	 ZaEqO2yy/+FLg==
+	b=KbNpMZFfqpeWUS4M/MUaLgdzr6v/LishT8ya5irW+NxlQOITMHsDsyPRnpFrmrjaw
+	 r1JiUrz0/UE7FZh2bR7J8e4yEKiX1st+Wi9KpEa95kpCTXRkBuqwhP3z2Ri/YAfzMn
+	 1KBMF0bDQ1BaWObBRrl7hNUx1JIx1cYhKD1Dudzzlk3VR9nDvvv7qEIUKXhnTM2UU3
+	 KNjhAPt9Y2DQE6rQ0bV/JW96G8xtPIWracWMN4Jgq5jFHsnquYPnapHhB4RZEwMk3r
+	 A83SHCKxAA7aIC0f7Uz3SoZUYbFJEgovOUzjxdPkRz574cL4bE8GurCWR16YJ4ewky
+	 OgYlnkcw99J6A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Benjamin Drung <benjamin.drung@canonical.com>,
-	Matthias Brugger <mbrugger@suse.com>,
-	Arend van Spriel <arend.vanspriel@broadcom.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	aspriel@gmail.com,
-	franky.lin@broadcom.com,
-	hante.meuleman@broadcom.com,
 	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
 	linux-wireless@vger.kernel.org,
-	brcm80211-dev-list.pdl@broadcom.com,
-	SHA-cyfmac-dev-list@infineon.com,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: brcmfmac: Add clm_blob firmware for brcmfmac43456-sdio
-Date: Mon, 21 Dec 2026 11:55:27 -0500
-Message-ID: <20261221171316.1184659-412-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] wifi: ath12k: clear chunk paddr and size in ath12k_qmi_free_target_mem_chunk()
+Date: Mon, 21 Dec 2026 11:55:39 -0500
+Message-ID: <20261221171316.1184659-424-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -82,314 +76,374 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Benjamin Drung <benjamin.drung@canonical.com>
+From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
 
-[ Upstream commit 37f9b5f2465dbcee24d86c6a53e504469b787cf1 ]
+[ Upstream commit a1af8645cf2dcdac5c6b3929e1dcb2274ca9f27e ]
 
-On Ubuntu 26.10 these firmware file are missing inside the initrd when
-including the brcmfmac kernel module:
+paddr and size of a chunk are not cleared after the chunk is freed, which
+is safe now since the code checks vaddr only and it is properly cleared
+on free. However, leaving stale values can mislead diagnostics and future
+maintenance. Clear both to reduce such risk, this also aligns with
+ath12k_qmi_free_mlo_mem_chunk().
 
-```
-/usr/lib/firmware/brcm/brcmfmac43436-sdio.clm_blob.zst
-/usr/lib/firmware/brcm/brcmfmac43456-sdio.clm_blob.zst
-```
+Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c5-00302-QCAHMTSWPL_V1.0_V2.0_SILICONZ-1.115823.3
+Tested-on: QCC2072 hw1.0 PCI WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1
 
-So include the clm_blob firmware file for brcmfmac43456-sdio similar to
-the other firmware files.
-
-Signed-off-by: Benjamin Drung <benjamin.drung@canonical.com>
-Reviewed-by: Matthias Brugger <mbrugger@suse.com>
-Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
-Link: https://patch.msgid.link/20260923203739.2560527-3-benjamin.drung@canonical.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Reviewed-by: Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260730-ath12k-align-qmi-memory-v1-2-0fef98dda614@oss.qualcomm.com
+Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `37f9b5f2465d` to the checked-out **v7.3.6** tree. Its brcmfmac
-driver already requests the 43456 SDIO Country Local Matrix (CLM) blob,
-but its module metadata omits the filename. I built the driver before
-and after the change. With the same compressed firmware files available,
-`dracut-install` copied the `.bin.zst` in both tests and copied the
-`.clm_blob.zst` only with the patch. The one-line change applies cleanly
-on its own.
+**Backport `a1af8645cf2d` to the checked-out v7.3.6 tree.** The commit
+message overlooks a reader outside QMI. The ath12k PCI firmware coredump
+code uses a nonzero `paddr` to decide whether to copy a segment, then
+copies `size` bytes from `v.ioaddr`. QMI cleanup can leave precisely
+that descriptor with a nonzero `paddr`, a positive `size`, and a NULL
+`v.ioaddr`. Clearing the fields makes the dump skip a segment that has
+already been freed. This is a code-verified failure path. I found no
+report of this particular host fault in the patch discussion. [QMI
+cleanup](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:2603) · [PCI coredump
+copy](/home/sasha/linux-cve/drivers/net/wireless/ath/ath12k/pci.c:1431)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `wifi: brcmfmac`. Action `Add`. The claimed
-intent is to include the generic 43456 SDIO CLM firmware in the initrd.
+| 1.1 Subject | Subsystem `wifi: ath12k`. Action `clear`. The stated
+intent is to reset a target-memory chunk’s physical address and size
+after freeing it. |
+| 1.2 Tags | `Tested-on` WCN7850 hw2.0 PCI
+`WLAN.HMT.1.1.c5-00302-QCAHMTSWPL_V1.0_V2.0_SILICONZ-1.115823.3`.
+`Tested-on` QCC2072 hw1.0 PCI
+`WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1`. `Signed-off-by`
+Baochen Qiang `<baochen.qiang@oss.qualcomm.com>`. `Reviewed-by`
+Rameshkumar Sundaram `<rameshkumar.sundaram@oss.qualcomm.com>`. `Signed-
+off-by` Jeff Johnson `<jeff.johnson@oss.qualcomm.com>`. The `Link`
+trailer points to the [original
+submission](https://patch.msgid.link/20260730-ath12k-align-qmi-
+memory-v1-2-0fef98dda614@oss.qualcomm.com). There are no `Fixes`,
+`Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailers. |
+| 1.3 Body | The author describes stale metadata, possible confusion
+during diagnostics, and consistency with MLO cleanup. The message gives
+no affected kernel version, observed symptom, or crash trace. |
+| 1.4 Hidden fix | The author’s virtual-address argument holds for QMI’s
+ordinary free and reuse checks. The local PCI coredump has a different
+validity check. That gives the change a standalone correctness benefit.
 |
-| 1.2 Tags | `Signed-off-by: Benjamin Drung
-<benjamin.drung@canonical.com>` · `Reviewed-by: Matthias Brugger
-<mbrugger@suse.com>` · `Acked-by: Arend van Spriel
-<arend.vanspriel@broadcom.com>` · `Link:` [original patch](https://patch
-.msgid.link/20260923203739.2560527-3-benjamin.drung@canonical.com) ·
-`Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. The commit
-carries no `Fixes`, `Reported-by`, `Tested-by`, or stable `Cc` trailer.
-|
-| 1.3 Body | The author observed missing 43436 and 43456 `.clm_blob.zst`
-files in an Ubuntu 26.10 initrd containing brcmfmac. This patch
-explicitly declares only the 43456 file. The reported symptom is an
-incomplete image. The message gives no crash trace or failed boot. |
-| 1.4 Hidden fix | “Add” describes a correction to firmware dependency
-metadata. The affected hardware, filename selection, and CLM download
-path already exist in this checkout. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file,
-`drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c`, with one
-insertion and one deletion. The sole hunk replaces a file-scope macro
-invocation. It modifies no function. |
-| 2.2 Before and after | `BRCMF_FW_DEF` declares the firmware basename
-and advertises `.bin`. `BRCMF_FW_CLM_DEF` emits the same basename and
-`.bin` entry and adds `firmware=brcm/brcmfmac43456-sdio.clm_blob`. The
-change takes effect when tools inspect the built module. |
-| 2.3 Mechanism | Firmware discovery during initramfs construction was
-incomplete. A packaging tool using the old module metadata could omit an
-installed blob that the driver requests during probe. |
-| 2.4 Quality | The existing macro expresses the exact missing
-dependency. Comparing the two SDIO objects showed one additional
-`.modinfo` entry and byte-identical executable `.text`. The intended
-behavioral change is that early probe can now receive the packaged blob.
-[Macro definitions](/home/sasha/linux-
-cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.h:32) |
+| 2.1 Inventory | One file, `drivers/net/wireless/ath/ath12k/qmi.c`,
+**+16/−10**, one hunk. The only modified function is
+`ath12k_qmi_free_target_mem_chunk()`. |
+| 2.2 Before and after | `chunk` aliases `&ab->qmi.target_mem[i]`. For
+fixed memory the helper calls `iounmap()` and clears `v.ioaddr`. For
+coherent DMA it calls `dma_free_coherent()` with `prev_size`, `v.addr`,
+and `paddr`, then clears `v.addr`. The patch adds `paddr = 0` and `size
+= 0` after either release. The existing NULL-pointer `continue` still
+skips both stores for an already-empty entry. |
+| 2.3 Mechanism | The producer and consumer disagree about what marks a
+released descriptor. QMI clears the virtual pointer. Both PCI dump
+sizing and copying test the physical address. Clearing it on release
+makes both passes skip that entry. [Dump sizing](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/pci.c:1317) · [Dump
+copying](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/pci.c:1431) |
+| 2.4 Quality | The two stores occur after the release has consumed its
+arguments. A subsequent firmware request supplies a fresh size. The
+change adds no locking, allocation, or interface change. Its protection
+covers a dump examining a descriptor **after cleanup completes**. It
+supplies no synchronization for a copy already in progress. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `git blame` traces the 43456 declaration to
-`e3062e05e1cf`, which gave BCM4345 revision 9 the correct firmware
-basename. It first appeared in the v5.2 development cycle.
-`885f256f61f9` introduced CLM metadata for neighboring chips in the
-v5.14 cycle and left 43456 on the binary-only macro. Both commits are
-ancestors of local `HEAD`. |
-| 3.2 Fixes target | No `Fixes` trailer to follow. Inspection of those
-two historical diffs establishes the origin of the declaration and the
-later omission. The date when a distribution first shipped this
-particular blob is unverified. |
-| 3.3 File history | Recent local `sdio.c` changes concern control
-reads, reset, and probe cleanup. The related upstream change is
-`8a0f175488bd`, patch 1/2 of this series, which adds a board-qualified
-CLM filename pattern. |
-| 3.4 Author | The path-limited author search found Benjamin Drung’s two
-patches in this series. `MAINTAINERS` lists Arend van Spriel as the
-brcm80211 maintainer. Matthias Brugger, who reviewed this change,
-authored the earlier CLM metadata commit. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:5369) |
-| 3.5 Prerequisites | The local tree contains the CLM declaration macro,
-chip mapping, and firmware loader. Patch 1/2 is independent. Its
-`brcmfmac*-sdio.*.clm_blob` pattern requires a board component and does
-not match `brcmfmac43456-sdio.clm_blob`. |
+| 3.1 Blame | `d889913205cf` introduced ath12k’s pointer-only DMA
+cleanup, first present in v6.3. `48090fae676e` added MLO handling and
+`6757079c5890` added fixed-memory handling. The consequential PCI reader
+arrived later, in `a9b46dd2e483`, first present in v6.13. All four are
+ancestors of this checkout. |
+| 3.2 `Fixes` target | Inapplicable. The candidate has no `Fixes`
+trailer. Blame identified the producer and consumer independently. |
+| 3.3 File history | `303c017821d8` documents QMI allocation failure
+during resume and fixed an earlier crash by preserving the original DMA
+allocation size in `prev_size`. It establishes that resume can reach
+this cleanup path. Its crash trace is for a different fault. Recent
+local changes include `ecb517f97e62` and `42399be44b13` in fixed-memory
+assignment. |
+| 3.4 Author | Baochen Qiang is a regular ath12k contributor and
+authored the earlier resume fix. The local `MAINTAINERS` entry names
+Jeff Johnson as ath12k maintainer. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:22297) |
+| 3.5 Dependencies | This is patch 2/3. Patch 1, `4e286c780d75`, changes
+the allocation retry threshold and is absent from `HEAD`. Patch 2 uses
+none of its additions and passes the local apply check independently.
+Patch 3, `f7f05c443361`, builds on this code for 64 KB alignment. |
 
-### Phase 4 — Mailing list and bug report
+### Phase 4 — Mailing list and external research
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission | `b4 dig` matched the commit by patch ID to `[PATCH
-2/2]` from September 23, 2026. `b4 dig -a` found v1. The retrieved
-thread contains Brugger’s review and van Spriel’s acknowledgement.
-Neither requested changes or raised an objection. The author explicitly
-requested stable backports in the cover letter. [Patch](https://patch.ms
-gid.link/20260923203739.2560527-3-benjamin.drung@canonical.com) · [Cover
-letter](https://patch.msgid.link/20260923203739.2560527-1-
-benjamin.drung@canonical.com) |
-| 4.2 Recipients | `b4 dig -w` identified Drung, van Spriel, Brugger,
-`linux-wireless`, both brcm80211 lists, and `linux-kernel`. The
-maintainer’s acknowledgement is confirmed by his reply. [Maintainer repl
-y](https://patch.msgid.link/20261004122841.1391116-2-
-arend.vanspriel@broadcom.com) |
-| 4.3 Bug report | The posted patch links Ubuntu bug 2168109. On a Pi 5
-Ubuntu image, the reporter generated initrds with and without the
-distribution’s explicit firmware list. Removing the list caused the
-43456 blob to disappear. Launchpad recorded one affected user and zero
-duplicates. The report documents image contents. It provides no measured
-channel loss or hardware boot failure. [Ubuntu bug
-2168109](https://launchpad.net/bugs/2168109) |
-| 4.4 Series | Patch 1/2 advertises board-specific blobs. Patch 2/2
-advertises the generic 43456 fallback. I tested patch 2/2 alone.
-[Companion patch](https://patch.msgid.link/20260923203739.2560527-2-
-benjamin.drung@canonical.com) |
-| 4.5 Stable discussion | The cover letter verifies the author’s stable
-request. Separate stable-list discussion is **unverified**. Direct
-archive requests returned HTTP 403, and stable-scoped liblore queries
-returned HTTP 404. |
+| 4.1 Submission and revisions | `b4 dig` matched by exact patch ID.
+`-a` found v1. The six-message thread contains a series review from
+Rameshkumar Sundaram and an upstream application reply from Jeff
+Johnson. I found no objection, requested revision, or stable nomination
+in that thread. [Original thread and replies](https://lore-
+kernel.gnuweeb.org/linux-wireless/179035001448.3875741.87162184549082837
+54.b4-ty@oss.qualcomm.com/T/) |
+| 4.2 Recipients | `b4 dig -w` identified Baochen Qiang, Jeff Johnson
+`<jjohnson@kernel.org>`, `linux-wireless@vger.kernel.org`, and
+`ath12k@lists.infradead.org`. The maintainer and both lists match the
+local `MAINTAINERS` entry. |
+| 4.3 Bug report | The commit links to the patch submission. The thread
+supplies no independent report, affected-user count, or hardware
+reproduction of the post-cleanup coredump fault. |
+| 4.4 Series context | Patch 1 changes per-device retry thresholds.
+Patch 3 addresses the firmware crash attributed to exhausting TLB
+entries by aligning allocations to 64 KB. Patch 2’s independently
+identifiable effect is on the **host’s handling of freed descriptors**.
+[Series discussion](https://lore-kernel.gnuweeb.org/linux-wireless/17903
+5001448.3875741.8716218454908283754.b4-ty@oss.qualcomm.com/T/) |
+| 4.5 Stable discussion | Direct lore web queries returned HTTP 403. The
+stable-list mirror returned no exact-subject match. A broader function-
+name search returned a release diff with the helper in hunk context. I
+found no stable-specific technical argument for or against this change.
+|
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions changed | None. The changed declaration feeds
-`brcmf_sdio_fwnames[]` through the existing 43456 mapping. [Declaration
-and mapping](/home/sasha/linux-
-cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:621) |
-| 5.2 Callers | `brcmf_sdio_probe()` calls
-`brcmf_sdio_prepare_fw_request()`, which uses that table. The normal
-entry path is the registered `brcmf_ops_sdio_probe()` callback through
-`brcmf_sdiod_probe()`. [SDIO probe](/home/sasha/linux-
-cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c:1098) |
-| 5.3 Callees | `brcmf_fw_alloc_request()` selects the basename by chip
-ID and revision mask. The SDIO request includes `.clm_blob` and marks it
-optional. `brcmf_fw_request_firmware()` tries board-specific names
-first, then the generic path. [SDIO request](/home/sasha/linux-
-cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:4425) ·
-[Firmware fallback](/home/sasha/linux-
-cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c:648) |
-| 5.4 Reachability | On device probe, firmware completion leads through
-`brcmf_attach()`, `brcmf_bus_started()`, and `brcmf_c_preinit_dcmds()`
-to `brcmf_c_process_clm_blob()`. A present blob is downloaded. For an
-absent blob, the driver logs that channels may be limited and returns
-success. The packaging omission is reachable simply by building an
-initramfs from module metadata. [CLM handling](/home/sasha/linux-
-cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:177) |
-| 5.5 Similar patterns | Local SDIO declarations for 43439, 43455, 4354,
-and 4356 already use `BRCMF_FW_CLM_DEF`. The 43456 change follows the
-same convention. [Sibling declarations](/home/sasha/linux-
-cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:619) |
+| 5.1 Modified function | `ath12k_qmi_free_target_mem_chunk()` alone.
+The MLO free helper and allocator visible in the supplied context are
+unchanged. |
+| 5.2 Callers | Five direct call sites exist in local `qmi.c`:
+`ath12k_qmi_alloc_chunk()` on a large allocation failure,
+`ath12k_qmi_alloc_target_mem_chunk()` on unwind,
+`ath12k_qmi_assign_target_mem_chunk()` on assignment error,
+`ath12k_qmi_deinit_service()` on teardown, and
+`ath12k_qmi_free_resource()`. The last wrapper has no in-tree caller in
+this checkout. |
+| 5.3 Callees | MLO entries go to `ath12k_qmi_free_mlo_mem_chunk()`.
+Ordinary entries use `iounmap()` or `dma_free_coherent()`. The virtual
+addresses share a union, so clearing `v.addr` also leaves the dump’s
+`v.ioaddr` NULL. [Descriptor definition](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.h:93) |
+| 5.4 Reachability | The firmware memory-request callback sets the
+segment count, type, and size before assignment or allocation. Error
+cleanup frees existing segments while those entries remain within
+`mem_seg_count`. Separately, an eligible MHI crash notification queues
+reset work. `ath12k_core_reset()` calls `ath12k_coredump_collect()`,
+which dispatches to the PCI dump. The worker requires
+`ATH12K_FLAG_QMI_FW_READY_COMPLETE`. A previously initialized device can
+retain that flag across the suspend/resume power cycle. Thus the
+relevant case is a firmware dump following allocation unwind on a
+previously ready device. I found no direct unprivileged userspace entry
+point. [QMI request](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:3841) · [MHI
+notification](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/mhi.c:151) · [Reset
+worker](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/core.c:1661) |
+| 5.5 Similar patterns | The MLO free helper already zeros both fields
+on its release path. Inside ordinary QMI allocation, reuse requires a
+live virtual pointer. The firmware-response path omits segments for a
+delayed retry. The PCI dump is the decisive additional reader: it
+explicitly includes host DDR, M3 dump, and pageable regions. [Dump type
+mapping](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/coredump.c:12) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Affected tree | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The top-level Makefile agrees. Line 621 contains the
-binary-only 43456 declaration, and the baseline module confirmed the
-missing CLM entry. [Local declaration](/home/sasha/linux-
-cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:621) |
-| 6.2 Applicability | `git apply --check --verbose` passed for the
-upstream commit diff. The isolated builds used this checkout’s driver
-sources with SDIO enabled. No source adjustment or companion patch was
-needed. |
-| 6.3 Equivalent fixes | Path-limited history, source inspection, and
-baseline `modinfo` found no equivalent generic declaration. The baseline
-packaging test independently confirmed the omission. |
+| 6.1 Target | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. The Makefile independently gives `7.3.6`. The local tree
+contains both the pointer-only cleanup and the physical-address-gated
+PCI copy. |
+| 6.2 Apply check | `git apply --check --verbose` succeeded against the
+working tree and `--cached --check` succeeded against the index. The
+sole hunk applied at line 2603 with a one-line offset. No backport
+adjustment is needed. |
+| 6.3 Alternate fixes | The earlier `prev_size` fix is present and
+protects the DMA free length. Inspection of the current producer and
+consumer confirms that the stale-`paddr` condition persists. |
 
 ### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** in scope. The affected code is the
-Broadcom FullMAC SDIO Wi-Fi driver. The runtime benefit concerns devices
-mapped to the 43456 basename. |
-| 7.2 Activity | The latest 20 local brcmfmac commits include recent
-firmware, SDIO, authentication, and device-removal work. Blame shows the
-particular declaration under review dates to 2019. |
+| 7.1 Criticality | **IMPORTANT, driver-specific.** The changed code
+manages firmware memory for the Qualcomm ath12k Wi-Fi driver. The
+concrete reader identified here is PCI coredump collection. |
+| 7.2 Activity | The last 20 local ath12k commits include IRQ cleanup,
+DMA fixes, RX/TX fixes, and resource-leak repairs. The subsystem is
+actively maintained. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Affected users | Systems building an initramfs with brcmfmac SDIO
-and the 43456 blob available in their firmware package. The runtime
-benefit applies when the device probes from that image and needs the
-generic CLM fallback. |
-| 8.2 Trigger | With the module and both compressed firmware files
-installed in the test fixture, metadata-driven packaging consistently
-omitted the CLM file before the change. An explicit distribution
-firmware list can mask the omission. Device timing played no part in the
-reproduction. No unprivileged runtime trigger was established. |
-| 8.3 Severity | **MEDIUM.** The verified failure is an incomplete
-early-boot firmware set for supported Wi-Fi hardware. The driver
-identifies reduced channel availability as a possible consequence.
-Hardware-specific channel loss remains unverified. |
-| 8.4 Trade-off | **Benefit outweighs low risk.** The change fixes a
-reproduced packaging failure. Its costs are one additional file when
-available and use of that file by the existing firmware path during
-early probe. The test verified packaging only. |
+| 8.1 Population | The demonstrated consumer is present on ath12k PCI
+systems built with `CONFIG_ATH12K_COREDUMP`. WCN7850 hw2.0 is one local
+hardware entry with suspend support and a configured firmware dump size.
+[Kconfig](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/Kconfig:53) · [WCN7850
+parameters](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/wifi7/hw.c:450) |
+| 8.2 Conditions | Cleanup must release a dumpable segment with a
+nonzero DMA address, and dump collection must inspect it before it is
+repopulated. Those operations may run sequentially. The frequency of
+that combination and an unprivileged trigger remain unverified. |
+| 8.3 Severity | **HIGH, conditional host fault.** Given that descriptor
+state, the PCI code counts a freed segment and passes a NULL source with
+a positive length to `memcpy_fromio()`. A kernel fault during device
+recovery is the code-derived consequence. I found no field trace of this
+exact sequence. |
+| 8.4 Trade-off | The benefit is narrow but material: a firmware failure
+should not cause the host dump collector to read through NULL.
+Regression risk is low. The patch invalidates metadata only after a real
+release, and the next memory request refreshes the size. |
 
 ### Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** independently reproduced omission and
-correction, existing chip support, one-line scope, clean application,
-maintainer acknowledgement, and author nomination. **Limits:** the blob
-is optional, firmware package contents vary, and the report documents
-one affected user. **Unverified:** physical-radio behavior, actual
-channel loss, and separate stable-list feedback. |
-| 9.2 Stable rules | **1. Correct and tested — PASS.** Object, module,
-and packaging comparisons verified the change. **2. Real user bug —
-PASS.** The distribution report and local fixture reproduce it. **3.
-Important issue — PASS.** Supported hardware can lack its regulatory
-firmware during early initialization. **4. Small and contained — PASS.**
-One declaration in one driver. **5. No new feature or API — PASS.**
-Existing firmware discovery and download interfaces suffice. **6.
-Applies locally — PASS.** The upstream diff applies cleanly and works
-independently. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
-| 9.3 Exception | No special exception is needed. This is a firmware
-dependency correction for existing hardware. |
-| 9.4 Decision | Backport `37f9b5f2465d` on its own to this checkout. |
+**9.1 Record:** Evidence for backporting includes an existing consumer
+of the stale value, an identified host-fault path, two reported hardware
+tests, subsystem review, and a clean standalone apply. The limiting
+evidence is the optional coredump configuration, the specific ordering
+required, and the lack of a reported instance of this exact fault.
+Runtime frequency and independent hardware reproduction remain unknown.
+
+**9.2 Record:** Applying the local [stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:7) gives the following assessment.
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The stores follow release and
+agree with the reader’s validity check. The author records tests on two
+PCI devices. |
+| Fixes a real bug affecting users | PASS | After completed cleanup, the
+PCI dump can treat a freed descriptor as live and copy from its NULL
+virtual address. |
+| Important issue | PASS | The invalid copy can fault the host kernel
+during firmware crash recovery. |
+| Small and contained | PASS | One helper, one file, +16/−10, with two
+substantive stores. |
+| No new feature or API | PASS | Only internal cleanup state changes. |
+| Applies to the local tree | PASS | Both apply checks succeeded without
+edits. |
+
+**9.3 Record:** No device-ID, hardware-quirk, device-tree, build, or
+documentation exception applies.
+
+**9.4 Record:** The existing PCI coredump reader gives this commit
+sufficient standalone technical merit for v7.3.6.
 
 ### Verification
 
-- **Phase 1.** Located the candidate on `origin/master` with a path-
-  limited subject search. `git show` verified the commit identity,
-  message, trailers, and submitted link.
-- **Phase 2.** `git show --numstat --patch`, the two firmware macros,
-  and `MODULE_FIRMWARE` established the one-line scope. Compared both
-  compiled objects’ `.modinfo` and `.text` sections. The sole metadata
-  addition was the generic 43456 CLM filename.
-- **Phase 3.** Ran line-limited `git blame`, inspected `e3062e05e1cf`,
-  `885f256f61f9`, `fdd0bd88ceae`, and `8a0f175488bd`, and tested
-  ancestry against `HEAD` and historical release boundaries. File-,
-  author-, and subject-limited logs established the neighboring changes
-  and series relationship. Checked `MAINTAINERS` for reviewer roles.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants.
-  Read the cover letter, both patches, and review replies from the saved
-  mailbox. Direct web fetches failed, but `b4` retrieved the thread and
-  the Launchpad API returned the bug, comments, affected-user count, and
-  duplicate count. Separate stable-list searches remained inconclusive.
-- **Phase 5.** Traced SDIO registration, probe, firmware mapping and
-  fallback, completion, attach, and CLM download in the local source.
-  Checked the optional-file branch and neighboring SDIO and PCIe
-  declarations.
-- **Phase 6.** Verified the tag, SHA, Makefile version, clean patch
-  application, and tracked working-tree state. The checkout’s `.config`
-  disables brcmfmac, so I enabled SDIO for isolated test builds. The
-  first full-module link lacked the generated module linker script.
-  Supplying it in the temporary build directory produced both modules.
-  The checkout lacks `Module.symvers`, so these were packaging-test
-  builds with modpost warnings. Neither module was loaded.
-- **Phase 7.** Read the driver Kconfig, Makefile, maintainer entry, and
-  latest 20 path-limited subsystem commits to establish configuration
-  scope and activity.
-- **Phase 8.** Compared `modinfo -F firmware`, ran `depmod` and `dracut-
-  install` against temporary roots with compressed fixture files, then
-  inspected both `cpio` archives. An initial staging run used the host
-  firmware path and missed the binary control. With the fixture path
-  supplied explicitly, both archives contained the module and
-  `.bin.zst`. Only the patched archive contained `.clm_blob.zst`.
-- **Phase 9.** Checked the six requested criteria against the local
-  stable rules, upstream ancestry, clean-apply result, and packaging
-  test. The recommendation rests on the verified missing firmware entry
-  and its correction. No hardware test or additional stable-list
-  evidence is assumed.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `HEAD`, Makefile, and project
+instructions. The matching project directory had no `memory/` index.
+Path-limited subject searches located upstream `a1af8645cf2d` on
+`origin/master`. `git show` confirmed the supplied body, trailers, and
+blob IDs. |
+| 2 | `git show --numstat` and the full diff confirmed one file, one
+hunk, +16/−10. Read the descriptor union and the complete free, reuse,
+allocation, and assignment paths. |
+| 3 | Ran line-limited blame on QMI cleanup and the PCI copy. Inspected
+the introducing commits, the earlier resume fix, and both neighboring
+series commits. Used `git merge-base --is-ancestor` against `HEAD` and
+release tags to verify presence and release boundaries. Path-limited
+file, author, and function-history searches established the related
+changes and maintainer context. |
+| 4 | Ran `b4 dig -c a1af8645cf2d`, `-a`, `-w`, and `-m`. Read the six-
+message mbox and the mirrored thread. Followed the commit link and
+searched for bug reports and stable discussion. The direct web fetch
+failed, and the mirror supplied the thread and stable search results. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and function-body
+inspection identified the five direct call sites, the unused wrapper,
+QMI response handling, and the two PCI `paddr` checks. Traced MHI
+callback registration, reset work, firmware-ready flag handling, PCI
+dispatch, and dump type selection. |
+| 6 | `git describe HEAD`, the release commit subject, and the Makefile
+agreed on v7.3.6. Checked the relevant files against `HEAD`, ran
+working-tree and index apply checks, and inspected local history for
+equivalent fixes. Both apply checks passed. |
+| 7 | Read the ath12k `MAINTAINERS` and Kconfig entries and the last 20
+path-limited subsystem commits. |
+| 8 | Inspected suspend/resume, MHI power transitions, reset
+eligibility, segment-count assignments, dump sizing, and the final copy.
+These establish the conditional invalid read. **Unverified:** field
+frequency, an unprivileged trigger, and a hardware occurrence of the
+exact ordering. I did not build or run the patch on hardware. |
+| 9 | Checked the local stable rules against the candidate’s scope,
+reported testing, local applicability, and the verified
+producer/consumer mismatch. The separate firmware-alignment fix was
+excluded from the benefit assessment. |
 
 **YES**
 
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/wireless/ath/ath12k/qmi.c | 26 ++++++++++++++++----------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-index 3cff0f1fe25fa..cea52d4088177 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-@@ -618,7 +618,7 @@ BRCMF_FW_CLM_DEF(43430A1, "brcmfmac43430-sdio");
- BRCMF_FW_DEF(43430B0, "brcmfmac43430b0-sdio");
- BRCMF_FW_CLM_DEF(43439, "brcmfmac43439-sdio");
- BRCMF_FW_CLM_DEF(43455, "brcmfmac43455-sdio");
--BRCMF_FW_DEF(43456, "brcmfmac43456-sdio");
-+BRCMF_FW_CLM_DEF(43456, "brcmfmac43456-sdio");
- BRCMF_FW_CLM_DEF(4354, "brcmfmac4354-sdio");
- BRCMF_FW_CLM_DEF(4356, "brcmfmac4356-sdio");
- BRCMF_FW_DEF(4359, "brcmfmac4359-sdio");
+diff --git a/drivers/net/wireless/ath/ath12k/qmi.c b/drivers/net/wireless/ath/ath12k/qmi.c
+index ac62f1a9eba1f..6ac78db67b8eb 100644
+--- a/drivers/net/wireless/ath/ath12k/qmi.c
++++ b/drivers/net/wireless/ath/ath12k/qmi.c
+@@ -2602,27 +2602,33 @@ static void ath12k_qmi_free_mlo_mem_chunk(struct ath12k_base *ab,
+ static void ath12k_qmi_free_target_mem_chunk(struct ath12k_base *ab)
+ {
+ 	struct ath12k_hw_group *ag = ab->ag;
++	struct target_mem_chunk *chunk;
+ 	int i, mlo_idx;
+ 
+ 	for (i = 0, mlo_idx = 0; i < ab->qmi.mem_seg_count; i++) {
+-		if (ab->qmi.target_mem[i].type == MLO_GLOBAL_MEM_REGION_TYPE) {
++		chunk = &ab->qmi.target_mem[i];
++
++		if (chunk->type == MLO_GLOBAL_MEM_REGION_TYPE) {
+ 			ath12k_qmi_free_mlo_mem_chunk(ab,
+-						      &ab->qmi.target_mem[i],
++						      chunk,
+ 						      mlo_idx++);
+ 		} else {
+ 			if (test_bit(ATH12K_FLAG_FIXED_MEM_REGION, &ab->dev_flags) &&
+-			    ab->qmi.target_mem[i].v.ioaddr) {
+-				iounmap(ab->qmi.target_mem[i].v.ioaddr);
+-				ab->qmi.target_mem[i].v.ioaddr = NULL;
++			    chunk->v.ioaddr) {
++				iounmap(chunk->v.ioaddr);
++				chunk->v.ioaddr = NULL;
+ 			} else {
+-				if (!ab->qmi.target_mem[i].v.addr)
++				if (!chunk->v.addr)
+ 					continue;
+ 				dma_free_coherent(ab->dev,
+-						  ab->qmi.target_mem[i].prev_size,
+-						  ab->qmi.target_mem[i].v.addr,
+-						  ab->qmi.target_mem[i].paddr);
+-				ab->qmi.target_mem[i].v.addr = NULL;
++						  chunk->prev_size,
++						  chunk->v.addr,
++						  chunk->paddr);
++				chunk->v.addr = NULL;
+ 			}
++
++			chunk->paddr = 0;
++			chunk->size = 0;
+ 		}
+ 	}
+ 
 -- 
 2.53.0
 
