@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883337;
-	b=0J/Oi+ZK6X0/U0Y5QhiN6HaNFDM4p0G7FJAMHtutaDKT5ICBG1ax0MSbf89wMXhQJBwX
-	 KPqNerMqeLud9oGohzSbaOZMjeDu8hupV13X0hsqPGxZp908oQYLrkFkiZwlzs+HJ3h+F
-	 BXVpoEsGTg1hMZoPasREfcgju0xbP+5+TA5lRa5ULfbIwJPO0Zv0t0ojN5H7VeoznMrd8
-	 d71jf088NHUhQVhSpsNkD7eK+btj1FsGQQ6OQkgDDwpIYbMS8S4AkjyPWXMBFzBefVmgm
-	 BxS6pMyECSjm8AO476ouUqfJORykqK2uie9L1iEmg2yLj+Uum0PyhqafNz+QPP3gnJA==
+	t=1797883443;
+	b=kgZiDbTyfCJR5v5TlYcschOUrB1zMt9avAUuk33rv8HJp7iMPFN1Xxqyl9mcqnCXPFIp
+	 qTzU1L/vUK83l16QZ4Jmws+ttqiQE8u1LtmrN2pbGbu3lyXcqCC/tvgx4tvo7yv/PXvGT
+	 UiMYbjpt3LDRwrn7sMNTVO4BYoy4BYZhYwKefcXGFr/ytx0iCyD/lD8UTQQPbi8dreit4
+	 OmP17RXBYK0YLhMHfhHHTw+G+1BzvOCHcXlHf1eqzULMqOcojkVhsbapN7Q/yPHHv7f9e
+	 6RThzBxmxEpcTyHqI+010HCvmLoxx4gWyC1j3FI/y8380peH353ZkUJ3GGUMRUenB9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883337;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=0wgApcz0FVlFgh/Q7Pa8Z+PJmwmWLldQjYNJjYC9TjU=;
-	b=Vtxz/gxjozZtmlw+ccWTFMDUA1zMRq84PTTLeTPYW72x4kxAVCFnYaw0W/DQ4EznJxyW
-	 6o1nxW8ygusrvtFJIqV0TZSDXqTF0zQPw/DWhCLFspU5m2crc5IlioNRUbHcip+EBDamh
-	 F3/rXsFkrsPgeggG2Y+vVr6qBXmD221Kf4mASqH3y2A7OlVronnZsdRuzFsONq+y0KvoH
-	 6C5VuKffFOt1efjIS67sRw5FdwO868Ywd2YD1qPfnYgoC/L7zxhe0M+KxHDYk9GXNGBe5
-	 qRpVUsbTZ6KwpqZocRLrvg91KFvjxmJaiJBSJSeNSJoOJX15CvKNC8wMmQFW65HVjMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797883443;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=qFwoNLXF2JlaMKxhKOwhI2y1P44GIMp88rmOeJ+1NTg=;
+	b=HR+qHgpWSuwinATwfLbr/JfXgqy5ChqH4LLg5+LGaqgSPGE2JXvYFax5fT+KxTyBIUcG
+	 K/CR17QWZvAc0qFuNt4RmZurcjJ0+C3/fydVJCfTt8qHPwEtDYzGs/7McfvfHppBWIZim
+	 V7QqWEpAj5fs3ItdUbOj+Y0cyjkyHaQgwjkEkqL4PWKR6lRh/t/VRD0vknK2jYgq2DMlS
+	 Sv3fLH6OSiRdiRivVKBVAlfBjzj4bno+vqhLnIsZDMd62M7xCbZ2sHhcblbgWcLt2AkqK
+	 9ZKD1w/9gZmXxHLDqUIV/nbsDItQ8lNQMZi26wguI64OMw3L+uCZVtv7IGQQMG3W4Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KrHB60vR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B311606A33E;
-	Mon, 21 Dec 2026 20:02:17 +0000 (UTC)
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=M3UCK1z4;
+	arc=none smtp.remote-ip=52.187.6.220
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 68AE5606A334;
+	Mon, 21 Dec 2026 20:04:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68AE5606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KrHB60vR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EB341F000DA;
-	Mon, 21 Dec 2026 20:02:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797883337;
-	bh=0wgApcz0FVlFgh/Q7Pa8Z+PJmwmWLldQjYNJjYC9TjU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=KrHB60vRosydx6Z5csMZQpEnCmhmNznrNp9XIuFtFZqRNH+pmFCVuJ6v3GZCqQDSH
-	 BKwHAhP82Jeptkcqxwi8jYHAjy33X5ruHU8qIftcax5leJIweeOn4/FvgODahKqpkd
-	 S9Yq17oR9g82af62p2BCcCwVvlyUXE+Co4sNI9m/cXMrCVDWVdmCsusJ/mP0nmC7rt
-	 7DEX3OCqQYrYzQC5GWCeJHdB0TQrlTSI3ERURfdgoC+tYztAtrjzEaamSOtdjlh4RS
-	 BzkOIgXuaGvZMbFxdo07znEIqhtilniy3pxeIGwVB7hGv7wfpuk44CMwDUGI4xQpWS
-	 FIZMwSbFjEAyw==
-Subject:
- Re: [PATCH mptcp-net] mptcp: diag: do not dump a released subflow context
-From: netdev-bot+sashiko@kernel.org
-To: matthewmckeever767@gmail.com
-Cc: matttbe@kernel.org, martineau@kernel.org, geliang@kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, dcaratti@redhat.com,
- netdev@vger.kernel.org, mptcp@lists.linux.dev
-Date: Mon, 21 Dec 2026 20:02:15 +0000
-Message-ID: <179788333568.3133.10360915352910642841@kernel.org>
-In-Reply-To: <20261217194500.1004935-1-matthewmckeever767@gmail.com>
-References: <20261217194500.1004935-1-matthewmckeever767@gmail.com>
-X-sashiko-severity: High
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=M3UCK1z4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=qFwoNLXF2JlaMKxhKOwhI2y1P44GIMp88rmOeJ+1NTg=;
+	b=M3UCK1z4kk5rri5MO5z+SKBPZJXmVnI0lIOx3PwQi0Vl2P5ey9xMbZoS39FopI
+	cltHFWALM3tmhjSaGTxCxa6ilk2o35cBKoGIgraXf1KIICRHuBH1ertbF3QFeQvq
+	XRZ4OTe7gnd0Dj1NXr9K5jroBtxqKe9dDc5z4hY4Z3Pfc=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgBnnxouhilrNLeLAA--.48722S2;
+	Tue, 22 Dec 2026 04:03:58 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wD34ekrhilr+NgyAQ--.48534S2;
+	Tue, 22 Dec 2026 04:03:57 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Chris Snook <chris.snook@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [BUG] net: alx: deadlock on alx->mtx in __alx_stop()
+Date: Tue, 22 Dec 2026 04:03:55 +0800
+Message-ID: <179788343555.243262.10403007948040472898@whu.edu.cn>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,109 +62,86 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-CM-TRANSID:Bw4BCgBnnxouhilrNLeLAA--.48722S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxXFW7KFWUGw47Zr17tFW7XFb_yoW5XF4rpa
+	y3KFZrt3y0q34xZ3y7KF10yFy8A3y3trZrCrnxGFs5ZwnrZFZ0kr40y3Z5uFWDK392yF42
+	vrsxXrW5Ar4DAF7anT9S1TB71UUUUj7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBSb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j6r4UM28EF7xvwVC2
+	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAaw2AFwI
+	0_JF0_Jw1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCE
+	c2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r
+	4xMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY
+	02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4
+	IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I
+	3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIx
+	AIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAI
+	cVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26F4j6r4UJwCI42IY6I8E87
+	Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUf0edUUUUU
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQcICGspRmUFcgAAsQ
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi,
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+In Linux v7.4-rc4 (7cd8495c0f16), __alx_stop() in
+drivers/net/ethernet/atheros/alx/main.c calls cancel_work_sync() on
+alx->link_check_wk and alx->reset_wk while holding alx->mtx, while both
+work handlers unconditionally acquire alx->mtx.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+1. Deadlock call paths
+----------------------
+Path A (interface stop / suspend holding alx->mtx):
+  alx_stop()                         (drivers/net/ethernet/atheros/alx/main.c:1362)
+  -> mutex_lock(&alx->mtx)           (main.c:1366)
+  -> __alx_stop(alx)                 (main.c:1367)
+    -> cancel_work_sync(&alx->link_check_wk) (main.c:1263)
+    -> cancel_work_sync(&alx->reset_wk)      (main.c:1264)
 
-- [High] The new check in subflow_get_info() (net/mptcp/diag.c) only
-  tests whether some ULP is still attached.
+  alx_suspend()                      (main.c:1901)
+  -> rtnl_lock()                     (main.c:1908)
+  -> mutex_lock(&alx->mtx)           (main.c:1911)
+  -> __alx_stop(alx)                 (main.c:1912)
+    -> cancel_work_sync(&alx->link_check_wk) (main.c:1263)
+    -> cancel_work_sync(&alx->reset_wk)      (main.c:1264)
 
---
+Path B (work handlers acquiring alx->mtx):
+  alx_link_check()                   (main.c:1373)
+  -> mutex_lock(&alx->mtx)           (main.c:1379)
 
-mptcp: diag: do not dump a released subflow context
+  alx_reset()                        (main.c:1384)
+  -> mutex_lock(&alx->mtx)           (main.c:1388)
 
-This commit adds a check of icsk_ulp_ops in subflow_get_info(), done with
-the subflow socket lock held. The goal is to avoid dumping a subflow
-context that tcp_cleanup_ulp()->subflow_ulp_release() freed while a diag
-dump was running.
+If either link_check_wk or reset_wk is pending or has started running
+before alx_stop() / alx_suspend() acquires alx->mtx, the worker blocks
+on alx->mtx while __alx_stop() waits indefinitely in cancel_work_sync().
+(Note also that alx_check_link() at main.c:1347 can queue reset_wk via
+alx_schedule_reset() while holding alx->mtx.)
 
-> diff --git a/net/mptcp/diag.c b/net/mptcp/diag.c
-> index 70cf9ebce8338..8edcaac0a6805 100644
-> --- a/net/mptcp/diag.c
-> +++ b/net/mptcp/diag.c
-> @@ -30,7 +30,10 @@ static int subflow_get_info(struct sock *sk, struct sk_buff *skb, bool net_admin
->  	slow = lock_sock_fast(sk);
->  	rcu_read_lock();
->  	sf = rcu_dereference(inet_csk(sk)->icsk_ulp_data);
-> -	if (!sf) {
-> +	/* icsk_ulp_data is not always cleared when the context is released,
-> +	 * but icsk_ulp_ops is, with the subflow lock held.
-> +	 */
-> +	if (!sf || !inet_csk(sk)->icsk_ulp_ops) {
+2. Why a minimal fix is non-trivial
+-----------------------------------
+Simply unlocking alx->mtx around cancel_work_sync() inside __alx_stop()
+interacts with paths that do not hold rtnl_lock():
+- The PCI AER callbacks alx_pci_error_detected() (main.c:1948),
+  alx_pci_error_slot_reset() (main.c:1974), and alx_pci_error_resume()
+  (main.c:2000) synchronize via alx->mtx without rtnl_lock(), so
+  dropping alx->mtx mid-teardown in __alx_stop() exposes hardware reset /
+  PCI disable / activate transitions unless coordinated with AER.
+- Also in __alx_stop(), alx_halt() -> alx_netif_stop() (main.c:1113)
+  only calls netif_tx_disable() and napi_disable() when
+  netif_carrier_ok(alx->dev) is true, so care is needed around teardown
+  ordering relative to cancel_work_sync() and alx_resume() error paths.
 
-[Severity: High]
-Does a non-NULL icsk_ulp_ops show that sf is still an MPTCP subflow
-context? The check only tests that some ULP is attached. It does not
-test that the ULP is still MPTCP.
+Possible fix directions:
+- Introduce an outer serialization boundary (or refactor alx_stop() /
+  alx_suspend() so alx_free_irq(), quiescing, and cancel_work_sync()
+  complete before acquiring alx->mtx for alx_halt() / resource teardown,
+  while coordinating PCI AER callbacks via rtnl_lock() or an explicit
+  lifecycle state).
 
-tcp_diag_get_aux() reads the ops without the socket lock and later calls
-get_info() through that saved pointer:
+I have not reproduced this on hardware; it was found by code inspection
+against v7.4-rc4.
 
-net/ipv4/tcp_diag.c:tcp_diag_get_aux() {
-    ...
-	ulp_ops = icsk->icsk_ulp_ops;
-	if (ulp_ops) {
-		err = tcp_diag_put_ulp(skb, sk, ulp_ops, net_admin);
-    ...
-}
+Thanks.
 
-On the passive side, a peer can send an MP_CAPABLE SYN and then a third
-ACK without the MPC option. The child is already in ehash with
-subflow_ulp_ops at that point, so diag can read those ops. Then:
-
-subflow_syn_recv_sock()
-  fallback:
-    mptcp_subflow_drop_ctx(child)
-      subflow_ulp_fallback()
-        icsk->icsk_ulp_ops = NULL;
-        rcu_assign_pointer(icsk->icsk_ulp_data, NULL);
-        tcp_sk(sk)->is_mptcp = 0;
-
-mptcp_stream_accept() then takes the tcpfallback branch and gives the
-application a plain TCP socket. A kTLS server would then call
-setsockopt(TCP_ULP, "tls"). __tcp_set_ulp() allows this because
-icsk_ulp_ops is NULL:
-
-__tcp_set_ulp()
-  tls_init()
-    tls_ctx_create()
-      rcu_assign_pointer(icsk->icsk_ulp_data, ctx);
-  icsk->icsk_ulp_ops = ulp_ops;
-
-Suppose the delayed diag thread resumes in subflow_get_info() after this.
-sf then points to a struct tls_context, and icsk_ulp_ops holds the TLS
-ops, so the new check passes.
-
-The tls_context is then read as a struct mptcp_subflow_context. The bytes
-at the token, remote_token, flags, remote_id and local_id offsets go into
-the netlink reply. With net_admin set, map_seq, rel_write_seq,
-ssn_offset and the other seq fields go in too.
-
-At those offsets, tls_context holds kernel pointers: priv_ctx_tx/rx, the
-iv and rec_seq pointers, the tx_lock wait_list, sk_proto and sk.
-INET_DIAG_INFO dumps do not need CAP_NET_ADMIN, so an unprivileged reader
-could get parts of those pointers.
-
-The same type confusion was possible before this patch, and it comes
-from the same stale icsk_ulp_ops read. This new re-check is meant to
-handle that stale read, though.
-
-Could the re-check test which ULP is attached instead of only testing for
-NULL? One option is to compare inet_csk(sk)->icsk_ulp_ops->get_info with
-subflow_get_info. Another is to also require sk_is_mptcp(sk), since
-subflow_ulp_fallback() clears is_mptcp.
-
->  		err = 0;
->  		goto nla_failure;
->  	}
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217194500.1004935-1-matthewmckeever767%40gmail.com
