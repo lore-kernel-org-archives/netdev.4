@@ -1,104 +1,89 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797879735;
-	b=LI+0OvIcvTwMgf/wlpsGDr6Pd7d9uSOP1V8B2i8UGGFYxl131PbwPEWB7kASievl8vNY
-	 OdjQXxzQtYTy0sL6kcu9OqNPL8bdoAGaJ46z/4xZAqNgevjf3oVwq1PA2YhrkRZpOBye6
-	 ck61p6ZY4l7sZjrHjA5UElkiPkESWKzSqakz8m73tcmluuvOts36MJ/XfDji/gvLxXRmZ
-	 Ksl1Z64KX4Kd0mfbQxP6C30cV+Cb2Hd6CdhaGUyx1Md7xbIqyLYvhEKZ0Bs85nAQwBtNF
-	 +bjrHpJdKw1NayO6xCYVDHUQJDC04PO+Jd66DInBzbDc9vePnRHQcGFv045neOoZUlA==
+	t=1797879913;
+	b=rDfDMtYsM2u7X+gxWlNDVVLKyrHkP5GQhwDcH85atD1JkgvV3CCKnpwz46VllPN0KXqM
+	 wrwfJ6/bhBVHIcGlBBd0EBSW5Pwn9WzsJ2+OxdL6KOby6TOUmbFelyfyrymXu2ODT4sxI
+	 Od0KrXGo3Y77QfjJH+c1sHBTaLeauAye/HcBtVdFMSw6eW4fCsYS5EW4uqvCBx9+Yhzv4
+	 tts0shQNcDS6HXnhujxk0RdwPXLDDC54PhDtOZOOhK/TZEAW6Jr314kfBcHdwPWvSMj3w
+	 56oQ9ibyJX2myfQB5dywN0UN8GUOhgzgtkByoqjgrK5W22byskjTxnnFgHHbt/rfv8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797879735;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797879913;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=O2ygErNXOIXwMDXgc9IiqzW4lMJako9KxY0HOtXKXnA=;
-	b=GCrD8saC6qtnWgt7GP4gfsVDJB6grhkUoMfRo5JVzd3WwwuJKssbDdxZ46AIAte3ekJG
-	 dcVx3tCxfDlbBQFZNR94yY1EkYFA6UwUZv1tnPFE7k3rovsKAun9kSMF2DeQQ8gI/IEtC
-	 az5J9PJTCT2ifIX2T8yeV6VOjUvfStYLiBUqMpykPbHgKz2Y59PtM7qC64/bU4Hn1ZyDM
-	 PeBdyRX94wr3vJU3avyORnaoPoLcKaSySAHCIvApnAF9OlP8D6W+FqnAF818kx1cGySJv
-	 pceZSOjfRNOPtJ73PcOXgJAzZhF4ioOyT/WzYdVXKB3P9ELDEMojv7NHVLGUoVsA5fA==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3FrnevdMSD33ncP6w3j6AFofbpp/rohlbAqxpuAYqL0=;
+	b=kLm7+N8BcbnceY5ttY6cBW4xZgJONd0xamQ73v4VVrdwMANXilrNN2KtVgORQvD/Hgxo
+	 jcdc44SWK80b+alDKPMgz7wL8fMbarjmNaQycVOxJFU50ibpGeO0/ftillnq0rtiTFZs0
+	 i5YI3zXRhbXqYOA9cpPuj2wg9C7OQVEnvD+OwVVomR2Qos1mXwZ6PhwNFGbACpCZlBmgm
+	 w+xEhiLmawB6vzO9Sr7RK3w9RX274xS0bgB+Pdyj06ROHrJZxWRDqumD/a+aJSH8/9kTY
+	 ew7E9lPi42OWXFODduggCH5f+JiewQHsTYUVCGEZT1AWkBR9ZZ1lIDh1CU/MqCbLLVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=K1ahiEk6;
+	dmarc=pass header.from=t0.technology;
+	spf=pass smtp.mailfrom=t0.technology;
+	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=BwVV2Xpc;
 	arc=none smtp.remote-ip=209.85.216.54
 Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AC0B606BA5B
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 19:02:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AC0B606BA5B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACCCF606AB39
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 19:05:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACCCF606AB39
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=t0.technology
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t0.technology
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=K1ahiEk6
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3bbada0ffb8so157803a91.2
-        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 11:02:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=BwVV2Xpc
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b9b4c43f12so1093230a91.1
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 11:05:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1797879734; x=1798484534; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O2ygErNXOIXwMDXgc9IiqzW4lMJako9KxY0HOtXKXnA=;
-        b=K1ahiEk6rgoVorxDtrx5URu0e9gaMLlDHqcY3hMgOpoidjCgr1tQkn5iZVkKG3WMzJ
-         p+pGX86Q3DGCTBcU/jyQIMcMN/FDX1gxwot128CR59lZSrOhsBDdnPqWQb+OETT9sR8I
-         4PiTxh5xzW1wi65a/oRPWSgqSyh1whmirhH+L2XZ92fbjmmLnSbvIVeCFhWxwweN5NR0
-         Lxr2zJuXPo8u2kbxiGIeuhxl5OoDM8Xmj0usrVZvpyVgKYA+fM+xI+3WGTDiht+WSJLX
-         a6OC73nI5IRnbhqNEn5gK1dyxVJKq0EGpm5fjb6jT0DC92hp0bznVxam4RZKQSA6Jnr2
-         9EoQ==
+        d=t0.technology; s=google; t=1797879912; x=1798484712; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3FrnevdMSD33ncP6w3j6AFofbpp/rohlbAqxpuAYqL0=;
+        b=BwVV2XpcdyfN9g7b4Ui+KCtJQlYzVw0nNM+zN2GGpAO/nC2nccGzIDmGrxu+pQJTzO
+         bZgJSIe/g3+j/HRZuny1cGc93BkR39V13SPKtIUoCrvoF7sZ5cyP6cRTKkNW3ztHo2R7
+         eGVP8hYchXnCbEJyWQ7SwsVuntJ1TYE/OrOEM4eTJz24gRl30PRYQgR3l0qRvTDlnfAQ
+         gNMIpZPvrcUCHKaOOuJlioQGECj32bc+apNahi9QZNzOvUhjEq6mR4nE+XeQuSMykKwF
+         SnI+9hLXxRypQevZ4R5XdX2KdtA1/sufcT4al1/YY82s4iiKVZSAORz16rO1AtYIkCXr
+         pc7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797879734; x=1798484534;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=O2ygErNXOIXwMDXgc9IiqzW4lMJako9KxY0HOtXKXnA=;
-        b=MNSgc7yMBvtnxnjRABEzp5bss8e2WtJSDL7XkqoqMRVAvOOJDx2MsPRJY0a9rqnSBz
-         UQxm6Tn+SjU5V3g80X0ak4azqpzbwtZ3LljP866oanopx7MaEkjHoQK7uKplE6Mtmqlg
-         2HQamwLWVqsmPdzRW6oVT3don6jws6kQcw9nnaPSV2SBXevJodI3fYZopt0r7TMLvfIO
-         9HJ9pazg32qlV88YMxpSvMJGj/geUwDhSJmvk8SfN3g+S8WcjJgTF/3sh+DaV8Ck+LKh
-         oCIW0zap8nWj6Go9VqMs6U8XBo2pNXHU8payadvem0MbzfhBfpGggSzOSZFhBsjFIlqt
-         r5Zw==
-X-Forwarded-Encrypted: i=1; AL+hErG0WNlv2YoBIbdoKnf9v4nV1CMRyH+ednS+vgaFjIEroRaFMC3AelEIOhFZ7iZgU5lzbD0zAXk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG48q5aJXiH9B8rwKLi+zyPRjPi8xbtBLbGMdukNFYmVkeJjLWm
-	bpZceVGrIe3qUbcV5YZMuDOeq0ELpm9lUyFiEKO2rU4rO9JkvQTL74qqXVuNXWK0Rog=
-X-Gm-Gg: AZFdTZcB89FyeIk46YBwYaC+WdmWIpdNpRkJQk2W/SCaDEx89uzeNmaFfDmaqxweoti
-	IZYgsEXk8z15S8bfWLj3tLR963Z3UBybOpVnGCkloInu92rUn8rDlyfUDXWko+EFBNJ51ePeC3V
-	4P/D3umF5qmzk9qoSM/BgNGYt1yaLJNVHv+V1YQR0l+4wHqEyBf4jPOPpE0JAc4L/ng6IxGo7eV
-	e1j2D8K6RCMV4fSH55appPJOkiifPcbNThjW+xDa/HO+RW5Qi2PGASrYNxzCMOs1LMY2veRcrQT
-	rXTtN5pq0pggaTu+64j8CIRlc6wq96ooICW8qNANhfITT8cnQ/JpCaSLjmAXawMV1QjrkOtsrsA
-	m9gdqO8DW8o02NbB/7t84ippAD7RqXpPPrpJquEbDM/06Fn3iM5Azll6NaSEST5ZvZNqnHmpwUv
-	NnNck//hcXXIsD1zsmAtI/qIQvAWBpTrcNihp+UyCjzuo1rqKvwm/ryuR8/ouLze0REo6jFy1FV
-	y7eb5325OZgqYjuZMV/kTg8blqp81La07m+JJCFnBFaDzykkSxxTbg6+MdtJGgSNiC+4qEY6xJa
-	DCiv6j7Oc/6ItTa2UIUhua6w/0i7lS7FbtpSpMqkrrmTNAxodUZ4RdJRrhjDG9Fq
-X-Received: by 2002:a17:90a:d2c6:b0:3bb:a2f5:60e9 with SMTP id 98e67ed59e1d1-3bba2f56149mr1644304a91.13.1797879732377;
-        Mon, 21 Dec 2026 11:02:12 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:46::])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce43c12c3e7sm1238826a12.4.2026.12.21.11.02.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:02:11 -0800 (PST)
-Date: Mon, 21 Dec 2026 11:02:10 -0800
-From: Joe Damato <joe@dama.to>
-To: weidongw@illinois.edu
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	hayeswang <hayeswang@realtek.com>, linux-usb@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net v2] r8152: Initialize the read buffer in
- generic_ocp_read()
-Message-ID: <ayl3stOSLVqHdcxW@devvm20253.cco0.facebook.com>
-Mail-Followup-To: Joe Damato <joe@dama.to>, weidongw@illinois.edu,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	hayeswang <hayeswang@realtek.com>, linux-usb@vger.kernel.org,
-	netdev@vger.kernel.org
-References: <20261221-kbug-l2877-v2-1-ec21f8d8e4fb@illinois.edu>
+        d=1e100.net; s=20260707; t=1797879912; x=1798484712;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3FrnevdMSD33ncP6w3j6AFofbpp/rohlbAqxpuAYqL0=;
+        b=SZsSrlCKmBdXdVAZD8Q7pbNdghfXDtwZfZ1UH+G2UPQxT1AHcSP0yBINaxCDt4z7rE
+         I+a38sdb0cnU6+ZRWcPW6u8wqmiXqF54ckIlPCZq3zkgjxisK678sC4kodpH/ZPlde9z
+         W/0Xo09OFxxgOwD4egitg0Bv/9x/vS37effQbyWlJXd7j1+RJNb+6N/Q+BfI4B2ZSlkk
+         j6TWXfM+rAkJeHttyrkGtcaySuRbU3jaLGna46ag1iTlFBWePanpY7eaQ2TkXoKKjciC
+         4hhFJJmqSuF9KGksR9cPhljKAqtf4e47VIwxy77+zXbIf/99ZAblfRKqbqeCQb32EQgi
+         CXhQ==
+X-Forwarded-Encrypted: i=1; AL+hErEugIJXz7UxZCQSCioZChcYbv/0iXneGK7IeKAvZ9D2r7LMrVlt1EaG5Jlah7OR4D39wEGIc5Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEuu1HBFIkZLLnRuvvJ6jSMqF68G1m0EKKbJ7rFy/SHKddys9Ir
+	k/Sf3wJmAvlbzbNv+ivaZ+90UpNQK2whALHVUqTnGiOMBWBmsDGcN8o2qT4TqS59zoY=
+X-Gm-Gg: AZFdTZfbvjYiKT4KgNApfTxHsQ/B21W8gKnXk5iEkGo1Q6Woa4qMjGvA1vd90/rR78b
+	78oUcCHpBIWzCqPZ8btxIkEJsqauHL0KUsU0dWoG2osjthjI3fL8aZD7mHkxKRFlpdNy3YKsSiz
+	Xr8MwPjm7jE30f2lp2Ljy8ZOggZgTz7T2EQ5IrASCTDon5TlcZ1u9N+4I8vyMha+YN4WFQKTAJM
+	4GR1VrB4lJD6MYR9oetReZfHpopRjhhCyMWoKnFPuYMbQ1SZQGK8lqIqczxONvY4WwY+nl2lqUV
+	13FnD5OSaBlDW0lZsoYyjtv8rgTsd48xb3U8su++lH6c0nXhsas5KXAPnm1kY9YwsqiuFwK//uR
+	r0dH7x8MDTv339ZQK2NHC1aCkUB7URqHSoK93o4wK8RC+Lcr/yxuoc0XCip1BnsNcnGiQLYQU2f
+	czCIKv1/titAF1UJFKdkQZgulcXaf5y0TwSOyAbKq3sSPqEIJuWnEofwphCwl7yMAN1MvLcvkRV
+	0rXajA/KmrAJwJReokDjNM4+ci5cGdWZv84WioTX8K1Er+MN4bJWvWCKp8fsQYTtrFnnLAiCJa6
+	dSUTPR0bTvlAhg9OIMp3yzrl1LXklzRpDcFFWbnVy2eo/gtuQADN2oPO9W9bikxpUGNQ3lmtl8S
+	5ejQQJ+6HLec9MgOZ
+X-Received: by 2002:a17:90b:5404:b0:3bb:72b1:2446 with SMTP id 98e67ed59e1d1-3bb72b124efmr4030092a91.51.1797879911995;
+        Mon, 21 Dec 2026 11:05:11 -0800 (PST)
+Received: from [192.168.1.27] (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a9a72c6dsm13414706a91.11.2026.12.21.11.05.10
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 11:05:11 -0800 (PST)
+Message-ID: <544085b4-e743-4ac4-bf89-7b1ac2599ca5@t0.technology>
+Date: Mon, 21 Dec 2026 12:03:45 -0700
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,75 +93,78 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221-kbug-l2877-v2-1-ec21f8d8e4fb@illinois.edu>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v3 9/9] ixgbe: fix cleanup of multi-buffer XDP frames
+ on AF_XDP Tx rings
+To: "Temerkhanov, Sergey" <sergey.temerkhanov@intel.com>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>
+Cc: "bpf@vger.kernel.org" <bpf@vger.kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Alexei Starovoitov <ast@kernel.org>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ "Karlsson, Magnus" <magnus.karlsson@intel.com>,
+ "Fijalkowski, Maciej" <maciej.fijalkowski@intel.com>,
+ =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>,
+ "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
+ "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
+ Joshua Washington <joshwash@google.com>,
+ Harshitha Ramamurthy <hramamurthy@google.com>,
+ Gerhard Engleder <gerhard@engleder-embedded.com>,
+ "Lobakin, Aleksander" <aleksander.lobakin@intel.com>,
+ "Ruinskiy, Dima" <dima.ruinskiy@intel.com>,
+ "Keller, Jacob E" <jacob.e.keller@intel.com>,
+ Jeroen de Borst <jeroendb@google.com>, Kurt Kanzenbach <kurt@linutronix.de>,
+ Praveen Kaligineedi <pkaligineedi@google.com>,
+ Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+ MD Danish Anwar <danishanwar@ti.com>, Roger Quadros <rogerq@kernel.org>,
+ Meghana Malladi <m-malladi@ti.com>, David Carlier <devnexen@gmail.com>,
+ "linux-arm-kernel@lists.infradead.org"
+ <linux-arm-kernel@lists.infradead.org>, Lorenzo Bianconi
+ <lorenzo@kernel.org>, Ankit Garg <nktgrg@google.com>,
+ Jordan Rhee <jordanrhee@google.com>,
+ Philippe Schenker <philippe.schenker@impulsing.ch>
+References: <20261218202953.3275-11-gsmecher@t0.technology>
+ <20261218202953.3275-20-gsmecher@t0.technology>
+ <BL1PR11MB549322F3FC175FD676F531DC805B2@BL1PR11MB5493.namprd11.prod.outlook.com>
+Content-Language: en-US
+From: Graeme Smecher <gsmecher@t0.technology>
+In-Reply-To: <BL1PR11MB549322F3FC175FD676F531DC805B2@BL1PR11MB5493.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 21, 2026 at 11:18:42AM -0600, Weidong Wang via B4 Relay wrote:
-> From: Weidong Wang <weidongw@illinois.edu>
-> 
-> generic_ocp_read() returns without writing the caller's buffer when
-> the device is inaccessible, the arguments are invalid or kmalloc()
-> fails, and get_registers() copies uninitialized memory after a short
-> transfer. Callers such as ocp_read_word() and
-> rtl8152_get_ethtool_stats() ignore the result, so stack or heap
-> contents reach user space, for example via ethtool -S.
-> 
-> Zero the buffer before reading and allocate the bounce buffer with
-> kzalloc(). Zero is what kernels with INIT_STACK_ALL_ZERO see today.
-> The 0xff used for failed transfers since commit f53a7ad18959 ("r8152:
-> Set memory to all 0xFFs on failed reg reads") would make busy-bit
-> polls time out on an inaccessible device.
-> 
-> Found by a static analysis tool.
-> 
-> Fixes: ac718b69301c ("net/usb: new driver for RTL8152")
-> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
-> ---
-> Changes in v2:
-> - Zero the buffer in generic_ocp_read() and use kzalloc() for the
->   bounce buffer in get_registers(), instead of initializing only the
->   ethtool stats buffer, so every caller is covered (Sashiko review)
-> - v1: https://lore.kernel.org/all/20261214-kbug-l2877-v1-1-8c9b8371f041@illinois.edu/
-> 
-> The fix and the changelog were drafted with AI assistance (Claude Code,
-> with a second review by OpenAI Codex), then reviewed by the submitter.
-> 
-> Testing:
-> - Compile-tested on x86_64 (allmodconfig, W=1): drivers/net/usb/r8152.o;
->   no new warnings.
-> - checkpatch.pl --strict: no errors or warnings.
-> ---
->  drivers/net/usb/r8152.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-> index d3bb7ee9c9bf..c2892b33b482 100644
-> --- a/drivers/net/usb/r8152.c
-> +++ b/drivers/net/usb/r8152.c
-> @@ -1372,7 +1372,7 @@ int get_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
->  	int ret;
->  	void *tmp;
->  
-> -	tmp = kmalloc(size, GFP_KERNEL);
-> +	tmp = kzalloc(size, GFP_KERNEL);
->  	if (!tmp)
->  		return -ENOMEM;
->  
-> @@ -1421,6 +1421,10 @@ static int generic_ocp_read(struct r8152 *tp, u16 index, u16 size,
->  	u16 limit = 64;
->  	int ret = 0;
->  
-> +	/* Most callers ignore errors, so do not hand them stack contents */
+Hi Sergey,
 
-Yea I dunno about this patch.
+On 2026-12-19 05:34, Temerkhanov, Sergey wrote:
+> It might be worth checking whether these NULL stores can become visible
+> later than the values for the same slot that ixgbe_xmit_xdp_ring() has
+> republished. On some platforms the next_to_clean store (a plain store at
+> the end of ixgbe_clean_xdp_tx_irq()/plain load in ixgbe_desc_unused())
+> may apparently become visible to another CPU before those NULL stores
+> are.
 
-I looked and all of the callers of generic_ocp_read pass in valid data (unless
-I missed something), so it seems like the failure case in the commit message
-is hypothetical; a future caller could pass in an invalid argument and cause
-corruption (?)
+Thanks for the review. v4 publishes next_to_clean with release 
+semantics, and uses an acquire in ixgbe_xmit_xdp_ring():
 
-I dunno.
+https://lore.kernel.org/all/20261221183927.15351-20-gsmecher@t0.technology/
 
-The patch is technically correct, but it seems like this more like making this
-code path more "robust" and I'm not sure it's really worth it tbh.
+KCSAN reports nothing on these indexes on an X520 (x86). Still, we're 
+retrofitting ordering onto code that was written partly without it, and 
+the requirements aren't obvious to me.
+
+I believe i40e and ice have similar issues. I care most about ice, and 
+will tackle it in a follow-up series.
+
+thanks,
+Graeme
