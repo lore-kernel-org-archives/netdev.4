@@ -1,61 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873240;
-	b=3yq5Kwtz2w3lsvjbbKUmyEWDz0q2yCSKBD8J/Ct6jm+siDcvqcqts/oTHsaXXS95xPmc
-	 39sk/K3cqv76Uo4Xlk12EJWxLZ0/WwpF00yszFpcy689ex+8wq7F82orvhd1gkskehcTN
-	 c/HXz8bLR+79gdFrRilg60bZCCFjpeWhD6nhzZAsPwSkYJsMZ5UmH1LlDmifv0tziauoK
-	 9V7SMIXfrffcZR/r8aQ6m8OMGKmUdHeEWQafOfYOb1zwgTvPJorDHvCCM5vScPsKjUkD5
-	 BnLshN6RA59KlsT2auIdBfsvHA4ROfJ2lPRyAY+Ro4h4BAjBXuUj+7UoZtNyOGV/QpA==
+	t=1797873247;
+	b=POj9LssR473sqwcb2ZjGbznqcVvYxKxOjt6mSSjGQcvze9VB1nzWc7kLPBd+tt+yDZH3
+	 rhPpLuFnA1fxtmoMh5wjA+j7xKP/8AEN6AxMU98+GvTL5fQGB8D5oNoKvV3FjJoTtP5yX
+	 FFJ9IWu+awTs6PyuFbjvddjVDhcZ76XjfMnsybbaQZ9iRU+Zu6nW9U1dE2KxA6Ik1p2eH
+	 U+pGSOGnfaWGVHyr+WBslkaVe6vO1j0394pNmFM7vNo6UV7dR0bS3ghoQ12QG+iW8ROHS
+	 yZvbT1aCuPi1zqOUJYBTMh7QSp1IxOX4TlXdnJeraPLJT4OoBJzDfsXmXNO+EfbggXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873247;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=qKtxeaqAlieCr13yze1IdXINigFQvEJqi/rNKEaAh7I=;
-	b=fV1jzF/p0c3Ao1KHUxR4XTQt05yU3KcBqpcvfzdNiR58507sx11InOvGvoN48LsCS6xl
-	 bG9Yn6NFwWtGUIOMzEG7Ij6SoDg5ODtv/35EMDTghqDSv5pTNx/zmIqr1VjblpnQekxn0
-	 ZaF/W3zPS4FafBQ22XyngSJbpOanlT3SMX38f2R6OlSzFvOrxGMr/bI8hduuNEiAKAs9J
-	 okNGUkKfzyXeQ/1olZp478BQXcePrKV7YwrCMZ9Oy+46yCwUDXDca6Z+EzA2A0C99s0o/
-	 WLr+a6Khpm1bAUlgRiZIhsLmqDHfXX+97P+02MWjKg7cUdlDKzG3N3LolExWtsUETlg==
+	bh=OytuyvgZMTveiWNHPPBg29uvHhR8dI4K8RgkOSvgmzg=;
+	b=CkgWw+VxoN9c9hVEQUZWQf4QpbHdgwkiaXeLd2OjnJHHTAUbD7N5USBKgK61a1Ctp98A
+	 6WTNhBsWKXlliVryyUrCiP8TpqvLfr5BjXloLxHzCQjNNIga+26npN/Xd3fnSfGiabxxR
+	 WdKP1grVWU/nuw5NOwYx2htmswRyb+9re/2b8T8YHLyFOtj2/aT7aArffVNPkizyN+Z5i
+	 c21RQWTBy9a/VHLkp0Sv0WI83eGZZNfRGFLK6T45KF/+KmK0+qqvt7xnk9iSHqrxL2WzL
+	 65We3KSm88mVLuqBB8EiWe6kZhNG/dWbh4osRsFi1aGedQtikCfI2LvZ06zdJMOwekw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5yT1Lhv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jZPFn/Yr";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 695BF606A6A2;
-	Mon, 21 Dec 2026 17:14:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D60D9606A6A9;
+	Mon, 21 Dec 2026 17:14:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5yT1Lhv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5D561F000DD;
-	Mon, 21 Dec 2026 17:13:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZPFn/Yr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29F6C1F008B4;
+	Mon, 21 Dec 2026 17:14:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873240;
-	bh=qKtxeaqAlieCr13yze1IdXINigFQvEJqi/rNKEaAh7I=;
+	s=k20260515; t=1797873247;
+	bh=OytuyvgZMTveiWNHPPBg29uvHhR8dI4K8RgkOSvgmzg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f5yT1LhvUEE3JW670+PyyLD9lGZKWiScGfhfxfm89vA6L//ldDffHYPG1S6/yZprZ
-	 z0qIlAyXb1kWV0IBWBf3S+/uEBPV+toSl4VA6V77+3lg9eLj14T8mcG+sAl58R6Utu
-	 6P9DNSHPNrB2nVVtMpQM5q0zhLqhigLGN4p+flHmxbVEqGI88NEepKKblNQZWlnamK
-	 3kaHgpN5gsasfJDXt2JUkwPsEfl1oI29DKtKoFpWqd/8IBQNfE7DcpxAqZaguKyqSG
-	 DL6cbuarzvepdpKxypokUiI3uM4GWj2APrLjBHj2poMGc0eXl2sU5ompfHRLRHbAMW
-	 b7OH8JGzsZZqQ==
+	b=jZPFn/YrxZyRZRMWkpBz3NPLMTYSBiYa3rFm/En+LnfHXbLG1ESAJRS9n073sefC3
+	 8QuK5peR+eBzPxsFOLj7402rEYMlqZUzTEKrHbnj8hK6VKakREezuyzpPxQ0yxacOB
+	 hQR4hDxKlkqWSdU/pZ+E65MRl9EENrJuAsc3vn21CjbMOKlldq4nu0XdquqjQ7d5dF
+	 AsG8lnTT4Rxxh+3CZP3DCS+sMBQGQ78lwEsNqU635TishL5zyHtkXqvY5rti1zZo0Z
+	 vkn9x7aLLOxT2Esifp/AOJEgz48hgx5gLv6kgIUPlWYNK1/nxZhRWzQJOa73CYlip6
+	 upKMocjdn6qJQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
-	Andrew Lunn <andrew@lunn.ch>,
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	hkallweit1@gmail.com,
+	jk@codeconstruct.com.au,
+	matt@codeconstruct.com.au,
 	davem@davemloft.net,
 	edumazet@google.com,
 	pabeni@redhat.com,
+	corbet@lwn.net,
 	netdev@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: phy: unregister SFP upstream before port cleanup
-Date: Mon, 21 Dec 2026 11:48:59 -0500
-Message-ID: <20261221171316.1184659-24-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] docs: mctp: Fix the struct net_device name
+Date: Mon, 21 Dec 2026 11:49:03 -0500
+Message-ID: <20261221171316.1184659-28-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,475 +77,258 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-[ Upstream commit f558204abcb905adc492f74a9536c794b9371a23 ]
+[ Upstream commit a07a9480298f666f92577fbe8c63d28bb9ed5e46 ]
 
-Commit 4497f5028675 ("net: phy: Clean the phy_ports after unregistering
-the downstream SFP bus") established that an SFP upstream must be
-unregistered before its phy_ports are destroyed because SFP callbacks
-may access these ports.
+struct netdevice does not exist; the type is struct net_device.
 
-phy_setup_ports() does not follow this order when a later port setup
-step fails after phy_sfp_probe() succeeds. It destroys the SFP phy_port
-and leaves phy_probe() to unregister the upstream later, creating a race
-between port destruction and SFP upstream callbacks.
+Use it.
 
-The error unwind is also split across three functions. If
-phy_setup_sfp_port() fails, phy_sfp_probe() leaves the upstream
-registered and relies on phy_probe() to remove it after
-phy_setup_ports() returns.
-
-Make each layer unwind the resources it successfully set up. Unregister
-only the upstream in phy_sfp_probe() when SFP port setup fails, since
-the failed port has already been destroyed. Add phy_sfp_release() for a
-successful SFP probe, and make phy_setup_ports() use it before cleaning
-up the remaining ports. Once phy_setup_ports() has rolled back all port
-setup, make phy_probe() skip this cleanup.
-
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Link: https://patch.msgid.link/20260823035600.188864-3-xuanqiang.luo@linux.dev
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
+Link: https://patch.msgid.link/20260905095116.42147-1-kmehltretter@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The v7.3.6 phylib probe error path still destroys `phy_port` objects
-while an SFP upstream is registered. That is the same use-after-free
-window an earlier fix already closed on the remove path, and this commit
-closes it on setup failure.
+**Backport `a07a9480298f` to the checked-out v7.3.6 tree.** Its MCTP
+guide names the interface type `struct netdevice`. The local kernel
+defines `struct net_device`, and MCTP stores a pointer to that exact
+type. The patch corrects the identifier a reader needs to find in the
+source. It applies cleanly and changes one line of documentation. [MCTP
+guide](/home/sasha/linux-cve/Documentation/networking/mctp.rst:22) ·
+[MCTP device member](/home/sasha/linux-cve/include/net/mctpdevice.h:20)
+· [Type definition](/home/sasha/linux-
+cve/include/linux/netdevice.h:2163)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [net: phy] [unregister] [unregister the SFP
-upstream before destroying its phy_ports on the probe unwind path]. The
-verb is an ordering fix, not a feature.
+- **1.1 Record:** Subsystem `docs: mctp`. Action `Fix`. The subject
+  identifies an incorrect structure name in the MCTP guide.
+- **1.2 Record:** The complete commit trailers are `Signed-off-by: Karl
+  Mehltretter <kmehltretter@gmail.com>`, `Reviewed-by: Randy Dunlap
+  <rdunlap@infradead.org>`, `Link:` to the original submission, and
+  `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. [Original submissio
+  n](https://patch.msgid.link/20260905095116.42147-1-
+  kmehltretter@gmail.com)
+- **1.3 Record:** The body identifies the missing underscore and gives
+  the correct C name. It cites no affected version, runtime symptom, or
+  user report.
+- **1.4 Record:** The fix is explicit. The diff contains no hidden
+  change to kernel behavior.
 
-**Step 1.2:** The message as provided has Reviewed-by: Andrew Lunn,
-Signed-off-by: Xuanqiang Luo, Link: https://patch.msgid.link/20260823035
-600.188864-3-xuanqiang.luo@linux.dev, and Signed-off-by: Jakub Kicinski.
-No Reported-by, Tested-by, Fixes:, or Cc: stable on the text given here.
-The `-3` message id is patch 3 of a thread (series patch 2/6; see Phase
-4). Sasha Levin’s sign-off is absent and ignored.
+### Phase 2 — Diff
 
-**Step 1.3:** Record: [Bug] After `phy_sfp_probe()` registers an SFP
-upstream, `phy_setup_ports()` destroys ports and only later does
-`phy_probe()` call `sfp_bus_del_upstream()`. SFP upstream callbacks walk
-those ports. [Symptom] Use-after-free / list corruption if a callback
-runs during that window. [Versions] The message points at
-`4497f5028675`, which fixed this order only in `phy_remove()`. [Root
-cause] Error unwind is split across `phy_sfp_probe()`,
-`phy_setup_ports()`, and `phy_probe()`, so a failed later setup step
-frees ports while the upstream is still live. If `phy_setup_sfp_port()`
-itself fails, the upstream stays registered until `phy_probe()` runs.
+- **2.1 Record:** `Documentation/networking/mctp.rst` is the sole
+  changed file, with one insertion and one deletion. No function
+  changes.
+- **2.2 Record:** The only hunk replaces `struct netdevice` with `struct
+  net_device` in the paragraph defining an MCTP interface. Both versions
+  render the name as an inline literal.
+- **2.3 Record:** This is a documentation correctness bug. The old
+  spelling fails to identify the C type used by `struct mctp_dev`.
+- **2.4 Record:** The one-character change agrees with both the type
+  definition and the MCTP member declaration. The rendered paragraph
+  check passed, and the diff touches no executable code. [Type
+  definition](/home/sasha/linux-cve/include/linux/netdevice.h:2163) ·
+  [Member declaration](/home/sasha/linux-
+  cve/include/net/mctpdevice.h:19)
 
-**Step 1.4:** Record: This is an explicit bug fix, not a disguised
-cleanup. “Make each layer unwind the resources it successfully set up”
-is the mechanism, and the failure mode is a callback racing with
-`phy_port_destroy()`.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** Blame attributes line 22 to Jeremy Kerr’s
+  `6a2d98b18900`, “mctp: Add MCTP overview document.” Ancestry checks
+  place its first mainline release at v5.15 and confirm it is an
+  ancestor of this checkout.
+- **3.2 Record:** The committed message has no `Fixes:` trailer. The
+  original submission did cite `6a2d98b18900`, and inspecting that
+  commit confirmed it added the incorrect line. The intervening local
+  file history leaves the line intact. [Original submission](https://pat
+  ch.msgid.link/20260905095116.42147-1-kmehltretter@gmail.com)
+- **3.3 Record:** Local guide changes covered kernel internals, socket
+  address types, and tag-control ioctls. A neighboring upstream patch,
+  `0b799884350f7`, corrects `struct mctp_sk_key` in a separate packet-
+  flow example around line 299. The two edits are independent.
+- **3.4 Record:** Karl Mehltretter authored both MCTP documentation
+  corrections and a contemporaneous Phonet documentation fix,
+  `413999d2e588a`. The local maintainers file lists Jeremy Kerr and Matt
+  Johnston for MCTP. [MCTP maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:15712)
+- **3.5 Record:** No prerequisite is needed. The local guide is byte-
+  identical to the candidate’s parent version, and the corrected type
+  already exists here.
 
-**Step 2.1:** Record: [drivers/net/phy/phy_device.c only, about +38/−11]
-[functions: `phy_sfp_probe`, new `phy_sfp_release`, `phy_setup_ports`,
-`phy_probe`, `phy_remove`] [single-file error-path fix].
+### Phase 4 — Mailing list
 
-**Step 2.2:**
-- `phy_sfp_probe`: on `phy_setup_sfp_port()` failure, call
-  `sfp_bus_del_upstream()` and clear `phydev->sfp_bus`. The failed port
-  is already destroyed inside `phy_setup_sfp_port()` and was never
-  linked.
-- `phy_sfp_release`: drop the upstream first, then destroy only `is_sfp`
-  ports.
-- `phy_setup_ports`: SFP-probe failure jumps to `err_ports`
-  (`phy_cleanup_ports()` only, upstream already cleared). A later
-  failure (`phy_default_setup_single_port()`) jumps to `err_sfp`, which
-  releases the SFP upstream and its port before the remaining ports.
-- `phy_probe`: a `phy_setup_ports()` failure skips SFP/port cleanup,
-  because that function already rolled it back. Later failures use
-  `phy_sfp_release()` then `phy_cleanup_ports()`.
-- `phy_remove`: same helper, preserving “unregister, then destroy.”
+- **4.1 Record:** `b4 dig` matched the submission by patch ID and found
+  one revision, v1. The three-message thread contains the submission,
+  Randy Dunlap’s review, and a Patchwork notification. It contains no
+  objection, revision request, or stable nomination. The posted patch
+  also carried `Assisted-by: LLM` and the `Fixes:` trailer noted above.
+  [Patch thread](https://lore.kernel.org/netdev/20260905095116.42147-1-
+  kmehltretter@gmail.com/T/)
+- **4.2 Record:** The author addressed both MCTP maintainers and copied
+  `netdev`, `linux-doc`, Jonathan Corbet, Shuah Khan, and Randy Dunlap.
+  Dunlap, a listed documentation reviewer, supplied the review. Jakub
+  Kicinski, a listed networking maintainer, signed off. [Review reply](h
+  ttps://lore.kernel.org/netdev/f63c002a-39ce-490f-9a7b-
+  4f6baa8147b6@infradead.org/) · [Documentation
+  reviewers](/home/sasha/linux-cve/MAINTAINERS:7793) · [Networking
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:19014)
+- **4.3 Record:** The commit link leads to the patch submission. The
+  thread contains no separate incident report, reporter count, or
+  observed runtime failure.
+- **4.4 Record:** This was a standalone submission. The same author
+  posted the `mctp_sk_key` correction under a separate message ID.
+  [Sibling submission](https://lore.kernel.org/netdev/20260905095150.421
+  80-1-kmehltretter@gmail.com/)
+- **4.5 Record:** Stable-list searches by exact subject and by MCTP plus
+  the erroneous spelling returned no matches. Discussion under unrelated
+  wording remains unverified.
 
-**Step 2.3:** Record: [race / use-after-free] SFP ops
-(`phy_sfp_module_insert`, `phy_sfp_module_remove`, `phy_sfp_link_up`,
-`phy_sfp_link_down`) call `phy_get_sfp_port()` and touch
-`port->supported` / `port->ops`. Those ops run under RTNL from the SFP
-state machine (`sfp_check_state`, `sfp_timeout`).
-`sfp_bus_del_upstream()` also takes RTNL and clears `upstream_ops`
-before returning. `phy_cleanup_ports()` frees list nodes with no RTNL.
-Freeing first, then unregistering, lets a callback hold a port that
-`kfree()` already released. `sfp_bus_del_upstream(NULL)` is a no-op, so
-a second cleanup after a full rollback does not double-free.
+### Phase 5 — Code semantics
 
-**Step 2.4:** Record: [obviously correct, matches the order already
-required by `4497f5028675`] [low regression risk]. `phy_sfp_release()`
-only removes `is_sfp` ports, then `phy_cleanup_ports()` frees whatever
-remains. No new API, no locking change, no success-path behavior change.
-The `phy_probe` hunk assumes the `out_sfp_release` / `out_reset` labels
-from series patch 1/6, which this tree does not have (Phase 6).
+- **5.1 Record:** The diff modifies no function.
+- **5.2 Record:** Caller analysis is inapplicable to the changed prose.
+- **5.3 Record:** There are no changed callees. The implementation
+  confirms the wording independently. `mctp_add_dev()` accepts `struct
+  net_device *dev` and assigns it to `mdev->dev`. [Function and
+  assignment](/home/sasha/linux-cve/net/mctp/device.c:333)
+- **5.4 Record:** There is no syscall, interrupt, or device-operation
+  trigger. The networking documentation index includes the affected
+  guide. [Documentation index](/home/sasha/linux-
+  cve/Documentation/networking/index.rst:73)
+- **5.5 Record:** A scoped search found the erroneous spelling only in
+  the guide among the MCTP core, MCTP device header, and main netdevice
+  header examined. The MCTP registration declarations use `struct
+  net_device`. [Registration declarations](/home/sasha/linux-
+  cve/include/net/mctpdevice.h:47)
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1:** Record: The buggy sequence is in this tree.
-`phy_setup_sfp_port()` and the “probe SFP, then on error
-`phy_cleanup_ports()`” path come from `07f3ca9e092cb` and `589e934d2735`
-(2026-01-13). `phy_probe`’s `out:` label does `sfp_bus_del_upstream()`
-then `phy_cleanup_ports()` (`48774e87bbaa0`, `b1e780bb37c64`,
-2026-06-08). `phy_remove` already unregisters before
-`phy_cleanup_ports()` (`4497f5028675`, 2026-06-08). `phy_sfp_release` is
-not present.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The committed guide and working copy both contain the
+  erroneous line.
+- **6.2 Record:** The candidate’s actual diff passed `git apply --check`
+  against the working tree and `git apply --check --index`. No backport
+  adjustment is needed.
+- **6.3 Record:** The local file history, content, and comparison with
+  the candidate’s parent confirm that no equivalent correction is
+  present.
 
-**Step 3.2:** The provided message has no Fixes: tag. The original
-submission does: `Fixes: 589e934d2735 ("net: phy: Introduce PHY ports
-representation")`. That commit is an ancestor of HEAD. `4497f5028675` is
-also an ancestor; it fixed `phy_remove()` only and left the
-`phy_setup_ports()` error path unchanged. No later commit in this file
-repairs that path.
+### Phase 7 — Subsystem
 
-**Step 3.3:** Record: Recent related commits on this file, all already
-in HEAD: `5a0082ec20a05` (skip SFP setup for genphy, deadlock
-avoidance), `4497f5028675`, `b1e780bb37c64`, `48774e87bbaa0`. This
-change is patch 2/6 of “net: phy: fix cleanup after probe failure”.
-Patch 1 only renames `phy_probe` labels; it does not change
-`phy_sfp_probe` or `phy_setup_ports`. The race fix does not depend on
-patches 3–6.
+- **7.1 Record:** **PERIPHERAL** for this change. Its scope is the MCTP
+  networking guide.
+- **7.2 Record:** MCTP itself is active. The local 20-commit subsystem
+  history includes 2026 changes to reassembly, device initialization,
+  and routing. The affected documentation line still dates to the
+  original overview.
 
-**Step 3.4:** Record: Xuanqiang Luo has other phylib fixes in this tree
-(dp83640 PTP lifetime / probe failure), not this SFP series. Andrew Lunn
-(phylib maintainer) reviewed it. Maxime Chevallier, author of the
-phy_port / generic SFP work and of `4497f5028675`, also reviewed the
-series patch.
+### Phase 8 — Impact and risk
 
-**Step 3.5:** Record: Needed symbols are all in this tree:
-`sfp_bus_del_upstream`, `phy_del_port`, `phy_port_destroy`,
-`phy_cleanup_ports`, `phydev->ports`, `port->is_sfp`.
-`sfp_bus_del_upstream(NULL)` returns immediately. Standalone in
-substance. A literal apply of the `phy_probe` hunk needs patch 1/6’s
-labels (`out_sfp_release`, `out_reset`, `out_unreg_led_triggers`), which
-are not in v7.3.6. The pre-change bodies of `phy_sfp_probe`,
-`phy_setup_ports`, and `phy_remove` match this tree.
+- **8.1 Record:** The affected population is readers using the MCTP
+  guide to identify the kernel interface type.
+- **8.2 Record:** The error is visible whenever someone reads that
+  paragraph. Privileges, configuration, hardware, and timing play no
+  role. Actual readership is unverified.
+- **8.3 Record:** **LOW** severity. The guide gives readers an incorrect
+  source identifier. The patch changes no kernel execution path.
+- **8.4 Record:** The benefit is modest and concrete. A reader can use
+  the documented name to locate the declaration. Regression risk is very
+  low given the single literal replacement and successful rendering
+  check.
 
-## Phase 4: Mailing list
+### Phase 9 — Decision
 
-**Step 4.1:** Record: `b4 mbox` for
-`20260823035600.188864-3-xuanqiang.luo@linux.dev` saved the v5 thread
-(11 messages). Cover letter: https://lore.kernel.org/all/20260823035600.
-188864-1-xuanqiang.luo@linux.dev/ — “[PATCH net v5 0/6] net: phy: fix
-cleanup after probe failure”. This commit is v5 2/6. Revisions v1
-through v5 exist; v2 split the SFP ordering out of the label-cleanup
-patch at Andrew Lunn’s and Maxime Chevallier’s request, and introduced
-`phy_sfp_release()`. No NAK on this patch. Applied commit on net-next:
-https://git.kernel.org/netdev/net-next/c/f558204abcb9 (the bot reports
-the series landed in net-next, not net). The original patch carries
-`Fixes: 589e934d2735`.
+- **9.1 Record:** Evidence for backporting includes the demonstrably
+  wrong local identifier, agreement between the correction and the
+  implementation, independent documentation review, clean application,
+  and verified rendering. The limiting factor is low severity. The
+  number of readers affected and any stable discussion under different
+  wording are unknown.
+- **9.2 Record:** The six requested criteria evaluate as follows.
 
-**Step 4.2:** Record: Reviewed-by Andrew Lunn on the patch; Reviewed-by
-Maxime Chevallier on the v5 thread. Jakub Kicinski applied the series.
-Paolo Abeni asked for more phylib review on patch 6/6 only, not on this
-one.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Local declaration, MCTP use, and
+focused rendering check agree. |
+| Fixes a real user-facing bug | PASS | The published guide gives the
+wrong identifier for the type it describes. |
+| Fixes an important runtime issue | FAIL | The consequence is confined
+to documentation. |
+| Small and contained | PASS | One character in one line of one file. |
+| No new feature or API | PASS | Only an existing type’s spelling
+changes. |
+| Applies to this tree | PASS | Both patch application checks succeeded.
+|
 
-**Step 4.3:** Record: No syzbot, bugzilla, or user crash report. The bug
-is identified by code inspection against `4497f5028675`. Severity is a
-probe-time UAF, not a filed multi-user report.
+- **9.3 Record:** The requested documentation-fix exception applies. The
+  local stable rules exclude trivial spelling changes *without user
+  benefit*. Here the underscore determines whether the documented
+  identifier matches the source declaration. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:30)
+- **9.4 Record:** The exact identifier is worth correcting in v7.3.6.
+  The patch delivers that benefit directly and requires no dependency or
+  adaptation.
 
-**Step 4.4:** Record: Patch 1/6 splits `phy_probe()` labels and is the
-apply context for this diff’s `phy_probe` hunk. Patches 3–6 (PHY_READY
-placement, driver `remove` on core failure, propagate `phy_add_port()`
-errors, LED-trigger double-free) are separate fixes. This patch’s SFP
-ordering does not need them to be correct.
+### Verification
 
-**Step 4.5:** Record: The netdev thread has no `Cc: stable` and no
-stable-list discussion. A lore stable search returned HTTP 403, so a
-prior stable rejection was not confirmed.
-
-## Phase 5: Code paths
-
-**Step 5.1:** Record: `phy_sfp_probe`, `phy_sfp_release` (new),
-`phy_setup_ports`, `phy_probe`, `phy_remove`.
-
-**Step 5.2:** Record: `phy_setup_ports()` is called only from
-`phy_probe()`. `phy_probe` / `phy_remove` are the mdio driver probe and
-remove callbacks. SFP upstream callbacks are reached from
-`sfp_module_insert`, `sfp_module_remove`, `sfp_link_up`, and
-`sfp_link_down`, invoked by the SFP state machine under RTNL
-(`sfp_attach` during `sfp_register_bus`, plus `sfp_timeout` and
-`sfp_check_state` from delayed work and IRQ). Non-genphy probe does not
-hold RTNL; the file comments that genphy binding holds RTNL and
-therefore skips `sfp_bus_add_upstream()` to avoid deadlock. So the
-cleanup and the callback are not mutually excluded.
-
-**Step 5.3:** Record: `sfp_bus_add_upstream` / `sfp_bus_del_upstream`
-take RTNL, register or clear upstream ops, and can run `sfp_attach`
-synchronously. `phy_port_destroy()` is `kfree()`. `phy_get_sfp_port()`
-walks `phydev->ports` with no lock.
-
-**Step 5.4:** Record: Reachable whenever a non-genphy PHY with an SFP
-fwnode fails port setup after `sfp_bus_add_upstream()` succeeds. That
-includes every probe of SFP-capable PHYs already in this tree (Marvell
-88E1510, 88X3310, 88X2222, QCA807x, AT8031). In this tree
-`phy_default_setup_single_port()` fails only with `-ENOMEM`
-(`phy_add_port()`’s error is ignored). `phy_setup_sfp_port()` can also
-fail with `-ENOMEM` or `-EBUSY` when `n_ports == max_n_ports` (default
-`max_n_ports` is 1). Not an unprivileged syscall, but it is ordinary
-device probe, including a module that is already inserted and whose
-state machine was started inside `sfp_bus_add_upstream()`.
-
-**Step 5.5:** Record: `phy_remove()` already uses the safe order.
-`phy_probe`’s shared `out:` label also unregisters before
-`phy_cleanup_ports()`, but that runs only after `phy_setup_ports()` has
-already freed the ports. No sibling driver has a second copy of this
-bug; the generic path is the one place.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION 7`,
-`PATCHLEVEL 3`, `SUBLEVEL 6`). The buggy `phy_sfp_probe` /
-`phy_setup_ports` / `phy_probe` sequence is present. The introducing
-commits `589e934d2735` and `07f3ca9e092cb`, and the partial fix
-`4497f5028675`, are ancestors of HEAD. `phy_sfp_release` is absent, so
-this fix is not already applied.
-
-**Step 6.2:** Record: [minor conflict]. `phy_sfp_probe`,
-`phy_setup_ports`, and `phy_remove` match the pre-change text.
-`phy_probe` in v7.3.6 still has one `out:` label (SFP release, port
-cleanup, LED-trigger unregister, reset). The commit edits
-`out_sfp_release` / `out_reset`, which patch 1/6 adds and this tree does
-not have. A backport keeps reset and LED unregister on the local label,
-and skips a second SFP/port teardown only when `phy_setup_ports()`
-already rolled them back. Doing that second teardown anyway is safe:
-`sfp_bus` is NULL and the port list is empty.
-
-**Step 6.3:** Record: No other fix for this error-path order. `git log
---grep` on `phy_device.c` does not contain “unregister SFP upstream”.
-`4497f5028675` fixed remove only.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: [phylib, drivers/net/phy] [IMPORTANT]. It sits on
-every MDIO PHY probe. The buggy window is only PHYs that are not genphy-
-driven and that have an SFP fwnode.
-
-**Step 7.2:** Record: The file is actively changing (phy_port, generic
-SFP, probe-failure cleanup through mid-2026). The bad order has been in-
-tree since the January 2026 phy_port work and was only partly fixed in
-June 2026.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: [driver-specific]. Systems with a PHY-driven SFP
-cage (the Marvell and Qualcomm drivers above). Not every network user.
-
-**Step 8.2:** Record: Trigger is probe or rebind failure after the
-upstream is registered: allocation failure, or `-EBUSY` because port
-slots are already full, overlapping an SFP timeout or presence IRQ. Not
-the success path. Not a typical unprivileged syscall. A bound SFP module
-makes the callback side realistic, because `sfp_attach()` runs the state
-machine and arms timers before `sfp_bus_add_upstream()` returns.
-
-**Step 8.3:** Record: [use-after-free of `struct phy_port` or list
-corruption in `phy_get_sfp_port()`] [HIGH]. Failure mode is an oops
-during PHY probe, which drops the interface and can take down boot-time
-networking. Not a demonstrated privilege escalation.
-
-**Step 8.4:** Record: [benefit high for the affected devices, because it
-is a kernel UAF and the remove path was already judged worth fixing]
-[risk low: one file, error and remove unwind, no new userspace ABI]. The
-`phy_probe` context adjustment is mechanical. Ratio favors inclusion.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: the race is real in this tree; callbacks and cleanup
-do not share RTNL; `4497f5028675` already documented that SFP callbacks
-use these ports and fixed only `phy_remove()`; the original patch has
-`Fixes: 589e934d2735`, which is in v7.3.6; Andrew Lunn and Maxime
-Chevallier reviewed it; the change is small and does not alter the
-success path. Against: no crash report; the trigger is a failed probe
-rather than every boot; the `phy_probe` hunk does not apply until labels
-from series patch 1/6 exist or are adapted; the series was merged to
-net-next rather than the fixes tree; lore stable search was blocked
-(403). Unresolved: whether anyone asked stable to reject it. That does
-not change the code in this tree.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Same order as the in-tree remove
-   fix; two subsystem reviewers; `NULL` upstream and an empty port list
-   are safe.
-2. Fixes a real bug that affects users? PASS. v7.3.6 still frees ports
-   before unregistering the upstream on the `phy_setup_ports()` error
-   path.
-3. Important? PASS. Use-after-free in PHY probe, severity HIGH.
-4. Small and contained? PASS. One file, on the order of 40 lines, error
-   unwind only.
-5. No new features or APIs? PASS. `phy_sfp_release()` is static.
-6. Can apply to this tree? PASS with a small backport. The SFP and
-   remove hunks match; `phy_probe` needs the local `out:` label instead
-   of `out_sfp_release` / `out_reset`.
-
-**Step 9.3:** Record: [no exception category]. Not a device ID, quirk,
-DT update, build fix, or documentation change. It qualifies as a normal
-bug fix.
-
-**Step 9.4:** Backport it to v7.3.6. The missing half of the June
-ordering fix is still open here, the objects it touches exist, and a
-label adjustment in `phy_probe` is enough to apply it. Skipping the
-second cleanup after `phy_setup_ports()` fails must not skip
-`phy_device_reset()`.
-
-Verification:
-- [Phase 1] Parsed the provided tags: Reviewed-by Andrew Lunn, Link
-  msgid `20260823035600.188864-3`, SOB Xuanqiang Luo and Jakub Kicinski.
-  No Fixes: or Cc: stable in the provided text.
-- [Phase 2] Diff is `drivers/net/phy/phy_device.c` only: unregister on
-  `phy_setup_sfp_port()` failure, add `phy_sfp_release()`, call it
-  before `phy_cleanup_ports()` on the later setup error, and use it from
-  `phy_probe` / `phy_remove`.
-- [Phase 2] Read `sfp_bus_del_upstream()`: `if (bus)` then RTNL,
-  unregister, `sfp_upstream_clear()`, unlock. NULL is safe.
-- [Phase 2] Read `phy_setup_sfp_port()` / `phy_add_port()`: the port is
-  linked only after `attach_*_port` succeeds; failure destroys it before
-  it is on the list.
-- [Phase 3] `git blame` on `phy_sfp_probe`, `phy_setup_ports`,
-  `phy_probe`’s `out:`, and `phy_remove`: bug from `589e934d2735` /
-  `07f3ca9e092cb`; remove-path order from `4497f5028675`; probe still
-  cleans ports inside `phy_setup_ports()` before
-  `sfp_bus_del_upstream()`.
-- [Phase 3] `git merge-base --is-ancestor`: `589e934d2735`,
-  `07f3ca9e092cb`, `4497f5028675`, `48774e87bbaa0`, `b1e780bb37c64`,
-  `c8dbdc6e380e7`, and series base `746fc0787f616` are all in HEAD. `git
-  grep phy_sfp_release` is empty.
-- [Phase 4] `b4 mbox` retrieved the v5 thread. Subject in the mbox is
-  `[PATCH net v5 2/6]`. Original body includes `Fixes: 589e934d2735`.
-  Maxime Chevallier replied Reviewed-by. Patchwork bot: series applied
-  to net-next as `f558204abcb9`. No stable Cc and no NAK in the mbox.
-- [Phase 4] Stable lore query returned HTTP 403. UNVERIFIED: no
-  confirmation of a stable-list discussion.
-- [Phase 5] `git grep phy_setup_ports(`: only definition and
-  `phy_probe`. SFP ops read in `phy_device.c` lines 1551–1618. Callers
-  run under RTNL in `sfp.c` (`sfp_timeout`, `sfp_check_state`).
-  `phy_cleanup_ports()` does not take RTNL.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Local `phy_probe` uses a
-  single `out:` label, so the commit’s `goto out_sfp_release` /
-  `out_reset` hunk does not match. The other three hunks match the
-  current functions.
-- [Phase 7] Subsystem is phylib. `max_n_ports` defaults to 1; marvell10g
-  and qca807x set 2. Their `attach_mii_port` callbacks return 0, so the
-  practical setup failures here are `-ENOMEM` and `-EBUSY`.
-- [Phase 8] Failure mode verified as a port-list walk concurrent with
-  `phy_del_port()` + `kfree()`, severity HIGH, probe-time, not a
-  success-path bug.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject in path-limited `origin/master` history.
+Read the commit body, author, committer, and all trailers with `git
+show`. |
+| 2 | Inspected `git show --numstat --patch`, the type definition, and
+the MCTP member declaration. Compared the old and new guide text and
+parsed both affected paragraphs with Docutils. All assertions passed. |
+| 3 | Ran line-limited `git blame`, inspected the introducing commit,
+and checked ancestry against v5.14, v5.15-rc1, v5.15, and `HEAD`.
+Examined path-limited file and author histories, the sibling diff, and
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
+all three messages. Direct web access failed, but b4 retrieved the
+thread. After correcting a b4 library initialization error, archive
+queries found the separate sibling submission. Stable-list queries
+returned the archive’s no-match response. |
+| 5 | Read the hunk, searched the relevant headers and MCTP
+implementation, checked the pointer assignment, and located the guide in
+the networking index. |
+| 6 | Checked `git describe`, the Makefile version, HEAD, the file blob,
+and local history. Compared the guide with the candidate’s parent and
+ran both dry-run application checks. The guide’s final `git status
+--short` was clean. |
+| 7 | Read the MCTP maintainer entry and the latest 20 local commits
+under `net/mctp/`. |
+| 8 | Checked the scope of the entire diff and the rendered paragraph
+against the local declaration. These establish the reader-facing error
+and its limited severity. No reader count was available. |
+| 9 | Compared the verified scope, application, and rendering results
+with the six requested criteria and the checkout’s stable rules. A full
+documentation build was not run. |
 
 **YES**
 
- drivers/net/phy/phy_device.c | 49 ++++++++++++++++++++++++++++--------
- 1 file changed, 38 insertions(+), 11 deletions(-)
+ Documentation/networking/mctp.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-index f204ed1eeae4e..720d13162f433 100644
---- a/drivers/net/phy/phy_device.c
-+++ b/drivers/net/phy/phy_device.c
-@@ -1723,12 +1723,41 @@ static int phy_sfp_probe(struct phy_device *phydev)
- 			phydev->sfp_bus = NULL;
- 	}
+diff --git a/Documentation/networking/mctp.rst b/Documentation/networking/mctp.rst
+index c628cb5406d2d..3bff00c11702e 100644
+--- a/Documentation/networking/mctp.rst
++++ b/Documentation/networking/mctp.rst
+@@ -19,7 +19,7 @@ networks.
  
--	if (!ret && phydev->sfp_bus)
-+	if (!ret && phydev->sfp_bus) {
- 		ret = phy_setup_sfp_port(phydev);
-+		if (ret) {
-+			sfp_bus_del_upstream(phydev->sfp_bus);
-+			phydev->sfp_bus = NULL;
-+		}
-+	}
+ An interface (or "link") is an instance of an MCTP physical transport binding
+ (as defined by DSP0236, section 3.2.47), likely connected to a specific hardware
+-device. This is represented as a ``struct netdevice``.
++device. This is represented as a ``struct net_device``.
  
- 	return ret;
- }
- 
-+/**
-+ * phy_sfp_release - release resources set up by phy_sfp_probe()
-+ * @phydev: the PHY device
-+ *
-+ * Release the SFP resources set up by a successful phy_sfp_probe(). Unregister
-+ * the upstream before destroying its phy_port, so SFP upstream callbacks cannot
-+ * race with port destruction.
-+ */
-+static void phy_sfp_release(struct phy_device *phydev)
-+{
-+	struct phy_port *port, *tmp;
-+
-+	sfp_bus_del_upstream(phydev->sfp_bus);
-+	phydev->sfp_bus = NULL;
-+
-+	list_for_each_entry_safe(port, tmp, &phydev->ports, head) {
-+		if (!port->is_sfp)
-+			continue;
-+
-+		phy_del_port(phydev, port);
-+		phy_port_destroy(port);
-+	}
-+}
-+
- static bool phy_drv_supports_irq(const struct phy_driver *phydrv)
- {
- 	return phydrv->config_intr && phydrv->handle_interrupt;
-@@ -3566,13 +3595,13 @@ static int phy_setup_ports(struct phy_device *phydev)
- 	if (!phydev->is_genphy_driven) {
- 		ret = phy_sfp_probe(phydev);
- 		if (ret)
--			goto out;
-+			goto err_ports;
- 	}
- 
- 	if (phydev->n_ports < phydev->max_n_ports) {
- 		ret = phy_default_setup_single_port(phydev);
- 		if (ret)
--			goto out;
-+			goto err_sfp;
- 	}
- 
- 	linkmode_zero(ports_supported);
-@@ -3599,7 +3628,9 @@ static int phy_setup_ports(struct phy_device *phydev)
- 
- 	return 0;
- 
--out:
-+err_sfp:
-+	phy_sfp_release(phydev);
-+err_ports:
- 	phy_cleanup_ports(phydev);
- 	return ret;
- }
-@@ -3763,7 +3794,7 @@ static int phy_probe(struct device *dev)
- 
- 	err = phy_setup_ports(phydev);
- 	if (err)
--		goto out_sfp_release;
-+		goto out_reset;
- 
- 	phy_advertise_supported(phydev);
- 
-@@ -3835,9 +3866,7 @@ static int phy_probe(struct device *dev)
- 		phy_led_triggers_unregister(phydev);
- 
- out_sfp_release:
--	sfp_bus_del_upstream(phydev->sfp_bus);
--	phydev->sfp_bus = NULL;
--
-+	phy_sfp_release(phydev);
- 	phy_cleanup_ports(phydev);
- 
- out_reset:
-@@ -3861,9 +3890,7 @@ static int phy_remove(struct device *dev)
- 
- 	phydev->state = PHY_DOWN;
- 
--	sfp_bus_del_upstream(phydev->sfp_bus);
--	phydev->sfp_bus = NULL;
--
-+	phy_sfp_release(phydev);
- 	phy_cleanup_ports(phydev);
- 
- 	if (phydev->drv && phydev->drv->remove)
+ A network defines a unique address space for MCTP endpoints by endpoint-ID
+ (described by DSP0236, section 3.2.31). A network has a user-visible identifier
 -- 
 2.53.0
 
