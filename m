@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.245
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797843602;
-	b=JISDNAU5KjAyi1RgDgYzBOdAdpWVZjT8aOO/ivgyb6u3eHidTsbFNvo2x5+oqE2hB8IX
-	 tzTlM/y2peSxjqDncpdvN6yYXRESmqb6ADrINeeSClG78csrqe5UEP1Z5/dJ5bfoR83J8
-	 XXJwyvzMXgOjghPXBkOulwkpn0vmqZGqYS1SPKuS9pDYHBdr/O4gxlTtKJG+yXp0dKSfy
-	 j5r+7hjvJ805RyYzgvyxyhcA/KRZuhDa1e0T/20FiL2mDB8PipMwzyM41l6ZWBiaiVo8J
-	 K/sxZQCgVMtDMFU7Dlz32OWwrcBWYViEFnjRhzWVTjiQvh92BR5DMEI0WhBMbNrr2gQ==
+	t=1797843671;
+	b=D/lQ2mBMhemVnFUZig5u6eIw3tecDTOwMepM+flbguKG/Qv81rYGD0lij8W8oNyQezDE
+	 JFfe34dVZzCUsWFl6bLurd+Zs5JUcAK4duxkSf8ReOneI6Ukmu7FgYuOKJeIsXKKD0pu/
+	 B7cQ6dzem4uPGCqUrr+4n/x2E1FHo8OuLWeDg/I6mr75CbDPWmzqhALZ+jE+dVdRPHLOZ
+	 qohssvzr1t2SsfoIvXZIvxfoD5yJmsL/rEyQcijSRxXGepDKNbsbhg4GheSeGPeyg5ReM
+	 ig51POEXd16AXLYhJLMDOmx9M+HK32RAXNcmvBTzjAgVklZRBBc4YXVYKsJuI51BztA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797843602;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=timUt2vUFHGfmkQm3Oi8Z35/RZN2rWPDw0mVs0ArgqM=;
-	b=NC7hVL2f1Tm8bNg8NENOuWMLDK1CJxFw69g1b27ptzJNnn/aY0Rl5c2fLgxn4MlS1qdq
-	 FHmafTqpkbGyR5PH016RzOFocOBo4Or9M2FNr2Yy3uZAaFJNKzeL/TicKc9pcSALxffrR
-	 udkoJn3Eo2iegFpQraGqeSEhqMk+GtWpC3AG1e0lPHFUtGf7/c2kFo7h5pyMs8zwEGr3t
-	 48bQ61cKddAoaAk6CHgUbpuDhooUmh9or6iaNM9B5owcZ3xXjCRTb0FqOzM7GKc3HDkJy
-	 BgAf5GB+syFf6FEWc/8DOVCVBNvqbb0xZC54BifAO4NfyVFDImf4J2kkPKSL7N9m9iA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797843671;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:From:Subject:To:Cc:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=az9pqhglR6p2Wiqlj5bpFV3h8zmvwFtAKbuXiGI9uVs=;
+	b=K6A10CVRieQGvQMtzLJNhyIqDSxvLsLmT7pxtutl2a2OQrCaayan2kS1f9xsQjBjG7/Q
+	 ogAsUfoSIROsRj+UZqaC+jXaPdqP+FhzyX3ys5g2zDGok5bxcBmWQsA1HT7ZP6lWvNWr6
+	 nBMdJ7iJFWErVVm+ZQQURWYAyckwLPaGNz0RWPqvQ4EZpJs2+InjqKJ/4ens/M7uMMZG7
+	 00N37BNAxPjntG21NupXAgTb2LcL7SkHTLfw63WKY03GvMWO/DQmuQS1MitX4Xgp24ueY
+	 ot4X6J4NhPbTfe9JBFFkgRFSimYki+D9QpY+hrnao/Zhj19gsLyc/ERHxa9i1CjHV4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=kttU2hi2;
-	arc=none smtp.remote-ip=203.205.221.245
-Received: from out203-205-221-245.mail.qq.com (out203-205-221-245.mail.qq.com [203.205.221.245])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Q/4L4r/B";
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0DFB606A33E;
-	Mon, 21 Dec 2026 09:00:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0DFB606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75625606A31A
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 09:01:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75625606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=kttU2hi2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797843599; bh=timUt2vUFHGfmkQm3Oi8Z35/RZN2rWPDw0mVs0ArgqM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kttU2hi2g7T/sIzRfAq+wgk/2iTiAM8gczTCOEcRpHF1PE6/9QkwVbxvQ4WIe+2nv
-	 4E4OQcM7jOeStavL6a/cdMvmuGF1cFchfj2a/B0rGq+dti2kkSNxxCDOw677/jjcPI
-	 nxH9DreufOffk1sGgLxLIefuzfD7Sk0C48KG0+Ms=
-Received: from kyz ([2409:8a00:1853:6640:54ec:ab2e:5394:1b76])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id EF706E7D; Mon, 21 Dec 2026 16:59:55 +0800
-X-QQ-mid: xmsmtpt1797843595t240s1wij
-Message-ID: <tencent_089F1270F01F1BCDD8E5384038C905523409@qq.com>
-X-QQ-XMAILINFO: ND7qRx54ek/pqa7rU05PssPm4uJjLAVnwyuN3AZbWqZu2NZdooIJGd1oCx144T
-	 o5KQrGrt4yettNvMblUYAT/jj1i1Gp9EvQfdXUXo3tXv45pByO6zHR54CymmJh49aoY38UyNFIAd
-	 UlakcvKT2AVmkRZvM9kx2m90W5nchowsqLOvkCBRjEAIPU/BNrD5f9WCa0fV2cc6D0hsUg0kHCi4
-	 TtsxZ6766B11gncIgODRCbmKMZsjBc10tDVOk5nAPgxtoxdS0HCu+Ne9Tfnt95pjrzio4fW0Xz0N
-	 DWPImanuzpWqINySvC45ItcUH9gWMp0Qjobdi7t+EES1AOa6DQkdo4FskOXw5gDjcL9O38fwmJFO
-	 aFQgZLeGBEXkYGEm1TzBkhLm+dn4oj20ynRLusz9nG4Ix2ouiFfGbLFtm2IVzdfCFhbJT6/yXxOj
-	 JTgxu7VqDscDrnjfauqJ6t8nmYamH7oF6izph2hmeKkCAg3AfBWgjrIFXXLblFVdrGz4YbnGz9i8
-	 JbcX1BZBlTqjsBL0mUaczV0+284h9Eb5skoWJtc6BXtgasF6C9daKhy/gwNQ12yQqPMuptLQrlCL
-	 WsvCvDKLlx+6Vm5RDgXBlSI7KYPFr//JmP3U/WU1F+N8l86+79Df/NJWvAIYa0hq454ifo6Ix6xC
-	 F1uFV6kGm5Hdh0SgDLA/OHk3jGtPCLCsgQt4JIqlt7JdZqQI/EDpBe9D/stydG/XQxqe9RePx22H
-	 nzLcsHKInN4UY8slgKgVO91iLfoL/Qb8dQmtrxf15Fob62YODpA41QrJJ6e6OG4QS/xfxwKg4Db/
-	 hXrtxBLqF+mQI+jShCwCCfIQHCRiSfZM6sfNCkZRVJv0ES9YYuMhHdclTd69WVOxyf08GZc0QBbT
-	 3KAk8iL4IhRv+EnR5yYiBgQrD+u+i5C/GHv1wcxVkH50iAy8yGboEVI0z0y0GIEXseTN1XvpGLWC
-	 0Lj92G9uE8n9TXZ8X5EuLQmsw9N5kRnbZWd9UqCMSZxFA4zhiUUiXz/wfif+/rvEPIBFLqR50lou
-	 jpiznsY+MuXUgv/1qw5aUgUrbsICaM70/uTFzgSc6xOmSn35nGrkI4MXFVhxFK4OH8vanMUNius1
-	 49IAmIhQM9EbtUdVsK71d6IFVvg3maaxmKSo2R
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Yunzhi Ke <1578597627@qq.com>
-To: Andrea Mayer <andrea.mayer@uniroma2.it>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>
-Cc: Simon Horman <horms@kernel.org>,
-	Stefano Salsano <stefano.salsano@uniroma2.it>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2 3/3] seg6: enforce seg6_require_hmac in NEXT-C-SID End/End.X
-Date: Mon, 21 Dec 2026 16:59:51 +0800
-X-OQ-MSGID: <20261221085952.808-1-1578597627@qq.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <tencent_0A28E05B355AB17B71C071620BC869EA240A@qq.com>
-References: <tencent_0A28E05B355AB17B71C071620BC869EA240A@qq.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q/4L4r/B
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f738ca2c22so3296095ad.2
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 01:01:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797843671; x=1798448471; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:references:cc:to
+         :subject:from:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=az9pqhglR6p2Wiqlj5bpFV3h8zmvwFtAKbuXiGI9uVs=;
+        b=Q/4L4r/BYOjlY4Ds6n0OXwDEnIY+TLhsB/QWfpUQ0iAGvrA7L41EmoS6Kypmr/xtaM
+         wT653SUCjErth5nxe5xXN5CKf2cUcLE1SFA6gdxYPRDAP93l+zoPEOEzMQrWCB8hYo0o
+         roZWIKqISp6HRMNB5gt42MmLBU6lTiLK/SWG/rmf9rNRks0P0lnt4CmidXnDuh90Hiiz
+         Vm+lMVyIcNeVQRHt11QMnQljs9YLQ0L0jZ/shXg/qcLV3W5RJ39hv7nz4qzhSrliihxP
+         CLRlOECHpzsjyALTc9PTSSS71NI3Q1/4UmjCuUaJPNKi/AWuRtC+EqQwEcdrdxB58/OV
+         5bmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797843671; x=1798448471;
+        h=content-transfer-encoding:content-type:in-reply-to:references:cc:to
+         :subject:from:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=az9pqhglR6p2Wiqlj5bpFV3h8zmvwFtAKbuXiGI9uVs=;
+        b=mGyId726DThTau4srtSvhWjtqbvyAQhr5TS3M4AkSFeCaN4YvYPgDQ3ZJ/6myWCbRt
+         dXb1zEtJAtujUqDLtg0T4V8KhbJy25ENqyRubjbg5vcX4YR9LJGCl9Hlg5Bgl1laUDw/
+         +NnkNGGaxjDgdhzpxpRei/2CpawCKHEvg7FPJ7LgzrijSRVV4+VbJK+Ylta03ZV/4qfc
+         oxv2RxSCe8HisbO3X7+dNMkUtXdf2xXqsLVpjBGOcsDhYeeyCsLsOZ/peW+eh6WD+DO/
+         LEFB4X+xbO/iSmXpVb0IN68sLfWFMt9g7VpEMd8qa4w+FbDCwfinKhgWoasJYPkb3N/V
+         eSNQ==
+X-Gm-Message-State: AB4q+uGq/xuUpnO2giMhi/jlJRh2Q3kF769nFzXqLvhfDqnAjYJJ5dcu
+	+QhPWGmJGT3Zk0msy47iDeSF0XoXGriJ1cfTXQl6dQKOPDoHztojLRbDqbkQNgHax9s=
+X-Gm-Gg: AZFdTZe55wMIJp+cAAnyn11y0K2hRmysuppA+fTjkGSAlE4h3PJVNDwl2l9PvG3jcub
+	lV4MwfWY4AeYL60vabmR3jVMwD2EKJyjtP3NtlgDZx4rJ3+1sgzU+wl7/PlssgIrZf2brsfVocT
+	XCmRDAtgCaxjFXLLyMnYOxe16wnZOPpnVLgODpTLeW05SbMO5xriud/71OJklJeQo5YlAswBqMZ
+	Ulvd32C84HzFhlyv3QKHwmmQs5Bri+RCNlM+aIm5qfys0utJ4JtuiE5Vk7YQHmWohxq2e2uoZFu
+	e+ZhWgHwBTpHd7SQExiu+TNs3Bc64j2H+dMsRGnPOrdTQevEjF8M64dMFGeQ3MbKKIsWhrENdTl
+	rrO8wSp0pI9UK3G538P631NrsBR+/eMGxFQaflgY7J3gYRevAICbHaW0pCSDvQEneAiHgXCUT2w
+	HoZTBKMnLqXojf4b66R7PZZutLLBBu5KwoiZiy8mrcfRrPYXgPWgJ6GOlV87Z/FpgKG50MUaxer
+	phiY2cgE97wRYVQuOemwk+M2MFHN2zarxAJqvF+Vol2RtaydTltmm/+NgWHURmrwgbVJhecGHWg
+	suyT+mRtVUc3LemhKM2DVSRRe6Z/hHB5otPi/ir1x+3cS36xDH8=
+X-Received: by 2002:a17:902:d505:b0:2f7:294a:5ee with SMTP id d9443c01a7336-2f7294a0e64mr24572845ad.58.1797843670460;
+        Mon, 21 Dec 2026 01:01:10 -0800 (PST)
+Received: from [198.18.0.1] ([2407:cdc0:8001:0:185:220:239:110])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097ed7sm4898764b3a.7.2026.12.21.01.01.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 01:01:10 -0800 (PST)
+Message-ID: <06cdc54d-9c78-4f3b-b53b-da5c8582cc1e@gmail.com>
+Date: Mon, 21 Dec 2026 18:01:01 +0900
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,101 +89,140 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+From: Wentao Luo <luowentao077@gmail.com>
+Subject: [PATCH net v3 2/4] vxlan: fix NULL deref when joining a group without
+ a socket
+To: netdev@vger.kernel.org, Jiri Benc <jbenc@redhat.com>,
+ Fernando Fernandez Mancera <fmancera@suse.de>
+Cc: Wen Gu <guwen@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>,
+ Hangbin Liu <hangbin.liu@linux.dev>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Kuniyuki Iwashima
+ <kuniyu@google.com>, Ido Schimmel <idosch@nvidia.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>, Roopa Prabhu <roopa@nvidia.com>,
+ Andy Roulin <aroulin@nvidia.com>, Petr Machata <petrm@nvidia.com>,
+ Antonio Quartulli <antonio@openvpn.net>, Edward Cree
+ <ecree.xilinx@gmail.com>, stable@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <7818c9ae-07d8-4156-b2d1-98e220c3b11c@gmail.com>
+In-Reply-To: <7818c9ae-07d8-4156-b2d1-98e220c3b11c@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The NEXT-C-SID flavor is handled by end_next_csid_core() and
-end_x_next_csid_core() before end_flv8986_core() is reached. When the
-SID argument is non-zero, these functions advance the compressed SID
-list and forward the packet without calling seg6_get_srh(),
-get_and_validate_srh() or seg6_hmac_validate_skb(), and without reading
-seg6_require_hmac. A packet sent to a NEXT-C-SID End or End.X SID with a
-non-zero argument and either no SRH or an SRH without an HMAC TLV was
-therefore forwarded even when seg6_require_hmac=1.
+vxlan_nl2conf() and vxlan_dev_configure() allow combining
+IFLA_VXLAN_COLLECT_METADATA with an IPv6 multicast group (e.g.
+"external group ff05::1"), even without vnifilter. Before commit
+d074bf960044 ("vxlan: correctly handle ipv6.disable module parameter"),
+vxlan_sock_add() failed with -EAFNOSUPPORT under ipv6.disable=1 before
+vxlan_open() could join the group. Since then, vxlan_sock_add() ignores
+-EAFNOSUPPORT on the IPv6 socket, creates the IPv4 socket, and returns 0
+with vn6_sock NULL; vxlan_open() then proceeds to vxlan_multicast_join()
+-> vxlan_igmp_join() and dereferences vn6_sock.
 
-Run the HMAC check in both functions after the argument-zero shortcut
-and before advancing the SID argument. A small helper,
-seg6_next_csid_hmac_check(), is shared by the two call sites and is
-compiled only with CONFIG_IPV6_SEG6_HMAC. With the default
-seg6_require_hmac=0 the behaviour is unchanged, so reduced encapsulation
-and SRH-less NEXT-C-SID packets keep working; with seg6_require_hmac=1
-they are rejected like on the decapsulation path.
+The same crash is also reached on an external vnifilter device when
+adding an IPv6 multicast group while the device is up:
 
-This fix was developed with AI assistance (DeepSeek
-deepseek-v4-1-flash-261017): the model analyzed the code path, wrote the
-reproducer and the initial patch, and the human submitter reviewed,
-built it and ran the A/B/C/D/E/F reproducer plus the SRv6 selftests on
-v7.4-rc7.  Reproducing the issue does not require any kernel modification.
+  BUG: KASAN: null-ptr-deref in vxlan_igmp_join+0xb8/0x18c
+  Read of size 8 at addr 0000000000000010 by task bridge/729
+  Call trace:
+   show_stack+0x18/0x24 (C)
+   dump_stack_lvl+0x78/0x90
+   print_report+0x468/0x5cc
+   kasan_report+0xa4/0xf0
+   __asan_load8+0x7c/0xd0
+   vxlan_igmp_join+0xb8/0x18c
+   vxlan_vni_update_group+0x2b4/0x390
+   vxlan_process_vni_filter+0xfe0/0x1750
+   vxlan_vnifilter_process+0x218/0x270
+   rtnetlink_rcv_msg+0x1ec/0x514
+   netlink_rcv_skb+0xc0/0x1f0
+   rtnetlink_rcv+0x18/0x24
+   netlink_unicast+0x4b8/0x558
+   netlink_sendmsg+0x2b8/0x584
+   ...
 
-Fixes: 848f3c0d4769 ("seg6: add NEXT-C-SID support for SRv6 End behavior")
-Fixes: 7458575a07f1 ("seg6: add NEXT-C-SID support for SRv6 End.X behavior")
-Signed-off-by: Yunzhi Ke <1578597627@qq.com>
+Return -EAFNOSUPPORT from vxlan_igmp_join() and 0 from
+vxlan_igmp_leave() when the family socket is NULL, since no membership
+can exist without a socket.
+
+Also reject IPv6 multicast groups upfront in vxlan_config_validate()
+when IPv6 is disabled or an up device has no vn6_sock, so
+vxlan_newlink() and vxlan_changelink() fail before committing device
+config or default FDB state.
+
+Fixes: d074bf960044 ("vxlan: correctly handle ipv6.disable module parameter")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wentao Luo <luowentao077@gmail.com>
 ---
- net/ipv6/seg6_local.c | 34 ++++++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
+ drivers/net/vxlan/vxlan_core.c      | 11 +++++++++++
+ drivers/net/vxlan/vxlan_multicast.c | 12 ++++++++++++
+ 2 files changed, 23 insertions(+)
 
-diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-index 1124d34a9..ee9e4cb0e 100644
---- a/net/ipv6/seg6_local.c
-+++ b/net/ipv6/seg6_local.c
-@@ -498,15 +498,41 @@ static int input_action_end_core(struct sk_buff *skb,
- 	return err;
- }
- 
-+#ifdef CONFIG_IPV6_SEG6_HMAC
-+static int seg6_next_csid_hmac_check(struct sk_buff *skb)
-+{
-+	struct ipv6_sr_hdr *srh;
-+
-+	srh = seg6_get_srh(skb, 0);
-+	if (IS_ERR(srh)) {
-+		kfree_skb_reason(skb, SKB_DROP_REASON_NOT_SPECIFIED);
-+		return PTR_ERR(srh);
-+	}
-+	if (!seg6_hmac_validate_skb(skb, srh)) {
-+		kfree_skb_reason(skb, SKB_DROP_REASON_NOT_SPECIFIED);
-+		return -EINVAL;
-+	}
-+	return 0;
-+}
+diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
+index d11028b37472..0ee8e5c3773c 100644
+--- a/drivers/net/vxlan/vxlan_core.c
++++ b/drivers/net/vxlan/vxlan_core.c
+@@ -3905,6 +3905,17 @@ static int vxlan_config_validate(struct net *src_net, struct vxlan_config *conf,
+ 		use_ipv6 = true;
+ 		conf->flags |= VXLAN_F_IPV6;
+
++#if IS_ENABLED(CONFIG_IPV6)
++		if (vxlan_addr_multicast(&conf->remote_ip) &&
++		    (!ipv6_mod_enabled() ||
++		     (old && (old->dev->flags & IFF_UP) &&
++		      !rtnl_dereference(old->vn6_sock)))) {
++			NL_SET_ERR_MSG(extack,
++				       "IPv6 multicast group requires IPv6 support");
++			return -EAFNOSUPPORT;
++		}
 +#endif
 +
- static int end_next_csid_core(struct sk_buff *skb, struct seg6_local_lwt *slwt)
- {
- 	const struct seg6_flavors_info *finfo = &slwt->flv_info;
- 	struct in6_addr *daddr = &ipv6_hdr(skb)->daddr;
- 	enum skb_drop_reason reason;
-+#ifdef CONFIG_IPV6_SEG6_HMAC
-+	int err;
-+#endif
- 
- 	if (seg6_next_csid_is_arg_zero(daddr, finfo))
- 		return input_action_end_core(skb, slwt);
- 
-+#ifdef CONFIG_IPV6_SEG6_HMAC
-+	err = seg6_next_csid_hmac_check(skb);
-+	if (err)
-+		return err;
-+#endif
- 	/* update DA */
- 	reason = seg6_next_csid_advance_arg(skb, finfo);
- 	if (reason) {
-@@ -555,10 +581,18 @@ static int end_x_next_csid_core(struct sk_buff *skb,
- 	const struct seg6_flavors_info *finfo = &slwt->flv_info;
- 	struct in6_addr *daddr = &ipv6_hdr(skb)->daddr;
- 	enum skb_drop_reason reason;
-+#ifdef CONFIG_IPV6_SEG6_HMAC
-+	int err;
-+#endif
- 
- 	if (seg6_next_csid_is_arg_zero(daddr, finfo))
- 		return input_action_end_x_core(skb, slwt);
- 
-+#ifdef CONFIG_IPV6_SEG6_HMAC
-+	err = seg6_next_csid_hmac_check(skb);
-+	if (err)
-+		return err;
-+#endif
- 	/* update DA */
- 	reason = seg6_next_csid_advance_arg(skb, finfo);
- 	if (reason) {
+ 		if (!(conf->flags & VXLAN_F_COLLECT_METADATA)) {
+ 			int local_type =
+ 				ipv6_addr_type(&conf->saddr.sin6.sin6_addr);
+diff --git a/drivers/net/vxlan/vxlan_multicast.c b/drivers/net/vxlan/vxlan_multicast.c
+index fc43f14afd97..3e9bdaa88226 100644
+--- a/drivers/net/vxlan/vxlan_multicast.c
++++ b/drivers/net/vxlan/vxlan_multicast.c
+@@ -30,6 +30,9 @@ int vxlan_igmp_join(struct vxlan_dev *vxlan, const union vxlan_addr *rip,
+ 			.imr_ifindex		= ifindex,
+ 		};
 
++		if (!sock4)
++			return -EAFNOSUPPORT;
++
+ 		sk = sock4->sk;
+ 		lock_sock(sk);
+ 		ret = ip_mc_join_group(sk, &mreq);
+@@ -38,6 +41,9 @@ int vxlan_igmp_join(struct vxlan_dev *vxlan, const union vxlan_addr *rip,
+ 	} else {
+ 		struct vxlan_sock *sock6 = rtnl_dereference(vxlan->vn6_sock);
+
++		if (!sock6)
++			return -EAFNOSUPPORT;
++
+ 		sk = sock6->sk;
+ 		lock_sock(sk);
+ 		ret = ipv6_sock_mc_join(sk, ifindex, &ip->sin6.sin6_addr);
+@@ -64,6 +70,9 @@ int vxlan_igmp_leave(struct vxlan_dev *vxlan, const union vxlan_addr *rip,
+ 			.imr_ifindex		= ifindex,
+ 		};
+
++		if (!sock4)
++			return 0;
++
+ 		sk = sock4->sk;
+ 		lock_sock(sk);
+ 		ret = ip_mc_leave_group(sk, &mreq);
+@@ -72,6 +81,9 @@ int vxlan_igmp_leave(struct vxlan_dev *vxlan, const union vxlan_addr *rip,
+ 	} else {
+ 		struct vxlan_sock *sock6 = rtnl_dereference(vxlan->vn6_sock);
+
++		if (!sock6)
++			return 0;
++
+ 		sk = sock6->sk;
+ 		lock_sock(sk);
+ 		ret = ipv6_sock_mc_drop(sk, ifindex, &ip->sin6.sin6_addr);
