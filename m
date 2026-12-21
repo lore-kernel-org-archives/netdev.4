@@ -1,114 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797884768;
-	b=1PN+5eYP1zxZeq4w1VixgmadNeumz+bapB/xtW+bLutPuGXX84OiQIQ6vRoGSV0oWQ3i
-	 vNe6TarTmGljpdvIFrSHoaqrsdRMfHsaJORngy+6x+3iu1gyQ58QRRbViC6QJQcbOONrX
-	 hq5HN+XO8RS4xWNpD9x4woBnAlxQgX9tqVNhOtP4tS2qeTzc0Y0GLX/Npte6Jn7RDLoFf
-	 +6wSsXeX3N7JNumCls6OcYddx8fwQbKY85thF2cahWT7kGPlqMMkrBcwIdo2M5DQq7Aws
-	 nTvVXTnWtlmR7Ojtft2DBsX5uGQAlwOyJkdowbqt0+R6M1NvVOW0qGQeRD2uKz+iVbA==
+	t=1797885543;
+	b=k4+uPIA18BYcgqFwLA3u8TaDquNN32rMu2LUISqpn41/EyStc4zS6Lmt+dKWykvSXqWx
+	 x4ikJBtUzpwxspJN9e5Kq8S0jkpKMgK8JpIiYfwoDzKZCxnMvuRsu9AMchHYTBRp32WxE
+	 /MndEIzqjGX1FhqEnbTyxEnnYQE61ECrCAwgzmbOMHB6YcQHrLDv/MBrnJz78B4AoR8TP
+	 f2MthEgJG5LbfUoO5w1mINMosH3Gj2BcOv/CrMsNqJwtF0LJoFdloBg57Gfk8kmhm3hdq
+	 j6cZ2k1TaG0Yc9yvf1yIK/MnRoiBGJ1ITp0K5DtwCZnmFLi+gH9R5SELz8AnxIlTQvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797884768;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:X-Mailer;
-	bh=mqszPXbXT7sU4kjo49G/QFXMUWr5bXzWl4784KfzCx4=;
-	b=1jbszx+HGfxQ6lIPuUtz0rjuL09f/l5SYnr5u8Q8okvGhTedArGiUos8rCGCEXH48EAS
-	 bsVsJKBSbZmogXNTxRCr9qLXQYhPzuqlP2wq7838WBdUjk5BNQ03jNyZAcEFlbQPmMkms
-	 ynaaigexU74xBVd8SlVw5VJbFrxB7swqlsmxXt8ZFTgwt9kUC4vUBRJGI8jo4rcqlpiIr
-	 GEjQ7xA6jwfiQ04vYZVfB1ZkE2FJbL5O2H4IkrZTBoY9VcjSvaB0SSqDUdng0kZ1hVacq
-	 XSgRHkxmjBATL4RSkqanJZQGuTsUIway9vmhzBgvxmExCQin1n25wMam7XoHj/y6xAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797885543;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=VV5utiNiIZHuYQMK3SHY/u40Jl5XVa+mizAYrcwcSzI=;
+	b=bnUAEmHkX2HMzYzMPZg/9ZGZuokX4wgfWhOpMpdS86MaTUeYOxuOeAkAHv998ipF43FX
+	 kl3+ndGNWTVe0qlBk/UNiHrEiyfHlYgDQU0QLv+SDTsjBC2URg3EkKNfMS5zCEESQkQiN
+	 C9o0Vt75AH/0G7aw/h/38JaAgXi51ez4wr+FTeuYclAk7N+3tgxeRQ9W3AN0s1+FaoEWh
+	 u/4vwm9xGIEyglVG8sByDCLYhiUgsoJbY9UkG8lfFREbb70nagZLaeTW/UgzkWk4Lw6hi
+	 OWBfuWKr9zWnAwPYwMjAn8xlcuEfdP+oU/QvovqWP7L+vxhxMro6kYAmBlCDp9uepLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=OpjVjuUa;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=MQoghtsq;
-	arc=none smtp.remote-ip=202.12.124.159
-Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtLKW8XX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA502606A31A
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 20:26:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA502606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B52D5606A31A;
+	Mon, 21 Dec 2026 20:39:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=OpjVjuUa;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=MQoghtsq
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 436187A01BC
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 15:26:07 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Mon, 21 Dec 2026 15:26:07 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1797884767; x=1797971167; bh=mq
-	szPXbXT7sU4kjo49G/QFXMUWr5bXzWl4784KfzCx4=; b=OpjVjuUaEwNql79f8M
-	JT1gs0oR5XO4Zoycxbc+4aoNxONf1a+s4cqJ4ZoROVaSrye6Acd3u7vZjjFUCxsZ
-	/5mTLWcnHMGm9JMA2EtiRAJ4ip78nlIQ9XGgp/tGArfPLCprAhxtBtsrJiTOU+Sb
-	VVbxHYGAqraGx3qhIcmXOEwH8UL9Akl4j/Fc92HmLixFpTfB64849dY2euezJE2h
-	OBbK80KRwekICYS5JX5goyubQe9bA80Tpn9pnas49FPg5qgfxY+uuWeNqnoMnlYt
-	sEEYYefU+neABD01Gc00SULOOFfPguh0HlJ/E2WarkNTzlKXW5hT3ztpnaVKEiHJ
-	KNbw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797884767; x=1797971167; bh=mqszPXbXT7sU4kjo49G/QFXMUWr5
-	bXzWl4784KfzCx4=; b=MQoghtsqxLXJBse8dtbG6Lq6KBffuz3tzM/gSvLhxsXk
-	d6speHDzbrR2sf4jEUz9UzurJqHyn5AOlFjPOXnHEiFPtdDWm7cN5cnAkcriti4z
-	W6StjBO9/EZLJRY7AQZy2ATa5u1tMKSORZQCueKBUZVw3AznYj1a3QvwPhnbqlaV
-	BFIz9TlT8SL1hVnTyFL3a0lUmGiEIoYDfuqvBXbrtMDZdX5TicAhRw1tiaPu/g9x
-	V3xOtDggjPZcS3MXYeAQ+naroJJTHl+uzebkqKWXtIKDho/O0cpyTNhZkFFkHmjy
-	aPMh7oJQ3iuBXCxxd/LJp1DSu5RBCKzet0vM1qgPuw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797884767; d=fastmail.com;
-	mf=PGp1YW5sdUBmYXN0bWFpbC5jb20+;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:aHt2gDGsjb9SEjmhgoLIw/f6nN/Qk2NtJkUmKQMxAC7pl2d
-	2blWD/lFcUZWk8kFm5NjOd6TtKB9psogDEjf4wMua9hJnC559ryFR3XvU36HKTck
-	yba1AI8EjyF3jBkoIwN4adVLscxFDAWUt70NJO0/S3rJH9htdlAFtz7Yt0SthglN
-	bLymWosYjdLKgNmDR9WnqkkPuyeE8B7RtJh34LQDKD5D/qGl3DAp9Xc6g5Wt1901
-	fyDWH5ddWZzMp9cXWHlfXITznenR++QrFdUTE5AABv0pGO4AZj2ssS/8XhMySTe5
-	S9H6y9wZZHWZha/Q5/nEtHA4OUsbErWGCGSPauw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:AaFXAf1rPZrNDcpGOYvziuTGAUN129XdlQmdubIQO+c=:4nq6JApBGdTovw3AL4rZt4S3axTUSiMb3iBCGdC8CTI=;
-X-ME-Sender: <xms:Xospa7dlqJgzyxeEaN4-aJMRZWrViVzA2NHGBTz-Z8_5nmDyD0DrjQ>
-    <xme:Xospa4Gf9txdnbjRea9vXXryWwQQZrB4A9ECiemKoZAooMv990e1eRoMzX5FGTrzU
-    I9_gDPR_7Qcnc-QCdZBeoU54wqSgdqpoKPM_26MOoGnRTL7tJ0LXV87>
-X-ME-Received: <xmr:Xospa81iTjSjL9BSR7iGD0EzTWsl3wLb3_6XMeXTPgO4llo-gWmyhooWtw6rspPn-b62piwtv3yOXT-Pzf8>
-X-ME-Proxy-Cause: dmFkZTE8lnqCsZdPqjCKDZNZ9I6Tj8q0+Fy8JCIIM04NIQv299tjO/zMKzw25kAS//XPlq
-    X5uI/BGF+t8gBhttnTbQrSizxZSysES6PJ6ZwsjtZIgUm3Xhd9FQyekFuIN3xb4zwGvv3v
-    JRshPkRLwODzarjF2m5nR79m+kFgL/+cYPlFFL1nmyHo0pVKIWp5tby/nih5S3SElPqq5b
-    mgYE4KV14PuSJed33oOxv/Fudpt/8LF3RJ7BuYUSIOyemzXW9dxJYvRM9c/0YhwxB+POfa
-    Q/XsdBjpryqQHvBPggf9wYNji97qGGcruhWO3yHwMTsrVpC5QahGwVTXM6loqx9sfJUAjM
-    1+XFSvf+i75audYG72V20RAFUrFlFrvHp8+TsiMK2/4nFpd0l+oE4NhWZPUzT0seguDWyJ
-    MuPPM1kLkTXQerb4VkRjOiYW1tLVKkowDhONByfsW/NJtvYQWXn9ZEZDcafNLul0r15AGG
-    TKlZdb8dkLbr7tI77Y5taMoRH4pjqkHLiNzVxJSsnhknUWmgJ8s8RxrRA1rTizgFkX/9lI
-    P0u4hzUaeGkGGl96XTUyJPGadkGvdfgnqWH3x9sAedQuh2gMlhpOCX3tYcI69L/vyT59Vu
-    u9GIuTVi2+6FCkPLsFiUcqGGCRiew6uU0bsFcRaTbByPCk7NbQtngvxk2NRQ
-X-ME-Proxy: <xmx:Xospa4lpwRLvqYSQroHBQ-lZzshyh8Q7fkRW3dmNR8e0LkB6RNzz0w>
-    <xmx:Xospa0_CjA7Xn2ZhGsjekRda4Zm7VjtYFj-kLsAmJIYOg6qu_a5SuA>
-    <xmx:Xospa1oPUk8_TiRZzhHFpUT3NDC2rJXraNgBWpBmfVLzPKGKS1TI7g>
-    <xmx:Xospa1mt7AhIVpImno0FnSgqUZbj0miS1i3qNUteu4yZ-1gYjXoxJQ>
-    <xmx:X4spa-DnmswxhY3YXVmOLEZP1gvmfYccw5RDplavJjBDUVvHJMa8sRat>
-Feedback-ID: i80b64ba7:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 21 Dec 2026 15:26:06 -0500 (EST)
-From: Juanlu Herrero <juanlu@fastmail.com>
-Date: Mon, 21 Dec 2026 12:26:03 -0800
-Subject: [PATCH net-next v3] selftests: net: make iou-zcrx area size
- configurable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtLKW8XX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB9F71F000D9;
+	Mon, 21 Dec 2026 20:39:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797885543;
+	bh=VV5utiNiIZHuYQMK3SHY/u40Jl5XVa+mizAYrcwcSzI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=AtLKW8XX7y3x1Vpm8j2NKPlVPq3J0F8NUPgm2D28hgA+JGSIpsA2cYFe14YSk2BbP
+	 fHlTdC4y+9pznwPKdcK8V0aG8W7D3JZOc+WaFhSC+yOVwfcFzJ/M4sBK0h0T6WZLAj
+	 +xndPDVErAU64VYo8fPgm5R7efvo9nEFKOyzvv3WounBR1sG0xQWs2ALrDdWUPlXk7
+	 k2lZd6bMOL3642ju5RroYcQn6lGeN4EJhjlFloCtszGOs3AzR8i+8k6zeUY6zemaIx
+	 ui48GGuTkry1lInbvZIL/ZfyR1TtA9cUymQBbdGcSK1siAXgefUBT5uro5+JWThGIU
+	 Vp7+stmPnnpTg==
+Subject: Re: [PATCH net-next v3 03/15] page_pool: Let memory providers take
+ back net_iovs
+From: netdev-bot+sashiko@kernel.org
+To: bjorn@kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, donald.hunter@gmail.com,
+ magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, corbet@lwn.net,
+ saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, alexanderduyck@fb.com, daniel@iogearbox.net,
+ razor@blackwall.org, hawk@kernel.org, ilias.apalodimas@linaro.org,
+ ast@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, stuclar@meta.com, ripatel@wii.dev, horms@kernel.org,
+ sdf@fomichev.me, almasrymina@google.com, dtatulea@nvidia.com,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, kernel-team@meta.com,
+ martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
+Date: Mon, 21 Dec 2026 20:39:00 +0000
+Message-ID: <179788554042.3133.12321049884450664259@kernel.org>
+In-Reply-To: <20261218133846.1145413-4-bjorn@kernel.org>
+References: <20261218133846.1145413-4-bjorn@kernel.org>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -118,168 +76,195 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-iou-zcrx-area-v2-v3-1-ac5ae7991a85@fastmail.com>
-X-B4-Tracking: v=1; b=H4sIAFuLKWsC/2WNwQrCMBBEf6Xs2ZUkams9+R/SQ5ps7YJNJImlW
- vLvhuJNmMtjmDcrRApMES7VCoFmjuxdgcOuAjNqdydkWxiUULVUokH2L/yYsKAOpHFWOJz6urW
- iEdpIKLNnoIGXTXkDRwkdLQm60owckw/v7WtWW//Tnv+1JRJF25tGHo21QlwHHdOk+bE3foIu5
- /wF1vb8Jb0AAAA=
-To: netdev@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Pavel Begunkov <asml.silence@gmail.com>, 
- Mina Almasry <almasrymina@google.com>
-X-Mailer: b4 0.13.0
 
-Add -a to select the ZCRX area size in pages, defaulting to 8192.
-Together with -d, this allows registration testing without traffic.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Cap refill entries at 32768 and round up to a power of two before sizing
-the region, so non-power-of-two areas work without oversized rings.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
----
-Changes in v3:
-- Cap and round refill entries before sizing the region (Mina and Sashiko).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-v2: https://lore.kernel.org/r/20261208-iou-zcrx-area-v2-v2-1-09bc714cdd00@fastmail.com
-v1: https://lore.kernel.org/r/20261110-zcrx-dma-debug-registration-v1-1-48743ea61631@fastmail.com
+- [Medium] page_pool: missing release-acquire ordering in
+  net_mp_release_page_pool()
+- [Low] The new memory_provider_ops::hand_off callback has no documented
+  contract, but several new comments send the reader to it as the…
 
-Registration-only example (tested on ConnectX-7 with v2):
+--
 
-iou-zcrx -s -i "$IFACE" -q "$RXQ" -p 0 -a 131072 -d
----
- tools/testing/selftests/drivers/net/hw/iou-zcrx.c | 42 ++++++++++++++++++-----
- 1 file changed, 34 insertions(+), 8 deletions(-)
+page_pool: Let memory providers take back net_iovs
 
-diff --git a/tools/testing/selftests/drivers/net/hw/iou-zcrx.c b/tools/testing/selftests/drivers/net/hw/iou-zcrx.c
-index 91b025a8771e1..2424ff6093e83 100644
---- a/tools/testing/selftests/drivers/net/hw/iou-zcrx.c
-+++ b/tools/testing/selftests/drivers/net/hw/iou-zcrx.c
-@@ -1,5 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <assert.h>
-+#include <ctype.h>
- #include <errno.h>
- #include <error.h>
- #include <fcntl.h>
-@@ -59,7 +60,8 @@ struct t_io_uring_zcrx_ifq_reg {
- };
- 
- static long page_size;
--#define AREA_SIZE (8192 * page_size)
-+#define AREA_SIZE (cfg_area_pages * page_size)
-+#define RQ_MAX_ENTRIES 32768
- #define SEND_SIZE (512 * 4096)
- #define min(a, b) \
- 	({ \
-@@ -88,6 +90,7 @@ static int cfg_send_size = SEND_SIZE;
- static struct sockaddr_in6 cfg_addr;
- static unsigned int cfg_rx_buf_len;
- static bool cfg_dry_run;
-+static size_t cfg_area_pages = 8192;
- static int cfg_num_threads = 1;
- 
- static char *payload;
-@@ -156,7 +159,7 @@ static inline size_t get_refill_ring_size(unsigned int rq_entries)
- 
- static void setup_zcrx(struct thread_ctx *ctx)
- {
--	unsigned int rq_entries = AREA_SIZE / page_size;
-+	unsigned int rq_entries = 1;
- 	unsigned int ifindex;
- 	int ret;
- 
-@@ -187,6 +190,8 @@ static void setup_zcrx(struct thread_ctx *ctx)
- 			error(1, 0, "mmap(): zero copy area");
- 	}
- 
-+	while (rq_entries < cfg_area_pages && rq_entries < RQ_MAX_ENTRIES)
-+		rq_entries <<= 1;
- 	ctx->ring_size = get_refill_ring_size(rq_entries);
- 	ctx->ring_ptr = mmap(NULL,
- 			     ctx->ring_size,
-@@ -328,6 +333,7 @@ static void *server_worker(void *arg)
- 	struct thread_ctx *ctx = arg;
- 	uint64_t tstop;
- 	int nr_conns;
-+	int ret;
- 	int i;
- 
- 	params.flags |= IORING_SETUP_COOP_TASKRUN;
-@@ -336,9 +342,12 @@ static void *server_worker(void *arg)
- 	params.flags |= IORING_SETUP_SUBMIT_ALL;
- 	params.flags |= IORING_SETUP_CQE32;
- 	params.flags |= IORING_SETUP_CQSIZE;
--	params.cq_entries = AREA_SIZE / page_size;
-+	params.flags |= IORING_SETUP_CLAMP;
-+	params.cq_entries = cfg_area_pages < 512 ? 512 : cfg_area_pages;
- 
--	io_uring_queue_init_params(512, &ctx->ring, &params);
-+	ret = io_uring_queue_init_params(512, &ctx->ring, &params);
-+	if (ret)
-+		error(1, -ret, "io_uring_queue_init_params()");
- 	setup_zcrx(ctx);
- 
- 	if (cfg_dry_run)
-@@ -574,9 +583,10 @@ static void run_client(void)
- 
- static void usage(const char *filepath)
- {
--	error(1, 0, "Usage: %s (-4|-6) (-s|-c) -h<server_ip> -p<port> "
--		    "-l<payload_size> -i<ifname> -q<rxq_id> -t<num_threads>",
--		    filepath);
-+	error(1, 0, "Usage: %s %s %s %s", filepath,
-+	      "(-s|-c) -h<server_ip> -p<port>",
-+	      "-l<payload_size> -i<ifname> -q<rxq_id>",
-+	      "-t<num_threads> [-a<pages>] [-d]");
- }
- 
- static void parse_opts(int argc, char **argv)
-@@ -594,7 +604,7 @@ static void parse_opts(int argc, char **argv)
- 		usage(argv[0]);
- 	cfg_payload_len = max_payload_len;
- 
--	while ((c = getopt(argc, argv, "sch:p:l:i:q:o:z:x:dt:")) != -1) {
-+	while ((c = getopt(argc, argv, "sch:p:l:i:q:o:z:x:a:dt:")) != -1) {
- 		switch (c) {
- 		case 's':
- 			if (cfg_client)
-@@ -632,12 +642,28 @@ static void parse_opts(int argc, char **argv)
- 		case 'x':
- 			cfg_rx_buf_len = page_size * strtoul(optarg, NULL, 0);
- 			break;
-+		case 'a': {
-+			unsigned long long area_pages;
-+			char *end;
-+
-+			errno = 0;
-+			area_pages = strtoull(optarg, &end, 0);
-+			if (!isdigit((unsigned char)optarg[0]) || errno ||
-+			    end == optarg || *end || !area_pages ||
-+			    area_pages > UINT_MAX ||
-+			    area_pages > SIZE_MAX / page_size)
-+				error(1, 0, "invalid area page count: %s", optarg);
-+			cfg_area_pages = area_pages;
-+			break;
-+		}
- 		case 'd':
- 			cfg_dry_run = true;
- 			break;
- 		case 't':
- 			cfg_num_threads = strtoul(optarg, NULL, 0);
- 			break;
-+		default:
-+			usage(argv[0]);
- 		}
- 	}
- 
+This adds a memory_provider_ops hand_off() callback. A memory provider
+can mark a net_iov so that its last put goes to the provider instead of
+the page pool cache. It also adds net_mp_release_page_pool() and
+net_mp_hold_page_pool(), which let a provider account net_iovs off their
+page pool and back on in bulk.
 
----
-base-commit: d61ae230f2f0abf745283676f206950e8e545bf8
-change-id: 20261207-iou-zcrx-area-v2-f5b69d070ac1
+> diff --git a/include/net/netmem.h b/include/net/netmem.h
+> index 2cdfdd8fd6e6c..90c62bad9146f 100644
+> --- a/include/net/netmem.h
+> +++ b/include/net/netmem.h
 
-Best regards,
+[ ... ]
+
+> @@ -190,6 +197,15 @@ static inline struct net_iov *netmem_to_net_iov(netmem_ref netmem)
+>  	return NULL;
+>  }
+>  
+> +/* A provider takes the netmem back at its last put, see
+> + * &memory_provider_ops.hand_off. Never true for pages.
+> + */
+> +static inline bool netmem_mp_hand_off(netmem_ref netmem)
+
+[ ... ]
+
+> diff --git a/include/net/page_pool/memory_provider.h b/include/net/page_pool/memory_provider.h
+> index bceb5f7740e2f..7ae173751f5e4 100644
+> --- a/include/net/page_pool/memory_provider.h
+> +++ b/include/net/page_pool/memory_provider.h
+> @@ -22,6 +22,7 @@ struct sk_buff;
+>  struct memory_provider_ops {
+>  	netmem_ref (*alloc_netmems)(struct page_pool *pool, gfp_t gfp);
+>  	bool (*release_netmem)(struct page_pool *pool, netmem_ref netmem);
+> +	bool (*hand_off)(struct page_pool *pool, netmem_ref netmem);
+
+[Severity: Low]
+This isn't a bug, but could this member get a comment or kernel-doc
+describing its contract?
+
+Several new comments send the reader here as the reference. The struct
+net_iov @mp_hand_off kernel-doc points to netmem_mp_hand_off(). The
+comment above netmem_mp_hand_off() points to
+&memory_provider_ops.hand_off. So do the comment above
+page_pool_hand_off() and the updated comment on
+net_mp_niov_set_page_pool(). But the member itself has no comment, and
+nothing under Documentation/ covers it. That is still the case at the
+end of the series.
+
+The patch creates obligations for a provider that are written down only
+in the commit message, or not at all:
+
+- What true and false mean: taken, or declined so that normal recycling
+  continues.
+- The calling context: never hard IRQ, and for the AF_XDP provider only
+  the single owner of the queue.
+- The callback is required once a provider sets niov->mp_hand_off,
+  because page_pool_hand_off() calls pool->mp_ops->hand_off without a
+  NULL check.
+- pp_ref_count is left at 1.
+- The core skips page_pool_dma_sync_for_device() for a handed-off niov,
+  so the provider has to sync it before reuse.
+- The provider must later call net_mp_release_page_pool(). Otherwise the
+  pool's inflight count never reaches zero, and page_pool_release_retry()
+  keeps reporting a stalled shutdown.
+
+The only provider in the series, xsk_mp_hand_off() in net/xdp/xsk_mp.c,
+does follow these rules. A future provider author would have no in-tree
+statement of them, though.
+
+[ ... ]
+
+> diff --git a/net/core/page_pool.c b/net/core/page_pool.c
+> index 1624c3f4f93db..78a1873db406e 100644
+> --- a/net/core/page_pool.c
+> +++ b/net/core/page_pool.c
+> @@ -836,6 +836,15 @@ static bool __page_pool_page_can_be_recycled(netmem_ref netmem)
+>  	return likely(page_ref_count(page) == 1 && !page_is_pfmemalloc(page));
+>  }
+>  
+> +/* A memory provider takes back a free net_iov it marked, see
+> + * &memory_provider_ops.hand_off
+> + */
+> +static bool page_pool_hand_off(struct page_pool *pool, netmem_ref netmem)
+> +{
+> +	return unlikely(netmem_mp_hand_off(netmem)) &&
+> +	       pool->mp_ops->hand_off(pool, netmem);
+> +}
+
+[ ... ]
+
+> @@ -1347,7 +1364,8 @@ bool net_mp_niov_set_dma_addr(struct net_iov *niov, dma_addr_t addr)
+>  }
+>  
+>  /* Associate a niov with a page pool. Should follow with a matching
+> - * net_mp_niov_clear_page_pool()
+> + * net_mp_niov_clear_page_pool(), or net_mp_release_page_pool() for a niov
+> + * that its provider takes back, see &memory_provider_ops.hand_off
+>   */
+
+[ ... ]
+
+> @@ -1368,3 +1386,36 @@ void net_mp_niov_clear_page_pool(struct net_iov *niov)
+>  
+>  	page_pool_clear_pp_info(netmem);
+>  }
+> +
+> +/**
+> + * net_mp_release_page_pool() - account niovs that left their page pool
+> + * @pool: page pool that the niovs were taken from
+> + * @nr: number of niovs
+> + *
+> + * Accounts @nr free niovs that only the provider holds, as a hand-off
+> + * leaves them, as released from @pool, as page_pool_return_netmem() would,
+> + * without calling the provider. They keep their page pool info: the
+> + * provider gives them to a page pool again with net_mp_niov_set_page_pool(),
+> + * or to @pool with net_mp_hold_page_pool(). Not traced per niov.
+> + *
+> + * @pool may go away at once, as the niovs may have been its last.
+> + */
+> +void net_mp_release_page_pool(struct page_pool *pool, u32 nr)
+> +{
+> +	atomic_add(nr, &pool->pages_state_release_cnt);
+> +}
+> +
+> +/**
+> + * net_mp_hold_page_pool() - account niovs that their page pool takes again
+> + * @pool: page pool whose info the niovs still have
+> + * @nr: number of niovs
+> + *
+> + * Accounts @nr niovs that net_mp_release_page_pool() released from @pool as
+> + * held by @pool again, as net_mp_niov_set_page_pool() would. Called where
+> + * @pool allocates, from &memory_provider_ops.alloc_netmems. Not traced per
+> + * niov.
+> + */
+> +void net_mp_hold_page_pool(struct page_pool *pool, u32 nr)
+> +{
+> +	pool->pages_state_hold_cnt += nr;
+> +}
+
+[Severity: Medium]
+The kernel-doc says @pool may go away at once after this call, as the
+niovs may have been its last. atomic_add() is a void RMW, though, and
+it has no ordering at all (see Documentation/atomic_t.txt).
+
+On weakly ordered machines such as arm64, powerpc or riscv, the
+provider's earlier accesses can become visible after the increment of
+pool->pages_state_release_cnt. Those accesses include reads of
+pool->mp_priv and stores to provider and niov state. Examples are
+niov->mp_hand_off, niov->mp_state, and the returned-list bookkeeping
+that the AF_XDP provider does later in the series.
+
+On another CPU, page_pool_release_retry() calls page_pool_release(),
+which reads the counter with a plain atomic_read() in
+page_pool_inflight(). The producer_lock lock/unlock that follows gives
+no synchronization edge here, because net_mp_release_page_pool() never
+takes that lock. If inflight reads as zero, __page_pool_destroy() calls
+pool->mp_ops->destroy() and frees the pool. The releasing CPU may still
+have accesses in flight to the pool, or to provider state that
+destroy() tears down. That is a use-after-free window on teardown.
+
+This mirrors the existing atomic_inc_return_relaxed() in
+page_pool_return_netmem(), so the same question may apply there. The
+new helper widens it, though: it is called from provider code that
+touches shared state right before the release.
+
+Would atomic_add_return_release() work here, or smp_mb__before_atomic()
+ahead of the atomic_add()? It would need to pair with acquire ordering
+on the inflight check before __page_pool_destroy(). Or is there an
+ordering edge in the AF_XDP provider that I am missing?
+
 -- 
-Juanlu Herrero
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218133846.1145413-1-bjorn%40kernel.org
