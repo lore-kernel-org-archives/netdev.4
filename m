@@ -1,64 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874881;
-	b=TDzC+lVTn9Rr0FahRZwksHVGqB0r4+c1E/cRFn59JyrmzCPS0NlBLw/bL8sU1iF8D77s
-	 pq5OrEk8ieqfUgEvbGnWfSSfKrovDxWbhzkn3iLtYcqxwonJ0CBDmHJbq/+e/Yv+TId/c
-	 y8kP53VKjcFhgJd4VH/khTQM5GwiDeK3LHFfsuNlCxRGSQy15q6rhH4xAnmArFwYP0y15
-	 uM6vw6dUrUnNtNClOhT3b9UEPxe5/oLezZmo/hxYs5wRyZCvbaLy6ylyjxc6FEju29xpw
-	 +r1MnmenxKAM45oS4+7+A2+RTd1vZK0PgWuvLefJTqHnhotZx6Khi082iXW8kfEeBag==
+	t=1797874874;
+	b=KGj3HbFitf3IKE7drz7OiDNqaT+4A5glz5YNQFlOvAufwQSDaXFVhVbeGcGHPLs8BQnn
+	 ETvRfKO7ZSbA5fpod9FZCrXAAWCw+gbIS+YGAnyKpyBP0flTO4SAMGo5WRebMhuixvAJw
+	 KsqsbgEPgXt/2t0GsYZN/18gMWbtaISymuJ9rn3EoqM/fH/x1iFzckqF960Ts46kZ3OGX
+	 0AlKUSm4mUZ88I/VshrQOA4j5lmkPIUtNxY7dFZPDZXZ2MGTr+kgyT6p/TIGiS/yDC34s
+	 mUEIW8H5MzndPP97YavC0gqHrOWCT+9HWispV/kOnwNdb3QfAOn2k0K48FtmNWPzCzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874881;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874874;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Op62oByYwHkiA5nhkmRDRSMv7zl7cn3aCZt8uyc6bkk=;
-	b=QOSgTpBjuXCPOSypWEp6dtX23U9iWcdRa3vy8fXM8Kgu8IgM/b0XIFfIn2ivQgpodk3A
-	 ImVlimMB+IWM57ghFYMPS/9XhOH/pthDCIFWl7Ifgv8PZi7KLfIyuwulGtg/d7rYh2eL7
-	 BDUwDWzKkHwlVFq2tLohOtdNDAoXt85nWKZqJxXS64YPQeuF+v9mMskrEadpZYF0wRly5
-	 IiG/+v+S6Zsc8YRv+9WXeNfSv1DTmrqtctyQluD1ytI51j/J1PtXUtidZSh2H0pLh+XXw
-	 eVCHUhAl40wmU15Ai0lkuHz4nBIqV/k/BZkfw3dJQFNzQx46idiqP+ftM7NSKy9AR4A==
+	bh=7H174N+XF3Y5/bBB4E2PmqevUHKk0JoatRq6hQTBcoQ=;
+	b=LaWQC4qVpo1jd35W7vMpKt4uQojMwwusJYAN6qZWlsD/JimUk1mgNard5tDRQZsLIWo+
+	 AOLIXhADCprPN4s4huMXKEMiR7S46w/VSrZq+pPu4NEEKcVwfhZxiXYm5BbBOA0J4AZNv
+	 oqx0f5+HXD+nG+XtgQ6g3Iegehp+OfwZwiwUvJJXi6of3b6vh9XpwAWs24djVyyy6S9cL
+	 yfW9G5nTiySlLplpn/cbEH1k8ZMQra2/3pDNAh00NAsicN2DlgNku1beIS819iVfCVNzV
+	 qGKmcW6MbUYQ2RTywjFsNVTxkw4QZs1T0fOsqTiiqoeuJqx+YSqh4WiMCTsM27qkC1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvazaHzL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWKAl2mS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB9F615AE81;
-	Mon, 21 Dec 2026 17:41:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B206084F1A;
+	Mon, 21 Dec 2026 17:41:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvazaHzL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5166F1F000DE;
-	Mon, 21 Dec 2026 17:41:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWKAl2mS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2048A1F000DE;
+	Mon, 21 Dec 2026 17:41:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874880;
-	bh=Op62oByYwHkiA5nhkmRDRSMv7zl7cn3aCZt8uyc6bkk=;
+	s=k20260515; t=1797874874;
+	bh=7H174N+XF3Y5/bBB4E2PmqevUHKk0JoatRq6hQTBcoQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TvazaHzLibR17myYjhxS3cFwPIeKCu4MdfZeo57tVNo+qHSWv1kb15FxB0rZxaOWC
-	 0YJznIebR+T3xkZp+3100agjJRkI8kjVgiC+dAHbHL0qZeVAj7+Z02+yMfU+o6pk8J
-	 qZDam1fP6YZTEh5QpFu6ZEIq23w9stKHpnXpjsnxztYCEEjBEOmgqxwuiZrtEL3ATt
-	 0mZGw8zzrP4SNLpoohSLl4SloawOk0jgkcegQkPfNlJ4z06q/63uxXHxNV6ZGx2t4V
-	 FnmrEIGlOwRPs6wxhBtJ4bTtHDTmVif5Ro6xr9zf4eWcC5Bbu0hgW/BjUDqpG6uJcN
-	 xtSdodh8pzqzw==
+	b=OWKAl2mS0g4Ve1iYygSI+KGJdKPIR8lDVf/SykHWA0xNA8uICPGoaAGJK2qsWxVTO
+	 G9X5ueElelGZMIzv/LxGVc4bfCCIu9tf9Kba58bPq6Qh/iMF5JVtbEIQnZifoGETc4
+	 PiGlYtGsESIW5mCOYaaxpUBfqWRibbpRFerQQqfyoKNjcH5mlQc/ls7wOVWP2oCV2q
+	 yZjBMNSg+DtWXSq0ZCgRBnuXQDwBG14ZFOHpIRvb0mx8c1HlboNipKqSjv3Rg46FOL
+	 cN5oAcSozEinYEXuLu1InISJ/+LnM/Q2ub5gTB0uSA3IGWVGxi+lcbGplTOhqKpFBg
+	 mVxp/lN/gH9LA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Cen Zhang <zzzccc427@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+Cc: Rokas Juras <asrokasjuras@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	marcel@holtmann.org,
-	johan.hedberg@gmail.com,
-	luiz.dentz@gmail.com,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-bluetooth@vger.kernel.org,
+	gregkh@linuxfoundation.org,
+	linux-usb@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] Bluetooth: L2CAP: Hold the listener while notifying child teardown
-Date: Mon, 21 Dec 2026 12:03:50 -0500
-Message-ID: <20261221171316.1184659-915-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] rndis_host: enable RX aggregation for OnePlus Nord CE 2
+Date: Mon, 21 Dec 2026 12:03:46 -0500
+Message-ID: <20261221171316.1184659-911-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,382 +74,410 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Rokas Juras <asrokasjuras@gmail.com>
 
-[ Upstream commit 4020751fd0df45ce5029a5dd69e1bb68a25cb4dd ]
+[ Upstream commit f688218baa7128a1ef3f8377679fc5fcbc22fa2e ]
 
-A pending child's listener must remain alive until the child's teardown
-callback finishes notifying it. l2cap_sock_teardown_cb() saves the raw
-bt_sk(sk)->parent pointer, calls bt_accept_unlink(), then invokes
-parent->sk_data_ready(). The accept queue holds a reference to the
-child, but the callback takes no reference to the listener across
-unlink.
+USB tethering on the OnePlus Nord CE 2 (IV2201, USB ID 22d9:2766)
+running Android 13 has download speeds of approximately 2mbps
+with the default 2048-byte receive limit.
 
-When an incoming child has not been accepted, HCI disconnection can
-reach l2cap_conn_del() and the child's teardown callback while another
-task closes the listener. The listener channel has no connection, so the
-child's connection and channel locks do not serialize listener release.
-The following ordering is possible:
+The phone's published RNDIS code only enables packet batching
+when the computer reports a receive limit above 2048 bytes.
+Testing shows that increasing this limit to 2560 bytes
+restores normal speeds.
 
-  HCI child teardown                 Listener release
-  lock the child socket
-  save parent
-  bt_accept_unlink(sk)
-                                     drain the empty accept queue
-                                     bt_sock_unlink()
-                                     shut down the listener channel
-                                     sock_orphan()
-                                     l2cap_sock_kill()
-  parent->sk_data_ready(parent)
+Add a quirk for USB device 22d9:2766 to use and advertise a
+receive buffer of at least 16 KiB. This fits the phone code's default
+batch of ten packets at a 1500-byte MTU.
 
-If no other reference delays freeing the listener, the final
-notification reads sk_data_ready through freed socket storage. The child
-lock cannot stop listener release once the child is no longer on the
-accept queue.
+Tested on 7.3.0-rc5 with the affected phone, including reconnecting
+USB tethering. Download speeds with the change exceed 100mpbs.
 
-Take a listener socket reference before unlinking the child and release
-it after sk_data_ready() returns. While the child remains queued, its
-socket lock prevents listener cleanup from completing the dequeue, so
-the listener is still alive when the reference is acquired. The
-reference then protects the notification after unlink without changing
-lock order or the ordering of queue removal and wakeup.
-
-KASAN report as below:
-
-    ==================================================================
-    BUG: KASAN: slab-use-after-free in l2cap_sock_teardown_cb+0x467/0x490
-    Read of size 8 at addr ffff88810b99b188 by task kworker/u17:3/516
-
-    Workqueue: hci1 hci_rx_work
-    Call Trace:
-     <TASK>
-     dump_stack_lvl+0x93/0xd0
-     print_report+0xce/0x630
-     ? l2cap_sock_teardown_cb+0x467/0x490
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __virt_addr_valid+0x20d/0x410
-     ? l2cap_sock_teardown_cb+0x467/0x490
-     kasan_report+0xe0/0x110
-     ? l2cap_sock_teardown_cb+0x467/0x490
-     l2cap_sock_teardown_cb+0x467/0x490
-     l2cap_chan_del+0x123/0x8f0
-     l2cap_conn_del+0x31b/0x740
-     ? hci_cmd_sync_submit+0x264/0x320
-     ? __pfx_l2cap_disconn_cfm+0x10/0x10
-     l2cap_disconn_cfm+0x87/0xd0
-     hci_disconn_complete_evt+0x30f/0x990
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     hci_event_packet+0x894/0xc70
-     ? __pfx_hci_disconn_complete_evt+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_hci_event_packet+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? free_zapped_rcu+0xd0/0x1e0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lockdep_hardirqs_on_prepare+0xea/0x1a0
-     ? __pfx_hci_cmd_sync_complete+0x10/0x10
-     ? trace_hardirqs_on+0x18/0x160
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     hci_rx_work+0x367/0xf00
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     process_one_work+0x908/0x19c0
-     ? __pfx_process_one_work+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_is_held_type+0x8f/0x100
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     worker_thread+0x65c/0xe40
-     ? __pfx_worker_thread+0x10/0x10
-     kthread+0x34f/0x460
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork+0x659/0x940
-     ? __pfx_ret_from_fork+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __switch_to+0x74f/0xf80
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork_asm+0x1a/0x30
-     </TASK>
-
-    Allocated by task 502:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     __kasan_kmalloc+0xaa/0xb0
-     __kmalloc_noprof+0x2d7/0x770
-     sk_prot_alloc+0x13e/0x260
-     sk_alloc+0x37/0xb40
-     bt_sock_alloc+0x40/0x3b0
-     l2cap_sock_create+0x116/0x310
-     bt_sock_create+0x171/0x330
-     __sock_create+0x2c4/0x730
-     __sys_socket+0x141/0x210
-     __x64_sys_socket+0x77/0xc0
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    Freed by task 502:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     kasan_save_free_info+0x3b/0x60
-     __kasan_slab_free+0x5f/0x80
-     kfree+0x307/0x580
-     __sk_destruct+0x64f/0x790
-     sk_destruct+0xb3/0xd0
-     __sk_free+0xdd/0x370
-     sk_free+0x51/0x80
-     l2cap_sock_kill+0x17a/0x2a0
-     l2cap_sock_release+0x1d0/0x310
-     __sock_release+0xb8/0x270
-     sock_close+0x21/0x30
-     __fput+0x39f/0xa60
-     fput_close_sync+0xff/0x200
-     __x64_sys_close+0x8c/0xf0
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    The buggy address belongs to the object at ffff88810b99b000
-                                                                which
-                                belongs to the cache kmalloc-2k of size
-                                2048
-    The buggy address is located 392 bytes inside of
-                                                                freed
-                                2048-byte region [ffff88810b99b000,
-                                ffff88810b99b800)
-
-    The buggy address belongs to the physical page:
-        page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0
-    pfn:0x10b998
-    head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-    flags: 0x200000000000040(head|node=0|zone=2)
-    page_type: f5(slab)
-        raw: 0200000000000040 ffff888100042f00 dead000000000100
-    dead000000000122
-        raw: 0000000000000000 0000000000080008 00000000f5000000
-    0000000000000000
-        head: 0200000000000040 ffff888100042f00 dead000000000100
-    dead000000000122
-        head: 0000000000000000 0000000000080008 00000000f5000000
-    0000000000000000
-        head: 0200000000000003 fffffffffffffe01 00000000ffffffff
-    00000000ffffffff
-        head: 0000000000000000 0000000000000000 00000000ffffffff
-    0000000000000000
-    page dumped because: kasan: bad access detected
-
-    Memory state around the buggy address:
-     ffff88810b99b080: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-     ffff88810b99b100: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-    >ffff88810b99b180: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                          ^
-     ffff88810b99b200: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-     ffff88810b99b280: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-    ==================================================================
-
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Link: https://github.com/OnePlusOSS/android_kernel_oneplus_mt6877/blob/3c1e3d432d0c35afa7fded974b50fa6617219e0f/drivers/usb/gadget/function/f_rndis.c#L538-L551
+Link: https://github.com/OnePlusOSS/android_kernel_oneplus_mt6877/blob/3c1e3d432d0c35afa7fded974b50fa6617219e0f/drivers/usb/gadget/function/u_ether.c#L869-L874
+Signed-off-by: Rokas Juras <asrokasjuras@gmail.com>
+Link: https://patch.msgid.link/20261005074852.76818-1-asrokasjuras@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This should be backported to 7.3.6. It is a three-line fix for a use-
-after-free with a KASAN report, the buggy code is unchanged in this tree
-since 2012, and the upstream commit applies cleanly here.
+**Backport `f688218baa71` to the checked-out v7.3.6 tree.** The OnePlus
+Nord CE 2 already binds to this driver, but the receive limit it gets
+disables packet batching in the phone’s firmware. The author measured
+about 2 Mbit/s before the fix and over 100 Mbit/s afterward. The patch
+applies cleanly, and I compiled the patched driver object against this
+checkout. The throughput and reconnection results come from the author’s
+hardware test. [Original submission](https://patch.msgid.link/2026100507
+4852.76818-1-asrokasjuras@gmail.com)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject.** Subsystem "Bluetooth: L2CAP:". The verb is "Hold": it
-  takes a reference to keep the listener socket alive. This is a fix for
-  a use-after-free.
-- **1.2 Tags.**
-  - Assisted-by: LLM.
-  - Signed-off-by: Cen Zhang (author) and Luiz Augusto von Dentz
-    (Bluetooth maintainer, who applied it).
-  - No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable.
-  - The body includes a full KASAN slab-use-after-free report.
-- **1.3 Body.**
-  - The child teardown path, `l2cap_sock_teardown_cb()`, saves the raw
-    `bt_sk(sk)->parent` pointer.
-  - It then calls `bt_accept_unlink(sk)` and
-    `parent->sk_data_ready(parent)`, holding no reference on the parent.
-  - Once the child is off the accept queue, a concurrent `close()` of
-    the listener can run `cleanup_listen`, unlink, shutdown,
-    `sock_orphan` and `l2cap_sock_kill`, and free the parent.
-  - The final `sk_data_ready` call then reads freed memory.
-  - The KASAN report confirms this: the read is in
-    `l2cap_sock_teardown_cb` from `hci_rx_work`, and the free is in
-    `l2cap_sock_kill` from `l2cap_sock_release` from `close()`.
-- **1.4 Hidden fix?** No. It is openly a use-after-free fix.
+- **1.1 Record:** Subsystem `rndis_host`, action `enable`. The intent is
+  to restore USB tethering download speed on the OnePlus Nord CE 2 by
+  enabling receive aggregation.
+- **1.2 Record:** The committed message has two `Signed-off-by`
+  trailers, Rokas Juras `<asrokasjuras@gmail.com>` and Jakub Kicinski
+  `<kuba@kernel.org>`. Its three `Link` trailers point to the [phone’s
+  RNDIS initialization](https://github.com/OnePlusOSS/android_kernel_one
+  plus_mt6877/blob/3c1e3d432d0c35afa7fded974b50fa6617219e0f/drivers/usb/
+  gadget/function/f_rndis.c#L538-L551), [phone’s transmit batching logic
+  ](https://github.com/OnePlusOSS/android_kernel_oneplus_mt6877/blob/3c1
+  e3d432d0c35afa7fded974b50fa6617219e0f/drivers/usb/gadget/function/u_et
+  her.c#L869-L874), and [original submission](https://patch.msgid.link/2
+  0261005074852.76818-1-asrokasjuras@gmail.com). There are no other
+  committed trailers.
+- **1.3 Record:** The author tested model IV2201 on Android 13 with
+  Linux 7.3.0-rc5. The reported default was 2,048 bytes. A separate test
+  at 2,560 bytes restored normal speed. The submitted 16 KiB fix
+  exceeded 100 Mbit/s and was tested across a tethering reconnect. The
+  message reports degraded downloads without a crash or error trace.
+  [Hardware test report](https://patch.msgid.link/20261005074852.76818-
+  1-asrokasjuras@gmail.com)
+- **1.4 Record:** Although the subject says “enable,” this fixes an
+  observed interoperability problem. The local driver already matches
+  the phone’s interface and already processes batched RNDIS packets.
+  [Local tethering match](/home/sasha/linux-
+  cve/drivers/net/usb/rndis_host.c:685) · [Local batch
+  parser](/home/sasha/linux-cve/drivers/net/usb/rndis_host.c:505)
 
-## Phase 2: Diff
+### Phase 2 — Diff analysis
 
-- **2.1** One file, `net/bluetooth/l2cap_sock.c`, about 3 lines of code
-  plus a comment. Only `l2cap_sock_teardown_cb()`, default (connected or
-  pending) branch.
-- **2.2** Before: unlink the child, then notify the parent through a raw
-  pointer. After: `sock_hold(parent)`, unlink, notify,
-  `sock_put(parent)`.
-- **2.3** A missing reference causes a use-after-free.
-- **2.4** The fix is obviously correct, as long as the parent is still
-  alive when `sock_hold()` runs. I checked that it is:
-  - Teardown holds the child's socket lock (`lock_sock_nested`,
-    `l2cap_sock.c:1746`) and the child is still queued with `->parent`
-    set.
-  - Listener release must dequeue every child through
-    `bt_accept_dequeue()`, which calls `lock_sock(child)`
-    (`af_bluetooth.c:310`). That blocks until teardown drops the child
-    lock.
-  - The final `sock_put(parent)` may now free the listener in hci
-    workqueue (process) context. `l2cap_sock_destruct()` only calls
-    `l2cap_sock_put_chan` (already NULL after kill), frees the `rx_busy`
-    list and purges skb queues. No sleeping locks, so this is safe.
-  - Lock order is unchanged.
+- **2.1 Record:** `drivers/net/usb/rndis_host.c` changes by +21/−0 and
+  `include/linux/usb/rndis_host.h` by +3/−2. The only function body
+  changed is `generic_rndis_bind()`. The remaining changes define a
+  driver profile, a USB match, and a quirk bit. [Commit
+  diff](https://git.kernel.org/netdev/net-next/c/f688218baa71)
+- **2.2 Record:** The bind hunk retains the existing receive-size
+  calculation, then gives flagged devices a 16,384-byte minimum before
+  writing `RNDIS_INIT.max_transfer_size`. The profile hunk copies the
+  generic callbacks and sets the quirk bit. The ID-table hunk places
+  `22d9:2766` with interface `e0/01/03` ahead of the generic tethering
+  match. The header hunk adds bit `4` and preserves existing values `1`
+  and `2`. [Commit diff](https://git.kernel.org/netdev/net-
+  next/c/f688218baa71)
+- **2.3 Record:** The firmware tests **strictly greater than 2,048**. At
+  exactly 2,048 it disables multi-packet transfers. Its default packet-
+  count limit is ten. Ten ordinary 1,500-byte payloads with 14-byte
+  Ethernet and 44-byte RNDIS headers total 15,580 bytes, which fits in
+  16 KiB. [Firmware threshold and packet-count check](https://github.com
+  /OnePlusOSS/android_kernel_oneplus_mt6877/blob/3c1e3d432d0c35afa7fded9
+  74b50fa6617219e0f/drivers/usb/gadget/function/f_rndis.c#L538-L551) ·
+  [Default packet count](https://github.com/OnePlusOSS/android_kernel_on
+  eplus_mt6877/blob/3c1e3d432d0c35afa7fded974b50fa6617219e0f/drivers/usb
+  /gadget/function/f_rndis.c#L70-L72) · [RNDIS
+  header](/home/sasha/linux-cve/include/linux/usb/rndis_host.h:41)
+- **2.4 Record:** The fix keeps the host’s promise to the phone
+  consistent with the buffer it actually supplies. `usbnet` uses
+  `rx_urb_size` for both the skb allocation and the bulk-IN request.
+  `max_t()` also preserves any larger calculated size. The concrete
+  trade-off is a larger individual allocation on matching interfaces.
+  [Receive allocation and URB setup](/home/sasha/linux-
+  cve/drivers/net/usb/usbnet.c:498)
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame.** The `bt_accept_unlink` / `parent->sk_data_ready` lines
-  come from c0df7f6e06e1ae (2012) and 676d23690fb62b (2014). The bug has
-  existed for a long time and is in this tree.
-- **3.2 Fixes:** none to follow.
-- **3.3 Related history.** Upstream is 4020751fd0df4 (first in
-  next-20261015, now in origin/master at v7.4-rc5).
-  - This tree already has much of the recent L2CAP accept-queue
-    hardening: `bt_accept_get` (4bd0b274054f2), e83f5e24da741,
-    ab1513597c6cf, 66d6ef18548ae, 6dbe2ac00eb33 and 878dd63b28288.
-  - The fix is standalone. No later upstream commit references it as
-    Fixes:.
-- **3.4 Author.** Cen Zhang is a regular contributor of Bluetooth race
-  fixes. The patch was applied by the subsystem maintainer.
-- **3.5 Dependencies.** None. `sock_hold`/`sock_put` are core helpers.
+- **3.1 Record:** Blame attributes the receive-size calculation and
+  advertisement to `ad55d71a3d44`, first present in v2.6.21. The generic
+  tethering match came from `7e99eeddb35c`, first present in v2.6.27.
+  Both are ancestors of local `HEAD`. These dates establish the history
+  of the host code. The earliest affected phone firmware is unverified.
+- **3.2 Record:** The final commit has no `Fixes:` trailer. The mailed
+  patch did name `7e99eeddb35c` and also carried `Assisted-by: LLM`. I
+  inspected the named commit. It added the `e0/01/03` tethering match
+  that sends this phone to the generic profile. The receive-size formula
+  predates it. The intervening file history yielded no OnePlus-specific
+  fix. [Original submission](https://patch.msgid.link/20261005074852.768
+  18-1-asrokasjuras@gmail.com)
+- **3.3 Record:** Recent local changes include `965a251f23ff` in the
+  receive parser and `c847ff789f01` and `3dfc7fe1d553` for Telit device
+  matching and power management. All are present here. The OnePlus
+  change is standalone.
+- **3.4 Record:** The author-filtered USB-networking history returned no
+  earlier commit by Rokas Juras on local `HEAD` and only this patch
+  through the candidate. Juras supplied the hardware test. Kicinski, the
+  committing signatory, is listed as a networking-driver maintainer.
+  [Local MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:18896)
+- **3.5 Record:** No prerequisite backport was identified. Both local
+  files are byte-identical to the candidate’s parent versions, the quirk
+  bit is available, and the patched object compiles.
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing list and external evidence
 
-- **4.1** `b4 dig` found a single revision (v1) at patch.msgid.link/pm-
-  bluetooth-objects-candidate-0072-v4-c08f7303b91238d86930@gmail.com.
-  There were no review comments.
-- **4.2** Sent to Marcel Holtmann, Luiz von Dentz, linux-bluetooth and
-  LKML. The patchwork-bot says Luiz applied it to bluetooth-next.
-- **4.3** BlueZ CI: build, sparse, LLVM, 32-bit and l2cap-tester all
-  passed. The only failure was checkpatch's "Call Trace without Fixes:"
-  warning.
-- **4.4** Standalone patch, not part of a series.
-- **4.5** My lei search for stable-list discussion was unreliable: it
-  timed out and returned 32,688 unrelated messages, none with this
-  subject. I found no stable discussion, but that is unverified.
+- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one v1
+  submission dated October 5, 2026. The full thread contains the
+  author’s patch and a Patchwork bot reply. It contains no human review
+  objection, revision request, or stable nomination. [Patch thread](http
+  s://lore.kernel.org/netdev/20261005074852.76818-1-
+  asrokasjuras@gmail.com/)
+- **4.2 Record:** `b4 dig -w` listed the networking maintainers Andrew
+  Lunn, David Miller, Eric Dumazet, Jakub Kicinski, and Paolo Abeni, as
+  well as Greg Kroah-Hartman and the netdev, linux-usb, and linux-kernel
+  lists. The evidence establishes distribution and Kicinski’s sign-off.
+  There is no independent `Reviewed-by` or `Tested-by` trailer.
+  [Original submission](https://patch.msgid.link/20261005074852.76818-1-
+  asrokasjuras@gmail.com)
+- **4.3 Record:** The author’s submission is the hardware report. The
+  linked vendor sources independently confirm both the threshold and the
+  use of packet-count and transfer-length limits during batching. I
+  found one documented tester and no separate bug report. [Firmware init
+  ialization](https://github.com/OnePlusOSS/android_kernel_oneplus_mt687
+  7/blob/3c1e3d432d0c35afa7fded974b50fa6617219e0f/drivers/usb/gadget/fun
+  ction/f_rndis.c#L538-L551) · [Batch-length logic](https://github.com/O
+  nePlusOSS/android_kernel_oneplus_mt6877/blob/3c1e3d432d0c35afa7fded974
+  b50fa6617219e0f/drivers/usb/gadget/function/u_ether.c#L869-L874)
+- **4.4 Record:** Revision, author, subject, and USB-ID searches found
+  the same single-patch thread. No companion patch or later revision
+  surfaced.
+- **4.5 Record:** Stable-archive searches for the model and USB ID
+  returned no matches. A control query on the same archive returned the
+  Linux 7.3.5 announcement. I found no stable-specific technical
+  objection or nomination. [Stable-list
+  search](https://lore.kernel.org/stable/?q=%22OnePlus+Nord+CE+2%22)
 
-## Phase 5: Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1–5.4** `l2cap_sock_teardown_cb` is `.teardown` in
-  `l2cap_chan_ops`. It is reached from `hci_rx_work` →
-  `hci_disconn_complete_evt` → `l2cap_disconn_cfm` → `l2cap_conn_del` →
-  `l2cap_chan_del`, matching the KASAN trace.
-  - Trigger: a remote Bluetooth disconnect for a pending, not yet
-    accepted child, racing with a local `close()` of the listening L2CAP
-    socket.
-  - A remote peer can trigger the HCI side over the air. Locally, any
-    process with an L2CAP listening socket can do the close.
-- **5.5** The same raw-parent pattern exists elsewhere in Bluetooth
-  socket code. Not investigated further; only L2CAP is fixed here.
+- **5.1 Record:** `generic_rndis_bind()` is the only modified function.
+  `rndis_rx_aggregation_info` is constant data.
+- **5.2 Record:** The only direct in-tree caller found was
+  `rndis_bind()`. The USB core returns the first matching ID.
+  `usbnet_probe()` reads that entry’s `driver_info` and calls its bind
+  callback during interface probe. [USB matching](/home/sasha/linux-
+  cve/drivers/usb/core/driver.c:817) · [Probe
+  callback](/home/sasha/linux-cve/drivers/net/usb/usbnet.c:1824) ·
+  [RNDIS bind wrapper](/home/sasha/linux-
+  cve/drivers/net/usb/rndis_host.c:460)
+- **5.3 Record:** `generic_rndis_bind()` calls
+  `usbnet_generic_cdc_bind()`, obtains the endpoint packet size with
+  `usb_maxpacket()`, and sends the initialization request through
+  `rndis_command()`. The existing `rndis_rx_fixup()` loops over received
+  messages and passes frames up through `usbnet_skb_return()`. [Bind
+  implementation](/home/sasha/linux-
+  cve/drivers/net/usb/rndis_host.c:290) · [Receive
+  implementation](/home/sasha/linux-
+  cve/drivers/net/usb/rndis_host.c:495)
+- **5.4 Record:** Enabling tethering presents the USB interface. Probe
+  negotiates the receive limit, `rx_submit()` posts buffers of that
+  size, and `rx_process()` invokes the RNDIS parser on received traffic.
+  Ordinary downloads on an established tether exercise the affected
+  path. [Receive submission](/home/sasha/linux-
+  cve/drivers/net/usb/usbnet.c:498) · [Receive
+  dispatch](/home/sasha/linux-cve/drivers/net/usb/usbnet.c:576)
+- **5.5 Record:** The driver already uses `driver_info->data` for 2Wire
+  status polling and ZTE MAC handling. The neighboring AX88179 driver
+  also sets device-specific receive sizes. The candidate uses an
+  established mechanism. [RNDIS profiles](/home/sasha/linux-
+  cve/drivers/net/usb/rndis_host.c:615) · [AX88179 receive
+  sizing](/home/sasha/linux-cve/drivers/net/usb/ax88179_178a.c:1619)
 
-## Phase 6: Local tree (v7.3.6)
+### Phase 6 — Local applicability
 
-- **6.1** The buggy code is present unchanged at
-  `net/bluetooth/l2cap_sock.c:1767-1769`.
-- **6.2** `git apply --check` succeeds with only a 14-line offset.
-- **6.3** No other fix for this window is in the tree.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138`. The local bind function directly advertises the
+  calculated size, and the phone’s interface falls through to the
+  generic tethering entry. [Receive limit](/home/sasha/linux-
+  cve/drivers/net/usb/rndis_host.c:346) · [Tethering
+  entry](/home/sasha/linux-cve/drivers/net/usb/rndis_host.c:685)
+- **6.2 Record:** `git apply --check --index` passed for both files
+  without adjustment. An isolated Kbuild produced `rndis_host.o` against
+  the checkout’s prepared headers. I verified the patched header
+  dependency and the new profile symbol in the object.
+- **6.3 Record:** Local source and path-limited history searches found
+  neither an entry for this USB ID nor an equivalent aggregation
+  override. The prepared local `.config` disables `CONFIG_USB_USBNET`,
+  so that particular build configuration does not expose the driver. The
+  source-tree fix applies to v7.3.6 builds that enable RNDIS host
+  support. [Driver configuration](/home/sasha/linux-
+  cve/drivers/net/usb/Kconfig:399)
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem context
 
-Bluetooth L2CAP is an important protocol, widely used on laptops, phones
-and embedded systems. It is very actively developed, with many recent
-race fixes in the same accept-queue area.
+- **7.1 Record:** **PERIPHERAL**, USB networking. The behavior change is
+  confined to an existing driver and requires the specified vendor,
+  product, class, subclass, and protocol match.
+- **7.2 Record:** `MAINTAINERS` describes USB networking as receiving
+  “Odd Fixes.” The recent 20-commit local subsystem history includes
+  active maintenance of usbnet and individual drivers. The RNDIS file
+  itself has substantially less churn. [USB networking
+  maintainership](/home/sasha/linux-cve/MAINTAINERS:28297)
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Who is affected:** systems with Bluetooth that run L2CAP
-  listening sockets (bluetoothd profiles, for example).
-- **8.2 Trigger:** a remote disconnect racing with the listener being
-  closed. The window is narrow but real: KASAN hit it.
-- **8.3 Failure mode:** slab use-after-free on a function-pointer read
-  (`sk_data_ready`), so a crash or possible control-flow hijack.
-  Severity HIGH.
-- **8.4 Risk/benefit:** high benefit, very low risk (balanced hold/put,
-  no lock changes).
+- **8.1 Record:** The verified affected population is users tethering
+  through the OnePlus Nord CE 2 IV2201 on Android 13 with RNDIS host
+  support enabled. The match uses USB descriptors, so other firmware
+  presenting the same identifiers also receives the quirk. Its behavior
+  was not independently tested.
+- **8.2 Record:** The trigger is ordinary USB tethering followed by
+  download traffic. It does not depend on timing or fault injection.
+  Once the link is configured, an unprivileged application can
+  experience the slowdown through normal network traffic. [Hardware repo
+  rt](https://patch.msgid.link/20261005074852.76818-1-
+  asrokasjuras@gmail.com)
+- **8.3 Record:** **MEDIUM severity**, a large, measured throughput loss
+  on a working connection. The author reported about 2 Mbit/s before the
+  fix and over 100 Mbit/s with it. [Hardware report](https://patch.msgid
+  .link/20261005074852.76818-1-asrokasjuras@gmail.com)
+- **8.4 Record:** **High benefit for affected users, low backport
+  risk.** The main cost is increasing an individual RX allocation from
+  the reported 2 KiB to 16 KiB. On high- and SuperSpeed links, usbnet
+  calculates queue depth inversely with receive-buffer size. Allocation
+  failure already has a recovery path. Memory-pressure behavior on the
+  phone was not measured. [Queue sizing](/home/sasha/linux-
+  cve/drivers/net/usb/usbnet.c:367) · [Allocation failure
+  handling](/home/sasha/linux-cve/drivers/net/usb/usbnet.c:516)
 
-## Phase 9: Synthesis
+### Phase 9 — Synthesis
 
-**For:**
-- Real use-after-free with a KASAN trace.
-- Tiny, obviously balanced refcount fix.
-- Applied by the maintainer; l2cap-tester passed.
-- Applies cleanly; the buggy code has existed since 2012.
+- **9.1 Record:** The case for backporting rests on the measured
+  hardware benefit, independently confirmed firmware threshold, existing
+  host batch parser, precise USB match, and clean applicability. The
+  counterweights are larger individual allocations and test coverage
+  limited to one documented phone and firmware. Local hardware
+  throughput, memory-pressure performance, and behavior on other
+  firmware remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:10)
 
-**Against:** no reviews beyond CI and the maintainer's acceptance.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Firmware threshold verified,
+  advertised and allocated sizes agree, author tested transfer speed and
+  reconnect, local object compiled. |
+  | Fixes a real user-visible bug | PASS | The author measured severe
+  download degradation on an identified phone. |
+  | Important enough for stable | PASS | The local rules explicitly
+  recognize hardware quirks. The measured impact is substantial for
+  affected users. |
+  | Small and contained | PASS | +24/−2 across two related files, one
+  changed function, 62 diff lines including standard context and
+  headers. |
+  | No new feature or public API | PASS | The existing driver, protocol,
+  and batch parser are reused through an internal device flag. |
+  | Applies to this checkout | PASS | Both preimages match exactly and
+  the indexed dry run passed. |
 
-**Unresolved:** whether the stable list discussed it (search failed).
+- **9.3 Record:** The applicable exception is a **hardware-specific
+  interoperability quirk**. The new ID entry selects a corrected receive
+  limit for hardware the driver already handles.
+- **9.4 Record:** The measured improvement and narrow match justify the
+  allocation trade-off on v7.3.6. No prerequisite or backport adjustment
+  is needed.
 
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS. Balanced hold/put; the hold
-   happens while the parent is pinned by the child lock; CI passed.
-2. Fixes a real bug: PASS (KASAN report).
-3. Important issue: PASS (use-after-free, crash or security).
-4. Small and contained: PASS (about 3 lines, one function).
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS (clean).
+### Verification
 
-**Exception categories:** none apply; this is an ordinary bug fix.
-
-## Verification
-
-- [Phase 1] Read the commit message from the prompt and from upstream
-  4020751fd0df4. Tags: Assisted-by: LLM and two SoBs; no Fixes:,
-  Reported-by: or Link:.
-- [Phase 2] Read the local `l2cap_sock_teardown_cb()` (lines 1729-1781),
-  `bt_accept_unlink()` (`af_bluetooth.c:257`), `bt_accept_dequeue()`
-  (`lock_sock(child)` at line 310), `l2cap_sock_release()`,
-  `l2cap_sock_cleanup_listen()`, `l2cap_sock_kill()` and
-  `l2cap_sock_destruct()`. Confirmed the race ordering and that the
-  final `sock_put` is safe there.
-- [Phase 3] `git blame`: lines from c0df7f6e06e1ae (2012) and
-  676d23690fb62b (2014). `git describe --contains`: next-20261015. No
-  later commit references it as Fixes:.
-- [Phase 3] `git log` on `l2cap_sock.c` and `af_bluetooth.c`: the tree
-  already has 4bd0b274054f2, 66d6ef18548ae, 6dbe2ac00eb33 and
-  878dd63b28288.
-- [Phase 4] `b4 dig -a`: one revision only. `b4 dig -m`: thread holds
-  the BlueZ CI (all pass except a checkpatch warning) and the patchwork-
-  bot "applied to bluetooth-next by Luiz"; no review replies.
-- [Phase 4] UNVERIFIED: whether the stable list discussed it (lei search
-  failed).
-- [Phase 6] `git describe HEAD`: v7.3.6. `git apply --check` of the
-  upstream patch: succeeds with offset 14.
-- [Phase 8] Failure mode taken from the KASAN trace: use-after-free on a
-  freed listener sock in the hci_rx_work path.
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified the checkout with `git describe HEAD`, `git rev-parse
+HEAD`, and the Makefile. Located the candidate by path-limited subject
+search on `origin/master` and read its complete message and trailers.
+The matching project directory had no `memory/` index. |
+| 2 | Compared both pairs of Git blobs, inspected each hunk, ran `git
+show --numstat` and `git show --check`, and counted the standard-context
+diff. Confirmed the size floor, match fields, callback profile, flag
+values, line counts, and header sizes. |
+| 3 | Blamed the sizing, ID-table, and header lines. Inspected both
+historical commits and checked release boundaries and local ancestry
+with `git merge-base --is-ancestor`. Searched file, function, author,
+and intervening history with path restrictions. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. An
+independent `b4 mbox` fetch confirmed both thread messages. Direct web
+access to some archive pages failed, and one direct b4 library
+invocation failed to initialize its configuration. The b4 CLI and
+liblore searches supplied the thread, revisions, recipients, and stable-
+list results. Read both pinned vendor files from their raw sources. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
+inspection to trace USB matching, bind callbacks, control transfer, RX
+allocation, URB submission, frame delivery, and sibling quirk patterns.
+|
+| 6 | Compared local `HEAD` with the candidate parent on both paths,
+checked working-tree contents, ran `git apply --check --index`, and
+inspected Kconfig and `.config`. Temporary-inode exhaustion interrupted
+some commands. The retries completed. A repeated object build resolved
+the header-dependency check and confirmed `rndis_rx_aggregation_info`
+with `nm`. |
+| 7 | Read the USB-networking and networking-driver `MAINTAINERS`
+entries and inspected the most recent 20 commits under
+`drivers/net/usb/`. |
+| 8 | Cross-checked the author’s measurements against firmware batching
+conditions and inspected usbnet queue sizing and allocation failure
+handling. No local handset benchmark, firmware comparison, or pressure
+test was performed. |
+| 9 | Compared the evidence against the checkout’s stable rules,
+including the express hardware-quirk category. The verdict uses the
+documented handset result and verified local code. |
 
 **YES**
 
- net/bluetooth/l2cap_sock.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/net/usb/rndis_host.c   | 21 +++++++++++++++++++++
+ include/linux/usb/rndis_host.h |  5 +++--
+ 2 files changed, 24 insertions(+), 2 deletions(-)
 
-diff --git a/net/bluetooth/l2cap_sock.c b/net/bluetooth/l2cap_sock.c
-index cb35370310300..c7aa1b4cf9efc 100644
---- a/net/bluetooth/l2cap_sock.c
-+++ b/net/bluetooth/l2cap_sock.c
-@@ -1760,8 +1760,14 @@ static void l2cap_sock_teardown_cb(struct l2cap_chan *chan, int err)
- 		sk->sk_err = err;
+diff --git a/drivers/net/usb/rndis_host.c b/drivers/net/usb/rndis_host.c
+index 37d4865f5c5e6..b001bc83475ab 100644
+--- a/drivers/net/usb/rndis_host.c
++++ b/drivers/net/usb/rndis_host.c
+@@ -345,6 +345,11 @@ generic_rndis_bind(struct usbnet *dev, struct usb_interface *intf, int flags)
  
- 		if (parent) {
-+			/*
-+			 * Keep the listener alive after unlinking the
-+			 * child.
-+			 */
-+			sock_hold(parent);
- 			bt_accept_unlink(sk);
- 			parent->sk_data_ready(parent);
-+			sock_put(parent);
- 		} else {
- 			sk->sk_state_change(sk);
- 		}
+ 	dev->rx_urb_size = dev->hard_mtu + (dev->maxpacket + 1);
+ 	dev->rx_urb_size &= ~(dev->maxpacket - 1);
++
++	/* some devices require a receive limit above 2048 for RX aggregation */
++	if (dev->driver_info->data & RNDIS_DRIVER_DATA_RX_AGGREGATION)
++		dev->rx_urb_size = max_t(size_t, dev->rx_urb_size, 16 * 1024);
++
+ 	u.init->max_transfer_size = cpu_to_le32(dev->rx_urb_size);
+ 
+ 	net->netdev_ops = &rndis_netdev_ops;
+@@ -612,6 +617,17 @@ static const struct driver_info	rndis_info = {
+ 	.tx_fixup =	rndis_tx_fixup,
+ };
+ 
++static const struct driver_info	rndis_rx_aggregation_info = {
++	.description =	"RNDIS device",
++	.flags =	FLAG_ETHER | FLAG_POINTTOPOINT | FLAG_FRAMING_RN | FLAG_NO_SETINT,
++	.data =		RNDIS_DRIVER_DATA_RX_AGGREGATION,
++	.bind =		rndis_bind,
++	.unbind =	rndis_unbind,
++	.status =	rndis_status,
++	.rx_fixup =	rndis_rx_fixup,
++	.tx_fixup =	rndis_tx_fixup,
++};
++
+ static const struct driver_info	rndis_poll_status_info = {
+ 	.description =	"RNDIS device (poll status before control)",
+ 	.flags =	FLAG_ETHER | FLAG_POINTTOPOINT | FLAG_FRAMING_RN | FLAG_NO_SETINT,
+@@ -649,6 +665,11 @@ static const struct driver_info	rndis_info_lowpower = {
+ 
+ static const struct usb_device_id	products [] = {
+ {
++	/* OnePlus Nord CE 2 */
++	USB_DEVICE_AND_INTERFACE_INFO(0x22d9, 0x2766,
++				      USB_CLASS_WIRELESS_CONTROLLER, 1, 3),
++	.driver_info = (unsigned long)&rndis_rx_aggregation_info,
++}, {
+ 	/* 2Wire HomePortal 1000SW */
+ 	USB_DEVICE_AND_INTERFACE_INFO(0x1630, 0x0042,
+ 				      USB_CLASS_COMM, 2 /* ACM */, 0x0ff),
+diff --git a/include/linux/usb/rndis_host.h b/include/linux/usb/rndis_host.h
+index 489cfb1d00f61..3eaf57a9b282d 100644
+--- a/include/linux/usb/rndis_host.h
++++ b/include/linux/usb/rndis_host.h
+@@ -182,8 +182,9 @@ struct rndis_keepalive_c {	/* IN (optionally OUT) */
+ #define FLAG_RNDIS_PHYM_WIRELESS	0x0002
+ 
+ /* Flags for driver_info::data */
+-#define RNDIS_DRIVER_DATA_POLL_STATUS	1	/* poll status before control */
+-#define RNDIS_DRIVER_DATA_DST_MAC_FIXUP	2	/* device ignores configured MAC address */
++#define RNDIS_DRIVER_DATA_POLL_STATUS		1	/* poll status before control */
++#define RNDIS_DRIVER_DATA_DST_MAC_FIXUP		2	/* device ignores configured MAC address */
++#define RNDIS_DRIVER_DATA_RX_AGGREGATION	4	/* needs RX limit > 2048 */
+ 
+ extern void rndis_status(struct usbnet *dev, struct urb *urb);
+ extern int
 -- 
 2.53.0
 
