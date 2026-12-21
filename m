@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875313;
-	b=mqOye/sntbfz4gePcAyLD9tOdJWQ1kHk5VE/sX1vjo9p09vX3cg1zFuUIGOl3vFn1xn6
-	 tnHM3n8nilIj+TvsMX3+V1t+MjMvB0vmrhh/TpmVj6V3rLtdIL7bmJF9PRKC3q0dZLCVL
-	 qvw1UzG11Lpw4dEE4PMAe56OiXa9berwTIi3ojAYOmj/wkkmDJyN+4XnYH1fHq23EfIgt
-	 eA3FEUERrm+vcA8iXX59D6x5H5krpY2ylyLJc2BEEvlEVqGwWsZ2eh/jfrgFuExCiTlnr
-	 FtLJ6KnvvVr8mYA5Bv+k/TJZHWMPQ3cdjYsa7TPFCW0OLrc7YZ8KkGOtoD2DqT51Eqg==
+	t=1797875328;
+	b=4BesqIIukkvdmx26j6q93cez0FleOtn+CmRV6V4Gtmyfz5W5fzsLFnEev75DFD/4PNhs
+	 s6sffkckMnYQsdfvf5Ws71jHAhVvNYyPO0te8ce+DSb7/EKzJI8MsQZy2gSN/Rf8lD45w
+	 4uE2O9Q7+aXBsrxIxXvOmk/lpozZ+PLNmXaZVxry4n9r/ROeFKNKECoNIag33AdCA2Hqw
+	 gDti68mh2c29IX7RBrnUBJtgQgGsvpTocuHixJDL9Ppfkkoc9YImocIR5p9TePRUVepOA
+	 Ytq9DHzNz9U+hy558MW2x8Lyf332t0cSasWNtckwmdFG9ADbQpPXuHNf7anygPWMh7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875313;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875328;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=vMEjQdRSyNRydir0jZjFaxQola55s5Jidl9HxywepXU=;
-	b=nZ+63h2RsWEG1pynT0W2Lb0K4TW2s10gmy14s9tqUpgLMlKNEsYuu7e06qvvK+zxaymx
-	 arG3BtGGKVuS51E9Hs7bgXYokZFyjbM+IkCB2ytz3uffJELq5BMOKNgetKvGepFv1OGv5
-	 LFXEMNY3eOlvu3qMDvzriqDgnl+5bP2/vqR2CmUzL0Dm3P8bSDVsFlgoMH1EkTr8/goMI
-	 fkPTfejKWAFTSWwo5ZygJUy1qmcoIqb3l1yXJ4NKIDHw/JeJq1wxIfOaVgbnyCWxaVqyZ
-	 t+7PVfQ9i0b0Hu6pzV7Csuzx8CuRXhO4DPiDTAWN/J5LDmm8JEnrAMsJcMIW/TpVYzQ==
+	bh=lsH/FZZrKj6yP3k9yQlYMTl8Fs+iHbvlbEL2w1WbdHU=;
+	b=ctVEf+1HlshjzVA4TxWSDdJk8lC3xQ0LBIkINu8/hURckjZG74O21NBWNfbWC5CtcNGX
+	 n6xXmHHmsTVROmvtlGo9r7fQUpry9k68f4EHqLPlvcgZ6vPE4tDKMEQbh/3CiurfhyrBR
+	 v5f/bkz2/fsHbjOJHeFfwORRjT1g9HPt7tmoKOoZxx/NTLUcvqC3TcCQrmSriaFFC7buI
+	 52EzTT5m2ChbvwlwsuaKLxZ5rnjaVXorTt9yjvZKTboSsGjuP6LoP4ttxYsaFABlOrMSd
+	 ip401uRAajpZ/8nO5NTP3JFDPQhKltagzg4Lstvg1Z9WNT/CWtEF6bYkhsfBkIWh8FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TekO5ALF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGKHdXKV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A2D9608D3C2;
-	Mon, 21 Dec 2026 17:48:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5472460D6C4E;
+	Mon, 21 Dec 2026 17:48:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TekO5ALF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D1A11F000DB;
-	Mon, 21 Dec 2026 17:48:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGKHdXKV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8F31F000D9;
+	Mon, 21 Dec 2026 17:48:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875312;
-	bh=vMEjQdRSyNRydir0jZjFaxQola55s5Jidl9HxywepXU=;
+	s=k20260515; t=1797875328;
+	bh=lsH/FZZrKj6yP3k9yQlYMTl8Fs+iHbvlbEL2w1WbdHU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TekO5ALFVvcHo0LmF3NpmPSgfDBvy4G7Gk/ZL6NLOfqH/vOkudFKS+yEgyGAnCorn
-	 nLqdobSEMdK2gMm088xA1SasARCYyjLe5++wohwZV1Y6j+7HdpKL+UFb2ZS9VGj5Lk
-	 mSwDPF7Fmm1etm/2Yz4OxyA+K8VWuBmkwnzSCP5GGRgIcCAeUvGmoJJ1uy1Xc8jzif
-	 1n9pFSzN2Nc13BtgxT1cQBga+wpfG2O4dinhewExgW7atwee+5LsqyJ2Rtjjx+TQ76
-	 aXu6kLcYANhUpxS7ln4Xtp1kKdSwWMUNt2yxDRQElGfgXp5heCdUPvbDIyr24+TKUz
-	 2GTfM6NCE9gQA==
+	b=SGKHdXKVhhGBLnOFQCFzA/abx9OwRQ1KYhGU1nNvzgbQMwTNTqL5hGsmm78+1K7/t
+	 i+NXbQr3mco4gAZHxArvMEPAPttMo5glVJxIO+/XX0wijEOifypGgXEbZDzo2IBOxc
+	 +KRI1rNhAUOlXyIh+ByCEtqZ+u03CK3HUcCGnFDGd7phgBaTtH8bCISEOaN+RV9PzK
+	 FRpyq18NQRkm4CefybhJ3o+n7G2lVh/J8Y9jiHob/oLMWJoySpL5d2fbOZNsyLHmVP
+	 3twUrxbqPEweM99Veg96me/cEeij5YY8JzFQPx4FFKQ5F9zrfztcSSGVFDgHGkXIrn
+	 r1Re2P2IG2/mg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhiling Zou <zhilinz@nebusec.ai>,
-	Vega <vega@nebusec.ai>,
+Cc: Bui Viet Dung <dungvn2345@gmail.com>,
 	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	johannes@sipsolutions.net,
@@ -55,9 +54,9 @@ Cc: Zhiling Zou <zhilinz@nebusec.ai>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: mac80211: serialize debugfs netdev rename with recreate
-Date: Mon, 21 Dec 2026 12:07:46 -0500
-Message-ID: <20261221171316.1184659-1151-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: mac80211: Pin module for hwflags debugfs file operations
+Date: Mon, 21 Dec 2026 12:07:54 -0500
+Message-ID: <20261221171316.1184659-1159-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,343 +75,348 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zhiling Zou <zhilinz@nebusec.ai>
+From: Bui Viet Dung <dungvn2345@gmail.com>
 
-[ Upstream commit 1b60ed34f712e9f606d80951f1586f4274ebadf1 ]
+[ Upstream commit 507b014f7f744b2a1317e87babe7c20b7d950f72 ]
 
-ieee80211_debugfs_rename_netdev() renames sdata->vif.debugfs_dir
-without sharing synchronization with ieee80211_debugfs_recreate_netdev().
-When MLO link updates switch an interface to or from MLO, the recreate
-path can remove and rebuild that dentry while a concurrent netdev rename
-still uses the stale pointer.
+An open debugfs file retains its file_operations pointer in the
+debugfs proxy state. However, hwflags_ops in net/mac80211/debugfs.c
+has no .owner set to THIS_MODULE.
 
-Serialize the rename helper with the same wiphy mutex that protects the
-recreate path so the dentry cannot be removed while debugfs_change_name()
-is operating on it.
+As a result, full_proxy_open_regular() calls fops_get() which succeeds
+without taking a reference to the mac80211 module. When CONFIG_MAC80211=m
+and wireless debugfs is enabled, a userspace process can open the
+hwflags debugfs file and keep the file descriptor open while the module
+is unloaded (rmmod mac80211).
 
-Reported-by: Vega <vega@nebusec.ai>
-Signed-off-by: Zhiling Zou <zhilinz@nebusec.ai>
-Link: https://patch.msgid.link/76eecaf74ca2d4e4aedf46c3ee7505917433468b.1785729184.git.zhilinz@nebusec.ai
+When the userspace process subsequently closes the descriptor,
+full_proxy_release() accesses the already unmapped file_operations
+structure, triggering a kernel oops in full_proxy_release():
+
+  BUG: unable to handle page fault for address: fffffbfff8056f03
+  #PF: supervisor read access in kernel mode
+  Oops: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:full_proxy_release+0x8e/0x140
+  Call Trace:
+   <TASK>
+   __fput+0x39f/0xa60
+   fput_close_sync+0xff/0x200
+   __x64_sys_close+0x8c/0xf0
+   do_syscall_64+0x115/0x6a0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   </TASK>
+
+The issue was discovered via manual code audit of
+net/mac80211/debugfs.c.
+
+Set .owner = THIS_MODULE on hwflags_ops so that debugfs pins the
+module until all open file descriptors have been closed.
+
+Signed-off-by: Bui Viet Dung <dungvn2345@gmail.com>
+Link: https://patch.msgid.link/20261008052412.541780-1-dungvn2345@gmail.com
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This commit should be backported to the checked-out tree, Linux 7.3.6.
-It closes a real use-after-free of a mac80211 debugfs dentry, and the
-same code is already in v7.4-rc.
+Backport `507b014f7f744` to the checked-out **Linux v7.3.6** tree. Its
+`hwflags_ops` table has the missing owner, and its debugfs release path
+dereferences that table on final close. The patch applies cleanly. A
+before-and-after modular build confirmed that the single added line
+gives the table a reference to `__this_module`.
 
-## Phase 1: Commit message forensics
+## Phase 1 — Commit message
 
-Step 1.1: Subject is `wifi: mac80211:` / `serialize`. It claims that
-debugfs netdev rename must be serialized with debugfs recreate.
+- **1.1 Record:** Subsystem `wifi: mac80211`. Action verb `Pin`. The
+  intent is to keep mac80211 loaded for the lifetime of an open
+  `hwflags` file.
+- **1.2 Record:** The Git commit has three trailers: `Signed-off-by: Bui
+  Viet Dung <dungvn2345@gmail.com>`, `Link: https://patch.msgid.link/202
+  61008052412.541780-1-dungvn2345@gmail.com`, and `Signed-off-by:
+  Johannes Berg <johannes.berg@intel.com>`. It has no `Fixes`, `Cc`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, or `Acked-by` trailer. The
+  original email has two additional trailers, verified in Phase 4.
+- **1.3 Record:** The author reports a kernel-mode page fault in
+  `full_proxy_release()` during final close. The stated cause is that
+  debugfs retains a pointer into mac80211 while the ownerless table
+  allows module removal. The report includes a call trace from `close()`
+  through `__fput()` and identifies a KASAN-enabled kernel. It gives no
+  kernel release or affected-user count. [Original
+  report](https://lists.openwall.net/linux-kernel/2026/10/08/346)
+- **1.4 Record:** This is an explicit lifetime fix. The subject names
+  the missing protection, and the body identifies the dereference that
+  can fault.
 
-Step 1.2: Tags in the applied commit `1b60ed34f712e` (not in this tree;
-it is in v7.4-rc4):
-- Reported-by: Vega \<vega@nebusec.ai\>
-- Signed-off-by: Zhiling Zou \<zhilinz@nebusec.ai\>
-- Link: https://patch.msgid.link/76eecaf74ca2d4e4aedf46c3ee7505917433468
-  b.1785729184.git.zhilinz@nebusec.ai
-- Signed-off-by: Johannes Berg \<johannes.berg@intel.com\> (mac80211
-  maintainer)
+## Phase 2 — Diff
 
-The applied message has no `Fixes:` or `Cc: stable` line. The original
-lore submission does:
+- **2.1 Record:** One file, `net/mac80211/debugfs.c`, **+1/−0**. The
+  sole edit is to the static `hwflags_ops` initializer.
+  `hwflags_write()` appears in the hunk header because it precedes the
+  table. No function body changes. [Local operations
+  table](/home/sasha/linux-cve/net/mac80211/debugfs.c:531)
+- **2.2 Record:** Before the patch, `fops_get()` passes a null owner to
+  `try_module_get()`, which succeeds without incrementing a module
+  reference. With `.owner = THIS_MODULE`, a successful modular open
+  takes the reference. The existing `fops_put()` drops it after the
+  release callback check. This affects the normal open and final-release
+  paths. [Reference helpers](/home/sasha/linux-
+  cve/include/linux/fs.h:2353) · [Debugfs proxy](/home/sasha/linux-
+  cve/fs/debugfs/file.c:415)
+- **2.3 Record:** The bug is a missing module reference leading to use
+  after unload. Even though `hwflags_ops` defines no `.release`
+  callback, evaluating `real_fops->release` reads the table itself. That
+  read requires the module’s storage to remain valid.
+- **2.4 Record:** The fix puts ownership on the object that debugfs
+  already knows how to pin. The open-error path already balances an
+  acquired reference. The intended operational effect is that ordinary
+  unload reports the module in use while the file holds it. Regression
+  risk is very low. [Open handling](/home/sasha/linux-
+  cve/fs/debugfs/file.c:434) · [Unload reference
+  check](/home/sasha/linux-cve/kernel/module/main.c:772)
 
-- `Fixes: c942398f95efb ("wifi: mac80211: handle debugfs when switching
-  to/from MLO")`
-- `Cc: stable@vger.kernel.org`
-- Subject prefix `[PATCH wireless 1/1]`
+## Phase 3 — Git history
 
-Step 1.3: Rename of `sdata->vif.debugfs_dir` does not share a lock with
-`ieee80211_debugfs_recreate_netdev()`. An MLO link update that switches
-an interface to or from MLO removes and rebuilds that dentry while a
-concurrent netdev rename still uses the old pointer. The failure mode is
-a use-after-free inside `debugfs_change_name()`.
+- **3.1 Record:** Blame attributes the ownerless table and its `0600`
+  registration to `3ad4fce66e4f`, “wifi: mac80211: add strict mode
+  disabling workarounds”. That commit replaced the short read-only
+  operations with a full read/write table. Release-tag ancestry places
+  this form of the bug in **v6.15**, beginning with `v6.15-rc1`. The
+  introducing commit is an ancestor of local `HEAD`.
+- **3.2 Record:** The Git message has no `Fixes` trailer. The original
+  submission names `3ad4fce66e4f`, which agrees with blame and the
+  introducing diff. The intervening local file history contains no
+  repair to the owner field. [Submitted
+  patch](https://lists.openwall.net/linux-kernel/2026/10/08/346)
+- **3.3 Record:** Recent changes to this file include `c6ffb9514f516`
+  for AQM statistics and `bf29d085e0eba` for debugfs reset handling.
+  Neither changes `hwflags_ops`. The candidate is a standalone edit.
+- **3.4 Record:** A path-limited author search found this candidate in
+  Bui Viet Dung’s history through the upstream commit and no earlier
+  match under `net/mac80211/` in local `HEAD`. The author also submitted
+  the separate cfg80211 sibling fix `ad0726b61b85b`. `MAINTAINERS` lists
+  Johannes Berg, the second signatory, as mac80211 maintainer.
+  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:15662)
+- **3.5 Record:** No prerequisite was identified. The local tree
+  provides `THIS_MODULE`, the full debugfs proxy, and its paired
+  reference operations. The related history hit `67510d7e2e5f5` concerns
+  `debugfs_create_file_unsafe()`; `hwflags` uses
+  `debugfs_create_file()`.
 
-Step 1.4: This is an explicit synchronization fix, not a cleanup
-disguised as one.
+## Phase 4 — Mailing list and testing
 
-## Phase 2: Diff analysis
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. `b4 dig
+  -a` found v1 only. The retrieved thread contained one message, the
+  October 8 submission. It contained no reviewer objection, requested
+  revision, or independent test reply. [Original thread](https://patch.m
+  sgid.link/20261008052412.541780-1-dungvn2345@gmail.com)
+- **4.2 Record:** `b4 dig -w` and the archived headers identify Johannes
+  Berg and Miri Korenblit as direct recipients. Ilan Peer, linux-
+  wireless, linux-kernel, stable, and the author were copied. Berg’s
+  maintainer sign-off is present in Git. [Message
+  headers](https://lists.openwall.net/linux-kernel/2026/10/08/346)
+- **4.3 Record:** The linked submission is the author’s manual-audit
+  report and includes the oops. I found no separate reporter or
+  affected-user count. Public CI passed its base and patched KASAN
+  builds and boot tests and skipped fuzzing. Both CI configurations used
+  `CONFIG_MAC80211=y`, so the boot results do not establish a modular
+  unload test. [Patch CI results](https://ci.syzbot.org/series/5a3fb380-
+  45a8-4f70-bdc2-00ae7a0d83eb)
+- **4.4 Record:** The submission is a single `[PATCH]`. The same-day
+  cfg80211 patch changes tables in `net/wireless/debugfs.c`. The
+  mac80211 change compiles independently. [Sibling
+  submission](https://lists.openwall.net/linux-kernel/2026/10/08/349)
+- **4.5 Record:** The original email contains `Fixes: 3ad4fce66e4f` and
+  `Cc: stable@vger.kernel.org`. The stable-list mirror’s exact-subject
+  search returned the author’s submission. I found no separate reviewer
+  nomination or stable-specific technical objection. [Stable-list
+  message](https://lore-kernel.gnuweeb.org/stable/20261008052412.541780-
+  1-dungvn2345@gmail.com/)
 
-Step 2.1: One file, `net/mac80211/debugfs_netdev.c`, +7/−1. Only
-`ieee80211_debugfs_rename_netdev()` changes. Surgical, single-function.
+## Phase 5 — Code semantics
 
-Step 2.2: Before, the helper called
-`debugfs_change_name(sdata->vif.debugfs_dir, ...)` with no lock. After,
-it takes `wiphy_lock()`, snapshots `sdata->vif.debugfs_dir`, calls
-`debugfs_change_name()` only if that pointer is non-NULL, then unlocks.
-The affected path is `NETDEV_CHANGENAME`.
+- **5.1 Record:** The only modified symbol is `hwflags_ops`. Its
+  callbacks are `simple_open`, `hwflags_read`, and `hwflags_write`.
+- **5.2 Record:** `ieee80211_register_hw()` calls `debugfs_hw_add()`
+  after successful wiphy registration. That function registers `hwflags`
+  under the radio’s debugfs directory. The type of `hwflags_ops` selects
+  `debugfs_create_file_full()`, which installs
+  `debugfs_full_proxy_file_operations`. [Hardware
+  registration](/home/sasha/linux-cve/net/mac80211/main.c:1630) · [File
+  registration](/home/sasha/linux-cve/net/mac80211/debugfs.c:645) ·
+  [Proxy selection](/home/sasha/linux-cve/fs/debugfs/inode.c:458)
+- **5.3 Record:** The open proxy obtains `fsd->real_fops`, calls
+  `fops_get()`, then calls `simple_open()`. `simple_open()` copies
+  private data and returns success. The release proxy retrieves
+  `fsd->real_fops`, checks `.release`, and calls `fops_put()`. The
+  table’s lifetime must cover that entire interval. [Simple
+  open](/home/sasha/linux-cve/fs/libfs.c:745) · [Proxy open and
+  release](/home/sasha/linux-cve/fs/debugfs/file.c:415)
+- **5.4 Record:** This is reachable through ordinary VFS file
+  operations. On final close, `fput_close_sync()` calls `__fput()`,
+  which invokes the proxy’s `.release`. Radio unregistration removes the
+  debugfs directory, but an outstanding file still receives its final
+  release. [Close syscall](/home/sasha/linux-cve/fs/open.c:1546) ·
+  [Final file release](/home/sasha/linux-cve/fs/file_table.c:486) ·
+  [Radio teardown](/home/sasha/linux-cve/net/wireless/core.c:1375)
+- **5.5 Record:** `hwflags_ops` is the only full `struct
+  file_operations` table in this source file. Its neighbors use
+  `debugfs_short_fops`, whose proxy has no release callback. The ath9k
+  debugfs code provides an existing wireless example of a full table
+  with `simple_open` and `.owner = THIS_MODULE`. [Short
+  proxy](/home/sasha/linux-cve/fs/debugfs/file.c:493) · [ath9k
+  example](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath9k/debug.c:114)
 
-Step 2.3: Race / use-after-free. `ieee80211_debugfs_remove_netdev()`
-calls `debugfs_remove_recursive()`, which reaches `d_make_discardable()`
-and `dput()`. `d_make_persistent()` had taken the extra reference that
-`d_make_discardable()` drops, so the dentry can be freed before
-`sdata->vif.debugfs_dir` is set to NULL. `debugfs_change_name()` then
-walks that freed dentry (`dget_parent`, `start_renaming_two_dentries`,
-`d_move`). The wiphy mutex is the lock `ieee80211_vif_update_links()`
-already asserts around recreate.
+## Phase 6 — Local applicability
 
-Step 2.4: The change is obviously correct and minimal.
-`debugfs_change_name()` already treats `IS_ERR` dentries as a no-op, so
-the new `if (dir)` check does not change the error-pointer case. Lock
-order stays RTNL, then wiphy, which this tree already uses in
-`cfg80211_netdev_notifier_call()`, `ieee80211_restart_work()`, and
-`ieee80211_register_hw()`. mac80211 never takes `netdev_lock()`, so the
-ops lock held by `dev_change_name()` does not invert with the wiphy
-mutex here. Rename is only invoked from the netdev notifier, not from a
-wiphy-held path, so this is not a recursive lock.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138e`. The top-level Makefile agrees. The local
+  `hwflags_ops` initializer lacks `.owner`. The checkout’s current
+  `.config` builds mac80211 in and disables cfg80211 debugfs. The
+  affected modular configuration is supported by this same tree. [Local
+  table](/home/sasha/linux-cve/net/mac80211/debugfs.c:531) ·
+  [Kconfig](/home/sasha/linux-cve/net/mac80211/Kconfig:88)
+- **6.2 Record:** **Clean apply.** Local `HEAD` and the candidate’s
+  parent have the identical `debugfs.c` blob, `1f914b48e3bbe`. `git
+  apply --check --verbose` succeeded on the upstream diff. No backport
+  adjustment is needed.
+- **6.3 Record:** The live source and local history show no equivalent
+  fix. The older `4633dfc32c001` “Fix hwflags debugfs file format”
+  restored newline delimiters in the output and has no bearing on module
+  lifetime.
 
-## Phase 3: Git history
+## Phase 7 — Subsystem context
 
-Step 3.1: `ieee80211_debugfs_rename_netdev()` dates to `47846c9b0c1080`
-(2009) and is called only from `netdev_notify()` in
-`net/mac80211/iface.c`. The unsynchronized recreate was added by
-`c942398f95efb0` (2023-10-23), "wifi: mac80211: handle debugfs when
-switching to/from MLO". That commit is an ancestor of HEAD.
+- **7.1 Record:** **IMPORTANT** — mac80211 wireless networking. The
+  change is confined to a per-radio debugfs file.
+- **7.2 Record:** The last 20 local `net/mac80211/` history entries show
+  active maintenance, including beacon handling, encryption tailroom,
+  mesh, and debugfs fixes. Blame shows that the affected initializer
+  itself dates to the strict-mode change.
 
-Step 3.2: The applied commit dropped the `Fixes:` line. The submission’s
-`Fixes:` target is `c942398f95efb0`, which is in this tree. `git merge-
-base --is-ancestor c942398f95efb0 HEAD` succeeds. `git log
-v7.3..v7.4-rc4 -- net/mac80211/debugfs_netdev.c` shows no later fix or
-revert of `1b60ed34f712e`.
+## Phase 8 — Impact and risk
 
-Step 3.3: Recent history of this file is unrelated (TSF access, link-
-change guards, debugfs short fops). The fix is standalone, marked `1/1`.
+- **8.1 Record:** Exposure is configuration-specific: modular mac80211,
+  module unloading enabled, and mac80211 debugfs enabled for a
+  registered radio. `MAC80211_DEBUGFS` depends on `CFG80211_DEBUGFS`,
+  which depends on `DEBUG_FS`. [mac80211 Kconfig](/home/sasha/linux-
+  cve/net/mac80211/Kconfig:88) · [cfg80211 Kconfig](/home/sasha/linux-
+  cve/net/wireless/Kconfig:169)
+- **8.2 Record:** The relevant condition is an open file description
+  that outlives the module. The file is created with mode `0600`, and
+  module removal requires `CAP_SYS_MODULE`. An ordinary unprivileged
+  process cannot independently perform the unload. The frequency of this
+  overlap in deployments is unverified. [File mode](/home/sasha/linux-
+  cve/net/mac80211/debugfs.c:663) · [Capability
+  check](/home/sasha/linux-cve/kernel/module/main.c:812)
+- **8.3 Record:** **CRITICAL under the requested oops criterion.** The
+  author reports a kernel-mode page fault on final close, and the local
+  code confirms the stale-table read. A system-wide panic or privilege
+  escalation was not established. [Crash
+  report](https://lists.openwall.net/linux-kernel/2026/10/08/346)
+- **8.4 Record:** **High benefit for the affected configuration, very
+  low regression risk.** The fix prevents a kernel oops with one
+  initializer. In a modular build, ordinary unload is refused while the
+  reference is held. In a built-in build, `THIS_MODULE` evaluates to
+  null. [Module definition](/home/sasha/linux-
+  cve/include/linux/init.h:172)
 
-Step 3.4: Zhiling Zou already has other mac80211 fixes in this tree
-(`2c51457d930f7`, `437f3727b4fd7`, `3412e9a800786`). None of them is a
-prerequisite. Johannes Berg applied `1b60ed34f712e`.
+## Phase 9 — Synthesis
 
-Step 3.5: The patch uses `wiphy_lock()`, `debugfs_change_name()`, and
-`sdata->vif.debugfs_dir`, all present here. `git merge-base --is-
-ancestor 1b60ed34f712e HEAD` fails: the fix itself is not in 7.3.6. The
-pre-change function body in `1b60ed34f712e^` matches this tree.
+- **9.1 Record:** Evidence for backporting includes the exact vulnerable
+  table in `v7.3.6`, a reported oops consistent with the local release
+  code, a balanced reference fix, a clean apply, and a verified change
+  in the compiled modular object. The limiting factors are restricted
+  exposure and the absence of a verified post-fix runtime unload test.
+  No dependency or conflicting local change was found.
+- **9.2 Record:** The six requested stable criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-## Phase 4: Mailing list
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The local modular object test
+verified the owner pointer, source inspection verified the get/put
+pairing, and upstream CI passed build and boot. Runtime unload coverage
+is unverified. |
+| Fixes a real user-visible bug | PASS | The reported final-close oops
+matches the local dereference. |
+| Important issue | PASS | Kernel-mode page fault accessing unloaded
+module storage. |
+| Small and contained | PASS | One initializer line in one private
+table. |
+| No new feature or API | PASS | Uses the existing
+`file_operations.owner` contract. |
+| Applies to this tree | PASS | Identical pre-patch blob, successful
+apply check, and successful patched object build. |
 
-Step 4.1: `b4 mbox` saved one message, dated Mon, 3 Aug 2026. No
-replies, no v2, no NAK. Lore HTML fetch returned 403; the mbox is the
-thread.
+- **9.3 Record:** No exception category is needed. The patch qualifies
+  as a kernel oops fix.
+- **9.4 Record:** The one-line upstream change is appropriate for the
+  checked-out `v7.3.6` tree.
 
-Step 4.2: To `linux-wireless@vger.kernel.org`. Cc: Johannes Berg,
-Gregory Greenman, Miri Korenblit, and the reporter. Those are the
-mac80211 maintainers. Johannes’s Signed-off-by is on the applied commit.
+## Verification
 
-Step 4.3: The report is from Vega at nebusec.ai. The thread itself
-contains no crash log or reproducer beyond the race description. The
-mechanism is confirmed in code (Phase 2 and 5), not from a public syzbot
-report.
-
-Step 4.4: Single patch, not a series.
-
-Step 4.5: A lore stable search returned 403. The stable nomination that
-is verified is the `Cc: stable@vger.kernel.org` line on the original
-submission. No stable-list objection was retrieved.
-
-## Phase 5: Call paths
-
-Step 5.1: Modified function: `ieee80211_debugfs_rename_netdev()`.
-
-Step 5.2: One caller, `netdev_notify()` on `NETDEV_CHANGENAME`. That
-notifier runs from `netif_change_name()` (`net/core/dev.c`), which
-`ASSERT_RTNL_NET()`s. Callers are `dev_change_name()` (`SIOCSIFNAME`)
-and rtnetlink `do_setlink()` (`IFLA_IFNAME`). Both are process context,
-so a mutex is allowed. `CAP_NET_ADMIN` is required.
-
-Recreate/remove callers:
-- `ieee80211_vif_update_links()` (`net/mac80211/link.c`) asserts the
-  wiphy mutex and calls recreate when `old_links == 0` or `new_links ==
-  0`. It does not take RTNL. Callers in `net/mac80211/mlme.c` also
-  assert only the wiphy mutex (association and
-  `ieee80211_ml_reconf_work`).
-- `drv_remove_interface()` asserts the wiphy mutex.
-- `ieee80211_change_iface()` asserts the wiphy mutex before
-  `ieee80211_if_change_type()` → setup/teardown.
-- `ieee80211_if_add()` runs from cfg80211 ops (wiphy already held) and
-  from `ieee80211_register_hw()` under RTNL then wiphy.
-- `ieee80211_if_remove()` asserts both RTNL and the wiphy mutex.
-
-The race the patch describes is the MLO update path: wiphy held, RTNL
-not held, concurrent with a rename that holds RTNL and, before this fix,
-does not take the wiphy mutex.
-
-Step 5.3: Rename calls `debugfs_change_name()`. Recreate calls
-`debugfs_remove_recursive()` then `debugfs_create_dir()`.
-
-Step 5.4: Reachable from `ip link set <dev> name ...` or an rtnetlink
-rename, racing with an MLO transition to or from zero links. That
-transition runs from station MLME under the wiphy mutex.
-
-Step 5.5: cfg80211’s own netdev notifier already takes the wiphy mutex
-for `NETDEV_REGISTER`, `UNREGISTER`, `GOING_DOWN`, `DOWN`, and `UP`.
-`CHANGENAME` falls through to `default` and does not take it. This patch
-adds the same lock on the mac80211 rename path only.
-
-## Phase 6: This tree
-
-Step 6.1: `git describe HEAD` is `v7.3.6`. Makefile is `VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`. `ieee80211_debugfs_rename_netdev()` is
-still the unlocked call. The bug from `c942398f95efb0` (v6.6 era, 2023)
-is present. The fix exists in v7.4-rc4 as `1b60ed34f712e` and is absent
-here.
-
-Step 6.2: The hunk context matches this file. Expected to apply cleanly.
-With `CONFIG_MAC80211_DEBUGFS` unset, the header supplies an empty stub
-and this `.c` function is not built; the patch does not touch the stub.
-
-Step 6.3: `git log --grep='serialize debugfs netdev' --
-net/mac80211/debugfs_netdev.c` on this branch is empty. No alternate fix
-is present.
-
-## Phase 7: Subsystem
-
-Step 7.1: mac80211 debugfs, under wifi. Importance is driver/subsystem-
-specific, and only when `CONFIG_MAC80211_DEBUGFS=y`. In-tree defconfigs
-that set it include `ppc6xx_defconfig`, `ath25_defconfig`, and
-`ath79_defconfig`. The Kconfig help says to leave it off unless needed.
-The bug is still a kernel use-after-free on that config.
-
-Step 7.2: The file is actively maintained (MLO debugfs work from 2023
-through 2026). The missing lock has been there since recreate was added.
-
-## Phase 8: Impact and risk
-
-Step 8.1: Users of mac80211 with `CONFIG_MAC80211_DEBUGFS=y` who use MLO
-(switch to or from an MLD) and who rename the netdev at the same time.
-
-Step 8.2: The trigger is a concurrent privileged rename
-(`CAP_NET_ADMIN`) and an MLO link-set change that drops to zero links or
-adds the first link. Association and ML reconfiguration do that under
-the wiphy mutex without RTNL. Not a boot-time or per-packet path. An
-unprivileged user cannot rename the device.
-
-Step 8.3: Use-after-free of a debugfs dentry in `debugfs_change_name()`.
-That is a kernel oops or memory corruption. Severity is high for the
-enabled config: a crash, not a warning or a cosmetic rename failure.
-
-Step 8.4: Benefit is a crash fix on a real race, in code that has been
-in the tree since 2023, with a maintainer-applied upstream commit. Risk
-is low: seven lines, one existing mutex, same lock order the wireless
-notifier already uses. No new API, no behavior change except closing the
-race and skipping the rename when the directory is already gone.
-
-## Phase 9: Synthesis
-
-For backporting:
-- Real use-after-free, confirmed in `debugfs_remove` →
-  `d_make_discardable` / `dput` versus unlocked `debugfs_change_name()`.
-- The racing MLO path holds the wiphy mutex and not RTNL; rename holds
-  RTNL and not the wiphy mutex.
-- Fix is seven lines and matches this tree’s function body.
-- Upstream commit `1b60ed34f712e` is in v7.4-rc, applied by Johannes
-  Berg.
-- Original submission included `Fixes:` (target is in this tree) and
-  `Cc: stable@vger.kernel.org`.
-- Introduced by `c942398f95efb0`, which is an ancestor of v7.3.6.
-
-Against backporting:
-- Requires `CONFIG_MAC80211_DEBUGFS`, which is not the Kconfig default.
-- Needs `CAP_NET_ADMIN` plus a concurrent MLO to/from-zero-links
-  transition.
-- The applied commit message omits the stable tags that were on the
-  submission, and the patch went through wireless-next into v7.4 rather
-  than the v7.3 fixes tree.
-
-Those limits narrow who hits the bug. They do not remove it. The stable
-checklist still passes.
-
-Stable rules:
-1. Obviously correct and tested: PASS. Lock matches the recreate side;
-   maintainer applied it; it is in v7.4-rc with no follow-up revert.
-2. Fixes a real bug that affects users: PASS. Use-after-free on debugfs
-   rename versus MLO recreate.
-3. Important: PASS. Kernel use-after-free, high severity, config-gated
-   and privileged.
-4. Small and contained: PASS. One function, +7/−1.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS. Pre-change source matches v7.3.6.
-
-Exception category: none. It qualifies as a bug fix, not as a device-id,
-quirk, DT, build, or documentation exception.
-
-Verification:
-- [Phase 1] Parsed applied commit `1b60ed34f712e`: Reported-by Vega, SOB
-  Zhiling Zou and Johannes Berg, Link msgid `76eecaf74ca2d4e4aedf46c3ee7
-  505917433468b.1785729184.git.zhilinz@nebusec.ai`. No `Fixes:` or `Cc:
-  stable` in the applied message.
-- [Phase 1] `b4 mbox` of that msgid: original patch is `[PATCH wireless
-  1/1]`, with `Fixes: c942398f95efb` and `Cc: stable@vger.kernel.org`.
-  One message in the thread.
-- [Phase 2] Local `ieee80211_debugfs_rename_netdev()` is the unlocked
-  `debugfs_change_name()` call (`net/mac80211/debugfs_netdev.c` lines
-  1034–1037). Upstream diff is +7/−1 in that function only.
-- [Phase 2] `debugfs_remove()` → `simple_recursive_removal()` →
-  `d_make_discardable()` (drops `DCACHE_PERSISTENT` and the persistent
-  ref) then `dput()`. `debugfs_change_name()` uses the dentry with no
-  NULL/ERR check beyond `IS_ERR_OR_NULL` at entry.
-- [Phase 3] `git blame` on the rename call: `f7862dfef6612` (Al Viro,
-  `debugfs_change_name`). Recreate introduced by `c942398f95efb0`. `git
-  merge-base --is-ancestor c942398f95efb0 HEAD` exit 0. `git merge-base
-  --is-ancestor 1b60ed34f712e HEAD` exit 1.
-- [Phase 3] `git log --oneline --author='Zhiling Zou' -- net/mac80211`
-  shows three other mac80211 commits already in this tree; none touch
-  this helper.
-- [Phase 4] Recipients on the submission: linux-wireless, Johannes Berg,
-  Gregory Greenman, Miri Korenblit. No review replies in the saved mbox.
-- [Phase 4] Lore HTML and the stable-list query returned HTTP 403.
-  Stable discussion beyond the submission’s `Cc: stable` line is
-  UNVERIFIED.
-- [Phase 5] Only caller of rename: `netdev_notify()` (`iface.c`
-  2545–2556), `NETDEV_CHANGENAME` only. `netif_change_name()` asserts
-  RTNL. Callers: `dev_change_name()` and rtnetlink `do_setlink()`.
-- [Phase 5] `ieee80211_vif_update_links()` (`link.c` 305 and 352–385)
-  asserts wiphy and recreates debugfs when entering or leaving MLO.
-  `mlme.c` callers assert wiphy and do not assert RTNL.
-- [Phase 5] `drv_remove_interface()`, `ieee80211_change_iface()`, and
-  `ieee80211_if_remove()` assert the wiphy mutex. cfg80211’s notifier
-  takes that mutex for other netdev events, not for `CHANGENAME`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. v7.3 tag
-  date 2026-10-18. v7.4-rc4 contains the locked helper via
-  `1b60ed34f712e`. Pre-change body in `1b60ed34f712e^` matches this
-  file.
-- [Phase 6] `git log --grep='serialize debugfs netdev' --
-  net/mac80211/debugfs_netdev.c` on this branch: no hits.
-- [Phase 7] `MAC80211_DEBUGFS` help text says to say N. Enabled in
-  `arch/powerpc/configs/ppc6xx_defconfig`,
-  `arch/mips/configs/ath25_defconfig`,
-  `arch/mips/configs/ath79_defconfig`.
-- [Phase 8] Failure mode: dentry use-after-free in
-  `debugfs_change_name()` during MLO recreate versus netdev rename.
-  Trigger needs `CAP_NET_ADMIN` and `CONFIG_MAC80211_DEBUGFS`.
-- UNVERIFIED: No public crash log or syzbot report was retrieved. The
-  race is established from the code paths above.
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified `HEAD` and read the Makefile. Located the candidate
+with a path-limited subject search and read its complete Git message.
+The initial sandbox setup failed with `ENOSPC`; the repository checks
+succeeded on retry. The matching project directory had no memory index.
+|
+| 2 | Compared the candidate blobs, inspected `git show --stat` and the
+full hunk, then read `fops_get`, `try_module_get`,
+`full_proxy_open_regular`, `full_proxy_release`, and `fops_put`.
+Together they establish the one-line scope and balanced ownership
+change. |
+| 3 | Ran focused blame, path-limited file and author logs, and `git
+show` on `3ad4fce66e4f`. Ancestry checks placed the introduction after
+`v6.14` and in `v6.15-rc1` and local `HEAD`. Checked `MAINTAINERS`, the
+related unsafe-proxy commit, and the candidate’s ancestry in mainline. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and retrieved the mbox. Verified one
+matching v1 message, its headers, and the original trailers. Direct lore
+web access failed, including an HTTP 403 on the thread download. `b4`,
+the archived original email, and the stable-list mirror supplied the
+records. Read the patch-specific CI result and both CI configurations. |
+| 5 | Semcode was unavailable. Used targeted `git grep`, `rg`, and
+source reads to trace registration, proxy selection, open, final close,
+and radio teardown. Compared the neighboring short operations and the
+ath9k owner initializer. |
+| 6 | Compared both Git blob IDs, ran `git apply --check --verbose`,
+examined the last ten file changes, and inspected the historical
+formatting fix. Built the original and patched `debugfs.o` with the
+checkout’s prepared 7.3.6 headers and isolated modular/debugfs settings.
+`objdump` showed the patched table gained a relocation to
+`__this_module` at offset zero; its three callback relocations matched
+the original. The tracked source was clean afterward. |
+| 7 | Read the mac80211 maintainer entry and the last 20 path-limited
+subsystem commits to establish scope and activity. |
+| 8 | Checked the working `.config`, Kconfig dependencies, Kbuild object
+selection, file mode, unload capability check, module reference
+handling, and built-in expansion of `THIS_MODULE`. |
+| 9 | Compared the findings with the local stable rules. **Unverified:**
+a post-fix runtime unload test on this checkout, deployment frequency,
+and the number of affected users. The decision rests on the local
+lifetime defect and the verified correction. |
 
 **YES**
 
- net/mac80211/debugfs_netdev.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ net/mac80211/debugfs.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/net/mac80211/debugfs_netdev.c b/net/mac80211/debugfs_netdev.c
-index 6aba224936708..81d18ab835435 100644
---- a/net/mac80211/debugfs_netdev.c
-+++ b/net/mac80211/debugfs_netdev.c
-@@ -1033,7 +1033,13 @@ void ieee80211_debugfs_remove_netdev(struct ieee80211_sub_if_data *sdata)
- 
- void ieee80211_debugfs_rename_netdev(struct ieee80211_sub_if_data *sdata)
- {
--	debugfs_change_name(sdata->vif.debugfs_dir, "netdev:%s", sdata->name);
-+	struct dentry *dir;
-+
-+	wiphy_lock(sdata->local->hw.wiphy);
-+	dir = sdata->vif.debugfs_dir;
-+	if (dir)
-+		debugfs_change_name(dir, "netdev:%s", sdata->name);
-+	wiphy_unlock(sdata->local->hw.wiphy);
+diff --git a/net/mac80211/debugfs.c b/net/mac80211/debugfs.c
+index 1f914b48e3bbe..a8f677cfc77e0 100644
+--- a/net/mac80211/debugfs.c
++++ b/net/mac80211/debugfs.c
+@@ -529,6 +529,7 @@ static ssize_t hwflags_write(struct file *file, const char __user *user_buf,
  }
  
- void ieee80211_debugfs_recreate_netdev(struct ieee80211_sub_if_data *sdata,
+ static const struct file_operations hwflags_ops = {
++	.owner = THIS_MODULE,
+ 	.open = simple_open,
+ 	.read = hwflags_read,
+ 	.write = hwflags_write,
 -- 
 2.53.0
 
