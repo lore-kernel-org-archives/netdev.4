@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797847058;
-	b=DFe/IYLeLdPrSZYtuGs3kU4hqwGgvkA09z7JEN/pxbE8KAVnSfw7udwWHMMbT1z27ztF
-	 cgoNC7saNbuzoy71LI7VgZMWNoJ9qKMLkwP2Hq3FdFBc10YQZOmasfQy54hP7DBzlPxSl
-	 4Aj61COJlTnTPiV1GRpoTUhmtJtpYf021BKQwx+cQGy0Btr1beQurRabInX1go10jQQjC
-	 2gx0U0pImsfn1o3G4PcQSeEZplwZW1SdsD1tR8SsaxX/MV6nVRw2O34ltHfWJoBQw+9it
-	 mpreW/I8kBRcwQLf9j+jlLvEp6z28x2f82CfN71cnGidzaYOWQciWPLZ+rNXY5QAmow==
+	t=1797847190;
+	b=3cjodhQTMLe5a7kLYfqqDD4GDNYsHguz7KgL/3yOPd52A0wu9ob9xjoN/yU7AcUTgSzv
+	 wY50RVR1L3yzKpZa6jiP9ZYvM5PIRRgZF4MXZ1tDjNnHFZYcGYbDBq1NdSxm9NzVq0RrS
+	 dM2KXLfqehc4aXBrHLKrD2Hr1vadVpZosLv5T1kzWkjYQYz2ye7i2FPnDB7prbQbt5noB
+	 sHf8jP1DGQ6fgiTUkgc8eZbmDhIEfNNyghXtveKmJtHTLos7cYLlNPxwAw2wPsmNGz3wV
+	 7U7fAZz8HGaryd73PoultBc2zCwvN+9v5NASkDjclCVhYrjsaE3+oYQ+y7jjvEJi7aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847058;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=wRqPROV17kQwIxcEpmgX9gfoqAZsLOJmPnCEsG4DVVE=;
-	b=kXatRZKf3ypzFKTFY38jPwOIbzrEI0P7e+ZXehzULOgRhgQY5Vqx98UQEy+sdeKvlvlx
-	 tDQtJfpO2gfn9b6XmHj/PvQ4iPwXTmu0vj55yMPbCD9KwI0nTEIs4EXaNEDI1qhJz0B2g
-	 UTUYhHkRJAswEJp9BdXb+CH/GpIExvip4PJFmU+qcfgX+zaxVvyEfKupzXJVjZ8JXCDRF
-	 SwBL2IlM0ZWWFnqPmxkZ27EnGFH6c578qTQqOTbtQZQvpOz5wHLdsF5iOhgn6oSjGet7F
-	 OXLmsRpH0I1I78oSsBCXkOZpz4TD1V6WM+8nS/+hgAOr7YhjplcXCe4a3STiZkh6xBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847190;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=k0cY2YsNbJ0WrQ08nXt8FtDoyBTiEuNImb/bygaZMYI4XPR8t2V76dsYBP3kk5Q+AFYk
+	 /TsYiiIU3zFczH0jnGIEtgp6c1hB+sk9xaqFRShs+EzNApmYklT+P1Y2N1kVTrvm7KjK8
+	 Wjpq4DYAPCzfrWFdJUeVpM8FXjwa2jyJK3ipu2B7n01Zk/CPCBYOW6DcNIKDEJjEMRs2E
+	 OvLTbFzXEPgGPUKpr/v9UWioasymPWIyenz+4+gK+OOKNxdu3BWuZwtuLldCJOcePPBgO
+	 cLTLw6gkktvCkoCOpffOzUTeerRlKr1g3glADf4l9TZq4KLcWTvmxHxGSmUVbagfuWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J6p5fn2F;
-	arc=none smtp.remote-ip=95.215.58.114
-Received: from mta1.migadu.com (out-114.mta1.migadu.com [95.215.58.114])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxfSnrPz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7743A606A334
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 09:57:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7743A606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03172606A335;
+	Mon, 21 Dec 2026 09:59:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J6p5fn2F
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=J1ESGkT3YlWi8Ak0bzIMowu9x1hcZcTUNnOM4VQadrI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797847055; v=1; x=1798451855;
- b=J6p5fn2FDkClA1RfU40++eYRVAA8ed+Vf8BUnu3DIVIP3aXTxna9Zbk/7fZoUkhOupALK+Px
- JGvGGPGOLiLHMx15k8vRgINAScoOfzbY5ufHtxPKGNCR4F2ZBgWqOC42NoJHpqwLFrERZPT6wjO
- RSUP33ELQmIL2rRWd8FvyDZo=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 757af507f9034213;
-	Mon, 21 Dec 2026 09:57:35 +0000
-X-Mizu-Trace-ID: 757af507f9034213
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Mon, 21 Dec 2026 04:57:25 -0500
-Subject: [PATCH bpf-next] bpf: Use synchronize_net() for XDP dispatcher
- updates
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxfSnrPz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B85A61F000D9;
+	Mon, 21 Dec 2026 09:59:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797847189;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=FxfSnrPzUtCnc+2EDP6zWo0DgEdgzKbv1ElWiXDha8rCRJlFlJYn98/eOIL+BeMov
+	 aS9W48cI2+mqw6jZUJ1MrEgPzo6qIYgcnbtwrgW1VTLmpls1r+YoaZw05glZzJRdEV
+	 ziaXiGMnyPmBgtL0UIJ33VByy/igisxB8UFpACXuWl2i5mEIdxxIj5cRUP5rO2u4kQ
+	 vZfIBTN5dpDT1NaCF/Aop7wIbAJ8SosExfiJKht/O/5Da7cgGFrp3hbCeiojZx+oaH
+	 VcVWje5q488Xgb4kG1jkdf6Y6RtTn3og7GyIoFKCsaU18N80WMDmKeY+HDwKypE1qH
+	 UO5cWjjShIWQA==
+From: netdev-bot+sinfo@kernel.org
+To: Tariq Toukan <tariqt@nvidia.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Cosmin Ratiu <cratiu@nvidia.com>, Gal Pressman <gal@nvidia.com>,
+ Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
+ Maor Gottlieb <maorg@mellanox.com>, Mark Bloch <mbloch@nvidia.com>,
+ Saeed Mahameed <saeedm@mellanox.com>, Saeed Mahameed <saeedm@nvidia.com>
+Subject: Re: [PATCH net] net/mlx5e: Fix L2 flow table index of ethtool rules
+ with two DMACs
+Date: Mon, 21 Dec 2026 09:59:48 +0000
+Message-ID: <179784718828.382735.11372552325274617746@kernel.org>
+In-Reply-To: <20261221095613.3189079-1-tariqt@nvidia.com>
+References: <20261221095613.3189079-1-tariqt@nvidia.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,96 +68,22 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-feat-xdp-dispatcher-sync-net-v1-1-e0ba1265669f@linux.dev>
-X-B4-Tracking: v=1; b=H4sIAAT4KGsC/x3MQQrDIBBA0auEWXcgTiCmvUrowujYzMaKI8EQc
- vdKlw8+/wLlIqzwGi4ofIjKN3WYxwB+d+nDKKEbaKTZEBmM7Cq2kDGIZlf9zgX1TB4TV7QzLWY
- a7dMuFvoiF47S/vsVthx71Cq87/sHYbelQ3gAAAA=
-To: Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
- Emil Tsalapatis <emil@etsalapatis.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, 
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
- Jesper Dangaard Brouer <hawk@kernel.org>, 
- Stanislav Fomichev <sdf@fomichev.me>
-Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, 
- Nikolay Aleksandrov <razor@blackwall.org>, 
- Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
 
-Attaching or detaching an XDP program updates the XDP dispatcher, and
-bpf_dispatcher_update() then waits for a grace period so that callers
-leave the old half of the image before the next update rewrites it.
-dev_xdp_install() reaches it with RTNL held.
+Hi!
 
-That wait is a normal synchronize_rcu(), so every XDP attach and detach
-holds RTNL for a full grace period, and so does device removal for each
-device and mode with a program attached. This was found by timing XDP
-link creation and close on a guest and tracing synchronize_rcu() with a
-kprobe, which fires once per attach and detach from
-bpf_dispatcher_change_prog().
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Use synchronize_net(), which expedites the grace period when RTNL is
-held, as tcx_entry_sync() and netkit_entry_sync() do. Readers run XDP
-programs with bottom halves disabled, which an expedited grace period
-waits for as well. BPF_PROG_TEST_RUN updates the dispatcher without
-RTNL and keeps the normal grace period.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Creating and closing a BPF_XDP link 200 times on a 32-vCPU guest,
-the first of two alternating runs per kernel gives (medians):
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-  operation               before (ms)  after (ms)  change
-  attach, dummy, generic         8.01        0.26  -96.8%
-  attach, veth, generic          8.01        0.24  -97.0%
-  attach, veth, native           8.01        0.21  -97.4%
-  detach, dummy, generic         3.99        0.26  -93.5%
-  detach, veth, generic          3.99        0.24  -94.0%
-  detach, veth, native           4.00        0.23  -94.3%
-
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
-Nikolay's multi-program XDP series [1] reworks XDP attachment and
-leaves batching these dispatcher waits to a follow-up. This change does
-not depend on it and can go in first; batching still applies on top.
-
-[1] https://lore.kernel.org/r/20261217134102.1002987-1-razor@blackwall.org
----
- kernel/bpf/dispatcher.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/kernel/bpf/dispatcher.c b/kernel/bpf/dispatcher.c
-index 79f0c222c5834..feb15d2c11307 100644
---- a/kernel/bpf/dispatcher.c
-+++ b/kernel/bpf/dispatcher.c
-@@ -4,6 +4,7 @@
- #include <linux/hash.h>
- #include <linux/bpf.h>
- #include <linux/filter.h>
-+#include <linux/netdevice.h>
- #include <linux/static_call.h>
- 
- /* The BPF dispatcher is a multiway branch code generator. The
-@@ -128,7 +129,7 @@ static void bpf_dispatcher_update(struct bpf_dispatcher *d, int prev_num_progs)
- 	/* Make sure all the callers executing the previous/old half of the
- 	 * image leave it, so following update call can modify it safely.
- 	 */
--	synchronize_rcu();
-+	synchronize_net();
- 
- 	if (new)
- 		d->image_off = noff;
-
----
-base-commit: 6eb627effe3d01088c29ad34b9d9434141efd8a3
-change-id: 20261221-feat-xdp-dispatcher-sync-net-762813079787
-
-Best regards,
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
