@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873468;
-	b=t432/Hf+fwYz4yEoC+QWB34lyb/baNUzWjibAGD9MnTUsRGXrLDoH7RtDBJCW61liQvk
-	 Ff+FnPetpdrg6uEZo6l9yikNvtjOK1QL6wOADfpxQQzd+nMDz8RB8y4B1OqAquoMdv2vQ
-	 NX7LgPfMXdz6NhrdOfxt+/P0ySt2DKbvw01JAQTMFVc2oZdpE/ssxxYI7wtewa83w20U3
-	 n1AZJpIX1ow3u4MxY6VYPOqh9x5c/qqx6DRFmjZGXNuElQGr9VL0kFLKu11HJd2nFpIRn
-	 wFcdH0wm4rnlTzDmk/zMXH+e4xsCa8NTScbL8DA6p4ni5qqp8ULn6BmtebbPqLR5VwA==
+	t=1797873472;
+	b=Rzqv9Vw+kqkiKWMHckgEqzPJvXB6znEDGozbnOv6J0vwIesPJ3oV3JzVdQmuyXTQio5i
+	 r550t87qb1+rdZ+DkN9wOiITcfycgdpC0mRisZNNLWivdxWFEXNCnocOldTIe+v+S9T1w
+	 LZ/G07Xo+kiyRNwbz0tsmBJ9tPSzFxY/ssk3z23M1R7dfKU+9Q85xTJ0n8pdN+ZQXuDQ1
+	 85QBqoQP60RtVOI/9CHkff+kg75NmgLCczMeaDF8W5Z3ghDlBiuWyz8PqAa/3d24XE3Zd
+	 5g6kfV6O3k3vCBShAD/u9l+Eid+YFE71VdgvaMR2CCcBMU9GFj/KBf0MCyqcj+ZEaaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873472;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=c6zPrOCSFH7TcTMLpw4SxQXCUbz9A3B9RdcJ9r5wCEw=;
-	b=ZoCOqKI61YbIkrcaW8h7023KTx7ShYpcAAMG+E0ahkLz5VBCL9OhmXnoNBnJnqXs6FwN
-	 UvtxoM9c6eRDh8y65ygY+HFiD98MEDqeQtWwklibSvLhA40xT+iR4p6KA5dN9Zucq8A1f
-	 sL1jgrEl4GXjT6+Xg+0S7IcfusEEgbq8xy34C18V1rU93uLqSKBmWNdQMx8lDnO8qdv+m
-	 RN1f3cE5sfGxQmI3JMITjRLUXgWGKeELiUHpybfwz1MGvqLc8JY+WzSemp/xomeE+8yN9
-	 xzAH3rzGBIbUOoxRFlHxySQe7guWugN4ZPn13ZKXhKqojEodtsQJszWEPeBCdaW50jg==
+	bh=taPJmgSxQzQ8vYj1YErdRiWAiaILx1m6sTsa7vWXk9E=;
+	b=2bpQjIMzSX3y4M/g2QDqyJKyhfEbHIduJ2c0R0OZX9LmEInkRS9e+iUrHP1FFT3uBklG
+	 NiDvtdRHx4QRm5UTcV19dQ4eM2oZLdIaepFryNtm3h6b7f6Kp3Yf6W2j0SS5eO16VEDFB
+	 7t+Z8L8FxKL2ZkPRegODMsbRU8ARfe5k4tpR5DvWmpD+fS0cxcrPMBYc+h2sB1Y4hstvS
+	 TFoEiNfrR4cVNqgaVqkQcaufWTc9lZVp2xYQai2GtUfkfxs31XiEmTMUp6PGsxj3mJ/H2
+	 HOJyrFPoegwoGSHlxRR1Vktk8EhjoTjy+b2v6LGgGHHbRoVm4F8P7CSwbNkS5UmLNeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8jPkqfz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBmaObEg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B43C46072069;
-	Mon, 21 Dec 2026 17:17:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D1596072072;
+	Mon, 21 Dec 2026 17:17:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8jPkqfz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F4351F000E7;
-	Mon, 21 Dec 2026 17:17:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBmaObEg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2A8D1F000DB;
+	Mon, 21 Dec 2026 17:17:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873468;
-	bh=c6zPrOCSFH7TcTMLpw4SxQXCUbz9A3B9RdcJ9r5wCEw=;
+	s=k20260515; t=1797873472;
+	bh=taPJmgSxQzQ8vYj1YErdRiWAiaILx1m6sTsa7vWXk9E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l8jPkqfzGZeGpry8IGjDe2ao3ObPz4TiM1jYxZwbsiDFx53+5RsRpNYnqtt3fDQsr
-	 /TGvsKt7seR/lb/XPZpFg20m8wJVtMjeEnHLGR1qrZeJolbxINfdkHKF4ILSX6srJS
-	 2uNQy2985DtkglhwcOsPShwGqE1JbBYjUCPiVgTYYA76Wb8X8XcUM7H8Q81TEgrKIV
-	 BBr2XDt/GPQlVKSpudEmoXrxqazICxsTHoaLXgC7tvcspjPY5WffoEj14sMAiX4WhY
-	 b87zqwXucHGisPHMP8ceGwMfsGyknMrzoqoreUF2vAhamQrb3HrnJHAywaNVKsFrvx
-	 /KVXtGudpaBUg==
+	b=DBmaObEgowq5ibipRTFCxmB32cQ2sGonTsRUpd4yzVDzr6VweVU8GVBr5o22hrqF9
+	 5DkHVaqQEyV5MACGb3r8GOUhhUySub6oqAXZzIyL27TWrg9SNtOfEVN7nYu30fH5UK
+	 6Z9+/IaBkx11inPcIx08VrzklIBEfqitA6pbGZUXjFeOHLwb3vFiyFMT/zTu6GES1x
+	 lRC2BRYlQgicg4ihsROFVSahKiMpZ7fVftIs7Stt0Gl9NEQrO22QAoTTBRWs6rSLz0
+	 5K0RqvyztpMYKhTnm26MWTjuIBObKYse87Ae2CihZlIw58dlzenRkxDhiesCOngz0t
+	 pPum2xpr0ZVNw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
 	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	gregory.greenman@intel.com,
@@ -55,9 +55,9 @@ Cc: Johannes Berg <johannes.berg@intel.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: mvm: uninline iwl_mvm_ftm_start versions
-Date: Mon, 21 Dec 2026 11:51:00 -0500
-Message-ID: <20261221171316.1184659-145-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: pcie: fix TSO page leak in iwl_pcie_prep_tso()
+Date: Mon, 21 Dec 2026 11:51:02 -0500
+Message-ID: <20261221171316.1184659-147-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,315 +76,243 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
-[ Upstream commit 9811953945bceebf3e3362ee55227df0617d8ae0 ]
+[ Upstream commit e9531438f55097aa9f5f37e495b799803afe71b1 ]
 
-This is not a performance-critical path, and with clang
-and KASAN it can use a lot of stack space. Uninline the
-various versions to avoid that.
+iwl_pcie_prep_tso() obtains a TSO header page via
+iwl_pcie_get_page_hdr(), which stores the page in skb->cb
+and increments its internal reference count.
+If skb_to_sgvec() or dma_map_sgtable() then fails, the
+function returns NULL without calling iwl_pcie_free_tso_pages()
+or otherwise dropping the page reference and/or DMA mapping.
 
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Link: https://patch.msgid.link/20261011140453.97f5c8503204.Ib88f908b0638889e84753ae334525c4c52064838@changeid
+Fix this page leak.
+
+Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Link: https://patch.msgid.link/20260922144819.9f5a0b76e75e.Ic7d2303cb85a6de5158a713f57d4366c7b0d93b0@changeid
 Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# wifi: iwlwifi: mvm: uninline iwl_mvm_ftm_start versions (upstream
-9811953945bce): backport decision for 7.3.6
+**Analysis of e9531438f5509 ("wifi: iwlwifi: pcie: fix TSO page leak in
+iwl_pcie_prep_tso()") for the local v7.3.6 tree**
 
-**Verdict: YES.** This is a build fix. I built the file on this tree:
-unpatched, 7.3.6 fails to compile `ftm-initiator.o` with clang 21 +
-KASAN_STACK + WERROR. With the patch it compiles cleanly. The patch
-applies cleanly and does not change runtime behaviour.
+## Phase 1: Commit message forensics
+- **1.1 Subject:** subsystem `wifi: iwlwifi: pcie`; verb "fix"; it fixes
+  a leaked TSO header page reference when `iwl_pcie_prep_tso()` fails.
+- **1.2 Tags:** the author's SoB (Emmanuel Grumbach, a long-time iwlwifi
+  developer); the iwlwifi maintainer's SoB (Miri Korenblit); a `Link:`
+  to patch.msgid.link. There is no Reported-by, Tested-by, Reviewed-by,
+  Fixes: or Cc: stable.
+- **1.3 Body:** `iwl_pcie_get_page_hdr()` stores the TSO page in
+  `skb->cb` and takes an internal reference. If `skb_to_sgvec()` or
+  `dma_map_sgtable()` then fails, the function returns NULL and the
+  reference is never dropped. The result is a page leak, plus the page's
+  DMA mapping, which is only removed when the refcount reaches zero.
+- **1.4 Hidden fix?** No, this is an explicit resource-leak fix.
 
-## Phase 1: Commit message
-
-- **1.1 Subject.** Prefix `wifi: iwlwifi: mvm:`, verb "uninline". It
-  keeps the per-version FTM start helpers out of line so they don't use
-  too much stack.
-- **1.2 Tags.**
-  - Author: Johannes Berg (iwlwifi/mac80211 maintainer).
-  - Two SoBs from Miri Korenblit (iwlwifi maintainer).
-  - `Link:` to patch.msgid.link.
-  - No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable.
-- **1.3 Body.** The path is not performance-critical, and under clang +
-  KASAN the inlined versions use a lot of stack. The commit message
-  names no error and no versions.
-- **1.4 Hidden fix?** Yes. "A lot of stack space" means a `-Wframe-
-  larger-than` failure, and the build test below confirms it.
-
-## Phase 2: Diff
-
-- **2.1 Inventory.** One file, `mvm/ftm-initiator.c`, +29/−20. The eight
-  functions `iwl_mvm_ftm_start_v5/v7/v8/v9/v11/v12/v13/v14` each gain
-  `noinline_for_stack`, their parameters are re-wrapped, and one blank
-  line is added.
-- **2.2 Before → after.**
-  - Before: all eight static helpers are inlined by clang into the one
-    caller, `iwl_mvm_ftm_start()`. Each helper has its own on-stack
-    command struct (5 AP entries each). Under KASAN_STACK every stack
-    slot gets redzones and slots are not merged, so the caller's frame
-    grows to 5592 bytes.
-  - After: each helper keeps its own frame, and only one runs per call.
-    Logic is identical.
-- **2.3 Category.** Build fix (stack frame size / `-Werror=frame-larger-
-  than`).
-- **2.4 Quality.** Only a function attribute changes, so the regression
-  risk is essentially zero.
+## Phase 2: Diff analysis
+- **2.1 Scope:** one file, gen1_2/tx.c, +11/−2, in `iwl_pcie_prep_tso()`
+  only. It is a single-function surgical fix.
+- **2.2 Change:** the two `return NULL` statements after the page is
+  obtained become `goto err_cleanup`. That label calls
+  `iwl_pcie_free_tso_pages(trans, skb, cmd_meta)` and returns NULL.
+- **2.3 Mechanism:** a refcount/resource leak on an error path.
+- **2.4 Quality:**
+  - `iwl_pcie_free_tso_pages()` (tx.c:227) sets the `skb->cb` page
+    pointer to NULL first, then drops the page references.
+  - `cmd_meta->sg_offset` is still 0 at this point, because every caller
+    zeroes `out_meta` (tx.c:2200, tx-gen2.c:772). So no attempt is made
+    to unmap an sg table that was never mapped.
+  - The per-CPU `p->page` still holds its own base reference, so the
+    page is not freed under the allocator's feet.
+  - Gen2's caller already calls `iwl_pcie_free_tso_pages()` in its own
+    `out_err` (tx-gen2.c:349-350). Since the first call NULLs the
+    pointer, the second call becomes a no-op rather than a double free.
+  - Regression risk is very low.
 
 ## Phase 3: Git history
-
-- **3.1 Blame.** The helpers date from v6.11 (`d29fc6af1ab84`, v14
-  support) and earlier; the v14 struct was touched by `180d52d224cca`
-  (v6.15 era). All of it is present in 7.3.6.
-- **3.2 Fixes: target.** None given. I did not determine when the frame
-  crossed 2048 bytes (growth of the command structs, or newer clang).
-- **3.3 File history.** Recent changes in 7.3.6 (`8cb6c719fa3c0`,
-  `33f6b403ec081`) do not conflict. The patch is patch 11/13 of an
-  iwlwifi-next batch. Patch 10/13, "fix beacon flags compiler warning",
-  is a separate clang fix in `mac-ctxt.c` and is not a dependency.
-- **3.4 Author.** Johannes Berg is the subsystem maintainer.
-- **3.5 Prerequisites.** None. `git apply --check` passes against 7.3.6.
+- **3.1 Blame:** `iwl_pcie_prep_tso()` and its skb->cb page refcounting
+  came from 7f5e3038f0290 ("map entire SKB when sending AMSDUs", the
+  v6.11 merge window). It was adjusted later by 38c8d02501c09
+  (v6.11-rc4), 3640dbc1f75ce and bbb18f7e23a3f (v6.14-rc7). The gen1
+  `out_err` path (tx.c:2310-2313) only calls `iwl_txq_gen1_tfd_unmap()`,
+  never `iwl_pcie_free_tso_pages()`.
+- **3.2 Fixes: tag:** none. Effectively the bug dates from 7f5e3038f0290
+  (v6.11), which is in this tree.
+- **3.3 Related:** recent neighbours in mainline are 90f99edd71697 and
+  a552da3e4fd01 (not in this tree) and 0ba1b366185b7 (in this tree).
+  None of them is a prerequisite. Upstream later reverted the gen1_2
+  folder move (fb15d5e114151), but that does not matter here because
+  this tree uses the gen1_2 path.
+- **3.4 Author:** Emmanuel Grumbach is a long-standing iwlwifi
+  developer. The patch went in through the iwlwifi maintainer, Miri
+  Korenblit.
+- **3.5 Dependencies:** none. `iwl_pcie_free_tso_pages()` already exists
+  in this tree with the same semantics.
 
 ## Phase 4: Mailing list
+- **4.1:** `b4 dig` places it as patch 07/15 of "[PATCH iwlwifi-next
+  00/15] wifi: iwlwifi: updates - 2026-09-22". The thread has 16
+  messages: the cover letter plus 15 patches, with no replies, NAKs or
+  objections. Only one revision exists.
+- **4.2:** it was posted by the iwlwifi maintainer to linux-wireless.
+- **4.3 Bug report:** there is no report for the leak itself. However, a
+  lore search found "kernel 6.13.3 WARNING: iwlwifi/pcie/tx.c:1889
+  iwl_pcie_prep_tso" from 2025-02-18, on a Wireless-AC 9560 with iwlmvm,
+  which is a gen1 device. That warning is the `WARN_ON_ONCE(orig_nents
+  <= 0)` branch, which is one of the two leaking paths. So that error
+  path has been reached on real hardware. Its root cause was fixed by
+  bbb18f7e23a3f, but it shows the path is not merely theoretical.
+- **4.4:** the patch is standalone; the other patches in the series are
+  unrelated.
+- **4.5:** no stable discussion found.
 
-- **4.1 Submission.** `b4 dig`: a single revision, v1, `[PATCH iwlwifi-
-  next 11/13]`, 2026-10-11. The saved 14-message thread is the cover
-  letter plus 13 patches, with no replies, NAKs or stable discussion.
-- **4.2 Reviewers.** Sent by the iwlwifi maintainer to linux-wireless.
-- **4.3 Bug report.** None linked.
-- **4.4 Series.** The other 12 patches are unrelated. This one stands
-  alone.
-- **4.5 Stable list.** `lei` found no other posting touching `ftm-
-  initiator.c` since 2026-10-01, so no prior stable request.
+## Phase 5: Semantics
+- **5.1 Function modified:** `iwl_pcie_prep_tso()`.
+- **5.2 Callers:**
+  - gen1 `iwl_fill_data_tbs_amsdu()` → `iwl_trans_pcie_tx()`. This is
+    the per-packet TX hot path for A-MSDU TSO on 7000/8000/9000-series
+    cards.
+  - gen2 `iwl_txq_gen2_build_amsdu()`.
+- **5.3 Callee:** `iwl_pcie_free_tso_pages()` walks the page chain,
+  unmaps the sgt only when `sg_offset != 0`, and drops the page
+  references.
+- **5.4 Reachability:**
+  - On gen1, `iwl_trans_pcie_tx()` `out_err` does not free the TSO
+    pages. The skb then goes back to the op_mode and is freed, so the
+    page reference is lost for good.
+  - Any TCP traffic over A-MSDU can reach this path when the DMA mapping
+    fails, for example under IOMMU or swiotlb exhaustion.
+  - On gen2 the caller already cleaned up, so the leak there was only
+    latent.
+- **5.5 Similar patterns:** the gen2 `build_tx_amsdu` already has the
+  equivalent cleanup.
 
-## Phase 5: Code semantics
-
-- **5.1 Functions changed:** the eight `iwl_mvm_ftm_start_vN()` helpers.
-- **5.2 Callers.** Only `iwl_mvm_ftm_start()`, which is called from the
-  mac80211 `start_pmsr` op (`mvm/mac80211.c:6294`). That op is reached
-  from `nl80211_pmsr_start`, flagged `GENL_UNS_ADMIN_PERM`.
-- **5.3 Callees.** `iwl_mvm_ftm_cmd_*`, `iwl_mvm_ftm_put_target*`,
-  `iwl_mvm_ftm_send_cmd`. Unchanged.
-- **5.4 Reachability.** The bug is a compile failure, so it hits anyone
-  building this config, regardless of runtime path.
-- **5.5 Similar patterns.** `noinline_for_stack` is the standard tool
-  for clang/KASAN frame-size fixes.
-
-## Phase 6: Local tree (v7.3.6)
-
-- **6.1** All eight helpers exist at the same locations (lines 522–954).
-- **6.2** The patch applies cleanly.
-- **6.3** No equivalent fix is present.
-
-Build tests (detached scratch worktree on nvme, removed afterwards):
-
-| Configuration | Unpatched 7.3.6 | Patched 7.3.6 |
-|---|---|---|
-| clang 21, KASAN_STACK=y, WERROR=y, FRAME_WARN=2048 | **build error**,
-`iwl_mvm_ftm_start` frame is 5592 bytes | builds clean; largest frame is
-`iwl_mvm_ftm_start_v14` at 1048 bytes |
-| clang, KASAN_STACK=n | caller frame 832 bytes, no failure | not tested
-|
-| gcc, KASAN_STACK=y | not inlined, largest frame 976 bytes, no failure
-| not tested |
-
-So the failure is specific to clang with KASAN_STACK. Clang only offers
-KASAN_STACK when `!COMPILE_TEST`, which means clang allmodconfig misses
-it. Clang KASAN debug or fuzzing builds hit it, as do randconfigs.
+## Phase 6: Local tree
+- **6.1:** the buggy code is present at
+  drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c:1869-1909 and has
+  been since v6.11.
+- **6.2:** `git apply --check` succeeds; hunk 1 applies at offset −8.
+- **6.3:** no equivalent fix is already in this tree.
 
 ## Phase 7: Subsystem
-
-- iwlwifi is a widely used Intel WiFi driver (IMPORTANT tier). It is
-  actively maintained, and the FTM initiator code is mature.
+- **7.1:** iwlwifi is IMPORTANT: Intel Wi-Fi is extremely common in
+  laptops, and gen1 includes the 8265, 9260 and 9560.
+- **7.2:** the driver is actively developed.
 
 ## Phase 8: Impact and risk
+- **8.1 Who is affected:** users of gen1 iwlwifi PCIe devices
+  (7000/8000/9000 series with iwlmvm) sending TSO traffic.
+- **8.2 Trigger:** a DMA mapping failure or an `skb_to_sgvec` failure
+  during A-MSDU TX. Each one is rare, but they happen under IOMMU or
+  swiotlb pressure, and the WARN path has been seen in the wild. An
+  unprivileged user cannot directly cause the mapping failure.
+- **8.3 Failure mode:** each failure leaks a 4K page plus a live DMA
+  mapping. These accumulate under repeated failures, and repeated
+  failures are most likely exactly when mapping resources are already
+  scarce. Severity MEDIUM.
+- **8.4 Benefit vs risk:** moderate benefit for very low risk (11 lines,
+  error path only, idempotent cleanup that is already used by gen2).
 
-- **8.1 Who is affected:** people building with clang + KASAN_STACK and
-  iwlmvm enabled.
-- **8.2 Trigger:** deterministic at compile time.
-- **8.3 Severity:**
-  - With CONFIG_WERROR: build failure (HIGH for those builders).
-  - Without WERROR: a warning, plus a 5.5 KB stack frame on a netlink-
-    reachable path in debug kernels (MEDIUM).
-- **8.4 Risk vs benefit:** a small benefit for an affected group (clang
-  KASAN builders) at near-zero risk, since only a function attribute
-  changes. Favourable.
-
-## Phase 9: Decision
-
-**For:**
-- Verified build break on this exact tree with a realistic debug config.
-- Build fixes are an explicit stable exception, and frame-size fixes
-  like this are routinely taken.
-- Tiny change, no behaviour change, applies cleanly, written by the
-  subsystem maintainer.
-
-**Against:**
-- Narrow config (clang + KASAN_STACK).
-- No external reporter.
-- No review replies on the list.
-
-**Unresolved:**
-- Which earlier change pushed the frame over 2048 bytes.
-
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS (attribute-only change; I built
-   it).
-2. Fixes a real bug: PASS (reproduced build failure).
-3. Important issue: PASS as a build fix (exception category).
-4. Small and contained: PASS (+29/−20, one file).
-5. No new features or APIs: PASS.
-6. Applies to the local tree: PASS (clean).
-
-**Exception category:** build fix.
+## Phase 9: Synthesis
+- **For:**
+  - It is a real leak of a page plus its DMA mapping on gen1 devices.
+  - The fix is small, surgical and obviously correct, and it comes from
+    the maintainer team.
+  - It applies cleanly and has no dependencies.
+  - The bug exists in this tree (since v6.11), and the error path has
+    been hit on real hardware.
+- **Against:**
+  - The trigger is rare, there is no direct report of the leak, and it
+    is not a crash.
+  - The fix is partial: other failures in gen1
+    `iwl_fill_data_tbs_amsdu()` after prep_tso succeeds still go to an
+    `out_err` that does not free the TSO pages. That does not make this
+    fix wrong.
+- **Stable rules:**
+  1. Correct: PASS, verified by reading the code; it is in
+     mainline/next.
+  2. Real bug: PASS.
+  3. Important: PASS, borderline. It is a hot-path resource leak, rarely
+     triggered.
+  4. Small: PASS (+11/−2).
+  5. No new features: PASS.
+  6. Applies: PASS.
+- **Exception category:** none applies.
 
 ## Verification
+- [Phase 1] Read the commit via `git show e9531438f5509`: tags are as
+  listed above, no Fixes:/Reported-by.
+- [Phase 2] Read `iwl_pcie_get_page_hdr()`, `iwl_pcie_free_tso_pages()`
+  and `iwl_pcie_prep_tso()` in the local tree. Confirmed that the
+  internal reference is taken, the error returns skip it, and the
+  cleanup NULLs `skb->cb` first.
+- [Phase 2] grep for memset of `out_meta`: zeroed at tx.c:2200 and tx-
+  gen2.c:772, so `sg_offset == 0` on the error path.
+- [Phase 3] `git blame` plus `git describe --contains`: 7f5e3038f0290 is
+  from the v6.11 merge window, bbb18f7e23a3f from v6.14-rc7, and the
+  gen1 `out_err` dates back to 2012/2020 commits.
+- [Phase 3] `git merge-base --is-ancestor`: 0ba1b366185b7 is in the
+  tree; 90f99edd71697 and a552da3e4fd01 are not, and neither is needed.
+- [Phase 4] `b4 dig -a` and `-m`: patch 07/15 of the iwlwifi-next
+  2026-09-22 series, single revision, no replies.
+- [Phase 4] `lei q` for "iwl_pcie_prep_tso": found the original posting
+  and the 2025 Fedora 6.13.3 WARN report on a 9560 (gen1).
+- [Phase 5] Read tx-gen2.c: `out_err` at 349-350 already frees the TSO
+  pages, so the new call is an idempotent no-op there. The gen1
+  `out_err` at tx.c:2310-2313 does not free them.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check` on the format-
+  patch: clean, offset −8.
+- UNVERIFIED: how often `dma_map_sgtable` actually fails in the field; I
+  found no report of the leak itself.
 
-- [Phase 1] Read the upstream commit `9811953945bce` (in
-  `origin/master`, contained in v7.4-rc1): tags as listed above.
-- [Phase 2] Diff read: only `noinline_for_stack` plus re-wrapping on 8
-  static functions.
-- [Phase 3] `git describe HEAD` = v7.3.6. Blame on lines 954–960 points
-  to `d29fc6af1ab84` (2024) and `180d52d224cca` (2025).
-- [Phase 3] The neighbouring series commits were inspected;
-  `b750e75cb9267` is not a prerequisite.
-- [Phase 4] `b4 dig -a`: only v1. Mbox: 14 messages, no replies. The
-  `lei` search found only the series itself.
-- [Phase 5] `git grep`: one caller of `iwl_mvm_ftm_start()`, from
-  mac80211 `start_pmsr`. nl80211 `PEER_MEASUREMENT_START` uses
-  `GENL_UNS_ADMIN_PERM`.
-- [Phase 6] `git apply --check` on v7.3.6: clean.
-- [Phase 6] clang 21 + KASAN_STACK + WERROR, unpatched: `error: stack
-  frame size (5592) exceeds limit (2048) in 'iwl_mvm_ftm_start'`.
-- [Phase 6] Patched, default limit: rc=0, object built. With `-Wframe-
-  larger-than=1024` the largest frame is 1048 bytes (`_v14`).
-- [Phase 6] clang without KASAN_STACK: caller frame 832 bytes. gcc with
-  KASAN_STACK: largest frame 976 bytes, helpers not inlined.
-- [Phase 6] The FRAME_WARN default for 64-bit in this tree is 2048
-  (`lib/Kconfig.debug`).
-- UNVERIFIED: which change first pushed the frame past 2048 bytes;
-  whether common CI or fuzzing setups (e.g. syzbot) set KASAN_STACK with
-  clang.
+The fix closes a real page-plus-DMA-mapping leak on the gen1 TX error
+path. It is small, self-contained, obviously correct and applies cleanly
+to this tree.
 
 **YES**
 
- .../intel/iwlwifi/mvm/ftm-initiator.c         | 49 +++++++++++--------
- 1 file changed, 29 insertions(+), 20 deletions(-)
+ drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/ftm-initiator.c b/drivers/net/wireless/intel/iwlwifi/mvm/ftm-initiator.c
-index 8d7f60dcd0270..f40e9e6131fe0 100644
---- a/drivers/net/wireless/intel/iwlwifi/mvm/ftm-initiator.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/ftm-initiator.c
-@@ -519,8 +519,9 @@ static int iwl_mvm_ftm_send_cmd(struct iwl_mvm *mvm, struct iwl_host_cmd *hcmd)
- 	return err;
- }
+diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
+index ac6c82ba6f78b..21e1b41135dd2 100644
+--- a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
++++ b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
+@@ -1894,18 +1894,27 @@ struct sg_table *iwl_pcie_prep_tso(struct iwl_trans *trans, struct sk_buff *skb,
+ 	/* Only map the data, not the header (it is copied to the TSO page) */
+ 	orig_nents = skb_to_sgvec(skb, sgt->sgl, offset, skb->len - offset);
+ 	if (WARN_ON_ONCE(orig_nents <= 0))
+-		return NULL;
++		goto err_cleanup;
  
--static int iwl_mvm_ftm_start_v5(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
--				struct cfg80211_pmsr_request *req)
-+static int noinline_for_stack
-+iwl_mvm_ftm_start_v5(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
-+		     struct cfg80211_pmsr_request *req)
- {
- 	struct iwl_tof_range_req_cmd_v5 cmd_v5;
- 	struct iwl_host_cmd hcmd = {
-@@ -545,8 +546,9 @@ static int iwl_mvm_ftm_start_v5(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
- 	return iwl_mvm_ftm_send_cmd(mvm, &hcmd);
- }
+ 	sgt->orig_nents = orig_nents;
  
--static int iwl_mvm_ftm_start_v7(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
--				struct cfg80211_pmsr_request *req)
-+static int noinline_for_stack
-+iwl_mvm_ftm_start_v7(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
-+		     struct cfg80211_pmsr_request *req)
- {
- 	struct iwl_tof_range_req_cmd_v7 cmd_v7;
- 	struct iwl_host_cmd hcmd = {
-@@ -575,8 +577,9 @@ static int iwl_mvm_ftm_start_v7(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
- 	return iwl_mvm_ftm_send_cmd(mvm, &hcmd);
- }
+ 	/* And map the entire SKB */
+ 	if (dma_map_sgtable(trans->dev, sgt, DMA_TO_DEVICE, 0) < 0)
+-		return NULL;
++		goto err_cleanup;
  
--static int iwl_mvm_ftm_start_v8(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
--				struct cfg80211_pmsr_request *req)
-+static int noinline_for_stack
-+iwl_mvm_ftm_start_v8(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
-+		     struct cfg80211_pmsr_request *req)
- {
- 	struct iwl_tof_range_req_cmd_v8 cmd;
- 	struct iwl_host_cmd hcmd = {
-@@ -601,8 +604,10 @@ static int iwl_mvm_ftm_start_v8(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
- 	return iwl_mvm_ftm_send_cmd(mvm, &hcmd);
- }
+ 	/* Store non-zero (i.e. valid) offset for unmapping */
+ 	cmd_meta->sg_offset = (unsigned long) sgt & ~PAGE_MASK;
  
--static int iwl_mvm_ftm_start_v9(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
--				struct cfg80211_pmsr_request *req)
+ 	return sgt;
 +
-+static int noinline_for_stack
-+iwl_mvm_ftm_start_v9(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
-+		     struct cfg80211_pmsr_request *req)
- {
- 	struct iwl_tof_range_req_cmd_v9 cmd;
- 	struct iwl_host_cmd hcmd = {
-@@ -735,9 +740,10 @@ iwl_mvm_ftm_put_target_v7(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
- 					      &target->initiator_ap_flags);
++err_cleanup:
++	/*
++	 * Since cmd_meta->sg_offset is not set yet, iwl_pcie_free_tso_pages
++	 * will only free the page without unmapping the SG table (which hasn't
++	 * been successfully mapped yet anyway).
++	 */
++	iwl_pcie_free_tso_pages(trans, skb, cmd_meta);
++	return NULL;
  }
  
--static int iwl_mvm_ftm_start_v11(struct iwl_mvm *mvm,
--				 struct ieee80211_vif *vif,
--				 struct cfg80211_pmsr_request *req)
-+static int noinline_for_stack
-+iwl_mvm_ftm_start_v11(struct iwl_mvm *mvm,
-+		      struct ieee80211_vif *vif,
-+		      struct cfg80211_pmsr_request *req)
- {
- 	struct iwl_tof_range_req_cmd_v11 cmd;
- 	struct iwl_host_cmd hcmd = {
-@@ -807,9 +813,10 @@ iwl_mvm_ftm_put_target_v8(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
- 	return 0;
- }
- 
--static int iwl_mvm_ftm_start_v12(struct iwl_mvm *mvm,
--				 struct ieee80211_vif *vif,
--				 struct cfg80211_pmsr_request *req)
-+static int noinline_for_stack
-+iwl_mvm_ftm_start_v12(struct iwl_mvm *mvm,
-+		      struct ieee80211_vif *vif,
-+		      struct cfg80211_pmsr_request *req)
- {
- 	struct iwl_tof_range_req_cmd_v12 cmd;
- 	struct iwl_host_cmd hcmd = {
-@@ -835,9 +842,10 @@ static int iwl_mvm_ftm_start_v12(struct iwl_mvm *mvm,
- 	return iwl_mvm_ftm_send_cmd(mvm, &hcmd);
- }
- 
--static int iwl_mvm_ftm_start_v13(struct iwl_mvm *mvm,
--				 struct ieee80211_vif *vif,
--				 struct cfg80211_pmsr_request *req)
-+static int noinline_for_stack
-+iwl_mvm_ftm_start_v13(struct iwl_mvm *mvm,
-+		      struct ieee80211_vif *vif,
-+		      struct cfg80211_pmsr_request *req)
- {
- 	struct iwl_tof_range_req_cmd_v13 cmd;
- 	struct iwl_host_cmd hcmd = {
-@@ -951,9 +959,10 @@ iwl_mvm_ftm_put_target_v10(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
- 	return 0;
- }
- 
--static int iwl_mvm_ftm_start_v14(struct iwl_mvm *mvm,
--				 struct ieee80211_vif *vif,
--				 struct cfg80211_pmsr_request *req)
-+static int noinline_for_stack
-+iwl_mvm_ftm_start_v14(struct iwl_mvm *mvm,
-+		      struct ieee80211_vif *vif,
-+		      struct cfg80211_pmsr_request *req)
- {
- 	struct iwl_tof_range_req_cmd cmd;
- 	struct iwl_host_cmd hcmd = {
+ static int iwl_fill_data_tbs_amsdu(struct iwl_trans *trans, struct sk_buff *skb,
 -- 
 2.53.0
 
