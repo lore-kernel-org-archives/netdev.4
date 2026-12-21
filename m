@@ -1,62 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874095;
-	b=PH+RJb62BXptOAFNMEuSQE15FOy3728YiNu08hjGyzwci05pl9x/riG3Y8HdsTD4LBu1
-	 4znzYACU4wXwqfj6AFjFcrsNrwIgz2mEhIDcG0x/N3N9LCU34o0BkGKEBbREJeqWcHcqy
-	 suo9xxillyBKNh5CXZMdvHR9n2/xN58lf3k8sLZgjGbz8urlU/T3E6ZbOT8dZfFzGu+Dh
-	 +smpgHwhfnJInNBbaRt2OKJAx7fg4uWjn9F5tzNoXWnud2Lo89A09+LhI+154CAhJ2fyO
-	 B0iVVMWCmjqWOCE4zVC1ObcGwCngoKeQTMsdC0qIG2C8FOq7xtaFoGwv4jofhDC7mzw==
+	t=1797874111;
+	b=H9x3QO6fsMKygvU75CYCNYJO/enDaQZhAAo9GxmTG/qWqMIcc0p27fIcu3DvmrVZqUZ8
+	 zMfXZLCpGqcSzEBV+SEItRTgUMrJqw82QB8ROMcgUStvty4wmEY7B4MHJUcDEj6Nx35Gf
+	 orYAzYEkTizuNu5hHn3wtBeiyTK1ET/v9dL7R3IYggRuCeDLeh2EMMAJLAWuUB9Qo5Pno
+	 HcdSSd1isQzd+KJYstidc0dLdRLRObAhz1RdSyNklgSFgAgZfuhhJaRL27IdwtP66IWXi
+	 QURnldg9wMRNyk5UHJtYMqhoSVybZqAFEsLAQTyk70qop1Db7ImXAWkJHhvdzGACe5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874111;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=t0DCChrCMEXfAQDeYS3+2MP9P/vkp2RQGKUkm1MEPp0=;
-	b=BepiOWrhB3MKzg6hLlk7lIL326vY30o50qzb82ecAU0nNQcSAo+Y1vMr0sLaDBs4m7Dm
-	 ThpPGyqNX59xu/LaKC8W4RMvL6s5RPBULUkroU2CQmGhdIdbzU9CRB77Xk4hWdRRzW61g
-	 aemv9QjQSK8J9nanjXSpBvRPixi7/lMXqT18huOVG3rZ0wVGlzxmJa4zUuCMZeVedFpB7
-	 IghwwUFTGS/wt2CMQDdg/lqsUWbw19dWZPk0mlig7rzFUBu+2RuolazVOVKuNecK/umVk
-	 ApcV3O3K3FEOiQg48siDg2uV5aOpR5hiR2dnivgZ71ZqT4Yceb/1aNU2Njr+figy8Iw==
+	bh=QS0QY0/RmkF8qTrDNnGBc7mcONvTeeK2Om0tykQlXwU=;
+	b=iWjftu1E9OoDu2qafBMh1rY7yFfxOveNYvssm6gG4FZ5GNxnp6GJOxOR+Vi7w/sicygg
+	 g157Dyz+FeLUOXSk5jVuMoHTevXzzLrMfhCTGEbbD2KmWFABY2y0xZZGkZOYr6NKC9cVY
+	 9xmiIPsr8kL5hzFZ0gBms/+X4wy4Axb4Bd6Zk2epcbK+81xglA91r+3hBROsf+TYlSQTZ
+	 TblQJ6VPQRIaibXQDF7eUaklqgAOQjeWIPgkAlRKOd/TGLwzWmNxRcS8s+NrrzREd+Q6H
+	 V/0UNwTKjifXKGI/RvciPgx1RMdfaDkmaeJU+130pnKMAIn8ezUeE52WAxG5MWk7vCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbhI2lAb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b9/gymU3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C5160A2614;
-	Mon, 21 Dec 2026 17:28:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B9BC60A44FE;
+	Mon, 21 Dec 2026 17:28:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbhI2lAb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB78C1F000DB;
-	Mon, 21 Dec 2026 17:28:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9/gymU3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0F171F000DC;
+	Mon, 21 Dec 2026 17:28:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874095;
-	bh=t0DCChrCMEXfAQDeYS3+2MP9P/vkp2RQGKUkm1MEPp0=;
+	s=k20260515; t=1797874111;
+	bh=QS0QY0/RmkF8qTrDNnGBc7mcONvTeeK2Om0tykQlXwU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XbhI2lAbM9uVvxbQGHDdrHQj6HrSXHe7NuYv+9T6ft8QSpEJi4FQ4WZYgsL4nx0ib
-	 KWONBAMxWkLnHR1A2Cu+/00D2wyA8Cx17MN2H5GUIhlJBAFyD5IEle0f6auVjLhLFI
-	 EmwL27BJKQmlvnEpkEYrwfO3+1wgNymrxK46uCfb6IcVT6iXqT+ZksSdpInrJJXlUj
-	 VCr49v9IePW+59Xw5gme9h8I0qU7Ug1OP001UKeBywcjM61izDxOjKTGVLSaKf5y9F
-	 XL1aAy2PbIQONt5no2rxegHAlwgUVa0sMZSrjpe4PntlC4xs659frJbZzCqoEOo+PO
-	 OpCgjs76Oc7tQ==
+	b=b9/gymU3A0MAS1EKolMbioKImX/7IElLM3l3eramyQWNUp6Wq7iXx8d6Ut36/KP+H
+	 nPfSYkDringQjAaHtr3YPYC5tF+Z/QLnU2FqZa2pY0R69F9kiQljq0HaqSeDLjcwK2
+	 fb8DNtQOw1zvW3xBgzeYuSZO9YkA/4QOG6x99O1BUruJPQWSV+iwjSRk9Vnd4V4lg6
+	 9OgOt0cHc+BUvha7wHOW/UAfR/CyIIo/Xop2Xs1u3PlENU7TJzlVlkyhkd0/HuEGdi
+	 aqJjr0c0R0Hc+8qNCUGgJO/9p/X02UYLwGAgVzcsNAL2rZQvSP4mJRqxpfVXyrEL9Z
+	 yxGjtMDFsXTkQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chih-Kang Chang <gary.chang@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Pauli Virtanen <pav@iki.fi>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
+	marcel@holtmann.org,
+	johan.hedberg@gmail.com,
+	luiz.dentz@gmail.com,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: ps: send H2C command related to MLO info when FWIPS
-Date: Mon, 21 Dec 2026 11:56:32 -0500
-Message-ID: <20261221171316.1184659-477-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] Bluetooth: L2CAP: make concurrent l2cap_set_timer() refcounting safe
+Date: Mon, 21 Dec 2026 11:56:41 -0500
+Message-ID: <20261221171316.1184659-486-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,375 +77,263 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chih-Kang Chang <gary.chang@realtek.com>
+From: Pauli Virtanen <pav@iki.fi>
 
-[ Upstream commit 64331a0ce58e3e4c9e604fe11c890275f6c3424a ]
+[ Upstream commit aba67d585b993a5a2d6c93181bd2ec50a25cf4c7 ]
 
-When entering FWIPS, also send the H2C command related to MLO info, the
-same as in LPS. Otherwise, the firmware cannot get enough information.
+Since l2cap_set_timer() does not check return value of
+schedule_delayed_work(), two concurrent calls may result to l2cap_chan
+refcount leak.
 
-Signed-off-by: Chih-Kang Chang <gary.chang@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260930064524.39403-2-pkshih@realtek.com
+Change the refcounting by using mod_delayed_work() and checking its
+return value.
+
+Code paths aside from l2cap_chan_busy() hold chan->lock, so this has
+little correctness impact.
+
+Signed-off-by: Pauli Virtanen <pav@iki.fi>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `64331a0ce58e` to the checked-out **v7.3.6**
-tree. Its disconnected Wake-on-WLAN path enables firmware idle power
-save (FWIPS) but omits the channel or multi-link information that
-Realtek says the firmware needs to configure the hardware. The patch
-supplies that information using the command format this tree already
-selects for leisure power save (LPS). It applies cleanly, the relevant
-objects compile, and all 12 host-side routing checks passed. A missed
-wakeup or other end-to-end failure was not verified on hardware. [Local
-FWIPS path](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/wow.c:753) · [Patch
-discussion](https://lore-kernel.gnuweeb.org/linux-
-wireless/20260930064524.39403-1-pkshih@realtek.com/T/)
+**Recommendation: YES for 7.3.y.** It fixes a real but narrow refcount
+leak in a path userspace can reach. The change is four lines, applies
+cleanly to v7.3.6 with no prerequisites, and the rest of its series is
+already here.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `wifi: rtw89: ps`. Action verb `send`. The
-  stated intent is to provide firmware with multi-link operation (MLO)
-  information on entry to FWIPS.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Chih-Kang
-  Chang <gary.chang@realtek.com>`, `Signed-off-by: Ping-Ke Shih
-  <pkshih@realtek.com>`, and `Link:
-  https://patch.msgid.link/20260930064524.39403-2-pkshih@realtek.com`.
-  There are no reporter, tester, reviewer, acknowledgment, `Fixes`, or
-  stable trailers. [Original submission](https://patch.msgid.link/202609
-  30064524.39403-2-pkshih@realtek.com)
-- **1.3 Record:** The author identifies a missing firmware input. The
-  cover letter explains that firmware uses it to configure the hardware
-  during WoWLAN entry. Neither gives an affected firmware version,
-  observed wake failure, crash trace, or reproducer. [Cover letter and
-  patch](https://lore-kernel.gnuweeb.org/linux-
-  wireless/20260930064524.39403-1-pkshih@realtek.com/T/)
-- **1.4 Record:** This is a correctness fix despite the neutral subject.
-  Moving the LPS selector into a helper preserves its existing behavior.
-  Calling that helper on FWIPS entry corrects the omission.
+- **1.1 Subject.** "Bluetooth: L2CAP:", verb "make … safe". It hardens
+  timer refcounting against concurrent callers.
+- **1.2 Tags.** Author SoB is Pauli Virtanen. Committer SoB is Luiz
+  Augusto von Dentz, the Bluetooth maintainer. There are no Reported-by,
+  Tested-by, Reviewed-by, Fixes, Link or Cc: stable tags.
+- **1.3 Body.** `l2cap_set_timer()` ignores the return value of
+  `schedule_delayed_work()`. Two concurrent calls can each take a
+  channel reference while only one work item ends up queued, so one
+  reference leaks. The author says every caller except
+  `l2cap_chan_busy()` holds `chan->lock`, so the impact is small. No
+  symptom, stack trace or version is mentioned.
+- **1.4 Hidden fix?** Yes. This is a refcount-leak fix written up as a
+  safety improvement.
 
-### Phase 2 — Diff
+## Phase 2: Diff
 
-- **2.1 Record:** `fw.h` adds 11 lines, `ps.c` adds 1 and removes 6, and
-  `wow.c` adds 4 and removes 2. Total **16 additions and 8 deletions**,
-  confined to one driver. The patch adds
-  `rtw89_fw_h2c_lps_ch_ml_info_routing()` and changes
-  `rtw89_enter_lps()` and `rtw89_wow_enter_ps()`.
-- **2.2 Record:** The `fw.h` hunk moves the existing selection order
-  into the helper. `LPS_CH_INFO` takes precedence, followed by
-  `LPS_ML_INFO_V1`, then the original multi-link common-info format. The
-  `ps.c` hunk calls the helper at the same point as before. The `wow.c`
-  hunk adds one operation on the normal no-link suspend path,
-  immediately after `rtw89_fw_h2c_fwips(..., true)`. [Three-hunk
-  diff](https://lore-kernel.gnuweeb.org/linux-
-  wireless/20260930064524.39403-1-pkshih@realtek.com/T/)
-- **2.3 Record:** The bug is incomplete firmware configuration. The
-  FWIPS command encodes the MAC ID and enable bit. The separate commands
-  carry channel, bandwidth, and MLO mode information, with additional
-  fields depending on format. Sending FWIPS alone does not transmit that
-  payload. [FWIPS encoder](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/fw.c:11206) · [Channel and
-  multi-link encoders](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/fw.c:3244)
-- **2.4 Record:** The change is surgical and reuses the existing chip
-  guards and encoders. Its concrete regression exposure is one extra
-  allocation, firmware transaction, and completion poll on affected
-  chips during suspend. The poll has a nominal 5 ms timeout. The helper
-  does not propagate send errors to the suspend caller, consistent with
-  the existing LPS path. [Firmware transaction and
-  poll](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/fw.c:3295)
+- **2.1 Scope.** One file, `include/net/bluetooth/l2cap.h`, +4/−5, only
+  in the inline `l2cap_set_timer()`. A single-function surgical change.
+- **2.2 Before and after.**
+  - Before: `if (!cancel_delayed_work(work)) hold(chan);
+    schedule_delayed_work(work, timeout);`. Cancel and schedule are two
+    separate steps.
+    - If two callers both see "not pending", both take a reference, but
+      the second `schedule_delayed_work()` returns false. That leaves 2
+      references for 1 queued work, which is a leak.
+    - The same happens if one caller's cancel succeeds (it keeps the old
+      reference) while the other's cancel fails (it takes a new one).
+  - After: take the reference first, then call `mod_delayed_work()`. If
+    it returns true, the work was already pending and already owned a
+    reference, so the new one is dropped. `mod_delayed_work()` grabs the
+    pending bit and requeues as one step (`work_grab_pending` with
+    interrupts disabled), so concurrent callers keep exactly one
+    reference per queued work.
+- **2.3 Bug class.** Reference counting: an extra `l2cap_chan_hold()`
+  with no matching put, so the channel is never freed.
+- **2.4 Fix quality.** Obviously correct. `l2cap_clear_timer()` already
+  uses the same "hold per queued instance" rule.
+  - The workqueue is unchanged: in this tree `schedule_delayed_work()`
+    already queues on `system_percpu_wq`.
+  - Disabled work behaves the same as before. Channel timers are never
+    disabled anyway; `disable_delayed_work_sync` is only used on the
+    conn timers, at l2cap_core.c:1886-1887.
+  - No new locking. Regression risk is very low.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-- **3.1 Record:** `0f683c2cf673` introduced the no-link FWIPS branch
-  with only the enable command. `1de40069417e` enabled net-detect on
-  RTL8922AE. Both first reached the v6.12 release cycle. LPS already had
-  a channel-info command from `e58e3117019c`. Later, `5b4ca804792a`
-  added format selection and `20380a039ddd` added the v1 choice. The
-  precise firmware revision that first needed the missing FWIPS
-  information is unverified.
-- **3.2 Record:** The candidate has no `Fixes:` target. Inspection of
-  the introducing diff confirms that the omission existed in the
-  original FWIPS branch. The subsequent `2f7dae17c48c` changed the
-  interface argument during an MLO rename.
-- **3.3 Record:** Relevant local history includes `f6409a8a0aab`, which
-  added the wait for FWIPS acknowledgment, and `c1eabaaa088d`, which
-  corrected the link ID in the LPS payload. Neither sends that payload
-  on FWIPS entry. The candidate is patch 1 of 6 and stands alone.
-- **3.4 Record:** Chih-Kang Chang is a recurring `rtw89` contributor.
-  Related work includes `dbff9040587e`, a WoWLAN RF initialization fix.
-  Ping-Ke Shih, the second signatory and submitter, is the listed
-  maintainer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:23044)
-- **3.5 Record:** All three encoders and both feature checks exist
-  locally. A nearby upstream change, `95f4fee98572a`, extends the v1
-  payload for newer firmware behind a separate feature bit. The
-  candidate uses none of its added interfaces and builds against the
-  local encoders without it.
+- **3.1 Blame.** The hold/cancel/schedule logic comes from c2ec9c1bbd17,
+  371fd8356325, 17cd3f374be6 and 6f74b6f36fc0 (2011-2012, around v3.3).
+  The pattern has been in every tree since.
+- **3.2 Fixes tag.** None, so there is nothing to follow.
+- **3.3 Series.** This is patch 14/16 of "Bluetooth: L2CAP: fix and
+  annotate l2cap_conn::chan_l locking". Upstream it is aba67d585b993.
+  - Nine series members are already in v7.3.6: patches 01–04, 06, 07
+    (878dd63b2828), 08, 11 and 16.
+  - Patches 10 and 15 are absent, and 05/09/12/13 were not checked.
+    Patch 14 does not depend on any of them; it only touches the inline
+    helper.
+- **3.4 Author.** Regular Bluetooth contributor with many L2CAP locking
+  fixes in this cycle; the maintainer applied it.
+- **3.5 Dependencies.** `system_percpu_wq` exists in this tree
+  (workqueue.h:466). `git apply --check` succeeds cleanly on v7.3.6.
 
-### Phase 4 — Mailing list
+## Phase 4: Mailing list
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
-  search found v1 only. The sole reply to patch 1 was Ping-Ke Shih’s
-  upstream application notice. The thread contains no objections,
-  requested changes, test results, or stable nomination. [Full
-  thread](https://lore-kernel.gnuweeb.org/linux-
-  wireless/20260930064524.39403-1-pkshih@realtek.com/T/)
-- **4.2 Record:** `b4 dig -w` identified Ping-Ke Shih, `linux-
-  wireless@vger.kernel.org`, and the Realtek addresses for `gary.chang`,
-  `echuang`, `wenjie.tsai`, and `kevin_yang`. Maintainer participation
-  is verified. Independent review is undocumented. [Submission headers](
-  https://patch.msgid.link/20260930064524.39403-2-pkshih@realtek.com)
-- **4.3 Record:** The commit link leads to the patch posting. The thread
-  and targeted wireless-list search yielded no separate incident report,
-  affected-user count, or measured impact.
-- **4.4 Record:** The five siblings concern a PCI typo, RX naming, 6 GHz
-  probe cancellation, gain-table metadata, and RF initialization I/O.
-  None supplies a prerequisite for patch 1. [Series cover
-  letter](https://lore-kernel.gnuweeb.org/linux-
-  wireless/20260930064524.39403-1-pkshih@realtek.com/T/)
-- **4.5 Record:** Targeted stable-list searches for the subject and
-  `rtw89` with `FWIPS` returned no matches. I found no stable-specific
-  rationale in either direction.
+- **4.1 Thread.** `b4 dig` finds https://patch.msgid.link/c7b6bea07c6617
+  1e17ead1faeec6a9b07d307e00.1788013041.git.pav@iki.fi. There is a
+  single revision (v1).
+  - The only replies are BlueZ CI (build, sparse and l2cap-tester pass;
+    checkpatch notes are on other patches), the patchwork applied
+    notice, and a maintainer note about conflicts in other patches.
+  - No NAKs and no comments on patch 14.
+- **4.2 Reviewers.** Sent to linux-bluetooth and applied by the
+  maintainer. No explicit Reviewed-by.
+- **4.3 Bug report.** None. The cover letter says the bugs were found by
+  adding context-analysis lock annotations.
+- **4.4 Series.** See 3.3. Patch 14 stands alone.
+- **4.5 Stable list.** A `lei` search for `l2cap_set_timer` finds only
+  this patch and a 2012 jiffies fix. No stable discussion.
 
-### Phase 5 — Code semantics
+## Phase 5: Code semantics
 
-- **5.1 Record:** The two affected entry points are `rtw89_enter_lps()`
-  and `rtw89_wow_enter_ps()`. Both call the new routing helper in the
-  patched source.
-- **5.2 Record:** `rtw89_enter_lps()` has two driver callers, periodic
-  power-save tracking and the linked WoWLAN branch.
-  `rtw89_wow_enter_ps()` has one caller, `rtw89_wow_enable()`, during
-  suspend after WoW firmware startup. [Tracking
-  caller](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/core.c:5310) · [Suspend
-  caller](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/wow.c:1736)
-- **5.3 Record:** The helper selects `rtw89_fw_h2c_lps_ch_info()`,
-  `rtw89_fw_h2c_lps_ml_cmn_info_v1()`, or
-  `rtw89_fw_h2c_lps_ml_cmn_info()`. Each returns immediately for chips
-  outside `RTW89_CHIP_BE`. On BE hardware, the selected function builds
-  and transmits the corresponding command. [Channel
-  format](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/fw.c:3244) · [Common
-  format](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/fw.c:3314) · [Common v1
-  format](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/fw.c:3486)
-- **5.4 Record:** The reachable path is configured WoWLAN → system
-  suspend → mac80211 `drv_suspend()` → `rtw89_ops_suspend()` →
-  `rtw89_wow_suspend()` → `rtw89_wow_enable()` → `rtw89_wow_enter_ps()`.
-  The driver selects a disconnected station only when preferred-network
-  offload is initialized with match sets and channels. [mac80211
-  dispatch](/home/sasha/linux-cve/net/mac80211/pm.c:117) · [Station
-  selection](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/wow.c:857) · [Net-detect
-  initialization](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/wow.c:1115)
-- **5.5 Record:** A driver-wide call-site search found one FWIPS enable
-  site and the corresponding disable site. Ordinary LPS provides the
-  existing example of the required sequence. I found no second FWIPS
-  entry site needing the same change.
+- **5.1 Function.** `l2cap_set_timer()`, reached through
+  `__set_chan_timer`, `__set_ack_timer`, `__set_retrans_timer` and
+  `__set_monitor_timer`. About 30 call sites in l2cap_core.c, plus
+  l2cap_sock.c:1605.
+- **5.2 Unlocked caller.** Verified: `l2cap_sock_recvmsg()` holds only
+  `lock_sock` and calls `l2cap_chan_busy(pi->chan, 0)` at
+  l2cap_sock.c:1347.
+  - That calls `l2cap_tx(LOCAL_BUSY_CLEAR)`. If `CONN_RNR_SENT` is set,
+    it calls `__set_monitor_timer()` without `chan->lock`
+    (l2cap_core.c:2917-2933 and 2985-2998).
+  - Mainline still has this unlocked call.
+- **5.3 Racing callers.** These hold `chan->lock` and can set the same
+  timers concurrently:
+  - `l2cap_monitor_timeout()` takes the lock and drives `MONITOR_TO`,
+    which calls `__set_monitor_timer`.
+  - Receive-path `RECV_FBIT` handling calls `__set_retrans_timer`.
+- **5.4 Reachability.** Requires an ERTM channel, the local-busy state
+  (socket receive buffer was full), a userspace `recvmsg()`, and
+  incoming frames or a timer expiring at the same moment. A local
+  process can trigger it; the timing window is narrow.
+- **5.5 Similar patterns.** `l2cap_clear_timer()` already conditions its
+  put on the `cancel_delayed_work()` return value. Only the set side was
+  unsafe.
 
-### Phase 6 — Local applicability
+## Phase 6: This tree
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, and `make -s
-  kernelversion` returned `7.3.6`. At `HEAD` (`1a0388846138`), the no-
-  link branch ends immediately after the FWIPS enable call. [Local
-  branch](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/wow.c:759)
-- **6.2 Record:** `git apply --check --verbose` succeeded on all three
-  files with only line offsets. In a temporary copy of the driver from
-  `HEAD`, the patched `ps.o`, `wow.o`, and `fw.o` compiled against this
-  checkout. No backport edits were needed.
-- **6.3 Record:** Inspection of the current callers and file history
-  found no equivalent fix. The local link-ID correction changes what an
-  encoder writes when called. The FWIPS branch still omits the call.
+- **6.1** The tree is v7.3.6 (Makefile 7.3.6). The buggy code is present
+  at l2cap.h:844-856.
+- **6.2** Clean apply verified. Mainline's version is identical to the
+  patch, with no later changes.
+- **6.3** No other fix for this race is present, and mainline has no
+  follow-up fixing aba67d585b993.
 
-### Phase 7 — Subsystem
+## Phase 7: Subsystem
 
-- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
-  affected code is Realtek `rtw89` wireless power management. RTL8922A
-  and RTL8922D both advertise WoWLAN net-detect in this tree. [RTL8922A
-  capabilities](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8922a.c:3118) · [RTL8922D
-  capabilities](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3599)
-- **7.2 Record:** The driver is actively maintained. The last 20 local
-  subsystem changes include WoWLAN, scan offload, firmware parsing,
-  coexistence, and USB fixes.
+- **7.1** Bluetooth L2CAP is IMPORTANT: it is used widely on laptops,
+  phones and embedded devices. ERTM users include classic profiles such
+  as OBEX/GOEP over L2CAP; that profile list is from memory, not
+  verified.
+- **7.2** The subsystem is very active, with heavy locking-fix churn
+  this cycle, much of it already in 7.3.y.
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-- **8.1 Record:** Exposure is hardware- and configuration-specific. It
-  requires the `rtw89` driver, power-management support, a BE chip using
-  WoWLAN net-detect, and a selected no-link station. An active multi-
-  link association is not required. [WoWLAN
-  configuration](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/core.c:7551) · [No-link
-  predicate](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/wow.h:105)
-- **8.2 Record:** The omission occurs on every successful entry into
-  this branch. It is independent of timing. Configuring the WoWLAN
-  trigger through `NL80211_CMD_SET_WOWLAN` requires `CAP_NET_ADMIN` in
-  the applicable namespace. How frequently users suspend with net-detect
-  enabled is unknown. [nl80211 permission](/home/sasha/linux-
-  cve/net/wireless/nl80211.c:20284) · [Capability
-  check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186)
-- **8.3 Record:** **MEDIUM** for the verified failure mode. Firmware
-  enters this power-save path without driver-supplied hardware
-  configuration data that the vendor identifies as needed. The evidence
-  does not establish a missed network, failed resume, crash, or security
-  impact.
-- **8.4 Record:** **Moderate benefit, low regression risk.** The patch
-  corrects a repeatable omission in an advertised suspend feature using
-  the driver’s existing firmware-version selection. The extra
-  transaction and bounded poll are the material costs. The residual
-  uncertainty is firmware behavior on physical devices.
+- **8.1 Affected users.** Bluetooth users with ERTM channels.
+- **8.2 Trigger.** A race between userspace `recvmsg()` clearing local
+  busy and the locked receive or timer paths. It is rare, can be driven
+  by an unprivileged local socket user, and depends on timing.
+- **8.3 Failure mode.** An `l2cap_chan` reference leaks and the channel
+  is never released. That is a memory/resource leak per hit, not a
+  crash. Severity is LOW-MEDIUM.
+- **8.4 Risk vs. benefit.** Benefit is low-moderate: it closes a real
+  refcount leak on a userspace-reachable path. Risk is very low: a four-
+  line inline change using standard workqueue semantics. The balance
+  favours backporting.
 
-### Phase 9 — Stable decision
+## Phase 9: Synthesis
 
-- **9.1 Record:** Evidence for inclusion is the confirmed omission, the
-  vendor’s explanation of the data’s purpose, a reachable path on
-  supported hardware, and a clean, build-tested backport. Evidence
-  limiting the benefit is the narrow trigger and lack of a documented
-  end-user symptom. On-device behavior, failure frequency, and exact
-  affected firmware revisions remain unverified.
-- **9.2 Record:**
+**For:**
+- A verified unlocked concurrent caller exists in this tree, so the
+  refcount bug is real.
+- The fix is tiny, obviously correct, maintainer-applied and CI-tested.
+- No dependencies, clean apply, and the code has been there since around
+  v3.3.
+- The rest of the series is already in 7.3.6.
 
-  | Stable criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Existing selection order
-  preserved, three objects compiled, and 12 host-side cases passed.
-  Testing covered routing and call order only. |
-  | Fixes a real bug affecting users | PASS | The advertised net-detect
-  path omits firmware configuration identified as necessary by the
-  driver vendor. |
-  | Important issue | PASS | Functional correctness of an existing
-  hardware suspend feature, assessed as medium severity. |
-  | Small and contained | PASS | 16 additions and 8 deletions within
-  `rtw89`. |
-  | No new feature or public API | PASS | Reuses existing firmware
-  commands, feature checks, and WoWLAN support. |
-  | Applies to this tree | PASS | Clean application and successful
-  object builds on v7.3.6. |
+**Against:**
+- The author says it has "little correctness impact".
+- There is no report or reproducer.
+- The worst outcome is a leak, not a crash.
 
-- **9.3 Record:** No special exception is needed. This is a
-  driver–firmware protocol correction for an existing feature.
-- **9.4 Record:** The verified defect is sufficient for inclusion. The
-  decision does not depend on inferring a crash or a missed wakeup.
+**Unresolved:** how often this happens in practice is unknown.
 
-### Verification
+**Stable rules:**
 
-| Phase | Actions and results |
+| Rule | Result |
 |---|---|
-| 1 | Located the exact commit with a subject- and path-limited Git
-search. Read its full message and trailers. Checked the project-memory
-location. This checkout has no matching `memory/` directory. |
-| 2 | Read `git show --numstat --patch` and all three hunks. Compared
-the selector order and inspected the local FWIPS and LPS payloads, chip
-guards, error handling, and polling. |
-| 3 | Ran line-limited blame on `wow.c`, `ps.c`, and the `fw.h`
-insertion context. Read the introducing and related commits, checked
-release ancestry, and searched path-limited file, function, and author
-history. Verified the maintainer in `MAINTAINERS`. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
-the eight-message thread and checked its archive mirror. Direct web and
-Atom fetches failed, and initial archive-library calls needed
-configuration initialization. The working list-qualified searches
-returned the wireless series and pull requests, and no stable match. A
-control query for a known `rtw89` stable subject succeeded. |
-| 5 | Semcode was unavailable. Used `git grep` and direct source reads
-to trace callers, suspend dispatch, station selection, feature routing,
-firmware encoders, and FWIPS enable/disable sites. |
-| 6 | Verified the tag, Makefile version, ancestry, and local driver
-contents. Dry-applied the exact diff, then applied it to a temporary
-copy. Built the three relevant objects with power management enabled and
-`CONFIG_RTW89_CORE=m` for the external build. Confirmed the expected H2C
-symbol references in `wow.o`. The checkout’s driver files remained
-clean. |
-| 7 | Inspected the last 20 local driver commits and both RTL8922 chip
-capability tables. |
-| 8 | Checked nl80211 permissions, net-detect prerequisites, and
-completion timeouts. Exercised the patched routing code with stubbed
-command senders across three link states and four firmware feature-bit
-combinations. All 12 cases passed, including FWIPS-first ordering and
-format precedence. The host’s wireless device uses `mt7925e`, so Realtek
-suspend/wake behavior remains unverified. |
-| 9 | Compared the findings against the checked-out stable rules. The
-recommendation rests on the missing firmware input and verified local
-applicability. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:6) |
+| 1. Obviously correct and tested | PASS (CI l2cap-tester; in mainline
+since Sept 2026) |
+| 2. Fixes a real bug | PASS (verified unlocked caller) |
+| 3. Important issue | PASS, marginally (refcount leak) |
+| 4. Small and contained | PASS (+4/−5, one function) |
+| 5. No new features or APIs | PASS |
+| 6. Applies to this tree | PASS (`git apply --check`) |
+
+**Exception categories:** none.
+
+**Decision:** the fix is small and safe, has no dependencies, and closes
+a real refcount leak in a path userspace can reach. It also keeps 7.3.y
+consistent with the rest of this series, which is already here.
+
+## Verification
+
+- [Phase 1] Read the upstream commit aba67d585b993 via `git show`: tags
+  are the two SoBs only.
+- [Phase 2] Diff is +4/−5 in `l2cap_set_timer()`. Confirmed
+  `schedule_delayed_work()` uses `system_percpu_wq` in this tree
+  (workqueue.h:857).
+- [Phase 3] `git blame` puts the code in 2011-2012 (c2ec9c1bbd17,
+  17cd3f374be6, 371fd8356325, 6f74b6f36fc0).
+- [Phase 3] Subject search over v7.3..HEAD: nine of the eleven series
+  patches checked are present (07/16 is 878dd63b2828). Patches 10 and 15
+  are absent.
+- [Phase 3] `git apply --check` of the format-patch succeeds on v7.3.6.
+- [Phase 4] `b4 dig` and the saved thread: single v1, patch 14/16, no
+  reviewer comments or NAKs, CI passed (including l2cap-tester), applied
+  to bluetooth-next by Luiz.
+- [Phase 4] `lei` lore search for `l2cap_set_timer`: no stable requests
+  or related reports.
+- [Phase 5] Verified `l2cap_sock_recvmsg()` calls `l2cap_chan_busy(…,
+  0)` under `lock_sock` only. Verified `l2cap_tx` LOCAL_BUSY_CLEAR calls
+  `__set_monitor_timer()`. Verified `l2cap_monitor_timeout()` takes
+  `chan->lock`.
+- [Phase 5] Channel timers are never disabled; only the conn timers use
+  `disable_delayed_work_sync`.
+- [Phase 6] Mainline `l2cap_set_timer()` matches the patch, and there is
+  no follow-up fix.
+- UNVERIFIED: what else a leaked `l2cap_chan` keeps alive (for example
+  its membership in the global channel list).
+- UNVERIFIED: how often the race happens in practice; no reports were
+  found.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/fw.h  | 11 +++++++++++
- drivers/net/wireless/realtek/rtw89/ps.c  |  7 +------
- drivers/net/wireless/realtek/rtw89/wow.c |  6 ++++--
- 3 files changed, 16 insertions(+), 8 deletions(-)
+ include/net/bluetooth/l2cap.h | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/fw.h b/drivers/net/wireless/realtek/rtw89/fw.h
-index d99cd5563b6f5..6c65527bb7bd2 100644
---- a/drivers/net/wireless/realtek/rtw89/fw.h
-+++ b/drivers/net/wireless/realtek/rtw89/fw.h
-@@ -5824,6 +5824,17 @@ int rtw89_chip_h2c_wow_cam_update(struct rtw89_dev *rtwdev,
- 	return chip->ops->h2c_wow_cam_update(rtwdev, cam_info);
+diff --git a/include/net/bluetooth/l2cap.h b/include/net/bluetooth/l2cap.h
+index 9dc7fc5b2a275..84d024900385d 100644
+--- a/include/net/bluetooth/l2cap.h
++++ b/include/net/bluetooth/l2cap.h
+@@ -853,12 +853,11 @@ static inline void l2cap_set_timer(struct l2cap_chan *chan,
+ 	BT_DBG("chan %p state %s timeout %ld", chan,
+ 	       state_to_string(chan->state), timeout);
+ 
+-	/* If delayed work cancelled do not hold(chan)
+-	   since it is already done with previous set_timer */
+-	if (!cancel_delayed_work(work))
+-		l2cap_chan_hold(chan);
++	l2cap_chan_hold(chan);
+ 
+-	schedule_delayed_work(work, timeout);
++	/* put(chan) if timer was already queued so it already has a ref */
++	if (mod_delayed_work(system_percpu_wq, work, timeout))
++		l2cap_chan_put(chan);
  }
  
-+static inline void rtw89_fw_h2c_lps_ch_ml_info_routing(struct rtw89_dev *rtwdev,
-+						       struct rtw89_vif *rtwvif)
-+{
-+	if (RTW89_CHK_FW_FEATURE(LPS_CH_INFO, &rtwdev->fw))
-+		rtw89_fw_h2c_lps_ch_info(rtwdev, rtwvif);
-+	else if (RTW89_CHK_FW_FEATURE(LPS_ML_INFO_V1, &rtwdev->fw))
-+		rtw89_fw_h2c_lps_ml_cmn_info_v1(rtwdev, rtwvif);
-+	else
-+		rtw89_fw_h2c_lps_ml_cmn_info(rtwdev, rtwvif);
-+}
-+
- /* Must consider compatibility; don't insert new in the mid.
-  * Fill each field's default value in rtw89_regd_entcpy().
-  */
-diff --git a/drivers/net/wireless/realtek/rtw89/ps.c b/drivers/net/wireless/realtek/rtw89/ps.c
-index 31bb5dcd284ae..2a35bf2e54dba 100644
---- a/drivers/net/wireless/realtek/rtw89/ps.c
-+++ b/drivers/net/wireless/realtek/rtw89/ps.c
-@@ -187,12 +187,7 @@ void rtw89_enter_lps(struct rtw89_dev *rtwdev, struct rtw89_vif *rtwvif,
- 
- 	rtw89_fw_h2c_rf_ps_info(rtwdev, rtwvif);
- 
--	if (RTW89_CHK_FW_FEATURE(LPS_CH_INFO, &rtwdev->fw))
--		rtw89_fw_h2c_lps_ch_info(rtwdev, rtwvif);
--	else if (RTW89_CHK_FW_FEATURE(LPS_ML_INFO_V1, &rtwdev->fw))
--		rtw89_fw_h2c_lps_ml_cmn_info_v1(rtwdev, rtwvif);
--	else
--		rtw89_fw_h2c_lps_ml_cmn_info(rtwdev, rtwvif);
-+	rtw89_fw_h2c_lps_ch_ml_info_routing(rtwdev, rtwvif);
- 
- 	if (ps_mode && can_ps_mode)
- 		__rtw89_enter_ps_mode(rtwdev);
-diff --git a/drivers/net/wireless/realtek/rtw89/wow.c b/drivers/net/wireless/realtek/rtw89/wow.c
-index c3ac4c313fd05..b74fdbb035771 100644
---- a/drivers/net/wireless/realtek/rtw89/wow.c
-+++ b/drivers/net/wireless/realtek/rtw89/wow.c
-@@ -757,10 +757,12 @@ static void rtw89_wow_enter_ps(struct rtw89_dev *rtwdev)
- {
- 	struct rtw89_vif_link *rtwvif_link = rtwdev->wow.rtwvif_link;
- 
--	if (rtw89_wow_mgd_linked(rtwdev))
-+	if (rtw89_wow_mgd_linked(rtwdev)) {
- 		rtw89_enter_lps(rtwdev, rtwvif_link->rtwvif, false);
--	else if (rtw89_wow_no_link(rtwdev))
-+	} else if (rtw89_wow_no_link(rtwdev)) {
- 		rtw89_fw_h2c_fwips(rtwdev, rtwvif_link, true);
-+		rtw89_fw_h2c_lps_ch_ml_info_routing(rtwdev, rtwvif_link->rtwvif);
-+	}
- }
- 
- static void rtw89_wow_leave_ps(struct rtw89_dev *rtwdev, bool enable_wow)
+ static inline bool l2cap_clear_timer(struct l2cap_chan *chan,
 -- 
 2.53.0
 
