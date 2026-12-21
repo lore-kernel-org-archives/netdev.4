@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797812160;
-	b=a2M8qacqfc6K7d+I+N8KJRv4I1NEDkOTsNzEWFn5thl7DqQuFZ1JD/6gJgeV/Jx6sP1f
-	 xWFJOyZ2+JbF84gPDmMlTNco5i9LiQdWl+C20Ksl9uYET5jls9JzBoTm5ysMjxr+fGdrQ
-	 EsB6GCVf7WwPgbVFaKIEUOJIK3DWUAhHb9alOEAfwTP1XJKUM+53lE9mrPlT+ZT9FaJwP
-	 JC1oLJCe783nSJ66lhrJigfk/Fy1bIHEMT4Hkx9BJ0PY9SiNKIUc/XUuEQpNt+ja63vFy
-	 DYv/9LZ/lwUAghPK4eavw2ZdAEkZJvzmWaUmTyQXL4Q4rc3dgXPHYN+6TtkwtNt9ipw==
+	t=1797812161;
+	b=qEzlodbYMt3A+hSDS3QDGL6yNELbH4O4AbjngEtRAnM16/bYvJMXDxjbs9uENr8aAbRu
+	 GU1qxesHEMxaLLcu7PCGZZGZ1rhdjAM56uwqjvAS75FWw1l/wOWm7Sp7v4fzAVOPicATo
+	 tFRKKJDm0sGmEdXbytVTg2liTa9WZILBdurmhw5tMAHqpbLW1PltAn0uTz07Nw1eeC1gs
+	 6j0TSdLB9ASmju0nLBtN7QK1mxSGOY9Lf7fe9L0kaul0I8hUsk9/OVti8dq0LLeE1Sx6C
+	 D80t9oW0/lnj0Jp82QamlSbVzUHMNdCOtkds7VtIX2/uPfVBbRgrVbT/dEUrSBW0TPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797812160;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797812161;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mpXzadzTzUoGG4TAtWc1aVPSALlAJE4TQrcVdU18HHI=;
-	b=v3qEBVHPGUOznH6nTU2a+ZLvpAplbkDz/t6JHX8nGuUyJf+9OmDQAgXEa7Xo40zv1JYv
-	 FWeYe9aR54i8cvZJNxI2gKUKdCdfPSVKg66tpi8+k63V+4tg9oInO7ieE8YBTI+ZsxaEg
-	 KJy0qN52I7XWCAGXK1ATP+dVBH7+Dd4q/uLh4sCELcujatMJgV6tFFbM84CzxquhPOBT5
-	 yjrWCByqANdUsxq4gA2BeriWDtWaG7IvfIvXMTAODefR+xQ5pHxKyDRneK6k2W/9pqugx
-	 bffTnExqSnZvGvFb+TxbuaTkFY4KbZT6tWtp7HfLkGplDYByNRP+cG+CoudxGEjJVAA==
+	bh=K+LPb5FMDpTuwWrb2+OXtNubP6JozG8k9kavo8F/qE0=;
+	b=Trl1Gt9B7yptPyNLpdFUJXfv+/GG715AwaOkj02MSdTot/WQewj3FN4jzQLNR1wW2Vhc
+	 TSc4bVbcC+gJkxokvNjLo05h4zARI5zUmA+GvlZkQKmnr7cHghT3kfPndyZVt3Sg1RJk8
+	 zKv/rl0qKnCuSl6OyhLXyhjobXh23ckomHQ/RgcU8DyDTgQFNggv3wTTQep/50quck5Mi
+	 LMWdV5SoQHlY5MJ3WUrVoyxDjyxutk7CKKzCmlfa8jjPkcJLGqEZeMnu4jXfSZngqXM6l
+	 gARxo+GqSzWwPICdVe2ognGcV3dvH2ZUuQVZ3K97gYMBkm+3QBsfa+1UhwnFn5PA2kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JKZlWdnW;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SNuNjYnh;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5105D606A6B2
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 00:16:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5105D606A6B2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2947860A2609
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 00:16:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2947860A2609
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JKZlWdnW
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1a3c08d6928so5508081c88.0
-        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 16:16:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SNuNjYnh
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38aa699ce1cso1968541eec.1
+        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 16:16:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797812159; x=1798416959; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797812160; x=1798416960; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mpXzadzTzUoGG4TAtWc1aVPSALlAJE4TQrcVdU18HHI=;
-        b=JKZlWdnW8DxXcal0GWnvLTxvW9FUik9wvLx6vmUdVN754pRYOlkopBFUCaTpl/iC4u
-         FdeJczUw5kzbaL7ko98JcURhALpb8ozkpT9wFdNdZTkIhpUgjYF/pD7h0BUzrQ96n0AF
-         JZxNjdxQvmpek0Qg35hdB0/arTz5abADg724lp7aT01ogsY4RZ53JvudcwxTlnHj6vX9
-         YFNOlKoaSiNigFAvDDvbsbiHiCBbjEcOkdMdb5E68hXz1WMQ/oME3kn83jacynoHojxN
-         7wc/2QY/A1HsGHxf+KAJocPwStwxHCJpXedRT3/kU+/P1jvpsppx3obST6DtgGg16ApH
-         l/YA==
+        bh=K+LPb5FMDpTuwWrb2+OXtNubP6JozG8k9kavo8F/qE0=;
+        b=SNuNjYnh61hvzMHflBK1S/rpRoZK90MR3v2oGFc5No0AATipPAgOsLGOe574Rpncfh
+         Df64UvBFejLotQpAmRXuIJVUuSFYPD22Y8lbczbDPwscjiiDL2BQEEuzrbwYOtV3+3dw
+         u6oeCm+9vBlRCw3fRYJydMLoPQL0qecRxJ1e4bzapCg5w/877ehRMhz+SDGgtSxuiybc
+         481P0QMU5VHFuonzSrtSIIiv+SctZ74XWr/5tQmBwHb3I5kWMWYjXDvDkHwKW/yjjXVg
+         K4DeKu/MnJFxblAoBo6e9hPHf6lN9IT2V0+p61iILc0C97W5nplFtIRsJkXhuQqYPChL
+         L1MQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797812159; x=1798416959;
+        d=1e100.net; s=20260707; t=1797812160; x=1798416960;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mpXzadzTzUoGG4TAtWc1aVPSALlAJE4TQrcVdU18HHI=;
-        b=O1uqzRW7yW/0pBWD0shkUtIhA2WvfXJX5Idk9LF4Q9fossSjvbGmEaGQ+TRJhB3p7X
-         FqOTf/OtDjx230t9hmgd1Ztyf9CIbyTSG2xX9A6dptpg8yhnw+NOgIyfSgqZHSpRdTrg
-         FqnWwHADgUOu55F7tupY+3z8kQsI/sQNmWL542Aub6Li6QtEkesxU9xk5DCZ2rRtiZdW
-         TgdCm2RuFGHgF3aqucdn82XCaLL9qQl8Wm1aXgfYi5sDOWvFbrhkohZpVOxW+xCauiI7
-         RSqr6H6bnq0b1+8iHxQv0ad+jCClFfY3QcCGpDZeBPB0JforvAG9YqqVht4qci38gOeR
-         x70A==
-X-Forwarded-Encrypted: i=1; AL+hErGakhKmqREw97P9iy6R5g4XPzpT5Ul9ur+0nCPB1CuWXP2xb7vNWqxSPz/9KKUnzlOvlrFR190=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFLFn7xZL5IZJbXKpQanpcUV9x1kLF22O9WWG0DB0ngdcY5qESH
-	bWeT46dt7X0wyc42W3aws8T/zaQb55zu95+ULNKBIMqs0bqbgwOgqYnR
-X-Gm-Gg: AZFdTZcWI5BFQ7HNUewy/W4IyrSeoFE3F7K+s69PIPszACvHQGf/CBMOrwvN11uPRRz
-	rgpYZrP3wDGJet4q20l8AUxsop4pMpKNdMT3T1RzOYZiSOX+G9Sm0imsH86GHWrfoEE+dPcu3mE
-	JkazoLvAwvL0OnbdZeJsY0eLE0FnmXAbuAX7zVyDLGdbQ0KGglOiD1ZSJIHVI+DcPdawmv7Mbdj
-	+g2sQagt5UeSfb+NklMATwqnX1nkGua4bjk59Z/HNh1d7e77GFEzLFMOKGkTj92Tf776FNJ9Upl
-	QVcP685umDpKtvFDFlZcJKPp7bQ66xBgtq8y1373AESEPEg2ndyI5p0o7Kz2b93/tVHGfUnyHYg
-	4PWfs7R/IIBN1Ba65s++qd2QRGyy4EkIkIewQ8wnA2Z0YI7mRXLlEXW68t6WjMjahzMk/SFPt9u
-	LZVR422iKjrvasxHiXYuHpY5Sir1oMaqMj09UendU9tbuiWrJj30OPtn+XAHRxFfO8AfYmPhFa6
-	Rj8gTJZoY/VqT7817yrnT5phLupm7q3PJHmm/mwGL2bHRsbCLDrqr2OC8/kpH81y7SqQoJ4oL70
-	hb6+v5j04ZhClUUSzjNoSSoI3msZ9squOYAtF10Lek10p64V6im4YV42WTd9owwqVk2Dncag4zT
-	BTOTE0jPFmaGRCC/m2eVomJ9yxHmvU6dsmvtwhxwTyhUCtcuIgUpifE3ZH4MePwNCSWQZl7QgdV
-	I+Js3F7fqgr9U1qj0T3swZmeA=
-X-Received: by 2002:a05:701b:4184:20b0:14a:5284:1bf5 with SMTP id a92af1059eb24-1c14fc1eb88mr5423366c88.13.1797812159351;
-        Sun, 20 Dec 2026 16:15:59 -0800 (PST)
+        bh=K+LPb5FMDpTuwWrb2+OXtNubP6JozG8k9kavo8F/qE0=;
+        b=0iXwjnsUUbRFrVlvctH5N+oMZna5JAm5D3ViTNGJK1L1OS7JxWM50kYvj0DzeseHnA
+         fCfxcwEZUovhHh+UnfYvmsHwmVV3M1js7sX4zWPOrN9IgdPECIaPjWXWaQi3DsQ5Q5xR
+         +h3iIC6e53JJb7ovAEQs8Vvn/BZnuNW/KrWkC0yFwCayLfLhE0yNrw+Ol4UTfV4H4tLQ
+         Z7zG2A46xBVxTcrUk1BHcl7Sm1+lHCsVT9s1XQW/jdTEO1QM2jkT5WjKnFDRMnd6mUj1
+         xNi8bzJQ++JBzg8VI/n1+OpugUIujAaqjsdyPFuV5BC7tvCiADQUY3/QbHvLj7ICZVqo
+         Evqg==
+X-Forwarded-Encrypted: i=1; AL+hErEi4oiE4JeYY505j3FGY5zZCLbo2mmJBlt4K/63TxVLT7GLTY/TzVBscqlIrnamC64knt6rC1g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbSrsqnfO+IdF/B7QtQhr/rdac31J61KWQUpasApWjq44M2Fl0
+	veEe2GnFP1LuCX/lQs8mkMWmFNXky3cIOnXyVfwQiVI1/8vOLCbXUrzW
+X-Gm-Gg: AZFdTZfdnU6YHfikVSfKn2A113MMGvGQ7ELUUjV/kY56Z/oTEmOGCzA5XBP0QBG3zbB
+	rCzy1gpI62lb5NU83alSGnllG5vaEgVKLrpSKGYJBr8iu63uNGHHooXIVVKwv5lPkqsQKPyuvru
+	r2ometGrpZnVAtn80G+NZsB5XMbQobSL+VYKlk2T7II4p343D0bZbNaJhFBERgflKZYktA18ehY
+	SKHlyk/Pe/jrYLjAVdRcMnK4Y3uKxxKref6S58UOZnAYLUrVhYBRg+1LPKAj6bIBZZAu5qWPJNu
+	kq4iy5LfOOsNFTc25LUyIVVLNJ3TkfxHuswW4EauVYMaN9+90GxL/6epTHOWFJsrNaX37s2RswS
+	rQLrVwMiKbNwBHDvhDBft3C1G6QDMQfPTrf/yi/mr3C188jL8Oy1/qw211WwjjoROt/6XrsRGtU
+	4BtjC96l9j16Mu6lejUx6WfoxjM4/8OBNTJqm35tfwBXhdI42g77O7/lqsMN0ytp9fI74gCpfg9
+	ciVh38KFkQogGYVwfwL0BHpxtLyN8er8e8n/U51Y1O3UAOLWFks4rzqKj0Jftu84skD58mzZy2B
+	1sjNYbY6s4D2DvPd9ROcArBt+tqc68Ur9lLV7iVmuZZe9gHBh+wNnIt+9T6CGtVRZwqyu41W6S5
+	m/TTVaMcVj4ujYfmmk18HPX4yOB83t91hio25RczHCxASTNTsGZgEs8WclehCJ+IDKgYWwoe5kR
+	4wjw==
+X-Received: by 2002:a05:7022:b187:20b0:1c6:fb26:839e with SMTP id a92af1059eb24-1c6fb2687dcmr144229c88.9.1797812160371;
+        Sun, 20 Dec 2026 16:16:00 -0800 (PST)
 Received: from server1868-4.tail96fc24.ts.net ([199.188.91.198])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm19239306c88.7.2026.12.20.16.15.57
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm19239306c88.7.2026.12.20.16.15.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 16:15:58 -0800 (PST)
+        Sun, 20 Dec 2026 16:15:59 -0800 (PST)
 From: Austin Schuh <austin.linux@gmail.com>
 To: Xin Long <lucien.xin@gmail.com>,
 	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
@@ -95,9 +95,9 @@ Cc: linux-sctp@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Austin Schuh <austin.linux@gmail.com>
-Subject: [PATCH net v2 4/9] sctp: deliver the lobby first when partial delivery ends
-Date: Sun, 20 Dec 2026 16:15:46 -0800
-Message-ID: <20261221001551.3139473-5-austin.linux@gmail.com>
+Subject: [PATCH net v2 5/9] sctp: only start partial delivery when the message can finish
+Date: Sun, 20 Dec 2026 16:15:47 -0800
+Message-ID: <20261221001551.3139473-6-austin.linux@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261221001551.3139473-1-austin.linux@gmail.com>
 References: <20261221001551.3139473-1-austin.linux@gmail.com>
@@ -112,121 +112,116 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Messages on a stream with no partial delivery wait in the lobby during
-partial delivery, after they've gone through ordering.  Complete messages
-wait in the reassembly queue until it ends.
+With SCTP_PARTIAL_DELIVERY_POINT set, the reassembly code starts partial
+delivery of the message at the head of the reassembly queue as soon as
+enough of it is contiguous, whatever is missing before it.  Two things go
+wrong when there is a gap below it.
 
-When it ends, sctp_ulpq_clear_pd() drains the reassembly queue before it
-empties the lobby.  At that point ulpq->pd_mode is clear and sp->pd_mode
-is not, so with fragment interleave on, sctp_ulpq_tail_event() puts the
-drained messages directly on the receive queue.  They overtake the lobby:
-later SSNs get delivered before earlier ones on the same stream, which
-RFC 9260, Section 6.6 forbids.
+Partial chunks skip sctp_ulpq_order(), so an ordered message is handed
+over ahead of a lower SSN on its stream, which RFC 9260, Section 6.6
+forbids.  The message with the lower SSN then waits behind it in the
+lobby or the lineup.
 
-Move the association's messages out of the lobby first: they all arrived
-before what the drain delivers.  sp->pd_mode stays set for the drain as
-before, so that it only starts partial delivery again if fragment
-interleave allows that, and with it off, the drained messages still go
-through the lobby.  And when other associations are still in partial
-delivery, have sctp_clear_pd() report the messages it moves out of the
-lobby, so that sctp_ulpq_abort_pd() wakes the reader for them.
+Partial delivery also might not finish.  It only continues when a
+fragment arrives at or below the cumulative TSN.  A message without
+fragments that fills the gap doesn't look at the reassembly queue, so the
+fragments already there wait for an unrelated fragment to arrive.  If the
+gap was a fragmented message it can't complete during partial delivery,
+and partial delivery can't get past it at the head of the queue, so that
+stream stops.
+
+Start partial delivery only if the first TSN is at or below the
+cumulative TSN, as sctp_ulpq_partial_delivery() already requires, and an
+ordered message is the next on its stream.  The next fragment starts it
+once that's true.  If no more can be accepted, because the window is
+full, the existing call to sctp_ulpq_partial_delivery() on the receive
+path starts it instead.
+
+I-DATA isn't affected: it only starts partial delivery for the next MID.
 
 Found with a stress test program we wrote while working on our userspace
 SCTP message bridge application.  It sends large ordered messages over a
 link with loss and reordering added by netem to a receiver with
 SCTP_PARTIAL_DELIVERY_POINT set.  On an ARM64 board running 6.18.39-rt,
 with SCTP unmodified, it reported messages delivered out of order on
-ordered streams.  Some of that was the partial delivery start fixed
-later in this series, but one stress case only stopped misordering with
-this patch; a stock 6.12.121 kernel misorders 4 messages in each pass of
-it.
+ordered streams.  Every misorder it captured was a short single-chunk
+message delivered after a later message on the same stream, one to nine
+SSNs ahead, which is what this partial delivery start does.
 
-The pd_lobby_first case of sctp_inject.sh, added later in this series,
-reproduces this on net/main.  It fails without this patch and passes
-with it.
+The pd_* cases of sctp_inject.sh, added later in this series, reproduce
+this on net/main.  Without this patch, messages are delivered ahead of
+their SSN, or a stream stalls.  With it, all seven cases pass.
 
-Fixes: ef5d4cf2f9aa ("[SCTP]: Flush fragment queue when exiting partial delivery.")
+Fixes: d49d91d79a8d ("[SCTP]: Implement SCTP_PARTIAL_DELIVERY_POINT option.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Austin Schuh <austin.linux@gmail.com>
 ---
- net/sctp/ulpqueue.c | 48 ++++++++++++++++++++++++++++++++-------------
- 1 file changed, 34 insertions(+), 14 deletions(-)
+ net/sctp/ulpqueue.c | 30 +++++++++++++++++++++---------
+ 1 file changed, 21 insertions(+), 9 deletions(-)
 
 diff --git a/net/sctp/ulpqueue.c b/net/sctp/ulpqueue.c
-index 04c2c56fcd98..968d73725cce 100644
+index 968d73725cce..6ad23079f654 100644
 --- a/net/sctp/ulpqueue.c
 +++ b/net/sctp/ulpqueue.c
-@@ -118,6 +118,28 @@ int sctp_ulpq_tail_data(struct sctp_ulpq *ulpq, struct sctp_chunk *chunk,
- 	return event_eor;
+@@ -407,6 +407,22 @@ struct sctp_ulpevent *sctp_make_reassembled_event(struct net *net,
  }
  
-+/* Move @asoc's messages from the partial delivery lobby to the receive
-+ * queue.  Returns whether there were any.
+ 
++/* Partial delivery bypasses sctp_ulpq_order(), so an ordered message has to
++ * be next on its stream.  Nothing may be missing below it either, or partial
++ * delivery might never continue.
 + */
-+static int sctp_pd_lobby_flush(struct sock *sk,
-+			       struct sctp_association *asoc)
++static bool sctp_ulpq_pd_can_start(struct sctp_ulpq *ulpq, struct sk_buff *first)
 +{
-+	struct sctp_sock *sp = sctp_sk(sk);
-+	struct sctp_ulpevent *event;
-+	struct sk_buff *skb, *tmp;
-+	int ret = 0;
++	struct sctp_association *asoc = ulpq->asoc;
++	struct sctp_ulpevent *event = sctp_skb2event(first);
 +
-+	sctp_skb_for_each(skb, &sp->pd_lobby, tmp) {
-+		event = sctp_skb2event(skb);
-+		if (event->asoc == asoc) {
-+			__skb_unlink(skb, &sp->pd_lobby);
-+			__skb_queue_tail(&sk->sk_receive_queue, skb);
-+			ret = 1;
-+		}
-+	}
-+	return ret;
++	if (!TSN_lte(event->tsn, sctp_tsnmap_get_ctsn(&asoc->peer.tsn_map)))
++		return false;
++
++	return (event->msg_flags & SCTP_DATA_UNORDERED) ||
++	       event->ssn == sctp_ssn_peek(&asoc->stream, in, event->stream);
 +}
 +
- /* Add a new event for propagation to the ULP.  */
- /* Clear the partial delivery mode for this socket.   Note: This
-  * assumes that no association is currently in partial delivery mode.
-@@ -141,19 +163,8 @@ int sctp_clear_pd(struct sock *sk, struct sctp_association *asoc)
- 		 * associations that is exiting PD (all of its notifications
- 		 * are posted here).
- 		 */
--		if (!skb_queue_empty(&sp->pd_lobby) && asoc) {
--			struct sk_buff *skb, *tmp;
--			struct sctp_ulpevent *event;
--
--			sctp_skb_for_each(skb, &sp->pd_lobby, tmp) {
--				event = sctp_skb2event(skb);
--				if (event->asoc == asoc) {
--					__skb_unlink(skb, &sp->pd_lobby);
--					__skb_queue_tail(&sk->sk_receive_queue,
--							 skb);
--				}
--			}
--		}
-+		if (asoc)
-+			return sctp_pd_lobby_flush(sk, asoc);
- 	}
+ /* Helper function to check if an incoming chunk has filled up the last
+  * missing fragment in a SCTP datagram and return the corresponding event.
+  */
+@@ -497,6 +513,9 @@ static struct sctp_ulpevent *sctp_ulpq_retrieve_reassembled(struct sctp_ulpq *ul
+ 		    atomic_read(&sctp_sk(asoc->base.sk)->pd_mode))
+ 			goto done;
  
- 	return 0;
-@@ -171,9 +182,18 @@ static void sctp_ulpq_set_pd(struct sctp_ulpq *ulpq)
- /* Clear the pd_mode and restart any pending messages waiting for delivery. */
- static int sctp_ulpq_clear_pd(struct sctp_ulpq *ulpq)
- {
-+	struct sctp_association *asoc = ulpq->asoc;
-+	struct sock *sk = asoc->base.sk;
-+	int ret;
++		if (!sctp_ulpq_pd_can_start(ulpq, pd_first))
++			goto done;
 +
- 	ulpq->pd_mode = 0;
-+
-+	/* The lobby is already ordered and goes ahead of what the drain
-+	 * delivers, which with fragment interleave on bypasses it.
-+	 */
-+	ret = sctp_pd_lobby_flush(sk, asoc);
- 	sctp_ulpq_reasm_drain(ulpq);
--	return sctp_clear_pd(ulpq->asoc->base.sk, ulpq->asoc);
-+	return sctp_clear_pd(sk, asoc) | ret;
- }
+ 		cevent = sctp_skb2event(pd_first);
+ 		pd_point = sctp_sk(asoc->base.sk)->pd_point;
+ 		if (pd_point && pd_point <= pd_len) {
+@@ -1072,7 +1091,6 @@ void sctp_ulpq_partial_delivery(struct sctp_ulpq *ulpq,
+ 	struct sctp_ulpevent *event;
+ 	struct sctp_association *asoc;
+ 	struct sctp_sock *sp;
+-	__u32 ctsn;
+ 	struct sk_buff *skb;
  
- int sctp_ulpq_tail_event(struct sctp_ulpq *ulpq, struct sk_buff_head *skb_list)
+ 	asoc = ulpq->asoc;
+@@ -1084,15 +1102,9 @@ void sctp_ulpq_partial_delivery(struct sctp_ulpq *ulpq,
+ 	if (ulpq->pd_mode)
+ 		return;
+ 
+-	/* Data must be at or below the Cumulative TSN ACK Point to
+-	 * start partial delivery.
+-	 */
+ 	skb = skb_peek(&asoc->ulpq.reasm);
+-	if (skb != NULL) {
+-		ctsn = sctp_skb2event(skb)->tsn;
+-		if (!TSN_lte(ctsn, sctp_tsnmap_get_ctsn(&asoc->peer.tsn_map)))
+-			return;
+-	}
++	if (skb && !sctp_ulpq_pd_can_start(ulpq, skb))
++		return;
+ 
+ 	/* If the user enabled fragment interleave socket option,
+ 	 * multiple associations can enter partial delivery.
 -- 
 2.47.3
 
