@@ -1,64 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874519;
-	b=kfrdRGaHDdi0lJYJ3YYLTbL1AblwR1WdPGdV+jUna/FLfCSoExD4EzpCYK2/k0yp7VXb
-	 hh5UTeDNAideWgPvmFw66VJ1mwZE9i9XY5n8AeKzVZQj5ozgwde3F1QyQ9lpqF3/ameTi
-	 bprPGVUWyOHMnObLvSiRj5cGZqa8W6KUOl7JVTcOSNluHvaUcpEBD9XVtSsSORMhNVBLP
-	 kS3djxJXoKZiRCJ20j865eJlFY364SNDOKWXzqZaZ0bOmXoUPsKmzl+nS+u3VnaHwtcxM
-	 sKOxI2lDG+sMIb9EkMCQUbhIkPYzexXymPkE370RMRzXbK1jQznjkVN1f720yUAj3Qw==
+	t=1797874531;
+	b=GRsS9gRP8cYKDsgOEkPVDnpvCnTFAFR3QFBv4Ri4zQViL6W+VcTI/c9jJgYGZJb+8lX8
+	 G1yTKBgUKBuXPQg9OlA+PGfVig6WwYpYMlycWNnJ2o/ukC/IBHZVookABna8sHymiPthf
+	 CUMzulM+BzXIUuc9DlsX7ySIX+39TOFvsHmnVR5fYWfTn0Y11ACUthm1nkrCc4jQnArdY
+	 5RyWzL7bF9J6n/A+0skaM+wORCniOLefqiIvmx2iDzv8AWa3fRi1GmX3V36Ktcbb6kfHj
+	 AAS4rve25S9eToq0TeyWRP6H1OsmVP7s23dV0jdah+6auMC5y8dobs2AJ9LgOoh+K9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874519;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874531;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=2EGneVHQTJJlcX5IHMTSpDugUFHDg0GSu8atFrhmCF0=;
-	b=bKP93ma5n/FegaIlcsI2l8meVaKWmJM4mgl4TclLAG+VsFC9vf87IlplQLp90tP3vGsW
-	 H3gsczJ5W53BzQhrc9FIERt/+gYfcCrhX4I3NHAIXWiTOHx7PkbBcqbSHXlPuZ4YSTJ7a
-	 KcXZkvdq7984OLHMMNPeWlMZLnll4QyzZtxHwhfrymM2hViKum7+gkyMokNkiLniHo70P
-	 ERLPxcffwKJvv7gN+6JuMUMEKyF1RcB6/NTX1whQHnP4Ew+OtP5rE/Dh1fHD1rFCOcDo+
-	 06kLlbNX9+Gebk1QJuPBPJqBZMiDPwoU4MzY50OIIxJ8gbUBT3g/6jxAURr1f9N68vw==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=GDfZvOdMaF9+b7lmHOL6kz8lmejVO09KiMAbMMOeFnM=;
+	b=jGAJFsw3Ud6Jl2EJBcCyizbLvAdw9OsJLDNAFmTIjz0ZSXL3WpWIWzWzVnYVnJCnbtZW
+	 13a79Y4dmLtQoFqDw397tWYc09CShXI13biMqsBt6xKYPNvPhn6PBaZq6Dd6nrzhqDpxs
+	 xI6+Yp8KlTPy9n+lOvijHfAmeuQvMwQFNNnnEuEUonwzo2TD5oIfJNdPXaXEbkMynczey
+	 Q78ulOGnapQIyPCjoZSd515a4nw9CQ9ayzMWowOMG3FzHeXia/FgFrWZqbn9LuQ7TRGMY
+	 JAUkknBLO6x/rdPWA0i6Ipao4f0+FaqRUNw5co8vtpJqhRD17g+Jr8sKRF79aJR/b+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bBT29cbe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NqhL/JQ3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC2C960AB5D8;
-	Mon, 21 Dec 2026 17:35:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E395C607F8FF;
+	Mon, 21 Dec 2026 17:35:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bBT29cbe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 375231F000D9;
-	Mon, 21 Dec 2026 17:35:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqhL/JQ3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52C641F00AE9;
+	Mon, 21 Dec 2026 17:35:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874519;
-	bh=2EGneVHQTJJlcX5IHMTSpDugUFHDg0GSu8atFrhmCF0=;
+	s=k20260515; t=1797874530;
+	bh=GDfZvOdMaF9+b7lmHOL6kz8lmejVO09KiMAbMMOeFnM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bBT29cbeUH4R2auutb4HV73p0v5sGTf7h8ngvvJUt/CKqGe9rzetFR9EWd54CeSSC
-	 cHOqg9sTSfD9q2WoUuruEzfLEgtGEmLdERiyy/qDcBqEJhGSt9FR/A4pbai9e1/Ddx
-	 nHKt5mz/BJsd/+6PvpyweoHgFTOa3SQ87PXAsNpTIQ0hqaD4Cq4VSiFndoYoKp5s2K
-	 9tsRlqRW5JyElLoqRYjrVYDl9dibvignLd1++CGxcXJr855sroORJ6KEAgvW+/lGyf
-	 H+9pPQvIxIETHA4YD6SXY7gGi78hY0bRZU5pNo4zaLtbVU0crX/frAyXg1J6mFAxB6
-	 TnRnxTdOVZPow==
+	b=NqhL/JQ375NhJ72VKARE7K/oznlvWLi4RQv/U4OEcOLHKxi679EMQ47aXZYDOdNLP
+	 pHeg9qEG6nxgG/9zUzPImvnRFMVrj6u5J92oR4NArx75sC+raeoQNX1Jo4kFlg9nSP
+	 43YeMNuabDx9OY04yXEoVNCyha9JQ0vj+uYGZuwR3+5rdTvthLZTpZUqSkyqbUaZbS
+	 erblFLA5aTuV9Bb8m4gY3bg44giEudBKVYAJu7Ec5R3eaUf/y2CYhUwIN2kD/jVb2y
+	 XoQE1XGbgO8kM0ki9O1ryjNCc6X5/xE8MlPuL6XKn9anjUVGrVmHo3jcu5DSFR7R5R
+	 fW+raKZ5D8Tmw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sven Eckelmann <sven@narfation.org>,
-	Sashiko <sashiko-bot@kernel.org>,
+Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Johannes Berg <johannes.berg@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	mareklindner@neomailbox.ch,
-	sw@simonwunderlich.de,
-	a@unstable.cc,
+	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	b.a.t.m.a.n@lists.open-mesh.org,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] batman-adv: bat_v: fix bonding candidate selection
-Date: Mon, 21 Dec 2026 12:00:29 -0500
-Message-ID: <20261221171316.1184659-714-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: cfg80211: require zero terminator in valid_regdb country table
+Date: Mon, 21 Dec 2026 12:00:35 -0500
+Message-ID: <20261221171316.1184659-720-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,365 +73,236 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sven Eckelmann <sven@narfation.org>
+From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
-[ Upstream commit 77f653e6f7223634111366a1f5b6b0340770105e ]
+[ Upstream commit 6c05e2aac50fc009e0c6fa16fcace0411411c640 ]
 
-batadv_v_neigh_is_sob() implements the metric (throughput) similarity check
-as:
+valid_regdb() walks the regulatory.db country table and returns
+true as soon as either:
+- a zero coll_ptr entry (the required terminator) is found, or
+- the next country entry would no longer fit in the buffer.
 
-  neigh2 (the reference) has a better throughput than 3/4 of the neigh1
-  (candidate) throughput
+The second case silently accepts a database image whose country
+table reaches the end of the buffer without a zero-terminator.
+The callers of valid_regdb() assume that every country is zero
+terminated.
 
-But this results in a selection of bonding candidates in
-batadv_find_router() which have a really low throughput. But the goal must
-be to select candidates which have a good throughput.
+Exit immediately upon zero terminator, don't accept a database
+without a zero terminator.
 
-The neigh1/neigh2 operands must be swapped in the comparison to use the
-reference as such and select only neighbor+interface combinations with good
-throughput.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Signed-off-by: Sven Eckelmann <sven@narfation.org>
+Assisted-by: GitHubCopilot:GPT-5.3-Codex
+Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Reviewed-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Link: https://patch.msgid.link/20260922133709.3d75b1440a1b.Ib92fa3a47e4cd5109c6139e9a4aac85c50f9be22@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The bonding check in this tree is inverted. With B.A.T.M.A.N. V and
-bonding enabled, `batadv_find_router()` accepts next hops of arbitrarily
-low throughput. The patch swaps the comparison so a candidate must be
-above three quarters of the reference, which matches the callback
-contract and the B.A.T.M.A.N. IV implementation. It is a four-line logic
-fix and applies to the code in this checkout.
+I couldn't delete the scratch directory `/tmp/regdb-thread`, which holds
+one downloaded mbox of the patch thread. It was my current working
+directory, so the safety check blocked the removal. You can delete it by
+hand.
 
-## Phase 1: Commit message forensics
+## Analysis: wifi: cfg80211: require zero terminator in valid_regdb
+country table (upstream 6c05e2aac50fc)
 
-**Step 1.1.** Subject: `batman-adv: bat_v: fix bonding candidate
-selection`. Subsystem is batman-adv B.A.T.M.A.N. V. The verb is "fix".
-The claim is that neighbor bonding picks the wrong throughput
-candidates.
+**Tree:** `git describe HEAD` gives v7.3.6 and the Makefile says 7.3.6,
+so this verdict is for 7.3.y.
 
-**Step 1.2.** Tags in the candidate message:
-- `Reported-by: Sashiko <sashiko-bot@kernel.org>` (automated reviewer,
-  not a user or syzbot)
-- `Signed-off-by: Sven Eckelmann <sven@narfation.org>` (author; also a
-  batman-adv maintainer)
+### Phase 1: commit message
+- **1.1 Record:** subsystem `wifi: cfg80211:` (regulatory). The verb is
+  "require". The commit rejects a `regulatory.db` whose country table
+  has no terminator.
+- **1.2 Record:** Signed-off-by Emmanuel Grumbach (Intel wireless).
+  Reviewed-by Johannes Berg (the cfg80211 maintainer). Signed-off-by
+  Miri Korenblit and Johannes Berg. Link to the patch.msgid. Assisted-
+  by: GitHubCopilot:GPT-5.3-Codex. There are no Reported-by, Tested-by,
+  Fixes: or Cc: stable tags.
+- **1.3 Record:** `valid_regdb()` accepted a database whose country
+  table reaches the end of the buffer without the zero `coll_ptr`
+  terminator. The callers assume the terminator is there. The message
+  names no symptom, but the consequence follows directly (see Phase 2):
+  the walkers read past the end of the buffer.
+- **1.4 Record:** This is a hidden memory-safety fix. It is a validation
+  hardening that stops an out-of-bounds read.
 
-No `Fixes:`, no `Cc: stable`, no `Tested-by`, no `Reviewed-by`. The
-absence of `Fixes:` and `Cc: stable` is expected for this review and is
-not a negative signal. The mailing-list copy also carries `Signed-off-
-by: Simon Wunderlich <sw@simonwunderlich.de>` (maintainer pull).
+### Phase 2: diff
+- **2.1 Record:** one file, `net/wireless/reg.c`, +2/-2, only in
+  `valid_regdb()`. A surgical change.
+- **2.2 Record:** In the loop, a zero `coll_ptr` used to `break` and
+  then `return true`. It now does `return true` directly, so behaviour
+  is the same. When the loop runs out of buffer without finding a
+  terminator, the function used to return true and now returns false.
+  Nothing else changes.
+- **2.3 Record:** the bug class is a missing bounds check (validator
+  gap), which leads to an out-of-bounds read. Validation runs on
+  `fw->data` and `fw->size`, and the image is then `kmemdup()`ed into
+  `global_regdb`. Two walkers trust the terminator:
+  - `query_regdb()` loops `while (country->coll_ptr)` with no size bound
+    (reg.c ~986).
+  - `reg_query_regdb_wmm()` uses the same loop (reg.c ~911).
 
-**Step 1.3.** `batadv_v_neigh_is_sob()` treats the candidate (`neigh1`)
-as the reference and accepts `neigh2` when its throughput is above three
-quarters of the candidate. `batadv_find_router()` then keeps neighbors
-whose throughput is very low. The operands need to be swapped so only
-good neighbor and interface pairs are bonding candidates. No crash,
-oops, or version range is stated. The failure mode is wrong next-hop
-selection.
+  Without a terminator, both read past the end of the kmemdup'ed slab
+object. A garbage `coll_ptr` taken from beyond the buffer is then fed to
+`regdb_query_country()`, which dereferences `db + (coll_ptr << 2)`, up
+to about 256 KB past the base. `valid_country()` never checked that
+pointer.
+- **2.4 Record:** The fix is obviously correct and behaves identically
+  on every well-formed database. The only regression risk would be a
+  legitimate database without a terminator. That cannot happen in
+  practice: the existing walkers already depend on the terminator, and
+  the shipped database has one (checked below).
 
-**Step 1.4.** This is an explicit bug fix, not a disguised cleanup. The
-commit body describes an inverted comparison and the user-visible
-result.
+### Phase 3: git history
+- **3.1 Record:** `git blame` puts the whole loop in 007f6c5e6eb45
+  ("cfg80211: support loading regulatory database as firmware file",
+  2015, v4.15 era). The bug has been there since then, so it exists in
+  this tree.
+- **3.2 Record:** there is no Fixes: tag. The effective origin is
+  007f6c5e6eb45, which is in this tree.
+- **3.3 Record:** the closest related commit is 73ec0cd32c6ad, "fix out-
+  of-bounds read in valid_rule()" (upstream 9d8ec0b5b529). It closes the
+  same class of bug, a malformed `regulatory.db` leading to an OOB read,
+  and **it is already in this 7.3.y tree**. Other reg.c commits (RCU
+  protection of the regdb pointer, NAN, RTNL reduction) are unrelated.
+  This patch is standalone.
+- **3.4 Record:** Emmanuel Grumbach is a long-time Intel wireless
+  developer, and the cfg80211 maintainer reviewed the patch.
+- **3.5 Record:** no prerequisites. `git apply --check` passes on v7.3.6
+  (hunk at offset +3).
 
-## Phase 2: Diff analysis
+### Phase 4: mailing list
+- **4.1 Record:** `b4 dig -a` finds only v2 ("[PATCH v2 wireless-next]",
+  2026-09-22, posted twice). The committed patch is the latest version.
+  The thread I fetched has the patch and no replies, so there are no
+  objections and no stable discussion. It went to wireless-next rather
+  than the wireless fixes tree, which suggests the maintainers saw it as
+  hardening rather than an urgent fix.
+- **4.2 Record:** Johannes Berg (maintainer) gave the Reviewed-by.
+- **4.3 Record:** there is no bug report. The finding came from code
+  review assisted by an AI tool.
+- **4.4 Record:** single patch, not part of a series.
+- **4.5 Record:** I found no stable-specific discussion.
 
-**Step 2.1.** One file, `net/batman-adv/bat_v.c`. The functional change
-is four lines in `batadv_v_neigh_is_sob()` plus a kernel-doc update.
-Scope is a single-function logic fix. The stat on the list is 5
-insertions and 5 deletions.
+### Phase 5: semantics
+- **5.1 Record:** `valid_regdb()`.
+- **5.2 Record:** `valid_regdb()` is called from `regdb_fw_cb()` (the
+  async firmware load at init and on a regulatory hint) and from
+  `reg_reload_regdb()`. The second is reachable from
+  `NL80211_CMD_RELOAD_REGDB`, which has `GENL_ADMIN_PERM`.
+- **5.3/5.4 Record:** the consumers of the unchecked walk are
+  `query_regdb()`, which runs on every regulatory hint (country change,
+  driver hint), and `reg_query_regdb_wmm()`, which iwlwifi calls from
+  `iwl-nvm-parse.c:1868`. To trigger the bug, an attacker needs write
+  access to the firmware path. With
+  `CONFIG_CFG80211_REQUIRE_SIGNED_REGDB=y` they would also need a valid
+  signature, so the realistic case is `=n` or a distro-signed malformed
+  image. That means root/admin only.
+- **5.5 Record:** the sibling gap in `valid_rule()` was fixed the same
+  way and is already in this tree.
 
-**Step 2.2.** Before, the threshold is `ifinfo1->bat_v.throughput -
-throughput/4` (three quarters of the candidate) and the function returns
-true when `ifinfo2->bat_v.throughput > threshold`. After, the threshold
-is taken from `ifinfo2` (the reference) and the function returns true
-when `ifinfo1->bat_v.throughput > threshold`. The path is the bonding
-candidate check, not probe or error cleanup.
+### Phase 6: this tree
+- **6.1 Record:** the buggy loop is present byte for byte at
+  reg.c:823-832.
+- **6.2 Record:** the patch applies cleanly.
+- **6.3 Record:** no other fix for this gap is present. The valid_rule()
+  fix covers a different missing check.
 
-**Step 2.3.** Logic/correctness. The callback contract in `types.h` says
-`is_similar_or_better` is true when neigh1 is similar or better than
-neigh2. `batadv_find_router()` calls it as `(cand_router,
-cand->if_outgoing, router, recv_if)`, so neigh1 is the candidate and
-neigh2 is the selected router. B.A.T.M.A.N. IV implements that order in
-`batadv_iv_ogm_neigh_is_sob()` (`diff >
--BATADV_TQ_SIMILARITY_THRESHOLD`). The V helper does the opposite: a
-candidate of throughput 10 against a router of 100 yields threshold 7
-and `100 > 7`, so the bad candidate is accepted. A candidate of 200
-against a router of 100 yields threshold 150 and `100 > 150`, so the
-better candidate is rejected. After the swap, the candidate must be
-strictly above three quarters of the reference.
+### Phase 7: subsystem
+- **7.1 Record:** wireless core regulatory code (cfg80211). IMPORTANT:
+  it affects every Wi-Fi system that loads `regulatory.db`.
+- **7.2 Record:** an actively developed area with mature parsing code.
 
-**Step 2.4.** The swap is obviously correct and matches the only caller
-and the IV callback. No locks, allocations, or API changes. The strict
-`>` is unchanged, so an exact three-quarter value still returns false.
-That mismatch with the words "at least" is pre-existing and is corrected
-only in a later comment patch. Regression risk is limited to nodes that
-already depend on the inverted selection.
+### Phase 8: impact and risk
+- **8.1 Record:** all cfg80211 users who load a firmware regdb.
+- **8.2 Record:** needs a malformed `regulatory.db`. Not reachable by
+  unprivileged users.
+- **8.3 Record:** when triggered, a slab OOB read past the kmemdup'ed
+  database while walking countries, and then wild reads up to about 256
+  KB away through an untrusted `coll_ptr`. The results are a KASAN
+  report, a possible oops, and garbage regulatory rules being applied.
+  Severity is MEDIUM-HIGH as memory safety, limited by the privilege
+  needed to trigger it.
+- **8.4 Record:** benefit is moderate: it closes the parser hole that
+  the already-backported valid_rule() fix left open. Risk is very low:
+  two lines, and only a database that would already be unsafe gets
+  rejected.
 
-## Phase 3: Git history
+### Phase 9: synthesis
+- **For:** a real memory-safety gap in a parser of external input. The
+  fix is tiny and obviously correct, and reviewed by the maintainer. It
+  applies cleanly. The bug has existed since 2015 in this tree. A
+  sibling fix of the same class is already in 7.3.y, and this one
+  completes the hardening of the same validator. The shipped database is
+  unaffected.
+- **Against:** no reported crash. It needs root and an unsigned or
+  malformed database. The maintainers routed it via -next.
+- **Unresolved:** none that affect the decision.
+- **Stable rules checklist:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS (OOB read is reachable).
+  3. Important: PASS, borderline (memory safety, privileged trigger).
+  4. Small: PASS (2 lines).
+  5. No new feature: PASS.
+  6. Applies: PASS.
+- **Exception category:** none applies.
 
-**Step 3.1.** `git blame` shows the comparison lines coming from
-`9786906022eba3` ("batman-adv: B.A.T.M.A.N. V - implement neighbor
-comparison API calls", Antonio Quartulli, author date 2016-01-16, commit
-date 2016-02-29). `git merge-base --is-ancestor 9786906022eba3 HEAD`
-succeeds. The same inverted arithmetic is in that commit's original
-`batadv_v_neigh_is_sob()`.
+### Verification
+- [Phase 1] Read the full commit message: Reviewed-by Johannes Berg,
+  Assisted-by tag, no Reported-by or Fixes:.
+- [Phase 2] Read `valid_regdb`, `valid_country`, `query_regdb`,
+  `reg_query_regdb_wmm`, `regdb_query_country` and `regdb_fw_cb`.
+  Confirmed the walkers loop on `coll_ptr` with no size bound, and that
+  `kmemdup(fw->data, fw->size)` is the stored copy.
+- [Phase 3] `git blame`: the loop comes from 007f6c5e6eb45 (2015),
+  present in this tree. 73ec0cd32c6ad (valid_rule OOB fix) is in v7.3.6.
+- [Phase 3] `git describe --contains 6c05e2aac50fc`: next-20260928.
+- [Phase 4] `b4 dig -a`: a single v2 posting to wireless-next. The
+  fetched thread has no replies.
+- [Phase 5] `git grep`: the iwlwifi caller of `reg_query_regdb_wmm`, and
+  `nl80211_reload_regdb` with `GENL_ADMIN_PERM`.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` succeeds
+  (offset 3).
+- [Phase 8] Parsed the local `/lib/firmware/regulatory.db` (6348 bytes,
+  version 20): terminator at offset 736 after 182 countries, so
+  legitimate databases are unaffected.
+- UNVERIFIED: no actual KASAN reproduction was run. The OOB read is
+  inferred from reading the code.
 
-**Step 3.2.** No `Fixes:` tag. The introducing commit is the one above
-and is in this tree. No intermediate commit changes the comparison. `git
-log --grep='neigh_is_sob' -- net/batman-adv/` only finds `a45e932a3c58e`
-(NULL-deref avoidance), which does not fix the operand order.
-
-**Step 3.3.** Recent history of `bat_v.c` is style, kernel-doc, and
-unrelated protocol work. This change is not patch `X/Y` in the commit
-subject. On the list it is patch 3 of a 15-patch net-next pull. Patch 4
-only changes "at least" to "more than" in the comment. Patch 5 renames
-variables. Neither is required for the comparison fix.
-
-**Step 3.4.** Sven Eckelmann is listed in `MAINTAINERS` for BATMAN
-ADVANCED and is a regular author of fixes in `net/batman-adv/`. Simon
-Wunderlich, also a maintainer, sent the pull.
-
-**Step 3.5.** The diff uses only fields and helpers already in this
-file. It does not depend on the other patches in the series. It can be
-applied alone.
-
-## Phase 4: Mailing list
-
-**Step 4.1.** `b4` is installed, but the commit is not in this tree, so
-`b4 dig -c <sha>` cannot be run. lore.kernel.org returned an Anubis
-challenge. The thread is on the netdev archive:
-
-- Cover: https://lists.openwall.net/netdev/2026/08/31/388
-  (`20260831135117.574836-1-sw@simonwunderlich.de`), "pull request for
-  net-next: batman-adv 2026-08-31", described as a cleanup pull
-- Patch: https://lists.openwall.net/netdev/2026/08/31/423 (patch 03/15)
-- Follow-up comment-only patch 04/15 and rename patch 05/15
-
-Simon included this patch in the pull. A review bot asked whether the
-new kernel-doc still says "at least" while the code uses `>`. Sven
-replied that this is out of scope and adjusted in a later patch (patch
-04, comment only). The same review asked for a `Fixes:` tag and a stable
-indication, noting that every kernel containing `9786906022eb` still
-accepts arbitrarily low-throughput bonding candidates. Sven replied that
-he is not allowed to add `Fixes:` lines on patches targeting net-next.
-That is a process constraint, not a rejection of the bug. No NAK.
-
-**Step 4.2.** Recipients were netdev, the batman-adv list, David Miller,
-Eric Dumazet, Jakub Kicinski, Paolo Abeni, Simon Horman, and Sven. The
-maintainer sent it.
-
-**Step 4.3.** `Reported-by` is Sashiko, an automated review bot. No
-syzkaller report, no bugzilla, no human user report. The open-mesh
-changelog for 2026.4 lists this under "bugs squashed" as "bat_v: fix
-bonding candidate selection".
-
-**Step 4.4.** The functional fix is self-contained. Patches 04 and 05
-are documentation and renaming. The rest of the 15-patch series is DAT,
-alignment, and translation-table work and does not touch this
-comparison.
-
-**Step 4.5.** No stable-list thread was found. The only stable
-discussion is the netdev review above. lore search itself was blocked.
-
-## Phase 5: Code semantics
-
-**Step 5.1.** The only modified function is `batadv_v_neigh_is_sob()`.
-It is installed as `batadv_batman_v.neigh.is_similar_or_better`.
-
-**Step 5.2.** The only call of `is_similar_or_better` is
-`batadv_find_router()` in `net/batman-adv/routing.c`. That runs only
-when `recv_if == BATADV_IF_DEFAULT` (NULL) and `bat_priv->bonding` is
-set. Callers that pass NULL, and therefore can bond, include locally
-originated unicast in `batadv_send_skb_unicast()` (`send.c`), ICMP echo
-replies, the throughput meter, and TVLV. Forwarded unicast passes the
-receive interface, so bonding is skipped. `BATADV_IF_DEFAULT` is NULL
-and is a real ifinfo key, not an error. Throughput for that key is the
-`u32` path metric written from OGMv2.
-
-**Step 5.3.** The helper gets two `batadv_neigh_ifinfo` objects,
-compares `bat_v.throughput`, and puts both references. No allocation and
-no locks of its own.
-
-**Step 5.4.** Reachable from the mesh transmit path when a user sets the
-routing algorithm to `BATMAN_V` and enables bonding. The default
-algorithm is `BATMAN_IV` (`bat_algo.c`) and bonding is initialized to 0
-(`mesh-interface.c`). `CONFIG_BATMAN_ADV_BATMAN_V` defaults to y but is
-described in Kconfig as experimental and not compatible with IV. An
-unprivileged process cannot enable this by itself. It requires the
-ability to configure the mesh interface.
-
-**Step 5.5.** The IV callback already uses candidate-versus-reference
-order. No other V site has this inverted threshold.
-
-## Phase 6: This tree
-
-**Step 6.1.** `git describe HEAD` is `v7.3.6` (`VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`). `net/batman-adv/bat_v.c` still has the
-old comparison:
-
-```543:546:net/batman-adv/bat_v.c
-        threshold = ifinfo1->bat_v.throughput / 4;
-        threshold = ifinfo1->bat_v.throughput - threshold;
-
-        ret = ifinfo2->bat_v.throughput > threshold;
-```
-
-The bug has been in this lineage since the 2016 introduction of the V
-neighbor API.
-
-**Step 6.2.** The pre-image text matches this file, including the
-kernel-doc sentence being replaced. Expected to apply cleanly. Line
-numbers differ slightly from the patch context, but the function body
-matches.
-
-**Step 6.3.** `git log --grep` on `net/batman-adv/` shows no earlier fix
-of this comparison.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Networking, batman-adv mesh routing. Criticality is
-important for mesh users and peripheral for everyone else. It is not in
-`drivers/staging`.
-
-**Step 7.2.** The subsystem is actively maintained. The file's recent
-commits are mostly maintenance, while the broken comparison has been
-stable since 2016.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Config-specific: `CONFIG_BATMAN_ADV` plus `BATMAN_V`
-selected as the routing algorithm, plus bonding enabled, plus more than
-one candidate neighbor. Defaults do not hit it.
-
-**Step 8.2.** Trigger is ordinary locally originated traffic once those
-settings are on. It is not a rare race. It is not reachable by an
-unprivileged user who cannot configure the mesh.
-
-**Step 8.3.** Failure mode is wrong next hop. A share of that node's own
-traffic is sent over neighbors that can be far below the selected
-router, including very low throughput. That is severe throughput loss
-and practical packet loss on those flows. It is not an oops, deadlock,
-memory corruption, or privilege boundary. Severity is high for users of
-the feature and none for the default configuration.
-
-**Step 8.4.** Benefit is restoring the bonding rule that already exists
-for B.A.T.M.A.N. IV: only similar or better links are used. Risk is very
-low: four arithmetic lines, no new state, no effect when bonding is off.
-The behavior change is the fix.
-
-## Phase 9: Synthesis
-
-**For:** The comparison is inverted relative to its only caller, the
-ops-table comment, and the IV implementation. It has been wrong since
-the feature was added and is still wrong in v7.3.6. When bonding is on,
-candidates with arbitrarily low throughput are accepted and much better
-ones can be rejected. The fix is tiny, obviously correct, maintainer-
-authored, and carried in the maintainer's pull. It needs no other patch.
-The project changelog lists it as a bug fix. The missing `Fixes:` tag is
-because the series was sent to net-next, which the author said does not
-allow that tag.
-
-**Against:** Bonding defaults off, the default algorithm is still IV,
-and Kconfig calls V experimental. The report is from a review bot, not a
-user, and the bug sat unnoticed since 2016. The cover letter calls the
-batch a cleanup pull. It does not fix a crash, hang, or memory-safety
-bug.
-
-**Unresolved:** lore.kernel.org could not be fetched directly (Anubis).
-No separate stable-list discussion was found. No human reproduction
-report was found. The openwall copy of the patch and Sven's reply were
-fetched.
-
-**Stable rules:**
-1. Obviously correct and tested? PASS. The arithmetic matches the caller
-   and the IV callback. No separate `Tested-by`. The maintainer
-   submitted it.
-2. Fixes a real bug that affects users? PASS. Bonding on V selects bad
-   next hops for locally originated traffic.
-3. Important? PASS as an "oh, that's not good" misroute of user traffic
-   onto arbitrarily poor links. It is not an oops or a security bug.
-4. Small and contained? PASS. One function, about ten lines with
-   context.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. The buggy code is present and the pre-
-   image matches.
-
-**Exception category:** None. This is a normal bug fix.
-
-The users who turn bonding on are the ones this path exists for, and for
-them the feature currently does the opposite of what it is specified to
-do. The patch does not change any other configuration.
-
-Verification:
-- [Phase 1] Parsed the candidate message: fix subject, `Reported-by:
-  Sashiko`, `Signed-off-by: Sven Eckelmann`. No `Fixes:` or `Cc:
-  stable`.
-- [Phase 2] Diff is four comparison lines plus kernel-doc in
-  `batadv_v_neigh_is_sob()`. Confirmed against the local function body.
-- [Phase 2] Caller in `routing.c` passes `(cand_router,
-  cand->if_outgoing, router, recv_if)`. `types.h` defines neigh1 as the
-  one that should be similar or better. IV uses that order
-  (`bat_iv_ogm.c`).
-- [Phase 3] `git blame`: comparison from `9786906022eba3` (2016). `git
-  merge-base --is-ancestor` confirms it is in HEAD. `git show` of that
-  commit shows the same inverted threshold.
-- [Phase 3] `git log --grep` on `net/batman-adv/` found no prior operand
-  fix. Author is a listed batman-adv maintainer.
-- [Phase 4] Openwall patch 03/15 matches this diff. Patch 04 is comment-
-  only. Sven declined `Fixes:` because the target was net-next, and did
-  not dispute the bug. lore fetch blocked by Anubis. `b4 dig` not run
-  because the commit is not in this tree.
-- [Phase 5] `is_similar_or_better` is only called from
-  `batadv_find_router()`, and only when `bonding` is set and `recv_if`
-  is NULL. Bonding default is 0. Default algorithm string is
-  `BATMAN_IV`.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Lines 543–546 of
-  `net/batman-adv/bat_v.c` still contain the buggy comparison. No
-  conflicting fix in this file's history.
-- [Phase 8] Failure mode is selection of arbitrarily low-throughput
-  bonding candidates for locally originated mesh traffic. Not a crash.
-- UNVERIFIED: No human bug report or runtime test log was found. No
-  stable-list thread was retrieved.
+The fix closes a real out-of-bounds read in the regulatory-database
+parser, the same class of hole as the valid_rule() fix this tree already
+carries. It is two lines, obviously correct, and applies cleanly.
 
 **YES**
 
- net/batman-adv/bat_v.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ net/wireless/reg.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/net/batman-adv/bat_v.c b/net/batman-adv/bat_v.c
-index 0c27447cf6889..2d3045733db1d 100644
---- a/net/batman-adv/bat_v.c
-+++ b/net/batman-adv/bat_v.c
-@@ -519,8 +519,8 @@ static int batadv_v_neigh_cmp(struct batadv_neigh_node *neigh1,
-  * @neigh2: second neighbour to compare
-  * @if_outgoing2: outgoing interface to use for @neigh2
-  *
-- * Return: true if the throughput of @neigh2 is at least 3/4 of the
-- *  @neigh1 throughput
-+ * Return: true if the throughput of @neigh1 is at least 3/4 of the
-+ *  @neigh2 throughput
-  */
- static bool batadv_v_neigh_is_sob(struct batadv_neigh_node *neigh1,
- 				  struct batadv_hard_iface *if_outgoing1,
-@@ -540,10 +540,10 @@ static bool batadv_v_neigh_is_sob(struct batadv_neigh_node *neigh1,
- 	if (!ifinfo2)
- 		goto err_ifinfo2;
+diff --git a/net/wireless/reg.c b/net/wireless/reg.c
+index bd83743fb35d0..903e88297ce25 100644
+--- a/net/wireless/reg.c
++++ b/net/wireless/reg.c
+@@ -823,13 +823,13 @@ static bool valid_regdb(const u8 *data, unsigned int size)
+ 	country = &hdr->country[0];
+ 	while ((u8 *)(country + 1) <= data + size) {
+ 		if (!country->coll_ptr)
+-			break;
++			return true;
+ 		if (!valid_country(data, size, country))
+ 			return false;
+ 		country++;
+ 	}
  
--	threshold = ifinfo1->bat_v.throughput / 4;
--	threshold = ifinfo1->bat_v.throughput - threshold;
-+	threshold = ifinfo2->bat_v.throughput / 4;
-+	threshold = ifinfo2->bat_v.throughput - threshold;
+-	return true;
++	return false;
+ }
  
--	ret = ifinfo2->bat_v.throughput > threshold;
-+	ret = ifinfo1->bat_v.throughput > threshold;
- 
- 	batadv_neigh_ifinfo_put(ifinfo2);
- err_ifinfo2:
+ static void set_wmm_rule(const struct fwdb_header *db,
 -- 
 2.53.0
 
