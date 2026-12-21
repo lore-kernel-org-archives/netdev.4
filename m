@@ -1,102 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797825008;
-	b=ANc9tHicQP/V0CSV5Llj3j8vKYC4+e5iV7NqydppT7QG7nYgmbxl4vIS8UqFCz6S0A9w
-	 7DSLI4+M+V+zSuSbnXIOpeGV8QNzcEweyUJ2Q+y1I3u7YpBjXQWQa9TqDJ7RZgf7cSyN2
-	 sSb5MSJdpvZh/WjPR+VljV7GJv2tRheTq7SO8wbCe5L/Gt8LBkNSBldyrKMC3cM8PtlLE
-	 +ig9CLFXqZsrlmTvMMNJ5risSZ/mda8Xr+1a/PWhIiytRRORJaAA9lXPW22zAI9G045/N
-	 OEfgS2Fn7DDFtRB52NBbNNiZ+00n/dcKYO/uK0uc/kRAQSqB1S+pfsVcREhwTiLFIrA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797825008;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=KGUsL9IJBj8VMEkmAVNQ3VdvR3JxLVvFrayMYk1INfA=;
-	b=i7f52oLNfYMDcL3upqsm7NB8US0VlE7JZrEUjELwNrmP02qx0CYDJCXMXj/v7t5jExDQ
-	 szUHCSmIOtbFwYcapEUzcJdqkcRDinING8M64BDh94t5/eatI9eo9xr6Wn1qSIxuJJ2uh
-	 H0GB3wrZvPUXAPKjOzwjGXhGJspbHl666hON6nCLKAO2vNyYthdI52k1S3PDhsGGoA8rp
-	 DEcX/hY3WvEcTEqFcGPgmuePM4LLDCdX9iVQl9KlcmBrrtG/vO8E5ldJS8qLQmvvz8Kv3
-	 O0putFqayNmjOYauFQt7lsuqrYPDXXlI/s0tIufpWtl2v/L5CaSOjm1oWbkrARHw6bw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dUK9wIKR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.41
-Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797826464;
+	b=JJaKaiIYxhn2PsGTzUkskDQxxfQaAqGa5hv0Tw10QUmfbkrxA1C8cyBYoSsdLYtyIZui
+	 P4RiNEcluwQDDtey6Xj/xNE3mgtJNvnZ/Jdszui2v2ek57DfjGbcGBJlErvUPldM5ABN8
+	 Cqa2KVqIpoAUworS2hQGH5qkZwRAF+dxieEW08q/Dn80svtmlrv3LFnzbk+ZsSqP6zgAq
+	 PQIrYUX5BBKBxuGN+ZiyeNtHvZT5CswmOK4/iVBH/nawRp95ENgXMnR9aZt9OLiaM+qde
+	 elNSf8OETlSRiMp9meDiDt74I+KhMYVRuVH9gNdTnChTfl13zC3+hlgS+eg03YPJd6Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797826464;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=mZdTsBFqmgsX/ut3RKozhjyGPuV+KWnqouIH1UhLAYs=;
+	b=dhUE7mYoPB4j8XJWmh20OQxaDboBjVvn4S/rLeoAv1FQgAHb2np8zuTCPDm5KFoWiUl0
+	 xVWs68vwbRpc08JggC+0gGYCnFf1Pj/r4stEoV1bzxVnM2cC9sdkEW8COiwoasvYpnbM/
+	 8wj/H/BgRTwjMxpAntholw/8qlmTSwq5MmCoeXKJ6p3mf7feX2KQxQgLoBZpFqcFFEvGd
+	 3ZmG9VO/hyztD0vkikGLY8P697jdClnR1cLfFfhHoQJ6hNiS+wRGUkLrr6u9bzwy/MeeU
+	 kpyeNL9zQP5a+HpXQHGtBChBLdQgNBl7NDJwLB7cUmcPKFUEiX3NSHpZA2+G9C1lI9g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ApbsmSxo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40624606A332
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 03:50:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40624606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6CBF606A31A
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 04:14:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dUK9wIKR
-Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-720bbdbdbd2so1515261eaf.0
-        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 19:50:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797825007; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Rnnv0rsfCj0u8PVC/5UNmUZNW/V1Ih6oI/Z1J5xG5S3+blkjJUEx++CyodHyWc10qX
-         Otjj+6pLhRbhuEXyWO7Aba9Q1jOUNeHlTNSC+/ZcBxG7OlgDGkn+7cAdquzCd6r+j2hZ
-         bS6QqFxkKb7EsgNgY++piei85F35JqFYZIxVj4offfNAQdrvFzpHzQ0oF4XupxN2Inqm
-         7bCTPXDu5sjYnsVdmuAi5GCuhZFYYDdFyrx/M+VZL/Yr297N8YrKmo4wc/ici4ZKBYOb
-         RJr4gY1Bw8PsdQNHifV0LGN2C3EWqwCw6OQ96rqmN1FZqomRUa2j/WPKNdngoyXbabDM
-         vd2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=KGUsL9IJBj8VMEkmAVNQ3VdvR3JxLVvFrayMYk1INfA=;
-        fh=h81KlAKOB9T7UKhXnl6g+s+4yCkI0sAV5yrIVBN5LZc=;
-        b=oOTeVQo0Z95AdoYKHcV7/6n/BVPYtq2b8Tn4ylC9W1TGgD8l2qrgBLvWmiAmPnIQX0
-         EdXdJ2MF3Z0vVSFH412KP3z6Uf6TunnIAEd0SrJr10/Z/IKRFj4Ddx+2pzSLB2pZluUI
-         /ZAhYdghLetQIvk5V2nfH1lMpeM2u+qmm1MMjO5cApn8GJv8K+4TGYpKnAQk7rYai46C
-         vhTctoZK4spoCFg6vR6RkO1LIDJBYxxzzEHGPjDD05aSdAOtYibxmHdL0ZNHp0vYFM0u
-         Hx2kahZbGpBjN5GEuq3y/6gsKhlw7BOCm3SveZGF7U0YpAU+aNlJ8UjO7vxVWgjjLyba
-         xJiw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797825007; x=1798429807; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KGUsL9IJBj8VMEkmAVNQ3VdvR3JxLVvFrayMYk1INfA=;
-        b=dUK9wIKRNwoLvsj8L/+ZXYniaEIokiyLmAdeiZvKOx+HiJSKynFXGjiCWjRFAmOc+F
-         ErhNisqUdGeKZyQdn1ZqL89xNrSTftSJBeyjVdcvWgRs4wDJ2g6PEBX9Uubm4X9Y1Nnc
-         p2qST7+GKz/LgKgJTKKSiYEo3xzlcDYwS7gi//Jgpo/HZguGDztgKH+c4aIkveiW3S/D
-         DvEm9fmU6GyVIZMMQTLYziPMX3xq/XkcPYPaXgi2IbZwdQdeT9E9vUAP1fHAWWiOgDlJ
-         3qChyDKESt6xy8QifbYEFKH628N51oNj0I+XOPIH3pB4EbI2Ihjqr7eF4pkY7gSfA6Sb
-         wdSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797825007; x=1798429807;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KGUsL9IJBj8VMEkmAVNQ3VdvR3JxLVvFrayMYk1INfA=;
-        b=yHAUNWjiMiO6uxSI1Fx8ZO70TsNY2H6f9iuc/PiDN3oMYdp7La4eVpng4scljhSmMc
-         zbUy0eQjdsIO2435pADQWpYxVT83nYV4C84EVOTLyKB9ieaxGBarQW/+rCFfW7sx4wPc
-         PpJN9Q+Jk0ZyqBVykQEJXVEJpv+MuaG70fb+JJs1eow8eBzCsyJKjkjB2yTETFlsEt6M
-         rfFJAMWC0QsHU9uh8AJK1M+ESG/bx9qsaq0vPeq8jugFuwJPR4gBj3vEkewfkhcmf31o
-         NaYEkQyvlBfR91Q93JP6GWPC1db62XSRejf7B0OOcIY9FMppUVQzCN/JZUGXNKeSaHEr
-         ywqA==
-X-Forwarded-Encrypted: i=1; AL+hErF2U1OJ6Xnj0P+ZMVFQ41MCV3ODmuD4EsAo8aZPmEOlqQd0TOZvCLyt9HwhZ6DYmciek1NphQk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEM/BYhm0sO25LyDnGWlRnZwngrVQZzUOs8nUEq4Y3f+M5GparQ
-	5fvRkq+Fft/LHld/LnburbdKYqmOS/XQhTiEeNkMJi97W/XbBp98FzBSwsKjMSwtHPLeCKHpJk1
-	oVHljpnOlWMXv4CZ5pRpIg93RTG5EfgM=
-X-Gm-Gg: AZFdTZfDjCG5UoLz0UPrT8C5GsF7VSV22zHvP/oqj/Des0QSJ9LFMRCi8sNzWx8yxPW
-	KJcIOssK3VI71yuyJEhBWpcYzB2bChdPbOd4DYR+XLTxWnyq0D8qkdwOgp9h9jkDy6o3IC99Fdy
-	Rv6XK97V6rPoOU6Bg8ujDFS7zVq1qbKX1sFkkIU+ts6aRJZBg1NYT1eBBR3Z9FmVGhJenK63qIV
-	yp89VPGnL23CPR+gQM/bDlhfdO1K+BxMZHVNnld4Fv5Dor9pUbI/vVEmMus8cCFixHhT5q36o9N
-	4ZtQ2KPvCWV5vOeGTFgg57KasdF3o2Mdj9RYtQTstN/pqjak45bI/obMesGqqvdLTZMTytqJf+2
-	o/fYyUvKo6Xj0Hm29Q9f+YanfcIXvo5Nv+3O1+VBtIB8gLywfcMdVfqJx2oso0bJcN8Z/LWnazj
-	mWf7dsbZp1wIyQgYC5GYFapWzZM9oA0mF3vf8FNrmi3hleNR5R/CD37AvOXoZPx92SXQ7j0w0bV
-	qRdJJ8b7BcSJTxRumWuxQ==
-X-Received: by 2002:a05:6820:7142:b0:6c0:7620:fccf with SMTP id
- 006d021491bc7-72ee85cd459mr3523564eaf.57.1797825007061; Sun, 20 Dec 2026
- 19:50:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ApbsmSxo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BED7E1F000D9;
+	Mon, 21 Dec 2026 04:14:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797826464;
+	bh=mZdTsBFqmgsX/ut3RKozhjyGPuV+KWnqouIH1UhLAYs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ApbsmSxomB9Br0yHAsXdbv6xylb3CngQEnc8pefj47aEozoAeN2bNTD3t+dVk1W8Z
+	 KeDQHDQLMRgbPZVFyALpXj5AOLhilGdqMU+hJEgYoJEFXa9ZlIHC9yNf1VB3mQOtQr
+	 lhOvRKqI/JSlo0EvDM9DHo3f79wHMSmApPJoMlZV1bjq8mynAWMzuV4DMk6rza33Gt
+	 D3uGT0b5O+CCmvXlPTG1A7VG/ApTEF6nDiiYVwvOeNMP1QfSUKy1NraxYtfUlVuIX7
+	 ihSxMQxQ55D8fS0LEnOXINyMiKIk/yEtVy/7cI/mR7/DTlwwTQXE9z70AxW7rTARwy
+	 +viqWMAjOYjOg==
+Subject: Re: [PATCH net-next] net: pse-pd: report searching for a PI that
+ waits for a PD
+From: netdev-bot+sashiko@kernel.org
+To: piotr@kubik.pl
+Cc: netdev@vger.kernel.org, o.rempel@pengutronix.de, kory.maincent@bootlin.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, daniel@makrotopia.org
+Date: Mon, 21 Dec 2026 04:14:23 +0000
+Message-ID: <179782646332.3147.12397418360917550152@kernel.org>
+In-Reply-To: <20261218161229.3766387-1-piotr@kubik.pl>
+References: <20261218161229.3766387-1-piotr@kubik.pl>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,122 +63,176 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218021645.7963-1-kerneljasonxing@gmail.com>
- <20261218021645.7963-6-kerneljasonxing@gmail.com> <5d0bfb45-b55f-4bc0-a2c2-85332f471abd@redhat.com>
-In-Reply-To: <5d0bfb45-b55f-4bc0-a2c2-85332f471abd@redhat.com>
-From: Jason Xing <kerneljasonxing@gmail.com>
-Date: Mon, 21 Dec 2026 11:49:30 +0800
-X-Gm-Features: Aa3M54rg-CS8UA5KyOYTEwAk1oQ-CTZ4aBuAYk_8jFzF1f9PtH9qI5W1qSBZMXU
-Message-ID: <CAL+tcoA96_yRYcEg5wkBwawESRos1MeP7H3sHw=38DXOkG5ffw@mail.gmail.com>
-Subject: Re: [PATCH net-next v3 5/8] xsk: group the Rx read-mostly members of xsk_buff_pool
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: willemb@google.com, magnus.karlsson@intel.com, 
-	maciej.fijalkowski@intel.com, sdf@fomichev.me, bjorn@kernel.org, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, horms@kernel.org, 
-	netdev@vger.kernel.org, bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 20, 2026 at 5:31=E2=80=AFPM Paolo Abeni <pabeni@redhat.com> wro=
-te:
->
-> On 12/18/26 03:16, Jason Xing wrote:
-> > Collect the members that only the Rx path reads into a xsk_pool_read_rx
-> > group:
-> >
-> >    - fq, heads, chunk_mask and chunk_shift are read by xp_alloc() and
-> >      xp_alloc_batch() for every buffer handed to the driver, chunk_mask
-> >      through xp_aligned_extract_addr(),
-> >    - headroom is read by the same allocation path, by xp_get_handle()
-> >      for every received buffer and by __xsk_pool_get_rx_frame_size()
-> >      in xsk_rcv_check(),
-> >    - frame_len is read by xp_dma_sync_for_cpu() and
-> >      xp_dma_sync_for_device().
-> >
-> > All of them are set up by xp_create_and_assign_umem() or
-> > xp_assign_dev() on bind and never written afterwards.
-> >
-> > Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
-> > Acked-by: Magnus Karlsson <magnus.karlsson@intel.com>
-> > Reviewed-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
-> > ---
-> >   include/net/xsk_buff_pool.h | 17 +++++++++++------
-> >   net/xdp/xsk.c               |  9 +++++++++
-> >   2 files changed, 20 insertions(+), 6 deletions(-)
-> >
-> > diff --git a/include/net/xsk_buff_pool.h b/include/net/xsk_buff_pool.h
-> > index 0c8a5b9eb89f..2d1b39203932 100644
-> > --- a/include/net/xsk_buff_pool.h
-> > +++ b/include/net/xsk_buff_pool.h
-> > @@ -82,18 +82,23 @@ struct xsk_buff_pool {
-> >       struct list_head xsk_tx_list;
-> >       __cacheline_group_end(xsk_pool_read_tx);
-> >
-> > +     /* RX read-mostly hotpath cache lines */
-> > +     __cacheline_group_begin(xsk_pool_read_rx);
-> >       struct xsk_queue *fq;
-> > -     /* Protects generic receive in shared and non-shared umem mode. *=
-/
-> > -     spinlock_t rx_lock;
-> > -     struct list_head free_list;
-> > -     struct list_head xskb_list;
-> >       struct xdp_buff_xsk *heads;
-> >       u64 chunk_mask;
-> > -     u32 free_list_cnt;
-> > -     u32 free_heads_cnt;
-> >       u32 headroom;
-> >       u32 chunk_shift;
-> >       u32 frame_len;
-> > +     __cacheline_group_end(xsk_pool_read_rx);
->
-> Since xsk_pool_read_rx and xsk_pool_read_tx are not aligned, the more
-> efficient layout should be:
->
-> __cacheline_group_begin_aligned(xsk_pool_read_rx)
-> __cacheline_group_begin(xsk_pool_read_rxtx)
-> __cacheline_group_begin(xsk_pool_read_tx)
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Thanks. Your suggestion is very spot-on. I missed this key methodology befo=
-re.
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
-But I'm going to slightly adjust the order (tx - txrx - rx) like this :
-        /* --- cacheline 2 boundary (128 bytes) --- */
-        /* xsk_pool_read_tx: 128..170 (42 bytes) */
-        struct xsk_queue *         cq;                   /*   128     8 */
-        struct xdp_desc *          tx_descs;             /*   136     8 */
-        struct list_head           xsk_tx_list;          /*   144    16 */
-        u32                        tx_descs_nentries;    /*   160     4 */
-        u32                        xdp_zc_max_segs;      /*   164     4 */
-        u8                         tx_metadata_len;      /*   168     1 */
-        bool                       tx_sw_csum;           /*   169     1 */
-        /* xsk_pool_read_txrx: 170..216 (46 bytes, crosses CL2/CL3) */
-        bool                       unaligned;            /*   170     1 */
-        bool                       uses_need_wakeup;     /*   171     1 */
-        u32                        chunk_size;           /*   172     4 */
-        void *                     addrs;                /*   176     8 */
-        u64                        addrs_cnt;            /*   184     8 */
-        /* --- cacheline 3 boundary (192 bytes) --- */
-        struct device *            dev;                  /*   192     8 */
-        dma_addr_t *               dma_pages;            /*   200     8 */
-        struct xdp_umem *          umem;                 /*   208     8 */
-        /* xsk_pool_read_rx: 216..252 (36 bytes) */
-        struct xsk_queue *         fq;                   /*   216     8 */
-        struct xdp_buff_xsk *      heads;                /*   224     8 */
-        u64                        chunk_mask;           /*   232     8 */
-        u32                        headroom;             /*   240     4 */
-        u32                        chunk_shift;          /*   244     4 */
-        u32                        frame_len;            /*   248     4 */
-        /* XXX 4 bytes hole, try to pack */
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
->
-> Also it could be possibly useful to add an xsk_buff_pool file under
-> Documentation/networking/net_cachelines/, possibly LLMs could more
-> easily/strongly validated the assumptions.
+- [Medium] On tps23881, the new rewrite in pse_ethtool_get_status() also
+  reports a port that the chip has shut down after a fault as…
+- [Low] The comment above the new override is narrower than the condition
+  it explains.
+- [Low] The commit message treats the old "disabled" report as wrong
+  under IEEE 802.3-2022 30.9.1.1.5, so the patch is a correctness fix to…
+- [Low] In this tree, the only driver whose reported status changes with
+  this patch is tps23881, and the author says it was not tested.
 
-Sure, will add this as a separate patch in the series.
+--
 
-Thanks,
-Jason
+net: pse-pd: report searching for a PI that waits for a PD
 
->
-> /P
+Under software power control, the PSE core powers an admin enabled PI
+only after its PD is classified. Until then the driver reports the PI as
+disabled. This patch makes pse_ethtool_get_status() change a
+driver-reported DISABLED c33 power status to SEARCHING when the PI is
+admin enabled under software power control.
+
+> IEEE 802.3-2022 30.9.1.1.5 reports "disabled" only for a PI that is
+> administratively disabled; an enabled PI that waits for a PD is
+> "searching".
+
+[Severity: Low]
+This calls the old "disabled" value in ETHTOOL_MSG_PSE_GET replies wrong
+per the standard. Should the patch carry a Fixes: tag, or say whether it
+targets net or net-next?
+
+The software power control model hides the admin state from the driver.
+That model is pse_pw_d_is_sw_pw_control() plus the software control path
+in pse_pi_enable(). It came in with commit ffef61d6d27374 ("net: pse-pd:
+Add support for budget evaluation strategies").
+
+tps23881_pi_get_pw_status() has always returned DISABLED for any port that
+is not delivering power, so picking the Fixes target may take some care.
+
+If this is meant as a net-next behaviour change that is not intended for
+stable, could the commit message say so?
+
+> Tested on an SDG-9000 board (MediaTek MT7988A, two Si3474 with the
+> interrupt support posted for net-next) with Linux 6.18: [ ... ]
+> Not tested on other than si3474 drivers.
+
+[Severity: Low]
+In this tree, is tps23881 the only driver whose reported status changes
+with this patch?
+
+tps23881_i2c_probe() sets:
+
+	priv->pcdev.supp_budget_eval_strategies = PSE_BUDGET_EVAL_STRAT_STATIC;
+
+so pse_pw_d_is_sw_pw_control() is always true for its PIs.
+
+The in-tree si3474 driver has no IRQ support and does not set
+supp_budget_eval_strategies. Its power domains therefore fall back to
+PSE_BUDGET_EVAL_STRAT_DISABLED with pcdev->irq == 0, so this check in
+pse_pw_d_is_sw_pw_control() never passes:
+
+	if (pw_d->budget_eval_strategy == PSE_BUDGET_EVAL_STRAT_DISABLED &&
+	    pcdev->ops->pi_enable && pcdev->irq)
+		return true;
+
+pd692x0 and realtek-pse-mcu use the DYNAMIC strategy, so they are not
+affected either.
+
+The tested si3474 setup depends on out-of-tree IRQ patches. The one
+in-tree configuration that does change behaviour was not exercised.
+
+tps23881_pi_disable() re-arms detection and classification through
+TPS23881_REG_DET_CLA_EN, so "searching" is probably correct there in the
+normal case.
+
+Could the commit message name tps23881 as the affected driver, and could
+the patch be tested on it?
+
+> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
+> index ae31175921a07..d7cf4de5df8bd 100644
+> --- a/drivers/net/pse-pd/pse_core.c
+> +++ b/drivers/net/pse-pd/pse_core.c
+> @@ -1745,6 +1745,15 @@ int pse_ethtool_get_status(struct pse_control *psec,
+>  	status->podl_pw_status = pw_status.podl_pw_status;
+>  	status->c33_pw_status = pw_status.c33_pw_status;
+>  
+> +	/* Under software power control, an admin enabled PI keeps its power
+> +	 * off until a PD is classified, so the driver cannot tell it from a
+> +	 * PI that is admin disabled.
+> +	 */
+
+[Severity: Low]
+This isn't a bug, but the comment covers less than the condition below
+it. The condition does not check pi->isr_pd_detected. So it also changes
+DISABLED to SEARCHING for PIs whose PD is detected and classified but
+which have no power for other reasons.
+
+pse_pi_enable() sets admin_state_enabled = 1 even when
+_pse_pi_delivery_power_sw_pw_ctrl() returns -ERANGE because the budget
+was denied.
+
+pse_set_config_isr() sets isr_pd_detected = true and treats -ERANGE as
+success. Other delivery errors also leave the PI admin enabled with no
+power.
+
+pse_disable_pi_pol() removes power when it evicts a PI for being over
+budget, but it leaves admin_state_enabled and isr_pd_detected set.
+
+The core already tracks that "PD present, power pending" state separately
+in pse_pi_is_admin_enable_pending().
+
+The uAPI kernel-doc defines ETHTOOL_C33_PSE_PW_D_STATUS_SEARCHING as
+"a state other than those listed", so SEARCHING is a reasonable value for
+these cases. Adding a !isr_pd_detected check would bring DISABLED back for
+PIs whose budget was denied.
+
+Could the comment be updated to cover these cases too?
+
+> +	if (pi->pw_d && pse_pw_d_is_sw_pw_control(pcdev, pi->pw_d) &&
+> +	    pi->admin_state_enabled &&
+> +	    status->c33_pw_status == ETHTOOL_C33_PSE_PW_D_STATUS_DISABLED)
+> +		status->c33_pw_status = ETHTOOL_C33_PSE_PW_D_STATUS_SEARCHING;
+
+[Severity: Medium]
+Can this report "searching" for a tps23881 port that the chip has shut
+down after a fault?
+
+The change depends only on the software admin_state_enabled flag and on
+the driver returning DISABLED. tps23881_pi_get_pw_status() reads only the
+power-good bits in TPS23881_REG_PW_STATUS. It returns DISABLED for any
+port that is not delivering power, including ports the chip turned off
+itself.
+
+On a thermal shutdown, tps23881_irq_event_over_temp() only raises a
+notification for every port:
+
+drivers/net/pse-pd/tps23881.c:tps23881_irq_event_over_temp() {
+    ...
+	if (reg_val & TPS23881_REG_TSD) {
+		for (i = 0; i < TPS23881_MAX_CHANS; i++) {
+			...
+			notifs[i] |= ETHTOOL_PSE_EVENT_OVER_TEMP;
+    ...
+}
+
+The core forwards that through pse_to_regulator_notifs(). However,
+pse_set_config_isr() only acts on ETHTOOL_C33_PSE_EVENT_CLASSIFICATION
+and ETHTOOL_C33_PSE_EVENT_DISCONNECTION. admin_state_enabled stays set
+and no fault state is recorded. After a TSD, every admin enabled port
+would then be reported as searching.
+
+The TI TPS2388x documentation describes TSD putting the channels into OFF
+mode. If that is what happens, detection is not running at all. IEEE
+802.3 30.9.1.1.5 would report that as otherFault, not searching.
+
+tps23881 has no pi_get_ext_state callback, so nothing else in the reply
+shows the fault.
+
+Before this patch, ports that really were searching were also reported as
+DISABLED, so no information is lost. The concern is that the core now
+reports "searching" with no hardware evidence that detection is running.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218161229.3766387-1-piotr%40kubik.pl
