@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873288;
-	b=VeLyN6CjQn04aCulb3QCvOXxBEeCpaS4r99++ZL5vf1W6Pp0HWEU6IrA3VZGo91SyehM
-	 USwSsKbSeUecWkjtAc21Is1LCG78h2ZJFU6g48tIIhXD0WaW2qM4N/7D2cpj5JZq2/H/O
-	 7LXblzAB+oiL5Mq3NJOeIbmGtO7l8+gWjsA5OOVI2e9xfO/GNBht4mt0QF7ZaUGg3GSNp
-	 okq4Y5i15/MhiNH50CWPkBM0LayWF2T6W33hXp5do+RbQ3uKzxj6xmXpUCb1Wb8HOOF9R
-	 jzl+lvknTjnieC8BOg0Ko+ODBg7Ny7/+3LClMEGTP/F6o2xtS486W+IO6XZxtP9zKvg==
+	t=1797873306;
+	b=XnMytNJsroQeAWs4Uv8hCmmD2BOMjnQiAeyMMpG4nM20DX2uAsLuj+yWAinQ2McLTfAR
+	 P3/qR+avMvUClR5rp5skaaUB/Ncq9at4vKPZbxb/U2E+JTm9EyV8XrFhmDdOMbcyWqd86
+	 vOcCDjJEZ5pjIV5IBicPHDXpEDXM10T/wkR/Ifp5x++bw3npeajx3ouoKR0n0xF266gtK
+	 pcndJa1p3+d1+gpNtoXFYwH9qOQfvSLxY67YU2kFVf0qDrK0CskH9x2vB+lt8TiC3sv3B
+	 SVwHALHcyXjgR5bfAEI0T2R57uiUBbOpQo1ravW1GHDSyxQMd3YONaSNQJHkqO6cAiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873306;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=l6dPe3RR6aDrU3hBos/XJ38C10DiKCqtOkSjruRb8jk=;
-	b=by178ttUNDN1tx9d0YdiVmgpDEf28+0N8z7x94v0fgud7xkFP1ID/XuTobgCi9S+axtF
-	 wG1LKd0HMmK7oV/5o3YCFJDh3rY2EhxaYqarTFcXY+KpQZdXLT6j6JMQvZDI81+JSwuJ7
-	 AbfJG3khG2lT278Y2VsMFA4yTbAzq/czEMFjxGn1MES7V1ceHYcXSF8ebHeheXmnWivsN
-	 cHuMPIfvGMbuiE1YyKYv0eJtNQnvSHVzkdXMJ5tQBEUnf/Sui+LKMNgAl10Jju8hJf+wx
-	 lH2NjpJdf4gu8jBsb+TJV0ukU4TLrdaICanSg4755SHQr5zo+ZQbOlODEMBzQS195Lw==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=tOvv5p8srwtjf4+RIJu3V0mT3fHTvEXCS8r0cXlr1sc=;
+	b=xcKwUTEGGGl0p4Q0ATPN0RjINWTdAu8v7hrzdYZNPpqQE08z+s9UC8XA7kfGLgBrMIw7
+	 YlLQZF95+7JHCHfN7rGstkJ5XdPr8DS0bP8L8G4uLHrHkKEZ/zNSngGmZ0QozIpX1HGDO
+	 nYHVPPtaNjpNssOTxRxCoJE+SvEcR72akuh9XsymaRDi9wviFclYiS9+pqJdNfLuuAPfE
+	 Y6kMRNW1w83MOOhUHWsZb7eG9rZB6LvGI45chW8kO0l6DVLh6rUSNaR2/PXwLjJxBsM9Q
+	 sjOvnQgG312MrGPLACb/xF0cW/4vy/nsVEIKu+8cpj1svX3N1+ltoPiishZ7VrNy9zA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDTFrVwT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QcmYwKz0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA5BB606A6AD;
-	Mon, 21 Dec 2026 17:14:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A54F606A686;
+	Mon, 21 Dec 2026 17:15:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDTFrVwT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12A761F00AEA;
-	Mon, 21 Dec 2026 17:14:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QcmYwKz0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FACE1F000DA;
+	Mon, 21 Dec 2026 17:15:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873288;
-	bh=l6dPe3RR6aDrU3hBos/XJ38C10DiKCqtOkSjruRb8jk=;
+	s=k20260515; t=1797873305;
+	bh=tOvv5p8srwtjf4+RIJu3V0mT3fHTvEXCS8r0cXlr1sc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bDTFrVwTR5il6lmTWkGhO7rFUV1GEZ1NDwRMpxmEsERdlKzaOgbSzK2VBx+z+36Wn
-	 JMU++VoMoMZz+cDhiDvQ94kAEIry2uhonVIhhc3bJcKnV+Yx8wMv2CM/nBK34TB+gd
-	 GzAMmd6nn9V8YC8E+X9l27+MfU8Dwi2DbaJLOgPJogzCTo5pxeGe8pXMopedUUsVnY
-	 yXBkYFrD2wcD7hvekf7NDSvR4l5Cj2rS/hjNuYjfO/AxD65UqSX3k2T6yEVualfku4
-	 pssdMs7rbwuHBloGqrY1i8DgI2Bk/ZksTCp7sUQyTOsNmlHFI8r9W+CIUHq8vdd4zK
-	 32uYnMflrrniA==
+	b=QcmYwKz052St1bikMxAeV0GwdAGWMNSg8vel1heeqZN12kYinmJaUyLOTJrdjZTg7
+	 jzi6jnBMGE1xb208ZwPzMyqe/HSCVUMdy9qA2CCMnB+YnX/mGJT/rcKxiuRVduS/QU
+	 euzNe8EMdXJ95qJAfwFdlHz3Wp8kQX5bX0q1Iisyi6BIaMocD+BW4OhoCzQp9rJ7vq
+	 h198ZlLlhWW+Z/9dog0FKO7tmIEQkOPqV+n54h4UI/uoV3ikiSp9CaZ4qHeKTNkAEx
+	 UINeyIgRvi4JDJHoBMErA2CzuCrutGoe3Of0cCeU1t0iAntVhv2u+2Zk7XBDhac4aw
+	 Q96AxFmiy8IYA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>,
-	Johannes Berg <johannes.berg@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
+	xiyou.wangcong@gmail.com,
+	jiri@resnulli.us,
+	shuah@kernel.org,
 	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: nl80211: defer AP beacon regulatory check to start_ap
-Date: Mon, 21 Dec 2026 11:49:24 -0500
-Message-ID: <20261221171316.1184659-49-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests: tc-testing: add duplicate action delete batch test
+Date: Mon, 21 Dec 2026 11:49:34 -0500
+Message-ID: <20261221171316.1184659-59-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,421 +70,201 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
 
-[ Upstream commit 4b7ad021a981c2e1c6b7b65ab8f03d24a7173042 ]
+[ Upstream commit 044ad3c90d9d2df2c5cb3325ae17b4e9603a311f ]
 
-Defer the cfg80211_reg_can_beacon_relax() check
-from __nl80211_set_channel() for AP and P2P-GO.
+tca_action_gd() takes one reference per nested TCA_ACT_TAB entry while
+tcf_action_delete() consumes two per slot, so three duplicate
+TCA_ACT_INDEX entries in one RTM_DELACTION free the action mid-walk and
+the next slot dereferences it.  Assert a duplicate batch is rejected and
+the action survives.
 
-At __nl80211_set_channel() stage AP type is not fully known
-before start_ap, so this early check incorrectly rejects valid
-VLP AP bring-up. start_ap has the required AP context and already
-performs the regulatory validation, so start checking after start_ap.
+Conditions to recreate the bug:
+  tc actions add action pass index 1
+  tc actions delete action gact index 1 action gact index 1 \
+                     action gact index 1
 
-This way, VLP APs can be brought up. Also handle the CSA scenario by
-running regulatory beaconing validation during channel switch and
-preserving/updating AP reg_power across CSA completion.
-
-Signed-off-by: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
-Reviewed-by: Johannes Berg <johannes.berg@intel.com>
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Link: https://patch.msgid.link/20260921224731.67fbc8a28a2c.I5633284cb4c82ffb4e4e32e6f2dcc9a71fd5b06a@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Link: https://patch.msgid.link/QDISC-K1TH.v1.r3.20261012134653-2@mojatatu.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: wifi: nl80211: defer AP beacon regulatory check to start_ap
-(upstream 4b7ad021a981c, v7.4-rc1)
+## Analysis: "selftests: tc-testing: add duplicate action delete batch
+test" (upstream 044ad3c90d9d), checked against the local v7.3.6 tree
 
-**Local tree:** v7.3.6 (`git describe HEAD`, Makefile 7.3.6). The commit
-is not in HEAD.
+### Phase 1: Commit message
+- **1.1 Subject:** `selftests: tc-testing:`. The verb is "add". It adds
+  a regression test for a duplicate-action RTM_DELACTION batch.
+- **1.2 Tags:** SoB from Jamal Hadi Salim (net/sched maintainer). SoB
+  from Jakub Kicinski (net maintainer). One Link: to patch.msgid.link.
+  There are no Fixes:, Reported-by: or Cc: stable tags, as expected for
+  a test patch.
+- **1.3 Body:** It describes the kernel bug. `tca_action_gd()` takes one
+  reference per TCA_ACT_TAB slot, but `tcf_action_delete()` drops two
+  per slot. Three duplicate indices therefore free the action mid-walk,
+  and the next slot uses it after free. The test checks that such a
+  batch is rejected and that the action survives.
+- **1.4 Hidden fix?** No. This is test-only. It is the regression test
+  for a UAF fix.
 
-### Phase 1: Commit message forensics
-- **1.1 Subject:** the subsystem is `wifi: nl80211`. The verb is
-  "defer". The stated intent is to move the AP/P2P-GO regulatory
-  beaconing check out of SET_CHANNEL so that valid VLP APs can start.
-- **1.2 Tags:**
-  - Author: Pagadala Yesu Anjaneyulu (Intel).
-  - Reviewed-by: Johannes Berg, the wireless maintainer.
-  - SoB: Miri Korenblit (iwlwifi maintainer) and Johannes Berg.
-  - Link: a patch.msgid.link URL.
-  - No Fixes:, no Reported-by:, no Cc: stable. The missing tags are
-    expected for this review and carry no weight.
-- **1.3 Body:** `__nl80211_set_channel()` checks regulatory without
-  knowing the AP's 6 GHz power type, so it "incorrectly rejects valid
-  VLP AP bring-up". The commit also fixes the CSA path and keeps the
-  AP's `reg_power` across CSA completion.
-- **1.4 Hidden fix?** This is an explicit functional bug fix. A feature
-  that exists in the tree (VLP AP permission) is rejected or broken on
-  three paths.
+### Phase 2: Diff
+- **2.1:** One JSON file, about 33 lines added. It appends test `8135`
+  to `tc-tests/actions/batch-delete.json`. No kernel code changes.
+- **2.2:** Setup adds `gact pass index 1`. The test deletes index 1
+  three times in one batch and expects exit 255. It then expects `index
+  1 ref 1 bind 0`.
+- **2.3:** This is a test for a refcount/UAF fix (category c/d) and does
+  not fix anything itself.
+- **2.4:** I traced the expected result against the in-tree fix:
+  - Slot 0 takes a reference.
+  - Slot 1 finds a duplicate, drops its own reference and returns
+    -EINVAL.
+  - `tcf_action_put_many()` then drops slot 0's reference.
+  - The refcount ends at 1, which matches the pattern.
 
-### Phase 2: Diff analysis
-- **2.1 Scope:** 4 files, +39/−12.
-  - `cfg80211.h`: two enum fields added to `wdev->links[].ap`.
-  - `ap.c`: the whole `ap` struct is memset on stop.
-  - `nl80211.c`: changes in `__nl80211_set_channel`, `nl80211_start_ap`,
-    `nl80211_set_beacon`, `nl80211_channel_switch` and
-    `cfg80211_ch_switch_notify`.
-  - `reg.c`: `reg_wdev_chan_valid` changed.
-  - The change is contained within cfg80211.
-- **2.2 Hunk by hunk:**
-  - **set_channel:**
-    - Before: an AP that has not started was checked with `reg_power`
-      UNSET. On a channel marked NO_IR but with ALLOW_6GHZ_VLP_AP, the
-      check fails and returns -EINVAL.
-    - After: an AP that has not started only records `preset_chandef`. A
-      running AP doing a width change is checked with its stored
-      `reg_power`.
-  - **start_ap and set_beacon:** after a successful driver call, the
-    computed `reg_power` is stored.
-  - **channel_switch:** checks with the power type taken from
-    `beacon_after` instead of UNSET, then stores it in `csa_reg_power`.
-  - **ch_switch_notify:** commits `csa_reg_power` into `reg_power`.
-  - **reg_wdev_chan_valid:**
-    - Before: a running VLP AP was rechecked without its power type, so
-      it failed, and `reg_leave_invalid_chans_wk()` →
-      `cfg80211_leave_locked()` tore it down.
-    - After: the stored `reg_power` is used.
-- **2.3 Bug category:** a logic/correctness bug in regulatory
-  validation. The power type that the VLP permission depends on was not
-  passed on three paths (set_channel, CSA, and the recheck after a
-  regulatory change).
-- **2.4 Fix quality:** `cfg80211_reg_check_beaconing()` (`chan.c`) uses
-  `reg_power` only to add `IEEE80211_CHAN_ALLOW_6GHZ_VLP_AP` as a
-  permitting flag. So when the power type is UNSET, the behaviour is the
-  same as the old `cfg80211_reg_can_beacon_relax()`.
-  - Mesh and IBSS CSA: `beacon_after` is zeroed (`memset(&params…)`),
-    and `cfg80211_get_6ghz_power_type(NULL, 0)` returns UNSET.
-  - The check removed for an AP that has not started still runs:
-    `nl80211_start_ap` already validates `params->chandef` (local line
-    7373) on every route, including the preset and
-    `nl80211_get_ap_channel`.
-  - No driver or mac80211 code reads `preset_chandef` (`git grep` was
-    empty).
-  - Regression risk is low.
+  There is no runtime risk.
 
 ### Phase 3: Git history
-- **3.1 Blame:** the set_channel and CSA checks come from 923b352f19d9
-  (2015) and 7b0a0e3c3a88 (2022). The bug itself appeared with
-  c1d8bd8d777d5 "add regulatory flag to allow VLP AP operation" (v6.11).
-  That commit added `reg_power` to the start_ap and set_beacon checks
-  but missed set_channel, CSA and `reg_wdev_chan_valid`. iwlwifi has set
-  the flag since a9056a3716c5f (v6.11). Both are in 7.3.
-- **3.2 Fixes:** none to follow.
-- **3.3 Series:** this is patch 1/2. Patch 2/2 (e01f1c70e47ec, which
-  rejects color changes that alter the power type) is hardening that
-  depends on this one, not the other way round, so this patch stands
-  alone.
-- **3.4 Author:** an Intel developer with several cfg80211 6 GHz power-
-  type commits.
-- **3.5 Dependencies:** none. Every helper it uses exists in 7.3:
-  `cfg80211_beaconing_check_config`, `cfg80211_get_6ghz_power_type` in
-  `core.h`, and the `permit_npca` context.
+- **3.1:** The bug comes from 16af6067392c ("implement reference counted
+  action release"). That commit is the Fixes: target of the kernel patch
+  and dates from v5.1, so it is in this tree.
+- **3.2:** The companion kernel fix f67b3ed1308d is already in 7.3.y as
+  d6c2174294977. The duplicate check is present at
+  `net/sched/act_api.c:2059-2070`.
+- **3.3:** The test's context is the previous entry, from 14c5eb685cdef
+  ("test action batch deletion failure cleanup"). That commit is in
+  v7.3.
+- **3.4:** The author is the tc maintainer. This is patch 2/2 of his
+  series, and 1/2 is the fix.
+- **3.5:** Its only dependencies are the kernel fix and 14c5eb685cdef,
+  and both are present. `git apply --check` succeeds on this tree.
 
 ### Phase 4: Mailing list
-- **4.1** `b4 dig`: single version, "[PATCH wireless-next 1/2]",
-  2026-09-21. The thread mbox holds only the two patches, with no
-  replies, NAKs or stable discussion.
-- **4.2** Johannes Berg reviewed and applied it.
-- **4.3** There is no bug-report link.
-- **4.4** The series context is covered in 3.3.
-- **4.5** A lore search shows only a pull-request shortlog, with no
-  stable discussion.
-- It was sent to wireless-next rather than wireless, so the maintainer
-  did not treat it as urgent.
+- **4.1:** I fetched the thread with lei (msgid
+  `QDISC-K1TH.v1.r3.20261012134653-2`). It is "[PATCH net 2/2 repost3]",
+  posted 2026-10-12.
+- **4.2:** The patchwork bot shows Jakub applied both patches to
+  netdev/net: 1/2 as f67b3ed1308d and 2/2 as 044ad3c90d9d. It went to
+  the net tree, which carries fixes.
+- **4.3:** The kernel fix credits Sashiko (gemini) as reporter and
+  quotes a refcount underflow / UAF splat.
+- **4.4:** The series has two patches. The fix is already backported
+  here; this test is the missing half.
+- **4.5:** I did not search stable@ separately.
 
-### Phase 5: Semantic analysis
-- `__nl80211_set_channel` is reached from NL80211_CMD_SET_CHANNEL and
-  from SET_WIPHY with a frequency (local lines 4215 and 4375/4380). Both
-  are userspace netlink calls that hostapd uses.
-- `reg_wdev_chan_valid` is reached via `reg_check_channels()`. That runs
-  from `reg_process_hint`, `reg_process_self_managed_hints` (iwlwifi
-  LAR/MCC updates), `update_all_wiphy_regulatory`, indoor hints and
-  `regulatory_set_wiphy_regd_sync`. So any regulatory update would tear
-  down a running VLP AP.
-- Fullmac drivers calling `ch_switch_notify` without nl80211 CSA end up
-  with `reg_power` = UNSET, which is identical to the old behaviour.
+### Phase 5: Code semantics
+- `tca_action_gd()` is reached from `tc_ctl_action()` (RTM_DELACTION),
+  so the path the test exercises is reachable from userspace netlink.
+- The test ID `8135` is not used anywhere else in tc-testing.
 
 ### Phase 6: Local tree
-- **6.1** All the buggy code is present in v7.3.6.
-- **6.2** `git apply --check` applies cleanly (offsets only). A targeted
-  `make W=1 net/wireless/` with CFG80211, MAC80211 and REG_RELAX_NO_IR
-  enabled built `nl80211.o`, `reg.o` and `ap.o` with no warnings or
-  errors. The scratch worktree was removed afterwards.
-- **6.3** No equivalent fix is in the tree: there is no `reg_power` in
-  `wireless_dev`.
+- **6.1:** The fix is in this tree, so the test will pass here.
+- **6.2:** The patch applies cleanly; `git apply --check` succeeds.
+- **6.3:** The test itself is not in the tree yet. The only commit
+  touching batch-delete.json is 14c5eb685cdef.
 
 ### Phase 7: Subsystem
-cfg80211 / nl80211, an IMPORTANT subsystem under active development. The
-affected users are 6 GHz VLP AP or P2P-GO setups. In-tree, only iwlwifi
-sets `ALLOW_6GHZ_VLP_AP`, along with any regdomain carrying
-`NL80211_RRF_ALLOW_6GHZ_VLP_AP`.
+- net/sched tc-testing selftests. This tree already carries many tc-
+  testing regression tests that pair with net/sched fixes.
 
 ### Phase 8: Impact and risk
-- **8.1 Who is affected:** driver/config-specific (6 GHz VLP AP on
-  iwlwifi-class hardware).
-- **8.2 Trigger:** normal operation, with no race involved.
-  - hostapd sets the channel before START_AP, so the AP cannot start.
-    That hostapd does this is the author's claim; I did not check it
-    against hostapd source.
-  - Any regulatory update kicks off the running VLP AP and all its
-    clients.
-  - CSA to a VLP channel is rejected.
-- **8.3 Severity:** MEDIUM. A supported mode does not work, or is torn
-  down. There is no crash, corruption or security impact.
-- **8.4 Benefit vs risk:**
-  - Benefit is moderate: it makes an existing, advertised feature
-    usable.
-  - Risk is low: the patch either adds the VLP permission when the AP
-    advertises VLP, or defers an existing check to START_AP. For
-    everyone else the behaviour is unchanged.
-  - The struct layout change is internal to the kernel.
+- It affects only people running the tc-testing selftests.
+- Benefit: it gives regression coverage in 7.3.y for a UAF fix that has
+  already been backported, so a bad future backport to act_api.c would
+  be caught.
+- Risk: essentially none, since it is a JSON test file only.
 
 ### Phase 9: Synthesis
-- **For:**
-  - A real functional bug present since v6.11, with three concrete
-    failure paths.
-  - Small and maintainer-reviewed.
-  - Applies cleanly and builds.
-  - About two months in mainline with no follow-up fixes found (`git log
-    4b7ad021a981c..origin/master` over the touched files).
-  - Behaviour is unchanged when no VLP power type is set.
-- **Against:**
-  - Not a crash or security fix; the affected user base is niche.
-  - Routed through -next.
-  - Adds two struct fields.
-  - SET_CHANNEL on an AP that has not started now reports regulatory
-    errors at START_AP instead.
-- **Stable rules:**
-  1. Correct and tested: PASS (traced the logic against chan.c; build
-     OK).
-  2. Fixes a real bug: PASS.
-  3. Important issue: PASS at medium severity (a supported AP mode is
-     unusable or torn down; comparable to hardware-enablement fixes).
-  4. Small: PASS (+39/−12).
-  5. No new feature or API: PASS (the fields are internal; there is no
-     uAPI change).
-  6. Applies to the local tree: PASS.
-- **Exception category:** none strictly. It is close to a hardware-
-  enablement fix.
+**For:**
+- It is the companion test of a fix that is already in this tree.
+- It applies cleanly and has no runtime risk.
+- It came from the maintainer and went through net.
+- Stable routinely takes selftests that go with backported fixes.
+
+**Against:**
+- It does not fix a bug by itself.
+
+**Stable rules:**
+1. Correct and tested: PASS
+2. Real bug: PASS (it tests a real UAF fix)
+3. Important: PASS (the bug it covers is a UAF)
+4. Small: PASS
+5. No new features: PASS
+6. Applies to this tree: PASS
+
+**Exception category:** a selftest that accompanies a backported fix.
 
 ### Verification
-- [Phase 1] Read the full upstream commit 4b7ad021a981c with `git show`.
-  Tags confirmed as listed; it first appears in v7.4-rc1.
-- [Phase 2] Read `cfg80211_reg_check_beaconing()` and
-  `_cfg80211_reg_can_beacon()` in `chan.c`: `reg_power` only adds a
-  permitting flag.
-- [Phase 2] Confirmed that `cfg80211_reg_can_beacon_relax()` equals the
-  new config with `reg_power` = 0.
-- [Phase 2] Confirmed that `cfg80211_get_6ghz_power_type()` handles
-  NULL/0 safely and that CSA `params` is memset.
-- [Phase 2] Confirmed that `start_ap` checks regulatory on all chandef
-  sources (local line 7373).
-- [Phase 3] `git blame`: the checks date from 2015/2022. `git describe
-  --contains`: c1d8bd8d777d5 and a9056a3716c5f are v6.11-era and in the
-  tree.
-- [Phase 3] `git log v7.3..4b7ad021a981c` and
-  `4b7ad021a981c..origin/master`: no prerequisites and no follow-up
-  "Fixes:" commits.
-- [Phase 4] `b4 dig -a`: single revision, 1/2 of wireless-next. `b4 dig
-  -m`: no replies. `lei` lore search: no stable discussion.
-- [Phase 5] Traced the callers of `__nl80211_set_channel`,
-  `reg_wdev_chan_valid` and `cfg80211_ch_switch_notify`. Confirmed
-  `reg_leave_invalid_chans_wk` → `cfg80211_leave_locked`.
-- [Phase 6] `git apply --check`: clean. Targeted W=1 build of
-  `net/wireless`: OK. `git grep preset_chandef` in drivers and mac80211:
-  no users.
-- UNVERIFIED: hostapd's exact sequence of issuing SET_WIPHY/SET_CHANNEL
-  before START_AP (no hostapd source here; this relies on the author's
-  statement).
-- UNVERIFIED: how many real users run 6 GHz VLP AP on 7.3.
-
-The fix makes an existing VLP AP feature work as designed. It is small,
-reviewed by the maintainer, applies and builds cleanly on 7.3.6, and
-only relaxes or defers checks in ways that leave non-VLP behaviour
-unchanged.
+- [Phase 1] Parsed the tags: two SoBs (Jamal, Jakub) and a Link:. No
+  Fixes: or Reported-by: on the test itself.
+- [Phase 2] Read the diff: one new JSON test, id 8135, about 33 lines.
+- [Phase 3] `git describe`: v7.3.6.
+- [Phase 3] `git show d6c2174294977`: this is upstream f67b3ed1308d, it
+  is in 7.3.y, and its Fixes: target is 16af6067392c.
+- [Phase 3] Read `tca_action_gd()` at act_api.c:2028-2093. The duplicate
+  rejection and the `tcf_action_put_many()` error path match the
+  expected `ref 1 bind 0`.
+- [Phase 3] 14c5eb685cdef (the context commit) is an ancestor of v7.3.
+- [Phase 4] lei thread: 3 messages. The patchwork-bot reply confirms
+  both patches were applied to net, with the test as 044ad3c90d9d.
+- [Phase 6] `git apply --check` on the original patch succeeded.
+- [Phase 6] `grep '"8135"'` finds no ID collision in tc-testing.
+- UNVERIFIED: I did not run tdc.py locally.
 
 **YES**
 
- include/net/cfg80211.h |  2 ++
- net/wireless/ap.c      |  7 +++----
- net/wireless/nl80211.c | 33 +++++++++++++++++++++++++++------
- net/wireless/reg.c     |  9 +++++++--
- 4 files changed, 39 insertions(+), 12 deletions(-)
+ .../tc-tests/actions/batch-delete.json        | 33 +++++++++++++++++++
+ 1 file changed, 33 insertions(+)
 
-diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
-index 0be755acb79d0..9aa818492c557 100644
---- a/include/net/cfg80211.h
-+++ b/include/net/cfg80211.h
-@@ -7356,6 +7356,8 @@ struct wireless_dev {
- 		union {
- 			struct {
- 				unsigned int beacon_interval;
-+				enum ieee80211_ap_reg_power reg_power;
-+				enum ieee80211_ap_reg_power csa_reg_power;
- 				struct cfg80211_chan_def chandef;
- 			} ap;
- 			struct {
-diff --git a/net/wireless/ap.c b/net/wireless/ap.c
-index 9a9a870806f50..fa5441987a903 100644
---- a/net/wireless/ap.c
-+++ b/net/wireless/ap.c
-@@ -1,7 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
- /*
-  * Parts of this file are
-- * Copyright (C) 2022-2023 Intel Corporation
-+ * Copyright (C) 2022-2023, 2026 Intel Corporation
-  */
- #include <linux/ieee80211.h>
- #include <linux/export.h>
-@@ -33,9 +33,8 @@ static int ___cfg80211_stop_ap(struct cfg80211_registered_device *rdev,
- 	err = rdev_stop_ap(rdev, dev, link_id);
- 	if (!err) {
- 		wdev->conn_owner_nlportid = 0;
--		wdev->links[link_id].ap.beacon_interval = 0;
--		memset(&wdev->links[link_id].ap.chandef, 0,
--		       sizeof(wdev->links[link_id].ap.chandef));
-+		memset(&wdev->links[link_id].ap, 0,
-+		       sizeof(wdev->links[link_id].ap));
- 		wdev->u.ap.ssid_len = 0;
- 		rdev_set_qos_map(rdev, dev, NULL);
- 		if (notify)
-diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
-index d0c3a5eac9d15..258580298a283 100644
---- a/net/wireless/nl80211.c
-+++ b/net/wireless/nl80211.c
-@@ -4140,12 +4140,17 @@ static int __nl80211_set_channel(struct cfg80211_registered_device *rdev,
- 	switch (iftype) {
- 	case NL80211_IFTYPE_AP:
- 	case NL80211_IFTYPE_P2P_GO:
--		if (!cfg80211_reg_can_beacon_relax(&rdev->wiphy, &chandef,
--						   iftype))
--			return -EINVAL;
- 		if (wdev->links[link_id].ap.beacon_interval) {
- 			struct ieee80211_channel *cur_chan;
--
-+			struct cfg80211_beaconing_check_config config = {
-+				.iftype = iftype,
-+				.reg_power = wdev->links[link_id].ap.reg_power,
-+				.relax = true,
-+			};
-+
-+			if (!cfg80211_reg_check_beaconing(&rdev->wiphy,
-+							  &chandef, &config))
-+				return -EINVAL;
- 			if (!dev || !rdev->ops->set_ap_chanwidth ||
- 			    !(rdev->wiphy.features &
- 			      NL80211_FEATURE_AP_MODE_CHAN_WIDTH_CHANGE))
-@@ -7372,6 +7377,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
- 					     params->beacon.tail_len, 0);
- 	if (!cfg80211_reg_check_beaconing(&rdev->wiphy, &params->chandef,
- 					  &beacon_check)) {
-+		GENL_SET_ERR_MSG(info, "Channel rejected by regulatory");
- 		err = -EINVAL;
- 		goto out;
- 	}
-@@ -7486,6 +7492,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
- 	err = rdev_start_ap(rdev, dev, params);
- 	if (!err) {
- 		wdev->links[link_id].ap.beacon_interval = params->beacon_interval;
-+		wdev->links[link_id].ap.reg_power = beacon_check.reg_power;
- 		wdev->links[link_id].ap.chandef = params->chandef;
- 		wdev->u.ap.ssid_len = params->ssid_len;
- 		memcpy(wdev->u.ap.ssid, params->ssid,
-@@ -7578,6 +7585,8 @@ static int nl80211_set_beacon(struct sk_buff *skb, struct genl_info *info)
- 	}
- 
- 	err = rdev_change_beacon(rdev, dev, params);
-+	if (!err)
-+		wdev->links[link_id].ap.reg_power = beacon_check.reg_power;
- 
- out:
- 	kfree(params->beacon.mbssid_ies);
-@@ -12252,6 +12261,7 @@ static int nl80211_parse_counter_offsets(struct cfg80211_registered_device *rdev
- static int nl80211_channel_switch(struct sk_buff *skb, struct genl_info *info)
- {
- 	struct cfg80211_registered_device *rdev = info->user_ptr[0];
-+	struct cfg80211_beaconing_check_config beacon_check = {};
- 	unsigned int link_id = nl80211_link_id(info->attrs);
- 	struct net_device *dev = info->user_ptr[1];
- 	struct wireless_dev *wdev = dev->ieee80211_ptr;
-@@ -12376,8 +12386,13 @@ static int nl80211_channel_switch(struct sk_buff *skb, struct genl_info *info)
- 		goto free;
- 
- skip_beacons:
--	if (!cfg80211_reg_can_beacon_relax(&rdev->wiphy, &params.chandef,
--					   wdev->iftype)) {
-+	beacon_check.iftype = wdev->iftype;
-+	beacon_check.relax = true;
-+	beacon_check.reg_power =
-+		cfg80211_get_6ghz_power_type(params.beacon_after.tail,
-+					     params.beacon_after.tail_len, 0);
-+	if (!cfg80211_reg_check_beaconing(&rdev->wiphy, &params.chandef,
-+					  &beacon_check)) {
- 		err = -EINVAL;
- 		goto free;
- 	}
-@@ -12413,6 +12428,10 @@ static int nl80211_channel_switch(struct sk_buff *skb, struct genl_info *info)
- 	params.link_id = link_id;
- 	err = rdev_channel_switch(rdev, dev, &params);
- 
-+	if (!err && (wdev->iftype == NL80211_IFTYPE_AP ||
-+		     wdev->iftype == NL80211_IFTYPE_P2P_GO))
-+		wdev->links[link_id].ap.csa_reg_power = beacon_check.reg_power;
-+
- free:
- 	kfree(params.beacon_after.mbssid_ies);
- 	kfree(params.beacon_csa.mbssid_ies);
-@@ -22654,6 +22673,8 @@ void cfg80211_ch_switch_notify(struct net_device *dev,
- 	case NL80211_IFTYPE_AP:
- 	case NL80211_IFTYPE_P2P_GO:
- 		wdev->links[link_id].ap.chandef = *chandef;
-+		wdev->links[link_id].ap.reg_power =
-+			wdev->links[link_id].ap.csa_reg_power;
- 		break;
- 	case NL80211_IFTYPE_ADHOC:
- 		wdev->u.ibss.chandef = *chandef;
-diff --git a/net/wireless/reg.c b/net/wireless/reg.c
-index 903e88297ce25..96d63898af798 100644
---- a/net/wireless/reg.c
-+++ b/net/wireless/reg.c
-@@ -2370,6 +2370,10 @@ static bool reg_wdev_chan_valid(struct wiphy *wiphy, struct wireless_dev *wdev)
- 	}
- 
- 	for (link = 0; link < ARRAY_SIZE(wdev->links); link++) {
-+		struct cfg80211_beaconing_check_config config = {
-+			.iftype = iftype,
-+			.relax = true,
-+		};
- 		struct ieee80211_channel *chan;
- 
- 		if (!wdev->valid_links && link > 0)
-@@ -2382,6 +2386,7 @@ static bool reg_wdev_chan_valid(struct wiphy *wiphy, struct wireless_dev *wdev)
- 			if (!wdev->links[link].ap.beacon_interval)
- 				continue;
- 			chandef = wdev->links[link].ap.chandef;
-+			config.reg_power = wdev->links[link].ap.reg_power;
- 			break;
- 		case NL80211_IFTYPE_MESH_POINT:
- 			if (!wdev->u.mesh.beacon_interval)
-@@ -2435,8 +2440,8 @@ static bool reg_wdev_chan_valid(struct wiphy *wiphy, struct wireless_dev *wdev)
- 		case NL80211_IFTYPE_P2P_GO:
- 		case NL80211_IFTYPE_ADHOC:
- 		case NL80211_IFTYPE_MESH_POINT:
--			ret = cfg80211_reg_can_beacon_relax(wiphy, &chandef,
--							    iftype);
-+			ret = cfg80211_reg_check_beaconing(wiphy, &chandef,
-+							   &config);
- 			if (!ret)
- 				return ret;
- 			break;
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/actions/batch-delete.json b/tools/testing/selftests/tc-testing/tc-tests/actions/batch-delete.json
+index ef7ca4a6775bc..7620e927ae2cd 100644
+--- a/tools/testing/selftests/tc-testing/tc-tests/actions/batch-delete.json
++++ b/tools/testing/selftests/tc-testing/tc-tests/actions/batch-delete.json
+@@ -111,5 +111,38 @@
+                 255
+             ]
+         ]
++    },
++    {
++        "id": "8135",
++        "name": "Reject duplicate action in a delete batch",
++        "category": [
++            "actions",
++            "gact"
++        ],
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            [
++                "$TC actions flush action gact",
++                0,
++                1,
++                255
++            ],
++            "$TC actions add action pass index 1"
++        ],
++        "cmdUnderTest": "$TC actions del action gact index 1 action gact index 1 action gact index 1",
++        "expExitCode": "255",
++        "verifyCmd": "$TC actions ls action gact",
++        "matchPattern": "total acts 1\\b.*index 1 ref 1 bind 0\\b",
++        "matchCount": "1",
++        "teardown": [
++            [
++                "$TC actions flush action gact",
++                0,
++                1,
++                255
++            ]
++        ]
+     }
+ ]
 -- 
 2.53.0
 
