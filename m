@@ -1,107 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797896745;
-	b=ROs0WNl/SYbt5LcNGEjoIWoxX2O843dq2d9TN8BzgnMreZ5gR8SNE/OJhU5bsJ5tJeAm
-	 iJSf+AOaqgLdwX6dTw+FG/DzfWkE4sjNDPASewPROegwPCjKzZAhMQU4KI5DzFYVKo2mH
-	 iDJe+qtabcKQEq9nhgqtDpNkUbnVABx1JUUvHpGVQulR4lwLo01AhM9uQVlg/TRCQ3T0w
-	 iDpRoka+Lji7dH2P8sUR2Cy8B8z/qqtVz8EGVVi934IuVSEQuD387Wpr9AA/Wzpvp+CoZ
-	 RjFzLCoICjkbb5eaRFgWvpQ8yTvCe8UnmjjgvmVqYrkIyoQAvG/CkIcJaqobrt12Mjg==
+	t=1797897048;
+	b=K7pFnEWtSnt2HiB3xnSY6KT7WiDjFleTfuLCrxUKBMhewhoq6PeApKD1mDuYCiR2VpwE
+	 9egJs1lpY1iAXbP+dlKepKXQrQKlOlIxrHJKWT/uXrkglnd/D34wFhdMuPlrvGOPtSWOZ
+	 mZqTdmo+X/Ec3oysJWaAcBR7bGBmYWCrikQbv4QIzco9BSRgdFAWDdC1JxxbNV30TbqsV
+	 tZ2Ravk7a1nqyAXzLhETtAVVAMBqrcngDwufaDILZ+h4JlRaVTfuz5jWO6EMD9g4rI11s
+	 GpF7/EYNH4Qs1So8ncNrOJN7kQgsR69LAYxi/parakDJax2Q39nEtC9jljinRQy38JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797896745;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=jXrz1A7yqQ1AevBOgjfRgBM4OX7VCbmJpzsd5ij0hUI=;
-	b=CySYZDp6Zv28AWcahUfZMDwSOU8tUBHKwVhGZ6mOd+JsjlckoxoxZrQ+eCnp2OhspdAu
-	 YLG6ZHju/9a81oZdSa/nGIlrDCbL4yDfTMdzSta8Y4ypmsGzZ9g3jNscnML2OoofYVOkz
-	 pr/SBnjVPfeYG2U7tYoTdKLJPydDgc/E7c3Oi17Q7qcETVFZ3Sf/TvlwgR15SuZkJuTSK
-	 NDWfWS4IC8mpp+8bNU/w+66L0hS04ZymR5brbBudPKUb7gz7vDPeLDWsrpSZ5G8i8CvNW
-	 WANtwpVZgK2Avvo/M+vHgzL4V9ebMK0e6R3RpUyopIzwtR7s5Od7OGNpjNdRspPjXAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897048;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=A2b/U0ViZLDZflnWy2zEfW5SRmUhNuF7sW9eKicwsK8=;
+	b=vONVohg3K26/wL87+iZR/1e9b/11g0MXdnZaD3CI0J9FJDAPXGkxFfgMEE3EiDAbkNlS
+	 3HSqmpYild0c040SBgwM85Ln4DYQhP07JI9dCaWEG8XqieQetw4FHjVdABJS6Q+wC/+d9
+	 HlCO3+YUhhzZOcb2XD58jAOFcKXrdcZKE4Nactf4JFrT0bWrv90+6aTQosJoODo6cBFIt
+	 nDEeKOTtcxfB/+Y+Sjsj/kYEGlpVscMVDMjWXbk4y2K5oqiRSnf8MvviuJ8uUvdprgTEL
+	 H+ytT0dKRIjK4kFbh20paMIY90vTgYvp6h2tW5Q1GKB4PFSCRvqDLB6/CgjnM0papZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ymXM4TIl;
-	arc=none smtp.remote-ip=209.85.161.43
-Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA50606A31A
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 23:45:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADA50606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=oUf8YG85;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 630F8606A333;
+	Mon, 21 Dec 2026 23:50:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 630F8606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ymXM4TIl
-Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-6b1afdf5196so124888eaf.2
-        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 15:45:44 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=oUf8YG85
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797896743; x=1798501543; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jXrz1A7yqQ1AevBOgjfRgBM4OX7VCbmJpzsd5ij0hUI=;
-        b=ymXM4TIlVboNz4oHTXrlSJJ2sjT1PgarqUFgJN70XF16f/gXpXPtctiRE00wCDOxlh
-         /GN5H+ESca6xILmeHiA48NvrhdJaxujepzRdIYGuM2JPevj7savDlqtzFlWnR9w6mJgV
-         Z1mPXPRzkvYAjT0tG4k+6E0otAmMh1BPKjScghV8RG3XIoW5+HGbpDlfzZvN/96vBsqK
-         GEZrzAasyMi8HFM+jE5fSus3TzHRXP+WrCbuhdfQGxEEUUbuBF3/U3nuGSEx5eaaOfj8
-         XKhOJul5Pc0W4cZAjJuUwDDtA2o0gbdx0kQzSvWx2LvZKNBXJPcWyExkTB3AJ5GwB/UC
-         maQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797896743; x=1798501543;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jXrz1A7yqQ1AevBOgjfRgBM4OX7VCbmJpzsd5ij0hUI=;
-        b=yss5zFF8K2/ck1NAA1x1kAidCGu64VGKcD2QmtjYgLk1mxhkNIR/qodK4WRedGQEuW
-         IKA7iuqZHQtyNl7wxJYF7EdIm0m+7Ku+Q2nUVju75exW1uN/L9niVRZB3GKNWcLtIxtA
-         MyImO12V+WyZaFdSjMpWefBUVTq+zAaNwtKY/88W7AVz644ftQqxseZQAWRHGYa04Ifl
-         a4nOxXill+uHVWDjmSwzmPM4Bi4GTl6eTXA+7wvn1+U/BH8Qz9zAfsSQqiO/ms+v9J0P
-         y84ekPCtyClbv3KCfJxPurSUisnxl1yTiaaDZ4tpmXOFrGL2De+UTAwoIy5FBYs65e81
-         leEw==
-X-Forwarded-Encrypted: i=1; AL+hErEUGBDQiERDXun928XsLv+SE0vWtTSejP1V0a+HqucW9XEodY11qwSSqoIiGCrpUW+WEK/GRH4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFc880gzI16fNj14Be7MQz8xJJagoYc8CAr7QsNca0MCoXaf8uS
-	wPElkRssx3+1cx/ph79GQBtophLHolOecOq4D1If5xT7KzcC5hP5mkil
-X-Gm-Gg: AZFdTZfy+VIZXdYoaNDhBcAnMuLiSOhPE4+Em2UnMdpJz+BPmNwmSShjE2MSfju579Z
-	i6yD4x8vuPJ8gtu/6zIiqQIUpKoeQ1Xff/GBDRqigF8jc7fSq6HU5ldYJxg1vgK8byX1wQ2quaF
-	BFHCFh88s1G3B3Osu0NEuYXxxk7qrwsS01YP7zqSYNlaqyhiPYH6DoQ2ASJVIMqJY1Z5FR2wxVv
-	mPuc/d9XkbG3V6/Ad0r+StOndvqcywsswEF8v0xb4+gc+67PCbI8xGaFdRC4+EbsG0bLK6yd/lQ
-	wxR/Fm/RRz7y8NYxTY5U8AMvWrJQoNPL0cFDjMK0cu71Z42zE1t0dSH7Lwer9fwpL7r8ip2HN1X
-	D0Jxm9RlywBjNfa4p0KS+bKRwdgGuzL8949sNvkbeLCmX8hOVBTqiDfSxC/EZQMP5Cr7oZuknyp
-	GL0d6EkNZPAE0yBEVZ3odF34DmeokmrK6pVUErE3mMzxd/gPxxyhALv2/hHBGPF0nzt8vwGl2Pp
-	bTZioEyibXq4g+Mc9eQ0aPQTCW3RqTHdKlBohTSqcn4SRLL6yFqrX/uhdkNc/nOT4cYIg1hKQAC
-	mxNPBUiWyZhqBlSX8sdxyh9OQvdZuSRAsILndbx6HkHbsRjQYVOvjqJw3Vs/Sx9ed5gpsUxUC/T
-	gXOA8sMoRSNKIrvuys9j1OmqyDrJbilLxi4U/GEE=
-X-Received: by 2002:a05:6820:4b86:b0:71b:8696:f9ac with SMTP id 006d021491bc7-73abd13cac9mr296406eaf.1.1797896743604;
-        Mon, 21 Dec 2026 15:45:43 -0800 (PST)
-Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-732d3ee8ac4sm3974482eaf.8.2026.12.21.15.45.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 15:45:43 -0800 (PST)
-From: Luyao Bai <bailuyao1997@gmail.com>
-To: Ratheesh Kannoth <rkannoth@marvell.com>
-Cc: Sunil Goutham <sgoutham@marvell.com>,
-	Geetha sowjanya <gakula@marvell.com>,
-	Subbaraya Sundeep <sbhatta@marvell.com>,
-	Bharat Bhushan <bbhushan2@marvell.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Naveen Mamindlapalli <naveenm@marvell.com>,
-	Hariprasad Kelam <hkelam@marvell.com>,
-	Tomasz Duszynski <tduszynski@marvell.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] octeontx2-pf: Fix unlock of unheld mbox lock in VF VLAN setting
-Date: Mon, 21 Dec 2026 23:45:33 +0000
-Message-ID: <20261221234533.1011836-1-bailuyao1997@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <ayiwSFBz30UUugve@rkannoth-OptiPlex-7090>
-References: <20261220170006.3834318-1-bailuyao1997@gmail.com> <ayiwSFBz30UUugve@rkannoth-OptiPlex-7090>
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=A2b/U0ViZLDZflnWy2zEfW5SRmUhNuF7sW9eKicwsK8=;
+	b=oUf8YG85ScSn0qoFWqe5KVQXRb1I2s+ml8BlCIY0MzYAlt7uRK++wfhIKjKfOf
+	8+4cv1spzpAwA85HLLuLl9OW6WwH4M2IoXnVCsFMGwQtofgW7PO6tQwC0L1aegqP
+	S3IYu/3wIRBPlalha4xhsZqp8fk1F/SKzaryzFebky1cE=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgB3rxpUuylr9OqLAA--.47954S2;
+	Tue, 22 Dec 2026 07:50:44 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wDHyPxQuylrxXYzAQ--.20207S2;
+	Tue, 22 Dec 2026 07:50:42 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Florian Fainelli <florian.fainelli@broadcom.com>,
+ Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Richard Cochran <richardcochran@gmail.com>
+Cc:
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+ Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject:
+ [PATCH] net: phy: bcm-phy-ptp: avoid deadlock when cancelling pin_work
+Date: Tue, 22 Dec 2026 07:50:41 +0800
+Message-ID: <179789704100.243262.15951449193832806242@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,30 +68,229 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:Bw4BCgB3rxpUuylr9OqLAA--.47954S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxuFyfXF4fZry8uw1fuF4DJwb_yoWxAryrpa
+	9Iy3s5JrW8tF1qgFs8JF40vFyrKws2gF13t3WUAw13XrZFkr1UZr10vFy0grn7JryDCrWa
+	k3yjqFy3Zw18ArDanT9S1TB71UUUUjJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBqb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
+	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Cr1j6rxdM2kKe7AKxV
+	WUAVWUtwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY
+	07AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF
+	4lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4kS14v26r1q6r43MxkI
+	ecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26r4xMxC20s026xCaFV
+	Cjc4AY6r1j6r4UMxCIbckI1I0E14v26r126r1DMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2Iq
+	xVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42
+	IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY
+	6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr1j6F4UJwCI42IY6I8E87
+	Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUnuOJ7UUUUU==
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUICGspRmUIbAAAsB
 
-On Mon, Dec 21, 2026 at 10:21:20AM +0530, Ratheesh Kannoth wrote:
-> >  	if (!vlan && !config->vlan)
-> > -		goto out;
-> > +		return 0;
-> Isn't an error case ?
-> i agree, this is not introduced by this patch. May be we can address
-> that in followup patch.
+bcm_ptp_enable() acquires priv->mutex across bcm_ptp_perout_locked() and
+bcm_ptp_extts_locked(), both of which call cancel_delayed_work_sync() on
+priv->pin_work (directly and via bcm_ptp_cancel_func()). Meanwhile, both
+bcm_ptp_perout_work() and bcm_ptp_extts_work() acquire priv->mutex,
+causing a deadlock when cancelling or reconfiguring pin_work. Both
+workers also re-armed priv->pin_work after releasing priv->mutex,
+allowing concurrent cancellation to race with re-arming.
 
-I think 0 is the right result here. vlan 0 is the request to remove the
-VF's VLAN, and in this branch config->vlan is 0, i.e. the PF has no
-VLAN configured for the VF, so there is nothing to do. "ip link set
-<pf> vf <n> vlan 0" on a VF without a VLAN then succeeds, as it does
-with other drivers: i40e, for example, treats it as a duplicate request
-("duplicate request, so just return success"), and ice returns 0 for it
-as well.
+Introduce priv->pin_lock (ordered before priv->mutex) to serialize
+bcm_ptp_enable() and bcm_ptp_stop(), move schedule_delayed_work() inside
+priv->mutex in bcm_ptp_perout_work() and bcm_ptp_extts_work(), and
+release priv->mutex before calling cancel_delayed_work_sync() in
+bcm_ptp_cancel_func().
 
-The patch does not change the result of this branch: err was 0 at the
-old "goto out", so the function already returned 0 there.
+Fixes: 7bfe91efd525 ("net: phy: Add support for 1PPS out and external timestamps")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi maintainers,
 
-> Acked-by: Ratheesh Kannoth <rkannoth@marvell.com>
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
 
-Thanks for the review.
+Thank you very much for your time and review.
 
-Luyao
+Best regards,
+Keqin Zhang
+
+ drivers/net/phy/bcm-phy-ptp.c | 59 ++++++++++++++++++++++-------------
+ 1 file changed, 37 insertions(+), 22 deletions(-)
+
+diff --git a/drivers/net/phy/bcm-phy-ptp.c b/drivers/net/phy/bcm-phy-ptp.c
+index 443917c9d1bc..ce6d4299f003 100644
+--- a/drivers/net/phy/bcm-phy-ptp.c
++++ b/drivers/net/phy/bcm-phy-ptp.c
+@@ -133,6 +133,7 @@ struct bcm_ptp_private {
+ 	struct ptp_clock_info ptp_info;
+ 	struct ptp_pin_desc pin;
+ 	struct mutex mutex;
++	struct mutex pin_lock; /* Serializes pin config and pin_work cancel */
+ 	struct sk_buff_head tx_queue;
+ 	int tx_type;
+ 	bool hwts_rx;
+@@ -519,16 +520,21 @@ static long bcm_ptp_do_aux_work(struct ptp_clock_info *info)
+ 
+ static int bcm_ptp_cancel_func(struct bcm_ptp_private *priv)
+ {
+-	if (!priv->pin_active)
+-		return 0;
++	bool active;
+ 
+-	priv->pin_active = false;
++	mutex_lock(&priv->mutex);
++	active = priv->pin_active;
++	if (active) {
++		priv->pin_active = false;
+ 
+-	priv->nse_ctrl &= ~(NSE_SYNC_OUT_MASK | NSE_SYNC1_FRAMESYNC |
+-			    NSE_CAPTURE_EN);
+-	bcm_phy_write_exp(priv->phydev, NSE_CTRL, priv->nse_ctrl);
++		priv->nse_ctrl &= ~(NSE_SYNC_OUT_MASK | NSE_SYNC1_FRAMESYNC |
++				    NSE_CAPTURE_EN);
++		bcm_phy_write_exp(priv->phydev, NSE_CTRL, priv->nse_ctrl);
++	}
++	mutex_unlock(&priv->mutex);
+ 
+-	cancel_delayed_work_sync(&priv->pin_work);
++	if (active)
++		cancel_delayed_work_sync(&priv->pin_work);
+ 
+ 	return 0;
+ }
+@@ -575,14 +581,14 @@ static void bcm_ptp_perout_work(struct work_struct *pin_work)
+ 	priv->nse_ctrl |= NSE_ONESHOT_EN;
+ 	bcm_ptp_framesync_restore(phydev, priv->nse_ctrl);
+ 
+-	mutex_unlock(&priv->mutex);
+-
+ 	next = next + NSEC_PER_MSEC;
+ 	schedule_delayed_work(&priv->pin_work, nsecs_to_jiffies(next));
++
++	mutex_unlock(&priv->mutex);
+ }
+ 
+-static int bcm_ptp_perout_locked(struct bcm_ptp_private *priv,
+-				 struct ptp_perout_request *req, int on)
++static int bcm_ptp_perout(struct bcm_ptp_private *priv,
++			  struct ptp_perout_request *req, int on)
+ {
+ 	struct phy_device *phydev = priv->phydev;
+ 	u64 period, pulse;
+@@ -608,6 +614,10 @@ static int bcm_ptp_perout_locked(struct bcm_ptp_private *priv,
+ 	if (!pulse || pulse > period || pulse > BCM_MAX_PULSE_8NS)
+ 		return -EINVAL;
+ 
++	bcm_ptp_cancel_func(priv);
++
++	mutex_lock(&priv->mutex);
++
+ 	bcm_phy_write_exp(phydev, SYNC_OUT_0, period);
+ 
+ 	val = ((pulse & 0x3) << 14) | ((period >> 16) & 0x3fff);
+@@ -616,13 +626,12 @@ static int bcm_ptp_perout_locked(struct bcm_ptp_private *priv,
+ 	val = ((pulse >> 2) & 0x7f) | (pulse << 7);
+ 	bcm_phy_write_exp(phydev, SYNC_OUT_2, val);
+ 
+-	if (priv->pin_active)
+-		cancel_delayed_work_sync(&priv->pin_work);
+-
+ 	priv->pin_active = true;
+ 	INIT_DELAYED_WORK(&priv->pin_work, bcm_ptp_perout_work);
+ 	schedule_delayed_work(&priv->pin_work, 0);
+ 
++	mutex_unlock(&priv->mutex);
++
+ 	return 0;
+ }
+ 
+@@ -655,19 +664,20 @@ static void bcm_ptp_extts_work(struct work_struct *pin_work)
+ 	ptp_clock_event(priv->ptp_clock, &event);
+ 
+ out:
+-	mutex_unlock(&priv->mutex);
+ 	schedule_delayed_work(&priv->pin_work, HZ / 4);
++	mutex_unlock(&priv->mutex);
+ }
+ 
+-static int bcm_ptp_extts_locked(struct bcm_ptp_private *priv, int on)
++static int bcm_ptp_extts(struct bcm_ptp_private *priv, int on)
+ {
+ 	struct phy_device *phydev = priv->phydev;
+ 
+ 	if (!on)
+ 		return bcm_ptp_cancel_func(priv);
+ 
+-	if (priv->pin_active)
+-		cancel_delayed_work_sync(&priv->pin_work);
++	bcm_ptp_cancel_func(priv);
++
++	mutex_lock(&priv->mutex);
+ 
+ 	bcm_ptp_framesync_disable(phydev, priv->nse_ctrl);
+ 
+@@ -679,6 +689,8 @@ static int bcm_ptp_extts_locked(struct bcm_ptp_private *priv, int on)
+ 	INIT_DELAYED_WORK(&priv->pin_work, bcm_ptp_extts_work);
+ 	schedule_delayed_work(&priv->pin_work, 0);
+ 
++	mutex_unlock(&priv->mutex);
++
+ 	return 0;
+ }
+ 
+@@ -688,23 +700,23 @@ static int bcm_ptp_enable(struct ptp_clock_info *info,
+ 	struct bcm_ptp_private *priv = ptp2priv(info);
+ 	int err = -EBUSY;
+ 
+-	mutex_lock(&priv->mutex);
++	mutex_lock(&priv->pin_lock);
+ 
+ 	switch (rq->type) {
+ 	case PTP_CLK_REQ_PEROUT:
+ 		if (priv->pin.func == PTP_PF_PEROUT)
+-			err = bcm_ptp_perout_locked(priv, &rq->perout, on);
++			err = bcm_ptp_perout(priv, &rq->perout, on);
+ 		break;
+ 	case PTP_CLK_REQ_EXTTS:
+ 		if (priv->pin.func == PTP_PF_EXTTS)
+-			err = bcm_ptp_extts_locked(priv, on);
++			err = bcm_ptp_extts(priv, on);
+ 		break;
+ 	default:
+ 		err = -EOPNOTSUPP;
+ 		break;
+ 	}
+ 
+-	mutex_unlock(&priv->mutex);
++	mutex_unlock(&priv->pin_lock);
+ 
+ 	return err;
+ }
+@@ -876,7 +888,9 @@ static int bcm_ptp_ts_info(struct mii_timestamper *mii_ts,
+ void bcm_ptp_stop(struct bcm_ptp_private *priv)
+ {
+ 	ptp_cancel_worker_sync(priv->ptp_clock);
++	mutex_lock(&priv->pin_lock);
+ 	bcm_ptp_cancel_func(priv);
++	mutex_unlock(&priv->pin_lock);
+ }
+ EXPORT_SYMBOL_GPL(bcm_ptp_stop);
+ 
+@@ -906,6 +920,7 @@ static void bcm_ptp_init(struct bcm_ptp_private *priv)
+ 	priv->nse_ctrl = NSE_GMODE_EN;
+ 
+ 	mutex_init(&priv->mutex);
++	mutex_init(&priv->pin_lock);
+ 	skb_queue_head_init(&priv->tx_queue);
+ 
+ 	priv->mii_ts.rxtstamp = bcm_ptp_rxtstamp;
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
+
