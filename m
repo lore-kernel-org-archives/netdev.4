@@ -1,51 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873757;
-	b=Wm6qCSeSlImWqnqh873aAB7ivKEEGTykR+OYrgz5nMATK0wR4BrF4HhNhYTTMjYAyVxO
-	 XgLJNMuNYDnXE2Sv0rMqcnCyJMaCYV/q2F6JC1/J/QkdIG9HOGbzOkU0MC0kJNQLtU1bx
-	 h+iVFsv/kGdlgSGhcYi1DbD5l02TN7MPkVP9thiYWoxPClu9FVEFK3sGZB8klgfW5z6zF
-	 AhzKQLbh92pEZrxBVi5pIC2LVvIwFvoBbPZHmxuYvyYoRcNImf1dg4OJ9l1Mea3bDFtWt
-	 x7LwUwLgR2ZtBK3IlldC7xOxm/Wr2G5gGP8ouk94NLQK5MM+HGzi9iAZbCwwnpL1idg==
+	t=1797873769;
+	b=MX8Ry7lQ0kOVzKlL5mJV8XqwabkHei+Bpp3ENkYZ679rcEyaSJrngHF5P2O4lCVhFPWZ
+	 mfqLIBz5BuPt1Ybm5x1y3WFRlLksI0IcYrcASTYYX2luBWPJJW337H7Yaitnoqn2i9VV4
+	 IcQEoft8ygyZnVMlQt77OjcLCQ3gGqEVwTzeM8d4rV0zS8GBBEGPamZC3VRsbLnHwAV6V
+	 0cBdtEiId9pNhkFkvtcN9IGrhI3BH0bQHRzDAiuXIz6vgj23MolGYyq/DWX5R89hP4N7l
+	 TfSf0aObQ/OB6RIen9WG0H4L4nyYZ6lt9eO6D8rIcTcgQo0KWaQHUczuj7WAgQQEMKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873757;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873769;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=/0gbuyYZ/bKbtAvm2FFcn4NK40lDqcY6ulnh/GDg8+k=;
-	b=ruQHNuoPJKdYPWb4cuTgghxQfiw48E6cFbj0hWTLQVko8NCsAK2znh5yecdRChnn3Ii0
-	 RqkcjXKvcs7EAJno9PYGe1zzgWRhqYpVueN1lMT//2DHIBWEWJWrT08XoaPPsnWEqdGw2
-	 VfFXDlt2ekwf6oNEShEyeWh26BXUdriotvjHjScrb2mIftHuUf8I7eDzGN2pIY41CZ8VF
-	 RzTE9thBuY/SKu1gO8CeZk890VdMenvlKhsQtK7u3Ftb4nQzzxaxtX0ZxDgMHRHSAw1Ec
-	 6QPWI47XJMgUHEZs4OdsuDOOQS5/YCVpRjIedPJGJZ72aqDiwqFm7PcE9n4t+Brz5QQ==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=hK1ePRvwmv2KmkplUYOKQd0qDvSwf2oVgeCOLt8NXww=;
+	b=uHgfrnxqAqQZQIS+h0ONyuzXo+FKE7TmeSb+a83TkYWCOv2TI1FAb4Ge5A/JTB1lOJ+A
+	 YWY2eW6CnCR55hfMLQIx7y0iBiqyMo7U0TUGqAv+MD0dr+G2ACtCS0+3db5aQunaPjrDS
+	 pUwDk0aSN6/EhE2WOsouoegM7c9IGoRQeAUCfzjasVsclrvwv/0cvlDuWxu+mScQt/OOO
+	 mjixx99nGAZQe8rlKRc/yhgKUpSJb26Y+4nymmvA6LPQLOM6/rtCmz+jyIAuceZCeuVaz
+	 ZR0sp5JPeK2gFm/c1DdJCdyw36hbDu7hRL+R1b+UqMG0u7QOvYexpJgKbEdskpSc00w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfZ58pBa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iebfJJuI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C940606B87C;
-	Mon, 21 Dec 2026 17:22:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A22606F672;
+	Mon, 21 Dec 2026 17:22:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfZ58pBa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3DD71F000DA;
-	Mon, 21 Dec 2026 17:22:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iebfJJuI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F1371F00AC4;
+	Mon, 21 Dec 2026 17:22:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873757;
-	bh=/0gbuyYZ/bKbtAvm2FFcn4NK40lDqcY6ulnh/GDg8+k=;
+	s=k20260515; t=1797873768;
+	bh=hK1ePRvwmv2KmkplUYOKQd0qDvSwf2oVgeCOLt8NXww=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OfZ58pBa5R5C/tZVEGbI3kzWuRF2YNxdt/kZxg6qXNiU3H11kjyBwH9MmOTAaQIFx
-	 QRDUxXPd7zENpDJY3x9takucKEZjKSTsqBo6ZRWTbkRjAyp7YbOrbJW+Q+AUDpj1Tp
-	 s7OXWlQIpEwbfX7DVWrsLLaHehauLRwzy6YlT5e7cnA6PF7rULDDo7tuZyY2CWusmX
-	 xq2IpAPOkRxeD1RY959/fETcNswAsacCHFgEVSzfHPLTj2ZjtSLJ38f8FZnDMl+oCj
-	 IsxJmhYP0WmUctVwueOapGrHmED1nsV0dbtx65KqNtFO8kb1khM4mbsCpfHsIvsYTp
-	 A4f33AUDG0TRg==
+	b=iebfJJuI4XPiR67F9zfZXbFYn1z2pt/t9thgICW+jZ8QY7g15u8aHetPW5bgsn8+A
+	 ILB3OHkIgY+uQWEJwyZMgnCO1p72cDim+FzGLWebZgFdxHXoaOQ1d3/dqaW/kgbITc
+	 DncFirmzcjKWVe0zhnBNTOcCe5Ifv0nZR4bB69PAxiEMQ6iavbMPh57LXeI5bhgrkG
+	 yCwsIfq+cxnrZFfvpEmDXGIp3Ypoqk9qziymMclesqYH20GQD08tJ6UDWjHBDidlru
+	 pUv1fa7oS3fwau49syOKl0TL81aIOdwo8E2kOYqW6Pl7yuvmgw0+wpntNQaoWvHRU5
+	 HjMIJWruLqG1g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ching-Te Ku <ku920601@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Tianchu Chen <flynnnchen@tencent.com>,
+	Brian Norris <briannorris@chromium.org>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	amitkarwar@gmail.com,
+	ganapathi017@gmail.com,
+	sharvari.harisangam@nxp.com,
+	huxinming820@gmail.com,
 	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
@@ -54,9 +59,9 @@ Cc: Ching-Te Ku <ku920601@realtek.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: set rf_combination in _update_wl_mlo_info()
-Date: Mon, 21 Dec 2026 11:53:40 -0500
-Message-ID: <20261221171316.1184659-305-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: mwifiex: bound SDIO fw dump count by memory table size
+Date: Mon, 21 Dec 2026 11:53:47 -0500
+Message-ID: <20261221171316.1184659-312-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,350 +77,285 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ching-Te Ku <ku920601@realtek.com>
+From: Tianchu Chen <flynnnchen@tencent.com>
 
-[ Upstream commit 57dc6b251419a9bb57e4ef2a622bf8818fe22c4e ]
+[ Upstream commit dbca9dfd3bfc6fd3592a0fee997bf418f805c321 ]
 
-_update_wl_mlo_info() derives path_rf_band, link_mode, dbcc_en and
-other per-RF-path fields from the current MLO link_status, but never
-wrote mlo_info->rf_combination in any of the three link_status cases.
-The field stayed at its zero-initialized value, which aliases
-BTC_MLO_RF_2_PLUS_0.
+mwifiex_sdio_fw_dump() reads the number of memory regions (dump_num)
+from a device register and uses it to index the static 15-entry
+mem_type_mapping_tbl[] without any bounds check.  A bogus device can
+report a dump_num larger than the table; each out-of-table loop
+iteration then reads entry->mem_name and entry->done_flag and stores
+a vmalloc pointer and a device-controlled size past the end of the
+table, into adjacent .data (up to ~5.6KiB when dump_num is 255).
 
-_set_bind_info() and _set_coex_binding() both branch on
-rf_combination to decide how to bind WL RF-paths to BT devices for
-1+1, 2+2, 2+0 and 0+2 MLO combinations. With the field always zero,
-those branches silently treated every MLO combination as 2+0,
-producing an incorrect WL/BT binding whenever the real combination
-was 1+1, 2+2 or 0+2.
+The dump path runs after command timeouts or firmware crashes, so a
+bogus device can first force an error to trigger the dump and then
+report a bogus dump_num.
 
-Set rf_combination to the matching BTC_MLO_RF_* value in each of the
-2+0, 0+2 and 1+1/2+2 branches so the binding logic sees the actual
-RF combination.
+Limit dump_num to the table size instead of aborting the dump. This
+is not expected to change the behavior on normal devices.
 
-Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20261004034520.33695-16-pkshih@realtek.com
+Discovered by Atuin - Automated Vulnerability Discovery Engine.
+
+Assisted-by: LLM
+Signed-off-by: Tianchu Chen <flynnnchen@tencent.com>
+Acked-by: Brian Norris <briannorris@chromium.org>
+Link: https://patch.msgid.link/33a45fd59b5569cbce79142d2e012e191989ec26@linux.dev
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `57dc6b251419` to the checked-out v7.3.6 tree with one
-context adjustment.** On RTL8922D, the local driver can select 0+2 or
-1+1 while its Bluetooth coexistence code still interprets the RF paths
-as 2+0. In a focused test where Bluetooth overlapped Wi-Fi on hardware
-band 1, the original code selected hardware band 0. The adapted fix
-selected band 1. It builds against this checkout and applies without the
-rest of the upstream series. [Verified v7.3.6 backport
-patch](/tmp/rtw89-rf-review.l1TFm6K7/backport.patch)
+# wifi: mwifiex: bound SDIO fw dump count by memory table size (upstream
+dbca9dfd3bfc6), evaluated for v7.3.6
 
-### Phase 1 — Commit message
+**Recommendation: backport.** The fix is a 3-line clamp that stops a
+device-supplied count from writing past a 15-entry static table into the
+driver's `.data`. The buggy loop has been there since v3.17, and the
+patch applies to this tree without changes. The main point against:
+Johannes Berg removed the author's `Fixes:` and `Cc: stable` tags when
+he applied it, and the trigger needs a misbehaving SDIO device.
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `wifi: rtw89: coex`. The verb is **set**. The intent
-is to record the active RF combination when updating Wi-Fi multi-link
-operation (MLO) state. |
-| 1.2 | The complete trailers are `Signed-off-by: Ching-Te Ku
-<ku920601@realtek.com>`, `Signed-off-by: Ping-Ke Shih
-<pkshih@realtek.com>`, and the [Link trailer](https://patch.msgid.link/2
-0261004034520.33695-16-pkshih@realtek.com). There are no `Fixes`,
-`Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc`
-trailers. |
-| 1.3 | The author describes a silent binding error. The driver updates
-the link status and per-path bands but leaves `rf_combination` at zero,
-the valid encoding for 2+0. The message gives no affected release, crash
-trace, or measured radio symptom. |
-| 1.4 | This is a correctness fix despite the neutral subject. Two
-existing binding routines make decisions from the omitted field. |
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **1.1 Subject.** Subsystem: `wifi: mwifiex:` (SDIO). Verb: "bound".
+  Intent: limit the device-reported number of dump regions to the size
+  of the static table.
+- **1.2 Tags.**
+  - Committed version: `Assisted-by: LLM`, author SoB (Tianchu Chen,
+    Tencent), `Acked-by: Brian Norris` (mwifiex reviewer), `Link:` to
+    the v2 posting, SoB from Johannes Berg (wireless maintainer).
+  - No Reported-by, Tested-by or syzbot. The bug was found by the
+    "Atuin" automated vulnerability tool.
+  - The submitted v1 and v2 both carried `Fixes: 54881c6b37c8d
+    ("mwifiex: add firmware dump feature for SDIO")` and `Cc:
+    stable@vger.kernel.org`. Both were removed when the patch was
+    applied.
+- **1.3 Body.**
+  - `dump_num` is a `u8` read from a device register.
+  - It indexes the 15-entry static `mem_type_mapping_tbl[]` with no
+    bounds check.
+  - Each iteration past the table reads `mem_name` and `done_flag`, and
+    writes a vmalloc pointer and a device-controlled size into adjacent
+    `.data` (about 5.6 KiB at `dump_num` = 255).
+  - The dump runs after command timeouts or firmware crashes, so a bogus
+    device can cause a timeout first and then report a bad count.
+- **1.4 Hidden fix?** No. It openly fixes an out-of-bounds write.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `drivers/net/wireless/realtek/rtw89/coex.c`. Seven
-insertions, zero deletions, three hunks, all in `_update_wl_mlo_info()`.
-|
-| 2.2 | The first hunk records 2+0 for the MAC 0 cases and the default.
-The second records 0+2 for the MAC 1 cases. The third records 2+2 for
-`MLO_2_PLUS_2_2RF` and 1+1 for both 1+1 cases and `DBCC_LEGACY`. All
-three run during ordinary link-state updates. |
-| 2.3 | The bug is an omitted state update. `_reset_btc_var()` clears
-the coexistence state. Without a subsequent write, the binding routines
-map both RF paths to hardware band 0. On a 0+2 configuration both belong
-to band 1. On a split configuration the paths belong to different bands.
-[Reset](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:1134) · [Binding
-logic](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:8341) |
-| 2.4 | The assignments match the existing switch and enum. Explicitly
-writing 2+0 also restores the correct value after a mode transition. The
-change adds no allocation, locking, interface, or structure-layout
-change. Regression risk is low. |
+## Phase 2: Diff
 
-### Phase 3 — Git history
+- **2.1 Scope.** One file,
+  `drivers/net/wireless/marvell/mwifiex/sdio.c`, +3 lines in
+  `mwifiex_sdio_fw_dump()`.
+- **2.2 Flow.**
+  - Before: the loop runs `dump_num` times (up to 255) over a 15-entry
+    table.
+  - After: `dump_num` is clamped to `ARRAY_SIZE(mem_type_mapping_tbl)`
+    and the dump continues.
+  - Only the firmware-dump error-recovery path is affected.
+- **2.3 Bug type.** Out-of-bounds read and write on a static array,
+  indexed by a value the device controls.
+- **2.4 Quality.**
+  - Obviously correct.
+  - Devices reporting 15 or fewer regions behave exactly as before.
+  - Devices reporting more used to corrupt memory and now dump only 15
+    regions.
+  - v1 aborted the dump instead; v2 switched to clamping, and Brian
+    Norris called that "probably a better one".
+  - Regression risk is effectively zero.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame traces the switch and field to `ccd57356f311`, first
-present in v6.17. The binding decisions that make the omission
-consequential came from `564dd7a95047`, first present in v7.3. Both are
-ancestors of this checkout. |
-| 3.2 | There is no `Fixes` target. The introduction points above were
-established independently from blame, commit contents, and release
-ancestry. |
-| 3.3 | Local file history includes `af7f59e8e876`, which updated per-
-path role information, and subsequent Bluetooth binding-weight fixes.
-Upstream posted this candidate as patch 15/15. Its assignments use
-fields and constants already in v7.3.6. |
-| 3.4 | Ching-Te Ku authored both the original MLO switch and the
-binding consumers, as well as recent coexistence fixes. Ping-Ke Shih,
-the second signatory and committer, is the listed rtw89 maintainer.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:23044) |
-| 3.5 | Upstream commit `6e8e123df1d8` added the `dbcc_en = 1` line used
-as context by hunk 3. The RF assignments do not read `dbcc_en`. Placing
-them before the local dual-band branch’s `break` is sufficient. The
-earlier series conversion to per-band arrays is also unnecessary. |
+## Phase 3: Git history
 
-### Phase 4 — Mailing list
+- **3.1 Blame.** The `dump_num` read and the loop come from
+  54881c6b37c8d (Amitkumar Karwar, 2014-06-19), first released in v3.17.
+- **3.2 Fixes target.** 54881c6b37c8d is in this tree (`git merge-base
+  --is-ancestor` succeeds). The table in this tree is the same 15
+  entries (lines 500-516).
+- **3.3 File history.** Recent changes to `sdio.c` in 7.3 are unrelated
+  (host MLME, constify). Upstream after v7.3 the file has only this fix
+  plus treewide kmalloc conversions. It is a standalone patch, not part
+  of a series.
+- **3.4 Author.** An outside contributor who sent several Atuin-found
+  fixes in the same period (also libertas 076e00b142a25 and cw1200
+  d4b21975f47b1).
+- **3.5 Dependencies.** None. `ARRAY_SIZE` and the static table are
+  already there.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the exact patch ID. `-a` found one revision,
-v1. The 17-message thread contains the cover letter, 15 patches, and a
-maintainer reply confirming application to `rtw-next`. It contains no
-patch-specific objection, test report, or stable nomination.
-[Patch](https://lore.kernel.org/linux-
-wireless/20261004034520.33695-16-pkshih@realtek.com/) · [Maintainer
-reply](https://lore.kernel.org/linux-wireless/fa5509bf-e2f6-4480-a42b-
-72245c30c324@RTKEXHMBS06.realtek.com.tw/) |
-| 4.2 | `b4 dig -w` and the message headers identify Ping-Ke Shih as
-sender, `linux-wireless@vger.kernel.org` as recipient, and Ching-Te Ku
-on copy. The thread records maintainer acceptance. |
-| 4.3 | The `Link` points to the patch itself. Searching the binding-
-error description returned the submission thread. No independent bug
-report, affected-user count, or hardware measurement was verified. |
-| 4.4 | The broader series updates coexistence for newer firmware and
-dual Bluetooth. Patch 15 corrects state already consumed locally. The
-standalone build and binding tests below used none of the other 14
-patches. [Series cover letter](https://lore.kernel.org/linux-
-wireless/20261004034520.33695-1-pkshih@realtek.com/) |
-| 4.5 | Targeted stable-list searches returned no matches in the
-accessible index. Direct archive access was restricted and broader
-queries timed out, so stable-list coverage is incomplete. |
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics
+- **4.1 Revisions.** `b4 dig -a` found two:
+  - v1 (2026-09-04) aborted the dump with an error message.
+  - v2 (2026-09-23) clamps instead; this is the committed version.
+  - Patchwork marked v1 "Changes Requested" without any comment on the
+    list.
+- **4.2 Review.**
+  - On v1, Brian Norris wrote: "I'm not sure if we're in the business of
+    distrusting SDIO registers, but sure? Acked-by". He also pointed out
+    that the per-region size register can drive very large allocations.
+  - On v2 he gave an `Acked-by` and preferred the clamp.
+  - Neither version received a NAK.
+- **4.3 Bug report.** None. The issue was found by a tool.
+- **4.4 Related patches.**
+  - The libertas and cw1200 siblings from the same author also had
+    `Fixes:` and `Cc: stable` removed by Johannes. I confirmed this on
+    the lore posting for libertas.
+  - Johannes kept `Cc: stable` on 8 of 113 wireless commits he applied
+    after v7.3, including 3 that went through wireless-next during the
+    merge window. So the removal was a choice about these patches, not
+    his routine for wireless-next.
+  - I found no message from him explaining why.
+- **4.5 Stable list.** No discussion of this patch found on lore.
 
-| Step | Record: |
-|---|---|
-| 5.1 | `_update_wl_mlo_info()` is the sole modified function. |
-| 5.2 | Its sole direct caller is `_update_wl_info()`, gated by
-`BTC_FEAT_MLO_SUPPORT`. `_ntfy_role_info()` invokes it on a role
-refresh, including station connection completion. [Feature
-gate](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:7693) · [Role
-refresh](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:9221) |
-| 5.3 | The function queries both channel contexts with
-`rtw89_query_mr_chanctx_info()`, reads `rtwdev->mlo_dbcc_mode`, and
-calls `_update_wl_link_mode()`. All four RF-combination assignments
-derive from that same mode. [Local producer](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:7251) |
-| 5.4 | The verified path starts at mac80211’s `BSS_CHANGED_ASSOC`
-callback, goes through station association and
-`rtw89_core_sta_link_assoc()`, then reaches the coexistence role
-notification. After refreshing state, the notification calls
-`_run_coex()`, which calls `_set_coex_binding()`. That function computes
-the overlap maps and calls `_set_bind_info()` for both time- and
-frequency-division binding. [Association callback](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/mac80211.c:709) · [Connection
-notification](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/core.c:5957) · [Binding
-calls](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:8354) |
-| 5.5 | Both consumers have a separate `RTW89_MR_WTYPE_MLD2L1R_NONMLD`
-branch for firmware-driven switching. That branch uses the active
-hardware-band map. The demonstrated failure is in the ordinary
-`rf_combination` branch. [First consumer](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:8163) · [Second
-consumer](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:8333) |
+## Phase 5: Code semantics
 
-### Phase 6 — Local applicability
+- **5.1 Function modified:** `mwifiex_sdio_fw_dump()`.
+- **5.2 Callers.**
+  - `mwifiex_sdio_device_dump_work()` (when `fw_dump_enh` is not set),
+    run from `mwifiex_sdio_work()`.
+  - That work is queued by `mwifiex_sdio_device_dump()`
+    (`if_ops.device_dump`).
+  - `device_dump` is called from the command-timeout path in
+    `cmdevt.c:1015`, just before the card reset. `sdio.c:950` also sets
+    the same dump bit.
+- **5.3 Callees.** `sdio_readb()`, `mwifiex_sdio_rdwr_firmware()` and
+  `vmalloc()`. The pointer and size are stored into the (out-of-bounds)
+  table entry.
+- **5.4 Reachability.** Not reachable from userspace. It needs the SDIO
+  device to time out or crash and then report a count over 15. Only
+  chips with `can_dump_fw = true` take this path; six of the ten chip
+  descriptors in `sdio.c` have it.
+- **5.5 Similar patterns.** `mwifiex_pcie_fw_dump()`
+  (`pcie.c:2712-2723`) has the same unbounded `fw_dump_num` loop, and it
+  is still unfixed upstream. That is a separate gap and does not affect
+  this decision.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `HEAD` is exactly `v7.3.6`, commit `1a0388846138`. The local
-switch has all affected cases, the coexistence state is zeroed, and a
-driver-wide search found no writer to the live
-`wl.mlo_info.rf_combination` field. [Local switch](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:7336) · [Enum
-values](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.h:311) |
-| 6.2 | `git apply --check --verbose` accepted upstream hunks 1 and 2
-and rejected hunk 3 at the absent `dbcc_en` context. The adapted seven-
-line patch passed `git apply --check`, and the complete adapted `coex.c`
-compiled to `coex.o` against this checkout. |
-| 6.3 | Path-limited history and inspection of the live producer found
-no equivalent local fix. The working-tree driver source matches `HEAD`.
-|
+## Phase 6: This tree (v7.3.6)
 
-### Phase 7 — Subsystem
+- **6.1** The buggy code is present, identical to the upstream pre-
+  image. The blob hash `f039d6f19183a` matches the patch's `index` line.
+- **6.2** `git apply --check` succeeds; it applies cleanly.
+- **6.3** No related fix is in `stable/linux-7.3.y`. 7.3.y is the newest
+  stable branch (7.4 is not released), so no newer tree is waiting on
+  it.
 
-| Step | Record: |
-|---|---|
-| 7.1 | Realtek rtw89 Wi-Fi/Bluetooth coexistence. **PERIPHERAL** in
-scope, with a direct effect on binding policy for affected adapters. |
-| 7.2 | The last 20 local rtw89 commits show active development,
-including RTL8922DE enablement, coexistence updates, Bluetooth link-
-weight corrections, and driver fixes. |
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+- **7.1** The mwifiex SDIO driver (Marvell/NXP 88W87xx/89xx), used on
+  embedded and ARM boards and Chromebooks. Criticality: important, but
+  limited to users of this driver.
+- **7.2** Moderately active: host MLME additions, plus a series of
+  input-validation fixes in this cycle.
 
-| Step | Record: |
-|---|---|
-| 8.1 | The verified population is RTL8922D hardware served by
-`CONFIG_RTW89_8922DE`, including RTL8922DE/DE-VS. Its `para_ver` is
-`0x3ff`, which enables the required bit 4. [Chip
-configuration](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3775) ·
-[Kconfig](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/Kconfig:175) |
-| 8.2 | The local channel selector explicitly produces 0+2 for hardware
-band 1 alone and 1+1 for both bands. A normal association can therefore
-reach the faulty logic. A binding difference requires a relevant radio
-overlap. Trigger frequency and an independent unprivileged trigger were
-not established. The direct `NL80211_CMD_CONNECT` operation is
-permission-gated. [Mode selector](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/chan.c:478) · [Connect
-permissions](/home/sasha/linux-cve/net/wireless/nl80211.c:20115) |
-| 8.3 | **MEDIUM severity.** With mocked 2.4 GHz Bluetooth overlap on
-hardware band 1, the original code produced Wi-Fi hardware-band mask `1`
-(band 0). The adapted code produced mask `2` (band 1) and the expected
-Bluetooth binding. This establishes a functional coexistence error.
-Over-the-air throughput, audio quality, and disconnect rates were not
-measured. |
-| 8.4 | **Moderate, hardware-specific benefit and low regression risk.**
-The change corrects reachable binding decisions using an existing field.
-A focused test of the actual producer and both binding consumers passed
-**12/36** checks before the fix and **36/36** after it. |
+## Phase 8: Impact and risk
 
-### Phase 9 — Synthesis
+- **8.1 Who is affected:** users of mwifiex SDIO hardware on the
+  non-`fw_dump_enh` dump path.
+- **8.2 Trigger:** a firmware timeout or crash, followed by the device
+  reporting a dump count above 15. That needs malicious or seriously
+  broken hardware or firmware. Unprivileged users cannot trigger it.
+- **8.3 Severity when triggered:** up to about 5.6 KiB of the module's
+  `.data` overwritten with kernel pointers and device-chosen values.
+  That is memory corruption, which can lead to a crash or worse.
+  **HIGH** when hit, but rare.
+- **8.4 Risk vs benefit:** the benefit is moderate (closes an OOB write;
+  precedent: 7.3.y already carries 40bd161aa1544, "mm81x: validate YAPS
+  receive framing", which also validates device-controlled register
+  counts). The risk is close to nil: 3 lines with no behavior change for
+  real devices. The balance favours backporting.
 
-**9.1 Record:** The evidence for backporting is the reachable 0+2 and
-1+1 modes, the demonstrated wrong-band decision, the passing adapted
-build, and the corrected binding results. The costs are a small context
-adjustment and the limited hardware scope. Remaining uncertainties are
-field incidence, over-the-air effects, and hardware reachability of 2+2
-in this checkout. The recommendation rests on the verified 0+2 and 1+1
-paths.
+## Phase 9: Synthesis
 
-**9.2 Record:** Applying the [local stable-kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8) gives the following results.
+**For:**
+- Real out-of-bounds write into kernel `.data`.
+- Trivial, obviously correct clamp; acked by the mwifiex reviewer.
+- The author nominated it for stable.
+- Bug dates to v3.17 and exists here; clean apply with no dependencies.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Mapping matches the existing
-cases. The adapted driver object compiled and all 36 focused checks
-passed with mocked channel state. |
-| Fixes a real bug affecting users | PASS | The station-association path
-can compute the wrong hardware-band binding on a supported adapter. |
-| Important issue | PASS | A reachable configuration misses the actual
-Wi-Fi/Bluetooth overlap and selects the wrong coexistence binding. |
-| Small and contained | PASS | Seven insertions in one function. |
-| No new feature or API | PASS | Populates an existing field for
-existing consumers. |
-| Can apply to this tree | PASS | The context-adjusted backport passed
-the apply check and build. |
+**Against:**
+- The maintainer removed the `Fixes:` and `Cc: stable` tags, and did the
+  same on two sibling patches.
+- Only reachable with a misbehaving SDIO device. The reviewer doubted
+  that SDIO registers need to be treated as untrusted.
+- No real-world report.
 
-**9.3 Record:** Ordinary driver logic fix. No device-ID, quirk, DT,
-build, or documentation exception is needed.
+**Unresolved:** why Johannes removed the stable tags. I found no stated
+reason.
 
-**9.4 Record:** Backport the seven assignments and control-flow lines
-with the verified hunk-3 adjustment.
+**Stable rules:**
+1. Obviously correct: PASS (simple clamp, reviewed and acked).
+2. Real bug: PASS (out-of-bounds index on a device-controlled count,
+   confirmed in this tree's code).
+3. Important: PASS, marginally (memory corruption, but only with bad
+   hardware).
+4. Small: PASS (+3 lines).
+5. No new features: PASS.
+6. Applies here: PASS (clean `git apply --check`).
 
-### Verification
+**Exception category:** none applies.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited upstream history. `git
-show` confirmed the author, body, trailers, and commit identity. |
-| 2 | `git show --numstat --patch` confirmed `+7/−0` and three hunks.
-Read the producer, reset, enum, and both consumers to check the mapping.
-|
-| 3 | Ran targeted `git blame`, inspected the introducing and context
-commits, checked release boundaries with `git merge-base --is-ancestor`,
-and read file- and author-limited history plus `MAINTAINERS`. These
-established provenance, contributor roles, and the missing context line.
-|
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read the
-17-message mailbox and searched lore by subject, failure description,
-and stable list ID. Browser access failed and direct requests returned
-HTTP 403. The `b4` mailbox supplied the original discussion. Targeted
-stable-index queries returned no matches and broader checks timed out. |
-| 5 | Used source searches and function-body reads to trace association,
-role refresh, capability gating, mode selection, coexistence execution,
-and both binding consumers. Checked the firmware-driven special case
-separately. |
-| 6 | `git describe --exact-match HEAD`, the Makefile, and `git rev-
-parse HEAD` agreed on the target. Checked original and adapted patches,
-compiled the complete adapted driver object in a temporary directory,
-and verified the checkout’s driver source remained unchanged. |
-| 7 | Read the rtw89 maintainer entry, Kconfig, Makefile, chip
-configuration, and last 20 path-limited subsystem commits. |
-| 8 | Executed the local update and binding functions before and after
-adaptation with mocked channel data. The matrix covered eight named
-switch cases plus the default, both hardware-band arguments, and both
-binding mechanisms. An initial harness build omitted a file-local link-
-mode enum. Including the checkout’s enum resolved it. The original
-passed 12/36 checks and the adaptation passed 36/36. |
-| 9 | Compared the verified behavior, patch size, upstream provenance,
-applicability, and test results with the checked-out stable rules.
-Hardware testing, field impact, and exhaustive stable-list coverage
-remain unverified. |
+**Decision:** the change cannot regress real hardware and closes a
+memory-corruption path present since v3.17. The removed tags argue for
+caution, but they don't outweigh a risk-free fix for an out-of-bounds
+write.
+
+## Verification
+
+- [Phase 1] `git show dbca9dfd3bfc6`: tags as listed; no `Fixes:` or
+  `Cc: stable` in the committed version.
+- [Phase 2] Read `mwifiex_sdio_fw_dump()` in this tree
+  (`sdio.c:2760-2880`): `u8 dump_num` from `sdio_readb()`, loop indexes
+  `mem_type_mapping_tbl[idx]`, writes `entry->mem_ptr` and
+  `entry->mem_size`. The table has 15 entries (lines 500-516).
+- [Phase 3] `git blame -L 2790,2802`: lines from 54881c6b37c8d (2014).
+  `git describe --contains` places it in the v3.17 merge window. `merge-
+  base --is-ancestor` confirms it is in HEAD.
+- [Phase 3] `git log` on `sdio.c` (HEAD and v7.3..origin/master): no
+  prerequisites.
+- [Phase 4] `b4 dig -a`: v1 and v2 found. The thread mbox shows v2 with
+  `Fixes:` + `Cc: stable` and Brian Norris's Acked-by.
+- [Phase 4] `lei q` on the v1 msgid: v1 aborted the dump; Brian's
+  "distrusting SDIO registers" comment and Acked-by.
+- [Phase 4] `lei q` on the libertas sibling: its submission had `Cc:
+  stable`; the committed 076e00b142a25 does not.
+- [Phase 4] Counted Johannes-applied wireless commits after v7.3: 113
+  total, 8 with `Cc: stable`, 3 of those merged by v7.4-rc1.
+- [Phase 4] `lei q` for the subject or SHA after 2026-09-01: no stable-
+  list thread. `grep` in `~/vulns/cve/published`: no CVE.
+- [Phase 5] `grep` callers: `device_dump` is called from `cmdevt.c:1015`
+  (command timeout), leading to `mwifiex_sdio_device_dump` and then
+  `mwifiex_sdio_fw_dump`. Counted `can_dump_fw = true` entries.
+- [Phase 5] `pcie.c:2712-2723`: the same unbounded pattern exists on the
+  PCIe path.
+- [Phase 6] `git describe HEAD` = v7.3.6. Blob `f039d6f19183a` matches
+  the patch pre-image. `git apply --check` is clean. Not in
+  `stable/linux-7.3.y`. The fix is in v7.4-rc1.
+- UNVERIFIED: the exact layout of what follows `mem_type_mapping_tbl` in
+  `.data` (it depends on the compiler), and Johannes's reason for
+  removing the stable tags.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/coex.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/net/wireless/marvell/mwifiex/sdio.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
-index 28c02be94df90..dea43769e0e44 100644
---- a/drivers/net/wireless/realtek/rtw89/coex.c
-+++ b/drivers/net/wireless/realtek/rtw89/coex.c
-@@ -7358,6 +7358,7 @@ static void _update_wl_mlo_info(struct rtw89_dev *rtwdev, u8 hw_band)
- 		rf_band = wl->rf_band_map[RTW89_PHY_0];
- 		mlo_info->path_rf_band[BTC_RF_S0] = rf_band;
- 		mlo_info->path_rf_band[BTC_RF_S1] = rf_band;
-+		mlo_info->rf_combination = BTC_MLO_RF_2_PLUS_0;
- 		break;
- 	case MLO_0_PLUS_2_1RF: /* 0+2 */
- 	case MLO_0_PLUS_2_2RF:
-@@ -7370,6 +7371,7 @@ static void _update_wl_mlo_info(struct rtw89_dev *rtwdev, u8 hw_band)
- 		rf_band = wl->rf_band_map[RTW89_PHY_1];
- 		mlo_info->path_rf_band[BTC_RF_S0] = rf_band;
- 		mlo_info->path_rf_band[BTC_RF_S1] = rf_band;
-+		mlo_info->rf_combination = BTC_MLO_RF_0_PLUS_2;
- 		break;
- 	case MLO_1_PLUS_1_1RF: /* 1+1 */
- 	case MLO_1_PLUS_1_2RF: /* 1+1 */
-@@ -7406,6 +7408,11 @@ static void _update_wl_mlo_info(struct rtw89_dev *rtwdev, u8 hw_band)
- 		}
- 
- 		wl_rinfo->dbcc_en = 1; /* two HW-band both active */
-+
-+		if (mlo_info->link_status == MLO_2_PLUS_2_2RF)
-+			mlo_info->rf_combination = BTC_MLO_RF_2_PLUS_2;
-+		else
-+			mlo_info->rf_combination = BTC_MLO_RF_1_PLUS_1;
- 		break;
+diff --git a/drivers/net/wireless/marvell/mwifiex/sdio.c b/drivers/net/wireless/marvell/mwifiex/sdio.c
+index f039d6f19183a..c15d6e1dd8f63 100644
+--- a/drivers/net/wireless/marvell/mwifiex/sdio.c
++++ b/drivers/net/wireless/marvell/mwifiex/sdio.c
+@@ -2795,6 +2795,9 @@ static void mwifiex_sdio_fw_dump(struct mwifiex_adapter *adapter)
+ 		mwifiex_dbg(adapter, ERROR, "SDIO read memory length err\n");
+ 		goto done;
  	}
++	/* Limit the dump count to the memory table size */
++	if (dump_num > ARRAY_SIZE(mem_type_mapping_tbl))
++		dump_num = ARRAY_SIZE(mem_type_mapping_tbl);
  
+ 	/* Read the length of every memory which will dump */
+ 	for (idx = 0; idx < dump_num; idx++) {
 -- 
 2.53.0
 
