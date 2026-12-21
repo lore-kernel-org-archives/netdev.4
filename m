@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875003;
-	b=Rzx9F4F6JO1y02Wlabr7kBEQfxbAxzwfT9r4qekah7T3hYydHKQcfLy4x+1g7msNoC8e
-	 n4bg8TiIIWfno6lfe5mtuoY6zUbLrO6IaU77Wb/XuI4Hmphi17Nt+jwuRaKNFEybqk4af
-	 RM3gc6UEh61RskxnXAL9aoGv8pbxbwpUdm3qkBalZToc4Qn4qGPu8gHkGheyxrfpJevnp
-	 41xIqQqmy9TofyVrB8WpdLbDHHSAbc3yJPvo4PemLLXOwpToyxzf3MVGU+4n0Ue01b7h4
-	 9PNGOTE/UiF81tS+FaUjRdEWYpCfDKpxHTcCFqjOUV1cv00G9/mo/CBl040vn0EPosg==
+	t=1797875028;
+	b=SVxjvg9KG/caW5zceobcsCJ3fZSVDQsrFcNhTK9HYXFr9oEqTkeY4k/NId4attaeGycO
+	 Lo1/gweO+y/Ky+n4FADkwwlCn9Hf7p2dcL+y8M6G/yKDYfaRC/LJH/SThd/xXb7gtdOwp
+	 /264IruGu5325rPvsVGmjqAWGjkfIABX+T8KkRXaH8Y5E8aEKy/UJDb7kg39Cq3tUIhkG
+	 4sImMFpcp7aw6m93/AC/qAt17rClIGKOwA9I2D/5JlwRK9oS2i9ro62Tx2YdsBoF+9AD+
+	 uyKey8L0oSTj/IER2uNUN+WpN8pQi2odYk1bHtWrSac/lKN3kcaXwGJ8WbiD3AGIGlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875028;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=17rhRU4xNNfzMdE30kmyICNLpu1qlfzjHkcp02O70No=;
-	b=zy6KTkyBlfBVZunYctnl9gj4yUW/SnY3+PB8hpJgv1Dxe1HypkfXDfWJsdEvkj7Jzfzd
-	 P1h57YWYlM+RLFmRsDN1B3kWZvUnrVVJXGuGXY4OtOQW2r0jOrujVVE2EK6fOmjFpZ7W6
-	 n0MKmsOltIb0HEbVAlemidYSDbUoNwcfXETGardKvsLoHX/A7oHu81/mv0OMS8IeDfQJo
-	 GYv4/YqZbbSlbBIV796bUJAkQ1NPfiiKUgqdJHg60ULzWf8fnWFsNeEEC8AxXeXW9f8RG
-	 RuAbQfG/2qDa6ZmB1/+BebeeRoEWMOnV2mseriY0gMXKbkc3FTQwQO6GlUOYVUvhwWQ==
+	bh=eS20fybK0PDbnn7HOuSmiDfzTiGOBLjoi5vxIBiJUzU=;
+	b=3O3lJKTSr1r8duPhXXJCNNeMiKz0aZCbZCNnx223hVcSQV7VkXaiEkuq0Ph3nEWOni94
+	 W01OW95mdsBnInfGma4WvMhTH3sLlxairnYrtBESlJqLodFnyHvExB+cX9L2aKxqryN+F
+	 sxBbKb/3I5Sf1ERntRsTcwVc1244BCFGc6Xb6GiR0jNdbwYqT/Wux8hPUlxuFRG+X4Asl
+	 1CPCV1Z9jehqUgjOwJdALzQ0WLjBwfFihorFJR/T0lI5hE8j3LVG0uRyXi51iniOgud7r
+	 xfuwiA1tUrJkVAmai0Qfa8B/2/JUr5FCpTbM0jtsz5/EUpP/h9zz4yqxduyjNW2Xn3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mL50SFYX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVs0N+gd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 129F260C70F6;
-	Mon, 21 Dec 2026 17:43:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C92EE607350C;
+	Mon, 21 Dec 2026 17:43:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mL50SFYX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A11E1F008B4;
-	Mon, 21 Dec 2026 17:43:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVs0N+gd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B1431F000DA;
+	Mon, 21 Dec 2026 17:43:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875002;
-	bh=17rhRU4xNNfzMdE30kmyICNLpu1qlfzjHkcp02O70No=;
+	s=k20260515; t=1797875028;
+	bh=eS20fybK0PDbnn7HOuSmiDfzTiGOBLjoi5vxIBiJUzU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mL50SFYX9Oi27w6GOcbG9U40qJEzP0HzPu6VquAPkyGsFH6g3Fo81cmjpXvP3L+z9
-	 KuZ9eaEl0SrZwtFJO8D/IAgfcK/Ze3zH9nPWTx/OxpBol5rIPL+7t/PLQgjcdPi/zq
-	 VjH800vlaaz10+VHxQv14k1y/k5oRO1DgnD4mWWrEYCS0PbRgG/WCRjz03Fn6HiQ/n
-	 zGMP75b9vL4cx6PUpHQEphtHh5+PFDLpnLk2Lt3a7ENbLmgk3pWdRKjcRWLO2FBh/g
-	 mQV+5RDhLaqOhCScNnGUj1WBmJVmPZJMIRhaRBjokNPqP2pUlhql4Ph58sWW7UCnCm
-	 ixAiBlEMWRnUA==
+	b=gVs0N+gdKJkYniJgDgdVlH+/xSwCDcTocP8z7t1/5rSkUuyZRuBNR5z9v1EGRXXta
+	 xBeaY3rQl/GqfCqIPmt1Y/OAhLiXNdCoZa300XQzM5lkTLXmLL1yofz/ubpn/4DktC
+	 9xvc/VnspcUvKA5/54lEV2l8/clV11dUWJ5K1V1bUjFm7drEbm6X/cGBAHUf9jhxTj
+	 ZBW/mxxeVmEqNJbb7lGJn8QjWxq2rxx2R/FW2RA9HQeXvhLLen3P822e68r8y0EzMY
+	 ejor8guNdchk58PHsyJLFzBT1IOWSNEBCiAQ+59gxkgDNJi3JWJ6+0uGHlYfUs2ztB
+	 Adfk2nWLUeyEw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Ilya Maximets <i.maximets@ovn.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Ching-Te Ku <ku920601@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
-	shuah@kernel.org,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] selftests: netfilter: use KHDR_INCLUDES in CFLAGS
-Date: Mon, 21 Dec 2026 12:05:01 -0500
-Message-ID: <20261221171316.1184659-986-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: route BT sub-reports by bt_id for dual-BT support
+Date: Mon, 21 Dec 2026 12:05:15 -0500
+Message-ID: <20261221171316.1184659-1000-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,304 +75,350 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+From: Ching-Te Ku <ku920601@realtek.com>
 
-[ Upstream commit 9a5d20a88afb5dbb27bbe9003216f06fbdfd1e38 ]
+[ Upstream commit d5a10f34689c3d1439d02b70f7254249b126850c ]
 
-KHDR_INCLUDES is typically used to include headers from the kernel
-source directory instead of only relying on the ones from the host: they
-can be missing or outdated.
+RTL8922D supports dual BT (BT0 + BT1). The C2H report structs for
+fcxbtscan_v8 and fcxbtdevinfo carry a bt_id field that indicates which
+BT device sent the report; without routing the data always landed in
+bt0, silently dropping BT1 information.
 
-The kselftest doc recommends assigning KHDR_INCLUDES to CFLAGS in a
-target Makefile. lib.mk will set KHDR_INCLUDES to "-isystem
-$(top_srcdir)/usr/include" if the user didn't set it, e.g. if the kernel
-was built in a different build directory.
+fcxbtscan_v8: the existing code used a local 'tbt' for the scan array
+copy but then wrote scan_info_update to the outer 'bt' (always bt0).
+Reassign 'bt' from bt_id so the update flag reaches the correct device.
 
-Other net targets have KHDR_INCLUDES added to their CFLAGS.
+fcxbtdevinfo_v8: no bt_id routing existed at all. In v8 the rsvd byte
+carries bt_id; add a version check and redirect 'a2dp' to the selected
+device's a2dp descriptor.
 
-Link: https://docs.kernel.org/dev-tools/kselftest.html#contributing-new-tests-details
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Reviewed-by: Ilya Maximets <i.maximets@ovn.org>
-Link: https://patch.msgid.link/20260904-net-sft-nf-khdr_includes-v1-1-92455af428e9@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+btver_v8 and btafh_v8 already route correctly and are untouched.
+
+Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260916072238.62574-8-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `9a5d20a88afb` to the checked-out Linux v7.3.6 tree.** I
-reproduced a build failure in this tree’s `conntrack_dump_flush`
-selftest helper. With older Debian UAPI headers on the compiler’s search
-path, the unpatched build failed on an undeclared `__NR_pidfd_open`,
-even though the exported v7.3.6 headers defined it. The candidate made
-the compiler use those headers, and all seven netfilter helpers built.
-The patch applies cleanly and changes one Makefile assignment.
+**Backport `d5a10f34689c` to the checked-out v7.3.6 tree.** A valid
+report from BT1 can overwrite BT0’s A2DP device information and give the
+wrong Bluetooth controller a higher coexistence link weight. I
+reproduced both routing errors with the local driver functions. The
+patch applied cleanly, the patched driver object compiled, and all seven
+focused test cases passed.
+
+## Phase 1 — Commit message
+
+- **1.1 Record:** Subsystem `wifi: rtw89: coex`. The verb is `route`.
+  The stated intent is to use the firmware report’s Bluetooth device ID
+  when updating per-controller state.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Ching-Te Ku
+  <ku920601@realtek.com>`, `Signed-off-by: Ping-Ke Shih
+  <pkshih@realtek.com>`, and `Link:
+  https://patch.msgid.link/20260916072238.62574-8-pkshih@realtek.com`.
+  There are no reporter, tester, reviewer, acknowledgment, `Fixes`, or
+  stable trailers. [Original submission](https://patch.msgid.link/202609
+  16072238.62574-8-pkshih@realtek.com)
+- **1.3 Record:** The body identifies two distinct errors. The scan
+  handler already copies BT1’s scan parameters into BT1, then sets BT0’s
+  update flag. The device-info handler writes BT1’s device name, vendor
+  ID, and flush time into BT0. The author identifies RTL8922D and report
+  format v8, gives no affected kernel release, and reports no crash or
+  measured audio failure.
+- **1.4 Record:** Despite “for dual-BT support” in the subject, this is
+  a correctness fix. The driver already has two controller records,
+  requests these reports, and receives a controller ID. The defect is
+  the destination of the writes.
+
+## Phase 2 — Diff
+
+- **2.1 Record:** One file, `drivers/net/wireless/realtek/rtw89/coex.c`,
+  changes by **6 additions and 3 deletions**. Both hunks are in
+  `_update_bt_report()`.
+- **2.2 Record:** In the v8 scan case, the patch selects `bt` before
+  copying the array. The existing `if (scan_update)` then sets the flag
+  on the same controller. In the device-info case, the patch selects
+  `a2dp_desc` from `pdev->rsvd` only when `fcxbtdevinfo == 8`. Both
+  changes affect normal firmware report processing. [Scan
+  handler](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:1584) · [Device-info
+  handler](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:1647)
+- **2.3 Record:** This is a wrong-destination logic bug. Both
+  destinations are valid, embedded structures, so the symptom is
+  silently incorrect controller state. The scan validity check and the
+  device-field byte-order conversions are preserved.
+- **2.4 Record:** The fix is surgical. The v8 device branch confines the
+  new interpretation of the reserved byte to the format identified by
+  the author. I specifically tested a v7 device report with a nonzero
+  reserved byte. It continued to update BT0.
+
+## Phase 3 — Git history
+
+- **3.1 Record:** Blame on both the candidate’s parent and local `HEAD`
+  attributes the v8 scan branch to `068daf7086fcc`. The shared flag
+  assignment predates it in `262cc19ea902`. The device-info writes date
+  to `e3ec7017f6a2`, but `5c071a06bbba` introduced the RTL8922D profile
+  selecting device-info v8. Both v8 commits entered mainline in the v7.3
+  cycle and are ancestors of this checkout.
+- **3.2 Record:** There is no `Fixes:` target. I followed the
+  introducing commits identified by blame and firmware-table history.
+  The original single-controller writes alone do not date the dual-
+  controller bug.
+- **3.3 Record:** Local history includes `ffb7d6a1c62fa`, which
+  unblocked v8 report parsing, and `cf7f33eb04618`, which fixed other
+  dual-Bluetooth parsing. Inspection of the current handler confirms
+  both candidate defects survive those changes. The candidate was
+  submitted as patch 7 of 15.
+- **3.4 Record:** Ching-Te Ku is a regular contributor to this code and
+  authored the original v8 sub-report handler. Ping-Ke Shih is the
+  listed rtw89 maintainer and signed the candidate. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:23044)
+- **3.5 Record:** The required v8 scan structure, device-info byte,
+  `bt0`, `bt1`, firmware profiles, and RTL8922DE driver support all
+  exist locally. The preceding six series patches do not modify
+  `_update_bt_report()`. This patch applies, compiles, and corrects the
+  tested behavior independently.
+
+## Phase 4 — Mailing list
+
+- **4.1 Record:** `b4 dig` matched the exact patch ID to the September
+  16, 2026 submission. `b4 dig -a` found v1 only. The archived thread
+  has no direct reply to patch 7, no objection, and no request to change
+  its routing logic. [Patch and thread](https://lore.kernel.org/linux-
+  wireless/20260916072238.62574-8-pkshih@realtek.com/)
+- **4.2 Record:** `b4 dig -w` identified Ping-Ke Shih, `linux-
+  wireless@vger.kernel.org`, and Ching-Te Ku. The mail headers show Shih
+  sent the patch to linux-wireless with Ku copied. The maintainer’s
+  series reply records upstream acceptance. It supplies no independent
+  hardware-test result. [Maintainer
+  reply](https://lore.kernel.org/linux-wireless/4170fedf-
+  ee05-496e-8b9a-f67fb367d33e@RTKEXHMBS05.realtek.com.tw/)
+- **4.3 Record:** The commit link leads to the patch submission. A
+  wireless-archive search for `scan_info_update` and `BT1` found the
+  candidate and related development patches. I found no separate user
+  report, affected-user count, or measured audio symptom. [Wireless
+  archive search](https://lore-kernel.gnuweeb.org/linux-
+  wireless/?q=%22scan_info_update%22+%22BT1%22)
+- **4.4 Record:** The series covers several RTL8922DE coexistence
+  changes. Patch 6 adds cycle-statistics report support. Patch 8
+  separates Bluetooth profile fields in a host-to-firmware command.
+  Neither supplies a field or function this fix needs. [Series cover
+  letter](https://lore.kernel.org/linux-
+  wireless/20260916072238.62574-1-pkshih@realtek.com/)
+- **4.5 Record:** Stable-archive searches for the subject phrase and for
+  `scan_info_update` with `BT1` returned no matches on the archive
+  mirror. I found no stable-specific nomination or objection in the
+  material reviewed. [Subject search](https://lore-
+  kernel.gnuweeb.org/stable/?q=%22route+BT+sub-reports%22) · [Bug-term
+  search](https://lore-
+  kernel.gnuweeb.org/stable/?q=%22scan_info_update%22+%22BT1%22)
+
+## Phase 5 — Code semantics
+
+- **5.1 Record:** `_update_bt_report()` is the only modified function.
+- **5.2 Record:** Its sole direct caller is `_chk_btc_report()`. After
+  checking the expected payload length and copying the payload, it
+  dispatches the Bluetooth report types to this handler. [Dispatch
+  site](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:2643)
+- **5.3 Record:** The affected branches copy scan entries, test their
+  window and interval, or convert the three little-endian A2DP fields to
+  CPU order. The fix adds only controller and descriptor selection. It
+  introduces no allocation, lock, or hardware I/O.
+- **5.4 Record:** The receive path is firmware C2H receive →
+  `rtw89_fw_c2h_irqsafe()` → wiphy work → `rtw89_fw_c2h_cmd_handle()` →
+  `rtw89_btc_c2h_handle()` → `btc_fw_event()` → `_parse_btc_report()` →
+  `_chk_btc_report()` → `_update_bt_report()`. This is a normal device
+  event. I found no direct unprivileged userspace entry point for
+  submitting this report. [Firmware dispatch](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/fw.c:9119) · [Coexistence event
+  handler](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:9798)
+- **5.5 Record:** The local v8 version and adaptive-frequency-hopping
+  handlers already select BT0 or BT1 from `bt_id`. I found no reader of
+  `scan_info_update` in rtw89. The A2DP vendor ID has a functional
+  consumer, however. `_update_bt_link_cnt()` adds 10 to the link weight
+  for vendor `0x4c` in its A2DP branch. The bound link weight is an
+  input to Bluetooth slot requests. The per-controller diagnostic output
+  also displays the affected A2DP fields. [Weight
+  calculation](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:7946) · [Slot
+  request](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:6505) · [Diagnostic
+  output](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:10053)
+
+## Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. Both erroneous assignments are present. The RTL8922D
+  firmware profiles starting at `0.35.94.0` and `0.35.111.0` select v8
+  for both report types. The driver also explicitly requests scan and
+  A2DP device reports based on the state of either controller. [Firmware
+  profiles](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:134) · [Report
+  enablement](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:6619)
+- **6.2 Record:** `git apply --check --verbose` succeeded on both hunks
+  with a seven-line offset. I applied the exact diff to a temporary copy
+  of the local file and built the full patched `coex.o` against this
+  checkout. No backport edits were necessary.
+- **6.3 Record:** Path-limited history found the original v8 support.
+  Direct inspection and the two failing pre-patch cases confirm there is
+  no equivalent correction in the local handler.
+
+## Phase 7 — Subsystem
+
+- **7.1 Record:** **PERIPHERAL** by scope. The change is confined to the
+  Realtek rtw89 Wi-Fi/Bluetooth coexistence driver. The tree exposes
+  RTL8922DE support through `CONFIG_RTW89_8922DE`. [Driver
+  configuration](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/Kconfig:175)
+- **7.2 Record:** The last 20 path-limited rtw89 commits show active
+  work on RTL8922DE enablement, coexistence policy, firmware parsing,
+  and driver fixes. The relevant hardware enablement commit,
+  `86c3125c75d79`, is an ancestor of `HEAD`.
+
+## Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is users of supported dual-
+  Bluetooth hardware running rtw89 with v8 reports. RTL8922D is the
+  verified target. Its local chip definition enables `BTC_FEAT_DUAL_BT`.
+  [RTL8922D capabilities](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3775) · [Feature
+  definition](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.h:269)
+- **8.2 Record:** A valid BT1 scan report exposes the misplaced flag. A
+  BT1 device-info report exposes the A2DP overwrite. The result follows
+  deterministically from the report ID. Hardware report frequency and
+  the number of users encountering it are unverified.
+- **8.3 Record:** **MEDIUM** severity. In a two-controller A2DP test, a
+  BT1 report carrying vendor `0x4c` produced weights **BT0 50, BT1 40**
+  before the patch and **BT0 40, BT1 50** afterward. This demonstrates
+  incorrect coexistence policy input as well as incorrect device
+  attribution. Audio degradation or a throughput change on hardware was
+  not verified.
+- **8.4 Record:** The benefit is concrete for affected devices, and
+  regression risk is low. Tests covered both v8 controller IDs, a scan
+  that should leave the update flag clear, and legacy scan and device
+  reports. The remaining uncertainty is hardware behavior under radio
+  traffic.
+
+## Phase 9 — Synthesis
+
+- **9.1 Record:** Evidence for backporting is the locally enabled
+  hardware support, two reproduced routing failures, a demonstrated
+  link-weight consequence, a clean apply, and a successful build. The
+  limitations are the narrow hardware population, lack of a demonstrated
+  consumer for the scan flag, and lack of an on-device test. The A2DP
+  result independently establishes functional impact.
+- **9.2 Record:** Applying the requested checklist and the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8) gives the following results.
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The selected controller owns
+both writes. All seven focused cases passed after the fix. |
+| Fixes a real bug affecting users | PASS | A BT1 device report
+overwrites BT0 metadata used by driver policy and diagnostics. |
+| Important issue | PASS | Medium-severity hardware correctness defect
+with a demonstrated wrong-controller link weight. |
+| Small and contained | PASS | Six additions and three deletions in one
+function. |
+| No new feature or API | PASS | Corrects the destination for existing
+reports on supported hardware. |
+| Applies to the local tree | PASS | Both hunks applied without edits
+and the patched driver object compiled. |
+
+- **9.3 Record:** No exception category is needed. This is an ordinary
+  correctness fix in an existing driver.
+- **9.4 Record:** Backport the candidate on its own to this checkout.
+  The local A2DP behavior justifies the change independently of any
+  assumed effect on audio quality.
 
 ## Verification
 
-### Phase 1 — Commit message
-
-| Step | Record: |
+| Phase | Verification performed and result |
 |---|---|
-| 1.1 Subject | `git show` identified the subsystem as `selftests:
-netfilter`, the action as `use`, and the intent as passing
-`KHDR_INCLUDES` to the compiler through `CFLAGS`. |
-| 1.2 Tags | `Signed-off-by: Matthieu Baerts (NGI0)
-<matttbe@kernel.org>` · `Reviewed-by: Ilya Maximets
-<i.maximets@ovn.org>` · `Signed-off-by: Jakub Kicinski
-<kuba@kernel.org>`. The two `Link` trailers point to the [kselftest
-documentation](https://docs.kernel.org/dev-
-tools/kselftest.html#contributing-new-tests-details) and the [patch
-submission](https://patch.msgid.link/20260904-net-sft-nf-
-khdr_includes-v1-1-92455af428e9@kernel.org). No other trailers appear in
-the commit. |
-| 1.3 Body | The author describes reliance on potentially missing or
-outdated host headers. The body identifies the include-path mechanism
-and its default. It gives no compiler diagnostic, crash report, or
-affected release. |
-| 1.4 Hidden fix | The neutral verb understates a build bug. The
-original reporter confirmed that the netfilter build ignored his UAPI
-changes until he supplied `USERCFLAGS` manually. [Original report](https
-://lore.kernel.org/275ba183-49fd-45b1-881d-0f362b4c74c0@ovn.org/) |
-
-### Phase 2 — Diff
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `git show --numstat --patch` showed one file, one
-hunk, **+2/−0**. The additions are `CFLAGS += $(KHDR_INCLUDES)` and a
-blank line. No function changed. [Netfilter Makefile](/home/sasha/linux-
-cve/tools/testing/selftests/net/netfilter/Makefile:3) |
-| 2.2 Before and after | Before the patch, none of the seven compiler
-commands passed the selected UAPI directory. Afterward, all seven passed
-it with `-isystem`. The existing target-specific libmnl flags still
-appeared on the commands that needed them. |
-| 2.3 Mechanism | The parent selftest Makefile exports `KHDR_INCLUDES`
-for the source or output tree. For a direct build, `lib.mk` supplies a
-default. Netfilter omitted the assignment that connects either value to
-the C compiler. [Parent Makefile](/home/sasha/linux-
-cve/tools/testing/selftests/Makefile:209) · [Default in
-lib.mk](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:77) |
-| 2.4 Quality | The change follows the documented kselftest convention
-and preserves the other compiler flags. GCC dependency files confirmed
-that the selected headers were actually read. The diff touches only
-userspace selftest compilation. |
-
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | `git blame -L 1,9` attributed the present
-Makefile opening to `3f189349e52a`, the move into `net/`, first released
-in v6.10. Inspecting the old path traced the underlying omission to
-`a64d558d8cf9`, which added the first compiled netfilter helper without
-a kernel-header include path. Ancestry checks placed that commit in v5.6
-and outside v5.5. |
-| 3.2 `Fixes` history | The committed message has no `Fixes` trailer.
-The posted v1 named the directory move. I checked that commit, its
-predecessor Makefile, and the reviewer’s proposed first-helper commit.
-Both historical commits are ancestors of local `HEAD`. The move carried
-the omission forward. |
-| 3.3 File history | The path-limited 20-entry log showed test additions
-and `f07f91a36090`, which reformatted the Makefile. The log from the
-directory move through `HEAD` showed no intervening correction to header
-selection. |
-| 3.4 Author | The author-filtered networking-selftests log showed
-Baerts contributing to MPTCP, OpenVPN and Open vSwitch selftests.
-`MAINTAINERS` lists him as an MPTCP maintainer and lists Pablo Neira
-Ayuso and Florian Westphal for Netfilter. |
-| 3.5 Prerequisites | `git show` and `git merge-base --is-ancestor`
-confirmed that `a52540522c95`, which made the `lib.mk` default available
-to direct builds, is in this checkout. The candidate uses that existing
-facility and builds independently of its series companion. |
-
-### Phase 4 — Mailing lists and external research
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig -c 9a5d20a88afb` matched the
-submission by patch ID. `-a` found v1 only, and `-m` retrieved the
-discussion. Maximets confirmed the change solved his local build problem
-and supplied `Reviewed-by`. His objection concerned the historical
-`Fixes` target. Kicinski separately attributed a CI interruption to a
-Rust build mixing source trees. [Patch review](https://lore.kernel.org/5
-d871ca2-1db4-47b8-bd48-34b3fa42961e@ovn.org/) · [CI
-discussion](https://lore.kernel.org/20260904115127.1c316a33@kernel.org/)
-|
-| 4.2 Recipients | `b4 dig -w` confirmed that the original recipients
-included Neira Ayuso, Westphal, Phil Sutter, Kicinski, Shuah Khan and
-Maximets, plus `netfilter-devel`, `netdev` and `linux-kselftest`.
-Maximets is the reviewer credited on the commit. |
-| 4.3 Bug report | `b4 mbox` retrieved the cover letter’s linked report.
-Maximets specifically identified **netfilter** as the target that
-ignored his modified UAPI headers. That establishes one affected
-developer. My separate reproduction used unmodified v7.3.6 test sources.
-[Reporter’s account](https://lore.kernel.org/275ba183-49fd-45b1-881d-
-0f362b4c74c0@ovn.org/) |
-| 4.4 Series | This was patch 1/2. `git show f1f4394a8bb4` confirmed
-that patch 2 changes only `net/forwarding/Makefile`. The netfilter build
-passed with patch 1 alone. [Series cover
-letter](https://lore.kernel.org/20260904-net-sft-nf-
-khdr_includes-v1-0-92455af428e9@kernel.org/) |
-| 4.5 Stable discussion | The author explicitly discussed the benefit to
-CI using stable selftests. I found no reviewer request for stable and no
-technical objection to backporting in the retrieved thread. Direct
-archive web requests failed, but `b4` retrieved both threads. A stable-
-list exact-subject search returned no match, and a broader search
-returned unrelated release messages. [Author’s stable discussion](https:
-//lore.kernel.org/3ce5323e-18a5-41d0-860b-588b79074589@kernel.org/) |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The hunk changes a Make variable. There are no
-modified C functions. I traced the build rules with `git grep` and
-direct source inspection. |
-| 5.2 Callers | The parent `all` target recurses into `net/netfilter`.
-Its local Makefile lists seven helpers in `TEST_GEN_FILES`, all of which
-use the common C build rule. [Parent recursion](/home/sasha/linux-
-cve/tools/testing/selftests/Makefile:227) · [Helper
-list](/home/sasha/linux-
-cve/tools/testing/selftests/net/netfilter/Makefile:48) |
-| 5.3 Callees | The common rule invokes `$(LINK.c)`. For the failing
-helper, `conntrack_dump_flush.c` includes `kselftest_harness.h`, which
-includes `<linux/unistd.h>` and uses `__NR_pidfd_open`. The compiler
-dependency file identified the actual `asm/unistd_64.h` selected.
-[Compile rule](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:223)
-· [Helper include](/home/sasha/linux-
-cve/tools/testing/selftests/net/netfilter/conntrack_dump_flush.c:13) ·
-[Failing use](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest_harness.h:987) |
-| 5.4 Reachability | An ordinary unprivileged `make -C
-tools/testing/selftests TARGETS=net/netfilter` build reached the
-affected rule. The compiler failure occurred before any selftest ran. |
-| 5.5 Similar patterns | `git grep` confirmed that the sibling `net`,
-`net/mptcp` and `net/openvswitch` Makefiles already consume
-`KHDR_INCLUDES` in `CFLAGS`. [Net Makefile](/home/sasha/linux-
-cve/tools/testing/selftests/net/Makefile:5) · [MPTCP
-Makefile](/home/sasha/linux-
-cve/tools/testing/selftests/net/mptcp/Makefile:5) |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Tree and code | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The top-level Makefile independently reported 7.3.6. The
-local netfilter Makefile blob is `f88dd4ef8d264`, exactly the
-candidate’s preimage. |
-| 6.2 Application | `git apply --check --index` succeeded on the
-upstream diff. No context adjustment or prerequisite backport is needed.
-Verification builds used a temporary source copy, and the checkout’s
-Makefile remained unchanged. |
-| 6.3 Equivalent fixes | Path-limited history searches found no
-equivalent local fix. The baseline compiler commands and dependency
-files independently confirmed the omission on `HEAD`. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Subsystem | **PERIPHERAL** in runtime impact. `MAINTAINERS`
-assigns this directory to Netfilter. The only changed file builds the
-userspace test helpers. [Netfilter ownership](/home/sasha/linux-
-cve/MAINTAINERS:18837) |
-| 7.2 Activity | The local 20-entry subsystem log showed active
-maintenance, including `736fb8632217` changing `conntrack_dump_flush`
-and `1c7e736601bf` fixing a zone subtest. |
-
-### Phase 8 — Impact and risk
-
-I exported fresh x86 UAPI headers from a temporary copy of `HEAD` and
-verified that its generated `linux/version.h` reported **7.3.6**. I
-supplied the missing libmnl development files from a Debian package
-whose SHA-256 matched the package index. For the older-header
-comparison, I used Debian’s `linux-libc-dev` **4.19.249-2** as the
-compiler’s fallback UAPI. Each comparison used the same sources,
-dependencies and build flags on both sides of the patch.
-
-| Build condition | Unpatched v7.3.6 | With candidate |
-|---|---|---|
-| Direct netfilter build, current host headers available | 7/7 built.
-`audit_logread` used `/usr/include/linux/audit.h`. | 7/7 built.
-`audit_logread` used the source tree’s exported `linux/audit.h`. |
-| Parent selftest build with `O=`, older fallback UAPI, v7.3.6 headers
-available in the output tree | 6/7 built. `conntrack_dump_flush` failed
-on undeclared `__NR_pidfd_open`. | 7/7 built. All seven compiler
-commands included the output tree’s UAPI directory. |
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Developers, packagers and CI systems building the
-netfilter selftests are affected. |
-| 8.2 Trigger | The omission occurs on ordinary builds. Its visible
-effect depends on how the host headers differ from the selected kernel
-headers. I verified it as an unprivileged user, without a timing or
-kernel configuration dependency. |
-| 8.3 Severity | **MEDIUM** for test infrastructure. The verified
-failure prevents a regression-test helper from being built. The reporter
-also demonstrated that a build can silently miss the UAPI change under
-test. |
-| 8.4 Risk and benefit | **Very low backport risk, demonstrated build
-benefit.** The change is confined to header selection for seven test
-helpers. Both tested build layouts passed with the patch, including the
-layout that failed before it. |
-
-### Phase 9 — Synthesis and stable rules
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** reproduced compiler failure, reporter-
-confirmed fix, correct header selection in dependency files, exact
-preimage match and successful builds. **Limits:** compatible host
-headers can mask the defect. Runtime selftests and non-x86 builds were
-not exercised, and the number of affected installations is unverified. |
-| 9.2 Rules | The six checks below use the local stable rules, which
-explicitly list build errors among qualifying problems. [Stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8) |
-| 9.3 Exception | **Build fix.** The candidate restores an existing
-selftest build using the kernel’s documented header-selection mechanism.
-|
-| 9.4 Decision | Backport the upstream hunk unchanged to this checkout.
-The failed-before, passed-after build establishes its value
-independently of the series history. |
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Compiler dependencies show the
-intended headers. The reporter confirmed the fix, and both local patched
-builds passed. |
-| Fixes a real user problem | PASS | A developer reported ignored UAPI
-changes. The local build also reproduced a missing declaration. |
-| Important issue | PASS | The build-fix exception applies to a
-demonstrated failure that prevents building `conntrack_dump_flush`. |
-| Small and contained | PASS | One Makefile, one assignment and one
-blank line. |
-| No new feature or API | PASS | Reuses `KHDR_INCLUDES` and the existing
-compile rule. |
-| Applies to the local tree | PASS | Exact preimage, clean apply check,
-successful v7.3.6 builds. |
+| 1 | Checked the Makefile, `git describe HEAD`, and `git rev-parse
+HEAD`. Located the candidate by path-limited subject search on
+`origin/master` and read its full message and trailers with Git. |
+| 2 | Used `git show --numstat --patch` and read the complete parent
+function. Verified the two hunks, exact line count, initial BT0 pointer,
+scan validity guard, and device-field conversions. |
+| 3 | Blamed both changed regions at local `HEAD` and the candidate
+parent. Inspected the introducing commits, file history, author history,
+maintainer entry, and six preceding series diffs. `git merge-base --is-
+ancestor` placed the v8 prerequisites after v7.2 and in v7.3-rc1, v7.3,
+and local `HEAD`. |
+| 4 | Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately after the
+installed b4 rejected combining those modes. Read the 17-message mbox,
+including the cover letter and maintainer reply. Direct lore HTTP access
+and some search interfaces failed. The retrieved mbox and working
+archive-mirror searches supplied the thread and search results reported
+above. |
+| 5 | Semcode was unavailable. Searched local driver sources for
+callers, C2H dispatch, atomic versus deferred handling, report
+validation, sibling handlers, and every use of the affected fields.
+Traced vendor ID through link weighting and bound weight into slot-
+request calculation. |
+| 6 | Compared the working driver source to `HEAD`, checked both
+firmware profiles and report layouts, searched local history for
+alternate fixes, and ran `git apply --check --verbose`. Built the
+patched `coex.o` in a temporary directory. The working driver source was
+not modified. |
+| 7 | Read `MAINTAINERS`, Kconfig, the driver Makefile, chip
+capabilities, and the last 20 rtw89 commits. Confirmed the RTL8922DE
+enablement commit is local. |
+| 8 | Compiled the actual local `_update_bt_report()` and
+`_update_bt_link_cnt()` functions with the local driver headers before
+and after applying the patch. Of seven synthetic-report cases, only
+valid v8 BT1 scan and v8 BT1 device-info failed before patching. All
+seven passed afterward, including v8 BT0 and v7 controls. |
+| 9 | Read `Documentation/process/stable-kernel-rules.rst` and checked
+the six criteria against the diff, history, build, and behavioral
+results. **Unverified:** on-device firmware behavior, audible symptoms,
+throughput impact, and field incidence. The host had no matching
+RTL8922DE PCI device. |
 
 **YES**
 
- tools/testing/selftests/net/netfilter/Makefile | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/wireless/realtek/rtw89/coex.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/tools/testing/selftests/net/netfilter/Makefile b/tools/testing/selftests/net/netfilter/Makefile
-index f88dd4ef8d264..df3c20c90f5d8 100644
---- a/tools/testing/selftests/net/netfilter/Makefile
-+++ b/tools/testing/selftests/net/netfilter/Makefile
-@@ -2,6 +2,8 @@
+diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
+index d17c10d759ec5..b1834e7109e8b 100644
+--- a/drivers/net/wireless/realtek/rtw89/coex.c
++++ b/drivers/net/wireless/realtek/rtw89/coex.c
+@@ -1591,11 +1591,10 @@ static void _update_bt_report(struct rtw89_dev *rtwdev, u8 rpt_type, u8 *pfinfo)
+ 		} else if (ver->fcxbtscan == 8) {
+ 			struct rtw89_btc_fbtc_btscan_v8 *pscan_v8 =
+ 				(struct rtw89_btc_fbtc_btscan_v8 *)pfinfo;
+-			struct rtw89_btc_bt_info *tbt =
+-				pscan_v8->bt_id ? &btc->cx.bt1 : &btc->cx.bt0;
  
- top_srcdir = ../../../../..
- 
-+CFLAGS += $(KHDR_INCLUDES)
-+
- HOSTPKG_CONFIG := pkg-config
- MNL_CFLAGS := $(shell $(HOSTPKG_CONFIG) --cflags libmnl 2>/dev/null)
- MNL_LDLIBS := $(shell $(HOSTPKG_CONFIG) --libs libmnl 2>/dev/null || echo -lmnl)
++			bt = pscan_v8->bt_id ? &btc->cx.bt1 : &btc->cx.bt0;
+ 			for (i = 0; i < CXSCAN_MAX; i++) {
+-				tbt->scan_info_v2[i] = pscan_v8->para[i];
++				bt->scan_info_v2[i] = pscan_v8->para[i];
+ 				if ((pscan_v8->type & BIT(i)) &&
+ 				    pscan_v8->para[i].win == 0 &&
+ 				    pscan_v8->para[i].intvl == 0)
+@@ -1653,6 +1652,10 @@ static void _update_bt_report(struct rtw89_dev *rtwdev, u8 rpt_type, u8 *pfinfo)
+ 		break;
+ 	case BTC_RPT_TYPE_BT_DEVICE:
+ 		pdev = (struct rtw89_btc_fbtc_btdevinfo *)pfinfo;
++		if (ver->fcxbtdevinfo == 8) {
++			bt = pdev->rsvd ? &btc->cx.bt1 : &btc->cx.bt0;
++			a2dp = &bt->link_info.a2dp_desc;
++		}
+ 		a2dp->device_name = le32_to_cpu(pdev->dev_name);
+ 		a2dp->vendor_id = le16_to_cpu(pdev->vendor_id);
+ 		a2dp->flush_time = le32_to_cpu(pdev->flush_time);
 -- 
 2.53.0
 
