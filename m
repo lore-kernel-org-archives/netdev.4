@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797877571;
-	b=Xvc+CcFQwmYQXGeqpeBDlXuLN/8wBcaqv3SsOGigewT5/vxhw9AcMPdvarpH183eEB2F
-	 rMsD7XwFrmAlH3oayjplT5s8BwAKBJiHw7OrPY0YoZ3CT64UZyF4Ti5k07RoozbT4FJWW
-	 VYl7U5mqq02TaRuK6ki40P1sRt2+YpZtP5Ps4CecjODuvHpARPFyqrQNQOndGqQdZsur6
-	 g9BU9lA0Uq5dzABJwnfWR3NikjRkVB3V9kTnu29a+Ny38sqqewYarUwq2Mgkbeo9dLo4q
-	 stle4NJ7ORqEaanoQVWLEaQkqLgpAc6Dzu0nysB10NZhU/Gg3j19aabetKHuFfYIZSA==
+	t=1797877574;
+	b=lJkNURxumcMjXvYcdakhAEJAKHgPD/aPO06k67I0uB37hjaW6xWn6zITna7xDK6gIKn0
+	 GZqAq1v9GMjH1JEe7kbFJZfY6cNFnAsUCXEQtw/rCIv7zd2PlYoMK2Rt8ZLlYwYMJDEij
+	 hyA/thu13seFyCoFPaswGE49AfRzoq/5NgqaJQn3SNPCt+SEsE1hN0luRyJkMKIvQlZyh
+	 ylaRGAr8yhb9Drvg66CVKgxsk2Nxj7779Ac/i8JwQJryz2NTl+vPFD+neN5lpI4XOyrhI
+	 78WRqHWKODgu5iMJUHHoVVOW0dWm3QNV02tzOVdZ3IZNNBeO7nZkWGeAomVV3W1CAFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797877571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797877574;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=wuBVmGcepEeMBDdZWBBGvQ9ul5QncO2hniPs4xLB3Yc=;
-	b=n5BFQyUzd+EEEAn14gcp790tfZMylizeDz98Su8QAlLWaw4FlZMrID9GzPmCgzUa191c
-	 wqppOTweXWq0yZXxydif5HWPZA3Lr9lPSeQz9RAO9Z4du+6159qxqET21LKEofhOC3vPK
-	 5Mh+VNIianC5SigrOSDPjl8ibuwUILXgQGzAV4gI2RBQMmcAotW6l8Wztz8wTpOnxmc0u
-	 jzcNfcabO+245CBaFQVLm7IqEU13IruM9H2jBB97ZVgTg1P5VXEPnrnIwOTy0+pHTkohj
-	 yUcDIxE+dovwr2NWTUhjmo4crjggAH+kt/W6xsM8i1NdHMBJt/lQNfBHliuOoxe6bow==
+	bh=5jxxAf8y0u0b7NfdSR0e5pUtGpO/h5Zr2/xzxihz7ks=;
+	b=XJXdo/pk0Vopgmy9aP0iXLWP3pIxrlH8vdOKY+QyzjElT4Z6v6qk7gLBqJPI19ehB4QD
+	 7Su+SJkaWDi7D2KgeIfF54IvkTPGopIOFYGi7Qv4w4So8oOk2TOlhOF2NwQeOLOrYSice
+	 cgHl2DI5FjVBSVNxEFMZ8uerEf2dj13NpVwZ9cytYuB/FjQorqzlKU4zJAUJ1TSDawtmK
+	 C6D6bbQzPLvla+3g4MWDezy2ZnQhb5eskPx0Yb4H1+XXUHWAyyJKgTPaVdRPiYenpz7qY
+	 jNl5JA+UfprN23mOrdVrLvBQPNQR8Qc5ExLtVpML2Jxbrw+XS1XptVCGO8kgw6rcNkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tQ0FhF0R;
-	arc=none smtp.remote-ip=209.85.222.176
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="B7yrrX0/";
+	arc=none smtp.remote-ip=209.85.160.174
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 318EF606F9FE
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 18:26:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 318EF606F9FE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19833607EB28
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 18:26:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19833607EB28
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tQ0FhF0R
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-951589aea94so258490085a.3
-        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 10:26:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B7yrrX0/
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-56031b4d70eso92391cf.1
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 10:26:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797877570; x=1798482370; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797877573; x=1798482373; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wuBVmGcepEeMBDdZWBBGvQ9ul5QncO2hniPs4xLB3Yc=;
-        b=tQ0FhF0Rlz5P7oh+q7MBQrYwa7F7RoPxbOkNYyfnQ+GOW2jtSSdyIs6lYeOa7ri7t5
-         OXp5QRluEX0zZnUsL8aNTRv3XCZS2fbLSkdAnCl9cSsQCuo9A0x8RL2DhMW+uZpDue9M
-         PGS7nOxsP8zdmUzGXxHH16qF8d7goqSrslzJ+oHfEUzcYhYS/hcDiu3Yfbc+pzCk7wlL
-         U8B51Ecf0k76kwPGsmTMa9Xoq6euSTlyTy/grneqW5ZYyUahUFOLaVw/fb6P8lwMJ/5R
-         uqB/uNk2bbTg6Y6YmrIZ52EttHy9QKvNAXhmnSN9GRUgpEOw9HJ/IdzL1QdJjOnJ7QP2
-         iw/Q==
+        bh=5jxxAf8y0u0b7NfdSR0e5pUtGpO/h5Zr2/xzxihz7ks=;
+        b=B7yrrX0/mpt8DbMPuzAx833gA4bC4qTdcBQ2/nDR+1XMeDgAumVk3BkRQpy9eL0McE
+         7yC+Wb+ylPFUYjqCIZ+OcjnNXVCL+yEttXsaQaN2GVZ7nzBO7ka8e4tdBKsr+Tsx9fKf
+         dRMkoL9vadtPoUpphC2LqOcOJLG+FScMrl8IplCeTU9soaq2I51Y6QpokEJC6JLQt640
+         sty6EwnCxR0R/cMWGKibu9RwaycbNQK7VTzsT431cnQWXb9Jukybxu0s64nvWOnusPII
+         2ToNUT2RilQmP9nkaPM5PSwQQIapktaLvJsZyQiYkUjYm9ZwEjRdOMBFbG1OYA0Sc23e
+         9ToQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797877570; x=1798482370;
+        d=1e100.net; s=20260707; t=1797877573; x=1798482373;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wuBVmGcepEeMBDdZWBBGvQ9ul5QncO2hniPs4xLB3Yc=;
-        b=Y8Ilk69FRADnLWERJUU2BR5JuaSuiSf3hQQ5AQubtNP2H8FLQZW3tQxvInWDm2DJOo
-         A6hFkwvcEoAJPvphvHv+c1bksc2lyo1fKyD8ueyMLY3IbwsnIfaXlcBx4nv+cCmDCVuY
-         OREBMxmYReQ+n5u+b4Yb+OoDCsjh5UbGnAIOdehy1arV1m1QLAU9mllb/Y0oYtxvA86j
-         vR6zhCkylHqIZZR4zxt9Mg8COWYHS068NJU/miDfUNayTyhDFPc/WeC0GXZueSa0Wp56
-         zLbKcqN/TjYTnJj8UOeq49q2otRwGODpGi19bR9CgLsZOPUqyZpcpkjnaC39TkIQOxlm
-         ZWQw==
-X-Gm-Message-State: AB4q+uF5muWjZ5JsJdQSMZJVjdIIN8rU0w6sH6gnZMnjdDn83ijHgabQ
-	fn3O8qLxBZj2EsaP5W9PXyFG5G778U9zimY4geRS7W2ula2ZFLxynphhHjIHHrD5thM=
-X-Gm-Gg: AZFdTZdX/WWPAbZuKd6fRI+1EH1CLQ52C6pHH84NlPIDRlJ9gMg8qDVpqsJozyV+LJV
-	0BQDHb5KXLAQ5LlhKCw48N+RNe0H4bMylOBzq5GB3sdKYtWwzEIcG9iXKzJ3Vx3SWEcBm/3Zzy6
-	OLvgRJ3exlC1pUpYqwgW9lVBJ/vzR/NkiSFXVp5jYdF2DppBW552Ew0wfqkPLr+o+A6IuO6808r
-	BI/Vala0CZ9wkDNKBC+n1hUbHCluY2QQDvAuiJ55Dc70JR7Vk3hLmZETRZX1POBuCftgzvTzz2x
-	Pqe+AAKECInQ8hig+ZfWCVaqnHypioFeBqqBz+MK3F0KzbU69/CGSo3piLC598UEFLiViNZG/m/
-	3O5XCymzABLXG78dzAMOwfov6s5S7lvimFX/xiFToAi6gLCeZ4bgq9eHP+WVCPd55SKjWqXYj/0
-	fsPmbxDgecRQTFsRVITaUaCf90NIh2ODiVzOWB2s+BsvNPX54v3d8WtWUAV82wCQ1XQ+tUZgybJ
-	48MA1Ky8bBX/g7aaAXRi45kN0PaMZOa9yejWaalIRSkZFzJlOEEDB1xaMAyLt5BUHPJp77dDI7Z
-	ljHoyZcMxMSKskaZfeuJ0hDPLPGKvpZ5xdZauZFnwf2J0UDiWomUiAszBENxjR8aFZDyp8z18lK
-	4aMlXaQG6dUVqUxHAvmyeJaP3Ig==
-X-Received: by 2002:a05:6214:5544:b0:924:9470:5938 with SMTP id 6a1803df08f44-92494705afemr51296856d6.0.1797877570088;
-        Mon, 21 Dec 2026 10:26:10 -0800 (PST)
+        bh=5jxxAf8y0u0b7NfdSR0e5pUtGpO/h5Zr2/xzxihz7ks=;
+        b=B9J7Jhv/2Ei5f3H/uQsJgrmm1bEMCy3uTtZcVkaYK5UxTzRT15So9xVA2EyY7N3JXQ
+         3/Zsul8uTy8kEhvrtQ12wcz9I1lukn85PSrawJF1oBRiEokndkpycNyHPUFhTtfGfi7C
+         /dvBHV/GVU20KJxKJIh3fuNG81/MGmJWBr+1Cj1QCYQKv9NK+M1TIvuY40k2MEhMpbKB
+         oGiSGKSv94U39JHqA0cHZxMRBY4bu3ZscZtQY2AIhP0bYk/BKYTbFA0WVV+n3620iAYx
+         oXISUbA0a99jgN5jU3gUIJZqk8HjdW/gseVq5IQ4SvMBaE6QiykSIgOSq0ZfxpIAdHHH
+         e2Hw==
+X-Gm-Message-State: AB4q+uHcMCkiYo7vdD2CxKY3838duybFdase/uatsUNmdhQJvJG2a4Ab
+	Ytwd/GR9WohZq5aDOfbJzDciTJrXc2Y8vcqY9MuML2+puumBHll2tsxM
+X-Gm-Gg: AZFdTZdgAJcmw9kQLyNPs6SS/VWtGmED4flnw5E9javUrmuxC6AWqYzJiisEnfrCbDh
+	Sgy/chmdLqV3d5cW1dis2DEYNRIaT9GxkNqQQ7gZw/QH+Id2FBl0gZ+GwsGbx0kzbThENh9yPkZ
+	7kBaDbY9dCipBsRXqFq6z9Wa8O43j2Nw25TIiM4fLFac3qya2MpXMlGwIdH2aMLzezd58/drMNW
+	p4vcDI7cpo98fsMpl1zehNoYMGYcAq5s5cDw473F6HsTMTYg2N+2YRZOJF5Z7zU6tvpUH4medni
+	0uxyWF14oQiOHPCYrqAW5+FeiItZRgoc+rRYcGKwFOGrbzfke36H3+mqm/WkxpmFRCceODOVZB9
+	YPxpqu7ptAyrfzvPj4lMnk/57IpaX0foHnpwu1limN3TzncVIFs1mD7FNXPo7z+TIF0rz7ysR3B
+	BYfcbUJ+MqoiA8thfTIoaL8q9DLkK6u3A/rBXfYpyLdEGTAYugm/Kzdfv4SjnZUaskF+SNi9CCZ
+	NkdU8tl3D16XzFQOPEJwDFbzID08NV5FW8Zy1V8BI9/z6l5OOMEtDmPuQVobeuD8UGBL25/oKGn
+	wF+dgOABHmyZDKa+K66ozBsAHB7PSOy/Ob+1SSyw20SaE2VWx6GGJw23RS291dgJOy3RilPmFIV
+	HQCoVYggPcBkV59liMlmIyr6n5A==
+X-Received: by 2002:a05:622a:1a91:b0:55e:afd7:a73b with SMTP id d75a77b69052e-5606a688e34mr145672321cf.21.1797877573055;
+        Mon, 21 Dec 2026 10:26:13 -0800 (PST)
 Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248fb96536sm26410096d6.4.2026.12.21.10.26.09
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a66bfb4sm69948291cf.19.2026.12.21.10.26.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 10:26:09 -0800 (PST)
+        Mon, 21 Dec 2026 10:26:12 -0800 (PST)
 From: Nikolai Dokutovich <ndokutovich@gmail.com>
 To: Jeremy Kerr <jk@codeconstruct.com.au>,
 	Matt Johnston <matt@codeconstruct.com.au>
 Cc: netdev@vger.kernel.org
-Subject: [PATCH net v2 3/6] net: mctp: serial: fix tx state transitions after partial writes
-Date: Mon, 21 Dec 2026 21:25:57 +0300
-Message-ID: <20261221182600.50250-4-ndokutovich@gmail.com>
+Subject: [PATCH net v2 4/6] net: mctp: serial: handle tx backpressure without failing the frame
+Date: Mon, 21 Dec 2026 21:25:58 +0300
+Message-ID: <20261221182600.50250-5-ndokutovich@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221182600.50250-1-ndokutovich@gmail.com>
 References: <20261221182600.50250-1-ndokutovich@gmail.com>
@@ -99,46 +99,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A short tty write can leave the transmit state machine in the wrong
-state:
+tty->ops->write() returning 0 means the tty has no room right now, not
+that the frame failed. Treating it as an error puts the state machine
+in STATE_ERR and stops the netdev queue permanently. Preserve the state
+and partial progress on a zero-length write and let the write_wakeup
+callback retry the work item.
 
-- STATE_START resets txpos on every entry, so if the header write
-  accepts only one or two bytes, the next work item restarts the header
-  from byte 0 instead of sending the remainder. Move to STATE_HEADER
-  before the first write.
-- STATE_ESCAPE only leaves escape mode when the payload is finished.
-  When an escaped byte was written only partially and more payload
-  remains, the following bytes are also masked with ~0x20 without a
-  leading escape byte and excluded from the FCS. Return to STATE_DATA
-  when payload remains.
+The escaped-byte path folds the byte into the FCS before calling
+write_chunk(). Once a zero-length write is retried, that would fold the
+byte into the FCS again on every retry. Update the FCS only after some
+part of the two-byte escape sequence has been accepted; STATE_ESCAPE
+then owns the remaining byte.
 
 Fixes: a0c2ccd9b5ad ("mctp: Add MCTP-over-serial transport binding")
 Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 ---
- drivers/net/mctp/mctp-serial.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/net/mctp/mctp-serial.c | 26 ++++++++++++++------------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/net/mctp/mctp-serial.c b/drivers/net/mctp/mctp-serial.c
-index 0cf6acf216be..e30b58eb0ae4 100644
+index e30b58eb0ae4..d084efd59a46 100644
 --- a/drivers/net/mctp/mctp-serial.c
 +++ b/drivers/net/mctp/mctp-serial.c
-@@ -120,6 +120,7 @@ static void mctp_serial_tx_work(struct work_struct *work)
- 	switch (dev->txstate) {
- 	case STATE_START:
- 		dev->txpos = 0;
-+		dev->txstate = STATE_HEADER;
- 		fallthrough;
- 	case STATE_HEADER:
- 		buf[0] = BYTE_FRAME;
-@@ -151,6 +152,8 @@ static void mctp_serial_tx_work(struct work_struct *work)
+@@ -131,9 +131,9 @@ static void mctp_serial_tx_work(struct work_struct *work)
+ 			dev->txfcs = crc_ccitt(FCS_INIT, buf + 1, 2);
+ 
+ 		txlen = write_chunk(dev, buf + dev->txpos, 3 - dev->txpos);
+-		if (txlen <= 0) {
++		if (txlen < 0) {
+ 			dev->txstate = STATE_ERR;
+-		} else {
++		} else if (txlen > 0) {
+ 			dev->txpos += txlen;
+ 			if (dev->txpos == 3) {
+ 				dev->txstate = STATE_DATA;
+@@ -145,9 +145,9 @@ static void mctp_serial_tx_work(struct work_struct *work)
+ 	case STATE_ESCAPE:
+ 		buf[0] = dev->txbuf[dev->txpos] & ~0x20;
+ 		txlen = write_chunk(dev, buf, 1);
+-		if (txlen <= 0) {
++		if (txlen < 0) {
+ 			dev->txstate = STATE_ERR;
+-		} else {
++		} else if (txlen > 0) {
+ 			dev->txpos += txlen;
  			if (dev->txpos == dev->txlen) {
  				dev->txstate = STATE_TRAILER;
- 				dev->txpos = 0;
-+			} else {
-+				dev->txstate = STATE_DATA;
- 			}
- 		}
- 
+@@ -166,21 +166,23 @@ static void mctp_serial_tx_work(struct work_struct *work)
+ 			if (len == 1 && needs_escape(c)) {
+ 				buf[0] = BYTE_ESC;
+ 				buf[1] = c & ~0x20;
+-				dev->txfcs = crc_ccitt_byte(dev->txfcs, c);
+ 				txlen = write_chunk(dev, buf, 2);
+-				if (txlen == 2)
++				if (txlen > 0)
++					dev->txfcs = crc_ccitt_byte(dev->txfcs, c);
++				if (txlen == 2) {
+ 					dev->txpos++;
+-				else if (txlen == 1)
++				} else if (txlen == 1) {
+ 					dev->txstate = STATE_ESCAPE;
+-				else
++				} else if (txlen < 0) {
+ 					dev->txstate = STATE_ERR;
++				}
+ 			} else {
+ 				txlen = write_chunk(dev,
+ 						    dev->txbuf + dev->txpos,
+ 						    len);
+-				if (txlen <= 0) {
++				if (txlen < 0) {
+ 					dev->txstate = STATE_ERR;
+-				} else {
++				} else if (txlen > 0) {
+ 					dev->txfcs = crc_ccitt(dev->txfcs,
+ 							       dev->txbuf +
+ 							       dev->txpos,
+@@ -204,9 +206,9 @@ static void mctp_serial_tx_work(struct work_struct *work)
+ 		buf[1] = dev->txfcs & 0xff;
+ 		buf[2] = BYTE_FRAME;
+ 		txlen = write_chunk(dev, buf + dev->txpos, 3 - dev->txpos);
+-		if (txlen <= 0) {
++		if (txlen < 0) {
+ 			dev->txstate = STATE_ERR;
+-		} else {
++		} else if (txlen > 0) {
+ 			dev->txpos += txlen;
+ 			if (dev->txpos == 3) {
+ 				dev->txstate = STATE_DONE;
 -- 
 2.43.0
 
