@@ -1,186 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797846461;
-	b=xiLzprjox517lc3KwMQt2kvAWyQBkdvP0h7e7gIytNWwV24LwiVsZIIHNyMiFxn0l4xK
-	 UDJ+TgJ/lgzQXrSIa9CwXtsDT2ABLTHk9D3X+u+XxhQr24EcpOJJlwCz4us6pPPIbDK2w
-	 pyUjmHo++fVjXdjEknHhxxss7p4iHJAW1Pn4AB3/wI+pcLOkMRW0bK/LDp8/rPRydCwZ+
-	 Gv2Id3U9s0kWkMGk4ws8s/6r2Rd+2CAzzgONviga/Z4GLCbmZ/AUB9YouOM730tc5I5K+
-	 e6bvnv5FLanYC3h5Oi/RsF23jYpPw9pPRewmdC/0k4aUEXj25LiVEorrTGhrTu7Yc4A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797846461;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=t4z0gUSe5rbXKZ6+dd/y1w92Of8SRW96ahh+6LUZaQs=;
-	b=ESoLO5f/HUw7VdrshdqTMovL7aZQviFXr1aiozod0e653Hs4TASni5cUJpDhL/FIS5cP
-	 xEGWucyaJCpmuc1h8Yt4aiiVMImn9tXJFmgzPOs8xYDDt4UHH7ZqVhk5Uyhqv8d+8OLcr
-	 A9G7XN70TH/1Rkk4PgzOL5vc9xl7sZ95lmc4cgKfabkAjmx1kSEJkD52xBbTKpadRS8a0
-	 BATVPp6wV7FZHbZ0RsPFkYaMBtupv07ibEzlM0/KMP5QLDD7WQds1hdZLa5HFfZlwSBGm
-	 W7nM9UAULrAsPtOexySdhdOsuNIeFJHcT4BAVhGuV/vwX6enK97473RSkUnxX2jQCxQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jZuQNueg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797846580;
+	b=Pvp8wRCXTAC4SK+o1wQJI54XUAS4l4+sTLPMXn23I4k9bk18mE7NMlOcV7ProTlIaGbw
+	 EdOgGpms6SFWpMqd9AUk0psG+qrHPD/yi4HlyIFZ6f9v7DV0ZJB8omTBmd5JMn02B71Of
+	 hvNB0zWtrOxTOdBqnUWALtAD+LmS5FVlsJfjZ0sYYo3oAd7HRx+g73kY6+34yiM09sOhy
+	 7Pre4r50x25rWm6wjxsmsVNewEFGdgj58Hayp+Sr76UPNFuKgGjT5lfLnNkhDnUjVjhu6
+	 ceojgrDn1HzFnzKaYSvIfn7NXCYH4Hc+oHQkoiDJVDLwqJTCrqLBJDKdPC9d+fgsr4A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797846580;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=uLAw+IyVT5PzRB1FxQ/5XN7C4K+LLrPmw7G0audjsfA=;
+	b=ENO83cNnf+2SOE/PTkePzT2PK6WPT23L8f2MP9N/wPfu4l8JarCqb1FnY8Tze2jghaql
+	 b1U8tg14r6z/YBizShKqdUnEyIHK+Cl+/5+sp+NhJC+zepBSmSvQ9pKRk1OTYGsyCGzIA
+	 vPbSDtBqSO8r7Hn1hzzj+3B51H5btYKdvrBng2sXkb/iS2GmIDJq2lXBVwW+wUww5WdEz
+	 AIhkLVLHY2CPQXACqPt8qdFf4IGdg/XrMab15Hm5A2OlHOHAwbjiQ5qGit1iFbtc0TGIj
+	 4b1OL7hbw6pZcqgLpKTV2A8SPbjG7b9WmoOxTE2q2VA8WP9Xv6QfmX42UmOGHlffayQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h5pyLUaR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96AB3606A31A
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 09:47:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96AB3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FD51606A681;
+	Mon, 21 Dec 2026 09:49:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jZuQNueg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797846461; x=1829382461;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=t4z0gUSe5rbXKZ6+dd/y1w92Of8SRW96ahh+6LUZaQs=;
-  b=jZuQNuegbTQkksF5PoYU/L1GM9yK3JFNNspl4oy31z5w5qDn++JxK91z
-   2Y3gq1jIGJjo/gP8saL4lvH8kauZzCq6q936ulksiMZi8mUthqUFil4Pf
-   7M37T4Z1MNjN/klMhXZgot/VyQZOs4EHFWgDOQhX/fDYABINPbr7FndAP
-   l8469Uy8NHdp1bDkJeGEs8ovTjY+E5LInrs019NGtlLu2K5DimQWXNzyH
-   z6FA5usjCSwxGSu5An/our6JeNF+8KE0YlxXHooEa+rrbAQ3jxeMFkTJ9
-   MWVabkOQJCxiND5roiVdNe8vJ26FMobaBAeQtnA4hitWAnu8w1IHOV3ID
-   Q==;
-X-CSE-ConnectionGUID: yEK8GUkMQwOOpJflPgsYIA==
-X-CSE-MsgGUID: d0pHHf8lTTSRJTllwaTOlA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6850189"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6850189"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 01:47:40 -0800
-X-CSE-ConnectionGUID: 6ft6k8sIRaebTxEbpgXWxw==
-X-CSE-MsgGUID: i91zw/TMQhOEBMLI7Kf16w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18827053"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
-  by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 01:47:40 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 01:47:39 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 21 Dec 2026 01:47:39 -0800
-Received: from DM1PR04CU001.outbound.protection.outlook.com (52.101.61.44) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 01:47:38 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=S4+b0mHfaCYeIZiOc8SqZWXpdu68YBqpjalkQvvanQC/ctHKlDAWz0iaE/PC7quyeJr9xVMlsN6rpfYzWpGNEUbScPfPuDJf3qzPcIQpW4lprK9b6XQkGKXlZIK+jqkVcXyQY5EzkUZOW4rIOuPUGoYooEt6RFQQm06OZhxgBzkM0gd8ofdhgBIKdnZLplsOQgvnhbErjZjP2hsZ/KyjkMqCyP8c7KsVau8O9HRNm/XfdcFKUwVb1N56DAJWFfDt3ImaXl0Id15WwE4zO5w9p2d6sujl56kS8SdRvvFPyx8LadjzS4wPljZfllWBvuJu3OCKYRiOrt3Z+YjqwWuVzg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=t4z0gUSe5rbXKZ6+dd/y1w92Of8SRW96ahh+6LUZaQs=;
- b=jx9fRmZ/PgpqZzm45A7ygd+UbBZoDZbc7QLdzuyywdDs6RH21BEEr+cIJvzzB2L+FZg0WM/H/Bh/lcmoFL9X4zJg8Mbl1drGgb67F0D2wtvCyWWu7tjkWn6KetDUVLg0HAUNLohKzrKb2bT0JE5b6hYldWUNP2OjIW+AiH80yTdGLMYl8vQzFzU4lKKdWBaIOsqB1xSI7uM1F2vI/w/VLToHG1og1G/tY6fPgKL5SicDHFUNwHZQr1bnaMFB3otvvOMlUA2b+NzdkHt6L1TDsVX0kPJ/qysCOT9kc6PVimndkZ5IJ+XmICQ0/Ze9KczihxNxNmX2B/6z+VS6izMNHQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from PH0PR11MB5902.namprd11.prod.outlook.com (2603:10b6:510:14d::19)
- by DS4PPFCECA32305.namprd11.prod.outlook.com (2603:10b6:f:fc02::51) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 09:47:31 +0000
-Received: from PH0PR11MB5902.namprd11.prod.outlook.com
- ([fe80::f95a:602a:34d3:5d37]) by PH0PR11MB5902.namprd11.prod.outlook.com
- ([fe80::f95a:602a:34d3:5d37%5]) with mapi id 15.21.0731.005; Mon, 21 Dec 2026
- 09:47:31 +0000
-From: "Jagielski, Jedrzej" <jedrzej.jagielski@intel.com>
-To: James Widner <jameswidner2@gmail.com>, "Nguyen, Anthony L"
-	<anthony.l.nguyen@intel.com>, "Kitszel, Przemyslaw"
-	<przemyslaw.kitszel@intel.com>, "Keller, Jacob E" <jacob.e.keller@intel.com>
-CC: "Lobakin, Aleksander" <aleksander.lobakin@intel.com>, "Fijalkowski,
- Maciej" <maciej.fijalkowski@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	"intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, "Loktionov, Aleksandr"
-	<aleksandr.loktionov@intel.com>, "Kubalewski, Arkadiusz"
-	<arkadiusz.kubalewski@intel.com>, Harshitha Ramamurthy
-	<harshitha.ramamurthy@intel.com>, Przemyslaw Patynowski
-	<przemyslawx.patynowski@intel.com>, Avinash Dayanand
-	<avinash.dayanand@intel.com>, Jesse Brandeburg <jbrandeb@kernel.org>, "Mitch
- Williams" <mitch.a.williams@intel.com>
-Subject: RE: [PATCH iwl-net 5/5] i40e: update the cached VF spoofchk setting
- only on success
-Thread-Topic: [PATCH iwl-net 5/5] i40e: update the cached VF spoofchk setting
- only on success
-Thread-Index: AQHdkPjIJUdSOPZ9N06A0ic+1zU4TbdnPkkg
-Date: Mon, 21 Dec 2026 09:47:30 +0000
-Message-ID: <PH0PR11MB590290974B92C0B2F02B01E5F0592@PH0PR11MB5902.namprd11.prod.outlook.com>
-References: <20261221030835.2626358-1-jameswidner2@gmail.com>
- <20261221030835.2626358-6-jameswidner2@gmail.com>
-In-Reply-To: <20261221030835.2626358-6-jameswidner2@gmail.com>
-Accept-Language: pl-PL, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PH0PR11MB5902:EE_|DS4PPFCECA32305:EE_
-x-ms-office365-filtering-correlation-id: bcbda67c-b396-4ff8-69cd-08df5f476e70
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|18002099003|22082099003|38070700021|261102123227099003|10067099003|261026140227099003|261026121527099003|261022105027099003|261028144727099003|261021121427099003|261021123027099003|261009223027099003|6133799003|56012099006|4143699003|11063799006|3023799007;
-x-microsoft-antispam-message-info: Z+hN401NxlTFGQNnHBGO/tt0qQQUSxjrOEVlEMTQS8WX1CYOq6WTXOp5qCmMcYrco0HxNyi0PHmgwcCEmXWI21Jh4c4/6NULzV2BZWT39hcaUCk+LBsFRqjivC801g3XN0QyTF+W7nUQ2Rxn7cFuDZ68GesaVVba0kuvnFWjlXdZXNWLgCBNvi9ueQlWZEKoUOxudGhZxqwkX2SmUqYtwvAl5bbxrp5j+1bb1PpCWU/+ig4h7SdTYTquEbPzDJhkIRvF0gb6eTCLXy91Wc4wLWcLWS/26glDuKIsiF3MeaxcLBZfZ8HRvbjv0pJRpcGyJF8md5IqRG4+mXG66POFgaxoh9TM8CkrDCNDtvtV9rxfB8NOWGMS4Ug9x+GNZhRl6cAsu4L/NDZD+1NZxFVGLqtAI1PIZjP1pKPD2wo5tK9UDE759T6LAPK+iLx8MJpk63f1sBGzAquNF7Y4kVCKQGvOaekKoz8T/CMC5hph9bShDMchXvthrK4gYNC33WI058FR2QDv16ofU4Bb5H45RijXpovzDXspkykmAV/krCqWRdx0L/hBq19qh4/2LW0So1zhrVG/7JXgCXM/W1kjOdnYcIBBGb6g4kMMMLZgNtfefPI1BZQyl8qHq8UPoko/Hv/x1t+XzJdq9eqTDPw1eRV+fFwwNQ+J7itbY3bjzrgLdoBYO2GnS9QnCv1NjAbYEwAklYFv/KpL8RNZfPNzRRsAenEGigRXM9v2/lZENWk=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0PR11MB5902.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(18002099003)(22082099003)(38070700021)(261102123227099003)(10067099003)(261026140227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261021121427099003)(261021123027099003)(261009223027099003)(6133799003)(56012099006)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?5qb94fAVLDVaiaGysCyPSUjOQe7+bZzreMGFWqJJhfeN+zBg2YEpAhqZNjNq?=
- =?us-ascii?Q?pCrafjUxp+lVSGtgveLwgtZRjxqDQpQxcG5bcTO34eHuH237pC6iWU0zB1Yg?=
- =?us-ascii?Q?14v2cbP76jHS9pT11qWUiuc5864YSogQbReM51D00+OP8PQ363PrBpePIPXC?=
- =?us-ascii?Q?/xpKmhCAOxFCX02rLuSN5MUEcLG1EBh1gCQRw4ouA5CLLMOJZxgB9n/hoMWS?=
- =?us-ascii?Q?wmjUEbZuTuaj7hvFPjhPO7c7DQBTMN7w+rwIImtj4oJYA4ONpP2SOSwO/mhU?=
- =?us-ascii?Q?5XpbnfcBEPzMBqCy+UjlEunISHfm70qfl9r1MO0SsvpISz74nZn0CYQmniR/?=
- =?us-ascii?Q?lj2MjuRDb6peo8B0TbXM3CWbD8+US0z/Tp0aJg93V7SKpBoPrSyi3EUW/q4M?=
- =?us-ascii?Q?tki8wjmziPxAptPYxNoEIcyZ3AFYX8nXt2lP/e8OpHbImeJ0MWDObcmrVxwY?=
- =?us-ascii?Q?NUf235SFiNg9xMNMx6m96O29wQao4WNVIBYslORQ3UqtBM6ym3Y9hYcdx1Bf?=
- =?us-ascii?Q?g/D4ePG/yaijhJVBiH7k7YbMPykT7ANf+oFGcPxxJGzCdN3zQQDQT844/qTy?=
- =?us-ascii?Q?1bDeU/qUxzBWtm0dMrB1/H48YVAiTivAUiFETkg29SLd30XWB9edUmz0Oiq6?=
- =?us-ascii?Q?/YImQxmkDf7EE+/4Y1NrgEkb8BmoqCrQ9MaXn+wa+RZ4oQKSX7TE7Ua3LXEK?=
- =?us-ascii?Q?j6bKww4KWmhJAsw2mQz8GEqJL7kcTsL58pypC1F1Obm21BLPOqLULV2bGBSi?=
- =?us-ascii?Q?arlEfAfhYESypPthBwEKpTaQnI89y++HMY1jQEZxzV62OiikKQ9k52Ve+c3+?=
- =?us-ascii?Q?vZx1zIhxq+3vu0tEeolD5dgMVq4VM+TKthAitzs+Zv7TJ5qRy6jbLbxAK8+t?=
- =?us-ascii?Q?yCcXENHDGhHmeHrOxomb6SgW101GOLQ3kcOU8TZv7OIFTi9kAbVNS3lRGPc5?=
- =?us-ascii?Q?y3FZMwn6aXbCsGBD2k9lWm7rE3uo++jpDUF5qN2Fko/9zWba3gfMXc8sYZdD?=
- =?us-ascii?Q?u2po4OJa6MXivjI4oYC9jLUNaHLk2dNkQ2yTwwk+WCOHgsGUtNnaK8Oz9sSi?=
- =?us-ascii?Q?CpjOd0NGV1YHYrUshzaoGH2xaI+/KTC+Y1n/Iiy1s6xtTE9b/J4RStN9Rkte?=
- =?us-ascii?Q?a6bTg/BSvrYXKi4CApJcNY8sFKfD3vmYRE2p6fpYLulA1plBJYE9L6rrZhsf?=
- =?us-ascii?Q?wcAoLXCNO8egX8RUPurpKY8jZkv8PFoszGnC2YZxlbqbduQ2oUBq4w5npimt?=
- =?us-ascii?Q?NgnABkmobx0kCCQ6/udnNYTBlS4duZH/hEFosFIr8pElvZzojAt0BbzLi9MK?=
- =?us-ascii?Q?Zj1RJLZOn5XMFEoBbWuDoW2YqvCd9Nr/0Iui9kyWOnKX+4ev8LIXWY0HpIcJ?=
- =?us-ascii?Q?d6h4tGRRBS6a0H7Btzm9qwelahoFbgcwXxEot5liFNjmJLEopQ1DT65S/B9U?=
- =?us-ascii?Q?Um04iJEdYHKY1FY1BmsDmKr/JcxWd4FtSj2mSaM+4wa+Kk7Xxl8KTW74drJ4?=
- =?us-ascii?Q?t7OmX9mFx+usuBDE3k5jxVyuo3ewFwhtBxrJqJVu1HblP869jSSx3le/XDZu?=
- =?us-ascii?Q?DpPliBI6MNXHfbidj3NwxRDDhaW0ch6r17afwhtWWqIpD5DaIKrAK+64uKVR?=
- =?us-ascii?Q?Gto7NSxXieiTzL3whljzojsQUy7kOvCywFuZrf8K4X1YZb0/75K5lANQnECk?=
- =?us-ascii?Q?16ckzE5zRYQX9cJBbpAWPKnyhaiUymPU76EiKwrYaQFO2phSCjzDGRu3lYvj?=
- =?us-ascii?Q?d1bAIFjFxg=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h5pyLUaR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7C241F000E8;
+	Mon, 21 Dec 2026 09:49:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797846580;
+	bh=uLAw+IyVT5PzRB1FxQ/5XN7C4K+LLrPmw7G0audjsfA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=h5pyLUaRDPvO58mX25RlvlvE4VtKb7+YHetPeeFcRe0UV7eg/wDEcrvs9ND1XoJ4L
+	 TARwyjve8WiWOzb03mBynUSzZrilMk80pvAIR4J5KU7/R0c+BJ7Or9LqmE7tzLxaWj
+	 3lrH0sg/9dapnZUGHAca1vilJUE5AUHX4M0UwjIgdZgF1qCQ01and/k+3Yuw67pijM
+	 /EboQZMD4TzeDZSrCp8uOLIM+/AlrqSqkEbfnhWBS0p/Mx3BLGJCi2uuKD/TuvRQuj
+	 x4FBJzDao3zsRwV14ww2tVdDJa1IEAsyIfEghpuWLJIL8/qoH3cBSD8wmAITpWHLuM
+	 vK3YL3p1CSCWA==
+Subject: Re: [PATCH net] bonding: fix 3ad UAF and resource leaks in
+ bond_enslave() error path
+From: netdev-bot+sashiko@kernel.org
+To: luob87709@gmail.com
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 21 Dec 2026 09:49:39 +0000
+Message-ID: <179784657918.3147.13169558520262764974@kernel.org>
+In-Reply-To: <20261217084052.499-1-luob87709@gmail.com>
+References: <20261217084052.499-1-luob87709@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -190,84 +63,303 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: TY+hudcOMK3WDGiXqjbYxK0L7GaxSeplGiOr0n27qIQi9dB1TKH3TkZNUXdIDb2gdHAgLL7cw85EBAFSbEjl1Y2cLhkPsUwzu+6+aF2lQa1X6UFfE74ztv0YO0Um9uDw4cCS7gc48tlAT5z4x/TUKtTgs/SL8L+b4enWZ4qtE0DHBhDnB/SxtnWl69JkDbyVDmSpSk7qNrIWJYULOMUBTtOT/aGR0pG7xaz6WazcbxaMXTh0u+Nx+SeY4A8jEeKKKqIOU5yy7UDldgdNSHfzO1IyJWb2SYnilTcmbe/y2jCG618KNyIPymrpu9MfTBMzZz/UuhFTUBwHhVlC2s7cPg==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB5902.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bcbda67c-b396-4ff8-69cd-08df5f476e70
-X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 09:47:30.9691
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 2irEgfK4Zz+2rmRkWT4zDkTOOhaTz/sCH1btCM2Oi5EfT9kly0Z0b5+uOE0Y7dHbIJemb/EubFsccqgFp3Mhr4jn69nY5lxnjsiipldmhBQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PPFCECA32305
-X-OriginatorOrg: intel.com
 
-From: James Widner <jameswidner2@gmail.com>=20
-Sent: Monday, December 21, 2026 4:09 AM
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
->i40e_ndo_set_vf_spoofchk() writes the requested value to vf->spoofchk
->before it asks the firmware to change the security flags of the VF's
->VSI. When that AdminQ command fails, the function returns -EIO, but the
->cached value already holds the requested setting.
->
->After a failed attempt to turn spoof checking on, "ip link show" reports
->it as on, and repeating the request returns 0 without sending the
->command again; the same holds for "off". The check in
->i40e_vc_add_qch_msg() that refuses ADq while spoof checking is on reads
->the same value. This lasts until the VF's VSI is set up again, for
->example on a VF reset.
->
->Update vf->spoofchk only after the firmware reported success.
->
->Tested on net with a KUnit run of i40e_ndo_set_vf_spoofchk() in a QEMU
->guest, the firmware replaced by a stub that fails the update: without
->this patch the cached value changes and a repeated request sends no
->command; with it neither happens. Not tested on hardware or with a VF.
->
->This finding was researched and validated with substantial assistance
->from LLM-based tools, including Codex Daybreak, DeepSeek 4.1 Heretic,
->Claude Mythos 5.2 and Claude Opus 5.5. I have reviewed the submission
->and take responsibility for it.
->
->Fixes: c674d1250bfc ("i40e: implement anti-spoofing for VFs")
->Signed-off-by: James Widner <jameswidner2@gmail.com>
->---
->What the hardware applied after a failed command is not known; an AdminQ
->timeout also returns an error. The ndo was called directly in the test,
->not through ip link.
->
->The test code and the logs are available on request.
->
-> drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c | 3 ++-
-> 1 file changed, 2 insertions(+), 1 deletion(-)
->
->diff --git a/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c b/drivers/=
-net/ethernet/intel/i40e/i40e_virtchnl_pf.c
->index a5b8cb9b4..3591e642e 100644
->--- a/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c
->+++ b/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c
->@@ -4921,7 +4921,6 @@ int i40e_ndo_set_vf_spoofchk(struct net_device *netd=
-ev, int vf_id, bool enable)
-> 	if (enable =3D=3D vf->spoofchk)
-> 		goto out;
->=20
->-	vf->spoofchk =3D enable;
-> 	memset(&ctxt, 0, sizeof(ctxt));
-> 	ctxt.seid =3D pf->vsi[vf->lan_vsi_idx]->seid;
-> 	ctxt.pf_num =3D pf->hw.pf_id;
->@@ -4934,7 +4933,9 @@ int i40e_ndo_set_vf_spoofchk(struct net_device *netd=
-ev, int vf_id, bool enable)
-> 		dev_err(&pf->pdev->dev, "Error %d updating VSI parameters\n",
-> 			ret);
-> 		ret =3D -EIO;
->+		goto out;
-> 	}
->+	vf->spoofchk =3D enable;
-> out:
-> 	clear_bit(__I40E_VIRTCHNL_OP_PENDING, pf->state);
-> 	return ret;
->--=20
->2.43.0
+Critical: 0 · High: 2 · Medium: 3 · Low: 1
 
-Reviewed-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The new error unwind in bond_enslave() never clears
+  bond->current_arp_slave.
+- [High] The err_unregister path, taken when bond_master_upper_dev_link()
+  fails, still never calls bond_3ad_unbind_slave(), so the 802.3ad use-…
+- [Medium] The new bond_slave_ns_maddrs_del() calls in err_detach of
+  bond_enslave() drop the NS multicast entries one extra time when…
+- [Medium] The new slave-array refresh in err_upper_unlink calls
+  bond_update_slave_arr(bond, NULL).
+- [Medium] bonding: bond_hw_addr_flush() races with bond_set_rx_mode() in
+  bond_enslave()
+- [Low] The bond_alb_deinit_slave() call added to the
+  vlan_vids_add_by_dev() failure path in bond_enslave() (line 2116) has…
+
+--
+
+bonding: fix 3ad UAF and resource leaks in bond_enslave() error path
+
+The patch extends the bond_enslave() error unwind so it follows
+__bond_release_one(). It undoes promiscuity, allmulti and address syncing,
+unregisters the rx_handler and calls bond_3ad_unbind_slave() before the
+upper unlink, and cleans up ns_maddrs, ALB state and carrier. The goal is
+to fix a 3ad slab-use-after-free where another slave's aggregator keeps a
+pointer into the freed new_slave.
+
+> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+> index 042d7c75548fa..4f0e669f2e381 100644
+> --- a/drivers/net/bonding/bond_main.c
+> +++ b/drivers/net/bonding/bond_main.c
+
+[ ... ]
+
+> @@ -2111,6 +2112,8 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+>  	res = vlan_vids_add_by_dev(slave_dev, bond_dev);
+>  	if (res) {
+>  		slave_err(bond_dev, slave_dev, "Couldn't add bond vlan ids\n");
+> +		if (bond_is_lb(bond))
+> +			bond_alb_deinit_slave(bond, new_slave);
+>  		goto err_close;
+>  	}
+
+[Severity: Low]
+Is bond_alb_deinit_slave() needed on this path? new_slave has not been
+linked into the bond yet. bond_alb_init_slave() only set up new_slave's
+own MAC, which err_restore_mac restores, and its per-slave TLB data, which
+is freed with the kobject.
+
+bond_alb_deinit_slave()->rlb_clear_slave() ends with:
+
+	if (slave != rtnl_dereference(bond->curr_active_slave))
+		rlb_teach_disabled_mac_on_primary(bond, slave->dev->dev_addr);
+
+That condition is always true here. In ALB mode with an existing active
+slave, this makes the active slave promiscuous. It also sends learning
+frames carrying the failed slave's MAC out the active port.
+
+alb_change_hw_addr_on_detach() can also call alb_swap_mac_addr() and
+alb_fasten_mac_swap() on an in-service slave whose MAC matches
+new_slave->perm_hwaddr.
+
+Before this patch, a vlan_vids_add_by_dev() failure left the hardware state
+of the existing slaves alone. Could this hunk be dropped?
+
+[ ... ]
+
+> @@ -2353,12 +2357,28 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+
+[ ... ]
+
+>  err_upper_unlink:
+> +	netdev_rx_handler_unregister(slave_dev);
+> +	if (BOND_MODE(bond) == BOND_MODE_8023AD)
+> +		bond_3ad_unbind_slave(new_slave);
+>  	bond_upper_dev_unlink(bond, new_slave);
+> +	if (bond_mode_can_use_xmit_hash(bond) ||
+> +	    BOND_MODE(bond) == BOND_MODE_BROADCAST)
+> +		bond_update_slave_arr(bond, NULL);
+
+[Severity: Medium]
+Should this pass new_slave as skipslave? __bond_release_one() calls
+bond_update_slave_arr(bond, slave).
+
+If either allocation in bond_update_slave_arr() fails, stale entries are
+only removed when skipslave is set:
+
+out:
+	if (ret != 0 && skipslave) {
+		bond_skip_slave(rtnl_dereference(bond->all_slaves),
+				skipslave);
+	...
+
+A rebuild may already have added new_slave to bond->usable_slaves or
+bond->all_slaves during the enslave window. One route is a synchronous
+NETDEV_UP/CHANGE/DOWN on slave_dev, for example from a driver's ndo_bpf
+during dev_xdp_propagate(). bond_slave_netdev_event() handles that with
+bond_update_slave_arr(bond, NULL).
+
+In that case, could the published arrays keep a pointer to new_slave after
+kobject_put() frees it, so the xmit hash and broadcast TX paths read the
+freed slave?
+
+> +	netdev_compute_master_upper_features(bond->dev, true);
+> +	goto err_detach;
+>  
+>  err_unregister:
+>  	netdev_rx_handler_unregister(slave_dev);
+
+[Severity: High]
+err_unregister still skips bond_3ad_unbind_slave(). Can the 3ad
+use-after-free from the commit message still happen when
+bond_master_upper_dev_link() fails?
+
+In __netdev_upper_dev_link(), __netdev_adjacent_dev_link_neighbour() adds
+slave_dev to bond->dev->adj_list.lower before the CHANGEUPPER notifiers
+run. A notifier failure then rolls back:
+
+	ret = call_netdevice_notifiers_info(NETDEV_CHANGEUPPER,
+					    &changeupper_info.info);
+	ret = notifier_to_errno(ret);
+	if (ret)
+		goto rollback;
+
+For example, dsa_user_changeupper() returns any dsa_port_lag_join() error
+other than -EOPNOTSUPP.
+
+During that window, bond_3ad_state_machine_handler() can see new_slave
+through bond_for_each_slave_rcu(). bond_3ad_bind_slave() has already set
+port->slave, so ad_port_selection_logic() can link the port into another
+slave's aggregator->lag_ports.
+
+bond_enslave() then goes err_unregister -> err_detach -> ... -> err_free.
+That calls kobject_put(&new_slave->kobj) without unbinding the port.
+
+Should err_unregister also call bond_3ad_unbind_slave() in 802.3ad mode?
+
+> @@ -2370,9 +2390,19 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+>  	if (rcu_access_pointer(bond->curr_active_slave) == new_slave) {
+>  		block_netpoll_tx();
+>  		bond_change_active_slave(bond, NULL);
+> +		if (ns_maddrs_added)
+> +			bond_slave_ns_maddrs_del(bond, new_slave);
+
+[Severity: Medium]
+If new_slave was already made the active slave, does this remove the NS
+multicast entries one more time than they were added?
+
+Take active-backup mode with arp_validate and ns_targets set, where the
+XDP check fails after new_slave became active:
+
+bond_enslave()
+  bond_slave_ns_maddrs_add(bond, new_slave)
+    new_slave is a backup, dev_mc_add() runs
+  bond_select_active_slave()
+    bond_change_active_slave(bond, new_slave)
+      bond_hw_addr_swap()
+        bond_slave_ns_maddrs_del(bond, new_active)
+          new_slave is still a backup, dev_mc_del() runs
+  goto err_dec_slave_cnt -> err_detach
+  bond_change_active_slave(bond, NULL)
+    bond_hw_addr_swap(bond, NULL, new_slave)
+      bond_slave_ns_maddrs_add(bond, old_active)
+        new_slave is still active, nothing is added
+    bond_set_slave_inactive_flags(old_active, ...)
+  bond_slave_ns_maddrs_del(bond, new_slave)
+    new_slave is now a backup, dev_mc_del() runs again
+
+slave_can_set_ns_maddr() only checks the slave's current active flag. So
+the final del runs against entries that were already removed.
+
+__bond_release_one() avoids this. It calls bond_set_slave_inactive_flags()
+on the slave before bond_change_active_slave(bond, NULL), so the add in
+bond_hw_addr_swap() takes effect.
+
+If another user of slave_dev holds the same solicited-node multicast
+address, could this drop that user's reference?
+
+> +		if (bond_is_lb(bond))
+> +			bond_alb_deinit_slave(bond, new_slave);
+>  		bond_select_active_slave(bond);
+>  		unblock_netpoll_tx();
+> +	} else {
+
+[ ... ]
+
+>  	}
+> +	bond_set_carrier(bond);
+>  	/* either primary_slave or curr_active_slave might've changed */
+>  	synchronize_rcu();
+>  	slave_disable_netpoll(new_slave);
+
+[Severity: High]
+Should bond->current_arp_slave also be cleared before new_slave is freed?
+__bond_release_one() does this:
+
+	RCU_INIT_POINTER(bond->current_arp_slave, NULL);
+
+This unwind only resets primary_slave and curr_active_slave.
+bond_change_active_slave(bond, NULL) does not touch current_arp_slave.
+
+In active-backup mode with arp_interval set, bond_ab_arp_probe() runs from
+bond->wq under rcu_read_lock() without RTNL. After
+bond_master_upper_dev_link() has published new_slave, and while
+curr_active_slave is still NULL, it can do:
+
+	rcu_assign_pointer(bond->current_arp_slave, new_slave);
+
+Enslave can then fail. One example: an XDP program on the bond and a slave
+without ndo_bpf/ndo_xdp_xmit, which goes to err_dec_slave_cnt. Another is a
+bond_sysfs_slave_add() failure, which goes to err_upper_unlink. In both
+cases synchronize_rcu() and kobject_put() free new_slave while
+bond->current_arp_slave still points at it.
+
+Later accesses would use the freed slave:
+
+- bond_ab_arp_commit() calls bond_set_slave_inactive_flags() on it.
+- bond_ab_arp_probe() prints curr_arp_slave->dev->name.
+- bond_arp_rcv() and bond_na_rcv() call slave_last_tx(curr_arp_slave).
+
+Isn't this the same kind of dangling pointer from an async bond->wq worker
+that the commit message describes for the 3ad state machine?
+
+[ ... ]
+
+> @@ -2353,12 +2357,28 @@ skip_mac_set:
+>  /* Undo stages on error */
+>  err_dec_slave_cnt:
+>  	WRITE_ONCE(bond->slave_cnt, bond->slave_cnt - 1);
+> +	if (!bond_uses_primary(bond)) {
+> +		if (bond_dev->flags & IFF_PROMISC)
+> +			dev_set_promiscuity(slave_dev, -1);
+> +		if (bond_dev->flags & IFF_ALLMULTI)
+> +			dev_set_allmulti(slave_dev, -1);
+> +		if (bond_dev->flags & IFF_UP)
+> +			bond_hw_addr_flush(bond_dev, slave_dev);
+> +	}
+>  
+>  err_sysfs_del:
+>  	bond_sysfs_slave_del(new_slave);
+>  
+>  err_upper_unlink:
+> +	netdev_rx_handler_unregister(slave_dev);
+> +	if (BOND_MODE(bond) == BOND_MODE_8023AD)
+> +		bond_3ad_unbind_slave(new_slave);
+>  	bond_upper_dev_unlink(bond, new_slave);
+> +	if (bond_mode_can_use_xmit_hash(bond) ||
+> +	    BOND_MODE(bond) == BOND_MODE_BROADCAST)
+> +		bond_update_slave_arr(bond, NULL);
+> +	netdev_compute_master_upper_features(bond->dev, true);
+> +	goto err_detach;
+>  
+>  err_unregister:
+>  	netdev_rx_handler_unregister(slave_dev);
+
+[Severity: Medium]
+Can a concurrent bond_set_rx_mode() sync the addresses back after
+this flush? new_slave is still on bond->dev's lower list at this
+point.
+
+bond_set_rx_mode() runs under netif_addr_lock_bh(bond_dev) and
+rcu_read_lock(), without RTNL. In non-primary modes it walks
+bond_for_each_slave_rcu() and calls dev_uc_sync_multiple() and
+dev_mc_sync_multiple() on each slave->dev. A dev_uc_add() or
+dev_mc_add() on the bond from another context is enough to trigger
+it.
+
+Once bond_hw_addr_flush() drops the address lock, the unwind still
+has a long way to go before new_slave stops being visible:
+
+- bond_sysfs_slave_del()
+- netdev_rx_handler_unregister(), which blocks in synchronize_net()
+- bond_upper_dev_unlink()
+- the synchronize_rcu() in err_detach, after which RCU readers can
+  no longer hold new_slave
+
+If bond_set_rx_mode() runs anywhere in that window, it re-syncs
+bond_dev's uc/mc lists onto slave_dev. Nothing flushes them again.
+That leaks netdev_hw_addr entries on slave_dev and sync_cnt
+references on bond_dev's lists. The trigger is a failed XDP enslave
+in round-robin, XOR, broadcast or 802.3ad mode while the bond is up.
+
+__bond_release_one() avoids this. It calls bond_hw_addr_flush() only
+after bond_upper_dev_unlink() and synchronize_rcu().
+
+Would it work to move the promiscuity/allmulti/flush undo after the
+synchronize_rcu() in err_detach? It would need a flag recording that
+err_dec_slave_cnt was reached, similar to ns_maddrs_added.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217084052.499-1-luob87709%40gmail.com
