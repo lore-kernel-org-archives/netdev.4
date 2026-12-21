@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873279;
-	b=yhxlaQHEWiMowXU50HLBTBLESKysBBhPMybYYot+ouj4qFfNByAC/ANUDaqSTwE7KuMZ
-	 AY0QILYCO1nz+o55QxAYu8xcpQo6C5GgS04eoUvHO0pUslVARCmJZSeqvot2DJfglBR6S
-	 G8kck6EeQ9m0Mu2hDvrEtD+WD1CI+M/4OOUnH9bjEcg28SbBtqoq5FySFiFLH3Fm3FRby
-	 eFOYSOIa7tPKRNfd+sqw8KtZ586oJHjVcuIOXQxFvsw8WJ24+t7Ievf14WQ4g1tOs+S+A
-	 PNB66w8HEJ89dgvZKc2i9q35cHwK0XaUavGZyeB4CSW6OpOeuK/zR9cHA6r/FTDVgaA==
+	t=1797873288;
+	b=VeLyN6CjQn04aCulb3QCvOXxBEeCpaS4r99++ZL5vf1W6Pp0HWEU6IrA3VZGo91SyehM
+	 USwSsKbSeUecWkjtAc21Is1LCG78h2ZJFU6g48tIIhXD0WaW2qM4N/7D2cpj5JZq2/H/O
+	 7LXblzAB+oiL5Mq3NJOeIbmGtO7l8+gWjsA5OOVI2e9xfO/GNBht4mt0QF7ZaUGg3GSNp
+	 okq4Y5i15/MhiNH50CWPkBM0LayWF2T6W33hXp5do+RbQ3uKzxj6xmXpUCb1Wb8HOOF9R
+	 jzl+lvknTjnieC8BOg0Ko+ODBg7Ny7/+3LClMEGTP/F6o2xtS486W+IO6XZxtP9zKvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873288;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=a/1eUeAZ+oz8y2mrh2y24jojGJJ4b+aFsY+2MzKj58M=;
-	b=RRZvmvIUP+y5AwaPjNZi+TFtlG1bl+qcvMFO4bnu7vNxmy3xaq2rlZiW55In/ZUne8Ih
-	 +f5ZeirD8yRL2XNgIH/b8g1n63pLv7zcDLZz16tyzELgts/jYNhqkIQWzIG6TSVFKJSeI
-	 WrlbiL6F6QELt6h0ca5GFLWPrx5bYniTwkMTmgwPF+Afe5+t5qx0msCOw4UqwUzD7GSJ7
-	 yuGvE4IJ1BKtDrrXJ9jpP3mr6vfAb2LsD4kWEaQ7VV31liv7jWQkz8Qjvf8DVJkfwTLha
-	 WSmrmf3774mfNPtx0KldMkJnSpQbOtCR17mkQ3z2xBOinDVsX+CFR2AjpyZpFGht05Q==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=l6dPe3RR6aDrU3hBos/XJ38C10DiKCqtOkSjruRb8jk=;
+	b=by178ttUNDN1tx9d0YdiVmgpDEf28+0N8z7x94v0fgud7xkFP1ID/XuTobgCi9S+axtF
+	 wG1LKd0HMmK7oV/5o3YCFJDh3rY2EhxaYqarTFcXY+KpQZdXLT6j6JMQvZDI81+JSwuJ7
+	 AbfJG3khG2lT278Y2VsMFA4yTbAzq/czEMFjxGn1MES7V1ceHYcXSF8ebHeheXmnWivsN
+	 cHuMPIfvGMbuiE1YyKYv0eJtNQnvSHVzkdXMJ5tQBEUnf/Sui+LKMNgAl10Jju8hJf+wx
+	 lH2NjpJdf4gu8jBsb+TJV0ukU4TLrdaICanSg4755SHQr5zo+ZQbOlODEMBzQS195Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=agXgJdgY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDTFrVwT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB8F1606A6BA;
-	Mon, 21 Dec 2026 17:14:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA5BB606A6AD;
+	Mon, 21 Dec 2026 17:14:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=agXgJdgY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9297E1F000E8;
-	Mon, 21 Dec 2026 17:14:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDTFrVwT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12A761F00AEA;
+	Mon, 21 Dec 2026 17:14:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873279;
-	bh=a/1eUeAZ+oz8y2mrh2y24jojGJJ4b+aFsY+2MzKj58M=;
+	s=k20260515; t=1797873288;
+	bh=l6dPe3RR6aDrU3hBos/XJ38C10DiKCqtOkSjruRb8jk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=agXgJdgYlhmJHG9yxA4vT88ovEzemZMH9tLp3wrRKMbwlWyXTdba/pRGXS3CiHzq3
-	 nlOl8/H+0DJJvnmEMoywNrVlbrm5p2bBBzW6+uirCPCUAepl4lY9DpH2K0Wq3ERa64
-	 L2pcMaA2OB/UmkZWozVlchZO+Snt4/FoaQpoOUY+ShxTiYhiKg+a+wyiOq1AUQDkCK
-	 vVKX37O7IbFW8Q4vzrkPjDEck+orCC3PX69k/Uf3gfTN+J0BElmK7eU1ZAWyqpYiSO
-	 P5MDjsl5BPX4o6/OxDrP4EfFOeWANP0IW+aIyYHzC58HlOoQzuiAdZaJD8R8sg9onz
-	 927ZgzalmWDyQ==
+	b=bDTFrVwTR5il6lmTWkGhO7rFUV1GEZ1NDwRMpxmEsERdlKzaOgbSzK2VBx+z+36Wn
+	 JMU++VoMoMZz+cDhiDvQ94kAEIry2uhonVIhhc3bJcKnV+Yx8wMv2CM/nBK34TB+gd
+	 GzAMmd6nn9V8YC8E+X9l27+MfU8Dwi2DbaJLOgPJogzCTo5pxeGe8pXMopedUUsVnY
+	 yXBkYFrD2wcD7hvekf7NDSvR4l5Cj2rS/hjNuYjfO/AxD65UqSX3k2T6yEVualfku4
+	 pssdMs7rbwuHBloGqrY1i8DgI2Bk/ZksTCp7sUQyTOsNmlHFI8r9W+CIUHq8vdd4zK
+	 32uYnMflrrniA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Prasad Koya <prasad@arista.com>,
-	Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>,
+Cc: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>,
+	Johannes Berg <johannes.berg@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] macvlan: fix allmulti reference counting in passthru mode
-Date: Mon, 21 Dec 2026 11:49:19 -0500
-Message-ID: <20261221171316.1184659-44-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: nl80211: defer AP beacon regulatory check to start_ap
+Date: Mon, 21 Dec 2026 11:49:24 -0500
+Message-ID: <20261221171316.1184659-49-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,360 +70,424 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Prasad Koya <prasad@arista.com>
+From: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
 
-[ Upstream commit d8a4f4c59da52b7c31ae337243b8473a19a3f819 ]
+[ Upstream commit 4b7ad021a981c2e1c6b7b65ab8f03d24a7173042 ]
 
-Enabling allmulticast on a down passthru macvlan, bringing it up,
-then toggling allmulticast off and on can underflow the lower device's
-allmulti reference count.
+Defer the cfg80211_reg_can_beacon_relax() check
+from __nl80211_set_channel() for AP and P2P-GO.
 
-macvlan_change_rx_flags() only propagates IFF_ALLMULTI changes while
-the macvlan is up. However, the passthru path in macvlan_open() skips
-taking an allmulti reference when IFF_ALLMULTI is already set.
-Clearing allmulticast after opening the device therefore decrements
-a reference that was never taken. With no other allmulti users, the
-unsigned counter wraps from zero to UINT_MAX. The next increment
-fails with -EOVERFLOW and reports "allmulti touches roof".
+At __nl80211_set_channel() stage AP type is not fully known
+before start_ap, so this early check incorrectly rejects valid
+VLP AP bring-up. start_ap has the required AP context and already
+performs the regulatory validation, so start checking after start_ap.
 
-The issue was observed during development testing with 5.10 and 6.12
-kernels. It was reproduced on Linux 6.12.68 by enabling allmulticast
-on a down passthru macvlan, bringing it up, and toggling allmulticast
-off and on. This triggered the “allmulti touches roof” warning.
+This way, VLP APs can be brought up. Also handle the CSA scenario by
+running regulatory beaconing validation during channel switch and
+preserving/updating AP reg_power across CSA completion.
 
-Signed-off-by: Prasad Koya <prasad@arista.com>
-Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
+Signed-off-by: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
+Reviewed-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Link: https://patch.msgid.link/20260921224731.67fbc8a28a2c.I5633284cb4c82ffb4e4e32e6f2dcc9a71fd5b06a@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `d8a4f4c59da52` to the checked-out Linux v7.3.6 tree.** A
-passthru macvlan can release an allmulti reference it never acquired.
-That can leave the lower device’s multicast receive-mode count at
-`UINT_MAX`, where the next increment fails. The ten-line fix restores
-balanced accounting, applies to an exact source match, and passed a
-targeted build and callback tests. [Local macvlan
-code](/home/sasha/linux-cve/drivers/net/macvlan.c:634) · [Upstream
-commit](https://git.kernel.org/netdev/net/c/d8a4f4c59da5)
+## Analysis: wifi: nl80211: defer AP beacon regulatory check to start_ap
+(upstream 4b7ad021a981c, v7.4-rc1)
 
-### Phase 1 — Commit message
+**Local tree:** v7.3.6 (`git describe HEAD`, Makefile 7.3.6). The commit
+is not in HEAD.
 
-| Step | Record |
-|---|---|
-| 1.1 | **Record:** Subsystem `macvlan`, verb `fix`. The stated intent
-is to balance the lower device’s allmulti reference across passthru open
-and stop. |
-| 1.2 | **Record:** The complete commit trailers are `Signed-off-by:
-Prasad Koya <prasad@arista.com>` and `Signed-off-by: Dave Miller
-<davem@davem-thinkpadp1gen8.ibmlond.csb>`. The mailing-list follow-up
-supplies additional history below. |
-| 1.3 | **Record:** The author observed the issue during development
-testing on 5.10 and 6.12 and specifically reproduced the `allmulti
-touches roof` warning on 6.12.68. The stated cause is the combination of
-an open path that skips acquisition and a live flag-change path that
-performs the release. [Author’s testing
-report](https://lists.openwall.net/netdev/2026/10/27/71) |
-| 1.4 | **Record:** This is an explicit reference-accounting fix. The
-reference controls multicast reception on the lower network device. |
+### Phase 1: Commit message forensics
+- **1.1 Subject:** the subsystem is `wifi: nl80211`. The verb is
+  "defer". The stated intent is to move the AP/P2P-GO regulatory
+  beaconing check out of SET_CHANNEL so that valid VLP APs can start.
+- **1.2 Tags:**
+  - Author: Pagadala Yesu Anjaneyulu (Intel).
+  - Reviewed-by: Johannes Berg, the wireless maintainer.
+  - SoB: Miri Korenblit (iwlwifi maintainer) and Johannes Berg.
+  - Link: a patch.msgid.link URL.
+  - No Fixes:, no Reported-by:, no Cc: stable. The missing tags are
+    expected for this review and carry no weight.
+- **1.3 Body:** `__nl80211_set_channel()` checks regulatory without
+  knowing the AP's 6 GHz power type, so it "incorrectly rejects valid
+  VLP AP bring-up". The commit also fixes the CSA path and keeps the
+  AP's `reg_power` across CSA completion.
+- **1.4 Hidden fix?** This is an explicit functional bug fix. A feature
+  that exists in the tree (VLP AP permission) is rejected or broken on
+  three paths.
 
-### Phase 2 — Diff analysis
+### Phase 2: Diff analysis
+- **2.1 Scope:** 4 files, +39/−12.
+  - `cfg80211.h`: two enum fields added to `wdev->links[].ap`.
+  - `ap.c`: the whole `ap` struct is memset on stop.
+  - `nl80211.c`: changes in `__nl80211_set_channel`, `nl80211_start_ap`,
+    `nl80211_set_beacon`, `nl80211_channel_switch` and
+    `cfg80211_ch_switch_notify`.
+  - `reg.c`: `reg_wdev_chan_valid` changed.
+  - The change is contained within cfg80211.
+- **2.2 Hunk by hunk:**
+  - **set_channel:**
+    - Before: an AP that has not started was checked with `reg_power`
+      UNSET. On a channel marked NO_IR but with ALLOW_6GHZ_VLP_AP, the
+      check fails and returns -EINVAL.
+    - After: an AP that has not started only records `preset_chandef`. A
+      running AP doing a width change is checked with its stored
+      `reg_power`.
+  - **start_ap and set_beacon:** after a successful driver call, the
+    computed `reg_power` is stored.
+  - **channel_switch:** checks with the power type taken from
+    `beacon_after` instead of UNSET, then stores it in `csa_reg_power`.
+  - **ch_switch_notify:** commits `csa_reg_power` into `reg_power`.
+  - **reg_wdev_chan_valid:**
+    - Before: a running VLP AP was rechecked without its power type, so
+      it failed, and `reg_leave_invalid_chans_wk()` →
+      `cfg80211_leave_locked()` tore it down.
+    - After: the stored `reg_power` is used.
+- **2.3 Bug category:** a logic/correctness bug in regulatory
+  validation. The power type that the VLP permission depends on was not
+  passed on three paths (set_channel, CSA, and the recheck after a
+  regulatory change).
+- **2.4 Fix quality:** `cfg80211_reg_check_beaconing()` (`chan.c`) uses
+  `reg_power` only to add `IEEE80211_CHAN_ALLOW_6GHZ_VLP_AP` as a
+  permitting flag. So when the power type is UNSET, the behaviour is the
+  same as the old `cfg80211_reg_can_beacon_relax()`.
+  - Mesh and IBSS CSA: `beacon_after` is zeroed (`memset(&params…)`),
+    and `cfg80211_get_6ghz_power_type(NULL, 0)` returns UNSET.
+  - The check removed for an AP that has not started still runs:
+    `nl80211_start_ap` already validates `params->chandef` (local line
+    7373) on every route, including the preset and
+    `nl80211_get_ap_channel`.
+  - No driver or mac80211 code reads `preset_chandef` (`git grep` was
+    empty).
+  - Regression risk is low.
 
-| Step | Record |
-|---|---|
-| 2.1 | **Record:** One file, `drivers/net/macvlan.c`, with 10 additions
-and zero deletions. Eight lines change `macvlan_open()` and two change
-`macvlan_stop()`. |
-| 2.2 | **Record:** **Open** formerly jumped to `hash_add` after
-optional promiscuity setup. The patch first acquires an allmulti
-reference if `IFF_ALLMULTI` is set. If acquisition fails, it undoes any
-promiscuity reference taken by this open and returns the error before
-hash insertion. **Stop** formerly jumped past the allmulti release. It
-now drops the reference if `IFF_ALLMULTI` is still set.
-[Patch](https://git.kernel.org/netdev/net/c/d8a4f4c59da5) |
-| 2.3 | **Record:** `macvlan_change_rx_flags()` propagates allmulti
-changes only while the upper device is up. On the unpatched tree, a
-later decrement can therefore take the lower count from zero to
-`UINT_MAX`. If another consumer holds the only reference, that same
-decrement takes its count from one to zero and clears the lower device’s
-`IFF_ALLMULTI`. Both outcomes follow from the local counter
-implementation. [Flag callback](/home/sasha/linux-
-cve/drivers/net/macvlan.c:795) · [Counter and flag
-updates](/home/sasha/linux-cve/net/core/dev.c:9791) |
-| 2.4 | **Record:** The open, live-change, and stop paths agree on
-ownership after the patch. The rollback condition matches the earlier
-acquisition condition, including `MACVLAN_FLAG_NOPROMISC`. The diff adds
-no lock, allocation, or public interface. |
+### Phase 3: Git history
+- **3.1 Blame:** the set_channel and CSA checks come from 923b352f19d9
+  (2015) and 7b0a0e3c3a88 (2022). The bug itself appeared with
+  c1d8bd8d777d5 "add regulatory flag to allow VLP AP operation" (v6.11).
+  That commit added `reg_power` to the start_ap and set_beacon checks
+  but missed set_channel, CSA and `reg_wdev_chan_valid`. iwlwifi has set
+  the flag since a9056a3716c5f (v6.11). Both are in 7.3.
+- **3.2 Fixes:** none to follow.
+- **3.3 Series:** this is patch 1/2. Patch 2/2 (e01f1c70e47ec, which
+  rejects color changes that alter the power type) is hardening that
+  depends on this one, not the other way round, so this patch stands
+  alone.
+- **3.4 Author:** an Intel developer with several cfg80211 6 GHz power-
+  type commits.
+- **3.5 Dependencies:** none. Every helper it uses exists in 7.3:
+  `cfg80211_beaconing_check_config`, `cfg80211_get_6ghz_power_type` in
+  `core.h`, and the `permit_npca` context.
 
-### Phase 3 — Git history
+### Phase 4: Mailing list
+- **4.1** `b4 dig`: single version, "[PATCH wireless-next 1/2]",
+  2026-09-21. The thread mbox holds only the two patches, with no
+  replies, NAKs or stable discussion.
+- **4.2** Johannes Berg reviewed and applied it.
+- **4.3** There is no bug-report link.
+- **4.4** The series context is covered in 3.3.
+- **4.5** A lore search shows only a pull-request shortlog, with no
+  stable discussion.
+- It was sent to wireless-next rather than wireless, so the maintainer
+  did not treat it as urgent.
 
-| Step | Record |
-|---|---|
-| 3.1 | **Record:** Blame traces the passthru jumps to `eb06acdc8558`,
-first released in v2.6.38. The change responsible for the reported down-
-then-open behavior is `bbeb0eadcf9f`, which restricted flag propagation
-to interfaces that are up. It first appeared in mainline v3.15. Both
-commits are ancestors of local `HEAD`. |
-| 3.2 | **Record:** The committed message has no `Fixes:` trailer. In
-reply to Simon Horman, Koya identified `bbeb0eadcf9f`. Its diff confirms
-that it added the `IFF_UP` guard. A later fix, `c3891fa2543c`, corrected
-rollback in the ordinary open path, which the passthru jump bypasses.
-[Author’s follow-up](https://lists.openwall.net/netdev/2026/10/30/336) |
-| 3.3 | **Record:** The closest recent local change is `62f5a53cc643`,
-which guards promiscuity adjustments in `macvlan_changelink()` while the
-interface is down. It addresses a different counter and leaves both
-allmulti lifecycle paths exposed. |
-| 3.4 | **Record:** The author-scoped networking-driver history also
-found Koya’s `9ac3fc2f42e5`, an `igc` fix. The local networking-driver
-maintainer entry lists Dave Miller and the other netdev maintainers.
-Koya is the reporting developer and patch author. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:18896) |
-| 3.5 | **Record:** The candidate uses helpers and flags already used in
-this file. The file history, matching preimage, and successful build
-establish that it can stand alone here. |
+### Phase 5: Semantic analysis
+- `__nl80211_set_channel` is reached from NL80211_CMD_SET_CHANNEL and
+  from SET_WIPHY with a frequency (local lines 4215 and 4375/4380). Both
+  are userspace netlink calls that hostapd uses.
+- `reg_wdev_chan_valid` is reached via `reg_check_channels()`. That runs
+  from `reg_process_hint`, `reg_process_self_managed_hints` (iwlwifi
+  LAR/MCC updates), `update_all_wiphy_regulatory`, indoor hints and
+  `regulatory_set_wiphy_regd_sync`. So any regulatory update would tear
+  down a running VLP AP.
+- Fullmac drivers calling `ch_switch_notify` without nl80211 CSA end up
+  with `reg_power` = UNSET, which is identical to the old behaviour.
 
-### Phase 4 — Mailing-list research
+### Phase 6: Local tree
+- **6.1** All the buggy code is present in v7.3.6.
+- **6.2** `git apply --check` applies cleanly (offsets only). A targeted
+  `make W=1 net/wireless/` with CFG80211, MAC80211 and REG_RELAX_NO_IR
+  enabled built `nl80211.o`, `reg.o` and `ap.o` with no warnings or
+  errors. The scratch worktree was removed afterwards.
+- **6.3** No equivalent fix is in the tree: there is no `reg_power` in
+  `wireless_dev`.
 
-| Step | Record |
-|---|---|
-| 4.1 | **Record:** `b4 dig` matched the exact patch ID. Its revision
-search found one submission, v1. The bot asked how the bug was found,
-and Horman asked for the introducing commit. Koya answered both. The
-retrieved six-message thread contains no technical objection or request
-to change the code. [Original thread](https://lore.kernel.org/netdev/202
-61027024635.366900-1-prasad@arista.com/) |
-| 4.2 | **Record:** `b4 dig -w` identified netdev, linux-kernel, stable,
-and all five listed networking-driver maintainers: Andrew Lunn, David
-Miller, Eric Dumazet, Jakub Kicinski, and Paolo Abeni. Horman’s reply
-addressed the missing trailer. The commit carries no formal `Reviewed-
-by` or `Tested-by`. [Original submission and
-recipients](https://lists.openwall.net/netdev/2026/10/27/58) |
-| 4.3 | **Record:** The original submission includes the author’s link-
-configuration test. His follow-up identifies the kernel on which he
-observed the warning. The search found one reporting developer.
-Production incidence and the number of affected deployments are
-unverified. [Testing
-report](https://lists.openwall.net/netdev/2026/10/27/71) |
-| 4.4 | **Record:** The patch was submitted individually as `[PATCH
-net]`. The revision and author searches found no companion patch needed
-for this change. |
-| 4.5 | **Record:** The stable-list subject search returned the same six
-messages. Stable was copied on the original email. No separate reviewer
-nomination or stable-specific objection appeared in those results. |
+### Phase 7: Subsystem
+cfg80211 / nl80211, an IMPORTANT subsystem under active development. The
+affected users are 6 GHz VLP AP or P2P-GO setups. In-tree, only iwlwifi
+sets `ALLOW_6GHZ_VLP_AP`, along with any regdomain carrying
+`NL80211_RRF_ALLOW_6GHZ_VLP_AP`.
 
-### Phase 5 — Code semantics and reachability
+### Phase 8: Impact and risk
+- **8.1 Who is affected:** driver/config-specific (6 GHz VLP AP on
+  iwlwifi-class hardware).
+- **8.2 Trigger:** normal operation, with no race involved.
+  - hostapd sets the channel before START_AP, so the AP cannot start.
+    That hostapd does this is the author's claim; I did not check it
+    against hostapd source.
+  - Any regulatory update kicks off the running VLP AP and all its
+    clients.
+  - CSA to a VLP channel is rejected.
+- **8.3 Severity:** MEDIUM. A supported mode does not work, or is torn
+  down. There is no crash, corruption or security impact.
+- **8.4 Benefit vs risk:**
+  - Benefit is moderate: it makes an existing, advertised feature
+    usable.
+  - Risk is low: the patch either adds the VLP permission when the AP
+    advertises VLP, or defers an existing check to START_AP. For
+    everyone else the behaviour is unchanged.
+  - The struct layout change is internal to the kernel.
 
-| Step | Record |
-|---|---|
-| 5.1 | **Record:** `macvlan_open()` and `macvlan_stop()` are the two
-modified functions. The existing `macvlan_change_rx_flags()` callback
-explains why both changes are needed. |
-| 5.2 | **Record:** `macvlan_netdev_ops` registers all three callbacks.
-The networking core calls `ndo_open` in `__dev_open()` and `ndo_stop` in
-`__dev_close_many()`. These are interface lifecycle operations. [Driver
-registrations](/home/sasha/linux-cve/drivers/net/macvlan.c:1193) ·
-[Open](/home/sasha/linux-cve/net/core/dev.c:1689) ·
-[Close](/home/sasha/linux-cve/net/core/dev.c:1758) |
-| 5.3 | **Record:** The relevant callees are `dev_set_allmulti()`,
-`dev_set_promiscuity()`, and the macvlan hash helpers.
-`dev_set_allmulti()` calls `netif_set_allmulti()`, which stores the
-unsigned count, changes `IFF_ALLMULTI` at the zero boundary, and rejects
-a positive increment that would wrap to zero.
-[Wrapper](/home/sasha/linux-cve/net/core/dev_api.c:310) · [Counter
-implementation](/home/sasha/linux-cve/net/core/dev.c:9791) |
-| 5.4 | **Record:** The administrative path is `rtnl_setlink()` →
-`do_setlink()` → `netif_change_flags()` → `__dev_change_flags()`. It
-reaches both lifecycle operations and receive-flag changes. The macvlan
-flag callback returns `void`, so the lower helper’s `-EOVERFLOW` on a
-live toggle is logged and does not propagate through that callback to
-userspace. [Rtnetlink handler](/home/sasha/linux-
-cve/net/core/rtnetlink.c:3565) · [Core flag handling](/home/sasha/linux-
-cve/net/core/dev.c:9858) |
-| 5.5 | **Record:** The ordinary macvlan open and stop paths already
-pair conditional allmulti acquisition and release. The 802.1Q and ipvlan
-callbacks also forward allmulti transitions to a lower device, but use
-different flag-change logic. The direct comparison for this fix is the
-ordinary macvlan path. [Existing acquisition](/home/sasha/linux-
-cve/drivers/net/macvlan.c:670) · [Existing release](/home/sasha/linux-
-cve/drivers/net/macvlan.c:721) |
-
-### Phase 6 — Applicability to this checkout
-
-| Step | Record |
-|---|---|
-| 6.1 | **Record:** `git describe HEAD`, the Makefile, and the release
-tag identify **v7.3.6**, `1a0388846138e`. The passthru jumps and the
-`IFF_UP` guard are present. The local scratch `.config` disables
-`CONFIG_MACVLAN`. Builds of this source that enable the driver contain
-the affected path. |
-| 6.2 | **Record:** The local file and the candidate’s parent both hash
-to `a48c9e662fe9f`. `git apply --check` passed. Applying the diff to a
-temporary copy produced `4f8416bb5169b`, exactly the upstream result.
-The patched driver object built against the local x86-64 kernel build
-tree. No backport adjustment is required. |
-| 6.3 | **Record:** The file contents and path-limited history show no
-equivalent allmulti fix. The nearby promiscuity fix and earlier rollback
-fix leave the two passthru jumps intact. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record |
-|---|---|
-| 7.1 | **Record:** **IMPORTANT** — the macvlan virtual network driver.
-The exposure is limited to users of passthru mode. Macvtap also uses
-`macvlan_common_setup()` and shares these network-device operations.
-[Driver configuration](/home/sasha/linux-cve/drivers/net/Kconfig:165) ·
-[Macvtap setup](/home/sasha/linux-cve/drivers/net/macvtap.c:130) |
-| 7.2 | **Record:** The last 20 local `drivers/net` changes show active
-networking-driver maintenance. The macvlan history includes recent
-fixes, while blame dates these specific accounting paths to much earlier
-releases. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record |
-|---|---|
-| 8.1 | **Record:** Affected users are those running a macvlan-enabled
-kernel with a passthru interface that uses all-multicast reception. The
-corrupted count belongs to the lower device and is shared with its other
-allmulti consumers. |
-| 8.2 | **Record:** The reported trigger requires allmulti to be
-requested while the passthru interface is down, followed by an interface
-state change and a live flag change. It is deterministic and requires no
-race. The verified rtnetlink configuration path requires `CAP_NET_ADMIN`
-in the relevant network namespace. Its frequency in production is
-unknown. [Capability check](/home/sasha/linux-
-cve/net/core/rtnetlink.c:7068) |
-| 8.3 | **Record:** **MEDIUM.** The demonstrated symptom is a warning
-with failed lower-device accounting. The functional consequence is that
-the lower receive mode can disagree with its consumers. The count itself
-is also exposed through rtnetlink’s `IFLA_ALLMULTI`. The report
-establishes neither a crash nor observed packet loss. [Netlink
-reporting](/home/sasha/linux-cve/net/core/rtnetlink.c:2164) |
-| 8.4 | **Record:** **Benefit is meaningful for affected configurations.
-Regression risk is low.** The patch repairs a shared device setting with
-ten lines in two configuration callbacks. Conditional rollback preserves
-other consumers’ references, and the local tests covered both settings
-of `NOPROMISC`. |
-
-### Phase 9 — Stable decision
-
-**9.1 Record:** In favor are the author’s observed failure, the verified
-introducing commit, the faulty paths in v7.3.6, the exact source match,
-and successful targeted tests. The limiting factors are the
-configuration-specific trigger and the absence of a booted, patched
-v7.3.6 integration test. Production frequency and packet-level impact
-remain unverified.
-
-**9.2 Record:** Applied the criteria against the [local stable-kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:6).
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Balanced acquisition and
-release by inspection. Patched object compiled. Isolated tests exercised
-the actual patched callbacks with mocked lower-device helpers, including
-error rollback. |
-| Fixes a real user-affecting bug | **PASS** | Author reproduced the
-warning. The local code implements the same failing accounting. |
-| Important enough for stable | **PASS** | A valid administrative
-operation corrupts a shared receive-mode count and can make subsequent
-legitimate requests fail. |
-| Small and contained | **PASS** | Ten added lines, one driver, two
-functions. |
-| No new feature or API | **PASS** | Uses the existing flag, counter,
-and helper interfaces. |
-| Applies to the local tree | **PASS** | Exact preimage and postimage,
-clean application, successful object build. |
-
-**9.3 Record:** No exception is needed. This qualifies as a runtime
-correctness fix.
-
-**9.4 Record:** The verified receive-mode failure and low backport risk
-justify taking the patch for v7.3.6.
+### Phase 9: Synthesis
+- **For:**
+  - A real functional bug present since v6.11, with three concrete
+    failure paths.
+  - Small and maintainer-reviewed.
+  - Applies cleanly and builds.
+  - About two months in mainline with no follow-up fixes found (`git log
+    4b7ad021a981c..origin/master` over the touched files).
+  - Behaviour is unchanged when no VLP power type is set.
+- **Against:**
+  - Not a crash or security fix; the affected user base is niche.
+  - Routed through -next.
+  - Adds two struct fields.
+  - SET_CHANNEL on an AP that has not started now reports regulatory
+    errors at START_AP instead.
+- **Stable rules:**
+  1. Correct and tested: PASS (traced the logic against chan.c; build
+     OK).
+  2. Fixes a real bug: PASS.
+  3. Important issue: PASS at medium severity (a supported AP mode is
+     unusable or torn down; comparable to hardware-enablement fixes).
+  4. Small: PASS (+39/−12).
+  5. No new feature or API: PASS (the fields are internal; there is no
+     uAPI change).
+  6. Applies to the local tree: PASS.
+- **Exception category:** none strictly. It is close to a hardware-
+  enablement fix.
 
 ### Verification
+- [Phase 1] Read the full upstream commit 4b7ad021a981c with `git show`.
+  Tags confirmed as listed; it first appears in v7.4-rc1.
+- [Phase 2] Read `cfg80211_reg_check_beaconing()` and
+  `_cfg80211_reg_can_beacon()` in `chan.c`: `reg_power` only adds a
+  permitting flag.
+- [Phase 2] Confirmed that `cfg80211_reg_can_beacon_relax()` equals the
+  new config with `reg_power` = 0.
+- [Phase 2] Confirmed that `cfg80211_get_6ghz_power_type()` handles
+  NULL/0 safely and that CSA `params` is memset.
+- [Phase 2] Confirmed that `start_ap` checks regulatory on all chandef
+  sources (local line 7373).
+- [Phase 3] `git blame`: the checks date from 2015/2022. `git describe
+  --contains`: c1d8bd8d777d5 and a9056a3716c5f are v6.11-era and in the
+  tree.
+- [Phase 3] `git log v7.3..4b7ad021a981c` and
+  `4b7ad021a981c..origin/master`: no prerequisites and no follow-up
+  "Fixes:" commits.
+- [Phase 4] `b4 dig -a`: single revision, 1/2 of wireless-next. `b4 dig
+  -m`: no replies. `lei` lore search: no stable discussion.
+- [Phase 5] Traced the callers of `__nl80211_set_channel`,
+  `reg_wdev_chan_valid` and `cfg80211_ch_switch_notify`. Confirmed
+  `reg_leave_invalid_chans_wk` → `cfg80211_leave_locked`.
+- [Phase 6] `git apply --check`: clean. Targeted W=1 build of
+  `net/wireless`: OK. `git grep preset_chandef` in drivers and mac80211:
+  no users.
+- UNVERIFIED: hostapd's exact sequence of issuing SET_WIPHY/SET_CHANNEL
+  before START_AP (no hostapd source here; this relies on the author's
+  statement).
+- UNVERIFIED: how many real users run 6 GHz VLP AP on 7.3.
 
-- **Phase 1:** Used `git show -s --format=fuller` to verify identity,
-  message, version claims, and every trailer against upstream
-  `d8a4f4c59da52`.
-- **Phase 2:** Used `git show --numstat`, the two-hunk diff, and the
-  local driver and counter implementations to verify scope, control
-  flow, arithmetic, and error handling.
-- **Phase 3:** Used range-limited blame, `git show`, path-limited author
-  and subject logs, and `git merge-base --is-ancestor` against release
-  tags and `HEAD`. These distinguished the original passthru jumps, the
-  later down-state guard, and the separate promiscuity and rollback
-  fixes.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read the six-
-  message mailbox. Direct web retrieval of lore failed, and direct
-  archive queries returned HTTP 403. The b4 archive search succeeded
-  after initializing its configuration and returned the thread for the
-  stable-list, author, and warning-text queries. Indexed copies
-  corroborated the author’s report and the history supplied during
-  review.
-- **Phase 5:** Traced driver registration, netdev open and close,
-  rtnetlink flag changes, and the allmulti helper using source searches
-  and function-body reads. Compared the ordinary macvlan, 802.1Q, and
-  ipvlan paths.
-- **Phase 6:** Checked the release tag, Makefile, `.config`, file
-  history, Git blob IDs, and `git apply --check`. Applied the patch only
-  to a temporary copy and compiled `macvlan.o` with MACVLAN enabled for
-  that build. The tracked driver source matched `HEAD` afterward.
-- **Phase 7:** Read `MAINTAINERS`, Kconfig, the driver Makefile, and
-  macvtap setup. Checked the 20 most recent local networking-driver
-  commits.
-- **Phase 8:** Verified the namespace capability check, unsigned counter
-  boundary, flag update, warning, and netlink count reporting. Ran the
-  patched callbacks across eight combinations of initial allmulti,
-  `NOPROMISC`, and an existing lower-device reference. All 24 open/stop
-  cycles and the injected failure checks passed. This was an isolated
-  callback test with mocked helpers. [Test harness](/tmp/macvlan-
-  review.XUN5uRuy/lifecycle.c)
-- **Phase 9:** Compared those results with the checked-out stable rules.
-  A booted patched-kernel test, production prevalence, and packet loss
-  remain unverified and were not used to justify the decision.
+The fix makes an existing VLP AP feature work as designed. It is small,
+reviewed by the maintainer, applies and builds cleanly on 7.3.6, and
+only relaxes or defers checks in ways that leave non-VLP behaviour
+unchanged.
 
 **YES**
 
- drivers/net/macvlan.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ include/net/cfg80211.h |  2 ++
+ net/wireless/ap.c      |  7 +++----
+ net/wireless/nl80211.c | 33 +++++++++++++++++++++++++++------
+ net/wireless/reg.c     |  9 +++++++--
+ 4 files changed, 39 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/net/macvlan.c b/drivers/net/macvlan.c
-index a48c9e662fe9f..4f8416bb5169b 100644
---- a/drivers/net/macvlan.c
-+++ b/drivers/net/macvlan.c
-@@ -643,6 +643,14 @@ static int macvlan_open(struct net_device *dev)
- 			if (err < 0)
- 				goto out;
- 		}
-+		if (dev->flags & IFF_ALLMULTI) {
-+			err = dev_set_allmulti(lowerdev, 1);
-+			if (err < 0) {
-+				if (!(vlan->flags & MACVLAN_FLAG_NOPROMISC))
-+					dev_set_promiscuity(lowerdev, -1);
-+				goto out;
-+			}
-+		}
- 		goto hash_add;
+diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
+index 0be755acb79d0..9aa818492c557 100644
+--- a/include/net/cfg80211.h
++++ b/include/net/cfg80211.h
+@@ -7356,6 +7356,8 @@ struct wireless_dev {
+ 		union {
+ 			struct {
+ 				unsigned int beacon_interval;
++				enum ieee80211_ap_reg_power reg_power;
++				enum ieee80211_ap_reg_power csa_reg_power;
+ 				struct cfg80211_chan_def chandef;
+ 			} ap;
+ 			struct {
+diff --git a/net/wireless/ap.c b/net/wireless/ap.c
+index 9a9a870806f50..fa5441987a903 100644
+--- a/net/wireless/ap.c
++++ b/net/wireless/ap.c
+@@ -1,7 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /*
+  * Parts of this file are
+- * Copyright (C) 2022-2023 Intel Corporation
++ * Copyright (C) 2022-2023, 2026 Intel Corporation
+  */
+ #include <linux/ieee80211.h>
+ #include <linux/export.h>
+@@ -33,9 +33,8 @@ static int ___cfg80211_stop_ap(struct cfg80211_registered_device *rdev,
+ 	err = rdev_stop_ap(rdev, dev, link_id);
+ 	if (!err) {
+ 		wdev->conn_owner_nlportid = 0;
+-		wdev->links[link_id].ap.beacon_interval = 0;
+-		memset(&wdev->links[link_id].ap.chandef, 0,
+-		       sizeof(wdev->links[link_id].ap.chandef));
++		memset(&wdev->links[link_id].ap, 0,
++		       sizeof(wdev->links[link_id].ap));
+ 		wdev->u.ap.ssid_len = 0;
+ 		rdev_set_qos_map(rdev, dev, NULL);
+ 		if (notify)
+diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
+index d0c3a5eac9d15..258580298a283 100644
+--- a/net/wireless/nl80211.c
++++ b/net/wireless/nl80211.c
+@@ -4140,12 +4140,17 @@ static int __nl80211_set_channel(struct cfg80211_registered_device *rdev,
+ 	switch (iftype) {
+ 	case NL80211_IFTYPE_AP:
+ 	case NL80211_IFTYPE_P2P_GO:
+-		if (!cfg80211_reg_can_beacon_relax(&rdev->wiphy, &chandef,
+-						   iftype))
+-			return -EINVAL;
+ 		if (wdev->links[link_id].ap.beacon_interval) {
+ 			struct ieee80211_channel *cur_chan;
+-
++			struct cfg80211_beaconing_check_config config = {
++				.iftype = iftype,
++				.reg_power = wdev->links[link_id].ap.reg_power,
++				.relax = true,
++			};
++
++			if (!cfg80211_reg_check_beaconing(&rdev->wiphy,
++							  &chandef, &config))
++				return -EINVAL;
+ 			if (!dev || !rdev->ops->set_ap_chanwidth ||
+ 			    !(rdev->wiphy.features &
+ 			      NL80211_FEATURE_AP_MODE_CHAN_WIDTH_CHANGE))
+@@ -7372,6 +7377,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
+ 					     params->beacon.tail_len, 0);
+ 	if (!cfg80211_reg_check_beaconing(&rdev->wiphy, &params->chandef,
+ 					  &beacon_check)) {
++		GENL_SET_ERR_MSG(info, "Channel rejected by regulatory");
+ 		err = -EINVAL;
+ 		goto out;
+ 	}
+@@ -7486,6 +7492,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
+ 	err = rdev_start_ap(rdev, dev, params);
+ 	if (!err) {
+ 		wdev->links[link_id].ap.beacon_interval = params->beacon_interval;
++		wdev->links[link_id].ap.reg_power = beacon_check.reg_power;
+ 		wdev->links[link_id].ap.chandef = params->chandef;
+ 		wdev->u.ap.ssid_len = params->ssid_len;
+ 		memcpy(wdev->u.ap.ssid, params->ssid,
+@@ -7578,6 +7585,8 @@ static int nl80211_set_beacon(struct sk_buff *skb, struct genl_info *info)
  	}
  
-@@ -713,6 +721,8 @@ static int macvlan_stop(struct net_device *dev)
- 	dev_mc_unsync(lowerdev, dev);
+ 	err = rdev_change_beacon(rdev, dev, params);
++	if (!err)
++		wdev->links[link_id].ap.reg_power = beacon_check.reg_power;
  
- 	if (macvlan_passthru(vlan->port)) {
-+		if (dev->flags & IFF_ALLMULTI)
-+			dev_set_allmulti(lowerdev, -1);
- 		if (!(vlan->flags & MACVLAN_FLAG_NOPROMISC))
- 			dev_set_promiscuity(lowerdev, -1);
- 		goto hash_del;
+ out:
+ 	kfree(params->beacon.mbssid_ies);
+@@ -12252,6 +12261,7 @@ static int nl80211_parse_counter_offsets(struct cfg80211_registered_device *rdev
+ static int nl80211_channel_switch(struct sk_buff *skb, struct genl_info *info)
+ {
+ 	struct cfg80211_registered_device *rdev = info->user_ptr[0];
++	struct cfg80211_beaconing_check_config beacon_check = {};
+ 	unsigned int link_id = nl80211_link_id(info->attrs);
+ 	struct net_device *dev = info->user_ptr[1];
+ 	struct wireless_dev *wdev = dev->ieee80211_ptr;
+@@ -12376,8 +12386,13 @@ static int nl80211_channel_switch(struct sk_buff *skb, struct genl_info *info)
+ 		goto free;
+ 
+ skip_beacons:
+-	if (!cfg80211_reg_can_beacon_relax(&rdev->wiphy, &params.chandef,
+-					   wdev->iftype)) {
++	beacon_check.iftype = wdev->iftype;
++	beacon_check.relax = true;
++	beacon_check.reg_power =
++		cfg80211_get_6ghz_power_type(params.beacon_after.tail,
++					     params.beacon_after.tail_len, 0);
++	if (!cfg80211_reg_check_beaconing(&rdev->wiphy, &params.chandef,
++					  &beacon_check)) {
+ 		err = -EINVAL;
+ 		goto free;
+ 	}
+@@ -12413,6 +12428,10 @@ static int nl80211_channel_switch(struct sk_buff *skb, struct genl_info *info)
+ 	params.link_id = link_id;
+ 	err = rdev_channel_switch(rdev, dev, &params);
+ 
++	if (!err && (wdev->iftype == NL80211_IFTYPE_AP ||
++		     wdev->iftype == NL80211_IFTYPE_P2P_GO))
++		wdev->links[link_id].ap.csa_reg_power = beacon_check.reg_power;
++
+ free:
+ 	kfree(params.beacon_after.mbssid_ies);
+ 	kfree(params.beacon_csa.mbssid_ies);
+@@ -22654,6 +22673,8 @@ void cfg80211_ch_switch_notify(struct net_device *dev,
+ 	case NL80211_IFTYPE_AP:
+ 	case NL80211_IFTYPE_P2P_GO:
+ 		wdev->links[link_id].ap.chandef = *chandef;
++		wdev->links[link_id].ap.reg_power =
++			wdev->links[link_id].ap.csa_reg_power;
+ 		break;
+ 	case NL80211_IFTYPE_ADHOC:
+ 		wdev->u.ibss.chandef = *chandef;
+diff --git a/net/wireless/reg.c b/net/wireless/reg.c
+index 903e88297ce25..96d63898af798 100644
+--- a/net/wireless/reg.c
++++ b/net/wireless/reg.c
+@@ -2370,6 +2370,10 @@ static bool reg_wdev_chan_valid(struct wiphy *wiphy, struct wireless_dev *wdev)
+ 	}
+ 
+ 	for (link = 0; link < ARRAY_SIZE(wdev->links); link++) {
++		struct cfg80211_beaconing_check_config config = {
++			.iftype = iftype,
++			.relax = true,
++		};
+ 		struct ieee80211_channel *chan;
+ 
+ 		if (!wdev->valid_links && link > 0)
+@@ -2382,6 +2386,7 @@ static bool reg_wdev_chan_valid(struct wiphy *wiphy, struct wireless_dev *wdev)
+ 			if (!wdev->links[link].ap.beacon_interval)
+ 				continue;
+ 			chandef = wdev->links[link].ap.chandef;
++			config.reg_power = wdev->links[link].ap.reg_power;
+ 			break;
+ 		case NL80211_IFTYPE_MESH_POINT:
+ 			if (!wdev->u.mesh.beacon_interval)
+@@ -2435,8 +2440,8 @@ static bool reg_wdev_chan_valid(struct wiphy *wiphy, struct wireless_dev *wdev)
+ 		case NL80211_IFTYPE_P2P_GO:
+ 		case NL80211_IFTYPE_ADHOC:
+ 		case NL80211_IFTYPE_MESH_POINT:
+-			ret = cfg80211_reg_can_beacon_relax(wiphy, &chandef,
+-							    iftype);
++			ret = cfg80211_reg_check_beaconing(wiphy, &chandef,
++							   &config);
+ 			if (!ret)
+ 				return ret;
+ 			break;
 -- 
 2.53.0
 
