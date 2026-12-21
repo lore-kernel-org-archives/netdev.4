@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873642;
-	b=k3HKHFhYPcwx15R+WkV39DcrYNFAFDktQoUBbotTNHXshfZyW4A93S/2TJSYxRChZ2bd
-	 mJ+sJTuBHljPeLQ4Xg8mw7n88GXDhuRE4XUBF2cwpSVGbup9uHj3mrvZ+I9DZTj1O7Vpu
-	 Hw4cQBkrQ/MO8iqRlSjEeXXN2yO3VhG5wArJ7TAuGHNskrSk0UIMsOyxUkFO3PI9rrEHr
-	 c1UzmtfwygAgXiHxsjrxvxclPliKLlemvMXGrPHXzWhxrvq9fPRi+PFrOV1ikPjAc0bYd
-	 95JGPQklV6UnHtbzn36aOPwTM3loEf2skKLM+dzRvvBUvzQheEqrFoI1PgiEYIhzZUA==
+	t=1797873652;
+	b=mNrMNu7eMIdZZ0t6cKjgtaoaVa08JqnolohIbb0GzbBP0SkpWuwC0xeYqGy3r+i4+7JS
+	 fYZ7G/3z/wFDYEGAAVp1NdlW5LYlzVnJQV1Oyi40ld9vG5ARCbRL+fc8C1tHWDn0c7mT3
+	 PRlodBxW/mIG+6hlqLzSBJNyVtgfDSnaOtwR/KRbOs2hzSUNJa9Pr7D3M88+rD0itbhtQ
+	 ZN43coB978yvA+EoO1+lB3Fd0kyUtgDVsN2RkbfOy4Nyky8wpASuWGOCGajcCm/URfgAt
+	 qj0IVZn24pWaZHjZvybd3OF0LHIPL6Abynj1ft2Dp+Oqfb3EXt9lSvFUOq7xyR+3r0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873642;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873652;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=cKsB/FzwYr/bCXnawIw5hDmm676WrEFbQrhwamndI/4=;
-	b=fVPKOMB2bQlvmm/8sJuRz2MIfoJac50iiZ+r+I4h+F0m2kVLtYtVt3qq7J05mSHQvF5l
-	 R/+m7/Ljj2S1WeXLoMbcwlKIETJ+54fHXuATpNBsjPdvFL9pM/Py/nivkeg2QOh7mVz84
-	 1id6fKYOVz5Dtbv5LAvBGSNElaZivFLyZ7agFLZ8IumiZYfvoTFsGjXA4HDgCtxMGNU7T
-	 pUT0chLNWYBiYpzBll9McPGxrDStQ+thOqCVqG1TusDBgHC2W6hl06OcNJlLjF4//6ArK
-	 Xkq7MNE/fXemVDaqcPCVLMbMHJ5/jc6n0hcEM7/c/M2vmFuqeJ2cpGpub+fUTGKrKXA==
+	bh=ufeQS+dS1q3uSdcUUSMG6JpI93HNjmAqxcP+yDQOmNg=;
+	b=vaUT+NU0IQANSzNEzno4Akx5Edwnw44RpJCDIXy//FMBNRZA47LmtUR3VRcq8s8xGb65
+	 Ux3n9rDWAwvwXcGZqWa/YCjhTgwMWXhW3dI0AM+MWntON8mdcHvzXcCgo+LBt/QwWeRA3
+	 dyihidmLrF0phVnNmtYrc+hwPM/9gXtGVVAkY3qJzq9Qrs2+7iQrmEEwam9qSVU7VRtSv
+	 P7+jCqZwca9hxBPY4xXa+kyp+O7AXl5HCc1+1vxhG7YB4I7Y4aPpkYPZdHb82PEHilHfO
+	 hch3zYwz9NdZjv7YK0KNb35x+7D687MVMIabk9mk9PuZt2gqtHpMyaKCirwLLceeHlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcivAp05;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhWISLpW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C478C607B8C1;
-	Mon, 21 Dec 2026 17:20:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A3FB609DFA0;
+	Mon, 21 Dec 2026 17:20:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcivAp05
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CA301F00AEA;
-	Mon, 21 Dec 2026 17:20:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhWISLpW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EEF51F008B5;
+	Mon, 21 Dec 2026 17:20:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873642;
-	bh=cKsB/FzwYr/bCXnawIw5hDmm676WrEFbQrhwamndI/4=;
+	s=k20260515; t=1797873651;
+	bh=ufeQS+dS1q3uSdcUUSMG6JpI93HNjmAqxcP+yDQOmNg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EcivAp05yZyp6XTRuy7zjMlx4Ig44mGuwJ9eP4QtFy+ogO+vThNisD1on58Khnclm
-	 4o+Gbf4kQD/RnGvrGjqDNm2f/q6ZAwHpHe0vf5Gz30Mu61vV5rlvoTar5x5bEt0G/n
-	 HuI3krbNH2AiPDCxLQsiVyemQN5aNVd/QiYJqa2WPTYk8S7OlqvXAn5/V8gU3ZUyxA
-	 OhuXmQpbkRH3piWa+L5cp8ALiYsDRYcfahpr6XNaPadleBOtDNZ3579hgoas2DUJoU
-	 UIPCZEzTR3aNnu5PT3YuBO38VyijB7MUBJ/YciA9rsO7E74+FMB+mobloao4uDcHNY
-	 7JUwrz34dQSvQ==
+	b=nhWISLpW5p6NLrEmOk7ppDSWPtCvGzelBCCOIxmE0fVoJVo7Ptks5vuWHIuG10z0f
+	 LFx7gIZgrCBkTP0XKsZ/HLzsa8hsPzUuFDkihFwPQtnJouqDRaKMH1JKE0m4pjXAZ9
+	 RJXxyGVbL20whhQqOQjXSI6TL6N2owtXgfSfr5UZc3Y7OwbONaCl97yZiVLPnOf1I8
+	 ld0rPu60fcUed9xvzVY07IrPKkhL17p6NjNGDH9hPnMfIy2mLZzsg8u9bPo7YkzqzS
+	 +DHWbnAFkoA78uPcCx+X6rVrjPbkn2UCpaVVZg04JsE3w45cX9AvTOnhaT9Z10EtU5
+	 0b1/L8IineBsw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Eric Dumazet <edumazet@google.com>,
-	Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>,
-	Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>,
+Cc: Qingshuang Fu <fuqingshuang@kylinos.cn>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	quic_subashab@quicinc.com,
-	quic_stranche@quicinc.com,
 	davem@davemloft.net,
+	edumazet@google.com,
 	pabeni@redhat.com,
+	shuah@kernel.org,
 	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: rmnet: annotate data-races around mux_id
-Date: Mon, 21 Dec 2026 11:52:37 -0500
-Message-ID: <20261221171316.1184659-242-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests: net: fou_mcast_encap: load the fou module
+Date: Mon, 21 Dec 2026 11:52:42 -0500
+Message-ID: <20261221171316.1184659-247-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,400 +74,339 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Eric Dumazet <edumazet@google.com>
+From: Qingshuang Fu <fuqingshuang@kylinos.cn>
 
-[ Upstream commit 0067187dbe15ca963f671fc009801a80939d6c41 ]
+[ Upstream commit 6e0ee63cd2c9f0b0d3892306d4d40bd7ef07b285 ]
 
-priv->mux_id is written under RTNL from rmnet_vnd_newlink() and
-rmnet_changelink(), but rmnet_egress_handler() reads it from the
-transmit path without any lock.
+setup_ipv4() creates a GRETAP tunnel with FOU encap and configures a FOU
+port via "ip fou add". Both require the fou module, which cannot be
+auto-loaded.
 
-Likewise ep->mux_id is written under RTNL from rmnet_changelink(),
-while rmnet_get_endpoint() reads it from the receive path under
-RCU only.
+The test assumes CONFIG_NET_FOU=y, which matches the default selftests
+config, but fails on kernels built with CONFIG_NET_FOU=m. Without the fou
+module, tunnel creation fails and the test reports a false failure with
+0/100 received packets:
 
-Add the missing READ_ONCE()/WRITE_ONCE() annotations.
+  RTNETLINK answers: Invalid argument
+  TEST: FOU/GRETAP IPv4 multicast encap resubmit (received 0/100)  [FAIL]
 
-While at it, publish ep->mux_id before inserting the endpoint in
-its new bucket in rmnet_changelink(). Otherwise a concurrent
-rmnet_get_endpoint() walking the new bucket could find the
-endpoint still carrying its old mux_id, and drop the packet.
+Load the fou module and skip the subtest cleanly when unavailable. This
+matches the existing fou6 handling in this script and the pattern used in
+pmtu.sh.
 
-Signed-off-by: Eric Dumazet <edumazet@google.com>
-Cc: Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>
-Reviewed-by: Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260916132231.1780091-3-edumazet@google.com
+modprobe is a no-op when CONFIG_NET_FOU=y, so default selftest builds
+remain unchanged.
+
+Signed-off-by: Qingshuang Fu <fuqingshuang@kylinos.cn>
+Link: https://patch.msgid.link/20260917033049.792209-1-fuqingshuang@kylinos.cn
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `0067187dbe15c` to the checked-out Linux v7.3.6 tree.**
-During a live mux-ID change, RMNET can put an endpoint in its new
-receive bucket while it still carries its old ID. A packet for the new
-ID can then reach the right bucket, fail the ID comparison, and be
-freed. The patch corrects that ordering. It applies cleanly, builds
-against v7.3.6, and passed a focused check that looked up the endpoint
-at the moment of publication. [Local bucket update](/home/sasha/linux-
-cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c:333) · [Local
-receive failure path](/home/sasha/linux-
-cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c:79)
+**Backport `6e0ee63cd2c9` to the checked-out v7.3.6 tree.** Its IPv4
+FOU/GRETAP selftest can report a multicast regression before it has even
+created the tunnel. With `fou` available but initially unloaded, I
+reproduced the original **0/100 FAIL** and measured **101/100 received,
+PASS** with the patch. With the module unavailable, the patched test
+reported **SKIP**. The patch applies cleanly and changes one shell
+script. [Runtime log](/tmp/fou-backport-review.zNA2ka/guest.log)
+
+The runtime check used the checkout’s script and the candidate’s patched
+script on a Debian `7.3.4+deb14-amd64` guest. I verified the
+configuration, affected code, and patch applicability separately against
+the exact v7.3.6 checkout.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `net: rmnet`. The verb is “annotate.” The
-stated intent is to mark concurrent accesses to the transmit and receive
-mux IDs. |
-| 1.2 Tags | `Signed-off-by: Eric Dumazet <edumazet@google.com>` · `Cc:
-Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>` · `Reviewed-by:
-Subash Abhinov Kasiviswanathan
-<subash.a.kasiviswanathan@oss.qualcomm.com>` · `Signed-off-by: Jakub
-Kicinski <kuba@kernel.org>`. The sole `Link:` points to the [original su
-bmission](https://patch.msgid.link/20260916132231.1780091-3-
-edumazet@google.com). There are no `Fixes:`, `Reported-by:`, `Tested-
-by:`, `Acked-by:`, or stable Cc trailers. |
-| 1.3 Body | RTNL serializes the configuration writers. Transmit reads
-`priv->mux_id` without RTNL, and receive reads `ep->mux_id` under RCU.
-The author identifies a dropped receive packet as the consequence of
-publishing the endpoint before updating its ID. The message gives no
-affected version, crash trace, reproducer, or measured loss rate. |
-| 1.4 Hidden fix | The last paragraph describes the functional fix. Even
-if every byte access happened exactly once, a reader could still run
-between bucket insertion and the following ID store. Moving the store
-closes that window. |
+| 1.1 Subject | `selftests: net: fou_mcast_encap`. The action is
+**load**. The intent is to make the IPv4 subtest request its FOU
+prerequisite before creating the tunnel. |
+| 1.2 Tags | `Signed-off-by: Qingshuang Fu <fuqingshuang@kylinos.cn>`,
+`Link:` to the submission below, and `Signed-off-by: Jakub Kicinski
+<kuba@kernel.org>`. The committed message has no `Fixes`, `Reported-by`,
+`Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailer. [Submiss
+ion](https://patch.msgid.link/20260917033049.792209-1-
+fuqingshuang@kylinos.cn) |
+| 1.3 Body | The author reports `RTNETLINK answers: Invalid argument`
+followed by a 0/100 failure. The script assumes the selftest
+configuration’s built-in FOU support. With modular FOU initially
+unloaded, GRETAP setup fails and the script proceeds to count packets.
+The message identifies a configuration condition and gives no release
+range. |
+| 1.4 Hidden fix | This is a test-correctness fix. A setup failure is
+presented to the operator as a packet-delivery failure. I reproduced
+both messages in the guest. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | `rmnet_config.c` +3/−3, `rmnet_handlers.c` +1/−1,
-`rmnet_vnd.c` +1/−1. Four functions, four hunks, five lines added and
-five removed, all within one driver. |
-| 2.2 Hunk behavior | **`rmnet_changelink()`** moves the endpoint ID
-store ahead of insertion into the new bucket and marks both ID writes
-with `WRITE_ONCE()`. **`rmnet_get_endpoint()`** uses `READ_ONCE()` for
-the endpoint comparison. **`rmnet_egress_handler()`** uses `READ_ONCE()`
-for the private ID used to build the outgoing MAP header.
-**`rmnet_vnd_newlink()`** uses `WRITE_ONCE()` for the initial private ID
-after successful device registration. These affect live configuration,
-lookup, transmit, and creation respectively. |
-| 2.3 Mechanism | This is a synchronization and publication-order bug.
-`hlist_add_head_rcu()` publishes the node through
-`rcu_assign_pointer()`. Putting the ID store before that release
-publication makes it visible to an RCU reader that obtains the node from
-the new bucket during this move. The access annotations cover the
-concurrently read and written fields. [RCU insertion](/home/sasha/linux-
-cve/include/linux/rculist.h:672) · [RCU traversal](/home/sasha/linux-
-cve/include/linux/rculist.h:792) · [Release store](/home/sasha/linux-
-cve/include/linux/rcupdate.h:567) |
-| 2.4 Quality | The change uses the driver's existing RCU mechanism. It
-adds no lock, allocation, error path, structure change, or API. Its
-guarantee is narrow: it removes the stale-ID rejection **after
-publication**. A lookup before insertion can still miss. |
+| 2.1 Inventory | `tools/testing/selftests/net/fou_mcast_encap.sh`,
+**+7/−4**, two hunks. The first touches a comment in `setup_ipv4()`. The
+executable change is in the top-level dispatcher. [Local
+script](/home/sasha/linux-
+cve/tools/testing/selftests/net/fou_mcast_encap.sh:53) |
+| 2.2 Before and after | Hunk 1 removes the built-in-only assumption
+from the comment. Hunk 2 replaces unconditional IPv4 setup and ping with
+`modprobe -q fou` followed by either setup and ping or `log_test_skip`.
+Execution then reaches the existing IPv6 branch. |
+| 2.3 Mechanism | Missing test prerequisite. The original dispatcher
+ignores `setup_ipv4()`’s exit status and calls `run_ping_test()` even if
+`eoudp4` does not exist. |
+| 2.4 Quality and risk | The guard fixes the verified unloaded-module
+case without changing the packet-count assertion. Its limitation is that
+`modprobe` checks module availability. It can skip usable built-in FOU
+when module metadata is missing, and a successful load alone cannot
+establish that tunnel encapsulation was compiled in. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | Current blame attributes the update block to
-`2abb5792387e` from 2020. Its parent already has the same insertion-
-before-store order. Blaming that parent and reading `23790ef12082` shows
-that the original `rmnet_changelink()` introduced the order. That commit
-is an ancestor of `v4.16-rc1` and local `HEAD`, and is absent from
-`v4.15`. The lookup comparison itself traces to `3352e6c45760`, the TX
-read to `56470c927f1b`, and the initial private-ID write to
-`032ee46828e7`. |
-| 3.2 `Fixes:` target | The candidate has no `Fixes:` trailer. The
-introducing commit above was verified independently from its diff and
-ancestry. |
-| 3.3 File history | Local `4fa0619d039f` added a lockdep condition to
-express that endpoint lookup can run under RTNL. It retained the plain
-ID comparison and the publication order. Other recent changes include
-ingress frame-length validation and endpoint lifetime handling during
-deletion. |
-| 3.4 Author | `MAINTAINERS` lists Eric Dumazet and Jakub Kicinski as
-general networking maintainers. Subash Abhinov Kasiviswanathan and Sean
-Tranchetti maintain RMNET. Dumazet also authored the adjacent
-`data_format` and `rmnet_fill_info()` patches. [Networking
-maintainers](/home/sasha/linux-cve/MAINTAINERS:19014) · [RMNET
-maintainers](/home/sasha/linux-cve/MAINTAINERS:22618) |
-| 3.5 Dependencies | The upstream parent, `c863bf6a7d7d`, changes
-`port->data_format`. The following commit, `d7c9ba103b06`, converts
-`rmnet_fill_info()` to RCU and uses the annotations. Applying and
-compiling the mux-ID patch alone on v7.3.6 verified that neither
-companion is required here. |
+| 3.1 Blame | Both the assumption and the unconditional calls came from
+Anton Danilov’s `e5382133c51cc`, which introduced the test. Ancestry
+checks place it in **v7.3-rc1**, after v7.2, and in the local HEAD. |
+| 3.2 Introducing commit | The committed candidate has no `Fixes` tag to
+follow. The v1 submission identified `e5382133c51cc`, independently
+confirmed by blame. Its diff added the script, Makefile entry, and test
+configuration. |
+| 3.3 File history | The local file history contains only the
+introducing commit. On the candidate’s upstream history, the next change
+to this file is the candidate itself. |
+| 3.4 Author | Qingshuang Fu is a prior net-selftest contributor. Local
+history includes `11e41444a3f6d` and `2d83aa65dc983` in `fin_ack_lat`.
+The networking maintainer entry lists Jakub Kicinski among the
+maintainers. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:19014) |
+| 3.5 Dependencies | The local script already uses `modprobe` and
+`log_test_skip` for IPv6. The regression test and the underlying
+multicast resubmit change `3cb8d4b9bfeb8` are ancestors of HEAD. The
+candidate needs no companion patch. |
 
 ### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
-net-next patch 2/3, submitted September 16, 2026. `b4 dig -a` found v1
-only. Subash reviewed the series and raised no concern. An automated
-reviewer identified the packet drop and suggested a `Fixes:` trailer for
-stable discovery. Its suggested 2020 commit is where current blame
-stops; the parent diff establishes the earlier origin. No human NAK or
-explicit human stable nomination appeared in the retrieved thread. [Subm
-ission](https://patch.msgid.link/20260916132231.1780091-3-
-edumazet@google.com) · [Automated review](https://lore.kernel.org/netdev
-/178965135397.22033.7805558701631671967@kernel.org/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that both RMNET maintainers,
-the networking maintainers, and `netdev@vger.kernel.org` received the
-patch. Subash supplied the series-wide `Reviewed-by`. |
-| 4.3 Bug report | The commit link leads to the patch submission. The
-archive search returned the eight-message series thread. I found no
-independent user report, sanitizer result, affected-user count, or
-traffic measurement. |
-| 4.4 Series | The cover letter explains the division: patch 1 makes
-packet-format reads consistent, patch 2 fixes mux-ID access and
-publication, and patch 3 removes the RTNL dependency from
-`rmnet_fill_info()`. Patch 2 has an independently verifiable receive-
-path benefit. [Series cover letter](https://lore.kernel.org/netdev/20260
-916132231.1780091-1-edumazet@google.com/) |
-| 4.5 Stable discussion | Stable-archive queries for the exact subject
-and for the bucket issue returned no matches. A control query found the
-v7.3.6 release correspondence. The stable-related suggestion I could
-verify was the automated reply on netdev. |
+| 4.1 Submission and revisions | `b4 dig` matched v2 by patch ID. Its
+`-a` output listed v2 alone, but the changelog linked v1, and I
+retrieved both discussions. On v1, Kicinski questioned the fix’s
+importance, requested removal of a comment, and asked whether the author
+had reproduced the failure. V2 went to `net-next`. On v2, an automated
+reviewer raised the tunnel-configuration and built-in-metadata concerns.
+The author deferred a follow-up. [V1 maintainer review](https://lore.ker
+nel.org/netdev/20260916174029.78939f6b@kernel.org/) · [V2 review](https:
+//lore.kernel.org/netdev/178996230975.2160803.17640968761180621275@kerne
+l.org/) |
+| 4.2 Review coverage | `b4 dig -w` identified networking maintainers,
+selftest maintainer Shuah Khan, original test author Anton Danilov, and
+the `netdev`, `linux-kselftest`, and `linux-kernel` lists. Kicinski
+participated directly and signed the commit. |
+| 4.3 Bug report | Fu reported reproducing the failure on Ubuntu
+`6.8.0-138-generic` and observing a skip after patching. That
+establishes one author-reported occurrence. My guest test separately
+verified the successful module-load path. [Author’s report](https://lore
+.kernel.org/netdev/14cff809-d338-4a95-8e7d-10759615b394@kylinos.cn/) |
+| 4.4 Series | Both revisions are single patches. V2 matches the
+upstream commit. The subject and author search located both threads and
+no later revision. |
+| 4.5 Stable discussion | Neither retrieved thread contained an explicit
+stable nomination. Targeted stable-archive queries returned HTTP 404, so
+archive-wide absence of a discussion is **unverified**. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | The four changed functions are `rmnet_changelink()`,
-`rmnet_get_endpoint()`, `rmnet_egress_handler()`, and
-`rmnet_vnd_newlink()`. |
-| 5.2 Callers | Rtnetlink dispatches `rmnet_changelink()` through
-`.changelink`. `rmnet_newlink()` calls `rmnet_vnd_newlink()`. The
-driver's `.ndo_start_xmit` callback calls `rmnet_egress_handler()`.
-Endpoint lookup is used by receive data processing, receive flow-control
-processing, link creation, link deletion, and twice during a mux-ID
-change. |
-| 5.3 Callees | The configuration writer checks the current and
-requested IDs, unlinks the endpoint, and inserts it into the new bucket.
-The lookup walks that bucket and compares IDs. The transmit handler
-passes its sampled ID to `rmnet_map_egress_handler()`, which puts it in
-the MAP header. The creation helper checks for a duplicate and registers
-the virtual device. |
-| 5.4 Reachability | An existing-device `RTM_NEWLINK` request reaches
-`.changelink` under RTNL. The receive core independently invokes the
-registered `rmnet_rx_handler()` under RCU. In virtual-device mode it
-calls `rmnet_map_ingress_handler()` and then
-`__rmnet_map_ingress_handler()`. A failed lookup there reaches
-`kfree_skb()`. The MAP flow-control handler also frees its packet on a
-lookup miss. [RTNL dispatch](/home/sasha/linux-
-cve/net/core/rtnetlink.c:4223) · [RX dispatch](/home/sasha/linux-
-cve/net/core/dev.c:6200) · [Data lookup](/home/sasha/linux-
-cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c:79) · [Flow-
-control lookup](/home/sasha/linux-
-cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c:28) |
-| 5.5 Similar patterns | Link creation already initializes `ep->mux_id`
-before `rmnet_newlink()` publishes the endpoint. The patch brings live
-moves into line with that ordering. The driver also already pairs
-`READ_ONCE()` and `WRITE_ONCE()` for the TX aggregation count.
-[Creation-time initialization](/home/sasha/linux-
-cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c:330) · [Initial
-publication](/home/sasha/linux-
-cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c:168) |
+| 5.1 Functions | `setup_ipv4()` loses a comment. The top-level shell
+code supplies the new control flow. `run_ping_test()` appears in the
+diff context and retains its implementation. |
+| 5.2 Callers | The net selftest Makefile registers the script in
+`TEST_PROGS`. Its top-level code is the sole caller of `setup_ipv4()` in
+the script. `run_ping_test()` serves both address families.
+[Makefile](/home/sasha/linux-
+cve/tools/testing/selftests/net/Makefile:45) |
+| 5.3 Callees | `setup_ipv4()` asks `ip` to create FOU-encapsulated
+GRETAP links and register the receiver’s FOU port. `run_ping_test()`
+reads the RX counter around 100 pings. `log_test_skip()` records the
+kselftest skip result. [Packet check](/home/sasha/linux-
+cve/tools/testing/selftests/net/fou_mcast_encap.sh:127) · [Skip
+helper](/home/sasha/linux-cve/tools/testing/selftests/net/lib.sh:447) |
+| 5.4 Reachability | Running the selftest reaches this path directly.
+GRETAP’s `ipgre_newlink()` calls `ipgre_newlink_encap_setup()`, then
+`ip_tunnel_encap_setup()` and `ip_encap_hlen()`. Without registered FOU
+operations, the latter returns `-EINVAL`. Loading `fou` registers the
+generic-netlink family and, with tunnel support enabled, the
+encapsulation operations. [GRETAP handler](/home/sasha/linux-
+cve/net/ipv4/ip_gre.c:1399) · [Encapsulation lookup](/home/sasha/linux-
+cve/include/net/ip_tunnels.h:525) · [FOU
+initialization](/home/sasha/linux-cve/net/ipv4/fou_core.c:1245) |
+| 5.5 Similar patterns | The IPv6 subtest already loads `fou6`.
+`pmtu.sh` loads `fou` and additionally checks whether port and tunnel
+creation succeed. That distinction confirms the candidate’s narrower
+coverage. [IPv6 setup](/home/sasha/linux-
+cve/tools/testing/selftests/net/fou_mcast_encap.sh:89) · [PMTU
+setup](/home/sasha/linux-cve/tools/testing/selftests/net/pmtu.sh:407) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Tree and bug presence | `git describe HEAD` returned **v7.3.6**,
-commit `1a0388846138e`. The Makefile agrees. Local `rmnet_changelink()`
-inserts at line 334 and updates `ep->mux_id` at line 337. The receive
-comparison and both private-ID accesses are present. [Local
-update](/home/sasha/linux-
-cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c:334) |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted all
-four hunks with line offsets only. I applied the upstream diff to a
-temporary copy of the driver from `HEAD` and built the combined x86-64
-`rmnet.o` against the checkout with `CONFIG_RMNET=m`. All four changed
-functions were present in the object. |
-| 6.3 Equivalent fixes | Local history and source inspection found no
-equivalent fix. In particular, the earlier lockdep annotation documents
-the lookup's valid locking contexts and leaves the stale-ID window
-intact. |
+| 6.1 Affected code | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The checked-out script, index, and HEAD all match the
+exact candidate preimage, blob `70210d39fba33`. |
+| 6.2 Application | `git apply --check --index` passed for the upstream
+diff. `bash -n` passed for the patched script. No adaptation is
+required. |
+| 6.3 Equivalent fixes | Path-limited history and direct inspection
+agree. The local dispatcher still calls IPv4 setup and ping
+unconditionally. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT, driver-specific.** Qualcomm RMNET uses
-the MAP mux ID to deliver incoming packets to the logical device for the
-corresponding data network. [RMNET documentation](/home/sasha/linux-cve/
-Documentation/networking/device_drivers/cellular/qualcomm/rmnet.rst:9) |
-| 7.2 Activity | The path-limited local history shows active maintenance
-in 2026, including fixes for endpoint lifetime, frame validation,
-lockdep coverage, and deaggregated receive frames. The live-move
-publication order predates these changes. |
+| 7.1 Criticality | **IMPORTANT for network regression testing.** The
+changed file is a userspace kselftest. Production networking code is
+outside the diff. |
+| 7.2 Activity | The latest 20 local commits under
+`tools/testing/selftests/net` include test fixes and new coverage. This
+particular script has had one commit in the local tree. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Affected population | Systems using `CONFIG_RMNET` and an active
-RMNET virtual data link. The checkout's saved build configuration
-disables RMNET, so the validation build explicitly enabled the driver as
-a module target. |
-| 8.2 Trigger | A change to an unused mux ID overlaps receive traffic
-for that new ID. The writer requires `CAP_NET_ADMIN` over the netlink
-socket's network namespace. An unprivileged application can experience
-the loss during an authorized reconfiguration. Deployment frequency is
-unverified. [Capability check](/home/sasha/linux-
-cve/net/core/rtnetlink.c:7068) |
-| 8.3 Severity | **MEDIUM.** The code establishes loss of an otherwise
-deliverable packet during reconfiguration. The evidence supports that
-specific networking failure; there is no demonstrated crash, persistent
-outage, or security impact. |
-| 8.4 Risk versus benefit | **Moderate benefit, low regression risk.**
-The patch closes a specific packet-loss window with five replacement
-lines. The control path keeps its duplicate-ID rejection, and the data
-path acquires no new lock. |
+| 8.1 Population | Network-selftest operators running the IPv4 case on
+modular kernels. The supplied net-selftest config requests both
+`CONFIG_NET_FOU=y` and `CONFIG_NET_FOU_IP_TUNNELS=y`. [Selftest
+config](/home/sasha/linux-cve/tools/testing/selftests/net/config:90) |
+| 8.2 Trigger | Run the test with tunnel support enabled and `fou`
+initially unloaded. The v7.3.6 Kconfig accepted `NET_FOU=m` with
+`NET_FOU_IP_TUNNELS=y` when the dependent tunnel drivers were modular.
+This resolves the reviewer’s concern that the combination was
+impossible. The setup requires network-administration privileges in the
+relevant namespace, and inserting a module requires module-loading
+privilege. [Kconfig](/home/sasha/linux-cve/net/ipv4/Kconfig:321) |
+| 8.3 Severity | **MEDIUM for validation.** The original reported 0/100
+and exited 1. The patched script received 101/100 and exited 0. With the
+module file withheld it skipped and exited 4. The measured figure is the
+tunnel interface’s RX-counter delta. [Guest results](/tmp/fou-backport-
+review.zNA2ka/guest.log) |
+| 8.4 Trade-off | The benefit is restored IPv4 multicast regression
+coverage on a verified configuration. The risk is a false skip in a
+minimal test environment, or a residual false failure when FOU loads
+without tunnel support. The demonstrated coverage gain outweighs those
+limitations for this tree. |
 
 ### Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | **For:** the bug exists locally, the drop path
-is explicit, publication ordering addresses it, the RMNET maintainer
-reviewed it, and the standalone patch applies, builds, and passes a
-focused check. **Against:** the window requires live reconfiguration,
-and there is no independent field report or measured incidence.
-**Unresolved:** behavior on live modem hardware under concurrent traffic
-was not tested. |
-| 9.2 Stable rules | The six criterion results are below. Packet loss
-during normal, authorized link reconfiguration qualifies under the local
-rules' user-visible problem criterion. [Stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10) |
-| 9.3 Exception | No exception is needed. This is a runtime networking
-correctness fix. |
-| 9.4 Decision | Backport the mux-ID commit on its own to this checkout.
-|
+**9.1 Record:** The evidence for backporting is a reproducible false
+failure, a measured recovery of packet reception, correct skip behavior
+when the module is absent, and an exact clean application. The evidence
+against is the maintainer’s low assessment of urgency and the limits of
+`modprobe` as a capability check. The prevalence of minimal environments
+affected by false skips is unknown.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **PASS** | The ID store precedes RCU
-publication. The driver compiled, and a focused test checked lookup at
-publication across all 255 valid destination IDs. |
-| 2. Fixes a real user-visible bug | **PASS** | A new-bucket lookup can
-reject the endpoint and cause a valid inbound packet to be freed. |
-| 3. Important issue | **PASS** | Preventable receive packet loss on an
-active link, assessed as medium severity. |
-| 4. Small and contained | **PASS** | +5/−5 across four functions in one
-driver. |
-| 5. No new features or APIs | **PASS** | Only internal access
-annotations and store placement change. |
-| 6. Applies to the local tree | **PASS** | All four hunks apply
-directly to v7.3.6 and the resulting driver object builds. |
+**9.2 Record:** The local stable rules admit fixes for real problems
+that bother users, including issues below production-crash severity.
+[Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
+
+| Criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **PASS** — reproduced the original
+failure and verified both new branches. |
+| 2. Real bug affecting users | **PASS** — the shipped test reports a
+packet-delivery failure when tunnel setup failed. |
+| 3. Important issue | **PASS** — an entire IPv4 regression check gives
+a false result on a supported configuration. The impact is on
+validation. |
+| 4. Small and contained | **PASS** — one shell script, +7/−4. |
+| 5. No new feature or API | **PASS** — the change loads an existing
+module and uses an existing skip helper. |
+| 6. Applies locally | **PASS** — exact preimage and successful indexed
+apply check. |
+
+**9.3 Record:** No exception category is needed. This qualifies as a
+selftest correctness fix.
+
+**9.4 Record:** The measured failure and recovery justify backporting
+this commit as written to v7.3.6.
 
 ### Verification
 
-- **Phase 1.** Located the exact subject in path-limited upstream
-  history and read the Git commit message, author, and trailers. The
-  candidate matches `0067187dbe15c`.
-- **Phase 2.** Read the commit diff and `--numstat`, both `u8` field
-  declarations, the access macros, and the RCU insertion and traversal
-  definitions. These establish the change counts and the ordering
-  argument.
-- **Phase 3.** Ran targeted blame on all changed areas, inspected the
-  2020 commit and its parent, followed the assignment history to the
-  original `rmnet_changelink()`, and checked release and `HEAD` ancestry
-  with `git merge-base --is-ancestor`. Inspected recent file, author,
-  and function history, adjacent series commits, and `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c 0067187dbe15c`, `-a`, `-w`, and `-m`. Read
-  the eight-message mbox, including the maintainer and automated
-  replies. Direct HTML fetches failed with access errors, but `b4`
-  retrieved the thread. Public-inbox searches checked for a separate
-  report and stable discussion, with a successful stable-list control
-  query.
-- **Phase 5.** Semcode was unavailable. Searched local call sites and
-  read the driver callbacks, netlink dispatch and capability check,
-  networking-core receive and transmit paths, RX failure branches, MAP
-  header write, and sibling initialization and aggregation code.
-- **Phase 6.** Verified the tag, commit, Makefile version, exact local
-  source, and clean patch application. Built the patched combined driver
-  object in `/tmp` and checked its symbols. A final path-limited Git
-  diff confirmed the checkout's driver sources were untouched.
-- **Phase 7.** Read the RMNET Kconfig, driver documentation, maintainer
-  entry, and last 20 path-limited driver commits to establish scope and
-  activity.
-- **Phase 8.** Checked the RTNL lock, namespace capability gate, RCU
-  reader, and packet-free branch. The focused userspace test exercised
-  the patched mux-change branch and lookup with an instrumented
-  publication hook. All 255 publication-time lookups passed, as did the
-  same-ID and occupied-ID cases. This was a deterministic ordering
-  check; live hardware behavior and field frequency remain
-  **unverified**.
-- **Phase 9.** Compared the verified failure, test scope, patch size,
-  and local applicability against the checkout's stable rules. The
-  decision rests on the local packet-drop path and the effect of the
-  patch.
+- **Phase 1.** Read the upstream Git object, compared its body and
+  trailers with the supplied candidate, and confirmed its ancestry in
+  `origin/master`.
+- **Phase 2.** Inspected the complete diff, `--numstat`, and the
+  numbered local script. Confirmed two hunks, one changed file, and the
+  unconditional call after setup.
+- **Phase 3.** Ran line-range blame, path-limited file and author
+  histories, introducing-commit inspection, maintainer lookup, and
+  `merge-base --is-ancestor` against HEAD and release tags. These
+  established the introduction, author context, and prerequisites.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, retrieved v1
+  separately, and read all five v1 and four v2 messages. Direct web
+  access failed, but `b4` recovered both threads. Targeted stable
+  searches yielded no usable discussion.
+- **Phase 5.** Inspected the Makefile, script, shell helpers, sibling
+  tests, FOU module objects, generic-netlink lookup, GRETAP handler, and
+  encapsulation registration and lookup. Semcode was unavailable, so I
+  traced the calls in source.
+- **Phase 6.** Checked the version in Git and the Makefile, compared
+  blob IDs, searched local file history, and ran the indexed apply and
+  shell-syntax checks. The checkout’s script remained unchanged.
+- **Phase 7.** Read the networking `MAINTAINERS` entry and compared the
+  latest 20 subsystem commits with this script’s history.
+- **Phase 8.** Resolved the modular configuration with this checkout’s
+  Kconfig. Ran three tests in an isolated guest and verified its
+  shutdown. A separate `modprobe` dry run using synthetic built-in
+  metadata returned 0 with the index present and 1 with an empty module
+  tree, confirming the metadata caveat. [Resolved
+  configuration](/tmp/fou-backport-review.zNA2ka/kconfig) · [Runtime
+  log](/tmp/fou-backport-review.zNA2ka/guest.log)
+- **Phase 9.** Compared those results with the checked-out stable rules.
+  **Unverified:** an end-to-end run on a booted v7.3.6 binary, the
+  number of affected installations, and the completeness of the stable-
+  archive search.
 
 **YES**
 
- drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c   | 6 +++---
- drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c | 2 +-
- drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c      | 2 +-
- 3 files changed, 5 insertions(+), 5 deletions(-)
+ tools/testing/selftests/net/fou_mcast_encap.sh | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
-index 0316888d964fb..e7b3e4f927317 100644
---- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
-+++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
-@@ -337,11 +337,11 @@ static int rmnet_changelink(struct net_device *dev, struct nlattr *tb[],
- 			}
+diff --git a/tools/testing/selftests/net/fou_mcast_encap.sh b/tools/testing/selftests/net/fou_mcast_encap.sh
+index 70210d39fba33..5f84d58d3075b 100755
+--- a/tools/testing/selftests/net/fou_mcast_encap.sh
++++ b/tools/testing/selftests/net/fou_mcast_encap.sh
+@@ -51,8 +51,6 @@ setup_common() {
+ }
  
- 			hlist_del_init_rcu(&ep->hlnode);
-+			WRITE_ONCE(ep->mux_id, mux_id);
- 			hlist_add_head_rcu(&ep->hlnode,
- 					   &port->muxed_ep[mux_id]);
+ setup_ipv4() {
+-	# IPv4 FOU (CONFIG_NET_FOU) is built in on kernels configured for
+-	# these tests, so no module load is needed here.
+ 	ip -n "$NSENDER" addr add 10.0.0.1/24 dev veth_s
+ 	ip -n "$NRECV" addr add 10.0.0.2/24 dev veth_r
  
--			ep->mux_id = mux_id;
--			priv->mux_id = mux_id;
-+			WRITE_ONCE(priv->mux_id, mux_id);
- 		}
- 	}
+@@ -160,8 +158,13 @@ run_ping_test() {
+ }
  
-@@ -433,7 +433,7 @@ struct rmnet_endpoint *rmnet_get_endpoint(struct rmnet_port *port, u8 mux_id)
+ setup_common
+-setup_ipv4
+-run_ping_test -4 eoudp4 "$TUN4_R" "FOU/GRETAP IPv4 multicast encap resubmit"
++
++if modprobe -q fou; then
++	setup_ipv4
++	run_ping_test -4 eoudp4 "$TUN4_R" "FOU/GRETAP IPv4 multicast encap resubmit"
++else
++	log_test_skip "FOU/GRETAP IPv4 multicast encap resubmit"
++fi
  
- 	hlist_for_each_entry_rcu(ep, &port->muxed_ep[mux_id], hlnode,
- 				 lockdep_rtnl_is_held()) {
--		if (ep->mux_id == mux_id)
-+		if (READ_ONCE(ep->mux_id) == mux_id)
- 			return ep;
- 	}
- 
-diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
-index d4fec2fff227c..aa5523f4618eb 100644
---- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
-+++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
-@@ -261,7 +261,7 @@ void rmnet_egress_handler(struct sk_buff *skb)
- 	orig_dev = skb->dev;
- 	priv = netdev_priv(orig_dev);
- 	skb->dev = priv->real_dev;
--	mux_id = priv->mux_id;
-+	mux_id = READ_ONCE(priv->mux_id);
- 
- 	port = rmnet_get_port_rcu(skb->dev);
- 	if (!port)
-diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
-index 53802b485a813..5f921cddf82b4 100644
---- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
-+++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
-@@ -341,7 +341,7 @@ int rmnet_vnd_newlink(u8 id, struct net_device *rmnet_dev,
- 
- 		rmnet_dev->rtnl_link_ops = &rmnet_link_ops;
- 
--		priv->mux_id = id;
-+		WRITE_ONCE(priv->mux_id, id);
- 
- 		netdev_dbg(rmnet_dev, "rmnet dev created\n");
- 	}
+ if setup_ipv6; then
+ 	run_ping_test -6 eoudp6 "$TUN6_R" "FOU/ip6gretap IPv6 multicast encap resubmit"
 -- 
 2.53.0
 
