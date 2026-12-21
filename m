@@ -1,62 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873843;
-	b=CvEzbmSxQc1xUm3BXCvZoSMVRt/Zm+HoV87iecOEyVxy0NNlVJ9dBiJqkgKQnJ3xRDw6
-	 dvPLg3MUqufcaTjZLhvq/AVM00Re43N+SrrC9TEUzpPtGSQWvJXjdFFQuciAVL4ycJX89
-	 zZeglL45/LbyKAoq/vzMDfdozvgZy5ssG/0J1MdQmisYmMoOwSc2BkvI7ErrloZhINr9p
-	 HBn75Rtax/6yidsq8WbcXxLcbZxX7LxPD2m9s9DmjiMngxRjPcHPkLQ8jOoFDgbV/unL3
-	 a39CiSa9t+c2dOli2OzSfFTVfwzvAwOy9R7QxW7AE4WMC9Mq6ZRcSmlPsOfOMSIR0hQ==
+	t=1797873859;
+	b=pRj7wC+UDwfK76rHDC8h2rQ4i91FsVjbrE8C59zUl0gut8g3QRHTymg9rDcG0dU+riuV
+	 OvppVHzkVhjUAK+LUGprMHINNbGs3AR3+84zRc7DTrHh20dayGONzq0g3Gqcy6naClWvm
+	 A9Dp7A9pQpX6GnC5dgq/dTGkz7Nmb7CZ4DddGg0hyhRQ7KC1COWvDXV9CDN60pa7hpTeS
+	 nL2GjDP7qvsEsRmg16UiM57GuYvjfnhQBGqPD72Toixpd2Ixpobo0WMHkdPPzQEexp31U
+	 aY3qL3aKDrEVUUBkW8eaUvpBxT8ohXtgN4yDXPEprKrRiUG/daYq8RM9KXqVACWi+TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873843;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873859;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=mvlUZznCoC1tRvDiE4FprKMFruxQGPg0LlWj2BcQP1g=;
-	b=U6YsdiEiopWipWthbci46DwcMcvfr1Y0TJ6l6pEkje3Yu4Dn+0s0MOU9heyfQLT04H2z
-	 xHCT0Czob8itJHZTyg47hUBvqL4bYD9N+Pswz6K9PkwjmbD+f7qtjI8Ru6QxzxUfCCRNr
-	 anicstRnXg5Cs8XQKAxJgUgFlhTFd9Tc+0mbh10401lzbSejqvukwM099sA/wKA7hrTA/
-	 dWjhEBVSXLRCQ/+tSo9EFI7xu/rskUxqiD561taFaFPoZqMCqPERKT179+l4pcLSNlDE1
-	 TjyudWhQphhgS93j0TgTEt7LmpA0hlH7woM93+M50rEZROpp1pbeuHy/wuJYS8afCAg==
+	bh=6o+3hfh7XgFKn/39lVs7HP2vYuodBKaaSMAodzzjJac=;
+	b=P7saMo77G8YRRbA7BK+DddAib6SOgA1mdCBH60ye88sh6ho3AdJMB+kCLrYKrCKfp3ct
+	 Hta/gErzYXBYfZq2i/iKwQQl9gzSl+pR9DxhwwuspBQCHWZG54jGcTkn29U60K54HbUdm
+	 flyzsMDoloHa2hRXBAQfUIqG45vhMk6Q5Pzc0mLkmmZsxyAVHz7In/tQN60ZaNntBWgD5
+	 iZV0RpQ14f1qMR8qGjgBdZGBlLsuzSOapUi6PbhDF7iIHSBGaQ6w/zdvleN6RDB24CUgp
+	 +P+SGwNl5SQndi/U3L+rbOiVwZ5jMVmUtZ2UhBjFuFPfLUSc1W3YCSTXkC4AuS5H5jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9yG0QXW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fh8EXWu4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8883D60C0450;
-	Mon, 21 Dec 2026 17:24:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B2606085E14;
+	Mon, 21 Dec 2026 17:24:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9yG0QXW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED1741F000DA;
-	Mon, 21 Dec 2026 17:24:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fh8EXWu4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1EED1F000E8;
+	Mon, 21 Dec 2026 17:24:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873843;
-	bh=mvlUZznCoC1tRvDiE4FprKMFruxQGPg0LlWj2BcQP1g=;
+	s=k20260515; t=1797873859;
+	bh=6o+3hfh7XgFKn/39lVs7HP2vYuodBKaaSMAodzzjJac=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G9yG0QXWcj5hb2JiV2I8KIYYXyVc5FED7bvingn6GbrkhNQMqayP6zuOteZpgmgUf
-	 vs0NtKNoc/1S3wMiz6eBFthVbcj2Ehv/+t0XotwJ8Q2joSmmr8GCwX4oi5QlMS6Je5
-	 N+Efucs09qYrq6+bqQCVNg5YFk6B8XKh4UzvqtCaLKXdC8jXIpHYO38FWarxCVWyQx
-	 Cmc0o7kW4VN3OUaY7Bhu/ChvzQHRIP/TqWVD4uEQDEwi01olpw/fGdB5wRlFR+jxzT
-	 o1MM3I7kTK0zBgR5d2s3drYglrUvRTL8ZCGynIk4DpHyj+NWm8YZfd+gXE9jRgJGCY
-	 oB2aizxLfNcbA==
+	b=fh8EXWu4ddbigYi/8F8mOIFpiWktSGKuAfYozO6C05l64/mHHE/lmv/HCHCQpZJO0
+	 oxFmH5kA0b8VjTS3waseCkvhAa6sambiePGS5ugynYJhxzljhMuSUVAFFGoDlpO/nX
+	 x/HcSzzAn+mKp32pyrZqFvuOFuVK/LxK+MNQ/JX8eAl61YRpwMLRj84RbEboEKDF6U
+	 qeefYVUJYEBYV5QT4TtloIba+tYrIBvbDZLcM5Ims77loladZ9FPhcmWfWJi013EUf
+	 3jxyyF12hCltQUNTkDDcRtfHRC/QKdyA7ostkV6fXyrkmr/9nqVmkNYmh3T1HZUjoR
+	 nENF9ilxlUaXw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yongzhao Chen <yongzhao.derek@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
+	"Sashiko (nipa)" <sashiko-bot@kernel.org>,
+	Xin Long <lucien.xin@gmail.com>,
+	Simon Horman <horms@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	f.fainelli@gmail.com,
-	olteanv@gmail.com,
+	xiyou.wangcong@gmail.com,
+	jiri@resnulli.us,
 	davem@davemloft.net,
 	edumazet@google.com,
 	pabeni@redhat.com,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] net: dsa: qca8k: propagate MDIO errors
-Date: Mon, 21 Dec 2026 11:54:28 -0500
-Message-ID: <20261221171316.1184659-353-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net/sched: cls_flower: exact-match ERSPAN key when no mask supplied
+Date: Mon, 21 Dec 2026 11:54:36 -0500
+Message-ID: <20261221171316.1184659-361-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,490 +77,435 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yongzhao Chen <yongzhao.derek@gmail.com>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
 
-[ Upstream commit d11306ac26896ade50a0d706f781999eb2e37c5c ]
+[ Upstream commit e0edf25f141a7acc03748902bcb43974bd885353 ]
 
-qca8k_mii_write32() ignores errors from both 16-bit half-word writes.
-Its callers (register writes and read-modify-write helpers) then return
-the earlier successful page selection or read result, incorrectly
-reporting success even when writing the switch register failed.
+Commit 292207809486 ("net: sched: fix erspan_opt settings in cls_flower")
+removed the unconditional memset of the erspan_metadata mask in
+fl_set_erspan_opt(). On the mask-parse pass, when userspace supplies the
+encap option key but no mask (TCA_FLOWER_KEY_ENC_OPTS without
+TCA_FLOWER_KEY_ENC_OPTS_MASK), the !depth early return leaves the mask
+zeroed -- a wildcard. A filter keyed on an ERSPAN index (v1), or dir/hwid
+(v2), then matches every ERSPAN packet's values instead of exact-matching.
 
-Propagate write errors from both the low and high half-words through the
-regmap paths and internal MDIO master transactions. Attempt to clear
-MASTER_EN even if a transaction fails, preserving the initial error, and
-report a cleanup failure if the transaction itself succeeded. Preserve
-the existing Ethernet-to-MDIO fallback order.
+Default the match fields on the no-mask path the same way the with-mask
+branches default them: v1 index to 0xff, v2 dir and hwid to their
+exact-match masks. The union cannot just be memset to 0xff -- that would
+re-mask the overlapping timestamp/sgt bytes of the v2 header that the
+commit deliberately left to 0.
 
-Propagate read errors through the internal and legacy MDIO bus callbacks
-instead of masking them as 0xffff. Returning 0xffff causes PHY
-read-modify-write callers to treat the failed read as valid register
-data, which can corrupt unrelated bits on writeback.
+A mask and a key that declare different ERSPAN versions describe different
+union layouts, so the mask would silently wildcard the key's matched
+fields. Reject that combination. Have fl_set_erspan_opt() report the
+parsed key's version back through a u8 pointer so the mask pass uses it
+without re-reading the union.
 
-Stop polling when reading the MDIO busy status fails, and return the
-error immediately. Because the read helper clears its output on failure,
-checking only the BUSY bit mistakes an unsuccessful read for transaction
-completion.
+This is a follow-up to commit fee10655709c ("net/sched: cls_flower:
+validate mask pointer after nla_next()").
 
-Code inspection found these problems. Fault injection into a userspace
-model of the driver's functions reproduces them; the corresponding cases
-pass after this change.
+Conditions to recreate the bug: add an ERSPAN encap-opts flower filter
+with a key but no mask (raw netlink, TCA_FLOWER_KEY_ENC_OPTS present,
+TCA_FLOWER_KEY_ENC_OPTS_MASK absent); dump the filter and observe the
+match mask is zero (wildcard) instead of exact for the supplied fields.
+For the mismatch case, pair a v1 key with a v2 mask (or vice versa) and
+observe the request is accepted with a mask of the other version.
 
-qca8k_mii_write32() has not returned write errors since its introduction
-in commit 6b93fb46480a ("net-next: dsa: add new driver for qca8xxx
-family").
-
-Signed-off-by: Yongzhao Chen <yongzhao.derek@gmail.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Link: https://patch.msgid.link/20261003172405.342-2-yongzhao.derek@gmail.com
+Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260826025123.62758-1-ljp1205831794@gmail.com
+Link: https://lore.kernel.org/netdev/20260826025123.62758-1-ljp1205831794@gmail.com/
+Reported-by: Sashiko (nipa) <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/netdev/179003833955.2160803.1077681716391858800@kernel.org/
+Suggested-by: Xin Long <lucien.xin@gmail.com>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Reviewed-by: Xin Long <lucien.xin@gmail.com>
+Link: https://patch.msgid.link/QDISC-4CSL.v2.20260924114800@mojatatu.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `d11306ac2689` to the checked-out **Linux
-v7.3.6** tree. A failed PHY read can become a successful write of
-incorrect register data. In a fault test using this checkout’s driver
-and phylib functions, clearing one bit after an injected `-EIO` changed
-a simulated register from `0x1234` to `0xffdf`. With the candidate
-applied, phylib returned `-EIO` and issued no write. The patch applies
-cleanly.
+Backport `e0edf25f141a` to the checked-out **v7.3.6** tree
+(`1a0388846138`). A flower rule can silently ignore the ERSPAN fields
+that distinguish the traffic it is supposed to match. All five patch
+hunks apply without edits. The patched classifier compiled against this
+checkout, and isolated tests passed for both ERSPAN versions.
 
-### Phase 1 — Commit message forensics
+### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `net: dsa: qca8k:` is the subsystem prefix. The verb is
-*propagate*. The stated intent is to deliver MDIO transaction failures
-to callers. |
-| 1.2 Tags | `Signed-off-by: Yongzhao Chen <yongzhao.derek@gmail.com>` ·
-`Reviewed-by: Andrew Lunn <andrew@lunn.ch>` · `Link:
-https://patch.msgid.link/20261003172405.342-2-yongzhao.derek@gmail.com`
-· `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. These are all four
-trailers. |
-| 1.3 Body | The author identifies three false-success paths: dropped
-half-word write errors, failed PHY reads returned as `0xffff`, and
-failed BUSY reads interpreted as completion. The evidence cited is code
-inspection and userspace fault injection. The body names the original
-driver commit `6b93fb46480a` and gives no affected release number, field
-report, or crash trace. |
-| 1.4 Hidden fix | The fix is explicit. The important consequence behind
-“propagate” is that a caller can act on fabricated register data and
-overwrite unrelated bits. |
+- **1.1 Record:** `net/sched: cls_flower` is the subsystem and
+  classifier. The action is “exact-match.” The intent is to honor a
+  supplied ERSPAN key when userspace omits the mask.
+- **1.2 Record:** The committed trailers are listed below. The commit
+  has no `Fixes`, `Tested-by`, `Acked-by`, or stable `Cc` trailer. The
+  posted patch carries additional trailers, recorded in Phase 4.
 
-### Phase 2 — Diff analysis
+  | Trailer | Value |
+  |---|---|
+  | `Closes` | [Sashiko report on the August patch](https://netdev-ai.bo
+  ts.linux.dev/sashiko/#/patchset/20260826025123.62758-1-
+  ljp1205831794@gmail.com) |
+  | `Link` | [August netdev submission](https://lore.kernel.org/netdev/2
+  0260826025123.62758-1-ljp1205831794@gmail.com/) |
+  | `Reported-by` | Sashiko (nipa) `<sashiko-bot@kernel.org>` |
+  | `Link` | [Sashiko review of v1](https://lore.kernel.org/netdev/17900
+  3833955.2160803.1077681716391858800@kernel.org/) |
+  | `Suggested-by` | Xin Long `<lucien.xin@gmail.com>` |
+  | `Signed-off-by` | Jamal Hadi Salim `<jhs@mojatatu.com>` |
+  | `Reviewed-by` | Simon Horman `<horms@kernel.org>` |
+  | `Reviewed-by` | Xin Long `<lucien.xin@gmail.com>` |
+  | `Link` | [v2 submission](https://patch.msgid.link/QDISC-
+  4CSL.v2.20260924114800@mojatatu.com) |
+  | `Signed-off-by` | Jakub Kicinski `<kuba@kernel.org>` |
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/net/dsa/qca/qca8k-8xxx.c`, **29
-insertions and 24 deletions** across seven existing functions. |
-| 2.2 Before and after | `qca8k_mii_write32()` changes from `void` to
-`int`, returning the low-half error immediately or the high-half result.
-`qca8k_write_mii()` and `qca8k_regmap_update_bits_mii()` return that
-result. `qca8k_mdio_busy_wait()` stops on a failed status read and
-returns its errno. `qca8k_mdio_write()` and `qca8k_mdio_read()` check
-the command write before polling, attempt cleanup, and return a cleanup
-error only when the transaction succeeded. `qca8k_internal_mdio_read()`
-returns the fallback read result directly. The legacy callback delegates
-to it. |
-| 2.3 Mechanism | These are I/O error-handling bugs. The high-half read
-helper zeroes its output on error, which satisfies the old BUSY-clear
-test. Separately, `0xffff` is valid 16-bit data. Phylib treats it as a
-successful read and computes the next register value from it. |
-| 2.4 Quality and risk | The patch preserves lock scope, access order,
-and Ethernet-first fallback. A genuine `0xffff` read still succeeds. A
-failed high-half write can leave the low half written, so the guarantee
-is accurate failure reporting. One pre-existing hazard remains when page
-selection itself fails, discussed in Phase 4. |
+- **1.3 Record:** The body traces the regression to `292207809486`. With
+  no mask attribute, the parser returns before setting the mask for the
+  v1 index or the v2 direction and hardware ID. A filter dump exposes
+  the incorrect mask. The body also identifies acceptance of conflicting
+  key and mask versions. It gives no affected release number or crash
+  trace.
+- **1.4 Record:** This is an explicit packet-classification fix. The
+  observable failure is that a configured rule can select traffic with
+  different ERSPAN field values.
+
+### Phase 2 — Diff
+
+- **2.1 Record:** One file, `net/sched/cls_flower.c`, changes by **34
+  insertions and 5 deletions**. The only modified functions are
+  `fl_set_erspan_opt()` and `fl_set_enc_opt()`.
+- **2.2 Record:** Hunk 1 sets the missing mask according to the key
+  version before the early return. Hunk 2 records the parsed key version
+  and rejects an explicit mask whose effective version differs. Hunk 3
+  adds a local `u8 key_ver`. Hunks 4 and 5 pass its address through the
+  key and mask calls, respectively. These changes run during rule or
+  template configuration.
+- **2.3 Record:** This is a mask-initialization and validation bug. The
+  fix sets all 32 v1 index bits, or the one direction bit and six
+  hardware-ID bits for v2. It leaves the v2 timestamp, security-group
+  tag and unrelated bits wildcarded. The local UAPI layout and
+  `set_hwid()` confirm those widths. [ERSPAN layout](/home/sasha/linux-
+  cve/include/uapi/linux/erspan.h:20) · [Hardware-ID
+  helper](/home/sasha/linux-cve/include/net/erspan.h:144)
+- **2.4 Record:** The main compatibility change is precise. An explicit
+  mask with no version still defaults to v1. A v1 key accepts it, while
+  a v2 key now receives `-EINVAL`. Omitting the *entire mask* remains
+  valid for both versions. Explicit same-version partial masks retain
+  their supplied values. The isolated tests covered each case.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | The original driver, `6b93fb46480a`, logged
-write errors through a `void` helper. It first appeared in the v4.9
-development cycle. Blame traces the current split helper to
-`cfbd6de588ef`, the high-half poll to `a4165830ca23`, and the explicit
-`0xffff` conversion to `6cfc03b60220`. |
-| 3.2 Introducing commit | The candidate has no `Fixes:` trailer. I
-followed the body’s reference and verified that `6b93fb46480a` is an
-ancestor of local `HEAD`. An important intervening change,
-`6cfc03b60220`, deliberately restored `0xffff` for consistency between
-the internal and legacy callbacks. That explains the existing behavior.
-The local phylib consumer demonstrates its drawback. |
-| 3.3 File history | Recent local changes include fixed-link support and
-phylink updates. The candidate is the first of three upstream MDIO
-patches. The next two address separate failures. |
-| 3.4 Author | Yongzhao Chen authored all three MDIO patches. The scoped
-author search found no earlier commit by Chen under `drivers/net/dsa/`
-in local `HEAD`. `MAINTAINERS` lists Christian Marangi for QCA8K and
-reviewer Andrew Lunn for DSA. |
-| 3.5 Prerequisites | All required helpers and callback signatures exist
-locally. The upstream parent differs from the local driver only by a
-trailing comma in the device-match table. Neither later series patch is
-a prerequisite for this one. |
+- **3.1 Record:** Blame attributes the early return to `79b1011cb33d`,
+  which introduced flower ERSPAN matching in v5.5. The early return
+  originally followed whole-structure initialization. `292207809486`
+  removed that initialization and placed the relevant field defaults
+  below the return. Tag ancestry puts the regression first in mainline
+  **v6.13-rc2**.
+- **3.2 Record:** The commit body names `292207809486`, and the posted
+  v2 explicitly identifies it in `Fixes`. I inspected its diff and
+  confirmed it is an ancestor of local `HEAD`. It corrected excessive
+  matching of unrelated metadata, which explains why restoring the old
+  whole-structure `memset` would be wrong. [Posted
+  v2](https://lists.openwall.net/netdev/2026/09/24/338)
+- **3.3 Record:** The recent file history includes `fee10655709c`, which
+  validates the advanced mask cursor, and `0cc691a899a4`, which fixes
+  mask lifetime after deletion. Neither initializes the missing ERSPAN
+  field masks. The candidate is a standalone follow-up.
+- **3.4 Record:** Jamal Hadi Salim is a listed TC maintainer. His local
+  subsystem history includes classifier error-path and action-validation
+  fixes. Xin Long authored both the original ERSPAN support and
+  `292207809486`. [TC maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:26672)
+- **3.5 Record:** Both referenced commits are ancestors of local `HEAD`.
+  The metadata layout, setters and both parser calls are present. The
+  clean application and object build confirm that no prerequisite change
+  is needed here.
 
-### Phase 4 — Mailing list and external research
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched v3 patch 1/3 by patch ID.
-Its revision search returned v2 and v3. The retrieved correspondence
-also identified v1. V2 added two companion fixes after review. V3
-reordered declarations and targeted `net-next` after Andrew Lunn asked
-whether anyone had reported actual MDIO failures. The author knew of
-none. Lunn reviewed v3. I found no later revision or stable nomination
-in the retrieved threads. [V3 submission](https://lore.kernel.org/netdev
-/20261003172405.342-2-yongzhao.derek@gmail.com/) · [Lunn’s routing feedb
-ack](https://lore.kernel.org/netdev/12875133-1659-4507-a007-
-c3cfa425ec76@lunn.ch/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that Christian Marangi, Andrew
-Lunn, Vladimir Oltean, Jakub Kicinski, other networking maintainers,
-original driver author John Crispin, `netdev`, and `linux-kernel` were
-included. Lunn supplied the review trailer. [Review reply](https://lore.
-kernel.org/netdev/314592e3-8c67-44e0-a4ce-08f5cb47fe50@lunn.ch/) |
-| 4.3 Reports and testing | The `Link:` leads to the submission. The
-author reported arm64 `W=1` builds and a fault model in which patch 1
-reduced failing cases from 15 to 10. A Redmi AX5400 with a QCA8337
-passed normal connectivity checks on v2. Its topology exercised normal
-paged register access. The internal MDIO master and management-Ethernet
-fault paths had model coverage only. Field incidence is unknown. [Series
-cover letter](https://lore.kernel.org/netdev/20261003172405.342-1-
-yongzhao.derek@gmail.com/) |
-| 4.4 Series context | `2fc23f832e30` prevents cleanup from writing to
-an unrelated register after failed page selection and invalidates the
-uncertain page cache. `fe0811dd1a33` fixes management-Ethernet polling
-so an error or timeout can reach fallback. Both problems predate this
-candidate. Patch 1 independently fixes failures once the MDIO path is in
-use. [Page-selection fix](https://lore.kernel.org/netdev/20261003172405.
-342-3-yongzhao.derek@gmail.com/) · [Ethernet polling fix](https://lore.k
-ernel.org/netdev/20261003172405.342-4-yongzhao.derek@gmail.com/) |
-| 4.5 Stable discussion | Targeted stable-list searches returned no
-matching discussion. The relevant reservation I could verify was Lunn’s
-question about field impact on `netdev`. His `Reviewed-by` establishes
-code review, not a stable endorsement. |
+- **4.1 Record:** `b4 dig` matched the patch ID. It found Jamal’s v1
+  dated September 19 and v2 dated September 24, 2026. Xin suggested
+  returning the parsed version through a pointer. Sashiko flagged the
+  handling of explicit versionless masks and conflicting layouts. V2
+  addressed both points. The recovered v2 thread contains reviews from
+  Simon and Xin and no NAK. V2 was the latest revision found. [Xin’s
+  suggestion](https://lists.openwall.net/netdev/2026/09/21/3) · [Sashiko
+  review](https://lists.openwall.net/netdev/2026/09/22/40) · [v2 submiss
+  ion](https://patch.msgid.link/QDISC-
+  4CSL.v2.20260924114800@mojatatu.com)
+- **4.2 Record:** `b4 dig -w` confirmed that netdev, TC maintainer Jiri
+  Pirko, networking maintainers, Simon Horman, Xin Long and the stable
+  list were included. The posted v2 also carries `Tested-by: hybris
+  <hybris@mojatatu.ai>`. The thread does not specify the test
+  environment. [Posted
+  patch](https://lists.openwall.net/netdev/2026/09/24/338) · [Simon’s
+  review](https://lists.openwall.net/netdev/2026/09/25/303) · [Xin’s
+  review](https://lists.openwall.net/netdev/2026/09/25/312)
+- **4.3 Record:** The linked August thread concerns cursor validation.
+  The September bot report rates its two v1 review findings medium. The
+  posted patch credits two Sashiko reports from the same bot address. I
+  found no verified affected-user count or production incident. [August
+  submission](https://lore.kernel.org/netdev/20260826025123.62758-1-
+  ljp1205831794@gmail.com/) · [September
+  report](https://lists.openwall.net/netdev/2026/09/22/40)
+- **4.4 Record:** The August patch is separate. V1 and v2 are revisions
+  of the same single patch. The review history identifies no companion
+  patch required for the correction.
+- **4.5 Record:** The stable-list subject search returned the copied
+  netdev discussion. I found no separate reviewer request for a stable
+  backport or stable-specific technical objection in those messages.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The seven modified functions are identified
-individually in step 2.2. `qca8k_legacy_mdio_read()` inherits the change
-through delegation. |
-| 5.2 Callers | `qca8k_bulk_gather_write()` calls `qca8k_write_mii()`.
-The regmap update callback calls `qca8k_regmap_update_bits_mii()`. Both
-use `qca8k_mii_write32()`, as does `qca8k_mdio_write()`. The internal
-PHY read/write callbacks call `qca8k_mdio_read()` and
-`qca8k_mdio_write()` on Ethernet failure. Both MDIO transactions use
-`qca8k_mdio_busy_wait()`. Driver setup registers either the internal or
-legacy bus callbacks. |
-| 5.3 Callees | The half-word helpers call the parent bus’s `read` and
-`write` methods. The busy wait uses `read_poll_timeout()`. The
-transaction helpers hold `bus->mdio_lock` across page selection,
-command, poll, and cleanup. The MDIO core documents these operations as
-sleepable. |
-| 5.4 Reachability | An administrator’s bridge VLAN change reaches DSA’s
-`port_vlan_add`, then `qca8k_port_vlan_add()`, switch register writes,
-and the MDIO fallback. On the PHY side, generic autonegotiation uses
-`phy_modify_changed()`, which reaches `__mdiobus_modify_changed()`. That
-function aborts on a negative read and can write back a value derived
-from any nonnegative read. [QCA8K VLAN callback](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-common.c:1011) · [Phylib read-modify-
-write](/home/sasha/linux-cve/drivers/net/phy/mdio_bus.c:164) |
-| 5.5 Similar patterns | The driver’s ordinary register-read path
-already propagates MDIO errors. Its management-Ethernet busy poll has a
-related error test, addressed separately by `fe0811dd1a33`. |
+- **5.1 Record:** `fl_set_erspan_opt()` parses one ERSPAN key or mask.
+  `fl_set_enc_opt()` dispatches the tunnel-option parser and checks the
+  resulting lengths.
+- **5.2 Record:** `fl_set_enc_opt()` is the only direct caller of
+  `fl_set_erspan_opt()` and calls it twice, key first. `fl_set_key()`
+  calls `fl_set_enc_opt()` for encapsulation options. Both `fl_change()`
+  and `fl_tmplt_create()` call `fl_set_key()`. [ERSPAN
+  calls](/home/sasha/linux-cve/net/sched/cls_flower.c:1608) · [Filter
+  setup](/home/sasha/linux-cve/net/sched/cls_flower.c:2475) · [Template
+  setup](/home/sasha/linux-cve/net/sched/cls_flower.c:2839)
+- **5.3 Record:** The helper uses `nla_parse_nested()`, attribute
+  accessors and `set_hwid()`. `fl_change()` supplies a zero-allocated
+  mask. The existing early return therefore leaves the ERSPAN union mask
+  zero even though the separate version member is set to 1.
+  [Allocation](/home/sasha/linux-cve/net/sched/cls_flower.c:2386) ·
+  [Early return](/home/sasha/linux-cve/net/sched/cls_flower.c:1373)
+- **5.4 Record:** `RTM_NEWTFILTER` reaches `tc_new_tfilter()`, then
+  flower’s `.change` callback. During software classification,
+  `fl_classify()` obtains tunnel metadata, looks up the masked packet
+  key and executes the matching filter’s actions. `fl_set_masked_key()`
+  computes a bitwise AND for both rule and packet lookup. A zero mask
+  therefore removes the field from the decision even when all other
+  selectors match. [TC dispatch](/home/sasha/linux-
+  cve/net/sched/cls_api.c:2453) · [Mask operation](/home/sasha/linux-
+  cve/net/sched/cls_flower.c:185) · [Packet lookup and
+  action](/home/sasha/linux-cve/net/sched/cls_flower.c:349)
+- **5.5 Record:** The adjacent Geneve parser explicitly documents exact
+  matching when the mask is absent. VXLAN, GTP and PFCP also initialize
+  mask data before their early returns. ERSPAN needs field-specific
+  initialization because the two versions use different union layouts.
+  [Sibling parsers](/home/sasha/linux-cve/net/sched/cls_flower.c:1240)
 
-### Phase 6 — Applicability to the checked-out tree
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Local presence | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The local file contains the `void` write helper,
-unchecked command writes, BUSY-only test, and `0xffff` conversion.
-[Write helper](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:133) · [Busy
-wait](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:794) ·
-[Read callback](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:912) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check` passed
-against the checkout. I also applied the upstream diff to a temporary
-copy of the local file and tested that result. No backport edits were
-necessary. |
-| 6.3 Equivalent fixes | A path-limited history search and direct
-inspection found no equivalent repair in local `HEAD`. The earlier
-`0xffff` compatibility change is present. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, and the
+  Makefile agrees. The checked-out parser contains both the early return
+  and the independent key and mask version parsing.
+- **6.2 Record:** `git apply --check --verbose` accepted all five hunks,
+  each with a six-line offset. The patch also applied to a temporary
+  copy with fuzz disabled. The patched `cls_flower.o` compiled against
+  this checkout.
+- **6.3 Record:** The path-limited history and direct inspection found
+  no equivalent correction. The recent local mask-lifetime fix accounts
+  for unrelated context differences. The reviewed source in the checkout
+  matches `HEAD`.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL, hardware-specific.** The code manages
-Qualcomm Atheros DSA switches. The local match table covers QCA8327,
-QCA8328, QCA8334, and QCA8337. |
-| 7.2 Activity | The local QCA directory history shows ongoing fixed-
-link, LED, phylink, and locking work. The specific error-handling code
-has substantially older provenance, established by blame. |
+- **7.1 Record:** **IMPORTANT.** This is the networking traffic-control
+  flower classifier. The affected population is deployments that use
+  flower with ERSPAN metadata. The driver is selectable through
+  `CONFIG_NET_CLS_FLOWER`. [Kconfig](/home/sasha/linux-
+  cve/net/sched/Kconfig:572)
+- **7.2 Record:** The latest 20 commits under `net/sched/` show active
+  maintenance across classifiers, qdiscs and actions, including flower’s
+  separate mask-lifetime fix.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems using `CONFIG_NET_DSA_QCA8K` and matching
-hardware. Switch-register operations and internal PHY operations are
-distinct exposure paths. The latter depends on the board’s PHY wiring. |
-| 8.2 Trigger | An MDIO access must fail while the driver is using that
-transport. PHY register corruption additionally requires a read-modify-
-write that proceeds to a successful write. The verified VLAN
-configuration path requires `CAP_NET_ADMIN`. I found no evidence
-establishing an unprivileged fault trigger or the frequency of hardware
-failures. |
-| 8.3 Severity | **HIGH for configuration integrity when triggered.**
-The test demonstrated an incorrect PHY register write and false success.
-It established neither a kernel crash nor a field outage. |
-| 8.4 Trade-off | The benefit is concrete on a failing bus. Regression
-risk is low but observable: callers that historically saw `0xffff` can
-now receive an error. For example, a Clause 22 scan can stop on certain
-bus errors. That behavior follows the documented MDIO interface. Normal
-reads, genuine all-ones data, Ethernet success, fallback success, and
-BUSY timeout retained their expected results in the local model. |
+- **8.1 Record:** Configurations with flower built in or loaded can
+  encounter this defect. The workspace’s current `.config` disables
+  flower. The source tree supports it, and the isolated object build
+  explicitly enabled the module code path.
+- **8.2 Record:** The omitted-mask bug is deterministic for clients that
+  send an ERSPAN key without the outer mask. The inspected iproute2 `tc`
+  implementation synthesizes and sends a same-version mask when its user
+  omits one on the command line. This narrows exposure. Creating the
+  filter requires `CAP_NET_ADMIN` in the relevant network namespace.
+  Deployment frequency is unverified. [iproute2 flower parser](https://g
+  ithub.com/iproute2/iproute2/blob/main/tc/f_flower.c#L1296-L1334) ·
+  [Rtnetlink permission check](/home/sasha/linux-
+  cve/net/core/rtnetlink.c:7068)
+- **8.3 Record:** **MEDIUM severity** for silent traffic
+  misclassification. An overbroad rule can apply its configured action
+  to otherwise matching traffic with the wrong ERSPAN metadata. The in-
+  tree forwarding selftest uses ERSPAN-specific drop rules, illustrating
+  why the distinction matters. The evidence establishes a classifier
+  correctness defect. [ERSPAN forwarding test](/home/sasha/linux-
+  cve/tools/testing/selftests/net/forwarding/tc_flower.sh:679)
+- **8.4 Record:** **High benefit for affected configurations, low
+  regression risk.** The patch restores the requested match during
+  configuration and leaves the per-packet lookup implementation alone.
+  The compatibility cost is rejection of previously accepted,
+  inconsistent key/mask layouts.
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Synthesis
 
-**9.1 Record:** The strongest evidence for inclusion is the incorrect
-writeback demonstrated using local code, together with a clean
-application and independently useful error propagation. The strongest
-reasons for caution are the intentional historical sentinel, the
-maintainer’s field-impact question, and the limits of the hardware
-testing. The frequency of real MDIO faults and the number of affected
-users remain unverified.
+- **9.1 Record:** The case for backporting rests on the locally verified
+  wrong mask, its direct effect on packet actions, a clean apply, a
+  successful build and passing helper tests. The counterweights are
+  limited reach through ordinary `tc` usage and stricter validation of
+  inconsistent masks. Production prevalence and end-to-end behavior on a
+  booted patched kernel remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:7)
 
-**9.2 Record:**
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Field masks agree with the
+  UAPI layout. Both versions passed isolated tests. Posted v2 carries a
+  testing credit. |
+  | Fixes a real user-visible bug | PASS | A zero field mask
+  demonstrably discards a configured selector during lookup. |
+  | Important issue | PASS | A valid traffic-control rule can silently
+  apply its action too broadly. |
+  | Small and contained | PASS | One file, two private functions, 34
+  insertions and 5 deletions. |
+  | No new feature or API | PASS | Existing ERSPAN attributes gain
+  correct defaults and consistent validation. |
+  | Applies to this tree | PASS | Five clean hunks and a successful
+  local object build. |
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Source inspection, DSA
-maintainer review, author-reported builds and fault tests, and
-independent before/after tests against local source. |
-| Fixes a real user-affecting bug | **PASS** | The local phylib consumer
-wrote incorrect register data after a simulated transport error. The
-driver also lost errors on switch configuration writes. |
-| Important issue | **PASS** | Silent PHY configuration corruption and
-falsely acknowledged switch programming. |
-| Small and contained | **PASS** | 53 edited lines in one driver. The
-default three-line-context diff has 131 changed-plus-context lines,
-above the documented 100-line guideline. With one context line the same
-edit has 85 changed-plus-context lines and also passes `git apply
---check`. |
-| No new feature or API | **PASS** | The signature change is confined to
-a static helper. Existing callbacks use their documented errno
-convention. |
-| Applies to this tree | **PASS** | The upstream diff applied to the
-v7.3.6 source without modification. |
-
-**9.3 Record:** No exception category is needed. This is a driver
-correctness fix.
-
-**9.4 Record:** The demonstrated writeback gives this patch standalone
-value for v7.3.6. The two later series members explain the remaining
-limits of MDIO error handling, but neither is needed to prevent the
-incorrect write demonstrated here.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  functional correction to an existing classifier.
+- **9.4 Record:** The local defect and the verified correction justify
+  backporting the candidate unchanged.
 
 ### Verification
 
-| Phase | Actions and results |
+| Phase | Verification action and result |
 |---|---|
-| 1 | Matched the subject in path-limited upstream history. `git show`
-verified the full message, author, four trailers, and candidate
-identity. |
-| 2 | Inspected the upstream diff, `--numstat`, local half-word helpers,
-polling macro, and cleanup paths. Confirmed seven functions, one file,
-and `+29/−24`. |
-| 3 | Ran line-limited `git blame`, inspected the original and
-intervening commits, checked ancestry with `git merge-base --is-
-ancestor`, and searched file and author history with path restrictions.
-Release-tag checks place the original write bug after v4.8 and by
-v4.9-rc1. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. The first three identified
-the patch, revisions, and recipients. Direct web access failed, and `b4
--m` returned HTTP 503. `lei q --no-save` recovered eight v3 messages and
-18 messages across the revision threads. I read the cover letters,
-reviewer feedback, author replies, and follow-up patches. Two targeted
-stable-list searches returned zero messages. |
-| 5 | Semcode was unavailable. Traced callers directly through bridge,
-switchdev, DSA, QCA8K, regmap callbacks, and phylib. Checked the MDIO
-return contract, Clause 22 error handling, and the neighboring Ethernet
-poll. |
-| 6 | Checked `git describe HEAD`, the Makefile version, candidate
-ancestry, local file history, and the diff against the upstream parent.
-Verified clean application with both a dry run and a temporary copy. The
-checkout’s driver file remained unmodified. |
-| 7 | Read QCA Kconfig, Makefile, device-match table, and `MAINTAINERS`.
-Inspected the 20 most recent local QCA directory changes. |
-| 8 | Compiled the local and patched driver functions with the local
-polling macro and phylib modify helper against a scripted bus. **25
-expected observations passed on each version**, including the differing
-writeback result, cleanup-error precedence, and successful controls.
-These were userspace tests. Local kernel execution, on-device error
-injection, and field incidence remain unverified. [Test
-harness](/tmp/qca8k-stable-7.3.6-2rzE4oi4/model.py) |
-| 9 | Checked the local stable rules, verified mainline ancestry,
-counted changed and context lines, and weighed the demonstrated failure
-against the review and testing limits. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
+| 1 | Identified the checkout with `git describe HEAD`, `git rev-parse
+HEAD` and the Makefile. Located the candidate by a path-limited subject
+search and checked its full message and trailers. The matching project
+directory had no memory index. |
+| 2 | Compared both Git blobs, inspected the five hunks, checked
+`--numstat` and read the ERSPAN layout and bitfield setters. `git diff
+--check` passed. |
+| 3 | Used line-limited blame, inspected `79b1011cb33d`, `8e1b3ac47866`,
+`292207809486` and `fee10655709c`, tested ancestry against `HEAD` and
+release tags, and checked path-limited file and author history plus
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, then `-a`, `-w` and `-m` separately. Initial
+archive requests returned HTTP errors, and the combined options were
+rejected. Separate retries recovered the revisions, recipients and v2
+mbox. Read the reviews and linked report, checked archive mirrors, and
+searched the stable-list subject. The Sashiko dashboard fetch exposed
+only its landing page. |
+| 5 | Semcode was unavailable. Source searches and direct reads traced
+both setup callers, zero allocation, tunnel metadata extraction, masked-
+key lookup, action execution, filter dumping and sibling parser
+behavior. |
+| 6 | Compared the working source to `HEAD`, searched local history for
+equivalent fixes, dry-ran the patch, applied it to a temporary copy with
+zero fuzz, and built the patched x86-64 classifier object. |
+| 7 | Checked TC ownership, the `net/sched/` history, Kconfig, Makefile
+wiring and the workspace configuration. |
+| 8 | Read the namespace capability check, iproute2 encoder and
+forwarding selftest. Compiled and ran the actual patched helper with
+stubbed attribute decoding. Both versions passed absent-mask, explicit-
+default, partial-mask, conflicting-version and versionless-mask checks.
+The first harness compile used an overly broad header search path. The
+corrected build passed with warnings treated as errors. |
+| 9 | Compared the findings with the checkout’s stable rules and
+verified upstream ancestry. No live-kernel packet test, hardware-offload
+test or production impact count was verified. |
 
 **YES**
 
- drivers/net/dsa/qca/qca8k-8xxx.c | 53 +++++++++++++++++---------------
- 1 file changed, 29 insertions(+), 24 deletions(-)
+ net/sched/cls_flower.c | 39 ++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 34 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/dsa/qca/qca8k-8xxx.c b/drivers/net/dsa/qca/qca8k-8xxx.c
-index 4c928983b8623..43cc0396c0066 100644
---- a/drivers/net/dsa/qca/qca8k-8xxx.c
-+++ b/drivers/net/dsa/qca/qca8k-8xxx.c
-@@ -129,13 +129,16 @@ qca8k_mii_read32(struct mii_bus *bus, int phy_id, u32 regnum, u32 *val)
- 	return ret;
- }
+diff --git a/net/sched/cls_flower.c b/net/sched/cls_flower.c
+index 92a7f2d6efc02..32c2e0f60a63e 100644
+--- a/net/sched/cls_flower.c
++++ b/net/sched/cls_flower.c
+@@ -1364,17 +1364,29 @@ static int fl_set_vxlan_opt(const struct nlattr *nla, struct fl_flow_key *key,
  
--static void
-+static int
- qca8k_mii_write32(struct mii_bus *bus, int phy_id, u32 regnum, u32 val)
+ static int fl_set_erspan_opt(const struct nlattr *nla, struct fl_flow_key *key,
+ 			     int depth, int option_len,
+-			     struct netlink_ext_ack *extack)
++			     struct netlink_ext_ack *extack, u8 *key_ver)
  {
--	if (qca8k_mii_write_lo(bus, phy_id, regnum, val) < 0)
--		return;
-+	int ret;
+ 	struct nlattr *tb[TCA_FLOWER_KEY_ENC_OPT_ERSPAN_MAX + 1];
+ 	struct erspan_metadata *md;
+ 	int err;
+ 
+ 	md = (struct erspan_metadata *)&key->enc_opts.data[key->enc_opts.len];
+-	md->version = 1;
+ 
+-	if (!depth)
++	if (!depth) {
++		/* No mask attribute supplied: exact-match every field the
++		 * key set, keyed off the key's own version so the v2 dir/hwid
++		 * bytes are masked without touching the overlapping
++		 * timestamp/sgt bytes of the union (see 292207809486).
++		 */
++		md->version = *key_ver;
++		if (md->version == 1) {
++			memset(&md->u.index, 0xff, sizeof(md->u.index));
++		} else if (md->version == 2) {
++			md->u.md2.dir = 1;
++			set_hwid(&md->u.md2, 0xff);
++		}
+ 		return sizeof(*md);
++	}
+ 
+ 	if (nla_type(nla) != TCA_FLOWER_KEY_ENC_OPTS_ERSPAN) {
+ 		NL_SET_ERR_MSG(extack, "Non-erspan option type for mask");
+@@ -1393,6 +1405,22 @@ static int fl_set_erspan_opt(const struct nlattr *nla, struct fl_flow_key *key,
+ 
+ 	if (tb[TCA_FLOWER_KEY_ENC_OPT_ERSPAN_VER])
+ 		md->version = nla_get_u8(tb[TCA_FLOWER_KEY_ENC_OPT_ERSPAN_VER]);
++	else
++		md->version = 1;
 +
-+	ret = qca8k_mii_write_lo(bus, phy_id, regnum, val);
-+	if (ret < 0)
-+		return ret;
++	/* The key and mask must describe the same union layout: the
++	 * per-version default below only exact-matches the fields of its own
++	 * version, so a mask version that differs from the key's would
++	 * silently wildcard the key's matched fields.  A mask without a
++	 * version keeps the historical v1 default.
++	 */
++	if (option_len && md->version != *key_ver) {
++		NL_SET_ERR_MSG(extack, "Tunnel key erspan option ver mismatch");
++		return -EINVAL;
++	}
++
++	if (!option_len)
++		*key_ver = md->version;
  
--	qca8k_mii_write_hi(bus, phy_id, regnum + 1, val);
-+	return qca8k_mii_write_hi(bus, phy_id, regnum + 1, val);
- }
- 
- static int
-@@ -462,7 +465,7 @@ qca8k_write_mii(struct qca8k_priv *priv, uint32_t reg, uint32_t val)
- 	if (ret < 0)
- 		goto exit;
- 
--	qca8k_mii_write32(bus, 0x10 | r2, r1, val);
-+	ret = qca8k_mii_write32(bus, 0x10 | r2, r1, val);
- 
- exit:
- 	mutex_unlock(&bus->mdio_lock);
-@@ -492,7 +495,7 @@ qca8k_regmap_update_bits_mii(struct qca8k_priv *priv, uint32_t reg,
- 
- 	val &= ~mask;
- 	val |= write_val;
--	qca8k_mii_write32(bus, 0x10 | r2, r1, val);
-+	ret = qca8k_mii_write32(bus, 0x10 | r2, r1, val);
- 
- exit:
- 	mutex_unlock(&bus->mdio_lock);
-@@ -794,19 +797,18 @@ static int
- qca8k_mdio_busy_wait(struct mii_bus *bus, u32 reg, u32 mask)
+ 	if (md->version == 1) {
+ 		if (!option_len && !tb[TCA_FLOWER_KEY_ENC_OPT_ERSPAN_INDEX]) {
+@@ -1515,6 +1543,7 @@ static int fl_set_enc_opt(struct nlattr **tb, struct fl_flow_key *key,
  {
- 	u16 r1, r2, page;
--	u32 val;
- 	int ret, ret1;
-+	u32 val;
+ 	const struct nlattr *nla_enc_key, *nla_opt_key, *nla_opt_msk = NULL;
+ 	int err, option_len, key_depth, msk_depth = 0;
++	u8 key_ver = 1;
  
- 	qca8k_split_addr(reg, &r1, &r2, &page);
+ 	err = nla_validate_nested_deprecated(tb[TCA_FLOWER_KEY_ENC_OPTS],
+ 					     TCA_FLOWER_KEY_ENC_OPTS_MAX,
+@@ -1613,7 +1642,7 @@ static int fl_set_enc_opt(struct nlattr **tb, struct fl_flow_key *key,
+ 			key->enc_opts.dst_opt_type = IP_TUNNEL_ERSPAN_OPT_BIT;
+ 			option_len = fl_set_erspan_opt(nla_opt_key, key,
+ 						       key_depth, option_len,
+-						       extack);
++						       extack, &key_ver);
+ 			if (option_len < 0)
+ 				return option_len;
  
--	ret = read_poll_timeout(qca8k_mii_read_hi, ret1, !(val & mask), 0,
-+	ret = read_poll_timeout(qca8k_mii_read_hi, ret1,
-+				ret1 < 0 || !(val & mask), 0,
- 				QCA8K_BUSY_WAIT_TIMEOUT * USEC_PER_MSEC, false,
- 				bus, 0x10 | r2, r1 + 1, &val);
+@@ -1624,7 +1653,7 @@ static int fl_set_enc_opt(struct nlattr **tb, struct fl_flow_key *key,
+ 			mask->enc_opts.dst_opt_type = IP_TUNNEL_ERSPAN_OPT_BIT;
+ 			option_len = fl_set_erspan_opt(nla_opt_msk, mask,
+ 						       msk_depth, option_len,
+-						       extack);
++						       extack, &key_ver);
+ 			if (option_len < 0)
+ 				return option_len;
  
--	/* Check if qca8k_read has failed for a different reason
--	 * before returnting -ETIMEDOUT
--	 */
--	if (ret < 0 && ret1 < 0)
-+	/* Preserve an MDIO read error instead of treating it as ready. */
-+	if (ret1 < 0)
- 		return ret1;
- 
- 	return ret;
-@@ -817,8 +819,8 @@ qca8k_mdio_write(struct qca8k_priv *priv, int phy, int regnum, u16 data)
- {
- 	struct mii_bus *bus = priv->bus;
- 	u16 r1, r2, page;
-+	int ret, ret1;
- 	u32 val;
--	int ret;
- 
- 	if (regnum >= QCA8K_MDIO_MASTER_MAX_REG)
- 		return -EINVAL;
-@@ -836,14 +838,18 @@ qca8k_mdio_write(struct qca8k_priv *priv, int phy, int regnum, u16 data)
- 	if (ret)
- 		goto exit;
- 
--	qca8k_mii_write32(bus, 0x10 | r2, r1, val);
-+	ret = qca8k_mii_write32(bus, 0x10 | r2, r1, val);
-+	if (ret < 0)
-+		goto exit;
- 
- 	ret = qca8k_mdio_busy_wait(bus, QCA8K_MDIO_MASTER_CTRL,
- 				   QCA8K_MDIO_MASTER_BUSY);
- 
- exit:
- 	/* even if the busy_wait timeouts try to clear the MASTER_EN */
--	qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, 0);
-+	ret1 = qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, 0);
-+	if (!ret)
-+		ret = ret1;
- 
- 	mutex_unlock(&bus->mdio_lock);
- 
-@@ -855,8 +861,8 @@ qca8k_mdio_read(struct qca8k_priv *priv, int phy, int regnum)
- {
- 	struct mii_bus *bus = priv->bus;
- 	u16 r1, r2, page;
-+	int ret, ret1;
- 	u32 val;
--	int ret;
- 
- 	if (regnum >= QCA8K_MDIO_MASTER_MAX_REG)
- 		return -EINVAL;
-@@ -873,7 +879,9 @@ qca8k_mdio_read(struct qca8k_priv *priv, int phy, int regnum)
- 	if (ret)
- 		goto exit;
- 
--	qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, val);
-+	ret = qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, val);
-+	if (ret < 0)
-+		goto exit;
- 
- 	ret = qca8k_mdio_busy_wait(bus, QCA8K_MDIO_MASTER_CTRL,
- 				   QCA8K_MDIO_MASTER_BUSY);
-@@ -884,7 +892,9 @@ qca8k_mdio_read(struct qca8k_priv *priv, int phy, int regnum)
- 
- exit:
- 	/* even if the busy_wait timeouts try to clear the MASTER_EN */
--	qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, 0);
-+	ret1 = qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, 0);
-+	if (!ret)
-+		ret = ret1;
- 
- 	mutex_unlock(&bus->mdio_lock);
- 
-@@ -919,12 +929,7 @@ qca8k_internal_mdio_read(struct mii_bus *slave_bus, int phy, int regnum)
- 	if (ret >= 0)
- 		return ret;
- 
--	ret = qca8k_mdio_read(priv, phy, regnum);
--
--	if (ret < 0)
--		return 0xffff;
--
--	return ret;
-+	return qca8k_mdio_read(priv, phy, regnum);
- }
- 
- static int
 -- 
 2.53.0
 
