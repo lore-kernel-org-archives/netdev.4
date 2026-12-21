@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873703;
-	b=U9dueec6RaNl27rL0QKdyyz+hjai6b1sLxLqzJwD/fSwRGit+IvSlSuFjfpdA4VaT8Kh
-	 EWqN16oB2TTTTqsRfnXwrZmR32F9UhCodzT7h/c3syRmk7ibjtI6TfGX2oJrpw/3c+fBf
-	 dcVgb08aKPgFCbvJtwt8Bl2L0h2y3YvubliWu+qowOZTwNui1r+kkEbWrHe3LKL/34cu9
-	 5zvkc3VIg84xlFLMmMUaSqz8b1R/RgHOH4MYjFrdvuTkeklWNPG9uPbki/p4NsU3hk9nc
-	 2BHgQSyR5FB9NrmZAfXhatJok7EyNnKkWyVGmoddKL4iis63Iv6quOiHKTqioWP3xjw==
+	t=1797873716;
+	b=vdERAAxF39BUykdex7lAOJ73OTxEjT3dYUd3hYR9741NENt8EREdKRcmx16s1Fu/IM5N
+	 O+W7uba0kOGkaqnn9mmQFOU9cNCKW/hTca43L65BxnDwPc0wcFeI+/RbYFCjS8Xli3mRV
+	 cawh3YUa1a0I5U/8aJKiqFWhJL6DjfO9FZDF8wUmLpTH66IDL3JTKuC3dKtuiCPav6Mt8
+	 hqo9HV04k4ucPFf5IkKNH3AOXQFa4gmdinggubascNN3RR2oEDDSxT2X0vuT4bFNbJxaF
+	 iaY0wdzoSClhxMcvtTzuf2Q2W7R3wrj//6Svz3R8LFweQIwC1E/Ymltebaa6WBhBVWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873716;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7RFPRyrtUNGWeMsMlUvYaac0v2DmoeupkYR3nzp1tgg=;
-	b=dlMBrIi0GCx7UCfCMzzY21EgcngoAtHPKGEZdIjaQDaNdxPyqZAqttzFdtdbI++SGA1E
-	 ESxrx0FJgqOdnOLMF028mzGK/hd5WfrrQ7tYiU255zF2M5RqEkmSqvuLhb9F817zeMLo+
-	 tDUcxmZmgMpUboFJoxEyCuCpoIB0codEYJ+VFhdEM2p1pVcXu4ckO/6IqwCYEflysvMmJ
-	 VXRMZUZy0g6OH/9gdTVWn4WXd2+e+z/jXX0Dvw8LwFAyZPD7uEzL1ol0TLA0PTR++HRpo
-	 B18nP0NftoqgwFRyqZC9J6Az81a1oSoy/1lqV2SV8LeJu5nt9eEPy4cgvUAOc2Q/zwA==
+	bh=L2MCvxn17In4gAshoJOn6v1qKLndIS0pZtGb2lN8A2I=;
+	b=wakiG6XR5ZUcm8RkgVfXEE6dUAZTgrT3x0YENz9dLat3TfVdAzWGTUkqBO3tijk0wv83
+	 x9Ic+/6XpNTDChMGf3QlTcbXer+3rKWctLQ1YJUGxjahGZUGe50k3Y7aZbzla6cNvskkM
+	 KIxh/cOgfJVzMITLrjOneHJsYRUrD7ef8bbrKhWtQWifTkm9GbjlerDZlsBTGaCan3bjn
+	 5xWpCrOxVv+xjdcHT+ikQdWmZevz5QQeQSqSvWzQS06uNVRWQKJ9xwvhtuzJzZ/ve+oap
+	 jFTgReslBRf+JTjanJ7Qt4Tn6uhgVdYQoUhMwHs/VNtDBKQ4HCzDdmQxJ8n9oghUVTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ButLtz7D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R09Q4eQN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3449D60A92EA;
-	Mon, 21 Dec 2026 17:21:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 725D460AB5E7;
+	Mon, 21 Dec 2026 17:21:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ButLtz7D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD9B41F000E7;
-	Mon, 21 Dec 2026 17:21:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R09Q4eQN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 087641F000D9;
+	Mon, 21 Dec 2026 17:21:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873702;
-	bh=7RFPRyrtUNGWeMsMlUvYaac0v2DmoeupkYR3nzp1tgg=;
+	s=k20260515; t=1797873716;
+	bh=L2MCvxn17In4gAshoJOn6v1qKLndIS0pZtGb2lN8A2I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ButLtz7DifAHfT0Ejwqu9dmPUZHTETm4Cqtl4AA6gBCeJrXjkKKAE22JcISkLLTFg
-	 l1tqQ6z/++hXnsUyn0KURH8LqPJY5XKI8oIx+vlU9ORDyp5yoj5A3E4KY1jeBtFXZK
-	 +wop4knMpZ5V9POgCcr1kX9YVk+/mD3ej0vPei/kRCC7H956WhmGra8uSsX4jxkw42
-	 /vjdivewiEmYi7iUREAffeO4GAhse3PoK0h9DJt2b0cXunqK445DoPzMGdgu2nXpbH
-	 Sd7XTSaXckqbfyVoxoXNRqZt4pmF/ANS/nWm3KTm7opY019ucxT6jmVhzrmbqHha8x
-	 iE/DcYVWXRGPQ==
+	b=R09Q4eQNKbN5LhrrZx6UQ+Jt/GlzRHnmDSbfk7vsUrIIwKubhgrszXdy5ONBPupjw
+	 r/CW/gwcJ/Ml6Jkrc9Ae+p+L+N0wQgVmonrUHej9hBEjfdvW79gwUagf87wjXuJeE8
+	 XWehTKYn62qpQ+e+hS6ibTJt0vOTnAuVi7qx/vdrtPX/rTXjzBu0PaqrkYLxb3BK2w
+	 WYzDIbtrT/LVrg612cyfog7lIpV3D1gpjE4vTmR3xXUg5H7XIcZvXjua44ISg9mAeK
+	 fmGB1P+fOeOQoevdZr8pSc/eLFO/I0EaKLcV6RZxKBvRomJhc9wJB5uktZGgutYGiJ
+	 7mrRQeUtTbQug==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Josef Bacik <josef@toxicpanda.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
+	andrew@lunn.ch,
+	f.fainelli@gmail.com,
+	olteanv@gmail.com,
 	davem@davemloft.net,
 	edumazet@google.com,
-	pabeni@redhat.com,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: skbuff: don't BUG() on a missing head_frag in skb_zerocopy()
-Date: Mon, 21 Dec 2026 11:53:09 -0500
-Message-ID: <20261221171316.1184659-274-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: dsa: mv88e6xxx: check the port when deleting a policy rule
+Date: Mon, 21 Dec 2026 11:53:17 -0500
+Message-ID: <20261221171316.1184659-282-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,238 +74,280 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 433380f5ab8f1b6bd6f10284c77c8a8031f68f6e ]
+[ Upstream commit 242ebf4c51148d5202b9c57841082c44c4284082 ]
 
-skb_zerocopy() BUG()s if @from has no head_frag and the caller passed
-hlen == 0, meaning the caller didn't ask for the head to be copied and
-the head can't be referenced as a page either.  The check runs before
-anything is touched, and skb_zerocopy() already documents -EFAULT for
-bad skb geometry.  Return that, with a DEBUG_NET_WARN_ON_ONCE() for
-debug kernels.
+ETHTOOL_SRXCLSRLDEL removes the policy the location names out of the
+switch-wide IDR without checking which port owns it, then hands it to
+mv88e6xxx_policy_apply() along with the port the request arrived on.
+Deleting another port's rule therefore purges an ATU entry on and clears
+the policy register of the requesting port, while the owning port keeps
+its hardware policy - and, with the software object freed, no longer has
+a location that can be used to remove it.
 
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Link: https://patch.msgid.link/20261007-b4-skbuff-bug-on-v2-7-b9a5f732895b@toxicpanda.com
+Initially I thought that we're just able to delete a rule from one port
+using another port as a handle. But if the reading of the code outlined
+above is correct, this is just broken, not a "feature" someone could
+depend on.
+
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Link: https://patch.msgid.link/20260918185326.3940857-3-kuba@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should 433380f5ab8f ("net: skbuff: don't BUG() on a missing head_frag
-in skb_zerocopy()") go into v7.3.6?
-
-Yes. In v7.3.6 the `BUG_ON` this commit removes can be hit by any user
-from inside their own user namespace, through Open vSwitch, and it
-brings the kernel down. The fix is a 4-line change, the patch applies
-cleanly here, and it needs nothing else from its series. There is a
-better follow-up, but it is only in net-next so far. It should be picked
-up later through its `Fixes:` tag.
-
-## Phase 1: Commit message
-
-- **1.1 Subject:** `net: skbuff:`, verb "don't BUG()". It turns a
-  `BUG_ON` into an error return.
-- **1.2 Tags:** author Josef Bacik; SoB from Jakub Kicinski (net
-  maintainer); `Link:` to v2 7/8 of "net: skbuff: replace most BUG_ON()s
-  with error returns". There is no Reported-by, Fixes or Cc: stable.
-  Mina Almasry gave a Reviewed-by on v1; it was not carried into the
-  commit.
-- **1.3 Body:** says `skb_zerocopy()` BUG()s when `!from->head_frag &&
-  hlen == 0`, and that the check runs before anything is touched. The
-  fix returns the already documented `-EFAULT`, plus
-  `DEBUG_NET_WARN_ON_ONCE()`. The body treats the condition as a caller
-  bug and does not mention that userspace can reach it.
-- **1.4 Hidden fix?** Yes. It reads like hardening, but the review
-  thread shows the BUG is reachable from userspace (Phase 4).
-
-## Phase 2: The diff
-
-- **2.1** One file, `net/core/skbuff.c`, +4/−1, in `skb_zerocopy()`.
-- **2.2** Before: `BUG_ON()` crashes the kernel. After: return `-EFAULT`
-  early, before any state is touched. A WARN fires only with
-  `CONFIG_DEBUG_NET`; otherwise the macro compiles to
-  `BUILD_BUG_ON_INVALID`.
-- **2.3** Category: a user-reachable kernel crash (BUG/oops) becomes a
-  clean error return.
-- **2.4** Obviously correct. Both callers already handle errors:
-  - nfnetlink_queue does `goto nla_put_failure`.
-  - OVS does `goto out`, which drops the upcall and counts it in
-    `n_lost`.
-
-  For skbs with a `head_frag`, nothing changes.
-
-## Phase 3: Git history
-
-- **3.1 Blame:** the `BUG_ON` comes from af2806f8f90a (Thomas Graf,
-  2013-12, v3.14). The trigger path needs `pop_eth`, added in
-  91820da6ae85 (v4.12 era). Both are in this tree.
-- **3.2** No `Fixes:` tag to follow.
-- **3.3 Series:** this is 7/8 of Josef's BUG_ON-removal series. Sibling
-  5/8 (`skb_copy_and_csum_dev`) is already in this tree as
-  5fe6757584ab7. The other siblings are not, and this patch does not
-  need them.
-- **3.4 Author:** Josef Bacik is an established contributor, active in
-  net/bpf. It went in through the netdev maintainers.
-- **3.5 Dependencies:** none. `DEBUG_NET_WARN_ON_ONCE` already exists
-  (`include/net/net_debug.h`) and is used 15 times in `skbuff.c` here.
-
-## Phase 4: Mailing list
-
-- **4.1** `b4 dig -a` finds v1 (2026-10-06, as 8/9) and v2 (2026-10-07,
-  as 7/8). The applied version is v2, whose change was WARN_ON_ONCE →
-  DEBUG_NET_WARN_ON_ONCE so that `panic_on_warn` systems don't panic.
-- **Key finding:** the Sashiko AI review of both v1 and v2 traced a
-  userspace-reachable path to the old BUG():
-  1. `OVS_PACKET_CMD_EXECUTE` only needs `GENL_UNS_ADMIN_PERM`, i.e.
-     CAP_NET_ADMIN in a user namespace.
-  2. It allocates the packet with `__dev_alloc_skb(..., GFP_KERNEL)`, so
-     the head is kmalloc'd and `head_frag` is 0.
-  3. A 14-byte Ethernet frame with action `POP_ETH` leaves the skb with
-     `len == 0`.
-  4. A following `USERSPACE` action reaches `queue_userspace_packet()`,
-     which calls `skb_zerocopy(user_skb, skb, 0, 0)` and hits the BUG().
-- **Author confirmation:** Josef's follow-up "net: skbuff: let
-  skb_zerocopy() copy a short skb without head_frag" (`Fixes:
-  433380f5ab8f`) states: "That used to BUG(), and now the upcall fails …
-  with the openvswitch module loaded any user can do this from their own
-  namespace."
-- **4.2 Reviewers:** Willem de Bruijn, Fernando Fernandez Mancera and
-  Mina Almasry reviewed the series. No NAKs.
-- **4.3** No external bug report. The bug was found by AI review, and
-  the author confirmed it.
-- **4.4 Follow-up:** 86cc1a8a942b1 moves the check below the small-
-  payload path, so a zero-length copy returns 0 instead of `-EFAULT`. It
-  is in net-next (applied 2026-11-11), not in mainline as of
-  origin/master 2026-11-29, so stable cannot take it yet. It builds on
-  this commit.
-- **4.5 Stable list:** a lore search turned up no stable discussion of
-  this patch.
-
-## Phase 5: Code semantics
-
-- **5.1** Function changed: `skb_zerocopy()`.
-- **5.2 Callers:**
-  - `nfqnl_build_packet_message()` cannot trigger it: it calls only when
-    `data_len != 0`, so `hlen > 0` for `!head_frag` skbs.
-  - `queue_userspace_packet()` (OVS) can trigger it.
-- **5.3** I checked every step of the path above in this tree:
-  - `__netdev_alloc_skb` with `__GFP_DIRECT_RECLAIM` or a small length
-    goes to `__alloc_skb`, so no head_frag.
-  - For an unknown ethertype, `key_extract()` resets the network header
-    at offset 14.
-  - `skb_eth_pop()` passes its checks and pulls to len 0.
-  - The POP_ETH validation only requires Ethernet with no VLAN.
-  - `output_userspace` → `ovs_dp_upcall` (portid comes from the action,
-    so it is nonzero).
-  - In `queue_userspace_packet`, `skb_len = 0`. `hlen = 0` on both the
-    aligned and unaligned branches, because `skb_zerocopy_headlen()`
-    returns `from->len`, which is 0.
-- **5.4** Reachable from an unprivileged user namespace whenever the
-  openvswitch module is available.
-- **5.5** Part of the systematic BUG_ON cleanup in this file.
-
-## Phase 6: This tree
-
-- **6.1** `git describe` = v7.3.6. The `BUG_ON` is at
-  `net/core/skbuff.c:3892`.
-- **6.2** `git apply --check` succeeds (hunk offset −28).
-- **6.3** No other fix for this is present. 1a9c180cd8435 (shared-frag
-  marker in `skb_zerocopy`) is present and does not conflict.
-
-## Phase 7: Subsystem
-
-- **7.1** net/core, which is core networking. Only OVS users are
-  exposed, but any user namespace can be.
-- **7.2** Very active area; there are many recent skbuff hardening and
-  fix commits.
-
-## Phase 8: Impact
-
-- **8.1 Who:** systems with openvswitch loaded (common on virtualization
-  and cloud hosts) and unprivileged user namespaces enabled.
-- **8.2 Trigger:** one crafted netlink request from a user namespace.
-  Deterministic, not a race.
-- **8.3 Severity:** CRITICAL. The kernel hits BUG() and oopses, so a
-  local user can crash the machine.
-- **8.4 Benefit vs risk:** high benefit and very low risk. The only
-  behavioural change is on the input that crashes today. That input now
-  returns `-EFAULT`; once the follow-up lands it will return 0.
-
-## Phase 9: Decision
-
-- **For:**
-  - A kernel crash that unprivileged users can reach, with the
-    reachability confirmed by the author.
-  - A 4-line, self-contained change that applies cleanly.
-  - Reviewed upstream; a sibling patch from the same series is already
-    in this tree.
-- **Against:** none of substance. A zero-length OVS upcall without a
-  head_frag still fails with `-EFAULT` until the net-next follow-up
-  reaches mainline.
-- **Stable rules:**
-
-| Rule | Result |
-|---|---|
-| 1. Obviously correct and tested | PASS |
-| 2. Fixes a real bug | PASS |
-| 3. Important (crash/DoS) | PASS |
-| 4. Small and contained (+4/−1) | PASS |
-| 5. No new features or APIs | PASS |
-| 6. Applies to this tree | PASS |
-
-- **Exception category:** none needed.
-- **Later action:** when 86cc1a8a942b1 reaches mainline, its `Fixes:
-  433380f5ab8f` tag should bring it in after this commit.
+I recommend backporting `242ebf4c5114` to the checked-out **Linux
+v7.3.6** tree. A delete request on the wrong switch port can discard the
+owning port’s only software handle for a hardware drop rule. Matching
+traffic can then continue to be dropped even though ethtool no longer
+lists the rule. The patch applies cleanly, the patched driver object
+builds, and all three ownership cases passed an isolated test.
 
 ## Verification
 
-- [Phase 1] `git show 433380f5ab8f1`: tags as listed; it is in v7.4-rc1.
-- [Phase 2] Diff: one hunk in `skb_zerocopy()`, BUG_ON replaced by WARN
-  plus `-EFAULT`.
-- [Phase 3] `git blame`: the BUG_ON is from af2806f8f90a (2013).
-  `pop_eth` comes from 91820da6ae85.
-- [Phase 3] Sibling 5fe6757584ab7 is in v7.3..HEAD. Siblings 1–4, 6 and
-  8 are absent and not needed.
-- [Phase 4] `b4 dig -a`: v1 and v2 found. `b4 mbox` of both threads:
-  Sashiko traced the OVS path in each version; Mina gave a Reviewed-by
-  on v1; no NAKs.
-- [Phase 4] `lei` search: Josef's follow-up with `Fixes: 433380f5ab8f`
-  confirms the old behaviour was a user-triggerable BUG(). It is in
-  sasha-next/net-next as 86cc1a8a942b1, not in origin/master or linux-
-  next/master.
-- [Phase 5] Read `ovs_packet_cmd_execute`, `__netdev_alloc_skb`,
-  `key_extract`, `skb_eth_pop`, POP_ETH validation, `ovs_dp_upcall` and
-  `queue_userspace_packet` in this tree. The path is valid.
-- [Phase 5] nfnetlink_queue is guarded by `if (data_len)`.
-- [Phase 6] `git describe` = v7.3.6; `git apply --check` succeeds;
-  `DEBUG_NET_WARN_ON_ONCE` is in `include/net/net_debug.h`.
-- UNVERIFIED: I did not run the OVS reproducer or build the patched
-  file. The crash path is confirmed by reading the code and by the
-  author's statement.
+### Phase 1 — Commit message
+
+- **1.1 Record:** `git show` identified the subsystem as `net: dsa:
+  mv88e6xxx` and the action as **check**. The stated intent is to verify
+  port ownership before deleting a policy rule.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Jakub
+  Kicinski <kuba@kernel.org>`, `Link:
+  https://patch.msgid.link/20260918185326.3940857-3-kuba@kernel.org`,
+  and `Signed-off-by: Paolo Abeni <pabeni@redhat.com>`. There is no
+  reporter, tester, reviewer, acknowledgment, `Fixes`, or stable
+  trailer. [Original submission](https://patch.msgid.link/20260918185326
+  .3940857-3-kuba@kernel.org)
+- **1.3 Record:** The author describes a switch-wide rule lookup
+  followed by hardware cleanup on the *requesting* port. The owning port
+  loses the rule location while its hardware policy can persist. The
+  message gives no affected version, crash trace, or field report.
+- **1.4 Record:** This is an explicit correctness fix. The deletion path
+  changes which requests can remove a live configuration object.
+
+### Phase 2 — Diff and hardware behavior
+
+- **2.1 Record:** `git show --numstat -p` found one hunk in
+  `mv88e6xxx_set_rxnfc()`, **3 insertions and 2 deletions** in one file.
+  [Local delete handler](/home/sasha/linux-
+  cve/drivers/net/dsa/mv88e6xxx/chip.c:2490)
+- **2.2 Record:** The old handler calls `idr_remove()` before examining
+  the rule. The patched handler first calls `idr_find()`. A missing or
+  foreign rule returns `-ENOENT` before mutation. An owned rule proceeds
+  through removal, hardware update, and free.
+- **2.3 Record:** This is a port-ownership error. Insertion records
+  `policy->port`, but deletion passes the requesting port to
+  `mv88e6xxx_policy_apply()`. The hardware consequence is conditional:
+  the ATU helper clears that port’s bit and purges the entry only if no
+  bits remain. The policy helper resets that port’s mapping only if no
+  other rule there needs it. That explains how the owner’s drop policy
+  can survive the loss of its software handle. [ATU
+  update](/home/sasha/linux-cve/drivers/net/dsa/mv88e6xxx/chip.c:2267) ·
+  [Policy application](/home/sasha/linux-
+  cve/drivers/net/dsa/mv88e6xxx/chip.c:2304) · [Ownership
+  assignment](/home/sasha/linux-
+  cve/drivers/net/dsa/mv88e6xxx/chip.c:2422)
+- **2.4 Record:** Lookup, ownership check, and removal all run under the
+  existing chip register mutex. The patch adds no lock ordering or
+  allocation. One pre-existing limitation remains relevant: an owned
+  deletion can still lose its software handle if the hardware update
+  fails. [Register mutex](/home/sasha/linux-
+  cve/drivers/net/dsa/mv88e6xxx/chip.h:877)
+
+### Phase 3 — Git history and prerequisites
+
+- **3.1 Record:** `git blame -L 2498,2518 HEAD` traced the delete
+  sequence to Vivien Didelot’s `da7dc8755304`, “net: dsa: mv88e6xxx: add
+  RXNFC support.” Ancestry checks placed it outside `v5.3`, inside
+  `v5.4-rc1`, and in local `HEAD`. Its first mainline release was v5.4.
+- **3.2 Record:** There is no `Fixes` trailer to follow. Independently,
+  `git show da7dc8755304` confirmed that this commit introduced ethtool
+  configuration of per-port Layer 2 drop policies.
+- **3.3 Record:** Path-limited history identified `b1fffc273112e`, which
+  bounds the rule-list dump, and `e3624f5eeac4`, which checks ownership
+  during single-rule readback. Inspection of both diffs confirmed that
+  they change the getter. The candidate changes the setter.
+- **3.4 Record:** The author-filtered DSA log showed that Jakub Kicinski
+  also wrote both related changes. `MAINTAINERS` lists Jakub and Paolo
+  Abeni as general networking maintainers and Andrew Lunn as the Marvell
+  driver maintainer. [Networking maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:19014) · [Driver maintainer](/home/sasha/linux-
+  cve/MAINTAINERS:15748)
+- **3.5 Record:** The local tree already has the IDR, stored owner,
+  lookup helper, and mutex. The readback companion is outside local
+  `HEAD`. Applying and compiling the deletion patch alone confirmed its
+  independence.
+
+### Phase 4 — Mailing list and external review
+
+- **4.1 Record:** `b4 dig` matched the exact patch ID. Separate `-a`,
+  `-w`, and `-m` runs recovered the revision, recipients, and six-
+  message thread after `b4` rejected combining those options. It found
+  one revision, **v1, patch 2/2**. The cover letter says the series was
+  build-tested only and characterizes the outcome as unlikely
+  misconfiguration. Automated review suggested a `Fixes` trailer for
+  stable tracking and raised the existing hardware-error issue. The
+  thread contains no human NAK or explicit human stable nomination.
+  [Cover letter](https://lore.kernel.org/netdev/20260918185326.3940857-
+  1-kuba@kernel.org/) · [Review of the deletion patch](https://lore.kern
+  el.org/netdev/179001694385.2160803.5943748264874534397@kernel.org/)
+- **4.2 Record:** `b4 dig -w` confirmed that netdev, Andrew Lunn,
+  Vladimir Oltean, Florian Fainelli, Vivien Didelot, and networking
+  maintainers received the patch. The thread records Paolo applying the
+  series to `net-next`. It contains no independent hardware-test
+  endorsement. [Maintainer application notice](https://lore.kernel.org/n
+  etdev/179007720874.3575540.14084472427997041384.git-patchwork-
+  notify@kernel.org/)
+- **4.3 Record:** The commit link leads to the patch submission. The
+  cover letter attributes discovery to Sashiko’s review of the earlier
+  dump fix. The archive search returned the submission thread without an
+  independent user report. Field incidence and the number of affected
+  users are unverified.
+- **4.4 Record:** The cover letter and both diffs identify patch 1 as
+  single-rule readback and patch 2 as deletion. Only patch 2 is required
+  to correct deletion. [Readback companion](https://lore.kernel.org/netd
+  ev/20260918185326.3940857-2-kuba@kernel.org/)
+- **4.5 Record:** Direct web fetches failed, and the stable archive
+  returned HTTP 403/404 through the attempted interfaces. A working
+  cross-list subject search returned only the netdev thread. A separate
+  stable-list discussion therefore remains **unverified** and carries no
+  weight in the verdict.
+
+### Phase 5 — Call paths and reachability
+
+- **5.1 Record:** The diff modifies only `mv88e6xxx_set_rxnfc()`. No
+  semcode tool was available, so I traced the definitions and operation
+  tables in the checkout.
+- **5.2 Record:** The Marvell switch operations register that setter.
+  `dsa_user_set_rxnfc()` obtains the DSA port from the selected
+  netdevice and passes `dp->index` to it. This is an ethtool
+  configuration path. [DSA caller](/home/sasha/linux-
+  cve/net/dsa/user.c:1765) · [Marvell operation
+  table](/home/sasha/linux-cve/drivers/net/dsa/mv88e6xxx/chip.c:7278)
+- **5.3 Record:** On deletion, the setter updates the IDR, calls
+  `mv88e6xxx_policy_apply()`, and frees the object. The hardware callees
+  use the supplied port for the ATU update and for the selected policy-
+  register field. [Port register implementations](/home/sasha/linux-
+  cve/drivers/net/dsa/mv88e6xxx/port.c:1673)
+- **5.4 Record:** The socket ethtool ioctl reaches
+  `ethtool_set_rxnfc()`, the DSA callback, and then the Marvell setter.
+  Deletion requires `CAP_NET_ADMIN` in the user namespace governing the
+  network namespace. [Capability check](/home/sasha/linux-
+  cve/net/ethtool/ioctl.c:3334) · [Delete dispatch](/home/sasha/linux-
+  cve/net/ethtool/ioctl.c:3466)
+- **5.5 Record:** Local count and list operations already filter on
+  `policy->port`. Local single-rule readback has the analogous omission
+  addressed by patch 1. These sibling operations establish that ethtool
+  presents the rules per port. [Local getter](/home/sasha/linux-
+  cve/drivers/net/dsa/mv88e6xxx/chip.c:2435)
+
+### Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, the Makefile
+  reports `7.3.6`, and `HEAD` is `1a0388846138`. Its delete handler
+  still contains the unconditional `idr_remove()`. [Local
+  source](/home/sasha/linux-cve/drivers/net/dsa/mv88e6xxx/chip.c:2504)
+- **6.2 Record:** `git apply --check --verbose` passed. I applied the
+  upstream diff to a temporary copy of the local file and built
+  `drivers/net/dsa/mv88e6xxx/chip.o` with DSA and the Marvell driver
+  enabled. `nm` confirmed that the object contains the setter. The
+  checkout’s own `.config` disables DSA, so the build used a separate
+  configuration. The checked-out driver file still matches `HEAD`.
+- **6.3 Record:** The path-limited local history and current source show
+  no equivalent delete guard. The related dump-bound fix is present and
+  leaves deletion untouched. A subsequent upstream source check also
+  found the candidate’s guard intact.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **PERIPHERAL, driver-specific.** The affected code
+  configures receive filtering on Marvell 88E6xxx DSA switches with a
+  `port_set_policy` operation. [Driver configuration](/home/sasha/linux-
+  cve/drivers/net/dsa/mv88e6xxx/Kconfig:2) · [Hardware support
+  check](/home/sasha/linux-cve/drivers/net/dsa/mv88e6xxx/chip.c:2316)
+- **7.2 Record:** The 20-entry driver-directory log shows active
+  maintenance, including statistics, PTP, PCS, and rule-dump fixes. Line
+  blame establishes that this particular delete sequence dates to 2019.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** Exposure is limited to users configuring hardware-
+  offloaded source- or destination-MAC discard rules on supported
+  switches. The insertion code verifies those supported rule types.
+  [Rule insertion](/home/sasha/linux-
+  cve/drivers/net/dsa/mv88e6xxx/chip.c:2353)
+- **8.2 Record:** The trigger is a privileged delete whose location
+  belongs to another port on the same switch. No race is required. The
+  author considers it unlikely, and the available evidence provides no
+  frequency estimate.
+- **8.3 Record:** **MEDIUM severity.** The concrete failure is loss of
+  configuration control: a hardware rule can continue dropping matching
+  traffic after its software location disappears. The evidence
+  establishes neither a kernel crash nor unprivileged deletion.
+- **8.4 Record:** **Moderate benefit, low regression risk.** An isolated
+  compiled test exercised the patched setter with mocked IDR and
+  hardware operations. Missing and foreign locations both returned
+  `-ENOENT` with no removal, hardware call, or free. An owned location
+  performed one removal, one hardware call, and one free. Physical-
+  switch behavior was not tested.
+
+### Phase 9 — Stable decision
+
+- **9.1 Record:** The case for backporting is the verified loss of a
+  hardware rule’s management handle, the existing per-port ownership
+  convention, clean application, successful build, and passing ownership
+  tests. The limiting evidence is the privileged and reportedly uncommon
+  trigger, absence of a field report or hardware test, and separate pre-
+  existing hardware-error path.
+- **9.2 Record:** Against the requested checklist and the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:7):
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Existing mutex covers the
+  guard. Patched object built and three isolated ownership cases passed.
+  |
+  | Fixes a real user-visible bug | PASS | A foreign delete removes the
+  owner’s software handle while its hardware rule can persist. |
+  | Important issue | PASS | Losing control of an active traffic-discard
+  rule is a material configuration failure. |
+  | Small and contained | PASS | One hunk, one function, three lines
+  added and two removed. |
+  | No new feature or API | PASS | Uses the existing owner field, IDR
+  API, and `-ENOENT` result. |
+  | Applies to the local tree | PASS | Clean application and compilation
+  on v7.3.6 without the companion patch. |
+
+- **9.3 Record:** No exception category is needed. This is an ordinary
+  driver correctness fix.
+- **9.4 Record:** The ownership check prevents a privileged
+  configuration mistake from orphaning an active drop rule, at a
+  verified low cost to the local tree.
 
 **YES**
 
- net/core/skbuff.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/net/dsa/mv88e6xxx/chip.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index aed6e71388ba8..27639af8f4d26 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -3919,7 +3919,10 @@ skb_zerocopy(struct sk_buff *to, struct sk_buff *from, int len, int hlen)
- 	struct page *page;
- 	unsigned int offset;
- 
--	BUG_ON(!from->head_frag && !hlen);
-+	if (unlikely(!from->head_frag && !hlen)) {
-+		DEBUG_NET_WARN_ON_ONCE(1);
-+		return -EFAULT;
-+	}
- 
- 	/* dont bother with small payloads */
- 	if (len <= skb_tailroom(to))
+diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
+index ee25a4695bc18..a067f9b34c051 100644
+--- a/drivers/net/dsa/mv88e6xxx/chip.c
++++ b/drivers/net/dsa/mv88e6xxx/chip.c
+@@ -2503,8 +2503,9 @@ static int mv88e6xxx_set_rxnfc(struct dsa_switch *ds, int port,
+ 		break;
+ 	case ETHTOOL_SRXCLSRLDEL:
+ 		err = -ENOENT;
+-		policy = idr_remove(&chip->policies, fs->location);
+-		if (policy) {
++		policy = idr_find(&chip->policies, fs->location);
++		if (policy && policy->port == port) {
++			idr_remove(&chip->policies, fs->location);
+ 			policy->action = MV88E6XXX_POLICY_ACTION_NORMAL;
+ 			err = mv88e6xxx_policy_apply(chip, port, policy);
+ 			devm_kfree(chip->dev, policy);
 -- 
 2.53.0
 
