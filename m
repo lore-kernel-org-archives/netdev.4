@@ -1,58 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797859262;
-	b=z3B9r7s2UWqucs+XmeEZ0YIrQDOdedpP6uwqzxiFwDNEnr8TFETt3SaxuZukTCgS4pOx
-	 fLYNLi5Seu5oYYe7x0HYC7xVZoobT0xE1cEAQ5iwFUUsEWsUQGWIwtgEK4LWCytfiHQyB
-	 a1dWc+n4ha57F4VH83iDSRdLYYj7J4xlz9atoIPNtLcWd/DgVVPjpMAlxxZFgSYI7ZL4w
-	 mADdcJq/SHngrh/EtponLRkdXVrb5pWSCnq2HegCsJvjt2oFD+H0Gw9xloHXYJN5YYa0v
-	 kGQOCQ3pnSEBIJBEwtO/xrNncS4BYNxSgUuBZT94xznrlISyGP1GDf8e9tI+on1IkKg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859262;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Broig7l8bmLKDEvFCr2mWRHeHsF9n9hAPrwJ9dscoA0=;
-	b=0rMgUOXmXlyJHK4ByVvObrC3NCk44rxI9JZ8KUvMMM83tMDgluBDvxrRFqRpQl4FzIva
-	 0nHf7KnfAmxH+MJpXyPjQAPjGGEyR1S6XS1Qcf5q4HviQABGfVXhnYdwefAVlK2VNSBzu
-	 tZr7SnfXLjAt0rrjELrQtfiS4J95XVZzo5dbjxcOUU5uP8lCpteAO7nB4jEzGbEvyAoNg
-	 oz8nt/YhT/XSrmT8fmG0vX0/cGV9wFZhayTW1pvdlVd5W70U7bMw5VrJDWtxYiqsIIycH
-	 4mL4hLQScXbu6l5ebbA+p6ewdzQaWAs+mTQh4yC9BdQM2hEaw3fJQZKRTQEVp6YuSkQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGVZe579;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797859425;
+	b=wwo480bWZ7qlj5VUZrLWBzmEEwjU8vZzL3+GZQmWENzO2wJK1FlL5YOadU4j1i3aQeHE
+	 eYlhjPjM8FvwD8Pb4KqdJysniHlQZ0i1cXhVybejcRPY4u1hAmudCyu8101ItYpCli5Rx
+	 I1Doo9B+WhWbz9jWdr5n7j4Nqawfy/chk/MWnYCrdLRZgOOgj81yfp+8/L995sbkNwYC/
+	 yZdyjjYNYVbmhw5FQw5lsWZRjTIBtcvn4ct/ciwRJdygLTjUxO4oMANbTZ3k2OwB0kC9B
+	 YEFGAAf3ank9B9x3JZnD8VLXolK+QEIqrLNY908nBJ62d3MkDa4QzCc2NqKdv/W5VVQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859425;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
+	 Received:In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=T6JCJ3zWNEsvz62cZdaVRe1cIr+3Hihpy3+kYTeoM7U=;
+	b=XeSDboPSzYfc+F/iUF+X56YQCNSnPnrnbQ6mJco8dFjQ/vs7j68q2q8q5fI0sstfJ5Ey
+	 +tKwH+xPhjimzUCe4GZ3LkqxoNJA+aZIdtHrEIoVCYYGN4iNKpTbbS0hYlynUrKRSbgZT
+	 t0gaycRaXGln6GKQYKn5/mtbQbhnCO6OjQm+75AROF6sanFHGgwp/kIbjns5764zRfSUC
+	 WlFcN8OgcsP7GHjnkvsrK1Dp1ph9AuEnohFLa4pgmRYcD1U3uevc1nc2pbLGKg8071A/a
+	 9lkDLQW2qMJaE0/BJY/LdtEf3+AYL60WDIzoF0AmdSG6AzYGHGw+RUKOmBzKcyCcaFw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=certik.com;
+	spf=pass smtp.mailfrom=certik.com;
+	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=J8qEA97Y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9775606A31A;
-	Mon, 21 Dec 2026 13:21:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67172606A31A
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 13:23:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67172606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGVZe579
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 971871F000DB;
-	Mon, 21 Dec 2026 13:21:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797859261;
-	bh=Broig7l8bmLKDEvFCr2mWRHeHsF9n9hAPrwJ9dscoA0=;
-	h=From:To:Cc:Subject:Date;
-	b=OGVZe579hZUHEEvrLgxdLelZePr/N9SiV+k1mDoa30oU02GQuHTSZOfJ2QxckWx7Q
-	 ikCewQB0oaCiOV6X/LLncXlk6XybBWdKlbwQpzgh7baR5bWL5GvnTeLPJbIA/CskrT
-	 pOPDnL+rjXkzVIUc8BJbkArRyYSf0LQH+agityXzSbn1sBZPSLWH9JhsRKHA6WikgO
-	 HW6AaRJyVfSfKPm8J4WDzBdlYNeHniPPIpsqbNl3kE9hv+9LacfuqPSNPvKvGdkXwf
-	 Z4JCWhnX7tNM3EHZpog9lSIsPMayELvndikq46GL3H15/vdYclc0opszoq6c14pikS
-	 q58/eGZJ3EwIg==
-From: Sasha Levin <sashal@kernel.org>
-To: David Heidelberg <david@ixit.cz>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	oe-linux-nfc@lists.linux.dev,
-	netdev@vger.kernel.org
-Subject: [PATCH net v2] nfc: hci: report driver failures to the NFC core from a work item
-Date: Mon, 21 Dec 2026 08:20:59 -0500
-Message-ID: <20261221132059.1885946-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=J8qEA97Y
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-680b930cf8aso3988241d50.1
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 05:23:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797859424; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SB8dD0EM0Az215Stgejqv4Vd59uluyR6s7LF5umUNG79sj0P68NDm5gBmuZ2tZQ+wu
+         dtmRnDs3kUoo+4qzF6fK8aD5gbGm6Y2/i+nb7tZpZYxd9fXG/bWg55WDa6S5Ht0JVzfT
+         eTDOKqSwk1/ctX3H3sLb6jEJzNiaQNvwL7msMWvDZjBaBD2vNj5iUOD9ER13ipCLetoo
+         7dxrdmylUVL0d5opmblo7jrUcH9QWgKKHfs5noQOUyLATwPxLHT19vvKPXlAJ9JoD38I
+         RKy1TmsscKf0Y8nmxyXSdPMkjFv/I2jnN2bUv3BRlY3icRTuZVqzroTXH9DX4q0yRvyc
+         zKLg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=T6JCJ3zWNEsvz62cZdaVRe1cIr+3Hihpy3+kYTeoM7U=;
+        fh=TaK/RukwMXDlM+q23TThwf8QplK4giiSmenxnNcd81g=;
+        b=QBTwX+mWnUXwGhhMiLqlJZCR4BYuKspiu8Peh/Vr5o/8kPSCE83D+iVXE2r4RTIBKx
+         ZZYjM2bOmVzGnM1gkYrk9WxgOn+wL8ZuglIfHvIud/E3CJ/9u02mSfJ1xTkh1X2DMnwW
+         R8BRZNScPpUTYeGfZpOAIyXWAiKufJbPEfJBUcHyGxviWSVoEkyr4dQoGXGlmcbxWWL4
+         hv5dc/xna5yasFO8oQsr9SB6svYAODo/23fPWUILB0/e7dD/Rl95gyn2kwuSm5XezliT
+         tU9w6JfG0Qteq6Z0mhbXMvNbk6pSQobZ1pWH6SZKkwsWq5P9KwDt6n1CupS8KUAA1l9Y
+         VR9g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=certik.com; s=google; t=1797859424; x=1798464224; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=T6JCJ3zWNEsvz62cZdaVRe1cIr+3Hihpy3+kYTeoM7U=;
+        b=J8qEA97Y4yQpu2xMVsYShfvXNYrRhM5hg+9o7k12ODZlMETwObji0+tqB4+GLaS6Yo
+         l60LELfTgygH2jyaR5uC/qFE2pKRqz7HvOtOtktaYVISSM/RlCPVPM7B78rIAivWO0HN
+         DmkgWa0gAM135/8KLJuJpHgLfzm2nZCeHkdwA=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797859424; x=1798464224;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=T6JCJ3zWNEsvz62cZdaVRe1cIr+3Hihpy3+kYTeoM7U=;
+        b=LwBcMsyFG4n07I0X/90yr11Xxr13iCBsW3/fGVtJ5MQEgKUAxs0u3xtX+VDDf12FS0
+         exQbtjL0HWSLT8aSc5hvjbMaWmcD4fT4TwEQGWET9VBTr8UgF97oVqqKpBw3XFFVrLyR
+         GhuRsq7d7jG8bk1xPC7ZouFR1qKZU6t5w3OXlXmFaoq4E1+tFEDxuESx0x7JRzyK8mS5
+         vpjGTnxnP0rstpVsPAGLyc/oWWvx1uQWg2H2UWAOxBSD4m1mhFNuslEY1CwfkslRA3ef
+         B74BWavNb+/t6OWFhlWfWZoc0VFVByqb/PW1TS1gstFTLvaYf764BcSans4Pt7b95P9Q
+         F5/Q==
+X-Gm-Message-State: AB4q+uEmG4RK++cqALr83HSZluXvDK0fT4+DZi6yK4zmuD7lDpvvo7gZ
+	XsJVSQX1S4Mqo3qfTqaptACBzGvkI2rJlt31AROArGuc9JfGm967yOjJ2iYhyMohg/Z8lLoLty4
+	OfVf6icHKxuuDPsNEFWftOb36MtguoBqjzPDMqkL5fqTcfYZrVg8uj/Q=
+X-Gm-Gg: AZFdTZdaFpp4hEOTf+BaWP3b5uzbcjIESuHRHDKp4QWacH4OK2VgYvRNFIht4WX/9qt
+	T+7E8js9ddyd1tSnyqks4E/fgblt6E3w2Af7VzjMhY4OLcL0fDA9a0p4iAKIFLk6uB0OvcMT31o
+	eUjh0xSMFpmEL7jxaDICP4QHlO8MMv3AenDAXvyUmrZ2E24F3TEQ+8c5T7pY/qeBvrvQ19ftgaB
+	F+bkm6XWNNAfgmc1hU7ryU1uC0vUbT6NCqOqC8dYzYlfVCfRU4oSXidKhFitk9sd8A7HaIjGQyO
+	FnELrDoCZnnKrt6uo3m5epj50A8mkS1tlkJOXDAhSgVCHbVZTG82xU0BQrYyFu289DqWeVrAOI3
+	aUxvl6/Lsc/IspPaigNNQci/FlE3f9m/V36jRpNcyFz7xbv7BGZpcE86qr9evMEbvlaoJSY6rO2
+	vSZVLSKEaPDmH7VlkM3Ut/RqL4EVEL+vDVPpoqyTELZzpghQe5OKddLFH6/2YakgBNyCsZYPSv5
+	PSIqDrvsZcGNxB81AarpphlJvbhEQ5ETW4v9T4Ok48KFyyblj02opDPug==
+X-Received: by 2002:a05:690e:1202:b0:680:abe4:d19f with SMTP id
+ 956f58d0204a3-681d9ef150fmr2827397d50.58.1797859424534; Mon, 21 Dec 2026
+ 05:23:44 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 21 Dec 2026 08:23:44 -0500
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 21 Dec 2026 05:23:35 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,172 +105,52 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 21 Dec 2026 13:23:20 +0000
+In-Reply-To: <179783885424.3147.15840269577965051128@kernel.org>
+References: <20261217-gro-tc-meta-v3-1-de274b6c1a26@certik.com> <179783885424.3147.15840269577965051128@kernel.org>
+From: Dickson Wu <dickson.wu@certik.com>
+Date: Mon, 21 Dec 2026 08:23:44 -0500
+X-Gm-Features: Aa3M54p9Ko7-SxKy33RYDs1fqs4lL-8j_x_s6DvaNC6o709h44Y3WwH2RZ9Y8Ik
+Message-ID: <CAFaZ9eoBvhbhp0ojS78iOWVgri8dtRsq+JJeEVKKe_sbSkVtag@mail.gmail.com>
+Subject: Re: [PATCH net v3] net: gro: preserve TC CT and MRU metadata
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+	jhs@mojatatu.com, jiri@resnulli.us
+Content-Type: text/plain; charset="UTF-8"
 
-nfc_hci_failure() calls nfc_driver_failure(), which takes the nfc device
-lock, with msg_tx_mutex held, and on SHDLC links also with the SHDLC
-state_mutex held. The NFC core holds the device lock across its
-operations, and those take these mutexes, so a failure reported by the
-chip or its link while the device is in use can hang the device for good.
+On Mon, 21 Dec 2026 07:40:54 +0000, Sashiko AI review wrote:
+> - [High] The MRU half of the fix is incomplete.
+> - [Medium] The commit message and Fixes tag understate the scope.
 
-Report the failure from a work item that holds no HCI or LLC lock.
-nfc_start_poll() now numbers polls, the failure records the current
-number when it is queued, and nfc_driver_failure() ends the poll only if
-no poll has been started since then. It also sends the TARGETS_FOUND
-event, which clears the poll's netlink owner, before it releases the
-device lock, so that a poll started right after keeps its owner.
+Thanks, these are right. GRO isn't the only writer of those cb bytes.
+On big-endian, TCP's tx.first_tx_mstamp and xfrm's SPI cb can leave a
+nonzero mru for a root qdisc mirred redirect, and tc_run() is the only
+reset. The tc_ct_valid bit in v3 doesn't hold up either: later cb
+writers can forge it, netns crossings keep it, and sch_frag fragments
+lose it.
 
-Found with slockdep, a static lock-order checker, and confirmed by
-reading the code; lockdep cannot see it because device locks are not
-validated. It was not reproduced at runtime. The fix was only build
-tested, not on hardware or with selftests.
+I see two ways forward and would like a steer before posting v4:
 
-Fixes: 9eb334ac1709 ("NFC: nfc_driver_failure() implementation")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-Changes since v1:
-- nfc_start_poll() numbers polls, and the deferred failure ends the poll
-  only if no poll has been started since the failure was queued.
-- The failure's TARGETS_FOUND event, which clears the netlink poll
-  owner, is sent before the device lock is released, so a poll started
-  right after keeps its owner.
-- nfc_driver_failure() takes the poll number instead of the unused err
-  and is no longer inline.
-- Shorter commit message, with how the bug was found and tested.
+1) Keep this patch to the GRO overlap from b2a38f6df9da and drop
+   tc_ct_valid. Send the NAT result inheritance fix on its own with
+   Fixes: 6f022c2ddbce. The other cb writers stay a known gap.
 
-v1: https://lore.kernel.org/all/20261216155355.896552-1-sashal@kernel.org/
+2) Move the TC mru, CT status, NAT results and zone out of skb->cb
+   into sk_buff fields after the headers group, under
+   CONFIG_NET_ACT_CT. With my x86_64 and i386 configs, sizeof(struct
+   sk_buff) and the headers group stay the same and tail moves by 4
+   bytes. Configs without NETWORK_SECMARK would grow by 8 bytes. The
+   fields then have to be cleared wherever conntrack is detached or
+   the packet changes identity, which touches xfrm, seg6, ipvs,
+   openvswitch, bridge and a few tunnel drivers.
 
- include/net/nfc/hci.h |  3 +++
- include/net/nfc/nfc.h |  3 ++-
- net/nfc/core.c        | 17 +++++++++++++++--
- net/nfc/hci/core.c    | 23 +++++++++++++++++------
- 4 files changed, 37 insertions(+), 9 deletions(-)
+I have 2 running in a KVM guest with the flower and RED tdc cases
+passing, but it's a much wider series than 1. Jamal, Jakub, which
+would you prefer?
 
-diff --git a/include/net/nfc/hci.h b/include/net/nfc/hci.h
-index 86ed63e5d5334..e05e4461a9047 100644
---- a/include/net/nfc/hci.h
-+++ b/include/net/nfc/hci.h
-@@ -118,6 +118,9 @@ struct nfc_hci_dev {
- 
- 	struct sk_buff_head msg_rx_queue;
- 
-+	struct work_struct failure_work;
-+	u32 failure_poll_gen;
-+
- 	const struct nfc_hci_ops *ops;
- 
- 	struct nfc_llc *llc;
-diff --git a/include/net/nfc/nfc.h b/include/net/nfc/nfc.h
-index bcafab5c53e51..09f14267db0e9 100644
---- a/include/net/nfc/nfc.h
-+++ b/include/net/nfc/nfc.h
-@@ -175,6 +175,7 @@ struct nfc_dev {
- 	bool fw_download_in_progress;
- 	u8 rf_mode;
- 	bool polling;
-+	u32 poll_gen;
- 	struct nfc_target *active_target;
- 	bool dep_link_up;
- 	struct nfc_genl_data genl_data;
-@@ -291,7 +292,7 @@ int nfc_tm_activated(struct nfc_dev *dev, u32 protocol, u8 comm_mode,
- int nfc_tm_deactivated(struct nfc_dev *dev);
- int nfc_tm_data_received(struct nfc_dev *dev, struct sk_buff *skb);
- 
--void nfc_driver_failure(struct nfc_dev *dev, int err);
-+void nfc_driver_failure(struct nfc_dev *dev, u32 poll_gen);
- 
- int nfc_se_transaction(struct nfc_dev *dev, u8 se_idx,
- 		       struct nfc_evt_transaction *evt_transaction);
-diff --git a/net/nfc/core.c b/net/nfc/core.c
-index f521669293f05..87bcebed609e8 100644
---- a/net/nfc/core.c
-+++ b/net/nfc/core.c
-@@ -222,6 +222,8 @@ int nfc_start_poll(struct nfc_dev *dev, u32 im_protocols, u32 tm_protocols)
- 		goto error;
- 	}
- 
-+	WRITE_ONCE(dev->poll_gen, dev->poll_gen + 1);
-+
- 	rc = dev->ops->start_poll(dev, im_protocols, tm_protocols);
- 	if (!rc) {
- 		dev->polling = true;
-@@ -861,9 +863,20 @@ int nfc_target_lost(struct nfc_dev *dev, u32 target_idx)
- }
- EXPORT_SYMBOL(nfc_target_lost);
- 
--inline void nfc_driver_failure(struct nfc_dev *dev, int err)
-+void nfc_driver_failure(struct nfc_dev *dev, u32 poll_gen)
- {
--	nfc_targets_found(dev, NULL, 0);
-+	device_lock(&dev->dev);
-+
-+	if (dev->polling && dev->poll_gen == poll_gen) {
-+		dev->polling = false;
-+		dev->targets_generation++;
-+		kfree(dev->targets);
-+		dev->targets = NULL;
-+		dev->n_targets = 0;
-+		nfc_genl_targets_found(dev);
-+	}
-+
-+	device_unlock(&dev->dev);
- }
- EXPORT_SYMBOL(nfc_driver_failure);
- 
-diff --git a/net/nfc/hci/core.c b/net/nfc/hci/core.c
-index ba6f0310ffd7c..81fa8e44948e8 100644
---- a/net/nfc/hci/core.c
-+++ b/net/nfc/hci/core.c
-@@ -831,18 +831,26 @@ static int hci_se_io(struct nfc_dev *nfc_dev, u32 se_idx,
- 	return 0;
- }
- 
-+static void nfc_hci_failure_work(struct work_struct *work)
-+{
-+	struct nfc_hci_dev *hdev = container_of(work, struct nfc_hci_dev,
-+						failure_work);
-+
-+	nfc_driver_failure(hdev->ndev, READ_ONCE(hdev->failure_poll_gen));
-+}
-+
- static void nfc_hci_failure(struct nfc_hci_dev *hdev, int err)
- {
- 	mutex_lock(&hdev->msg_tx_mutex);
- 
--	if (hdev->cmd_pending_msg == NULL) {
--		nfc_driver_failure(hdev->ndev, err);
--		goto exit;
-+	if (hdev->cmd_pending_msg) {
-+		__nfc_hci_cmd_completion(hdev, err, NULL);
-+	} else if (!hdev->shutting_down) {
-+		WRITE_ONCE(hdev->failure_poll_gen,
-+			   READ_ONCE(hdev->ndev->poll_gen));
-+		schedule_work(&hdev->failure_work);
- 	}
- 
--	__nfc_hci_cmd_completion(hdev, err, NULL);
--
--exit:
- 	mutex_unlock(&hdev->msg_tx_mutex);
- }
- 
-@@ -1033,6 +1041,8 @@ int nfc_hci_register_device(struct nfc_hci_dev *hdev)
- 
- 	skb_queue_head_init(&hdev->msg_rx_queue);
- 
-+	INIT_WORK(&hdev->failure_work, nfc_hci_failure_work);
-+
- 	return nfc_register_device(hdev->ndev);
- }
- EXPORT_SYMBOL(nfc_hci_register_device);
-@@ -1060,6 +1070,7 @@ void nfc_hci_unregister_device(struct nfc_hci_dev *hdev)
- 	cancel_work_sync(&hdev->msg_tx_work);
- 
- 	cancel_work_sync(&hdev->msg_rx_work);
-+	cancel_work_sync(&hdev->failure_work);
- 
- 	nfc_unregister_device(hdev->ndev);
- 
--- 
-2.53.0
+pw-bot: cr
 
+Best,
+Dickson
