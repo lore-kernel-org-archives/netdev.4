@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797871975;
-	b=1qLBrySn4FhYldQFQQU+33WK2BcULXFGgg0qZQo1CMdG0LfdHvwNqZ/0UUeq8D3Gfz/q
-	 dyel0X4ZVS3q8DCoyq6A3MZ0c8ulI92Z3VNa52yKlpPc4Uh5SDbWLoFOt46rbXF7QiQV8
-	 Fcwm5dDlPZp1iZl388553IoPdgkfY89bPFEojuEAB0HZWkLnjNanliU1TLVd2i07EcMwO
-	 KJ8mqewPROyCwGHGCzaS5m0hydZHYXq3/8UzUCHe4LDP9mFVnwju1hU+xAgc6J5IeVO2E
-	 JcdgTMVtr5RZP10UKNagdRiyA5vHHvLafqZxjWnen4wbrG5+IpIDi8GpV4XI/Tz5zSA==
+	t=1797872112;
+	b=WRtdmxn81ibKa3F0o58a+ZMJuz3UYeQk8D+oFxpp0jmK0jg1KV5/5PDUTGqEDk+YAdrB
+	 qviVSdwUsvMF3Gpm3riT+tWt4QtZfZkIicTHfEbMGzY0DYsY1ikvSMl21ZNwdsBn4kRFU
+	 tOuO1fW4GRLTw2Avn0CY1lFr73tNcEDodo6wt+IecqaKFIrQ4ISl8xxvbjC5n7b2aIlr6
+	 HYPk1HWwW1TI0qBbQeGbE8QX2Kj/04IIN2Qi9S8pdqTZlm/2BsFAfClR5IyVBhZewCP5s
+	 l019BCo1ULWOJuvDRC4tAyHhcXQejhpyIqPsuT0ajk8TuscSGXpPB0Gl/KVHEAmAlag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797871975;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=cT3wAQapnXNSFzQLL03Tsf2rJrK72lnSIzV5Z7EfiIY=;
-	b=jG+qAMB030fxN5Tzx1Bx06q8OMUdTePR690lu7Ult5T5luSNWvCsHQ2DPxeXmNshthRd
-	 HvfUs+uqOuwg39Jysg7rUzC5Dum3YrM91yW/mnwEXbAlcjmxdpzAWBKPchf263SpxH0T+
-	 r1mqgFLCvw8iSPbTsTs2yYlaL8DpkqhwcF7xkI5n9R91XJLatPN9GyO4Thx0lNtekCl1y
-	 Ux9fLkC2wbB1gUcvxWUwPPm4VscAwJh6Qyk0QCfbgOIUOiI1+fMJcmnZYhIzx8HL3P2GB
-	 tCgRPEKJJwiATI/0kgsXG4kEQRM0h102WLe57k+26depiH2V1CnaL8rGE+9W/FMYehA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797872112;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=BKJMk+lgKBeZNclVRZ8Hew1RXsPYql8hj5zJsHyKkPE=;
+	b=4p8yHn1NyiwIur0NV0JCq6guMPtYuelXVwz4eUNWGHhzAwVDTo26T8FCVBGsNwo0Kic4
+	 /Thg31SxuB1n4p7jtnqfV0tMTPbZRhUBzt8KGwvh8/O97F/9uI2bDOD5T8REpThsALiXT
+	 cM1ovCDzjLlNdfFY56AKFNinAYiGfnYQ9fXYu8h85yIQSHT9AVH7SqAH42/6csYzrheAO
+	 rWElznl4VXeulhMl3t8L63yNNOW2nvkPUNbsQCIgrwcrOA/qHgDJBtENvkZpXEeVZDHIq
+	 T7flASm//OpP+5amtnerJ3uP7yrB2WkwE/AI992vCtxYbp0g2gxJOC9uVLiuh44Nb0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I21Kd51s;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="V54mbt/c";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59215606A31A
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 16:52:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59215606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF00606A31A;
+	Mon, 21 Dec 2026 16:55:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I21Kd51s
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so31939385e9.0
-        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 08:52:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797871974; x=1798476774; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cT3wAQapnXNSFzQLL03Tsf2rJrK72lnSIzV5Z7EfiIY=;
-        b=I21Kd51saEHJyac1AXKc9YG9EWtM6vpSLTIRSpn7Yyk9MLHu/vRmywGYN/SHBno7Ll
-         wS5bnN2zUGw+JzvtJAl858SrnZYpxunEntmmn5bm4P12VJPgfQBsogOhOLFixApagMl+
-         5FtFnInsIQ+Zd0AgDWuRbbFqGk9Hl29Lwnv7DgkBzpg4w2dPNHdvimpVp87aHCTCIDrs
-         ofuFFLVNsuGUCLM0geBtb3P5EXSlLlbQpFeviJ8PPvS2EGngppOzBN7ayV6u+d4oZ+7A
-         cZJ9KT2ouUQru/pi/gzPob9gWxPybdv1FYCn+49JY4VszIjE6ZB3WXfvsPPP4yWKtYVw
-         FcsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797871974; x=1798476774;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=cT3wAQapnXNSFzQLL03Tsf2rJrK72lnSIzV5Z7EfiIY=;
-        b=GXCp2eKg8SesfoffnJKLsmPtY8+GEq7RCWkEYAd0+naBT+8VEurpe8l62X8Avu8G1C
-         q1N1yHhpF/Dc715mYq4D1b0IIfN6ZSLeA+axF9Q5/b98uQdUyEQUSsXS8fepKWj5Nl2f
-         2FH9/4h+STLpN7A6C0s+lfmSyK61u1r6XX4t3b3v8e+wL0MoBuJGcxWPtXWONRIQBmci
-         +1GcFVKF41yDMWDAxZUmoCI78hNzy28tA/T/QWMJLqXL+C1yoUQhy1XbtZBbFsnB29Q/
-         LX8Ov8wh5LCNWhNTKtGaTzeWQAYgnZGmQ4N79kOJjjQKYvIR80oehOewGwIBbaKzaz3R
-         Qatw==
-X-Forwarded-Encrypted: i=1; AL+hErEhixCSD7irE6s8cL40kxYQxhXMqdtLvj+/Xw9t28eAtIbWMxBa4OeNWXXCvZcH7A991FaMxOM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJuq5Br/jFGN1E0j8sJ9me5X5MVg5z8/b7a9yarWGYpTR3kDNM
-	wsurel5N5eTlbA7yJIzVixmw3X80LJcpsPpiqk5i55GyJjV5AFpO0b84
-X-Gm-Gg: AZFdTZfhTrNGmayhlGIPU8Ok9lm/9pP+xOafrOWPyaM0wbRTVhl7iP/QhyY8Ljz4AAS
-	s7Fs33Q22aY++/2bdCELBwmTMeD0f0YvqB9PmvK4PVYIg2T3dDFUqSTWu8HFC80SAHNn9okfqkI
-	UwOR5jEFC15qQ25eDhwVzee4tqqNCaYzIftS15zsIhiqOHa7kSzXsSnIYVGs9EQOxhXKyzPPy3s
-	embEofclyuZBzjUN7udI4OJF5RbYJVBh6fcdMmiL7FSmtyFRwUFMjQKShVK2Fpkd5K0ldX1zpHi
-	gfyDnaRksPPowjJvbeoyGSUKdEdb7507VU0zSpTztyQc+Uof96kG5XmRkX7sVMM+iWglbH5SFCu
-	bU/ukW6hLkx91smyTDUIYogq7G8AgEP39qDeN3PmoIIzRgWjalETC05x288RnP9T0KDg3ZXcLub
-	oB5xwfBRDVd2VckzusvaoiDwYMfcfYkbjLNG0uDjxxka5fS+Flrvz693kjj7HxcAw6ASyy1lqQR
-	GWSwp0ChRUb1Iazbayy8WJ9N57IbPl8VU8ZMaNxsvVT+AGBu5ghRxjK3z6gPhfvI/uQyvO4wFWJ
-	xqbbK9GQPcILex5UEBm9eOKQAotrrzeAWEdd8vwfRh69tRQOaD3nKEEtOw==
-X-Received: by 2002:a05:600c:6217:b0:4bd:bc0a:46a7 with SMTP id 5b1f17b1804b1-4bdbc0a4700mr88504905e9.20.1797871973496;
-        Mon, 21 Dec 2026 08:52:53 -0800 (PST)
-Received: from gmail.com ([2a00:1bb8:11c:be97:cdc2:dbc6:14fd:11e3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcd7c8fabsm4984495e9.2.2026.12.21.08.52.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:52:53 -0800 (PST)
-From: Stjepan Poljak <stjepan.poljak@gmail.com>
-To: Andrew Stellman <astellman@stellman-greene.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V54mbt/c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3E8D1F000D9;
+	Mon, 21 Dec 2026 16:55:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797872112;
+	bh=BKJMk+lgKBeZNclVRZ8Hew1RXsPYql8hj5zJsHyKkPE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=V54mbt/cH5FZjYNylh2WPhvsPwT/tzGLff+Dnueuk/bL84pvOUet7j19dKClqXbV+
+	 M68N8EBdqyEEplbrmD6fRiwaiGEL5oIMGHmA/1VPySQ6YWRb1+T3UGIIYWtkMiAQKJ
+	 zLasbox311+DNPjsx/3xUokp7cgzLy1zp7CVtMiQNYU19uxWuEmpRSb5715wKJs7N/
+	 sCU2uDd9adz++sRB0KnsFs92p5GWy1KnmFyztnmVhnWDCJCpR582VcIwaVRYoYmwz9
+	 0U3E7aQmfjELybZ6VReFFlK/zFOKStHH6lPawp5K40DQAIFdP0Md9nK3KuLW4MvIOh
+	 UGera3nVLKopg==
+From: Jesper Dangaard Brouer <hawk@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Jesper Dangaard Brouer <hawk@kernel.org>,
+	bpf@vger.kernel.org,
 	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] vhost: limit indirect descriptors walked per chain
-Date: Mon, 21 Dec 2026 17:52:45 +0100
-Message-ID: <20261221165247.429163-1-stjepan.poljak@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211142516.94046-1-bugs@stellman-greene.com>
-References: <20261211142516.94046-1-bugs@stellman-greene.com>
+	Jakub Kicinski <kuba@kernel.org>
+Subject: Re: [PATCH net-next v2 5/5] veth: enable dev_watchdog and recover stalled peer NAPI
+Date: Mon, 21 Dec 2026 17:55:08 +0100
+Message-ID: <20261221165508.384884-1-hawk@kernel.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-279477@kernel.org>
+References: <sashiko-outbox-279477@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,70 +60,77 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Andrew,=0D
-=0D
-On Fri, Dec 11, 2026 at 09:25:16AM -0500, Andrew Stellman wrote:=0D
-> vhost_get_vq_desc_n() follows NEXT on a descriptor that also has=0D
-> VRING_DESC_F_INDIRECT set, and get_indirect() applies its 65536-entry=0D
-> limit to each table separately.=0D
-=0D
-I traced through this and can confirm the bypass Sashiko identified.=0D
-Basically, the fix was in the right direction, but it's not sufficient.=0D
-The problem is not in the sheer amount of indirect descriptors but in=0D
-the fact that main descriptor table can lie about the size of the=0D
-indirect descriptor table.=0D
-=0D
-So for example, we can agree that 32768 INDIRECT|NEXT descriptors in the=0D
-main descriptor table with a single entry in the indirect descriptor=0D
-table would pass your check. But the DoS problem is still hiding as=0D
-each of these can say that the len of the indirect descriptor table is=0D
-1MiB... So you can have:=0D
-=0D
-   main desc table                        indirect desc table=0D
-------------------------------------------------------------=0D
-len =3D 1024 * 1024 INDIRECT|NEXT ->        one entry (16 bytes, all zeros)=
-=0D
-len =3D 1024 * 1024 INDIRECT|NEXT ->        one entry (16 bytes, all zeros)=
-=0D
-...=0D
-len =3D 1024 * 1024 INDIRECT|NEXT ->        one entry (16 bytes, all zeros)=
-=0D
-=0D
-The translation overhead in translate_desc is what counts here: the=0D
-guest can allocate all of this, but the translation of 32768 * 1024^2=0D
-bytes (32 GiB total, ~33.5M interval-tree lookups at 1024 per table)=0D
-is what takes time.=0D
-=0D
-> VIRTIO 1.3 2.7.5.3.1 forbids setting INDIRECT and NEXT together,=0D
-> so a conforming chain has one table.=0D
-=0D
-If you follow the virtio spec, as Linux virtio drivers do, you cannot=0D
-have this kind of table at all, you cannot have INDIRECT|NEXT chained.=0D
-In other words, you can have something like:=0D
-=0D
-   main desc table                        indirect desc table=0D
-------------------------------------------------------------=0D
-len =3D 1024 * 1024 NEXT=0D
-len =3D 1024 * 1024 NEXT=0D
-...=0D
-len =3D 1024 * 1024 INDIRECT ->        one entry (16 bytes, all zeros)=0D
-=0D
-However, the entries with NEXT flag have one common budget for len=0D
-(you can see this in vhost_get_vq_desc_n() in drivers/vhost/vhost.c),=0D
-but the indirect one has a separate budget. In this case it would be=0D
-short-circuited and one indirect table even with false len doesn't add=0D
-much overhead.=0D
-=0D
-So, in my opinion, forbidding NEXT|INDIRECT should solve your problem.=0D
-=0D
-Another approach would be to do a similar thing as with len in main=0D
-descriptor table, have a common budget (not count individual entries,=0D
-but their cumulative len), but I think it's really not necessary if we=0D
-follow virtio spec.=0D
-=0D
-Regards,=0D
-Stjepan=0D
+Sashiko review: https://lore.kernel.org/all/sashiko-outbox-279477@kernel.org/
+
+Thanks. v3 will follow when net-next opens again.
+
+On Sat, 19 Dec 2026 13:20:11 +0000, sashiko-bot@kernel.org wrote:
+> [Severity: High]
+> Should dev_watchdog run unconditionally on default IFF_NO_QUEUE veth
+> devices?
+>
+> veth_setup() sets IFF_NO_QUEUE, so default veths attach noqueue_qdisc
+> and veth_xmit() never stops a TXQ.  However, transition_one_qdisc() sets
+> *need_watchdog_p = 1 even for noqueue_qdisc, and qdisc_tx_is_noop()
+> checks only against &noop_qdisc, so setting .ndo_tx_timeout arms a
+> persistent non-deferrable 5-second timer coalesced via round_jiffies()
+> on both ends of every carrier-up veth pair.
+[...]
+
+Agreed. In v3 I will add a core patch, so dev_activate() only arms the
+watchdog when a TX queue has a qdisc with an enqueue function. A
+default veth will then run no timer.
+
+> [Severity: Medium]
+> Can calling veth_napi_schedule() without checking rq->rx_notify_masked
+> race with veth_poll()?
+[...]
+> If CPU1 then sees !__ptr_ring_empty(), its veth_napi_schedule() fails
+> napi_schedule_prep() and returns without restoring rx_notify_masked.
+> Every later __veth_xdp_flush() then misses the fast path, runs
+> napi_schedule_prep() setting NAPIF_STATE_MISSED, and forces repeated
+> NAPI reschedules until a poll finishes with no arriving packets.
+
+The race can happen, but it cannot stall the TXQ. It does not depend
+on the NAPIF_STATE_SCHED check that I will drop in v3. In this window
+SCHED is already clear. With the flag false, every producer calls
+napi_schedule_prep(), and MISSED keeps NAPI polling. The cost is extra
+atomics and polls until a poll ends with an empty ring. Then the flag
+works as before. The handler only runs after a 5 second stall, so this
+is rare. I will keep it as is.
+
+> [Severity: Medium]
+> Can unratelimited watchdog logging from userns-creatable veth devices
+> flood the host kernel log?
+[...]
+> Delaying peer NAPI across many veth pairs can flood host dmesg and stall
+> CPUs in TIMER_SOFTIRQ on slow consoles; ratelimiting the message (and
+> waking txq before logging) would reduce the impact.
+
+The timer fires at most once per 5 seconds per device, and each run
+logs one stalled queue. The core NETDEV WATCHDOG line has the same rate,
+and it is not rate limited either. If this needs a limit, it belongs in
+dev_watchdog() for all drivers. In v3 I will wake the TXQ before
+logging.
+
+> [Severity: Low]
+> Should veth_napi_schedule() be called with preemption disabled here for
+> PREEMPT_RT?
+
+Yes. In v3 I will wrap the call in preempt_disable_nested(), like
+__veth_xdp_flush() does since commit ff60ff141a3c ("veth: disable
+preemption between the NAPI mark and its wake-up").
+
+> [Severity: Low]
+> Does rcu_access_pointer(rq->napi) provide the ordering needed before
+> reading rq->rx_notify_masked and rq->xdp_napi.state?
+
+In v2 the handler used the state to decide whether to schedule NAPI,
+so a stale value could skip the recovery. In v3 the handler will
+always call veth_napi_schedule(), and the values will only go to the
+log line. I will still read the state through rcu_dereference(rq->napi),
+so the read is ordered after the pointer load.
+
+--Jesper
