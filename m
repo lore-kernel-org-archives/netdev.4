@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875139;
-	b=BO+dic3VFwXbNzzsgZm6RVEwPo+k16VjyV6o2oIqrSydNkAHkM8M9I+4Bn4yiFBtfzbp
-	 C/opW6rImcPbsWBglB/Dkbacz7eB309hcwoFKZjxlrU8VA46MhvitAb8qy5xo+wt9PKjT
-	 G83FDZIY0D7Lm9RcYhuR+a6wqxp9cuA++r0d/8TLHmj3NMdrEHPVih7sTnCGvLxW9Uk2k
-	 XIuLvMXXTV+q72Iwk0Fz4KBXblGmNspEUNOlERMlqxYjbiFG2BkQ4c3Ii+GhMCLwMd/EF
-	 B3Q1LJhlJE0Nw8gj1JuFQSoBz3YIGr0ZtTxSo5NBRSSepTtU5GpnkBesR1EBRD42WFA==
+	t=1797875160;
+	b=hVK6AvqoDN40Gu9O7eonSoYJ/Ox9HOGvr7y+OK+uWZBTkV/G2RcSgGOWwIb7v9SAU9hm
+	 fIt3gSTVz23rvYsizEcj1vtMhmWtbWdqd3/J9gWp2PzK0KbQR3E2jCak4dHC16At4P13l
+	 YnYG85VreUHNfKOx1UGwO0CQseuEEwc+QdZnkWkruKB6T4XJ0g6ymHbwiJqhtM33d/nrm
+	 kMWUGPqyWSGxfcG9sITwpJzWMSO7y67aKtmfffggV1vgp8OBGaNz4RLQ+6xWSQcTpMyPR
+	 HqUtg+rwvkFiL5J7dGXzcQjVUdoacGcyC20gGWA1TBccFOE7MnkcKPNN82JYMCfb+BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875160;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=2pwxSK8Xyi41REE3TwopEZrnzARUkn3Z0QmdIU4K91U=;
-	b=TAs2tKWF39oEWKXzTcrgAuo7rTR4ZEpkqmIYmH1RkimCz8xnbmWsEJtJveukdsnz93Ny
-	 6TMHMOSmgPy1NAcQxZAf7ZPnJq4bZlQlrikA8BYNmstF/otYRTkPJH9fuZO0RvflilFoE
-	 DkEGi6KCzsRDI0ocfzhm65UakIavbc/xBWA+a0olaJgRF57aDXcAmzpIiiGepmUAK9viN
-	 G1HKxgVgzHIWoTBamQK3+gOHgoSFUrgjQHVv4LoSTjPAjIFf/4Nq7bCSW2dAzpEsivpDp
-	 qSDOwYXiAkYJckd/QjlqfTTwhaKNnDCas6MofHsjJpsuPUur/+UlpiZ70Op61PhtFFw==
+	bh=lyekqhHjy1LJBZ8B3PmjtyP3Sd5OnpZphHarus3OXvM=;
+	b=kEvKkXXVCSaAoSR0O6FaeuECioaAIpJsqpHk/IQcBFG9RCZq2HoHM277K2p5qP56wCrH
+	 D2CGyLpd/MjGDKJuc6QNOFVgHr6Niv9JUP4ISOt5+a5w9sWBp5Nug4EhUqNxFjUvfuPgs
+	 QYSPIx1GCgwlnalq7ykwboDvehoH+LhsgXrmBz3oF6ZpAHea4HQW575XQJNT9YfYb9RF/
+	 +GUUSDJ1GTlCJDiL2qhDRBTiobRwA5vG6RJmQ6Z+0poeZvDHlTYBHzAVxukBP8RTkUr1y
+	 OSZXKo1sTAMwtK8oiNenpXwrZiSaHeUbSW3H2oKkrDM66KTMZYIq8mj3lER/2s/Lecw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJ0Nxdib;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etdKGuGe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92423608A0E4;
-	Mon, 21 Dec 2026 17:45:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5372B6186080;
+	Mon, 21 Dec 2026 17:46:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJ0Nxdib
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 331FE1F000DB;
-	Mon, 21 Dec 2026 17:45:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etdKGuGe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F33EB1F000E4;
+	Mon, 21 Dec 2026 17:45:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875139;
-	bh=2pwxSK8Xyi41REE3TwopEZrnzARUkn3Z0QmdIU4K91U=;
+	s=k20260515; t=1797875160;
+	bh=lyekqhHjy1LJBZ8B3PmjtyP3Sd5OnpZphHarus3OXvM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WJ0Nxdib2T04xcSIYa1RxmuPbOpq7V/4avC7E+sTXXAr4+1jyAF8edG59ViRZE8ox
-	 R/b55HFGL92XK7EJIlY6uRK1CMG1R2D6YUBHdIuytd/Qd0hu7TtXEBAReYQ0GYspNp
-	 O5+lKVsl9nW0Q82crrMjBaXPwb/7c2IkTavQ7s1p7gPn+kbIJ1ayUD/G60NLKU7rTB
-	 tGUo0mcwZM+2fWIUBf/+gl4ghP1oqIA1zOxs817uVzSg9K6jVB1yNDP2hor6T133wF
-	 7KEr5q84C1ZEwVeTIUwMtq+TQZrz0XV8za1mjpj4NduESEnkHrRzDBtmuZxLLa7uPF
-	 kVRACZUqk2SzA==
+	b=etdKGuGedhnNgqeL1nJJDuOkUqnHdKftClYHvao348ZFuwGPD9vxXOYbs3Q5XRCy9
+	 Z7h7jbUrMQmBbZn98lsg/Ue9PIo7RVUqpNf0NSmsRNAbt8VYDnz1hWNYoks9jNTeG2
+	 q44mCLdmsDS/vGISgjuJIxGWJV8/plSrsH3He0+vlVbDCnkR9f4bk4sSjK0g+Yudxe
+	 YWpB+/kyan3Ikv4Wt6d6NRJ5jWAi86HG0N0T7kXcemjnAPBZ8IY72AroRubDAjwprO
+	 cjBlU1BrwMocpouOkqoe3izXSOrvikWO75Mef5DTClvXMy4pslstlskRxRxOL3sMPs
+	 5V8dyYCYS5mTQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Ian Lin <ian.lin@jetone.com.tw>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
+	bjorn@mork.no,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: rtw89: 8852b: update default value for ANA SWR
-Date: Mon, 21 Dec 2026 12:06:18 -0500
-Message-ID: <20261221171316.1184659-1063-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: usb: qmi_wwan: add Compal EXC-T1 support
+Date: Mon, 21 Dec 2026 12:06:29 -0500
+Message-ID: <20261221171316.1184659-1074-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,326 +74,288 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ping-Ke Shih <pkshih@realtek.com>
+From: Ian Lin <ian.lin@jetone.com.tw>
 
-[ Upstream commit 0bd0557aefe635e5ffaeca86631362818aa86098 ]
+[ Upstream commit 3bfa48d011fbf41b50480a12efa0e26990c43b36 ]
 
-The RTL8852BE randomly card drops on certain platforms. Adjust ANA_SWR
-behavior by compensation parameters to stabilize the switching regulator
-output to prevent unwanted drop.
+The Compal EXC-T1 is a Qualcomm MDM9207-based LTE modem which reports
+"EXC-x1" as its USB product string. It exposes its QMI function on
+interface 5.
 
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260909070004.35353-15-pkshih@realtek.com
+Add a fixed-interface match for the QMI function.
+
+Tested on a Compal EXC-T1 modem using an Ubuntu kernel build. Interface
+5 bound to qmi_wwan and exposed cdc-wdm2 and wwan1.
+
+Signed-off-by: Ian Lin <ian.lin@jetone.com.tw>
+Link: https://patch.msgid.link/20260904075741.55778-1-ian.lin@jetone.com.tw
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `0bd0557aefe6` to the checked-out **Linux
-v7.3.6** tree. The rtw89 maintainer reports intermittent loss of the
-RTL8852BE card on certain platforms. This tree contains the exact
-regulator-setting code the patch changes. The patch applies cleanly, and
-the patched driver object compiles. The main regression risk is that
-RTL8852BU shares the same power callbacks, while the report names only
-RTL8852BE. [Original submission](https://lore-kernel.gnuweeb.org/linux-
-wireless/20260909070004.35353-15-pkshih%40realtek.com/)
+**Backport `3bfa48d011fb` to the checked-out Linux 7.3.6 tree.** I
+tested the local `qmi_wwan` ID table against all six USB interfaces
+reported for the Compal EXC-T1. Before the patch, none matched. After
+applying the upstream patch unchanged, only interface 5 matched. The
+author tested that interface on the modem and observed both `cdc-wdm2`
+and `wwan1`. This meets the local stable rules’ explicit device-ID
+exception. [Hardware test and submission](https://patch.msgid.link/20260
+904075741.55778-1-ian.lin@jetone.com.tw) · [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `wifi: rtw89: 8852b` identifies the chip driver. The
-  action is “update,” and the stated purpose is to prevent card drops by
-  changing the analog switching regulator’s default compensation.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Ping-Ke Shih
-  <pkshih@realtek.com>` and `Link:
-  https://patch.msgid.link/20260909070004.35353-15-pkshih@realtek.com`.
-  There is no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`,
-  `Acked-by`, or stable `Cc` trailer.
-- **1.3 Record:** The author attributes random RTL8852BE card drops on
-  certain platforms to regulator behavior. The message identifies
-  neither a platform model nor a kernel version and gives no reproducer,
-  trace, or measurements. [Patch message](https://patch.msgid.link/20260
-  909070004.35353-15-pkshih@realtek.com)
-- **1.4 Record:** This is a hardware reliability fix beneath a neutral
-  subject. The author explicitly identifies an existing user-visible
-  failure and the hardware setting intended to correct it.
+- **1.1 Record:** Subsystem `net: usb: qmi_wwan`. Action `add`. The
+  intent is to bind the existing QMI driver to the EXC-T1’s QMI
+  interface.
+- **1.2 Record:** The commit has exactly three trailers, in order:
+  `Signed-off-by: Ian Lin <ian.lin@jetone.com.tw>`, `Link: https://patch
+  .msgid.link/20260904075741.55778-1-ian.lin@jetone.com.tw`, and
+  `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The hardware test
+  is in the body. There are no `Fixes`, `Reported-by`, `Tested-by`,
+  `Reviewed-by`, `Acked-by`, or `Cc` trailers. [Upstream commit](https:/
+  /kernel.googlesource.com/pub/scm/linux/kernel/git/netdev/net-
+  next.git/+/3bfa48d011fbf41b50480a12efa0e26990c43b36)
+- **1.3 Record:** The author identifies an MDM9207-based modem with
+  product string `EXC-x1` and QMI on interface 5. The stated remedy is a
+  fixed-interface match. The Ubuntu test gives the resulting device
+  names, but no kernel version, pre-patch trace, or data-session result.
+  [Original submission](https://patch.msgid.link/20260904075741.55778-1-
+  ian.lin@jetone.com.tw)
+- **1.4 Record:** The subject accurately describes device recognition.
+  The practical problem is that the local static table cannot bind
+  `qmi_wwan` to this modem automatically.
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** `reg.h` changes by `+1/−1` and `rtw8852b.c` by
-  `+1/−4`, totaling **2 insertions and 5 deletions**.
-  `rtw8852b_pwr_sps_ana()` is the only function modified.
-- **2.2 Record:** The header hunk replaces `RTL8852B_RFE_05_SPS_ANA`
-  (`0x4A82`) with `RTL8852B_DEFAULT_SPS_ANA` (`0x4F42`). The function
-  hunk removes the efuse RFE-type check. Previously, type 5 received
-  `0x4A82` and other types skipped this write. Afterward, every
-  invocation writes `0x4F42` to `R_AX_SPS_ANA_ON_CTRL2` at `0x0228`.
-  [Local register definition](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/reg.h:267) · [Local
-  helper](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8852b.c:356)
-- **2.3 Record:** The mechanism is hardware regulator compensation. The
-  driver uses its existing 16-bit register accessor at the existing
-  point in the power sequence.
-- **2.4 Record:** The implementation matches the stated intent and
-  introduces no allocation, locking, ABI, or error-path changes. Source
-  inspection establishes the address, width, value, and scope of the
-  write. Electrical behavior across board variants requires hardware
-  evidence.
+- **2.1 Record:** `drivers/net/usb/qmi_wwan.c`, **+1/−0**, one hunk in
+  `products[]`. No function changes.
+- **2.2 Record:** The added row is `QMI_FIXED_INTF(0x04b7, 0x4d22, 5)`.
+  During normal USB probing, it selects the existing `qmi_wwan_info` for
+  that vendor, product, and interface number. The product string plays
+  no part in matching. [QMI macro](/home/sasha/linux-
+  cve/drivers/net/usb/qmi_wwan.c:951) · [USB match
+  fields](/home/sasha/linux-cve/include/linux/usb.h:1077)
+- **2.3 Record:** This is a missing USB device ID. The existing Compal
+  entry has product `8217`. The existing MeiG entry has product `4d22`
+  and interface 5, but vendor `2dee`. Neither matches the EXC-T1. [Local
+  ID table](/home/sasha/linux-cve/drivers/net/usb/qmi_wwan.c:1451)
+- **2.4 Record:** Regression risk is very low. The new row matches only
+  one interface of one VID/PID pair. The existing probe also requires a
+  vendor-specific class for fixed-number matches and rejects two-
+  endpoint interfaces. The reported interface 5 is vendor-specific and
+  has three endpoints. [Probe checks](/home/sasha/linux-
+  cve/drivers/net/usb/qmi_wwan.c:1537) · [Reported USB
+  descriptors](https://lkml.iu.edu/2609.0/09638.html)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the helper, type-5 guard, register
-  definition, and old value to `3ef60f44830a`, first present in mainline
-  v6.10. Commit `2c1fc7c24cd4`, first present in v6.11, put the calls at
-  their current power-on and power-off sites to restore the setting
-  across suspend/resume. Both are ancestors of local `HEAD`. This dates
-  the code. The first release to exhibit card drops is unknown.
-- **3.2 Record:** The candidate has no `Fixes` target. The original
-  type-5 change documents different external components on that module.
-  This is a concrete reason to account for board variation when
-  assessing the new default.
-- **3.3 Record:** The two-file history includes `baef3d5d96d2`, another
-  type-5 adjustment. Its diff changes the **digital** regulator at
-  `0x0400`. The candidate changes the **analog** regulator at `0x0228`.
-  The candidate was submitted in a series and can be applied
-  independently.
-- **3.4 Record:** The local `MAINTAINERS` file names Ping-Ke Shih as the
-  rtw89 maintainer. He also authored the original analog setting and its
-  resume correction. His neighboring September 9 commits concern other
-  changes, including RTL8851B calibration and firmware scan information.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:23044)
-- **3.5 Record:** No missing prerequisite was identified. The register,
-  write accessor, helper, and both power callbacks exist locally.
-  Applying and compiling this patch alone confirmed source-level
-  independence.
+- **3.1 Record:** Blame attributes the fixed-interface macro to
+  `03304bcb5ec4` in 2012 and the neighboring Compal EXM-G1x row to
+  `08710f033e3e`. Neither introduced a regression in EXC-T1 support.
+  There is no identified first-bad release for this missing ID.
+- **3.2 Record:** No `Fixes` target exists to trace.
+- **3.3 Record:** The local file history includes the EXM-G1x addition
+  and the analogous MeiG SRM825L entry, `1ca645a2f74a`. The candidate is
+  a standalone table addition.
+- **3.4 Record:** Ian Lin also authored the EXM-G1x entry. The checkout
+  lists Bjørn Mork as QMI WWAN maintainer and Jakub Kicinski as a
+  networking-drivers maintainer. [QMI maintainership](/home/sasha/linux-
+  cve/MAINTAINERS:28343) · [Networking
+  maintainership](/home/sasha/linux-cve/MAINTAINERS:18896)
+- **3.5 Record:** The candidate uses an existing macro, driver-info
+  object, and probe path. It requires no prerequisite code change.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to **v1, patch
-  14/15**. `b4 dig -a` found only v1. The archived thread has zero
-  direct replies to patch 14. The series-level maintainer reply records
-  application to `rtw-next` and gives no hardware test result,
-  objection, or stable nomination. [Original posting](https://patch.msgi
-  d.link/20260909070004.35353-15-pkshih@realtek.com) ·
-  [Thread](https://lore-kernel.gnuweeb.org/linux-
-  wireless/20260909070004.35353-11-pkshih%40realtek.com/T/)
-- **4.2 Record:** The maintainer sent the patch to `linux-
-  wireless@vger.kernel.org`, copying `dian_syuan0116@realtek.com`,
-  `echuang@realtek.com`, `phhuang@realtek.com`, and
-  `kevin_yang@realtek.com`. The thread provides no independent review or
-  test endorsement for patch 14.
-- **4.3 Record:** The `Link` points to the submission itself. The author
-  reports the card loss directly. I found no separate report
-  establishing affected models, user count, recovery procedure, or
-  frequency.
-- **4.4 Record:** The cover letter groups firmware and hardware updates
-  with unrelated MLO and Coverity changes. Patch 13 concerns RTL8851B
-  calibration and patch 15 concerns a PHY report register. Neither
-  supplies anything needed to apply or compile patch 14. [Series
-  thread](https://lore-kernel.gnuweeb.org/linux-
-  wireless/20260909070004.35353-11-pkshih%40realtek.com/T/)
-- **4.5 Record:** Stable-list mirror searches for the exact subject and
-  for `8852be` with `switching regulator` returned no matches. The same
-  exact-subject search on the wireless list found the posting. I found
-  no stable-specific nomination, objection, or technical reason to omit
-  the fix.
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. It found
+  one revision, v1. The retrieved thread contains the patch and a
+  Patchwork bot reply confirming upstream application. It contains no
+  reviewer objection, change request, or stable nomination. [Original
+  thread](https://lore-
+  kernel.gnuweeb.org/lkml/178900500887.1147948.5790523206837140758.git-
+  patchwork-notify%40kernel.org/T/)
+- **4.2 Record:** The patch went to Bjørn Mork and copied Andrew Lunn,
+  David S. Miller, Eric Dumazet, Jakub Kicinski, Paolo Abeni, `netdev`,
+  `linux-usb`, and `linux-kernel`. Kicinski signed the commit. The
+  thread contains no independent review or test reply. [Original
+  thread](https://lore-
+  kernel.gnuweeb.org/lkml/178900500887.1147948.5790523206837140758.git-
+  patchwork-notify%40kernel.org/T/)
+- **4.3 Record:** The linked message is the submission and first-hand
+  hardware test. I found one tester. The same author supplied the six-
+  interface `usb-devices` output in the companion serial submission.
+  [Hardware test](https://patch.msgid.link/20260904075741.55778-1-
+  ian.lin@jetone.com.tw) · [USB
+  descriptors](https://lkml.iu.edu/2609.0/09638.html)
+- **4.4 Record:** The serial patch is a separate submission. Local
+  commit `b51faf3f2e307` matches the EXC-T1’s serial protocols `01`
+  through `04` in `option`. The reported QMI interface uses protocol
+  `05`, so the two drivers’ entries do not compete for it. [Local serial
+  table](/home/sasha/linux-cve/drivers/usb/serial/option.c:2439)
+- **4.5 Record:** The stable archive mirror returned seven EXC-T1
+  subject matches, all for the serial driver. I found no stable-specific
+  nomination or objection for the QMI change in those results. [Stable
+  archive search](https://lore-
+  kernel.gnuweeb.org/stable/?q=s%3A%22EXC-T1%22)
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The affected function is `rtw8852b_pwr_sps_ana()`. The
-  other hunk changes its constant.
-- **5.2 Record:** It has two direct callers, `rtw8852b_pwr_on_func()`
-  and `rtw8852b_pwr_off_func()`. Both call it at the start of the chip
-  power sequence. The 8852B operations table registers both callbacks.
-  [Power-on call](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8852b.c:390) · [Power-off
-  call](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8852b.c:519) · [Operations
-  table](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8852b.c:885)
-- **5.3 Record:** The helper’s sole callee is `rtw89_write16()`, which
-  dispatches through `rtwdev->io->write16`.
-  [Accessor](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/core.h:8120)
-- **5.4 Record:** RTL8852BE PCI probe calls `rtw89_chip_info_setup()` →
-  `rtw89_mac_pwr_on()` → `rtw89_mac_power_switch()` → chip power-on
-  callback. Normal mac80211 start also reaches it through
-  `rtw89_core_start()` → `rtw89_mac_preinit()`. Core stop reaches the
-  power-off path. The driver programs the regulator during ordinary
-  device operation. [PCI probe](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/pci.c:4817) · [Core
-  start](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/core.c:6658) · [MAC
-  dispatch](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/mac.c:1521)
-- **5.5 Record:** A driver-wide search found this helper as the sole
-  writer using the `R_AX_SPS_ANA_ON_CTRL2` symbol. The adjacent digital-
-  regulator helper has its own RFE-specific settings. The RTL8852BE and
-  RTL8852BU bindings both select `rtw8852b_chip_info`, so the patch
-  changes behavior on both buses. [PCI binding](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8852be.c:73) · [USB
-  binding](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8852bu.c:31)
+- **5.1 Record:** `products[]` is the only modified object.
+  `qmi_wwan_driver` references it as `.id_table` and registers
+  `qmi_wwan_probe` as `.probe`. [Driver registration](/home/sasha/linux-
+  cve/drivers/net/usb/qmi_wwan.c:1611)
+- **5.2 Record:** USB core consults the table in `usb_device_match()`
+  and `usb_probe_interface()`. On a successful static match, the latter
+  invokes the driver’s probe callback. [USB matching](/home/sasha/linux-
+  cve/drivers/usb/core/driver.c:906) · [Probe
+  dispatch](/home/sasha/linux-cve/drivers/usb/core/driver.c:399)
+- **5.3 Record:** `qmi_wwan_probe()` calls `usbnet_probe()`, which
+  invokes `qmi_wwan_bind()`. The bind path registers the QMI control
+  interface through `usb_cdc_wdm_register()`. On success,
+  `usbnet_probe()` registers the net device. [QMI control
+  registration](/home/sasha/linux-cve/drivers/net/usb/qmi_wwan.c:711) ·
+  [Network registration](/home/sasha/linux-
+  cve/drivers/net/usb/usbnet.c:1906)
+- **5.4 Record:** The path runs when USB core configures the device and
+  adds its interfaces. A user encounters the issue by connecting the
+  modem with the driver available. No userspace command or timing race
+  is required for automatic matching. [USB interface
+  registration](/home/sasha/linux-cve/drivers/usb/core/message.c:2275)
+- **5.5 Record:** The MeiG SRM825L uses the same fixed-interface
+  pattern. Testing the complete local table against the reported
+  interface descriptors confirmed that the new row selects interface 5
+  alone. [Comparable entry](/home/sasha/linux-
+  cve/drivers/net/usb/qmi_wwan.c:1459)
 
-### Phase 6 — Local-tree applicability
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile independently gives `7.3.6`. The checked-
-  out helper still contains the type-5 guard and `0x4A82` write.
-- **6.2 Record:** `git apply --check --verbose` accepted both hunks. The
-  local `rtw8852b.c` blob exactly matches the upstream preimage. The
-  header differs elsewhere, but its hunk applies without adjustment. I
-  applied the patch to temporary copies and compiled `rtw8852b.o`
-  against the checkout’s configured kernel headers.
-- **6.3 Record:** The local code and path-limited history show the
-  earlier resume and digital-regulator fixes. Neither implements the new
-  analog default. The two target files match `HEAD` after verification.
+- **6.1 Record:** `git describe --exact-match HEAD` returned
+  **`v7.3.6`**, commit `1a0388846138`. The driver and macro exist. The
+  unmodified local table matched none of the six EXC-T1 interfaces.
+- **6.2 Record:** `git apply --check --index --verbose` accepted the
+  upstream patch with a two-line offset. It also applied cleanly to a
+  temporary copy of the local file. No backport edits are needed.
+- **6.3 Record:** Local file history and the complete-table match test
+  show no equivalent QMI entry. The local `option` entries provide the
+  modem’s serial functions only.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** by scope. This is chip-specific code in
-  the Realtek rtw89 wireless driver. The relevant local configurations
-  are `CONFIG_RTW89_8852BE` and `CONFIG_RTW89_8852BU`.
-  [Kconfig](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/Kconfig:91)
-- **7.2 Record:** The 20 most recent local rtw89 history entries include
-  active USB, firmware, coexistence, and power-management work. Line
-  blame separately establishes that the analog setting predates those
-  changes.
+- **7.1 Record:** **PERIPHERAL** for this change. The affected path is
+  USB WWAN device recognition for a specific modem. The build option is
+  `CONFIG_USB_NET_QMI_WWAN`, which depends on `USB_USBNET` and selects
+  `USB_WDM`. [Kconfig](/home/sasha/linux-
+  cve/drivers/net/usb/Kconfig:530)
+- **7.2 Record:** The local USB networking history is active. Its latest
+  20 commits include November `usbnet` fixes. The QMI driver’s recent
+  history includes Rolling Wireless and Quectel device additions.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The reported beneficiaries are RTL8852BE users on
-  affected platforms. The implementation also reaches RTL8852BU and all
-  RFE types using those callbacks. A corresponding USB failure or
-  benefit is unverified.
-- **8.2 Record:** The register programming runs on the verified probe
-  and power paths. The author describes the **drop** as intermittent.
-  Its precise trigger and rate are unknown. I found no evidence of an
-  unprivileged action that reliably induces it.
-- **8.3 Record:** **HIGH for affected users.** Losing the wireless card
-  interrupts use of that adapter. The report establishes a device-
-  availability failure and gives no evidence of a kernel crash,
-  corruption, or security impact.
-- **8.4 Record:** **High benefit on affected machines, low integration
-  risk, and residual hardware risk.** Two small hunks implement the
-  maintainer’s correction through an existing register write. The
-  material uncertainty is how the new default behaves on previously
-  unprogrammed RFE types and on USB hardware.
+- **8.1 Record:** The affected population is EXC-T1 users running the
+  QMI WWAN driver.
+- **8.2 Record:** The trigger is normal enumeration of the reported USB
+  configuration. The static match result is deterministic. There is no
+  privilege-sensitive syscall trigger to evaluate.
+- **8.3 Record:** **MEDIUM severity**, with loss of automatic QMI
+  control and network-device availability for the affected modem. The
+  evidence establishes interface binding and registration. It does not
+  establish a crash, data loss, or an end-to-end LTE session.
+- **8.4 Record:** **High benefit for affected owners, very low
+  regression risk.** The author observed both expected interfaces on
+  hardware. The local before-and-after check confirms that the other
+  five interfaces acquire no QMI match.
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** The case for inclusion is the maintainer-reported loss
-  of a working adapter, the matching local power sequence, the narrow
-  change, and successful standalone application and compilation. The
-  case for caution is the broader hardware scope and lack of published
-  before-and-after hardware results.
-- **9.2 Record:** The six requested checks are below. The local stable
-  rules explicitly include hardware quirks among qualifying user-visible
-  fixes. [Stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+- **9.1 Record:** The hardware report, local descriptor-match test,
+  clean application, and existing driver support favor inclusion. The
+  benefit is confined to one model. Independent hardware testing and
+  end-to-end traffic remain unverified.
+- **9.2 Record:** The six requested stable checks are below.
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **FAIL** on hardware-test evidence |
-The register operation matches the maintainer’s description and
-compiles. No available result verifies card-drop prevention on hardware.
+| Obviously correct and tested | **PASS** | Author’s hardware test and
+local before-and-after match test agree on interface 5. |
+| Real user-visible issue | **PASS** | The local driver has no static
+match for the modem’s QMI function. |
+| Important issue | **PASS under the device-ID exception** | The modem
+gains automatic access to its QMI function. The local rule explicitly
+admits a device ID on its own. |
+| Small and contained | **PASS** | One line added to one existing table.
 |
-| Fixes a real user-visible bug | **PASS** | The rtw89 maintainer
-reports intermittent RTL8852BE card loss. |
-| Important issue | **PASS** | The affected user loses use of the Wi-Fi
-adapter. |
-| Small and contained | **PASS** | Two insertions and five deletions
-across one constant and one chip-specific helper. |
-| No new feature or API | **PASS** | Only the regulator value and the
-condition for writing it change. |
-| Applies to this checkout | **PASS** | Both hunks apply cleanly and the
-patched driver object builds. |
+| No new feature or API | **PASS** | The entry selects the existing QMI
+driver behavior and interfaces. |
+| Applies to this tree | **PASS** | The exact upstream hunk applies
+unchanged to `v7.3.6`. |
 
-- **9.3 Record:** The qualifying category is a **hardware workaround**
-  for an existing supported device.
-- **9.4 Record:** The reported device loss warrants the localized power-
-  setting correction in v7.3.6. The recommendation rests on the
-  maintainer’s report, the verified local call paths, and the clean
-  backport. Hardware efficacy remains the qualification on that
-  recommendation.
+- **9.3 Record:** The applicable exception is **a new device ID in an
+  existing driver**. [Local stable rule](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:15)
+- **9.4 Record:** Include the commit in this tree. The missing match and
+  the scope of the fix are both verified locally.
 
 ### Verification
 
-| Phase | Actions and results |
+| Phase | Verification action and result |
 |---|---|
-| 1 | Located the exact subject on named upstream refs with file-limited
-Git searches. `git show` verified the author, commit body, and complete
-trailers. The matching project directory had no memory index. |
-| 2 | `git show --numstat --patch` verified both hunks and line counts.
-Local source searches confirmed the register address, old constant,
-guard, and write width. |
-| 3 | Range-limited `git blame`, historical `git show`, and `git merge-
-base --is-ancestor` dated the old setting and both call sites. Path-
-limited file, function-name, and author histories plus `MAINTAINERS`
-established the related changes and authorship. A subsequent upstream
-search of the two files found no correction to the new constant. |
-| 4 | `b4 dig -c`, `-a`, `-w`, and `-m` identified the exact posting,
-v1, recipients, cover letter, and replies. Direct lore web requests
-returned HTTP 403. The downloaded b4 thread and public mirror supplied
-the messages. A local `lei` attempt failed on temporary storage, and a
-direct stable archive query returned 404. The mirror explicitly reported
-no search results and returned the known wireless posting as a positive
-control. |
-| 5 | Semcode was unavailable. `rg` and direct source reads traced the
-helper, callers, MAC dispatch, probe/start/stop paths, I/O accessor, and
-PCI/USB bindings. An initial lookup included a nonexistent `hci.h` path.
-The accessor was verified in `core.h`. |
-| 6 | `git describe`, `git rev-parse`, Makefile inspection, blob
-comparison, `git diff`, and `git apply --check` verified the target and
-applicability. Sandbox startup and the first isolated build attempt
-encountered exhausted `/tmp` inodes. The retry used workspace temporary
-storage and produced an x86-64 relocatable `rtw8852b.o`. The checkout’s
-`.config` disables rtw89, so this was an explicit object build. |
-| 7–8 | Read the rtw89 Kconfig, Makefile, bindings, and 20-entry
-subsystem history. Compared the actual shared-code scope with the
-narrower device named in the submission to assess benefit and regression
-risk. |
-| 9 | Checked the local stable rules against the verified diff, history,
-archive, and build result. **Unverified:** affected platform models and
-user count, first occurrence of the drops, exact trigger, electrical
-measurements, and runtime results across PCI/USB and RFE variants. |
+| 1 | Located the commit by path-limited subject search. Read `git show
+--format=fuller` and checked its subject, body, author, committer, and
+three trailers against the supplied candidate. |
+| 2 | Read the upstream patch and `--numstat`, local table, match
+macros, and probe guards. Confirmed one insertion, exact
+vendor/product/interface matching, and default QMI driver info. |
+| 3 | Ran line-limited `git blame`, path-limited file and author
+histories, macro-name history search, and ancestry checks. Confirmed the
+named historical commits and maintainer roles. The upstream commit is
+reachable from `origin/master`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both messages in
+the saved thread. Direct lore web requests returned HTTP 403 and a
+narrowly filtered mirror query timed out. The mirror’s device-subject
+search succeeded, as did retrieval of the original discussion through
+`b4`. Wider stable correspondence is unverified. |
+| 5 | Semcode was unavailable. Traced the callbacks with `git grep`,
+`rg`, and source reads through USB core, `qmi_wwan`, `usbnet`, and CDC
+WDM. Compared the local serial entries with the descriptor dump in
+`b51faf3f2e307`. |
+| 6 | Checked the exact tag, Makefile version, file history, index, and
+working file. Dry-ran the upstream diff against the index and applied it
+to a temporary copy. Compiled the local USB match functions and both
+versions of the table in a host test. The first compile encountered
+unexported-header errors. The retry with exported USB descriptor headers
+passed: **before `0x00`, after `0x20`**, with bit 5 representing
+interface 5. |
+| 7 | Read `MAINTAINERS`, Kconfig, the driver Makefile, and the latest
+20 path-limited USB networking commits to verify ownership,
+configuration, and activity. |
+| 8 | Compared the author’s test, the six reported descriptors, probe
+checks, and host-test results. I did not run a full kernel build, a
+physical-modem test, or an LTE traffic test. |
+| 9 | Read the checked-out `stable-kernel-rules.rst` and applied its
+device-ID provision to the verified one-line change. |
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/reg.h      | 2 +-
- drivers/net/wireless/realtek/rtw89/rtw8852b.c | 5 +----
- 2 files changed, 2 insertions(+), 5 deletions(-)
+ drivers/net/usb/qmi_wwan.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/reg.h b/drivers/net/wireless/realtek/rtw89/reg.h
-index 53d0c8e92831d..43987b79cd5d3 100644
---- a/drivers/net/wireless/realtek/rtw89/reg.h
-+++ b/drivers/net/wireless/realtek/rtw89/reg.h
-@@ -265,7 +265,7 @@
- #define R_AX_SPSANA_ON_CTRL1 0x0224
- 
- #define R_AX_SPS_ANA_ON_CTRL2 0x0228
--#define RTL8852B_RFE_05_SPS_ANA 0x4A82
-+#define RTL8852B_DEFAULT_SPS_ANA 0x4F42
- 
- #define R_AX_WLAN_XTAL_SI_CTRL 0x0270
- #define B_AX_WL_XTAL_SI_CMD_POLL BIT(31)
-diff --git a/drivers/net/wireless/realtek/rtw89/rtw8852b.c b/drivers/net/wireless/realtek/rtw89/rtw8852b.c
-index 356623341f65f..c3c53a6b81191 100644
---- a/drivers/net/wireless/realtek/rtw89/rtw8852b.c
-+++ b/drivers/net/wireless/realtek/rtw89/rtw8852b.c
-@@ -355,10 +355,7 @@ static const u8 rtw89_btc_8852b_bt_rssi_thres[BTC_BT_RSSI_THMAX] = {50, 40, 30,
- 
- static void rtw8852b_pwr_sps_ana(struct rtw89_dev *rtwdev)
- {
--	struct rtw89_efuse *efuse = &rtwdev->efuse;
--
--	if (efuse->rfe_type == 0x5)
--		rtw89_write16(rtwdev, R_AX_SPS_ANA_ON_CTRL2, RTL8852B_RFE_05_SPS_ANA);
-+	rtw89_write16(rtwdev, R_AX_SPS_ANA_ON_CTRL2, RTL8852B_DEFAULT_SPS_ANA);
- }
- 
- static void rtw8852b_pwr_sps_dig_off(struct rtw89_dev *rtwdev)
+diff --git a/drivers/net/usb/qmi_wwan.c b/drivers/net/usb/qmi_wwan.c
+index a44d1b9756a1d..e9873dc1d531e 100644
+--- a/drivers/net/usb/qmi_wwan.c
++++ b/drivers/net/usb/qmi_wwan.c
+@@ -1448,6 +1448,7 @@ static const struct usb_device_id products[] = {
+ 	{QMI_QUIRK_SET_DTR(0x2c7c, 0x0316, 3)},	/* Quectel RG255C */
+ 	{QMI_QUIRK_SET_DTR(0x2cb7, 0x0104, 4)},	/* Fibocom NL678 series */
+ 	{QMI_QUIRK_SET_DTR(0x2cb7, 0x0112, 0)},	/* Fibocom FG132 */
++	{QMI_FIXED_INTF(0x04b7, 0x4d22, 5)},	/* Compal EXC-T1 */
+ 	{QMI_QUIRK_SET_DTR(0x04b7, 0x8217, 8)},	/* Compal EXM-G1x */
+ 	{QMI_FIXED_INTF(0x0489, 0xe0b4, 0)},	/* Foxconn T77W968 LTE */
+ 	{QMI_FIXED_INTF(0x0489, 0xe0b5, 0)},	/* Foxconn T77W968 LTE with eSIM support*/
 -- 
 2.53.0
 
