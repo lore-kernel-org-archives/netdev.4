@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883828;
-	b=Hhxbp3X5QPEHOsier3q5bFXhv4gBn+w0Ltw8kqZHhv7XDGM2eUXCzLZXAwGQi9xc89nW
-	 LjW9ySPlO0456xgy1jrWBqZI4fL0ylS9DhXTmYxnpIfgJeU0tkHXubstomdwFOKfP4y/H
-	 AUUgnG2SaojERTYbTZ2DLQ2v7j9sjSLNg+zeCdOAB/osAjpDTTFVe9Hz24boQgOvkZpsT
-	 f5ElaBPlyDqFf2FO6J19MUyM7pksShKKlhp7pie269qAz2kl6y1t8SgWncKZXSN1gwQOr
-	 wmAxm6WMd8+yWTATFAgjoCuYUBm+CKx/Wl3itcTzWlOVWcGWHZUySZcEdTmfIfP4Cfg==
+	t=1797883829;
+	b=g9x8d8g29jEkogAuusPETowZMnJAP11mKC+fIps76oUQGjFXpzyBvn2iMg8Rm6NYjHph
+	 1KHrtw6rsUwIqCOoNevjslObMWc29eMSxetKtxrFSYwhvxbOcF92+IUgqhWw8PcxAxpCx
+	 0m90j4fvc9KrEOj1XiE7RvsluZspa5yYAZtqKb0++7XDfuqXmxn9dCPFzq+xtjTRZYxcx
+	 qGoJxjf6i0ohK67GHhzNrB+El3fZirETcfeRhu5TqTkQBXxR+LfufMd+GgzRfnCKA2AW+
+	 FjWaNXDIs06PWnXTxOvmJMkj3OWZx3hw3RbUE+J2dcyEGpkM1reVUwNl84hEKhvuGqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797883829;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6/OF8g9YsJM145mCPdyLCAmXOy61ihePIg/O+ZJB4eg=;
-	b=rDA9cafP6jZ7549rFl37RhqBQelj0ikTjA/jfCKjhC0+K2YlyHE0uLII3rfw0E9wxIRt
-	 iZ2VULpAdUYXSgrykmdEsn2Be1trhnPvM9UVqW3Ge2fqpr1eayrAeMhbj19xdbuDMdIc6
-	 yuQuLZ8DshdhxTAdPSgWKoBMO+zUaTMjWXBNYUjI7hdkAoyINivOx2JF1GuwjWMHKOHXp
-	 NOYK3b7bYY+5hubjMlel7Bg4i/u4roFCnj0BSHuAJLV3PUe+6JRhr2V6gdQxcwoE1RLzf
-	 1VfKOj9d4uFbod4sxTGaxLW0/c3GPCloIwba8YjtAYWsVAzjMwZaGB4yQD31OCmI6AQ==
+	bh=szkI2lJyPfQwdduYvHsVQGJNJ/CiFI3y4TG+dPsc2Ic=;
+	b=NBXdb3nK/K45KNfXkgpjOkNI2ZpW6l9ECNM9SBwy7WlV2j9Uoq/3krQtrJhuC4XRs9ik
+	 4uOkraGn84WkE3g4Pl3JsiWEi5Mft/CAq1bc/qnTrdfQKGscyvCSZn7fzNW2JmG2i5eJg
+	 /o9wlPbfeJxNbdPnOcUsojML5SXABvs8/BNIrvlMiP9w9qE0TKI+/5oXLOhOfb3goWgun
+	 MTy/Kr+dEMeDaetW/AoXptR3/KnWicXbLchZb6p9+VTzZtGybRbF/zYnHUX5mfaGXyhTd
+	 Y+viDlxvMgJAm6D6c2rMTmUuZxQvxixAyeZlQg05wsymXbWJxlH0AIrz/ZxA4Dbg61g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=networkplumber.org;
 	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HKE5cYx4;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=sRaaCw9K;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9989F606A337
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 20:10:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9989F606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2ACA606A33B
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 20:10:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2ACA606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HKE5cYx4
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f7607efdb3so812425ad.3
-        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 12:10:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=sRaaCw9K
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f76f7542edso122125ad.1
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 12:10:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797883827; x=1798488627; darn=vger.kernel.org;
+        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797883828; x=1798488628; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6/OF8g9YsJM145mCPdyLCAmXOy61ihePIg/O+ZJB4eg=;
-        b=HKE5cYx4KGuTZpQnl0fZI77yAYSmYMIgC7QCQgY+bd4lOwyMr1nlxuKGj6vdaTLCal
-         5JDNR4Yw/c38+NF99APolwuEgwunwxoG1sUP3AWp5/w+FUFixq4NRucrr8kJmI4BiCWM
-         in0MxraVJ8nyhItEDHBpY7rctTjGFB50jhiX92Kd26oikEOnwslnOw6EAoqE1lTWRSCM
-         wNWZ7P7r2tW1dhRTTDoWLZTY2gpDlVImfteLZYKmDZ2UqS6xHq6LOS3g2+s3dqkRPr2v
-         yB1zvQ5c1wSefeyEMMOuuO1GAVBbMqXCHSGm+RYBMBvTpflGf1fJB5IZ8vBLEzLvHmAX
-         Xg0w==
+        bh=szkI2lJyPfQwdduYvHsVQGJNJ/CiFI3y4TG+dPsc2Ic=;
+        b=sRaaCw9K6TDZltVzD+mGIy11z9O1n1BXL7E5P+tSe8n4HYowwcSv3l6q1tP95ndEoa
+         XngARmODL332O2wg43ACLmSodqCEzFqbd9m+TrwID4MMt2/YIEWKP0UqjABdGY7N4UC3
+         0YnpHXjMIlakdZKpyUT9PCeg5+1smf6/ZYbiWDYaz4SyYe3+bxlOROtoAU4W3gyV9ZXV
+         d0dC+BbatYoRSR77gUJ7mPfPRcOVUyJicksOJtkR4yIlJ7dvKp8rI8ObFK7DXwj23BFd
+         qhMh76gAw0/4X4I6j6G0DlSW9m/bGCoy0nbok9ZYjLf3uBLWgalAHl9dS9D8HXERDtbK
+         pBhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797883827; x=1798488627;
+        d=1e100.net; s=20260707; t=1797883828; x=1798488628;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6/OF8g9YsJM145mCPdyLCAmXOy61ihePIg/O+ZJB4eg=;
-        b=T0hE7CfayMUlBT5MAyFLjc7+8P2zbWwKU9lrczdl5gwy8gWZg8XozAh04jENq+03vK
-         9EqUz/aUg1NoEgQhe2JN9v2UiGQnt8j4pOLYFnS9VnKBOJmkq4RWkcdUH0w1fioFGCeo
-         bNp89ChOr9LAQzYqSrz9zZipU/L9CwEyL+hL8DomHoj238C6qjZe3z+IfHJ11mK9fAqB
-         WnYqODGVcMMN6WzUfTGbmw0mpRvtOFuXD6/H0m1hMTIk63lGZM47bilpM4hcPrlJNB2T
-         0ml6kBT2tD1jG5Vu0vpZ6UpsTzpcHZYOuxD0+XkuyY55B9xFULFsUHiSwcSb/4dJW6TP
-         z96A==
-X-Gm-Message-State: AB4q+uH4a7IysbXbyM2xYv/6XsnamneCvKomoQKCKbRJwWk9JdlWbMqu
-	Nkuo4F1WAfmrofNZC0aI6j1cBOFys7I8a+nh9haZP7SywmMjY6yQJY81zKhfWlrnQBd07Jphtge
-	iKMbc6Rg=
-X-Gm-Gg: AZFdTZfcLX/XTo+G62xpGed1jEyhZKP+Yam0OaBFGhreV8/oF8I9RYeJfV9dQU+6KRE
-	i8blKwEA9Ba4flx/eEhlsyZ6ijbtGDFVYZMRsMyXUPNxhvQMyqkv3Ze6L9qs1R2w7C1v7fx8soJ
-	cXfVTu9VBICPBHYqJJxZNt//k+ov9jRdDOqiGbQT0ahzRDg6fu36U7/8xt5tQVJGXSrxD5/RBJV
-	crwH3irHiK90vDv5YmOSu5X6DRS88twQ5TLGPc7/qrMIaAMoaiLKoNQlBmWzsZNSudG3A7Nk3KB
-	uXVbEUZoeVV83rHThks8DagrERmBBMFpS1TyRY78vZGqyAA1FX/QsEuxYFzWjIexn4IMaOs8RAu
-	0V+bjJmUvkDvAoY7biWTzysOMJhw0resEhDckNATIWrAGEGt3YcEUZ+ev/wKniVqcPjz9eaydq6
-	ExIgivnQ5BH/NxBYnHd/cdYmF7eXR4R4sxWXU2c3DeocjdcJzQxkRtvZSiHwUpFm92tGFG9mp3m
-	68GLGJ1TTy3OHE0myW4oJgrHaSC9yyuGo2qQ0YaJCXbEeClx0nHttuZcdb4nJ7o+QTnqbchcHl/
-	NksUssagk05s50yxbTISnRYLli+c+OG/EHMBeK6aCl/EsoLZNgS58iW7JR/tBUrG6BwnJETMRB5
-	OSfW0MdVG2BEu042D1UFxX64S9+3uDNBnpAE=
-X-Received: by 2002:a17:902:e5cf:b0:2f7:6566:619c with SMTP id d9443c01a7336-2f765666a5cmr8162965ad.47.1797883826962;
-        Mon, 21 Dec 2026 12:10:26 -0800 (PST)
+        bh=szkI2lJyPfQwdduYvHsVQGJNJ/CiFI3y4TG+dPsc2Ic=;
+        b=jqEQXT19plTeJ9dYgApDXAu9QGmiz6rp4ANHI1cWvY5FmhKu7AZ2Wnf07n59HW1cne
+         0yzZCneHeSTPRvh7E9Gmw8cYnPIKpdECogsfWLkG0hnBmOBswiDUpw3WkyfDx2cYZfCI
+         MKJOd4Oxx4JI3+TWf84Gmw7u/lnhAuELqjCYT/9XshuwKuSPNVIFxnb8KUyMMY7nCq2+
+         zmJdjLpgpxG4saNhZ9PzzQf8sjniQHZ+fA7+TI+2qTHMxDeOy5Lm1Gnv9t9pASID+ktW
+         ZgoTBPoXdzH0y6vs0vXKWNeEFc8RdAi5WFq31ZL6uw9nGqtNUU92eZQm7uRgCUWQqMyk
+         dn9A==
+X-Gm-Message-State: AB4q+uHEc2zFTaMZxOoz3loKgU4f9gZULJ6qRIiytB+mQyMJbkj5C0oC
+	vXfdiw6mziee9YmgB5iAK4AI2JYILA466ALZYgViCLiVo/bXFwXUTxPesmQgK/F2vjzfKlBqsHW
+	It/mJGNI=
+X-Gm-Gg: AZFdTZeE6AWOLf2j3UCpDkQNyY+VKktXwyqVIbhko7SgIHMHqtZdLFyFQy1eD9m4grp
+	LAyRDJAP/JSHpCk50peRGSTAKNLDP8Rx+yap1844m050YdlibVT2y4LgHXl5WNrEoXzdHRNqrc3
+	XX7J+gmPNtZ2SAgbeDkZIKMEFvCY4F+5DlesJi8KPoWJS1GVkP8yuxgWw/dTtxEprpjQpHVuPnD
+	PqAxKcGt96ZsM031zdJ3zbSlo8RsD66vjpevTalWcZGijm7gzT7h1MCzWd69rNYZspQP5kNPks1
+	ccrEnGRzhglecXZPq0T7qu5syR7InAKU4dSTyxy806J9IsRMVz3TZ5ys3FejSOlavb48z4sSaJ/
+	U2kJp3aN6D3L7MntqhKu0S70H1o1lU+pkt09aqqIy0iQnL+yEddO0U/I5JQ4HfFitLpDzopzAqk
+	CtoP3QFpCNa4vF2xEy2Kkscn3NcEIv13NJ0WNqixYuvnU1qaDR++B1wRzhhZi3JjQ2irpC+Hyvy
+	I4oP91zE51oxIcmVQZQ4+YzPoGBBwCKas6bJ/PCV5AO5z63q9mnHOlXr6OLpGyx6zYdURRlrzME
+	Qf3+TAwxdOZChlpdQyph7pOlKSQfU1W83EddOtY2f05xmqWq3M+KqO/L4AP+gXzNid6MkXUeR/5
+	gimGfPvFb1bhlMQ==
+X-Received: by 2002:a17:903:46c6:b0:2f7:12b2:5a11 with SMTP id d9443c01a7336-2f712b26684mr52204525ad.15.1797883828085;
+        Mon, 21 Dec 2026 12:10:28 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f75509fb9bsm18834235ad.34.2026.12.21.12.10.25
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f75509fb9bsm18834235ad.34.2026.12.21.12.10.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 12:10:26 -0800 (PST)
+        Mon, 21 Dec 2026 12:10:27 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: netdev@vger.kernel.org
 Cc: dsahern@kernel.org,
 	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2 3/7] man: tc.8: correct the OPTIONS synopsis
-Date: Mon, 21 Dec 2026 12:09:16 -0800
-Message-ID: <20261221201021.409664-4-stephen@networkplumber.org>
+Subject: [PATCH iproute2 4/7] tc: correct the options listed in usage
+Date: Mon, 21 Dec 2026 12:09:17 -0800
+Message-ID: <20261221201021.409664-5-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221201021.409664-1-stephen@networkplumber.org>
 References: <20261221201021.409664-1-stephen@networkplumber.org>
@@ -100,79 +100,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The synopsis did not match what tc actually parses. A missing '|' ran
-the -cf alternative into -timestamp; -force was shown as a prefix of
--batch rather than an independent option; the filename of -batch and
-the path of -cf were shown optional although both call missarg() when
-absent; -tshort was spelled -t[short] even though -t resolves to
--timestamp, so the shortest accepted form is -ts; and -brief was
-absent entirely.
+The usage text disagreed with the parser. It advertised -c[olor],
+but -c and -co are both consumed by the -cf/-conf branch which is
+tested first, so the shortest accepted form is -col. It showed the
+-batch filename as optional although the parser calls missarg() when
+it is absent. It omitted -help, -iec, -graph, -timestamp and -tshort,
+and listed -force only in the batch invocation line.
 
-Spell the abbreviations at the point where matches() stops being
-ambiguous, mark the mandatory arguments, and document -brief. Also
-correct the -batch description: a bare -b without a filename is an
-error, and standard input is read by passing - as the filename.
+List every option the parser accepts, spelled at its shortest
+accepted abbreviation.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- man/man8/tc.8 | 27 +++++++++++++++++++++------
- 1 file changed, 21 insertions(+), 6 deletions(-)
+ tc/tc.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/man/man8/tc.8 b/man/man8/tc.8
-index 02a2514b..7ad84de4 100644
---- a/man/man8/tc.8
-+++ b/man/man8/tc.8
-@@ -121,13 +121,15 @@ tc \- show / manipulate traffic control settings
- .P
- .ti 8
- .IR OPTIONS " := {"
--\fB[ -force ] -b\fR[\fIatch\fR] \fB[ filename ] \fR|
-+\fB[ -force ] \fR|
-+\fB[ -b\fR[\fIatch\fR] \fIfilename\fR \fB] \fR|
- \fB[ \fB-n\fR[\fIetns\fR] name \fB] \fR|
- \fB[ \fB-N\fR[\fIumeric\fR] \fB] \fR|
- \fB[ \fB-nm \fR| \fB-nam\fR[\fIes\fR] \fB] \fR|
--\fB[ \fR{ \fB-cf \fR| \fB-c\fR[\fIonf\fR] \fR} \fB[ filename ] \fB] \fR
--\fB[ -t\fR[\fIimestamp\fR] \fB] \fR| \fB[ -t\fR[\fIshort\fR] \fB] \fR|
--\fB[ -o\fR[\fIneline\fR] \fB] \fR| \fB[ -echo ]\fR }
-+\fB[ \fR{ \fB-cf \fR| \fB-co\fR[\fInf\fR] \fR} \fIpath\fR \fB] \fR|
-+\fB[ -t\fR[\fIimestamp\fR] \fB] \fR| \fB[ -ts\fR[\fIhort\fR] \fB] \fR|
-+\fB[ -o\fR[\fIneline\fR] \fB] \fR| \fB[ -br\fR[\fIief\fR] \fB] \fR|
-+\fB[ -echo ]\fR }
+diff --git a/tc/tc.c b/tc/tc.c
+index 7d69e4d5..edcd03c0 100644
+--- a/tc/tc.c
++++ b/tc/tc.c
+@@ -190,14 +190,15 @@ static void usage(void)
+ {
+ 	fprintf(stderr,
+ 		"Usage:	tc [ OPTIONS ] OBJECT { COMMAND | help }\n"
+-		"	tc [-force] -batch filename\n"
++		"	tc [-force] -b[atch] filename\n"
+ 		"where  OBJECT := { qdisc | class | filter | chain |\n"
+ 		"		    action | monitor | exec }\n"
+-		"       OPTIONS := { -V[ersion] | -s[tatistics] | -d[etails] | -r[aw] |\n"
+-		"		    -o[neline] | -j[son] | -p[retty] | -c[olor]\n"
+-		"		    -b[atch] [filename] | -n[etns] name | -N[umeric] |\n"
+-		"		     -nm | -nam[es] | { -cf | -conf } path\n"
+-		"		     -br[ief] | -echo }\n");
++		"       OPTIONS := { -V[ersion] | -h[elp] | -s[tatistics] | -d[etails] |\n"
++		"		    -r[aw] | -i[ec] | -g[raph] | -o[neline] | -j[son] |\n"
++		"		    -p[retty] | -col[or] | -force | -b[atch] filename |\n"
++		"		    -n[etns] name | -N[umeric] | -nm | -nam[es] |\n"
++		"		    { -cf | -co[nf] } path | -t[imestamp] | -ts[hort] |\n"
++		"		    -br[ief] | -echo }\n");
+ }
  
- .ti 8
- .IR FORMAT " := {"
-@@ -682,8 +684,12 @@ format and contain netlink messages.
- .SH OPTIONS
- 
- .TP
--.BR "\-b", " \-b filename", " \-batch", " \-batch filename"
--read commands from provided file or standard input and invoke them.
-+.BR "\-b", " \-batch " <FILENAME>
-+read commands from provided file and invoke them. Use
-+.B \-
-+as
-+.I FILENAME
-+to read from standard input.
- First failure will cause termination of tc.
- 
- .TP
-@@ -743,6 +749,15 @@ When\fB\ tc monitor\fR\ runs, print timestamp before the event message in format
- When\fB\ tc monitor\fR\ runs, prints short timestamp before the event message in format:
-    [<YYYY>-<MM>-<DD>T<hh:mm:ss>.<ms>]
- 
-+.TP
-+.BR "\-br", " \-brief"
-+request a terse dump from the kernel, omitting per-element detail.
-+Only
-+.B filter
-+and
-+.B action
-+dumps honour this.
-+
- .TP
- .BR "\-echo"
- Request the kernel to send the applied configuration back.
+ static int do_cmd(int argc, char **argv)
 -- 
 2.53.0
 
