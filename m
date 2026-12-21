@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874250;
-	b=CdXb9Fgwdli31aecokxhRUCcRxjARSI8nxMP5LnTbHrHMr0iR3C5WuzETj3qV6BDYRrs
-	 niA8xTvlm+Pxwb97VxKwaFlmt4n79i2O+nH8mVKsfkAR2wX9xYttLQ8cAGfdyGiWwroO2
-	 STAqDzDUhAafCd+dZrdWhOGmT0zsxyhmr9Gfmd+8WF7o4QS3pkBr9av9qAvi9ffuZXky3
-	 F8dyaK8SnOFXJ+iOFsNgee/hgy1qmHv989PrIeI88o6nUxkvTJyHibG7oUiPBWIUlk1P+
-	 FcNdf+ovNYf4ggPW2/3oO/4BR5AFBxOAcLOMaRLm31gdDSoIOHd8wjI6oMYlV5qOC1g==
+	t=1797874240;
+	b=Cop87ZxPMpZ2R5q5X1iegYvPoubo3zf/xZqrTuGNXPgskimTEmHAGcQNQyTisOqTjDWX
+	 +mjR6CD/wLkIZliE5X9JLsLdCtOF5xQHALHj97hmTT00f6vfPzJk9N7QcWarg1CGTIw7Y
+	 Y2jXcG1k68xrrMkREC8RtJ527IZDY3IXoCZ5qUMHn0vh0S2uy9/bcyVYEzkl4bO20Ls+p
+	 GwNVojPQDnyVyvyNgQHANz3Jy6g6dGyYIrcfwfDYC+hwD08utMwRuJcihZn8sdbxzFUJ7
+	 SakMbB7BIdkjwhvk3FB8UHopB2Z54M/XtyyO8yfnxiF/0vY7mcFfI3R7YRrcyX0XOlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874250;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874240;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=pDFipGK/Kqwu1SjMoTazgX98Wy5Vds08EVUOyFvsd1o=;
-	b=qCw96lsZRrV8YXZGLuycZ+UU1T1OPwPw8AbT2BL/pJdC1Oew6IbPG1S0gEKVIHVL0Lo4
-	 omRtCBQbNMgrs2BWDHQ6Efjwq9HLQDVuhq9QUPrtXZ3cLE7bOkqTyUmS6BA+eUZRd2ma4
-	 5wS08fHgy5gPw01KHhhFmDlDu+1TlJOyCfzMQavjmrLlkC/oUiyfDOAiIUSZtKPLRPe8F
-	 9Pu8QfPtf5JY8gWZ4fgkymziF5QkJe3N9B7QkL+s0PgefoDp5ELlmnfLUnCfQFY4oB0RP
-	 KHck27ClQd/fPByUYcyTTLfE8txtDp4xlYp9GSmVzOXeswnzqSkmQWLyiYlVqV9udcQ==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=uS2xVFBvnRuh8hQoULhCFNeDFjHJSDcDquU8LdX7d3c=;
+	b=dB7M5ny34drTJJGsdXuwl0R/FxBK7+Y6PbFMKX7+l8vGemAd+AwiqBn4IzLVGNehedyH
+	 f2uO7XPnNRVVSKNH+YrBoxCSfQ5qdDmaZMACrtavJMW6A7ULxY5PClvExz0g6sjmDKmMU
+	 vADiUaj1kiPB6AbcBi9RG2KCegzVBI/T0NChRQwOy15GWZ2FxRSHpyqp6ZyCCsVh8HWvS
+	 nGN0ZY++RI55+gHp4bz2gUXTuBCYOvskp3kxdHcu3FrX1XLjM11xoSK5tRDsx6mzIchnZ
+	 aDgM1lFkVfLeWUfT8lJXd2nTVGTSWuAd9EoAFBoDWJ2W6Rxsnzf+jkM8lUbwawpDeEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYUA1QGe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRp2ZwMD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F4560FD2EE;
-	Mon, 21 Dec 2026 17:30:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBEC360FB69D;
+	Mon, 21 Dec 2026 17:30:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYUA1QGe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFF641F000D9;
-	Mon, 21 Dec 2026 17:30:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRp2ZwMD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C0FE1F008B4;
+	Mon, 21 Dec 2026 17:30:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874250;
-	bh=pDFipGK/Kqwu1SjMoTazgX98Wy5Vds08EVUOyFvsd1o=;
+	s=k20260515; t=1797874240;
+	bh=uS2xVFBvnRuh8hQoULhCFNeDFjHJSDcDquU8LdX7d3c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iYUA1QGezC5Lx5dgN72anO7sRW11FtpgN4XiO7ENh2ziP3ruQIacNzxDfMO6Du+Y4
-	 ak/rAQPLfADByU4s1w1NKd4LQztlQQwdde/8Lduql6vpcSwAG+InvpHcudMf7EpkQs
-	 S40gTh4c87M6eBJWGcEheMbwbdCxiGcjWr9EWOQIOzLMmSb5PYFVAJ8w+cUR1KXBHB
-	 vGvs+lDms4ycwO7+YK5LSO5WWSbbFriTzKxswuWUxvAlJBhsvEW7cm7OPtPw4X/08o
-	 9zllOtbOEIWDxsStCdK/o7i+bA+WqdMyDeQAOvpyhhqlxoMTw+BmW2afwpMFrRQfWS
-	 3/pHyyeU3ozkw==
+	b=nRp2ZwMDpBQwxlNxisZLkFO1zCPa3gMJbV5uZgUxjU5/091aSgM073OOQxo8Q7vF9
+	 eM/JDXIwBWpquCoX/zV3fQPPaYgxeRtguAzsKRE5zyMwU2DJrEehB3E8PXVxoDAX3P
+	 HkwrqROgITkKyfi+jCaqsNJpU28+wYJGD2qil58xneb3c//oorZd8n0ckYVf8/5/m3
+	 0YNLyv/m/J3FOAcFoyHzPsX+4HhTFNP+HOq0P+06GXMSTp9OceITkBAFoQw7esrEpC
+	 rbYHJRqFOQKrO6gvL/Xdos1P56khj0WkVKJM1MifJaSES9wvbWKT72uK1QJS+sTkXe
+	 5tJRev1quSbIg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Heyang Tan <thy15333007817@163.com>,
-	Jeff Chen <jeff.chen_1@nxp.com>,
+Cc: Daniel Golle <daniel@makrotopia.org>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
+	linux@armlinux.org.uk,
+	hkallweit1@gmail.com,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: nxpwifi: validate monitor RX extra-header length
-Date: Mon, 21 Dec 2026 11:57:57 -0500
-Message-ID: <20261221171316.1184659-562-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: sfp: add quirk for TP-LINK SM410U
+Date: Mon, 21 Dec 2026 11:57:52 -0500
+Message-ID: <20261221171316.1184659-557-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,326 +72,224 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Heyang Tan <thy15333007817@163.com>
+From: Daniel Golle <daniel@makrotopia.org>
 
-[ Upstream commit e7c7c4ca5c41c38bcd6bb08ab57f6ce53f4ed0df ]
+[ Upstream commit 01b99e9d0d6260846e4256abb0d500d7985a8215 ]
 
-nxpwifi_recv_packet_to_monif() assumes that rxpd_extra_info fits
-between the rxpd header and the start of the 802.11 frame.  It ensures
-that rx_pkt_offset is at least sizeof(*rxpd), but the following check
-only proves that sizeof(struct ieee80211_hdr) bytes starting at
-rx_pkt_offset are present.
+The TP-LINK SM410U is a 2.5G copper module which is based on RealTek
+RTL8221B, but doesn't seem to offer any way to access the PHY over I2C.
+Add a quirk to disable in-band which isn't supported by the PHY.
 
-If a malformed descriptor sets RXPD_FLAG_EXTRA_HEADER with a
-rx_pkt_offset below sizeof(*rxpd) + sizeof(ext), the 32-byte copy from
-rxpd + 1 can extend past the descriptor-reported end of the frame.  For
-example, when rx_pkt_offset is sizeof(*rxpd), skb->len can be only
-sizeof(*rxpd) + sizeof(struct ieee80211_hdr), while the extra-header
-copy reads through offset sizeof(*rxpd) + sizeof(ext) - 1.
-
-Reject such descriptors before copying rxpd_extra_info.  A single check
-next to the existing flag extraction also covers the HE copy site.
-
-The normal skb allocation has enough slack that the over-read stays
-within the allocation, so this is a defensive bounds fix.
-
-Signed-off-by: Heyang Tan <thy15333007817@163.com>
-Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
+Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Link: https://patch.msgid.link/172a4fed74d35b1be51f4e8aba2222aa33845b08.1791679663.git.daniel@makrotopia.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e7c7c4ca5c41c` to the checked-out Linux v7.3.6 tree.** Its
-nxpwifi driver accepts a monitor RX descriptor whose claimed metadata
-overlaps the 802.11 frame. That can produce incorrect radiotap
-timestamps or channel flags. In the shortest packet the existing checks
-accept, the 32-byte metadata copy can also read two bytes past
-`skb->len`. The four-line fix applies cleanly, compiles, and uses an
-error path that already frees the packet. [Local
-parser](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:590) · [Caller and error
-handling](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/sta_rx.c:194)
+# net: sfp: add quirk for TP-LINK SM410U: backport to 7.3.6?
 
-### Phase 1 — Commit message
+**Answer: YES.** This is a one-line SFP hardware quirk using a helper
+that already exists in this tree, and the patch applies cleanly.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `wifi: nxpwifi` is the subsystem. The verb is
-`validate`. The stated intent is to check that the optional RX metadata
-fits before the frame starts. |
-| 1.2 Tags | The complete trailer list is `Signed-off-by: Heyang Tan
-<thy15333007817@163.com>` and `Signed-off-by: Jeff Chen
-<jeff.chen_1@nxp.com>`. There are no other trailers. |
-| 1.3 Body | The author identifies a missing lower bound on
-`rx_pkt_offset`, describes the conditional over-read, and says the
-normal skb allocation has sufficient slack. The message gives no
-affected version, crash trace, or field report. |
-| 1.4 Hidden fix | The subject describes the fix directly. The
-underlying bug is accepting an inconsistent descriptor and interpreting
-frame bytes as receive metadata. |
+## Phase 1: Commit message forensics
+- **Step 1.1** Record: subsystem `net: sfp:`. The verb is "add quirk".
+  It makes the TP-LINK TL-SM410U 2.5G copper SFP run without in-band
+  autonegotiation.
+- **Step 1.2** Record: tags are Signed-off-by Daniel Golle (author),
+  Reviewed-by Andrew Lunn (PHY/phylink maintainer), Link to
+  patch.msgid.link, and Signed-off-by Jakub Kicinski (netdev
+  maintainer). There is no Reported-by, Tested-by, Fixes: or Cc: stable.
+- **Step 1.3** Record: the module uses a RealTek RTL8221B PHY that
+  cannot be reached over I2C. The PHY does not support in-band
+  autonegotiation, so the host-side link has to run without it. The
+  symptom (a module that does not link properly) is implied, not stated.
+  No kernel versions are mentioned.
+- **Step 1.4** Record: this is not a hidden fix. It is an explicit
+  hardware quirk, which is an exception category.
 
-### Phase 2 — Diff and correctness
+## Phase 2: Diff analysis
+- **Step 2.1** Record: `drivers/net/phy/sfp.c` gains one line (plus a
+  blank line) in the `sfp_quirks[]` table. No functions change. It is a
+  single-file surgical change.
+- **Step 2.2** Record:
+  - Before: a module with vendor "TP-LINK" and part "TL-SM410U" matches
+    no quirk.
+  - After: `sfp_lookup_quirk()` matches it, and `sfp_quirk_oem_2_5g()`
+    runs through `quirk->support` (`sfp-bus.c:328`). That sets
+    2500baseT_Full, sets the 2500BASE-X interface and clears the Autoneg
+    bit.
+  - Matching is exact on vendor and part (`sfp_match` with
+    prefix=false), so no other module is affected.
+- **Step 2.3** Record: the category is (h), hardware workaround (quirk
+  table entry). Clearing Autoneg in the SFP caps makes phylink leave in-
+  band AN off for this PHY-less module (`phylink.c:3818-3840`, the
+  `phylink_sfp_config_optical` path).
+- **Step 2.4** Record: the change is obviously correct: one table entry
+  that reuses an existing, long-used helper. Regression risk is
+  essentially zero outside modules whose EEPROM reads exactly "TP-
+  LINK"/"TL-SM410U".
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `drivers/net/wireless/nxp/nxpwifi/util.c`,
-one function, four lines added including a blank line, zero removed. |
-| 2.2 Before and after | Previously, the parser checked that the base
-descriptor fit before the frame and that an 802.11 header fit after the
-offset. It then copied the extension whenever its flag was set. The new
-guard returns `-EINVAL` if the flagged extension does not fit before the
-frame. It executes before both the initial copy and the later High
-Efficiency (HE) copy. |
-| 2.3 Mechanism | The local types measure 48 bytes for `struct rxpd`, 32
-for `struct rxpd_extra_info`, and 30 for `struct ieee80211_hdr`. The
-existing frame-length check therefore leaves a possible two-byte logical
-over-read. Even with ample skb data, overlapping the frame makes the
-metadata interpretation wrong. |
-| 2.4 Quality | Combined with the existing `rx_pkt_offset <= skb->len`
-check, the new lower bound proves that the complete extension lies
-inside the skb and ends by the frame start. Equality is accepted, the
-guard is inactive for unflagged descriptors, and the caller frees a
-rejected skb. Regression risk is very low. |
+## Phase 3: Git history
+- **Step 3.1** Record:
+  - `sfp_quirk_oem_2_5g` was introduced by 50e96acbe1166 ("net: sfp: add
+    quirk for 2.5G copper SFP", ~v6.5) for an identical module class:
+    PHY not accessible, 2500base-X with no negotiation.
+  - It is also used by e27aca3760c08 (FS), cd4a32e600617 (FS), and
+    911e2c050963c (ZOERAX, YT8821-based).
+  - All of these are present in this tree.
+- **Step 3.2** Record: no Fixes: tag. This adds support for a device, so
+  there is no buggy commit to trace.
+- **Step 3.3** Record: the last sfp.c commits in this tree are
+  03fa69146f2fe (XGSPONST2001) and f53167e29b8e9 (prefix match), both
+  mainline v7.3. `git log v7.3..HEAD -- sfp.c` is empty. The patch is
+  standalone.
+- **Step 3.4** Record: Daniel Golle is a regular phy/sfp contributor
+  (OpenWrt/MediaTek). In linux-next his only other `drivers/net/phy`
+  commit is the unrelated 4b1d5d51528a2 (mii_bus hooks).
+- **Step 3.5** Record: the only dependency is `sfp_quirk_oem_2_5g` and
+  the `SFP_QUIRK_S` macro, and both exist in this tree. It can apply
+  standalone.
 
-### Phase 3 — Git history
+## Phase 4: Mailing list
+- **Step 4.1** Record:
+  - `b4 dig` found a single v1, "[PATCH net-next] net: sfp: add quirk
+    for TP-LINK SM410U" (2026-10-11), with no other revisions.
+  - Andrew Lunn gave Reviewed-by. The patchwork bot confirms it was
+    applied to net-next as 01b99e9d0d62.
+  - The submitted version appended the line after ZOERAX. The committed
+    version sits in alphabetical order before Turris, so Jakub reordered
+    it when applying.
+  - There were no NAKs and no stable discussion.
+- **Step 4.2** Record: Russell King, Andrew Lunn, Heiner Kallweit and
+  the netdev maintainers were all on To/Cc.
+- **Step 4.3** Record: there is no Reported-by or bug link to follow.
+- **Step 4.4** Record: it is a standalone single patch, not part of a
+  series.
+- **Step 4.5** Record: nothing about this patch on the stable list. The
+  stable-queue release history shows many similar SFP quirk additions
+  shipped, which is the relevant precedent:
+  - 6.5.13 and 6.6.3 (FS 2.5G copper quirk, which uses the same helper)
+  - 6.12.24, 6.12.50, 6.12.75, 6.12.83, 6.12.111, 6.12.117
+  - 6.18.16, 6.18.24, 6.18.53, 6.18.61
+  - 6.19.6, 6.19.14
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Both copy sites and the original checks trace to
-`73b01e57ed3e3`, Jeff Chen’s addition of the IW61x driver. Ancestry
-checks place its first mainline release at v7.3 and confirm it is in
-local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. I
-inspected the introducing commit identified by blame and its subsequent
-local file history. |
-| 3.3 File history | The two later local `util.c` commits are
-`00c786a7581e6` (static-analysis fixes) and `ff9b465ddb95d` (station-
-list locking). Neither changed the blamed checks or copies. |
-| 3.4 Author | Heyang Tan also authored `93a443bb4e911` and
-`5033daff1534a`, two nxpwifi debug-output bounds fixes. `MAINTAINERS`
-lists Jeff Chen, the candidate’s committer and second signatory, as
-driver maintainer. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:19769) |
-| 3.5 Prerequisites | The flag, types, variables, and error handling all
-exist locally. Comparing local `util.c` to the candidate’s parent showed
-differences only in the unrelated debug-output function. The fix stands
-alone. |
+## Phase 5: Code semantics
+- **Step 5.1** Record: no functions are modified, only table data.
+- **Step 5.2** Record: `sfp_lookup_quirk()` is called once at module
+  insertion (`sfp.c:2677`, `sfp_sm_mod_probe`).
+- **Step 5.3** Record: `quirk->support` is applied in
+  `sfp_module_parse_caps` (`sfp-bus.c:328`), and phylink consumes the
+  resulting caps.
+- **Step 5.4** Record: the path is reached when a user plugs this module
+  into an SFP cage. It is hardware-triggered, not a security path.
+- **Step 5.5** Record: four other entries use the same helper for the
+  same class of module.
 
-### Phase 4 — Mailing-list evidence
+## Phase 6: Local tree
+- **Step 6.1** Record: the tree is v7.3.6 (`git describe`, Makefile
+  7/3/6). `sfp_quirk_oem_2_5g` is at `sfp.c:486`, and the context lines
+  (XGSPONST2001, Turris) are present.
+- **Step 6.2** Record: `git apply --check` succeeds with "Hunk #1
+  succeeded at 632 (offset -13 lines)". The missing XikeStor entry sits
+  outside the diff context, so it applies cleanly.
+- **Step 6.3** Record: no TP-LINK entry exists in this tree, and none is
+  queued in `stable-queue/queue-*`.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched v2 by patch ID. It found
-v1 on October 29 and v2 on November 1, 2026. Jeff Chen questioned when
-the copy could exceed `skb->len` and suggested using the sizes of the
-actual objects. V2 addressed both points. The retrieved thread contained
-no NAK or stable nomination. [Maintainer
-review](https://lore.kernel.org/linux-
-wireless/20261030113042.3895883-1-jeff.chen_1@oss.nxp.com/) · [V2 and
-author response](https://lore.kernel.org/linux-
-wireless/20261101073039.589-1-thy15333007817@163.com/) |
-| 4.2 Recipients | `b4 dig -w` listed Jeff Chen, designated reviewer
-Francesco Dolcini, Johannes Berg, `linux-wireless`, and `linux-kernel`,
-as well as the author. The retrieved review reply was from Chen. |
-| 4.3 Bug report | V1 says static analysis found the issue and the
-author confirmed it with a KASAN reproducer. The retrieved thread
-contains no KASAN trace, independent test result, affected-user count,
-or production failure report. [Original
-submission](https://lore.kernel.org/linux-
-wireless/20261029032957.1422-1-thy15333007817@163.com/) |
-| 4.4 Series | Both revisions were single patches. Searches by author,
-function, and extra-header terminology returned v1, Chen’s reply, and
-v2. No companion patch or later revision appeared. |
-| 4.5 Stable discussion | Searches of the stable archive by subject and
-by driver plus extra-header terminology returned no matches. |
+## Phase 7: Subsystem
+- **Step 7.1** Record: `drivers/net/phy` (SFP). Importance is IMPORTANT
+  for routers and embedded networking (OpenWrt-class hardware).
+- **Step 7.2** Record: the quirk table is actively maintained, with
+  frequent device additions.
 
-### Phase 5 — Code semantics and reachability
+## Phase 8: Impact and risk
+- **Step 8.1** Record: only owners of the TP-LINK TL-SM410U module are
+  affected.
+- **Step 8.2** Record: the trigger is inserting the module. It is
+  deterministic, not a race.
+- **Step 8.3** Record: without the quirk, phylink would set up the link
+  with in-band AN, which the PHY does not support. The likely result is
+  no link or a wrong mode; this is inferred from the identical
+  50e96acbe1166 case and not directly confirmed for this module.
+  Severity is MEDIUM: hardware does not work, no crash.
+- **Step 8.4** Record: the benefit is moderate (the module works). The
+  risk is negligible: a one-line exact-match table entry. The ratio is
+  clearly favorable.
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | Only `nxpwifi_recv_packet_to_monif()` changes. |
-| 5.2 Callers | Its sole local call site is
-`nxpwifi_process_sta_rx_packet()`, gated by `enable_net_mon` and packet
-type `PKT_TYPE_802DOT11`. The caller’s earlier length checks do not
-validate the optional metadata region. [Station RX
-path](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/sta_rx.c:166) |
-| 5.3 Callees and output | The parser uses extension fields for radiotap
-data including timestamp and channel flags, removes the RX descriptor
-with `skb_pull()`, makes room with `skb_cow_head()`, prepends radiotap,
-and hands the skb to `netif_rx()`. The new rejection occurs before those
-operations. [Radiotap construction](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:633) |
-| 5.4 Reachability | SDIO receive or deaggregation, directly or through
-the RX workqueue, reaches `nxpwifi_handle_rx_packet()`, then station RX,
-then the monitor parser. Userspace can configure monitor operation. The
-descriptor comes from the device RX path. I found no evidence that an
-unprivileged user can directly choose its offset or flags. [SDIO
-dispatch](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/sdio.c:983) · [RX
-dispatch](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/txrx.c:18) |
-| 5.5 Similar patterns | The second copy is under `format ==
-NXPWIFI_RATE_FORMAT_HE && has_ext`, so the same guard covers it.
-Searching nxpwifi and the neighboring mwifiex driver found no additional
-parser using this extension type or flag. [HE copy](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:831) |
+## Phase 9: Synthesis
+- **Step 9.1** Evidence:
+  - For: a hardware quirk using an existing helper, applied the same way
+    as precedents already shipped in stable; reviewed by the phylink
+    maintainer; applies cleanly; zero risk to other hardware.
+  - Against: it went to net-next rather than net, and nobody tested it
+    besides the author.
+  - Unresolved: the exact failure symptom without the quirk.
+- **Step 9.2** Stable rules checklist:
+  1. Obviously correct and tested: PASS (one table line, maintainer-
+     reviewed).
+  2. Fixes a real issue for users: PASS (the module needs the quirk to
+     link correctly).
+  3. Important issue: PASS under the hardware quirk exception.
+  4. Small and contained: PASS (+2 lines, one file).
+  5. No new features or APIs: PASS (a quirk entry, no new code).
+  6. Applies to this tree: PASS (`git apply --check` clean).
+- **Step 9.3** Record: exception category is hardware quirk (an SFP
+  quirk table entry).
+- **Step 9.4** Record: YES.
 
-### Phase 6 — Local applicability
+**Summary:** without this entry, a TP-LINK TL-SM410U 2.5G copper SFP (an
+RTL8221B PHY the host cannot reach) is configured with in-band
+autonegotiation that its PHY does not support. The entry routes it to
+the existing `sfp_quirk_oem_2_5g` handling, the same as the OEM, FS and
+ZOERAX 2.5G copper modules. This is the standard SFP quirk exception,
+with clear precedent in stable and no dependencies for 7.3.y.
 
-| Step | Record: |
-|---|---|
-| 6.1 Target | `git describe HEAD` returned `v7.3.6`, commit
-`1a0388846138`. The Makefile agrees. Direct inspection confirmed both
-unchecked copies in this checkout. |
-| 6.2 Application | `git apply --check --verbose` succeeded with a
-seven-line offset and no conflict. I applied the exact diff to a
-temporary copy of the local driver and compiled the patched `util.o`
-against this checkout. No backport adjustment was needed. |
-| 6.3 Equivalent fix | Inspection of the parser and caller, local file
-history, and a path-limited history search found no equivalent guard in
-this tree. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** in the requested classification. The
-affected code belongs to the NXP IW61x wireless driver’s monitor receive
-path. Its SDIO configuration depends on CFG80211 and MMC. [Driver
-Kconfig](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/Kconfig:12) |
-| 7.2 Activity | The latest 20 local driver commits show active
-maintenance, including beacon-length validation, RX reorder fixes, and
-SDIO error handling. Blame independently establishes the age of this
-particular bug. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users capturing monitor traffic with the affected
-driver. The current checkout’s saved `.config` disables NXPWIFI and MMC,
-so a kernel built with that configuration would not exercise the path. |
-| 8.2 Trigger | Monitor reception must be enabled, and the device must
-supply an 802.11 RX descriptor claiming an extension with insufficient
-space before the frame. Field frequency and unprivileged control of the
-descriptor are unverified. |
-| 8.3 Severity | **LOW for demonstrated operational impact.** Code
-inspection establishes incorrect capture metadata and a source-level
-copy extending up to two bytes beyond logical packet data. The SDIO path
-allocates aligned buffers and trims packets to their logical length,
-consistent with the author’s account of normal allocation slack. I found
-no demonstrated crash, disclosure, or corruption of kernel memory. [RX
-allocation](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:1122) |
-| 8.4 Trade-off | The benefit is specific: malformed input is discarded
-before it can produce a misleading capture record. The cost is one
-guarded comparison, with existing ownership and cleanup rules. That
-favors backporting even with limited field-impact evidence. |
-
-### Phase 9 — Stable rules and decision
-
-**9.1 Record:** The evidence for inclusion is the demonstrably incorrect
-parser bound, its presence in v7.3.6, maintainer review, and clean
-application and compilation. The limiting evidence is the narrow
-monitor-only path, normal allocation slack, and lack of a field report.
-The outstanding questions concern frequency and runtime consequences.
-Neither is needed to establish the parsing error.
-
-**9.2 Record:** I applied the six requested criteria using the
-checkout’s stable rules, which also allow concrete correctness problems
-below crash severity. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **PASS** | The bounds follow from
-the local types. The patched object built, and five compile-time
-boundary checks passed. Hardware runtime testing remains unverified. |
-| 2. Fixes a real user-affecting bug | **PASS** | The monitor output
-path consumes frame bytes as radiotap metadata when the regions overlap.
-|
-| 3. Important enough for stable | **PASS** | A concrete packet-boundary
-violation affects capture correctness. This judgment does not depend on
-a security or crash claim. |
-| 4. Small and contained | **PASS** | Four added lines in one driver
-function. |
-| 5. No new feature or API | **PASS** | The sole change rejects an
-inconsistent descriptor through an existing error return. |
-| 6. Applies to this tree | **PASS** | The exact upstream diff applied
-and the changed translation unit compiled against v7.3.6. |
-
-**9.3 Record:** No exception category is needed. This is a receive-
-parser bounds fix.
-
-**9.4 Record:** The technical merits support inclusion in this checkout.
-The guard enforces the layout the parser already assumes, covers both
-copies, and has a verified cleanup path.
-
-### Verification
-
-- **Phase 1** — Matched the subject in path-limited git history. `git
-  show` confirmed the full message, author, committer, and both
-  trailers.
-- **Phase 2** — Read the full function, diff, and type definitions. `git
-  show --numstat` confirmed `+4/−0`. Kernel compile-time assertions
-  verified the 48-, 32-, and 30-byte sizes. Five assertions using the
-  patch’s predicate checked the flag-clear case and the lower, exact,
-  and above-boundary cases.
-- **Phase 3** — Blamed both copy sites, inspected the introducing
-  commit, ran release-tag and `HEAD` ancestry checks, and searched path-
-  limited file and author histories. Checked roles in `MAINTAINERS`.
-- **Phase 4** — Ran `b4 dig` in default, revision, recipient, and mbox
-  modes. Read all three archived messages. Direct web opens and GET
-  searches failed, but the thread mbox and lore’s POST search interface
-  succeeded. The stable archive explicitly returned “No results found”
-  for both queries.
-- **Phase 5** — With no semcode tool available, used `git grep` and
-  direct reads of SDIO, RX workqueue, dispatch, station RX, monitor
-  configuration, and radiotap code. These established the caller, gates,
-  packet ownership, and both copy sites.
-- **Phase 6** — Checked `git describe`, the Makefile, local source,
-  candidate ancestry, parent diff, and local history. Dry-ran and
-  applied the diff, built `util.o` in a temporary directory, and
-  confirmed the resulting object contains the changed function. The
-  tracked driver files remained clean.
-- **Phase 7** — Read the driver Kconfig, maintainer entry, and the
-  latest 20 path-limited driver commits.
-- **Phase 8** — Checked the saved configuration, RX buffer allocation
-  and trimming, descriptor fields consumed, and monitor delivery.
-  **Unverified:** hardware runtime behavior, field frequency, direct
-  unprivileged control, and production crash or disclosure. The KASAN
-  result is the author’s report.
-- **Phase 9** — Compared the verified scope, failure mode, test
-  coverage, and apply result with the local stable rules. The decision
-  rests on capture correctness and the bounded change.
+## Verification
+- [Phase 1] Read 01b99e9d0d626 in linux-next and confirmed the tags as
+  listed.
+- [Phase 2] Read `sfp_quirk_oem_2_5g`, `sfp_match` and
+  `sfp_lookup_quirk` in this tree (exact match, prefix=false). Confirmed
+  `quirk->support` is applied at `sfp-bus.c:328`, and that phylink's
+  `phylink_sfp_config_optical` handles Autoneg/inband.
+- [Phase 3] `git log -S sfp_quirk_oem_2_5g` shows 50e96acbe1166,
+  e27aca3760c08, cd4a32e600617 and 911e2c050963c. Read the 50e96acbe1166
+  message: same PHY-inaccessible, no-negotiation scenario.
+- [Phase 3] `git log v7.3..HEAD -- drivers/net/phy/sfp.c` is empty.
+- [Phase 4] `b4 dig -a` found a single v1 net-next submission. The lei
+  thread fetch showed Andrew Lunn's Reviewed-by and the patchwork-bot
+  apply notice. The submitted placement differs from the committed one
+  (reordered on apply).
+- [Phase 4] grep of `stable-queue/releases` found the SFP quirk
+  backports listed in 4.5, including the FS 2.5G copper quirk with the
+  same helper in 6.5.13 and 6.6.3.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` of the
+  format-patch succeeded with an offset of -13 lines.
+- UNVERIFIED: the exact runtime symptom on this module without the quirk
+  (no link vs. degraded mode). The commit only says in-band is
+  unsupported, and the conclusion does not depend on it.
 
 **YES**
 
- drivers/net/wireless/nxp/nxpwifi/util.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/net/phy/sfp.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/wireless/nxp/nxpwifi/util.c b/drivers/net/wireless/nxp/nxpwifi/util.c
-index cf94fba22f791..7dd122f3c7f58 100644
---- a/drivers/net/wireless/nxp/nxpwifi/util.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/util.c
-@@ -623,6 +623,10 @@ int nxpwifi_recv_packet_to_monif(struct nxpwifi_private *priv,
+diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
+index 96361584791b4..85e57a16bb529 100644
+--- a/drivers/net/phy/sfp.c
++++ b/drivers/net/phy/sfp.c
+@@ -645,6 +645,8 @@ static const struct sfp_quirk sfp_quirks[] = {
+ 	// match the part as a prefix.
+ 	SFP_QUIRK_F_PREFIX("OEM", "XGSPONST2001", sfp_fixup_potron),
  
- 	has_ext = rxpd->flags & RXPD_FLAG_EXTRA_HEADER;
- 
-+	if (has_ext &&
-+	    rx_pkt_offset < sizeof(*rxpd) + sizeof(ext))
-+		return -EINVAL;
++	SFP_QUIRK_S("TP-LINK", "TL-SM410U", sfp_quirk_oem_2_5g),
 +
- 	if (has_ext)
- 		memcpy((void *)&ext, (void *)(rxpd + 1), sizeof(ext));
- 
+ 	SFP_QUIRK_F("Turris", "RTSFP-2.5G", sfp_fixup_rollball),
+ 	SFP_QUIRK_F("Turris", "RTSFP-10", sfp_fixup_rollball),
+ 	SFP_QUIRK_F("Turris", "RTSFP-10G", sfp_fixup_rollball),
 -- 
 2.53.0
 
