@@ -1,70 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797844476;
-	b=W6AGgOxQeF5AL2WH2HDZpbBEWKw9I98L8jybhRkOZgNzFEEHKHSiWVp1KGBV2IFbQBjV
-	 +X2JQ577rIEuCvvuc2XuMi+cHPj8fQFsw9D3sNjkLsdRU8unoripYvSpmj4jon9/kJdna
-	 MIrjWPBWZUSAh2/6NUknRpFvTO3g+InQO5epNqY6jachvwu+hdTk8h64r1aREj+tKRmrP
-	 gB898kKt0VJwJiAwaJX/Y5wh010p2SrxiAtvMl+1gj9wwVzRrJCOJHSVgTq7t2/xt8sOQ
-	 G6kEaPNodNVojS3X8GBj630ekaBAlWk/oVgVAvju+BCRvfdrQ5coa7BHdwcjIvaJMdA==
+	t=1797845107;
+	b=QUTfFM03YwuE3i5RQ/cGKV6GSy/0QpZhATH6FIexo2sUR1TEhoOwUQ6NLbDoyQk1TntL
+	 O7bwKZlbZoQh7hOMLugXa8tiGArD/H0JM+DN8ignkCkX6MNp9lljXdX9fKZDHs6uNw5jI
+	 FC7WRQismXDb8haXSmjiHFqlVhRnF9vhnv+exCon7rlMarH/LaIATDPMeykf+mA0JhbPH
+	 vX6bfMt9sT95jynFRwIVQDpI9aGmh+f52Wv8e2qoVpRJ3m5MiI3j9dxjKvWfdaTRSBGYK
+	 7SRhfoYHtGxR77sCPI9XumzxzKcoryyIrtANLs6pLO/oApRVF0b3epjg7EjwdwW7j7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797844476;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TQGYeVOaB87WcZYmpgH7e3clSzMfqf+VKnjJBMZ50mw=;
-	b=r/VzNhSNKd/WywQ2MqchzQza7nU7vjGzI9CT3oFvA/WVh5RcUeK6oLxJWID4BL94RR3l
-	 5+Dg19YUTWGBHXoITJKCLJlFt8L2hxQ+2wmW2i4+fUSjX4kXgPwn+LPh41XdmKt+Yt3rD
-	 7Bl8yVedgRS/pJpWO61eg6IJDWNzQugwo7zMOd6E3vY7FyalOjdbQUA8gwdJrtbn73/Ri
-	 XcObLaoZK2MfizIxq8T4gystfLvw0dTDryosJ3NzPXVD6yPn/AMKK2SLsej0GM00td87d
-	 Vb1Vqls/z4yx/Fd+hDR9WwEayohtpM0sZI2NQk3UHPNPvNeGbG91s9U7hBMJ6z3813Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845107;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=3qNmhxhrCICJaGMl/ldtlXzsRPtEYla8OvpPcjTS4fM=;
+	b=oykhxT4jmOjWayLu+i16KVIkTnOs1CPuJb1Tb3DH7KSo2/4tOk94mEHmS+QvO3skD4Jz
+	 ev9BSWZOGSYoGEAreYtq3Q7KBCtGM1qYiWpdn20b/NRhjZz+Sh3oOLugnqypDnnx0nUES
+	 vx4KrLLfKZfh3Y9NxNBo8yfOecV/IE2/YZxr49xoyRhhD3dAtC4H4gdri8uzwFr+ursFi
+	 z3GovcjmQBtGxhU6CHFzAMGHmYi4Y6iWuT6QlLvk8MsO/rfLcVhqlyWh40JWrOzO6eupa
+	 JT+ZzrVhu6oYV3Hl7Ih94vHgJm9BaL8Ndcx1M20jIl18rb8hYdziD8KBQkWp/JE6gWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=osdev.it;
-	spf=pass smtp.mailfrom=osdev.it;
-	dkim=pass header.d=osdev.it header.i=@osdev.it header.a=rsa-sha256 header.s=purelymail3 header.b=JggwrDzh;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=f0UyNLiQ;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9YZYTOC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6789C606A334
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 09:14:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6789C606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=osdev.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=osdev.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F38DB606A31A;
+	Mon, 21 Dec 2026 09:25:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osdev.it header.i=@osdev.it header.a=rsa-sha256 header.s=purelymail3 header.b=JggwrDzh;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=f0UyNLiQ
-DKIM-Signature: a=rsa-sha256; b=JggwrDzhtvFGfdngGFmPUnnw/cJtEFbItIDuQtK57jkvu7g7FWhwHZAG3zFHmGQtt3EnPPffsc4rmLIqu4onk3K5MSwc9MwR1phXVwX7zrH5HQURtcLt9xq9lrw/b7/Q9Mf7whoFlDxtjNmG1TJvpPsr0e0Zozof51Re10c8eHRkZP7L9jbcCRJVmRKRfuo/RBxfUb2jdnrSzrTcfjV8mmKwzZUfIurPIl4ob57HMG0YsgmdQ+OPlt/VPR/GQbMvCz2VIx1Y3xN0GNTswdhi8c7RUN/VecCCVNDzjBsaegGTz7hrBZ0KzLqikJfpm/ITIh9CBmU78m0DUy8EXXkgjg==; s=purelymail3; d=osdev.it; v=1; bh=pBrkeFD41ZUTFb+AQZwpCAkTC4jerYj9Ctz+hHutyS4=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=f0UyNLiQPaEPALVYoeC13vXYk9mga2ccXL31LDCLbbxtCApW8QCiU2xLJnWM045UE8cL+NLLf79nxjrNQtqE9drJ/wyeaEAI1zfU0dVHHseGnJPnnIaVNOvz7iksJJ8M7k6U9ZU4PMsOhDE/9FgDbVRWMPZpF6GiR/rX+m1ax+8va2rQ8I0eqK3bzW+ITHJAYKyJbqym6cCuB1VA5lhlRPzBUPlLFuHpB91Dgh6w1tCFmTH2W+AkwyT4M4R2E4YTsmgzlUQSRhTrxT6PG7y5lfwWtLdmYT8bxI/9RrV3ZyhMK3gb3f8M+l2g7BUnaK8qNN5u8gIlPhAl2dCvoR3VMg==; s=purelymail3; d=purelymail.com; v=1; bh=pBrkeFD41ZUTFb+AQZwpCAkTC4jerYj9Ctz+hHutyS4=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1915243:72369:null:purelymail
-X-Pm-Original-To: netdev@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1364916417;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Mon, 21 Dec 2026 09:13:52 +0000 (UTC)
-Date: Mon, 21 Dec 2026 10:13:47 +0100
-From: Stefano Garzarella <sgarzare@osdev.it>
-To: Bobby Eshleman <bobbyeshleman@gmail.com>
-Cc: Stefano Garzarella <sgarzare@redhat.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
-	Jason Wang <jasowangio@gmail.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
-	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Donald Hunter <donald.hunter@gmail.com>, 
-	Eric Dumazet <edumazet@kernel.org>, George Zhang <georgezhang@vmware.com>, 
-	Andy King <acking@vmware.com>, Dmitry Torokhov <dtor@vmware.com>, 
-	Willem de Bruijn <willemb@google.com>, virtualization@lists.linux.dev, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, sargun@sargun.me, jlinbox@meta.com
-Subject: Re: [PATCH net-next v9 0/7] vsock: assign the guest vsock device to
- a network namespace
-Message-ID: <ayjsifAxj3psIYX8@sgarzare-osdev>
-References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
- <ayV1d0rVxDGi1LX/@devvm29614.prn0.facebook.com>
- <ayW2bH0v6IQFuned@devvm29614.prn0.facebook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9YZYTOC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27AFF1F000D9;
+	Mon, 21 Dec 2026 09:25:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797845106;
+	bh=3qNmhxhrCICJaGMl/ldtlXzsRPtEYla8OvpPcjTS4fM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=G9YZYTOCcCxgFtN8GzKKI1RuzKz/CCBflGbDl/Q/GSLBuPkT77QKSDfs9jTbcLDv5
+	 H4y5tL4Ag8DXAARx5d4VHV0E8vtwywixkSrMA8micU+yUsLW1FNq+udRZND4Ltp85L
+	 veKF1/ddEYFvaXaK/srcqQtaRejYaIc9U8kmaRVlPf6cFvdRvWHnm+wSGg6GA0rcpX
+	 /vYzZ8uANKDR7DFd9niYx2Bp3mi6sYxJxIEv5JTTqnOnvZrUNK8h/zrI70xGKYgZX9
+	 czjP/12hSW2jQWXeSt7VcQ7FDfhIeAuSZU7D/bSaA0E1iJUaCqEjAp00rnAqtLzpwX
+	 cM/6tL3S5tn7g==
+Subject:
+ Re: [PATCH] net: phy: qt2025: request firmware before starting the MCU
+From: netdev-bot+sashiko@kernel.org
+To: poilandgginchi@gmail.com
+Cc: fujita.tomonori@gmail.com, tmgross@umich.edu, andrew@lunn.ch,
+ hkallweit1@gmail.com, linux@armlinux.org.uk, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ojeda@kernel.org,
+ boqun@kernel.org, gary@garyguo.net, bjorn3_gh@protonmail.com,
+ lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com,
+ dakr@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
+ acourbot@nvidia.com, work@onurozkan.dev, nathan@kernel.org,
+ ndesaulniers@google.com, morbo@google.com, justinstitt@google.com,
+ netdev@vger.kernel.org, rust-for-linux@vger.kernel.org, llvm@lists.linux.dev,
+ stable@vger.kernel.org
+Date: Mon, 21 Dec 2026 09:25:04 +0000
+Message-ID: <179784510467.3147.4588076351053127118@kernel.org>
+In-Reply-To: <20261217-batch4-work-v1-1-c79d6dcf4262@gmail.com>
+References: <20261217-batch4-work-v1-1-c79d6dcf4262@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,85 +70,118 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <ayW2bH0v6IQFuned@devvm29614.prn0.facebook.com>
 
-On Fri, Dec 18, 2026 at 02:40:44PM -0800, Bobby Eshleman wrote:
->On Fri, Dec 18, 2026 at 10:03:35AM -0800, Bobby Eshleman wrote:
->> On Mon, Dec 14, 2026 at 07:20:54PM -0800, Bobby Eshleman wrote:
->> > vsock network namespaces let a host put each VM in a namespace of its
->> > own. A guest has no equivalent yet. It has a single G2H device that
->> > cannot be assigned to a network namespace.
->> >
->> > This series lets a guest move that device into a network namespace. A
->> > new generic netlink family, "vsock", supports the command
->> > VSOCK_CMD_DEV_NETNS_SET which assigns the device to the namespace given
->> > by fd or PID, or else to the namespace the request was sent from. The
->> > namespace's existing ns_mode then decides who may use it: a "global"
->> > namespace shares the device with every other global namespace, and a
->> > "local" namespace keeps the host connection to itself. The device starts
->> > out in the initial namespace, so until the command is issued global
->> > namespaces see no change, and local namespaces still cannot use it.
->> > There is no explicit unassign as assigning the device back to the
->> > initial namespace is equivalent.
->> >
->> > The command requires CAP_NET_ADMIN in the initial user namespace, so
->> > that an unprivileged user namespace cannot claim the device.
->> >
->> > Connections that can no longer reach the device after a move are reset,
->> > so that a namespace which has lost access cannot keep using a socket it
->> > opened while it still had access. They are reset the same way as when
->> > the device is removed, so to the old namespace a move looks like an
->> > unplug. The assignment holds a reference on the namespace, so deleting
->> > that namespace does not move the device; only another assignment does.
->> >
->> > Because a move looks like an unplug, swept sockets share two known
->> > issues with unplug and replug: connect() can fail with ECONNRESET and
->> > leave the socket SS_CONNECTED, and shutdown() and credit updates can
->> > still be sent once the device is reachable again. These will be
->> > addressed in a separate series.
->> >
->> > A socket swept while connect() sleeps hits the same connect() vs reset
->> > race as on unplug, which is fixed separately in net. This series builds
->> > and applies without it:
->> > https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
->> >
->> > Transports opt in through a new netns_assign_allow flag. Only
->> > virtio-vsock sets it here, because it is the only guest transport
->> > that I am able to test against.
->> >
->> > Based off of Stefano's original series:
->> > https://lore.kernel.org/all/20200116172428.311437-1-sgarzare@redhat.com/
->> >
->> > Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
->> > Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
->> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
->> > ---
->>
->> [...]
->>
->> @Stefano, @Michal: do you want to give this version a look or do you
->> want me to send out v10 with the Sashiko changes?
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Really up to you. I'm off this week, but I'll try to provide some 
-feedbacks if I can. That said, it's top priority for me next week to 
-review this or v10.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
->>
->> The only kernel change in v10 will be the tap device net (pick
->> sock_net() for tx, the device's net for rx).
->>
->> The rest is other odds and ends in vmtest.sh.
->>
->> Best,
->> Bobby
->
->CC'ing Stefano's new email.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Thanks for that :-) I still have access to the other for now, but this 
-new one is better.
+- [Medium] The patch is incomplete: other probe() failures still leave
+  the micro-controller running.
+- [Low] The patch has Fixes: and Cc: stable tags, but the commit message
+  never says what goes wrong for a user when the 8051 keeps running…
 
-Thanks,
-Stefano
+--
 
+net: phy: qt2025: request firmware before starting the MCU
+
+This moves the firmware request and the size check in the QT2025 probe()
+ahead of the MDIO register sequence. With this change, a missing image or
+an image larger than 24 KiB makes probe fail before the 8051 is released
+from reset.
+
+> probe() starts the 8051 boot ROM before requesting and checking the
+> firmware image. A missing image or an image larger than the 24 KiB program
+> memory therefore leaves the micro-controller running after probe fails.
+
+[Severity: Low]
+This isn't a bug, but the commit carries Fixes: and Cc: stable tags. The
+message doesn't say what a user sees when the 8051 keeps running after a
+failed probe.
+
+Doesn't the next bind clear that state anyway? probe() always holds the
+micro-controller in reset before it configures anything else:
+
+        dev.write(C45::new(Mmd::PMAPMD, 0xc300), 0x0000)?;
+
+Also, phy_probe() re-asserts the optional PHY reset GPIO when drv->probe
+fails.
+
+Could the commit message describe the concrete impact, such as link
+behaviour, bus traffic, power use, or a failure on re-probe? If there is no
+such impact, should the stable tag be dropped?
+
+> diff --git a/drivers/net/phy/qt2025.rs b/drivers/net/phy/qt2025.rs
+> index 470d89a0ac006..8bee36c31f873 100644
+> --- a/drivers/net/phy/qt2025.rs
+> +++ b/drivers/net/phy/qt2025.rs
+
+[ ... ]
+
+> @@ -70,11 +78,6 @@ fn probe(dev: &mut phy::Device) -> Result<()> {
+>          // The micro-controller will start running from the boot ROM.
+>          dev.write(C45::new(Mmd::PCS, 0xe854), 0x00c0)?;
+>  
+> -        let fw = Firmware::request(c"qt2025-2.0.3.3.fw", dev.as_ref())?;
+> -        if fw.data().len() > SZ_16K + SZ_8K {
+> -            return Err(code::EFBIG);
+> -        }
+> -
+>          // The 24kB of program memory space is accessible by MDIO.
+>          // The first 16kB of memory is located in the address range 3.8000h - 3.BFFFh.
+>          // The next 8kB of memory is located at 4.8000h - 4.9FFFh.
+
+[Severity: Medium]
+This covers the missing-image and too-large-image cases. Can probe() still
+fail and leave the micro-controller running?
+
+MICRO_RESETN is released (PMAPMD 0xc300 = 0x0002) and the boot ROM is
+started just above. Every failure after that point returns through ? and
+never writes PMAPMD 0xc300 = 0x0000 again. The rest of probe() looks like
+this:
+
+        for (src_idx, val) in fw.data().iter().enumerate() {
+            ...
+            dev.write(C45::new(dst_mmd, 0x8000 + dst_offset), (*val).into())?;
+            ...
+        }
+        // The micro-controller will start running from SRAM.
+        dev.write(C45::new(Mmd::PCS, 0xe854), 0x0040)?;
+
+        read_poll_timeout(
+            || dev.read(C45::new(Mmd::PCS, 0xd7fd)),
+            |val| *val != 0x00 && *val != 0x10,
+            Delta::from_millis(50),
+            Delta::from_secs(3),
+        )?;
+
+If an MDIO write fails in the download loop or in the SRAM-start write, the
+8051 keeps running from its boot ROM with program SRAM only partly written.
+
+If read_poll_timeout() times out on PCS 0xd7fd, probe returns -ETIMEDOUT
+while the 8051 runs a freshly loaded but unverified SRAM image. The size
+check only enforces an upper bound, so a truncated or corrupt image gets
+through it and can reach this path.
+
+When drv->probe fails, phy_probe() in drivers/net/phy/phy_device.c only
+does this:
+
+out_reset:
+	/* Re-assert the reset signal on error */
+	phy_device_reset(phydev, 1);
+
+QT2025 has no remove callback either. On boards without a PHY reset GPIO,
+nothing stops the MCU.
+
+The commit message names "leaves the micro-controller running after probe
+fails" as the defect. Would it make sense to also add a common error path
+that asserts MICRO_RESETN on any failure after it is released?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-batch4-work-v1-1-c79d6dcf4262%40gmail.com
