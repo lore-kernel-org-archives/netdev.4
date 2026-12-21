@@ -1,59 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797850490;
-	b=s5xY+2XjDhoEIQ7DLYG2Uf5He5XLjS9oaYiF8gfa54/7uY6nHVjzDr8SkEXCkWiPE0CB
-	 I7qJJCFsFlfi8vf4XQoRtE4tNCvdGA4/3Vsh2SnUqmdi8ZCP7EtlkOu4mLW35TMOn2LTh
-	 Q5HefsTRMq+A5yP4IhZlOENY9mR4+4rkSeYiG06zwxzJ6g/CZcezOb0+A4vkZ5bt62blU
-	 IgN+GJ1DZ71ZYCWp3bcbynPoNqKPbq7xtvJFQWXIDrnDZpAjFLdwVcl55J+WdGYhaIhu9
-	 r9MXiTP6rRkZAJFH3MWn9OPV7C9jtEElH5pgbqqUIp0ggdvkle7mQOIjmtbl8waCSOA==
+	t=1797850524;
+	b=uOig6zdSXU/lrEkOF6XeRnOQlMKb0gta6/xqGCu4kbTYe0EJafsgkdu99Oo7tBAKO6Dm
+	 8Obgg/9m3dSJm9wI6y7/SQNlBfu9zhyH26vG3YZgtKE3WXxn1NUqbHEonKsGrmlAD0Ipk
+	 TU5+qAyfhmRPz9DMUwyY5X5Lw7JFFYOr8ax61+p/qZy5s2gZRHjSA7qs6joq/zsVu8ke5
+	 n89JHnVvZKt7mj9BoaYJyRrW+06CJS3C4grtLt3p+0wEoPbSnkUo5A5z6CmKrFRpIfd1l
+	 W6xkk+HqkcSeoizyvq387lBVDsJ3OWZJLw/zNGpkrUcsip9DIF00rn6yiPdfuwlCv2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850490;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Pl9t+OIO96h5Y/LUD+RgiUJMRWZ/EM6XjRKHEowgv1M=;
-	b=0O/5pwhGaKiluCyLl4DzJehdIh7OUwzMCO6fxbyfj84Q4H+usI86QhkW7brEu/Ki4zW2
-	 Dh6jkMC43EqSsWDF3ZR3ijjZ++OtOpCspjr+G4wslnKwr12eFnJ0MxH7u36lZM8KiXWPd
-	 myHnNbiKdKhAlwDlywcfBjjsKLZ5o2sqab231bbNzAMdKJG+dzxfNLq5pQaBc/Rr+rLPc
-	 E7j1WGJf2z8+I9Y9n01SSTHMzu2qOEYt5nzVVUv1aJWksL2eM0CAtK3gg29sHppThz9Jn
-	 72GApKami92WXzYrKji/xWYOQDCoI69N7DvYrxnfN9hkXrNhO7DCh0fnkeCUgnQVhSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850524;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Rspamd-Queue-Id:
+	 X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:
+	 X-Spam-Level:X-Spam-Score;
+	bh=o52ybNNEUqTFIEN/VB56aV969mDK9ULbcvMRJVs30QQ=;
+	b=n+FL5HzM0IaMfiZkHZC0ruKy9aCrz0+T09E//fvBTZt0JmWg/cQ/M0cgZOUlGKdt+3R1
+	 XoOytazabckrtaqGnHn+AbVJi2rk1RuzV2zIrbTuFFneqVGzhhbrMfJZLfSTPq2yrh2we
+	 KYh0ovLvp6P+SZYN2XnmEXLTP5wmHioUhS+/Mo4XEZzdEK4l5DvzN/DNcKTQacHwPujA/
+	 qrhz1HD5G3SktFRgCL0o0PmHOy80h93GARKrm7ptxKqb0h9Qk3QsPP6a931Y4IjHJ982Q
+	 8LQuLm8uMP7tqnEHGQqHAfo2IjxU71+88y+xGezi9dSYLp18KXkmFqPrsu/vaX1VrDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bLgusBze;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=dGUFoqzf;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KPRnWSla;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=dGUFoqzf;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KPRnWSla;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE94606A31A;
-	Mon, 21 Dec 2026 10:54:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64955606A31A
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 10:55:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64955606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bLgusBze
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF7DC1F000D9;
-	Mon, 21 Dec 2026 10:54:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797850490;
-	bh=Pl9t+OIO96h5Y/LUD+RgiUJMRWZ/EM6XjRKHEowgv1M=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=bLgusBzesTnRdlaehOoIEngRySdjMGr62EZ7KGARkAY/rXX31PPE5g9/baYaJt+Rt
-	 dVV16BGm2n/xZiTpA3GMMcGMts8e1iui7YmjxvNUnCld81EKsus+1FFQEexMkmFhLc
-	 AQm1JxCSSSshZzXYRw2pyErJqAchsVrt6uVVlxUUPjxKvZQW2lbCI6KqhvEJpFmI/+
-	 arNh0B4fFi6k2a7Pi64xuHGDI0KgM1La/30FvQtJmDubYbKW+1gAvWD7IkbWuRvRmn
-	 c3Jf1wl+EA3t+ZYOW0/eAH5rc3+tYKQCdTITHiM04whaKA5kiOOIMQVO/9QUTsoY03
-	 ZQVqajfzausSQ==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Dragos Tatulea <dtatulea@nvidia.com>, netdev-bot+sashiko@kernel.org
-Cc: saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com,
- leon@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, bpf@vger.kernel.org, cratiu@nvidia.com,
- linux-rdma@vger.kernel.org
-Subject: Re: [PATCH net] net/mlx5e: Keep rx_page_size when reopening channels
-In-Reply-To: <ayVQmIXBBnhXgJZA@dtatulea-c5.nvidia.com>
-References: <20261216114211.1482684-1-bjorn@kernel.org>
- <179751066351.3147.2428024595471394487@kernel.org>
- <87h5gcovkv.fsf@all.your.base.are.belong.to.us>
- <ayVQmIXBBnhXgJZA@dtatulea-c5.nvidia.com>
-Date: Mon, 21 Dec 2026 11:54:47 +0100
-Message-ID: <875wwmoqdk.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (1024-bit key, unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=dGUFoqzf;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KPRnWSla;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=dGUFoqzf;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KPRnWSla
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 1C2CF21FDB;
+	Mon, 21 Dec 2026 10:55:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797850521; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=o52ybNNEUqTFIEN/VB56aV969mDK9ULbcvMRJVs30QQ=;
+	b=dGUFoqzfSMb9lyMgfr/LhyernlYXUnhK0uHCyVLTeJ23CPSr59Ul+FyH/gWy1/ku6PjrV9
+	QrogQkc/Wx33kVMTpV5Y8yn6Mnw1aKjEb+mtxFhlVhxE+Mgwwl1OctcGxh1rU9OxXPo7Ew
+	WxTGE23ybGqKlLa/71T8rrCBLI6hUds=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797850521;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=o52ybNNEUqTFIEN/VB56aV969mDK9ULbcvMRJVs30QQ=;
+	b=KPRnWSlam8Y012t8Ws4LYfj97o6dSTu5Gef4V14MKC2TeRh/OS4YQ0J9R+oBrg1b2GcvY3
+	wXSpquUrJpj94gDw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=dGUFoqzf;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=KPRnWSla
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797850521; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=o52ybNNEUqTFIEN/VB56aV969mDK9ULbcvMRJVs30QQ=;
+	b=dGUFoqzfSMb9lyMgfr/LhyernlYXUnhK0uHCyVLTeJ23CPSr59Ul+FyH/gWy1/ku6PjrV9
+	QrogQkc/Wx33kVMTpV5Y8yn6Mnw1aKjEb+mtxFhlVhxE+Mgwwl1OctcGxh1rU9OxXPo7Ew
+	WxTGE23ybGqKlLa/71T8rrCBLI6hUds=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797850521;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=o52ybNNEUqTFIEN/VB56aV969mDK9ULbcvMRJVs30QQ=;
+	b=KPRnWSlam8Y012t8Ws4LYfj97o6dSTu5Gef4V14MKC2TeRh/OS4YQ0J9R+oBrg1b2GcvY3
+	wXSpquUrJpj94gDw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 0FF88134B1;
+	Mon, 21 Dec 2026 10:55:20 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id AijDOJcFKWsMTQAAD6G6ig
+	(envelope-from <fmancera@suse.de>); Mon, 21 Dec 2026 10:55:20 +0000
+Message-ID: <4bc49174-339a-45f3-bcdd-dfd4a10d4edf@suse.de>
+Date: Mon, 21 Dec 2026 11:53:40 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,171 +108,285 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 00/16] Allow compiling an IPv6-only kernel
+ network stack
+To: Ido Schimmel <idosch@nvidia.com>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ Willem de Bruijn <willemb@google.com>
+References: <20261213142444.4623-1-fmancera@suse.de>
+ <20261216113212.GA1917794@shredder>
+Content-Language: en-US
+From: Fernando Fernandez Mancera <fmancera@suse.de>
+In-Reply-To: <20261216113212.GA1917794@shredder>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 1C2CF21FDB
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-13.50 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	MX_GOOD(-0.01)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_NA(0.00)[];
+	DWL_DNSWL_BLOCKED(0.00)[suse.de:dkim];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCPT_COUNT_SEVEN(0.00)[8];
+	RCVD_TLS_ALL(0.00)[];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Spam-Level: 
+X-Spam-Score: -13.50
 
-Dragos Tatulea <dtatulea@nvidia.com> writes:
+Hi Ido,
 
-> On Thu, Dec 17, 2026 at 03:01:04PM +0100, Bj=C3=B6rn T=C3=B6pel wrote:
->> netdev-bot+sashiko@kernel.org writes:
->> > [Severity: Medium]
->> > Is it intended that the queue config is passed here even when the
->> > channel won't run with SHAMPO?
->> >
->> > The check only looks at netif_rxq_has_unreadable_mp(), not at
->> > chs->params.packet_merge.type. HW-GRO can be turned off while a zcrx
->> > queue with a large rx_buf_len is still bound, for example:
->> >
->> > - ethtool -K rx off, since netdev_fix_features() drops NETIF_F_GRO_HW
->> >   when RXCSUM is cleared
->> > - ethtool -K rx-fcs on, which also drops NETIF_F_GRO_HW
->> > - switching the eswitch to switchdev mode, where the uplink rep is
->> >   opened through mlx5e_open() with MLX5E_PACKET_MERGE_NONE
->> >
->> > In each case the reopen now reaches mlx5e_alloc_rq() with a qcfg whose
->> > rx_page_size is 16K..128K, but mlx5e_open_rq() leaves
->> > MLX5E_RQ_STATE_SHAMPO clear. mlx5e_alloc_rq() still takes
->> > rq->mpwqe.page_shift from mlx5e_mpwrq_page_shift(), so
->> > mlx5e_alloc_mpwqe_rq_drop_page() allocates a high-order drop page and
->> > pool_order becomes 2..5. PP_FLAG_ALLOW_UNREADABLE_NETMEM is only set
->> > for SHAMPO, so page_pool_init() leaves pool->mp_ops NULL and accepts
->> > the order since it is below MAX_PAGE_ORDER.
->> >
->> > The result is an ordinary buddy-allocator page pool of high-order pages
->> > on a non-SHAMPO, non-zero-copy RQ. df5135fced85 only meant to allow
->> > high-order pages for SHAMPO zero-copy. NAPI refill then goes through
->> > __page_pool_alloc_page_order() one page at a time with GFP_ATOMIC, so
->> > under fragmentation the RQ can fail to refill and drop packets.
->> >
->> > Before this patch these reopens passed a NULL qcfg, so page_shift
->> > stayed at PAGE_SHIFT and the pool was order 0.
->> >
->> > Should the netdev_queue_config() call be limited to channels where
->> > packet_merge.type is MLX5E_PACKET_MERGE_SHAMPO? Or would you rather
->> > refuse disabling HW-GRO while a memory provider is bound, so this
->> > configuration can't be reached at all?
->>=20
->> Hmm, good point. Limiting this to SHAMPO would be the smallest change,
->> but does it even make sense to allow disabling SHAMPO while a memory
->> provider is bound? We'd end up with a provider that's still bound but no
->> longer used by the RQ.
->>=20
->> I'd like the mlx5 folks to chime in here. What's the intended behavior?
->>=20
-> Checking it in mlx5e_open_channels() is indeed just patching things up.
->
-> How about another patch in mlx5e_fix_features() to prevent turning
-> NETIF_F_RXCSUM and NETIF_F_RXFCS off when ETHTOOL_TCP_DATA_SPLIT_ENABLED
-> is on? We already don't allow turning HW-GRO off there.
+Cc'ing Willem too as he shares the same concerns.
 
-Thanks, Dragos! I'll try that in the next version.
+On 12/16/26 12:32 PM, Ido Schimmel wrote:
+> On Sun, Dec 13, 2026 at 03:24:05PM +0100, Fernando Fernandez Mancera wrote:
+>> The primary goal of this patch series is to enable the compilation of an
+>> IPv6-only kernel by decoupling the core networking infrastructure from
+>> the IPv4 protocol.
+>>
+>> Historically, IPv4 has been intertwined with the generic socket and
+>> transport layers. By untangling these dependencies, this series allows
+>> systems to be built with CONFIG_IPV4 disabled. This configuration
+>> targets strict IPv6-only deployments, constrained environments, and
+>> specialized appliances where removing the IPv4 subsystem reduces the
+>> network attack surface. To provide some numbers, 0.3% (32) of the
+>> released CVEs since 2025 were strictly related to IPv4 code. While the
+>> number is low, it is good for users to be able to disable it if they do
+>> not depend on it.
+> 
+> These numbers are not very impressive considering the fact that CVEs are
+> assigned very loosely ("the CVE assignment team is overly cautious and
+> assign CVE numbers to any bugfix that they identify" [1]).
+> 
 
-> Also, why call netdev_queue_config() only for unreadable MPs? I'd call
-> it all the time.
+Well, I didn't want to use the CVE number as an "argument" per se. Jakub 
+mentioned it was interesting to have the number and I agreed so I added 
+it to the cover letter.
 
-Ok! (Modulo representors and IPoIB that has no queue_mgmt_ops)
+IMHO, the number itself does not justify the changes of course.
 
-> It would be good though if netdev_queue_config() would forward the error
-> from __netdev_queue_config().
+> There are also runtime mechanisms that users can use to reduce the
+> attack surface. For example, dropping ARP/IPv4 packets with XDP/TC/NFT,
+> preventing the creation of IPv4 sockets using
+> BPF_CGROUP_INET_SOCK_CREATE, disabling user namespaces, etc.
+> 
+> Were these options considered?
+> 
+> One could argue that with TC/NFT (but not XDP) the IPv4 GRO code is
+> still exposed, but AFAICT CONFIG_IPV4=n doesn't disable it.
+> 
 
-Without validation, __netdev_queue_config() can't fail, so there is
-nothing to forward today. ...and returning a validation error needs an
-API change, so that's for net-next.
+Yes, that was considered and indeed, it is being used at the moment in 
+multiple environments. At last netdevconf, this topic was discussed [1] 
+(excuse my poor presentation skills) and several attendees raised 
+interest on the topic as they were already using all these technologies 
+to reach a similar state. I also heard from several hyperscalers where 
+all their datacenter is running purely on IPv6 that they were using such 
+technologies to block IPv4. Having said that, they all liked the idea of 
+getting rid of them and compile the kernel with IPv6 only.
 
-> Switchdev needs a different fix.
+[1] https://www.youtube.com/watch?v=DsKtkYXwGKo
 
-ACK!
+> If anything, I think this series is going to weaken the security /
+> stability of most systems due to failed automatic backports. See [2] for
+> an example of a patch that wasn't even automatically backported to 7.3.y
+> because of a trivial conflict.
+> 
+> [1] https://docs.kernel.org/process/cve.html#process
+> [2] https://lore.kernel.org/stable/20261109200127-failed-7.3-7308ef8b4a67@kernel.org/
+> 
+>> To achieve this, subsystems with hard dependencies on IPv4 were modified
+>> to use conditional compilation guards. When CONFIG_IPV4 is disabled, the
+>> affected packet manipulation routines and routing hooks evaluate to
+>> stubs returning standard error codes. The INDIRECT_CALL_INET macros
+>> within the transport layer were adapted to safely bypass IPv4 function
+>> pointers without penalizing the dual-stack fast paths. In addition,
+>> there has been several code splits for UDP, RAW, ICMP or Ping isolating
+>> the IPv4 specific code.
+>>
+>> Every Kconfig symbol that gained a new depends on IPV4 was audited
+>> against the code it guards, distinguishing genuine hard link-time
+>> dependencies from options that were only conservatively gated.  Where a
+>> symbol never depended on CONFIG_INET before, depends on IPV4 || !INET is
+>> used instead of a bare dependency, so pre-existing CONFIG_INET=n
+>> configurations remain buildable as before.
+>>
+>> Finally, CONFIG_IPV4 is exposed in Kconfig as an explicit boolean,
+>> defaulting to 'y' to preserve existing configurations.
+>>
+>> The bloat-o-meter diff and size output for x86_64 with dualstack and
+>> IPv6 disabled:
+> 
+> s/IPv6/IPv4/ ?
+> 
 
->> > [Severity: High]
->> > This patch didn't introduce this issue, but it makes it reachable for
->> > more setups. Can a zcrx queue end up in a state where it can't be unbo=
-und
->> > cleanly?
->> >
->> > The per-queue restart path refuses several configurations:
->> >
->> > drivers/net/ethernet/mellanox/mlx5/core/en_main.c:mlx5e_queue_mem_allo=
-c() {
->> >     ...
->> > 	if (MLX5E_GET_PFLAG(&chs->params, MLX5E_PFLAG_TX_PORT_TS) ||
->> > 	    chs->params.ptp_rx   ||
->> > 	    chs->params.xdp_prog ||
->> > 	    priv->htb) {
->> > 		...
->> > 		err =3D -EOPNOTSUPP;
->> > 		goto unlock;
->> > 	}
->> >     ...
->> > }
->> >
->> > mlx5e_open_channels() has no such check. With this change, a full
->> > reopen keeps a >4K provider queue under any params. For example, enabl=
-ing
->> > rx PTP after binding a zcrx queue goes through:
->> >
->> > mlx5e_hwstamp_config_ptp_rx()
->> >   mlx5e_safe_switch_params(..., reset=3Dtrue)
->> >     mlx5e_open_channels()
->> >
->> > Setting the tx_port_ts private flag also reopens the channels. Before
->> > this patch that reopen failed for >4K providers, because io_pp_zc_init=
-()
->> > rejects an order-0 pool. Now it succeeds.
->> >
->> > When the zcrx instance is closed later:
->> >
->> > io_close_queue()
->> >   netif_mp_close_rxq()
->> >     __netif_mp_close_rxq()
->> >       memset(&rxq->mp_params, 0, ...)
->> >       netdev_rx_queue_reconfig()
->> >         mlx5e_queue_mem_alloc()   -> -EOPNOTSUPP
->> >
->> > so this fires:
->> >
->> > 	WARN_ON(err && err !=3D -ENETDOWN);
->> >
->> > The old channel stays installed, and its page pool is still backed by
->> > the io_uring provider. io_close_queue() then unmaps the areas anyway:
->> >
->> > 		netif_mp_close_rxq(netdev, ifq->if_rxq, &p);
->> >
->> > 		scoped_guard(mutex, &ifq->pp_lock)
->> > 			io_zcrx_unmap_areas(ifq);
->> >
->> > Could the hardware RQ keep DMAing into buffers from those areas after
->> > their mappings are torn down and the niov DMA addresses are zeroed?
->> >
->> > The same sequence was already reachable with 4K zcrx queues, since the=
-ir
->> > full reopen already succeeded. With HTB, unbind fails whatever the page
->> > size. This patch extends it to providers with larger pages, which until
->> > now the reopen failure kept out of this state.
->> >
->> > Should the two paths match? One option is for mlx5e_queue_mem_alloc() =
-to
->> > accept the PTP/HTB configurations that a full reopen allows. Another is
->> > to refuse PTP, tx_port_ts and HTB changes while a memory provider is
->> > bound.
->>=20
->> Funny you should mention this. :D An internal Sashiko found this, and
->> have patch that does the latter. I've reproduced the unbind issue with
->> devmem on ConnectX-7. See below.
->>=20
->> This is an existing issue, but you're right that this patch makes it
->> reachable with larger pages as well.
->>=20
->> Again, I'd appreciate some input from the mlx5 folks here. Would you
->> prefer refusing these configuration changes while a provider is bound,
->> or lifting the restrictions on queue restarts?
->>=20
-> Checked the patch . Looks good to my vacation brain. I don't like the
-> fact that we have to patch the driver in all those places. But that
-> seems to be the best approach. Needs a more thorough review though.
+Yes, sorry for the silly mistake.
 
-Thanks for having a look! I'll post it as a separate patch.
+>>     text	   data	    bss	    dec	    hex	filename
+>> 31608053	8913174	1145484	41666711	27bc897	vmlinux.dual
+>> 28809691	8183494	1101724	38094909	245483d	vmlinux.ipv6
+>> add/remove: 53/19751 grow/shrink: 65/601 up/down: 740100/-3490467 (-2750367)
+> 
+> Please provide the output of:
+> 
+> $ scripts/diffconfig ipv6.config dual.config | grep ' y'
+> 
+> A fair comparison should only enable in the dual-stack kernel options
+> that cannot be disabled today. Otherwise, savings that are not the
+> result of this series are attributed to it.
 
+What I see is:
 
-Bj=C3=B6rn
+  IPV4 n -> y
++BATMAN_ADV_BLA y
++BATMAN_ADV_DAT y
++BATMAN_ADV_MCAST y
++BRIDGE_IGMP_SNOOPING y
++CIPSO y
++IPV6_NDISC_NODETYPE y
++LWTUNNEL_BPF y
++MLXSW_SPECTRUM_DCB y
++NETFILTER_BPF_LINK y
++NETFILTER_EGRESS y
++NETFILTER_INGRESS y
++NETFILTER_SKIP_EGRESS y
++TIPC_MEDIA_UDP y
 
-pw-bot: cr
+But this isn't right either, see the comment below.
+
+> 
+> With:
+> 
+>   IPV4 n -> y
+> +CIPSO y
+> +NET_SELFTESTS y
+> 
+> I see:
+> 
+> $ size vmlinux.dual vmlinux.ipv6
+>     text	   data	    bss	    dec	    hex	filename
+> 29297648	8280542	1101868	38680058	24e35fa	vmlinux.dual
+> 28972134	8236478	1098092	38306704	2488390	vmlinux.ipv6
+> 
+> A reduction of less than 1% in size.
+> 
+
+Hm. I see, that is fair. But it is hard at the moment to provide a real 
+*final* bloat-o-meter number as in 16 patches I cannot adapt all the 
+subsystems. For the record, this is the diff I see for x86 default 
+config and ignoring the optional that shouldn't go away in the future.
+
+$ size vmlinux.dual vmlinux.ipv6
+    text	   data	    bss	    dec	    hex	filename
+29584161	8279894	1119140	38983195	252d61b	vmlinux.dual
+29197475	8231486	1114468	38543429	24c2045	vmlinux.ipv6
+
+So yes, ~1.13% reduction, 0.44 MB although I believe that the reduction 
+would be a bit more in the future due to more code being compiled out.
+
+> And:
+> 
+> $ scripts/bloat-o-meter vmlinux.dual vmlinux.ipv6 | head -1
+> add/remove: 5/1436 grow/shrink: 30/177 up/down: 50858/-373899 (-323041)
+> 
+>> Performance testing:
+>>
+>> Basic TCP performance validation was conducted using iperf3 on an AMD
+>> Ryzen 9 9950X between two bridged virtual machines. These benchmarks
+>> verify that there are no obvious performance regressions.
+>>
+>> Kernel / Configuration            Traffic Type    Offloads ON     Offloads OFF
+>> ==============================================================================
+>> net-next (Dual-Stack Baseline)     IPv4            20.8 Gbps       7.22 Gbps
+>> net-next (Dual-Stack Baseline)     IPv6            20.4 Gbps       7.55 Gbps
+>> net-next (IPv4-Only Baseline)      IPv4            20.9 Gbps       7.86 Gbps
+>> Patched (Dual-Stack)               IPv4            21.8 Gbps       7.77 Gbps
+>> Patched (Dual-Stack)               IPv6            21.7 Gbps       7.35 Gbps
+>> Patched (IPv4-Only)                IPv4            20.9 Gbps       7.91 Gbps
+>> Patched (IPv6-Only)                IPv6            21.1 Gbps       8.06 Gbps
+>>
+>> Follow-up for this series:
+>>
+>> Future work decoupled from this initial series includes expanding
+>> Kconfig adaptations across remaining kernel subsystems to support an
+>> IPv6-only environment. This includes patches for network bonding modes
+>> that assume dual-stack availability and analyze Netfilter nftables
+>> expressions and connection tracking to ensure pure IPv6 operations are
+>> fully independent.
+> 
+> CONFIG_IPV4=n doesn't seem to be very usable with this series. No
+> firewall / XFRM / NFS / MPTCP / multicast snooping, etc. IOW, even with:
+> 
+
+Yes, I have more work queued up related to this which will enable all 
+these subsystems with IPv6-only. I didn't include them in the series 
+because it would be too big to review.
+
+> 104 files changed, 6824 insertions(+), 6331 deletions(-)
+> 
+> more code movement is expected.
+> 
+>> The main structural cost of this series is the code movement from
+>> splitting IPv4-specific logic into new files, which will make git blame
+>> and bisection across the affected files more cumbersome than a purely
+>> additive change. Where possible, IPv4-only branches were expressed as
+>> runtime IS_ENABLED() checks relying on dead-code elimination rather than
+>> ifdef blocks, to keep the preprocessor-guard footprint as small as
+>> possible.
+> 
+> Not only. As I mentioned above, this series will most likely increase
+> the number of failed automatic backports, which will reduce the
+> stability / security of existing systems.
+
+But that argument would limit most of the architectural changes. I am 
+afraid this could limit more and more changes in the future and well, 
+not going to lie but I don't see a way out. Probably using preprocessor 
+guards would reduce the code churn but it goes against our usual style. 
+And I think that it would make the code much more confusing.
+
+Jakub mentioned delaying this until 7.9 which is the LTS one as it would 
+help with the backports. That is fine for me, I can keep rebasing the 
+series until then if that is better.
+
+> 
+> Is this series motivated by an actual production use case that cannot be
+> addressed otherwise? So far, neither the security nor the size argument
+> seems to justify the churn. TBH, it looks like the goal came first and
+> the motivation later.
+
+It is motivated by actual production use cases. They can be addressed 
+otherwise as you mentioned above but this change is convenient for those 
+users.
+
+The motivation came first when I saw real interest on the IPv6 built-in 
+only series. Then, I asked people around to understand if someone needed 
+this and started experimenting with the series, ending up in the RFC 
+that was discussed at netdevconf defining the goal. FWIW, this series 
+does not meet the goal, as more subsystems need to be adapted but it 
+sets the ground work needed for that.
+
+Thanks for the feedback and attention Ido, Willem! I really appreciate it.
+
+Thanks,
+Fernando.
