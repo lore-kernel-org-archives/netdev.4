@@ -1,60 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797811748;
-	b=WyeZqiz88+m5kpgHXLFS45trKPKq6Rnw2SWK1xup20VxGmmzDtjEzLSczEG3QxxVV2Zr
-	 3T3wEXDhSSgfQ/dJMWgB5LyPdN+VS1rKpsqouk1u45gznirQa7iQx41E7PYI8OCNFU0W+
-	 QxXggB9C57An2wJhBk4gAvlQiFlFUlO0ZA4/4ddfs5HbQwBtIN3RC4yZvXcmskIMo64//
-	 u19phJ8lEbEpVQL2TnbuRhHIBq83trJW9ltr35SUmTraYQ/9bEsP4930PiqJWG/S0pfLL
-	 iXt7WULKQYqBpJ9p2suwuqGLFO5WcVAr46eW3RPWu6yAkJhu+d+xOEGk4T+6skafVRw==
+	t=1797812158;
+	b=gtDVO9AjNqr0q12u7SAhrBcqo+XuSkT2D+mlyzhHUur7K+2n+nCRBAo1GH6XyIl8cUP0
+	 yW3PeOYTsAp6X9QFCI3LC4jUwNBwc4P4Zqa+aNvZRfjYAUbw7BT4rkt9v391QibIqj3qD
+	 c54HIyJKdyYp/ewiUCm3h9aoSbJTlZ547k/r33+MwXBjOUaHZPWa/mkXnTODO4KE9uwZv
+	 brn+NImLx4PTaADsNnxW9p5Bj+IT0WtoZv3RIcevlS69UPBQRzrxFzVujdoAQ8CyCij2M
+	 ai64I4KpVHR8tXWLukwtvN+K7wUp1xJrRAJ44X5fzk8BWssETlFpvl3m27uPd/SKm1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797811748;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=ydmeBrU96dm4pDapYi6PuzY7xCFNTX17CZAXk4PxdVE=;
-	b=JxBSNNVX6Scx4t6ZPuDyIjfGLwRO3P1DzFbabFYMqok5Hosm1zew2SbGv2gEg3SqSc2c
-	 JdqeDf0AzuEpYWzanhnbMCFw2wVLu3Zxsm6CgcJg5IXRH56UqYi5KJuj4rLfWKEps4jQN
-	 OysYX5ZBofU16PP7ba6RFblxar8qNNNo6gpKwd1fNC4MjJS9bJlrE6fkmxiW08pnKlMSX
-	 mIjwn3kF+PP8+CrecUqBSe/gNebpb4YQW7qEcwOjjZWiVAeHugJYxy48Ev4VjKo4gCrgk
-	 /iGKOmDVjChR5j6+jLYXtKiFz1Lno+PSjXMrauXN7mX9oiaqXAXSCJDEdkEtM9Nf+NA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797812158;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=UiysAJpW1LB9oqJ2hbV7+1qGPpyIUgF3RpG6AlSn3QM=;
+	b=mz/s2iQ2woXL98c1QpxOry5Tu/kUQ9pykJmQ2+8nRpwiBZiZGfn5XiDskdrRKxelrVLJ
+	 aj1K1ObD5pxbjAyeqsFQDJYqW6cS8IbLMOMHtKcTgnuQsYGLE2rmvFrtF/ZfnPsv86qrL
+	 xFp5dbmPM8Ejc8REr7dYRE2vLMJYSGY/vwVavOGOoyecQkdQEpzwQLikEJiR/NB4pd7zI
+	 YEiUBjEIkxEh+VlA/3bWI35CQOKKVzJumhgBkNdIoE2egkJ6hUgjsDnTSaBOpp0LBuyO6
+	 msdr/+6Sw2BXSaKJBFvR2LNpk+K82iZ+rFKQDOJIpfNleE1mbd7yCpSXHNDrE2rJhPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bvIphJd8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yMVHAiCs;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF775606A31A
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 00:09:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E44606A33D
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 00:15:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8E44606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bvIphJd8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 031BD1F000D9;
-	Mon, 21 Dec 2026 00:09:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797811748;
-	bh=ydmeBrU96dm4pDapYi6PuzY7xCFNTX17CZAXk4PxdVE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bvIphJd80R/4THUc486Z5j4HNtyrsXSMh1HCAU5U5H+qOkB4EUxFl6gEV+qyjJBBN
-	 Eno+DoXiRA0jwsuUk1us66yfx+nwA7WiS8uzF9pID1BNqVsYMs44IjOPsmMvM0dF7K
-	 xlf/ONVM4Okrd3fONdkIRa8qPq4V/t3CsNURzEzTZXLwWtGCcRzbo0XVmlttxoubjU
-	 ECfByCSf/ZU7os+Kv76PUfAO4BybG7hYKmmYI9kEpaNn5bXKSFBxYBY9PJmjak2GS4
-	 GjCvhEkc5abYKV7XgcsUQAkjXMpKbl5j1R+0iO6IuYc1uCZifJe5YtE1UZjF0jmnVw
-	 4yXXSJHImLoYw==
-Subject: Re: [PATCH net-next] ice: make devlink param to configure misc ITR
-From: netdev-bot+sashiko@kernel.org
-To: vadim.fedorenko@linux.dev
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- aleksandr.loktionov@intel.com, jacob.e.keller@intel.com, kuba@kernel.org,
- jiri@resnulli.us, andrew+netdev@lunn.ch, pabeni@redhat.com,
- willemb@google.com, edumazet@kernel.org, netdev@vger.kernel.org,
- intel-wired-lan@lists.osuosl.org
-Date: Mon, 21 Dec 2026 00:09:07 +0000
-Message-ID: <179781174756.3147.7585673845540272510@kernel.org>
-In-Reply-To: <20261216235204.2366330-1-vadim.fedorenko@linux.dev>
-References: <20261216235204.2366330-1-vadim.fedorenko@linux.dev>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yMVHAiCs
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5d5f9938cso3023434c88.1
+        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 16:15:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797812157; x=1798416957; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UiysAJpW1LB9oqJ2hbV7+1qGPpyIUgF3RpG6AlSn3QM=;
+        b=yMVHAiCsP9pqx7cBNQbZqHJeFd3EGMU5mcvZ5u7U8N5D4vcB05QlxNrkkZlmqWVZBk
+         P2t9wAe5nXdKiTePDXyXFg5X0s+2s+yjO8Csbdk9mzVKCJ5e//tVUZbYgND+ROvXiWCJ
+         Sr2aD5mJG+h4hM+r3eMvclV+51VIMCHUQOShjHj13ew6+B/2jGMPQatIRUp63cw/AtLd
+         82JifetZ2MR3ZC0ZRgSXr8hJwEQAwBkHcYnStnBNW7e5yJ2yGOLB+BBGeicjqBh1YvJ9
+         NWayplthvxqOdfPXnUfUBrK67hZroMWdHR8sHmnhHF2ATcAYhM3tOE0Gvy3qX8gM3AkI
+         gLWg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797812157; x=1798416957;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UiysAJpW1LB9oqJ2hbV7+1qGPpyIUgF3RpG6AlSn3QM=;
+        b=JyzF38mb+YVGAuthnS5NuwLetV0ygI4lxX1fhZTb155bkKvftC3RmPbvdGYz4bw8If
+         /rrCFBnLImXfXGJ6aAegmOv2lXYMEXw5xe9npJ300KiB0xGPDI7ipm4w1caVBLeqV0EU
+         Y0NE7p3iCxaAFyulMTb2oDfR6C/rMBJPy0UKVgC/3atDjt6IkZgqzS16VWg2aHeyY1Cj
+         rGw9ZdyCWk926Fn1ANvyfPjVFYPJbQ9Me7Gd2H8nuIuPSREEn2Lfg37vU6zykMBC/g/x
+         ihxrRhTgaVhNAtDIgxenUp+49p+w2+wflbOptIKRaattXHSrah9mWCQO1gyDVK/loRZQ
+         n+Gw==
+X-Forwarded-Encrypted: i=1; AL+hErEPC+ESxAUi97+z9TLJp6sBiGjuk+Dltgq4jK6681GGnDO5VG6J1NL9KIXjpomS2aPT1hfATSE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uESTnD1q7PPpzdG3Yv65HVb+d711rY8wOfIVyqA94PWySrAL4S5
+	n0ytgy/gCCdkItnKjjxLFg1yyOQJzeOnMMF0LzxqPhIeTNHDfda64f6p
+X-Gm-Gg: AZFdTZeKXvgb74p7VopQPBbaPczgHnW9zmsqkuWKCWAq5GnKBEMNtTv8YfPfzBgrSBV
+	tpwmkleD4BxfnMFDvRXVSU1bRw/HrHPBHOx4IX2KtjCpwEpW0Bp+Kz++wuzxzBQTTjOaYuoy8eX
+	ORYDwDQ05rKjkZ6kDaMHqcAUC1B6SYBnsSj+ZbFZaKflxSo0ff53KrTM9VjSKQ8+6ANLCQ/FwGx
+	gcwxS0Ya4CAyMtOI/PK1+ifMBbe7uecRbd7AqcXxUOYbZ9pui7iOzUU0XRFaJyYHaIcsCNW4t19
+	cb9wGR06mTZI6AweYkHIOv9Ys34fNja+QTh331I+EjgqDIYwCXO8cYUwxqayf5u7jpxPmoOgInB
+	wVm1hQBZcLzAlRU5+3K/0x+n7uz2H8ckgYKtnJvGhilH5qm5Lks4sYNS8SlmDZtb8ugsDBz0WFT
+	bpEGabcboJ3cwy2X/CkzR1WJUxResO4KnE4geJ/usQOKqOeRmVbeR0s1j+eBILa8QC6BBPVWKTM
+	RKvdzo0uhCZYo/ESppkOXkmO/fn0scv3FEzMZK6+yej9Fkk+M8waHpHPWGblx9WhoNr47hWsdkb
+	T7n4nk3+4YFwsLZBD1a8YWIoT/gYcCDqj/uZV+gsZULbY6cLNgAV8x857a9oOQ8qvCzLYuZ47y/
+	SGa5VJpoJyl04M7vXwgBDfx0muMJP122SvKWAjvMjKE4JFHec58h1eJCJHpWdQTBSt1kkvJ1zYr
+	6eXw==
+X-Received: by 2002:a05:7022:b182:10b0:1c5:6023:770d with SMTP id a92af1059eb24-1c560420172mr1314271c88.3.1797812156779;
+        Sun, 20 Dec 2026 16:15:56 -0800 (PST)
+Received: from server1868-4.tail96fc24.ts.net ([199.188.91.198])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm19239306c88.7.2026.12.20.16.15.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 16:15:56 -0800 (PST)
+From: Austin Schuh <austin.linux@gmail.com>
+To: Xin Long <lucien.xin@gmail.com>,
+	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
+Cc: linux-sctp@vger.kernel.org,
+	netdev@vger.kernel.org,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Austin Schuh <austin.linux@gmail.com>
+Subject: [PATCH net v2 2/9] sctp: restart RTT measurement when the timed chunk is abandoned
+Date: Sun, 20 Dec 2026 16:15:44 -0800
+Message-ID: <20261221001551.3139473-3-austin.linux@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261221001551.3139473-1-austin.linux@gmail.com>
+References: <20261221001551.3139473-1-austin.linux@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,283 +110,97 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issue(s) to consider.
+A transport times one DATA chunk at a time for RTT: rto_pending says a
+measurement is running and the chunk carries rtt_in_progress.  The
+measurement ends when that chunk is acked, or is cleared when the chunk is
+retransmitted.  If PR-SCTP abandons the chunk instead, neither happens:
+it's never acked, so rto_pending stays set and no later chunk is timed.
 
-Critical: 0 · High: 0 · Medium: 4 · Low: 5
+RTT sampling from data then stops on that transport, so RTO stays where it
+was, including after a T3-rtx doubled it.  Heartbeats are deferred while
+data is flowing, so on a busy association nothing clears it.  RFC 9260
+6.3.1 C4 requires a new measurement each round trip while data is in
+flight.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Clear the measurement wherever a timed chunk can be abandoned, the same
+way the retransmit path does.  Only a chunk's first transmission is
+timed, while it is on its transport's transmitted list.  It can leave
+that list abandoned in three places: when a SACK finds it expired
+(sctp_check_transmitted()), when T3-rtx or fast retransmit does
+(sctp_retransmit_mark()), and when it is pruned to make room in the
+send buffer (sctp_prsctp_prune_sent()).  __sctp_outq_flush_rtx() also
+abandons chunks, but only from the retransmit queue, and
+sctp_retransmit_mark() has already cleared the measurement for those.
 
-- [Medium] The commit message says the misc (OICR) ITR is 124 us today
-  and that the patch keeps "124 us as default".
-- [Medium] ice_devlink_misc_irq_rate_set() writes the user's value only
-  to hardware (GLINT_ITR(ICE_RX_ITR, pf->oicr_irq.index)) and keeps no…
-- [Medium] The patch registers ice_dvl_misc_irq_rate_params in
-  ice_devlink_register_params() but never unregisters it.
-- [Medium] The new error label `unregister_sched_params` in
-  ice_devlink_register_params() always calls…
-- [Low] In ice_devlink_misc_irq_rate_validate(), the granularity check
-  `val->vu8 & ICE_ITR_GRAN_S` uses ICE_ITR_GRAN_S, which is a shift…
-- [Low] The new driver-specific devlink param is named
-  "misc_interrupt_rate" and documented as a 'rate'.
-- [Low] misc_interrupt_rate is also registered when the device probes in
-  firmware recovery mode.
-- [Low] Two paths write the same register with no shared lock.
-- [Low] ice_devlink_misc_irq_rate_get() assigns the full 32-bit rd32()
-  result to the u8 ctx->val.vu8 without masking the 12-bit interval…
+Found on an ARM64 board while testing an RTO.Min of 20 ms for our
+userspace SCTP message bridge application, with 1% loss added by netem
+and PR-SCTP messages sharing the association with a reliable stream.
+One run's worst message latency was 674 ms, with the RTO backed off
+from 20 ms to 640 ms by T3-rtx.  Traces showed RTT sampling stopping
+early on the association in 11 of 18 runs, and in none of 28 with this
+patch.
 
---
+The rtt_abandon cases added to sctp_ifwdtsn.sh later in this series
+reproduce this on an unmodified net/main.  After the timed chunk is
+abandoned, the link's round trip goes from 100 ms to 300 ms.  Without
+this patch, the smoothed RTT stays at 100 ms.  With it, it reaches about
+225 ms, in 10 of 10 runs each.  There is a case for each of the three
+places, and each fails with only its own call taken out.
 
-ice: make devlink param to configure misc ITR
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Austin Schuh <austin.linux@gmail.com>
+---
+ net/sctp/outqueue.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-This adds a runtime, driver-specific devlink parameter named
-misc_interrupt_rate. It programs the ITR of the misc (OICR) interrupt
-vector, and accepts values from 24 to 124 us in 2 us steps. The devlink
-documentation for ice is updated to match.
-
-> At 124us the hardware holds ready timestamps long enough to cap
-> the Tx timestamp rate on high pps rates. Make the rate configurable
-> through devlink param with the range of 24 to 124 us keeping 124 us
-> as default.
-
-[Severity: Medium]
-Is the 124 us default still accurate for this tree?
-ice_req_irq_msix_misc() already programs the OICR ITR to ICE_ITR_20K,
-which is 50 us:
-
-drivers/net/ethernet/intel/ice/ice_main.c:ice_req_irq_msix_misc() {
-    ...
-	wr32(hw, GLINT_ITR(ICE_RX_ITR, pf->oicr_irq.index),
-	     ITR_REG_ALIGN(ICE_ITR_20K) >> ICE_ITR_GRAN_S);
-    ...
-}
-
-That came from commit 0b1419908406 ("ice: increase OICR interrupt
-moderation rate to 20K interrupts/sec"), which gave the same Tx timestamp
-latency as its reason. This patch doesn't change that line, so devlink
-reads back 50, not 124, after boot.
-
-Could the commit message describe the current default, and explain how
-the 24..124 us range relates to it?
-
-> diff --git a/Documentation/networking/devlink/ice.rst b/Documentation/networking/devlink/ice.rst
-> index 792e9f8c846ab..4b1af6647add2 100644
-> --- a/Documentation/networking/devlink/ice.rst
-> +++ b/Documentation/networking/devlink/ice.rst
-> @@ -79,6 +79,9 @@ Parameters
->       - Set the min MSI-X that will be used by the PF. This value inform how many
->         MSI-X will be allocated statically. The range is from 2 to value set
->         in msix_vec_per_pf_max.
-> +   * - ``misc_interrupt_rate``
-> +     - runtime
-> +     - Set the misc interrupt rate.  The range is from 24 to 124 us
->  
->  .. list-table:: Driver specific parameters implemented
->      :widths: 5 5 90
-
-[Severity: Low]
-This isn't a bug, but I have a few notes on this entry and on the
-parameter name.
-
-The row goes into the generic parameters table, but the parameter is
-registered with DEVLINK_PARAM_DRIVER. Should it go in the "Driver
-specific parameters implemented" table below? tx_scheduling_layers is
-already in the wrong table, but that doesn't make this one right.
-
-The register holds an interrupt throttling interval in microseconds, not
-a rate. A larger value means fewer interrupts. The name could also be
-confused with the separate GLINT_RATE/INTRL rate limiter. Devlink param
-names are user visible and hard to change once released. Would an
-interval-style name such as misc_itr_usecs be clearer?
-
-The description also doesn't say that odd values are rejected because of
-the 2 us granularity check in ice_devlink_misc_irq_rate_validate().
-
-> diff --git a/drivers/net/ethernet/intel/ice/devlink/devlink.c b/drivers/net/ethernet/intel/ice/devlink/devlink.c
-> index 5a69f0f8a7bc4..141cb317c15e5 100644
-> --- a/drivers/net/ethernet/intel/ice/devlink/devlink.c
-> +++ b/drivers/net/ethernet/intel/ice/devlink/devlink.c
-> @@ -1639,10 +1639,57 @@ static int ice_devlink_enable_rdma_validate(struct devlink *devlink, u32 id,
->  	return 0;
->  }
->  
-> +static int ice_devlink_misc_irq_rate_get(struct devlink *devlink, u32 id,
-> +					 struct devlink_param_gset_ctx *ctx,
-> +					 struct netlink_ext_ack *extack)
-> +{
-> +	struct ice_pf *pf = devlink_priv(devlink);
-> +	struct ice_hw *hw = &pf->hw;
-> +
-> +	ctx->val.vu8 = rd32(hw, GLINT_ITR(ICE_RX_ITR, pf->oicr_irq.index));
-> +	ctx->val.vu8 <<= ICE_ITR_GRAN_S;
-
-[Severity: Low]
-rd32() returns the full 32-bit register. The code stores it in a u8 and
-shifts it inside that u8, without masking the interval field. Would a
-register value of 128 units (256 us) or more read back wrapped? For
-example, 0x80 would read as 0, and an all-ones read during a PCIe error
-or reset would show as 254.
-
-The values this driver writes (12..62 units) fit. Could the interval
-field be masked and the shift done in a wider type before the result is
-narrowed to u8?
-
-[Severity: Low]
-What does pf->oicr_irq.index hold when the device probes in firmware
-recovery mode?
-
-ice_probe_recovery_mode() calls ice_init_devlink(), which registers
-this param. It never sets up the interrupt scheme or calls
-ice_req_irq_msix_misc(), so pf->oicr_irq stays zeroed.
-
-The get and set callbacks would then access GLINT_ITR for vector 0,
-which was never set up as the OICR. Should this param be skipped in
-recovery mode?
-
-> +
-> +	return 0;
-> +}
-> +
-> +static int ice_devlink_misc_irq_rate_set(struct devlink *devlink, u32 id,
-> +					 struct devlink_param_gset_ctx *ctx,
-> +					 struct netlink_ext_ack *extack)
-> +{
-> +	struct ice_pf *pf = devlink_priv(devlink);
-> +	struct ice_hw *hw = &pf->hw;
-> +
-> +	wr32(hw, GLINT_ITR(ICE_RX_ITR, pf->oicr_irq.index),
-> +	     ITR_REG_ALIGN(ctx->val.vu8) >> ICE_ITR_GRAN_S);
-
-[Severity: Medium]
-Does the configured value survive a reset or a resume? It is written
-only to hardware and is not saved in struct ice_pf.
-
-ice_req_irq_msix_misc() always writes ICE_ITR_20K to the same register.
-It runs from:
-
-ice_rebuild()->ice_req_irq_msix_misc()
-ice_reinit_interrupt_scheme()->ice_req_irq_msix_misc()
-
-So a PF reset, CORER, GLOBR, EMPR, Tx timeout recovery or
-suspend/resume would set it back to 50 us. The get callback reads the
-live register, so devlink shows the reverted value with no warning.
-
-Could the value be kept in struct ice_pf, with ice_req_irq_msix_misc()
-programming it instead of the hard-coded ICE_ITR_20K?
-
-[Severity: Low]
-Related to this, what orders this write against a reset running at the
-same time?
-
-The devlink callbacks run under devl_lock only and don't check
-ice_is_reset_in_progress(pf->state). The service task runs
-ice_rebuild()->ice_req_irq_msix_misc() without devl_lock.
-
-A set issued between ice_prepare_for_reset() and the end of
-ice_rebuild() writes MMIO on a device that is being reset and returns 0.
-The value is then overwritten with ICE_ITR_20K. A get during the reset
-reports whatever the register reads back.
-
-> +
-> +	return 0;
-> +}
-> +
-> +static int
-> +ice_devlink_misc_irq_rate_validate(struct devlink *devlink, u32 id,
-> +				   union devlink_param_value *val,
-> +				   struct netlink_ext_ack *extack)
-> +{
-> +	if (val->vu8 & ICE_ITR_GRAN_S) {
-> +		NL_SET_ERR_MSG_FMT_MOD(extack,
-> +				       "ITR granularity is always %ld us",
-> +				       ICE_ITR_GRAN_US);
-
-[Severity: Low]
-ICE_ITR_GRAN_S is a shift count, not a mask:
-
-#define ICE_ITR_GRAN_S		1	/* ITR granularity is always 2us */
-#define ICE_ITR_GRAN_US		BIT(ICE_ITR_GRAN_S)
-
-The check is only correct because the shift happens to be 1. If the
-shift became 2, the "& 2" test would let misaligned values through.
-Would !IS_ALIGNED(val->vu8, ICE_ITR_GRAN_US) say what is meant?
-
-ICE_ITR_GRAN_US is an unsigned long from BIT(), so should the format be
-%lu rather than %ld?
-
-> +		return -EINVAL;
-> +	}
-
-[ ... ]
-
-> @@ -1797,6 +1854,11 @@ int ice_devlink_register_params(struct ice_pf *pf)
->  	if (status)
->  		goto unregister_msix_params;
->  
-> +	status = devl_params_register(devlink, ice_dvl_misc_irq_rate_params,
-> +				      ARRAY_SIZE(ice_dvl_misc_irq_rate_params));
-> +	if (status)
-> +		goto unregister_sched_params;
-> +
-
-[Severity: Medium]
-Does this leak the devlink_param_item for misc_interrupt_rate?
-ice_devlink_unregister_params() was not updated to unregister
-ice_dvl_misc_irq_rate_params:
-
-void ice_devlink_unregister_params(struct ice_pf *pf)
-{
-	...
-	devl_params_unregister(devlink, ice_dvl_rdma_params,
-			       ARRAY_SIZE(ice_dvl_rdma_params));
-	devl_params_unregister(devlink, ice_dvl_msix_params,
-			       ARRAY_SIZE(ice_dvl_msix_params));
-
-	if (hw->func_caps.common_cap.tx_sched_topo_comp_mode_en)
-		devl_params_unregister(devlink, ice_dvl_sched_params,
-				       ARRAY_SIZE(ice_dvl_sched_params));
-}
-
-devlink_param_register() allocates the item with kzalloc() and inserts
-it into devlink->params. Only devlink_param_unregister() frees it.
-devlink_free() only calls xa_destroy(&devlink->params), which doesn't
-free the stored items.
-
-The item would leak on every ice_remove(), in both normal and recovery
-mode. It would also leak on the ice_init_devlink() error path.
-
-> @@ -1813,6 +1875,9 @@ int ice_devlink_register_params(struct ice_pf *pf)
->  
->  	return 0;
->  
-> +unregister_sched_params:
-> +	devl_params_unregister(devlink, ice_dvl_sched_params,
-> +			       ARRAY_SIZE(ice_dvl_sched_params));
-
-[Severity: Medium]
-The sched params are only registered when
-hw->func_caps.common_cap.tx_sched_topo_comp_mode_en is set. Suppose that
-capability is clear and registering ice_dvl_misc_irq_rate_params fails,
-for example with -ENOMEM. Won't this label then unregister two params
-that were never registered?
-
-devlink_param_unregister() would hit this once for each of them:
-
-	param_item = devlink_param_find_by_id(&devlink->params, param->id);
-	if (WARN_ON(!param_item))
-		return;
-
-Should this label use the same capability check as
-ice_devlink_unregister_params()?
-
->  unregister_msix_params:
->  	devl_params_unregister(devlink, ice_dvl_msix_params,
->  			       ARRAY_SIZE(ice_dvl_msix_params));
-
+diff --git a/net/sctp/outqueue.c b/net/sctp/outqueue.c
+index 2bb803a83c8f..187aa77c7d35 100644
+--- a/net/sctp/outqueue.c
++++ b/net/sctp/outqueue.c
+@@ -394,6 +394,16 @@ static int sctp_outq_abandon_unsent(struct sctp_outq *q,
+ 	return n;
+ }
+ 
++/* An abandoned chunk never gets acked, so it can't finish an RTT measurement. */
++static void sctp_chunk_stop_rtt(struct sctp_chunk *chunk)
++{
++	if (chunk->rtt_in_progress) {
++		chunk->rtt_in_progress = 0;
++		if (chunk->transport)
++			chunk->transport->rto_pending = 0;
++	}
++}
++
+ static int sctp_prsctp_prune_sent(struct sctp_association *asoc,
+ 				  struct sctp_sndrcvinfo *sinfo,
+ 				  struct list_head *queue, int msg_len)
+@@ -410,6 +420,7 @@ static int sctp_prsctp_prune_sent(struct sctp_association *asoc,
+ 			continue;
+ 
+ 		chk->msg->abandoned = 1;
++		sctp_chunk_stop_rtt(chk);
+ 		list_del_init(&chk->transmitted_list);
+ 		sctp_insert_list(&asoc->outqueue.abandoned,
+ 				 &chk->transmitted_list);
+@@ -521,6 +532,7 @@ void sctp_retransmit_mark(struct sctp_outq *q,
+ 
+ 		/* If the chunk is abandoned, move it to abandoned list. */
+ 		if (sctp_chunk_abandoned(chunk)) {
++			sctp_chunk_stop_rtt(chunk);
+ 			list_del_init(lchunk);
+ 			sctp_insert_list(&q->abandoned, lchunk);
+ 			sctp_outq_abandon_unsent(q, chunk->msg, NULL);
+@@ -1523,6 +1535,7 @@ static void sctp_check_transmitted(struct sctp_outq *q,
+ 				    transmitted_list);
+ 
+ 		if (sctp_chunk_abandoned(tchunk)) {
++			sctp_chunk_stop_rtt(tchunk);
+ 			/* Move the chunk to abandoned list. */
+ 			sctp_insert_list(&q->abandoned, lchunk);
+ 			sctp_outq_abandon_unsent(q, tchunk->msg, NULL);
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216235204.2366330-1-vadim.fedorenko%40linux.dev
+2.47.3
+
